@@ -59,8 +59,12 @@ static partial class Configure
         "c691a558967fb7709fb81e0ed80d1f775f4502810236aa968b4406526b43bee1",
         [(LlvmPrefix + "bin/clang-11", "bin/clang"), (LlvmPrefix + "bin/llvm-objdump", "bin/llvm-objdump")]);
 
-    // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup.
-    const string Cflags = "--target=aarch64-none-elf -O2 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables";
+    // Placeholder header types relayed to the IDB owner (local work data, absent in a fresh checkout).
+    const string StyleRelay = ".agents/match/style_relay.tsv";
+
+    // The flags of the original build as far as measured; -fasynchronous-unwind-tables moves the frame setup,
+    // -O3 duplicates 3-instruction epilogues into each return (tail-dup threshold 4, 2 at -O2).
+    const string Cflags = "--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57";
 
     public static int Run(string[] args)
     {
@@ -360,13 +364,31 @@ static partial class Configure
             var cols = line.Split('\t', 3);
             byAddress[Convert.ToInt64(cols[0], 16)] = cols[2];
         }
+        var tags = ReadTagTypedefs();
         foreach (var line in File.ReadLines(Path.Combine(Root, "config", "symbol_addrs.txt")))
         {
             var m = FunctionSymbolLine().Match(line);
             if (m.Success && byAddress.TryGetValue(Convert.ToInt64(m.Groups[2].Value, 16), out var sig))
-                signatures.TryAdd(GetFileName(m.Groups[1].Value), sig);
+                signatures.TryAdd(GetFileName(m.Groups[1].Value), TagName().Replace(sig, t => tags.GetValueOrDefault(t.Value) ?? t.Value));
         }
         return signatures;
+    }
+
+    [GeneratedRegex(@"\b\w+_tag\b")]
+    private static partial Regex TagName();
+
+    [GeneratedRegex(@"^typedef (?:struct|union|class) (\w+_tag) (\w+);$", RegexOptions.Multiline)]
+    private static partial Regex TagTypedef();
+
+    /// The typedef name of every tag struct ("foo_tag" -> "foo") as include/forward.h declares it.
+    static Dictionary<string, string> ReadTagTypedefs()
+    {
+        var path = Path.Combine(Root, "include", "forward.h");
+        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (File.Exists(path))
+            foreach (Match m in TagTypedef().Matches(File.ReadAllText(path)))
+                tags.TryAdd(m.Groups[1].Value, m.Groups[2].Value);
+        return tags;
     }
 
     static string GetSourcePath(Unit unit) => $"src/{unit.Name}.{(unit.Cpp ? "cpp" : "c")}";
@@ -454,21 +476,34 @@ static partial class Configure
         var n = new NinjaWriter(120);
         n.Variable("ninja_required_version", "1.10");
         // "--" keeps dotnet on its fast path, which skips the build when configure.cs is unchanged
-        n.Rule("configure", $"{cfg.Dotnet ?? "dotnet"} configure.cs --", generator: true, description: "configure");
+        n.Rule("configure", $"{cfg.Dotnet ?? "dotnet"} configure.cs --", generator: true, restat: true, description: "configure");
         n.Rule("as", $"{clang} --target=aarch64-none-elf -c -o $out $in", description: "as $in");
         // -nostdinc: the headers are the repo's own
-        n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude $asmdir -MMD -MF $out.d -c -o $out $in",
+        // The PCH holds the headers every unit includes; it is built with the same flags as the units.
+        n.Rule("pch", $"{clang} {Cflags} -nostdinc -Iinclude -x $lang -MMD -MF $out.d -o $out $in",
+               depfile: "$out.d", deps: "gcc", description: "pch $out");
+        n.Rule("cc", $"{clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir -MMD -MF $out.d -c -o $out $in",
                depfile: "$out.d", deps: "gcc", description: "cc $in");
+        // StyleRelay lists the placeholder types already relayed to the IDB; lint reports their uses as warnings.
+        bool relay = File.Exists(Path.Combine(Root, StyleRelay));
+        n.Rule("lint", $"{tools}/lint $in $out --deps $out.d {(relay ? $"--relay {StyleRelay} " : "")}-- {clang} {Cflags} -nostdinc -Iinclude -include-pch $pch $asmdir",
+               depfile: "$out.d", deps: "gcc", description: "lint $in");
         n.Rule("link", $"{tools}/nso link build/main.bin config/symbol_addrs.txt $out.rsp $out",
                rspfile: "$out.rsp", rspfileContent: "$in", description: "link $out");
+        n.Rule("unit", $"{tools}/nso unit build/main.bin config/symbol_addrs.txt $in $out", description: "unit $in");
         n.Rule("check", $"{tools}/nso check build/main.bin $in config/symbol_addrs.txt $out", description: "check $in");
         var configureInputs = new List<string>
         {
             "configure.cs", GetRelativePath(DotnetSettings), $"config/splat.yaml", $"config/symbol_addrs.txt",
         };
         configureInputs.AddRange(GetDotnetTools().Select(GetRelativePath));
+        Directory.CreateDirectory(Path.Combine(Root, "build", "pch"));
+        WriteIfChanged(Path.Combine(Root, "build", "pch", "pch.h"), "#include \"include_asm.h\"\n#include \"forward.h\"\n");
+        n.Build(["build/pch/c.pch"], "pch", ["build/pch/pch.h"], variables: [("lang", "c-header")]);
+        n.Build(["build/pch/cpp.pch"], "pch", ["build/pch/pch.h"], variables: [("lang", "c++-header")]);
         var objs = new List<string>();
         var targets = new List<string>();
+        var lints = new List<string>();
         foreach (var unit in units)
         {
             var asm = $"asm/{unit.Name}.s";
@@ -477,16 +512,24 @@ static partial class Configure
             var source = GetSourcePath(unit);
             objs.Add($"build/{Path.ChangeExtension(source, ".o")}");
             // the depfile does not list the files INCLUDE_ASM pulls in; the split rewrites them with the unit's .s
-            n.Build([objs[^1]], "cc", [source], implicitInputs: [asm],
-                    variables: [("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
+            var pch = source.EndsWith(".cpp") ? "build/pch/cpp.pch" : "build/pch/c.pch";
+            n.Build([objs[^1]], "cc", [source], implicitInputs: [asm, pch],
+                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
+            n.Build([$"build/unit/{unit.Name}.txt"], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
+            n.Build([$"unit-{unit.Name}"], "phony", [$"build/unit/{unit.Name}.txt"]);
+            lints.Add($"build/lint/{unit.Name}.txt");
+            n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, .. relay ? [StyleRelay] : new List<string>()],
+                    variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
+            n.Build([$"lint-{unit.Name}"], "phony", [lints[^1]]);
         }
+        n.Build(["lint"], "phony", lints);
         var text = $"build/text.bin";
         n.Build([text], "link", objs, implicitInputs: [$"{tools}/nso", $"build/main.bin", $"config/symbol_addrs.txt"]);
         var check = $"build/check.txt";
         n.Build([check], "check", [text], implicitInputs: [$"{tools}/nso"]);
         n.Build(["build.ninja"], "configure", [], implicitInputs: configureInputs);
         n.Default([check, .. targets]);
-        File.WriteAllText(Path.Combine(Root, "build.ninja"), n.Text);
+        WriteIfChanged(Path.Combine(Root, "build.ninja"), n.Text);
     }
 
     /// objdiff.json: one unit per TU; the target is the split asm, the base the C object.
@@ -595,7 +638,7 @@ class NinjaWriter(int width)
     public void Variable(string key, string value, int indent = 0) => WriteLine($"{key} = {value}", indent);
 
     public void Rule(string name, string command, string? description = null, string? depfile = null,
-                     bool generator = false, string? deps = null, string? rspfile = null, string? rspfileContent = null)
+                     bool generator = false, bool restat = false, string? deps = null, string? rspfile = null, string? rspfileContent = null)
     {
         WriteLine($"rule {name}");
         Variable("command", command, 1);
@@ -605,6 +648,8 @@ class NinjaWriter(int width)
             Variable("depfile", depfile, 1);
         if (generator)
             Variable("generator", "1", 1);
+        if (restat)
+            Variable("restat", "1", 1);
         if (!string.IsNullOrEmpty(deps))
             Variable("deps", deps, 1);
         if (!string.IsNullOrEmpty(rspfile))

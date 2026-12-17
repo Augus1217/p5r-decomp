@@ -36,13 +36,28 @@ tools/bin/ninja
 This compiles every unit in `src/` with
 
 ```
-clang --target=aarch64-none-elf -O2 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables
+clang --target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57
 ```
 
 and links them with `tools/bin/nso link`, which places each function's section at its address in
 `symbol_addrs.txt` and applies the relocations (GOT relocations resolve to the original GOT slots). Then
 `tools/bin/nso check` compares the code with the original word by word and writes `build/check.txt` on a
 match, else lists the first differing words with the nearest symbol.
+
+### Match tiers
+
+1. Function: `tools/bin/ninja unit-<unit>` (for example `unit-lib/BroadphaseRayTester`) compiles only that unit, links
+   it alone (`nso unit`, relocations resolved against the original addresses) and compares each function's
+   words with the original. It prints `MISMATCH <func>` with the first differing words, or `N of N functions
+   match`, and takes about 0.15 s for a changed unit. `tools/bin/nso unit build/main.bin config/symbol_addrs.txt
+   build/src/<unit>.o out.txt -v` lists every function.
+2. Text: `tools/bin/ninja` links all units and checks the whole `.text` (`build/check.txt`).
+3. Data and rodata, 4. whole image: not built yet (only `.text` is split).
+
+Every unit compiles against a precompiled header per language (`build/pch/{c,cpp}.pch`, from `include_asm.h` and
+`forward.h`) built with the same flags, so codegen is unchanged. Compiles write depfiles, so a header change
+rebuilds only its includers; `forward.h` or `include_asm.h` rebuild everything. configure rewrites a file
+only when its content changes.
 
 A unit's C file starts as a stub that includes its unit header and lists `INCLUDE_ASM(name);` lines, each with
 the IDB prototype as a comment. To decompile a function, replace its line with the C; a C file that is no longer
@@ -57,8 +72,13 @@ IDB export by `tools/headers.cs`:
 tools/bin/headers IDB_JSON include REPORTDIR
 ```
 
-Each type has one flat name that C and C++ share (`btl_Action` for `btl::Action`); C++ classes keep their
-namespaces, bases, virtual methods in vtable order and methods, so mangled names match the binary. A header that
-a C unit includes also compiles as C (the C++ parts are behind `__cplusplus`). Every struct has `SIZE_ASSERT` and
+C++ types use their qualified names (`btl::Package *`, `gfw::SmartPointer<btl::Unit>`, `btl::Order::Turn`) and
+are declared in their namespaces. A C struct `foo_tag` is written as the game declares it,
+`typedef struct foo_tag {...} foo;`, and every use says `foo` (the typedef name comes from the PS3 SW debug ELF
+where it has one, `sw_typedefs.tsv` next to the export). A type with a vtable,
+a base or methods is a C++ `class` with its namespace, `public` base, data members and virtual methods in vtable
+slot order (the destructor pair is one virtual destructor), so the vtable and mangled names match the binary.
+A header that a C unit includes also compiles as C: C++ types are behind `__cplusplus`, and a C declaration that
+uses one has a C form there (a pointer to a C++ class is `void *`, a C++ enum its integer type). Each struct and class has a `/// Size` comment, each member its offset, and `SIZE_ASSERT` and
 `OFFSET_ASSERT` checks against the IDB layout. `include/forward.h` declares every type and holds the enums.
 Functions with C names are declared `extern "C"`. Units in one include cycle share a `<unit>_types.h`.

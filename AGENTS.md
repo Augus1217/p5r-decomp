@@ -46,12 +46,12 @@ restarts; `.agents/scripts/ida_open.sh p5r|sw|eboot` prints the live port, openi
 ## Repo
 
 Build: `dotnet configure.cs` then `tools/bin/ninja` (details in `docs/building.md`). `orig/main` is the exefs NSO
-(a symlink here). `$P5R_LLVM` may point at a local LLVM 11.1.0 (`.agents/scratch/compiler/tc`).
+(a symlink here). `$P5R_LLVM` may point at a local LLVM 11.1.0 (`.agents/ext/llvm/11.1.0`).
 
 * `config/`: `splat.yaml` (units, from `.agents/map/tu/splits.yaml`) and `symbol_addrs.txt` (from
   `.agents/idb/state`). Regenerate both with `dotnet run .agents/scripts/repo/repo_config.cs -- .agents .`.
 * `tools/nso.cs`: `image` (NSO to flat image), `split` (llvm-objdump to asm per unit and per function), `link`
   (places each `.text.<func>` at its symbol address, applies relocations, GOT to the original slots), `check`.
 * `src/<unit>.c|.cpp`: `INCLUDE_ASM` stubs that configure keeps in step; a file with C is left alone.
-* Flags: `--target=aarch64-none-elf -O2 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables`.
+* Flags: `--target=aarch64-none-elf -O3 -fPIC -ffunction-sections -fno-exceptions -fasynchronous-unwind-tables -mcpu=cortex-a57`.
 * Only `.text` is built and checked; rodata and data are not split yet.

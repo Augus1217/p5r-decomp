@@ -90,3 +90,8 @@ jobs:
       - name: Build and check
         if: steps.orig.outputs.available == 'true'
         run: tools/bin/ninja
+
+      # Style rules of tools/lint.cs over every unit with decompiled code (docs/matching.md).
+      - name: Lint
+        if: steps.orig.outputs.available == 'true'
+        run: tools/bin/ninja -k 0 lint
