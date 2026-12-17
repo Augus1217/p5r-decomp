@@ -35,6 +35,8 @@ try
             return 0;
         case "check" when args.Length == 5:
             return Check.Run(args[1], args[2], args[3], args[4]);
+        case "unit" when args.Length == 5 || args.Length == 6:
+            return UnitCheck.Run(args[1], args[2], args[3], args[4], args.Length == 6 && args[5] == "-v");
         default:
             Console.Error.WriteLine("usage: nso image|split|link|check ... (see tools/nso.cs)");
             return 2;
@@ -455,7 +457,7 @@ static class Elf
     }
 }
 
-static class Linker
+static partial class Linker
 {
     enum Reloc : uint
     {
@@ -468,18 +470,33 @@ static class Linker
 
     public static void Run(string imagePath, string symbolsPath, string rspPath, string outPath)
     {
+        var paths = File.ReadAllText(rspPath).Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        var link = Link(imagePath, symbolsPath, paths);
+        if (link.Errors.Count > 0)
+            throw new ToolException(string.Join('\n', link.Errors.Take(20).Select(e => e.Message)
+                .Prepend($"{nameof(Run)}: {link.Errors.Count} relocation errors")));
+        File.WriteAllBytes(outPath, link.Output);
+    }
+
+    public record Placed(long Address, long Size, string Name);
+
+    public record LinkResult(byte[] Output, List<Placed> Sections, List<(long Pc, string Message)> Errors);
+
+    /// Places the objects' code sections and applies their relocations. Relocation errors are listed, not thrown.
+    public static LinkResult Link(string imagePath, string symbolsPath, string[] paths)
+    {
         var image = File.ReadAllBytes(imagePath);
         var text = Image.GetSegment(imagePath, "text");
         var addresses = new Dictionary<string, long>();
         foreach (var (name, address, _) in Symbols.Read(symbolsPath))
             addresses.TryAdd(name, address);
-        var paths = File.ReadAllText(rspPath).Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries);
         var objects = new Elf.Object[paths.Length];
         Parallel.For(0, paths.Length, i => objects[i] = Elf.Read(paths[i]));
         var output = new byte[text.Size];
         // section placement: per object, section index -> address
         var placed = objects.Select(_ => new Dictionary<int, long>()).ToArray();
         var owner = new List<(long Start, long End, string What)>();
+        var sections = new List<Placed>();
         for (int o = 0; o < objects.Length; o++)
         {
             var obj = objects[o];
@@ -488,23 +505,26 @@ static class Linker
                 var sec = obj.Sections[s];
                 if ((sec.Flags & Elf.ExecFlag) == 0 || sec.Size == 0)
                     continue;
-                var sym = obj.Symbols.FirstOrDefault(y => y.Section == s && y.Value == 0 && y.Name != "" && !y.Name.StartsWith('$'))
-                          ?? throw new ToolException($"{nameof(Run)}: {obj.Path}: no symbol at the start of {sec.Name}");
-                if (!addresses.TryGetValue(sym.Name, out long address))
-                    throw new ToolException($"{nameof(Run)}: {obj.Path}: {sym.Name} is not in {symbolsPath}");
+                var starts = obj.Symbols.Where(y => y.Section == s && y.Value == 0 && y.Name != "" && !y.Name.StartsWith('$')).ToList();
+                if (starts.Count == 0)
+                    throw new ToolException($"{nameof(Run)}: {obj.Path}: no symbol at the start of {sec.Name}");
+                long address = 0;
+                var sym = starts.FirstOrDefault(y => TryGetAddress(addresses, y.Name, out address))
+                          ?? throw new ToolException($"{nameof(Run)}: {obj.Path}: {starts[0].Name} is not in {symbolsPath}");
                 if (address + sec.Size > text.Size)
                     throw new ToolException($"{nameof(Run)}: {obj.Path}: {sym.Name} ends past the text segment");
                 placed[o][s] = address;
                 owner.Add((address, address + sec.Size, $"{sym.Name} ({obj.Path})"));
+                sections.Add(new(address, sec.Size, sym.Name));
                 obj.Data.AsSpan((int)sec.Offset, (int)sec.Size).CopyTo(output.AsSpan((int)address));
             }
         }
+        var errors = new List<(long Pc, string Message)>();
         owner.Sort();
         for (int i = 1; i < owner.Count; i++)
             if (owner[i].Start < owner[i - 1].End)
-                throw new ToolException($"{nameof(Run)}: {owner[i].What} overlaps {owner[i - 1].What}");
+                errors.Add((owner[i - 1].Start, $"{owner[i].What} overlaps {owner[i - 1].What} (the function is longer than the original)"));
         var got = Image.ReadGotSlots(image);
-        var errors = new List<string>();
         for (int o = 0; o < objects.Length; o++)
         {
             var obj = objects[o];
@@ -521,28 +541,44 @@ static class Linker
                     long? value = GetSymbolValue(obj, placed[o], sym, addresses);
                     if (value is null)
                     {
-                        errors.Add($"{obj.Path}: undefined {(sym.Name == "" ? obj.Sections[sym.Section].Name : sym.Name)}");
+                        errors.Add((sectionAddress + offset, $"{obj.Path}: undefined {(sym.Name == "" ? obj.Sections[sym.Section].Name : sym.Name)}"));
                         continue;
                     }
                     long pc = sectionAddress + offset;
                     var error = Apply(output, (Reloc)(uint)info, pc, value.Value + addend, got);
                     if (error != null)
-                        errors.Add($"{obj.Path}: 0x{pc:x}: {error}");
+                        errors.Add((pc, $"{obj.Path}: 0x{pc:x}: {error}"));
                 }
             }
         }
-        if (errors.Count > 0)
-            throw new ToolException(string.Join('\n', errors.Take(20).Prepend($"{nameof(Run)}: {errors.Count} relocation errors")));
-        File.WriteAllBytes(outPath, output);
+        return new LinkResult(output, sections, errors);
     }
 
     static long? GetSymbolValue(Elf.Object obj, Dictionary<int, long> placed, Elf.Symbol sym, Dictionary<string, long> addresses)
     {
         if (sym.Section != 0 && placed.TryGetValue(sym.Section, out long address))
             return address + sym.Value;
-        if (sym.Name != "" && addresses.TryGetValue(sym.Name, out address))
+        if (sym.Name != "" && TryGetAddress(addresses, sym.Name, out address))
             return address;
         return null;
+    }
+
+    [GeneratedRegex(@"(?<=\d[A-Za-z_]\w*?)([CD])([12])(?=[EI])")]
+    private static partial Regex StructorKind();
+
+    /// Clang emits a complete-object constructor or destructor (C1, D1) as an alias of the base-object one
+    /// (C2, D2) and calls the base-object one from derived classes; the IDB names one body by either name.
+    static bool TryGetAddress(Dictionary<string, long> addresses, string name, out long address)
+    {
+        if (addresses.TryGetValue(name, out address))
+            return true;
+        foreach (Match m in StructorKind().Matches(name))
+        {
+            var other = name[..m.Index] + m.Groups[1].Value + (m.Groups[2].Value == "1" ? "2" : "1") + name[(m.Index + 2)..];
+            if (addresses.TryGetValue(other, out address))
+                return true;
+        }
+        return false;
     }
 
     static long GetPage(long address) => address & ~0xFFFL;
@@ -643,5 +679,47 @@ static class Check
             Console.Error.WriteLine($"  0x{p:x7} {near}: built {Bytes.U32(built, p):x8}, original {Bytes.U32(image, p):x8}");
         }
         return 1;
+    }
+}
+
+/// Per-function check of one unit's object: the unit is linked alone and each function's words are compared
+/// with the original. Needs no other unit.
+static class UnitCheck
+{
+    public static int Run(string imagePath, string symbolsPath, string objectPath, string outPath, bool verbose)
+    {
+        if (File.Exists(outPath))
+            File.Delete(outPath);
+        var link = Linker.Link(imagePath, symbolsPath, [objectPath]);
+        var image = File.ReadAllBytes(imagePath);
+        var report = new StringBuilder();
+        int matched = 0, failed = 0;
+        foreach (var f in link.Sections.OrderBy(s => s.Address))
+        {
+            var problems = link.Errors.Where(e => e.Pc >= f.Address && e.Pc < f.Address + f.Size).Select(e => e.Message).ToList();
+            var words = new List<string>();
+            for (long p = f.Address; p < f.Address + f.Size; p += 4)
+                if (Bytes.U32(link.Output, p) != Bytes.U32(image, p))
+                    words.Add($"+0x{p - f.Address:x}: built {Bytes.U32(link.Output, p):x8}, original {Bytes.U32(image, p):x8}");
+            if (problems.Count == 0 && words.Count == 0)
+            {
+                matched++;
+                if (verbose)
+                    report.AppendLine($"match    {f.Name}");
+                continue;
+            }
+            failed++;
+            report.AppendLine($"MISMATCH {f.Name}: {words.Count} of {f.Size / 4} words differ");
+            foreach (var line in problems.Concat(words).Take(4))
+                report.AppendLine($"  {line}");
+        }
+        foreach (var e in link.Errors.Where(e => !link.Sections.Any(s => e.Pc >= s.Address && e.Pc < s.Address + s.Size)))
+            report.AppendLine(e.Message);
+        report.AppendLine($"{objectPath}: {matched} of {matched + failed} functions match");
+        Console.Write(report);
+        if (failed > 0)
+            return 1;
+        File.WriteAllText(outPath, report.ToString());
+        return 0;
     }
 }
