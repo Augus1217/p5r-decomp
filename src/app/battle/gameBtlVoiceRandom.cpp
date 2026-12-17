@@ -7,25 +7,47 @@ INCLUDE_ASM(_ZN18gameBtlVoiceRandom14PlayReadyVoiceEPN3btl7PackageE); // void ga
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom15PlayDamageVoiceEPN3btl7PackageEs); // void gameBtlVoiceRandom::PlayDamageVoice(gameBtlVoiceRandom *this, __int64 a2, __int64 a3)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom19PlayDamageVoiceFlagEllc); // __int64 gameBtlVoiceRandom::PlayDamageVoiceFlag(gameBtlVoiceRandom *this, __int64, __int64, char)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom13PlayWeakVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayWeakVoice(gameBtlVoiceRandom *this, __int64 a2)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom6OnIdleEv); // void gameBtlVoiceRandom::OnIdle(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom7OnResetEv); // void gameBtlVoiceRandom::OnReset(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom5OnEndEv); // void gameBtlVoiceRandom::OnEnd(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom8OnCancelEv); // void gameBtlVoiceRandom::OnCancel(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnIdle()
+{
+}
+void gameBtlVoiceRandom::OnReset()
+{
+}
+void gameBtlVoiceRandom::OnEnd()
+{
+}
+void gameBtlVoiceRandom::OnCancel()
+{
+}
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom18PlayAlternateVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayAlternateVoice(gameBtlVoiceRandom *this, btl::Package *)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom6OnSkipEv); // void gameBtlVoiceRandom::OnSkip(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom8OnFinishEv); // void gameBtlVoiceRandom::OnFinish(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnSkip()
+{
+}
+void gameBtlVoiceRandom::OnFinish()
+{
+}
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom15PlayChanceVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayChanceVoice(gameBtlVoiceRandom *this, btl::Package *)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom14PlayChainVoiceEv); // __int64 gameBtlVoiceRandom::PlayChainVoice(gameBtlVoiceRandom *this)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom13PlayDownVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayDownVoice(gameBtlVoiceRandom *this, __int64 a2)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom8OnRetireEv); // void gameBtlVoiceRandom::OnRetire(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnRetire()
+{
+}
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom16PlayForwardVoiceEv); // __int64 gameBtlVoiceRandom::PlayForwardVoice(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom7OnLeaveEv); // void gameBtlVoiceRandom::OnLeave(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnLeave()
+{
+}
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom22PlayAlternateVoiceNextEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayAlternateVoiceNext(gameBtlVoiceRandom *this, btl::Package *)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom19PlayChanceVoiceHighEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayChanceVoiceHigh(gameBtlVoiceRandom *this, __int64 a2)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom18PlayChanceVoiceSubEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayChanceVoiceSub(gameBtlVoiceRandom *this, __int64 a2)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom13PlayLateVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayLateVoice(gameBtlVoiceRandom *this, __int64 a2)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom7OnEnterEv); // void gameBtlVoiceRandom::OnEnter(gameBtlVoiceRandom *this)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom7OnPauseEv); // void gameBtlVoiceRandom::OnPause(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnEnter()
+{
+}
+void gameBtlVoiceRandom::OnPause()
+{
+}
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom12PlayEndVoiceEPN3btl7PackageE); // void gameBtlVoiceRandom::PlayEndVoice(gameBtlVoiceRandom *this, __int64 a2)
 INCLUDE_ASM(_ZN18gameBtlVoiceRandom20TryPlayReactionVoiceEPN3btl7PackageE); // __int64 gameBtlVoiceRandom::TryPlayReactionVoice(gameBtlVoiceRandom *this, btl::Package *)
-INCLUDE_ASM(_ZN18gameBtlVoiceRandom7OnClearEv); // void gameBtlVoiceRandom::OnClear(gameBtlVoiceRandom *this)
+void gameBtlVoiceRandom::OnClear()
+{
+}

@@ -1,18 +1,40 @@
 #include "include_asm.h"
 #include "app/battle/btlMsgSenderGame.h"
 
-INCLUDE_ASM(_ZN16btlMsgSenderGame5ResetEv); // void btlMsgSenderGame::Reset(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame5StartEv); // void btlMsgSenderGame::Start(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame4StopEv); // void btlMsgSenderGame::Stop(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame8ActivateEv); // void btlMsgSenderGame::Activate(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame10DeactivateEv); // void btlMsgSenderGame::Deactivate(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame6NotifyEv); // void btlMsgSenderGame::Notify(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame10NotifyDoneEv); // void btlMsgSenderGame::NotifyDone(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame12NotifyCameraEv); // void btlMsgSenderGame::NotifyCamera(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame13NotifyPrepareEv); // void btlMsgSenderGame::NotifyPrepare(btlVoicePartyMember *this)
+void btlMsgSenderGame::Reset()
+{
+}
+void btlMsgSenderGame::Start()
+{
+}
+void btlMsgSenderGame::Stop()
+{
+}
+void btlMsgSenderGame::Activate()
+{
+}
+void btlMsgSenderGame::Deactivate()
+{
+}
+void btlMsgSenderGame::Notify()
+{
+}
+void btlMsgSenderGame::NotifyDone()
+{
+}
+void btlMsgSenderGame::NotifyCamera()
+{
+}
+void btlMsgSenderGame::NotifyPrepare()
+{
+}
 INCLUDE_ASM(_ZN16btlMsgSenderGame13NotifyIndexedEl); // void btlMsgSenderGame::NotifyIndexed(btlVoicePartyMember *this, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN16btlMsgSenderGame9NotifyEndEv); // void btlMsgSenderGame::NotifyEnd(btlVoicePartyMember *this)
-INCLUDE_ASM(_ZN16btlMsgSenderGame12NotifyResultEv); // void btlMsgSenderGame::NotifyResult(btlVoicePartyMember *this)
+void btlMsgSenderGame::NotifyEnd()
+{
+}
+void btlMsgSenderGame::NotifyResult()
+{
+}
 INCLUDE_ASM(_ZN16btlMsgSenderGame7ExecuteEPN3btl7PackageE); // void btlMsgSenderGame::Execute(btlVoicePartyMember *this, btl::Package *)
 INCLUDE_ASM(_ZN16btlMsgSenderGame12NotifyCancelEPN3btl7PackageE); // void btlMsgSenderGame::NotifyCancel(btlVoicePartyMember *this, __int64 a2)
 INCLUDE_ASM(_ZN16btlMsgSenderGame13NotifyRetreatEPN3btl7PackageE); // void btlMsgSenderGame::NotifyRetreat(btlVoicePartyMember *this, __int64 a2)

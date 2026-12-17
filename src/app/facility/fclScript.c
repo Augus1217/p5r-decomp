@@ -1,11 +1,17 @@
 #include "include_asm.h"
 #include "app/facility/fclScript.h"
 
-INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP); // int fclScript_CALL_WEAPON_SHOP()
+s32 fclScript_CALL_WEAPON_SHOP()
+{
+    return 1;
+}
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_EX); // int fclScript_CALL_WEAPON_SHOP_EX()
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_DATA_LOAD); // __int64 fclScript_CALL_WEAPON_SHOP_DATA_LOAD()
 INCLUDE_ASM(fclScript_CALL_WEAPON_SHOP_END); // __int64 fclScript_CALL_WEAPON_SHOP_END()
-INCLUDE_ASM(fclScript_CALL_ITEM_SHOP); // int fclScript_CALL_ITEM_SHOP()
+s32 fclScript_CALL_ITEM_SHOP()
+{
+    return 1;
+}
 INCLUDE_ASM(fclScript_CALL_ITEM_SHOP_EX); // int fclScript_CALL_ITEM_SHOP_EX()
 INCLUDE_ASM(fclScriptCallItemShop); // __int64 fclScriptCallItemShop()
 INCLUDE_ASM(fclScript_CALL_COMBINE_SHOP); // int fclScript_CALL_COMBINE_SHOP()
@@ -39,6 +45,9 @@ INCLUDE_ASM(fclScript_GET_VINTAGE_SHOP_SELL_NUM); // __int64 fclScript_GET_VINTA
 INCLUDE_ASM(fclScript_CALL_PERSONA_SKILL_CARD_SHOP); // __int64 fclScript_CALL_PERSONA_SKILL_CARD_SHOP()
 INCLUDE_ASM(fclScript_CHECK_HAVE_INCENSE); // __int64 fclScript_CHECK_HAVE_INCENSE()
 INCLUDE_ASM(fclScript_FCL_SET_CUSTOM_TYPE); // __int64 fclScript_FCL_SET_CUSTOM_TYPE()
-INCLUDE_ASM(fclScript_CALL_QUEST_DAYTIME); // int fclScript_CALL_QUEST_DAYTIME()
+s32 fclScript_CALL_QUEST_DAYTIME()
+{
+    return 1;
+}
 INCLUDE_ASM(_ZN12fclMenuPanelD1Ev); // unsigned int *fclMenuPanel::~fclMenuPanel(fclMenuPanel *)
 INCLUDE_ASM(_ZN12fclMenuPanel7ReleaseEv); // unsigned int *fclMenuPanel::Release(fclMenuPanel *this)

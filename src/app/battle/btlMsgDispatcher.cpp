@@ -1,43 +1,123 @@
 #include "include_asm.h"
 #include "app/battle/btlMsgDispatcher.h"
 
-INCLUDE_ASM(_ZN16btlMsgDispatcher5EnterEv); // void btlMsgDispatcher::Enter(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4ExitEv); // void btlMsgDispatcher::Exit(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5PauseEv); // void btlMsgDispatcher::Pause(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6ResumeEv); // void btlMsgDispatcher::Resume(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5BeginEv); // void btlMsgDispatcher::Begin(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher3EndEv); // void btlMsgDispatcher::End(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5StartEv); // void btlMsgDispatcher::Start(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4StopEv); // void btlMsgDispatcher::Stop(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5FrameEv); // void btlMsgDispatcher::Frame(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4TickEv); // void btlMsgDispatcher::Tick(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4SyncEv); // void btlMsgDispatcher::Sync(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5FlushEv); // void btlMsgDispatcher::Flush(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5ClearEv); // void btlMsgDispatcher::Clear(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4OpenEv); // void btlMsgDispatcher::Open(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5CloseEv); // void btlMsgDispatcher::Close(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5ResetEv); // void btlMsgDispatcher::Reset(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4InitEv); // void btlMsgDispatcher::Init(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4LoadEv); // void btlMsgDispatcher::Load(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4SaveEv); // void btlMsgDispatcher::Save(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6AttachEv); // void btlMsgDispatcher::Attach(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6DetachEv); // void btlMsgDispatcher::Detach(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6SelectEv); // void btlMsgDispatcher::Select(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6CancelEv); // void btlMsgDispatcher::Cancel(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher7ConfirmEv); // void btlMsgDispatcher::Confirm(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6AcceptEv); // void btlMsgDispatcher::Accept(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6RejectEv); // void btlMsgDispatcher::Reject(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5RetryEv); // void btlMsgDispatcher::Retry(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4SkipEv); // void btlMsgDispatcher::Skip(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4WaitEv); // void btlMsgDispatcher::Wait(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5ReadyEv); // void btlMsgDispatcher::Ready(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4DoneEv); // void btlMsgDispatcher::Done(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4LockEv); // void btlMsgDispatcher::Lock(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6UnlockEv); // void btlMsgDispatcher::Unlock(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4HideEv); // void btlMsgDispatcher::Hide(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher4ShowEv); // void btlMsgDispatcher::Show(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5CheckEv); // void btlMsgDispatcher::Check(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6NotifyEv); // void btlMsgDispatcher::Notify(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher5QueueEv); // void btlMsgDispatcher::Queue(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6SubmitEv); // void btlMsgDispatcher::Submit(btlMsgDispatcher *this)
-INCLUDE_ASM(_ZN16btlMsgDispatcher6FinishEv); // void btlMsgDispatcher::Finish(btlMsgDispatcher *this)
+void btlMsgDispatcher::Enter()
+{
+}
+void btlMsgDispatcher::Exit()
+{
+}
+void btlMsgDispatcher::Pause()
+{
+}
+void btlMsgDispatcher::Resume()
+{
+}
+void btlMsgDispatcher::Begin()
+{
+}
+void btlMsgDispatcher::End()
+{
+}
+void btlMsgDispatcher::Start()
+{
+}
+void btlMsgDispatcher::Stop()
+{
+}
+void btlMsgDispatcher::Frame()
+{
+}
+void btlMsgDispatcher::Tick()
+{
+}
+void btlMsgDispatcher::Sync()
+{
+}
+void btlMsgDispatcher::Flush()
+{
+}
+void btlMsgDispatcher::Clear()
+{
+}
+void btlMsgDispatcher::Open()
+{
+}
+void btlMsgDispatcher::Close()
+{
+}
+void btlMsgDispatcher::Reset()
+{
+}
+void btlMsgDispatcher::Init()
+{
+}
+void btlMsgDispatcher::Load()
+{
+}
+void btlMsgDispatcher::Save()
+{
+}
+void btlMsgDispatcher::Attach()
+{
+}
+void btlMsgDispatcher::Detach()
+{
+}
+void btlMsgDispatcher::Select()
+{
+}
+void btlMsgDispatcher::Cancel()
+{
+}
+void btlMsgDispatcher::Confirm()
+{
+}
+void btlMsgDispatcher::Accept()
+{
+}
+void btlMsgDispatcher::Reject()
+{
+}
+void btlMsgDispatcher::Retry()
+{
+}
+void btlMsgDispatcher::Skip()
+{
+}
+void btlMsgDispatcher::Wait()
+{
+}
+void btlMsgDispatcher::Ready()
+{
+}
+void btlMsgDispatcher::Done()
+{
+}
+void btlMsgDispatcher::Lock()
+{
+}
+void btlMsgDispatcher::Unlock()
+{
+}
+void btlMsgDispatcher::Hide()
+{
+}
+void btlMsgDispatcher::Show()
+{
+}
+void btlMsgDispatcher::Check()
+{
+}
+void btlMsgDispatcher::Notify()
+{
+}
+void btlMsgDispatcher::Queue()
+{
+}
+void btlMsgDispatcher::Submit()
+{
+}
+void btlMsgDispatcher::Finish()
+{
+}

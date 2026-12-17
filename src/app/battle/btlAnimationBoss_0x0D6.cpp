@@ -11,17 +11,27 @@ INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D67GetFlagEv); // bool btl::animation::Bo
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D68GetIndexEv); // __int64 btl::animation::Boss_0x0D6::GetIndex(btl::animation::Boss_0x0D6 *this)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D610PlayUpdateEbbfff); // __int64 btl::animation::Boss_0x0D6::PlayUpdate(btl::animation::Boss_0x0D6 *this, char, char, long double, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D610IsWaitAnimEv); // bool btl::animation::Boss_0x0D6::IsWaitAnim(btl::animation::Boss_0x0D6 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D67OnResetEv); // void btl::animation::Boss_0x0D6::OnReset(btl::animation::Boss_0x0D6 *this)
+void btl::animation::Boss_0x0D6::OnReset()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D69TestStateEv); // bool btl::animation::Boss_0x0D6::TestState(btl::animation::Boss_0x0D6 *this)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D68PlayLookEcee); // __int64 btl::animation::Boss_0x0D6::PlayLook(btl::animation::Boss_0x0D6 *this, char, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D615IsProvokeActionEv); // bool btl::animation::Boss_0x0D6::IsProvokeAction(btl::animation::Boss_0x0D6 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D612UpdateMotionEv); // void btl::animation::Boss_0x0D6::UpdateMotion(btl::animation::Boss_0x0D6 *this)
+void btl::animation::Boss_0x0D6::UpdateMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D67IsReadyEv); // bool btl::animation::Boss_0x0D6::IsReady(btl::animation::Boss_0x0D6 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D616UpdateIdleMotionEv); // void btl::animation::Boss_0x0D6::UpdateIdleMotion(btl::animation::Boss_0x0D6 *this)
+void btl::animation::Boss_0x0D6::UpdateIdleMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D612IsRecoveringEv); // double btl::animation::Boss_0x0D6::IsRecovering(btl::animation::Boss_0x0D6 *this)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D613ExistsProvokeEv); // bool btl::animation::Boss_0x0D6::ExistsProvoke(btl::animation::Boss_0x0D6 *this)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D65DeathEcceede); // __int64 btl::animation::Boss_0x0D6::Death(btl::animation::Boss_0x0D6 *this, char, char, long double, long double, double, long double)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D612IsDownActionEv); // bool btl::animation::Boss_0x0D6::IsDownAction(btl::animation::Boss_0x0D6 *this)
 INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D616PlayActionMotionEiccPN3gfw4Vec3Ecc); // __int64 btl::animation::Boss_0x0D6::PlayActionMotion(btl::animation::Boss_0x0D6 *this, int, char, char, gfw::Vec3 *scale, char, char)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D616OnAnimationEventEv); // void btl::animation::Boss_0x0D6::OnAnimationEvent(btl::animation::Boss_0x0D6 *this)
-INCLUDE_ASM(_ZN3btl9animation10Boss_0x0D615UpdateAnimationEv); // void btl::animation::Boss_0x0D6::UpdateAnimation(btl::animation::Boss_0x0D6 *this)
+void btl::animation::Boss_0x0D6::OnAnimationEvent()
+{
+}
+void btl::animation::Boss_0x0D6::UpdateAnimation()
+{
+}

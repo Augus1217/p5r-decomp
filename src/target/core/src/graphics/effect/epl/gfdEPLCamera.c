@@ -1,28 +1,38 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLCamera.h"
 
-INCLUDE_ASM(gfdEPLCameraMeshSeek); // void gfdEPLCameraMeshSeek(gfdEPLCamera_tag *pCamera, void *p, unsigned int index, float time)
-INCLUDE_ASM(gfdEPLCameraMeshStreamRead); // void gfdEPLCameraMeshStreamRead(gfdStream_tag *pStream, void *p)
-INCLUDE_ASM(gfdEPLCameraMeshStreamWrite); // int gfdEPLCameraMeshStreamWrite(gfdStream_tag *pStream, void *p)
-INCLUDE_ASM(gfdEPLCameraQuakeSeek); // void gfdEPLCameraQuakeSeek(gfdEPLCamera_tag *pCamera, void *p, unsigned int index, float time)
-INCLUDE_ASM(gfdEPLCameraQuakeStreamRead); // void gfdEPLCameraQuakeStreamRead(gfdStream_tag *pStream, gfdEPLCameraQuakeParams_tag *)
-INCLUDE_ASM(gfdEPLCameraQuakeStreamWrite); // int gfdEPLCameraQuakeStreamWrite(gfdStream_tag *pStream, gfdEPLCameraQuakeParams_tag *)
-INCLUDE_ASM(gfdEPLCameraCreate); // gfdEPLCamera_tag *gfdEPLCameraCreate(unsigned int type, gfdEPLCameraCreateArgs_tag *)
-INCLUDE_ASM(gfdEPLCameraRelease); // void gfdEPLCameraRelease(gfdEPLCamera_tag *pCamera)
-INCLUDE_ASM(gfdEPLCameraClone); // gfdEPLCamera_tag *gfdEPLCameraClone(gfdEPLCamera_tag *pSrc)
-INCLUDE_ASM(gfdEPLCameraUpdate); // void gfdEPLCameraUpdate(gfdEPLCamera_tag *pCamera, float deltaTime)
-INCLUDE_ASM(gfdEPLCameraRender); // void gfdEPLCameraRender(unsigned int prioGrp, gfdEPLCamera_tag *pCamera)
-INCLUDE_ASM(gfdEPLCameraSetTransform); // void gfdEPLCameraSetTransform(gfdEPLCamera_tag *pCamera, _VmathMatrix4 *pMat)
-INCLUDE_ASM(gfdEPLCameraSetScale); // void gfdEPLCameraSetScale(gfdEPLCamera_tag *pCamera, _VmathVector3 *pScl)
-INCLUDE_ASM(gfdEPLCameraSetColor); // void gfdEPLCameraSetColor(gfdEPLCamera_tag *pCamera, unsigned int color)
-INCLUDE_ASM(gfdEPLCameraReset); // void gfdEPLCameraReset(gfdEPLCamera_tag *pCamera)
+void gfdEPLCameraMeshSeek(gfdEPLCamera * s64, void *, u32, f32)
+{
+}
+void gfdEPLCameraMeshStreamRead(gfdStream * s64, void *)
+{
+}
+INCLUDE_ASM(gfdEPLCameraMeshStreamWrite); // int gfdEPLCameraMeshStreamWrite(gfdStream *pStream, void *p)
+void gfdEPLCameraQuakeSeek(gfdEPLCamera * s64, void *, u32, f32)
+{
+}
+INCLUDE_ASM(gfdEPLCameraQuakeStreamRead); // void gfdEPLCameraQuakeStreamRead(gfdStream *pStream, gfdEPLCameraQuakeParams *)
+INCLUDE_ASM(gfdEPLCameraQuakeStreamWrite); // int gfdEPLCameraQuakeStreamWrite(gfdStream *pStream, gfdEPLCameraQuakeParams *)
+INCLUDE_ASM(gfdEPLCameraCreate); // gfdEPLCamera *gfdEPLCameraCreate(unsigned int type, gfdEPLCameraCreateArgs *)
+INCLUDE_ASM(gfdEPLCameraRelease); // void gfdEPLCameraRelease(gfdEPLCamera *pCamera)
+INCLUDE_ASM(gfdEPLCameraClone); // gfdEPLCamera *gfdEPLCameraClone(gfdEPLCamera *pSrc)
+INCLUDE_ASM(gfdEPLCameraUpdate); // void gfdEPLCameraUpdate(gfdEPLCamera *pCamera, float deltaTime)
+void gfdEPLCameraRender(u32 s64, gfdEPLCamera *)
+{
+}
+INCLUDE_ASM(gfdEPLCameraSetTransform); // void gfdEPLCameraSetTransform(gfdEPLCamera *pCamera, _VmathMatrix4 *pMat)
+INCLUDE_ASM(gfdEPLCameraSetScale); // void gfdEPLCameraSetScale(gfdEPLCamera *pCamera, _VmathVector3 *pScl)
+void gfdEPLCameraSetColor(gfdEPLCamera * s64, u32)
+{
+}
+INCLUDE_ASM(gfdEPLCameraReset); // void gfdEPLCameraReset(gfdEPLCamera *pCamera)
 INCLUDE_ASM(gfdEPLCameraGetTypeMax); // unsigned int gfdEPLCameraGetTypeMax()
 INCLUDE_ASM(gfdEPLCameraGetName); // char *gfdEPLCameraGetName(unsigned int type)
-INCLUDE_ASM(gfdEPLCameraSetAsset); // void gfdEPLCameraSetAsset(gfdEPLCamera_tag *pCamera, gfdAsset_tag *pAsset, unsigned int slot)
-INCLUDE_ASM(gfdEPLCameraGetAsset); // gfdAsset_tag *gfdEPLCameraGetAsset(gfdEPLCamera_tag *pCamera, unsigned int slot)
-INCLUDE_ASM(gfdEPLCameraStreamRead); // gfdEPLCamera_tag *gfdEPLCameraStreamRead(gfdStream_tag *pStream)
-INCLUDE_ASM(gfdEPLCameraStreamWrite); // int gfdEPLCameraStreamWrite(gfdStream_tag *pStream, gfdEPLCamera_tag *pCamera)
-INCLUDE_ASM(gfdEPLCameraSetParameter); // void gfdEPLCameraSetParameter(gfdEPLCamera_tag *pCamera, void *pParams)
-INCLUDE_ASM(gfdEPLCameraGetParameter); // __int64 gfdEPLCameraGetParameter(gfdEPLCameraInstance_tag *)
-INCLUDE_ASM(gfdEPLCameraApplyKey); // void gfdEPLCameraApplyKey(gfdEPLCamera_tag *pCamera, void *pKey)
-INCLUDE_ASM(gfdEPLCameraSetDirty); // void gfdEPLCameraSetDirty(gfdEPLCamera_tag *pCamera)
+INCLUDE_ASM(gfdEPLCameraSetAsset); // void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, unsigned int slot)
+INCLUDE_ASM(gfdEPLCameraGetAsset); // gfdAsset *gfdEPLCameraGetAsset(gfdEPLCamera *pCamera, unsigned int slot)
+INCLUDE_ASM(gfdEPLCameraStreamRead); // gfdEPLCamera *gfdEPLCameraStreamRead(gfdStream *pStream)
+INCLUDE_ASM(gfdEPLCameraStreamWrite); // int gfdEPLCameraStreamWrite(gfdStream *pStream, gfdEPLCamera *pCamera)
+INCLUDE_ASM(gfdEPLCameraSetParameter); // void gfdEPLCameraSetParameter(gfdEPLCamera *pCamera, void *pParams)
+INCLUDE_ASM(gfdEPLCameraGetParameter); // __int64 gfdEPLCameraGetParameter(gfdEPLCameraInstance *)
+INCLUDE_ASM(gfdEPLCameraApplyKey); // void gfdEPLCameraApplyKey(gfdEPLCamera *pCamera, void *pKey)
+INCLUDE_ASM(gfdEPLCameraSetDirty); // void gfdEPLCameraSetDirty(gfdEPLCamera *pCamera)

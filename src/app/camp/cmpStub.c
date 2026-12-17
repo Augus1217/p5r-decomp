@@ -1,10 +1,18 @@
 #include "include_asm.h"
 #include "app/camp/cmpStub.h"
 
-INCLUDE_ASM(cmpStubVoidA); // void cmpStubVoidA()
-INCLUDE_ASM(cmpStubVoidB); // void cmpStubVoidB()
-INCLUDE_ASM(cmpStubVoidC); // void cmpStubVoidC()
-INCLUDE_ASM(cmpStubVoidD); // void cmpStubVoidD()
+void cmpStubVoidA()
+{
+}
+void cmpStubVoidB()
+{
+}
+void cmpStubVoidC()
+{
+}
+void cmpStubVoidD()
+{
+}
 INCLUDE_ASM(cmpIsFlagSet); // __int64 cmpIsFlagSet()
 INCLUDE_ASM(cmpGetMenuChangeState); // __int64 cmpGetMenuChangeState()
 INCLUDE_ASM(cmpStubZeroA); // __int64 cmpStubZeroA()

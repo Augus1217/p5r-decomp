@@ -1,43 +1,123 @@
 #include "include_asm.h"
 #include "app/battle/btlFieldBuilder.h"
 
-INCLUDE_ASM(_ZN15btlFieldBuilder10EnsureSlotEv); // void btlFieldBuilder::EnsureSlot(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder13EnsureSlotAltEv); // void btlFieldBuilder::EnsureSlotAlt(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder12SpawnFlaggedEv); // void btlFieldBuilder::SpawnFlagged(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder12ApplyPackageEv); // void btlFieldBuilder::ApplyPackage(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder15CreateMarkedAltEv); // void btlFieldBuilder::CreateMarkedAlt(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder3NopEv); // void btlFieldBuilder::Nop(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder12AddEnemyNodeEv); // void btlFieldBuilder::AddEnemyNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddRandNodeEv); // void btlFieldBuilder::AddRandNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder13AddUniqueNodeEv); // void btlFieldBuilder::AddUniqueNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddModeNodeEv); // void btlFieldBuilder::AddModeNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder4IdleEv); // void btlFieldBuilder::Idle(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder5PauseEv); // void btlFieldBuilder::Pause(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder6ResumeEv); // void btlFieldBuilder::Resume(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder6CancelEv); // void btlFieldBuilder::Cancel(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder6FinishEv); // void btlFieldBuilder::Finish(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder4SkipEv); // void btlFieldBuilder::Skip(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder6CommitEv); // void btlFieldBuilder::Commit(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder5ClearEv); // void btlFieldBuilder::Clear(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddPairNodeEv); // void btlFieldBuilder::AddPairNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder10AddDuoNodeEv); // void btlFieldBuilder::AddDuoNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddOnceNodeEv); // void btlFieldBuilder::AddOnceNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder13AddTripleNodeEv); // void btlFieldBuilder::AddTripleNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder7NewNodeEv); // void btlFieldBuilder::NewNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder15SelectFormationEv); // void btlFieldBuilder::SelectFormation(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddCoinNodeEv); // void btlFieldBuilder::AddCoinNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder10RunActionsEv); // void btlFieldBuilder::RunActions(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder13AddChoiceNodeEv); // void btlFieldBuilder::AddChoiceNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddPickNodeEv); // void btlFieldBuilder::AddPickNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddStepNodeEv); // void btlFieldBuilder::AddStepNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder12ResetAddNodeEv); // void btlFieldBuilder::ResetAddNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder4HoldEv); // void btlFieldBuilder::Hold(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder4WaitEv); // void btlFieldBuilder::Wait(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder5FlushEv); // void btlFieldBuilder::Flush(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder18ResetAddTripleNodeEv); // void btlFieldBuilder::ResetAddTripleNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder15ResetAddNodeSetEv); // void btlFieldBuilder::ResetAddNodeSet(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder16ResetAddNodeKindEv); // void btlFieldBuilder::ResetAddNodeKind(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder14PushSupportMsgEv); // void btlFieldBuilder::PushSupportMsg(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder17PushSupportMsgAltEv); // void btlFieldBuilder::PushSupportMsgAlt(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder11AddFlagNodeEv); // void btlFieldBuilder::AddFlagNode(btlUnitList *this)
-INCLUDE_ASM(_ZN15btlFieldBuilder16ResetAddNodeRandEv); // void btlFieldBuilder::ResetAddNodeRand(btlUnitList *this)
+void btlFieldBuilder::EnsureSlot()
+{
+}
+void btlFieldBuilder::EnsureSlotAlt()
+{
+}
+void btlFieldBuilder::SpawnFlagged()
+{
+}
+void btlFieldBuilder::ApplyPackage()
+{
+}
+void btlFieldBuilder::CreateMarkedAlt()
+{
+}
+void btlFieldBuilder::Nop()
+{
+}
+void btlFieldBuilder::AddEnemyNode()
+{
+}
+void btlFieldBuilder::AddRandNode()
+{
+}
+void btlFieldBuilder::AddUniqueNode()
+{
+}
+void btlFieldBuilder::AddModeNode()
+{
+}
+void btlFieldBuilder::Idle()
+{
+}
+void btlFieldBuilder::Pause()
+{
+}
+void btlFieldBuilder::Resume()
+{
+}
+void btlFieldBuilder::Cancel()
+{
+}
+void btlFieldBuilder::Finish()
+{
+}
+void btlFieldBuilder::Skip()
+{
+}
+void btlFieldBuilder::Commit()
+{
+}
+void btlFieldBuilder::Clear()
+{
+}
+void btlFieldBuilder::AddPairNode()
+{
+}
+void btlFieldBuilder::AddDuoNode()
+{
+}
+void btlFieldBuilder::AddOnceNode()
+{
+}
+void btlFieldBuilder::AddTripleNode()
+{
+}
+void btlFieldBuilder::NewNode()
+{
+}
+void btlFieldBuilder::SelectFormation()
+{
+}
+void btlFieldBuilder::AddCoinNode()
+{
+}
+void btlFieldBuilder::RunActions()
+{
+}
+void btlFieldBuilder::AddChoiceNode()
+{
+}
+void btlFieldBuilder::AddPickNode()
+{
+}
+void btlFieldBuilder::AddStepNode()
+{
+}
+void btlFieldBuilder::ResetAddNode()
+{
+}
+void btlFieldBuilder::Hold()
+{
+}
+void btlFieldBuilder::Wait()
+{
+}
+void btlFieldBuilder::Flush()
+{
+}
+void btlFieldBuilder::ResetAddTripleNode()
+{
+}
+void btlFieldBuilder::ResetAddNodeSet()
+{
+}
+void btlFieldBuilder::ResetAddNodeKind()
+{
+}
+void btlFieldBuilder::PushSupportMsg()
+{
+}
+void btlFieldBuilder::PushSupportMsgAlt()
+{
+}
+void btlFieldBuilder::AddFlagNode()
+{
+}
+void btlFieldBuilder::ResetAddNodeRand()
+{
+}

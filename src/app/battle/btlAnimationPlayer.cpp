@@ -78,7 +78,7 @@ INCLUDE_ASM(_ZN3btl9animation6Player8DownWaitEccede); // __int64 btl::animation:
 INCLUDE_ASM(_ZN3btl9animation6Player7StandUpEcee); // __int64 btl::animation::Player::StandUp(btl::animation::Player *this, char a2, long double a3, long double a4)
 INCLUDE_ASM(_ZN3btl9animation6Player9IsStandUpEv); // bool btl::animation::Player::IsStandUp(btl::animation::Player *this)
 INCLUDE_ASM(_ZN3btl9animation6Player6MoveToEcPN3gfw4Vec3Eee); // __int64 btl::animation::Player::MoveTo(btl::animation::Player *this, char a2, gfw::Vec3 *a3, long double a4, long double a5)
-INCLUDE_ASM(_ZN3btl9animation6Player8IsMoveToEv); // bool btl::animation::Player::vf80(btl::animation::Player *this)
+INCLUDE_ASM(_ZN3btl9animation6Player8IsMoveToEv); // bool btl::animation::Player::IsMoveTo(btl::animation::Player *this)
 INCLUDE_ASM(_ZN3btl9animation6Player6AppearEcee); // __int64 btl::animation::Player::Appear(btl::animation::Player *this, char a2, long double a3, long double a4)
 INCLUDE_ASM(_ZN3btl9animation6Player9DisappearEcee); // __int64 btl::animation::Player::Disappear(btl::animation::Player *this, char a2, long double a3, long double a4)
 INCLUDE_ASM(_ZN3btl9animation6Player5EmoteEcee); // __int64 btl::animation::Player::Emote(btl::animation::Player *this, char a2, long double a3, long double a4)
@@ -92,7 +92,7 @@ INCLUDE_ASM(_ZN3btl9animation6Player6IsBusyEv); // bool btl::animation::Player::
 INCLUDE_ASM(_ZN3btl9animation6Player11PlayDamagedEc); // void btl::animation::Player::PlayDamaged(btl::animation::Player *this, char a2)
 INCLUDE_ASM(_ZN3btl9animation6Player9IsDamagedEv); // bool btl::animation::Player::IsDamaged(btl::animation::Player *this)
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayDownEc); // void btl::animation::Player::PlayDown(btl::animation::Player *this, char a2)
-INCLUDE_ASM(_ZN3btl9animation6Player20IsTacticsPrepareWaitEv); // bool btl::animation::Player::vf94(btl::animation::Player *this)
+INCLUDE_ASM(_ZN3btl9animation6Player20IsTacticsPrepareWaitEv); // bool btl::animation::Player::IsTacticsPrepareWait(btl::animation::Player *this)
 INCLUDE_ASM(_ZN3btl9animation6Player8PlayDeadEc); // void btl::animation::Player::PlayDead(btl::animation::Player *this, char a2)
 INCLUDE_ASM(_ZN3btl9animation6Player6IsDeadEv); // bool btl::animation::Player::IsDead(btl::animation::Player *this)
 INCLUDE_ASM(_ZN3btl9animation6Player13PlayKnockDownEc); // __int64 btl::animation::Player::PlayKnockDown(btl::animation::Player *this, char a2)
@@ -144,8 +144,12 @@ INCLUDE_ASM(_ZN3btl9animation6Player14IsDamageMotionEv); // bool btl::animation:
 INCLUDE_ASM(_ZN3btl9animation6Player19PlayKnockbackMotionEc); // __int64 btl::animation::Player::PlayKnockbackMotion(btl::animation::Player *this, char a2)
 INCLUDE_ASM(_ZN3btl9animation6Player16PlaySummonMotionEc); // __int64 btl::animation::Player::PlaySummonMotion(btl::animation::Player *this, char a2)
 INCLUDE_ASM(_ZN3btl9animation6Player9FaceResetEfc); // void btl::animation::Player::FaceReset(btl::animation::Player *this, long double blend, char override)
-INCLUDE_ASM(_ZN3btl9animation6Player10FaceUpdateEv); // void btl::animation::Player::FaceUpdate(btl::animation::Player *this)
-INCLUDE_ASM(_ZN3btl9animation6Player14ResetFaceFlagBEv); // void btl::animation::Player::ResetFaceFlagB(btl::animation::Player *this)
+void btl::animation::Player::FaceUpdate()
+{
+}
+void btl::animation::Player::ResetFaceFlagB()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation6Player10SetFaceEyeEcdddd); // __int64 btl::animation::Player::SetFaceEye(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceMouthEcdddd); // __int64 btl::animation::Player::SetFaceMouth(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player11SetFaceBrowEcdddd); // __int64 btl::animation::Player::SetFaceBrow(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
@@ -160,8 +164,12 @@ INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceRotateEcdddd); // __int64 btl::anim
 INCLUDE_ASM(_ZN3btl9animation6Player12SetFaceShakeEcdddd); // __int64 btl::animation::Player::SetFaceShake(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceTargetEcdddd); // __int64 btl::animation::Player::SetFaceTarget(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player13SetFaceWeightEcdddd); // __int64 btl::animation::Player::SetFaceWeight(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
-INCLUDE_ASM(_ZN3btl9animation6Player10StopMotionEv); // void btl::animation::Player::StopMotion(btl::animation::Player *this)
-INCLUDE_ASM(_ZN3btl9animation6Player11ResetMotionEv); // void btl::animation::Player::ResetMotion(btl::animation::Player *this)
+void btl::animation::Player::StopMotion()
+{
+}
+void btl::animation::Player::ResetMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionIEcdddd); // __int64 btl::animation::Player::PlayExtraMotionI(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionJEbeeee); // __int64 btl::animation::Player::PlayExtraMotionJ(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionKEbeeee); // __int64 btl::animation::Player::PlayExtraMotionK(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
@@ -173,5 +181,7 @@ INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionPEbeeee); // __int64 btl::a
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionQEbeeee); // __int64 btl::animation::Player::PlayExtraMotionQ(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionREbeeee); // __int64 btl::animation::Player::PlayExtraMotionR(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
 INCLUDE_ASM(_ZN3btl9animation6Player16PlayExtraMotionSEbeeee); // __int64 btl::animation::Player::PlayExtraMotionS(btl::animation::Player *this, char a2, long double a3, long double a4, long double a5, long double a6)
-INCLUDE_ASM(_ZN3btl9animation6Player12UpdateMotionEv); // void btl::animation::Player::UpdateMotion(btl::animation::Player *this)
+void btl::animation::Player::UpdateMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation6Player22UpdateMotionControllerEv); // __int64 btl::animation::Player::UpdateMotionController(btl::animation::Player *this)

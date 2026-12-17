@@ -21,26 +21,40 @@ INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayAttackMotionEce); // __int64 btl
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsAttackStateEv); // bool btl::animation::EnemyPlayer::IsAttackState(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation5Enemy11ResetMotionEv); // void btl::animation::Enemy::ResetMotion(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsDownStateEv); // bool btl::animation::EnemyPlayer::IsDownState(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13PrepareAttackEv); // void btl::animation::EnemyPlayer::PrepareAttack(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PrepareAttack()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18IsSpecialMoveStateEv); // bool btl::animation::EnemyPlayer::IsSpecialMoveState(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlaySpecialMoveEv); // void btl::animation::EnemyPlayer::PlaySpecialMove(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlaySpecialMove()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14IsCounterStateEv); // __int64 btl::animation::EnemyPlayer::IsCounterState(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlayCounterMoveEv); // void btl::animation::EnemyPlayer::PlayCounterMove(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayCounterMove()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayWeaponMotionEefelcc); // __int64 btl::animation::EnemyPlayer::PlayWeaponMotion(btl::animation::EnemyPlayer *this, long double, float, long double, __int64, char, char)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsWeaponStateEv); // bool btl::animation::EnemyPlayer::IsWeaponState(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13GetTrackFrameEv); // __int64 btl::animation::EnemyPlayer::GetTrackFrame(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14GetMotionScaleEv); // double btl::animation::EnemyPlayer::GetMotionScale(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayMoveMotionEcPN3gfw4Vec3Eee); // __int64 btl::animation::EnemyPlayer::PlayMoveMotion(btl::animation::EnemyPlayer *this, char a2, gfw::Vec3 *a3, long double a4, long double a5)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsMoveStateEv); // bool btl::animation::EnemyPlayer::IsMoveState(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11OnMoveStartEv); // void btl::animation::EnemyPlayer::OnMoveStart(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::OnMoveStart()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12GetMoveSpeedEv); // float btl::animation::EnemyPlayer::GetMoveSpeed(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9OnMoveEndEv); // void btl::animation::EnemyPlayer::OnMoveEnd(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::OnMoveEnd()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12GetMoveFrameEv); // double btl::animation::EnemyPlayer::GetMoveFrame(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsMoveLoopEv); // __int64 btl::animation::EnemyPlayer::IsMoveLoop(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayDamageMotionEcee); // __int64 btl::animation::EnemyPlayer::PlayDamageMotion(btl::animation::EnemyPlayer *this, char, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsDamageStateEv); // bool btl::animation::EnemyPlayer::IsDamageState(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayDownMotionEv); // void btl::animation::EnemyPlayer::PlayDownMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayRiseMotionEv); // void btl::animation::EnemyPlayer::PlayRiseMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDownMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlayRiseMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6IsDownEv); // __int64 btl::animation::EnemyPlayer::IsDown(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer3RunElce); // __int64 btl::animation::EnemyPlayer::Run(btl::animation::EnemyPlayer *this, __int64, char, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7StopRunEv); // __int64 btl::animation::EnemyPlayer::StopRun(btl::animation::EnemyPlayer *this)
@@ -50,128 +64,288 @@ INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10SkillBeginEcff); // __int64 btl::ani
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsSkillBeginEv); // bool btl::animation::EnemyPlayer::IsSkillBegin(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10SkillChantEcff); // __int64 btl::animation::EnemyPlayer::SkillChant(btl::animation::EnemyPlayer *this, char, long double, float)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsSkillChantEv); // bool btl::animation::EnemyPlayer::IsSkillChant(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16SkillChantReturnEc); // void btl::animation::EnemyPlayer::SkillChantReturn(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::SkillChantReturn(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9SkillShotEcff); // __int64 btl::animation::EnemyPlayer::SkillShot(btl::animation::EnemyPlayer *this, char, long double, float)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsSkillShotEv); // bool btl::animation::EnemyPlayer::IsSkillShot(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9SkillWaitEcff); // __int64 btl::animation::EnemyPlayer::SkillWait(btl::animation::EnemyPlayer *this, char, long double, float)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11IsSkillWaitEv); // bool btl::animation::EnemyPlayer::IsSkillWait(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8SkillEndEcff); // __int64 btl::animation::EnemyPlayer::SkillEnd(btl::animation::EnemyPlayer *this, char, long double, float)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7SpecialEc); // void btl::animation::EnemyPlayer::Special(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::Special(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsSpecialEv); // __int64 btl::animation::EnemyPlayer::IsSpecial(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15SkillChantStartEv); // void btl::animation::EnemyPlayer::SkillChantStart(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::SkillChantStart()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer17IsSkillChantStartEv); // __int64 btl::animation::EnemyPlayer::IsSkillChantStart(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7ProvokeEccff); // __int64 btl::animation::EnemyPlayer::Provoke(btl::animation::EnemyPlayer *this, char, char, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsProvokeEv); // bool btl::animation::EnemyPlayer::IsProvoke(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13ExistsProvokeEv); // __int64 btl::animation::EnemyPlayer::ExistsProvoke(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10ProvokeEndEv); // void btl::animation::EnemyPlayer::ProvokeEnd(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::ProvokeEnd()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsProvokeEndEv); // __int64 btl::animation::EnemyPlayer::IsProvokeEnd(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer5DeathEccff); // __int64 btl::animation::EnemyPlayer::Death(btl::animation::EnemyPlayer *this, char, char, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7IsDeathEv); // __int64 btl::animation::EnemyPlayer::IsDeath(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7RevivalEcff); // void btl::animation::EnemyPlayer::Revival(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer5PanicEcff); // void btl::animation::EnemyPlayer::Panic(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6EscapeEcff); // void btl::animation::EnemyPlayer::Escape(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9SurrenderEccff); // void btl::animation::EnemyPlayer::Surrender(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::Revival(char, float, float)
+{
+}
+void btl::animation::EnemyPlayer::Panic(char, float, float)
+{
+}
+void btl::animation::EnemyPlayer::Escape(char, float, float)
+{
+}
+void btl::animation::EnemyPlayer::Surrender(char, char, float, float)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer5DodgeElceede); // __int64 btl::animation::EnemyPlayer::Dodge(btl::animation::EnemyPlayer *this, __int64, char, long double, long double, double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9StopDodgeEv); // __int64 btl::animation::EnemyPlayer::StopDodge(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8DownWaitEccfff); // __int64 btl::animation::EnemyPlayer::DownWait(btlAnimationUnitObject_tag *, char, char, long double, double, long double)
+INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8DownWaitEccfff); // __int64 btl::animation::EnemyPlayer::DownWait(btlAnimationUnitObject *, char, char, long double, double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7StandUpEcee); // __int64 btl::animation::EnemyPlayer::StandUp(btl::animation::EnemyPlayer *this, char, long double, long double)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsStandUpEv); // bool btl::animation::EnemyPlayer::IsStandUp(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6MoveToEcPN3gfw4Vec3Eee); // __int64 btl::animation::EnemyPlayer::MoveTo(btl::animation::EnemyPlayer *this, char a2, gfw::Vec3 *a3, long double a4, long double a5)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7IsDodgeEv); // bool btl::animation::EnemyPlayer::IsDodge(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6AppearEv); // void btl::animation::EnemyPlayer::Appear(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9DisappearEv); // void btl::animation::EnemyPlayer::Disappear(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer5EmoteEv); // void btl::animation::EnemyPlayer::Emote(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlayStandbyEv); // void btl::animation::EnemyPlayer::PlayStandby(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlayGuardEv); // void btl::animation::EnemyPlayer::PlayGuard(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlayEvadeEcee); // void btl::animation::EnemyPlayer::PlayEvade(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7PlayHitEc); // void btl::animation::EnemyPlayer::PlayHit(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10PlayAttackEccee); // void btl::animation::EnemyPlayer::PlayAttack(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8SetBlendEee); // void btl::animation::EnemyPlayer::SetBlend(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::Appear()
+{
+}
+void btl::animation::EnemyPlayer::Disappear()
+{
+}
+void btl::animation::EnemyPlayer::Emote()
+{
+}
+void btl::animation::EnemyPlayer::PlayStandby()
+{
+}
+void btl::animation::EnemyPlayer::PlayGuard()
+{
+}
+void btl::animation::EnemyPlayer::PlayEvade(char, long double, long double)
+{
+}
+void btl::animation::EnemyPlayer::PlayHit(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayAttack(char, char, long double, long double)
+{
+}
+void btl::animation::EnemyPlayer::SetBlend(long double, long double)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6IsBusyEv); // __int64 btl::animation::EnemyPlayer::IsBusy(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlayDamagedEv); // void btl::animation::EnemyPlayer::PlayDamaged(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDamaged()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsDamagedEv); // __int64 btl::animation::EnemyPlayer::IsDamaged(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayDownEv); // void btl::animation::EnemyPlayer::PlayDown(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDown()
+{
+}
 INCLUDE_ASM(_ZN18btlAnimationAction6IsDownEv); // __int64 btlAnimationAction::IsDown(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayDeadEv); // void btl::animation::EnemyPlayer::PlayDead(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDead()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer6IsDeadEv); // __int64 btl::animation::EnemyPlayer::IsDead(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13PlayKnockDownEc); // void btl::animation::EnemyPlayer::PlayKnockDown(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayKnockDown(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsKnockedDownEv); // __int64 btl::animation::EnemyPlayer::IsKnockedDown(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlayVictoryEc); // void btl::animation::EnemyPlayer::PlayVictory(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayVictory(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsVictoryEv); // __int64 btl::animation::EnemyPlayer::IsVictory(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayStunEv); // void btl::animation::EnemyPlayer::PlayStun(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayStun()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9IsStunnedEv); // bool btl::animation::EnemyPlayer::IsStunned(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8IsMovingEv); // __int64 btl::animation::EnemyPlayer::IsMoving(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7PlayRunEv); // void btl::animation::EnemyPlayer::PlayRun(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayIdleEc); // void btl::animation::EnemyPlayer::PlayIdle(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10PlayChargeEc); // void btl::animation::EnemyPlayer::PlayCharge(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlayTauntEv); // void btl::animation::EnemyPlayer::PlayTaunt(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlaySkillEv); // void btl::animation::EnemyPlayer::PlaySkill(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayItemEv); // void btl::animation::EnemyPlayer::PlayItem(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayRun()
+{
+}
+void btl::animation::EnemyPlayer::PlayIdle(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayCharge(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayTaunt()
+{
+}
+void btl::animation::EnemyPlayer::PlaySkill()
+{
+}
+void btl::animation::EnemyPlayer::PlayItem()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsChargingEv); // __int64 btl::animation::EnemyPlayer::IsCharging(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsDownWaitEv); // __int64 btl::animation::EnemyPlayer::IsDownWait(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsTauntingEv); // __int64 btl::animation::EnemyPlayer::IsTaunting(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsPersonaCallEv); // __int64 btl::animation::EnemyPlayer::IsPersonaCall(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7IsSkillEv); // __int64 btl::animation::EnemyPlayer::IsSkill(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlaySupportEv); // void btl::animation::EnemyPlayer::PlaySupport(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlayCounterEcee); // void btl::animation::EnemyPlayer::PlayCounter(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlayCheerEc); // void btl::animation::EnemyPlayer::PlayCheer(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11PlayRecoverEc); // void btl::animation::EnemyPlayer::PlayRecover(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9PlayReactEc); // void btl::animation::EnemyPlayer::PlayReact(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10PlayDefeatEc); // void btl::animation::EnemyPlayer::PlayDefeat(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlaySupport()
+{
+}
+void btl::animation::EnemyPlayer::PlayCounter(char, long double, long double)
+{
+}
+void btl::animation::EnemyPlayer::PlayCheer(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayRecover(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayReact(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayDefeat(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10IsDefeatedEv); // __int64 btl::animation::EnemyPlayer::IsDefeated(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN18btlAnimationAction15GetMotionLengthEv); // double btlAnimationAction::GetMotionLength(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8PlayPoseEv); // void btl::animation::EnemyPlayer::PlayPose(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayIdleMotionEv); // void btl::animation::EnemyPlayer::PlayIdleMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayWaitMotionEv); // void btl::animation::EnemyPlayer::PlayWaitMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayPose()
+{
+}
+void btl::animation::EnemyPlayer::PlayIdleMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlayWaitMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsIdleMotionEv); // __int64 btl::animation::EnemyPlayer::IsIdleMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayMoveMotionEv); // void btl::animation::EnemyPlayer::PlayMoveMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayTurnMotionEv); // void btl::animation::EnemyPlayer::PlayTurnMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18PlayTurnBackMotionEv); // void btl::animation::EnemyPlayer::PlayTurnBackMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayStepMotionEv); // void btl::animation::EnemyPlayer::PlayStepMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayMoveMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlayTurnMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlayTurnBackMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlayStepMotion()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18IsIdleMotionActiveEv); // __int64 btl::animation::EnemyPlayer::IsIdleMotionActive(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlayDamageMotionEc); // void btl::animation::EnemyPlayer::PlayDamageMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14PlayDownMotionEc); // void btl::animation::EnemyPlayer::PlayDownMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlayGuardMotionEc); // void btl::animation::EnemyPlayer::PlayGuardMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlayEvadeMotionEc); // void btl::animation::EnemyPlayer::PlayEvadeMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer15PlaySkillMotionEcPN3gfw4Vec3E); // void btl::animation::EnemyPlayer::PlaySkillMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDamageMotion(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayDownMotion(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayGuardMotion(char)
+{
+}
+void btl::animation::EnemyPlayer::PlayEvadeMotion(char)
+{
+}
+void btl::animation::EnemyPlayer::PlaySkillMotion(char, gfw::Vec3*)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsSkillMotionEv); // __int64 btl::animation::EnemyPlayer::IsSkillMotion(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13PlayMotionSetElccPN3gfw4Vec3Ecc); // __int64 btl::animation::EnemyPlayer::PlayMotionSet(btl::animation::EnemyPlayer *this, __int64, char, char, gfw::Vec3 *scale, char, char)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer18PlayDownLoopMotionEc); // void btl::animation::EnemyPlayer::PlayDownLoopMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDownLoopMotion(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsDownMotionEv); // __int64 btl::animation::EnemyPlayer::IsDownMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer20PlayDamageLoopMotionEc); // void btl::animation::EnemyPlayer::PlayDamageLoopMotion(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayDamageLoopMotion(char)
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer14IsDamageMotionEv); // __int64 btl::animation::EnemyPlayer::IsDamageMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19PlayKnockbackMotionEc); // void btl::animation::EnemyPlayer::PlayKnockbackMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer16PlaySummonMotionEv); // void btl::animation::EnemyPlayer::PlaySummonMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9FaceResetEfc); // void btl::animation::EnemyPlayer::FaceReset(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10FaceUpdateEv); // void btl::animation::EnemyPlayer::FaceUpdate(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer8FaceStopEv); // void btl::animation::EnemyPlayer::FaceStop(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10SetFaceEyeEv); // void btl::animation::EnemyPlayer::SetFaceEye(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12SetFaceMouthEv); // void btl::animation::EnemyPlayer::SetFaceMouth(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11SetFaceBrowEv); // void btl::animation::EnemyPlayer::SetFaceBrow(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12SetFaceBlinkEv); // void btl::animation::EnemyPlayer::SetFaceBlink(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::PlayKnockbackMotion(char)
+{
+}
+void btl::animation::EnemyPlayer::PlaySummonMotion()
+{
+}
+void btl::animation::EnemyPlayer::FaceReset(float, char)
+{
+}
+void btl::animation::EnemyPlayer::FaceUpdate()
+{
+}
+void btl::animation::EnemyPlayer::FaceStop()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceEye()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceMouth()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceBrow()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceBlink()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13IsMotionReadyEv); // __int64 btl::animation::EnemyPlayer::IsMotionReady(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11SetFaceLookEv); // void btl::animation::EnemyPlayer::SetFaceLook(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13SetFaceOffsetEv); // void btl::animation::EnemyPlayer::SetFaceOffset(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11SetFaceFlagEv); // void btl::animation::EnemyPlayer::SetFaceFlag(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12SetFaceScaleEv); // void btl::animation::EnemyPlayer::SetFaceScale(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11SetFaceTiltEv); // void btl::animation::EnemyPlayer::SetFaceTilt(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13SetFaceRotateEcdddd); // void btl::animation::EnemyPlayer::SetFaceRotate(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12SetFaceShakeEcdddd); // void btl::animation::EnemyPlayer::SetFaceShake(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13SetFaceTargetEcdddd); // void btl::animation::EnemyPlayer::SetFaceTarget(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer13SetFaceWeightEcdddd); // void btl::animation::EnemyPlayer::SetFaceWeight(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10StopMotionEv); // void btl::animation::EnemyPlayer::StopMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer11ResetMotionEv); // void btl::animation::EnemyPlayer::ResetMotion(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialAEv); // void btl::animation::EnemyPlayer::PlaySpecialA(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialBEv); // void btl::animation::EnemyPlayer::PlaySpecialB(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialCEv); // void btl::animation::EnemyPlayer::PlaySpecialC(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialDEv); // void btl::animation::EnemyPlayer::PlaySpecialD(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialEEv); // void btl::animation::EnemyPlayer::PlaySpecialE(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialFEv); // void btl::animation::EnemyPlayer::PlaySpecialF(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialGEv); // void btl::animation::EnemyPlayer::PlaySpecialG(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialHEv); // void btl::animation::EnemyPlayer::PlaySpecialH(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialIEv); // void btl::animation::EnemyPlayer::PlaySpecialI(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialJEv); // void btl::animation::EnemyPlayer::PlaySpecialJ(btl::animation::EnemyPlayer *this)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12PlaySpecialKEv); // void btl::animation::EnemyPlayer::PlaySpecialK(btl::animation::EnemyPlayer *this)
+void btl::animation::EnemyPlayer::SetFaceLook()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceOffset()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceFlag()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceScale()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceTilt()
+{
+}
+void btl::animation::EnemyPlayer::SetFaceRotate(char, double, double, double, double)
+{
+}
+void btl::animation::EnemyPlayer::SetFaceShake(char, double, double, double, double)
+{
+}
+void btl::animation::EnemyPlayer::SetFaceTarget(char, double, double, double, double)
+{
+}
+void btl::animation::EnemyPlayer::SetFaceWeight(char, double, double, double, double)
+{
+}
+void btl::animation::EnemyPlayer::StopMotion()
+{
+}
+void btl::animation::EnemyPlayer::ResetMotion()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialA()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialB()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialC()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialD()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialE()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialF()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialG()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialH()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialI()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialJ()
+{
+}
+void btl::animation::EnemyPlayer::PlaySpecialK()
+{
+}
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19UpdateMoveAnimationEfff); // __int64 btl::animation::EnemyPlayer::UpdateMoveAnimation(btl::animation::EnemyPlayer *this, long double, float, float)
-INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19EnsureIdleAnimationEv); // gfdAnimController_tag *btl::animation::EnemyPlayer::EnsureIdleAnimation(btl::animation::EnemyPlayer *this)
+INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer19EnsureIdleAnimationEv); // gfdAnimController *btl::animation::EnemyPlayer::EnsureIdleAnimation(btl::animation::EnemyPlayer *this)
 INCLUDE_ASM(_ZN3btl9animation11EnemyCommon6IsDeadEv); // __int64 btl::animation::EnemyCommon::IsDead(btl::animation::EnemyPlayer *this)

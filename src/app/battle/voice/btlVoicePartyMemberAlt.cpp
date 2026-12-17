@@ -8,23 +8,37 @@ INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlaySkillVoiceEPN3btl7PackageEs); // vo
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt21PlaySkillVoiceFlaggedEllc); // __int64 btlVoicePartyMemberAlt::PlaySkillVoiceFlagged(btlVoicePartyMemberAlt *this, __int64, __int64, char)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt15PlayDamageVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayDamageVoice(btlVoicePartyMemberAlt *this, __int64 a2)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt20PlayHeavyDamageVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayHeavyDamageVoice(btlVoicePartyMemberAlt *this, __int64 a2)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt9OnTurnEndEv); // void btlVoicePartyMemberAlt::OnTurnEnd(btlVoicePartyMemberAlt *this)
+void btlVoicePartyMemberAlt::OnTurnEnd()
+{
+}
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt17PlayCriticalVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayCriticalVoice(btlVoicePartyMemberAlt *this, __int64 a2)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt16PlayWeakHitVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayWeakHitVoice(btlVoicePartyMemberAlt *this, __int64 a2)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayEvadeVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayEvadeVoice(btlVoicePartyMemberAlt *this, btl::Package *)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt11OnActionEndEv); // void btlVoicePartyMemberAlt::OnActionEnd(btlVoicePartyMemberAlt *this)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt12OnCounterEndEv); // void btlVoicePartyMemberAlt::OnCounterEnd(btlVoicePartyMemberAlt *this)
+void btlVoicePartyMemberAlt::OnActionEnd()
+{
+}
+void btlVoicePartyMemberAlt::OnCounterEnd()
+{
+}
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt15PlayAttackVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayAttackVoice(btlVoicePartyMemberAlt *this, btl::Package *)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayDodgeVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayDodgeVoice(btlVoicePartyMemberAlt *this, btl::Package *)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt18PlayTechnicalVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayTechnicalVoice(btlVoicePartyMemberAlt *this, __int64 a2)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14OnKnockdownEndEv); // void btlVoicePartyMemberAlt::OnKnockdownEnd(btlVoicePartyMemberAlt *this)
+void btlVoicePartyMemberAlt::OnKnockdownEnd()
+{
+}
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayGuardVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayGuardVoice(btlVoicePartyMemberAlt *this, __int64 a2)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt16PlayAilmentVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayAilmentVoice(btlVoicePartyMemberAlt *this, btl::Package *)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayMagicVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayMagicVoice(btlVoicePartyMemberAlt *this, btl::Package *)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt16PlayRecoverVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayRecoverVoice(btlVoicePartyMemberAlt *this, btl::Package *)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt15PlayRescueVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayRescueVoice(btlVoicePartyMemberAlt *this, __int64 a2)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt9OnDownEndEv); // void btlVoicePartyMemberAlt::OnDownEnd(btlVoicePartyMemberAlt *this)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt8OnWakeUpEv); // void btlVoicePartyMemberAlt::OnWakeUp(btlVoicePartyMemberAlt *this)
+void btlVoicePartyMemberAlt::OnDownEnd()
+{
+}
+void btlVoicePartyMemberAlt::OnWakeUp()
+{
+}
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt14PlayLowHpVoiceEPN3btl7PackageE); // void btlVoicePartyMemberAlt::PlayLowHpVoice(btlVoicePartyMemberAlt *this, __int64 a2)
 INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt16TryPlayIdleVoiceEPN3btl7PackageE); // __int64 btlVoicePartyMemberAlt::TryPlayIdleVoice(btlVoicePartyMemberAlt *this, btl::Package *)
-INCLUDE_ASM(_ZN22btlVoicePartyMemberAlt11OnBattleEndEv); // void btlVoicePartyMemberAlt::OnBattleEnd(btlVoicePartyMemberAlt *this)
+void btlVoicePartyMemberAlt::OnBattleEnd()
+{
+}

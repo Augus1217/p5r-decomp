@@ -1,31 +1,95 @@
 #include "include_asm.h"
 #include "app/battle/gameBtlVoiceNone.h"
+#include "app/battle/btlSoundBoss.h"
 
 INCLUDE_ASM(_ZN16gameBtlVoiceNoneD0Ev); // void gameBtlVoiceNone::~gameBtlVoiceNone(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceActionEv); // void gameBtlVoiceNone::PlayVoiceAction(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceDamageEv); // void gameBtlVoiceNone::PlayVoiceDamage(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone14PlayVoiceSkillEv); // void gameBtlVoiceNone::PlayVoiceSkill(gameBtlVoiceNone *this)
+void gameBtlVoiceNone::PlayVoiceAction()
+{
+}
+void gameBtlVoiceNone::PlayVoiceDamage()
+{
+}
+void gameBtlVoiceNone::PlayVoiceSkill()
+{
+}
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSkillExEllc); // __int64 gameBtlVoiceNone::PlayVoiceSkillEx(gameBtlVoiceNone *this, __int64, __int64, char)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone17PlayVoiceCriticalEv); // void gameBtlVoiceNone::PlayVoiceCritical(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone13PlayVoiceWeakEv); // void gameBtlVoiceNone::PlayVoiceWeak(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone14PlayVoiceGuardEv); // void gameBtlVoiceNone::PlayVoiceGuard(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone14PlayVoiceDodgeEv); // void gameBtlVoiceNone::PlayVoiceDodge(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone13PlayVoiceDownEv); // void gameBtlVoiceNone::PlayVoiceDown(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceRecoverEv); // void gameBtlVoiceNone::PlayVoiceRecover(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceDefeatEv); // void gameBtlVoiceNone::PlayVoiceDefeat(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceSurviveEv); // void gameBtlVoiceNone::PlayVoiceSurvive(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceVictoryEPN3btl7PackageE); // void gameBtlVoiceNone::PlayVoiceVictory(gameBtlVoiceNone *this, btl::Package *)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceEscapeEv); // void gameBtlVoiceNone::PlayVoiceEscape(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceAwakenEv); // void gameBtlVoiceNone::PlayVoiceAwaken(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone13PlayVoiceTalkEv); // void gameBtlVoiceNone::PlayVoiceTalk(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone18PlayVoiceAttackAllEv); // void gameBtlVoiceNone::PlayVoiceAttackAll(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone18PlayVoiceBatonPassEv); // void gameBtlVoiceNone::PlayVoiceBatonPass(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone17PlayVoiceFollowUpEv); // void gameBtlVoiceNone::PlayVoiceFollowUp(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone21PlayVoiceAllOutAttackEv); // void gameBtlVoiceNone::PlayVoiceAllOutAttack(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceHoldUpEv); // void gameBtlVoiceNone::PlayVoiceHoldUp(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone15PlayVoiceSwitchEv); // void gameBtlVoiceNone::PlayVoiceSwitch(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone13PlayVoiceItemEv); // void gameBtlVoiceNone::PlayVoiceItem(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceGunShotEv); // void gameBtlVoiceNone::PlayVoiceGunShot(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone17PlayVoiceMeleeHitEv); // void gameBtlVoiceNone::PlayVoiceMeleeHit(gameBtlVoiceNone *this)
+void gameBtlVoiceNone::PlayVoiceCritical()
+{
+}
+void gameBtlVoiceNone::PlayVoiceWeak()
+{
+}
+void gameBtlVoiceNone::PlayVoiceGuard()
+{
+}
+void gameBtlVoiceNone::PlayVoiceDodge()
+{
+}
+void gameBtlVoiceNone::PlayVoiceDown()
+{
+}
+void gameBtlVoiceNone::PlayVoiceRecover()
+{
+}
+void gameBtlVoiceNone::PlayVoiceDefeat()
+{
+}
+void gameBtlVoiceNone::PlayVoiceSurvive()
+{
+}
+void gameBtlVoiceNone::PlayVoiceVictory(btl::Package *a0)
+{
+    switch ((u16)m_Phase)
+    {
+    case 0:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 18, 0);
+        break;
+    case 1:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 19, 0);
+        break;
+    case 2:
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 0);
+        break;
+    }
+    m_Phase++;
+}
+void gameBtlVoiceNone::PlayVoiceEscape()
+{
+}
+void gameBtlVoiceNone::PlayVoiceAwaken()
+{
+}
+void gameBtlVoiceNone::PlayVoiceTalk()
+{
+}
+void gameBtlVoiceNone::PlayVoiceAttackAll()
+{
+}
+void gameBtlVoiceNone::PlayVoiceBatonPass()
+{
+}
+void gameBtlVoiceNone::PlayVoiceFollowUp()
+{
+}
+void gameBtlVoiceNone::PlayVoiceAllOutAttack()
+{
+}
+void gameBtlVoiceNone::PlayVoiceHoldUp()
+{
+}
+void gameBtlVoiceNone::PlayVoiceSwitch()
+{
+}
+void gameBtlVoiceNone::PlayVoiceItem()
+{
+}
+void gameBtlVoiceNone::PlayVoiceGunShot()
+{
+}
+void gameBtlVoiceNone::PlayVoiceMeleeHit()
+{
+}
 INCLUDE_ASM(_ZN16gameBtlVoiceNone16PlayVoiceCounterEv); // void gameBtlVoiceNone::PlayVoiceCounter(gameBtlVoiceNone *this)
-INCLUDE_ASM(_ZN16gameBtlVoiceNone12PlayVoiceEndEv); // void gameBtlVoiceNone::PlayVoiceEnd(gameBtlVoiceNone *this)
+void gameBtlVoiceNone::PlayVoiceEnd()
+{
+}

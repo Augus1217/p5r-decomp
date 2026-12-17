@@ -8,24 +8,38 @@ INCLUDE_ASM(_ZN17btlVoiceAlternate11OnSkillCastEPN3btl7PackageEt); // void btlVo
 INCLUDE_ASM(_ZN17btlVoiceAlternate18OnSkillCastFlaggedEllc); // __int64 btlVoiceAlternate::OnSkillCastFlagged(btlVoiceAlternate *this, __int64, __int64, char)
 INCLUDE_ASM(_ZN17btlVoiceAlternate11OnAttackHitEPN3btl7PackageE); // void btlVoiceAlternate::OnAttackHit(btlVoiceAlternate *this, __int64 a2)
 INCLUDE_ASM(_ZN17btlVoiceAlternate16OnAttackCriticalEPN3btl7PackageE); // void btlVoiceAlternate::OnAttackCritical(btlVoiceAlternate *this, __int64 a2)
-INCLUDE_ASM(_ZN17btlVoiceAlternate6OnIdleEv); // void btlVoiceAlternate::OnIdle(btlVoiceAlternate *this)
+void btlVoiceAlternate::OnIdle()
+{
+}
 INCLUDE_ASM(_ZN17btlVoiceAlternate13OnWeaknessHitEPN3btl7PackageE); // void btlVoiceAlternate::OnWeaknessHit(btlVoiceAlternate *this, __int64 a2)
 INCLUDE_ASM(_ZN17btlVoiceAlternate7OnGuardEPN3btl7PackageE); // void btlVoiceAlternate::OnGuard(btlVoiceAlternate *this, __int64 a2)
 INCLUDE_ASM(_ZN17btlVoiceAlternate9OnDamagedEPN3btl7PackageE); // void btlVoiceAlternate::OnDamaged(btlVoiceAlternate *this, btl::Package *)
-INCLUDE_ASM(_ZN17btlVoiceAlternate7OnResetEv); // void btlVoiceAlternate::OnReset(btlVoiceAlternate *this)
-INCLUDE_ASM(_ZN17btlVoiceAlternate8OnReviveEv); // void btlVoiceAlternate::OnRevive(btlVoiceAlternate *this)
+void btlVoiceAlternate::OnReset()
+{
+}
+void btlVoiceAlternate::OnRevive()
+{
+}
 INCLUDE_ASM(_ZN17btlVoiceAlternate7OnDodgeEPN3btl7PackageE); // void btlVoiceAlternate::OnDodge(btlVoiceAlternate *this, btl::Package *)
 INCLUDE_ASM(_ZN17btlVoiceAlternate13OnDodgeAlwaysEv); // __int64 btlVoiceAlternate::OnDodgeAlways(btlVoiceAlternate *this)
 INCLUDE_ASM(_ZN17btlVoiceAlternate6OnDownEPN3btl7PackageE); // void btlVoiceAlternate::OnDown(btlVoiceAlternate *this, __int64 a2)
-INCLUDE_ASM(_ZN17btlVoiceAlternate8OnEscapeEv); // void btlVoiceAlternate::OnEscape(btlVoiceAlternate *this)
+void btlVoiceAlternate::OnEscape()
+{
+}
 INCLUDE_ASM(_ZN17btlVoiceAlternate13OnDodgeResultEv); // __int64 btlVoiceAlternate::OnDodgeResult(btlVoiceAlternate *this)
 INCLUDE_ASM(_ZN17btlVoiceAlternate7OnDyingEPN3btl7PackageE); // void btlVoiceAlternate::OnDying(btlVoiceAlternate *this, __int64 a2)
 INCLUDE_ASM(_ZN17btlVoiceAlternate6OnBuffEPN3btl7PackageE); // void btlVoiceAlternate::OnBuff(btlVoiceAlternate *this, btl::Package *)
 INCLUDE_ASM(_ZN17btlVoiceAlternate8OnDebuffEPN3btl7PackageE); // void btlVoiceAlternate::OnDebuff(btlVoiceAlternate *this, btl::Package *)
 INCLUDE_ASM(_ZN17btlVoiceAlternate9OnCounterEPN3btl7PackageE); // void btlVoiceAlternate::OnCounter(btlVoiceAlternate *this, btl::Package *)
 INCLUDE_ASM(_ZN17btlVoiceAlternate9OnRecoverEPN3btl7PackageE); // void btlVoiceAlternate::OnRecover(btlVoiceAlternate *this, __int64 a2)
-INCLUDE_ASM(_ZN17btlVoiceAlternate5OnEndEv); // void btlVoiceAlternate::OnEnd(btlVoiceAlternate *this)
-INCLUDE_ASM(_ZN17btlVoiceAlternate8OnResumeEv); // void btlVoiceAlternate::OnResume(btlVoiceAlternate *this)
+void btlVoiceAlternate::OnEnd()
+{
+}
+void btlVoiceAlternate::OnResume()
+{
+}
 INCLUDE_ASM(_ZN17btlVoiceAlternate9OnVictoryEPN3btl7PackageE); // void btlVoiceAlternate::OnVictory(btlVoiceAlternate *this, __int64 a2)
 INCLUDE_ASM(_ZN17btlVoiceAlternate16TryPlayIdleVoiceEPN3btl7PackageE); // __int64 btlVoiceAlternate::TryPlayIdleVoice(btlVoiceAlternate *this, btl::Package *)
-INCLUDE_ASM(_ZN17btlVoiceAlternate9OnCleanupEv); // void btlVoiceAlternate::OnCleanup(btlVoiceAlternate *this)
+void btlVoiceAlternate::OnCleanup()
+{
+}

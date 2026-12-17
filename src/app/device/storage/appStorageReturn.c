@@ -7,14 +7,26 @@ INCLUDE_ASM(appStorageSlotEraseStart); // __int64 appStorageSlotEraseStart(__int
 INCLUDE_ASM(appStorageSlotErasePoll); // __int64 appStorageSlotErasePoll(__int64 a1)
 INCLUDE_ASM(appStorageSlotEraseGetResult); // __int64 appStorageSlotEraseGetResult(__int64 a1, __int64 a2)
 INCLUDE_ASM(appStorageMountBegin); // __int64 appStorageMountBegin()
-INCLUDE_ASM(appStorageMountPoll); // __int64 appStorageMountPoll()
+s64 appStorageMountPoll()
+{
+    return 1;
+}
 INCLUDE_ASM(appStorageStartupBegin); // __int64 appStorageStartupBegin()
-INCLUDE_ASM(appStorageStartupPoll); // __int64 appStorageStartupPoll()
+s64 appStorageStartupPoll()
+{
+    return 1;
+}
 INCLUDE_ASM(appStubReturnFalse); // __int64 appStubReturnFalse()
-INCLUDE_ASM(appStubReturnTrue); // __int64 appStubReturnTrue()
+s64 appStubReturnTrue()
+{
+    return 1;
+}
 INCLUDE_ASM(gameStubReturnZero); // __int64 gameStubReturnZero()
 INCLUDE_ASM(gameStubReturnNull); // __int64 gameStubReturnNull()
-INCLUDE_ASM(gameStubReturnOne); // __int64 gameStubReturnOne()
+s64 gameStubReturnOne()
+{
+    return 1;
+}
 INCLUDE_ASM(gameStubReturnNone); // __int64 gameStubReturnNone()
 INCLUDE_ASM(appClearDeviceFlag); // void appClearDeviceFlag()
 INCLUDE_ASM(_ZN16appDeviceKeyMenuD1Ev); // unsigned int *appDeviceKeyMenu::~appDeviceKeyMenu(appDeviceKeyMenu *)

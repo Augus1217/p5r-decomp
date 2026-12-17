@@ -1,25 +1,69 @@
 #include "include_asm.h"
 #include "app/battle/btlGameCmdTarget.h"
 
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp76Ev); // void btlGameCmdTarget::NoOp76(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp77Ev); // void btlGameCmdTarget::NoOp77(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp78Ev); // void btlGameCmdTarget::NoOp78(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp79Ev); // void btlGameCmdTarget::NoOp79(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp80Ev); // void btlGameCmdTarget::NoOp80(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp81Ev); // void btlGameCmdTarget::NoOp81(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp82Ev); // void btlGameCmdTarget::NoOp82(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp83Ev); // void btlGameCmdTarget::NoOp83(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp84Ev); // void btlGameCmdTarget::NoOp84(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp85Ev); // void btlGameCmdTarget::NoOp85(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp86Ev); // void btlGameCmdTarget::NoOp86(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp87Ev); // void btlGameCmdTarget::NoOp87(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp88Ev); // void btlGameCmdTarget::NoOp88(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp89Ev); // void btlGameCmdTarget::NoOp89(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp90Ev); // void btlGameCmdTarget::NoOp90(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp91Ev); // void btlGameCmdTarget::NoOp91(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp92Ev); // void btlGameCmdTarget::NoOp92(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp93Ev); // void btlGameCmdTarget::NoOp93(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp94Ev); // void btlGameCmdTarget::NoOp94(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp95Ev); // void btlGameCmdTarget::NoOp95(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp96Ev); // void btlGameCmdTarget::NoOp96(btlVoiceUnit289 *this)
-INCLUDE_ASM(_ZN16btlGameCmdTarget6NoOp97Ev); // void btlGameCmdTarget::NoOp97(btlVoiceUnit289 *this)
+void btlGameCmdTarget::NoOp76()
+{
+}
+void btlGameCmdTarget::NoOp77()
+{
+}
+void btlGameCmdTarget::NoOp78()
+{
+}
+void btlGameCmdTarget::NoOp79()
+{
+}
+void btlGameCmdTarget::NoOp80()
+{
+}
+void btlGameCmdTarget::NoOp81()
+{
+}
+void btlGameCmdTarget::NoOp82()
+{
+}
+void btlGameCmdTarget::NoOp83()
+{
+}
+void btlGameCmdTarget::NoOp84()
+{
+}
+void btlGameCmdTarget::NoOp85()
+{
+}
+void btlGameCmdTarget::NoOp86()
+{
+}
+void btlGameCmdTarget::NoOp87()
+{
+}
+void btlGameCmdTarget::NoOp88()
+{
+}
+void btlGameCmdTarget::NoOp89()
+{
+}
+void btlGameCmdTarget::NoOp90()
+{
+}
+void btlGameCmdTarget::NoOp91()
+{
+}
+void btlGameCmdTarget::NoOp92()
+{
+}
+void btlGameCmdTarget::NoOp93()
+{
+}
+void btlGameCmdTarget::NoOp94()
+{
+}
+void btlGameCmdTarget::NoOp95()
+{
+}
+void btlGameCmdTarget::NoOp96()
+{
+}
+void btlGameCmdTarget::NoOp97()
+{
+}

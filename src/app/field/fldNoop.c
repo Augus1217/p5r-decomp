@@ -1,24 +1,35 @@
 #include "include_asm.h"
 #include "app/field/fldNoop.h"
 
-INCLUDE_ASM(fldGetStateBit4); // int fldGetStateBit4(fldStateBlock_tag *)
+INCLUDE_ASM(fldGetStateBit4); // int fldGetStateBit4(fldStateBlock *)
 INCLUDE_ASM(fldGetRecordSize_0); // __int64 fldGetRecordSize_0()
-INCLUDE_ASM(fldNoopStart); // void fldNoopStart(__int64)
-INCLUDE_ASM(fldIsSupported); // __int64 fldIsSupported()
-INCLUDE_ASM(fldNoopStop); // void fldNoopStop(__int64)
-INCLUDE_ASM(fldNoopReset); // void fldNoopReset(__int64)
-INCLUDE_ASM(fldLocalResrcCloneAddMotion); // appResrcUnit_tag *fldLocalResrcCloneAddMotion(appResrcUnit_tag *pResSrc, unsigned int packNo)
-INCLUDE_ASM(fldCaptureUpdate_0); // __int64 fldCaptureUpdate_0(fldCaptureState_tag *a1)
-INCLUDE_ASM(fldCharPoseUpdate); // void fldCharPoseUpdate(fldCharPose_tag *, char)
-INCLUDE_ASM(fldApplyCalTimeState); // void fldApplyCalTimeState(fldResrcView_tag *)
-INCLUDE_ASM(fldSetStateBit4); // _WORD *fldSetStateBit4(fldPanelStampRange_tag *)
+void fldNoopStart(s64)
+{
+}
+s64 fldIsSupported()
+{
+    return 1;
+}
+void fldNoopStop(s64)
+{
+}
+void fldNoopReset(s64)
+{
+}
+INCLUDE_ASM(fldLocalResrcCloneAddMotion); // appResrcUnit *fldLocalResrcCloneAddMotion(appResrcUnit *pResSrc, unsigned int packNo)
+INCLUDE_ASM(fldCaptureUpdate_0); // __int64 fldCaptureUpdate_0(fldCaptureState *a1)
+INCLUDE_ASM(fldCharPoseUpdate); // void fldCharPoseUpdate(fldCharPose *, char)
+INCLUDE_ASM(fldApplyCalTimeState); // void fldApplyCalTimeState(fldResrcView *)
+INCLUDE_ASM(fldSetStateBit4); // _WORD *fldSetStateBit4(fldPanelStampRange *)
 INCLUDE_ASM(fldIsStateBit4Clear); // bool fldIsStateBit4Clear(unsigned __int8 *a1)
-INCLUDE_ASM(fldCaptureFadeUpdate); // void fldCaptureFadeUpdate(fldCaptureFade_tag *, __int16, float)
-INCLUDE_ASM(fldDrawOverlay_0); // void fldDrawOverlay_0(__int64, fldOverlayDrawArg_tag *)
-INCLUDE_ASM(fldReleaseResrc); // void fldReleaseResrc(fldResrcSet_tag *a1)
-INCLUDE_ASM(fldIsStepAboveOne); // bool fldIsStepAboveOne(fldStep_tag *)
-INCLUDE_ASM(fldDrawTextureQuad); // void fldDrawTextureQuad(gfdTexture_tag *, char)
+INCLUDE_ASM(fldCaptureFadeUpdate); // void fldCaptureFadeUpdate(fldCaptureFade *, __int16, float)
+INCLUDE_ASM(fldDrawOverlay_0); // void fldDrawOverlay_0(__int64, fldOverlayDrawArg *)
+INCLUDE_ASM(fldReleaseResrc); // void fldReleaseResrc(fldResrcSet *a1)
+INCLUDE_ASM(fldIsStepAboveOne); // bool fldIsStepAboveOne(fldStep *)
+INCLUDE_ASM(fldDrawTextureQuad); // void fldDrawTextureQuad(gfdTexture *, char)
 INCLUDE_ASM(fldGetStateSize); // __int64 fldGetStateSize()
-INCLUDE_ASM(fldNoopEnd); // void fldNoopEnd(__int64)
-INCLUDE_ASM(fldTestAndSetFlag); // __int64 fldTestAndSetFlag(fldFlagSet_tag *)
-INCLUDE_ASM(fldSetIndex); // fldCounter_tag *fldSetIndex(fldCounter_tag *, _DWORD *)
+void fldNoopEnd(s64)
+{
+}
+INCLUDE_ASM(fldTestAndSetFlag); // __int64 fldTestAndSetFlag(fldFlagSet_t *)
+INCLUDE_ASM(fldSetIndex); // fldCounter *fldSetIndex(fldCounter *, _DWORD *)

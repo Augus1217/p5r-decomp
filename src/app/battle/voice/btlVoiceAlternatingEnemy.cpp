@@ -8,24 +8,40 @@ INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy14PlaySkillVoiceEPN3btl7PackageEs); // 
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy21PlaySkillVoiceFlaggedEllc); // __int64 btlVoiceAlternatingEnemy::PlaySkillVoiceFlagged(btlVoiceAlternatingEnemy *this, __int64, __int64, char)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy18PlayTurnStartVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayTurnStartVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy20PlayEnemyAppearVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayEnemyAppearVoice(btlVoiceAlternatingEnemy *this, btl::Package *a2)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy15PlayAmbushVoiceEv); // void btlVoiceAlternatingEnemy::PlayAmbushVoice(btlVoiceAlternatingEnemy *this)
+void btlVoiceAlternatingEnemy::PlayAmbushVoice()
+{
+}
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy14PlayDodgeVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayDodgeVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy12PlayHitVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayHitVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy17PlayWeaknessVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayWeaknessVoice(btlVoiceAlternatingEnemy *this, btl::Package *)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy14PlayGuardVoiceEv); // void btlVoiceAlternatingEnemy::PlayGuardVoice(btlVoiceAlternatingEnemy *this)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy16PlayRecoverVoiceEv); // void btlVoiceAlternatingEnemy::PlayRecoverVoice(btlVoiceAlternatingEnemy *this)
+void btlVoiceAlternatingEnemy::PlayGuardVoice()
+{
+}
+void btlVoiceAlternatingEnemy::PlayRecoverVoice()
+{
+}
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy13PlayHurtVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayHurtVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy18PlayKnockdownVoiceEv); // __int64 btlVoiceAlternatingEnemy::PlayKnockdownVoice(btlVoiceAlternatingEnemy *this)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy13PlayDownVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayDownVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy15PlayReviveVoiceEv); // void btlVoiceAlternatingEnemy::PlayReviveVoice(btlVoiceAlternatingEnemy *this)
+void btlVoiceAlternatingEnemy::PlayReviveVoice()
+{
+}
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy22PlayStatusAilmentVoiceEv); // __int64 btlVoiceAlternatingEnemy::PlayStatusAilmentVoice(btlVoiceAlternatingEnemy *this)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy17PlayCriticalVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayCriticalVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy14PlayDeathVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayDeathVoice(btlVoiceAlternatingEnemy *this, btl::Package *)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy14PlayLowHpVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayLowHpVoice(btlVoiceAlternatingEnemy *this, btl::Package *)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy20PlayLowHpRandomVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayLowHpRandomVoice(btlVoiceAlternatingEnemy *this, btl::Package *)
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy16PlayVictoryVoiceEPN3btl7PackageE); // void btlVoiceAlternatingEnemy::PlayVictoryVoice(btlVoiceAlternatingEnemy *this, __int64 a2)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy13PlayItemVoiceEv); // void btlVoiceAlternatingEnemy::PlayItemVoice(btlVoiceAlternatingEnemy *this)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy15PlayEscapeVoiceEv); // void btlVoiceAlternatingEnemy::PlayEscapeVoice(btlVoiceAlternatingEnemy *this)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy12PlayRunVoiceEv); // void btlVoiceAlternatingEnemy::PlayRunVoice(btlVoiceAlternatingEnemy *this)
+void btlVoiceAlternatingEnemy::PlayItemVoice()
+{
+}
+void btlVoiceAlternatingEnemy::PlayEscapeVoice()
+{
+}
+void btlVoiceAlternatingEnemy::PlayRunVoice()
+{
+}
 INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy16TryPlayIdleVoiceEPN3btl7PackageE); // __int64 btlVoiceAlternatingEnemy::TryPlayIdleVoice(btlVoiceAlternatingEnemy *this, btl::Package *)
-INCLUDE_ASM(_ZN24btlVoiceAlternatingEnemy11OnBattleEndEv); // void btlVoiceAlternatingEnemy::OnBattleEnd(btlVoiceAlternatingEnemy *this)
+void btlVoiceAlternatingEnemy::OnBattleEnd()
+{
+}
