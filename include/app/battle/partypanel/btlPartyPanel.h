@@ -3,242 +3,268 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlCampRootResultData_tag
+/// Size 0x90.
+typedef struct btlCampRootResultData_tag
 {
-    u8 unk0[136];
-    s64 pResult;
-};
-SIZE_ASSERT(btlCampRootResultData_tag, 144);
-OFFSET_ASSERT(btlCampRootResultData_tag, unk0, 0);
-OFFSET_ASSERT(btlCampRootResultData_tag, pResult, 136);
+    u8 unk0[136]; ///< 0x0
+    s64 pResult; ///< 0x88
+} btlCampRootResultData;
+SIZE_ASSERT(btlCampRootResultData, 144);
+OFFSET_ASSERT(btlCampRootResultData, unk0, 0);
+OFFSET_ASSERT(btlCampRootResultData, pResult, 136);
 
-struct btlFlagSetArg_tag
+/// Size 0x50.
+typedef struct btlFlagSetArg_tag
 {
-    u8 unk0[72];
-    btlFlagState_tag *pState;
-};
-SIZE_ASSERT(btlFlagSetArg_tag, 80);
-OFFSET_ASSERT(btlFlagSetArg_tag, unk0, 0);
-OFFSET_ASSERT(btlFlagSetArg_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    btlFlagState *pState; ///< 0x48
+} btlFlagSetArg;
+SIZE_ASSERT(btlFlagSetArg, 80);
+OFFSET_ASSERT(btlFlagSetArg, unk0, 0);
+OFFSET_ASSERT(btlFlagSetArg, pState, 72);
 
-struct btlFlagState_tag
+/// Size 0x39.
+typedef struct btlFlagState_tag
 {
-    u8 unk0[56];
-    u8 isSet;
-};
-SIZE_ASSERT(btlFlagState_tag, 57);
-OFFSET_ASSERT(btlFlagState_tag, unk0, 0);
-OFFSET_ASSERT(btlFlagState_tag, isSet, 56);
+    u8 unk0[56]; ///< 0x0
+    u8 isSet; ///< 0x38
+} btlFlagState;
+SIZE_ASSERT(btlFlagState, 57);
+OFFSET_ASSERT(btlFlagState, unk0, 0);
+OFFSET_ASSERT(btlFlagState, isSet, 56);
 
-struct btlGaugeAnimSet_tag
+/// Size 0x9E8.
+typedef struct btlGaugeAnimSet_tag
 {
-    u8 unk0[180];
-    u8 ready;
-    u8 unkb5[783];
-    u8 visible;
-    u8 unk3c5[783];
-    u8 active;
-    u8 unk6d5[783];
-    u8 enabled;
-    u8 unk9e5[3];
-};
-SIZE_ASSERT(btlGaugeAnimSet_tag, 2536);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, unk0, 0);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, ready, 180);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, unkb5, 181);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, visible, 964);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, unk3c5, 965);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, active, 1748);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, unk6d5, 1749);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, enabled, 2532);
-OFFSET_ASSERT(btlGaugeAnimSet_tag, unk9e5, 2533);
+    u8 unk0[180]; ///< 0x0
+    u8 ready; ///< 0xB4
+    u8 unkb5[7]; ///< 0xB5
+    s32 state; ///< 0xBC
+    u8 unkc0[772]; ///< 0xC0
+    u8 visible; ///< 0x3C4
+    u8 unk3c5[3]; ///< 0x3C5
+    s64 slotRange; ///< 0x3C8
+    u8 unk3d0[772]; ///< 0x3D0
+    u8 active; ///< 0x6D4
+    u8 unk6d5[3]; ///< 0x6D5
+    s64 slotRangeB; ///< 0x6D8
+    u8 unk6e0[772]; ///< 0x6E0
+    u8 enabled; ///< 0x9E4
+    u8 unk9e5[3]; ///< 0x9E5
+} btlGaugeAnimSet;
+SIZE_ASSERT(btlGaugeAnimSet, 2536);
+OFFSET_ASSERT(btlGaugeAnimSet, unk0, 0);
+OFFSET_ASSERT(btlGaugeAnimSet, ready, 180);
+OFFSET_ASSERT(btlGaugeAnimSet, unkb5, 181);
+OFFSET_ASSERT(btlGaugeAnimSet, state, 188);
+OFFSET_ASSERT(btlGaugeAnimSet, unkc0, 192);
+OFFSET_ASSERT(btlGaugeAnimSet, visible, 964);
+OFFSET_ASSERT(btlGaugeAnimSet, unk3c5, 965);
+OFFSET_ASSERT(btlGaugeAnimSet, slotRange, 968);
+OFFSET_ASSERT(btlGaugeAnimSet, unk3d0, 976);
+OFFSET_ASSERT(btlGaugeAnimSet, active, 1748);
+OFFSET_ASSERT(btlGaugeAnimSet, unk6d5, 1749);
+OFFSET_ASSERT(btlGaugeAnimSet, slotRangeB, 1752);
+OFFSET_ASSERT(btlGaugeAnimSet, unk6e0, 1760);
+OFFSET_ASSERT(btlGaugeAnimSet, enabled, 2532);
+OFFSET_ASSERT(btlGaugeAnimSet, unk9e5, 2533);
 
-struct btlGaugeOwner_tag
+/// Size 0x50.
+typedef struct btlGaugeOwner_tag
 {
-    u8 unk0[72];
-    s64 pSlots;
-};
-SIZE_ASSERT(btlGaugeOwner_tag, 80);
-OFFSET_ASSERT(btlGaugeOwner_tag, unk0, 0);
-OFFSET_ASSERT(btlGaugeOwner_tag, pSlots, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSlots; ///< 0x48
+} btlGaugeOwner;
+SIZE_ASSERT(btlGaugeOwner, 80);
+OFFSET_ASSERT(btlGaugeOwner, unk0, 0);
+OFFSET_ASSERT(btlGaugeOwner, pSlots, 72);
 
-struct btlGaugeRef_tag
+/// Size 0x50.
+typedef struct btlGaugeRef_tag
 {
-    u8 unk0[72];
-    s64 pTurn;
-};
-SIZE_ASSERT(btlGaugeRef_tag, 80);
-OFFSET_ASSERT(btlGaugeRef_tag, unk0, 0);
-OFFSET_ASSERT(btlGaugeRef_tag, pTurn, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pTurn; ///< 0x48
+} btlGaugeRef;
+SIZE_ASSERT(btlGaugeRef, 80);
+OFFSET_ASSERT(btlGaugeRef, unk0, 0);
+OFFSET_ASSERT(btlGaugeRef, pTurn, 72);
 
-struct btlPanelQueryArg_tag
+/// Size 0x50.
+typedef struct btlPanelQueryArg_tag
 {
-    u8 unk0[72];
-    btlPanelState_tag *pState;
-};
-SIZE_ASSERT(btlPanelQueryArg_tag, 80);
-OFFSET_ASSERT(btlPanelQueryArg_tag, unk0, 0);
-OFFSET_ASSERT(btlPanelQueryArg_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    btlPanelState *pState; ///< 0x48
+} btlPanelQueryArg;
+SIZE_ASSERT(btlPanelQueryArg, 80);
+OFFSET_ASSERT(btlPanelQueryArg, unk0, 0);
+OFFSET_ASSERT(btlPanelQueryArg, pState, 72);
 
-struct btlPanelState_tag
+/// Size 0xA.
+typedef struct btlPanelState_tag
 {
-    u8 unk0[9];
-    u8 isActive;
-};
-SIZE_ASSERT(btlPanelState_tag, 10);
-OFFSET_ASSERT(btlPanelState_tag, unk0, 0);
-OFFSET_ASSERT(btlPanelState_tag, isActive, 9);
+    u8 unk0[9]; ///< 0x0
+    u8 isActive; ///< 0x9
+} btlPanelState;
+SIZE_ASSERT(btlPanelState, 10);
+OFFSET_ASSERT(btlPanelState, unk0, 0);
+OFFSET_ASSERT(btlPanelState, isActive, 9);
 
-struct btlPartyPanelWork_tag
+/// Size 0xDB8.
+typedef struct btlPartyPanelWork_tag
 {
-    s32 unk0;
-    s32 unk4;
-    u8 unk8[1];
-    u8 unk9;
-    u8 unka[14];
-    s64 unk18;
-    u8 unk20[12];
-    s32 unk2c;
-    u8 unk30[20];
-    f32 posX;
-    f32 posY;
-    f32 dirX;
-    f32 dirY;
-    f32 moveX;
-    f32 moveY;
-    f32 fallX;
-    f32 fallY;
-    f32 waveX;
-    f32 waveY;
-    f32 swayX;
-    f32 swayY;
-    s32 pattern;
-    s32 paletteIdx;
-    s32 styleIdx;
-    s32 spriteIdx;
-    s32 frameIdx;
-    u8 unk88[3232];
-    s64 unkd28;
-    u8 unkd30[136];
-};
-SIZE_ASSERT(btlPartyPanelWork_tag, 3512);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk0, 0);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk4, 4);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk8, 8);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk9, 9);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unka, 10);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk18, 24);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk20, 32);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk2c, 44);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk30, 48);
-OFFSET_ASSERT(btlPartyPanelWork_tag, posX, 68);
-OFFSET_ASSERT(btlPartyPanelWork_tag, posY, 72);
-OFFSET_ASSERT(btlPartyPanelWork_tag, dirX, 76);
-OFFSET_ASSERT(btlPartyPanelWork_tag, dirY, 80);
-OFFSET_ASSERT(btlPartyPanelWork_tag, moveX, 84);
-OFFSET_ASSERT(btlPartyPanelWork_tag, moveY, 88);
-OFFSET_ASSERT(btlPartyPanelWork_tag, fallX, 92);
-OFFSET_ASSERT(btlPartyPanelWork_tag, fallY, 96);
-OFFSET_ASSERT(btlPartyPanelWork_tag, waveX, 100);
-OFFSET_ASSERT(btlPartyPanelWork_tag, waveY, 104);
-OFFSET_ASSERT(btlPartyPanelWork_tag, swayX, 108);
-OFFSET_ASSERT(btlPartyPanelWork_tag, swayY, 112);
-OFFSET_ASSERT(btlPartyPanelWork_tag, pattern, 116);
-OFFSET_ASSERT(btlPartyPanelWork_tag, paletteIdx, 120);
-OFFSET_ASSERT(btlPartyPanelWork_tag, styleIdx, 124);
-OFFSET_ASSERT(btlPartyPanelWork_tag, spriteIdx, 128);
-OFFSET_ASSERT(btlPartyPanelWork_tag, frameIdx, 132);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unk88, 136);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unkd28, 3368);
-OFFSET_ASSERT(btlPartyPanelWork_tag, unkd30, 3376);
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    u8 unk8[1]; ///< 0x8
+    u8 unk9; ///< 0x9
+    u8 unka[14]; ///< 0xA
+    s64 unk18; ///< 0x18
+    u8 unk20[12]; ///< 0x20
+    s32 unk2c; ///< 0x2C
+    u8 unk30[20]; ///< 0x30
+    f32 posX; ///< 0x44
+    f32 posY; ///< 0x48
+    f32 dirX; ///< 0x4C
+    f32 dirY; ///< 0x50
+    f32 moveX; ///< 0x54
+    f32 moveY; ///< 0x58
+    f32 fallX; ///< 0x5C
+    f32 fallY; ///< 0x60
+    f32 waveX; ///< 0x64
+    f32 waveY; ///< 0x68
+    f32 swayX; ///< 0x6C
+    f32 swayY; ///< 0x70
+    s32 pattern; ///< 0x74
+    s32 paletteIdx; ///< 0x78
+    s32 styleIdx; ///< 0x7C
+    s32 spriteIdx; ///< 0x80
+    s32 frameIdx; ///< 0x84
+    u8 unk88[3232]; ///< 0x88
+    s64 unkd28; ///< 0xD28
+    u8 unkd30[136]; ///< 0xD30
+} btlPartyPanelWork;
+SIZE_ASSERT(btlPartyPanelWork, 3512);
+OFFSET_ASSERT(btlPartyPanelWork, unk0, 0);
+OFFSET_ASSERT(btlPartyPanelWork, unk4, 4);
+OFFSET_ASSERT(btlPartyPanelWork, unk8, 8);
+OFFSET_ASSERT(btlPartyPanelWork, unk9, 9);
+OFFSET_ASSERT(btlPartyPanelWork, unka, 10);
+OFFSET_ASSERT(btlPartyPanelWork, unk18, 24);
+OFFSET_ASSERT(btlPartyPanelWork, unk20, 32);
+OFFSET_ASSERT(btlPartyPanelWork, unk2c, 44);
+OFFSET_ASSERT(btlPartyPanelWork, unk30, 48);
+OFFSET_ASSERT(btlPartyPanelWork, posX, 68);
+OFFSET_ASSERT(btlPartyPanelWork, posY, 72);
+OFFSET_ASSERT(btlPartyPanelWork, dirX, 76);
+OFFSET_ASSERT(btlPartyPanelWork, dirY, 80);
+OFFSET_ASSERT(btlPartyPanelWork, moveX, 84);
+OFFSET_ASSERT(btlPartyPanelWork, moveY, 88);
+OFFSET_ASSERT(btlPartyPanelWork, fallX, 92);
+OFFSET_ASSERT(btlPartyPanelWork, fallY, 96);
+OFFSET_ASSERT(btlPartyPanelWork, waveX, 100);
+OFFSET_ASSERT(btlPartyPanelWork, waveY, 104);
+OFFSET_ASSERT(btlPartyPanelWork, swayX, 108);
+OFFSET_ASSERT(btlPartyPanelWork, swayY, 112);
+OFFSET_ASSERT(btlPartyPanelWork, pattern, 116);
+OFFSET_ASSERT(btlPartyPanelWork, paletteIdx, 120);
+OFFSET_ASSERT(btlPartyPanelWork, styleIdx, 124);
+OFFSET_ASSERT(btlPartyPanelWork, spriteIdx, 128);
+OFFSET_ASSERT(btlPartyPanelWork, frameIdx, 132);
+OFFSET_ASSERT(btlPartyPanelWork, unk88, 136);
+OFFSET_ASSERT(btlPartyPanelWork, unkd28, 3368);
+OFFSET_ASSERT(btlPartyPanelWork, unkd30, 3376);
 
-struct btlResetInitArg_tag
+/// Size 0x50.
+typedef struct btlResetInitArg_tag
 {
-    u8 unk0[72];
-    s64 pBlock;
-};
-SIZE_ASSERT(btlResetInitArg_tag, 80);
-OFFSET_ASSERT(btlResetInitArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResetInitArg_tag, pBlock, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pBlock; ///< 0x48
+} btlResetInitArg;
+SIZE_ASSERT(btlResetInitArg, 80);
+OFFSET_ASSERT(btlResetInitArg, unk0, 0);
+OFFSET_ASSERT(btlResetInitArg, pBlock, 72);
 
-struct btlResultQueryArg_tag
+/// Size 0x50.
+typedef struct btlResultQueryArg_tag
 {
-    u8 unk0[72];
-    btlCampRootResultData_tag *pResultData;
-};
-SIZE_ASSERT(btlResultQueryArg_tag, 80);
-OFFSET_ASSERT(btlResultQueryArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultQueryArg_tag, pResultData, 72);
+    u8 unk0[72]; ///< 0x0
+    btlCampRootResultData *pResultData; ///< 0x48
+} btlResultQueryArg;
+SIZE_ASSERT(btlResultQueryArg, 80);
+OFFSET_ASSERT(btlResultQueryArg, unk0, 0);
+OFFSET_ASSERT(btlResultQueryArg, pResultData, 72);
 
-struct btlStateData_tag
+/// Size 0xD24.
+typedef struct btlStateData_tag
 {
-    u8 unk0[9];
-    u8 state;
-    u8 unka[47];
-    u8 unk39;
-    u8 unk3a[966];
-    s32 unk400;
-    u8 unk404[2332];
-    s32 param;
-};
-SIZE_ASSERT(btlStateData_tag, 3364);
-OFFSET_ASSERT(btlStateData_tag, unk0, 0);
-OFFSET_ASSERT(btlStateData_tag, state, 9);
-OFFSET_ASSERT(btlStateData_tag, unka, 10);
-OFFSET_ASSERT(btlStateData_tag, unk39, 57);
-OFFSET_ASSERT(btlStateData_tag, unk3a, 58);
-OFFSET_ASSERT(btlStateData_tag, unk400, 1024);
-OFFSET_ASSERT(btlStateData_tag, unk404, 1028);
-OFFSET_ASSERT(btlStateData_tag, param, 3360);
+    u8 unk0[9]; ///< 0x0
+    u8 state; ///< 0x9
+    u8 unka[47]; ///< 0xA
+    u8 unk39; ///< 0x39
+    u8 unk3a[966]; ///< 0x3A
+    s32 unk400; ///< 0x400
+    u8 unk404[2332]; ///< 0x404
+    s32 param; ///< 0xD20
+} btlStateData;
+SIZE_ASSERT(btlStateData, 3364);
+OFFSET_ASSERT(btlStateData, unk0, 0);
+OFFSET_ASSERT(btlStateData, state, 9);
+OFFSET_ASSERT(btlStateData, unka, 10);
+OFFSET_ASSERT(btlStateData, unk39, 57);
+OFFSET_ASSERT(btlStateData, unk3a, 58);
+OFFSET_ASSERT(btlStateData, unk400, 1024);
+OFFSET_ASSERT(btlStateData, unk404, 1028);
+OFFSET_ASSERT(btlStateData, param, 3360);
 
-struct btlState_tag
+/// Size 0x50.
+typedef struct btlState_tag
 {
-    u8 unk0[72];
-    btlStateData_tag *pData;
-};
-SIZE_ASSERT(btlState_tag, 80);
-OFFSET_ASSERT(btlState_tag, unk0, 0);
-OFFSET_ASSERT(btlState_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    btlStateData *pData; ///< 0x48
+} btlState;
+SIZE_ASSERT(btlState, 80);
+OFFSET_ASSERT(btlState, unk0, 0);
+OFFSET_ASSERT(btlState, pData, 72);
 
-struct fldCrossFadeTask_tag
+/// Size 0x50.
+typedef struct fldCrossFadeTask_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldCrossFadeTask_tag, 80);
-OFFSET_ASSERT(fldCrossFadeTask_tag, unk0, 0);
-OFFSET_ASSERT(fldCrossFadeTask_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldCrossFadeTask;
+SIZE_ASSERT(fldCrossFadeTask, 80);
+OFFSET_ASSERT(fldCrossFadeTask, unk0, 0);
+OFFSET_ASSERT(fldCrossFadeTask, pWork, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *btlPartyPanelCreate(void);
-void btlPartyPanelInitJitter(btlPartyPanelWork_tag *a0);
-s64 UpdateTask(gfdTask_tag *id, f32 deltaTime);
-s64 btlPartyPanelDraw(fldCrossFadeTask_tag *a0, u32 a1, char *a2, u32 a3);
-s64 btlPartyPanelDestroyTask(gfdTask_tag *a0);
+gfdTask *btlPartyPanelCreate(void);
+void btlPartyPanelInitJitter(btlPartyPanelWork *a0);
+s64 UpdateTask(gfdTask *id, f32 deltaTime);
+s64 btlPartyPanelDraw(fldCrossFadeTask *a0, u32 a1, char *a2, u32 a3);
+s64 btlPartyPanelDestroyTask(gfdTask *a0);
 s64 btlPartyPanelCreateTask(void);
-void btlPartyPanelRelease(gfdTask_tag *task);
+void btlPartyPanelRelease(gfdTask *task);
 void btlCharaGaugeAdd(void);
 void btlCharaGaugeRemove(void);
 void btlCharaGaugeChange(void);
-void btlGaugeSlotStart(btlState_tag *a0, s64 a1);
-s64 btlGaugeAnimate(btlGaugeAnimSet_tag *a1, f32 a1_);
-void btlGaugeEndTurn(btlGaugeRef_tag *a0);
-void btlPanelSetActive(btlState_tag *a0, char a1);
-s64 btlPanelIsActive(btlPanelQueryArg_tag *a0);
-void btlPanelSetPos(btlState_tag *a0, u32 *a1, f32 a2);
-s64 btlResultGetValue(btlResultQueryArg_tag *a0);
-void btlStateSetLimit(btlState_tag *a0, s32 a1);
-void btlFlagSetBit(btlFlagSetArg_tag *a0, char a1);
-void btlSlotReset(btlState_tag *a0, s64 a1);
-s64 btlSlotsRandomize(btlState_tag *a0, datUnit_tag *a1, s32 a3);
-void btlGaugeSlotReset(btlGaugeOwner_tag *a0, s64 a1);
-void btlSlotSetFlag(btlState_tag *a0, s64 a1);
-void btlFlagsClear(btlState_tag *a0);
-void btlPanelSetStyle(btlState_tag *a0, char a1);
-void btlResetBlockInit(btlResetInitArg_tag *a0);
-void btlStateReset(btlState_tag *a0);
+void btlGaugeSlotStart(btlState *a0, s64 a1);
+s64 btlGaugeAnimate(btlGaugeAnimSet *a1, f32 a1_);
+void btlGaugeEndTurn(btlGaugeRef *a0);
+void btlPanelSetActive(btlState *a0, char a1);
+s64 btlPanelIsActive(btlPanelQueryArg *a0);
+void btlPanelSetPos(btlState *a0, u32 *a1, f32 a2);
+s64 btlResultGetValue(btlResultQueryArg *a0);
+void btlStateSetLimit(btlState *a0, s32 a1);
+void btlFlagSetBit(btlFlagSetArg *a0, char a1);
+void btlSlotReset(btlState *a0, s64 a1);
+s64 btlSlotsRandomize(btlState *a0, datUnit *a1, s32 a3);
+void btlGaugeSlotReset(btlGaugeOwner *a0, s64 a1);
+void btlSlotSetFlag(btlState *a0, s64 a1);
+void btlFlagsClear(btlState *a0);
+void btlPanelSetStyle(btlState *a0, char a1);
+void btlResetBlockInit(btlResetInitArg *a0);
+void btlStateReset(btlState *a0);
 #ifdef __cplusplus
 }
 #endif

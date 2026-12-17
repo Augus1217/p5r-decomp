@@ -4,22 +4,25 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct CallProtocolMethodOperation
+/// Size 0x30.
+class CallProtocolMethodOperation
 {
-    u8 m_unk0[32];
-    s64 m_unk20;
-    u8 m_unk28;
-    u8 m_unk29[7];
+public:
+    u8 m_unk0[32]; ///< 0x0
+    s64 m_refCount; ///< 0x20
+    u8 m_isPending; ///< 0x28
+    u8 m_unk29[7]; ///< 0x29
+
     ~CallProtocolMethodOperation();
+    s64 InitializeForNewCallAttempt();
+    s64 GetAttemptCount();
     s64 GetType() const;
     s64 GetClassNameString() const;
     s64 ForceImplOperationCommonMethodsMacro();
-    s64 InitializeForNewCallAttempt();
-    s64 GetAttemptCount();
 };
 } }
-SIZE_ASSERT(nn_nex_CallProtocolMethodOperation, 48);
-OFFSET_ASSERT(nn_nex_CallProtocolMethodOperation, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_CallProtocolMethodOperation, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_CallProtocolMethodOperation, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_CallProtocolMethodOperation, m_unk29, 41);
+SIZE_ASSERT(nn::nex::CallProtocolMethodOperation, 48);
+OFFSET_ASSERT(nn::nex::CallProtocolMethodOperation, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::CallProtocolMethodOperation, m_refCount, 32);
+OFFSET_ASSERT(nn::nex::CallProtocolMethodOperation, m_isPending, 40);
+OFFSET_ASSERT(nn::nex::CallProtocolMethodOperation, m_unk29, 41);

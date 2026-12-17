@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlSoundAction
+class btlSoundAction
 {
+public:
     // layout unknown: no IDB struct
     void HandleCue54();
     void HandleCue55();

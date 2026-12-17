@@ -2,82 +2,104 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/nex/InetAddress.h"
 #include "lib/nex/WorkerThreads.h"
 
 namespace nn { namespace nex { 
-struct ConnectionManager
+/// Size 0x130.
+class ConnectionManager
 {
-    s64 m_unk0;
-    s32 m_unk8;
-    u8 m_unkc[4];
-    s64 m_unk10;
-    u8 m_unk18[208];
-    s64 m_unke8;
-    s64 m_unkf0;
-    u8 m_unkf8;
-    u8 m_unkf9[7];
-    s64 m_unk100;
-    s64 m_unk108;
-    s64 m_unk110;
-    s64 m_unk118;
-    s64 m_unk120;
-    u8 m_unk128;
-    u8 m_unk129;
-    u8 m_unk12a[2];
-    s32 m_unk12c;
+public:
+    s64 m_pVtable; ///< 0x0
+    s32 m_id; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    s64 m_systemComponent; ///< 0x10
+    u8 m_unk18[208]; ///< 0x18
+    s64 m_pSendFunc; ///< 0xE8
+    s64 m_pEndPoint; ///< 0xF0
+    u8 m_isStarted; ///< 0xF8
+    u8 m_unkf9[7]; ///< 0xF9
+    s64 m_pSocketManager; ///< 0x100
+    s64 m_pFactory; ///< 0x108
+    s64 m_pNext; ///< 0x110
+    s64 m_pPrev; ///< 0x118
+    s64 m_count; ///< 0x120
+    u8 m_isRunning; ///< 0x128
+    u8 m_isClosed; ///< 0x129
+    u8 m_unk12a[2]; ///< 0x12A
+    s32 m_jobType; ///< 0x12C
+
+    ConnectionManager(nn::nex::EndPointEventHandler *a0, nn::nex::Job::JobType a1, bool a2, bool a3);
     ~ConnectionManager();
-    s64 ConnectionRequest(nn_nex_ConnectionOrientedStream*a0, nn_nex_StationURL const*a1, nn_nex_Buffer*a2, nn_nex_EndPoint*a3);
-    s64 FilterConnectionRequest(nn_nex_ConnectionOrientedStream*a0, nn_nex_StationURL const*a1, nn_nex_Buffer*a2, nn_nex_EndPoint*a3);
-    ConnectionManager(nn_nex_EndPointEventHandler*a0, nn_nex_Job_JobType a1, bool a2, bool a3);
-    s64 ConfigureEndPointForRouting(nn_nex_EndPoint*a0);
+    s64 ConfigureEndPointForRouting(nn::nex::EndPoint *a0);
     u64 Terminate();
-    s64 AttachStream(nn_nex_ConnectionOrientedStream*a0, bool a1);
-    s64 RegisterConnectionFilter(bool (*a0)(nn_nex_UserContext const&, nn_nex_Buffer*, nn_nex_Buffer*, nn_nex_EndPoint*), nn_nex_UserContext a1);
-    s64 ConnectImpl(nn_nex_CallContext*a0, nn_nex_Buffer*a1, nn_nex_Buffer*a2, nn::nex::qList<nn_nex_StationURL> const&a3, nn_nex_EndPoint**a4, unsigned int a5, bool a6, nn_nex_JobConnectEndPoint**a7);
-    s64 Disconnect(nn_nex_CallContext*a0, nn_nex_EndPoint*a1);
-    s64 SetCallResult(nn_nex_qResult*a0, unsigned int*a1);
-    s64 Connect(nn_nex_CallContext*a0, nn_nex_StationURL const&a1, nn_nex_EndPoint**a2, unsigned int a3, nn_nex_JobConnectEndPoint**a4);
+    s64 AttachStream(nn::nex::ConnectionOrientedStream *a0, bool a1);
+    s64 RegisterConnectionFilter(bool (*a0)(nn::nex::UserContext const&, nn::nex::Buffer *, nn::nex::Buffer *, nn::nex::EndPoint *), nn::nex::UserContext a1);
+    s64 ConnectImpl(nn::nex::CallContext *a0, nn::nex::Buffer *a1, nn::nex::Buffer *a2, nn::nex::qList<nn::nex::StationURL> const&a3, nn::nex::EndPoint **a4, unsigned int a5, bool a6, nn::nex::JobConnectEndPoint **a7);
+    s64 Disconnect(nn::nex::CallContext *a0, nn::nex::EndPoint *a1);
+    s64 SetCallResult(nn::nex::qResult *a0, unsigned int *a1);
+    s64 FilterConnectionRequest(nn::nex::ConnectionOrientedStream *a0, nn::nex::StationURL const*a1, nn::nex::Buffer *a2, nn::nex::EndPoint *a3);
+    s64 ConnectionRequest(nn::nex::ConnectionOrientedStream *a0, nn::nex::StationURL const*a1, nn::nex::Buffer *a2, nn::nex::EndPoint *a3);
+    s64 Connect(nn::nex::CallContext *a0, nn::nex::StationURL const&a1, nn::nex::EndPoint **a2, unsigned int a3, nn::nex::JobConnectEndPoint **a4);
 };
 } }
-SIZE_ASSERT(nn_nex_ConnectionManager, 304);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unkf9, 249);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk100, 256);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk108, 264);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk110, 272);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk118, 280);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk120, 288);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk128, 296);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk129, 297);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk12a, 298);
-OFFSET_ASSERT(nn_nex_ConnectionManager, m_unk12c, 300);
+SIZE_ASSERT(nn::nex::ConnectionManager, 304);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_id, 8);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_unkc, 12);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_systemComponent, 16);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pSendFunc, 232);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pEndPoint, 240);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_isStarted, 248);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_unkf9, 249);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pSocketManager, 256);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pFactory, 264);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pNext, 272);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_pPrev, 280);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_count, 288);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_isRunning, 296);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_isClosed, 297);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_unk12a, 298);
+OFFSET_ASSERT(nn::nex::ConnectionManager, m_jobType, 300);
 
 namespace nn { namespace nex { 
-struct RoutingTable
+/// Size 0x30.
+class RoutingTable
 {
+public:
     struct RTEntry;
-    typedef RTEntry nn_nex_RoutingTable_RTEntry;
-    u8 m_unk0[32];
-    s32 m_unk20;
-    u8 m_unk24[4];
-    s32 m_unk28;
-    u8 m_unk2c[4];
-    void PeriodicHouseCleaning(nn_nex_Time const*a0);
-    s64 Add(nn_nex_InetAddress const&a0, nn_nex_InetAddress const&a1, bool a2);
-    s64 Remove(nn_nex_InetAddress const&a0);
+    /// Size 0x98.
+    struct RTEntry
+    {
+        nn::nex::InetAddress m_unk0; ///< 0x0
+        s32 m_unk90; ///< 0x90
+        u8 m_unk94[4]; ///< 0x94
+    };
+    nn::nex::RoutingTable *m_pFirstNode; ///< 0x0
+    nn::nex::RoutingTable *m_pLastNode; ///< 0x8
+    void *m_pRootNode; ///< 0x10
+    s64 m_nodeNum; ///< 0x18
+    s32 m_entryCount; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    s32 m_lastUpdate; ///< 0x28
+    u8 m_unk2c[4]; ///< 0x2C
+
+    void PeriodicHouseCleaning(nn::nex::Time const*a0);
+    s64 Add(nn::nex::InetAddress const&a0, nn::nex::InetAddress const&a1, bool a2);
+    s64 Remove(nn::nex::InetAddress const&a0);
 };
 } }
-typedef nn::nex::RoutingTable::RTEntry nn_nex_RoutingTable_RTEntry;
-SIZE_ASSERT(nn_nex_RoutingTable, 48);
-OFFSET_ASSERT(nn_nex_RoutingTable, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_RoutingTable, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_RoutingTable, m_unk24, 36);
-OFFSET_ASSERT(nn_nex_RoutingTable, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_RoutingTable, m_unk2c, 44);
+SIZE_ASSERT(nn::nex::RoutingTable, 48);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_pFirstNode, 0);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_pLastNode, 8);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_pRootNode, 16);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_nodeNum, 24);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_entryCount, 32);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_unk24, 36);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_lastUpdate, 40);
+OFFSET_ASSERT(nn::nex::RoutingTable, m_unk2c, 44);
+SIZE_ASSERT(nn::nex::RoutingTable::RTEntry, 152);
+OFFSET_ASSERT(nn::nex::RoutingTable::RTEntry, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::RoutingTable::RTEntry, m_unk90, 144);
+OFFSET_ASSERT(nn::nex::RoutingTable::RTEntry, m_unk94, 148);

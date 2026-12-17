@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct AuthenticationInfo
+class AuthenticationInfo
 {
+public:
     // layout unknown: no IDB struct
     ~AuthenticationInfo();
     s64 GetDefaultDummyAuthTokenForRvLogin();
@@ -14,55 +15,60 @@ struct AuthenticationInfo
 } }
 
 namespace nn { namespace nex { 
+/// Size 0x10.
 struct CustomDataHolder
 {
-    u8 m_unk0[8];
-    s64 m_unk8;
+    u8 m_unk0[8]; ///< 0x0
+    s64 m_pData; ///< 0x8
 };
 } }
-SIZE_ASSERT(nn_nex_CustomDataHolder, 16);
-OFFSET_ASSERT(nn_nex_CustomDataHolder, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_CustomDataHolder, m_unk8, 8);
+SIZE_ASSERT(nn::nex::CustomDataHolder, 16);
+OFFSET_ASSERT(nn::nex::CustomDataHolder, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::CustomDataHolder, m_pData, 8);
 
 namespace nn { namespace nex { 
-struct JobAcquireNsaIdToken
+/// Size 0x110.
+class JobAcquireNsaIdToken
 {
-    s64 m_unk0;
-    u8 m_unk8[152];
-    s32 m_unka0;
-    u8 m_unka4;
-    u8 m_unka5[3];
-    s32 m_unka8;
-    u8 m_unkac[52];
-    s64 m_unke0;
-    s64 m_unke8;
-    s64 m_unkf0;
-    s64 m_unkf8;
-    u8 m_unk100[4];
-    s32 m_unk104;
-    s64 m_unk108;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[152]; ///< 0x8
+    s32 m_errorCode; ///< 0xA0
+    u8 m_isRequested; ///< 0xA4
+    u8 m_unka5[3]; ///< 0xA5
+    s32 m_status; ///< 0xA8
+    u8 m_unkac[52]; ///< 0xAC
+    s64 m_pUserHandle; ///< 0xE0
+    s64 m_pRequest; ///< 0xE8
+    s64 m_pResponse; ///< 0xF0
+    s64 m_pContext; ///< 0xF8
+    u8 m_unk100[4]; ///< 0x100
+    s32 m_timeout; ///< 0x104
+    s64 m_pAsyncContext; ///< 0x108
+
     void StepLoadNsaIdToken(long a0);
 };
 } }
-SIZE_ASSERT(nn_nex_JobAcquireNsaIdToken, 272);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unka5, 165);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unkac, 172);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unk100, 256);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unk104, 260);
-OFFSET_ASSERT(nn_nex_JobAcquireNsaIdToken, m_unk108, 264);
+SIZE_ASSERT(nn::nex::JobAcquireNsaIdToken, 272);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_errorCode, 160);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_isRequested, 164);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_unka5, 165);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_status, 168);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_unkac, 172);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pUserHandle, 224);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pRequest, 232);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pResponse, 240);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pContext, 248);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_unk100, 256);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_timeout, 260);
+OFFSET_ASSERT(nn::nex::JobAcquireNsaIdToken, m_pAsyncContext, 264);
 
 namespace nn { namespace nex { 
-struct NintendoAuthenticationDDLDeclarations
+class NintendoAuthenticationDDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     s64 Init();
     ~NintendoAuthenticationDDLDeclarations();
@@ -70,32 +76,41 @@ struct NintendoAuthenticationDDLDeclarations
 } }
 
 namespace nn { namespace nex { 
-struct _DDL_AuthenticationInfo
+/// Size 0x48.
+class _DDL_AuthenticationInfo
 {
-    u8 m_unk0[9];
-    u8 m_unk9;
-    u8 m_unka[46];
-    s32 m_unk38;
-    u8 m_unk3c;
-    u8 m_unk3d[3];
-    s32 m_unk40;
-    u8 m_unk44[4];
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[1]; ///< 0x8
+    u8 m_version; ///< 0x9
+    u8 m_unka[6]; ///< 0xA
+    s64 m_ticket; ///< 0x10
+    u8 m_unk18[32]; ///< 0x18
+    s32 m_userId; ///< 0x38
+    u8 m_kind; ///< 0x3C
+    u8 m_unk3d[3]; ///< 0x3D
+    s32 m_errorCode; ///< 0x40
+    u8 m_unk44[4]; ///< 0x44
+
     ~_DDL_AuthenticationInfo();
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_AuthenticationInfo *a1);
     s64 Clone() const;
-    nn_nex_String GetDataType() const;
-    s64 IsA(nn_nex_String const&a0) const;
-    s64 IsAKindOf(nn_nex_String const&a0) const;
-    s64 StreamIn(nn_nex_Message*a0) const;
-    s64 StreamOut(nn_nex_Message*a0);
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_AuthenticationInfo*a1);
+    nn::nex::String GetDataType() const;
+    s64 IsA(nn::nex::String const&a0) const;
+    s64 StreamIn(nn::nex::Message *a0) const;
+    s64 StreamOut(nn::nex::Message *a0);
+    s64 IsAKindOf(nn::nex::String const&a0) const;
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_AuthenticationInfo, 72);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unka, 10);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk3c, 60);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk3d, 61);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk40, 64);
-OFFSET_ASSERT(nn_nex__DDL_AuthenticationInfo, m_unk44, 68);
+SIZE_ASSERT(nn::nex::_DDL_AuthenticationInfo, 72);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_version, 9);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_unka, 10);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_ticket, 16);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_userId, 56);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_kind, 60);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_unk3d, 61);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_errorCode, 64);
+OFFSET_ASSERT(nn::nex::_DDL_AuthenticationInfo, m_unk44, 68);

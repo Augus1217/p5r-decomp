@@ -39,7 +39,7 @@ void criAtomExPlayer_StopByCategoryId(u16 a0, char a1, s32 a2);
 s64 criAtomExPlayer_AttachSoundObject(u64 a0);
 void criAtomExPlayer_AddPlaybackInfoListEvent(s64 a0, s64 a1);
 void criAtomExPlayer_EnumerateSoundObjectPlayers(s64 a0, void *a1);
-void j_criAtomExPlayer_12AA04C(s64 a0, s64 a1);
+void j_criAtomExPlayer_AddPlaybackInfoListEvent(s64 a0, s64 a1);
 CriDsSNode *criAtomExPlayer_DetachSoundObject(CriAtomExPlayerTag *a0, CriAtomExSoundObjectTag *a1);
 s64 criAtomExPlayer_GetSoundObject(s64 a0);
 s64 criAtomExPlayer_StopAcbPlayback(s64 a0, s32 a1, u32 a2);

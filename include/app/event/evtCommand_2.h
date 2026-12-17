@@ -3,70 +3,75 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCommandArgEffect_tag
+/// Size 0x40.
+typedef struct evtCommandArgEffect_tag
 {
-    u8 unk0[16];
-    s64 pFileWork;
-    u8 unk18[8];
-    evtCommandDataEffect_tag *pData;
-    u8 unk28[16];
-    s64 pWork;
-};
-SIZE_ASSERT(evtCommandArgEffect_tag, 64);
-OFFSET_ASSERT(evtCommandArgEffect_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandArgEffect_tag, pFileWork, 16);
-OFFSET_ASSERT(evtCommandArgEffect_tag, unk18, 24);
-OFFSET_ASSERT(evtCommandArgEffect_tag, pData, 32);
-OFFSET_ASSERT(evtCommandArgEffect_tag, unk28, 40);
-OFFSET_ASSERT(evtCommandArgEffect_tag, pWork, 56);
+    u8 unk0[16]; ///< 0x0
+    s64 pFileWork; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    evtCommandDataEffect *pData; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 pWork; ///< 0x38
+} evtCommandArgEffect;
+SIZE_ASSERT(evtCommandArgEffect, 64);
+OFFSET_ASSERT(evtCommandArgEffect, unk0, 0);
+OFFSET_ASSERT(evtCommandArgEffect, pFileWork, 16);
+OFFSET_ASSERT(evtCommandArgEffect, unk18, 24);
+OFFSET_ASSERT(evtCommandArgEffect, pData, 32);
+OFFSET_ASSERT(evtCommandArgEffect, unk28, 40);
+OFFSET_ASSERT(evtCommandArgEffect, pWork, 56);
 
-struct evtCommandArgEnv_tag
+/// Size 0x40.
+typedef struct evtCommandArgEnv_tag
 {
-    u8 unk0[16];
-    s64 pFileWork;
-    u8 unk18[8];
-    evtCommandDataEnv_tag *pData;
-    evtCtrlWork_tag *pCtrlWork;
-    u8 unk30[8];
-    s64 pWork;
-};
-SIZE_ASSERT(evtCommandArgEnv_tag, 64);
-OFFSET_ASSERT(evtCommandArgEnv_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandArgEnv_tag, pFileWork, 16);
-OFFSET_ASSERT(evtCommandArgEnv_tag, unk18, 24);
-OFFSET_ASSERT(evtCommandArgEnv_tag, pData, 32);
-OFFSET_ASSERT(evtCommandArgEnv_tag, pCtrlWork, 40);
-OFFSET_ASSERT(evtCommandArgEnv_tag, unk30, 48);
-OFFSET_ASSERT(evtCommandArgEnv_tag, pWork, 56);
+    u8 unk0[16]; ///< 0x0
+    s64 pFileWork; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    evtCommandDataEnv *pData; ///< 0x20
+    evtCtrlWork *pCtrlWork; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pWork; ///< 0x38
+} evtCommandArgEnv;
+SIZE_ASSERT(evtCommandArgEnv, 64);
+OFFSET_ASSERT(evtCommandArgEnv, unk0, 0);
+OFFSET_ASSERT(evtCommandArgEnv, pFileWork, 16);
+OFFSET_ASSERT(evtCommandArgEnv, unk18, 24);
+OFFSET_ASSERT(evtCommandArgEnv, pData, 32);
+OFFSET_ASSERT(evtCommandArgEnv, pCtrlWork, 40);
+OFFSET_ASSERT(evtCommandArgEnv, unk30, 48);
+OFFSET_ASSERT(evtCommandArgEnv, pWork, 56);
 
-struct evtCommandBoneSyncParam_tag
+/// Size 0x18.
+typedef struct evtCommandBoneSyncParam_tag
 {
-    u8 unk0[8];
-    s64 pFileWork;
-    s32 assetId;
-    u8 pad_14[4];
-};
-SIZE_ASSERT(evtCommandBoneSyncParam_tag, 24);
-OFFSET_ASSERT(evtCommandBoneSyncParam_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandBoneSyncParam_tag, pFileWork, 8);
-OFFSET_ASSERT(evtCommandBoneSyncParam_tag, assetId, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pFileWork; ///< 0x8
+    s32 assetId; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} evtCommandBoneSyncParam;
+SIZE_ASSERT(evtCommandBoneSyncParam, 24);
+OFFSET_ASSERT(evtCommandBoneSyncParam, unk0, 0);
+OFFSET_ASSERT(evtCommandBoneSyncParam, pFileWork, 8);
+OFFSET_ASSERT(evtCommandBoneSyncParam, assetId, 16);
 
-struct evtCommandBoneSync_tag
+/// Size 0x30.
+typedef struct evtCommandBoneSync_tag
 {
-    u8 unk0[40];
-    s64 pNodeHierarchy;
-};
-SIZE_ASSERT(evtCommandBoneSync_tag, 48);
-OFFSET_ASSERT(evtCommandBoneSync_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandBoneSync_tag, pNodeHierarchy, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pNodeHierarchy; ///< 0x28
+} evtCommandBoneSync;
+SIZE_ASSERT(evtCommandBoneSync, 48);
+OFFSET_ASSERT(evtCommandBoneSync, unk0, 0);
+OFFSET_ASSERT(evtCommandBoneSync, pNodeHierarchy, 40);
 
+/// Size 0x18.
 struct evtCommandCommonPfxListData_t
 {
-    u8 unk0[4];
-    s32 commandId;
-    s32 commandType;
-    u8 unkc[4];
-    s64 pPfxOut;
+    u8 unk0[4]; ///< 0x0
+    s32 commandId; ///< 0x4
+    s32 commandType; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pPfxOut; ///< 0x10
 };
 SIZE_ASSERT(evtCommandCommonPfxListData_t, 24);
 OFFSET_ASSERT(evtCommandCommonPfxListData_t, unk0, 0);
@@ -75,67 +80,69 @@ OFFSET_ASSERT(evtCommandCommonPfxListData_t, commandType, 8);
 OFFSET_ASSERT(evtCommandCommonPfxListData_t, unkc, 12);
 OFFSET_ASSERT(evtCommandCommonPfxListData_t, pPfxOut, 16);
 
-struct evtCommandCommonViewState_tag
+/// Size 0x1E0.
+typedef struct evtCommandCommonViewState_tag
 {
-    s32 unk0;
-    u8 unk4[260];
-    s32 unk108;
-    u8 unk10c[4];
-    s32 unk110;
-    u8 unk114[159];
-    u8 alpha;
-    u8 unk1b4[36];
-    s64 pTexture;
-};
-SIZE_ASSERT(evtCommandCommonViewState_tag, 480);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk4, 4);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk108, 264);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk10c, 268);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk110, 272);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk114, 276);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, alpha, 435);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, unk1b4, 436);
-OFFSET_ASSERT(evtCommandCommonViewState_tag, pTexture, 472);
+    s32 unk0; ///< 0x0
+    u8 unk4[260]; ///< 0x4
+    s32 unk108; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+    s32 unk110; ///< 0x110
+    u8 unk114[159]; ///< 0x114
+    u8 alpha; ///< 0x1B3
+    u8 unk1b4[36]; ///< 0x1B4
+    s64 pTexture; ///< 0x1D8
+} evtCommandCommonViewState;
+SIZE_ASSERT(evtCommandCommonViewState, 480);
+OFFSET_ASSERT(evtCommandCommonViewState, unk0, 0);
+OFFSET_ASSERT(evtCommandCommonViewState, unk4, 4);
+OFFSET_ASSERT(evtCommandCommonViewState, unk108, 264);
+OFFSET_ASSERT(evtCommandCommonViewState, unk10c, 268);
+OFFSET_ASSERT(evtCommandCommonViewState, unk110, 272);
+OFFSET_ASSERT(evtCommandCommonViewState, unk114, 276);
+OFFSET_ASSERT(evtCommandCommonViewState, alpha, 435);
+OFFSET_ASSERT(evtCommandCommonViewState, unk1b4, 436);
+OFFSET_ASSERT(evtCommandCommonViewState, pTexture, 472);
 
+/// Size 0xE68.
 struct evtCommandCommonWork_t
 {
-    s32 flags;
-    u8 unk4[260];
-    s64 pCameraHandle;
-    s64 pCameraView;
-    u8 unk118[12];
-    s32 commandIndex;
-    s64 taskId;
-    u8 unk130[32];
-    s64 pEffectHandle;
-    s64 pPfxList;
-    u8 unk160[4];
-    s32 enabled;
-    u8 unk168[64];
-    s64 pMover;
-    s16 slotId;
-    u8 layer;
-    u8 unk1b3[8];
-    u8 mode;
-    f32 screenWidth;
-    f32 screenHeight;
-    u8 unk1c4[20];
-    s64 pTexture;
-    s64 pendingTaskId;
-    s64 handle;
-    s64 pFadeWork;
-    s64 pFilterWork;
-    s64 pHdrWork;
-    s64 pSkyWork;
-    u8 unk210[1120];
-    s64 pBlankTexture;
-    u8 unk678[1824];
-    s64 unkd98;
-    u8 unkda0[128];
-    s64 unke20;
-    u8 unke28[56];
-    s64 unke60;
+    s32 flags; ///< 0x0
+    u8 unk4[260]; ///< 0x4
+    s64 pCameraHandle; ///< 0x108
+    s64 pCameraView; ///< 0x110
+    u8 unk118[12]; ///< 0x118
+    s32 commandIndex; ///< 0x124
+    s64 taskId; ///< 0x128
+    u8 unk130[32]; ///< 0x130
+    s64 pEffectHandle; ///< 0x150
+    s64 pPfxList; ///< 0x158
+    u8 unk160[4]; ///< 0x160
+    s32 enabled; ///< 0x164
+    u8 unk168[64]; ///< 0x168
+    s64 pMover; ///< 0x1A8
+    s16 slotId; ///< 0x1B0
+    u8 layer; ///< 0x1B2
+    u8 unk1b3[8]; ///< 0x1B3
+    u8 mode; ///< 0x1BB
+    f32 screenWidth; ///< 0x1BC
+    f32 screenHeight; ///< 0x1C0
+    u8 unk1c4[20]; ///< 0x1C4
+    s64 pTexture; ///< 0x1D8
+    s64 pendingTaskId; ///< 0x1E0
+    s64 handle; ///< 0x1E8
+    s64 pFadeWork; ///< 0x1F0
+    s64 pFilterWork; ///< 0x1F8
+    s64 pHdrWork; ///< 0x200
+    s64 pSkyWork; ///< 0x208
+    u8 unk210[1120]; ///< 0x210
+    s64 pBlankTexture; ///< 0x670
+    u8 unk678[1824]; ///< 0x678
+    s64 unkd98; ///< 0xD98
+    u8 unkda0[128]; ///< 0xDA0
+    s64 unke20; ///< 0xE20
+    u8 unke28[56]; ///< 0xE28
+    s64 unke60; ///< 0xE60
 };
 SIZE_ASSERT(evtCommandCommonWork_t, 3688);
 OFFSET_ASSERT(evtCommandCommonWork_t, flags, 0);
@@ -175,61 +182,69 @@ OFFSET_ASSERT(evtCommandCommonWork_t, unke20, 3616);
 OFFSET_ASSERT(evtCommandCommonWork_t, unke28, 3624);
 OFFSET_ASSERT(evtCommandCommonWork_t, unke60, 3680);
 
-struct evtCommandCommonWork_tag
+/// Size 0x108.
+typedef struct evtCommandCommonWork_tag
 {
-    u8 unk0[260];
-    u8 visible;
-    u8 enabled;
-    u8 active;
-    u8 locked;
-};
-SIZE_ASSERT(evtCommandCommonWork_tag, 264);
-OFFSET_ASSERT(evtCommandCommonWork_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandCommonWork_tag, visible, 260);
-OFFSET_ASSERT(evtCommandCommonWork_tag, enabled, 261);
-OFFSET_ASSERT(evtCommandCommonWork_tag, active, 262);
-OFFSET_ASSERT(evtCommandCommonWork_tag, locked, 263);
+    u8 unk0[260]; ///< 0x0
+    u8 visible; ///< 0x104
+    u8 enabled; ///< 0x105
+    u8 active; ///< 0x106
+    u8 locked; ///< 0x107
+} evtCommandCommonWork;
+SIZE_ASSERT(evtCommandCommonWork, 264);
+OFFSET_ASSERT(evtCommandCommonWork, unk0, 0);
+OFFSET_ASSERT(evtCommandCommonWork, visible, 260);
+OFFSET_ASSERT(evtCommandCommonWork, enabled, 261);
+OFFSET_ASSERT(evtCommandCommonWork, active, 262);
+OFFSET_ASSERT(evtCommandCommonWork, locked, 263);
 
-struct evtCommandDataEffect_tag
+/// Size 0x40.
+typedef struct evtCommandDataEffect_tag
 {
-    u8 unk0[12];
-    s32 assetId;
-    u8 unk10[8];
-    s32 frameEnd;
-    u8 unk1c[28];
-    s64 pParam;
-};
-SIZE_ASSERT(evtCommandDataEffect_tag, 64);
-OFFSET_ASSERT(evtCommandDataEffect_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandDataEffect_tag, assetId, 12);
-OFFSET_ASSERT(evtCommandDataEffect_tag, unk10, 16);
-OFFSET_ASSERT(evtCommandDataEffect_tag, frameEnd, 24);
-OFFSET_ASSERT(evtCommandDataEffect_tag, unk1c, 28);
-OFFSET_ASSERT(evtCommandDataEffect_tag, pParam, 56);
+    u8 unk0[12]; ///< 0x0
+    s32 assetId; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s32 frameEnd; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    s64 pParam; ///< 0x38
+} evtCommandDataEffect;
+SIZE_ASSERT(evtCommandDataEffect, 64);
+OFFSET_ASSERT(evtCommandDataEffect, unk0, 0);
+OFFSET_ASSERT(evtCommandDataEffect, assetId, 12);
+OFFSET_ASSERT(evtCommandDataEffect, unk10, 16);
+OFFSET_ASSERT(evtCommandDataEffect, frameEnd, 24);
+OFFSET_ASSERT(evtCommandDataEffect, unk1c, 28);
+OFFSET_ASSERT(evtCommandDataEffect, pParam, 56);
 
-struct evtCommandDataEnv_tag
+/// Size 0x40.
+typedef struct evtCommandDataEnv_tag
 {
-    u8 unk0[20];
-    s32 startFrame;
-    s32 duration;
-    u8 unk1c[28];
-    evtCommandParamEnvFade_tag *pParam;
-};
-SIZE_ASSERT(evtCommandDataEnv_tag, 64);
-OFFSET_ASSERT(evtCommandDataEnv_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandDataEnv_tag, startFrame, 20);
-OFFSET_ASSERT(evtCommandDataEnv_tag, duration, 24);
-OFFSET_ASSERT(evtCommandDataEnv_tag, unk1c, 28);
-OFFSET_ASSERT(evtCommandDataEnv_tag, pParam, 56);
+    u8 unk0[12]; ///< 0x0
+    s32 assetId; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    s32 startFrame; ///< 0x14
+    s32 duration; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    evtCommandParamEnvFade *pParam; ///< 0x38
+} evtCommandDataEnv;
+SIZE_ASSERT(evtCommandDataEnv, 64);
+OFFSET_ASSERT(evtCommandDataEnv, unk0, 0);
+OFFSET_ASSERT(evtCommandDataEnv, assetId, 12);
+OFFSET_ASSERT(evtCommandDataEnv, unk10, 16);
+OFFSET_ASSERT(evtCommandDataEnv, startFrame, 20);
+OFFSET_ASSERT(evtCommandDataEnv, duration, 24);
+OFFSET_ASSERT(evtCommandDataEnv, unk1c, 28);
+OFFSET_ASSERT(evtCommandDataEnv, pParam, 56);
 
+/// Size 0x28.
 struct evtCommandData_t
 {
-    void *RequestFunc;
-    void *UpdateFunc;
-    void *RenderFunc;
-    void *DestroyFunc;
-    s32 UpdateWorkSize;
-    s32 CommandParamSize;
+    void *RequestFunc; ///< 0x0
+    void *UpdateFunc; ///< 0x8
+    void *RenderFunc; ///< 0x10
+    void *DestroyFunc; ///< 0x18
+    s32 UpdateWorkSize; ///< 0x20
+    s32 CommandParamSize; ///< 0x24
 };
 SIZE_ASSERT(evtCommandData_t, 40);
 OFFSET_ASSERT(evtCommandData_t, RequestFunc, 0);
@@ -239,314 +254,342 @@ OFFSET_ASSERT(evtCommandData_t, DestroyFunc, 24);
 OFFSET_ASSERT(evtCommandData_t, UpdateWorkSize, 32);
 OFFSET_ASSERT(evtCommandData_t, CommandParamSize, 36);
 
-struct evtCommandEnvironmentSceneState_tag
+/// Size 0x3C0.
+typedef struct evtCommandEnvironmentSceneState_tag
 {
-    u8 unk0[748];
-    s32 unk2ec;
-    s32 unk2f0;
-    s32 unk2f4;
-    s32 unk2f8;
-    f32 unk2fc;
-    s32 unk300;
-    u8 unk304[184];
-    s32 clearColor;
-};
-SIZE_ASSERT(evtCommandEnvironmentSceneState_tag, 960);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk2ec, 748);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk2f0, 752);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk2f4, 756);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk2f8, 760);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk2fc, 764);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk300, 768);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, unk304, 772);
-OFFSET_ASSERT(evtCommandEnvironmentSceneState_tag, clearColor, 956);
+    u8 unk0[748]; ///< 0x0
+    s32 unk2ec; ///< 0x2EC
+    s32 unk2f0; ///< 0x2F0
+    s32 unk2f4; ///< 0x2F4
+    s32 unk2f8; ///< 0x2F8
+    f32 unk2fc; ///< 0x2FC
+    s32 unk300; ///< 0x300
+    u8 unk304[184]; ///< 0x304
+    s32 clearColor; ///< 0x3BC
+} evtCommandEnvironmentSceneState;
+SIZE_ASSERT(evtCommandEnvironmentSceneState, 960);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk0, 0);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2ec, 748);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f0, 752);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f4, 756);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2f8, 760);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk2fc, 764);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk300, 768);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, unk304, 772);
+OFFSET_ASSERT(evtCommandEnvironmentSceneState, clearColor, 956);
 
-struct evtCommandEnvironmentSetupContext_tag
+/// Size 0x30.
+typedef struct evtCommandEnvironmentSetupContext_tag
 {
-    u8 unk0[16];
-    s64 pFile;
-    u8 unk18[8];
-    evtCommandSetupAsset_tag *pAsset;
-    s64 pLightBuf;
-};
-SIZE_ASSERT(evtCommandEnvironmentSetupContext_tag, 48);
-OFFSET_ASSERT(evtCommandEnvironmentSetupContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandEnvironmentSetupContext_tag, pFile, 16);
-OFFSET_ASSERT(evtCommandEnvironmentSetupContext_tag, unk18, 24);
-OFFSET_ASSERT(evtCommandEnvironmentSetupContext_tag, pAsset, 32);
-OFFSET_ASSERT(evtCommandEnvironmentSetupContext_tag, pLightBuf, 40);
+    u8 unk0[16]; ///< 0x0
+    s64 pFile; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    evtCommandSetupAsset *pAsset; ///< 0x20
+    s64 pLightBuf; ///< 0x28
+} evtCommandEnvironmentSetupContext;
+SIZE_ASSERT(evtCommandEnvironmentSetupContext, 48);
+OFFSET_ASSERT(evtCommandEnvironmentSetupContext, unk0, 0);
+OFFSET_ASSERT(evtCommandEnvironmentSetupContext, pFile, 16);
+OFFSET_ASSERT(evtCommandEnvironmentSetupContext, unk18, 24);
+OFFSET_ASSERT(evtCommandEnvironmentSetupContext, pAsset, 32);
+OFFSET_ASSERT(evtCommandEnvironmentSetupContext, pLightBuf, 40);
 
-struct evtCommandFrameJumpContext_tag
+/// Size 0x30.
+typedef struct evtCommandFrameJumpContext_tag
 {
-    u8 unk0[32];
-    evtCommandFrameJumpSrc_tag *pSrc;
-    evtCommandFrameJumpDst_tag *pDst;
-};
-SIZE_ASSERT(evtCommandFrameJumpContext_tag, 48);
-OFFSET_ASSERT(evtCommandFrameJumpContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandFrameJumpContext_tag, pSrc, 32);
-OFFSET_ASSERT(evtCommandFrameJumpContext_tag, pDst, 40);
+    u8 unk0[32]; ///< 0x0
+    evtCommandFrameJumpSrc *pSrc; ///< 0x20
+    evtCommandFrameJumpDst *pDst; ///< 0x28
+} evtCommandFrameJumpContext;
+SIZE_ASSERT(evtCommandFrameJumpContext, 48);
+OFFSET_ASSERT(evtCommandFrameJumpContext, unk0, 0);
+OFFSET_ASSERT(evtCommandFrameJumpContext, pSrc, 32);
+OFFSET_ASSERT(evtCommandFrameJumpContext, pDst, 40);
 
-struct evtCommandFrameJumpDst_tag
+/// Size 0x128.
+typedef struct evtCommandFrameJumpDst_tag
 {
-    u8 unk0[292];
-    s32 jumpFrame;
-};
-SIZE_ASSERT(evtCommandFrameJumpDst_tag, 296);
-OFFSET_ASSERT(evtCommandFrameJumpDst_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandFrameJumpDst_tag, jumpFrame, 292);
+    u8 unk0[292]; ///< 0x0
+    s32 jumpFrame; ///< 0x124
+} evtCommandFrameJumpDst;
+SIZE_ASSERT(evtCommandFrameJumpDst, 296);
+OFFSET_ASSERT(evtCommandFrameJumpDst, unk0, 0);
+OFFSET_ASSERT(evtCommandFrameJumpDst, jumpFrame, 292);
 
-struct evtCommandFrameJumpSrc_tag
+/// Size 0x40.
+typedef struct evtCommandFrameJumpSrc_tag
 {
-    u8 unk0[56];
-    s64 pFrame;
-};
-SIZE_ASSERT(evtCommandFrameJumpSrc_tag, 64);
-OFFSET_ASSERT(evtCommandFrameJumpSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandFrameJumpSrc_tag, pFrame, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pFrame; ///< 0x38
+} evtCommandFrameJumpSrc;
+SIZE_ASSERT(evtCommandFrameJumpSrc, 64);
+OFFSET_ASSERT(evtCommandFrameJumpSrc, unk0, 0);
+OFFSET_ASSERT(evtCommandFrameJumpSrc, pFrame, 56);
 
-struct evtCommandHelperSync_tag
+/// Size 0x30.
+typedef struct evtCommandHelperSync_tag
 {
-    u8 unk0[40];
-    s64 pNodeHierarchy;
-};
-SIZE_ASSERT(evtCommandHelperSync_tag, 48);
-OFFSET_ASSERT(evtCommandHelperSync_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandHelperSync_tag, pNodeHierarchy, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pNodeHierarchy; ///< 0x28
+} evtCommandHelperSync;
+SIZE_ASSERT(evtCommandHelperSync, 48);
+OFFSET_ASSERT(evtCommandHelperSync, unk0, 0);
+OFFSET_ASSERT(evtCommandHelperSync, pNodeHierarchy, 40);
 
-struct evtCommandHelperWork_tag
+/// Size 0x40.
+typedef struct evtCommandHelperWork_tag
 {
-    u8 unk0[56];
-    s64 pState;
-};
-SIZE_ASSERT(evtCommandHelperWork_tag, 64);
-OFFSET_ASSERT(evtCommandHelperWork_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandHelperWork_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pState; ///< 0x38
+} evtCommandHelperWork;
+SIZE_ASSERT(evtCommandHelperWork, 64);
+OFFSET_ASSERT(evtCommandHelperWork, unk0, 0);
+OFFSET_ASSERT(evtCommandHelperWork, pState, 56);
 
-struct evtCommandInitBuffer_tag
+/// Size 0x18.
+typedef struct evtCommandInitBuffer_tag
 {
-    u8 unk0[20];
-    s32 flags;
-};
-SIZE_ASSERT(evtCommandInitBuffer_tag, 24);
-OFFSET_ASSERT(evtCommandInitBuffer_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandInitBuffer_tag, flags, 20);
+    u8 unk0[20]; ///< 0x0
+    s32 flags; ///< 0x14
+} evtCommandInitBuffer;
+SIZE_ASSERT(evtCommandInitBuffer, 24);
+OFFSET_ASSERT(evtCommandInitBuffer, unk0, 0);
+OFFSET_ASSERT(evtCommandInitBuffer, flags, 20);
 
-struct evtCommandInitContext_tag
+/// Size 0x40.
+typedef struct evtCommandInitContext_tag
 {
-    u8 unk0[56];
-    evtCommandInitBuffer_tag *pState;
-};
-SIZE_ASSERT(evtCommandInitContext_tag, 64);
-OFFSET_ASSERT(evtCommandInitContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandInitContext_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    evtCommandInitBuffer *pState; ///< 0x38
+} evtCommandInitContext;
+SIZE_ASSERT(evtCommandInitContext, 64);
+OFFSET_ASSERT(evtCommandInitContext, unk0, 0);
+OFFSET_ASSERT(evtCommandInitContext, pState, 56);
 
-struct evtCommandInstance_tag
+/// Size 0x40.
+typedef struct evtCommandInstance_tag
 {
-    s64 pSelf;
-    u8 unk8[20];
-    s32 commandIndex;
-    u8 unk20[24];
-    s64 pWork;
-};
-SIZE_ASSERT(evtCommandInstance_tag, 64);
-OFFSET_ASSERT(evtCommandInstance_tag, pSelf, 0);
-OFFSET_ASSERT(evtCommandInstance_tag, unk8, 8);
-OFFSET_ASSERT(evtCommandInstance_tag, commandIndex, 28);
-OFFSET_ASSERT(evtCommandInstance_tag, unk20, 32);
-OFFSET_ASSERT(evtCommandInstance_tag, pWork, 56);
+    s64 pSelf; ///< 0x0
+    u8 unk8[20]; ///< 0x8
+    s32 commandIndex; ///< 0x1C
+    u8 unk20[24]; ///< 0x20
+    s64 pWork; ///< 0x38
+} evtCommandInstance;
+SIZE_ASSERT(evtCommandInstance, 64);
+OFFSET_ASSERT(evtCommandInstance, pSelf, 0);
+OFFSET_ASSERT(evtCommandInstance, unk8, 8);
+OFFSET_ASSERT(evtCommandInstance, commandIndex, 28);
+OFFSET_ASSERT(evtCommandInstance, unk20, 32);
+OFFSET_ASSERT(evtCommandInstance, pWork, 56);
 
-struct evtCommandMatrix_tag
+/// Size 0x40.
+typedef struct evtCommandMatrix_tag
 {
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(evtCommandMatrix_tag, 64);
-OFFSET_ASSERT(evtCommandMatrix_tag, m00, 0);
-OFFSET_ASSERT(evtCommandMatrix_tag, m01, 4);
-OFFSET_ASSERT(evtCommandMatrix_tag, m02, 8);
-OFFSET_ASSERT(evtCommandMatrix_tag, m03, 12);
-OFFSET_ASSERT(evtCommandMatrix_tag, m10, 16);
-OFFSET_ASSERT(evtCommandMatrix_tag, m11, 20);
-OFFSET_ASSERT(evtCommandMatrix_tag, m12, 24);
-OFFSET_ASSERT(evtCommandMatrix_tag, m13, 28);
-OFFSET_ASSERT(evtCommandMatrix_tag, m20, 32);
-OFFSET_ASSERT(evtCommandMatrix_tag, m21, 36);
-OFFSET_ASSERT(evtCommandMatrix_tag, m22, 40);
-OFFSET_ASSERT(evtCommandMatrix_tag, m23, 44);
-OFFSET_ASSERT(evtCommandMatrix_tag, m30, 48);
-OFFSET_ASSERT(evtCommandMatrix_tag, m31, 52);
-OFFSET_ASSERT(evtCommandMatrix_tag, m32, 56);
-OFFSET_ASSERT(evtCommandMatrix_tag, m33, 60);
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} evtCommandMatrix;
+SIZE_ASSERT(evtCommandMatrix, 64);
+OFFSET_ASSERT(evtCommandMatrix, m00, 0);
+OFFSET_ASSERT(evtCommandMatrix, m01, 4);
+OFFSET_ASSERT(evtCommandMatrix, m02, 8);
+OFFSET_ASSERT(evtCommandMatrix, m03, 12);
+OFFSET_ASSERT(evtCommandMatrix, m10, 16);
+OFFSET_ASSERT(evtCommandMatrix, m11, 20);
+OFFSET_ASSERT(evtCommandMatrix, m12, 24);
+OFFSET_ASSERT(evtCommandMatrix, m13, 28);
+OFFSET_ASSERT(evtCommandMatrix, m20, 32);
+OFFSET_ASSERT(evtCommandMatrix, m21, 36);
+OFFSET_ASSERT(evtCommandMatrix, m22, 40);
+OFFSET_ASSERT(evtCommandMatrix, m23, 44);
+OFFSET_ASSERT(evtCommandMatrix, m30, 48);
+OFFSET_ASSERT(evtCommandMatrix, m31, 52);
+OFFSET_ASSERT(evtCommandMatrix, m32, 56);
+OFFSET_ASSERT(evtCommandMatrix, m33, 60);
 
-struct evtCommandMoverHandle_tag
+/// Size 0x40.
+typedef struct evtCommandMoverHandle_tag
 {
-    u8 unk0[56];
-    s64 pMoverHandle;
-};
-SIZE_ASSERT(evtCommandMoverHandle_tag, 64);
-OFFSET_ASSERT(evtCommandMoverHandle_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandMoverHandle_tag, pMoverHandle, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverHandle; ///< 0x38
+} evtCommandMoverHandle;
+SIZE_ASSERT(evtCommandMoverHandle, 64);
+OFFSET_ASSERT(evtCommandMoverHandle, unk0, 0);
+OFFSET_ASSERT(evtCommandMoverHandle, pMoverHandle, 56);
 
-struct evtCommandMoverPair_tag
+/// Size 0x40.
+typedef struct evtCommandMoverPair_tag
 {
-    u8 unk0[56];
-    s64 pState;
-};
-SIZE_ASSERT(evtCommandMoverPair_tag, 64);
-OFFSET_ASSERT(evtCommandMoverPair_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandMoverPair_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pState; ///< 0x38
+} evtCommandMoverPair;
+SIZE_ASSERT(evtCommandMoverPair, 64);
+OFFSET_ASSERT(evtCommandMoverPair, unk0, 0);
+OFFSET_ASSERT(evtCommandMoverPair, pState, 56);
 
-struct evtCommandMoverSlot_tag
+/// Size 0x40.
+typedef struct evtCommandMoverSlot_tag
 {
-    u8 unk0[56];
-    s64 pMoverHandle;
-};
-SIZE_ASSERT(evtCommandMoverSlot_tag, 64);
-OFFSET_ASSERT(evtCommandMoverSlot_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandMoverSlot_tag, pMoverHandle, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverHandle; ///< 0x38
+} evtCommandMoverSlot;
+SIZE_ASSERT(evtCommandMoverSlot, 64);
+OFFSET_ASSERT(evtCommandMoverSlot, unk0, 0);
+OFFSET_ASSERT(evtCommandMoverSlot, pMoverHandle, 56);
 
-struct evtCommandParamEnvFade_tag
+/// Size 0x10.
+typedef struct evtCommandParamEnvFade_tag
 {
-    u8 unk0[12];
-    s32 color;
-};
-SIZE_ASSERT(evtCommandParamEnvFade_tag, 16);
-OFFSET_ASSERT(evtCommandParamEnvFade_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandParamEnvFade_tag, color, 12);
+    u8 unk0[6]; ///< 0x0
+    s16 fadeKind; ///< 0x6
+    s32 paramId; ///< 0x8
+    s32 color; ///< 0xC
+} evtCommandParamEnvFade;
+SIZE_ASSERT(evtCommandParamEnvFade, 16);
+OFFSET_ASSERT(evtCommandParamEnvFade, unk0, 0);
+OFFSET_ASSERT(evtCommandParamEnvFade, fadeKind, 6);
+OFFSET_ASSERT(evtCommandParamEnvFade, paramId, 8);
+OFFSET_ASSERT(evtCommandParamEnvFade, color, 12);
 
-struct evtCommandParseState_tag
+/// Size 0x40.
+typedef struct evtCommandParseState_tag
 {
-    u8 unk0[56];
-    s64 pValues;
-};
-SIZE_ASSERT(evtCommandParseState_tag, 64);
-OFFSET_ASSERT(evtCommandParseState_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandParseState_tag, pValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pValues; ///< 0x38
+} evtCommandParseState;
+SIZE_ASSERT(evtCommandParseState, 64);
+OFFSET_ASSERT(evtCommandParseState, unk0, 0);
+OFFSET_ASSERT(evtCommandParseState, pValues, 56);
 
-struct evtCommandPfxList_tag
+/// Size 0x18.
+typedef struct evtCommandPfxList_tag
 {
-    u8 unk0[16];
-    s64 pPfxList;
-};
-SIZE_ASSERT(evtCommandPfxList_tag, 24);
-OFFSET_ASSERT(evtCommandPfxList_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandPfxList_tag, pPfxList, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pPfxList; ///< 0x10
+} evtCommandPfxList;
+SIZE_ASSERT(evtCommandPfxList, 24);
+OFFSET_ASSERT(evtCommandPfxList, unk0, 0);
+OFFSET_ASSERT(evtCommandPfxList, pPfxList, 16);
 
-struct evtCommandReleaseTextureContext_tag
+/// Size 0x40.
+typedef struct evtCommandReleaseTextureContext_tag
 {
-    u8 unk0[56];
-    evtCommandReleaseTextureSlots_tag *pSlots;
-};
-SIZE_ASSERT(evtCommandReleaseTextureContext_tag, 64);
-OFFSET_ASSERT(evtCommandReleaseTextureContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandReleaseTextureContext_tag, pSlots, 56);
+    u8 unk0[56]; ///< 0x0
+    evtCommandReleaseTextureSlots *pSlots; ///< 0x38
+} evtCommandReleaseTextureContext;
+SIZE_ASSERT(evtCommandReleaseTextureContext, 64);
+OFFSET_ASSERT(evtCommandReleaseTextureContext, unk0, 0);
+OFFSET_ASSERT(evtCommandReleaseTextureContext, pSlots, 56);
 
-struct evtCommandReleaseTextureSlots_tag
+/// Size 0x10.
+typedef struct evtCommandReleaseTextureSlots_tag
 {
-    u8 unk0[8];
-    s64 pMover;
-};
-SIZE_ASSERT(evtCommandReleaseTextureSlots_tag, 16);
-OFFSET_ASSERT(evtCommandReleaseTextureSlots_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandReleaseTextureSlots_tag, pMover, 8);
+    utlMoverWork_s *pMoverWork; ///< 0x0
+    s64 pMover; ///< 0x8
+} evtCommandReleaseTextureSlots;
+SIZE_ASSERT(evtCommandReleaseTextureSlots, 16);
+OFFSET_ASSERT(evtCommandReleaseTextureSlots, pMoverWork, 0);
+OFFSET_ASSERT(evtCommandReleaseTextureSlots, pMover, 8);
 
-struct evtCommandRequestWork_tag
+/// Size 0x20.
+typedef struct evtCommandRequestWork_tag
 {
-    s64 pSelf;
-    u8 unk8[4];
-    s32 flags;
-    u8 unk10[12];
-    s32 commandIndex;
-};
-SIZE_ASSERT(evtCommandRequestWork_tag, 32);
-OFFSET_ASSERT(evtCommandRequestWork_tag, pSelf, 0);
-OFFSET_ASSERT(evtCommandRequestWork_tag, unk8, 8);
-OFFSET_ASSERT(evtCommandRequestWork_tag, flags, 12);
-OFFSET_ASSERT(evtCommandRequestWork_tag, unk10, 16);
-OFFSET_ASSERT(evtCommandRequestWork_tag, commandIndex, 28);
+    s64 pSelf; ///< 0x0
+    u8 unk8[4]; ///< 0x8
+    s32 flags; ///< 0xC
+    u8 unk10[12]; ///< 0x10
+    s32 commandIndex; ///< 0x1C
+} evtCommandRequestWork;
+SIZE_ASSERT(evtCommandRequestWork, 32);
+OFFSET_ASSERT(evtCommandRequestWork, pSelf, 0);
+OFFSET_ASSERT(evtCommandRequestWork, unk8, 8);
+OFFSET_ASSERT(evtCommandRequestWork, flags, 12);
+OFFSET_ASSERT(evtCommandRequestWork, unk10, 16);
+OFFSET_ASSERT(evtCommandRequestWork, commandIndex, 28);
 
-struct evtCommandSetupAsset_tag
+/// Size 0x40.
+typedef struct evtCommandSetupAsset_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtCommandSetupAsset_tag, 64);
-OFFSET_ASSERT(evtCommandSetupAsset_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandSetupAsset_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtCommandSetupAsset;
+SIZE_ASSERT(evtCommandSetupAsset, 64);
+OFFSET_ASSERT(evtCommandSetupAsset, unk0, 0);
+OFFSET_ASSERT(evtCommandSetupAsset, pData, 56);
 
-struct evtCommandStateRecordCmd_tag
+/// Size 0x40.
+typedef struct evtCommandStateRecordCmd_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtCommandStateRecordCmd_tag, 64);
-OFFSET_ASSERT(evtCommandStateRecordCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandStateRecordCmd_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtCommandStateRecordCmd;
+SIZE_ASSERT(evtCommandStateRecordCmd, 64);
+OFFSET_ASSERT(evtCommandStateRecordCmd, unk0, 0);
+OFFSET_ASSERT(evtCommandStateRecordCmd, pRecord, 56);
 
-struct evtCommandTransform_tag
+/// Size 0x40.
+typedef struct evtCommandTransform_tag
 {
-    u8 unk0[4];
-    f32 xAxisY;
-    f32 xAxisZ;
-    f32 xAxisW;
-    f32 yAxisX;
-    f32 yAxisY;
-    f32 yAxisZ;
-    f32 yAxisW;
-    f32 zAxisX;
-    f32 zAxisY;
-    f32 zAxisZ;
-    f32 zAxisW;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 posW;
-};
-SIZE_ASSERT(evtCommandTransform_tag, 64);
-OFFSET_ASSERT(evtCommandTransform_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandTransform_tag, xAxisY, 4);
-OFFSET_ASSERT(evtCommandTransform_tag, xAxisZ, 8);
-OFFSET_ASSERT(evtCommandTransform_tag, xAxisW, 12);
-OFFSET_ASSERT(evtCommandTransform_tag, yAxisX, 16);
-OFFSET_ASSERT(evtCommandTransform_tag, yAxisY, 20);
-OFFSET_ASSERT(evtCommandTransform_tag, yAxisZ, 24);
-OFFSET_ASSERT(evtCommandTransform_tag, yAxisW, 28);
-OFFSET_ASSERT(evtCommandTransform_tag, zAxisX, 32);
-OFFSET_ASSERT(evtCommandTransform_tag, zAxisY, 36);
-OFFSET_ASSERT(evtCommandTransform_tag, zAxisZ, 40);
-OFFSET_ASSERT(evtCommandTransform_tag, zAxisW, 44);
-OFFSET_ASSERT(evtCommandTransform_tag, posX, 48);
-OFFSET_ASSERT(evtCommandTransform_tag, posY, 52);
-OFFSET_ASSERT(evtCommandTransform_tag, posZ, 56);
-OFFSET_ASSERT(evtCommandTransform_tag, posW, 60);
+    f32 xAxisX; ///< 0x0
+    f32 xAxisY; ///< 0x4
+    f32 xAxisZ; ///< 0x8
+    f32 xAxisW; ///< 0xC
+    f32 yAxisX; ///< 0x10
+    f32 yAxisY; ///< 0x14
+    f32 yAxisZ; ///< 0x18
+    f32 yAxisW; ///< 0x1C
+    f32 zAxisX; ///< 0x20
+    f32 zAxisY; ///< 0x24
+    f32 zAxisZ; ///< 0x28
+    f32 zAxisW; ///< 0x2C
+    f32 posX; ///< 0x30
+    f32 posY; ///< 0x34
+    f32 posZ; ///< 0x38
+    f32 posW; ///< 0x3C
+} evtCommandTransform;
+SIZE_ASSERT(evtCommandTransform, 64);
+OFFSET_ASSERT(evtCommandTransform, xAxisX, 0);
+OFFSET_ASSERT(evtCommandTransform, xAxisY, 4);
+OFFSET_ASSERT(evtCommandTransform, xAxisZ, 8);
+OFFSET_ASSERT(evtCommandTransform, xAxisW, 12);
+OFFSET_ASSERT(evtCommandTransform, yAxisX, 16);
+OFFSET_ASSERT(evtCommandTransform, yAxisY, 20);
+OFFSET_ASSERT(evtCommandTransform, yAxisZ, 24);
+OFFSET_ASSERT(evtCommandTransform, yAxisW, 28);
+OFFSET_ASSERT(evtCommandTransform, zAxisX, 32);
+OFFSET_ASSERT(evtCommandTransform, zAxisY, 36);
+OFFSET_ASSERT(evtCommandTransform, zAxisZ, 40);
+OFFSET_ASSERT(evtCommandTransform, zAxisW, 44);
+OFFSET_ASSERT(evtCommandTransform, posX, 48);
+OFFSET_ASSERT(evtCommandTransform, posY, 52);
+OFFSET_ASSERT(evtCommandTransform, posZ, 56);
+OFFSET_ASSERT(evtCommandTransform, posW, 60);
 
+/// Size 0x38.
 struct evtCommandWork_s
 {
-    s32 AddrID;
-    s32 Flags;
-    void *hFile;
-    s32 CommandIndex;
-    s32 CommandType;
-    void *pCommandData;
-    evtCommandCommonWork_t *pCommonWork;
-    evtCommandWork_s_28_t *pCamera;
-    evtCommandWork_s_30_t *pUpdateWork;
+    s32 AddrID; ///< 0x0
+    s32 Flags; ///< 0x4
+    void *hFile; ///< 0x8
+    s32 CommandIndex; ///< 0x10
+    s32 CommandType; ///< 0x14
+    void *pCommandData; ///< 0x18
+    evtCommandCommonWork_t *pCommonWork; ///< 0x20
+    evtCommandWork_s_28_t *pCamera; ///< 0x28
+    evtCommandWork_s_30_t *pUpdateWork; ///< 0x30
 };
 SIZE_ASSERT(evtCommandWork_s, 56);
 OFFSET_ASSERT(evtCommandWork_s, AddrID, 0);
@@ -559,27 +602,29 @@ OFFSET_ASSERT(evtCommandWork_s, pCommonWork, 32);
 OFFSET_ASSERT(evtCommandWork_s, pCamera, 40);
 OFFSET_ASSERT(evtCommandWork_s, pUpdateWork, 48);
 
+/// Size 0x1B8.
 struct evtCommandWork_s_28_t
 {
-    u8 unk0[260];
-    u8 eventCount;
-    u8 callCount;
-    u8 loopCount;
-    u8 retryCount;
-    s32 moveCmdId;
-    s32 animCmdId;
-    s32 rotCmdId;
-    u8 unk114[4];
-    s32 frame;
-    u8 unk11c[12];
-    s64 pScriptData;
-    u8 unk130[32];
-    s32 flags;
-    u8 unk154[16];
-    s32 rawValue;
-    u8 unk168[75];
-    u8 alpha;
-    u8 pad_1b4[4];
+    u8 unk0[260]; ///< 0x0
+    u8 eventCount; ///< 0x104
+    u8 callCount; ///< 0x105
+    u8 loopCount; ///< 0x106
+    u8 retryCount; ///< 0x107
+    s32 moveCmdId; ///< 0x108
+    s32 animCmdId; ///< 0x10C
+    s32 rotCmdId; ///< 0x110
+    u8 unk114[4]; ///< 0x114
+    s32 frame; ///< 0x118
+    u8 unk11c[8]; ///< 0x11C
+    s32 cameraId; ///< 0x124
+    s64 pScriptData; ///< 0x128
+    u8 unk130[32]; ///< 0x130
+    s32 flags; ///< 0x150
+    u8 unk154[16]; ///< 0x154
+    s32 rawValue; ///< 0x164
+    u8 unk168[75]; ///< 0x168
+    u8 alpha; ///< 0x1B3
+    u8 pad_1b4[4]; ///< 0x1B4
 };
 SIZE_ASSERT(evtCommandWork_s_28_t, 440);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk0, 0);
@@ -593,6 +638,7 @@ OFFSET_ASSERT(evtCommandWork_s_28_t, rotCmdId, 272);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk114, 276);
 OFFSET_ASSERT(evtCommandWork_s_28_t, frame, 280);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk11c, 284);
+OFFSET_ASSERT(evtCommandWork_s_28_t, cameraId, 292);
 OFFSET_ASSERT(evtCommandWork_s_28_t, pScriptData, 296);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk130, 304);
 OFFSET_ASSERT(evtCommandWork_s_28_t, flags, 336);
@@ -601,12 +647,13 @@ OFFSET_ASSERT(evtCommandWork_s_28_t, rawValue, 356);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk168, 360);
 OFFSET_ASSERT(evtCommandWork_s_28_t, alpha, 435);
 
+/// Size 0x1B4.
 struct evtCommandWork_s_30_t
 {
-    u8 unk0[424];
-    s32 keyStart;
-    u8 unk1ac[4];
-    s32 keyEnd;
+    u8 unk0[424]; ///< 0x0
+    s32 keyStart; ///< 0x1A8
+    u8 unk1ac[4]; ///< 0x1AC
+    s32 keyEnd; ///< 0x1B0
 };
 SIZE_ASSERT(evtCommandWork_s_30_t, 436);
 OFFSET_ASSERT(evtCommandWork_s_30_t, unk0, 0);
@@ -614,136 +661,188 @@ OFFSET_ASSERT(evtCommandWork_s_30_t, keyStart, 424);
 OFFSET_ASSERT(evtCommandWork_s_30_t, unk1ac, 428);
 OFFSET_ASSERT(evtCommandWork_s_30_t, keyEnd, 432);
 
-struct evtCtrlWork_tag
+/// Size 0x678.
+typedef struct evtCtrlWork_tag
 {
-    u8 unk0[2];
-    u8 flags;
-    u8 unk3[273];
-    s32 handleNum;
-    s32 frame;
-    u8 unk11c[1200];
-    s32 index;
-    u8 unk5d0[160];
-    s64 pTexture;
-};
-SIZE_ASSERT(evtCtrlWork_tag, 1656);
-OFFSET_ASSERT(evtCtrlWork_tag, unk0, 0);
-OFFSET_ASSERT(evtCtrlWork_tag, flags, 2);
-OFFSET_ASSERT(evtCtrlWork_tag, unk3, 3);
-OFFSET_ASSERT(evtCtrlWork_tag, handleNum, 276);
-OFFSET_ASSERT(evtCtrlWork_tag, frame, 280);
-OFFSET_ASSERT(evtCtrlWork_tag, unk11c, 284);
-OFFSET_ASSERT(evtCtrlWork_tag, index, 1484);
-OFFSET_ASSERT(evtCtrlWork_tag, unk5d0, 1488);
-OFFSET_ASSERT(evtCtrlWork_tag, pTexture, 1648);
+    u8 unk0[2]; ///< 0x0
+    u8 flags; ///< 0x2
+    u8 unk3[273]; ///< 0x3
+    s32 handleNum; ///< 0x114
+    s32 frame; ///< 0x118
+    u8 unk11c[1200]; ///< 0x11C
+    s32 index; ///< 0x5CC
+    u8 unk5d0[160]; ///< 0x5D0
+    s64 pTexture; ///< 0x670
+} evtCtrlWork;
+SIZE_ASSERT(evtCtrlWork, 1656);
+OFFSET_ASSERT(evtCtrlWork, unk0, 0);
+OFFSET_ASSERT(evtCtrlWork, flags, 2);
+OFFSET_ASSERT(evtCtrlWork, unk3, 3);
+OFFSET_ASSERT(evtCtrlWork, handleNum, 276);
+OFFSET_ASSERT(evtCtrlWork, frame, 280);
+OFFSET_ASSERT(evtCtrlWork, unk11c, 284);
+OFFSET_ASSERT(evtCtrlWork, index, 1484);
+OFFSET_ASSERT(evtCtrlWork, unk5d0, 1488);
+OFFSET_ASSERT(evtCtrlWork, pTexture, 1648);
 
-struct evtFadeObj_tag
+/// Size 0x1B4.
+typedef struct evtFadeObj_tag
 {
-    u8 unk0[435];
-    u8 status;
-};
-SIZE_ASSERT(evtFadeObj_tag, 436);
-OFFSET_ASSERT(evtFadeObj_tag, unk0, 0);
-OFFSET_ASSERT(evtFadeObj_tag, status, 435);
+    s32 flags; ///< 0x0
+    u8 unk4[431]; ///< 0x4
+    u8 status; ///< 0x1B3
+} evtFadeObj;
+SIZE_ASSERT(evtFadeObj, 436);
+OFFSET_ASSERT(evtFadeObj, flags, 0);
+OFFSET_ASSERT(evtFadeObj, unk4, 4);
+OFFSET_ASSERT(evtFadeObj, status, 435);
 
-struct evtMoverTaskContext_tag
+/// Size 0x40.
+typedef struct evtMoverTaskContext_tag
 {
-    u8 unk0[40];
-    evtFadeObj_tag *pFadeObj;
-    u8 unk30[8];
-    s64 pWork;
-};
-SIZE_ASSERT(evtMoverTaskContext_tag, 64);
-OFFSET_ASSERT(evtMoverTaskContext_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverTaskContext_tag, pFadeObj, 40);
-OFFSET_ASSERT(evtMoverTaskContext_tag, unk30, 48);
-OFFSET_ASSERT(evtMoverTaskContext_tag, pWork, 56);
+    u8 unk0[40]; ///< 0x0
+    evtFadeObj *pFadeObj; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pWork; ///< 0x38
+} evtMoverTaskContext;
+SIZE_ASSERT(evtMoverTaskContext, 64);
+OFFSET_ASSERT(evtMoverTaskContext, unk0, 0);
+OFFSET_ASSERT(evtMoverTaskContext, pFadeObj, 40);
+OFFSET_ASSERT(evtMoverTaskContext, unk30, 48);
+OFFSET_ASSERT(evtMoverTaskContext, pWork, 56);
 
-struct evtPfxCommandState_tag
+/// Size 0x160.
+typedef struct evtPfxCommandState_tag
 {
-    u8 unk0[344];
-    s64 pNodeList;
-};
-SIZE_ASSERT(evtPfxCommandState_tag, 352);
-OFFSET_ASSERT(evtPfxCommandState_tag, unk0, 0);
-OFFSET_ASSERT(evtPfxCommandState_tag, pNodeList, 344);
+    u8 unk0[344]; ///< 0x0
+    s64 pNodeList; ///< 0x158
+} evtPfxCommandState;
+SIZE_ASSERT(evtPfxCommandState, 352);
+OFFSET_ASSERT(evtPfxCommandState, unk0, 0);
+OFFSET_ASSERT(evtPfxCommandState, pNodeList, 344);
 
-struct evtReleaseMoverCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseMoverCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseMoverCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseMoverCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseMoverCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseMoverCmdWork;
+SIZE_ASSERT(evtReleaseMoverCmdWork, 64);
+OFFSET_ASSERT(evtReleaseMoverCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseMoverCmdWork, pMoverWork, 56);
 
-struct evtReleaseMoverEntryCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseMoverEntryCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseMoverEntryCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseMoverEntryCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseMoverEntryCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseMoverEntryCmdWork;
+SIZE_ASSERT(evtReleaseMoverEntryCmdWork, 64);
+OFFSET_ASSERT(evtReleaseMoverEntryCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseMoverEntryCmdWork, pMoverWork, 56);
 
-struct evtReleaseMoverItemCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseMoverItemCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseMoverItemCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseMoverItemCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseMoverItemCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseMoverItemCmdWork;
+SIZE_ASSERT(evtReleaseMoverItemCmdWork, 64);
+OFFSET_ASSERT(evtReleaseMoverItemCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseMoverItemCmdWork, pMoverWork, 56);
 
-struct evtReleaseMoverPairCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseMoverPairCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseMoverPairCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseMoverPairCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseMoverPairCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseMoverPairCmdWork;
+SIZE_ASSERT(evtReleaseMoverPairCmdWork, 64);
+OFFSET_ASSERT(evtReleaseMoverPairCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseMoverPairCmdWork, pMoverWork, 56);
 
-struct evtReleaseMoverSlotCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseMoverSlotCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseMoverSlotCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseMoverSlotCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseMoverSlotCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseMoverSlotCmdWork;
+SIZE_ASSERT(evtReleaseMoverSlotCmdWork, 64);
+OFFSET_ASSERT(evtReleaseMoverSlotCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseMoverSlotCmdWork, pMoverWork, 56);
 
-struct evtReleaseTexColorCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseTexColorCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseTexColorCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseTexColorCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseTexColorCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseTexColorCmdWork;
+SIZE_ASSERT(evtReleaseTexColorCmdWork, 64);
+OFFSET_ASSERT(evtReleaseTexColorCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseTexColorCmdWork, pMoverWork, 56);
 
-struct evtReleaseTexScaleCmdWork_tag
+/// Size 0x40.
+typedef struct evtReleaseTexScaleCmdWork_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtReleaseTexScaleCmdWork_tag, 64);
-OFFSET_ASSERT(evtReleaseTexScaleCmdWork_tag, unk0, 0);
-OFFSET_ASSERT(evtReleaseTexScaleCmdWork_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtReleaseTexScaleCmdWork;
+SIZE_ASSERT(evtReleaseTexScaleCmdWork, 64);
+OFFSET_ASSERT(evtReleaseTexScaleCmdWork, unk0, 0);
+OFFSET_ASSERT(evtReleaseTexScaleCmdWork, pMoverWork, 56);
+
+/// Size 0x678.
+typedef struct evtSceneWork_tag
+{
+    u8 unk0[2]; ///< 0x0
+    u8 flags; ///< 0x2
+    u8 unk3[257]; ///< 0x3
+    u8 isHidden; ///< 0x104
+    u8 isPaused; ///< 0x105
+    u8 isDone; ///< 0x106
+    u8 isLocked; ///< 0x107
+    u8 unk108[12]; ///< 0x108
+    s32 lastId; ///< 0x114
+    s32 frame; ///< 0x118
+    u8 unk11c[188]; ///< 0x11C
+    gfdTexture *pSceneTexture; ///< 0x1D8
+    u8 unk1e0[1004]; ///< 0x1E0
+    s32 value; ///< 0x5CC
+    u8 unk5d0[160]; ///< 0x5D0
+    s64 pTexture; ///< 0x670
+} evtSceneWork;
+SIZE_ASSERT(evtSceneWork, 1656);
+OFFSET_ASSERT(evtSceneWork, unk0, 0);
+OFFSET_ASSERT(evtSceneWork, flags, 2);
+OFFSET_ASSERT(evtSceneWork, unk3, 3);
+OFFSET_ASSERT(evtSceneWork, isHidden, 260);
+OFFSET_ASSERT(evtSceneWork, isPaused, 261);
+OFFSET_ASSERT(evtSceneWork, isDone, 262);
+OFFSET_ASSERT(evtSceneWork, isLocked, 263);
+OFFSET_ASSERT(evtSceneWork, unk108, 264);
+OFFSET_ASSERT(evtSceneWork, lastId, 276);
+OFFSET_ASSERT(evtSceneWork, frame, 280);
+OFFSET_ASSERT(evtSceneWork, unk11c, 284);
+OFFSET_ASSERT(evtSceneWork, pSceneTexture, 472);
+OFFSET_ASSERT(evtSceneWork, unk1e0, 480);
+OFFSET_ASSERT(evtSceneWork, value, 1484);
+OFFSET_ASSERT(evtSceneWork, unk5d0, 1488);
+OFFSET_ASSERT(evtSceneWork, pTexture, 1648);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void evtCommandCommonSetCurrentWork(evtCommandCommonWork_t *a_pCommonWork);
-evtCommandCommonWork_tag *evtCommandGetCommonWork(void);
+evtCommandCommonWork *evtCommandGetCommonWork(void);
 evtCommandCommonWork_t *evtCommandCommonCreateWork(void);
 void evtCommandCommonResetWork(evtCommandCommonWork_t *a_pCommonWork);
 void evtCommandCommonDestroyWork(evtCommandCommonWork_t *a_pCommonWork);
 evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType);
 void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType, void *a_pParams, u32 a_ParamsSize);
-void evtCommandCommonPfxListDestructor(evtCommandPfxList_tag *a0);
-utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState_tag *a0, s32 a1, s32 a3);
-void evtCommandViewCaptureScreenshot(evtCommandCommonViewState_tag *a0, char a1);
+void evtCommandCommonPfxListDestructor(evtCommandPfxList *a0);
+utlListNodeWork_s *evtCommandDestroy_PFX_COLORCORRECT(evtPfxCommandState *a0, s32 a1, s32 a3);
+void evtMoverReleaseTexture(evtSceneWork *work);
+void evtCommandViewCaptureScreenshot(evtCommandCommonViewState *a0, char a1);
 s64 evtCommandGetTableA(void);
 s64 evtCommandGetTableB(void);
 s64 evtCommandGetTableC(void);
@@ -772,11 +871,11 @@ evtCommandInfo_t *evtGetCommandInfo_CAMERA_ADD_RESET(void);
 evtCommandInfo_t *evtGetCommandInfo_FRAME_MARKER(void);
 evtCommandInfo_t *evtGetCommandInfo_MESSAGE_REF(void);
 s64 evtCommandCreateHandle(s64 a1, s64 a1_, s64 a3, s64 a4);
-void evtCommandFreeInstance(evtCommandInstance_tag *a0);
+void evtCommandFreeInstance(evtCommandInstance *a0);
 void evtCommandReset(evtCommandWork_s *a_hCommand);
 char evtCommandRequest(evtCommandWork_s *a_hCommand);
 s64 evtCommandTryRequest(void *a0);
-s64 evtCommandTryRequestWork(evtCommandRequestWork_tag *a0);
+s64 evtCommandTryRequestWork(evtCommandRequestWork *a0);
 u32 evtCommandUpdate(evtCommandWork_s *a_hCommand);
 void evtCommandRender(evtCommandWork_s *a_hCommand);
 evtCommandData_t *evtCommandDestroyIfActive(evtCommandData_t *result);
@@ -786,47 +885,47 @@ u32 evtCommandUpdate_MODEL_SCALE(evtCommandWork_s *work);
 void evtCommandDestroy_MODEL_SCALE(evtCommandWork_s *work);
 char evtCommandRequest_MODEL_ATTACH_OFFSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_ATTACH_OFFSET(evtCommandWork_s *work);
-void evtCommandDestroyMoverHandle(evtCommandMoverHandle_tag *a0);
+void evtCommandDestroyMoverHandle(evtCommandMoverHandle *a0);
 char evtCommandRequest_EFFECT_REGISTER(evtCommandWork_s *work);
 char evtCommandRequest_EFFECT_ALPHA(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_ALPHA(evtCommandWork_s *work);
-void evtCommandDestroyMoverSlot(evtCommandMoverSlot_tag *a0);
-s64 evtCommandRequestEffectSetMesh(evtCommandArgEffect_tag *a0);
-s64 evtCommandUpdateAlpha(evtCommandArgEffect_tag *a0);
-void evtCommandDestroyMoverPair(evtCommandMoverPair_tag *a0);
-void evtCommandSyncHelperCallback(evtCommandHelperSync_tag *a0, evtFileWork_s **a1);
+void evtCommandDestroyMoverSlot(evtCommandMoverSlot *a0);
+s64 evtCommandRequestEffectSetMesh(evtCommandArgEffect *a0);
+s64 evtCommandUpdateAlpha(evtCommandArgEffect *a0);
+void evtCommandDestroyMoverPair(evtCommandMoverPair *a0);
+void evtCommandSyncHelperCallback(evtCommandHelperSync *a0, evtFileWork_s **a1);
 f32 evtCommandMatrix4Inverse(f32 *a1, _VmathMatrix4 *a1_);
-void evtCommandMatrix4Multiply(evtCommandMatrix_tag *a0, evtCommandMatrix_tag *a1, evtCommandTransform_tag *a2);
-gfdMesh_tag *evtCommandRequest_EFFECT_SET_HELPER(evtCommandArgEffect_tag *a0);
-s64 evtCommandUpdateHelperAlpha(evtCommandArgEffect_tag *a0);
-void evtCommandDestroyHelperMovers(evtCommandHelperWork_tag *a0);
-void evtCommandSyncBoneHeadCallback(evtCommandBoneSync_tag *a0, evtCommandBoneSyncParam_tag *a1);
-void evtCommandInitArg(s64 a0, evtCommandInitContext_tag *a1);
-s64 evtCommandParseArgs(evtCommandParseState_tag *a0, void *a1, s64 a2);
-void evtCommandWriteStateRecord(void *a0, evtCommandStateRecordCmd_tag *a1, char a2);
+void evtCommandMatrix4Multiply(evtCommandMatrix *a0, evtCommandMatrix *a1, evtCommandTransform *a2);
+gfdMesh *evtCommandRequest_EFFECT_SET_HELPER(evtCommandArgEffect *a0);
+s64 evtCommandUpdateHelperAlpha(evtCommandArgEffect *a0);
+void evtCommandDestroyHelperMovers(evtCommandHelperWork *a0);
+void evtCommandSyncBoneHeadCallback(evtCommandBoneSync *a0, evtCommandBoneSyncParam *a1);
+void evtCommandInitArg(s64 a0, evtCommandInitContext *a1);
+s64 evtCommandParseArgs(evtCommandParseState *a0, void *a1, s64 a2);
+void evtCommandWriteStateRecord(void *a0, evtCommandStateRecordCmd *a1, char a2);
 char evtCommandRequest_EFFECT_SCALE(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_SCALE(evtCommandWork_s *work);
-void evtCommandReleaseMover(evtReleaseMoverCmdWork_tag *a0);
+void evtCommandReleaseMover(evtReleaseMoverCmdWork *a0);
 char evtCommandRequest_TEXTURE(evtCommandWork_s *work);
 u32 evtCommandUpdate_TEXTURE(evtCommandWork_s *work);
 void evtCommandRender_TEXTURE(evtCommandWork_s *work);
-void evtCommandReleaseTexture(evtCommandReleaseTextureContext_tag *a0);
+void evtCommandReleaseTexture(evtCommandReleaseTextureContext *a0);
 char evtCommandRequest_TEX_REGISTER(evtCommandWork_s *work);
 char evtCommandRequest_TEX_COLOR(evtCommandWork_s *work);
 u32 evtCommandUpdate_TEX_COLOR(evtCommandWork_s *work);
-void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork_tag *a0);
+void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork *a0);
 char evtCommandRequest_TEX_SCALE(evtCommandWork_s *work);
 u32 evtCommandUpdate_TEX_SCALE(evtCommandWork_s *work);
-void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork_tag *a0);
+void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork *a0);
 char evtCommandRequest_CAMERA_MOVE_ASSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_CAMERA_MOVE_ASSET(evtCommandWork_s *work);
 void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *work);
 char evtCommandRequest_CAMERA_SHAKE(evtCommandWork_s *work);
 char evtCommandRequest_CAMERA_CLIPPLANE(evtCommandWork_s *work);
-s64 evtCommandFrameJump(evtCommandFrameJumpContext_tag *a0);
+s64 evtCommandFrameJump(evtCommandFrameJumpContext *a0);
 char evtCommandRequest_CHAT(evtCommandWork_s *work);
-s64 evtCommandEnvironmentSetup(evtCommandEnvironmentSetupContext_tag *a0);
-void evtCommandEnvironmentRender(s64 a0, evtCommandEnvironmentSceneState_tag *a1);
+s64 evtCommandEnvironmentSetup(evtCommandEnvironmentSetupContext *a0);
+void evtCommandEnvironmentRender(s64 a0, evtCommandEnvironmentSceneState *a1);
 char evtCommandRequest_ENV_LIGHT_0(evtCommandWork_s *work);
 u32 evtCommandUpdate_ENV_LIGHT_0(evtCommandWork_s *work);
 void evtCommandDestroy_ENV_LIGHT_0(evtCommandWork_s *work);
@@ -837,19 +936,19 @@ char evtCommandRequest_ENV_FOG_DIST(evtCommandWork_s *work);
 u32 evtCommandUpdate_ENV_FOG_DIST(evtCommandWork_s *work);
 void evtCommandDestroy_ENV_FOG_DIST(evtCommandWork_s *work);
 char evtCommandRequest_ENV_FOG_HEIGHT(evtCommandWork_s *work);
-s64 evtCommandUpdateHeightFog(evtMoverTaskContext_tag *a0);
-void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork_tag *a0);
-s64 evtCommandRequestEnvBloom(evtCommandArgEnv_tag *a0);
-s64 evtCommandUpdatePersonaStatus(evtMoverTaskContext_tag *a0);
-void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork_tag *a0);
+s64 evtCommandUpdateHeightFog(evtMoverTaskContext *a0);
+void evtCommandReleaseMoverSlot(evtReleaseMoverSlotCmdWork *a0);
+s64 evtCommandRequestEnvBloom(evtCommandArgEnv *a0);
+s64 evtCommandUpdatePersonaStatus(evtMoverTaskContext *a0);
+void evtCommandReleaseMoverItem(evtReleaseMoverItemCmdWork *a0);
 s64 evtCommandRenderPersonaStatus(s64 a1, s64 a1_);
-s64 evtCommandRequestEnvBloomAdd(evtCommandArgEnv_tag *a0);
-s64 evtCommandUpdateColorCorrect(evtMoverTaskContext_tag *a0);
-void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork_tag *a0);
+s64 evtCommandRequestEnvBloomAdd(evtCommandArgEnv *a0);
+s64 evtCommandUpdateColorCorrect(evtMoverTaskContext *a0);
+void evtCommandReleaseMoverEntry(evtReleaseMoverEntryCmdWork *a0);
 void evtCommandRenderColorCorrect(s64 a1, s64 a1_);
-s64 evtCommandRequestEnvToneColor(evtCommandArgEnv_tag *a0);
-s64 evtCommandUpdateClearColor(evtTask_tag *a0);
-void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork_tag *a0);
+s64 evtCommandRequestEnvToneColor(evtCommandArgEnv *a0);
+s64 evtCommandUpdateClearColor(evtTask *a0);
+void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *a0);
 void evtCommandRenderClearColor(s64 a1, u32 *a1_);
 #ifdef __cplusplus
 }

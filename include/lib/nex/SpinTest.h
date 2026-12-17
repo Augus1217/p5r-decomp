@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct SpinTest
+class SpinTest
 {
+public:
     // layout unknown: no IDB struct
     void LeaveOnTimeout();
     s64 SpinOnce(char const*a0, unsigned int a1, char const*a2);

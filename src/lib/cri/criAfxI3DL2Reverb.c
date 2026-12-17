@@ -12,5 +12,5 @@ INCLUDE_ASM(criAfxI3DL2Reverb_Process); // _DWORD *criAfxI3DL2Reverb_Process(voi
 INCLUDE_ASM(criAfxI3DL2Reverb_SetParameter); // __int64 criAfxI3DL2Reverb_SetParameter(unsigned __int64, unsigned int, float)
 INCLUDE_ASM(criAfxI3DL2Reverb_GetParameter); // float criAfxI3DL2Reverb_GetParameter(__int64, unsigned int)
 INCLUDE_ASM(criAfxPitchShifter_GetRange); // _DWORD *criAfxPitchShifter_GetRange(void *, _DWORD *, _DWORD *)
-INCLUDE_ASM(criAfxI3DL2Reverb_MixSumDiff); // float32x4_t *criAfxI3DL2Reverb_MixSumDiff(void *, float32x4_t *, float32x4_t *, float32x4_t *, unsigned int, int32x2_t, double)
+INCLUDE_ASM(criAfxI3DL2Reverb_MixSumDiff); // float32x4_t *criAfxI3DL2Reverb_MixSumDiff(void *, float32x4_t *, float32x4_t *, float32x4_t *, unsigned int, int32x2_t)
 INCLUDE_ASM(criAfxOscillator_GetDescriptor); // void *criAfxOscillator_GetDescriptor()

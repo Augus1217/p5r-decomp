@@ -5,180 +5,164 @@
 #include "app/battle/gfw/src/core/gfwNode.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
-struct btlEnvParamValue_tag
+/// Size 0x1C.
+typedef struct btlEnvParamValue_tag
 {
-    u8 isDirty;
-    u8 unk1[3];
-    s32 paramMin;
-    s32 paramMax;
-    s32 paramBase;
-    s32 paramStep;
-    s32 paramCur;
-    s32 paramNext;
-};
-SIZE_ASSERT(btlEnvParamValue_tag, 28);
-OFFSET_ASSERT(btlEnvParamValue_tag, isDirty, 0);
-OFFSET_ASSERT(btlEnvParamValue_tag, unk1, 1);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramMin, 4);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramMax, 8);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramBase, 12);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramStep, 16);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramCur, 20);
-OFFSET_ASSERT(btlEnvParamValue_tag, paramNext, 24);
+    u8 isDirty; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 paramMin; ///< 0x4
+    s32 paramMax; ///< 0x8
+    s32 paramBase; ///< 0xC
+    s32 paramStep; ///< 0x10
+    s32 paramCur; ///< 0x14
+    s32 paramNext; ///< 0x18
+} btlEnvParamValue;
+SIZE_ASSERT(btlEnvParamValue, 28);
+OFFSET_ASSERT(btlEnvParamValue, isDirty, 0);
+OFFSET_ASSERT(btlEnvParamValue, unk1, 1);
+OFFSET_ASSERT(btlEnvParamValue, paramMin, 4);
+OFFSET_ASSERT(btlEnvParamValue, paramMax, 8);
+OFFSET_ASSERT(btlEnvParamValue, paramBase, 12);
+OFFSET_ASSERT(btlEnvParamValue, paramStep, 16);
+OFFSET_ASSERT(btlEnvParamValue, paramCur, 20);
+OFFSET_ASSERT(btlEnvParamValue, paramNext, 24);
 
-struct btlEnvParam_tag
+/// Size 0xBF0.
+typedef struct btlEnvParam_tag
 {
-    u8 unk0[760];
-    u8 isEnabled;
-    u8 unk2f9[23];
-    s32 curValue;
-    u8 unk314[2076];
-    s64 active;
-    s64 timer;
-    s32 curVal;
-    s32 prevVal;
-    s32 startVal;
-    s32 count;
-    u8 unkb50[4];
-    u8 pad_b54[4];
-    s64 stepX;
-    s64 rangeVal;
-    s32 rangeHigh;
-    s32 extVal;
-    s32 minVal;
-    s32 unkb70;
-    u8 unkb74[4];
-    u8 pad_b7c[4];
-    s64 maxVal;
-    s64 timeScale;
-    s32 offsetVal;
-    s32 delay;
-    s32 unkb90;
-    s32 stateA;
-    u8 unkb98[4];
-    u8 pad_ba4[4];
-    s64 stateB;
-    s64 vecX;
-    s32 flagB;
-    s32 unkbb0;
-    s32 flagC;
-    s32 unkbb8;
-    u8 unkbbc[4];
-    u8 pad_bcc[4];
-    s64 vecY;
-    s64 vecZ;
-    s32 unkbd0;
-    s32 unkbd4;
-    s32 unkbd8;
-    s32 unkbdc;
-};
-SIZE_ASSERT(btlEnvParam_tag, 3056);
-OFFSET_ASSERT(btlEnvParam_tag, unk0, 0);
-OFFSET_ASSERT(btlEnvParam_tag, isEnabled, 760);
-OFFSET_ASSERT(btlEnvParam_tag, unk2f9, 761);
-OFFSET_ASSERT(btlEnvParam_tag, curValue, 784);
-OFFSET_ASSERT(btlEnvParam_tag, unk314, 788);
-OFFSET_ASSERT(btlEnvParam_tag, active, 2864);
-OFFSET_ASSERT(btlEnvParam_tag, timer, 2872);
-OFFSET_ASSERT(btlEnvParam_tag, curVal, 2880);
-OFFSET_ASSERT(btlEnvParam_tag, prevVal, 2884);
-OFFSET_ASSERT(btlEnvParam_tag, startVal, 2888);
-OFFSET_ASSERT(btlEnvParam_tag, count, 2892);
-OFFSET_ASSERT(btlEnvParam_tag, unkb50, 2896);
-OFFSET_ASSERT(btlEnvParam_tag, stepX, 2904);
-OFFSET_ASSERT(btlEnvParam_tag, rangeVal, 2912);
-OFFSET_ASSERT(btlEnvParam_tag, rangeHigh, 2920);
-OFFSET_ASSERT(btlEnvParam_tag, extVal, 2924);
-OFFSET_ASSERT(btlEnvParam_tag, minVal, 2928);
-OFFSET_ASSERT(btlEnvParam_tag, unkb70, 2932);
-OFFSET_ASSERT(btlEnvParam_tag, unkb74, 2936);
-OFFSET_ASSERT(btlEnvParam_tag, maxVal, 2944);
-OFFSET_ASSERT(btlEnvParam_tag, timeScale, 2952);
-OFFSET_ASSERT(btlEnvParam_tag, offsetVal, 2960);
-OFFSET_ASSERT(btlEnvParam_tag, delay, 2964);
-OFFSET_ASSERT(btlEnvParam_tag, unkb90, 2968);
-OFFSET_ASSERT(btlEnvParam_tag, stateA, 2972);
-OFFSET_ASSERT(btlEnvParam_tag, unkb98, 2976);
-OFFSET_ASSERT(btlEnvParam_tag, stateB, 2984);
-OFFSET_ASSERT(btlEnvParam_tag, vecX, 2992);
-OFFSET_ASSERT(btlEnvParam_tag, flagB, 3000);
-OFFSET_ASSERT(btlEnvParam_tag, unkbb0, 3004);
-OFFSET_ASSERT(btlEnvParam_tag, flagC, 3008);
-OFFSET_ASSERT(btlEnvParam_tag, unkbb8, 3012);
-OFFSET_ASSERT(btlEnvParam_tag, unkbbc, 3016);
-OFFSET_ASSERT(btlEnvParam_tag, vecY, 3024);
-OFFSET_ASSERT(btlEnvParam_tag, vecZ, 3032);
-OFFSET_ASSERT(btlEnvParam_tag, unkbd0, 3040);
-OFFSET_ASSERT(btlEnvParam_tag, unkbd4, 3044);
-OFFSET_ASSERT(btlEnvParam_tag, unkbd8, 3048);
-OFFSET_ASSERT(btlEnvParam_tag, unkbdc, 3052);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[752]; ///< 0x8
+    u8 isEnabled; ///< 0x2F8
+    u8 unk2f9[23]; ///< 0x2F9
+    s32 curValue; ///< 0x310
+    u8 unk314[2076]; ///< 0x314
+    s64 active; ///< 0xB30
+    s64 timer; ///< 0xB38
+    s32 curVal; ///< 0xB40
+    s32 prevVal; ///< 0xB44
+    s32 startVal; ///< 0xB48
+    s32 count; ///< 0xB4C
+    u8 unkb50[4]; ///< 0xB50
+    u8 pad_b54[4]; ///< 0xB54
+    s64 stepX; ///< 0xB58
+    s64 rangeVal; ///< 0xB60
+    s32 rangeHigh; ///< 0xB68
+    s32 extVal; ///< 0xB6C
+    s32 minVal; ///< 0xB70
+    s32 unkb70; ///< 0xB74
+    u8 unkb74[4]; ///< 0xB78
+    u8 pad_b7c[4]; ///< 0xB7C
+    s64 maxVal; ///< 0xB80
+    s64 timeScale; ///< 0xB88
+    s32 offsetVal; ///< 0xB90
+    s32 delay; ///< 0xB94
+    s32 unkb90; ///< 0xB98
+    s32 stateA; ///< 0xB9C
+    u8 unkb98[4]; ///< 0xBA0
+    u8 pad_ba4[4]; ///< 0xBA4
+    s64 stateB; ///< 0xBA8
+    s64 vecX; ///< 0xBB0
+    s32 flagB; ///< 0xBB8
+    s32 unkbb0; ///< 0xBBC
+    s32 flagC; ///< 0xBC0
+    s32 unkbb8; ///< 0xBC4
+    u8 unkbbc[4]; ///< 0xBC8
+    u8 pad_bcc[4]; ///< 0xBCC
+    s64 vecY; ///< 0xBD0
+    s64 vecZ; ///< 0xBD8
+    s32 unkbd0; ///< 0xBE0
+    s32 unkbd4; ///< 0xBE4
+    s32 unkbd8; ///< 0xBE8
+    s32 unkbdc; ///< 0xBEC
+} btlEnvParam;
+SIZE_ASSERT(btlEnvParam, 3056);
+OFFSET_ASSERT(btlEnvParam, pVtbl, 0);
+OFFSET_ASSERT(btlEnvParam, unk8, 8);
+OFFSET_ASSERT(btlEnvParam, isEnabled, 760);
+OFFSET_ASSERT(btlEnvParam, unk2f9, 761);
+OFFSET_ASSERT(btlEnvParam, curValue, 784);
+OFFSET_ASSERT(btlEnvParam, unk314, 788);
+OFFSET_ASSERT(btlEnvParam, active, 2864);
+OFFSET_ASSERT(btlEnvParam, timer, 2872);
+OFFSET_ASSERT(btlEnvParam, curVal, 2880);
+OFFSET_ASSERT(btlEnvParam, prevVal, 2884);
+OFFSET_ASSERT(btlEnvParam, startVal, 2888);
+OFFSET_ASSERT(btlEnvParam, count, 2892);
+OFFSET_ASSERT(btlEnvParam, unkb50, 2896);
+OFFSET_ASSERT(btlEnvParam, stepX, 2904);
+OFFSET_ASSERT(btlEnvParam, rangeVal, 2912);
+OFFSET_ASSERT(btlEnvParam, rangeHigh, 2920);
+OFFSET_ASSERT(btlEnvParam, extVal, 2924);
+OFFSET_ASSERT(btlEnvParam, minVal, 2928);
+OFFSET_ASSERT(btlEnvParam, unkb70, 2932);
+OFFSET_ASSERT(btlEnvParam, unkb74, 2936);
+OFFSET_ASSERT(btlEnvParam, maxVal, 2944);
+OFFSET_ASSERT(btlEnvParam, timeScale, 2952);
+OFFSET_ASSERT(btlEnvParam, offsetVal, 2960);
+OFFSET_ASSERT(btlEnvParam, delay, 2964);
+OFFSET_ASSERT(btlEnvParam, unkb90, 2968);
+OFFSET_ASSERT(btlEnvParam, stateA, 2972);
+OFFSET_ASSERT(btlEnvParam, unkb98, 2976);
+OFFSET_ASSERT(btlEnvParam, stateB, 2984);
+OFFSET_ASSERT(btlEnvParam, vecX, 2992);
+OFFSET_ASSERT(btlEnvParam, flagB, 3000);
+OFFSET_ASSERT(btlEnvParam, unkbb0, 3004);
+OFFSET_ASSERT(btlEnvParam, flagC, 3008);
+OFFSET_ASSERT(btlEnvParam, unkbb8, 3012);
+OFFSET_ASSERT(btlEnvParam, unkbbc, 3016);
+OFFSET_ASSERT(btlEnvParam, vecY, 3024);
+OFFSET_ASSERT(btlEnvParam, vecZ, 3032);
+OFFSET_ASSERT(btlEnvParam, unkbd0, 3040);
+OFFSET_ASSERT(btlEnvParam, unkbd4, 3044);
+OFFSET_ASSERT(btlEnvParam, unkbd8, 3048);
+OFFSET_ASSERT(btlEnvParam, unkbdc, 3052);
 
-struct btlResrcHolder_fields
+/// Size 0xC30.
+class btlResrcHolder
 {
-    u8 m_unk8[3112];
-};
-SIZE_ASSERT(btlResrcHolder_fields, 3112);
-OFFSET_ASSERT(btlResrcHolder_fields, m_unk8, 0);
+public:
+    appResrcUnit *m_pResrcUnit; ///< 0x8
+    u8 m_unk10[3104]; ///< 0x10
 
-struct btlResrcHolder
-{
-    btlResrcHolder_fields fields;
     virtual ~btlResrcHolder();
 };
 SIZE_ASSERT(btlResrcHolder, 3120);
-OFFSET_ASSERT(btlResrcHolder, fields, 8);
-
-struct btlResrcHolder_vtbl
-{
-    appResrcUnit_tag *(*dtor)(void);
-    void(*dtor_del)(void);
-};
-SIZE_ASSERT(btlResrcHolder_vtbl, 16);
-OFFSET_ASSERT(btlResrcHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(btlResrcHolder_vtbl, dtor_del, 8);
-
-struct gfw_Effect_Fade
-{
-    s32 m_Type;
-    f32 m_CurrentTime;
-    f32 m_TargetTime;
-    u8 m_StartAlpha;
-    u8 m_unkd[3];
-};
-SIZE_ASSERT(gfw_Effect_Fade, 16);
-OFFSET_ASSERT(gfw_Effect_Fade, m_Type, 0);
-OFFSET_ASSERT(gfw_Effect_Fade, m_CurrentTime, 4);
-OFFSET_ASSERT(gfw_Effect_Fade, m_TargetTime, 8);
-OFFSET_ASSERT(gfw_Effect_Fade, m_StartAlpha, 12);
-OFFSET_ASSERT(gfw_Effect_Fade, m_unkd, 13);
+OFFSET_ASSERT(btlResrcHolder, m_pResrcUnit, 8);
+OFFSET_ASSERT(btlResrcHolder, m_unk10, 16);
 
 namespace gfw { 
-struct Effect_fields
+/// Size 0x170.
+class Effect
 {
-    u8 m_unk8[8];
-    gfw_Node base;
-    gfdRGBA_tag m_Color;
-    gfw_Effect_Fade m_Fade;
-    u8 m_AsyncRelease;
-    u8 m_unk155[27];
-};
-}
-SIZE_ASSERT(gfw_Effect_fields, 360);
-OFFSET_ASSERT(gfw_Effect_fields, m_unk8, 0);
-OFFSET_ASSERT(gfw_Effect_fields, base, 8);
-OFFSET_ASSERT(gfw_Effect_fields, m_Color, 312);
-OFFSET_ASSERT(gfw_Effect_fields, m_Fade, 316);
-OFFSET_ASSERT(gfw_Effect_fields, m_AsyncRelease, 332);
-OFFSET_ASSERT(gfw_Effect_fields, m_unk155, 333);
+public:
+    struct Fade;
+    /// Size 0x10.
+    struct Fade
+    {
+        s32 m_Type; ///< 0x0
+        f32 m_CurrentTime; ///< 0x4
+        f32 m_TargetTime; ///< 0x8
+        u8 m_StartAlpha; ///< 0xC
+        u8 m_unkd[3]; ///< 0xD
+    };
+    u8 m_unk8[8]; ///< 0x8
+    gfw::Node base; ///< 0x10
+    gfdRGBA m_Color; ///< 0x140
+    gfw::Effect::Fade m_Fade; ///< 0x144
+    u8 m_AsyncRelease; ///< 0x154
+    u8 m_unk155[3]; ///< 0x155
+    s8 m_FadeAlpha; ///< 0x158
+    s8 m_FadeTarget; ///< 0x159
+    u8 m_unk15a[2]; ///< 0x15A
+    f32 m_FadeTime; ///< 0x15C
+    s8 m_IsActive; ///< 0x160
+    s8 m_IsStarted; ///< 0x161
+    u8 m_unk162[14]; ///< 0x162
 
-namespace gfw { 
-struct Effect
-{
-    gfw_Effect_fields fields;
     virtual ~Effect();
-    static gfw_Effect *Create(void*pData, unsigned int size, char waitForEnd);
+    static gfw::Effect *Create(void *pData, unsigned int size, char waitForEnd);
     char IsAnimationEnd() const;
-    void SetSize(gfw_Vec3 const&scale);
+    void SetSize(gfw::Vec3 const&scale);
     char IsVisible() const;
     s64 FadeIn(float a0);
     s64 FadeOut(float a0);
@@ -187,28 +171,35 @@ struct Effect
     char IsRealTime() const;
     void Reset();
     void Update(float deltaTime);
-    static gfw_Effect *StreamRead(gfdStream_tag*pStream);
+    static gfw::Effect *StreamRead(gfdStream *pStream);
 };
 }
-SIZE_ASSERT(gfw_Effect, 368);
-OFFSET_ASSERT(gfw_Effect, fields, 8);
-
-namespace gfw { 
-struct Effect_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-}
-SIZE_ASSERT(gfw_Effect_vtbl, 16);
-OFFSET_ASSERT(gfw_Effect_vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_Effect_vtbl, dtor_del, 8);
+SIZE_ASSERT(gfw::Effect, 368);
+OFFSET_ASSERT(gfw::Effect, m_unk8, 8);
+OFFSET_ASSERT(gfw::Effect, base, 16);
+OFFSET_ASSERT(gfw::Effect, m_Color, 320);
+OFFSET_ASSERT(gfw::Effect, m_Fade, 324);
+OFFSET_ASSERT(gfw::Effect, m_AsyncRelease, 340);
+OFFSET_ASSERT(gfw::Effect, m_unk155, 341);
+OFFSET_ASSERT(gfw::Effect, m_FadeAlpha, 344);
+OFFSET_ASSERT(gfw::Effect, m_FadeTarget, 345);
+OFFSET_ASSERT(gfw::Effect, m_unk15a, 346);
+OFFSET_ASSERT(gfw::Effect, m_FadeTime, 348);
+OFFSET_ASSERT(gfw::Effect, m_IsActive, 352);
+OFFSET_ASSERT(gfw::Effect, m_IsStarted, 353);
+OFFSET_ASSERT(gfw::Effect, m_unk162, 354);
+SIZE_ASSERT(gfw::Effect::Fade, 16);
+OFFSET_ASSERT(gfw::Effect::Fade, m_Type, 0);
+OFFSET_ASSERT(gfw::Effect::Fade, m_CurrentTime, 4);
+OFFSET_ASSERT(gfw::Effect::Fade, m_TargetTime, 8);
+OFFSET_ASSERT(gfw::Effect::Fade, m_StartAlpha, 12);
+OFFSET_ASSERT(gfw::Effect::Fade, m_unkd, 13);
 
 extern "C" {
-gfw_Effect *gfwEffectCreate(u64 a0, u64 a1);
-gfw_Effect *gfwEffectClone(gfw_Effect *a1, char a1_);
-bool gfwEffectIsReady(gfw_Effect *a1);
+gfw::Effect *gfwEffectCreate(u64 a0, u64 a1);
+gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a1_);
+bool gfwEffectIsReady(gfw::Effect *a1);
 s64 btlResrcUnitCreate(u32 a1, s16 a1_, u8 a3);
-void btlBattleStatusSet(btlEnvParam_tag *a0, btlEnvParamValue_tag *a1);
-void btlBattleStatusSave(u32 *a0, btlEnvParamValue_tag *a1);
+void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);
+void btlBattleStatusSave(u32 *a0, btlEnvParamValue *a1);
 }

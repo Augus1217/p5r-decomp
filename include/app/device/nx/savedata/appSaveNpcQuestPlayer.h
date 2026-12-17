@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSaveNpcQuestPlayer_fields
+/// Size 0x18.
+class appSaveNpcQuestPlayer
 {
-    s64 m_pData;
-    s32 m_Size;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveNpcQuestPlayer_fields, 16);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_fields, m_pData, 0);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_fields, m_Size, 8);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_fields, m_unk14, 12);
+public:
+    s64 m_pData; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveNpcQuestPlayer
-{
-    appSaveNpcQuestPlayer_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 Setup(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
     virtual bool ConvertEndian();
 };
 SIZE_ASSERT(appSaveNpcQuestPlayer, 24);
-OFFSET_ASSERT(appSaveNpcQuestPlayer, fields, 8);
-
-struct appSaveNpcQuestPlayer_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*Setup)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Save)(void);
-    bool(*Load)(void);
-    bool(*ConvertEndian)(void);
-};
-SIZE_ASSERT(appSaveNpcQuestPlayer_vtbl, 56);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, Setup, 8);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, Save, 32);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, Load, 40);
-OFFSET_ASSERT(appSaveNpcQuestPlayer_vtbl, ConvertEndian, 48);
+OFFSET_ASSERT(appSaveNpcQuestPlayer, m_pData, 8);
+OFFSET_ASSERT(appSaveNpcQuestPlayer, m_Size, 16);
+OFFSET_ASSERT(appSaveNpcQuestPlayer, m_unk14, 20);

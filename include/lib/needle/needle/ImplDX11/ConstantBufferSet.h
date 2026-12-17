@@ -4,40 +4,21 @@
 #include "forward.h"
 
 namespace hh { namespace needle { namespace ImplDX11 { 
-struct ConstantBufferSet_fields
+/// Size 0x20.
+class ConstantBufferSet
 {
-    u8 m_unk8[8];
-    s64 m_pResource;
-    s64 m_pObject;
-};
-} } }
-SIZE_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_fields, 24);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_fields, m_unk8, 0);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_fields, m_pResource, 8);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_fields, m_pObject, 16);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pResource; ///< 0x10
+    s64 m_pObject; ///< 0x18
 
-namespace hh { namespace needle { namespace ImplDX11 { 
-struct ConstantBufferSet
-{
-    hh_needle_ImplDX11_ConstantBufferSet_fields fields;
+    virtual s64 CallWithRefHeld();
+    virtual s64 DevReturnZero4();
     virtual ~ConstantBufferSet();
-    ConstantBufferSet(needleHandle_tag*pOwner);
+    ConstantBufferSet(needleHandle *pOwner);
 };
 } } }
-SIZE_ASSERT(hh_needle_ImplDX11_ConstantBufferSet, 32);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet, fields, 8);
-
-namespace hh { namespace needle { namespace ImplDX11 { 
-struct ConstantBufferSet_vtbl
-{
-    s64(*CallWithRefHeld)(void);
-    s64(*DevReturnZero4)(void);
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} } }
-SIZE_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_vtbl, 32);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_vtbl, CallWithRefHeld, 0);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_vtbl, DevReturnZero4, 8);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_ImplDX11_ConstantBufferSet_vtbl, dtor_del, 24);
+SIZE_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, 32);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, m_pResource, 16);
+OFFSET_ASSERT(hh::needle::ImplDX11::ConstantBufferSet, m_pObject, 24);

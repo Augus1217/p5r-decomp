@@ -4,68 +4,43 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Buffer_fields
+/// Size 0x38.
+class Buffer
 {
-    u8 m_unk8[48];
+public:
+    u8 m_unk8[48]; ///< 0x8
+
+    virtual s64 ReleaseBlobEntry();
+    virtual s64 DevReturnZero4();
+    virtual void Destroy();
+    virtual s64 dtor();
+    ~Buffer();
 };
 } }
-SIZE_ASSERT(hh_needle_Buffer_fields, 48);
-OFFSET_ASSERT(hh_needle_Buffer_fields, m_unk8, 0);
+SIZE_ASSERT(hh::needle::Buffer, 56);
+OFFSET_ASSERT(hh::needle::Buffer, m_unk8, 8);
 
 namespace hh { namespace needle { 
-struct Buffer
+/// Size 0x8.
+class NamedParam
 {
-    hh_needle_Buffer_fields fields;
-    virtual ~Buffer();
-};
-} }
-SIZE_ASSERT(hh_needle_Buffer, 56);
-OFFSET_ASSERT(hh_needle_Buffer, fields, 8);
-
-namespace hh { namespace needle { 
-struct Buffer_vtbl
-{
-    s64(*ReleaseBlobEntry)(void);
-    s64(*DevReturnZero4)(void);
-    void(*Destroy)(void);
-    s64(*dtor)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Buffer_vtbl, 32);
-OFFSET_ASSERT(hh_needle_Buffer_vtbl, ReleaseBlobEntry, 0);
-OFFSET_ASSERT(hh_needle_Buffer_vtbl, DevReturnZero4, 8);
-OFFSET_ASSERT(hh_needle_Buffer_vtbl, Destroy, 16);
-OFFSET_ASSERT(hh_needle_Buffer_vtbl, dtor, 24);
-
-namespace hh { namespace needle { 
-struct NamedParam
-{
+public:
+    virtual s64 ReleaseBlobEntry();
+    virtual s64 DevReturnZero4();
     virtual ~NamedParam();
     NamedParam(char const*name);
 };
 } }
-SIZE_ASSERT(hh_needle_NamedParam, 8);
+SIZE_ASSERT(hh::needle::NamedParam, 8);
 
-namespace hh { namespace needle { 
-struct NamedParam_vtbl
+/// Size 0x40.
+typedef struct needleNamedParamBody_tag
 {
-    s64(*ReleaseBlobEntry)(void);
-    s64(*DevReturnZero4)(void);
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_NamedParam_vtbl, 32);
-OFFSET_ASSERT(hh_needle_NamedParam_vtbl, ReleaseBlobEntry, 0);
-OFFSET_ASSERT(hh_needle_NamedParam_vtbl, DevReturnZero4, 8);
-OFFSET_ASSERT(hh_needle_NamedParam_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_NamedParam_vtbl, dtor_del, 24);
-
-struct needleNamedParamBody_tag
-{
-    u8 unk0[56];
-    s64 pObject;
-};
-SIZE_ASSERT(needleNamedParamBody_tag, 64);
-OFFSET_ASSERT(needleNamedParamBody_tag, unk0, 0);
-OFFSET_ASSERT(needleNamedParamBody_tag, pObject, 56);
+    s64 pVtable; ///< 0x0
+    u8 unk8[48]; ///< 0x8
+    s64 pObject; ///< 0x38
+} needleNamedParamBody;
+SIZE_ASSERT(needleNamedParamBody, 64);
+OFFSET_ASSERT(needleNamedParamBody, pVtable, 0);
+OFFSET_ASSERT(needleNamedParamBody, unk8, 8);
+OFFSET_ASSERT(needleNamedParamBody, pObject, 56);

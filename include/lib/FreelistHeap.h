@@ -4,227 +4,183 @@
 #include "forward.h"
 #include "lib/needle/needle/HeapBase.h"
 
-struct FreelistHeap_fields
+/// Size 0xD0.
+class FreelistHeap : public hh::needle::HeapBase
 {
-    hh_needle_HeapBase_fields base;
-    u8 m_unk70[88];
-    s32 m_IsEnabled;
-    u8 m_unkcc[4];
-};
-SIZE_ASSERT(FreelistHeap_fields, 200);
-OFFSET_ASSERT(FreelistHeap_fields, base, 0);
-OFFSET_ASSERT(FreelistHeap_fields, m_unk70, 104);
-OFFSET_ASSERT(FreelistHeap_fields, m_IsEnabled, 192);
-OFFSET_ASSERT(FreelistHeap_fields, m_unkcc, 196);
+public:
+    u8 m_unk70[24]; ///< 0x70
+    s64 m_pBegin; ///< 0x88
+    s64 m_pEnd; ///< 0x90
+    s64 m_pFreeHead; ///< 0x98
+    s64 m_pFreeTail; ///< 0xA0
+    s64 m_pFreeCur; ///< 0xA8
+    s64 m_freeSize; ///< 0xB0
+    s64 m_allocSize; ///< 0xB8
+    u32 m_blockNum; ///< 0xC0
+    u8 m_unkc4[4]; ///< 0xC4
+    s32 m_IsEnabled; ///< 0xC8
+    s32 m_seed; ///< 0xCC
 
-struct FreelistHeap
-{
-    FreelistHeap_fields fields;
-    virtual s64 GetName();
+    virtual const char *GetName();
     virtual ~FreelistHeap();
-    virtual s64 alloc(unsigned long a0, int a1);
-    virtual s64 allocTail(unsigned long a0, int a1);
-    virtual void free(void*a0);
-    static s64 getTypeName();
-    virtual bool contains(void const*a0);
-    virtual s64 getBlockSize(void const*a0);
-    virtual s64 getInfo(void*a0);
-    virtual s64 getStats(void*a0);
-    virtual s64 getBufferStart();
-    virtual s64 getBufferEnd();
-    virtual s64 getAllocCount();
-    virtual s64 getAllocCallCount();
-    virtual s64 verifyBlock(void*a0);
-    virtual s64 forEachFreeBlock(void*a0);
-    virtual s64 GetFreeSize();
+    virtual s64 alloc(unsigned long a0, int a1) = 0;
+    virtual s64 allocTail(unsigned long a0, int a1) = 0;
+    virtual void free(void *a0) = 0;
+    virtual s64 getTypeName() = 0;
+    virtual bool contains(void const*a0) = 0;
+    virtual s64 getBlockSize(void const*a0) = 0;
+    virtual s64 getStats(void *a0) = 0;
+    virtual s64 getBufferStart() = 0;
+    virtual s64 getBufferEnd() = 0;
+    virtual s64 getAllocCount() = 0;
+    virtual s64 getAllocCallCount() = 0;
+    virtual s64 verifyBlock(void *a0) = 0;
+    s64 GetFreeSize();
+    s64 forEachFreeBlock(void *a0);
     FreelistHeap(char const*a0);
-    s64 initialize(void*a0, unsigned long a1);
+    s64 initialize(void *a0, unsigned long a1);
+    s64 getInfo(void *a0);
 };
 SIZE_ASSERT(FreelistHeap, 208);
-OFFSET_ASSERT(FreelistHeap, fields, 8);
+OFFSET_ASSERT(FreelistHeap, m_unk70, 112);
+OFFSET_ASSERT(FreelistHeap, m_pBegin, 136);
+OFFSET_ASSERT(FreelistHeap, m_pEnd, 144);
+OFFSET_ASSERT(FreelistHeap, m_pFreeHead, 152);
+OFFSET_ASSERT(FreelistHeap, m_pFreeTail, 160);
+OFFSET_ASSERT(FreelistHeap, m_pFreeCur, 168);
+OFFSET_ASSERT(FreelistHeap, m_freeSize, 176);
+OFFSET_ASSERT(FreelistHeap, m_allocSize, 184);
+OFFSET_ASSERT(FreelistHeap, m_blockNum, 192);
+OFFSET_ASSERT(FreelistHeap, m_unkc4, 196);
+OFFSET_ASSERT(FreelistHeap, m_IsEnabled, 200);
+OFFSET_ASSERT(FreelistHeap, m_seed, 204);
 
-struct FreelistHeap_vtbl
+/// Size 0xC8.
+typedef struct needleFreelistHeapAllocState_tag
 {
-    const char *(*GetName)(void);
-    u64 *(*dtor)(void);
-    void(*dtor_del)(const char *);
-    s64(*alloc)(s64, s64);
-    s64(*allocTail)(s64, s64);
-    s64(*free)(s64);
-    s64(*getTypeName)(void);
-    bool(*contains)(u64);
-    s64(*getBlockSize)(s64);
-    void(*getInfo)(void);
-    s64(*getStats)(s64);
-    s64(*getBufferStart)(void);
-    s64(*getBufferEnd)(void);
-    s64(*getAllocCount)(void);
-    s64(*getAllocCallCount)(void);
-    s64(*IsReady)(void);
-    void(*OnInit)(void);
-    s64(*verifyBlock)(s64);
-    s64(*SetCheckOnFree)(char);
-    s64(*SetFillOnAlloc)(char);
-    s64(*SetFillOnFree)(char);
-    void(*OnStop)(void);
-    s64(*forEachFreeBlock)(void);
-    s64(*GetFreeSize)(void);
-    s64(*GetFailValue)(void);
-    s64(*GetValue)(void);
-    void(*OnFlush)(void);
-    void(*OnIdle)(void);
-    s64(*IsVerifying)(void);
-    s64(*OnReset)(void);
-};
-SIZE_ASSERT(FreelistHeap_vtbl, 240);
-OFFSET_ASSERT(FreelistHeap_vtbl, GetName, 0);
-OFFSET_ASSERT(FreelistHeap_vtbl, dtor, 8);
-OFFSET_ASSERT(FreelistHeap_vtbl, dtor_del, 16);
-OFFSET_ASSERT(FreelistHeap_vtbl, alloc, 24);
-OFFSET_ASSERT(FreelistHeap_vtbl, allocTail, 32);
-OFFSET_ASSERT(FreelistHeap_vtbl, free, 40);
-OFFSET_ASSERT(FreelistHeap_vtbl, getTypeName, 48);
-OFFSET_ASSERT(FreelistHeap_vtbl, contains, 56);
-OFFSET_ASSERT(FreelistHeap_vtbl, getBlockSize, 64);
-OFFSET_ASSERT(FreelistHeap_vtbl, getInfo, 72);
-OFFSET_ASSERT(FreelistHeap_vtbl, getStats, 80);
-OFFSET_ASSERT(FreelistHeap_vtbl, getBufferStart, 88);
-OFFSET_ASSERT(FreelistHeap_vtbl, getBufferEnd, 96);
-OFFSET_ASSERT(FreelistHeap_vtbl, getAllocCount, 104);
-OFFSET_ASSERT(FreelistHeap_vtbl, getAllocCallCount, 112);
-OFFSET_ASSERT(FreelistHeap_vtbl, IsReady, 120);
-OFFSET_ASSERT(FreelistHeap_vtbl, OnInit, 128);
-OFFSET_ASSERT(FreelistHeap_vtbl, verifyBlock, 136);
-OFFSET_ASSERT(FreelistHeap_vtbl, SetCheckOnFree, 144);
-OFFSET_ASSERT(FreelistHeap_vtbl, SetFillOnAlloc, 152);
-OFFSET_ASSERT(FreelistHeap_vtbl, SetFillOnFree, 160);
-OFFSET_ASSERT(FreelistHeap_vtbl, OnStop, 168);
-OFFSET_ASSERT(FreelistHeap_vtbl, forEachFreeBlock, 176);
-OFFSET_ASSERT(FreelistHeap_vtbl, GetFreeSize, 184);
-OFFSET_ASSERT(FreelistHeap_vtbl, GetFailValue, 192);
-OFFSET_ASSERT(FreelistHeap_vtbl, GetValue, 200);
-OFFSET_ASSERT(FreelistHeap_vtbl, OnFlush, 208);
-OFFSET_ASSERT(FreelistHeap_vtbl, OnIdle, 216);
-OFFSET_ASSERT(FreelistHeap_vtbl, IsVerifying, 224);
-OFFSET_ASSERT(FreelistHeap_vtbl, OnReset, 232);
+    u8 unk0[160]; ///< 0x0
+    s64 pHead; ///< 0xA0
+    u8 unka8[8]; ///< 0xA8
+    s64 size; ///< 0xB0
+    s64 minSize; ///< 0xB8
+    s32 allocCount; ///< 0xC0
+    s32 tailAllocCount; ///< 0xC4
+} needleFreelistHeapAllocState;
+SIZE_ASSERT(needleFreelistHeapAllocState, 200);
+OFFSET_ASSERT(needleFreelistHeapAllocState, unk0, 0);
+OFFSET_ASSERT(needleFreelistHeapAllocState, pHead, 160);
+OFFSET_ASSERT(needleFreelistHeapAllocState, unka8, 168);
+OFFSET_ASSERT(needleFreelistHeapAllocState, size, 176);
+OFFSET_ASSERT(needleFreelistHeapAllocState, minSize, 184);
+OFFSET_ASSERT(needleFreelistHeapAllocState, allocCount, 192);
+OFFSET_ASSERT(needleFreelistHeapAllocState, tailAllocCount, 196);
 
-struct needleFreelistHeapAllocState_tag
+/// Size 0xC8.
+typedef struct needleFreelistHeapAlloc_tag
 {
-    u8 unk0[160];
-    s64 pHead;
-    u8 unka8[8];
-    s64 size;
-    s64 minSize;
-    s32 allocCount;
-    s32 tailAllocCount;
-};
-SIZE_ASSERT(needleFreelistHeapAllocState_tag, 200);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, unk0, 0);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, pHead, 160);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, unka8, 168);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, size, 176);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, minSize, 184);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, allocCount, 192);
-OFFSET_ASSERT(needleFreelistHeapAllocState_tag, tailAllocCount, 196);
+    u8 unk0[152]; ///< 0x0
+    s64 pFreeList; ///< 0x98
+    u8 unka0[16]; ///< 0xA0
+    s64 capacity; ///< 0xB0
+    s64 count; ///< 0xB8
+    s32 allocCount; ///< 0xC0
+    s32 freeCount; ///< 0xC4
+} needleFreelistHeapAlloc;
+SIZE_ASSERT(needleFreelistHeapAlloc, 200);
+OFFSET_ASSERT(needleFreelistHeapAlloc, unk0, 0);
+OFFSET_ASSERT(needleFreelistHeapAlloc, pFreeList, 152);
+OFFSET_ASSERT(needleFreelistHeapAlloc, unka0, 160);
+OFFSET_ASSERT(needleFreelistHeapAlloc, capacity, 176);
+OFFSET_ASSERT(needleFreelistHeapAlloc, count, 184);
+OFFSET_ASSERT(needleFreelistHeapAlloc, allocCount, 192);
+OFFSET_ASSERT(needleFreelistHeapAlloc, freeCount, 196);
 
-struct needleFreelistHeapAlloc_tag
+/// Size 0xB8.
+typedef struct needleFreelistHeapInfo_tag
 {
-    u8 unk0[152];
-    s64 pFreeList;
-    u8 unka0[16];
-    s64 capacity;
-    s64 count;
-    s32 allocCount;
-    s32 freeCount;
-};
-SIZE_ASSERT(needleFreelistHeapAlloc_tag, 200);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, unk0, 0);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, pFreeList, 152);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, unka0, 160);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, capacity, 176);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, count, 184);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, allocCount, 192);
-OFFSET_ASSERT(needleFreelistHeapAlloc_tag, freeCount, 196);
+    s64 pVtable; ///< 0x0
+    u8 unk8[128]; ///< 0x8
+    s64 rangeStart; ///< 0x88
+    s64 rangeEnd; ///< 0x90
+    s64 pHead; ///< 0x98
+    u8 unka0[16]; ///< 0xA0
+    s64 allocSize; ///< 0xB0
+} needleFreelistHeapInfo;
+SIZE_ASSERT(needleFreelistHeapInfo, 184);
+OFFSET_ASSERT(needleFreelistHeapInfo, pVtable, 0);
+OFFSET_ASSERT(needleFreelistHeapInfo, unk8, 8);
+OFFSET_ASSERT(needleFreelistHeapInfo, rangeStart, 136);
+OFFSET_ASSERT(needleFreelistHeapInfo, rangeEnd, 144);
+OFFSET_ASSERT(needleFreelistHeapInfo, pHead, 152);
+OFFSET_ASSERT(needleFreelistHeapInfo, unka0, 160);
+OFFSET_ASSERT(needleFreelistHeapInfo, allocSize, 176);
 
-struct needleFreelistHeapInfo_tag
+/// Size 0xD8.
+typedef struct needleFreelistHeapInit_tag
 {
-    u8 unk0[136];
-    s64 rangeStart;
-    s64 rangeEnd;
-    s64 pHead;
-    u8 unka0[16];
-    s64 allocSize;
-};
-SIZE_ASSERT(needleFreelistHeapInfo_tag, 184);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, unk0, 0);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, rangeStart, 136);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, rangeEnd, 144);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, pHead, 152);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, unka0, 160);
-OFFSET_ASSERT(needleFreelistHeapInfo_tag, allocSize, 176);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[128]; ///< 0x8
+    s64 pBlockHead; ///< 0x88
+    s64 pBlockTail; ///< 0x90
+    s64 pFreeList; ///< 0x98
+    s64 pAllocList; ///< 0xA0
+    s64 totalSize; ///< 0xA8
+    s64 usedSize; ///< 0xB0
+    s64 peakSize; ///< 0xB8
+    s64 blockCount; ///< 0xC0
+    s64 guard; ///< 0xC8
+    u8 isInitialized; ///< 0xD0
+    u8 unkd1[7]; ///< 0xD1
+} needleFreelistHeapInit;
+SIZE_ASSERT(needleFreelistHeapInit, 216);
+OFFSET_ASSERT(needleFreelistHeapInit, pVtbl, 0);
+OFFSET_ASSERT(needleFreelistHeapInit, unk8, 8);
+OFFSET_ASSERT(needleFreelistHeapInit, pBlockHead, 136);
+OFFSET_ASSERT(needleFreelistHeapInit, pBlockTail, 144);
+OFFSET_ASSERT(needleFreelistHeapInit, pFreeList, 152);
+OFFSET_ASSERT(needleFreelistHeapInit, pAllocList, 160);
+OFFSET_ASSERT(needleFreelistHeapInit, totalSize, 168);
+OFFSET_ASSERT(needleFreelistHeapInit, usedSize, 176);
+OFFSET_ASSERT(needleFreelistHeapInit, peakSize, 184);
+OFFSET_ASSERT(needleFreelistHeapInit, blockCount, 192);
+OFFSET_ASSERT(needleFreelistHeapInit, guard, 200);
+OFFSET_ASSERT(needleFreelistHeapInit, isInitialized, 208);
+OFFSET_ASSERT(needleFreelistHeapInit, unkd1, 209);
 
-struct needleFreelistHeapInit_tag
+/// Size 0x8.
+typedef struct needleFreelistHeapView_tag
 {
-    s64 pVtbl;
-    u8 unk8[128];
-    s64 pBlockHead;
-    s64 pBlockTail;
-    s64 pFreeList;
-    s64 pAllocList;
-    s64 totalSize;
-    s64 usedSize;
-    s64 peakSize;
-    s64 blockCount;
-    s64 guard;
-    u8 isInitialized;
-    u8 unkd1[7];
-};
-SIZE_ASSERT(needleFreelistHeapInit_tag, 216);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, pVtbl, 0);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, unk8, 8);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, pBlockHead, 136);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, pBlockTail, 144);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, pFreeList, 152);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, pAllocList, 160);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, totalSize, 168);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, usedSize, 176);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, peakSize, 184);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, blockCount, 192);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, guard, 200);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, isInitialized, 208);
-OFFSET_ASSERT(needleFreelistHeapInit_tag, unkd1, 209);
+    s64 vtable; ///< 0x0
+} needleFreelistHeapView;
+SIZE_ASSERT(needleFreelistHeapView, 8);
+OFFSET_ASSERT(needleFreelistHeapView, vtable, 0);
 
-struct needleFreelistHeapView_tag
+/// Size 0xD8.
+typedef struct needleFreelistHeap_tag
 {
-    s64 vtable;
-};
-SIZE_ASSERT(needleFreelistHeapView_tag, 8);
-OFFSET_ASSERT(needleFreelistHeapView_tag, vtable, 0);
+    s64 vtable; ///< 0x0
+    u8 unk8[200]; ///< 0x8
+    u8 isActive; ///< 0xD0
+    u8 unkd1[7]; ///< 0xD1
+} needleFreelistHeap;
+SIZE_ASSERT(needleFreelistHeap, 216);
+OFFSET_ASSERT(needleFreelistHeap, vtable, 0);
+OFFSET_ASSERT(needleFreelistHeap, unk8, 8);
+OFFSET_ASSERT(needleFreelistHeap, isActive, 208);
+OFFSET_ASSERT(needleFreelistHeap, unkd1, 209);
 
-struct needleFreelistHeap_tag
+/// Size 0x20.
+typedef struct needleHeapInfo_tag
 {
-    s64 vtable;
-    u8 unk8[200];
-    u8 isActive;
-    u8 unkd1[7];
-};
-SIZE_ASSERT(needleFreelistHeap_tag, 216);
-OFFSET_ASSERT(needleFreelistHeap_tag, vtable, 0);
-OFFSET_ASSERT(needleFreelistHeap_tag, unk8, 8);
-OFFSET_ASSERT(needleFreelistHeap_tag, isActive, 208);
-OFFSET_ASSERT(needleFreelistHeap_tag, unkd1, 209);
-
-struct needleHeapInfo_tag
-{
-    s32 status;
-    u8 unk4[4];
-    s64 allocSize;
-    s64 usedSize;
-    s64 rangeSize;
-};
-SIZE_ASSERT(needleHeapInfo_tag, 32);
-OFFSET_ASSERT(needleHeapInfo_tag, status, 0);
-OFFSET_ASSERT(needleHeapInfo_tag, unk4, 4);
-OFFSET_ASSERT(needleHeapInfo_tag, allocSize, 8);
-OFFSET_ASSERT(needleHeapInfo_tag, usedSize, 16);
-OFFSET_ASSERT(needleHeapInfo_tag, rangeSize, 24);
+    s32 status; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 allocSize; ///< 0x8
+    s64 usedSize; ///< 0x10
+    s64 rangeSize; ///< 0x18
+} needleHeapInfo;
+SIZE_ASSERT(needleHeapInfo, 32);
+OFFSET_ASSERT(needleHeapInfo, status, 0);
+OFFSET_ASSERT(needleHeapInfo, unk4, 4);
+OFFSET_ASSERT(needleHeapInfo, allocSize, 8);
+OFFSET_ASSERT(needleHeapInfo, usedSize, 16);
+OFFSET_ASSERT(needleHeapInfo, rangeSize, 24);

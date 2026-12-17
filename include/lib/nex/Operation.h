@@ -4,13 +4,16 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Operation
+/// Size 0x8.
+class Operation
 {
-    s64 m_unk0;
+public:
+    s64 m_pVtbl; ///< 0x0
+
+    Operation(unsigned int a0);
     ~Operation();
     s64 GetSignal() const;
-    Operation(unsigned int a0);
 };
 } }
-SIZE_ASSERT(nn_nex_Operation, 8);
-OFFSET_ASSERT(nn_nex_Operation, m_unk0, 0);
+SIZE_ASSERT(nn::nex::Operation, 8);
+OFFSET_ASSERT(nn::nex::Operation, m_pVtbl, 0);

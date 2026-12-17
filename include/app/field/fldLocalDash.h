@@ -3,71 +3,73 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDashEffPart_tag
+/// Size 0x30.
+typedef struct fldDashEffPart_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 drawX;
-    f32 drawY;
-    f32 velX;
-    f32 velY;
-    s32 timer;
-    f32 lifeTime;
-    f32 lifeEnd;
-    f32 halfSize;
-    f32 size;
-    u8 alpha;
-    u8 alphaRange;
-    u8 unk2e[2];
-};
-SIZE_ASSERT(fldDashEffPart_tag, 48);
-OFFSET_ASSERT(fldDashEffPart_tag, posX, 0);
-OFFSET_ASSERT(fldDashEffPart_tag, posY, 4);
-OFFSET_ASSERT(fldDashEffPart_tag, drawX, 8);
-OFFSET_ASSERT(fldDashEffPart_tag, drawY, 12);
-OFFSET_ASSERT(fldDashEffPart_tag, velX, 16);
-OFFSET_ASSERT(fldDashEffPart_tag, velY, 20);
-OFFSET_ASSERT(fldDashEffPart_tag, timer, 24);
-OFFSET_ASSERT(fldDashEffPart_tag, lifeTime, 28);
-OFFSET_ASSERT(fldDashEffPart_tag, lifeEnd, 32);
-OFFSET_ASSERT(fldDashEffPart_tag, halfSize, 36);
-OFFSET_ASSERT(fldDashEffPart_tag, size, 40);
-OFFSET_ASSERT(fldDashEffPart_tag, alpha, 44);
-OFFSET_ASSERT(fldDashEffPart_tag, alphaRange, 45);
-OFFSET_ASSERT(fldDashEffPart_tag, unk2e, 46);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 drawX; ///< 0x8
+    f32 drawY; ///< 0xC
+    f32 velX; ///< 0x10
+    f32 velY; ///< 0x14
+    s32 timer; ///< 0x18
+    f32 lifeTime; ///< 0x1C
+    f32 lifeEnd; ///< 0x20
+    f32 halfSize; ///< 0x24
+    f32 size; ///< 0x28
+    u8 alpha; ///< 0x2C
+    u8 alphaRange; ///< 0x2D
+    u8 unk2e[2]; ///< 0x2E
+} fldDashEffPart;
+SIZE_ASSERT(fldDashEffPart, 48);
+OFFSET_ASSERT(fldDashEffPart, posX, 0);
+OFFSET_ASSERT(fldDashEffPart, posY, 4);
+OFFSET_ASSERT(fldDashEffPart, drawX, 8);
+OFFSET_ASSERT(fldDashEffPart, drawY, 12);
+OFFSET_ASSERT(fldDashEffPart, velX, 16);
+OFFSET_ASSERT(fldDashEffPart, velY, 20);
+OFFSET_ASSERT(fldDashEffPart, timer, 24);
+OFFSET_ASSERT(fldDashEffPart, lifeTime, 28);
+OFFSET_ASSERT(fldDashEffPart, lifeEnd, 32);
+OFFSET_ASSERT(fldDashEffPart, halfSize, 36);
+OFFSET_ASSERT(fldDashEffPart, size, 40);
+OFFSET_ASSERT(fldDashEffPart, alpha, 44);
+OFFSET_ASSERT(fldDashEffPart, alphaRange, 45);
+OFFSET_ASSERT(fldDashEffPart, unk2e, 46);
 
-struct fldDashQuad_tag
+/// Size 0x1C.
+typedef struct fldDashQuad_tag
 {
-    f32 deltaTime;
-    u8 unk4[8];
-    f32 rate;
-    f32 initX;
-    f32 initY;
-    f32 scale;
-};
-SIZE_ASSERT(fldDashQuad_tag, 28);
-OFFSET_ASSERT(fldDashQuad_tag, deltaTime, 0);
-OFFSET_ASSERT(fldDashQuad_tag, unk4, 4);
-OFFSET_ASSERT(fldDashQuad_tag, rate, 12);
-OFFSET_ASSERT(fldDashQuad_tag, initX, 16);
-OFFSET_ASSERT(fldDashQuad_tag, initY, 20);
-OFFSET_ASSERT(fldDashQuad_tag, scale, 24);
+    f32 deltaTime; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    f32 rate; ///< 0xC
+    f32 initX; ///< 0x10
+    f32 initY; ///< 0x14
+    f32 scale; ///< 0x18
+} fldDashQuad;
+SIZE_ASSERT(fldDashQuad, 28);
+OFFSET_ASSERT(fldDashQuad, deltaTime, 0);
+OFFSET_ASSERT(fldDashQuad, unk4, 4);
+OFFSET_ASSERT(fldDashQuad, rate, 12);
+OFFSET_ASSERT(fldDashQuad, initX, 16);
+OFFSET_ASSERT(fldDashQuad, initY, 20);
+OFFSET_ASSERT(fldDashQuad, scale, 24);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *fldLocalDashFilterCreate(gfdTask_tag *a1);
-s64 fldLocalBlurUpdate(gfdTask_tag *a1, f32 a1_);
-s64 fldLocalBlurFree(gfdTask_tag *a0);
-s64 fldDashEffUpdate(gfdTask_tag *a0);
-void fldLocalDashEffPartInit(fldDashEffPart_tag *a0, f32 a1, f32 a2);
-s64 fldLocalDashEffPartUpdate(fldDashEffPart_tag *a0, f32 a1);
-s64 fldLocalDashFilterRequestEnd(gfdTask_tag *result);
-s64 fldLocalDashFilterSetVisible(gfdTask_tag *result, char a1);
-s64 fldLocalDashFilterSetCenter(gfdTask_tag *result, f32 a1, f32 a3);
-s64 fldTaskSetRatio(gfdTask_tag *result, f32 a1);
-s64 fldTaskSetRatioNext(gfdTask_tag *result, f32 a1);
-void fldQuadDraw(s64 unused, fldDashQuad_tag *arg);
+gfdTask *fldLocalDashFilterCreate(gfdTask *a1);
+s64 fldLocalBlurUpdate(gfdTask *a1, f32 a1_);
+s64 fldLocalBlurFree(gfdTask *a0);
+s64 fldDashEffUpdate(gfdTask *a0);
+void fldLocalDashEffPartInit(fldDashEffPart *a0, f32 a1, f32 a2);
+s64 fldLocalDashEffPartUpdate(fldDashEffPart *a0, f32 a1);
+s64 fldLocalDashFilterRequestEnd(gfdTask *result);
+s64 fldLocalDashFilterSetVisible(gfdTask *result, char a1);
+s64 fldLocalDashFilterSetCenter(gfdTask *result, f32 a1, f32 a3);
+s64 fldTaskSetRatio(gfdTask *result, f32 a1);
+s64 fldTaskSetRatioNext(gfdTask *result, f32 a1);
+void fldQuadDraw(s64 unused, fldDashQuad *arg);
 #ifdef __cplusplus
 }
 #endif

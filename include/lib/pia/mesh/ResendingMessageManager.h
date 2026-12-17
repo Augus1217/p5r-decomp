@@ -5,47 +5,50 @@
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct ResendingMessageManager
+/// Size 0x5F8.
+class ResendingMessageManager
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    s64 m_unk48;
-    s32 m_unk50;
-    u8 m_unk54[1440];
-    s32 m_unk5f4;
+public:
+    s64 m_pDeadline; ///< 0x0
+    s64 m_pSendTime; ///< 0x8
+    s64 m_pMessageIds; ///< 0x10
+    s64 m_pBuffers; ///< 0x18
+    s64 m_pLengths; ///< 0x20
+    s64 m_pStatus; ///< 0x28
+    s64 m_pAddresses; ///< 0x30
+    s64 m_pSeqIds; ///< 0x38
+    s64 m_pFlags; ///< 0x40
+    s64 m_pSender; ///< 0x48
+    s32 m_sequenceId; ///< 0x50
+    u8 m_unk54[1440]; ///< 0x54
+    s32 m_entryCount; ///< 0x5F4
+
     ~ResendingMessageManager();
-    nn_pia_Result Initialize(unsigned int a0);
+    nn::pia::Result Initialize(unsigned int a0);
     s64 Finalize();
-    nn_pia_Result Startup(nn_pia_mesh_MeshPacketWriter*a0);
+    nn::pia::Result Startup(nn::pia::mesh::MeshPacketWriter *a0);
     void *Clear();
-    nn_pia_Result Dispatch();
-    nn_pia_Result SetSendMessageByStationAddress(unsigned int*a0, unsigned char const*a1, unsigned int a2, nn_pia_common_StationAddress const&a3, nn_pia_transport_ProtocolId a4, long a5);
-    nn_pia_Result SetSendMessageCommon(unsigned int*a0, unsigned char const*a1, unsigned int a2, nn_pia_transport_ProtocolId a3, bool a4, long a5, unsigned int*a6);
-    nn_pia_Result SetSendMessageByStationIndex(unsigned int*a0, unsigned char const*a1, unsigned int a2, unsigned char a3, nn_pia_transport_ProtocolId a4, bool a5, long a6);
+    nn::pia::Result Dispatch();
+    nn::pia::Result SetSendMessageByStationAddress(unsigned int *a0, unsigned char const*a1, unsigned int a2, nn::pia::common::StationAddress const&a3, nn::pia::transport::ProtocolId a4, long a5);
+    nn::pia::Result SetSendMessageCommon(unsigned int *a0, unsigned char const*a1, unsigned int a2, nn::pia::transport::ProtocolId a3, bool a4, long a5, unsigned int *a6);
+    nn::pia::Result SetSendMessageByStationIndex(unsigned int *a0, unsigned char const*a1, unsigned int a2, unsigned char a3, nn::pia::transport::ProtocolId a4, bool a5, long a6);
     s64 CheckNowResending(unsigned int a0) const;
     s64 ExtractAckIdFromMessage(unsigned char const*a0, unsigned int a1) const;
     s64 StopResending(unsigned int a0);
-    static u64 *SetInterval(nn_pia_common_TimeSpan*a0);
+    static u64 *SetInterval(nn::pia::common::TimeSpan *a0);
 };
 } } }
-SIZE_ASSERT(nn_pia_mesh_ResendingMessageManager, 1528);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk20, 32);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk28, 40);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk50, 80);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk54, 84);
-OFFSET_ASSERT(nn_pia_mesh_ResendingMessageManager, m_unk5f4, 1524);
+SIZE_ASSERT(nn::pia::mesh::ResendingMessageManager, 1528);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pDeadline, 0);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pSendTime, 8);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pMessageIds, 16);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pBuffers, 24);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pLengths, 32);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pStatus, 40);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pAddresses, 48);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pSeqIds, 56);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pFlags, 64);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_pSender, 72);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_sequenceId, 80);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_unk54, 84);
+OFFSET_ASSERT(nn::pia::mesh::ResendingMessageManager, m_entryCount, 1524);

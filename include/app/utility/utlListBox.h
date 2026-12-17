@@ -3,54 +3,58 @@
 #include "types.h"
 #include "forward.h"
 
-struct utlListBoxHandle_tag
+/// Size 0x50.
+typedef struct utlListBoxHandle_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(utlListBoxHandle_tag, 80);
-OFFSET_ASSERT(utlListBoxHandle_tag, unk0, 0);
-OFFSET_ASSERT(utlListBoxHandle_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} utlListBoxHandle;
+SIZE_ASSERT(utlListBoxHandle, 80);
+OFFSET_ASSERT(utlListBoxHandle, unk0, 0);
+OFFSET_ASSERT(utlListBoxHandle, pWork, 72);
 
+/// Size 0xC.
 struct utlListBoxItemDataFloat_t
 {
-    f32 DataValue;
-    f32 DataValueMin;
-    f32 DataValueMax;
+    f32 DataValue; ///< 0x0
+    f32 DataValueMin; ///< 0x4
+    f32 DataValueMax; ///< 0x8
 };
 SIZE_ASSERT(utlListBoxItemDataFloat_t, 12);
 OFFSET_ASSERT(utlListBoxItemDataFloat_t, DataValue, 0);
 OFFSET_ASSERT(utlListBoxItemDataFloat_t, DataValueMin, 4);
 OFFSET_ASSERT(utlListBoxItemDataFloat_t, DataValueMax, 8);
 
+/// Size 0xC.
 struct utlListBoxItemDataInt_t
 {
-    s32 DataValue;
-    s32 DataValueMin;
-    s32 DataValueMax;
+    s32 DataValue; ///< 0x0
+    s32 DataValueMin; ///< 0x4
+    s32 DataValueMax; ///< 0x8
 };
 SIZE_ASSERT(utlListBoxItemDataInt_t, 12);
 OFFSET_ASSERT(utlListBoxItemDataInt_t, DataValue, 0);
 OFFSET_ASSERT(utlListBoxItemDataInt_t, DataValueMin, 4);
 OFFSET_ASSERT(utlListBoxItemDataInt_t, DataValueMax, 8);
 
+/// Size 0x90.
 struct utlListBoxItemWork_s
 {
-    s32 Flag;
-    s32 Stat;
-    u8 Name[32];
-    f32 NameWidth;
-    s32 DataType;
-    u8 DataString[32];
-    utlListBoxItemDataInt_t i;
-    utlListBoxItemDataFloat_t f;
-    s32 DataDispType;
-    f32 DataWidth;
-    f32 DataWidthMax;
-    u8 unk74[4];
-    void *fnDecide;
-    void *fnCancel;
-    void *pUserData;
+    s32 Flag; ///< 0x0
+    s32 Stat; ///< 0x4
+    u8 Name[32]; ///< 0x8
+    f32 NameWidth; ///< 0x28
+    s32 DataType; ///< 0x2C
+    u8 DataString[32]; ///< 0x30
+    utlListBoxItemDataInt_t i; ///< 0x50
+    utlListBoxItemDataFloat_t f; ///< 0x5C
+    s32 DataDispType; ///< 0x68
+    f32 DataWidth; ///< 0x6C
+    f32 DataWidthMax; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    void *fnDecide; ///< 0x78
+    void *fnCancel; ///< 0x80
+    void *pUserData; ///< 0x88
 };
 SIZE_ASSERT(utlListBoxItemWork_s, 144);
 OFFSET_ASSERT(utlListBoxItemWork_s, Flag, 0);
@@ -69,33 +73,37 @@ OFFSET_ASSERT(utlListBoxItemWork_s, fnDecide, 120);
 OFFSET_ASSERT(utlListBoxItemWork_s, fnCancel, 128);
 OFFSET_ASSERT(utlListBoxItemWork_s, pUserData, 136);
 
-struct utlListBoxTextArg_tag
+/// Size 0x6C.
+typedef struct utlListBoxTextArg_tag
 {
-    u8 unk0[44];
-    s32 mode;
-    u8 unk30[32];
-    s32 textOffset;
-    s32 textLimit;
-    s32 textFlags;
-    f32 unk5c;
-    u8 unk60[8];
-    s32 textCount;
-};
-SIZE_ASSERT(utlListBoxTextArg_tag, 108);
-OFFSET_ASSERT(utlListBoxTextArg_tag, unk0, 0);
-OFFSET_ASSERT(utlListBoxTextArg_tag, mode, 44);
-OFFSET_ASSERT(utlListBoxTextArg_tag, unk30, 48);
-OFFSET_ASSERT(utlListBoxTextArg_tag, textOffset, 80);
-OFFSET_ASSERT(utlListBoxTextArg_tag, textLimit, 84);
-OFFSET_ASSERT(utlListBoxTextArg_tag, textFlags, 88);
-OFFSET_ASSERT(utlListBoxTextArg_tag, unk5c, 92);
-OFFSET_ASSERT(utlListBoxTextArg_tag, unk60, 96);
-OFFSET_ASSERT(utlListBoxTextArg_tag, textCount, 104);
+    f32 textY; ///< 0x0
+    u8 unk4[40]; ///< 0x4
+    s32 mode; ///< 0x2C
+    u8 unk30[32]; ///< 0x30
+    s32 textOffset; ///< 0x50
+    s32 textLimit; ///< 0x54
+    s32 textFlags; ///< 0x58
+    f32 unk5c; ///< 0x5C
+    u8 unk60[8]; ///< 0x60
+    s32 textCount; ///< 0x68
+} utlListBoxTextArg;
+SIZE_ASSERT(utlListBoxTextArg, 108);
+OFFSET_ASSERT(utlListBoxTextArg, textY, 0);
+OFFSET_ASSERT(utlListBoxTextArg, unk4, 4);
+OFFSET_ASSERT(utlListBoxTextArg, mode, 44);
+OFFSET_ASSERT(utlListBoxTextArg, unk30, 48);
+OFFSET_ASSERT(utlListBoxTextArg, textOffset, 80);
+OFFSET_ASSERT(utlListBoxTextArg, textLimit, 84);
+OFFSET_ASSERT(utlListBoxTextArg, textFlags, 88);
+OFFSET_ASSERT(utlListBoxTextArg, unk5c, 92);
+OFFSET_ASSERT(utlListBoxTextArg, unk60, 96);
+OFFSET_ASSERT(utlListBoxTextArg, textCount, 104);
 
+/// Size 0x98.
 struct utlListBoxWork_s
 {
-    u8 unk0[148];
-    f32 itemSpacing;
+    u8 unk0[148]; ///< 0x0
+    f32 itemSpacing; ///< 0x94
 };
 SIZE_ASSERT(utlListBoxWork_s, 152);
 OFFSET_ASSERT(utlListBoxWork_s, unk0, 0);
@@ -104,21 +112,21 @@ OFFSET_ASSERT(utlListBoxWork_s, itemSpacing, 148);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *utlListBoxStartTask(gfdTask_tag *a_ParentTaskID, s32 a_PosX, s32 a_PosY, u32 a_ColorType, char *a_szTitleName);
-s64 utlListBoxUpdateTask(gfdTask_tag *a0, long double a1);
-void utlListBoxShutdownTask(gfdTask_tag *a_TaskID);
-void utlListBoxSetVisible(utlListBoxHandle_tag *a0, char a1);
-utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle_tag *a0, u32 a1, u8 *a2);
+gfdTask *utlListBoxStartTask(gfdTask *a_ParentTaskID, s32 a_PosX, s32 a_PosY, u32 a_ColorType, char *a_szTitleName);
+s64 utlListBoxUpdateTask(gfdTask *a0, long double a1);
+void utlListBoxShutdownTask(gfdTask *a_TaskID);
+void utlListBoxSetVisible(utlListBoxHandle *a0, char a1);
+utlListNodeWork_s *utlListBoxAddItem(utlListBoxHandle *a0, u32 a1, u8 *a2);
 void utlListBoxUpdateItemDataWidthMax(utlListBoxWork_s *work, utlListBoxItemWork_s *item);
-s64 utlListBoxAddItemTable(utlListBoxHandle_tag *a0, s64 a1, u32 a3);
-utlListBoxItemWork_s *utlListBoxSetItemDataString(utlListBoxHandle_tag *a0, s64 a1, u8 *a2);
-s64 utlListBoxSetItemDataBool(utlListBoxHandle_tag *a0, s64 a1, char a2);
-utlListBoxItemWork_s *utlListBoxSetItemDataInt(utlListBoxHandle_tag *a0, s64 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-utlListBoxItemWork_s *utlListBoxSetItemDataFloat(utlListBoxHandle_tag *a0, s64 a1, f32 a2, f32 a3, f32 a4);
-s64 utlListBoxGetItemDataValueInt(utlListBoxHandle_tag *a0, s64 a1);
-s64 utlListBoxSetItemUserData(utlListBoxHandle_tag *a0, s64 a1, s64 a2);
-void gfdWidgetComboBoxRender(gfdRect_tag *prio, void *pComboBox, gfdRect_tag *pOwnerRect, gfdRect_tag *pOwnRect);
-void utlListBoxGetItemDataString(void *a0, utlListBoxTextArg_tag *a1);
+s64 utlListBoxAddItemTable(utlListBoxHandle *a0, s64 a1, u32 a3);
+utlListBoxItemWork_s *utlListBoxSetItemDataString(utlListBoxHandle *a0, s64 a1, u8 *a2);
+s64 utlListBoxSetItemDataBool(utlListBoxHandle *a0, s64 a1, char a2);
+utlListBoxItemWork_s *utlListBoxSetItemDataInt(utlListBoxHandle *a0, s64 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+utlListBoxItemWork_s *utlListBoxSetItemDataFloat(utlListBoxHandle *a0, s64 a1, f32 a2, f32 a3, f32 a4);
+s64 utlListBoxGetItemDataValueInt(utlListBoxHandle *a0, s64 a1);
+s64 utlListBoxSetItemUserData(utlListBoxHandle *a0, s64 a1, s64 a2);
+void gfdWidgetComboBoxRender(gfdRect *prio, void *pComboBox, gfdRect *pOwnerRect, gfdRect *pOwnRect);
+void utlListBoxGetItemDataString(void *a0, utlListBoxTextArg *a1);
 #ifdef __cplusplus
 }
 #endif

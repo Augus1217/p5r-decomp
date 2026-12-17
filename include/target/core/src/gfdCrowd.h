@@ -3,69 +3,72 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdCrowdObjectRef_tag
+/// Size 0x48.
+typedef struct gfdCrowdObjectRef_tag
 {
-    u8 unk0[40];
-    s64 pTexture;
-    s64 pVertexBuf;
-    s64 pResBuf;
-    s64 pResBufAlt;
-};
-SIZE_ASSERT(gfdCrowdObjectRef_tag, 72);
-OFFSET_ASSERT(gfdCrowdObjectRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdCrowdObjectRef_tag, pTexture, 40);
-OFFSET_ASSERT(gfdCrowdObjectRef_tag, pVertexBuf, 48);
-OFFSET_ASSERT(gfdCrowdObjectRef_tag, pResBuf, 56);
-OFFSET_ASSERT(gfdCrowdObjectRef_tag, pResBufAlt, 64);
+    u8 unk0[40]; ///< 0x0
+    s64 pTexture; ///< 0x28
+    s64 pVertexBuf; ///< 0x30
+    s64 pResBuf; ///< 0x38
+    s64 pResBufAlt; ///< 0x40
+} gfdCrowdObjectRef;
+SIZE_ASSERT(gfdCrowdObjectRef, 72);
+OFFSET_ASSERT(gfdCrowdObjectRef, unk0, 0);
+OFFSET_ASSERT(gfdCrowdObjectRef, pTexture, 40);
+OFFSET_ASSERT(gfdCrowdObjectRef, pVertexBuf, 48);
+OFFSET_ASSERT(gfdCrowdObjectRef, pResBuf, 56);
+OFFSET_ASSERT(gfdCrowdObjectRef, pResBufAlt, 64);
 
-struct gfdCrowdUnitEffectDrawParam_tag
+/// Size 0x30.
+typedef struct gfdCrowdUnitEffectDrawParam_tag
 {
-    u8 unk0[36];
-    f32 alpha;
-    s64 alphaFunc;
-};
-SIZE_ASSERT(gfdCrowdUnitEffectDrawParam_tag, 48);
-OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam_tag, alpha, 36);
-OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam_tag, alphaFunc, 40);
+    u8 unk0[36]; ///< 0x0
+    f32 alpha; ///< 0x24
+    s64 alphaFunc; ///< 0x28
+} gfdCrowdUnitEffectDrawParam;
+SIZE_ASSERT(gfdCrowdUnitEffectDrawParam, 48);
+OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, unk0, 0);
+OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, alpha, 36);
+OFFSET_ASSERT(gfdCrowdUnitEffectDrawParam, alphaFunc, 40);
 
-struct gfdDelayedFree_tag
+/// Size 0x48.
+typedef struct gfdDelayedFree_tag
 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkc;
-    u8 unk10[8];
-    s64 pCrowdCtrl;
-    u8 unk20[4];
-    f32 timer;
-    s64 pTexture;
-    s64 pVertexBuffer;
-    s64 pResBuffer;
-    s64 pResBufferTail;
-};
-SIZE_ASSERT(gfdDelayedFree_tag, 72);
-OFFSET_ASSERT(gfdDelayedFree_tag, unk0, 0);
-OFFSET_ASSERT(gfdDelayedFree_tag, unk4, 4);
-OFFSET_ASSERT(gfdDelayedFree_tag, unk8, 8);
-OFFSET_ASSERT(gfdDelayedFree_tag, unkc, 12);
-OFFSET_ASSERT(gfdDelayedFree_tag, unk10, 16);
-OFFSET_ASSERT(gfdDelayedFree_tag, pCrowdCtrl, 24);
-OFFSET_ASSERT(gfdDelayedFree_tag, unk20, 32);
-OFFSET_ASSERT(gfdDelayedFree_tag, timer, 36);
-OFFSET_ASSERT(gfdDelayedFree_tag, pTexture, 40);
-OFFSET_ASSERT(gfdDelayedFree_tag, pVertexBuffer, 48);
-OFFSET_ASSERT(gfdDelayedFree_tag, pResBuffer, 56);
-OFFSET_ASSERT(gfdDelayedFree_tag, pResBufferTail, 64);
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s32 unkc; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s64 pCrowdCtrl; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    f32 timer; ///< 0x24
+    s64 pTexture; ///< 0x28
+    s64 pVertexBuffer; ///< 0x30
+    s64 pResBuffer; ///< 0x38
+    s64 pResBufferTail; ///< 0x40
+} gfdDelayedFree;
+SIZE_ASSERT(gfdDelayedFree, 72);
+OFFSET_ASSERT(gfdDelayedFree, unk0, 0);
+OFFSET_ASSERT(gfdDelayedFree, unk4, 4);
+OFFSET_ASSERT(gfdDelayedFree, unk8, 8);
+OFFSET_ASSERT(gfdDelayedFree, unkc, 12);
+OFFSET_ASSERT(gfdDelayedFree, unk10, 16);
+OFFSET_ASSERT(gfdDelayedFree, pCrowdCtrl, 24);
+OFFSET_ASSERT(gfdDelayedFree, unk20, 32);
+OFFSET_ASSERT(gfdDelayedFree, timer, 36);
+OFFSET_ASSERT(gfdDelayedFree, pTexture, 40);
+OFFSET_ASSERT(gfdDelayedFree, pVertexBuffer, 48);
+OFFSET_ASSERT(gfdDelayedFree, pResBuffer, 56);
+OFFSET_ASSERT(gfdDelayedFree, pResBufferTail, 64);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 gfdCrowdObjectCreate(s64 desc, s64 owner, s64 count);
-s64 gfdCrowdObjectRelease(gfdDelayedFree_tag *a0);
-s64 gfdCrowdObjectTick(gfdDelayedFree_tag *a0, f32 a1);
-void gfdCrowdUnitEffectDraw(s64 a0, gfdCrowdUnitEffectDrawParam_tag *a1);
-void gfdCrowdObjectFree(gfdCrowdObjectRef_tag *obj);
+s64 gfdCrowdObjectRelease(gfdDelayedFree *a0);
+s64 gfdCrowdObjectTick(gfdDelayedFree *a0, f32 a1);
+void gfdCrowdUnitEffectDraw(s64 a0, gfdCrowdUnitEffectDrawParam *a1);
+void gfdCrowdObjectFree(gfdCrowdObjectRef *obj);
 #ifdef __cplusplus
 }
 #endif

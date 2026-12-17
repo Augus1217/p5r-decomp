@@ -3,777 +3,835 @@
 #include "types.h"
 #include "forward.h"
 
-struct bltCollisionObjectRef_tag
+/// Size 0x8.
+typedef struct bltCollisionObjectRef_tag
 {
-    s64 pObject;
-};
-SIZE_ASSERT(bltCollisionObjectRef_tag, 8);
-OFFSET_ASSERT(bltCollisionObjectRef_tag, pObject, 0);
+    s64 pObject; ///< 0x0
+} bltCollisionObjectRef;
+SIZE_ASSERT(bltCollisionObjectRef, 8);
+OFFSET_ASSERT(bltCollisionObjectRef, pObject, 0);
 
-struct bltCollisionShapeInfo_tag
+/// Size 0x40.
+typedef struct bltCollisionShapeInfo_tag
 {
-    u8 unk0[12];
-    f32 stepTime;
-    u8 unk10[28];
-    s32 hasCollision;
-    u8 unk30[12];
-    u8 flags;
-    u8 unk3d[3];
-};
-SIZE_ASSERT(bltCollisionShapeInfo_tag, 64);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, stepTime, 12);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, unk10, 16);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, hasCollision, 44);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, unk30, 48);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, flags, 60);
-OFFSET_ASSERT(bltCollisionShapeInfo_tag, unk3d, 61);
+    u8 unk0[12]; ///< 0x0
+    f32 stepTime; ///< 0xC
+    u8 unk10[28]; ///< 0x10
+    s32 hasCollision; ///< 0x2C
+    u8 unk30[12]; ///< 0x30
+    u8 flags; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+} bltCollisionShapeInfo;
+SIZE_ASSERT(bltCollisionShapeInfo, 64);
+OFFSET_ASSERT(bltCollisionShapeInfo, unk0, 0);
+OFFSET_ASSERT(bltCollisionShapeInfo, stepTime, 12);
+OFFSET_ASSERT(bltCollisionShapeInfo, unk10, 16);
+OFFSET_ASSERT(bltCollisionShapeInfo, hasCollision, 44);
+OFFSET_ASSERT(bltCollisionShapeInfo, unk30, 48);
+OFFSET_ASSERT(bltCollisionShapeInfo, flags, 60);
+OFFSET_ASSERT(bltCollisionShapeInfo, unk3d, 61);
 
-struct bltContactQuery_tag
+/// Size 0x40.
+typedef struct bltContactQuery_tag
 {
-    u8 unk0[20];
-    s32 numPoints;
-    u8 unk18[20];
-    s32 hasFilter;
-    u8 unk30[13];
-    u8 queryFlags;
-    u8 unk3e[2];
-};
-SIZE_ASSERT(bltContactQuery_tag, 64);
-OFFSET_ASSERT(bltContactQuery_tag, unk0, 0);
-OFFSET_ASSERT(bltContactQuery_tag, numPoints, 20);
-OFFSET_ASSERT(bltContactQuery_tag, unk18, 24);
-OFFSET_ASSERT(bltContactQuery_tag, hasFilter, 44);
-OFFSET_ASSERT(bltContactQuery_tag, unk30, 48);
-OFFSET_ASSERT(bltContactQuery_tag, queryFlags, 61);
-OFFSET_ASSERT(bltContactQuery_tag, unk3e, 62);
+    u8 unk0[20]; ///< 0x0
+    s32 numPoints; ///< 0x14
+    u8 unk18[20]; ///< 0x18
+    s32 hasFilter; ///< 0x2C
+    u8 unk30[13]; ///< 0x30
+    u8 queryFlags; ///< 0x3D
+    u8 unk3e[2]; ///< 0x3E
+} bltContactQuery;
+SIZE_ASSERT(bltContactQuery, 64);
+OFFSET_ASSERT(bltContactQuery, unk0, 0);
+OFFSET_ASSERT(bltContactQuery, numPoints, 20);
+OFFSET_ASSERT(bltContactQuery, unk18, 24);
+OFFSET_ASSERT(bltContactQuery, hasFilter, 44);
+OFFSET_ASSERT(bltContactQuery, unk30, 48);
+OFFSET_ASSERT(bltContactQuery, queryFlags, 61);
+OFFSET_ASSERT(bltContactQuery, unk3e, 62);
 
-struct bltDispatcherInfo_tag
+/// Size 0x30.
+typedef struct bltDispatcherInfo_tag
 {
-    u8 unk0[4];
-    s32 numWorkers;
-    u8 unk8[4];
-    f32 timeStep;
-    u8 unk10[4];
-    s32 maxIterations;
-    u8 unk18[8];
-    s32 flags;
-    u8 unk24[4];
-    s32 poolSize;
-    s32 enableCache;
-};
-SIZE_ASSERT(bltDispatcherInfo_tag, 48);
-OFFSET_ASSERT(bltDispatcherInfo_tag, unk0, 0);
-OFFSET_ASSERT(bltDispatcherInfo_tag, numWorkers, 4);
-OFFSET_ASSERT(bltDispatcherInfo_tag, unk8, 8);
-OFFSET_ASSERT(bltDispatcherInfo_tag, timeStep, 12);
-OFFSET_ASSERT(bltDispatcherInfo_tag, unk10, 16);
-OFFSET_ASSERT(bltDispatcherInfo_tag, maxIterations, 20);
-OFFSET_ASSERT(bltDispatcherInfo_tag, unk18, 24);
-OFFSET_ASSERT(bltDispatcherInfo_tag, flags, 32);
-OFFSET_ASSERT(bltDispatcherInfo_tag, unk24, 36);
-OFFSET_ASSERT(bltDispatcherInfo_tag, poolSize, 40);
-OFFSET_ASSERT(bltDispatcherInfo_tag, enableCache, 44);
+    u8 unk0[4]; ///< 0x0
+    s32 numWorkers; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 timeStep; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    s32 maxIterations; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s32 flags; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 poolSize; ///< 0x28
+    s32 enableCache; ///< 0x2C
+} bltDispatcherInfo;
+SIZE_ASSERT(bltDispatcherInfo, 48);
+OFFSET_ASSERT(bltDispatcherInfo, unk0, 0);
+OFFSET_ASSERT(bltDispatcherInfo, numWorkers, 4);
+OFFSET_ASSERT(bltDispatcherInfo, unk8, 8);
+OFFSET_ASSERT(bltDispatcherInfo, timeStep, 12);
+OFFSET_ASSERT(bltDispatcherInfo, unk10, 16);
+OFFSET_ASSERT(bltDispatcherInfo, maxIterations, 20);
+OFFSET_ASSERT(bltDispatcherInfo, unk18, 24);
+OFFSET_ASSERT(bltDispatcherInfo, flags, 32);
+OFFSET_ASSERT(bltDispatcherInfo, unk24, 36);
+OFFSET_ASSERT(bltDispatcherInfo, poolSize, 40);
+OFFSET_ASSERT(bltDispatcherInfo, enableCache, 44);
 
-struct bltOverlapPairCache_tag
+/// Size 0xC8.
+typedef struct bltOverlapPairCache_tag
 {
-    s64 pVtable;
-    u8 unk8[16];
-    s64 pFirst;
-    u8 hasFirst;
-    u8 unk21[23];
-    s64 pSecond;
-    u8 hasSecond;
-    u8 unk41[23];
-    s64 pThird;
-    u8 hasThird;
-    u8 unk61[23];
-    s64 pFourth;
-    u8 hasFourth;
-    u8 unk81[23];
-    s64 pFifth;
-    u8 hasFifth;
-    u8 unka1[23];
-    s64 pSixth;
-    u8 hasSixth;
-    u8 unkc1[7];
-};
-SIZE_ASSERT(bltOverlapPairCache_tag, 200);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pVtable, 0);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unk8, 8);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pFirst, 24);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasFirst, 32);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unk21, 33);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pSecond, 56);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasSecond, 64);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unk41, 65);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pThird, 88);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasThird, 96);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unk61, 97);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pFourth, 120);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasFourth, 128);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unk81, 129);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pFifth, 152);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasFifth, 160);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unka1, 161);
-OFFSET_ASSERT(bltOverlapPairCache_tag, pSixth, 184);
-OFFSET_ASSERT(bltOverlapPairCache_tag, hasSixth, 192);
-OFFSET_ASSERT(bltOverlapPairCache_tag, unkc1, 193);
+    s64 pVtable; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    s64 pFirst; ///< 0x18
+    u8 hasFirst; ///< 0x20
+    u8 unk21[23]; ///< 0x21
+    s64 pSecond; ///< 0x38
+    u8 hasSecond; ///< 0x40
+    u8 unk41[23]; ///< 0x41
+    s64 pThird; ///< 0x58
+    u8 hasThird; ///< 0x60
+    u8 unk61[23]; ///< 0x61
+    s64 pFourth; ///< 0x78
+    u8 hasFourth; ///< 0x80
+    u8 unk81[23]; ///< 0x81
+    s64 pFifth; ///< 0x98
+    u8 hasFifth; ///< 0xA0
+    u8 unka1[23]; ///< 0xA1
+    s64 pSixth; ///< 0xB8
+    u8 hasSixth; ///< 0xC0
+    u8 unkc1[7]; ///< 0xC1
+} bltOverlapPairCache;
+SIZE_ASSERT(bltOverlapPairCache, 200);
+OFFSET_ASSERT(bltOverlapPairCache, pVtable, 0);
+OFFSET_ASSERT(bltOverlapPairCache, unk8, 8);
+OFFSET_ASSERT(bltOverlapPairCache, pFirst, 24);
+OFFSET_ASSERT(bltOverlapPairCache, hasFirst, 32);
+OFFSET_ASSERT(bltOverlapPairCache, unk21, 33);
+OFFSET_ASSERT(bltOverlapPairCache, pSecond, 56);
+OFFSET_ASSERT(bltOverlapPairCache, hasSecond, 64);
+OFFSET_ASSERT(bltOverlapPairCache, unk41, 65);
+OFFSET_ASSERT(bltOverlapPairCache, pThird, 88);
+OFFSET_ASSERT(bltOverlapPairCache, hasThird, 96);
+OFFSET_ASSERT(bltOverlapPairCache, unk61, 97);
+OFFSET_ASSERT(bltOverlapPairCache, pFourth, 120);
+OFFSET_ASSERT(bltOverlapPairCache, hasFourth, 128);
+OFFSET_ASSERT(bltOverlapPairCache, unk81, 129);
+OFFSET_ASSERT(bltOverlapPairCache, pFifth, 152);
+OFFSET_ASSERT(bltOverlapPairCache, hasFifth, 160);
+OFFSET_ASSERT(bltOverlapPairCache, unka1, 161);
+OFFSET_ASSERT(bltOverlapPairCache, pSixth, 184);
+OFFSET_ASSERT(bltOverlapPairCache, hasSixth, 192);
+OFFSET_ASSERT(bltOverlapPairCache, unkc1, 193);
 
-struct bltSolverState_fields
+/// Size 0xD0.
+class bltSolverState
 {
-    u8 m_unk8[4];
-    s32 m_num;
-    s32 m_idx;
-    u8 m_unk14[4];
-    s64 m_pRecords;
-    u8 m_isEnabled;
-    u8 m_unk21[11];
-    s32 m_subNum;
-    s32 m_subIdx;
-    u8 m_unk34[4];
-    s64 m_pSub;
-    u8 m_isDirty;
-    u8 m_unk41[11];
-    s32 m_count;
-    s32 m_state;
-    u8 m_unk54[4];
-    s64 m_pEntries;
-    u8 m_isLocked;
-    u8 m_unk61[11];
-    s32 m_maxNum;
-    s32 m_curNum;
-    u8 m_unk74[4];
-    s64 m_pIndices;
-    u8 m_hasIndices;
-    u8 m_unk81[11];
-    s32 m_maxCount;
-    s32 m_curCount;
-    u8 m_unk94[4];
-    s64 m_pCounts;
-    u8 m_hasCounts;
-    u8 m_unka1[11];
-    s32 m_prevLimit;
-    s32 m_limit;
-    u8 m_unkb4[4];
-    s64 m_pHandles;
-    u8 m_isBusy;
-    u8 m_unkc1[7];
-    s64 m_pOwner;
-};
-SIZE_ASSERT(bltSolverState_fields, 200);
-OFFSET_ASSERT(bltSolverState_fields, m_unk8, 0);
-OFFSET_ASSERT(bltSolverState_fields, m_num, 4);
-OFFSET_ASSERT(bltSolverState_fields, m_idx, 8);
-OFFSET_ASSERT(bltSolverState_fields, m_unk14, 12);
-OFFSET_ASSERT(bltSolverState_fields, m_pRecords, 16);
-OFFSET_ASSERT(bltSolverState_fields, m_isEnabled, 24);
-OFFSET_ASSERT(bltSolverState_fields, m_unk21, 25);
-OFFSET_ASSERT(bltSolverState_fields, m_subNum, 36);
-OFFSET_ASSERT(bltSolverState_fields, m_subIdx, 40);
-OFFSET_ASSERT(bltSolverState_fields, m_unk34, 44);
-OFFSET_ASSERT(bltSolverState_fields, m_pSub, 48);
-OFFSET_ASSERT(bltSolverState_fields, m_isDirty, 56);
-OFFSET_ASSERT(bltSolverState_fields, m_unk41, 57);
-OFFSET_ASSERT(bltSolverState_fields, m_count, 68);
-OFFSET_ASSERT(bltSolverState_fields, m_state, 72);
-OFFSET_ASSERT(bltSolverState_fields, m_unk54, 76);
-OFFSET_ASSERT(bltSolverState_fields, m_pEntries, 80);
-OFFSET_ASSERT(bltSolverState_fields, m_isLocked, 88);
-OFFSET_ASSERT(bltSolverState_fields, m_unk61, 89);
-OFFSET_ASSERT(bltSolverState_fields, m_maxNum, 100);
-OFFSET_ASSERT(bltSolverState_fields, m_curNum, 104);
-OFFSET_ASSERT(bltSolverState_fields, m_unk74, 108);
-OFFSET_ASSERT(bltSolverState_fields, m_pIndices, 112);
-OFFSET_ASSERT(bltSolverState_fields, m_hasIndices, 120);
-OFFSET_ASSERT(bltSolverState_fields, m_unk81, 121);
-OFFSET_ASSERT(bltSolverState_fields, m_maxCount, 132);
-OFFSET_ASSERT(bltSolverState_fields, m_curCount, 136);
-OFFSET_ASSERT(bltSolverState_fields, m_unk94, 140);
-OFFSET_ASSERT(bltSolverState_fields, m_pCounts, 144);
-OFFSET_ASSERT(bltSolverState_fields, m_hasCounts, 152);
-OFFSET_ASSERT(bltSolverState_fields, m_unka1, 153);
-OFFSET_ASSERT(bltSolverState_fields, m_prevLimit, 164);
-OFFSET_ASSERT(bltSolverState_fields, m_limit, 168);
-OFFSET_ASSERT(bltSolverState_fields, m_unkb4, 172);
-OFFSET_ASSERT(bltSolverState_fields, m_pHandles, 176);
-OFFSET_ASSERT(bltSolverState_fields, m_isBusy, 184);
-OFFSET_ASSERT(bltSolverState_fields, m_unkc1, 185);
-OFFSET_ASSERT(bltSolverState_fields, m_pOwner, 192);
+public:
+    u8 m_unk8[4]; ///< 0x8
+    s32 m_num; ///< 0xC
+    s32 m_idx; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
+    s64 m_pRecords; ///< 0x18
+    u8 m_isEnabled; ///< 0x20
+    u8 m_unk21[11]; ///< 0x21
+    s32 m_subNum; ///< 0x2C
+    s32 m_subIdx; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    s64 m_pSub; ///< 0x38
+    u8 m_isDirty; ///< 0x40
+    u8 m_unk41[11]; ///< 0x41
+    s32 m_count; ///< 0x4C
+    s32 m_state; ///< 0x50
+    u8 m_unk54[4]; ///< 0x54
+    s64 m_pEntries; ///< 0x58
+    u8 m_isLocked; ///< 0x60
+    u8 m_unk61[11]; ///< 0x61
+    s32 m_maxNum; ///< 0x6C
+    s32 m_curNum; ///< 0x70
+    u8 m_unk74[4]; ///< 0x74
+    s64 m_pIndices; ///< 0x78
+    u8 m_hasIndices; ///< 0x80
+    u8 m_unk81[11]; ///< 0x81
+    s32 m_maxCount; ///< 0x8C
+    s32 m_curCount; ///< 0x90
+    u8 m_unk94[4]; ///< 0x94
+    s64 m_pCounts; ///< 0x98
+    u8 m_hasCounts; ///< 0xA0
+    u8 m_unka1[11]; ///< 0xA1
+    s32 m_prevLimit; ///< 0xAC
+    s32 m_limit; ///< 0xB0
+    u8 m_unkb4[4]; ///< 0xB4
+    s64 m_pHandles; ///< 0xB8
+    u8 m_isBusy; ///< 0xC0
+    u8 m_unkc1[7]; ///< 0xC1
+    s64 m_pOwner; ///< 0xC8
 
-struct bltSolverState
-{
-    bltSolverState_fields fields;
-    bltSolverState();
     virtual ~bltSolverState();
+    virtual void prepareSolve();
+    virtual f32 solveGroup(s64 a0, u32 a1, s64 a2, u32 a3, s64 a4, u32 a5, s64 a6, s64 a7, s64 a8);
+    virtual void allSolved();
+    virtual s64 reset();
+    virtual void solveGroupCacheFriendlySplitImpulseIterations(f32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+    virtual f32 solveGroupCacheFriendlyFinish(u32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+    virtual f32 solveGroupCacheFriendlySetup(s64 a0, u32 a1, s64 *a2, u32 a3, u64 *a4, s32 a5, s64 a6);
+    virtual f32 solveGroupCacheFriendlyIterations(s64 a0, s64 a1, s64 a2, s64 a3, u64 **a4, s32 a5, s64 a6, s64 a7, s64 a8);
+    bltSolverState();
 };
 SIZE_ASSERT(bltSolverState, 208);
-OFFSET_ASSERT(bltSolverState, fields, 8);
+OFFSET_ASSERT(bltSolverState, m_unk8, 8);
+OFFSET_ASSERT(bltSolverState, m_num, 12);
+OFFSET_ASSERT(bltSolverState, m_idx, 16);
+OFFSET_ASSERT(bltSolverState, m_unk14, 20);
+OFFSET_ASSERT(bltSolverState, m_pRecords, 24);
+OFFSET_ASSERT(bltSolverState, m_isEnabled, 32);
+OFFSET_ASSERT(bltSolverState, m_unk21, 33);
+OFFSET_ASSERT(bltSolverState, m_subNum, 44);
+OFFSET_ASSERT(bltSolverState, m_subIdx, 48);
+OFFSET_ASSERT(bltSolverState, m_unk34, 52);
+OFFSET_ASSERT(bltSolverState, m_pSub, 56);
+OFFSET_ASSERT(bltSolverState, m_isDirty, 64);
+OFFSET_ASSERT(bltSolverState, m_unk41, 65);
+OFFSET_ASSERT(bltSolverState, m_count, 76);
+OFFSET_ASSERT(bltSolverState, m_state, 80);
+OFFSET_ASSERT(bltSolverState, m_unk54, 84);
+OFFSET_ASSERT(bltSolverState, m_pEntries, 88);
+OFFSET_ASSERT(bltSolverState, m_isLocked, 96);
+OFFSET_ASSERT(bltSolverState, m_unk61, 97);
+OFFSET_ASSERT(bltSolverState, m_maxNum, 108);
+OFFSET_ASSERT(bltSolverState, m_curNum, 112);
+OFFSET_ASSERT(bltSolverState, m_unk74, 116);
+OFFSET_ASSERT(bltSolverState, m_pIndices, 120);
+OFFSET_ASSERT(bltSolverState, m_hasIndices, 128);
+OFFSET_ASSERT(bltSolverState, m_unk81, 129);
+OFFSET_ASSERT(bltSolverState, m_maxCount, 140);
+OFFSET_ASSERT(bltSolverState, m_curCount, 144);
+OFFSET_ASSERT(bltSolverState, m_unk94, 148);
+OFFSET_ASSERT(bltSolverState, m_pCounts, 152);
+OFFSET_ASSERT(bltSolverState, m_hasCounts, 160);
+OFFSET_ASSERT(bltSolverState, m_unka1, 161);
+OFFSET_ASSERT(bltSolverState, m_prevLimit, 172);
+OFFSET_ASSERT(bltSolverState, m_limit, 176);
+OFFSET_ASSERT(bltSolverState, m_unkb4, 180);
+OFFSET_ASSERT(bltSolverState, m_pHandles, 184);
+OFFSET_ASSERT(bltSolverState, m_isBusy, 192);
+OFFSET_ASSERT(bltSolverState, m_unkc1, 193);
+OFFSET_ASSERT(bltSolverState, m_pOwner, 200);
 
-struct bltSolverState_vtbl
+/// Size 0x18.
+typedef struct bltSupportBatch_tag
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*vf2)(void);
-    f32(*vf3)(s64, u32, s64, u32, s64, u32, s64, s64, s64);
-    void(*vf4)(void);
-    s64(*vf5)(void);
-    void(*vf6)(f32, s64, s64, s64, s64, s64, s64, s64);
-    f32(*vf7)(s64 *, u32, s64, s64, s64, s64, s64);
-    f32(*vf8)(s64, u32, s64 *, u32, u64 *, s32, s64);
-    f32(*vf9)(s64, s64, s64, s64, u64 **, s32, s64, s64, s64);
-};
-SIZE_ASSERT(bltSolverState_vtbl, 80);
-OFFSET_ASSERT(bltSolverState_vtbl, dtor, 0);
-OFFSET_ASSERT(bltSolverState_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bltSolverState_vtbl, vf2, 16);
-OFFSET_ASSERT(bltSolverState_vtbl, vf3, 24);
-OFFSET_ASSERT(bltSolverState_vtbl, vf4, 32);
-OFFSET_ASSERT(bltSolverState_vtbl, vf5, 40);
-OFFSET_ASSERT(bltSolverState_vtbl, vf6, 48);
-OFFSET_ASSERT(bltSolverState_vtbl, vf7, 56);
-OFFSET_ASSERT(bltSolverState_vtbl, vf8, 64);
-OFFSET_ASSERT(bltSolverState_vtbl, vf9, 72);
+    u8 unk0[20]; ///< 0x0
+    s32 num; ///< 0x14
+} bltSupportBatch;
+SIZE_ASSERT(bltSupportBatch, 24);
+OFFSET_ASSERT(bltSupportBatch, unk0, 0);
+OFFSET_ASSERT(bltSupportBatch, num, 20);
 
-struct bltSupportBatch_tag
+class btSequentialImpulseConstraintSolver
 {
-    u8 unk0[20];
-    s32 num;
-};
-SIZE_ASSERT(bltSupportBatch_tag, 24);
-OFFSET_ASSERT(bltSupportBatch_tag, unk0, 0);
-OFFSET_ASSERT(bltSupportBatch_tag, num, 20);
-
-struct btSequentialImpulseConstraintSolver
-{
+public:
     // layout unknown: no IDB struct
     ~btSequentialImpulseConstraintSolver();
-    f32 solveGroupCacheFriendlySetup(btCollisionObject**a0, int a1, btPersistentManifold**a2, int a3, btTypedConstraint**a4, int a5, btContactSolverInfo const&a6, btIDebugDraw*a7, btStackAlloc*a8);
-    void solveGroupCacheFriendlySplitImpulseIterations(btCollisionObject**a0, int a1, btPersistentManifold**a2, int a3, btTypedConstraint**a4, int a5, btContactSolverInfo const&a6, btIDebugDraw*a7, btStackAlloc*a8);
-    f32 solveGroupCacheFriendlyIterations(btCollisionObject**a0, int a1, btPersistentManifold**a2, int a3, btTypedConstraint**a4, int a5, btContactSolverInfo const&a6, btIDebugDraw*a7, btStackAlloc*a8);
-    f32 solveGroupCacheFriendlyFinish(btCollisionObject**a0, int a1, btPersistentManifold**a2, int a3, btTypedConstraint**a4, int a5, btContactSolverInfo const&a6, btIDebugDraw*a7, btStackAlloc*a8);
-    f32 solveGroup(btCollisionObject**a0, int a1, btPersistentManifold**a2, int a3, btTypedConstraint**a4, int a5, btContactSolverInfo const&a6, btIDebugDraw*a7, btStackAlloc*a8, btDispatcher*a9);
+    f32 solveGroupCacheFriendlySetup(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    void solveGroupCacheFriendlySplitImpulseIterations(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroupCacheFriendlyIterations(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroupCacheFriendlyFinish(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8);
+    f32 solveGroup(btCollisionObject **a0, int a1, btPersistentManifold **a2, int a3, btTypedConstraint **a4, int a5, btContactSolverInfo const&a6, btIDebugDraw *a7, btStackAlloc *a8, btDispatcher *a9);
     s64 reset();
 };
 
-struct bulletBodyTransform_tag
+/// Size 0x90.
+typedef struct bulletBodyTransform_tag
 {
-    u8 unk0[4];
-    f32 pointAx;
-    f32 pointAy;
-    u8 unkc[4];
-    f32 pointBx;
-    f32 pointBy;
-    f32 pointBz;
-    u8 unk1c[4];
-    f32 pointCx;
-    f32 pointCy;
-    f32 pointCz;
-    u8 unk2c[4];
-    f32 pointDx;
-    f32 pointDy;
-    f32 pointDz;
-    u8 unk3c[4];
-    f32 pointEx;
-    f32 pointEy;
-    f32 pointEz;
-    u8 unk4c[8];
-    f32 impulse;
-    u8 unk58[4];
-    f32 impulseLimit;
-    u8 unk60[32];
-    f32 minA;
-    f32 minB;
-    f32 limitLo;
-    f32 limitHi;
-};
-SIZE_ASSERT(bulletBodyTransform_tag, 144);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk0, 0);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointAx, 4);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointAy, 8);
-OFFSET_ASSERT(bulletBodyTransform_tag, unkc, 12);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointBx, 16);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointBy, 20);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointBz, 24);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk1c, 28);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointCx, 32);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointCy, 36);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointCz, 40);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk2c, 44);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointDx, 48);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointDy, 52);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointDz, 56);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk3c, 60);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointEx, 64);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointEy, 68);
-OFFSET_ASSERT(bulletBodyTransform_tag, pointEz, 72);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk4c, 76);
-OFFSET_ASSERT(bulletBodyTransform_tag, impulse, 84);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk58, 88);
-OFFSET_ASSERT(bulletBodyTransform_tag, impulseLimit, 92);
-OFFSET_ASSERT(bulletBodyTransform_tag, unk60, 96);
-OFFSET_ASSERT(bulletBodyTransform_tag, minA, 128);
-OFFSET_ASSERT(bulletBodyTransform_tag, minB, 132);
-OFFSET_ASSERT(bulletBodyTransform_tag, limitLo, 136);
-OFFSET_ASSERT(bulletBodyTransform_tag, limitHi, 140);
+    f32 pointAz; ///< 0x0
+    f32 pointAx; ///< 0x4
+    f32 pointAy; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 pointBx; ///< 0x10
+    f32 pointBy; ///< 0x14
+    f32 pointBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 pointCx; ///< 0x20
+    f32 pointCy; ///< 0x24
+    f32 pointCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 pointDx; ///< 0x30
+    f32 pointDy; ///< 0x34
+    f32 pointDz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 pointEx; ///< 0x40
+    f32 pointEy; ///< 0x44
+    f32 pointEz; ///< 0x48
+    u8 unk4c[8]; ///< 0x4C
+    f32 impulse; ///< 0x54
+    u8 unk58[4]; ///< 0x58
+    f32 impulseLimit; ///< 0x5C
+    u8 unk60[32]; ///< 0x60
+    f32 minA; ///< 0x80
+    f32 minB; ///< 0x84
+    f32 limitLo; ///< 0x88
+    f32 limitHi; ///< 0x8C
+} bulletBodyTransform;
+SIZE_ASSERT(bulletBodyTransform, 144);
+OFFSET_ASSERT(bulletBodyTransform, pointAz, 0);
+OFFSET_ASSERT(bulletBodyTransform, pointAx, 4);
+OFFSET_ASSERT(bulletBodyTransform, pointAy, 8);
+OFFSET_ASSERT(bulletBodyTransform, unkc, 12);
+OFFSET_ASSERT(bulletBodyTransform, pointBx, 16);
+OFFSET_ASSERT(bulletBodyTransform, pointBy, 20);
+OFFSET_ASSERT(bulletBodyTransform, pointBz, 24);
+OFFSET_ASSERT(bulletBodyTransform, unk1c, 28);
+OFFSET_ASSERT(bulletBodyTransform, pointCx, 32);
+OFFSET_ASSERT(bulletBodyTransform, pointCy, 36);
+OFFSET_ASSERT(bulletBodyTransform, pointCz, 40);
+OFFSET_ASSERT(bulletBodyTransform, unk2c, 44);
+OFFSET_ASSERT(bulletBodyTransform, pointDx, 48);
+OFFSET_ASSERT(bulletBodyTransform, pointDy, 52);
+OFFSET_ASSERT(bulletBodyTransform, pointDz, 56);
+OFFSET_ASSERT(bulletBodyTransform, unk3c, 60);
+OFFSET_ASSERT(bulletBodyTransform, pointEx, 64);
+OFFSET_ASSERT(bulletBodyTransform, pointEy, 68);
+OFFSET_ASSERT(bulletBodyTransform, pointEz, 72);
+OFFSET_ASSERT(bulletBodyTransform, unk4c, 76);
+OFFSET_ASSERT(bulletBodyTransform, impulse, 84);
+OFFSET_ASSERT(bulletBodyTransform, unk58, 88);
+OFFSET_ASSERT(bulletBodyTransform, impulseLimit, 92);
+OFFSET_ASSERT(bulletBodyTransform, unk60, 96);
+OFFSET_ASSERT(bulletBodyTransform, minA, 128);
+OFFSET_ASSERT(bulletBodyTransform, minB, 132);
+OFFSET_ASSERT(bulletBodyTransform, limitLo, 136);
+OFFSET_ASSERT(bulletBodyTransform, limitHi, 140);
 
-struct bulletContactParams_tag
+/// Size 0x48.
+typedef struct bulletContactParams_tag
 {
-    u8 unk0[12];
-    f32 invMass;
-    u8 unk10[16];
-    f32 restitution;
-    u8 unk24[8];
-    s32 hasLimit;
-    f32 limit;
-    f32 friction;
-    f32 timeScale;
-    u8 flags;
-    u8 unk3d[3];
-    s32 maxCount;
-    u8 unk44[4];
-};
-SIZE_ASSERT(bulletContactParams_tag, 72);
-OFFSET_ASSERT(bulletContactParams_tag, unk0, 0);
-OFFSET_ASSERT(bulletContactParams_tag, invMass, 12);
-OFFSET_ASSERT(bulletContactParams_tag, unk10, 16);
-OFFSET_ASSERT(bulletContactParams_tag, restitution, 32);
-OFFSET_ASSERT(bulletContactParams_tag, unk24, 36);
-OFFSET_ASSERT(bulletContactParams_tag, hasLimit, 44);
-OFFSET_ASSERT(bulletContactParams_tag, limit, 48);
-OFFSET_ASSERT(bulletContactParams_tag, friction, 52);
-OFFSET_ASSERT(bulletContactParams_tag, timeScale, 56);
-OFFSET_ASSERT(bulletContactParams_tag, flags, 60);
-OFFSET_ASSERT(bulletContactParams_tag, unk3d, 61);
-OFFSET_ASSERT(bulletContactParams_tag, maxCount, 64);
-OFFSET_ASSERT(bulletContactParams_tag, unk44, 68);
+    u8 unk0[12]; ///< 0x0
+    f32 invMass; ///< 0xC
+    u8 unk10[16]; ///< 0x10
+    f32 restitution; ///< 0x20
+    u8 unk24[8]; ///< 0x24
+    s32 hasLimit; ///< 0x2C
+    f32 limit; ///< 0x30
+    f32 friction; ///< 0x34
+    f32 timeScale; ///< 0x38
+    u8 flags; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+    s32 maxCount; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} bulletContactParams;
+SIZE_ASSERT(bulletContactParams, 72);
+OFFSET_ASSERT(bulletContactParams, unk0, 0);
+OFFSET_ASSERT(bulletContactParams, invMass, 12);
+OFFSET_ASSERT(bulletContactParams, unk10, 16);
+OFFSET_ASSERT(bulletContactParams, restitution, 32);
+OFFSET_ASSERT(bulletContactParams, unk24, 36);
+OFFSET_ASSERT(bulletContactParams, hasLimit, 44);
+OFFSET_ASSERT(bulletContactParams, limit, 48);
+OFFSET_ASSERT(bulletContactParams, friction, 52);
+OFFSET_ASSERT(bulletContactParams, timeScale, 56);
+OFFSET_ASSERT(bulletContactParams, flags, 60);
+OFFSET_ASSERT(bulletContactParams, unk3d, 61);
+OFFSET_ASSERT(bulletContactParams, maxCount, 64);
+OFFSET_ASSERT(bulletContactParams, unk44, 68);
 
-struct bulletContactState_tag
+/// Size 0x100.
+typedef struct bulletContactState_tag
 {
-    u8 unk0[56];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk44[184];
-    s32 flags;
-};
-SIZE_ASSERT(bulletContactState_tag, 256);
-OFFSET_ASSERT(bulletContactState_tag, unk0, 0);
-OFFSET_ASSERT(bulletContactState_tag, posX, 56);
-OFFSET_ASSERT(bulletContactState_tag, posY, 60);
-OFFSET_ASSERT(bulletContactState_tag, posZ, 64);
-OFFSET_ASSERT(bulletContactState_tag, unk44, 68);
-OFFSET_ASSERT(bulletContactState_tag, flags, 252);
+    u8 unk0[8]; ///< 0x0
+    f32 localAX; ///< 0x8
+    f32 localAY; ///< 0xC
+    f32 localAZ; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 localBX; ///< 0x18
+    f32 localBY; ///< 0x1C
+    f32 localBZ; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 normalX; ///< 0x28
+    f32 normalY; ///< 0x2C
+    f32 normalZ; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 posX; ///< 0x38
+    f32 posY; ///< 0x3C
+    f32 posZ; ///< 0x40
+    u8 unk44[100]; ///< 0x44
+    f32 scaleX; ///< 0xA8
+    f32 scaleY; ///< 0xAC
+    f32 scaleZ; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+    s32 hasHit; ///< 0xB8
+    u8 unkbc[64]; ///< 0xBC
+    s32 flags; ///< 0xFC
+} bulletContactState;
+SIZE_ASSERT(bulletContactState, 256);
+OFFSET_ASSERT(bulletContactState, unk0, 0);
+OFFSET_ASSERT(bulletContactState, localAX, 8);
+OFFSET_ASSERT(bulletContactState, localAY, 12);
+OFFSET_ASSERT(bulletContactState, localAZ, 16);
+OFFSET_ASSERT(bulletContactState, unk14, 20);
+OFFSET_ASSERT(bulletContactState, localBX, 24);
+OFFSET_ASSERT(bulletContactState, localBY, 28);
+OFFSET_ASSERT(bulletContactState, localBZ, 32);
+OFFSET_ASSERT(bulletContactState, unk24, 36);
+OFFSET_ASSERT(bulletContactState, normalX, 40);
+OFFSET_ASSERT(bulletContactState, normalY, 44);
+OFFSET_ASSERT(bulletContactState, normalZ, 48);
+OFFSET_ASSERT(bulletContactState, unk34, 52);
+OFFSET_ASSERT(bulletContactState, posX, 56);
+OFFSET_ASSERT(bulletContactState, posY, 60);
+OFFSET_ASSERT(bulletContactState, posZ, 64);
+OFFSET_ASSERT(bulletContactState, unk44, 68);
+OFFSET_ASSERT(bulletContactState, scaleX, 168);
+OFFSET_ASSERT(bulletContactState, scaleY, 172);
+OFFSET_ASSERT(bulletContactState, scaleZ, 176);
+OFFSET_ASSERT(bulletContactState, unkb4, 180);
+OFFSET_ASSERT(bulletContactState, hasHit, 184);
+OFFSET_ASSERT(bulletContactState, unkbc, 188);
+OFFSET_ASSERT(bulletContactState, flags, 252);
 
-struct bulletJointTransform_tag
+/// Size 0x90.
+typedef struct bulletJointTransform_tag
 {
-    u8 unk0[4];
-    f32 dirX;
-    f32 dirY;
-    u8 unkc[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    f32 rotXx;
-    f32 rotXy;
-    f32 rotXz;
-    u8 unk2c[4];
-    f32 rotYx;
-    f32 rotYy;
-    f32 rotYz;
-    u8 unk3c[4];
-    f32 rotZx;
-    f32 rotZy;
-    f32 rotZz;
-    u8 unk4c[8];
-    f32 damping;
-    u8 unk58[4];
-    f32 timeStep;
-    u8 unk60[32];
-    f32 velX;
-    f32 velY;
-    f32 velZ;
-    u8 unk8c[4];
-};
-SIZE_ASSERT(bulletJointTransform_tag, 144);
-OFFSET_ASSERT(bulletJointTransform_tag, unk0, 0);
-OFFSET_ASSERT(bulletJointTransform_tag, dirX, 4);
-OFFSET_ASSERT(bulletJointTransform_tag, dirY, 8);
-OFFSET_ASSERT(bulletJointTransform_tag, unkc, 12);
-OFFSET_ASSERT(bulletJointTransform_tag, posX, 16);
-OFFSET_ASSERT(bulletJointTransform_tag, posY, 20);
-OFFSET_ASSERT(bulletJointTransform_tag, posZ, 24);
-OFFSET_ASSERT(bulletJointTransform_tag, unk1c, 28);
-OFFSET_ASSERT(bulletJointTransform_tag, rotXx, 32);
-OFFSET_ASSERT(bulletJointTransform_tag, rotXy, 36);
-OFFSET_ASSERT(bulletJointTransform_tag, rotXz, 40);
-OFFSET_ASSERT(bulletJointTransform_tag, unk2c, 44);
-OFFSET_ASSERT(bulletJointTransform_tag, rotYx, 48);
-OFFSET_ASSERT(bulletJointTransform_tag, rotYy, 52);
-OFFSET_ASSERT(bulletJointTransform_tag, rotYz, 56);
-OFFSET_ASSERT(bulletJointTransform_tag, unk3c, 60);
-OFFSET_ASSERT(bulletJointTransform_tag, rotZx, 64);
-OFFSET_ASSERT(bulletJointTransform_tag, rotZy, 68);
-OFFSET_ASSERT(bulletJointTransform_tag, rotZz, 72);
-OFFSET_ASSERT(bulletJointTransform_tag, unk4c, 76);
-OFFSET_ASSERT(bulletJointTransform_tag, damping, 84);
-OFFSET_ASSERT(bulletJointTransform_tag, unk58, 88);
-OFFSET_ASSERT(bulletJointTransform_tag, timeStep, 92);
-OFFSET_ASSERT(bulletJointTransform_tag, unk60, 96);
-OFFSET_ASSERT(bulletJointTransform_tag, velX, 128);
-OFFSET_ASSERT(bulletJointTransform_tag, velY, 132);
-OFFSET_ASSERT(bulletJointTransform_tag, velZ, 136);
-OFFSET_ASSERT(bulletJointTransform_tag, unk8c, 140);
+    f32 dirZ; ///< 0x0
+    f32 dirX; ///< 0x4
+    f32 dirY; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 rotXx; ///< 0x20
+    f32 rotXy; ///< 0x24
+    f32 rotXz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 rotYx; ///< 0x30
+    f32 rotYy; ///< 0x34
+    f32 rotYz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 rotZx; ///< 0x40
+    f32 rotZy; ///< 0x44
+    f32 rotZz; ///< 0x48
+    u8 unk4c[8]; ///< 0x4C
+    f32 damping; ///< 0x54
+    u8 unk58[4]; ///< 0x58
+    f32 timeStep; ///< 0x5C
+    u8 unk60[32]; ///< 0x60
+    f32 velX; ///< 0x80
+    f32 velY; ///< 0x84
+    f32 velZ; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+} bulletJointTransform;
+SIZE_ASSERT(bulletJointTransform, 144);
+OFFSET_ASSERT(bulletJointTransform, dirZ, 0);
+OFFSET_ASSERT(bulletJointTransform, dirX, 4);
+OFFSET_ASSERT(bulletJointTransform, dirY, 8);
+OFFSET_ASSERT(bulletJointTransform, unkc, 12);
+OFFSET_ASSERT(bulletJointTransform, posX, 16);
+OFFSET_ASSERT(bulletJointTransform, posY, 20);
+OFFSET_ASSERT(bulletJointTransform, posZ, 24);
+OFFSET_ASSERT(bulletJointTransform, unk1c, 28);
+OFFSET_ASSERT(bulletJointTransform, rotXx, 32);
+OFFSET_ASSERT(bulletJointTransform, rotXy, 36);
+OFFSET_ASSERT(bulletJointTransform, rotXz, 40);
+OFFSET_ASSERT(bulletJointTransform, unk2c, 44);
+OFFSET_ASSERT(bulletJointTransform, rotYx, 48);
+OFFSET_ASSERT(bulletJointTransform, rotYy, 52);
+OFFSET_ASSERT(bulletJointTransform, rotYz, 56);
+OFFSET_ASSERT(bulletJointTransform, unk3c, 60);
+OFFSET_ASSERT(bulletJointTransform, rotZx, 64);
+OFFSET_ASSERT(bulletJointTransform, rotZy, 68);
+OFFSET_ASSERT(bulletJointTransform, rotZz, 72);
+OFFSET_ASSERT(bulletJointTransform, unk4c, 76);
+OFFSET_ASSERT(bulletJointTransform, damping, 84);
+OFFSET_ASSERT(bulletJointTransform, unk58, 88);
+OFFSET_ASSERT(bulletJointTransform, timeStep, 92);
+OFFSET_ASSERT(bulletJointTransform, unk60, 96);
+OFFSET_ASSERT(bulletJointTransform, velX, 128);
+OFFSET_ASSERT(bulletJointTransform, velY, 132);
+OFFSET_ASSERT(bulletJointTransform, velZ, 136);
+OFFSET_ASSERT(bulletJointTransform, unk8c, 140);
 
-struct bulletObjectInfo_tag
+/// Size 0x100.
+typedef struct bulletObjectInfo_tag
 {
-    u8 unk0[252];
-    s32 flags;
-};
-SIZE_ASSERT(bulletObjectInfo_tag, 256);
-OFFSET_ASSERT(bulletObjectInfo_tag, unk0, 0);
-OFFSET_ASSERT(bulletObjectInfo_tag, flags, 252);
+    u8 unk0[252]; ///< 0x0
+    s32 flags; ///< 0xFC
+} bulletObjectInfo;
+SIZE_ASSERT(bulletObjectInfo, 256);
+OFFSET_ASSERT(bulletObjectInfo, unk0, 0);
+OFFSET_ASSERT(bulletObjectInfo, flags, 252);
 
-struct bulletOtherObjectInfo_tag
+/// Size 0x100.
+typedef struct bulletOtherObjectInfo_tag
 {
-    u8 unk0[252];
-    s32 flags;
-};
-SIZE_ASSERT(bulletOtherObjectInfo_tag, 256);
-OFFSET_ASSERT(bulletOtherObjectInfo_tag, unk0, 0);
-OFFSET_ASSERT(bulletOtherObjectInfo_tag, flags, 252);
+    u8 unk0[252]; ///< 0x0
+    s32 flags; ///< 0xFC
+} bulletOtherObjectInfo;
+SIZE_ASSERT(bulletOtherObjectInfo, 256);
+OFFSET_ASSERT(bulletOtherObjectInfo, unk0, 0);
+OFFSET_ASSERT(bulletOtherObjectInfo, flags, 252);
 
-struct bulletRandomState_tag
+/// Size 0xD0.
+typedef struct bulletRandomState_tag
 {
-    u8 unk0[12];
-    s32 poolIndex;
-    u8 unk10[28];
-    s32 poolSize;
-    u8 unk30[28];
-    s32 mixIndex;
-    u8 unk50[40];
-    s64 pIndexTable;
-    u8 unk80[24];
-    s64 pValueTable;
-    u8 unka0[40];
-    s32 seed;
-    u8 pad_cc[4];
-};
-SIZE_ASSERT(bulletRandomState_tag, 208);
-OFFSET_ASSERT(bulletRandomState_tag, unk0, 0);
-OFFSET_ASSERT(bulletRandomState_tag, poolIndex, 12);
-OFFSET_ASSERT(bulletRandomState_tag, unk10, 16);
-OFFSET_ASSERT(bulletRandomState_tag, poolSize, 44);
-OFFSET_ASSERT(bulletRandomState_tag, unk30, 48);
-OFFSET_ASSERT(bulletRandomState_tag, mixIndex, 76);
-OFFSET_ASSERT(bulletRandomState_tag, unk50, 80);
-OFFSET_ASSERT(bulletRandomState_tag, pIndexTable, 120);
-OFFSET_ASSERT(bulletRandomState_tag, unk80, 128);
-OFFSET_ASSERT(bulletRandomState_tag, pValueTable, 152);
-OFFSET_ASSERT(bulletRandomState_tag, unka0, 160);
-OFFSET_ASSERT(bulletRandomState_tag, seed, 200);
+    u8 unk0[12]; ///< 0x0
+    s32 poolIndex; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s64 pPool; ///< 0x18
+    u8 unk20[12]; ///< 0x20
+    s32 poolSize; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
+    s64 pBodyTable; ///< 0x38
+    u8 unk40[12]; ///< 0x40
+    s32 mixIndex; ///< 0x4C
+    u8 unk50[8]; ///< 0x50
+    s64 pMixTable; ///< 0x58
+    u8 unk60[24]; ///< 0x60
+    s64 pIndexTable; ///< 0x78
+    u8 unk80[24]; ///< 0x80
+    s64 pValueTable; ///< 0x98
+    u8 unka0[40]; ///< 0xA0
+    s32 seed; ///< 0xC8
+    u8 pad_cc[4]; ///< 0xCC
+} bulletRandomState;
+SIZE_ASSERT(bulletRandomState, 208);
+OFFSET_ASSERT(bulletRandomState, unk0, 0);
+OFFSET_ASSERT(bulletRandomState, poolIndex, 12);
+OFFSET_ASSERT(bulletRandomState, unk10, 16);
+OFFSET_ASSERT(bulletRandomState, pPool, 24);
+OFFSET_ASSERT(bulletRandomState, unk20, 32);
+OFFSET_ASSERT(bulletRandomState, poolSize, 44);
+OFFSET_ASSERT(bulletRandomState, unk30, 48);
+OFFSET_ASSERT(bulletRandomState, pBodyTable, 56);
+OFFSET_ASSERT(bulletRandomState, unk40, 64);
+OFFSET_ASSERT(bulletRandomState, mixIndex, 76);
+OFFSET_ASSERT(bulletRandomState, unk50, 80);
+OFFSET_ASSERT(bulletRandomState, pMixTable, 88);
+OFFSET_ASSERT(bulletRandomState, unk60, 96);
+OFFSET_ASSERT(bulletRandomState, pIndexTable, 120);
+OFFSET_ASSERT(bulletRandomState, unk80, 128);
+OFFSET_ASSERT(bulletRandomState, pValueTable, 152);
+OFFSET_ASSERT(bulletRandomState, unka0, 160);
+OFFSET_ASSERT(bulletRandomState, seed, 200);
 
-struct bulletRigidFlags_tag
+/// Size 0x40.
+typedef struct bulletRigidFlags_tag
 {
-    u8 unk0[60];
-    u8 flagBits;
-    u8 unk3d[3];
-};
-SIZE_ASSERT(bulletRigidFlags_tag, 64);
-OFFSET_ASSERT(bulletRigidFlags_tag, unk0, 0);
-OFFSET_ASSERT(bulletRigidFlags_tag, flagBits, 60);
-OFFSET_ASSERT(bulletRigidFlags_tag, unk3d, 61);
+    u8 unk0[60]; ///< 0x0
+    u8 flagBits; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+} bulletRigidFlags;
+SIZE_ASSERT(bulletRigidFlags, 64);
+OFFSET_ASSERT(bulletRigidFlags, unk0, 0);
+OFFSET_ASSERT(bulletRigidFlags, flagBits, 60);
+OFFSET_ASSERT(bulletRigidFlags, unk3d, 61);
 
-struct bulletRigidState_tag
+/// Size 0x260.
+typedef struct bulletRigidState_tag
 {
-    u8 unk0[360];
-    f32 invMass;
-    u8 unk16c[180];
-    f32 linVelX;
-    f32 linVelY;
-    f32 linVelZ;
-    u8 unk22c[4];
-    f32 angVelX;
-    f32 angVelY;
-    f32 angVelZ;
-    u8 unk23c[4];
-    f32 invInertiaX;
-    f32 invInertiaY;
-    f32 invInertiaZ;
-    u8 unk24c[4];
-    f32 linInvMassX;
-    f32 linInvMassY;
-    f32 linInvMassZ;
-    u8 unk25c[4];
-};
-SIZE_ASSERT(bulletRigidState_tag, 608);
-OFFSET_ASSERT(bulletRigidState_tag, unk0, 0);
-OFFSET_ASSERT(bulletRigidState_tag, invMass, 360);
-OFFSET_ASSERT(bulletRigidState_tag, unk16c, 364);
-OFFSET_ASSERT(bulletRigidState_tag, linVelX, 544);
-OFFSET_ASSERT(bulletRigidState_tag, linVelY, 548);
-OFFSET_ASSERT(bulletRigidState_tag, linVelZ, 552);
-OFFSET_ASSERT(bulletRigidState_tag, unk22c, 556);
-OFFSET_ASSERT(bulletRigidState_tag, angVelX, 560);
-OFFSET_ASSERT(bulletRigidState_tag, angVelY, 564);
-OFFSET_ASSERT(bulletRigidState_tag, angVelZ, 568);
-OFFSET_ASSERT(bulletRigidState_tag, unk23c, 572);
-OFFSET_ASSERT(bulletRigidState_tag, invInertiaX, 576);
-OFFSET_ASSERT(bulletRigidState_tag, invInertiaY, 580);
-OFFSET_ASSERT(bulletRigidState_tag, invInertiaZ, 584);
-OFFSET_ASSERT(bulletRigidState_tag, unk24c, 588);
-OFFSET_ASSERT(bulletRigidState_tag, linInvMassX, 592);
-OFFSET_ASSERT(bulletRigidState_tag, linInvMassY, 596);
-OFFSET_ASSERT(bulletRigidState_tag, linInvMassZ, 600);
-OFFSET_ASSERT(bulletRigidState_tag, unk25c, 604);
+    u8 unk0[360]; ///< 0x0
+    f32 invMass; ///< 0x168
+    u8 unk16c[180]; ///< 0x16C
+    f32 linVelX; ///< 0x220
+    f32 linVelY; ///< 0x224
+    f32 linVelZ; ///< 0x228
+    u8 unk22c[4]; ///< 0x22C
+    f32 angVelX; ///< 0x230
+    f32 angVelY; ///< 0x234
+    f32 angVelZ; ///< 0x238
+    u8 unk23c[4]; ///< 0x23C
+    f32 invInertiaX; ///< 0x240
+    f32 invInertiaY; ///< 0x244
+    f32 invInertiaZ; ///< 0x248
+    u8 unk24c[4]; ///< 0x24C
+    f32 linInvMassX; ///< 0x250
+    f32 linInvMassY; ///< 0x254
+    f32 linInvMassZ; ///< 0x258
+    u8 unk25c[4]; ///< 0x25C
+} bulletRigidState;
+SIZE_ASSERT(bulletRigidState, 608);
+OFFSET_ASSERT(bulletRigidState, unk0, 0);
+OFFSET_ASSERT(bulletRigidState, invMass, 360);
+OFFSET_ASSERT(bulletRigidState, unk16c, 364);
+OFFSET_ASSERT(bulletRigidState, linVelX, 544);
+OFFSET_ASSERT(bulletRigidState, linVelY, 548);
+OFFSET_ASSERT(bulletRigidState, linVelZ, 552);
+OFFSET_ASSERT(bulletRigidState, unk22c, 556);
+OFFSET_ASSERT(bulletRigidState, angVelX, 560);
+OFFSET_ASSERT(bulletRigidState, angVelY, 564);
+OFFSET_ASSERT(bulletRigidState, angVelZ, 568);
+OFFSET_ASSERT(bulletRigidState, unk23c, 572);
+OFFSET_ASSERT(bulletRigidState, invInertiaX, 576);
+OFFSET_ASSERT(bulletRigidState, invInertiaY, 580);
+OFFSET_ASSERT(bulletRigidState, invInertiaZ, 584);
+OFFSET_ASSERT(bulletRigidState, unk24c, 588);
+OFFSET_ASSERT(bulletRigidState, linInvMassX, 592);
+OFFSET_ASSERT(bulletRigidState, linInvMassY, 596);
+OFFSET_ASSERT(bulletRigidState, linInvMassZ, 600);
+OFFSET_ASSERT(bulletRigidState, unk25c, 604);
 
-struct bulletRingBuffer_tag
+/// Size 0x58.
+typedef struct bulletRingBuffer_tag
 {
-    u8 unk0[76];
-    s32 count;
-    s32 limit;
-    u8 unk54[4];
-};
-SIZE_ASSERT(bulletRingBuffer_tag, 88);
-OFFSET_ASSERT(bulletRingBuffer_tag, unk0, 0);
-OFFSET_ASSERT(bulletRingBuffer_tag, count, 76);
-OFFSET_ASSERT(bulletRingBuffer_tag, limit, 80);
-OFFSET_ASSERT(bulletRingBuffer_tag, unk54, 84);
+    bulletRingBuffer *pBuffer; ///< 0x0
+    s8 isFull; ///< 0x8
+    u8 unk9[67]; ///< 0x9
+    s32 count; ///< 0x4C
+    s32 limit; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} bulletRingBuffer;
+SIZE_ASSERT(bulletRingBuffer, 88);
+OFFSET_ASSERT(bulletRingBuffer, pBuffer, 0);
+OFFSET_ASSERT(bulletRingBuffer, isFull, 8);
+OFFSET_ASSERT(bulletRingBuffer, unk9, 9);
+OFFSET_ASSERT(bulletRingBuffer, count, 76);
+OFFSET_ASSERT(bulletRingBuffer, limit, 80);
+OFFSET_ASSERT(bulletRingBuffer, unk54, 84);
 
-struct bulletShapeInfo_tag
+/// Size 0x58.
+typedef struct bulletShapeInfo_tag
 {
-    u8 unk0[84];
-    s32 shapeKind;
-};
-SIZE_ASSERT(bulletShapeInfo_tag, 88);
-OFFSET_ASSERT(bulletShapeInfo_tag, unk0, 0);
-OFFSET_ASSERT(bulletShapeInfo_tag, shapeKind, 84);
+    u8 unk0[84]; ///< 0x0
+    s32 shapeKind; ///< 0x54
+} bulletShapeInfo;
+SIZE_ASSERT(bulletShapeInfo, 88);
+OFFSET_ASSERT(bulletShapeInfo, unk0, 0);
+OFFSET_ASSERT(bulletShapeInfo, shapeKind, 84);
 
-struct bulletSlotBody_tag
+/// Size 0x250.
+typedef struct bulletSlotBody_tag
 {
-    u8 unk0[360];
-    f32 invMass;
-    f32 invInertiaX;
-    f32 invInertiaY;
-    f32 invInertiaZ;
-    u8 unk178[168];
-    f32 linVelX;
-    f32 linVelY;
-    f32 linVelZ;
-    u8 unk22c[4];
-    f32 angVelX;
-    f32 angVelY;
-    f32 angVelZ;
-    u8 unk23c[4];
-    f32 axisX;
-    f32 axisY;
-    f32 axisZ;
-    u8 unk24c[4];
-};
-SIZE_ASSERT(bulletSlotBody_tag, 592);
-OFFSET_ASSERT(bulletSlotBody_tag, unk0, 0);
-OFFSET_ASSERT(bulletSlotBody_tag, invMass, 360);
-OFFSET_ASSERT(bulletSlotBody_tag, invInertiaX, 364);
-OFFSET_ASSERT(bulletSlotBody_tag, invInertiaY, 368);
-OFFSET_ASSERT(bulletSlotBody_tag, invInertiaZ, 372);
-OFFSET_ASSERT(bulletSlotBody_tag, unk178, 376);
-OFFSET_ASSERT(bulletSlotBody_tag, linVelX, 544);
-OFFSET_ASSERT(bulletSlotBody_tag, linVelY, 548);
-OFFSET_ASSERT(bulletSlotBody_tag, linVelZ, 552);
-OFFSET_ASSERT(bulletSlotBody_tag, unk22c, 556);
-OFFSET_ASSERT(bulletSlotBody_tag, angVelX, 560);
-OFFSET_ASSERT(bulletSlotBody_tag, angVelY, 564);
-OFFSET_ASSERT(bulletSlotBody_tag, angVelZ, 568);
-OFFSET_ASSERT(bulletSlotBody_tag, unk23c, 572);
-OFFSET_ASSERT(bulletSlotBody_tag, axisX, 576);
-OFFSET_ASSERT(bulletSlotBody_tag, axisY, 580);
-OFFSET_ASSERT(bulletSlotBody_tag, axisZ, 584);
-OFFSET_ASSERT(bulletSlotBody_tag, unk24c, 588);
+    u8 unk0[360]; ///< 0x0
+    f32 invMass; ///< 0x168
+    f32 invInertiaX; ///< 0x16C
+    f32 invInertiaY; ///< 0x170
+    f32 invInertiaZ; ///< 0x174
+    u8 unk178[168]; ///< 0x178
+    f32 linVelX; ///< 0x220
+    f32 linVelY; ///< 0x224
+    f32 linVelZ; ///< 0x228
+    u8 unk22c[4]; ///< 0x22C
+    f32 angVelX; ///< 0x230
+    f32 angVelY; ///< 0x234
+    f32 angVelZ; ///< 0x238
+    u8 unk23c[4]; ///< 0x23C
+    f32 axisX; ///< 0x240
+    f32 axisY; ///< 0x244
+    f32 axisZ; ///< 0x248
+    u8 unk24c[4]; ///< 0x24C
+} bulletSlotBody;
+SIZE_ASSERT(bulletSlotBody, 592);
+OFFSET_ASSERT(bulletSlotBody, unk0, 0);
+OFFSET_ASSERT(bulletSlotBody, invMass, 360);
+OFFSET_ASSERT(bulletSlotBody, invInertiaX, 364);
+OFFSET_ASSERT(bulletSlotBody, invInertiaY, 368);
+OFFSET_ASSERT(bulletSlotBody, invInertiaZ, 372);
+OFFSET_ASSERT(bulletSlotBody, unk178, 376);
+OFFSET_ASSERT(bulletSlotBody, linVelX, 544);
+OFFSET_ASSERT(bulletSlotBody, linVelY, 548);
+OFFSET_ASSERT(bulletSlotBody, linVelZ, 552);
+OFFSET_ASSERT(bulletSlotBody, unk22c, 556);
+OFFSET_ASSERT(bulletSlotBody, angVelX, 560);
+OFFSET_ASSERT(bulletSlotBody, angVelY, 564);
+OFFSET_ASSERT(bulletSlotBody, angVelZ, 568);
+OFFSET_ASSERT(bulletSlotBody, unk23c, 572);
+OFFSET_ASSERT(bulletSlotBody, axisX, 576);
+OFFSET_ASSERT(bulletSlotBody, axisY, 580);
+OFFSET_ASSERT(bulletSlotBody, axisZ, 584);
+OFFSET_ASSERT(bulletSlotBody, unk24c, 588);
 
-struct bulletSlotFlags_tag
+/// Size 0x40.
+typedef struct bulletSlotFlags_tag
 {
-    u8 unk0[56];
-    f32 scaleMul;
-    u8 flagBits;
-    u8 pad_3d[3];
-};
-SIZE_ASSERT(bulletSlotFlags_tag, 64);
-OFFSET_ASSERT(bulletSlotFlags_tag, unk0, 0);
-OFFSET_ASSERT(bulletSlotFlags_tag, scaleMul, 56);
-OFFSET_ASSERT(bulletSlotFlags_tag, flagBits, 60);
+    u8 unk0[56]; ///< 0x0
+    f32 scaleMul; ///< 0x38
+    u8 flagBits; ///< 0x3C
+    u8 pad_3d[3]; ///< 0x3D
+} bulletSlotFlags;
+SIZE_ASSERT(bulletSlotFlags, 64);
+OFFSET_ASSERT(bulletSlotFlags, unk0, 0);
+OFFSET_ASSERT(bulletSlotFlags, scaleMul, 56);
+OFFSET_ASSERT(bulletSlotFlags, flagBits, 60);
 
-struct bulletSlotScale_tag
+/// Size 0x88.
+typedef struct bulletSlotScale_tag
 {
-    u8 unk0[128];
-    f32 scaleA;
-    f32 scaleB;
-};
-SIZE_ASSERT(bulletSlotScale_tag, 136);
-OFFSET_ASSERT(bulletSlotScale_tag, unk0, 0);
-OFFSET_ASSERT(bulletSlotScale_tag, scaleA, 128);
-OFFSET_ASSERT(bulletSlotScale_tag, scaleB, 132);
+    u8 unk0[128]; ///< 0x0
+    f32 scaleA; ///< 0x80
+    f32 scaleB; ///< 0x84
+} bulletSlotScale;
+SIZE_ASSERT(bulletSlotScale, 136);
+OFFSET_ASSERT(bulletSlotScale, unk0, 0);
+OFFSET_ASSERT(bulletSlotScale, scaleA, 128);
+OFFSET_ASSERT(bulletSlotScale, scaleB, 132);
 
-struct bulletSlotSet_tag
+/// Size 0x68.
+typedef struct bulletSlotSet_tag
 {
-    u8 unk0[100];
-    s32 slotIndex;
-};
-SIZE_ASSERT(bulletSlotSet_tag, 104);
-OFFSET_ASSERT(bulletSlotSet_tag, unk0, 0);
-OFFSET_ASSERT(bulletSlotSet_tag, slotIndex, 100);
+    u8 unk0[100]; ///< 0x0
+    s32 slotIndex; ///< 0x64
+} bulletSlotSet;
+SIZE_ASSERT(bulletSlotSet, 104);
+OFFSET_ASSERT(bulletSlotSet, unk0, 0);
+OFFSET_ASSERT(bulletSlotSet, slotIndex, 100);
 
-struct bulletSlotTable_tag
+/// Size 0x60.
+typedef struct bulletSlotTable_tag
 {
-    u8 unk0[88];
-    s64 pSlots;
-};
-SIZE_ASSERT(bulletSlotTable_tag, 96);
-OFFSET_ASSERT(bulletSlotTable_tag, unk0, 0);
-OFFSET_ASSERT(bulletSlotTable_tag, pSlots, 88);
+    u8 unk0[88]; ///< 0x0
+    s64 pSlots; ///< 0x58
+} bulletSlotTable;
+SIZE_ASSERT(bulletSlotTable, 96);
+OFFSET_ASSERT(bulletSlotTable, unk0, 0);
+OFFSET_ASSERT(bulletSlotTable, pSlots, 88);
 
-struct bulletSolverBody_tag
+/// Size 0x280.
+typedef struct bulletSolverBody_tag
 {
-    u8 unk0[360];
-    f32 invMass;
-    u8 unk16c[212];
-    f32 pushX;
-    f32 pushY;
-    f32 pushZ;
-    u8 unk24c[4];
-    f32 jacX;
-    f32 jacY;
-    f32 jacZ;
-    u8 unk25c[4];
-    f32 accX;
-    f32 accY;
-    f32 accZ;
-    u8 unk26c[4];
-    f32 angX;
-    f32 angY;
-    f32 angZ;
-    u8 unk27c[4];
-};
-SIZE_ASSERT(bulletSolverBody_tag, 640);
-OFFSET_ASSERT(bulletSolverBody_tag, unk0, 0);
-OFFSET_ASSERT(bulletSolverBody_tag, invMass, 360);
-OFFSET_ASSERT(bulletSolverBody_tag, unk16c, 364);
-OFFSET_ASSERT(bulletSolverBody_tag, pushX, 576);
-OFFSET_ASSERT(bulletSolverBody_tag, pushY, 580);
-OFFSET_ASSERT(bulletSolverBody_tag, pushZ, 584);
-OFFSET_ASSERT(bulletSolverBody_tag, unk24c, 588);
-OFFSET_ASSERT(bulletSolverBody_tag, jacX, 592);
-OFFSET_ASSERT(bulletSolverBody_tag, jacY, 596);
-OFFSET_ASSERT(bulletSolverBody_tag, jacZ, 600);
-OFFSET_ASSERT(bulletSolverBody_tag, unk25c, 604);
-OFFSET_ASSERT(bulletSolverBody_tag, accX, 608);
-OFFSET_ASSERT(bulletSolverBody_tag, accY, 612);
-OFFSET_ASSERT(bulletSolverBody_tag, accZ, 616);
-OFFSET_ASSERT(bulletSolverBody_tag, unk26c, 620);
-OFFSET_ASSERT(bulletSolverBody_tag, angX, 624);
-OFFSET_ASSERT(bulletSolverBody_tag, angY, 628);
-OFFSET_ASSERT(bulletSolverBody_tag, angZ, 632);
-OFFSET_ASSERT(bulletSolverBody_tag, unk27c, 636);
+    u8 unk0[360]; ///< 0x0
+    f32 invMass; ///< 0x168
+    u8 unk16c[212]; ///< 0x16C
+    f32 pushX; ///< 0x240
+    f32 pushY; ///< 0x244
+    f32 pushZ; ///< 0x248
+    u8 unk24c[4]; ///< 0x24C
+    f32 jacX; ///< 0x250
+    f32 jacY; ///< 0x254
+    f32 jacZ; ///< 0x258
+    u8 unk25c[4]; ///< 0x25C
+    f32 accX; ///< 0x260
+    f32 accY; ///< 0x264
+    f32 accZ; ///< 0x268
+    u8 unk26c[4]; ///< 0x26C
+    f32 angX; ///< 0x270
+    f32 angY; ///< 0x274
+    f32 angZ; ///< 0x278
+    u8 unk27c[4]; ///< 0x27C
+} bulletSolverBody;
+SIZE_ASSERT(bulletSolverBody, 640);
+OFFSET_ASSERT(bulletSolverBody, unk0, 0);
+OFFSET_ASSERT(bulletSolverBody, invMass, 360);
+OFFSET_ASSERT(bulletSolverBody, unk16c, 364);
+OFFSET_ASSERT(bulletSolverBody, pushX, 576);
+OFFSET_ASSERT(bulletSolverBody, pushY, 580);
+OFFSET_ASSERT(bulletSolverBody, pushZ, 584);
+OFFSET_ASSERT(bulletSolverBody, unk24c, 588);
+OFFSET_ASSERT(bulletSolverBody, jacX, 592);
+OFFSET_ASSERT(bulletSolverBody, jacY, 596);
+OFFSET_ASSERT(bulletSolverBody, jacZ, 600);
+OFFSET_ASSERT(bulletSolverBody, unk25c, 604);
+OFFSET_ASSERT(bulletSolverBody, accX, 608);
+OFFSET_ASSERT(bulletSolverBody, accY, 612);
+OFFSET_ASSERT(bulletSolverBody, accZ, 616);
+OFFSET_ASSERT(bulletSolverBody, unk26c, 620);
+OFFSET_ASSERT(bulletSolverBody, angX, 624);
+OFFSET_ASSERT(bulletSolverBody, angY, 628);
+OFFSET_ASSERT(bulletSolverBody, angZ, 632);
+OFFSET_ASSERT(bulletSolverBody, unk27c, 636);
 
-struct bulletSolverTransform_tag
+/// Size 0x98.
+typedef struct bulletSolverTransform_tag
 {
-    u8 unk0[4];
-    f32 rowX;
-    f32 rowY;
-    u8 unkc[4];
-    f32 jacX;
-    f32 jacY;
-    f32 jacZ;
-    u8 unk1c[4];
-    f32 angX;
-    f32 angY;
-    f32 angZ;
-    u8 unk2c[4];
-    f32 massX;
-    f32 massY;
-    f32 massZ;
-    u8 unk3c[4];
-    f32 dualX;
-    f32 dualY;
-    f32 dualZ;
-    u8 unk4c[4];
-    f32 limit;
-    u8 unk54[8];
-    f32 bias;
-    u8 unk60[36];
-    f32 slope;
-    f32 lowLimit;
-    u8 unk8c[4];
-    f32 highLimit;
-    u8 unk94[4];
-};
-SIZE_ASSERT(bulletSolverTransform_tag, 152);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk0, 0);
-OFFSET_ASSERT(bulletSolverTransform_tag, rowX, 4);
-OFFSET_ASSERT(bulletSolverTransform_tag, rowY, 8);
-OFFSET_ASSERT(bulletSolverTransform_tag, unkc, 12);
-OFFSET_ASSERT(bulletSolverTransform_tag, jacX, 16);
-OFFSET_ASSERT(bulletSolverTransform_tag, jacY, 20);
-OFFSET_ASSERT(bulletSolverTransform_tag, jacZ, 24);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk1c, 28);
-OFFSET_ASSERT(bulletSolverTransform_tag, angX, 32);
-OFFSET_ASSERT(bulletSolverTransform_tag, angY, 36);
-OFFSET_ASSERT(bulletSolverTransform_tag, angZ, 40);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk2c, 44);
-OFFSET_ASSERT(bulletSolverTransform_tag, massX, 48);
-OFFSET_ASSERT(bulletSolverTransform_tag, massY, 52);
-OFFSET_ASSERT(bulletSolverTransform_tag, massZ, 56);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk3c, 60);
-OFFSET_ASSERT(bulletSolverTransform_tag, dualX, 64);
-OFFSET_ASSERT(bulletSolverTransform_tag, dualY, 68);
-OFFSET_ASSERT(bulletSolverTransform_tag, dualZ, 72);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk4c, 76);
-OFFSET_ASSERT(bulletSolverTransform_tag, limit, 80);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk54, 84);
-OFFSET_ASSERT(bulletSolverTransform_tag, bias, 92);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk60, 96);
-OFFSET_ASSERT(bulletSolverTransform_tag, slope, 132);
-OFFSET_ASSERT(bulletSolverTransform_tag, lowLimit, 136);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk8c, 140);
-OFFSET_ASSERT(bulletSolverTransform_tag, highLimit, 144);
-OFFSET_ASSERT(bulletSolverTransform_tag, unk94, 148);
+    f32 rowZ; ///< 0x0
+    f32 rowX; ///< 0x4
+    f32 rowY; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 jacX; ///< 0x10
+    f32 jacY; ///< 0x14
+    f32 jacZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 angX; ///< 0x20
+    f32 angY; ///< 0x24
+    f32 angZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 massX; ///< 0x30
+    f32 massY; ///< 0x34
+    f32 massZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 dualX; ///< 0x40
+    f32 dualY; ///< 0x44
+    f32 dualZ; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 limit; ///< 0x50
+    u8 unk54[8]; ///< 0x54
+    f32 bias; ///< 0x5C
+    u8 unk60[36]; ///< 0x60
+    f32 slope; ///< 0x84
+    f32 lowLimit; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    f32 highLimit; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+} bulletSolverTransform;
+SIZE_ASSERT(bulletSolverTransform, 152);
+OFFSET_ASSERT(bulletSolverTransform, rowZ, 0);
+OFFSET_ASSERT(bulletSolverTransform, rowX, 4);
+OFFSET_ASSERT(bulletSolverTransform, rowY, 8);
+OFFSET_ASSERT(bulletSolverTransform, unkc, 12);
+OFFSET_ASSERT(bulletSolverTransform, jacX, 16);
+OFFSET_ASSERT(bulletSolverTransform, jacY, 20);
+OFFSET_ASSERT(bulletSolverTransform, jacZ, 24);
+OFFSET_ASSERT(bulletSolverTransform, unk1c, 28);
+OFFSET_ASSERT(bulletSolverTransform, angX, 32);
+OFFSET_ASSERT(bulletSolverTransform, angY, 36);
+OFFSET_ASSERT(bulletSolverTransform, angZ, 40);
+OFFSET_ASSERT(bulletSolverTransform, unk2c, 44);
+OFFSET_ASSERT(bulletSolverTransform, massX, 48);
+OFFSET_ASSERT(bulletSolverTransform, massY, 52);
+OFFSET_ASSERT(bulletSolverTransform, massZ, 56);
+OFFSET_ASSERT(bulletSolverTransform, unk3c, 60);
+OFFSET_ASSERT(bulletSolverTransform, dualX, 64);
+OFFSET_ASSERT(bulletSolverTransform, dualY, 68);
+OFFSET_ASSERT(bulletSolverTransform, dualZ, 72);
+OFFSET_ASSERT(bulletSolverTransform, unk4c, 76);
+OFFSET_ASSERT(bulletSolverTransform, limit, 80);
+OFFSET_ASSERT(bulletSolverTransform, unk54, 84);
+OFFSET_ASSERT(bulletSolverTransform, bias, 92);
+OFFSET_ASSERT(bulletSolverTransform, unk60, 96);
+OFFSET_ASSERT(bulletSolverTransform, slope, 132);
+OFFSET_ASSERT(bulletSolverTransform, lowLimit, 136);
+OFFSET_ASSERT(bulletSolverTransform, unk8c, 140);
+OFFSET_ASSERT(bulletSolverTransform, highLimit, 144);
+OFFSET_ASSERT(bulletSolverTransform, unk94, 148);
 
-struct bulletVector4_tag
+/// Size 0x10.
+typedef struct bulletVector4_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 w;
-};
-SIZE_ASSERT(bulletVector4_tag, 16);
-OFFSET_ASSERT(bulletVector4_tag, x, 0);
-OFFSET_ASSERT(bulletVector4_tag, y, 4);
-OFFSET_ASSERT(bulletVector4_tag, z, 8);
-OFFSET_ASSERT(bulletVector4_tag, w, 12);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    s32 w; ///< 0xC
+} bulletVector4;
+SIZE_ASSERT(bulletVector4, 16);
+OFFSET_ASSERT(bulletVector4, x, 0);
+OFFSET_ASSERT(bulletVector4, y, 4);
+OFFSET_ASSERT(bulletVector4, z, 8);
+OFFSET_ASSERT(bulletVector4, w, 12);
 
-struct bulletWorldState_tag
+/// Size 0x4A0.
+typedef struct bulletWorldState_tag
 {
-    u8 unk0[1160];
-    s64 pStateA;
-    s64 pStateB;
-    s32 contactCount;
-    u8 unk49c[4];
-};
-SIZE_ASSERT(bulletWorldState_tag, 1184);
-OFFSET_ASSERT(bulletWorldState_tag, unk0, 0);
-OFFSET_ASSERT(bulletWorldState_tag, pStateA, 1160);
-OFFSET_ASSERT(bulletWorldState_tag, pStateB, 1168);
-OFFSET_ASSERT(bulletWorldState_tag, contactCount, 1176);
-OFFSET_ASSERT(bulletWorldState_tag, unk49c, 1180);
+    u8 unk0[1160]; ///< 0x0
+    s64 pStateA; ///< 0x488
+    s64 pStateB; ///< 0x490
+    s32 contactCount; ///< 0x498
+    u8 unk49c[4]; ///< 0x49C
+} bulletWorldState;
+SIZE_ASSERT(bulletWorldState, 1184);
+OFFSET_ASSERT(bulletWorldState, unk0, 0);
+OFFSET_ASSERT(bulletWorldState, pStateA, 1160);
+OFFSET_ASSERT(bulletWorldState, pStateB, 1168);
+OFFSET_ASSERT(bulletWorldState, contactCount, 1176);
+OFFSET_ASSERT(bulletWorldState, unk49c, 1180);
 
 extern "C" {
-f32 bulletContactImpulseApply(s64 world, bulletRigidState_tag *rigidA, bulletRigidState_tag *rigidB, bulletBodyTransform_tag *contact);
-f32 bulletJointImpulseApply(s64 world, bulletRigidState_tag *rigidA, bulletRigidState_tag *rigidB, bulletJointTransform_tag *joint);
-f32 bulletSolverRowStep(f32 dt, s64 unusedArg, bulletSolverBody_tag *bodyA, bulletSolverBody_tag *bodyB, bulletSolverTransform_tag *row);
-f32 bulletRigidBodySetup(f32 mass, f32 dt, f32 damping, s64 unusedArg, s64 body, s64 transform, s64 a7, s64 a8, bulletShapeInfo_tag *shape, gameVec3Ref_tag *linVel, gameVec3Ref_tag *angVel, bulletObjectInfo_tag *objA, bulletOtherObjectInfo_tag *objB);
-s64 bulletRingBufferAppend(bulletRingBuffer_tag *buffer, s64 a1, f32 a3, f32 a4, f32 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 *a10, f32 *a11, s64 a12, s64 a13);
-void bulletContactSolveRow(s64 world, s64 row, bulletContactState_tag *stateA, bulletContactState_tag *stateB, s64 unusedArg, bulletContactParams_tag *params, bulletVector4_tag *a7, f32 *a8, f32 *a9, bulletVector4_tag *a10, bulletVector4_tag *a11);
-f32 bulletSlotApplyImpulse(bulletSlotTable_tag *table, bulletSlotSet_tag *set, bulletSlotBody_tag *bodyA, bulletSlotBody_tag *bodyB, bulletSlotScale_tag *scale, bulletSlotFlags_tag *flags, f32 scaleFactor);
-void bulletWorldStep(s64 world, bulletWorldState_tag *state, bulletRigidFlags_tag *flags);
-f32 bulletSolverIterate(bulletRandomState_tag *solver, char flags, s64 a3, s64 a4, s64 a5, s64 a6, u64 **a7, s32 iterations, s64 info);
+f32 bulletContactImpulseApply(s64 world, bulletRigidState *rigidA, bulletRigidState *rigidB, bulletBodyTransform *contact);
+f32 bulletJointImpulseApply(s64 world, bulletRigidState *rigidA, bulletRigidState *rigidB, bulletJointTransform *joint);
+f32 bulletSolverRowStep(f32 dt, s64 unusedArg, bulletSolverBody *bodyA, bulletSolverBody *bodyB, bulletSolverTransform *row);
+f32 bulletRigidBodySetup(f32 mass, f32 dt, f32 damping, s64 unusedArg, s64 body, s64 transform, s64 a7, s64 a8, bulletShapeInfo *shape, gameVec3Ref *linVel, gameVec3Ref *angVel, bulletObjectInfo *objA, bulletOtherObjectInfo *objB);
+s64 bulletRingBufferAppend(bulletRingBuffer *buffer, s64 a1, f32 a3, f32 a4, f32 a5, s64 a6, s64 a7, s64 a8, s64 a9, f32 *a10, f32 *a11, s64 a12, s64 a13);
+void bulletContactSolveRow(s64 world, s64 row, bulletContactState *stateA, bulletContactState *stateB, s64 unusedArg, bulletContactParams *params, bulletVector4 *a7, f32 *a8, f32 *a9, bulletVector4 *a10, bulletVector4 *a11);
+void bulletSlotApplyImpulse(bulletSlotTable *table, bulletSlotSet *set, bulletSlotBody *bodyA, bulletSlotBody *bodyB, bulletSlotScale *scale, bulletSlotFlags *flags);
+void bulletWorldStep(s64 world, bulletWorldState *state, bulletRigidFlags *flags);
+f32 bulletSolverIterate(bulletRandomState *solver, char flags, s64 a3, s64 a4, s64 a5, s64 a6, u64 **a7, s32 iterations, s64 info);
 }

@@ -4,12 +4,13 @@
 #include "forward.h"
 #include "app/data/datPersona.h"
 
+/// Size 0x38.
 struct _fclCmbCpdBookData_t
 {
-    datPersonaWork_tag psWork;
-    s32 money;
-    s16 flag;
-    s16 randVal;
+    datPersonaWork psWork; ///< 0x0
+    s32 money; ///< 0x30
+    s16 flag; ///< 0x34
+    s16 randVal; ///< 0x36
 };
 SIZE_ASSERT(_fclCmbCpdBookData_t, 56);
 OFFSET_ASSERT(_fclCmbCpdBookData_t, psWork, 0);
@@ -17,76 +18,83 @@ OFFSET_ASSERT(_fclCmbCpdBookData_t, money, 48);
 OFFSET_ASSERT(_fclCmbCpdBookData_t, flag, 52);
 OFFSET_ASSERT(_fclCmbCpdBookData_t, randVal, 54);
 
+/// Size 0x6584.
 struct _fclCmbCpdBookList_t
 {
-    _fclCmbCpdBookData_t pList[464];
-    s32 listNum;
+    _fclCmbCpdBookData_t pList[464]; ///< 0x0
+    s32 listNum; ///< 0x6580
 };
 SIZE_ASSERT(_fclCmbCpdBookList_t, 25988);
 OFFSET_ASSERT(_fclCmbCpdBookList_t, pList, 0);
 OFFSET_ASSERT(_fclCmbCpdBookList_t, listNum, 25984);
 
-struct fclCmbCpdWorkEntry_tag
+/// Size 0x58.
+typedef struct fclCmbCpdWorkEntry_tag
 {
-    u8 unk0[80];
-    s64 pMenuInput;
-};
-SIZE_ASSERT(fclCmbCpdWorkEntry_tag, 88);
-OFFSET_ASSERT(fclCmbCpdWorkEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbCpdWorkEntry_tag, pMenuInput, 80);
+    u8 unk0[80]; ///< 0x0
+    s64 pMenuInput; ///< 0x50
+} fclCmbCpdWorkEntry;
+SIZE_ASSERT(fclCmbCpdWorkEntry, 88);
+OFFSET_ASSERT(fclCmbCpdWorkEntry, unk0, 0);
+OFFSET_ASSERT(fclCmbCpdWorkEntry, pMenuInput, 80);
 
-struct fclCmbCpdWork_tag
+/// Size 0x6738.
+typedef struct fclCmbCpdWork_tag
 {
-    s64 pTask;
-    s64 unk8;
-    u8 unk10[8];
-    s64 pTalkRef;
-    fclCmbCpdWorkEntry_tag *pEntry;
-    u8 unk28[4];
-    s16 curMode;
-    s16 prevMode;
-    u8 unk30[26088];
-    s64 pWipeList;
-    s64 pMainList;
-    s64 pSubList;
-    s64 pFrameList;
-    s64 pFadeInList;
-    s64 pFadeOutList;
-    u8 unk6648[224];
-    s64 unk6728;
-    s64 unk6730;
-};
-SIZE_ASSERT(fclCmbCpdWork_tag, 26424);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pTask, 0);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk8, 8);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pTalkRef, 24);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pEntry, 32);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk28, 40);
-OFFSET_ASSERT(fclCmbCpdWork_tag, curMode, 44);
-OFFSET_ASSERT(fclCmbCpdWork_tag, prevMode, 46);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk30, 48);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pWipeList, 26136);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pMainList, 26144);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pSubList, 26152);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pFrameList, 26160);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pFadeInList, 26168);
-OFFSET_ASSERT(fclCmbCpdWork_tag, pFadeOutList, 26176);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk6648, 26184);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk6728, 26408);
-OFFSET_ASSERT(fclCmbCpdWork_tag, unk6730, 26416);
+    s64 pTask; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pTalkRef; ///< 0x18
+    fclCmbCpdWorkEntry *pEntry; ///< 0x20
+    u8 unk28[4]; ///< 0x28
+    s16 curMode; ///< 0x2C
+    s16 prevMode; ///< 0x2E
+    u8 unk30[220]; ///< 0x30
+    s8 isActive; ///< 0x10C
+    u8 unk10d[25867]; ///< 0x10D
+    s64 pWipeList; ///< 0x6618
+    s64 pMainList; ///< 0x6620
+    s64 pSubList; ///< 0x6628
+    s64 pFrameList; ///< 0x6630
+    s64 pFadeInList; ///< 0x6638
+    s64 pFadeOutList; ///< 0x6640
+    u8 unk6648[224]; ///< 0x6648
+    s64 unk6728; ///< 0x6728
+    s64 unk6730; ///< 0x6730
+} fclCmbCpdWork;
+SIZE_ASSERT(fclCmbCpdWork, 26424);
+OFFSET_ASSERT(fclCmbCpdWork, pTask, 0);
+OFFSET_ASSERT(fclCmbCpdWork, unk8, 8);
+OFFSET_ASSERT(fclCmbCpdWork, unk10, 16);
+OFFSET_ASSERT(fclCmbCpdWork, pTalkRef, 24);
+OFFSET_ASSERT(fclCmbCpdWork, pEntry, 32);
+OFFSET_ASSERT(fclCmbCpdWork, unk28, 40);
+OFFSET_ASSERT(fclCmbCpdWork, curMode, 44);
+OFFSET_ASSERT(fclCmbCpdWork, prevMode, 46);
+OFFSET_ASSERT(fclCmbCpdWork, unk30, 48);
+OFFSET_ASSERT(fclCmbCpdWork, isActive, 268);
+OFFSET_ASSERT(fclCmbCpdWork, unk10d, 269);
+OFFSET_ASSERT(fclCmbCpdWork, pWipeList, 26136);
+OFFSET_ASSERT(fclCmbCpdWork, pMainList, 26144);
+OFFSET_ASSERT(fclCmbCpdWork, pSubList, 26152);
+OFFSET_ASSERT(fclCmbCpdWork, pFrameList, 26160);
+OFFSET_ASSERT(fclCmbCpdWork, pFadeInList, 26168);
+OFFSET_ASSERT(fclCmbCpdWork, pFadeOutList, 26176);
+OFFSET_ASSERT(fclCmbCpdWork, unk6648, 26184);
+OFFSET_ASSERT(fclCmbCpdWork, unk6728, 26408);
+OFFSET_ASSERT(fclCmbCpdWork, unk6730, 26416);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbCpdStart(gfdTask_tag *a1);
-s64 fclCmbRootMenuUpdate(gfdTask_tag *a1, long double a1_);
-s64 fclCombineTopEnd(gfdTask_tag *a0);
-s64 fclCmbCpdListUpdate(gfdTask_tag *a1);
-u32 *fclCmbCpdAnimStart(u32 *result, s16 a1, f64 a3, f64 a4, f64 a5, long double a6);
-s64 fclCmbCpdInputUpdate(s64 a0, fclCmbCpdWork_tag *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s64 fclCmbCpdStart(gfdTask *a1);
+s64 fclCmbRootMenuUpdate(gfdTask *a1, long double a1_);
+s64 fclCombineTopEnd(gfdTask *a0);
+s64 fclCmbCpdListUpdate(gfdTask *a1);
+u32 *fclCmbCpdAnimStart(u32 *result, s16 a1);
+s64 fclCmbCpdInputUpdate(s64 a0, fclCmbCpdWork *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void fclCmbCpdCreateBookList(_fclCmbCpdBookList_t *pList, s32 type);
-s64 fclCmbCpdFadeStart(fclCmbCpdWork_tag *a0, s64 a1, f64 a2, f64 a3, f64 a4, f64 a5);
+s64 fclCmbCpdFadeStart(fclCmbCpdWork *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

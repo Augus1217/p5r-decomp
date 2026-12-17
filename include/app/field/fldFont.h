@@ -3,63 +3,70 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDngPosRec_tag
+/// Size 0x8.
+typedef struct fldDngPosRec_tag
 {
-    u8 unk0[1];
-    u8 flags;
-    u8 mode;
-    u8 unk3[5];
-};
-SIZE_ASSERT(fldDngPosRec_tag, 8);
-OFFSET_ASSERT(fldDngPosRec_tag, unk0, 0);
-OFFSET_ASSERT(fldDngPosRec_tag, flags, 1);
-OFFSET_ASSERT(fldDngPosRec_tag, mode, 2);
-OFFSET_ASSERT(fldDngPosRec_tag, unk3, 3);
+    u8 unk0[1]; ///< 0x0
+    u8 flags; ///< 0x1
+    u8 mode; ///< 0x2
+    u8 unk3[5]; ///< 0x3
+} fldDngPosRec;
+SIZE_ASSERT(fldDngPosRec, 8);
+OFFSET_ASSERT(fldDngPosRec, unk0, 0);
+OFFSET_ASSERT(fldDngPosRec, flags, 1);
+OFFSET_ASSERT(fldDngPosRec, mode, 2);
+OFFSET_ASSERT(fldDngPosRec, unk3, 3);
 
-struct fldFontStrEndPos_tag
+/// Size 0x8.
+typedef struct fldFontStrEndPos_tag
 {
-    u8 x[4];
-    f32 y;
-};
-SIZE_ASSERT(fldFontStrEndPos_tag, 8);
-OFFSET_ASSERT(fldFontStrEndPos_tag, x, 0);
-OFFSET_ASSERT(fldFontStrEndPos_tag, y, 4);
+    u8 x[4]; ///< 0x0
+    f32 y; ///< 0x4
+} fldFontStrEndPos;
+SIZE_ASSERT(fldFontStrEndPos, 8);
+OFFSET_ASSERT(fldFontStrEndPos, x, 0);
+OFFSET_ASSERT(fldFontStrEndPos, y, 4);
 
-struct fldFontStrPos_tag
+/// Size 0x8.
+typedef struct fldFontStrPos_tag
 {
-    u8 x[4];
-    f32 y;
-};
-SIZE_ASSERT(fldFontStrPos_tag, 8);
-OFFSET_ASSERT(fldFontStrPos_tag, x, 0);
-OFFSET_ASSERT(fldFontStrPos_tag, y, 4);
+    u8 x[4]; ///< 0x0
+    f32 y; ///< 0x4
+} fldFontStrPos;
+SIZE_ASSERT(fldFontStrPos, 8);
+OFFSET_ASSERT(fldFontStrPos, x, 0);
+OFFSET_ASSERT(fldFontStrPos, y, 4);
 
-struct fldFontStrStartPos_tag
+/// Size 0x8.
+typedef struct fldFontStrStartPos_tag
 {
-    u8 x[4];
-    f32 y;
-};
-SIZE_ASSERT(fldFontStrStartPos_tag, 8);
-OFFSET_ASSERT(fldFontStrStartPos_tag, x, 0);
-OFFSET_ASSERT(fldFontStrStartPos_tag, y, 4);
+    u8 x[4]; ///< 0x0
+    f32 y; ///< 0x4
+} fldFontStrStartPos;
+SIZE_ASSERT(fldFontStrStartPos, 8);
+OFFSET_ASSERT(fldFontStrStartPos, x, 0);
+OFFSET_ASSERT(fldFontStrStartPos, y, 4);
 
-struct fldPanelStampEntry_tag
+/// Size 0x8.
+typedef struct fldPanelStampEntry_tag
 {
-    s16 id;
-    u8 unk2[6];
-};
-SIZE_ASSERT(fldPanelStampEntry_tag, 8);
-OFFSET_ASSERT(fldPanelStampEntry_tag, id, 0);
-OFFSET_ASSERT(fldPanelStampEntry_tag, unk2, 2);
+    s16 id; ///< 0x0
+    u8 unk2[5]; ///< 0x2
+    s8 index; ///< 0x7
+} fldPanelStampEntry;
+SIZE_ASSERT(fldPanelStampEntry, 8);
+OFFSET_ASSERT(fldPanelStampEntry, id, 0);
+OFFSET_ASSERT(fldPanelStampEntry, unk2, 2);
+OFFSET_ASSERT(fldPanelStampEntry, index, 7);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldFontDrawStrRotateWide(u32 a0, u32 a1, char a2, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, s64 a9, u8 a10, fldPanelStampEntry_tag *a11, s64 a12, s64 a13, fldFontStrStartPos_tag *a14, fldFontStrEndPos_tag *a15);
-s64 fldFontDrawStrRotateMb(u32 a0, f32 a1, f32 a2, long double a3, f32 a4, s64 a5, char a6, char a7, u8 a8, s64 a9, fldDngPosRec_tag *a10, s64 a11, s64 a12, fldFontStrPos_tag *a13, fldFontStrPos_tag *a14);
-s64 fldFontDrawStrRotateShadowA(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos_tag *a14, fldFontStrPos_tag *a15);
-s64 fldFontDrawStrRotateShadowB(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos_tag *a14, fldFontStrPos_tag *a15);
-s64 fldFontDrawStrRotateShadowC(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos_tag *a14, fldFontStrPos_tag *a15);
+s64 fldFontDrawStrRotateWide(u32 a0, u32 a1, char a2, char a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, s64 a9, u8 a10, fldPanelStampEntry *a11, s64 a12, s64 a13, fldFontStrStartPos *a14, fldFontStrEndPos *a15);
+s64 fldFontDrawStrRotateMb(u32 a0, f32 a1, f32 a2, long double a3, f32 a4, s64 a5, char a6, char a7, u8 a8, s64 a9, fldDngPosRec *a10, s64 a11, s64 a12, fldFontStrPos *a13, fldFontStrPos *a14);
+s64 fldFontDrawStrRotateShadowA(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos *a14, fldFontStrPos *a15);
+s64 fldFontDrawStrRotateShadowB(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos *a14, fldFontStrPos *a15);
+s64 fldFontDrawStrRotateShadowC(u32 a0, u32 a1, char a2, u8 a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8, u8 a9, u8 a10, char *a11, s64 a12, s64 a13, fldFontStrPos *a14, fldFontStrPos *a15);
 #ifdef __cplusplus
 }
 #endif

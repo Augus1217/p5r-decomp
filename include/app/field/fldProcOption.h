@@ -4,58 +4,30 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct gameProcOption
+/// Size 0x8.
+class gameProcOption
 {
+public:
     virtual ~gameProcOption();
     virtual s64 GetInfo();
     s64 IsOptionSet();
     s64 SetFlag(long a0);
     s64 IsFlagSet();
     void SetFlagExt(char a0);
-    gameProcOption(utlAllocator_tag*a0);
+    gameProcOption(utlAllocator *a0);
     s64 GetEntry();
 };
-#else
-struct gameProcOption
-{
-    gameProcOption_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameProcOption, 8);
-
-struct gameProcOption_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-    s64(*IsOptionSet)(void);
-    s64(*SetFlag)(s64);
-    s64(*IsFlagSet)(void);
-    void(*SetFlagExt)(char);
-    s64(*GetEntry)(void);
-    s64(*GetValue)(void);
-    void(*Reset)(void);
-};
-SIZE_ASSERT(gameProcOption_vtbl, 80);
-OFFSET_ASSERT(gameProcOption_vtbl, dtor, 0);
-OFFSET_ASSERT(gameProcOption_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameProcOption_vtbl, GetInfo, 16);
-OFFSET_ASSERT(gameProcOption_vtbl, IsOptionSet, 24);
-OFFSET_ASSERT(gameProcOption_vtbl, SetFlag, 32);
-OFFSET_ASSERT(gameProcOption_vtbl, IsFlagSet, 40);
-OFFSET_ASSERT(gameProcOption_vtbl, SetFlagExt, 48);
-OFFSET_ASSERT(gameProcOption_vtbl, GetEntry, 56);
-OFFSET_ASSERT(gameProcOption_vtbl, GetValue, 64);
-OFFSET_ASSERT(gameProcOption_vtbl, Reset, 72);
+#endif
 
 #ifdef __cplusplus
-struct royalMypalaceOption
+class royalMypalaceOption
 {
+public:
     // layout unknown: no IDB struct
     void SetOptionFlag();
     static s64 GetValue();
 };
-#else
 #endif
 
 #ifdef __cplusplus

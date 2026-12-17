@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DataStoreKeyValue
+class _DDL_DataStoreKeyValue
 {
+public:
     // layout unknown: no IDB struct
     ~_DDL_DataStoreKeyValue();
 };

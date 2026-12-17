@@ -3,36 +3,38 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfFontDecodeState_tag
+/// Size 0x18.
+typedef struct itfFontDecodeState_tag
 {
-    u8 unk0[8];
-    s64 pPos;
-    s64 pEnd;
-};
-SIZE_ASSERT(itfFontDecodeState_tag, 24);
-OFFSET_ASSERT(itfFontDecodeState_tag, unk0, 0);
-OFFSET_ASSERT(itfFontDecodeState_tag, pPos, 8);
-OFFSET_ASSERT(itfFontDecodeState_tag, pEnd, 16);
+    s64 pStart; ///< 0x0
+    s64 pPos; ///< 0x8
+    s64 pEnd; ///< 0x10
+} itfFontDecodeState;
+SIZE_ASSERT(itfFontDecodeState, 24);
+OFFSET_ASSERT(itfFontDecodeState, pStart, 0);
+OFFSET_ASSERT(itfFontDecodeState, pPos, 8);
+OFFSET_ASSERT(itfFontDecodeState, pEnd, 16);
 
-struct itfFontPtrs_tag
+/// Size 0x18.
+typedef struct itfFontPtrs_tag
 {
-    s64 pHeader;
-    s64 pBody;
-    s64 pFooter;
-};
-SIZE_ASSERT(itfFontPtrs_tag, 24);
-OFFSET_ASSERT(itfFontPtrs_tag, pHeader, 0);
-OFFSET_ASSERT(itfFontPtrs_tag, pBody, 8);
-OFFSET_ASSERT(itfFontPtrs_tag, pFooter, 16);
+    s64 pHeader; ///< 0x0
+    s64 pBody; ///< 0x8
+    s64 pFooter; ///< 0x10
+} itfFontPtrs;
+SIZE_ASSERT(itfFontPtrs, 24);
+OFFSET_ASSERT(itfFontPtrs, pHeader, 0);
+OFFSET_ASSERT(itfFontPtrs, pBody, 8);
+OFFSET_ASSERT(itfFontPtrs, pFooter, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-char *itfMesManagerFindMessage(frFontMessageTable_tag *a0, char *a1);
+char *itfMesManagerFindMessage(frFontMessageTable *a0, char *a1);
 s64 itfSpeakerSetList(void *pData, s32 count);
 s64 itfSpeakerSetAltList(void *pData, s32 count);
-void itfFontSetPtrs(u32 *a0, itfFontPtrs_tag *a1);
-s64 itfFontDecodeGlyphs(void *a0, s32 a1, s64 a2, itfFontDecodeState_tag *a3);
+void itfFontSetPtrs(u32 *a0, itfFontPtrs *a1);
+s64 itfFontDecodeGlyphs(void *a0, s32 a1, s64 a2, itfFontDecodeState *a3);
 #ifdef __cplusplus
 }
 #endif

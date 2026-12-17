@@ -3,14 +3,15 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0xA0.
 struct appStorageDevice_s
 {
-    s64 pUserData;
-    s32 unk8;
-    u8 unkc[4];
-    s64 unk10;
-    u8 unk18[128];
-    s64 pSprParam;
+    s64 pUserData; ///< 0x0
+    s32 unk8; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 unk10; ///< 0x10
+    u8 unk18[128]; ///< 0x18
+    s64 pSprParam; ///< 0x98
 };
 SIZE_ASSERT(appStorageDevice_s, 160);
 OFFSET_ASSERT(appStorageDevice_s, pUserData, 0);

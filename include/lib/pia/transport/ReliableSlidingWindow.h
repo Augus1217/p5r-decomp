@@ -5,276 +5,267 @@
 #include "lib/pia/common/Packet.h"
 
 namespace nn { namespace pia { 
-struct transport
+class transport
 {
-    struct NetworkFactory;
-    typedef NetworkFactory nn_pia_transport_NetworkFactory;
-    struct ReliableProtocol;
-    typedef ReliableProtocol nn_pia_transport_ReliableProtocol;
-    struct ProtocolManager;
-    typedef ProtocolManager nn_pia_transport_ProtocolManager;
-    struct ConnectStationJob;
-    typedef ConnectStationJob nn_pia_transport_ConnectStationJob;
-    struct DisconnectStationJob;
-    typedef DisconnectStationJob nn_pia_transport_DisconnectStationJob;
-    struct IdentificationInfoTable;
-    typedef IdentificationInfoTable nn_pia_transport_IdentificationInfoTable;
-    struct MonitoringDataProtocol;
-    typedef MonitoringDataProtocol nn_pia_transport_MonitoringDataProtocol;
-    struct Protocol;
-    typedef Protocol nn_pia_transport_Protocol;
+public:
+    class NetworkFactory;
+    class ReliableProtocol;
+    class ProtocolManager;
+    class ConnectStationJob;
+    class DisconnectStationJob;
+    class IdentificationInfoTable;
+    class MonitoringDataProtocol;
+    class Protocol;
     struct ProtocolMessageReader;
-    typedef ProtocolMessageReader nn_pia_transport_ProtocolMessageReader;
-    struct ReceiveThreadStream;
-    typedef ReceiveThreadStream nn_pia_transport_ReceiveThreadStream;
-    struct RttProtocol;
-    typedef RttProtocol nn_pia_transport_RttProtocol;
-    struct SendThreadStream;
-    typedef SendThreadStream nn_pia_transport_SendThreadStream;
-    struct Station;
-    typedef Station nn_pia_transport_Station;
-    struct StationLocation;
-    typedef StationLocation nn_pia_transport_StationLocation;
-    struct StationLocationTable;
-    typedef StationLocationTable nn_pia_transport_StationLocationTable;
-    struct StationManager;
-    typedef StationManager nn_pia_transport_StationManager;
-    struct TransportThreadStream;
-    typedef TransportThreadStream nn_pia_transport_TransportThreadStream;
-    struct ProcessConnectionRequestJob;
-    typedef ProcessConnectionRequestJob nn_pia_transport_ProcessConnectionRequestJob;
-    struct ReceivedMessageAccessor;
-    typedef ReceivedMessageAccessor nn_pia_transport_ReceivedMessageAccessor;
-    struct ReliableSlidingWindow;
-    typedef ReliableSlidingWindow nn_pia_transport_ReliableSlidingWindow;
+    class ReceiveThreadStream;
+    class RttProtocol;
+    class SendThreadStream;
+    class Station;
+    class StationLocation;
+    class StationLocationTable;
+    class StationManager;
+    class Transport;
+    class TransportThreadStream;
+    class ProcessConnectionRequestJob;
+    class NetworkEmulationProtocol;
+    class ReceivedMessageAccessor;
+    class ReliableSlidingWindow;
     struct IdentificationInfo;
-    typedef IdentificationInfo nn_pia_transport_IdentificationInfo;
-    struct PacketAnalysisData;
-    typedef PacketAnalysisData nn_pia_transport_PacketAnalysisData;
+    class PacketAnalysisData;
     struct ProtocolEvent;
-    typedef ProtocolEvent nn_pia_transport_ProtocolEvent;
-    struct ThreadStreamManager;
-    typedef ThreadStreamManager nn_pia_transport_ThreadStreamManager;
-    struct ProtocolId;
-    typedef ProtocolId nn_pia_transport_ProtocolId;
-    struct NetworkEmulationProtocol;
-    typedef NetworkEmulationProtocol nn_pia_transport_NetworkEmulationProtocol;
-    struct Transport;
-    typedef Transport nn_pia_transport_Transport;
-    struct PacketStream;
-    typedef PacketStream nn_pia_transport_PacketStream;
-    struct AnalysisPrinter;
-    typedef AnalysisPrinter nn_pia_transport_AnalysisPrinter;
-    struct StationProtocol;
-    typedef StationProtocol nn_pia_transport_StationProtocol;
-    struct SequenceIdController;
-    typedef SequenceIdController nn_pia_transport_SequenceIdController;
-    struct Message;
-    typedef Message nn_pia_transport_Message;
-    struct DataProtocol;
-    typedef DataProtocol nn_pia_transport_DataProtocol;
-    struct MeshDataProtocol;
-    typedef MeshDataProtocol nn_pia_transport_MeshDataProtocol;
-    struct TransportData;
-    typedef TransportData nn_pia_transport_TransportData;
-    struct ResendTimer;
-    typedef ResendTimer nn_pia_transport_ResendTimer;
-    struct AnalysisPrinterBase;
-    typedef AnalysisPrinterBase nn_pia_transport_AnalysisPrinterBase;
-    struct PacketInfo;
-    typedef PacketInfo nn_pia_transport_PacketInfo;
+    class ThreadStreamManager;
+    class DataProtocol;
+    class ProtocolId;
+    class PacketStream;
+    class AnalysisPrinter;
+    class StationProtocol;
+    class SequenceIdController;
+    class Message;
+    class MeshDataProtocol;
+    class TransportData;
+    class ResendTimer;
+    class AnalysisPrinterBase;
+    class PacketInfo;
     struct StationConnectionInfo;
-    typedef StationConnectionInfo nn_pia_transport_StationConnectionInfo;
     struct StationIdTable;
-    typedef StationIdTable nn_pia_transport_StationIdTable;
     struct PacketWriter;
-    typedef PacketWriter nn_pia_transport_PacketWriter;
     struct PacketReader;
-    typedef PacketReader nn_pia_transport_PacketReader;
-    struct NetworkFactory
+    /// Size 0x8.
+    class NetworkFactory
     {
-        s64 m_pVtable;
-        ~NetworkFactory();
-        s64 IsSupportedProtocol(unsigned char a0) const;
-        static nn_pia_Result GetResultOk();
-        s64 DeleteMonitoringDataSender(nn_pia_common_MonitoringDataSender*a0);
+    public:
+        s64 m_pVtable; ///< 0x0
+
         s64 Initialize();
         s64 Finalize();
         void DestroyInstance();
-        static u64 *Create(nn_pia_common_HeapManager*a1);
+        static u64 *Create(nn::pia::common::HeapManager *a1);
+        s64 DeleteMonitoringDataSender(nn::pia::common::MonitoringDataSender *a0);
         s64 IsProtocolSupported(unsigned char protocol);
-        void *Destroy(void*a0);
+        void *Destroy(void *a0);
         void Update();
         s64 Delete();
         s64 Release();
+        ~NetworkFactory();
+        s64 IsSupportedProtocol(unsigned char a0) const;
+        static nn::pia::Result GetResultOk();
         NetworkFactory();
     };
-    struct ReliableProtocol
+    /// Size 0x140.
+    class ReliableProtocol
     {
-        s64 m_unk0;
-        u8 m_unk8[278];
-        u16 m_unk11e;
-        s64 m_unk120;
-        s64 m_unk128;
-        s32 m_unk130;
-        u8 m_unk134[4];
-        s64 m_unk138;
-        ~ReliableProtocol();
-        nn_pia_Result StartupWithStationAddress(unsigned long*a0);
-        static s64 Dispatch(unsigned int*a0);
-        void UpdateProtocolEvent(long a0);
-        nn_pia_Result Send(long a0, long a1, unsigned int a2);
-        nn_pia_Result Receive(unsigned long*a0, char*a1, unsigned int*a2, unsigned int a3);
-        nn_pia_Result CheckSendable(long a0, int a1);
-        nn_pia_Result CheckReceivable();
-        s64 ReceivePackets();
-        static s64 SendPackets(unsigned long a0);
-        s64 UpdateMaxResendTime();
+    public:
+        s64 m_vptr; ///< 0x0
+        u8 m_unk8[278]; ///< 0x8
+        u16 m_retryCount; ///< 0x11E
+        s64 m_sendTick; ///< 0x120
+        s64 m_pPendingSend; ///< 0x128
+        s32 m_state; ///< 0x130
+        u8 m_unk134[4]; ///< 0x134
+        s64 m_pBuffer; ///< 0x138
+
         s64 Delete();
         void Destroy();
         s64 Release();
         u64 ClearCount(unsigned long a0);
         static s64 GetWindowCapacity();
-        static nn_pia_Result GetResultOk();
+        static nn::pia::Result GetResultOk();
         static void NoOp();
         ReliableProtocol();
+        ~ReliableProtocol();
         u64 Finalize();
-        nn_pia_Result Initialize(unsigned int a0, unsigned int a1);
+        nn::pia::Result Initialize(unsigned int a0, unsigned int a1);
+        nn::pia::Result StartupWithStationAddress(unsigned long *a0);
+        static s64 Dispatch(unsigned int *a0);
+        void UpdateProtocolEvent(long a0);
+        nn::pia::Result Send(long a0, long a1, unsigned int a2);
+        nn::pia::Result Receive(unsigned long *a0, char *a1, unsigned int *a2, unsigned int a3);
+        nn::pia::Result CheckSendable(long a0, int a1);
+        nn::pia::Result CheckReceivable();
+        s64 ReceivePackets();
+        static s64 SendPackets(unsigned long a0);
+        s64 UpdateMaxResendTime();
     };
-    struct ProtocolManager
+    /// Size 0x30.
+    class ProtocolManager
     {
-        s64 m_unk0;
-        s64 m_unk8;
-        u8 m_unk10[8];
-        s64 m_unk18;
-        s32 m_unk20;
-        s32 m_unk24;
-        u8 m_unk28;
-        u8 m_unk29[7];
-        ~ProtocolManager();
-        void Trace(unsigned long a0) const;
+    public:
+        s64 m_pListHead; ///< 0x0
+        s64 m_pTransport; ///< 0x8
+        u8 m_unk10[8]; ///< 0x10
+        s64 m_pNode; ///< 0x18
+        s32 m_nodeCount; ///< 0x20
+        s32 m_linkOffset; ///< 0x24
+        u8 m_isRunning; ///< 0x28
+        u8 m_unk29[7]; ///< 0x29
+
         s64 FindSlot(int a0);
         s64 AddSlot(int a0);
         ProtocolManager();
+        ~ProtocolManager();
         s64 Finalize();
-        nn_pia_Result Initialize(nn_pia_transport_NetworkFactory*a0);
-        u64 DeleteProtocol(void*a0);
+        nn::pia::Result Initialize(nn::pia::transport::NetworkFactory *a0);
+        u64 DeleteProtocol(void *a0);
         u64 AllocProtocol(unsigned int a0);
-        s64 CreateProtocolImpl(nn_pia_transport_Protocol*a0, nn_pia_transport_ProtocolId a1);
+        s64 CreateProtocolImpl(nn::pia::transport::Protocol *a0, nn::pia::transport::ProtocolId a1);
         u64 DestroyProtocol(unsigned short a0);
-        s64 SearchProtocol(nn_pia_transport_ProtocolId a0, unsigned char a1);
-        nn_pia_Result Startup(nn_pia_transport_PacketWriter*a0, nn_pia_transport_PacketReader*a1);
+        s64 SearchProtocol(nn::pia::transport::ProtocolId a0, unsigned char a1);
+        nn::pia::Result Startup(nn::pia::transport::PacketWriter *a0, nn::pia::transport::PacketReader *a1);
         s64 ResetProtocols();
-        nn_pia_Result StartupProtocolsWithStationAddress(nn_pia_common_StationAddress const&a0);
+        nn::pia::Result StartupProtocolsWithStationAddress(nn::pia::common::StationAddress const&a0);
         s64 CleanupProtocolsWithStationAddress();
-        nn_pia_Result StartupProtocols();
+        nn::pia::Result StartupProtocols();
         static s64 UpdateProtocols(unsigned long a0);
         static s64 DispatchProtocols(unsigned long a0);
-        void NotifyEvent(void*a0);
+        void NotifyEvent(void *a0);
         s64 GetProtocolNum();
-        static s64 GetProtocolIdAndVersionList(unsigned long a0, long a1, unsigned int*a2);
+        static s64 GetProtocolIdAndVersionList(unsigned long a0, long a1, unsigned int *a2);
         s64 FindProtocol(unsigned char a0);
+        void Trace(unsigned long a0) const;
     };
-    struct ConnectStationJob
+    /// Size 0x90.
+    class ConnectStationJob
     {
-        s64 m_unk0;
-        u8 m_unk8[40];
-        s64 m_unk30;
-        s64 m_unk38;
-        s64 m_unk40;
-        u8 m_unk48[16];
-        s64 m_unk58;
-        s32 m_unk60;
-        s32 m_unk64;
-        s64 m_unk68;
-        s64 m_unk70;
-        u8 m_unk78;
-        u8 m_unk79[7];
-        s64 m_unk80;
-        s32 m_unk88;
-        u8 m_unk8c[4];
+    public:
+        s64 m_pVtable; ///< 0x0
+        u8 m_unk8[40]; ///< 0x8
+        s64 m_pState; ///< 0x30
+        s64 m_pSubJob; ///< 0x38
+        s64 m_pStateName; ///< 0x40
+        u8 m_unk48[16]; ///< 0x48
+        s64 m_deadlineTick; ///< 0x58
+        s32 m_timeoutMs; ///< 0x60
+        s32 m_resendId; ///< 0x64
+        s64 m_pAsyncContext; ///< 0x68
+        s64 m_pStation; ///< 0x70
+        u8 m_state; ///< 0x78
+        u8 m_unk79[7]; ///< 0x79
+        s64 m_startTick; ///< 0x80
+        s32 m_status; ///< 0x88
+        u8 m_unk8c[4]; ///< 0x8C
+
         s64 WaitRequestAck();
         s64 CompleteConnect();
-        nn_pia_Result StartupRelayConnection(nn_pia_common_CallContext*a0, nn_pia_transport_Station*a1, nn_pia_transport_StationConnectionInfo const&a2, bool a3, int a4);
+        nn::pia::Result StartupRelayConnection(nn::pia::common::CallContext *a0, nn::pia::transport::Station *a1, nn::pia::transport::StationConnectionInfo const&a2, bool a3, int a4);
         s64 SendRelayConnectionRequest();
         u64 SendRelayConnectionRequestMessage();
         s64 Cleanup();
-        u64 *MakeRelayConnectionRequestMessage(unsigned char*a0, unsigned int*a1, long a2, int a3, char a4);
+        u64 *MakeRelayConnectionRequestMessage(unsigned char *a0, unsigned int *a1, long a2, int a3, char a4);
     };
-    struct DisconnectStationJob
+    /// Size 0x80.
+    class DisconnectStationJob
     {
-        s64 m_unk0;
-        u8 m_unk8[40];
-        s64 m_unk30;
-        s64 m_unk38;
-        s64 m_unk40;
-        u8 m_unk48[16];
-        s64 m_unk58;
-        s32 m_unk60;
-        u8 m_unk64[4];
-        s64 m_unk68;
-        u8 m_unk70[12];
-        u8 m_unk7c;
-        u8 m_unk7d[3];
-        s64 Startup(nn_pia_transport_Station*a0);
-        nn_pia_Result StartupImpl(nn_pia_transport_Station*a0);
+    public:
+        s64 m_pVtable; ///< 0x0
+        u8 m_unk8[32]; ///< 0x8
+        s8 m_pHandler; ///< 0x28
+        u8 m_unk29[7]; ///< 0x29
+        s64 m_pState; ///< 0x30
+        s64 m_pSubJob; ///< 0x38
+        s64 m_pStateName; ///< 0x40
+        u8 m_unk48[16]; ///< 0x48
+        s64 m_deadlineTick; ///< 0x58
+        s32 m_timeoutMs; ///< 0x60
+        u8 m_unk64[4]; ///< 0x64
+        s64 m_pStation; ///< 0x68
+        s64 m_nextTick; ///< 0x70
+        s32 m_intervalMs; ///< 0x78
+        u8 m_isRequested; ///< 0x7C
+        u8 m_unk7d[3]; ///< 0x7D
+
+        s64 Startup(nn::pia::transport::Station *a0);
+        nn::pia::Result StartupImpl(nn::pia::transport::Station *a0);
         s64 SendDisconnectionRequest();
         s64 CutRouteOfRelayConnection();
         s64 DisconnectionSucceeded();
         s64 WaitForDisconnection();
         void Cleanup();
     };
-    struct IdentificationInfoTable
+    /// Size 0x4C0.
+    class IdentificationInfoTable
     {
-        u8 m_unk0[1208];
-        s64 m_unk4b8;
-        nn_pia_Result SetIdentificationInfo(long a0, long a1);
-        nn_pia_Result GetIdentificationInfo(nn_pia_transport_Station const*a0, nn_pia_transport_IdentificationInfo*a1);
-        void EraseFromTable(nn_pia_transport_Station const*a0);
+    public:
+        u8 m_unk0[1208]; ///< 0x0
+        s64 m_pIdentificationInfo; ///< 0x4B8
+
+        nn::pia::Result SetIdentificationInfo(long a0, long a1);
+        nn::pia::Result GetIdentificationInfo(nn::pia::transport::Station const*a0, nn::pia::transport::IdentificationInfo *a1);
+        void EraseFromTable(nn::pia::transport::Station const*a0);
         static void Trace();
     };
-    struct MonitoringDataProtocol
+    /// Size 0x120.
+    class MonitoringDataProtocol
     {
-        u8 m_unk0[285];
-        u8 m_unk11d;
-        u8 m_unk11e[2];
+    public:
+        u8 m_unk0[285]; ///< 0x0
+        u8 m_isEnabled; ///< 0x11D
+        u8 m_unk11e[2]; ///< 0x11E
+
+        static ReturnBuffer24 Create(nn::pia::common::HeapManager *heapManager);
+        MonitoringDataProtocol();
         ~MonitoringDataProtocol();
         void Destroy();
+        nn::pia::Result Startup();
+        static s64 ClearState(unsigned long a0);
+        nn::pia::Result SendMonitoringData(nn::pia::common::InetAddress &a0, unsigned char *a1, unsigned int a2);
+        static void Nop();
         s64 GetProtocolType() const;
         s64 GetProtocolVersionNo() const;
-        nn_pia_Result Startup();
-        static s64 ClearState(unsigned long a0);
-        static void Nop();
-        static ReturnBuffer24 Create(nn_pia_common_HeapManager*heapManager);
-        MonitoringDataProtocol();
-        nn_pia_Result SendMonitoringData(nn_pia_common_InetAddress&a0, unsigned char*a1, unsigned int a2);
         s64 PrintAnalysis(char a0, char a1);
     };
-    struct Protocol
+    /// Size 0x120.
+    class Protocol
     {
-        u8 m_unk0[248];
-        s32 m_unkf8;
-        u8 m_unkfc[32];
-        u8 m_unk11c;
-        u8 m_unk11d[3];
-        ~Protocol();
-        void Trace(unsigned long a0) const;
-        s64 GetProtocolId() const;
-        nn_pia_Result Startup();
-        static s64 ResetStationAddressFlag(unsigned long a0);
-        nn_pia_Result StartupWithStationAddress(unsigned char*a0);
-        void CleanupWithStationAddress();
-        static void Nop();
-        static s64 SetEventData(unsigned long a0, long a1);
+    public:
+        u8 m_unk0[248]; ///< 0x0
+        s32 m_protocolId; ///< 0xF8
+        u8 m_unkfc[4]; ///< 0xFC
+        s64 m_pSession; ///< 0x100
+        s32 m_sequenceId; ///< 0x108
+        s8 m_errorCode; ///< 0x10C
+        u8 m_unk10d[3]; ///< 0x10D
+        s64 m_pAddress; ///< 0x110
+        u8 m_unk118[4]; ///< 0x118
+        u8 m_isActive; ///< 0x11C
+        u8 m_unk11d[1]; ///< 0x11D
+        s16 m_messageType; ///< 0x11E
+
         void Cleanup();
-        static s64 Create(nn_pia_common_HeapManager*heapManager);
+        static s64 Create(nn::pia::common::HeapManager *heapManager);
         Protocol();
         s64 Reset();
         s64 Clear();
         s64 ReleaseCompressor();
         s64 CanStartup(long a0, int a3, unsigned int a4, int a5, int a6);
         s64 GetState();
-        s64 SetProtocolId(nn_pia_transport_ProtocolId a0);
+        ~Protocol();
+        s64 SetProtocolId(nn::pia::transport::ProtocolId a0);
+        nn::pia::Result Startup();
+        static s64 ResetStationAddressFlag(unsigned long a0);
+        nn::pia::Result StartupWithStationAddress(unsigned char *a0);
+        void CleanupWithStationAddress();
+        static void Nop();
+        static s64 SetEventData(unsigned long a0, long a1);
         s64 GetStationId();
         u32 GetSessionId();
         u8 GetStationIndex();
@@ -282,15 +273,17 @@ struct transport
         s64 SetPacketWriter(long a0);
         s64 GetPacketStream();
         s64 SetPacketReader(long a0);
+        s64 GetProtocolId() const;
+        void Trace(unsigned long a0) const;
         s64 SetTimeout();
         s64 GetTimeout();
-        nn_pia_Result GetStationLocation(nn_pia_transport_StationLocation*location);
-        nn_pia_Result GetLastResult();
+        nn::pia::Result GetStationLocation(nn::pia::transport::StationLocation *location);
+        nn::pia::Result GetLastResult();
         s64 GetSocketHandle();
         s64 GetNetworkFactory();
         s64 UpdateSequenceDelta();
         s64 UpdateRetryCountDelta();
-        static nn_pia_Result SetTimeoutValue(int*timeout, int value);
+        static nn::pia::Result SetTimeoutValue(int *timeout, int value);
         void ResetEntries();
         void ReleasePacketStream();
         s64 ResetState();
@@ -308,57 +301,67 @@ struct transport
         static s64 GetHeaderSize();
         static s64 GetPriority();
     };
+    /// Size 0x30.
     struct ProtocolMessageReader
     {
-        s64 m_unk0;
-        u8 m_unk8[32];
-        u8 m_unk28;
-        u8 m_unk29[1];
-        u16 m_unk2a;
-        u8 m_unk2c[4];
+        s64 m_pBuffer; ///< 0x0
+        u8 m_unk8[4]; ///< 0x8
+        s8 m_channel; ///< 0xC
+        u8 m_unkd[27]; ///< 0xD
+        u8 m_flags; ///< 0x28
+        u8 m_unk29[1]; ///< 0x29
+        u16 m_messageType; ///< 0x2A
+        u8 m_unk2c[4]; ///< 0x2C
     };
-    struct ReceiveThreadStream
+    /// Size 0x4F0.
+    class ReceiveThreadStream
     {
-        u8 m_unk0[192];
-        s64 m_unkc0;
-        u8 m_unkc8[1040];
-        s64 m_unk4d8;
-        s32 m_unk4e0;
-        u8 m_unk4e4[4];
-        s64 m_unk4e8;
-        ~ReceiveThreadStream();
-        static s64 Destroy(nn_pia_transport_TransportThreadStream*a0);
-        static void Nop();
-        nn_pia_Result ReceivePacket();
-        nn_pia_transport_ReceiveThreadStream *SetPacketInput(nn_pia_common_IPacketInput*input);
+    public:
+        s64 m_pSocket; ///< 0x0
+        u8 m_unk8[184]; ///< 0x8
+        s64 m_pNextStream; ///< 0xC0
+        u8 m_unkc8[1040]; ///< 0xC8
+        s64 m_pManager; ///< 0x4D8
+        s32 m_state; ///< 0x4E0
+        u8 m_unk4e4[4]; ///< 0x4E4
+        s64 m_pCurrentPacket; ///< 0x4E8
+
+        nn::pia::transport::ReceiveThreadStream *SetPacketInput(nn::pia::common::IPacketInput *input);
         ReceiveThreadStream();
-        nn_pia_Result Initialize(nn_pia_common_IPacketInput*a0, unsigned int a1, int a2, unsigned int a3, bool a4);
+        ~ReceiveThreadStream();
+        static s64 Destroy(nn::pia::transport::TransportThreadStream *a0);
+        nn::pia::Result Initialize(nn::pia::common::IPacketInput *a0, unsigned int a1, int a2, unsigned int a3, bool a4);
         s64 Shutdown();
+        static void Nop();
+        nn::pia::Result ReceivePacket();
     };
-    struct RttProtocol
+    class RttProtocol
     {
-        struct Data;
-        typedef Data nn_pia_transport_RttProtocol_Data;
-        struct Data
+    public:
+        class Data;
+        /// Size 0x20.
+        class Data
         {
-            u8 m_unk0[8];
-            u8 m_flags;
-            u8 m_unk9[7];
-            s64 m_timestamp;
-            s32 m_sequenceId;
-            u8 m_unk1c[4];
+        public:
+            u8 m_unk0[8]; ///< 0x0
+            u8 m_flags; ///< 0x8
+            u8 m_unk9[7]; ///< 0x9
+            s64 m_timestamp; ///< 0x10
+            s32 m_sequenceId; ///< 0x18
+            u8 m_unk1c[4]; ///< 0x1C
+
+            nn::pia::Result Deserialize(unsigned char const*a0, unsigned int a1);
             ~Data();
-            nn_pia_Result *Serialize(unsigned char*a0, unsigned int*a1, unsigned int a2);
-            nn_pia_Result Deserialize(unsigned char const*a0, unsigned int a1);
+            nn::pia::Result *Serialize(unsigned char *a0, unsigned int *a1, unsigned int a2);
             static s64 GetSerializedSize();
             ReturnBuffer24 Unsupported();
         };
         ~RttProtocol();
         s64 Delete();
-        nn_pia_Result SetHeader(nn_pia_common_Packet_Header*header);
+        nn::pia::Result SetHeader(nn::pia::common::Packet::Header *header);
         static void Noop();
         s64 Dispatch();
-        nn_pia_Result Send(long a0, unsigned int*a1);
+        nn::pia::Result Send(long a0, unsigned int *a1);
         s64 UpdateProtocolEvent(long a0);
         static s64 AddRtt(unsigned long a0, unsigned char a1, int a2);
         void Trace(unsigned long a0) const;
@@ -366,44 +369,50 @@ struct transport
         static s64 GetPriority();
         RttProtocol();
         void *ReleaseUncompressor();
-        nn_pia_Result Setup(long a0, long a3, long a4, long a5);
+        nn::pia::Result Setup(long a0, long a3, long a4, long a5);
         void *Clear();
-        s64 SetHeaderAndFlag(long a0, char flag);
+        nn::pia::Result SetHeaderAndFlag(long header, char flag);
     };
-    typedef RttProtocol::Data nn_pia_transport_RttProtocol_Data;
-    struct SendThreadStream
+    /// Size 0x4F0.
+    class SendThreadStream
     {
-        u8 m_unk0[192];
-        s64 m_unkc0;
-        u8 m_unkc8[1040];
-        s64 m_unk4d8;
-        s32 m_unk4e0;
-        u8 m_unk4e4[4];
-        s64 m_unk4e8;
-        ~SendThreadStream();
-        nn_pia_Result SendPacket();
+    public:
+        u8 m_unk0[192]; ///< 0x0
+        s64 m_pNextStream; ///< 0xC0
+        u8 m_unkc8[1040]; ///< 0xC8
+        s64 m_pManager; ///< 0x4D8
+        s32 m_state; ///< 0x4E0
+        u8 m_unk4e4[4]; ///< 0x4E4
+        s64 m_pCurrentPacket; ///< 0x4E8
+
         SendThreadStream();
-        nn_pia_Result Initialize(nn_pia_common_IPacketOutput*a0, unsigned int a1, int a2, unsigned int a3, bool a4);
+        ~SendThreadStream();
+        nn::pia::Result Initialize(nn::pia::common::IPacketOutput *a0, unsigned int a1, int a2, unsigned int a3, bool a4);
         s64 Shutdown();
-        nn_pia_transport_SendThreadStream *SetPacketOutput(nn_pia_common_IPacketOutput*output);
+        nn::pia::Result SendPacket();
+        nn::pia::transport::SendThreadStream *SetPacketOutput(nn::pia::common::IPacketOutput *output);
     };
-    struct Station
+    /// Size 0xC0.
+    class Station
     {
+    public:
         struct IdentificationToken;
-        typedef IdentificationToken nn_pia_transport_Station_IdentificationToken;
-        u8 m_unk0[56];
-        u8 m_unk38;
-        u8 m_unk39[19];
-        s32 m_unk4c;
-        s64 m_unk50;
-        u8 m_unk58[80];
-        s64 m_unka8;
-        s64 m_unkb0;
-        s64 m_unkb8;
-        ~Station();
-        void Finalize();
-        s64 SetAddress(char index, nn_pia_common_StationAddress*address);
-        s64 Clear();
+        s64 m_pVtbl; ///< 0x0
+        s8 m_isReady; ///< 0x8
+        u8 m_unk9[7]; ///< 0x9
+        s64 m_address; ///< 0x10
+        u8 m_unk18[32]; ///< 0x18
+        u8 m_index; ///< 0x38
+        u8 m_unk39[7]; ///< 0x39
+        s64 m_pTransport; ///< 0x40
+        u8 m_unk48[4]; ///< 0x48
+        s32 m_state; ///< 0x4C
+        s64 m_pConnection; ///< 0x50
+        u8 m_unk58[80]; ///< 0x58
+        s64 m_pConnectJob; ///< 0xA8
+        s64 m_pDisconnectJob; ///< 0xB0
+        s64 m_pWaitJob; ///< 0xB8
+
         void Release();
         s64 Destroy();
         s64 Terminate();
@@ -412,19 +421,23 @@ struct transport
         s64 CleanupJobs();
         bool IsDisconnected();
         bool IsConnected();
-        nn_pia_Result Reset(long a0, long a1, long a2, long a3);
+        nn::pia::Result Reset(long a0, long a1, long a2, long a3);
         s64 SyncState();
         s64 Shutdown(long a0);
         s64 Send(long a0, long a3, unsigned int a4, long a5);
         s64 SendBroadcast(long a0, unsigned int a3, long a4);
-        s64 Bind(unsigned int*a0, long a1, long a2, long a3);
-        nn_pia_Result Refresh(long a0, long a1, long a2, long a3);
+        s64 Bind(unsigned int *a0, long a1, long a2, long a3);
+        nn::pia::Result Refresh(long a0, long a1, long a2, long a3);
         static void Noop();
         static s64 ClearPendingFlag(unsigned long a0);
         Station();
+        ~Station();
+        void Finalize();
         s64 SetStationIndex(unsigned long a0, unsigned int a1);
         void SetStationId(unsigned long a0);
-        nn_pia_transport_Station *SetStationIndex(int stationIndex);
+        nn::pia::transport::Station *SetStationIndex(int stationIndex);
+        s64 SetAddress(char index, nn::pia::common::StationAddress *address);
+        s64 Clear();
         s64 SetRtt(int a0);
         s64 GetRtt() const;
         s64 GetRtt(unsigned int a0) const;
@@ -432,32 +445,31 @@ struct transport
         s32 GetMaxRtt();
         s64 GetResendTime();
     };
-    typedef Station::IdentificationToken nn_pia_transport_Station_IdentificationToken;
-    struct StationLocation
+    /// Size 0x80.
+    class StationLocation
     {
-        s64 m_vptr;
-        u8 m_unk8[88];
-        u16 m_unk60;
-        u8 m_unk62[6];
-        s64 m_principalId;
-        s32 m_unk70;
-        s32 m_unk74;
-        u8 m_unk78;
-        u8 m_unk79;
-        u8 m_unk7a;
-        u8 m_unk7b;
-        u8 m_unk7c[4];
-        ~StationLocation();
-        void Serialize(unsigned char*a0, unsigned int*a1, unsigned int a2) const;
-        nn_pia_Result Deserialize(unsigned char const*a0);
-        static void Trace();
+    public:
+        s64 m_vptr; ///< 0x0
+        u8 m_unk8[88]; ///< 0x8
+        u16 m_port; ///< 0x60
+        u8 m_unk62[6]; ///< 0x62
+        s64 m_principalId; ///< 0x68
+        s32 m_localAddress; ///< 0x70
+        s32 m_publicAddress; ///< 0x74
+        u8 m_flags; ///< 0x78
+        u8 m_natType; ///< 0x79
+        u8 m_connectionState; ///< 0x7A
+        u8 m_isRelayed; ///< 0x7B
+        u8 m_unk7c[4]; ///< 0x7C
+
         s64 DestroyObject();
         StationLocation();
-        StationLocation(nn_pia_transport_StationLocation const&a0);
-        void SetStationLocation(nn_pia_transport_StationLocation const&a0);
-        void operator=(nn_pia_transport_StationLocation const&a0);
-        s64 operator==(nn_pia_transport_StationLocation const&a0) const;
-        s64 operator!=(nn_pia_transport_StationLocation const&a0) const;
+        StationLocation(nn::pia::transport::StationLocation const&a0);
+        void SetStationLocation(nn::pia::transport::StationLocation const&a0);
+        ~StationLocation();
+        void operator=(nn::pia::transport::StationLocation const&a0);
+        s64 operator==(nn::pia::transport::StationLocation const&a0) const;
+        s64 operator!=(nn::pia::transport::StationLocation const&a0) const;
         s64 GetPublicAddress() const;
         s64 GetPrivateAddress() const;
         void GetStationAddress() const;
@@ -475,16 +487,16 @@ struct transport
         s64 IsGlobal() const;
         s64 GetRelayServerAddress() const;
         s64 GetRelayServerAddress();
-        s64 IsSamePublicAddress(nn_pia_transport_StationLocation const&a0) const;
-        s64 IsSamePrivateAddress(nn_pia_transport_StationLocation const&a0) const;
-        s64 IsSamePrincipalId(nn_pia_transport_StationLocation const&a0) const;
-        s64 IsSameServiceConnectionId(nn_pia_transport_StationLocation const&a0) const;
-        s64 IsSameConnectionId(nn_pia_transport_StationLocation const&a0) const;
+        s64 IsSamePublicAddress(nn::pia::transport::StationLocation const&a0) const;
+        s64 IsSamePrivateAddress(nn::pia::transport::StationLocation const&a0) const;
+        s64 IsSamePrincipalId(nn::pia::transport::StationLocation const&a0) const;
+        s64 IsSameServiceConnectionId(nn::pia::transport::StationLocation const&a0) const;
+        s64 IsSameConnectionId(nn::pia::transport::StationLocation const&a0) const;
         s64 IsProbeRequestInitiation() const;
         s64 IsPrivateAddressAvailable() const;
-        u64 SetPublicAddress(nn_pia_common_InetAddress const&a0);
-        u64 SetPrivateAddress(nn_pia_common_InetAddress const&a0);
-        s64 SetRelayServerAddress(nn_pia_common_InetAddress const&a0);
+        u64 SetPublicAddress(nn::pia::common::InetAddress const&a0);
+        u64 SetPrivateAddress(nn::pia::common::InetAddress const&a0);
+        s64 SetRelayServerAddress(nn::pia::common::InetAddress const&a0);
         void SetPrincipalId(unsigned long a0);
         void SetConnectionId(unsigned int a0);
         void SetServiceConnectionId(unsigned int a0);
@@ -494,279 +506,386 @@ struct transport
         void SetNatTypeFlag(unsigned char a0);
         void SetProbeRequestInitiation(bool a0);
         void SetPrivateAddressPreferred(bool a0);
+        void Serialize(unsigned char *a0, unsigned int *a1, unsigned int a2) const;
+        nn::pia::Result Deserialize(unsigned char const*a0);
+        static void Trace();
         u64 *Construct();
         static void Noop();
         s64 Destroy();
     };
-    struct StationLocationTable
+    /// Size 0x138.
+    class StationLocationTable
     {
-        u8 m_unk0[304];
-        s32 m_stationCount;
-        u8 m_unk134[4];
-        ~StationLocationTable();
-        nn_pia_Result Initialize(unsigned int a0);
-        s64 Finalize();
+    public:
+        s64 m_pVtbl; ///< 0x0
+        u8 m_unk8[256]; ///< 0x8
+        s64 m_localAddress; ///< 0x108
+        u8 m_unk110[32]; ///< 0x110
+        s32 m_stationCount; ///< 0x130
+        u8 m_unk134[4]; ///< 0x134
+
         void ClearStations();
         void Destroy();
-        nn_pia_Result Allocate(unsigned int stationCount);
+        nn::pia::Result Allocate(unsigned int stationCount);
         s64 Free();
-        void SetLocation(nn_pia_transport_StationLocation*a0);
-        void SetAddress(nn_pia_common_StationAddress*a0);
-        nn_pia_Result SetLocationByStation(long stationId, nn_pia_transport_StationLocation*location);
-        nn_pia_Result GetLocationByStation(long stationId, nn_pia_transport_StationLocation*location);
-        nn_pia_Result GetLocationByPrincipalId(long principalId, nn_pia_transport_StationLocation*location);
-        s64 GetStationByLocation(nn_pia_transport_StationLocation*a0);
-        s64 GetStationByPublicAddress(nn_pia_common_InetAddress*a0);
+        void SetLocation(nn::pia::transport::StationLocation *a0);
+        void SetAddress(nn::pia::common::StationAddress *a0);
+        nn::pia::Result SetLocationByStation(long stationId, nn::pia::transport::StationLocation *location);
+        nn::pia::Result GetLocationByStation(long stationId, nn::pia::transport::StationLocation *location);
+        nn::pia::Result GetLocationByPrincipalId(long principalId, nn::pia::transport::StationLocation *location);
+        s64 GetStationByLocation(nn::pia::transport::StationLocation *a0);
+        s64 GetStationByPublicAddress(nn::pia::common::InetAddress *a0);
         s64 GetStationByServiceConnectionId(int a0);
         s64 Reset();
         s64 Clear();
         StationLocationTable();
         void InitLists();
+        ~StationLocationTable();
+        nn::pia::Result Initialize(unsigned int a0);
+        s64 Finalize();
     };
-    struct StationManager
+    /// Size 0x8.
+    class StationManager
     {
-        s64 m_unk0;
-        nn_pia_transport_Station *ConnectStation(unsigned long stationId, int stationIndex);
-        s64 FindStationByAddress(nn_pia_common_StationAddress*a0);
-        s64 FindStationByInetAddress(nn_pia_common_InetAddress*a0);
+    public:
+        s64 m_vptr; ///< 0x0
+
         StationManager();
         s64 CreateProtocol();
-        nn_pia_Result GetStationAddress(nn_pia_common_StationAddress*a0, unsigned char a1) const;
+        nn::pia::transport::Station *ConnectStation(unsigned long stationId, int stationIndex);
+        s64 FindStationByAddress(nn::pia::common::StationAddress *a0);
+        s64 FindStationByInetAddress(nn::pia::common::InetAddress *a0);
+        nn::pia::Result GetStationAddress(nn::pia::common::StationAddress *a0, unsigned char a1) const;
         s64 GetValidStationNum() const;
         ReturnBuffer24 GetValidStationMask(char includeLocal);
         s64 GetProtocol();
     };
-    struct TransportThreadStream
+    /// Size 0x3B28.
+    class Transport
     {
-        void *m_vptr;
-        u8 m_header[40];
-        s32 m_streamId;
-        u8 m_payload[116];
-        s32 m_status;
-        s32 m_nexId;
-        u8 m_key[16];
-        void *m_pOwner;
-        ~TransportThreadStream();
-        static void Nop();
+    public:
+        s64 m_pSocket; ///< 0x8
+        u8 m_unk10[88]; ///< 0x10
+        s64 m_pSendQueue; ///< 0x68
+        s64 m_pRecvQueue; ///< 0x70
+        u8 m_unk78[15024]; ///< 0x78
+
+        virtual ~Transport();
+        static s64 CreateDefault();
+        static s64 Allocate(nn::pia::common::HeapManager *heapManager);
+        s64 GetStationEntry(long a0);
+        s64 GetStationFlags(long a0);
+        static u64 *FetchStationTables();
+        Transport();
+        nn::pia::Result Start(long a0, long a3, long a4, int a5);
+        s64 Clear();
+        ReturnBuffer24 *GetPendingFlags();
+        nn::pia::Result SetHeaderAndFlag(long header, char flag);
+        nn::pia::Result SendPacket(long a0, unsigned short a3, unsigned short a4, unsigned short a5, char a6);
+        nn::pia::Result Create();
+        nn::pia::Result Initialize(long *a0);
+        void Finalize();
+        nn::pia::Result Start();
+        nn::pia::Result Startup(long a0);
+        s64 Cleanup();
+        nn::pia::Result Restart(long a0);
+        nn::pia::common::TimeSpan *Update();
+        nn::pia::Result GetStationIndex(unsigned char *a0, long a1);
+        nn::pia::Result GetStationResult(unsigned long *a0, unsigned int a1);
+        nn::pia::Result SetResult(nn::pia::Result *a0);
+        s64 GetPacketInput();
+        u64 *NoticeStationUpdated();
+        s64 GetStationManager() const;
+        s64 GetNetworkFactory();
+        nn::pia::Result GetStationTables(unsigned int *a0, unsigned int *a1, unsigned int *a2, unsigned int *a3);
+        s64 ClearStationTables();
+        s64 GetStationLocationTable() const;
+        s64 GetMonitoringData();
+        s64 GetThreadStreamManager();
+        nn::pia::Result ResetSendIds();
+        s64 InitBase();
+        static nn::pia::Result Prepare();
+        nn::pia::Result StartMonitoring();
+        nn::pia::Result Sample();
+        nn::pia::Result RefreshStationTables();
+    };
+    /// Size 0xC8.
+    class TransportThreadStream
+    {
+    public:
+        void *m_vptr; ///< 0x0
+        u8 m_header[40]; ///< 0x8
+        s32 m_streamId; ///< 0x30
+        u8 m_payload[116]; ///< 0x34
+        s32 m_status; ///< 0xA8
+        s32 m_nexId; ///< 0xAC
+        u8 m_key[16]; ///< 0xB0
+        void *m_pOwner; ///< 0xC0
+
         static s64 ResetCounters(unsigned long a0);
         static s64 ClearCounters(unsigned long a0);
         void Destroy();
-        nn_pia_transport_TransportThreadStream *SetNexStreamId();
+        nn::pia::transport::TransportThreadStream *SetNexStreamId();
+        static void Nop();
         void InitLists();
         u64 *InitBuffers(unsigned int a0, int a1);
         void ReleaseBuffers();
         void ReleaseQueuedNodes();
-        nn_pia_Result Send(long a0);
-        s64 GetSendDelay(nn_pia_common_InetAddress*a0);
-        nn_pia_Result Update();
+        nn::pia::Result Send(long a0);
+        s64 GetSendDelay(nn::pia::common::InetAddress *a0);
+        nn::pia::Result Update();
         TransportThreadStream();
-        s64 ThreadFunc(pead_Thread*a0, long a1);
-        nn_pia_Result Start(long a0, int a1, unsigned short a2, unsigned int a3, int a4, char a5);
+        s64 ThreadFunc(pead::Thread *a0, long a1);
+        ~TransportThreadStream();
+        nn::pia::Result Start(long a0, int a1, unsigned short a2, unsigned int a3, int a4, char a5);
         s64 Shutdown();
-        nn_pia_Result Startup();
+        nn::pia::Result Startup();
         s64 Cleanup();
         void GetLastResult() const;
-        bool ShouldDropPacket(nn_pia_common_InetAddress*a0);
+        bool ShouldDropPacket(nn::pia::common::InetAddress *a0);
     };
-    struct ProcessConnectionRequestJob
+    /// Size 0x88.
+    class ProcessConnectionRequestJob
     {
-        s64 m_unk0;
-        u8 m_unk8[40];
-        s64 m_unk30;
-        s64 m_unk38;
-        s64 m_unk40;
-        u8 m_unk48[16];
-        s64 m_unk58;
-        u8 m_unk60[4];
-        s32 m_unk64;
-        s64 m_unk68;
-        s64 m_unk70;
-        u8 m_unk78;
-        u8 m_unk79[7];
-        s64 m_unk80;
-        u64 *MakeConnectionResponseMessage(unsigned char*a0, unsigned int*a1, long a2, int a3, char a4);
-        s64 StartSendConnectionResponse(unsigned long*a0, int a1);
+    public:
+        s64 m_vptr; ///< 0x0
+        u8 m_unk8[40]; ///< 0x8
+        s64 m_pStateTable; ///< 0x30
+        s64 m_pContext; ///< 0x38
+        s64 m_stateName; ///< 0x40
+        u8 m_unk48[16]; ///< 0x48
+        s64 m_deadlineTick; ///< 0x58
+        u8 m_unk60[4]; ///< 0x60
+        s32 m_resendId; ///< 0x64
+        s64 m_pStation; ///< 0x68
+        s64 m_pAsyncContext; ///< 0x70
+        u8 m_isResponseSent; ///< 0x78
+        u8 m_unk79[7]; ///< 0x79
+        s64 m_messageId; ///< 0x80
+
+        u64 *MakeConnectionResponseMessage(unsigned char *a0, unsigned int *a1, long a2, int a3, char a4);
+        s64 StartSendConnectionResponse(unsigned long *a0, int a1);
         s64 SendConnectionResponse();
         s64 ResendConnectionResponse();
-        s64 StartSendConnectionResponseForRelay(unsigned long*a0, int a1);
+        s64 StartSendConnectionResponseForRelay(unsigned long *a0, int a1);
         s64 Cleanup();
     };
-    struct ReceivedMessageAccessor
+    /// Size 0xF8.
+    class NetworkEmulationProtocol
     {
-        s64 m_unk0;
-        s32 m_unk8;
-        u8 m_unkc[4];
-        s64 m_unk10;
+    public:
+        u8 m_unk8[240]; ///< 0x8
+
+        virtual ~NetworkEmulationProtocol();
+        virtual void Trace(nn::pia::common::TraceFlag const&a0) const;
+        virtual void GetProtocolId();
+        virtual void vf4() = 0;
+        virtual void vf5() = 0;
+        virtual void Startup();
+        virtual void ResetStationAddressFlag();
+        virtual void StartupWithStationAddress();
+        virtual void CleanupWithStationAddress();
+        virtual void Nop();
+        virtual void SetEventData();
+        static s64 Create();
+        static s64 Destroy();
+        static s64 CreateOnHeap(nn::pia::common::HeapManager *a1);
+        void *DestroyObject();
+        NetworkEmulationProtocol();
+    };
+    /// Size 0x18.
+    class ReceivedMessageAccessor
+    {
+    public:
+        s64 m_pData; ///< 0x0
+        s32 m_messageType; ///< 0x8
+        u8 m_unkc[4]; ///< 0xC
+        s64 m_senderId; ///< 0x10
+
         void Parse(long a0, unsigned int a1);
         s64 GetStation();
     };
-    struct ReliableSlidingWindow
+    /// Size 0x790.
+    class ReliableSlidingWindow
     {
-        struct ReceiveBuffer;
-        typedef ReceiveBuffer nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer;
-        struct MessageHeader;
-        typedef MessageHeader nn_pia_transport_ReliableSlidingWindow_MessageHeader;
-        struct ReceiveBuffer
+    public:
+        class ReceiveBuffer;
+        class MessageHeader;
+        /// Size 0x20.
+        class ReceiveBuffer
         {
-            u8 m_unk0[8];
-            s64 m_unk8;
-            u16 m_unk10;
-            u8 m_unk12[2];
-            s32 m_unk14;
-            u16 m_unk18;
-            u16 m_unk1a;
-            u16 m_unk1c;
-            u8 m_unk1e[2];
-            nn_pia_Result Initialize(unsigned short count);
-            nn_pia_Result GetMinReceiveSequenceId(unsigned short*a0);
+        public:
+            u8 m_unk0[8]; ///< 0x0
+            s64 m_pSlots; ///< 0x8
+            u16 m_limit; ///< 0x10
+            u8 m_unk12[2]; ///< 0x12
+            s32 m_head; ///< 0x14
+            u16 m_packetCount; ///< 0x18
+            u16 m_slotCount; ///< 0x1A
+            u16 m_capacity; ///< 0x1C
+            u8 m_unk1e[2]; ///< 0x1E
+
+            nn::pia::Result Initialize(unsigned short count);
+            nn::pia::Result GetMinReceiveSequenceId(unsigned short *a0);
         };
-        struct MessageHeader
+        class MessageHeader
         {
+        public:
             // layout unknown: no IDB struct
-            nn_pia_Result Serialize(unsigned char*buffer, unsigned int*size, unsigned int capacity);
-            nn_pia_Result Deserialize(long a0, unsigned int a1);
+            nn::pia::Result Serialize(unsigned char *buffer, unsigned int *size, unsigned int capacity);
+            nn::pia::Result Deserialize(long a0, unsigned int a1);
             u64 *Destroy();
             s64 GetSerializedSize() const;
             MessageHeader();
             s64 GetEntriesSize();
-            nn_pia_Result Deserialize(unsigned char*a0, unsigned int a1);
+            nn::pia::Result Deserialize(unsigned char *a0, unsigned int a1);
             ~MessageHeader();
         };
-        s64 m_unk0;
-        u8 m_unk8[24];
-        s64 m_unk20;
-        u16 m_unk28;
-        u8 m_unk2a[2];
-        s32 m_unk2c;
-        u16 m_unk30;
-        u16 m_unk32;
-        u8 m_unk34[2];
-        u8 m_unk36;
-        u8 m_unk37[1801];
-        s64 m_unk740;
-        s32 m_unk748;
-        u16 m_unk74c;
-        u8 m_unk74e[2];
-        s64 m_unk750;
-        u8 m_unk758[8];
-        u16 m_unk760;
-        u8 m_unk762[14];
-        s64 m_unk770;
-        u8 m_unk778;
-        u8 m_unk779;
-        u8 m_unk77a[6];
-        s64 m_unk780;
-        s64 m_unk788;
-        ~ReliableSlidingWindow();
-        void Destroy();
-        static s64 Clear(unsigned long a0);
-        nn_pia_Result Reset();
-        s64 GetFirstSlot();
-        void Trace(nn_pia_common_TraceFlag const&a0) const;
-        static s64 IsReady();
-        s64 GetPayloadBuffer();
-        s64 GetHeader();
-        s64 GetSlotState(long a0, long a1, long a2);
-        nn_pia_Result Send(unsigned int*a0, long a1, int*a2, unsigned int a3, char a4);
-        nn_pia_Result MakeAckBitmap(nn_pia_Result*retstr, nn_pia_transport_ReliableProtocol*pProtocol, unsigned int a4);
-        nn_pia_Result ReceivePacket(long a0, unsigned short*a1, unsigned int a2);
+        s64 m_vptr; ///< 0x0
+        u8 m_unk8[24]; ///< 0x8
+        s64 m_ackId; ///< 0x20
+        u16 m_sendSeq; ///< 0x28
+        u8 m_unk2a[2]; ///< 0x2A
+        s32 m_windowBase; ///< 0x2C
+        u16 m_recvSeq; ///< 0x30
+        u16 m_ackSeq; ///< 0x32
+        u8 m_unk34[2]; ///< 0x34
+        u8 m_flags; ///< 0x36
+        u8 m_unk37[1801]; ///< 0x37
+        s64 m_pReceiveBuffer; ///< 0x740
+        s32 m_protocolId; ///< 0x748
+        u16 m_windowSize; ///< 0x74C
+        u8 m_unk74e[2]; ///< 0x74E
+        s64 m_pAckMessage; ///< 0x750
+        u8 m_unk758[8]; ///< 0x758
+        u16 m_fragmentSize; ///< 0x760
+        u8 m_unk762[14]; ///< 0x762
+        s64 m_baseTime; ///< 0x770
+        u8 m_lowWatermark; ///< 0x778
+        u8 m_highWatermark; ///< 0x779
+        u8 m_unk77a[6]; ///< 0x77A
+        s64 m_retransmitTimeout; ///< 0x780
+        s64 m_pOwner; ///< 0x788
+
         s64 GetIndexedResendTime(unsigned char a0);
         ReliableSlidingWindow();
-        nn_pia_Result Initialize(unsigned short receiveCount, unsigned short sendCount, int protocolId);
+        ~ReliableSlidingWindow();
+        static s64 Clear(unsigned long a0);
+        void Destroy();
+        nn::pia::Result Initialize(unsigned short receiveCount, unsigned short sendCount, int protocolId);
+        nn::pia::Result Reset();
         static s64 ResetCounters(unsigned long a0);
         static s64 SetPayload(unsigned long a0, long a1, long a2, long a3, char a4);
-        nn_pia_Result Enqueue(long a0, unsigned int a1, int a2);
-        nn_pia_Result Release(long a0, unsigned int a1, char a2);
+        nn::pia::Result Enqueue(long a0, unsigned int a1, int a2);
+        nn::pia::Result Release(long a0, unsigned int a1, char a2);
         static s64 AdvanceSequence(unsigned long a0);
         bool IsEmpty();
         bool HasAnyStation();
-        bool HasStation(void*pStation);
-        nn_pia_Result ReceivePacket(long a0);
+        bool HasStation(void *pStation);
+        nn::pia::Result ReceivePacket(long a0);
         s64 ReceiveSyncPacket(long a0, unsigned int a1);
-        nn_pia_Result ReceiveDataPacket(long a0, long a1, unsigned int a2);
-        nn_pia_Result Dispatch(unsigned int*a0, unsigned int a1);
+        nn::pia::Result ReceiveDataPacket(long a0, long a1, unsigned int a2);
+        nn::pia::Result Dispatch(unsigned int *a0, unsigned int a1);
         s64 GetResendTime();
-        nn_pia_Result SendAck(void*buffer, unsigned int*size, unsigned int capacity);
-        nn_pia_Result SendNack(void*buffer, unsigned int*size, unsigned int capacity);
-        nn_pia_Result Receive(unsigned long*a0, char*a1, unsigned int*a2, unsigned int a3);
-        nn_pia_Result SendToAllStations(long a0, unsigned int a1, long a2, char a3);
-        nn_pia_Result Send(unsigned int*a0, unsigned char*a1, unsigned int a2, unsigned short*a3, char a4);
+        nn::pia::Result SendAck(void *buffer, unsigned int *size, unsigned int capacity);
+        nn::pia::Result SendNack(void *buffer, unsigned int *size, unsigned int capacity);
+        nn::pia::Result Receive(unsigned long *a0, char *a1, unsigned int *a2, unsigned int a3);
+        nn::pia::Result SendToAllStations(long a0, unsigned int a1, long a2, char a3);
+        nn::pia::Result Send(unsigned int *a0, unsigned char *a1, unsigned int a2, unsigned short *a3, char a4);
         bool IsAbleToSend(unsigned int size);
-        static s64 ProcessAck(unsigned long a0, unsigned char a1, unsigned short a2, unsigned int*a3);
+        s64 GetFirstSlot();
+        s64 GetPayloadBuffer();
+        s64 GetHeader();
+        s64 GetSlotState(long a0, long a1, long a2);
+        nn::pia::Result Send(unsigned int *a0, long a1, int *a2, unsigned int a3, char a4);
+        nn::pia::Result MakeAckBitmap(nn::pia::Result *retstr, nn::pia::transport::ReliableProtocol *pProtocol, unsigned int a4);
+        nn::pia::Result ReceivePacket(long a0, unsigned short *a1, unsigned int a2);
+        static s64 ProcessAck(unsigned long a0, unsigned char a1, unsigned short a2, unsigned int *a3);
+        void Trace(nn::pia::common::TraceFlag const&a0) const;
         s64 GetReceiveBufferCount();
         u16 GetBufferedCount(unsigned int a0);
         s64 HasReceivedMessage();
         s64 UpdateReceiveWindow();
         s64 AdvanceReceiveWindow();
+        static s64 IsReady();
         s64 ClearCount(unsigned long a0);
         u64 Reset(unsigned long a0);
         u64 ResetSequence(unsigned long a0);
-        nn_pia_Result WriteAckBlocks(unsigned char*a3, unsigned char*a3_out, unsigned int*a4, unsigned int a5);
+        nn::pia::Result WriteAckBlocks(unsigned char *a3, unsigned char *a3_out, unsigned int *a4, unsigned int a5);
     };
-    typedef ReliableSlidingWindow::ReceiveBuffer nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer;
-    typedef ReliableSlidingWindow::MessageHeader nn_pia_transport_ReliableSlidingWindow_MessageHeader;
+    /// Size 0x4B0.
     struct IdentificationInfo
     {
-        u8 m_unk0[288];
-        s64 m_unk120;
-        u8 m_unk128[120];
-        s64 m_unk1a0;
-        u8 m_unk1a8[120];
-        s64 m_unk220;
-        u8 m_unk228[120];
-        s64 m_unk2a0;
-        u8 m_unk2a8[120];
-        s64 m_unk320;
-        u8 m_unk328[80];
-        s64 m_unk378;
-        u8 m_unk380[80];
-        s64 m_unk3d0;
-        u8 m_unk3d8[80];
-        s64 m_unk428;
-        u8 m_unk430[80];
-        u8 m_unk480;
-        u8 m_unk481;
-        u8 m_unk482;
-        u8 m_unk483;
-        u8 m_unk484;
-        u8 m_unk485;
-        u8 m_unk486;
-        u8 m_unk487[1];
-        s32 m_unk488;
-        u8 m_unk48c[4];
-        s64 m_unk490;
-        s64 m_unk498;
-        s64 m_unk4a0;
-        s64 m_unk4a8;
+        u8 m_unk0[288]; ///< 0x0
+        s64 m_pDeviceName; ///< 0x120
+        u8 m_unk128[120]; ///< 0x128
+        s64 m_pDeviceSerial; ///< 0x1A0
+        u8 m_unk1a8[120]; ///< 0x1A8
+        s64 m_pHardwareModel; ///< 0x220
+        u8 m_unk228[120]; ///< 0x228
+        s64 m_pFirmwareVersion; ///< 0x2A0
+        u8 m_unk2a8[120]; ///< 0x2A8
+        s64 m_pLocaleName; ///< 0x320
+        u8 m_unk328[80]; ///< 0x328
+        s64 m_pRegionName; ///< 0x378
+        u8 m_unk380[80]; ///< 0x380
+        s64 m_pTimeZoneName; ///< 0x3D0
+        u8 m_unk3d8[80]; ///< 0x3D8
+        s64 m_pNetworkName; ///< 0x428
+        u8 m_unk430[80]; ///< 0x430
+        u8 m_regionCode; ///< 0x480
+        u8 m_languageCode; ///< 0x481
+        u8 m_countryCode; ///< 0x482
+        u8 m_isDevelopmentUnit; ///< 0x483
+        u8 m_isWirelessAvailable; ///< 0x484
+        u8 m_isSupported; ///< 0x485
+        u8 m_isNetworkEnabled; ///< 0x486
+        u8 m_unk487[1]; ///< 0x487
+        s32 m_hardwareRevision; ///< 0x488
+        u8 m_unk48c[4]; ///< 0x48C
+        s64 m_deviceId; ///< 0x490
+        s64 m_principalId; ///< 0x498
+        s64 m_titleId; ///< 0x4A0
+        s64 m_programId; ///< 0x4A8
     };
-    struct PacketAnalysisData
+    /// Size 0xC30.
+    class PacketAnalysisData
     {
-        u8 m_unk0[3072];
-        s32 m_unkc00;
-        s32 m_unkc04;
-        u8 m_unkc08[32];
-        s32 m_unkc28;
-        s32 m_unkc2c;
+    public:
+        u8 m_unk0[2]; ///< 0x0
+        s8 m_isValid; ///< 0x2
+        u8 m_unk3[1]; ///< 0x3
+        s32 m_lossNum; ///< 0x4
+        s32 m_recvNum; ///< 0x8
+        u8 m_unkc[3060]; ///< 0xC
+        s32 m_packetCount; ///< 0xC00
+        s32 m_durationMs; ///< 0xC04
+        u8 m_unkc08[32]; ///< 0xC08
+        s32 m_firstSequenceId; ///< 0xC28
+        s32 m_lastSequenceId; ///< 0xC2C
+
         static void Noop();
         static void Trace();
         static void TraceError();
         s64 Print(bool a0) const;
     };
+    /// Size 0x10.
     struct ProtocolEvent
     {
-        s32 m_unk0;
-        u8 m_unk4[4];
-        s64 m_unk8;
+        s32 m_eventType; ///< 0x0
+        u8 m_unk4[4]; ///< 0x4
+        s64 m_stationId; ///< 0x8
     };
-    struct ThreadStreamManager
+    /// Size 0x28.
+    class ThreadStreamManager
     {
-        s64 m_unk0;
-        s64 m_unk8;
-        s64 m_unk10;
-        s64 m_unk18;
-        s64 m_unk20;
-        ~ThreadStreamManager();
-        void Destroy();
+    public:
+        s64 m_vptr; ///< 0x0
+        s64 m_pPacketInput; ///< 0x8
+        s64 m_pPacketOutput; ///< 0x10
+        s64 m_pSendStream; ///< 0x18
+        s64 m_pReceiveStream; ///< 0x20
+
         s64 GetStreamCount(long a0, long a1);
         void ReleaseStream(long a0);
         s64 ResolveStream();
@@ -775,71 +894,35 @@ struct transport
         s64 FindStreamByIndex(int a0);
         s64 FindStreamByChannel(unsigned char a0);
         s64 FindStreamByMode(unsigned char a0);
-        ThreadStreamManager(nn_pia_transport_NetworkFactory*a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, bool a5);
-        nn_pia_Result Startup();
-        nn_pia_transport_TransportThreadStream *CleanupStreams();
+        ThreadStreamManager(nn::pia::transport::NetworkFactory *a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, bool a5);
+        ~ThreadStreamManager();
+        void Destroy();
+        nn::pia::Result Startup();
+        nn::pia::transport::TransportThreadStream *CleanupStreams();
     };
-    struct ProtocolId
+    /// Size 0x108.
+    class DataProtocol
     {
-        // layout unknown: no IDB struct
-        s64 GetProtocolName(nn_pia_transport_ProtocolId a0);
+    public:
+        u8 m_unk8[256]; ///< 0x8
+
+        virtual ~DataProtocol();
+        static s64 Create(nn::pia::common::HeapManager *heapManager);
+        DataProtocol();
+        s64 Finalize();
+        s64 Reset();
     };
-    struct NetworkEmulationProtocol
+    class ProtocolId
     {
+    public:
         // layout unknown: no IDB struct
-        static s64 Create();
-        static s64 Destroy();
-        static s64 CreateOnHeap(nn_pia_common_HeapManager*a1);
-        void *DestroyObject();
-        NetworkEmulationProtocol();
-        ~NetworkEmulationProtocol();
-        void Trace(nn_pia_common_TraceFlag const&a0) const;
+        s64 GetProtocolName(nn::pia::transport::ProtocolId a0);
     };
-    struct Transport
+    class PacketStream
     {
+    public:
         // layout unknown: no IDB struct
-        static s64 CreateDefault();
-        static s64 Allocate(nn_pia_common_HeapManager*heapManager);
-        s64 GetStationEntry(long a0);
-        s64 GetStationFlags(long a0);
-        static u64 *FetchStationTables();
-        Transport();
-        nn_pia_Result Start(long a0, long a3, long a4, int a5);
-        s64 Clear();
-        ReturnBuffer24 *GetPendingFlags();
-        ReturnBuffer24 *SetHeaderAndFlag(long a0, char flag);
-        nn_pia_Result SendPacket(long a0, unsigned short a3, unsigned short a4, unsigned short a5, char a6);
-        nn_pia_Result Create();
-        nn_pia_Result Initialize(long*a0);
-        void Finalize();
-        nn_pia_Result Start();
-        nn_pia_Result Startup(long a0);
-        s64 Cleanup();
-        nn_pia_Result Restart(long a0);
-        nn_pia_common_TimeSpan *Update();
-        nn_pia_Result GetStationIndex(unsigned char*a0, long a1);
-        nn_pia_Result GetStationResult(unsigned long*a0, unsigned int a1);
-        nn_pia_Result SetResult(nn_pia_Result*a0);
-        s64 GetPacketInput();
-        u64 *NoticeStationUpdated();
-        s64 GetStationManager() const;
-        s64 GetNetworkFactory();
-        nn_pia_Result GetStationTables(unsigned int*a0, unsigned int*a1, unsigned int*a2, unsigned int*a3);
-        s64 ClearStationTables();
-        s64 GetStationLocationTable() const;
-        s64 GetMonitoringData();
-        s64 GetThreadStreamManager();
-        nn_pia_Result ResetSendIds();
-        s64 InitBase();
-        static nn_pia_Result Prepare();
-        nn_pia_Result StartMonitoring();
-        nn_pia_Result Sample();
-        nn_pia_Result RefreshStationTables();
-    };
-    struct PacketStream
-    {
-        // layout unknown: no IDB struct
-        nn_pia_Result Initialize(unsigned short a0);
+        nn::pia::Result Initialize(unsigned short a0);
         s64 Acquire();
         s64 GetPacket(unsigned int a0);
         s64 Get(unsigned int a0);
@@ -849,16 +932,17 @@ struct transport
         PacketStream();
         void Unreachable();
         void *ReleaseAll();
-        nn_pia_Result SetHeaderAndFlag(nn_pia_common_Packet_Header*header, char flag);
-        nn_pia_Result SetHeader(nn_pia_common_Packet_Header*header);
+        nn::pia::Result SetHeaderAndFlag(nn::pia::common::Packet::Header *header, char flag);
+        nn::pia::Result SetHeader(nn::pia::common::Packet::Header *header);
         void *ResetHeader();
         void *Init(char const*name, int priority);
         void Finalize();
         s64 ClearPending();
-        static u32 *GetReceivedMessages(unsigned int*a0, unsigned int*a1);
+        static u32 *GetReceivedMessages(unsigned int *a0, unsigned int *a1);
     };
-    struct AnalysisPrinter
+    class AnalysisPrinter
     {
+    public:
         // layout unknown: no IDB struct
         ~AnalysisPrinter();
         s64 Destroy();
@@ -866,20 +950,22 @@ struct transport
         static void Flush();
         s64 Write(char const*a0, ...);
     };
-    struct StationProtocol
+    class StationProtocol
     {
+    public:
         // layout unknown: no IDB struct
         static void Noop();
         StationProtocol();
         void Destroy();
-        nn_pia_Result Initialize(unsigned short count, short timeout);
+        nn::pia::Result Initialize(unsigned short count, short timeout);
         ~StationProtocol();
-        nn_pia_Result ValidateLocation(unsigned long*a0);
+        nn::pia::Result ValidateLocation(unsigned long *a0);
     };
-    struct SequenceIdController
+    class SequenceIdController
     {
+    public:
         // layout unknown: no IDB struct
-        static nn_pia_Result Create();
+        static nn::pia::Result Create();
         void Reset();
         SequenceIdController();
         ~SequenceIdController();
@@ -887,31 +973,26 @@ struct transport
         void Trace(unsigned long a0) const;
         void ResetAddress();
         s64 GetHeaderSize();
-        nn_pia_Result *Serialize(unsigned char*a0, unsigned int*a1, unsigned int a2);
+        nn::pia::Result *Serialize(unsigned char *a0, unsigned int *a1, unsigned int a2);
     };
-    struct Message
+    class Message
     {
+    public:
         // layout unknown: no IDB struct
         ~Message();
-        nn_pia_Result Serialize(long a0, unsigned int*a1, unsigned int a2);
-        nn_pia_Result Deserialize(void const*a0, unsigned int a1);
+        nn::pia::Result Serialize(long a0, unsigned int *a1, unsigned int a2);
+        nn::pia::Result Deserialize(void const*a0, unsigned int a1);
         s64 GetSerializedSize();
     };
-    struct DataProtocol
+    class MeshDataProtocol
     {
-        // layout unknown: no IDB struct
-        static s64 Create(nn_pia_common_HeapManager*heapManager);
-        DataProtocol();
-        s64 Finalize();
-        s64 Reset();
-    };
-    struct MeshDataProtocol
-    {
+    public:
         // layout unknown: no IDB struct
         MeshDataProtocol();
     };
-    struct TransportData
+    class TransportData
     {
+    public:
         // layout unknown: no IDB struct
         static s64 Finalize();
         s64 Delete();
@@ -919,23 +1000,26 @@ struct transport
         static void Noop();
         static void Cleanup();
     };
-    struct ResendTimer
+    class ResendTimer
     {
+    public:
         // layout unknown: no IDB struct
         ResendTimer();
     };
-    struct AnalysisPrinterBase
+    class AnalysisPrinterBase
     {
+    public:
         // layout unknown: no IDB struct
         ~AnalysisPrinterBase();
     };
-    struct PacketInfo
+    class PacketInfo
     {
+    public:
         // layout unknown: no IDB struct
         PacketInfo();
     };
     static s64 CleanupStationJobs();
-    void Destroy(void*a0);
+    void Destroy(void *a0);
     s64 GetStationInfo(long a0);
     s64 GetStationState(long a0);
     s64 ValidateStationStatus(long a0);
@@ -943,309 +1027,300 @@ struct transport
     static void NopStub();
     s64 Delete();
     static void NoOp();
-    static nn_pia_Result MakeErrorResult();
+    static nn::pia::Result MakeErrorResult();
     static s64 GetProtocolBit(unsigned short a0);
     static void FinalizeProtocols();
-    static nn_pia_Result SendMonitoringDataIfActive(nn_pia_common_InetAddress*a0, unsigned char*a1, unsigned int a2);
+    static nn::pia::Result SendMonitoringDataIfActive(nn::pia::common::InetAddress *a0, unsigned char *a1, unsigned int a2);
     static s64 ShutdownStationLocationTable();
-    static nn_pia_Result Initialize();
+    static nn::pia::Result Initialize();
     static void Finalize();
-    static nn_pia_Result ReleaseHeap(nn_pia_ModuleType moduleType);
-    static nn_pia_Result SetModuleHeap(nn_pia_ModuleType a0);
+    static nn::pia::Result ReleaseHeap(nn::pia::ModuleType moduleType);
+    static nn::pia::Result SetModuleHeap(nn::pia::ModuleType a0);
     static s64 IsCreated();
     static s64 IsInitialized();
     static void ReferVersionString();
-    static ReturnBuffer24 GetTimedOutStationMask(int*a0, long a1, unsigned long*a2);
-    nn_pia_Result CollectStationStatistics();
+    static ReturnBuffer24 GetTimedOutStationMask(int *a0, long a1, unsigned long *a2);
+    nn::pia::Result CollectStationStatistics();
     s64 PrintConnectionInfo();
     bool IsStationOnline();
     bool IsStationOnlineByAddress();
     static void EmptyCallback();
 };
 } }
-typedef nn::pia::transport::NetworkFactory nn_pia_transport_NetworkFactory;
-typedef nn::pia::transport::ReliableProtocol nn_pia_transport_ReliableProtocol;
-typedef nn::pia::transport::ProtocolManager nn_pia_transport_ProtocolManager;
-typedef nn::pia::transport::ConnectStationJob nn_pia_transport_ConnectStationJob;
-typedef nn::pia::transport::DisconnectStationJob nn_pia_transport_DisconnectStationJob;
-typedef nn::pia::transport::IdentificationInfoTable nn_pia_transport_IdentificationInfoTable;
-typedef nn::pia::transport::MonitoringDataProtocol nn_pia_transport_MonitoringDataProtocol;
-typedef nn::pia::transport::Protocol nn_pia_transport_Protocol;
-typedef nn::pia::transport::ProtocolMessageReader nn_pia_transport_ProtocolMessageReader;
-typedef nn::pia::transport::ReceiveThreadStream nn_pia_transport_ReceiveThreadStream;
-typedef nn::pia::transport::RttProtocol nn_pia_transport_RttProtocol;
-typedef nn::pia::transport::RttProtocol::Data nn_pia_transport_RttProtocol_Data;
-typedef nn::pia::transport::SendThreadStream nn_pia_transport_SendThreadStream;
-typedef nn::pia::transport::Station nn_pia_transport_Station;
-typedef nn::pia::transport::Station::IdentificationToken nn_pia_transport_Station_IdentificationToken;
-typedef nn::pia::transport::StationLocation nn_pia_transport_StationLocation;
-typedef nn::pia::transport::StationLocationTable nn_pia_transport_StationLocationTable;
-typedef nn::pia::transport::StationManager nn_pia_transport_StationManager;
-typedef nn::pia::transport::TransportThreadStream nn_pia_transport_TransportThreadStream;
-typedef nn::pia::transport::ProcessConnectionRequestJob nn_pia_transport_ProcessConnectionRequestJob;
-typedef nn::pia::transport::ReceivedMessageAccessor nn_pia_transport_ReceivedMessageAccessor;
-typedef nn::pia::transport::ReliableSlidingWindow nn_pia_transport_ReliableSlidingWindow;
-typedef nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer;
-typedef nn::pia::transport::ReliableSlidingWindow::MessageHeader nn_pia_transport_ReliableSlidingWindow_MessageHeader;
-typedef nn::pia::transport::IdentificationInfo nn_pia_transport_IdentificationInfo;
-typedef nn::pia::transport::PacketAnalysisData nn_pia_transport_PacketAnalysisData;
-typedef nn::pia::transport::ProtocolEvent nn_pia_transport_ProtocolEvent;
-typedef nn::pia::transport::ThreadStreamManager nn_pia_transport_ThreadStreamManager;
-typedef nn::pia::transport::ProtocolId nn_pia_transport_ProtocolId;
-typedef nn::pia::transport::NetworkEmulationProtocol nn_pia_transport_NetworkEmulationProtocol;
-typedef nn::pia::transport::Transport nn_pia_transport_Transport;
-typedef nn::pia::transport::PacketStream nn_pia_transport_PacketStream;
-typedef nn::pia::transport::AnalysisPrinter nn_pia_transport_AnalysisPrinter;
-typedef nn::pia::transport::StationProtocol nn_pia_transport_StationProtocol;
-typedef nn::pia::transport::SequenceIdController nn_pia_transport_SequenceIdController;
-typedef nn::pia::transport::Message nn_pia_transport_Message;
-typedef nn::pia::transport::DataProtocol nn_pia_transport_DataProtocol;
-typedef nn::pia::transport::MeshDataProtocol nn_pia_transport_MeshDataProtocol;
-typedef nn::pia::transport::TransportData nn_pia_transport_TransportData;
-typedef nn::pia::transport::ResendTimer nn_pia_transport_ResendTimer;
-typedef nn::pia::transport::AnalysisPrinterBase nn_pia_transport_AnalysisPrinterBase;
-typedef nn::pia::transport::PacketInfo nn_pia_transport_PacketInfo;
-typedef nn::pia::transport::StationConnectionInfo nn_pia_transport_StationConnectionInfo;
-typedef nn::pia::transport::StationIdTable nn_pia_transport_StationIdTable;
-typedef nn::pia::transport::PacketWriter nn_pia_transport_PacketWriter;
-typedef nn::pia::transport::PacketReader nn_pia_transport_PacketReader;
-SIZE_ASSERT(nn_pia_transport_NetworkFactory, 8);
-OFFSET_ASSERT(nn_pia_transport_NetworkFactory, m_pVtable, 0);
-SIZE_ASSERT(nn_pia_transport_ReliableProtocol, 320);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk11e, 286);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk120, 288);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk128, 296);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk130, 304);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk134, 308);
-OFFSET_ASSERT(nn_pia_transport_ReliableProtocol, m_unk138, 312);
-SIZE_ASSERT(nn_pia_transport_ProtocolManager, 48);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk20, 32);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk24, 36);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk28, 40);
-OFFSET_ASSERT(nn_pia_transport_ProtocolManager, m_unk29, 41);
-SIZE_ASSERT(nn_pia_transport_ConnectStationJob, 144);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk64, 100);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk70, 112);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk78, 120);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk79, 121);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk80, 128);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk88, 136);
-OFFSET_ASSERT(nn_pia_transport_ConnectStationJob, m_unk8c, 140);
-SIZE_ASSERT(nn_pia_transport_DisconnectStationJob, 128);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk64, 100);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk70, 112);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk7c, 124);
-OFFSET_ASSERT(nn_pia_transport_DisconnectStationJob, m_unk7d, 125);
-SIZE_ASSERT(nn_pia_transport_IdentificationInfoTable, 1216);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfoTable, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfoTable, m_unk4b8, 1208);
-SIZE_ASSERT(nn_pia_transport_MonitoringDataProtocol, 288);
-OFFSET_ASSERT(nn_pia_transport_MonitoringDataProtocol, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_MonitoringDataProtocol, m_unk11d, 285);
-OFFSET_ASSERT(nn_pia_transport_MonitoringDataProtocol, m_unk11e, 286);
-SIZE_ASSERT(nn_pia_transport_Protocol, 288);
-OFFSET_ASSERT(nn_pia_transport_Protocol, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_Protocol, m_unkf8, 248);
-OFFSET_ASSERT(nn_pia_transport_Protocol, m_unkfc, 252);
-OFFSET_ASSERT(nn_pia_transport_Protocol, m_unk11c, 284);
-OFFSET_ASSERT(nn_pia_transport_Protocol, m_unk11d, 285);
-SIZE_ASSERT(nn_pia_transport_ProtocolMessageReader, 48);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk28, 40);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk29, 41);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk2a, 42);
-OFFSET_ASSERT(nn_pia_transport_ProtocolMessageReader, m_unk2c, 44);
-SIZE_ASSERT(nn_pia_transport_ReceiveThreadStream, 1264);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unkc0, 192);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unkc8, 200);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unk4d8, 1240);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unk4e0, 1248);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unk4e4, 1252);
-OFFSET_ASSERT(nn_pia_transport_ReceiveThreadStream, m_unk4e8, 1256);
-SIZE_ASSERT(nn_pia_transport_RttProtocol_Data, 32);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_flags, 8);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_unk9, 9);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_timestamp, 16);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_sequenceId, 24);
-OFFSET_ASSERT(nn_pia_transport_RttProtocol_Data, m_unk1c, 28);
-SIZE_ASSERT(nn_pia_transport_SendThreadStream, 1264);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unkc0, 192);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unkc8, 200);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unk4d8, 1240);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unk4e0, 1248);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unk4e4, 1252);
-OFFSET_ASSERT(nn_pia_transport_SendThreadStream, m_unk4e8, 1256);
-SIZE_ASSERT(nn_pia_transport_Station, 192);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk39, 57);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk4c, 76);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk50, 80);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unka8, 168);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unkb0, 176);
-OFFSET_ASSERT(nn_pia_transport_Station, m_unkb8, 184);
-SIZE_ASSERT(nn_pia_transport_StationLocation, 128);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_vptr, 0);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk62, 98);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_principalId, 104);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk70, 112);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk74, 116);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk78, 120);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk79, 121);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk7a, 122);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk7b, 123);
-OFFSET_ASSERT(nn_pia_transport_StationLocation, m_unk7c, 124);
-SIZE_ASSERT(nn_pia_transport_StationLocationTable, 312);
-OFFSET_ASSERT(nn_pia_transport_StationLocationTable, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_StationLocationTable, m_stationCount, 304);
-OFFSET_ASSERT(nn_pia_transport_StationLocationTable, m_unk134, 308);
-SIZE_ASSERT(nn_pia_transport_StationManager, 8);
-OFFSET_ASSERT(nn_pia_transport_StationManager, m_unk0, 0);
-SIZE_ASSERT(nn_pia_transport_TransportThreadStream, 200);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_vptr, 0);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_header, 8);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_streamId, 48);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_payload, 52);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_status, 168);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_nexId, 172);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_key, 176);
-OFFSET_ASSERT(nn_pia_transport_TransportThreadStream, m_pOwner, 192);
-SIZE_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, 136);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk64, 100);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk70, 112);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk78, 120);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk79, 121);
-OFFSET_ASSERT(nn_pia_transport_ProcessConnectionRequestJob, m_unk80, 128);
-SIZE_ASSERT(nn_pia_transport_ReceivedMessageAccessor, 24);
-OFFSET_ASSERT(nn_pia_transport_ReceivedMessageAccessor, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ReceivedMessageAccessor, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ReceivedMessageAccessor, m_unkc, 12);
-OFFSET_ASSERT(nn_pia_transport_ReceivedMessageAccessor, m_unk10, 16);
-SIZE_ASSERT(nn_pia_transport_ReliableSlidingWindow, 1936);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk20, 32);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk28, 40);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk2a, 42);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk2c, 44);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk32, 50);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk34, 52);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk36, 54);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk37, 55);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk740, 1856);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk748, 1864);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk74c, 1868);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk74e, 1870);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk750, 1872);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk758, 1880);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk760, 1888);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk762, 1890);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk770, 1904);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk778, 1912);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk779, 1913);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk77a, 1914);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk780, 1920);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow, m_unk788, 1928);
-SIZE_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, 32);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk12, 18);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk14, 20);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk1a, 26);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk1c, 28);
-OFFSET_ASSERT(nn_pia_transport_ReliableSlidingWindow_ReceiveBuffer, m_unk1e, 30);
-SIZE_ASSERT(nn_pia_transport_IdentificationInfo, 1200);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk120, 288);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk128, 296);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk1a0, 416);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk1a8, 424);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk220, 544);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk228, 552);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk2a0, 672);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk2a8, 680);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk320, 800);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk328, 808);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk378, 888);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk380, 896);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk3d0, 976);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk3d8, 984);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk428, 1064);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk430, 1072);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk480, 1152);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk481, 1153);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk482, 1154);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk483, 1155);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk484, 1156);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk485, 1157);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk486, 1158);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk487, 1159);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk488, 1160);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk48c, 1164);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk490, 1168);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk498, 1176);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk4a0, 1184);
-OFFSET_ASSERT(nn_pia_transport_IdentificationInfo, m_unk4a8, 1192);
-SIZE_ASSERT(nn_pia_transport_PacketAnalysisData, 3120);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unkc00, 3072);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unkc04, 3076);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unkc08, 3080);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unkc28, 3112);
-OFFSET_ASSERT(nn_pia_transport_PacketAnalysisData, m_unkc2c, 3116);
-SIZE_ASSERT(nn_pia_transport_ProtocolEvent, 16);
-OFFSET_ASSERT(nn_pia_transport_ProtocolEvent, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ProtocolEvent, m_unk4, 4);
-OFFSET_ASSERT(nn_pia_transport_ProtocolEvent, m_unk8, 8);
-SIZE_ASSERT(nn_pia_transport_ThreadStreamManager, 40);
-OFFSET_ASSERT(nn_pia_transport_ThreadStreamManager, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_transport_ThreadStreamManager, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_transport_ThreadStreamManager, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_transport_ThreadStreamManager, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_transport_ThreadStreamManager, m_unk20, 32);
+SIZE_ASSERT(nn::pia::transport::NetworkFactory, 8);
+OFFSET_ASSERT(nn::pia::transport::NetworkFactory, m_pVtable, 0);
+SIZE_ASSERT(nn::pia::transport::ReliableProtocol, 320);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_retryCount, 286);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_sendTick, 288);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_pPendingSend, 296);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_state, 304);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_unk134, 308);
+OFFSET_ASSERT(nn::pia::transport::ReliableProtocol, m_pBuffer, 312);
+SIZE_ASSERT(nn::pia::transport::ProtocolManager, 48);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_pListHead, 0);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_pTransport, 8);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_unk10, 16);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_pNode, 24);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_nodeCount, 32);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_linkOffset, 36);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_isRunning, 40);
+OFFSET_ASSERT(nn::pia::transport::ProtocolManager, m_unk29, 41);
+SIZE_ASSERT(nn::pia::transport::ConnectStationJob, 144);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pState, 48);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pSubJob, 56);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pStateName, 64);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_deadlineTick, 88);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_timeoutMs, 96);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_resendId, 100);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pAsyncContext, 104);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_pStation, 112);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_state, 120);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_unk79, 121);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_startTick, 128);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_status, 136);
+OFFSET_ASSERT(nn::pia::transport::ConnectStationJob, m_unk8c, 140);
+SIZE_ASSERT(nn::pia::transport::DisconnectStationJob, 128);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pHandler, 40);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_unk29, 41);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pState, 48);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pSubJob, 56);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pStateName, 64);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_deadlineTick, 88);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_timeoutMs, 96);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_pStation, 104);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_nextTick, 112);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_intervalMs, 120);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_isRequested, 124);
+OFFSET_ASSERT(nn::pia::transport::DisconnectStationJob, m_unk7d, 125);
+SIZE_ASSERT(nn::pia::transport::IdentificationInfoTable, 1216);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfoTable, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfoTable, m_pIdentificationInfo, 1208);
+SIZE_ASSERT(nn::pia::transport::MonitoringDataProtocol, 288);
+OFFSET_ASSERT(nn::pia::transport::MonitoringDataProtocol, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::MonitoringDataProtocol, m_isEnabled, 285);
+OFFSET_ASSERT(nn::pia::transport::MonitoringDataProtocol, m_unk11e, 286);
+SIZE_ASSERT(nn::pia::transport::Protocol, 288);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_protocolId, 248);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_unkfc, 252);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_pSession, 256);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_sequenceId, 264);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_errorCode, 268);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_unk10d, 269);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_pAddress, 272);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_unk118, 280);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_isActive, 284);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_unk11d, 285);
+OFFSET_ASSERT(nn::pia::transport::Protocol, m_messageType, 286);
+SIZE_ASSERT(nn::pia::transport::ProtocolMessageReader, 48);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_pBuffer, 0);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_channel, 12);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_unkd, 13);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_flags, 40);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_unk29, 41);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_messageType, 42);
+OFFSET_ASSERT(nn::pia::transport::ProtocolMessageReader, m_unk2c, 44);
+SIZE_ASSERT(nn::pia::transport::ReceiveThreadStream, 1264);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_pSocket, 0);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_pNextStream, 192);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_unkc8, 200);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_pManager, 1240);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_state, 1248);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_unk4e4, 1252);
+OFFSET_ASSERT(nn::pia::transport::ReceiveThreadStream, m_pCurrentPacket, 1256);
+SIZE_ASSERT(nn::pia::transport::RttProtocol::Data, 32);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_flags, 8);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_unk9, 9);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_timestamp, 16);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_sequenceId, 24);
+OFFSET_ASSERT(nn::pia::transport::RttProtocol::Data, m_unk1c, 28);
+SIZE_ASSERT(nn::pia::transport::SendThreadStream, 1264);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_pNextStream, 192);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_unkc8, 200);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_pManager, 1240);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_state, 1248);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_unk4e4, 1252);
+OFFSET_ASSERT(nn::pia::transport::SendThreadStream, m_pCurrentPacket, 1256);
+SIZE_ASSERT(nn::pia::transport::Station, 192);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::transport::Station, m_isReady, 8);
+OFFSET_ASSERT(nn::pia::transport::Station, m_unk9, 9);
+OFFSET_ASSERT(nn::pia::transport::Station, m_address, 16);
+OFFSET_ASSERT(nn::pia::transport::Station, m_unk18, 24);
+OFFSET_ASSERT(nn::pia::transport::Station, m_index, 56);
+OFFSET_ASSERT(nn::pia::transport::Station, m_unk39, 57);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pTransport, 64);
+OFFSET_ASSERT(nn::pia::transport::Station, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::transport::Station, m_state, 76);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pConnection, 80);
+OFFSET_ASSERT(nn::pia::transport::Station, m_unk58, 88);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pConnectJob, 168);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pDisconnectJob, 176);
+OFFSET_ASSERT(nn::pia::transport::Station, m_pWaitJob, 184);
+SIZE_ASSERT(nn::pia::transport::StationLocation, 128);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_port, 96);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_unk62, 98);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_principalId, 104);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_localAddress, 112);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_publicAddress, 116);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_flags, 120);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_natType, 121);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_connectionState, 122);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_isRelayed, 123);
+OFFSET_ASSERT(nn::pia::transport::StationLocation, m_unk7c, 124);
+SIZE_ASSERT(nn::pia::transport::StationLocationTable, 312);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_localAddress, 264);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_unk110, 272);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_stationCount, 304);
+OFFSET_ASSERT(nn::pia::transport::StationLocationTable, m_unk134, 308);
+SIZE_ASSERT(nn::pia::transport::StationManager, 8);
+OFFSET_ASSERT(nn::pia::transport::StationManager, m_vptr, 0);
+SIZE_ASSERT(nn::pia::transport::Transport, 15144);
+OFFSET_ASSERT(nn::pia::transport::Transport, m_pSocket, 8);
+OFFSET_ASSERT(nn::pia::transport::Transport, m_unk10, 16);
+OFFSET_ASSERT(nn::pia::transport::Transport, m_pSendQueue, 104);
+OFFSET_ASSERT(nn::pia::transport::Transport, m_pRecvQueue, 112);
+OFFSET_ASSERT(nn::pia::transport::Transport, m_unk78, 120);
+SIZE_ASSERT(nn::pia::transport::TransportThreadStream, 200);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_header, 8);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_streamId, 48);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_payload, 52);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_status, 168);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_nexId, 172);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_key, 176);
+OFFSET_ASSERT(nn::pia::transport::TransportThreadStream, m_pOwner, 192);
+SIZE_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, 136);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_pStateTable, 48);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_pContext, 56);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_stateName, 64);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_deadlineTick, 88);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_unk60, 96);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_resendId, 100);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_pStation, 104);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_pAsyncContext, 112);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_isResponseSent, 120);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_unk79, 121);
+OFFSET_ASSERT(nn::pia::transport::ProcessConnectionRequestJob, m_messageId, 128);
+SIZE_ASSERT(nn::pia::transport::NetworkEmulationProtocol, 248);
+OFFSET_ASSERT(nn::pia::transport::NetworkEmulationProtocol, m_unk8, 8);
+SIZE_ASSERT(nn::pia::transport::ReceivedMessageAccessor, 24);
+OFFSET_ASSERT(nn::pia::transport::ReceivedMessageAccessor, m_pData, 0);
+OFFSET_ASSERT(nn::pia::transport::ReceivedMessageAccessor, m_messageType, 8);
+OFFSET_ASSERT(nn::pia::transport::ReceivedMessageAccessor, m_unkc, 12);
+OFFSET_ASSERT(nn::pia::transport::ReceivedMessageAccessor, m_senderId, 16);
+SIZE_ASSERT(nn::pia::transport::ReliableSlidingWindow, 1936);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_ackId, 32);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_sendSeq, 40);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk2a, 42);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_windowBase, 44);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_recvSeq, 48);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_ackSeq, 50);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk34, 52);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_flags, 54);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk37, 55);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_pReceiveBuffer, 1856);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_protocolId, 1864);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_windowSize, 1868);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk74e, 1870);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_pAckMessage, 1872);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk758, 1880);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_fragmentSize, 1888);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk762, 1890);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_baseTime, 1904);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_lowWatermark, 1912);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_highWatermark, 1913);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_unk77a, 1914);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_retransmitTimeout, 1920);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow, m_pOwner, 1928);
+SIZE_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, 32);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_pSlots, 8);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_limit, 16);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_unk12, 18);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_head, 20);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_packetCount, 24);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_slotCount, 26);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_capacity, 28);
+OFFSET_ASSERT(nn::pia::transport::ReliableSlidingWindow::ReceiveBuffer, m_unk1e, 30);
+SIZE_ASSERT(nn::pia::transport::IdentificationInfo, 1200);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pDeviceName, 288);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk128, 296);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pDeviceSerial, 416);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk1a8, 424);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pHardwareModel, 544);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk228, 552);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pFirmwareVersion, 672);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk2a8, 680);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pLocaleName, 800);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk328, 808);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pRegionName, 888);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk380, 896);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pTimeZoneName, 976);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk3d8, 984);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_pNetworkName, 1064);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk430, 1072);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_regionCode, 1152);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_languageCode, 1153);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_countryCode, 1154);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_isDevelopmentUnit, 1155);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_isWirelessAvailable, 1156);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_isSupported, 1157);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_isNetworkEnabled, 1158);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk487, 1159);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_hardwareRevision, 1160);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_unk48c, 1164);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_deviceId, 1168);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_principalId, 1176);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_titleId, 1184);
+OFFSET_ASSERT(nn::pia::transport::IdentificationInfo, m_programId, 1192);
+SIZE_ASSERT(nn::pia::transport::PacketAnalysisData, 3120);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_isValid, 2);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_unk3, 3);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_lossNum, 4);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_recvNum, 8);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_unkc, 12);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_packetCount, 3072);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_durationMs, 3076);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_unkc08, 3080);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_firstSequenceId, 3112);
+OFFSET_ASSERT(nn::pia::transport::PacketAnalysisData, m_lastSequenceId, 3116);
+SIZE_ASSERT(nn::pia::transport::ProtocolEvent, 16);
+OFFSET_ASSERT(nn::pia::transport::ProtocolEvent, m_eventType, 0);
+OFFSET_ASSERT(nn::pia::transport::ProtocolEvent, m_unk4, 4);
+OFFSET_ASSERT(nn::pia::transport::ProtocolEvent, m_stationId, 8);
+SIZE_ASSERT(nn::pia::transport::ThreadStreamManager, 40);
+OFFSET_ASSERT(nn::pia::transport::ThreadStreamManager, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::transport::ThreadStreamManager, m_pPacketInput, 8);
+OFFSET_ASSERT(nn::pia::transport::ThreadStreamManager, m_pPacketOutput, 16);
+OFFSET_ASSERT(nn::pia::transport::ThreadStreamManager, m_pSendStream, 24);
+OFFSET_ASSERT(nn::pia::transport::ThreadStreamManager, m_pReceiveStream, 32);
+SIZE_ASSERT(nn::pia::transport::DataProtocol, 264);
+OFFSET_ASSERT(nn::pia::transport::DataProtocol, m_unk8, 8);
 
 extern "C" {
 s64 j_j__ZdlPv_got_14(void *a0);

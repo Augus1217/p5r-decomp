@@ -4,41 +4,42 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct MonitoringService
+/// Size 0x20.
+class MonitoringService
 {
+public:
     enum DataType : u32
     {
     };
-    typedef DataType nn_pia_common_MonitoringService_DataType;
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s32 m_unk18;
-    u8 m_unk1c[4];
+    s64 m_pBuffer; ///< 0x0
+    s64 m_pCompressBuffer; ///< 0x8
+    s64 m_pWorkBuffer; ///< 0x10
+    s32 m_sendSize; ///< 0x18
+    u8 m_unk1c[4]; ///< 0x1C
+
     MonitoringService();
-    static nn_pia_Result CreateInstance();
+    static nn::pia::Result CreateInstance();
     s64 GetInstance();
     void Startup(char const*a0);
     s64 Cleanup();
     s64 StartSendJob(unsigned int mode);
     s64 GetServerAddress() const;
-    s64 MakeReportData(nn_pia_common_MonitoringService_DataType a0, bool a1);
-    nn_pia_Result CheckServerAddress();
+    s64 MakeReportData(nn::pia::common::MonitoringService::DataType a0, bool a1);
+    nn::pia::Result CheckServerAddress();
     s64 IsStopSendReport();
     s64 IsAddressResolved();
     static s64 SetSendCallback(unsigned long a0, long a1);
-    nn_pia_common_MonitoringService *ResetReportData();
+    nn::pia::common::MonitoringService *ResetReportData();
     void SetStopSendReport(bool a0);
-    nn_pia_common_MonitoringService *SendMonitoringData(unsigned char mode);
+    nn::pia::common::MonitoringService *SendMonitoringData(unsigned char mode);
     s64 SetSendSuspended(char suspended);
     s64 SendMonitoringDataIfEnabled();
     u8 IsSendDisabled();
 };
 } } }
-typedef nn::pia::common::MonitoringService::DataType nn_pia_common_MonitoringService_DataType;
-SIZE_ASSERT(nn_pia_common_MonitoringService, 32);
-OFFSET_ASSERT(nn_pia_common_MonitoringService, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_common_MonitoringService, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_common_MonitoringService, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_common_MonitoringService, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_common_MonitoringService, m_unk1c, 28);
+SIZE_ASSERT(nn::pia::common::MonitoringService, 32);
+OFFSET_ASSERT(nn::pia::common::MonitoringService, m_pBuffer, 0);
+OFFSET_ASSERT(nn::pia::common::MonitoringService, m_pCompressBuffer, 8);
+OFFSET_ASSERT(nn::pia::common::MonitoringService, m_pWorkBuffer, 16);
+OFFSET_ASSERT(nn::pia::common::MonitoringService, m_sendSize, 24);
+OFFSET_ASSERT(nn::pia::common::MonitoringService, m_unk1c, 28);

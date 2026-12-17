@@ -2,11 +2,11 @@
 #include "app/graphics/sprImage.h"
 
 INCLUDE_ASM(sprImageManagerCreate); // __int64 sprImageManagerCreate()
-INCLUDE_ASM(sprImageManagerUpdate); // __int64 sprImageManagerUpdate(gfdTask_tag *a1)
-INCLUDE_ASM(sprImageManagerDestroy); // __int64 sprImageManagerDestroy(gfdTask_tag *)
-INCLUDE_ASM(sprImageManagerGetTask); // gfdTask_tag *sprImageManagerGetTask()
+INCLUDE_ASM(sprImageManagerUpdate); // __int64 sprImageManagerUpdate(gfdTask *a1)
+INCLUDE_ASM(sprImageManagerDestroy); // __int64 sprImageManagerDestroy(gfdTask *)
+INCLUDE_ASM(sprImageManagerGetTask); // gfdTask *sprImageManagerGetTask()
 INCLUDE_ASM(sprImageManagerAddEntry); // __int64 sprImageManagerAddEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprImageJobRelease); // void sprImageJobRelease(gfdTexture_tag **a1)
+INCLUDE_ASM(sprImageJobRelease); // void sprImageJobRelease(gfdTexture **a1)
 INCLUDE_ASM(sprImageManagerGetNode); // utlListNodeWork_s *sprImageManagerGetNode(unsigned int a1)
 INCLUDE_ASM(sprImageManagerGetTailNode); // utlListNodeWork_s *sprImageManagerGetTailNode(unsigned int a1)
 INCLUDE_ASM(fclImageSetPlayParams); // __int64 fclImageSetPlayParams(__int64 a1, __int64 a2, __int64 a3, __int64 a4)

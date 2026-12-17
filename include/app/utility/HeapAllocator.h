@@ -3,67 +3,53 @@
 #include "types.h"
 #include "forward.h"
 
-struct HeapAllocator_fields
+/// Size 0x18.
+class HeapAllocator
 {
-    u8 m_unk8[8];
-    s64 m_pBackend;
-};
-SIZE_ASSERT(HeapAllocator_fields, 16);
-OFFSET_ASSERT(HeapAllocator_fields, m_unk8, 0);
-OFFSET_ASSERT(HeapAllocator_fields, m_pBackend, 8);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pBackend; ///< 0x10
 
-struct HeapAllocator
-{
-    HeapAllocator_fields fields;
     virtual ~HeapAllocator();
     virtual s64 Alloc(long a0, int a1);
     virtual s64 Reset();
     HeapAllocator(long a0);
 };
 SIZE_ASSERT(HeapAllocator, 24);
-OFFSET_ASSERT(HeapAllocator, fields, 8);
+OFFSET_ASSERT(HeapAllocator, m_unk8, 8);
+OFFSET_ASSERT(HeapAllocator, m_pBackend, 16);
 
-struct HeapAllocator_vtbl
+/// Size 0x20.
+typedef struct utlHedgehogHeapBlock_tag
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Alloc)(s64, s32);
-    s64(*Reset)(void);
-};
-SIZE_ASSERT(HeapAllocator_vtbl, 32);
-OFFSET_ASSERT(HeapAllocator_vtbl, dtor, 0);
-OFFSET_ASSERT(HeapAllocator_vtbl, dtor_del, 8);
-OFFSET_ASSERT(HeapAllocator_vtbl, Alloc, 16);
-OFFSET_ASSERT(HeapAllocator_vtbl, Reset, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 fnRelease; ///< 0x18
+} utlHedgehogHeapBlock;
+SIZE_ASSERT(utlHedgehogHeapBlock, 32);
+OFFSET_ASSERT(utlHedgehogHeapBlock, unk0, 0);
+OFFSET_ASSERT(utlHedgehogHeapBlock, fnRelease, 24);
 
-struct utlHedgehogHeapBlock_tag
+/// Size 0x8.
+typedef struct utlHedgehogHeapLink_tag
 {
-    u8 unk0[24];
-    s64 fnRelease;
-};
-SIZE_ASSERT(utlHedgehogHeapBlock_tag, 32);
-OFFSET_ASSERT(utlHedgehogHeapBlock_tag, unk0, 0);
-OFFSET_ASSERT(utlHedgehogHeapBlock_tag, fnRelease, 24);
+    utlHedgehogHeapBlock *pBlock; ///< 0x0
+} utlHedgehogHeapLink;
+SIZE_ASSERT(utlHedgehogHeapLink, 8);
+OFFSET_ASSERT(utlHedgehogHeapLink, pBlock, 0);
 
-struct utlHedgehogHeapLink_tag
+/// Size 0x20.
+typedef struct utlHedgehogHeap_tag
 {
-    utlHedgehogHeapBlock_tag *pBlock;
-};
-SIZE_ASSERT(utlHedgehogHeapLink_tag, 8);
-OFFSET_ASSERT(utlHedgehogHeapLink_tag, pBlock, 0);
-
-struct utlHedgehogHeap_tag
-{
-    s64 pVtbl;
-    utlHedgehogHeapLink_tag *pParent;
-    s64 pMem;
-    s64 allocCount;
-};
-SIZE_ASSERT(utlHedgehogHeap_tag, 32);
-OFFSET_ASSERT(utlHedgehogHeap_tag, pVtbl, 0);
-OFFSET_ASSERT(utlHedgehogHeap_tag, pParent, 8);
-OFFSET_ASSERT(utlHedgehogHeap_tag, pMem, 16);
-OFFSET_ASSERT(utlHedgehogHeap_tag, allocCount, 24);
+    s64 pVtbl; ///< 0x0
+    utlHedgehogHeapLink *pParent; ///< 0x8
+    s64 pMem; ///< 0x10
+    s64 allocCount; ///< 0x18
+} utlHedgehogHeap;
+SIZE_ASSERT(utlHedgehogHeap, 32);
+OFFSET_ASSERT(utlHedgehogHeap, pVtbl, 0);
+OFFSET_ASSERT(utlHedgehogHeap, pParent, 8);
+OFFSET_ASSERT(utlHedgehogHeap, pMem, 16);
+OFFSET_ASSERT(utlHedgehogHeap, allocCount, 24);
 
 extern "C" {
 s64(*(*(*utlHedgehogHeapInit(u64 *a1, s64 a1_, s64 *a3))))(void);

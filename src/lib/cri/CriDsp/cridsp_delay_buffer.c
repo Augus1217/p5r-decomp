@@ -17,7 +17,7 @@ INCLUDE_ASM(criDspDelayBuffer_Read); // _DWORD *criDspDelayBuffer_Read(void *, u
 INCLUDE_ASM(criDspDelayBuffer_WriteAndRead); // _DWORD *criDspDelayBuffer_WriteAndRead(_DWORD *, unsigned int, _QWORD *)
 INCLUDE_ASM(criDspAllpass_SetDelay); // float criDspAllpass_SetDelay(__int64 allpass, unsigned int delay, float gain)
 INCLUDE_ASM(criDspDelayBuffer_Clear); // void *criDspDelayBuffer_Clear(__int64 buf)
-INCLUDE_ASM(criDspAllpassFilter_Process); // __int64 criDspAllpassFilter_Process(unsigned __int64, unsigned int, __int64, __int64, double, double, double, double, double, double)
+INCLUDE_ASM(criDspAllpassFilter_Process); // __int64 criDspAllpassFilter_Process(unsigned __int64, unsigned int, __int64, __int64)
 INCLUDE_ASM(criAfxDelayFilter_SetParameter); // float criAfxDelayFilter_SetParameter(__int64, unsigned int, unsigned int, float, float, float)
 INCLUDE_ASM(criAfxReverbChannel_Reset); // void *criAfxReverbChannel_Reset(__int64 channel)
 INCLUDE_ASM(criDspCombFilter_Process); // __int64 criDspCombFilter_Process(unsigned __int64, unsigned int, __int64, __int64)

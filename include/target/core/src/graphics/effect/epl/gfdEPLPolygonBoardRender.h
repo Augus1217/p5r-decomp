@@ -3,92 +3,108 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLMotion_tag
+/// Size 0xA0.
+typedef struct gfdEPLMotion_tag
 {
-    u8 unk0[100];
-    s32 flags;
-    u8 unk68[40];
-    s64 pState;
-    s64 pParams;
-};
-SIZE_ASSERT(gfdEPLMotion_tag, 160);
-OFFSET_ASSERT(gfdEPLMotion_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLMotion_tag, flags, 100);
-OFFSET_ASSERT(gfdEPLMotion_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLMotion_tag, pState, 144);
-OFFSET_ASSERT(gfdEPLMotion_tag, pParams, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 flags; ///< 0x64
+    u8 unk68[40]; ///< 0x68
+    s64 pState; ///< 0x90
+    s64 pParams; ///< 0x98
+} gfdEPLMotion;
+SIZE_ASSERT(gfdEPLMotion, 160);
+OFFSET_ASSERT(gfdEPLMotion, unk0, 0);
+OFFSET_ASSERT(gfdEPLMotion, flags, 100);
+OFFSET_ASSERT(gfdEPLMotion, unk68, 104);
+OFFSET_ASSERT(gfdEPLMotion, pState, 144);
+OFFSET_ASSERT(gfdEPLMotion, pParams, 152);
 
-struct gfdEPLPolygonInstance_tag
+/// Size 0x418.
+typedef struct gfdEPLPolygonInstance_tag
 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkc[88];
-    s32 flags;
-    gfdEplPolygonRef_tag *pClip;
-    u8 unk70[32];
-    gfdEplPolygonParam_tag *pState;
-    u8 pParams[888];
-    u8 isActive;
-    u8 pad_411[7];
-};
-SIZE_ASSERT(gfdEPLPolygonInstance_tag, 1048);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, id, 8);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, flags, 100);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, pClip, 104);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, unk70, 112);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, pState, 144);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, pParams, 152);
-OFFSET_ASSERT(gfdEPLPolygonInstance_tag, isActive, 1040);
+    u8 unk0[8]; ///< 0x0
+    s32 id; ///< 0x8
+    s32 index; ///< 0xC
+    s32 num; ///< 0x10
+    u8 unk14[60]; ///< 0x14
+    s32 kind; ///< 0x50
+    u8 unk54[12]; ///< 0x54
+    s32 frame; ///< 0x60
+    s32 flags; ///< 0x64
+    gfdEplPolygonRef *pClip; ///< 0x68
+    u8 unk70[32]; ///< 0x70
+    gfdEplPolygonParam *pState; ///< 0x90
+    u8 pParams[888]; ///< 0x98
+    u8 isActive; ///< 0x410
+    u8 pad_411[7]; ///< 0x411
+} gfdEPLPolygonInstance;
+SIZE_ASSERT(gfdEPLPolygonInstance, 1048);
+OFFSET_ASSERT(gfdEPLPolygonInstance, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonInstance, id, 8);
+OFFSET_ASSERT(gfdEPLPolygonInstance, index, 12);
+OFFSET_ASSERT(gfdEPLPolygonInstance, num, 16);
+OFFSET_ASSERT(gfdEPLPolygonInstance, unk14, 20);
+OFFSET_ASSERT(gfdEPLPolygonInstance, kind, 80);
+OFFSET_ASSERT(gfdEPLPolygonInstance, unk54, 84);
+OFFSET_ASSERT(gfdEPLPolygonInstance, frame, 96);
+OFFSET_ASSERT(gfdEPLPolygonInstance, flags, 100);
+OFFSET_ASSERT(gfdEPLPolygonInstance, pClip, 104);
+OFFSET_ASSERT(gfdEPLPolygonInstance, unk70, 112);
+OFFSET_ASSERT(gfdEPLPolygonInstance, pState, 144);
+OFFSET_ASSERT(gfdEPLPolygonInstance, pParams, 152);
+OFFSET_ASSERT(gfdEPLPolygonInstance, isActive, 1040);
 
-struct gfdEPLPolygonRender_tag
+/// Size 0x10.
+typedef struct gfdEPLPolygonRender_tag
 {
-    gfdEPLPolygonInstance_tag *pInstance;
-    s64 slotIndex;
-};
-SIZE_ASSERT(gfdEPLPolygonRender_tag, 16);
-OFFSET_ASSERT(gfdEPLPolygonRender_tag, pInstance, 0);
-OFFSET_ASSERT(gfdEPLPolygonRender_tag, slotIndex, 8);
+    gfdEPLPolygonInstance *pInstance; ///< 0x0
+    s64 slotIndex; ///< 0x8
+} gfdEPLPolygonRender;
+SIZE_ASSERT(gfdEPLPolygonRender, 16);
+OFFSET_ASSERT(gfdEPLPolygonRender, pInstance, 0);
+OFFSET_ASSERT(gfdEPLPolygonRender, slotIndex, 8);
 
-struct gfdEplMotionUpdateParam_tag
+/// Size 0x10.
+typedef struct gfdEplMotionUpdateParam_tag
 {
-    gfdEPLMotion_tag *pMotion;
-    f32 deltaTime;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(gfdEplMotionUpdateParam_tag, 16);
-OFFSET_ASSERT(gfdEplMotionUpdateParam_tag, pMotion, 0);
-OFFSET_ASSERT(gfdEplMotionUpdateParam_tag, deltaTime, 8);
+    gfdEPLMotion *pMotion; ///< 0x0
+    f32 deltaTime; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} gfdEplMotionUpdateParam;
+SIZE_ASSERT(gfdEplMotionUpdateParam, 16);
+OFFSET_ASSERT(gfdEplMotionUpdateParam, pMotion, 0);
+OFFSET_ASSERT(gfdEplMotionUpdateParam, deltaTime, 8);
 
-struct gfdEplPolygonParam_tag
+/// Size 0x14.
+typedef struct gfdEplPolygonParam_tag
 {
-    u8 unk0[16];
-    f32 unk10;
-};
-SIZE_ASSERT(gfdEplPolygonParam_tag, 20);
-OFFSET_ASSERT(gfdEplPolygonParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplPolygonParam_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    f32 unk10; ///< 0x10
+} gfdEplPolygonParam;
+SIZE_ASSERT(gfdEplPolygonParam, 20);
+OFFSET_ASSERT(gfdEplPolygonParam, unk0, 0);
+OFFSET_ASSERT(gfdEplPolygonParam, unk10, 16);
 
-struct gfdEplPolygonRef_tag
+/// Size 0x10.
+typedef struct gfdEplPolygonRef_tag
 {
-    u8 unk0[8];
-    s64 pData;
-};
-SIZE_ASSERT(gfdEplPolygonRef_tag, 16);
-OFFSET_ASSERT(gfdEplPolygonRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplPolygonRef_tag, pData, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pData; ///< 0x8
+} gfdEplPolygonRef;
+SIZE_ASSERT(gfdEplPolygonRef, 16);
+OFFSET_ASSERT(gfdEplPolygonRef, unk0, 0);
+OFFSET_ASSERT(gfdEplPolygonRef, pData, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygon_tag *a1, s32 a2);
+void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, s32 a2);
 s64 gfdEPLPolygonBoardCreateNull(void);
 void gfdEPLPolygonBoardReleaseNull(void);
-void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam_tag *arg);
-s64 *gfdEplPolygonBoardRender(gfdEPLPolygonRender_tag *arg);
-s64 *gfdEPLPolygonBoardRenderHalf(gfdEPLPolygonRender_tag *arg);
-s64 *gfdEPLPolygonBoardRenderFade(gfdEPLPolygonRender_tag *arg);
+void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg);
+s64 *gfdEplPolygonBoardRender(gfdEPLPolygonRender *arg);
+s64 *gfdEPLPolygonBoardRenderHalf(gfdEPLPolygonRender *arg);
+s64 *gfdEPLPolygonBoardRenderFade(gfdEPLPolygonRender *arg);
 #ifdef __cplusplus
 }
 #endif

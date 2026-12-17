@@ -4,114 +4,120 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct gfdAnimControllerLoad_tag
+/// Size 0x20.
+typedef struct gfdAnimControllerLoad_tag
 {
-    s64 pController;
-    s64 pSource;
-    s64 pNodes;
-    s64 pSkeleton;
-};
-SIZE_ASSERT(gfdAnimControllerLoad_tag, 32);
-OFFSET_ASSERT(gfdAnimControllerLoad_tag, pController, 0);
-OFFSET_ASSERT(gfdAnimControllerLoad_tag, pSource, 8);
-OFFSET_ASSERT(gfdAnimControllerLoad_tag, pNodes, 16);
-OFFSET_ASSERT(gfdAnimControllerLoad_tag, pSkeleton, 24);
+    s64 pController; ///< 0x0
+    s64 pSource; ///< 0x8
+    s64 pNodes; ///< 0x10
+    s64 pSkeleton; ///< 0x18
+} gfdAnimControllerLoad;
+SIZE_ASSERT(gfdAnimControllerLoad, 32);
+OFFSET_ASSERT(gfdAnimControllerLoad, pController, 0);
+OFFSET_ASSERT(gfdAnimControllerLoad, pSource, 8);
+OFFSET_ASSERT(gfdAnimControllerLoad, pNodes, 16);
+OFFSET_ASSERT(gfdAnimControllerLoad, pSkeleton, 24);
 
-struct gfdAnimControllerNeckInfo_tag
+/// Size 0x30.
+typedef struct gfdAnimControllerNeckInfo_tag
 {
-    s64 pBase;
-    s64 pMid;
-    s64 pTop;
-    s64 pTip;
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    s32 posW;
-};
-SIZE_ASSERT(gfdAnimControllerNeckInfo_tag, 48);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, pBase, 0);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, pMid, 8);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, pTop, 16);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, pTip, 24);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, posX, 32);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, posY, 36);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, posZ, 40);
-OFFSET_ASSERT(gfdAnimControllerNeckInfo_tag, posW, 44);
+    s64 pBase; ///< 0x0
+    s64 pMid; ///< 0x8
+    s64 pTop; ///< 0x10
+    s64 pTip; ///< 0x18
+    s32 posX; ///< 0x20
+    s32 posY; ///< 0x24
+    s32 posZ; ///< 0x28
+    s32 posW; ///< 0x2C
+} gfdAnimControllerNeckInfo;
+SIZE_ASSERT(gfdAnimControllerNeckInfo, 48);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, pBase, 0);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, pMid, 8);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, pTop, 16);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, pTip, 24);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, posX, 32);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, posY, 36);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, posZ, 40);
+OFFSET_ASSERT(gfdAnimControllerNeckInfo, posW, 44);
 
-struct gfdAnimControllerSlot_tag
+/// Size 0x10.
+typedef struct gfdAnimControllerSlot_tag
 {
-    s16 sequence;
-    s16 flags;
-    f32 weight;
-    f32 blendTime;
-    f32 duration;
-};
-SIZE_ASSERT(gfdAnimControllerSlot_tag, 16);
-OFFSET_ASSERT(gfdAnimControllerSlot_tag, sequence, 0);
-OFFSET_ASSERT(gfdAnimControllerSlot_tag, flags, 2);
-OFFSET_ASSERT(gfdAnimControllerSlot_tag, weight, 4);
-OFFSET_ASSERT(gfdAnimControllerSlot_tag, blendTime, 8);
-OFFSET_ASSERT(gfdAnimControllerSlot_tag, duration, 12);
+    s16 sequence; ///< 0x0
+    s16 flags; ///< 0x2
+    f32 weight; ///< 0x4
+    f32 blendTime; ///< 0x8
+    f32 duration; ///< 0xC
+} gfdAnimControllerSlot;
+SIZE_ASSERT(gfdAnimControllerSlot, 16);
+OFFSET_ASSERT(gfdAnimControllerSlot, sequence, 0);
+OFFSET_ASSERT(gfdAnimControllerSlot, flags, 2);
+OFFSET_ASSERT(gfdAnimControllerSlot, weight, 4);
+OFFSET_ASSERT(gfdAnimControllerSlot, blendTime, 8);
+OFFSET_ASSERT(gfdAnimControllerSlot, duration, 12);
 
-struct gfdAnimControllerTrack_tag
+/// Size 0x50.
+typedef struct gfdAnimControllerTrack_tag
 {
-    s16 type;
-    u8 unk2[2];
-    s32 flags;
-    s32 number;
-    gfdAnimControllerSlot_tag slot[4];
-    s16 slotMask;
-    s16 slotCurrent;
-};
-SIZE_ASSERT(gfdAnimControllerTrack_tag, 80);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, type, 0);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, unk2, 2);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, flags, 4);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, number, 8);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, slot, 12);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, slotMask, 76);
-OFFSET_ASSERT(gfdAnimControllerTrack_tag, slotCurrent, 78);
+    s16 type; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 flags; ///< 0x4
+    s32 number; ///< 0x8
+    gfdAnimControllerSlot slot[4]; ///< 0xC
+    s16 slotMask; ///< 0x4C
+    s16 slotCurrent; ///< 0x4E
+} gfdAnimControllerTrack;
+SIZE_ASSERT(gfdAnimControllerTrack, 80);
+OFFSET_ASSERT(gfdAnimControllerTrack, type, 0);
+OFFSET_ASSERT(gfdAnimControllerTrack, unk2, 2);
+OFFSET_ASSERT(gfdAnimControllerTrack, flags, 4);
+OFFSET_ASSERT(gfdAnimControllerTrack, number, 8);
+OFFSET_ASSERT(gfdAnimControllerTrack, slot, 12);
+OFFSET_ASSERT(gfdAnimControllerTrack, slotMask, 76);
+OFFSET_ASSERT(gfdAnimControllerTrack, slotCurrent, 78);
 
-struct gfdAnimController_tag
+/// Size 0x2E0.
+typedef struct gfdAnimController_tag
 {
-    s32 flags;
-    u8 unk4[4];
-    gfdAnimController_tag_8_t *interpolator;
-    void *effector;
-    gfdAnimControllerTrack_tag track[8];
-    gfdAnimController_tag_298_t *baseArray;
-    gfdAnimController_tag_2A0_t *additionalArray;
-    gfdAnimController_tag_2A8_t *neck;
-    void *bipedIK;
-    gfdBoundingBox_tag boundingBox;
-    s32 fadeVal;
-    s32 active;
-    u8 unk2d8[8];
-};
-SIZE_ASSERT(gfdAnimController_tag, 736);
-OFFSET_ASSERT(gfdAnimController_tag, flags, 0);
-OFFSET_ASSERT(gfdAnimController_tag, unk4, 4);
-OFFSET_ASSERT(gfdAnimController_tag, interpolator, 8);
-OFFSET_ASSERT(gfdAnimController_tag, effector, 16);
-OFFSET_ASSERT(gfdAnimController_tag, track, 24);
-OFFSET_ASSERT(gfdAnimController_tag, baseArray, 664);
-OFFSET_ASSERT(gfdAnimController_tag, additionalArray, 672);
-OFFSET_ASSERT(gfdAnimController_tag, neck, 680);
-OFFSET_ASSERT(gfdAnimController_tag, bipedIK, 688);
-OFFSET_ASSERT(gfdAnimController_tag, boundingBox, 696);
-OFFSET_ASSERT(gfdAnimController_tag, fadeVal, 720);
-OFFSET_ASSERT(gfdAnimController_tag, active, 724);
-OFFSET_ASSERT(gfdAnimController_tag, unk2d8, 728);
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    gfdAnimController_tag_8_t *interpolator; ///< 0x8
+    void *effector; ///< 0x10
+    gfdAnimControllerTrack track[8]; ///< 0x18
+    gfdAnimController_tag_298_t *baseArray; ///< 0x298
+    gfdAnimController_tag_2A0_t *additionalArray; ///< 0x2A0
+    gfdAnimController_tag_2A8_t *neck; ///< 0x2A8
+    void *bipedIK; ///< 0x2B0
+    gfdBoundingBox boundingBox; ///< 0x2B8
+    s32 fadeVal; ///< 0x2D0
+    s32 active; ///< 0x2D4
+    u8 unk2d8[8]; ///< 0x2D8
+} gfdAnimController;
+SIZE_ASSERT(gfdAnimController, 736);
+OFFSET_ASSERT(gfdAnimController, flags, 0);
+OFFSET_ASSERT(gfdAnimController, unk4, 4);
+OFFSET_ASSERT(gfdAnimController, interpolator, 8);
+OFFSET_ASSERT(gfdAnimController, effector, 16);
+OFFSET_ASSERT(gfdAnimController, track, 24);
+OFFSET_ASSERT(gfdAnimController, baseArray, 664);
+OFFSET_ASSERT(gfdAnimController, additionalArray, 672);
+OFFSET_ASSERT(gfdAnimController, neck, 680);
+OFFSET_ASSERT(gfdAnimController, bipedIK, 688);
+OFFSET_ASSERT(gfdAnimController, boundingBox, 696);
+OFFSET_ASSERT(gfdAnimController, fadeVal, 720);
+OFFSET_ASSERT(gfdAnimController, active, 724);
+OFFSET_ASSERT(gfdAnimController, unk2d8, 728);
 
+/// Size 0x28.
 struct gfdAnimController_tag_298_t
 {
-    u8 unk0[4];
-    s32 stride;
-    s32 num;
-    u8 unkc[4];
-    s64 pEntries;
-    u8 unk18[8];
-    s64 pReleaseCallback;
+    u8 unk0[4]; ///< 0x0
+    s32 stride; ///< 0x4
+    s32 num; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pEntries; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pReleaseCallback; ///< 0x20
 };
 SIZE_ASSERT(gfdAnimController_tag_298_t, 40);
 OFFSET_ASSERT(gfdAnimController_tag_298_t, unk0, 0);
@@ -122,15 +128,16 @@ OFFSET_ASSERT(gfdAnimController_tag_298_t, pEntries, 16);
 OFFSET_ASSERT(gfdAnimController_tag_298_t, unk18, 24);
 OFFSET_ASSERT(gfdAnimController_tag_298_t, pReleaseCallback, 32);
 
+/// Size 0x28.
 struct gfdAnimController_tag_2A0_t
 {
-    u8 unk0[4];
-    s32 stride;
-    s32 num;
-    u8 unkc[4];
-    s64 pEntries;
-    u8 unk18[8];
-    s64 pReleaseCallback;
+    u8 unk0[4]; ///< 0x0
+    s32 stride; ///< 0x4
+    s32 num; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pEntries; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pReleaseCallback; ///< 0x20
 };
 SIZE_ASSERT(gfdAnimController_tag_2A0_t, 40);
 OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unk0, 0);
@@ -141,16 +148,17 @@ OFFSET_ASSERT(gfdAnimController_tag_2A0_t, pEntries, 16);
 OFFSET_ASSERT(gfdAnimController_tag_2A0_t, unk18, 24);
 OFFSET_ASSERT(gfdAnimController_tag_2A0_t, pReleaseCallback, 32);
 
+/// Size 0x30.
 struct gfdAnimController_tag_2A8_t
 {
-    s64 pAnimHead;
-    s64 pAnimMid;
-    s64 pAnimNeck;
-    s64 pAnimTail;
-    s32 poseX;
-    s32 poseY;
-    s32 poseZ;
-    s32 poseW;
+    s64 pAnimHead; ///< 0x0
+    s64 pAnimMid; ///< 0x8
+    s64 pAnimNeck; ///< 0x10
+    s64 pAnimTail; ///< 0x18
+    s32 poseX; ///< 0x20
+    s32 poseY; ///< 0x24
+    s32 poseZ; ///< 0x28
+    s32 poseW; ///< 0x2C
 };
 SIZE_ASSERT(gfdAnimController_tag_2A8_t, 48);
 OFFSET_ASSERT(gfdAnimController_tag_2A8_t, pAnimHead, 0);
@@ -162,13 +170,14 @@ OFFSET_ASSERT(gfdAnimController_tag_2A8_t, poseY, 36);
 OFFSET_ASSERT(gfdAnimController_tag_2A8_t, poseZ, 40);
 OFFSET_ASSERT(gfdAnimController_tag_2A8_t, poseW, 44);
 
+/// Size 0x408.
 struct gfdAnimController_tag_8_t
 {
-    u8 unk0[40];
-    gfdAnimController_tag_8_t_28_t *unk28;
-    u8 unk30[976];
-    s32 seqMask;
-    u8 pad_404[4];
+    u8 unk0[40]; ///< 0x0
+    gfdAnimController_tag_8_t_28_t *unk28; ///< 0x28
+    u8 unk30[976]; ///< 0x30
+    s32 seqMask; ///< 0x400
+    u8 pad_404[4]; ///< 0x404
 };
 SIZE_ASSERT(gfdAnimController_tag_8_t, 1032);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, unk0, 0);
@@ -176,12 +185,13 @@ OFFSET_ASSERT(gfdAnimController_tag_8_t, unk28, 40);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, unk30, 48);
 OFFSET_ASSERT(gfdAnimController_tag_8_t, seqMask, 1024);
 
+/// Size 0x30.
 struct gfdAnimController_tag_8_t_28_t
 {
-    u8 unk0[3];
-    u8 unk3;
-    u8 unk4[36];
-    gfdAnimController_tag_8_t_28_t_28_t *unk28;
+    u8 unk0[3]; ///< 0x0
+    u8 unk3; ///< 0x3
+    u8 unk4[36]; ///< 0x4
+    gfdAnimController_tag_8_t_28_t_28_t *unk28; ///< 0x28
 };
 SIZE_ASSERT(gfdAnimController_tag_8_t_28_t, 48);
 OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t, unk0, 0);
@@ -189,10 +199,11 @@ OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t, unk3, 3);
 OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t, unk4, 4);
 OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t, unk28, 40);
 
+/// Size 0x18.
 struct gfdAnimController_tag_8_t_28_t_28_t
 {
-    u8 unk0[20];
-    f32 unk14;
+    u8 unk0[20]; ///< 0x0
+    f32 unk14; ///< 0x14
 };
 SIZE_ASSERT(gfdAnimController_tag_8_t_28_t_28_t, 24);
 OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t_28_t, unk0, 0);
@@ -201,55 +212,55 @@ OFFSET_ASSERT(gfdAnimController_tag_8_t_28_t_28_t, unk14, 20);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdAnimControllerRelease(gfdAnimController_tag *pAnimCtrl);
-gfdAnimController_tag *gfdAnimControllerClone(gfdAnimController_tag *a0);
-void gfdAnimControllerSetAnimation(gfdAnimController_tag *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
-void gfdAnimControllerClearAnimation(gfdAnimController_tag *pAnimCtrl, u32 track, f32 blend);
-void gfdAnimControllerSetAnimationInside(gfdAnimController_tag *pAnimCtrl, u32 track, void *pAnimation, long double blend, long double weight, u32 flags, u32 type);
-void gfdAnimControllerSetAdditionalAnimation(gfdAnimController_tag *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
-s64 gfdAnimControllerGetActiveSequence(gfdAnimController_tag *controller, u32 track);
-u32 gfdAnimControllerGetAnimationNumber(gfdAnimController_tag *pAnimCtrl, u32 track);
-void gfdAnimControllerUpdate(gfdAnimController_tag *pAnimCtrl, f32 deltaTime);
-char gfdAnimControllerGetBoundingBox(gfdAnimController_tag *pAnimCtrl, gfdBoundingBox_tag *pOut);
-void gfdAnimControllerSetSpeed(gfdAnimController_tag *pAnimCtrl, u32 track, f32 speed);
-f32 gfdAnimControllerGetPlaybackRate(gfdAnimController_tag *a0, u64 a1);
-void gfdAnimControllerSetTrackWeight(gfdAnimController_tag *ctl, u32 track, f32 value);
-f32 gfdAnimControllerGetTrackWeight(gfdAnimController_tag *ctl, u32 track);
-void gfdAnimControllerSetCurrentTime(gfdAnimController_tag *pAnimCtrl, u32 track, f32 time);
-f32 gfdAnimControllerRefreshTrack(gfdAnimController_tag *ctl, u32 track);
-f32 gfdAnimControllerGetDuration(gfdAnimController_tag *pAnimCtrl, u32 track);
-void gfdAnimControllerSetLoop(gfdAnimController_tag *pAnimCtrl, u32 track, char b);
-s64 gfdAnimControllerResume(gfdAnimController_tag *a0);
-s64 gfdAnimControllerPause(gfdAnimController_tag *a0);
-char gfdAnimControllerCheckActive(gfdAnimController_tag *pAnimCtrl, u32 track);
-s64 gfdAnimControllerCheckLoop(gfdAnimController_tag *a1, u32 a1_);
-bool gfdAnimControllerCheckEnd(gfdAnimController_tag *a0, u32 a1);
-char gfdAnimControllerCheckPause(gfdAnimController_tag *pAnimCtrl);
-char gfdAnimControllerCheckBlend(gfdAnimController_tag *pAnimCtrl, u32 track);
-s32 gfdAnimControllerGetBaseAnimationCount(gfdAnimController_tag *pAnimCtrl);
-s64 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController_tag *a0);
-s64 gfdAnimControllerSetInterpolator(gfdAnimController_tag *a0, gfdAnimInterpolator_tag *a1);
-gfdAnimInterpolator_tag *gfdAnimControllerGetInterpolator(gfdAnimController_tag *pAnimCtrl);
-void gfdAnimControllerSetEffector(gfdAnimController_tag *pAnimCtrl, gfdAnimEffector_tag *pAnimEffector);
-gfdAnimEffector_tag *gfdAnimControllerGetEffector(gfdAnimController_tag *pAnimCtrl);
-char gfdAnimControllerCheckTranslation(gfdAnimController_tag *pAnimCtrl);
-char gfdAnimControllerGetTranslation(gfdAnimController_tag *pAnimCtrl, long double deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
-char gfdAnimControllerGetBlendingTranslation(gfdAnimController_tag *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
-char gfdAnimControllerCheckExistAnimation(gfdAnimController_tag *pAnimCtrl, u32 anim);
-f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController_tag *a1, u32 a1_);
-gfdItemArray_tag *gfdAnimControllerReleaseBaseRange(gfdAnimController_tag *a1, s32 a1_, s32 a3);
-gfdItemArray_tag *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController_tag *a1, s32 a1_, s32 a3);
-gfdItemArray_tag *gfdAnimControllerReleaseAdditionalRange(gfdAnimController_tag *a1, s32 a1_, s32 a3);
-gfdItemArray_tag *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController_tag *a1, s32 a1_, s32 a3);
-s64 gfdAnimControllerSetNeck(gfdAnimController_tag *a1, gfdAnimControllerNeckInfo_tag *a1_);
+void gfdAnimControllerRelease(gfdAnimController *pAnimCtrl);
+gfdAnimController *gfdAnimControllerClone(gfdAnimController *a0);
+void gfdAnimControllerSetAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
+void gfdAnimControllerClearAnimation(gfdAnimController *pAnimCtrl, u32 track, f32 blend);
+void gfdAnimControllerSetAnimationInside(gfdAnimController *pAnimCtrl, u32 track, void *pAnimation, long double blend, long double weight, u32 flags, u32 type);
+void gfdAnimControllerSetAdditionalAnimation(gfdAnimController *pAnimCtrl, u32 track, u32 anim, f32 blend, f32 weight, u32 flags);
+s64 gfdAnimControllerGetActiveSequence(gfdAnimController *controller, u32 track);
+u32 gfdAnimControllerGetAnimationNumber(gfdAnimController *pAnimCtrl, u32 track);
+void gfdAnimControllerUpdate(gfdAnimController *pAnimCtrl, f32 deltaTime);
+char gfdAnimControllerGetBoundingBox(gfdAnimController *pAnimCtrl, gfdBoundingBox *pOut);
+void gfdAnimControllerSetSpeed(gfdAnimController *pAnimCtrl, u32 track, f32 speed);
+f32 gfdAnimControllerGetPlaybackRate(gfdAnimController *a0, u64 a1);
+void gfdAnimControllerSetTrackWeight(gfdAnimController *ctl, u32 track, f32 value);
+f32 gfdAnimControllerGetTrackWeight(gfdAnimController *ctl, u32 track);
+void gfdAnimControllerSetCurrentTime(gfdAnimController *pAnimCtrl, u32 track, f32 time);
+f32 gfdAnimControllerRefreshTrack(gfdAnimController *ctl, u32 track);
+f32 gfdAnimControllerGetDuration(gfdAnimController *pAnimCtrl, u32 track);
+void gfdAnimControllerSetLoop(gfdAnimController *pAnimCtrl, u32 track, char b);
+s64 gfdAnimControllerResume(gfdAnimController *a0);
+s64 gfdAnimControllerPause(gfdAnimController *a0);
+char gfdAnimControllerCheckActive(gfdAnimController *pAnimCtrl, u32 track);
+s64 gfdAnimControllerCheckLoop(gfdAnimController *a1, u32 a1_);
+bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1);
+char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl);
+char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, u32 track);
+s32 gfdAnimControllerGetBaseAnimationCount(gfdAnimController *pAnimCtrl);
+s64 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *a0);
+s64 gfdAnimControllerSetInterpolator(gfdAnimController *a0, gfdAnimInterpolator *a1);
+gfdAnimInterpolator *gfdAnimControllerGetInterpolator(gfdAnimController *pAnimCtrl);
+void gfdAnimControllerSetEffector(gfdAnimController *pAnimCtrl, gfdAnimEffector *pAnimEffector);
+gfdAnimEffector *gfdAnimControllerGetEffector(gfdAnimController *pAnimCtrl);
+char gfdAnimControllerCheckTranslation(gfdAnimController *pAnimCtrl);
+char gfdAnimControllerGetTranslation(gfdAnimController *pAnimCtrl, long double deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
+char gfdAnimControllerGetBlendingTranslation(gfdAnimController *pAnimCtrl, f32 deltaTime, _VmathVector3 *pTranslate, _VmathQuat *pRotate);
+char gfdAnimControllerCheckExistAnimation(gfdAnimController *pAnimCtrl, u32 anim);
+f32 gfdAnimControllerGetBaseAnimationTime(gfdAnimController *a1, u32 a1_);
+gfdItemArray *gfdAnimControllerReleaseBaseRange(gfdAnimController *a1, s32 a1_, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseBaseRangeAsync(gfdAnimController *a1, s32 a1_, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseAdditionalRange(gfdAnimController *a1, s32 a1_, s32 a3);
+gfdItemArray *gfdAnimControllerReleaseAdditionalRangeAsync(gfdAnimController *a1, s32 a1_, s32 a3);
+s64 gfdAnimControllerSetNeck(gfdAnimController *a1, gfdAnimControllerNeckInfo *a1_);
 s64 gfdMeshCreateAnimInterpolator(s64 a1);
-s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad_tag *a0);
+s64 gfdAnimControllerLoadStream(gfdAnimControllerLoad *a0);
 s64 gfdAnimControllerCreateStreamAsync(s64 a1, s64 a1_);
 s64 gfdAnimControllerCreateFileAsync(s64 a1);
-s64 gfdAnimControllerLoadJob(gfdJobWork_tag *a0);
-bool gfdAnimControllerIsReady(gfdMesh_tag *a0);
-void gfdAnimControllerStreamRead(gfdStream_tag *a1, gfdAnimController_tag *a1_, s64 a3);
-s32 gfdAnimControllerStreamWrite(gfdStream_tag *pStream, gfdAnimController_tag *pAnimCtrl);
+s64 gfdAnimControllerLoadJob(gfdJobWork *a0);
+bool gfdAnimControllerIsReady(gfdMesh *a0);
+void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a1_, s64 a3);
+s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl);
 #ifdef __cplusplus
 }
 #endif

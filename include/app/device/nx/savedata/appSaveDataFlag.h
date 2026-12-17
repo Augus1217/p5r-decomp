@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSaveDataFlag_fields
+/// Size 0x18.
+class appSaveDataFlag
 {
-    s64 m_pBuffer;
-    s32 m_Size;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveDataFlag_fields, 16);
-OFFSET_ASSERT(appSaveDataFlag_fields, m_pBuffer, 0);
-OFFSET_ASSERT(appSaveDataFlag_fields, m_Size, 8);
-OFFSET_ASSERT(appSaveDataFlag_fields, m_unk14, 12);
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveDataFlag
-{
-    appSaveDataFlag_fields fields;
-    virtual s64 SetBuffer(void*a0, unsigned long a1);
+    virtual s64 ResetTarget();
+    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool IsValid();
     virtual bool IsValidAlt();
     virtual s64 Finish();
 };
 SIZE_ASSERT(appSaveDataFlag, 24);
-OFFSET_ASSERT(appSaveDataFlag, fields, 8);
-
-struct appSaveDataFlag_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*IsValid)(void);
-    bool(*IsValidAlt)(void);
-    s64(*Finish)(void);
-};
-SIZE_ASSERT(appSaveDataFlag_vtbl, 56);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, IsValid, 32);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, IsValidAlt, 40);
-OFFSET_ASSERT(appSaveDataFlag_vtbl, Finish, 48);
+OFFSET_ASSERT(appSaveDataFlag, m_pBuffer, 8);
+OFFSET_ASSERT(appSaveDataFlag, m_Size, 16);
+OFFSET_ASSERT(appSaveDataFlag, m_unk14, 20);

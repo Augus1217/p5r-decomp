@@ -4,25 +4,28 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct ThreadVariableList
+/// Size 0x40.
+class ThreadVariableList
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
+public:
+    s64 m_pVtable; ///< 0x0
+    s64 m_pNodeVtable; ///< 0x8
+    s64 m_pBeginNode; ///< 0x10
+    s64 m_pCacheNode; ///< 0x18
+    s64 m_pEndNode; ///< 0x20
+    s64 m_pFreeNode; ///< 0x28
+    s64 m_pHandler; ///< 0x30
+    s64 m_pRoot; ///< 0x38
+
     ~ThreadVariableList();
 };
 } }
-SIZE_ASSERT(nn_nex_ThreadVariableList, 64);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_ThreadVariableList, m_unk38, 56);
+SIZE_ASSERT(nn::nex::ThreadVariableList, 64);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pNodeVtable, 8);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pBeginNode, 16);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pCacheNode, 24);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pEndNode, 32);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pFreeNode, 40);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pHandler, 48);
+OFFSET_ASSERT(nn::nex::ThreadVariableList, m_pRoot, 56);

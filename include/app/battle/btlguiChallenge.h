@@ -5,256 +5,274 @@
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
-struct guiChallenge_fields
+/// Size 0x3F0.
+class guiChallenge : public guiSystem
 {
-    btl_guiSystem_fields base;
-    s64 m_pSub;
-    s64 m_pNext;
-    s64 m_pPrev;
-    s32 m_ItemNum;
-    u8 m_unk2c[4];
-    btlGuiChallengeItemList_tag *m_pItemList;
-    s64 m_pNode;
-    s64 m_pTail;
-    s32 m_Index;
-    u8 m_unk4c[20];
-    f32 m_Timer;
-    f32 m_TimerRange;
-    u8 m_unk68[16];
-    f32 m_Wait;
-    f32 m_WaitRange;
-    u8 m_unk80[16];
-    f32 m_Fade;
-    f32 m_FadeRange;
-    u8 m_unk98[16];
-    f32 m_Blink;
-    f32 m_BlinkRange;
-    u8 m_unkb0[16];
-    f32 m_Scroll;
-    f32 m_ScrollRange;
-    u8 m_unkc8[16];
-    f32 m_Shake;
-    f32 m_ShakeRange;
-    u8 m_unke0[16];
-    f32 m_Pulse;
-    f32 m_PulseRange;
-    s32 m_Buf;
-    s32 m_unkfc;
-    f32 m_unk100;
-    f32 m_unk104;
-    u8 m_unk108;
-    u8 m_unk109[3];
-    s32 m_unk10c;
-    s32 m_unk110;
-    u8 m_unk114[12];
-    s32 m_unk120;
-    s32 m_unk124;
-    u8 m_unk128[12];
-    s32 m_unk134;
-    s32 m_unk138;
-    u8 m_unk13c[12];
-    s32 m_unk148;
-    s32 m_unk14c;
-    u8 m_unk150[12];
-    s32 m_unk15c;
-    s32 m_unk160;
-    u8 m_unk164[12];
-    s32 m_unk170;
-    s32 m_unk174;
-    u8 m_unk178[12];
-    s32 m_unk184;
-    s32 m_unk188;
-    s32 m_unk18c;
-    s32 m_unk190;
-    s32 m_unk194;
-    u8 m_unk198[28];
-    s32 m_unk1b4;
-    u8 m_unk1b8[20];
-    u8 m_unk1cc;
-    u8 m_unk1cd[7];
-    f32 m_unk1d4;
-    u8 m_unk1d8[24];
-    f32 m_unk1f0;
-    u8 m_unk1f4[24];
-    f32 m_unk20c;
-    u8 m_unk210[24];
-    f32 m_unk228;
-    u8 m_unk22c[108];
-    s32 m_Work;
-    u8 m_unk29c[212];
-    s64 m_pObj;
-    s64 m_pAlloc;
-    btlGuiChallengeLinkNode_tag *m_pLinkNode;
-    s64 m_pResource;
-    u8 m_unk390[32];
-    btlGuiChallengeParam_tag *m_pParam;
-    s32 m_Progress;
-    s32 m_Step;
-    s32 m_Max;
-    u8 m_unk3c4[24];
-    u8 m_Active;
-    u8 m_unk3dd[6];
-    u8 m_Visible;
-    u8 m_unk3e4[3];
-    u8 m_Locked;
-    u8 m_unk3e8[8];
-};
-}
-SIZE_ASSERT(btl_guiChallenge_fields, 1000);
-OFFSET_ASSERT(btl_guiChallenge_fields, base, 0);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pSub, 8);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pNext, 16);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pPrev, 24);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_ItemNum, 32);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk2c, 36);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pItemList, 40);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pNode, 48);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pTail, 56);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Index, 64);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk4c, 68);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Timer, 88);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_TimerRange, 92);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk68, 96);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Wait, 112);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_WaitRange, 116);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk80, 120);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Fade, 136);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_FadeRange, 140);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk98, 144);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Blink, 160);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_BlinkRange, 164);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unkb0, 168);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Scroll, 184);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_ScrollRange, 188);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unkc8, 192);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Shake, 208);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_ShakeRange, 212);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unke0, 216);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Pulse, 232);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_PulseRange, 236);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Buf, 240);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unkfc, 244);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk100, 248);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk104, 252);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk108, 256);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk109, 257);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk10c, 260);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk110, 264);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk114, 268);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk120, 280);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk124, 284);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk128, 288);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk134, 300);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk138, 304);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk13c, 308);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk148, 320);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk14c, 324);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk150, 328);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk15c, 340);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk160, 344);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk164, 348);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk170, 360);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk174, 364);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk178, 368);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk184, 380);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk188, 384);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk18c, 388);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk190, 392);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk194, 396);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk198, 400);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1b4, 428);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1b8, 432);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1cc, 452);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1cd, 453);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1d4, 460);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1d8, 464);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1f0, 488);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk1f4, 492);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk20c, 516);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk210, 520);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk228, 544);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk22c, 548);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Work, 656);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk29c, 660);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pObj, 872);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pAlloc, 880);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pLinkNode, 888);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pResource, 896);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk390, 904);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_pParam, 936);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Progress, 944);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Step, 948);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Max, 952);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk3c4, 956);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Active, 980);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk3dd, 981);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Visible, 987);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk3e4, 988);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_Locked, 991);
-OFFSET_ASSERT(btl_guiChallenge_fields, m_unk3e8, 992);
+public:
+    s64 m_pSub; ///< 0x10
+    s64 m_pNext; ///< 0x18
+    s64 m_pPrev; ///< 0x20
+    s32 m_ItemNum; ///< 0x28
+    u8 m_unk2c[4]; ///< 0x2C
+    btlGuiChallengeItemList *m_pItemList; ///< 0x30
+    s64 m_pNode; ///< 0x38
+    s64 m_pTail; ///< 0x40
+    s32 m_Index; ///< 0x48
+    u8 m_unk4c[20]; ///< 0x4C
+    f32 m_Timer; ///< 0x60
+    f32 m_TimerRange; ///< 0x64
+    u8 m_unk68[16]; ///< 0x68
+    f32 m_Wait; ///< 0x78
+    f32 m_WaitRange; ///< 0x7C
+    u8 m_unk80[16]; ///< 0x80
+    f32 m_Fade; ///< 0x90
+    f32 m_FadeRange; ///< 0x94
+    u8 m_unk98[16]; ///< 0x98
+    f32 m_Blink; ///< 0xA8
+    f32 m_BlinkRange; ///< 0xAC
+    u8 m_unkb0[16]; ///< 0xB0
+    f32 m_Scroll; ///< 0xC0
+    f32 m_ScrollRange; ///< 0xC4
+    u8 m_unkc8[16]; ///< 0xC8
+    f32 m_Shake; ///< 0xD8
+    f32 m_ShakeRange; ///< 0xDC
+    u8 m_unke0[16]; ///< 0xE0
+    f32 m_Pulse; ///< 0xF0
+    f32 m_PulseRange; ///< 0xF4
+    s32 m_Buf; ///< 0xF8
+    s32 m_unkfc; ///< 0xFC
+    f32 m_unk100; ///< 0x100
+    f32 m_unk104; ///< 0x104
+    u8 m_unk108; ///< 0x108
+    u8 m_unk109[3]; ///< 0x109
+    s32 m_unk10c; ///< 0x10C
+    s32 m_unk110; ///< 0x110
+    u8 m_unk114[12]; ///< 0x114
+    s32 m_unk120; ///< 0x120
+    s32 m_unk124; ///< 0x124
+    u8 m_unk128[12]; ///< 0x128
+    s32 m_unk134; ///< 0x134
+    s32 m_unk138; ///< 0x138
+    u8 m_unk13c[12]; ///< 0x13C
+    s32 m_unk148; ///< 0x148
+    s32 m_unk14c; ///< 0x14C
+    u8 m_unk150[12]; ///< 0x150
+    s32 m_unk15c; ///< 0x15C
+    s32 m_unk160; ///< 0x160
+    u8 m_unk164[12]; ///< 0x164
+    s32 m_unk170; ///< 0x170
+    s32 m_unk174; ///< 0x174
+    u8 m_unk178[12]; ///< 0x178
+    s32 m_unk184; ///< 0x184
+    s32 m_unk188; ///< 0x188
+    s32 m_unk18c; ///< 0x18C
+    s32 m_unk190; ///< 0x190
+    s32 m_unk194; ///< 0x194
+    u8 m_unk198[28]; ///< 0x198
+    s32 m_unk1b4; ///< 0x1B4
+    u8 m_unk1b8[20]; ///< 0x1B8
+    u8 m_unk1cc; ///< 0x1CC
+    u8 m_unk1cd[7]; ///< 0x1CD
+    f32 m_unk1d4; ///< 0x1D4
+    u8 m_unk1d8[24]; ///< 0x1D8
+    f32 m_unk1f0; ///< 0x1F0
+    u8 m_unk1f4[24]; ///< 0x1F4
+    f32 m_unk20c; ///< 0x20C
+    u8 m_unk210[24]; ///< 0x210
+    f32 m_unk228; ///< 0x228
+    u8 m_unk22c[44]; ///< 0x22C
+    s64 m_Pos; ///< 0x258
+    s64 m_Scale; ///< 0x260
+    u8 m_unk268[24]; ///< 0x268
+    s32 m_Width; ///< 0x280
+    u8 m_unk284[8]; ///< 0x284
+    s32 m_Ratio; ///< 0x28C
+    u8 m_unk290[8]; ///< 0x290
+    s32 m_Work; ///< 0x298
+    u8 m_unk29c[212]; ///< 0x29C
+    s64 m_pObj; ///< 0x370
+    s64 m_pAlloc; ///< 0x378
+    btlGuiChallengeLinkNode *m_pLinkNode; ///< 0x380
+    s64 m_pResource; ///< 0x388
+    u8 m_unk390[24]; ///< 0x390
+    s64 m_pSetup; ///< 0x3A8
+    btlGuiChallengeParam *m_pParam; ///< 0x3B0
+    s32 m_Progress; ///< 0x3B8
+    s32 m_Step; ///< 0x3BC
+    s32 m_Max; ///< 0x3C0
+    u8 m_unk3c4[12]; ///< 0x3C4
+    s64 m_Alpha; ///< 0x3D0
+    s32 m_State; ///< 0x3D8
+    u8 m_Active; ///< 0x3DC
+    u8 m_unk3dd[3]; ///< 0x3DD
+    s8 m_IsEnabled; ///< 0x3E0
+    s8 m_IsReady; ///< 0x3E1
+    s8 m_IsStarted; ///< 0x3E2
+    u8 m_Visible; ///< 0x3E3
+    s16 m_Mode; ///< 0x3E4
+    s8 m_IsDone; ///< 0x3E6
+    u8 m_Locked; ///< 0x3E7
+    s16 m_Select; ///< 0x3E8
+    u8 m_unk3ea[6]; ///< 0x3EA
 
-namespace btl { 
-struct guiChallenge
-{
-    btl_guiChallenge_fields fields;
     virtual ~guiChallenge();
-    virtual s64 Initialize(btl_Package*a0);
-    virtual s64 Update(btlGuiChallengePackage_tag*a0, float a1);
-    virtual void Update(btl_Package*a0);
+    virtual void Initialize(btl::Package *pkg);
     guiChallenge();
+    s64 Update(btlGuiChallengePackage *a0, float a1);
+    void Update(btl::Package *a0);
 };
 }
-SIZE_ASSERT(btl_guiChallenge, 1008);
-OFFSET_ASSERT(btl_guiChallenge, fields, 8);
+SIZE_ASSERT(btl::guiChallenge, 1008);
+OFFSET_ASSERT(btl::guiChallenge, m_pSub, 16);
+OFFSET_ASSERT(btl::guiChallenge, m_pNext, 24);
+OFFSET_ASSERT(btl::guiChallenge, m_pPrev, 32);
+OFFSET_ASSERT(btl::guiChallenge, m_ItemNum, 40);
+OFFSET_ASSERT(btl::guiChallenge, m_unk2c, 44);
+OFFSET_ASSERT(btl::guiChallenge, m_pItemList, 48);
+OFFSET_ASSERT(btl::guiChallenge, m_pNode, 56);
+OFFSET_ASSERT(btl::guiChallenge, m_pTail, 64);
+OFFSET_ASSERT(btl::guiChallenge, m_Index, 72);
+OFFSET_ASSERT(btl::guiChallenge, m_unk4c, 76);
+OFFSET_ASSERT(btl::guiChallenge, m_Timer, 96);
+OFFSET_ASSERT(btl::guiChallenge, m_TimerRange, 100);
+OFFSET_ASSERT(btl::guiChallenge, m_unk68, 104);
+OFFSET_ASSERT(btl::guiChallenge, m_Wait, 120);
+OFFSET_ASSERT(btl::guiChallenge, m_WaitRange, 124);
+OFFSET_ASSERT(btl::guiChallenge, m_unk80, 128);
+OFFSET_ASSERT(btl::guiChallenge, m_Fade, 144);
+OFFSET_ASSERT(btl::guiChallenge, m_FadeRange, 148);
+OFFSET_ASSERT(btl::guiChallenge, m_unk98, 152);
+OFFSET_ASSERT(btl::guiChallenge, m_Blink, 168);
+OFFSET_ASSERT(btl::guiChallenge, m_BlinkRange, 172);
+OFFSET_ASSERT(btl::guiChallenge, m_unkb0, 176);
+OFFSET_ASSERT(btl::guiChallenge, m_Scroll, 192);
+OFFSET_ASSERT(btl::guiChallenge, m_ScrollRange, 196);
+OFFSET_ASSERT(btl::guiChallenge, m_unkc8, 200);
+OFFSET_ASSERT(btl::guiChallenge, m_Shake, 216);
+OFFSET_ASSERT(btl::guiChallenge, m_ShakeRange, 220);
+OFFSET_ASSERT(btl::guiChallenge, m_unke0, 224);
+OFFSET_ASSERT(btl::guiChallenge, m_Pulse, 240);
+OFFSET_ASSERT(btl::guiChallenge, m_PulseRange, 244);
+OFFSET_ASSERT(btl::guiChallenge, m_Buf, 248);
+OFFSET_ASSERT(btl::guiChallenge, m_unkfc, 252);
+OFFSET_ASSERT(btl::guiChallenge, m_unk100, 256);
+OFFSET_ASSERT(btl::guiChallenge, m_unk104, 260);
+OFFSET_ASSERT(btl::guiChallenge, m_unk108, 264);
+OFFSET_ASSERT(btl::guiChallenge, m_unk109, 265);
+OFFSET_ASSERT(btl::guiChallenge, m_unk10c, 268);
+OFFSET_ASSERT(btl::guiChallenge, m_unk110, 272);
+OFFSET_ASSERT(btl::guiChallenge, m_unk114, 276);
+OFFSET_ASSERT(btl::guiChallenge, m_unk120, 288);
+OFFSET_ASSERT(btl::guiChallenge, m_unk124, 292);
+OFFSET_ASSERT(btl::guiChallenge, m_unk128, 296);
+OFFSET_ASSERT(btl::guiChallenge, m_unk134, 308);
+OFFSET_ASSERT(btl::guiChallenge, m_unk138, 312);
+OFFSET_ASSERT(btl::guiChallenge, m_unk13c, 316);
+OFFSET_ASSERT(btl::guiChallenge, m_unk148, 328);
+OFFSET_ASSERT(btl::guiChallenge, m_unk14c, 332);
+OFFSET_ASSERT(btl::guiChallenge, m_unk150, 336);
+OFFSET_ASSERT(btl::guiChallenge, m_unk15c, 348);
+OFFSET_ASSERT(btl::guiChallenge, m_unk160, 352);
+OFFSET_ASSERT(btl::guiChallenge, m_unk164, 356);
+OFFSET_ASSERT(btl::guiChallenge, m_unk170, 368);
+OFFSET_ASSERT(btl::guiChallenge, m_unk174, 372);
+OFFSET_ASSERT(btl::guiChallenge, m_unk178, 376);
+OFFSET_ASSERT(btl::guiChallenge, m_unk184, 388);
+OFFSET_ASSERT(btl::guiChallenge, m_unk188, 392);
+OFFSET_ASSERT(btl::guiChallenge, m_unk18c, 396);
+OFFSET_ASSERT(btl::guiChallenge, m_unk190, 400);
+OFFSET_ASSERT(btl::guiChallenge, m_unk194, 404);
+OFFSET_ASSERT(btl::guiChallenge, m_unk198, 408);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1b4, 436);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1b8, 440);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1cc, 460);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1cd, 461);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1d4, 468);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1d8, 472);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1f0, 496);
+OFFSET_ASSERT(btl::guiChallenge, m_unk1f4, 500);
+OFFSET_ASSERT(btl::guiChallenge, m_unk20c, 524);
+OFFSET_ASSERT(btl::guiChallenge, m_unk210, 528);
+OFFSET_ASSERT(btl::guiChallenge, m_unk228, 552);
+OFFSET_ASSERT(btl::guiChallenge, m_unk22c, 556);
+OFFSET_ASSERT(btl::guiChallenge, m_Pos, 600);
+OFFSET_ASSERT(btl::guiChallenge, m_Scale, 608);
+OFFSET_ASSERT(btl::guiChallenge, m_unk268, 616);
+OFFSET_ASSERT(btl::guiChallenge, m_Width, 640);
+OFFSET_ASSERT(btl::guiChallenge, m_unk284, 644);
+OFFSET_ASSERT(btl::guiChallenge, m_Ratio, 652);
+OFFSET_ASSERT(btl::guiChallenge, m_unk290, 656);
+OFFSET_ASSERT(btl::guiChallenge, m_Work, 664);
+OFFSET_ASSERT(btl::guiChallenge, m_unk29c, 668);
+OFFSET_ASSERT(btl::guiChallenge, m_pObj, 880);
+OFFSET_ASSERT(btl::guiChallenge, m_pAlloc, 888);
+OFFSET_ASSERT(btl::guiChallenge, m_pLinkNode, 896);
+OFFSET_ASSERT(btl::guiChallenge, m_pResource, 904);
+OFFSET_ASSERT(btl::guiChallenge, m_unk390, 912);
+OFFSET_ASSERT(btl::guiChallenge, m_pSetup, 936);
+OFFSET_ASSERT(btl::guiChallenge, m_pParam, 944);
+OFFSET_ASSERT(btl::guiChallenge, m_Progress, 952);
+OFFSET_ASSERT(btl::guiChallenge, m_Step, 956);
+OFFSET_ASSERT(btl::guiChallenge, m_Max, 960);
+OFFSET_ASSERT(btl::guiChallenge, m_unk3c4, 964);
+OFFSET_ASSERT(btl::guiChallenge, m_Alpha, 976);
+OFFSET_ASSERT(btl::guiChallenge, m_State, 984);
+OFFSET_ASSERT(btl::guiChallenge, m_Active, 988);
+OFFSET_ASSERT(btl::guiChallenge, m_unk3dd, 989);
+OFFSET_ASSERT(btl::guiChallenge, m_IsEnabled, 992);
+OFFSET_ASSERT(btl::guiChallenge, m_IsReady, 993);
+OFFSET_ASSERT(btl::guiChallenge, m_IsStarted, 994);
+OFFSET_ASSERT(btl::guiChallenge, m_Visible, 995);
+OFFSET_ASSERT(btl::guiChallenge, m_Mode, 996);
+OFFSET_ASSERT(btl::guiChallenge, m_IsDone, 998);
+OFFSET_ASSERT(btl::guiChallenge, m_Locked, 999);
+OFFSET_ASSERT(btl::guiChallenge, m_Select, 1000);
+OFFSET_ASSERT(btl::guiChallenge, m_unk3ea, 1002);
 
-namespace btl { 
-struct guiChallenge_vtbl
+/// Size 0x20.
+typedef struct btlGuiChallengeItemList_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Initialize)(btl_Package *);
-    s64(*Update)(void);
-    void(*Update_4)(btl_Package *, f32);
-    void(*Render)(btl_Package *);
-};
-}
-SIZE_ASSERT(btl_guiChallenge_vtbl, 48);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, Initialize, 16);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, Update, 24);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, Update_4, 32);
-OFFSET_ASSERT(btl_guiChallenge_vtbl, Render, 40);
+    u8 unk0[24]; ///< 0x0
+    s64 pHandler; ///< 0x18
+} btlGuiChallengeItemList;
+SIZE_ASSERT(btlGuiChallengeItemList, 32);
+OFFSET_ASSERT(btlGuiChallengeItemList, unk0, 0);
+OFFSET_ASSERT(btlGuiChallengeItemList, pHandler, 24);
 
-struct btlGuiChallengeParam_tag
+/// Size 0x10.
+typedef struct btlGuiChallengeLinkNode_tag
 {
-    u8 unk0[32];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlGuiChallengeParam_tag, 40);
-OFFSET_ASSERT(btlGuiChallengeParam_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiChallengeParam_tag, pOwner, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlGuiChallengeLinkNode;
+SIZE_ASSERT(btlGuiChallengeLinkNode, 16);
+OFFSET_ASSERT(btlGuiChallengeLinkNode, unk0, 0);
+OFFSET_ASSERT(btlGuiChallengeLinkNode, pLink, 8);
 
-struct btlInfoSupportUpdateTask
+/// Size 0x28.
+typedef struct btlGuiChallengeParam_tag
 {
-    u8 unk8[16];
-    s64 m_pTaskNode;
+    u8 unk0[32]; ///< 0x0
+    s64 pOwner; ///< 0x20
+} btlGuiChallengeParam;
+SIZE_ASSERT(btlGuiChallengeParam, 40);
+OFFSET_ASSERT(btlGuiChallengeParam, unk0, 0);
+OFFSET_ASSERT(btlGuiChallengeParam, pOwner, 32);
+
+/// Size 0x20.
+class btlInfoSupportUpdateTask
+{
+public:
+    u8 unk8[16]; ///< 0x8
+    s64 m_pTaskNode; ///< 0x18
+
     virtual ~btlInfoSupportUpdateTask();
 };
 SIZE_ASSERT(btlInfoSupportUpdateTask, 32);
 OFFSET_ASSERT(btlInfoSupportUpdateTask, unk8, 8);
 OFFSET_ASSERT(btlInfoSupportUpdateTask, m_pTaskNode, 24);
 
-struct btlInfoSupportUpdateTask_vtbl
-{
-    void *vf0;
-    s64(*vf1)(btlInfoSupportUpdateTask *);
-};
-SIZE_ASSERT(btlInfoSupportUpdateTask_vtbl, 16);
-OFFSET_ASSERT(btlInfoSupportUpdateTask_vtbl, vf0, 0);
-OFFSET_ASSERT(btlInfoSupportUpdateTask_vtbl, vf1, 8);
-
 extern "C" {
-void btlShuffleSlotTable(btlGuiChallengeLayout_tag *a0, s32 a1);
-void btlSetCounterDigits(btlGuiChallengeLayout_tag *a0, s32 a1, char a2, char a3);
+void btlShuffleSlotTable(btlGuiChallengeLayout *a0, s32 a1);
+void btlSetCounterDigits(btlGuiChallengeLayout *a0, s32 a1, char a2, char a3);
 }

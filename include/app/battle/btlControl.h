@@ -2,798 +2,648 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/animation/btlAnimation_types.h"
+#include "app/battle/btlAnimationPlayer.h"
 #include "app/battle/btlPackage_types.h"
 #include "app/battle/btlRoute.h"
 #include "app/battle/btlSoundBoss.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
-struct btl_Control_Speed
-{
-    f32 m_Dash;
-    f32 m_Walk;
-};
-SIZE_ASSERT(btl_Control_Speed, 8);
-OFFSET_ASSERT(btl_Control_Speed, m_Dash, 0);
-OFFSET_ASSERT(btl_Control_Speed, m_Walk, 4);
-
 namespace btl { 
+/// Size 0x20.
 union Control_40_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Control_40_u, 32);
-OFFSET_ASSERT(btl_Control_40_u, b, 0);
-OFFSET_ASSERT(btl_Control_40_u, q, 0);
+SIZE_ASSERT(btl::Control_40_u, 32);
+OFFSET_ASSERT(btl::Control_40_u, b, 0);
+OFFSET_ASSERT(btl::Control_40_u, q, 0);
 
 namespace btl { 
+/// Size 0x20.
 union Control_60_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Control_60_u, 32);
-OFFSET_ASSERT(btl_Control_60_u, b, 0);
-OFFSET_ASSERT(btl_Control_60_u, q, 0);
+SIZE_ASSERT(btl::Control_60_u, 32);
+OFFSET_ASSERT(btl::Control_60_u, b, 0);
+OFFSET_ASSERT(btl::Control_60_u, q, 0);
 
 namespace btl { 
-struct Control_fields
+/// Size 0x80.
+class Control
 {
-    u8 m_Valid;
-    u8 m_unk9[3];
-    btl_Control_Speed m_Speed;
-    u8 m_unk14[12];
-    gfw_Point3 m_CurrentPoint;
-    gfw_Vec3 m_CurrentDirection;
-    btl_Control_40_u m_spUnit;
-    btl_Control_60_u m_spAnimation;
-};
-}
-SIZE_ASSERT(btl_Control_fields, 120);
-OFFSET_ASSERT(btl_Control_fields, m_Valid, 0);
-OFFSET_ASSERT(btl_Control_fields, m_unk9, 1);
-OFFSET_ASSERT(btl_Control_fields, m_Speed, 4);
-OFFSET_ASSERT(btl_Control_fields, m_unk14, 12);
-OFFSET_ASSERT(btl_Control_fields, m_CurrentPoint, 24);
-OFFSET_ASSERT(btl_Control_fields, m_CurrentDirection, 40);
-OFFSET_ASSERT(btl_Control_fields, m_spUnit, 56);
-OFFSET_ASSERT(btl_Control_fields, m_spAnimation, 88);
-
-namespace btl { 
-struct Control
-{
+public:
+    struct Speed;
     struct MoveMode;
-    typedef MoveMode btl_Control_MoveMode;
     struct RouteType;
-    typedef RouteType btl_Control_RouteType;
-    btl_Control_fields fields;
+    /// Size 0x8.
+    struct Speed
+    {
+        f32 m_Dash; ///< 0x0
+        f32 m_Walk; ///< 0x4
+    };
+    u8 m_Valid; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    btl::Control::Speed m_Speed; ///< 0xC
+    u8 m_unk14[12]; ///< 0x14
+    gfw::Point3 m_CurrentPoint; ///< 0x20
+    gfw::Vec3 m_CurrentDirection; ///< 0x30
+    btl::Control_40_u m_spUnit; ///< 0x40
+    btl::Control_60_u m_spAnimation; ///< 0x60
+
     virtual ~Control();
+    virtual s64 vf2() = 0;
     virtual char IsValid() const;
     virtual void SetValid(char b);
     virtual void SetSpeed(float dash, float walk);
     virtual void Shake(float a0);
+    virtual void Free(char override) = 0;
+    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
+    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
+    virtual s64 HasTarget() = 0;
+    virtual s64 IsLooking() = 0;
+    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
+    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
+    virtual void SetHomeRotation(char moment, char override) = 0;
     virtual void SetTarget();
-    virtual void SetTargetPoint(gfw_Point3 const&a0, btl_Control_MoveMode a1, btl_Control_RouteType a2, char a3, char a4);
+    virtual void SetTargetPoint(gfw::Point3 const&a0, btl::Control::MoveMode a1, btl::Control::RouteType a2, char a3, char a4);
     virtual void ShuffleAroundTarget();
     virtual void LookTarget();
-    virtual void LookTargetPoint(gfw_Point3 const&a0, char a1, char a2);
+    virtual void LookTargetPoint(gfw::Point3 const&a0, char a1, char a2);
     virtual void Damage();
     virtual void DamageLarge();
     virtual void KeepSpace(float a0, char a1);
-    virtual void SetAnimationTransfer(btl_Package*a0, gfw_Vec3 const*a1);
+    virtual void Sleep(float time, char override) = 0;
+    virtual void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const*a1);
     virtual void Cancel();
     virtual char IsRunning();
     virtual char IsMoving();
     virtual char IsFree();
     virtual char IsDamage();
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual f32 GetSpeed() = 0;
 };
 }
-typedef btl::Control::MoveMode btl_Control_MoveMode;
-typedef btl::Control::RouteType btl_Control_RouteType;
-SIZE_ASSERT(btl_Control, 128);
-OFFSET_ASSERT(btl_Control, fields, 8);
-
-namespace btl { 
-struct Control_vtbl
-{
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*__cxa_pure_virtual)(void);
-    char(*IsValid)(void);
-    void(*SetValid)(char);
-    void(*SetSpeed)(f32, f32);
-    s64(*Shake)(void);
-    void(*Free)(char);
-    s64(*SetPose)(f32 *, s64, char);
-    s64(*SetRotationUnlessLooking)(s64, char);
-    s64(*HasTarget)(void);
-    s64(*IsLooking)(void);
-    void(*SetPosition)(gfw_Point3 *, char, char, char);
-    void(*SetRotation)(gfw_Quat *, char, char);
-    void(*SetHomeRotation)(char, char);
-    s64(*SetTarget)(void);
-    s64(*SetTarget_16)(void);
-    s64(*ShuffleAroundTarget)(void);
-    s64(*LookTarget)(void);
-    s64(*LookTarget_19)(void);
-    s64(*Damage)(void);
-    s64(*DamageLarge)(void);
-    s64(*KeepSpace)(void);
-    void(*Sleep)(f32, char);
-    s64(*SetAnimationTransfer)(void);
-    s64(*Cancel)(void);
-    s64(*IsRunning)(void);
-    s64(*IsMoving)(void);
-    s64(*IsFree)(void);
-    s64(*IsDamage)(void);
-    void(*UpdateRequest)(btl_Package *, btl_Unit *, long double);
-    void(*UpdateLocation)(btl_Package *, btl_Unit *, long double);
-    f32(*GetSpeed)(void);
-};
-}
-SIZE_ASSERT(btl_Control_vtbl, 264);
-OFFSET_ASSERT(btl_Control_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_Control_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_Control_vtbl, __cxa_pure_virtual, 16);
-OFFSET_ASSERT(btl_Control_vtbl, IsValid, 24);
-OFFSET_ASSERT(btl_Control_vtbl, SetValid, 32);
-OFFSET_ASSERT(btl_Control_vtbl, SetSpeed, 40);
-OFFSET_ASSERT(btl_Control_vtbl, Shake, 48);
-OFFSET_ASSERT(btl_Control_vtbl, Free, 56);
-OFFSET_ASSERT(btl_Control_vtbl, SetPose, 64);
-OFFSET_ASSERT(btl_Control_vtbl, SetRotationUnlessLooking, 72);
-OFFSET_ASSERT(btl_Control_vtbl, HasTarget, 80);
-OFFSET_ASSERT(btl_Control_vtbl, IsLooking, 88);
-OFFSET_ASSERT(btl_Control_vtbl, SetPosition, 96);
-OFFSET_ASSERT(btl_Control_vtbl, SetRotation, 104);
-OFFSET_ASSERT(btl_Control_vtbl, SetHomeRotation, 112);
-OFFSET_ASSERT(btl_Control_vtbl, SetTarget, 120);
-OFFSET_ASSERT(btl_Control_vtbl, SetTarget_16, 128);
-OFFSET_ASSERT(btl_Control_vtbl, ShuffleAroundTarget, 136);
-OFFSET_ASSERT(btl_Control_vtbl, LookTarget, 144);
-OFFSET_ASSERT(btl_Control_vtbl, LookTarget_19, 152);
-OFFSET_ASSERT(btl_Control_vtbl, Damage, 160);
-OFFSET_ASSERT(btl_Control_vtbl, DamageLarge, 168);
-OFFSET_ASSERT(btl_Control_vtbl, KeepSpace, 176);
-OFFSET_ASSERT(btl_Control_vtbl, Sleep, 184);
-OFFSET_ASSERT(btl_Control_vtbl, SetAnimationTransfer, 192);
-OFFSET_ASSERT(btl_Control_vtbl, Cancel, 200);
-OFFSET_ASSERT(btl_Control_vtbl, IsRunning, 208);
-OFFSET_ASSERT(btl_Control_vtbl, IsMoving, 216);
-OFFSET_ASSERT(btl_Control_vtbl, IsFree, 224);
-OFFSET_ASSERT(btl_Control_vtbl, IsDamage, 232);
-OFFSET_ASSERT(btl_Control_vtbl, UpdateRequest, 240);
-OFFSET_ASSERT(btl_Control_vtbl, UpdateLocation, 248);
-OFFSET_ASSERT(btl_Control_vtbl, GetSpeed, 256);
+SIZE_ASSERT(btl::Control, 128);
+OFFSET_ASSERT(btl::Control, m_Valid, 8);
+OFFSET_ASSERT(btl::Control, m_unk9, 9);
+OFFSET_ASSERT(btl::Control, m_Speed, 12);
+OFFSET_ASSERT(btl::Control, m_unk14, 20);
+OFFSET_ASSERT(btl::Control, m_CurrentPoint, 32);
+OFFSET_ASSERT(btl::Control, m_CurrentDirection, 48);
+OFFSET_ASSERT(btl::Control, m_spUnit, 64);
+OFFSET_ASSERT(btl::Control, m_spAnimation, 96);
+SIZE_ASSERT(btl::Control::Speed, 8);
+OFFSET_ASSERT(btl::Control::Speed, m_Dash, 0);
+OFFSET_ASSERT(btl::Control::Speed, m_Walk, 4);
 
 namespace btl { namespace control { 
+/// Size 0x10.
 union RoutePath_80_u
 {
-    u8 b[16];
-    s64 q[2];
+    u8 b[16]; ///< 0x0
+    s64 q[2]; ///< 0x0
 };
 } }
-SIZE_ASSERT(btl_control_RoutePath_80_u, 16);
-OFFSET_ASSERT(btl_control_RoutePath_80_u, b, 0);
-OFFSET_ASSERT(btl_control_RoutePath_80_u, q, 0);
+SIZE_ASSERT(btl::control::RoutePath_80_u, 16);
+OFFSET_ASSERT(btl::control::RoutePath_80_u, b, 0);
+OFFSET_ASSERT(btl::control::RoutePath_80_u, q, 0);
 
 namespace btl { namespace control { 
+/// Size 0x20.
 union RoutePath_90_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 } }
-SIZE_ASSERT(btl_control_RoutePath_90_u, 32);
-OFFSET_ASSERT(btl_control_RoutePath_90_u, b, 0);
-OFFSET_ASSERT(btl_control_RoutePath_90_u, q, 0);
+SIZE_ASSERT(btl::control::RoutePath_90_u, 32);
+OFFSET_ASSERT(btl::control::RoutePath_90_u, b, 0);
+OFFSET_ASSERT(btl::control::RoutePath_90_u, q, 0);
 
 namespace btl { namespace control { 
-struct RoutePath_fields
+/// Size 0x530.
+class RoutePath : public btl::Control
 {
-    btl_Control_fields base;
-    btl_control_RoutePath_80_u m_pRequest;
-    btl_control_RoutePath_90_u m_spRoute;
-    btl_Route_Node *m_pRouteNode;
-    btl_Route_Path m_RoutePath;
-    s32 m_RoutePathIndex;
-    u8 m_unk4cc[4];
-    gfw_Point3 m_RoutePoint;
-    f32 m_CurrentSpeed;
-    f32 m_StartSpeed;
-    f32 m_TargetSpeed;
-    f32 m_TotalDistance;
-    f32 m_TotalTime;
-    f32 m_BlendTime;
-    f32 m_ShakePower;
-    s32 m_ShakeFrame;
-    gfw_ObjectList m_RequestQueue;
-    u8 m_unk520[16];
-};
-} }
-SIZE_ASSERT(btl_control_RoutePath_fields, 1320);
-OFFSET_ASSERT(btl_control_RoutePath_fields, base, 0);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_pRequest, 120);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_spRoute, 136);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_pRouteNode, 168);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_RoutePath, 176);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_RoutePathIndex, 1216);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_unk4cc, 1220);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_RoutePoint, 1224);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_CurrentSpeed, 1240);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_StartSpeed, 1244);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_TargetSpeed, 1248);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_TotalDistance, 1252);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_TotalTime, 1256);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_BlendTime, 1260);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_ShakePower, 1264);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_ShakeFrame, 1268);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_RequestQueue, 1272);
-OFFSET_ASSERT(btl_control_RoutePath_fields, m_unk520, 1304);
+public:
+    btl::control::RoutePath_80_u m_pRequest; ///< 0x80
+    btl::control::RoutePath_90_u m_spRoute; ///< 0x90
+    btl::Route::Node *m_pRouteNode; ///< 0xB0
+    btl::Route::Path m_RoutePath; ///< 0xB8
+    s32 m_RoutePathIndex; ///< 0x4C8
+    u8 m_unk4cc[4]; ///< 0x4CC
+    gfw::Point3 m_RoutePoint; ///< 0x4D0
+    f32 m_CurrentSpeed; ///< 0x4E0
+    f32 m_StartSpeed; ///< 0x4E4
+    f32 m_TargetSpeed; ///< 0x4E8
+    f32 m_TotalDistance; ///< 0x4EC
+    f32 m_TotalTime; ///< 0x4F0
+    f32 m_BlendTime; ///< 0x4F4
+    f32 m_ShakePower; ///< 0x4F8
+    s32 m_ShakeFrame; ///< 0x4FC
+    gfw::ObjectList<>m_RequestQueue; ///< 0x500
+    s32 m_RequestNum; ///< 0x520
+    u8 m_unk524[12]; ///< 0x524
 
-namespace btl { namespace control { 
-struct RoutePath
-{
-    btl_control_RoutePath_fields fields;
     virtual ~RoutePath();
-    virtual s64 Shake(float a0);
-    virtual void Free(char override);
-    virtual s64 SetPose(gfw_Point3*a0, gfw_Quat*a1, char a2);
-    virtual s64 SetRotationUnlessLooking(gfw_Quat*a0, char a1);
-    virtual s64 HasTarget();
-    virtual s64 IsLooking();
-    virtual void SetPosition(gfw_Point3 const&pos, char moment, char height, char override);
-    virtual void SetRotation(gfw_Quat const&rotate, char moment, char override);
-    virtual void SetHomeRotation(char moment, char override);
-    virtual s64 SetTarget(gfw::SmartPointer<btl_Unit> a0, float a1, btl_Control_MoveMode a2, btl_Control_RouteType a3, char a4, char a5);
-    virtual s64 SetTarget(gfw_Point3 const&a0, btl_Control_MoveMode a1, btl_Control_RouteType a2, char a3, char a4);
-    virtual void ShuffleAroundTarget(gfw::SmartPointer<btl_Unit> a0, char override);
-    virtual void LookTarget(gfw::SmartPointer<btl_Unit> a0, char moment, char override);
-    virtual void LookTarget(gfw_Point3 const&point, char moment, char override);
-    virtual void Damage(gfw::SmartPointer<btl_Unit> a0, char override);
-    virtual void DamageLarge(gfw::SmartPointer<btl_Unit> a0, char override);
-    virtual void KeepSpace(float space, char override);
-    virtual void Sleep(float time, char override);
-    virtual void SetAnimationTransfer(btl_Package*a0, gfw_Vec3 const&a3);
+    virtual void Shake(float a0);
+    virtual void Free(char override) = 0;
+    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
+    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
+    virtual s64 HasTarget() = 0;
+    virtual s64 IsLooking() = 0;
+    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
+    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
+    virtual void SetHomeRotation(char moment, char override) = 0;
+    virtual void KeepSpace(float a0, char a1);
+    virtual void Sleep(float time, char override) = 0;
     virtual void Cancel();
-    virtual char IsRunning() const;
-    virtual char IsMoving() const;
-    virtual char IsFree() const;
-    virtual char IsDamage() const;
-    virtual void UpdateRequest(btl_Package*pkg, btl_Unit*unit, float deltaTime);
-    virtual void UpdateLocation(btl_Package*pkg, btl_Unit*unit, float deltaTime);
-    virtual f32 GetSpeed();
-    RoutePath(gfw::SmartPointer<btl_Route> spRoute, gfw::SmartPointer<btl_Unit> a1, gfw::SmartPointer<btl_Animation> a2);
-    char SetPoint(btl_Package*a0, btl_Unit*a3, float a4);
-    char SetRotate(btl_Package*a0, btl_Unit*a3, float a4);
-    char SearchAccessPoint(btl_Package*a0, btl_Unit*a3, float a4);
-    char TestTargetPoint(btl_Package*a0, btl_Unit*a3, float a4);
-    char SearchAroundPoint(btl_Package*a0, btl_Unit*a3, float a4);
-    char LookUnit(btl_Package*a0, btl_Unit*a3, float a4);
-    char SearchDamageAnimation(btl_Package*a0, btl_Unit*a3, float a4);
-    char DequeueRequest(btl_Package*a0, btl_Unit*a3, float a4);
-    char GenerateRoutePath(btl_Package*a0, btl_Unit*a3, float a4);
-    char MoveAlongRoutePath(btl_Package*a0, btl_Unit*a3, float a4);
-    long double GetNearestUnitAndLineDistance(btl_Package*a0, btl_Unit*a1, gfw_Point3 a2);
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, float deltaTime) = 0;
+    virtual f32 GetSpeed() = 0;
+    RoutePath(gfw::SmartPointer<btl::Route> spRoute, gfw::SmartPointer<btl::Unit> a1, gfw::SmartPointer<btl::Animation> a2);
+    char IsFree() const;
+    char IsDamage() const;
+    s64 SetTarget(gfw::SmartPointer<btl::Unit> a0, float a1, btl::Control::MoveMode a2, btl::Control::RouteType a3, char a4, char a5);
+    s64 SetTarget(gfw::Point3 const&a0, btl::Control::MoveMode a1, btl::Control::RouteType a2, char a3, char a4);
+    void ShuffleAroundTarget(gfw::SmartPointer<btl::Unit> a0, char override);
+    void LookTarget(gfw::SmartPointer<btl::Unit> a0, char moment, char override);
+    void LookTarget(gfw::Point3 const&point, char moment, char override);
+    void Damage(gfw::SmartPointer<btl::Unit> a0, char override);
+    void DamageLarge(gfw::SmartPointer<btl::Unit> a0, char override);
+    void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const&a3);
+    char IsRunning() const;
+    char IsMoving() const;
+    char SetPoint(btl::Package *a0, btl::Unit *a3, float a4);
+    char SetRotate(btl::Package *a0, btl::Unit *a3, float a4);
+    char SearchAccessPoint(btl::Package *a0, btl::Unit *a3, float a4);
+    char TestTargetPoint(btl::Package *a0, btl::Unit *a3, float a4);
+    char SearchAroundPoint(btl::Package *a0, btl::Unit *a3, float a4);
+    char LookUnit(btl::Package *a0, btl::Unit *a3, float a4);
+    char SearchDamageAnimation(btl::Package *a0, btl::Unit *a3, float a4);
+    char DequeueRequest(btl::Package *a0, btl::Unit *a3, float a4);
+    char GenerateRoutePath(btl::Package *a0, btl::Unit *a3, float a4);
+    char MoveAlongRoutePath(btl::Package *a0, btl::Unit *a3, float a4);
+    long double GetNearestUnitAndLineDistance(btl::Package *a0, btl::Unit *a1, gfw::Point3 a2);
 };
 } }
-SIZE_ASSERT(btl_control_RoutePath, 1328);
-OFFSET_ASSERT(btl_control_RoutePath, fields, 8);
+SIZE_ASSERT(btl::control::RoutePath, 1328);
+OFFSET_ASSERT(btl::control::RoutePath, m_pRequest, 128);
+OFFSET_ASSERT(btl::control::RoutePath, m_spRoute, 144);
+OFFSET_ASSERT(btl::control::RoutePath, m_pRouteNode, 176);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePath, 184);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePathIndex, 1224);
+OFFSET_ASSERT(btl::control::RoutePath, m_unk4cc, 1228);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePoint, 1232);
+OFFSET_ASSERT(btl::control::RoutePath, m_CurrentSpeed, 1248);
+OFFSET_ASSERT(btl::control::RoutePath, m_StartSpeed, 1252);
+OFFSET_ASSERT(btl::control::RoutePath, m_TargetSpeed, 1256);
+OFFSET_ASSERT(btl::control::RoutePath, m_TotalDistance, 1260);
+OFFSET_ASSERT(btl::control::RoutePath, m_TotalTime, 1264);
+OFFSET_ASSERT(btl::control::RoutePath, m_BlendTime, 1268);
+OFFSET_ASSERT(btl::control::RoutePath, m_ShakePower, 1272);
+OFFSET_ASSERT(btl::control::RoutePath, m_ShakeFrame, 1276);
+OFFSET_ASSERT(btl::control::RoutePath, m_RequestQueue, 1280);
+OFFSET_ASSERT(btl::control::RoutePath, m_RequestNum, 1312);
+OFFSET_ASSERT(btl::control::RoutePath, m_unk524, 1316);
 
-namespace btl { namespace control { 
-struct RoutePath_vtbl
+/// Size 0x8.
+class btlBossRouteRequest
 {
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*vf2)(void);
-    char(*IsValid)(void);
-    void(*SetValid)(char);
-    void(*SetSpeed)(f32, f32);
-    s64(*Shake)(void);
-    void(*Free)(char);
-    s64(*SetPose)(f32 *, s64, char);
-    s64(*SetRotationUnlessLooking)(s64, char);
-    s64(*HasTarget)(void);
-    s64(*IsLooking)(void);
-    void(*SetPosition)(gfw_Point3 *, char, char, char);
-    void(*SetRotation)(gfw_Quat *, char, char);
-    void(*SetHomeRotation)(char, char);
-    s64(*SetTarget)(void);
-    s64(*SetTarget_16)(void);
-    s64(*ShuffleAroundTarget)(void);
-    s64(*LookTarget)(void);
-    s64(*LookTarget_19)(void);
-    s64(*Damage)(void);
-    s64(*DamageLarge)(void);
-    s64(*KeepSpace)(void);
-    void(*Sleep)(f32, char);
-    s64(*SetAnimationTransfer)(void);
-    s64(*Cancel)(void);
-    s64(*IsRunning)(void);
-    s64(*IsMoving)(void);
-    s64(*IsFree)(void);
-    s64(*IsDamage)(void);
-    void(*UpdateRequest)(btl_Package *, btl_Unit *, long double);
-    void(*UpdateLocation)(btl_Package *, btl_Unit *, long double);
-    f32(*GetSpeed)(void);
-};
-} }
-SIZE_ASSERT(btl_control_RoutePath_vtbl, 264);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, vf2, 16);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsValid, 24);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetValid, 32);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetSpeed, 40);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, Shake, 48);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, Free, 56);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetPose, 64);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetRotationUnlessLooking, 72);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, HasTarget, 80);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsLooking, 88);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetPosition, 96);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetRotation, 104);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetHomeRotation, 112);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetTarget, 120);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetTarget_16, 128);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, ShuffleAroundTarget, 136);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, LookTarget, 144);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, LookTarget_19, 152);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, Damage, 160);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, DamageLarge, 168);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, KeepSpace, 176);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, Sleep, 184);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, SetAnimationTransfer, 192);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, Cancel, 200);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsRunning, 208);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsMoving, 216);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsFree, 224);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, IsDamage, 232);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, UpdateRequest, 240);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, UpdateLocation, 248);
-OFFSET_ASSERT(btl_control_RoutePath_vtbl, GetSpeed, 256);
-
-struct btlBossRouteRequest
-{
+public:
     virtual ~btlBossRouteRequest();
 };
 SIZE_ASSERT(btlBossRouteRequest, 8);
 
-struct btlBossRouteRequest_vtbl
+/// Size 0x20.
+typedef struct btlControlIdleOwnerArg_tag
 {
-    btlBossRouteRequest *(*dtor)(void);
-    void(*dtor_del)(void);
-};
-SIZE_ASSERT(btlBossRouteRequest_vtbl, 16);
-OFFSET_ASSERT(btlBossRouteRequest_vtbl, dtor, 0);
-OFFSET_ASSERT(btlBossRouteRequest_vtbl, dtor_del, 8);
+    u8 unk0[24]; ///< 0x0
+    s64 pfnCheck; ///< 0x18
+} btlControlIdleOwnerArg;
+SIZE_ASSERT(btlControlIdleOwnerArg, 32);
+OFFSET_ASSERT(btlControlIdleOwnerArg, unk0, 0);
+OFFSET_ASSERT(btlControlIdleOwnerArg, pfnCheck, 24);
 
-struct btlControlIdleOwnerArg_tag
+/// Size 0x10.
+typedef struct btlControlListNodeA_tag
 {
-    u8 unk0[24];
-    s64 pfnCheck;
-};
-SIZE_ASSERT(btlControlIdleOwnerArg_tag, 32);
-OFFSET_ASSERT(btlControlIdleOwnerArg_tag, unk0, 0);
-OFFSET_ASSERT(btlControlIdleOwnerArg_tag, pfnCheck, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeA;
+SIZE_ASSERT(btlControlListNodeA, 16);
+OFFSET_ASSERT(btlControlListNodeA, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeA, pNext, 8);
 
-struct btlControlListNodeA_tag
+/// Size 0x10.
+typedef struct btlControlListNodeB_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlListNodeA_tag, 16);
-OFFSET_ASSERT(btlControlListNodeA_tag, unk0, 0);
-OFFSET_ASSERT(btlControlListNodeA_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeB;
+SIZE_ASSERT(btlControlListNodeB, 16);
+OFFSET_ASSERT(btlControlListNodeB, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeB, pNext, 8);
 
-struct btlControlListNodeB_tag
+/// Size 0x10.
+typedef struct btlControlListNodeC_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlListNodeB_tag, 16);
-OFFSET_ASSERT(btlControlListNodeB_tag, unk0, 0);
-OFFSET_ASSERT(btlControlListNodeB_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeC;
+SIZE_ASSERT(btlControlListNodeC, 16);
+OFFSET_ASSERT(btlControlListNodeC, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeC, pNext, 8);
 
-struct btlControlListNodeC_tag
+/// Size 0x10.
+typedef struct btlControlListNodeD_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlListNodeC_tag, 16);
-OFFSET_ASSERT(btlControlListNodeC_tag, unk0, 0);
-OFFSET_ASSERT(btlControlListNodeC_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeD;
+SIZE_ASSERT(btlControlListNodeD, 16);
+OFFSET_ASSERT(btlControlListNodeD, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeD, pNext, 8);
 
-struct btlControlListNodeD_tag
+/// Size 0x28.
+class btlControlRefHandle_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlListNodeD_tag, 16);
-OFFSET_ASSERT(btlControlListNodeD_tag, unk0, 0);
-OFFSET_ASSERT(btlControlListNodeD_tag, pNext, 8);
+public:
+    u8 unk8[24]; ///< 0x8
+    btlControlListNodeD *pNode; ///< 0x20
 
-struct btlControlRefHandle_tag
-{
-    u8 unk8[24];
-    btlControlListNodeD_tag *pNode;
     virtual ~btlControlRefHandle_tag();
 };
-SIZE_ASSERT(btlControlRefHandle_tag, 40);
-OFFSET_ASSERT(btlControlRefHandle_tag, unk8, 8);
-OFFSET_ASSERT(btlControlRefHandle_tag, pNode, 32);
+SIZE_ASSERT(btlControlRefHandle, 40);
+OFFSET_ASSERT(btlControlRefHandle, unk8, 8);
+OFFSET_ASSERT(btlControlRefHandle, pNode, 32);
 
-struct btlControlRefHandle_tag_vtbl
+/// Size 0x48.
+typedef struct btlControlRouteList_tag
 {
-    void *vf0;
-    void(*vf1)(btlControlRefHandle_tag *);
-};
-SIZE_ASSERT(btlControlRefHandle_tag_vtbl, 16);
-OFFSET_ASSERT(btlControlRefHandle_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlControlRefHandle_tag_vtbl, vf1, 8);
+    s64 pHead; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pVtable; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pVtableBase; ///< 0x28
+    s64 pAllocator; ///< 0x30
+    btlControlRouteNode *pNode; ///< 0x38
+    s64 pCallback; ///< 0x40
+} btlControlRouteList;
+SIZE_ASSERT(btlControlRouteList, 72);
+OFFSET_ASSERT(btlControlRouteList, pHead, 0);
+OFFSET_ASSERT(btlControlRouteList, unk8, 8);
+OFFSET_ASSERT(btlControlRouteList, pVtable, 16);
+OFFSET_ASSERT(btlControlRouteList, unk18, 24);
+OFFSET_ASSERT(btlControlRouteList, pVtableBase, 40);
+OFFSET_ASSERT(btlControlRouteList, pAllocator, 48);
+OFFSET_ASSERT(btlControlRouteList, pNode, 56);
+OFFSET_ASSERT(btlControlRouteList, pCallback, 64);
 
-struct btlControlRequestListVtbl_tag
+/// Size 0x10.
+typedef struct btlControlRouteNode_tag
 {
-    u8 unk0[24];
-    s64 pDestroyNode;
-};
-SIZE_ASSERT(btlControlRequestListVtbl_tag, 32);
-OFFSET_ASSERT(btlControlRequestListVtbl_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRequestListVtbl_tag, pDestroyNode, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlRouteNode;
+SIZE_ASSERT(btlControlRouteNode, 16);
+OFFSET_ASSERT(btlControlRouteNode, unk0, 0);
+OFFSET_ASSERT(btlControlRouteNode, pNext, 8);
 
-struct btlControlRouteList_tag
+/// Size 0x8.
+typedef struct btlControlRouteOwner78_tag
 {
-    s64 pHead;
-    u8 unk8[8];
-    s64 pVtable;
-    u8 unk18[16];
-    s64 pVtableBase;
-    s64 pAllocator;
-    btlControlRouteNode_tag *pNode;
-    s64 pCallback;
-};
-SIZE_ASSERT(btlControlRouteList_tag, 72);
-OFFSET_ASSERT(btlControlRouteList_tag, pHead, 0);
-OFFSET_ASSERT(btlControlRouteList_tag, unk8, 8);
-OFFSET_ASSERT(btlControlRouteList_tag, pVtable, 16);
-OFFSET_ASSERT(btlControlRouteList_tag, unk18, 24);
-OFFSET_ASSERT(btlControlRouteList_tag, pVtableBase, 40);
-OFFSET_ASSERT(btlControlRouteList_tag, pAllocator, 48);
-OFFSET_ASSERT(btlControlRouteList_tag, pNode, 56);
-OFFSET_ASSERT(btlControlRouteList_tag, pCallback, 64);
+    btlControlRouteOwnerArg *pOwner; ///< 0x0
+} btlControlRouteOwner78;
+SIZE_ASSERT(btlControlRouteOwner78, 8);
+OFFSET_ASSERT(btlControlRouteOwner78, pOwner, 0);
 
-struct btlControlRouteNode_tag
+/// Size 0xA0.
+typedef struct btlControlRouteOwnerArg_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlRouteNode_tag, 16);
-OFFSET_ASSERT(btlControlRouteNode_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRouteNode_tag, pNext, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 pfnUpdate; ///< 0x10
+    u8 unk18[120]; ///< 0x18
+    s64 pfnMove; ///< 0x90
+    s64 pfnIsEnd; ///< 0x98
+} btlControlRouteOwnerArg;
+SIZE_ASSERT(btlControlRouteOwnerArg, 160);
+OFFSET_ASSERT(btlControlRouteOwnerArg, unk0, 0);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnUpdate, 16);
+OFFSET_ASSERT(btlControlRouteOwnerArg, unk18, 24);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnMove, 144);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnIsEnd, 152);
 
-struct btlControlRouteOwner78_tag
+/// Size 0x8.
+typedef struct btlControlRouteOwnerIdle_tag
 {
-    btlControlRouteOwnerArg_tag *pOwner;
-};
-SIZE_ASSERT(btlControlRouteOwner78_tag, 8);
-OFFSET_ASSERT(btlControlRouteOwner78_tag, pOwner, 0);
+    btlControlIdleOwnerArg *pArg; ///< 0x0
+} btlControlRouteOwnerIdle;
+SIZE_ASSERT(btlControlRouteOwnerIdle, 8);
+OFFSET_ASSERT(btlControlRouteOwnerIdle, pArg, 0);
 
-struct btlControlRouteOwnerArg_tag
+/// Size 0x18.
+typedef struct btlControlRouteParamLink_tag
 {
-    u8 unk0[16];
-    s64 pfnUpdate;
-    u8 unk18[120];
-    s64 pfnMove;
-    s64 pfnIsEnd;
-};
-SIZE_ASSERT(btlControlRouteOwnerArg_tag, 160);
-OFFSET_ASSERT(btlControlRouteOwnerArg_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRouteOwnerArg_tag, pfnUpdate, 16);
-OFFSET_ASSERT(btlControlRouteOwnerArg_tag, unk18, 24);
-OFFSET_ASSERT(btlControlRouteOwnerArg_tag, pfnMove, 144);
-OFFSET_ASSERT(btlControlRouteOwnerArg_tag, pfnIsEnd, 152);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlControlRouteParamLink;
+SIZE_ASSERT(btlControlRouteParamLink, 24);
+OFFSET_ASSERT(btlControlRouteParamLink, unk0, 0);
+OFFSET_ASSERT(btlControlRouteParamLink, pNext, 16);
 
-struct btlControlRouteOwnerIdle_tag
+/// Size 0x20.
+typedef struct btlControlRouteParam_tag
 {
-    btlControlIdleOwnerArg_tag *pArg;
-};
-SIZE_ASSERT(btlControlRouteOwnerIdle_tag, 8);
-OFFSET_ASSERT(btlControlRouteOwnerIdle_tag, pArg, 0);
+    s64 pVtbl; ///< 0x0
+    btlControlRouteParamLink *pLink; ///< 0x8
+    s64 pTarget; ///< 0x10
+    s64 pOwner; ///< 0x18
+} btlControlRouteParam;
+SIZE_ASSERT(btlControlRouteParam, 32);
+OFFSET_ASSERT(btlControlRouteParam, pVtbl, 0);
+OFFSET_ASSERT(btlControlRouteParam, pLink, 8);
+OFFSET_ASSERT(btlControlRouteParam, pTarget, 16);
+OFFSET_ASSERT(btlControlRouteParam, pOwner, 24);
 
-struct btlControlRouteParamLink_tag
+/// Size 0x518.
+typedef struct btlControlRoutePathActor_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlControlRouteParamLink_tag, 24);
-OFFSET_ASSERT(btlControlRouteParamLink_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRouteParamLink_tag, pNext, 16);
+    u8 unk0[12]; ///< 0x0
+    f32 moveSpd; ///< 0xC
+    u8 unk10[16]; ///< 0x10
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    f32 posZ; ///< 0x28
+    f32 routeTime; ///< 0x2C
+    f32 velX; ///< 0x30
+    f32 velY; ///< 0x34
+    f32 velZ; ///< 0x38
+    u8 unk3c[60]; ///< 0x3C
+    btlControlRouteOwner78 *pOwner; ///< 0x78
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1152]; ///< 0x90
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathActor;
+SIZE_ASSERT(btlControlRoutePathActor, 1304);
+OFFSET_ASSERT(btlControlRoutePathActor, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathActor, moveSpd, 12);
+OFFSET_ASSERT(btlControlRoutePathActor, unk10, 16);
+OFFSET_ASSERT(btlControlRoutePathActor, posX, 32);
+OFFSET_ASSERT(btlControlRoutePathActor, posY, 36);
+OFFSET_ASSERT(btlControlRoutePathActor, posZ, 40);
+OFFSET_ASSERT(btlControlRoutePathActor, routeTime, 44);
+OFFSET_ASSERT(btlControlRoutePathActor, velX, 48);
+OFFSET_ASSERT(btlControlRoutePathActor, velY, 52);
+OFFSET_ASSERT(btlControlRoutePathActor, velZ, 56);
+OFFSET_ASSERT(btlControlRoutePathActor, unk3c, 60);
+OFFSET_ASSERT(btlControlRoutePathActor, pOwner, 120);
+OFFSET_ASSERT(btlControlRoutePathActor, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathActor, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathActor, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathActor, pRouteTable, 1296);
 
-struct btlControlRouteParam_tag
+/// Size 0x28.
+typedef struct btlControlRoutePathArg_tag
 {
-    u8 unk0[8];
-    btlControlRouteParamLink_tag *pLink;
-    s64 pTarget;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlControlRouteParam_tag, 32);
-OFFSET_ASSERT(btlControlRouteParam_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRouteParam_tag, pLink, 8);
-OFFSET_ASSERT(btlControlRouteParam_tag, pTarget, 16);
-OFFSET_ASSERT(btlControlRouteParam_tag, pOwner, 24);
+    u8 unk0[32]; ///< 0x0
+    btlControlRoutePathNode *unk20; ///< 0x20
+} btlControlRoutePathArg;
+SIZE_ASSERT(btlControlRoutePathArg, 40);
+OFFSET_ASSERT(btlControlRoutePathArg, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathArg, unk20, 32);
 
-struct btlControlRoutePathActor_tag
+/// Size 0x9B0.
+typedef struct btlControlRoutePathContext_tag
 {
-    u8 unk0[12];
-    f32 moveSpd;
-    u8 unk10[16];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 routeTime;
-    f32 velX;
-    f32 velY;
-    f32 velZ;
-    u8 unk3c[60];
-    btlControlRouteOwner78_tag *pOwner;
-    s64 pRouteMethod;
-    s64 nRouteMethodArg;
-    u8 unk90[1152];
-    s64 pRouteTable;
-};
-SIZE_ASSERT(btlControlRoutePathActor_tag, 1304);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, moveSpd, 12);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, unk10, 16);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, posX, 32);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, posY, 36);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, posZ, 40);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, routeTime, 44);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, velX, 48);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, velY, 52);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, velZ, 56);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, unk3c, 60);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, pOwner, 120);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, nRouteMethodArg, 136);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, unk90, 144);
-OFFSET_ASSERT(btlControlRoutePathActor_tag, pRouteTable, 1296);
+    u8 unk0[216]; ///< 0x0
+    s64 pLinkHead; ///< 0xD8
+    s64 pOwner; ///< 0xE0
+    u8 unke8[344]; ///< 0xE8
+    s32 bStopRequested; ///< 0x240
+    u8 unk244[1884]; ///< 0x244
+    s64 pRouteList; ///< 0x9A0
+    s64 pCutscenePlayer; ///< 0x9A8
+} btlControlRoutePathContext;
+SIZE_ASSERT(btlControlRoutePathContext, 2480);
+OFFSET_ASSERT(btlControlRoutePathContext, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathContext, pLinkHead, 216);
+OFFSET_ASSERT(btlControlRoutePathContext, pOwner, 224);
+OFFSET_ASSERT(btlControlRoutePathContext, unke8, 232);
+OFFSET_ASSERT(btlControlRoutePathContext, bStopRequested, 576);
+OFFSET_ASSERT(btlControlRoutePathContext, unk244, 580);
+OFFSET_ASSERT(btlControlRoutePathContext, pRouteList, 2464);
+OFFSET_ASSERT(btlControlRoutePathContext, pCutscenePlayer, 2472);
 
-struct btlControlRoutePathArg_tag
+/// Size 0x518.
+typedef struct btlControlRoutePathData_tag
 {
-    u8 unk0[32];
-    btlControlRoutePathNode_tag *unk20;
-};
-SIZE_ASSERT(btlControlRoutePathArg_tag, 40);
-OFFSET_ASSERT(btlControlRoutePathArg_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathArg_tag, unk20, 32);
+    u8 unk0[128]; ///< 0x0
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1120]; ///< 0x90
+    s32 waitTime; ///< 0x4F0
+    u8 unk4f4[28]; ///< 0x4F4
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathData;
+SIZE_ASSERT(btlControlRoutePathData, 1304);
+OFFSET_ASSERT(btlControlRoutePathData, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathData, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathData, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathData, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathData, waitTime, 1264);
+OFFSET_ASSERT(btlControlRoutePathData, unk4f4, 1268);
+OFFSET_ASSERT(btlControlRoutePathData, pRouteTable, 1296);
 
-struct btlControlRoutePathContext_tag
+/// Size 0x158.
+typedef struct btlControlRoutePathHandle_tag
 {
-    u8 unk0[216];
-    s64 pLinkHead;
-    s64 pOwner;
-    u8 unke8[344];
-    s32 bStopRequested;
-    u8 unk244[1884];
-    s64 pRouteList;
-    s64 pCutscenePlayer;
-};
-SIZE_ASSERT(btlControlRoutePathContext_tag, 2480);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, pLinkHead, 216);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, pOwner, 224);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, unke8, 232);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, bStopRequested, 576);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, unk244, 580);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, pRouteList, 2464);
-OFFSET_ASSERT(btlControlRoutePathContext_tag, pCutscenePlayer, 2472);
+    u8 unk0[24]; ///< 0x0
+    btlControlListNodeA *pNodeA; ///< 0x18
+    btlControlRoutePathArg *pArg; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    btlControlListNodeB *pNodeB; ///< 0x38
+    s64 pMatrix; ///< 0x40
+    u8 unk48[272]; ///< 0x48
+} btlControlRoutePathHandle;
+SIZE_ASSERT(btlControlRoutePathHandle, 344);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathHandle, pNodeA, 24);
+OFFSET_ASSERT(btlControlRoutePathHandle, pArg, 32);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk28, 40);
+OFFSET_ASSERT(btlControlRoutePathHandle, pNodeB, 56);
+OFFSET_ASSERT(btlControlRoutePathHandle, pMatrix, 64);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk48, 72);
 
-struct btlControlRoutePathData_tag
+/// Size 0x518.
+typedef struct btlControlRoutePathIdle_tag
 {
-    u8 unk0[128];
-    s64 pRouteMethod;
-    s64 nRouteMethodArg;
-    u8 unk90[1120];
-    s32 waitTime;
-    u8 unk4f4[28];
-    s64 pRouteTable;
-};
-SIZE_ASSERT(btlControlRoutePathData_tag, 1304);
-OFFSET_ASSERT(btlControlRoutePathData_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathData_tag, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathData_tag, nRouteMethodArg, 136);
-OFFSET_ASSERT(btlControlRoutePathData_tag, unk90, 144);
-OFFSET_ASSERT(btlControlRoutePathData_tag, waitTime, 1264);
-OFFSET_ASSERT(btlControlRoutePathData_tag, unk4f4, 1268);
-OFFSET_ASSERT(btlControlRoutePathData_tag, pRouteTable, 1296);
+    u8 unk0[120]; ///< 0x0
+    btlControlRouteOwnerIdle *pOwner; ///< 0x78
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1152]; ///< 0x90
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathIdle;
+SIZE_ASSERT(btlControlRoutePathIdle, 1304);
+OFFSET_ASSERT(btlControlRoutePathIdle, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathIdle, pOwner, 120);
+OFFSET_ASSERT(btlControlRoutePathIdle, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathIdle, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathIdle, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathIdle, pRouteTable, 1296);
 
-struct btlControlRoutePathHandle_tag
+/// Size 0x10.
+typedef struct btlControlRoutePathNode_tag
 {
-    u8 unk0[24];
-    btlControlListNodeA_tag *pNodeA;
-    btlControlRoutePathArg_tag *pArg;
-    u8 unk28[16];
-    btlControlListNodeB_tag *pNodeB;
-    s64 pMatrix;
-    u8 unk48[272];
-};
-SIZE_ASSERT(btlControlRoutePathHandle_tag, 344);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, pNodeA, 24);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, pArg, 32);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, unk28, 40);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, pNodeB, 56);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, pMatrix, 64);
-OFFSET_ASSERT(btlControlRoutePathHandle_tag, unk48, 72);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlControlRoutePathNode;
+SIZE_ASSERT(btlControlRoutePathNode, 16);
+OFFSET_ASSERT(btlControlRoutePathNode, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathNode, unk8, 8);
 
-struct btlControlRoutePathIdle_tag
+/// Size 0x518.
+typedef struct btlControlRoutePathPos_tag
 {
-    u8 unk0[120];
-    btlControlRouteOwnerIdle_tag *pOwner;
-    s64 pRouteMethod;
-    s64 nRouteMethodArg;
-    u8 unk90[1152];
-    s64 pRouteTable;
-};
-SIZE_ASSERT(btlControlRoutePathIdle_tag, 1304);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, pOwner, 120);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, nRouteMethodArg, 136);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, unk90, 144);
-OFFSET_ASSERT(btlControlRoutePathIdle_tag, pRouteTable, 1296);
+    u8 unk0[32]; ///< 0x0
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    f32 posZ; ///< 0x28
+    u8 direction[1252]; ///< 0x2C
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathPos;
+SIZE_ASSERT(btlControlRoutePathPos, 1304);
+OFFSET_ASSERT(btlControlRoutePathPos, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathPos, posX, 32);
+OFFSET_ASSERT(btlControlRoutePathPos, posY, 36);
+OFFSET_ASSERT(btlControlRoutePathPos, posZ, 40);
+OFFSET_ASSERT(btlControlRoutePathPos, direction, 44);
+OFFSET_ASSERT(btlControlRoutePathPos, pRouteTable, 1296);
 
-struct btlControlRoutePathNode_tag
+/// Size 0x28.
+typedef struct btlControlRoutePathRefs_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlControlRoutePathNode_tag, 16);
-OFFSET_ASSERT(btlControlRoutePathNode_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathNode_tag, unk8, 8);
+    u8 unk0[24]; ///< 0x0
+    btlControlListNodeC *pRefA; ///< 0x18
+    btlControlRefHandle *pRefB; ///< 0x20
+} btlControlRoutePathRefs;
+SIZE_ASSERT(btlControlRoutePathRefs, 40);
+OFFSET_ASSERT(btlControlRoutePathRefs, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathRefs, pRefA, 24);
+OFFSET_ASSERT(btlControlRoutePathRefs, pRefB, 32);
 
-struct btlControlRoutePathPos_tag
+/// Size 0x20.
+class btlControlRoutePathRequestListData_tag
 {
-    u8 unk0[32];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 direction[1252];
-    s64 pRouteTable;
-};
-SIZE_ASSERT(btlControlRoutePathPos_tag, 1304);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, posX, 32);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, posY, 36);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, posZ, 40);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, direction, 44);
-OFFSET_ASSERT(btlControlRoutePathPos_tag, pRouteTable, 1296);
+public:
+    s64 listHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlControlRoutePathRefs_tag
-{
-    u8 unk0[24];
-    btlControlListNodeC_tag *pRefA;
-    btlControlRefHandle_tag *pRefB;
+    virtual ~btlControlRoutePathRequestListData_tag();
 };
-SIZE_ASSERT(btlControlRoutePathRefs_tag, 40);
-OFFSET_ASSERT(btlControlRoutePathRefs_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathRefs_tag, pRefA, 24);
-OFFSET_ASSERT(btlControlRoutePathRefs_tag, pRefB, 32);
+SIZE_ASSERT(btlControlRoutePathRequestListData, 32);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, listHead, 8);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, unk10, 16);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, unk18, 24);
 
-struct btlControlRoutePathRequestListData_tag
+/// Size 0x90.
+typedef struct btlControlRoutePathStep_tag
 {
-    btlControlRequestListVtbl_tag *__vftable;
-    s64 listHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlControlRoutePathRequestListData_tag, 32);
-OFFSET_ASSERT(btlControlRoutePathRequestListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlControlRoutePathRequestListData_tag, listHead, 8);
-OFFSET_ASSERT(btlControlRoutePathRequestListData_tag, unk10, 16);
-OFFSET_ASSERT(btlControlRoutePathRequestListData_tag, unk18, 24);
+    u8 unk0[128]; ///< 0x0
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+} btlControlRoutePathStep;
+SIZE_ASSERT(btlControlRoutePathStep, 144);
+OFFSET_ASSERT(btlControlRoutePathStep, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathStep, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathStep, nRouteMethodArg, 136);
 
-struct btlControlRoutePathStep_tag
+/// Size 0x518.
+typedef struct btlControlRoutePathTimer_tag
 {
-    u8 unk0[128];
-    s64 pRouteMethod;
-    s64 nRouteMethodArg;
-};
-SIZE_ASSERT(btlControlRoutePathStep_tag, 144);
-OFFSET_ASSERT(btlControlRoutePathStep_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathStep_tag, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathStep_tag, nRouteMethodArg, 136);
+    u8 unk0[128]; ///< 0x0
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1120]; ///< 0x90
+    f32 waitTime; ///< 0x4F0
+    u8 unk4f4[28]; ///< 0x4F4
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathTimer;
+SIZE_ASSERT(btlControlRoutePathTimer, 1304);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathTimer, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathTimer, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathTimer, waitTime, 1264);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk4f4, 1268);
+OFFSET_ASSERT(btlControlRoutePathTimer, pRouteTable, 1296);
 
-struct btlControlRoutePathTimer_tag
+/// Size 0x158.
+typedef struct btlControlRouteUnitActor_tag
 {
-    u8 unk0[128];
-    s64 pRouteMethod;
-    s64 nRouteMethodArg;
-    u8 unk90[1120];
-    f32 waitTime;
-    u8 unk4f4[28];
-    s64 pRouteTable;
-};
-SIZE_ASSERT(btlControlRoutePathTimer_tag, 1304);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, nRouteMethodArg, 136);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, unk90, 144);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, waitTime, 1264);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, unk4f4, 1268);
-OFFSET_ASSERT(btlControlRoutePathTimer_tag, pRouteTable, 1296);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[328]; ///< 0x8
+    s64 pContext; ///< 0x150
+} btlControlRouteUnitActor;
+SIZE_ASSERT(btlControlRouteUnitActor, 344);
+OFFSET_ASSERT(btlControlRouteUnitActor, pVtbl, 0);
+OFFSET_ASSERT(btlControlRouteUnitActor, unk8, 8);
+OFFSET_ASSERT(btlControlRouteUnitActor, pContext, 336);
 
-struct btlControlRouteUnitActor_tag
+/// Size 0x110.
+typedef struct btlControlUnitFlags_tag
 {
-    u8 unk0[336];
-    s64 pContext;
-};
-SIZE_ASSERT(btlControlRouteUnitActor_tag, 344);
-OFFSET_ASSERT(btlControlRouteUnitActor_tag, unk0, 0);
-OFFSET_ASSERT(btlControlRouteUnitActor_tag, pContext, 336);
+    u8 unk0[264]; ///< 0x0
+    s32 flags; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+} btlControlUnitFlags;
+SIZE_ASSERT(btlControlUnitFlags, 272);
+OFFSET_ASSERT(btlControlUnitFlags, unk0, 0);
+OFFSET_ASSERT(btlControlUnitFlags, flags, 264);
+OFFSET_ASSERT(btlControlUnitFlags, unk10c, 268);
 
-struct btlControlUnitFlags_tag
+/// Size 0xF0.
+typedef struct btlControlUnitState_tag
 {
-    u8 unk0[264];
-    s32 flags;
-    u8 unk10c[4];
-};
-SIZE_ASSERT(btlControlUnitFlags_tag, 272);
-OFFSET_ASSERT(btlControlUnitFlags_tag, unk0, 0);
-OFFSET_ASSERT(btlControlUnitFlags_tag, flags, 264);
-OFFSET_ASSERT(btlControlUnitFlags_tag, unk10c, 268);
-
-struct btlControlUnitState_tag
-{
-    u8 unk0[224];
-    s64 pRouteTable;
-    s32 routeIndex;
-    s32 routeKind;
-};
-SIZE_ASSERT(btlControlUnitState_tag, 240);
-OFFSET_ASSERT(btlControlUnitState_tag, unk0, 0);
-OFFSET_ASSERT(btlControlUnitState_tag, pRouteTable, 224);
-OFFSET_ASSERT(btlControlUnitState_tag, routeIndex, 232);
-OFFSET_ASSERT(btlControlUnitState_tag, routeKind, 236);
+    u8 unk0[224]; ///< 0x0
+    s64 pRouteTable; ///< 0xE0
+    s32 routeIndex; ///< 0xE8
+    s32 routeKind; ///< 0xEC
+} btlControlUnitState;
+SIZE_ASSERT(btlControlUnitState, 240);
+OFFSET_ASSERT(btlControlUnitState, unk0, 0);
+OFFSET_ASSERT(btlControlUnitState, pRouteTable, 224);
+OFFSET_ASSERT(btlControlUnitState, routeIndex, 232);
+OFFSET_ASSERT(btlControlUnitState, routeKind, 236);
 
 namespace gfw { namespace ObjectList_btl { namespace control { namespace RoutePath { 
-struct Request_
+/// Size 0x8.
+class Request_
 {
-    void DeleteList(btlControlRouteList_tag*a0);
+public:
     virtual ~Request_();
+    void DeleteList(btlControlRouteList *a0);
 };
 } } } }
-SIZE_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request_, 8);
-
-namespace gfw { namespace ObjectList_btl { namespace control { namespace RoutePath { 
-struct Request__vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    gfw_ListItem *(*NewItem)(void);
-    void(*DeleteList)(btlControlRouteList_tag *);
-};
-} } } }
-SIZE_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request__vtbl, 32);
-OFFSET_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request__vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request__vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request__vtbl, NewItem, 16);
-OFFSET_ASSERT(gfw_ObjectList_btl_control_RoutePath_Request__vtbl, DeleteList, 24);
+SIZE_ASSERT(gfw::ObjectList_btl::control::RoutePath::Request_, 8);
 
 extern "C" {
-s64 btlControlRoutePathListMove(gfw_SmartPointer *a0, gfw_SmartPointer *a1);
-s64 btlControlSelectRoutePath(btlControlRoutePathData_tag *a0, s64 a1, btlControlUnitState_tag *a2);
-s64 btlControlUpdateRoutePathDirection(btlControlRoutePathPos_tag *a0, f32 a1, s64 a2, btlControlUnitFlags_tag *a3);
-s64 btlControlStopRoutePath(btlControlRoutePathStep_tag *a0);
-s64 btlControlWaitRoutePathTime(btlControlRoutePathTimer_tag *a0, f32 a1);
-s64 btlControlMoveRoutePathActor(btlControlRoutePathActor_tag *a0, btlControlRoutePathHandle_tag *a1, btl_Unit *a2, f32 a3);
-s64 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext_tag *a1, btl_Unit *a2);
-s64 btlControlUpdateRoutePathIdle(btlControlRoutePathIdle_tag *a0, btlControlRoutePathRefs_tag *a1);
-btl_Unit *btlControlFindRouteCollisionUnit(f32 a0, f32 a1, f32 a2, f32 a3, long double a4);
+s64 btlControlRoutePathListMove(gfw::SmartPointer<> *a0, gfw::SmartPointer<> *a1);
+s64 btlControlSelectRoutePath(btlControlRoutePathData *a0, s64 a1, btlControlUnitState *a2);
+s64 btlControlUpdateRoutePathDirection(btlControlRoutePathPos *a0, f32 a1, s64 a2, btlControlUnitFlags *a3);
+s64 btlControlStopRoutePath(btlControlRoutePathStep *a0);
+s64 btlControlWaitRoutePathTime(btlControlRoutePathTimer *a0, f32 a1);
+s64 btlControlMoveRoutePathActor(btlControlRoutePathActor *a0, btlControlRoutePathHandle *a1, btl::Unit *a2, f32 a3);
+s64 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext *a1, btl::Unit *a2);
+s64 btlControlUpdateRoutePathIdle(btlControlRoutePathIdle *a0, btlControlRoutePathRefs *a1);
+btl::Unit *btlControlFindRouteCollisionUnit(f32 a0, f32 a1, f32 a2, f32 a3, long double a4);
 s64 btlCheckCommunityPlayer(s64 playerId);
 }

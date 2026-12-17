@@ -3,56 +3,42 @@
 #include "types.h"
 #include "forward.h"
 
-struct btNodeOverlapCallback
+class btNodeOverlapCallback
 {
+public:
     // layout unknown: no IDB struct
     ~btNodeOverlapCallback();
 };
 
-struct bulletMotionStateRef_fields
+/// Size 0x48.
+class bulletMotionStateRef
 {
-    s64 m_pTarget;
-    u8 m_unk10[8];
-    f32 m_value;
-    u8 m_unk1c[12];
-    f32 m_offsetX;
-    f32 m_offsetY;
-    f32 m_offsetZ;
-    s32 m_maskA;
-    f32 m_velX;
-    f32 m_velY;
-    f32 m_velZ;
-    s32 m_maskB;
-};
-SIZE_ASSERT(bulletMotionStateRef_fields, 64);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_pTarget, 0);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_unk10, 8);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_value, 16);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_unk1c, 20);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_offsetX, 32);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_offsetY, 36);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_offsetZ, 40);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_maskA, 44);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_velX, 48);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_velY, 52);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_velZ, 56);
-OFFSET_ASSERT(bulletMotionStateRef_fields, m_maskB, 60);
+public:
+    s64 m_pTarget; ///< 0x8
+    u8 m_unk10[8]; ///< 0x10
+    f32 m_value; ///< 0x18
+    u8 m_unk1c[12]; ///< 0x1C
+    f32 m_offsetX; ///< 0x28
+    f32 m_offsetY; ///< 0x2C
+    f32 m_offsetZ; ///< 0x30
+    s32 m_maskA; ///< 0x34
+    f32 m_velX; ///< 0x38
+    f32 m_velY; ///< 0x3C
+    f32 m_velZ; ///< 0x40
+    s32 m_maskB; ///< 0x44
 
-struct bulletMotionStateRef
-{
-    bulletMotionStateRef_fields fields;
     virtual ~bulletMotionStateRef();
 };
 SIZE_ASSERT(bulletMotionStateRef, 72);
-OFFSET_ASSERT(bulletMotionStateRef, fields, 8);
-
-struct bulletMotionStateRef_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*vf2)(u32, s32);
-};
-SIZE_ASSERT(bulletMotionStateRef_vtbl, 24);
-OFFSET_ASSERT(bulletMotionStateRef_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletMotionStateRef_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletMotionStateRef_vtbl, vf2, 16);
+OFFSET_ASSERT(bulletMotionStateRef, m_pTarget, 8);
+OFFSET_ASSERT(bulletMotionStateRef, m_unk10, 16);
+OFFSET_ASSERT(bulletMotionStateRef, m_value, 24);
+OFFSET_ASSERT(bulletMotionStateRef, m_unk1c, 28);
+OFFSET_ASSERT(bulletMotionStateRef, m_offsetX, 40);
+OFFSET_ASSERT(bulletMotionStateRef, m_offsetY, 44);
+OFFSET_ASSERT(bulletMotionStateRef, m_offsetZ, 48);
+OFFSET_ASSERT(bulletMotionStateRef, m_maskA, 52);
+OFFSET_ASSERT(bulletMotionStateRef, m_velX, 56);
+OFFSET_ASSERT(bulletMotionStateRef, m_velY, 60);
+OFFSET_ASSERT(bulletMotionStateRef, m_velZ, 64);
+OFFSET_ASSERT(bulletMotionStateRef, m_maskB, 68);

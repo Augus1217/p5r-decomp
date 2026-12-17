@@ -6,22 +6,24 @@
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
+/// Size 0x4.
 struct _fclCaptureMaskWork_t
 {
-    s16 timer;
-    s16 flag;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
 };
 SIZE_ASSERT(_fclCaptureMaskWork_t, 4);
 OFFSET_ASSERT(_fclCaptureMaskWork_t, timer, 0);
 OFFSET_ASSERT(_fclCaptureMaskWork_t, flag, 2);
 
+/// Size 0x8.
 struct _fclMoneyState_t
 {
-    s16 num;
-    s16 alpha;
-    s16 timer;
-    u8 IsVisible;
-    u8 unk7[1];
+    s16 num; ///< 0x0
+    s16 alpha; ///< 0x2
+    s16 timer; ///< 0x4
+    u8 IsVisible; ///< 0x6
+    u8 unk7[1]; ///< 0x7
 };
 SIZE_ASSERT(_fclMoneyState_t, 8);
 OFFSET_ASSERT(_fclMoneyState_t, num, 0);
@@ -30,20 +32,21 @@ OFFSET_ASSERT(_fclMoneyState_t, timer, 4);
 OFFSET_ASSERT(_fclMoneyState_t, IsVisible, 6);
 OFFSET_ASSERT(_fclMoneyState_t, unk7, 7);
 
+/// Size 0x4C.
 struct _fclMoneyWork_t
 {
-    s16 type;
-    _fclMoneyState_t money[7];
-    u8 baseAlpha;
-    u8 unk3b[1];
-    s16 baseTimer;
-    u8 unk3e[2];
-    f32 baseScl;
-    s16 alphaTimer;
-    u8 rewordAlpha;
-    u8 unk47[1];
-    s16 rewordDelAlpha;
-    u8 unk4a[2];
+    s16 type; ///< 0x0
+    _fclMoneyState_t money[7]; ///< 0x2
+    u8 baseAlpha; ///< 0x3A
+    u8 unk3b[1]; ///< 0x3B
+    s16 baseTimer; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    f32 baseScl; ///< 0x40
+    s16 alphaTimer; ///< 0x44
+    u8 rewordAlpha; ///< 0x46
+    u8 unk47[1]; ///< 0x47
+    s16 rewordDelAlpha; ///< 0x48
+    u8 unk4a[2]; ///< 0x4A
 };
 SIZE_ASSERT(_fclMoneyWork_t, 76);
 OFFSET_ASSERT(_fclMoneyWork_t, type, 0);
@@ -59,25 +62,27 @@ OFFSET_ASSERT(_fclMoneyWork_t, unk47, 71);
 OFFSET_ASSERT(_fclMoneyWork_t, rewordDelAlpha, 72);
 OFFSET_ASSERT(_fclMoneyWork_t, unk4a, 74);
 
+/// Size 0x4C.
 struct _fclPriceWork_t
 {
-    _fclMoneyWork_t price;
+    _fclMoneyWork_t price; ///< 0x0
 };
 SIZE_ASSERT(_fclPriceWork_t, 76);
 OFFSET_ASSERT(_fclPriceWork_t, price, 0);
 
+/// Size 0x20.
 struct _fclWeaponBuyConfWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 selectTimer;
-    s16 siteTimer;
-    s16 siteMoveTimer;
-    s16 prevCursol;
-    gfdCommonVec2_tag shakePos;
-    gfdCommonVec2_tag shakePosPrev;
-    s16 shakeMoveTimerX;
-    s16 shakeMoveTimerY;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 selectTimer; ///< 0x4
+    s16 siteTimer; ///< 0x6
+    s16 siteMoveTimer; ///< 0x8
+    s16 prevCursol; ///< 0xA
+    gfdCommonVec2 shakePos; ///< 0xC
+    gfdCommonVec2 shakePosPrev; ///< 0x14
+    s16 shakeMoveTimerX; ///< 0x1C
+    s16 shakeMoveTimerY; ///< 0x1E
 };
 SIZE_ASSERT(_fclWeaponBuyConfWork_t, 32);
 OFFSET_ASSERT(_fclWeaponBuyConfWork_t, timer, 0);
@@ -91,29 +96,31 @@ OFFSET_ASSERT(_fclWeaponBuyConfWork_t, shakePosPrev, 20);
 OFFSET_ASSERT(_fclWeaponBuyConfWork_t, shakeMoveTimerX, 28);
 OFFSET_ASSERT(_fclWeaponBuyConfWork_t, shakeMoveTimerY, 30);
 
+/// Size 0x4.
 struct _fclWeaponBuyWork_t
 {
-    s16 timer;
-    s16 flag;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
 };
 SIZE_ASSERT(_fclWeaponBuyWork_t, 4);
 OFFSET_ASSERT(_fclWeaponBuyWork_t, timer, 0);
 OFFSET_ASSERT(_fclWeaponBuyWork_t, flag, 2);
 
+/// Size 0x24.
 struct _fclWeaponEquipSellWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 selectTimer;
-    s16 siteTimer;
-    s16 siteMoveTimer;
-    s16 prevCursol;
-    gfdCommonVec2_tag shakePos;
-    gfdCommonVec2_tag shakePosPrev;
-    s16 shakeMoveTimerX;
-    s16 shakeMoveTimerY;
-    s16 prevSellCursol;
-    u8 unk22[2];
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 selectTimer; ///< 0x4
+    s16 siteTimer; ///< 0x6
+    s16 siteMoveTimer; ///< 0x8
+    s16 prevCursol; ///< 0xA
+    gfdCommonVec2 shakePos; ///< 0xC
+    gfdCommonVec2 shakePosPrev; ///< 0x14
+    s16 shakeMoveTimerX; ///< 0x1C
+    s16 shakeMoveTimerY; ///< 0x1E
+    s16 prevSellCursol; ///< 0x20
+    u8 unk22[2]; ///< 0x22
 };
 SIZE_ASSERT(_fclWeaponEquipSellWork_t, 36);
 OFFSET_ASSERT(_fclWeaponEquipSellWork_t, timer, 0);
@@ -129,20 +136,21 @@ OFFSET_ASSERT(_fclWeaponEquipSellWork_t, shakeMoveTimerY, 30);
 OFFSET_ASSERT(_fclWeaponEquipSellWork_t, prevSellCursol, 32);
 OFFSET_ASSERT(_fclWeaponEquipSellWork_t, unk22, 34);
 
+/// Size 0x24.
 struct _fclWeaponEquipWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 beforeID;
-    s16 afterID;
-    s16 selectTimer;
-    s16 siteTimer;
-    s16 siteMoveTimer;
-    s16 prevCursol;
-    gfdCommonVec2_tag shakePos;
-    gfdCommonVec2_tag shakePosPrev;
-    s16 shakeMoveTimerX;
-    s16 shakeMoveTimerY;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 beforeID; ///< 0x4
+    s16 afterID; ///< 0x6
+    s16 selectTimer; ///< 0x8
+    s16 siteTimer; ///< 0xA
+    s16 siteMoveTimer; ///< 0xC
+    s16 prevCursol; ///< 0xE
+    gfdCommonVec2 shakePos; ///< 0x10
+    gfdCommonVec2 shakePosPrev; ///< 0x18
+    s16 shakeMoveTimerX; ///< 0x20
+    s16 shakeMoveTimerY; ///< 0x22
 };
 SIZE_ASSERT(_fclWeaponEquipWork_t, 36);
 OFFSET_ASSERT(_fclWeaponEquipWork_t, timer, 0);
@@ -158,12 +166,13 @@ OFFSET_ASSERT(_fclWeaponEquipWork_t, shakePosPrev, 24);
 OFFSET_ASSERT(_fclWeaponEquipWork_t, shakeMoveTimerX, 32);
 OFFSET_ASSERT(_fclWeaponEquipWork_t, shakeMoveTimerY, 34);
 
+/// Size 0x8.
 struct _fclWeaponGunSiteWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 wait_time;
-    s16 max_time;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 wait_time; ///< 0x4
+    s16 max_time; ///< 0x6
 };
 SIZE_ASSERT(_fclWeaponGunSiteWork_t, 8);
 OFFSET_ASSERT(_fclWeaponGunSiteWork_t, timer, 0);
@@ -171,30 +180,32 @@ OFFSET_ASSERT(_fclWeaponGunSiteWork_t, flag, 2);
 OFFSET_ASSERT(_fclWeaponGunSiteWork_t, wait_time, 4);
 OFFSET_ASSERT(_fclWeaponGunSiteWork_t, max_time, 6);
 
+/// Size 0x2.
 struct _fclWeaponHelpMsgWork_t
 {
-    s16 timer;
+    s16 timer; ///< 0x0
 };
 SIZE_ASSERT(_fclWeaponHelpMsgWork_t, 2);
 OFFSET_ASSERT(_fclWeaponHelpMsgWork_t, timer, 0);
 
+/// Size 0x1A.
 struct _fclWeaponHelpWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 newTimer;
-    s16 arrowUpTimer;
-    s16 arrowDownTimer;
-    s16 rotTimer;
-    s16 turnOverTimer;
-    s16 prevState;
-    u8 turnFlag;
-    u8 equipSellFlag;
-    u8 prevEquipFlag;
-    u8 unk13[1];
-    s16 prevItemID;
-    s16 arrowUpAnimTimer;
-    s16 arrowDownAnimTimer;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 newTimer; ///< 0x4
+    s16 arrowUpTimer; ///< 0x6
+    s16 arrowDownTimer; ///< 0x8
+    s16 rotTimer; ///< 0xA
+    s16 turnOverTimer; ///< 0xC
+    s16 prevState; ///< 0xE
+    u8 turnFlag; ///< 0x10
+    u8 equipSellFlag; ///< 0x11
+    u8 prevEquipFlag; ///< 0x12
+    u8 unk13[1]; ///< 0x13
+    s16 prevItemID; ///< 0x14
+    s16 arrowUpAnimTimer; ///< 0x16
+    s16 arrowDownAnimTimer; ///< 0x18
 };
 SIZE_ASSERT(_fclWeaponHelpWork_t, 26);
 OFFSET_ASSERT(_fclWeaponHelpWork_t, timer, 0);
@@ -213,49 +224,51 @@ OFFSET_ASSERT(_fclWeaponHelpWork_t, prevItemID, 20);
 OFFSET_ASSERT(_fclWeaponHelpWork_t, arrowUpAnimTimer, 22);
 OFFSET_ASSERT(_fclWeaponHelpWork_t, arrowDownAnimTimer, 24);
 
+/// Size 0x4.
 struct _fclWeaponItemBaseWork_t
 {
-    s16 timer;
-    s16 flag;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
 };
 SIZE_ASSERT(_fclWeaponItemBaseWork_t, 4);
 OFFSET_ASSERT(_fclWeaponItemBaseWork_t, timer, 0);
 OFFSET_ASSERT(_fclWeaponItemBaseWork_t, flag, 2);
 
+/// Size 0x74.
 struct _fclWeaponItemWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 newTimer;
-    s16 flashTimer;
-    u8 fontSetFlag[8];
-    s16 fontSetTimer[8];
-    s16 iconTimer;
-    u8 unk22[2];
-    f32 newIconRot[8];
-    s16 prevPCID;
-    s16 iconDirect;
-    f32 r1IconRot;
-    f32 l1IconRot;
-    s16 lrIconTimer;
-    u8 lrIconFlag;
-    u8 unk53[1];
-    s16 cursorTimer;
-    s16 cursorAnimTimer;
-    s16 prevCursor;
-    s16 prevPosNum;
-    s16 cursorDirect;
-    s16 weaponState;
-    s16 weaponStatePrev;
-    s16 weaponStateRight;
-    s16 weaponStateRightPrev;
-    s16 itemIDPrev;
-    s16 kepState;
-    s16 selectedAlphaTimer;
-    s16 blackRectTimer;
-    s16 noSellTimer;
-    u8 noSellAlpha;
-    u8 unk71[3];
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 newTimer; ///< 0x4
+    s16 flashTimer; ///< 0x6
+    u8 fontSetFlag[8]; ///< 0x8
+    s16 fontSetTimer[8]; ///< 0x10
+    s16 iconTimer; ///< 0x20
+    u8 unk22[2]; ///< 0x22
+    f32 newIconRot[8]; ///< 0x24
+    s16 prevPCID; ///< 0x44
+    s16 iconDirect; ///< 0x46
+    f32 r1IconRot; ///< 0x48
+    f32 l1IconRot; ///< 0x4C
+    s16 lrIconTimer; ///< 0x50
+    u8 lrIconFlag; ///< 0x52
+    u8 unk53[1]; ///< 0x53
+    s16 cursorTimer; ///< 0x54
+    s16 cursorAnimTimer; ///< 0x56
+    s16 prevCursor; ///< 0x58
+    s16 prevPosNum; ///< 0x5A
+    s16 cursorDirect; ///< 0x5C
+    s16 weaponState; ///< 0x5E
+    s16 weaponStatePrev; ///< 0x60
+    s16 weaponStateRight; ///< 0x62
+    s16 weaponStateRightPrev; ///< 0x64
+    s16 itemIDPrev; ///< 0x66
+    s16 kepState; ///< 0x68
+    s16 selectedAlphaTimer; ///< 0x6A
+    s16 blackRectTimer; ///< 0x6C
+    s16 noSellTimer; ///< 0x6E
+    u8 noSellAlpha; ///< 0x70
+    u8 unk71[3]; ///< 0x71
 };
 SIZE_ASSERT(_fclWeaponItemWork_t, 116);
 OFFSET_ASSERT(_fclWeaponItemWork_t, timer, 0);
@@ -291,12 +304,13 @@ OFFSET_ASSERT(_fclWeaponItemWork_t, noSellTimer, 110);
 OFFSET_ASSERT(_fclWeaponItemWork_t, noSellAlpha, 112);
 OFFSET_ASSERT(_fclWeaponItemWork_t, unk71, 113);
 
+/// Size 0x8.
 struct _fclWeaponKHelpWork_t
 {
-    s16 flag;
-    s16 timer;
-    s16 inType;
-    s16 outType;
+    s16 flag; ///< 0x0
+    s16 timer; ///< 0x2
+    s16 inType; ///< 0x4
+    s16 outType; ///< 0x6
 };
 SIZE_ASSERT(_fclWeaponKHelpWork_t, 8);
 OFFSET_ASSERT(_fclWeaponKHelpWork_t, flag, 0);
@@ -304,43 +318,45 @@ OFFSET_ASSERT(_fclWeaponKHelpWork_t, timer, 2);
 OFFSET_ASSERT(_fclWeaponKHelpWork_t, inType, 4);
 OFFSET_ASSERT(_fclWeaponKHelpWork_t, outType, 6);
 
+/// Size 0xE.
 struct _fclWeaponMembListWork_t
 {
-    s16 timer[4];
-    u8 fontSetFlag[4];
-    s16 flag;
+    s16 timer[4]; ///< 0x0
+    u8 fontSetFlag[4]; ///< 0x8
+    s16 flag; ///< 0xC
 };
 SIZE_ASSERT(_fclWeaponMembListWork_t, 14);
 OFFSET_ASSERT(_fclWeaponMembListWork_t, timer, 0);
 OFFSET_ASSERT(_fclWeaponMembListWork_t, fontSetFlag, 8);
 OFFSET_ASSERT(_fclWeaponMembListWork_t, flag, 12);
 
+/// Size 0x50.
 struct _fclwTagWork_t
 {
-    s16 posTimer;
-    s16 waitPosTime;
-    s16 maxPosTime;
-    s16 rotTimer;
-    s16 waitRotTime;
-    s16 maxRotTime;
-    s32 pMoveType;
-    s32 rMoveType;
-    f32 posRatio;
-    f32 rot;
-    f32 shadowRot;
-    f32 stPosRatio;
-    f32 stRot;
-    f32 stShadowRot;
-    f32 edPosRatio;
-    f32 edRot;
-    f32 edShadowRot;
-    f32 fixPosRatio;
-    f32 fixRot;
-    s16 alTimer;
-    s16 alMaxTime;
-    f32 alpha;
-    f32 stAlpha;
-    f32 edAlpha;
+    s16 posTimer; ///< 0x0
+    s16 waitPosTime; ///< 0x2
+    s16 maxPosTime; ///< 0x4
+    s16 rotTimer; ///< 0x6
+    s16 waitRotTime; ///< 0x8
+    s16 maxRotTime; ///< 0xA
+    s32 pMoveType; ///< 0xC
+    s32 rMoveType; ///< 0x10
+    f32 posRatio; ///< 0x14
+    f32 rot; ///< 0x18
+    f32 shadowRot; ///< 0x1C
+    f32 stPosRatio; ///< 0x20
+    f32 stRot; ///< 0x24
+    f32 stShadowRot; ///< 0x28
+    f32 edPosRatio; ///< 0x2C
+    f32 edRot; ///< 0x30
+    f32 edShadowRot; ///< 0x34
+    f32 fixPosRatio; ///< 0x38
+    f32 fixRot; ///< 0x3C
+    s16 alTimer; ///< 0x40
+    s16 alMaxTime; ///< 0x42
+    f32 alpha; ///< 0x44
+    f32 stAlpha; ///< 0x48
+    f32 edAlpha; ///< 0x4C
 };
 SIZE_ASSERT(_fclwTagWork_t, 80);
 OFFSET_ASSERT(_fclwTagWork_t, posTimer, 0);
@@ -368,21 +384,23 @@ OFFSET_ASSERT(_fclwTagWork_t, alpha, 68);
 OFFSET_ASSERT(_fclwTagWork_t, stAlpha, 72);
 OFFSET_ASSERT(_fclwTagWork_t, edAlpha, 76);
 
+/// Size 0x28.
 struct _fclwChainWork_t
 {
-    gfdCommonVec2_tag contPoint[5];
+    gfdCommonVec2 contPoint[5]; ///< 0x0
 };
 SIZE_ASSERT(_fclwChainWork_t, 40);
 OFFSET_ASSERT(_fclwChainWork_t, contPoint, 0);
 
+/// Size 0x350.
 struct _fclWeaponMembWork_t
 {
-    s16 flag;
-    s16 timer;
-    s16 cursor;
-    u8 unk6[2];
-    _fclwTagWork_t tag[10];
-    _fclwChainWork_t chain;
+    s16 flag; ///< 0x0
+    s16 timer; ///< 0x2
+    s16 cursor; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    _fclwTagWork_t tag[10]; ///< 0x8
+    _fclwChainWork_t chain; ///< 0x328
 };
 SIZE_ASSERT(_fclWeaponMembWork_t, 848);
 OFFSET_ASSERT(_fclWeaponMembWork_t, flag, 0);
@@ -392,36 +410,39 @@ OFFSET_ASSERT(_fclWeaponMembWork_t, unk6, 6);
 OFFSET_ASSERT(_fclWeaponMembWork_t, tag, 8);
 OFFSET_ASSERT(_fclWeaponMembWork_t, chain, 808);
 
+/// Size 0x4.
 struct _fclWeaponMoneyWork_t
 {
-    s32 diff;
+    s32 diff; ///< 0x0
 };
 SIZE_ASSERT(_fclWeaponMoneyWork_t, 4);
 OFFSET_ASSERT(_fclWeaponMoneyWork_t, diff, 0);
 
+/// Size 0x4.
 struct _fclWeaponOrnamentWork_t
 {
-    s16 flag;
-    s16 timer;
+    s16 flag; ///< 0x0
+    s16 timer; ///< 0x2
 };
 SIZE_ASSERT(_fclWeaponOrnamentWork_t, 4);
 OFFSET_ASSERT(_fclWeaponOrnamentWork_t, flag, 0);
 OFFSET_ASSERT(_fclWeaponOrnamentWork_t, timer, 2);
 
+/// Size 0x24.
 struct _fclWeaponSellConfWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 selectTimer;
-    s16 siteTimer;
-    s16 siteMoveTimer;
-    s16 prevCursol;
-    gfdCommonVec2_tag shakePos;
-    gfdCommonVec2_tag shakePosPrev;
-    s16 shakeMoveTimerX;
-    s16 shakeMoveTimerY;
-    s16 prevSellCursol;
-    u8 unk22[2];
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 selectTimer; ///< 0x4
+    s16 siteTimer; ///< 0x6
+    s16 siteMoveTimer; ///< 0x8
+    s16 prevCursol; ///< 0xA
+    gfdCommonVec2 shakePos; ///< 0xC
+    gfdCommonVec2 shakePosPrev; ///< 0x14
+    s16 shakeMoveTimerX; ///< 0x1C
+    s16 shakeMoveTimerY; ///< 0x1E
+    s16 prevSellCursol; ///< 0x20
+    u8 unk22[2]; ///< 0x22
 };
 SIZE_ASSERT(_fclWeaponSellConfWork_t, 36);
 OFFSET_ASSERT(_fclWeaponSellConfWork_t, timer, 0);
@@ -437,19 +458,20 @@ OFFSET_ASSERT(_fclWeaponSellConfWork_t, shakeMoveTimerY, 30);
 OFFSET_ASSERT(_fclWeaponSellConfWork_t, prevSellCursol, 32);
 OFFSET_ASSERT(_fclWeaponSellConfWork_t, unk22, 34);
 
+/// Size 0x18.
 struct _fclWeaponSellNumWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 maxNum;
-    s16 itemID;
-    s32 price;
-    s16 arrowUpTimer;
-    s16 arrowDownTimer;
-    s16 prevSellNum;
-    s16 sellNum;
-    s16 arrowUpAnimTimer;
-    s16 arrowDownAnimTimer;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 maxNum; ///< 0x4
+    s16 itemID; ///< 0x6
+    s32 price; ///< 0x8
+    s16 arrowUpTimer; ///< 0xC
+    s16 arrowDownTimer; ///< 0xE
+    s16 prevSellNum; ///< 0x10
+    s16 sellNum; ///< 0x12
+    s16 arrowUpAnimTimer; ///< 0x14
+    s16 arrowDownAnimTimer; ///< 0x16
 };
 SIZE_ASSERT(_fclWeaponSellNumWork_t, 24);
 OFFSET_ASSERT(_fclWeaponSellNumWork_t, timer, 0);
@@ -464,16 +486,17 @@ OFFSET_ASSERT(_fclWeaponSellNumWork_t, sellNum, 18);
 OFFSET_ASSERT(_fclWeaponSellNumWork_t, arrowUpAnimTimer, 20);
 OFFSET_ASSERT(_fclWeaponSellNumWork_t, arrowDownAnimTimer, 22);
 
+/// Size 0x214.
 struct _fclWeaponSellWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 cursor;
-    s16 cursorTimer;
-    s16 arrowTimer;
-    u8 unka[2];
-    _fclwTagWork_t tag[6];
-    _fclwChainWork_t chain;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 cursor; ///< 0x4
+    s16 cursorTimer; ///< 0x6
+    s16 arrowTimer; ///< 0x8
+    u8 unka[2]; ///< 0xA
+    _fclwTagWork_t tag[6]; ///< 0xC
+    _fclwChainWork_t chain; ///< 0x1EC
 };
 SIZE_ASSERT(_fclWeaponSellWork_t, 532);
 OFFSET_ASSERT(_fclWeaponSellWork_t, timer, 0);
@@ -485,39 +508,40 @@ OFFSET_ASSERT(_fclWeaponSellWork_t, unka, 10);
 OFFSET_ASSERT(_fclWeaponSellWork_t, tag, 12);
 OFFSET_ASSERT(_fclWeaponSellWork_t, chain, 492);
 
+/// Size 0x1B8.
 struct _fclWeaponTopTagWork_t
 {
-    s16 flag;
-    u8 unk2[2];
-    gfdCommonVec2_tag fadePos[5];
-    s16 alphaTimer[5];
-    s16 timer[5];
-    gfdCommonVec2_tag pos[5];
-    f32 rot[5];
-    f32 shadowRot[5];
-    f32 onRot[5];
-    f32 offRot[5];
-    gfdCommonVec2_tag tergetPos[5];
-    gfdCommonVec2_tag shadowPos[5];
-    gfdCommonVec2_tag NoEntryPos[5];
-    f32 randRot[5];
-    s16 baseSprNum[5];
-    s16 rewordSprNum[5];
-    gfdRGBA_tag rgba[5];
-    gfdRGBA_tag cursorRgba[5];
-    u8 fallFlag[5];
-    u8 unk185[1];
-    s16 fallTimer[5];
-    f32 fallRate[5];
-    s32 prevCursor;
-    s32 prev;
-    s32 state;
-    u8 fallAll;
-    u8 shadowStart;
-    u8 firstDrawFlag;
-    u8 unk1b3[1];
-    s16 shadowTimer;
-    u8 unk1b6[2];
+    s16 flag; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    gfdCommonVec2 fadePos[5]; ///< 0x4
+    s16 alphaTimer[5]; ///< 0x2C
+    s16 timer[5]; ///< 0x36
+    gfdCommonVec2 pos[5]; ///< 0x40
+    f32 rot[5]; ///< 0x68
+    f32 shadowRot[5]; ///< 0x7C
+    f32 onRot[5]; ///< 0x90
+    f32 offRot[5]; ///< 0xA4
+    gfdCommonVec2 tergetPos[5]; ///< 0xB8
+    gfdCommonVec2 shadowPos[5]; ///< 0xE0
+    gfdCommonVec2 NoEntryPos[5]; ///< 0x108
+    f32 randRot[5]; ///< 0x130
+    s16 baseSprNum[5]; ///< 0x144
+    s16 rewordSprNum[5]; ///< 0x14E
+    gfdRGBA rgba[5]; ///< 0x158
+    gfdRGBA cursorRgba[5]; ///< 0x16C
+    u8 fallFlag[5]; ///< 0x180
+    u8 unk185[1]; ///< 0x185
+    s16 fallTimer[5]; ///< 0x186
+    f32 fallRate[5]; ///< 0x190
+    s32 prevCursor; ///< 0x1A4
+    s32 prev; ///< 0x1A8
+    s32 state; ///< 0x1AC
+    u8 fallAll; ///< 0x1B0
+    u8 shadowStart; ///< 0x1B1
+    u8 firstDrawFlag; ///< 0x1B2
+    u8 unk1b3[1]; ///< 0x1B3
+    s16 shadowTimer; ///< 0x1B4
+    u8 unk1b6[2]; ///< 0x1B6
 };
 SIZE_ASSERT(_fclWeaponTopTagWork_t, 440);
 OFFSET_ASSERT(_fclWeaponTopTagWork_t, flag, 0);
@@ -552,13 +576,14 @@ OFFSET_ASSERT(_fclWeaponTopTagWork_t, unk1b3, 435);
 OFFSET_ASSERT(_fclWeaponTopTagWork_t, shadowTimer, 436);
 OFFSET_ASSERT(_fclWeaponTopTagWork_t, unk1b6, 438);
 
+/// Size 0xC.
 struct _fclWeaponTopWork_t
 {
-    s16 timer;
-    s16 flag;
-    s16 cursor;
-    s16 curTimer;
-    f32 ofsY;
+    s16 timer; ///< 0x0
+    s16 flag; ///< 0x2
+    s16 cursor; ///< 0x4
+    s16 curTimer; ///< 0x6
+    f32 ofsY; ///< 0x8
 };
 SIZE_ASSERT(_fclWeaponTopWork_t, 12);
 OFFSET_ASSERT(_fclWeaponTopWork_t, timer, 0);
@@ -567,18 +592,19 @@ OFFSET_ASSERT(_fclWeaponTopWork_t, cursor, 4);
 OFFSET_ASSERT(_fclWeaponTopWork_t, curTimer, 6);
 OFFSET_ASSERT(_fclWeaponTopWork_t, ofsY, 8);
 
+/// Size 0xE.
 struct _fclWeaponTurnOverWork_t
 {
-    s16 timer;
-    s16 rectTimer;
-    s16 turnOverEndTimer;
-    s16 prevState;
-    u8 turnFlag;
-    u8 reDrawFlag;
-    u8 drawTimeFlag;
-    u8 equipSellAfter;
-    u8 equipSellFlag;
-    u8 unkd[1];
+    s16 timer; ///< 0x0
+    s16 rectTimer; ///< 0x2
+    s16 turnOverEndTimer; ///< 0x4
+    s16 prevState; ///< 0x6
+    u8 turnFlag; ///< 0x8
+    u8 reDrawFlag; ///< 0x9
+    u8 drawTimeFlag; ///< 0xA
+    u8 equipSellAfter; ///< 0xB
+    u8 equipSellFlag; ///< 0xC
+    u8 unkd[1]; ///< 0xD
 };
 SIZE_ASSERT(_fclWeaponTurnOverWork_t, 14);
 OFFSET_ASSERT(_fclWeaponTurnOverWork_t, timer, 0);
@@ -592,56 +618,58 @@ OFFSET_ASSERT(_fclWeaponTurnOverWork_t, equipSellAfter, 11);
 OFFSET_ASSERT(_fclWeaponTurnOverWork_t, equipSellFlag, 12);
 OFFSET_ASSERT(_fclWeaponTurnOverWork_t, unkd, 13);
 
+/// Size 0x14E08.
 union _fclWeaponWork_t_18_u
 {
-    u8 b[85512];
-    s16 h[42756];
+    u8 b[85512]; ///< 0x0
+    s16 h[42756]; ///< 0x0
 };
 SIZE_ASSERT(_fclWeaponWork_t_18_u, 85512);
 OFFSET_ASSERT(_fclWeaponWork_t_18_u, b, 0);
 OFFSET_ASSERT(_fclWeaponWork_t_18_u, h, 0);
 
+/// Size 0x19448.
 struct _fclWeaponWork_t
 {
-    _fclWeaponWork_t_0_t *hShopBase;
-    s32 flag;
-    s16 reserve;
-    u8 unke[2];
-    void *pFieldTexture;
-    _fclWeaponWork_t_18_u netWork;
-    _fclWeaponMoneyWork_t moneyWork;
-    _fclWeaponTopWork_t topWork;
-    _fclWeaponItemBaseWork_t itemBaseWork;
-    _fclWeaponItemWork_t itemWork;
-    _fclWeaponMembWork_t membWork;
-    _fclWeaponBuyWork_t buyWork;
-    u8 buyNameWork[8];
-    _fclWeaponSellWork_t sellWork;
-    _fclWeaponSellNumWork_t sellNumWork;
-    _fclWeaponHelpWork_t helpWork;
-    u8 unk1544a[2];
-    _fclWeaponEquipWork_t equipWork;
-    _fclWeaponKHelpWork_t kHelpWork;
-    _fclWeaponBuyConfWork_t buyConfWork;
-    _fclWeaponTopTagWork_t topTagWork;
-    _fclMoneyWork_t moneyDrawWork;
-    u8 curtainWork[4];
-    _fclWeaponMembListWork_t membListWork;
-    u8 unk156ae[2];
-    _fclPriceWork_t priceWork;
-    _fclWeaponHelpMsgWork_t helpMsgWork;
-    _fclWeaponTurnOverWork_t turnOverWork;
-    _fclCaptureMaskWork_t captureMaskWork;
-    _fclWeaponGunSiteWork_t gunSiteWork;
-    _fclWeaponEquipSellWork_t equipSellWork;
-    _fclWeaponSellConfWork_t sellConfWork;
-    _fclWeaponOrnamentWork_t ornamentWork;
-    u8 unk15764[4];
-    u8 bgChangeWork[15536];
-    u8 tornNetWork[4];
-    u8 unk1941c[4];
-    void *pOutTex;
-    s64 pBgTex[4];
+    _fclWeaponWork_t_0_t *hShopBase; ///< 0x0
+    s32 flag; ///< 0x8
+    s16 reserve; ///< 0xC
+    u8 unke[2]; ///< 0xE
+    void *pFieldTexture; ///< 0x10
+    _fclWeaponWork_t_18_u netWork; ///< 0x18
+    _fclWeaponMoneyWork_t moneyWork; ///< 0x14E20
+    _fclWeaponTopWork_t topWork; ///< 0x14E24
+    _fclWeaponItemBaseWork_t itemBaseWork; ///< 0x14E30
+    _fclWeaponItemWork_t itemWork; ///< 0x14E34
+    _fclWeaponMembWork_t membWork; ///< 0x14EA8
+    _fclWeaponBuyWork_t buyWork; ///< 0x151F8
+    u8 buyNameWork[8]; ///< 0x151FC
+    _fclWeaponSellWork_t sellWork; ///< 0x15204
+    _fclWeaponSellNumWork_t sellNumWork; ///< 0x15418
+    _fclWeaponHelpWork_t helpWork; ///< 0x15430
+    u8 unk1544a[2]; ///< 0x1544A
+    _fclWeaponEquipWork_t equipWork; ///< 0x1544C
+    _fclWeaponKHelpWork_t kHelpWork; ///< 0x15470
+    _fclWeaponBuyConfWork_t buyConfWork; ///< 0x15478
+    _fclWeaponTopTagWork_t topTagWork; ///< 0x15498
+    _fclMoneyWork_t moneyDrawWork; ///< 0x15650
+    u8 curtainWork[4]; ///< 0x1569C
+    _fclWeaponMembListWork_t membListWork; ///< 0x156A0
+    u8 unk156ae[2]; ///< 0x156AE
+    _fclPriceWork_t priceWork; ///< 0x156B0
+    _fclWeaponHelpMsgWork_t helpMsgWork; ///< 0x156FC
+    _fclWeaponTurnOverWork_t turnOverWork; ///< 0x156FE
+    _fclCaptureMaskWork_t captureMaskWork; ///< 0x1570C
+    _fclWeaponGunSiteWork_t gunSiteWork; ///< 0x15710
+    _fclWeaponEquipSellWork_t equipSellWork; ///< 0x15718
+    _fclWeaponSellConfWork_t sellConfWork; ///< 0x1573C
+    _fclWeaponOrnamentWork_t ornamentWork; ///< 0x15760
+    u8 unk15764[4]; ///< 0x15764
+    u8 bgChangeWork[15536]; ///< 0x15768
+    u8 tornNetWork[4]; ///< 0x19418
+    u8 unk1941c[4]; ///< 0x1941C
+    void *pOutTex; ///< 0x19420
+    s64 pBgTex[4]; ///< 0x19428
 };
 SIZE_ASSERT(_fclWeaponWork_t, 103496);
 OFFSET_ASSERT(_fclWeaponWork_t, hShopBase, 0);
@@ -684,1062 +712,1126 @@ OFFSET_ASSERT(_fclWeaponWork_t, unk1941c, 103452);
 OFFSET_ASSERT(_fclWeaponWork_t, pOutTex, 103456);
 OFFSET_ASSERT(_fclWeaponWork_t, pBgTex, 103464);
 
+/// Size 0x50.
 struct _fclWeaponWork_t_0_t
 {
-    u8 unk0[72];
-    _fclWeaponWork_t_0_t_48_t *pSubWork;
+    u8 unk0[72]; ///< 0x0
+    _fclWeaponWork_t_0_t_48_t *pSubWork; ///< 0x48
 };
 SIZE_ASSERT(_fclWeaponWork_t_0_t, 80);
 OFFSET_ASSERT(_fclWeaponWork_t_0_t, unk0, 0);
 OFFSET_ASSERT(_fclWeaponWork_t_0_t, pSubWork, 72);
 
+/// Size 0x1E0.
 struct _fclWeaponWork_t_0_t_48_t
 {
-    u8 unk0[476];
-    s32 state;
+    u8 unk0[476]; ///< 0x0
+    s32 state; ///< 0x1DC
 };
 SIZE_ASSERT(_fclWeaponWork_t_0_t_48_t, 480);
 OFFSET_ASSERT(_fclWeaponWork_t_0_t_48_t, unk0, 0);
 OFFSET_ASSERT(_fclWeaponWork_t_0_t_48_t, state, 476);
 
-struct fclSplinePointList_tag
+/// Size 0x28.
+typedef struct fclSplinePointList_tag
 {
-    f32 dX;
-    f32 dY;
-    f32 tanX;
-    f32 tanY;
-    f32 tanNextX;
-    f32 tanNextY;
-    f32 tanLastX;
-    f32 tanLastY;
-    f32 lastDX;
-    f32 lastDY;
-};
-SIZE_ASSERT(fclSplinePointList_tag, 40);
-OFFSET_ASSERT(fclSplinePointList_tag, dX, 0);
-OFFSET_ASSERT(fclSplinePointList_tag, dY, 4);
-OFFSET_ASSERT(fclSplinePointList_tag, tanX, 8);
-OFFSET_ASSERT(fclSplinePointList_tag, tanY, 12);
-OFFSET_ASSERT(fclSplinePointList_tag, tanNextX, 16);
-OFFSET_ASSERT(fclSplinePointList_tag, tanNextY, 20);
-OFFSET_ASSERT(fclSplinePointList_tag, tanLastX, 24);
-OFFSET_ASSERT(fclSplinePointList_tag, tanLastY, 28);
-OFFSET_ASSERT(fclSplinePointList_tag, lastDX, 32);
-OFFSET_ASSERT(fclSplinePointList_tag, lastDY, 36);
+    f32 dX; ///< 0x0
+    f32 dY; ///< 0x4
+    f32 tanX; ///< 0x8
+    f32 tanY; ///< 0xC
+    f32 tanNextX; ///< 0x10
+    f32 tanNextY; ///< 0x14
+    f32 tanLastX; ///< 0x18
+    f32 tanLastY; ///< 0x1C
+    f32 lastDX; ///< 0x20
+    f32 lastDY; ///< 0x24
+} fclSplinePointList;
+SIZE_ASSERT(fclSplinePointList, 40);
+OFFSET_ASSERT(fclSplinePointList, dX, 0);
+OFFSET_ASSERT(fclSplinePointList, dY, 4);
+OFFSET_ASSERT(fclSplinePointList, tanX, 8);
+OFFSET_ASSERT(fclSplinePointList, tanY, 12);
+OFFSET_ASSERT(fclSplinePointList, tanNextX, 16);
+OFFSET_ASSERT(fclSplinePointList, tanNextY, 20);
+OFFSET_ASSERT(fclSplinePointList, tanLastX, 24);
+OFFSET_ASSERT(fclSplinePointList, tanLastY, 28);
+OFFSET_ASSERT(fclSplinePointList, lastDX, 32);
+OFFSET_ASSERT(fclSplinePointList, lastDY, 36);
 
-struct fclSplineSegmentLengths_tag
+/// Size 0x10.
+typedef struct fclSplineSegmentLengths_tag
 {
-    u8 unk0[4];
-    f32 lenFirst;
-    f32 lenSecond;
-    f32 lenThird;
-};
-SIZE_ASSERT(fclSplineSegmentLengths_tag, 16);
-OFFSET_ASSERT(fclSplineSegmentLengths_tag, unk0, 0);
-OFFSET_ASSERT(fclSplineSegmentLengths_tag, lenFirst, 4);
-OFFSET_ASSERT(fclSplineSegmentLengths_tag, lenSecond, 8);
-OFFSET_ASSERT(fclSplineSegmentLengths_tag, lenThird, 12);
+    f32 lenStart; ///< 0x0
+    f32 lenFirst; ///< 0x4
+    f32 lenSecond; ///< 0x8
+    f32 lenThird; ///< 0xC
+} fclSplineSegmentLengths;
+SIZE_ASSERT(fclSplineSegmentLengths, 16);
+OFFSET_ASSERT(fclSplineSegmentLengths, lenStart, 0);
+OFFSET_ASSERT(fclSplineSegmentLengths, lenFirst, 4);
+OFFSET_ASSERT(fclSplineSegmentLengths, lenSecond, 8);
+OFFSET_ASSERT(fclSplineSegmentLengths, lenThird, 12);
 
-struct fclWeaponAnimArg_tag
+/// Size 0x50.
+typedef struct fclWeaponAnimArg_tag
 {
-    u8 unk0[72];
-    s64 pShop;
-};
-SIZE_ASSERT(fclWeaponAnimArg_tag, 80);
-OFFSET_ASSERT(fclWeaponAnimArg_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponAnimArg_tag, pShop, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pShop; ///< 0x48
+} fclWeaponAnimArg;
+SIZE_ASSERT(fclWeaponAnimArg, 80);
+OFFSET_ASSERT(fclWeaponAnimArg, unk0, 0);
+OFFSET_ASSERT(fclWeaponAnimArg, pShop, 72);
 
-struct fclWeaponAnimLayoutWork_tag
+/// Size 0x2348.
+typedef struct fclWeaponAnimLayoutWork_tag
 {
-    s16 layoutId;
-    s16 stepIndex;
-    s16 stepCount;
-    u8 unk6[1290];
-    s16 firstMode;
-    u8 unk512[2];
-    s32 firstAnimId;
-    u8 unk518[4];
-    s32 firstIsActive;
-    u8 unk520[4];
-    f32 firstPosX;
-    s32 firstIsDone;
-    f32 firstPosY;
-    u8 unk530[640];
-    s16 secondMode;
-    u8 unk7b2[2];
-    s32 secondAnimId;
-    u8 unk7b8[4];
-    s32 secondIsActive;
-    u8 unk7c0[4];
-    f32 secondPosX;
-    s32 secondIsDone;
-    f32 secondPosY;
-    u8 unk7d0[640];
-    s16 thirdMode;
-    u8 unka52[2];
-    s32 thirdAnimId;
-    u8 unka58[4];
-    s32 thirdIsActive;
-    u8 unka60[4];
-    f32 thirdPosX;
-    s32 thirdIsDone;
-    f32 thirdPosY;
-    u8 unka70[752];
-    s16 fourthMode;
-    u8 unkd62[2];
-    s32 fourthAnimId;
-    u8 unkd68[4];
-    s32 fourthIsActive;
-    u8 unkd70[4];
-    f32 fourthPosX;
-    s32 fourthIsDone;
-    f32 fourthPosY;
-    u8 unkd80[640];
-    s16 fifthMode;
-    u8 unk1002[2];
-    s32 fifthAnimId;
-    u8 unk1008[4];
-    s32 fifthIsActive;
-    u8 unk1010[4];
-    f32 fifthPosX;
-    s32 fifthIsDone;
-    f32 fifthPosY;
-    u8 unk1020[696];
-    s16 sixthMode;
-    u8 unk12da[2];
-    s32 sixthAnimId;
-    u8 unk12e0[4];
-    s32 sixthIsActive;
-    u8 unk12e8[4];
-    f32 sixthPosX;
-    s32 sixthIsDone;
-    f32 sixthPosY;
-    u8 unk12f8[640];
-    s16 seventhMode;
-    u8 unk157a[2];
-    s32 seventhAnimId;
-    u8 unk1580[4];
-    s32 seventhIsActive;
-    u8 unk1588[4];
-    f32 seventhPosX;
-    s32 seventhIsDone;
-    f32 seventhPosY;
-    u8 unk1598[696];
-    s16 eighthMode;
-    u8 unk1852[2];
-    s32 eighthAnimId;
-    u8 unk1858[4];
-    s32 eighthIsActive;
-    u8 unk1860[4];
-    f32 eighthPosX;
-    s32 eighthIsDone;
-    f32 eighthPosY;
-    u8 unk1870[640];
-    s16 ninthMode;
-    u8 unk1af2[2];
-    s32 ninthAnimId;
-    u8 unk1af8[4];
-    s32 ninthIsActive;
-    u8 unk1b00[4];
-    f32 ninthPosX;
-    s32 ninthIsDone;
-    f32 ninthPosY;
-    u8 unk1b10[696];
-    s16 tenthMode;
-    u8 unk1dca[2];
-    s32 tenthAnimId;
-    u8 unk1dd0[4];
-    s32 tenthIsActive;
-    u8 unk1dd8[4];
-    f32 tenthPosX;
-    s32 tenthIsDone;
-    f32 tenthPosY;
-    u8 unk1de8[644];
-    s32 eleventhAnimId;
-    u8 unk2070[4];
-    s32 eleventhIsActive;
-    u8 unk2078[4];
-    f32 eleventhPosX;
-    s32 eleventhIsDone;
-    f32 eleventhPosY;
-    u8 unk2088[644];
-    s32 twelfthAnimId;
-    u8 unk2310[4];
-    s32 twelfthIsActive;
-    u8 unk2318[4];
-    f32 twelfthPosX;
-    s32 twelfthIsDone;
-    f32 twelfthPosY;
-    u8 unk2328[24];
-    s64 pNetRippleUpdate;
-};
-SIZE_ASSERT(fclWeaponAnimLayoutWork_tag, 9032);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, layoutId, 0);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, stepIndex, 2);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, stepCount, 4);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk6, 6);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstMode, 1296);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk512, 1298);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstAnimId, 1300);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk518, 1304);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstIsActive, 1308);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk520, 1312);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstPosX, 1316);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstIsDone, 1320);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, firstPosY, 1324);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk530, 1328);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondMode, 1968);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk7b2, 1970);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondAnimId, 1972);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk7b8, 1976);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondIsActive, 1980);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk7c0, 1984);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondPosX, 1988);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondIsDone, 1992);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, secondPosY, 1996);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk7d0, 2000);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdMode, 2640);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unka52, 2642);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdAnimId, 2644);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unka58, 2648);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdIsActive, 2652);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unka60, 2656);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdPosX, 2660);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdIsDone, 2664);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, thirdPosY, 2668);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unka70, 2672);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthMode, 3424);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unkd62, 3426);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthAnimId, 3428);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unkd68, 3432);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthIsActive, 3436);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unkd70, 3440);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthPosX, 3444);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthIsDone, 3448);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fourthPosY, 3452);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unkd80, 3456);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthMode, 4096);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1002, 4098);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthAnimId, 4100);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1008, 4104);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthIsActive, 4108);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1010, 4112);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthPosX, 4116);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthIsDone, 4120);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, fifthPosY, 4124);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1020, 4128);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthMode, 4824);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk12da, 4826);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthAnimId, 4828);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk12e0, 4832);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthIsActive, 4836);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk12e8, 4840);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthPosX, 4844);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthIsDone, 4848);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, sixthPosY, 4852);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk12f8, 4856);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhMode, 5496);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk157a, 5498);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhAnimId, 5500);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1580, 5504);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhIsActive, 5508);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1588, 5512);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhPosX, 5516);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhIsDone, 5520);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, seventhPosY, 5524);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1598, 5528);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthMode, 6224);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1852, 6226);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthAnimId, 6228);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1858, 6232);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthIsActive, 6236);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1860, 6240);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthPosX, 6244);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthIsDone, 6248);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eighthPosY, 6252);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1870, 6256);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthMode, 6896);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1af2, 6898);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthAnimId, 6900);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1af8, 6904);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthIsActive, 6908);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1b00, 6912);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthPosX, 6916);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthIsDone, 6920);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, ninthPosY, 6924);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1b10, 6928);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthMode, 7624);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1dca, 7626);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthAnimId, 7628);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1dd0, 7632);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthIsActive, 7636);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1dd8, 7640);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthPosX, 7644);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthIsDone, 7648);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, tenthPosY, 7652);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk1de8, 7656);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eleventhAnimId, 8300);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2070, 8304);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eleventhIsActive, 8308);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2078, 8312);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eleventhPosX, 8316);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eleventhIsDone, 8320);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, eleventhPosY, 8324);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2088, 8328);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, twelfthAnimId, 8972);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2310, 8976);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, twelfthIsActive, 8980);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2318, 8984);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, twelfthPosX, 8988);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, twelfthIsDone, 8992);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, twelfthPosY, 8996);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, unk2328, 9000);
-OFFSET_ASSERT(fclWeaponAnimLayoutWork_tag, pNetRippleUpdate, 9024);
+    s16 layoutId; ///< 0x0
+    s16 stepIndex; ///< 0x2
+    s16 stepCount; ///< 0x4
+    u8 unk6[1290]; ///< 0x6
+    s16 firstMode; ///< 0x510
+    u8 unk512[2]; ///< 0x512
+    s32 firstAnimId; ///< 0x514
+    u8 unk518[4]; ///< 0x518
+    s32 firstIsActive; ///< 0x51C
+    u8 unk520[4]; ///< 0x520
+    f32 firstPosX; ///< 0x524
+    s32 firstIsDone; ///< 0x528
+    f32 firstPosY; ///< 0x52C
+    u8 unk530[640]; ///< 0x530
+    s16 secondMode; ///< 0x7B0
+    u8 unk7b2[2]; ///< 0x7B2
+    s32 secondAnimId; ///< 0x7B4
+    u8 unk7b8[4]; ///< 0x7B8
+    s32 secondIsActive; ///< 0x7BC
+    u8 unk7c0[4]; ///< 0x7C0
+    f32 secondPosX; ///< 0x7C4
+    s32 secondIsDone; ///< 0x7C8
+    f32 secondPosY; ///< 0x7CC
+    u8 unk7d0[640]; ///< 0x7D0
+    s16 thirdMode; ///< 0xA50
+    u8 unka52[2]; ///< 0xA52
+    s32 thirdAnimId; ///< 0xA54
+    u8 unka58[4]; ///< 0xA58
+    s32 thirdIsActive; ///< 0xA5C
+    u8 unka60[4]; ///< 0xA60
+    f32 thirdPosX; ///< 0xA64
+    s32 thirdIsDone; ///< 0xA68
+    f32 thirdPosY; ///< 0xA6C
+    u8 unka70[752]; ///< 0xA70
+    s16 fourthMode; ///< 0xD60
+    u8 unkd62[2]; ///< 0xD62
+    s32 fourthAnimId; ///< 0xD64
+    u8 unkd68[4]; ///< 0xD68
+    s32 fourthIsActive; ///< 0xD6C
+    u8 unkd70[4]; ///< 0xD70
+    f32 fourthPosX; ///< 0xD74
+    s32 fourthIsDone; ///< 0xD78
+    f32 fourthPosY; ///< 0xD7C
+    u8 unkd80[640]; ///< 0xD80
+    s16 fifthMode; ///< 0x1000
+    u8 unk1002[2]; ///< 0x1002
+    s32 fifthAnimId; ///< 0x1004
+    u8 unk1008[4]; ///< 0x1008
+    s32 fifthIsActive; ///< 0x100C
+    u8 unk1010[4]; ///< 0x1010
+    f32 fifthPosX; ///< 0x1014
+    s32 fifthIsDone; ///< 0x1018
+    f32 fifthPosY; ///< 0x101C
+    u8 unk1020[696]; ///< 0x1020
+    s16 sixthMode; ///< 0x12D8
+    u8 unk12da[2]; ///< 0x12DA
+    s32 sixthAnimId; ///< 0x12DC
+    u8 unk12e0[4]; ///< 0x12E0
+    s32 sixthIsActive; ///< 0x12E4
+    u8 unk12e8[4]; ///< 0x12E8
+    f32 sixthPosX; ///< 0x12EC
+    s32 sixthIsDone; ///< 0x12F0
+    f32 sixthPosY; ///< 0x12F4
+    u8 unk12f8[640]; ///< 0x12F8
+    s16 seventhMode; ///< 0x1578
+    u8 unk157a[2]; ///< 0x157A
+    s32 seventhAnimId; ///< 0x157C
+    u8 unk1580[4]; ///< 0x1580
+    s32 seventhIsActive; ///< 0x1584
+    u8 unk1588[4]; ///< 0x1588
+    f32 seventhPosX; ///< 0x158C
+    s32 seventhIsDone; ///< 0x1590
+    f32 seventhPosY; ///< 0x1594
+    u8 unk1598[696]; ///< 0x1598
+    s16 eighthMode; ///< 0x1850
+    u8 unk1852[2]; ///< 0x1852
+    s32 eighthAnimId; ///< 0x1854
+    u8 unk1858[4]; ///< 0x1858
+    s32 eighthIsActive; ///< 0x185C
+    u8 unk1860[4]; ///< 0x1860
+    f32 eighthPosX; ///< 0x1864
+    s32 eighthIsDone; ///< 0x1868
+    f32 eighthPosY; ///< 0x186C
+    u8 unk1870[640]; ///< 0x1870
+    s16 ninthMode; ///< 0x1AF0
+    u8 unk1af2[2]; ///< 0x1AF2
+    s32 ninthAnimId; ///< 0x1AF4
+    u8 unk1af8[4]; ///< 0x1AF8
+    s32 ninthIsActive; ///< 0x1AFC
+    u8 unk1b00[4]; ///< 0x1B00
+    f32 ninthPosX; ///< 0x1B04
+    s32 ninthIsDone; ///< 0x1B08
+    f32 ninthPosY; ///< 0x1B0C
+    u8 unk1b10[696]; ///< 0x1B10
+    s16 tenthMode; ///< 0x1DC8
+    u8 unk1dca[2]; ///< 0x1DCA
+    s32 tenthAnimId; ///< 0x1DCC
+    u8 unk1dd0[4]; ///< 0x1DD0
+    s32 tenthIsActive; ///< 0x1DD4
+    u8 unk1dd8[4]; ///< 0x1DD8
+    f32 tenthPosX; ///< 0x1DDC
+    s32 tenthIsDone; ///< 0x1DE0
+    f32 tenthPosY; ///< 0x1DE4
+    u8 unk1de8[644]; ///< 0x1DE8
+    s32 eleventhAnimId; ///< 0x206C
+    u8 unk2070[4]; ///< 0x2070
+    s32 eleventhIsActive; ///< 0x2074
+    u8 unk2078[4]; ///< 0x2078
+    f32 eleventhPosX; ///< 0x207C
+    s32 eleventhIsDone; ///< 0x2080
+    f32 eleventhPosY; ///< 0x2084
+    u8 unk2088[644]; ///< 0x2088
+    s32 twelfthAnimId; ///< 0x230C
+    u8 unk2310[4]; ///< 0x2310
+    s32 twelfthIsActive; ///< 0x2314
+    u8 unk2318[4]; ///< 0x2318
+    f32 twelfthPosX; ///< 0x231C
+    s32 twelfthIsDone; ///< 0x2320
+    f32 twelfthPosY; ///< 0x2324
+    u8 unk2328[24]; ///< 0x2328
+    s64 pNetRippleUpdate; ///< 0x2340
+} fclWeaponAnimLayoutWork;
+SIZE_ASSERT(fclWeaponAnimLayoutWork, 9032);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, layoutId, 0);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, stepIndex, 2);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, stepCount, 4);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk6, 6);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstMode, 1296);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk512, 1298);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstAnimId, 1300);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk518, 1304);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstIsActive, 1308);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk520, 1312);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstPosX, 1316);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstIsDone, 1320);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, firstPosY, 1324);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk530, 1328);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondMode, 1968);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk7b2, 1970);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondAnimId, 1972);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk7b8, 1976);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondIsActive, 1980);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk7c0, 1984);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondPosX, 1988);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondIsDone, 1992);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, secondPosY, 1996);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk7d0, 2000);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdMode, 2640);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unka52, 2642);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdAnimId, 2644);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unka58, 2648);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdIsActive, 2652);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unka60, 2656);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdPosX, 2660);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdIsDone, 2664);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, thirdPosY, 2668);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unka70, 2672);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthMode, 3424);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unkd62, 3426);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthAnimId, 3428);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unkd68, 3432);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthIsActive, 3436);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unkd70, 3440);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthPosX, 3444);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthIsDone, 3448);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fourthPosY, 3452);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unkd80, 3456);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthMode, 4096);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1002, 4098);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthAnimId, 4100);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1008, 4104);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthIsActive, 4108);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1010, 4112);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthPosX, 4116);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthIsDone, 4120);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, fifthPosY, 4124);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1020, 4128);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthMode, 4824);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk12da, 4826);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthAnimId, 4828);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk12e0, 4832);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthIsActive, 4836);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk12e8, 4840);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthPosX, 4844);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthIsDone, 4848);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, sixthPosY, 4852);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk12f8, 4856);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhMode, 5496);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk157a, 5498);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhAnimId, 5500);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1580, 5504);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhIsActive, 5508);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1588, 5512);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhPosX, 5516);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhIsDone, 5520);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, seventhPosY, 5524);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1598, 5528);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthMode, 6224);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1852, 6226);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthAnimId, 6228);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1858, 6232);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthIsActive, 6236);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1860, 6240);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthPosX, 6244);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthIsDone, 6248);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eighthPosY, 6252);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1870, 6256);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthMode, 6896);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1af2, 6898);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthAnimId, 6900);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1af8, 6904);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthIsActive, 6908);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1b00, 6912);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthPosX, 6916);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthIsDone, 6920);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, ninthPosY, 6924);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1b10, 6928);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthMode, 7624);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1dca, 7626);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthAnimId, 7628);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1dd0, 7632);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthIsActive, 7636);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1dd8, 7640);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthPosX, 7644);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthIsDone, 7648);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, tenthPosY, 7652);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk1de8, 7656);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eleventhAnimId, 8300);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2070, 8304);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eleventhIsActive, 8308);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2078, 8312);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eleventhPosX, 8316);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eleventhIsDone, 8320);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, eleventhPosY, 8324);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2088, 8328);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, twelfthAnimId, 8972);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2310, 8976);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, twelfthIsActive, 8980);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2318, 8984);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, twelfthPosX, 8988);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, twelfthIsDone, 8992);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, twelfthPosY, 8996);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, unk2328, 9000);
+OFFSET_ASSERT(fclWeaponAnimLayoutWork, pNetRippleUpdate, 9024);
 
-struct fclWeaponAnimParam_tag
+/// Size 0x18.
+typedef struct fclWeaponAnimParam_tag
 {
-    s16 entryId;
-    u8 unk2[14];
-    s16 baseId;
-    s16 startStep;
-    s32 entryNum;
-};
-SIZE_ASSERT(fclWeaponAnimParam_tag, 24);
-OFFSET_ASSERT(fclWeaponAnimParam_tag, entryId, 0);
-OFFSET_ASSERT(fclWeaponAnimParam_tag, unk2, 2);
-OFFSET_ASSERT(fclWeaponAnimParam_tag, baseId, 16);
-OFFSET_ASSERT(fclWeaponAnimParam_tag, startStep, 18);
-OFFSET_ASSERT(fclWeaponAnimParam_tag, entryNum, 20);
+    s16 entryId; ///< 0x0
+    u8 unk2[14]; ///< 0x2
+    s16 baseId; ///< 0x10
+    s16 startStep; ///< 0x12
+    s32 entryNum; ///< 0x14
+} fclWeaponAnimParam;
+SIZE_ASSERT(fclWeaponAnimParam, 24);
+OFFSET_ASSERT(fclWeaponAnimParam, entryId, 0);
+OFFSET_ASSERT(fclWeaponAnimParam, unk2, 2);
+OFFSET_ASSERT(fclWeaponAnimParam, baseId, 16);
+OFFSET_ASSERT(fclWeaponAnimParam, startStep, 18);
+OFFSET_ASSERT(fclWeaponAnimParam, entryNum, 20);
 
-struct fclWeaponAnimSyncSelect_tag
+/// Size 0x8.
+typedef struct fclWeaponAnimSyncSelect_tag
 {
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponAnimSyncSelect_tag, 8);
-OFFSET_ASSERT(fclWeaponAnimSyncSelect_tag, pWork, 0);
+    s64 pWork; ///< 0x0
+} fclWeaponAnimSyncSelect;
+SIZE_ASSERT(fclWeaponAnimSyncSelect, 8);
+OFFSET_ASSERT(fclWeaponAnimSyncSelect, pWork, 0);
 
-struct fclWeaponAnimWork_tag
+/// Size 0x2348.
+typedef struct fclWeaponAnimWork_tag
 {
-    s16 entryId;
-    s16 baseId;
-    s16 startStep;
-    u8 unk6[9018];
-    s64 pNetRippleStep;
-};
-SIZE_ASSERT(fclWeaponAnimWork_tag, 9032);
-OFFSET_ASSERT(fclWeaponAnimWork_tag, entryId, 0);
-OFFSET_ASSERT(fclWeaponAnimWork_tag, baseId, 2);
-OFFSET_ASSERT(fclWeaponAnimWork_tag, startStep, 4);
-OFFSET_ASSERT(fclWeaponAnimWork_tag, unk6, 6);
-OFFSET_ASSERT(fclWeaponAnimWork_tag, pNetRippleStep, 9024);
+    s16 entryId; ///< 0x0
+    s16 baseId; ///< 0x2
+    s16 startStep; ///< 0x4
+    u8 unk6[9018]; ///< 0x6
+    s64 pNetRippleStep; ///< 0x2340
+} fclWeaponAnimWork;
+SIZE_ASSERT(fclWeaponAnimWork, 9032);
+OFFSET_ASSERT(fclWeaponAnimWork, entryId, 0);
+OFFSET_ASSERT(fclWeaponAnimWork, baseId, 2);
+OFFSET_ASSERT(fclWeaponAnimWork, startStep, 4);
+OFFSET_ASSERT(fclWeaponAnimWork, unk6, 6);
+OFFSET_ASSERT(fclWeaponAnimWork, pNetRippleStep, 9024);
 
-struct fclWeaponButtonGuideWork_tag
+/// Size 0x181B8.
+typedef struct fclWeaponButtonGuideWork_tag
 {
-    s64 pTask;
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    u8 unkc[98724];
-    f32 timer;
-    u8 unk181b4[4];
-};
-SIZE_ASSERT(fclWeaponButtonGuideWork_tag, 98744);
-OFFSET_ASSERT(fclWeaponButtonGuideWork_tag, pTask, 0);
-OFFSET_ASSERT(fclWeaponButtonGuideWork_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponButtonGuideWork_tag, unkc, 12);
-OFFSET_ASSERT(fclWeaponButtonGuideWork_tag, timer, 98736);
-OFFSET_ASSERT(fclWeaponButtonGuideWork_tag, unk181b4, 98740);
+    s64 pTask; ///< 0x0
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x8
+    u8 unkc[98724]; ///< 0xC
+    f32 timer; ///< 0x181B0
+    u8 unk181b4[4]; ///< 0x181B4
+} fclWeaponButtonGuideWork;
+SIZE_ASSERT(fclWeaponButtonGuideWork, 98744);
+OFFSET_ASSERT(fclWeaponButtonGuideWork, pTask, 0);
+OFFSET_ASSERT(fclWeaponButtonGuideWork, flags, 8);
+OFFSET_ASSERT(fclWeaponButtonGuideWork, unkc, 12);
+OFFSET_ASSERT(fclWeaponButtonGuideWork, timer, 98736);
+OFFSET_ASSERT(fclWeaponButtonGuideWork, unk181b4, 98740);
 
-struct fclWeaponBuyWork_tag
+/// Size 0x18088.
+typedef struct fclWeaponBuyWork_tag
 {
-    s64 pTask;
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    u8 unkc[98420];
-    s16 cursor;
-    u8 unk18082[6];
-};
-SIZE_ASSERT(fclWeaponBuyWork_tag, 98440);
-OFFSET_ASSERT(fclWeaponBuyWork_tag, pTask, 0);
-OFFSET_ASSERT(fclWeaponBuyWork_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponBuyWork_tag, unkc, 12);
-OFFSET_ASSERT(fclWeaponBuyWork_tag, cursor, 98432);
-OFFSET_ASSERT(fclWeaponBuyWork_tag, unk18082, 98434);
+    s64 pTask; ///< 0x0
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x8
+    u8 unkc[98420]; ///< 0xC
+    s16 cursor; ///< 0x18080
+    u8 unk18082[6]; ///< 0x18082
+} fclWeaponBuyWork;
+SIZE_ASSERT(fclWeaponBuyWork, 98440);
+OFFSET_ASSERT(fclWeaponBuyWork, pTask, 0);
+OFFSET_ASSERT(fclWeaponBuyWork, flags, 8);
+OFFSET_ASSERT(fclWeaponBuyWork, unkc, 12);
+OFFSET_ASSERT(fclWeaponBuyWork, cursor, 98432);
+OFFSET_ASSERT(fclWeaponBuyWork, unk18082, 98434);
 
-struct fclWeaponCameraState_tag
+/// Size 0x50.
+typedef struct fclWeaponCameraState_tag
 {
-    u8 unk0[72];
-    s64 pCameraWork;
-};
-SIZE_ASSERT(fclWeaponCameraState_tag, 80);
-OFFSET_ASSERT(fclWeaponCameraState_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponCameraState_tag, pCameraWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pCameraWork; ///< 0x48
+} fclWeaponCameraState;
+SIZE_ASSERT(fclWeaponCameraState, 80);
+OFFSET_ASSERT(fclWeaponCameraState, unk0, 0);
+OFFSET_ASSERT(fclWeaponCameraState, pCameraWork, 72);
 
-struct fclWeaponChainPointEntry_tag
+/// Size 0x38.
+typedef struct fclWeaponChainPointEntry_tag
 {
-    u8 unk0[48];
-    f32 offset;
-    s32 index;
-};
-SIZE_ASSERT(fclWeaponChainPointEntry_tag, 56);
-OFFSET_ASSERT(fclWeaponChainPointEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponChainPointEntry_tag, offset, 48);
-OFFSET_ASSERT(fclWeaponChainPointEntry_tag, index, 52);
+    u8 unk0[48]; ///< 0x0
+    f32 offset; ///< 0x30
+    s32 index; ///< 0x34
+} fclWeaponChainPointEntry;
+SIZE_ASSERT(fclWeaponChainPointEntry, 56);
+OFFSET_ASSERT(fclWeaponChainPointEntry, unk0, 0);
+OFFSET_ASSERT(fclWeaponChainPointEntry, offset, 48);
+OFFSET_ASSERT(fclWeaponChainPointEntry, index, 52);
 
-struct fclWeaponChainPos_tag
+/// Size 0x8.
+typedef struct fclWeaponChainPos_tag
 {
-    f32 x;
-    f32 y;
-};
-SIZE_ASSERT(fclWeaponChainPos_tag, 8);
-OFFSET_ASSERT(fclWeaponChainPos_tag, x, 0);
-OFFSET_ASSERT(fclWeaponChainPos_tag, y, 4);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+} fclWeaponChainPos;
+SIZE_ASSERT(fclWeaponChainPos, 8);
+OFFSET_ASSERT(fclWeaponChainPos, x, 0);
+OFFSET_ASSERT(fclWeaponChainPos, y, 4);
 
-struct fclWeaponChainWork_tag
+/// Size 0xE0.
+typedef struct fclWeaponChainWork_tag
 {
-    s64 pAnimView;
-    u8 unk8[176];
-    f32 timer;
-    u8 unkbc[24];
-    f32 posX;
-    f32 posY;
-    u8 pad_dc[4];
-};
-SIZE_ASSERT(fclWeaponChainWork_tag, 224);
-OFFSET_ASSERT(fclWeaponChainWork_tag, pAnimView, 0);
-OFFSET_ASSERT(fclWeaponChainWork_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponChainWork_tag, timer, 184);
-OFFSET_ASSERT(fclWeaponChainWork_tag, unkbc, 188);
-OFFSET_ASSERT(fclWeaponChainWork_tag, posX, 212);
-OFFSET_ASSERT(fclWeaponChainWork_tag, posY, 216);
+    s64 pAnimView; ///< 0x0
+    u8 unk8[176]; ///< 0x8
+    f32 timer; ///< 0xB8
+    u8 unkbc[24]; ///< 0xBC
+    f32 posX; ///< 0xD4
+    f32 posY; ///< 0xD8
+    u8 pad_dc[4]; ///< 0xDC
+} fclWeaponChainWork;
+SIZE_ASSERT(fclWeaponChainWork, 224);
+OFFSET_ASSERT(fclWeaponChainWork, pAnimView, 0);
+OFFSET_ASSERT(fclWeaponChainWork, unk8, 8);
+OFFSET_ASSERT(fclWeaponChainWork, timer, 184);
+OFFSET_ASSERT(fclWeaponChainWork, unkbc, 188);
+OFFSET_ASSERT(fclWeaponChainWork, posX, 212);
+OFFSET_ASSERT(fclWeaponChainWork, posY, 216);
 
-struct fclWeaponCursorTask_tag
+/// Size 0x10.
+typedef struct fclWeaponCursorTask_tag
 {
-    s64 pState;
-    s32 flags;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fclWeaponCursorTask_tag, 16);
-OFFSET_ASSERT(fclWeaponCursorTask_tag, pState, 0);
-OFFSET_ASSERT(fclWeaponCursorTask_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponCursorTask_tag, unkc, 12);
+    s64 pState; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fclWeaponCursorTask;
+SIZE_ASSERT(fclWeaponCursorTask, 16);
+OFFSET_ASSERT(fclWeaponCursorTask, pState, 0);
+OFFSET_ASSERT(fclWeaponCursorTask, flags, 8);
+OFFSET_ASSERT(fclWeaponCursorTask, unkc, 12);
 
-struct fclWeaponDigitsWork_tag
+/// Size 0x9A0.
+typedef struct fclWeaponDigitsWork_tag
 {
-    u8 unk0[74];
-    s16 unk4a;
-    s16 unk4c;
-    u8 unk4e[430];
-    s16 unk1fc;
-    u8 unk1fe[1914];
-    s64 pSprWork;
-    u8 unk980[32];
-};
-SIZE_ASSERT(fclWeaponDigitsWork_tag, 2464);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk4a, 74);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk4c, 76);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk4e, 78);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk1fc, 508);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk1fe, 510);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, pSprWork, 2424);
-OFFSET_ASSERT(fclWeaponDigitsWork_tag, unk980, 2432);
+    u8 unk0[74]; ///< 0x0
+    s16 unk4a; ///< 0x4A
+    s16 unk4c; ///< 0x4C
+    u8 unk4e[430]; ///< 0x4E
+    s16 unk1fc; ///< 0x1FC
+    u8 unk1fe[1914]; ///< 0x1FE
+    s64 pSprWork; ///< 0x978
+    u8 unk980[32]; ///< 0x980
+} fclWeaponDigitsWork;
+SIZE_ASSERT(fclWeaponDigitsWork, 2464);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk4a, 74);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk4c, 76);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk4e, 78);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk1fc, 508);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk1fe, 510);
+OFFSET_ASSERT(fclWeaponDigitsWork, pSprWork, 2424);
+OFFSET_ASSERT(fclWeaponDigitsWork, unk980, 2432);
 
-struct fclWeaponDrawContext_tag
+/// Size 0x8.
+typedef struct fclWeaponDrawContext_tag
 {
-    fclWeaponDrawParams_tag *pParams;
-};
-SIZE_ASSERT(fclWeaponDrawContext_tag, 8);
-OFFSET_ASSERT(fclWeaponDrawContext_tag, pParams, 0);
+    fclWeaponDrawParams *pParams; ///< 0x0
+} fclWeaponDrawContext;
+SIZE_ASSERT(fclWeaponDrawContext, 8);
+OFFSET_ASSERT(fclWeaponDrawContext, pParams, 0);
 
-struct fclWeaponDrawParams_tag
+/// Size 0x50.
+typedef struct fclWeaponDrawParams_tag
 {
-    u8 unk0[72];
-    fclWeaponDrawShared_tag *pShared;
-};
-SIZE_ASSERT(fclWeaponDrawParams_tag, 80);
-OFFSET_ASSERT(fclWeaponDrawParams_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponDrawParams_tag, pShared, 72);
+    u8 unk0[72]; ///< 0x0
+    fclWeaponDrawShared *pShared; ///< 0x48
+} fclWeaponDrawParams;
+SIZE_ASSERT(fclWeaponDrawParams, 80);
+OFFSET_ASSERT(fclWeaponDrawParams, unk0, 0);
+OFFSET_ASSERT(fclWeaponDrawParams, pShared, 72);
 
-struct fclWeaponDrawShared_tag
+/// Size 0x980.
+typedef struct fclWeaponDrawShared_tag
 {
-    u8 unk0[2424];
-    fclWeaponDrawSlot_tag *unk978;
-};
-SIZE_ASSERT(fclWeaponDrawShared_tag, 2432);
-OFFSET_ASSERT(fclWeaponDrawShared_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponDrawShared_tag, unk978, 2424);
+    u8 unk0[2424]; ///< 0x0
+    fclWeaponDrawSlot *unk978; ///< 0x978
+} fclWeaponDrawShared;
+SIZE_ASSERT(fclWeaponDrawShared, 2432);
+OFFSET_ASSERT(fclWeaponDrawShared, unk0, 0);
+OFFSET_ASSERT(fclWeaponDrawShared, unk978, 2424);
 
-struct fclWeaponDrawSlot_tag
+/// Size 0x10.
+typedef struct fclWeaponDrawSlot_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fclWeaponDrawSlot_tag, 16);
-OFFSET_ASSERT(fclWeaponDrawSlot_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponDrawSlot_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fclWeaponDrawSlot;
+SIZE_ASSERT(fclWeaponDrawSlot, 16);
+OFFSET_ASSERT(fclWeaponDrawSlot, unk0, 0);
+OFFSET_ASSERT(fclWeaponDrawSlot, unk8, 8);
 
-struct fclWeaponDrawState_tag
+/// Size 0xC.
+typedef struct fclWeaponDrawState_tag
 {
-    u8 unk0[8];
-    s32 flags;
-};
-SIZE_ASSERT(fclWeaponDrawState_tag, 12);
-OFFSET_ASSERT(fclWeaponDrawState_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponDrawState_tag, flags, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+} fclWeaponDrawState;
+SIZE_ASSERT(fclWeaponDrawState, 12);
+OFFSET_ASSERT(fclWeaponDrawState, unk0, 0);
+OFFSET_ASSERT(fclWeaponDrawState, flags, 8);
 
-struct fclWeaponEffectTask_tag
+/// Size 0x10.
+typedef struct fclWeaponEffectTask_tag
 {
-    s64 pMode;
-    u8 unk8[3];
-    u8 flags;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fclWeaponEffectTask_tag, 16);
-OFFSET_ASSERT(fclWeaponEffectTask_tag, pMode, 0);
-OFFSET_ASSERT(fclWeaponEffectTask_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponEffectTask_tag, flags, 11);
-OFFSET_ASSERT(fclWeaponEffectTask_tag, unkc, 12);
+    s64 pMode; ///< 0x0
+    u8 unk8[3]; ///< 0x8
+    u8 flags; ///< 0xB
+    u8 unkc[4]; ///< 0xC
+} fclWeaponEffectTask;
+SIZE_ASSERT(fclWeaponEffectTask, 16);
+OFFSET_ASSERT(fclWeaponEffectTask, pMode, 0);
+OFFSET_ASSERT(fclWeaponEffectTask, unk8, 8);
+OFFSET_ASSERT(fclWeaponEffectTask, flags, 11);
+OFFSET_ASSERT(fclWeaponEffectTask, unkc, 12);
 
-struct fclWeaponEffectWork_tag
+/// Size 0xAC.
+typedef struct fclWeaponEffectWork_tag
 {
-    u8 unk0[160];
-    f32 scale;
-    f32 startVal;
-    f32 endVal;
-};
-SIZE_ASSERT(fclWeaponEffectWork_tag, 172);
-OFFSET_ASSERT(fclWeaponEffectWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponEffectWork_tag, scale, 160);
-OFFSET_ASSERT(fclWeaponEffectWork_tag, startVal, 164);
-OFFSET_ASSERT(fclWeaponEffectWork_tag, endVal, 168);
+    u8 unk0[160]; ///< 0x0
+    f32 scale; ///< 0xA0
+    f32 startVal; ///< 0xA4
+    f32 endVal; ///< 0xA8
+} fclWeaponEffectWork;
+SIZE_ASSERT(fclWeaponEffectWork, 172);
+OFFSET_ASSERT(fclWeaponEffectWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponEffectWork, scale, 160);
+OFFSET_ASSERT(fclWeaponEffectWork, startVal, 164);
+OFFSET_ASSERT(fclWeaponEffectWork, endVal, 168);
 
-struct fclWeaponEquipWork_tag
+/// Size 0x10.
+typedef struct fclWeaponEquipWork_tag
 {
-    s64 pOwner;
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fclWeaponEquipWork_tag, 16);
-OFFSET_ASSERT(fclWeaponEquipWork_tag, pOwner, 0);
-OFFSET_ASSERT(fclWeaponEquipWork_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponEquipWork_tag, unkc, 12);
+    s64 pOwner; ///< 0x0
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fclWeaponEquipWork;
+SIZE_ASSERT(fclWeaponEquipWork, 16);
+OFFSET_ASSERT(fclWeaponEquipWork, pOwner, 0);
+OFFSET_ASSERT(fclWeaponEquipWork, flags, 8);
+OFFSET_ASSERT(fclWeaponEquipWork, unkc, 12);
 
-struct fclWeaponItemDrawParam_tag
+/// Size 0x50.
+typedef struct fclWeaponItemDrawParam_tag
 {
-    u8 unk0[72];
-    s64 pAnimView;
-};
-SIZE_ASSERT(fclWeaponItemDrawParam_tag, 80);
-OFFSET_ASSERT(fclWeaponItemDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponItemDrawParam_tag, pAnimView, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pAnimView; ///< 0x48
+} fclWeaponItemDrawParam;
+SIZE_ASSERT(fclWeaponItemDrawParam, 80);
+OFFSET_ASSERT(fclWeaponItemDrawParam, unk0, 0);
+OFFSET_ASSERT(fclWeaponItemDrawParam, pAnimView, 72);
 
-struct fclWeaponItemDrawWork_tag
+/// Size 0x1CE60.
+typedef struct fclWeaponItemDrawWork_tag
 {
-    fclWeaponItemDrawParam_tag *pParam;
-    u8 unk8[3];
-    u8 flags;
-    u8 unkc[95712];
-    f32 timer;
-    s16 stateBits;
-    u8 unk175f2[22630];
-    u8 phase;
-    u8 unk1ce59[7];
-};
-SIZE_ASSERT(fclWeaponItemDrawWork_tag, 118368);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, pParam, 0);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, flags, 11);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, unkc, 12);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, timer, 95724);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, stateBits, 95728);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, unk175f2, 95730);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, phase, 118360);
-OFFSET_ASSERT(fclWeaponItemDrawWork_tag, unk1ce59, 118361);
+    fclWeaponItemDrawParam *pParam; ///< 0x0
+    u8 unk8[3]; ///< 0x8
+    u8 flags; ///< 0xB
+    u8 unkc[95712]; ///< 0xC
+    f32 timer; ///< 0x175EC
+    s16 stateBits; ///< 0x175F0
+    u8 unk175f2[22630]; ///< 0x175F2
+    u8 phase; ///< 0x1CE58
+    u8 unk1ce59[7]; ///< 0x1CE59
+} fclWeaponItemDrawWork;
+SIZE_ASSERT(fclWeaponItemDrawWork, 118368);
+OFFSET_ASSERT(fclWeaponItemDrawWork, pParam, 0);
+OFFSET_ASSERT(fclWeaponItemDrawWork, unk8, 8);
+OFFSET_ASSERT(fclWeaponItemDrawWork, flags, 11);
+OFFSET_ASSERT(fclWeaponItemDrawWork, unkc, 12);
+OFFSET_ASSERT(fclWeaponItemDrawWork, timer, 95724);
+OFFSET_ASSERT(fclWeaponItemDrawWork, stateBits, 95728);
+OFFSET_ASSERT(fclWeaponItemDrawWork, unk175f2, 95730);
+OFFSET_ASSERT(fclWeaponItemDrawWork, phase, 118360);
+OFFSET_ASSERT(fclWeaponItemDrawWork, unk1ce59, 118361);
 
-struct fclWeaponLayoutTask_tag
+/// Size 0x8.
+typedef struct fclWeaponLayoutTask_tag
 {
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponLayoutTask_tag, 8);
-OFFSET_ASSERT(fclWeaponLayoutTask_tag, pWork, 0);
+    s64 pWork; ///< 0x0
+} fclWeaponLayoutTask;
+SIZE_ASSERT(fclWeaponLayoutTask, 8);
+OFFSET_ASSERT(fclWeaponLayoutTask, pWork, 0);
 
-struct fclWeaponListCursorExt_tag
+/// Size 0x50.
+typedef struct fclWeaponListCursorExt_tag
 {
-    u8 unk0[72];
-    fclWeaponMenuListState_tag *pMenuState;
-};
-SIZE_ASSERT(fclWeaponListCursorExt_tag, 80);
-OFFSET_ASSERT(fclWeaponListCursorExt_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponListCursorExt_tag, pMenuState, 72);
+    u8 unk0[72]; ///< 0x0
+    fclWeaponMenuListState *pMenuState; ///< 0x48
+} fclWeaponListCursorExt;
+SIZE_ASSERT(fclWeaponListCursorExt, 80);
+OFFSET_ASSERT(fclWeaponListCursorExt, unk0, 0);
+OFFSET_ASSERT(fclWeaponListCursorExt, pMenuState, 72);
 
-struct fclWeaponListCursorGrayWork_tag
+/// Size 0xC.
+typedef struct fclWeaponListCursorGrayWork_tag
 {
-    u8 unk0[11];
-    u8 flags;
-};
-SIZE_ASSERT(fclWeaponListCursorGrayWork_tag, 12);
-OFFSET_ASSERT(fclWeaponListCursorGrayWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponListCursorGrayWork_tag, flags, 11);
+    u8 unk0[11]; ///< 0x0
+    u8 flags; ///< 0xB
+} fclWeaponListCursorGrayWork;
+SIZE_ASSERT(fclWeaponListCursorGrayWork, 12);
+OFFSET_ASSERT(fclWeaponListCursorGrayWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponListCursorGrayWork, flags, 11);
 
-struct fclWeaponListCursorWork_tag
+/// Size 0x10.
+typedef struct fclWeaponListCursorWork_tag
 {
-    fclWeaponListCursorExt_tag *pExt;
-    u8 unk8[3];
-    u8 flags;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(fclWeaponListCursorWork_tag, 16);
-OFFSET_ASSERT(fclWeaponListCursorWork_tag, pExt, 0);
-OFFSET_ASSERT(fclWeaponListCursorWork_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponListCursorWork_tag, flags, 11);
+    fclWeaponListCursorExt *pExt; ///< 0x0
+    u8 unk8[3]; ///< 0x8
+    u8 flags; ///< 0xB
+    u8 pad_c[4]; ///< 0xC
+} fclWeaponListCursorWork;
+SIZE_ASSERT(fclWeaponListCursorWork, 16);
+OFFSET_ASSERT(fclWeaponListCursorWork, pExt, 0);
+OFFSET_ASSERT(fclWeaponListCursorWork, unk8, 8);
+OFFSET_ASSERT(fclWeaponListCursorWork, flags, 11);
 
-struct fclWeaponLoadSyncTask_tag
+/// Size 0x50.
+typedef struct fclWeaponLoadSyncTask_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponLoadSyncTask_tag, 80);
-OFFSET_ASSERT(fclWeaponLoadSyncTask_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponLoadSyncTask_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fclWeaponLoadSyncTask;
+SIZE_ASSERT(fclWeaponLoadSyncTask, 80);
+OFFSET_ASSERT(fclWeaponLoadSyncTask, unk0, 0);
+OFFSET_ASSERT(fclWeaponLoadSyncTask, pWork, 72);
 
-struct fclWeaponLoadTask_tag
+/// Size 0x50.
+typedef struct fclWeaponLoadTask_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponLoadTask_tag, 80);
-OFFSET_ASSERT(fclWeaponLoadTask_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponLoadTask_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fclWeaponLoadTask;
+SIZE_ASSERT(fclWeaponLoadTask, 80);
+OFFSET_ASSERT(fclWeaponLoadTask, unk0, 0);
+OFFSET_ASSERT(fclWeaponLoadTask, pWork, 72);
 
-struct fclWeaponMainInput_tag
+/// Size 0x10.
+typedef struct fclWeaponMainInput_tag
 {
-    u8 unk0[10];
-    u8 unka;
-    u8 unkb[5];
-};
-SIZE_ASSERT(fclWeaponMainInput_tag, 16);
-OFFSET_ASSERT(fclWeaponMainInput_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponMainInput_tag, unka, 10);
-OFFSET_ASSERT(fclWeaponMainInput_tag, unkb, 11);
+    u8 unk0[10]; ///< 0x0
+    u8 unka; ///< 0xA
+    u8 unkb[5]; ///< 0xB
+} fclWeaponMainInput;
+SIZE_ASSERT(fclWeaponMainInput, 16);
+OFFSET_ASSERT(fclWeaponMainInput, unk0, 0);
+OFFSET_ASSERT(fclWeaponMainInput, unka, 10);
+OFFSET_ASSERT(fclWeaponMainInput, unkb, 11);
 
-struct fclWeaponMembWork_tag
+/// Size 0x8.
+typedef struct fclWeaponMembWork_tag
 {
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponMembWork_tag, 8);
-OFFSET_ASSERT(fclWeaponMembWork_tag, pWork, 0);
+    s64 pWork; ///< 0x0
+} fclWeaponMembWork;
+SIZE_ASSERT(fclWeaponMembWork, 8);
+OFFSET_ASSERT(fclWeaponMembWork, pWork, 0);
 
-struct fclWeaponMenuListState_tag
+/// Size 0x6.
+typedef struct fclWeaponMenuListState_tag
 {
-    u8 unk0[4];
-    s16 cursorPos;
-};
-SIZE_ASSERT(fclWeaponMenuListState_tag, 6);
-OFFSET_ASSERT(fclWeaponMenuListState_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponMenuListState_tag, cursorPos, 4);
+    u8 unk0[4]; ///< 0x0
+    s16 cursorPos; ///< 0x4
+} fclWeaponMenuListState;
+SIZE_ASSERT(fclWeaponMenuListState, 6);
+OFFSET_ASSERT(fclWeaponMenuListState, unk0, 0);
+OFFSET_ASSERT(fclWeaponMenuListState, cursorPos, 4);
 
-struct fclWeaponMenuParent_tag
+/// Size 0x50.
+typedef struct fclWeaponMenuParent_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponMenuParent_tag, 80);
-OFFSET_ASSERT(fclWeaponMenuParent_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponMenuParent_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fclWeaponMenuParent;
+SIZE_ASSERT(fclWeaponMenuParent, 80);
+OFFSET_ASSERT(fclWeaponMenuParent, unk0, 0);
+OFFSET_ASSERT(fclWeaponMenuParent, pWork, 72);
 
-struct fclWeaponNetBufferTail_tag
+/// Size 0x10.
+typedef struct fclWeaponNetBufferTail_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fclWeaponNetBufferTail_tag, 16);
-OFFSET_ASSERT(fclWeaponNetBufferTail_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetBufferTail_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fclWeaponNetBufferTail;
+SIZE_ASSERT(fclWeaponNetBufferTail, 16);
+OFFSET_ASSERT(fclWeaponNetBufferTail, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetBufferTail, unk8, 8);
 
-struct fclWeaponNetBuffer_tag
+/// Size 0x980.
+typedef struct fclWeaponNetBuffer_tag
 {
-    u8 unk0[2424];
-    fclWeaponNetBufferTail_tag *pTail;
-};
-SIZE_ASSERT(fclWeaponNetBuffer_tag, 2432);
-OFFSET_ASSERT(fclWeaponNetBuffer_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetBuffer_tag, pTail, 2424);
+    u8 unk0[2424]; ///< 0x0
+    fclWeaponNetBufferTail *pTail; ///< 0x978
+} fclWeaponNetBuffer;
+SIZE_ASSERT(fclWeaponNetBuffer, 2432);
+OFFSET_ASSERT(fclWeaponNetBuffer, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetBuffer, pTail, 2424);
 
-struct fclWeaponNetDelayed_tag
+/// Size 0x18.
+typedef struct fclWeaponNetDelayed_tag
 {
-    u8 unk0[8];
-    f32 timer;
-    f32 duration;
-    s32 nodeIndex;
-    u8 unk14[3];
-    u8 flags;
-};
-SIZE_ASSERT(fclWeaponNetDelayed_tag, 24);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, timer, 8);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, duration, 12);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, nodeIndex, 16);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, unk14, 20);
-OFFSET_ASSERT(fclWeaponNetDelayed_tag, flags, 23);
+    u8 unk0[8]; ///< 0x0
+    f32 timer; ///< 0x8
+    f32 duration; ///< 0xC
+    s32 nodeIndex; ///< 0x10
+    u8 unk14[3]; ///< 0x14
+    u8 flags; ///< 0x17
+} fclWeaponNetDelayed;
+SIZE_ASSERT(fclWeaponNetDelayed, 24);
+OFFSET_ASSERT(fclWeaponNetDelayed, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetDelayed, timer, 8);
+OFFSET_ASSERT(fclWeaponNetDelayed, duration, 12);
+OFFSET_ASSERT(fclWeaponNetDelayed, nodeIndex, 16);
+OFFSET_ASSERT(fclWeaponNetDelayed, unk14, 20);
+OFFSET_ASSERT(fclWeaponNetDelayed, flags, 23);
 
-struct fclWeaponNetNeighborsPool_tag
+/// Size 0x18.
+typedef struct fclWeaponNetNeighborsPool_tag
 {
-    u8 unk0[23];
-    u8 flags;
-};
-SIZE_ASSERT(fclWeaponNetNeighborsPool_tag, 24);
-OFFSET_ASSERT(fclWeaponNetNeighborsPool_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetNeighborsPool_tag, flags, 23);
+    u8 unk0[23]; ///< 0x0
+    u8 flags; ///< 0x17
+} fclWeaponNetNeighborsPool;
+SIZE_ASSERT(fclWeaponNetNeighborsPool, 24);
+OFFSET_ASSERT(fclWeaponNetNeighborsPool, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetNeighborsPool, flags, 23);
 
-struct fclWeaponNetNeighbors_tag
+/// Size 0x18.
+typedef struct fclWeaponNetNeighbors_tag
 {
-    u8 unk0[4];
-    s32 roundIndex;
-    u8 unk8[4];
-    f32 timer;
-    u8 unk10[4];
-    f32 duration;
-};
-SIZE_ASSERT(fclWeaponNetNeighbors_tag, 24);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, roundIndex, 4);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, timer, 12);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, unk10, 16);
-OFFSET_ASSERT(fclWeaponNetNeighbors_tag, duration, 20);
+    u8 unk0[4]; ///< 0x0
+    s32 roundIndex; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 timer; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 duration; ///< 0x14
+} fclWeaponNetNeighbors;
+SIZE_ASSERT(fclWeaponNetNeighbors, 24);
+OFFSET_ASSERT(fclWeaponNetNeighbors, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetNeighbors, roundIndex, 4);
+OFFSET_ASSERT(fclWeaponNetNeighbors, unk8, 8);
+OFFSET_ASSERT(fclWeaponNetNeighbors, timer, 12);
+OFFSET_ASSERT(fclWeaponNetNeighbors, unk10, 16);
+OFFSET_ASSERT(fclWeaponNetNeighbors, duration, 20);
 
-struct fclWeaponNetNodePool_tag
+/// Size 0x18.
+typedef struct fclWeaponNetNodePool_tag
 {
-    u8 unk0[23];
-    u8 flags;
-};
-SIZE_ASSERT(fclWeaponNetNodePool_tag, 24);
-OFFSET_ASSERT(fclWeaponNetNodePool_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetNodePool_tag, flags, 23);
+    u8 unk0[23]; ///< 0x0
+    u8 flags; ///< 0x17
+} fclWeaponNetNodePool;
+SIZE_ASSERT(fclWeaponNetNodePool, 24);
+OFFSET_ASSERT(fclWeaponNetNodePool, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetNodePool, flags, 23);
 
-struct fclWeaponNetNode_tag
+/// Size 0x18.
+typedef struct fclWeaponNetNode_tag
 {
-    u8 unk0[4];
-    s32 roundIndex;
-    s32 slotIndex;
-    f32 timer;
-    u8 unk10[4];
-    f32 duration;
-};
-SIZE_ASSERT(fclWeaponNetNode_tag, 24);
-OFFSET_ASSERT(fclWeaponNetNode_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetNode_tag, roundIndex, 4);
-OFFSET_ASSERT(fclWeaponNetNode_tag, slotIndex, 8);
-OFFSET_ASSERT(fclWeaponNetNode_tag, timer, 12);
-OFFSET_ASSERT(fclWeaponNetNode_tag, unk10, 16);
-OFFSET_ASSERT(fclWeaponNetNode_tag, duration, 20);
+    u8 unk0[4]; ///< 0x0
+    s32 roundIndex; ///< 0x4
+    s32 slotIndex; ///< 0x8
+    f32 timer; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 duration; ///< 0x14
+} fclWeaponNetNode;
+SIZE_ASSERT(fclWeaponNetNode, 24);
+OFFSET_ASSERT(fclWeaponNetNode, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetNode, roundIndex, 4);
+OFFSET_ASSERT(fclWeaponNetNode, slotIndex, 8);
+OFFSET_ASSERT(fclWeaponNetNode, timer, 12);
+OFFSET_ASSERT(fclWeaponNetNode, unk10, 16);
+OFFSET_ASSERT(fclWeaponNetNode, duration, 20);
 
-struct fclWeaponNetRippleWork_tag
+/// Size 0x18.
+typedef struct fclWeaponNetRippleWork_tag
 {
-    u8 unk0[2];
-    u8 pad_2[6];
-    f64 nodeState;
-    f64 nodeTimer;
-};
-SIZE_ASSERT(fclWeaponNetRippleWork_tag, 24);
-OFFSET_ASSERT(fclWeaponNetRippleWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetRippleWork_tag, nodeState, 8);
-OFFSET_ASSERT(fclWeaponNetRippleWork_tag, nodeTimer, 16);
+    u8 unk0[2]; ///< 0x0
+    u8 pad_2[6]; ///< 0x2
+    f64 nodeState; ///< 0x8
+    f64 nodeTimer; ///< 0x10
+} fclWeaponNetRippleWork;
+SIZE_ASSERT(fclWeaponNetRippleWork, 24);
+OFFSET_ASSERT(fclWeaponNetRippleWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetRippleWork, nodeState, 8);
+OFFSET_ASSERT(fclWeaponNetRippleWork, nodeTimer, 16);
 
-struct fclWeaponNetState_tag
+/// Size 0x50.
+typedef struct fclWeaponNetState_tag
 {
-    u8 unk0[72];
-    fclWeaponNetBuffer_tag *pBuffer;
-};
-SIZE_ASSERT(fclWeaponNetState_tag, 80);
-OFFSET_ASSERT(fclWeaponNetState_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNetState_tag, pBuffer, 72);
+    u8 unk0[72]; ///< 0x0
+    fclWeaponNetBuffer *pBuffer; ///< 0x48
+} fclWeaponNetState;
+SIZE_ASSERT(fclWeaponNetState, 80);
+OFFSET_ASSERT(fclWeaponNetState, unk0, 0);
+OFFSET_ASSERT(fclWeaponNetState, pBuffer, 72);
 
-struct fclWeaponNetWork_tag
+/// Size 0x10.
+typedef struct fclWeaponNetWork_tag
 {
-    fclWeaponNetState_tag *pState;
-    s32 layoutIdx;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(fclWeaponNetWork_tag, 16);
-OFFSET_ASSERT(fclWeaponNetWork_tag, pState, 0);
-OFFSET_ASSERT(fclWeaponNetWork_tag, layoutIdx, 8);
+    fclWeaponNetState *pState; ///< 0x0
+    s32 layoutIdx; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} fclWeaponNetWork;
+SIZE_ASSERT(fclWeaponNetWork, 16);
+OFFSET_ASSERT(fclWeaponNetWork, pState, 0);
+OFFSET_ASSERT(fclWeaponNetWork, layoutIdx, 8);
 
-struct fclWeaponNumberDrawWork_tag
+/// Size 0x9C0.
+typedef struct fclWeaponNumberDrawWork_tag
 {
-    u8 unk0[4];
-    s16 unk4;
-    s16 unk6;
-    u8 unk8[32];
-    s64 unk28;
-    u8 unk30[10];
-    s16 unk3a;
-    s16 unk3c;
-    u8 unk3e[12];
-    s16 unk4a;
-    s16 unk4c;
-    u8 unk4e[398];
-    s32 unk1dc;
-    u8 unk1e0[28];
-    s16 unk1fc;
-    u8 unk1fe[2];
-    s16 unk200;
-    u8 unk202[1910];
-    s64 pSpr;
-    u8 unk980[34];
-    s16 unk9a2;
-    u8 unk9a4[17];
-    u8 unk9b5;
-    u8 unk9b6[5];
-    u8 pad_9bb[5];
-};
-SIZE_ASSERT(fclWeaponNumberDrawWork_tag, 2496);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk4, 4);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk6, 6);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk8, 8);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk28, 40);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk30, 48);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk3a, 58);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk3c, 60);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk3e, 62);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk4a, 74);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk4c, 76);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk4e, 78);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk1dc, 476);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk1e0, 480);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk1fc, 508);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk1fe, 510);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk200, 512);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk202, 514);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, pSpr, 2424);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk980, 2432);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk9a2, 2466);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk9a4, 2468);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk9b5, 2485);
-OFFSET_ASSERT(fclWeaponNumberDrawWork_tag, unk9b6, 2486);
+    u8 unk0[4]; ///< 0x0
+    s16 unk4; ///< 0x4
+    s16 unk6; ///< 0x6
+    u8 unk8[32]; ///< 0x8
+    s64 unk28; ///< 0x28
+    u8 unk30[10]; ///< 0x30
+    s16 unk3a; ///< 0x3A
+    s16 unk3c; ///< 0x3C
+    u8 unk3e[12]; ///< 0x3E
+    s16 unk4a; ///< 0x4A
+    s16 unk4c; ///< 0x4C
+    u8 unk4e[398]; ///< 0x4E
+    s32 unk1dc; ///< 0x1DC
+    u8 unk1e0[28]; ///< 0x1E0
+    s16 unk1fc; ///< 0x1FC
+    u8 unk1fe[2]; ///< 0x1FE
+    s16 unk200; ///< 0x200
+    u8 unk202[1910]; ///< 0x202
+    s64 pSpr; ///< 0x978
+    u8 unk980[34]; ///< 0x980
+    s16 unk9a2; ///< 0x9A2
+    u8 unk9a4[17]; ///< 0x9A4
+    u8 unk9b5; ///< 0x9B5
+    u8 unk9b6[5]; ///< 0x9B6
+    u8 pad_9bb[5]; ///< 0x9BB
+} fclWeaponNumberDrawWork;
+SIZE_ASSERT(fclWeaponNumberDrawWork, 2496);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk4, 4);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk6, 6);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk8, 8);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk28, 40);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk30, 48);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk3a, 58);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk3c, 60);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk3e, 62);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk4a, 74);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk4c, 76);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk4e, 78);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk1dc, 476);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk1e0, 480);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk1fc, 508);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk1fe, 510);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk200, 512);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk202, 514);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, pSpr, 2424);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk980, 2432);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk9a2, 2466);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk9a4, 2468);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk9b5, 2485);
+OFFSET_ASSERT(fclWeaponNumberDrawWork, unk9b6, 2486);
 
-struct fclWeaponOwnedCountWork_tag
+/// Size 0x210.
+typedef struct fclWeaponOwnedCountWork_tag
 {
-    u8 unk0[4];
-    s16 mode;
-    u8 unk6[498];
-    s16 ownedNum;
-    u8 unk1fa[14];
-    s16 itemId;
-    u8 unk20a[6];
-};
-SIZE_ASSERT(fclWeaponOwnedCountWork_tag, 528);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, mode, 4);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, unk6, 6);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, ownedNum, 504);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, unk1fa, 506);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, itemId, 520);
-OFFSET_ASSERT(fclWeaponOwnedCountWork_tag, unk20a, 522);
+    u8 unk0[4]; ///< 0x0
+    s16 mode; ///< 0x4
+    u8 unk6[498]; ///< 0x6
+    s16 ownedNum; ///< 0x1F8
+    u8 unk1fa[14]; ///< 0x1FA
+    s16 itemId; ///< 0x208
+    u8 unk20a[6]; ///< 0x20A
+} fclWeaponOwnedCountWork;
+SIZE_ASSERT(fclWeaponOwnedCountWork, 528);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, mode, 4);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, unk6, 6);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, ownedNum, 504);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, unk1fa, 506);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, itemId, 520);
+OFFSET_ASSERT(fclWeaponOwnedCountWork, unk20a, 522);
 
-struct fclWeaponSellWork_tag
+/// Size 0x10.
+typedef struct fclWeaponSellWork_tag
 {
-    s64 pOwner;
-    u8 sellFlags;
-    u8 unk9[7];
-};
-SIZE_ASSERT(fclWeaponSellWork_tag, 16);
-OFFSET_ASSERT(fclWeaponSellWork_tag, pOwner, 0);
-OFFSET_ASSERT(fclWeaponSellWork_tag, sellFlags, 8);
-OFFSET_ASSERT(fclWeaponSellWork_tag, unk9, 9);
+    s64 pOwner; ///< 0x0
+    u8 sellFlags; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+} fclWeaponSellWork;
+SIZE_ASSERT(fclWeaponSellWork, 16);
+OFFSET_ASSERT(fclWeaponSellWork, pOwner, 0);
+OFFSET_ASSERT(fclWeaponSellWork, sellFlags, 8);
+OFFSET_ASSERT(fclWeaponSellWork, unk9, 9);
 
-struct fclWeaponShuffleWork_tag
+/// Size 0x8.
+typedef struct fclWeaponShuffleWork_tag
 {
-    fclWeaponMenuParent_tag *pParent;
-};
-SIZE_ASSERT(fclWeaponShuffleWork_tag, 8);
-OFFSET_ASSERT(fclWeaponShuffleWork_tag, pParent, 0);
+    fclWeaponMenuParent *pParent; ///< 0x0
+} fclWeaponShuffleWork;
+SIZE_ASSERT(fclWeaponShuffleWork, 8);
+OFFSET_ASSERT(fclWeaponShuffleWork, pParent, 0);
 
-struct fclWeaponStatusWork_tag
+/// Size 0x18060.
+typedef struct fclWeaponStatusWork_tag
 {
-    s64 pTask;
-    s32 flags;
-    u8 unkc[98380];
-    s16 cursor;
-    u8 unk1805a[6];
-};
-SIZE_ASSERT(fclWeaponStatusWork_tag, 98400);
-OFFSET_ASSERT(fclWeaponStatusWork_tag, pTask, 0);
-OFFSET_ASSERT(fclWeaponStatusWork_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponStatusWork_tag, unkc, 12);
-OFFSET_ASSERT(fclWeaponStatusWork_tag, cursor, 98392);
-OFFSET_ASSERT(fclWeaponStatusWork_tag, unk1805a, 98394);
+    s64 pTask; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[98380]; ///< 0xC
+    s16 cursor; ///< 0x18058
+    u8 unk1805a[6]; ///< 0x1805A
+} fclWeaponStatusWork;
+SIZE_ASSERT(fclWeaponStatusWork, 98400);
+OFFSET_ASSERT(fclWeaponStatusWork, pTask, 0);
+OFFSET_ASSERT(fclWeaponStatusWork, flags, 8);
+OFFSET_ASSERT(fclWeaponStatusWork, unkc, 12);
+OFFSET_ASSERT(fclWeaponStatusWork, cursor, 98392);
+OFFSET_ASSERT(fclWeaponStatusWork, unk1805a, 98394);
 
-struct fclWeaponStockCountWork_tag
+/// Size 0x980.
+typedef struct fclWeaponStockCountWork_tag
 {
-    u8 unk0[2424];
-    s64 pSpriteList;
-};
-SIZE_ASSERT(fclWeaponStockCountWork_tag, 2432);
-OFFSET_ASSERT(fclWeaponStockCountWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponStockCountWork_tag, pSpriteList, 2424);
+    u8 unk0[2424]; ///< 0x0
+    s64 pSpriteList; ///< 0x978
+} fclWeaponStockCountWork;
+SIZE_ASSERT(fclWeaponStockCountWork, 2432);
+OFFSET_ASSERT(fclWeaponStockCountWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponStockCountWork, pSpriteList, 2424);
 
-struct fclWeaponTaskRef_tag
+/// Size 0x10.
+typedef struct fclWeaponTaskRef_tag
 {
-    s64 pTask;
-    s32 flags;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fclWeaponTaskRef_tag, 16);
-OFFSET_ASSERT(fclWeaponTaskRef_tag, pTask, 0);
-OFFSET_ASSERT(fclWeaponTaskRef_tag, flags, 8);
-OFFSET_ASSERT(fclWeaponTaskRef_tag, unkc, 12);
+    s64 pTask; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fclWeaponTaskRef;
+SIZE_ASSERT(fclWeaponTaskRef, 16);
+OFFSET_ASSERT(fclWeaponTaskRef, pTask, 0);
+OFFSET_ASSERT(fclWeaponTaskRef, flags, 8);
+OFFSET_ASSERT(fclWeaponTaskRef, unkc, 12);
 
-struct fclWeaponTornNetParam_tag
+/// Size 0x50.
+typedef struct fclWeaponTornNetParam_tag
 {
-    u8 unk0[72];
-    s64 pUserData;
-};
-SIZE_ASSERT(fclWeaponTornNetParam_tag, 80);
-OFFSET_ASSERT(fclWeaponTornNetParam_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponTornNetParam_tag, pUserData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pUserData; ///< 0x48
+} fclWeaponTornNetParam;
+SIZE_ASSERT(fclWeaponTornNetParam, 80);
+OFFSET_ASSERT(fclWeaponTornNetParam, unk0, 0);
+OFFSET_ASSERT(fclWeaponTornNetParam, pUserData, 72);
 
-struct fclWeaponTornNetWork_tag
+/// Size 0x10.
+typedef struct fclWeaponTornNetWork_tag
 {
-    fclWeaponTornNetParam_tag *pParam;
-    u8 unk8[4];
-    u8 pad_c[4];
-};
-SIZE_ASSERT(fclWeaponTornNetWork_tag, 16);
-OFFSET_ASSERT(fclWeaponTornNetWork_tag, pParam, 0);
-OFFSET_ASSERT(fclWeaponTornNetWork_tag, unk8, 8);
+    fclWeaponTornNetParam *pParam; ///< 0x0
+    u8 unk8[2]; ///< 0x8
+    s8 flags; ///< 0xA
+    s8 stateFlags; ///< 0xB
+    u8 pad_c[4]; ///< 0xC
+} fclWeaponTornNetWork;
+SIZE_ASSERT(fclWeaponTornNetWork, 16);
+OFFSET_ASSERT(fclWeaponTornNetWork, pParam, 0);
+OFFSET_ASSERT(fclWeaponTornNetWork, unk8, 8);
+OFFSET_ASSERT(fclWeaponTornNetWork, flags, 10);
+OFFSET_ASSERT(fclWeaponTornNetWork, stateFlags, 11);
 
-struct fclWeaponTrailParam_tag
+/// Size 0x38.
+typedef struct fclWeaponTrailParam_tag
 {
-    u8 unk0[48];
-    f32 width;
-    s32 points;
-};
-SIZE_ASSERT(fclWeaponTrailParam_tag, 56);
-OFFSET_ASSERT(fclWeaponTrailParam_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponTrailParam_tag, width, 48);
-OFFSET_ASSERT(fclWeaponTrailParam_tag, points, 52);
+    u8 unk0[48]; ///< 0x0
+    f32 width; ///< 0x30
+    s32 points; ///< 0x34
+} fclWeaponTrailParam;
+SIZE_ASSERT(fclWeaponTrailParam, 56);
+OFFSET_ASSERT(fclWeaponTrailParam, unk0, 0);
+OFFSET_ASSERT(fclWeaponTrailParam, width, 48);
+OFFSET_ASSERT(fclWeaponTrailParam, points, 52);
 
-struct fclWeaponTutorialParam_tag
+/// Size 0x50.
+typedef struct fclWeaponTutorialParam_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fclWeaponTutorialParam_tag, 80);
-OFFSET_ASSERT(fclWeaponTutorialParam_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponTutorialParam_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fclWeaponTutorialParam;
+SIZE_ASSERT(fclWeaponTutorialParam, 80);
+OFFSET_ASSERT(fclWeaponTutorialParam, unk0, 0);
+OFFSET_ASSERT(fclWeaponTutorialParam, pWork, 72);
 
-struct fclWeaponTutorialWork_tag
+/// Size 0x8.
+typedef struct fclWeaponTutorialWork_tag
 {
-    fclWeaponTutorialParam_tag *pParam;
-};
-SIZE_ASSERT(fclWeaponTutorialWork_tag, 8);
-OFFSET_ASSERT(fclWeaponTutorialWork_tag, pParam, 0);
+    fclWeaponTutorialParam *pParam; ///< 0x0
+} fclWeaponTutorialWork;
+SIZE_ASSERT(fclWeaponTutorialWork, 8);
+OFFSET_ASSERT(fclWeaponTutorialWork, pParam, 0);
 
-struct fclWeaponWork_tag
+/// Size 0x6AC30.
+typedef struct fclWeaponWork_tag
 {
-    u8 unk0[100242];
-    s16 index;
-    u8 unk18794[9076];
-    s16 slot;
-    s16 level;
-    s16 count;
-    u8 unk1ab0e[9018];
-    s64 updateFunc;
-    u8 unk1ce50[318936];
-    s16 unk6ac28;
-    u8 unk6ac2a[6];
-};
-SIZE_ASSERT(fclWeaponWork_tag, 437296);
-OFFSET_ASSERT(fclWeaponWork_tag, unk0, 0);
-OFFSET_ASSERT(fclWeaponWork_tag, index, 100242);
-OFFSET_ASSERT(fclWeaponWork_tag, unk18794, 100244);
-OFFSET_ASSERT(fclWeaponWork_tag, slot, 109320);
-OFFSET_ASSERT(fclWeaponWork_tag, level, 109322);
-OFFSET_ASSERT(fclWeaponWork_tag, count, 109324);
-OFFSET_ASSERT(fclWeaponWork_tag, unk1ab0e, 109326);
-OFFSET_ASSERT(fclWeaponWork_tag, updateFunc, 118344);
-OFFSET_ASSERT(fclWeaponWork_tag, unk1ce50, 118352);
-OFFSET_ASSERT(fclWeaponWork_tag, unk6ac28, 437288);
-OFFSET_ASSERT(fclWeaponWork_tag, unk6ac2a, 437290);
+    u8 unk0[100242]; ///< 0x0
+    s16 index; ///< 0x18792
+    u8 unk18794[9076]; ///< 0x18794
+    s16 slot; ///< 0x1AB08
+    s16 level; ///< 0x1AB0A
+    s16 count; ///< 0x1AB0C
+    u8 unk1ab0e[9018]; ///< 0x1AB0E
+    s64 updateFunc; ///< 0x1CE48
+    u8 unk1ce50[318936]; ///< 0x1CE50
+    s16 unk6ac28; ///< 0x6AC28
+    u8 unk6ac2a[6]; ///< 0x6AC2A
+} fclWeaponWork;
+SIZE_ASSERT(fclWeaponWork, 437296);
+OFFSET_ASSERT(fclWeaponWork, unk0, 0);
+OFFSET_ASSERT(fclWeaponWork, index, 100242);
+OFFSET_ASSERT(fclWeaponWork, unk18794, 100244);
+OFFSET_ASSERT(fclWeaponWork, slot, 109320);
+OFFSET_ASSERT(fclWeaponWork, level, 109322);
+OFFSET_ASSERT(fclWeaponWork, count, 109324);
+OFFSET_ASSERT(fclWeaponWork, unk1ab0e, 109326);
+OFFSET_ASSERT(fclWeaponWork, updateFunc, 118344);
+OFFSET_ASSERT(fclWeaponWork, unk1ce50, 118352);
+OFFSET_ASSERT(fclWeaponWork, unk6ac28, 437288);
+OFFSET_ASSERT(fclWeaponWork, unk6ac2a, 437290);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclWeaponStartEx(gfdTask_tag *a0);
-s64 fclWeaponAnimStart(fclWeaponAnimArg_tag *a0);
-s64 fclWeaponCameraUpdate(fclWeaponCameraState_tag *a0);
-s32 fclWeaponCursor(fclWeaponTaskRef_tag *a0);
+s64 fclWeaponStartEx(gfdTask *a0);
+s64 fclWeaponAnimStart(fclWeaponAnimArg *a0);
+s64 fclWeaponCameraUpdate(fclWeaponCameraState *a0);
+s32 fclWeaponCursor(fclWeaponTaskRef *a0);
 s64 fclWeaponCheckItemAvailable(void);
-s64 fclWeaponLoadStart(fclWeaponLoadTask_tag *a0);
-s64 fclWeaponLoadSync(fclWeaponLoadSyncTask_tag *a0);
-s64 fclWeaponMain(gfdTask_tag *id, f32 deltaTime);
-void fclWeaponDell(gfdTask_tag *id);
+s64 fclWeaponLoadStart(fclWeaponLoadTask *a0);
+s64 fclWeaponLoadSync(fclWeaponLoadSyncTask *a0);
+s64 fclWeaponMain(gfdTask *id, f32 deltaTime);
+void fclWeaponDell(gfdTask *id);
 char fclWeaponCheckEnd(void);
-gfdTask_tag *fclWeaponTopTagStart(gfdTask_tag *result, s32 a1);
+gfdTask *fclWeaponTopTagStart(gfdTask *result, s32 a1);
 void fclWeaponBaseMoneyStart(_fclWeaponWork_t *pWork, s16 state);
-void fclWeaponAnimSelect(fclWeaponAnimSyncSelect_tag *a0, s16 a1);
-void fclWeaponEffectInit(fclWeaponEffectTask_tag *a0);
-void fclWeaponLayoutInit(fclWeaponLayoutTask_tag *a0, s32 a1);
-f32 fclWeaponCursorInit(fclWeaponCursorTask_tag *a0);
+void fclWeaponAnimSelect(fclWeaponAnimSyncSelect *a0, s16 a1);
+void fclWeaponEffectInit(fclWeaponEffectTask *a0);
+void fclWeaponLayoutInit(fclWeaponLayoutTask *a0, s32 a1);
+f32 fclWeaponCursorInit(fclWeaponCursorTask *a0);
 s64 fclWeaponItemInit(void *a0);
-gfdTask_tag *fclWeaponItemUpdate(gfdTask_tag *result);
+gfdTask *fclWeaponItemUpdate(gfdTask *result);
 void fclWeaponSparkInit(s64 a1);
 void fclWeaponEquipInfoSet(void *a0);
-void fclWeaponListInit(fclWeaponWork_tag *a0);
+void fclWeaponListInit(fclWeaponWork *a0);
 void fclWeaponNetAlwaysAnimeStart(_fclWeaponWork_t *pWork, s32 type);
 void fclWeaponCaptureMaskStart(_fclWeaponWork_t *pWork);
-void fclWeaponAnimSetStart(fclWeaponTaskRef_tag *a0, u32 a1, s64 a2);
-s64 fclWeaponTrailInit(char *a0, u16 a1, s32 a2, fclWeaponTrailParam_tag *a3, f32 a4);
-s64 fclWeaponNetRippleUpdate(fclWeaponNetRippleWork_tag *a0);
-void fclWeaponNetRippleNode(fclWeaponNetNode_tag *a0, fclWeaponNetNodePool_tag *a1);
+void fclWeaponAnimSetStart(fclWeaponTaskRef *a0, u32 a1, s64 a2);
+s64 fclWeaponTrailInit(char *a0, u16 a1, s32 a2, fclWeaponTrailParam *a3, f32 a4);
+s64 fclWeaponNetRippleUpdate(fclWeaponNetRippleWork *a0);
+void fclWeaponNetRippleNode(fclWeaponNetNode *a0, fclWeaponNetNodePool *a1);
 s64 fclWeaponCheckOddFlag(s64 a1, s64 a1_);
-void fclWeaponNetRippleNeighbors(fclWeaponNetNeighbors_tag *a0, fclWeaponNetNeighborsPool_tag *a1);
-s64 fclWeaponNetRippleDelayed(fclWeaponNetDelayed_tag *a0, char a1);
-void fclWeaponAnimWorkInit(fclWeaponAnimWork_tag *a0, fclWeaponAnimParam_tag *a1);
-f32 fclWeaponAnimLayoutInit(fclWeaponAnimLayoutWork_tag *a0, u16 *a1);
-s64 fclWeaponNetRippleStep(fclWeaponNetRippleWork_tag *a0);
-void fclWeaponTagMoveAcuteInit(s64 a0, s64 a1, s64 a2, fclWeaponTrailParam_tag *a3);
-void fclWeaponTagMoveStart(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, fclWeaponChainPointEntry_tag *a12_, fclWeaponChainPointEntry_tag *a13, f32 a15);
+void fclWeaponNetRippleNeighbors(fclWeaponNetNeighbors *a0, fclWeaponNetNeighborsPool *a1);
+s64 fclWeaponNetRippleDelayed(fclWeaponNetDelayed *a0, char a1);
+void fclWeaponAnimWorkInit(fclWeaponAnimWork *a0, fclWeaponAnimParam *a1);
+f32 fclWeaponAnimLayoutInit(fclWeaponAnimLayoutWork *a0, u16 *a1);
+s64 fclWeaponNetRippleStep(fclWeaponNetRippleWork *a0);
+void fclWeaponTagMoveAcuteInit(s64 a0, s64 a1, s64 a2, fclWeaponTrailParam *a3);
+void fclWeaponTagMoveStart(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10, s64 a11, s64 a12, fclWeaponChainPointEntry *a12_, fclWeaponChainPointEntry *a13, f32 a15);
 void fclWeaponRenderLowerModelCallback(void *pData, void *pUserData);
-s64 fclWeaponMainUpdate(s64 a1, fclWeaponMainInput_tag *a1_);
-void fclWeaponChainDrawMain(fclWeaponChainWork_tag *a0);
-s64 fclWeaponBackGradientDraw(fclWeaponDrawState_tag *a0, u16 a1, s16 a2, s16 a3, long double a4, f64 a5, f64 a6, long double a7, long double a8);
+s64 fclWeaponMainUpdate(s64 a1, fclWeaponMainInput *a1_);
+void fclWeaponChainDrawMain(fclWeaponChainWork *a0);
+s64 fclWeaponBackGradientDraw(fclWeaponDrawState *a0, u16 a1, s16 a2, s16 a3, long double a4, f64 a5);
 void fclWeaponNetMaskPartsDraw(s32 a1, u8 a1_, u8 a3, u8 a4, void *a5, f32 a6, f32 a7, f32 a8);
 void fclWeaponBuyWindowDraw(_fclWeaponWork_t *pWork);
-s64 fclWeaponMembDrawMain(fclWeaponMembWork_tag *a0);
-void fclWeaponEquipDrawMain(fclWeaponEquipWork_tag *a0);
-s64 fclWeaponItemDrawMain(fclWeaponItemDrawWork_tag *a0);
-s64 fclWeaponStatusDraw(fclWeaponStatusWork_tag *a0);
-s64 fclWeaponBuyListDraw(fclWeaponBuyWork_tag *a0);
-s64 fclWeaponSellDrawMain(fclWeaponSellWork_tag *a0);
+s64 fclWeaponMembDrawMain(fclWeaponMembWork *a0);
+void fclWeaponEquipDrawMain(fclWeaponEquipWork *a0);
+s64 fclWeaponItemDrawMain(fclWeaponItemDrawWork *a0);
+s64 fclWeaponStatusDraw(fclWeaponStatusWork *a0);
+s64 fclWeaponBuyListDraw(fclWeaponBuyWork *a0);
+s64 fclWeaponSellDrawMain(fclWeaponSellWork *a0);
 void fclTopTitleBaseSet(_fclWeaponWork_t *pWork, f32 centerX, f32 centerY, f32 depth, f32 rotate, s32 state);
-void fclWeaponHelpTextDraw(fclWeaponEffectWork_tag *a0);
+void fclWeaponHelpTextDraw(fclWeaponEffectWork *a0);
 void fclOrnamentBaseDraw(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fclWeaponNumDraw(void *a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11);
-void fclWeaponNetDraw(fclWeaponNetWork_tag *a0);
-f32 fclWeaponDigitsDraw(fclWeaponDigitsWork_tag *a0, s32 a1, s32 a2, s32 a3, u16 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, long double a10, long double a11, f32 a12);
-void fclWeaponStockCountDraw(fclWeaponStockCountWork_tag *a0, u16 a1, u16 a2, char a3, f32 a4, f32 a5);
-void fclWeaponTornNetDrawMain(fclWeaponTornNetWork_tag *a0);
-void fclWeaponBackCurtainDraw(fclWeaponTornNetWork_tag *a0, f32 a1);
-void fclWeaponButtonGuideDraw(fclWeaponButtonGuideWork_tag *a0, char a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15);
+void fclWeaponNetDraw(fclWeaponNetWork *a0);
+f32 fclWeaponDigitsDraw(fclWeaponDigitsWork *a0, s32 a1, s32 a2, s32 a3, u16 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, long double a10, long double a11, f32 a12);
+void fclWeaponStockCountDraw(fclWeaponStockCountWork *a0, u16 a1, u16 a2, char a3, f32 a4, f32 a5);
+void fclWeaponTornNetDrawMain(fclWeaponTornNetWork *a0);
+void fclWeaponBackCurtainDraw(fclWeaponTornNetWork *a0, f32 a1);
+void fclWeaponButtonGuideDraw(fclWeaponButtonGuideWork *a0, char a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 void fclWeaponRingDraw(void *a0, u32 a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void fclWeaponBgFadeDraw(fclWeaponTornNetWork_tag *a0, f32 a1);
-void fclWeaponAnimSyncUpdate(fclWeaponTornNetWork_tag *a0, f32 a1);
+void fclWeaponBgFadeDraw(fclWeaponTornNetWork *a0, f32 a1);
+void fclWeaponAnimSyncUpdate(fclWeaponTornNetWork *a0, f32 a1);
 void fclWeaponEquipSellItemDraw(_fclWeaponWork_t *pWork, f32 movePos);
-f64 fclWeaponItemPriceEx(fclWeaponAnimSyncSelect_tag *a0, s64 a1, s64 a3, f32 a4, f32 a5, f64 a6, f32 a7);
-s64 fclWeaponGetOwnedCount(fclWeaponOwnedCountWork_tag *a0, s64 a1, s64 a3);
+f64 fclWeaponItemPriceEx(fclWeaponAnimSyncSelect *a0, s64 a1, s64 a3, f32 a4, f32 a5, f64 a6, f32 a7);
+s64 fclWeaponGetOwnedCount(fclWeaponOwnedCountWork *a0, s64 a1, s64 a3);
 void fclWeaponPriceDraw(s16 *a0, u32 a1, u32 a2, s32 a3, f32 a4, f32 a5);
-__n128 fclWeaponItemPlateDraw(u32 *a0, s32 a1, gfdCommonVec2_tag *a2, u32 a3, u32 a4, u32 a5, u16 a6, long double a7, long double a8, f32 a9);
-void fclWeaponListCursorDraw(fclWeaponListCursorWork_tag *a0, s16 a1, u8 a2, u8 a3, u8 a4, u8 a5, char a6, f32 a7);
-void fclWeaponListCursorGrayDraw(fclWeaponListCursorGrayWork_tag *a0, s16 a1, u8 a2, f32 a3);
-void fclWeaponShuffleInit(fclWeaponShuffleWork_tag *a0, f32 a1);
-void fclWeaponNumDrawSell(fclWeaponNumberDrawWork_tag *a0, u16 a1, s64 a2, char a3, f32 a4, f32 a5);
-s64 fclWeaponDrawEquipDetail(fclWeaponDrawContext_tag *a0, u32 a1, s32 a2, char a3, long double a4, long double a5, long double a6);
-void fclWeaponTutorialUpdate(fclWeaponTutorialWork_tag *a0, s32 a1, s32 a2, char a3, f32 a4, f32 a5, f32 a6);
+__n128 fclWeaponItemPlateDraw(u32 *a0, s32 a1, gfdCommonVec2 *a2, u32 a3, u32 a4, u32 a5, u16 a6, long double a7, long double a8, f32 a9);
+void fclWeaponListCursorDraw(fclWeaponListCursorWork *a0, s16 a1, u8 a2, u8 a3, u8 a4, u8 a5, char a6, f32 a7);
+void fclWeaponListCursorGrayDraw(fclWeaponListCursorGrayWork *a0, s16 a1, u8 a2, f32 a3);
+void fclWeaponShuffleInit(fclWeaponShuffleWork *a0, f32 a1);
+void fclWeaponNumDrawSell(fclWeaponNumberDrawWork *a0, u16 a1, s64 a2, char a3, f32 a4, f32 a5);
+s64 fclWeaponDrawEquipDetail(fclWeaponDrawContext *a0, u32 a1, s32 a2, char a3, long double a4, long double a5, long double a6);
+void fclWeaponTutorialUpdate(fclWeaponTutorialWork *a0, s32 a1, s32 a2, char a3, f32 a4, f32 a5, f32 a6);
 void fclWeaponChainDraw(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6);
-void fclWeaponGetChainPosFromRatio(f32 *a0, fclWeaponChainPos_tag *a1, f32 a2);
+void fclWeaponGetChainPosFromRatio(f32 *a0, fclWeaponChainPos *a1, f32 a2);
 s64 shdRandom(s64 a1, s64 a1_);
-f32 fclSplineCalcSegments(fclSplinePointList_tag *a0, fclSplineSegmentLengths_tag *a1, fclSplinePointList_tag *a2);
+f32 fclSplineCalcSegments(fclSplinePointList *a0, fclSplineSegmentLengths *a1, fclSplinePointList *a2);
 void nxSwkbdOpen(u8 *a1, u8 *a1_, s64 a3, s64 a4, s32 a5);
 #ifdef __cplusplus
 }

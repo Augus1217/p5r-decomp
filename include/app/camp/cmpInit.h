@@ -3,48 +3,55 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpPersonaList_tag
+/// Size 0x258.
+typedef struct cmpPersonaList_tag
 {
-    u8 unk0;
-    u8 unk1[31];
-    s32 state;
-    u8 pad_24[4];
-    s64 unk24;
-    s64 unk2c;
-    u8 unk34[248];
-    s16 unk12c;
-    u8 unk12e[24];
-    s16 personaCount;
-    u8 pad_14c[4];
-    s64 pSlotTable;
-    u8 skillCardSel;
-    u8 unk151[7];
-    s64 unk158;
-    u8 unk160[232];
-    s64 unk248;
-};
-SIZE_ASSERT(cmpPersonaList_tag, 600);
-OFFSET_ASSERT(cmpPersonaList_tag, unk0, 0);
-OFFSET_ASSERT(cmpPersonaList_tag, unk1, 1);
-OFFSET_ASSERT(cmpPersonaList_tag, state, 32);
-OFFSET_ASSERT(cmpPersonaList_tag, unk24, 40);
-OFFSET_ASSERT(cmpPersonaList_tag, unk2c, 48);
-OFFSET_ASSERT(cmpPersonaList_tag, unk34, 56);
-OFFSET_ASSERT(cmpPersonaList_tag, unk12c, 304);
-OFFSET_ASSERT(cmpPersonaList_tag, unk12e, 306);
-OFFSET_ASSERT(cmpPersonaList_tag, personaCount, 330);
-OFFSET_ASSERT(cmpPersonaList_tag, pSlotTable, 336);
-OFFSET_ASSERT(cmpPersonaList_tag, skillCardSel, 344);
-OFFSET_ASSERT(cmpPersonaList_tag, unk151, 345);
-OFFSET_ASSERT(cmpPersonaList_tag, unk158, 352);
-OFFSET_ASSERT(cmpPersonaList_tag, unk160, 360);
-OFFSET_ASSERT(cmpPersonaList_tag, unk248, 592);
+    u8 unk0; ///< 0x0
+    u8 unk1[27]; ///< 0x1
+    s32 mode; ///< 0x1C
+    s32 state; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+    s64 unk24; ///< 0x28
+    s64 unk2c; ///< 0x30
+    u8 unk34[248]; ///< 0x38
+    s16 unk12c; ///< 0x130
+    u8 unk12e[20]; ///< 0x132
+    s16 rowNum; ///< 0x146
+    u8 unk148[2]; ///< 0x148
+    s16 personaCount; ///< 0x14A
+    u8 pad_14c[4]; ///< 0x14C
+    s64 pSlotTable; ///< 0x150
+    u8 skillCardSel; ///< 0x158
+    u8 unk151[7]; ///< 0x159
+    s64 unk158; ///< 0x160
+    u8 unk160[232]; ///< 0x168
+    s64 unk248; ///< 0x250
+} cmpPersonaList;
+SIZE_ASSERT(cmpPersonaList, 600);
+OFFSET_ASSERT(cmpPersonaList, unk0, 0);
+OFFSET_ASSERT(cmpPersonaList, unk1, 1);
+OFFSET_ASSERT(cmpPersonaList, mode, 28);
+OFFSET_ASSERT(cmpPersonaList, state, 32);
+OFFSET_ASSERT(cmpPersonaList, unk24, 40);
+OFFSET_ASSERT(cmpPersonaList, unk2c, 48);
+OFFSET_ASSERT(cmpPersonaList, unk34, 56);
+OFFSET_ASSERT(cmpPersonaList, unk12c, 304);
+OFFSET_ASSERT(cmpPersonaList, unk12e, 306);
+OFFSET_ASSERT(cmpPersonaList, rowNum, 326);
+OFFSET_ASSERT(cmpPersonaList, unk148, 328);
+OFFSET_ASSERT(cmpPersonaList, personaCount, 330);
+OFFSET_ASSERT(cmpPersonaList, pSlotTable, 336);
+OFFSET_ASSERT(cmpPersonaList, skillCardSel, 344);
+OFFSET_ASSERT(cmpPersonaList, unk151, 345);
+OFFSET_ASSERT(cmpPersonaList, unk158, 352);
+OFFSET_ASSERT(cmpPersonaList, unk160, 360);
+OFFSET_ASSERT(cmpPersonaList, unk248, 592);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void cmpInitCampStatus(_cmp_status_draw_type *cmpStatusDraw);
-s64 cmpRebuildPersonaList(cmpPersonaList_tag *a0, u32 a1);
+s64 cmpRebuildPersonaList(cmpPersonaList *a0, u32 a1);
 #ifdef __cplusplus
 }
 #endif

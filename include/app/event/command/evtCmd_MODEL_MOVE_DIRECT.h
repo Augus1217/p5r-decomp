@@ -3,64 +3,65 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtMoveDirectFileInput_tag
+/// Size 0x78.
+typedef struct evtMoveDirectFileInput_tag
 {
-    s32 moveType;
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    s32 fromX;
-    s32 fromY;
-    s32 fromZ;
-    s32 dirX;
-    s32 dirY;
-    u8 unk24[16];
-    s32 speed;
-    s32 startTime;
-    s32 endTime;
-    s32 holdTime;
-    s32 accel;
-    s32 endX;
-    s32 endY;
-    s32 endZ;
-    s32 endRatio;
-    s32 scale;
-    s32 repeatNum;
-    s32 pathId;
-    s32 subId;
-    s32 easeType;
-    s32 curveType;
-    s32 count;
-    u8 unk74[4];
-};
-SIZE_ASSERT(evtMoveDirectFileInput_tag, 120);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, moveType, 0);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, posX, 4);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, posY, 8);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, posZ, 12);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, fromX, 16);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, fromY, 20);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, fromZ, 24);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, dirX, 28);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, dirY, 32);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, unk24, 36);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, speed, 52);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, startTime, 56);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, endTime, 60);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, holdTime, 64);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, accel, 68);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, endX, 72);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, endY, 76);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, endZ, 80);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, endRatio, 84);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, scale, 88);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, repeatNum, 92);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, pathId, 96);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, subId, 100);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, easeType, 104);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, curveType, 108);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, count, 112);
-OFFSET_ASSERT(evtMoveDirectFileInput_tag, unk74, 116);
+    s32 moveType; ///< 0x0
+    s32 posX; ///< 0x4
+    s32 posY; ///< 0x8
+    s32 posZ; ///< 0xC
+    s32 fromX; ///< 0x10
+    s32 fromY; ///< 0x14
+    s32 fromZ; ///< 0x18
+    s32 dirX; ///< 0x1C
+    s32 dirY; ///< 0x20
+    u8 unk24[16]; ///< 0x24
+    s32 speed; ///< 0x34
+    s32 startTime; ///< 0x38
+    s32 endTime; ///< 0x3C
+    s32 holdTime; ///< 0x40
+    s32 accel; ///< 0x44
+    s32 endX; ///< 0x48
+    s32 endY; ///< 0x4C
+    s32 endZ; ///< 0x50
+    s32 endRatio; ///< 0x54
+    s32 scale; ///< 0x58
+    s32 repeatNum; ///< 0x5C
+    s32 pathId; ///< 0x60
+    s32 subId; ///< 0x64
+    s32 easeType; ///< 0x68
+    s32 curveType; ///< 0x6C
+    s32 count; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+} evtMoveDirectFileInput;
+SIZE_ASSERT(evtMoveDirectFileInput, 120);
+OFFSET_ASSERT(evtMoveDirectFileInput, moveType, 0);
+OFFSET_ASSERT(evtMoveDirectFileInput, posX, 4);
+OFFSET_ASSERT(evtMoveDirectFileInput, posY, 8);
+OFFSET_ASSERT(evtMoveDirectFileInput, posZ, 12);
+OFFSET_ASSERT(evtMoveDirectFileInput, fromX, 16);
+OFFSET_ASSERT(evtMoveDirectFileInput, fromY, 20);
+OFFSET_ASSERT(evtMoveDirectFileInput, fromZ, 24);
+OFFSET_ASSERT(evtMoveDirectFileInput, dirX, 28);
+OFFSET_ASSERT(evtMoveDirectFileInput, dirY, 32);
+OFFSET_ASSERT(evtMoveDirectFileInput, unk24, 36);
+OFFSET_ASSERT(evtMoveDirectFileInput, speed, 52);
+OFFSET_ASSERT(evtMoveDirectFileInput, startTime, 56);
+OFFSET_ASSERT(evtMoveDirectFileInput, endTime, 60);
+OFFSET_ASSERT(evtMoveDirectFileInput, holdTime, 64);
+OFFSET_ASSERT(evtMoveDirectFileInput, accel, 68);
+OFFSET_ASSERT(evtMoveDirectFileInput, endX, 72);
+OFFSET_ASSERT(evtMoveDirectFileInput, endY, 76);
+OFFSET_ASSERT(evtMoveDirectFileInput, endZ, 80);
+OFFSET_ASSERT(evtMoveDirectFileInput, endRatio, 84);
+OFFSET_ASSERT(evtMoveDirectFileInput, scale, 88);
+OFFSET_ASSERT(evtMoveDirectFileInput, repeatNum, 92);
+OFFSET_ASSERT(evtMoveDirectFileInput, pathId, 96);
+OFFSET_ASSERT(evtMoveDirectFileInput, subId, 100);
+OFFSET_ASSERT(evtMoveDirectFileInput, easeType, 104);
+OFFSET_ASSERT(evtMoveDirectFileInput, curveType, 108);
+OFFSET_ASSERT(evtMoveDirectFileInput, count, 112);
+OFFSET_ASSERT(evtMoveDirectFileInput, unk74, 116);
 
 #ifdef __cplusplus
 extern "C" {
@@ -70,7 +71,7 @@ u32 evtCommandUpdate_MODEL_MOVE_DIRECT(evtCommandWork_s *work);
 void evtCommandModelMoveDirectEmpty(s64 a0);
 void evtCommandDestroy_MODEL_MOVE_DIRECT(evtCommandWork_s *work);
 void evtFileParamInit_MODEL_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
-void evtFileParamInput_MODEL_MOVE_DIRECT(evtFileCommandData_s *a_pCommandData, evtMoveDirectFileInput_tag *a1, u8 a_EndianType, u32 a_FileVersion);
+void evtFileParamInput_MODEL_MOVE_DIRECT(evtFileCommandData_s *a_pCommandData, evtMoveDirectFileInput *a1, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_MOVE_DIRECT(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
 #ifdef __cplusplus
 }

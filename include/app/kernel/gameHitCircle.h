@@ -3,106 +3,86 @@
 #include "types.h"
 #include "forward.h"
 
-struct appHitCircleEntry_tag
+/// Size 0x20.
+typedef struct appHitCircleEntry_tag
 {
-    u8 unk0[24];
-    s64 pOnHit;
-};
-SIZE_ASSERT(appHitCircleEntry_tag, 32);
-OFFSET_ASSERT(appHitCircleEntry_tag, unk0, 0);
-OFFSET_ASSERT(appHitCircleEntry_tag, pOnHit, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pOnHit; ///< 0x18
+} appHitCircleEntry;
+SIZE_ASSERT(appHitCircleEntry, 32);
+OFFSET_ASSERT(appHitCircleEntry, unk0, 0);
+OFFSET_ASSERT(appHitCircleEntry, pOnHit, 24);
 
-struct appLayoutItem_tag
+/// Size 0x4C.
+typedef struct appLayoutItem_tag
 {
-    u8 unk0[68];
-    f32 posX;
-    f32 posY;
-};
-SIZE_ASSERT(appLayoutItem_tag, 76);
-OFFSET_ASSERT(appLayoutItem_tag, unk0, 0);
-OFFSET_ASSERT(appLayoutItem_tag, posX, 68);
-OFFSET_ASSERT(appLayoutItem_tag, posY, 72);
+    u8 unk0[68]; ///< 0x0
+    f32 posX; ///< 0x44
+    f32 posY; ///< 0x48
+} appLayoutItem;
+SIZE_ASSERT(appLayoutItem, 76);
+OFFSET_ASSERT(appLayoutItem, unk0, 0);
+OFFSET_ASSERT(appLayoutItem, posX, 68);
+OFFSET_ASSERT(appLayoutItem, posY, 72);
 
-struct btlBindDesc_tag
+/// Size 0x28.
+typedef struct btlBindDesc_tag
 {
-    s64 pName;
-    u8 unk8[16];
-    s64 scale;
-    s32 offset;
-    u8 pad_24[4];
-};
-SIZE_ASSERT(btlBindDesc_tag, 40);
-OFFSET_ASSERT(btlBindDesc_tag, pName, 0);
-OFFSET_ASSERT(btlBindDesc_tag, unk8, 8);
-OFFSET_ASSERT(btlBindDesc_tag, scale, 24);
-OFFSET_ASSERT(btlBindDesc_tag, offset, 32);
+    s64 pName; ///< 0x0
+    s32 kind; ///< 0x8
+    s32 posY; ///< 0xC
+    s64 posX; ///< 0x10
+    s64 scale; ///< 0x18
+    s32 offset; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+} btlBindDesc;
+SIZE_ASSERT(btlBindDesc, 40);
+OFFSET_ASSERT(btlBindDesc, pName, 0);
+OFFSET_ASSERT(btlBindDesc, kind, 8);
+OFFSET_ASSERT(btlBindDesc, posY, 12);
+OFFSET_ASSERT(btlBindDesc, posX, 16);
+OFFSET_ASSERT(btlBindDesc, scale, 24);
+OFFSET_ASSERT(btlBindDesc, offset, 32);
 
-struct btlCutsceneCmdUnitNode_tag
+/// Size 0x8.
+class btlCutsceneCmdUnitNode_tag
 {
+public:
     virtual ~btlCutsceneCmdUnitNode_tag();
 };
-SIZE_ASSERT(btlCutsceneCmdUnitNode_tag, 8);
+SIZE_ASSERT(btlCutsceneCmdUnitNode, 8);
 
-struct btlCutsceneCmdUnitNode_tag_vtbl
+/// Size 0x50.
+class gameHitCircle
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(btlCutsceneCmdUnitNode_tag *, s64, s64);
-};
-SIZE_ASSERT(btlCutsceneCmdUnitNode_tag_vtbl, 24);
-OFFSET_ASSERT(btlCutsceneCmdUnitNode_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlCutsceneCmdUnitNode_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(btlCutsceneCmdUnitNode_tag_vtbl, vf2, 16);
+public:
+    gameHitCircleOwner *m_pOwner; ///< 0x8
+    u8 m_unk10[52]; ///< 0x10
+    f32 m_CenterX; ///< 0x44
+    f32 m_CenterY; ///< 0x48
+    f32 m_Radius; ///< 0x4C
 
-struct gameHitCircle_fields
-{
-    gameHitCircleOwner_tag *m_pOwner;
-    u8 m_unk10[52];
-    f32 m_CenterX;
-    f32 m_CenterY;
-    f32 m_Radius;
-};
-SIZE_ASSERT(gameHitCircle_fields, 72);
-OFFSET_ASSERT(gameHitCircle_fields, m_pOwner, 0);
-OFFSET_ASSERT(gameHitCircle_fields, m_unk10, 8);
-OFFSET_ASSERT(gameHitCircle_fields, m_CenterX, 60);
-OFFSET_ASSERT(gameHitCircle_fields, m_CenterY, 64);
-OFFSET_ASSERT(gameHitCircle_fields, m_Radius, 68);
-
-struct gameHitCircle
-{
-    gameHitCircle_fields fields;
     virtual ~gameHitCircle();
-    virtual bool IsHit(gamePoint_tag*a0);
-    virtual void Update(int*a0);
+    virtual bool IsHit(gamePoint *a0);
+    virtual void Update(int *a0);
     virtual s64 Draw(double a1);
 };
 SIZE_ASSERT(gameHitCircle, 80);
-OFFSET_ASSERT(gameHitCircle, fields, 8);
+OFFSET_ASSERT(gameHitCircle, m_pOwner, 8);
+OFFSET_ASSERT(gameHitCircle, m_unk10, 16);
+OFFSET_ASSERT(gameHitCircle, m_CenterX, 68);
+OFFSET_ASSERT(gameHitCircle, m_CenterY, 72);
+OFFSET_ASSERT(gameHitCircle, m_Radius, 76);
 
-struct gameHitCircleOwner_tag
+/// Size 0x8.
+typedef struct gameHitCircleOwner_tag
 {
-    appHitCircleEntry_tag *pEntry;
-};
-SIZE_ASSERT(gameHitCircleOwner_tag, 8);
-OFFSET_ASSERT(gameHitCircleOwner_tag, pEntry, 0);
-
-struct gameHitCircle_vtbl
-{
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*IsHit)(gamePoint_tag *);
-    void(*Update)(s32 *);
-    s64(*Draw)(void);
-};
-SIZE_ASSERT(gameHitCircle_vtbl, 40);
-OFFSET_ASSERT(gameHitCircle_vtbl, dtor, 0);
-OFFSET_ASSERT(gameHitCircle_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameHitCircle_vtbl, IsHit, 16);
-OFFSET_ASSERT(gameHitCircle_vtbl, Update, 24);
-OFFSET_ASSERT(gameHitCircle_vtbl, Draw, 32);
+    appHitCircleEntry *pEntry; ///< 0x0
+} gameHitCircleOwner;
+SIZE_ASSERT(gameHitCircleOwner, 8);
+OFFSET_ASSERT(gameHitCircleOwner, pEntry, 0);
 
 extern "C" {
-void appLayoutItemAddPos(appLayoutItem_tag *a0, f32 *a1);
-void fldSwitchBindingCreate(btlCutsceneCmdUnitNode_tag *a0, btlBindDesc_tag *a1, s64 *a2);
+void appLayoutItemAddPos(appLayoutItem *a0, f32 *a1);
+void fldSwitchBindingCreate(btlCutsceneCmdUnitNode *a0, btlBindDesc *a1, s64 *pResult);
 }

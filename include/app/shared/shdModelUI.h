@@ -3,125 +3,169 @@
 #include "types.h"
 #include "forward.h"
 
-struct shdModelUIDefCamPos_tag
+/// Size 0x8.
+union __n64
 {
-    s64 posXY;
-    s32 posZ;
-    u8 extraData[35308];
+    u64 n64_u64[1]; ///< 0x0
+    u32 n64_u32[2]; ///< 0x0
+    u16 n64_u16[4]; ///< 0x0
+    u8 n64_u8[8]; ///< 0x0
+    s64 n64_i64[1]; ///< 0x0
+    s32 n64_i32[2]; ///< 0x0
+    s16 n64_i16[4]; ///< 0x0
+    s8 n64_i8[8]; ///< 0x0
+    f32 n64_f32[2]; ///< 0x0
+    f64 n64_f64[1]; ///< 0x0
 };
-SIZE_ASSERT(shdModelUIDefCamPos_tag, 35320);
-OFFSET_ASSERT(shdModelUIDefCamPos_tag, posXY, 0);
-OFFSET_ASSERT(shdModelUIDefCamPos_tag, posZ, 8);
-OFFSET_ASSERT(shdModelUIDefCamPos_tag, extraData, 12);
+SIZE_ASSERT(__n64, 8);
+OFFSET_ASSERT(__n64, n64_u64, 0);
+OFFSET_ASSERT(__n64, n64_u32, 0);
+OFFSET_ASSERT(__n64, n64_u16, 0);
+OFFSET_ASSERT(__n64, n64_u8, 0);
+OFFSET_ASSERT(__n64, n64_i64, 0);
+OFFSET_ASSERT(__n64, n64_i32, 0);
+OFFSET_ASSERT(__n64, n64_i16, 0);
+OFFSET_ASSERT(__n64, n64_i8, 0);
+OFFSET_ASSERT(__n64, n64_f32, 0);
+OFFSET_ASSERT(__n64, n64_f64, 0);
 
-struct shdModelUIHandle2_tag
+/// Size 0x50.
+typedef struct cmpBGMaskState_tag
 {
-    u8 header[72];
-    s64 pWork;
-};
-SIZE_ASSERT(shdModelUIHandle2_tag, 80);
-OFFSET_ASSERT(shdModelUIHandle2_tag, header, 0);
-OFFSET_ASSERT(shdModelUIHandle2_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pModel; ///< 0x48
+} cmpBGMaskState;
+SIZE_ASSERT(cmpBGMaskState, 80);
+OFFSET_ASSERT(cmpBGMaskState, unk0, 0);
+OFFSET_ASSERT(cmpBGMaskState, pModel, 72);
 
-struct shdModelUIHandleVisible_tag
+/// Size 0x89F8.
+typedef struct shdModelUIDefCamPos_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(shdModelUIHandleVisible_tag, 80);
-OFFSET_ASSERT(shdModelUIHandleVisible_tag, unk0, 0);
-OFFSET_ASSERT(shdModelUIHandleVisible_tag, pWork, 72);
+    s64 posXY; ///< 0x0
+    s32 posZ; ///< 0x8
+    u8 extraData[35308]; ///< 0xC
+} shdModelUIDefCamPos;
+SIZE_ASSERT(shdModelUIDefCamPos, 35320);
+OFFSET_ASSERT(shdModelUIDefCamPos, posXY, 0);
+OFFSET_ASSERT(shdModelUIDefCamPos, posZ, 8);
+OFFSET_ASSERT(shdModelUIDefCamPos, extraData, 12);
 
-struct shdModelUIHandle_tag
+/// Size 0x50.
+typedef struct shdModelUIHandle2_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(shdModelUIHandle_tag, 80);
-OFFSET_ASSERT(shdModelUIHandle_tag, unk0, 0);
-OFFSET_ASSERT(shdModelUIHandle_tag, pWork, 72);
+    u8 header[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} shdModelUIHandle2;
+SIZE_ASSERT(shdModelUIHandle2, 80);
+OFFSET_ASSERT(shdModelUIHandle2, header, 0);
+OFFSET_ASSERT(shdModelUIHandle2, pWork, 72);
 
-struct shdModelUIMeshAnime_tag
+/// Size 0x50.
+typedef struct shdModelUIHandleVisible_tag
 {
-    u8 flags[4];
-    u8 pad_4[4];
-    s64 unk4;
-    u8 pMesh[4];
-    u8 pad_14[4];
-    s64 unk10;
-    u8 unk18[32];
-    s64 pUser;
-    s64 unk40;
-};
-SIZE_ASSERT(shdModelUIMeshAnime_tag, 80);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, flags, 0);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, unk4, 8);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, pMesh, 16);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, unk10, 24);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, unk18, 32);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, pUser, 64);
-OFFSET_ASSERT(shdModelUIMeshAnime_tag, unk40, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} shdModelUIHandleVisible;
+SIZE_ASSERT(shdModelUIHandleVisible, 80);
+OFFSET_ASSERT(shdModelUIHandleVisible, unk0, 0);
+OFFSET_ASSERT(shdModelUIHandleVisible, pWork, 72);
 
-struct shdModelUIQuat_tag
+/// Size 0x50.
+typedef struct shdModelUIHandle_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-};
-SIZE_ASSERT(shdModelUIQuat_tag, 16);
-OFFSET_ASSERT(shdModelUIQuat_tag, x, 0);
-OFFSET_ASSERT(shdModelUIQuat_tag, y, 4);
-OFFSET_ASSERT(shdModelUIQuat_tag, z, 8);
-OFFSET_ASSERT(shdModelUIQuat_tag, w, 12);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} shdModelUIHandle;
+SIZE_ASSERT(shdModelUIHandle, 80);
+OFFSET_ASSERT(shdModelUIHandle, unk0, 0);
+OFFSET_ASSERT(shdModelUIHandle, pWork, 72);
 
-struct shdModelUIWork3_tag
+/// Size 0x50.
+typedef struct shdModelUIMeshAnime_tag
 {
-    u8 unk0[736];
-    s64 pMeshState;
-};
-SIZE_ASSERT(shdModelUIWork3_tag, 744);
-OFFSET_ASSERT(shdModelUIWork3_tag, unk0, 0);
-OFFSET_ASSERT(shdModelUIWork3_tag, pMeshState, 736);
+    u8 flags[4]; ///< 0x0
+    u8 pad_4[4]; ///< 0x4
+    s64 unk4; ///< 0x8
+    u8 pMesh[4]; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+    s64 unk10; ///< 0x18
+    u8 unk18[32]; ///< 0x20
+    s64 pUser; ///< 0x40
+    s64 unk40; ///< 0x48
+} shdModelUIMeshAnime;
+SIZE_ASSERT(shdModelUIMeshAnime, 80);
+OFFSET_ASSERT(shdModelUIMeshAnime, flags, 0);
+OFFSET_ASSERT(shdModelUIMeshAnime, unk4, 8);
+OFFSET_ASSERT(shdModelUIMeshAnime, pMesh, 16);
+OFFSET_ASSERT(shdModelUIMeshAnime, unk10, 24);
+OFFSET_ASSERT(shdModelUIMeshAnime, unk18, 32);
+OFFSET_ASSERT(shdModelUIMeshAnime, pUser, 64);
+OFFSET_ASSERT(shdModelUIMeshAnime, unk40, 72);
+
+/// Size 0x10.
+typedef struct shdModelUIQuat_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
+} shdModelUIQuat;
+SIZE_ASSERT(shdModelUIQuat, 16);
+OFFSET_ASSERT(shdModelUIQuat, x, 0);
+OFFSET_ASSERT(shdModelUIQuat, y, 4);
+OFFSET_ASSERT(shdModelUIQuat, z, 8);
+OFFSET_ASSERT(shdModelUIQuat, w, 12);
+
+/// Size 0x2E8.
+typedef struct shdModelUIWork3_tag
+{
+    u8 unk0[736]; ///< 0x0
+    s64 pMeshState; ///< 0x2E0
+} shdModelUIWork3;
+SIZE_ASSERT(shdModelUIWork3, 744);
+OFFSET_ASSERT(shdModelUIWork3, unk0, 0);
+OFFSET_ASSERT(shdModelUIWork3, pMeshState, 736);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 shdModelUIProc(shdModelUIHandle_tag *a0, __n128 a1, int16x4_t a3, f64 a4, f64 a5);
-void shdModelUIDelete(gfdTask_tag *id);
-gfdTask_tag *shdModelUIStart(gfdTask_tag *parent);
-void shdModelUIEnd(gfdTask_tag *id);
-void shdModelUILoadStart(gfdTask_tag *id, char *mFileName, u32 mColor, char *mLineFileName, u32 mLineColor, char *mAnimePackName, char *aFileName, u32 animeNum);
-char shdModelUILoadSync(gfdTask_tag *id);
-void shdModelUIDataLoad(s64 a0, s32 a1, s64 a2, s16 a3, shdModelUIWork3_tag *a4);
-void shdModelUICloneStart(gfdTask_tag *id, gfdMesh_tag *pMainMesh, u32 mColor, gfdMesh_tag *pLineMesh, u32 mLineColor, void *pAnimeData, s32 aAnimeSize, u32 animeNum);
-char shdModelUICloneSync(gfdTask_tag *id);
-void shdModelUIRegist(gfdTask_tag *id);
-void mUICameraUpdate(f32 *result, u32 *a1, f64 a3, f64 a4, f64 a5, f64 a6);
-char shdModelUIRegistSync(gfdTask_tag *id);
-void modelUIClear(shdModelUIHandle_tag *a0);
-s64 shdModelUIAnimeSet(shdModelUIHandle_tag *a0, s32 a1, int16x4_t a2);
+s64 shdModelUIProc(shdModelUIHandle *a0, __n128 a1, int16x4_t a3, f64 a4, f64 a5);
+void shdModelUIDelete(gfdTask *id);
+gfdTask *shdModelUIStart(gfdTask *parent);
+void shdModelUIEnd(gfdTask *id);
+void shdModelUILoadStart(gfdTask *id, char *mFileName, u32 mColor, char *mLineFileName, u32 mLineColor, char *mAnimePackName, char *aFileName, u32 animeNum);
+char shdModelUILoadSync(gfdTask *id);
+void shdModelUIDataLoad(s64 a0, s32 a1, s64 a2, s16 a3, shdModelUIWork3 *a4);
+void shdModelUICloneStart(gfdTask *id, gfdMesh *pMainMesh, u32 mColor, gfdMesh *pLineMesh, u32 mLineColor, void *pAnimeData, s32 aAnimeSize, u32 animeNum);
+char shdModelUICloneSync(gfdTask *id);
+void shdModelUIRegist(gfdTask *id);
+void mUICameraUpdate(f32 *result, u32 *a1);
+char shdModelUIRegistSync(gfdTask *id);
+void modelUIClear(shdModelUIHandle *a0);
+s64 shdModelUIAnimeSet(shdModelUIHandle *a0, s32 a1);
 void mUIAnimationEnd(void *a1, void *a1_, s64 a3);
-s64 shdModelUIAnimeSetEnd(shdModelUIMeshAnime_tag *a0, s64 a1);
-char shdModelUIAnimeSync(gfdTask_tag *id);
-bool shdModelUICheckMotionEnd(shdModelUIHandle_tag *a0);
-s64 shdModelUICheckAnimeNearEnd(shdModelUIHandle_tag *a0);
-void shdModelUIAnimeStartImd(gfdTask_tag *id, s32 animeID);
-s64 shdModelUIGetAnimeFlag(shdModelUIHandle_tag *a0, s32 a1);
-void modelUISetVisible(shdModelUIHandle_tag *a0, char a1);
-s64 shdModelUICheckVisible(shdModelUIHandleVisible_tag *a0);
+s64 shdModelUIAnimeSetEnd(shdModelUIMeshAnime *a0, s64 a1);
+char shdModelUIAnimeSync(gfdTask *id);
+bool shdModelUICheckMotionEnd(shdModelUIHandle *a0);
+s64 shdModelUICheckAnimeNearEnd(shdModelUIHandle *a0);
+void shdModelUIAnimeStartImd(gfdTask *id, s32 animeID);
+s64 shdModelUIGetAnimeFlag(shdModelUIHandle *a0, s32 a1);
+void modelUISetVisible(shdModelUIHandle *a0, char a1);
+s64 shdModelUICheckVisible(shdModelUIHandleVisible *a0);
 void shdModelUIMaskStart(void);
 void shdModelUIMaskEnd(void);
+void cmpBGSetColor(cmpBGMaskState *bg, u32 rgba);
 void shdModelUISetDefCameraMain(void);
 s64 shdModelUISetDefCamera(f64 a1, f64 a1_, f64 a3, f64 a4);
 void modelUICameraSet(s32 a0, f32 a1, f32 a2, f32 a3, f64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void shdModelUIGetDefCameraPos(shdModelUIDefCamPos_tag *a0);
-void shdModelUISetPos(shdModelUIHandle2_tag *a0, u32 *a1);
-void shdModelUISetGeometryVisibleByNodeName(gfdMesh_tag *pMesh, char *pNodeName, char visible);
-s64 shdModelUIGetNodeMatrix(gfdMesh_tag *a0, char *pNodeName, _VmathMatrix4 *pOut);
-s64 shdModelUIGetCameraRot(u32 a0, f32 *a1, shdModelUIQuat_tag *a2);
-s64 shdModelUIGetPatternData(shdModelUIHandle_tag *a0, char a1);
-void shdModelUIAnimePlay(shdModelUIMeshAnime_tag *a0, u32 a1);
+void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *a0);
+void shdModelUISetPos(shdModelUIHandle2 *a0, u32 *a1);
+void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, char visible);
+s64 shdModelUIGetNodeMatrix(gfdMesh *a0, char *pNodeName, _VmathMatrix4 *pOut);
+s64 shdModelUIGetCameraRot(u32 a0, f32 *a1, shdModelUIQuat *a2);
+s64 shdModelUIGetPatternData(shdModelUIHandle *a0, char a1);
+void shdModelUIAnimePlay(shdModelUIMeshAnime *a0, u32 a1);
 s64 mUIModelUpdate(void *a1);
 void shdModelUIRenderBeforeCallback(void *pData, void *pUserdata);
 void shdModelUIRenderAfterCallback(void *pData, void *pUserdata);

@@ -3,180 +3,222 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcCullChunk_tag
+/// Size 0x14.
+typedef struct appResrcCullChunk_tag
 {
-    u8 header[8];
-    s32 size;
-    u8 unkc[4];
-    s32 dataOffset;
-};
-SIZE_ASSERT(appResrcCullChunk_tag, 20);
-OFFSET_ASSERT(appResrcCullChunk_tag, header, 0);
-OFFSET_ASSERT(appResrcCullChunk_tag, size, 8);
-OFFSET_ASSERT(appResrcCullChunk_tag, unkc, 12);
-OFFSET_ASSERT(appResrcCullChunk_tag, dataOffset, 16);
+    u8 header[8]; ///< 0x0
+    s32 size; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 dataOffset; ///< 0x10
+} appResrcCullChunk;
+SIZE_ASSERT(appResrcCullChunk, 20);
+OFFSET_ASSERT(appResrcCullChunk, header, 0);
+OFFSET_ASSERT(appResrcCullChunk, size, 8);
+OFFSET_ASSERT(appResrcCullChunk, unkc, 12);
+OFFSET_ASSERT(appResrcCullChunk, dataOffset, 16);
 
+/// Size 0x6.
 struct fldCmnGetDngPack_ret_t
 {
-    s16 maskId;
-    u8 unk2[2];
-    s16 itemId;
+    s16 maskId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s16 itemId; ///< 0x4
 };
 SIZE_ASSERT(fldCmnGetDngPack_ret_t, 6);
 OFFSET_ASSERT(fldCmnGetDngPack_ret_t, maskId, 0);
 OFFSET_ASSERT(fldCmnGetDngPack_ret_t, unk2, 2);
 OFFSET_ASSERT(fldCmnGetDngPack_ret_t, itemId, 4);
 
-struct fldCmnInfo_tag
+/// Size 0x13.
+typedef struct fldCmnInfo_tag
 {
-    u8 unk0[16];
-    u8 rank;
-    u8 level;
-    u8 kind;
-};
-SIZE_ASSERT(fldCmnInfo_tag, 19);
-OFFSET_ASSERT(fldCmnInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldCmnInfo_tag, rank, 16);
-OFFSET_ASSERT(fldCmnInfo_tag, level, 17);
-OFFSET_ASSERT(fldCmnInfo_tag, kind, 18);
+    u8 unk0[16]; ///< 0x0
+    u8 rank; ///< 0x10
+    u8 level; ///< 0x11
+    u8 kind; ///< 0x12
+} fldCmnInfo;
+SIZE_ASSERT(fldCmnInfo, 19);
+OFFSET_ASSERT(fldCmnInfo, unk0, 0);
+OFFSET_ASSERT(fldCmnInfo, rank, 16);
+OFFSET_ASSERT(fldCmnInfo, level, 17);
+OFFSET_ASSERT(fldCmnInfo, kind, 18);
 
-struct fldCmnParam_tag
+/// Size 0x78.
+typedef struct fldCmnParam_tag
 {
-    u8 unk0[2];
-    s16 rank;
-    u8 unk4[14];
-    s16 lvlNum;
-    u8 unk14[40];
-    s16 timeFrames;
-    u8 unk3e[12];
-    u8 baseSave;
-    u8 bonusSave;
-    u8 unk4c[19];
-    u8 restNum;
-    s16 radius;
-    s16 width;
-    s16 height;
-    u8 percent;
-    u8 percentBase;
-    u8 saveNum;
-    u8 percentAdd;
-    u8 saveMode;
-    u8 loadMode;
-    u8 unk6c[2];
-    s16 itemNum;
-    s16 itemId;
-    u8 unk72[6];
-};
-SIZE_ASSERT(fldCmnParam_tag, 120);
-OFFSET_ASSERT(fldCmnParam_tag, unk0, 0);
-OFFSET_ASSERT(fldCmnParam_tag, rank, 2);
-OFFSET_ASSERT(fldCmnParam_tag, unk4, 4);
-OFFSET_ASSERT(fldCmnParam_tag, lvlNum, 18);
-OFFSET_ASSERT(fldCmnParam_tag, unk14, 20);
-OFFSET_ASSERT(fldCmnParam_tag, timeFrames, 60);
-OFFSET_ASSERT(fldCmnParam_tag, unk3e, 62);
-OFFSET_ASSERT(fldCmnParam_tag, baseSave, 74);
-OFFSET_ASSERT(fldCmnParam_tag, bonusSave, 75);
-OFFSET_ASSERT(fldCmnParam_tag, unk4c, 76);
-OFFSET_ASSERT(fldCmnParam_tag, restNum, 95);
-OFFSET_ASSERT(fldCmnParam_tag, radius, 96);
-OFFSET_ASSERT(fldCmnParam_tag, width, 98);
-OFFSET_ASSERT(fldCmnParam_tag, height, 100);
-OFFSET_ASSERT(fldCmnParam_tag, percent, 102);
-OFFSET_ASSERT(fldCmnParam_tag, percentBase, 103);
-OFFSET_ASSERT(fldCmnParam_tag, saveNum, 104);
-OFFSET_ASSERT(fldCmnParam_tag, percentAdd, 105);
-OFFSET_ASSERT(fldCmnParam_tag, saveMode, 106);
-OFFSET_ASSERT(fldCmnParam_tag, loadMode, 107);
-OFFSET_ASSERT(fldCmnParam_tag, unk6c, 108);
-OFFSET_ASSERT(fldCmnParam_tag, itemNum, 110);
-OFFSET_ASSERT(fldCmnParam_tag, itemId, 112);
-OFFSET_ASSERT(fldCmnParam_tag, unk72, 114);
+    u8 unk0[2]; ///< 0x0
+    s16 rank; ///< 0x2
+    u8 unk4[14]; ///< 0x4
+    s16 lvlNum; ///< 0x12
+    u8 unk14[6]; ///< 0x14
+    s8 mode; ///< 0x1A
+    u8 unk1b[29]; ///< 0x1B
+    s16 minVal; ///< 0x38
+    s16 maxVal; ///< 0x3A
+    s16 timeFrames; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    s8 hideVal; ///< 0x40
+    u8 unk41[2]; ///< 0x41
+    s8 kind; ///< 0x43
+    u8 unk44[6]; ///< 0x44
+    u8 baseSave; ///< 0x4A
+    u8 bonusSave; ///< 0x4B
+    u8 unk4c[16]; ///< 0x4C
+    s8 chance; ///< 0x5C
+    s8 chanceSub; ///< 0x5D
+    u8 unk5e[1]; ///< 0x5E
+    u8 restNum; ///< 0x5F
+    s16 radius; ///< 0x60
+    s16 width; ///< 0x62
+    s16 height; ///< 0x64
+    u8 percent; ///< 0x66
+    u8 percentBase; ///< 0x67
+    u8 saveNum; ///< 0x68
+    u8 percentAdd; ///< 0x69
+    u8 saveMode; ///< 0x6A
+    u8 loadMode; ///< 0x6B
+    u8 unk6c[2]; ///< 0x6C
+    s16 itemNum; ///< 0x6E
+    s16 itemId; ///< 0x70
+    u8 unk72[6]; ///< 0x72
+} fldCmnParam;
+SIZE_ASSERT(fldCmnParam, 120);
+OFFSET_ASSERT(fldCmnParam, unk0, 0);
+OFFSET_ASSERT(fldCmnParam, rank, 2);
+OFFSET_ASSERT(fldCmnParam, unk4, 4);
+OFFSET_ASSERT(fldCmnParam, lvlNum, 18);
+OFFSET_ASSERT(fldCmnParam, unk14, 20);
+OFFSET_ASSERT(fldCmnParam, mode, 26);
+OFFSET_ASSERT(fldCmnParam, unk1b, 27);
+OFFSET_ASSERT(fldCmnParam, minVal, 56);
+OFFSET_ASSERT(fldCmnParam, maxVal, 58);
+OFFSET_ASSERT(fldCmnParam, timeFrames, 60);
+OFFSET_ASSERT(fldCmnParam, unk3e, 62);
+OFFSET_ASSERT(fldCmnParam, hideVal, 64);
+OFFSET_ASSERT(fldCmnParam, unk41, 65);
+OFFSET_ASSERT(fldCmnParam, kind, 67);
+OFFSET_ASSERT(fldCmnParam, unk44, 68);
+OFFSET_ASSERT(fldCmnParam, baseSave, 74);
+OFFSET_ASSERT(fldCmnParam, bonusSave, 75);
+OFFSET_ASSERT(fldCmnParam, unk4c, 76);
+OFFSET_ASSERT(fldCmnParam, chance, 92);
+OFFSET_ASSERT(fldCmnParam, chanceSub, 93);
+OFFSET_ASSERT(fldCmnParam, unk5e, 94);
+OFFSET_ASSERT(fldCmnParam, restNum, 95);
+OFFSET_ASSERT(fldCmnParam, radius, 96);
+OFFSET_ASSERT(fldCmnParam, width, 98);
+OFFSET_ASSERT(fldCmnParam, height, 100);
+OFFSET_ASSERT(fldCmnParam, percent, 102);
+OFFSET_ASSERT(fldCmnParam, percentBase, 103);
+OFFSET_ASSERT(fldCmnParam, saveNum, 104);
+OFFSET_ASSERT(fldCmnParam, percentAdd, 105);
+OFFSET_ASSERT(fldCmnParam, saveMode, 106);
+OFFSET_ASSERT(fldCmnParam, loadMode, 107);
+OFFSET_ASSERT(fldCmnParam, unk6c, 108);
+OFFSET_ASSERT(fldCmnParam, itemNum, 110);
+OFFSET_ASSERT(fldCmnParam, itemId, 112);
+OFFSET_ASSERT(fldCmnParam, unk72, 114);
 
-struct fldFieldInfo_tag
+/// Size 0x8.
+typedef struct fldFieldInfo_tag
 {
-    s16 id;
-    u8 subId;
-    u8 type;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fldFieldInfo_tag, 8);
-OFFSET_ASSERT(fldFieldInfo_tag, id, 0);
-OFFSET_ASSERT(fldFieldInfo_tag, subId, 2);
-OFFSET_ASSERT(fldFieldInfo_tag, type, 3);
-OFFSET_ASSERT(fldFieldInfo_tag, unk4, 4);
+    s16 id; ///< 0x0
+    u8 subId; ///< 0x2
+    u8 type; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+} fldFieldInfo;
+SIZE_ASSERT(fldFieldInfo, 8);
+OFFSET_ASSERT(fldFieldInfo, id, 0);
+OFFSET_ASSERT(fldFieldInfo, subId, 2);
+OFFSET_ASSERT(fldFieldInfo, type, 3);
+OFFSET_ASSERT(fldFieldInfo, unk4, 4);
 
-struct fldLocalAlertParam_tag
+/// Size 0x60.
+typedef struct fldLocalAlertParam_tag
 {
-    u8 unk0[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk10[4];
-    s16 angle;
-    s16 delay;
-    s16 duration;
-    u8 unk1a[8];
-    u8 chance;
-    u8 unk23[13];
-    u8 kind;
-    u8 alertBase;
-    u8 unk32[3];
-    u8 alertMax;
-    u8 alertScale;
-    u8 alertDecAmount;
-    u8 unk38[3];
-    u8 kindBias;
-    u8 unk3c[3];
-    u8 alertTime;
-    u8 alertDecTable[24];
-    u8 enabled;
-    u8 unk59[7];
-};
-SIZE_ASSERT(fldLocalAlertParam_tag, 96);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalAlertParam_tag, posX, 4);
-OFFSET_ASSERT(fldLocalAlertParam_tag, posY, 8);
-OFFSET_ASSERT(fldLocalAlertParam_tag, posZ, 12);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk10, 16);
-OFFSET_ASSERT(fldLocalAlertParam_tag, angle, 20);
-OFFSET_ASSERT(fldLocalAlertParam_tag, delay, 22);
-OFFSET_ASSERT(fldLocalAlertParam_tag, duration, 24);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk1a, 26);
-OFFSET_ASSERT(fldLocalAlertParam_tag, chance, 34);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk23, 35);
-OFFSET_ASSERT(fldLocalAlertParam_tag, kind, 48);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertBase, 49);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk32, 50);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertMax, 53);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertScale, 54);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertDecAmount, 55);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk38, 56);
-OFFSET_ASSERT(fldLocalAlertParam_tag, kindBias, 59);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk3c, 60);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertTime, 63);
-OFFSET_ASSERT(fldLocalAlertParam_tag, alertDecTable, 64);
-OFFSET_ASSERT(fldLocalAlertParam_tag, enabled, 88);
-OFFSET_ASSERT(fldLocalAlertParam_tag, unk59, 89);
+    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    u8 unk10[2]; ///< 0x10
+    s8 alertRate; ///< 0x12
+    u8 unk13[1]; ///< 0x13
+    s16 angle; ///< 0x14
+    s16 delay; ///< 0x16
+    s16 duration; ///< 0x18
+    u8 unk1a[8]; ///< 0x1A
+    u8 chance; ///< 0x22
+    u8 unk23[13]; ///< 0x23
+    u8 kind; ///< 0x30
+    u8 alertBase; ///< 0x31
+    s8 alertCur; ///< 0x32
+    s8 alertPrev; ///< 0x33
+    s8 alertMin; ///< 0x34
+    u8 alertMax; ///< 0x35
+    u8 alertScale; ///< 0x36
+    u8 alertDecAmount; ///< 0x37
+    s8 alertTimer; ///< 0x38
+    s8 alertFlag; ///< 0x39
+    s8 alertState; ///< 0x3A
+    u8 kindBias; ///< 0x3B
+    u8 unk3c[3]; ///< 0x3C
+    u8 alertTime; ///< 0x3F
+    u8 alertDecTable[24]; ///< 0x40
+    u8 enabled; ///< 0x58
+    u8 unk59[7]; ///< 0x59
+} fldLocalAlertParam;
+SIZE_ASSERT(fldLocalAlertParam, 96);
+OFFSET_ASSERT(fldLocalAlertParam, unk0, 0);
+OFFSET_ASSERT(fldLocalAlertParam, posX, 4);
+OFFSET_ASSERT(fldLocalAlertParam, posY, 8);
+OFFSET_ASSERT(fldLocalAlertParam, posZ, 12);
+OFFSET_ASSERT(fldLocalAlertParam, unk10, 16);
+OFFSET_ASSERT(fldLocalAlertParam, alertRate, 18);
+OFFSET_ASSERT(fldLocalAlertParam, unk13, 19);
+OFFSET_ASSERT(fldLocalAlertParam, angle, 20);
+OFFSET_ASSERT(fldLocalAlertParam, delay, 22);
+OFFSET_ASSERT(fldLocalAlertParam, duration, 24);
+OFFSET_ASSERT(fldLocalAlertParam, unk1a, 26);
+OFFSET_ASSERT(fldLocalAlertParam, chance, 34);
+OFFSET_ASSERT(fldLocalAlertParam, unk23, 35);
+OFFSET_ASSERT(fldLocalAlertParam, kind, 48);
+OFFSET_ASSERT(fldLocalAlertParam, alertBase, 49);
+OFFSET_ASSERT(fldLocalAlertParam, alertCur, 50);
+OFFSET_ASSERT(fldLocalAlertParam, alertPrev, 51);
+OFFSET_ASSERT(fldLocalAlertParam, alertMin, 52);
+OFFSET_ASSERT(fldLocalAlertParam, alertMax, 53);
+OFFSET_ASSERT(fldLocalAlertParam, alertScale, 54);
+OFFSET_ASSERT(fldLocalAlertParam, alertDecAmount, 55);
+OFFSET_ASSERT(fldLocalAlertParam, alertTimer, 56);
+OFFSET_ASSERT(fldLocalAlertParam, alertFlag, 57);
+OFFSET_ASSERT(fldLocalAlertParam, alertState, 58);
+OFFSET_ASSERT(fldLocalAlertParam, kindBias, 59);
+OFFSET_ASSERT(fldLocalAlertParam, unk3c, 60);
+OFFSET_ASSERT(fldLocalAlertParam, alertTime, 63);
+OFFSET_ASSERT(fldLocalAlertParam, alertDecTable, 64);
+OFFSET_ASSERT(fldLocalAlertParam, enabled, 88);
+OFFSET_ASSERT(fldLocalAlertParam, unk59, 89);
 
+/// Size 0xC.
 struct sub_A987C0_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A987C0_ret_t, 12);
 OFFSET_ASSERT(sub_A987C0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A987C0_ret_t, count, 8);
 
+/// Size 0x1C.
 struct sub_A98820_ret_t
 {
-    u8 unk0[8];
-    s32 count;
-    u8 unkc[4];
-    s16 index;
-    u8 unk12[6];
-    s16 unk18;
-    s16 unk1a;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s16 index; ///< 0x10
+    u8 unk12[6]; ///< 0x12
+    s16 unk18; ///< 0x18
+    s16 unk1a; ///< 0x1A
 };
 SIZE_ASSERT(sub_A98820_ret_t, 28);
 OFFSET_ASSERT(sub_A98820_ret_t, unk0, 0);
@@ -190,25 +232,25 @@ OFFSET_ASSERT(sub_A98820_ret_t, unk1a, 26);
 #ifdef __cplusplus
 extern "C" {
 #endif
-appResrcCullChunk_tag *fldCmnFTDSetup(void *a1, s64 a1_);
-gfdTask_tag *fldCmnInitRead(gfdTask_tag *parent);
-void *fldCmnInitReadUpdate(gfdTask_tag *id, f32 deltaTime);
-void fldCmnInitReadShutdown(gfdTask_tag *id);
+appResrcCullChunk *fldCmnFTDSetup(void *a1, s64 a1_);
+gfdTask *fldCmnInitRead(gfdTask *parent);
+void *fldCmnInitReadUpdate(gfdTask *id, f32 deltaTime);
+void fldCmnInitReadShutdown(gfdTask *id);
 void fldCmnDataFree(void);
 sub_A987C0_ret_t *fldCmnGetTable(s64 a1);
-fldCmnInfo_tag *fldCmnGetInfo(void);
-fldCmnParam_tag *fldCmnGetParam(void);
+fldCmnInfo *fldCmnGetInfo(void);
+fldCmnParam *fldCmnGetParam(void);
 sub_A98820_ret_t *fldCmnGetRestItemTable(void);
 s64 fldCmnGetEntryList(void);
 s64 fldCmnGetFlagList(void);
-fldEmyMiscRangeTable_tag *fldCmnGetRateTable(void);
+fldEmyMiscRangeTable_t *fldCmnGetRateTable(void);
 void *fldCmnGetEntryData(void);
-fldLocalAlertParam_tag *fldCmnGetAlertGauge(void);
+fldLocalAlertParam *fldCmnGetAlertGauge(void);
 fldCmnGetDngPack_ret_t *fldCmnGetDngPack(u16 major, u16 minor);
 u32 fldCmnGetTBoxFlag(u16 major, u16 minor, u16 index);
 s32 fldCmnGetTBoxNo(u16 major, u16 minor, u16 index, u16 no);
 u8 fldCmnGetTBoxType(u16 major, u16 minor, u16 index);
-fldFieldInfo_tag *fldDataGetFieldInfo(s64 a0);
+fldFieldInfo *fldDataGetFieldInfo(s64 a0);
 void *fldGetSchObjTable(void);
 s64 fldTBoxItemSlotGetEntry(s64 a1);
 s64 fldNpcRefGetRandomEntry(void);

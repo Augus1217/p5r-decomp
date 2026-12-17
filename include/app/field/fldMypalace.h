@@ -3,905 +3,891 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclMusicPlayerSelectState_tag
+/// Size 0x58.
+typedef struct fclMusicPlayerSelectState_tag
 {
-    u8 unk0[48];
-    s64 pValueSetA;
-    s64 pValueSetB;
-    u8 unk40[16];
-    s64 pMenu;
-};
-SIZE_ASSERT(fclMusicPlayerSelectState_tag, 88);
-OFFSET_ASSERT(fclMusicPlayerSelectState_tag, unk0, 0);
-OFFSET_ASSERT(fclMusicPlayerSelectState_tag, pValueSetA, 48);
-OFFSET_ASSERT(fclMusicPlayerSelectState_tag, pValueSetB, 56);
-OFFSET_ASSERT(fclMusicPlayerSelectState_tag, unk40, 64);
-OFFSET_ASSERT(fclMusicPlayerSelectState_tag, pMenu, 80);
+    u8 unk0[48]; ///< 0x0
+    s64 pValueSetA; ///< 0x30
+    s64 pValueSetB; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 pMenu; ///< 0x50
+} fclMusicPlayerSelectState;
+SIZE_ASSERT(fclMusicPlayerSelectState, 88);
+OFFSET_ASSERT(fclMusicPlayerSelectState, unk0, 0);
+OFFSET_ASSERT(fclMusicPlayerSelectState, pValueSetA, 48);
+OFFSET_ASSERT(fclMusicPlayerSelectState, pValueSetB, 56);
+OFFSET_ASSERT(fclMusicPlayerSelectState, unk40, 64);
+OFFSET_ASSERT(fclMusicPlayerSelectState, pMenu, 80);
 
-struct fclMypalaceViewRef_tag
+/// Size 0x8.
+typedef struct fclMypalaceViewRef_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(fclMypalaceViewRef_tag, 8);
-OFFSET_ASSERT(fclMypalaceViewRef_tag, pVtbl, 0);
+    s64 pVtbl; ///< 0x0
+} fclMypalaceViewRef;
+SIZE_ASSERT(fclMypalaceViewRef, 8);
+OFFSET_ASSERT(fclMypalaceViewRef, pVtbl, 0);
 
 #ifdef __cplusplus
-struct fclSoundViewerAllocator_tag
+/// Size 0x8.
+class fclSoundViewerAllocator_tag
 {
+public:
     virtual ~fclSoundViewerAllocator_tag();
 };
-#else
-struct fclSoundViewerAllocator_tag
-{
-    fclSoundViewerAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(fclSoundViewerAllocator, 8);
 #endif
-SIZE_ASSERT(fclSoundViewerAllocator_tag, 8);
 
-struct fclSoundViewerAllocator_tag_vtbl
+/// Size 0x648.
+typedef struct fclSoundViewerCountWork_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(fclSoundViewerAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(fclSoundViewerAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(fclSoundViewerAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(fclSoundViewerAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(fclSoundViewerAllocator_tag_vtbl, vf2, 16);
+    u8 unk0[376]; ///< 0x0
+    s16 stateFlags; ///< 0x178
+    s16 count; ///< 0x17A
+    s16 initFlag; ///< 0x17C
+    s16 loopCount; ///< 0x17E
+    s16 doneFlag; ///< 0x180
+    s16 repeatCount; ///< 0x182
+    s16 readyFlag; ///< 0x184
+    s16 skipCount; ///< 0x186
+    u8 unk188[1208]; ///< 0x188
+    s64 pSoundTable; ///< 0x640
+} fclSoundViewerCountWork;
+SIZE_ASSERT(fclSoundViewerCountWork, 1608);
+OFFSET_ASSERT(fclSoundViewerCountWork, unk0, 0);
+OFFSET_ASSERT(fclSoundViewerCountWork, stateFlags, 376);
+OFFSET_ASSERT(fclSoundViewerCountWork, count, 378);
+OFFSET_ASSERT(fclSoundViewerCountWork, initFlag, 380);
+OFFSET_ASSERT(fclSoundViewerCountWork, loopCount, 382);
+OFFSET_ASSERT(fclSoundViewerCountWork, doneFlag, 384);
+OFFSET_ASSERT(fclSoundViewerCountWork, repeatCount, 386);
+OFFSET_ASSERT(fclSoundViewerCountWork, readyFlag, 388);
+OFFSET_ASSERT(fclSoundViewerCountWork, skipCount, 390);
+OFFSET_ASSERT(fclSoundViewerCountWork, unk188, 392);
+OFFSET_ASSERT(fclSoundViewerCountWork, pSoundTable, 1600);
 
-struct fclSoundViewerCountWork_tag
+/// Size 0x648.
+typedef struct fclSoundViewerPlayWork_tag
 {
-    u8 unk0[376];
-    s16 stateFlags;
-    s16 count;
-    s16 initFlag;
-    s16 loopCount;
-    s16 doneFlag;
-    s16 repeatCount;
-    s16 readyFlag;
-    s16 skipCount;
-    u8 unk188[1208];
-    s64 pSoundTable;
-};
-SIZE_ASSERT(fclSoundViewerCountWork_tag, 1608);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, unk0, 0);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, stateFlags, 376);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, count, 378);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, initFlag, 380);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, loopCount, 382);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, doneFlag, 384);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, repeatCount, 386);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, readyFlag, 388);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, skipCount, 390);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, unk188, 392);
-OFFSET_ASSERT(fclSoundViewerCountWork_tag, pSoundTable, 1600);
+    u8 unk0[10]; ///< 0x0
+    s16 trackStart; ///< 0xA
+    s16 trackEnd; ///< 0xC
+    u8 unke[354]; ///< 0xE
+    s64 pTrackData; ///< 0x170
+    u8 unk178[1224]; ///< 0x178
+    s64 pBgmTable; ///< 0x640
+} fclSoundViewerPlayWork;
+SIZE_ASSERT(fclSoundViewerPlayWork, 1608);
+OFFSET_ASSERT(fclSoundViewerPlayWork, unk0, 0);
+OFFSET_ASSERT(fclSoundViewerPlayWork, trackStart, 10);
+OFFSET_ASSERT(fclSoundViewerPlayWork, trackEnd, 12);
+OFFSET_ASSERT(fclSoundViewerPlayWork, unke, 14);
+OFFSET_ASSERT(fclSoundViewerPlayWork, pTrackData, 368);
+OFFSET_ASSERT(fclSoundViewerPlayWork, unk178, 376);
+OFFSET_ASSERT(fclSoundViewerPlayWork, pBgmTable, 1600);
 
-struct fclSoundViewerPlayWork_tag
+/// Size 0x950.
+typedef struct fldAreaParam_tag
 {
-    u8 unk0[10];
-    s16 trackStart;
-    s16 trackEnd;
-    u8 unke[354];
-    s64 pTrackData;
-    u8 unk178[1224];
-    s64 pBgmTable;
-};
-SIZE_ASSERT(fclSoundViewerPlayWork_tag, 1608);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, unk0, 0);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, trackStart, 10);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, trackEnd, 12);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, unke, 14);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, pTrackData, 368);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, unk178, 376);
-OFFSET_ASSERT(fclSoundViewerPlayWork_tag, pBgmTable, 1600);
+    u8 unk0[1]; ///< 0x0
+    u8 flags; ///< 0x1
+    u8 unk2[8]; ///< 0x2
+    s16 rowDelta; ///< 0xA
+    s16 rowBase; ///< 0xC
+    u8 unke[346]; ///< 0xE
+    s64 pFlags; ///< 0x168
+    u8 unk170[1240]; ///< 0x170
+    s64 pPanel; ///< 0x648
+    s64 pStampPanel; ///< 0x650
+    s64 pSprite; ///< 0x658
+    u8 unk660[48]; ///< 0x660
+    s16 panelId; ///< 0x690
+    u8 unk692[698]; ///< 0x692
+    s32 drawFlags; ///< 0x94C
+} fldAreaParam;
+SIZE_ASSERT(fldAreaParam, 2384);
+OFFSET_ASSERT(fldAreaParam, unk0, 0);
+OFFSET_ASSERT(fldAreaParam, flags, 1);
+OFFSET_ASSERT(fldAreaParam, unk2, 2);
+OFFSET_ASSERT(fldAreaParam, rowDelta, 10);
+OFFSET_ASSERT(fldAreaParam, rowBase, 12);
+OFFSET_ASSERT(fldAreaParam, unke, 14);
+OFFSET_ASSERT(fldAreaParam, pFlags, 360);
+OFFSET_ASSERT(fldAreaParam, unk170, 368);
+OFFSET_ASSERT(fldAreaParam, pPanel, 1608);
+OFFSET_ASSERT(fldAreaParam, pStampPanel, 1616);
+OFFSET_ASSERT(fldAreaParam, pSprite, 1624);
+OFFSET_ASSERT(fldAreaParam, unk660, 1632);
+OFFSET_ASSERT(fldAreaParam, panelId, 1680);
+OFFSET_ASSERT(fldAreaParam, unk692, 1682);
+OFFSET_ASSERT(fldAreaParam, drawFlags, 2380);
 
-struct fldAreaParam_tag
+/// Size 0x18.
+typedef struct fldDrawListItem_tag
 {
-    u8 unk0[1];
-    u8 flags;
-    u8 unk2[8];
-    s16 rowDelta;
-    s16 rowBase;
-    u8 unke[346];
-    s64 pFlags;
-    u8 unk170[1240];
-    s64 pPanel;
-    s64 pStampPanel;
-    s64 pSprite;
-    u8 unk660[48];
-    s16 panelId;
-    u8 unk692[698];
-    s32 drawFlags;
-};
-SIZE_ASSERT(fldAreaParam_tag, 2384);
-OFFSET_ASSERT(fldAreaParam_tag, unk0, 0);
-OFFSET_ASSERT(fldAreaParam_tag, flags, 1);
-OFFSET_ASSERT(fldAreaParam_tag, unk2, 2);
-OFFSET_ASSERT(fldAreaParam_tag, rowDelta, 10);
-OFFSET_ASSERT(fldAreaParam_tag, rowBase, 12);
-OFFSET_ASSERT(fldAreaParam_tag, unke, 14);
-OFFSET_ASSERT(fldAreaParam_tag, pFlags, 360);
-OFFSET_ASSERT(fldAreaParam_tag, unk170, 368);
-OFFSET_ASSERT(fldAreaParam_tag, pPanel, 1608);
-OFFSET_ASSERT(fldAreaParam_tag, pStampPanel, 1616);
-OFFSET_ASSERT(fldAreaParam_tag, pSprite, 1624);
-OFFSET_ASSERT(fldAreaParam_tag, unk660, 1632);
-OFFSET_ASSERT(fldAreaParam_tag, panelId, 1680);
-OFFSET_ASSERT(fldAreaParam_tag, unk692, 1682);
-OFFSET_ASSERT(fldAreaParam_tag, drawFlags, 2380);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fldDrawListItem;
+SIZE_ASSERT(fldDrawListItem, 24);
+OFFSET_ASSERT(fldDrawListItem, unk0, 0);
+OFFSET_ASSERT(fldDrawListItem, unk10, 16);
 
-struct fldDrawListItem_tag
+/// Size 0x8.
+typedef struct fldDrawListItems_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fldDrawListItem_tag, 24);
-OFFSET_ASSERT(fldDrawListItem_tag, unk0, 0);
-OFFSET_ASSERT(fldDrawListItem_tag, unk10, 16);
+    fldDrawListItem *unk0; ///< 0x0
+} fldDrawListItems;
+SIZE_ASSERT(fldDrawListItems, 8);
+OFFSET_ASSERT(fldDrawListItems, unk0, 0);
 
-struct fldDrawListItems_tag
+/// Size 0x60.
+typedef struct fldDrawList_tag
 {
-    fldDrawListItem_tag *unk0;
-};
-SIZE_ASSERT(fldDrawListItems_tag, 8);
-OFFSET_ASSERT(fldDrawListItems_tag, unk0, 0);
+    u8 unk0[8]; ///< 0x0
+    fldDrawListItems *pItems; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 pRefFirst; ///< 0x30
+    s64 pRefSecond; ///< 0x38
+    s64 pSelectItems; ///< 0x40
+    fldRefEntryObject *pEntryObj; ///< 0x48
+    fldRefEntryList *pEntryList; ///< 0x50
+    s16 listKind; ///< 0x58
+    u8 pad_5a[6]; ///< 0x5A
+} fldDrawList;
+SIZE_ASSERT(fldDrawList, 96);
+OFFSET_ASSERT(fldDrawList, unk0, 0);
+OFFSET_ASSERT(fldDrawList, pItems, 8);
+OFFSET_ASSERT(fldDrawList, unk10, 16);
+OFFSET_ASSERT(fldDrawList, unk18, 24);
+OFFSET_ASSERT(fldDrawList, unk20, 32);
+OFFSET_ASSERT(fldDrawList, unk28, 40);
+OFFSET_ASSERT(fldDrawList, pRefFirst, 48);
+OFFSET_ASSERT(fldDrawList, pRefSecond, 56);
+OFFSET_ASSERT(fldDrawList, pSelectItems, 64);
+OFFSET_ASSERT(fldDrawList, pEntryObj, 72);
+OFFSET_ASSERT(fldDrawList, pEntryList, 80);
+OFFSET_ASSERT(fldDrawList, listKind, 88);
 
-struct fldDrawList_tag
+/// Size 0x1FA0.
+typedef struct fldMypalaceDrawParam_tag
 {
-    u8 unk0[8];
-    fldDrawListItems_tag *pItems;
-    s64 unk10;
-    s64 unk18;
-    u8 unk20[8];
-    s64 unk28;
-    s64 pRefFirst;
-    s64 pRefSecond;
-    s64 pSelectItems;
-    fldRefEntryObject_tag *pEntryObj;
-    fldRefEntryList_tag *pEntryList;
-    s16 listKind;
-    u8 pad_5a[6];
-};
-SIZE_ASSERT(fldDrawList_tag, 96);
-OFFSET_ASSERT(fldDrawList_tag, unk0, 0);
-OFFSET_ASSERT(fldDrawList_tag, pItems, 8);
-OFFSET_ASSERT(fldDrawList_tag, unk10, 16);
-OFFSET_ASSERT(fldDrawList_tag, unk18, 24);
-OFFSET_ASSERT(fldDrawList_tag, unk20, 32);
-OFFSET_ASSERT(fldDrawList_tag, unk28, 40);
-OFFSET_ASSERT(fldDrawList_tag, pRefFirst, 48);
-OFFSET_ASSERT(fldDrawList_tag, pRefSecond, 56);
-OFFSET_ASSERT(fldDrawList_tag, pSelectItems, 64);
-OFFSET_ASSERT(fldDrawList_tag, pEntryObj, 72);
-OFFSET_ASSERT(fldDrawList_tag, pEntryList, 80);
-OFFSET_ASSERT(fldDrawList_tag, listKind, 88);
+    u8 unk0[6320]; ///< 0x0
+    s32 drawMode; ///< 0x18B0
+    u8 unk18b4[4]; ///< 0x18B4
+    f32 fromX; ///< 0x18B8
+    f32 fromY; ///< 0x18BC
+    f32 fromZ; ///< 0x18C0
+    f32 fromW; ///< 0x18C4
+    f32 toX; ///< 0x18C8
+    f32 toY; ///< 0x18CC
+    f32 toZ; ///< 0x18D0
+    s32 easeMode; ///< 0x18D4
+    u8 unk18d8[40]; ///< 0x18D8
+    s32 baseMode; ///< 0x1900
+    u8 unk1904[4]; ///< 0x1904
+    f32 baseX; ///< 0x1908
+    f32 baseY; ///< 0x190C
+    f32 baseZ; ///< 0x1910
+    f32 baseW; ///< 0x1914
+    f32 offX; ///< 0x1918
+    f32 offY; ///< 0x191C
+    f32 offZ; ///< 0x1920
+    u8 unk1924[52]; ///< 0x1924
+    f32 rangeMinX; ///< 0x1958
+    f32 rangeMinY; ///< 0x195C
+    f32 cenX; ///< 0x1960
+    f32 cenY; ///< 0x1964
+    f32 rangeMaxX; ///< 0x1968
+    f32 rangeMaxY; ///< 0x196C
+    f32 cenZ; ///< 0x1970
+    u8 unk1974[12]; ///< 0x1974
+    f32 boxMinX; ///< 0x1980
+    f32 boxMinY; ///< 0x1984
+    f32 boxCenX; ///< 0x1988
+    f32 boxCenY; ///< 0x198C
+    f32 boxMaxX; ///< 0x1990
+    f32 boxMaxY; ///< 0x1994
+    f32 boxCenZ; ///< 0x1998
+    u8 unk199c[12]; ///< 0x199C
+    f32 dimMinX; ///< 0x19A8
+    f32 dimMinY; ///< 0x19AC
+    f32 dimX; ///< 0x19B0
+    f32 dimY; ///< 0x19B4
+    f32 dimMaxX; ///< 0x19B8
+    f32 dimMaxY; ///< 0x19BC
+    f32 dimZ; ///< 0x19C0
+    u8 unk19c4[812]; ///< 0x19C4
+    f32 lerpFromX; ///< 0x1CF0
+    f32 lerpFromY; ///< 0x1CF4
+    u8 unk1cf8[16]; ///< 0x1CF8
+    f32 alpha; ///< 0x1D08
+    u8 unk1d0c[652]; ///< 0x1D0C
+    f32 lerpToX; ///< 0x1F98
+    f32 lerpToY; ///< 0x1F9C
+} fldMypalaceDrawParam;
+SIZE_ASSERT(fldMypalaceDrawParam, 8096);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk0, 0);
+OFFSET_ASSERT(fldMypalaceDrawParam, drawMode, 6320);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk18b4, 6324);
+OFFSET_ASSERT(fldMypalaceDrawParam, fromX, 6328);
+OFFSET_ASSERT(fldMypalaceDrawParam, fromY, 6332);
+OFFSET_ASSERT(fldMypalaceDrawParam, fromZ, 6336);
+OFFSET_ASSERT(fldMypalaceDrawParam, fromW, 6340);
+OFFSET_ASSERT(fldMypalaceDrawParam, toX, 6344);
+OFFSET_ASSERT(fldMypalaceDrawParam, toY, 6348);
+OFFSET_ASSERT(fldMypalaceDrawParam, toZ, 6352);
+OFFSET_ASSERT(fldMypalaceDrawParam, easeMode, 6356);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk18d8, 6360);
+OFFSET_ASSERT(fldMypalaceDrawParam, baseMode, 6400);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk1904, 6404);
+OFFSET_ASSERT(fldMypalaceDrawParam, baseX, 6408);
+OFFSET_ASSERT(fldMypalaceDrawParam, baseY, 6412);
+OFFSET_ASSERT(fldMypalaceDrawParam, baseZ, 6416);
+OFFSET_ASSERT(fldMypalaceDrawParam, baseW, 6420);
+OFFSET_ASSERT(fldMypalaceDrawParam, offX, 6424);
+OFFSET_ASSERT(fldMypalaceDrawParam, offY, 6428);
+OFFSET_ASSERT(fldMypalaceDrawParam, offZ, 6432);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk1924, 6436);
+OFFSET_ASSERT(fldMypalaceDrawParam, rangeMinX, 6488);
+OFFSET_ASSERT(fldMypalaceDrawParam, rangeMinY, 6492);
+OFFSET_ASSERT(fldMypalaceDrawParam, cenX, 6496);
+OFFSET_ASSERT(fldMypalaceDrawParam, cenY, 6500);
+OFFSET_ASSERT(fldMypalaceDrawParam, rangeMaxX, 6504);
+OFFSET_ASSERT(fldMypalaceDrawParam, rangeMaxY, 6508);
+OFFSET_ASSERT(fldMypalaceDrawParam, cenZ, 6512);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk1974, 6516);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxMinX, 6528);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxMinY, 6532);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxCenX, 6536);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxCenY, 6540);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxMaxX, 6544);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxMaxY, 6548);
+OFFSET_ASSERT(fldMypalaceDrawParam, boxCenZ, 6552);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk199c, 6556);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimMinX, 6568);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimMinY, 6572);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimX, 6576);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimY, 6580);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimMaxX, 6584);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimMaxY, 6588);
+OFFSET_ASSERT(fldMypalaceDrawParam, dimZ, 6592);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk19c4, 6596);
+OFFSET_ASSERT(fldMypalaceDrawParam, lerpFromX, 7408);
+OFFSET_ASSERT(fldMypalaceDrawParam, lerpFromY, 7412);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk1cf8, 7416);
+OFFSET_ASSERT(fldMypalaceDrawParam, alpha, 7432);
+OFFSET_ASSERT(fldMypalaceDrawParam, unk1d0c, 7436);
+OFFSET_ASSERT(fldMypalaceDrawParam, lerpToX, 8088);
+OFFSET_ASSERT(fldMypalaceDrawParam, lerpToY, 8092);
 
-struct fldMypalaceDrawParam_tag
+/// Size 0x658.
+typedef struct fldMypalaceDrawView_tag
 {
-    u8 unk0[6320];
-    s32 drawMode;
-    u8 unk18b4[4];
-    f32 fromX;
-    f32 fromY;
-    f32 fromZ;
-    f32 fromW;
-    f32 toX;
-    f32 toY;
-    f32 toZ;
-    s32 easeMode;
-    u8 unk18d8[40];
-    s32 baseMode;
-    u8 unk1904[4];
-    f32 baseX;
-    f32 baseY;
-    f32 baseZ;
-    f32 baseW;
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk1924[52];
-    f32 rangeMinX;
-    f32 rangeMinY;
-    f32 cenX;
-    f32 cenY;
-    f32 rangeMaxX;
-    f32 rangeMaxY;
-    f32 cenZ;
-    u8 unk1974[12];
-    f32 boxMinX;
-    f32 boxMinY;
-    f32 boxCenX;
-    f32 boxCenY;
-    f32 boxMaxX;
-    f32 boxMaxY;
-    f32 boxCenZ;
-    u8 unk199c[12];
-    f32 dimMinX;
-    f32 dimMinY;
-    f32 dimX;
-    f32 dimY;
-    f32 dimMaxX;
-    f32 dimMaxY;
-    f32 dimZ;
-    u8 unk19c4[812];
-    f32 lerpFromX;
-    f32 lerpFromY;
-    u8 unk1cf8[16];
-    f32 alpha;
-    u8 unk1d0c[652];
-    f32 lerpToX;
-    f32 lerpToY;
-};
-SIZE_ASSERT(fldMypalaceDrawParam_tag, 8096);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, drawMode, 6320);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk18b4, 6324);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, fromX, 6328);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, fromY, 6332);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, fromZ, 6336);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, fromW, 6340);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, toX, 6344);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, toY, 6348);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, toZ, 6352);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, easeMode, 6356);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk18d8, 6360);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, baseMode, 6400);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk1904, 6404);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, baseX, 6408);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, baseY, 6412);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, baseZ, 6416);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, baseW, 6420);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, offX, 6424);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, offY, 6428);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, offZ, 6432);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk1924, 6436);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, rangeMinX, 6488);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, rangeMinY, 6492);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, cenX, 6496);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, cenY, 6500);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, rangeMaxX, 6504);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, rangeMaxY, 6508);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, cenZ, 6512);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk1974, 6516);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxMinX, 6528);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxMinY, 6532);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxCenX, 6536);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxCenY, 6540);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxMaxX, 6544);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxMaxY, 6548);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, boxCenZ, 6552);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk199c, 6556);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimMinX, 6568);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimMinY, 6572);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimX, 6576);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimY, 6580);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimMaxX, 6584);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimMaxY, 6588);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, dimZ, 6592);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk19c4, 6596);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, lerpFromX, 7408);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, lerpFromY, 7412);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk1cf8, 7416);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, alpha, 7432);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, unk1d0c, 7436);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, lerpToX, 8088);
-OFFSET_ASSERT(fldMypalaceDrawParam_tag, lerpToY, 8092);
+    u8 unk0[10]; ///< 0x0
+    s16 id; ///< 0xA
+    s16 index; ///< 0xC
+    u8 unke[298]; ///< 0xE
+    s64 pAnimEntry; ///< 0x138
+    u8 unk140[16]; ///< 0x140
+    s64 pAnimEntryAlt; ///< 0x150
+    u8 unk158[1272]; ///< 0x158
+    s64 pSprWork; ///< 0x650
+} fldMypalaceDrawView;
+SIZE_ASSERT(fldMypalaceDrawView, 1624);
+OFFSET_ASSERT(fldMypalaceDrawView, unk0, 0);
+OFFSET_ASSERT(fldMypalaceDrawView, id, 10);
+OFFSET_ASSERT(fldMypalaceDrawView, index, 12);
+OFFSET_ASSERT(fldMypalaceDrawView, unke, 14);
+OFFSET_ASSERT(fldMypalaceDrawView, pAnimEntry, 312);
+OFFSET_ASSERT(fldMypalaceDrawView, unk140, 320);
+OFFSET_ASSERT(fldMypalaceDrawView, pAnimEntryAlt, 336);
+OFFSET_ASSERT(fldMypalaceDrawView, unk158, 344);
+OFFSET_ASSERT(fldMypalaceDrawView, pSprWork, 1616);
 
-struct fldMypalaceDrawView_tag
+/// Size 0x1CA8.
+typedef struct fldMypalaceListParam_tag
 {
-    u8 unk0[10];
-    s16 id;
-    s16 index;
-    u8 unke[298];
-    s64 pAnimEntry;
-    u8 unk140[16];
-    s64 pAnimEntryAlt;
-    u8 unk158[1272];
-    s64 pSprWork;
-};
-SIZE_ASSERT(fldMypalaceDrawView_tag, 1624);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, id, 10);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, index, 12);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, unke, 14);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, pAnimEntry, 312);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, unk140, 320);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, pAnimEntryAlt, 336);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, unk158, 344);
-OFFSET_ASSERT(fldMypalaceDrawView_tag, pSprWork, 1616);
+    u8 unk0[5880]; ///< 0x0
+    s32 listMode; ///< 0x16F8
+    u8 unk16fc[4]; ///< 0x16FC
+    f32 startX; ///< 0x1700
+    f32 startY; ///< 0x1704
+    f32 scaleX; ///< 0x1708
+    f32 scaleY; ///< 0x170C
+    f32 endX; ///< 0x1710
+    f32 endY; ///< 0x1714
+    f32 offsetZ; ///< 0x1718
+    s32 color; ///< 0x171C
+    u8 unk1720[1248]; ///< 0x1720
+    f32 clipX; ///< 0x1C00
+    f32 clipY; ///< 0x1C04
+    u8 unk1c08[60]; ///< 0x1C08
+    s32 subColor; ///< 0x1C44
+    u8 unk1c48[8]; ///< 0x1C48
+    f32 innerX; ///< 0x1C50
+    f32 innerY; ///< 0x1C54
+    u8 unk1c58[32]; ///< 0x1C58
+    f32 lineX; ///< 0x1C78
+    f32 lineY; ///< 0x1C7C
+    u8 unk1c80[32]; ///< 0x1C80
+    f32 tailX; ///< 0x1CA0
+    f32 tailY; ///< 0x1CA4
+} fldMypalaceListParam;
+SIZE_ASSERT(fldMypalaceListParam, 7336);
+OFFSET_ASSERT(fldMypalaceListParam, unk0, 0);
+OFFSET_ASSERT(fldMypalaceListParam, listMode, 5880);
+OFFSET_ASSERT(fldMypalaceListParam, unk16fc, 5884);
+OFFSET_ASSERT(fldMypalaceListParam, startX, 5888);
+OFFSET_ASSERT(fldMypalaceListParam, startY, 5892);
+OFFSET_ASSERT(fldMypalaceListParam, scaleX, 5896);
+OFFSET_ASSERT(fldMypalaceListParam, scaleY, 5900);
+OFFSET_ASSERT(fldMypalaceListParam, endX, 5904);
+OFFSET_ASSERT(fldMypalaceListParam, endY, 5908);
+OFFSET_ASSERT(fldMypalaceListParam, offsetZ, 5912);
+OFFSET_ASSERT(fldMypalaceListParam, color, 5916);
+OFFSET_ASSERT(fldMypalaceListParam, unk1720, 5920);
+OFFSET_ASSERT(fldMypalaceListParam, clipX, 7168);
+OFFSET_ASSERT(fldMypalaceListParam, clipY, 7172);
+OFFSET_ASSERT(fldMypalaceListParam, unk1c08, 7176);
+OFFSET_ASSERT(fldMypalaceListParam, subColor, 7236);
+OFFSET_ASSERT(fldMypalaceListParam, unk1c48, 7240);
+OFFSET_ASSERT(fldMypalaceListParam, innerX, 7248);
+OFFSET_ASSERT(fldMypalaceListParam, innerY, 7252);
+OFFSET_ASSERT(fldMypalaceListParam, unk1c58, 7256);
+OFFSET_ASSERT(fldMypalaceListParam, lineX, 7288);
+OFFSET_ASSERT(fldMypalaceListParam, lineY, 7292);
+OFFSET_ASSERT(fldMypalaceListParam, unk1c80, 7296);
+OFFSET_ASSERT(fldMypalaceListParam, tailX, 7328);
+OFFSET_ASSERT(fldMypalaceListParam, tailY, 7332);
 
-struct fldMypalaceListParam_tag
+/// Size 0x6F8.
+typedef struct fldMypalaceListView_tag
 {
-    u8 unk0[5880];
-    s32 listMode;
-    u8 unk16fc[4];
-    f32 startX;
-    f32 startY;
-    f32 scaleX;
-    f32 scaleY;
-    f32 endX;
-    f32 endY;
-    f32 offsetZ;
-    s32 color;
-    u8 unk1720[1248];
-    f32 clipX;
-    f32 clipY;
-    u8 unk1c08[60];
-    s32 subColor;
-    u8 unk1c48[8];
-    f32 innerX;
-    f32 innerY;
-    u8 unk1c58[32];
-    f32 lineX;
-    f32 lineY;
-    u8 unk1c80[32];
-    f32 tailX;
-    f32 tailY;
-};
-SIZE_ASSERT(fldMypalaceListParam_tag, 7336);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceListParam_tag, listMode, 5880);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk16fc, 5884);
-OFFSET_ASSERT(fldMypalaceListParam_tag, startX, 5888);
-OFFSET_ASSERT(fldMypalaceListParam_tag, startY, 5892);
-OFFSET_ASSERT(fldMypalaceListParam_tag, scaleX, 5896);
-OFFSET_ASSERT(fldMypalaceListParam_tag, scaleY, 5900);
-OFFSET_ASSERT(fldMypalaceListParam_tag, endX, 5904);
-OFFSET_ASSERT(fldMypalaceListParam_tag, endY, 5908);
-OFFSET_ASSERT(fldMypalaceListParam_tag, offsetZ, 5912);
-OFFSET_ASSERT(fldMypalaceListParam_tag, color, 5916);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk1720, 5920);
-OFFSET_ASSERT(fldMypalaceListParam_tag, clipX, 7168);
-OFFSET_ASSERT(fldMypalaceListParam_tag, clipY, 7172);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk1c08, 7176);
-OFFSET_ASSERT(fldMypalaceListParam_tag, subColor, 7236);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk1c48, 7240);
-OFFSET_ASSERT(fldMypalaceListParam_tag, innerX, 7248);
-OFFSET_ASSERT(fldMypalaceListParam_tag, innerY, 7252);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk1c58, 7256);
-OFFSET_ASSERT(fldMypalaceListParam_tag, lineX, 7288);
-OFFSET_ASSERT(fldMypalaceListParam_tag, lineY, 7292);
-OFFSET_ASSERT(fldMypalaceListParam_tag, unk1c80, 7296);
-OFFSET_ASSERT(fldMypalaceListParam_tag, tailX, 7328);
-OFFSET_ASSERT(fldMypalaceListParam_tag, tailY, 7332);
+    u8 unk0[8]; ///< 0x0
+    s16 itemNum; ///< 0x8
+    u8 unka[102]; ///< 0xA
+    s64 pAnimEntryA; ///< 0x70
+    s64 pAnimEntryB; ///< 0x78
+    s64 pAnimEntryC; ///< 0x80
+    s64 pAnimEntryD; ///< 0x88
+    u8 unk90[8]; ///< 0x90
+    s64 pAnimEntryE; ///< 0x98
+    u8 unka0[1464]; ///< 0xA0
+    s64 pListParam; ///< 0x658
+    u8 unk660[84]; ///< 0x660
+    f32 posX; ///< 0x6B4
+    f32 posY; ///< 0x6B8
+    f32 posZ; ///< 0x6BC
+    f32 scaleX; ///< 0x6C0
+    f32 scaleY; ///< 0x6C4
+    f32 scaleZ; ///< 0x6C8
+    f32 speedX; ///< 0x6CC
+    f32 speedY; ///< 0x6D0
+    f32 quadUv; ///< 0x6D4
+    f32 unk6d8; ///< 0x6D8
+    f32 unk6dc; ///< 0x6DC
+    f32 unk6e0; ///< 0x6E0
+    f32 unk6e4; ///< 0x6E4
+    f32 unk6e8; ///< 0x6E8
+    f32 unk6ec; ///< 0x6EC
+    f32 unk6f0; ///< 0x6F0
+    s32 quadParam; ///< 0x6F4
+} fldMypalaceListView;
+SIZE_ASSERT(fldMypalaceListView, 1784);
+OFFSET_ASSERT(fldMypalaceListView, unk0, 0);
+OFFSET_ASSERT(fldMypalaceListView, itemNum, 8);
+OFFSET_ASSERT(fldMypalaceListView, unka, 10);
+OFFSET_ASSERT(fldMypalaceListView, pAnimEntryA, 112);
+OFFSET_ASSERT(fldMypalaceListView, pAnimEntryB, 120);
+OFFSET_ASSERT(fldMypalaceListView, pAnimEntryC, 128);
+OFFSET_ASSERT(fldMypalaceListView, pAnimEntryD, 136);
+OFFSET_ASSERT(fldMypalaceListView, unk90, 144);
+OFFSET_ASSERT(fldMypalaceListView, pAnimEntryE, 152);
+OFFSET_ASSERT(fldMypalaceListView, unka0, 160);
+OFFSET_ASSERT(fldMypalaceListView, pListParam, 1624);
+OFFSET_ASSERT(fldMypalaceListView, unk660, 1632);
+OFFSET_ASSERT(fldMypalaceListView, posX, 1716);
+OFFSET_ASSERT(fldMypalaceListView, posY, 1720);
+OFFSET_ASSERT(fldMypalaceListView, posZ, 1724);
+OFFSET_ASSERT(fldMypalaceListView, scaleX, 1728);
+OFFSET_ASSERT(fldMypalaceListView, scaleY, 1732);
+OFFSET_ASSERT(fldMypalaceListView, scaleZ, 1736);
+OFFSET_ASSERT(fldMypalaceListView, speedX, 1740);
+OFFSET_ASSERT(fldMypalaceListView, speedY, 1744);
+OFFSET_ASSERT(fldMypalaceListView, quadUv, 1748);
+OFFSET_ASSERT(fldMypalaceListView, unk6d8, 1752);
+OFFSET_ASSERT(fldMypalaceListView, unk6dc, 1756);
+OFFSET_ASSERT(fldMypalaceListView, unk6e0, 1760);
+OFFSET_ASSERT(fldMypalaceListView, unk6e4, 1764);
+OFFSET_ASSERT(fldMypalaceListView, unk6e8, 1768);
+OFFSET_ASSERT(fldMypalaceListView, unk6ec, 1772);
+OFFSET_ASSERT(fldMypalaceListView, unk6f0, 1776);
+OFFSET_ASSERT(fldMypalaceListView, quadParam, 1780);
 
-struct fldMypalaceListView_tag
+/// Size 0x20.
+typedef struct fldMypalaceMenuField_tag
 {
-    u8 unk0[8];
-    s16 itemNum;
-    u8 unka[102];
-    s64 pAnimEntryA;
-    s64 pAnimEntryB;
-    s64 pAnimEntryC;
-    s64 pAnimEntryD;
-    u8 unk90[8];
-    s64 pAnimEntryE;
-    u8 unka0[1464];
-    s64 pListParam;
-    u8 unk660[84];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    f32 speedX;
-    f32 speedY;
-    f32 quadUv;
-    f32 unk6d8;
-    f32 unk6dc;
-    f32 unk6e0;
-    f32 unk6e4;
-    f32 unk6e8;
-    f32 unk6ec;
-    f32 unk6f0;
-    s32 quadParam;
-};
-SIZE_ASSERT(fldMypalaceListView_tag, 1784);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceListView_tag, itemNum, 8);
-OFFSET_ASSERT(fldMypalaceListView_tag, unka, 10);
-OFFSET_ASSERT(fldMypalaceListView_tag, pAnimEntryA, 112);
-OFFSET_ASSERT(fldMypalaceListView_tag, pAnimEntryB, 120);
-OFFSET_ASSERT(fldMypalaceListView_tag, pAnimEntryC, 128);
-OFFSET_ASSERT(fldMypalaceListView_tag, pAnimEntryD, 136);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk90, 144);
-OFFSET_ASSERT(fldMypalaceListView_tag, pAnimEntryE, 152);
-OFFSET_ASSERT(fldMypalaceListView_tag, unka0, 160);
-OFFSET_ASSERT(fldMypalaceListView_tag, pListParam, 1624);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk660, 1632);
-OFFSET_ASSERT(fldMypalaceListView_tag, posX, 1716);
-OFFSET_ASSERT(fldMypalaceListView_tag, posY, 1720);
-OFFSET_ASSERT(fldMypalaceListView_tag, posZ, 1724);
-OFFSET_ASSERT(fldMypalaceListView_tag, scaleX, 1728);
-OFFSET_ASSERT(fldMypalaceListView_tag, scaleY, 1732);
-OFFSET_ASSERT(fldMypalaceListView_tag, scaleZ, 1736);
-OFFSET_ASSERT(fldMypalaceListView_tag, speedX, 1740);
-OFFSET_ASSERT(fldMypalaceListView_tag, speedY, 1744);
-OFFSET_ASSERT(fldMypalaceListView_tag, quadUv, 1748);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6d8, 1752);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6dc, 1756);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6e0, 1760);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6e4, 1764);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6e8, 1768);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6ec, 1772);
-OFFSET_ASSERT(fldMypalaceListView_tag, unk6f0, 1776);
-OFFSET_ASSERT(fldMypalaceListView_tag, quadParam, 1780);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldMypalaceMenuField;
+SIZE_ASSERT(fldMypalaceMenuField, 32);
+OFFSET_ASSERT(fldMypalaceMenuField, unk0, 0);
+OFFSET_ASSERT(fldMypalaceMenuField, unk18, 24);
 
-struct fldMypalaceMenuField_tag
+/// Size 0x8.
+typedef struct fldMypalaceMenuFields_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldMypalaceMenuField_tag, 32);
-OFFSET_ASSERT(fldMypalaceMenuField_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceMenuField_tag, unk18, 24);
+    fldMypalaceMenuField *unk0; ///< 0x0
+} fldMypalaceMenuFields;
+SIZE_ASSERT(fldMypalaceMenuFields, 8);
+OFFSET_ASSERT(fldMypalaceMenuFields, unk0, 0);
 
-struct fldMypalaceMenuFields_tag
+/// Size 0x20.
+typedef struct fldMypalaceMenuOwnerSlot_tag
 {
-    fldMypalaceMenuField_tag *unk0;
-};
-SIZE_ASSERT(fldMypalaceMenuFields_tag, 8);
-OFFSET_ASSERT(fldMypalaceMenuFields_tag, unk0, 0);
+    u8 unk0[24]; ///< 0x0
+    s64 pUpdateFunc; ///< 0x18
+} fldMypalaceMenuOwnerSlot;
+SIZE_ASSERT(fldMypalaceMenuOwnerSlot, 32);
+OFFSET_ASSERT(fldMypalaceMenuOwnerSlot, unk0, 0);
+OFFSET_ASSERT(fldMypalaceMenuOwnerSlot, pUpdateFunc, 24);
 
-struct fldMypalaceMenuOwnerSlot_tag
+/// Size 0x20.
+typedef struct fldMypalaceSoundViewerOwnerSlot_tag
 {
-    u8 unk0[24];
-    s64 pUpdateFunc;
-};
-SIZE_ASSERT(fldMypalaceMenuOwnerSlot_tag, 32);
-OFFSET_ASSERT(fldMypalaceMenuOwnerSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceMenuOwnerSlot_tag, pUpdateFunc, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldMypalaceSoundViewerOwnerSlot;
+SIZE_ASSERT(fldMypalaceSoundViewerOwnerSlot, 32);
+OFFSET_ASSERT(fldMypalaceSoundViewerOwnerSlot, unk0, 0);
+OFFSET_ASSERT(fldMypalaceSoundViewerOwnerSlot, unk18, 24);
 
-struct fldMypalaceSoundViewerOwnerSlot_tag
+/// Size 0x660.
+typedef struct fldMypalaceSoundViewerParam_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldMypalaceSoundViewerOwnerSlot_tag, 32);
-OFFSET_ASSERT(fldMypalaceSoundViewerOwnerSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceSoundViewerOwnerSlot_tag, unk18, 24);
+    u8 unk0[1]; ///< 0x0
+    u8 flags; ///< 0x1
+    u8 unk2[1606]; ///< 0x2
+    s64 pBuf; ///< 0x648
+    u8 unk650[8]; ///< 0x650
+    s64 pBank; ///< 0x658
+} fldMypalaceSoundViewerParam;
+SIZE_ASSERT(fldMypalaceSoundViewerParam, 1632);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, unk0, 0);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, flags, 1);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, unk2, 2);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, pBuf, 1608);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, unk650, 1616);
+OFFSET_ASSERT(fldMypalaceSoundViewerParam, pBank, 1624);
 
-struct fldMypalaceSoundViewerParam_tag
+/// Size 0x10.
+typedef struct fldMypalaceSoundViewerPlayerSlot_tag
 {
-    u8 unk0[1];
-    u8 flags;
-    u8 unk2[1606];
-    s64 pBuf;
-    u8 unk650[8];
-    s64 pBank;
-};
-SIZE_ASSERT(fldMypalaceSoundViewerParam_tag, 1632);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, flags, 1);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, unk2, 2);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, pBuf, 1608);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, unk650, 1616);
-OFFSET_ASSERT(fldMypalaceSoundViewerParam_tag, pBank, 1624);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldMypalaceSoundViewerPlayerSlot;
+SIZE_ASSERT(fldMypalaceSoundViewerPlayerSlot, 16);
+OFFSET_ASSERT(fldMypalaceSoundViewerPlayerSlot, unk0, 0);
+OFFSET_ASSERT(fldMypalaceSoundViewerPlayerSlot, unk8, 8);
 
-struct fldMypalaceSoundViewerPlayerSlot_tag
+/// Size 0x20.
+typedef struct fldMypalaceSoundViewer_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldMypalaceSoundViewerPlayerSlot_tag, 16);
-OFFSET_ASSERT(fldMypalaceSoundViewerPlayerSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldMypalaceSoundViewerPlayerSlot_tag, unk8, 8);
+    s64 slotId; ///< 0x0
+    royalMypalaceSoundViewerOwner *pOwner; ///< 0x8
+    s64 soundId; ///< 0x10
+    royalMypalaceSoundViewerPlayer *pPlayer; ///< 0x18
+} fldMypalaceSoundViewer;
+SIZE_ASSERT(fldMypalaceSoundViewer, 32);
+OFFSET_ASSERT(fldMypalaceSoundViewer, slotId, 0);
+OFFSET_ASSERT(fldMypalaceSoundViewer, pOwner, 8);
+OFFSET_ASSERT(fldMypalaceSoundViewer, soundId, 16);
+OFFSET_ASSERT(fldMypalaceSoundViewer, pPlayer, 24);
 
-struct fldMypalaceSoundViewer_tag
+/// Size 0x6B0.
+typedef struct fldMypalaceView_tag
 {
-    s64 slotId;
-    royalMypalaceSoundViewerOwner_tag *pOwner;
-    s64 soundId;
-    royalMypalaceSoundViewerPlayer_tag *pPlayer;
-};
-SIZE_ASSERT(fldMypalaceSoundViewer_tag, 32);
-OFFSET_ASSERT(fldMypalaceSoundViewer_tag, slotId, 0);
-OFFSET_ASSERT(fldMypalaceSoundViewer_tag, pOwner, 8);
-OFFSET_ASSERT(fldMypalaceSoundViewer_tag, soundId, 16);
-OFFSET_ASSERT(fldMypalaceSoundViewer_tag, pPlayer, 24);
+    s16 flags; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s16 mode; ///< 0x6
+    u8 unk8[6]; ///< 0x8
+    s16 cursor; ///< 0xE
+    u8 unk10[8]; ///< 0x10
+    s64 pIds; ///< 0x18
+    s64 pRotation; ///< 0x20
+    s64 pAnimIcon; ///< 0x28
+    s64 pAnimBg; ///< 0x30
+    s64 pAnimCursor; ///< 0x38
+    s64 pAnimBtn; ///< 0x40
+    s64 pAnimLabel; ///< 0x48
+    s64 pAnimFrame; ///< 0x50
+    s64 pAnimTitle; ///< 0x58
+    s64 pAnimHelp; ///< 0x60
+    s64 pAnimDesc; ///< 0x68
+    s64 pAnimSub; ///< 0x70
+    s64 pAnimList; ///< 0x78
+    s64 pAnimScroll; ///< 0x80
+    s64 pAnimFade; ///< 0x88
+    s64 pAnimGlow; ///< 0x90
+    u8 unk98[8]; ///< 0x98
+    s64 pAnimPop; ///< 0xA0
+    s64 pAnimPush; ///< 0xA8
+    s64 pAnimSlide; ///< 0xB0
+    s64 pAnimRoll; ///< 0xB8
+    s64 pAnimWave; ///< 0xC0
+    s64 pAnimSpin; ///< 0xC8
+    s64 pAnimBlink; ///< 0xD0
+    s64 pAnimPulse; ///< 0xD8
+    s64 pAnimShake; ///< 0xE0
+    s64 pAnimSettle; ///< 0xE8
+    s64 pAnimBounce; ///< 0xF0
+    s64 pAnimZoom; ///< 0xF8
+    s64 pAnimPan; ///< 0x100
+    s64 pAnimTilt; ///< 0x108
+    s64 pAnimReveal; ///< 0x110
+    s64 pAnimHide; ///< 0x118
+    s64 pAnimEcho; ///< 0x120
+    s64 pAnimTrail; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    s64 pAnimFlip; ///< 0x138
+    s64 pAnimMorph; ///< 0x140
+    s64 pAnimStretch; ///< 0x148
+    u8 unk150[8]; ///< 0x150
+    s64 pAnimDrop; ///< 0x158
+    s64 pAnimLift; ///< 0x160
+    s64 pAnimGlint; ///< 0x168
+    u8 unk170[1224]; ///< 0x170
+    s16 count; ///< 0x638
+    u8 unk63a[6]; ///< 0x63A
+    s64 pEntries; ///< 0x640
+    u8 unk648[16]; ///< 0x648
+    s64 pIconPos; ///< 0x658
+    s64 numIcons; ///< 0x660
+    s64 pIconRes; ///< 0x668
+    s64 pBgRes; ///< 0x670
+    s64 pTextRes; ///< 0x678
+    s64 pBtnRes; ///< 0x680
+    s64 pExtraRes; ///< 0x688
+    s16 selIdx; ///< 0x690
+    u8 unk692[2]; ///< 0x692
+    u8 dofEnabled; ///< 0x694
+    u8 unk695[3]; ///< 0x695
+    f32 dofNearStart; ///< 0x698
+    f32 dofNearEnd; ///< 0x69C
+    f32 dofFarStart; ///< 0x6A0
+    f32 dofFarEnd; ///< 0x6A4
+    f32 dofBlurScale; ///< 0x6A8
+    u8 pad_6ac[4]; ///< 0x6AC
+} fldMypalaceView;
+SIZE_ASSERT(fldMypalaceView, 1712);
+OFFSET_ASSERT(fldMypalaceView, flags, 0);
+OFFSET_ASSERT(fldMypalaceView, unk2, 2);
+OFFSET_ASSERT(fldMypalaceView, mode, 6);
+OFFSET_ASSERT(fldMypalaceView, unk8, 8);
+OFFSET_ASSERT(fldMypalaceView, cursor, 14);
+OFFSET_ASSERT(fldMypalaceView, unk10, 16);
+OFFSET_ASSERT(fldMypalaceView, pIds, 24);
+OFFSET_ASSERT(fldMypalaceView, pRotation, 32);
+OFFSET_ASSERT(fldMypalaceView, pAnimIcon, 40);
+OFFSET_ASSERT(fldMypalaceView, pAnimBg, 48);
+OFFSET_ASSERT(fldMypalaceView, pAnimCursor, 56);
+OFFSET_ASSERT(fldMypalaceView, pAnimBtn, 64);
+OFFSET_ASSERT(fldMypalaceView, pAnimLabel, 72);
+OFFSET_ASSERT(fldMypalaceView, pAnimFrame, 80);
+OFFSET_ASSERT(fldMypalaceView, pAnimTitle, 88);
+OFFSET_ASSERT(fldMypalaceView, pAnimHelp, 96);
+OFFSET_ASSERT(fldMypalaceView, pAnimDesc, 104);
+OFFSET_ASSERT(fldMypalaceView, pAnimSub, 112);
+OFFSET_ASSERT(fldMypalaceView, pAnimList, 120);
+OFFSET_ASSERT(fldMypalaceView, pAnimScroll, 128);
+OFFSET_ASSERT(fldMypalaceView, pAnimFade, 136);
+OFFSET_ASSERT(fldMypalaceView, pAnimGlow, 144);
+OFFSET_ASSERT(fldMypalaceView, unk98, 152);
+OFFSET_ASSERT(fldMypalaceView, pAnimPop, 160);
+OFFSET_ASSERT(fldMypalaceView, pAnimPush, 168);
+OFFSET_ASSERT(fldMypalaceView, pAnimSlide, 176);
+OFFSET_ASSERT(fldMypalaceView, pAnimRoll, 184);
+OFFSET_ASSERT(fldMypalaceView, pAnimWave, 192);
+OFFSET_ASSERT(fldMypalaceView, pAnimSpin, 200);
+OFFSET_ASSERT(fldMypalaceView, pAnimBlink, 208);
+OFFSET_ASSERT(fldMypalaceView, pAnimPulse, 216);
+OFFSET_ASSERT(fldMypalaceView, pAnimShake, 224);
+OFFSET_ASSERT(fldMypalaceView, pAnimSettle, 232);
+OFFSET_ASSERT(fldMypalaceView, pAnimBounce, 240);
+OFFSET_ASSERT(fldMypalaceView, pAnimZoom, 248);
+OFFSET_ASSERT(fldMypalaceView, pAnimPan, 256);
+OFFSET_ASSERT(fldMypalaceView, pAnimTilt, 264);
+OFFSET_ASSERT(fldMypalaceView, pAnimReveal, 272);
+OFFSET_ASSERT(fldMypalaceView, pAnimHide, 280);
+OFFSET_ASSERT(fldMypalaceView, pAnimEcho, 288);
+OFFSET_ASSERT(fldMypalaceView, pAnimTrail, 296);
+OFFSET_ASSERT(fldMypalaceView, unk130, 304);
+OFFSET_ASSERT(fldMypalaceView, pAnimFlip, 312);
+OFFSET_ASSERT(fldMypalaceView, pAnimMorph, 320);
+OFFSET_ASSERT(fldMypalaceView, pAnimStretch, 328);
+OFFSET_ASSERT(fldMypalaceView, unk150, 336);
+OFFSET_ASSERT(fldMypalaceView, pAnimDrop, 344);
+OFFSET_ASSERT(fldMypalaceView, pAnimLift, 352);
+OFFSET_ASSERT(fldMypalaceView, pAnimGlint, 360);
+OFFSET_ASSERT(fldMypalaceView, unk170, 368);
+OFFSET_ASSERT(fldMypalaceView, count, 1592);
+OFFSET_ASSERT(fldMypalaceView, unk63a, 1594);
+OFFSET_ASSERT(fldMypalaceView, pEntries, 1600);
+OFFSET_ASSERT(fldMypalaceView, unk648, 1608);
+OFFSET_ASSERT(fldMypalaceView, pIconPos, 1624);
+OFFSET_ASSERT(fldMypalaceView, numIcons, 1632);
+OFFSET_ASSERT(fldMypalaceView, pIconRes, 1640);
+OFFSET_ASSERT(fldMypalaceView, pBgRes, 1648);
+OFFSET_ASSERT(fldMypalaceView, pTextRes, 1656);
+OFFSET_ASSERT(fldMypalaceView, pBtnRes, 1664);
+OFFSET_ASSERT(fldMypalaceView, pExtraRes, 1672);
+OFFSET_ASSERT(fldMypalaceView, selIdx, 1680);
+OFFSET_ASSERT(fldMypalaceView, unk692, 1682);
+OFFSET_ASSERT(fldMypalaceView, dofEnabled, 1684);
+OFFSET_ASSERT(fldMypalaceView, unk695, 1685);
+OFFSET_ASSERT(fldMypalaceView, dofNearStart, 1688);
+OFFSET_ASSERT(fldMypalaceView, dofNearEnd, 1692);
+OFFSET_ASSERT(fldMypalaceView, dofFarStart, 1696);
+OFFSET_ASSERT(fldMypalaceView, dofFarEnd, 1700);
+OFFSET_ASSERT(fldMypalaceView, dofBlurScale, 1704);
 
-struct fldMypalaceView_tag
+/// Size 0x8.
+typedef struct fldPanelBarWork_tag
 {
-    s16 flags;
-    u8 unk2[4];
-    s16 mode;
-    u8 unk8[6];
-    s16 cursor;
-    u8 unk10[8];
-    s64 pIds;
-    s64 pRotation;
-    s64 pAnimIcon;
-    s64 pAnimBg;
-    s64 pAnimCursor;
-    s64 pAnimBtn;
-    s64 pAnimLabel;
-    s64 pAnimFrame;
-    s64 pAnimTitle;
-    s64 pAnimHelp;
-    s64 pAnimDesc;
-    s64 pAnimSub;
-    s64 pAnimList;
-    s64 pAnimScroll;
-    s64 pAnimFade;
-    s64 pAnimGlow;
-    u8 unk98[8];
-    s64 pAnimPop;
-    s64 pAnimPush;
-    s64 pAnimSlide;
-    s64 pAnimRoll;
-    s64 pAnimWave;
-    s64 pAnimSpin;
-    s64 pAnimBlink;
-    s64 pAnimPulse;
-    s64 pAnimShake;
-    s64 pAnimSettle;
-    s64 pAnimBounce;
-    s64 pAnimZoom;
-    s64 pAnimPan;
-    s64 pAnimTilt;
-    s64 pAnimReveal;
-    s64 pAnimHide;
-    s64 pAnimEcho;
-    s64 pAnimTrail;
-    u8 unk130[8];
-    s64 pAnimFlip;
-    s64 pAnimMorph;
-    s64 pAnimStretch;
-    u8 unk150[8];
-    s64 pAnimDrop;
-    s64 pAnimLift;
-    s64 pAnimGlint;
-    u8 unk170[1224];
-    s16 count;
-    u8 unk63a[6];
-    s64 pEntries;
-    u8 unk648[16];
-    s64 pIconPos;
-    s64 numIcons;
-    s64 pIconRes;
-    s64 pBgRes;
-    s64 pTextRes;
-    s64 pBtnRes;
-    s64 pExtraRes;
-    s16 selIdx;
-    u8 unk692[2];
-    u8 dofEnabled;
-    u8 unk695[3];
-    f32 dofNearStart;
-    f32 dofNearEnd;
-    f32 dofFarStart;
-    f32 dofFarEnd;
-    f32 dofBlurScale;
-    u8 pad_6ac[4];
-};
-SIZE_ASSERT(fldMypalaceView_tag, 1712);
-OFFSET_ASSERT(fldMypalaceView_tag, flags, 0);
-OFFSET_ASSERT(fldMypalaceView_tag, unk2, 2);
-OFFSET_ASSERT(fldMypalaceView_tag, mode, 6);
-OFFSET_ASSERT(fldMypalaceView_tag, unk8, 8);
-OFFSET_ASSERT(fldMypalaceView_tag, cursor, 14);
-OFFSET_ASSERT(fldMypalaceView_tag, unk10, 16);
-OFFSET_ASSERT(fldMypalaceView_tag, pIds, 24);
-OFFSET_ASSERT(fldMypalaceView_tag, pRotation, 32);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimIcon, 40);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimBg, 48);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimCursor, 56);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimBtn, 64);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimLabel, 72);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimFrame, 80);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimTitle, 88);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimHelp, 96);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimDesc, 104);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimSub, 112);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimList, 120);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimScroll, 128);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimFade, 136);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimGlow, 144);
-OFFSET_ASSERT(fldMypalaceView_tag, unk98, 152);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimPop, 160);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimPush, 168);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimSlide, 176);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimRoll, 184);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimWave, 192);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimSpin, 200);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimBlink, 208);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimPulse, 216);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimShake, 224);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimSettle, 232);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimBounce, 240);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimZoom, 248);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimPan, 256);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimTilt, 264);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimReveal, 272);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimHide, 280);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimEcho, 288);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimTrail, 296);
-OFFSET_ASSERT(fldMypalaceView_tag, unk130, 304);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimFlip, 312);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimMorph, 320);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimStretch, 328);
-OFFSET_ASSERT(fldMypalaceView_tag, unk150, 336);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimDrop, 344);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimLift, 352);
-OFFSET_ASSERT(fldMypalaceView_tag, pAnimGlint, 360);
-OFFSET_ASSERT(fldMypalaceView_tag, unk170, 368);
-OFFSET_ASSERT(fldMypalaceView_tag, count, 1592);
-OFFSET_ASSERT(fldMypalaceView_tag, unk63a, 1594);
-OFFSET_ASSERT(fldMypalaceView_tag, pEntries, 1600);
-OFFSET_ASSERT(fldMypalaceView_tag, unk648, 1608);
-OFFSET_ASSERT(fldMypalaceView_tag, pIconPos, 1624);
-OFFSET_ASSERT(fldMypalaceView_tag, numIcons, 1632);
-OFFSET_ASSERT(fldMypalaceView_tag, pIconRes, 1640);
-OFFSET_ASSERT(fldMypalaceView_tag, pBgRes, 1648);
-OFFSET_ASSERT(fldMypalaceView_tag, pTextRes, 1656);
-OFFSET_ASSERT(fldMypalaceView_tag, pBtnRes, 1664);
-OFFSET_ASSERT(fldMypalaceView_tag, pExtraRes, 1672);
-OFFSET_ASSERT(fldMypalaceView_tag, selIdx, 1680);
-OFFSET_ASSERT(fldMypalaceView_tag, unk692, 1682);
-OFFSET_ASSERT(fldMypalaceView_tag, dofEnabled, 1684);
-OFFSET_ASSERT(fldMypalaceView_tag, unk695, 1685);
-OFFSET_ASSERT(fldMypalaceView_tag, dofNearStart, 1688);
-OFFSET_ASSERT(fldMypalaceView_tag, dofNearEnd, 1692);
-OFFSET_ASSERT(fldMypalaceView_tag, dofFarStart, 1696);
-OFFSET_ASSERT(fldMypalaceView_tag, dofFarEnd, 1700);
-OFFSET_ASSERT(fldMypalaceView_tag, dofBlurScale, 1704);
+    s16 colorSetIndex; ///< 0x0
+    s16 slot; ///< 0x2
+    s16 mode; ///< 0x4
+    s16 flag; ///< 0x6
+} fldPanelBarWork;
+SIZE_ASSERT(fldPanelBarWork, 8);
+OFFSET_ASSERT(fldPanelBarWork, colorSetIndex, 0);
+OFFSET_ASSERT(fldPanelBarWork, slot, 2);
+OFFSET_ASSERT(fldPanelBarWork, mode, 4);
+OFFSET_ASSERT(fldPanelBarWork, flag, 6);
 
-struct fldPanelBarWork_tag
+/// Size 0x11.
+typedef struct fldRefEntryList_tag
 {
-    u8 unk0[2];
-    s16 slot;
-    s16 mode;
-    s16 flag;
-};
-SIZE_ASSERT(fldPanelBarWork_tag, 8);
-OFFSET_ASSERT(fldPanelBarWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelBarWork_tag, slot, 2);
-OFFSET_ASSERT(fldPanelBarWork_tag, mode, 4);
-OFFSET_ASSERT(fldPanelBarWork_tag, flag, 6);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldRefEntryList;
+SIZE_ASSERT(fldRefEntryList, 17);
+OFFSET_ASSERT(fldRefEntryList, unk0, 0);
+OFFSET_ASSERT(fldRefEntryList, unk10, 16);
 
-struct fldRefEntryList_tag
+/// Size 0x11.
+typedef struct fldRefEntryObject_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldRefEntryList_tag, 17);
-OFFSET_ASSERT(fldRefEntryList_tag, unk0, 0);
-OFFSET_ASSERT(fldRefEntryList_tag, unk10, 16);
-
-struct fldRefEntryObject_tag
-{
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldRefEntryObject_tag, 17);
-OFFSET_ASSERT(fldRefEntryObject_tag, unk0, 0);
-OFFSET_ASSERT(fldRefEntryObject_tag, unk10, 16);
-
-struct royalMypalaceMenu_fields
-{
-    royalMypalaceMenuOwner_tag *m_pOwner;
-    s64 m_pNode;
-    s64 m_pBackup;
-    u8 m_unk20[8];
-    fldMypalaceMenuFields_tag *m_pFields;
-    s64 m_pItem;
-    s64 m_pSprite;
-    s64 m_pFrame;
-    s64 m_pCursor;
-    s64 m_pTitle;
-};
-SIZE_ASSERT(royalMypalaceMenu_fields, 80);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pOwner, 0);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pNode, 8);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pBackup, 16);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_unk20, 24);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pFields, 32);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pItem, 40);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pSprite, 48);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pFrame, 56);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pCursor, 64);
-OFFSET_ASSERT(royalMypalaceMenu_fields, m_pTitle, 72);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldRefEntryObject;
+SIZE_ASSERT(fldRefEntryObject, 17);
+OFFSET_ASSERT(fldRefEntryObject, unk0, 0);
+OFFSET_ASSERT(fldRefEntryObject, unk10, 16);
 
 #ifdef __cplusplus
-struct royalMypalaceMenu
+/// Size 0x58.
+class royalMypalaceMenu
 {
-    royalMypalaceMenu_fields fields;
+public:
+    royalMypalaceMenuOwner *m_pOwner; ///< 0x8
+    s64 m_pNode; ///< 0x10
+    s64 m_pBackup; ///< 0x18
+    s32 m_Flags; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    fldMypalaceMenuFields *m_pFields; ///< 0x28
+    s64 m_pItem; ///< 0x30
+    s64 m_pSprite; ///< 0x38
+    s64 m_pFrame; ///< 0x40
+    s64 m_pCursor; ///< 0x48
+    s64 m_pTitle; ///< 0x50
+
     virtual ~royalMypalaceMenu();
 };
-#else
-struct royalMypalaceMenu
-{
-    royalMypalaceMenu_vtbl *__vftable;
-    royalMypalaceMenu_fields fields;
-};
-#endif
 SIZE_ASSERT(royalMypalaceMenu, 88);
-OFFSET_ASSERT(royalMypalaceMenu, fields, 8);
+OFFSET_ASSERT(royalMypalaceMenu, m_pOwner, 8);
+OFFSET_ASSERT(royalMypalaceMenu, m_pNode, 16);
+OFFSET_ASSERT(royalMypalaceMenu, m_pBackup, 24);
+OFFSET_ASSERT(royalMypalaceMenu, m_Flags, 32);
+OFFSET_ASSERT(royalMypalaceMenu, m_unk24, 36);
+OFFSET_ASSERT(royalMypalaceMenu, m_pFields, 40);
+OFFSET_ASSERT(royalMypalaceMenu, m_pItem, 48);
+OFFSET_ASSERT(royalMypalaceMenu, m_pSprite, 56);
+OFFSET_ASSERT(royalMypalaceMenu, m_pFrame, 64);
+OFFSET_ASSERT(royalMypalaceMenu, m_pCursor, 72);
+OFFSET_ASSERT(royalMypalaceMenu, m_pTitle, 80);
+#endif
 
-struct royalMypalaceMenuOwner_tag
+/// Size 0x8.
+typedef struct royalMypalaceMenuOwner_tag
 {
-    fldMypalaceMenuOwnerSlot_tag *pSlot;
-};
-SIZE_ASSERT(royalMypalaceMenuOwner_tag, 8);
-OFFSET_ASSERT(royalMypalaceMenuOwner_tag, pSlot, 0);
-
-struct royalMypalaceMenu_vtbl
-{
-    u32 *(*dtor)(void);
-    u32 *(*dtor_del)(void);
-};
-SIZE_ASSERT(royalMypalaceMenu_vtbl, 16);
-OFFSET_ASSERT(royalMypalaceMenu_vtbl, dtor, 0);
-OFFSET_ASSERT(royalMypalaceMenu_vtbl, dtor_del, 8);
+    fldMypalaceMenuOwnerSlot *pSlot; ///< 0x0
+} royalMypalaceMenuOwner;
+SIZE_ASSERT(royalMypalaceMenuOwner, 8);
+OFFSET_ASSERT(royalMypalaceMenuOwner, pSlot, 0);
 
 #ifdef __cplusplus
-struct royalMypalaceSoundViewer
+/// Size 0x8.
+class royalMypalaceSoundViewer
 {
+public:
     virtual ~royalMypalaceSoundViewer();
-    royalMypalaceSoundViewer(fclSoundViewerAllocator_tag*a0);
+    royalMypalaceSoundViewer(fclSoundViewerAllocator *a0);
 };
-#else
-struct royalMypalaceSoundViewer
-{
-    royalMypalaceSoundViewer_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(royalMypalaceSoundViewer, 8);
+#endif
 
-struct royalMypalaceSoundViewerOwner_tag
+/// Size 0x8.
+typedef struct royalMypalaceSoundViewerOwner_tag
 {
-    fldMypalaceSoundViewerOwnerSlot_tag *unk0;
-};
-SIZE_ASSERT(royalMypalaceSoundViewerOwner_tag, 8);
-OFFSET_ASSERT(royalMypalaceSoundViewerOwner_tag, unk0, 0);
+    fldMypalaceSoundViewerOwnerSlot *unk0; ///< 0x0
+} royalMypalaceSoundViewerOwner;
+SIZE_ASSERT(royalMypalaceSoundViewerOwner, 8);
+OFFSET_ASSERT(royalMypalaceSoundViewerOwner, unk0, 0);
 
-struct royalMypalaceSoundViewerPlayer_tag
+/// Size 0x8.
+typedef struct royalMypalaceSoundViewerPlayer_tag
 {
-    fldMypalaceSoundViewerPlayerSlot_tag *unk0;
-};
-SIZE_ASSERT(royalMypalaceSoundViewerPlayer_tag, 8);
-OFFSET_ASSERT(royalMypalaceSoundViewerPlayer_tag, unk0, 0);
+    fldMypalaceSoundViewerPlayerSlot *unk0; ///< 0x0
+} royalMypalaceSoundViewerPlayer;
+SIZE_ASSERT(royalMypalaceSoundViewerPlayer, 8);
+OFFSET_ASSERT(royalMypalaceSoundViewerPlayer, unk0, 0);
 
-struct royalMypalaceSoundViewer_vtbl
+/// Size 0x660.
+typedef struct subSoundViewerListWork_tag
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(royalMypalaceSoundViewer_vtbl, 16);
-OFFSET_ASSERT(royalMypalaceSoundViewer_vtbl, dtor, 0);
-OFFSET_ASSERT(royalMypalaceSoundViewer_vtbl, dtor_del, 8);
+    u8 unk0[8]; ///< 0x0
+    s16 categoryIndex; ///< 0x8
+    s16 trackIndex; ///< 0xA
+    s16 scrollPos; ///< 0xC
+    u8 unke[138]; ///< 0xE
+    s64 unk98; ///< 0x98
+    u8 unka0[144]; ///< 0xA0
+    s64 unk130; ///< 0x130
+    u8 unk138[24]; ///< 0x138
+    s64 unk150; ///< 0x150
+    u8 unk158[1248]; ///< 0x158
+    s16 trackCount; ///< 0x638
+    u8 unk63a[6]; ///< 0x63A
+    s64 pBgmTable; ///< 0x640
+    u8 unk648[8]; ///< 0x648
+    s64 unk650; ///< 0x650
+    s64 unk658; ///< 0x658
+} subSoundViewerListWork;
+SIZE_ASSERT(subSoundViewerListWork, 1632);
+OFFSET_ASSERT(subSoundViewerListWork, unk0, 0);
+OFFSET_ASSERT(subSoundViewerListWork, categoryIndex, 8);
+OFFSET_ASSERT(subSoundViewerListWork, trackIndex, 10);
+OFFSET_ASSERT(subSoundViewerListWork, scrollPos, 12);
+OFFSET_ASSERT(subSoundViewerListWork, unke, 14);
+OFFSET_ASSERT(subSoundViewerListWork, unk98, 152);
+OFFSET_ASSERT(subSoundViewerListWork, unka0, 160);
+OFFSET_ASSERT(subSoundViewerListWork, unk130, 304);
+OFFSET_ASSERT(subSoundViewerListWork, unk138, 312);
+OFFSET_ASSERT(subSoundViewerListWork, unk150, 336);
+OFFSET_ASSERT(subSoundViewerListWork, unk158, 344);
+OFFSET_ASSERT(subSoundViewerListWork, trackCount, 1592);
+OFFSET_ASSERT(subSoundViewerListWork, unk63a, 1594);
+OFFSET_ASSERT(subSoundViewerListWork, pBgmTable, 1600);
+OFFSET_ASSERT(subSoundViewerListWork, unk648, 1608);
+OFFSET_ASSERT(subSoundViewerListWork, unk650, 1616);
+OFFSET_ASSERT(subSoundViewerListWork, unk658, 1624);
 
-struct subSoundViewerListWork_tag
+/// Size 0x640.
+typedef struct subSoundViewerPageWork_tag
 {
-    u8 unk0[8];
-    s16 categoryIndex;
-    u8 unka[2];
-    s16 scrollPos;
-    u8 unke[138];
-    s64 unk98;
-    u8 unka0[144];
-    s64 unk130;
-    u8 unk138[24];
-    s64 unk150;
-    u8 unk158[1248];
-    s16 trackCount;
-    u8 unk63a[6];
-    s64 pBgmTable;
-    u8 unk648[8];
-    s64 unk650;
-    s64 unk658;
-};
-SIZE_ASSERT(subSoundViewerListWork_tag, 1632);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk0, 0);
-OFFSET_ASSERT(subSoundViewerListWork_tag, categoryIndex, 8);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unka, 10);
-OFFSET_ASSERT(subSoundViewerListWork_tag, scrollPos, 12);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unke, 14);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk98, 152);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unka0, 160);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk130, 304);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk138, 312);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk150, 336);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk158, 344);
-OFFSET_ASSERT(subSoundViewerListWork_tag, trackCount, 1592);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk63a, 1594);
-OFFSET_ASSERT(subSoundViewerListWork_tag, pBgmTable, 1600);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk648, 1608);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk650, 1616);
-OFFSET_ASSERT(subSoundViewerListWork_tag, unk658, 1624);
+    u8 unk0[160]; ///< 0x0
+    s64 pObjLeft; ///< 0xA0
+    s64 pObjCenter; ///< 0xA8
+    s64 pObjRight; ///< 0xB0
+    u8 unkb8[112]; ///< 0xB8
+    s64 pObjTitle; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    s64 pIndexTable; ///< 0x138
+    u8 unk140[8]; ///< 0x140
+    s64 pObjIcon; ///< 0x148
+    u8 unk150[1256]; ///< 0x150
+    s16 itemCount; ///< 0x638
+    u8 pad_63a[6]; ///< 0x63A
+} subSoundViewerPageWork;
+SIZE_ASSERT(subSoundViewerPageWork, 1600);
+OFFSET_ASSERT(subSoundViewerPageWork, unk0, 0);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjLeft, 160);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjCenter, 168);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjRight, 176);
+OFFSET_ASSERT(subSoundViewerPageWork, unkb8, 184);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjTitle, 296);
+OFFSET_ASSERT(subSoundViewerPageWork, unk130, 304);
+OFFSET_ASSERT(subSoundViewerPageWork, pIndexTable, 312);
+OFFSET_ASSERT(subSoundViewerPageWork, unk140, 320);
+OFFSET_ASSERT(subSoundViewerPageWork, pObjIcon, 328);
+OFFSET_ASSERT(subSoundViewerPageWork, unk150, 336);
+OFFSET_ASSERT(subSoundViewerPageWork, itemCount, 1592);
 
-struct subSoundViewerPageWork_tag
+/// Size 0x660.
+typedef struct subSoundViewerTrackWork_tag
 {
-    u8 unk0[160];
-    s64 pObjLeft;
-    s64 pObjCenter;
-    s64 pObjRight;
-    u8 unkb8[112];
-    s64 pObjTitle;
-    u8 unk130[8];
-    s64 pIndexTable;
-    u8 unk140[8];
-    s64 pObjIcon;
-    u8 unk150[1256];
-    s16 itemCount;
-    u8 pad_63a[6];
-};
-SIZE_ASSERT(subSoundViewerPageWork_tag, 1600);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, unk0, 0);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pObjLeft, 160);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pObjCenter, 168);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pObjRight, 176);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, unkb8, 184);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pObjTitle, 296);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, unk130, 304);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pIndexTable, 312);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, unk140, 320);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, pObjIcon, 328);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, unk150, 336);
-OFFSET_ASSERT(subSoundViewerPageWork_tag, itemCount, 1592);
-
-struct subSoundViewerTrackWork_tag
-{
-    u8 unk0[12];
-    s16 slotIdx;
-    u8 unke[298];
-    s64 pNote;
-    u8 unk140[1272];
-    s16 trackCount;
-    u8 unk63a[30];
-    s64 pLayout;
-};
-SIZE_ASSERT(subSoundViewerTrackWork_tag, 1632);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, unk0, 0);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, slotIdx, 12);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, unke, 14);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, pNote, 312);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, unk140, 320);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, trackCount, 1592);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, unk63a, 1594);
-OFFSET_ASSERT(subSoundViewerTrackWork_tag, pLayout, 1624);
+    u8 unk0[12]; ///< 0x0
+    s16 slotIdx; ///< 0xC
+    u8 unke[298]; ///< 0xE
+    s64 pNote; ///< 0x138
+    u8 unk140[1272]; ///< 0x140
+    s16 trackCount; ///< 0x638
+    u8 unk63a[30]; ///< 0x63A
+    s64 pLayout; ///< 0x658
+} subSoundViewerTrackWork;
+SIZE_ASSERT(subSoundViewerTrackWork, 1632);
+OFFSET_ASSERT(subSoundViewerTrackWork, unk0, 0);
+OFFSET_ASSERT(subSoundViewerTrackWork, slotIdx, 12);
+OFFSET_ASSERT(subSoundViewerTrackWork, unke, 14);
+OFFSET_ASSERT(subSoundViewerTrackWork, pNote, 312);
+OFFSET_ASSERT(subSoundViewerTrackWork, unk140, 320);
+OFFSET_ASSERT(subSoundViewerTrackWork, trackCount, 1592);
+OFFSET_ASSERT(subSoundViewerTrackWork, unk63a, 1594);
+OFFSET_ASSERT(subSoundViewerTrackWork, pLayout, 1624);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldMypalaceViewDetachRes(appResrcUnit_tag **a1);
-void fldMypalaceViewAttachRes(appResrcUnit_tag **a1);
-s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef_tag *a0);
-s64 fldListNodeGetUnit(fldListNode_tag *a0);
-s64 subMusicPlayerSetMode(fldDrawList_tag *a0, u16 a1);
-s64 subMusicPlayerInitListBindings(fldDrawList_tag *a0);
-s64 subMusicPlayerInitYesNoBindings(fldDrawList_tag *a0);
-s64 subMenuDraw(fldDrawList_tag *a0);
-void subMusicPlayerUpdateSelectColors(fclMusicPlayerSelectState_tag *a0);
+void fldMypalaceViewDetachRes(appResrcUnit **a1);
+void fldMypalaceViewAttachRes(appResrcUnit **a1);
+s64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *a0);
+s64 fldListNodeGetUnit(fldListNode *a0);
+s64 subMusicPlayerSetMode(fldDrawList *a0, u16 a1);
+s64 subMusicPlayerInitListBindings(fldDrawList *a0);
+s64 subMusicPlayerInitYesNoBindings(fldDrawList *a0);
+s64 subMenuDraw(fldDrawList *a0);
+void subMusicPlayerUpdateSelectColors(fclMusicPlayerSelectState *a0);
 s64 fldSwitchBindingListAdd(void *a1, s64 a1_, s64 a3);
-s64 fldInputListInitMenu(fldDrawList_tag *a0, s64 a1, s64 a2);
-s64 fldInputListInitSlots(fldDrawList_tag *a0, s64 a1, s64 a2);
-s64 subSoundViewerResrcTaskUpdate(gfdTask_tag *a0);
-s64 fldTaskDestroyFreeWork(gfdTask_tag *a0);
+s64 fldInputListInitMenu(fldDrawList *a0, s64 a1, s64 a2);
+s64 fldInputListInitSlots(fldDrawList *a0, s64 a1, s64 a2);
+s64 subSoundViewerResrcTaskUpdate(gfdTask *a0);
+s64 fldTaskDestroyFreeWork(gfdTask *a0);
 void subSoundViewerStart(void);
-s64 subSoundViewerTaskUpdate(gfdTask_tag *a0);
-s64 fldPanelSearchTaskDestroy(gfdTask_tag *a0);
+s64 subSoundViewerTaskUpdate(gfdTask *a0);
+s64 fldPanelSearchTaskDestroy(gfdTask *a0);
 s64 fclScript_START_SOUND_VIEWER(void);
-void fldMypalaceViewInit(fldMypalaceView_tag *a0, u16 a1);
-void subSoundViewerCountTracks(fclSoundViewerCountWork_tag *a0);
-void subSoundViewerBuildTrackList(subSoundViewerListWork_tag *a0);
-utlListNodeWork_s *subSoundViewerPlaySelected(fclSoundViewerPlayWork_tag *a0);
-s64 fldMypalaceDrawSoundViewer(s64 a1, fldMypalaceSoundViewerParam_tag *a1_);
-void subAreaParamInit(s64 a0, fldAreaParam_tag *a1);
-void fldMypalaceResetUiAnim(fldMypalaceView_tag *a0);
+void fldMypalaceViewInit(fldMypalaceView *a0, u16 a1);
+void subSoundViewerCountTracks(fclSoundViewerCountWork *a0);
+void subSoundViewerBuildTrackList(subSoundViewerListWork *a0);
+utlListNodeWork_s *subSoundViewerPlaySelected(fclSoundViewerPlayWork *a0);
+s64 fldMypalaceDrawSoundViewer(s64 a1, fldMypalaceSoundViewerParam *a1_);
+void subAreaParamInit(s64 a0, fldAreaParam *a1);
+void fldMypalaceResetUiAnim(fldMypalaceView *a0);
 void fldMypalaceMakeRotation(s64 a1, s64 a1_, s64 a3, s64 a4);
 s64 subAreaListSort(utlListNodeWork_s *a1, u16 a1_, s32 a3);
 utlListNodeWork_s *subAreaListAdd(utlListNodeWork_s *result, s16 a1, s16 a3);
 utlListNodeWork_s *subAreaListFind(utlListNodeWork_s *result);
-utlListNodeWork_s *subSoundViewerPageEnter(subSoundViewerPageWork_tag *a0, s16 a1);
-utlListNodeWork_s *subSoundViewerNoteSpawn(subSoundViewerTrackWork_tag *a0, s16 a1);
+utlListNodeWork_s *subSoundViewerPageEnter(subSoundViewerPageWork *a0, s16 a1);
+utlListNodeWork_s *subSoundViewerNoteSpawn(subSoundViewerTrackWork *a0, s16 a1);
 s64 subSoundViewerNoteLaunch(s64 a1);
-void fldMypalaceDrawSoundQuadBlend(s64 a0, fldPanelBarWork_tag *a1, fldPanelBarWork_tag *a2, long double a3, long double a4, f32 a5);
+void fldMypalaceDrawSoundQuadBlend(s64 a0, fldPanelBarWork *a1, fldPanelBarWork *a2, long double a3, long double a4, f32 a5);
 void fldMypalaceDrawSoundQuad(s64 a1, s64 a1_, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f64 a8, f64 a9);
-s64 fldMypalaceDrawListView(fldMypalaceListView_tag *a0, s64 a1, f32 a2, f32 a3);
-void fldMypalaceDrawListEntry(fldMypalaceDrawView_tag *a0, u16 a1, fldMypalaceDrawParam_tag *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void fldMypalaceDrawListItem(f32 *a0, u8 a1, fldMypalaceListParam_tag *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s64 fldMypalaceDrawListView(fldMypalaceListView *a0, s64 a1, f32 a2, f32 a3);
+void fldMypalaceDrawListEntry(fldMypalaceDrawView *a0, u16 a1, fldMypalaceDrawParam *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
+void fldMypalaceDrawListItem(f32 *a0, u8 a1, fldMypalaceListParam *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void subAreaTick(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 #ifdef __cplusplus
 }

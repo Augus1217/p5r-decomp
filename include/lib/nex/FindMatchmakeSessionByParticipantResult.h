@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct FindMatchmakeSessionByParticipantResult
+class FindMatchmakeSessionByParticipantResult
 {
+public:
     // layout unknown: no IDB struct
     ~FindMatchmakeSessionByParticipantResult();
 };

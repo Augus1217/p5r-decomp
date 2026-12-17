@@ -3,85 +3,71 @@
 #include "types.h"
 #include "forward.h"
 
-struct appRecordKeyLeftOperand_tag
+/// Size 0x14.
+typedef struct appRecordKeyLeftOperand_tag
 {
-    u8 unk0[16];
-    s32 value;
-};
-SIZE_ASSERT(appRecordKeyLeftOperand_tag, 20);
-OFFSET_ASSERT(appRecordKeyLeftOperand_tag, unk0, 0);
-OFFSET_ASSERT(appRecordKeyLeftOperand_tag, value, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 value; ///< 0x10
+} appRecordKeyLeftOperand;
+SIZE_ASSERT(appRecordKeyLeftOperand, 20);
+OFFSET_ASSERT(appRecordKeyLeftOperand, unk0, 0);
+OFFSET_ASSERT(appRecordKeyLeftOperand, value, 16);
 
-struct appRecordKeyLeft_tag
+/// Size 0x8.
+typedef struct appRecordKeyLeft_tag
 {
-    appRecordKeyLeftOperand_tag *pOperand;
-};
-SIZE_ASSERT(appRecordKeyLeft_tag, 8);
-OFFSET_ASSERT(appRecordKeyLeft_tag, pOperand, 0);
+    appRecordKeyLeftOperand *pOperand; ///< 0x0
+} appRecordKeyLeft;
+SIZE_ASSERT(appRecordKeyLeft, 8);
+OFFSET_ASSERT(appRecordKeyLeft, pOperand, 0);
 
-struct appRecordKeyRightOperand_tag
+/// Size 0x14.
+typedef struct appRecordKeyRightOperand_tag
 {
-    u8 unk0[16];
-    s32 value;
-};
-SIZE_ASSERT(appRecordKeyRightOperand_tag, 20);
-OFFSET_ASSERT(appRecordKeyRightOperand_tag, unk0, 0);
-OFFSET_ASSERT(appRecordKeyRightOperand_tag, value, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 value; ///< 0x10
+} appRecordKeyRightOperand;
+SIZE_ASSERT(appRecordKeyRightOperand, 20);
+OFFSET_ASSERT(appRecordKeyRightOperand, unk0, 0);
+OFFSET_ASSERT(appRecordKeyRightOperand, value, 16);
 
-struct appRecordKeyRight_tag
+/// Size 0x8.
+typedef struct appRecordKeyRight_tag
 {
-    appRecordKeyRightOperand_tag *pOperand;
-};
-SIZE_ASSERT(appRecordKeyRight_tag, 8);
-OFFSET_ASSERT(appRecordKeyRight_tag, pOperand, 0);
+    appRecordKeyRightOperand *pOperand; ///< 0x0
+} appRecordKeyRight;
+SIZE_ASSERT(appRecordKeyRight, 8);
+OFFSET_ASSERT(appRecordKeyRight, pOperand, 0);
 
-struct appSaveSettingsBlock_fields
+/// Size 0x18.
+class appSaveSettingsBlock
 {
-    s64 m_pData;
-    s32 m_Size;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveSettingsBlock_fields, 16);
-OFFSET_ASSERT(appSaveSettingsBlock_fields, m_pData, 0);
-OFFSET_ASSERT(appSaveSettingsBlock_fields, m_Size, 8);
-OFFSET_ASSERT(appSaveSettingsBlock_fields, m_unk14, 12);
+public:
+    s64 m_pData; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveSettingsBlock
-{
-    appSaveSettingsBlock_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Load();
+    virtual bool Process();
+    virtual s64 Finish();
 };
 SIZE_ASSERT(appSaveSettingsBlock, 24);
-OFFSET_ASSERT(appSaveSettingsBlock, fields, 8);
+OFFSET_ASSERT(appSaveSettingsBlock, m_pData, 8);
+OFFSET_ASSERT(appSaveSettingsBlock, m_Size, 16);
+OFFSET_ASSERT(appSaveSettingsBlock, m_unk14, 20);
 
-struct appSaveSettingsBlock_vtbl
+class gameDeviceLoadJob
 {
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Load)(void);
-    bool(*Process)(void);
-    s64(*Finish)(void);
-};
-SIZE_ASSERT(appSaveSettingsBlock_vtbl, 56);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, Load, 32);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, Process, 40);
-OFFSET_ASSERT(appSaveSettingsBlock_vtbl, Finish, 48);
-
-struct gameDeviceLoadJob
-{
+public:
     // layout unknown: no IDB struct
     bool Process();
     s64 Finish();
 };
 
 extern "C" {
-s64 appDeviceCompareRecordKey(appRecordKeyLeft_tag *a0, appRecordKeyRight_tag *a1);
+s64 appDeviceCompareRecordKey(appRecordKeyLeft *a0, appRecordKeyRight *a1);
 }

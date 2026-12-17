@@ -3,95 +3,102 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdDeviceTextureSize_tag
+/// Size 0x10.
+typedef struct gfdDeviceTextureSize_tag
 {
-    s64 byteSize;
-    s32 width;
-    s32 height;
-};
-SIZE_ASSERT(gfdDeviceTextureSize_tag, 16);
-OFFSET_ASSERT(gfdDeviceTextureSize_tag, byteSize, 0);
-OFFSET_ASSERT(gfdDeviceTextureSize_tag, width, 8);
-OFFSET_ASSERT(gfdDeviceTextureSize_tag, height, 12);
+    s64 byteSize; ///< 0x0
+    s32 width; ///< 0x8
+    s32 height; ///< 0xC
+} gfdDeviceTextureSize;
+SIZE_ASSERT(gfdDeviceTextureSize, 16);
+OFFSET_ASSERT(gfdDeviceTextureSize, byteSize, 0);
+OFFSET_ASSERT(gfdDeviceTextureSize, width, 8);
+OFFSET_ASSERT(gfdDeviceTextureSize, height, 12);
 
-struct gfdEplJobArgs_tag
+/// Size 0x18.
+typedef struct gfdEplJobArgs_tag
 {
-    gfdEplJobParam_tag *pParam;
-    s64 slotIndex;
-    s32 slotTableId;
-    u8 pad_14[4];
-};
-SIZE_ASSERT(gfdEplJobArgs_tag, 24);
-OFFSET_ASSERT(gfdEplJobArgs_tag, pParam, 0);
-OFFSET_ASSERT(gfdEplJobArgs_tag, slotIndex, 8);
-OFFSET_ASSERT(gfdEplJobArgs_tag, slotTableId, 16);
+    gfdEplJobParam *pParam; ///< 0x0
+    s64 slotIndex; ///< 0x8
+    s32 slotTableId; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} gfdEplJobArgs;
+SIZE_ASSERT(gfdEplJobArgs, 24);
+OFFSET_ASSERT(gfdEplJobArgs, pParam, 0);
+OFFSET_ASSERT(gfdEplJobArgs, slotIndex, 8);
+OFFSET_ASSERT(gfdEplJobArgs, slotTableId, 16);
 
-struct gfdEplJobEntry_tag
+/// Size 0x30.
+typedef struct gfdEplJobEntry_tag
 {
-    u8 unk0[40];
-    gfdEplJobValues_tag *unk28;
-};
-SIZE_ASSERT(gfdEplJobEntry_tag, 48);
-OFFSET_ASSERT(gfdEplJobEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplJobEntry_tag, unk28, 40);
+    u8 unk0[40]; ///< 0x0
+    gfdEplJobValues *unk28; ///< 0x28
+} gfdEplJobEntry;
+SIZE_ASSERT(gfdEplJobEntry, 48);
+OFFSET_ASSERT(gfdEplJobEntry, unk0, 0);
+OFFSET_ASSERT(gfdEplJobEntry, unk28, 40);
 
-struct gfdEplJobParamEntry_tag
+/// Size 0x10.
+typedef struct gfdEplJobParamEntry_tag
 {
-    u8 unk0[8];
-    s64 pParamData;
-};
-SIZE_ASSERT(gfdEplJobParamEntry_tag, 16);
-OFFSET_ASSERT(gfdEplJobParamEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplJobParamEntry_tag, pParamData, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pParamData; ///< 0x8
+} gfdEplJobParamEntry;
+SIZE_ASSERT(gfdEplJobParamEntry, 16);
+OFFSET_ASSERT(gfdEplJobParamEntry, unk0, 0);
+OFFSET_ASSERT(gfdEplJobParamEntry, pParamData, 8);
 
-struct gfdEplJobParam_tag
+/// Size 0x20.
+typedef struct gfdEplJobParam_tag
 {
-    u8 unk0[12];
-    u8 isEnabled;
-    u8 unkd[3];
-    gfdEplJobEntry_tag *pJobEntry;
-    gfdEplJobParamEntry_tag *pParamEntry;
-};
-SIZE_ASSERT(gfdEplJobParam_tag, 32);
-OFFSET_ASSERT(gfdEplJobParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplJobParam_tag, isEnabled, 12);
-OFFSET_ASSERT(gfdEplJobParam_tag, unkd, 13);
-OFFSET_ASSERT(gfdEplJobParam_tag, pJobEntry, 16);
-OFFSET_ASSERT(gfdEplJobParam_tag, pParamEntry, 24);
+    u8 unk0[12]; ///< 0x0
+    u8 isEnabled; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    gfdEplJobEntry *pJobEntry; ///< 0x10
+    gfdEplJobParamEntry *pParamEntry; ///< 0x18
+} gfdEplJobParam;
+SIZE_ASSERT(gfdEplJobParam, 32);
+OFFSET_ASSERT(gfdEplJobParam, unk0, 0);
+OFFSET_ASSERT(gfdEplJobParam, isEnabled, 12);
+OFFSET_ASSERT(gfdEplJobParam, unkd, 13);
+OFFSET_ASSERT(gfdEplJobParam, pJobEntry, 16);
+OFFSET_ASSERT(gfdEplJobParam, pParamEntry, 24);
 
-struct gfdEplJobValues_tag
+/// Size 0x20.
+typedef struct gfdEplJobValues_tag
 {
-    u8 unk0[16];
-    s32 unk10;
-    u8 unk14[8];
-    f32 unk1c;
-};
-SIZE_ASSERT(gfdEplJobValues_tag, 32);
-OFFSET_ASSERT(gfdEplJobValues_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplJobValues_tag, unk10, 16);
-OFFSET_ASSERT(gfdEplJobValues_tag, unk14, 20);
-OFFSET_ASSERT(gfdEplJobValues_tag, unk1c, 28);
+    u8 unk0[16]; ///< 0x0
+    s32 unk10; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 unk1c; ///< 0x1C
+} gfdEplJobValues;
+SIZE_ASSERT(gfdEplJobValues, 32);
+OFFSET_ASSERT(gfdEplJobValues, unk0, 0);
+OFFSET_ASSERT(gfdEplJobValues, unk10, 16);
+OFFSET_ASSERT(gfdEplJobValues, unk14, 20);
+OFFSET_ASSERT(gfdEplJobValues, unk1c, 28);
 
-struct gfdRenderFrameData_tag
+/// Size 0x10.
+typedef struct gfdRenderFrameData_tag
 {
-    s64 pEntries;
-    s32 num;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(gfdRenderFrameData_tag, 16);
-OFFSET_ASSERT(gfdRenderFrameData_tag, pEntries, 0);
-OFFSET_ASSERT(gfdRenderFrameData_tag, num, 8);
+    s64 pEntries; ///< 0x0
+    s32 num; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} gfdRenderFrameData;
+SIZE_ASSERT(gfdRenderFrameData, 16);
+OFFSET_ASSERT(gfdRenderFrameData, pEntries, 0);
+OFFSET_ASSERT(gfdRenderFrameData, num, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdVertexPoolCreate(gfdDeviceTextureSize_tag *a0, u32 a1);
+s64 gfdVertexPoolCreate(gfdDeviceTextureSize *a0, u32 a1);
 void gfdVertexPoolRelease(void **a1);
-s64 gfdVertexPoolAlloc(s64 *a0, gfdRenderFrameData_tag *a1, s32 a2);
-void gfdDevUploadConstantArrays(gfdRenderFrameData_tag *a0, gfdRenderFrameData_tag *a1);
-s64 gfdDeviceRenderDrawGamma(gfdExtensionPair_tag *a0, s64 a1, f32 a2);
-s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs_tag *), s64 *(*a1)(gfdEplJobArgs_tag *))))(gfdEplJobArgs_tag *);
-s64 *gfdCrowdJobUpdate(gfdEplJobArgs_tag *a0);
+s64 gfdVertexPoolAlloc(s64 *a0, gfdRenderFrameData *a1, s32 a2);
+void gfdDevUploadConstantArrays(gfdRenderFrameData *a0, gfdRenderFrameData *a1);
+s64 gfdDeviceRenderDrawGamma(gfdExtensionPair *a0, s64 a1, f32 a2);
+s64 *(*(*gfdCrowdJobSetup(s64 *(*(*result))(gfdEplJobArgs *), s64 *(*a1)(gfdEplJobArgs *))))(gfdEplJobArgs *);
+s64 *gfdCrowdJobUpdate(gfdEplJobArgs *a0);
 s64 gfdFloatDiffToInt(f32 *a1, f32 *a1_);
 #ifdef __cplusplus
 }

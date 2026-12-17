@@ -3,467 +3,481 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldCaptureBusyState_tag
+/// Size 0x99.
+typedef struct fldCaptureBusyState_tag
 {
-    u8 unk0[152];
-    u8 state;
-};
-SIZE_ASSERT(fldCaptureBusyState_tag, 153);
-OFFSET_ASSERT(fldCaptureBusyState_tag, unk0, 0);
-OFFSET_ASSERT(fldCaptureBusyState_tag, state, 152);
+    u8 unk0[152]; ///< 0x0
+    u8 state; ///< 0x98
+} fldCaptureBusyState;
+SIZE_ASSERT(fldCaptureBusyState, 153);
+OFFSET_ASSERT(fldCaptureBusyState, unk0, 0);
+OFFSET_ASSERT(fldCaptureBusyState, state, 152);
 
-struct fldCaptureSequence_tag
+/// Size 0xA0.
+typedef struct fldCaptureSequence_tag
 {
-    s64 texture;
-    u8 unk8[124];
-    s32 frame;
-    u8 unk88[12];
-    s16 flags;
-    u8 unk96[2];
-    u8 state;
-    u8 pad_99[7];
-};
-SIZE_ASSERT(fldCaptureSequence_tag, 160);
-OFFSET_ASSERT(fldCaptureSequence_tag, texture, 0);
-OFFSET_ASSERT(fldCaptureSequence_tag, unk8, 8);
-OFFSET_ASSERT(fldCaptureSequence_tag, frame, 132);
-OFFSET_ASSERT(fldCaptureSequence_tag, unk88, 136);
-OFFSET_ASSERT(fldCaptureSequence_tag, flags, 148);
-OFFSET_ASSERT(fldCaptureSequence_tag, unk96, 150);
-OFFSET_ASSERT(fldCaptureSequence_tag, state, 152);
+    s64 texture; ///< 0x0
+    u8 unk8[124]; ///< 0x8
+    s32 frame; ///< 0x84
+    u8 unk88[12]; ///< 0x88
+    s16 flags; ///< 0x94
+    u8 unk96[2]; ///< 0x96
+    u8 state; ///< 0x98
+    u8 pad_99[7]; ///< 0x99
+} fldCaptureSequence;
+SIZE_ASSERT(fldCaptureSequence, 160);
+OFFSET_ASSERT(fldCaptureSequence, texture, 0);
+OFFSET_ASSERT(fldCaptureSequence, unk8, 8);
+OFFSET_ASSERT(fldCaptureSequence, frame, 132);
+OFFSET_ASSERT(fldCaptureSequence, unk88, 136);
+OFFSET_ASSERT(fldCaptureSequence, flags, 148);
+OFFSET_ASSERT(fldCaptureSequence, unk96, 150);
+OFFSET_ASSERT(fldCaptureSequence, state, 152);
 
-struct fldFadeDrawTaskWork_tag
+/// Size 0x84.
+typedef struct fldFadeDrawTaskWork_tag
 {
-    u8 unk0[128];
-    f32 alpha;
-};
-SIZE_ASSERT(fldFadeDrawTaskWork_tag, 132);
-OFFSET_ASSERT(fldFadeDrawTaskWork_tag, unk0, 0);
-OFFSET_ASSERT(fldFadeDrawTaskWork_tag, alpha, 128);
+    u8 unk0[128]; ///< 0x0
+    f32 alpha; ///< 0x80
+} fldFadeDrawTaskWork;
+SIZE_ASSERT(fldFadeDrawTaskWork, 132);
+OFFSET_ASSERT(fldFadeDrawTaskWork, unk0, 0);
+OFFSET_ASSERT(fldFadeDrawTaskWork, alpha, 128);
 
-struct fldLoadingIconMesh_tag
+/// Size 0x118.
+typedef struct fldLoadingIconMesh_tag
 {
-    u8 unk0[128];
-    f32 fadeAlpha;
-    f32 elapsed;
-    f32 duration;
-    u8 isShown;
-    u8 unk8d[7];
-    s16 flags;
-    s16 mode;
-    u8 state;
-    u8 unk99[3];
-    s32 isDispOn;
-    s64 pSceneObj;
-    s64 pNodeChild;
-    u8 unkb0[8];
-    s64 pMeshHead;
-    s64 pNodeHead;
-    u8 unkc8[8];
-    s64 pMeshMid;
-    s64 pNodeMid;
-    u8 unke0[8];
-    s64 pMeshTail;
-    s64 pNodeTail;
-    u8 unkf8[8];
-    s64 pMeshLast;
-    s64 pNodeLast;
-    u8 unk110[4];
-    u8 pad_114[4];
-};
-SIZE_ASSERT(fldLoadingIconMesh_tag, 280);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unk0, 0);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, fadeAlpha, 128);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, elapsed, 132);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, duration, 136);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, isShown, 140);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unk8d, 141);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, flags, 148);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, mode, 150);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, state, 152);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unk99, 153);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, isDispOn, 156);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pSceneObj, 160);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pNodeChild, 168);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unkb0, 176);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pMeshHead, 184);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pNodeHead, 192);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unkc8, 200);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pMeshMid, 208);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pNodeMid, 216);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unke0, 224);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pMeshTail, 232);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pNodeTail, 240);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unkf8, 248);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pMeshLast, 256);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, pNodeLast, 264);
-OFFSET_ASSERT(fldLoadingIconMesh_tag, unk110, 272);
+    u8 unk0[128]; ///< 0x0
+    f32 fadeAlpha; ///< 0x80
+    f32 elapsed; ///< 0x84
+    f32 duration; ///< 0x88
+    u8 isShown; ///< 0x8C
+    u8 unk8d[7]; ///< 0x8D
+    s16 flags; ///< 0x94
+    s16 mode; ///< 0x96
+    u8 state; ///< 0x98
+    u8 unk99[3]; ///< 0x99
+    s32 isDispOn; ///< 0x9C
+    s64 pSceneObj; ///< 0xA0
+    s64 pNodeChild; ///< 0xA8
+    u8 unkb0[8]; ///< 0xB0
+    s64 pMeshHead; ///< 0xB8
+    s64 pNodeHead; ///< 0xC0
+    u8 unkc8[8]; ///< 0xC8
+    s64 pMeshMid; ///< 0xD0
+    s64 pNodeMid; ///< 0xD8
+    u8 unke0[8]; ///< 0xE0
+    s64 pMeshTail; ///< 0xE8
+    s64 pNodeTail; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pMeshLast; ///< 0x100
+    s64 pNodeLast; ///< 0x108
+    u8 unk110[4]; ///< 0x110
+    u8 pad_114[4]; ///< 0x114
+} fldLoadingIconMesh;
+SIZE_ASSERT(fldLoadingIconMesh, 280);
+OFFSET_ASSERT(fldLoadingIconMesh, unk0, 0);
+OFFSET_ASSERT(fldLoadingIconMesh, fadeAlpha, 128);
+OFFSET_ASSERT(fldLoadingIconMesh, elapsed, 132);
+OFFSET_ASSERT(fldLoadingIconMesh, duration, 136);
+OFFSET_ASSERT(fldLoadingIconMesh, isShown, 140);
+OFFSET_ASSERT(fldLoadingIconMesh, unk8d, 141);
+OFFSET_ASSERT(fldLoadingIconMesh, flags, 148);
+OFFSET_ASSERT(fldLoadingIconMesh, mode, 150);
+OFFSET_ASSERT(fldLoadingIconMesh, state, 152);
+OFFSET_ASSERT(fldLoadingIconMesh, unk99, 153);
+OFFSET_ASSERT(fldLoadingIconMesh, isDispOn, 156);
+OFFSET_ASSERT(fldLoadingIconMesh, pSceneObj, 160);
+OFFSET_ASSERT(fldLoadingIconMesh, pNodeChild, 168);
+OFFSET_ASSERT(fldLoadingIconMesh, unkb0, 176);
+OFFSET_ASSERT(fldLoadingIconMesh, pMeshHead, 184);
+OFFSET_ASSERT(fldLoadingIconMesh, pNodeHead, 192);
+OFFSET_ASSERT(fldLoadingIconMesh, unkc8, 200);
+OFFSET_ASSERT(fldLoadingIconMesh, pMeshMid, 208);
+OFFSET_ASSERT(fldLoadingIconMesh, pNodeMid, 216);
+OFFSET_ASSERT(fldLoadingIconMesh, unke0, 224);
+OFFSET_ASSERT(fldLoadingIconMesh, pMeshTail, 232);
+OFFSET_ASSERT(fldLoadingIconMesh, pNodeTail, 240);
+OFFSET_ASSERT(fldLoadingIconMesh, unkf8, 248);
+OFFSET_ASSERT(fldLoadingIconMesh, pMeshLast, 256);
+OFFSET_ASSERT(fldLoadingIconMesh, pNodeLast, 264);
+OFFSET_ASSERT(fldLoadingIconMesh, unk110, 272);
 
-struct fldLoadingIconState_tag
+/// Size 0x95.
+typedef struct fldLoadingIconState_tag
 {
-    u8 unk0[148];
-    u8 flags;
-};
-SIZE_ASSERT(fldLoadingIconState_tag, 149);
-OFFSET_ASSERT(fldLoadingIconState_tag, unk0, 0);
-OFFSET_ASSERT(fldLoadingIconState_tag, flags, 148);
+    u8 unk0[148]; ///< 0x0
+    u8 flags; ///< 0x94
+} fldLoadingIconState;
+SIZE_ASSERT(fldLoadingIconState, 149);
+OFFSET_ASSERT(fldLoadingIconState, unk0, 0);
+OFFSET_ASSERT(fldLoadingIconState, flags, 148);
 
-struct fldLoadingIcon_tag
+/// Size 0x9C.
+typedef struct fldLoadingIcon_tag
 {
-    u8 unk0[132];
-    s32 elapsed;
-    f32 duration;
-    u8 unk8c[8];
-    s16 flags;
-    u8 unk96[2];
-    u8 state;
-    u8 pad_99[3];
-};
-SIZE_ASSERT(fldLoadingIcon_tag, 156);
-OFFSET_ASSERT(fldLoadingIcon_tag, unk0, 0);
-OFFSET_ASSERT(fldLoadingIcon_tag, elapsed, 132);
-OFFSET_ASSERT(fldLoadingIcon_tag, duration, 136);
-OFFSET_ASSERT(fldLoadingIcon_tag, unk8c, 140);
-OFFSET_ASSERT(fldLoadingIcon_tag, flags, 148);
-OFFSET_ASSERT(fldLoadingIcon_tag, unk96, 150);
-OFFSET_ASSERT(fldLoadingIcon_tag, state, 152);
+    u8 unk0[132]; ///< 0x0
+    s32 elapsed; ///< 0x84
+    f32 duration; ///< 0x88
+    u8 unk8c[8]; ///< 0x8C
+    s16 flags; ///< 0x94
+    u8 unk96[2]; ///< 0x96
+    u8 state; ///< 0x98
+    u8 pad_99[3]; ///< 0x99
+} fldLoadingIcon;
+SIZE_ASSERT(fldLoadingIcon, 156);
+OFFSET_ASSERT(fldLoadingIcon, unk0, 0);
+OFFSET_ASSERT(fldLoadingIcon, elapsed, 132);
+OFFSET_ASSERT(fldLoadingIcon, duration, 136);
+OFFSET_ASSERT(fldLoadingIcon, unk8c, 140);
+OFFSET_ASSERT(fldLoadingIcon, flags, 148);
+OFFSET_ASSERT(fldLoadingIcon, unk96, 150);
+OFFSET_ASSERT(fldLoadingIcon, state, 152);
 
-struct fldObjGroup_tag
+/// Size 0x1F0.
+typedef struct fldObjGroup_tag
 {
-    s64 pTexName;
-    u8 unk8[256];
-    s64 pMesh;
-    s64 pNode;
-    u8 unk118[192];
-    s64 pMeshExtra;
-    s64 pNodeExtra;
-    u8 unk1e8[4];
-    u8 pad_1ec[4];
-};
-SIZE_ASSERT(fldObjGroup_tag, 496);
-OFFSET_ASSERT(fldObjGroup_tag, pTexName, 0);
-OFFSET_ASSERT(fldObjGroup_tag, unk8, 8);
-OFFSET_ASSERT(fldObjGroup_tag, pMesh, 264);
-OFFSET_ASSERT(fldObjGroup_tag, pNode, 272);
-OFFSET_ASSERT(fldObjGroup_tag, unk118, 280);
-OFFSET_ASSERT(fldObjGroup_tag, pMeshExtra, 472);
-OFFSET_ASSERT(fldObjGroup_tag, pNodeExtra, 480);
-OFFSET_ASSERT(fldObjGroup_tag, unk1e8, 488);
+    s64 pTexName; ///< 0x0
+    u8 unk8[256]; ///< 0x8
+    s64 pMesh; ///< 0x108
+    s64 pNode; ///< 0x110
+    u8 unk118[192]; ///< 0x118
+    s64 pMeshExtra; ///< 0x1D8
+    s64 pNodeExtra; ///< 0x1E0
+    u8 unk1e8[4]; ///< 0x1E8
+    u8 pad_1ec[4]; ///< 0x1EC
+} fldObjGroup;
+SIZE_ASSERT(fldObjGroup, 496);
+OFFSET_ASSERT(fldObjGroup, pTexName, 0);
+OFFSET_ASSERT(fldObjGroup, unk8, 8);
+OFFSET_ASSERT(fldObjGroup, pMesh, 264);
+OFFSET_ASSERT(fldObjGroup, pNode, 272);
+OFFSET_ASSERT(fldObjGroup, unk118, 280);
+OFFSET_ASSERT(fldObjGroup, pMeshExtra, 472);
+OFFSET_ASSERT(fldObjGroup, pNodeExtra, 480);
+OFFSET_ASSERT(fldObjGroup, unk1e8, 488);
 
-struct fldObjParam_tag
+/// Size 0x94.
+typedef struct fldObjParam_tag
 {
-    u8 unk0[144];
-    s32 value;
-};
-SIZE_ASSERT(fldObjParam_tag, 148);
-OFFSET_ASSERT(fldObjParam_tag, unk0, 0);
-OFFSET_ASSERT(fldObjParam_tag, value, 144);
+    u8 unk0[144]; ///< 0x0
+    s32 value; ///< 0x90
+} fldObjParam;
+SIZE_ASSERT(fldObjParam, 148);
+OFFSET_ASSERT(fldObjParam, unk0, 0);
+OFFSET_ASSERT(fldObjParam, value, 144);
 
-struct fldObjSetRelease_tag
+/// Size 0x118.
+typedef struct fldObjSetRelease_tag
 {
-    s64 pName;
-    s64 pMeshFirst;
-    s64 pNodeFirst;
-    u8 unk18[8];
-    s64 pMeshSecond;
-    s64 pNodeSecond;
-    u8 unk30[8];
-    s64 pMeshThird;
-    s64 pNodeThird;
-    u8 unk48[8];
-    s64 pMeshFourth;
-    s64 pNodeFourth;
-    u8 unk60[8];
-    s64 pMeshFifth;
-    s64 pNodeFifth;
-    u8 unk78[40];
-    s64 pMeshSixth;
-    s64 pNodeSixth;
-    u8 unkb0[8];
-    s64 pMeshSeventh;
-    s64 pNodeSeventh;
-    u8 unkc8[8];
-    s64 pMeshEighth;
-    s64 pNodeEighth;
-    u8 unke0[8];
-    s64 pMeshNinth;
-    s64 pNodeNinth;
-    u8 unkf8[8];
-    s64 pMeshTenth;
-    s64 pNodeTenth;
-    u8 unk110[4];
-    u8 pad_114[4];
-};
-SIZE_ASSERT(fldObjSetRelease_tag, 280);
-OFFSET_ASSERT(fldObjSetRelease_tag, pName, 0);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshFirst, 8);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeFirst, 16);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk18, 24);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshSecond, 32);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeSecond, 40);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk30, 48);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshThird, 56);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeThird, 64);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk48, 72);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshFourth, 80);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeFourth, 88);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk60, 96);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshFifth, 104);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeFifth, 112);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk78, 120);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshSixth, 160);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeSixth, 168);
-OFFSET_ASSERT(fldObjSetRelease_tag, unkb0, 176);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshSeventh, 184);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeSeventh, 192);
-OFFSET_ASSERT(fldObjSetRelease_tag, unkc8, 200);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshEighth, 208);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeEighth, 216);
-OFFSET_ASSERT(fldObjSetRelease_tag, unke0, 224);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshNinth, 232);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeNinth, 240);
-OFFSET_ASSERT(fldObjSetRelease_tag, unkf8, 248);
-OFFSET_ASSERT(fldObjSetRelease_tag, pMeshTenth, 256);
-OFFSET_ASSERT(fldObjSetRelease_tag, pNodeTenth, 264);
-OFFSET_ASSERT(fldObjSetRelease_tag, unk110, 272);
+    s64 pName; ///< 0x0
+    s64 pMeshFirst; ///< 0x8
+    s64 pNodeFirst; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pMeshSecond; ///< 0x20
+    s64 pNodeSecond; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pMeshThird; ///< 0x38
+    s64 pNodeThird; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pMeshFourth; ///< 0x50
+    s64 pNodeFourth; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    s64 pMeshFifth; ///< 0x68
+    s64 pNodeFifth; ///< 0x70
+    u8 unk78[40]; ///< 0x78
+    s64 pMeshSixth; ///< 0xA0
+    s64 pNodeSixth; ///< 0xA8
+    u8 unkb0[8]; ///< 0xB0
+    s64 pMeshSeventh; ///< 0xB8
+    s64 pNodeSeventh; ///< 0xC0
+    u8 unkc8[8]; ///< 0xC8
+    s64 pMeshEighth; ///< 0xD0
+    s64 pNodeEighth; ///< 0xD8
+    u8 unke0[8]; ///< 0xE0
+    s64 pMeshNinth; ///< 0xE8
+    s64 pNodeNinth; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pMeshTenth; ///< 0x100
+    s64 pNodeTenth; ///< 0x108
+    u8 unk110[4]; ///< 0x110
+    u8 pad_114[4]; ///< 0x114
+} fldObjSetRelease_t;
+SIZE_ASSERT(fldObjSetRelease_t, 280);
+OFFSET_ASSERT(fldObjSetRelease_t, pName, 0);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshFirst, 8);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeFirst, 16);
+OFFSET_ASSERT(fldObjSetRelease_t, unk18, 24);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshSecond, 32);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeSecond, 40);
+OFFSET_ASSERT(fldObjSetRelease_t, unk30, 48);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshThird, 56);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeThird, 64);
+OFFSET_ASSERT(fldObjSetRelease_t, unk48, 72);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshFourth, 80);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeFourth, 88);
+OFFSET_ASSERT(fldObjSetRelease_t, unk60, 96);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshFifth, 104);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeFifth, 112);
+OFFSET_ASSERT(fldObjSetRelease_t, unk78, 120);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshSixth, 160);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeSixth, 168);
+OFFSET_ASSERT(fldObjSetRelease_t, unkb0, 176);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshSeventh, 184);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeSeventh, 192);
+OFFSET_ASSERT(fldObjSetRelease_t, unkc8, 200);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshEighth, 208);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeEighth, 216);
+OFFSET_ASSERT(fldObjSetRelease_t, unke0, 224);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshNinth, 232);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeNinth, 240);
+OFFSET_ASSERT(fldObjSetRelease_t, unkf8, 248);
+OFFSET_ASSERT(fldObjSetRelease_t, pMeshTenth, 256);
+OFFSET_ASSERT(fldObjSetRelease_t, pNodeTenth, 264);
+OFFSET_ASSERT(fldObjSetRelease_t, unk110, 272);
 
-struct fldObjSet_tag
+/// Size 0x118.
+typedef struct fldObjSet_tag
 {
-    u8 unk0[8];
-    s64 pMeshFirst;
-    s64 pNodeFirst;
-    u8 unk18[8];
-    s64 pMeshSecond;
-    s64 pNodeSecond;
-    u8 unk30[8];
-    s64 pMeshThird;
-    s64 pNodeThird;
-    u8 unk48[8];
-    s64 pMeshFourth;
-    s64 pNodeFourth;
-    u8 unk60[8];
-    s64 pMeshFifth;
-    s64 pNodeFifth;
-    u8 unk78[40];
-    s64 pMeshCloneFirst;
-    s64 pNodeNewFirst;
-    u8 unkb0[8];
-    s64 pMeshCloneThird;
-    s64 pNodeNewThird;
-    u8 unkc8[8];
-    s64 pMeshCloneFourth;
-    s64 pNodeNewFourth;
-    u8 unke0[8];
-    s64 pMeshCloneFifth;
-    s64 pNodeNewFifth;
-    u8 unkf8[8];
-    s64 pMeshCloneSecond;
-    s64 pNodeNewSecond;
-    u8 unk110[4];
-    u8 pad_114[4];
-};
-SIZE_ASSERT(fldObjSet_tag, 280);
-OFFSET_ASSERT(fldObjSet_tag, unk0, 0);
-OFFSET_ASSERT(fldObjSet_tag, pMeshFirst, 8);
-OFFSET_ASSERT(fldObjSet_tag, pNodeFirst, 16);
-OFFSET_ASSERT(fldObjSet_tag, unk18, 24);
-OFFSET_ASSERT(fldObjSet_tag, pMeshSecond, 32);
-OFFSET_ASSERT(fldObjSet_tag, pNodeSecond, 40);
-OFFSET_ASSERT(fldObjSet_tag, unk30, 48);
-OFFSET_ASSERT(fldObjSet_tag, pMeshThird, 56);
-OFFSET_ASSERT(fldObjSet_tag, pNodeThird, 64);
-OFFSET_ASSERT(fldObjSet_tag, unk48, 72);
-OFFSET_ASSERT(fldObjSet_tag, pMeshFourth, 80);
-OFFSET_ASSERT(fldObjSet_tag, pNodeFourth, 88);
-OFFSET_ASSERT(fldObjSet_tag, unk60, 96);
-OFFSET_ASSERT(fldObjSet_tag, pMeshFifth, 104);
-OFFSET_ASSERT(fldObjSet_tag, pNodeFifth, 112);
-OFFSET_ASSERT(fldObjSet_tag, unk78, 120);
-OFFSET_ASSERT(fldObjSet_tag, pMeshCloneFirst, 160);
-OFFSET_ASSERT(fldObjSet_tag, pNodeNewFirst, 168);
-OFFSET_ASSERT(fldObjSet_tag, unkb0, 176);
-OFFSET_ASSERT(fldObjSet_tag, pMeshCloneThird, 184);
-OFFSET_ASSERT(fldObjSet_tag, pNodeNewThird, 192);
-OFFSET_ASSERT(fldObjSet_tag, unkc8, 200);
-OFFSET_ASSERT(fldObjSet_tag, pMeshCloneFourth, 208);
-OFFSET_ASSERT(fldObjSet_tag, pNodeNewFourth, 216);
-OFFSET_ASSERT(fldObjSet_tag, unke0, 224);
-OFFSET_ASSERT(fldObjSet_tag, pMeshCloneFifth, 232);
-OFFSET_ASSERT(fldObjSet_tag, pNodeNewFifth, 240);
-OFFSET_ASSERT(fldObjSet_tag, unkf8, 248);
-OFFSET_ASSERT(fldObjSet_tag, pMeshCloneSecond, 256);
-OFFSET_ASSERT(fldObjSet_tag, pNodeNewSecond, 264);
-OFFSET_ASSERT(fldObjSet_tag, unk110, 272);
+    u8 unk0[8]; ///< 0x0
+    s64 pMeshFirst; ///< 0x8
+    s64 pNodeFirst; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pMeshSecond; ///< 0x20
+    s64 pNodeSecond; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pMeshThird; ///< 0x38
+    s64 pNodeThird; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pMeshFourth; ///< 0x50
+    s64 pNodeFourth; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    s64 pMeshFifth; ///< 0x68
+    s64 pNodeFifth; ///< 0x70
+    u8 unk78[40]; ///< 0x78
+    s64 pMeshCloneFirst; ///< 0xA0
+    s64 pNodeNewFirst; ///< 0xA8
+    u8 unkb0[8]; ///< 0xB0
+    s64 pMeshCloneThird; ///< 0xB8
+    s64 pNodeNewThird; ///< 0xC0
+    u8 unkc8[8]; ///< 0xC8
+    s64 pMeshCloneFourth; ///< 0xD0
+    s64 pNodeNewFourth; ///< 0xD8
+    u8 unke0[8]; ///< 0xE0
+    s64 pMeshCloneFifth; ///< 0xE8
+    s64 pNodeNewFifth; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pMeshCloneSecond; ///< 0x100
+    s64 pNodeNewSecond; ///< 0x108
+    u8 unk110[4]; ///< 0x110
+    u8 pad_114[4]; ///< 0x114
+} fldObjSet;
+SIZE_ASSERT(fldObjSet, 280);
+OFFSET_ASSERT(fldObjSet, unk0, 0);
+OFFSET_ASSERT(fldObjSet, pMeshFirst, 8);
+OFFSET_ASSERT(fldObjSet, pNodeFirst, 16);
+OFFSET_ASSERT(fldObjSet, unk18, 24);
+OFFSET_ASSERT(fldObjSet, pMeshSecond, 32);
+OFFSET_ASSERT(fldObjSet, pNodeSecond, 40);
+OFFSET_ASSERT(fldObjSet, unk30, 48);
+OFFSET_ASSERT(fldObjSet, pMeshThird, 56);
+OFFSET_ASSERT(fldObjSet, pNodeThird, 64);
+OFFSET_ASSERT(fldObjSet, unk48, 72);
+OFFSET_ASSERT(fldObjSet, pMeshFourth, 80);
+OFFSET_ASSERT(fldObjSet, pNodeFourth, 88);
+OFFSET_ASSERT(fldObjSet, unk60, 96);
+OFFSET_ASSERT(fldObjSet, pMeshFifth, 104);
+OFFSET_ASSERT(fldObjSet, pNodeFifth, 112);
+OFFSET_ASSERT(fldObjSet, unk78, 120);
+OFFSET_ASSERT(fldObjSet, pMeshCloneFirst, 160);
+OFFSET_ASSERT(fldObjSet, pNodeNewFirst, 168);
+OFFSET_ASSERT(fldObjSet, unkb0, 176);
+OFFSET_ASSERT(fldObjSet, pMeshCloneThird, 184);
+OFFSET_ASSERT(fldObjSet, pNodeNewThird, 192);
+OFFSET_ASSERT(fldObjSet, unkc8, 200);
+OFFSET_ASSERT(fldObjSet, pMeshCloneFourth, 208);
+OFFSET_ASSERT(fldObjSet, pNodeNewFourth, 216);
+OFFSET_ASSERT(fldObjSet, unke0, 224);
+OFFSET_ASSERT(fldObjSet, pMeshCloneFifth, 232);
+OFFSET_ASSERT(fldObjSet, pNodeNewFifth, 240);
+OFFSET_ASSERT(fldObjSet, unkf8, 248);
+OFFSET_ASSERT(fldObjSet, pMeshCloneSecond, 256);
+OFFSET_ASSERT(fldObjSet, pNodeNewSecond, 264);
+OFFSET_ASSERT(fldObjSet, unk110, 272);
 
-struct fldPresentInit_tag
+/// Size 0x104.
+typedef struct fldPresentInit_tag
 {
-    u8 unk0[228];
-    s32 time;
-    u8 unke8[12];
-    s16 flags;
-    u8 unkf6[2];
-    u8 state;
-    u8 unkf9[7];
-    s32 timer;
-};
-SIZE_ASSERT(fldPresentInit_tag, 260);
-OFFSET_ASSERT(fldPresentInit_tag, unk0, 0);
-OFFSET_ASSERT(fldPresentInit_tag, time, 228);
-OFFSET_ASSERT(fldPresentInit_tag, unke8, 232);
-OFFSET_ASSERT(fldPresentInit_tag, flags, 244);
-OFFSET_ASSERT(fldPresentInit_tag, unkf6, 246);
-OFFSET_ASSERT(fldPresentInit_tag, state, 248);
-OFFSET_ASSERT(fldPresentInit_tag, unkf9, 249);
-OFFSET_ASSERT(fldPresentInit_tag, timer, 256);
+    u8 unk0[228]; ///< 0x0
+    s32 time; ///< 0xE4
+    u8 unke8[12]; ///< 0xE8
+    s16 flags; ///< 0xF4
+    u8 unkf6[2]; ///< 0xF6
+    u8 state; ///< 0xF8
+    u8 unkf9[7]; ///< 0xF9
+    s32 timer; ///< 0x100
+} fldPresentInit_t;
+SIZE_ASSERT(fldPresentInit_t, 260);
+OFFSET_ASSERT(fldPresentInit_t, unk0, 0);
+OFFSET_ASSERT(fldPresentInit_t, time, 228);
+OFFSET_ASSERT(fldPresentInit_t, unke8, 232);
+OFFSET_ASSERT(fldPresentInit_t, flags, 244);
+OFFSET_ASSERT(fldPresentInit_t, unkf6, 246);
+OFFSET_ASSERT(fldPresentInit_t, state, 248);
+OFFSET_ASSERT(fldPresentInit_t, unkf9, 249);
+OFFSET_ASSERT(fldPresentInit_t, timer, 256);
 
-struct fldPresentStatus_tag
+/// Size 0xF9.
+typedef struct fldPresentStatus_tag
 {
-    u8 unk0[248];
-    u8 state;
-};
-SIZE_ASSERT(fldPresentStatus_tag, 249);
-OFFSET_ASSERT(fldPresentStatus_tag, unk0, 0);
-OFFSET_ASSERT(fldPresentStatus_tag, state, 248);
+    u8 unk0[248]; ///< 0x0
+    u8 state; ///< 0xF8
+} fldPresentStatus;
+SIZE_ASSERT(fldPresentStatus, 249);
+OFFSET_ASSERT(fldPresentStatus, unk0, 0);
+OFFSET_ASSERT(fldPresentStatus, state, 248);
 
-struct fldPresent_tag
+/// Size 0x1F0.
+typedef struct fldPresent_tag
 {
-    u8 unk0[224];
-    f32 frameDelta;
-    f32 time;
-    u8 unke8[4];
-    u8 isVisible;
-    u8 unked[7];
-    s16 flags;
-    s16 mode;
-    u8 state;
-    u8 unkf9[3];
-    s32 isDispOn;
-    f32 fadeTime;
-    u8 animStarted;
-    u8 unk105[3];
-    s64 pMeshA;
-    s64 pNodeA;
-    u8 unk118[8];
-    u8 isOpen;
-    u8 isLoaded;
-    u8 isShown;
-    u8 isHidden;
-    u8 isFading;
-    u8 isBlink;
-    u8 isReady;
-    u8 unk127[1];
-    s64 pMeshB;
-    s64 pNodeB;
-    u8 unk138[8];
-    s64 pMeshC;
-    s64 pNodeC;
-    u8 unk150[8];
-    s64 pMeshD;
-    s64 pNodeD;
-    u8 unk168[8];
-    s64 pMeshE;
-    s64 pNodeE;
-    u8 unk180[8];
-    s64 pMeshF;
-    s64 pNodeF;
-    u8 unk198[8];
-    s64 pMeshG;
-    s64 pNodeG;
-    u8 unk1b0[8];
-    s64 pMeshH;
-    s64 pNodeH;
-    u8 unk1c8[8];
-    u8 isActive;
-    u8 unk1d1[7];
-    s64 pMeshI;
-    s64 pNodeI;
-    u8 unk1e8[4];
-    u8 pad_1ec[4];
-};
-SIZE_ASSERT(fldPresent_tag, 496);
-OFFSET_ASSERT(fldPresent_tag, unk0, 0);
-OFFSET_ASSERT(fldPresent_tag, frameDelta, 224);
-OFFSET_ASSERT(fldPresent_tag, time, 228);
-OFFSET_ASSERT(fldPresent_tag, unke8, 232);
-OFFSET_ASSERT(fldPresent_tag, isVisible, 236);
-OFFSET_ASSERT(fldPresent_tag, unked, 237);
-OFFSET_ASSERT(fldPresent_tag, flags, 244);
-OFFSET_ASSERT(fldPresent_tag, mode, 246);
-OFFSET_ASSERT(fldPresent_tag, state, 248);
-OFFSET_ASSERT(fldPresent_tag, unkf9, 249);
-OFFSET_ASSERT(fldPresent_tag, isDispOn, 252);
-OFFSET_ASSERT(fldPresent_tag, fadeTime, 256);
-OFFSET_ASSERT(fldPresent_tag, animStarted, 260);
-OFFSET_ASSERT(fldPresent_tag, unk105, 261);
-OFFSET_ASSERT(fldPresent_tag, pMeshA, 264);
-OFFSET_ASSERT(fldPresent_tag, pNodeA, 272);
-OFFSET_ASSERT(fldPresent_tag, unk118, 280);
-OFFSET_ASSERT(fldPresent_tag, isOpen, 288);
-OFFSET_ASSERT(fldPresent_tag, isLoaded, 289);
-OFFSET_ASSERT(fldPresent_tag, isShown, 290);
-OFFSET_ASSERT(fldPresent_tag, isHidden, 291);
-OFFSET_ASSERT(fldPresent_tag, isFading, 292);
-OFFSET_ASSERT(fldPresent_tag, isBlink, 293);
-OFFSET_ASSERT(fldPresent_tag, isReady, 294);
-OFFSET_ASSERT(fldPresent_tag, unk127, 295);
-OFFSET_ASSERT(fldPresent_tag, pMeshB, 296);
-OFFSET_ASSERT(fldPresent_tag, pNodeB, 304);
-OFFSET_ASSERT(fldPresent_tag, unk138, 312);
-OFFSET_ASSERT(fldPresent_tag, pMeshC, 320);
-OFFSET_ASSERT(fldPresent_tag, pNodeC, 328);
-OFFSET_ASSERT(fldPresent_tag, unk150, 336);
-OFFSET_ASSERT(fldPresent_tag, pMeshD, 344);
-OFFSET_ASSERT(fldPresent_tag, pNodeD, 352);
-OFFSET_ASSERT(fldPresent_tag, unk168, 360);
-OFFSET_ASSERT(fldPresent_tag, pMeshE, 368);
-OFFSET_ASSERT(fldPresent_tag, pNodeE, 376);
-OFFSET_ASSERT(fldPresent_tag, unk180, 384);
-OFFSET_ASSERT(fldPresent_tag, pMeshF, 392);
-OFFSET_ASSERT(fldPresent_tag, pNodeF, 400);
-OFFSET_ASSERT(fldPresent_tag, unk198, 408);
-OFFSET_ASSERT(fldPresent_tag, pMeshG, 416);
-OFFSET_ASSERT(fldPresent_tag, pNodeG, 424);
-OFFSET_ASSERT(fldPresent_tag, unk1b0, 432);
-OFFSET_ASSERT(fldPresent_tag, pMeshH, 440);
-OFFSET_ASSERT(fldPresent_tag, pNodeH, 448);
-OFFSET_ASSERT(fldPresent_tag, unk1c8, 456);
-OFFSET_ASSERT(fldPresent_tag, isActive, 464);
-OFFSET_ASSERT(fldPresent_tag, unk1d1, 465);
-OFFSET_ASSERT(fldPresent_tag, pMeshI, 472);
-OFFSET_ASSERT(fldPresent_tag, pNodeI, 480);
-OFFSET_ASSERT(fldPresent_tag, unk1e8, 488);
+    u8 unk0[224]; ///< 0x0
+    f32 frameDelta; ///< 0xE0
+    f32 time; ///< 0xE4
+    u8 unke8[4]; ///< 0xE8
+    u8 isVisible; ///< 0xEC
+    u8 unked[7]; ///< 0xED
+    s16 flags; ///< 0xF4
+    s16 mode; ///< 0xF6
+    u8 state; ///< 0xF8
+    u8 unkf9[3]; ///< 0xF9
+    s32 isDispOn; ///< 0xFC
+    f32 fadeTime; ///< 0x100
+    u8 animStarted; ///< 0x104
+    u8 unk105[3]; ///< 0x105
+    s64 pMeshA; ///< 0x108
+    s64 pNodeA; ///< 0x110
+    u8 unk118[8]; ///< 0x118
+    u8 isOpen; ///< 0x120
+    u8 isLoaded; ///< 0x121
+    u8 isShown; ///< 0x122
+    u8 isHidden; ///< 0x123
+    u8 isFading; ///< 0x124
+    u8 isBlink; ///< 0x125
+    u8 isReady; ///< 0x126
+    u8 unk127[1]; ///< 0x127
+    s64 pMeshB; ///< 0x128
+    s64 pNodeB; ///< 0x130
+    u8 unk138[8]; ///< 0x138
+    s64 pMeshC; ///< 0x140
+    s64 pNodeC; ///< 0x148
+    u8 unk150[8]; ///< 0x150
+    s64 pMeshD; ///< 0x158
+    s64 pNodeD; ///< 0x160
+    u8 unk168[8]; ///< 0x168
+    s64 pMeshE; ///< 0x170
+    s64 pNodeE; ///< 0x178
+    u8 unk180[8]; ///< 0x180
+    s64 pMeshF; ///< 0x188
+    s64 pNodeF; ///< 0x190
+    u8 unk198[8]; ///< 0x198
+    s64 pMeshG; ///< 0x1A0
+    s64 pNodeG; ///< 0x1A8
+    u8 unk1b0[8]; ///< 0x1B0
+    s64 pMeshH; ///< 0x1B8
+    s64 pNodeH; ///< 0x1C0
+    u8 unk1c8[8]; ///< 0x1C8
+    u8 isActive; ///< 0x1D0
+    u8 unk1d1[7]; ///< 0x1D1
+    s64 pMeshI; ///< 0x1D8
+    s64 pNodeI; ///< 0x1E0
+    u8 unk1e8[4]; ///< 0x1E8
+    u8 pad_1ec[4]; ///< 0x1EC
+} fldPresent;
+SIZE_ASSERT(fldPresent, 496);
+OFFSET_ASSERT(fldPresent, unk0, 0);
+OFFSET_ASSERT(fldPresent, frameDelta, 224);
+OFFSET_ASSERT(fldPresent, time, 228);
+OFFSET_ASSERT(fldPresent, unke8, 232);
+OFFSET_ASSERT(fldPresent, isVisible, 236);
+OFFSET_ASSERT(fldPresent, unked, 237);
+OFFSET_ASSERT(fldPresent, flags, 244);
+OFFSET_ASSERT(fldPresent, mode, 246);
+OFFSET_ASSERT(fldPresent, state, 248);
+OFFSET_ASSERT(fldPresent, unkf9, 249);
+OFFSET_ASSERT(fldPresent, isDispOn, 252);
+OFFSET_ASSERT(fldPresent, fadeTime, 256);
+OFFSET_ASSERT(fldPresent, animStarted, 260);
+OFFSET_ASSERT(fldPresent, unk105, 261);
+OFFSET_ASSERT(fldPresent, pMeshA, 264);
+OFFSET_ASSERT(fldPresent, pNodeA, 272);
+OFFSET_ASSERT(fldPresent, unk118, 280);
+OFFSET_ASSERT(fldPresent, isOpen, 288);
+OFFSET_ASSERT(fldPresent, isLoaded, 289);
+OFFSET_ASSERT(fldPresent, isShown, 290);
+OFFSET_ASSERT(fldPresent, isHidden, 291);
+OFFSET_ASSERT(fldPresent, isFading, 292);
+OFFSET_ASSERT(fldPresent, isBlink, 293);
+OFFSET_ASSERT(fldPresent, isReady, 294);
+OFFSET_ASSERT(fldPresent, unk127, 295);
+OFFSET_ASSERT(fldPresent, pMeshB, 296);
+OFFSET_ASSERT(fldPresent, pNodeB, 304);
+OFFSET_ASSERT(fldPresent, unk138, 312);
+OFFSET_ASSERT(fldPresent, pMeshC, 320);
+OFFSET_ASSERT(fldPresent, pNodeC, 328);
+OFFSET_ASSERT(fldPresent, unk150, 336);
+OFFSET_ASSERT(fldPresent, pMeshD, 344);
+OFFSET_ASSERT(fldPresent, pNodeD, 352);
+OFFSET_ASSERT(fldPresent, unk168, 360);
+OFFSET_ASSERT(fldPresent, pMeshE, 368);
+OFFSET_ASSERT(fldPresent, pNodeE, 376);
+OFFSET_ASSERT(fldPresent, unk180, 384);
+OFFSET_ASSERT(fldPresent, pMeshF, 392);
+OFFSET_ASSERT(fldPresent, pNodeF, 400);
+OFFSET_ASSERT(fldPresent, unk198, 408);
+OFFSET_ASSERT(fldPresent, pMeshG, 416);
+OFFSET_ASSERT(fldPresent, pNodeG, 424);
+OFFSET_ASSERT(fldPresent, unk1b0, 432);
+OFFSET_ASSERT(fldPresent, pMeshH, 440);
+OFFSET_ASSERT(fldPresent, pNodeH, 448);
+OFFSET_ASSERT(fldPresent, unk1c8, 456);
+OFFSET_ASSERT(fldPresent, isActive, 464);
+OFFSET_ASSERT(fldPresent, unk1d1, 465);
+OFFSET_ASSERT(fldPresent, pMeshI, 472);
+OFFSET_ASSERT(fldPresent, pNodeI, 480);
+OFFSET_ASSERT(fldPresent, unk1e8, 488);
 
-struct fldTextureCapture_tag
+/// Size 0x98.
+typedef struct fldTextureCapture_tag
 {
-    s64 pTexture;
-    u8 unk8[142];
-    u8 pad_96[2];
-};
-SIZE_ASSERT(fldTextureCapture_tag, 152);
-OFFSET_ASSERT(fldTextureCapture_tag, pTexture, 0);
-OFFSET_ASSERT(fldTextureCapture_tag, unk8, 8);
+    s64 pTexture; ///< 0x0
+    u8 unk8[142]; ///< 0x8
+    u8 pad_96[2]; ///< 0x96
+} fldTextureCapture_t;
+SIZE_ASSERT(fldTextureCapture_t, 152);
+OFFSET_ASSERT(fldTextureCapture_t, pTexture, 0);
+OFFSET_ASSERT(fldTextureCapture_t, unk8, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldObjReleaseAll(fldObjGroup_tag *a0);
-bool fldPresentIsReady(fldPresentStatus_tag *a0);
-void fldPresentInit(fldPresentInit_tag *a0);
-void fldPresentUpdate(fldPresent_tag *a0, s16 a1, f32 a2);
+void fldObjReleaseAll(fldObjGroup *a0);
+bool fldPresentIsReady(fldPresentStatus *a0);
+void fldPresentInit(fldPresentInit_t *a0);
+void fldPresentUpdate(fldPresent *a0, s16 a1, f32 a2);
 s64 fldObjGetSize(void);
-void fldTextureCapture(fldTextureCapture_tag *a0, long double a1);
-u64 *fldFadeDraw_2(fldFadeDrawTaskWork_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
-gfdName_tag *fldWipeParallelShortLoad(gfdName_tag **ppWork, long double arg);
-s64 fldObjSetPrepare(fldObjSet_tag *a0);
-s64 fldObjSetParam(fldObjParam_tag *a0, u32 *a1);
-bool fldLoadingIconIsIdle(fldLoadingIconState_tag *a0);
-void fldObjSetRelease(fldObjSetRelease_tag *a0);
-bool fldCaptureIsBusy(fldCaptureBusyState_tag *a0);
-s64 fldCaptureStart(fldCaptureSequence_tag *a0);
-s64 fldLoadingIconHide(fldLoadingIcon_tag *a0, f32 a1);
-void fldLoadingIconUpdate(fldLoadingIconMesh_tag *a0, s16 a1, f32 a2);
-void fldLoadingIconShow(fldLoadingIcon_tag *a0, f32 a1);
-void fldCaptureEnd(fldCaptureSequence_tag *a0);
+void fldTextureCapture(fldTextureCapture_t *a0, long double a1);
+u64 *fldFadeDraw_2(fldFadeDrawTaskWork *a0, f32 a1, u32 a2, char *a3, u32 a4);
+gfdName *fldWipeParallelShortLoad(gfdName **ppWork, long double arg);
+s64 fldObjSetPrepare(fldObjSet *a0);
+s64 fldObjSetParam(fldObjParam *a0, u32 *a1);
+bool fldLoadingIconIsIdle(fldLoadingIconState *a0);
+void fldObjSetRelease(fldObjSetRelease_t *a0);
+bool fldCaptureIsBusy(fldCaptureBusyState *a0);
+s64 fldCaptureStart(fldCaptureSequence *a0);
+s64 fldLoadingIconHide(fldLoadingIcon *a0, f32 a1);
+void fldLoadingIconUpdate(fldLoadingIconMesh *a0, s16 a1, f32 a2);
+void fldLoadingIconShow(fldLoadingIcon *a0, f32 a1);
+void fldCaptureEnd(fldCaptureSequence *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 criAtomVoice_CalculateNativeWorkSize(s32 *a0, s64 a1);
+s64 criAtomVoice_CalculateNativeWorkSize(s32 *a0);
 s64 criAtomVoice_Initialize(s32 *a0, s64 a1, s32 a2);
 s64 criAtomVoice_Finalize(void);
 s64 criAtomVoice_DestroyListItem(s64 a0, s64 a1);

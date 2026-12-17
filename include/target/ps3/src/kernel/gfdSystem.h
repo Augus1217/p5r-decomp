@@ -3,34 +3,35 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdTime_tag
+/// Size 0x14.
+typedef struct gfdTime_tag
 {
-    s16 sec;
-    s16 min;
-    s16 hour;
-    s16 mday;
-    s16 mon;
-    u8 unka[2];
-    s32 year;
-    s16 wday;
-    u8 unk12[2];
-};
-SIZE_ASSERT(gfdTime_tag, 20);
-OFFSET_ASSERT(gfdTime_tag, sec, 0);
-OFFSET_ASSERT(gfdTime_tag, min, 2);
-OFFSET_ASSERT(gfdTime_tag, hour, 4);
-OFFSET_ASSERT(gfdTime_tag, mday, 6);
-OFFSET_ASSERT(gfdTime_tag, mon, 8);
-OFFSET_ASSERT(gfdTime_tag, unka, 10);
-OFFSET_ASSERT(gfdTime_tag, year, 12);
-OFFSET_ASSERT(gfdTime_tag, wday, 16);
-OFFSET_ASSERT(gfdTime_tag, unk12, 18);
+    s16 sec; ///< 0x0
+    s16 min; ///< 0x2
+    s16 hour; ///< 0x4
+    s16 mday; ///< 0x6
+    s16 mon; ///< 0x8
+    u8 unka[2]; ///< 0xA
+    s32 year; ///< 0xC
+    s16 wday; ///< 0x10
+    u8 unk12[2]; ///< 0x12
+} gfdTime;
+SIZE_ASSERT(gfdTime, 20);
+OFFSET_ASSERT(gfdTime, sec, 0);
+OFFSET_ASSERT(gfdTime, min, 2);
+OFFSET_ASSERT(gfdTime, hour, 4);
+OFFSET_ASSERT(gfdTime, mday, 6);
+OFFSET_ASSERT(gfdTime, mon, 8);
+OFFSET_ASSERT(gfdTime, unka, 10);
+OFFSET_ASSERT(gfdTime, year, 12);
+OFFSET_ASSERT(gfdTime, wday, 16);
+OFFSET_ASSERT(gfdTime, unk12, 18);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 f32 gfdSystemGetTime(void);
-void gfdLocalTime(gfdTime_tag *pTime);
+void gfdLocalTime(gfdTime *pTime);
 s64 nxOsGetAvailableCoreMask(void);
 s32 gfdAtomicIncrement(s32 *ptr);
 s32 gfdAtomicDecrement(s32 *ptr);

@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/facility/fclList.h"
 
-INCLUDE_ASM(evtWipeCreate_0); // fclCmbWipeWork_tag *evtWipeCreate_0(utlListWork_s **a1)
-INCLUDE_ASM(fldPanelSearchObjAnimSetDestroy); // void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet_tag *pAnimSet)
+INCLUDE_ASM(evtWipeCreate_0); // fclCmbWipeWork *evtWipeCreate_0(utlListWork_s **a1)
+INCLUDE_ASM(fldPanelSearchObjAnimSetDestroy); // void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
 INCLUDE_ASM(fclListFinishTailMovers); // utlListNodeWork_s *fclListFinishTailMovers(utlListWork_s **a1)
 INCLUDE_ASM(utlMoverUpdateEasedOffset); // bool utlMoverUpdateEasedOffset(__int64, void *, int)
 INCLUDE_ASM(fclCmbWipeListSetNowTime); // void fclCmbWipeListSetNowTime(utlListWork_s **a1, float a2)
@@ -15,10 +15,10 @@ INCLUDE_ASM(fclWipeCreateAlpha); // void fclWipeCreateAlpha(int, int, char, utlL
 INCLUDE_ASM(fclCmbWipeFadeCreate); // void fclCmbWipeFadeCreate(int, int, char, utlListWork_s **, float, float, float, float)
 INCLUDE_ASM(fclCmbDrawRotatedRect); // float fclCmbDrawRotatedRect(__int64, int, unsigned int, unsigned int, float, float, long double, float, float, float, float, float)
 INCLUDE_ASM(fclCmbParticleWorkCreate); // __int64 fclCmbParticleWorkCreate()
-INCLUDE_ASM(fclListCtrlSoundUpdate); // __int64 fclListCtrlSoundUpdate(fclListCtrlSound_tag *, __int64, __int64)
-INCLUDE_ASM(fclListCtrlStateUpdate); // __int64 fclListCtrlStateUpdate(fclListCtrlState_tag *, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fclListCtrlSoundUpdateTask); // __int64 fclListCtrlSoundUpdateTask(fclListCtrlSound_tag *, __int64, __int64, __int64)
+INCLUDE_ASM(fclListCtrlSoundUpdate); // __int64 fclListCtrlSoundUpdate(fclListCtrlSound *, __int64, __int64)
+INCLUDE_ASM(fclListCtrlStateUpdate); // __int64 fclListCtrlStateUpdate(fclListCtrlState *, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+INCLUDE_ASM(fclListCtrlSoundUpdateTask); // __int64 fclListCtrlSoundUpdateTask(fclListCtrlSound *, __int64, __int64, __int64)
 INCLUDE_ASM(fclListNodeReset); // utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, int a2)
-INCLUDE_ASM(fclStateSlotSetId); // void fclStateSlotSetId(fclStateSlot_tag *, int)
-INCLUDE_ASM(fclCmbFadeSetTarget); // void fclCmbFadeSetTarget(char, fclCmbRootEffectWork_tag *, float, float, float, float, float)
-INCLUDE_ASM(fclFadeSetDefault); // __int64 fclFadeSetDefault(__int64 a1, __int64 a2, double a3, double a4, double a5, double a6, double a7)
+INCLUDE_ASM(fclStateSlotSetId); // void fclStateSlotSetId(fclStateSlot *, int)
+INCLUDE_ASM(fclCmbFadeSetTarget); // void fclCmbFadeSetTarget(char, fclCmbRootEffectWork *, float, float, float, float, float)
+INCLUDE_ASM(fclFadeSetDefault); // __int64 fclFadeSetDefault(__int64 a1, __int64 a2, double a3, double a4, double a5)

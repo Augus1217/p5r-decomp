@@ -17,5 +17,5 @@ void *criThread_CreateWithConfig(void *a0, s32 a1, s32 a2, void *a3, void *a4, c
 #endif
 
 #ifdef __cplusplus
-s64 crithread_process(void*a0);
+s64 crithread_process(void *a0);
 #endif

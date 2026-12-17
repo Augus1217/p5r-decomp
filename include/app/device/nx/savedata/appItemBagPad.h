@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appItemBagPad_fields
+/// Size 0x18.
+class appItemBagPad
 {
-    s64 m_pData;
-    s32 m_Count;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appItemBagPad_fields, 16);
-OFFSET_ASSERT(appItemBagPad_fields, m_pData, 0);
-OFFSET_ASSERT(appItemBagPad_fields, m_Count, 8);
-OFFSET_ASSERT(appItemBagPad_fields, m_unk14, 12);
+public:
+    s64 m_pData; ///< 0x8
+    s32 m_Count; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appItemBagPad
-{
-    appItemBagPad_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
     virtual s64 SwapEndian();
 };
 SIZE_ASSERT(appItemBagPad, 24);
-OFFSET_ASSERT(appItemBagPad, fields, 8);
-
-struct appItemBagPad_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Store)(void);
-    bool(*Load)(void);
-    s64(*SwapEndian)(void);
-};
-SIZE_ASSERT(appItemBagPad_vtbl, 56);
-OFFSET_ASSERT(appItemBagPad_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appItemBagPad_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appItemBagPad_vtbl, GetValue, 16);
-OFFSET_ASSERT(appItemBagPad_vtbl, GetSize, 24);
-OFFSET_ASSERT(appItemBagPad_vtbl, Store, 32);
-OFFSET_ASSERT(appItemBagPad_vtbl, Load, 40);
-OFFSET_ASSERT(appItemBagPad_vtbl, SwapEndian, 48);
+OFFSET_ASSERT(appItemBagPad, m_pData, 8);
+OFFSET_ASSERT(appItemBagPad, m_Count, 16);
+OFFSET_ASSERT(appItemBagPad, m_unk14, 20);

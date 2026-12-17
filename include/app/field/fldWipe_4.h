@@ -3,353 +3,373 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldScrWipeVelvet_tag
+/// Size 0x88.
+typedef struct fldScrWipeVelvet_tag
 {
-    PAK_FILE *pPakFile;
-    u8 unk8[80];
-    s64 pMem;
-    gfdTexture_tag *pTexture;
-    u8 unk68[30];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldScrWipeVelvet_tag, 136);
-OFFSET_ASSERT(fldScrWipeVelvet_tag, pPakFile, 0);
-OFFSET_ASSERT(fldScrWipeVelvet_tag, unk8, 8);
-OFFSET_ASSERT(fldScrWipeVelvet_tag, pMem, 88);
-OFFSET_ASSERT(fldScrWipeVelvet_tag, pTexture, 96);
-OFFSET_ASSERT(fldScrWipeVelvet_tag, unk68, 104);
+    PAK_FILE *pPakFile; ///< 0x0
+    u8 unk8[80]; ///< 0x8
+    s64 pMem; ///< 0x58
+    gfdTexture *pTexture; ///< 0x60
+    u8 unk68[30]; ///< 0x68
+    u8 pad_86[2]; ///< 0x86
+} fldScrWipeVelvet;
+SIZE_ASSERT(fldScrWipeVelvet, 136);
+OFFSET_ASSERT(fldScrWipeVelvet, pPakFile, 0);
+OFFSET_ASSERT(fldScrWipeVelvet, unk8, 8);
+OFFSET_ASSERT(fldScrWipeVelvet, pMem, 88);
+OFFSET_ASSERT(fldScrWipeVelvet, pTexture, 96);
+OFFSET_ASSERT(fldScrWipeVelvet, unk68, 104);
 
-struct fldWipeColor_tag
+/// Size 0x84.
+typedef struct fldWipeColor_tag
 {
-    u8 unk0[128];
-    s32 color;
-};
-SIZE_ASSERT(fldWipeColor_tag, 132);
-OFFSET_ASSERT(fldWipeColor_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeColor_tag, color, 128);
+    u8 unk0[128]; ///< 0x0
+    s32 color; ///< 0x80
+} fldWipeColor;
+SIZE_ASSERT(fldWipeColor, 132);
+OFFSET_ASSERT(fldWipeColor, unk0, 0);
+OFFSET_ASSERT(fldWipeColor, color, 128);
 
-struct fldWipeDoorLoadChained_tag
+/// Size 0x88.
+typedef struct fldWipeDoorLoadChained_tag
 {
-    s64 pPak;
-    u8 unk8[126];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeDoorLoadChained_tag, 136);
-OFFSET_ASSERT(fldWipeDoorLoadChained_tag, pPak, 0);
-OFFSET_ASSERT(fldWipeDoorLoadChained_tag, unk8, 8);
+    s64 pPak; ///< 0x0
+    u8 unk8[126]; ///< 0x8
+    u8 pad_86[2]; ///< 0x86
+} fldWipeDoorLoadChained_t;
+SIZE_ASSERT(fldWipeDoorLoadChained_t, 136);
+OFFSET_ASSERT(fldWipeDoorLoadChained_t, pPak, 0);
+OFFSET_ASSERT(fldWipeDoorLoadChained_t, unk8, 8);
 
-struct fldWipeDoorLoadDelayed_tag
+/// Size 0x88.
+typedef struct fldWipeDoorLoadDelayed_tag
 {
-    s64 pPak;
-    u8 unk8[126];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeDoorLoadDelayed_tag, 136);
-OFFSET_ASSERT(fldWipeDoorLoadDelayed_tag, pPak, 0);
-OFFSET_ASSERT(fldWipeDoorLoadDelayed_tag, unk8, 8);
+    s64 pPak; ///< 0x0
+    u8 unk8[126]; ///< 0x8
+    u8 pad_86[2]; ///< 0x86
+} fldWipeDoorLoadDelayed_t;
+SIZE_ASSERT(fldWipeDoorLoadDelayed_t, 136);
+OFFSET_ASSERT(fldWipeDoorLoadDelayed_t, pPak, 0);
+OFFSET_ASSERT(fldWipeDoorLoadDelayed_t, unk8, 8);
 
-struct fldWipeDoorLoad_tag
+/// Size 0x88.
+typedef struct fldWipeDoorLoad_tag
 {
-    s64 pPak;
-    u8 unk8[126];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeDoorLoad_tag, 136);
-OFFSET_ASSERT(fldWipeDoorLoad_tag, pPak, 0);
-OFFSET_ASSERT(fldWipeDoorLoad_tag, unk8, 8);
+    s64 pPak; ///< 0x0
+    u8 unk8[126]; ///< 0x8
+    u8 pad_86[2]; ///< 0x86
+} fldWipeDoorLoad_t;
+SIZE_ASSERT(fldWipeDoorLoad_t, 136);
+OFFSET_ASSERT(fldWipeDoorLoad_t, pPak, 0);
+OFFSET_ASSERT(fldWipeDoorLoad_t, unk8, 8);
 
-struct fldWipeDrawParam_tag
+/// Size 0x10.
+typedef struct fldWipeDrawParam_tag
 {
-    u8 unk0[8];
-    s64 pTex;
-};
-SIZE_ASSERT(fldWipeDrawParam_tag, 16);
-OFFSET_ASSERT(fldWipeDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeDrawParam_tag, pTex, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTex; ///< 0x8
+} fldWipeDrawParam;
+SIZE_ASSERT(fldWipeDrawParam, 16);
+OFFSET_ASSERT(fldWipeDrawParam, unk0, 0);
+OFFSET_ASSERT(fldWipeDrawParam, pTex, 8);
 
-struct fldWipeFadeParam_tag
+/// Size 0x88.
+typedef struct fldWipeFadeParam_tag
 {
-    u8 unk0[112];
-    f32 time;
-    u8 unk74[16];
-    u8 flags;
-    u8 unk85[1];
-    s16 mode;
-};
-SIZE_ASSERT(fldWipeFadeParam_tag, 136);
-OFFSET_ASSERT(fldWipeFadeParam_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeFadeParam_tag, time, 112);
-OFFSET_ASSERT(fldWipeFadeParam_tag, unk74, 116);
-OFFSET_ASSERT(fldWipeFadeParam_tag, flags, 132);
-OFFSET_ASSERT(fldWipeFadeParam_tag, unk85, 133);
-OFFSET_ASSERT(fldWipeFadeParam_tag, mode, 134);
+    u8 unk0[112]; ///< 0x0
+    f32 time; ///< 0x70
+    u8 unk74[16]; ///< 0x74
+    u8 flags; ///< 0x84
+    u8 unk85[1]; ///< 0x85
+    s16 mode; ///< 0x86
+} fldWipeFadeParam;
+SIZE_ASSERT(fldWipeFadeParam, 136);
+OFFSET_ASSERT(fldWipeFadeParam, unk0, 0);
+OFFSET_ASSERT(fldWipeFadeParam, time, 112);
+OFFSET_ASSERT(fldWipeFadeParam, unk74, 116);
+OFFSET_ASSERT(fldWipeFadeParam, flags, 132);
+OFFSET_ASSERT(fldWipeFadeParam, unk85, 133);
+OFFSET_ASSERT(fldWipeFadeParam, mode, 134);
 
-struct fldWipeIdle_tag
+/// Size 0x85.
+typedef struct fldWipeIdle_tag
 {
-    u8 unk0[132];
-    u8 stateFlags;
-};
-SIZE_ASSERT(fldWipeIdle_tag, 133);
-OFFSET_ASSERT(fldWipeIdle_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeIdle_tag, stateFlags, 132);
+    u8 unk0[132]; ///< 0x0
+    u8 stateFlags; ///< 0x84
+} fldWipeIdle;
+SIZE_ASSERT(fldWipeIdle, 133);
+OFFSET_ASSERT(fldWipeIdle, unk0, 0);
+OFFSET_ASSERT(fldWipeIdle, stateFlags, 132);
 
-struct fldWipeKeyLoadDelayed_tag
+/// Size 0x88.
+typedef struct fldWipeKeyLoadDelayed_tag
 {
-    s64 pReqPakFile;
-    u8 unk8[126];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeKeyLoadDelayed_tag, 136);
-OFFSET_ASSERT(fldWipeKeyLoadDelayed_tag, pReqPakFile, 0);
-OFFSET_ASSERT(fldWipeKeyLoadDelayed_tag, unk8, 8);
+    s64 pReqPakFile; ///< 0x0
+    u8 unk8[126]; ///< 0x8
+    u8 pad_86[2]; ///< 0x86
+} fldWipeKeyLoadDelayed_t;
+SIZE_ASSERT(fldWipeKeyLoadDelayed_t, 136);
+OFFSET_ASSERT(fldWipeKeyLoadDelayed_t, pReqPakFile, 0);
+OFFSET_ASSERT(fldWipeKeyLoadDelayed_t, unk8, 8);
 
-struct fldWipeKeyLoad_tag
+/// Size 0x88.
+typedef struct fldWipeKeyLoad_tag
 {
-    s64 pReqPakFile;
-    u8 unk8[126];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeKeyLoad_tag, 136);
-OFFSET_ASSERT(fldWipeKeyLoad_tag, pReqPakFile, 0);
-OFFSET_ASSERT(fldWipeKeyLoad_tag, unk8, 8);
+    s64 pReqPakFile; ///< 0x0
+    u8 unk8[126]; ///< 0x8
+    u8 pad_86[2]; ///< 0x86
+} fldWipeKeyLoad_t;
+SIZE_ASSERT(fldWipeKeyLoad_t, 136);
+OFFSET_ASSERT(fldWipeKeyLoad_t, pReqPakFile, 0);
+OFFSET_ASSERT(fldWipeKeyLoad_t, unk8, 8);
 
-struct fldWipeResources_tag
+/// Size 0x70.
+typedef struct fldWipeResources_tag
 {
-    s64 pPakFile;
-    s64 pName;
-    s64 pObject;
-    s64 pNode;
-    u8 unk20[8];
-    s64 pMesh;
-    s64 pChildNode;
-    u8 unk38[8];
-    s64 pSceneMesh;
-    s64 pAttachNode;
-    u8 unk50[8];
-    s64 pHandle;
-    s64 pTexName;
-    s64 pCamera;
-};
-SIZE_ASSERT(fldWipeResources_tag, 112);
-OFFSET_ASSERT(fldWipeResources_tag, pPakFile, 0);
-OFFSET_ASSERT(fldWipeResources_tag, pName, 8);
-OFFSET_ASSERT(fldWipeResources_tag, pObject, 16);
-OFFSET_ASSERT(fldWipeResources_tag, pNode, 24);
-OFFSET_ASSERT(fldWipeResources_tag, unk20, 32);
-OFFSET_ASSERT(fldWipeResources_tag, pMesh, 40);
-OFFSET_ASSERT(fldWipeResources_tag, pChildNode, 48);
-OFFSET_ASSERT(fldWipeResources_tag, unk38, 56);
-OFFSET_ASSERT(fldWipeResources_tag, pSceneMesh, 64);
-OFFSET_ASSERT(fldWipeResources_tag, pAttachNode, 72);
-OFFSET_ASSERT(fldWipeResources_tag, unk50, 80);
-OFFSET_ASSERT(fldWipeResources_tag, pHandle, 88);
-OFFSET_ASSERT(fldWipeResources_tag, pTexName, 96);
-OFFSET_ASSERT(fldWipeResources_tag, pCamera, 104);
+    s64 pPakFile; ///< 0x0
+    s64 pName; ///< 0x8
+    s64 pObject; ///< 0x10
+    s64 pNode; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 pMesh; ///< 0x28
+    s64 pChildNode; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s64 pSceneMesh; ///< 0x40
+    s64 pAttachNode; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 pHandle; ///< 0x58
+    s64 pTexName; ///< 0x60
+    s64 pCamera; ///< 0x68
+} fldWipeResources;
+SIZE_ASSERT(fldWipeResources, 112);
+OFFSET_ASSERT(fldWipeResources, pPakFile, 0);
+OFFSET_ASSERT(fldWipeResources, pName, 8);
+OFFSET_ASSERT(fldWipeResources, pObject, 16);
+OFFSET_ASSERT(fldWipeResources, pNode, 24);
+OFFSET_ASSERT(fldWipeResources, unk20, 32);
+OFFSET_ASSERT(fldWipeResources, pMesh, 40);
+OFFSET_ASSERT(fldWipeResources, pChildNode, 48);
+OFFSET_ASSERT(fldWipeResources, unk38, 56);
+OFFSET_ASSERT(fldWipeResources, pSceneMesh, 64);
+OFFSET_ASSERT(fldWipeResources, pAttachNode, 72);
+OFFSET_ASSERT(fldWipeResources, unk50, 80);
+OFFSET_ASSERT(fldWipeResources, pHandle, 88);
+OFFSET_ASSERT(fldWipeResources, pTexName, 96);
+OFFSET_ASSERT(fldWipeResources, pCamera, 104);
 
-struct fldWipeSceneMesh_tag
+/// Size 0x58.
+typedef struct fldWipeSceneMesh_tag
 {
-    u8 unk0[80];
-    s64 pCameraSet;
-};
-SIZE_ASSERT(fldWipeSceneMesh_tag, 88);
-OFFSET_ASSERT(fldWipeSceneMesh_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeSceneMesh_tag, pCameraSet, 80);
+    u8 unk0[80]; ///< 0x0
+    s64 pCameraSet; ///< 0x50
+} fldWipeSceneMesh;
+SIZE_ASSERT(fldWipeSceneMesh, 88);
+OFFSET_ASSERT(fldWipeSceneMesh, unk0, 0);
+OFFSET_ASSERT(fldWipeSceneMesh, pCameraSet, 80);
 
-struct fldWipeSceneWork_tag
+/// Size 0x90.
+typedef struct fldWipeSceneWork_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-    s64 pMesh;
-    s64 pNode;
-    u8 unk20[8];
-    s64 pAnimMesh;
-    s64 pChildNode;
-    u8 unk38[8];
-    fldWipeSceneMesh_tag *pSceneMesh;
-    s64 pAttachNode;
-    u8 unk50[8];
-    s64 unk58;
-    s64 unk60;
-    s64 pCamera;
-    s32 time;
-    f32 duration;
-    f32 unk78;
-    s32 phase;
-    u8 unk80[6];
-    s16 unk86;
-    s32 initFlag;
-    u8 pad_8c[4];
-};
-SIZE_ASSERT(fldWipeSceneWork_tag, 144);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pTexture, 8);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pMesh, 16);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pNode, 24);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk20, 32);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pAnimMesh, 40);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pChildNode, 48);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk38, 56);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pSceneMesh, 64);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pAttachNode, 72);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk50, 80);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk58, 88);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk60, 96);
-OFFSET_ASSERT(fldWipeSceneWork_tag, pCamera, 104);
-OFFSET_ASSERT(fldWipeSceneWork_tag, time, 112);
-OFFSET_ASSERT(fldWipeSceneWork_tag, duration, 116);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk78, 120);
-OFFSET_ASSERT(fldWipeSceneWork_tag, phase, 124);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk80, 128);
-OFFSET_ASSERT(fldWipeSceneWork_tag, unk86, 134);
-OFFSET_ASSERT(fldWipeSceneWork_tag, initFlag, 136);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+    s64 pMesh; ///< 0x10
+    s64 pNode; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 pAnimMesh; ///< 0x28
+    s64 pChildNode; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    fldWipeSceneMesh *pSceneMesh; ///< 0x40
+    s64 pAttachNode; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    s64 pCamera; ///< 0x68
+    s32 time; ///< 0x70
+    f32 duration; ///< 0x74
+    f32 unk78; ///< 0x78
+    s32 phase; ///< 0x7C
+    u8 unk80[5]; ///< 0x80
+    s8 flags; ///< 0x85
+    s16 unk86; ///< 0x86
+    s32 initFlag; ///< 0x88
+    u8 pad_8c[4]; ///< 0x8C
+} fldWipeSceneWork;
+SIZE_ASSERT(fldWipeSceneWork, 144);
+OFFSET_ASSERT(fldWipeSceneWork, unk0, 0);
+OFFSET_ASSERT(fldWipeSceneWork, pTexture, 8);
+OFFSET_ASSERT(fldWipeSceneWork, pMesh, 16);
+OFFSET_ASSERT(fldWipeSceneWork, pNode, 24);
+OFFSET_ASSERT(fldWipeSceneWork, unk20, 32);
+OFFSET_ASSERT(fldWipeSceneWork, pAnimMesh, 40);
+OFFSET_ASSERT(fldWipeSceneWork, pChildNode, 48);
+OFFSET_ASSERT(fldWipeSceneWork, unk38, 56);
+OFFSET_ASSERT(fldWipeSceneWork, pSceneMesh, 64);
+OFFSET_ASSERT(fldWipeSceneWork, pAttachNode, 72);
+OFFSET_ASSERT(fldWipeSceneWork, unk50, 80);
+OFFSET_ASSERT(fldWipeSceneWork, unk58, 88);
+OFFSET_ASSERT(fldWipeSceneWork, unk60, 96);
+OFFSET_ASSERT(fldWipeSceneWork, pCamera, 104);
+OFFSET_ASSERT(fldWipeSceneWork, time, 112);
+OFFSET_ASSERT(fldWipeSceneWork, duration, 116);
+OFFSET_ASSERT(fldWipeSceneWork, unk78, 120);
+OFFSET_ASSERT(fldWipeSceneWork, phase, 124);
+OFFSET_ASSERT(fldWipeSceneWork, unk80, 128);
+OFFSET_ASSERT(fldWipeSceneWork, flags, 133);
+OFFSET_ASSERT(fldWipeSceneWork, unk86, 134);
+OFFSET_ASSERT(fldWipeSceneWork, initFlag, 136);
 
-struct fldWipeTextureCapture_tag
+/// Size 0x88.
+typedef struct fldWipeTextureCapture_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-    u8 unk10[118];
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeTextureCapture_tag, 136);
-OFFSET_ASSERT(fldWipeTextureCapture_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeTextureCapture_tag, pTexture, 8);
-OFFSET_ASSERT(fldWipeTextureCapture_tag, unk10, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+    u8 unk10[118]; ///< 0x10
+    u8 pad_86[2]; ///< 0x86
+} fldWipeTextureCapture;
+SIZE_ASSERT(fldWipeTextureCapture, 136);
+OFFSET_ASSERT(fldWipeTextureCapture, unk0, 0);
+OFFSET_ASSERT(fldWipeTextureCapture, pTexture, 8);
+OFFSET_ASSERT(fldWipeTextureCapture, unk10, 16);
 
-struct fldWipeTimer_tag
+/// Size 0x88.
+typedef struct fldWipeTimer_tag
 {
-    u8 unk0[112];
-    s32 state;
-    f32 duration;
-    u8 unk78[12];
-    s16 flags;
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeTimer_tag, 136);
-OFFSET_ASSERT(fldWipeTimer_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeTimer_tag, state, 112);
-OFFSET_ASSERT(fldWipeTimer_tag, duration, 116);
-OFFSET_ASSERT(fldWipeTimer_tag, unk78, 120);
-OFFSET_ASSERT(fldWipeTimer_tag, flags, 132);
+    u8 unk0[112]; ///< 0x0
+    s32 state; ///< 0x70
+    f32 duration; ///< 0x74
+    u8 unk78[12]; ///< 0x78
+    s16 flags; ///< 0x84
+    u8 pad_86[2]; ///< 0x86
+} fldWipeTimer;
+SIZE_ASSERT(fldWipeTimer, 136);
+OFFSET_ASSERT(fldWipeTimer, unk0, 0);
+OFFSET_ASSERT(fldWipeTimer, state, 112);
+OFFSET_ASSERT(fldWipeTimer, duration, 116);
+OFFSET_ASSERT(fldWipeTimer, unk78, 120);
+OFFSET_ASSERT(fldWipeTimer, flags, 132);
 
-struct fldWipeUpdateState_tag
+/// Size 0x88.
+typedef struct fldWipeUpdateState_tag
 {
-    u8 unk0[16];
-    s64 pMesh;
-    u8 unk18[88];
-    f32 elapsed;
-    u8 unk74[4];
-    f32 delta;
-    u8 unk7c[8];
-    s16 flags;
-    s16 mode;
-};
-SIZE_ASSERT(fldWipeUpdateState_tag, 136);
-OFFSET_ASSERT(fldWipeUpdateState_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeUpdateState_tag, pMesh, 16);
-OFFSET_ASSERT(fldWipeUpdateState_tag, unk18, 24);
-OFFSET_ASSERT(fldWipeUpdateState_tag, elapsed, 112);
-OFFSET_ASSERT(fldWipeUpdateState_tag, unk74, 116);
-OFFSET_ASSERT(fldWipeUpdateState_tag, delta, 120);
-OFFSET_ASSERT(fldWipeUpdateState_tag, unk7c, 124);
-OFFSET_ASSERT(fldWipeUpdateState_tag, flags, 132);
-OFFSET_ASSERT(fldWipeUpdateState_tag, mode, 134);
+    u8 unk0[16]; ///< 0x0
+    s64 pMesh; ///< 0x10
+    u8 unk18[88]; ///< 0x18
+    f32 elapsed; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    f32 delta; ///< 0x78
+    u8 unk7c[8]; ///< 0x7C
+    s16 flags; ///< 0x84
+    s16 mode; ///< 0x86
+} fldWipeUpdateState;
+SIZE_ASSERT(fldWipeUpdateState, 136);
+OFFSET_ASSERT(fldWipeUpdateState, unk0, 0);
+OFFSET_ASSERT(fldWipeUpdateState, pMesh, 16);
+OFFSET_ASSERT(fldWipeUpdateState, unk18, 24);
+OFFSET_ASSERT(fldWipeUpdateState, elapsed, 112);
+OFFSET_ASSERT(fldWipeUpdateState, unk74, 116);
+OFFSET_ASSERT(fldWipeUpdateState, delta, 120);
+OFFSET_ASSERT(fldWipeUpdateState, unk7c, 124);
+OFFSET_ASSERT(fldWipeUpdateState, flags, 132);
+OFFSET_ASSERT(fldWipeUpdateState, mode, 134);
 
-struct fldWipeVelvet_tag
+/// Size 0x88.
+typedef struct fldWipeVelvet_tag
 {
-    s64 unk0;
-    s64 unk8;
-    s64 unk10;
-    s64 unk18;
-    u8 unk20[8];
-    s64 unk28;
-    s64 unk30;
-    u8 unk38[8];
-    s64 unk40;
-    s64 unk48;
-    u8 unk50[52];
-    s16 flags;
-    u8 pad_86[2];
-};
-SIZE_ASSERT(fldWipeVelvet_tag, 136);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk8, 8);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk10, 16);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk18, 24);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk20, 32);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk28, 40);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk30, 48);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk38, 56);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk40, 64);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk48, 72);
-OFFSET_ASSERT(fldWipeVelvet_tag, unk50, 80);
-OFFSET_ASSERT(fldWipeVelvet_tag, flags, 132);
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    u8 unk50[52]; ///< 0x50
+    s16 flags; ///< 0x84
+    u8 pad_86[2]; ///< 0x86
+} fldWipeVelvet;
+SIZE_ASSERT(fldWipeVelvet, 136);
+OFFSET_ASSERT(fldWipeVelvet, unk0, 0);
+OFFSET_ASSERT(fldWipeVelvet, unk8, 8);
+OFFSET_ASSERT(fldWipeVelvet, unk10, 16);
+OFFSET_ASSERT(fldWipeVelvet, unk18, 24);
+OFFSET_ASSERT(fldWipeVelvet, unk20, 32);
+OFFSET_ASSERT(fldWipeVelvet, unk28, 40);
+OFFSET_ASSERT(fldWipeVelvet, unk30, 48);
+OFFSET_ASSERT(fldWipeVelvet, unk38, 56);
+OFFSET_ASSERT(fldWipeVelvet, unk40, 64);
+OFFSET_ASSERT(fldWipeVelvet, unk48, 72);
+OFFSET_ASSERT(fldWipeVelvet, unk50, 80);
+OFFSET_ASSERT(fldWipeVelvet, flags, 132);
 
-struct pakWipeVelvetTable_tag
+/// Size 0x100.
+typedef struct pakWipeVelvetTable_tag
 {
-    s32 numEntries;
-    s32 state;
-    u8 unk8[128];
-    s32 dataSize;
-    u8 unk8c[4];
-    s16 version;
-    u8 unk92[6];
-    s64 pBuf;
-    u8 unka0[16];
-    s64 pCacheNode;
-    u8 unkb8[4];
-    s32 result;
-    s32 loadCount;
-    u8 isWiped;
-    u8 unkc5[35];
-    s32 slotIndex;
-    u8 unkec[4];
-    s64 pEntry;
-    s64 pTail;
-};
-SIZE_ASSERT(pakWipeVelvetTable_tag, 256);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, numEntries, 0);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, state, 4);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unk8, 8);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, dataSize, 136);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unk8c, 140);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, version, 144);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unk92, 146);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, pBuf, 152);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unka0, 160);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, pCacheNode, 176);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unkb8, 184);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, result, 188);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, loadCount, 192);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, isWiped, 196);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unkc5, 197);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, slotIndex, 232);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, unkec, 236);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, pEntry, 240);
-OFFSET_ASSERT(pakWipeVelvetTable_tag, pTail, 248);
+    s32 numEntries; ///< 0x0
+    s32 state; ///< 0x4
+    u8 unk8[128]; ///< 0x8
+    s32 dataSize; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    s16 version; ///< 0x90
+    u8 unk92[6]; ///< 0x92
+    s64 pBuf; ///< 0x98
+    u8 unka0[16]; ///< 0xA0
+    s64 pCacheNode; ///< 0xB0
+    u8 unkb8[4]; ///< 0xB8
+    s32 result; ///< 0xBC
+    s32 loadCount; ///< 0xC0
+    u8 isWiped; ///< 0xC4
+    u8 unkc5[35]; ///< 0xC5
+    s32 slotIndex; ///< 0xE8
+    u8 unkec[4]; ///< 0xEC
+    s64 pEntry; ///< 0xF0
+    s64 pTail; ///< 0xF8
+} pakWipeVelvetTable;
+SIZE_ASSERT(pakWipeVelvetTable, 256);
+OFFSET_ASSERT(pakWipeVelvetTable, numEntries, 0);
+OFFSET_ASSERT(pakWipeVelvetTable, state, 4);
+OFFSET_ASSERT(pakWipeVelvetTable, unk8, 8);
+OFFSET_ASSERT(pakWipeVelvetTable, dataSize, 136);
+OFFSET_ASSERT(pakWipeVelvetTable, unk8c, 140);
+OFFSET_ASSERT(pakWipeVelvetTable, version, 144);
+OFFSET_ASSERT(pakWipeVelvetTable, unk92, 146);
+OFFSET_ASSERT(pakWipeVelvetTable, pBuf, 152);
+OFFSET_ASSERT(pakWipeVelvetTable, unka0, 160);
+OFFSET_ASSERT(pakWipeVelvetTable, pCacheNode, 176);
+OFFSET_ASSERT(pakWipeVelvetTable, unkb8, 184);
+OFFSET_ASSERT(pakWipeVelvetTable, result, 188);
+OFFSET_ASSERT(pakWipeVelvetTable, loadCount, 192);
+OFFSET_ASSERT(pakWipeVelvetTable, isWiped, 196);
+OFFSET_ASSERT(pakWipeVelvetTable, unkc5, 197);
+OFFSET_ASSERT(pakWipeVelvetTable, slotIndex, 232);
+OFFSET_ASSERT(pakWipeVelvetTable, unkec, 236);
+OFFSET_ASSERT(pakWipeVelvetTable, pEntry, 240);
+OFFSET_ASSERT(pakWipeVelvetTable, pTail, 248);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldWipeGetSize(void);
-void fldWipeCaptureTexture(fldWipeTextureCapture_tag *a0, long double a1);
+void fldWipeCaptureTexture(fldWipeTextureCapture *a0, long double a1);
 s64 fldWipeQueueDraw_0(s64 a1, s64 a1_, s64 a3, s64 a4);
-void fldWipeDrawQuad(s64 a0, fldWipeDrawParam_tag *a1);
-gfdNode_tag *fldWipeVelvetLoad(pakWipeVelvetTable_tag **a1, long double a1_);
-gfdNode_tag *fldWipeDoorLoad(fldWipeDoorLoad_tag *a0);
-gfdNode_tag *fldWipeKeyLoad(fldWipeKeyLoad_tag *a0);
-s64 fldWipeVelvetRequest(fldWipeVelvet_tag *velvet, long double unused);
-gfdNode_tag *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_tag *a0);
-gfdNode_tag *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_tag *a0);
-gfdNode_tag *fldWipeDoorLoadChained(fldWipeDoorLoadChained_tag *a0);
-s64 fldScrWipeVelvetPrepare(fldScrWipeVelvet_tag *a0);
-s64 fldWipeColorInit(fldWipeColor_tag *a0);
-void fldWipeSceneSetup(fldWipeSceneWork_tag *a0, f32 a1);
-void fldWipeSceneAnimPlay(fldWipeSceneWork_tag *a0);
-s64 fldWipeStart(fldWipeTimer_tag *a0, f32 a1);
-bool fldWipeIsDone(fldWipeIdle_tag *a0);
-void fldWipeUpdate(fldWipeUpdateState_tag *a0, u32 a1, f32 a2, char *a3, u32 a4);
-void fldWipeFadeRender(s64 a0, fldWipeFadeParam_tag *a1);
-void fldWipeRelease_0(fldWipeResources_tag *a0);
+void fldWipeDrawQuad(s64 a0, fldWipeDrawParam *a1);
+gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a1_);
+gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0);
+gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *a0);
+s64 fldWipeVelvetRequest(fldWipeVelvet *velvet, long double unused);
+gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *a0);
+gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *a0);
+gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *a0);
+s64 fldScrWipeVelvetPrepare(fldScrWipeVelvet *a0);
+s64 fldWipeColorInit(fldWipeColor *a0);
+void fldWipeSceneSetup(fldWipeSceneWork *a0, f32 a1);
+void fldWipeSceneAnimPlay(fldWipeSceneWork *a0);
+s64 fldWipeStart(fldWipeTimer *a0, f32 a1);
+bool fldWipeIsDone(fldWipeIdle *a0);
+void fldWipeUpdate(fldWipeUpdateState *a0, u32 a1, f32 a2, char *a3, u32 a4);
+void fldWipeFadeRender(s64 a0, fldWipeFadeParam *a1);
+void fldWipeRelease_0(fldWipeResources *a0);
 #ifdef __cplusplus
 }
 #endif

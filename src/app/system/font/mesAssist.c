@@ -2,9 +2,9 @@
 #include "app/system/font/mesAssist.h"
 
 INCLUDE_ASM(mesAssistProcessStart); // void mesAssistProcessStart()
-INCLUDE_ASM(mesAssistMessageCalc); // void *mesAssistMessageCalc(gfdTask_tag *id, float deltaTime)
+INCLUDE_ASM(mesAssistMessageCalc); // void *mesAssistMessageCalc(gfdTask *id, float deltaTime)
 INCLUDE_ASM(mesAssistGetSpriteWork); // __int64 mesAssistGetSpriteWork(__int64 a1)
-INCLUDE_ASM(mesAssistFindSlot); // mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_tag *, int)
+INCLUDE_ASM(mesAssistFindSlot); // mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *, int)
 INCLUDE_ASM(mesAssistGetSpriteFirst); // iitem_s *mesAssistGetSpriteFirst(int a1)
 INCLUDE_ASM(mesAssistGetSpriteSecond); // iitem_s *mesAssistGetSpriteSecond(int a1)
 INCLUDE_ASM(mesAssistGetEntry); // __int64 mesAssistGetEntry(__int64 a1)

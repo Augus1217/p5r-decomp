@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct FaultReasonConverter
+class FaultReasonConverter
 {
+public:
     // layout unknown: no IDB struct
-    nn_nex_qResult ConvertFaultReasonToQresult(nn_nex_NetFaultReason a0, nn_nex_qResult const&a1);
-    ReturnBuffer24 ConvertFaultReasonToQresultForRv(nn_nex_NetFaultReason a0);
+    nn::nex::qResult ConvertFaultReasonToQresult(nn::nex::NetFaultReason a0, nn::nex::qResult const&a1);
+    ReturnBuffer24 ConvertFaultReasonToQresultForRv(nn::nex::NetFaultReason a0);
 };
 } }

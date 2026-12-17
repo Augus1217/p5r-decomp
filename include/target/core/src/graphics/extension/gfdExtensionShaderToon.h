@@ -3,107 +3,109 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdExtensionShaderToonDesc_tag
+/// Size 0x78.
+typedef struct gfdExtensionShaderToonDesc_tag
 {
-    u8 unk0[24];
-    s32 lightDirX;
-    s32 lightDirY;
-    s32 lightDirZ;
-    s32 lightColorR;
-    s32 lightColorG;
-    s32 lightColorB;
-    s32 shadowColorR;
-    s32 shadowColorG;
-    s32 shadowColorB;
-    s32 rimColorR;
-    s32 rimColorG;
-    s32 rimColorB;
-    s32 specColorR;
-    s32 specColorG;
-    s32 specColorB;
-    s32 outlineColorR;
-    s32 outlineColorG;
-    u8 outlineEnable;
-    u8 unk5d[3];
-    s32 rampCount;
-    s32 rampStart;
-    s32 rampEnd;
-    s32 levelCount;
-    s32 levelScale;
-    s32 levelOffset;
-};
-SIZE_ASSERT(gfdExtensionShaderToonDesc_tag, 120);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, unk0, 0);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightDirX, 24);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightDirY, 28);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightDirZ, 32);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightColorR, 36);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightColorG, 40);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, lightColorB, 44);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, shadowColorR, 48);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, shadowColorG, 52);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, shadowColorB, 56);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rimColorR, 60);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rimColorG, 64);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rimColorB, 68);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, specColorR, 72);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, specColorG, 76);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, specColorB, 80);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, outlineColorR, 84);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, outlineColorG, 88);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, outlineEnable, 92);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, unk5d, 93);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rampCount, 96);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rampStart, 100);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, rampEnd, 104);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, levelCount, 108);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, levelScale, 112);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc_tag, levelOffset, 116);
+    u8 unk0[24]; ///< 0x0
+    s32 lightDirX; ///< 0x18
+    s32 lightDirY; ///< 0x1C
+    s32 lightDirZ; ///< 0x20
+    s32 lightColorR; ///< 0x24
+    s32 lightColorG; ///< 0x28
+    s32 lightColorB; ///< 0x2C
+    s32 shadowColorR; ///< 0x30
+    s32 shadowColorG; ///< 0x34
+    s32 shadowColorB; ///< 0x38
+    s32 rimColorR; ///< 0x3C
+    s32 rimColorG; ///< 0x40
+    s32 rimColorB; ///< 0x44
+    s32 specColorR; ///< 0x48
+    s32 specColorG; ///< 0x4C
+    s32 specColorB; ///< 0x50
+    s32 outlineColorR; ///< 0x54
+    s32 outlineColorG; ///< 0x58
+    u8 outlineEnable; ///< 0x5C
+    u8 unk5d[3]; ///< 0x5D
+    s32 rampCount; ///< 0x60
+    s32 rampStart; ///< 0x64
+    s32 rampEnd; ///< 0x68
+    s32 levelCount; ///< 0x6C
+    s32 levelScale; ///< 0x70
+    s32 levelOffset; ///< 0x74
+} gfdExtensionShaderToonDesc;
+SIZE_ASSERT(gfdExtensionShaderToonDesc, 120);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, unk0, 0);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirX, 24);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirY, 28);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirZ, 32);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightColorR, 36);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightColorG, 40);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightColorB, 44);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, shadowColorR, 48);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, shadowColorG, 52);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, shadowColorB, 56);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rimColorR, 60);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rimColorG, 64);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rimColorB, 68);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, specColorR, 72);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, specColorG, 76);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, specColorB, 80);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, outlineColorR, 84);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, outlineColorG, 88);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, outlineEnable, 92);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, unk5d, 93);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rampCount, 96);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rampStart, 100);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, rampEnd, 104);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, levelCount, 108);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, levelScale, 112);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, levelOffset, 116);
 
-struct gfdExtensionShaderToonParam_tag
+/// Size 0x6C.
+typedef struct gfdExtensionShaderToonParam_tag
 {
-    u8 unk0[40];
-    f32 offsetX;
-    f32 offsetY;
-    u8 unk30[16];
-    f32 rimStart;
-    f32 rimEnd;
-    f32 shadowStart;
-    f32 shadowEnd;
-    f32 outlineWidth;
-    f32 outlineStrength;
-    f32 specPower;
-    u8 toonEnable;
-    u8 unk5d[3];
-    f32 fadeStart;
-    f32 fadeEnd;
-    s32 frameCount;
-};
-SIZE_ASSERT(gfdExtensionShaderToonParam_tag, 108);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, offsetX, 40);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, offsetY, 44);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, unk30, 48);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, rimStart, 64);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, rimEnd, 68);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, shadowStart, 72);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, shadowEnd, 76);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, outlineWidth, 80);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, outlineStrength, 84);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, specPower, 88);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, toonEnable, 92);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, unk5d, 93);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, fadeStart, 96);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, fadeEnd, 100);
-OFFSET_ASSERT(gfdExtensionShaderToonParam_tag, frameCount, 104);
+    u8 unk0[40]; ///< 0x0
+    f32 offsetX; ///< 0x28
+    f32 offsetY; ///< 0x2C
+    u8 unk30[16]; ///< 0x30
+    f32 rimStart; ///< 0x40
+    f32 rimEnd; ///< 0x44
+    f32 shadowStart; ///< 0x48
+    f32 shadowEnd; ///< 0x4C
+    f32 outlineWidth; ///< 0x50
+    f32 outlineStrength; ///< 0x54
+    f32 specPower; ///< 0x58
+    u8 toonEnable; ///< 0x5C
+    u8 unk5d[3]; ///< 0x5D
+    f32 fadeStart; ///< 0x60
+    f32 fadeEnd; ///< 0x64
+    s32 frameCount; ///< 0x68
+} gfdExtensionShaderToonParam;
+SIZE_ASSERT(gfdExtensionShaderToonParam, 108);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, unk0, 0);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, offsetX, 40);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, offsetY, 44);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, unk30, 48);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, rimStart, 64);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, rimEnd, 68);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, shadowStart, 72);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, shadowEnd, 76);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, outlineWidth, 80);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, outlineStrength, 84);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, specPower, 88);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, toonEnable, 92);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, unk5d, 93);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, fadeStart, 96);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, fadeEnd, 100);
+OFFSET_ASSERT(gfdExtensionShaderToonParam, frameCount, 104);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdExtensionShaderToonRelease(gfdExtensionShaderToon_tag *pToon);
-u32 *gfdExtensionShaderToonCreate(gfdExtensionShaderToonDesc_tag *a0, u32 a1, char *a2, u32 a3);
-s64 gfdExtensionShaderToonStreamRead(gfdStream_tag *a1);
-s64 gfdExtensionShaderToonStreamWrite(gfdStream_tag *a0, gfdExtensionShaderToonParam_tag *a1);
+void gfdExtensionShaderToonRelease(gfdExtensionShaderToon *pToon);
+u32 *gfdExtensionShaderToonCreate(gfdExtensionShaderToonDesc *a0, u32 a1, char *a2, u32 a3);
+s64 gfdExtensionShaderToonStreamRead(gfdStream *a1);
+s64 gfdExtensionShaderToonStreamWrite(gfdStream *a0, gfdExtensionShaderToonParam *a1);
 s64 j_gfdChipFree_3(s64 a1);
 #ifdef __cplusplus
 }

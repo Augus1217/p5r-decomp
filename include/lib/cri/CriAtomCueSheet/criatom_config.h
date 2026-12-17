@@ -8,7 +8,7 @@ extern "C" {
 #endif
 s32 criAtomConfig_CalculateWorkSize(void);
 void criAtomConfig_Initialize(void *a0, void *a1, s32 a2);
-s64 criAtomConfig_Finalize(s64 a0);
+s64 criAtomConfig_Finalize(void);
 s64 criAtomConfig_Unregister(void);
 s32 criAtomConfig_SetConfigForWorkSizeCalculation(s64 a0);
 s32 criAtomConfig_CreateTables(CriAtomConfigObjTag *a0, u8 *a1, s32 a2);

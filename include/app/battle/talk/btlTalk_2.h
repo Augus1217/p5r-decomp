@@ -4,133 +4,136 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct btlTalkLoaderFiles_tag
+/// Size 0x6C0.
+typedef struct btlTalkLoaderFiles_tag
 {
-    u8 unk0[1712];
-    s64 pFile;
-    s64 pEnFile;
-};
-SIZE_ASSERT(btlTalkLoaderFiles_tag, 1728);
-OFFSET_ASSERT(btlTalkLoaderFiles_tag, unk0, 0);
-OFFSET_ASSERT(btlTalkLoaderFiles_tag, pFile, 1712);
-OFFSET_ASSERT(btlTalkLoaderFiles_tag, pEnFile, 1720);
+    u8 unk0[1712]; ///< 0x0
+    s64 pFile; ///< 0x6B0
+    s64 pEnFile; ///< 0x6B8
+} btlTalkLoaderFiles;
+SIZE_ASSERT(btlTalkLoaderFiles, 1728);
+OFFSET_ASSERT(btlTalkLoaderFiles, unk0, 0);
+OFFSET_ASSERT(btlTalkLoaderFiles, pFile, 1712);
+OFFSET_ASSERT(btlTalkLoaderFiles, pEnFile, 1720);
 
-struct btlTalkRenderSet_tag
+/// Size 0x990.
+typedef struct btlTalkRenderSet_tag
 {
-    u8 unk0[24];
-    s64 pRefSlot;
-    s64 pMsgBlock;
-    u8 unk28[596];
-    s32 tableId;
-    u8 unk280[176];
-    s64 pRefNode;
-    s64 pGui;
-    u8 unk340[16];
-    s64 pHeadRef;
-    s64 pRootGui;
-    u8 unk360[216];
-    s64 pRefCell;
-    s64 pGuiHead;
-    u8 unk448[1336];
-    s64 pTailRef;
-    s64 pGuiTail;
-};
-SIZE_ASSERT(btlTalkRenderSet_tag, 2448);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk0, 0);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pRefSlot, 24);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pMsgBlock, 32);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk28, 40);
-OFFSET_ASSERT(btlTalkRenderSet_tag, tableId, 636);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk280, 640);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pRefNode, 816);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pGui, 824);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk340, 832);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pHeadRef, 848);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pRootGui, 856);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk360, 864);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pRefCell, 1080);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pGuiHead, 1088);
-OFFSET_ASSERT(btlTalkRenderSet_tag, unk448, 1096);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pTailRef, 2432);
-OFFSET_ASSERT(btlTalkRenderSet_tag, pGuiTail, 2440);
+    u8 unk0[24]; ///< 0x0
+    s64 pRefSlot; ///< 0x18
+    s64 pMsgBlock; ///< 0x20
+    u8 unk28[596]; ///< 0x28
+    s32 tableId; ///< 0x27C
+    u8 unk280[176]; ///< 0x280
+    s64 pRefNode; ///< 0x330
+    s64 pGui; ///< 0x338
+    u8 unk340[16]; ///< 0x340
+    s64 pHeadRef; ///< 0x350
+    s64 pRootGui; ///< 0x358
+    u8 unk360[216]; ///< 0x360
+    s64 pRefCell; ///< 0x438
+    s64 pGuiHead; ///< 0x440
+    u8 unk448[1336]; ///< 0x448
+    s64 pTailRef; ///< 0x980
+    s64 pGuiTail; ///< 0x988
+} btlTalkRenderSet;
+SIZE_ASSERT(btlTalkRenderSet, 2448);
+OFFSET_ASSERT(btlTalkRenderSet, unk0, 0);
+OFFSET_ASSERT(btlTalkRenderSet, pRefSlot, 24);
+OFFSET_ASSERT(btlTalkRenderSet, pMsgBlock, 32);
+OFFSET_ASSERT(btlTalkRenderSet, unk28, 40);
+OFFSET_ASSERT(btlTalkRenderSet, tableId, 636);
+OFFSET_ASSERT(btlTalkRenderSet, unk280, 640);
+OFFSET_ASSERT(btlTalkRenderSet, pRefNode, 816);
+OFFSET_ASSERT(btlTalkRenderSet, pGui, 824);
+OFFSET_ASSERT(btlTalkRenderSet, unk340, 832);
+OFFSET_ASSERT(btlTalkRenderSet, pHeadRef, 848);
+OFFSET_ASSERT(btlTalkRenderSet, pRootGui, 856);
+OFFSET_ASSERT(btlTalkRenderSet, unk360, 864);
+OFFSET_ASSERT(btlTalkRenderSet, pRefCell, 1080);
+OFFSET_ASSERT(btlTalkRenderSet, pGuiHead, 1088);
+OFFSET_ASSERT(btlTalkRenderSet, unk448, 1096);
+OFFSET_ASSERT(btlTalkRenderSet, pTailRef, 2432);
+OFFSET_ASSERT(btlTalkRenderSet, pGuiTail, 2440);
 
-struct btlTalkState_tag
+/// Size 0x2D0.
+typedef struct btlTalkState_tag
 {
-    u8 unk0[32];
-    s64 pMsgQueueHead;
-    u8 unk28[24];
-    s64 pMsgQueueTail;
-    u8 unk48[64];
-    s64 pMsgNode;
-    s64 pMsgPending;
-    u8 subState;
-    u8 unk99[3];
-    s32 waitCount;
-    u8 unka0[12];
-    s32 stepIndex;
-    u8 unkb0[280];
-    u8 isReady;
-    u8 unk1c9[15];
-    s64 pTask;
-    s32 nextMode;
-    s32 mode;
-    s32 talkState;
-    u8 unk1ec[112];
-    _98941AE0DA0456EEDF8DECB24F052F31 flags;
-    u8 unk25e[38];
-    s32 msgIndex;
-    s32 scrollPos;
-    u8 unk28c[4];
-    s32 lineNum;
-    u8 unk294[4];
-    s32 charIndex;
-    s32 timer;
-    u8 isDone;
-    u8 unk2a1[43];
-    s32 numMsg;
-};
-SIZE_ASSERT(btlTalkState_tag, 720);
-OFFSET_ASSERT(btlTalkState_tag, unk0, 0);
-OFFSET_ASSERT(btlTalkState_tag, pMsgQueueHead, 32);
-OFFSET_ASSERT(btlTalkState_tag, unk28, 40);
-OFFSET_ASSERT(btlTalkState_tag, pMsgQueueTail, 64);
-OFFSET_ASSERT(btlTalkState_tag, unk48, 72);
-OFFSET_ASSERT(btlTalkState_tag, pMsgNode, 136);
-OFFSET_ASSERT(btlTalkState_tag, pMsgPending, 144);
-OFFSET_ASSERT(btlTalkState_tag, subState, 152);
-OFFSET_ASSERT(btlTalkState_tag, unk99, 153);
-OFFSET_ASSERT(btlTalkState_tag, waitCount, 156);
-OFFSET_ASSERT(btlTalkState_tag, unka0, 160);
-OFFSET_ASSERT(btlTalkState_tag, stepIndex, 172);
-OFFSET_ASSERT(btlTalkState_tag, unkb0, 176);
-OFFSET_ASSERT(btlTalkState_tag, isReady, 456);
-OFFSET_ASSERT(btlTalkState_tag, unk1c9, 457);
-OFFSET_ASSERT(btlTalkState_tag, pTask, 472);
-OFFSET_ASSERT(btlTalkState_tag, nextMode, 480);
-OFFSET_ASSERT(btlTalkState_tag, mode, 484);
-OFFSET_ASSERT(btlTalkState_tag, talkState, 488);
-OFFSET_ASSERT(btlTalkState_tag, unk1ec, 492);
-OFFSET_ASSERT(btlTalkState_tag, flags, 604);
-OFFSET_ASSERT(btlTalkState_tag, unk25e, 606);
-OFFSET_ASSERT(btlTalkState_tag, msgIndex, 644);
-OFFSET_ASSERT(btlTalkState_tag, scrollPos, 648);
-OFFSET_ASSERT(btlTalkState_tag, unk28c, 652);
-OFFSET_ASSERT(btlTalkState_tag, lineNum, 656);
-OFFSET_ASSERT(btlTalkState_tag, unk294, 660);
-OFFSET_ASSERT(btlTalkState_tag, charIndex, 664);
-OFFSET_ASSERT(btlTalkState_tag, timer, 668);
-OFFSET_ASSERT(btlTalkState_tag, isDone, 672);
-OFFSET_ASSERT(btlTalkState_tag, unk2a1, 673);
-OFFSET_ASSERT(btlTalkState_tag, numMsg, 716);
+    u8 unk0[32]; ///< 0x0
+    s64 pMsgQueueHead; ///< 0x20
+    u8 unk28[24]; ///< 0x28
+    s64 pMsgQueueTail; ///< 0x40
+    u8 unk48[64]; ///< 0x48
+    s64 pMsgNode; ///< 0x88
+    s64 pMsgPending; ///< 0x90
+    u8 subState; ///< 0x98
+    u8 unk99[3]; ///< 0x99
+    s32 waitCount; ///< 0x9C
+    u8 unka0[12]; ///< 0xA0
+    s32 stepIndex; ///< 0xAC
+    u8 unkb0[280]; ///< 0xB0
+    u8 isReady; ///< 0x1C8
+    u8 unk1c9[15]; ///< 0x1C9
+    s64 pTask; ///< 0x1D8
+    s32 nextMode; ///< 0x1E0
+    s32 mode; ///< 0x1E4
+    s32 talkState; ///< 0x1E8
+    u8 unk1ec[112]; ///< 0x1EC
+    _98941AE0DA0456EEDF8DECB24F052F31 flags; ///< 0x25C
+    u8 unk25e[38]; ///< 0x25E
+    s32 msgIndex; ///< 0x284
+    s32 scrollPos; ///< 0x288
+    u8 unk28c[4]; ///< 0x28C
+    s32 lineNum; ///< 0x290
+    u8 unk294[4]; ///< 0x294
+    s32 charIndex; ///< 0x298
+    s32 timer; ///< 0x29C
+    u8 isDone; ///< 0x2A0
+    u8 unk2a1[43]; ///< 0x2A1
+    s32 numMsg; ///< 0x2CC
+} btlTalkState;
+SIZE_ASSERT(btlTalkState, 720);
+OFFSET_ASSERT(btlTalkState, unk0, 0);
+OFFSET_ASSERT(btlTalkState, pMsgQueueHead, 32);
+OFFSET_ASSERT(btlTalkState, unk28, 40);
+OFFSET_ASSERT(btlTalkState, pMsgQueueTail, 64);
+OFFSET_ASSERT(btlTalkState, unk48, 72);
+OFFSET_ASSERT(btlTalkState, pMsgNode, 136);
+OFFSET_ASSERT(btlTalkState, pMsgPending, 144);
+OFFSET_ASSERT(btlTalkState, subState, 152);
+OFFSET_ASSERT(btlTalkState, unk99, 153);
+OFFSET_ASSERT(btlTalkState, waitCount, 156);
+OFFSET_ASSERT(btlTalkState, unka0, 160);
+OFFSET_ASSERT(btlTalkState, stepIndex, 172);
+OFFSET_ASSERT(btlTalkState, unkb0, 176);
+OFFSET_ASSERT(btlTalkState, isReady, 456);
+OFFSET_ASSERT(btlTalkState, unk1c9, 457);
+OFFSET_ASSERT(btlTalkState, pTask, 472);
+OFFSET_ASSERT(btlTalkState, nextMode, 480);
+OFFSET_ASSERT(btlTalkState, mode, 484);
+OFFSET_ASSERT(btlTalkState, talkState, 488);
+OFFSET_ASSERT(btlTalkState, unk1ec, 492);
+OFFSET_ASSERT(btlTalkState, flags, 604);
+OFFSET_ASSERT(btlTalkState, unk25e, 606);
+OFFSET_ASSERT(btlTalkState, msgIndex, 644);
+OFFSET_ASSERT(btlTalkState, scrollPos, 648);
+OFFSET_ASSERT(btlTalkState, unk28c, 652);
+OFFSET_ASSERT(btlTalkState, lineNum, 656);
+OFFSET_ASSERT(btlTalkState, unk294, 660);
+OFFSET_ASSERT(btlTalkState, charIndex, 664);
+OFFSET_ASSERT(btlTalkState, timer, 668);
+OFFSET_ASSERT(btlTalkState, isDone, 672);
+OFFSET_ASSERT(btlTalkState, unk2a1, 673);
+OFFSET_ASSERT(btlTalkState, numMsg, 716);
 
 extern "C" {
-void btlTalkLoaderReleaseFiles(btlTalkLoaderFiles_tag *a0);
-s64 btlTalkLoaderLoadPersonaTalk(btl_TalkLoader *a0);
-bool btlTalkLoaderIsCutsceneReady(btl_TalkLoader *a0);
-gfdTask_tag *btlTalkSetupMessage(btl_Talk *a0, btl_Package *a1);
+void btlTalkLoaderReleaseFiles(btlTalkLoaderFiles *a0);
+s64 btlTalkLoaderLoadPersonaTalk(btl::TalkLoader *a0);
+bool btlTalkLoaderIsCutsceneReady(btl::TalkLoader *a0);
+gfdTask *btlTalkSetupMessage(btl::Talk *a0, btl::Package *a1);
 void btlTalkNop(void);
-void btlTalkResetScene(btl_Talk *a0, btl_Package *a1);
-s64 btlWorkCallHelper(btl_Talk *a0, btl_Talk *a1);
+void btlTalkResetScene(btl::Talk *a0, btl::Package *a1);
+s64 btlWorkCallHelper(btl::Talk *a0, btl::Talk *a1);
 }
 
-namespace btl { namespace tools { namespace CutsceneEditorWindowTL { void RenderFileInfo(gfdCommonVec2_tag*a0); } } }
+namespace btl { namespace tools { namespace CutsceneEditorWindowTL { void RenderFileInfo(gfdCommonVec2 *a0); } } }

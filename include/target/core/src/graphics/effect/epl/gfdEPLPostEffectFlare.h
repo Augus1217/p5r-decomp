@@ -3,183 +3,198 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLPostEffectFlags_tag
+/// Size 0x8.
+typedef struct gfdEPLPostEffectFlags_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(gfdEPLPostEffectFlags_tag, 8);
-OFFSET_ASSERT(gfdEPLPostEffectFlags_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectFlags_tag, flags, 4);
+    s32 state; ///< 0x0
+    s32 flags; ///< 0x4
+} gfdEPLPostEffectFlags;
+SIZE_ASSERT(gfdEPLPostEffectFlags, 8);
+OFFSET_ASSERT(gfdEPLPostEffectFlags, state, 0);
+OFFSET_ASSERT(gfdEPLPostEffectFlags, flags, 4);
 
-struct gfdEPLPostEffectHost_tag
+/// Size 0x30.
+typedef struct gfdEPLPostEffectHost_tag
 {
-    u8 unk0[40];
-    s64 pParent;
-};
-SIZE_ASSERT(gfdEPLPostEffectHost_tag, 48);
-OFFSET_ASSERT(gfdEPLPostEffectHost_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectHost_tag, pParent, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pParent; ///< 0x28
+} gfdEPLPostEffectHost;
+SIZE_ASSERT(gfdEPLPostEffectHost, 48);
+OFFSET_ASSERT(gfdEPLPostEffectHost, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectHost, pParent, 40);
 
-struct gfdEPLPostEffectParamsState_tag
+/// Size 0x40.
+typedef struct gfdEPLPostEffectParamsState_tag
 {
-    u8 unk0[4];
-    s32 flags;
-    u8 unk8[40];
-    s32 scale;
-    u8 unk34[4];
-    s64 pPending;
-};
-SIZE_ASSERT(gfdEPLPostEffectParamsState_tag, 64);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, flags, 4);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, unk8, 8);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, scale, 48);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, unk34, 52);
-OFFSET_ASSERT(gfdEPLPostEffectParamsState_tag, pPending, 56);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[40]; ///< 0x8
+    s32 scale; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pPending; ///< 0x38
+} gfdEPLPostEffectParamsState;
+SIZE_ASSERT(gfdEPLPostEffectParamsState, 64);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, flags, 4);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, unk8, 8);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, scale, 48);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, unk34, 52);
+OFFSET_ASSERT(gfdEPLPostEffectParamsState, pPending, 56);
 
-struct gfdEPLPostEffectParams_tag
+/// Size 0x58.
+typedef struct gfdEPLPostEffectParams_tag
 {
-    u8 unk0[32];
-    s32 index;
-    u8 unk24[44];
-    s32 scale;
-    u8 unk54[4];
-};
-SIZE_ASSERT(gfdEPLPostEffectParams_tag, 88);
-OFFSET_ASSERT(gfdEPLPostEffectParams_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectParams_tag, index, 32);
-OFFSET_ASSERT(gfdEPLPostEffectParams_tag, unk24, 36);
-OFFSET_ASSERT(gfdEPLPostEffectParams_tag, scale, 80);
-OFFSET_ASSERT(gfdEPLPostEffectParams_tag, unk54, 84);
+    u8 unk0[32]; ///< 0x0
+    s32 index; ///< 0x20
+    u8 unk24[44]; ///< 0x24
+    s32 scale; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} gfdEPLPostEffectParams;
+SIZE_ASSERT(gfdEPLPostEffectParams, 88);
+OFFSET_ASSERT(gfdEPLPostEffectParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectParams, index, 32);
+OFFSET_ASSERT(gfdEPLPostEffectParams, unk24, 36);
+OFFSET_ASSERT(gfdEPLPostEffectParams, scale, 80);
+OFFSET_ASSERT(gfdEPLPostEffectParams, unk54, 84);
 
-struct gfdEPLPostEffectRender_tag
+/// Size 0x68.
+typedef struct gfdEPLPostEffectRender_tag
 {
-    u8 unk0[8];
-    s32 unk8;
-    u8 unkc[44];
-    s64 pWord;
-    u8 unk40[32];
-    s32 unk60;
-    u8 unk64[4];
-};
-SIZE_ASSERT(gfdEPLPostEffectRender_tag, 104);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unk8, 8);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, pWord, 56);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unk40, 64);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unk60, 96);
-OFFSET_ASSERT(gfdEPLPostEffectRender_tag, unk64, 100);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    s32 unk8; ///< 0x8
+    u8 unkc[36]; ///< 0xC
+    s32 alpha; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pWord; ///< 0x38
+    u8 unk40[32]; ///< 0x40
+    s32 unk60; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} gfdEPLPostEffectRender_t;
+SIZE_ASSERT(gfdEPLPostEffectRender_t, 104);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, flags, 4);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk8, 8);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unkc, 12);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, alpha, 48);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk34, 52);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, pWord, 56);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk40, 64);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk60, 96);
+OFFSET_ASSERT(gfdEPLPostEffectRender_t, unk64, 100);
 
-struct gfdEPLPostEffectTarget_tag
+/// Size 0x1C.
+typedef struct gfdEPLPostEffectTarget_tag
 {
-    u8 unk0[16];
-    s32 srcX;
-    s32 srcY;
-    s32 srcW;
-};
-SIZE_ASSERT(gfdEPLPostEffectTarget_tag, 28);
-OFFSET_ASSERT(gfdEPLPostEffectTarget_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPostEffectTarget_tag, srcX, 16);
-OFFSET_ASSERT(gfdEPLPostEffectTarget_tag, srcY, 20);
-OFFSET_ASSERT(gfdEPLPostEffectTarget_tag, srcW, 24);
+    u8 unk0[16]; ///< 0x0
+    s32 srcX; ///< 0x10
+    s32 srcY; ///< 0x14
+    s32 srcW; ///< 0x18
+} gfdEPLPostEffectTarget;
+SIZE_ASSERT(gfdEPLPostEffectTarget, 28);
+OFFSET_ASSERT(gfdEPLPostEffectTarget, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectTarget, srcX, 16);
+OFFSET_ASSERT(gfdEPLPostEffectTarget, srcY, 20);
+OFFSET_ASSERT(gfdEPLPostEffectTarget, srcW, 24);
 
-struct gfdEffectNode_tag
+/// Size 0x40.
+typedef struct gfdEffectNode_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(gfdEffectNode_tag, 64);
-OFFSET_ASSERT(gfdEffectNode_tag, unk0, 0);
-OFFSET_ASSERT(gfdEffectNode_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} gfdEffectNode;
+SIZE_ASSERT(gfdEffectNode, 64);
+OFFSET_ASSERT(gfdEffectNode, unk0, 0);
+OFFSET_ASSERT(gfdEffectNode, pData, 56);
 
-struct gfdLensFlareGlowData_tag
+/// Size 0x10.
+typedef struct gfdLensFlareGlowData_tag
 {
-    u8 unk0[8];
-    s64 pSource;
-};
-SIZE_ASSERT(gfdLensFlareGlowData_tag, 16);
-OFFSET_ASSERT(gfdLensFlareGlowData_tag, unk0, 0);
-OFFSET_ASSERT(gfdLensFlareGlowData_tag, pSource, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+} gfdLensFlareGlowData;
+SIZE_ASSERT(gfdLensFlareGlowData, 16);
+OFFSET_ASSERT(gfdLensFlareGlowData, unk0, 0);
+OFFSET_ASSERT(gfdLensFlareGlowData, pSource, 8);
 
-struct gfdLensFlareGlowParams_tag
+/// Size 0x80.
+typedef struct gfdLensFlareGlowParams_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 unk5[11];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    s32 rgba;
-    u8 unk24[4];
-    gfdLensFlareGlowData_tag *pData;
-    f32 scale;
-    u8 unk34[4];
-    s64 pRenderFloat;
-    f32 fadeIn;
-    f32 fadeOut;
-    f32 fadeMax;
-    f32 angleBase;
-    f32 rangeScale;
-    f32 scaleX;
-    f32 scaleY;
-    f32 rectX;
-    f32 rectY;
-    f32 rectW;
-    f32 rectH;
-    f32 angleMin;
-    f32 angleMax;
-    f32 rangeMin;
-    f32 rangeMax;
-    f32 depthBias;
-};
-SIZE_ASSERT(gfdLensFlareGlowParams_tag, 128);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, unk0, 0);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, flags, 4);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, unk5, 5);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, posX, 16);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, posY, 20);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, posZ, 24);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, unk1c, 28);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rgba, 32);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, unk24, 36);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, pData, 40);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, scale, 48);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, unk34, 52);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, pRenderFloat, 56);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, fadeIn, 64);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, fadeOut, 68);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, fadeMax, 72);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, angleBase, 76);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rangeScale, 80);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, scaleX, 84);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, scaleY, 88);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rectX, 92);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rectY, 96);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rectW, 100);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rectH, 104);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, angleMin, 108);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, angleMax, 112);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rangeMin, 116);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, rangeMax, 120);
-OFFSET_ASSERT(gfdLensFlareGlowParams_tag, depthBias, 124);
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[11]; ///< 0x5
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 rgba; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    gfdLensFlareGlowData *pData; ///< 0x28
+    f32 scale; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pRenderFloat; ///< 0x38
+    f32 fadeIn; ///< 0x40
+    f32 fadeOut; ///< 0x44
+    f32 fadeMax; ///< 0x48
+    f32 angleBase; ///< 0x4C
+    f32 rangeScale; ///< 0x50
+    f32 scaleX; ///< 0x54
+    f32 scaleY; ///< 0x58
+    f32 rectX; ///< 0x5C
+    f32 rectY; ///< 0x60
+    f32 rectW; ///< 0x64
+    f32 rectH; ///< 0x68
+    f32 angleMin; ///< 0x6C
+    f32 angleMax; ///< 0x70
+    f32 rangeMin; ///< 0x74
+    f32 rangeMax; ///< 0x78
+    f32 depthBias; ///< 0x7C
+} gfdLensFlareGlowParams;
+SIZE_ASSERT(gfdLensFlareGlowParams, 128);
+OFFSET_ASSERT(gfdLensFlareGlowParams, unk0, 0);
+OFFSET_ASSERT(gfdLensFlareGlowParams, flags, 4);
+OFFSET_ASSERT(gfdLensFlareGlowParams, unk5, 5);
+OFFSET_ASSERT(gfdLensFlareGlowParams, posX, 16);
+OFFSET_ASSERT(gfdLensFlareGlowParams, posY, 20);
+OFFSET_ASSERT(gfdLensFlareGlowParams, posZ, 24);
+OFFSET_ASSERT(gfdLensFlareGlowParams, unk1c, 28);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rgba, 32);
+OFFSET_ASSERT(gfdLensFlareGlowParams, unk24, 36);
+OFFSET_ASSERT(gfdLensFlareGlowParams, pData, 40);
+OFFSET_ASSERT(gfdLensFlareGlowParams, scale, 48);
+OFFSET_ASSERT(gfdLensFlareGlowParams, unk34, 52);
+OFFSET_ASSERT(gfdLensFlareGlowParams, pRenderFloat, 56);
+OFFSET_ASSERT(gfdLensFlareGlowParams, fadeIn, 64);
+OFFSET_ASSERT(gfdLensFlareGlowParams, fadeOut, 68);
+OFFSET_ASSERT(gfdLensFlareGlowParams, fadeMax, 72);
+OFFSET_ASSERT(gfdLensFlareGlowParams, angleBase, 76);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rangeScale, 80);
+OFFSET_ASSERT(gfdLensFlareGlowParams, scaleX, 84);
+OFFSET_ASSERT(gfdLensFlareGlowParams, scaleY, 88);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rectX, 92);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rectY, 96);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rectW, 100);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rectH, 104);
+OFFSET_ASSERT(gfdLensFlareGlowParams, angleMin, 108);
+OFFSET_ASSERT(gfdLensFlareGlowParams, angleMax, 112);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rangeMin, 116);
+OFFSET_ASSERT(gfdLensFlareGlowParams, rangeMax, 120);
+OFFSET_ASSERT(gfdLensFlareGlowParams, depthBias, 124);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLPostEffectParams_tag *gfdEPLPostEffectParamsCreate(void);
-void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState_tag *a0, const void *params);
-void gfdEPLPostEffectSetRenderBuffer(gfdEPLPostEffectRender_tag *render, char enable);
-void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance_tag *instance);
-void gfdEffectNodeDestroy(gfdEffectNode_tag *a1);
-void gfdLensFlareSetValue(gfdLensFlareGlowParams_tag *a0, u32 *a1);
-void gfdEPLPostEffectTargetSetParam(gfdEPLPostEffectTarget_tag *target, gfdEPLPostEffectParam_tag *param);
-void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags_tag *a0, char a1);
-void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags_tag *a0, char a1);
-void gfdLensFlareDrawGlow(u32 a0, gfdLensFlareGlowParams_tag *a1);
-void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost_tag *a0, s64 a1);
+gfdEPLPostEffectParams *gfdEPLPostEffectParamsCreate(void);
+void gfdEPLPostEffectParamsSet(gfdEPLPostEffectParamsState *a0, const void *params);
+void gfdEPLPostEffectSetRenderBuffer(gfdEPLPostEffectRender_t *render, char enable);
+void gfdEPLPostEffectInstanceRelease(gfdEPLPostEffectInstance *instance);
+void gfdEffectNodeDestroy(gfdEffectNode *a1);
+void gfdLensFlareSetValue(gfdLensFlareGlowParams *a0, u32 *a1);
+void gfdEPLPostEffectTargetSetParam(gfdEPLPostEffectTarget *target, gfdEPLPostEffectParam *param);
+void gfdEPLPostEffectSetEnable(gfdEPLPostEffectFlags *a0, char a1);
+void gfdEPLPostEffectSetVisible(gfdEPLPostEffectFlags *a0, char a1);
+void gfdLensFlareDrawGlow(u32 a0, gfdLensFlareGlowParams *a1);
+void gfdEPLPostEffectStoreAsset(gfdEPLPostEffectHost *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

@@ -1,9 +1,9 @@
 #include "include_asm.h"
 #include "app/battle/camera/btlCameraSequenceAnimation.h"
 
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationC1EPK27datCameraAnimationTable_tagi); // void btl::CameraSequenceAnimation::CameraSequenceAnimation(btl::CameraSequenceAnimation *this, datCameraAnimationTable_tag *a_pAnimTable, int a_sequenceNum)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEE7NewItemEv); // btlCurveCursor_tag *gfw::PointerList<gfw::SmartPointer<btl::CameraAnimation>>::NewItem(btlCurveCursor_tag *result)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation6UpdateEf); // bool btl::CameraSequenceAnimation::Update(btlCameraSequenceAnimationUpdateView_tag *, long double)
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationC1EPK27datCameraAnimationTable_tagi); // void btl::CameraSequenceAnimation::CameraSequenceAnimation(btl::CameraSequenceAnimation *this, datCameraAnimationTable *a_pAnimTable, int a_sequenceNum)
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEE7NewItemEv); // btlCurveCursor *gfw::PointerList<gfw::SmartPointer<btl::CameraAnimation>>::NewItem(btlCurveCursor *result)
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation6UpdateEf); // bool btl::CameraSequenceAnimation::Update(btlCameraSequenceAnimationUpdateView *, long double)
 INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEf); // int btl::CameraSequenceAnimation::GetCurrentCamaraIndex(btl::CameraSequenceAnimation *this, float a_timeRate)
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpXEv); // __int64 btl::CameraSequenceAnimation::GetLerpX(btl::CameraSequenceAnimation *)
 INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpYEv); // __int64 btl::CameraSequenceAnimation::GetLerpY(btl::CameraSequenceAnimation *)
@@ -19,7 +19,7 @@ INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation10GetElapsedEv); // float btl::Camer
 INCLUDE_ASM(_ZN14btlGuiTalkListD1Ev); // void btlGuiTalkList::~btlGuiTalkList(btlGuiTalkList *)
 INCLUDE_ASM(_ZN14btlGuiTalkListD0Ev); // void btlGuiTalkList::~btlGuiTalkList(btlGuiTalkList *)
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEED1Ev); // __int64 gfw::PointerList<gfw::SmartPointer<btl::CameraAnimation>>::~PointerList(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag); // void btlGuiTalkList::DeleteList(btlGuiTalkList *this, btlGuiTalkList_tag *a2)
+INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag); // void btlGuiTalkList::DeleteList(btlGuiTalkList *this, btlGuiTalkList_t *a2)
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl7GuiTalkEED0Ev); // void gfw::SmartPointer<btl::GuiTalk>::~SmartPointer(gfw::SmartPointer_btl::GuiTalk_ *)
-INCLUDE_ASM(btlCameraNodeAssign); // void btlCameraNodeAssign(btlSmartPointerNode_tag *, btlSmartPointerNode_tag *)
+INCLUDE_ASM(btlCameraNodeAssign); // void btlCameraNodeAssign(btlSmartPointerNode *, btlSmartPointerNode *)
 INCLUDE_ASM(_ZN3btl6camera7Usually22CalculateFormationViewEPNS_7PackageEf); // __int64 btl::camera::Usually::CalculateFormationView(btl::camera::Usually *, btl::Package *, long double)

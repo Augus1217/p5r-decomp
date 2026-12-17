@@ -3,49 +3,36 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldNetworkTask_tag
+/// Size 0x58.
+typedef struct fldNetworkTask_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-    s64 pSelectHolder;
-};
-SIZE_ASSERT(fldNetworkTask_tag, 88);
-OFFSET_ASSERT(fldNetworkTask_tag, unk0, 0);
-OFFSET_ASSERT(fldNetworkTask_tag, pWork, 72);
-OFFSET_ASSERT(fldNetworkTask_tag, pSelectHolder, 80);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+    s64 pSelectHolder; ///< 0x50
+} fldNetworkTask;
+SIZE_ASSERT(fldNetworkTask, 88);
+OFFSET_ASSERT(fldNetworkTask, unk0, 0);
+OFFSET_ASSERT(fldNetworkTask, pWork, 72);
+OFFSET_ASSERT(fldNetworkTask, pSelectHolder, 80);
 
 #ifdef __cplusplus
-struct fldPanelVoiceThief
+/// Size 0x8.
+class fldPanelVoiceThief
 {
+public:
     virtual ~fldPanelVoiceThief();
     virtual s64 GetTypeInfo();
 };
-#else
-struct fldPanelVoiceThief
-{
-    fldPanelVoiceThief_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldPanelVoiceThief, 8);
-
-struct fldPanelVoiceThief_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetTypeInfo)(void);
-};
-SIZE_ASSERT(fldPanelVoiceThief_vtbl, 24);
-OFFSET_ASSERT(fldPanelVoiceThief_vtbl, dtor, 0);
-OFFSET_ASSERT(fldPanelVoiceThief_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldPanelVoiceThief_vtbl, GetTypeInfo, 16);
+#endif
 
 #ifdef __cplusplus
-struct fldVoiceThiefTask
+class fldVoiceThiefTask
 {
+public:
     // layout unknown: no IDB struct
     ~fldVoiceThiefTask();
 };
-#else
 #endif
 
 #ifdef __cplusplus
@@ -61,9 +48,9 @@ s64 netNewsPaperSetAnswerSelectNum(s64 a1);
 s64 netNewsPaperSetAnswerSuccess(s64 a1);
 void netScriptSetStrategyEmpty(void);
 void netScriptSetStrategySuccessEmpty(void);
-u32 *fldBackSwitchInit(fldSelectHolder_tag *a0);
-s64 fldPanelVoiceThiefStart(gfdTask_tag *a0, s32 a1);
-s64 fldNetworkUpdate(fldNetworkTask_tag *a0, long double a1);
+u32 *fldBackSwitchInit(fldSelectHolder *a0);
+s64 fldPanelVoiceThiefStart(gfdTask *a0, s32 a1);
+s64 fldNetworkUpdate(fldNetworkTask *a0, long double a1);
 #ifdef __cplusplus
 }
 #endif

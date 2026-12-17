@@ -12,5 +12,5 @@ INCLUDE_ASM(criAfxPitchShifter_SetParameter); // __int64 criAfxPitchShifter_SetP
 INCLUDE_ASM(criAfxPitchShifter_GetParameter); // float criAfxPitchShifter_GetParameter(__int64, unsigned int)
 INCLUDE_ASM(criAfx_GetSampleRate); // __int64 criAfx_GetSampleRate(unsigned __int64, _DWORD *, _DWORD *)
 INCLUDE_ASM(criAfxPitchShifter_ResampleSpectrum); // void *criAfxPitchShifter_ResampleSpectrum(unsigned int, __int64, __int64, void *, void *, float)
-INCLUDE_ASM(criAfxPitchShifter_AccumulateOverlap); // __int64 criAfxPitchShifter_AccumulateOverlap(unsigned __int64, float32x4_t *, float32x4_t *, float32x4_t *, int32x2_t, double)
+INCLUDE_ASM(criAfxPitchShifter_AccumulateOverlap); // __int64 criAfxPitchShifter_AccumulateOverlap(unsigned __int64, float32x4_t *, float32x4_t *, float32x4_t *, int32x2_t)
 INCLUDE_ASM(criAfxPitchShifter_CalcMeanSquare); // float criAfxPitchShifter_CalcMeanSquare(unsigned int, float32x4_t *)

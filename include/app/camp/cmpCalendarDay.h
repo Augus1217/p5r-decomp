@@ -3,258 +3,281 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpArbetiButton_tag
+/// Size 0xC4.
+typedef struct cmpArbetiButton_tag
 {
-    u8 unk0[192];
-    s32 state;
-};
-SIZE_ASSERT(cmpArbetiButton_tag, 196);
-OFFSET_ASSERT(cmpArbetiButton_tag, unk0, 0);
-OFFSET_ASSERT(cmpArbetiButton_tag, state, 192);
+    u8 unk0[192]; ///< 0x0
+    s32 state; ///< 0xC0
+} cmpArbetiButton;
+SIZE_ASSERT(cmpArbetiButton, 196);
+OFFSET_ASSERT(cmpArbetiButton, unk0, 0);
+OFFSET_ASSERT(cmpArbetiButton, state, 192);
 
-struct cmpArbetiSelect_tag
+/// Size 0x18.
+typedef struct cmpArbetiSelect_tag
 {
-    u8 unk0[16];
-    cmpArbetiButton_tag *pButton;
-};
-SIZE_ASSERT(cmpArbetiSelect_tag, 24);
-OFFSET_ASSERT(cmpArbetiSelect_tag, unk0, 0);
-OFFSET_ASSERT(cmpArbetiSelect_tag, pButton, 16);
+    u8 unk0[16]; ///< 0x0
+    cmpArbetiButton *pButton; ///< 0x10
+} cmpArbetiSelect;
+SIZE_ASSERT(cmpArbetiSelect, 24);
+OFFSET_ASSERT(cmpArbetiSelect, unk0, 0);
+OFFSET_ASSERT(cmpArbetiSelect, pButton, 16);
 
-struct cmpCalendarButton_tag
+/// Size 0xC4.
+typedef struct cmpCalendarButton_tag
 {
-    u8 unk0[192];
-    s32 state;
-};
-SIZE_ASSERT(cmpCalendarButton_tag, 196);
-OFFSET_ASSERT(cmpCalendarButton_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarButton_tag, state, 192);
+    u8 unk0[192]; ///< 0x0
+    s32 state; ///< 0xC0
+} cmpCalendarButton;
+SIZE_ASSERT(cmpCalendarButton, 196);
+OFFSET_ASSERT(cmpCalendarButton, unk0, 0);
+OFFSET_ASSERT(cmpCalendarButton, state, 192);
 
-struct cmpCalendarDate_tag
+/// Size 0x208.
+typedef struct cmpCalendarDate_tag
 {
-    u8 unk0[516];
-    s32 dayMon;
-};
-SIZE_ASSERT(cmpCalendarDate_tag, 520);
-OFFSET_ASSERT(cmpCalendarDate_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarDate_tag, dayMon, 516);
+    u8 unk0[516]; ///< 0x0
+    s32 dayMon; ///< 0x204
+} cmpCalendarDate;
+SIZE_ASSERT(cmpCalendarDate, 520);
+OFFSET_ASSERT(cmpCalendarDate, unk0, 0);
+OFFSET_ASSERT(cmpCalendarDate, dayMon, 516);
 
-struct cmpCalendarDayInfo_tag
+/// Size 0x208.
+typedef struct cmpCalendarDayInfo_tag
 {
-    u8 unk0[516];
-    s32 dayMon;
-};
-SIZE_ASSERT(cmpCalendarDayInfo_tag, 520);
-OFFSET_ASSERT(cmpCalendarDayInfo_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarDayInfo_tag, dayMon, 516);
+    u8 unk0[516]; ///< 0x0
+    s32 dayMon; ///< 0x204
+} cmpCalendarDayInfo;
+SIZE_ASSERT(cmpCalendarDayInfo, 520);
+OFFSET_ASSERT(cmpCalendarDayInfo, unk0, 0);
+OFFSET_ASSERT(cmpCalendarDayInfo, dayMon, 516);
 
-struct cmpCalendarDay_tag
+/// Size 0x18.
+typedef struct cmpCalendarDay_tag
 {
-    u8 unk0[16];
-    cmpCalendarButton_tag *pButton;
-};
-SIZE_ASSERT(cmpCalendarDay_tag, 24);
-OFFSET_ASSERT(cmpCalendarDay_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarDay_tag, pButton, 16);
+    u8 unk0[16]; ///< 0x0
+    cmpCalendarButton *pButton; ///< 0x10
+} cmpCalendarDay;
+SIZE_ASSERT(cmpCalendarDay, 24);
+OFFSET_ASSERT(cmpCalendarDay, unk0, 0);
+OFFSET_ASSERT(cmpCalendarDay, pButton, 16);
 
-struct cmpCalendarState_tag
+/// Size 0x1B0.
+typedef struct cmpCalendarState_tag
 {
-    u8 unk0[8];
-    cmpInputSource_tag *pInputSource;
-    s64 pRefCounted;
-    u8 unk18[336];
-    cmpKeyHelpR_tag *pKeyHelpR;
-    cmpKeyHelpL_tag *pKeyHelpL;
-    u8 unk178[48];
-    s32 selIndex;
-    u8 pad_1ac[4];
-};
-SIZE_ASSERT(cmpCalendarState_tag, 432);
-OFFSET_ASSERT(cmpCalendarState_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarState_tag, pInputSource, 8);
-OFFSET_ASSERT(cmpCalendarState_tag, pRefCounted, 16);
-OFFSET_ASSERT(cmpCalendarState_tag, unk18, 24);
-OFFSET_ASSERT(cmpCalendarState_tag, pKeyHelpR, 360);
-OFFSET_ASSERT(cmpCalendarState_tag, pKeyHelpL, 368);
-OFFSET_ASSERT(cmpCalendarState_tag, unk178, 376);
-OFFSET_ASSERT(cmpCalendarState_tag, selIndex, 424);
+    u8 unk0[8]; ///< 0x0
+    cmpInputSource *pInputSource; ///< 0x8
+    s64 pRefCounted; ///< 0x10
+    u8 unk18[336]; ///< 0x18
+    cmpKeyHelpR *pKeyHelpR; ///< 0x168
+    cmpKeyHelpL *pKeyHelpL; ///< 0x170
+    u8 unk178[48]; ///< 0x178
+    s32 selIndex; ///< 0x1A8
+    u8 pad_1ac[4]; ///< 0x1AC
+} cmpCalendarState;
+SIZE_ASSERT(cmpCalendarState, 432);
+OFFSET_ASSERT(cmpCalendarState, unk0, 0);
+OFFSET_ASSERT(cmpCalendarState, pInputSource, 8);
+OFFSET_ASSERT(cmpCalendarState, pRefCounted, 16);
+OFFSET_ASSERT(cmpCalendarState, unk18, 24);
+OFFSET_ASSERT(cmpCalendarState, pKeyHelpR, 360);
+OFFSET_ASSERT(cmpCalendarState, pKeyHelpL, 368);
+OFFSET_ASSERT(cmpCalendarState, unk178, 376);
+OFFSET_ASSERT(cmpCalendarState, selIndex, 424);
 
-struct cmpCalendarSubWork_tag
+/// Size 0x1B74.
+typedef struct cmpCalendarSubWork_tag
 {
-    u8 flags;
-    u8 unk1[7019];
-    s32 dayLimit;
-    s32 curDay;
-};
-SIZE_ASSERT(cmpCalendarSubWork_tag, 7028);
-OFFSET_ASSERT(cmpCalendarSubWork_tag, flags, 0);
-OFFSET_ASSERT(cmpCalendarSubWork_tag, unk1, 1);
-OFFSET_ASSERT(cmpCalendarSubWork_tag, dayLimit, 7020);
-OFFSET_ASSERT(cmpCalendarSubWork_tag, curDay, 7024);
+    u8 flags; ///< 0x0
+    u8 unk1[7019]; ///< 0x1
+    s32 dayLimit; ///< 0x1B6C
+    s32 curDay; ///< 0x1B70
+} cmpCalendarSubWork;
+SIZE_ASSERT(cmpCalendarSubWork, 7028);
+OFFSET_ASSERT(cmpCalendarSubWork, flags, 0);
+OFFSET_ASSERT(cmpCalendarSubWork, unk1, 1);
+OFFSET_ASSERT(cmpCalendarSubWork, dayLimit, 7020);
+OFFSET_ASSERT(cmpCalendarSubWork, curDay, 7024);
 
-struct cmpCampQuestFlagCell_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagCell_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagCell_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagCell_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagCell_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagCell;
+SIZE_ASSERT(cmpCampQuestFlagCell, 17);
+OFFSET_ASSERT(cmpCampQuestFlagCell, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagCell, unk10, 16);
 
-struct cmpCampQuestFlagEntry_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagEntry_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagEntry_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagEntry_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagEntry;
+SIZE_ASSERT(cmpCampQuestFlagEntry, 17);
+OFFSET_ASSERT(cmpCampQuestFlagEntry, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagEntry, unk10, 16);
 
-struct cmpCampQuestFlagItem_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagItem_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagItem_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagItem_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagItem_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagItem;
+SIZE_ASSERT(cmpCampQuestFlagItem, 17);
+OFFSET_ASSERT(cmpCampQuestFlagItem, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagItem, unk10, 16);
 
-struct cmpCampQuestFlagMark_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagMark_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagMark_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagMark_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagMark_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagMark;
+SIZE_ASSERT(cmpCampQuestFlagMark, 17);
+OFFSET_ASSERT(cmpCampQuestFlagMark, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagMark, unk10, 16);
 
-struct cmpCampQuestFlagNode_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagNode_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagNode_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagNode_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagNode_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagNode;
+SIZE_ASSERT(cmpCampQuestFlagNode, 17);
+OFFSET_ASSERT(cmpCampQuestFlagNode, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagNode, unk10, 16);
 
-struct cmpCampQuestFlagRecord_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagRecord_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagRecord_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagRecord_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagRecord_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagRecord;
+SIZE_ASSERT(cmpCampQuestFlagRecord, 17);
+OFFSET_ASSERT(cmpCampQuestFlagRecord, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagRecord, unk10, 16);
 
-struct cmpCampQuestFlagSlot_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagSlot_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagSlot_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagSlot_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagSlot_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagSlot;
+SIZE_ASSERT(cmpCampQuestFlagSlot, 17);
+OFFSET_ASSERT(cmpCampQuestFlagSlot, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagSlot, unk10, 16);
 
-struct cmpCampQuestFlagToken_tag
+/// Size 0x11.
+typedef struct cmpCampQuestFlagToken_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpCampQuestFlagToken_tag, 17);
-OFFSET_ASSERT(cmpCampQuestFlagToken_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestFlagToken_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpCampQuestFlagToken;
+SIZE_ASSERT(cmpCampQuestFlagToken, 17);
+OFFSET_ASSERT(cmpCampQuestFlagToken, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestFlagToken, unk10, 16);
 
-struct cmpCampQuestState_tag
+/// Size 0x1A8.
+typedef struct cmpCampQuestState_tag
 {
-    u8 unk0[16];
-    s64 pRef;
-    u8 unk18[336];
-    cmpCampQuestFlagRecord_tag *pFlagRecord;
-    cmpCampQuestFlagEntry_tag *pFlagEntry;
-    cmpCampQuestFlagItem_tag *pFlagItem;
-    cmpCampQuestFlagSlot_tag *pFlagSlot;
-    cmpCampQuestFlagCell_tag *pFlagCell;
-    cmpCampQuestFlagNode_tag *pFlagNode;
-    cmpCampQuestFlagToken_tag *pFlagToken;
-    cmpCampQuestFlagMark_tag *pFlagMark;
-};
-SIZE_ASSERT(cmpCampQuestState_tag, 424);
-OFFSET_ASSERT(cmpCampQuestState_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestState_tag, pRef, 16);
-OFFSET_ASSERT(cmpCampQuestState_tag, unk18, 24);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagRecord, 360);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagEntry, 368);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagItem, 376);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagSlot, 384);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagCell, 392);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagNode, 400);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagToken, 408);
-OFFSET_ASSERT(cmpCampQuestState_tag, pFlagMark, 416);
+    u8 unk0[16]; ///< 0x0
+    s64 pRef; ///< 0x10
+    u8 unk18[336]; ///< 0x18
+    cmpCampQuestFlagRecord *pFlagRecord; ///< 0x168
+    cmpCampQuestFlagEntry *pFlagEntry; ///< 0x170
+    cmpCampQuestFlagItem *pFlagItem; ///< 0x178
+    cmpCampQuestFlagSlot *pFlagSlot; ///< 0x180
+    cmpCampQuestFlagCell *pFlagCell; ///< 0x188
+    cmpCampQuestFlagNode *pFlagNode; ///< 0x190
+    cmpCampQuestFlagToken *pFlagToken; ///< 0x198
+    cmpCampQuestFlagMark *pFlagMark; ///< 0x1A0
+} cmpCampQuestState;
+SIZE_ASSERT(cmpCampQuestState, 424);
+OFFSET_ASSERT(cmpCampQuestState, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestState, pRef, 16);
+OFFSET_ASSERT(cmpCampQuestState, unk18, 24);
+OFFSET_ASSERT(cmpCampQuestState, pFlagRecord, 360);
+OFFSET_ASSERT(cmpCampQuestState, pFlagEntry, 368);
+OFFSET_ASSERT(cmpCampQuestState, pFlagItem, 376);
+OFFSET_ASSERT(cmpCampQuestState, pFlagSlot, 384);
+OFFSET_ASSERT(cmpCampQuestState, pFlagCell, 392);
+OFFSET_ASSERT(cmpCampQuestState, pFlagNode, 400);
+OFFSET_ASSERT(cmpCampQuestState, pFlagToken, 408);
+OFFSET_ASSERT(cmpCampQuestState, pFlagMark, 416);
 
-struct cmpInputSourceLink_tag
+/// Size 0x18.
+typedef struct cmpInputSourceLink_tag
 {
-    u8 unk0[16];
-    s64 fnSelect;
-};
-SIZE_ASSERT(cmpInputSourceLink_tag, 24);
-OFFSET_ASSERT(cmpInputSourceLink_tag, unk0, 0);
-OFFSET_ASSERT(cmpInputSourceLink_tag, fnSelect, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 fnSelect; ///< 0x10
+} cmpInputSourceLink;
+SIZE_ASSERT(cmpInputSourceLink, 24);
+OFFSET_ASSERT(cmpInputSourceLink, unk0, 0);
+OFFSET_ASSERT(cmpInputSourceLink, fnSelect, 16);
 
-struct cmpInputSource_tag
+/// Size 0x8.
+typedef struct cmpInputSource_tag
 {
-    cmpInputSourceLink_tag *pLink;
-};
-SIZE_ASSERT(cmpInputSource_tag, 8);
-OFFSET_ASSERT(cmpInputSource_tag, pLink, 0);
+    cmpInputSourceLink *pLink; ///< 0x0
+} cmpInputSource;
+SIZE_ASSERT(cmpInputSource, 8);
+OFFSET_ASSERT(cmpInputSource, pLink, 0);
 
-struct cmpKeyHelpL_tag
+/// Size 0x11.
+typedef struct cmpKeyHelpL_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpKeyHelpL_tag, 17);
-OFFSET_ASSERT(cmpKeyHelpL_tag, unk0, 0);
-OFFSET_ASSERT(cmpKeyHelpL_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpKeyHelpL;
+SIZE_ASSERT(cmpKeyHelpL, 17);
+OFFSET_ASSERT(cmpKeyHelpL, unk0, 0);
+OFFSET_ASSERT(cmpKeyHelpL, enabled, 16);
 
-struct cmpKeyHelpR_tag
+/// Size 0x11.
+typedef struct cmpKeyHelpR_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpKeyHelpR_tag, 17);
-OFFSET_ASSERT(cmpKeyHelpR_tag, unk0, 0);
-OFFSET_ASSERT(cmpKeyHelpR_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpKeyHelpR;
+SIZE_ASSERT(cmpKeyHelpR, 17);
+OFFSET_ASSERT(cmpKeyHelpR, unk0, 0);
+OFFSET_ASSERT(cmpKeyHelpR, enabled, 16);
 
-struct cmpPersonaPanel_tag
+/// Size 0x18.
+typedef struct cmpPersonaPanel_tag
 {
-    u8 unk0[16];
-    s64 pState;
-};
-SIZE_ASSERT(cmpPersonaPanel_tag, 24);
-OFFSET_ASSERT(cmpPersonaPanel_tag, unk0, 0);
-OFFSET_ASSERT(cmpPersonaPanel_tag, pState, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pState; ///< 0x10
+} cmpPersonaPanel;
+SIZE_ASSERT(cmpPersonaPanel, 24);
+OFFSET_ASSERT(cmpPersonaPanel, unk0, 0);
+OFFSET_ASSERT(cmpPersonaPanel, pState, 16);
 
-struct cmpPersonaStatus_tag
+/// Size 0x18.
+typedef struct cmpPersonaStatus_tag
 {
-    u8 unk0[16];
-    s64 pDrawState;
-};
-SIZE_ASSERT(cmpPersonaStatus_tag, 24);
-OFFSET_ASSERT(cmpPersonaStatus_tag, unk0, 0);
-OFFSET_ASSERT(cmpPersonaStatus_tag, pDrawState, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pDrawState; ///< 0x10
+} cmpPersonaStatus;
+SIZE_ASSERT(cmpPersonaStatus, 24);
+OFFSET_ASSERT(cmpPersonaStatus, unk0, 0);
+OFFSET_ASSERT(cmpPersonaStatus, pDrawState, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 *cmpCalendarInputCreate(cmpCalendarState_tag *a0);
+u32 *cmpCalendarInputCreate(cmpCalendarState *a0);
 void cmpNameFormat(char *pBuf, s64 size, const char *pFmt, ...);
-u32 *cmpCampQuestRelease(cmpCampQuestState_tag *a0);
-bool cmpPersonaStatusCheck(cmpPersonaStatus_tag *a0, s32 a1);
-bool cmpPersonaPanelCheck(cmpPersonaPanel_tag *a0);
-s64 cmpCalendarDayGet(cmpCalendarDay_tag *a0, u32 *a1, cmpCalendarDayInfo_tag *a2);
-s64 cmpArbetiSelectGet(cmpArbetiSelect_tag *a0, u32 *a1);
-u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate_tag *a1);
-void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork_tag *a1);
+u32 *cmpCampQuestRelease(cmpCampQuestState *a0);
+bool cmpPersonaStatusCheck(cmpPersonaStatus *a0, s32 a1);
+bool cmpPersonaPanelCheck(cmpPersonaPanel *a0);
+s64 cmpCalendarDayGet(cmpCalendarDay *a0, u32 *a1, cmpCalendarDayInfo *a2);
+s64 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1);
+u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate *a1);
+void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork *a1);
 s64 cmpCalendarDateLess(s64 a1, s64 a1_, s64 a3, s64 a4);
 #ifdef __cplusplus
 }

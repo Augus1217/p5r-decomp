@@ -4,274 +4,304 @@
 #include "forward.h"
 #include "app/battle/btlAction_2.h"
 
-struct resrcSoundActor_tag
+/// Size 0x16F0.
+typedef struct resrcSoundActor_tag
 {
-    u8 unk0[5864];
-    s64 pSub;
-};
-SIZE_ASSERT(resrcSoundActor_tag, 5872);
-OFFSET_ASSERT(resrcSoundActor_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundActor_tag, pSub, 5864);
+    s64 actorId; ///< 0x0
+    u8 unk8[5856]; ///< 0x8
+    s64 pSub; ///< 0x16E8
+} resrcSoundActor;
+SIZE_ASSERT(resrcSoundActor, 5872);
+OFFSET_ASSERT(resrcSoundActor, actorId, 0);
+OFFSET_ASSERT(resrcSoundActor, unk8, 8);
+OFFSET_ASSERT(resrcSoundActor, pSub, 5864);
 
-struct resrcSoundBgEnvLine_tag
+/// Size 0x30.
+typedef struct resrcSoundBgEnvLine_tag
 {
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    u8 unk4[4];
-    f32 range;
-    s32 cueId;
-    s64 pLineData;
-    s32 envSoundMask;
-    u8 unk1c[4];
-    s64 pPlayer;
-    u8 unk28[4];
-    u8 isPlaying;
-    u8 unk2d[3];
-};
-SIZE_ASSERT(resrcSoundBgEnvLine_tag, 48);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, flags, 0);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, unk4, 4);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, range, 8);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, cueId, 12);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, pLineData, 16);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, envSoundMask, 24);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, unk1c, 28);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, pPlayer, 32);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, unk28, 40);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, isPlaying, 44);
-OFFSET_ASSERT(resrcSoundBgEnvLine_tag, unk2d, 45);
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    f32 range; ///< 0x8
+    s32 cueId; ///< 0xC
+    s64 pLineData; ///< 0x10
+    s32 envSoundMask; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s64 pPlayer; ///< 0x20
+    u8 unk28[4]; ///< 0x28
+    u8 isPlaying; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} resrcSoundBgEnvLine;
+SIZE_ASSERT(resrcSoundBgEnvLine, 48);
+OFFSET_ASSERT(resrcSoundBgEnvLine, flags, 0);
+OFFSET_ASSERT(resrcSoundBgEnvLine, unk4, 4);
+OFFSET_ASSERT(resrcSoundBgEnvLine, range, 8);
+OFFSET_ASSERT(resrcSoundBgEnvLine, cueId, 12);
+OFFSET_ASSERT(resrcSoundBgEnvLine, pLineData, 16);
+OFFSET_ASSERT(resrcSoundBgEnvLine, envSoundMask, 24);
+OFFSET_ASSERT(resrcSoundBgEnvLine, unk1c, 28);
+OFFSET_ASSERT(resrcSoundBgEnvLine, pPlayer, 32);
+OFFSET_ASSERT(resrcSoundBgEnvLine, unk28, 40);
+OFFSET_ASSERT(resrcSoundBgEnvLine, isPlaying, 44);
+OFFSET_ASSERT(resrcSoundBgEnvLine, unk2d, 45);
 
-struct resrcSoundBgEnvPlayer_tag
+/// Size 0x88.
+typedef struct resrcSoundBgEnvPlayer_tag
 {
-    u8 unk0[8];
-    resrcSoundActor_tag *pActor;
-    u8 unk10[20];
-    s32 stateId;
-    u8 unk28[88];
-    s64 pSndPlayer;
-};
-SIZE_ASSERT(resrcSoundBgEnvPlayer_tag, 136);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, pActor, 8);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, unk10, 16);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, stateId, 36);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, unk28, 40);
-OFFSET_ASSERT(resrcSoundBgEnvPlayer_tag, pSndPlayer, 128);
+    u8 unk0[8]; ///< 0x0
+    resrcSoundActor *pActor; ///< 0x8
+    u8 unk10[20]; ///< 0x10
+    s32 stateId; ///< 0x24
+    u8 unk28[88]; ///< 0x28
+    s64 pSndPlayer; ///< 0x80
+} resrcSoundBgEnvPlayer;
+SIZE_ASSERT(resrcSoundBgEnvPlayer, 136);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, unk0, 0);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, pActor, 8);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, unk10, 16);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, stateId, 36);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, unk28, 40);
+OFFSET_ASSERT(resrcSoundBgEnvPlayer, pSndPlayer, 128);
 
-struct resrcSoundBgEnvPoint_tag
+/// Size 0x48.
+typedef struct resrcSoundBgEnvPoint_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    f32 minDist;
-    f32 radius;
-    s32 cueId;
-    s32 envSoundMask;
-    s32 unk30;
-    u8 unk34[4];
-    s64 pPlayer;
-    u8 unk40[4];
-    u8 isPlaying;
-    u8 pad_45[3];
-};
-SIZE_ASSERT(resrcSoundBgEnvPoint_tag, 72);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, posX, 16);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, posY, 20);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, posZ, 24);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, unk1c, 28);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, minDist, 32);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, radius, 36);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, cueId, 40);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, envSoundMask, 44);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, unk30, 48);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, unk34, 52);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, pPlayer, 56);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, unk40, 64);
-OFFSET_ASSERT(resrcSoundBgEnvPoint_tag, isPlaying, 68);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 minDist; ///< 0x20
+    f32 radius; ///< 0x24
+    s32 cueId; ///< 0x28
+    s32 envSoundMask; ///< 0x2C
+    s32 unk30; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pPlayer; ///< 0x38
+    u8 unk40[4]; ///< 0x40
+    u8 isPlaying; ///< 0x44
+    u8 pad_45[3]; ///< 0x45
+} resrcSoundBgEnvPoint;
+SIZE_ASSERT(resrcSoundBgEnvPoint, 72);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk0, 0);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, posX, 16);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, posY, 20);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, posZ, 24);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk1c, 28);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, minDist, 32);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, radius, 36);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, cueId, 40);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, envSoundMask, 44);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk30, 48);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk34, 52);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, pPlayer, 56);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, unk40, 64);
+OFFSET_ASSERT(resrcSoundBgEnvPoint, isPlaying, 68);
 
-struct resrcSoundEnv2_tag
+/// Size 0x50.
+typedef struct resrcSoundEnv2_tag
 {
-    u8 unk0[72];
-    resrcSoundEnvOwner_tag *pOwner;
-};
-SIZE_ASSERT(resrcSoundEnv2_tag, 80);
-OFFSET_ASSERT(resrcSoundEnv2_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnv2_tag, pOwner, 72);
+    u8 unk0[72]; ///< 0x0
+    resrcSoundEnvOwner *pOwner; ///< 0x48
+} resrcSoundEnv2;
+SIZE_ASSERT(resrcSoundEnv2, 80);
+OFFSET_ASSERT(resrcSoundEnv2, unk0, 0);
+OFFSET_ASSERT(resrcSoundEnv2, pOwner, 72);
 
-struct resrcSoundEnvField_tag
+/// Size 0xC70.
+typedef struct resrcSoundEnvField_tag
 {
-    u8 unk0[3176];
-    s64 pPartsList;
-};
-SIZE_ASSERT(resrcSoundEnvField_tag, 3184);
-OFFSET_ASSERT(resrcSoundEnvField_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvField_tag, pPartsList, 3176);
+    resrcSoundNpcModel *field_0; ///< 0x0
+    u8 unk8[3168]; ///< 0x8
+    s64 pPartsList; ///< 0xC68
+} resrcSoundEnvField;
+SIZE_ASSERT(resrcSoundEnvField, 3184);
+OFFSET_ASSERT(resrcSoundEnvField, field_0, 0);
+OFFSET_ASSERT(resrcSoundEnvField, unk8, 8);
+OFFSET_ASSERT(resrcSoundEnvField, pPartsList, 3176);
 
-struct resrcSoundEnvOwner_tag
+/// Size 0x10.
+typedef struct resrcSoundEnvOwner_tag
 {
-    u8 unk0[8];
-    resrcSoundEnvField_tag *pField;
-};
-SIZE_ASSERT(resrcSoundEnvOwner_tag, 16);
-OFFSET_ASSERT(resrcSoundEnvOwner_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvOwner_tag, pField, 8);
+    sndAppPlayer *pPlayer; ///< 0x0
+    resrcSoundEnvField *pField; ///< 0x8
+} resrcSoundEnvOwner;
+SIZE_ASSERT(resrcSoundEnvOwner, 16);
+OFFSET_ASSERT(resrcSoundEnvOwner, pPlayer, 0);
+OFFSET_ASSERT(resrcSoundEnvOwner, pField, 8);
 
-struct resrcSoundEnvPlayer_tag
+/// Size 0x88.
+typedef struct resrcSoundEnvPlayer_tag
 {
-    u8 unk0[36];
-    s32 flag;
-    s32 acbId;
-    s32 acbId2;
-    u8 pPlayerCounts[16];
-    s64 pPointSheet;
-    s64 pLineSheet;
-    u8 unk50[32];
-    s64 pPlayerA;
-    s32 acbId3;
-    u8 unk7c[4];
-    s64 pPlayerB;
-};
-SIZE_ASSERT(resrcSoundEnvPlayer_tag, 136);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, flag, 36);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, acbId, 40);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, acbId2, 44);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, pPlayerCounts, 48);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, pPointSheet, 64);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, pLineSheet, 72);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, unk50, 80);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, pPlayerA, 112);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, acbId3, 120);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, unk7c, 124);
-OFFSET_ASSERT(resrcSoundEnvPlayer_tag, pPlayerB, 128);
+    u8 unk0[36]; ///< 0x0
+    s32 flag; ///< 0x24
+    s32 acbId; ///< 0x28
+    s32 acbId2; ///< 0x2C
+    u8 pPlayerCounts[16]; ///< 0x30
+    s64 pPointSheet; ///< 0x40
+    s64 pLineSheet; ///< 0x48
+    u8 unk50[32]; ///< 0x50
+    s64 pPlayerA; ///< 0x70
+    s32 acbId3; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+    s64 pPlayerB; ///< 0x80
+} resrcSoundEnvPlayer;
+SIZE_ASSERT(resrcSoundEnvPlayer, 136);
+OFFSET_ASSERT(resrcSoundEnvPlayer, unk0, 0);
+OFFSET_ASSERT(resrcSoundEnvPlayer, flag, 36);
+OFFSET_ASSERT(resrcSoundEnvPlayer, acbId, 40);
+OFFSET_ASSERT(resrcSoundEnvPlayer, acbId2, 44);
+OFFSET_ASSERT(resrcSoundEnvPlayer, pPlayerCounts, 48);
+OFFSET_ASSERT(resrcSoundEnvPlayer, pPointSheet, 64);
+OFFSET_ASSERT(resrcSoundEnvPlayer, pLineSheet, 72);
+OFFSET_ASSERT(resrcSoundEnvPlayer, unk50, 80);
+OFFSET_ASSERT(resrcSoundEnvPlayer, pPlayerA, 112);
+OFFSET_ASSERT(resrcSoundEnvPlayer, acbId3, 120);
+OFFSET_ASSERT(resrcSoundEnvPlayer, unk7c, 124);
+OFFSET_ASSERT(resrcSoundEnvPlayer, pPlayerB, 128);
 
-struct resrcSoundEnv_tag
+/// Size 0x3C8.
+typedef struct resrcSoundEnv_tag
 {
-    u8 unk0[16];
-    s32 type;
-    s32 subType;
-    u8 unk18[24];
-    s64 playerCount;
-    u8 unk38[8];
-    s64 pPointSheet;
-    s64 pLineSheet;
-    u8 unk50[32];
-    s64 pEnvPlayer;
-    u8 unk78[8];
-    s64 pEnvPlayerSub;
-    u8 unk88[372];
-    s32 playerSlotAId;
-    s64 pPlayerSlotA;
-    u8 unk208[52];
-    s32 playerSlotBId;
-    s64 pPlayerSlotB;
-    u8 unk248[52];
-    s32 playerSlotCId;
-    s64 pPlayerSlotC;
-    u8 unk288[52];
-    s32 playerSlotDId;
-    s64 pPlayerSlotD;
-    u8 unk2c8[52];
-    s32 playerSlotEId;
-    s64 pPlayerSlotE;
-    u8 unk308[52];
-    s32 playerSlotFId;
-    s64 pPlayerSlotF;
-    u8 unk348[52];
-    s32 playerSlotGId;
-    s64 pPlayerSlotG;
-    u8 unk388[52];
-    s32 playerSlotHId;
-    s64 pPlayerSlotH;
-};
-SIZE_ASSERT(resrcSoundEnv_tag, 968);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnv_tag, type, 16);
-OFFSET_ASSERT(resrcSoundEnv_tag, subType, 20);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk18, 24);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerCount, 48);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk38, 56);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPointSheet, 64);
-OFFSET_ASSERT(resrcSoundEnv_tag, pLineSheet, 72);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk50, 80);
-OFFSET_ASSERT(resrcSoundEnv_tag, pEnvPlayer, 112);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk78, 120);
-OFFSET_ASSERT(resrcSoundEnv_tag, pEnvPlayerSub, 128);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk88, 136);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotAId, 508);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotA, 512);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk208, 520);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotBId, 572);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotB, 576);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk248, 584);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotCId, 636);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotC, 640);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk288, 648);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotDId, 700);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotD, 704);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk2c8, 712);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotEId, 764);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotE, 768);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk308, 776);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotFId, 828);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotF, 832);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk348, 840);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotGId, 892);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotG, 896);
-OFFSET_ASSERT(resrcSoundEnv_tag, unk388, 904);
-OFFSET_ASSERT(resrcSoundEnv_tag, playerSlotHId, 956);
-OFFSET_ASSERT(resrcSoundEnv_tag, pPlayerSlotH, 960);
+    u8 unk0[16]; ///< 0x0
+    s32 type; ///< 0x10
+    s32 subType; ///< 0x14
+    u8 unk18[24]; ///< 0x18
+    s64 playerCount; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s64 pPointSheet; ///< 0x40
+    s64 pLineSheet; ///< 0x48
+    u8 unk50[32]; ///< 0x50
+    s64 pEnvPlayer; ///< 0x70
+    u8 unk78[8]; ///< 0x78
+    s64 pEnvPlayerSub; ///< 0x80
+    u8 unk88[372]; ///< 0x88
+    s32 playerSlotAId; ///< 0x1FC
+    s64 pPlayerSlotA; ///< 0x200
+    u8 unk208[52]; ///< 0x208
+    s32 playerSlotBId; ///< 0x23C
+    s64 pPlayerSlotB; ///< 0x240
+    u8 unk248[52]; ///< 0x248
+    s32 playerSlotCId; ///< 0x27C
+    s64 pPlayerSlotC; ///< 0x280
+    u8 unk288[52]; ///< 0x288
+    s32 playerSlotDId; ///< 0x2BC
+    s64 pPlayerSlotD; ///< 0x2C0
+    u8 unk2c8[52]; ///< 0x2C8
+    s32 playerSlotEId; ///< 0x2FC
+    s64 pPlayerSlotE; ///< 0x300
+    u8 unk308[52]; ///< 0x308
+    s32 playerSlotFId; ///< 0x33C
+    s64 pPlayerSlotF; ///< 0x340
+    u8 unk348[52]; ///< 0x348
+    s32 playerSlotGId; ///< 0x37C
+    s64 pPlayerSlotG; ///< 0x380
+    u8 unk388[52]; ///< 0x388
+    s32 playerSlotHId; ///< 0x3BC
+    s64 pPlayerSlotH; ///< 0x3C0
+} resrcSoundEnv;
+SIZE_ASSERT(resrcSoundEnv, 968);
+OFFSET_ASSERT(resrcSoundEnv, unk0, 0);
+OFFSET_ASSERT(resrcSoundEnv, type, 16);
+OFFSET_ASSERT(resrcSoundEnv, subType, 20);
+OFFSET_ASSERT(resrcSoundEnv, unk18, 24);
+OFFSET_ASSERT(resrcSoundEnv, playerCount, 48);
+OFFSET_ASSERT(resrcSoundEnv, unk38, 56);
+OFFSET_ASSERT(resrcSoundEnv, pPointSheet, 64);
+OFFSET_ASSERT(resrcSoundEnv, pLineSheet, 72);
+OFFSET_ASSERT(resrcSoundEnv, unk50, 80);
+OFFSET_ASSERT(resrcSoundEnv, pEnvPlayer, 112);
+OFFSET_ASSERT(resrcSoundEnv, unk78, 120);
+OFFSET_ASSERT(resrcSoundEnv, pEnvPlayerSub, 128);
+OFFSET_ASSERT(resrcSoundEnv, unk88, 136);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotAId, 508);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotA, 512);
+OFFSET_ASSERT(resrcSoundEnv, unk208, 520);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotBId, 572);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotB, 576);
+OFFSET_ASSERT(resrcSoundEnv, unk248, 584);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotCId, 636);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotC, 640);
+OFFSET_ASSERT(resrcSoundEnv, unk288, 648);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotDId, 700);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotD, 704);
+OFFSET_ASSERT(resrcSoundEnv, unk2c8, 712);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotEId, 764);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotE, 768);
+OFFSET_ASSERT(resrcSoundEnv, unk308, 776);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotFId, 828);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotF, 832);
+OFFSET_ASSERT(resrcSoundEnv, unk348, 840);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotGId, 892);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotG, 896);
+OFFSET_ASSERT(resrcSoundEnv, unk388, 904);
+OFFSET_ASSERT(resrcSoundEnv, playerSlotHId, 956);
+OFFSET_ASSERT(resrcSoundEnv, pPlayerSlotH, 960);
 
-struct resrcSoundHoldStopRes_tag
+/// Size 0x50.
+typedef struct resrcSoundHoldStopRes_tag
 {
-    u8 unk0[72];
-    s64 pSound;
-};
-SIZE_ASSERT(resrcSoundHoldStopRes_tag, 80);
-OFFSET_ASSERT(resrcSoundHoldStopRes_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundHoldStopRes_tag, pSound, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSound; ///< 0x48
+} resrcSoundHoldStopRes;
+SIZE_ASSERT(resrcSoundHoldStopRes, 80);
+OFFSET_ASSERT(resrcSoundHoldStopRes, unk0, 0);
+OFFSET_ASSERT(resrcSoundHoldStopRes, pSound, 72);
 
-struct resrcSoundHoldStop_tag
+/// Size 0x16F0.
+typedef struct resrcSoundHoldStop_tag
 {
-    s64 resId;
-    u8 unk8[5856];
-    resrcSoundHoldStopRes_tag *pRes;
-};
-SIZE_ASSERT(resrcSoundHoldStop_tag, 5872);
-OFFSET_ASSERT(resrcSoundHoldStop_tag, resId, 0);
-OFFSET_ASSERT(resrcSoundHoldStop_tag, unk8, 8);
-OFFSET_ASSERT(resrcSoundHoldStop_tag, pRes, 5864);
+    s64 resId; ///< 0x0
+    u8 unk8[5856]; ///< 0x8
+    resrcSoundHoldStopRes *pRes; ///< 0x16E8
+} resrcSoundHoldStop;
+SIZE_ASSERT(resrcSoundHoldStop, 5872);
+OFFSET_ASSERT(resrcSoundHoldStop, resId, 0);
+OFFSET_ASSERT(resrcSoundHoldStop, unk8, 8);
+OFFSET_ASSERT(resrcSoundHoldStop, pRes, 5864);
 
-struct resrcSoundHold_tag
+/// Size 0x258.
+typedef struct resrcSoundHold_tag
 {
-    u8 unk0[592];
-    s64 pSndPlayer;
-};
-SIZE_ASSERT(resrcSoundHold_tag, 600);
-OFFSET_ASSERT(resrcSoundHold_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundHold_tag, pSndPlayer, 592);
+    u8 unk0[592]; ///< 0x0
+    s64 pSndPlayer; ///< 0x250
+} resrcSoundHold;
+SIZE_ASSERT(resrcSoundHold, 600);
+OFFSET_ASSERT(resrcSoundHold, unk0, 0);
+OFFSET_ASSERT(resrcSoundHold, pSndPlayer, 592);
 
-struct resrcSoundListenerPos_tag
+/// Size 0xC.
+typedef struct resrcSoundListenerPos_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-};
-SIZE_ASSERT(resrcSoundListenerPos_tag, 12);
-OFFSET_ASSERT(resrcSoundListenerPos_tag, posX, 0);
-OFFSET_ASSERT(resrcSoundListenerPos_tag, posY, 4);
-OFFSET_ASSERT(resrcSoundListenerPos_tag, posZ, 8);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+} resrcSoundListenerPos;
+SIZE_ASSERT(resrcSoundListenerPos, 12);
+OFFSET_ASSERT(resrcSoundListenerPos, posX, 0);
+OFFSET_ASSERT(resrcSoundListenerPos, posY, 4);
+OFFSET_ASSERT(resrcSoundListenerPos, posZ, 8);
 
-struct resrcSoundPlayerRef_tag
+/// Size 0x378.
+typedef struct resrcSoundNpcModel_tag
 {
-    s32 playerId;
-    u8 unk4[4];
-};
-SIZE_ASSERT(resrcSoundPlayerRef_tag, 8);
-OFFSET_ASSERT(resrcSoundPlayerRef_tag, playerId, 0);
-OFFSET_ASSERT(resrcSoundPlayerRef_tag, unk4, 4);
+    u8 unk0[884]; ///< 0x0
+    s16 subCount; ///< 0x374
+    u8 unk376[2]; ///< 0x376
+} resrcSoundNpcModel;
+SIZE_ASSERT(resrcSoundNpcModel, 888);
+OFFSET_ASSERT(resrcSoundNpcModel, unk0, 0);
+OFFSET_ASSERT(resrcSoundNpcModel, subCount, 884);
+OFFSET_ASSERT(resrcSoundNpcModel, unk376, 886);
+
+/// Size 0x8.
+typedef struct resrcSoundPlayerRef_tag
+{
+    s32 playerId; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} resrcSoundPlayerRef;
+SIZE_ASSERT(resrcSoundPlayerRef, 8);
+OFFSET_ASSERT(resrcSoundPlayerRef, playerId, 0);
+OFFSET_ASSERT(resrcSoundPlayerRef, unk4, 4);
 
 #ifdef __cplusplus
 extern "C" {
@@ -281,37 +311,37 @@ char resrcSoundFreePartyMotionSeBankID(s32 bankid);
 s64 resrcSoundGetEnemyMotionSeBankID(s64 a1, s64 a1_);
 s64 resrcSoundSlotAddRef(s64 a1);
 s32 resrcSoundFreeEnemyMotionSeBankId(s32 bankId);
-void resrcSoundCreatePlayer(appResrcUnit_tag *pRes, s32 playerID, s32 type, s32 bank);
-sndAppPlayer_tag *resrcSoundGetPlayer(appResrcUnit_tag *pRes, s32 playerID);
-u64 *resrcSoundRemovePlayer(appResrcUnit_tag *result, s32 a1);
-gfdItemArray_tag *resrcSoundRemoveAllPlayer(appResrcUnit_tag *a0);
-s64 resrcSoundUpdatePlayer(appResrcUnit_tag *result);
-bool resrcSoundPlayerSetupNode(appResrcUnit_tag *a0, s64 a1);
-void resrcSoundPayerPlay(appResrcUnit_tag *pRes, s32 playerID, s32 cueID, u32 flag);
-void resrcSoundPlayerFadeOut(appResrcUnit_tag *a0, s32 a1, s32 a2);
-s64 resrcSoundPayerStop(appResrcUnit_tag *a0, s32 a1);
-s64 resrcSoundPayerCheckPlay(appResrcUnit_tag *a0, s32 a1);
-void resrcSoundPlayerPrepare(appResrcUnit_tag *pRes, s32 playerID, s32 cueID, s32 flag);
-s64 resrcSoundPlayerCheckPrepare(appResrcUnit_tag *a0, s32 a1);
-s64 resrcSoundUpdateHandles(resrcSoundHold_tag *a0, s32 a1);
-void resrcSoundPlayerSetSelectorLabel(appResrcUnit_tag *a0, s32 a1, char *a2, char *a3);
-s64 resrcSoundPlayerSetAisac(appResrcUnit_tag *a0, s32 a1, u32 a2, f32 a3);
-appResrcUnit_tag *resrcSoundMeshLinkSe(appResrcUnit_tag *result, s64 a1, s16 a3);
+void resrcSoundCreatePlayer(appResrcUnit *pRes, s32 playerID, s32 type, s32 bank);
+sndAppPlayer *resrcSoundGetPlayer(appResrcUnit *pRes, s32 playerID);
+u64 *resrcSoundRemovePlayer(appResrcUnit *result, s32 a1);
+gfdItemArray *resrcSoundRemoveAllPlayer(appResrcUnit *a0);
+s64 resrcSoundUpdatePlayer(appResrcUnit *result);
+bool resrcSoundPlayerSetupNode(appResrcUnit *a0, s64 a1);
+void resrcSoundPayerPlay(appResrcUnit *pRes, s32 playerID, s32 cueID, u32 flag);
+void resrcSoundPlayerFadeOut(appResrcUnit *a0, s32 a1, s32 a2);
+s64 resrcSoundPayerStop(appResrcUnit *a0, s32 a1);
+s64 resrcSoundPayerCheckPlay(appResrcUnit *a0, s32 a1);
+void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 flag);
+s64 resrcSoundPlayerCheckPrepare(appResrcUnit *a0, s32 a1);
+s64 resrcSoundUpdateHandles(resrcSoundHold *a0, s32 a1);
+void resrcSoundPlayerSetSelectorLabel(appResrcUnit *a0, s32 a1, char *a2, char *a3);
+s64 resrcSoundPlayerSetAisac(appResrcUnit *a0, s32 a1, u32 a2, f32 a3);
+appResrcUnit *resrcSoundMeshLinkSe(appResrcUnit *result, s64 a1, s16 a3);
 void resrcSoundMeshUnlinkSe(s64 a1);
-void resrcSoundMotionSeUpdate(appResrcUnit_tag *a0);
-s64 resrcSoundEnvSetup(gfdTask_tag *a0);
-sndAppPlayer_tag *resrcSoundEnvPlayerDestroyAll(resrcSoundEnv_tag *a0);
-void resrcSoundEnvPlayerUpdate(resrcSoundEnvPlayer_tag *a0);
-void resrcSoundFieldEnvUpdate(resrcSoundEnv2_tag *a0);
-s64 resrcSoundCharPlayerDestroyAll(gfdTask_tag *a0);
-void resrcSoundBgEnvPlayUpdate_pntHit(resrcSoundBgEnvPoint_tag *a0, s64 a1, f32 *a2, s64 a3, char a4);
-void resrcSoundBgEnvPlayUpdate_lineHit(resrcSoundBgEnvLine_tag *a0, s32 dataIndex, _VmathVector3 *pListenerPos, _VmathVector3 *pListenerDir, char force_stop);
-s64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer_tag *a0, resrcSoundBgEnvPoint_tag *a1, resrcSoundListenerPos_tag *a2, s64 a3, char a4);
-s64 resrcSoundSeStopById(resrcSoundHoldStop_tag *a0, s32 a1, s32 a2, char *a3, char *a4);
-s64 resrcSoundSePlayById(resrcSoundHoldPlay_tag *a0, s32 a1, s32 a2, char *a3, char *a4);
-s64 resrcSndBgenvTaskCreate(gfdTask_tag *a0, resrcSoundPlayerRef_tag *a1);
-s64 bgenvUpdate(gfdTask_tag *a0, f32 a1);
-void bgenvShutdown(gfdTask_tag *id);
+void resrcSoundMotionSeUpdate(appResrcUnit *a0);
+s64 resrcSoundEnvSetup(gfdTask *a0);
+sndAppPlayer *resrcSoundEnvPlayerDestroyAll(resrcSoundEnv *a0);
+void resrcSoundEnvPlayerUpdate(resrcSoundEnvPlayer *a0);
+void resrcSoundFieldEnvUpdate(resrcSoundEnv2 *a0);
+s64 resrcSoundCharPlayerDestroyAll(gfdTask *a0);
+void resrcSoundBgEnvPlayUpdate_pntHit(resrcSoundBgEnvPoint *a0, s64 a1, f32 *a2, s64 a3, char a4);
+void resrcSoundBgEnvPlayUpdate_lineHit(resrcSoundBgEnvLine *a0, s32 dataIndex, _VmathVector3 *pListenerPos, _VmathVector3 *pListenerDir, char force_stop);
+s64 resrcSoundBgEnvPlayUpdatePlayerHit(resrcSoundBgEnvPlayer *a0, resrcSoundBgEnvPoint *a1, resrcSoundListenerPos *a2, s64 a3, char a4);
+s64 resrcSoundSeStopById(resrcSoundHoldStop *a0, s32 a1, s32 a2, char *a3, char *a4);
+s64 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char *a4);
+s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
+s64 bgenvUpdate(gfdTask *a0, f32 a1);
+void bgenvShutdown(gfdTask *id);
 #ifdef __cplusplus
 }
 #endif

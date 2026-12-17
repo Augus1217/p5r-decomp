@@ -3,54 +3,58 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldUseArgsBattle_tag
+/// Size 0x20.
+typedef struct fldUseArgsBattle_tag
 {
-    u8 unk0[24];
-    s64 pBtlState;
-};
-SIZE_ASSERT(fldUseArgsBattle_tag, 32);
-OFFSET_ASSERT(fldUseArgsBattle_tag, unk0, 0);
-OFFSET_ASSERT(fldUseArgsBattle_tag, pBtlState, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pBtlState; ///< 0x18
+} fldUseArgsBattle;
+SIZE_ASSERT(fldUseArgsBattle, 32);
+OFFSET_ASSERT(fldUseArgsBattle, unk0, 0);
+OFFSET_ASSERT(fldUseArgsBattle, pBtlState, 24);
 
-struct fldUseArgs_tag
+/// Size 0x50.
+typedef struct fldUseArgs_tag
 {
-    u8 unk0[72];
-    fldUseArgsBattle_tag *pBattle;
-};
-SIZE_ASSERT(fldUseArgs_tag, 80);
-OFFSET_ASSERT(fldUseArgs_tag, unk0, 0);
-OFFSET_ASSERT(fldUseArgs_tag, pBattle, 72);
+    u8 unk0[72]; ///< 0x0
+    fldUseArgsBattle *pBattle; ///< 0x48
+} fldUseArgs;
+SIZE_ASSERT(fldUseArgs, 80);
+OFFSET_ASSERT(fldUseArgs, unk0, 0);
+OFFSET_ASSERT(fldUseArgs, pBattle, 72);
 
-struct fldUseContextBattle_tag
+/// Size 0x28.
+typedef struct fldUseContextBattle_tag
 {
-    u8 unk0[24];
-    s64 pBtlState;
-    s16 flags;
-    u8 pad_22[6];
-};
-SIZE_ASSERT(fldUseContextBattle_tag, 40);
-OFFSET_ASSERT(fldUseContextBattle_tag, unk0, 0);
-OFFSET_ASSERT(fldUseContextBattle_tag, pBtlState, 24);
-OFFSET_ASSERT(fldUseContextBattle_tag, flags, 32);
+    u8 unk0[24]; ///< 0x0
+    s64 pBtlState; ///< 0x18
+    s16 flags; ///< 0x20
+    u8 pad_22[6]; ///< 0x22
+} fldUseContextBattle;
+SIZE_ASSERT(fldUseContextBattle, 40);
+OFFSET_ASSERT(fldUseContextBattle, unk0, 0);
+OFFSET_ASSERT(fldUseContextBattle, pBtlState, 24);
+OFFSET_ASSERT(fldUseContextBattle, flags, 32);
 
-struct fldUseContext_tag
+/// Size 0x50.
+typedef struct fldUseContext_tag
 {
-    u8 unk0[72];
-    fldUseContextBattle_tag *pBattle;
-};
-SIZE_ASSERT(fldUseContext_tag, 80);
-OFFSET_ASSERT(fldUseContext_tag, unk0, 0);
-OFFSET_ASSERT(fldUseContext_tag, pBattle, 72);
+    u8 unk0[72]; ///< 0x0
+    fldUseContextBattle *pBattle; ///< 0x48
+} fldUseContext;
+SIZE_ASSERT(fldUseContext, 80);
+OFFSET_ASSERT(fldUseContext, unk0, 0);
+OFFSET_ASSERT(fldUseContext, pBattle, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldUseContextSetVisible(fldUseContext_tag *a0, char a1);
-s64 fldBattleStatus(fldUseContext_tag *a0);
-void fldUseContextSetHideFlag(fldUseContext_tag *a0, char a1);
-s64 fldUseAutoRecover(fldUseContext_tag *a0, u16 a1);
-s64 fldUseCommand(fldUseArgs_tag *a0, u16 a1);
-s64 fldUseRest(fldUseContext_tag *a0, u16 a1);
+void fldUseContextSetVisible(fldUseContext *a0, char a1);
+s64 fldBattleStatus(fldUseContext *a0);
+void fldUseContextSetHideFlag(fldUseContext *a0, char a1);
+s64 fldUseAutoRecover(fldUseContext *a0, u16 a1);
+s64 fldUseCommand(fldUseArgs *a0, u16 a1);
+s64 fldUseRest(fldUseContext *a0, u16 a1);
 #ifdef __cplusplus
 }
 #endif

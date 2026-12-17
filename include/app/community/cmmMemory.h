@@ -3,76 +3,78 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmmMemoryGameParam_tag
+/// Size 0x14.
+typedef struct cmmMemoryGameParam_tag
 {
-    s16 paramId;
-    s16 mode;
-    s16 stage;
-    s16 rows;
-    s16 cols;
-    s16 cardKind;
-    s16 bonus;
-    s16 reward;
-    f32 timeLimitSec;
-};
-SIZE_ASSERT(cmmMemoryGameParam_tag, 20);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, paramId, 0);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, mode, 2);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, stage, 4);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, rows, 6);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, cols, 8);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, cardKind, 10);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, bonus, 12);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, reward, 14);
-OFFSET_ASSERT(cmmMemoryGameParam_tag, timeLimitSec, 16);
+    s16 paramId; ///< 0x0
+    s16 mode; ///< 0x2
+    s16 stage; ///< 0x4
+    s16 rows; ///< 0x6
+    s16 cols; ///< 0x8
+    s16 cardKind; ///< 0xA
+    s16 bonus; ///< 0xC
+    s16 reward; ///< 0xE
+    f32 timeLimitSec; ///< 0x10
+} cmmMemoryGameParam;
+SIZE_ASSERT(cmmMemoryGameParam, 20);
+OFFSET_ASSERT(cmmMemoryGameParam, paramId, 0);
+OFFSET_ASSERT(cmmMemoryGameParam, mode, 2);
+OFFSET_ASSERT(cmmMemoryGameParam, stage, 4);
+OFFSET_ASSERT(cmmMemoryGameParam, rows, 6);
+OFFSET_ASSERT(cmmMemoryGameParam, cols, 8);
+OFFSET_ASSERT(cmmMemoryGameParam, cardKind, 10);
+OFFSET_ASSERT(cmmMemoryGameParam, bonus, 12);
+OFFSET_ASSERT(cmmMemoryGameParam, reward, 14);
+OFFSET_ASSERT(cmmMemoryGameParam, timeLimitSec, 16);
 
-struct fldHudDrawWork_tag
+/// Size 0x60.
+typedef struct fldHudDrawWork_tag
 {
-    u8 unk0[4];
-    s16 drawId;
-    u8 unk6[18];
-    s32 drawCount;
-    u8 unk1c[12];
-    f32 progress;
-    s16 mode;
-    s16 frameIdx;
-    s16 targetIdx;
-    u8 unk32[18];
-    f32 alpha;
-    s16 active;
-    u8 unk4a[2];
-    f32 posX;
-    f32 posY;
-    u8 unk54[4];
-    s64 pSpriteList;
-};
-SIZE_ASSERT(fldHudDrawWork_tag, 96);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(fldHudDrawWork_tag, drawId, 4);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk6, 6);
-OFFSET_ASSERT(fldHudDrawWork_tag, drawCount, 24);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk1c, 28);
-OFFSET_ASSERT(fldHudDrawWork_tag, progress, 40);
-OFFSET_ASSERT(fldHudDrawWork_tag, mode, 44);
-OFFSET_ASSERT(fldHudDrawWork_tag, frameIdx, 46);
-OFFSET_ASSERT(fldHudDrawWork_tag, targetIdx, 48);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk32, 50);
-OFFSET_ASSERT(fldHudDrawWork_tag, alpha, 68);
-OFFSET_ASSERT(fldHudDrawWork_tag, active, 72);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk4a, 74);
-OFFSET_ASSERT(fldHudDrawWork_tag, posX, 76);
-OFFSET_ASSERT(fldHudDrawWork_tag, posY, 80);
-OFFSET_ASSERT(fldHudDrawWork_tag, unk54, 84);
-OFFSET_ASSERT(fldHudDrawWork_tag, pSpriteList, 88);
+    u8 unk0[4]; ///< 0x0
+    s16 drawId; ///< 0x4
+    u8 unk6[18]; ///< 0x6
+    s32 drawCount; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    f32 progress; ///< 0x28
+    s16 mode; ///< 0x2C
+    s16 frameIdx; ///< 0x2E
+    s16 targetIdx; ///< 0x30
+    u8 unk32[18]; ///< 0x32
+    f32 alpha; ///< 0x44
+    s16 active; ///< 0x48
+    u8 unk4a[2]; ///< 0x4A
+    f32 posX; ///< 0x4C
+    f32 posY; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    s64 pSpriteList; ///< 0x58
+} fldHudDrawWork;
+SIZE_ASSERT(fldHudDrawWork, 96);
+OFFSET_ASSERT(fldHudDrawWork, unk0, 0);
+OFFSET_ASSERT(fldHudDrawWork, drawId, 4);
+OFFSET_ASSERT(fldHudDrawWork, unk6, 6);
+OFFSET_ASSERT(fldHudDrawWork, drawCount, 24);
+OFFSET_ASSERT(fldHudDrawWork, unk1c, 28);
+OFFSET_ASSERT(fldHudDrawWork, progress, 40);
+OFFSET_ASSERT(fldHudDrawWork, mode, 44);
+OFFSET_ASSERT(fldHudDrawWork, frameIdx, 46);
+OFFSET_ASSERT(fldHudDrawWork, targetIdx, 48);
+OFFSET_ASSERT(fldHudDrawWork, unk32, 50);
+OFFSET_ASSERT(fldHudDrawWork, alpha, 68);
+OFFSET_ASSERT(fldHudDrawWork, active, 72);
+OFFSET_ASSERT(fldHudDrawWork, unk4a, 74);
+OFFSET_ASSERT(fldHudDrawWork, posX, 76);
+OFFSET_ASSERT(fldHudDrawWork, posY, 80);
+OFFSET_ASSERT(fldHudDrawWork, unk54, 84);
+OFFSET_ASSERT(fldHudDrawWork, pSpriteList, 88);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-char *cmmMemoryGameStart(cmmMemoryGameParam_tag *a0);
-s64 cmmMemoryGameEventUpdate(gfdTask_tag *a0, f32 a1);
-s64 cmmMemoryGameEventEnd(gfdTask_tag *a0);
+char *cmmMemoryGameStart(cmmMemoryGameParam *a0);
+s64 cmmMemoryGameEventUpdate(gfdTask *a0, f32 a1);
+s64 cmmMemoryGameEventEnd(gfdTask *a0);
 s64 cmmMemoryGameGetState(void);
-void fldDrawHudOverlay(s64 a0, fldHudDrawWork_tag *a1);
+void fldDrawHudOverlay(s64 a0, fldHudDrawWork *a1);
 long double cmmMemoryKeyframeEvaluate(char *a0, s64 a1, u16 a2, f32 a3);
 s64 fldBattingTaskUpdate(s64 a0, f32 a1);
 #ifdef __cplusplus

@@ -4,36 +4,49 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct StreamSettings
+/// Size 0x108.
+class StreamSettings
 {
-    u8 m_unk0[24];
-    s64 m_unk18;
-    u8 m_unk20[4];
-    u8 m_unk24;
-    u8 m_unk25[3];
-    s32 m_unk28;
-    u8 m_unk2c[140];
-    s32 m_unkb8;
-    u8 m_unkbc[59];
-    u8 m_unkf7;
-    u8 m_unkf8[8];
-    s64 m_unk100;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[16]; ///< 0x8
+    s64 m_key; ///< 0x18
+    u8 m_unk20[4]; ///< 0x20
+    u8 m_mode; ///< 0x24
+    u8 m_unk25[3]; ///< 0x25
+    s32 m_timeout; ///< 0x28
+    u8 m_unk2c[12]; ///< 0x2C
+    s64 m_pBuffer; ///< 0x38
+    u8 m_unk40[112]; ///< 0x40
+    s32 m_minSize; ///< 0xB0
+    u8 m_unkb4[4]; ///< 0xB4
+    s32 m_maxSize; ///< 0xB8
+    u8 m_unkbc[59]; ///< 0xBC
+    u8 m_isEnabled; ///< 0xF7
+    u8 m_unkf8[8]; ///< 0xF8
+    s64 m_pChecksumAlgorithm; ///< 0x100
+
     ~StreamSettings();
-    s64 SetKey(nn_nex_String const&a0);
+    s64 SetKey(nn::nex::String const&a0);
     void SetKeepAliveTimeout(unsigned int a0);
-    nn_nex_qResult SetMaxSilenceTime(unsigned int a0);
+    nn::nex::qResult SetMaxSilenceTime(unsigned int a0);
 };
 } }
-SIZE_ASSERT(nn_nex_StreamSettings, 264);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk24, 36);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk25, 37);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk2c, 44);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unkbc, 188);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unkf7, 247);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_StreamSettings, m_unk100, 256);
+SIZE_ASSERT(nn::nex::StreamSettings, 264);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_key, 24);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_mode, 36);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unk25, 37);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_timeout, 40);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unk2c, 44);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_pBuffer, 56);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unk40, 64);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_minSize, 176);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unkb4, 180);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_maxSize, 184);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unkbc, 188);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_isEnabled, 247);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_unkf8, 248);
+OFFSET_ASSERT(nn::nex::StreamSettings, m_pChecksumAlgorithm, 256);

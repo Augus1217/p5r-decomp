@@ -5,166 +5,111 @@
 #include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Unit_Culled_fields
+/// Size 0x80.
+class CutsceneCmd_Unit_Culled
 {
-    u8 m_unk8[8];
-    s32 m_Id;
-    u8 m_unk14[16];
-    u8 m_Flags;
-    u8 m_unk25[1];
-    u8 m_unk26;
-    u8 m_unk27[9];
-    s64 m_spNode;
-    s64 m_pAllocator;
-    s64 m_pNode;
-    s64 m_pOwner;
-    u8 m_unk50[8];
-    u8 m_Active;
-    u8 m_unk59[7];
-    s64 m_spFilter;
-    s64 m_pListHead;
-    s64 m_pListTail;
-    s32 m_Num;
-    u8 m_unk7c[4];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_Id, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk14, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_Flags, 28);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk25, 29);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk26, 30);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk27, 31);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_spNode, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_pAllocator, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_pNode, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_pOwner, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk50, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_Active, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk59, 81);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_spFilter, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_pListHead, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_pListTail, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_Num, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_fields, m_unk7c, 116);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_Culled
-{
+public:
     struct AreaFilter;
-    typedef AreaFilter btl_event_CutsceneCmd_Unit_Culled_AreaFilter;
     struct AreaRequest;
-    typedef AreaRequest btl_event_CutsceneCmd_Unit_Culled_AreaRequest;
+    /// Size 0x10.
     struct AreaFilter
     {
-        u8 unk0[8];
-        s64 m_pNext;
+        u8 unk0[8]; ///< 0x0
+        s64 m_pNext; ///< 0x8
     };
+    /// Size 0x18.
     struct AreaRequest
     {
-        u8 unk0[16];
-        s64 m_pNext;
+        u8 unk0[16]; ///< 0x0
+        s64 m_pNext; ///< 0x10
     };
-    btl_event_CutsceneCmd_Unit_Culled_fields fields;
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Id; ///< 0x10
+    u8 m_unk14[16]; ///< 0x14
+    u8 m_Flags; ///< 0x24
+    u8 m_unk25[1]; ///< 0x25
+    u8 m_unk26; ///< 0x26
+    u8 m_unk27[9]; ///< 0x27
+    s64 m_spNode; ///< 0x30
+    s64 m_pAllocator; ///< 0x38
+    s64 m_pNode; ///< 0x40
+    s64 m_pOwner; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    u8 m_Active; ///< 0x58
+    u8 m_unk59[7]; ///< 0x59
+    s64 m_spFilter; ///< 0x60
+    s64 m_pListHead; ///< 0x68
+    s64 m_pListTail; ///< 0x70
+    s32 m_Num; ///< 0x78
+    u8 m_unk7c[4]; ///< 0x7C
+
     virtual ~CutsceneCmd_Unit_Culled();
-    virtual void Read(void*&a0, btl_event_CutsceneDataHeader const*a1);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0);
-    virtual void Reset(btl_event_CutsceneCmdPackage*a_pPackage);
+    virtual void Read(void *&a0, btl::event::CutsceneDataHeader const*a1);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a_pPackage);
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Unit_Culled();
-    void RunWithList(gfw::PointerList<gfw::SmartPointer<btl_Action> > const*a0, char a1);
+    void RunWithList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a0, char a1);
 };
 } }
-typedef btl::event::CutsceneCmd_Unit_Culled::AreaFilter btl_event_CutsceneCmd_Unit_Culled_AreaFilter;
-typedef btl::event::CutsceneCmd_Unit_Culled::AreaRequest btl_event_CutsceneCmd_Unit_Culled_AreaRequest;
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_Culled, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled, fields, 8);
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaFilter, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaFilter, unk0, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaFilter, m_pNext, 8);
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaRequest, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaRequest, unk0, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_AreaRequest, m_pNext, 16);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Id, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk26, 38);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk27, 39);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_spNode, 48);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pAllocator, 56);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pNode, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pOwner, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Active, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk59, 89);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_spFilter, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pListHead, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_pListTail, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_Num, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled, m_unk7c, 124);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, unk0, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaFilter, m_pNext, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaRequest, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaRequest, unk0, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Culled::AreaRequest, m_pNext, 16);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_Culled_vtbl
+/// Size 0x8.
+class btlItemNodeList
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_Culled_vtbl, ReadBaseData, 120);
-
-struct btlItemNodeList
-{
+public:
     virtual ~btlItemNodeList();
-    s64 NewItem(long a0, long a3, long a4);
-    void DeleteItem(void*a0);
+    virtual s64 NewItem(long a0, long a3, long a4);
+    virtual void DeleteItem(void *a0);
 };
 SIZE_ASSERT(btlItemNodeList, 8);
 
-struct btlItemNodeListData_tag
+/// Size 0x20.
+class btlItemNodeListData_tag
 {
-    btlItemNodeListFuncs_tag *__vftable;
-    s64 listHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlItemNodeListData_tag, 32);
-OFFSET_ASSERT(btlItemNodeListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlItemNodeListData_tag, listHead, 8);
-OFFSET_ASSERT(btlItemNodeListData_tag, unk10, 16);
-OFFSET_ASSERT(btlItemNodeListData_tag, unk18, 24);
+public:
+    s64 listHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlItemNodeListFuncs_tag
-{
-    u8 unk0[24];
-    s64 pInsertNode;
+    virtual ~btlItemNodeListData_tag();
 };
-SIZE_ASSERT(btlItemNodeListFuncs_tag, 32);
-OFFSET_ASSERT(btlItemNodeListFuncs_tag, unk0, 0);
-OFFSET_ASSERT(btlItemNodeListFuncs_tag, pInsertNode, 24);
-
-struct btlItemNodeList_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*NewItem)(s64, s64, s64);
-    void(*DeleteItem)(s64);
-};
-SIZE_ASSERT(btlItemNodeList_vtbl, 32);
-OFFSET_ASSERT(btlItemNodeList_vtbl, dtor, 0);
-OFFSET_ASSERT(btlItemNodeList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlItemNodeList_vtbl, NewItem, 16);
-OFFSET_ASSERT(btlItemNodeList_vtbl, DeleteItem, 24);
+SIZE_ASSERT(btlItemNodeListData, 32);
+OFFSET_ASSERT(btlItemNodeListData, listHead, 8);
+OFFSET_ASSERT(btlItemNodeListData, unk10, 16);
+OFFSET_ASSERT(btlItemNodeListData, unk18, 24);

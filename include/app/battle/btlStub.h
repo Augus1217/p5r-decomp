@@ -3,25 +3,29 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlActionSkillData_tag
+/// Size 0x38.
+typedef struct btlActionSkillData_tag
 {
-    u8 unk0[48];
-    s32 kind;
-    u8 unk34[4];
-};
-SIZE_ASSERT(btlActionSkillData_tag, 56);
-OFFSET_ASSERT(btlActionSkillData_tag, unk0, 0);
-OFFSET_ASSERT(btlActionSkillData_tag, kind, 48);
-OFFSET_ASSERT(btlActionSkillData_tag, unk34, 52);
+    btlActionSkillData *pVtbl; ///< 0x0
+    u8 unk8[40]; ///< 0x8
+    s32 kind; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+} btlActionSkillData;
+SIZE_ASSERT(btlActionSkillData, 56);
+OFFSET_ASSERT(btlActionSkillData, pVtbl, 0);
+OFFSET_ASSERT(btlActionSkillData, unk8, 8);
+OFFSET_ASSERT(btlActionSkillData, kind, 48);
+OFFSET_ASSERT(btlActionSkillData, unk34, 52);
 
-struct btlArg0Value_tag
+/// Size 0x34.
+typedef struct btlArg0Value_tag
 {
-    u8 unk0[48];
-    s32 value;
-};
-SIZE_ASSERT(btlArg0Value_tag, 52);
-OFFSET_ASSERT(btlArg0Value_tag, unk0, 0);
-OFFSET_ASSERT(btlArg0Value_tag, value, 48);
+    u8 unk0[48]; ///< 0x0
+    s32 value; ///< 0x30
+} btlArg0Value;
+SIZE_ASSERT(btlArg0Value, 52);
+OFFSET_ASSERT(btlArg0Value, unk0, 0);
+OFFSET_ASSERT(btlArg0Value, value, 48);
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,8 +33,8 @@ extern "C" {
 s64 btlStubFalseA(void);
 s64 btlStubTrueA(void);
 s64 btlStubTrueB(void);
-s64 btlArg0SetValue(btlActionSkillData_tag *a0, s32 a1);
-s64 btlArg0GetValue(btlArg0Value_tag *a0);
+s64 btlArg0SetValue(btlActionSkillData *a0, s32 a1);
+s64 btlArg0GetValue(btlArg0Value *a0);
 s64 btlStubFalseB(void);
 s64 btlStubFalseC(void);
 void btlStubVoidA(s64 a0);

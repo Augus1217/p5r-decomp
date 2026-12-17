@@ -3,67 +3,72 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlResultBonusPsRenderArg_tag
+/// Size 0x48.
+typedef struct btlResultBonusPsRenderArg_tag
 {
-    u8 unk0[16];
-    s64 pDrawWork;
-    u8 unk18[40];
-    s32 flags;
-    u8 unk44[4];
-};
-SIZE_ASSERT(btlResultBonusPsRenderArg_tag, 72);
-OFFSET_ASSERT(btlResultBonusPsRenderArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultBonusPsRenderArg_tag, pDrawWork, 16);
-OFFSET_ASSERT(btlResultBonusPsRenderArg_tag, unk18, 24);
-OFFSET_ASSERT(btlResultBonusPsRenderArg_tag, flags, 64);
-OFFSET_ASSERT(btlResultBonusPsRenderArg_tag, unk44, 68);
+    u8 unk0[16]; ///< 0x0
+    s64 pDrawWork; ///< 0x10
+    u8 unk18[40]; ///< 0x18
+    s32 flags; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} btlResultBonusPsRenderArg;
+SIZE_ASSERT(btlResultBonusPsRenderArg, 72);
+OFFSET_ASSERT(btlResultBonusPsRenderArg, unk0, 0);
+OFFSET_ASSERT(btlResultBonusPsRenderArg, pDrawWork, 16);
+OFFSET_ASSERT(btlResultBonusPsRenderArg, unk18, 24);
+OFFSET_ASSERT(btlResultBonusPsRenderArg, flags, 64);
+OFFSET_ASSERT(btlResultBonusPsRenderArg, unk44, 68);
 
-struct btlResultBonusPsUpdateArg_tag
+/// Size 0x50.
+typedef struct btlResultBonusPsUpdateArg_tag
 {
-    u8 unk0[72];
-    s64 pDrawWork;
-};
-SIZE_ASSERT(btlResultBonusPsUpdateArg_tag, 80);
-OFFSET_ASSERT(btlResultBonusPsUpdateArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultBonusPsUpdateArg_tag, pDrawWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pDrawWork; ///< 0x48
+} btlResultBonusPsUpdateArg;
+SIZE_ASSERT(btlResultBonusPsUpdateArg, 80);
+OFFSET_ASSERT(btlResultBonusPsUpdateArg, unk0, 0);
+OFFSET_ASSERT(btlResultBonusPsUpdateArg, pDrawWork, 72);
 
-struct btlResultBonusStateArg_tag
+/// Size 0x50.
+typedef struct btlResultBonusStateArg_tag
 {
-    u8 header[72];
-    btlResultBonusStateBlock_tag *pState;
-};
-SIZE_ASSERT(btlResultBonusStateArg_tag, 80);
-OFFSET_ASSERT(btlResultBonusStateArg_tag, header, 0);
-OFFSET_ASSERT(btlResultBonusStateArg_tag, pState, 72);
+    u8 header[72]; ///< 0x0
+    btlResultBonusStateBlock *pState; ///< 0x48
+} btlResultBonusStateArg;
+SIZE_ASSERT(btlResultBonusStateArg, 80);
+OFFSET_ASSERT(btlResultBonusStateArg, header, 0);
+OFFSET_ASSERT(btlResultBonusStateArg, pState, 72);
 
-struct btlResultBonusStateBlock_tag
+/// Size 0x41.
+typedef struct btlResultBonusStateBlock_tag
 {
-    u8 unk0[64];
-    u8 flags;
-};
-SIZE_ASSERT(btlResultBonusStateBlock_tag, 65);
-OFFSET_ASSERT(btlResultBonusStateBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlResultBonusStateBlock_tag, flags, 64);
+    u8 unk0[64]; ///< 0x0
+    u8 flags; ///< 0x40
+} btlResultBonusStateBlock;
+SIZE_ASSERT(btlResultBonusStateBlock, 65);
+OFFSET_ASSERT(btlResultBonusStateBlock, unk0, 0);
+OFFSET_ASSERT(btlResultBonusStateBlock, flags, 64);
 
-struct btlResultExitContext_tag
+/// Size 0x50.
+typedef struct btlResultExitContext_tag
 {
-    u8 header[72];
-    s64 pState;
-};
-SIZE_ASSERT(btlResultExitContext_tag, 80);
-OFFSET_ASSERT(btlResultExitContext_tag, header, 0);
-OFFSET_ASSERT(btlResultExitContext_tag, pState, 72);
+    u8 header[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} btlResultExitContext;
+SIZE_ASSERT(btlResultExitContext, 80);
+OFFSET_ASSERT(btlResultExitContext, header, 0);
+OFFSET_ASSERT(btlResultExitContext, pState, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlResultBonusPsStart(gfdTask_tag *a0);
-s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg_tag *a0, f32 a1, s64 a3, char *a4, s64 a5);
-s64 btlResultBonusPsFreeWork(gfdTask_tag *a0);
-void btlResultBonusSetPhase(btlResultExitContext_tag *a0);
-s64 btlResultBonusIsHidden(btlResultBonusStateArg_tag *a0);
-void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg_tag *a1);
-u32 *btlResultAddEvent(btlResultData_tag *a0, s32 a1);
+s64 btlResultBonusPsStart(gfdTask *a0);
+s64 btlResultBonusPs_run_update(btlResultBonusPsUpdateArg *a0, f32 a1, s64 a3, char *a4, s64 a5);
+s64 btlResultBonusPsFreeWork(gfdTask *a0);
+void btlResultBonusSetPhase(btlResultExitContext *a0);
+s64 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
+void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1);
+u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
 #ifdef __cplusplus
 }
 #endif

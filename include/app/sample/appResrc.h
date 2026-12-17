@@ -3,94 +3,107 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcTexDispRender_tag
+/// Size 0xB8.
+typedef struct appResrcTexDispRender_tag
 {
-    u8 unk0[24];
-    u8 alpha;
-    u8 unk19[3];
-    s32 colorR;
-    s32 colorG;
-    f32 posX;
-    f32 posY;
-    f32 scale;
-    f32 ofsX;
-    f32 ofsY;
-    gameTexRenderNode_tag *pTexture;
-    f32 centerX;
-    f32 centerY;
-    u8 unk48[28];
-    f32 areaX;
-    f32 areaY;
-    u8 unk6c[28];
-    f32 cropX;
-    f32 cropY;
-    u8 unk90[28];
-    f32 origX;
-    f32 origY;
-    u8 pad_b4[4];
-};
-SIZE_ASSERT(appResrcTexDispRender_tag, 184);
-OFFSET_ASSERT(appResrcTexDispRender_tag, unk0, 0);
-OFFSET_ASSERT(appResrcTexDispRender_tag, alpha, 24);
-OFFSET_ASSERT(appResrcTexDispRender_tag, unk19, 25);
-OFFSET_ASSERT(appResrcTexDispRender_tag, colorR, 28);
-OFFSET_ASSERT(appResrcTexDispRender_tag, colorG, 32);
-OFFSET_ASSERT(appResrcTexDispRender_tag, posX, 36);
-OFFSET_ASSERT(appResrcTexDispRender_tag, posY, 40);
-OFFSET_ASSERT(appResrcTexDispRender_tag, scale, 44);
-OFFSET_ASSERT(appResrcTexDispRender_tag, ofsX, 48);
-OFFSET_ASSERT(appResrcTexDispRender_tag, ofsY, 52);
-OFFSET_ASSERT(appResrcTexDispRender_tag, pTexture, 56);
-OFFSET_ASSERT(appResrcTexDispRender_tag, centerX, 64);
-OFFSET_ASSERT(appResrcTexDispRender_tag, centerY, 68);
-OFFSET_ASSERT(appResrcTexDispRender_tag, unk48, 72);
-OFFSET_ASSERT(appResrcTexDispRender_tag, areaX, 100);
-OFFSET_ASSERT(appResrcTexDispRender_tag, areaY, 104);
-OFFSET_ASSERT(appResrcTexDispRender_tag, unk6c, 108);
-OFFSET_ASSERT(appResrcTexDispRender_tag, cropX, 136);
-OFFSET_ASSERT(appResrcTexDispRender_tag, cropY, 140);
-OFFSET_ASSERT(appResrcTexDispRender_tag, unk90, 144);
-OFFSET_ASSERT(appResrcTexDispRender_tag, origX, 172);
-OFFSET_ASSERT(appResrcTexDispRender_tag, origY, 176);
+    u8 unk0[24]; ///< 0x0
+    u8 alpha; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    s32 colorR; ///< 0x1C
+    s32 colorG; ///< 0x20
+    f32 posX; ///< 0x24
+    f32 posY; ///< 0x28
+    f32 scale; ///< 0x2C
+    f32 ofsX; ///< 0x30
+    f32 ofsY; ///< 0x34
+    gameTexRenderNode *pTexture; ///< 0x38
+    f32 centerX; ///< 0x40
+    f32 centerY; ///< 0x44
+    u8 unk48[28]; ///< 0x48
+    f32 areaX; ///< 0x64
+    f32 areaY; ///< 0x68
+    u8 unk6c[28]; ///< 0x6C
+    f32 cropX; ///< 0x88
+    f32 cropY; ///< 0x8C
+    u8 unk90[28]; ///< 0x90
+    f32 origX; ///< 0xAC
+    f32 origY; ///< 0xB0
+    u8 pad_b4[4]; ///< 0xB4
+} appResrcTexDispRender_t;
+SIZE_ASSERT(appResrcTexDispRender_t, 184);
+OFFSET_ASSERT(appResrcTexDispRender_t, unk0, 0);
+OFFSET_ASSERT(appResrcTexDispRender_t, alpha, 24);
+OFFSET_ASSERT(appResrcTexDispRender_t, unk19, 25);
+OFFSET_ASSERT(appResrcTexDispRender_t, colorR, 28);
+OFFSET_ASSERT(appResrcTexDispRender_t, colorG, 32);
+OFFSET_ASSERT(appResrcTexDispRender_t, posX, 36);
+OFFSET_ASSERT(appResrcTexDispRender_t, posY, 40);
+OFFSET_ASSERT(appResrcTexDispRender_t, scale, 44);
+OFFSET_ASSERT(appResrcTexDispRender_t, ofsX, 48);
+OFFSET_ASSERT(appResrcTexDispRender_t, ofsY, 52);
+OFFSET_ASSERT(appResrcTexDispRender_t, pTexture, 56);
+OFFSET_ASSERT(appResrcTexDispRender_t, centerX, 64);
+OFFSET_ASSERT(appResrcTexDispRender_t, centerY, 68);
+OFFSET_ASSERT(appResrcTexDispRender_t, unk48, 72);
+OFFSET_ASSERT(appResrcTexDispRender_t, areaX, 100);
+OFFSET_ASSERT(appResrcTexDispRender_t, areaY, 104);
+OFFSET_ASSERT(appResrcTexDispRender_t, unk6c, 108);
+OFFSET_ASSERT(appResrcTexDispRender_t, cropX, 136);
+OFFSET_ASSERT(appResrcTexDispRender_t, cropY, 140);
+OFFSET_ASSERT(appResrcTexDispRender_t, unk90, 144);
+OFFSET_ASSERT(appResrcTexDispRender_t, origX, 172);
+OFFSET_ASSERT(appResrcTexDispRender_t, origY, 176);
 
-struct appResrcTexDispShake_tag
+/// Size 0x24.
+typedef struct appResrcTexDispShake_tag
 {
-    f32 blendX;
-    f32 blendY;
-    u8 unk8[24];
-    f32 timer;
-};
-SIZE_ASSERT(appResrcTexDispShake_tag, 36);
-OFFSET_ASSERT(appResrcTexDispShake_tag, blendX, 0);
-OFFSET_ASSERT(appResrcTexDispShake_tag, blendY, 4);
-OFFSET_ASSERT(appResrcTexDispShake_tag, unk8, 8);
-OFFSET_ASSERT(appResrcTexDispShake_tag, timer, 32);
+    f32 blendX; ///< 0x0
+    f32 blendY; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 blendStart; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 blendWave; ///< 0x14
+    f32 shakeCount; ///< 0x18
+    f32 blendRate; ///< 0x1C
+    f32 timer; ///< 0x20
+} appResrcTexDispShake;
+SIZE_ASSERT(appResrcTexDispShake, 36);
+OFFSET_ASSERT(appResrcTexDispShake, blendX, 0);
+OFFSET_ASSERT(appResrcTexDispShake, blendY, 4);
+OFFSET_ASSERT(appResrcTexDispShake, unk8, 8);
+OFFSET_ASSERT(appResrcTexDispShake, blendStart, 12);
+OFFSET_ASSERT(appResrcTexDispShake, unk10, 16);
+OFFSET_ASSERT(appResrcTexDispShake, blendWave, 20);
+OFFSET_ASSERT(appResrcTexDispShake, shakeCount, 24);
+OFFSET_ASSERT(appResrcTexDispShake, blendRate, 28);
+OFFSET_ASSERT(appResrcTexDispShake, timer, 32);
 
-struct gameTexRenderNode_tag
+/// Size 0x10.
+typedef struct gameTexRenderNode_tag
 {
-    u8 unk0[8];
-    s64 pDeviceInfo;
-};
-SIZE_ASSERT(gameTexRenderNode_tag, 16);
-OFFSET_ASSERT(gameTexRenderNode_tag, unk0, 0);
-OFFSET_ASSERT(gameTexRenderNode_tag, pDeviceInfo, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pDeviceInfo; ///< 0x8
+} gameTexRenderNode;
+SIZE_ASSERT(gameTexRenderNode, 16);
+OFFSET_ASSERT(gameTexRenderNode, unk0, 0);
+OFFSET_ASSERT(gameTexRenderNode, pDeviceInfo, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcTexDispStart(gfdTask_tag *a0, s32 a1, s32 a2);
-s64 appResrcTexDispTaskUpdate(gfdTask_tag *a0);
-s64 appResrcTexDispTaskExit(gfdTask_tag *a0);
+s64 appResrcTexDispStart(gfdTask *a0, s32 a1, s32 a2);
+s64 appResrcTexDispTaskUpdate(gfdTask *a0);
+s64 appResrcTexDispTaskExit(gfdTask *a0);
 s64 appResrcTexDispIsReady(s64 a1);
 void appResrcTexDispFadeStart(u32 a0, s32 a1, s32 a2, s32 a3);
 void appResrcTexDispStartLowPriority(u32 a0, s32 a1, s32 a2, s32 a3);
 void appResrcTexDispFree(u32 a0, s32 a1);
 void appResrcTexDispStartAt(u32 a0, s32 a1, s32 a2);
 void appResrcTexDispMove(s32 a0, s32 a1);
-void appResrcTexDispShakeUpdate(appResrcTexDispShake_tag *a0);
-void appResrcTexDispRender(s64 a0, appResrcTexDispRender_tag *a1);
-s64 appResrcTexDispFreeTaskUpdate(gfdTask_tag *a1);
-s64 scrScriptProcessFreeWorkData(gfdTask_tag *a0);
+void appResrcTexDispShakeUpdate(appResrcTexDispShake *a0);
+void appResrcTexDispRender(s64 a0, appResrcTexDispRender_t *a1);
+s64 appResrcTexDispFreeTaskUpdate(gfdTask *a1);
+s64 scrScriptProcessFreeWorkData(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

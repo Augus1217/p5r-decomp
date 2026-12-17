@@ -9,7 +9,7 @@ INCLUDE_ASM(utlListNodeGetNext); // utlListNodeWork_s *utlListNodeGetNext(utlLis
 INCLUDE_ASM(utlListNodeGetData); // utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode)
 INCLUDE_ASM(utlListNodeGetID); // unsigned int utlListNodeGetID(utlListNodeWork_s *a_pNode)
 INCLUDE_ASM(utlListNodeGetIndex); // int utlListNodeGetIndex(utlListNodeWork_s *a_pNode)
-INCLUDE_ASM(utlListNodeGetValue); // __int64 utlListNodeGetValue(utlListNodeValue_tag *)
+INCLUDE_ASM(utlListNodeGetValue); // __int64 utlListNodeGetValue(utlListNodeValue *)
 INCLUDE_ASM(utlListNodeSetValue); // void utlListNodeSetValue(utlListNodeWork_s *a_pNode, unsigned int a_Value)
 INCLUDE_ASM(utlListCreateHandleMemHint); // utlListWork_s *utlListCreateHandleMemHint(_QWORD)
 INCLUDE_ASM(utlListCreateHandle); // utlListWork_s *utlListCreateHandle()

@@ -3,13 +3,14 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
 struct _cmpStateBase_t
 {
-    f32 timer;
-    s32 maxTime;
-    s32 state;
-    s32 kepState;
-    void *pData;
+    f32 timer; ///< 0x0
+    s32 maxTime; ///< 0x4
+    s32 state; ///< 0x8
+    s32 kepState; ///< 0xC
+    void *pData; ///< 0x10
 };
 SIZE_ASSERT(_cmpStateBase_t, 24);
 OFFSET_ASSERT(_cmpStateBase_t, timer, 0);
@@ -18,113 +19,115 @@ OFFSET_ASSERT(_cmpStateBase_t, state, 8);
 OFFSET_ASSERT(_cmpStateBase_t, kepState, 12);
 OFFSET_ASSERT(_cmpStateBase_t, pData, 16);
 
-struct cmpObjectGroupState_tag
+/// Size 0x50.
+typedef struct cmpObjectGroupState_tag
 {
-    cmpSystemMenuAllocator_tag *pAllocator;
-    s64 unk10;
-    s64 unk18;
-    s64 unk20;
-    s64 unk28;
-    s64 unk30;
-    s64 unk38;
-    s64 unk40;
-    s64 unk48;
-    s64 unk50;
-};
-SIZE_ASSERT(cmpObjectGroupState_tag, 80);
-OFFSET_ASSERT(cmpObjectGroupState_tag, pAllocator, 0);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk10, 8);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk18, 16);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk20, 24);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk28, 32);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk30, 40);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk38, 48);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk40, 56);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk48, 64);
-OFFSET_ASSERT(cmpObjectGroupState_tag, unk50, 72);
+    cmpSystemMenuAllocator *pAllocator; ///< 0x0
+    s64 unk10; ///< 0x8
+    s64 unk18; ///< 0x10
+    s64 unk20; ///< 0x18
+    s64 unk28; ///< 0x20
+    s64 unk30; ///< 0x28
+    s64 unk38; ///< 0x30
+    s64 unk40; ///< 0x38
+    s64 unk48; ///< 0x40
+    s64 unk50; ///< 0x48
+} cmpObjectGroupState;
+SIZE_ASSERT(cmpObjectGroupState, 80);
+OFFSET_ASSERT(cmpObjectGroupState, pAllocator, 0);
+OFFSET_ASSERT(cmpObjectGroupState, unk10, 8);
+OFFSET_ASSERT(cmpObjectGroupState, unk18, 16);
+OFFSET_ASSERT(cmpObjectGroupState, unk20, 24);
+OFFSET_ASSERT(cmpObjectGroupState, unk28, 32);
+OFFSET_ASSERT(cmpObjectGroupState, unk30, 40);
+OFFSET_ASSERT(cmpObjectGroupState, unk38, 48);
+OFFSET_ASSERT(cmpObjectGroupState, unk40, 56);
+OFFSET_ASSERT(cmpObjectGroupState, unk48, 64);
+OFFSET_ASSERT(cmpObjectGroupState, unk50, 72);
 
-struct cmpObjectGroupVtable_tag
+#ifdef __cplusplus
+/// Size 0x58.
+class cmpObjectGroup_tag
 {
-    u32 *(*dtor)(cmpObjectGroup_tag *);
-    u32 *(*vf1)(cmpObjectGroup_tag *);
-    s64(*vf2)(cmpObjectGroup_tag *);
-};
-SIZE_ASSERT(cmpObjectGroupVtable_tag, 24);
-OFFSET_ASSERT(cmpObjectGroupVtable_tag, dtor, 0);
-OFFSET_ASSERT(cmpObjectGroupVtable_tag, vf1, 8);
-OFFSET_ASSERT(cmpObjectGroupVtable_tag, vf2, 16);
+public:
+    cmpObjectGroupState fields; ///< 0x8
 
-struct cmpObjectGroup_tag
-{
-    cmpObjectGroupVtable_tag *__vftable;
-    cmpObjectGroupState_tag fields;
+    virtual ~cmpObjectGroup_tag();
 };
-SIZE_ASSERT(cmpObjectGroup_tag, 88);
-OFFSET_ASSERT(cmpObjectGroup_tag, __vftable, 0);
-OFFSET_ASSERT(cmpObjectGroup_tag, fields, 8);
+SIZE_ASSERT(cmpObjectGroup, 88);
+OFFSET_ASSERT(cmpObjectGroup, fields, 8);
+#endif
 
-struct cmpStateBaseWork_tag
+/// Size 0x8.
+typedef struct cmpStateBaseWork_tag
 {
-    f32 timer;
-    f32 duration;
-};
-SIZE_ASSERT(cmpStateBaseWork_tag, 8);
-OFFSET_ASSERT(cmpStateBaseWork_tag, timer, 0);
-OFFSET_ASSERT(cmpStateBaseWork_tag, duration, 4);
+    f32 timer; ///< 0x0
+    f32 duration; ///< 0x4
+} cmpStateBaseWork;
+SIZE_ASSERT(cmpStateBaseWork, 8);
+OFFSET_ASSERT(cmpStateBaseWork, timer, 0);
+OFFSET_ASSERT(cmpStateBaseWork, duration, 4);
 
-struct cmpSystemMenuAllocSlot_tag
+/// Size 0x20.
+typedef struct cmpSystemMenuAllocSlot_tag
 {
-    u8 unk0[24];
-    s64 callback;
-};
-SIZE_ASSERT(cmpSystemMenuAllocSlot_tag, 32);
-OFFSET_ASSERT(cmpSystemMenuAllocSlot_tag, unk0, 0);
-OFFSET_ASSERT(cmpSystemMenuAllocSlot_tag, callback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 callback; ///< 0x18
+} cmpSystemMenuAllocSlot;
+SIZE_ASSERT(cmpSystemMenuAllocSlot, 32);
+OFFSET_ASSERT(cmpSystemMenuAllocSlot, unk0, 0);
+OFFSET_ASSERT(cmpSystemMenuAllocSlot, callback, 24);
 
-struct cmpSystemMenuAllocator_tag
+/// Size 0x8.
+typedef struct cmpSystemMenuAllocator_tag
 {
-    cmpSystemMenuAllocSlot_tag *pSlot;
-};
-SIZE_ASSERT(cmpSystemMenuAllocator_tag, 8);
-OFFSET_ASSERT(cmpSystemMenuAllocator_tag, pSlot, 0);
+    cmpSystemMenuAllocSlot *pSlot; ///< 0x0
+} cmpSystemMenuAllocator;
+SIZE_ASSERT(cmpSystemMenuAllocator, 8);
+OFFSET_ASSERT(cmpSystemMenuAllocator, pSlot, 0);
 
-struct cmpSystemMenuObject_tag
+/// Size 0x58.
+typedef struct cmpSystemMenuObject_tag
 {
-    s64 vtbl;
-    cmpSystemMenuAllocator_tag *pAllocator;
-    s64 pRoot;
-    s64 pParent;
-    s64 pFirst;
-    s64 pLast;
-    s64 pNext;
-    s64 pPrev;
-    s64 pChild;
-    s64 pSibling;
-    s64 pFocus;
-};
-SIZE_ASSERT(cmpSystemMenuObject_tag, 88);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, vtbl, 0);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pAllocator, 8);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pRoot, 16);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pParent, 24);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pFirst, 32);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pLast, 40);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pNext, 48);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pPrev, 56);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pChild, 64);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pSibling, 72);
-OFFSET_ASSERT(cmpSystemMenuObject_tag, pFocus, 80);
+    s64 vtbl; ///< 0x0
+    cmpSystemMenuAllocator *pAllocator; ///< 0x8
+    s64 pRoot; ///< 0x10
+    s64 pParent; ///< 0x18
+    s64 pFirst; ///< 0x20
+    s64 pLast; ///< 0x28
+    s64 pNext; ///< 0x30
+    s64 pPrev; ///< 0x38
+    s64 pChild; ///< 0x40
+    s64 pSibling; ///< 0x48
+    s64 pFocus; ///< 0x50
+} cmpSystemMenuObject;
+SIZE_ASSERT(cmpSystemMenuObject, 88);
+OFFSET_ASSERT(cmpSystemMenuObject, vtbl, 0);
+OFFSET_ASSERT(cmpSystemMenuObject, pAllocator, 8);
+OFFSET_ASSERT(cmpSystemMenuObject, pRoot, 16);
+OFFSET_ASSERT(cmpSystemMenuObject, pParent, 24);
+OFFSET_ASSERT(cmpSystemMenuObject, pFirst, 32);
+OFFSET_ASSERT(cmpSystemMenuObject, pLast, 40);
+OFFSET_ASSERT(cmpSystemMenuObject, pNext, 48);
+OFFSET_ASSERT(cmpSystemMenuObject, pPrev, 56);
+OFFSET_ASSERT(cmpSystemMenuObject, pChild, 64);
+OFFSET_ASSERT(cmpSystemMenuObject, pSibling, 72);
+OFFSET_ASSERT(cmpSystemMenuObject, pFocus, 80);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void cmpStateBaseSet(_cmpStateBase_t *pWork, s32 state, s32 frame);
 void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame);
-s64 cmpStateBaseUpdateRate(cmpStateBaseWork_tag *a0, f32 a1);
-f32 cmpStateBaseCalcRate(cmpStateBaseWork_tag *a0, s32 a1, f32 a3, f32 a4);
-void cmpSystemMenuInit(cmpSystemMenuObject_tag *a0, s64 a1);
-u32 *cmpObjectGroupRelease(cmpSystemMenuObject_tag *a0);
-u32 *cmpObjectGroupDelete(cmpObjectGroup_tag *a1);
+s64 cmpStateBaseUpdateRate(cmpStateBaseWork *a0, f32 a1);
+f32 cmpStateBaseCalcRate(cmpStateBaseWork *a0, s32 a1, f32 a3, f32 a4);
+void cmpSystemMenuInit(cmpSystemMenuObject *a0, s64 a1);
+u32 *cmpObjectGroupRelease(cmpSystemMenuObject *a0);
+#ifdef __cplusplus
+u32 *cmpObjectGroupDelete(cmpObjectGroup *a1);
+#else
+u32 *cmpObjectGroupDelete(void *a1);
+#endif
 #ifdef __cplusplus
 }
 #endif

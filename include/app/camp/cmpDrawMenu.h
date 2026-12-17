@@ -3,273 +3,292 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpCalendarCursorWork_tag
+/// Size 0x4.
+typedef struct cmpCalendarCursorWork_tag
 {
-    s32 isVisible;
-};
-SIZE_ASSERT(cmpCalendarCursorWork_tag, 4);
-OFFSET_ASSERT(cmpCalendarCursorWork_tag, isVisible, 0);
+    s32 isVisible; ///< 0x0
+} cmpCalendarCursorWork;
+SIZE_ASSERT(cmpCalendarCursorWork, 4);
+OFFSET_ASSERT(cmpCalendarCursorWork, isVisible, 0);
 
-struct cmpCalendarMarkWork_tag
+/// Size 0x1B74.
+typedef struct cmpCalendarMarkWork_tag
 {
-    u8 unk0[7020];
-    s32 markFrom;
-    s32 markLen;
-};
-SIZE_ASSERT(cmpCalendarMarkWork_tag, 7028);
-OFFSET_ASSERT(cmpCalendarMarkWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpCalendarMarkWork_tag, markFrom, 7020);
-OFFSET_ASSERT(cmpCalendarMarkWork_tag, markLen, 7024);
+    u8 unk0[7020]; ///< 0x0
+    s32 markFrom; ///< 0x1B6C
+    s32 markLen; ///< 0x1B70
+} cmpCalendarMarkWork;
+SIZE_ASSERT(cmpCalendarMarkWork, 7028);
+OFFSET_ASSERT(cmpCalendarMarkWork, unk0, 0);
+OFFSET_ASSERT(cmpCalendarMarkWork, markFrom, 7020);
+OFFSET_ASSERT(cmpCalendarMarkWork, markLen, 7024);
 
-struct cmpCampQuestSeqContext_tag
+/// Size 0x78.
+typedef struct cmpCampQuestSeqContext_tag
 {
-    u8 unk0[104];
-    s64 pPanel;
-    s64 taskRef;
-};
-SIZE_ASSERT(cmpCampQuestSeqContext_tag, 120);
-OFFSET_ASSERT(cmpCampQuestSeqContext_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestSeqContext_tag, pPanel, 104);
-OFFSET_ASSERT(cmpCampQuestSeqContext_tag, taskRef, 112);
+    u8 unk0[104]; ///< 0x0
+    s64 pPanel; ///< 0x68
+    s64 taskRef; ///< 0x70
+} cmpCampQuestSeqContext;
+SIZE_ASSERT(cmpCampQuestSeqContext, 120);
+OFFSET_ASSERT(cmpCampQuestSeqContext, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestSeqContext, pPanel, 104);
+OFFSET_ASSERT(cmpCampQuestSeqContext, taskRef, 112);
 
-struct cmpCampQuestSeqState_tag
+/// Size 0x1B78.
+typedef struct cmpCampQuestSeqState_tag
 {
-    u8 unk0[12];
-    s32 seqKey;
-    s32 seqVal;
-    u8 unk14[496];
-    s32 day;
-    s32 month;
-    u8 unk20c[6496];
-    s32 listNum;
-    u8 unk1b70[4];
-    s16 listIdx;
-    u8 pad_1b76[2];
-};
-SIZE_ASSERT(cmpCampQuestSeqState_tag, 7032);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, unk0, 0);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, seqKey, 12);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, seqVal, 16);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, unk14, 20);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, day, 516);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, month, 520);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, unk20c, 524);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, listNum, 7020);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, unk1b70, 7024);
-OFFSET_ASSERT(cmpCampQuestSeqState_tag, listIdx, 7028);
+    u8 unk0[12]; ///< 0x0
+    s32 seqKey; ///< 0xC
+    s32 seqVal; ///< 0x10
+    u8 unk14[496]; ///< 0x14
+    s32 day; ///< 0x204
+    s32 month; ///< 0x208
+    u8 unk20c[6496]; ///< 0x20C
+    s32 listNum; ///< 0x1B6C
+    u8 unk1b70[4]; ///< 0x1B70
+    s16 listIdx; ///< 0x1B74
+    u8 pad_1b76[2]; ///< 0x1B76
+} cmpCampQuestSeqState;
+SIZE_ASSERT(cmpCampQuestSeqState, 7032);
+OFFSET_ASSERT(cmpCampQuestSeqState, unk0, 0);
+OFFSET_ASSERT(cmpCampQuestSeqState, seqKey, 12);
+OFFSET_ASSERT(cmpCampQuestSeqState, seqVal, 16);
+OFFSET_ASSERT(cmpCampQuestSeqState, unk14, 20);
+OFFSET_ASSERT(cmpCampQuestSeqState, day, 516);
+OFFSET_ASSERT(cmpCampQuestSeqState, month, 520);
+OFFSET_ASSERT(cmpCampQuestSeqState, unk20c, 524);
+OFFSET_ASSERT(cmpCampQuestSeqState, listNum, 7020);
+OFFSET_ASSERT(cmpCampQuestSeqState, unk1b70, 7024);
+OFFSET_ASSERT(cmpCampQuestSeqState, listIdx, 7028);
 
-struct cmpDrawAllocEntry_tag
+/// Size 0x18.
+typedef struct cmpDrawAllocEntry_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-};
-SIZE_ASSERT(cmpDrawAllocEntry_tag, 24);
-OFFSET_ASSERT(cmpDrawAllocEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawAllocEntry_tag, allocFn, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+} cmpDrawAllocEntry;
+SIZE_ASSERT(cmpDrawAllocEntry, 24);
+OFFSET_ASSERT(cmpDrawAllocEntry, unk0, 0);
+OFFSET_ASSERT(cmpDrawAllocEntry, allocFn, 16);
 
-struct cmpDrawAllocatorRef_tag
+/// Size 0x8.
+typedef struct cmpDrawAllocatorRef_tag
 {
-    cmpDrawAllocEntry_tag *pEntry;
-};
-SIZE_ASSERT(cmpDrawAllocatorRef_tag, 8);
-OFFSET_ASSERT(cmpDrawAllocatorRef_tag, pEntry, 0);
+    cmpDrawAllocEntry *pEntry; ///< 0x0
+} cmpDrawAllocatorRef;
+SIZE_ASSERT(cmpDrawAllocatorRef, 8);
+OFFSET_ASSERT(cmpDrawAllocatorRef, pEntry, 0);
 
-struct cmpDrawBindingList_tag
+/// Size 0x11.
+typedef struct cmpDrawBindingList_tag
 {
-    u8 unk0[16];
-    u8 isBound;
-};
-SIZE_ASSERT(cmpDrawBindingList_tag, 17);
-OFFSET_ASSERT(cmpDrawBindingList_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawBindingList_tag, isBound, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 isBound; ///< 0x10
+} cmpDrawBindingList;
+SIZE_ASSERT(cmpDrawBindingList, 17);
+OFFSET_ASSERT(cmpDrawBindingList, unk0, 0);
+OFFSET_ASSERT(cmpDrawBindingList, isBound, 16);
 
-struct cmpDrawLbrbSwitch_tag
+/// Size 0x11.
+typedef struct cmpDrawLbrbSwitch_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpDrawLbrbSwitch_tag, 17);
-OFFSET_ASSERT(cmpDrawLbrbSwitch_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawLbrbSwitch_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpDrawLbrbSwitch;
+SIZE_ASSERT(cmpDrawLbrbSwitch, 17);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, unk0, 0);
+OFFSET_ASSERT(cmpDrawLbrbSwitch, enabled, 16);
 
-struct cmpDrawListParams_tag
+/// Size 0x9AC.
+typedef struct cmpDrawListParams_tag
 {
-    u8 unk0[2392];
-    s16 itemCount;
-    u8 unk95a[66];
-    f32 posX;
-    u8 unk9a0[8];
-    f32 posY;
-};
-SIZE_ASSERT(cmpDrawListParams_tag, 2476);
-OFFSET_ASSERT(cmpDrawListParams_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawListParams_tag, itemCount, 2392);
-OFFSET_ASSERT(cmpDrawListParams_tag, unk95a, 2394);
-OFFSET_ASSERT(cmpDrawListParams_tag, posX, 2460);
-OFFSET_ASSERT(cmpDrawListParams_tag, unk9a0, 2464);
-OFFSET_ASSERT(cmpDrawListParams_tag, posY, 2472);
+    u8 unk0[2392]; ///< 0x0
+    s16 itemCount; ///< 0x958
+    u8 unk95a[66]; ///< 0x95A
+    f32 posX; ///< 0x99C
+    u8 unk9a0[8]; ///< 0x9A0
+    f32 posY; ///< 0x9A8
+} cmpDrawListParams;
+SIZE_ASSERT(cmpDrawListParams, 2476);
+OFFSET_ASSERT(cmpDrawListParams, unk0, 0);
+OFFSET_ASSERT(cmpDrawListParams, itemCount, 2392);
+OFFSET_ASSERT(cmpDrawListParams, unk95a, 2394);
+OFFSET_ASSERT(cmpDrawListParams, posX, 2460);
+OFFSET_ASSERT(cmpDrawListParams, unk9a0, 2464);
+OFFSET_ASSERT(cmpDrawListParams, posY, 2472);
 
-struct cmpDrawListView_tag
+/// Size 0x11.
+typedef struct cmpDrawListView_tag
 {
-    u8 unk0[16];
-    u8 visible;
-};
-SIZE_ASSERT(cmpDrawListView_tag, 17);
-OFFSET_ASSERT(cmpDrawListView_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawListView_tag, visible, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 visible; ///< 0x10
+} cmpDrawListView;
+SIZE_ASSERT(cmpDrawListView, 17);
+OFFSET_ASSERT(cmpDrawListView, unk0, 0);
+OFFSET_ASSERT(cmpDrawListView, visible, 16);
 
-struct cmpDrawLlSwitch_tag
+/// Size 0x11.
+typedef struct cmpDrawLlSwitch_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpDrawLlSwitch_tag, 17);
-OFFSET_ASSERT(cmpDrawLlSwitch_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawLlSwitch_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpDrawLlSwitch;
+SIZE_ASSERT(cmpDrawLlSwitch, 17);
+OFFSET_ASSERT(cmpDrawLlSwitch, unk0, 0);
+OFFSET_ASSERT(cmpDrawLlSwitch, enabled, 16);
 
-struct cmpDrawLrSwitch_tag
+/// Size 0x11.
+typedef struct cmpDrawLrSwitch_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpDrawLrSwitch_tag, 17);
-OFFSET_ASSERT(cmpDrawLrSwitch_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawLrSwitch_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpDrawLrSwitch;
+SIZE_ASSERT(cmpDrawLrSwitch, 17);
+OFFSET_ASSERT(cmpDrawLrSwitch, unk0, 0);
+OFFSET_ASSERT(cmpDrawLrSwitch, enabled, 16);
 
-struct cmpDrawMenuEntry_tag
+/// Size 0x11.
+typedef struct cmpDrawMenuEntry_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpDrawMenuEntry_tag, 17);
-OFFSET_ASSERT(cmpDrawMenuEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawMenuEntry_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpDrawMenuEntry;
+SIZE_ASSERT(cmpDrawMenuEntry, 17);
+OFFSET_ASSERT(cmpDrawMenuEntry, unk0, 0);
+OFFSET_ASSERT(cmpDrawMenuEntry, unk10, 16);
 
-struct cmpDrawMenuItem_tag
+/// Size 0x11.
+typedef struct cmpDrawMenuItem_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(cmpDrawMenuItem_tag, 17);
-OFFSET_ASSERT(cmpDrawMenuItem_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawMenuItem_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} cmpDrawMenuItem;
+SIZE_ASSERT(cmpDrawMenuItem, 17);
+OFFSET_ASSERT(cmpDrawMenuItem, unk0, 0);
+OFFSET_ASSERT(cmpDrawMenuItem, enabled, 16);
 
-struct cmpDrawMenu_tag
+/// Size 0x68.
+typedef struct cmpDrawMenu_tag
 {
-    u8 unk0[8];
-    cmpDrawAllocatorRef_tag *pAllocator;
-    cmpDrawMenuItem_tag *pRow;
-    cmpMiscRefItem_tag *pMiscRef;
-    cmpDrawMenuEntry_tag *unk20;
-    cmpDrawLbrbSwitch_tag *pLbrbSwitch;
-    s64 pRefCounted;
-    s64 pRefHolder;
-    cmpDrawLrSwitch_tag *pLrSwitch;
-    cmpDrawLlSwitch_tag *pLlSwitch;
-    cmpDrawListView_tag *pListView;
-    cmpDrawBindingList_tag *pBindingList;
-    s32 itemCount;
-    u8 pad_64[4];
-};
-SIZE_ASSERT(cmpDrawMenu_tag, 104);
-OFFSET_ASSERT(cmpDrawMenu_tag, unk0, 0);
-OFFSET_ASSERT(cmpDrawMenu_tag, pAllocator, 8);
-OFFSET_ASSERT(cmpDrawMenu_tag, pRow, 16);
-OFFSET_ASSERT(cmpDrawMenu_tag, pMiscRef, 24);
-OFFSET_ASSERT(cmpDrawMenu_tag, unk20, 32);
-OFFSET_ASSERT(cmpDrawMenu_tag, pLbrbSwitch, 40);
-OFFSET_ASSERT(cmpDrawMenu_tag, pRefCounted, 48);
-OFFSET_ASSERT(cmpDrawMenu_tag, pRefHolder, 56);
-OFFSET_ASSERT(cmpDrawMenu_tag, pLrSwitch, 64);
-OFFSET_ASSERT(cmpDrawMenu_tag, pLlSwitch, 72);
-OFFSET_ASSERT(cmpDrawMenu_tag, pListView, 80);
-OFFSET_ASSERT(cmpDrawMenu_tag, pBindingList, 88);
-OFFSET_ASSERT(cmpDrawMenu_tag, itemCount, 96);
+    u8 unk0[8]; ///< 0x0
+    cmpDrawAllocatorRef *pAllocator; ///< 0x8
+    cmpDrawMenuItem *pRow; ///< 0x10
+    cmpMiscRefItem *pMiscRef; ///< 0x18
+    cmpDrawMenuEntry *unk20; ///< 0x20
+    cmpDrawLbrbSwitch *pLbrbSwitch; ///< 0x28
+    s64 pRefCounted; ///< 0x30
+    s64 pRefHolder; ///< 0x38
+    cmpDrawLrSwitch *pLrSwitch; ///< 0x40
+    cmpDrawLlSwitch *pLlSwitch; ///< 0x48
+    cmpDrawListView *pListView; ///< 0x50
+    cmpDrawBindingList *pBindingList; ///< 0x58
+    s32 itemCount; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+} cmpDrawMenu;
+SIZE_ASSERT(cmpDrawMenu, 104);
+OFFSET_ASSERT(cmpDrawMenu, unk0, 0);
+OFFSET_ASSERT(cmpDrawMenu, pAllocator, 8);
+OFFSET_ASSERT(cmpDrawMenu, pRow, 16);
+OFFSET_ASSERT(cmpDrawMenu, pMiscRef, 24);
+OFFSET_ASSERT(cmpDrawMenu, unk20, 32);
+OFFSET_ASSERT(cmpDrawMenu, pLbrbSwitch, 40);
+OFFSET_ASSERT(cmpDrawMenu, pRefCounted, 48);
+OFFSET_ASSERT(cmpDrawMenu, pRefHolder, 56);
+OFFSET_ASSERT(cmpDrawMenu, pLrSwitch, 64);
+OFFSET_ASSERT(cmpDrawMenu, pLlSwitch, 72);
+OFFSET_ASSERT(cmpDrawMenu, pListView, 80);
+OFFSET_ASSERT(cmpDrawMenu, pBindingList, 88);
+OFFSET_ASSERT(cmpDrawMenu, itemCount, 96);
 
-struct cmpListObjectAllocEntry_tag
+/// Size 0x20.
+typedef struct cmpListObjectAllocEntry_tag
 {
-    u8 unk0[24];
-    s64 pAlloc;
-};
-SIZE_ASSERT(cmpListObjectAllocEntry_tag, 32);
-OFFSET_ASSERT(cmpListObjectAllocEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpListObjectAllocEntry_tag, pAlloc, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pAlloc; ///< 0x18
+} cmpListObjectAllocEntry;
+SIZE_ASSERT(cmpListObjectAllocEntry, 32);
+OFFSET_ASSERT(cmpListObjectAllocEntry, unk0, 0);
+OFFSET_ASSERT(cmpListObjectAllocEntry, pAlloc, 24);
 
-struct cmpListObjectAllocator_tag
+/// Size 0x8.
+typedef struct cmpListObjectAllocator_tag
 {
-    cmpListObjectAllocEntry_tag *pEntry;
-};
-SIZE_ASSERT(cmpListObjectAllocator_tag, 8);
-OFFSET_ASSERT(cmpListObjectAllocator_tag, pEntry, 0);
+    cmpListObjectAllocEntry *pEntry; ///< 0x0
+} cmpListObjectAllocator;
+SIZE_ASSERT(cmpListObjectAllocator, 8);
+OFFSET_ASSERT(cmpListObjectAllocator, pEntry, 0);
 
-struct cmpListObjectWork_tag
+/// Size 0x68.
+typedef struct cmpListObjectWork_tag
 {
-    s64 pVtable;
-    cmpListObjectAllocator_tag *pAllocator;
-    s64 pResult;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
-    s64 pRefD;
-    s64 pRefE;
-    s64 pRefF;
-    s64 pRefG;
-    s64 pRefH;
-    s64 pRefI;
-    s32 refCount;
-    u8 pad_64[4];
-};
-SIZE_ASSERT(cmpListObjectWork_tag, 104);
-OFFSET_ASSERT(cmpListObjectWork_tag, pVtable, 0);
-OFFSET_ASSERT(cmpListObjectWork_tag, pAllocator, 8);
-OFFSET_ASSERT(cmpListObjectWork_tag, pResult, 16);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefA, 24);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefB, 32);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefC, 40);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefD, 48);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefE, 56);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefF, 64);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefG, 72);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefH, 80);
-OFFSET_ASSERT(cmpListObjectWork_tag, pRefI, 88);
-OFFSET_ASSERT(cmpListObjectWork_tag, refCount, 96);
+    s64 pVtable; ///< 0x0
+    cmpListObjectAllocator *pAllocator; ///< 0x8
+    s64 pResult; ///< 0x10
+    s64 pRefA; ///< 0x18
+    s64 pRefB; ///< 0x20
+    s64 pRefC; ///< 0x28
+    s64 pRefD; ///< 0x30
+    s64 pRefE; ///< 0x38
+    s64 pRefF; ///< 0x40
+    s64 pRefG; ///< 0x48
+    s64 pRefH; ///< 0x50
+    s64 pRefI; ///< 0x58
+    s32 refCount; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+} cmpListObjectWork;
+SIZE_ASSERT(cmpListObjectWork, 104);
+OFFSET_ASSERT(cmpListObjectWork, pVtable, 0);
+OFFSET_ASSERT(cmpListObjectWork, pAllocator, 8);
+OFFSET_ASSERT(cmpListObjectWork, pResult, 16);
+OFFSET_ASSERT(cmpListObjectWork, pRefA, 24);
+OFFSET_ASSERT(cmpListObjectWork, pRefB, 32);
+OFFSET_ASSERT(cmpListObjectWork, pRefC, 40);
+OFFSET_ASSERT(cmpListObjectWork, pRefD, 48);
+OFFSET_ASSERT(cmpListObjectWork, pRefE, 56);
+OFFSET_ASSERT(cmpListObjectWork, pRefF, 64);
+OFFSET_ASSERT(cmpListObjectWork, pRefG, 72);
+OFFSET_ASSERT(cmpListObjectWork, pRefH, 80);
+OFFSET_ASSERT(cmpListObjectWork, pRefI, 88);
+OFFSET_ASSERT(cmpListObjectWork, refCount, 96);
 
-struct cmpMiscRefItem_tag
+/// Size 0x11.
+typedef struct cmpMiscRefItem_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpMiscRefItem_tag, 17);
-OFFSET_ASSERT(cmpMiscRefItem_tag, unk0, 0);
-OFFSET_ASSERT(cmpMiscRefItem_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpMiscRefItem;
+SIZE_ASSERT(cmpMiscRefItem, 17);
+OFFSET_ASSERT(cmpMiscRefItem, unk0, 0);
+OFFSET_ASSERT(cmpMiscRefItem, unk10, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 cmpDrawItemMarkers(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f64 a7);
-void cmpChatListUpdate(cmpCalendarMarkWork_tag *a0, u8 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
-void cmpCalendarCursorDraw(cmpCalendarCursorWork_tag *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5);
+void cmpChatListUpdate(cmpCalendarMarkWork *a0, u8 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
+void cmpCalendarCursorDraw(cmpCalendarCursorWork *a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5);
 void cmpCampQuestDrawCallback(void *pData, void *pUserData);
 u32 *cmpDrawReleaseLayoutRefs(u32 **refs);
 u32 *cmpDrawReleaseSceneRefs(u32 **refs);
-s64 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState_tag *a2, cmpCampQuestSeqContext_tag *a3);
-void cmpListObjectInit(cmpListObjectWork_tag *a0, s64 a1);
-u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams_tag *a1);
-u32 *cmpDrawMenuReleaseRows(cmpDrawMenu_tag *a0);
-void cmpDrawMenuGetRow(cmpDrawMenu_tag *a1, u64 *a1_);
-s64 cmpDrawMenuGetRowRef(cmpDrawMenu_tag *menu);
-u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu_tag *a0);
-u32 *cmpDrawMenuCreateLrSwitch(cmpDrawMenu_tag *a0);
-u32 *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu_tag *a0);
-void cmpDrawMenuGetLrSwitch(cmpDrawMenu_tag *a1, u64 *a1_);
-s64 cmpDrawMenuRebind(cmpDrawMenu_tag *a0, s64 a1);
-s64 cmpDrawMenuRelease(cmpDrawMenu_tag *a0);
-u32 *cmpDrawMenuCreateLlSwitch(cmpDrawMenu_tag *a0);
-u32 *cmpDrawMenuBuildList(cmpDrawMenu_tag *a0, cmpCommuMenuWork_tag *a1);
-s64 cmpDrawMenuSetupOkBackKeyhelp(cmpDrawMenu_tag *a0, s64 a1);
-s64 cmpDrawMenuReleaseSwitches(cmpDrawMenu_tag *a0);
-void cmpDrawMenuGetLlSwitch(cmpDrawMenu_tag *a1, u64 *a1_);
-void cmpDrawMenuGetListView(cmpDrawMenu_tag *a1, u64 *a1_);
+s64 cmpQuestSequence(s32 *a0, u8 *a1, cmpCampQuestSeqState *a2, cmpCampQuestSeqContext *a3);
+void cmpListObjectInit(cmpListObjectWork *a0, s64 a1);
+u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams *a1);
+u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *a0);
+void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a1_);
+s64 cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
+u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *a0);
+u32 *cmpDrawMenuCreateLrSwitch(cmpDrawMenu *a0);
+u32 *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu *a0);
+void cmpDrawMenuGetLrSwitch(cmpDrawMenu *a1, u64 *a1_);
+s64 cmpDrawMenuRebind(cmpDrawMenu *a0, s64 a1);
+s64 cmpDrawMenuRelease(cmpDrawMenu *a0);
+u32 *cmpDrawMenuCreateLlSwitch(cmpDrawMenu *a0);
+u32 *cmpDrawMenuBuildList(cmpDrawMenu *a0, cmpCommuMenuWork *a1);
+s64 cmpDrawMenuSetupOkBackKeyhelp(cmpDrawMenu *a0, s64 a1);
+s64 cmpDrawMenuReleaseSwitches(cmpDrawMenu *a0);
+void cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, u64 *a1_);
+void cmpDrawMenuGetListView(cmpDrawMenu *a1, u64 *a1_);
 s64 cmpMiscGetSubBlock(s64 base);
 s64 j_cmpDrawMenuBuildList(s64 a1, s64 a1_);
 #ifdef __cplusplus

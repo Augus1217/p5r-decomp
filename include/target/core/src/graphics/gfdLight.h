@@ -7,354 +7,371 @@
 #include "app/field/fldMisc.h"
 #include "target/core/src/graphics/gfdObject.h"
 
-struct gfdLightConstant_tag
+/// Size 0x120.
+typedef struct gfdLightConstant_tag
 {
-    u8 unk0[272];
-    s64 pBuffer;
-    s32 slot;
-    u8 pad_11c[4];
-};
-SIZE_ASSERT(gfdLightConstant_tag, 288);
-OFFSET_ASSERT(gfdLightConstant_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightConstant_tag, pBuffer, 272);
-OFFSET_ASSERT(gfdLightConstant_tag, slot, 280);
+    u8 unk0[272]; ///< 0x0
+    s64 pBuffer; ///< 0x110
+    s32 slot; ///< 0x118
+    u8 pad_11c[4]; ///< 0x11C
+} gfdLightConstant;
+SIZE_ASSERT(gfdLightConstant, 288);
+OFFSET_ASSERT(gfdLightConstant, unk0, 0);
+OFFSET_ASSERT(gfdLightConstant, pBuffer, 272);
+OFFSET_ASSERT(gfdLightConstant, slot, 280);
 
-struct gfdLightFrustumCorners_tag
+/// Size 0x7C.
+typedef struct gfdLightFrustumCorners_tag
 {
-    f32 cornerAx;
-    f32 cornerAy;
-    f32 cornerAz;
-    u8 unkc[4];
-    f32 cornerBx;
-    f32 cornerBy;
-    f32 cornerBz;
-    u8 unk1c[4];
-    f32 cornerCx;
-    f32 cornerCy;
-    f32 cornerCz;
-    u8 unk2c[4];
-    f32 cornerDx;
-    f32 cornerDy;
-    f32 cornerDz;
-    u8 unk3c[4];
-    f32 cornerEx;
-    f32 cornerEy;
-    f32 cornerEz;
-    u8 unk4c[4];
-    f32 cornerFx;
-    f32 cornerFy;
-    f32 cornerFz;
-    u8 unk5c[4];
-    f32 cornerGx;
-    f32 cornerGy;
-    f32 cornerGz;
-    u8 unk6c[4];
-    f32 cornerHx;
-    f32 cornerHy;
-    f32 cornerHz;
-};
-SIZE_ASSERT(gfdLightFrustumCorners_tag, 124);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerAx, 0);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerAy, 4);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerAz, 8);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unkc, 12);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerBx, 16);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerBy, 20);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerBz, 24);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk1c, 28);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerCx, 32);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerCy, 36);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerCz, 40);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk2c, 44);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerDx, 48);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerDy, 52);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerDz, 56);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk3c, 60);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerEx, 64);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerEy, 68);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerEz, 72);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk4c, 76);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerFx, 80);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerFy, 84);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerFz, 88);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk5c, 92);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerGx, 96);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerGy, 100);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerGz, 104);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, unk6c, 108);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerHx, 112);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerHy, 116);
-OFFSET_ASSERT(gfdLightFrustumCorners_tag, cornerHz, 120);
+    f32 cornerAx; ///< 0x0
+    f32 cornerAy; ///< 0x4
+    f32 cornerAz; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 cornerBx; ///< 0x10
+    f32 cornerBy; ///< 0x14
+    f32 cornerBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 cornerCx; ///< 0x20
+    f32 cornerCy; ///< 0x24
+    f32 cornerCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 cornerDx; ///< 0x30
+    f32 cornerDy; ///< 0x34
+    f32 cornerDz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 cornerEx; ///< 0x40
+    f32 cornerEy; ///< 0x44
+    f32 cornerEz; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 cornerFx; ///< 0x50
+    f32 cornerFy; ///< 0x54
+    f32 cornerFz; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    f32 cornerGx; ///< 0x60
+    f32 cornerGy; ///< 0x64
+    f32 cornerGz; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 cornerHx; ///< 0x70
+    f32 cornerHy; ///< 0x74
+    f32 cornerHz; ///< 0x78
+} gfdLightFrustumCorners;
+SIZE_ASSERT(gfdLightFrustumCorners, 124);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerAx, 0);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerAy, 4);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerAz, 8);
+OFFSET_ASSERT(gfdLightFrustumCorners, unkc, 12);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerBx, 16);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerBy, 20);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerBz, 24);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk1c, 28);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerCx, 32);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerCy, 36);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerCz, 40);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk2c, 44);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerDx, 48);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerDy, 52);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerDz, 56);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk3c, 60);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerEx, 64);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerEy, 68);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerEz, 72);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk4c, 76);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerFx, 80);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerFy, 84);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerFz, 88);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk5c, 92);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerGx, 96);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerGy, 100);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerGz, 104);
+OFFSET_ASSERT(gfdLightFrustumCorners, unk6c, 108);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerHx, 112);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerHy, 116);
+OFFSET_ASSERT(gfdLightFrustumCorners, cornerHz, 120);
 
-struct gfdLightInverseMatrix_tag
+/// Size 0x40.
+typedef struct gfdLightInverseMatrix_tag
 {
-    f32 mAa;
-    f32 mAb;
-    f32 mAc;
-    f32 mAd;
-    f32 mBa;
-    f32 mBb;
-    f32 mBc;
-    f32 mBd;
-    f32 mCa;
-    f32 mCb;
-    f32 mCc;
-    f32 mCd;
-    f32 mDa;
-    f32 mDb;
-    f32 mDc;
-    f32 mDd;
-};
-SIZE_ASSERT(gfdLightInverseMatrix_tag, 64);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mAa, 0);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mAb, 4);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mAc, 8);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mAd, 12);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mBa, 16);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mBb, 20);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mBc, 24);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mBd, 28);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mCa, 32);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mCb, 36);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mCc, 40);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mCd, 44);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mDa, 48);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mDb, 52);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mDc, 56);
-OFFSET_ASSERT(gfdLightInverseMatrix_tag, mDd, 60);
+    f32 mAa; ///< 0x0
+    f32 mAb; ///< 0x4
+    f32 mAc; ///< 0x8
+    f32 mAd; ///< 0xC
+    f32 mBa; ///< 0x10
+    f32 mBb; ///< 0x14
+    f32 mBc; ///< 0x18
+    f32 mBd; ///< 0x1C
+    f32 mCa; ///< 0x20
+    f32 mCb; ///< 0x24
+    f32 mCc; ///< 0x28
+    f32 mCd; ///< 0x2C
+    f32 mDa; ///< 0x30
+    f32 mDb; ///< 0x34
+    f32 mDc; ///< 0x38
+    f32 mDd; ///< 0x3C
+} gfdLightInverseMatrix;
+SIZE_ASSERT(gfdLightInverseMatrix, 64);
+OFFSET_ASSERT(gfdLightInverseMatrix, mAa, 0);
+OFFSET_ASSERT(gfdLightInverseMatrix, mAb, 4);
+OFFSET_ASSERT(gfdLightInverseMatrix, mAc, 8);
+OFFSET_ASSERT(gfdLightInverseMatrix, mAd, 12);
+OFFSET_ASSERT(gfdLightInverseMatrix, mBa, 16);
+OFFSET_ASSERT(gfdLightInverseMatrix, mBb, 20);
+OFFSET_ASSERT(gfdLightInverseMatrix, mBc, 24);
+OFFSET_ASSERT(gfdLightInverseMatrix, mBd, 28);
+OFFSET_ASSERT(gfdLightInverseMatrix, mCa, 32);
+OFFSET_ASSERT(gfdLightInverseMatrix, mCb, 36);
+OFFSET_ASSERT(gfdLightInverseMatrix, mCc, 40);
+OFFSET_ASSERT(gfdLightInverseMatrix, mCd, 44);
+OFFSET_ASSERT(gfdLightInverseMatrix, mDa, 48);
+OFFSET_ASSERT(gfdLightInverseMatrix, mDb, 52);
+OFFSET_ASSERT(gfdLightInverseMatrix, mDc, 56);
+OFFSET_ASSERT(gfdLightInverseMatrix, mDd, 60);
 
-struct gfdLightMatrix_tag
+/// Size 0x40.
+typedef struct gfdLightMatrix_tag
 {
-    u8 unk0[4];
-    f32 mAb;
-    f32 mAc;
-    f32 mAd;
-    f32 mBa;
-    f32 mBb;
-    f32 mBc;
-    f32 mBd;
-    f32 mCa;
-    f32 mCb;
-    f32 mCc;
-    f32 mCd;
-    f32 mDa;
-    f32 mDb;
-    f32 mDc;
-    f32 mDd;
-};
-SIZE_ASSERT(gfdLightMatrix_tag, 64);
-OFFSET_ASSERT(gfdLightMatrix_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightMatrix_tag, mAb, 4);
-OFFSET_ASSERT(gfdLightMatrix_tag, mAc, 8);
-OFFSET_ASSERT(gfdLightMatrix_tag, mAd, 12);
-OFFSET_ASSERT(gfdLightMatrix_tag, mBa, 16);
-OFFSET_ASSERT(gfdLightMatrix_tag, mBb, 20);
-OFFSET_ASSERT(gfdLightMatrix_tag, mBc, 24);
-OFFSET_ASSERT(gfdLightMatrix_tag, mBd, 28);
-OFFSET_ASSERT(gfdLightMatrix_tag, mCa, 32);
-OFFSET_ASSERT(gfdLightMatrix_tag, mCb, 36);
-OFFSET_ASSERT(gfdLightMatrix_tag, mCc, 40);
-OFFSET_ASSERT(gfdLightMatrix_tag, mCd, 44);
-OFFSET_ASSERT(gfdLightMatrix_tag, mDa, 48);
-OFFSET_ASSERT(gfdLightMatrix_tag, mDb, 52);
-OFFSET_ASSERT(gfdLightMatrix_tag, mDc, 56);
-OFFSET_ASSERT(gfdLightMatrix_tag, mDd, 60);
+    f32 mAa; ///< 0x0
+    f32 mAb; ///< 0x4
+    f32 mAc; ///< 0x8
+    f32 mAd; ///< 0xC
+    f32 mBa; ///< 0x10
+    f32 mBb; ///< 0x14
+    f32 mBc; ///< 0x18
+    f32 mBd; ///< 0x1C
+    f32 mCa; ///< 0x20
+    f32 mCb; ///< 0x24
+    f32 mCc; ///< 0x28
+    f32 mCd; ///< 0x2C
+    f32 mDa; ///< 0x30
+    f32 mDb; ///< 0x34
+    f32 mDc; ///< 0x38
+    f32 mDd; ///< 0x3C
+} gfdLightMatrix;
+SIZE_ASSERT(gfdLightMatrix, 64);
+OFFSET_ASSERT(gfdLightMatrix, mAa, 0);
+OFFSET_ASSERT(gfdLightMatrix, mAb, 4);
+OFFSET_ASSERT(gfdLightMatrix, mAc, 8);
+OFFSET_ASSERT(gfdLightMatrix, mAd, 12);
+OFFSET_ASSERT(gfdLightMatrix, mBa, 16);
+OFFSET_ASSERT(gfdLightMatrix, mBb, 20);
+OFFSET_ASSERT(gfdLightMatrix, mBc, 24);
+OFFSET_ASSERT(gfdLightMatrix, mBd, 28);
+OFFSET_ASSERT(gfdLightMatrix, mCa, 32);
+OFFSET_ASSERT(gfdLightMatrix, mCb, 36);
+OFFSET_ASSERT(gfdLightMatrix, mCc, 40);
+OFFSET_ASSERT(gfdLightMatrix, mCd, 44);
+OFFSET_ASSERT(gfdLightMatrix, mDa, 48);
+OFFSET_ASSERT(gfdLightMatrix, mDb, 52);
+OFFSET_ASSERT(gfdLightMatrix, mDc, 56);
+OFFSET_ASSERT(gfdLightMatrix, mDd, 60);
 
-struct gfdLightObject_tag
+/// Size 0x9C.
+typedef struct gfdLightObject_tag
 {
-    u8 unk0[152];
-    f32 range;
-};
-SIZE_ASSERT(gfdLightObject_tag, 156);
-OFFSET_ASSERT(gfdLightObject_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightObject_tag, range, 152);
+    u8 unk0[152]; ///< 0x0
+    f32 range; ///< 0x98
+} gfdLightObject;
+SIZE_ASSERT(gfdLightObject, 156);
+OFFSET_ASSERT(gfdLightObject, unk0, 0);
+OFFSET_ASSERT(gfdLightObject, range, 152);
 
-struct gfdLightSlot_tag
+/// Size 0x10.
+typedef struct gfdLightSlot_tag
 {
-    u8 unk0[8];
-    s64 slotKey;
-};
-SIZE_ASSERT(gfdLightSlot_tag, 16);
-OFFSET_ASSERT(gfdLightSlot_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightSlot_tag, slotKey, 8);
+    u8 unk0[4]; ///< 0x0
+    f32 value; ///< 0x4
+    s64 slotKey; ///< 0x8
+} gfdLightSlot;
+SIZE_ASSERT(gfdLightSlot, 16);
+OFFSET_ASSERT(gfdLightSlot, unk0, 0);
+OFFSET_ASSERT(gfdLightSlot, value, 4);
+OFFSET_ASSERT(gfdLightSlot, slotKey, 8);
 
-struct gfdLightState_tag
+/// Size 0x98.
+typedef struct gfdLightState_tag
 {
-    u8 unk0[148];
-    f32 range;
-};
-SIZE_ASSERT(gfdLightState_tag, 152);
-OFFSET_ASSERT(gfdLightState_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightState_tag, range, 148);
+    u8 unk0[148]; ///< 0x0
+    f32 range; ///< 0x94
+} gfdLightState;
+SIZE_ASSERT(gfdLightState, 152);
+OFFSET_ASSERT(gfdLightState, unk0, 0);
+OFFSET_ASSERT(gfdLightState, range, 148);
 
-struct gfdLightViewMatrix_tag
+/// Size 0x40.
+typedef struct gfdLightViewMatrix_tag
 {
-    f32 mAa;
-    f32 mAb;
-    f32 mAc;
-    f32 unkc;
-    f32 mBa;
-    f32 mBb;
-    f32 mBc;
-    f32 unk1c;
-    f32 mCa;
-    f32 mCb;
-    f32 mCc;
-    f32 unk2c;
-    f32 unk30;
-    f32 unk34;
-    f32 unk38;
-    f32 unk3c;
-};
-SIZE_ASSERT(gfdLightViewMatrix_tag, 64);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mAa, 0);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mAb, 4);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mAc, 8);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unkc, 12);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mBa, 16);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mBb, 20);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mBc, 24);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk1c, 28);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mCa, 32);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mCb, 36);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, mCc, 40);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk2c, 44);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk30, 48);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk34, 52);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk38, 56);
-OFFSET_ASSERT(gfdLightViewMatrix_tag, unk3c, 60);
+    f32 mAa; ///< 0x0
+    f32 mAb; ///< 0x4
+    f32 mAc; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 mBa; ///< 0x10
+    f32 mBb; ///< 0x14
+    f32 mBc; ///< 0x18
+    f32 unk1c; ///< 0x1C
+    f32 mCa; ///< 0x20
+    f32 mCb; ///< 0x24
+    f32 mCc; ///< 0x28
+    f32 unk2c; ///< 0x2C
+    f32 unk30; ///< 0x30
+    f32 unk34; ///< 0x34
+    f32 unk38; ///< 0x38
+    f32 unk3c; ///< 0x3C
+} gfdLightViewMatrix;
+SIZE_ASSERT(gfdLightViewMatrix, 64);
+OFFSET_ASSERT(gfdLightViewMatrix, mAa, 0);
+OFFSET_ASSERT(gfdLightViewMatrix, mAb, 4);
+OFFSET_ASSERT(gfdLightViewMatrix, mAc, 8);
+OFFSET_ASSERT(gfdLightViewMatrix, unkc, 12);
+OFFSET_ASSERT(gfdLightViewMatrix, mBa, 16);
+OFFSET_ASSERT(gfdLightViewMatrix, mBb, 20);
+OFFSET_ASSERT(gfdLightViewMatrix, mBc, 24);
+OFFSET_ASSERT(gfdLightViewMatrix, unk1c, 28);
+OFFSET_ASSERT(gfdLightViewMatrix, mCa, 32);
+OFFSET_ASSERT(gfdLightViewMatrix, mCb, 36);
+OFFSET_ASSERT(gfdLightViewMatrix, mCc, 40);
+OFFSET_ASSERT(gfdLightViewMatrix, unk2c, 44);
+OFFSET_ASSERT(gfdLightViewMatrix, unk30, 48);
+OFFSET_ASSERT(gfdLightViewMatrix, unk34, 52);
+OFFSET_ASSERT(gfdLightViewMatrix, unk38, 56);
+OFFSET_ASSERT(gfdLightViewMatrix, unk3c, 60);
 
-struct gfdLight_tag
+/// Size 0xC0.
+typedef struct gfdLight_tag
 {
-    gfdObject_tag object;
-    _VmathPoint3 position;
-    _VmathVector3 direction;
-    gfdRGBAFloat_tag ambient;
-    gfdRGBAFloat_tag diffuse;
-    gfdRGBAFloat_tag specular;
-    gfdLightAttenuation_tag attenuation;
-    s32 flags;
-    s32 type;
-    f32 scale;
-    f32 alpha;
-    gfdReference_tag ref;
-    gfdLight_tag *prev;
-    gfdLight_tag *next;
-    u8 unkb0[16];
-};
-SIZE_ASSERT(gfdLight_tag, 192);
-OFFSET_ASSERT(gfdLight_tag, object, 0);
-OFFSET_ASSERT(gfdLight_tag, position, 32);
-OFFSET_ASSERT(gfdLight_tag, direction, 48);
-OFFSET_ASSERT(gfdLight_tag, ambient, 64);
-OFFSET_ASSERT(gfdLight_tag, diffuse, 80);
-OFFSET_ASSERT(gfdLight_tag, specular, 96);
-OFFSET_ASSERT(gfdLight_tag, attenuation, 112);
-OFFSET_ASSERT(gfdLight_tag, flags, 140);
-OFFSET_ASSERT(gfdLight_tag, type, 144);
-OFFSET_ASSERT(gfdLight_tag, scale, 148);
-OFFSET_ASSERT(gfdLight_tag, alpha, 152);
-OFFSET_ASSERT(gfdLight_tag, ref, 156);
-OFFSET_ASSERT(gfdLight_tag, prev, 160);
-OFFSET_ASSERT(gfdLight_tag, next, 168);
-OFFSET_ASSERT(gfdLight_tag, unkb0, 176);
+    gfdObject object; ///< 0x0
+    _VmathPoint3 position; ///< 0x20
+    _VmathVector3 direction; ///< 0x30
+    gfdRGBAFloat ambient; ///< 0x40
+    gfdRGBAFloat diffuse; ///< 0x50
+    gfdRGBAFloat specular; ///< 0x60
+    gfdLightAttenuation attenuation; ///< 0x70
+    s32 flags; ///< 0x8C
+    s32 type; ///< 0x90
+    f32 scale; ///< 0x94
+    f32 alpha; ///< 0x98
+    gfdReference ref; ///< 0x9C
+    gfdLight *prev; ///< 0xA0
+    gfdLight *next; ///< 0xA8
+    s64 pShadowHead; ///< 0xB0
+    u8 unkb8[8]; ///< 0xB8
+} gfdLight;
+SIZE_ASSERT(gfdLight, 192);
+OFFSET_ASSERT(gfdLight, object, 0);
+OFFSET_ASSERT(gfdLight, position, 32);
+OFFSET_ASSERT(gfdLight, direction, 48);
+OFFSET_ASSERT(gfdLight, ambient, 64);
+OFFSET_ASSERT(gfdLight, diffuse, 80);
+OFFSET_ASSERT(gfdLight, specular, 96);
+OFFSET_ASSERT(gfdLight, attenuation, 112);
+OFFSET_ASSERT(gfdLight, flags, 140);
+OFFSET_ASSERT(gfdLight, type, 144);
+OFFSET_ASSERT(gfdLight, scale, 148);
+OFFSET_ASSERT(gfdLight, alpha, 152);
+OFFSET_ASSERT(gfdLight, ref, 156);
+OFFSET_ASSERT(gfdLight, prev, 160);
+OFFSET_ASSERT(gfdLight, next, 168);
+OFFSET_ASSERT(gfdLight, pShadowHead, 176);
+OFFSET_ASSERT(gfdLight, unkb8, 184);
 
+/// Size 0x20.
 struct gfdMeshLightContainer_t
 {
-    void *array[3];
-    gfdReference_tag ref;
-    u8 unk1c[4];
+    void *array[3]; ///< 0x0
+    gfdReference ref; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
 };
 SIZE_ASSERT(gfdMeshLightContainer_t, 32);
 OFFSET_ASSERT(gfdMeshLightContainer_t, array, 0);
 OFFSET_ASSERT(gfdMeshLightContainer_t, ref, 24);
 OFFSET_ASSERT(gfdMeshLightContainer_t, unk1c, 28);
 
-struct resrcCamInfoMatrix2_tag
+/// Size 0x40.
+typedef struct resrcCamInfoMatrix2_tag
 {
-    s32 m00;
-    s32 m01;
-    s32 m02;
-    s32 m03;
-    s32 m10;
-    s32 m11;
-    s32 m12;
-    s32 m13;
-    s32 m20;
-    s32 m21;
-    s32 m22;
-    s32 m23;
-    s32 m30;
-    s32 m31;
-    s32 m32;
-    s32 m33;
-};
-SIZE_ASSERT(resrcCamInfoMatrix2_tag, 64);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m00, 0);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m01, 4);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m02, 8);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m03, 12);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m10, 16);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m11, 20);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m12, 24);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m13, 28);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m20, 32);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m21, 36);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m22, 40);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m23, 44);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m30, 48);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m31, 52);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m32, 56);
-OFFSET_ASSERT(resrcCamInfoMatrix2_tag, m33, 60);
+    s32 m00; ///< 0x0
+    s32 m01; ///< 0x4
+    s32 m02; ///< 0x8
+    s32 m03; ///< 0xC
+    s32 m10; ///< 0x10
+    s32 m11; ///< 0x14
+    s32 m12; ///< 0x18
+    s32 m13; ///< 0x1C
+    s32 m20; ///< 0x20
+    s32 m21; ///< 0x24
+    s32 m22; ///< 0x28
+    s32 m23; ///< 0x2C
+    s32 m30; ///< 0x30
+    s32 m31; ///< 0x34
+    s32 m32; ///< 0x38
+    s32 m33; ///< 0x3C
+} resrcCamInfoMatrix2;
+SIZE_ASSERT(resrcCamInfoMatrix2, 64);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m00, 0);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m01, 4);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m02, 8);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m03, 12);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m10, 16);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m11, 20);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m12, 24);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m13, 28);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m20, 32);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m21, 36);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m22, 40);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m23, 44);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m30, 48);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m31, 52);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m32, 56);
+OFFSET_ASSERT(resrcCamInfoMatrix2, m33, 60);
 
-struct resrcCamInfoVec3_tag
+/// Size 0xC.
+typedef struct resrcCamInfoVec3_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(resrcCamInfoVec3_tag, 12);
-OFFSET_ASSERT(resrcCamInfoVec3_tag, x, 0);
-OFFSET_ASSERT(resrcCamInfoVec3_tag, y, 4);
-OFFSET_ASSERT(resrcCamInfoVec3_tag, z, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} resrcCamInfoVec3;
+SIZE_ASSERT(resrcCamInfoVec3, 12);
+OFFSET_ASSERT(resrcCamInfoVec3, x, 0);
+OFFSET_ASSERT(resrcCamInfoVec3, y, 4);
+OFFSET_ASSERT(resrcCamInfoVec3, z, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdLight_tag *gfdLightCreate(u32 type);
-void gfdLightSetAmbientFromElems(gfdLight_tag *pLight, f32 r, f32 g, f32 b, f32 a);
-void gfdLightSetDiffuseFromElems(gfdLight_tag *pLight, f32 r, f32 g, f32 b, f32 a);
-void gfdLightSetSpecularFromElems(gfdLight_tag *pLight, f32 r, f32 g, f32 b, f32 a);
-void gfdLightReleaseDelayed(gfdLight_tag *pLight);
-s64 gfdLightRelease(gfdLight_tag *a0);
-gfdLight_tag *gfdLightClone(gfdLight_tag *pSrc);
-s64 gfdLightGetState(gfdLightSlot_tag *a0);
-void gfdLightSetNode(gfdLight_tag *pLight, gfdNode_tag *pNode);
-void gfdLightEnable(gfdLight_tag *pLight, char enable);
-char gfdLightGetEnable(gfdLight_tag *pLight);
-void gfdLightBind(u32 prio, u32 index, gfdLight_tag *pLight);
-__n128 gfdLightCopy(gfdLight_tag *a0, gfdLight_tag *a1);
-void gfdLightUploadConstant(s64 a0, gfdLightConstant_tag *a1);
-void gfdLightSetCulled(gfdLight_tag *pLight, char cull);
-s64 gfdLightSetAmbient(gfdLight_tag *a0, gfdRGBAFloat_tag *a1);
-s64 gfdLightSetDirection_0(gfdLight_tag *a0, _VmathVector3 *a1);
-s64 gfdLightSetDiffuse(gfdLight_tag *a0, gfdRGBAFloat_tag *a1);
-s64 gfdLightSetSpecular(gfdLight_tag *a0, gfdRGBAFloat_tag *a1);
-void gfdLightSetDirectionFromElems(gfdLight_tag *pLight, f32 x, f32 y, f32 z);
-void gfdLightSetRange(gfdLightState_tag *a0, f32 a1);
-void gfdLightSetAlpha(gfdLightObject_tag *a0, f32 a1);
-gfdLight_tag *gfdLightStreamRead(gfdStream_tag *pStream);
-s64 gfdLightStreamWrite(gfdStream_tag *a0, gfdLight_tag *a1);
-void gfdLightInvertMatrix(gfdLightInverseMatrix_tag *a0, gfdLightMatrix_tag *a1);
-void gfdLightMultiplyMatrix(gfdLightInverseMatrix_tag *a0, gfdLightInverseMatrix_tag *a1, gfdLightMatrix_tag *a2);
-void gfdLightMakeShadowMapLiSPSM(f32 *a0, resrcCamInfoMatrix2_tag *a1, f32 *a2, resrcCamInfoVec3_tag *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-f32 gfdLightComputeFrustumCorners(gfdLightFrustumCorners_tag *a0, gfdLightViewMatrix_tag *a1, f32 a2, f32 a3, f32 a4, f32 a5);
-u32 gfdLightAddRef(gfdLight_tag *pLight);
+gfdLight *gfdLightCreate(u32 type);
+void gfdLightSetAmbientFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a);
+void gfdLightSetDiffuseFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a);
+void gfdLightSetSpecularFromElems(gfdLight *pLight, f32 r, f32 g, f32 b, f32 a);
+void gfdLightReleaseDelayed(gfdLight *pLight);
+s64 gfdLightRelease(gfdLight *a0);
+gfdLight *gfdLightClone(gfdLight *pSrc);
+s64 gfdLightGetState(gfdLightSlot *a0);
+void gfdLightSetNode(gfdLight *pLight, gfdNode *pNode);
+void gfdLightEnable(gfdLight *pLight, char enable);
+char gfdLightGetEnable(gfdLight *pLight);
+void gfdLightBind(u32 prio, u32 index, gfdLight *pLight);
+__n128 gfdLightCopy(gfdLight *a0, gfdLight *a1);
+void gfdLightUploadConstant(s64 a0, gfdLightConstant *a1);
+void gfdLightSetCulled(gfdLight *pLight, char cull);
+s64 gfdLightSetAmbient(gfdLight *a0, gfdRGBAFloat *a1);
+s64 gfdLightSetDirection_0(gfdLight *a0, _VmathVector3 *a1);
+s64 gfdLightSetDiffuse(gfdLight *a0, gfdRGBAFloat *a1);
+s64 gfdLightSetSpecular(gfdLight *a0, gfdRGBAFloat *a1);
+void gfdLightSetDirectionFromElems(gfdLight *pLight, f32 x, f32 y, f32 z);
+void gfdLightSetRange(gfdLightState *a0, f32 a1);
+void gfdLightSetAlpha(gfdLightObject *a0, f32 a1);
+gfdLight *gfdLightStreamRead(gfdStream *pStream);
+s64 gfdLightStreamWrite(gfdStream *a0, gfdLight *a1);
+void gfdLightInvertMatrix(gfdLightInverseMatrix *a0, gfdLightMatrix *a1);
+void gfdLightMultiplyMatrix(gfdLightInverseMatrix *a0, gfdLightInverseMatrix *a1, gfdLightMatrix *a2);
+void gfdLightMakeShadowMapLiSPSM(f32 *a0, resrcCamInfoMatrix2 *a1, f32 *a2, resrcCamInfoVec3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+f32 gfdLightComputeFrustumCorners(gfdLightFrustumCorners *a0, gfdLightViewMatrix *a1, f32 a2, f32 a3, f32 a4, f32 a5);
+u32 gfdLightAddRef(gfdLight *pLight);
 gfdMeshLightContainer_t *gfdLightContainerCreate(void);
 s64 gfdLightContainerRelease(gfdMeshLightContainer_t *a0);
-void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLight_tag *pLight);
-gfdLight_tag *gfdLightContainerGet(s64 a0, u32 a1);
-void gfdLightDestroy(gfdLight_tag *pLight);
+void gfdLightContainerSet(gfdMeshLightContainer_t *pContainer, u32 index, gfdLight *pLight);
+gfdLight *gfdLightContainerGet(s64 a0, u32 a1);
+s32 gfdLightContainerAddRef(gfdMeshLightContainer_t *pContainer);
+void gfdLightDestroy(gfdLight *pLight);
 #ifdef __cplusplus
 }
 #endif

@@ -101,5 +101,5 @@ INCLUDE_ASM(fldScript_FLD_MY_PALACE_GET_ITEM); // __int64 fldScript_FLD_MY_PALAC
 INCLUDE_ASM(fldScript_FLD_MY_PALACE_REQ_ANNOUNCE); // __int64 fldScript_FLD_MY_PALACE_REQ_ANNOUNCE()
 INCLUDE_ASM(fldScript_FLD_GET_QR_ID); // __int64 fldScript_FLD_GET_QR_ID()
 INCLUDE_ASM(fldScript_FLD_DISP_QR); // __int64 fldScript_FLD_DISP_QR()
-INCLUDE_ASM(fldMatrix4Multiply); // void fldMatrix4Multiply(fldCameraMatrix_tag *, fldCameraMatrix_tag *, fldHitResult_tag *)
+INCLUDE_ASM(fldMatrix4Multiply); // void fldMatrix4Multiply(fldCameraMatrix *, fldCameraMatrix *, fldHitResult *)
 INCLUDE_ASM(setBattleResult); // void setBattleResult()

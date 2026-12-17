@@ -3,153 +3,118 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 namespace btl { namespace event { 
+/// Size 0xC.
 union CutsceneCmd_Cam_upshot_84_u
 {
-    u8 b[12];
-    s32 w[3];
-    f32 f[3];
+    u8 b[12]; ///< 0x0
+    s32 w[3]; ///< 0x0
+    f32 f[3]; ///< 0x0
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_upshot_84_u, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_84_u, b, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_84_u, w, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_84_u, f, 0);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_upshot_84_u, 12);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_84_u, b, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_84_u, w, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_84_u, f, 0);
 
 namespace btl { namespace event { 
+/// Size 0x1C.
 union CutsceneCmd_Cam_upshot_D4_u
 {
-    u8 b[28];
-    s32 w[7];
-    f32 f[7];
+    u8 b[28]; ///< 0x0
+    s32 w[7]; ///< 0x0
+    f32 f[7]; ///< 0x0
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_upshot_D4_u, 28);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_D4_u, b, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_D4_u, w, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_D4_u, f, 0);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_upshot_D4_u, 28);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_D4_u, b, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_D4_u, w, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot_D4_u, f, 0);
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Cam_upshot_fields
+/// Size 0xF0.
+class CutsceneCmd_Cam_upshot : public CutsceneCmd_Base
 {
-    u8 m_unk8[72];
-    u8 m_spAnimator[32];
-    gfw_Point3 m_posBase;
-    f32 m_fRotBase;
-    btl_event_CutsceneCmd_Cam_upshot_84_u m_Offset;
-    gfw_Matrix4 m_mRot;
-    s32 m_nCameraIdx;
-    btl_event_CutsceneCmd_Cam_upshot_D4_u m_Scale;
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, 232);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_spAnimator, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_posBase, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_fRotBase, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_Offset, 124);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_mRot, 136);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_nCameraIdx, 200);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_fields, m_Scale, 204);
+public:
+    u8 m_spAnimator[32]; ///< 0x50
+    gfw::Point3 m_posBase; ///< 0x70
+    f32 m_fRotBase; ///< 0x80
+    btl::event::CutsceneCmd_Cam_upshot_84_u m_Offset; ///< 0x84
+    gfw::Matrix4 m_mRot; ///< 0x90
+    s32 m_nCameraIdx; ///< 0xD0
+    btl::event::CutsceneCmd_Cam_upshot_D4_u m_Scale; ///< 0xD4
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_upshot
-{
-    btl_event_CutsceneCmd_Cam_upshot_fields fields;
     virtual ~CutsceneCmd_Cam_upshot();
-    static void Read(void*&a1, btl_event_CutsceneDataHeader const*a1_);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a3);
-    virtual void Reset(btl_event_CutsceneCmdPackage*a0);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Cam_upshot();
-    void GetTargetAction(btl_event_CutsceneCmdPackage*a0);
-    void SetCameraData(btl_event_CutsceneCmdPackage*a_pPackage, gfw_Point3 const*a_pvPos, gfw_Point3 const*a_pvLookAt);
+    void GetTargetAction(btl::event::CutsceneCmdPackage *a0);
+    void Run(btl::event::CutsceneCmdPackage *a0, float a3);
+    void SetCameraData(btl::event::CutsceneCmdPackage *a_pPackage, gfw::Point3 const*a_pvPos, gfw::Point3 const*a_pvLookAt);
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_upshot, 240);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_upshot, 240);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_spAnimator, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_posBase, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_fRotBase, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_Offset, 132);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_mRot, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_nCameraIdx, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_upshot, m_Scale, 212);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_upshot_vtbl
+/// Size 0x10.
+typedef struct btlAICommandListNode_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_upshot_vtbl, ReadBaseData, 120);
+    s64 pVtbl; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlAICommandListNode;
+SIZE_ASSERT(btlAICommandListNode, 16);
+OFFSET_ASSERT(btlAICommandListNode, pVtbl, 0);
+OFFSET_ASSERT(btlAICommandListNode, pNext, 8);
 
-struct btlAICommandListNode_tag
+/// Size 0x78.
+typedef struct btlCutsceneCmdCamUpshotHelper_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlAICommandListNode_tag, 16);
-OFFSET_ASSERT(btlAICommandListNode_tag, unk0, 0);
-OFFSET_ASSERT(btlAICommandListNode_tag, pNext, 8);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[40]; ///< 0x8
+    s64 pHead; ///< 0x30
+    s64 pLink; ///< 0x38
+    s64 pPointer; ///< 0x40
+    s64 pData; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 pTail; ///< 0x58
+    s64 pLinkHead; ///< 0x60
+    s64 pNode; ///< 0x68
+    s64 pBase; ///< 0x70
+} btlCutsceneCmdCamUpshotHelper;
+SIZE_ASSERT(btlCutsceneCmdCamUpshotHelper, 120);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pVtbl, 0);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, unk8, 8);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pHead, 48);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pLink, 56);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pPointer, 64);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pData, 72);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, unk50, 80);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pTail, 88);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pLinkHead, 96);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pNode, 104);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper, pBase, 112);
 
-struct btlCutsceneCmdCamUpshotHelper_tag
+/// Size 0x50.
+typedef struct btlCutsceneCmdCamUpshotTarget_tag
 {
-    u8 unk0[48];
-    s64 pHead;
-    s64 pLink;
-    s64 pPointer;
-    s64 pData;
-    u8 unk50[8];
-    s64 pTail;
-    s64 pLinkHead;
-    s64 pNode;
-    s64 pBase;
-};
-SIZE_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, 120);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pHead, 48);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pLink, 56);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pPointer, 64);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pData, 72);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, unk50, 80);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pTail, 88);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pLinkHead, 96);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pNode, 104);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotHelper_tag, pBase, 112);
-
-struct btlCutsceneCmdCamUpshotTarget_tag
-{
-    u8 unk0[64];
-    s64 pNode;
-    s64 value;
-};
-SIZE_ASSERT(btlCutsceneCmdCamUpshotTarget_tag, 80);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget_tag, pNode, 64);
-OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget_tag, value, 72);
+    u8 unk0[8]; ///< 0x0
+    s64 field_8; ///< 0x8
+    u8 unk10[48]; ///< 0x10
+    s64 pNode; ///< 0x40
+    s64 value; ///< 0x48
+} btlCutsceneCmdCamUpshotTarget;
+SIZE_ASSERT(btlCutsceneCmdCamUpshotTarget, 80);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, field_8, 8);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, unk10, 16);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, pNode, 64);
+OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, value, 72);

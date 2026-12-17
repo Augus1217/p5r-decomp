@@ -3,163 +3,217 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpMenuEffectWork_tag
+/// Size 0x84.
+typedef struct cmpMenuEffectWork_tag
 {
-    u8 unk0[28];
-    f32 posX;
-    f32 posY;
-    u8 unk24[96];
-};
-SIZE_ASSERT(cmpMenuEffectWork_tag, 132);
-OFFSET_ASSERT(cmpMenuEffectWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuEffectWork_tag, posX, 28);
-OFFSET_ASSERT(cmpMenuEffectWork_tag, posY, 32);
-OFFSET_ASSERT(cmpMenuEffectWork_tag, unk24, 36);
+    u8 unk0[28]; ///< 0x0
+    f32 posX; ///< 0x1C
+    f32 posY; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 color; ///< 0x28
+    u8 unk2c[44]; ///< 0x2C
+    s16 cellIdx; ///< 0x58
+    u8 unk5a[2]; ///< 0x5A
+    s16 rotX; ///< 0x5C
+    s16 rotY; ///< 0x5E
+    f32 ofsX; ///< 0x60
+    f32 ofsY; ///< 0x64
+    f32 ofsZ; ///< 0x68
+    f32 ofsW; ///< 0x6C
+    s8 flags; ///< 0x70
+    u8 unk71[18]; ///< 0x71
+    s8 flagsEx; ///< 0x83
+} cmpMenuEffectWork;
+SIZE_ASSERT(cmpMenuEffectWork, 132);
+OFFSET_ASSERT(cmpMenuEffectWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuEffectWork, posX, 28);
+OFFSET_ASSERT(cmpMenuEffectWork, posY, 32);
+OFFSET_ASSERT(cmpMenuEffectWork, unk24, 36);
+OFFSET_ASSERT(cmpMenuEffectWork, color, 40);
+OFFSET_ASSERT(cmpMenuEffectWork, unk2c, 44);
+OFFSET_ASSERT(cmpMenuEffectWork, cellIdx, 88);
+OFFSET_ASSERT(cmpMenuEffectWork, unk5a, 90);
+OFFSET_ASSERT(cmpMenuEffectWork, rotX, 92);
+OFFSET_ASSERT(cmpMenuEffectWork, rotY, 94);
+OFFSET_ASSERT(cmpMenuEffectWork, ofsX, 96);
+OFFSET_ASSERT(cmpMenuEffectWork, ofsY, 100);
+OFFSET_ASSERT(cmpMenuEffectWork, ofsZ, 104);
+OFFSET_ASSERT(cmpMenuEffectWork, ofsW, 108);
+OFFSET_ASSERT(cmpMenuEffectWork, flags, 112);
+OFFSET_ASSERT(cmpMenuEffectWork, unk71, 113);
+OFFSET_ASSERT(cmpMenuEffectWork, flagsEx, 131);
 
-struct cmpMenuListTweenWork_tag
+/// Size 0x97B8.
+typedef struct cmpMenuListTweenWork_tag
 {
-    u8 unk0[38496];
-    s16 tweenIndex;
-    u8 unk9662[2];
-    f32 tweenTime;
-    f32 tweenDuration;
-    u8 unk966c[324];
-    s16 curIdx;
-    s16 prevIdx;
-    u8 unk97b4[4];
-};
-SIZE_ASSERT(cmpMenuListTweenWork_tag, 38840);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, tweenIndex, 38496);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, unk9662, 38498);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, tweenTime, 38500);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, tweenDuration, 38504);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, unk966c, 38508);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, curIdx, 38832);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, prevIdx, 38834);
-OFFSET_ASSERT(cmpMenuListTweenWork_tag, unk97b4, 38836);
+    u8 unk0[38496]; ///< 0x0
+    s16 tweenIndex; ///< 0x9660
+    u8 unk9662[2]; ///< 0x9662
+    f32 tweenTime; ///< 0x9664
+    f32 tweenDuration; ///< 0x9668
+    u8 unk966c[324]; ///< 0x966C
+    s16 curIdx; ///< 0x97B0
+    s16 prevIdx; ///< 0x97B2
+    u8 unk97b4[4]; ///< 0x97B4
+} cmpMenuListTweenWork;
+SIZE_ASSERT(cmpMenuListTweenWork, 38840);
+OFFSET_ASSERT(cmpMenuListTweenWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuListTweenWork, tweenIndex, 38496);
+OFFSET_ASSERT(cmpMenuListTweenWork, unk9662, 38498);
+OFFSET_ASSERT(cmpMenuListTweenWork, tweenTime, 38500);
+OFFSET_ASSERT(cmpMenuListTweenWork, tweenDuration, 38504);
+OFFSET_ASSERT(cmpMenuListTweenWork, unk966c, 38508);
+OFFSET_ASSERT(cmpMenuListTweenWork, curIdx, 38832);
+OFFSET_ASSERT(cmpMenuListTweenWork, prevIdx, 38834);
+OFFSET_ASSERT(cmpMenuListTweenWork, unk97b4, 38836);
 
-struct cmpMenuParticleCategoryWork_tag
+/// Size 0x96F0.
+typedef struct cmpMenuParticleCategoryWork_tag
 {
-    u8 unk0[38264];
-    s64 scale;
-    u8 unk9580[360];
-    s16 numUsed;
-    s16 numTotal;
-    u8 unk96ec[4];
-};
-SIZE_ASSERT(cmpMenuParticleCategoryWork_tag, 38640);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, scale, 38264);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, unk9580, 38272);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, numUsed, 38632);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, numTotal, 38634);
-OFFSET_ASSERT(cmpMenuParticleCategoryWork_tag, unk96ec, 38636);
+    u8 unk0[38264]; ///< 0x0
+    s64 scale; ///< 0x9578
+    u8 unk9580[360]; ///< 0x9580
+    s16 numUsed; ///< 0x96E8
+    s16 numTotal; ///< 0x96EA
+    u8 unk96ec[4]; ///< 0x96EC
+} cmpMenuParticleCategoryWork;
+SIZE_ASSERT(cmpMenuParticleCategoryWork, 38640);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, scale, 38264);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, unk9580, 38272);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, numUsed, 38632);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, numTotal, 38634);
+OFFSET_ASSERT(cmpMenuParticleCategoryWork, unk96ec, 38636);
 
-struct cmpMenuParticleItemWork_tag
+/// Size 0x4B328.
+typedef struct cmpMenuParticleItemWork_tag
 {
-    u8 unk0[38832];
-    s16 startIdx;
-    s16 endIdx;
-    u8 unk97b4[269164];
-    s64 unk4b320;
-};
-SIZE_ASSERT(cmpMenuParticleItemWork_tag, 308008);
-OFFSET_ASSERT(cmpMenuParticleItemWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuParticleItemWork_tag, startIdx, 38832);
-OFFSET_ASSERT(cmpMenuParticleItemWork_tag, endIdx, 38834);
-OFFSET_ASSERT(cmpMenuParticleItemWork_tag, unk97b4, 38836);
-OFFSET_ASSERT(cmpMenuParticleItemWork_tag, unk4b320, 308000);
+    u8 unk0[38832]; ///< 0x0
+    s16 startIdx; ///< 0x97B0
+    s16 endIdx; ///< 0x97B2
+    u8 unk97b4[269164]; ///< 0x97B4
+    s64 unk4b320; ///< 0x4B320
+} cmpMenuParticleItemWork;
+SIZE_ASSERT(cmpMenuParticleItemWork, 308008);
+OFFSET_ASSERT(cmpMenuParticleItemWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuParticleItemWork, startIdx, 38832);
+OFFSET_ASSERT(cmpMenuParticleItemWork, endIdx, 38834);
+OFFSET_ASSERT(cmpMenuParticleItemWork, unk97b4, 38836);
+OFFSET_ASSERT(cmpMenuParticleItemWork, unk4b320, 308000);
 
-struct cmpMenuSlideWork_tag
+/// Size 0x18.
+typedef struct cmpMenuQuadVertex_tag
 {
-    u8 unk0[39240];
-    f32 duration;
-    u8 unk994c[4];
-    s32 enabled;
-    u8 unk9954[4];
-};
-SIZE_ASSERT(cmpMenuSlideWork_tag, 39256);
-OFFSET_ASSERT(cmpMenuSlideWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuSlideWork_tag, duration, 39240);
-OFFSET_ASSERT(cmpMenuSlideWork_tag, unk994c, 39244);
-OFFSET_ASSERT(cmpMenuSlideWork_tag, enabled, 39248);
-OFFSET_ASSERT(cmpMenuSlideWork_tag, unk9954, 39252);
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s32 unkc; ///< 0xC
+    s64 unk10; ///< 0x10
+} cmpMenuQuadVertex;
+SIZE_ASSERT(cmpMenuQuadVertex, 24);
+OFFSET_ASSERT(cmpMenuQuadVertex, unk0, 0);
+OFFSET_ASSERT(cmpMenuQuadVertex, unk4, 4);
+OFFSET_ASSERT(cmpMenuQuadVertex, unk8, 8);
+OFFSET_ASSERT(cmpMenuQuadVertex, unkc, 12);
+OFFSET_ASSERT(cmpMenuQuadVertex, unk10, 16);
 
-struct cmpMenuVertexList_tag
+/// Size 0x9958.
+typedef struct cmpMenuSlideWork_tag
 {
-    u8 unk0[8];
-    s64 vertexNum;
-    s64 countFlags;
-    s64 pAlloc;
-};
-SIZE_ASSERT(cmpMenuVertexList_tag, 32);
-OFFSET_ASSERT(cmpMenuVertexList_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuVertexList_tag, vertexNum, 8);
-OFFSET_ASSERT(cmpMenuVertexList_tag, countFlags, 16);
-OFFSET_ASSERT(cmpMenuVertexList_tag, pAlloc, 24);
+    u8 unk0[39240]; ///< 0x0
+    f32 duration; ///< 0x9948
+    u8 unk994c[4]; ///< 0x994C
+    s32 enabled; ///< 0x9950
+    u8 unk9954[4]; ///< 0x9954
+} cmpMenuSlideWork;
+SIZE_ASSERT(cmpMenuSlideWork, 39256);
+OFFSET_ASSERT(cmpMenuSlideWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuSlideWork, duration, 39240);
+OFFSET_ASSERT(cmpMenuSlideWork, unk994c, 39244);
+OFFSET_ASSERT(cmpMenuSlideWork, enabled, 39248);
+OFFSET_ASSERT(cmpMenuSlideWork, unk9954, 39252);
 
-struct fldKeyConfigFactoryParam_tag
+/// Size 0x20.
+typedef struct cmpMenuVertexList_tag
 {
-    u8 unk0[16];
-    s64 pFactory;
-};
-SIZE_ASSERT(fldKeyConfigFactoryParam_tag, 24);
-OFFSET_ASSERT(fldKeyConfigFactoryParam_tag, unk0, 0);
-OFFSET_ASSERT(fldKeyConfigFactoryParam_tag, pFactory, 16);
+    cmpMenuQuadVertex *pVertex; ///< 0x0
+    s64 vertexNum; ///< 0x8
+    s64 countFlags; ///< 0x10
+    s64 pAlloc; ///< 0x18
+} cmpMenuVertexList;
+SIZE_ASSERT(cmpMenuVertexList, 32);
+OFFSET_ASSERT(cmpMenuVertexList, pVertex, 0);
+OFFSET_ASSERT(cmpMenuVertexList, vertexNum, 8);
+OFFSET_ASSERT(cmpMenuVertexList, countFlags, 16);
+OFFSET_ASSERT(cmpMenuVertexList, pAlloc, 24);
 
-struct fldMenuCursorOwnerWork_tag
+/// Size 0x18.
+typedef struct fldKeyConfigFactoryParam_tag
 {
-    u8 unk0[38128];
-    u8 flags;
-    u8 unk94f1[31];
-    s64 pTween;
-    s64 pTweenFrom;
-    s64 pTweenTo;
-};
-SIZE_ASSERT(fldMenuCursorOwnerWork_tag, 38184);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, flags, 38128);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, unk94f1, 38129);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, pTween, 38160);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, pTweenFrom, 38168);
-OFFSET_ASSERT(fldMenuCursorOwnerWork_tag, pTweenTo, 38176);
+    u8 unk0[16]; ///< 0x0
+    s64 pFactory; ///< 0x10
+} fldKeyConfigFactoryParam;
+SIZE_ASSERT(fldKeyConfigFactoryParam, 24);
+OFFSET_ASSERT(fldKeyConfigFactoryParam, unk0, 0);
+OFFSET_ASSERT(fldKeyConfigFactoryParam, pFactory, 16);
 
-struct fldProcKeyConfigFactory_tag
+/// Size 0x9528.
+typedef struct fldMenuCursorOwnerWork_tag
 {
-    fldKeyConfigFactoryParam_tag *pParam;
-};
-SIZE_ASSERT(fldProcKeyConfigFactory_tag, 8);
-OFFSET_ASSERT(fldProcKeyConfigFactory_tag, pParam, 0);
+    u8 unk0[38128]; ///< 0x0
+    u8 flags; ///< 0x94F0
+    u8 unk94f1[31]; ///< 0x94F1
+    s64 pTween; ///< 0x9510
+    s64 pTweenFrom; ///< 0x9518
+    s64 pTweenTo; ///< 0x9520
+} fldMenuCursorOwnerWork;
+SIZE_ASSERT(fldMenuCursorOwnerWork, 38184);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, unk0, 0);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, flags, 38128);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, unk94f1, 38129);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, pTween, 38160);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, pTweenFrom, 38168);
+OFFSET_ASSERT(fldMenuCursorOwnerWork, pTweenTo, 38176);
 
-struct fldProcKeyConfigMenuParam_tag
+/// Size 0x8.
+typedef struct fldProcKeyConfigFactory_tag
 {
-    u8 unk0[8];
-    fldProcKeyConfigFactory_tag *pInputSource;
-    u8 unk10[12];
-    f32 posX;
-    f32 posY;
-    u8 pad_24[4];
-};
-SIZE_ASSERT(fldProcKeyConfigMenuParam_tag, 40);
-OFFSET_ASSERT(fldProcKeyConfigMenuParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcKeyConfigMenuParam_tag, pInputSource, 8);
-OFFSET_ASSERT(fldProcKeyConfigMenuParam_tag, unk10, 16);
-OFFSET_ASSERT(fldProcKeyConfigMenuParam_tag, posX, 28);
-OFFSET_ASSERT(fldProcKeyConfigMenuParam_tag, posY, 32);
+    fldKeyConfigFactoryParam *pParam; ///< 0x0
+} fldProcKeyConfigFactory;
+SIZE_ASSERT(fldProcKeyConfigFactory, 8);
+OFFSET_ASSERT(fldProcKeyConfigFactory, pParam, 0);
+
+/// Size 0x28.
+typedef struct fldProcKeyConfigMenuParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    fldProcKeyConfigFactory *pInputSource; ///< 0x8
+    s64 pConfigList; ///< 0x10
+    u8 unk18[4]; ///< 0x18
+    f32 posX; ///< 0x1C
+    f32 posY; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+} fldProcKeyConfigMenuParam;
+SIZE_ASSERT(fldProcKeyConfigMenuParam, 40);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, unk0, 0);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, pInputSource, 8);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, pConfigList, 16);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, unk18, 24);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, posX, 28);
+OFFSET_ASSERT(fldProcKeyConfigMenuParam, posY, 32);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpMenuCursorTweenUpdate(fldMenuCursorOwnerWork_tag *a0);
-void cmpMenuListTweenUpdate(cmpMenuListTweenWork_tag *a0);
-s64 cmpMenuRotTweenUpdate(cmpMenuEffectWork_tag *a0, f64 a1);
-void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork_tag *a0);
-void cmpMenuEffectDraw(cmpMenuEffectWork_tag *a0, f32 a1, f32 a2, long double a3);
-void cmpMenuPushQuadVertices(f32 a0, f32 a1, f32 a2, s64 a3, cmpMenuVertexList_tag *a4, s32 a5, s64 a6, fldPanelCallbackOwner_tag *a7);
-s64 cmpMenuParticleInitCategory(cmpMenuParticleCategoryWork_tag *a0);
-s64 cmpMenuParticleInitItem(cmpMenuParticleItemWork_tag *a0);
-u32 *fldProcKeyConfigMenuInit(fldProcKeyConfigMenuParam_tag *a0);
+void cmpMenuCursorTweenUpdate(fldMenuCursorOwnerWork *a0);
+void cmpMenuListTweenUpdate(cmpMenuListTweenWork *a0);
+s64 cmpMenuRotTweenUpdate(cmpMenuEffectWork *a0);
+void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork *a0);
+void cmpMenuEffectDraw(cmpMenuEffectWork *a0, f32 a1, f32 a2, long double a3);
+void cmpMenuPushQuadVertices(f32 a0, f32 a1, f32 a2, s64 a3, cmpMenuVertexList *a4, s32 a5);
+s64 cmpMenuParticleInitCategory(cmpMenuParticleCategoryWork *a0);
+s64 cmpMenuParticleInitItem(cmpMenuParticleItemWork *a0);
+u32 *fldProcKeyConfigMenuInit(fldProcKeyConfigMenuParam *a0);
 #ifdef __cplusplus
 }
 #endif

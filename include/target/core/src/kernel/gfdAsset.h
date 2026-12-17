@@ -5,94 +5,103 @@
 #include "app/data/datUnit.h"
 #include "target/core/src/utility/gfdName.h"
 
-struct gfdAssetRecord_tag
+/// Size 0x60.
+typedef struct gfdAssetRecord_tag
 {
-    u8 unk0[36];
-    s32 mode;
-    s32 kind;
-    u8 unk2c[4];
-    s32 name;
-    u8 unk34[4];
-    s64 pTextures;
-    s64 pBuffer;
-    s32 status;
-    u8 unk4c[4];
-    s64 pCache;
-    s64 pNext;
-};
-SIZE_ASSERT(gfdAssetRecord_tag, 96);
-OFFSET_ASSERT(gfdAssetRecord_tag, unk0, 0);
-OFFSET_ASSERT(gfdAssetRecord_tag, mode, 36);
-OFFSET_ASSERT(gfdAssetRecord_tag, kind, 40);
-OFFSET_ASSERT(gfdAssetRecord_tag, unk2c, 44);
-OFFSET_ASSERT(gfdAssetRecord_tag, name, 48);
-OFFSET_ASSERT(gfdAssetRecord_tag, unk34, 52);
-OFFSET_ASSERT(gfdAssetRecord_tag, pTextures, 56);
-OFFSET_ASSERT(gfdAssetRecord_tag, pBuffer, 64);
-OFFSET_ASSERT(gfdAssetRecord_tag, status, 72);
-OFFSET_ASSERT(gfdAssetRecord_tag, unk4c, 76);
-OFFSET_ASSERT(gfdAssetRecord_tag, pCache, 80);
-OFFSET_ASSERT(gfdAssetRecord_tag, pNext, 88);
+    s32 assetId; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    gfdTexture *pTexture; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    s32 mode; ///< 0x24
+    s32 kind; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 name; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pTextures; ///< 0x38
+    s64 pBuffer; ///< 0x40
+    s32 status; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s64 pCache; ///< 0x50
+    s64 pNext; ///< 0x58
+} gfdAssetRecord;
+SIZE_ASSERT(gfdAssetRecord, 96);
+OFFSET_ASSERT(gfdAssetRecord, assetId, 0);
+OFFSET_ASSERT(gfdAssetRecord, unk4, 4);
+OFFSET_ASSERT(gfdAssetRecord, pTexture, 24);
+OFFSET_ASSERT(gfdAssetRecord, unk20, 32);
+OFFSET_ASSERT(gfdAssetRecord, mode, 36);
+OFFSET_ASSERT(gfdAssetRecord, kind, 40);
+OFFSET_ASSERT(gfdAssetRecord, unk2c, 44);
+OFFSET_ASSERT(gfdAssetRecord, name, 48);
+OFFSET_ASSERT(gfdAssetRecord, unk34, 52);
+OFFSET_ASSERT(gfdAssetRecord, pTextures, 56);
+OFFSET_ASSERT(gfdAssetRecord, pBuffer, 64);
+OFFSET_ASSERT(gfdAssetRecord, status, 72);
+OFFSET_ASSERT(gfdAssetRecord, unk4c, 76);
+OFFSET_ASSERT(gfdAssetRecord, pCache, 80);
+OFFSET_ASSERT(gfdAssetRecord, pNext, 88);
 
+/// Size 0x20.
 struct gfdAsset_FB59B0_ret_t
 {
-    u8 unk0[24];
-    s64 pParam;
+    u8 unk0[24]; ///< 0x0
+    s64 pParam; ///< 0x18
 };
 SIZE_ASSERT(gfdAsset_FB59B0_ret_t, 32);
 OFFSET_ASSERT(gfdAsset_FB59B0_ret_t, unk0, 0);
 OFFSET_ASSERT(gfdAsset_FB59B0_ret_t, pParam, 24);
 
-struct gfdAsset_tag
+/// Size 0x60.
+typedef struct gfdAsset_tag
 {
-    s32 type;
-    u8 unk4[4];
-    void *data;
-    s32 size;
-    u8 unk14[4];
-    void *handle;
-    s32 dirty;
-    s32 access;
-    s32 attribute;
-    u8 unk2c[4];
-    gfdName_tag name;
-    s32 length;
-    gfdReference_tag ref;
-    gfdAsset_tag *prev;
-    gfdAsset_tag *next;
-};
-SIZE_ASSERT(gfdAsset_tag, 96);
-OFFSET_ASSERT(gfdAsset_tag, type, 0);
-OFFSET_ASSERT(gfdAsset_tag, unk4, 4);
-OFFSET_ASSERT(gfdAsset_tag, data, 8);
-OFFSET_ASSERT(gfdAsset_tag, size, 16);
-OFFSET_ASSERT(gfdAsset_tag, unk14, 20);
-OFFSET_ASSERT(gfdAsset_tag, handle, 24);
-OFFSET_ASSERT(gfdAsset_tag, dirty, 32);
-OFFSET_ASSERT(gfdAsset_tag, access, 36);
-OFFSET_ASSERT(gfdAsset_tag, attribute, 40);
-OFFSET_ASSERT(gfdAsset_tag, unk2c, 44);
-OFFSET_ASSERT(gfdAsset_tag, name, 48);
-OFFSET_ASSERT(gfdAsset_tag, length, 72);
-OFFSET_ASSERT(gfdAsset_tag, ref, 76);
-OFFSET_ASSERT(gfdAsset_tag, prev, 80);
-OFFSET_ASSERT(gfdAsset_tag, next, 88);
+    s32 type; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    void *data; ///< 0x8
+    s32 size; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    void *handle; ///< 0x18
+    s32 dirty; ///< 0x20
+    s32 access; ///< 0x24
+    s32 attribute; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    gfdName name; ///< 0x30
+    s32 length; ///< 0x48
+    gfdReference ref; ///< 0x4C
+    gfdAsset *prev; ///< 0x50
+    gfdAsset *next; ///< 0x58
+} gfdAsset;
+SIZE_ASSERT(gfdAsset, 96);
+OFFSET_ASSERT(gfdAsset, type, 0);
+OFFSET_ASSERT(gfdAsset, unk4, 4);
+OFFSET_ASSERT(gfdAsset, data, 8);
+OFFSET_ASSERT(gfdAsset, size, 16);
+OFFSET_ASSERT(gfdAsset, unk14, 20);
+OFFSET_ASSERT(gfdAsset, handle, 24);
+OFFSET_ASSERT(gfdAsset, dirty, 32);
+OFFSET_ASSERT(gfdAsset, access, 36);
+OFFSET_ASSERT(gfdAsset, attribute, 40);
+OFFSET_ASSERT(gfdAsset, unk2c, 44);
+OFFSET_ASSERT(gfdAsset, name, 48);
+OFFSET_ASSERT(gfdAsset, length, 72);
+OFFSET_ASSERT(gfdAsset, ref, 76);
+OFFSET_ASSERT(gfdAsset, prev, 80);
+OFFSET_ASSERT(gfdAsset, next, 88);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 u32 *gfdAssetRecordNew(s32 a0, char *a1, s64 a2, u32 a3);
-gfdAssetRecord_tag *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode);
-s64 gfdAssetReleaseDelayed(gfdAsset_tag *asset);
-s64 gfdAssetReleaseInside(gfdAsset_tag *a1, u32 a1_);
-void gfdAssetRelease(gfdAsset_tag *pAsset);
+gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode);
+s64 gfdAssetReleaseDelayed(gfdAsset *asset);
+s64 gfdAssetReleaseInside(gfdAsset *a1, u32 a1_);
+void gfdAssetRelease(gfdAsset *pAsset);
 gfdAsset_FB59B0_ret_t *gfdAssetFindByName(s64 a1);
-gfdAssetRecord_tag *gfdAssetFindByNameRef(const char *name);
-gfdAsset_tag *gfdAssetStreamRead(gfdStream_tag *a0);
-s64 gfdAssetStreamWrite(gfdStream_tag *a0, gfdAsset_tag *a1);
-void *gfdAssetCloneHandle(gfdAsset_tag *pAsset);
-u32 *gfdAssetReleaseHandle(gfdAsset_tag *result, s64 a1);
-void gfdAssetRecordDestroy(gfdName_tag *record);
+gfdAssetRecord *gfdAssetFindByNameRef(const char *name);
+gfdAsset *gfdAssetStreamRead(gfdStream *a0);
+s64 gfdAssetStreamWrite(gfdStream *a0, gfdAsset *a1);
+void *gfdAssetCloneHandle(gfdAsset *pAsset);
+u32 *gfdAssetReleaseHandle(gfdAsset *result, s64 a1);
+void gfdAssetRecordDestroy(gfdName *record);
 #ifdef __cplusplus
 }
 #endif

@@ -3,142 +3,146 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtAttachInitCommand_tag
+/// Size 0x40.
+typedef struct evtAttachInitCommand_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtAttachInitCommand_tag, 64);
-OFFSET_ASSERT(evtAttachInitCommand_tag, unk0, 0);
-OFFSET_ASSERT(evtAttachInitCommand_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtAttachInitCommand;
+SIZE_ASSERT(evtAttachInitCommand, 64);
+OFFSET_ASSERT(evtAttachInitCommand, unk0, 0);
+OFFSET_ASSERT(evtAttachInitCommand, pData, 56);
 
-struct evtMatrixOperand_tag
+/// Size 0x40.
+typedef struct evtMatrixOperand_tag
 {
-    u8 unk0[4];
-    f32 aX;
-    f32 aY;
-    f32 aZ;
-    f32 bX;
-    f32 bY;
-    f32 bZ;
-    f32 bW;
-    f32 cX;
-    f32 cY;
-    f32 cZ;
-    f32 cW;
-    f32 dX;
-    f32 dY;
-    f32 dZ;
-    f32 dW;
-};
-SIZE_ASSERT(evtMatrixOperand_tag, 64);
-OFFSET_ASSERT(evtMatrixOperand_tag, unk0, 0);
-OFFSET_ASSERT(evtMatrixOperand_tag, aX, 4);
-OFFSET_ASSERT(evtMatrixOperand_tag, aY, 8);
-OFFSET_ASSERT(evtMatrixOperand_tag, aZ, 12);
-OFFSET_ASSERT(evtMatrixOperand_tag, bX, 16);
-OFFSET_ASSERT(evtMatrixOperand_tag, bY, 20);
-OFFSET_ASSERT(evtMatrixOperand_tag, bZ, 24);
-OFFSET_ASSERT(evtMatrixOperand_tag, bW, 28);
-OFFSET_ASSERT(evtMatrixOperand_tag, cX, 32);
-OFFSET_ASSERT(evtMatrixOperand_tag, cY, 36);
-OFFSET_ASSERT(evtMatrixOperand_tag, cZ, 40);
-OFFSET_ASSERT(evtMatrixOperand_tag, cW, 44);
-OFFSET_ASSERT(evtMatrixOperand_tag, dX, 48);
-OFFSET_ASSERT(evtMatrixOperand_tag, dY, 52);
-OFFSET_ASSERT(evtMatrixOperand_tag, dZ, 56);
-OFFSET_ASSERT(evtMatrixOperand_tag, dW, 60);
+    f32 aW; ///< 0x0
+    f32 aX; ///< 0x4
+    f32 aY; ///< 0x8
+    f32 aZ; ///< 0xC
+    f32 bX; ///< 0x10
+    f32 bY; ///< 0x14
+    f32 bZ; ///< 0x18
+    f32 bW; ///< 0x1C
+    f32 cX; ///< 0x20
+    f32 cY; ///< 0x24
+    f32 cZ; ///< 0x28
+    f32 cW; ///< 0x2C
+    f32 dX; ///< 0x30
+    f32 dY; ///< 0x34
+    f32 dZ; ///< 0x38
+    f32 dW; ///< 0x3C
+} evtMatrixOperand;
+SIZE_ASSERT(evtMatrixOperand, 64);
+OFFSET_ASSERT(evtMatrixOperand, aW, 0);
+OFFSET_ASSERT(evtMatrixOperand, aX, 4);
+OFFSET_ASSERT(evtMatrixOperand, aY, 8);
+OFFSET_ASSERT(evtMatrixOperand, aZ, 12);
+OFFSET_ASSERT(evtMatrixOperand, bX, 16);
+OFFSET_ASSERT(evtMatrixOperand, bY, 20);
+OFFSET_ASSERT(evtMatrixOperand, bZ, 24);
+OFFSET_ASSERT(evtMatrixOperand, bW, 28);
+OFFSET_ASSERT(evtMatrixOperand, cX, 32);
+OFFSET_ASSERT(evtMatrixOperand, cY, 36);
+OFFSET_ASSERT(evtMatrixOperand, cZ, 40);
+OFFSET_ASSERT(evtMatrixOperand, cW, 44);
+OFFSET_ASSERT(evtMatrixOperand, dX, 48);
+OFFSET_ASSERT(evtMatrixOperand, dY, 52);
+OFFSET_ASSERT(evtMatrixOperand, dZ, 56);
+OFFSET_ASSERT(evtMatrixOperand, dW, 60);
 
-struct evtMatrix_tag
+/// Size 0x40.
+typedef struct evtMatrix_tag
 {
-    f32 aX;
-    f32 aY;
-    f32 aZ;
-    f32 aW;
-    f32 bX;
-    f32 bY;
-    f32 bZ;
-    f32 bW;
-    f32 cX;
-    f32 cY;
-    f32 cZ;
-    f32 cW;
-    f32 dX;
-    f32 dY;
-    f32 dZ;
-    f32 dW;
-};
-SIZE_ASSERT(evtMatrix_tag, 64);
-OFFSET_ASSERT(evtMatrix_tag, aX, 0);
-OFFSET_ASSERT(evtMatrix_tag, aY, 4);
-OFFSET_ASSERT(evtMatrix_tag, aZ, 8);
-OFFSET_ASSERT(evtMatrix_tag, aW, 12);
-OFFSET_ASSERT(evtMatrix_tag, bX, 16);
-OFFSET_ASSERT(evtMatrix_tag, bY, 20);
-OFFSET_ASSERT(evtMatrix_tag, bZ, 24);
-OFFSET_ASSERT(evtMatrix_tag, bW, 28);
-OFFSET_ASSERT(evtMatrix_tag, cX, 32);
-OFFSET_ASSERT(evtMatrix_tag, cY, 36);
-OFFSET_ASSERT(evtMatrix_tag, cZ, 40);
-OFFSET_ASSERT(evtMatrix_tag, cW, 44);
-OFFSET_ASSERT(evtMatrix_tag, dX, 48);
-OFFSET_ASSERT(evtMatrix_tag, dY, 52);
-OFFSET_ASSERT(evtMatrix_tag, dZ, 56);
-OFFSET_ASSERT(evtMatrix_tag, dW, 60);
+    f32 aX; ///< 0x0
+    f32 aY; ///< 0x4
+    f32 aZ; ///< 0x8
+    f32 aW; ///< 0xC
+    f32 bX; ///< 0x10
+    f32 bY; ///< 0x14
+    f32 bZ; ///< 0x18
+    f32 bW; ///< 0x1C
+    f32 cX; ///< 0x20
+    f32 cY; ///< 0x24
+    f32 cZ; ///< 0x28
+    f32 cW; ///< 0x2C
+    f32 dX; ///< 0x30
+    f32 dY; ///< 0x34
+    f32 dZ; ///< 0x38
+    f32 dW; ///< 0x3C
+} evtMatrix;
+SIZE_ASSERT(evtMatrix, 64);
+OFFSET_ASSERT(evtMatrix, aX, 0);
+OFFSET_ASSERT(evtMatrix, aY, 4);
+OFFSET_ASSERT(evtMatrix, aZ, 8);
+OFFSET_ASSERT(evtMatrix, aW, 12);
+OFFSET_ASSERT(evtMatrix, bX, 16);
+OFFSET_ASSERT(evtMatrix, bY, 20);
+OFFSET_ASSERT(evtMatrix, bZ, 24);
+OFFSET_ASSERT(evtMatrix, bW, 28);
+OFFSET_ASSERT(evtMatrix, cX, 32);
+OFFSET_ASSERT(evtMatrix, cY, 36);
+OFFSET_ASSERT(evtMatrix, cZ, 40);
+OFFSET_ASSERT(evtMatrix, cW, 44);
+OFFSET_ASSERT(evtMatrix, dX, 48);
+OFFSET_ASSERT(evtMatrix, dY, 52);
+OFFSET_ASSERT(evtMatrix, dZ, 56);
+OFFSET_ASSERT(evtMatrix, dW, 60);
 
-struct evtNodeMatrix_tag
+/// Size 0xD0.
+typedef struct evtNodeMatrix_tag
 {
-    s64 pNode;
-    u8 unk8[8];
-    s32 xAxisX;
-    s32 xAxisY;
-    s32 xAxisZ;
-    s32 xAxisW;
-    s32 yAxisX;
-    s32 yAxisY;
-    s32 yAxisZ;
-    s32 yAxisW;
-    s32 zAxisX;
-    s32 zAxisY;
-    s32 zAxisZ;
-    s32 zAxisW;
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    s32 posW;
-    u8 unk50[64];
-    f32 ofsX;
-    f32 ofsY;
-    f32 ofsZ;
-    u8 unk9c[48];
-    u8 valid;
-    u8 pad_cd[3];
-};
-SIZE_ASSERT(evtNodeMatrix_tag, 208);
-OFFSET_ASSERT(evtNodeMatrix_tag, pNode, 0);
-OFFSET_ASSERT(evtNodeMatrix_tag, unk8, 8);
-OFFSET_ASSERT(evtNodeMatrix_tag, xAxisX, 16);
-OFFSET_ASSERT(evtNodeMatrix_tag, xAxisY, 20);
-OFFSET_ASSERT(evtNodeMatrix_tag, xAxisZ, 24);
-OFFSET_ASSERT(evtNodeMatrix_tag, xAxisW, 28);
-OFFSET_ASSERT(evtNodeMatrix_tag, yAxisX, 32);
-OFFSET_ASSERT(evtNodeMatrix_tag, yAxisY, 36);
-OFFSET_ASSERT(evtNodeMatrix_tag, yAxisZ, 40);
-OFFSET_ASSERT(evtNodeMatrix_tag, yAxisW, 44);
-OFFSET_ASSERT(evtNodeMatrix_tag, zAxisX, 48);
-OFFSET_ASSERT(evtNodeMatrix_tag, zAxisY, 52);
-OFFSET_ASSERT(evtNodeMatrix_tag, zAxisZ, 56);
-OFFSET_ASSERT(evtNodeMatrix_tag, zAxisW, 60);
-OFFSET_ASSERT(evtNodeMatrix_tag, posX, 64);
-OFFSET_ASSERT(evtNodeMatrix_tag, posY, 68);
-OFFSET_ASSERT(evtNodeMatrix_tag, posZ, 72);
-OFFSET_ASSERT(evtNodeMatrix_tag, posW, 76);
-OFFSET_ASSERT(evtNodeMatrix_tag, unk50, 80);
-OFFSET_ASSERT(evtNodeMatrix_tag, ofsX, 144);
-OFFSET_ASSERT(evtNodeMatrix_tag, ofsY, 148);
-OFFSET_ASSERT(evtNodeMatrix_tag, ofsZ, 152);
-OFFSET_ASSERT(evtNodeMatrix_tag, unk9c, 156);
-OFFSET_ASSERT(evtNodeMatrix_tag, valid, 204);
+    s64 pNode; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 xAxisX; ///< 0x10
+    s32 xAxisY; ///< 0x14
+    s32 xAxisZ; ///< 0x18
+    s32 xAxisW; ///< 0x1C
+    s32 yAxisX; ///< 0x20
+    s32 yAxisY; ///< 0x24
+    s32 yAxisZ; ///< 0x28
+    s32 yAxisW; ///< 0x2C
+    s32 zAxisX; ///< 0x30
+    s32 zAxisY; ///< 0x34
+    s32 zAxisZ; ///< 0x38
+    s32 zAxisW; ///< 0x3C
+    s32 posX; ///< 0x40
+    s32 posY; ///< 0x44
+    s32 posZ; ///< 0x48
+    s32 posW; ///< 0x4C
+    u8 unk50[64]; ///< 0x50
+    f32 ofsX; ///< 0x90
+    f32 ofsY; ///< 0x94
+    f32 ofsZ; ///< 0x98
+    u8 unk9c[48]; ///< 0x9C
+    u8 valid; ///< 0xCC
+    u8 pad_cd[3]; ///< 0xCD
+} evtNodeMatrix;
+SIZE_ASSERT(evtNodeMatrix, 208);
+OFFSET_ASSERT(evtNodeMatrix, pNode, 0);
+OFFSET_ASSERT(evtNodeMatrix, unk8, 8);
+OFFSET_ASSERT(evtNodeMatrix, xAxisX, 16);
+OFFSET_ASSERT(evtNodeMatrix, xAxisY, 20);
+OFFSET_ASSERT(evtNodeMatrix, xAxisZ, 24);
+OFFSET_ASSERT(evtNodeMatrix, xAxisW, 28);
+OFFSET_ASSERT(evtNodeMatrix, yAxisX, 32);
+OFFSET_ASSERT(evtNodeMatrix, yAxisY, 36);
+OFFSET_ASSERT(evtNodeMatrix, yAxisZ, 40);
+OFFSET_ASSERT(evtNodeMatrix, yAxisW, 44);
+OFFSET_ASSERT(evtNodeMatrix, zAxisX, 48);
+OFFSET_ASSERT(evtNodeMatrix, zAxisY, 52);
+OFFSET_ASSERT(evtNodeMatrix, zAxisZ, 56);
+OFFSET_ASSERT(evtNodeMatrix, zAxisW, 60);
+OFFSET_ASSERT(evtNodeMatrix, posX, 64);
+OFFSET_ASSERT(evtNodeMatrix, posY, 68);
+OFFSET_ASSERT(evtNodeMatrix, posZ, 72);
+OFFSET_ASSERT(evtNodeMatrix, posW, 76);
+OFFSET_ASSERT(evtNodeMatrix, unk50, 80);
+OFFSET_ASSERT(evtNodeMatrix, ofsX, 144);
+OFFSET_ASSERT(evtNodeMatrix, ofsY, 148);
+OFFSET_ASSERT(evtNodeMatrix, ofsZ, 152);
+OFFSET_ASSERT(evtNodeMatrix, unk9c, 156);
+OFFSET_ASSERT(evtNodeMatrix, valid, 204);
 
 #ifdef __cplusplus
 extern "C" {
@@ -148,9 +152,9 @@ void evtFileParamOutput_MODEL_LOOKAWAY(void *a_pBuffer, evtFileCommandData_s *a_
 char evtCommandRequest_MODEL_LOOKAWAY(evtCommandWork_s *work);
 u32 evtCommandUpdate_MODEL_LOOKAWAY(evtCommandWork_s *work);
 void evtNoop(s64 a0);
-f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix_tag *a1);
-void evtMatrixMultiply(evtMatrix_tag *a0, evtMatrix_tag *a1, evtMatrixOperand_tag *a2);
-s64 evtAttachInit(s64 a0, evtAttachInitCommand_tag *a1);
+f32 evtNodeGetMatrix(s64 a0, evtNodeMatrix *a1);
+void evtMatrixMultiply(evtMatrix *a0, evtMatrix *a1, evtMatrixOperand *a2);
+s64 evtAttachInit(s64 a0, evtAttachInitCommand *a1);
 #ifdef __cplusplus
 }
 #endif

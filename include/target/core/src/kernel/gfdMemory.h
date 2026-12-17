@@ -3,40 +3,63 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcCmrData_tag
+/// Size 0x8.
+typedef struct appResrcCmrData_tag
 {
-    u8 header[4];
-    s32 version;
-};
-SIZE_ASSERT(appResrcCmrData_tag, 8);
-OFFSET_ASSERT(appResrcCmrData_tag, header, 0);
-OFFSET_ASSERT(appResrcCmrData_tag, version, 4);
+    u8 header[4]; ///< 0x0
+    s32 version; ///< 0x4
+} appResrcCmrData;
+SIZE_ASSERT(appResrcCmrData, 8);
+OFFSET_ASSERT(appResrcCmrData, header, 0);
+OFFSET_ASSERT(appResrcCmrData, version, 4);
 
+/// Size 0x58.
 struct gfdChipAllocCore_ret_t
 {
-    gfdChipAllocCore_ret_t_0_t *pAsset;
-    gfdChipAllocCore_ret_t_8_t *pHandle;
-    s64 refCount;
-    u8 unk18[8];
-    s32 mode;
-    u8 unk24[48];
-    s32 state;
+    gfdChipAllocCore_ret_t_0_t *pAsset; ///< 0x0
+    gfdChipAllocCore_ret_t_8_t *pHandle; ///< 0x8
+    s64 refCount; ///< 0x10
+    u8 unk18[4]; ///< 0x18
+    s32 kind; ///< 0x1C
+    s32 mode; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s32 maxVal; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pObject; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s32 typeId; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s16 stride; ///< 0x50
+    s8 level; ///< 0x52
+    u8 unk53[1]; ///< 0x53
+    s32 state; ///< 0x54
 };
 SIZE_ASSERT(gfdChipAllocCore_ret_t, 88);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, pAsset, 0);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, pHandle, 8);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, refCount, 16);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk18, 24);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, kind, 28);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, mode, 32);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk24, 36);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, maxVal, 48);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk34, 52);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, pObject, 56);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk40, 64);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, typeId, 72);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk4c, 76);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, stride, 80);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, level, 82);
+OFFSET_ASSERT(gfdChipAllocCore_ret_t, unk53, 83);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t, state, 84);
 
+/// Size 0x80.
 struct gfdChipAllocCore_ret_t_0_t
 {
-    u8 unk0[8];
-    s64 pAsset;
-    u8 unk10[104];
-    s64 unk78;
+    u8 unk0[8]; ///< 0x0
+    s64 pAsset; ///< 0x8
+    u8 unk10[104]; ///< 0x10
+    s64 unk78; ///< 0x78
 };
 SIZE_ASSERT(gfdChipAllocCore_ret_t_0_t, 128);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t_0_t, unk0, 0);
@@ -44,70 +67,87 @@ OFFSET_ASSERT(gfdChipAllocCore_ret_t_0_t, pAsset, 8);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t_0_t, unk10, 16);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t_0_t, unk78, 120);
 
+/// Size 0x40.
 struct gfdChipAllocCore_ret_t_8_t
 {
-    u8 unk0[56];
-    s64 unk38;
+    u8 unk0[56]; ///< 0x0
+    s64 unk38; ///< 0x38
 };
 SIZE_ASSERT(gfdChipAllocCore_ret_t_8_t, 64);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t_8_t, unk0, 0);
 OFFSET_ASSERT(gfdChipAllocCore_ret_t_8_t, unk38, 56);
 
+/// Size 0x470.
 struct sub_FB7DE0_ret_t
 {
-    u8 unk0[1132];
-    s32 unk46c;
+    s64 pData; ///< 0x0
+    u8 unk8[1124]; ///< 0x8
+    s32 unk46c; ///< 0x46C
 };
 SIZE_ASSERT(sub_FB7DE0_ret_t, 1136);
-OFFSET_ASSERT(sub_FB7DE0_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_FB7DE0_ret_t, pData, 0);
+OFFSET_ASSERT(sub_FB7DE0_ret_t, unk8, 8);
 OFFSET_ASSERT(sub_FB7DE0_ret_t, unk46c, 1132);
 
+/// Size 0x3E60.
 struct sub_FB7E00_ret_t
 {
-    appResrcCmrData_tag *pCmrData;
-    sub_FB7E00_ret_t_8_t *pDataPtr;
-    u8 unk10[8];
-    sub_FB7E00_ret_t_18_t *pCacheInfo;
-    sub_FB7E00_ret_t_20_t *pCacheRes;
-    sub_FB7E00_ret_t_28_t *pSetup;
-    s32 listHead;
-    f32 unk34;
-    f32 unk38;
-    u8 unk3c[12];
-    f32 unk48;
-    u8 unk4c[4];
-    sub_FB7E00_ret_t_50_t *pMemInfo;
-    f32 unk58;
-    f32 unk5c;
-    sub_FB7E00_ret_t_60_t *pVertex;
-    u8 unk68[8];
-    sub_FB7E00_ret_t_70_t *unk70;
-    u8 unk78[12];
-    u8 enabled;
-    u8 unk85[67];
-    sub_FB7E00_ret_t_C8_t *randVal;
-    u8 unkd0[56];
-    s64 unk108;
-    u8 unk110[44];
-    u8 isVisible;
-    u8 unk13d[3];
-    s64 pList;
-    u8 unk148[160];
-    s64 pHiz;
-    u8 unk1f0[1008];
-    s64 pResrc;
-    u8 unk5e8[3628];
-    s16 flags;
-    u8 unk1416[9778];
-    s64 pTask;
-    u8 unk3a50[1032];
-    s32 extraNum;
-    u8 pad_3e5c[4];
+    appResrcCmrData *pCmrData; ///< 0x0
+    sub_FB7E00_ret_t_8_t *pDataPtr; ///< 0x8
+    u8 unk10[2]; ///< 0x10
+    s16 codeA; ///< 0x12
+    u8 unk14[2]; ///< 0x14
+    s16 codeB; ///< 0x16
+    sub_FB7E00_ret_t_18_t *pCacheInfo; ///< 0x18
+    sub_FB7E00_ret_t_20_t *pCacheRes; ///< 0x20
+    sub_FB7E00_ret_t_28_t *pSetup; ///< 0x28
+    s32 listHead; ///< 0x30
+    f32 unk34; ///< 0x34
+    f32 unk38; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    s64 pPcdHandle; ///< 0x40
+    f32 unk48; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    sub_FB7E00_ret_t_50_t *pMemInfo; ///< 0x50
+    f32 unk58; ///< 0x58
+    f32 unk5c; ///< 0x5C
+    sub_FB7E00_ret_t_60_t *pVertex; ///< 0x60
+    u8 unk68[8]; ///< 0x68
+    sub_FB7E00_ret_t_70_t *unk70; ///< 0x70
+    u8 unk78[12]; ///< 0x78
+    u8 enabled; ///< 0x84
+    u8 unk85[45]; ///< 0x85
+    s16 hitType; ///< 0xB2
+    s32 hitIndex; ///< 0xB4
+    s64 hitData; ///< 0xB8
+    u8 unkc0[8]; ///< 0xC0
+    sub_FB7E00_ret_t_C8_t *randVal; ///< 0xC8
+    u8 unkd0[56]; ///< 0xD0
+    s64 unk108; ///< 0x108
+    u8 unk110[44]; ///< 0x110
+    u8 isVisible; ///< 0x13C
+    u8 unk13d[3]; ///< 0x13D
+    s64 pList; ///< 0x140
+    s64 pOwner; ///< 0x148
+    u8 unk150[152]; ///< 0x150
+    s64 pHiz; ///< 0x1E8
+    u8 unk1f0[1008]; ///< 0x1F0
+    s64 pResrc; ///< 0x5E0
+    u8 unk5e8[3628]; ///< 0x5E8
+    s16 flags; ///< 0x1414
+    u8 unk1416[9778]; ///< 0x1416
+    s64 pTask; ///< 0x3A48
+    u8 unk3a50[1032]; ///< 0x3A50
+    s32 extraNum; ///< 0x3E58
+    u8 pad_3e5c[4]; ///< 0x3E5C
 };
 SIZE_ASSERT(sub_FB7E00_ret_t, 15968);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCmrData, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pDataPtr, 8);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk10, 16);
+OFFSET_ASSERT(sub_FB7E00_ret_t, codeA, 18);
+OFFSET_ASSERT(sub_FB7E00_ret_t, unk14, 20);
+OFFSET_ASSERT(sub_FB7E00_ret_t, codeB, 22);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCacheInfo, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pCacheRes, 32);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pSetup, 40);
@@ -115,6 +155,7 @@ OFFSET_ASSERT(sub_FB7E00_ret_t, listHead, 48);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk34, 52);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk38, 56);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk3c, 60);
+OFFSET_ASSERT(sub_FB7E00_ret_t, pPcdHandle, 64);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk48, 72);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk4c, 76);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pMemInfo, 80);
@@ -126,6 +167,10 @@ OFFSET_ASSERT(sub_FB7E00_ret_t, unk70, 112);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk78, 120);
 OFFSET_ASSERT(sub_FB7E00_ret_t, enabled, 132);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk85, 133);
+OFFSET_ASSERT(sub_FB7E00_ret_t, hitType, 178);
+OFFSET_ASSERT(sub_FB7E00_ret_t, hitIndex, 180);
+OFFSET_ASSERT(sub_FB7E00_ret_t, hitData, 184);
+OFFSET_ASSERT(sub_FB7E00_ret_t, unkc0, 192);
 OFFSET_ASSERT(sub_FB7E00_ret_t, randVal, 200);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unkd0, 208);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk108, 264);
@@ -133,7 +178,8 @@ OFFSET_ASSERT(sub_FB7E00_ret_t, unk110, 272);
 OFFSET_ASSERT(sub_FB7E00_ret_t, isVisible, 316);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk13d, 317);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pList, 320);
-OFFSET_ASSERT(sub_FB7E00_ret_t, unk148, 328);
+OFFSET_ASSERT(sub_FB7E00_ret_t, pOwner, 328);
+OFFSET_ASSERT(sub_FB7E00_ret_t, unk150, 336);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pHiz, 488);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk1f0, 496);
 OFFSET_ASSERT(sub_FB7E00_ret_t, pResrc, 1504);
@@ -144,21 +190,23 @@ OFFSET_ASSERT(sub_FB7E00_ret_t, pTask, 14920);
 OFFSET_ASSERT(sub_FB7E00_ret_t, unk3a50, 14928);
 OFFSET_ASSERT(sub_FB7E00_ret_t, extraNum, 15960);
 
+/// Size 0x18.
 struct sub_FB7E00_ret_t_18_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_18_t, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_18_t, unk0, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t_18_t, unk10, 16);
 
+/// Size 0x58.
 struct sub_FB7E00_ret_t_20_t
 {
-    u8 unk0[16];
-    s64 unk10;
-    u8 unk18[56];
-    sub_FB7E00_ret_t_20_t_50_t *unk50;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+    u8 unk18[56]; ///< 0x18
+    sub_FB7E00_ret_t_20_t_50_t *unk50; ///< 0x50
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_20_t, 88);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t, unk0, 0);
@@ -166,66 +214,72 @@ OFFSET_ASSERT(sub_FB7E00_ret_t_20_t, unk10, 16);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t, unk18, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t, unk50, 80);
 
+/// Size 0x8.
 struct sub_FB7E00_ret_t_20_t_50_t
 {
-    sub_FB7E00_ret_t_20_t_50_t_0_t *unk0;
+    sub_FB7E00_ret_t_20_t_50_t_0_t *unk0; ///< 0x0
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_20_t_50_t, 8);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t_50_t, unk0, 0);
 
+/// Size 0x18.
 struct sub_FB7E00_ret_t_20_t_50_t_0_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_20_t_50_t_0_t, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t_50_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t_20_t_50_t_0_t, unk10, 16);
 
+/// Size 0x18.
 struct sub_FB7E00_ret_t_28_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_28_t, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_28_t, unk0, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t_28_t, unk10, 16);
 
+/// Size 0x8.
 struct sub_FB7E00_ret_t_50_t
 {
-    sub_FB7E00_ret_t_50_t_0_t *unk0;
+    sub_FB7E00_ret_t_50_t_0_t *unk0; ///< 0x0
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_50_t, 8);
 OFFSET_ASSERT(sub_FB7E00_ret_t_50_t, unk0, 0);
 
+/// Size 0x18.
 struct sub_FB7E00_ret_t_50_t_0_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_50_t_0_t, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_50_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t_50_t_0_t, unk10, 16);
 
+/// Size 0x250.
 struct sub_FB7E00_ret_t_60_t
 {
-    u8 unk0[68];
-    s32 unk44;
-    u8 unk48[96];
-    s32 unka8;
-    s32 unkac;
-    u8 unkb0[96];
-    s32 unk110;
-    s32 unk114;
-    u8 unk118[96];
-    s32 unk178;
-    s32 unk17c;
-    u8 unk180[96];
-    s32 unk1e0;
-    s32 unk1e4;
-    u8 unk1e8[96];
-    s32 unk248;
-    s32 unk24c;
+    u8 unk0[68]; ///< 0x0
+    s32 unk44; ///< 0x44
+    u8 unk48[96]; ///< 0x48
+    s32 unka8; ///< 0xA8
+    s32 unkac; ///< 0xAC
+    u8 unkb0[96]; ///< 0xB0
+    s32 unk110; ///< 0x110
+    s32 unk114; ///< 0x114
+    u8 unk118[96]; ///< 0x118
+    s32 unk178; ///< 0x178
+    s32 unk17c; ///< 0x17C
+    u8 unk180[96]; ///< 0x180
+    s32 unk1e0; ///< 0x1E0
+    s32 unk1e4; ///< 0x1E4
+    u8 unk1e8[96]; ///< 0x1E8
+    s32 unk248; ///< 0x248
+    s32 unk24c; ///< 0x24C
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_60_t, 592);
 OFFSET_ASSERT(sub_FB7E00_ret_t_60_t, unk0, 0);
@@ -246,19 +300,21 @@ OFFSET_ASSERT(sub_FB7E00_ret_t_60_t, unk1e8, 488);
 OFFSET_ASSERT(sub_FB7E00_ret_t_60_t, unk248, 584);
 OFFSET_ASSERT(sub_FB7E00_ret_t_60_t, unk24c, 588);
 
+/// Size 0x18.
 struct sub_FB7E00_ret_t_70_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_70_t, 24);
 OFFSET_ASSERT(sub_FB7E00_ret_t_70_t, unk0, 0);
 OFFSET_ASSERT(sub_FB7E00_ret_t_70_t, unk10, 16);
 
+/// Size 0x7748.
 struct sub_FB7E00_ret_t_C8_t
 {
-    u8 unk0[30528];
-    s64 unk7740;
+    u8 unk0[30528]; ///< 0x0
+    s64 unk7740; ///< 0x7740
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_C8_t, 30536);
 OFFSET_ASSERT(sub_FB7E00_ret_t_C8_t, unk0, 0);
@@ -268,13 +324,13 @@ OFFSET_ASSERT(sub_FB7E00_ret_t_C8_t, unk7740, 30528);
 extern "C" {
 #endif
 gfdMemAllocCore_ret_t *gfdMemAllocCore(s64 a1);
-sub_FB7DE0_ret_t *j_RsdxHeapAllocAlign(s64 a1, s64 a1_);
+sub_FB7DE0_ret_t *j_gfdRsdxHeapAllocAlign(s64 a1, s64 a1_);
 s64 gfdMemRealloc(s64 a1, s64 a1_);
 sub_FB7E00_ret_t *gfdMemCalloc(s64 a1, s64 a1_);
 void gfdMemFree(void *p);
 gfdChipAllocCore_ret_t *gfdChipAllocCore(u32 size, u32 hint, char *pFILE, u32 LINE);
 void gfdChipFree(void *p);
-gfdFreeList_tag *gfdFreeListSystemInitialize(void);
+gfdFreeList *gfdFreeListSystemInitialize(void);
 void gfdFreeListSystemRelease(void);
 #ifdef __cplusplus
 }

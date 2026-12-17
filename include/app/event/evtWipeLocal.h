@@ -3,62 +3,66 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCommonWork_tag
+/// Size 0x40.
+typedef struct evtCommonWork_tag
 {
-    u8 unk0[24];
-    s32 frameCount;
-    u8 unk1c[28];
-    s64 pParam;
-};
-SIZE_ASSERT(evtCommonWork_tag, 64);
-OFFSET_ASSERT(evtCommonWork_tag, unk0, 0);
-OFFSET_ASSERT(evtCommonWork_tag, frameCount, 24);
-OFFSET_ASSERT(evtCommonWork_tag, unk1c, 28);
-OFFSET_ASSERT(evtCommonWork_tag, pParam, 56);
+    u8 unk0[24]; ///< 0x0
+    s32 frameCount; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    s64 pParam; ///< 0x38
+} evtCommonWork;
+SIZE_ASSERT(evtCommonWork, 64);
+OFFSET_ASSERT(evtCommonWork, unk0, 0);
+OFFSET_ASSERT(evtCommonWork, frameCount, 24);
+OFFSET_ASSERT(evtCommonWork, unk1c, 28);
+OFFSET_ASSERT(evtCommonWork, pParam, 56);
 
-struct evtLoadState_tag
+/// Size 0x40.
+typedef struct evtLoadState_tag
 {
-    u8 unk0[56];
-    s64 pArgs;
-};
-SIZE_ASSERT(evtLoadState_tag, 64);
-OFFSET_ASSERT(evtLoadState_tag, unk0, 0);
-OFFSET_ASSERT(evtLoadState_tag, pArgs, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgs; ///< 0x38
+} evtLoadState;
+SIZE_ASSERT(evtLoadState, 64);
+OFFSET_ASSERT(evtLoadState, unk0, 0);
+OFFSET_ASSERT(evtLoadState, pArgs, 56);
 
-struct evtLocalStoreCmd_tag
+/// Size 0x40.
+typedef struct evtLocalStoreCmd_tag
 {
-    u8 unk0[56];
-    s64 pArgValues;
-};
-SIZE_ASSERT(evtLocalStoreCmd_tag, 64);
-OFFSET_ASSERT(evtLocalStoreCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtLocalStoreCmd_tag, pArgValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgValues; ///< 0x38
+} evtLocalStoreCmd;
+SIZE_ASSERT(evtLocalStoreCmd, 64);
+OFFSET_ASSERT(evtLocalStoreCmd, unk0, 0);
+OFFSET_ASSERT(evtLocalStoreCmd, pArgValues, 56);
 
-struct evtWipeFrameParam_tag
+/// Size 0x40.
+typedef struct evtWipeFrameParam_tag
 {
-    u8 unk0[32];
-    s64 pCommon;
-    u8 unk28[16];
-    s64 pFrames;
-};
-SIZE_ASSERT(evtWipeFrameParam_tag, 64);
-OFFSET_ASSERT(evtWipeFrameParam_tag, unk0, 0);
-OFFSET_ASSERT(evtWipeFrameParam_tag, pCommon, 32);
-OFFSET_ASSERT(evtWipeFrameParam_tag, unk28, 40);
-OFFSET_ASSERT(evtWipeFrameParam_tag, pFrames, 56);
+    u8 unk0[32]; ///< 0x0
+    s64 pCommon; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 pFrames; ///< 0x38
+} evtWipeFrameParam;
+SIZE_ASSERT(evtWipeFrameParam, 64);
+OFFSET_ASSERT(evtWipeFrameParam, unk0, 0);
+OFFSET_ASSERT(evtWipeFrameParam, pCommon, 32);
+OFFSET_ASSERT(evtWipeFrameParam, unk28, 40);
+OFFSET_ASSERT(evtWipeFrameParam, pFrames, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtWipeRequest(evtCommandArgSky_tag *a0);
-s64 evtWipeUpdateFrame(evtWipeFrameParam_tag *a0);
+s64 evtWipeRequest(evtCommandArgSky *a0);
+s64 evtWipeUpdateFrame(evtWipeFrameParam *a0);
 void evtNopVoidA(s64 a0);
 void evtNopVoidB(s64 a0);
-void evtResetLocal(s64 a0, evtCommonWork_tag *a1);
-s64 evtLocalLoad(evtLoadState_tag *a0, void *a1, s64 a2);
-void evtLocalStore(void *a0, evtLocalStoreCmd_tag *a1, u8 a2);
-s64 evtWipeStart(evtCommandArgSky_tag *a0);
-s64 evtWipeUpdateInterp(evtWipeFrameParam_tag *a0);
+void evtResetLocal(s64 a0, evtCommonWork *a1);
+s64 evtLocalLoad(evtLoadState *a0, void *a1, s64 a2);
+void evtLocalStore(void *a0, evtLocalStoreCmd *a1, u8 a2);
+s64 evtWipeStart(evtCommandArgSky *a0);
+s64 evtWipeUpdateInterp(evtWipeFrameParam *a0);
 #ifdef __cplusplus
 }
 #endif

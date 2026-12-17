@@ -3,60 +3,65 @@
 #include "types.h"
 #include "forward.h"
 
-struct gameMovieArg_tag
+/// Size 0x18.
+typedef struct gameMovieArg_tag
 {
-    u8 unk0[8];
-    sprMovieAllocator_tag *pInputRegistry;
-    s64 pObject;
-};
-SIZE_ASSERT(gameMovieArg_tag, 24);
-OFFSET_ASSERT(gameMovieArg_tag, unk0, 0);
-OFFSET_ASSERT(gameMovieArg_tag, pInputRegistry, 8);
-OFFSET_ASSERT(gameMovieArg_tag, pObject, 16);
+    s64 pCursor; ///< 0x0
+    sprMovieAllocator *pInputRegistry; ///< 0x8
+    s64 pObject; ///< 0x10
+} gameMovieArg_t;
+SIZE_ASSERT(gameMovieArg_t, 24);
+OFFSET_ASSERT(gameMovieArg_t, pCursor, 0);
+OFFSET_ASSERT(gameMovieArg_t, pInputRegistry, 8);
+OFFSET_ASSERT(gameMovieArg_t, pObject, 16);
 
-struct sprMovieAllocSlot_tag
+/// Size 0x18.
+typedef struct sprMovieAllocSlot_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-};
-SIZE_ASSERT(sprMovieAllocSlot_tag, 24);
-OFFSET_ASSERT(sprMovieAllocSlot_tag, unk0, 0);
-OFFSET_ASSERT(sprMovieAllocSlot_tag, allocFn, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+} sprMovieAllocSlot;
+SIZE_ASSERT(sprMovieAllocSlot, 24);
+OFFSET_ASSERT(sprMovieAllocSlot, unk0, 0);
+OFFSET_ASSERT(sprMovieAllocSlot, allocFn, 16);
 
-struct sprMovieAllocator_tag
+/// Size 0x10.
+typedef struct sprMovieAllocator_tag
 {
-    sprMovieAllocSlot_tag *pSlot;
-    s64 pTextureInfo;
-};
-SIZE_ASSERT(sprMovieAllocator_tag, 16);
-OFFSET_ASSERT(sprMovieAllocator_tag, pSlot, 0);
-OFFSET_ASSERT(sprMovieAllocator_tag, pTextureInfo, 8);
+    sprMovieAllocSlot *pSlot; ///< 0x0
+    s64 pTextureInfo; ///< 0x8
+} sprMovieAllocator;
+SIZE_ASSERT(sprMovieAllocator, 16);
+OFFSET_ASSERT(sprMovieAllocator, pSlot, 0);
+OFFSET_ASSERT(sprMovieAllocator, pTextureInfo, 8);
 
-struct sprTexLoad_tag
+/// Size 0x30.
+typedef struct sprTexLoad_tag
 {
-    u8 unk0[4];
-    s32 flags;
-    s64 loadFn;
-    s64 pTexture;
-    s64 pFileTable;
-    s32 fileSize;
-    u8 unk24[4];
-    s64 pPakFile;
-};
-SIZE_ASSERT(sprTexLoad_tag, 48);
-OFFSET_ASSERT(sprTexLoad_tag, unk0, 0);
-OFFSET_ASSERT(sprTexLoad_tag, flags, 4);
-OFFSET_ASSERT(sprTexLoad_tag, loadFn, 8);
-OFFSET_ASSERT(sprTexLoad_tag, pTexture, 16);
-OFFSET_ASSERT(sprTexLoad_tag, pFileTable, 24);
-OFFSET_ASSERT(sprTexLoad_tag, fileSize, 32);
-OFFSET_ASSERT(sprTexLoad_tag, unk24, 36);
-OFFSET_ASSERT(sprTexLoad_tag, pPakFile, 40);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    s64 loadFn; ///< 0x8
+    s64 pTexture; ///< 0x10
+    s64 pFileTable; ///< 0x18
+    s32 fileSize; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pPakFile; ///< 0x28
+} sprTexLoad;
+SIZE_ASSERT(sprTexLoad, 48);
+OFFSET_ASSERT(sprTexLoad, unk0, 0);
+OFFSET_ASSERT(sprTexLoad, flags, 4);
+OFFSET_ASSERT(sprTexLoad, loadFn, 8);
+OFFSET_ASSERT(sprTexLoad, pTexture, 16);
+OFFSET_ASSERT(sprTexLoad, pFileTable, 24);
+OFFSET_ASSERT(sprTexLoad, fileSize, 32);
+OFFSET_ASSERT(sprTexLoad, unk24, 36);
+OFFSET_ASSERT(sprTexLoad, pPakFile, 40);
 
+/// Size 0x10.
 struct sub_CCB3B0_ret_t
 {
-    u8 unk0[8];
-    s64 pTexture;
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
 };
 SIZE_ASSERT(sub_CCB3B0_ret_t, 16);
 OFFSET_ASSERT(sub_CCB3B0_ret_t, unk0, 0);
@@ -65,11 +70,11 @@ OFFSET_ASSERT(sub_CCB3B0_ret_t, pTexture, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void camShakeRequest(gfdAnimController_tag *result, long double a1, f32 a3);
+void camShakeRequest(gfdAnimController *result, long double a1, f32 a3);
 s64 camShakeBegin(s32 mode, char resetTime, f32 amplitude);
 f32 camShakeGetPhase(void);
-void camShakeStart(s32 a1, long double a1_);
-gfdAnimController_tag *camShakeRestoreState(gfdAnimController_tag *result);
+void camShakeStart(s32 a1);
+gfdAnimController *camShakeRestoreState(gfdAnimController *result);
 f32 gfdMatrix4Inverse_3(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
 void camShakeStartEx(void);
 void camShakeStop(void);
@@ -91,12 +96,12 @@ void camShakeSceneViewCallback(void *scene, _VmathMatrix4 *pViewMatrix, void *us
 void camShakeStartQuake(f32 power, f32 pitchWeight, f32 totalTime, f32 fadeinTime, f32 fadeoutTime);
 void camShakeStopQuake(f32 fadeoutTime);
 s64 camShakeGetStackDepth(void);
-s64 camShakeTaskUpdate(gfdTask_tag *a1);
+s64 camShakeTaskUpdate(gfdTask *a1);
 s64 gameMovieArgCreate(s64 a1, s64 a1_);
-void gameMovieArgFree(gameMovieArg_tag *a0);
-s64 fadeLoadTextures(sprTexLoad_tag *a0);
+void gameMovieArgFree(gameMovieArg_t *a0);
+s64 fadeLoadTextures(sprTexLoad *a0);
 sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a1_);
-void fadeDrawTexture(s32 a0, gameMovieArg_tag *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
+void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }
 #endif

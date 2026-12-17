@@ -3,342 +3,358 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpFieldObjectHandle_tag
+/// Size 0x10.
+typedef struct cmpFieldObjectHandle_tag
 {
-    u8 unk0[8];
-    s64 pUpdateFunc;
-};
-SIZE_ASSERT(cmpFieldObjectHandle_tag, 16);
-OFFSET_ASSERT(cmpFieldObjectHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpFieldObjectHandle_tag, pUpdateFunc, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUpdateFunc; ///< 0x8
+} cmpFieldObjectHandle;
+SIZE_ASSERT(cmpFieldObjectHandle, 16);
+OFFSET_ASSERT(cmpFieldObjectHandle, unk0, 0);
+OFFSET_ASSERT(cmpFieldObjectHandle, pUpdateFunc, 8);
 
-struct cmpFieldObjectSlot_tag
+/// Size 0x8.
+typedef struct cmpFieldObjectSlot_tag
 {
-    cmpFieldObjectHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpFieldObjectSlot_tag, 8);
-OFFSET_ASSERT(cmpFieldObjectSlot_tag, pHandle, 0);
+    cmpFieldObjectHandle *pHandle; ///< 0x0
+} cmpFieldObjectSlot;
+SIZE_ASSERT(cmpFieldObjectSlot, 8);
+OFFSET_ASSERT(cmpFieldObjectSlot, pHandle, 0);
 
-struct cmpGameObjectHandle_tag
+/// Size 0x10.
+typedef struct cmpGameObjectHandle_tag
 {
-    u8 unk0[8];
-    s64 pCallback;
-};
-SIZE_ASSERT(cmpGameObjectHandle_tag, 16);
-OFFSET_ASSERT(cmpGameObjectHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpGameObjectHandle_tag, pCallback, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pCallback; ///< 0x8
+} cmpGameObjectHandle;
+SIZE_ASSERT(cmpGameObjectHandle, 16);
+OFFSET_ASSERT(cmpGameObjectHandle, unk0, 0);
+OFFSET_ASSERT(cmpGameObjectHandle, pCallback, 8);
 
-struct cmpGameObjectSlot_tag
+/// Size 0x8.
+typedef struct cmpGameObjectSlot_tag
 {
-    cmpGameObjectHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpGameObjectSlot_tag, 8);
-OFFSET_ASSERT(cmpGameObjectSlot_tag, pHandle, 0);
+    cmpGameObjectHandle *pHandle; ///< 0x0
+} cmpGameObjectSlot;
+SIZE_ASSERT(cmpGameObjectSlot, 8);
+OFFSET_ASSERT(cmpGameObjectSlot, pHandle, 0);
 
-struct cmpItemSequenceCtrl_tag
+/// Size 0x3A.
+typedef struct cmpItemSequenceCtrl_tag
 {
-    u8 unk0[14];
-    s16 active;
-    u8 unk10[32];
-    s16 row;
-    s16 column;
-    u8 unk34[2];
-    s16 step;
-    s16 slot;
-};
-SIZE_ASSERT(cmpItemSequenceCtrl_tag, 58);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, unk0, 0);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, active, 14);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, unk10, 16);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, row, 48);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, column, 50);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, unk34, 52);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, step, 54);
-OFFSET_ASSERT(cmpItemSequenceCtrl_tag, slot, 56);
+    u8 unk0[14]; ///< 0x0
+    s16 active; ///< 0xE
+    u8 unk10[32]; ///< 0x10
+    s16 row; ///< 0x30
+    s16 column; ///< 0x32
+    u8 unk34[2]; ///< 0x34
+    s16 step; ///< 0x36
+    s16 slot; ///< 0x38
+} cmpItemSequenceCtrl;
+SIZE_ASSERT(cmpItemSequenceCtrl, 58);
+OFFSET_ASSERT(cmpItemSequenceCtrl, unk0, 0);
+OFFSET_ASSERT(cmpItemSequenceCtrl, active, 14);
+OFFSET_ASSERT(cmpItemSequenceCtrl, unk10, 16);
+OFFSET_ASSERT(cmpItemSequenceCtrl, row, 48);
+OFFSET_ASSERT(cmpItemSequenceCtrl, column, 50);
+OFFSET_ASSERT(cmpItemSequenceCtrl, unk34, 52);
+OFFSET_ASSERT(cmpItemSequenceCtrl, step, 54);
+OFFSET_ASSERT(cmpItemSequenceCtrl, slot, 56);
 
-struct cmpKeyHelpMouseHandle_tag
+/// Size 0x10.
+typedef struct cmpKeyHelpMouseHandle_tag
 {
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(cmpKeyHelpMouseHandle_tag, 16);
-OFFSET_ASSERT(cmpKeyHelpMouseHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpKeyHelpMouseHandle_tag, pOwner, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} cmpKeyHelpMouseHandle;
+SIZE_ASSERT(cmpKeyHelpMouseHandle, 16);
+OFFSET_ASSERT(cmpKeyHelpMouseHandle, unk0, 0);
+OFFSET_ASSERT(cmpKeyHelpMouseHandle, pOwner, 8);
 
-struct cmpKeyHelpMouseSlot_tag
+/// Size 0x8.
+typedef struct cmpKeyHelpMouseSlot_tag
 {
-    cmpKeyHelpMouseHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpKeyHelpMouseSlot_tag, 8);
-OFFSET_ASSERT(cmpKeyHelpMouseSlot_tag, pHandle, 0);
+    cmpKeyHelpMouseHandle *pHandle; ///< 0x0
+} cmpKeyHelpMouseSlot;
+SIZE_ASSERT(cmpKeyHelpMouseSlot, 8);
+OFFSET_ASSERT(cmpKeyHelpMouseSlot, pHandle, 0);
 
-struct cmpListObjectHandle_tag
+/// Size 0x10.
+typedef struct cmpListObjectHandle_tag
 {
-    u8 unk0[8];
-    s64 pSlot;
-};
-SIZE_ASSERT(cmpListObjectHandle_tag, 16);
-OFFSET_ASSERT(cmpListObjectHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpListObjectHandle_tag, pSlot, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSlot; ///< 0x8
+} cmpListObjectHandle;
+SIZE_ASSERT(cmpListObjectHandle, 16);
+OFFSET_ASSERT(cmpListObjectHandle, unk0, 0);
+OFFSET_ASSERT(cmpListObjectHandle, pSlot, 8);
 
-struct cmpListObjectSlot_tag
+/// Size 0x8.
+typedef struct cmpListObjectSlot_tag
 {
-    cmpListObjectHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpListObjectSlot_tag, 8);
-OFFSET_ASSERT(cmpListObjectSlot_tag, pHandle, 0);
+    cmpListObjectHandle *pHandle; ///< 0x0
+} cmpListObjectSlot;
+SIZE_ASSERT(cmpListObjectSlot, 8);
+OFFSET_ASSERT(cmpListObjectSlot, pHandle, 0);
 
-struct cmpParticleBoxHandle_tag
+/// Size 0x10.
+typedef struct cmpParticleBoxHandle_tag
 {
-    u8 unk0[8];
-    s64 destroyCallback;
-};
-SIZE_ASSERT(cmpParticleBoxHandle_tag, 16);
-OFFSET_ASSERT(cmpParticleBoxHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpParticleBoxHandle_tag, destroyCallback, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 destroyCallback; ///< 0x8
+} cmpParticleBoxHandle;
+SIZE_ASSERT(cmpParticleBoxHandle, 16);
+OFFSET_ASSERT(cmpParticleBoxHandle, unk0, 0);
+OFFSET_ASSERT(cmpParticleBoxHandle, destroyCallback, 8);
 
-struct cmpParticleBoxSlot_tag
+/// Size 0x8.
+typedef struct cmpParticleBoxSlot_tag
 {
-    cmpParticleBoxHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpParticleBoxSlot_tag, 8);
-OFFSET_ASSERT(cmpParticleBoxSlot_tag, pHandle, 0);
+    cmpParticleBoxHandle *pHandle; ///< 0x0
+} cmpParticleBoxSlot;
+SIZE_ASSERT(cmpParticleBoxSlot, 8);
+OFFSET_ASSERT(cmpParticleBoxSlot, pHandle, 0);
 
-struct cmpQuestListHandle_tag
+/// Size 0x10.
+typedef struct cmpQuestListHandle_tag
 {
-    u8 unk0[8];
-    s64 fnRelease;
-};
-SIZE_ASSERT(cmpQuestListHandle_tag, 16);
-OFFSET_ASSERT(cmpQuestListHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpQuestListHandle_tag, fnRelease, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 fnRelease; ///< 0x8
+} cmpQuestListHandle;
+SIZE_ASSERT(cmpQuestListHandle, 16);
+OFFSET_ASSERT(cmpQuestListHandle, unk0, 0);
+OFFSET_ASSERT(cmpQuestListHandle, fnRelease, 8);
 
-struct cmpQuestListSlot_tag
+/// Size 0x8.
+typedef struct cmpQuestListSlot_tag
 {
-    cmpQuestListHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpQuestListSlot_tag, 8);
-OFFSET_ASSERT(cmpQuestListSlot_tag, pHandle, 0);
+    cmpQuestListHandle *pHandle; ///< 0x0
+} cmpQuestListSlot;
+SIZE_ASSERT(cmpQuestListSlot, 8);
+OFFSET_ASSERT(cmpQuestListSlot, pHandle, 0);
 
-struct cmpRootAllocatorNode_tag
+/// Size 0x20.
+typedef struct cmpRootAllocatorNode_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(cmpRootAllocatorNode_tag, 32);
-OFFSET_ASSERT(cmpRootAllocatorNode_tag, unk0, 0);
-OFFSET_ASSERT(cmpRootAllocatorNode_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} cmpRootAllocatorNode;
+SIZE_ASSERT(cmpRootAllocatorNode, 32);
+OFFSET_ASSERT(cmpRootAllocatorNode, unk0, 0);
+OFFSET_ASSERT(cmpRootAllocatorNode, pCallback, 24);
 
-struct cmpRootAllocatorRef_tag
+/// Size 0x8.
+typedef struct cmpRootAllocatorRef_tag
 {
-    cmpRootAllocatorNode_tag *pNode;
-};
-SIZE_ASSERT(cmpRootAllocatorRef_tag, 8);
-OFFSET_ASSERT(cmpRootAllocatorRef_tag, pNode, 0);
+    cmpRootAllocatorNode *pNode; ///< 0x0
+} cmpRootAllocatorRef;
+SIZE_ASSERT(cmpRootAllocatorRef, 8);
+OFFSET_ASSERT(cmpRootAllocatorRef, pNode, 0);
 
-struct cmpRootObjectHandle_tag
+/// Size 0x10.
+typedef struct cmpRootObjectHandle_tag
 {
-    u8 unk0[8];
-    s64 fnUpdate;
-};
-SIZE_ASSERT(cmpRootObjectHandle_tag, 16);
-OFFSET_ASSERT(cmpRootObjectHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpRootObjectHandle_tag, fnUpdate, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 fnUpdate; ///< 0x8
+} cmpRootObjectHandle;
+SIZE_ASSERT(cmpRootObjectHandle, 16);
+OFFSET_ASSERT(cmpRootObjectHandle, unk0, 0);
+OFFSET_ASSERT(cmpRootObjectHandle, fnUpdate, 8);
 
-struct cmpRootObjectSlot_tag
+/// Size 0x8.
+typedef struct cmpRootObjectSlot_tag
 {
-    cmpRootObjectHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpRootObjectSlot_tag, 8);
-OFFSET_ASSERT(cmpRootObjectSlot_tag, pHandle, 0);
+    cmpRootObjectHandle *pHandle; ///< 0x0
+} cmpRootObjectSlot;
+SIZE_ASSERT(cmpRootObjectSlot, 8);
+OFFSET_ASSERT(cmpRootObjectSlot, pHandle, 0);
 
 #ifdef __cplusplus
-struct cmpRootObjectsAllocator_tag
+/// Size 0x8.
+class cmpRootObjectsAllocator_tag
 {
+public:
     virtual ~cmpRootObjectsAllocator_tag();
 };
-#else
-struct cmpRootObjectsAllocator_tag
-{
-    cmpRootObjectsAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(cmpRootObjectsAllocator, 8);
 #endif
-SIZE_ASSERT(cmpRootObjectsAllocator_tag, 8);
 
-struct cmpRootObjectsAllocator_tag_vtbl
+/// Size 0x10.
+typedef struct cmpSkillObjectHandle_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(cmpRootObjectsAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(cmpRootObjectsAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(cmpRootObjectsAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(cmpRootObjectsAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(cmpRootObjectsAllocator_tag_vtbl, vf2, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 fnUpdate; ///< 0x8
+} cmpSkillObjectHandle;
+SIZE_ASSERT(cmpSkillObjectHandle, 16);
+OFFSET_ASSERT(cmpSkillObjectHandle, unk0, 0);
+OFFSET_ASSERT(cmpSkillObjectHandle, fnUpdate, 8);
 
-struct cmpSkillObjectHandle_tag
+/// Size 0x8.
+typedef struct cmpSkillObjectSlot_tag
 {
-    u8 unk0[8];
-    s64 fnUpdate;
-};
-SIZE_ASSERT(cmpSkillObjectHandle_tag, 16);
-OFFSET_ASSERT(cmpSkillObjectHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpSkillObjectHandle_tag, fnUpdate, 8);
+    cmpSkillObjectHandle *pHandle; ///< 0x0
+} cmpSkillObjectSlot;
+SIZE_ASSERT(cmpSkillObjectSlot, 8);
+OFFSET_ASSERT(cmpSkillObjectSlot, pHandle, 0);
 
-struct cmpSkillObjectSlot_tag
+/// Size 0x70.
+typedef struct cmpSlotTable_tag
 {
-    cmpSkillObjectHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpSkillObjectSlot_tag, 8);
-OFFSET_ASSERT(cmpSkillObjectSlot_tag, pHandle, 0);
+    cmpRootAllocatorRef *pAllocRef; ///< 0x0
+    cmpRootObjectSlot *unk10; ///< 0x8
+    cmpParticleBoxSlot *unk18; ///< 0x10
+    cmpFieldObjectSlot *unk20; ///< 0x18
+    cmpGameObjectSlot *unk28; ///< 0x20
+    s64 unk30; ///< 0x28
+    cmpQuestListSlot *unk38; ///< 0x30
+    cmpSkillObjectSlot *unk40; ///< 0x38
+    cmpListObjectSlot *unk48; ///< 0x40
+    cmpSystemSeqStorySlot *unk50; ///< 0x48
+    s64 unk58; ///< 0x50
+    cmpSystemMenuSlot *unk60; ///< 0x58
+    cmpStatusMenuSlot *unk68; ///< 0x60
+    cmpKeyHelpMouseSlot *unk70; ///< 0x68
+} cmpSlotTable;
+SIZE_ASSERT(cmpSlotTable, 112);
+OFFSET_ASSERT(cmpSlotTable, pAllocRef, 0);
+OFFSET_ASSERT(cmpSlotTable, unk10, 8);
+OFFSET_ASSERT(cmpSlotTable, unk18, 16);
+OFFSET_ASSERT(cmpSlotTable, unk20, 24);
+OFFSET_ASSERT(cmpSlotTable, unk28, 32);
+OFFSET_ASSERT(cmpSlotTable, unk30, 40);
+OFFSET_ASSERT(cmpSlotTable, unk38, 48);
+OFFSET_ASSERT(cmpSlotTable, unk40, 56);
+OFFSET_ASSERT(cmpSlotTable, unk48, 64);
+OFFSET_ASSERT(cmpSlotTable, unk50, 72);
+OFFSET_ASSERT(cmpSlotTable, unk58, 80);
+OFFSET_ASSERT(cmpSlotTable, unk60, 88);
+OFFSET_ASSERT(cmpSlotTable, unk68, 96);
+OFFSET_ASSERT(cmpSlotTable, unk70, 104);
 
-struct cmpSlotTable_tag
+/// Size 0x78.
+typedef struct cmpSlotTaskBase_tag
 {
-    cmpRootAllocatorRef_tag *pAllocRef;
-    cmpRootObjectSlot_tag *unk10;
-    cmpParticleBoxSlot_tag *unk18;
-    cmpFieldObjectSlot_tag *unk20;
-    cmpGameObjectSlot_tag *unk28;
-    s64 unk30;
-    cmpQuestListSlot_tag *unk38;
-    cmpSkillObjectSlot_tag *unk40;
-    cmpListObjectSlot_tag *unk48;
-    cmpSystemSeqStorySlot_tag *unk50;
-    s64 unk58;
-    cmpSystemMenuSlot_tag *unk60;
-    cmpStatusMenuSlot_tag *unk68;
-    cmpKeyHelpMouseSlot_tag *unk70;
-};
-SIZE_ASSERT(cmpSlotTable_tag, 112);
-OFFSET_ASSERT(cmpSlotTable_tag, pAllocRef, 0);
-OFFSET_ASSERT(cmpSlotTable_tag, unk10, 8);
-OFFSET_ASSERT(cmpSlotTable_tag, unk18, 16);
-OFFSET_ASSERT(cmpSlotTable_tag, unk20, 24);
-OFFSET_ASSERT(cmpSlotTable_tag, unk28, 32);
-OFFSET_ASSERT(cmpSlotTable_tag, unk30, 40);
-OFFSET_ASSERT(cmpSlotTable_tag, unk38, 48);
-OFFSET_ASSERT(cmpSlotTable_tag, unk40, 56);
-OFFSET_ASSERT(cmpSlotTable_tag, unk48, 64);
-OFFSET_ASSERT(cmpSlotTable_tag, unk50, 72);
-OFFSET_ASSERT(cmpSlotTable_tag, unk58, 80);
-OFFSET_ASSERT(cmpSlotTable_tag, unk60, 88);
-OFFSET_ASSERT(cmpSlotTable_tag, unk68, 96);
-OFFSET_ASSERT(cmpSlotTable_tag, unk70, 104);
+    s64 pVtbl; ///< 0x0
+    cmpRootAllocatorRef *pAllocRef; ///< 0x8
+    cmpRootObjectSlot *pRootObject; ///< 0x10
+    cmpParticleBoxSlot *pParticleBox; ///< 0x18
+    cmpFieldObjectSlot *pFieldObject; ///< 0x20
+    cmpGameObjectSlot *pGameObject; ///< 0x28
+    s64 pTaskChild; ///< 0x30
+    cmpQuestListSlot *pQuestList; ///< 0x38
+    cmpSkillObjectSlot *pSkillObject; ///< 0x40
+    cmpListObjectSlot *pListObject; ///< 0x48
+    cmpSystemSeqStorySlot *pSeqStory; ///< 0x50
+    s64 pSlotRef; ///< 0x58
+    cmpSystemMenuSlot *pSystemMenu; ///< 0x60
+    cmpStatusMenuSlot *pStatusMenu; ///< 0x68
+    cmpKeyHelpMouseSlot *pKeyHelp; ///< 0x70
+} cmpSlotTaskBase;
+SIZE_ASSERT(cmpSlotTaskBase, 120);
+OFFSET_ASSERT(cmpSlotTaskBase, pVtbl, 0);
+OFFSET_ASSERT(cmpSlotTaskBase, pAllocRef, 8);
+OFFSET_ASSERT(cmpSlotTaskBase, pRootObject, 16);
+OFFSET_ASSERT(cmpSlotTaskBase, pParticleBox, 24);
+OFFSET_ASSERT(cmpSlotTaskBase, pFieldObject, 32);
+OFFSET_ASSERT(cmpSlotTaskBase, pGameObject, 40);
+OFFSET_ASSERT(cmpSlotTaskBase, pTaskChild, 48);
+OFFSET_ASSERT(cmpSlotTaskBase, pQuestList, 56);
+OFFSET_ASSERT(cmpSlotTaskBase, pSkillObject, 64);
+OFFSET_ASSERT(cmpSlotTaskBase, pListObject, 72);
+OFFSET_ASSERT(cmpSlotTaskBase, pSeqStory, 80);
+OFFSET_ASSERT(cmpSlotTaskBase, pSlotRef, 88);
+OFFSET_ASSERT(cmpSlotTaskBase, pSystemMenu, 96);
+OFFSET_ASSERT(cmpSlotTaskBase, pStatusMenu, 104);
+OFFSET_ASSERT(cmpSlotTaskBase, pKeyHelp, 112);
 
-struct cmpSlotTaskBase_tag
+#ifdef __cplusplus
+/// Size 0x78.
+class cmpSlotTask_tag
 {
-    s64 pVtbl;
-    cmpRootAllocatorRef_tag *pAllocRef;
-    cmpRootObjectSlot_tag *pRootObject;
-    cmpParticleBoxSlot_tag *pParticleBox;
-    cmpFieldObjectSlot_tag *pFieldObject;
-    cmpGameObjectSlot_tag *pGameObject;
-    s64 pTaskChild;
-    cmpQuestListSlot_tag *pQuestList;
-    cmpSkillObjectSlot_tag *pSkillObject;
-    cmpListObjectSlot_tag *pListObject;
-    cmpSystemSeqStorySlot_tag *pSeqStory;
-    s64 pSlotRef;
-    cmpSystemMenuSlot_tag *pSystemMenu;
-    cmpStatusMenuSlot_tag *pStatusMenu;
-    cmpKeyHelpMouseSlot_tag *pKeyHelp;
-};
-SIZE_ASSERT(cmpSlotTaskBase_tag, 120);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pVtbl, 0);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pAllocRef, 8);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pRootObject, 16);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pParticleBox, 24);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pFieldObject, 32);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pGameObject, 40);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pTaskChild, 48);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pQuestList, 56);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pSkillObject, 64);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pListObject, 72);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pSeqStory, 80);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pSlotRef, 88);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pSystemMenu, 96);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pStatusMenu, 104);
-OFFSET_ASSERT(cmpSlotTaskBase_tag, pKeyHelp, 112);
+public:
+    cmpSlotTable fields; ///< 0x8
 
-struct cmpSlotTaskVtable_tag
-{
-    s64(*dtor)(cmpSlotTask_tag *);
-    s64(*vf1)(cmpSlotTask_tag *);
+    virtual ~cmpSlotTask_tag();
 };
-SIZE_ASSERT(cmpSlotTaskVtable_tag, 16);
-OFFSET_ASSERT(cmpSlotTaskVtable_tag, dtor, 0);
-OFFSET_ASSERT(cmpSlotTaskVtable_tag, vf1, 8);
+SIZE_ASSERT(cmpSlotTask, 120);
+OFFSET_ASSERT(cmpSlotTask, fields, 8);
+#endif
 
-struct cmpSlotTask_tag
+/// Size 0x10.
+typedef struct cmpStatusMenuHandle_tag
 {
-    cmpSlotTaskVtable_tag *__vftable;
-    cmpSlotTable_tag fields;
-};
-SIZE_ASSERT(cmpSlotTask_tag, 120);
-OFFSET_ASSERT(cmpSlotTask_tag, __vftable, 0);
-OFFSET_ASSERT(cmpSlotTask_tag, fields, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} cmpStatusMenuHandle;
+SIZE_ASSERT(cmpStatusMenuHandle, 16);
+OFFSET_ASSERT(cmpStatusMenuHandle, unk0, 0);
+OFFSET_ASSERT(cmpStatusMenuHandle, unk8, 8);
 
-struct cmpStatusMenuHandle_tag
+/// Size 0x8.
+typedef struct cmpStatusMenuSlot_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(cmpStatusMenuHandle_tag, 16);
-OFFSET_ASSERT(cmpStatusMenuHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpStatusMenuHandle_tag, unk8, 8);
+    cmpStatusMenuHandle *unk0; ///< 0x0
+} cmpStatusMenuSlot;
+SIZE_ASSERT(cmpStatusMenuSlot, 8);
+OFFSET_ASSERT(cmpStatusMenuSlot, unk0, 0);
 
-struct cmpStatusMenuSlot_tag
+/// Size 0x10.
+typedef struct cmpSystemMenuHandle_tag
 {
-    cmpStatusMenuHandle_tag *unk0;
-};
-SIZE_ASSERT(cmpStatusMenuSlot_tag, 8);
-OFFSET_ASSERT(cmpStatusMenuSlot_tag, unk0, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 callback; ///< 0x8
+} cmpSystemMenuHandle;
+SIZE_ASSERT(cmpSystemMenuHandle, 16);
+OFFSET_ASSERT(cmpSystemMenuHandle, unk0, 0);
+OFFSET_ASSERT(cmpSystemMenuHandle, callback, 8);
 
-struct cmpSystemMenuHandle_tag
+/// Size 0x8.
+typedef struct cmpSystemMenuSlot_tag
 {
-    u8 unk0[8];
-    s64 callback;
-};
-SIZE_ASSERT(cmpSystemMenuHandle_tag, 16);
-OFFSET_ASSERT(cmpSystemMenuHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpSystemMenuHandle_tag, callback, 8);
+    cmpSystemMenuHandle *pHandle; ///< 0x0
+} cmpSystemMenuSlot;
+SIZE_ASSERT(cmpSystemMenuSlot, 8);
+OFFSET_ASSERT(cmpSystemMenuSlot, pHandle, 0);
 
-struct cmpSystemMenuSlot_tag
+/// Size 0x10.
+typedef struct cmpSystemSeqStoryHandle_tag
 {
-    cmpSystemMenuHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpSystemMenuSlot_tag, 8);
-OFFSET_ASSERT(cmpSystemMenuSlot_tag, pHandle, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} cmpSystemSeqStoryHandle;
+SIZE_ASSERT(cmpSystemSeqStoryHandle, 16);
+OFFSET_ASSERT(cmpSystemSeqStoryHandle, unk0, 0);
+OFFSET_ASSERT(cmpSystemSeqStoryHandle, pOwner, 8);
 
-struct cmpSystemSeqStoryHandle_tag
+/// Size 0x8.
+typedef struct cmpSystemSeqStorySlot_tag
 {
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(cmpSystemSeqStoryHandle_tag, 16);
-OFFSET_ASSERT(cmpSystemSeqStoryHandle_tag, unk0, 0);
-OFFSET_ASSERT(cmpSystemSeqStoryHandle_tag, pOwner, 8);
-
-struct cmpSystemSeqStorySlot_tag
-{
-    cmpSystemSeqStoryHandle_tag *pHandle;
-};
-SIZE_ASSERT(cmpSystemSeqStorySlot_tag, 8);
-OFFSET_ASSERT(cmpSystemSeqStorySlot_tag, pHandle, 0);
+    cmpSystemSeqStoryHandle *pHandle; ///< 0x0
+} cmpSystemSeqStorySlot;
+SIZE_ASSERT(cmpSystemSeqStorySlot, 8);
+OFFSET_ASSERT(cmpSystemSeqStorySlot, pHandle, 0);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpItemSequence(s32 *a0, u8 *a1, cmpItemSequenceCtrl_tag *a2, cmpItemSeqState_tag *a3, long double a4);
+s64 cmpItemSequence(s32 *a0, u8 *a1, cmpItemSequenceCtrl *a2, cmpItemSeqState *a3, long double a4);
 s64 cmpItemPreUse(s32 *mode, _cmp_item_draw_type *item_menu);
 s64 cmpItemSeqCategoryJump(_cmp_item_draw_type *a0, _cmp_item_draw_type *a1);
 s32 cmpExecItem(s16 userIdx, _cmp_item_draw_type *tgtIdx, _cmp_item_draw_type *item_menu);
 void cmpItemLRChg(_cmp_item_draw_type *item_menu, s32 *mode);
-s64 cmpRootObjectsCreate(cmpSlotTaskBase_tag *a0, cmpRootObjectsAllocator_tag *a1);
-s64 cmpSlotTaskReleaseObjects(cmpSlotTaskBase_tag *a0);
-s64 cmpSlotTaskDestroy(cmpSlotTask_tag *a1);
-gfdTask_tag *startCamp(gfdTask_tag *ldr, s16 pcIdx);
-s64 cmpSystemMenuStartIfFlag(gfdTask_tag *a1);
+#ifdef __cplusplus
+s64 cmpRootObjectsCreate(cmpSlotTaskBase *a0, cmpRootObjectsAllocator *a1);
+#else
+s64 cmpRootObjectsCreate(cmpSlotTaskBase *a0, void *a1);
+#endif
+s64 cmpSlotTaskReleaseObjects(cmpSlotTaskBase *a0);
+#ifdef __cplusplus
+s64 cmpSlotTaskDestroy(cmpSlotTask *a1);
+#else
+s64 cmpSlotTaskDestroy(void *a1);
+#endif
+gfdTask *startCamp(gfdTask *ldr, s16 pcIdx);
+s64 cmpSystemMenuStartIfFlag(gfdTask *a1);
 #ifdef __cplusplus
 }
 #endif

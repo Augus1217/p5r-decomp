@@ -4,17 +4,18 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct CriAllocator
+class CriAllocator
 {
+public:
     // layout unknown: no IDB struct
     s64 GetWorstExtraSize(unsigned int a0);
 };
-#else
 #endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+s64 criHeapFreeObject(char *a0, s64 a1);
 void criHeap_Initialize(void);
 void criHeap_Finalize(void);
 void *criHeap_AllocFix(void *a0);

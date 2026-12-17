@@ -106,7 +106,7 @@ s64 fldScript_FLD_MY_PALACE_GET_ITEM(void);
 s64 fldScript_FLD_MY_PALACE_REQ_ANNOUNCE(void);
 s64 fldScript_FLD_GET_QR_ID(void);
 s64 fldScript_FLD_DISP_QR(void);
-void fldMatrix4Multiply(fldCameraMatrix_tag *a0, fldCameraMatrix_tag *a1, fldHitResult_tag *a2);
+void fldMatrix4Multiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *a2);
 void setBattleResult(void);
 #ifdef __cplusplus
 }

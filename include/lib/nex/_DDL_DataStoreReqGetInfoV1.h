@@ -4,36 +4,40 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct DataStoreKeyValue
+class DataStoreKeyValue
 {
+public:
     // layout unknown: no IDB struct
     ~DataStoreKeyValue();
 };
 } }
 
 namespace nn { namespace nex { 
-struct _DDL_DataStoreReqGetInfoV1
+/// Size 0x68.
+class _DDL_DataStoreReqGetInfoV1
 {
-    s64 m_unk0;
-    u8 m_unk8[8];
-    s64 m_unk10;
-    u8 m_unk18[32];
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[16];
-    s64 m_unk58;
-    s64 m_unk60;
-    ~_DDL_DataStoreReqGetInfoV1();
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_name; ///< 0x10
+    u8 m_unk18[32]; ///< 0x18
+    s64 m_pHead; ///< 0x38
+    s64 m_pTail; ///< 0x40
+    u8 m_unk48[16]; ///< 0x48
+    s64 m_pBuffer; ///< 0x58
+    s64 m_pBackup; ///< 0x60
+
     static s64 Extract(unsigned long a0, long a1);
+    ~_DDL_DataStoreReqGetInfoV1();
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, 104);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk40, 64);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk48, 72);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk58, 88);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqGetInfoV1, m_unk60, 96);
+SIZE_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, 104);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_name, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_pHead, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_pTail, 64);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_unk48, 72);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_pBuffer, 88);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqGetInfoV1, m_pBackup, 96);

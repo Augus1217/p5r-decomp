@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace btl { 
-struct Frequency
+class Frequency
 {
+public:
     // layout unknown: no IDB struct
     ~Frequency();
 };

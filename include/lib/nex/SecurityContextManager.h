@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct SecurityContextManager
+class SecurityContextManager
 {
+public:
     // layout unknown: no IDB struct
     ~SecurityContextManager();
     s64 GetInstance();

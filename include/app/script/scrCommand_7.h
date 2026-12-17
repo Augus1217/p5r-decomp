@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *scrCommand_SEL_GENERIC_EX(void);
+gfdTask *scrCommand_SEL_GENERIC_EX(void);
 void scrSelGenericProcStart(s64 a1, s64 a1_, s64 a3);
 s64 scrCommand_SEL_GENERIC(void);
-gfdTask_tag *scrCommand_SEL_GENERIC_NOT_CANCEL(void);
-gfdTask_tag *scrCommand_SEL_GENERIC_NOT_HELP(void);
+gfdTask *scrCommand_SEL_GENERIC_NOT_CANCEL(void);
+gfdTask *scrCommand_SEL_GENERIC_NOT_HELP(void);
 s64 scrCommand_SEL_GENERIC_MASK(void);
 s64 scrCommand_SEL_GENERIC_DISABLE(void);
 s64 scrCommand_INIT_ITEM_SELECT(void);

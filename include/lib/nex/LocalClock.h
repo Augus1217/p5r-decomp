@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct LocalClock
+class LocalClock
 {
+public:
     // layout unknown: no IDB struct
     ~LocalClock();
 };

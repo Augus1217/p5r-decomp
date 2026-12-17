@@ -3,77 +3,66 @@
 #include "types.h"
 #include "forward.h"
 
-struct bulletAlgoConstructionInfo_tag
+/// Size 0x10.
+typedef struct bulletAlgoConstructionInfo_tag
 {
-    u8 unk0[8];
-    s64 pUserData;
-};
-SIZE_ASSERT(bulletAlgoConstructionInfo_tag, 16);
-OFFSET_ASSERT(bulletAlgoConstructionInfo_tag, unk0, 0);
-OFFSET_ASSERT(bulletAlgoConstructionInfo_tag, pUserData, 8);
+    u64 *pAllocator; ///< 0x0
+    s64 pUserData; ///< 0x8
+} bulletAlgoConstructionInfo;
+SIZE_ASSERT(bulletAlgoConstructionInfo, 16);
+OFFSET_ASSERT(bulletAlgoConstructionInfo, pAllocator, 0);
+OFFSET_ASSERT(bulletAlgoConstructionInfo, pUserData, 8);
 
-struct bulletCompoundAlgo_tag
+/// Size 0x48.
+typedef struct bulletCompoundAlgo_tag
 {
-    s64 pChildAlgo;
-    u8 unk8[12];
-    s32 pairIndex;
-    u8 unk18[8];
-    s64 pSavedPair;
-    u8 isOwned;
-    u8 unk29[7];
-    u8 isSwapped;
-    u8 unk31[7];
-    s64 pDispatcher;
-    u8 isDirty;
-    u8 unk41[3];
-    s32 childType;
-};
-SIZE_ASSERT(bulletCompoundAlgo_tag, 72);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, pChildAlgo, 0);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, unk8, 8);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, pairIndex, 20);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, unk18, 24);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, pSavedPair, 32);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, isOwned, 40);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, unk29, 41);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, isSwapped, 48);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, unk31, 49);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, pDispatcher, 56);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, isDirty, 64);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, unk41, 65);
-OFFSET_ASSERT(bulletCompoundAlgo_tag, childType, 68);
+    s64 pChildAlgo; ///< 0x0
+    u8 unk8[12]; ///< 0x8
+    s32 pairIndex; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s64 pSavedPair; ///< 0x20
+    u8 isOwned; ///< 0x28
+    u8 unk29[7]; ///< 0x29
+    u8 isSwapped; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 pDispatcher; ///< 0x38
+    u8 isDirty; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 childType; ///< 0x44
+} bulletCompoundAlgo;
+SIZE_ASSERT(bulletCompoundAlgo, 72);
+OFFSET_ASSERT(bulletCompoundAlgo, pChildAlgo, 0);
+OFFSET_ASSERT(bulletCompoundAlgo, unk8, 8);
+OFFSET_ASSERT(bulletCompoundAlgo, pairIndex, 20);
+OFFSET_ASSERT(bulletCompoundAlgo, unk18, 24);
+OFFSET_ASSERT(bulletCompoundAlgo, pSavedPair, 32);
+OFFSET_ASSERT(bulletCompoundAlgo, isOwned, 40);
+OFFSET_ASSERT(bulletCompoundAlgo, unk29, 41);
+OFFSET_ASSERT(bulletCompoundAlgo, isSwapped, 48);
+OFFSET_ASSERT(bulletCompoundAlgo, unk31, 49);
+OFFSET_ASSERT(bulletCompoundAlgo, pDispatcher, 56);
+OFFSET_ASSERT(bulletCompoundAlgo, isDirty, 64);
+OFFSET_ASSERT(bulletCompoundAlgo, unk41, 65);
+OFFSET_ASSERT(bulletCompoundAlgo, childType, 68);
 
-struct bulletCompoundPairSlot_tag
+/// Size 0xD0.
+typedef struct bulletCompoundPairSlot_tag
 {
-    u8 unk0[200];
-    s64 pPairData;
-};
-SIZE_ASSERT(bulletCompoundPairSlot_tag, 208);
-OFFSET_ASSERT(bulletCompoundPairSlot_tag, unk0, 0);
-OFFSET_ASSERT(bulletCompoundPairSlot_tag, pPairData, 200);
+    u8 unk0[200]; ///< 0x0
+    s64 pPairData; ///< 0xC8
+} bulletCompoundPairSlot;
+SIZE_ASSERT(bulletCompoundPairSlot, 208);
+OFFSET_ASSERT(bulletCompoundPairSlot, unk0, 0);
+OFFSET_ASSERT(bulletCompoundPairSlot, pPairData, 200);
 
-struct bulletNeedleQuery_fields
+/// Size 0x10.
+class bulletNeedleQuery
 {
-    u8 m_unk8[8];
-};
-SIZE_ASSERT(bulletNeedleQuery_fields, 8);
-OFFSET_ASSERT(bulletNeedleQuery_fields, m_unk8, 0);
+public:
+    u8 m_unk8[8]; ///< 0x8
 
-struct bulletNeedleQuery
-{
-    bulletNeedleQuery_fields fields;
     virtual ~bulletNeedleQuery();
+    virtual s64 CreateCollisionAlgorithm(s64 a0, s64 a1);
 };
 SIZE_ASSERT(bulletNeedleQuery, 16);
-OFFSET_ASSERT(bulletNeedleQuery, fields, 8);
-
-struct bulletNeedleQuery_vtbl
-{
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*CreateCollisionAlgorithm)(u64 *, s64, s64);
-};
-SIZE_ASSERT(bulletNeedleQuery_vtbl, 24);
-OFFSET_ASSERT(bulletNeedleQuery_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletNeedleQuery_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletNeedleQuery_vtbl, CreateCollisionAlgorithm, 16);
+OFFSET_ASSERT(bulletNeedleQuery, m_unk8, 8);

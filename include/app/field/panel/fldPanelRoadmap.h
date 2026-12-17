@@ -3,790 +3,884 @@
 #include "types.h"
 #include "forward.h"
 
-union __n64
+/// Size 0x38.
+typedef struct fldPanelRoadmapBlinkWork_tag
 {
-    u64 n64_u64[1];
-    u32 n64_u32[2];
-    u16 n64_u16[4];
-    u8 n64_u8[8];
-    s64 n64_i64[1];
-    s32 n64_i32[2];
-    s16 n64_i16[4];
-    s8 n64_i8[8];
-    f32 n64_f32[2];
-    f64 n64_f64[1];
-};
-SIZE_ASSERT(__n64, 8);
-OFFSET_ASSERT(__n64, n64_u64, 0);
-OFFSET_ASSERT(__n64, n64_u32, 0);
-OFFSET_ASSERT(__n64, n64_u16, 0);
-OFFSET_ASSERT(__n64, n64_u8, 0);
-OFFSET_ASSERT(__n64, n64_i64, 0);
-OFFSET_ASSERT(__n64, n64_i32, 0);
-OFFSET_ASSERT(__n64, n64_i16, 0);
-OFFSET_ASSERT(__n64, n64_i8, 0);
-OFFSET_ASSERT(__n64, n64_f32, 0);
-OFFSET_ASSERT(__n64, n64_f64, 0);
+    s16 frame; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u8 blinkOuter; ///< 0x4
+    u8 unk5[15]; ///< 0x5
+    u8 blinkMid; ///< 0x14
+    u8 unk15[15]; ///< 0x15
+    u8 blinkInner; ///< 0x24
+    u8 unk25[15]; ///< 0x25
+    f32 timer; ///< 0x34
+} fldPanelRoadmapBlinkWork;
+SIZE_ASSERT(fldPanelRoadmapBlinkWork, 56);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, frame, 0);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk2, 2);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkOuter, 4);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk5, 5);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkMid, 20);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk15, 21);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, blinkInner, 36);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, unk25, 37);
+OFFSET_ASSERT(fldPanelRoadmapBlinkWork, timer, 52);
 
-struct fldPanelRoadmapBlinkWork_tag
+/// Size 0xA0.
+typedef struct fldPanelRoadmapDrag_tag
 {
-    s16 frame;
-    u8 unk2[2];
-    u8 blinkOuter;
-    u8 unk5[15];
-    u8 blinkMid;
-    u8 unk15[15];
-    u8 blinkInner;
-    u8 unk25[15];
-    f32 timer;
-};
-SIZE_ASSERT(fldPanelRoadmapBlinkWork_tag, 56);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, frame, 0);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, unk2, 2);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, blinkOuter, 4);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, unk5, 5);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, blinkMid, 20);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, unk15, 21);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, blinkInner, 36);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, unk25, 37);
-OFFSET_ASSERT(fldPanelRoadmapBlinkWork_tag, timer, 52);
+    u8 isSelected; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pCurItem; ///< 0x8
+    u8 isHover; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pHoverItem; ///< 0x18
+    u8 isPressed; ///< 0x20
+    u8 unk21[7]; ///< 0x21
+    s64 pPressItem; ///< 0x28
+    u8 isEnabled; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 pEnableItem; ///< 0x38
+    u8 isVisible; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+    s64 pVisibleItem; ///< 0x48
+    u8 isLocked; ///< 0x50
+    u8 unk51[7]; ///< 0x51
+    s64 pLockedItem; ///< 0x58
+    u8 isChecked; ///< 0x60
+    u8 unk61[7]; ///< 0x61
+    s64 pCheckedItem; ///< 0x68
+    u8 isFocused; ///< 0x70
+    u8 unk71[7]; ///< 0x71
+    s64 pFocusItem; ///< 0x78
+    u8 isHidden; ///< 0x80
+    u8 unk81[7]; ///< 0x81
+    s64 pHiddenItem; ///< 0x88
+    u8 isMoved; ///< 0x90
+    u8 unk91[7]; ///< 0x91
+    s64 pMovedItem; ///< 0x98
+} fldPanelRoadmapDrag;
+SIZE_ASSERT(fldPanelRoadmapDrag, 160);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isSelected, 0);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk1, 1);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pCurItem, 8);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isHover, 16);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk11, 17);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pHoverItem, 24);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isPressed, 32);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk21, 33);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pPressItem, 40);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isEnabled, 48);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk31, 49);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pEnableItem, 56);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isVisible, 64);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk41, 65);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pVisibleItem, 72);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isLocked, 80);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk51, 81);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pLockedItem, 88);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isChecked, 96);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk61, 97);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pCheckedItem, 104);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isFocused, 112);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk71, 113);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pFocusItem, 120);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isHidden, 128);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk81, 129);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pHiddenItem, 136);
+OFFSET_ASSERT(fldPanelRoadmapDrag, isMoved, 144);
+OFFSET_ASSERT(fldPanelRoadmapDrag, unk91, 145);
+OFFSET_ASSERT(fldPanelRoadmapDrag, pMovedItem, 152);
 
-struct fldPanelRoadmapDrag_tag
+/// Size 0x50.
+typedef struct fldPanelRoadmapEntry_tag
 {
-    u8 isSelected;
-    u8 unk1[7];
-    s64 pCurItem;
-    u8 isHover;
-    u8 unk11[7];
-    s64 pHoverItem;
-    u8 isPressed;
-    u8 unk21[7];
-    s64 pPressItem;
-    u8 isEnabled;
-    u8 unk31[7];
-    s64 pEnableItem;
-    u8 isVisible;
-    u8 unk41[7];
-    s64 pVisibleItem;
-    u8 isLocked;
-    u8 unk51[7];
-    s64 pLockedItem;
-    u8 isChecked;
-    u8 unk61[7];
-    s64 pCheckedItem;
-    u8 isFocused;
-    u8 unk71[7];
-    s64 pFocusItem;
-    u8 isHidden;
-    u8 unk81[7];
-    s64 pHiddenItem;
-    u8 isMoved;
-    u8 unk91[7];
-    s64 pMovedItem;
-};
-SIZE_ASSERT(fldPanelRoadmapDrag_tag, 160);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isSelected, 0);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk1, 1);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pCurItem, 8);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isHover, 16);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk11, 17);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pHoverItem, 24);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isPressed, 32);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk21, 33);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pPressItem, 40);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isEnabled, 48);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk31, 49);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pEnableItem, 56);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isVisible, 64);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk41, 65);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pVisibleItem, 72);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isLocked, 80);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk51, 81);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pLockedItem, 88);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isChecked, 96);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk61, 97);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pCheckedItem, 104);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isFocused, 112);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk71, 113);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pFocusItem, 120);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isHidden, 128);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk81, 129);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pHiddenItem, 136);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, isMoved, 144);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, unk91, 145);
-OFFSET_ASSERT(fldPanelRoadmapDrag_tag, pMovedItem, 152);
+    s16 index; ///< 0x0
+    u8 unk2[10]; ///< 0x2
+    s32 itemId; ///< 0xC
+    u8 unk10[56]; ///< 0x10
+    s16 count; ///< 0x48
+    u8 unk4a[6]; ///< 0x4A
+} fldPanelRoadmapEntry;
+SIZE_ASSERT(fldPanelRoadmapEntry, 80);
+OFFSET_ASSERT(fldPanelRoadmapEntry, index, 0);
+OFFSET_ASSERT(fldPanelRoadmapEntry, unk2, 2);
+OFFSET_ASSERT(fldPanelRoadmapEntry, itemId, 12);
+OFFSET_ASSERT(fldPanelRoadmapEntry, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapEntry, count, 72);
+OFFSET_ASSERT(fldPanelRoadmapEntry, unk4a, 74);
 
-struct fldPanelRoadmapHandlerSlot_tag
+/// Size 0x20.
+typedef struct fldPanelRoadmapHandlerSlot_tag
 {
-    u8 unk0[24];
-    s64 update;
-};
-SIZE_ASSERT(fldPanelRoadmapHandlerSlot_tag, 32);
-OFFSET_ASSERT(fldPanelRoadmapHandlerSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapHandlerSlot_tag, update, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 update; ///< 0x18
+} fldPanelRoadmapHandlerSlot;
+SIZE_ASSERT(fldPanelRoadmapHandlerSlot, 32);
+OFFSET_ASSERT(fldPanelRoadmapHandlerSlot, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapHandlerSlot, update, 24);
 
-struct fldPanelRoadmapHandler_tag
+/// Size 0x8.
+typedef struct fldPanelRoadmapHandler_tag
 {
-    fldPanelRoadmapHandlerSlot_tag *pSlot;
-};
-SIZE_ASSERT(fldPanelRoadmapHandler_tag, 8);
-OFFSET_ASSERT(fldPanelRoadmapHandler_tag, pSlot, 0);
+    fldPanelRoadmapHandlerSlot *pSlot; ///< 0x0
+} fldPanelRoadmapHandler;
+SIZE_ASSERT(fldPanelRoadmapHandler, 8);
+OFFSET_ASSERT(fldPanelRoadmapHandler, pSlot, 0);
 
-struct fldPanelRoadmapInitWork_tag
+/// Size 0x368.
+typedef struct fldPanelRoadmapInitWork_tag
 {
-    u8 unk0[104];
-    s64 pRef;
-    u8 unk70[752];
-    u8 unk360;
-    u8 unk361[7];
-};
-SIZE_ASSERT(fldPanelRoadmapInitWork_tag, 872);
-OFFSET_ASSERT(fldPanelRoadmapInitWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapInitWork_tag, pRef, 104);
-OFFSET_ASSERT(fldPanelRoadmapInitWork_tag, unk70, 112);
-OFFSET_ASSERT(fldPanelRoadmapInitWork_tag, unk360, 864);
-OFFSET_ASSERT(fldPanelRoadmapInitWork_tag, unk361, 865);
+    u8 unk0[8]; ///< 0x0
+    void *pInputRegistry; ///< 0x8
+    u8 unk10[88]; ///< 0x10
+    s64 pRef; ///< 0x68
+    u8 unk70[96]; ///< 0x70
+    void *pRefCounted; ///< 0xD0
+    s8 isReady; ///< 0xD8
+    u8 unkd9[647]; ///< 0xD9
+    u8 unk360; ///< 0x360
+    u8 unk361[7]; ///< 0x361
+} fldPanelRoadmapInitWork;
+SIZE_ASSERT(fldPanelRoadmapInitWork, 872);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, pInputRegistry, 8);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, pRef, 104);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unk70, 112);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, pRefCounted, 208);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, isReady, 216);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unkd9, 217);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unk360, 864);
+OFFSET_ASSERT(fldPanelRoadmapInitWork, unk361, 865);
 
-struct fldPanelRoadmapInput_tag
+/// Size 0xE0.
+typedef struct fldPanelRoadmapInput_tag
 {
-    u8 unk0[8];
-    s64 pSource;
-    u8 unk10[192];
-    s64 pRef;
-    u8 unkd8[1];
-    u8 pad_d9[7];
-};
-SIZE_ASSERT(fldPanelRoadmapInput_tag, 224);
-OFFSET_ASSERT(fldPanelRoadmapInput_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapInput_tag, pSource, 8);
-OFFSET_ASSERT(fldPanelRoadmapInput_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelRoadmapInput_tag, pRef, 208);
-OFFSET_ASSERT(fldPanelRoadmapInput_tag, unkd8, 216);
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+    u8 unk10[192]; ///< 0x10
+    s64 pRef; ///< 0xD0
+    u8 unkd8[1]; ///< 0xD8
+    u8 pad_d9[7]; ///< 0xD9
+} fldPanelRoadmapInput;
+SIZE_ASSERT(fldPanelRoadmapInput, 224);
+OFFSET_ASSERT(fldPanelRoadmapInput, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapInput, pSource, 8);
+OFFSET_ASSERT(fldPanelRoadmapInput, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapInput, pRef, 208);
+OFFSET_ASSERT(fldPanelRoadmapInput, unkd8, 216);
 
-struct fldPanelRoadmapItemData_tag
+/// Size 0x80.
+typedef struct fldPanelRoadmapItemData_tag
 {
-    u8 unk0[24];
-    s64 flags;
-    u8 unk20[88];
-    fldPanelRoadmapItemList_tag *pList;
-};
-SIZE_ASSERT(fldPanelRoadmapItemData_tag, 128);
-OFFSET_ASSERT(fldPanelRoadmapItemData_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapItemData_tag, flags, 24);
-OFFSET_ASSERT(fldPanelRoadmapItemData_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapItemData_tag, pList, 120);
+    s64 pBuf; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 state; ///< 0x10
+    s64 flags; ///< 0x18
+    u8 unk20[16]; ///< 0x20
+    fldPanelRoadmapEntry *pEntry; ///< 0x30
+    s64 pSub; ///< 0x38
+    s64 pOwner; ///< 0x40
+    s64 pChild; ///< 0x48
+    s64 pNext; ///< 0x50
+    u8 unk58[8]; ///< 0x58
+    s32 total; ///< 0x60
+    s32 step; ///< 0x64
+    u32 key; ///< 0x68
+    s32 id; ///< 0x6C
+    s16 slot; ///< 0x70
+    u8 unk72[2]; ///< 0x72
+    s32 selIdx; ///< 0x74
+    fldPanelRoadmapItemList *pList; ///< 0x78
+} fldPanelRoadmapItemData;
+SIZE_ASSERT(fldPanelRoadmapItemData, 128);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pBuf, 0);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pPrev, 8);
+OFFSET_ASSERT(fldPanelRoadmapItemData, state, 16);
+OFFSET_ASSERT(fldPanelRoadmapItemData, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapItemData, unk20, 32);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pEntry, 48);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pSub, 56);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pOwner, 64);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pChild, 72);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pNext, 80);
+OFFSET_ASSERT(fldPanelRoadmapItemData, unk58, 88);
+OFFSET_ASSERT(fldPanelRoadmapItemData, total, 96);
+OFFSET_ASSERT(fldPanelRoadmapItemData, step, 100);
+OFFSET_ASSERT(fldPanelRoadmapItemData, key, 104);
+OFFSET_ASSERT(fldPanelRoadmapItemData, id, 108);
+OFFSET_ASSERT(fldPanelRoadmapItemData, slot, 112);
+OFFSET_ASSERT(fldPanelRoadmapItemData, unk72, 114);
+OFFSET_ASSERT(fldPanelRoadmapItemData, selIdx, 116);
+OFFSET_ASSERT(fldPanelRoadmapItemData, pList, 120);
 
-struct fldPanelRoadmapItemList_tag
+/// Size 0xA.
+typedef struct fldPanelRoadmapItemList_tag
 {
-    u8 unk0[8];
-    s16 count;
-};
-SIZE_ASSERT(fldPanelRoadmapItemList_tag, 10);
-OFFSET_ASSERT(fldPanelRoadmapItemList_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapItemList_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s16 count; ///< 0x8
+} fldPanelRoadmapItemList;
+SIZE_ASSERT(fldPanelRoadmapItemList, 10);
+OFFSET_ASSERT(fldPanelRoadmapItemList, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapItemList, count, 8);
 
-struct fldPanelRoadmapItem_tag
+/// Size 0x50.
+typedef struct fldPanelRoadmapItem_tag
 {
-    u8 unk0[72];
-    fldPanelRoadmapItemData_tag *pData;
-};
-SIZE_ASSERT(fldPanelRoadmapItem_tag, 80);
-OFFSET_ASSERT(fldPanelRoadmapItem_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapItem_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    fldPanelRoadmapItemData *pData; ///< 0x48
+} fldPanelRoadmapItem;
+SIZE_ASSERT(fldPanelRoadmapItem, 80);
+OFFSET_ASSERT(fldPanelRoadmapItem, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapItem, pData, 72);
 
-struct fldPanelRoadmapLayerInfo_tag
+/// Size 0xD.
+typedef struct fldPanelRoadmapLayerInfo_tag
 {
-    u8 unk0[12];
-    u8 flags;
-};
-SIZE_ASSERT(fldPanelRoadmapLayerInfo_tag, 13);
-OFFSET_ASSERT(fldPanelRoadmapLayerInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapLayerInfo_tag, flags, 12);
+    u8 unk0[12]; ///< 0x0
+    u8 flags; ///< 0xC
+} fldPanelRoadmapLayerInfo;
+SIZE_ASSERT(fldPanelRoadmapLayerInfo, 13);
+OFFSET_ASSERT(fldPanelRoadmapLayerInfo, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapLayerInfo, flags, 12);
 
-struct fldPanelRoadmapMouse_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapMouse_tag
 {
-    u8 enabled;
-    u8 unk1[7];
-    fldPanelRoadmapRefFlags_tag *pRefFlags;
-};
-SIZE_ASSERT(fldPanelRoadmapMouse_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapMouse_tag, enabled, 0);
-OFFSET_ASSERT(fldPanelRoadmapMouse_tag, unk1, 1);
-OFFSET_ASSERT(fldPanelRoadmapMouse_tag, pRefFlags, 8);
+    u8 enabled; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    fldPanelRoadmapRefFlags *pRefFlags; ///< 0x8
+} fldPanelRoadmapMouse;
+SIZE_ASSERT(fldPanelRoadmapMouse, 16);
+OFFSET_ASSERT(fldPanelRoadmapMouse, enabled, 0);
+OFFSET_ASSERT(fldPanelRoadmapMouse, unk1, 1);
+OFFSET_ASSERT(fldPanelRoadmapMouse, pRefFlags, 8);
 
-struct fldPanelRoadmapObject_tag
+/// Size 0xD8.
+typedef struct fldPanelRoadmapObject_tag
 {
-    s64 pData;
-    fldPanelRoadmapUpdater_tag *pUpdater;
-    s64 pChildren;
-    s64 childCount;
-    u8 unk20[8];
-    fldPanelRoadmapHandler_tag *pHandler;
-    u8 unk30[160];
-    s64 pRef;
-};
-SIZE_ASSERT(fldPanelRoadmapObject_tag, 216);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, pData, 0);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, pUpdater, 8);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, pChildren, 16);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, childCount, 24);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, pHandler, 40);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, unk30, 48);
-OFFSET_ASSERT(fldPanelRoadmapObject_tag, pRef, 208);
+    s64 pData; ///< 0x0
+    fldPanelRoadmapUpdater *pUpdater; ///< 0x8
+    s64 pChildren; ///< 0x10
+    s64 childCount; ///< 0x18
+    s32 flags; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    fldPanelRoadmapHandler *pHandler; ///< 0x28
+    u8 unk30[160]; ///< 0x30
+    s64 pRef; ///< 0xD0
+} fldPanelRoadmapObject;
+SIZE_ASSERT(fldPanelRoadmapObject, 216);
+OFFSET_ASSERT(fldPanelRoadmapObject, pData, 0);
+OFFSET_ASSERT(fldPanelRoadmapObject, pUpdater, 8);
+OFFSET_ASSERT(fldPanelRoadmapObject, pChildren, 16);
+OFFSET_ASSERT(fldPanelRoadmapObject, childCount, 24);
+OFFSET_ASSERT(fldPanelRoadmapObject, flags, 32);
+OFFSET_ASSERT(fldPanelRoadmapObject, unk24, 36);
+OFFSET_ASSERT(fldPanelRoadmapObject, pHandler, 40);
+OFFSET_ASSERT(fldPanelRoadmapObject, unk30, 48);
+OFFSET_ASSERT(fldPanelRoadmapObject, pRef, 208);
 
-struct fldPanelRoadmapPartKey_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapPartKey_tag
 {
-    u8 unk0[2];
-    u8 kind;
-    u8 layer;
-    u8 unk4[4];
-    s16 partId;
-    u8 unka[2];
-    s32 flags;
-};
-SIZE_ASSERT(fldPanelRoadmapPartKey_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, kind, 2);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, layer, 3);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, unk4, 4);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, partId, 8);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, unka, 10);
-OFFSET_ASSERT(fldPanelRoadmapPartKey_tag, flags, 12);
+    s16 sortKey; ///< 0x0
+    u8 kind; ///< 0x2
+    u8 layer; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+    s16 partId; ///< 0x8
+    u8 unka[2]; ///< 0xA
+    s32 flags; ///< 0xC
+} fldPanelRoadmapPartKey;
+SIZE_ASSERT(fldPanelRoadmapPartKey, 16);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, sortKey, 0);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, kind, 2);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, layer, 3);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, unk4, 4);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, partId, 8);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, unka, 10);
+OFFSET_ASSERT(fldPanelRoadmapPartKey, flags, 12);
 
-struct fldPanelRoadmapParts_tag
+/// Size 0x48.
+typedef struct fldPanelRoadmapParts_tag
 {
-    u8 unk0[8];
-    s64 pPrev;
-    s64 pNext;
-    s64 pParent;
-    s64 pChild;
-    s64 pOwner;
-    s64 pHead;
-    s64 pTail;
-    s64 pWork;
-};
-SIZE_ASSERT(fldPanelRoadmapParts_tag, 72);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pPrev, 8);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pNext, 16);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pParent, 24);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pChild, 32);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pOwner, 40);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pHead, 48);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pTail, 56);
-OFFSET_ASSERT(fldPanelRoadmapParts_tag, pWork, 64);
+    u8 unk0[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 pNext; ///< 0x10
+    s64 pParent; ///< 0x18
+    s64 pChild; ///< 0x20
+    s64 pOwner; ///< 0x28
+    s64 pHead; ///< 0x30
+    s64 pTail; ///< 0x38
+    s64 pWork; ///< 0x40
+} fldPanelRoadmapParts_t;
+SIZE_ASSERT(fldPanelRoadmapParts_t, 72);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pPrev, 8);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pNext, 16);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pParent, 24);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pChild, 32);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pOwner, 40);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pHead, 48);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pTail, 56);
+OFFSET_ASSERT(fldPanelRoadmapParts_t, pWork, 64);
 
-struct fldPanelRoadmapPivot_tag
+/// Size 0x8.
+typedef struct fldPanelRoadmapPivot_tag
 {
-    f32 posX;
-    u8 posY[4];
-};
-SIZE_ASSERT(fldPanelRoadmapPivot_tag, 8);
-OFFSET_ASSERT(fldPanelRoadmapPivot_tag, posX, 0);
-OFFSET_ASSERT(fldPanelRoadmapPivot_tag, posY, 4);
+    f32 posX; ///< 0x0
+    u8 posY[4]; ///< 0x4
+} fldPanelRoadmapPivot;
+SIZE_ASSERT(fldPanelRoadmapPivot, 8);
+OFFSET_ASSERT(fldPanelRoadmapPivot, posX, 0);
+OFFSET_ASSERT(fldPanelRoadmapPivot, posY, 4);
 
-struct fldPanelRoadmapQuickDrawArg_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapQuickDrawArg_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(fldPanelRoadmapQuickDrawArg_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapQuickDrawArg_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapQuickDrawArg_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} fldPanelRoadmapQuickDrawArg;
+SIZE_ASSERT(fldPanelRoadmapQuickDrawArg, 16);
+OFFSET_ASSERT(fldPanelRoadmapQuickDrawArg, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapQuickDrawArg, pTexture, 8);
 
-struct fldPanelRoadmapRefFlags_tag
+/// Size 0x11.
+typedef struct fldPanelRoadmapRefFlags_tag
 {
-    u8 unk0[16];
-    u8 isVisible;
-};
-SIZE_ASSERT(fldPanelRoadmapRefFlags_tag, 17);
-OFFSET_ASSERT(fldPanelRoadmapRefFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapRefFlags_tag, isVisible, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 isVisible; ///< 0x10
+} fldPanelRoadmapRefFlags;
+SIZE_ASSERT(fldPanelRoadmapRefFlags, 17);
+OFFSET_ASSERT(fldPanelRoadmapRefFlags, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapRefFlags, isVisible, 16);
 
-struct fldPanelRoadmapRefreshData_tag
+/// Size 0x638.
+typedef struct fldPanelRoadmapRefreshData_tag
 {
-    u8 unk0[256];
-    s64 pCameraTask;
-    u8 unk108[1320];
-    s64 pSpriteTask;
-};
-SIZE_ASSERT(fldPanelRoadmapRefreshData_tag, 1592);
-OFFSET_ASSERT(fldPanelRoadmapRefreshData_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapRefreshData_tag, pCameraTask, 256);
-OFFSET_ASSERT(fldPanelRoadmapRefreshData_tag, unk108, 264);
-OFFSET_ASSERT(fldPanelRoadmapRefreshData_tag, pSpriteTask, 1584);
+    u8 unk0[256]; ///< 0x0
+    s64 pCameraTask; ///< 0x100
+    u8 unk108[1320]; ///< 0x108
+    s64 pSpriteTask; ///< 0x630
+} fldPanelRoadmapRefreshData;
+SIZE_ASSERT(fldPanelRoadmapRefreshData, 1592);
+OFFSET_ASSERT(fldPanelRoadmapRefreshData, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapRefreshData, pCameraTask, 256);
+OFFSET_ASSERT(fldPanelRoadmapRefreshData, unk108, 264);
+OFFSET_ASSERT(fldPanelRoadmapRefreshData, pSpriteTask, 1584);
 
-struct fldPanelRoadmapRefreshHeader_tag
+/// Size 0x50.
+typedef struct fldPanelRoadmapRefreshHeader_tag
 {
-    u8 unk0[72];
-    s64 pInfo;
-};
-SIZE_ASSERT(fldPanelRoadmapRefreshHeader_tag, 80);
-OFFSET_ASSERT(fldPanelRoadmapRefreshHeader_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapRefreshHeader_tag, pInfo, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pInfo; ///< 0x48
+} fldPanelRoadmapRefreshHeader;
+SIZE_ASSERT(fldPanelRoadmapRefreshHeader, 80);
+OFFSET_ASSERT(fldPanelRoadmapRefreshHeader, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapRefreshHeader, pInfo, 72);
 
-struct fldPanelRoadmapRefreshView_tag
+/// Size 0xE00.
+typedef struct fldPanelRoadmapRefreshView_tag
 {
-    u8 isActive;
-    u8 unk1[3];
-    f32 posX;
-    f32 posY;
-    f32 angle;
-    s32 step;
-    u8 unk14[6];
-    u8 drawFlags;
-    u8 unk1b[1];
-    u8 stateFlags;
-    u8 unk1d[91];
-    fldPanelRoadmapLayerInfo_tag *pLayer;
-    fldPanelRoadmapViewInfo_tag *pViewInfo;
-    s64 pCursor;
-    s64 pNode;
-    u8 unk98[24];
-    s64 pVertC;
-    s64 unkb8;
-    s64 pCache;
-    u8 unkc8[32];
-    s32 frame;
-    s32 prevFrame;
-    s64 pTexture;
-    f32 scaleX;
-    f32 scaleY;
-    f32 fadeTime;
-    u8 unk104[8];
-    f32 fadeRate;
-    u8 unk110[12];
-    f32 alpha;
-    f32 baseW;
-    f32 baseH;
-    u8 unk128[8];
-    f32 scroll;
-    u8 unk134[4];
-    f32 unk138;
-    u8 unk13c[4];
-    f32 pivotX;
-    f32 pivotY;
-    u8 unk148[168];
-    f32 depth;
-    s32 unk1f4;
-    f32 originX;
-    f32 originY;
-    u8 unk200[8];
-    f32 dayPosX;
-    f32 dayBaseY;
-    u8 unk210[8];
-    f32 clipX;
-    f32 clipY;
-    f32 clipWidth;
-    f32 clipHeight;
-    f32 scale;
-    u8 unk22c[4];
-    f32 dayWidth;
-    f32 dayOffsetY;
-    u8 unk238[8];
-    s32 style;
-    u8 unk244[124];
-    f32 anchorX;
-    f32 anchorY;
-    f32 radius;
-    u8 unk2cc[20];
-    fldPanelRoadmapRefreshData_tag *pData;
-    u8 unk2e8[120];
-    f32 scrollStep;
-    f32 unk364;
-    fldPanelRoadmapRefreshHeader_tag *pHeader;
-    u8 unk370[2701];
-    u8 unkdfd;
-    u8 pad_dfe[2];
-};
-SIZE_ASSERT(fldPanelRoadmapRefreshView_tag, 3584);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, isActive, 0);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk1, 1);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, posX, 4);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, posY, 8);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, angle, 12);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, step, 16);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk14, 20);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, drawFlags, 26);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk1b, 27);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, stateFlags, 28);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk1d, 29);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pLayer, 120);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pViewInfo, 128);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pCursor, 136);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pNode, 144);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk98, 152);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pVertC, 176);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unkb8, 184);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pCache, 192);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unkc8, 200);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, frame, 232);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, prevFrame, 236);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pTexture, 240);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, scaleX, 248);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, scaleY, 252);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, fadeTime, 256);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk104, 260);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, fadeRate, 268);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk110, 272);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, alpha, 284);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, baseW, 288);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, baseH, 292);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk128, 296);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, scroll, 304);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk134, 308);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk138, 312);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk13c, 316);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pivotX, 320);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pivotY, 324);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk148, 328);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, depth, 496);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk1f4, 500);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, originX, 504);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, originY, 508);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk200, 512);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, dayPosX, 520);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, dayBaseY, 524);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk210, 528);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, clipX, 536);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, clipY, 540);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, clipWidth, 544);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, clipHeight, 548);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, scale, 552);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk22c, 556);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, dayWidth, 560);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, dayOffsetY, 564);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk238, 568);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, style, 576);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk244, 580);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, anchorX, 704);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, anchorY, 708);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, radius, 712);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk2cc, 716);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pData, 736);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk2e8, 744);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, scrollStep, 864);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk364, 868);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, pHeader, 872);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unk370, 880);
-OFFSET_ASSERT(fldPanelRoadmapRefreshView_tag, unkdfd, 3581);
+    u8 isActive; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 angle; ///< 0xC
+    s32 step; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s8 flags; ///< 0x18
+    u8 unk19[1]; ///< 0x19
+    u8 drawFlags; ///< 0x1A
+    u8 unk1b[1]; ///< 0x1B
+    u8 stateFlags; ///< 0x1C
+    u8 unk1d[91]; ///< 0x1D
+    fldPanelRoadmapLayerInfo *pLayer; ///< 0x78
+    fldPanelRoadmapViewInfo *pViewInfo; ///< 0x80
+    s64 pCursor; ///< 0x88
+    s64 pNode; ///< 0x90
+    u8 unk98[24]; ///< 0x98
+    s64 pVertC; ///< 0xB0
+    s64 unkb8; ///< 0xB8
+    s64 pCache; ///< 0xC0
+    u8 unkc8[32]; ///< 0xC8
+    s32 frame; ///< 0xE8
+    s32 prevFrame; ///< 0xEC
+    s64 pTexture; ///< 0xF0
+    f32 scaleX; ///< 0xF8
+    f32 scaleY; ///< 0xFC
+    f32 fadeTime; ///< 0x100
+    u8 unk104[8]; ///< 0x104
+    f32 fadeRate; ///< 0x10C
+    u8 unk110[12]; ///< 0x110
+    f32 alpha; ///< 0x11C
+    f32 baseW; ///< 0x120
+    f32 baseH; ///< 0x124
+    u8 unk128[8]; ///< 0x128
+    f32 scroll; ///< 0x130
+    u8 unk134[4]; ///< 0x134
+    f32 unk138; ///< 0x138
+    u8 unk13c[4]; ///< 0x13C
+    f32 pivotX; ///< 0x140
+    f32 pivotY; ///< 0x144
+    u8 unk148[168]; ///< 0x148
+    f32 depth; ///< 0x1F0
+    s32 unk1f4; ///< 0x1F4
+    f32 originX; ///< 0x1F8
+    f32 originY; ///< 0x1FC
+    u8 unk200[8]; ///< 0x200
+    f32 dayPosX; ///< 0x208
+    f32 dayBaseY; ///< 0x20C
+    u8 unk210[8]; ///< 0x210
+    f32 clipX; ///< 0x218
+    f32 clipY; ///< 0x21C
+    f32 clipWidth; ///< 0x220
+    f32 clipHeight; ///< 0x224
+    f32 scale; ///< 0x228
+    u8 unk22c[4]; ///< 0x22C
+    f32 dayWidth; ///< 0x230
+    f32 dayOffsetY; ///< 0x234
+    u8 unk238[8]; ///< 0x238
+    s32 style; ///< 0x240
+    u8 unk244[124]; ///< 0x244
+    f32 anchorX; ///< 0x2C0
+    f32 anchorY; ///< 0x2C4
+    f32 radius; ///< 0x2C8
+    u8 unk2cc[20]; ///< 0x2CC
+    fldPanelRoadmapRefreshData *pData; ///< 0x2E0
+    u8 unk2e8[120]; ///< 0x2E8
+    f32 scrollStep; ///< 0x360
+    f32 unk364; ///< 0x364
+    fldPanelRoadmapRefreshHeader *pHeader; ///< 0x368
+    u8 unk370[2701]; ///< 0x370
+    u8 unkdfd; ///< 0xDFD
+    u8 pad_dfe[2]; ///< 0xDFE
+} fldPanelRoadmapRefreshView;
+SIZE_ASSERT(fldPanelRoadmapRefreshView, 3584);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, isActive, 0);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk1, 1);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, posX, 4);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, posY, 8);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, angle, 12);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, step, 16);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk14, 20);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk19, 25);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, drawFlags, 26);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk1b, 27);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, stateFlags, 28);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk1d, 29);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pLayer, 120);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pViewInfo, 128);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pCursor, 136);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pNode, 144);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk98, 152);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pVertC, 176);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unkb8, 184);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pCache, 192);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unkc8, 200);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, frame, 232);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, prevFrame, 236);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pTexture, 240);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, scaleX, 248);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, scaleY, 252);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, fadeTime, 256);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk104, 260);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, fadeRate, 268);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk110, 272);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, alpha, 284);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, baseW, 288);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, baseH, 292);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk128, 296);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, scroll, 304);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk134, 308);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk138, 312);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk13c, 316);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pivotX, 320);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pivotY, 324);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk148, 328);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, depth, 496);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk1f4, 500);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, originX, 504);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, originY, 508);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk200, 512);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, dayPosX, 520);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, dayBaseY, 524);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk210, 528);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, clipX, 536);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, clipY, 540);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, clipWidth, 544);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, clipHeight, 548);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, scale, 552);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk22c, 556);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, dayWidth, 560);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, dayOffsetY, 564);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk238, 568);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, style, 576);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk244, 580);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, anchorX, 704);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, anchorY, 708);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, radius, 712);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk2cc, 716);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pData, 736);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk2e8, 744);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, scrollStep, 864);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk364, 868);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, pHeader, 872);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unk370, 880);
+OFFSET_ASSERT(fldPanelRoadmapRefreshView, unkdfd, 3581);
 
-struct fldPanelRoadmapRefs_tag
+/// Size 0xA0.
+typedef struct fldPanelRoadmapRefs_tag
 {
-    u8 unk0[8];
-    s64 pBase;
-    u8 unk10[8];
-    s64 pMain;
-    u8 unk20[8];
-    s64 pSide;
-    u8 unk30[8];
-    s64 pTop;
-    u8 unk40[8];
-    s64 pBottom;
-    u8 unk50[8];
-    s64 pLeft;
-    u8 unk60[8];
-    s64 pRight;
-    u8 unk70[8];
-    s64 pCore;
-    u8 unk80[8];
-    s64 pAux;
-    u8 unk90[8];
-    s64 pTail;
-};
-SIZE_ASSERT(fldPanelRoadmapRefs_tag, 160);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pBase, 8);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pMain, 24);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pSide, 40);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk30, 48);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pTop, 56);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk40, 64);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pBottom, 72);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk50, 80);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pLeft, 88);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk60, 96);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pRight, 104);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk70, 112);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pCore, 120);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk80, 128);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pAux, 136);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, unk90, 144);
-OFFSET_ASSERT(fldPanelRoadmapRefs_tag, pTail, 152);
+    u8 unk0[8]; ///< 0x0
+    s64 pBase; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pMain; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 pSide; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pTop; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s64 pBottom; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 pLeft; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    s64 pRight; ///< 0x68
+    u8 unk70[8]; ///< 0x70
+    s64 pCore; ///< 0x78
+    u8 unk80[8]; ///< 0x80
+    s64 pAux; ///< 0x88
+    u8 unk90[8]; ///< 0x90
+    s64 pTail; ///< 0x98
+} fldPanelRoadmapRefs;
+SIZE_ASSERT(fldPanelRoadmapRefs, 160);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pBase, 8);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pMain, 24);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk20, 32);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pSide, 40);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk30, 48);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pTop, 56);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk40, 64);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pBottom, 72);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk50, 80);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pLeft, 88);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk60, 96);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pRight, 104);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk70, 112);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pCore, 120);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk80, 128);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pAux, 136);
+OFFSET_ASSERT(fldPanelRoadmapRefs, unk90, 144);
+OFFSET_ASSERT(fldPanelRoadmapRefs, pTail, 152);
 
-struct fldPanelRoadmapReleaseWork_tag
+/// Size 0xE0.
+typedef struct fldPanelRoadmapReleaseWork_tag
 {
-    u8 unk0[208];
-    s64 pRef;
-    u8 hasRef;
-    u8 pad_d9[7];
-};
-SIZE_ASSERT(fldPanelRoadmapReleaseWork_tag, 224);
-OFFSET_ASSERT(fldPanelRoadmapReleaseWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapReleaseWork_tag, pRef, 208);
-OFFSET_ASSERT(fldPanelRoadmapReleaseWork_tag, hasRef, 216);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[200]; ///< 0x8
+    s64 pRef; ///< 0xD0
+    u8 hasRef; ///< 0xD8
+    u8 pad_d9[7]; ///< 0xD9
+} fldPanelRoadmapReleaseWork;
+SIZE_ASSERT(fldPanelRoadmapReleaseWork, 224);
+OFFSET_ASSERT(fldPanelRoadmapReleaseWork, pVtbl, 0);
+OFFSET_ASSERT(fldPanelRoadmapReleaseWork, unk8, 8);
+OFFSET_ASSERT(fldPanelRoadmapReleaseWork, pRef, 208);
+OFFSET_ASSERT(fldPanelRoadmapReleaseWork, hasRef, 216);
 
-struct fldPanelRoadmapRenderWork_tag
+/// Size 0xE00.
+typedef struct fldPanelRoadmapRenderWork_tag
 {
-    u8 unk0[4];
-    f32 posX;
-    f32 posY;
-    f32 angle;
-    u8 unk10[8];
-    u8 flags;
-    u8 unk19[95];
-    s64 pPart;
-    s64 pHeader;
-    u8 unk88[56];
-    s64 pEntries;
-    u8 unkc8[40];
-    s64 pTexture;
-    u8 unkf8[8];
-    f32 fadeTime;
-    u8 unk104[24];
-    f32 alpha;
-    u8 unk120[212];
-    s32 mode;
-    u8 unk1f8[48];
-    f32 depth;
-    u8 unk22c[180];
-    s64 pOwner;
-    u8 unk2e8[2837];
-    u8 isReady;
-    u8 unkdfe[2];
-};
-SIZE_ASSERT(fldPanelRoadmapRenderWork_tag, 3584);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, posX, 4);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, posY, 8);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, angle, 12);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, flags, 24);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk19, 25);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, pPart, 120);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, pHeader, 128);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk88, 136);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, pEntries, 192);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unkc8, 200);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, pTexture, 240);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unkf8, 248);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, fadeTime, 256);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk104, 260);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, alpha, 284);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk120, 288);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, mode, 500);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk1f8, 504);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, depth, 552);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk22c, 556);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, pOwner, 736);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unk2e8, 744);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, isReady, 3581);
-OFFSET_ASSERT(fldPanelRoadmapRenderWork_tag, unkdfe, 3582);
+    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 angle; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    u8 flags; ///< 0x18
+    u8 unk19[95]; ///< 0x19
+    s64 pPart; ///< 0x78
+    s64 pHeader; ///< 0x80
+    u8 unk88[56]; ///< 0x88
+    s64 pEntries; ///< 0xC0
+    u8 unkc8[40]; ///< 0xC8
+    s64 pTexture; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    f32 fadeTime; ///< 0x100
+    u8 unk104[24]; ///< 0x104
+    f32 alpha; ///< 0x11C
+    u8 unk120[212]; ///< 0x120
+    s32 mode; ///< 0x1F4
+    u8 unk1f8[48]; ///< 0x1F8
+    f32 depth; ///< 0x228
+    u8 unk22c[180]; ///< 0x22C
+    s64 pOwner; ///< 0x2E0
+    u8 unk2e8[2837]; ///< 0x2E8
+    u8 isReady; ///< 0xDFD
+    u8 unkdfe[2]; ///< 0xDFE
+} fldPanelRoadmapRenderWork;
+SIZE_ASSERT(fldPanelRoadmapRenderWork, 3584);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, posX, 4);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, posY, 8);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, angle, 12);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk19, 25);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, pPart, 120);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, pHeader, 128);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk88, 136);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, pEntries, 192);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unkc8, 200);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, pTexture, 240);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unkf8, 248);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, fadeTime, 256);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk104, 260);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, alpha, 284);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk120, 288);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, mode, 500);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk1f8, 504);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, depth, 552);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk22c, 556);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, pOwner, 736);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unk2e8, 744);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, isReady, 3581);
+OFFSET_ASSERT(fldPanelRoadmapRenderWork, unkdfe, 3582);
 
-struct fldPanelRoadmapScatterWork_tag
+/// Size 0x38.
+typedef struct fldPanelRoadmapScatterWork_tag
 {
-    s16 state;
-    u8 unk2[6];
-    f32 posX;
-    f32 posY;
-    u8 unk10[8];
-    f32 velX;
-    f32 velY;
-    u8 unk20[20];
-    s32 frame;
-};
-SIZE_ASSERT(fldPanelRoadmapScatterWork_tag, 56);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, state, 0);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, unk2, 2);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, posX, 8);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, posY, 12);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, velX, 24);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, velY, 28);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapScatterWork_tag, frame, 52);
+    s16 state; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s8 isInit; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    s8 flags; ///< 0x14
+    u8 unk15[3]; ///< 0x15
+    f32 velX; ///< 0x18
+    f32 velY; ///< 0x1C
+    u8 unk20[20]; ///< 0x20
+    s32 frame; ///< 0x34
+} fldPanelRoadmapScatterWork;
+SIZE_ASSERT(fldPanelRoadmapScatterWork, 56);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, state, 0);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, unk2, 2);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, isInit, 4);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, unk5, 5);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, posX, 8);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, posY, 12);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, unk10, 16);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, flags, 20);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, unk15, 21);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, velX, 24);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, velY, 28);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, unk20, 32);
+OFFSET_ASSERT(fldPanelRoadmapScatterWork, frame, 52);
 
-struct fldPanelRoadmapSlots_tag
+/// Size 0x30.
+typedef struct fldPanelRoadmapSlots_tag
 {
-    u8 unk0[2];
-    s16 slotA;
-    s16 slotB;
-    s16 slotC;
-    s16 slotD;
-    s16 slotE;
-    s16 slotF;
-    s16 slotG;
-    s16 slotH;
-    s16 slotI;
-    s16 slotJ;
-    s16 slotK;
-    s16 slotL;
-    s16 slotM;
-    s16 slotN;
-    s16 slotO;
-    s16 slotP;
-    s16 slotQ;
-    s16 slotR;
-    s16 slotS;
-    s16 slotT;
-    s16 slotU;
-    s16 slotV;
-    s16 slotW;
-};
-SIZE_ASSERT(fldPanelRoadmapSlots_tag, 48);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotA, 2);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotB, 4);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotC, 6);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotD, 8);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotE, 10);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotF, 12);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotG, 14);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotH, 16);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotI, 18);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotJ, 20);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotK, 22);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotL, 24);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotM, 26);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotN, 28);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotO, 30);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotP, 32);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotQ, 34);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotR, 36);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotS, 38);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotT, 40);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotU, 42);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotV, 44);
-OFFSET_ASSERT(fldPanelRoadmapSlots_tag, slotW, 46);
+    s16 slotId; ///< 0x0
+    s16 slotA; ///< 0x2
+    s16 slotB; ///< 0x4
+    s16 slotC; ///< 0x6
+    s16 slotD; ///< 0x8
+    s16 slotE; ///< 0xA
+    s16 slotF; ///< 0xC
+    s16 slotG; ///< 0xE
+    s16 slotH; ///< 0x10
+    s16 slotI; ///< 0x12
+    s16 slotJ; ///< 0x14
+    s16 slotK; ///< 0x16
+    s16 slotL; ///< 0x18
+    s16 slotM; ///< 0x1A
+    s16 slotN; ///< 0x1C
+    s16 slotO; ///< 0x1E
+    s16 slotP; ///< 0x20
+    s16 slotQ; ///< 0x22
+    s16 slotR; ///< 0x24
+    s16 slotS; ///< 0x26
+    s16 slotT; ///< 0x28
+    s16 slotU; ///< 0x2A
+    s16 slotV; ///< 0x2C
+    s16 slotW; ///< 0x2E
+} fldPanelRoadmapSlots;
+SIZE_ASSERT(fldPanelRoadmapSlots, 48);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotId, 0);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotA, 2);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotB, 4);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotC, 6);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotD, 8);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotE, 10);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotF, 12);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotG, 14);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotH, 16);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotI, 18);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotJ, 20);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotK, 22);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotL, 24);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotM, 26);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotN, 28);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotO, 30);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotP, 32);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotQ, 34);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotR, 36);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotS, 38);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotT, 40);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotU, 42);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotV, 44);
+OFFSET_ASSERT(fldPanelRoadmapSlots, slotW, 46);
 
-struct fldPanelRoadmapState_tag
+/// Size 0x160.
+typedef struct fldPanelRoadmapState_tag
 {
-    u8 unk0[24];
-    s64 flags;
-    u8 unk20[224];
-    s32 scale;
-    u8 unk104[88];
-    s32 alpha;
-};
-SIZE_ASSERT(fldPanelRoadmapState_tag, 352);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, flags, 24);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, scale, 256);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, unk104, 260);
-OFFSET_ASSERT(fldPanelRoadmapState_tag, alpha, 348);
+    u8 unk0[24]; ///< 0x0
+    s64 flags; ///< 0x18
+    fldMainWork_t *pMainWork; ///< 0x20
+    void *pParts; ///< 0x28
+    u8 unk30[144]; ///< 0x30
+    void *pCond; ///< 0xC0
+    u8 unkc8[56]; ///< 0xC8
+    s32 scale; ///< 0x100
+    u8 unk104[88]; ///< 0x104
+    s32 alpha; ///< 0x15C
+} fldPanelRoadmapState;
+SIZE_ASSERT(fldPanelRoadmapState, 352);
+OFFSET_ASSERT(fldPanelRoadmapState, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapState, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapState, pMainWork, 32);
+OFFSET_ASSERT(fldPanelRoadmapState, pParts, 40);
+OFFSET_ASSERT(fldPanelRoadmapState, unk30, 48);
+OFFSET_ASSERT(fldPanelRoadmapState, pCond, 192);
+OFFSET_ASSERT(fldPanelRoadmapState, unkc8, 200);
+OFFSET_ASSERT(fldPanelRoadmapState, scale, 256);
+OFFSET_ASSERT(fldPanelRoadmapState, unk104, 260);
+OFFSET_ASSERT(fldPanelRoadmapState, alpha, 348);
 
-struct fldPanelRoadmapSymbolWork_tag
+/// Size 0x108.
+typedef struct fldPanelRoadmapSymbolWork_tag
 {
-    u8 unk0[24];
-    u8 flags;
-    u8 unk19[167];
-    s64 pIconData;
-    u8 unkc8[56];
-    f32 fade;
-    u8 unk104[4];
-};
-SIZE_ASSERT(fldPanelRoadmapSymbolWork_tag, 264);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, flags, 24);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, unk19, 25);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, pIconData, 192);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, unkc8, 200);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, fade, 256);
-OFFSET_ASSERT(fldPanelRoadmapSymbolWork_tag, unk104, 260);
+    u8 unk0[24]; ///< 0x0
+    u8 flags; ///< 0x18
+    u8 unk19[167]; ///< 0x19
+    s64 pIconData; ///< 0xC0
+    u8 unkc8[56]; ///< 0xC8
+    f32 fade; ///< 0x100
+    u8 unk104[4]; ///< 0x104
+} fldPanelRoadmapSymbolWork;
+SIZE_ASSERT(fldPanelRoadmapSymbolWork, 264);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, unk19, 25);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, pIconData, 192);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, unkc8, 200);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, fade, 256);
+OFFSET_ASSERT(fldPanelRoadmapSymbolWork, unk104, 260);
 
-struct fldPanelRoadmapSyncedView_tag
+/// Size 0x50.
+typedef struct fldPanelRoadmapSyncedView_tag
 {
-    u8 unk0[72];
-    fldPanelRoadmapViewState_tag *pView;
-};
-SIZE_ASSERT(fldPanelRoadmapSyncedView_tag, 80);
-OFFSET_ASSERT(fldPanelRoadmapSyncedView_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapSyncedView_tag, pView, 72);
+    u8 unk0[72]; ///< 0x0
+    fldPanelRoadmapViewState *pView; ///< 0x48
+} fldPanelRoadmapSyncedView;
+SIZE_ASSERT(fldPanelRoadmapSyncedView, 80);
+OFFSET_ASSERT(fldPanelRoadmapSyncedView, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapSyncedView, pView, 72);
 
-struct fldPanelRoadmapTexDrawArg_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapTexDrawArg_tag
 {
-    u8 unk0[8];
-    fldPanelRoadmapTexRef_tag *pTexRef;
-};
-SIZE_ASSERT(fldPanelRoadmapTexDrawArg_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapTexDrawArg_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapTexDrawArg_tag, pTexRef, 8);
+    u8 unk0[8]; ///< 0x0
+    fldPanelRoadmapTexRef *pTexRef; ///< 0x8
+} fldPanelRoadmapTexDrawArg;
+SIZE_ASSERT(fldPanelRoadmapTexDrawArg, 16);
+OFFSET_ASSERT(fldPanelRoadmapTexDrawArg, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapTexDrawArg, pTexRef, 8);
 
-struct fldPanelRoadmapTexRef_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapTexRef_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(fldPanelRoadmapTexRef_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapTexRef_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapTexRef_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} fldPanelRoadmapTexRef;
+SIZE_ASSERT(fldPanelRoadmapTexRef, 16);
+OFFSET_ASSERT(fldPanelRoadmapTexRef, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapTexRef, pTexture, 8);
 
-struct fldPanelRoadmapUpdaterSlot_tag
+/// Size 0x20.
+typedef struct fldPanelRoadmapUpdaterSlot_tag
 {
-    u8 unk0[24];
-    s64 pUpdate;
-};
-SIZE_ASSERT(fldPanelRoadmapUpdaterSlot_tag, 32);
-OFFSET_ASSERT(fldPanelRoadmapUpdaterSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapUpdaterSlot_tag, pUpdate, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pUpdate; ///< 0x18
+} fldPanelRoadmapUpdaterSlot;
+SIZE_ASSERT(fldPanelRoadmapUpdaterSlot, 32);
+OFFSET_ASSERT(fldPanelRoadmapUpdaterSlot, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapUpdaterSlot, pUpdate, 24);
 
-struct fldPanelRoadmapUpdater_tag
+/// Size 0x8.
+typedef struct fldPanelRoadmapUpdater_tag
 {
-    fldPanelRoadmapUpdaterSlot_tag *pSlot;
-};
-SIZE_ASSERT(fldPanelRoadmapUpdater_tag, 8);
-OFFSET_ASSERT(fldPanelRoadmapUpdater_tag, pSlot, 0);
+    fldPanelRoadmapUpdaterSlot *pSlot; ///< 0x0
+} fldPanelRoadmapUpdater;
+SIZE_ASSERT(fldPanelRoadmapUpdater, 8);
+OFFSET_ASSERT(fldPanelRoadmapUpdater, pSlot, 0);
 
-struct fldPanelRoadmapViewInfo_tag
+/// Size 0x48.
+typedef struct fldPanelRoadmapViewInfo_tag
 {
-    u8 unk0[48];
-    s32 flagId;
-    u8 unk34[16];
-    f32 alpha;
-};
-SIZE_ASSERT(fldPanelRoadmapViewInfo_tag, 72);
-OFFSET_ASSERT(fldPanelRoadmapViewInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapViewInfo_tag, flagId, 48);
-OFFSET_ASSERT(fldPanelRoadmapViewInfo_tag, unk34, 52);
-OFFSET_ASSERT(fldPanelRoadmapViewInfo_tag, alpha, 68);
+    u8 unk0[48]; ///< 0x0
+    s32 flagId; ///< 0x30
+    u8 unk34[16]; ///< 0x34
+    f32 alpha; ///< 0x44
+} fldPanelRoadmapViewInfo;
+SIZE_ASSERT(fldPanelRoadmapViewInfo, 72);
+OFFSET_ASSERT(fldPanelRoadmapViewInfo, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapViewInfo, flagId, 48);
+OFFSET_ASSERT(fldPanelRoadmapViewInfo, unk34, 52);
+OFFSET_ASSERT(fldPanelRoadmapViewInfo, alpha, 68);
 
-struct fldPanelRoadmapViewItem_tag
+/// Size 0x10.
+typedef struct fldPanelRoadmapViewItem_tag
 {
-    u8 unk0[12];
-    s32 count;
-};
-SIZE_ASSERT(fldPanelRoadmapViewItem_tag, 16);
-OFFSET_ASSERT(fldPanelRoadmapViewItem_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapViewItem_tag, count, 12);
+    u8 unk0[12]; ///< 0x0
+    s32 count; ///< 0xC
+} fldPanelRoadmapViewItem;
+SIZE_ASSERT(fldPanelRoadmapViewItem, 16);
+OFFSET_ASSERT(fldPanelRoadmapViewItem, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapViewItem, count, 12);
 
-struct fldPanelRoadmapViewState_tag
+/// Size 0x80.
+typedef struct fldPanelRoadmapViewState_tag
 {
-    u8 unk0[24];
-    s64 flags;
-    u8 unk20[88];
-    fldPanelRoadmapViewItem_tag *pItem;
-};
-SIZE_ASSERT(fldPanelRoadmapViewState_tag, 128);
-OFFSET_ASSERT(fldPanelRoadmapViewState_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRoadmapViewState_tag, flags, 24);
-OFFSET_ASSERT(fldPanelRoadmapViewState_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelRoadmapViewState_tag, pItem, 120);
+    u8 unk0[24]; ///< 0x0
+    s64 flags; ///< 0x18
+    u8 unk20[88]; ///< 0x20
+    fldPanelRoadmapViewItem *pItem; ///< 0x78
+} fldPanelRoadmapViewState;
+SIZE_ASSERT(fldPanelRoadmapViewState, 128);
+OFFSET_ASSERT(fldPanelRoadmapViewState, unk0, 0);
+OFFSET_ASSERT(fldPanelRoadmapViewState, flags, 24);
+OFFSET_ASSERT(fldPanelRoadmapViewState, unk20, 32);
+OFFSET_ASSERT(fldPanelRoadmapViewState, pItem, 120);
 
+/// Size 0x8.
 struct fldPanelRoadmap_C2B5A0_ret_t
 {
-    fldPanelRoadmap_C2B5A0_ret_t_0_t *pState;
+    fldPanelRoadmap_C2B5A0_ret_t_0_t *pState; ///< 0x0
 };
 SIZE_ASSERT(fldPanelRoadmap_C2B5A0_ret_t, 8);
 OFFSET_ASSERT(fldPanelRoadmap_C2B5A0_ret_t, pState, 0);
 
+/// Size 0x11.
 struct fldPanelRoadmap_C2B5A0_ret_t_0_t
 {
-    u8 unk0[16];
-    u8 unk10;
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
 };
 SIZE_ASSERT(fldPanelRoadmap_C2B5A0_ret_t_0_t, 17);
 OFFSET_ASSERT(fldPanelRoadmap_C2B5A0_ret_t_0_t, unk0, 0);
@@ -795,93 +889,93 @@ OFFSET_ASSERT(fldPanelRoadmap_C2B5A0_ret_t_0_t, unk10, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *fldPanelRoadmapGetIndependentHndl(void);
-gfdTask_tag *fldPanelRoadmapGetTask(void);
-gfdTask_tag *fldPanelRoadmapFindActive(void);
-void fldPanelRoadmapInit(fldPanelRoadmapInitWork_tag *a0);
-u32 *fldPanelRoadmapRelease(fldPanelRoadmapReleaseWork_tag *a0);
-u32 *fldPanelRoadmapPollInput(fldPanelRoadmapInput_tag *a0);
+gfdTask *fldPanelRoadmapGetIndependentHndl(void);
+gfdTask *fldPanelRoadmapGetTask(void);
+gfdTask *fldPanelRoadmapFindActive(void);
+void fldPanelRoadmapInit(fldPanelRoadmapInitWork *a0);
+u32 *fldPanelRoadmapRelease(fldPanelRoadmapReleaseWork *a0);
+u32 *fldPanelRoadmapPollInput(fldPanelRoadmapInput *a0);
 fldPanelRoadmap_C2B5A0_ret_t *fldPanelRoadmapGetPartsWork(s64 a1);
-u32 *fldPanelRoadmapRefAssign(fldPanelRoadmapDrag_tag *a0, fldPanelRoadmapMouse_tag *a1);
-gfdTask_tag *fldPanelRoadmapCreate(gfdTask_tag *pParent);
-gfdTask_tag *fldPanelRoadmapCustomCreate(gfdTask_tag *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7);
-s64 roadmapUpdate(gfdTask_tag *id, long double deltaTime);
-void roadmapShutdown(gfdTask_tag *id);
-void fldPanelRoadmapDestroy(gfdTask_tag *id);
-bool fldPanelRoadmapIsSyncDone(gfdTask_tag *a1);
-s64 fldPanelRoadmapSyncSetupAll(gfdTask_tag *a0);
-bool fldPanelRoadmapIsReady(fldPanelMap_tag *a0);
-s64 fldPanelRoadmapRequestEntry(gfdTask_tag *result);
-s64 fldPanelRoadmapRequestEntryRapid(gfdTask_tag *a0);
-s64 fldPanelRoadmapRequestExit(gfdTask_tag *a0);
-s64 fldPanelRoadmapRequestExitRapid(gfdTask_tag *a0);
-bool fldPanelRoadmapIsAnimDone(gfdTask_tag *a1);
-void fldPanelRoadmapRequestWhole(gfdTask_tag *id, u32 prio);
-bool fldPanelRoadmapIsSynced(fldPanelRoadmapSyncedView_tag *a0);
-s64 fldPanelRoadmapWholeSet(gfdTask_tag *a0, u64 a1);
-s64 fldPanelRoadmapScaleSet(gfdTask_tag *a0, u64 a1);
-s64 fldPanelRoadmapCheckClose(gfdTask_tag *a0);
-s64 fldPanelRoadmapSetArea(gfdTask_tag *result, u16 a1, u16 a3, u16 a4);
-void fldPanelRoadmapSyncParts(fldPanelRoadmapState_tag *state, fldPanelRoadmapPartKey_tag *arg);
-s64 fldPanelRoadmapSelectSet(gfdTask_tag *a0, u32 a1);
+u32 *fldPanelRoadmapRefAssign(fldPanelRoadmapDrag *a0, fldPanelRoadmapMouse *a1);
+gfdTask *fldPanelRoadmapCreate(gfdTask *pParent);
+gfdTask *fldPanelRoadmapCustomCreate(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7);
+s64 roadmapUpdate(gfdTask *id, long double deltaTime);
+void roadmapShutdown(gfdTask *id);
+void fldPanelRoadmapDestroy(gfdTask *id);
+bool fldPanelRoadmapIsSyncDone(gfdTask *a1);
+s64 fldPanelRoadmapSyncSetupAll(gfdTask *a0);
+bool fldPanelRoadmapIsReady(fldPanelMap *a0);
+s64 fldPanelRoadmapRequestEntry(gfdTask *result);
+s64 fldPanelRoadmapRequestEntryRapid(gfdTask *a0);
+s64 fldPanelRoadmapRequestExit(gfdTask *a0);
+s64 fldPanelRoadmapRequestExitRapid(gfdTask *a0);
+bool fldPanelRoadmapIsAnimDone(gfdTask *a1);
+void fldPanelRoadmapRequestWhole(gfdTask *id, u32 prio);
+bool fldPanelRoadmapIsSynced(fldPanelRoadmapSyncedView *a0);
+s64 fldPanelRoadmapWholeSet(gfdTask *a0, u64 a1);
+s64 fldPanelRoadmapScaleSet(gfdTask *a0, u64 a1);
+s64 fldPanelRoadmapCheckClose(gfdTask *a0);
+s64 fldPanelRoadmapSetArea(gfdTask *result, u16 a1, u16 a3, u16 a4);
+void fldPanelRoadmapSyncParts(fldPanelRoadmapState *state, fldPanelRoadmapPartKey *arg);
+s64 fldPanelRoadmapSelectSet(gfdTask *a0, u32 a1);
 void fldPanelRoadmapStart(u16 a1, u16 a1_, u16 a3);
 void fldPanelRoadmapSetLocation(u16 a1, u16 a1_, u16 a3);
-s64 fldPanelRoadmapGetLayerNum(gfdTask_tag *a1);
-gfdTask_tag *fldPanelRoadMapSetLayerNum(gfdTask_tag *result, s32 a1);
-void fldPanelRoadMapMask(gfdTask_tag *id, char visible);
-gfdTask_tag *fldPanelRoadmapMaskSetClipRadius(gfdTask_tag *result, f32 a1);
-gfdTask_tag *fldPanelRoadmapMaskSetClipCenter(gfdTask_tag *result, u32 *a1);
-s64 removerUpdate(gfdTask_tag *id, f32 deltaTime);
-void fldPanelRoadmapShutdown(gfdTask_tag *a0);
+s64 fldPanelRoadmapGetLayerNum(gfdTask *a1);
+gfdTask *fldPanelRoadMapSetLayerNum(gfdTask *result, s32 a1);
+void fldPanelRoadMapMask(gfdTask *id, char visible);
+gfdTask *fldPanelRoadmapMaskSetClipRadius(gfdTask *result, f32 a1);
+gfdTask *fldPanelRoadmapMaskSetClipCenter(gfdTask *result, u32 *a1);
+s64 removerUpdate(gfdTask *id, f32 deltaTime);
+void fldPanelRoadmapShutdown(gfdTask *a0);
 s64 fldPanelQuickRoadmapGetTaskHandle(void);
 s64 fldPanelRoadmapLoadTable(void);
 s64 fldPanelRoadmapFreeBuffers(void);
 s64 fldPanelRoadmapAllocBuffers(void);
 s64 fldPanelRoadmapGetTask_0(void);
-gfdTask_tag *fldPanelQuickRoadmapCreate(gfdTask_tag *pParent, s32 no);
-s64 quickRoadmapUpdate(gfdTask_tag *id, f32 deltaTime);
-void quickRoadmapShutdown(gfdTask_tag *id);
-gfdTask_tag *fldPanelTextureDrawCreate(gfdTask_tag *pParent, s32 no);
-s64 texdispUpdate(gfdTask_tag *id, f32 deltaTime);
-void fldPanelRoadmapDebugShutdown(gfdTask_tag *a0);
+gfdTask *fldPanelQuickRoadmapCreate(gfdTask *pParent, s32 no);
+s64 quickRoadmapUpdate(gfdTask *id, f32 deltaTime);
+void quickRoadmapShutdown(gfdTask *id);
+gfdTask *fldPanelTextureDrawCreate(gfdTask *pParent, s32 no);
+s64 texdispUpdate(gfdTask *id, f32 deltaTime);
+void fldPanelRoadmapDebugShutdown(gfdTask *a0);
 void texRemover(void);
-gfdTask_tag *fldPanelRoadmapClearTarget(void);
-u32 *fldPanelRoadmapObjectDestroy(fldPanelRoadmapObject_tag *a0);
-s64 fldPanelRoadmapDelete(fldPanelRoadmapObject_tag *a0);
+gfdTask *fldPanelRoadmapClearTarget(void);
+u32 *fldPanelRoadmapObjectDestroy(fldPanelRoadmapObject *a0);
+s64 fldPanelRoadmapDelete(fldPanelRoadmapObject *a0);
 s64 fldPanelRoadmapGetData(void);
-void fldPanelRoadmapSetScatterVelocity(fldPanelRoadmapScatterWork_tag *a0, f32 a1);
-s64 fldPanelRoadmapGetPlaceName(fldPanelRoadmap_tag *a0, s32 a1);
-s64 fldPanelRoadmapGetSlotIndex(fldPanelRoadmapSlots_tag *slots, s32 id);
-s64 fldPanelRoadmapUpdateCursor(fldPanelRoadmapItem_tag *a0);
-void fldPanelRoadmapRefresh(s64 a0, fldPanelRoadmapRefreshView_tag *a1);
-void fldPanelRoadmapDrawDayLight(fldPanelRoadmapRefreshView_tag *a0);
+void fldPanelRoadmapSetScatterVelocity(fldPanelRoadmapScatterWork *a0, f32 a1);
+s64 fldPanelRoadmapGetPlaceName(fldPanelRoadmap_t *a0, s32 a1);
+s64 fldPanelRoadmapGetSlotIndex(fldPanelRoadmapSlots *slots, s32 id);
+s64 fldPanelRoadmapUpdateCursor(fldPanelRoadmapItem *a0);
+void fldPanelRoadmapRefresh(s64 a0, fldPanelRoadmapRefreshView *a1);
+void fldPanelRoadmapDrawDayLight(fldPanelRoadmapRefreshView *a0);
 s64 fldPanelRoadmapSetRenderState(void);
-void fldPanelRoadmapSortParts(fldPanelRoadmapParts_tag *first, fldPanelRoadmapParts_tag *last, s64 keyCtx, u64 count, fldPanelRoadmapParts_tag *scratch, s64 scratchCount);
+void fldPanelRoadmapSortParts(fldPanelRoadmapParts_t *first, fldPanelRoadmapParts_t *last, s64 keyCtx, u64 count, fldPanelRoadmapParts_t *scratch, s64 scratchCount);
 void fldPanelRoadmapMergeCopy(char *a0, char *a1, s64 a2, u64 a3, char *a4);
-fldPanelRoadmapParts_tag *fldPanelRoadmapMergeInPlace(fldPanelRoadmapParts_tag *first, fldPanelRoadmapParts_tag *middle, fldPanelRoadmapParts_tag *last, s64 keyCtx, s64 leftCount, s64 rightCount, char *scratch, s64 scratchCount);
-void fldPanelRoadmapRender(s64 a0, fldPanelRoadmapRefreshView_tag *a1);
-void fldPanelRoadmapUpdatePlayerPos(fldPanelRoadmapRefreshView_tag *a0, char a1, int16x4_t a2);
+fldPanelRoadmapParts_t *fldPanelRoadmapMergeInPlace(fldPanelRoadmapParts_t *first, fldPanelRoadmapParts_t *middle, fldPanelRoadmapParts_t *last, s64 keyCtx, s64 leftCount, s64 rightCount, char *scratch, s64 scratchCount);
+void fldPanelRoadmapRender(s64 a0, fldPanelRoadmapRefreshView *a1);
+void fldPanelRoadmapUpdatePlayerPos(fldPanelRoadmapRefreshView *a0, char a1);
 void fldPanelRoadmapDrawRectParts(void *a0);
-void fldPanelRoadmapDrawTexParts(fldPanelRoadmapRefreshView_tag *a0, u8 a1, u8 a2, u8 a3, u8 a4);
+void fldPanelRoadmapDrawTexParts(fldPanelRoadmapRefreshView *a0, u8 a1, u8 a2, u8 a3, u8 a4);
 void fldPanelRoadmapDrawMaskRects(void *a0);
-void fldPanelRoadmapDrawLayerParts(fldPanelRoadmapRefreshView_tag *a0, u8 a1, u8 a2, u8 a3, u8 a4);
+void fldPanelRoadmapDrawLayerParts(fldPanelRoadmapRefreshView *a0, u8 a1, u8 a2, u8 a3, u8 a4);
 void fldPanelRoadmapDrawAnimIconParts(u8 *a0);
-void fldPanelRoadmapDrawIconParts(fldPanelRoadmapRenderWork_tag *a0);
-s64 fldPanelRoadmapDrawBreadCrumbs(fldPanelRoadmapRefreshView_tag *a0);
-void fldPanelRoadmapDrawEnemies(fldPanelRoadmapRefreshView_tag *a0);
-void fldPanelRoadmapDrawIcons(fldPanelRoadmapRefreshView_tag *a0);
+void fldPanelRoadmapDrawIconParts(fldPanelRoadmapRenderWork *a0);
+s64 fldPanelRoadmapDrawBreadCrumbs(fldPanelRoadmapRefreshView *a0);
+void fldPanelRoadmapDrawEnemies(fldPanelRoadmapRefreshView *a0);
+void fldPanelRoadmapDrawIcons(fldPanelRoadmapRefreshView *a0);
 _VmathVector3 *fldPanelRoadmapDrawPlayerSymbol(_VmathVector3 *a0);
-s64 fldPanelRoadmapDrawSymbols(fldPanelRoadmapSymbolWork_tag *a0);
-s64 fldPanelRoadmapDrawRotSprite(gfdRGBA_tag *a0, gfdRect_tag *a1, gfdRect_tag *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s64 fldPanelRoadmapDrawSymbols(fldPanelRoadmapSymbolWork *a0);
+s64 fldPanelRoadmapDrawRotSprite(gfdRGBA *a0, gfdRect *a1, gfdRect *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fldPanelRoadmapDrawIcon(u8 a0, char a1, char a2, u16 a3, sprWork_s *a4, long double a5, long double a6, long double a7, long double a8, long double a9, s64 a10, s64 a11, s64 a12);
-s64 fldPanelRoadmapDrawSprite(sprWork_s *a0, s32 a1, u32 a2, char a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, long double a10, f32 a11, s64 a12, s64 a13, s64 a14, fldPanelRoadmapPivot_tag *a15);
-s64 fldPanelRoadmapClipPart(f32 *a0, f32 *a1, fldPanelRoadmapRefreshView_tag *a2, f32 *a3);
-void fldPanelRoadmapUpdateBlink(fldPanelRoadmapBlinkWork_tag *a0, f32 a1);
-bool fldPanelRoadmapCheckPoint(fldPanelRoadmapRefreshView_tag *a0, f32 a1, f32 a2);
+s64 fldPanelRoadmapDrawSprite(sprWork_s *a0, s32 a1, u32 a2, char a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, long double a10, f32 a11, s64 a12, s64 a13, s64 a14, fldPanelRoadmapPivot *a15);
+s64 fldPanelRoadmapClipPart(f32 *a0, f32 *a1, fldPanelRoadmapRefreshView *a2, f32 *a3);
+void fldPanelRoadmapUpdateBlink(fldPanelRoadmapBlinkWork *a0, f32 a1);
+bool fldPanelRoadmapCheckPoint(fldPanelRoadmapRefreshView *a0, f32 a1, f32 a2);
 void mapPartsDrawOT_callback(void *data, void *userdata);
-void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg_tag *a1);
-void texdisp_primitiveDrawOT_callback(s64 a0, fldPanelRoadmapTexDrawArg_tag *a1);
-u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs_tag *refs);
+void quick_primitiveDrawOT_callback(void *data, fldPanelRoadmapQuickDrawArg *a1);
+void texdisp_primitiveDrawOT_callback(s64 a0, fldPanelRoadmapTexDrawArg *a1);
+u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs);
 #ifdef __cplusplus
 }
 #endif

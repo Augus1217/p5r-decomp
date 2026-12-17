@@ -3,22 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x7838.
 struct ResrcFieldMng_t
 {
-    s64 typeTag;
-    u8 unk8[704];
-    s64 pNext;
-    u8 unk2d0[2456];
-    s64 pBoxTable;
-    u8 unkc70[2648];
-    s64 pBuf;
-    u8 unk16d0[24688];
-    s64 pNpcCollis;
-    u8 unk7748[8];
-    s64 pCrowdCtrl;
-    u8 unk7758[208];
-    s64 pTask;
-    s64 taskUid;
+    s64 typeTag; ///< 0x0
+    u8 unk8[704]; ///< 0x8
+    s64 pNext; ///< 0x2C8
+    u8 unk2d0[2456]; ///< 0x2D0
+    s64 pBoxTable; ///< 0xC68
+    u8 unkc70[2648]; ///< 0xC70
+    s64 pBuf; ///< 0x16C8
+    u8 unk16d0[24688]; ///< 0x16D0
+    s64 pNpcCollis; ///< 0x7740
+    u8 unk7748[8]; ///< 0x7748
+    s64 pCrowdCtrl; ///< 0x7750
+    u8 unk7758[208]; ///< 0x7758
+    s64 pTask; ///< 0x7828
+    s64 taskUid; ///< 0x7830
 };
 SIZE_ASSERT(ResrcFieldMng_t, 30776);
 OFFSET_ASSERT(ResrcFieldMng_t, typeTag, 0);
@@ -36,16 +37,17 @@ OFFSET_ASSERT(ResrcFieldMng_t, unk7758, 30552);
 OFFSET_ASSERT(ResrcFieldMng_t, pTask, 30760);
 OFFSET_ASSERT(ResrcFieldMng_t, taskUid, 30768);
 
-struct appResrcItemA_tag
+/// Size 0x10.
+typedef struct appResrcItemA_tag
 {
-    s64 pEntries;
-    s16 entryCount;
-    u8 unka[6];
-};
-SIZE_ASSERT(appResrcItemA_tag, 16);
-OFFSET_ASSERT(appResrcItemA_tag, pEntries, 0);
-OFFSET_ASSERT(appResrcItemA_tag, entryCount, 8);
-OFFSET_ASSERT(appResrcItemA_tag, unka, 10);
+    s64 pEntries; ///< 0x0
+    s16 entryCount; ///< 0x8
+    u8 unka[6]; ///< 0xA
+} appResrcItemA;
+SIZE_ASSERT(appResrcItemA, 16);
+OFFSET_ASSERT(appResrcItemA, pEntries, 0);
+OFFSET_ASSERT(appResrcItemA, entryCount, 8);
+OFFSET_ASSERT(appResrcItemA, unka, 10);
 
 #ifdef __cplusplus
 extern "C" {
@@ -54,7 +56,7 @@ s32 fldATDngCheckAreaChangePartsNo(u16 no);
 s64 fldLocalCheckKind204(s64 kind);
 s64 fldLocalCheckKind160(s64 kind);
 void fldLocalNop_0(void);
-appResrcItemA_tag *fldATDngTBoxCreate(ResrcFieldMng_t *pResFldMng);
+appResrcItemA *fldATDngTBoxCreate(ResrcFieldMng_t *pResFldMng);
 s64 j_gfdMemFree_5(s64 a1);
 s64 appResrcGetTboxModelId(s64 a1, s64 a1_);
 #ifdef __cplusplus

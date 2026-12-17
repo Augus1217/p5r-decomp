@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct HeapBase
+class HeapBase
 {
+public:
     // layout unknown: no IDB struct
     static s64 IsReady();
     s64 SetCheckOnFree(char a0);
@@ -14,222 +15,188 @@ struct HeapBase
     void OnReset();
 };
 
-struct MutexFreelistHeap
+/// Size 0x8.
+class MutexFreelistHeap
 {
+public:
     virtual const char *GetName();
     virtual ~MutexFreelistHeap();
     virtual s64 alloc(unsigned long a0, int a1);
     virtual s64 allocTail(unsigned long a0, int a1);
-    virtual s64 free(void*a0);
-    virtual s64 getInfo(void*a0);
-    virtual s64 verifyBlock(void*a0);
-    static s64 isThreadSafe();
+    virtual s64 free(void *a0);
+    virtual s64 getTypeName();
+    virtual bool contains(u64 a0);
+    virtual s64 getBlockSize(s64 a0);
+    virtual s64 getInfo(void *a0);
+    virtual s64 getStats(s64 a0);
+    virtual s64 getBufferStart();
+    virtual s64 getBufferEnd();
+    virtual s64 getAllocCount();
+    virtual s64 getAllocCallCount();
+    virtual s64 IsReady();
+    virtual void OnInit();
+    virtual s64 verifyBlock(void *a0);
+    virtual s64 SetCheckOnFree(char a0);
+    virtual s64 SetFillOnAlloc(char a0);
+    virtual s64 SetFillOnFree(char a0);
+    virtual void OnStop();
+    virtual s64 forEachFreeBlock();
+    virtual s64 GetFreeSize();
+    virtual s64 GetFailValue();
+    virtual s64 isThreadSafe();
     virtual s64 lock();
     virtual s64 unlock();
+    virtual s64 IsVerifying();
+    virtual s64 OnReset();
 };
 SIZE_ASSERT(MutexFreelistHeap, 8);
 
-struct MutexFreelistHeap_vtbl
+/// Size 0x30.
+typedef struct nxOsHeapConfig_tag
 {
-    const char *(*GetName)(void);
-    u64 *(*dtor)(void);
-    void(*dtor_del)(const char *);
-    s64(*alloc)(s64, s64);
-    s64(*allocTail)(s64, s64);
-    s64(*free)(s64);
-    s64(*getTypeName)(void);
-    bool(*contains)(u64);
-    s64(*getBlockSize)(s64);
-    void(*getInfo)(void);
-    s64(*getStats)(s64);
-    s64(*getBufferStart)(void);
-    s64(*getBufferEnd)(void);
-    s64(*getAllocCount)(void);
-    s64(*getAllocCallCount)(void);
-    s64(*IsReady)(void);
-    void(*OnInit)(void);
-    s64(*verifyBlock)(s64);
-    s64(*SetCheckOnFree)(char);
-    s64(*SetFillOnAlloc)(char);
-    s64(*SetFillOnFree)(char);
-    void(*OnStop)(void);
-    s64(*forEachFreeBlock)(void);
-    s64(*GetFreeSize)(void);
-    s64(*GetFailValue)(void);
-    s64(*isThreadSafe)(void);
-    void(*lock)(void);
-    void(*unlock)(void);
-    s64(*IsVerifying)(void);
-    s64(*OnReset)(void);
-};
-SIZE_ASSERT(MutexFreelistHeap_vtbl, 240);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, GetName, 0);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, dtor, 8);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, dtor_del, 16);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, alloc, 24);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, allocTail, 32);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, free, 40);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getTypeName, 48);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, contains, 56);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getBlockSize, 64);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getInfo, 72);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getStats, 80);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getBufferStart, 88);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getBufferEnd, 96);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getAllocCount, 104);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, getAllocCallCount, 112);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, IsReady, 120);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, OnInit, 128);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, verifyBlock, 136);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, SetCheckOnFree, 144);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, SetFillOnAlloc, 152);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, SetFillOnFree, 160);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, OnStop, 168);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, forEachFreeBlock, 176);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, GetFreeSize, 184);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, GetFailValue, 192);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, isThreadSafe, 200);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, lock, 208);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, unlock, 216);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, IsVerifying, 224);
-OFFSET_ASSERT(MutexFreelistHeap_vtbl, OnReset, 232);
+    u8 unk0[40]; ///< 0x0
+    s64 size; ///< 0x28
+} nxOsHeapConfig;
+SIZE_ASSERT(nxOsHeapConfig, 48);
+OFFSET_ASSERT(nxOsHeapConfig, unk0, 0);
+OFFSET_ASSERT(nxOsHeapConfig, size, 40);
 
-struct nxOsHeapConfig_tag
+/// Size 0x18.
+typedef struct nxOsHeapPair_tag
 {
-    u8 unk0[40];
-    s64 size;
-};
-SIZE_ASSERT(nxOsHeapConfig_tag, 48);
-OFFSET_ASSERT(nxOsHeapConfig_tag, unk0, 0);
-OFFSET_ASSERT(nxOsHeapConfig_tag, size, 40);
+    s64 pAllocator; ///< 0x0
+    s64 pHeap; ///< 0x8
+    s64 pLink; ///< 0x10
+} nxOsHeapPair;
+SIZE_ASSERT(nxOsHeapPair, 24);
+OFFSET_ASSERT(nxOsHeapPair, pAllocator, 0);
+OFFSET_ASSERT(nxOsHeapPair, pHeap, 8);
+OFFSET_ASSERT(nxOsHeapPair, pLink, 16);
 
-struct nxOsHeapPair_tag
+/// Size 0x1A0.
+typedef struct nxOsHeapRegistry_tag
 {
-    u8 unk0[8];
-    s64 pHeap;
-    s64 pLink;
-};
-SIZE_ASSERT(nxOsHeapPair_tag, 24);
-OFFSET_ASSERT(nxOsHeapPair_tag, unk0, 0);
-OFFSET_ASSERT(nxOsHeapPair_tag, pHeap, 8);
-OFFSET_ASSERT(nxOsHeapPair_tag, pLink, 16);
+    utlHeapRegistryNode *pEntries; ///< 0x0
+    s64 entryCount; ///< 0x8
+    u8 unk10[144]; ///< 0x10
+    s64 pHeapList; ///< 0xA0
+    u8 unka8[128]; ///< 0xA8
+    s64 unk128; ///< 0x128
+    s64 unk130; ///< 0x130
+    s64 unk138; ///< 0x138
+    s64 unk140; ///< 0x140
+    s64 unk148; ///< 0x148
+    s64 unk150; ///< 0x150
+    s64 unk158; ///< 0x158
+    u8 unk160[4]; ///< 0x160
+    s32 unk164; ///< 0x164
+    u8 unk168[4]; ///< 0x168
+    s32 unk16c; ///< 0x16C
+    u8 unk170; ///< 0x170
+    u8 unk171[39]; ///< 0x171
+    nxOsHeapPair *pPair; ///< 0x198
+} nxOsHeapRegistry;
+SIZE_ASSERT(nxOsHeapRegistry, 416);
+OFFSET_ASSERT(nxOsHeapRegistry, pEntries, 0);
+OFFSET_ASSERT(nxOsHeapRegistry, entryCount, 8);
+OFFSET_ASSERT(nxOsHeapRegistry, unk10, 16);
+OFFSET_ASSERT(nxOsHeapRegistry, pHeapList, 160);
+OFFSET_ASSERT(nxOsHeapRegistry, unka8, 168);
+OFFSET_ASSERT(nxOsHeapRegistry, unk128, 296);
+OFFSET_ASSERT(nxOsHeapRegistry, unk130, 304);
+OFFSET_ASSERT(nxOsHeapRegistry, unk138, 312);
+OFFSET_ASSERT(nxOsHeapRegistry, unk140, 320);
+OFFSET_ASSERT(nxOsHeapRegistry, unk148, 328);
+OFFSET_ASSERT(nxOsHeapRegistry, unk150, 336);
+OFFSET_ASSERT(nxOsHeapRegistry, unk158, 344);
+OFFSET_ASSERT(nxOsHeapRegistry, unk160, 352);
+OFFSET_ASSERT(nxOsHeapRegistry, unk164, 356);
+OFFSET_ASSERT(nxOsHeapRegistry, unk168, 360);
+OFFSET_ASSERT(nxOsHeapRegistry, unk16c, 364);
+OFFSET_ASSERT(nxOsHeapRegistry, unk170, 368);
+OFFSET_ASSERT(nxOsHeapRegistry, unk171, 369);
+OFFSET_ASSERT(nxOsHeapRegistry, pPair, 408);
 
-struct nxOsHeapRegistry_tag
+/// Size 0xC8.
+typedef struct utlFreelistHeapCallCount_tag
 {
-    utlHeapRegistryNode_tag *pEntries;
-    s64 entryCount;
-    u8 unk10[144];
-    s64 pHeapList;
-    u8 unka8[128];
-    s64 unk128;
-    s64 unk130;
-    s64 unk138;
-    s64 unk140;
-    s64 unk148;
-    s64 unk150;
-    s64 unk158;
-    u8 unk160[4];
-    s32 unk164;
-    u8 unk168[4];
-    s32 unk16c;
-    u8 unk170;
-    u8 unk171[39];
-    nxOsHeapPair_tag *pPair;
-};
-SIZE_ASSERT(nxOsHeapRegistry_tag, 416);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, pEntries, 0);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, entryCount, 8);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk10, 16);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, pHeapList, 160);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unka8, 168);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk128, 296);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk130, 304);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk138, 312);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk140, 320);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk148, 328);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk150, 336);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk158, 344);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk160, 352);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk164, 356);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk168, 360);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk16c, 364);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk170, 368);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, unk171, 369);
-OFFSET_ASSERT(nxOsHeapRegistry_tag, pPair, 408);
+    u8 unk0[196]; ///< 0x0
+    s32 callCount; ///< 0xC4
+} utlFreelistHeapCallCount;
+SIZE_ASSERT(utlFreelistHeapCallCount, 200);
+OFFSET_ASSERT(utlFreelistHeapCallCount, unk0, 0);
+OFFSET_ASSERT(utlFreelistHeapCallCount, callCount, 196);
 
-struct utlFreelistHeapCallCount_tag
+/// Size 0x98.
+typedef struct utlFreelistHeapEnd_tag
 {
-    u8 unk0[196];
-    s32 callCount;
-};
-SIZE_ASSERT(utlFreelistHeapCallCount_tag, 200);
-OFFSET_ASSERT(utlFreelistHeapCallCount_tag, unk0, 0);
-OFFSET_ASSERT(utlFreelistHeapCallCount_tag, callCount, 196);
+    u8 unk0[144]; ///< 0x0
+    s64 pEnd; ///< 0x90
+} utlFreelistHeapEnd;
+SIZE_ASSERT(utlFreelistHeapEnd, 152);
+OFFSET_ASSERT(utlFreelistHeapEnd, unk0, 0);
+OFFSET_ASSERT(utlFreelistHeapEnd, pEnd, 144);
 
-struct utlFreelistHeapEnd_tag
+/// Size 0x90.
+typedef struct utlFreelistHeapStart_tag
 {
-    u8 unk0[144];
-    s64 pEnd;
-};
-SIZE_ASSERT(utlFreelistHeapEnd_tag, 152);
-OFFSET_ASSERT(utlFreelistHeapEnd_tag, unk0, 0);
-OFFSET_ASSERT(utlFreelistHeapEnd_tag, pEnd, 144);
+    u8 unk0[136]; ///< 0x0
+    s64 pStart; ///< 0x88
+} utlFreelistHeapStart;
+SIZE_ASSERT(utlFreelistHeapStart, 144);
+OFFSET_ASSERT(utlFreelistHeapStart, unk0, 0);
+OFFSET_ASSERT(utlFreelistHeapStart, pStart, 136);
 
-struct utlFreelistHeapStart_tag
+/// Size 0x20.
+typedef struct utlHeapRegistryNodeEntry_tag
 {
-    u8 unk0[136];
-    s64 pStart;
-};
-SIZE_ASSERT(utlFreelistHeapStart_tag, 144);
-OFFSET_ASSERT(utlFreelistHeapStart_tag, unk0, 0);
-OFFSET_ASSERT(utlFreelistHeapStart_tag, pStart, 136);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} utlHeapRegistryNodeEntry;
+SIZE_ASSERT(utlHeapRegistryNodeEntry, 32);
+OFFSET_ASSERT(utlHeapRegistryNodeEntry, unk0, 0);
+OFFSET_ASSERT(utlHeapRegistryNodeEntry, unk18, 24);
 
-struct utlHeapRegistryNodeEntry_tag
+/// Size 0x8.
+typedef struct utlHeapRegistryNodeLink_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(utlHeapRegistryNodeEntry_tag, 32);
-OFFSET_ASSERT(utlHeapRegistryNodeEntry_tag, unk0, 0);
-OFFSET_ASSERT(utlHeapRegistryNodeEntry_tag, unk18, 24);
+    utlHeapRegistryNodeEntry *unk0; ///< 0x0
+} utlHeapRegistryNodeLink;
+SIZE_ASSERT(utlHeapRegistryNodeLink, 8);
+OFFSET_ASSERT(utlHeapRegistryNodeLink, unk0, 0);
 
-struct utlHeapRegistryNodeLink_tag
+/// Size 0x20.
+typedef struct utlHeapRegistryNode_tag
 {
-    utlHeapRegistryNodeEntry_tag *unk0;
-};
-SIZE_ASSERT(utlHeapRegistryNodeLink_tag, 8);
-OFFSET_ASSERT(utlHeapRegistryNodeLink_tag, unk0, 0);
+    s32 unk0; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    utlHeapRegistryNodeLink *unk18; ///< 0x18
+} utlHeapRegistryNode;
+SIZE_ASSERT(utlHeapRegistryNode, 32);
+OFFSET_ASSERT(utlHeapRegistryNode, unk0, 0);
+OFFSET_ASSERT(utlHeapRegistryNode, unk4, 4);
+OFFSET_ASSERT(utlHeapRegistryNode, unk18, 24);
 
-struct utlHeapRegistryNode_tag
+/// Size 0x30.
+typedef struct utlStream_tag
 {
-    s32 unk0;
-    u8 unk4[20];
-    utlHeapRegistryNodeLink_tag *unk18;
-};
-SIZE_ASSERT(utlHeapRegistryNode_tag, 32);
-OFFSET_ASSERT(utlHeapRegistryNode_tag, unk0, 0);
-OFFSET_ASSERT(utlHeapRegistryNode_tag, unk4, 4);
-OFFSET_ASSERT(utlHeapRegistryNode_tag, unk18, 24);
-
-struct utlStream_tag
-{
-    s64 pBuf;
-    s64 pEnd;
-    s64 pCur;
-    s64 pRead;
-    s64 pWrite;
-    s64 bufSize;
-};
-SIZE_ASSERT(utlStream_tag, 48);
-OFFSET_ASSERT(utlStream_tag, pBuf, 0);
-OFFSET_ASSERT(utlStream_tag, pEnd, 8);
-OFFSET_ASSERT(utlStream_tag, pCur, 16);
-OFFSET_ASSERT(utlStream_tag, pRead, 24);
-OFFSET_ASSERT(utlStream_tag, pWrite, 32);
-OFFSET_ASSERT(utlStream_tag, bufSize, 40);
+    s64 pBuf; ///< 0x0
+    s64 pEnd; ///< 0x8
+    s64 pCur; ///< 0x10
+    s64 pRead; ///< 0x18
+    s64 pWrite; ///< 0x20
+    s64 bufSize; ///< 0x28
+} utlStream;
+SIZE_ASSERT(utlStream, 48);
+OFFSET_ASSERT(utlStream, pBuf, 0);
+OFFSET_ASSERT(utlStream, pEnd, 8);
+OFFSET_ASSERT(utlStream, pCur, 16);
+OFFSET_ASSERT(utlStream, pRead, 24);
+OFFSET_ASSERT(utlStream, pWrite, 32);
+OFFSET_ASSERT(utlStream, bufSize, 40);
 
 extern "C" {
-s64 nxOsHeapCreateMain(nxOsHeapRegistry_tag *a0, nxOsHeapConfig_tag *a1);
+s64 nxOsHeapCreateMain(nxOsHeapRegistry *a0, nxOsHeapConfig *a1);
 s64 nxOsHeapInitCrt(s64 a1);
-void utlStreamInit(utlStream_tag *a0);
+void utlStreamInit(utlStream *a0);
 }

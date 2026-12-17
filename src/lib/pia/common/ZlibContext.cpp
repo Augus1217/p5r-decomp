@@ -19,4 +19,4 @@ INCLUDE_ASM(_ZN2nn3pia6common6Packet14ReserveClearedElj); // __int64 nn::pia::co
 INCLUDE_ASM(_ZN2nn3pia9transport14DataCompressor8CompressEPhj); // nn::pia::Result nn::pia::transport::DataCompressor::Compress(__int64, unsigned __int8 *, unsigned int)
 INCLUDE_ASM(_ZN2nn3pia6common33CryptoSecurePseudoRandomGenerator10GenerateIdEv); // __int64 nn::pia::common::CryptoSecurePseudoRandomGenerator::GenerateId(nn::pia::common::CryptoSecurePseudoRandomGenerator *this)
 INCLUDE_ASM(_ZN2nn3pia6common13EmptyFunctionEv); // void nn::pia::common::EmptyFunction()
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport16SetHeaderAndFlagElc); // ReturnBuffer24 *nn::pia::transport::Transport::SetHeaderAndFlag(nn::pia::transport::Transport *this, __int64 a2, char flag)
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport16SetHeaderAndFlagElc); // nn::pia::Result nn::pia::transport::Transport::SetHeaderAndFlag(nn::pia::transport::Transport *this, nn::pia::common::Packet::Header *header, char flag)

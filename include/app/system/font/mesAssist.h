@@ -3,102 +3,104 @@
 #include "types.h"
 #include "forward.h"
 
-struct mesAssistList_tag
+/// Size 0x300.
+typedef struct mesAssistList_tag
 {
-    u8 unk0[40];
-    u8 pendingFlags;
-    u8 unk29[3];
-    s32 pendingKey;
-    u8 unk30[64];
-    u8 sendFlags;
-    u8 unk71[3];
-    s32 sendKey;
-    u8 unk78[64];
-    u8 waitFlags;
-    u8 unkb9[3];
-    s32 waitKey;
-    u8 unkc0[64];
-    u8 ackFlags;
-    u8 unk101[3];
-    s32 ackKey;
-    u8 unk108[64];
-    u8 retryFlags;
-    u8 unk149[3];
-    s32 retryKey;
-    u8 unk150[64];
-    u8 errFlags;
-    u8 unk191[3];
-    s32 errKey;
-    u8 unk198[64];
-    u8 stopFlags;
-    u8 unk1d9[3];
-    s32 stopKey;
-    u8 unk1e0[64];
-    u8 skipFlags;
-    u8 unk221[3];
-    s32 skipKey;
-    u8 unk228[64];
-    u8 endFlags;
-    u8 unk269[3];
-    s32 endKey;
-    u8 unk270[64];
-    u8 doneFlags;
-    u8 unk2b1[3];
-    s32 doneKey;
-    u8 unk2b8[64];
-    u8 readyFlags;
-    u8 unk2f9[3];
-    s32 readyKey;
-};
-SIZE_ASSERT(mesAssistList_tag, 768);
-OFFSET_ASSERT(mesAssistList_tag, unk0, 0);
-OFFSET_ASSERT(mesAssistList_tag, pendingFlags, 40);
-OFFSET_ASSERT(mesAssistList_tag, unk29, 41);
-OFFSET_ASSERT(mesAssistList_tag, pendingKey, 44);
-OFFSET_ASSERT(mesAssistList_tag, unk30, 48);
-OFFSET_ASSERT(mesAssistList_tag, sendFlags, 112);
-OFFSET_ASSERT(mesAssistList_tag, unk71, 113);
-OFFSET_ASSERT(mesAssistList_tag, sendKey, 116);
-OFFSET_ASSERT(mesAssistList_tag, unk78, 120);
-OFFSET_ASSERT(mesAssistList_tag, waitFlags, 184);
-OFFSET_ASSERT(mesAssistList_tag, unkb9, 185);
-OFFSET_ASSERT(mesAssistList_tag, waitKey, 188);
-OFFSET_ASSERT(mesAssistList_tag, unkc0, 192);
-OFFSET_ASSERT(mesAssistList_tag, ackFlags, 256);
-OFFSET_ASSERT(mesAssistList_tag, unk101, 257);
-OFFSET_ASSERT(mesAssistList_tag, ackKey, 260);
-OFFSET_ASSERT(mesAssistList_tag, unk108, 264);
-OFFSET_ASSERT(mesAssistList_tag, retryFlags, 328);
-OFFSET_ASSERT(mesAssistList_tag, unk149, 329);
-OFFSET_ASSERT(mesAssistList_tag, retryKey, 332);
-OFFSET_ASSERT(mesAssistList_tag, unk150, 336);
-OFFSET_ASSERT(mesAssistList_tag, errFlags, 400);
-OFFSET_ASSERT(mesAssistList_tag, unk191, 401);
-OFFSET_ASSERT(mesAssistList_tag, errKey, 404);
-OFFSET_ASSERT(mesAssistList_tag, unk198, 408);
-OFFSET_ASSERT(mesAssistList_tag, stopFlags, 472);
-OFFSET_ASSERT(mesAssistList_tag, unk1d9, 473);
-OFFSET_ASSERT(mesAssistList_tag, stopKey, 476);
-OFFSET_ASSERT(mesAssistList_tag, unk1e0, 480);
-OFFSET_ASSERT(mesAssistList_tag, skipFlags, 544);
-OFFSET_ASSERT(mesAssistList_tag, unk221, 545);
-OFFSET_ASSERT(mesAssistList_tag, skipKey, 548);
-OFFSET_ASSERT(mesAssistList_tag, unk228, 552);
-OFFSET_ASSERT(mesAssistList_tag, endFlags, 616);
-OFFSET_ASSERT(mesAssistList_tag, unk269, 617);
-OFFSET_ASSERT(mesAssistList_tag, endKey, 620);
-OFFSET_ASSERT(mesAssistList_tag, unk270, 624);
-OFFSET_ASSERT(mesAssistList_tag, doneFlags, 688);
-OFFSET_ASSERT(mesAssistList_tag, unk2b1, 689);
-OFFSET_ASSERT(mesAssistList_tag, doneKey, 692);
-OFFSET_ASSERT(mesAssistList_tag, unk2b8, 696);
-OFFSET_ASSERT(mesAssistList_tag, readyFlags, 760);
-OFFSET_ASSERT(mesAssistList_tag, unk2f9, 761);
-OFFSET_ASSERT(mesAssistList_tag, readyKey, 764);
+    u8 unk0[40]; ///< 0x0
+    u8 pendingFlags; ///< 0x28
+    u8 unk29[3]; ///< 0x29
+    s32 pendingKey; ///< 0x2C
+    u8 unk30[64]; ///< 0x30
+    u8 sendFlags; ///< 0x70
+    u8 unk71[3]; ///< 0x71
+    s32 sendKey; ///< 0x74
+    u8 unk78[64]; ///< 0x78
+    u8 waitFlags; ///< 0xB8
+    u8 unkb9[3]; ///< 0xB9
+    s32 waitKey; ///< 0xBC
+    u8 unkc0[64]; ///< 0xC0
+    u8 ackFlags; ///< 0x100
+    u8 unk101[3]; ///< 0x101
+    s32 ackKey; ///< 0x104
+    u8 unk108[64]; ///< 0x108
+    u8 retryFlags; ///< 0x148
+    u8 unk149[3]; ///< 0x149
+    s32 retryKey; ///< 0x14C
+    u8 unk150[64]; ///< 0x150
+    u8 errFlags; ///< 0x190
+    u8 unk191[3]; ///< 0x191
+    s32 errKey; ///< 0x194
+    u8 unk198[64]; ///< 0x198
+    u8 stopFlags; ///< 0x1D8
+    u8 unk1d9[3]; ///< 0x1D9
+    s32 stopKey; ///< 0x1DC
+    u8 unk1e0[64]; ///< 0x1E0
+    u8 skipFlags; ///< 0x220
+    u8 unk221[3]; ///< 0x221
+    s32 skipKey; ///< 0x224
+    u8 unk228[64]; ///< 0x228
+    u8 endFlags; ///< 0x268
+    u8 unk269[3]; ///< 0x269
+    s32 endKey; ///< 0x26C
+    u8 unk270[64]; ///< 0x270
+    u8 doneFlags; ///< 0x2B0
+    u8 unk2b1[3]; ///< 0x2B1
+    s32 doneKey; ///< 0x2B4
+    u8 unk2b8[64]; ///< 0x2B8
+    u8 readyFlags; ///< 0x2F8
+    u8 unk2f9[3]; ///< 0x2F9
+    s32 readyKey; ///< 0x2FC
+} mesAssistList_t;
+SIZE_ASSERT(mesAssistList_t, 768);
+OFFSET_ASSERT(mesAssistList_t, unk0, 0);
+OFFSET_ASSERT(mesAssistList_t, pendingFlags, 40);
+OFFSET_ASSERT(mesAssistList_t, unk29, 41);
+OFFSET_ASSERT(mesAssistList_t, pendingKey, 44);
+OFFSET_ASSERT(mesAssistList_t, unk30, 48);
+OFFSET_ASSERT(mesAssistList_t, sendFlags, 112);
+OFFSET_ASSERT(mesAssistList_t, unk71, 113);
+OFFSET_ASSERT(mesAssistList_t, sendKey, 116);
+OFFSET_ASSERT(mesAssistList_t, unk78, 120);
+OFFSET_ASSERT(mesAssistList_t, waitFlags, 184);
+OFFSET_ASSERT(mesAssistList_t, unkb9, 185);
+OFFSET_ASSERT(mesAssistList_t, waitKey, 188);
+OFFSET_ASSERT(mesAssistList_t, unkc0, 192);
+OFFSET_ASSERT(mesAssistList_t, ackFlags, 256);
+OFFSET_ASSERT(mesAssistList_t, unk101, 257);
+OFFSET_ASSERT(mesAssistList_t, ackKey, 260);
+OFFSET_ASSERT(mesAssistList_t, unk108, 264);
+OFFSET_ASSERT(mesAssistList_t, retryFlags, 328);
+OFFSET_ASSERT(mesAssistList_t, unk149, 329);
+OFFSET_ASSERT(mesAssistList_t, retryKey, 332);
+OFFSET_ASSERT(mesAssistList_t, unk150, 336);
+OFFSET_ASSERT(mesAssistList_t, errFlags, 400);
+OFFSET_ASSERT(mesAssistList_t, unk191, 401);
+OFFSET_ASSERT(mesAssistList_t, errKey, 404);
+OFFSET_ASSERT(mesAssistList_t, unk198, 408);
+OFFSET_ASSERT(mesAssistList_t, stopFlags, 472);
+OFFSET_ASSERT(mesAssistList_t, unk1d9, 473);
+OFFSET_ASSERT(mesAssistList_t, stopKey, 476);
+OFFSET_ASSERT(mesAssistList_t, unk1e0, 480);
+OFFSET_ASSERT(mesAssistList_t, skipFlags, 544);
+OFFSET_ASSERT(mesAssistList_t, unk221, 545);
+OFFSET_ASSERT(mesAssistList_t, skipKey, 548);
+OFFSET_ASSERT(mesAssistList_t, unk228, 552);
+OFFSET_ASSERT(mesAssistList_t, endFlags, 616);
+OFFSET_ASSERT(mesAssistList_t, unk269, 617);
+OFFSET_ASSERT(mesAssistList_t, endKey, 620);
+OFFSET_ASSERT(mesAssistList_t, unk270, 624);
+OFFSET_ASSERT(mesAssistList_t, doneFlags, 688);
+OFFSET_ASSERT(mesAssistList_t, unk2b1, 689);
+OFFSET_ASSERT(mesAssistList_t, doneKey, 692);
+OFFSET_ASSERT(mesAssistList_t, unk2b8, 696);
+OFFSET_ASSERT(mesAssistList_t, readyFlags, 760);
+OFFSET_ASSERT(mesAssistList_t, unk2f9, 761);
+OFFSET_ASSERT(mesAssistList_t, readyKey, 764);
 
+/// Size 0x1.
 struct mesAssist_F11130_ret_t
 {
-    u8 flags;
+    u8 flags; ///< 0x0
 };
 SIZE_ASSERT(mesAssist_F11130_ret_t, 1);
 OFFSET_ASSERT(mesAssist_F11130_ret_t, flags, 0);
@@ -107,9 +109,9 @@ OFFSET_ASSERT(mesAssist_F11130_ret_t, flags, 0);
 extern "C" {
 #endif
 void mesAssistProcessStart(void);
-void *mesAssistMessageCalc(gfdTask_tag *id, f32 deltaTime);
+void *mesAssistMessageCalc(gfdTask *id, f32 deltaTime);
 s64 mesAssistGetSpriteWork(s64 a1);
-mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_tag *a0, s32 a1);
+mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1);
 iitem_s *mesAssistGetSpriteFirst(s32 a1);
 iitem_s *mesAssistGetSpriteSecond(s32 a1);
 s64 mesAssistGetEntry(s64 a1);

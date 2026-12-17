@@ -3,33 +3,35 @@
 #include "types.h"
 #include "forward.h"
 
-struct appButtonGuideIdList_tag
+/// Size 0x20.
+typedef struct appButtonGuideIdList_tag
 {
-    u8 pIds[8];
-    s64 count;
-    s64 keyMask;
-    s64 keyFlags;
-};
-SIZE_ASSERT(appButtonGuideIdList_tag, 32);
-OFFSET_ASSERT(appButtonGuideIdList_tag, pIds, 0);
-OFFSET_ASSERT(appButtonGuideIdList_tag, count, 8);
-OFFSET_ASSERT(appButtonGuideIdList_tag, keyMask, 16);
-OFFSET_ASSERT(appButtonGuideIdList_tag, keyFlags, 24);
+    u8 pIds[8]; ///< 0x0
+    s64 count; ///< 0x8
+    s64 keyMask; ///< 0x10
+    s64 keyFlags; ///< 0x18
+} appButtonGuideIdList;
+SIZE_ASSERT(appButtonGuideIdList, 32);
+OFFSET_ASSERT(appButtonGuideIdList, pIds, 0);
+OFFSET_ASSERT(appButtonGuideIdList, count, 8);
+OFFSET_ASSERT(appButtonGuideIdList, keyMask, 16);
+OFFSET_ASSERT(appButtonGuideIdList, keyFlags, 24);
 
-struct cslibArray_tag
+/// Size 0x20.
+typedef struct cslibArray_tag
 {
-    s64 pData;
-    s64 count;
-    s32 capacity;
-    u8 unk14[4];
-    s64 pAllocator;
-};
-SIZE_ASSERT(cslibArray_tag, 32);
-OFFSET_ASSERT(cslibArray_tag, pData, 0);
-OFFSET_ASSERT(cslibArray_tag, count, 8);
-OFFSET_ASSERT(cslibArray_tag, capacity, 16);
-OFFSET_ASSERT(cslibArray_tag, unk14, 20);
-OFFSET_ASSERT(cslibArray_tag, pAllocator, 24);
+    s64 pData; ///< 0x0
+    s64 count; ///< 0x8
+    s32 capacity; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pAllocator; ///< 0x18
+} cslibArray;
+SIZE_ASSERT(cslibArray, 32);
+OFFSET_ASSERT(cslibArray, pData, 0);
+OFFSET_ASSERT(cslibArray, count, 8);
+OFFSET_ASSERT(cslibArray, capacity, 16);
+OFFSET_ASSERT(cslibArray, unk14, 20);
+OFFSET_ASSERT(cslibArray, pAllocator, 24);
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,17 +39,17 @@ extern "C" {
 void **gfdKeyboardInitialize(void);
 void j_gfdDevCsNop1(void);
 void gfdKeyboardUpdate(void);
-void cslibArrayReserve(needleGpuBufferSlice_tag *a0, u64 a1);
-s64 cslibArrayRelease(cslibArray_tag *a0);
+void cslibArrayReserve(needleGpuBufferSlice *a0, u64 a1);
+s64 cslibArrayRelease(cslibArray *a0);
 s64 *cslibKeyHelpGetPrimaryList(s32 a1);
 s64 *cslibKeyHelpGetSecondaryList(s32 a1);
-appButtonGuideIdList_tag *cslibKeyHelpGetTertiaryList(s32 a1);
+appButtonGuideIdList *cslibKeyHelpGetTertiaryList(s32 a1);
 bool cslibKeyHelpContainsKey(s32 a1, s32 a1_);
 bool cslibKeyHelpIsFlagSet(s32 a1);
 s64 cslibGetEmptyString(void);
 s64 cslibReturnZero(void);
-s64 cslibArrayFree(cslibArray_tag *a0);
-void cslibVectorGrow(needleGpuBufferSlice_tag *a0, u64 a1);
+s64 cslibArrayFree(cslibArray *a0);
+void cslibVectorGrow(needleGpuBufferSlice *a0, u64 a1);
 s64 cslibKeyHelpInit(void);
 #ifdef __cplusplus
 }

@@ -3,557 +3,553 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclButtonSpriteParam_tag
+/// Size 0x10.
+typedef struct fclButtonSpriteParam_tag
 {
-    u8 unk0[14];
-    s16 buttonKind;
-};
-SIZE_ASSERT(fclButtonSpriteParam_tag, 16);
-OFFSET_ASSERT(fclButtonSpriteParam_tag, unk0, 0);
-OFFSET_ASSERT(fclButtonSpriteParam_tag, buttonKind, 14);
+    u8 unk0[14]; ///< 0x0
+    s16 buttonKind; ///< 0xE
+} fclButtonSpriteParam;
+SIZE_ASSERT(fclButtonSpriteParam, 16);
+OFFSET_ASSERT(fclButtonSpriteParam, unk0, 0);
+OFFSET_ASSERT(fclButtonSpriteParam, buttonKind, 14);
 
-struct fclCmbEquipListWork_tag
+/// Size 0x170.
+typedef struct fclCmbEquipListWork_tag
 {
-    u8 unk0[360];
-    fldCmbEquipListParam_tag *pParam;
-};
-SIZE_ASSERT(fclCmbEquipListWork_tag, 368);
-OFFSET_ASSERT(fclCmbEquipListWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbEquipListWork_tag, pParam, 360);
+    u8 unk0[360]; ///< 0x0
+    fldCmbEquipListParam *pParam; ///< 0x168
+} fclCmbEquipListWork;
+SIZE_ASSERT(fclCmbEquipListWork, 368);
+OFFSET_ASSERT(fclCmbEquipListWork, unk0, 0);
+OFFSET_ASSERT(fclCmbEquipListWork, pParam, 360);
 
 #ifdef __cplusplus
-struct fclCmbGallList
+/// Size 0x8.
+class fclCmbGallList
 {
+public:
     virtual ~fclCmbGallList();
     virtual s64 GetList();
 };
-#else
-struct fclCmbGallList
-{
-    fclCmbGallList_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fclCmbGallList, 8);
+#endif
 
-struct fclCmbGallList_vtbl
+/// Size 0x10.
+typedef struct fclCmbItemHelpTaskRef_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetList)(void);
-};
-SIZE_ASSERT(fclCmbGallList_vtbl, 24);
-OFFSET_ASSERT(fclCmbGallList_vtbl, dtor, 0);
-OFFSET_ASSERT(fclCmbGallList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fclCmbGallList_vtbl, GetList, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pTask; ///< 0x8
+} fclCmbItemHelpTaskRef;
+SIZE_ASSERT(fclCmbItemHelpTaskRef, 16);
+OFFSET_ASSERT(fclCmbItemHelpTaskRef, unk0, 0);
+OFFSET_ASSERT(fclCmbItemHelpTaskRef, pTask, 8);
 
-struct fclCmbItemHelpTaskRef_tag
+/// Size 0x170.
+typedef struct fclCmbItemListWork_tag
 {
-    u8 unk0[8];
-    s64 pTask;
-};
-SIZE_ASSERT(fclCmbItemHelpTaskRef_tag, 16);
-OFFSET_ASSERT(fclCmbItemHelpTaskRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbItemHelpTaskRef_tag, pTask, 8);
+    u8 unk0[360]; ///< 0x0
+    fldCmbItemListParam *pParam; ///< 0x168
+} fclCmbItemListWork;
+SIZE_ASSERT(fclCmbItemListWork, 368);
+OFFSET_ASSERT(fclCmbItemListWork, unk0, 0);
+OFFSET_ASSERT(fclCmbItemListWork, pParam, 360);
 
-struct fclCmbItemListWork_tag
+/// Size 0x24.
+typedef struct fclCmbListInputParam_tag
 {
-    u8 unk0[360];
-    fldCmbItemListParam_tag *pParam;
-};
-SIZE_ASSERT(fclCmbItemListWork_tag, 368);
-OFFSET_ASSERT(fclCmbItemListWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbItemListWork_tag, pParam, 360);
+    u8 unk0[32]; ///< 0x0
+    s32 slotIndex; ///< 0x20
+} fclCmbListInputParam;
+SIZE_ASSERT(fclCmbListInputParam, 36);
+OFFSET_ASSERT(fclCmbListInputParam, unk0, 0);
+OFFSET_ASSERT(fclCmbListInputParam, slotIndex, 32);
 
-struct fclCmbListInputParam_tag
+/// Size 0x58.
+typedef struct fclCmbListInputState_tag
 {
-    u8 unk0[32];
-    s32 slotIndex;
-};
-SIZE_ASSERT(fclCmbListInputParam_tag, 36);
-OFFSET_ASSERT(fclCmbListInputParam_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListInputParam_tag, slotIndex, 32);
+    u8 unk0[80]; ///< 0x0
+    fclCmbListTaskRef *pTaskRef; ///< 0x50
+} fclCmbListInputState;
+SIZE_ASSERT(fclCmbListInputState, 88);
+OFFSET_ASSERT(fclCmbListInputState, unk0, 0);
+OFFSET_ASSERT(fclCmbListInputState, pTaskRef, 80);
 
-struct fclCmbListInputState_tag
+/// Size 0x170.
+typedef struct fclCmbListInputWork_tag
 {
-    u8 unk0[80];
-    fclCmbListTaskRef_tag *pTaskRef;
-};
-SIZE_ASSERT(fclCmbListInputState_tag, 88);
-OFFSET_ASSERT(fclCmbListInputState_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListInputState_tag, pTaskRef, 80);
+    fclCmbListInputState *pState; ///< 0x0
+    s64 pTask; ///< 0x8
+    u8 unk10[328]; ///< 0x10
+    s16 listIndex; ///< 0x158
+    u8 unk15a[14]; ///< 0x15A
+    fclCmbListInputParam *pParam; ///< 0x168
+} fclCmbListInputWork;
+SIZE_ASSERT(fclCmbListInputWork, 368);
+OFFSET_ASSERT(fclCmbListInputWork, pState, 0);
+OFFSET_ASSERT(fclCmbListInputWork, pTask, 8);
+OFFSET_ASSERT(fclCmbListInputWork, unk10, 16);
+OFFSET_ASSERT(fclCmbListInputWork, listIndex, 344);
+OFFSET_ASSERT(fclCmbListInputWork, unk15a, 346);
+OFFSET_ASSERT(fclCmbListInputWork, pParam, 360);
 
-struct fclCmbListInputWork_tag
+/// Size 0x18.
+typedef struct fclCmbListTaskRefLink_tag
 {
-    fclCmbListInputState_tag *pState;
-    s64 pTask;
-    u8 unk10[328];
-    s16 listIndex;
-    u8 unk15a[14];
-    fclCmbListInputParam_tag *pParam;
-};
-SIZE_ASSERT(fclCmbListInputWork_tag, 368);
-OFFSET_ASSERT(fclCmbListInputWork_tag, pState, 0);
-OFFSET_ASSERT(fclCmbListInputWork_tag, pTask, 8);
-OFFSET_ASSERT(fclCmbListInputWork_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbListInputWork_tag, listIndex, 344);
-OFFSET_ASSERT(fclCmbListInputWork_tag, unk15a, 346);
-OFFSET_ASSERT(fclCmbListInputWork_tag, pParam, 360);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fclCmbListTaskRefLink;
+SIZE_ASSERT(fclCmbListTaskRefLink, 24);
+OFFSET_ASSERT(fclCmbListTaskRefLink, unk0, 0);
+OFFSET_ASSERT(fclCmbListTaskRefLink, unk10, 16);
 
-struct fclCmbListTaskRefLink_tag
+/// Size 0x8.
+typedef struct fclCmbListTaskRef_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fclCmbListTaskRefLink_tag, 24);
-OFFSET_ASSERT(fclCmbListTaskRefLink_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListTaskRefLink_tag, unk10, 16);
+    fclCmbListTaskRefLink *unk0; ///< 0x0
+} fclCmbListTaskRef;
+SIZE_ASSERT(fclCmbListTaskRef, 8);
+OFFSET_ASSERT(fclCmbListTaskRef, unk0, 0);
 
-struct fclCmbListTaskRef_tag
+/// Size 0x1B0.
+typedef struct fclCmbListWipeWork_tag
 {
-    fclCmbListTaskRefLink_tag *unk0;
-};
-SIZE_ASSERT(fclCmbListTaskRef_tag, 8);
-OFFSET_ASSERT(fclCmbListTaskRef_tag, unk0, 0);
+    u8 unk0[408]; ///< 0x0
+    s64 pListA; ///< 0x198
+    s64 pListB; ///< 0x1A0
+    s64 pListC; ///< 0x1A8
+} fclCmbListWipeWork;
+SIZE_ASSERT(fclCmbListWipeWork, 432);
+OFFSET_ASSERT(fclCmbListWipeWork, unk0, 0);
+OFFSET_ASSERT(fclCmbListWipeWork, pListA, 408);
+OFFSET_ASSERT(fclCmbListWipeWork, pListB, 416);
+OFFSET_ASSERT(fclCmbListWipeWork, pListC, 424);
 
-struct fclCmbListWipeWork_tag
+/// Size 0x318.
+typedef struct fclCmbRootDrawMenu_tag
 {
-    u8 unk0[408];
-    s64 pListA;
-    s64 pListB;
-    s64 pListC;
-};
-SIZE_ASSERT(fclCmbListWipeWork_tag, 432);
-OFFSET_ASSERT(fclCmbListWipeWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListWipeWork_tag, pListA, 408);
-OFFSET_ASSERT(fclCmbListWipeWork_tag, pListB, 416);
-OFFSET_ASSERT(fclCmbListWipeWork_tag, pListC, 424);
+    u8 menuState[786]; ///< 0x0
+    u8 cursorPos; ///< 0x312
+    u8 pageIndex; ///< 0x313
+    u8 unk314[4]; ///< 0x314
+} fclCmbRootDrawMenu;
+SIZE_ASSERT(fclCmbRootDrawMenu, 792);
+OFFSET_ASSERT(fclCmbRootDrawMenu, menuState, 0);
+OFFSET_ASSERT(fclCmbRootDrawMenu, cursorPos, 786);
+OFFSET_ASSERT(fclCmbRootDrawMenu, pageIndex, 787);
+OFFSET_ASSERT(fclCmbRootDrawMenu, unk314, 788);
 
-struct fclCmbRootDrawMenu_tag
+/// Size 0x1C.
+typedef struct fclCmbRootItemMenuEntry_tag
 {
-    u8 menuState[786];
-    u8 cursorPos;
-    u8 pageIndex;
-    u8 unk314[4];
-};
-SIZE_ASSERT(fclCmbRootDrawMenu_tag, 792);
-OFFSET_ASSERT(fclCmbRootDrawMenu_tag, menuState, 0);
-OFFSET_ASSERT(fclCmbRootDrawMenu_tag, cursorPos, 786);
-OFFSET_ASSERT(fclCmbRootDrawMenu_tag, pageIndex, 787);
-OFFSET_ASSERT(fclCmbRootDrawMenu_tag, unk314, 788);
+    s32 cursor; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    s32 selected; ///< 0x18
+} fclCmbRootItemMenuEntry;
+SIZE_ASSERT(fclCmbRootItemMenuEntry, 28);
+OFFSET_ASSERT(fclCmbRootItemMenuEntry, cursor, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuEntry, unk4, 4);
+OFFSET_ASSERT(fclCmbRootItemMenuEntry, selected, 24);
 
-struct fclCmbRootItemMenuEntry_tag
+/// Size 0x24.
+typedef struct fclCmbRootItemMenuParam_tag
 {
-    s32 cursor;
-    u8 unk4[20];
-    s32 selected;
-};
-SIZE_ASSERT(fclCmbRootItemMenuEntry_tag, 28);
-OFFSET_ASSERT(fclCmbRootItemMenuEntry_tag, cursor, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuEntry_tag, unk4, 4);
-OFFSET_ASSERT(fclCmbRootItemMenuEntry_tag, selected, 24);
+    u8 unk0[32]; ///< 0x0
+    s32 index; ///< 0x20
+} fclCmbRootItemMenuParam;
+SIZE_ASSERT(fclCmbRootItemMenuParam, 36);
+OFFSET_ASSERT(fclCmbRootItemMenuParam, unk0, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuParam, index, 32);
 
-struct fclCmbRootItemMenuParam_tag
+/// Size 0x10.
+typedef struct fclCmbRootItemMenuPoint_tag
 {
-    u8 unk0[32];
-    s32 index;
-};
-SIZE_ASSERT(fclCmbRootItemMenuParam_tag, 36);
-OFFSET_ASSERT(fclCmbRootItemMenuParam_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuParam_tag, index, 32);
+    u8 unk0[8]; ///< 0x0
+    f32 unk8; ///< 0x8
+    f32 unkc; ///< 0xC
+} fclCmbRootItemMenuPoint;
+SIZE_ASSERT(fclCmbRootItemMenuPoint, 16);
+OFFSET_ASSERT(fclCmbRootItemMenuPoint, unk0, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuPoint, unk8, 8);
+OFFSET_ASSERT(fclCmbRootItemMenuPoint, unkc, 12);
 
-struct fclCmbRootItemMenuPoint_tag
+/// Size 0x8.
+typedef struct fclCmbRootItemMenuPoints_tag
 {
-    u8 unk0[8];
-    f32 unk8;
-    f32 unkc;
-};
-SIZE_ASSERT(fclCmbRootItemMenuPoint_tag, 16);
-OFFSET_ASSERT(fclCmbRootItemMenuPoint_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuPoint_tag, unk8, 8);
-OFFSET_ASSERT(fclCmbRootItemMenuPoint_tag, unkc, 12);
+    fclCmbRootItemMenuPoint *unk0; ///< 0x0
+} fclCmbRootItemMenuPoints;
+SIZE_ASSERT(fclCmbRootItemMenuPoints, 8);
+OFFSET_ASSERT(fclCmbRootItemMenuPoints, unk0, 0);
 
-struct fclCmbRootItemMenuPoints_tag
+/// Size 0x24.
+typedef struct fclCmbRootItemMenuScale_tag
 {
-    fclCmbRootItemMenuPoint_tag *unk0;
-};
-SIZE_ASSERT(fclCmbRootItemMenuPoints_tag, 8);
-OFFSET_ASSERT(fclCmbRootItemMenuPoints_tag, unk0, 0);
+    u8 unk0[32]; ///< 0x0
+    f32 alpha; ///< 0x20
+} fclCmbRootItemMenuScale;
+SIZE_ASSERT(fclCmbRootItemMenuScale, 36);
+OFFSET_ASSERT(fclCmbRootItemMenuScale, unk0, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuScale, alpha, 32);
 
-struct fclCmbRootItemMenuScale_tag
+/// Size 0x1C.
+typedef struct fclCmbRootItemMenuVec_tag
 {
-    u8 unk0[32];
-    f32 alpha;
-};
-SIZE_ASSERT(fclCmbRootItemMenuScale_tag, 36);
-OFFSET_ASSERT(fclCmbRootItemMenuScale_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuScale_tag, alpha, 32);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+} fclCmbRootItemMenuVec;
+SIZE_ASSERT(fclCmbRootItemMenuVec, 28);
+OFFSET_ASSERT(fclCmbRootItemMenuVec, unk0, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuVec, posX, 16);
+OFFSET_ASSERT(fclCmbRootItemMenuVec, posY, 20);
+OFFSET_ASSERT(fclCmbRootItemMenuVec, posZ, 24);
 
-struct fclCmbRootItemMenuVec_tag
+/// Size 0x1E0.
+typedef struct fclCmbRootItemMenuWork_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-};
-SIZE_ASSERT(fclCmbRootItemMenuVec_tag, 28);
-OFFSET_ASSERT(fclCmbRootItemMenuVec_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuVec_tag, posX, 16);
-OFFSET_ASSERT(fclCmbRootItemMenuVec_tag, posY, 20);
-OFFSET_ASSERT(fclCmbRootItemMenuVec_tag, posZ, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pList; ///< 0x8
+    u8 unk10[344]; ///< 0x10
+    fclCmbRootItemMenuParam *pParam; ///< 0x168
+    u8 unk170[16]; ///< 0x170
+    fclCmbRootItemMenuEntry *pEntry; ///< 0x180
+    u8 unk188[40]; ///< 0x188
+    s64 pData; ///< 0x1B0
+    fclCmbRootItemMenuVec *pVec; ///< 0x1B8
+    fclCmbRootItemMenuScale *pScale; ///< 0x1C0
+    u8 unk1c8[16]; ///< 0x1C8
+    fclCmbRootItemMenuPoints *pPoints; ///< 0x1D8
+} fclCmbRootItemMenuWork;
+SIZE_ASSERT(fclCmbRootItemMenuWork, 480);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, unk0, 0);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pList, 8);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, unk10, 16);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pParam, 360);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, unk170, 368);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pEntry, 384);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, unk188, 392);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pData, 432);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pVec, 440);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pScale, 448);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, unk1c8, 456);
+OFFSET_ASSERT(fclCmbRootItemMenuWork, pPoints, 472);
 
-struct fclCmbRootItemMenuWork_tag
+/// Size 0x6C.
+typedef struct fclCmbSlotLayout_tag
 {
-    u8 unk0[8];
-    s64 pList;
-    u8 unk10[344];
-    fclCmbRootItemMenuParam_tag *pParam;
-    u8 unk170[16];
-    fclCmbRootItemMenuEntry_tag *pEntry;
-    u8 unk188[40];
-    s64 pData;
-    fclCmbRootItemMenuVec_tag *pVec;
-    fclCmbRootItemMenuScale_tag *pScale;
-    u8 unk1c8[16];
-    fclCmbRootItemMenuPoints_tag *pPoints;
-};
-SIZE_ASSERT(fclCmbRootItemMenuWork_tag, 480);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pList, 8);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pParam, 360);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, unk170, 368);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pEntry, 384);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, unk188, 392);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pData, 432);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pVec, 440);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pScale, 448);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, unk1c8, 456);
-OFFSET_ASSERT(fclCmbRootItemMenuWork_tag, pPoints, 472);
+    u8 unk0[40]; ///< 0x0
+    s32 posX; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    s32 posY; ///< 0x38
+    u8 unk3c[12]; ///< 0x3C
+    s32 sizeX; ///< 0x48
+    u8 unk4c[12]; ///< 0x4C
+    s32 sizeY; ///< 0x58
+    u8 unk5c[12]; ///< 0x5C
+    s32 cellIdx; ///< 0x68
+} fclCmbSlotLayout;
+SIZE_ASSERT(fclCmbSlotLayout, 108);
+OFFSET_ASSERT(fclCmbSlotLayout, unk0, 0);
+OFFSET_ASSERT(fclCmbSlotLayout, posX, 40);
+OFFSET_ASSERT(fclCmbSlotLayout, unk2c, 44);
+OFFSET_ASSERT(fclCmbSlotLayout, posY, 56);
+OFFSET_ASSERT(fclCmbSlotLayout, unk3c, 60);
+OFFSET_ASSERT(fclCmbSlotLayout, sizeX, 72);
+OFFSET_ASSERT(fclCmbSlotLayout, unk4c, 76);
+OFFSET_ASSERT(fclCmbSlotLayout, sizeY, 88);
+OFFSET_ASSERT(fclCmbSlotLayout, unk5c, 92);
+OFFSET_ASSERT(fclCmbSlotLayout, cellIdx, 104);
 
-struct fclCmbSlotLayout_tag
+/// Size 0x24.
+typedef struct fclCombineWorkParam_tag
 {
-    u8 unk0[40];
-    s32 posX;
-    u8 unk2c[12];
-    s32 posY;
-    u8 unk3c[12];
-    s32 sizeX;
-    u8 unk4c[12];
-    s32 sizeY;
-    u8 unk5c[12];
-    s32 cellIdx;
-};
-SIZE_ASSERT(fclCmbSlotLayout_tag, 108);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, posX, 40);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, unk2c, 44);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, posY, 56);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, unk3c, 60);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, sizeX, 72);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, unk4c, 76);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, sizeY, 88);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, unk5c, 92);
-OFFSET_ASSERT(fclCmbSlotLayout_tag, cellIdx, 104);
+    u8 unk0[32]; ///< 0x0
+    s32 entryIndex; ///< 0x20
+} fclCombineWorkParam;
+SIZE_ASSERT(fclCombineWorkParam, 36);
+OFFSET_ASSERT(fclCombineWorkParam, unk0, 0);
+OFFSET_ASSERT(fclCombineWorkParam, entryIndex, 32);
 
-struct fclCombineWorkParam_tag
+/// Size 0x1E8.
+typedef struct fclCombineWork_tag
 {
-    u8 unk0[32];
-    s32 entryIndex;
-};
-SIZE_ASSERT(fclCombineWorkParam_tag, 36);
-OFFSET_ASSERT(fclCombineWorkParam_tag, unk0, 0);
-OFFSET_ASSERT(fclCombineWorkParam_tag, entryIndex, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 pMsgTask; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s32 state; ///< 0x28
+    u8 unk2c[316]; ///< 0x2C
+    fclCombineWorkParam *pParam; ///< 0x168
+    u8 unk170[24]; ///< 0x170
+    s64 pFadeA; ///< 0x188
+    s64 pFadeB; ///< 0x190
+    s64 pFadeC; ///< 0x198
+    s64 pFadeD; ///< 0x1A0
+    s64 pFadeE; ///< 0x1A8
+    u8 unk1b0[32]; ///< 0x1B0
+    s64 pFadeWipes; ///< 0x1D0
+    u8 unk1d8[12]; ///< 0x1D8
+    s32 resultNum; ///< 0x1E4
+} fclCombineWork;
+SIZE_ASSERT(fclCombineWork, 488);
+OFFSET_ASSERT(fclCombineWork, unk0, 0);
+OFFSET_ASSERT(fclCombineWork, pMsgTask, 8);
+OFFSET_ASSERT(fclCombineWork, unk10, 16);
+OFFSET_ASSERT(fclCombineWork, state, 40);
+OFFSET_ASSERT(fclCombineWork, unk2c, 44);
+OFFSET_ASSERT(fclCombineWork, pParam, 360);
+OFFSET_ASSERT(fclCombineWork, unk170, 368);
+OFFSET_ASSERT(fclCombineWork, pFadeA, 392);
+OFFSET_ASSERT(fclCombineWork, pFadeB, 400);
+OFFSET_ASSERT(fclCombineWork, pFadeC, 408);
+OFFSET_ASSERT(fclCombineWork, pFadeD, 416);
+OFFSET_ASSERT(fclCombineWork, pFadeE, 424);
+OFFSET_ASSERT(fclCombineWork, unk1b0, 432);
+OFFSET_ASSERT(fclCombineWork, pFadeWipes, 464);
+OFFSET_ASSERT(fclCombineWork, unk1d8, 472);
+OFFSET_ASSERT(fclCombineWork, resultNum, 484);
 
-struct fclCombineWork_tag
+/// Size 0x170.
+typedef struct fclElectListParam_tag
 {
-    u8 unk0[8];
-    s64 pMsgTask;
-    u8 unk10[24];
-    s32 state;
-    u8 unk2c[316];
-    fclCombineWorkParam_tag *pParam;
-    u8 unk170[24];
-    s64 pFadeA;
-    s64 pFadeB;
-    s64 pFadeC;
-    s64 pFadeD;
-    s64 pFadeE;
-    u8 unk1b0[32];
-    s64 pFadeWipes;
-    u8 unk1d8[12];
-    s32 resultNum;
-};
-SIZE_ASSERT(fclCombineWork_tag, 488);
-OFFSET_ASSERT(fclCombineWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCombineWork_tag, pMsgTask, 8);
-OFFSET_ASSERT(fclCombineWork_tag, unk10, 16);
-OFFSET_ASSERT(fclCombineWork_tag, state, 40);
-OFFSET_ASSERT(fclCombineWork_tag, unk2c, 44);
-OFFSET_ASSERT(fclCombineWork_tag, pParam, 360);
-OFFSET_ASSERT(fclCombineWork_tag, unk170, 368);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeA, 392);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeB, 400);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeC, 408);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeD, 416);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeE, 424);
-OFFSET_ASSERT(fclCombineWork_tag, unk1b0, 432);
-OFFSET_ASSERT(fclCombineWork_tag, pFadeWipes, 464);
-OFFSET_ASSERT(fclCombineWork_tag, unk1d8, 472);
-OFFSET_ASSERT(fclCombineWork_tag, resultNum, 484);
+    u8 unk0[344]; ///< 0x0
+    s16 num; ///< 0x158
+    u8 unk15a[14]; ///< 0x15A
+    s64 pRange; ///< 0x168
+} fclElectListParam;
+SIZE_ASSERT(fclElectListParam, 368);
+OFFSET_ASSERT(fclElectListParam, unk0, 0);
+OFFSET_ASSERT(fclElectListParam, num, 344);
+OFFSET_ASSERT(fclElectListParam, unk15a, 346);
+OFFSET_ASSERT(fclElectListParam, pRange, 360);
 
-struct fclElectListParam_tag
+/// Size 0x18.
+typedef struct fclElectMouseAllocatorEntry_tag
 {
-    u8 unk0[344];
-    s16 num;
-    u8 unk15a[14];
-    s64 pRange;
-};
-SIZE_ASSERT(fclElectListParam_tag, 368);
-OFFSET_ASSERT(fclElectListParam_tag, unk0, 0);
-OFFSET_ASSERT(fclElectListParam_tag, num, 344);
-OFFSET_ASSERT(fclElectListParam_tag, unk15a, 346);
-OFFSET_ASSERT(fclElectListParam_tag, pRange, 360);
+    u8 unk0[16]; ///< 0x0
+    s64 pCallback; ///< 0x10
+} fclElectMouseAllocatorEntry;
+SIZE_ASSERT(fclElectMouseAllocatorEntry, 24);
+OFFSET_ASSERT(fclElectMouseAllocatorEntry, unk0, 0);
+OFFSET_ASSERT(fclElectMouseAllocatorEntry, pCallback, 16);
 
-struct fclElectMouseAllocatorEntry_tag
+/// Size 0x8.
+typedef struct fclElectMouseAllocator_tag
 {
-    u8 unk0[16];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclElectMouseAllocatorEntry_tag, 24);
-OFFSET_ASSERT(fclElectMouseAllocatorEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclElectMouseAllocatorEntry_tag, pCallback, 16);
+    fclElectMouseAllocatorEntry *pEntry; ///< 0x0
+} fclElectMouseAllocator;
+SIZE_ASSERT(fclElectMouseAllocator, 8);
+OFFSET_ASSERT(fclElectMouseAllocator, pEntry, 0);
 
-struct fclElectMouseAllocator_tag
+/// Size 0x10.
+typedef struct fclElectMouseParam_tag
 {
-    fclElectMouseAllocatorEntry_tag *pEntry;
-};
-SIZE_ASSERT(fclElectMouseAllocator_tag, 8);
-OFFSET_ASSERT(fclElectMouseAllocator_tag, pEntry, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 pLayout; ///< 0x8
+} fclElectMouseParam;
+SIZE_ASSERT(fclElectMouseParam, 16);
+OFFSET_ASSERT(fclElectMouseParam, unk0, 0);
+OFFSET_ASSERT(fclElectMouseParam, pLayout, 8);
 
-struct fclElectMouseParam_tag
+/// Size 0x11.
+typedef struct fclElectMouseView_tag
 {
-    u8 unk0[8];
-    s64 pLayout;
-};
-SIZE_ASSERT(fclElectMouseParam_tag, 16);
-OFFSET_ASSERT(fclElectMouseParam_tag, unk0, 0);
-OFFSET_ASSERT(fclElectMouseParam_tag, pLayout, 8);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fclElectMouseView;
+SIZE_ASSERT(fclElectMouseView, 17);
+OFFSET_ASSERT(fclElectMouseView, unk0, 0);
+OFFSET_ASSERT(fclElectMouseView, unk10, 16);
 
-struct fclElectMouseView_tag
+/// Size 0x28.
+typedef struct fclElectMouseWork_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fclElectMouseView_tag, 17);
-OFFSET_ASSERT(fclElectMouseView_tag, unk0, 0);
-OFFSET_ASSERT(fclElectMouseView_tag, unk10, 16);
+    u8 unk0[8]; ///< 0x0
+    fclElectMouseAllocator *pInputSource; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pRefObject; ///< 0x18
+    fclElectMouseView *pView; ///< 0x20
+} fclElectMouseWork;
+SIZE_ASSERT(fclElectMouseWork, 40);
+OFFSET_ASSERT(fclElectMouseWork, unk0, 0);
+OFFSET_ASSERT(fclElectMouseWork, pInputSource, 8);
+OFFSET_ASSERT(fclElectMouseWork, unk10, 16);
+OFFSET_ASSERT(fclElectMouseWork, pRefObject, 24);
+OFFSET_ASSERT(fclElectMouseWork, pView, 32);
 
-struct fclElectMouseWork_tag
+/// Size 0x24.
+typedef struct fclIconInfoExt_tag
 {
-    u8 unk0[8];
-    fclElectMouseAllocator_tag *pInputSource;
-    u8 unk10[8];
-    s64 pRefObject;
-    fclElectMouseView_tag *pView;
-};
-SIZE_ASSERT(fclElectMouseWork_tag, 40);
-OFFSET_ASSERT(fclElectMouseWork_tag, unk0, 0);
-OFFSET_ASSERT(fclElectMouseWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclElectMouseWork_tag, unk10, 16);
-OFFSET_ASSERT(fclElectMouseWork_tag, pRefObject, 24);
-OFFSET_ASSERT(fclElectMouseWork_tag, pView, 32);
+    u8 unk0[32]; ///< 0x0
+    f32 unk20; ///< 0x20
+} fclIconInfoExt;
+SIZE_ASSERT(fclIconInfoExt, 36);
+OFFSET_ASSERT(fclIconInfoExt, unk0, 0);
+OFFSET_ASSERT(fclIconInfoExt, unk20, 32);
 
-struct fclIconInfoExt_tag
+/// Size 0x60.
+typedef struct fclIconInfo_tag
 {
-    u8 unk0[32];
-    f32 unk20;
-};
-SIZE_ASSERT(fclIconInfoExt_tag, 36);
-OFFSET_ASSERT(fclIconInfoExt_tag, unk0, 0);
-OFFSET_ASSERT(fclIconInfoExt_tag, unk20, 32);
+    u8 unk0[4]; ///< 0x0
+    s32 iconCount; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    s16 iconKind; ///< 0xC
+    s16 unke; ///< 0xE
+    s64 unk10; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    fclIconInfoExt *unk28; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 unk38; ///< 0x38
+    u8 unk40[24]; ///< 0x40
+    s64 unk58; ///< 0x58
+} fclIconInfo;
+SIZE_ASSERT(fclIconInfo, 96);
+OFFSET_ASSERT(fclIconInfo, unk0, 0);
+OFFSET_ASSERT(fclIconInfo, iconCount, 4);
+OFFSET_ASSERT(fclIconInfo, unk8, 8);
+OFFSET_ASSERT(fclIconInfo, iconKind, 12);
+OFFSET_ASSERT(fclIconInfo, unke, 14);
+OFFSET_ASSERT(fclIconInfo, unk10, 16);
+OFFSET_ASSERT(fclIconInfo, unk18, 24);
+OFFSET_ASSERT(fclIconInfo, unk28, 40);
+OFFSET_ASSERT(fclIconInfo, unk30, 48);
+OFFSET_ASSERT(fclIconInfo, unk38, 56);
+OFFSET_ASSERT(fclIconInfo, unk40, 64);
+OFFSET_ASSERT(fclIconInfo, unk58, 88);
 
-struct fclIconInfo_tag
+/// Size 0x1C.
+typedef struct fldCmbCellDrawItem_tag
 {
-    u8 unk0[4];
-    s32 iconCount;
-    u8 unk8[4];
-    s16 iconKind;
-    s16 unke;
-    s64 unk10;
-    u8 unk18[16];
-    fclIconInfoExt_tag *unk28;
-    u8 unk30[8];
-    s64 unk38;
-    u8 unk40[24];
-    s64 unk58;
-};
-SIZE_ASSERT(fclIconInfo_tag, 96);
-OFFSET_ASSERT(fclIconInfo_tag, unk0, 0);
-OFFSET_ASSERT(fclIconInfo_tag, iconCount, 4);
-OFFSET_ASSERT(fclIconInfo_tag, unk8, 8);
-OFFSET_ASSERT(fclIconInfo_tag, iconKind, 12);
-OFFSET_ASSERT(fclIconInfo_tag, unke, 14);
-OFFSET_ASSERT(fclIconInfo_tag, unk10, 16);
-OFFSET_ASSERT(fclIconInfo_tag, unk18, 24);
-OFFSET_ASSERT(fclIconInfo_tag, unk28, 40);
-OFFSET_ASSERT(fclIconInfo_tag, unk30, 48);
-OFFSET_ASSERT(fclIconInfo_tag, unk38, 56);
-OFFSET_ASSERT(fclIconInfo_tag, unk40, 64);
-OFFSET_ASSERT(fclIconInfo_tag, unk58, 88);
+    u8 unk0[4]; ///< 0x0
+    f32 alpha; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    f32 rotation; ///< 0x18
+} fldCmbCellDrawItem;
+SIZE_ASSERT(fldCmbCellDrawItem, 28);
+OFFSET_ASSERT(fldCmbCellDrawItem, unk0, 0);
+OFFSET_ASSERT(fldCmbCellDrawItem, alpha, 4);
+OFFSET_ASSERT(fldCmbCellDrawItem, unk8, 8);
+OFFSET_ASSERT(fldCmbCellDrawItem, rotation, 24);
 
-struct fldCmbCellDrawItem_tag
+/// Size 0x1B0.
+typedef struct fldCmbCellDrawWork_tag
 {
-    u8 unk0[24];
-    f32 rotation;
-};
-SIZE_ASSERT(fldCmbCellDrawItem_tag, 28);
-OFFSET_ASSERT(fldCmbCellDrawItem_tag, unk0, 0);
-OFFSET_ASSERT(fldCmbCellDrawItem_tag, rotation, 24);
+    u8 unk0[360]; ///< 0x0
+    s64 pPersonaSet; ///< 0x168
+    u8 unk170[24]; ///< 0x170
+    s64 pBlend; ///< 0x188
+    fldCmbCellDrawItem *pItem; ///< 0x190
+    s64 pFadeIn; ///< 0x198
+    s64 pFadeOut; ///< 0x1A0
+    s64 pSlide; ///< 0x1A8
+} fldCmbCellDrawWork;
+SIZE_ASSERT(fldCmbCellDrawWork, 432);
+OFFSET_ASSERT(fldCmbCellDrawWork, unk0, 0);
+OFFSET_ASSERT(fldCmbCellDrawWork, pPersonaSet, 360);
+OFFSET_ASSERT(fldCmbCellDrawWork, unk170, 368);
+OFFSET_ASSERT(fldCmbCellDrawWork, pBlend, 392);
+OFFSET_ASSERT(fldCmbCellDrawWork, pItem, 400);
+OFFSET_ASSERT(fldCmbCellDrawWork, pFadeIn, 408);
+OFFSET_ASSERT(fldCmbCellDrawWork, pFadeOut, 416);
+OFFSET_ASSERT(fldCmbCellDrawWork, pSlide, 424);
 
-struct fldCmbCellDrawWork_tag
+/// Size 0x24.
+typedef struct fldCmbEquipListParam_tag
 {
-    u8 unk0[360];
-    s64 pPersonaSet;
-    u8 unk170[24];
-    s64 pBlend;
-    fldCmbCellDrawItem_tag *pItem;
-    s64 pFadeIn;
-    s64 pFadeOut;
-    s64 pSlide;
-};
-SIZE_ASSERT(fldCmbCellDrawWork_tag, 432);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pPersonaSet, 360);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, unk170, 368);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pBlend, 392);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pItem, 400);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pFadeIn, 408);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pFadeOut, 416);
-OFFSET_ASSERT(fldCmbCellDrawWork_tag, pSlide, 424);
+    u8 unk0[32]; ///< 0x0
+    s32 index; ///< 0x20
+} fldCmbEquipListParam;
+SIZE_ASSERT(fldCmbEquipListParam, 36);
+OFFSET_ASSERT(fldCmbEquipListParam, unk0, 0);
+OFFSET_ASSERT(fldCmbEquipListParam, index, 32);
 
-struct fldCmbEquipListParam_tag
+/// Size 0x24.
+typedef struct fldCmbItemListParam_tag
 {
-    u8 unk0[32];
-    s32 index;
-};
-SIZE_ASSERT(fldCmbEquipListParam_tag, 36);
-OFFSET_ASSERT(fldCmbEquipListParam_tag, unk0, 0);
-OFFSET_ASSERT(fldCmbEquipListParam_tag, index, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 index; ///< 0x20
+} fldCmbItemListParam;
+SIZE_ASSERT(fldCmbItemListParam, 36);
+OFFSET_ASSERT(fldCmbItemListParam, unk0, 0);
+OFFSET_ASSERT(fldCmbItemListParam, index, 32);
 
-struct fldCmbItemListParam_tag
+/// Size 0x48.
+typedef struct fldWipeSlideWork_tag
 {
-    u8 unk0[32];
-    s32 index;
-};
-SIZE_ASSERT(fldCmbItemListParam_tag, 36);
-OFFSET_ASSERT(fldCmbItemListParam_tag, unk0, 0);
-OFFSET_ASSERT(fldCmbItemListParam_tag, index, 32);
-
-struct fldWipeSlideWork_tag
-{
-    u8 unk0[64];
-    f32 posX;
-    f32 posY;
-};
-SIZE_ASSERT(fldWipeSlideWork_tag, 72);
-OFFSET_ASSERT(fldWipeSlideWork_tag, unk0, 0);
-OFFSET_ASSERT(fldWipeSlideWork_tag, posX, 64);
-OFFSET_ASSERT(fldWipeSlideWork_tag, posY, 68);
+    u8 unk0[64]; ///< 0x0
+    f32 posX; ///< 0x40
+    f32 posY; ///< 0x44
+} fldWipeSlideWork;
+SIZE_ASSERT(fldWipeSlideWork, 72);
+OFFSET_ASSERT(fldWipeSlideWork, unk0, 0);
+OFFSET_ASSERT(fldWipeSlideWork, posX, 64);
+OFFSET_ASSERT(fldWipeSlideWork, posY, 68);
 
 #ifdef __cplusplus
-struct gameRefHolder
+/// Size 0x8.
+class gameRefHolder
 {
+public:
     virtual ~gameRefHolder();
     virtual s64 GetInfo();
 };
-#else
-struct gameRefHolder
-{
-    gameRefHolder_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameRefHolder, 8);
-
-struct gameRefHolder_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-};
-SIZE_ASSERT(gameRefHolder_vtbl, 24);
-OFFSET_ASSERT(gameRefHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(gameRefHolder_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameRefHolder_vtbl, GetInfo, 16);
+#endif
 
 #ifdef __cplusplus
-struct gameTaskTypeHolder
+/// Size 0x8.
+class gameTaskTypeHolder
 {
+public:
     virtual ~gameTaskTypeHolder();
     virtual s64 GetInfo();
 };
-#else
-struct gameTaskTypeHolder
-{
-    gameTaskTypeHolder_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameTaskTypeHolder, 8);
-
-struct gameTaskTypeHolder_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-};
-SIZE_ASSERT(gameTaskTypeHolder_vtbl, 24);
-OFFSET_ASSERT(gameTaskTypeHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(gameTaskTypeHolder_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameTaskTypeHolder_vtbl, GetInfo, 16);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fclCmbRootDrawIconPanel(fclIconInfo_tag *a0, u32 a1, s64 a2, f32 a3, f32 a4);
+void fclCmbRootDrawIconPanel(fclIconInfo *a0, u32 a1, s64 a2, f32 a3, f32 a4);
 s64 fclCombineHomeWipeStart(s64 a1);
-void fclFadeRectDraw(fclFadeWork_tag *a0, u8 *a1, u32 a2);
+void fclFadeRectDraw(fclFadeWork *a0, u8 *a1, u32 a2);
 void fclCmbRootSetMaskStencil(s64 a1, s64 a1_, s64 a3);
 s64 fclCmbRootDrawRingStrip(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8);
-s64 fclMeshLoadTask(gfdTask_tag *a1);
-s64 fclCmbRootDrawMenuMain(fclCmbRootDrawMenu_tag *a0, gfdMesh_tag *a1);
-void fclCmbSlotOffsetApplyList1(fclCmbSlotLayout_tag *a0);
-void fclCmbSlotOffsetApplyList2(fclCmbSlotLayout_tag *a0);
+s64 fclMeshLoadTask(gfdTask *a1);
+s64 fclCmbRootDrawMenuMain(fclCmbRootDrawMenu *a0, gfdMesh *a1);
+void fclCmbSlotOffsetApplyList1(fclCmbSlotLayout *a0);
+void fclCmbSlotOffsetApplyList2(fclCmbSlotLayout *a0);
 void fclWipeListStartIn(s64 a1, f32 a1_);
 void fclWipeListStartOut(s64 a1, f32 a1_);
 void fclWipeListStartRandom(s64 a1, f32 a1_);
 void fclCmbCellWipeSlideOut(s64 a1, f32 a1_);
 void fclCmbCellWipeSlideInOut(s64 a1, f32 a1_);
 void fclCmbCellWipeFadeOut(s64 a1, f32 a1_);
-void fldWipeStartSlide(fldWipeSlideWork_tag *a0, f32 a1);
-void fldWipeStartSlideMirror(fldWipeSlideWork_tag *a0, f32 a1);
+void fldWipeStartSlide(fldWipeSlideWork *a0, f32 a1);
+void fldWipeStartSlideMirror(fldWipeSlideWork *a0, f32 a1);
 void fclCmbRootMoversStartWipeIn(s64 a1, f32 a1_);
 void fclCmbRootMoversStartWipeOut(s64 a1, f32 a1_);
 void fclCmbRootSpreadRandomStart(s64 a1, f32 a1_);
 s64 fclUiListStartFadeWipes(s64 a1, s64 a1_, f32 a3);
-sprWork_s *fclIconSpriteInit(u32 a0, fclIconInfo_tag *a1, char a2, u32 a3, s64 a4, f32 a5, f32 a6);
-void fclButtonSpriteInit(u32 a0, fclButtonSpriteParam_tag *a1, s16 a2, u32 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
-void fclElectListCreate(fclListPanel_tag *a0, fclElectListParam_tag *a1);
-u32 *fclElectMouseWorkCreate(fclElectMouseWork_tag *a0, s32 a1, fclElectMouseParam_tag *a2);
+sprWork_s *fclIconSpriteInit(u32 a0, fclIconInfo *a1, char a2, u32 a3, s64 a4, f32 a5, f32 a6);
+void fclButtonSpriteInit(u32 a0, fclButtonSpriteParam *a1, s16 a2, u32 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void fclElectListCreate(fclListPanel *a0, fclElectListParam *a1);
+u32 *fclElectMouseWorkCreate(fclElectMouseWork *a0, s32 a1, fclElectMouseParam *a2);
 s64 fclCmbRootItemIsVisible(s64 itemId);
 s64 fclCmbElectStart(s64 a1, s64 a1_);
 s64 fclCmbRandomListSetCreate(void);
-s64 fclCmbMiscDrawEquipPersonaList(gfdTask_tag *a1);
+s64 fclCmbMiscDrawEquipPersonaList(gfdTask *a1);
 s64 fclCmbElectCheckEnd(void);
-void fclCombineDrawItem(fclCombineWork_tag *a0, s32 a1);
-s64 fclCmbListCheckInput(fclCmbListInputWork_tag *a0, s32 a1, s32 *a2);
-utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork_tag *a0, char a1);
-utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork_tag *a0, char a1);
-s64 fclCmbRootSetItemHelpMessage(fclCmbItemHelpTaskRef_tag *a0, u16 a1);
-s64 fclCmbRootGetPersonaRewardItem(datPersonaWork_tag *a0);
-void fclCmbRootDrawItemCell(s64 a0, fldCmbCellDrawWork_tag *a1);
+void fclCombineDrawItem(fclCombineWork *a0, s32 a1);
+s64 fclCmbListCheckInput(fclCmbListInputWork *a0, s32 a1, s32 *a2);
+utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *a0, char a1);
+utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *a0, char a1);
+s64 fclCmbRootSetItemHelpMessage(fclCmbItemHelpTaskRef *a0, u16 a1);
+s64 fclCmbRootGetPersonaRewardItem(datPersonaWork *a0);
+void fclCmbRootDrawItemCell(s64 a0, fldCmbCellDrawWork *a1);
 void fclCombineUpdateFadeWipes(utlListWork_s ***a1);
 void fclCmbRootDrawStencilMask(void);
-void fclCmbRootDrawPersonaItemIcon(char a0, char a1, s32 a2, u32 a3, fclCmbEquipListWork_tag *a4, s64 a5, long double a6, long double a7, long double a8, long double a9);
-void fclCmbRootDrawItemEquipEntry(s32 a0, char a1, s32 a2, fclCmbItemListWork_tag *a3, s64 a4, long double a5, long double a6, long double a7);
+void fclCmbRootDrawPersonaItemIcon(char a0, char a1, s32 a2, u32 a3, fclCmbEquipListWork *a4, s64 a5, long double a6, long double a7, long double a8, long double a9);
+void fclCmbRootDrawItemEquipEntry(s32 a0, char a1, s32 a2, fclCmbItemListWork *a3, s64 a4, long double a5, long double a6, long double a7);
 s64 fclCmbRootDrawItemDetail(s32 a0, u32 a1, u32 a2, s64 *a3, s64 a4, long double a5, long double a6, long double a7, long double a8);
 s64 fclCmbRootDrawEquipOwner(s32 a1, s32 a1_, s32 a3, void *a4, f32 a5, long double a6, long double a7);
 void fclEquipDrawAttack(s32 a0, u32 a1, u16 a2, s32 a3, utlListWork_s ***a4, s64 a5, f32 a6, f32 a7, long double a8, f32 a9, long double a10, f32 a11);
@@ -565,7 +561,7 @@ void fclEquipDrawCompareArrow(char a1, s32 a1_, utlListWork_s ***a3, void *a4, f
 void fclCmbRootDrawItemNumber(u32 a0, u32 a1, u16 a2, s64 a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9);
 void fclCmbRootDrawEquipStatAttack(s32 a1, s32 a1_, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
 void fclCmbRootDrawEquipStatDefense(s32 a1, s32 a1_, u16 a3, s32 a4, utlListWork_s ***a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10, long double a11, f32 a12);
-s64 fclCmbRootDrawItemEquipMenu(s64 a0, fclCmbRootItemMenuWork_tag *a1);
+s64 fclCmbRootDrawItemEquipMenu(s64 a0, fclCmbRootItemMenuWork *a1);
 #ifdef __cplusplus
 }
 #endif

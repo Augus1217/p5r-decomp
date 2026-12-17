@@ -4,24 +4,27 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_MatchmakeParam
+/// Size 0x28.
+class _DDL_MatchmakeParam
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
-    u8 m_unk18[8];
-    s64 m_unk20;
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_mode; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_pAttributes; ///< 0x10
+    void *m_pAttributesBegin; ///< 0x18
+    s64 m_flags; ///< 0x20
+
+    void operator=(nn::nex::_DDL_MatchmakeParam const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_MatchmakeParam const&a1);
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_MatchmakeParam *a1);
     ~_DDL_MatchmakeParam();
-    void operator=(nn_nex__DDL_MatchmakeParam const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_MatchmakeParam const&a1);
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_MatchmakeParam*a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_MatchmakeParam, 40);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeParam, m_unk20, 32);
+SIZE_ASSERT(nn::nex::_DDL_MatchmakeParam, 40);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_mode, 8);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_pAttributes, 16);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_pAttributesBegin, 24);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeParam, m_flags, 32);

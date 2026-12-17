@@ -3,775 +3,837 @@
 #include "types.h"
 #include "forward.h"
 
-struct appBlobResult_tag
+/// Size 0x8.
+typedef struct appBlobResult_tag
 {
-    u8 unk0[4];
-    s32 value;
-};
-SIZE_ASSERT(appBlobResult_tag, 8);
-OFFSET_ASSERT(appBlobResult_tag, unk0, 0);
-OFFSET_ASSERT(appBlobResult_tag, value, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 value; ///< 0x4
+} appBlobResult;
+SIZE_ASSERT(appBlobResult, 8);
+OFFSET_ASSERT(appBlobResult, unk0, 0);
+OFFSET_ASSERT(appBlobResult, value, 4);
 
-struct appBlobValue_tag
+/// Size 0x8.
+typedef struct appBlobValue_tag
 {
-    u8 unk0[4];
-    s32 value;
-};
-SIZE_ASSERT(appBlobValue_tag, 8);
-OFFSET_ASSERT(appBlobValue_tag, unk0, 0);
-OFFSET_ASSERT(appBlobValue_tag, value, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 value; ///< 0x4
+} appBlobValue;
+SIZE_ASSERT(appBlobValue, 8);
+OFFSET_ASSERT(appBlobValue, unk0, 0);
+OFFSET_ASSERT(appBlobValue, value, 4);
 
-struct appEdge_tag
+/// Size 0x8.
+typedef struct appEdge_tag
 {
-    u8 unk0[4];
-    f32 y;
-};
-SIZE_ASSERT(appEdge_tag, 8);
-OFFSET_ASSERT(appEdge_tag, unk0, 0);
-OFFSET_ASSERT(appEdge_tag, y, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 y; ///< 0x4
+} appEdge;
+SIZE_ASSERT(appEdge, 8);
+OFFSET_ASSERT(appEdge, unk0, 0);
+OFFSET_ASSERT(appEdge, y, 4);
 
-struct appKeyboardButton_tag
+/// Size 0x20.
+typedef struct appKeyboardButton_tag
 {
-    s64 pObject;
-    u8 unk8[8];
-    s32 flags;
-    u8 unk14[4];
-    s64 pNext;
-};
-SIZE_ASSERT(appKeyboardButton_tag, 32);
-OFFSET_ASSERT(appKeyboardButton_tag, pObject, 0);
-OFFSET_ASSERT(appKeyboardButton_tag, unk8, 8);
-OFFSET_ASSERT(appKeyboardButton_tag, flags, 16);
-OFFSET_ASSERT(appKeyboardButton_tag, unk14, 20);
-OFFSET_ASSERT(appKeyboardButton_tag, pNext, 24);
+    s64 pObject; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 flags; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pNext; ///< 0x18
+} appKeyboardButton;
+SIZE_ASSERT(appKeyboardButton, 32);
+OFFSET_ASSERT(appKeyboardButton, pObject, 0);
+OFFSET_ASSERT(appKeyboardButton, unk8, 8);
+OFFSET_ASSERT(appKeyboardButton, flags, 16);
+OFFSET_ASSERT(appKeyboardButton, unk14, 20);
+OFFSET_ASSERT(appKeyboardButton, pNext, 24);
 
-struct appVec2Dir_tag
+/// Size 0x8.
+typedef struct appVec2Dir_tag
 {
-    u8 unk0[4];
-    f32 dirY;
-};
-SIZE_ASSERT(appVec2Dir_tag, 8);
-OFFSET_ASSERT(appVec2Dir_tag, unk0, 0);
-OFFSET_ASSERT(appVec2Dir_tag, dirY, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 dirY; ///< 0x4
+} appVec2Dir;
+SIZE_ASSERT(appVec2Dir, 8);
+OFFSET_ASSERT(appVec2Dir, unk0, 0);
+OFFSET_ASSERT(appVec2Dir, dirY, 4);
 
-struct appVec2Offset_tag
+/// Size 0x8.
+typedef struct appVec2Offset_tag
 {
-    u8 unk0[4];
-    f32 offsetY;
-};
-SIZE_ASSERT(appVec2Offset_tag, 8);
-OFFSET_ASSERT(appVec2Offset_tag, unk0, 0);
-OFFSET_ASSERT(appVec2Offset_tag, offsetY, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 offsetY; ///< 0x4
+} appVec2Offset;
+SIZE_ASSERT(appVec2Offset, 8);
+OFFSET_ASSERT(appVec2Offset, unk0, 0);
+OFFSET_ASSERT(appVec2Offset, offsetY, 4);
 
-struct appVec2_tag
+/// Size 0x8.
+typedef struct appVec2_tag
 {
-    u8 unk0[4];
-    f32 y;
-};
-SIZE_ASSERT(appVec2_tag, 8);
-OFFSET_ASSERT(appVec2_tag, unk0, 0);
-OFFSET_ASSERT(appVec2_tag, y, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 y; ///< 0x4
+} appVec2;
+SIZE_ASSERT(appVec2, 8);
+OFFSET_ASSERT(appVec2, unk0, 0);
+OFFSET_ASSERT(appVec2, y, 4);
 
-struct hhRsdxMemoryFreeHeader_tag
+/// Size 0x28.
+typedef struct hhRsdxMemoryFreeHeader_tag
 {
-    u8 pPrevBlock[16];
-    s64 pPrevFree;
-    s64 pNextFree;
-    s64 blockSize;
-};
-SIZE_ASSERT(hhRsdxMemoryFreeHeader_tag, 40);
-OFFSET_ASSERT(hhRsdxMemoryFreeHeader_tag, pPrevBlock, 0);
-OFFSET_ASSERT(hhRsdxMemoryFreeHeader_tag, pPrevFree, 16);
-OFFSET_ASSERT(hhRsdxMemoryFreeHeader_tag, pNextFree, 24);
-OFFSET_ASSERT(hhRsdxMemoryFreeHeader_tag, blockSize, 32);
+    u8 pPrevBlock[16]; ///< 0x0
+    s64 pPrevFree; ///< 0x10
+    s64 pNextFree; ///< 0x18
+    s64 blockSize; ///< 0x20
+} hhRsdxMemoryFreeHeader;
+SIZE_ASSERT(hhRsdxMemoryFreeHeader, 40);
+OFFSET_ASSERT(hhRsdxMemoryFreeHeader, pPrevBlock, 0);
+OFFSET_ASSERT(hhRsdxMemoryFreeHeader, pPrevFree, 16);
+OFFSET_ASSERT(hhRsdxMemoryFreeHeader, pNextFree, 24);
+OFFSET_ASSERT(hhRsdxMemoryFreeHeader, blockSize, 32);
 
-struct hhRsdxMemoryHeader_tag
+/// Size 0x30.
+typedef struct hhRsdxMemoryHeader_tag
 {
-    u8 pPrevBlock[8];
-    s64 pNextBlock;
-    s64 pPrevFree;
-    s64 pNextFree;
-    u8 blockSize[8];
-    s64 blockOffset;
-};
-SIZE_ASSERT(hhRsdxMemoryHeader_tag, 48);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, pPrevBlock, 0);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, pNextBlock, 8);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, pPrevFree, 16);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, pNextFree, 24);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, blockSize, 32);
-OFFSET_ASSERT(hhRsdxMemoryHeader_tag, blockOffset, 40);
+    u8 pPrevBlock[8]; ///< 0x0
+    s64 pNextBlock; ///< 0x8
+    s64 pPrevFree; ///< 0x10
+    s64 pNextFree; ///< 0x18
+    u8 blockSize[8]; ///< 0x20
+    s64 blockOffset; ///< 0x28
+} hhRsdxMemoryHeader;
+SIZE_ASSERT(hhRsdxMemoryHeader, 48);
+OFFSET_ASSERT(hhRsdxMemoryHeader, pPrevBlock, 0);
+OFFSET_ASSERT(hhRsdxMemoryHeader, pNextBlock, 8);
+OFFSET_ASSERT(hhRsdxMemoryHeader, pPrevFree, 16);
+OFFSET_ASSERT(hhRsdxMemoryHeader, pNextFree, 24);
+OFFSET_ASSERT(hhRsdxMemoryHeader, blockSize, 32);
+OFFSET_ASSERT(hhRsdxMemoryHeader, blockOffset, 40);
 
-struct hhRsdxMemoryHeapProxy_tag
+/// Size 0x88.
+typedef struct hhRsdxMemoryHeapProxy_tag
 {
-    u8 allocator[112];
-    s64 topAddr;
-    u8 size[8];
-    s64 sizeCopy;
-};
-SIZE_ASSERT(hhRsdxMemoryHeapProxy_tag, 136);
-OFFSET_ASSERT(hhRsdxMemoryHeapProxy_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryHeapProxy_tag, topAddr, 112);
-OFFSET_ASSERT(hhRsdxMemoryHeapProxy_tag, size, 120);
-OFFSET_ASSERT(hhRsdxMemoryHeapProxy_tag, sizeCopy, 128);
+    u8 allocator[112]; ///< 0x0
+    s64 topAddr; ///< 0x70
+    u8 size[8]; ///< 0x78
+    s64 sizeCopy; ///< 0x80
+} hhRsdxMemoryHeapProxy;
+SIZE_ASSERT(hhRsdxMemoryHeapProxy, 136);
+OFFSET_ASSERT(hhRsdxMemoryHeapProxy, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryHeapProxy, topAddr, 112);
+OFFSET_ASSERT(hhRsdxMemoryHeapProxy, size, 120);
+OFFSET_ASSERT(hhRsdxMemoryHeapProxy, sizeCopy, 128);
 
-struct hhRsdxMemoryLinkHeader_tag
+/// Size 0x30.
+typedef struct hhRsdxMemoryLinkHeader_tag
 {
-    u8 pPrevBlock[8];
-    s64 pNextBlock;
-    u8 pPrevFree[16];
-    s64 blockOffset;
-    s64 blockSize;
-};
-SIZE_ASSERT(hhRsdxMemoryLinkHeader_tag, 48);
-OFFSET_ASSERT(hhRsdxMemoryLinkHeader_tag, pPrevBlock, 0);
-OFFSET_ASSERT(hhRsdxMemoryLinkHeader_tag, pNextBlock, 8);
-OFFSET_ASSERT(hhRsdxMemoryLinkHeader_tag, pPrevFree, 16);
-OFFSET_ASSERT(hhRsdxMemoryLinkHeader_tag, blockOffset, 32);
-OFFSET_ASSERT(hhRsdxMemoryLinkHeader_tag, blockSize, 40);
+    u8 pPrevBlock[8]; ///< 0x0
+    s64 pNextBlock; ///< 0x8
+    u8 pPrevFree[16]; ///< 0x10
+    s64 blockOffset; ///< 0x20
+    s64 blockSize; ///< 0x28
+} hhRsdxMemoryLinkHeader;
+SIZE_ASSERT(hhRsdxMemoryLinkHeader, 48);
+OFFSET_ASSERT(hhRsdxMemoryLinkHeader, pPrevBlock, 0);
+OFFSET_ASSERT(hhRsdxMemoryLinkHeader, pNextBlock, 8);
+OFFSET_ASSERT(hhRsdxMemoryLinkHeader, pPrevFree, 16);
+OFFSET_ASSERT(hhRsdxMemoryLinkHeader, blockOffset, 32);
+OFFSET_ASSERT(hhRsdxMemoryLinkHeader, blockSize, 40);
 
-struct hhRsdxMemoryNointrusiveAdr_tag
+/// Size 0x10.
+typedef struct hhRsdxMemoryNointrusiveAdr_tag
 {
-    u8 header[8];
-    s64 blockAdrMap;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveAdr_tag, 16);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveAdr_tag, header, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveAdr_tag, blockAdrMap, 8);
+    u8 header[8]; ///< 0x0
+    s64 blockAdrMap; ///< 0x8
+} hhRsdxMemoryNointrusiveAdr;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveAdr, 16);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveAdr, header, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveAdr, blockAdrMap, 8);
 
-struct hhRsdxMemoryNointrusiveCache_tag
+/// Size 0x50.
+typedef struct hhRsdxMemoryNointrusiveCache_tag
 {
-    u8 header[24];
-    s64 pFreeList;
-    u8 headerNext[32];
-    s64 internalMemory;
-    s64 internalMemorySize;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveCache_tag, 80);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache_tag, header, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache_tag, pFreeList, 24);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache_tag, headerNext, 32);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache_tag, internalMemory, 64);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache_tag, internalMemorySize, 72);
+    u8 header[24]; ///< 0x0
+    s64 pFreeList; ///< 0x18
+    u8 headerNext[32]; ///< 0x20
+    s64 internalMemory; ///< 0x40
+    s64 internalMemorySize; ///< 0x48
+} hhRsdxMemoryNointrusiveCache;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveCache, 80);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache, header, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache, pFreeList, 24);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache, headerNext, 32);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache, internalMemory, 64);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveCache, internalMemorySize, 72);
 
-struct hhRsdxMemoryNointrusiveFreeMap_tag
+/// Size 0x18.
+typedef struct hhRsdxMemoryNointrusiveFreeMap_tag
 {
-    u8 allocator[16];
-    s64 blockFreeMap;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveFreeMap_tag, 24);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveFreeMap_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveFreeMap_tag, blockFreeMap, 16);
+    u8 allocator[16]; ///< 0x0
+    s64 blockFreeMap; ///< 0x10
+} hhRsdxMemoryNointrusiveFreeMap;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveFreeMap, 24);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveFreeMap, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveFreeMap, blockFreeMap, 16);
 
-struct hhRsdxMemoryNointrusiveHeap_tag
+/// Size 0x58.
+typedef struct hhRsdxMemoryNointrusiveHeap_tag
 {
-    s64 memoryTop;
-    u8 blockAdrMap[8];
-    s64 blockFreeMap;
-    s64 pFreeList;
-    u8 freeListCount[8];
-    s32 blockCount;
-    u8 unk2c[4];
-    s64 usedSize;
-    u8 internalStatus[8];
-    s64 internalMemory;
-    s64 internalMemorySize;
-    s64 memoryTopAddr;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, 88);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, memoryTop, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, blockAdrMap, 8);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, blockFreeMap, 16);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, pFreeList, 24);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, freeListCount, 32);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, blockCount, 40);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, unk2c, 44);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, usedSize, 48);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, internalStatus, 56);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, internalMemory, 64);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, internalMemorySize, 72);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap_tag, memoryTopAddr, 80);
+    s64 memoryTop; ///< 0x0
+    u8 blockAdrMap[8]; ///< 0x8
+    s64 blockFreeMap; ///< 0x10
+    s64 pFreeList; ///< 0x18
+    u8 freeListCount[8]; ///< 0x20
+    s32 blockCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s64 usedSize; ///< 0x30
+    u8 internalStatus[8]; ///< 0x38
+    s64 internalMemory; ///< 0x40
+    s64 internalMemorySize; ///< 0x48
+    s64 memoryTopAddr; ///< 0x50
+} hhRsdxMemoryNointrusiveHeap;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveHeap, 88);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, memoryTop, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, blockAdrMap, 8);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, blockFreeMap, 16);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, pFreeList, 24);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, freeListCount, 32);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, blockCount, 40);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, unk2c, 44);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, usedSize, 48);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, internalStatus, 56);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, internalMemory, 64);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, internalMemorySize, 72);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveHeap, memoryTopAddr, 80);
 
-struct hhRsdxMemoryNointrusiveInfo_tag
+/// Size 0x40.
+typedef struct hhRsdxMemoryNointrusiveInfo_tag
 {
-    s64 memorySize;
-    s64 blockAdrMap;
-    s64 blockFreeMap;
-    u8 pFreeList[8];
-    s32 freeListCount;
-    s32 blockAdrCount;
-    s32 blockCount;
-    u8 unk2c[4];
-    s64 usedSize;
-    s64 internalStatus;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, 64);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, memorySize, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, blockAdrMap, 8);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, blockFreeMap, 16);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, pFreeList, 24);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, freeListCount, 32);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, blockAdrCount, 36);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, blockCount, 40);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, unk2c, 44);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, usedSize, 48);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo_tag, internalStatus, 56);
+    s64 memorySize; ///< 0x0
+    s64 blockAdrMap; ///< 0x8
+    s64 blockFreeMap; ///< 0x10
+    u8 pFreeList[8]; ///< 0x18
+    s32 freeListCount; ///< 0x20
+    s32 blockAdrCount; ///< 0x24
+    s32 blockCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s64 usedSize; ///< 0x30
+    s64 internalStatus; ///< 0x38
+} hhRsdxMemoryNointrusiveInfo;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveInfo, 64);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, memorySize, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, blockAdrMap, 8);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, blockFreeMap, 16);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, pFreeList, 24);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, freeListCount, 32);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, blockAdrCount, 36);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, blockCount, 40);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, unk2c, 44);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, usedSize, 48);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveInfo, internalStatus, 56);
 
-struct hhRsdxMemoryNointrusiveLink_tag
+/// Size 0x10.
+typedef struct hhRsdxMemoryNointrusiveLink_tag
 {
-    u8 allocator[8];
-    s64 blockAdrMap;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveLink_tag, 16);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveLink_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveLink_tag, blockAdrMap, 8);
+    u8 allocator[8]; ///< 0x0
+    s64 blockAdrMap; ///< 0x8
+} hhRsdxMemoryNointrusiveLink;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveLink, 16);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveLink, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveLink, blockAdrMap, 8);
 
-struct hhRsdxMemoryNointrusiveOffset_tag
+/// Size 0x10.
+typedef struct hhRsdxMemoryNointrusiveOffset_tag
 {
-    u8 memorySize[8];
-    s64 blockAdrMap;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveOffset_tag, 16);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveOffset_tag, memorySize, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveOffset_tag, blockAdrMap, 8);
+    u8 memorySize[8]; ///< 0x0
+    s64 blockAdrMap; ///< 0x8
+} hhRsdxMemoryNointrusiveOffset;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveOffset, 16);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveOffset, memorySize, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveOffset, blockAdrMap, 8);
 
-struct hhRsdxMemoryNointrusivePage_tag
+/// Size 0xE8.
+typedef struct hhRsdxMemoryNointrusivePage_tag
 {
-    u8 allocator[112];
-    s64 topAddr;
-    u8 size[8];
-    s64 sizeCopy;
-    u8 pageManager[8];
-    s64 memoryTop;
-    u8 pageControl[72];
-    s64 memoryTopAddr;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusivePage_tag, 232);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, topAddr, 112);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, size, 120);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, sizeCopy, 128);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, pageManager, 136);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, memoryTop, 144);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, pageControl, 152);
-OFFSET_ASSERT(hhRsdxMemoryNointrusivePage_tag, memoryTopAddr, 224);
+    u8 allocator[112]; ///< 0x0
+    s64 topAddr; ///< 0x70
+    u8 size[8]; ///< 0x78
+    s64 sizeCopy; ///< 0x80
+    u8 pageManager[8]; ///< 0x88
+    s64 memoryTop; ///< 0x90
+    u8 pageControl[72]; ///< 0x98
+    s64 memoryTopAddr; ///< 0xE0
+} hhRsdxMemoryNointrusivePage;
+SIZE_ASSERT(hhRsdxMemoryNointrusivePage, 232);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, topAddr, 112);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, size, 120);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, sizeCopy, 128);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, pageManager, 136);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, memoryTop, 144);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, pageControl, 152);
+OFFSET_ASSERT(hhRsdxMemoryNointrusivePage, memoryTopAddr, 224);
 
-struct hhRsdxMemoryNointrusiveView_tag
+/// Size 0x18.
+typedef struct hhRsdxMemoryNointrusiveView_tag
 {
-    u8 allocator[16];
-    s64 blockFreeMap;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusiveView_tag, 24);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveView_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusiveView_tag, blockFreeMap, 16);
+    u8 allocator[16]; ///< 0x0
+    s64 blockFreeMap; ///< 0x10
+} hhRsdxMemoryNointrusiveView;
+SIZE_ASSERT(hhRsdxMemoryNointrusiveView, 24);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveView, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusiveView, blockFreeMap, 16);
 
-struct hhRsdxMemoryNointrusive_tag
+/// Size 0xE8.
+typedef struct hhRsdxMemoryNointrusive_tag
 {
-    u8 allocator[144];
-    s64 memoryTop;
-    u8 pageControl[72];
-    s64 memoryTopAddr;
-};
-SIZE_ASSERT(hhRsdxMemoryNointrusive_tag, 232);
-OFFSET_ASSERT(hhRsdxMemoryNointrusive_tag, allocator, 0);
-OFFSET_ASSERT(hhRsdxMemoryNointrusive_tag, memoryTop, 144);
-OFFSET_ASSERT(hhRsdxMemoryNointrusive_tag, pageControl, 152);
-OFFSET_ASSERT(hhRsdxMemoryNointrusive_tag, memoryTopAddr, 224);
+    u8 allocator[144]; ///< 0x0
+    s64 memoryTop; ///< 0x90
+    u8 pageControl[72]; ///< 0x98
+    s64 memoryTopAddr; ///< 0xE0
+} hhRsdxMemoryNointrusive;
+SIZE_ASSERT(hhRsdxMemoryNointrusive, 232);
+OFFSET_ASSERT(hhRsdxMemoryNointrusive, allocator, 0);
+OFFSET_ASSERT(hhRsdxMemoryNointrusive, memoryTop, 144);
+OFFSET_ASSERT(hhRsdxMemoryNointrusive, pageControl, 152);
+OFFSET_ASSERT(hhRsdxMemoryNointrusive, memoryTopAddr, 224);
 
-struct needleAllocInfo_tag
+/// Size 0x88.
+typedef struct needleAllocInfo_tag
 {
-    s64 freeListHead;
-    s64 accountedBytes;
-    s64 requestedSize;
-    s64 usedBytes;
-    s32 blockCount;
-    u8 unk24[4];
-    s64 poolBlockStart;
-    s64 poolBlockEnd;
-    s64 allocTotal;
-    s64 allocCursor;
-    u8 bQueryStats;
-    u8 unk49[31];
-    s64 poolUsedBytes;
-    s64 poolMinBytes;
-    s64 poolMaxBytes;
-    s32 poolBlockCount;
-    u8 unk84[4];
-};
-SIZE_ASSERT(needleAllocInfo_tag, 136);
-OFFSET_ASSERT(needleAllocInfo_tag, freeListHead, 0);
-OFFSET_ASSERT(needleAllocInfo_tag, accountedBytes, 8);
-OFFSET_ASSERT(needleAllocInfo_tag, requestedSize, 16);
-OFFSET_ASSERT(needleAllocInfo_tag, usedBytes, 24);
-OFFSET_ASSERT(needleAllocInfo_tag, blockCount, 32);
-OFFSET_ASSERT(needleAllocInfo_tag, unk24, 36);
-OFFSET_ASSERT(needleAllocInfo_tag, poolBlockStart, 40);
-OFFSET_ASSERT(needleAllocInfo_tag, poolBlockEnd, 48);
-OFFSET_ASSERT(needleAllocInfo_tag, allocTotal, 56);
-OFFSET_ASSERT(needleAllocInfo_tag, allocCursor, 64);
-OFFSET_ASSERT(needleAllocInfo_tag, bQueryStats, 72);
-OFFSET_ASSERT(needleAllocInfo_tag, unk49, 73);
-OFFSET_ASSERT(needleAllocInfo_tag, poolUsedBytes, 104);
-OFFSET_ASSERT(needleAllocInfo_tag, poolMinBytes, 112);
-OFFSET_ASSERT(needleAllocInfo_tag, poolMaxBytes, 120);
-OFFSET_ASSERT(needleAllocInfo_tag, poolBlockCount, 128);
-OFFSET_ASSERT(needleAllocInfo_tag, unk84, 132);
+    s64 freeListHead; ///< 0x0
+    s64 accountedBytes; ///< 0x8
+    s64 requestedSize; ///< 0x10
+    s64 usedBytes; ///< 0x18
+    s32 blockCount; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 poolBlockStart; ///< 0x28
+    s64 poolBlockEnd; ///< 0x30
+    s64 allocTotal; ///< 0x38
+    s64 allocCursor; ///< 0x40
+    u8 bQueryStats; ///< 0x48
+    u8 unk49[31]; ///< 0x49
+    s64 poolUsedBytes; ///< 0x68
+    s64 poolMinBytes; ///< 0x70
+    s64 poolMaxBytes; ///< 0x78
+    s32 poolBlockCount; ///< 0x80
+    u8 unk84[4]; ///< 0x84
+} needleAllocInfo;
+SIZE_ASSERT(needleAllocInfo, 136);
+OFFSET_ASSERT(needleAllocInfo, freeListHead, 0);
+OFFSET_ASSERT(needleAllocInfo, accountedBytes, 8);
+OFFSET_ASSERT(needleAllocInfo, requestedSize, 16);
+OFFSET_ASSERT(needleAllocInfo, usedBytes, 24);
+OFFSET_ASSERT(needleAllocInfo, blockCount, 32);
+OFFSET_ASSERT(needleAllocInfo, unk24, 36);
+OFFSET_ASSERT(needleAllocInfo, poolBlockStart, 40);
+OFFSET_ASSERT(needleAllocInfo, poolBlockEnd, 48);
+OFFSET_ASSERT(needleAllocInfo, allocTotal, 56);
+OFFSET_ASSERT(needleAllocInfo, allocCursor, 64);
+OFFSET_ASSERT(needleAllocInfo, bQueryStats, 72);
+OFFSET_ASSERT(needleAllocInfo, unk49, 73);
+OFFSET_ASSERT(needleAllocInfo, poolUsedBytes, 104);
+OFFSET_ASSERT(needleAllocInfo, poolMinBytes, 112);
+OFFSET_ASSERT(needleAllocInfo, poolMaxBytes, 120);
+OFFSET_ASSERT(needleAllocInfo, poolBlockCount, 128);
+OFFSET_ASSERT(needleAllocInfo, unk84, 132);
 
-struct needleBindParam_tag
+/// Size 0x28.
+typedef struct needleBindParam_tag
 {
-    u8 unk0[16];
-    s64 pValues;
-    u8 unk18[8];
-    s32 bitIndex;
-    u8 unk24[4];
-};
-SIZE_ASSERT(needleBindParam_tag, 40);
-OFFSET_ASSERT(needleBindParam_tag, unk0, 0);
-OFFSET_ASSERT(needleBindParam_tag, pValues, 16);
-OFFSET_ASSERT(needleBindParam_tag, unk18, 24);
-OFFSET_ASSERT(needleBindParam_tag, bitIndex, 32);
-OFFSET_ASSERT(needleBindParam_tag, unk24, 36);
+    u8 unk0[16]; ///< 0x0
+    s64 pValues; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s32 bitIndex; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} needleBindParam;
+SIZE_ASSERT(needleBindParam, 40);
+OFFSET_ASSERT(needleBindParam, unk0, 0);
+OFFSET_ASSERT(needleBindParam, pValues, 16);
+OFFSET_ASSERT(needleBindParam, unk18, 24);
+OFFSET_ASSERT(needleBindParam, bitIndex, 32);
+OFFSET_ASSERT(needleBindParam, unk24, 36);
 
-struct needleBlockPool_tag
+/// Size 0x128.
+typedef struct needleBlockPool_tag
 {
-    u8 unk0[288];
-    s64 capacity;
-};
-SIZE_ASSERT(needleBlockPool_tag, 296);
-OFFSET_ASSERT(needleBlockPool_tag, unk0, 0);
-OFFSET_ASSERT(needleBlockPool_tag, capacity, 288);
+    u8 unk0[288]; ///< 0x0
+    s64 capacity; ///< 0x120
+} needleBlockPool;
+SIZE_ASSERT(needleBlockPool, 296);
+OFFSET_ASSERT(needleBlockPool, unk0, 0);
+OFFSET_ASSERT(needleBlockPool, capacity, 288);
 
-struct needleChunkAllocator_tag
+/// Size 0x668.
+typedef struct needleChunkAllocator_tag
 {
-    u8 track[1616];
-    s32 count;
-    u8 unk654[4];
-    s64 pCursor;
-    s64 pPrev;
-};
-SIZE_ASSERT(needleChunkAllocator_tag, 1640);
-OFFSET_ASSERT(needleChunkAllocator_tag, track, 0);
-OFFSET_ASSERT(needleChunkAllocator_tag, count, 1616);
-OFFSET_ASSERT(needleChunkAllocator_tag, unk654, 1620);
-OFFSET_ASSERT(needleChunkAllocator_tag, pCursor, 1624);
-OFFSET_ASSERT(needleChunkAllocator_tag, pPrev, 1632);
+    u8 track[1616]; ///< 0x0
+    s32 count; ///< 0x650
+    u8 unk654[4]; ///< 0x654
+    s64 pCursor; ///< 0x658
+    s64 pPrev; ///< 0x660
+} needleChunkAllocator;
+SIZE_ASSERT(needleChunkAllocator, 1640);
+OFFSET_ASSERT(needleChunkAllocator, track, 0);
+OFFSET_ASSERT(needleChunkAllocator, count, 1616);
+OFFSET_ASSERT(needleChunkAllocator, unk654, 1620);
+OFFSET_ASSERT(needleChunkAllocator, pCursor, 1624);
+OFFSET_ASSERT(needleChunkAllocator, pPrev, 1632);
 
-struct needleChunkPool_tag
+/// Size 0x670.
+typedef struct needleChunkPool_tag
 {
-    u8 unk0[1640];
-    s32 usedSmallCount;
-    s32 usedLargeCount;
-};
-SIZE_ASSERT(needleChunkPool_tag, 1648);
-OFFSET_ASSERT(needleChunkPool_tag, unk0, 0);
-OFFSET_ASSERT(needleChunkPool_tag, usedSmallCount, 1640);
-OFFSET_ASSERT(needleChunkPool_tag, usedLargeCount, 1644);
+    u8 unk0[144]; ///< 0x0
+    s32 smallNum; ///< 0x90
+    s32 largeNum; ///< 0x94
+    u8 unk98[1488]; ///< 0x98
+    s32 usedSmallCount; ///< 0x668
+    s32 usedLargeCount; ///< 0x66C
+} needleChunkPool;
+SIZE_ASSERT(needleChunkPool, 1648);
+OFFSET_ASSERT(needleChunkPool, unk0, 0);
+OFFSET_ASSERT(needleChunkPool, smallNum, 144);
+OFFSET_ASSERT(needleChunkPool, largeNum, 148);
+OFFSET_ASSERT(needleChunkPool, unk98, 152);
+OFFSET_ASSERT(needleChunkPool, usedSmallCount, 1640);
+OFFSET_ASSERT(needleChunkPool, usedLargeCount, 1644);
 
-struct needleDstWordPair_tag
+/// Size 0x8.
+typedef struct needleDstWordPair_tag
 {
-    u8 unk0[2];
-    s16 value;
-    u8 tailPad[4];
-};
-SIZE_ASSERT(needleDstWordPair_tag, 8);
-OFFSET_ASSERT(needleDstWordPair_tag, unk0, 0);
-OFFSET_ASSERT(needleDstWordPair_tag, value, 2);
-OFFSET_ASSERT(needleDstWordPair_tag, tailPad, 4);
+    s16 key; ///< 0x0
+    s16 value; ///< 0x2
+    u8 tailPad[4]; ///< 0x4
+} needleDstWordPair;
+SIZE_ASSERT(needleDstWordPair, 8);
+OFFSET_ASSERT(needleDstWordPair, key, 0);
+OFFSET_ASSERT(needleDstWordPair, value, 2);
+OFFSET_ASSERT(needleDstWordPair, tailPad, 4);
 
-struct needleHeapAllocator_tag
+/// Size 0xF0.
+typedef struct needleHeapAllocator_tag
 {
-    u8 mutex[32];
-    s64 pName;
-    s64 pSelf;
-    s64 pfnAlloc;
-    s64 pfnFree;
-    s64 pfnGetSize;
-    s64 pfnRealloc;
-    s64 pfnControl;
-    u8 pNext[24];
-    s64 pBase;
-    u8 pEnd[8];
-    s64 size;
-    u8 bInverseFlag[88];
-    s64 lastBase;
-    s32 flags;
-    u8 option[4];
-};
-SIZE_ASSERT(needleHeapAllocator_tag, 240);
-OFFSET_ASSERT(needleHeapAllocator_tag, mutex, 0);
-OFFSET_ASSERT(needleHeapAllocator_tag, pName, 32);
-OFFSET_ASSERT(needleHeapAllocator_tag, pSelf, 40);
-OFFSET_ASSERT(needleHeapAllocator_tag, pfnAlloc, 48);
-OFFSET_ASSERT(needleHeapAllocator_tag, pfnFree, 56);
-OFFSET_ASSERT(needleHeapAllocator_tag, pfnGetSize, 64);
-OFFSET_ASSERT(needleHeapAllocator_tag, pfnRealloc, 72);
-OFFSET_ASSERT(needleHeapAllocator_tag, pfnControl, 80);
-OFFSET_ASSERT(needleHeapAllocator_tag, pNext, 88);
-OFFSET_ASSERT(needleHeapAllocator_tag, pBase, 112);
-OFFSET_ASSERT(needleHeapAllocator_tag, pEnd, 120);
-OFFSET_ASSERT(needleHeapAllocator_tag, size, 128);
-OFFSET_ASSERT(needleHeapAllocator_tag, bInverseFlag, 136);
-OFFSET_ASSERT(needleHeapAllocator_tag, lastBase, 224);
-OFFSET_ASSERT(needleHeapAllocator_tag, flags, 232);
-OFFSET_ASSERT(needleHeapAllocator_tag, option, 236);
+    u8 mutex[32]; ///< 0x0
+    s64 pName; ///< 0x20
+    s64 pSelf; ///< 0x28
+    s64 pfnAlloc; ///< 0x30
+    s64 pfnFree; ///< 0x38
+    s64 pfnGetSize; ///< 0x40
+    s64 pfnRealloc; ///< 0x48
+    s64 pfnControl; ///< 0x50
+    u8 pNext[24]; ///< 0x58
+    s64 pBase; ///< 0x70
+    u8 pEnd[8]; ///< 0x78
+    s64 size; ///< 0x80
+    u8 bInverseFlag[88]; ///< 0x88
+    s64 lastBase; ///< 0xE0
+    s32 flags; ///< 0xE8
+    u8 option[4]; ///< 0xEC
+} needleHeapAllocator;
+SIZE_ASSERT(needleHeapAllocator, 240);
+OFFSET_ASSERT(needleHeapAllocator, mutex, 0);
+OFFSET_ASSERT(needleHeapAllocator, pName, 32);
+OFFSET_ASSERT(needleHeapAllocator, pSelf, 40);
+OFFSET_ASSERT(needleHeapAllocator, pfnAlloc, 48);
+OFFSET_ASSERT(needleHeapAllocator, pfnFree, 56);
+OFFSET_ASSERT(needleHeapAllocator, pfnGetSize, 64);
+OFFSET_ASSERT(needleHeapAllocator, pfnRealloc, 72);
+OFFSET_ASSERT(needleHeapAllocator, pfnControl, 80);
+OFFSET_ASSERT(needleHeapAllocator, pNext, 88);
+OFFSET_ASSERT(needleHeapAllocator, pBase, 112);
+OFFSET_ASSERT(needleHeapAllocator, pEnd, 120);
+OFFSET_ASSERT(needleHeapAllocator, size, 128);
+OFFSET_ASSERT(needleHeapAllocator, bInverseFlag, 136);
+OFFSET_ASSERT(needleHeapAllocator, lastBase, 224);
+OFFSET_ASSERT(needleHeapAllocator, flags, 232);
+OFFSET_ASSERT(needleHeapAllocator, option, 236);
 
-struct needleHeapChunkHeader_tag
+/// Size 0x10.
+typedef struct needleHeapChunkHeader_tag
 {
-    u8 prevInfo;
-    u8 pad_1[3];
-    s32 sizeInfo;
-    s32 prevFreeLink;
-    s32 nextFreeLink;
-};
-SIZE_ASSERT(needleHeapChunkHeader_tag, 16);
-OFFSET_ASSERT(needleHeapChunkHeader_tag, prevInfo, 0);
-OFFSET_ASSERT(needleHeapChunkHeader_tag, sizeInfo, 4);
-OFFSET_ASSERT(needleHeapChunkHeader_tag, prevFreeLink, 8);
-OFFSET_ASSERT(needleHeapChunkHeader_tag, nextFreeLink, 12);
+    u8 prevInfo; ///< 0x0
+    u8 pad_1[3]; ///< 0x1
+    s32 sizeInfo; ///< 0x4
+    s32 prevFreeLink; ///< 0x8
+    s32 nextFreeLink; ///< 0xC
+} needleHeapChunkHeader;
+SIZE_ASSERT(needleHeapChunkHeader, 16);
+OFFSET_ASSERT(needleHeapChunkHeader, prevInfo, 0);
+OFFSET_ASSERT(needleHeapChunkHeader, sizeInfo, 4);
+OFFSET_ASSERT(needleHeapChunkHeader, prevFreeLink, 8);
+OFFSET_ASSERT(needleHeapChunkHeader, nextFreeLink, 12);
 
-struct needleHeapConfig_tag
+/// Size 0x20.
+typedef struct needleHeapConfig_tag
 {
-    u8 address[8];
-    s64 pName;
-    s32 flags;
-    u8 alignment[4];
-    s64 size;
-};
-SIZE_ASSERT(needleHeapConfig_tag, 32);
-OFFSET_ASSERT(needleHeapConfig_tag, address, 0);
-OFFSET_ASSERT(needleHeapConfig_tag, pName, 8);
-OFFSET_ASSERT(needleHeapConfig_tag, flags, 16);
-OFFSET_ASSERT(needleHeapConfig_tag, alignment, 20);
-OFFSET_ASSERT(needleHeapConfig_tag, size, 24);
+    u8 address[8]; ///< 0x0
+    s64 pName; ///< 0x8
+    s32 flags; ///< 0x10
+    u8 alignment[4]; ///< 0x14
+    s64 size; ///< 0x18
+} needleHeapConfig;
+SIZE_ASSERT(needleHeapConfig, 32);
+OFFSET_ASSERT(needleHeapConfig, address, 0);
+OFFSET_ASSERT(needleHeapConfig, pName, 8);
+OFFSET_ASSERT(needleHeapConfig, flags, 16);
+OFFSET_ASSERT(needleHeapConfig, alignment, 20);
+OFFSET_ASSERT(needleHeapConfig, size, 24);
 
-struct needleHeapFixPool_tag
+/// Size 0x198.
+typedef struct needleHeapFixPool_tag
 {
-    u8 allocatorHeader[256];
-    s32 bInitialized;
-    u8 poolState[124];
-    s64 pPool;
-    u8 poolEnd[8];
-    s64 poolSize;
-};
-SIZE_ASSERT(needleHeapFixPool_tag, 408);
-OFFSET_ASSERT(needleHeapFixPool_tag, allocatorHeader, 0);
-OFFSET_ASSERT(needleHeapFixPool_tag, bInitialized, 256);
-OFFSET_ASSERT(needleHeapFixPool_tag, poolState, 260);
-OFFSET_ASSERT(needleHeapFixPool_tag, pPool, 384);
-OFFSET_ASSERT(needleHeapFixPool_tag, poolEnd, 392);
-OFFSET_ASSERT(needleHeapFixPool_tag, poolSize, 400);
+    u8 allocatorHeader[256]; ///< 0x0
+    s32 bInitialized; ///< 0x100
+    u8 poolState[124]; ///< 0x104
+    s64 pPool; ///< 0x180
+    u8 poolEnd[8]; ///< 0x188
+    s64 poolSize; ///< 0x190
+} needleHeapFixPool;
+SIZE_ASSERT(needleHeapFixPool, 408);
+OFFSET_ASSERT(needleHeapFixPool, allocatorHeader, 0);
+OFFSET_ASSERT(needleHeapFixPool, bInitialized, 256);
+OFFSET_ASSERT(needleHeapFixPool, poolState, 260);
+OFFSET_ASSERT(needleHeapFixPool, pPool, 384);
+OFFSET_ASSERT(needleHeapFixPool, poolEnd, 392);
+OFFSET_ASSERT(needleHeapFixPool, poolSize, 400);
 
-struct needleHeapMeasureInfo_tag
+/// Size 0x40.
+typedef struct needleHeapMeasureInfo_tag
 {
-    u8 pRemainSize[8];
-    s64 requestHeaderSize;
-    s32 heapCount;
-    u8 flags[12];
-    s64 headerMemoryOffset;
-    s64 heapCountOfs;
-    s64 pHeaderMemory;
-    s64 pHeapHeaders;
-};
-SIZE_ASSERT(needleHeapMeasureInfo_tag, 64);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, pRemainSize, 0);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, requestHeaderSize, 8);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, heapCount, 16);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, flags, 20);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, headerMemoryOffset, 32);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, heapCountOfs, 40);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, pHeaderMemory, 48);
-OFFSET_ASSERT(needleHeapMeasureInfo_tag, pHeapHeaders, 56);
+    u8 pRemainSize[8]; ///< 0x0
+    s64 requestHeaderSize; ///< 0x8
+    s32 heapCount; ///< 0x10
+    u8 flags[12]; ///< 0x14
+    s64 headerMemoryOffset; ///< 0x20
+    s64 heapCountOfs; ///< 0x28
+    s64 pHeaderMemory; ///< 0x30
+    s64 pHeapHeaders; ///< 0x38
+} needleHeapMeasureInfo;
+SIZE_ASSERT(needleHeapMeasureInfo, 64);
+OFFSET_ASSERT(needleHeapMeasureInfo, pRemainSize, 0);
+OFFSET_ASSERT(needleHeapMeasureInfo, requestHeaderSize, 8);
+OFFSET_ASSERT(needleHeapMeasureInfo, heapCount, 16);
+OFFSET_ASSERT(needleHeapMeasureInfo, flags, 20);
+OFFSET_ASSERT(needleHeapMeasureInfo, headerMemoryOffset, 32);
+OFFSET_ASSERT(needleHeapMeasureInfo, heapCountOfs, 40);
+OFFSET_ASSERT(needleHeapMeasureInfo, pHeaderMemory, 48);
+OFFSET_ASSERT(needleHeapMeasureInfo, pHeapHeaders, 56);
 
-struct needleHeapNoIntrusiveState_tag
+/// Size 0x50.
+typedef struct needleHeapNoIntrusiveState_tag
 {
-    s64 pTop;
-    s64 pBottom;
-    s64 size;
-    s64 freeSize;
-    s32 allocCount;
-    s32 freeCount;
-    s64 usedSize;
-    s64 peakSize;
-    s64 pControlBuffer;
-    s64 pFreeList;
-    s64 pBlockTop;
-};
-SIZE_ASSERT(needleHeapNoIntrusiveState_tag, 80);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, pTop, 0);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, pBottom, 8);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, size, 16);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, freeSize, 24);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, allocCount, 32);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, freeCount, 36);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, usedSize, 40);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, peakSize, 48);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, pControlBuffer, 56);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, pFreeList, 64);
-OFFSET_ASSERT(needleHeapNoIntrusiveState_tag, pBlockTop, 72);
+    s64 pTop; ///< 0x0
+    s64 pBottom; ///< 0x8
+    s64 size; ///< 0x10
+    s64 freeSize; ///< 0x18
+    s32 allocCount; ///< 0x20
+    s32 freeCount; ///< 0x24
+    s64 usedSize; ///< 0x28
+    s64 peakSize; ///< 0x30
+    s64 pControlBuffer; ///< 0x38
+    s64 pFreeList; ///< 0x40
+    s64 pBlockTop; ///< 0x48
+} needleHeapNoIntrusiveState;
+SIZE_ASSERT(needleHeapNoIntrusiveState, 80);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pTop, 0);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pBottom, 8);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, size, 16);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, freeSize, 24);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, allocCount, 32);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, freeCount, 36);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, usedSize, 40);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, peakSize, 48);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pControlBuffer, 56);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pFreeList, 64);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pBlockTop, 72);
 
-struct needleHeapProxyAlloc_tag
+/// Size 0x708.
+typedef struct needleHeapProxyAlloc_tag
 {
-    u8 unk0[1792];
-    s32 allocCount;
-    s32 freeCount;
-};
-SIZE_ASSERT(needleHeapProxyAlloc_tag, 1800);
-OFFSET_ASSERT(needleHeapProxyAlloc_tag, unk0, 0);
-OFFSET_ASSERT(needleHeapProxyAlloc_tag, allocCount, 1792);
-OFFSET_ASSERT(needleHeapProxyAlloc_tag, freeCount, 1796);
+    u8 unk0[1792]; ///< 0x0
+    s32 allocCount; ///< 0x700
+    s32 freeCount; ///< 0x704
+} needleHeapProxyAlloc;
+SIZE_ASSERT(needleHeapProxyAlloc, 1800);
+OFFSET_ASSERT(needleHeapProxyAlloc, unk0, 0);
+OFFSET_ASSERT(needleHeapProxyAlloc, allocCount, 1792);
+OFFSET_ASSERT(needleHeapProxyAlloc, freeCount, 1796);
 
-struct needleHeapProxy_tag
+/// Size 0x708.
+typedef struct needleHeapProxy_tag
 {
-    u8 unk0[112];
-    s64 base;
-    u8 unk78[8];
-    s64 size;
-    u8 unk88[1632];
-    s32 lockCount;
-    u8 unk6ec[4];
-    s64 usedSize;
-    u8 unk6f8[8];
-    s32 allocCount;
-    s32 freeCount;
-};
-SIZE_ASSERT(needleHeapProxy_tag, 1800);
-OFFSET_ASSERT(needleHeapProxy_tag, unk0, 0);
-OFFSET_ASSERT(needleHeapProxy_tag, base, 112);
-OFFSET_ASSERT(needleHeapProxy_tag, unk78, 120);
-OFFSET_ASSERT(needleHeapProxy_tag, size, 128);
-OFFSET_ASSERT(needleHeapProxy_tag, unk88, 136);
-OFFSET_ASSERT(needleHeapProxy_tag, lockCount, 1768);
-OFFSET_ASSERT(needleHeapProxy_tag, unk6ec, 1772);
-OFFSET_ASSERT(needleHeapProxy_tag, usedSize, 1776);
-OFFSET_ASSERT(needleHeapProxy_tag, unk6f8, 1784);
-OFFSET_ASSERT(needleHeapProxy_tag, allocCount, 1792);
-OFFSET_ASSERT(needleHeapProxy_tag, freeCount, 1796);
+    u8 unk0[112]; ///< 0x0
+    s64 base; ///< 0x70
+    u8 unk78[8]; ///< 0x78
+    s64 size; ///< 0x80
+    u8 unk88[1632]; ///< 0x88
+    s32 lockCount; ///< 0x6E8
+    u8 unk6ec[4]; ///< 0x6EC
+    s64 usedSize; ///< 0x6F0
+    u8 unk6f8[8]; ///< 0x6F8
+    s32 allocCount; ///< 0x700
+    s32 freeCount; ///< 0x704
+} needleHeapProxy;
+SIZE_ASSERT(needleHeapProxy, 1800);
+OFFSET_ASSERT(needleHeapProxy, unk0, 0);
+OFFSET_ASSERT(needleHeapProxy, base, 112);
+OFFSET_ASSERT(needleHeapProxy, unk78, 120);
+OFFSET_ASSERT(needleHeapProxy, size, 128);
+OFFSET_ASSERT(needleHeapProxy, unk88, 136);
+OFFSET_ASSERT(needleHeapProxy, lockCount, 1768);
+OFFSET_ASSERT(needleHeapProxy, unk6ec, 1772);
+OFFSET_ASSERT(needleHeapProxy, usedSize, 1776);
+OFFSET_ASSERT(needleHeapProxy, unk6f8, 1784);
+OFFSET_ASSERT(needleHeapProxy, allocCount, 1792);
+OFFSET_ASSERT(needleHeapProxy, freeCount, 1796);
 
-struct needleHeapRegionInfo_tag
+/// Size 0x128.
+typedef struct needleHeapRegionInfo_tag
 {
-    u8 unk0[264];
-    s64 base;
-    s64 size;
-    u8 unk118[8];
-    s64 flags;
-};
-SIZE_ASSERT(needleHeapRegionInfo_tag, 296);
-OFFSET_ASSERT(needleHeapRegionInfo_tag, unk0, 0);
-OFFSET_ASSERT(needleHeapRegionInfo_tag, base, 264);
-OFFSET_ASSERT(needleHeapRegionInfo_tag, size, 272);
-OFFSET_ASSERT(needleHeapRegionInfo_tag, unk118, 280);
-OFFSET_ASSERT(needleHeapRegionInfo_tag, flags, 288);
+    u8 unk0[264]; ///< 0x0
+    s64 base; ///< 0x108
+    s64 size; ///< 0x110
+    u8 unk118[8]; ///< 0x118
+    s64 flags; ///< 0x120
+} needleHeapRegionInfo;
+SIZE_ASSERT(needleHeapRegionInfo, 296);
+OFFSET_ASSERT(needleHeapRegionInfo, unk0, 0);
+OFFSET_ASSERT(needleHeapRegionInfo, base, 264);
+OFFSET_ASSERT(needleHeapRegionInfo, size, 272);
+OFFSET_ASSERT(needleHeapRegionInfo, unk118, 280);
+OFFSET_ASSERT(needleHeapRegionInfo, flags, 288);
 
-struct needleHeapRegion_tag
+/// Size 0x118.
+typedef struct needleHeapRegion_tag
 {
-    u8 unk0[264];
-    s64 base;
-    s64 size;
-};
-SIZE_ASSERT(needleHeapRegion_tag, 280);
-OFFSET_ASSERT(needleHeapRegion_tag, unk0, 0);
-OFFSET_ASSERT(needleHeapRegion_tag, base, 264);
-OFFSET_ASSERT(needleHeapRegion_tag, size, 272);
+    u8 unk0[264]; ///< 0x0
+    s64 base; ///< 0x108
+    s64 size; ///< 0x110
+} needleHeapRegion;
+SIZE_ASSERT(needleHeapRegion, 280);
+OFFSET_ASSERT(needleHeapRegion, unk0, 0);
+OFFSET_ASSERT(needleHeapRegion, base, 264);
+OFFSET_ASSERT(needleHeapRegion, size, 272);
 
-struct needleListLink_tag
+/// Size 0x10.
+typedef struct needleListLink_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(needleListLink_tag, 16);
-OFFSET_ASSERT(needleListLink_tag, unk0, 0);
-OFFSET_ASSERT(needleListLink_tag, pNext, 8);
+    s64 pPrev; ///< 0x0
+    s64 pNext; ///< 0x8
+} needleListLink;
+SIZE_ASSERT(needleListLink, 16);
+OFFSET_ASSERT(needleListLink, pPrev, 0);
+OFFSET_ASSERT(needleListLink, pNext, 8);
 
-struct needleSlotEntry_tag
+/// Size 0x14.
+typedef struct needleSlotEntry_tag
 {
-    u8 hash[8];
-    s32 key;
-    u8 unkc[4];
-    s32 value;
-};
-SIZE_ASSERT(needleSlotEntry_tag, 20);
-OFFSET_ASSERT(needleSlotEntry_tag, hash, 0);
-OFFSET_ASSERT(needleSlotEntry_tag, key, 8);
-OFFSET_ASSERT(needleSlotEntry_tag, unkc, 12);
-OFFSET_ASSERT(needleSlotEntry_tag, value, 16);
+    u8 hash[8]; ///< 0x0
+    s32 key; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 value; ///< 0x10
+} needleSlotEntry;
+SIZE_ASSERT(needleSlotEntry, 20);
+OFFSET_ASSERT(needleSlotEntry, hash, 0);
+OFFSET_ASSERT(needleSlotEntry, key, 8);
+OFFSET_ASSERT(needleSlotEntry, unkc, 12);
+OFFSET_ASSERT(needleSlotEntry, value, 16);
 
-struct needleSlotScanState_tag
+/// Size 0x18.
+typedef struct needleSlotScanState_tag
 {
-    s64 pEntries;
-    u8 unk8[8];
-    s64 hashMask;
-};
-SIZE_ASSERT(needleSlotScanState_tag, 24);
-OFFSET_ASSERT(needleSlotScanState_tag, pEntries, 0);
-OFFSET_ASSERT(needleSlotScanState_tag, unk8, 8);
-OFFSET_ASSERT(needleSlotScanState_tag, hashMask, 16);
+    s64 pEntries; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 hashMask; ///< 0x10
+} needleSlotScanState;
+SIZE_ASSERT(needleSlotScanState, 24);
+OFFSET_ASSERT(needleSlotScanState, pEntries, 0);
+OFFSET_ASSERT(needleSlotScanState, unk8, 8);
+OFFSET_ASSERT(needleSlotScanState, hashMask, 16);
 
-struct needleSlotTable_tag
+/// Size 0x80.
+typedef struct needleSlotTable_tag
 {
-    u8 slotMasks[104];
-    s64 pEnabledBits;
-    s64 pSlotValues;
-    s64 pSlotFlags;
-};
-SIZE_ASSERT(needleSlotTable_tag, 128);
-OFFSET_ASSERT(needleSlotTable_tag, slotMasks, 0);
-OFFSET_ASSERT(needleSlotTable_tag, pEnabledBits, 104);
-OFFSET_ASSERT(needleSlotTable_tag, pSlotValues, 112);
-OFFSET_ASSERT(needleSlotTable_tag, pSlotFlags, 120);
+    u8 slotMasks[104]; ///< 0x0
+    s64 pEnabledBits; ///< 0x68
+    s64 pSlotValues; ///< 0x70
+    s64 pSlotFlags; ///< 0x78
+} needleSlotTable;
+SIZE_ASSERT(needleSlotTable, 128);
+OFFSET_ASSERT(needleSlotTable, slotMasks, 0);
+OFFSET_ASSERT(needleSlotTable, pEnabledBits, 104);
+OFFSET_ASSERT(needleSlotTable, pSlotValues, 112);
+OFFSET_ASSERT(needleSlotTable, pSlotFlags, 120);
 
-struct needleSrcWordPair_tag
+/// Size 0x8.
+typedef struct needleSrcWordPair_tag
 {
-    u8 unk0[2];
-    s16 wordIndex;
-    u8 tailPad[4];
-};
-SIZE_ASSERT(needleSrcWordPair_tag, 8);
-OFFSET_ASSERT(needleSrcWordPair_tag, unk0, 0);
-OFFSET_ASSERT(needleSrcWordPair_tag, wordIndex, 2);
-OFFSET_ASSERT(needleSrcWordPair_tag, tailPad, 4);
+    s16 word; ///< 0x0
+    s16 wordIndex; ///< 0x2
+    u8 tailPad[4]; ///< 0x4
+} needleSrcWordPair;
+SIZE_ASSERT(needleSrcWordPair, 8);
+OFFSET_ASSERT(needleSrcWordPair, word, 0);
+OFFSET_ASSERT(needleSrcWordPair, wordIndex, 2);
+OFFSET_ASSERT(needleSrcWordPair, tailPad, 4);
 
-struct needleTaskAllocator_tag
+/// Size 0x718.
+typedef struct needleTaskAllocator_tag
 {
-    u8 heapHeader[32];
-    s64 freeListHead;
-    u8 unk28[72];
-    s64 allocTotal;
-    s64 allocCursor;
-    s64 accountedBytes;
-    u8 pool[1616];
-    s64 firstBlock;
-    s64 blockEnd;
-    s32 blockCount;
-    u8 unk6ec[4];
-    s64 usedBytes;
-    s64 peakBytes;
-    u8 smallAllocCount[16];
-    u8 flags;
-    u8 unk711[7];
-};
-SIZE_ASSERT(needleTaskAllocator_tag, 1816);
-OFFSET_ASSERT(needleTaskAllocator_tag, heapHeader, 0);
-OFFSET_ASSERT(needleTaskAllocator_tag, freeListHead, 32);
-OFFSET_ASSERT(needleTaskAllocator_tag, unk28, 40);
-OFFSET_ASSERT(needleTaskAllocator_tag, allocTotal, 112);
-OFFSET_ASSERT(needleTaskAllocator_tag, allocCursor, 120);
-OFFSET_ASSERT(needleTaskAllocator_tag, accountedBytes, 128);
-OFFSET_ASSERT(needleTaskAllocator_tag, pool, 136);
-OFFSET_ASSERT(needleTaskAllocator_tag, firstBlock, 1752);
-OFFSET_ASSERT(needleTaskAllocator_tag, blockEnd, 1760);
-OFFSET_ASSERT(needleTaskAllocator_tag, blockCount, 1768);
-OFFSET_ASSERT(needleTaskAllocator_tag, unk6ec, 1772);
-OFFSET_ASSERT(needleTaskAllocator_tag, usedBytes, 1776);
-OFFSET_ASSERT(needleTaskAllocator_tag, peakBytes, 1784);
-OFFSET_ASSERT(needleTaskAllocator_tag, smallAllocCount, 1792);
-OFFSET_ASSERT(needleTaskAllocator_tag, flags, 1808);
-OFFSET_ASSERT(needleTaskAllocator_tag, unk711, 1809);
+    u8 heapHeader[32]; ///< 0x0
+    s64 freeListHead; ///< 0x20
+    s32 allocCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s64 totalBytes; ///< 0x30
+    s64 freeBytes; ///< 0x38
+    u8 unk40[48]; ///< 0x40
+    s64 allocTotal; ///< 0x70
+    s64 allocCursor; ///< 0x78
+    s64 accountedBytes; ///< 0x80
+    u8 pool[1616]; ///< 0x88
+    s64 firstBlock; ///< 0x6D8
+    s64 blockEnd; ///< 0x6E0
+    s32 blockCount; ///< 0x6E8
+    u8 unk6ec[4]; ///< 0x6EC
+    s64 usedBytes; ///< 0x6F0
+    s64 peakBytes; ///< 0x6F8
+    u8 smallAllocCount[16]; ///< 0x700
+    u8 flags; ///< 0x710
+    u8 unk711[7]; ///< 0x711
+} needleTaskAllocator;
+SIZE_ASSERT(needleTaskAllocator, 1816);
+OFFSET_ASSERT(needleTaskAllocator, heapHeader, 0);
+OFFSET_ASSERT(needleTaskAllocator, freeListHead, 32);
+OFFSET_ASSERT(needleTaskAllocator, allocCount, 40);
+OFFSET_ASSERT(needleTaskAllocator, unk2c, 44);
+OFFSET_ASSERT(needleTaskAllocator, totalBytes, 48);
+OFFSET_ASSERT(needleTaskAllocator, freeBytes, 56);
+OFFSET_ASSERT(needleTaskAllocator, unk40, 64);
+OFFSET_ASSERT(needleTaskAllocator, allocTotal, 112);
+OFFSET_ASSERT(needleTaskAllocator, allocCursor, 120);
+OFFSET_ASSERT(needleTaskAllocator, accountedBytes, 128);
+OFFSET_ASSERT(needleTaskAllocator, pool, 136);
+OFFSET_ASSERT(needleTaskAllocator, firstBlock, 1752);
+OFFSET_ASSERT(needleTaskAllocator, blockEnd, 1760);
+OFFSET_ASSERT(needleTaskAllocator, blockCount, 1768);
+OFFSET_ASSERT(needleTaskAllocator, unk6ec, 1772);
+OFFSET_ASSERT(needleTaskAllocator, usedBytes, 1776);
+OFFSET_ASSERT(needleTaskAllocator, peakBytes, 1784);
+OFFSET_ASSERT(needleTaskAllocator, smallAllocCount, 1792);
+OFFSET_ASSERT(needleTaskAllocator, flags, 1808);
+OFFSET_ASSERT(needleTaskAllocator, unk711, 1809);
 
-struct needleTinyHeap_tag
+/// Size 0x650.
+typedef struct needleTinyHeap_tag
 {
-    u8 freeBuckets[1600];
-    s64 pHeaderBottom;
-    s64 pHeaderTop;
-};
-SIZE_ASSERT(needleTinyHeap_tag, 1616);
-OFFSET_ASSERT(needleTinyHeap_tag, freeBuckets, 0);
-OFFSET_ASSERT(needleTinyHeap_tag, pHeaderBottom, 1600);
-OFFSET_ASSERT(needleTinyHeap_tag, pHeaderTop, 1608);
+    u8 freeBuckets[1600]; ///< 0x0
+    s64 pHeaderBottom; ///< 0x640
+    s64 pHeaderTop; ///< 0x648
+} needleTinyHeap;
+SIZE_ASSERT(needleTinyHeap, 1616);
+OFFSET_ASSERT(needleTinyHeap, freeBuckets, 0);
+OFFSET_ASSERT(needleTinyHeap, pHeaderBottom, 1600);
+OFFSET_ASSERT(needleTinyHeap, pHeaderTop, 1608);
 
-struct rsdxHeapAllocOwner_tag
+/// Size 0x8.
+typedef struct rsdxHeapAllocOwner_tag
 {
-    s64 pOps;
-};
-SIZE_ASSERT(rsdxHeapAllocOwner_tag, 8);
-OFFSET_ASSERT(rsdxHeapAllocOwner_tag, pOps, 0);
+    s64 pOps; ///< 0x0
+} rsdxHeapAllocOwner;
+SIZE_ASSERT(rsdxHeapAllocOwner, 8);
+OFFSET_ASSERT(rsdxHeapAllocOwner, pOps, 0);
 
-struct rsdxHeapFreeOwner_tag
+/// Size 0x8.
+typedef struct rsdxHeapFreeOwner_tag
 {
-    s64 pOps;
-};
-SIZE_ASSERT(rsdxHeapFreeOwner_tag, 8);
-OFFSET_ASSERT(rsdxHeapFreeOwner_tag, pOps, 0);
+    s64 pOps; ///< 0x0
+} rsdxHeapFreeOwner;
+SIZE_ASSERT(rsdxHeapFreeOwner, 8);
+OFFSET_ASSERT(rsdxHeapFreeOwner, pOps, 0);
 
-struct rsdxHeapSizeOwner_tag
+/// Size 0x8.
+typedef struct rsdxHeapSizeOwner_tag
 {
-    s64 pOps;
-};
-SIZE_ASSERT(rsdxHeapSizeOwner_tag, 8);
-OFFSET_ASSERT(rsdxHeapSizeOwner_tag, pOps, 0);
+    s64 pOps; ///< 0x0
+} rsdxHeapSizeOwner;
+SIZE_ASSERT(rsdxHeapSizeOwner, 8);
+OFFSET_ASSERT(rsdxHeapSizeOwner, pOps, 0);
 
 extern "C" {
-s64 RsdxHeapAlloc(rsdxHeapAllocOwner_tag *a0, s64 a1);
-s64 RsdxHeapFree(rsdxHeapFreeOwner_tag *a0, u64 a1);
-s64 RsdxHeapSize(rsdxHeapSizeOwner_tag *a0, u64 a1);
+s64 RsdxHeapAlloc(rsdxHeapAllocOwner *a0, s64 a1);
+s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
+s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
+s64 RsdxHeapSize(rsdxHeapSizeOwner *a0, u64 a1);
 }
 
 namespace hh { namespace needle { f32 LerpFloat(float const*pA, float const*pB, float t); } }
-namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset_tag*a0, appVec2Dir_tag*a1); } }
-namespace hh { namespace needle { f32 Vec2Cross(appEdge_tag*a0, appVec2_tag*a1); } }
-namespace hh { namespace needle { u64 *ListClearNodes(unsigned long*result); } }
-namespace hh { namespace needle { s64 ListUnlink(needleListHeader_tag*list, needleListLink_tag*node); } }
-namespace hh { namespace needle { u64 *ListInsertTail(needleListHeader_tag*list, needleListLink_tag*pos, long unused, needleListLink_tag*node); } }
-namespace hh { namespace needle { s64 SlotFindNextUsed(needleSlotTable_tag const*pTable, long startIndex); } }
-namespace hh { namespace needle { needleSlotEntry_tag *SlotGetEntry(unsigned long*a0, long a1); } }
-namespace hh { namespace needle { u64 *SlotTableInit(needleGpuBufferSlice_tag*a0, long a1); } }
-namespace hh { namespace needle { s64 SlotTableFree(appKeyboardButton_tag*a0); } }
-namespace hh { namespace needle { s64 SlotFindFirstUsed(needleSlotScanState_tag*a0); } }
+namespace hh { namespace needle { f32 Vec2Dot(appVec2Offset *a0, appVec2Dir *a1); } }
+namespace hh { namespace needle { f32 Vec2Cross(appEdge *a0, appVec2 *a1); } }
+namespace hh { namespace needle { u64 *ListClearNodes(unsigned long *result); } }
+namespace hh { namespace needle { s64 ListUnlink(needleListHeader *list, needleListLink *node); } }
+namespace hh { namespace needle { u64 *ListInsertTail(needleListHeader *list, needleListLink *pos, long unused, needleListLink *node); } }
+namespace hh { namespace needle { s64 SlotFindNextUsed(needleSlotTable const*pTable, long startIndex); } }
+namespace hh { namespace needle { needleSlotEntry *SlotGetEntry(unsigned long *a0, long a1); } }
+namespace hh { namespace needle { u64 *SlotTableInit(needleGpuBufferSlice *a0, long a1); } }
+namespace hh { namespace needle { s64 SlotTableFree(appKeyboardButton *a0); } }
+namespace hh { namespace needle { s64 SlotFindFirstUsed(needleSlotScanState *a0); } }
 namespace hh { namespace needle { void SlotTableNoOpStart(long a0); } }
 namespace hh { namespace needle { void SlotTableNoOpEnd(long a0); } }
-namespace hh { namespace needle { s64 SlotGetValue(unsigned long*a1, long a1_, long a3); } }
-namespace hh { namespace needle { s64 *SlotTableSet(needleGpuBufferSlice_tag*a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { void *SlotTableFind(needleSlotTable_tag const*pTable, unsigned long key); } }
-namespace hh { namespace needle { bool SlotTableContains(needleSlotTable_tag const*pTable, unsigned long key); } }
-namespace hh { namespace needle { s64 *SlotTableErase(hh_needle_HandlePair*a0, long a1, unsigned long a2); } }
-namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult_tag*a0, appBlobValue_tag*a1, int a2); } }
-namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair_tag*a0, needleSrcWordPair_tag*a1, int a2); } }
-namespace hh { namespace needle { s64 Crc32Update(unsigned char*a1, long a1_, unsigned int a3); } }
+namespace hh { namespace needle { s64 SlotGetValue(unsigned long *a1, long a1_, long a3); } }
+namespace hh { namespace needle { s64 *SlotTableSet(needleGpuBufferSlice *a0, unsigned long a1, long a2); } }
+namespace hh { namespace needle { void *SlotTableFind(needleSlotTable const*pTable, unsigned long key); } }
+namespace hh { namespace needle { bool SlotTableContains(needleSlotTable const*pTable, unsigned long key); } }
+namespace hh { namespace needle { s64 *SlotTableErase(hh::needle::HandlePair *a0, long a1, unsigned long a2); } }
+namespace hh { namespace needle { u32 *ByteSwapArray32(appBlobResult *a0, appBlobValue *a1, int a2); } }
+namespace hh { namespace needle { u16 *ByteSwapArray16(needleDstWordPair *a0, needleSrcWordPair *a1, int a2); } }
+namespace hh { namespace needle { s64 Crc32Update(unsigned char *a1, long a1_, unsigned int a3); } }
 namespace hh { namespace needle { void HeapInitSystemMemoryManager(); } }
 namespace hh { namespace needle { s64 HeapGetAllocatorProxy(int a0); } }
 namespace hh { namespace needle { s64 HeapAllocAligned(unsigned int index, long size, unsigned int align); } }
 namespace hh { namespace needle { void HeapSampleFree(int heapIndex); } }
-namespace hh { namespace needle { void HeapFreeHooked(int heapIndex, void*pMem); } }
-namespace hh { namespace needle { s32 HeapGetStat(int heapIndex, unsigned long*a1, unsigned long*pValue1, unsigned long*pValue2); } }
+namespace hh { namespace needle { void HeapFreeHooked(int heapIndex, void *pMem); } }
+namespace hh { namespace needle { s32 HeapGetStat(int heapIndex, unsigned long *a1, unsigned long *pValue1, unsigned long *pValue2); } }
 namespace hh { namespace needle { void HeapSetStat(int heapIndex, long a1, long a3); } }
 namespace hh { namespace needle { s64 HeapGetControlBufferSize(long a0); } }
-namespace hh { namespace needle { u64 *HeapCreateDefaultAllocator(needleHeapConfig_tag*config, needleHeapMeasureInfo_tag*info, char flags); } }
-namespace hh { namespace needle { s64 HeapCreateAllocator(int flags, needleHeapConfig_tag*config, needleHeapMeasureInfo_tag*info); } }
+namespace hh { namespace needle { u64 *HeapCreateDefaultAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info, char flags); } }
+namespace hh { namespace needle { s64 HeapCreateAllocator(int flags, needleHeapConfig *config, needleHeapMeasureInfo *info); } }
 namespace hh { namespace needle { s64 ChunkAlloc(long a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 HeapFreeTiny(needleHeapAllocator_tag*allocator, unsigned long ptr); } }
-namespace hh { namespace needle { s64 ChunkGetSize(void*pMutex, void*pMem); } }
-namespace hh { namespace needle { void *ChunkAllocCopy(needleChunkPool_tag*pPool, long a1, unsigned long a3, unsigned int a4); } }
-namespace hh { namespace needle { s64 AllocatorHandleTask(needleTaskAllocator_tag*pAlloc, int a1, long pArg); } }
-namespace hh { namespace needle { u64 HeapAddTinyChunk(needleTinyHeap_tag*heap, long base, long size, char flags); } }
-namespace hh { namespace needle { void *ChunkAllocPool(needleChunkPool_tag*a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 HeapAllocTiny(needleChunkAllocator_tag*a0, long a1, long a2); } }
+namespace hh { namespace needle { s64 HeapFreeTiny(needleHeapAllocator *allocator, unsigned long ptr); } }
+namespace hh { namespace needle { s64 ChunkGetSize(void *pMutex, void *pMem); } }
+namespace hh { namespace needle { void *ChunkAllocCopy(needleChunkPool *pPool, long a1, unsigned long a3, unsigned int a4); } }
+namespace hh { namespace needle { s64 AllocatorHandleTask(needleTaskAllocator *pAlloc, int a1, long pArg); } }
+namespace hh { namespace needle { u64 HeapAddTinyChunk(needleTinyHeap *heap, long base, long size, char flags); } }
+namespace hh { namespace needle { void *ChunkAllocPool(needleChunkPool *a0, long a1, unsigned int a2); } }
+namespace hh { namespace needle { s64 HeapAllocTiny(needleChunkAllocator *a0, long a1, long a2); } }
 namespace hh { namespace needle { void HeapMakeAllocHeader(long buckets, long chunk, un__int64 prevSize, long allocSize); } }
-namespace hh { namespace needle { void HeapSetHeaderLinks(void*a0, long a1, long a2, long a3, long a4, int a5); } }
-namespace hh { namespace needle { u64 MemoryTinyAllocHeader(long a0, needleHeapChunkHeader_tag*a1); } }
-namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator_tag*allocator, long name, int flags); } }
-namespace hh { namespace needle { u64 MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive_tag*a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { s64 MemoryHeapProxyFree(hhRsdxMemoryHeapProxy_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { u64 MemoryNointrusivePageAllocCopy(hhRsdxMemoryNointrusivePage_tag*a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
-namespace hh { namespace needle { s64 AllocatorHandleInfo(needleTaskAllocator_tag*pAlloc, int a1, needleAllocInfo_tag*pInfo); } }
-namespace hh { namespace needle { void MemoryNointrusiveHeapInit(needleHeapNoIntrusiveState_tag*a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { void *AllocatorAllocAligned(needleTaskAllocator_tag*pAlloc, long a1, long a3, char a4); } }
-namespace hh { namespace needle { u64 *MemoryFreeMapGetFreeHeader(needleBindParam_tag*a0, unsigned long a1, long a2); } }
-namespace hh { namespace needle { s64 MemoryViewRemoveFreeHeader(hhRsdxMemoryNointrusiveView_tag*a0, hhRsdxMemoryFreeHeader_tag*a1); } }
-namespace hh { namespace needle { needleResource_tag *MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache_tag*a0); } }
-namespace hh { namespace needle { void MemoryLinkPrevBlock(hhRsdxMemoryNointrusiveLink_tag*a0, hhRsdxMemoryLinkHeader_tag*a1, hhRsdxMemoryLinkHeader_tag*a2); } }
-namespace hh { namespace needle { void MemoryFreeMapAddHeader(hhRsdxMemoryNointrusiveFreeMap_tag*a0, hhRsdxMemoryFreeHeader_tag*a1); } }
-namespace hh { namespace needle { void MemoryNointrusiveHeapFree(hhRsdxMemoryNointrusiveHeap_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { void MemoryRemoveAdrHeader(hhRsdxMemoryNointrusiveAdr_tag*a0, hhRsdxMemoryHeader_tag*a1); } }
-namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo_tag*a0, unsigned int*a1, unsigned int*a2, unsigned long*a3, unsigned long*a4, unsigned long*a5, unsigned long*a6, unsigned long*a7); } }
-namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool_tag*pool, long name, char flags); } }
-namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool_tag*pool, unsigned long size, unsigned int align); } }
-namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion_tag*a0, unsigned long*a1); } }
-namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo_tag*a0, unsigned long a1); } }
+namespace hh { namespace needle { void HeapSetHeaderLinks(void *a0, long a1, long a2, long a3, long a4, int a5); } }
+namespace hh { namespace needle { u64 MemoryTinyAllocHeader(long a0, needleHeapChunkHeader *a1); } }
+namespace hh { namespace needle { void HeapInitNoIntrusive(needleHeapAllocator *allocator, long name, int flags); } }
+namespace hh { namespace needle { u64 MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive *a0, long a1, unsigned int a2); } }
+namespace hh { namespace needle { s64 MemoryHeapProxyFree(hhRsdxMemoryHeapProxy *a0, unsigned long a1); } }
+namespace hh { namespace needle { s64 MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive *a0, unsigned long a1); } }
+namespace hh { namespace needle { u64 MemoryNointrusivePageAllocCopy(hhRsdxMemoryNointrusivePage *a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
+namespace hh { namespace needle { s64 AllocatorHandleInfo(needleTaskAllocator *pAlloc, int a1, needleAllocInfo *pInfo); } }
+namespace hh { namespace needle { void MemoryNointrusiveHeapInit(needleHeapNoIntrusiveState *a0, unsigned long a1, long a2); } }
+namespace hh { namespace needle { void *AllocatorAllocAligned(needleTaskAllocator *pAlloc, long a1, long a3, char a4); } }
+namespace hh { namespace needle { u64 *MemoryFreeMapGetFreeHeader(needleBindParam *a0, unsigned long a1, long a2); } }
+namespace hh { namespace needle { s64 MemoryViewRemoveFreeHeader(hhRsdxMemoryNointrusiveView *a0, hhRsdxMemoryFreeHeader *a1); } }
+namespace hh { namespace needle { needleResource *MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache *a0); } }
+namespace hh { namespace needle { void MemoryLinkPrevBlock(hhRsdxMemoryNointrusiveLink *a0, hhRsdxMemoryLinkHeader *a1, hhRsdxMemoryLinkHeader *a2); } }
+namespace hh { namespace needle { void MemoryFreeMapAddHeader(hhRsdxMemoryNointrusiveFreeMap *a0, hhRsdxMemoryFreeHeader *a1); } }
+namespace hh { namespace needle { void MemoryNointrusiveHeapFree(hhRsdxMemoryNointrusiveHeap *a0, unsigned long a1); } }
+namespace hh { namespace needle { s64 MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset *a0, unsigned long a1); } }
+namespace hh { namespace needle { void MemoryRemoveAdrHeader(hhRsdxMemoryNointrusiveAdr *a0, hhRsdxMemoryHeader *a1); } }
+namespace hh { namespace needle { void MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *a0, unsigned int *a1, unsigned int *a2, unsigned long *a3, unsigned long *a4, unsigned long *a5, unsigned long *a6, unsigned long *a7); } }
+namespace hh { namespace needle { u64 HeapInitFixPool(needleHeapFixPool *pool, long name, char flags); } }
+namespace hh { namespace needle { u64 *BlockPoolPop(needleBlockPool *pool, unsigned long size, unsigned int align); } }
+namespace hh { namespace needle { u64 *HeapProxyGetBlockData(needleHeapRegion *a0, unsigned long *a1); } }
+namespace hh { namespace needle { s64 HeapProxyFindUserData(needleHeapRegionInfo *a0, unsigned long a1); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroA(); } }
 namespace hh { namespace needle { s64 HeapProxyReturnZeroB(); } }
-namespace hh { namespace needle { s64 HeapCreateUserAllocator(needleHeapConfig_tag*config, needleHeapMeasureInfo_tag*info); } }
-namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc_tag*a0, long a1, unsigned int a2); } }
-namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc_tag*a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
-namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator_tag*a0, int a1, long a2); } }
+namespace hh { namespace needle { s64 HeapCreateUserAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info); } }
+namespace hh { namespace needle { void HeapProxySetUserData(needleHeapProxyAlloc *a0, long a1, unsigned int a2); } }
+namespace hh { namespace needle { void HeapProxyFree(needleHeapProxy *a0, unsigned long a1); } }
+namespace hh { namespace needle { s64 HeapProxyReallocCopy(needleHeapProxyAlloc *a0, unsigned long a1, unsigned long a2, unsigned int a3); } }
+namespace hh { namespace needle { s64 HeapProxyWalkBlocks(needleTaskAllocator *a0, int a1, long a2); } }

@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace pead { 
-struct Event
+class Event
 {
+public:
     // layout unknown: no IDB struct
     Event(bool a0);
     ~Event();

@@ -3,585 +3,622 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldCtxFirstState_tag
+/// Size 0x1D8.
+typedef struct fldCtxFirstState_tag
 {
-    u8 unk0[464];
-    s64 unk1d0;
-};
-SIZE_ASSERT(fldCtxFirstState_tag, 472);
-OFFSET_ASSERT(fldCtxFirstState_tag, unk0, 0);
-OFFSET_ASSERT(fldCtxFirstState_tag, unk1d0, 464);
+    u8 unk0[464]; ///< 0x0
+    s64 unk1d0; ///< 0x1D0
+} fldCtxFirstState;
+SIZE_ASSERT(fldCtxFirstState, 472);
+OFFSET_ASSERT(fldCtxFirstState, unk0, 0);
+OFFSET_ASSERT(fldCtxFirstState, unk1d0, 464);
 
-struct fldCtxLargeBlock_tag
+/// Size 0x340.
+typedef struct fldCtxLargeBlock_tag
 {
-    u8 unk0[824];
-    s64 pNext;
-};
-SIZE_ASSERT(fldCtxLargeBlock_tag, 832);
-OFFSET_ASSERT(fldCtxLargeBlock_tag, unk0, 0);
-OFFSET_ASSERT(fldCtxLargeBlock_tag, pNext, 824);
+    u8 unk0[824]; ///< 0x0
+    s64 pNext; ///< 0x338
+} fldCtxLargeBlock;
+SIZE_ASSERT(fldCtxLargeBlock, 832);
+OFFSET_ASSERT(fldCtxLargeBlock, unk0, 0);
+OFFSET_ASSERT(fldCtxLargeBlock, pNext, 824);
 
-struct fldCtxListHead_tag
+/// Size 0x58.
+typedef struct fldCtxListHead_tag
 {
-    u8 unk0[80];
-    fldCtxListNode_tag *unk50;
-};
-SIZE_ASSERT(fldCtxListHead_tag, 88);
-OFFSET_ASSERT(fldCtxListHead_tag, unk0, 0);
-OFFSET_ASSERT(fldCtxListHead_tag, unk50, 80);
+    u8 unk0[80]; ///< 0x0
+    fldCtxListNode *unk50; ///< 0x50
+} fldCtxListHead;
+SIZE_ASSERT(fldCtxListHead, 88);
+OFFSET_ASSERT(fldCtxListHead, unk0, 0);
+OFFSET_ASSERT(fldCtxListHead, unk50, 80);
 
-struct fldCtxListItem_tag
+/// Size 0x18.
+typedef struct fldCtxListItem_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fldCtxListItem_tag, 24);
-OFFSET_ASSERT(fldCtxListItem_tag, unk0, 0);
-OFFSET_ASSERT(fldCtxListItem_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fldCtxListItem;
+SIZE_ASSERT(fldCtxListItem, 24);
+OFFSET_ASSERT(fldCtxListItem, unk0, 0);
+OFFSET_ASSERT(fldCtxListItem, unk10, 16);
 
-struct fldCtxListNode_tag
+/// Size 0x8.
+typedef struct fldCtxListNode_tag
 {
-    fldCtxListItem_tag *unk0;
-};
-SIZE_ASSERT(fldCtxListNode_tag, 8);
-OFFSET_ASSERT(fldCtxListNode_tag, unk0, 0);
+    fldCtxListItem *unk0; ///< 0x0
+} fldCtxListNode;
+SIZE_ASSERT(fldCtxListNode, 8);
+OFFSET_ASSERT(fldCtxListNode, unk0, 0);
 
-struct fldCtxSecondState_tag
+/// Size 0x1D8.
+typedef struct fldCtxSecondState_tag
 {
-    u8 unk0[464];
-    s64 unk1d0;
-};
-SIZE_ASSERT(fldCtxSecondState_tag, 472);
-OFFSET_ASSERT(fldCtxSecondState_tag, unk0, 0);
-OFFSET_ASSERT(fldCtxSecondState_tag, unk1d0, 464);
+    u8 unk0[464]; ///< 0x0
+    s64 unk1d0; ///< 0x1D0
+} fldCtxSecondState;
+SIZE_ASSERT(fldCtxSecondState, 472);
+OFFSET_ASSERT(fldCtxSecondState, unk0, 0);
+OFFSET_ASSERT(fldCtxSecondState, unk1d0, 464);
 
-struct fldCtx_tag
+/// Size 0x10B8.
+typedef struct fldCtx_tag
 {
-    u8 unk0[56];
-    s64 unk38;
-    u8 unk40[272];
-    s64 unk150;
-    u8 unk158[40];
-    s64 pObjInst;
-    u8 unk188[2424];
-    u8 stateFlags;
-    u8 unkb01[7];
-    s32 mode;
-    u8 unkb0c[28];
-    s64 pLayerList;
-    u8 unkb30[16];
-    fldCtxLargeBlock_tag *pLargeBlockList;
-    u8 unkb48[664];
-    fldCtxFirstState_tag *unkde0;
-    fldCtxSecondState_tag *unkde8;
-    fldCtxListHead_tag *unkdf0;
-    u8 unkdf8[660];
-    s32 level;
-    u8 unk1090[32];
-    s64 pChild;
-};
-SIZE_ASSERT(fldCtx_tag, 4280);
-OFFSET_ASSERT(fldCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldCtx_tag, unk38, 56);
-OFFSET_ASSERT(fldCtx_tag, unk40, 64);
-OFFSET_ASSERT(fldCtx_tag, unk150, 336);
-OFFSET_ASSERT(fldCtx_tag, unk158, 344);
-OFFSET_ASSERT(fldCtx_tag, pObjInst, 384);
-OFFSET_ASSERT(fldCtx_tag, unk188, 392);
-OFFSET_ASSERT(fldCtx_tag, stateFlags, 2816);
-OFFSET_ASSERT(fldCtx_tag, unkb01, 2817);
-OFFSET_ASSERT(fldCtx_tag, mode, 2824);
-OFFSET_ASSERT(fldCtx_tag, unkb0c, 2828);
-OFFSET_ASSERT(fldCtx_tag, pLayerList, 2856);
-OFFSET_ASSERT(fldCtx_tag, unkb30, 2864);
-OFFSET_ASSERT(fldCtx_tag, pLargeBlockList, 2880);
-OFFSET_ASSERT(fldCtx_tag, unkb48, 2888);
-OFFSET_ASSERT(fldCtx_tag, unkde0, 3552);
-OFFSET_ASSERT(fldCtx_tag, unkde8, 3560);
-OFFSET_ASSERT(fldCtx_tag, unkdf0, 3568);
-OFFSET_ASSERT(fldCtx_tag, unkdf8, 3576);
-OFFSET_ASSERT(fldCtx_tag, level, 4236);
-OFFSET_ASSERT(fldCtx_tag, unk1090, 4240);
-OFFSET_ASSERT(fldCtx_tag, pChild, 4272);
+    u8 unk0[56]; ///< 0x0
+    s64 unk38; ///< 0x38
+    u8 unk40[272]; ///< 0x40
+    s64 unk150; ///< 0x150
+    u8 unk158[40]; ///< 0x158
+    s64 pObjInst; ///< 0x180
+    u8 unk188[2424]; ///< 0x188
+    u8 stateFlags; ///< 0xB00
+    u8 unkb01[7]; ///< 0xB01
+    s32 mode; ///< 0xB08
+    u8 unkb0c[28]; ///< 0xB0C
+    s64 pLayerList; ///< 0xB28
+    u8 unkb30[16]; ///< 0xB30
+    fldCtxLargeBlock *pLargeBlockList; ///< 0xB40
+    u8 unkb48[664]; ///< 0xB48
+    fldCtxFirstState *unkde0; ///< 0xDE0
+    fldCtxSecondState *unkde8; ///< 0xDE8
+    fldCtxListHead *unkdf0; ///< 0xDF0
+    u8 unkdf8[660]; ///< 0xDF8
+    s32 level; ///< 0x108C
+    u8 unk1090[32]; ///< 0x1090
+    s64 pChild; ///< 0x10B0
+} fldCtx;
+SIZE_ASSERT(fldCtx, 4280);
+OFFSET_ASSERT(fldCtx, unk0, 0);
+OFFSET_ASSERT(fldCtx, unk38, 56);
+OFFSET_ASSERT(fldCtx, unk40, 64);
+OFFSET_ASSERT(fldCtx, unk150, 336);
+OFFSET_ASSERT(fldCtx, unk158, 344);
+OFFSET_ASSERT(fldCtx, pObjInst, 384);
+OFFSET_ASSERT(fldCtx, unk188, 392);
+OFFSET_ASSERT(fldCtx, stateFlags, 2816);
+OFFSET_ASSERT(fldCtx, unkb01, 2817);
+OFFSET_ASSERT(fldCtx, mode, 2824);
+OFFSET_ASSERT(fldCtx, unkb0c, 2828);
+OFFSET_ASSERT(fldCtx, pLayerList, 2856);
+OFFSET_ASSERT(fldCtx, unkb30, 2864);
+OFFSET_ASSERT(fldCtx, pLargeBlockList, 2880);
+OFFSET_ASSERT(fldCtx, unkb48, 2888);
+OFFSET_ASSERT(fldCtx, unkde0, 3552);
+OFFSET_ASSERT(fldCtx, unkde8, 3560);
+OFFSET_ASSERT(fldCtx, unkdf0, 3568);
+OFFSET_ASSERT(fldCtx, unkdf8, 3576);
+OFFSET_ASSERT(fldCtx, level, 4236);
+OFFSET_ASSERT(fldCtx, unk1090, 4240);
+OFFSET_ASSERT(fldCtx, pChild, 4272);
 
-struct fldObj_tag
+/// Size 0x300.
+typedef struct fldObj_tag
 {
-    u8 unk0[4];
-    s32 unk4;
-    u8 unk8[4];
-    f32 unkc;
-    f32 unk10;
-    u8 unk14[8];
-    f32 unk1c;
-    u8 unk20[4];
-    f32 unk24;
-    u8 unk28[4];
-    u8 unk2c;
-    u8 unk2d;
-    u8 unk2e;
-    u8 pad_2f[1];
-    f64 unk2f;
-    u8 unk30[36];
-    f32 unk54;
-    f32 unk58;
-    u8 unk5c[56];
-    s32 unk94;
-    s32 unk98;
-    u8 unk9c[260];
-    s64 unk1a0;
-    s64 unk1a8;
-    s32 unk1b0;
-    u8 unk1b4[4];
-    s64 unk1b8;
-    u8 unk1c0[8];
-    s64 unk1c8;
-    s64 unk1d0;
-    u8 unk1d8[208];
-    s64 unk2a8;
-    u8 unk2b0[32];
-    s64 pRef;
-    s32 pSpdLoadChildren;
-    u8 unk2dc[4];
-    s64 pSub;
-    s64 pChildSlots;
-    s64 unk2f0;
-};
-SIZE_ASSERT(fldObj_tag, 768);
-OFFSET_ASSERT(fldObj_tag, unk0, 0);
-OFFSET_ASSERT(fldObj_tag, unk4, 4);
-OFFSET_ASSERT(fldObj_tag, unk8, 8);
-OFFSET_ASSERT(fldObj_tag, unkc, 12);
-OFFSET_ASSERT(fldObj_tag, unk10, 16);
-OFFSET_ASSERT(fldObj_tag, unk14, 20);
-OFFSET_ASSERT(fldObj_tag, unk1c, 28);
-OFFSET_ASSERT(fldObj_tag, unk20, 32);
-OFFSET_ASSERT(fldObj_tag, unk24, 36);
-OFFSET_ASSERT(fldObj_tag, unk28, 40);
-OFFSET_ASSERT(fldObj_tag, unk2c, 44);
-OFFSET_ASSERT(fldObj_tag, unk2d, 45);
-OFFSET_ASSERT(fldObj_tag, unk2e, 46);
-OFFSET_ASSERT(fldObj_tag, unk2f, 48);
-OFFSET_ASSERT(fldObj_tag, unk30, 56);
-OFFSET_ASSERT(fldObj_tag, unk54, 92);
-OFFSET_ASSERT(fldObj_tag, unk58, 96);
-OFFSET_ASSERT(fldObj_tag, unk5c, 100);
-OFFSET_ASSERT(fldObj_tag, unk94, 156);
-OFFSET_ASSERT(fldObj_tag, unk98, 160);
-OFFSET_ASSERT(fldObj_tag, unk9c, 164);
-OFFSET_ASSERT(fldObj_tag, unk1a0, 424);
-OFFSET_ASSERT(fldObj_tag, unk1a8, 432);
-OFFSET_ASSERT(fldObj_tag, unk1b0, 440);
-OFFSET_ASSERT(fldObj_tag, unk1b4, 444);
-OFFSET_ASSERT(fldObj_tag, unk1b8, 448);
-OFFSET_ASSERT(fldObj_tag, unk1c0, 456);
-OFFSET_ASSERT(fldObj_tag, unk1c8, 464);
-OFFSET_ASSERT(fldObj_tag, unk1d0, 472);
-OFFSET_ASSERT(fldObj_tag, unk1d8, 480);
-OFFSET_ASSERT(fldObj_tag, unk2a8, 688);
-OFFSET_ASSERT(fldObj_tag, unk2b0, 696);
-OFFSET_ASSERT(fldObj_tag, pRef, 728);
-OFFSET_ASSERT(fldObj_tag, pSpdLoadChildren, 736);
-OFFSET_ASSERT(fldObj_tag, unk2dc, 740);
-OFFSET_ASSERT(fldObj_tag, pSub, 744);
-OFFSET_ASSERT(fldObj_tag, pChildSlots, 752);
-OFFSET_ASSERT(fldObj_tag, unk2f0, 760);
+    u8 unk0[4]; ///< 0x0
+    s32 unk4; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 unk10; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 unk1c; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    f32 unk24; ///< 0x24
+    u8 unk28[4]; ///< 0x28
+    u8 unk2c; ///< 0x2C
+    u8 unk2d; ///< 0x2D
+    u8 unk2e; ///< 0x2E
+    u8 pad_2f[1]; ///< 0x2F
+    f64 unk2f; ///< 0x30
+    u8 unk30[36]; ///< 0x38
+    f32 unk54; ///< 0x5C
+    f32 unk58; ///< 0x60
+    u8 unk5c[56]; ///< 0x64
+    s32 unk94; ///< 0x9C
+    s32 unk98; ///< 0xA0
+    u8 unk9c[252]; ///< 0xA4
+    void *pData; ///< 0x1A0
+    s64 unk1a0; ///< 0x1A8
+    s64 unk1a8; ///< 0x1B0
+    s32 unk1b0; ///< 0x1B8
+    u8 unk1b4[4]; ///< 0x1BC
+    s64 unk1b8; ///< 0x1C0
+    u8 unk1c0[8]; ///< 0x1C8
+    s64 unk1c8; ///< 0x1D0
+    s64 unk1d0; ///< 0x1D8
+    u8 unk1d8[208]; ///< 0x1E0
+    s64 unk2a8; ///< 0x2B0
+    u8 unk2b0[24]; ///< 0x2B8
+    s64 pBase; ///< 0x2D0
+    s64 pRef; ///< 0x2D8
+    s32 pSpdLoadChildren; ///< 0x2E0
+    u8 unk2dc[4]; ///< 0x2E4
+    s64 pSub; ///< 0x2E8
+    s64 pChildSlots; ///< 0x2F0
+    s64 unk2f0; ///< 0x2F8
+} fldObj;
+SIZE_ASSERT(fldObj, 768);
+OFFSET_ASSERT(fldObj, unk0, 0);
+OFFSET_ASSERT(fldObj, unk4, 4);
+OFFSET_ASSERT(fldObj, unk8, 8);
+OFFSET_ASSERT(fldObj, unkc, 12);
+OFFSET_ASSERT(fldObj, unk10, 16);
+OFFSET_ASSERT(fldObj, unk14, 20);
+OFFSET_ASSERT(fldObj, unk1c, 28);
+OFFSET_ASSERT(fldObj, unk20, 32);
+OFFSET_ASSERT(fldObj, unk24, 36);
+OFFSET_ASSERT(fldObj, unk28, 40);
+OFFSET_ASSERT(fldObj, unk2c, 44);
+OFFSET_ASSERT(fldObj, unk2d, 45);
+OFFSET_ASSERT(fldObj, unk2e, 46);
+OFFSET_ASSERT(fldObj, unk2f, 48);
+OFFSET_ASSERT(fldObj, unk30, 56);
+OFFSET_ASSERT(fldObj, unk54, 92);
+OFFSET_ASSERT(fldObj, unk58, 96);
+OFFSET_ASSERT(fldObj, unk5c, 100);
+OFFSET_ASSERT(fldObj, unk94, 156);
+OFFSET_ASSERT(fldObj, unk98, 160);
+OFFSET_ASSERT(fldObj, unk9c, 164);
+OFFSET_ASSERT(fldObj, pData, 416);
+OFFSET_ASSERT(fldObj, unk1a0, 424);
+OFFSET_ASSERT(fldObj, unk1a8, 432);
+OFFSET_ASSERT(fldObj, unk1b0, 440);
+OFFSET_ASSERT(fldObj, unk1b4, 444);
+OFFSET_ASSERT(fldObj, unk1b8, 448);
+OFFSET_ASSERT(fldObj, unk1c0, 456);
+OFFSET_ASSERT(fldObj, unk1c8, 464);
+OFFSET_ASSERT(fldObj, unk1d0, 472);
+OFFSET_ASSERT(fldObj, unk1d8, 480);
+OFFSET_ASSERT(fldObj, unk2a8, 688);
+OFFSET_ASSERT(fldObj, unk2b0, 696);
+OFFSET_ASSERT(fldObj, pBase, 720);
+OFFSET_ASSERT(fldObj, pRef, 728);
+OFFSET_ASSERT(fldObj, pSpdLoadChildren, 736);
+OFFSET_ASSERT(fldObj, unk2dc, 740);
+OFFSET_ASSERT(fldObj, pSub, 744);
+OFFSET_ASSERT(fldObj, pChildSlots, 752);
+OFFSET_ASSERT(fldObj, unk2f0, 760);
 
-struct fldSpdKeyFrameRecord_tag
+/// Size 0xA0.
+typedef struct fldSpdKeyFrameRecord_tag
 {
-    u8 unk0[158];
-    s16 unk9e;
-};
-SIZE_ASSERT(fldSpdKeyFrameRecord_tag, 160);
-OFFSET_ASSERT(fldSpdKeyFrameRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdKeyFrameRecord_tag, unk9e, 158);
+    u8 unk0[6]; ///< 0x0
+    s16 frameId; ///< 0x6
+    u8 unk8[150]; ///< 0x8
+    s16 unk9e; ///< 0x9E
+} fldSpdKeyFrameRecord;
+SIZE_ASSERT(fldSpdKeyFrameRecord, 160);
+OFFSET_ASSERT(fldSpdKeyFrameRecord, unk0, 0);
+OFFSET_ASSERT(fldSpdKeyFrameRecord, frameId, 6);
+OFFSET_ASSERT(fldSpdKeyFrameRecord, unk8, 8);
+OFFSET_ASSERT(fldSpdKeyFrameRecord, unk9e, 158);
 
-struct fldSpdObjectData_tag
+/// Size 0x340.
+typedef struct fldSpdObjectData_tag
 {
-    u8 unk0[824];
-    fldSpdObjectExtra_tag *unk338;
-};
-SIZE_ASSERT(fldSpdObjectData_tag, 832);
-OFFSET_ASSERT(fldSpdObjectData_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdObjectData_tag, unk338, 824);
+    u8 unk0[80]; ///< 0x0
+    s32 dataKind; ///< 0x50
+    u8 unk54[740]; ///< 0x54
+    fldSpdObjectExtra *unk338; ///< 0x338
+} fldSpdObjectData;
+SIZE_ASSERT(fldSpdObjectData, 832);
+OFFSET_ASSERT(fldSpdObjectData, unk0, 0);
+OFFSET_ASSERT(fldSpdObjectData, dataKind, 80);
+OFFSET_ASSERT(fldSpdObjectData, unk54, 84);
+OFFSET_ASSERT(fldSpdObjectData, unk338, 824);
 
-struct fldSpdObjectExtra_tag
+/// Size 0x348.
+typedef struct fldSpdObjectExtra_tag
 {
-    u8 unk0[832];
-    s64 unk340;
-};
-SIZE_ASSERT(fldSpdObjectExtra_tag, 840);
-OFFSET_ASSERT(fldSpdObjectExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdObjectExtra_tag, unk340, 832);
+    u8 unk0[832]; ///< 0x0
+    s64 unk340; ///< 0x340
+} fldSpdObjectExtra;
+SIZE_ASSERT(fldSpdObjectExtra, 840);
+OFFSET_ASSERT(fldSpdObjectExtra, unk0, 0);
+OFFSET_ASSERT(fldSpdObjectExtra, unk340, 832);
 
-struct fldSpdObjectInit_tag
+/// Size 0x250.
+typedef struct fldSpdObjectInit_tag
 {
-    u8 unk0[4];
-    s32 startIndex;
-    s32 curIndex;
-    u8 unkc[8];
-    f32 spreadX;
-    f32 spreadY;
-    u8 unk1c[4];
-    f32 spreadZ;
-    u8 unk24[64];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    f32 speedX;
-    f32 speedY;
-    f32 speedZ;
-    u8 unk94[268];
-    s64 pDefHead;
-    s64 pKeys;
-    s32 objNum;
-    u8 unk1b4[4];
-    s64 pSlots;
-    s32 slotNum;
-    u8 unk1c4[4];
-    s64 pObjects;
-    u8 unk1d0[120];
-    s32 parentIndex;
-    u8 pad_24c[4];
-};
-SIZE_ASSERT(fldSpdObjectInit_tag, 592);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdObjectInit_tag, startIndex, 4);
-OFFSET_ASSERT(fldSpdObjectInit_tag, curIndex, 8);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unkc, 12);
-OFFSET_ASSERT(fldSpdObjectInit_tag, spreadX, 20);
-OFFSET_ASSERT(fldSpdObjectInit_tag, spreadY, 24);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk1c, 28);
-OFFSET_ASSERT(fldSpdObjectInit_tag, spreadZ, 32);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk24, 36);
-OFFSET_ASSERT(fldSpdObjectInit_tag, posX, 100);
-OFFSET_ASSERT(fldSpdObjectInit_tag, posY, 104);
-OFFSET_ASSERT(fldSpdObjectInit_tag, posZ, 108);
-OFFSET_ASSERT(fldSpdObjectInit_tag, rotX, 112);
-OFFSET_ASSERT(fldSpdObjectInit_tag, rotY, 116);
-OFFSET_ASSERT(fldSpdObjectInit_tag, rotZ, 120);
-OFFSET_ASSERT(fldSpdObjectInit_tag, scaleX, 124);
-OFFSET_ASSERT(fldSpdObjectInit_tag, scaleY, 128);
-OFFSET_ASSERT(fldSpdObjectInit_tag, scaleZ, 132);
-OFFSET_ASSERT(fldSpdObjectInit_tag, speedX, 136);
-OFFSET_ASSERT(fldSpdObjectInit_tag, speedY, 140);
-OFFSET_ASSERT(fldSpdObjectInit_tag, speedZ, 144);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk94, 148);
-OFFSET_ASSERT(fldSpdObjectInit_tag, pDefHead, 416);
-OFFSET_ASSERT(fldSpdObjectInit_tag, pKeys, 424);
-OFFSET_ASSERT(fldSpdObjectInit_tag, objNum, 432);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk1b4, 436);
-OFFSET_ASSERT(fldSpdObjectInit_tag, pSlots, 440);
-OFFSET_ASSERT(fldSpdObjectInit_tag, slotNum, 448);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk1c4, 452);
-OFFSET_ASSERT(fldSpdObjectInit_tag, pObjects, 456);
-OFFSET_ASSERT(fldSpdObjectInit_tag, unk1d0, 464);
-OFFSET_ASSERT(fldSpdObjectInit_tag, parentIndex, 584);
+    u8 unk0[4]; ///< 0x0
+    s32 startIndex; ///< 0x4
+    s32 curIndex; ///< 0x8
+    u8 unkc[8]; ///< 0xC
+    f32 spreadX; ///< 0x14
+    f32 spreadY; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 spreadZ; ///< 0x20
+    u8 unk24[64]; ///< 0x24
+    f32 posX; ///< 0x64
+    f32 posY; ///< 0x68
+    f32 posZ; ///< 0x6C
+    f32 rotX; ///< 0x70
+    f32 rotY; ///< 0x74
+    f32 rotZ; ///< 0x78
+    f32 scaleX; ///< 0x7C
+    f32 scaleY; ///< 0x80
+    f32 scaleZ; ///< 0x84
+    f32 speedX; ///< 0x88
+    f32 speedY; ///< 0x8C
+    f32 speedZ; ///< 0x90
+    u8 unk94[268]; ///< 0x94
+    s64 pDefHead; ///< 0x1A0
+    s64 pKeys; ///< 0x1A8
+    s32 objNum; ///< 0x1B0
+    u8 unk1b4[4]; ///< 0x1B4
+    s64 pSlots; ///< 0x1B8
+    s32 slotNum; ///< 0x1C0
+    u8 unk1c4[4]; ///< 0x1C4
+    s64 pObjects; ///< 0x1C8
+    u8 unk1d0[120]; ///< 0x1D0
+    s32 parentIndex; ///< 0x248
+    u8 pad_24c[4]; ///< 0x24C
+} fldSpdObjectInit;
+SIZE_ASSERT(fldSpdObjectInit, 592);
+OFFSET_ASSERT(fldSpdObjectInit, unk0, 0);
+OFFSET_ASSERT(fldSpdObjectInit, startIndex, 4);
+OFFSET_ASSERT(fldSpdObjectInit, curIndex, 8);
+OFFSET_ASSERT(fldSpdObjectInit, unkc, 12);
+OFFSET_ASSERT(fldSpdObjectInit, spreadX, 20);
+OFFSET_ASSERT(fldSpdObjectInit, spreadY, 24);
+OFFSET_ASSERT(fldSpdObjectInit, unk1c, 28);
+OFFSET_ASSERT(fldSpdObjectInit, spreadZ, 32);
+OFFSET_ASSERT(fldSpdObjectInit, unk24, 36);
+OFFSET_ASSERT(fldSpdObjectInit, posX, 100);
+OFFSET_ASSERT(fldSpdObjectInit, posY, 104);
+OFFSET_ASSERT(fldSpdObjectInit, posZ, 108);
+OFFSET_ASSERT(fldSpdObjectInit, rotX, 112);
+OFFSET_ASSERT(fldSpdObjectInit, rotY, 116);
+OFFSET_ASSERT(fldSpdObjectInit, rotZ, 120);
+OFFSET_ASSERT(fldSpdObjectInit, scaleX, 124);
+OFFSET_ASSERT(fldSpdObjectInit, scaleY, 128);
+OFFSET_ASSERT(fldSpdObjectInit, scaleZ, 132);
+OFFSET_ASSERT(fldSpdObjectInit, speedX, 136);
+OFFSET_ASSERT(fldSpdObjectInit, speedY, 140);
+OFFSET_ASSERT(fldSpdObjectInit, speedZ, 144);
+OFFSET_ASSERT(fldSpdObjectInit, unk94, 148);
+OFFSET_ASSERT(fldSpdObjectInit, pDefHead, 416);
+OFFSET_ASSERT(fldSpdObjectInit, pKeys, 424);
+OFFSET_ASSERT(fldSpdObjectInit, objNum, 432);
+OFFSET_ASSERT(fldSpdObjectInit, unk1b4, 436);
+OFFSET_ASSERT(fldSpdObjectInit, pSlots, 440);
+OFFSET_ASSERT(fldSpdObjectInit, slotNum, 448);
+OFFSET_ASSERT(fldSpdObjectInit, unk1c4, 452);
+OFFSET_ASSERT(fldSpdObjectInit, pObjects, 456);
+OFFSET_ASSERT(fldSpdObjectInit, unk1d0, 464);
+OFFSET_ASSERT(fldSpdObjectInit, parentIndex, 584);
 
-struct fldSpdObject_tag
+/// Size 0x348.
+typedef struct fldSpdObject_tag
 {
-    u8 unk0[4];
-    s32 curFrame;
-    s32 frameBase;
-    f32 posX;
-    f32 posY;
-    f32 offsetX;
-    f32 offsetY;
-    f32 posZ;
-    f32 offsetZ;
-    s32 scaleX;
-    s32 scaleY;
-    u8 axisFlagX;
-    u8 axisFlagY;
-    u8 axisFlagZ;
-    u8 counter;
-    s32 velX;
-    s32 velY;
-    s32 velZ;
-    f32 accX;
-    f32 accY;
-    u8 unk44[8];
-    f32 accZ;
-    f32 damping;
-    u8 unk54[68];
-    s32 keyIndex;
-    u8 unk9c[260];
-    s64 pDef;
-    s64 pKeys;
-    s32 objNum;
-    u8 unk1b4[4];
-    s64 pSlots;
-    u8 unk1c0[8];
-    s64 pObjects;
-    u8 unk1d0[24];
-    s64 pObject;
-    s32 materialNum;
-    u8 unk1f4[84];
-    s32 animSlot;
-    s32 animState;
-    s32 animFrame;
-    s32 animNo;
-    f32 animTime;
-    u8 unk25c[64];
-    s32 attachIndex;
-    s32 jointIndex;
-    f32 animDelta;
-    fldSpdObjectData_tag *pData;
-    u8 unk2b0[8];
-    s64 pAttach;
-    u8 unk2c0[8];
-    s64 pOwner;
-    u8 unk2d0[104];
-    s64 pNext;
-    s64 pList;
-};
-SIZE_ASSERT(fldSpdObject_tag, 840);
-OFFSET_ASSERT(fldSpdObject_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdObject_tag, curFrame, 4);
-OFFSET_ASSERT(fldSpdObject_tag, frameBase, 8);
-OFFSET_ASSERT(fldSpdObject_tag, posX, 12);
-OFFSET_ASSERT(fldSpdObject_tag, posY, 16);
-OFFSET_ASSERT(fldSpdObject_tag, offsetX, 20);
-OFFSET_ASSERT(fldSpdObject_tag, offsetY, 24);
-OFFSET_ASSERT(fldSpdObject_tag, posZ, 28);
-OFFSET_ASSERT(fldSpdObject_tag, offsetZ, 32);
-OFFSET_ASSERT(fldSpdObject_tag, scaleX, 36);
-OFFSET_ASSERT(fldSpdObject_tag, scaleY, 40);
-OFFSET_ASSERT(fldSpdObject_tag, axisFlagX, 44);
-OFFSET_ASSERT(fldSpdObject_tag, axisFlagY, 45);
-OFFSET_ASSERT(fldSpdObject_tag, axisFlagZ, 46);
-OFFSET_ASSERT(fldSpdObject_tag, counter, 47);
-OFFSET_ASSERT(fldSpdObject_tag, velX, 48);
-OFFSET_ASSERT(fldSpdObject_tag, velY, 52);
-OFFSET_ASSERT(fldSpdObject_tag, velZ, 56);
-OFFSET_ASSERT(fldSpdObject_tag, accX, 60);
-OFFSET_ASSERT(fldSpdObject_tag, accY, 64);
-OFFSET_ASSERT(fldSpdObject_tag, unk44, 68);
-OFFSET_ASSERT(fldSpdObject_tag, accZ, 76);
-OFFSET_ASSERT(fldSpdObject_tag, damping, 80);
-OFFSET_ASSERT(fldSpdObject_tag, unk54, 84);
-OFFSET_ASSERT(fldSpdObject_tag, keyIndex, 152);
-OFFSET_ASSERT(fldSpdObject_tag, unk9c, 156);
-OFFSET_ASSERT(fldSpdObject_tag, pDef, 416);
-OFFSET_ASSERT(fldSpdObject_tag, pKeys, 424);
-OFFSET_ASSERT(fldSpdObject_tag, objNum, 432);
-OFFSET_ASSERT(fldSpdObject_tag, unk1b4, 436);
-OFFSET_ASSERT(fldSpdObject_tag, pSlots, 440);
-OFFSET_ASSERT(fldSpdObject_tag, unk1c0, 448);
-OFFSET_ASSERT(fldSpdObject_tag, pObjects, 456);
-OFFSET_ASSERT(fldSpdObject_tag, unk1d0, 464);
-OFFSET_ASSERT(fldSpdObject_tag, pObject, 488);
-OFFSET_ASSERT(fldSpdObject_tag, materialNum, 496);
-OFFSET_ASSERT(fldSpdObject_tag, unk1f4, 500);
-OFFSET_ASSERT(fldSpdObject_tag, animSlot, 584);
-OFFSET_ASSERT(fldSpdObject_tag, animState, 588);
-OFFSET_ASSERT(fldSpdObject_tag, animFrame, 592);
-OFFSET_ASSERT(fldSpdObject_tag, animNo, 596);
-OFFSET_ASSERT(fldSpdObject_tag, animTime, 600);
-OFFSET_ASSERT(fldSpdObject_tag, unk25c, 604);
-OFFSET_ASSERT(fldSpdObject_tag, attachIndex, 668);
-OFFSET_ASSERT(fldSpdObject_tag, jointIndex, 672);
-OFFSET_ASSERT(fldSpdObject_tag, animDelta, 676);
-OFFSET_ASSERT(fldSpdObject_tag, pData, 680);
-OFFSET_ASSERT(fldSpdObject_tag, unk2b0, 688);
-OFFSET_ASSERT(fldSpdObject_tag, pAttach, 696);
-OFFSET_ASSERT(fldSpdObject_tag, unk2c0, 704);
-OFFSET_ASSERT(fldSpdObject_tag, pOwner, 712);
-OFFSET_ASSERT(fldSpdObject_tag, unk2d0, 720);
-OFFSET_ASSERT(fldSpdObject_tag, pNext, 824);
-OFFSET_ASSERT(fldSpdObject_tag, pList, 832);
+    u8 unk0[4]; ///< 0x0
+    s32 curFrame; ///< 0x4
+    s32 frameBase; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    f32 offsetX; ///< 0x14
+    f32 offsetY; ///< 0x18
+    f32 posZ; ///< 0x1C
+    f32 offsetZ; ///< 0x20
+    s32 scaleX; ///< 0x24
+    s32 scaleY; ///< 0x28
+    u8 axisFlagX; ///< 0x2C
+    u8 axisFlagY; ///< 0x2D
+    u8 axisFlagZ; ///< 0x2E
+    u8 counter; ///< 0x2F
+    s32 velX; ///< 0x30
+    s32 velY; ///< 0x34
+    s32 velZ; ///< 0x38
+    f32 accX; ///< 0x3C
+    f32 accY; ///< 0x40
+    f32 dampX; ///< 0x44
+    f32 dampY; ///< 0x48
+    f32 accZ; ///< 0x4C
+    f32 damping; ///< 0x50
+    u8 unk54[68]; ///< 0x54
+    s32 keyIndex; ///< 0x98
+    u8 unk9c[260]; ///< 0x9C
+    s64 pDef; ///< 0x1A0
+    s64 pKeys; ///< 0x1A8
+    s32 objNum; ///< 0x1B0
+    u8 unk1b4[4]; ///< 0x1B4
+    s64 pSlots; ///< 0x1B8
+    u8 unk1c0[8]; ///< 0x1C0
+    s64 pObjects; ///< 0x1C8
+    u8 unk1d0[24]; ///< 0x1D0
+    s64 pObject; ///< 0x1E8
+    s32 materialNum; ///< 0x1F0
+    u8 unk1f4[84]; ///< 0x1F4
+    s32 animSlot; ///< 0x248
+    s32 animState; ///< 0x24C
+    s32 animFrame; ///< 0x250
+    s32 animNo; ///< 0x254
+    f32 animTime; ///< 0x258
+    u8 unk25c[64]; ///< 0x25C
+    s32 attachIndex; ///< 0x29C
+    s32 jointIndex; ///< 0x2A0
+    f32 animDelta; ///< 0x2A4
+    fldSpdObjectData *pData; ///< 0x2A8
+    u8 unk2b0[8]; ///< 0x2B0
+    s64 pAttach; ///< 0x2B8
+    u8 unk2c0[8]; ///< 0x2C0
+    s64 pOwner; ///< 0x2C8
+    u8 unk2d0[104]; ///< 0x2D0
+    s64 pNext; ///< 0x338
+    s64 pList; ///< 0x340
+} fldSpdObject;
+SIZE_ASSERT(fldSpdObject, 840);
+OFFSET_ASSERT(fldSpdObject, unk0, 0);
+OFFSET_ASSERT(fldSpdObject, curFrame, 4);
+OFFSET_ASSERT(fldSpdObject, frameBase, 8);
+OFFSET_ASSERT(fldSpdObject, posX, 12);
+OFFSET_ASSERT(fldSpdObject, posY, 16);
+OFFSET_ASSERT(fldSpdObject, offsetX, 20);
+OFFSET_ASSERT(fldSpdObject, offsetY, 24);
+OFFSET_ASSERT(fldSpdObject, posZ, 28);
+OFFSET_ASSERT(fldSpdObject, offsetZ, 32);
+OFFSET_ASSERT(fldSpdObject, scaleX, 36);
+OFFSET_ASSERT(fldSpdObject, scaleY, 40);
+OFFSET_ASSERT(fldSpdObject, axisFlagX, 44);
+OFFSET_ASSERT(fldSpdObject, axisFlagY, 45);
+OFFSET_ASSERT(fldSpdObject, axisFlagZ, 46);
+OFFSET_ASSERT(fldSpdObject, counter, 47);
+OFFSET_ASSERT(fldSpdObject, velX, 48);
+OFFSET_ASSERT(fldSpdObject, velY, 52);
+OFFSET_ASSERT(fldSpdObject, velZ, 56);
+OFFSET_ASSERT(fldSpdObject, accX, 60);
+OFFSET_ASSERT(fldSpdObject, accY, 64);
+OFFSET_ASSERT(fldSpdObject, dampX, 68);
+OFFSET_ASSERT(fldSpdObject, dampY, 72);
+OFFSET_ASSERT(fldSpdObject, accZ, 76);
+OFFSET_ASSERT(fldSpdObject, damping, 80);
+OFFSET_ASSERT(fldSpdObject, unk54, 84);
+OFFSET_ASSERT(fldSpdObject, keyIndex, 152);
+OFFSET_ASSERT(fldSpdObject, unk9c, 156);
+OFFSET_ASSERT(fldSpdObject, pDef, 416);
+OFFSET_ASSERT(fldSpdObject, pKeys, 424);
+OFFSET_ASSERT(fldSpdObject, objNum, 432);
+OFFSET_ASSERT(fldSpdObject, unk1b4, 436);
+OFFSET_ASSERT(fldSpdObject, pSlots, 440);
+OFFSET_ASSERT(fldSpdObject, unk1c0, 448);
+OFFSET_ASSERT(fldSpdObject, pObjects, 456);
+OFFSET_ASSERT(fldSpdObject, unk1d0, 464);
+OFFSET_ASSERT(fldSpdObject, pObject, 488);
+OFFSET_ASSERT(fldSpdObject, materialNum, 496);
+OFFSET_ASSERT(fldSpdObject, unk1f4, 500);
+OFFSET_ASSERT(fldSpdObject, animSlot, 584);
+OFFSET_ASSERT(fldSpdObject, animState, 588);
+OFFSET_ASSERT(fldSpdObject, animFrame, 592);
+OFFSET_ASSERT(fldSpdObject, animNo, 596);
+OFFSET_ASSERT(fldSpdObject, animTime, 600);
+OFFSET_ASSERT(fldSpdObject, unk25c, 604);
+OFFSET_ASSERT(fldSpdObject, attachIndex, 668);
+OFFSET_ASSERT(fldSpdObject, jointIndex, 672);
+OFFSET_ASSERT(fldSpdObject, animDelta, 676);
+OFFSET_ASSERT(fldSpdObject, pData, 680);
+OFFSET_ASSERT(fldSpdObject, unk2b0, 688);
+OFFSET_ASSERT(fldSpdObject, pAttach, 696);
+OFFSET_ASSERT(fldSpdObject, unk2c0, 704);
+OFFSET_ASSERT(fldSpdObject, pOwner, 712);
+OFFSET_ASSERT(fldSpdObject, unk2d0, 720);
+OFFSET_ASSERT(fldSpdObject, pNext, 824);
+OFFSET_ASSERT(fldSpdObject, pList, 832);
 
-struct fldSpdParentBlock_tag
+/// Size 0x92.
+typedef struct fldSpdParentBlock_tag
 {
-    u8 unk0[145];
-    u8 flags;
-};
-SIZE_ASSERT(fldSpdParentBlock_tag, 146);
-OFFSET_ASSERT(fldSpdParentBlock_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdParentBlock_tag, flags, 145);
+    u8 unk0[145]; ///< 0x0
+    u8 flags; ///< 0x91
+} fldSpdParentBlock;
+SIZE_ASSERT(fldSpdParentBlock, 146);
+OFFSET_ASSERT(fldSpdParentBlock, unk0, 0);
+OFFSET_ASSERT(fldSpdParentBlock, flags, 145);
 
-struct fldSpdParentLink_tag
+/// Size 0x1A8.
+typedef struct fldSpdParentLink_tag
 {
-    u8 unk0[416];
-    fldSpdParentBlock_tag *pBlock;
-};
-SIZE_ASSERT(fldSpdParentLink_tag, 424);
-OFFSET_ASSERT(fldSpdParentLink_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdParentLink_tag, pBlock, 416);
+    u8 unk0[416]; ///< 0x0
+    fldSpdParentBlock *pBlock; ///< 0x1A0
+} fldSpdParentLink;
+SIZE_ASSERT(fldSpdParentLink, 424);
+OFFSET_ASSERT(fldSpdParentLink, unk0, 0);
+OFFSET_ASSERT(fldSpdParentLink, pBlock, 416);
 
-struct fldSpdPlayerBodyData_tag
+/// Size 0x340.
+typedef struct fldSpdPlayerBodyData_tag
 {
-    u8 unk0[824];
-    s64 pBody;
-};
-SIZE_ASSERT(fldSpdPlayerBodyData_tag, 832);
-OFFSET_ASSERT(fldSpdPlayerBodyData_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerBodyData_tag, pBody, 824);
+    u8 unk0[824]; ///< 0x0
+    s64 pBody; ///< 0x338
+} fldSpdPlayerBodyData;
+SIZE_ASSERT(fldSpdPlayerBodyData, 832);
+OFFSET_ASSERT(fldSpdPlayerBodyData, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerBodyData, pBody, 824);
 
-struct fldSpdPlayerBody_tag
+/// Size 0xB88.
+typedef struct fldSpdPlayerBody_tag
 {
-    u8 unk0[384];
-    s64 pTrack;
-    fldSpdKeyFrameRecord_tag *pKeyFrame;
-    s32 keyFrameNum;
-    u8 unk194[4];
-    s64 pMaterialIndex;
-    u8 unk1a0[2404];
-    s32 dataIdx;
-    s32 state;
-    f32 posOffset;
-    s32 frameBegin;
-    s32 frameLen;
-    u8 unkb18[16];
-    s64 pObjList;
-    u8 unkb30[16];
-    s64 pLink;
-    fldSpdPlayerBodyData_tag *pData;
-    s64 pfnCheck;
-    s64 pfnApply;
-    s64 pfnPrepare;
-    u8 unkb68[8];
-    s64 pfnPost;
-    u8 unkb78[8];
-    s64 pCtx;
-};
-SIZE_ASSERT(fldSpdPlayerBody_tag, 2952);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pTrack, 384);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pKeyFrame, 392);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, keyFrameNum, 400);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unk194, 404);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pMaterialIndex, 408);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unk1a0, 416);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, dataIdx, 2820);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, state, 2824);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, posOffset, 2828);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, frameBegin, 2832);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, frameLen, 2836);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unkb18, 2840);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pObjList, 2856);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unkb30, 2864);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pLink, 2880);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pData, 2888);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pfnCheck, 2896);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pfnApply, 2904);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pfnPrepare, 2912);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unkb68, 2920);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pfnPost, 2928);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, unkb78, 2936);
-OFFSET_ASSERT(fldSpdPlayerBody_tag, pCtx, 2944);
+    u8 unk0[384]; ///< 0x0
+    s64 pTrack; ///< 0x180
+    fldSpdKeyFrameRecord *pKeyFrame; ///< 0x188
+    s32 keyFrameNum; ///< 0x190
+    u8 unk194[4]; ///< 0x194
+    s64 pMaterialIndex; ///< 0x198
+    u8 unk1a0[2404]; ///< 0x1A0
+    s32 dataIdx; ///< 0xB04
+    s32 state; ///< 0xB08
+    f32 posOffset; ///< 0xB0C
+    s32 frameBegin; ///< 0xB10
+    s32 frameLen; ///< 0xB14
+    u8 unkb18[16]; ///< 0xB18
+    s64 pObjList; ///< 0xB28
+    u8 unkb30[16]; ///< 0xB30
+    s64 pLink; ///< 0xB40
+    fldSpdPlayerBodyData *pData; ///< 0xB48
+    s64 pfnCheck; ///< 0xB50
+    s64 pfnApply; ///< 0xB58
+    s64 pfnPrepare; ///< 0xB60
+    u8 unkb68[8]; ///< 0xB68
+    s64 pfnPost; ///< 0xB70
+    u8 unkb78[8]; ///< 0xB78
+    s64 pCtx; ///< 0xB80
+} fldSpdPlayerBody;
+SIZE_ASSERT(fldSpdPlayerBody, 2952);
+OFFSET_ASSERT(fldSpdPlayerBody, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerBody, pTrack, 384);
+OFFSET_ASSERT(fldSpdPlayerBody, pKeyFrame, 392);
+OFFSET_ASSERT(fldSpdPlayerBody, keyFrameNum, 400);
+OFFSET_ASSERT(fldSpdPlayerBody, unk194, 404);
+OFFSET_ASSERT(fldSpdPlayerBody, pMaterialIndex, 408);
+OFFSET_ASSERT(fldSpdPlayerBody, unk1a0, 416);
+OFFSET_ASSERT(fldSpdPlayerBody, dataIdx, 2820);
+OFFSET_ASSERT(fldSpdPlayerBody, state, 2824);
+OFFSET_ASSERT(fldSpdPlayerBody, posOffset, 2828);
+OFFSET_ASSERT(fldSpdPlayerBody, frameBegin, 2832);
+OFFSET_ASSERT(fldSpdPlayerBody, frameLen, 2836);
+OFFSET_ASSERT(fldSpdPlayerBody, unkb18, 2840);
+OFFSET_ASSERT(fldSpdPlayerBody, pObjList, 2856);
+OFFSET_ASSERT(fldSpdPlayerBody, unkb30, 2864);
+OFFSET_ASSERT(fldSpdPlayerBody, pLink, 2880);
+OFFSET_ASSERT(fldSpdPlayerBody, pData, 2888);
+OFFSET_ASSERT(fldSpdPlayerBody, pfnCheck, 2896);
+OFFSET_ASSERT(fldSpdPlayerBody, pfnApply, 2904);
+OFFSET_ASSERT(fldSpdPlayerBody, pfnPrepare, 2912);
+OFFSET_ASSERT(fldSpdPlayerBody, unkb68, 2920);
+OFFSET_ASSERT(fldSpdPlayerBody, pfnPost, 2928);
+OFFSET_ASSERT(fldSpdPlayerBody, unkb78, 2936);
+OFFSET_ASSERT(fldSpdPlayerBody, pCtx, 2944);
 
-struct fldSpdPlayerBusy_tag
+/// Size 0xB0C.
+typedef struct fldSpdPlayerBusy_tag
 {
-    u8 unk0[2824];
-    s32 state;
-};
-SIZE_ASSERT(fldSpdPlayerBusy_tag, 2828);
-OFFSET_ASSERT(fldSpdPlayerBusy_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerBusy_tag, state, 2824);
+    u8 unk0[2824]; ///< 0x0
+    s32 state; ///< 0xB08
+} fldSpdPlayerBusy;
+SIZE_ASSERT(fldSpdPlayerBusy, 2828);
+OFFSET_ASSERT(fldSpdPlayerBusy, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerBusy, state, 2824);
 
-struct fldSpdPlayerCallbacks_tag
+/// Size 0xB88.
+typedef struct fldSpdPlayerCallbacks_tag
 {
-    u8 unk0[2896];
-    s64 pfnCheck;
-    s64 pfnApply;
-    s64 pfnPrepare;
-    u8 unkb68[8];
-    s64 pfnPost;
-    u8 unkb78[8];
-    s64 pCtx;
-};
-SIZE_ASSERT(fldSpdPlayerCallbacks_tag, 2952);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, pfnCheck, 2896);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, pfnApply, 2904);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, pfnPrepare, 2912);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, unkb68, 2920);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, pfnPost, 2928);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, unkb78, 2936);
-OFFSET_ASSERT(fldSpdPlayerCallbacks_tag, pCtx, 2944);
+    u8 unk0[2896]; ///< 0x0
+    s64 pfnCheck; ///< 0xB50
+    s64 pfnApply; ///< 0xB58
+    s64 pfnPrepare; ///< 0xB60
+    u8 unkb68[8]; ///< 0xB68
+    s64 pfnPost; ///< 0xB70
+    u8 unkb78[8]; ///< 0xB78
+    s64 pCtx; ///< 0xB80
+} fldSpdPlayerCallbacks;
+SIZE_ASSERT(fldSpdPlayerCallbacks, 2952);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, pfnCheck, 2896);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, pfnApply, 2904);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, pfnPrepare, 2912);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, unkb68, 2920);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, pfnPost, 2928);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, unkb78, 2936);
+OFFSET_ASSERT(fldSpdPlayerCallbacks, pCtx, 2944);
 
-struct fldSpdPlayerFlag_tag
+/// Size 0xB08.
+typedef struct fldSpdPlayerFlag_tag
 {
-    u8 unk0[2816];
-    s32 flags;
-    u8 unkb04[4];
-};
-SIZE_ASSERT(fldSpdPlayerFlag_tag, 2824);
-OFFSET_ASSERT(fldSpdPlayerFlag_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerFlag_tag, flags, 2816);
-OFFSET_ASSERT(fldSpdPlayerFlag_tag, unkb04, 2820);
+    u8 unk0[2816]; ///< 0x0
+    s32 flags; ///< 0xB00
+    u8 unkb04[4]; ///< 0xB04
+} fldSpdPlayerFlag;
+SIZE_ASSERT(fldSpdPlayerFlag, 2824);
+OFFSET_ASSERT(fldSpdPlayerFlag, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerFlag, flags, 2816);
+OFFSET_ASSERT(fldSpdPlayerFlag, unkb04, 2820);
 
-struct fldSpdPlayerSetup_tag
+/// Size 0xB08.
+typedef struct fldSpdPlayerSetup_tag
 {
-    u8 unk0[384];
-    s64 pSetupData;
-    s64 pKeyHeader;
-    s32 keyNum;
-    u8 unk194[4];
-    s64 pMaterialIndex;
-    u8 unk1a0[2404];
-    s32 dataIdx;
-};
-SIZE_ASSERT(fldSpdPlayerSetup_tag, 2824);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, pSetupData, 384);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, pKeyHeader, 392);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, keyNum, 400);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, unk194, 404);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, pMaterialIndex, 408);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, unk1a0, 416);
-OFFSET_ASSERT(fldSpdPlayerSetup_tag, dataIdx, 2820);
+    u8 unk0[384]; ///< 0x0
+    s64 pSetupData; ///< 0x180
+    s64 pKeyHeader; ///< 0x188
+    s32 keyNum; ///< 0x190
+    u8 unk194[4]; ///< 0x194
+    s64 pMaterialIndex; ///< 0x198
+    u8 unk1a0[2404]; ///< 0x1A0
+    s32 dataIdx; ///< 0xB04
+} fldSpdPlayerSetup;
+SIZE_ASSERT(fldSpdPlayerSetup, 2824);
+OFFSET_ASSERT(fldSpdPlayerSetup, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerSetup, pSetupData, 384);
+OFFSET_ASSERT(fldSpdPlayerSetup, pKeyHeader, 392);
+OFFSET_ASSERT(fldSpdPlayerSetup, keyNum, 400);
+OFFSET_ASSERT(fldSpdPlayerSetup, unk194, 404);
+OFFSET_ASSERT(fldSpdPlayerSetup, pMaterialIndex, 408);
+OFFSET_ASSERT(fldSpdPlayerSetup, unk1a0, 416);
+OFFSET_ASSERT(fldSpdPlayerSetup, dataIdx, 2820);
 
-struct fldSpdPlayerState_tag
+/// Size 0xB10.
+typedef struct fldSpdPlayerState_tag
 {
-    u8 unk0[2824];
-    s32 state;
-    u8 unkb0c[4];
-};
-SIZE_ASSERT(fldSpdPlayerState_tag, 2832);
-OFFSET_ASSERT(fldSpdPlayerState_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdPlayerState_tag, state, 2824);
-OFFSET_ASSERT(fldSpdPlayerState_tag, unkb0c, 2828);
+    u8 unk0[2824]; ///< 0x0
+    s32 state; ///< 0xB08
+    u8 unkb0c[4]; ///< 0xB0C
+} fldSpdPlayerState;
+SIZE_ASSERT(fldSpdPlayerState, 2832);
+OFFSET_ASSERT(fldSpdPlayerState, unk0, 0);
+OFFSET_ASSERT(fldSpdPlayerState, state, 2824);
+OFFSET_ASSERT(fldSpdPlayerState, unkb0c, 2828);
 
-struct fldWork_tag
+/// Size 0xB80.
+typedef struct fldWork_tag
 {
-    u8 unk0[2936];
-    s64 pCtx;
-};
-SIZE_ASSERT(fldWork_tag, 2944);
-OFFSET_ASSERT(fldWork_tag, unk0, 0);
-OFFSET_ASSERT(fldWork_tag, pCtx, 2936);
+    u8 unk0[2936]; ///< 0x0
+    s64 pCtx; ///< 0xB78
+} fldWork;
+SIZE_ASSERT(fldWork, 2944);
+OFFSET_ASSERT(fldWork, unk0, 0);
+OFFSET_ASSERT(fldWork, pCtx, 2936);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldSpdSetCallback(fldSpdPlayerCallbacks_tag *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-s64 fldWorkSetLink(fldWork_tag *a0, s64 a1);
-void fldSpdSetFlag10(fldSpdPlayerFlag_tag *a0);
-void fldSpdSetFlag20(fldSpdPlayerFlag_tag *a0);
+void fldSpdSetCallback(fldSpdPlayerCallbacks *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
+s64 fldWorkSetLink(fldWork *a0, s64 a1);
+void fldSpdSetFlag10(fldSpdPlayerFlag *a0);
+void fldSpdSetFlag20(fldSpdPlayerFlag *a0);
 s64 fldSpdLoadUpdate(void *a0);
-f32 fldSpdInitObject(fldSpdPlayerSetup_tag *a0, fldSpdObjectInit_tag *a1);
-void fldSpdStartAll(fldSpdPlayerBody_tag *a0, s32 a1, s32 a2);
-void padResetTargetTaskID(gfdTask_tag *TaskID);
-s64 fldSpdRequestStart(fldSpdPlayerState_tag *a0);
-bool fldObjIsMultiple(fldCtx_tag *a0);
-void fldSpdUpdate(fldSpdPlayerBody_tag *a0, f32 a1);
-void fldSpdLinkObject(fldSpdPlayerBody_tag *a0, fldSpdObject_tag *a1, f32 *a2, fldSpdParentLink_tag *a3);
-void fldSpdUpdateList(fldSpdPlayerBody_tag *a0, f32 a1);
-void fldObjDrawChildren(fldCtx_tag *ctx, fldObj_tag *a1);
-void fldObjDraw(fldCtx_tag *a0, fldObj_tag *a1, char a2);
-void fldDrawLayers(fldCtx_tag *a0);
-void fldSpdStartObject(fldSpdPlayerBody_tag *a0, fldSpdObject_tag *a1, u32 a2, s32 a3);
-s64 fldSpdCheckDone(fldSpdPlayerDone_tag *a0);
-bool fldSpdCheckBusy(fldSpdPlayerBusy_tag *a0);
-void fldSpdEndAllAnim(fldSpdPlayerBody_tag *a0);
-void fldSpdEndObjectAnim(fldSpdPlayerBody_tag *a0, fldSpdObject_tag *a1);
+f32 fldSpdInitObject(fldSpdPlayerSetup *a0, fldSpdObjectInit *a1);
+void fldSpdStartAll(fldSpdPlayerBody *a0, s32 a1, s32 a2);
+void padResetTargetTaskID(gfdTask *TaskID);
+s64 fldSpdRequestStart(fldSpdPlayerState *a0);
+bool fldObjIsMultiple(fldCtx *a0);
+void fldSpdUpdate(fldSpdPlayerBody *a0, f32 a1);
+void fldSpdLinkObject(fldSpdPlayerBody *a0, fldSpdObject *a1, f32 *a2, fldSpdParentLink *a3);
+void fldSpdUpdateList(fldSpdPlayerBody *a0, f32 a1);
+void fldObjDrawChildren(fldCtx *ctx, fldObj *a1);
+void fldObjDraw(fldCtx *a0, fldObj *a1, char a2);
+void fldDrawLayers(fldCtx *a0);
+void fldSpdStartObject(fldSpdPlayerBody *a0, fldSpdObject *a1, u32 a2, s32 a3);
+s64 fldSpdCheckDone(fldSpdPlayerDone *a0);
+bool fldSpdCheckBusy(fldSpdPlayerBusy *a0);
+void fldSpdEndAllAnim(fldSpdPlayerBody *a0);
+void fldSpdEndObjectAnim(fldSpdPlayerBody *a0, fldSpdObject *a1);
 #ifdef __cplusplus
 }
 #endif

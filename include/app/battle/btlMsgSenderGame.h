@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlMsgSenderGame
+class btlMsgSenderGame
 {
+public:
     // layout unknown: no IDB struct
     void Reset();
     void Start();
@@ -18,13 +19,13 @@ struct btlMsgSenderGame
     void NotifyIndexed(long a0);
     void NotifyEnd();
     void NotifyResult();
-    void Execute(btl_Package*a0);
-    void NotifyCancel(btl_Package*a0);
-    void NotifyRetreat(btl_Package*a0);
-    void NotifyHold(btl_Package*a0);
-    void NotifyEvent(btl_Package*a0);
+    void Execute(btl::Package *a0);
+    void NotifyCancel(btl::Package *a0);
+    void NotifyRetreat(btl::Package *a0);
+    void NotifyHold(btl::Package *a0);
+    void NotifyEvent(btl::Package *a0);
 };
 
 extern "C" {
-void btlPersonaSetBattleId(u64 a0, btl_Package *a1);
+void btlPersonaSetBattleId(u64 a0, btl::Package *a1);
 }

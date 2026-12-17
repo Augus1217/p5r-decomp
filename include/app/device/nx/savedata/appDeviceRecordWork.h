@@ -3,98 +3,64 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceLoadTargetRef_tag
+/// Size 0x10.
+typedef struct appDeviceLoadTargetRef_tag
 {
-    u8 unk0[8];
-    s64 pTarget;
-};
-SIZE_ASSERT(appDeviceLoadTargetRef_tag, 16);
-OFFSET_ASSERT(appDeviceLoadTargetRef_tag, unk0, 0);
-OFFSET_ASSERT(appDeviceLoadTargetRef_tag, pTarget, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} appDeviceLoadTargetRef;
+SIZE_ASSERT(appDeviceLoadTargetRef, 16);
+OFFSET_ASSERT(appDeviceLoadTargetRef, unk0, 0);
+OFFSET_ASSERT(appDeviceLoadTargetRef, pTarget, 8);
 
-struct appDeviceLoadTargetTable_tag
+/// Size 0x10.
+typedef struct appDeviceLoadTargetTable_tag
 {
-    u8 unk0[8];
-    s64 pTarget;
-};
-SIZE_ASSERT(appDeviceLoadTargetTable_tag, 16);
-OFFSET_ASSERT(appDeviceLoadTargetTable_tag, unk0, 0);
-OFFSET_ASSERT(appDeviceLoadTargetTable_tag, pTarget, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} appDeviceLoadTargetTable;
+SIZE_ASSERT(appDeviceLoadTargetTable, 16);
+OFFSET_ASSERT(appDeviceLoadTargetTable, unk0, 0);
+OFFSET_ASSERT(appDeviceLoadTargetTable, pTarget, 8);
 
-struct appDeviceRecordWork_fields
+/// Size 0x18.
+class appDeviceRecordWork
 {
-    u8 m_unk8[16];
-};
-SIZE_ASSERT(appDeviceRecordWork_fields, 16);
-OFFSET_ASSERT(appDeviceRecordWork_fields, m_unk8, 0);
+public:
+    void *m_pFunc; ///< 0x8
+    s64 m_Arg; ///< 0x10
 
-struct appDeviceRecordWork
-{
-    appDeviceRecordWork_fields fields;
     virtual ~appDeviceRecordWork();
     virtual u64 *Clone();
-    virtual s64 GetState(appDeviceParam_tag*a0);
+    virtual s64 GetState(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
-    virtual s64 Invoke(unsigned long*a0);
+    virtual s64 Invoke(unsigned long *a0);
 };
 SIZE_ASSERT(appDeviceRecordWork, 24);
-OFFSET_ASSERT(appDeviceRecordWork, fields, 8);
+OFFSET_ASSERT(appDeviceRecordWork, m_pFunc, 8);
+OFFSET_ASSERT(appDeviceRecordWork, m_Arg, 16);
 
-struct appDeviceRecordWork_vtbl
+/// Size 0x8.
+class appDeviceSlotF
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    u64 *(*Clone)(void);
-    s64(*GetState)(u64 *);
-    s64(*OnReset)(void);
-    s64(*Destroy)(void);
-    s64(*Invoke)(u64 *);
-};
-SIZE_ASSERT(appDeviceRecordWork_vtbl, 56);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, dtor, 0);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, Clone, 16);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, GetState, 24);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, OnReset, 32);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, Destroy, 40);
-OFFSET_ASSERT(appDeviceRecordWork_vtbl, Invoke, 48);
-
-struct appDeviceSlotF
-{
+public:
     virtual ~appDeviceSlotF();
+    virtual bool SaveCheckHeaderMagic(s64 a0, u64 a1);
+    virtual s64 SaveDataPackGetSize();
+    virtual s64 SaveLoadFromBuffer();
+    virtual s64 SaveDataPackWriteDefault();
+    virtual s64 SaveDataPackIsItemsReady();
+    virtual s64 SaveDataPackCheckRead();
+    virtual s64 SaveDataPackCheckWritten();
+    virtual s64 ObjectReset();
     appDeviceSlotF(long a0);
 };
 SIZE_ASSERT(appDeviceSlotF, 8);
 
-struct appDeviceSlotF_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*SaveCheckHeaderMagic)(s64, u64);
-    s64(*SaveDataPackGetSize)(void);
-    s64(*SaveLoadFromBuffer)(appSaveBuffer_tag *);
-    s64(*SaveDataPackWriteDefault)(void);
-    s64(*SaveDataPackIsItemsReady)(void);
-    s64(*SaveDataPackCheckRead)(void);
-    s64(*SaveDataPackCheckWritten)(void);
-    s64(*ObjectReset)(void);
-};
-SIZE_ASSERT(appDeviceSlotF_vtbl, 80);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, dtor, 0);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveCheckHeaderMagic, 16);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveDataPackGetSize, 24);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveLoadFromBuffer, 32);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveDataPackWriteDefault, 40);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveDataPackIsItemsReady, 48);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveDataPackCheckRead, 56);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, SaveDataPackCheckWritten, 64);
-OFFSET_ASSERT(appDeviceSlotF_vtbl, ObjectReset, 72);
-
 extern "C" {
-s64 appSerialReadBindEta(s64 a0, appSaveReadState_tag *a1);
-s64 appDeviceLoadBlockCopyField(appDeviceLoadTargetRef_tag *a0, u32 *a1);
-s64 appDeviceLoadHandlerRunA(s64 a0, appSaveReadState_tag *a1);
-s64 appDeviceLoadBlockCopyById(appDeviceLoadTargetTable_tag *a0, u32 *a1);
+s64 appSerialReadBindEta(s64 a0, appSaveReadState *a1);
+s64 appDeviceLoadBlockCopyField(appDeviceLoadTargetRef *a0, u32 *a1);
+s64 appDeviceLoadHandlerRunA(s64 a0, appSaveReadState *a1);
+s64 appDeviceLoadBlockCopyById(appDeviceLoadTargetTable *a0, u32 *a1);
 }

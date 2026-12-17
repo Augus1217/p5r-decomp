@@ -3,162 +3,169 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcSwapHeader_tag
+/// Size 0x48.
+typedef struct appResrcSwapHeader_tag
 {
-    u8 magic[3];
-    u8 isSwapped;
-    s32 word0;
-    s32 word1;
-    s32 word2;
-    s32 word3;
-    s32 word4;
-    s32 word5;
-    u8 word6[4];
-    s32 word7;
-    s32 word8;
-    s32 word9;
-    s32 word10;
-    s32 word11;
-    s32 word12;
-    s32 word13;
-    s32 word14;
-    s32 word15;
-    s32 word16;
-};
-SIZE_ASSERT(appResrcSwapHeader_tag, 72);
-OFFSET_ASSERT(appResrcSwapHeader_tag, magic, 0);
-OFFSET_ASSERT(appResrcSwapHeader_tag, isSwapped, 3);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word0, 4);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word1, 8);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word2, 12);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word3, 16);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word4, 20);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word5, 24);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word6, 28);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word7, 32);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word8, 36);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word9, 40);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word10, 44);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word11, 48);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word12, 52);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word13, 56);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word14, 60);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word15, 64);
-OFFSET_ASSERT(appResrcSwapHeader_tag, word16, 68);
+    u8 magic[3]; ///< 0x0
+    u8 isSwapped; ///< 0x3
+    s32 word0; ///< 0x4
+    s32 word1; ///< 0x8
+    s32 word2; ///< 0xC
+    s32 word3; ///< 0x10
+    s32 word4; ///< 0x14
+    s32 word5; ///< 0x18
+    u8 word6[4]; ///< 0x1C
+    s32 word7; ///< 0x20
+    s32 word8; ///< 0x24
+    s32 word9; ///< 0x28
+    s32 word10; ///< 0x2C
+    s32 word11; ///< 0x30
+    s32 word12; ///< 0x34
+    s32 word13; ///< 0x38
+    s32 word14; ///< 0x3C
+    s32 word15; ///< 0x40
+    s32 word16; ///< 0x44
+} appResrcSwapHeader;
+SIZE_ASSERT(appResrcSwapHeader, 72);
+OFFSET_ASSERT(appResrcSwapHeader, magic, 0);
+OFFSET_ASSERT(appResrcSwapHeader, isSwapped, 3);
+OFFSET_ASSERT(appResrcSwapHeader, word0, 4);
+OFFSET_ASSERT(appResrcSwapHeader, word1, 8);
+OFFSET_ASSERT(appResrcSwapHeader, word2, 12);
+OFFSET_ASSERT(appResrcSwapHeader, word3, 16);
+OFFSET_ASSERT(appResrcSwapHeader, word4, 20);
+OFFSET_ASSERT(appResrcSwapHeader, word5, 24);
+OFFSET_ASSERT(appResrcSwapHeader, word6, 28);
+OFFSET_ASSERT(appResrcSwapHeader, word7, 32);
+OFFSET_ASSERT(appResrcSwapHeader, word8, 36);
+OFFSET_ASSERT(appResrcSwapHeader, word9, 40);
+OFFSET_ASSERT(appResrcSwapHeader, word10, 44);
+OFFSET_ASSERT(appResrcSwapHeader, word11, 48);
+OFFSET_ASSERT(appResrcSwapHeader, word12, 52);
+OFFSET_ASSERT(appResrcSwapHeader, word13, 56);
+OFFSET_ASSERT(appResrcSwapHeader, word14, 60);
+OFFSET_ASSERT(appResrcSwapHeader, word15, 64);
+OFFSET_ASSERT(appResrcSwapHeader, word16, 68);
 
-struct evtFileLeadingPair_tag
+/// Size 0x10.
+typedef struct evtFileLeadingPair_tag
 {
-    u8 unk0[4];
-    s16 keyGroup;
-    s16 keySub;
-    s16 altGroup;
-    s16 altSub;
-    s32 pairIdx;
-};
-SIZE_ASSERT(evtFileLeadingPair_tag, 16);
-OFFSET_ASSERT(evtFileLeadingPair_tag, unk0, 0);
-OFFSET_ASSERT(evtFileLeadingPair_tag, keyGroup, 4);
-OFFSET_ASSERT(evtFileLeadingPair_tag, keySub, 6);
-OFFSET_ASSERT(evtFileLeadingPair_tag, altGroup, 8);
-OFFSET_ASSERT(evtFileLeadingPair_tag, altSub, 10);
-OFFSET_ASSERT(evtFileLeadingPair_tag, pairIdx, 12);
+    u8 unk0[4]; ///< 0x0
+    s16 keyGroup; ///< 0x4
+    s16 keySub; ///< 0x6
+    s16 altGroup; ///< 0x8
+    s16 altSub; ///< 0xA
+    s32 pairIdx; ///< 0xC
+} evtFileLeadingPair;
+SIZE_ASSERT(evtFileLeadingPair, 16);
+OFFSET_ASSERT(evtFileLeadingPair, unk0, 0);
+OFFSET_ASSERT(evtFileLeadingPair, keyGroup, 4);
+OFFSET_ASSERT(evtFileLeadingPair, keySub, 6);
+OFFSET_ASSERT(evtFileLeadingPair, altGroup, 8);
+OFFSET_ASSERT(evtFileLeadingPair, altSub, 10);
+OFFSET_ASSERT(evtFileLeadingPair, pairIdx, 12);
 
-struct evtMiscMatrix4_tag
+/// Size 0x40.
+typedef struct evtMiscMatrix4_tag
 {
-    f32 xAxisX;
-    f32 xAxisY;
-    f32 xAxisZ;
-    f32 xAxisW;
-    f32 yAxisX;
-    f32 yAxisY;
-    f32 yAxisZ;
-    f32 yAxisW;
-    f32 zAxisX;
-    f32 zAxisY;
-    f32 zAxisZ;
-    f32 zAxisW;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 posW;
-};
-SIZE_ASSERT(evtMiscMatrix4_tag, 64);
-OFFSET_ASSERT(evtMiscMatrix4_tag, xAxisX, 0);
-OFFSET_ASSERT(evtMiscMatrix4_tag, xAxisY, 4);
-OFFSET_ASSERT(evtMiscMatrix4_tag, xAxisZ, 8);
-OFFSET_ASSERT(evtMiscMatrix4_tag, xAxisW, 12);
-OFFSET_ASSERT(evtMiscMatrix4_tag, yAxisX, 16);
-OFFSET_ASSERT(evtMiscMatrix4_tag, yAxisY, 20);
-OFFSET_ASSERT(evtMiscMatrix4_tag, yAxisZ, 24);
-OFFSET_ASSERT(evtMiscMatrix4_tag, yAxisW, 28);
-OFFSET_ASSERT(evtMiscMatrix4_tag, zAxisX, 32);
-OFFSET_ASSERT(evtMiscMatrix4_tag, zAxisY, 36);
-OFFSET_ASSERT(evtMiscMatrix4_tag, zAxisZ, 40);
-OFFSET_ASSERT(evtMiscMatrix4_tag, zAxisW, 44);
-OFFSET_ASSERT(evtMiscMatrix4_tag, posX, 48);
-OFFSET_ASSERT(evtMiscMatrix4_tag, posY, 52);
-OFFSET_ASSERT(evtMiscMatrix4_tag, posZ, 56);
-OFFSET_ASSERT(evtMiscMatrix4_tag, posW, 60);
+    f32 xAxisX; ///< 0x0
+    f32 xAxisY; ///< 0x4
+    f32 xAxisZ; ///< 0x8
+    f32 xAxisW; ///< 0xC
+    f32 yAxisX; ///< 0x10
+    f32 yAxisY; ///< 0x14
+    f32 yAxisZ; ///< 0x18
+    f32 yAxisW; ///< 0x1C
+    f32 zAxisX; ///< 0x20
+    f32 zAxisY; ///< 0x24
+    f32 zAxisZ; ///< 0x28
+    f32 zAxisW; ///< 0x2C
+    f32 posX; ///< 0x30
+    f32 posY; ///< 0x34
+    f32 posZ; ///< 0x38
+    f32 posW; ///< 0x3C
+} evtMiscMatrix4;
+SIZE_ASSERT(evtMiscMatrix4, 64);
+OFFSET_ASSERT(evtMiscMatrix4, xAxisX, 0);
+OFFSET_ASSERT(evtMiscMatrix4, xAxisY, 4);
+OFFSET_ASSERT(evtMiscMatrix4, xAxisZ, 8);
+OFFSET_ASSERT(evtMiscMatrix4, xAxisW, 12);
+OFFSET_ASSERT(evtMiscMatrix4, yAxisX, 16);
+OFFSET_ASSERT(evtMiscMatrix4, yAxisY, 20);
+OFFSET_ASSERT(evtMiscMatrix4, yAxisZ, 24);
+OFFSET_ASSERT(evtMiscMatrix4, yAxisW, 28);
+OFFSET_ASSERT(evtMiscMatrix4, zAxisX, 32);
+OFFSET_ASSERT(evtMiscMatrix4, zAxisY, 36);
+OFFSET_ASSERT(evtMiscMatrix4, zAxisZ, 40);
+OFFSET_ASSERT(evtMiscMatrix4, zAxisW, 44);
+OFFSET_ASSERT(evtMiscMatrix4, posX, 48);
+OFFSET_ASSERT(evtMiscMatrix4, posY, 52);
+OFFSET_ASSERT(evtMiscMatrix4, posZ, 56);
+OFFSET_ASSERT(evtMiscMatrix4, posW, 60);
 
-struct evtMiscMypalaceWork_tag
+/// Size 0x18.
+typedef struct evtMiscMypalaceWork_tag
 {
-    u8 unk0[16];
-    evtMypalaceEntry_tag *pEntry;
-};
-SIZE_ASSERT(evtMiscMypalaceWork_tag, 24);
-OFFSET_ASSERT(evtMiscMypalaceWork_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscMypalaceWork_tag, pEntry, 16);
+    u8 unk0[16]; ///< 0x0
+    evtMypalaceEntry *pEntry; ///< 0x10
+} evtMiscMypalaceWork;
+SIZE_ASSERT(evtMiscMypalaceWork, 24);
+OFFSET_ASSERT(evtMiscMypalaceWork, unk0, 0);
+OFFSET_ASSERT(evtMiscMypalaceWork, pEntry, 16);
 
-struct evtMiscTransform_tag
+/// Size 0x40.
+typedef struct evtMiscTransform_tag
 {
-    u8 unk0[4];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 matA;
-    f32 matB;
-    f32 matC;
-    f32 matD;
-    f32 matE;
-    f32 matF;
-    f32 matG;
-    f32 matH;
-    f32 matI;
-};
-SIZE_ASSERT(evtMiscTransform_tag, 64);
-OFFSET_ASSERT(evtMiscTransform_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscTransform_tag, scaleX, 4);
-OFFSET_ASSERT(evtMiscTransform_tag, scaleY, 8);
-OFFSET_ASSERT(evtMiscTransform_tag, scaleZ, 12);
-OFFSET_ASSERT(evtMiscTransform_tag, rotX, 16);
-OFFSET_ASSERT(evtMiscTransform_tag, rotY, 20);
-OFFSET_ASSERT(evtMiscTransform_tag, rotZ, 24);
-OFFSET_ASSERT(evtMiscTransform_tag, matA, 28);
-OFFSET_ASSERT(evtMiscTransform_tag, matB, 32);
-OFFSET_ASSERT(evtMiscTransform_tag, matC, 36);
-OFFSET_ASSERT(evtMiscTransform_tag, matD, 40);
-OFFSET_ASSERT(evtMiscTransform_tag, matE, 44);
-OFFSET_ASSERT(evtMiscTransform_tag, matF, 48);
-OFFSET_ASSERT(evtMiscTransform_tag, matG, 52);
-OFFSET_ASSERT(evtMiscTransform_tag, matH, 56);
-OFFSET_ASSERT(evtMiscTransform_tag, matI, 60);
+    f32 posX; ///< 0x0
+    f32 scaleX; ///< 0x4
+    f32 scaleY; ///< 0x8
+    f32 scaleZ; ///< 0xC
+    f32 rotX; ///< 0x10
+    f32 rotY; ///< 0x14
+    f32 rotZ; ///< 0x18
+    f32 matA; ///< 0x1C
+    f32 matB; ///< 0x20
+    f32 matC; ///< 0x24
+    f32 matD; ///< 0x28
+    f32 matE; ///< 0x2C
+    f32 matF; ///< 0x30
+    f32 matG; ///< 0x34
+    f32 matH; ///< 0x38
+    f32 matI; ///< 0x3C
+} evtMiscTransform;
+SIZE_ASSERT(evtMiscTransform, 64);
+OFFSET_ASSERT(evtMiscTransform, posX, 0);
+OFFSET_ASSERT(evtMiscTransform, scaleX, 4);
+OFFSET_ASSERT(evtMiscTransform, scaleY, 8);
+OFFSET_ASSERT(evtMiscTransform, scaleZ, 12);
+OFFSET_ASSERT(evtMiscTransform, rotX, 16);
+OFFSET_ASSERT(evtMiscTransform, rotY, 20);
+OFFSET_ASSERT(evtMiscTransform, rotZ, 24);
+OFFSET_ASSERT(evtMiscTransform, matA, 28);
+OFFSET_ASSERT(evtMiscTransform, matB, 32);
+OFFSET_ASSERT(evtMiscTransform, matC, 36);
+OFFSET_ASSERT(evtMiscTransform, matD, 40);
+OFFSET_ASSERT(evtMiscTransform, matE, 44);
+OFFSET_ASSERT(evtMiscTransform, matF, 48);
+OFFSET_ASSERT(evtMiscTransform, matG, 52);
+OFFSET_ASSERT(evtMiscTransform, matH, 56);
+OFFSET_ASSERT(evtMiscTransform, matI, 60);
 
-struct evtMypalaceEntry_tag
+/// Size 0x10.
+typedef struct evtMypalaceEntry_tag
 {
-    u8 unk0[8];
-    s64 pList;
-};
-SIZE_ASSERT(evtMypalaceEntry_tag, 16);
-OFFSET_ASSERT(evtMypalaceEntry_tag, unk0, 0);
-OFFSET_ASSERT(evtMypalaceEntry_tag, pList, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pList; ///< 0x8
+} evtMypalaceEntry;
+SIZE_ASSERT(evtMypalaceEntry, 16);
+OFFSET_ASSERT(evtMypalaceEntry, unk0, 0);
+OFFSET_ASSERT(evtMypalaceEntry, pList, 8);
 
+/// Size 0x8.
 struct evtPathData_t
 {
-    s32 flags;
-    s32 count;
+    s32 flags; ///< 0x0
+    s32 count; ///< 0x4
 };
 SIZE_ASSERT(evtPathData_t, 8);
 OFFSET_ASSERT(evtPathData_t, flags, 0);
@@ -182,25 +189,25 @@ void evtMiscWriteInt16Swap(void *a0, u32 *a1, s16 a2, char a3);
 void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType);
 void evtMiscSetUInt32(void *a_pBuffer, u32 *a_pIndex, u32 a_Value, u8 a_EndianType);
 void evtMiscSetFloat_(void *a_pBuffer, u32 *a_pIndex, f32 a_Value, u8 a_EndianType);
-void evtMiscMakeGfdRGBAFromColorRGBA(gfdRGBA_tag *a_pGfdRGBA, u32 a_ColorRGBA);
-void evtMiscMakeColorRGBAFromGfdRGBA(u32 *a_pColorRGBA, gfdRGBA_tag *a_pGfdRGBA);
+void evtMiscMakeGfdRGBAFromColorRGBA(gfdRGBA *a_pGfdRGBA, u32 a_ColorRGBA);
+void evtMiscMakeColorRGBAFromGfdRGBA(u32 *a_pColorRGBA, gfdRGBA *a_pGfdRGBA);
 void evtMiscDebugNop(void);
 void evtMiscEmpty(void);
-bool evtMiscCheckEplResrc(appResrcUnit_tag *a0);
-s64 evtMiscSetAnim(appResrcUnit_tag *a1, u32 a1_, s32 a3, s32 a4, s32 a5, u32 a6, f32 a7, f32 a8, f32 a9);
-s64 evtMiscResetAnimAll(appResrcUnit_tag *a0);
-s64 evtMiscResetAnimExceptBase(appResrcUnit_tag *a0);
-appResrcUnit_tag *evtMiscGetFieldObjectResrc(u32 a_ObjectID);
+bool evtMiscCheckEplResrc(appResrcUnit *a0);
+s64 evtMiscSetAnim(appResrcUnit *a1, u32 a1_, s32 a3, s32 a4, s32 a5, u32 a6, f32 a7, f32 a8, f32 a9);
+s64 evtMiscResetAnimAll(appResrcUnit *a0);
+s64 evtMiscResetAnimExceptBase(appResrcUnit *a0);
+appResrcUnit *evtMiscGetFieldObjectResrc(u32 a_ObjectID);
 s64 evtMiscSetFieldObjectVisible(s64 a1, s64 a1_, s64 a3);
-gfdAnimController_tag *evtMiscGetFieldAnimController(u32 a_ObjectID);
+gfdAnimController *evtMiscGetFieldAnimController(u32 a_ObjectID);
 void evtMiscDummy(void);
 void evtMiscEnvironmentApplySceneMinimum(void);
-char evtMiscEnvironmentApplyScene(gfdEnvironment_tag *a_pEnvironment, _VmathMatrix4 *a_pParentMatrix);
+char evtMiscEnvironmentApplyScene(gfdEnvironment *a_pEnvironment, _VmathMatrix4 *a_pParentMatrix);
 void evtMiscExtractRollAngle(_VmathMatrix4 *a_pMatrixDst, f32 *a_pRollAngle, _VmathMatrix4 *a_pMatrixSrc);
-void evtMiscInitCamera(gfdCamera_tag *a_pCamera);
+void evtMiscInitCamera(gfdCamera *a_pCamera);
 f32 evtMiscMatrix4Inverse(f32 *a1, _VmathMatrix4 *a1_);
-void evtMiscMultiplyMatrix4(evtMiscMatrix4_tag *a0, evtMiscMatrix4_tag *a1, evtMiscTransform_tag *a2);
-char evtMiscGetCameraParam2(gfdCommonVec3_tag *a_pPov, gfdCommonVec3_tag *a_pRotateDeg, f32 *a_pFovY, f32 *a_pNearClipPlane, f32 *a_pFarClipPlane, gfdCamera_tag *a_pCamera, _VmathMatrix4 *a_pParentMatrix, _VmathMatrix4 *a_pAddMatrix);
+void evtMiscMultiplyMatrix4(evtMiscMatrix4 *a0, evtMiscMatrix4 *a1, evtMiscTransform *a2);
+char evtMiscGetCameraParam2(gfdCommonVec3 *a_pPov, gfdCommonVec3 *a_pRotateDeg, f32 *a_pFovY, f32 *a_pNearClipPlane, f32 *a_pFarClipPlane, gfdCamera *a_pCamera, _VmathMatrix4 *a_pParentMatrix, _VmathMatrix4 *a_pAddMatrix);
 u16 evtMiscGetAnalogAxisDirection(void);
 f32 evtMiscGetScreenDepth(f32 a_PosZ, f32 a_CameraNearClipPlane, f32 a_CameraFarClipPlane);
 f32 evtMiscGetCameraPlane(f32 a_ScreenDepth, f32 a_CameraNearClipPlane, f32 a_CameraFarClipPlane);
@@ -219,39 +226,39 @@ s64 evtMiscInitMsgRoot(void);
 void evtMiscMsgProcWinFlagSet(void);
 void evtMsgRootReset(void);
 u32 *evtMsgRootGetCurrent(u32 *result, u8 *a1, u32 *a3, u32 *a4);
-void appResrcHeaderSwapEndian(appResrcSwapHeader_tag *a0);
+void appResrcHeaderSwapEndian(appResrcSwapHeader *a0);
 s64 j_utlMoverSetTimeAdd(utlMoverWork_s *a0);
 s64 evtMiscForwardAppCDD580(s64 a1);
 s64 cmmCommand_EVT_MONOTONE_START(void);
 s64 cmmCommand_EVT_MONOTONE_END(void);
-s64 itfMonotoneEffectTaskUpdate(gfdTask_tag *a1, f32 a1_);
-s64 evtMiscEplTaskEnd(gfdTask_tag *a0);
-gfdTask_tag *evtMiscFindMypalaceTask(void);
-void evtFileLeadingAdd(evtFileLeadingPair_tag *a0);
+s64 itfMonotoneEffectTaskUpdate(gfdTask *a1, f32 a1_);
+s64 evtMiscEplTaskEnd(gfdTask *a0);
+gfdTask *evtMiscFindMypalaceTask(void);
+void evtFileLeadingAdd(evtFileLeadingPair *a0);
 s64 evtFileHasLeadingPair(s64 id0, s64 id1);
 void evtFileLeadingAddPair(s64 id0, s64 id1);
-s64 evtMiscStartLeadingMainTask(gfdTask_tag *a0);
-s64 evtTaskLeadingUpdate(gfdTask_tag *a1);
-s64 evtMiscLeadingMainTaskEnd(gfdTask_tag *a0);
+s64 evtMiscStartLeadingMainTask(gfdTask *a0);
+s64 evtTaskLeadingUpdate(gfdTask *a1);
+s64 evtMiscLeadingMainTaskEnd(gfdTask *a0);
 s64 evtMiscLeadingMainIsEmpty(void);
-s64 evtMiscLeadingMainFlagSetByKey(evtFileLeadingPair_tag *a0);
-void evtMiscDataReset(gfdItemArray_tag *a0);
+s64 evtMiscLeadingMainFlagSetByKey(evtFileLeadingPair *a0);
+void evtMiscDataReset(gfdItemArray *a0);
 s64 evtMiscLeadingMainFlagSetExcept(s64 a1, s64 a1_);
-s64 evtMiscStartMypalaceTask(gfdTask_tag *a1);
-s64 evtTaskLeadingMainUpdate(gfdTask_tag *a1);
-s64 evtMiscMypalaceTaskEnd(gfdTask_tag *a0);
-void evtMiscMypalaceEntryAdd(evtMiscMypalaceWork_tag *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-gfdTask_tag *evtMiscMypalaceTaskGet(void);
-s64 evtMiscMypalaceFlagIsSet(gfdTask_tag *a1);
-s64 evtMiscMypalaceSetFlag(gfdTask_tag *a1, char a1_);
-bool evtMiscMypalaceIsEmpty(gfdTask_tag *a1);
-s64 evtMiscMypalaceEntryMissing(gfdTask_tag *a0, u64 a1, u64 a2);
-s64 evtMiscMypalaceMarkEntries(gfdTask_tag *a1);
+s64 evtMiscStartMypalaceTask(gfdTask *a1);
+s64 evtTaskLeadingMainUpdate(gfdTask *a1);
+s64 evtMiscMypalaceTaskEnd(gfdTask *a0);
+void evtMiscMypalaceEntryAdd(evtMiscMypalaceWork *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+gfdTask *evtMiscMypalaceTaskGet(void);
+s64 evtMiscMypalaceFlagIsSet(gfdTask *a1);
+s64 evtMiscMypalaceSetFlag(gfdTask *a1, char a1_);
+bool evtMiscMypalaceIsEmpty(gfdTask *a1);
+s64 evtMiscMypalaceEntryMissing(gfdTask *a0, u64 a1, u64 a2);
+s64 evtMiscMypalaceMarkEntries(gfdTask *a1);
 void evtMiscMypalaceEntryAddByKey(s32 a1);
 void evtLeadingFreeQueue(s32 a0);
-s64 evtLeadingFreeRemove(appResrcUnit_tag *a0, u64 a1);
-s64 evtLeadingFreeUpdate(gfdTask_tag *a1);
-s64 evtLeadingFreeDelete(gfdTask_tag *a0);
+s64 evtLeadingFreeRemove(appResrcUnit *a0, u64 a1);
+s64 evtLeadingFreeUpdate(gfdTask *a1);
+s64 evtLeadingFreeDelete(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -5,21 +5,27 @@
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexConnectStationJob
+/// Size 0x78.
+class NexConnectStationJob
 {
-    u8 m_unk0[48];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[40];
-    s64 m_unk70;
-    ~NexConnectStationJob();
-    nn_pia_Result StartupImpl(nn_pia_common_AsyncContext*a0, long a1, nn_pia_transport_StationLocation*a2);
-    s64 CleanupImpl();
-    s64 CheckErrorOccurredImpl();
-    void *Delete(void*a0);
-    static s64 Create(nn_pia_common_HeapManager*heap);
+public:
+    s64 m_vptr; ///< 0x0
+    u8 m_unk8[24]; ///< 0x8
+    s64 m_deadlineTick; ///< 0x20
+    s32 m_asyncState; ///< 0x28
+    u8 m_unk2c[4]; ///< 0x2C
+    s64 m_pStep; ///< 0x30
+    s64 m_pCallContext; ///< 0x38
+    s64 m_pStepName; ///< 0x40
+    u8 m_unk48[32]; ///< 0x48
+    nn::pia::common::AsyncContext *m_pAsyncContext; ///< 0x68
+    s64 m_pStation; ///< 0x70
+
+    void *Delete(void *a0);
+    static s64 Create(nn::pia::common::HeapManager *heap);
     NexConnectStationJob();
+    ~NexConnectStationJob();
+    nn::pia::Result StartupImpl(nn::pia::common::AsyncContext *a0, long a1, nn::pia::transport::StationLocation *a2);
     s64 TestCurrentAddress();
     s64 PrepareNatTraversal();
     s64 UpdateNatTraversal();
@@ -29,12 +35,19 @@ struct NexConnectStationJob
     s64 WaitForNatTraversalStartedByRelay();
     s64 WaitForNatTraversalCompletedByRelay();
     s64 TryCurrentAddress();
+    s64 CleanupImpl();
+    s64 CheckErrorOccurredImpl();
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NexConnectStationJob, 120);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_nex_NexConnectStationJob, m_unk70, 112);
+SIZE_ASSERT(nn::pia::nex::NexConnectStationJob, 120);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_deadlineTick, 32);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_asyncState, 40);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_unk2c, 44);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStep, 48);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pCallContext, 56);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStepName, 64);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pAsyncContext, 104);
+OFFSET_ASSERT(nn::pia::nex::NexConnectStationJob, m_pStation, 112);

@@ -3,30 +3,31 @@
 #include "types.h"
 #include "forward.h"
 
-struct gameByteSwapRecord_tag
+/// Size 0x1C.
+typedef struct gameByteSwapRecord_tag
 {
-    s16 version;
-    s16 flags;
-    s16 left;
-    s16 top;
-    s16 right;
-    s16 bottom;
-    u8 unkc[6];
-    s16 count;
-    s32 size;
-    s32 offset;
-};
-SIZE_ASSERT(gameByteSwapRecord_tag, 28);
-OFFSET_ASSERT(gameByteSwapRecord_tag, version, 0);
-OFFSET_ASSERT(gameByteSwapRecord_tag, flags, 2);
-OFFSET_ASSERT(gameByteSwapRecord_tag, left, 4);
-OFFSET_ASSERT(gameByteSwapRecord_tag, top, 6);
-OFFSET_ASSERT(gameByteSwapRecord_tag, right, 8);
-OFFSET_ASSERT(gameByteSwapRecord_tag, bottom, 10);
-OFFSET_ASSERT(gameByteSwapRecord_tag, unkc, 12);
-OFFSET_ASSERT(gameByteSwapRecord_tag, count, 18);
-OFFSET_ASSERT(gameByteSwapRecord_tag, size, 20);
-OFFSET_ASSERT(gameByteSwapRecord_tag, offset, 24);
+    s16 version; ///< 0x0
+    s16 flags; ///< 0x2
+    s16 left; ///< 0x4
+    s16 top; ///< 0x6
+    s16 right; ///< 0x8
+    s16 bottom; ///< 0xA
+    u8 unkc[6]; ///< 0xC
+    s16 count; ///< 0x12
+    s32 size; ///< 0x14
+    s32 offset; ///< 0x18
+} gameByteSwapRecord;
+SIZE_ASSERT(gameByteSwapRecord, 28);
+OFFSET_ASSERT(gameByteSwapRecord, version, 0);
+OFFSET_ASSERT(gameByteSwapRecord, flags, 2);
+OFFSET_ASSERT(gameByteSwapRecord, left, 4);
+OFFSET_ASSERT(gameByteSwapRecord, top, 6);
+OFFSET_ASSERT(gameByteSwapRecord, right, 8);
+OFFSET_ASSERT(gameByteSwapRecord, bottom, 10);
+OFFSET_ASSERT(gameByteSwapRecord, unkc, 12);
+OFFSET_ASSERT(gameByteSwapRecord, count, 18);
+OFFSET_ASSERT(gameByteSwapRecord, size, 20);
+OFFSET_ASSERT(gameByteSwapRecord, offset, 24);
 
 #ifdef __cplusplus
 extern "C" {
@@ -46,10 +47,10 @@ s64 msnDataGetAwardValue(s64 a1);
 s64 awardGetTargetCount(s64 a1);
 s64 awardGetCondType(s64 a1);
 s64 subAwardGetName(s64 a1);
-s64 subMypTableTaskStart(gfdTask_tag *a0);
+s64 subMypTableTaskStart(gfdTask *a0);
 s64 subMypTableLoadProc(void *a0);
-s64 gameFreeWorkDataC(gfdTask_tag *a0);
-u16 *gameByteSwapRecordU16(gameByteSwapRecord_tag *a0);
+s64 gameFreeWorkDataC(gfdTask *a0);
+u16 *gameByteSwapRecordU16(gameByteSwapRecord *a0);
 u16 *gameByteSwapU16A(u16 *result);
 u16 *gameByteSwapU16B(u16 *result);
 u16 *gameByteSwapU16C(u16 *result);

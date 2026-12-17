@@ -4,30 +4,33 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct MembershipInfo
+/// Size 0x38.
+class MembershipInfo
 {
-    u8 m_unk0;
-    u8 m_unk1[7];
-    s64 m_unk8;
-    s32 m_unk10;
-    u8 m_unk14[4];
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
-    u8 m_unk30;
-    u8 m_unk31[7];
+public:
+    u8 m_isActive; ///< 0x0
+    u8 m_unk1[7]; ///< 0x1
+    s64 m_principalId; ///< 0x8
+    s32 m_status; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
+    s64 m_name; ///< 0x18
+    s64 m_membershipFlags; ///< 0x20
+    s64 m_groupId; ///< 0x28
+    u8 m_isMember; ///< 0x30
+    u8 m_unk31[7]; ///< 0x31
+
     MembershipInfo();
-    s64 ParseFromTicket(nn_nex_Ticket const&a0, unsigned int a1);
+    s64 ParseFromTicket(nn::nex::Ticket const&a0, unsigned int a1);
 };
 } }
-SIZE_ASSERT(nn_nex_MembershipInfo, 56);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk1, 1);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk14, 20);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_MembershipInfo, m_unk31, 49);
+SIZE_ASSERT(nn::nex::MembershipInfo, 56);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_isActive, 0);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_unk1, 1);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_principalId, 8);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_status, 16);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_unk14, 20);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_name, 24);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_membershipFlags, 32);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_groupId, 40);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_isMember, 48);
+OFFSET_ASSERT(nn::nex::MembershipInfo, m_unk31, 49);

@@ -3,12 +3,13 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
 struct Curl_dns_entry
 {
-    s64 m_unk0;
+    s64 addr; ///< 0x0
 };
 SIZE_ASSERT(Curl_dns_entry, 8);
-OFFSET_ASSERT(Curl_dns_entry, m_unk0, 0);
+OFFSET_ASSERT(Curl_dns_entry, addr, 0);
 
 #ifdef __cplusplus
 extern "C" {

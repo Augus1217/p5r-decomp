@@ -4,24 +4,25 @@
 #include "forward.h"
 
 namespace pead { 
-struct IDisposer
+/// Size 0x20.
+class IDisposer
 {
+public:
     enum HeapNullOption : u32
     {
     };
-    typedef HeapNullOption pead_IDisposer_HeapNullOption;
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    ~IDisposer();
+    s64 m_vtable; ///< 0x0
+    s64 m_pHeap; ///< 0x8
+    s64 m_pNext; ///< 0x10
+    s64 m_pPrev; ///< 0x18
+
     IDisposer();
-    IDisposer(pead_Heap*a0, pead_IDisposer_HeapNullOption a1);
+    IDisposer(pead::Heap *a0, pead::IDisposer::HeapNullOption a1);
+    ~IDisposer();
 };
 }
-typedef pead::IDisposer::HeapNullOption pead_IDisposer_HeapNullOption;
-SIZE_ASSERT(pead_IDisposer, 32);
-OFFSET_ASSERT(pead_IDisposer, m_unk0, 0);
-OFFSET_ASSERT(pead_IDisposer, m_unk8, 8);
-OFFSET_ASSERT(pead_IDisposer, m_unk10, 16);
-OFFSET_ASSERT(pead_IDisposer, m_unk18, 24);
+SIZE_ASSERT(pead::IDisposer, 32);
+OFFSET_ASSERT(pead::IDisposer, m_vtable, 0);
+OFFSET_ASSERT(pead::IDisposer, m_pHeap, 8);
+OFFSET_ASSERT(pead::IDisposer, m_pNext, 16);
+OFFSET_ASSERT(pead::IDisposer, m_pPrev, 24);

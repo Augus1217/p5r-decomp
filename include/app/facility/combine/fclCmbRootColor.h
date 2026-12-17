@@ -3,103 +3,110 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclBGEffectDraw_tag
+/// Size 0x300.
+typedef struct fclBGEffectDraw_tag
 {
-    u8 unk0[40];
-    s64 pMesh;
-    u8 unk30[272];
-    s64 pMeshAnim;
-    u8 unk148[416];
-    s64 pEffect;
-    s64 pCmbRef;
-    s32 refreshCount;
-    u8 unk2fc[4];
-};
-SIZE_ASSERT(fclBGEffectDraw_tag, 768);
-OFFSET_ASSERT(fclBGEffectDraw_tag, unk0, 0);
-OFFSET_ASSERT(fclBGEffectDraw_tag, pMesh, 40);
-OFFSET_ASSERT(fclBGEffectDraw_tag, unk30, 48);
-OFFSET_ASSERT(fclBGEffectDraw_tag, pMeshAnim, 320);
-OFFSET_ASSERT(fclBGEffectDraw_tag, unk148, 328);
-OFFSET_ASSERT(fclBGEffectDraw_tag, pEffect, 744);
-OFFSET_ASSERT(fclBGEffectDraw_tag, pCmbRef, 752);
-OFFSET_ASSERT(fclBGEffectDraw_tag, refreshCount, 760);
-OFFSET_ASSERT(fclBGEffectDraw_tag, unk2fc, 764);
+    u8 unk0[40]; ///< 0x0
+    s64 pMesh; ///< 0x28
+    u8 unk30[272]; ///< 0x30
+    s64 pMeshAnim; ///< 0x140
+    u8 unk148[416]; ///< 0x148
+    s64 pEffect; ///< 0x2E8
+    s64 pCmbRef; ///< 0x2F0
+    s32 refreshCount; ///< 0x2F8
+    u8 unk2fc[4]; ///< 0x2FC
+} fclBGEffectDraw;
+SIZE_ASSERT(fclBGEffectDraw, 768);
+OFFSET_ASSERT(fclBGEffectDraw, unk0, 0);
+OFFSET_ASSERT(fclBGEffectDraw, pMesh, 40);
+OFFSET_ASSERT(fclBGEffectDraw, unk30, 48);
+OFFSET_ASSERT(fclBGEffectDraw, pMeshAnim, 320);
+OFFSET_ASSERT(fclBGEffectDraw, unk148, 328);
+OFFSET_ASSERT(fclBGEffectDraw, pEffect, 744);
+OFFSET_ASSERT(fclBGEffectDraw, pCmbRef, 752);
+OFFSET_ASSERT(fclBGEffectDraw, refreshCount, 760);
+OFFSET_ASSERT(fclBGEffectDraw, unk2fc, 764);
 
-struct fclCmbRootCombineData_tag
+/// Size 0x18.
+typedef struct fclCmbRootCombineData_tag
 {
-    u8 unk0[8];
-    s64 pSrc;
-    fclCmbRootCombineResult_tag *pResult;
-};
-SIZE_ASSERT(fclCmbRootCombineData_tag, 24);
-OFFSET_ASSERT(fclCmbRootCombineData_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootCombineData_tag, pSrc, 8);
-OFFSET_ASSERT(fclCmbRootCombineData_tag, pResult, 16);
+    s64 pInfo; ///< 0x0
+    s64 pSrc; ///< 0x8
+    fclCmbRootCombineResult *pResult; ///< 0x10
+} fclCmbRootCombineData;
+SIZE_ASSERT(fclCmbRootCombineData, 24);
+OFFSET_ASSERT(fclCmbRootCombineData, pInfo, 0);
+OFFSET_ASSERT(fclCmbRootCombineData, pSrc, 8);
+OFFSET_ASSERT(fclCmbRootCombineData, pResult, 16);
 
-struct fclCmbRootCombineResult_tag
+/// Size 0x24.
+typedef struct fclCmbRootCombineResult_tag
 {
-    u8 unk0[32];
-    s32 value;
-};
-SIZE_ASSERT(fclCmbRootCombineResult_tag, 36);
-OFFSET_ASSERT(fclCmbRootCombineResult_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbRootCombineResult_tag, value, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 value; ///< 0x20
+} fclCmbRootCombineResult;
+SIZE_ASSERT(fclCmbRootCombineResult, 36);
+OFFSET_ASSERT(fclCmbRootCombineResult, unk0, 0);
+OFFSET_ASSERT(fclCmbRootCombineResult, value, 32);
 
-struct fclFlagClearHost_tag
+/// Size 0x50.
+typedef struct fclFlagClearHost_tag
 {
-    u8 unk0[72];
-    fclFlagClearRecord_tag *pRecord;
-};
-SIZE_ASSERT(fclFlagClearHost_tag, 80);
-OFFSET_ASSERT(fclFlagClearHost_tag, unk0, 0);
-OFFSET_ASSERT(fclFlagClearHost_tag, pRecord, 72);
+    u8 unk0[72]; ///< 0x0
+    fclFlagClearRecord *pRecord; ///< 0x48
+} fclFlagClearHost;
+SIZE_ASSERT(fclFlagClearHost, 80);
+OFFSET_ASSERT(fclFlagClearHost, unk0, 0);
+OFFSET_ASSERT(fclFlagClearHost, pRecord, 72);
 
-struct fclFlagClearRecord_tag
+/// Size 0x8F2.
+typedef struct fclFlagClearRecord_tag
 {
-    u8 unk0[2288];
-    s16 flags;
-};
-SIZE_ASSERT(fclFlagClearRecord_tag, 2290);
-OFFSET_ASSERT(fclFlagClearRecord_tag, unk0, 0);
-OFFSET_ASSERT(fclFlagClearRecord_tag, flags, 2288);
+    u8 unk0[2288]; ///< 0x0
+    s16 flags; ///< 0x8F0
+} fclFlagClearRecord;
+SIZE_ASSERT(fclFlagClearRecord, 2290);
+OFFSET_ASSERT(fclFlagClearRecord, unk0, 0);
+OFFSET_ASSERT(fclFlagClearRecord, flags, 2288);
 
-struct fclFlagSetHost_tag
+/// Size 0x50.
+typedef struct fclFlagSetHost_tag
 {
-    u8 unk0[72];
-    fclFlagSetRecord_tag *pRecord;
-};
-SIZE_ASSERT(fclFlagSetHost_tag, 80);
-OFFSET_ASSERT(fclFlagSetHost_tag, unk0, 0);
-OFFSET_ASSERT(fclFlagSetHost_tag, pRecord, 72);
+    u8 unk0[72]; ///< 0x0
+    fclFlagSetRecord *pRecord; ///< 0x48
+} fclFlagSetHost;
+SIZE_ASSERT(fclFlagSetHost, 80);
+OFFSET_ASSERT(fclFlagSetHost, unk0, 0);
+OFFSET_ASSERT(fclFlagSetHost, pRecord, 72);
 
-struct fclFlagSetRecord_tag
+/// Size 0x8F2.
+typedef struct fclFlagSetRecord_tag
 {
-    u8 unk0[2288];
-    s16 flags;
-};
-SIZE_ASSERT(fclFlagSetRecord_tag, 2290);
-OFFSET_ASSERT(fclFlagSetRecord_tag, unk0, 0);
-OFFSET_ASSERT(fclFlagSetRecord_tag, flags, 2288);
+    u8 unk0[2288]; ///< 0x0
+    s16 flags; ///< 0x8F0
+} fclFlagSetRecord;
+SIZE_ASSERT(fclFlagSetRecord, 2290);
+OFFSET_ASSERT(fclFlagSetRecord, unk0, 0);
+OFFSET_ASSERT(fclFlagSetRecord, flags, 2288);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbRootCheckSubTaskEnd(gfdTask_tag *a0);
-s64 fclCmbRootStart(gfdTask_tag *a0);
-s64 fclCmbRootMain(gfdTask_tag *a1, f32 a1_);
-s64 fclCmbRootGetBlinkColor(gfdTask_tag *a0);
+s64 fclCmbRootCheckSubTaskEnd(gfdTask *a0);
+s64 fclCmbRootStart(gfdTask *a0);
+s64 fclCmbRootMain(gfdTask *a1, f32 a1_);
+s64 fclCmbRootGetBlinkColor(gfdTask *a0);
 char fclCmbRootCheckEnd(void);
 s64 fclCmbRootGetDrawTarget(void);
-gfdTask_tag *fclCmbGetTaskChild(gfdTask_tag *a1, s32 a1_);
-s64 fclCmbTaskGetHandle(gfdTask_tag *a1, s32 a1_);
-fclCmbRootCombineData_tag *fclCmbRootGetCombineData(gfdTask_tag *a1);
-void fclWorkSetFlag(fclFlagSetHost_tag *a0);
-s64 fclWorkClearFlag(fclFlagClearHost_tag *a0);
-s64 fclTaskGetBlendColor(gfdTask_tag *result);
-s64 fclMenuHideResrc(gfdTask_tag *a0);
-s64 fclMenuShowResrc(gfdTask_tag *result);
-void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw_tag *a0, void *pUserData);
+gfdTask *fclCmbGetTaskChild(gfdTask *a1, s32 a1_);
+s64 fclCmbTaskGetHandle(gfdTask *a1, s32 a1_);
+fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1);
+void fclWorkSetFlag(fclFlagSetHost *a0);
+s64 fclWorkClearFlag(fclFlagClearHost *a0);
+s64 fclTaskGetBlendColor(gfdTask *result);
+s64 fclMenuHideResrc(gfdTask *a0);
+s64 fclMenuShowResrc(gfdTask *result);
+void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData);
 s64 fclCmbRootUpdateSoundLoad(void);
 #ifdef __cplusplus
 }

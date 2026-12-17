@@ -3,42 +3,45 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldEmyBaseSummonLife_tag
+/// Size 0x50.
+typedef struct fldEmyBaseSummonLife_tag
 {
-    u8 unk0[76];
-    f32 life;
-};
-SIZE_ASSERT(fldEmyBaseSummonLife_tag, 80);
-OFFSET_ASSERT(fldEmyBaseSummonLife_tag, unk0, 0);
-OFFSET_ASSERT(fldEmyBaseSummonLife_tag, life, 76);
+    u8 unk0[76]; ///< 0x0
+    f32 life; ///< 0x4C
+} fldEmyBaseSummonLife;
+SIZE_ASSERT(fldEmyBaseSummonLife, 80);
+OFFSET_ASSERT(fldEmyBaseSummonLife, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseSummonLife, life, 76);
 
-struct fldEmyBaseSummon_tag
+/// Size 0x5C.
+typedef struct fldEmyBaseSummon_tag
 {
-    u8 unk0[88];
-    s32 flags;
-};
-SIZE_ASSERT(fldEmyBaseSummon_tag, 92);
-OFFSET_ASSERT(fldEmyBaseSummon_tag, unk0, 0);
-OFFSET_ASSERT(fldEmyBaseSummon_tag, flags, 88);
+    u8 unk0[88]; ///< 0x0
+    s32 flags; ///< 0x58
+} fldEmyBaseSummon;
+SIZE_ASSERT(fldEmyBaseSummon, 92);
+OFFSET_ASSERT(fldEmyBaseSummon, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseSummon, flags, 88);
 
-struct fldEnemyWait_tag
+/// Size 0x98.
+typedef struct fldEnemyWait_tag
 {
-    u8 unk0[144];
-    s32 timerCount;
-    f32 timer;
-};
-SIZE_ASSERT(fldEnemyWait_tag, 152);
-OFFSET_ASSERT(fldEnemyWait_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyWait_tag, timerCount, 144);
-OFFSET_ASSERT(fldEnemyWait_tag, timer, 148);
+    u8 unk0[144]; ///< 0x0
+    s32 timerCount; ///< 0x90
+    f32 timer; ///< 0x94
+} fldEnemyWait;
+SIZE_ASSERT(fldEnemyWait, 152);
+OFFSET_ASSERT(fldEnemyWait, unk0, 0);
+OFFSET_ASSERT(fldEnemyWait, timerCount, 144);
+OFFSET_ASSERT(fldEnemyWait, timer, 148);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldDebugDungeonViewerShutdown(gfdTask_tag *id);
-void fldEmyBaseSetSummonFlag(fldEmyBaseSummon_tag *a0);
-s64 fldEmyBaseSetTimer(fldEnemyWait_tag *a0, f32 a1);
-s64 fldEmyBaseSetSummonLife(fldEmyBaseSummonLife_tag *a0, f32 a1);
+void fldDebugDungeonViewerShutdown(gfdTask *id);
+void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *a0);
+s64 fldEmyBaseSetTimer(fldEnemyWait *a0, f32 a1);
+s64 fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *a0, f32 a1);
 #ifdef __cplusplus
 }
 #endif

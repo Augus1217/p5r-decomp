@@ -3,190 +3,205 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
 struct sub_F2F9C0_ret_t
 {
-    u8 unk0[16];
-    s64 baseOffset;
+    u8 unk0[4]; ///< 0x0
+    s32 idxOffset; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    s64 baseOffset; ///< 0x10
 };
 SIZE_ASSERT(sub_F2F9C0_ret_t, 24);
 OFFSET_ASSERT(sub_F2F9C0_ret_t, unk0, 0);
+OFFSET_ASSERT(sub_F2F9C0_ret_t, idxOffset, 4);
+OFFSET_ASSERT(sub_F2F9C0_ret_t, unk8, 8);
 OFFSET_ASSERT(sub_F2F9C0_ret_t, baseOffset, 16);
 
-struct utlBufferSet_tag
+/// Size 0x38.
+typedef struct utlBufferSet_tag
 {
-    u8 unk0[16];
-    s64 pBufData;
-    s64 pBufTail;
-    s64 pBufHead;
-    s64 pBufWork;
-    s64 pBufSave;
-};
-SIZE_ASSERT(utlBufferSet_tag, 56);
-OFFSET_ASSERT(utlBufferSet_tag, unk0, 0);
-OFFSET_ASSERT(utlBufferSet_tag, pBufData, 16);
-OFFSET_ASSERT(utlBufferSet_tag, pBufTail, 24);
-OFFSET_ASSERT(utlBufferSet_tag, pBufHead, 32);
-OFFSET_ASSERT(utlBufferSet_tag, pBufWork, 40);
-OFFSET_ASSERT(utlBufferSet_tag, pBufSave, 48);
+    u8 unk0[16]; ///< 0x0
+    s64 pBufData; ///< 0x10
+    s64 pBufTail; ///< 0x18
+    s64 pBufHead; ///< 0x20
+    s64 pBufWork; ///< 0x28
+    s64 pBufSave; ///< 0x30
+} utlBufferSet;
+SIZE_ASSERT(utlBufferSet, 56);
+OFFSET_ASSERT(utlBufferSet, unk0, 0);
+OFFSET_ASSERT(utlBufferSet, pBufData, 16);
+OFFSET_ASSERT(utlBufferSet, pBufTail, 24);
+OFFSET_ASSERT(utlBufferSet, pBufHead, 32);
+OFFSET_ASSERT(utlBufferSet, pBufWork, 40);
+OFFSET_ASSERT(utlBufferSet, pBufSave, 48);
 
-struct utlSlotAnim_tag
+/// Size 0x68.
+typedef struct utlSlotAnim_tag
 {
-    s32 isActive;
-    s32 mode;
-    u8 unk8[4];
-    u8 isReady;
-    u8 unkd[3];
-    f32 delayTime;
-    u8 unk14[8];
-    f32 duration;
-    s64 pTarget;
-    s64 startScale;
-    u8 unk30[16];
-    s64 endScale;
-    s32 alpha;
-    s32 fromX;
-    s32 fromY;
-    s32 toX;
-    s32 toY;
-    s32 baseX;
-    s32 baseY;
-    u8 pad_64[4];
-};
-SIZE_ASSERT(utlSlotAnim_tag, 104);
-OFFSET_ASSERT(utlSlotAnim_tag, isActive, 0);
-OFFSET_ASSERT(utlSlotAnim_tag, mode, 4);
-OFFSET_ASSERT(utlSlotAnim_tag, unk8, 8);
-OFFSET_ASSERT(utlSlotAnim_tag, isReady, 12);
-OFFSET_ASSERT(utlSlotAnim_tag, unkd, 13);
-OFFSET_ASSERT(utlSlotAnim_tag, delayTime, 16);
-OFFSET_ASSERT(utlSlotAnim_tag, unk14, 20);
-OFFSET_ASSERT(utlSlotAnim_tag, duration, 28);
-OFFSET_ASSERT(utlSlotAnim_tag, pTarget, 32);
-OFFSET_ASSERT(utlSlotAnim_tag, startScale, 40);
-OFFSET_ASSERT(utlSlotAnim_tag, unk30, 48);
-OFFSET_ASSERT(utlSlotAnim_tag, endScale, 64);
-OFFSET_ASSERT(utlSlotAnim_tag, alpha, 72);
-OFFSET_ASSERT(utlSlotAnim_tag, fromX, 76);
-OFFSET_ASSERT(utlSlotAnim_tag, fromY, 80);
-OFFSET_ASSERT(utlSlotAnim_tag, toX, 84);
-OFFSET_ASSERT(utlSlotAnim_tag, toY, 88);
-OFFSET_ASSERT(utlSlotAnim_tag, baseX, 92);
-OFFSET_ASSERT(utlSlotAnim_tag, baseY, 96);
+    s32 isActive; ///< 0x0
+    s32 mode; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    u8 isReady; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    f32 delayTime; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 duration; ///< 0x1C
+    s64 pTarget; ///< 0x20
+    s64 startScale; ///< 0x28
+    s32 scale; ///< 0x30
+    f32 startX; ///< 0x34
+    f32 startY; ///< 0x38
+    f32 startZ; ///< 0x3C
+    s64 endScale; ///< 0x40
+    s32 alpha; ///< 0x48
+    s32 fromX; ///< 0x4C
+    s32 fromY; ///< 0x50
+    s32 toX; ///< 0x54
+    s32 toY; ///< 0x58
+    s32 baseX; ///< 0x5C
+    s32 baseY; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+} utlSlotAnim;
+SIZE_ASSERT(utlSlotAnim, 104);
+OFFSET_ASSERT(utlSlotAnim, isActive, 0);
+OFFSET_ASSERT(utlSlotAnim, mode, 4);
+OFFSET_ASSERT(utlSlotAnim, unk8, 8);
+OFFSET_ASSERT(utlSlotAnim, isReady, 12);
+OFFSET_ASSERT(utlSlotAnim, unkd, 13);
+OFFSET_ASSERT(utlSlotAnim, delayTime, 16);
+OFFSET_ASSERT(utlSlotAnim, unk14, 20);
+OFFSET_ASSERT(utlSlotAnim, duration, 28);
+OFFSET_ASSERT(utlSlotAnim, pTarget, 32);
+OFFSET_ASSERT(utlSlotAnim, startScale, 40);
+OFFSET_ASSERT(utlSlotAnim, scale, 48);
+OFFSET_ASSERT(utlSlotAnim, startX, 52);
+OFFSET_ASSERT(utlSlotAnim, startY, 56);
+OFFSET_ASSERT(utlSlotAnim, startZ, 60);
+OFFSET_ASSERT(utlSlotAnim, endScale, 64);
+OFFSET_ASSERT(utlSlotAnim, alpha, 72);
+OFFSET_ASSERT(utlSlotAnim, fromX, 76);
+OFFSET_ASSERT(utlSlotAnim, fromY, 80);
+OFFSET_ASSERT(utlSlotAnim, toX, 84);
+OFFSET_ASSERT(utlSlotAnim, toY, 88);
+OFFSET_ASSERT(utlSlotAnim, baseX, 92);
+OFFSET_ASSERT(utlSlotAnim, baseY, 96);
 
-struct utlSlotInit_tag
+/// Size 0x80.
+typedef struct utlSlotInit_tag
 {
-    s64 state;
-    s32 index;
-    u8 isActive;
-    u8 unkd[3];
-    s32 elapsed;
-    s32 frameNum;
-    s32 mode;
-    u8 pad_1c[4];
-    s64 scale;
-    s64 pivot;
-    s64 offset;
-    s64 speed;
-    s64 alpha;
-    s64 pSrc;
-    s32 unk4c;
-    s32 srcCount;
-    s32 unk54;
-    s32 srcSize;
-    s32 tag;
-    s32 isDirty;
-    u8 isClosed;
-    u8 unk65[3];
-    s32 isHidden;
-    u8 isDone;
-    u8 unk6d[3];
-    u8 pad_74[4];
-    s64 unk70;
-};
-SIZE_ASSERT(utlSlotInit_tag, 128);
-OFFSET_ASSERT(utlSlotInit_tag, state, 0);
-OFFSET_ASSERT(utlSlotInit_tag, index, 8);
-OFFSET_ASSERT(utlSlotInit_tag, isActive, 12);
-OFFSET_ASSERT(utlSlotInit_tag, unkd, 13);
-OFFSET_ASSERT(utlSlotInit_tag, elapsed, 16);
-OFFSET_ASSERT(utlSlotInit_tag, frameNum, 20);
-OFFSET_ASSERT(utlSlotInit_tag, mode, 24);
-OFFSET_ASSERT(utlSlotInit_tag, scale, 32);
-OFFSET_ASSERT(utlSlotInit_tag, pivot, 40);
-OFFSET_ASSERT(utlSlotInit_tag, offset, 48);
-OFFSET_ASSERT(utlSlotInit_tag, speed, 56);
-OFFSET_ASSERT(utlSlotInit_tag, alpha, 64);
-OFFSET_ASSERT(utlSlotInit_tag, pSrc, 72);
-OFFSET_ASSERT(utlSlotInit_tag, unk4c, 80);
-OFFSET_ASSERT(utlSlotInit_tag, srcCount, 84);
-OFFSET_ASSERT(utlSlotInit_tag, unk54, 88);
-OFFSET_ASSERT(utlSlotInit_tag, srcSize, 92);
-OFFSET_ASSERT(utlSlotInit_tag, tag, 96);
-OFFSET_ASSERT(utlSlotInit_tag, isDirty, 100);
-OFFSET_ASSERT(utlSlotInit_tag, isClosed, 104);
-OFFSET_ASSERT(utlSlotInit_tag, unk65, 105);
-OFFSET_ASSERT(utlSlotInit_tag, isHidden, 108);
-OFFSET_ASSERT(utlSlotInit_tag, isDone, 112);
-OFFSET_ASSERT(utlSlotInit_tag, unk6d, 113);
-OFFSET_ASSERT(utlSlotInit_tag, unk70, 120);
+    s64 state; ///< 0x0
+    s32 index; ///< 0x8
+    u8 isActive; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    s32 elapsed; ///< 0x10
+    s32 frameNum; ///< 0x14
+    s32 mode; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+    s64 scale; ///< 0x20
+    s64 pivot; ///< 0x28
+    s64 offset; ///< 0x30
+    s64 speed; ///< 0x38
+    s64 alpha; ///< 0x40
+    s64 pSrc; ///< 0x48
+    s32 unk4c; ///< 0x50
+    s32 srcCount; ///< 0x54
+    s32 unk54; ///< 0x58
+    s32 srcSize; ///< 0x5C
+    s32 tag; ///< 0x60
+    s32 isDirty; ///< 0x64
+    u8 isClosed; ///< 0x68
+    u8 unk65[3]; ///< 0x69
+    s32 isHidden; ///< 0x6C
+    u8 isDone; ///< 0x70
+    u8 unk6d[3]; ///< 0x71
+    u8 pad_74[4]; ///< 0x74
+    s64 unk70; ///< 0x78
+} utlSlotInit_t;
+SIZE_ASSERT(utlSlotInit_t, 128);
+OFFSET_ASSERT(utlSlotInit_t, state, 0);
+OFFSET_ASSERT(utlSlotInit_t, index, 8);
+OFFSET_ASSERT(utlSlotInit_t, isActive, 12);
+OFFSET_ASSERT(utlSlotInit_t, unkd, 13);
+OFFSET_ASSERT(utlSlotInit_t, elapsed, 16);
+OFFSET_ASSERT(utlSlotInit_t, frameNum, 20);
+OFFSET_ASSERT(utlSlotInit_t, mode, 24);
+OFFSET_ASSERT(utlSlotInit_t, scale, 32);
+OFFSET_ASSERT(utlSlotInit_t, pivot, 40);
+OFFSET_ASSERT(utlSlotInit_t, offset, 48);
+OFFSET_ASSERT(utlSlotInit_t, speed, 56);
+OFFSET_ASSERT(utlSlotInit_t, alpha, 64);
+OFFSET_ASSERT(utlSlotInit_t, pSrc, 72);
+OFFSET_ASSERT(utlSlotInit_t, unk4c, 80);
+OFFSET_ASSERT(utlSlotInit_t, srcCount, 84);
+OFFSET_ASSERT(utlSlotInit_t, unk54, 88);
+OFFSET_ASSERT(utlSlotInit_t, srcSize, 92);
+OFFSET_ASSERT(utlSlotInit_t, tag, 96);
+OFFSET_ASSERT(utlSlotInit_t, isDirty, 100);
+OFFSET_ASSERT(utlSlotInit_t, isClosed, 104);
+OFFSET_ASSERT(utlSlotInit_t, unk65, 105);
+OFFSET_ASSERT(utlSlotInit_t, isHidden, 108);
+OFFSET_ASSERT(utlSlotInit_t, isDone, 112);
+OFFSET_ASSERT(utlSlotInit_t, unk6d, 113);
+OFFSET_ASSERT(utlSlotInit_t, unk70, 120);
 
-struct utlSlotPose_tag
+/// Size 0x68.
+typedef struct utlSlotPose_tag
 {
-    s32 isActive;
-    s32 mode;
-    u8 unk8[4];
-    u8 isReady;
-    u8 unkd[3];
-    f32 delayTime;
-    u8 unk14[8];
-    f32 duration;
-    s64 pTarget;
-    f32 startX;
-    f32 startY;
-    f32 startZ;
-    u8 pad_34[4];
-    s64 rot;
-    s64 scale;
-    s64 fromX;
-    s32 fromY;
-    s32 toX;
-    s32 toY;
-    s32 baseX;
-    s32 baseY;
-    s32 unk60;
-};
-SIZE_ASSERT(utlSlotPose_tag, 104);
-OFFSET_ASSERT(utlSlotPose_tag, isActive, 0);
-OFFSET_ASSERT(utlSlotPose_tag, mode, 4);
-OFFSET_ASSERT(utlSlotPose_tag, unk8, 8);
-OFFSET_ASSERT(utlSlotPose_tag, isReady, 12);
-OFFSET_ASSERT(utlSlotPose_tag, unkd, 13);
-OFFSET_ASSERT(utlSlotPose_tag, delayTime, 16);
-OFFSET_ASSERT(utlSlotPose_tag, unk14, 20);
-OFFSET_ASSERT(utlSlotPose_tag, duration, 28);
-OFFSET_ASSERT(utlSlotPose_tag, pTarget, 32);
-OFFSET_ASSERT(utlSlotPose_tag, startX, 40);
-OFFSET_ASSERT(utlSlotPose_tag, startY, 44);
-OFFSET_ASSERT(utlSlotPose_tag, startZ, 48);
-OFFSET_ASSERT(utlSlotPose_tag, rot, 56);
-OFFSET_ASSERT(utlSlotPose_tag, scale, 64);
-OFFSET_ASSERT(utlSlotPose_tag, fromX, 72);
-OFFSET_ASSERT(utlSlotPose_tag, fromY, 80);
-OFFSET_ASSERT(utlSlotPose_tag, toX, 84);
-OFFSET_ASSERT(utlSlotPose_tag, toY, 88);
-OFFSET_ASSERT(utlSlotPose_tag, baseX, 92);
-OFFSET_ASSERT(utlSlotPose_tag, baseY, 96);
-OFFSET_ASSERT(utlSlotPose_tag, unk60, 100);
+    s32 isActive; ///< 0x0
+    s32 mode; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    u8 isReady; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    f32 delayTime; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 duration; ///< 0x1C
+    s64 pTarget; ///< 0x20
+    f32 startX; ///< 0x28
+    f32 startY; ///< 0x2C
+    f32 startZ; ///< 0x30
+    u8 pad_34[4]; ///< 0x34
+    s64 rot; ///< 0x38
+    s64 scale; ///< 0x40
+    s64 fromX; ///< 0x48
+    s32 fromY; ///< 0x50
+    s32 toX; ///< 0x54
+    s32 toY; ///< 0x58
+    s32 baseX; ///< 0x5C
+    s32 baseY; ///< 0x60
+    s32 unk60; ///< 0x64
+} utlSlotPose;
+SIZE_ASSERT(utlSlotPose, 104);
+OFFSET_ASSERT(utlSlotPose, isActive, 0);
+OFFSET_ASSERT(utlSlotPose, mode, 4);
+OFFSET_ASSERT(utlSlotPose, unk8, 8);
+OFFSET_ASSERT(utlSlotPose, isReady, 12);
+OFFSET_ASSERT(utlSlotPose, unkd, 13);
+OFFSET_ASSERT(utlSlotPose, delayTime, 16);
+OFFSET_ASSERT(utlSlotPose, unk14, 20);
+OFFSET_ASSERT(utlSlotPose, duration, 28);
+OFFSET_ASSERT(utlSlotPose, pTarget, 32);
+OFFSET_ASSERT(utlSlotPose, startX, 40);
+OFFSET_ASSERT(utlSlotPose, startY, 44);
+OFFSET_ASSERT(utlSlotPose, startZ, 48);
+OFFSET_ASSERT(utlSlotPose, rot, 56);
+OFFSET_ASSERT(utlSlotPose, scale, 64);
+OFFSET_ASSERT(utlSlotPose, fromX, 72);
+OFFSET_ASSERT(utlSlotPose, fromY, 80);
+OFFSET_ASSERT(utlSlotPose, toX, 84);
+OFFSET_ASSERT(utlSlotPose, toY, 88);
+OFFSET_ASSERT(utlSlotPose, baseX, 92);
+OFFSET_ASSERT(utlSlotPose, baseY, 96);
+OFFSET_ASSERT(utlSlotPose, unk60, 100);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 sub_F2F9C0_ret_t *utlSlotWorkCreate(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 utlFreeBuffers(utlBufferSet_tag *a0);
-void utlSlotInit(utlSlotInit_tag *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, char a6);
-void utlSlotAnimInit(utlSlotAnim_tag *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
-void utlSlotPoseInit(utlSlotPose_tag *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
-void utlSlotAnimInitEx(utlSlotAnim_tag *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
+s64 utlFreeBuffers(utlBufferSet *a0);
+void utlSlotInit(utlSlotInit_t *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, char a6);
+void utlSlotAnimInit(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
+void utlSlotPoseInit(utlSlotPose *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
+void utlSlotAnimInitEx(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
 #ifdef __cplusplus
 }
 #endif

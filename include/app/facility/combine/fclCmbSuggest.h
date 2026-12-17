@@ -3,152 +3,157 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclCmbListAllocNode_tag
+/// Size 0x18.
+typedef struct fclCmbListAllocNode_tag
 {
-    u8 unk0[16];
-    s64 pAllocFn;
-};
-SIZE_ASSERT(fclCmbListAllocNode_tag, 24);
-OFFSET_ASSERT(fclCmbListAllocNode_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListAllocNode_tag, pAllocFn, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pAllocFn; ///< 0x10
+} fclCmbListAllocNode;
+SIZE_ASSERT(fclCmbListAllocNode, 24);
+OFFSET_ASSERT(fclCmbListAllocNode, unk0, 0);
+OFFSET_ASSERT(fclCmbListAllocNode, pAllocFn, 16);
 
-struct fclCmbListAllocator_tag
+/// Size 0x8.
+typedef struct fclCmbListAllocator_tag
 {
-    fclCmbListAllocNode_tag *pNode;
-};
-SIZE_ASSERT(fclCmbListAllocator_tag, 8);
-OFFSET_ASSERT(fclCmbListAllocator_tag, pNode, 0);
+    fclCmbListAllocNode *pNode; ///< 0x0
+} fclCmbListAllocator;
+SIZE_ASSERT(fclCmbListAllocator, 8);
+OFFSET_ASSERT(fclCmbListAllocator, pNode, 0);
 
-struct fclCmbListFrameRef_tag
+/// Size 0x11.
+typedef struct fclCmbListFrameRef_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fclCmbListFrameRef_tag, 17);
-OFFSET_ASSERT(fclCmbListFrameRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListFrameRef_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fclCmbListFrameRef;
+SIZE_ASSERT(fclCmbListFrameRef, 17);
+OFFSET_ASSERT(fclCmbListFrameRef, unk0, 0);
+OFFSET_ASSERT(fclCmbListFrameRef, unk10, 16);
 
-struct fclCmbListItemRef_tag
+/// Size 0x11.
+typedef struct fclCmbListItemRef_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fclCmbListItemRef_tag, 17);
-OFFSET_ASSERT(fclCmbListItemRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListItemRef_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fclCmbListItemRef;
+SIZE_ASSERT(fclCmbListItemRef, 17);
+OFFSET_ASSERT(fclCmbListItemRef, unk0, 0);
+OFFSET_ASSERT(fclCmbListItemRef, unk10, 16);
 
-struct fclCmbListView_tag
+/// Size 0x38.
+typedef struct fclCmbListView_tag
 {
-    u8 unk0[8];
-    fclCmbListAllocator_tag *pAllocator;
-    s64 pRefCounted;
-    fclCmbListItemRef_tag *pItemRef;
-    u8 unk20[16];
-    fclCmbListFrameRef_tag *pFrameRef;
-};
-SIZE_ASSERT(fclCmbListView_tag, 56);
-OFFSET_ASSERT(fclCmbListView_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbListView_tag, pAllocator, 8);
-OFFSET_ASSERT(fclCmbListView_tag, pRefCounted, 16);
-OFFSET_ASSERT(fclCmbListView_tag, pItemRef, 24);
-OFFSET_ASSERT(fclCmbListView_tag, unk20, 32);
-OFFSET_ASSERT(fclCmbListView_tag, pFrameRef, 48);
+    s64 pVtable; ///< 0x0
+    fclCmbListAllocator *pAllocator; ///< 0x8
+    s64 pRefCounted; ///< 0x10
+    fclCmbListItemRef *pItemRef; ///< 0x18
+    utlRefCounted2 *pSharedRef; ///< 0x20
+    utlRefCounted2 *pSharedSub; ///< 0x28
+    fclCmbListFrameRef *pFrameRef; ///< 0x30
+} fclCmbListView;
+SIZE_ASSERT(fclCmbListView, 56);
+OFFSET_ASSERT(fclCmbListView, pVtable, 0);
+OFFSET_ASSERT(fclCmbListView, pAllocator, 8);
+OFFSET_ASSERT(fclCmbListView, pRefCounted, 16);
+OFFSET_ASSERT(fclCmbListView, pItemRef, 24);
+OFFSET_ASSERT(fclCmbListView, pSharedRef, 32);
+OFFSET_ASSERT(fclCmbListView, pSharedSub, 40);
+OFFSET_ASSERT(fclCmbListView, pFrameRef, 48);
 
-struct fclCmbTabAllocNode_tag
+/// Size 0x18.
+typedef struct fclCmbTabAllocNode_tag
 {
-    u8 unk0[16];
-    s64 pAllocFunc;
-};
-SIZE_ASSERT(fclCmbTabAllocNode_tag, 24);
-OFFSET_ASSERT(fclCmbTabAllocNode_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTabAllocNode_tag, pAllocFunc, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pAllocFunc; ///< 0x10
+} fclCmbTabAllocNode;
+SIZE_ASSERT(fclCmbTabAllocNode, 24);
+OFFSET_ASSERT(fclCmbTabAllocNode, unk0, 0);
+OFFSET_ASSERT(fclCmbTabAllocNode, pAllocFunc, 16);
 
-struct fclCmbTabAllocator_tag
+/// Size 0x8.
+typedef struct fclCmbTabAllocator_tag
 {
-    fclCmbTabAllocNode_tag *pNode;
-};
-SIZE_ASSERT(fclCmbTabAllocator_tag, 8);
-OFFSET_ASSERT(fclCmbTabAllocator_tag, pNode, 0);
+    fclCmbTabAllocNode *pNode; ///< 0x0
+} fclCmbTabAllocator;
+SIZE_ASSERT(fclCmbTabAllocator, 8);
+OFFSET_ASSERT(fclCmbTabAllocator, pNode, 0);
 
-struct fclCmbTabItemRef_tag
+/// Size 0x11.
+typedef struct fclCmbTabItemRef_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fclCmbTabItemRef_tag, 17);
-OFFSET_ASSERT(fclCmbTabItemRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTabItemRef_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fclCmbTabItemRef;
+SIZE_ASSERT(fclCmbTabItemRef, 17);
+OFFSET_ASSERT(fclCmbTabItemRef, unk0, 0);
+OFFSET_ASSERT(fclCmbTabItemRef, unk10, 16);
 
-struct fclCmbTabView_tag
+/// Size 0x30.
+typedef struct fclCmbTabView_tag
 {
-    u8 unk0[8];
-    fclCmbTabAllocator_tag *pAllocator;
-    u8 unk10[16];
-    s64 pRefObj;
-    fclCmbTabItemRef_tag *pItemRef;
-};
-SIZE_ASSERT(fclCmbTabView_tag, 48);
-OFFSET_ASSERT(fclCmbTabView_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTabView_tag, pAllocator, 8);
-OFFSET_ASSERT(fclCmbTabView_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbTabView_tag, pRefObj, 32);
-OFFSET_ASSERT(fclCmbTabView_tag, pItemRef, 40);
+    u8 unk0[8]; ///< 0x0
+    fclCmbTabAllocator *pAllocator; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    s64 pRefObj; ///< 0x20
+    fclCmbTabItemRef *pItemRef; ///< 0x28
+} fclCmbTabView;
+SIZE_ASSERT(fclCmbTabView, 48);
+OFFSET_ASSERT(fclCmbTabView, unk0, 0);
+OFFSET_ASSERT(fclCmbTabView, pAllocator, 8);
+OFFSET_ASSERT(fclCmbTabView, unk10, 16);
+OFFSET_ASSERT(fclCmbTabView, pRefObj, 32);
+OFFSET_ASSERT(fclCmbTabView, pItemRef, 40);
 
-struct fclCombineSuggestContext_tag
+/// Size 0x10.
+typedef struct fclCombineSuggestContext_tag
 {
-    s64 pOwner;
-    s64 pEntry;
-};
-SIZE_ASSERT(fclCombineSuggestContext_tag, 16);
-OFFSET_ASSERT(fclCombineSuggestContext_tag, pOwner, 0);
-OFFSET_ASSERT(fclCombineSuggestContext_tag, pEntry, 8);
+    s64 pOwner; ///< 0x0
+    s64 pEntry; ///< 0x8
+} fclCombineSuggestContext;
+SIZE_ASSERT(fclCombineSuggestContext, 16);
+OFFSET_ASSERT(fclCombineSuggestContext, pOwner, 0);
+OFFSET_ASSERT(fclCombineSuggestContext, pEntry, 8);
 
-struct fclCombineSuggestEntry_tag
+/// Size 0x94.
+typedef struct fclCombineSuggestEntry_tag
 {
-    u8 unk0[144];
-    s32 bonusExp;
-};
-SIZE_ASSERT(fclCombineSuggestEntry_tag, 148);
-OFFSET_ASSERT(fclCombineSuggestEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclCombineSuggestEntry_tag, bonusExp, 144);
+    u8 unk0[144]; ///< 0x0
+    s32 bonusExp; ///< 0x90
+} fclCombineSuggestEntry;
+SIZE_ASSERT(fclCombineSuggestEntry, 148);
+OFFSET_ASSERT(fclCombineSuggestEntry, unk0, 0);
+OFFSET_ASSERT(fclCombineSuggestEntry, bonusExp, 144);
 
-struct fclCombineSuggestSlot_tag
+/// Size 0x18.
+typedef struct fclCombineSuggestSlot_tag
 {
-    s32 slotIndex;
-    u8 unk4[4];
-    s64 pEntry;
-    s64 pFormat;
-};
-SIZE_ASSERT(fclCombineSuggestSlot_tag, 24);
-OFFSET_ASSERT(fclCombineSuggestSlot_tag, slotIndex, 0);
-OFFSET_ASSERT(fclCombineSuggestSlot_tag, unk4, 4);
-OFFSET_ASSERT(fclCombineSuggestSlot_tag, pEntry, 8);
-OFFSET_ASSERT(fclCombineSuggestSlot_tag, pFormat, 16);
+    s32 slotIndex; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pEntry; ///< 0x8
+    s64 pFormat; ///< 0x10
+} fclCombineSuggestSlot;
+SIZE_ASSERT(fclCombineSuggestSlot, 24);
+OFFSET_ASSERT(fclCombineSuggestSlot, slotIndex, 0);
+OFFSET_ASSERT(fclCombineSuggestSlot, unk4, 4);
+OFFSET_ASSERT(fclCombineSuggestSlot, pEntry, 8);
+OFFSET_ASSERT(fclCombineSuggestSlot, pFormat, 16);
 
 #ifdef __cplusplus
-struct fclMainTypeSet
+/// Size 0x38.
+class fclMainTypeSet
 {
-    fclMainTypeSetTarget_tag *m_pTarget;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
-    s64 pRefD;
-    s64 pRefE;
+public:
+    fclMainTypeSetTarget *m_pTarget; ///< 0x8
+    s64 pRefA; ///< 0x10
+    s64 pRefB; ///< 0x18
+    s64 pRefC; ///< 0x20
+    s64 pRefD; ///< 0x28
+    s64 pRefE; ///< 0x30
+
     virtual ~fclMainTypeSet();
     virtual s64 GetInfo();
 };
-#else
-struct fclMainTypeSet
-{
-    fclMainTypeSet_vtbl *__vftable;
-    fclMainTypeSetTarget_tag *m_pTarget;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
-    s64 pRefD;
-    s64 pRefE;
-};
-#endif
 SIZE_ASSERT(fclMainTypeSet, 56);
 OFFSET_ASSERT(fclMainTypeSet, m_pTarget, 8);
 OFFSET_ASSERT(fclMainTypeSet, pRefA, 16);
@@ -156,43 +161,35 @@ OFFSET_ASSERT(fclMainTypeSet, pRefB, 24);
 OFFSET_ASSERT(fclMainTypeSet, pRefC, 32);
 OFFSET_ASSERT(fclMainTypeSet, pRefD, 40);
 OFFSET_ASSERT(fclMainTypeSet, pRefE, 48);
+#endif
 
-struct fclMainTypeSetLink_tag
+/// Size 0x20.
+typedef struct fclMainTypeSetLink_tag
 {
-    u8 unk0[24];
-    s64 pfnHandler;
-};
-SIZE_ASSERT(fclMainTypeSetLink_tag, 32);
-OFFSET_ASSERT(fclMainTypeSetLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMainTypeSetLink_tag, pfnHandler, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pfnHandler; ///< 0x18
+} fclMainTypeSetLink;
+SIZE_ASSERT(fclMainTypeSetLink, 32);
+OFFSET_ASSERT(fclMainTypeSetLink, unk0, 0);
+OFFSET_ASSERT(fclMainTypeSetLink, pfnHandler, 24);
 
-struct fclMainTypeSetTarget_tag
+/// Size 0x8.
+typedef struct fclMainTypeSetTarget_tag
 {
-    fclMainTypeSetLink_tag *pLink;
-};
-SIZE_ASSERT(fclMainTypeSetTarget_tag, 8);
-OFFSET_ASSERT(fclMainTypeSetTarget_tag, pLink, 0);
-
-struct fclMainTypeSet_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-};
-SIZE_ASSERT(fclMainTypeSet_vtbl, 24);
-OFFSET_ASSERT(fclMainTypeSet_vtbl, dtor, 0);
-OFFSET_ASSERT(fclMainTypeSet_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fclMainTypeSet_vtbl, GetInfo, 16);
+    fclMainTypeSetLink *pLink; ///< 0x0
+} fclMainTypeSetTarget;
+SIZE_ASSERT(fclMainTypeSetTarget, 8);
+OFFSET_ASSERT(fclMainTypeSetTarget, pLink, 0);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbSuggestListUpdate(datPersonaWork_tag *a0);
-s64 fclCmbRootEnter(fclCmbSuggestClearWork_tag *a0);
-void fclCmbSuggestSelectRandom(fclCmbSuggestParam_tag *a0);
-s64 fclCombineSuggestUpdate(fclCombineSuggestEntry_tag *a0, fclCombineSuggestSlot_tag *a1, fclCombineSuggestContext_tag *a2);
-void fclCmbListViewCreate(fclCmbListView_tag *a0, s16 a1);
-void fclCmbTabViewCreate(fclCmbTabView_tag *a0);
+s64 fclCmbSuggestListUpdate(datPersonaWork *a0);
+s64 fclCmbRootEnter(fclCmbSuggestClearWork *a0);
+void fclCmbSuggestSelectRandom(fclCmbSuggestParam *a0);
+s64 fclCombineSuggestUpdate(fclCombineSuggestEntry *a0, fclCombineSuggestSlot *a1, fclCombineSuggestContext *a2);
+void fclCmbListViewCreate(fclCmbListView *a0, s16 a1);
+void fclCmbTabViewCreate(fclCmbTabView *a0);
 #ifdef __cplusplus
 }
 #endif

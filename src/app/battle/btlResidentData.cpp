@@ -10,7 +10,7 @@ INCLUDE_ASM(_ZN3btl12ResidentDataC1Ev); // void btl::ResidentData::ResidentData(
 INCLUDE_ASM(_ZN3btl12ResidentDataD1Ev); // void btl::ResidentData::~ResidentData(btl::ResidentData *this)
 INCLUDE_ASM(_ZN3btl12ResidentDataD0Ev); // __int64 btl::ResidentData::~ResidentData(__int64 a1)
 INCLUDE_ASM(btlResidentDataCreateEncountEffects); // void btlResidentDataCreateEncountEffects()
-INCLUDE_ASM(btlResidentDataCreateReinforcementEffects); // void btlResidentDataCreateReinforcementEffects(void *a1, char bFlag)
+INCLUDE_ASM(btlResidentDataCreateReinforcementEffects); // void __usercall btlResidentDataCreateReinforcementEffects(char bFlag)
 INCLUDE_ASM(btlResidentDataIsReadyEncountEffect); // bool btlResidentDataIsReadyEncountEffect()
 INCLUDE_ASM(btlResidentDataReleaseEncountEffectsA); // __int64 btlResidentDataReleaseEncountEffectsA()
 INCLUDE_ASM(btlResidentDataReleaseEncountEffects); // __int64 btlResidentDataReleaseEncountEffects()

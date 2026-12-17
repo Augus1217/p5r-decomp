@@ -3,18 +3,19 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x20.
 struct curl_llist
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
+    s64 head; ///< 0x0
+    s64 tail; ///< 0x8
+    s64 dtor; ///< 0x10
+    s64 size; ///< 0x18
 };
 SIZE_ASSERT(curl_llist, 32);
-OFFSET_ASSERT(curl_llist, m_unk0, 0);
-OFFSET_ASSERT(curl_llist, m_unk8, 8);
-OFFSET_ASSERT(curl_llist, m_unk10, 16);
-OFFSET_ASSERT(curl_llist, m_unk18, 24);
+OFFSET_ASSERT(curl_llist, head, 0);
+OFFSET_ASSERT(curl_llist, tail, 8);
+OFFSET_ASSERT(curl_llist, dtor, 16);
+OFFSET_ASSERT(curl_llist, size, 24);
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,7 +46,7 @@ void Curl_multi_closed(Curl_easy *a0, s32 a1);
 s32 curl_multi_setopt(Curl_multi *a0, s32 a1, ...);
 s32 curl_multi_timeout(Curl_multi *a0, s64 *a1);
 curl_llist *Curl_expire_remove_id(curl_llist *multi, s32 id);
-curl_llist *j_curl_1136688(curl_llist *multi, s32 id);
+curl_llist *j_Curl_expire_remove_id(curl_llist *multi, s32 id);
 u64 Curl_multi_max_host_connections(Curl_multi *a0);
 s64 Curl_connGetEasy(s64 conn);
 s64 Curl_multi_content_length_penalty_size(Curl_multi *a0);

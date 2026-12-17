@@ -4,120 +4,109 @@
 #include "forward.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btBoxBoxDetector.h"
 
-struct SphereTriangleDetector
+class SphereTriangleDetector
 {
+public:
     // layout unknown: no IDB struct
-    s64 getClosestPoints(btDiscreteCollisionDetectorInterface_ClosestPointInput const&a0, btDiscreteCollisionDetectorInterface_Result&a1, btIDebugDraw*a2, bool a3);
+    s64 getClosestPoints(btDiscreteCollisionDetectorInterface::ClosestPointInput const&a0, btDiscreteCollisionDetectorInterface::Result &a1, btIDebugDraw *a2, bool a3);
     ~SphereTriangleDetector();
 };
 
-struct bulletBoxCorners_tag
+/// Size 0x80.
+typedef struct bulletBoxCorners_tag
 {
-    u8 unk0[4];
-    f32 cornerAy;
-    f32 cornerAz;
-    u8 unkc[4];
-    f32 cornerBx;
-    f32 cornerBy;
-    f32 cornerBz;
-    u8 unk1c[4];
-    f32 cornerCx;
-    f32 cornerCy;
-    f32 cornerCz;
-    u8 unk2c[4];
-    f32 cornerDx;
-    f32 cornerDy;
-    f32 cornerDz;
-    u8 unk3c[4];
-    f32 cornerEx;
-    f32 cornerEy;
-    f32 cornerEz;
-    u8 unk4c[4];
-    f32 cornerFx;
-    f32 cornerFy;
-    f32 cornerFz;
-    u8 unk5c[4];
-    f32 cornerGx;
-    f32 cornerGy;
-    f32 cornerGz;
-    u8 unk6c[4];
-    f32 cornerHx;
-    f32 cornerHy;
-    f32 cornerHz;
-    u8 unk7c[4];
-};
-SIZE_ASSERT(bulletBoxCorners_tag, 128);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk0, 0);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerAy, 4);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerAz, 8);
-OFFSET_ASSERT(bulletBoxCorners_tag, unkc, 12);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerBx, 16);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerBy, 20);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerBz, 24);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk1c, 28);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerCx, 32);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerCy, 36);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerCz, 40);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk2c, 44);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerDx, 48);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerDy, 52);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerDz, 56);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk3c, 60);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerEx, 64);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerEy, 68);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerEz, 72);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk4c, 76);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerFx, 80);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerFy, 84);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerFz, 88);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk5c, 92);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerGx, 96);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerGy, 100);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerGz, 104);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk6c, 108);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerHx, 112);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerHy, 116);
-OFFSET_ASSERT(bulletBoxCorners_tag, cornerHz, 120);
-OFFSET_ASSERT(bulletBoxCorners_tag, unk7c, 124);
+    f32 cornerAx; ///< 0x0
+    f32 cornerAy; ///< 0x4
+    f32 cornerAz; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 cornerBx; ///< 0x10
+    f32 cornerBy; ///< 0x14
+    f32 cornerBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 cornerCx; ///< 0x20
+    f32 cornerCy; ///< 0x24
+    f32 cornerCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 cornerDx; ///< 0x30
+    f32 cornerDy; ///< 0x34
+    f32 cornerDz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 cornerEx; ///< 0x40
+    f32 cornerEy; ///< 0x44
+    f32 cornerEz; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 cornerFx; ///< 0x50
+    f32 cornerFy; ///< 0x54
+    f32 cornerFz; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    f32 cornerGx; ///< 0x60
+    f32 cornerGy; ///< 0x64
+    f32 cornerGz; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 cornerHx; ///< 0x70
+    f32 cornerHy; ///< 0x74
+    f32 cornerHz; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+} bulletBoxCorners;
+SIZE_ASSERT(bulletBoxCorners, 128);
+OFFSET_ASSERT(bulletBoxCorners, cornerAx, 0);
+OFFSET_ASSERT(bulletBoxCorners, cornerAy, 4);
+OFFSET_ASSERT(bulletBoxCorners, cornerAz, 8);
+OFFSET_ASSERT(bulletBoxCorners, unkc, 12);
+OFFSET_ASSERT(bulletBoxCorners, cornerBx, 16);
+OFFSET_ASSERT(bulletBoxCorners, cornerBy, 20);
+OFFSET_ASSERT(bulletBoxCorners, cornerBz, 24);
+OFFSET_ASSERT(bulletBoxCorners, unk1c, 28);
+OFFSET_ASSERT(bulletBoxCorners, cornerCx, 32);
+OFFSET_ASSERT(bulletBoxCorners, cornerCy, 36);
+OFFSET_ASSERT(bulletBoxCorners, cornerCz, 40);
+OFFSET_ASSERT(bulletBoxCorners, unk2c, 44);
+OFFSET_ASSERT(bulletBoxCorners, cornerDx, 48);
+OFFSET_ASSERT(bulletBoxCorners, cornerDy, 52);
+OFFSET_ASSERT(bulletBoxCorners, cornerDz, 56);
+OFFSET_ASSERT(bulletBoxCorners, unk3c, 60);
+OFFSET_ASSERT(bulletBoxCorners, cornerEx, 64);
+OFFSET_ASSERT(bulletBoxCorners, cornerEy, 68);
+OFFSET_ASSERT(bulletBoxCorners, cornerEz, 72);
+OFFSET_ASSERT(bulletBoxCorners, unk4c, 76);
+OFFSET_ASSERT(bulletBoxCorners, cornerFx, 80);
+OFFSET_ASSERT(bulletBoxCorners, cornerFy, 84);
+OFFSET_ASSERT(bulletBoxCorners, cornerFz, 88);
+OFFSET_ASSERT(bulletBoxCorners, unk5c, 92);
+OFFSET_ASSERT(bulletBoxCorners, cornerGx, 96);
+OFFSET_ASSERT(bulletBoxCorners, cornerGy, 100);
+OFFSET_ASSERT(bulletBoxCorners, cornerGz, 104);
+OFFSET_ASSERT(bulletBoxCorners, unk6c, 108);
+OFFSET_ASSERT(bulletBoxCorners, cornerHx, 112);
+OFFSET_ASSERT(bulletBoxCorners, cornerHy, 116);
+OFFSET_ASSERT(bulletBoxCorners, cornerHz, 120);
+OFFSET_ASSERT(bulletBoxCorners, unk7c, 124);
 
-struct bulletCornerSource_tag
+/// Size 0x8.
+typedef struct bulletCornerSource_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(bulletCornerSource_tag, 8);
-OFFSET_ASSERT(bulletCornerSource_tag, pVtbl, 0);
+    s64 pVtbl; ///< 0x0
+} bulletCornerSource;
+SIZE_ASSERT(bulletCornerSource, 8);
+OFFSET_ASSERT(bulletCornerSource, pVtbl, 0);
 
-struct bulletHandlePairTest_fields
+/// Size 0x20.
+class bulletHandlePairTest
 {
-    u8 m_unk8[16];
-    f32 m_Time;
-    u8 m_unk1c[4];
-};
-SIZE_ASSERT(bulletHandlePairTest_fields, 24);
-OFFSET_ASSERT(bulletHandlePairTest_fields, m_unk8, 0);
-OFFSET_ASSERT(bulletHandlePairTest_fields, m_Time, 16);
-OFFSET_ASSERT(bulletHandlePairTest_fields, m_unk1c, 20);
+public:
+    u8 m_unk8[16]; ///< 0x8
+    f32 m_Time; ///< 0x18
+    u8 m_unk1c[4]; ///< 0x1C
 
-struct bulletHandlePairTest
-{
-    bulletHandlePairTest_fields fields;
     virtual ~bulletHandlePairTest();
+    virtual s64 getClosestPoints(s64 a0, s64 a1, char a2);
 };
 SIZE_ASSERT(bulletHandlePairTest, 32);
-OFFSET_ASSERT(bulletHandlePairTest, fields, 8);
-
-struct bulletHandlePairTest_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*vf2)(f32 *, s64, s64, char);
-};
-SIZE_ASSERT(bulletHandlePairTest_vtbl, 24);
-OFFSET_ASSERT(bulletHandlePairTest_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletHandlePairTest_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletHandlePairTest_vtbl, vf2, 16);
+OFFSET_ASSERT(bulletHandlePairTest, m_unk8, 8);
+OFFSET_ASSERT(bulletHandlePairTest, m_Time, 24);
+OFFSET_ASSERT(bulletHandlePairTest, m_unk1c, 28);
 
 extern "C" {
-s64 bulletSphereTriangleCollide(hh_needle_HandlePair *a0, f32 *a1, bulletVector4_tag *a2, bulletVector4_tag *a3, f32 *a4, u32 *a5, f32 a6);
-s64 bulletTriangleContainsPoint(s64 a1, bulletTriangleVerts_tag *tri, gameVec3Ref_tag *normal, gameVec3Ref_tag *point);
+s64 bulletSphereTriangleCollide(hh::needle::HandlePair *a0, f32 *a1, bulletVector4 *a2, bulletVector4 *a3, f32 *a4, u32 *a5, f32 a6);
+s64 bulletTriangleContainsPoint(s64 a1, bulletTriangleVerts *tri, gameVec3Ref *normal, gameVec3Ref *point);
 }

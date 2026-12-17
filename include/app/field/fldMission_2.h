@@ -3,323 +3,394 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldAnimWork_tag
+/// Size 0x10.
+typedef struct fldAnimWork_tag
 {
-    u8 unk0[12];
-    s32 flags;
-};
-SIZE_ASSERT(fldAnimWork_tag, 16);
-OFFSET_ASSERT(fldAnimWork_tag, unk0, 0);
-OFFSET_ASSERT(fldAnimWork_tag, flags, 12);
+    u8 unk0[12]; ///< 0x0
+    s32 flags; ///< 0xC
+} fldAnimWork;
+SIZE_ASSERT(fldAnimWork, 16);
+OFFSET_ASSERT(fldAnimWork, unk0, 0);
+OFFSET_ASSERT(fldAnimWork, flags, 12);
 
-struct fldMissionListAddView_tag
+/// Size 0x748.
+typedef struct fldMissionListAddView_tag
 {
-    u8 unk0[8];
-    s32 mode;
-    u8 flags;
-    u8 unkd[59];
-    s64 pMissionData;
-    u8 unk50[376];
-    s32 entryFlagsFirst;
-    s32 entryIdFirst;
-    u8 unk1d0[272];
-    s32 entryFlagsSecond;
-    s32 entryIdSecond;
-    u8 unk2e8[272];
-    s32 entryFlagsThird;
-    s32 entryIdThird;
-    u8 unk400[272];
-    s32 entryFlagsFourth;
-    s32 entryIdFourth;
-    u8 unk518[272];
-    s32 entryFlagsFifth;
-    s32 entryIdFifth;
-    u8 unk630[272];
-    s32 entryFlagsSixth;
-    s32 entryIdSixth;
-};
-SIZE_ASSERT(fldMissionListAddView_tag, 1864);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionListAddView_tag, mode, 8);
-OFFSET_ASSERT(fldMissionListAddView_tag, flags, 12);
-OFFSET_ASSERT(fldMissionListAddView_tag, unkd, 13);
-OFFSET_ASSERT(fldMissionListAddView_tag, pMissionData, 72);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk50, 80);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsFirst, 456);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdFirst, 460);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk1d0, 464);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsSecond, 736);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdSecond, 740);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk2e8, 744);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsThird, 1016);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdThird, 1020);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk400, 1024);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsFourth, 1296);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdFourth, 1300);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk518, 1304);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsFifth, 1576);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdFifth, 1580);
-OFFSET_ASSERT(fldMissionListAddView_tag, unk630, 1584);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryFlagsSixth, 1856);
-OFFSET_ASSERT(fldMissionListAddView_tag, entryIdSixth, 1860);
+    u8 unk0[8]; ///< 0x0
+    s32 mode; ///< 0x8
+    u8 flags; ///< 0xC
+    u8 unkd[59]; ///< 0xD
+    s64 pMissionData; ///< 0x48
+    u8 unk50[376]; ///< 0x50
+    s32 entryFlagsFirst; ///< 0x1C8
+    s32 entryIdFirst; ///< 0x1CC
+    u8 unk1d0[272]; ///< 0x1D0
+    s32 entryFlagsSecond; ///< 0x2E0
+    s32 entryIdSecond; ///< 0x2E4
+    u8 unk2e8[272]; ///< 0x2E8
+    s32 entryFlagsThird; ///< 0x3F8
+    s32 entryIdThird; ///< 0x3FC
+    u8 unk400[272]; ///< 0x400
+    s32 entryFlagsFourth; ///< 0x510
+    s32 entryIdFourth; ///< 0x514
+    u8 unk518[272]; ///< 0x518
+    s32 entryFlagsFifth; ///< 0x628
+    s32 entryIdFifth; ///< 0x62C
+    u8 unk630[272]; ///< 0x630
+    s32 entryFlagsSixth; ///< 0x740
+    s32 entryIdSixth; ///< 0x744
+} fldMissionListAddView;
+SIZE_ASSERT(fldMissionListAddView, 1864);
+OFFSET_ASSERT(fldMissionListAddView, unk0, 0);
+OFFSET_ASSERT(fldMissionListAddView, mode, 8);
+OFFSET_ASSERT(fldMissionListAddView, flags, 12);
+OFFSET_ASSERT(fldMissionListAddView, unkd, 13);
+OFFSET_ASSERT(fldMissionListAddView, pMissionData, 72);
+OFFSET_ASSERT(fldMissionListAddView, unk50, 80);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsFirst, 456);
+OFFSET_ASSERT(fldMissionListAddView, entryIdFirst, 460);
+OFFSET_ASSERT(fldMissionListAddView, unk1d0, 464);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsSecond, 736);
+OFFSET_ASSERT(fldMissionListAddView, entryIdSecond, 740);
+OFFSET_ASSERT(fldMissionListAddView, unk2e8, 744);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsThird, 1016);
+OFFSET_ASSERT(fldMissionListAddView, entryIdThird, 1020);
+OFFSET_ASSERT(fldMissionListAddView, unk400, 1024);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsFourth, 1296);
+OFFSET_ASSERT(fldMissionListAddView, entryIdFourth, 1300);
+OFFSET_ASSERT(fldMissionListAddView, unk518, 1304);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsFifth, 1576);
+OFFSET_ASSERT(fldMissionListAddView, entryIdFifth, 1580);
+OFFSET_ASSERT(fldMissionListAddView, unk630, 1584);
+OFFSET_ASSERT(fldMissionListAddView, entryFlagsSixth, 1856);
+OFFSET_ASSERT(fldMissionListAddView, entryIdSixth, 1860);
 
-struct fldMissionListPanelRef_tag
+/// Size 0x50.
+typedef struct fldMissionListPanelRef_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldMissionListPanelRef_tag, 80);
-OFFSET_ASSERT(fldMissionListPanelRef_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionListPanelRef_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldMissionListPanelRef;
+SIZE_ASSERT(fldMissionListPanelRef, 80);
+OFFSET_ASSERT(fldMissionListPanelRef, unk0, 0);
+OFFSET_ASSERT(fldMissionListPanelRef, pWork, 72);
 
-struct fldMissionListRemoveView_tag
+/// Size 0x8F0.
+typedef struct fldMissionListRemoveView_tag
 {
-    u8 unk0[12];
-    s32 flags;
-    u8 unk10[440];
-    s32 slotFlags;
-    s32 slotId;
-    u8 unk1d0[272];
-    s32 rowFlags;
-    s32 rowId;
-    u8 unk2e8[272];
-    s32 cellFlags;
-    s32 cellId;
-    u8 unk400[272];
-    s32 itemFlags;
-    s32 itemId;
-    u8 unk518[272];
-    s32 groupFlags;
-    s32 groupId;
-    u8 unk630[272];
-    s32 pageFlags;
-    s32 pageId;
-    u8 unk748[416];
-    s64 pPanel;
-};
-SIZE_ASSERT(fldMissionListRemoveView_tag, 2288);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, flags, 12);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk10, 16);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, slotFlags, 456);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, slotId, 460);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk1d0, 464);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, rowFlags, 736);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, rowId, 740);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk2e8, 744);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, cellFlags, 1016);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, cellId, 1020);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk400, 1024);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, itemFlags, 1296);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, itemId, 1300);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk518, 1304);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, groupFlags, 1576);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, groupId, 1580);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk630, 1584);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, pageFlags, 1856);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, pageId, 1860);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, unk748, 1864);
-OFFSET_ASSERT(fldMissionListRemoveView_tag, pPanel, 2280);
+    u8 unk0[12]; ///< 0x0
+    s32 flags; ///< 0xC
+    u8 unk10[440]; ///< 0x10
+    s32 slotFlags; ///< 0x1C8
+    s32 slotId; ///< 0x1CC
+    u8 unk1d0[272]; ///< 0x1D0
+    s32 rowFlags; ///< 0x2E0
+    s32 rowId; ///< 0x2E4
+    u8 unk2e8[272]; ///< 0x2E8
+    s32 cellFlags; ///< 0x3F8
+    s32 cellId; ///< 0x3FC
+    u8 unk400[272]; ///< 0x400
+    s32 itemFlags; ///< 0x510
+    s32 itemId; ///< 0x514
+    u8 unk518[272]; ///< 0x518
+    s32 groupFlags; ///< 0x628
+    s32 groupId; ///< 0x62C
+    u8 unk630[272]; ///< 0x630
+    s32 pageFlags; ///< 0x740
+    s32 pageId; ///< 0x744
+    u8 unk748[416]; ///< 0x748
+    s64 pPanel; ///< 0x8E8
+} fldMissionListRemoveView;
+SIZE_ASSERT(fldMissionListRemoveView, 2288);
+OFFSET_ASSERT(fldMissionListRemoveView, unk0, 0);
+OFFSET_ASSERT(fldMissionListRemoveView, flags, 12);
+OFFSET_ASSERT(fldMissionListRemoveView, unk10, 16);
+OFFSET_ASSERT(fldMissionListRemoveView, slotFlags, 456);
+OFFSET_ASSERT(fldMissionListRemoveView, slotId, 460);
+OFFSET_ASSERT(fldMissionListRemoveView, unk1d0, 464);
+OFFSET_ASSERT(fldMissionListRemoveView, rowFlags, 736);
+OFFSET_ASSERT(fldMissionListRemoveView, rowId, 740);
+OFFSET_ASSERT(fldMissionListRemoveView, unk2e8, 744);
+OFFSET_ASSERT(fldMissionListRemoveView, cellFlags, 1016);
+OFFSET_ASSERT(fldMissionListRemoveView, cellId, 1020);
+OFFSET_ASSERT(fldMissionListRemoveView, unk400, 1024);
+OFFSET_ASSERT(fldMissionListRemoveView, itemFlags, 1296);
+OFFSET_ASSERT(fldMissionListRemoveView, itemId, 1300);
+OFFSET_ASSERT(fldMissionListRemoveView, unk518, 1304);
+OFFSET_ASSERT(fldMissionListRemoveView, groupFlags, 1576);
+OFFSET_ASSERT(fldMissionListRemoveView, groupId, 1580);
+OFFSET_ASSERT(fldMissionListRemoveView, unk630, 1584);
+OFFSET_ASSERT(fldMissionListRemoveView, pageFlags, 1856);
+OFFSET_ASSERT(fldMissionListRemoveView, pageId, 1860);
+OFFSET_ASSERT(fldMissionListRemoveView, unk748, 1864);
+OFFSET_ASSERT(fldMissionListRemoveView, pPanel, 2280);
 
-struct fldMissionListWork_tag
+/// Size 0x900.
+typedef struct fldMissionListWork_tag
 {
-    u8 unk0[8];
-    s32 mode;
-    u8 flags[268];
-    s64 scaleX;
-    s32 animTime;
-    u8 pad_124[4];
-    s64 scaleY;
-    s32 offsetX;
-    u8 pad_134[4];
-    s64 offsetY;
-    s64 unk138;
-    u8 unk140[8];
-    s32 speed;
-    u8 pad_154[4];
-    s64 unk14c;
-    s64 unk154;
-    u8 unk15c[12];
-    u8 pad_174[4];
-    s64 zoomX;
-    s64 zoomY;
-    s64 depth;
-    s64 velX;
-    s64 accX;
-    u8 unk190[24];
-    s32 unk1a8;
-    u8 unk1ac[28];
-    s32 unk1c8;
-    u8 unk1cc[204];
-    f32 homeX;
-    u8 unk29c[8];
-    f32 unk2a4;
-    f32 unk2a8;
-    u8 unk2ac[52];
-    s32 unk2e0;
-    u8 unk2e4[204];
-    f32 homeY;
-    u8 unk3b4[8];
-    f32 unk3bc;
-    f32 unk3c0;
-    u8 unk3c4[52];
-    s32 unk3f8;
-    u8 unk3fc[204];
-    f32 targetX;
-    u8 unk4cc[8];
-    f32 unk4d4;
-    f32 unk4d8;
-    u8 unk4dc[52];
-    s32 unk510;
-    u8 unk514[204];
-    f32 targetY;
-    u8 unk5e4[8];
-    f32 unk5ec;
-    f32 unk5f0;
-    u8 unk5f4[52];
-    s32 unk628;
-    u8 unk62c[204];
-    f32 ctrlX;
-    u8 unk6fc[8];
-    f32 unk704;
-    f32 unk708;
-    u8 unk70c[52];
-    s32 unk740;
-    u8 unk744[204];
-    f32 ctrlY;
-    u8 unk814[8];
-    f32 unk81c;
-    f32 unk820;
-    u8 unk824[76];
-    s32 unk870;
-    u8 unk874[116];
-    s64 unk8e8;
-};
-SIZE_ASSERT(fldMissionListWork_tag, 2304);
-OFFSET_ASSERT(fldMissionListWork_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionListWork_tag, mode, 8);
-OFFSET_ASSERT(fldMissionListWork_tag, flags, 12);
-OFFSET_ASSERT(fldMissionListWork_tag, scaleX, 280);
-OFFSET_ASSERT(fldMissionListWork_tag, animTime, 288);
-OFFSET_ASSERT(fldMissionListWork_tag, scaleY, 296);
-OFFSET_ASSERT(fldMissionListWork_tag, offsetX, 304);
-OFFSET_ASSERT(fldMissionListWork_tag, offsetY, 312);
-OFFSET_ASSERT(fldMissionListWork_tag, unk138, 320);
-OFFSET_ASSERT(fldMissionListWork_tag, unk140, 328);
-OFFSET_ASSERT(fldMissionListWork_tag, speed, 336);
-OFFSET_ASSERT(fldMissionListWork_tag, unk14c, 344);
-OFFSET_ASSERT(fldMissionListWork_tag, unk154, 352);
-OFFSET_ASSERT(fldMissionListWork_tag, unk15c, 360);
-OFFSET_ASSERT(fldMissionListWork_tag, zoomX, 376);
-OFFSET_ASSERT(fldMissionListWork_tag, zoomY, 384);
-OFFSET_ASSERT(fldMissionListWork_tag, depth, 392);
-OFFSET_ASSERT(fldMissionListWork_tag, velX, 400);
-OFFSET_ASSERT(fldMissionListWork_tag, accX, 408);
-OFFSET_ASSERT(fldMissionListWork_tag, unk190, 416);
-OFFSET_ASSERT(fldMissionListWork_tag, unk1a8, 440);
-OFFSET_ASSERT(fldMissionListWork_tag, unk1ac, 444);
-OFFSET_ASSERT(fldMissionListWork_tag, unk1c8, 472);
-OFFSET_ASSERT(fldMissionListWork_tag, unk1cc, 476);
-OFFSET_ASSERT(fldMissionListWork_tag, homeX, 680);
-OFFSET_ASSERT(fldMissionListWork_tag, unk29c, 684);
-OFFSET_ASSERT(fldMissionListWork_tag, unk2a4, 692);
-OFFSET_ASSERT(fldMissionListWork_tag, unk2a8, 696);
-OFFSET_ASSERT(fldMissionListWork_tag, unk2ac, 700);
-OFFSET_ASSERT(fldMissionListWork_tag, unk2e0, 752);
-OFFSET_ASSERT(fldMissionListWork_tag, unk2e4, 756);
-OFFSET_ASSERT(fldMissionListWork_tag, homeY, 960);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3b4, 964);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3bc, 972);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3c0, 976);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3c4, 980);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3f8, 1032);
-OFFSET_ASSERT(fldMissionListWork_tag, unk3fc, 1036);
-OFFSET_ASSERT(fldMissionListWork_tag, targetX, 1240);
-OFFSET_ASSERT(fldMissionListWork_tag, unk4cc, 1244);
-OFFSET_ASSERT(fldMissionListWork_tag, unk4d4, 1252);
-OFFSET_ASSERT(fldMissionListWork_tag, unk4d8, 1256);
-OFFSET_ASSERT(fldMissionListWork_tag, unk4dc, 1260);
-OFFSET_ASSERT(fldMissionListWork_tag, unk510, 1312);
-OFFSET_ASSERT(fldMissionListWork_tag, unk514, 1316);
-OFFSET_ASSERT(fldMissionListWork_tag, targetY, 1520);
-OFFSET_ASSERT(fldMissionListWork_tag, unk5e4, 1524);
-OFFSET_ASSERT(fldMissionListWork_tag, unk5ec, 1532);
-OFFSET_ASSERT(fldMissionListWork_tag, unk5f0, 1536);
-OFFSET_ASSERT(fldMissionListWork_tag, unk5f4, 1540);
-OFFSET_ASSERT(fldMissionListWork_tag, unk628, 1592);
-OFFSET_ASSERT(fldMissionListWork_tag, unk62c, 1596);
-OFFSET_ASSERT(fldMissionListWork_tag, ctrlX, 1800);
-OFFSET_ASSERT(fldMissionListWork_tag, unk6fc, 1804);
-OFFSET_ASSERT(fldMissionListWork_tag, unk704, 1812);
-OFFSET_ASSERT(fldMissionListWork_tag, unk708, 1816);
-OFFSET_ASSERT(fldMissionListWork_tag, unk70c, 1820);
-OFFSET_ASSERT(fldMissionListWork_tag, unk740, 1872);
-OFFSET_ASSERT(fldMissionListWork_tag, unk744, 1876);
-OFFSET_ASSERT(fldMissionListWork_tag, ctrlY, 2080);
-OFFSET_ASSERT(fldMissionListWork_tag, unk814, 2084);
-OFFSET_ASSERT(fldMissionListWork_tag, unk81c, 2092);
-OFFSET_ASSERT(fldMissionListWork_tag, unk820, 2096);
-OFFSET_ASSERT(fldMissionListWork_tag, unk824, 2100);
-OFFSET_ASSERT(fldMissionListWork_tag, unk870, 2176);
-OFFSET_ASSERT(fldMissionListWork_tag, unk874, 2180);
-OFFSET_ASSERT(fldMissionListWork_tag, unk8e8, 2296);
+    u8 unk0[8]; ///< 0x0
+    s32 mode; ///< 0x8
+    u8 flags[268]; ///< 0xC
+    s64 scaleX; ///< 0x118
+    s32 animTime; ///< 0x120
+    u8 pad_124[4]; ///< 0x124
+    s64 scaleY; ///< 0x128
+    s32 offsetX; ///< 0x130
+    u8 pad_134[4]; ///< 0x134
+    s64 offsetY; ///< 0x138
+    s64 unk138; ///< 0x140
+    s32 initScale; ///< 0x148
+    u8 unk14c_[4]; ///< 0x14C
+    s32 speed; ///< 0x150
+    u8 pad_154[4]; ///< 0x154
+    s64 unk14c; ///< 0x158
+    s64 unk154; ///< 0x160
+    s64 baseScale; ///< 0x168
+    u8 unk170[4]; ///< 0x170
+    u8 pad_174[4]; ///< 0x174
+    s64 zoomX; ///< 0x178
+    s64 zoomY; ///< 0x180
+    s64 depth; ///< 0x188
+    s64 velX; ///< 0x190
+    s64 accX; ///< 0x198
+    f32 tintR; ///< 0x1A0
+    f32 tintG; ///< 0x1A4
+    f32 tintB; ///< 0x1A8
+    u8 unk1ac_[12]; ///< 0x1AC
+    s32 unk1a8; ///< 0x1B8
+    u8 unk1ac[28]; ///< 0x1BC
+    s32 unk1c8; ///< 0x1D8
+    u8 unk1cc[204]; ///< 0x1DC
+    f32 homeX; ///< 0x2A8
+    u8 unk29c[8]; ///< 0x2AC
+    f32 unk2a4; ///< 0x2B4
+    f32 unk2a8; ///< 0x2B8
+    u8 unk2ac[36]; ///< 0x2BC
+    s32 stateBits; ///< 0x2E0
+    u8 unk2e4_[12]; ///< 0x2E4
+    s32 unk2e0; ///< 0x2F0
+    u8 unk2e4[188]; ///< 0x2F4
+    f32 zoomScale; ///< 0x3B0
+    u8 unk3b4_[8]; ///< 0x3B4
+    f32 zoomTime; ///< 0x3BC
+    f32 homeY; ///< 0x3C0
+    u8 unk3b4[8]; ///< 0x3C4
+    f32 unk3bc; ///< 0x3CC
+    f32 unk3c0; ///< 0x3D0
+    u8 unk3c4[36]; ///< 0x3D4
+    s32 altBits; ///< 0x3F8
+    u8 unk3fc_[12]; ///< 0x3FC
+    s32 unk3f8; ///< 0x408
+    u8 unk3fc[188]; ///< 0x40C
+    f32 panScale; ///< 0x4C8
+    u8 unk4cc_[8]; ///< 0x4CC
+    f32 panTime; ///< 0x4D4
+    f32 targetX; ///< 0x4D8
+    u8 unk4cc[8]; ///< 0x4DC
+    f32 unk4d4; ///< 0x4E4
+    f32 unk4d8; ///< 0x4E8
+    u8 unk4dc[36]; ///< 0x4EC
+    s32 lockBits; ///< 0x510
+    u8 unk514_[12]; ///< 0x514
+    s32 unk510; ///< 0x520
+    u8 unk514[188]; ///< 0x524
+    f32 tiltScale; ///< 0x5E0
+    u8 unk5e4_[8]; ///< 0x5E4
+    f32 tiltTime; ///< 0x5EC
+    f32 targetY; ///< 0x5F0
+    u8 unk5e4[8]; ///< 0x5F4
+    f32 unk5ec; ///< 0x5FC
+    f32 unk5f0; ///< 0x600
+    u8 unk5f4[36]; ///< 0x604
+    s32 moveBits; ///< 0x628
+    u8 unk62c_[12]; ///< 0x62C
+    s32 unk628; ///< 0x638
+    u8 unk62c[204]; ///< 0x63C
+    f32 ctrlX; ///< 0x708
+    u8 unk6fc[8]; ///< 0x70C
+    f32 unk704; ///< 0x714
+    f32 unk708; ///< 0x718
+    u8 unk70c[36]; ///< 0x71C
+    s32 slotBits; ///< 0x740
+    u8 unk744_[12]; ///< 0x744
+    s32 unk740; ///< 0x750
+    u8 unk744[188]; ///< 0x754
+    f32 fadeScale; ///< 0x810
+    u8 unk814_[8]; ///< 0x814
+    f32 fadeTime; ///< 0x81C
+    f32 ctrlY; ///< 0x820
+    u8 unk814[8]; ///< 0x824
+    f32 unk81c; ///< 0x82C
+    f32 unk820; ///< 0x830
+    u8 unk824[60]; ///< 0x834
+    s32 pageState; ///< 0x870
+    u8 unk874_[12]; ///< 0x874
+    s32 unk870; ///< 0x880
+    u8 unk874[100]; ///< 0x884
+    fldPanelMissionList *pPanel; ///< 0x8E8
+    u8 unk8f0[8]; ///< 0x8F0
+    s64 unk8e8; ///< 0x8F8
+} fldMissionListWork;
+SIZE_ASSERT(fldMissionListWork, 2304);
+OFFSET_ASSERT(fldMissionListWork, unk0, 0);
+OFFSET_ASSERT(fldMissionListWork, mode, 8);
+OFFSET_ASSERT(fldMissionListWork, flags, 12);
+OFFSET_ASSERT(fldMissionListWork, scaleX, 280);
+OFFSET_ASSERT(fldMissionListWork, animTime, 288);
+OFFSET_ASSERT(fldMissionListWork, scaleY, 296);
+OFFSET_ASSERT(fldMissionListWork, offsetX, 304);
+OFFSET_ASSERT(fldMissionListWork, offsetY, 312);
+OFFSET_ASSERT(fldMissionListWork, unk138, 320);
+OFFSET_ASSERT(fldMissionListWork, initScale, 328);
+OFFSET_ASSERT(fldMissionListWork, unk14c_, 332);
+OFFSET_ASSERT(fldMissionListWork, speed, 336);
+OFFSET_ASSERT(fldMissionListWork, unk14c, 344);
+OFFSET_ASSERT(fldMissionListWork, unk154, 352);
+OFFSET_ASSERT(fldMissionListWork, baseScale, 360);
+OFFSET_ASSERT(fldMissionListWork, unk170, 368);
+OFFSET_ASSERT(fldMissionListWork, zoomX, 376);
+OFFSET_ASSERT(fldMissionListWork, zoomY, 384);
+OFFSET_ASSERT(fldMissionListWork, depth, 392);
+OFFSET_ASSERT(fldMissionListWork, velX, 400);
+OFFSET_ASSERT(fldMissionListWork, accX, 408);
+OFFSET_ASSERT(fldMissionListWork, tintR, 416);
+OFFSET_ASSERT(fldMissionListWork, tintG, 420);
+OFFSET_ASSERT(fldMissionListWork, tintB, 424);
+OFFSET_ASSERT(fldMissionListWork, unk1ac_, 428);
+OFFSET_ASSERT(fldMissionListWork, unk1a8, 440);
+OFFSET_ASSERT(fldMissionListWork, unk1ac, 444);
+OFFSET_ASSERT(fldMissionListWork, unk1c8, 472);
+OFFSET_ASSERT(fldMissionListWork, unk1cc, 476);
+OFFSET_ASSERT(fldMissionListWork, homeX, 680);
+OFFSET_ASSERT(fldMissionListWork, unk29c, 684);
+OFFSET_ASSERT(fldMissionListWork, unk2a4, 692);
+OFFSET_ASSERT(fldMissionListWork, unk2a8, 696);
+OFFSET_ASSERT(fldMissionListWork, unk2ac, 700);
+OFFSET_ASSERT(fldMissionListWork, stateBits, 736);
+OFFSET_ASSERT(fldMissionListWork, unk2e4_, 740);
+OFFSET_ASSERT(fldMissionListWork, unk2e0, 752);
+OFFSET_ASSERT(fldMissionListWork, unk2e4, 756);
+OFFSET_ASSERT(fldMissionListWork, zoomScale, 944);
+OFFSET_ASSERT(fldMissionListWork, unk3b4_, 948);
+OFFSET_ASSERT(fldMissionListWork, zoomTime, 956);
+OFFSET_ASSERT(fldMissionListWork, homeY, 960);
+OFFSET_ASSERT(fldMissionListWork, unk3b4, 964);
+OFFSET_ASSERT(fldMissionListWork, unk3bc, 972);
+OFFSET_ASSERT(fldMissionListWork, unk3c0, 976);
+OFFSET_ASSERT(fldMissionListWork, unk3c4, 980);
+OFFSET_ASSERT(fldMissionListWork, altBits, 1016);
+OFFSET_ASSERT(fldMissionListWork, unk3fc_, 1020);
+OFFSET_ASSERT(fldMissionListWork, unk3f8, 1032);
+OFFSET_ASSERT(fldMissionListWork, unk3fc, 1036);
+OFFSET_ASSERT(fldMissionListWork, panScale, 1224);
+OFFSET_ASSERT(fldMissionListWork, unk4cc_, 1228);
+OFFSET_ASSERT(fldMissionListWork, panTime, 1236);
+OFFSET_ASSERT(fldMissionListWork, targetX, 1240);
+OFFSET_ASSERT(fldMissionListWork, unk4cc, 1244);
+OFFSET_ASSERT(fldMissionListWork, unk4d4, 1252);
+OFFSET_ASSERT(fldMissionListWork, unk4d8, 1256);
+OFFSET_ASSERT(fldMissionListWork, unk4dc, 1260);
+OFFSET_ASSERT(fldMissionListWork, lockBits, 1296);
+OFFSET_ASSERT(fldMissionListWork, unk514_, 1300);
+OFFSET_ASSERT(fldMissionListWork, unk510, 1312);
+OFFSET_ASSERT(fldMissionListWork, unk514, 1316);
+OFFSET_ASSERT(fldMissionListWork, tiltScale, 1504);
+OFFSET_ASSERT(fldMissionListWork, unk5e4_, 1508);
+OFFSET_ASSERT(fldMissionListWork, tiltTime, 1516);
+OFFSET_ASSERT(fldMissionListWork, targetY, 1520);
+OFFSET_ASSERT(fldMissionListWork, unk5e4, 1524);
+OFFSET_ASSERT(fldMissionListWork, unk5ec, 1532);
+OFFSET_ASSERT(fldMissionListWork, unk5f0, 1536);
+OFFSET_ASSERT(fldMissionListWork, unk5f4, 1540);
+OFFSET_ASSERT(fldMissionListWork, moveBits, 1576);
+OFFSET_ASSERT(fldMissionListWork, unk62c_, 1580);
+OFFSET_ASSERT(fldMissionListWork, unk628, 1592);
+OFFSET_ASSERT(fldMissionListWork, unk62c, 1596);
+OFFSET_ASSERT(fldMissionListWork, ctrlX, 1800);
+OFFSET_ASSERT(fldMissionListWork, unk6fc, 1804);
+OFFSET_ASSERT(fldMissionListWork, unk704, 1812);
+OFFSET_ASSERT(fldMissionListWork, unk708, 1816);
+OFFSET_ASSERT(fldMissionListWork, unk70c, 1820);
+OFFSET_ASSERT(fldMissionListWork, slotBits, 1856);
+OFFSET_ASSERT(fldMissionListWork, unk744_, 1860);
+OFFSET_ASSERT(fldMissionListWork, unk740, 1872);
+OFFSET_ASSERT(fldMissionListWork, unk744, 1876);
+OFFSET_ASSERT(fldMissionListWork, fadeScale, 2064);
+OFFSET_ASSERT(fldMissionListWork, unk814_, 2068);
+OFFSET_ASSERT(fldMissionListWork, fadeTime, 2076);
+OFFSET_ASSERT(fldMissionListWork, ctrlY, 2080);
+OFFSET_ASSERT(fldMissionListWork, unk814, 2084);
+OFFSET_ASSERT(fldMissionListWork, unk81c, 2092);
+OFFSET_ASSERT(fldMissionListWork, unk820, 2096);
+OFFSET_ASSERT(fldMissionListWork, unk824, 2100);
+OFFSET_ASSERT(fldMissionListWork, pageState, 2160);
+OFFSET_ASSERT(fldMissionListWork, unk874_, 2164);
+OFFSET_ASSERT(fldMissionListWork, unk870, 2176);
+OFFSET_ASSERT(fldMissionListWork, unk874, 2180);
+OFFSET_ASSERT(fldMissionListWork, pPanel, 2280);
+OFFSET_ASSERT(fldMissionListWork, unk8f0, 2288);
+OFFSET_ASSERT(fldMissionListWork, unk8e8, 2296);
 
-struct fldPanelMissionListToggle_tag
+/// Size 0x50.
+typedef struct fldPanelMissionListToggle_tag
 {
-    u8 unk0[72];
-    s64 pSession;
-};
-SIZE_ASSERT(fldPanelMissionListToggle_tag, 80);
-OFFSET_ASSERT(fldPanelMissionListToggle_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMissionListToggle_tag, pSession, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSession; ///< 0x48
+} fldPanelMissionListToggle;
+SIZE_ASSERT(fldPanelMissionListToggle, 80);
+OFFSET_ASSERT(fldPanelMissionListToggle, unk0, 0);
+OFFSET_ASSERT(fldPanelMissionListToggle, pSession, 72);
 
-struct fldPanelMissionList_tag
+/// Size 0x50.
+typedef struct fldPanelMissionList_tag
 {
-    u8 unk0[72];
-    fldPanelStateWork_tag *pWork;
-};
-SIZE_ASSERT(fldPanelMissionList_tag, 80);
-OFFSET_ASSERT(fldPanelMissionList_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMissionList_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    fldPanelStateWork *pWork; ///< 0x48
+} fldPanelMissionList;
+SIZE_ASSERT(fldPanelMissionList, 80);
+OFFSET_ASSERT(fldPanelMissionList, unk0, 0);
+OFFSET_ASSERT(fldPanelMissionList, pWork, 72);
 
-struct fldPanelStateWork_tag
+/// Size 0xD.
+typedef struct fldPanelStateWork_tag
 {
-    u8 unk0[12];
-    u8 flags;
-};
-SIZE_ASSERT(fldPanelStateWork_tag, 13);
-OFFSET_ASSERT(fldPanelStateWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelStateWork_tag, flags, 12);
+    u8 unk0[12]; ///< 0x0
+    u8 flags; ///< 0xC
+} fldPanelStateWork;
+SIZE_ASSERT(fldPanelStateWork, 13);
+OFFSET_ASSERT(fldPanelStateWork, unk0, 0);
+OFFSET_ASSERT(fldPanelStateWork, flags, 12);
 
-struct fldSlideState_tag
+/// Size 0x8AC.
+typedef struct fldSlideState_tag
 {
-    u8 unk0[12];
-    s32 phase;
-    u8 unk10[2120];
-    f32 slidePos;
-    f32 slideVel;
-    f32 offset;
-    f32 speed;
-    f32 accel;
-    f32 vel;
-    u8 unk870[52];
-    f32 delayTimer;
-    u8 enabled;
-    u8 pad_8a9[3];
-};
-SIZE_ASSERT(fldSlideState_tag, 2220);
-OFFSET_ASSERT(fldSlideState_tag, unk0, 0);
-OFFSET_ASSERT(fldSlideState_tag, phase, 12);
-OFFSET_ASSERT(fldSlideState_tag, unk10, 16);
-OFFSET_ASSERT(fldSlideState_tag, slidePos, 2136);
-OFFSET_ASSERT(fldSlideState_tag, slideVel, 2140);
-OFFSET_ASSERT(fldSlideState_tag, offset, 2144);
-OFFSET_ASSERT(fldSlideState_tag, speed, 2148);
-OFFSET_ASSERT(fldSlideState_tag, accel, 2152);
-OFFSET_ASSERT(fldSlideState_tag, vel, 2156);
-OFFSET_ASSERT(fldSlideState_tag, unk870, 2160);
-OFFSET_ASSERT(fldSlideState_tag, delayTimer, 2212);
-OFFSET_ASSERT(fldSlideState_tag, enabled, 2216);
+    u8 unk0[12]; ///< 0x0
+    s32 phase; ///< 0xC
+    u8 unk10[2120]; ///< 0x10
+    f32 slidePos; ///< 0x858
+    f32 slideVel; ///< 0x85C
+    f32 offset; ///< 0x860
+    f32 speed; ///< 0x864
+    f32 accel; ///< 0x868
+    f32 vel; ///< 0x86C
+    u8 unk870[52]; ///< 0x870
+    f32 delayTimer; ///< 0x8A4
+    u8 enabled; ///< 0x8A8
+    u8 pad_8a9[3]; ///< 0x8A9
+} fldSlideState;
+SIZE_ASSERT(fldSlideState, 2220);
+OFFSET_ASSERT(fldSlideState, unk0, 0);
+OFFSET_ASSERT(fldSlideState, phase, 12);
+OFFSET_ASSERT(fldSlideState, unk10, 16);
+OFFSET_ASSERT(fldSlideState, slidePos, 2136);
+OFFSET_ASSERT(fldSlideState, slideVel, 2140);
+OFFSET_ASSERT(fldSlideState, offset, 2144);
+OFFSET_ASSERT(fldSlideState, speed, 2148);
+OFFSET_ASSERT(fldSlideState, accel, 2152);
+OFFSET_ASSERT(fldSlideState, vel, 2156);
+OFFSET_ASSERT(fldSlideState, unk870, 2160);
+OFFSET_ASSERT(fldSlideState, delayTimer, 2212);
+OFFSET_ASSERT(fldSlideState, enabled, 2216);
 
 #ifdef __cplusplus
 extern "C" {
@@ -327,22 +398,22 @@ extern "C" {
 s64 fldMissionListIsFinished(void);
 s64 fldMissionListGetEntryCount(void);
 s64 fldMissionListIsVisible(void);
-s64 fldMissionListPanelIsVisible(fldPanelMissionList_tag *a0);
+s64 fldMissionListPanelIsVisible(fldPanelMissionList *a0);
 void fldMissionListSetVisible(s64 a1);
-void fldMissionListPanelSetVisible(fldPanelMissionList_tag *a0, char a1);
+void fldMissionListPanelSetVisible(fldPanelMissionList *a0, char a1);
 void fldMissionListSetFadeActive(s64 a0);
-void fldMissionListPanelOpen(fldPanelMissionList_tag *a0);
-void fldMissionListPanelSetActive(fldPanelMissionList_tag *a0, char a1);
-void fldMissionListEntryStartEnter(fldPanelMissionList_tag *a0, s32 a1, f32 a2);
-void fldMissionListEntryStartExit(fldMissionListPanelRef_tag *a0, s32 a1, f32 a2);
-s64 fldMissionListEntryAddEnter(fldPanelMissionList_tag *a0, s64 a1);
-s64 fldMissionListEntryAdd(fldMissionListAddView_tag *a0, s32 a1);
-s64 fldMissionListEntryRemove(fldMissionListRemoveView_tag *a0, s64 a1);
-s64 fldIsStateFlagSet(fldPanelMissionList_tag *a0);
-s64 fldToggleMode(fldPanelMissionListToggle_tag *a0);
-void fldUpdateSlideFade(fldSlideState_tag *a0, f32 a1);
-void fldMissionListPanelUpdateAnim(fldMissionListWork_tag *a0, f32 a1);
-s64 fldUpdateEntryAnims(fldAnimWork_tag *a0, f32 a1);
+void fldMissionListPanelOpen(fldPanelMissionList *a0);
+void fldMissionListPanelSetActive(fldPanelMissionList *a0, char a1);
+void fldMissionListEntryStartEnter(fldPanelMissionList *a0, s32 a1, f32 a2);
+void fldMissionListEntryStartExit(fldMissionListPanelRef *a0, s32 a1, f32 a2);
+s64 fldMissionListEntryAddEnter(fldPanelMissionList *a0, s64 a1);
+s64 fldMissionListEntryAdd(fldMissionListAddView *a0, s32 a1);
+s64 fldMissionListEntryRemove(fldMissionListRemoveView *a0, s64 a1);
+s64 fldIsStateFlagSet(fldPanelMissionList *a0);
+s64 fldToggleMode(fldPanelMissionListToggle *a0);
+void fldUpdateSlideFade(fldSlideState *a0, f32 a1);
+void fldMissionListPanelUpdateAnim(fldMissionListWork *a0, f32 a1);
+s64 fldUpdateEntryAnims(fldAnimWork *a0, f32 a1);
 void fldMissionListEntryUpdateAnim(void **a1, f32 a1_);
 #ifdef __cplusplus
 }

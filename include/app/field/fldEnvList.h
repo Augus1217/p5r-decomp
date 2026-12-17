@@ -3,66 +3,70 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldEnvHeader_tag
+/// Size 0x14.
+typedef struct fldEnvHeader_tag
 {
-    s16 version;
-    s16 kind;
-    s16 numEntries;
-    s16 numSlots;
-    s32 dataOffset;
-    s32 dataSize;
-    s32 nameOffset;
-};
-SIZE_ASSERT(fldEnvHeader_tag, 20);
-OFFSET_ASSERT(fldEnvHeader_tag, version, 0);
-OFFSET_ASSERT(fldEnvHeader_tag, kind, 2);
-OFFSET_ASSERT(fldEnvHeader_tag, numEntries, 4);
-OFFSET_ASSERT(fldEnvHeader_tag, numSlots, 6);
-OFFSET_ASSERT(fldEnvHeader_tag, dataOffset, 8);
-OFFSET_ASSERT(fldEnvHeader_tag, dataSize, 12);
-OFFSET_ASSERT(fldEnvHeader_tag, nameOffset, 16);
+    s16 version; ///< 0x0
+    s16 kind; ///< 0x2
+    s16 numEntries; ///< 0x4
+    s16 numSlots; ///< 0x6
+    s32 dataOffset; ///< 0x8
+    s32 dataSize; ///< 0xC
+    s32 nameOffset; ///< 0x10
+} fldEnvHeader;
+SIZE_ASSERT(fldEnvHeader, 20);
+OFFSET_ASSERT(fldEnvHeader, version, 0);
+OFFSET_ASSERT(fldEnvHeader, kind, 2);
+OFFSET_ASSERT(fldEnvHeader, numEntries, 4);
+OFFSET_ASSERT(fldEnvHeader, numSlots, 6);
+OFFSET_ASSERT(fldEnvHeader, dataOffset, 8);
+OFFSET_ASSERT(fldEnvHeader, dataSize, 12);
+OFFSET_ASSERT(fldEnvHeader, nameOffset, 16);
 
-struct fldEventHeader_tag
+/// Size 0x10.
+typedef struct fldEventHeader_tag
 {
-    s16 version;
-    s16 count;
-    s32 size;
-    s32 offset;
-    s32 crc;
-};
-SIZE_ASSERT(fldEventHeader_tag, 16);
-OFFSET_ASSERT(fldEventHeader_tag, version, 0);
-OFFSET_ASSERT(fldEventHeader_tag, count, 2);
-OFFSET_ASSERT(fldEventHeader_tag, size, 4);
-OFFSET_ASSERT(fldEventHeader_tag, offset, 8);
-OFFSET_ASSERT(fldEventHeader_tag, crc, 12);
+    s16 version; ///< 0x0
+    s16 count; ///< 0x2
+    s32 size; ///< 0x4
+    s32 offset; ///< 0x8
+    s32 crc; ///< 0xC
+} fldEventHeader;
+SIZE_ASSERT(fldEventHeader, 16);
+OFFSET_ASSERT(fldEventHeader, version, 0);
+OFFSET_ASSERT(fldEventHeader, count, 2);
+OFFSET_ASSERT(fldEventHeader, size, 4);
+OFFSET_ASSERT(fldEventHeader, offset, 8);
+OFFSET_ASSERT(fldEventHeader, crc, 12);
 
-struct fldRecord_tag
+/// Size 0x10.
+typedef struct fldRecord_tag
 {
-    s16 major;
-    s16 minor;
-    s16 count;
-    s16 index;
-    s32 offset;
-    s32 size;
-};
-SIZE_ASSERT(fldRecord_tag, 16);
-OFFSET_ASSERT(fldRecord_tag, major, 0);
-OFFSET_ASSERT(fldRecord_tag, minor, 2);
-OFFSET_ASSERT(fldRecord_tag, count, 4);
-OFFSET_ASSERT(fldRecord_tag, index, 6);
-OFFSET_ASSERT(fldRecord_tag, offset, 8);
-OFFSET_ASSERT(fldRecord_tag, size, 12);
+    s16 major; ///< 0x0
+    s16 minor; ///< 0x2
+    s16 count; ///< 0x4
+    s16 index; ///< 0x6
+    s32 offset; ///< 0x8
+    s32 size; ///< 0xC
+} fldRecord;
+SIZE_ASSERT(fldRecord, 16);
+OFFSET_ASSERT(fldRecord, major, 0);
+OFFSET_ASSERT(fldRecord, minor, 2);
+OFFSET_ASSERT(fldRecord, count, 4);
+OFFSET_ASSERT(fldRecord, index, 6);
+OFFSET_ASSERT(fldRecord, offset, 8);
+OFFSET_ASSERT(fldRecord, size, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *fldLocalSwapEnvHeader(fldEnvHeader_tag *h);
+u16 *fldLocalSwapEnvHeader(fldEnvHeader *h);
 s64 fldEnvParamCalcDivBase(s64 a1, s64 a1_, s64 a3);
 s64 fldLocalFindEnvCell(u16 *cell, u16 *pos, u16 *out);
-u16 *fldLocalSwapEventHeader(fldEventHeader_tag *h);
+u16 *fldLocalSwapEventHeader(fldEventHeader *h);
+void fldEnvListGetSphereNumber(u16 *pMajor, u16 *pMinor, char weather, u8 a3, u8 season);
 s64 fldLocalLookupFlagKey(const char *name);
-u16 *fldLocalSwapRecord(fldRecord_tag *r);
+u16 *fldLocalSwapRecord(fldRecord *r);
 #ifdef __cplusplus
 }
 #endif

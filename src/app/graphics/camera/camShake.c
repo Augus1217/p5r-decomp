@@ -1,11 +1,11 @@
 #include "include_asm.h"
 #include "app/graphics/camera/camShake.h"
 
-INCLUDE_ASM(camShakeRequest); // void camShakeRequest(gfdAnimController_tag *result, long double a2, float a3)
+INCLUDE_ASM(camShakeRequest); // void camShakeRequest(gfdAnimController *result, long double a2, float a3)
 INCLUDE_ASM(camShakeBegin); // __int64 camShakeBegin(int mode, char resetTime, float amplitude)
 INCLUDE_ASM(camShakeGetPhase); // float camShakeGetPhase()
-INCLUDE_ASM(camShakeStart); // void camShakeStart(int a1, long double a2)
-INCLUDE_ASM(camShakeRestoreState); // gfdAnimController_tag *camShakeRestoreState(gfdAnimController_tag *result)
+INCLUDE_ASM(camShakeStart); // void camShakeStart(int a1)
+INCLUDE_ASM(camShakeRestoreState); // gfdAnimController *camShakeRestoreState(gfdAnimController *result)
 INCLUDE_ASM(gfdMatrix4Inverse_3); // float gfdMatrix4Inverse_3(_VmathMatrix4 *, _VmathMatrix4 *)
 INCLUDE_ASM(camShakeStartEx); // void camShakeStartEx()
 INCLUDE_ASM(camShakeStop); // void camShakeStop()
@@ -27,9 +27,9 @@ INCLUDE_ASM(camShakeSceneViewCallback); // void camShakeSceneViewCallback(void *
 INCLUDE_ASM(camShakeStartQuake); // void camShakeStartQuake(float power, float pitchWeight, float totalTime, float fadeinTime, float fadeoutTime)
 INCLUDE_ASM(camShakeStopQuake); // void camShakeStopQuake(float fadeoutTime)
 INCLUDE_ASM(camShakeGetStackDepth); // __int64 camShakeGetStackDepth()
-INCLUDE_ASM(camShakeTaskUpdate); // __int64 camShakeTaskUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(camShakeTaskUpdate); // __int64 camShakeTaskUpdate(gfdTask *a1)
 INCLUDE_ASM(gameMovieArgCreate); // __int64 gameMovieArgCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameMovieArgFree); // void gameMovieArgFree(gameMovieArg_tag *)
-INCLUDE_ASM(fadeLoadTextures); // __int64 fadeLoadTextures(sprTexLoad_tag *)
+INCLUDE_ASM(gameMovieArgFree); // void gameMovieArgFree(gameMovieArg_t *)
+INCLUDE_ASM(fadeLoadTextures); // __int64 fadeLoadTextures(sprTexLoad *)
 INCLUDE_ASM(fadeGetTextureSlot); // sub_CCB3B0_ret_t *fadeGetTextureSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(fadeDrawTexture); // void fadeDrawTexture(int, gameMovieArg_tag *, int, unsigned int, float, float, float)
+INCLUDE_ASM(fadeDrawTexture); // void fadeDrawTexture(int, gameMovieArg_t *, int, unsigned int, float, float, float)

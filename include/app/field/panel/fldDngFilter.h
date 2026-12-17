@@ -3,123 +3,128 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDngFilterParam_tag
+/// Size 0x60.
+typedef struct fldDngFilterParam_tag
 {
-    f32 vecAX;
-    f32 vecAY;
-    f32 vecAZ;
-    f32 vecAW;
-    f32 vecBX;
-    f32 vecBY;
-    f32 vecBZ;
-    f32 vecBW;
-    f32 vecCX;
-    f32 vecCY;
-    f32 vecCZ;
-    f32 vecCW;
-    f32 vecDX;
-    f32 vecDY;
-    f32 vecDZ;
-    f32 vecDW;
-    f32 vecEX;
-    f32 vecEY;
-    f32 vecEZ;
-    f32 vecEW;
-    f32 vecFX;
-    f32 vecFY;
-    f32 vecFZ;
-    f32 vecFW;
-};
-SIZE_ASSERT(fldDngFilterParam_tag, 96);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecAX, 0);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecAY, 4);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecAZ, 8);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecAW, 12);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecBX, 16);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecBY, 20);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecBZ, 24);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecBW, 28);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecCX, 32);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecCY, 36);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecCZ, 40);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecCW, 44);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecDX, 48);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecDY, 52);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecDZ, 56);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecDW, 60);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecEX, 64);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecEY, 68);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecEZ, 72);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecEW, 76);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecFX, 80);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecFY, 84);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecFZ, 88);
-OFFSET_ASSERT(fldDngFilterParam_tag, vecFW, 92);
+    f32 vecAX; ///< 0x0
+    f32 vecAY; ///< 0x4
+    f32 vecAZ; ///< 0x8
+    f32 vecAW; ///< 0xC
+    f32 vecBX; ///< 0x10
+    f32 vecBY; ///< 0x14
+    f32 vecBZ; ///< 0x18
+    f32 vecBW; ///< 0x1C
+    f32 vecCX; ///< 0x20
+    f32 vecCY; ///< 0x24
+    f32 vecCZ; ///< 0x28
+    f32 vecCW; ///< 0x2C
+    f32 vecDX; ///< 0x30
+    f32 vecDY; ///< 0x34
+    f32 vecDZ; ///< 0x38
+    f32 vecDW; ///< 0x3C
+    f32 vecEX; ///< 0x40
+    f32 vecEY; ///< 0x44
+    f32 vecEZ; ///< 0x48
+    f32 vecEW; ///< 0x4C
+    f32 vecFX; ///< 0x50
+    f32 vecFY; ///< 0x54
+    f32 vecFZ; ///< 0x58
+    f32 vecFW; ///< 0x5C
+} fldDngFilterParam_t;
+SIZE_ASSERT(fldDngFilterParam_t, 96);
+OFFSET_ASSERT(fldDngFilterParam_t, vecAX, 0);
+OFFSET_ASSERT(fldDngFilterParam_t, vecAY, 4);
+OFFSET_ASSERT(fldDngFilterParam_t, vecAZ, 8);
+OFFSET_ASSERT(fldDngFilterParam_t, vecAW, 12);
+OFFSET_ASSERT(fldDngFilterParam_t, vecBX, 16);
+OFFSET_ASSERT(fldDngFilterParam_t, vecBY, 20);
+OFFSET_ASSERT(fldDngFilterParam_t, vecBZ, 24);
+OFFSET_ASSERT(fldDngFilterParam_t, vecBW, 28);
+OFFSET_ASSERT(fldDngFilterParam_t, vecCX, 32);
+OFFSET_ASSERT(fldDngFilterParam_t, vecCY, 36);
+OFFSET_ASSERT(fldDngFilterParam_t, vecCZ, 40);
+OFFSET_ASSERT(fldDngFilterParam_t, vecCW, 44);
+OFFSET_ASSERT(fldDngFilterParam_t, vecDX, 48);
+OFFSET_ASSERT(fldDngFilterParam_t, vecDY, 52);
+OFFSET_ASSERT(fldDngFilterParam_t, vecDZ, 56);
+OFFSET_ASSERT(fldDngFilterParam_t, vecDW, 60);
+OFFSET_ASSERT(fldDngFilterParam_t, vecEX, 64);
+OFFSET_ASSERT(fldDngFilterParam_t, vecEY, 68);
+OFFSET_ASSERT(fldDngFilterParam_t, vecEZ, 72);
+OFFSET_ASSERT(fldDngFilterParam_t, vecEW, 76);
+OFFSET_ASSERT(fldDngFilterParam_t, vecFX, 80);
+OFFSET_ASSERT(fldDngFilterParam_t, vecFY, 84);
+OFFSET_ASSERT(fldDngFilterParam_t, vecFZ, 88);
+OFFSET_ASSERT(fldDngFilterParam_t, vecFW, 92);
 
-struct fldDngFilterRenderCtx_tag
+/// Size 0x50.
+typedef struct fldDngFilterRenderCtx_tag
 {
-    u8 unk0[72];
-    s64 pRender;
-};
-SIZE_ASSERT(fldDngFilterRenderCtx_tag, 80);
-OFFSET_ASSERT(fldDngFilterRenderCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldDngFilterRenderCtx_tag, pRender, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pRender; ///< 0x48
+} fldDngFilterRenderCtx;
+SIZE_ASSERT(fldDngFilterRenderCtx, 80);
+OFFSET_ASSERT(fldDngFilterRenderCtx, unk0, 0);
+OFFSET_ASSERT(fldDngFilterRenderCtx, pRender, 72);
 
-struct fldGimmickObjectExtWork_tag
+/// Size 0x50.
+typedef struct fldGimmickObjectExtWork_tag
 {
-    u8 unk0[72];
-    s64 pExtState;
-};
-SIZE_ASSERT(fldGimmickObjectExtWork_tag, 80);
-OFFSET_ASSERT(fldGimmickObjectExtWork_tag, unk0, 0);
-OFFSET_ASSERT(fldGimmickObjectExtWork_tag, pExtState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pExtState; ///< 0x48
+} fldGimmickObjectExtWork;
+SIZE_ASSERT(fldGimmickObjectExtWork, 80);
+OFFSET_ASSERT(fldGimmickObjectExtWork, unk0, 0);
+OFFSET_ASSERT(fldGimmickObjectExtWork, pExtState, 72);
 
-struct fldGimmickObjectExtra_tag
+/// Size 0x9C.
+typedef struct fldGimmickObjectExtra_tag
 {
-    u8 unk0[155];
-    u8 stateId;
-};
-SIZE_ASSERT(fldGimmickObjectExtra_tag, 156);
-OFFSET_ASSERT(fldGimmickObjectExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldGimmickObjectExtra_tag, stateId, 155);
+    u8 unk0[155]; ///< 0x0
+    u8 stateId; ///< 0x9B
+} fldGimmickObjectExtra;
+SIZE_ASSERT(fldGimmickObjectExtra, 156);
+OFFSET_ASSERT(fldGimmickObjectExtra, unk0, 0);
+OFFSET_ASSERT(fldGimmickObjectExtra, stateId, 155);
 
-struct fldGimmickObjectWork_tag
+/// Size 0x50.
+typedef struct fldGimmickObjectWork_tag
 {
-    u8 unk0[72];
-    fldGimmickObjectExtra_tag *pParam;
-};
-SIZE_ASSERT(fldGimmickObjectWork_tag, 80);
-OFFSET_ASSERT(fldGimmickObjectWork_tag, unk0, 0);
-OFFSET_ASSERT(fldGimmickObjectWork_tag, pParam, 72);
+    u8 unk0[72]; ///< 0x0
+    fldGimmickObjectExtra *pParam; ///< 0x48
+} fldGimmickObjectWork;
+SIZE_ASSERT(fldGimmickObjectWork, 80);
+OFFSET_ASSERT(fldGimmickObjectWork, unk0, 0);
+OFFSET_ASSERT(fldGimmickObjectWork, pParam, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fldDngFilterSetPending(void);
-s64 fldDngFilterCreate(gfdTask_tag *a1);
+s64 fldDngFilterCreate(gfdTask *a1);
 void fldDngFilterUpdateCamera(_VmathQuat *a0);
-s64 fldDngFilterCalcParam(fldDngFilterParam_tag *a0, _VmathQuat *a1, f32 a2, f32 a3, f32 a4, f32 a5);
-s64 fldDngFilterUpdate(gfdTask_tag *a1, f32 a1_);
-void fldDngFilterRenderCallback(fldDngFilterRenderCtx_tag *a0, void *pUserData);
-void fldDngFilterRelease(gfdTask_tag *a0);
-s64 fldDngFilterSetEnable(gfdTask_tag *a0, char a1);
-gfdTask_tag *fldMainSetStatus(gfdTask_tag *a0, char a1, char a2, char a3);
-s64 fldDngFilterSetDefaultAlpha(gfdTask_tag *a0, char a1);
-void fldGimmickObjectReset(fldGimmickObjectWork_tag *a0);
-void fldGimmickObjectExtSetRate(fldGimmickObjectExtWork_tag *a0, f32 a1);
-gfdTask_tag *fldMainSetEnable(gfdTask_tag *a0, char a1);
-gfdTask_tag *fldMainSetVisible(gfdTask_tag *a0, char a1);
-gfdTask_tag *fldMainSetRatio(gfdTask_tag *a0, f32 a1);
-s64 fldTaskSetWorkFlagBit1(gfdTask_tag *a0, char a1);
+s64 fldDngFilterCalcParam(fldDngFilterParam_t *a0, _VmathQuat *a1, f32 a2, f32 a3, f32 a4, f32 a5);
+s64 fldDngFilterUpdate(gfdTask *a1, f32 a1_);
+void fldDngFilterRenderCallback(fldDngFilterRenderCtx *a0, void *pUserData);
+void fldDngFilterRelease(gfdTask *a0);
+s64 fldDngFilterSetEnable(gfdTask *a0, char a1);
+gfdTask *fldMainSetStatus(gfdTask *a0, char a1, char a2, char a3);
+s64 fldDngFilterSetDefaultAlpha(gfdTask *a0, char a1);
+void fldGimmickObjectReset(fldGimmickObjectWork *a0);
+void fldGimmickObjectExtSetRate(fldGimmickObjectExtWork *a0, f32 a1);
+gfdTask *fldMainSetEnable(gfdTask *a0, char a1);
+gfdTask *fldMainSetVisible(gfdTask *a0, char a1);
+gfdTask *fldMainSetRatio(gfdTask *a0, f32 a1);
+s64 fldTaskSetWorkFlagBit1(gfdTask *a0, char a1);
 s64 fldDngFilterNop(void);
 s64 fldDngFilterRender(void);
-gfdTask_tag *fldFlsBackTaskStart(gfdTask_tag *a1, s64 a1_);
-s64 fldFlsBackTaskUpdate(gfdTask_tag *a1, f32 a1_);
-s64 fldFlsBackTaskDestroy(gfdTask_tag *a0);
-s64 fldTaskReqFlashback(gfdTask_tag *result);
-gfdTask_tag *fldFlashbackReset(gfdTask_tag *a0);
-gfdTask_tag *fldFlashbackSetEnable(gfdTask_tag *result, char a1);
-s64 fldTaskSetWaitTime(gfdTask_tag *result, f32 a1);
+gfdTask *fldFlsBackTaskStart(gfdTask *a1, s64 a1_);
+s64 fldFlsBackTaskUpdate(gfdTask *a1, f32 a1_);
+s64 fldFlsBackTaskDestroy(gfdTask *a0);
+s64 fldTaskReqFlashback(gfdTask *result);
+gfdTask *fldFlashbackReset(gfdTask *a0);
+gfdTask *fldFlashbackSetEnable(gfdTask *result, char a1);
+s64 fldTaskSetWaitTime(gfdTask *result, f32 a1);
 #ifdef __cplusplus
 }
 #endif

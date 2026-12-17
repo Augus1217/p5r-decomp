@@ -4,63 +4,53 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Unit_rotCam_fields
+/// Size 0x78.
+class CutsceneCmd_Unit_rotCam
 {
-    u8 m_unk8[112];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_fields, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_fields, m_unk8, 0);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Type; ///< 0x10
+    u8 m_unk14[16]; ///< 0x14
+    s8 m_Flags; ///< 0x24
+    u8 m_unk25[27]; ///< 0x25
+    btlSmartPointerNode *m_pNode; ///< 0x40
+    s64 m_pBuffer; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    s64 m_listHead; ///< 0x58
+    void *m_pNext; ///< 0x60
+    btlBossActionListEntry **m_pHead; ///< 0x68
+    s32 m_EntryNum; ///< 0x70
+    u8 m_unk74[4]; ///< 0x74
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_rotCam
-{
-    btl_event_CutsceneCmd_Unit_rotCam_fields fields;
     virtual ~CutsceneCmd_Unit_rotCam();
-    virtual s64 Read(void**a0);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
-    virtual void Reset(btl_event_CutsceneCmdPackage*a0);
+    virtual s64 Read(void **a0);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Unit_rotCam();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_rotCam, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam, fields, 8);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_rotCam_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_rotCam_vtbl, ReadBaseData, 120);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_Type, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pNode, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pBuffer, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_listHead, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pNext, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pHead, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_EntryNum, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk74, 116);

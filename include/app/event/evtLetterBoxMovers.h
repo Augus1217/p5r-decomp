@@ -3,55 +3,59 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtLetterBoxInitTarget_tag
+/// Size 0x40.
+typedef struct evtLetterBoxInitTarget_tag
 {
-    u8 unk0[56];
-    s64 pState;
-};
-SIZE_ASSERT(evtLetterBoxInitTarget_tag, 64);
-OFFSET_ASSERT(evtLetterBoxInitTarget_tag, unk0, 0);
-OFFSET_ASSERT(evtLetterBoxInitTarget_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pState; ///< 0x38
+} evtLetterBoxInitTarget;
+SIZE_ASSERT(evtLetterBoxInitTarget, 64);
+OFFSET_ASSERT(evtLetterBoxInitTarget, unk0, 0);
+OFFSET_ASSERT(evtLetterBoxInitTarget, pState, 56);
 
-struct evtLetterBoxParseFloatState_tag
+/// Size 0x40.
+typedef struct evtLetterBoxParseFloatState_tag
 {
-    u8 unk0[56];
-    s64 pParams;
-};
-SIZE_ASSERT(evtLetterBoxParseFloatState_tag, 64);
-OFFSET_ASSERT(evtLetterBoxParseFloatState_tag, unk0, 0);
-OFFSET_ASSERT(evtLetterBoxParseFloatState_tag, pParams, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParams; ///< 0x38
+} evtLetterBoxParseFloatState;
+SIZE_ASSERT(evtLetterBoxParseFloatState, 64);
+OFFSET_ASSERT(evtLetterBoxParseFloatState, unk0, 0);
+OFFSET_ASSERT(evtLetterBoxParseFloatState, pParams, 56);
 
-struct evtMiscMoverWriteSrc_tag
+/// Size 0x40.
+typedef struct evtMiscMoverWriteSrc_tag
 {
-    u8 unk0[56];
-    s64 pMoverRecord;
-};
-SIZE_ASSERT(evtMiscMoverWriteSrc_tag, 64);
-OFFSET_ASSERT(evtMiscMoverWriteSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscMoverWriteSrc_tag, pMoverRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverRecord; ///< 0x38
+} evtMiscMoverWriteSrc;
+SIZE_ASSERT(evtMiscMoverWriteSrc, 64);
+OFFSET_ASSERT(evtMiscMoverWriteSrc, unk0, 0);
+OFFSET_ASSERT(evtMiscMoverWriteSrc, pMoverRecord, 56);
 
-struct evtMiscObjectWriteSrc_tag
+/// Size 0x40.
+typedef struct evtMiscObjectWriteSrc_tag
 {
-    u8 unk0[56];
-    s64 pObjectRecord;
-};
-SIZE_ASSERT(evtMiscObjectWriteSrc_tag, 64);
-OFFSET_ASSERT(evtMiscObjectWriteSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscObjectWriteSrc_tag, pObjectRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pObjectRecord; ///< 0x38
+} evtMiscObjectWriteSrc;
+SIZE_ASSERT(evtMiscObjectWriteSrc, 64);
+OFFSET_ASSERT(evtMiscObjectWriteSrc, unk0, 0);
+OFFSET_ASSERT(evtMiscObjectWriteSrc, pObjectRecord, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtLetterBoxDestroyMovers(evtMoverPfx_tag *a0);
-void evtLetterBoxInitParams(s64 a0, evtLetterBoxInitTarget_tag *a1);
-s64 evtLetterBoxParseFloatParams(evtLetterBoxParseFloatState_tag *a0, void *a1, s64 a2);
-void evtMiscWriteObjectRecord(void *a0, evtMiscObjectWriteSrc_tag *a1, char a2);
-s64 evtCommandRequestPfxWater(evtCommandArgPfx_tag *a0);
-bool evtLetterBoxUpdateMovers(evtMoverPfx_tag *a0);
-void evtLetterBoxFinishMovers(evtMoverPfx_tag *a0);
-void evtLetterBoxResetState(s64 a0, evtCmdWork_tag *a1);
-s64 evtLetterBoxParseFloatArgs(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteMoverRecord(void *a0, evtMiscMoverWriteSrc_tag *a1, char a2);
+void evtLetterBoxDestroyMovers(evtMoverPfx *a0);
+void evtLetterBoxInitParams(s64 a0, evtLetterBoxInitTarget *a1);
+s64 evtLetterBoxParseFloatParams(evtLetterBoxParseFloatState *a0, void *a1, s64 a2);
+void evtMiscWriteObjectRecord(void *a0, evtMiscObjectWriteSrc *a1, char a2);
+s64 evtCommandRequestPfxWater(evtCommandArgPfx *a0);
+bool evtLetterBoxUpdateMovers(evtMoverPfx *a0);
+void evtLetterBoxFinishMovers(evtMoverPfx *a0);
+void evtLetterBoxResetState(s64 a0, evtCmdWork *a1);
+s64 evtLetterBoxParseFloatArgs(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteMoverRecord(void *a0, evtMiscMoverWriteSrc *a1, char a2);
 #ifdef __cplusplus
 }
 #endif

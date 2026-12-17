@@ -2,365 +2,395 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlUnitList.h"
 
 #ifdef __cplusplus
-struct btlFieldObject
+class btlFieldObject
 {
+public:
     // layout unknown: no IDB struct
     ~btlFieldObject();
 };
-#else
 #endif
 
-struct gameObjFields_tag
+/// Size 0x70.
+struct btlUnitList_fields
 {
-    btlUnitList_fields base;
+    s64 m_pAllocOps; ///< 0x0
+    s8 m_pHead; ///< 0x8
+    u8 m_unk11[3]; ///< 0x9
+    s32 m_Mode; ///< 0xC
+    s32 m_Id; ///< 0x10
+    s32 m_Stage; ///< 0x14
+    s32 m_Count; ///< 0x18
+    s16 m_Index; ///< 0x1C
+    u8 m_unk26[2]; ///< 0x1E
+    s64 m_pCurrent; ///< 0x20
+    s16 m_State; ///< 0x28
+    u8 m_unk32[2]; ///< 0x2A
+    s32 m_Flags; ///< 0x2C
+    u8 m_unk38[16]; ///< 0x30
+    s64 m_pRecordList; ///< 0x40
+    u8 m_unk50[8]; ///< 0x48
+    s64 m_pLast; ///< 0x50
+    s32 m_RecordNum; ///< 0x58
+    u8 m_unk64[12]; ///< 0x5C
+    s32 m_pEnd; ///< 0x68
+    u8 m_unk74[4]; ///< 0x6C
 };
-SIZE_ASSERT(gameObjFields_tag, 112);
-OFFSET_ASSERT(gameObjFields_tag, base, 0);
+SIZE_ASSERT(btlUnitList_fields, 112);
+OFFSET_ASSERT(btlUnitList_fields, m_pAllocOps, 0);
+OFFSET_ASSERT(btlUnitList_fields, m_pHead, 8);
+OFFSET_ASSERT(btlUnitList_fields, m_unk11, 9);
+OFFSET_ASSERT(btlUnitList_fields, m_Mode, 12);
+OFFSET_ASSERT(btlUnitList_fields, m_Id, 16);
+OFFSET_ASSERT(btlUnitList_fields, m_Stage, 20);
+OFFSET_ASSERT(btlUnitList_fields, m_Count, 24);
+OFFSET_ASSERT(btlUnitList_fields, m_Index, 28);
+OFFSET_ASSERT(btlUnitList_fields, m_unk26, 30);
+OFFSET_ASSERT(btlUnitList_fields, m_pCurrent, 32);
+OFFSET_ASSERT(btlUnitList_fields, m_State, 40);
+OFFSET_ASSERT(btlUnitList_fields, m_unk32, 42);
+OFFSET_ASSERT(btlUnitList_fields, m_Flags, 44);
+OFFSET_ASSERT(btlUnitList_fields, m_unk38, 48);
+OFFSET_ASSERT(btlUnitList_fields, m_pRecordList, 64);
+OFFSET_ASSERT(btlUnitList_fields, m_unk50, 72);
+OFFSET_ASSERT(btlUnitList_fields, m_pLast, 80);
+OFFSET_ASSERT(btlUnitList_fields, m_RecordNum, 88);
+OFFSET_ASSERT(btlUnitList_fields, m_unk64, 92);
+OFFSET_ASSERT(btlUnitList_fields, m_pEnd, 104);
+OFFSET_ASSERT(btlUnitList_fields, m_unk74, 108);
+
+/// Size 0x70.
+typedef struct gameObjFields_tag
+{
+    btlUnitList_fields base; ///< 0x0
+} gameObjFields;
+SIZE_ASSERT(gameObjFields, 112);
+OFFSET_ASSERT(gameObjFields, base, 0);
 
 #ifdef __cplusplus
-struct btlFieldObjectGame
+/// Size 0x78.
+class btlFieldObjectGame
 {
-    gameObjFields_tag fields;
+public:
+    gameObjFields fields; ///< 0x8
+
     virtual ~btlFieldObjectGame();
+    virtual s64 SetupEncount();
+    virtual s64 UnitCreateRand();
+    virtual s64 UnitCreateByMode();
+    virtual s64 UnitAddByFlag();
+    virtual s64 UnitAddBattle();
+    virtual s64 UnitAddStatus();
+    virtual s64 UnitCreatePlaced();
+    virtual s64 UnitAddFlagged();
+    virtual s64 UnitAddById();
+    virtual s64 UnitUpdateTurn();
+    virtual s64 UnitReset();
+    virtual s64 UnitUpdatePkg();
+    virtual s64 UnitUpdatePkgEnemy();
+    virtual s64 UnitCreateRandB();
+    virtual s64 UnitSetEnemy();
+    virtual s64 UnitSetEnemyAct();
+    virtual s64 UnitSetEnemyBuf();
+    virtual s64 UnitTurnStep();
+    virtual s64 UnitSetStatusBad();
+    virtual s64 UnitCreateRandC();
+    virtual s64 UnitClear();
+    virtual s64 ObjRebuild();
+    virtual s64 ObjResetMarkedA();
+    virtual s64 ObjResetMarkedB();
+    virtual s64 ObjCreateLinked();
+    virtual s64 ObjCreateMarked();
+    virtual s64 ObjNoopFirst();
+    virtual s64 ObjNoopSecond();
+    virtual s64 ObjSpawnRandomA();
+    virtual s64 ObjSpawnRandomB();
+    virtual s64 ObjEnsureSlotA();
+    virtual s64 ObjEnsureSlotB();
+    virtual s64 ObjEnsureSlotC();
+    virtual s64 ObjEnsureSlotD();
+    virtual s64 ObjEnsureSlotE();
+    virtual s64 ObjEnsureSlotF();
+    virtual s64 ObjEnsureSlotG();
+    virtual s64 ObjEnsureSlotH();
+    virtual s64 ObjSpawnFlagged();
+    virtual s64 ObjApplyPackage();
+    virtual s64 ObjCreateMarkedAlt();
+    virtual s64 StateNop();
+    virtual s64 FieldAddEnemyNode();
+    virtual s64 FieldAddRandNode();
+    virtual s64 FieldAddUniqueNode();
+    virtual s64 FieldAddModeNode();
+    virtual s64 Idle();
+    virtual s64 Pause();
+    virtual s64 Resume();
+    virtual s64 Cancel();
+    virtual s64 Finish();
+    virtual s64 Skip();
+    virtual s64 Commit();
+    virtual s64 Clear();
+    virtual s64 FieldAddPairNode();
+    virtual s64 FieldAddDuoNode();
+    virtual s64 FieldAddOnceNode();
+    virtual s64 FieldAddTripleNode();
+    virtual s64 FieldNewNode();
+    virtual s64 FieldSelectFormation();
+    virtual s64 FieldAddCoinNode();
+    virtual s64 FieldRunActions();
+    virtual s64 FieldAddChoiceNode();
+    virtual s64 FieldAddPickNode();
+    virtual s64 FieldAddStepNode();
+    virtual s64 FieldResetAddNode();
+    virtual s64 Hold();
+    virtual s64 Wait();
+    virtual s64 Flush();
+    virtual s64 FieldResetAddTripleNode();
+    virtual s64 FieldResetAddNodeSet();
+    virtual s64 FieldResetAddNodeKind();
+    virtual s64 SupportMsgPush833();
+    virtual s64 SupportMsgPush836();
+    virtual s64 SupportMsgPush839();
+    virtual s64 SupportMsgPush844();
+    virtual s64 SupportMsgPush846();
+    virtual s64 SupportMsgPush848();
+    virtual s64 SupportMsgPushByTable();
+    virtual s64 GetRate();
+    virtual s64 SupportCheckParty908();
+    virtual s64 SupportCheckParty909();
+    virtual s64 SupportCheckParty918();
+    virtual s64 ExecuteAction(btl::action::Participate *a0);
+    virtual s64 ParticipateSupportSelect86();
+    virtual s64 ParticipateSupportSelect87();
+    virtual s64 ParticipateSupportSelect88();
+    virtual s64 ParticipateSupportSelect89();
+    virtual s64 ParticipateSupportSelect90();
+    virtual s64 ParticipateSupportSelect91();
+    virtual s64 ParticipateSupportSelect92();
+    virtual s64 CheckSupport(u64 *a0);
+    virtual s64 ParticipateSupportSelect94();
+    virtual bool CheckActionUnit(u16 a0, u16 a1);
+    virtual s64 SupportMsgPushFlagged96();
+    virtual s64 SupportMsgPushFlagged97();
 };
-#else
-struct btlFieldObjectGame
-{
-    btlFieldObjectGame_vtbl *__vftable;
-    gameObjFields_tag fields;
-};
-#endif
 SIZE_ASSERT(btlFieldObjectGame, 120);
 OFFSET_ASSERT(btlFieldObjectGame, fields, 8);
+#endif
 
-struct btlFieldObjectGame_vtbl
+/// Size 0x78.
+typedef struct btlFieldObject_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*SetupEncount)(void);
-    s64(*UnitCreateRand)(void);
-    s64(*UnitCreateByMode)(void);
-    s64(*UnitAddByFlag)(void);
-    s64(*UnitAddBattle)(void);
-    s64(*UnitAddStatus)(void);
-    s64(*UnitCreatePlaced)(void);
-    s64(*UnitAddFlagged)(void);
-    s64(*UnitAddById)(void);
-    s64(*UnitUpdateTurn)(void);
-    s64(*UnitReset)(void);
-    s64(*UnitUpdatePkg)(void);
-    s64(*UnitUpdatePkgEnemy)(void);
-    s64(*UnitCreateRandB)(void);
-    s64(*UnitSetEnemy)(void);
-    s64(*UnitSetEnemyAct)(void);
-    s64(*UnitSetEnemyBuf)(void);
-    s64(*UnitTurnStep)(void);
-    s64(*UnitSetStatusBad)(void);
-    s64(*UnitCreateRandC)(void);
-    s64(*UnitClear)(void);
-    s64(*ObjRebuild)(void);
-    s64(*ObjResetMarkedA)(void);
-    s64(*ObjResetMarkedB)(void);
-    s64(*ObjCreateLinked)(void);
-    s64(*ObjCreateMarked)(void);
-    s64(*ObjNoopFirst)(void);
-    s64(*ObjNoopSecond)(void);
-    s64(*ObjSpawnRandomA)(void);
-    s64(*ObjSpawnRandomB)(void);
-    s64(*ObjEnsureSlotA)(void);
-    s64(*ObjEnsureSlotB)(void);
-    s64(*ObjEnsureSlotC)(void);
-    s64(*ObjEnsureSlotD)(void);
-    s64(*ObjEnsureSlotE)(void);
-    s64(*ObjEnsureSlotF)(void);
-    s64(*ObjEnsureSlotG)(void);
-    s64(*ObjEnsureSlotH)(void);
-    s64(*ObjSpawnFlagged)(void);
-    s64(*ObjApplyPackage)(void);
-    s64(*ObjCreateMarkedAlt)(void);
-    s64(*StateNop)(void);
-    s64(*FieldAddEnemyNode)(void);
-    s64(*FieldAddRandNode)(void);
-    s64(*FieldAddUniqueNode)(void);
-    s64(*FieldAddModeNode)(void);
-    s64(*Idle)(void);
-    s64(*Pause)(void);
-    s64(*Resume)(void);
-    s64(*Cancel)(void);
-    s64(*Finish)(void);
-    s64(*Skip)(void);
-    s64(*Commit)(void);
-    s64(*Clear)(void);
-    s64(*FieldAddPairNode)(void);
-    s64(*FieldAddDuoNode)(void);
-    s64(*FieldAddOnceNode)(void);
-    s64(*FieldAddTripleNode)(void);
-    s64(*FieldNewNode)(void);
-    s64(*FieldSelectFormation)(void);
-    s64(*FieldAddCoinNode)(void);
-    s64(*FieldRunActions)(void);
-    s64(*FieldAddChoiceNode)(void);
-    s64(*FieldAddPickNode)(void);
-    s64(*FieldAddStepNode)(void);
-    s64(*FieldResetAddNode)(void);
-    s64(*Hold)(void);
-    s64(*Wait)(void);
-    s64(*Flush)(void);
-    s64(*FieldResetAddTripleNode)(void);
-    s64(*FieldResetAddNodeSet)(void);
-    s64(*FieldResetAddNodeKind)(void);
-    s64(*SupportMsgPush833)(void);
-    s64(*SupportMsgPush836)(void);
-    s64(*SupportMsgPush839)(void);
-    s64(*SupportMsgPush844)(void);
-    s64(*SupportMsgPush846)(void);
-    s64(*SupportMsgPush848)(void);
-    s64(*SupportMsgPushByTable)(void);
-    s64(*GetRate)(void);
-    s64(*SupportCheckParty908)(void);
-    s64(*SupportCheckParty909)(void);
-    s64(*SupportCheckParty918)(void);
-    s64(*ExecuteAction)(btlActionWork_tag *, btl_action_Participate *);
-    s64(*ParticipateSupportSelect86)(void);
-    s64(*ParticipateSupportSelect87)(void);
-    s64(*ParticipateSupportSelect88)(void);
-    s64(*ParticipateSupportSelect89)(void);
-    s64(*ParticipateSupportSelect90)(void);
-    s64(*ParticipateSupportSelect91)(void);
-    s64(*ParticipateSupportSelect92)(void);
-    s64(*CheckSupport)(btlActionWorkHeader_tag *, u64 *);
-    s64(*ParticipateSupportSelect94)(void);
-    bool(*CheckActionUnit)(fldFieldState_tag *, u16, u16);
-    s64(*SupportMsgPushFlagged96)(void);
-    s64(*SupportMsgPushFlagged97)(void);
-};
-SIZE_ASSERT(btlFieldObjectGame_vtbl, 784);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, dtor, 0);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SetupEncount, 16);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitCreateRand, 24);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitCreateByMode, 32);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitAddByFlag, 40);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitAddBattle, 48);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitAddStatus, 56);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitCreatePlaced, 64);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitAddFlagged, 72);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitAddById, 80);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitUpdateTurn, 88);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitReset, 96);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitUpdatePkg, 104);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitUpdatePkgEnemy, 112);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitCreateRandB, 120);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitSetEnemy, 128);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitSetEnemyAct, 136);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitSetEnemyBuf, 144);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitTurnStep, 152);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitSetStatusBad, 160);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitCreateRandC, 168);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, UnitClear, 176);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjRebuild, 184);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjResetMarkedA, 192);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjResetMarkedB, 200);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjCreateLinked, 208);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjCreateMarked, 216);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjNoopFirst, 224);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjNoopSecond, 232);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjSpawnRandomA, 240);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjSpawnRandomB, 248);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotA, 256);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotB, 264);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotC, 272);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotD, 280);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotE, 288);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotF, 296);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotG, 304);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjEnsureSlotH, 312);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjSpawnFlagged, 320);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjApplyPackage, 328);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ObjCreateMarkedAlt, 336);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, StateNop, 344);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddEnemyNode, 352);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddRandNode, 360);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddUniqueNode, 368);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddModeNode, 376);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Idle, 384);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Pause, 392);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Resume, 400);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Cancel, 408);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Finish, 416);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Skip, 424);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Commit, 432);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Clear, 440);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddPairNode, 448);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddDuoNode, 456);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddOnceNode, 464);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddTripleNode, 472);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldNewNode, 480);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldSelectFormation, 488);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddCoinNode, 496);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldRunActions, 504);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddChoiceNode, 512);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddPickNode, 520);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldAddStepNode, 528);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldResetAddNode, 536);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Hold, 544);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Wait, 552);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, Flush, 560);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldResetAddTripleNode, 568);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldResetAddNodeSet, 576);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, FieldResetAddNodeKind, 584);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush833, 592);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush836, 600);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush839, 608);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush844, 616);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush846, 624);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPush848, 632);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPushByTable, 640);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, GetRate, 648);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportCheckParty908, 656);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportCheckParty909, 664);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportCheckParty918, 672);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ExecuteAction, 680);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect86, 688);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect87, 696);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect88, 704);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect89, 712);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect90, 720);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect91, 728);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect92, 736);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, CheckSupport, 744);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, ParticipateSupportSelect94, 752);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, CheckActionUnit, 760);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPushFlagged96, 768);
-OFFSET_ASSERT(btlFieldObjectGame_vtbl, SupportMsgPushFlagged97, 776);
+    s64 pVtbl; ///< 0x0
+    s64 childList; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    s32 unk20; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pHandler; ///< 0x28
+    s64 pRes; ///< 0x30
+    s64 pUnit; ///< 0x38
+    s32 state; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+    s64 subObj; ///< 0x48
+    s64 listHead; ///< 0x50
+    s64 unk58; ///< 0x58
+    s32 unk60; ///< 0x60
+    u8 unk64[20]; ///< 0x64
+} btlFieldObject_t;
+SIZE_ASSERT(btlFieldObject_t, 120);
+OFFSET_ASSERT(btlFieldObject_t, pVtbl, 0);
+OFFSET_ASSERT(btlFieldObject_t, childList, 8);
+OFFSET_ASSERT(btlFieldObject_t, unk10, 16);
+OFFSET_ASSERT(btlFieldObject_t, unk18, 24);
+OFFSET_ASSERT(btlFieldObject_t, unk20, 32);
+OFFSET_ASSERT(btlFieldObject_t, unk24, 36);
+OFFSET_ASSERT(btlFieldObject_t, pHandler, 40);
+OFFSET_ASSERT(btlFieldObject_t, pRes, 48);
+OFFSET_ASSERT(btlFieldObject_t, pUnit, 56);
+OFFSET_ASSERT(btlFieldObject_t, state, 64);
+OFFSET_ASSERT(btlFieldObject_t, unk44, 68);
+OFFSET_ASSERT(btlFieldObject_t, subObj, 72);
+OFFSET_ASSERT(btlFieldObject_t, listHead, 80);
+OFFSET_ASSERT(btlFieldObject_t, unk58, 88);
+OFFSET_ASSERT(btlFieldObject_t, unk60, 96);
+OFFSET_ASSERT(btlFieldObject_t, unk64, 100);
 
-struct btlFieldObject_tag
+/// Size 0x10.
+typedef struct fldParticipateEncountEntry_tag
 {
-    s64 pVtbl;
-    s64 childList;
-    s64 unk10;
-    s64 unk18;
-    s32 unk20;
-    u8 unk24[4];
-    s64 pHandler;
-    s64 pRes;
-    s64 pUnit;
-    s32 state;
-    u8 unk44[4];
-    s64 subObj;
-    s64 listHead;
-    s64 unk58;
-    s32 unk60;
-    u8 unk64[20];
-};
-SIZE_ASSERT(btlFieldObject_tag, 120);
-OFFSET_ASSERT(btlFieldObject_tag, pVtbl, 0);
-OFFSET_ASSERT(btlFieldObject_tag, childList, 8);
-OFFSET_ASSERT(btlFieldObject_tag, unk10, 16);
-OFFSET_ASSERT(btlFieldObject_tag, unk18, 24);
-OFFSET_ASSERT(btlFieldObject_tag, unk20, 32);
-OFFSET_ASSERT(btlFieldObject_tag, unk24, 36);
-OFFSET_ASSERT(btlFieldObject_tag, pHandler, 40);
-OFFSET_ASSERT(btlFieldObject_tag, pRes, 48);
-OFFSET_ASSERT(btlFieldObject_tag, pUnit, 56);
-OFFSET_ASSERT(btlFieldObject_tag, state, 64);
-OFFSET_ASSERT(btlFieldObject_tag, unk44, 68);
-OFFSET_ASSERT(btlFieldObject_tag, subObj, 72);
-OFFSET_ASSERT(btlFieldObject_tag, listHead, 80);
-OFFSET_ASSERT(btlFieldObject_tag, unk58, 88);
-OFFSET_ASSERT(btlFieldObject_tag, unk60, 96);
-OFFSET_ASSERT(btlFieldObject_tag, unk64, 100);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldParticipateEncountEntry;
+SIZE_ASSERT(fldParticipateEncountEntry, 16);
+OFFSET_ASSERT(fldParticipateEncountEntry, unk0, 0);
+OFFSET_ASSERT(fldParticipateEncountEntry, unk8, 8);
 
-struct fldParticipateEncountEntry_tag
+/// Size 0x30.
+typedef struct fldParticipateEncountExt_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldParticipateEncountEntry_tag, 16);
-OFFSET_ASSERT(fldParticipateEncountEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldParticipateEncountEntry_tag, unk8, 8);
+    u8 unk0[32]; ///< 0x0
+    fldParticipateEncountSub *unk20; ///< 0x20
+    fldParticipateEncountList *unk28; ///< 0x28
+} fldParticipateEncountExt;
+SIZE_ASSERT(fldParticipateEncountExt, 48);
+OFFSET_ASSERT(fldParticipateEncountExt, unk0, 0);
+OFFSET_ASSERT(fldParticipateEncountExt, unk20, 32);
+OFFSET_ASSERT(fldParticipateEncountExt, unk28, 40);
 
-struct fldParticipateEncountExt_tag
+/// Size 0xCF8.
+typedef struct fldParticipateEncountInfo_tag
 {
-    u8 unk0[32];
-    fldParticipateEncountSub_tag *unk20;
-    fldParticipateEncountList_tag *unk28;
-};
-SIZE_ASSERT(fldParticipateEncountExt_tag, 48);
-OFFSET_ASSERT(fldParticipateEncountExt_tag, unk0, 0);
-OFFSET_ASSERT(fldParticipateEncountExt_tag, unk20, 32);
-OFFSET_ASSERT(fldParticipateEncountExt_tag, unk28, 40);
+    u8 unk0[272]; ///< 0x0
+    fldParticipateEncountExt *pEncountExt; ///< 0x110
+    u8 unk118[312]; ///< 0x118
+    s64 pEffectEntry; ///< 0x250
+    u8 unk258[20]; ///< 0x258
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[4]; ///< 0x278
+    s32 tableId; ///< 0x27C
+    s32 encountId; ///< 0x280
+    u8 unk280[2668]; ///< 0x284
+    s32 mode; ///< 0xCF0
+    s32 unkcf0; ///< 0xCF4
+} fldParticipateEncountInfo;
+SIZE_ASSERT(fldParticipateEncountInfo, 3320);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk0, 0);
+OFFSET_ASSERT(fldParticipateEncountInfo, pEncountExt, 272);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk118, 280);
+OFFSET_ASSERT(fldParticipateEncountInfo, pEffectEntry, 592);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk258, 600);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk26c, 624);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk274, 632);
+OFFSET_ASSERT(fldParticipateEncountInfo, tableId, 636);
+OFFSET_ASSERT(fldParticipateEncountInfo, encountId, 640);
+OFFSET_ASSERT(fldParticipateEncountInfo, unk280, 644);
+OFFSET_ASSERT(fldParticipateEncountInfo, mode, 3312);
+OFFSET_ASSERT(fldParticipateEncountInfo, unkcf0, 3316);
 
-struct fldParticipateEncountInfo_tag
+/// Size 0x30.
+typedef struct fldParticipateEncountList_tag
 {
-    u8 unk0[272];
-    fldParticipateEncountExt_tag *pEncountExt;
-    u8 unk118[312];
-    s64 pEffectEntry;
-    u8 unk258[20];
-    u8 pad_26c[4];
-    s64 unk26c;
-    u8 unk274[8];
-    s32 encountId;
-    u8 unk280[2672];
-    s32 unkcf0;
-};
-SIZE_ASSERT(fldParticipateEncountInfo_tag, 3320);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, pEncountExt, 272);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk118, 280);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, pEffectEntry, 592);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk258, 600);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk26c, 624);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk274, 632);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, encountId, 640);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unk280, 644);
-OFFSET_ASSERT(fldParticipateEncountInfo_tag, unkcf0, 3316);
+    u8 unk0[40]; ///< 0x0
+    fldParticipateEncountEntry *unk28; ///< 0x28
+} fldParticipateEncountList;
+SIZE_ASSERT(fldParticipateEncountList, 48);
+OFFSET_ASSERT(fldParticipateEncountList, unk0, 0);
+OFFSET_ASSERT(fldParticipateEncountList, unk28, 40);
 
-struct fldParticipateEncountList_tag
+/// Size 0x10.
+typedef struct fldParticipateEncountSub_tag
 {
-    u8 unk0[40];
-    fldParticipateEncountEntry_tag *unk28;
-};
-SIZE_ASSERT(fldParticipateEncountList_tag, 48);
-OFFSET_ASSERT(fldParticipateEncountList_tag, unk0, 0);
-OFFSET_ASSERT(fldParticipateEncountList_tag, unk28, 40);
-
-struct fldParticipateEncountSub_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldParticipateEncountSub_tag, 16);
-OFFSET_ASSERT(fldParticipateEncountSub_tag, unk0, 0);
-OFFSET_ASSERT(fldParticipateEncountSub_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldParticipateEncountSub;
+SIZE_ASSERT(fldParticipateEncountSub, 16);
+OFFSET_ASSERT(fldParticipateEncountSub, unk0, 0);
+OFFSET_ASSERT(fldParticipateEncountSub, unk8, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush833(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPush833(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush836(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPush836(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush839(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPush839(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush844(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPush844(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush846(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPush846(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPush848(btlFieldObjectGame *a0);
-s64 fldSupportMsgPushByTable(btlFieldObjectGame *a0, btl_Package *a1, s16 a2);
-s64 fldSupportCheckParty908(btlFieldObjectGame *a0, fldEncountInfo_tag *a1);
-s64 fldSupportCheckParty909(btlFieldObjectGame *a0, fldEncountInfo_tag *a1);
-s64 fldSupportCheckParty918(btlFieldObjectGame *a0, fldEncountInfo_tag *a1, u16 a2);
-s64 fldParticipateSupportSelect86(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect87(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect88(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect89(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect90(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect91(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect92(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldParticipateSupportSelect94(btlFieldObjectGame *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
+#else
+s64 fldSupportMsgPush848(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldSupportMsgPushByTable(btlFieldObjectGame *a0, btl::Package *a1, s16 a2);
+#else
+s64 fldSupportMsgPushByTable(void *a0, void *a1, s16 a2);
+#endif
+#ifdef __cplusplus
+s64 fldSupportCheckParty908(btlFieldObjectGame *a0, fldEncountInfo *a1);
+#else
+s64 fldSupportCheckParty908(void *a0, fldEncountInfo *a1);
+#endif
+#ifdef __cplusplus
+s64 fldSupportCheckParty909(btlFieldObjectGame *a0, fldEncountInfo *a1);
+#else
+s64 fldSupportCheckParty909(void *a0, fldEncountInfo *a1);
+#endif
+#ifdef __cplusplus
+s64 fldSupportCheckParty918(btlFieldObjectGame *a0, fldEncountInfo *a1, u16 a2);
+#else
+s64 fldSupportCheckParty918(void *a0, fldEncountInfo *a1, u16 a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect86(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect86(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect87(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect87(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect88(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect88(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect89(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect89(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect90(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect90(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect91(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect91(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect92(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect92(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldParticipateSupportSelect94(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldParticipateSupportSelect94(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPushFlagged96(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPushFlagged96(void *a0);
+#endif
+#ifdef __cplusplus
 s64 fldSupportMsgPushFlagged97(btlFieldObjectGame *a0);
+#else
+s64 fldSupportMsgPushFlagged97(void *a0);
+#endif
 #ifdef __cplusplus
 }
 #endif

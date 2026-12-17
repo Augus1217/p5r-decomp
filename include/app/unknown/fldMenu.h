@@ -4,272 +4,256 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct appSaveDataRainTexture
+/// Size 0x8.
+class appSaveDataRainTexture
 {
+public:
     virtual ~appSaveDataRainTexture();
+    virtual s64 Update();
 };
-#else
-struct appSaveDataRainTexture
-{
-    appSaveDataRainTexture_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(appSaveDataRainTexture, 8);
+#endif
 
-struct appSaveDataRainTexture_vtbl
+/// Size 0x128.
+typedef struct appSaveDataWriteState_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Update)(void);
-};
-SIZE_ASSERT(appSaveDataRainTexture_vtbl, 24);
-OFFSET_ASSERT(appSaveDataRainTexture_vtbl, dtor, 0);
-OFFSET_ASSERT(appSaveDataRainTexture_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appSaveDataRainTexture_vtbl, Update, 16);
-
-struct appSaveDataWriteState_tag
-{
-    u8 unk0[170];
-    u8 flags;
-    u8 unkab[77];
-    s64 pFile;
-    u8 unk100[8];
-    s32 fileHandle;
-    u8 unk10c[4];
-    s64 pParams;
-    s64 pInfo;
-    s32 version;
-    s32 writeResult;
-};
-SIZE_ASSERT(appSaveDataWriteState_tag, 296);
-OFFSET_ASSERT(appSaveDataWriteState_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataWriteState_tag, flags, 170);
-OFFSET_ASSERT(appSaveDataWriteState_tag, unkab, 171);
-OFFSET_ASSERT(appSaveDataWriteState_tag, pFile, 248);
-OFFSET_ASSERT(appSaveDataWriteState_tag, unk100, 256);
-OFFSET_ASSERT(appSaveDataWriteState_tag, fileHandle, 264);
-OFFSET_ASSERT(appSaveDataWriteState_tag, unk10c, 268);
-OFFSET_ASSERT(appSaveDataWriteState_tag, pParams, 272);
-OFFSET_ASSERT(appSaveDataWriteState_tag, pInfo, 280);
-OFFSET_ASSERT(appSaveDataWriteState_tag, version, 288);
-OFFSET_ASSERT(appSaveDataWriteState_tag, writeResult, 292);
+    u8 unk0[170]; ///< 0x0
+    u8 flags; ///< 0xAA
+    u8 unkab[77]; ///< 0xAB
+    s64 pFile; ///< 0xF8
+    u8 unk100[8]; ///< 0x100
+    s32 fileHandle; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+    s64 pParams; ///< 0x110
+    s64 pInfo; ///< 0x118
+    s32 version; ///< 0x120
+    s32 writeResult; ///< 0x124
+} appSaveDataWriteState;
+SIZE_ASSERT(appSaveDataWriteState, 296);
+OFFSET_ASSERT(appSaveDataWriteState, unk0, 0);
+OFFSET_ASSERT(appSaveDataWriteState, flags, 170);
+OFFSET_ASSERT(appSaveDataWriteState, unkab, 171);
+OFFSET_ASSERT(appSaveDataWriteState, pFile, 248);
+OFFSET_ASSERT(appSaveDataWriteState, unk100, 256);
+OFFSET_ASSERT(appSaveDataWriteState, fileHandle, 264);
+OFFSET_ASSERT(appSaveDataWriteState, unk10c, 268);
+OFFSET_ASSERT(appSaveDataWriteState, pParams, 272);
+OFFSET_ASSERT(appSaveDataWriteState, pInfo, 280);
+OFFSET_ASSERT(appSaveDataWriteState, version, 288);
+OFFSET_ASSERT(appSaveDataWriteState, writeResult, 292);
 
 #ifdef __cplusplus
-struct appSaveDataWriteThread
+/// Size 0x8.
+class appSaveDataWriteThread
 {
+public:
     virtual ~appSaveDataWriteThread();
-    appSaveDataWriteThread(long a0, int a1, long a2, char*a3);
+    virtual s64 Update();
+    appSaveDataWriteThread(long a0, int a1, long a2, char *a3);
 };
-#else
-struct appSaveDataWriteThread
-{
-    appSaveDataWriteThread_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(appSaveDataWriteThread, 8);
+#endif
 
-struct appSaveDataWriteThread_vtbl
+/// Size 0x4.
+typedef struct fldMenuChildEvent_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Update)(void);
-};
-SIZE_ASSERT(appSaveDataWriteThread_vtbl, 24);
-OFFSET_ASSERT(appSaveDataWriteThread_vtbl, dtor, 0);
-OFFSET_ASSERT(appSaveDataWriteThread_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appSaveDataWriteThread_vtbl, Update, 16);
+    s32 eventId; ///< 0x0
+} fldMenuChildEvent;
+SIZE_ASSERT(fldMenuChildEvent, 4);
+OFFSET_ASSERT(fldMenuChildEvent, eventId, 0);
 
-struct fldMenuChildEvent_tag
+/// Size 0x108.
+typedef struct fldMenuChildTaskState_tag
 {
-    s32 eventId;
-};
-SIZE_ASSERT(fldMenuChildEvent_tag, 4);
-OFFSET_ASSERT(fldMenuChildEvent_tag, eventId, 0);
+    u8 unk0[169]; ///< 0x0
+    u8 flags; ///< 0xA9
+    u8 unkaa[86]; ///< 0xAA
+    s64 pChild; ///< 0x100
+} fldMenuChildTaskState;
+SIZE_ASSERT(fldMenuChildTaskState, 264);
+OFFSET_ASSERT(fldMenuChildTaskState, unk0, 0);
+OFFSET_ASSERT(fldMenuChildTaskState, flags, 169);
+OFFSET_ASSERT(fldMenuChildTaskState, unkaa, 170);
+OFFSET_ASSERT(fldMenuChildTaskState, pChild, 256);
 
-struct fldMenuChildTaskState_tag
+/// Size 0x128.
+typedef struct fldMenuChildTask_tag
 {
-    u8 unk0[169];
-    u8 flags;
-    u8 unkaa[86];
-    s64 pChild;
-};
-SIZE_ASSERT(fldMenuChildTaskState_tag, 264);
-OFFSET_ASSERT(fldMenuChildTaskState_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuChildTaskState_tag, flags, 169);
-OFFSET_ASSERT(fldMenuChildTaskState_tag, unkaa, 170);
-OFFSET_ASSERT(fldMenuChildTaskState_tag, pChild, 256);
+    u8 unk0[170]; ///< 0x0
+    u8 mode; ///< 0xAA
+    u8 unkab[5]; ///< 0xAB
+    s64 unkb0; ///< 0xB0
+    s64 unkb8; ///< 0xB8
+    s64 unkc0; ///< 0xC0
+    u8 unkc8; ///< 0xC8
+    u8 unkc9[7]; ///< 0xC9
+    s64 unkd0; ///< 0xD0
+    s64 unkd8; ///< 0xD8
+    s64 unke0; ///< 0xE0
+    u8 unke8; ///< 0xE8
+    u8 unke9[7]; ///< 0xE9
+    u8 unkf0; ///< 0xF0
+    u8 unkf1[15]; ///< 0xF1
+    s64 pChild; ///< 0x100
+    s32 childId; ///< 0x108
+    u8 unk10c[24]; ///< 0x10C
+    s32 childNum; ///< 0x124
+} fldMenuChildTask;
+SIZE_ASSERT(fldMenuChildTask, 296);
+OFFSET_ASSERT(fldMenuChildTask, unk0, 0);
+OFFSET_ASSERT(fldMenuChildTask, mode, 170);
+OFFSET_ASSERT(fldMenuChildTask, unkab, 171);
+OFFSET_ASSERT(fldMenuChildTask, unkb0, 176);
+OFFSET_ASSERT(fldMenuChildTask, unkb8, 184);
+OFFSET_ASSERT(fldMenuChildTask, unkc0, 192);
+OFFSET_ASSERT(fldMenuChildTask, unkc8, 200);
+OFFSET_ASSERT(fldMenuChildTask, unkc9, 201);
+OFFSET_ASSERT(fldMenuChildTask, unkd0, 208);
+OFFSET_ASSERT(fldMenuChildTask, unkd8, 216);
+OFFSET_ASSERT(fldMenuChildTask, unke0, 224);
+OFFSET_ASSERT(fldMenuChildTask, unke8, 232);
+OFFSET_ASSERT(fldMenuChildTask, unke9, 233);
+OFFSET_ASSERT(fldMenuChildTask, unkf0, 240);
+OFFSET_ASSERT(fldMenuChildTask, unkf1, 241);
+OFFSET_ASSERT(fldMenuChildTask, pChild, 256);
+OFFSET_ASSERT(fldMenuChildTask, childId, 264);
+OFFSET_ASSERT(fldMenuChildTask, unk10c, 268);
+OFFSET_ASSERT(fldMenuChildTask, childNum, 292);
 
-struct fldMenuChildTask_tag
+/// Size 0x130.
+typedef struct fldMenuListTask_tag
 {
-    u8 unk0[170];
-    u8 mode;
-    u8 unkab[5];
-    s64 unkb0;
-    s64 unkb8;
-    s64 unkc0;
-    u8 unkc8;
-    u8 unkc9[7];
-    s64 unkd0;
-    s64 unkd8;
-    s64 unke0;
-    u8 unke8;
-    u8 unke9[7];
-    u8 unkf0;
-    u8 unkf1[15];
-    s64 pChild;
-    s32 childId;
-    u8 unk10c[24];
-    s32 childNum;
-};
-SIZE_ASSERT(fldMenuChildTask_tag, 296);
-OFFSET_ASSERT(fldMenuChildTask_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuChildTask_tag, mode, 170);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkab, 171);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkb0, 176);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkb8, 184);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkc0, 192);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkc8, 200);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkc9, 201);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkd0, 208);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkd8, 216);
-OFFSET_ASSERT(fldMenuChildTask_tag, unke0, 224);
-OFFSET_ASSERT(fldMenuChildTask_tag, unke8, 232);
-OFFSET_ASSERT(fldMenuChildTask_tag, unke9, 233);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkf0, 240);
-OFFSET_ASSERT(fldMenuChildTask_tag, unkf1, 241);
-OFFSET_ASSERT(fldMenuChildTask_tag, pChild, 256);
-OFFSET_ASSERT(fldMenuChildTask_tag, childId, 264);
-OFFSET_ASSERT(fldMenuChildTask_tag, unk10c, 268);
-OFFSET_ASSERT(fldMenuChildTask_tag, childNum, 292);
+    u8 unk0[169]; ///< 0x0
+    u8 flags; ///< 0xA9
+    u8 mode; ///< 0xAA
+    u8 unkab[93]; ///< 0xAB
+    s32 cursor; ///< 0x108
+    u8 unk10c[20]; ///< 0x10C
+    s32 optionPage; ///< 0x120
+    u8 unk124[4]; ///< 0x124
+    s32 selIndex; ///< 0x128
+    u8 unk12c[4]; ///< 0x12C
+} fldMenuListTask;
+SIZE_ASSERT(fldMenuListTask, 304);
+OFFSET_ASSERT(fldMenuListTask, unk0, 0);
+OFFSET_ASSERT(fldMenuListTask, flags, 169);
+OFFSET_ASSERT(fldMenuListTask, mode, 170);
+OFFSET_ASSERT(fldMenuListTask, unkab, 171);
+OFFSET_ASSERT(fldMenuListTask, cursor, 264);
+OFFSET_ASSERT(fldMenuListTask, unk10c, 268);
+OFFSET_ASSERT(fldMenuListTask, optionPage, 288);
+OFFSET_ASSERT(fldMenuListTask, unk124, 292);
+OFFSET_ASSERT(fldMenuListTask, selIndex, 296);
+OFFSET_ASSERT(fldMenuListTask, unk12c, 300);
 
-struct fldMenuListTask_tag
+/// Size 0x110.
+typedef struct fldMenuTaskPak_tag
 {
-    u8 unk0[169];
-    u8 flags;
-    u8 mode;
-    u8 unkab[93];
-    s32 cursor;
-    u8 unk10c[20];
-    s32 optionPage;
-    u8 unk124[4];
-    s32 selIndex;
-    u8 unk12c[4];
-};
-SIZE_ASSERT(fldMenuListTask_tag, 304);
-OFFSET_ASSERT(fldMenuListTask_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuListTask_tag, flags, 169);
-OFFSET_ASSERT(fldMenuListTask_tag, mode, 170);
-OFFSET_ASSERT(fldMenuListTask_tag, unkab, 171);
-OFFSET_ASSERT(fldMenuListTask_tag, cursor, 264);
-OFFSET_ASSERT(fldMenuListTask_tag, unk10c, 268);
-OFFSET_ASSERT(fldMenuListTask_tag, optionPage, 288);
-OFFSET_ASSERT(fldMenuListTask_tag, unk124, 292);
-OFFSET_ASSERT(fldMenuListTask_tag, selIndex, 296);
-OFFSET_ASSERT(fldMenuListTask_tag, unk12c, 300);
+    u8 unk0[170]; ///< 0x0
+    u8 flags; ///< 0xAA
+    u8 unkab[77]; ///< 0xAB
+    s64 pPakFile; ///< 0xF8
+    u8 unk100[8]; ///< 0x100
+    s32 loadState; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+} fldMenuTaskPak;
+SIZE_ASSERT(fldMenuTaskPak, 272);
+OFFSET_ASSERT(fldMenuTaskPak, unk0, 0);
+OFFSET_ASSERT(fldMenuTaskPak, flags, 170);
+OFFSET_ASSERT(fldMenuTaskPak, unkab, 171);
+OFFSET_ASSERT(fldMenuTaskPak, pPakFile, 248);
+OFFSET_ASSERT(fldMenuTaskPak, unk100, 256);
+OFFSET_ASSERT(fldMenuTaskPak, loadState, 264);
+OFFSET_ASSERT(fldMenuTaskPak, unk10c, 268);
 
-struct fldMenuTaskPak_tag
+/// Size 0x130.
+typedef struct fldMenuTaskResult_tag
 {
-    u8 unk0[170];
-    u8 flags;
-    u8 unkab[77];
-    s64 pPakFile;
-    u8 unk100[8];
-    s32 loadState;
-    u8 unk10c[4];
-};
-SIZE_ASSERT(fldMenuTaskPak_tag, 272);
-OFFSET_ASSERT(fldMenuTaskPak_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuTaskPak_tag, flags, 170);
-OFFSET_ASSERT(fldMenuTaskPak_tag, unkab, 171);
-OFFSET_ASSERT(fldMenuTaskPak_tag, pPakFile, 248);
-OFFSET_ASSERT(fldMenuTaskPak_tag, unk100, 256);
-OFFSET_ASSERT(fldMenuTaskPak_tag, loadState, 264);
-OFFSET_ASSERT(fldMenuTaskPak_tag, unk10c, 268);
+    u8 unk0[296]; ///< 0x0
+    s32 result; ///< 0x128
+    u8 unk12c[4]; ///< 0x12C
+} fldMenuTaskResult;
+SIZE_ASSERT(fldMenuTaskResult, 304);
+OFFSET_ASSERT(fldMenuTaskResult, unk0, 0);
+OFFSET_ASSERT(fldMenuTaskResult, result, 296);
+OFFSET_ASSERT(fldMenuTaskResult, unk12c, 300);
 
-struct fldMenuTaskResult_tag
+/// Size 0xB0.
+typedef struct fldMenuTaskState_tag
 {
-    u8 unk0[296];
-    s32 result;
-    u8 unk12c[4];
-};
-SIZE_ASSERT(fldMenuTaskResult_tag, 304);
-OFFSET_ASSERT(fldMenuTaskResult_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuTaskResult_tag, result, 296);
-OFFSET_ASSERT(fldMenuTaskResult_tag, unk12c, 300);
+    u8 unk0[169]; ///< 0x0
+    u8 flags; ///< 0xA9
+    u8 unkaa[6]; ///< 0xAA
+} fldMenuTaskState;
+SIZE_ASSERT(fldMenuTaskState, 176);
+OFFSET_ASSERT(fldMenuTaskState, unk0, 0);
+OFFSET_ASSERT(fldMenuTaskState, flags, 169);
+OFFSET_ASSERT(fldMenuTaskState, unkaa, 170);
 
-struct fldMenuTaskState_tag
+/// Size 0x120.
+typedef struct fldMenuTask_tag
 {
-    u8 unk0[169];
-    u8 flags;
-    u8 unkaa[6];
-};
-SIZE_ASSERT(fldMenuTaskState_tag, 176);
-OFFSET_ASSERT(fldMenuTaskState_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuTaskState_tag, flags, 169);
-OFFSET_ASSERT(fldMenuTaskState_tag, unkaa, 170);
+    u8 unk0[169]; ///< 0x0
+    u8 flags; ///< 0xA9
+    u8 unkaa[6]; ///< 0xAA
+    s64 callbackSet; ///< 0xB0
+    s64 unkb8; ///< 0xB8
+    s64 unkc0; ///< 0xC0
+    u8 unkc8; ///< 0xC8
+    u8 unkc9[7]; ///< 0xC9
+    s64 unkd0; ///< 0xD0
+    s64 unkd8; ///< 0xD8
+    s64 unke0; ///< 0xE0
+    u8 unke8; ///< 0xE8
+    u8 unke9[7]; ///< 0xE9
+    u8 unkf0; ///< 0xF0
+    u8 unkf1[23]; ///< 0xF1
+    s32 id; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+    s64 pData; ///< 0x110
+    s64 pExtra; ///< 0x118
+} fldMenuTask;
+SIZE_ASSERT(fldMenuTask, 288);
+OFFSET_ASSERT(fldMenuTask, unk0, 0);
+OFFSET_ASSERT(fldMenuTask, flags, 169);
+OFFSET_ASSERT(fldMenuTask, unkaa, 170);
+OFFSET_ASSERT(fldMenuTask, callbackSet, 176);
+OFFSET_ASSERT(fldMenuTask, unkb8, 184);
+OFFSET_ASSERT(fldMenuTask, unkc0, 192);
+OFFSET_ASSERT(fldMenuTask, unkc8, 200);
+OFFSET_ASSERT(fldMenuTask, unkc9, 201);
+OFFSET_ASSERT(fldMenuTask, unkd0, 208);
+OFFSET_ASSERT(fldMenuTask, unkd8, 216);
+OFFSET_ASSERT(fldMenuTask, unke0, 224);
+OFFSET_ASSERT(fldMenuTask, unke8, 232);
+OFFSET_ASSERT(fldMenuTask, unke9, 233);
+OFFSET_ASSERT(fldMenuTask, unkf0, 240);
+OFFSET_ASSERT(fldMenuTask, unkf1, 241);
+OFFSET_ASSERT(fldMenuTask, id, 264);
+OFFSET_ASSERT(fldMenuTask, unk10c, 268);
+OFFSET_ASSERT(fldMenuTask, pData, 272);
+OFFSET_ASSERT(fldMenuTask, pExtra, 280);
 
-struct fldMenuTask_tag
+/// Size 0x4.
+typedef struct fldTaskEventCode_tag
 {
-    u8 unk0[169];
-    u8 flags;
-    u8 unkaa[6];
-    s64 callbackSet;
-    s64 unkb8;
-    s64 unkc0;
-    u8 unkc8;
-    u8 unkc9[7];
-    s64 unkd0;
-    s64 unkd8;
-    s64 unke0;
-    u8 unke8;
-    u8 unke9[7];
-    u8 unkf0;
-    u8 unkf1[23];
-    s32 id;
-    u8 unk10c[4];
-    s64 pData;
-    s64 pExtra;
-};
-SIZE_ASSERT(fldMenuTask_tag, 288);
-OFFSET_ASSERT(fldMenuTask_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuTask_tag, flags, 169);
-OFFSET_ASSERT(fldMenuTask_tag, unkaa, 170);
-OFFSET_ASSERT(fldMenuTask_tag, callbackSet, 176);
-OFFSET_ASSERT(fldMenuTask_tag, unkb8, 184);
-OFFSET_ASSERT(fldMenuTask_tag, unkc0, 192);
-OFFSET_ASSERT(fldMenuTask_tag, unkc8, 200);
-OFFSET_ASSERT(fldMenuTask_tag, unkc9, 201);
-OFFSET_ASSERT(fldMenuTask_tag, unkd0, 208);
-OFFSET_ASSERT(fldMenuTask_tag, unkd8, 216);
-OFFSET_ASSERT(fldMenuTask_tag, unke0, 224);
-OFFSET_ASSERT(fldMenuTask_tag, unke8, 232);
-OFFSET_ASSERT(fldMenuTask_tag, unke9, 233);
-OFFSET_ASSERT(fldMenuTask_tag, unkf0, 240);
-OFFSET_ASSERT(fldMenuTask_tag, unkf1, 241);
-OFFSET_ASSERT(fldMenuTask_tag, id, 264);
-OFFSET_ASSERT(fldMenuTask_tag, unk10c, 268);
-OFFSET_ASSERT(fldMenuTask_tag, pData, 272);
-OFFSET_ASSERT(fldMenuTask_tag, pExtra, 280);
-
-struct fldTaskEventCode_tag
-{
-    s32 eventId;
-};
-SIZE_ASSERT(fldTaskEventCode_tag, 4);
-OFFSET_ASSERT(fldTaskEventCode_tag, eventId, 0);
+    s32 eventId; ///< 0x0
+} fldTaskEventCode;
+SIZE_ASSERT(fldTaskEventCode, 4);
+OFFSET_ASSERT(fldTaskEventCode, eventId, 0);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldMenuTaskStart(fldMenuTask_tag *a0, s32 a1, s64 a2, s64 a3);
-void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder_tag *a0, fldTaskEventCode_tag *a1, s64 a2);
+void fldMenuTaskStart(fldMenuTask *a0, s32 a1, s64 a2, s64 a3);
+void fldNearEnemyHolderTaskEventProc(fldNearEnemyHolder *a0, fldTaskEventCode *a1, s64 a2);
 void fldNearEnemyHolderTaskUpdate(s64 a0);
-s64 fldMenuTaskIsClosed(fldMenuTaskState_tag *a0);
-s64 fldMenuTaskGetResult(fldMenuTaskResult_tag *a0);
-s64 fldMenuChildCreate(fldMenuChildTask_tag *a0);
-s64 fldMenuTaskEventProc(fldMenuTaskPak_tag *a1, fldTaskEvent_tag *a1_, s64 a3);
-void fldMenuChildTaskUpdate(fldMenuChildTaskState_tag *a0, fldMenuChildEvent_tag *a1, s64 a2);
-s64 fldMenuListTaskEventProc(fldMenuListTask_tag *a1, fldTaskEvent_tag *a1_, s64 a3);
+s64 fldMenuTaskIsClosed(fldMenuTaskState *a0);
+s64 fldMenuTaskGetResult(fldMenuTaskResult *a0);
+s64 fldMenuChildCreate(fldMenuChildTask *a0);
+s64 fldMenuTaskEventProc(fldMenuTaskPak *a1, fldTaskEvent *a1_, s64 a3);
+void fldMenuChildTaskUpdate(fldMenuChildTaskState *a0, fldMenuChildEvent *a1, s64 a2);
+s64 fldMenuListTaskEventProc(fldMenuListTask *a1, fldTaskEvent *a1_, s64 a3);
 s64 fldCallMemberFuncPtr(s64 a0, char **a1, void *a2);
 void fldTaskEventGetResult(u32 *x1_0, s64 a1);
 #ifdef __cplusplus

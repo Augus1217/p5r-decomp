@@ -18,6 +18,7 @@ s64 dctac_TransDouble(u64 a0, s64 a1);
 s64 DCT_GetVerStr(void);
 s64 DCT_SetErrFunc(u64 a0, s64 a1);
 void DCT_IsrInitNeon(void);
+s64 *DCT_IsrCopyCoefNeon(s64 *result);
 int16x8_t DCT_IsrTransNeon(int8x16_t *a0);
 #ifdef __cplusplus
 }

@@ -3,23 +3,25 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
 struct _calendar_data_type
 {
-    u8 isHoliday;
-    u8 unk1[7];
+    u8 isHoliday; ///< 0x0
+    u8 unk1[7]; ///< 0x1
 };
 SIZE_ASSERT(_calendar_data_type, 8);
 OFFSET_ASSERT(_calendar_data_type, isHoliday, 0);
 OFFSET_ASSERT(_calendar_data_type, unk1, 1);
 
+/// Size 0x8.
 struct calendar_work_s
 {
-    s16 Day;
-    u8 Time;
-    u8 NextTimeFlag;
-    u16 NextDay;
-    u8 NextTime;
-    u8 pad7;
+    s16 Day; ///< 0x0
+    u8 Time; ///< 0x2
+    u8 NextTimeFlag; ///< 0x3
+    u16 NextDay; ///< 0x4
+    u8 NextTime; ///< 0x6
+    u8 pad7; ///< 0x7
 };
 SIZE_ASSERT(calendar_work_s, 8);
 OFFSET_ASSERT(calendar_work_s, Day, 0);
@@ -32,7 +34,7 @@ OFFSET_ASSERT(calendar_work_s, pad7, 7);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *startCalendar(void);
+gfdTask *startCalendar(void);
 char calendarCheckMenu(void);
 void calendarExitMenu(void);
 void calendarInputCallMenu(void *data);
@@ -94,8 +96,8 @@ s64 cldGetFieldWeather(s64 a1);
 char cldGetFclTime(s32 mon, s32 day);
 s64 cldIsPublicHoliday(s64 a1);
 s64 cldGetDayFlags(s64 a1);
-s32 cldSchedulerTaskUpdate(gfdTask_tag *a0, f32 a1);
-s32 cldTaskDestroy(gfdTask_tag *a0);
+s32 cldSchedulerTaskUpdate(gfdTask *a0, f32 a1);
+s32 cldTaskDestroy(gfdTask *a0);
 s32 cldTaskNoop(void);
 #ifdef __cplusplus
 }

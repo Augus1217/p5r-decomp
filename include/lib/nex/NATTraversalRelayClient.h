@@ -4,44 +4,50 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct NATTraversalRelayClient
+/// Size 0x30.
+class NATTraversalRelayClient
 {
-    s64 m_unk0;
-    u8 m_unk8[8];
-    s64 m_unk10;
-    u8 m_unk18[8];
-    s64 m_unk20;
-    s64 m_unk28;
-    ~NATTraversalRelayClient();
-    s64 IsConnected() const;
-    s64 ConnectionStateHasChanged();
-    s64 UpdateProtocolsDefaultCredentials(nn_nex_Credentials*a0);
-    s64 CreateNATTraversalRelayProtocol();
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pStream; ///< 0x10
+    u8 m_unk18[8]; ///< 0x18
+    s64 m_pConnection; ///< 0x20
+    s64 m_pProtocol; ///< 0x28
+
     s64 Init();
+    s64 IsConnected() const;
     NATTraversalRelayClient();
+    ~NATTraversalRelayClient();
+    s64 ConnectionStateHasChanged();
+    s64 UpdateProtocolsDefaultCredentials(nn::nex::Credentials *a0);
+    s64 CreateNATTraversalRelayProtocol();
 };
 } }
-SIZE_ASSERT(nn_nex_NATTraversalRelayClient, 48);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayClient, m_unk28, 40);
+SIZE_ASSERT(nn::nex::NATTraversalRelayClient, 48);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_pStream, 16);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_pConnection, 32);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayClient, m_pProtocol, 40);
 
 namespace nn { namespace nex { 
-struct NATTraversalRelayProtocolImpl
+/// Size 0x98.
+class NATTraversalRelayProtocolImpl
 {
-    s64 m_unk0;
-    u8 m_unk8[128];
-    s64 m_unk88;
-    s64 m_unk90;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[128]; ///< 0x8
+    s64 m_pOwner; ///< 0x88
+    s64 m_pRelay; ///< 0x90
+
+    s64 InitiateProbe(nn::nex::StationURL const&a0);
     ~NATTraversalRelayProtocolImpl();
-    s64 InitiateProbe(nn_nex_StationURL const&a0);
 };
 } }
-SIZE_ASSERT(nn_nex_NATTraversalRelayProtocolImpl, 152);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayProtocolImpl, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayProtocolImpl, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayProtocolImpl, m_unk88, 136);
-OFFSET_ASSERT(nn_nex_NATTraversalRelayProtocolImpl, m_unk90, 144);
+SIZE_ASSERT(nn::nex::NATTraversalRelayProtocolImpl, 152);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayProtocolImpl, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayProtocolImpl, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayProtocolImpl, m_pOwner, 136);
+OFFSET_ASSERT(nn::nex::NATTraversalRelayProtocolImpl, m_pRelay, 144);

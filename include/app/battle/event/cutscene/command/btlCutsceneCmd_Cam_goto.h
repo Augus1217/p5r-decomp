@@ -4,107 +4,73 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Cam_goto_fields
+/// Size 0xB0.
+class CutsceneCmd_Cam_goto
 {
-    u8 m_BaseState[8];
-    s32 m_CmdType;
-    u8 m_StartTime[4];
-    f32 m_Duration;
-    u8 m_EndTime[8];
-    u8 m_Flags;
-    u8 m_ExtraFlags[59];
-    f32 m_EyeX;
-    f32 m_EyeY;
-    f32 m_EyeZ;
-    u8 m_EyeW[12];
-    f32 m_TargetZ;
-    s32 m_TargetW;
-    f32 m_StartEyeX;
-    f32 m_StartEyeY;
-    f32 m_StartEyeZ;
-    u8 m_StartEyeW[4];
-    f32 m_StartOffsetX;
-    f32 m_StartOffsetY;
-    f32 m_StartOffsetZ;
-    u8 m_StartOffsetW[4];
-    s32 m_EaseType;
-    u8 m_EaseParam[12];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, 168);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_BaseState, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_CmdType, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartTime, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_Duration, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EndTime, 20);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_Flags, 28);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_ExtraFlags, 29);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EyeX, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EyeY, 92);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EyeZ, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EyeW, 100);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_TargetZ, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_TargetW, 116);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartEyeX, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartEyeY, 124);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartEyeZ, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartEyeW, 132);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartOffsetX, 136);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartOffsetY, 140);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartOffsetZ, 144);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_StartOffsetW, 148);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EaseType, 152);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_fields, m_EaseParam, 156);
+public:
+    u8 m_BaseState[8]; ///< 0x8
+    s32 m_CmdType; ///< 0x10
+    u8 m_StartTime[4]; ///< 0x14
+    f32 m_Duration; ///< 0x18
+    u8 m_EndTime[8]; ///< 0x1C
+    u8 m_Flags; ///< 0x24
+    u8 m_ExtraFlags[59]; ///< 0x25
+    f32 m_EyeX; ///< 0x60
+    f32 m_EyeY; ///< 0x64
+    f32 m_EyeZ; ///< 0x68
+    u8 m_EyeW[12]; ///< 0x6C
+    f32 m_TargetZ; ///< 0x78
+    s32 m_TargetW; ///< 0x7C
+    f32 m_StartEyeX; ///< 0x80
+    f32 m_StartEyeY; ///< 0x84
+    f32 m_StartEyeZ; ///< 0x88
+    u8 m_StartEyeW[4]; ///< 0x8C
+    f32 m_StartOffsetX; ///< 0x90
+    f32 m_StartOffsetY; ///< 0x94
+    f32 m_StartOffsetZ; ///< 0x98
+    u8 m_StartOffsetW[4]; ///< 0x9C
+    s32 m_EaseType; ///< 0xA0
+    u8 m_EaseParam[12]; ///< 0xA4
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_goto
-{
-    btl_event_CutsceneCmd_Cam_goto_fields fields;
     virtual ~CutsceneCmd_Cam_goto();
-    virtual s64 Read(void**a0, btl_event_CutsceneDataHeader*a3);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
-    virtual void AfterRun(btl_event_CutsceneCmdPackage*a0);
+    virtual s64 Read(void **a0, btl::event::CutsceneDataHeader *a3);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual void AfterRun(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Cam_goto();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_goto, 176);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto, fields, 8);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_goto_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_goto_vtbl, ReadBaseData, 120);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_goto, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_BaseState, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_CmdType, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartTime, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_Duration, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EndTime, 28);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_ExtraFlags, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EyeX, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EyeY, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EyeZ, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EyeW, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_TargetZ, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_TargetW, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartEyeX, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartEyeY, 132);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartEyeZ, 136);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartEyeW, 140);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetX, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetY, 148);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetZ, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetW, 156);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EaseType, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EaseParam, 164);

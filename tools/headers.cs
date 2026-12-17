@@ -2,7 +2,8 @@
 //
 //     headers [--check | --probes] IDB_JSON OUTDIR REPORTDIR
 //
-// Run from the repo root; reads config/splat.yaml, symbol_addrs.txt, signatures.tsv and asm/unit_functions.txt.
+// Run from the repo root; reads config/splat.yaml, symbol_addrs.txt, signatures.tsv and asm/unit_functions.txt, and
+// sw_typedefs.tsv next to IDB_JSON when present (SW debug ELF typedef name, tag name) for the tag struct typedefs.
 // A header a C unit includes compiles as C and C++ (C++ only parts behind __cplusplus); the others as C++. Types go
 // to the unit whose functions use them most, with static asserts on size and offsets. REPORTDIR gets the skipped
 // lists; --check only compares, --probes also writes probe.cpp for the mangled-name check.
@@ -75,6 +76,9 @@ sealed class TypeExpr
     /// ["int",width,sign]: an integer of width bytes.
     public static TypeExpr Integer(long width) => new(JsonDocument.Parse("[\"int\"," + width + ",0]").RootElement.Clone());
 
+    /// ["ref",name,0]: a named type.
+    public static TypeExpr Reference(string name) => new(JsonDocument.Parse("[\"ref\",\"" + name.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\",0]").RootElement.Clone());
+
     /// ["arr",count,element].
     public static TypeExpr Array(TypeExpr element, long count) => new(JsonDocument.Parse("[\"arr\"," + count + "," + element.text + "]").RootElement.Clone());
 
@@ -132,6 +136,7 @@ sealed class NewScope
 sealed class Slot
 {
     public Function? Function;
+    public bool Pure;
 }
 
 sealed class Vtable
@@ -188,6 +193,7 @@ sealed class Type
     public bool Referenced;    // a type expression names it
     public bool Forwarded;    // not defined but referenced: forward.h declares it as an opaque struct
     public string CName = "";    // the C name: flat, unique
+    public string? Alias;    // the typedef name of a "X_tag" struct ("X"); uses name the type by it
     public string? CppName;    // the qualified C++ name; null when C++ uses CName at global scope
     public bool Virtuals;    // the C++ class declares virtual methods (its vptr is implicit)
     /// Whether some header defines the type.
@@ -391,6 +397,16 @@ sealed partial class Model
             };
         }
         model.ReadUnits(splat);
+        string swPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(jsonPath))!, "sw_typedefs.tsv");
+        if (File.Exists(swPath))
+            foreach (var line in File.ReadLines(swPath))
+                if (line.Split('\t') is [var alias, var tag] && tag.EndsWith("_tag", StringComparison.Ordinal))
+                {
+                    if (!model.SwTypedefs.TryGetValue(tag, out var list))
+                        model.SwTypedefs[tag] = list = [];
+                    list.Add(alias);
+                }
+        model.MergeClassLayouts();
         model.ReadTypes();
         model.ClassifyFunctions();
         model.MarkDefined();
@@ -454,6 +470,112 @@ sealed partial class Model
         }
     }
 
+    static readonly HashSet<string> VptrNames = new(StringComparer.Ordinal) { "__vftable", "_vptr_", "_vptr", "vfptr", "__vptr" };
+
+    /// IDA models a class as `X { X_vtbl *__vftable; X_fields fields; }` with `X_fields { B_fields base; ... }`.
+    /// This turns that into one layout per class: the vptr (or the base B at 0) and the fields at their offsets.
+    /// The `_vtbl` structs are dropped; their member names stay as slot names.
+    public void MergeClassLayouts()
+    {
+        foreach (var raw in Raw.Values.Where(r => r.Name.EndsWith("_vtbl", StringComparison.Ordinal)).ToList())
+        {
+            SlotNames[raw.Name[..^5]] = [.. raw.Members.OrderBy(m => m.Offset).Select(m => (m.Name, m.Type))];
+            Raw.Remove(raw.Name);
+        }
+        var voidPointer = new TypeExpr(JsonDocument.Parse("[\"ptr\",[\"void\"]]").RootElement.Clone());
+        foreach (var raw in Raw.Values)
+            for (int i = 0; i < raw.Members.Count; i++)
+                if (raw.Members[i] is { Offset: 0, Base: false } m && (m.Virtual || VptrNames.Contains(m.Name) && ElementSize(m.Type) == 8))
+                    raw.Members[i] = m with { Virtual = true, Type = voidPointer };    // C sees the vptr as void *
+        foreach (var raw in Raw.Values.Where(r => !r.Union))
+        {
+            var vptr = raw.Members.FirstOrDefault(m => m.Virtual && m.Offset == 0);
+            var fields = raw.Members.FirstOrDefault(m => m.Name == "fields" && m.Type.Kind == "ref"
+                                                         && m.Type.words[1].GetString()!.EndsWith("_fields", StringComparison.Ordinal));
+            if (vptr is null || fields is null || raw.Members.Count != 2
+                || !Raw.TryGetValue(fields.Type.words[1].GetString()!, out var body))
+                continue;
+            var members = new List<RawMember>();
+            foreach (var m in body.Members.OrderBy(m => m.Offset))
+            {
+                if (m.Offset == 0 && m.Name == "base" && m.Type.Kind == "ref"
+                    && (GetFlatParent(m.Type.words[1].GetString()!) ?? GetClassOfFields(m.Type.words[1].GetString()!)) is { } b)
+                {
+                    members.Add(new RawMember("base", TypeExpr.Reference(b), 0, true, false));
+                    continue;
+                }
+                if (members.Count == 0)
+                    members.Add(vptr);
+                members.Add(m with { Offset = m.Offset + fields.Offset });
+            }
+            if (members.Count == 0)
+                members.Add(vptr);
+            raw.Members = members;
+            MergedFields.Add(body.Name);
+        }
+        var used = Raw.Values.Where(r => !MergedFields.Contains(r.Name)).SelectMany(r => r.Members)
+                      .SelectMany(m => global::Names.Walk(m.Type.Element)).Select(n => n.TrimStart('?')).ToHashSet(StringComparer.Ordinal);
+        foreach (var name in MergedFields.Where(n => !used.Contains(n)))
+            Raw.Remove(name);
+    }
+
+    /// The flat class (vptr and fields in one struct) whose body after the vptr is the struct `name`: same size and
+    /// every named member (not an unk placeholder) of the struct at the same offset in the class, typed or not.
+    /// Null unless exactly one class matches; the struct is then dropped as unused.
+    string? GetFlatParent(string name)
+    {
+        if (!Raw.TryGetValue(name, out var body) || !name.EndsWith("_fields", StringComparison.Ordinal))
+            return null;
+        var named = body.Members.Where(m => !m.Name.Contains("unk", StringComparison.Ordinal)).ToList();
+        if (named.Count == 0)
+            return null;
+        string? found = null;
+        foreach (var raw in Raw.Values)
+        {
+            if (raw.Union || raw.Size != body.Size + 8 || raw.Name + "_fields" == name || raw.Name.EndsWith("_fields", StringComparison.Ordinal)
+                || !raw.Members.Any(m => m.Virtual && m.Offset == 0))
+                continue;
+            if (!named.All(m => raw.Members.Any(p => p.Name == m.Name && p.Offset == m.Offset + 8)))
+                continue;
+            if (found is not null)
+                return null;
+            found = raw.Name;
+        }
+        if (found is not null)
+            MergedFields.Add(name);
+        return found;
+    }
+
+    /// The polymorphic class whose fields struct a name is ("B_fields" -> "B"), null when there is none.
+    string? GetClassOfFields(string fields)
+    {
+        string name = fields[..^"_fields".Length];
+        return fields.EndsWith("_fields", StringComparison.Ordinal) && Raw.TryGetValue(name, out var b)
+               && b.Members.Any(m => m.Virtual && m.Offset == 0 || m.Base && m.Offset == 0) ? name : null;
+    }
+
+    /// The SW debug ELF typedefs of tag structs (tag -> typedef names), from .agents data when present.
+    public readonly Dictionary<string, List<string>> SwTypedefs = new(StringComparer.Ordinal);
+
+    public readonly Dictionary<string, List<(string Name, TypeExpr Type)>> SlotNames = new(StringComparer.Ordinal);    // class -> its _vtbl members
+    public readonly HashSet<string> MergedFields = new(StringComparer.Ordinal);
+
+    /// Where the next member of a class derived from this one may start: the end of its last member (clang reuses
+    /// the tail padding of a non-POD base).
+    public long DataSize(string name, int depth = 0)
+    {
+        if (dataSizes.TryGetValue(name, out long known))
+            return known;
+        if (!Raw.TryGetValue(name, out var raw) || depth > 32)
+            return SizeOf(name) ?? 0;
+        long end = 0;
+        foreach (var m in raw.Members)
+            end = Math.Max(end, m.Offset + (m.Base ? DataSize(m.Type.words[1].GetString()!, depth + 1) : ElementSize(m.Type)));
+        return dataSizes[name] = end;
+    }
+
+    readonly Dictionary<string, long> dataSizes = new(StringComparer.Ordinal);
+
     /// Puts every named type in its outer scope; links the vtables to their classes and their slots to functions.
     void ReadTypes()
     {
@@ -491,10 +613,13 @@ sealed partial class Model
         foreach (var raw in Raw.Values)
             foreach (var member in raw.Members)
                 AddNames(member.Type.Element);
+        foreach (var slot in SlotNames.Values.SelectMany(s => s))
+            AddNames(slot.Type.Element);
         void AddNames(JsonElement expr)
         {
             foreach (var name in Names.Walk(expr))
-                GetType(name.TrimStart('?')).Referenced = true;
+                if (!SlotNames.ContainsKey(name.TrimStart('?')[..Math.Max(0, name.TrimStart('?').Length - 5)]) || !name.EndsWith("_vtbl", StringComparison.Ordinal))
+                    GetType(name.TrimStart('?')).Referenced = true;
         }
     }
 
@@ -526,9 +651,9 @@ sealed partial class Model
         foreach (var m in raw.Members.OrderBy(m => m.Offset))
         {
             var kind = m.Virtual ? MemberKind.Vptr
-                       : m.Base && m.Offset == 0 && !raw.Union ? MemberKind.Base
+                       : (m.Base || IsUnflaggedBase(m) && raw.Size % 8 == 0) && m.Offset == 0 && !raw.Union ? MemberKind.Base
                        : MemberKind.Data;
-            long size = ElementSize(m.Type);
+            long size = kind == MemberKind.Base ? DataSize(m.Type.words[1].GetString()!) : ElementSize(m.Type);
             if (size <= 0)
             {
                 Skipped.Add($"member {raw.Name}::{m.Name}: opaque type");
@@ -552,6 +677,11 @@ sealed partial class Model
             AddHole(members, raw.Union ? 0 : end, raw.Union ? raw.Size : raw.Size - end);
         return members;
     }
+
+    /// A member named "base" at offset 0 whose type is a polymorphic class: IDA lost the base flag.
+    bool IsUnflaggedBase(RawMember m) =>
+        m.Name == "base" && m.Type.Kind == "ref" && Raw.TryGetValue(m.Type.words[1].GetString()!, out var b) && !b.Union
+        && b.Members.Any(x => x.Offset == 0 && (x.Virtual || x.Base));
 
     static void AddHole(List<NewMember> result, long offset, long length) =>
         result.Add(new NewMember
@@ -598,19 +728,24 @@ sealed partial class Model
         };
     }
 
-    /// The vtable slots: the words after offset-to-top and typeinfo, cut at the trailing null slots and pure virtual
-    /// calls, each joined to the function it points at.
+    /// The vtable slots: the words after offset-to-top and typeinfo while they are function addresses; a word that
+    /// is a code address with no function defined (or a pure virtual) is a slot without a Function. The next
+    /// vtable's offset-to-top or other data ends the list.
     void BuildSlots(Vtable v)
     {
-        var words = v.Words.Take(2 + v.Count).Skip(2).ToList();
-        int end = words.Count;
-        while (end > 0 && (words[end - 1] == 0 || !FunctionByEa.TryGetValue(words[end - 1], out var f) || f.Name == "__cxa_pure_virtual"))
-            end--;
-        if (end == 0)
-            end = words.Count;
-        foreach (var word in words.Take(end))
-            v.Slots.Add(new Slot { Function = FunctionByEa.GetValueOrDefault(word) });
+        foreach (var word in v.Words.Take(v.Count).Skip(2))
+        {
+            if (FunctionByEa.TryGetValue(word, out var f))
+                v.Slots.Add(f.Name == "__cxa_pure_virtual" ? new Slot { Pure = true } : new Slot { Function = f });
+            else if (word >= MinCodeAddress && word < TextEnd && word % 4 == 0)
+                v.Slots.Add(new Slot());
+            else
+                break;
+        }
     }
+
+    const long MinCodeAddress = 0x1000;
+    const long TextEnd = 0x1316b60;
 
     void ClassifyFunctions()
     {
@@ -963,6 +1098,8 @@ sealed class HeaderWriter
                 foreach (var member in scope.Members)
                     if (member.Kind != MemberKind.Hole)
                         Reach(member.Type.Element, user.Host!, 0);
+            foreach (var slot in model.SlotNames.GetValueOrDefault(user.Name) ?? [])
+                Reach(slot.Type.Element, user.Host!, 0);    // what the dropped _vtbl struct reached
         }
         void Reach(JsonElement expr, Unit host, int depth)
         {
@@ -1053,6 +1190,8 @@ sealed class HeaderWriter
         PruneStale(outDir, paths);
         model.Stats = emitter.Stats;
         File.WriteAllLines(System.IO.Path.Combine(ReportDir, "opaque-classes.txt"), emitter.Opaques);
+        File.WriteAllLines(System.IO.Path.Combine(ReportDir, "tag-typedefs.tsv"), emitter.AliasReport);
+        File.WriteAllLines(System.IO.Path.Combine(ReportDir, "virtual-slots.tsv"), emitter.VirtualReport);
         if (WriteProbes)
         {
             var probe = new StringBuilder();
@@ -1160,15 +1299,15 @@ sealed class HeaderFile
     public List<Type> Tops = [];
     public HashSet<Type> Needs = [];
     public SortedSet<string> Includes = new(StringComparer.Ordinal);
-    public List<string> CDecls = [];
+    public List<(string Cpp, string? C)> CDecls = [];    // C name declarations; C is null when C cannot write the type
     public List<string> CppDecls = [];
     public bool C;    // a C unit includes it
     public string Text = "";
     public List<(string Mangled, string Definition)> Probes = [];    // empty definitions for the mangled-name check
 }
 
-/// Writes the headers. Every type has one flat name (CName) that both languages use; C++ declares a namespaced or
-/// nested class under its own name and typedefs the flat name to it, so mangled names follow the real class.
+/// Writes the headers. C types have one C name (CName); C++ types are written by their qualified names and only
+/// C++ sees them, so mangled names follow the real class.
 sealed partial class Emitter
 {
     static readonly HashSet<string> Keywords = new(StringComparer.Ordinal)
@@ -1211,7 +1350,7 @@ sealed partial class Emitter
     public string Forward = "";
     public string Stats => $"{classCount} classes, {structCount} structs, {enumerators.Count} enums, {typedefOrder.Count} typedefs, " +
                            $"{functionCount} functions, {methodCount} methods, {externCount} externs, {assertCount} asserts, " +
-                           $"{Files.Count(f => f.Unit is null)} shared types headers";
+                           $"{Files.Count(f => f.Unit is null)} shared types headers, {CErased} C forms of C++ uses";
     int classCount, structCount, functionCount, methodCount, externCount, assertCount;
 
     public Emitter(Model model) => this.model = model;
@@ -1264,8 +1403,7 @@ sealed partial class Emitter
     {
         var text = new StringBuilder();
         foreach (var e in EnumsOf(cls))
-            text.Append(indent).Append("enum ").Append(e.Leaf).Append(EnumBody(e, indent))
-                .Append(indent).Append("typedef ").Append(e.Leaf).Append(' ').Append(e.CName).Append(";\n");
+            text.Append(indent).Append("enum ").Append(e.Leaf).Append(EnumBody(e, indent));
         return text.ToString();
     }
 
@@ -1369,6 +1507,7 @@ sealed partial class Emitter
                 name += "_";
             t.CName = name;
         }
+        AssignAliases();
         typeNames = new HashSet<string>(globals, StringComparer.Ordinal);
         foreach (var t in model.Types.Values.Where(t => t.Enum).OrderBy(t => t.Name, StringComparer.Ordinal))
         {
@@ -1385,6 +1524,63 @@ sealed partial class Emitter
             }
             enumerators[t] = list;
         }
+    }
+
+    /// The name a use of a global C type writes: the typedef of a tag struct, else the C name.
+    static string UseName(Type t) => t.Alias ?? t.CName;
+
+    /// The name C++ writes for a type at global scope: qualified for a namespaced, nested or template class.
+    string CppUse(Type t) => NestedEnum(t) ? Path(t.Outer[^1]) + "::" + t.Leaf
+                             : t.TemplateParams is not null ? Path(t) + "<>"
+                             : t.Parent is not null || t.CppName is not null ? Path(t) : UseName(t);
+
+    readonly Dictionary<Type, bool> cppTypes = [];
+
+    /// A type only C++ declares: in a namespace or class, a template, or a class with a base, a vptr or methods.
+    bool IsCppType(Type t)
+    {
+        if (cppTypes.TryGetValue(t, out bool known))
+            return known;
+        bool result = t.Parent is not null || t.CppName is not null || t.TemplateParams is not null || NestedEnum(t)
+                      || Placed(t) && IsCppClass(t.Top);
+        return cppTypes[t] = result;
+    }
+
+    public readonly List<string> AliasReport = [];    // tag, typedef, reason
+
+    /// The typedef of every global "X_tag" struct: the SW typedef of the tag, else "X"; "X_t" when X is taken.
+    void AssignAliases()
+    {
+        var symbols = new HashSet<string>(model.Functions.Select(f => f.Name).Concat(model.Data.Select(d => d.Name)), StringComparer.Ordinal);
+        foreach (var t in model.Types.Values.Where(t => (Placed(t) || t.Forwarded) && t.Parent is null && t.CppName is null && t.TemplateParams is null
+                                                        && t.Name.EndsWith("_tag", StringComparison.Ordinal) && t.CName == t.Name)
+                                            .OrderBy(t => t.Name, StringComparer.Ordinal))
+        {
+            string stem = t.Name[..^4];
+            if (stem.Length == 0 || stem.StartsWith("__", StringComparison.Ordinal))
+                continue;
+            var sw = model.SwTypedefs.GetValueOrDefault(t.Name) ?? [];
+            string? pick = sw.Contains(stem) ? stem : sw.Contains(stem + "_t") ? stem + "_t" : sw.FirstOrDefault();
+            string reason = sw.Count == 0 ? "stem" : sw.Count > 1 ? "sw, several: " + string.Join(' ', sw) : "sw";
+            pick ??= stem;
+            if (Taken(pick))
+            {
+                string first = pick;
+                pick = sw.FirstOrDefault(x => !Taken(x)) ?? (Taken(stem + "_t") ? null : stem + "_t");
+                reason += ", " + first + " taken";
+            }
+            if (pick is null)
+            {
+                AliasReport.Add($"{t.Name}\t-\tno free name");
+                continue;
+            }
+            if (pick != stem || reason != "stem")
+                AliasReport.Add($"{t.Name}\t{pick}\t{reason}");
+            t.Alias = pick;
+            globals.Add(pick);
+        }
+        bool Taken(string name) => Keywords.Contains(name) || spaces.Contains(name) || globals.Contains(name) || symbols.Contains(name)
+                                   || model.Types.ContainsKey(name);
     }
 
     /// The namespace of a type ("btl::event"), null for a global or nested one or when a part cannot be a namespace.
@@ -1427,10 +1623,11 @@ sealed partial class Emitter
 
     // ---- type expressions ----
 
-    CDecl Decl(TypeExpr? type) => type is null ? CDecl.Fail : Decl(type.Element, 0);
+    CDecl Decl(TypeExpr? type, bool cpp = true) => type is null ? CDecl.Fail : Decl(type.Element, 0, cpp);
 
-    /// The declarator of a type expression with "@" where the name goes, in the flat names both languages share.
-    CDecl Decl(JsonElement element, int depth)
+    /// The declarator of a type expression with "@" where the name goes. C++ names a type by its qualified name; C
+    /// sees no C++ type: a pointer to one is void *, a C++ enum its integer, a value of a C++ class fails.
+    CDecl Decl(JsonElement element, int depth, bool cpp = true, bool pointee = false)
     {
         var type = new TypeExpr(element);
         var w = type.words;
@@ -1468,11 +1665,19 @@ sealed partial class Emitter
                 string name = w[1].GetString()!;
                 if (Game.Builtin.Contains(name))
                     return new(c + (name switch { "__int64" => "s64", "__int32" => "s32", "__int16" => "s16", "__int8" => "s8", _ => name }) + "@", true);
-                return model.Types.TryGetValue(name, out var t) && Declared(t) ? new(c + t.CName + "@", true) : CDecl.Fail;
+                if (!model.Types.TryGetValue(name, out var t) || !Declared(t))
+                    return CDecl.Fail;
+                if (cpp)
+                    return new(c + CppUse(t) + "@", true);
+                if (!IsCppType(t))
+                    return new(c + UseName(t) + "@", true);
+                if (t.Enum)
+                    return new(c + Game.IntegerType(false, model.Enums[t.Name].Store is 1 or 2 or 4 or 8 ? model.Enums[t.Name].Store : 4, 2) + "@", true);
+                return pointee ? new(c + "void@", true) : CDecl.Fail;
             }
             case "ptr" when w.Length >= 2:
             {
-                var inner = Decl(w[1], depth + 1);
+                var inner = Decl(w[1], depth + 1, cpp, true);
                 if (!inner.Declared)
                     return inner;
                 string star = type.IsConst ? "*const @" : "*@";
@@ -1483,12 +1688,12 @@ sealed partial class Emitter
             }
             case "arr" when w.Length >= 3 && width >= 0:
             {
-                var inner = Decl(w[2], depth + 1);
+                var inner = Decl(w[2], depth + 1, cpp);
                 return inner.Declared ? new(At(inner.Text, $"@[{width}]"), true) : inner;
             }
             case "fn" when w.Length >= 3:
             {
-                var ret = Decl(w[1], depth + 1);
+                var ret = Decl(w[1], depth + 1, cpp, true);
                 if (!ret.Declared)
                     return ret;
                 var args = new List<string>();
@@ -1496,7 +1701,7 @@ sealed partial class Emitter
                 {
                     if (a[2].GetBoolean())
                         continue;
-                    var arg = Decl(a[1], depth + 1);
+                    var arg = Decl(a[1], depth + 1, cpp);
                     if (!arg.Declared)
                         return arg;
                     args.Add(arg.Declare(""));
@@ -1617,16 +1822,6 @@ sealed partial class Emitter
                     NeedType(named, true, set, 0);
         set.Remove(t);
         return valueNeeds[t] = set;
-    }
-
-    /// The C order of a family: every nested struct before the struct that contains it.
-    List<Type> FamilyOrder(Type t)
-    {
-        var result = new List<Type>();
-        foreach (var child in Children(t).Where(c => !c.Forwarded))
-            result.AddRange(FamilyOrder(child));
-        result.Add(t);
-        return result;
     }
 
     /// Moves a nested class to global scope when a type its outer class needs also needs it: C++ cannot declare a
@@ -1857,9 +2052,9 @@ sealed partial class Emitter
         {
             if (!model.Types.TryGetValue(text, out var t) || !Declared(t))
                 return null;
-            name = t.CName;
+            name = CppUse(t);
         }
-        return name + suffix;
+        return name + (suffix.StartsWith('*') || suffix.StartsWith('&') ? " " : "") + suffix;
     }
 
     /// A function pointer type "R (*)(A, B)" in header names, null when it is not one or a type is not declared.
@@ -2067,7 +2262,7 @@ sealed partial class Emitter
         return (string.Join(", ", parts), string.Join(", ", types));
     }
 
-    (string Text, string Types)? Parameters(Function f, bool skipThis, out bool hasThis)
+    (string Text, string Types)? Parameters(Function f, bool skipThis, out bool hasThis, bool cpp = true)
     {
         hasThis = false;
         var used = new HashSet<string>(StringComparer.Ordinal);
@@ -2085,7 +2280,7 @@ sealed partial class Emitter
                 if (skipThis)
                     continue;
             }
-            var decl = Decl(new TypeExpr(a[1]));
+            var decl = Decl(new TypeExpr(a[1]), cpp);
             if (!decl.Declared)
                 return null;
             if (!IsName(name) || typeNames.Contains(name) || globals.Contains(name) || !used.Add(name))
@@ -2104,7 +2299,7 @@ sealed partial class Emitter
         return (string.Join(", ", parts), string.Join(", ", types));
     }
 
-    (string Text, string Key)? MethodText(Type cls, Function f, bool isVirtual)
+    (string Text, string Key)? MethodText(Type cls, Function f, bool isVirtual, bool inSlot = false)
     {
         string? leaf = f.Leaf;
         if (f.IsFunctionTemplate || leaf is null || f.Type is null || f.Type.Kind != "fn" || f.Type.words.Length < 3)
@@ -2130,7 +2325,7 @@ sealed partial class Emitter
         // IDA often types an instance method without "this": it is static only if IDA lists no extra argument.
         int demangledCount = f.Demangled is { } full && DemangledArguments(full) is { } list0 ? list0.Count : -1;
         int idaCount = f.Type.words[2].EnumerateArray().Count(a => !a[2].GetBoolean());
-        hasThis |= isConst || ctor || dtor || demangledCount >= 0 && idaCount > demangledCount;
+        hasThis |= inSlot || isConst || ctor || dtor || demangledCount >= 0 && idaCount > demangledCount;
         if (!hasThis && leaf.StartsWith("operator", StringComparison.Ordinal) && leaf is not ("operator new" or "operator delete"))
         {
             model.Skipped.Add($"method {f.Name}: operator without this");
@@ -2171,7 +2366,11 @@ sealed partial class Emitter
             }
             globals.Add(f.Name);
             string list = parameters.Value.Text.Length == 0 ? "void" : parameters.Value.Text;
-            file.CDecls.Add(ret.Declare(f.Name + "(" + list + ")") + ";");
+            var cParameters = Parameters(f, false, out _, false);
+            var cRet = Decl(f.Type.words[1], 0, false, true);
+            string? cText = cParameters is null || !cRet.Declared ? null
+                            : cRet.Declare(f.Name + "(" + (cParameters.Value.Text.Length == 0 ? "void" : cParameters.Value.Text) + ")") + ";";
+            file.CDecls.Add((ret.Declare(f.Name + "(" + list + ")") + ";", cText));
             Need(f.Type.Element, file.Needs);
             functionCount++;
             return;
@@ -2260,7 +2459,8 @@ sealed partial class Emitter
             return;
         }
         globals.Add(d.Name);
-        file.CDecls.Add("extern " + decl.Declare(d.Name) + ";");
+        var cDecl = Decl(d.Type, false);
+        file.CDecls.Add(("extern " + decl.Declare(d.Name) + ";", cDecl.Declared ? "extern " + cDecl.Declare(d.Name) + ";" : null));
         if (d.Type.Kind == "ref" && model.Types.TryGetValue(d.Type.words[1].GetString()!, out var t))
             NeedType(t, false, file.Needs, 0);
         else
@@ -2422,8 +2622,8 @@ sealed partial class Emitter
         if (file.CDecls.Count > 0)
         {
             text.Append('\n').Append(file.C ? "#ifdef __cplusplus\nextern \"C\" {\n#endif\n" : "extern \"C\" {\n");
-            foreach (var decl in file.CDecls)
-                text.Append(decl).Append('\n');
+            foreach (var (cppDecl, cDecl) in file.CDecls)
+                text.Append(Both(file.C, cppDecl, cDecl, ""));
             text.Append(file.C ? "#ifdef __cplusplus\n}\n#endif\n" : "}\n");
         }
         if (file.CppDecls.Count > 0)
@@ -2436,58 +2636,72 @@ sealed partial class Emitter
         return text.ToString();
     }
 
+    /// A C++ type is only declared for C++; C never sees it (a pointer to one is void *, see Decl).
     string TypeText(Type top, bool c)
     {
         var text = new StringBuilder();
-        if (top.CppName is null && top.Inner.Count == 0 && !IsCppClass(top) && top.TemplateParams is null)
-            text.Append(CText(top));
-        else
-        {
-            if (c)
-                text.Append("#ifdef __cplusplus\n");
-            text.Append(CppText(top, ""));
-            foreach (var x in Family(top).Skip(1))
-                text.Append("typedef ").Append(Path(x)).Append(' ').Append(x.CName).Append(";\n");
-            foreach (var x in Family(top))
-                foreach (var e in EnumsOf(x))
-                    text.Append("typedef ").Append(Path(x)).Append("::").Append(e.Leaf).Append(' ').Append(e.CName).Append(";\n");
-            if (c)
-            {
-                text.Append("#else\n");
-                foreach (var x in FamilyOrder(top).Where(x => !Opaque(x)))
-                    text.Append(CText(x));
-                text.Append("#endif\n");
-            }
-        }
+        if (!IsCppType(top))
+            return text.Append(CText(top, c)).Append(Asserts(top)).ToString();
+        if (c)
+            text.Append("#ifdef __cplusplus\n");
+        text.Append(CppText(top, ""));
         foreach (var x in Family(top))
             text.Append(Asserts(x));
+        if (c)
+            text.Append("#endif\n");
         return text.ToString();
     }
 
-    string Keyword(Type t) => IsUnion(t) ? "union" : "struct";
+    public int CErased;    // C declarations whose C++ type C sees as void *, an integer or bytes
+
+    /// One declaration for both languages, or the C++ and C forms behind __cplusplus when they differ.
+    string Both(bool c, string cpp, string? cText, string indent)
+    {
+        if (!c || cpp == cText)
+            return indent + cpp + "\n";
+        CErased++;
+        return "#ifdef __cplusplus\n" + indent + cpp + "\n" + (cText is null ? "" : "#else\n" + indent + cText + "\n") + "#endif\n";
+    }
+
+    string Keyword(Type t) => IsUnion(t) ? "union" : IsClassType(t) ? "class" : "struct";
+
+    /// A C++ class: a vtable, a base, a vptr or methods; the C side sees it as a struct.
+    bool IsClassType(Type t) => t.Vtable is not null || GetBase(t) is not null || Polymorphic(t) || methods.ContainsKey(t);
+
+    /// "/// Size 0x3F0.\n" before a type with a known size.
+    static string SizeComment(Type t) => GetSize(t) > 0 ? $"/// Size 0x{GetSize(t):X}.\n" : "";
+
+    static long RoundUp(long value, long align) => (value + align - 1) / align * align;
+
+    static string OffsetComment(NewMember m) => $" ///< 0x{m.Offset:X}";
     string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " : " ") + name;
 
-    string MemberText(Type t, int i, NewMember m)
+    string MemberText(Type t, int i, NewMember m, bool cpp = true)
     {
         string name = MemberNames(t)[i];
-        var decl = m.Kind == MemberKind.Hole ? CDecl.Fail : Decl(m.Type);
+        var decl = m.Kind == MemberKind.Hole ? CDecl.Fail : Decl(m.Type, cpp);
         if (!decl.Declared)
         {
-            if (m.Kind != MemberKind.Hole)
+            if (m.Kind != MemberKind.Hole && cpp)
                 model.Skipped.Add($"member {t.Name}::{m.Name}: type");
             return $"u8 {name}[{m.Size}];";
         }
         return decl.Declare(name) + ";";
     }
 
-    string CText(Type t)
+    /// A struct both languages declare; a tag struct is "typedef struct X_tag {...} X;". In a header C includes, a
+    /// member whose C++ type C cannot see has a C form behind __cplusplus.
+    string CText(Type t, bool c)
     {
         structCount++;
-        var text = new StringBuilder(Head(t, t.CName)).Append("\n{\n");
+        var text = new StringBuilder(SizeComment(t));
+        if (t.Alias is not null)
+            text.Append("typedef ");
+        text.Append(IsUnion(t) ? "union" : "struct").Append(Packed(t) ? " PACKED " : " ").Append(t.CName).Append("\n{\n");
         var members = Members(t);
         for (int i = 0; i < members.Count; i++)
-            text.Append("    ").Append(MemberText(t, i, members[i])).Append('\n');
-        return text.Append("};\n").ToString();
+            text.Append(Both(c, MemberText(t, i, members[i]) + OffsetComment(members[i]), MemberText(t, i, members[i], false) + OffsetComment(members[i]), "    "));
+        return text.Append('}').Append(t.Alias is null ? "" : " " + t.Alias).Append(";\n").ToString();
     }
 
     string CppText(Type t, string indent)
@@ -2499,13 +2713,17 @@ sealed partial class Emitter
             text.Append(Open(t.CppName!)).Append('\n');
         var baseType = GetBase(t);
         bool poly = Polymorphic(t);
+        if (GetSize(t) > 0)
+            text.Append(indent).Append(SizeComment(t));
         if (t.TemplateParams is { } kinds)
             text.Append(indent).Append(TemplateHead(kinds, false)).Append('\n');
         text.Append(indent).Append(Head(t, CppLeaf(t)));
         if (baseType is not null)
-            text.Append(" : ").Append(baseType.CName);
+            text.Append(" : public ").Append(BaseName(t, baseType));
         text.Append('\n').Append(indent).Append("{\n");
         string inner = indent + "    ";
+        if (Keyword(t) == "class")
+            text.Append(indent).Append("public:\n");
         if (Opaque(t))
         {
             text.Append(inner).Append("// layout unknown: no IDB struct\n");
@@ -2514,51 +2732,282 @@ sealed partial class Emitter
         text.Append(NestedEnums(t, inner));
         var children = Children(t);
         foreach (var child in children)
-            text.Append(inner).Append(Keyword(child)).Append(' ').Append(child.Leaf).Append(";\n")
-                .Append(inner).Append("typedef ").Append(child.Leaf).Append(' ').Append(child.CName).Append(";\n");
+            text.Append(inner).Append(Keyword(child)).Append(' ').Append(child.Leaf).Append(";\n");
         foreach (var child in children.Where(c => !c.Forwarded))
-        {
             text.Append(CppText(child, inner));
-            foreach (var x in Family(child).Skip(1))
-                text.Append(inner).Append("typedef ").Append(RelativePath(x, t)).Append(' ').Append(x.CName).Append(";\n");
-        }
         var members = Members(t);
+        bool anyMember = false;
         for (int i = 0; i < members.Count; i++)
         {
             var m = members[i];
             if (m.Kind == MemberKind.Base && baseType is not null || m.Kind == MemberKind.Vptr && m.Offset == 0 && poly)
                 continue;
-            text.Append(inner).Append(MemberText(t, i, m)).Append('\n');
-        }
-        var keys = new HashSet<string>(StringComparer.Ordinal);
-        var virtuals = virtualMethods.GetValueOrDefault(t) ?? [];
-        bool root = poly && (baseType is null || !Polymorphic(baseType));
-        bool anyVirtual = false;
-        foreach (var f in t.TemplateParams is null ? virtuals.Concat(methods.GetValueOrDefault(t) ?? []).Distinct() : [])
-        {
-            bool isVirtual = poly && (virtuals.Contains(f) || root && f.Leaf == "~" + t.Leaf);
-            if (MethodText(t, f, isVirtual) is not { } method || !keys.Add(method.Key))
+            // Trailing padding stays implicit so a derived class can reuse it, as clang lays out non-POD bases.
+            if (m.Kind == MemberKind.Hole && i == members.Count - 1 && IsClassType(t) && !Packed(t) && RoundUp(m.Offset, GetAlign(t)) == GetSize(t))
                 continue;
-            anyVirtual |= isVirtual && method.Text.StartsWith("virtual ", StringComparison.Ordinal);
-            methodCount++;
-            fileOf[t.Top].Probes.Add(probe);
-            text.Append(inner).Append(method.Text).Append('\n');
+            text.Append(inner).Append(MemberText(t, i, m)).Append(OffsetComment(m)).Append('\n');
+            anyMember = true;
         }
-        if (root && !anyVirtual && keys.Add("~" + CppLeaf(t) + "()"))
-            text.Append(inner).Append("virtual ~").Append(CppLeaf(t)).Append("();\n");
+        if (anyMember)
+            text.Append('\n');
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        var done = new HashSet<Function>();
+        if (t.TemplateParams is null)
+        {
+            if (poly)
+                VirtualMethods(t, baseType, inner, text, keys, done);
+            foreach (var f in methods.GetValueOrDefault(t) ?? [])
+            {
+                if (done.Contains(f) || MethodText(t, f, false) is not { } method || !keys.Add(method.Key))
+                    continue;
+                methodCount++;
+                fileOf[t.Top].Probes.Add(probe);
+                text.Append(inner).Append(GetInheritedSlot(baseType, method.Key) ?? method.Text).Append('\n');
+            }
+        }
+        if (text[^2] == '\n' && text[^1] == '\n')
+            text.Length--;
         text.Append(indent).Append("};\n");
         if (top)
             text.Append(Close(t.CppName!).TrimStart()).Append('\n');
         return text.ToString();
     }
 
-    static string RelativePath(Type t, Type from)
+    sealed record VirtualEntry(string Text, string Key, Function? Function, (string, string)? Probe);
+
+    readonly Dictionary<Type, List<VirtualEntry>> virtualLayouts = [];
+    public readonly List<string> VirtualReport = [];    // class, slot, what
+
+    /// The virtual declarations of a class in vtable slot order: overrides of base slots with the base's signature,
+    /// then one declaration per new slot (the destructor pair as one destructor; unnamed or foreign slots as
+    /// placeholders named from the IDB vtbl type), so clang builds the same vtable.
+    List<VirtualEntry> GetVirtualLayout(Type t)
     {
-        var parts = new List<string>();
-        for (var x = t; x is not null && x != from; x = x.Parent)
-            parts.Insert(0, x.Leaf);
-        return string.Join("::", parts);
+        if (virtualLayouts.TryGetValue(t, out var known))
+            return known;
+        var result = virtualLayouts[t] = [];
+        var baseType = GetBase(t);
+        var baseKeys = baseType is not null && Polymorphic(baseType) ? GetSlotKeys(baseType) : [];
+        var slots = t.Vtable?.Slots ?? [];
+        var keys = new HashSet<string>(baseKeys.Where(k => k is not null)!, StringComparer.Ordinal);
+        var slotNames = model.SlotNames.GetValueOrDefault(t.Name) ?? [];
+        var ownLeaves = (methods.GetValueOrDefault(t) ?? []).Select(f => f.Leaf).ToHashSet(StringComparer.Ordinal);
+        var memberNames = MemberNames(t).ToHashSet(StringComparer.Ordinal);
+        var slotKeys = new List<string?>();
+        bool own(Function? f) => f is not null && f.Qualifier == t.Name && !f.IsThunk;
+        bool isDtor(int i) => i < slots.Count && (slots[i].Function?.Leaf?.StartsWith('~') == true
+                              || i < slotNames.Count && slotNames[i].Name is "dtor" or "dtor_del" or "~" || slots[i].Function?.Name.Contains("D0Ev") == true
+                              || slots[i].Function?.Name.Contains("D1Ev") == true || slots[i].Function?.Name.Contains("D2Ev") == true);
+        if (slots.Count == 0)
+        {
+            // No vtable data: a virtual destructor gives the class its vptr.
+            if (baseKeys.Count == 0)
+            {
+                result.Add(new($"virtual ~{CppLeaf(t)}();", "~", null, null));
+                slotKeys.AddRange(["~", "~"]);
+                VirtualReport.Add($"{t.Name}\t-\tno vtable data, virtual destructor assumed");
+            }
+            else
+                slotKeys.AddRange(baseKeys);
+            slotKeysOf[t] = slotKeys;
+            slotTextsOf[t] = baseType is not null && slotTextsOf.TryGetValue(baseType, out var inherited) ? inherited : [null, null];
+            return result;
+        }
+        if (slots.Count < baseKeys.Count)
+            VirtualReport.Add($"{t.Name}\t-\tvtable has {slots.Count} slots, base {baseType!.Name} {baseKeys.Count}");
+        for (int i = 0; i < slots.Count; i++)
+        {
+            var f = slots[i].Function;
+            if (i < baseKeys.Count)
+            {
+                slotKeys.Add(baseKeys[i]);
+                if (baseKeys[i] == "~")
+                {
+                    if (own(f) && f!.Leaf!.StartsWith('~') && i + 1 < baseKeys.Count && baseKeys[i + 1] == "~")
+                    {
+                        if (MethodText(t, f, true, true) is { } d)
+                            result.Add(new(d.Text, "~", f, probe));
+                        slotKeys.Add("~");
+                        i++;
+                    }
+                    continue;
+                }
+                if (!own(f))
+                    continue;
+                if (baseKeys[i] is { } baseKey && MethodText(t, f, true, true) is { } m && NormalizeKey(m.Key) == NormalizeKey(baseKey))
+                    result.Add(new(slotTextsOf[baseType!][i] ?? m.Text, m.Key, f, probe));    // the base's return type
+                else
+                    VirtualReport.Add($"{t.Name}\t{i}\toverride {f!.Name} does not match base slot {baseKeys[i]}");
+                continue;
+            }
+            if (isDtor(i) && isDtor(i + 1) && !keys.Contains("~"))
+            {
+                var dtor = own(f) && f!.Leaf!.StartsWith('~') ? MethodText(t, f, true, true) : null;
+                result.Add(dtor is { } d ? new(d.Text, "~", f, probe) : new($"virtual ~{CppLeaf(t)}();", "~", null, null));
+                keys.Add("~");
+                slotKeys.AddRange(["~", "~"]);
+                i++;
+                continue;
+            }
+            if (own(f) && !f!.Leaf!.StartsWith('~') && MethodText(t, f, true, true) is { } method && method.Text.StartsWith("virtual ", StringComparison.Ordinal)
+                && keys.Add(method.Key))
+            {
+                result.Add(new(method.Text, method.Key, f, probe));
+                slotKeys.Add(method.Key);
+                continue;
+            }
+            if (GetDerivedSlot(t, i) is { } derived && !keys.Contains(derived.Key) && !memberNames.Contains(derived.Name) && !ownLeaves.Contains(derived.Name))
+            {
+                keys.Add(derived.Key);
+                result.Add(new(derived.Text + (slots[i].Pure && !HeldByValue(t) ? " = 0;" : ";"), derived.Key, null, null));
+                slotKeys.Add(derived.Key);
+                continue;
+            }
+            string name = i < slotNames.Count && IsName(slotNames[i].Name) && !slotNames[i].Name.StartsWith("__", StringComparison.Ordinal) ? slotNames[i].Name
+                          : f?.Leaf is { } leaf && IsName(leaf) ? leaf : "vf" + i;
+            if (ownLeaves.Contains(name) || memberNames.Contains(name) || typeNames.Contains(name) || globals.Contains(name) || name == CppLeaf(t))
+                name = "vf" + i;
+            var (ret, list, types) = SlotPrototype(i < slotNames.Count ? slotNames[i].Type : null);
+            while (keys.Contains(name + "(" + types + ")"))
+                name += "_";
+            keys.Add(name + "(" + types + ")");
+            result.Add(new($"virtual {ret.Declare(name + "(" + list + ")")}{(slots[i].Pure && !HeldByValue(t) ? " = 0" : "")};", name + "(" + types + ")", null, null));
+            slotKeys.Add(name + "(" + types + ")");
+            VirtualReport.Add($"{t.Name}\t{i}\t{(slots[i].Pure ? "pure" : f is null ? "no function" : own(f) ? "own method not declarable: " + f.Name : "inherited or foreign: " + f.Name)} -> {name}");
+        }
+        slotKeysOf[t] = slotKeys;
+        var texts = new List<string?>();
+        var baseTexts = baseType is not null && slotTextsOf.TryGetValue(baseType, out var bt) ? bt : [];
+        for (int i = 0; i < slotKeys.Count; i++)
+            texts.Add(i < baseTexts.Count ? baseTexts[i] : result.FirstOrDefault(e => e.Key == slotKeys[i])?.Text);
+        slotTextsOf[t] = texts;
+        return result;
     }
+
+    HashSet<string>? byValue;
+
+    /// Whether some IDB struct holds the type as a member (a class with pure virtuals cannot be one).
+    bool HeldByValue(Type t)
+    {
+        byValue ??= model.Raw.Values.SelectMany(r => r.Members).Where(m => !m.Base).SelectMany(m => Names.Walk(m.Type.Element))
+                         .Where(n => !n.StartsWith('?')).ToHashSet(StringComparer.Ordinal);
+        return byValue.Contains(t.Name);
+    }
+
+    Dictionary<Type, List<Type>>? derivedOf;
+
+    /// The declaration of slot i from the first derived class (breadth first, by name) that implements it with its
+    /// own declarable method, so the base introduces the slot with the signature the overrides use.
+    (string Text, string Key, string Name)? GetDerivedSlot(Type t, int i)
+    {
+        if (derivedOf is null)
+        {
+            derivedOf = [];
+            foreach (var x in model.Types.Values.Where(Placed).OrderBy(x => x.Name, StringComparer.Ordinal))
+                if (GetBase(x) is { } b)
+                {
+                    if (!derivedOf.TryGetValue(b, out var list))
+                        derivedOf[b] = list = [];
+                    list.Add(x);
+                }
+        }
+        var queue = new Queue<Type>(derivedOf.GetValueOrDefault(t) ?? []);
+        var votes = new Dictionary<string, (int Count, (string, string, string) Entry)>(StringComparer.Ordinal);
+        while (queue.Count > 0)
+        {
+            var x = queue.Dequeue();
+            if (x.Vtable?.Slots is { } slots && i < slots.Count && slots[i].Function is { } f && f.Qualifier == x.Name && !f.IsThunk
+                && f.Leaf is { } leaf && !leaf.StartsWith('~') && leaf != x.Leaf && MethodText(x, f, true, true) is { } m
+                && m.Text.StartsWith("virtual ", StringComparison.Ordinal))
+                votes[m.Key] = (votes.GetValueOrDefault(m.Key).Count + 1, votes.TryGetValue(m.Key, out var seen) ? seen.Entry : (m.Text[..^1], m.Key, leaf));
+            foreach (var y in derivedOf.GetValueOrDefault(x) ?? [])
+                queue.Enqueue(y);
+        }
+        if (votes.Count == 0)
+            return null;
+        return votes.Values.MaxBy(v => v.Count).Entry;
+    }
+
+    /// The return type and parameters of a slot from its IDB vtbl member ("R (*)(T *this, A)"); void() when unknown.
+    (CDecl Ret, string List, string Types) SlotPrototype(TypeExpr? type)
+    {
+        var none = (new CDecl("void@", true), "", "");
+        if (type is null || type.Kind != "ptr" || new TypeExpr(type.words[1]) is not { Kind: "fn" } fn || fn.words.Length < 3)
+            return none;
+        var ret = Decl(fn.words[1], 0);
+        var parts = new List<string>();
+        var types = new List<string>();
+        int index = 0;
+        foreach (var a in fn.words[2].EnumerateArray())
+        {
+            if (a[2].GetBoolean() || index++ == 0 && a[1] is var first && new TypeExpr(first).Kind == "ptr")
+                continue;
+            var decl = Decl(new TypeExpr(a[1]));
+            if (!decl.Declared)
+                return none;
+            parts.Add(decl.Declare("a" + parts.Count));
+            types.Add(decl.Declare(""));
+        }
+        return ret.Declared ? (ret, string.Join(", ", parts), string.Join(", ", types)) : none;
+    }
+
+    readonly Dictionary<Type, List<string?>> slotKeysOf = [];
+
+    static readonly Dictionary<string, string> KeyWords = new(StringComparer.Ordinal)
+    {
+        ["f32"] = "float", ["f64"] = "double", ["s64"] = "long", ["u64"] = "unsigned long", ["s32"] = "int", ["u32"] = "unsigned int",
+        ["s16"] = "short", ["u16"] = "unsigned short", ["s8"] = "signed char", ["u8"] = "unsigned char",
+    };
+
+    /// A method key in the builtin spelling, so "f(f32)" and "f(float)" compare equal.
+    static string NormalizeKey(string key) => KeyRegex().Replace(key, m => KeyWords.GetValueOrDefault(m.Value) ?? m.Value).Replace(" ", "");
+
+    [GeneratedRegex(@"\b\w+\b")]
+    private static partial Regex KeyRegex();
+
+    /// The base's declaration of a virtual with this key (a method that overrides it must use the same return type).
+    string? GetInheritedSlot(Type? baseType, string key)
+    {
+        if (baseType is null || !Polymorphic(baseType))
+            return null;
+        var keysOfBase = GetSlotKeys(baseType);
+        int i = keysOfBase.FindIndex(k => k is not null && NormalizeKey(k) == NormalizeKey(key));
+        return i >= 0 && slotTextsOf.TryGetValue(baseType, out var texts) && i < texts.Count ? texts[i]?.Replace(" = 0;", ";") : null;
+    }
+    readonly Dictionary<Type, List<string?>> slotTextsOf = [];    // the declaration that introduced each slot
+
+    /// The key of each vtable slot of a class as the headers declare it ("~" for the destructor pair).
+    List<string?> GetSlotKeys(Type t)
+    {
+        GetVirtualLayout(t);
+        return slotKeysOf[t];
+    }
+
+    void VirtualMethods(Type t, Type? baseType, string inner, StringBuilder text, HashSet<string> keys, HashSet<Function> done)
+    {
+        foreach (var entry in GetVirtualLayout(t))
+        {
+            text.Append(inner).Append(entry.Text).Append('\n');
+            keys.Add(entry.Key == "~" ? "~" + CppLeaf(t) + "()" : entry.Key);
+            if (entry.Function is { } f)
+            {
+                done.Add(f);
+                methodCount++;
+                if (entry.Probe is { } p)
+                    fileOf[t.Top].Probes.Add(p);
+            }
+        }
+        // The destructor variants (D0/D1/D2) share one declaration; probe them when a placeholder declared it.
+        if (keys.Contains("~" + CppLeaf(t) + "()"))
+            foreach (var f in methods.GetValueOrDefault(t) ?? [])
+                if (f.Leaf == "~" + t.Leaf && done.Add(f) && MethodText(t, f, true, true) is not null)
+                    fileOf[t.Top].Probes.Add(probe);
+    }
+
+    /// The base class as the derived class writes it: the bare name when both are top level in one namespace.
+    string BaseName(Type t, Type baseType) =>
+        t.Parent is null && baseType.Parent is null && t.CppName is not null && t.CppName == baseType.CppName && baseType.TemplateParams is null
+            ? baseType.Leaf : CppUse(baseType);
 
     string Asserts(Type t)
     {
@@ -2566,69 +3015,62 @@ sealed partial class Emitter
         if (size <= 0)
             return "";
         var text = new StringBuilder();
-        text.Append("SIZE_ASSERT(").Append(t.CName).Append(", ").Append(size).Append(");\n");
+        string name = CppUse(t);
+        text.Append("SIZE_ASSERT(").Append(name).Append(", ").Append(size).Append(");\n");
         assertCount++;
         var members = Members(t);
         for (int i = 0; i < members.Count; i++)
             if (members[i].Kind == MemberKind.Data)
             {
-                text.Append("OFFSET_ASSERT(").Append(t.CName).Append(", ").Append(MemberNames(t)[i]).Append(", ").Append(members[i].Offset).Append(");\n");
+                text.Append("OFFSET_ASSERT(").Append(name).Append(", ").Append(MemberNames(t)[i]).Append(", ").Append(members[i].Offset).Append(");\n");
                 assertCount++;
             }
         return text.ToString();
     }
 
-    /// forward.h: every struct, union and class by its flat name, the enums and the typedefs.
+    /// forward.h: every struct, union and class, the enums and the typedefs. C++ types are declared by their
+    /// qualified names for C++ only; C sees the plain C types.
     string WriteForward()
     {
         var shared = new StringBuilder();
         var cpp = new StringBuilder();
-        var c = new StringBuilder();
-        foreach (var t in model.Types.Values.Where(t => Placed(t) || t.Forwarded).OrderBy(t => t.CName, StringComparer.Ordinal))
+        foreach (var t in model.Types.Values.Where(t => (Placed(t) || t.Forwarded) && t.Parent is null).OrderBy(t => t.Name, StringComparer.Ordinal))
         {
-            string tag = $"typedef {Keyword(t)} {t.CName} {t.CName};\n";
-            if (t.TemplateParams is { } kinds)
+            if (!IsCppType(t))
             {
-                string declaration = TemplateHead(kinds, true) + " " + Keyword(t) + " " + t.Leaf + ";";
-                cpp.Append(t.CppName is null ? declaration : Open(t.CppName) + declaration + Close(t.CppName))
-                   .Append("\ntypedef ").Append(Path(t)).Append("<> ").Append(t.CName).Append(";\n");
-                c.Append(tag);
+                string keyword = IsUnion(t) ? "union" : "struct";
+                shared.Append($"typedef {keyword} {t.CName} {UseName(t)};\n");
+                continue;
             }
-            else if (t.Parent is not null)
-                c.Append(tag);
-            else if (t.CppName is null)
-                shared.Append(tag);
-            else
-            {
-                cpp.Append(Open(t.CppName)).Append(Keyword(t)).Append(' ').Append(t.Leaf).Append(';').Append(Close(t.CppName))
-                   .Append("\ntypedef ").Append(Path(t)).Append(' ').Append(t.CName).Append(";\n");
-                c.Append(tag);
-            }
+            string head = t.TemplateParams is { } kinds ? TemplateHead(kinds, true) + " " : "";
+            string declaration = head + Keyword(t) + " " + CppLeaf(t) + ";";
+            if (t.CppName is not null)
+                declaration = Open(t.CppName) + declaration + Close(t.CppName);
+            else if (t.Alias is not null)
+                declaration = $"typedef {Keyword(t)} {t.CName} {t.Alias};";
+            cpp.Append(declaration).Append('\n');
         }
         var enums = new StringBuilder();
-        foreach (var (t, values) in enumerators.OrderBy(p => p.Key.CName, StringComparer.Ordinal))
+        foreach (var (t, values) in enumerators.Where(p => !NestedEnum(p.Key)).OrderBy(p => p.Key.Name, StringComparer.Ordinal))
         {
             var e = model.Enums[t.Name];
             int store = e.Store is 1 or 2 or 4 or 8 ? e.Store : 4;
             string body = EnumBody(t, "");
-            string plain = values.Count == 0 ? $"typedef {Game.IntegerType(false, store, 2)} {t.CName};\n"
-                                             : $"enum {t.CName}{body}typedef enum {t.CName} {t.CName};\n";
-            if (NestedEnum(t))
-                enums.Append("#ifndef __cplusplus\n").Append(plain).Append("#endif\n");    // declared in its class
-            else if (t.CppName is null && values.Count == 0)
-                enums.Append("#ifdef __cplusplus\nenum ").Append(t.CName).Append(body).Append("#else\n").Append(plain).Append("#endif\n");
-            else if (t.CppName is null)
-                enums.Append(plain);
-            else
+            if (t.CppName is not null)
                 enums.Append("#ifdef __cplusplus\n").Append(Open(t.CppName)).Append("\nenum ").Append(t.Leaf).Append(body)
-                     .Append(Close(t.CppName).TrimStart()).Append("\ntypedef ").Append(Path(t)).Append(' ').Append(t.CName)
-                     .Append(";\n#else\n").Append(plain).Append("#endif\n");
+                     .Append(Close(t.CppName).TrimStart()).Append("\n#endif\n");
+            else if (values.Count == 0)
+                enums.Append("#ifdef __cplusplus\nenum ").Append(t.CName).Append(body).Append("#else\n")
+                     .Append($"typedef {Game.IntegerType(false, store, 2)} {t.CName};\n").Append("#endif\n");
+            else
+                enums.Append($"enum {t.CName}{body}typedef enum {t.CName} {t.CName};\n");
         }
         var typedefs = new StringBuilder();
         foreach (var t in typedefOrder)
-            typedefs.Append("typedef ").Append(Decl(model.Typedefs[t.Name].Type).Declare(t.CName)).Append(";\n");
-        return "// Every struct, union and class of the unit headers by its flat name, the enums and the typedefs.\n" +
-               "#pragma once\n\n#include \"types.h\"\n\n" + shared + "\n#ifdef __cplusplus\n" + cpp + "#else\n" + c + "#endif\n\n" +
+            typedefs.Append(Both(true, "typedef " + Decl(model.Typedefs[t.Name].Type).Declare(t.CName) + ";",
+                                 Decl(model.Typedefs[t.Name].Type, false) is { Declared: true } c ? "typedef " + c.Declare(t.CName) + ";" : null, ""));
+        return "// Every struct, union and class of the unit headers, the enums and the typedefs.\n" +
+               "#pragma once\n\n#include \"types.h\"\n\n" + shared + "\n#ifdef __cplusplus\n" + cpp + "#endif\n\n" +
                enums + "\n" + typedefs;
     }
 }

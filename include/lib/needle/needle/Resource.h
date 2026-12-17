@@ -4,20 +4,11 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Resource
+/// Size 0x8.
+class Resource
 {
+public:
     virtual ~Resource();
 };
 } }
-SIZE_ASSERT(hh_needle_Resource, 8);
-
-namespace hh { namespace needle { 
-struct Resource_vtbl
-{
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Resource_vtbl, 16);
-OFFSET_ASSERT(hh_needle_Resource_vtbl, dtor, 0);
-OFFSET_ASSERT(hh_needle_Resource_vtbl, dtor_del, 8);
+SIZE_ASSERT(hh::needle::Resource, 8);

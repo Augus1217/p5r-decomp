@@ -5,377 +5,403 @@
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
-struct guiTalk_fields
+/// Size 0x150.
+class guiTalk : public guiSystem
 {
-    btl_guiSystem_fields base;
-    btl_guiTalk_10_t *m_pPackage;
-    btl_guiTalk_18_t *m_pSub;
-    s32 m_Index;
-    u8 unk24[4];
-    s32 unk28;
-    u8 unk2c[4];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3c;
-    u8 unk40[8];
-    s32 unk48;
-    s32 unk4c;
-    u8 unk50;
-    u8 unk51[3];
-    s32 unk54;
-    s16 unk58;
-    s16 unk5a;
-    s16 unk5c;
-    s16 unk5e;
-    s32 m_uResult;
-    u8 unk64[4];
-    void *m_itemList;
-    s32 m_drawState;
-    u8 m_killButton;
-    u8 unk75[3];
-    s32 m_selCommand;
-    f32 m_GunRadian;
-    f32 m_GunHighRad;
-    s32 m_SelectMask;
-    s64 m_SpEffect;
-    s64 m_pLinkNode;
-    btl_guiTalk_98_t *m_pSpGui;
-    s64 m_pEffect;
-    u8 m_bBusy;
-    u8 unka9[56];
-    u8 m_bReady;
-    u8 unke2[2];
-    s16 m_Wait;
-    u8 m_Step;
-    u8 unke7[1];
-    s32 m_Timer;
-    u8 unkec[8];
-    u8 m_bExit;
-    u8 unkf5[3];
-    s64 m_SpAction;
-    btl_guiTalk_100_t *m_pTargetList;
-    btl_guiTalk_108_t *m_pTargetListTail;
-    s64 m_pBehaviour;
-    u8 unk118[8];
-    s32 m_Pos;
-    u8 unk124[42];
-    u8 m_bDone;
-    u8 unk14f[1];
-};
-}
-SIZE_ASSERT(btl_guiTalk_fields, 328);
-OFFSET_ASSERT(btl_guiTalk_fields, base, 0);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pPackage, 8);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pSub, 16);
-OFFSET_ASSERT(btl_guiTalk_fields, m_Index, 24);
-OFFSET_ASSERT(btl_guiTalk_fields, unk24, 28);
-OFFSET_ASSERT(btl_guiTalk_fields, unk28, 32);
-OFFSET_ASSERT(btl_guiTalk_fields, unk2c, 36);
-OFFSET_ASSERT(btl_guiTalk_fields, unk30, 40);
-OFFSET_ASSERT(btl_guiTalk_fields, unk34, 44);
-OFFSET_ASSERT(btl_guiTalk_fields, unk38, 48);
-OFFSET_ASSERT(btl_guiTalk_fields, unk3c, 52);
-OFFSET_ASSERT(btl_guiTalk_fields, unk40, 56);
-OFFSET_ASSERT(btl_guiTalk_fields, unk48, 64);
-OFFSET_ASSERT(btl_guiTalk_fields, unk4c, 68);
-OFFSET_ASSERT(btl_guiTalk_fields, unk50, 72);
-OFFSET_ASSERT(btl_guiTalk_fields, unk51, 73);
-OFFSET_ASSERT(btl_guiTalk_fields, unk54, 76);
-OFFSET_ASSERT(btl_guiTalk_fields, unk58, 80);
-OFFSET_ASSERT(btl_guiTalk_fields, unk5a, 82);
-OFFSET_ASSERT(btl_guiTalk_fields, unk5c, 84);
-OFFSET_ASSERT(btl_guiTalk_fields, unk5e, 86);
-OFFSET_ASSERT(btl_guiTalk_fields, m_uResult, 88);
-OFFSET_ASSERT(btl_guiTalk_fields, unk64, 92);
-OFFSET_ASSERT(btl_guiTalk_fields, m_itemList, 96);
-OFFSET_ASSERT(btl_guiTalk_fields, m_drawState, 104);
-OFFSET_ASSERT(btl_guiTalk_fields, m_killButton, 108);
-OFFSET_ASSERT(btl_guiTalk_fields, unk75, 109);
-OFFSET_ASSERT(btl_guiTalk_fields, m_selCommand, 112);
-OFFSET_ASSERT(btl_guiTalk_fields, m_GunRadian, 116);
-OFFSET_ASSERT(btl_guiTalk_fields, m_GunHighRad, 120);
-OFFSET_ASSERT(btl_guiTalk_fields, m_SelectMask, 124);
-OFFSET_ASSERT(btl_guiTalk_fields, m_SpEffect, 128);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pLinkNode, 136);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pSpGui, 144);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pEffect, 152);
-OFFSET_ASSERT(btl_guiTalk_fields, m_bBusy, 160);
-OFFSET_ASSERT(btl_guiTalk_fields, unka9, 161);
-OFFSET_ASSERT(btl_guiTalk_fields, m_bReady, 217);
-OFFSET_ASSERT(btl_guiTalk_fields, unke2, 218);
-OFFSET_ASSERT(btl_guiTalk_fields, m_Wait, 220);
-OFFSET_ASSERT(btl_guiTalk_fields, m_Step, 222);
-OFFSET_ASSERT(btl_guiTalk_fields, unke7, 223);
-OFFSET_ASSERT(btl_guiTalk_fields, m_Timer, 224);
-OFFSET_ASSERT(btl_guiTalk_fields, unkec, 228);
-OFFSET_ASSERT(btl_guiTalk_fields, m_bExit, 236);
-OFFSET_ASSERT(btl_guiTalk_fields, unkf5, 237);
-OFFSET_ASSERT(btl_guiTalk_fields, m_SpAction, 240);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pTargetList, 248);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pTargetListTail, 256);
-OFFSET_ASSERT(btl_guiTalk_fields, m_pBehaviour, 264);
-OFFSET_ASSERT(btl_guiTalk_fields, unk118, 272);
-OFFSET_ASSERT(btl_guiTalk_fields, m_Pos, 280);
-OFFSET_ASSERT(btl_guiTalk_fields, unk124, 284);
-OFFSET_ASSERT(btl_guiTalk_fields, m_bDone, 326);
-OFFSET_ASSERT(btl_guiTalk_fields, unk14f, 327);
+public:
+    btl::guiTalk_10_t *m_pPackage; ///< 0x10
+    btl::guiTalk_18_t *m_pSub; ///< 0x18
+    s32 m_Index; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 unk28; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 unk30; ///< 0x30
+    s32 unk34; ///< 0x34
+    s32 unk38; ///< 0x38
+    s32 unk3c; ///< 0x3C
+    u8 unk40[8]; ///< 0x40
+    s32 unk48; ///< 0x48
+    s32 unk4c; ///< 0x4C
+    u8 unk50; ///< 0x50
+    u8 unk51[3]; ///< 0x51
+    s32 unk54; ///< 0x54
+    s16 unk58; ///< 0x58
+    s16 unk5a; ///< 0x5A
+    s16 unk5c; ///< 0x5C
+    s16 unk5e; ///< 0x5E
+    s32 m_uResult; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+    void *m_itemList; ///< 0x68
+    s32 m_drawState; ///< 0x70
+    u8 m_killButton; ///< 0x74
+    u8 unk75[3]; ///< 0x75
+    s32 m_selCommand; ///< 0x78
+    f32 m_GunRadian; ///< 0x7C
+    f32 m_GunHighRad; ///< 0x80
+    s32 m_SelectMask; ///< 0x84
+    s64 m_SpEffect; ///< 0x88
+    s64 m_pLinkNode; ///< 0x90
+    btl::guiTalk_98_t *m_pSpGui; ///< 0x98
+    s64 m_pEffect; ///< 0xA0
+    u8 m_bBusy; ///< 0xA8
+    u8 unka9[7]; ///< 0xA9
+    s64 m_pCtrl; ///< 0xB0
+    s64 m_pView; ///< 0xB8
+    s64 m_pIcon; ///< 0xC0
+    s64 m_pGlow; ///< 0xC8
+    s64 m_pFrame; ///< 0xD0
+    s64 m_pCursor; ///< 0xD8
+    s8 m_bStarted; ///< 0xE0
+    u8 m_bReady; ///< 0xE1
+    s8 m_bSkipAnim; ///< 0xE2
+    s8 m_bSubSkip; ///< 0xE3
+    s16 m_Wait; ///< 0xE4
+    u8 m_Step; ///< 0xE6
+    u8 unke7[1]; ///< 0xE7
+    s32 m_Timer; ///< 0xE8
+    u32 m_msgSetId; ///< 0xEC
+    s32 m_selResult; ///< 0xF0
+    u8 m_bExit; ///< 0xF4
+    u8 unkf5[3]; ///< 0xF5
+    s64 m_SpAction; ///< 0xF8
+    btl::guiTalk_100_t *m_pTargetList; ///< 0x100
+    btl::guiTalk_108_t *m_pTargetListTail; ///< 0x108
+    s64 m_pBehaviour; ///< 0x110
+    f32 m_timeA; ///< 0x118
+    f32 m_timeB; ///< 0x11C
+    s32 m_Pos; ///< 0x120
+    f32 m_timeC; ///< 0x124
+    f32 m_timeD; ///< 0x128
+    f32 m_scaleA; ///< 0x12C
+    f32 m_offsetA; ///< 0x130
+    u8 unk12c[8]; ///< 0x134
+    f32 m_scaleB; ///< 0x13C
+    f32 m_offsetB; ///< 0x140
+    f32 m_scaleC; ///< 0x144
+    f32 m_offsetC; ///< 0x148
+    s8 m_bHold; ///< 0x14C
+    s8 m_bFlush; ///< 0x14D
+    u8 m_bDone; ///< 0x14E
+    u8 unk14f[1]; ///< 0x14F
 
-namespace btl { 
-struct guiTalk
-{
-    btl_guiTalk_fields fields;
     virtual ~guiTalk();
-    virtual s64 Initialize(btl_Package*a0);
-    virtual void Update(btl_Package*a0, float a1);
-    virtual void Render(btl_Package*pkg);
-    virtual s64 SetExit();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void Update(btl::Package *a0, float a1);
     guiTalk();
+    s64 SetExit();
     s64 Reset();
-    void CreateEnemyTargeteList(btl_Package*pkg);
-    s64 StartEnemyTalk(btl_Package*a0, gfw_SmartPointer*a1);
+    void CreateEnemyTargeteList(btl::Package *pkg);
+    s64 StartEnemyTalk(btl::Package *a0, gfw::SmartPointer<> *a1);
     void AddItem(int a0);
-    void SetAmmoAction(btlGuiTalkSetAmmoArg*a0);
+    void SetAmmoAction(btlGuiTalkSetAmmoArg *a0);
     void ClearAmmoAction();
-    s64 ShowEnemyTalk(btl_Package*a0, btlGuiTalkShowEnemyArg*a1);
-    s64 UpdateTargetPosition(btl_Package*a0, btlGuiTalkTargetParam_tag*a1);
-    s64 ChooseEnemyTalkId(btl_Package*a0, btlGuiTalkChooseEnemyArg*a1);
+    s64 ShowEnemyTalk(btl::Package *a0, btlGuiTalkShowEnemyArg *a1);
+    s64 UpdateTargetPosition(btl::Package *a0, btlGuiTalkTargetParam *a1);
+    s64 ChooseEnemyTalkId(btl::Package *a0, btlGuiTalkChooseEnemyArg *a1);
+    virtual void Render(btl::Package *pkg);
 };
 }
-SIZE_ASSERT(btl_guiTalk, 336);
-OFFSET_ASSERT(btl_guiTalk, fields, 8);
+SIZE_ASSERT(btl::guiTalk, 336);
+OFFSET_ASSERT(btl::guiTalk, m_pPackage, 16);
+OFFSET_ASSERT(btl::guiTalk, m_pSub, 24);
+OFFSET_ASSERT(btl::guiTalk, m_Index, 32);
+OFFSET_ASSERT(btl::guiTalk, unk24, 36);
+OFFSET_ASSERT(btl::guiTalk, unk28, 40);
+OFFSET_ASSERT(btl::guiTalk, unk2c, 44);
+OFFSET_ASSERT(btl::guiTalk, unk30, 48);
+OFFSET_ASSERT(btl::guiTalk, unk34, 52);
+OFFSET_ASSERT(btl::guiTalk, unk38, 56);
+OFFSET_ASSERT(btl::guiTalk, unk3c, 60);
+OFFSET_ASSERT(btl::guiTalk, unk40, 64);
+OFFSET_ASSERT(btl::guiTalk, unk48, 72);
+OFFSET_ASSERT(btl::guiTalk, unk4c, 76);
+OFFSET_ASSERT(btl::guiTalk, unk50, 80);
+OFFSET_ASSERT(btl::guiTalk, unk51, 81);
+OFFSET_ASSERT(btl::guiTalk, unk54, 84);
+OFFSET_ASSERT(btl::guiTalk, unk58, 88);
+OFFSET_ASSERT(btl::guiTalk, unk5a, 90);
+OFFSET_ASSERT(btl::guiTalk, unk5c, 92);
+OFFSET_ASSERT(btl::guiTalk, unk5e, 94);
+OFFSET_ASSERT(btl::guiTalk, m_uResult, 96);
+OFFSET_ASSERT(btl::guiTalk, unk64, 100);
+OFFSET_ASSERT(btl::guiTalk, m_itemList, 104);
+OFFSET_ASSERT(btl::guiTalk, m_drawState, 112);
+OFFSET_ASSERT(btl::guiTalk, m_killButton, 116);
+OFFSET_ASSERT(btl::guiTalk, unk75, 117);
+OFFSET_ASSERT(btl::guiTalk, m_selCommand, 120);
+OFFSET_ASSERT(btl::guiTalk, m_GunRadian, 124);
+OFFSET_ASSERT(btl::guiTalk, m_GunHighRad, 128);
+OFFSET_ASSERT(btl::guiTalk, m_SelectMask, 132);
+OFFSET_ASSERT(btl::guiTalk, m_SpEffect, 136);
+OFFSET_ASSERT(btl::guiTalk, m_pLinkNode, 144);
+OFFSET_ASSERT(btl::guiTalk, m_pSpGui, 152);
+OFFSET_ASSERT(btl::guiTalk, m_pEffect, 160);
+OFFSET_ASSERT(btl::guiTalk, m_bBusy, 168);
+OFFSET_ASSERT(btl::guiTalk, unka9, 169);
+OFFSET_ASSERT(btl::guiTalk, m_pCtrl, 176);
+OFFSET_ASSERT(btl::guiTalk, m_pView, 184);
+OFFSET_ASSERT(btl::guiTalk, m_pIcon, 192);
+OFFSET_ASSERT(btl::guiTalk, m_pGlow, 200);
+OFFSET_ASSERT(btl::guiTalk, m_pFrame, 208);
+OFFSET_ASSERT(btl::guiTalk, m_pCursor, 216);
+OFFSET_ASSERT(btl::guiTalk, m_bStarted, 224);
+OFFSET_ASSERT(btl::guiTalk, m_bReady, 225);
+OFFSET_ASSERT(btl::guiTalk, m_bSkipAnim, 226);
+OFFSET_ASSERT(btl::guiTalk, m_bSubSkip, 227);
+OFFSET_ASSERT(btl::guiTalk, m_Wait, 228);
+OFFSET_ASSERT(btl::guiTalk, m_Step, 230);
+OFFSET_ASSERT(btl::guiTalk, unke7, 231);
+OFFSET_ASSERT(btl::guiTalk, m_Timer, 232);
+OFFSET_ASSERT(btl::guiTalk, m_msgSetId, 236);
+OFFSET_ASSERT(btl::guiTalk, m_selResult, 240);
+OFFSET_ASSERT(btl::guiTalk, m_bExit, 244);
+OFFSET_ASSERT(btl::guiTalk, unkf5, 245);
+OFFSET_ASSERT(btl::guiTalk, m_SpAction, 248);
+OFFSET_ASSERT(btl::guiTalk, m_pTargetList, 256);
+OFFSET_ASSERT(btl::guiTalk, m_pTargetListTail, 264);
+OFFSET_ASSERT(btl::guiTalk, m_pBehaviour, 272);
+OFFSET_ASSERT(btl::guiTalk, m_timeA, 280);
+OFFSET_ASSERT(btl::guiTalk, m_timeB, 284);
+OFFSET_ASSERT(btl::guiTalk, m_Pos, 288);
+OFFSET_ASSERT(btl::guiTalk, m_timeC, 292);
+OFFSET_ASSERT(btl::guiTalk, m_timeD, 296);
+OFFSET_ASSERT(btl::guiTalk, m_scaleA, 300);
+OFFSET_ASSERT(btl::guiTalk, m_offsetA, 304);
+OFFSET_ASSERT(btl::guiTalk, unk12c, 308);
+OFFSET_ASSERT(btl::guiTalk, m_scaleB, 316);
+OFFSET_ASSERT(btl::guiTalk, m_offsetB, 320);
+OFFSET_ASSERT(btl::guiTalk, m_scaleC, 324);
+OFFSET_ASSERT(btl::guiTalk, m_offsetC, 328);
+OFFSET_ASSERT(btl::guiTalk, m_bHold, 332);
+OFFSET_ASSERT(btl::guiTalk, m_bFlush, 333);
+OFFSET_ASSERT(btl::guiTalk, m_bDone, 334);
+OFFSET_ASSERT(btl::guiTalk, unk14f, 335);
 
 namespace btl { 
+/// Size 0x18.
 struct guiTalk_100_t
 {
-    u8 unk0[16];
-    s64 m_pNext;
+    u8 unk0[16]; ///< 0x0
+    s64 m_pNext; ///< 0x10
 };
 }
-SIZE_ASSERT(btl_guiTalk_100_t, 24);
-OFFSET_ASSERT(btl_guiTalk_100_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_100_t, m_pNext, 16);
+SIZE_ASSERT(btl::guiTalk_100_t, 24);
+OFFSET_ASSERT(btl::guiTalk_100_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_100_t, m_pNext, 16);
 
 namespace btl { 
+/// Size 0x10.
 struct guiTalk_108_t
 {
-    u8 unk0[8];
-    s64 m_pTarget;
+    u8 unk0[8]; ///< 0x0
+    s64 m_pTarget; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_guiTalk_108_t, 16);
-OFFSET_ASSERT(btl_guiTalk_108_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_108_t, m_pTarget, 8);
+SIZE_ASSERT(btl::guiTalk_108_t, 16);
+OFFSET_ASSERT(btl::guiTalk_108_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_108_t, m_pTarget, 8);
 
 namespace btl { 
+/// Size 0x338.
 struct guiTalk_10_t
 {
-    u8 unk0[816];
-    btl_guiTalk_10_t_330_t *unk330;
+    u8 unk0[816]; ///< 0x0
+    btl::guiTalk_10_t_330_t *unk330; ///< 0x330
 };
 }
-SIZE_ASSERT(btl_guiTalk_10_t, 824);
-OFFSET_ASSERT(btl_guiTalk_10_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_10_t, unk330, 816);
+SIZE_ASSERT(btl::guiTalk_10_t, 824);
+OFFSET_ASSERT(btl::guiTalk_10_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_10_t, unk330, 816);
 
 namespace btl { 
+/// Size 0x10.
 struct guiTalk_10_t_330_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_guiTalk_10_t_330_t, 16);
-OFFSET_ASSERT(btl_guiTalk_10_t_330_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_10_t_330_t, unk8, 8);
+SIZE_ASSERT(btl::guiTalk_10_t_330_t, 16);
+OFFSET_ASSERT(btl::guiTalk_10_t_330_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_10_t_330_t, unk8, 8);
 
 namespace btl { 
+/// Size 0x8.
 struct guiTalk_18_t
 {
-    btl_guiTalk_18_t_0_t *m_pSubTable;
+    btl::guiTalk_18_t_0_t *m_pSubTable; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_guiTalk_18_t, 8);
-OFFSET_ASSERT(btl_guiTalk_18_t, m_pSubTable, 0);
+SIZE_ASSERT(btl::guiTalk_18_t, 8);
+OFFSET_ASSERT(btl::guiTalk_18_t, m_pSubTable, 0);
 
 namespace btl { 
+/// Size 0x10.
 struct guiTalk_18_t_0_t
 {
-    u8 unk0[8];
-    s64 m_pHandler;
+    u8 unk0[8]; ///< 0x0
+    s64 m_pHandler; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_guiTalk_18_t_0_t, 16);
-OFFSET_ASSERT(btl_guiTalk_18_t_0_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_18_t_0_t, m_pHandler, 8);
+SIZE_ASSERT(btl::guiTalk_18_t_0_t, 16);
+OFFSET_ASSERT(btl::guiTalk_18_t_0_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_18_t_0_t, m_pHandler, 8);
 
 namespace btl { 
+/// Size 0x10.
 struct guiTalk_98_t
 {
-    u8 unk0[8];
-    s64 m_pEffectLink;
+    u8 unk0[8]; ///< 0x0
+    s64 m_pEffectLink; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_guiTalk_98_t, 16);
-OFFSET_ASSERT(btl_guiTalk_98_t, unk0, 0);
-OFFSET_ASSERT(btl_guiTalk_98_t, m_pEffectLink, 8);
+SIZE_ASSERT(btl::guiTalk_98_t, 16);
+OFFSET_ASSERT(btl::guiTalk_98_t, unk0, 0);
+OFFSET_ASSERT(btl::guiTalk_98_t, m_pEffectLink, 8);
 
-namespace btl { 
-struct guiTalk_vtbl
+/// Size 0x20.
+typedef struct btlGuiTalkAmmoArgData_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Initialize)(btl_Package *);
-    s64(*Update)(void);
-    void(*Update_4)(btl_Package *, f32);
-    void(*Render)(btl_Package *);
-};
-}
-SIZE_ASSERT(btl_guiTalk_vtbl, 48);
-OFFSET_ASSERT(btl_guiTalk_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_guiTalk_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_guiTalk_vtbl, Initialize, 16);
-OFFSET_ASSERT(btl_guiTalk_vtbl, Update, 24);
-OFFSET_ASSERT(btl_guiTalk_vtbl, Update_4, 32);
-OFFSET_ASSERT(btl_guiTalk_vtbl, Render, 40);
+    u8 header[24]; ///< 0x0
+    btlGuiTalkSetAmmoArgData *pPackage; ///< 0x18
+} btlGuiTalkAmmoArgData;
+SIZE_ASSERT(btlGuiTalkAmmoArgData, 32);
+OFFSET_ASSERT(btlGuiTalkAmmoArgData, header, 0);
+OFFSET_ASSERT(btlGuiTalkAmmoArgData, pPackage, 24);
 
-struct btlGuiTalkAmmoArgData_tag
+/// Size 0xB0.
+typedef struct btlGuiTalkAmmoOwner_tag
 {
-    u8 header[24];
-    btlGuiTalkSetAmmoArgData_tag *pPackage;
-};
-SIZE_ASSERT(btlGuiTalkAmmoArgData_tag, 32);
-OFFSET_ASSERT(btlGuiTalkAmmoArgData_tag, header, 0);
-OFFSET_ASSERT(btlGuiTalkAmmoArgData_tag, pPackage, 24);
+    u8 header[16]; ///< 0x0
+    s64 pPackage; ///< 0x10
+    u8 ammoEntry[128]; ///< 0x18
+    btlGuiTalkEffectRef *pEffectRef; ///< 0x98
+    s64 pEffectNode; ///< 0xA0
+    u8 bHasEffect; ///< 0xA8
+    u8 pad_a9[7]; ///< 0xA9
+} btlGuiTalkAmmoOwner;
+SIZE_ASSERT(btlGuiTalkAmmoOwner, 176);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, header, 0);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, pPackage, 16);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, ammoEntry, 24);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, pEffectRef, 152);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, pEffectNode, 160);
+OFFSET_ASSERT(btlGuiTalkAmmoOwner, bHasEffect, 168);
 
-struct btlGuiTalkAmmoOwner_tag
+/// Size 0x20.
+typedef struct btlGuiTalkChooseEnemyCallArg_tag
 {
-    u8 header[16];
-    s64 pPackage;
-    u8 ammoEntry[128];
-    btlGuiTalkEffectRef_tag *pEffectRef;
-    s64 pEffectNode;
-    u8 bHasEffect;
-    u8 pad_a9[7];
-};
-SIZE_ASSERT(btlGuiTalkAmmoOwner_tag, 176);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, header, 0);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, pPackage, 16);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, ammoEntry, 24);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, pEffectRef, 152);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, pEffectNode, 160);
-OFFSET_ASSERT(btlGuiTalkAmmoOwner_tag, bHasEffect, 168);
+    u8 pActionOut[8]; ///< 0x0
+    btlGuiTalkSmartPtrLink *pUnit; ///< 0x8
+    u8 payload[8]; ///< 0x10
+    btlGuiTalkTalkArg *pPackage; ///< 0x18
+} btlGuiTalkChooseEnemyCallArg;
+SIZE_ASSERT(btlGuiTalkChooseEnemyCallArg, 32);
+OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg, pActionOut, 0);
+OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg, pUnit, 8);
+OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg, payload, 16);
+OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg, pPackage, 24);
 
-struct btlGuiTalkChooseEnemyCallArg_tag
+/// Size 0x338.
+typedef struct btlGuiTalkData_tag
 {
-    u8 pActionOut[8];
-    btlGuiTalkSmartPtrLink_tag *pUnit;
-    u8 payload[8];
-    btlGuiTalkTalkArg *pPackage;
-};
-SIZE_ASSERT(btlGuiTalkChooseEnemyCallArg_tag, 32);
-OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg_tag, pActionOut, 0);
-OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg_tag, pUnit, 8);
-OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg_tag, payload, 16);
-OFFSET_ASSERT(btlGuiTalkChooseEnemyCallArg_tag, pPackage, 24);
+    u8 base[816]; ///< 0x0
+    btlGuiTalkGuiRefNode *pGunSelectRef; ///< 0x330
+} btlGuiTalkData;
+SIZE_ASSERT(btlGuiTalkData, 824);
+OFFSET_ASSERT(btlGuiTalkData, base, 0);
+OFFSET_ASSERT(btlGuiTalkData, pGunSelectRef, 816);
 
-struct btlGuiTalkData_tag
+/// Size 0x10.
+typedef struct btlGuiTalkEffectRef_tag
 {
-    u8 base[816];
-    btlGuiTalkGuiRefNode_tag *pGunSelectRef;
-};
-SIZE_ASSERT(btlGuiTalkData_tag, 824);
-OFFSET_ASSERT(btlGuiTalkData_tag, base, 0);
-OFFSET_ASSERT(btlGuiTalkData_tag, pGunSelectRef, 816);
+    u8 pVftable[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlGuiTalkEffectRef;
+SIZE_ASSERT(btlGuiTalkEffectRef, 16);
+OFFSET_ASSERT(btlGuiTalkEffectRef, pVftable, 0);
+OFFSET_ASSERT(btlGuiTalkEffectRef, pNext, 8);
 
-struct btlGuiTalkEffectRef_tag
+/// Size 0x10.
+typedef struct btlGuiTalkGuiRefNode_tag
 {
-    u8 pVftable[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlGuiTalkEffectRef_tag, 16);
-OFFSET_ASSERT(btlGuiTalkEffectRef_tag, pVftable, 0);
-OFFSET_ASSERT(btlGuiTalkEffectRef_tag, pNext, 8);
+    u8 pPrev[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlGuiTalkGuiRefNode;
+SIZE_ASSERT(btlGuiTalkGuiRefNode, 16);
+OFFSET_ASSERT(btlGuiTalkGuiRefNode, pPrev, 0);
+OFFSET_ASSERT(btlGuiTalkGuiRefNode, pNext, 8);
 
-struct btlGuiTalkGuiRefNode_tag
+/// Size 0x150.
+typedef struct btlGuiTalkItemData_tag
 {
-    u8 pPrev[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlGuiTalkGuiRefNode_tag, 16);
-OFFSET_ASSERT(btlGuiTalkGuiRefNode_tag, pPrev, 0);
-OFFSET_ASSERT(btlGuiTalkGuiRefNode_tag, pNext, 8);
+    u8 header[16]; ///< 0x0
+    btlGuiTalkData *pTalkData; ///< 0x10
+    u8 gunSelectEntry[88]; ///< 0x18
+    s32 itemMode; ///< 0x70
+    u8 gunSelectSlots[164]; ///< 0x74
+    s32 gunSelectState1; ///< 0x118
+    s32 gunSelectState3; ///< 0x11C
+    s32 gunSelectState2; ///< 0x120
+    s32 gunSelectState0; ///< 0x124
+    u8 gunSelectTail[37]; ///< 0x128
+    u8 bGunSelectActive; ///< 0x14D
+    u8 pad_14e[2]; ///< 0x14E
+} btlGuiTalkItemData;
+SIZE_ASSERT(btlGuiTalkItemData, 336);
+OFFSET_ASSERT(btlGuiTalkItemData, header, 0);
+OFFSET_ASSERT(btlGuiTalkItemData, pTalkData, 16);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectEntry, 24);
+OFFSET_ASSERT(btlGuiTalkItemData, itemMode, 112);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectSlots, 116);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectState1, 280);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectState3, 284);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectState2, 288);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectState0, 292);
+OFFSET_ASSERT(btlGuiTalkItemData, gunSelectTail, 296);
+OFFSET_ASSERT(btlGuiTalkItemData, bGunSelectActive, 333);
 
-struct btlGuiTalkItemData_tag
+/// Size 0x30.
+class btlGuiTalkSetAmmoArgData_tag
 {
-    u8 header[16];
-    btlGuiTalkData_tag *pTalkData;
-    u8 gunSelectEntry[88];
-    s32 itemMode;
-    u8 gunSelectSlots[164];
-    s32 gunSelectState1;
-    s32 gunSelectState3;
-    s32 gunSelectState2;
-    s32 gunSelectState0;
-    u8 gunSelectTail[37];
-    u8 bGunSelectActive;
-    u8 pad_14e[2];
-};
-SIZE_ASSERT(btlGuiTalkItemData_tag, 336);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, header, 0);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, pTalkData, 16);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectEntry, 24);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, itemMode, 112);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectSlots, 116);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectState1, 280);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectState3, 284);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectState2, 288);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectState0, 292);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, gunSelectTail, 296);
-OFFSET_ASSERT(btlGuiTalkItemData_tag, bGunSelectActive, 333);
+public:
+    u8 payload[32]; ///< 0x8
+    btlGuiTalkSetAmmoLink *pLinkNode; ///< 0x28
 
-struct btlGuiTalkSetAmmoArgData_tag
-{
-    u8 payload[32];
-    btlGuiTalkSetAmmoLink_tag *pLinkNode;
     virtual ~btlGuiTalkSetAmmoArgData_tag();
 };
-SIZE_ASSERT(btlGuiTalkSetAmmoArgData_tag, 48);
-OFFSET_ASSERT(btlGuiTalkSetAmmoArgData_tag, payload, 8);
-OFFSET_ASSERT(btlGuiTalkSetAmmoArgData_tag, pLinkNode, 40);
+SIZE_ASSERT(btlGuiTalkSetAmmoArgData, 48);
+OFFSET_ASSERT(btlGuiTalkSetAmmoArgData, payload, 8);
+OFFSET_ASSERT(btlGuiTalkSetAmmoArgData, pLinkNode, 40);
 
-struct btlGuiTalkSetAmmoArgData_tag_vtbl
+/// Size 0x10.
+typedef struct btlGuiTalkSetAmmoLink_tag
 {
-    void *vf0;
-    void(*vf1)(btlGuiTalkSetAmmoArgData_tag *);
-};
-SIZE_ASSERT(btlGuiTalkSetAmmoArgData_tag_vtbl, 16);
-OFFSET_ASSERT(btlGuiTalkSetAmmoArgData_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlGuiTalkSetAmmoArgData_tag_vtbl, vf1, 8);
+    u8 pVftable[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlGuiTalkSetAmmoLink;
+SIZE_ASSERT(btlGuiTalkSetAmmoLink, 16);
+OFFSET_ASSERT(btlGuiTalkSetAmmoLink, pVftable, 0);
+OFFSET_ASSERT(btlGuiTalkSetAmmoLink, pNext, 8);
 
-struct btlGuiTalkSetAmmoLink_tag
+/// Size 0x18.
+typedef struct btlGuiTalkSmartPtrLink_tag
 {
-    u8 pVftable[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlGuiTalkSetAmmoLink_tag, 16);
-OFFSET_ASSERT(btlGuiTalkSetAmmoLink_tag, pVftable, 0);
-OFFSET_ASSERT(btlGuiTalkSetAmmoLink_tag, pNext, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 value; ///< 0x10
+} btlGuiTalkSmartPtrLink;
+SIZE_ASSERT(btlGuiTalkSmartPtrLink, 24);
+OFFSET_ASSERT(btlGuiTalkSmartPtrLink, unk0, 0);
+OFFSET_ASSERT(btlGuiTalkSmartPtrLink, value, 16);
 
-struct btlGuiTalkSmartPtrLink_tag
+/// Size 0x38.
+class btlGuiTalkTalkArg
 {
-    u8 unk0[16];
-    s64 value;
-};
-SIZE_ASSERT(btlGuiTalkSmartPtrLink_tag, 24);
-OFFSET_ASSERT(btlGuiTalkSmartPtrLink_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiTalkSmartPtrLink_tag, value, 16);
+public:
+    u8 payload[32]; ///< 0x8
+    btlGuiTalkTalkLink *pLinkNode; ///< 0x28
+    btlGuiTalkTalkArgData *pTalkArg; ///< 0x30
 
-struct btlGuiTalkTalkArg
-{
-    u8 payload[32];
-    btlGuiTalkTalkLink_tag *pLinkNode;
-    btlGuiTalkTalkArgData_tag *pTalkArg;
     virtual ~btlGuiTalkTalkArg();
 };
 SIZE_ASSERT(btlGuiTalkTalkArg, 56);
@@ -383,38 +409,36 @@ OFFSET_ASSERT(btlGuiTalkTalkArg, payload, 8);
 OFFSET_ASSERT(btlGuiTalkTalkArg, pLinkNode, 40);
 OFFSET_ASSERT(btlGuiTalkTalkArg, pTalkArg, 48);
 
-struct btlGuiTalkTalkArgData_tag
+/// Size 0x10.
+typedef struct btlGuiTalkTalkArgData_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlGuiTalkTalkArgData_tag, 16);
-OFFSET_ASSERT(btlGuiTalkTalkArgData_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiTalkTalkArgData_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlGuiTalkTalkArgData;
+SIZE_ASSERT(btlGuiTalkTalkArgData, 16);
+OFFSET_ASSERT(btlGuiTalkTalkArgData, unk0, 0);
+OFFSET_ASSERT(btlGuiTalkTalkArgData, unk8, 8);
 
-struct btlGuiTalkTalkArg_vtbl
+/// Size 0x10.
+typedef struct btlGuiTalkTalkLink_tag
 {
-    void *vf0;
-    void(*vf1)(btlGuiTalkTalkArg *);
-};
-SIZE_ASSERT(btlGuiTalkTalkArg_vtbl, 16);
-OFFSET_ASSERT(btlGuiTalkTalkArg_vtbl, vf0, 0);
-OFFSET_ASSERT(btlGuiTalkTalkArg_vtbl, vf1, 8);
+    u8 pVftable[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlGuiTalkTalkLink;
+SIZE_ASSERT(btlGuiTalkTalkLink, 16);
+OFFSET_ASSERT(btlGuiTalkTalkLink, pVftable, 0);
+OFFSET_ASSERT(btlGuiTalkTalkLink, pNext, 8);
 
-struct btlGuiTalkTalkLink_tag
+/// Size 0x20.
+typedef struct btlGuiTalkTargetParam_tag
 {
-    u8 pVftable[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlGuiTalkTalkLink_tag, 16);
-OFFSET_ASSERT(btlGuiTalkTalkLink_tag, pVftable, 0);
-OFFSET_ASSERT(btlGuiTalkTalkLink_tag, pNext, 8);
-
-struct btlGuiTalkTargetParam_tag
-{
-    u8 unk0[24];
-    s64 pTargetList;
-};
-SIZE_ASSERT(btlGuiTalkTargetParam_tag, 32);
-OFFSET_ASSERT(btlGuiTalkTargetParam_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiTalkTargetParam_tag, pTargetList, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pNode; ///< 0x8
+    s64 pNext; ///< 0x10
+    s64 pTargetList; ///< 0x18
+} btlGuiTalkTargetParam;
+SIZE_ASSERT(btlGuiTalkTargetParam, 32);
+OFFSET_ASSERT(btlGuiTalkTargetParam, pVtbl, 0);
+OFFSET_ASSERT(btlGuiTalkTargetParam, pNode, 8);
+OFFSET_ASSERT(btlGuiTalkTargetParam, pNext, 16);
+OFFSET_ASSERT(btlGuiTalkTargetParam, pTargetList, 24);

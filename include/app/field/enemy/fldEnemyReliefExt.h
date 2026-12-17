@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldEnemyReliefSetPause(fldEmyInfo_tag *pEmyInfo, char flag);
+void fldEnemyReliefSetPause(fldEmyInfo_t *pEmyInfo, char flag);
 #ifdef __cplusplus
 }
 #endif

@@ -5,11 +5,12 @@
 #include "lib/nex/HttpConnection.h"
 
 namespace nn { namespace nex { 
-struct HttpClient
+class HttpClient
 {
+public:
     // layout unknown: no IDB struct
     HttpClient();
     ~HttpClient();
-    nn_nex_qResult Start(nn_nex_CallContext*a0, nn_nex_String const&a1, nn_nex_HttpConnection_Method a2, nn_nex_HttpEventListener*a3, unsigned long a4);
+    nn::nex::qResult Start(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpConnection::Method a2, nn::nex::HttpEventListener *a3, unsigned long a4);
 };
 } }

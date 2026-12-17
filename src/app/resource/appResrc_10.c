@@ -14,5 +14,5 @@ INCLUDE_ASM(appResrcIsNpcModelIdVariant); // __int64 appResrcIsNpcModelIdVariant
 INCLUDE_ASM(appResrcIsIdInMask); // __int64 appResrcIsIdInMask(__int64 a1)
 INCLUDE_ASM(appResrcMorganaCarTextureCreate); // __int64 appResrcMorganaCarTextureCreate()
 INCLUDE_ASM(appResrcGetFlagStage); // __int64 appResrcGetFlagStage()
-INCLUDE_ASM(appResrcMorganaCarTextureSetName); // __int64 appResrcMorganaCarTextureSetName(gfdTexture_tag **a1)
-INCLUDE_ASM(appResrcTextureArrayFree); // void appResrcTextureArrayFree(gfdTexture_tag **pTextures)
+INCLUDE_ASM(appResrcMorganaCarTextureSetName); // __int64 appResrcMorganaCarTextureSetName(gfdTexture **a1)
+INCLUDE_ASM(appResrcTextureArrayFree); // void appResrcTextureArrayFree(gfdTexture **pTextures)

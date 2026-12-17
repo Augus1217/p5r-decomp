@@ -2,8 +2,8 @@
 #include "target/core/src/gfd.h"
 
 INCLUDE_ASM(gfdSetStringListFromArg); // void gfdSetStringListFromArg(__int64 a1)
-INCLUDE_ASM(gfdSetUserCallback);
-INCLUDE_ASM(gfdInitialize); // __int64 gfdInitialize(gfdExecuteParams_tag *)
+INCLUDE_ASM(gfdSetUserCallback); // void gfdSetUserCallback()
+INCLUDE_ASM(gfdInitialize); // __int64 gfdInitialize(gfdExecuteParams *)
 INCLUDE_ASM(gfdSetBasePath); // __int64 gfdSetBasePath(__int64 a1)
 INCLUDE_ASM(gfdSetDataDevice); // void gfdSetDataDevice(char *pDevice)
 INCLUDE_ASM(gfdRelease); // void gfdRelease()
@@ -20,12 +20,12 @@ INCLUDE_ASM(gfdGetGameRoot); // __int64 gfdGetGameRoot()
 INCLUDE_ASM(gfdGetLoopCounter); // unsigned int gfdGetLoopCounter()
 INCLUDE_ASM(gfdGetBaseFPS); // int gfdGetBaseFPS()
 INCLUDE_ASM(gfdSetTargetFps); // void gfdSetTargetFps(_DWORD)
-INCLUDE_ASM(gfdDeviceInitialize); // char gfdDeviceInitialize(gfdDeviceInitParams_tag *pInitParams)
+INCLUDE_ASM(gfdDeviceInitialize); // char gfdDeviceInitialize(gfdDeviceInitParams *pInitParams)
 INCLUDE_ASM(gfdGetDataDevice); // char *gfdGetDataDevice()
 INCLUDE_ASM(gfdGetDirectoryData); // __int64 gfdGetDirectoryData()
 INCLUDE_ASM(gfdRenderSetFlag); // void gfdRenderSetFlag(__int64)
 INCLUDE_ASM(gfdRenderClearFlag); // void gfdRenderClearFlag(__int64)
-INCLUDE_ASM(appSetMenuUpdateFunc);
+INCLUDE_ASM(appSetMenuUpdateFunc); // void appSetMenuUpdateFunc(void *updateFunc)
 INCLUDE_ASM(gfdSetGameData); // void gfdSetGameData(__int64)
 INCLUDE_ASM(gfdGetUID); // u64 gfdGetUID()
 INCLUDE_ASM(gfdNoop_0); // __int64 gfdNoop_0()

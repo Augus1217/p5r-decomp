@@ -64,7 +64,7 @@ INCLUDE_ASM(criAtom_ProcessTrackEvent); // void criAtom_ProcessTrackEvent(__int6
 INCLUDE_ASM(criAtom_SetPlaybackInfoListField); // void criAtom_SetPlaybackInfoListField(__int64, __int64, unsigned __int16, __int64, int)
 INCLUDE_ASM(criAtom_StopPlaybackItem); // void criAtom_StopPlaybackItem(__int64, unsigned int)
 INCLUDE_ASM(criAtom_StopPlayListItem); // void criAtom_StopPlayListItem(__int64, unsigned int)
-INCLUDE_ASM(criAtom_SetControlChange); // void criAtom_SetControlChange(__int64, int, _QWORD *, float, double, float)
+INCLUDE_ASM(criAtom_SetControlChange); // void criAtom_SetControlChange(__int64, int, _QWORD *)
 INCLUDE_ASM(criAtom_FreePlayListItems); // void criAtom_FreePlayListItems(__int64, unsigned int)
 INCLUDE_ASM(criAtom_PrepareBlockItem); // __int64 criAtom_PrepareBlockItem(unsigned __int64, __int64, __int64, int, __int64, _BYTE *, __int64)
 INCLUDE_ASM(criAtom_StopMatchingPlayListItems); // void criAtom_StopMatchingPlayListItems(__int64, unsigned int)

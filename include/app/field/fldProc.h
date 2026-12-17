@@ -4,110 +4,123 @@
 #include "forward.h"
 #include "app/battle/btlUnitList.h"
 
-struct fldEncountInfo_tag
+/// Size 0x288.
+typedef struct fldEncountInfo_tag
 {
-    u8 unk0[272];
-    fldEncountNode_tag *pNode;
-    u8 unk118[340];
-    u8 pad_26c[4];
-    s64 unk26c;
-    u8 unk274[8];
-    s32 encountId;
-    u8 pad_284[4];
-};
-SIZE_ASSERT(fldEncountInfo_tag, 648);
-OFFSET_ASSERT(fldEncountInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldEncountInfo_tag, pNode, 272);
-OFFSET_ASSERT(fldEncountInfo_tag, unk118, 280);
-OFFSET_ASSERT(fldEncountInfo_tag, unk26c, 624);
-OFFSET_ASSERT(fldEncountInfo_tag, unk274, 632);
-OFFSET_ASSERT(fldEncountInfo_tag, encountId, 640);
+    u8 unk0[272]; ///< 0x0
+    fldEncountNode *pNode; ///< 0x110
+    u8 unk118[340]; ///< 0x118
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[4]; ///< 0x278
+    s32 tableId; ///< 0x27C
+    s32 encountId; ///< 0x280
+    u8 pad_284[4]; ///< 0x284
+} fldEncountInfo;
+SIZE_ASSERT(fldEncountInfo, 648);
+OFFSET_ASSERT(fldEncountInfo, unk0, 0);
+OFFSET_ASSERT(fldEncountInfo, pNode, 272);
+OFFSET_ASSERT(fldEncountInfo, unk118, 280);
+OFFSET_ASSERT(fldEncountInfo, unk26c, 624);
+OFFSET_ASSERT(fldEncountInfo, unk274, 632);
+OFFSET_ASSERT(fldEncountInfo, tableId, 636);
+OFFSET_ASSERT(fldEncountInfo, encountId, 640);
 
-struct fldEncountLink_tag
+/// Size 0x10.
+typedef struct fldEncountLink_tag
 {
-    u8 unk0[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(fldEncountLink_tag, 16);
-OFFSET_ASSERT(fldEncountLink_tag, unk0, 0);
-OFFSET_ASSERT(fldEncountLink_tag, pPrev, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} fldEncountLink;
+SIZE_ASSERT(fldEncountLink, 16);
+OFFSET_ASSERT(fldEncountLink, unk0, 0);
+OFFSET_ASSERT(fldEncountLink, pPrev, 8);
 
-struct fldEncountNode_tag
+/// Size 0x28.
+typedef struct fldEncountNode_tag
 {
-    u8 unk0[32];
-    fldEncountLink_tag *pUnitRefHead;
-};
-SIZE_ASSERT(fldEncountNode_tag, 40);
-OFFSET_ASSERT(fldEncountNode_tag, unk0, 0);
-OFFSET_ASSERT(fldEncountNode_tag, pUnitRefHead, 32);
+    void *pData; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    fldEncountLink *pUnitRefHead; ///< 0x20
+} fldEncountNode;
+SIZE_ASSERT(fldEncountNode, 40);
+OFFSET_ASSERT(fldEncountNode, pData, 0);
+OFFSET_ASSERT(fldEncountNode, unk8, 8);
+OFFSET_ASSERT(fldEncountNode, pUnitRefHead, 32);
 
-struct fldObjEntry_tag
+/// Size 0x38.
+typedef struct fldObjEntry_tag
 {
-    s64 pNext;
-    s64 pPrev;
-    u8 flags;
-    u8 unk11[19];
-    s16 slotId;
-    u8 unk26[2];
-    s64 pData;
-    s16 state;
-    u8 unk32[2];
-    s32 count;
-};
-SIZE_ASSERT(fldObjEntry_tag, 56);
-OFFSET_ASSERT(fldObjEntry_tag, pNext, 0);
-OFFSET_ASSERT(fldObjEntry_tag, pPrev, 8);
-OFFSET_ASSERT(fldObjEntry_tag, flags, 16);
-OFFSET_ASSERT(fldObjEntry_tag, unk11, 17);
-OFFSET_ASSERT(fldObjEntry_tag, slotId, 36);
-OFFSET_ASSERT(fldObjEntry_tag, unk26, 38);
-OFFSET_ASSERT(fldObjEntry_tag, pData, 40);
-OFFSET_ASSERT(fldObjEntry_tag, state, 48);
-OFFSET_ASSERT(fldObjEntry_tag, unk32, 50);
-OFFSET_ASSERT(fldObjEntry_tag, count, 52);
+    s64 pNext; ///< 0x0
+    s64 pPrev; ///< 0x8
+    u8 flags; ///< 0x10
+    u8 unk11[19]; ///< 0x11
+    s16 slotId; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s64 pData; ///< 0x28
+    s16 state; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    s32 count; ///< 0x34
+} fldObjEntry;
+SIZE_ASSERT(fldObjEntry, 56);
+OFFSET_ASSERT(fldObjEntry, pNext, 0);
+OFFSET_ASSERT(fldObjEntry, pPrev, 8);
+OFFSET_ASSERT(fldObjEntry, flags, 16);
+OFFSET_ASSERT(fldObjEntry, unk11, 17);
+OFFSET_ASSERT(fldObjEntry, slotId, 36);
+OFFSET_ASSERT(fldObjEntry, unk26, 38);
+OFFSET_ASSERT(fldObjEntry, pData, 40);
+OFFSET_ASSERT(fldObjEntry, state, 48);
+OFFSET_ASSERT(fldObjEntry, unk32, 50);
+OFFSET_ASSERT(fldObjEntry, count, 52);
 
-struct fldProcArgChoice_tag
+/// Size 0x294.
+typedef struct fldProcArgChoice_tag
 {
-    u8 data[656];
-    s32 choice;
-};
-SIZE_ASSERT(fldProcArgChoice_tag, 660);
-OFFSET_ASSERT(fldProcArgChoice_tag, data, 0);
-OFFSET_ASSERT(fldProcArgChoice_tag, choice, 656);
+    u8 data[656]; ///< 0x0
+    s32 choice; ///< 0x290
+} fldProcArgChoice;
+SIZE_ASSERT(fldProcArgChoice, 660);
+OFFSET_ASSERT(fldProcArgChoice, data, 0);
+OFFSET_ASSERT(fldProcArgChoice, choice, 656);
 
-struct fldProcArgFlagsB_tag
+/// Size 0x278.
+typedef struct fldProcArgFlagsB_tag
 {
-    u8 data[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcArgFlagsB_tag, 632);
-OFFSET_ASSERT(fldProcArgFlagsB_tag, data, 0);
-OFFSET_ASSERT(fldProcArgFlagsB_tag, flags, 624);
+    u8 data[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcArgFlagsB;
+SIZE_ASSERT(fldProcArgFlagsB, 632);
+OFFSET_ASSERT(fldProcArgFlagsB, data, 0);
+OFFSET_ASSERT(fldProcArgFlagsB, flags, 624);
 
-struct fldProcArgFlagsC_tag
+/// Size 0x278.
+typedef struct fldProcArgFlagsC_tag
 {
-    u8 data[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcArgFlagsC_tag, 632);
-OFFSET_ASSERT(fldProcArgFlagsC_tag, data, 0);
-OFFSET_ASSERT(fldProcArgFlagsC_tag, flags, 624);
+    u8 data[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcArgFlagsC;
+SIZE_ASSERT(fldProcArgFlagsC, 632);
+OFFSET_ASSERT(fldProcArgFlagsC, data, 0);
+OFFSET_ASSERT(fldProcArgFlagsC, flags, 624);
 
-struct fldProcArgFlags_tag
+/// Size 0x278.
+typedef struct fldProcArgFlags_tag
 {
-    u8 data[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcArgFlags_tag, 632);
-OFFSET_ASSERT(fldProcArgFlags_tag, data, 0);
-OFFSET_ASSERT(fldProcArgFlags_tag, flags, 624);
+    u8 data[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcArgFlags;
+SIZE_ASSERT(fldProcArgFlags, 632);
+OFFSET_ASSERT(fldProcArgFlags, data, 0);
+OFFSET_ASSERT(fldProcArgFlags, flags, 624);
 
 #ifdef __cplusplus
-struct fldProcBattle
+class fldProcBattle
 {
+public:
     // layout unknown: no IDB struct
     ~fldProcBattle();
     s64 SpawnAction();
@@ -115,796 +128,957 @@ struct fldProcBattle
     s64 SpawnAction3();
     s64 SpawnAction4();
     s64 SpawnAction5();
-    s64 TrySpawnSupport(fldEncountInfo_tag*a0);
-    s64 TrySpawnSupport2(fldEncountInfo_tag*a0);
+    s64 TrySpawnSupport(fldEncountInfo *a0);
+    s64 TrySpawnSupport2(fldEncountInfo *a0);
     s64 SpawnTask();
     s64 SpawnTask2();
 };
-#else
 #endif
 
-struct fldProcBattleActionSelectParam_tag
+/// Size 0x2C0.
+typedef struct fldProcBattleActionSelectParam_tag
 {
-    u8 unk0[120];
-    s64 pSelectNode;
-    s64 pTaskQueue;
-    u8 unk88[168];
-    s64 pParticipateList;
-    u8 unk138[324];
-    s32 encountId;
-    u8 unk280[16];
-    s32 phase;
-    u8 unk294[36];
-    s32 selectCount;
-    u8 unk2bc[4];
-};
-SIZE_ASSERT(fldProcBattleActionSelectParam_tag, 704);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, pSelectNode, 120);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, pTaskQueue, 128);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk88, 136);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, pParticipateList, 304);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk138, 312);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, encountId, 636);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk280, 640);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, phase, 656);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk294, 660);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, selectCount, 696);
-OFFSET_ASSERT(fldProcBattleActionSelectParam_tag, unk2bc, 700);
+    u8 unk0[120]; ///< 0x0
+    s64 pSelectNode; ///< 0x78
+    s64 pTaskQueue; ///< 0x80
+    u8 unk88[168]; ///< 0x88
+    s64 pParticipateList; ///< 0x130
+    u8 unk138[324]; ///< 0x138
+    s32 encountId; ///< 0x27C
+    u8 unk280[16]; ///< 0x280
+    s32 phase; ///< 0x290
+    u8 unk294[36]; ///< 0x294
+    s32 selectCount; ///< 0x2B8
+    u8 unk2bc[4]; ///< 0x2BC
+} fldProcBattleActionSelectParam;
+SIZE_ASSERT(fldProcBattleActionSelectParam, 704);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk0, 0);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, pSelectNode, 120);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, pTaskQueue, 128);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk88, 136);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, pParticipateList, 304);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk138, 312);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, encountId, 636);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk280, 640);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, phase, 656);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk294, 660);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, selectCount, 696);
+OFFSET_ASSERT(fldProcBattleActionSelectParam, unk2bc, 700);
 
-struct fldProcBattleEndTaskParam_tag
+/// Size 0x278.
+typedef struct fldProcBattleEndTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcBattleEndTaskParam_tag, 632);
-OFFSET_ASSERT(fldProcBattleEndTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleEndTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcBattleEndTaskParam;
+SIZE_ASSERT(fldProcBattleEndTaskParam, 632);
+OFFSET_ASSERT(fldProcBattleEndTaskParam, unk0, 0);
+OFFSET_ASSERT(fldProcBattleEndTaskParam, flags, 624);
 
-struct fldProcBattleEscapeTaskParam_tag
+/// Size 0x278.
+typedef struct fldProcBattleEscapeTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcBattleEscapeTaskParam_tag, 632);
-OFFSET_ASSERT(fldProcBattleEscapeTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleEscapeTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcBattleEscapeTaskParam;
+SIZE_ASSERT(fldProcBattleEscapeTaskParam, 632);
+OFFSET_ASSERT(fldProcBattleEscapeTaskParam, unk0, 0);
+OFFSET_ASSERT(fldProcBattleEscapeTaskParam, flags, 624);
 
-struct fldProcBattleEventUnit_tag
+/// Size 0x10.
+typedef struct fldProcBattleEventUnit_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldProcBattleEventUnit_tag, 16);
-OFFSET_ASSERT(fldProcBattleEventUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleEventUnit_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldProcBattleEventUnit;
+SIZE_ASSERT(fldProcBattleEventUnit, 16);
+OFFSET_ASSERT(fldProcBattleEventUnit, unk0, 0);
+OFFSET_ASSERT(fldProcBattleEventUnit, pUnit, 8);
 
-struct fldProcBattleLoseTaskParam_tag
+/// Size 0x278.
+typedef struct fldProcBattleLoseTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcBattleLoseTaskParam_tag, 632);
-OFFSET_ASSERT(fldProcBattleLoseTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleLoseTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcBattleLoseTaskParam;
+SIZE_ASSERT(fldProcBattleLoseTaskParam, 632);
+OFFSET_ASSERT(fldProcBattleLoseTaskParam, unk0, 0);
+OFFSET_ASSERT(fldProcBattleLoseTaskParam, flags, 624);
 
-struct fldProcBattleState_tag
+/// Size 0x278.
+typedef struct fldProcBattleState_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(fldProcBattleState_tag, 632);
-OFFSET_ASSERT(fldProcBattleState_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleState_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} fldProcBattleState;
+SIZE_ASSERT(fldProcBattleState, 632);
+OFFSET_ASSERT(fldProcBattleState, unk0, 0);
+OFFSET_ASSERT(fldProcBattleState, unk26c, 624);
 
-struct fldProcBattleWinTaskParam_tag
+/// Size 0x278.
+typedef struct fldProcBattleWinTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcBattleWinTaskParam_tag, 632);
-OFFSET_ASSERT(fldProcBattleWinTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcBattleWinTaskParam_tag, flags, 624);
-
-struct fldProcBattle_tag_fields
-{
-    btlUnitList_fields base;
-};
-SIZE_ASSERT(fldProcBattle_tag_fields, 112);
-OFFSET_ASSERT(fldProcBattle_tag_fields, base, 0);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcBattleWinTaskParam;
+SIZE_ASSERT(fldProcBattleWinTaskParam, 632);
+OFFSET_ASSERT(fldProcBattleWinTaskParam, unk0, 0);
+OFFSET_ASSERT(fldProcBattleWinTaskParam, flags, 624);
 
 #ifdef __cplusplus
-struct fldProcBattle_tag
+/// Size 0x78.
+class fldProcBattle_tag : public btlUnitList
 {
-    fldProcBattle_tag_fields fields;
-    virtual ~fldProcBattle_tag();
+public:
+    virtual s64 ProcBattleSideCheck(u16 a0);
 };
-#else
-struct fldProcBattle_tag
-{
-    fldProcBattle_tag_vtbl *__vftable;
-    fldProcBattle_tag_fields fields;
-};
+SIZE_ASSERT(fldProcBattle_t, 120);
 #endif
-SIZE_ASSERT(fldProcBattle_tag, 120);
-OFFSET_ASSERT(fldProcBattle_tag, fields, 8);
 
-struct fldProcBattle_tag_vtbl
+/// Size 0x10.
+typedef struct fldProcEventRequestItem_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*ProcBattleStartSelect)(void);
-    s64(*ProcBattleAddEntry)(void);
-    s64(*Exec)(void);
-    s64(*ProcBattleAddEvent)(void);
-    s64(*ProcBattleRemoveParticipants)(void);
-    s64(*ProcBattleAddFlagEvent)(void);
-    s64(*ProcTaskAddWait)(void);
-    s64(*ProcBattleSetupEntries)(void);
-    s64(*ProcBattleAddLinkedEntry)(void);
-    s64(*ProcBattleActionSelect)(void);
-    s64(*ProcTaskNop)(void);
-    s64(*ProcBattleEnemyEvent)(void);
-    s64(*ProcBattleApplyPackage)(void);
-    s64(*ProcBattleUpdateList)(void);
-    s64(*ProcBattleCheckEnemy)(void);
-    s64(*ProcBattleCheckEnemyEntry)(void);
-    s64(*ProcBattleCheckDownEntry)(void);
-    s64(*ProcBattleResultTaskAdd)(void);
-    s64(*ProcBattleAddParticipant)(void);
-    s64(*ProcBattleClearEntries)(void);
-    s64(*ProcTaskAddBattleEnd)(void);
-    s64(*ProcTaskAddBattleWin)(void);
-    s64(*ProcTaskAddBattleLose)(void);
-    s64(*ProcTaskAddBattleEscape)(void);
-    s64(*ProcTaskAddBattleRetry)(void);
-    s64(*ProcTaskAddBattleCancel)(void);
-    s64(*ProcTaskNopB)(void);
-    s64(*ProcTaskNopC)(void);
-    s64(*ProcBattleReset)(void);
-    s64(*ProcBattleFlush)(void);
-    s64(*ProcTaskAddFieldA)(void);
-    s64(*ProcTaskAddFieldB)(void);
-    s64(*ProcTaskAddFieldC)(void);
-    s64(*ProcTaskAddFieldD)(void);
-    s64(*ProcTaskAddFieldE)(void);
-    s64(*ProcTaskAddFieldF)(void);
-    s64(*ProcRequestTaskId454)(void);
-    s64(*ProcRequestTaskId455)(void);
-    s64(*ProcBattleRelease)(void);
-    s64(*ProcBtlRequestRandomVoice)(void);
-    s64(*ProcRequestTaskId53)(void);
-    s64(*ProcNop)(void);
-    s64(*ProcBattleAddSpawn)(void);
-    s64(*ProcBattleRemoveEntry)(void);
-    s64(*ProcRequestTaskId438)(void);
-    s64(*ProcBattleInit)(void);
-    s64(*ProcRequestMessageTask)(void);
-    s64(*ProcBattleFinish)(void);
-    s64(*ProcClassAddRandomEntry)(void);
-    s64(*ProcClassAddRandomEntryWide)(void);
-    s64(*ProcClassAddRandomEntryNarrow)(void);
-    s64(*ProcClassAddRandomEntryFlagged)(void);
-    s64(*ProcClassAddRandomEntryPair)(void);
-    s64(*ProcClassAddChoiceEntry)(void);
-    s64(*ProcClassAddFlagEntry)(void);
-    s64(*ProcClassAddFlagEntryB)(void);
-    s64(*ProcRequestTaskId629)(void);
-    s64(*ProcClassAddFlagEntryC)(void);
-    s64(*ProcRequestTaskId512)(void);
-    s64(*ProcRequestEncountMessage)(void);
-    s64(*ProcClassAddEntryFixed)(void);
-    s64(*ProcRequestPartyMessage)(void);
-    s64(*ProcClassAddPlainEntry)(void);
-    s64(*ProcClassAddPlainEntryB)(void);
-    s64(*ProcClassAddPlainEntryC)(void);
-    s64(*ProcClassAddPlainEntryD)(void);
-    s64(*ProcClassAddPlainEntryE)(void);
-    s64(*ProcClassAddPlainEntryF)(void);
-    s64(*ProcClassAddPlainEntryG)(void);
-    s64(*ProcClassAddPlainEntryH)(void);
-    s64(*ProcClassAddPlainEntryI)(void);
-    s64(*ProcClassAddPlainEntryJ)(void);
-    s64(*SpawnAction)(void);
-    s64(*SpawnAction2)(void);
-    s64(*ProcRequestTaskId839)(void);
-    s64(*SpawnAction3)(void);
-    s64(*SpawnAction4)(void);
-    s64(*SpawnAction5)(void);
-    s64(*ProcRequestEventMessage)(void);
-    s64(*GetRate)(void);
-    s64(*TrySpawnSupport)(void);
-    s64(*TrySpawnSupport2)(void);
-    s64(*ProcRequestParticipateMessage)(void);
-    s64(*ExecuteAction)(btlActionWork_tag *, btl_action_Participate *);
-    s64(*ProcRequestParticipateMessageA)(void);
-    s64(*ProcRequestParticipateMessageB)(void);
-    s64(*ProcRequestParticipateMessageC)(void);
-    s64(*ProcRequestParticipateMessageD)(void);
-    s64(*ProcRequestParticipateMessageE)(void);
-    s64(*ProcRequestParticipateMessageF)(void);
-    s64(*ProcBattleParticipate)(void);
-    s64(*CheckSupport)(btlActionWorkHeader_tag *, u64 *);
-    s64(*ProcBattleParticipateAlt)(void);
-    bool(*CheckActionUnit)(fldFieldState_tag *, u16, u16);
-    s64(*SpawnTask)(void);
-    s64(*SpawnTask2)(void);
-    s64(*ProcBattleSideCheck)(fldEncountInfo_tag *, u16);
-};
-SIZE_ASSERT(fldProcBattle_tag_vtbl, 792);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, dtor, 0);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleStartSelect, 16);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddEntry, 24);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, Exec, 32);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddEvent, 40);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleRemoveParticipants, 48);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddFlagEvent, 56);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddWait, 64);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleSetupEntries, 72);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddLinkedEntry, 80);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleActionSelect, 88);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskNop, 96);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleEnemyEvent, 104);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleApplyPackage, 112);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleUpdateList, 120);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleCheckEnemy, 128);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleCheckEnemyEntry, 136);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleCheckDownEntry, 144);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleResultTaskAdd, 152);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddParticipant, 160);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleClearEntries, 168);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleEnd, 176);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleWin, 184);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleLose, 192);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleEscape, 200);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleRetry, 208);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddBattleCancel, 216);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskNopB, 224);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskNopC, 232);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleReset, 240);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleFlush, 248);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldA, 256);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldB, 264);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldC, 272);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldD, 280);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldE, 288);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcTaskAddFieldF, 296);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId454, 304);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId455, 312);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleRelease, 320);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBtlRequestRandomVoice, 328);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId53, 336);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcNop, 344);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleAddSpawn, 352);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleRemoveEntry, 360);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId438, 368);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleInit, 376);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestMessageTask, 384);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleFinish, 392);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddRandomEntry, 400);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddRandomEntryWide, 408);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddRandomEntryNarrow, 416);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddRandomEntryFlagged, 424);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddRandomEntryPair, 432);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddChoiceEntry, 440);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddFlagEntry, 448);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddFlagEntryB, 456);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId629, 464);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddFlagEntryC, 472);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId512, 480);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestEncountMessage, 488);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddEntryFixed, 496);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestPartyMessage, 504);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntry, 512);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryB, 520);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryC, 528);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryD, 536);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryE, 544);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryF, 552);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryG, 560);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryH, 568);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryI, 576);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcClassAddPlainEntryJ, 584);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnAction, 592);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnAction2, 600);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestTaskId839, 608);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnAction3, 616);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnAction4, 624);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnAction5, 632);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestEventMessage, 640);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, GetRate, 648);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, TrySpawnSupport, 656);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, TrySpawnSupport2, 664);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessage, 672);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ExecuteAction, 680);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageA, 688);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageB, 696);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageC, 704);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageD, 712);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageE, 720);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcRequestParticipateMessageF, 728);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleParticipate, 736);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, CheckSupport, 744);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleParticipateAlt, 752);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, CheckActionUnit, 760);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnTask, 768);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, SpawnTask2, 776);
-OFFSET_ASSERT(fldProcBattle_tag_vtbl, ProcBattleSideCheck, 784);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldProcEventRequestItem;
+SIZE_ASSERT(fldProcEventRequestItem, 16);
+OFFSET_ASSERT(fldProcEventRequestItem, unk0, 0);
+OFFSET_ASSERT(fldProcEventRequestItem, unk8, 8);
 
-struct fldProcEventRequestItem_tag
+/// Size 0x8.
+typedef struct fldProcEventRequestLink_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldProcEventRequestItem_tag, 16);
-OFFSET_ASSERT(fldProcEventRequestItem_tag, unk0, 0);
-OFFSET_ASSERT(fldProcEventRequestItem_tag, unk8, 8);
+    fldProcEventRequestItem *unk0; ///< 0x0
+} fldProcEventRequestLink;
+SIZE_ASSERT(fldProcEventRequestLink, 8);
+OFFSET_ASSERT(fldProcEventRequestLink, unk0, 0);
 
-struct fldProcEventRequestLink_tag
+/// Size 0x990.
+typedef struct fldProcEventRequestState_tag
 {
-    fldProcEventRequestItem_tag *unk0;
-};
-SIZE_ASSERT(fldProcEventRequestLink_tag, 8);
-OFFSET_ASSERT(fldProcEventRequestLink_tag, unk0, 0);
+    u8 unk0[2432]; ///< 0x0
+    fldProcListTail *pListTail; ///< 0x980
+    fldProcEventRequestLink *pLink; ///< 0x988
+} fldProcEventRequestState;
+SIZE_ASSERT(fldProcEventRequestState, 2448);
+OFFSET_ASSERT(fldProcEventRequestState, unk0, 0);
+OFFSET_ASSERT(fldProcEventRequestState, pListTail, 2432);
+OFFSET_ASSERT(fldProcEventRequestState, pLink, 2440);
 
-struct fldProcEventRequestState_tag
+/// Size 0x10.
+typedef struct fldProcListTail_tag
 {
-    u8 unk0[2432];
-    fldProcListTail_tag *pListTail;
-    fldProcEventRequestLink_tag *pLink;
-};
-SIZE_ASSERT(fldProcEventRequestState_tag, 2448);
-OFFSET_ASSERT(fldProcEventRequestState_tag, unk0, 0);
-OFFSET_ASSERT(fldProcEventRequestState_tag, pListTail, 2432);
-OFFSET_ASSERT(fldProcEventRequestState_tag, pLink, 2440);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} fldProcListTail;
+SIZE_ASSERT(fldProcListTail, 16);
+OFFSET_ASSERT(fldProcListTail, unk0, 0);
+OFFSET_ASSERT(fldProcListTail, pNext, 8);
 
-struct fldProcListTail_tag
+/// Size 0x68.
+typedef struct fldProcPartyStateEntry_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(fldProcListTail_tag, 16);
-OFFSET_ASSERT(fldProcListTail_tag, unk0, 0);
-OFFSET_ASSERT(fldProcListTail_tag, pNext, 8);
+    u8 unk0[96]; ///< 0x0
+    s64 unk60; ///< 0x60
+} fldProcPartyStateEntry;
+SIZE_ASSERT(fldProcPartyStateEntry, 104);
+OFFSET_ASSERT(fldProcPartyStateEntry, unk0, 0);
+OFFSET_ASSERT(fldProcPartyStateEntry, unk60, 96);
 
-struct fldProcPartyStateEntry_tag
+/// Size 0x30.
+typedef struct fldProcPartyStateExt_tag
 {
-    u8 unk0[96];
-    s64 unk60;
-};
-SIZE_ASSERT(fldProcPartyStateEntry_tag, 104);
-OFFSET_ASSERT(fldProcPartyStateEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldProcPartyStateEntry_tag, unk60, 96);
+    u8 unk0[32]; ///< 0x0
+    fldProcPartyStateSub *unk20; ///< 0x20
+    fldProcPartyStateList *unk28; ///< 0x28
+} fldProcPartyStateExt;
+SIZE_ASSERT(fldProcPartyStateExt, 48);
+OFFSET_ASSERT(fldProcPartyStateExt, unk0, 0);
+OFFSET_ASSERT(fldProcPartyStateExt, unk20, 32);
+OFFSET_ASSERT(fldProcPartyStateExt, unk28, 40);
 
-struct fldProcPartyStateExt_tag
+/// Size 0x8.
+typedef struct fldProcPartyStateList_tag
 {
-    u8 unk0[32];
-    fldProcPartyStateSub_tag *unk20;
-    fldProcPartyStateList_tag *unk28;
-};
-SIZE_ASSERT(fldProcPartyStateExt_tag, 48);
-OFFSET_ASSERT(fldProcPartyStateExt_tag, unk0, 0);
-OFFSET_ASSERT(fldProcPartyStateExt_tag, unk20, 32);
-OFFSET_ASSERT(fldProcPartyStateExt_tag, unk28, 40);
+    fldProcPartyStateEntry *unk0; ///< 0x0
+} fldProcPartyStateList;
+SIZE_ASSERT(fldProcPartyStateList, 8);
+OFFSET_ASSERT(fldProcPartyStateList, unk0, 0);
 
-struct fldProcPartyStateList_tag
+/// Size 0x10.
+typedef struct fldProcPartyStateSub_tag
 {
-    fldProcPartyStateEntry_tag *unk0;
-};
-SIZE_ASSERT(fldProcPartyStateList_tag, 8);
-OFFSET_ASSERT(fldProcPartyStateList_tag, unk0, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldProcPartyStateSub;
+SIZE_ASSERT(fldProcPartyStateSub, 16);
+OFFSET_ASSERT(fldProcPartyStateSub, unk0, 0);
+OFFSET_ASSERT(fldProcPartyStateSub, unk8, 8);
 
-struct fldProcPartyStateSub_tag
+/// Size 0x138.
+typedef struct fldProcPartyState_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldProcPartyStateSub_tag, 16);
-OFFSET_ASSERT(fldProcPartyStateSub_tag, unk0, 0);
-OFFSET_ASSERT(fldProcPartyStateSub_tag, unk8, 8);
+    u8 unk0[304]; ///< 0x0
+    fldProcPartyStateExt *pExt; ///< 0x130
+} fldProcPartyState;
+SIZE_ASSERT(fldProcPartyState, 312);
+OFFSET_ASSERT(fldProcPartyState, unk0, 0);
+OFFSET_ASSERT(fldProcPartyState, pExt, 304);
 
-struct fldProcPartyState_tag
+/// Size 0x28.
+typedef struct fldProcStateExt_tag
 {
-    u8 unk0[304];
-    fldProcPartyStateExt_tag *pExt;
-};
-SIZE_ASSERT(fldProcPartyState_tag, 312);
-OFFSET_ASSERT(fldProcPartyState_tag, unk0, 0);
-OFFSET_ASSERT(fldProcPartyState_tag, pExt, 304);
+    u8 unk0[32]; ///< 0x0
+    fldProcStateSub *unk20; ///< 0x20
+} fldProcStateExt;
+SIZE_ASSERT(fldProcStateExt, 40);
+OFFSET_ASSERT(fldProcStateExt, unk0, 0);
+OFFSET_ASSERT(fldProcStateExt, unk20, 32);
 
-struct fldProcStateExt_tag
+/// Size 0x10.
+typedef struct fldProcStateSub_tag
 {
-    u8 unk0[32];
-    fldProcStateSub_tag *unk20;
-};
-SIZE_ASSERT(fldProcStateExt_tag, 40);
-OFFSET_ASSERT(fldProcStateExt_tag, unk0, 0);
-OFFSET_ASSERT(fldProcStateExt_tag, unk20, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} fldProcStateSub;
+SIZE_ASSERT(fldProcStateSub, 16);
+OFFSET_ASSERT(fldProcStateSub, unk0, 0);
+OFFSET_ASSERT(fldProcStateSub, unk8, 8);
 
-struct fldProcStateSub_tag
+/// Size 0x278.
+typedef struct fldProcStateVf15_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(fldProcStateSub_tag, 16);
-OFFSET_ASSERT(fldProcStateSub_tag, unk0, 0);
-OFFSET_ASSERT(fldProcStateSub_tag, unk8, 8);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf15;
+SIZE_ASSERT(fldProcStateVf15, 632);
+OFFSET_ASSERT(fldProcStateVf15, base, 0);
+OFFSET_ASSERT(fldProcStateVf15, flags, 624);
 
-struct fldProcStateVf15_tag
+/// Size 0x278.
+typedef struct fldProcStateVf17_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf15_tag, 632);
-OFFSET_ASSERT(fldProcStateVf15_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf15_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf17;
+SIZE_ASSERT(fldProcStateVf17, 632);
+OFFSET_ASSERT(fldProcStateVf17, base, 0);
+OFFSET_ASSERT(fldProcStateVf17, flags, 624);
 
-struct fldProcStateVf17_tag
+/// Size 0x278.
+typedef struct fldProcStateVf18_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf17_tag, 632);
-OFFSET_ASSERT(fldProcStateVf17_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf17_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf18;
+SIZE_ASSERT(fldProcStateVf18, 632);
+OFFSET_ASSERT(fldProcStateVf18, base, 0);
+OFFSET_ASSERT(fldProcStateVf18, flags, 624);
 
-struct fldProcStateVf18_tag
+/// Size 0x278.
+typedef struct fldProcStateVf21_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf18_tag, 632);
-OFFSET_ASSERT(fldProcStateVf18_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf18_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf21;
+SIZE_ASSERT(fldProcStateVf21, 632);
+OFFSET_ASSERT(fldProcStateVf21, base, 0);
+OFFSET_ASSERT(fldProcStateVf21, flags, 624);
 
-struct fldProcStateVf21_tag
+/// Size 0x278.
+typedef struct fldProcStateVf3_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf21_tag, 632);
-OFFSET_ASSERT(fldProcStateVf21_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf21_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf3;
+SIZE_ASSERT(fldProcStateVf3, 632);
+OFFSET_ASSERT(fldProcStateVf3, base, 0);
+OFFSET_ASSERT(fldProcStateVf3, flags, 624);
 
-struct fldProcStateVf3_tag
+/// Size 0x278.
+typedef struct fldProcStateVf44_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf3_tag, 632);
-OFFSET_ASSERT(fldProcStateVf3_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf3_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf44;
+SIZE_ASSERT(fldProcStateVf44, 632);
+OFFSET_ASSERT(fldProcStateVf44, base, 0);
+OFFSET_ASSERT(fldProcStateVf44, flags, 624);
 
-struct fldProcStateVf44_tag
+/// Size 0x278.
+typedef struct fldProcStateVf45_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf44_tag, 632);
-OFFSET_ASSERT(fldProcStateVf44_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf44_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf45;
+SIZE_ASSERT(fldProcStateVf45, 632);
+OFFSET_ASSERT(fldProcStateVf45, base, 0);
+OFFSET_ASSERT(fldProcStateVf45, flags, 624);
 
-struct fldProcStateVf45_tag
+/// Size 0x278.
+typedef struct fldProcStateVf5_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf45_tag, 632);
-OFFSET_ASSERT(fldProcStateVf45_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf45_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf5;
+SIZE_ASSERT(fldProcStateVf5, 632);
+OFFSET_ASSERT(fldProcStateVf5, base, 0);
+OFFSET_ASSERT(fldProcStateVf5, flags, 624);
 
-struct fldProcStateVf5_tag
+/// Size 0x278.
+typedef struct fldProcStateVf6_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf5_tag, 632);
-OFFSET_ASSERT(fldProcStateVf5_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf5_tag, flags, 624);
+    u8 base[272]; ///< 0x0
+    fldProcStateExt *pEntryHead; ///< 0x110
+    u8 baseRest[340]; ///< 0x118
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf6;
+SIZE_ASSERT(fldProcStateVf6, 632);
+OFFSET_ASSERT(fldProcStateVf6, base, 0);
+OFFSET_ASSERT(fldProcStateVf6, pEntryHead, 272);
+OFFSET_ASSERT(fldProcStateVf6, baseRest, 280);
+OFFSET_ASSERT(fldProcStateVf6, flags, 624);
 
-struct fldProcStateVf6_tag
+/// Size 0x278.
+typedef struct fldProcStateVf7_tag
 {
-    u8 base[272];
-    fldProcStateExt_tag *pEntryHead;
-    u8 baseRest[340];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf6_tag, 632);
-OFFSET_ASSERT(fldProcStateVf6_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf6_tag, pEntryHead, 272);
-OFFSET_ASSERT(fldProcStateVf6_tag, baseRest, 280);
-OFFSET_ASSERT(fldProcStateVf6_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf7;
+SIZE_ASSERT(fldProcStateVf7, 632);
+OFFSET_ASSERT(fldProcStateVf7, base, 0);
+OFFSET_ASSERT(fldProcStateVf7, flags, 624);
 
-struct fldProcStateVf7_tag
+/// Size 0x278.
+typedef struct fldProcStateVf9_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf7_tag, 632);
-OFFSET_ASSERT(fldProcStateVf7_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf7_tag, flags, 624);
+    u8 base[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcStateVf9;
+SIZE_ASSERT(fldProcStateVf9, 632);
+OFFSET_ASSERT(fldProcStateVf9, base, 0);
+OFFSET_ASSERT(fldProcStateVf9, flags, 624);
 
-struct fldProcStateVf9_tag
+/// Size 0x18.
+typedef struct fldProcTaskQueueEvent_tag
 {
-    u8 base[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcStateVf9_tag, 632);
-OFFSET_ASSERT(fldProcStateVf9_tag, base, 0);
-OFFSET_ASSERT(fldProcStateVf9_tag, flags, 624);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+    s64 pPrev; ///< 0x10
+} fldProcTaskQueueEvent;
+SIZE_ASSERT(fldProcTaskQueueEvent, 24);
+OFFSET_ASSERT(fldProcTaskQueueEvent, unk0, 0);
+OFFSET_ASSERT(fldProcTaskQueueEvent, pNext, 8);
+OFFSET_ASSERT(fldProcTaskQueueEvent, pPrev, 16);
 
-struct fldProcTaskQueueEvent_tag
+/// Size 0x288.
+typedef struct fldProcTimerArg_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-    s64 pPrev;
-};
-SIZE_ASSERT(fldProcTaskQueueEvent_tag, 24);
-OFFSET_ASSERT(fldProcTaskQueueEvent_tag, unk0, 0);
-OFFSET_ASSERT(fldProcTaskQueueEvent_tag, pNext, 8);
-OFFSET_ASSERT(fldProcTaskQueueEvent_tag, pPrev, 16);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[4]; ///< 0x278
+    s32 kind; ///< 0x27C
+    s32 unk27c; ///< 0x280
+    u8 pad_284[4]; ///< 0x284
+} fldProcTimerArg;
+SIZE_ASSERT(fldProcTimerArg, 648);
+OFFSET_ASSERT(fldProcTimerArg, unk0, 0);
+OFFSET_ASSERT(fldProcTimerArg, unk26c, 624);
+OFFSET_ASSERT(fldProcTimerArg, unk274, 632);
+OFFSET_ASSERT(fldProcTimerArg, kind, 636);
+OFFSET_ASSERT(fldProcTimerArg, unk27c, 640);
 
-struct fldProcTimerArg_tag
+/// Size 0x278.
+typedef struct fldProcWaitTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-    u8 unk274[8];
-    s32 unk27c;
-    u8 pad_284[4];
-};
-SIZE_ASSERT(fldProcTimerArg_tag, 648);
-OFFSET_ASSERT(fldProcTimerArg_tag, unk0, 0);
-OFFSET_ASSERT(fldProcTimerArg_tag, unk26c, 624);
-OFFSET_ASSERT(fldProcTimerArg_tag, unk274, 632);
-OFFSET_ASSERT(fldProcTimerArg_tag, unk27c, 640);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} fldProcWaitTaskParam;
+SIZE_ASSERT(fldProcWaitTaskParam, 632);
+OFFSET_ASSERT(fldProcWaitTaskParam, unk0, 0);
+OFFSET_ASSERT(fldProcWaitTaskParam, flags, 624);
 
-struct fldProcWaitTaskParam_tag
+/// Size 0x38.
+typedef struct fldTimerState_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(fldProcWaitTaskParam_tag, 632);
-OFFSET_ASSERT(fldProcWaitTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldProcWaitTaskParam_tag, flags, 624);
+    s64 pNext; ///< 0x0
+    s64 pOwner; ///< 0x8
+    u8 isDone; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 elapsed; ///< 0x14
+    s32 startTime; ///< 0x18
+    s32 endTime; ///< 0x1C
+    s32 frame; ///< 0x20
+    s16 slot; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s64 pData; ///< 0x28
+    s16 mode; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    s32 result; ///< 0x34
+} fldTimerState;
+SIZE_ASSERT(fldTimerState, 56);
+OFFSET_ASSERT(fldTimerState, pNext, 0);
+OFFSET_ASSERT(fldTimerState, pOwner, 8);
+OFFSET_ASSERT(fldTimerState, isDone, 16);
+OFFSET_ASSERT(fldTimerState, unk11, 17);
+OFFSET_ASSERT(fldTimerState, elapsed, 20);
+OFFSET_ASSERT(fldTimerState, startTime, 24);
+OFFSET_ASSERT(fldTimerState, endTime, 28);
+OFFSET_ASSERT(fldTimerState, frame, 32);
+OFFSET_ASSERT(fldTimerState, slot, 36);
+OFFSET_ASSERT(fldTimerState, unk26, 38);
+OFFSET_ASSERT(fldTimerState, pData, 40);
+OFFSET_ASSERT(fldTimerState, mode, 48);
+OFFSET_ASSERT(fldTimerState, unk32, 50);
+OFFSET_ASSERT(fldTimerState, result, 52);
 
-struct fldTimerState_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf10_tag
 {
-    s64 pNext;
-    s64 pOwner;
-    u8 isDone;
-    u8 unk11[3];
-    s32 elapsed;
-    s32 startTime;
-    s32 endTime;
-    s32 frame;
-    s16 slot;
-    u8 unk26[2];
-    s64 pData;
-    s16 mode;
-    u8 unk32[2];
-    s32 result;
-};
-SIZE_ASSERT(fldTimerState_tag, 56);
-OFFSET_ASSERT(fldTimerState_tag, pNext, 0);
-OFFSET_ASSERT(fldTimerState_tag, pOwner, 8);
-OFFSET_ASSERT(fldTimerState_tag, isDone, 16);
-OFFSET_ASSERT(fldTimerState_tag, unk11, 17);
-OFFSET_ASSERT(fldTimerState_tag, elapsed, 20);
-OFFSET_ASSERT(fldTimerState_tag, startTime, 24);
-OFFSET_ASSERT(fldTimerState_tag, endTime, 28);
-OFFSET_ASSERT(fldTimerState_tag, frame, 32);
-OFFSET_ASSERT(fldTimerState_tag, slot, 36);
-OFFSET_ASSERT(fldTimerState_tag, unk26, 38);
-OFFSET_ASSERT(fldTimerState_tag, pData, 40);
-OFFSET_ASSERT(fldTimerState_tag, mode, 48);
-OFFSET_ASSERT(fldTimerState_tag, unk32, 50);
-OFFSET_ASSERT(fldTimerState_tag, result, 52);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf10;
+SIZE_ASSERT(fldUnitRefVf10, 16);
+OFFSET_ASSERT(fldUnitRefVf10, header, 0);
+OFFSET_ASSERT(fldUnitRefVf10, pUnit, 8);
 
-struct fldUnitRefVf10_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf14_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf10_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf10_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf10_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf14;
+SIZE_ASSERT(fldUnitRefVf14, 16);
+OFFSET_ASSERT(fldUnitRefVf14, header, 0);
+OFFSET_ASSERT(fldUnitRefVf14, pUnit, 8);
 
-struct fldUnitRefVf14_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf16_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf14_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf14_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf14_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf16;
+SIZE_ASSERT(fldUnitRefVf16, 16);
+OFFSET_ASSERT(fldUnitRefVf16, header, 0);
+OFFSET_ASSERT(fldUnitRefVf16, pUnit, 8);
 
-struct fldUnitRefVf16_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf17_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf16_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf16_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf16_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf17;
+SIZE_ASSERT(fldUnitRefVf17, 16);
+OFFSET_ASSERT(fldUnitRefVf17, header, 0);
+OFFSET_ASSERT(fldUnitRefVf17, pUnit, 8);
 
-struct fldUnitRefVf17_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf18_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf17_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf17_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf17_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf18;
+SIZE_ASSERT(fldUnitRefVf18, 16);
+OFFSET_ASSERT(fldUnitRefVf18, header, 0);
+OFFSET_ASSERT(fldUnitRefVf18, pUnit, 8);
 
-struct fldUnitRefVf18_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf20_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf18_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf18_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf18_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf20;
+SIZE_ASSERT(fldUnitRefVf20, 16);
+OFFSET_ASSERT(fldUnitRefVf20, header, 0);
+OFFSET_ASSERT(fldUnitRefVf20, pUnit, 8);
 
-struct fldUnitRefVf20_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf44_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf20_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf20_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf20_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf44;
+SIZE_ASSERT(fldUnitRefVf44, 16);
+OFFSET_ASSERT(fldUnitRefVf44, header, 0);
+OFFSET_ASSERT(fldUnitRefVf44, pUnit, 8);
 
-struct fldUnitRefVf44_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf5_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf44_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf44_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf44_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf5;
+SIZE_ASSERT(fldUnitRefVf5, 16);
+OFFSET_ASSERT(fldUnitRefVf5, header, 0);
+OFFSET_ASSERT(fldUnitRefVf5, pUnit, 8);
 
-struct fldUnitRefVf5_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf6_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf5_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf5_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf5_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf6;
+SIZE_ASSERT(fldUnitRefVf6, 16);
+OFFSET_ASSERT(fldUnitRefVf6, header, 0);
+OFFSET_ASSERT(fldUnitRefVf6, pUnit, 8);
 
-struct fldUnitRefVf6_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf7_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf6_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf6_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf6_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf7;
+SIZE_ASSERT(fldUnitRefVf7, 16);
+OFFSET_ASSERT(fldUnitRefVf7, header, 0);
+OFFSET_ASSERT(fldUnitRefVf7, pUnit, 8);
 
-struct fldUnitRefVf7_tag
+/// Size 0x10.
+typedef struct fldUnitRefVf9_tag
 {
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf7_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf7_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf7_tag, pUnit, 8);
-
-struct fldUnitRefVf9_tag
-{
-    u8 header[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldUnitRefVf9_tag, 16);
-OFFSET_ASSERT(fldUnitRefVf9_tag, header, 0);
-OFFSET_ASSERT(fldUnitRefVf9_tag, pUnit, 8);
+    u8 header[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} fldUnitRefVf9;
+SIZE_ASSERT(fldUnitRefVf9, 16);
+OFFSET_ASSERT(fldUnitRefVf9, header, 0);
+OFFSET_ASSERT(fldUnitRefVf9, pUnit, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldProcBattleStartSelect(fldProcTaskQueue_tag *a0, btl_Package *a1, char a3, long double a4);
-s64 fldProcBattleAddEntry(fldProcBattle_tag *a0, fldProcStateVf3_tag *a1);
-s64 timerExec(fldTimerState_tag *a0, fldProcTimerArg_tag *a1);
-void fldProcBattleAddEvent(fldProcBattle_tag *a0, fldProcStateVf5_tag *a1, fldUnitRefVf5_tag *a2, s16 a3);
-void fldProcBattleRemoveParticipants(fldProcBattle_tag *self, fldProcStateVf6_tag *state, fldUnitRefVf6_tag *unit, s16 kind);
-void fldProcBattleAddFlagEvent(fldProcBattle_tag *a0, fldProcStateVf7_tag *a1, fldUnitRefVf7_tag *a2, s16 a3);
-s64 fldProcTaskAddWait(fldProcBattle_tag *a0, fldProcWaitTaskParam_tag *a1);
-void fldProcBattleSetupEntries(fldProcBattle_tag *a0, fldProcStateVf9_tag *a1, fldUnitRefVf9_tag *a2);
-s64 fldProcBattleAddLinkedEntry(fldProcBattle_tag *a0, s64 a1, fldUnitRefVf10_tag *a2);
-void fldProcBattleActionSelect(fldProcBattle_tag *a0, fldProcBattleActionSelectParam_tag *a1, btl_action_Participate *a3);
-void fldProcTaskNop(fldProcBattle_tag *a0);
-void fldProcBattleEnemyEvent(fldProcTaskQueueEvent_tag *a0, btl_Package *a1, fldProcBattleEventUnit_tag *a2, s16 a4, long double a5);
-void fldProcBattleApplyPackage(fldProcBattle_tag *a0, btl_Package *a1, fldUnitRefVf14_tag *a2, u16 a3);
-s64 fldProcBattleUpdateList(fldProcBattle_tag *a0, fldProcStateVf15_tag *a1);
-void fldProcBattleCheckEnemy(fldProcBattle_tag *a0, fldProcStateVf16_tag *a1, fldUnitRefVf16_tag *a2);
-void fldProcBattleCheckEnemyEntry(fldProcBattle_tag *a0, fldProcStateVf17_tag *a1, fldUnitRefVf17_tag *a2);
-void fldProcBattleCheckDownEntry(fldProcBattle_tag *a0, fldProcStateVf18_tag *a1, fldUnitRefVf18_tag *a2);
-s64 fldProcBattleResultTaskAdd(fldProcBattle_tag *a0, btl_Package *a1);
-void fldProcBattleAddParticipant(fldProcBattle_tag *a0, fldFieldState_tag *a1, fldUnitRefVf20_tag *a2);
-s64 fldProcBattleClearEntries(fldProcBattle_tag *a0, fldProcStateVf21_tag *a1);
-s64 fldProcTaskAddBattleEnd(fldProcBattle_tag *a0, fldProcBattleEndTaskParam_tag *a1);
-s64 fldProcTaskAddBattleWin(fldProcBattle_tag *a0, fldProcBattleWinTaskParam_tag *a1);
-s64 fldProcTaskAddBattleLose(fldProcBattle_tag *a0, fldProcBattleLoseTaskParam_tag *a1);
-s64 fldProcTaskAddBattleEscape(fldProcBattle_tag *a0, fldProcBattleEscapeTaskParam_tag *a1);
-s64 fldProcTaskAddBattleRetry(fldProcBattle_tag *a0);
-fldObjEntry_tag *fldProcTaskAddBattleCancel(fldProcBattle_tag *a0);
-void fldProcTaskNopB(fldProcBattle_tag *a0);
-void fldProcTaskNopC(fldProcBattle_tag *a0);
-s64 fldProcBattleReset(fldProcBattle_tag *a0);
-s64 fldProcBattleFlush(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldA(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldB(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldC(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldD(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldE(fldProcBattle_tag *a0);
-s64 fldProcTaskAddFieldF(fldProcBattle_tag *a0);
-s64 fldProcRequestTaskId454(fldProcBattle_tag *a0);
-s64 fldProcRequestTaskId455(fldProcBattle_tag *a0);
-s64 fldProcBattleRelease(fldProcBattle_tag *a0);
-void fldProcBtlRequestRandomVoice(long double a1, s64 a1_, btl_Package *a3);
-s64 fldProcRequestTaskId53(fldProcBattle_tag *a0);
-void fldProcNop(fldProcBattle_tag *a0);
-void fldProcBattleAddSpawn(fldProcBattle_tag *a0, fldProcStateVf44_tag *a1, fldUnitRefVf44_tag *a2);
-s64 fldProcBattleRemoveEntry(fldProcBattle_tag *a0, fldProcStateVf45_tag *a1);
-s64 fldProcRequestTaskId438(fldProcBattle_tag *a0);
-s64 fldProcBattleInit(fldProcBattle_tag *a0);
-s64 fldProcRequestMessageTask(fldProcBattle_tag *a0, void *a1, u16 a2);
-void fldProcBattleFinish(fldProcBattle_tag *a0);
-s64 fldProcClassAddRandomEntry(fldProcBattle_tag *a0);
-s64 fldProcClassAddRandomEntryWide(fldProcBattle_tag *a0);
-s64 fldProcClassAddRandomEntryNarrow(fldProcBattle_tag *a0);
-s64 fldProcClassAddRandomEntryFlagged(fldProcBattle_tag *a0);
-s64 fldProcClassAddRandomEntryPair(fldProcBattle_tag *a0);
-s64 fldProcClassAddChoiceEntry(fldProcBattle_tag *a0, fldProcArgChoice_tag *a1);
-s64 fldProcClassAddFlagEntry(fldProcBattle_tag *a0, fldProcArgFlags_tag *a1);
-s64 fldProcClassAddFlagEntryB(fldProcBattle_tag *a0, fldProcArgFlagsB_tag *a1);
-s64 fldProcRequestTaskId629(fldProcBattle_tag *a0, fldProcBattleState_tag *a1);
-s64 fldProcClassAddFlagEntryC(fldProcBattle_tag *a0, fldProcArgFlagsC_tag *a1);
-s64 fldProcRequestTaskId512(fldProcBattle_tag *a0);
-s64 fldProcRequestEncountMessage(fldProcBattle_tag *a0, btl_Package *a1, datUnit_tag *a2);
-s64 fldProcClassAddEntryFixed(fldProcBattle_tag *a0);
-s64 fldProcRequestPartyMessage(fldProcBattle_tag *a0, fldProcPartyState_tag *a1, u32 a2, s64 a3, fldParticipant_tag *a4);
-s64 fldProcClassAddPlainEntry(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryB(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryC(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryD(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryE(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryF(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryG(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryH(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryI(fldProcBattle_tag *a0);
-s64 fldProcClassAddPlainEntryJ(fldProcBattle_tag *a0);
-fldObjEntry_tag *fldProcRequestTaskId839(fldProcBattle_tag *a0);
-s64 fldProcRequestEventMessage(fldProcBattle_tag *a0, fldProcEventRequestState_tag *a1, s16 a2);
-s64 fldProcRequestParticipateMessage(fldProcBattle_tag *a0, fldEncountInfo_tag *a1, u16 a2);
-s64 fldProcRequestParticipateMessageA(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcRequestParticipateMessageB(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcRequestParticipateMessageC(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcRequestParticipateMessageD(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcRequestParticipateMessageE(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcRequestParticipateMessageF(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcBattleParticipate(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcBattleParticipateAlt(fldProcBattle_tag *a0, fldParticipateEncountInfo_tag *a1, btl_action_Participate *a2);
-s64 fldProcBattleSideCheck(fldProcBattle_tag *a0, fldEncountInfo_tag *a1, u16 a2);
+#ifdef __cplusplus
+void fldProcBattleStartSelect(fldProcTaskQueue *a0, btl::Package *a1, char a3, long double a4);
+#else
+void fldProcBattleStartSelect(fldProcTaskQueue *a0, void *a1, char a3, long double a4);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleAddEntry(fldProcBattle_t *a0, fldProcStateVf3 *a1);
+#else
+s64 fldProcBattleAddEntry(void *a0, fldProcStateVf3 *a1);
+#endif
+s64 timerExec(fldTimerState *a0, fldProcTimerArg *a1);
+#ifdef __cplusplus
+void fldProcBattleAddEvent(fldProcBattle_t *a0, fldProcStateVf5 *a1, fldUnitRefVf5 *a2, s16 a3);
+#else
+void fldProcBattleAddEvent(void *a0, fldProcStateVf5 *a1, fldUnitRefVf5 *a2, s16 a3);
+#endif
+#ifdef __cplusplus
+void fldProcBattleRemoveParticipants(fldProcBattle_t *self, fldProcStateVf6 *state, fldUnitRefVf6 *unit, s16 kind);
+#else
+void fldProcBattleRemoveParticipants(void *self, fldProcStateVf6 *state, fldUnitRefVf6 *unit, s16 kind);
+#endif
+#ifdef __cplusplus
+void fldProcBattleAddFlagEvent(fldProcBattle_t *a0, fldProcStateVf7 *a1, fldUnitRefVf7 *a2, s16 a3);
+#else
+void fldProcBattleAddFlagEvent(void *a0, fldProcStateVf7 *a1, fldUnitRefVf7 *a2, s16 a3);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddWait(fldProcBattle_t *a0, fldProcWaitTaskParam *a1);
+#else
+s64 fldProcTaskAddWait(void *a0, fldProcWaitTaskParam *a1);
+#endif
+#ifdef __cplusplus
+void fldProcBattleSetupEntries(fldProcBattle_t *a0, fldProcStateVf9 *a1, fldUnitRefVf9 *a2);
+#else
+void fldProcBattleSetupEntries(void *a0, fldProcStateVf9 *a1, fldUnitRefVf9 *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleAddLinkedEntry(fldProcBattle_t *a0, s64 a1, fldUnitRefVf10 *a2);
+#else
+s64 fldProcBattleAddLinkedEntry(void *a0, s64 a1, fldUnitRefVf10 *a2);
+#endif
+#ifdef __cplusplus
+void fldProcBattleActionSelect(fldProcBattle_t *a0, fldProcBattleActionSelectParam *a1, btl::action::Participate *a3);
+#else
+void fldProcBattleActionSelect(void *a0, fldProcBattleActionSelectParam *a1, void *a3);
+#endif
+#ifdef __cplusplus
+void fldProcTaskNop(fldProcBattle_t *a0);
+#else
+void fldProcTaskNop(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcBattleEnemyEvent(fldProcTaskQueueEvent *a0, btl::Package *a1, fldProcBattleEventUnit *a2, s16 a4, long double a5);
+#else
+void fldProcBattleEnemyEvent(fldProcTaskQueueEvent *a0, void *a1, fldProcBattleEventUnit *a2, s16 a4, long double a5);
+#endif
+#ifdef __cplusplus
+void fldProcBattleApplyPackage(fldProcBattle_t *a0, btl::Package *a1, fldUnitRefVf14 *a2, u16 a3);
+#else
+void fldProcBattleApplyPackage(void *a0, void *a1, fldUnitRefVf14 *a2, u16 a3);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleUpdateList(fldProcBattle_t *a0, fldProcStateVf15 *a1);
+#else
+s64 fldProcBattleUpdateList(void *a0, fldProcStateVf15 *a1);
+#endif
+#ifdef __cplusplus
+void fldProcBattleCheckEnemy(fldProcBattle_t *a0, fldProcStateVf16 *a1, fldUnitRefVf16 *a2);
+#else
+void fldProcBattleCheckEnemy(void *a0, fldProcStateVf16 *a1, fldUnitRefVf16 *a2);
+#endif
+#ifdef __cplusplus
+void fldProcBattleCheckEnemyEntry(fldProcBattle_t *a0, fldProcStateVf17 *a1, fldUnitRefVf17 *a2);
+#else
+void fldProcBattleCheckEnemyEntry(void *a0, fldProcStateVf17 *a1, fldUnitRefVf17 *a2);
+#endif
+#ifdef __cplusplus
+void fldProcBattleCheckDownEntry(fldProcBattle_t *a0, fldProcStateVf18 *a1, fldUnitRefVf18 *a2);
+#else
+void fldProcBattleCheckDownEntry(void *a0, fldProcStateVf18 *a1, fldUnitRefVf18 *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleResultTaskAdd(fldProcBattle_t *a0, btl::Package *a1);
+#else
+s64 fldProcBattleResultTaskAdd(void *a0, void *a1);
+#endif
+#ifdef __cplusplus
+void fldProcBattleAddParticipant(fldProcBattle_t *a0, fldFieldState *a1, fldUnitRefVf20 *a2);
+#else
+void fldProcBattleAddParticipant(void *a0, fldFieldState *a1, fldUnitRefVf20 *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleClearEntries(fldProcBattle_t *a0, fldProcStateVf21 *a1);
+#else
+s64 fldProcBattleClearEntries(void *a0, fldProcStateVf21 *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddBattleEnd(fldProcBattle_t *a0, fldProcBattleEndTaskParam *a1);
+#else
+s64 fldProcTaskAddBattleEnd(void *a0, fldProcBattleEndTaskParam *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddBattleWin(fldProcBattle_t *a0, fldProcBattleWinTaskParam *a1);
+#else
+s64 fldProcTaskAddBattleWin(void *a0, fldProcBattleWinTaskParam *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddBattleLose(fldProcBattle_t *a0, fldProcBattleLoseTaskParam *a1);
+#else
+s64 fldProcTaskAddBattleLose(void *a0, fldProcBattleLoseTaskParam *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddBattleEscape(fldProcBattle_t *a0, fldProcBattleEscapeTaskParam *a1);
+#else
+s64 fldProcTaskAddBattleEscape(void *a0, fldProcBattleEscapeTaskParam *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddBattleRetry(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddBattleRetry(void *a0);
+#endif
+#ifdef __cplusplus
+fldObjEntry *fldProcTaskAddBattleCancel(fldProcBattle_t *a0);
+#else
+fldObjEntry *fldProcTaskAddBattleCancel(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcTaskNopB(fldProcBattle_t *a0);
+#else
+void fldProcTaskNopB(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcTaskNopC(fldProcBattle_t *a0);
+#else
+void fldProcTaskNopC(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleReset(fldProcBattle_t *a0);
+#else
+s64 fldProcBattleReset(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleFlush(fldProcBattle_t *a0);
+#else
+s64 fldProcBattleFlush(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldA(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldA(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldB(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldB(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldC(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldC(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldD(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldD(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldE(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldE(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcTaskAddFieldF(fldProcBattle_t *a0);
+#else
+s64 fldProcTaskAddFieldF(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId454(fldProcBattle_t *a0);
+#else
+s64 fldProcRequestTaskId454(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId455(fldProcBattle_t *a0);
+#else
+s64 fldProcRequestTaskId455(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleRelease(fldProcBattle_t *a0);
+#else
+s64 fldProcBattleRelease(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcBtlRequestRandomVoice(long double a1, s64 a1_, btl::Package *a3);
+#else
+void fldProcBtlRequestRandomVoice(long double a1, s64 a1_, void *a3);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId53(fldProcBattle_t *a0);
+#else
+s64 fldProcRequestTaskId53(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcNop(fldProcBattle_t *a0);
+#else
+void fldProcNop(void *a0);
+#endif
+#ifdef __cplusplus
+void fldProcBattleAddSpawn(fldProcBattle_t *a0, fldProcStateVf44 *a1, fldUnitRefVf44 *a2);
+#else
+void fldProcBattleAddSpawn(void *a0, fldProcStateVf44 *a1, fldUnitRefVf44 *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleRemoveEntry(fldProcBattle_t *a0, fldProcStateVf45 *a1);
+#else
+s64 fldProcBattleRemoveEntry(void *a0, fldProcStateVf45 *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId438(fldProcBattle_t *a0);
+#else
+s64 fldProcRequestTaskId438(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleInit(fldProcBattle_t *a0);
+#else
+s64 fldProcBattleInit(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestMessageTask(fldProcBattle_t *a0, void *a1, u16 a2);
+#else
+s64 fldProcRequestMessageTask(void *a0, void *a1, u16 a2);
+#endif
+#ifdef __cplusplus
+void fldProcBattleFinish(fldProcBattle_t *a0);
+#else
+void fldProcBattleFinish(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddRandomEntry(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddRandomEntry(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddRandomEntryWide(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddRandomEntryWide(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddRandomEntryNarrow(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddRandomEntryNarrow(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddRandomEntryFlagged(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddRandomEntryFlagged(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddRandomEntryPair(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddRandomEntryPair(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddChoiceEntry(fldProcBattle_t *a0, fldProcArgChoice *a1);
+#else
+s64 fldProcClassAddChoiceEntry(void *a0, fldProcArgChoice *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddFlagEntry(fldProcBattle_t *a0, fldProcArgFlags *a1);
+#else
+s64 fldProcClassAddFlagEntry(void *a0, fldProcArgFlags *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddFlagEntryB(fldProcBattle_t *a0, fldProcArgFlagsB *a1);
+#else
+s64 fldProcClassAddFlagEntryB(void *a0, fldProcArgFlagsB *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId629(fldProcBattle_t *a0, fldProcBattleState *a1);
+#else
+s64 fldProcRequestTaskId629(void *a0, fldProcBattleState *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddFlagEntryC(fldProcBattle_t *a0, fldProcArgFlagsC *a1);
+#else
+s64 fldProcClassAddFlagEntryC(void *a0, fldProcArgFlagsC *a1);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestTaskId512(fldProcBattle_t *a0);
+#else
+s64 fldProcRequestTaskId512(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestEncountMessage(fldProcBattle_t *a0, btl::Package *a1, datUnit *a2);
+#else
+s64 fldProcRequestEncountMessage(void *a0, void *a1, datUnit *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddEntryFixed(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddEntryFixed(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestPartyMessage(fldProcBattle_t *a0, fldProcPartyState *a1, u32 a2, s64 a3, fldParticipant *a4);
+#else
+s64 fldProcRequestPartyMessage(void *a0, fldProcPartyState *a1, u32 a2, s64 a3, fldParticipant *a4);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntry(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntry(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryB(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryB(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryC(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryC(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryD(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryD(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryE(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryE(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryF(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryF(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryG(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryG(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryH(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryH(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryI(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryI(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcClassAddPlainEntryJ(fldProcBattle_t *a0);
+#else
+s64 fldProcClassAddPlainEntryJ(void *a0);
+#endif
+#ifdef __cplusplus
+fldObjEntry *fldProcRequestTaskId839(fldProcBattle_t *a0);
+#else
+fldObjEntry *fldProcRequestTaskId839(void *a0);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestEventMessage(fldProcBattle_t *a0, fldProcEventRequestState *a1, s16 a2);
+#else
+s64 fldProcRequestEventMessage(void *a0, fldProcEventRequestState *a1, s16 a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessage(fldProcBattle_t *a0, fldEncountInfo *a1, u16 a2);
+#else
+s64 fldProcRequestParticipateMessage(void *a0, fldEncountInfo *a1, u16 a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageA(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageA(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageB(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageB(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageC(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageC(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageD(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageD(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageE(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageE(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcRequestParticipateMessageF(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcRequestParticipateMessageF(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleParticipate(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcBattleParticipate(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleParticipateAlt(fldProcBattle_t *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
+#else
+s64 fldProcBattleParticipateAlt(void *a0, fldParticipateEncountInfo *a1, void *a2);
+#endif
+#ifdef __cplusplus
+s64 fldProcBattleSideCheck(fldProcBattle_t *a0, fldEncountInfo *a1, u16 a2);
+#else
+s64 fldProcBattleSideCheck(void *a0, fldEncountInfo *a1, u16 a2);
+#endif
 #ifdef __cplusplus
 }
 #endif

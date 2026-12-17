@@ -35,7 +35,7 @@ INCLUDE_ASM(criVmpv_GetAlphaFramePointer); // __int64 criVmpv_GetAlphaFramePoint
 INCLUDE_ASM(criVmpv_ReleaseAlphaFramePointer); // __int64 criVmpv_ReleaseAlphaFramePointer(__int64, __int64 *)
 INCLUDE_ASM(criVmpv_GetInterface); // void *criVmpv_GetInterface()
 INCLUDE_ASM(criVmpv_GetAlphaInterface); // void *criVmpv_GetAlphaInterface()
-INCLUDE_ASM(criVmpv_CalcMovieHandleWorkSize);
+INCLUDE_ASM(criVmpv_CalcMovieHandleWorkSize); // unsigned int criVmpv_CalcMovieHandleWorkSize(unsigned int num)
 INCLUDE_ASM(criVmpv_SetupMovieHandleWork); // __int64 criVmpv_SetupMovieHandleWork(int, __int64, unsigned int)
 INCLUDE_ASM(criMvPly_SendDlgParams); // void criMvPly_SendDlgParams(int, __int64 *, int *)
 INCLUDE_ASM(criVmpv_CalcFrameInfo); // unsigned int *criVmpv_CalcFrameInfo(void *, __int64)

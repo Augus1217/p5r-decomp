@@ -3,25 +3,26 @@
 #include "types.h"
 #include "forward.h"
 
-struct appUserInitInfo_tag
+/// Size 0x30.
+typedef struct appUserInitInfo_tag
 {
-    u8 unk0[16];
-    u8 flagHigh;
-    u8 flags;
-    u8 unk12[26];
-    s32 id;
-};
-SIZE_ASSERT(appUserInitInfo_tag, 48);
-OFFSET_ASSERT(appUserInitInfo_tag, unk0, 0);
-OFFSET_ASSERT(appUserInitInfo_tag, flagHigh, 16);
-OFFSET_ASSERT(appUserInitInfo_tag, flags, 17);
-OFFSET_ASSERT(appUserInitInfo_tag, unk12, 18);
-OFFSET_ASSERT(appUserInitInfo_tag, id, 44);
+    u8 unk0[16]; ///< 0x0
+    u8 flagHigh; ///< 0x10
+    u8 flags; ///< 0x11
+    u8 unk12[26]; ///< 0x12
+    s32 id; ///< 0x2C
+} appUserInitInfo;
+SIZE_ASSERT(appUserInitInfo, 48);
+OFFSET_ASSERT(appUserInitInfo, unk0, 0);
+OFFSET_ASSERT(appUserInitInfo, flagHigh, 16);
+OFFSET_ASSERT(appUserInitInfo, flags, 17);
+OFFSET_ASSERT(appUserInitInfo, unk12, 18);
+OFFSET_ASSERT(appUserInitInfo, id, 44);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sysUserInitialize(appUserInitInfo_tag *a0);
+void sysUserInitialize(appUserInitInfo *a0);
 s64 sysUserShutdown(void);
 void appInitialize(void *arg);
 s64 appOnIdle(s64 a1, s64 a1_, long double a3, long double a4);

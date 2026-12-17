@@ -3,52 +3,55 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlResultItemEntry_tag
+/// Size 0x29.
+typedef struct btlResultItemEntry_tag
 {
-    u8 unk0[40];
-    u8 isUsable;
-};
-SIZE_ASSERT(btlResultItemEntry_tag, 41);
-OFFSET_ASSERT(btlResultItemEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlResultItemEntry_tag, isUsable, 40);
+    u8 unk0[40]; ///< 0x0
+    u8 isUsable; ///< 0x28
+} btlResultItemEntry;
+SIZE_ASSERT(btlResultItemEntry, 41);
+OFFSET_ASSERT(btlResultItemEntry, unk0, 0);
+OFFSET_ASSERT(btlResultItemEntry, isUsable, 40);
 
-struct btlResultItemRenderArg_tag
+/// Size 0x38.
+typedef struct btlResultItemRenderArg_tag
 {
-    u8 unk0[8];
-    s64 taskId;
-    u8 unk10[24];
-    s32 flags;
-    u8 unk2c[4];
-    f32 scale;
-    u8 unk34[4];
-};
-SIZE_ASSERT(btlResultItemRenderArg_tag, 56);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, taskId, 8);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, unk10, 16);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, flags, 40);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, unk2c, 44);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, scale, 48);
-OFFSET_ASSERT(btlResultItemRenderArg_tag, unk34, 52);
+    u8 unk0[8]; ///< 0x0
+    s64 taskId; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s32 flags; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 scale; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+} btlResultItemRenderArg;
+SIZE_ASSERT(btlResultItemRenderArg, 56);
+OFFSET_ASSERT(btlResultItemRenderArg, unk0, 0);
+OFFSET_ASSERT(btlResultItemRenderArg, taskId, 8);
+OFFSET_ASSERT(btlResultItemRenderArg, unk10, 16);
+OFFSET_ASSERT(btlResultItemRenderArg, flags, 40);
+OFFSET_ASSERT(btlResultItemRenderArg, unk2c, 44);
+OFFSET_ASSERT(btlResultItemRenderArg, scale, 48);
+OFFSET_ASSERT(btlResultItemRenderArg, unk34, 52);
 
-struct btlResultItemStruct_tag
+/// Size 0x50.
+typedef struct btlResultItemStruct_tag
 {
-    u8 unk0[72];
-    btlResultItemEntry_tag *pState;
-};
-SIZE_ASSERT(btlResultItemStruct_tag, 80);
-OFFSET_ASSERT(btlResultItemStruct_tag, unk0, 0);
-OFFSET_ASSERT(btlResultItemStruct_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    btlResultItemEntry *pState; ///< 0x48
+} btlResultItemStruct;
+SIZE_ASSERT(btlResultItemStruct, 80);
+OFFSET_ASSERT(btlResultItemStruct, unk0, 0);
+OFFSET_ASSERT(btlResultItemStruct, pState, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlResultItemStart(gfdTask_tag *a0);
-s64 btlResultItemUpdate(gfdTask_tag *id, f32 deltaTime);
-void btlResultItemShutdown(gfdTask_tag *id);
-void btlResultItemUpdateMode(btlResultItemStruct_tag *a0);
-s64 btlResultItemIsActive(btlResultItemStruct_tag *a0);
-void btlResultItemRender(void *a_pData, btlResultItemRenderArg_tag *a1);
+s64 btlResultItemStart(gfdTask *a0);
+s64 btlResultItemUpdate(gfdTask *id, f32 deltaTime);
+void btlResultItemShutdown(gfdTask *id);
+void btlResultItemUpdateMode(btlResultItemStruct *a0);
+s64 btlResultItemIsActive(btlResultItemStruct *a0);
+void btlResultItemRender(void *a_pData, btlResultItemRenderArg *a1);
 #ifdef __cplusplus
 }
 #endif

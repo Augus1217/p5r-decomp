@@ -10,4 +10,4 @@ INCLUDE_ASM(_ZN2hh6needle8ImplDX1121DisplaySwapDeviceDX117OnResetEv); // void hh
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1121DisplaySwapDeviceDX117PresentEv); // bool hh::needle::ImplDX11::DisplaySwapDeviceDX11::Present(hh::needle::ImplDX11::DisplaySwapDeviceDX11 *this)
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1121DisplaySwapDeviceDX116ResizeEPjS3_); // __int64 hh::needle::ImplDX11::DisplaySwapDeviceDX11::Resize(hh::needle::ImplDX11::DisplaySwapDeviceDX11 *this, unsigned int *, unsigned int *)
 INCLUDE_ASM(_ZN2hh6needle15CacheCollectRawElc); // __int64 hh::needle::CacheCollectRaw(__int64 a1, char a2)
-INCLUDE_ASM(_ZN2hh6needle12CacheCollectEP29needleSwapChainStateCache_tagc); // __int64 hh::needle::CacheCollect(needleSwapChainStateCache_tag *, char)
+INCLUDE_ASM(_ZN2hh6needle12CacheCollectEP29needleSwapChainStateCache_tagc); // __int64 hh::needle::CacheCollect(needleSwapChainStateCache *, char)

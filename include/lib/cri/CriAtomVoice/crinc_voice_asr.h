@@ -28,7 +28,7 @@ void criNcVoiceAsr_Nop(void);
 void criNcVoiceAsr_StopAll(void);
 s64 criNcVoiceAsr_CalculateWorkSize(s64 a0);
 void *criNcVoiceAsr_Create(CriNcVoiceConfigTag *a0, void *a1, s32 a2);
-s64 j_cri_12DD2D4(void);
+s64 j_criAsrVoice_Destroy(void);
 s32 criNcVoiceAsr_Setup(void *a0, s32 a1, s32 a2, void *a3);
 s64 criAsrVoice_Prepare(CriAsrVoiceTag *a1);
 void j_criAsrVoice_Stop(CriAsrVoiceTag *a0);

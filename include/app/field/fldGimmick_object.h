@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldGimmickObject_CreateArray(gfdItemArray_tag *propArray, gfdItemArray_tag *objArray);
+void fldGimmickObject_CreateArray(gfdItemArray *propArray, gfdItemArray *objArray);
 #ifdef __cplusplus
 }
 #endif

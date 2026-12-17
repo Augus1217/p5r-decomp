@@ -3,73 +3,78 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtStepOutputParam_tag
+/// Size 0x40.
+typedef struct evtStepOutputParam_tag
 {
-    u8 unk0[56];
-    evtStepWriteParam_tag *pParam;
-};
-SIZE_ASSERT(evtStepOutputParam_tag, 64);
-OFFSET_ASSERT(evtStepOutputParam_tag, unk0, 0);
-OFFSET_ASSERT(evtStepOutputParam_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    evtStepWriteParam *pParam; ///< 0x38
+} evtStepOutputParam;
+SIZE_ASSERT(evtStepOutputParam, 64);
+OFFSET_ASSERT(evtStepOutputParam, unk0, 0);
+OFFSET_ASSERT(evtStepOutputParam, pParam, 56);
 
-struct evtStepParamReadState_tag
+/// Size 0x40.
+typedef struct evtStepParamReadState_tag
 {
-    u8 unk0[56];
-    evtStepParam_tag *pParam;
-};
-SIZE_ASSERT(evtStepParamReadState_tag, 64);
-OFFSET_ASSERT(evtStepParamReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtStepParamReadState_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    evtStepParam *pParam; ///< 0x38
+} evtStepParamReadState;
+SIZE_ASSERT(evtStepParamReadState, 64);
+OFFSET_ASSERT(evtStepParamReadState, unk0, 0);
+OFFSET_ASSERT(evtStepParamReadState, pParam, 56);
 
-struct evtStepParamResetState_tag
+/// Size 0x40.
+typedef struct evtStepParamResetState_tag
 {
-    u8 unk0[56];
-    s64 pParam;
-};
-SIZE_ASSERT(evtStepParamResetState_tag, 64);
-OFFSET_ASSERT(evtStepParamResetState_tag, unk0, 0);
-OFFSET_ASSERT(evtStepParamResetState_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParam; ///< 0x38
+} evtStepParamResetState;
+SIZE_ASSERT(evtStepParamResetState, 64);
+OFFSET_ASSERT(evtStepParamResetState, unk0, 0);
+OFFSET_ASSERT(evtStepParamResetState, pParam, 56);
 
-struct evtStepParam_tag
+/// Size 0x14.
+typedef struct evtStepParam_tag
 {
-    u8 unk0[4];
-    s32 kind;
-    s32 mode;
-    f32 posX;
-    f32 posY;
-};
-SIZE_ASSERT(evtStepParam_tag, 20);
-OFFSET_ASSERT(evtStepParam_tag, unk0, 0);
-OFFSET_ASSERT(evtStepParam_tag, kind, 4);
-OFFSET_ASSERT(evtStepParam_tag, mode, 8);
-OFFSET_ASSERT(evtStepParam_tag, posX, 12);
-OFFSET_ASSERT(evtStepParam_tag, posY, 16);
+    s32 index; ///< 0x0
+    s32 kind; ///< 0x4
+    s32 mode; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+} evtStepParam;
+SIZE_ASSERT(evtStepParam, 20);
+OFFSET_ASSERT(evtStepParam, index, 0);
+OFFSET_ASSERT(evtStepParam, kind, 4);
+OFFSET_ASSERT(evtStepParam, mode, 8);
+OFFSET_ASSERT(evtStepParam, posX, 12);
+OFFSET_ASSERT(evtStepParam, posY, 16);
 
-struct evtStepWriteParam_tag
+/// Size 0x14.
+typedef struct evtStepWriteParam_tag
 {
-    s32 index;
-    s32 kind;
-    s32 mode;
-    f32 posX;
-    f32 posY;
-};
-SIZE_ASSERT(evtStepWriteParam_tag, 20);
-OFFSET_ASSERT(evtStepWriteParam_tag, index, 0);
-OFFSET_ASSERT(evtStepWriteParam_tag, kind, 4);
-OFFSET_ASSERT(evtStepWriteParam_tag, mode, 8);
-OFFSET_ASSERT(evtStepWriteParam_tag, posX, 12);
-OFFSET_ASSERT(evtStepWriteParam_tag, posY, 16);
+    s32 index; ///< 0x0
+    s32 kind; ///< 0x4
+    s32 mode; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+} evtStepWriteParam;
+SIZE_ASSERT(evtStepWriteParam, 20);
+OFFSET_ASSERT(evtStepWriteParam, index, 0);
+OFFSET_ASSERT(evtStepWriteParam, kind, 4);
+OFFSET_ASSERT(evtStepWriteParam, mode, 8);
+OFFSET_ASSERT(evtStepWriteParam, posX, 12);
+OFFSET_ASSERT(evtStepWriteParam, posY, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 char evtCommandRequest_CAM_SHAKE(evtCommandWork_s *pWork);
-bool evtCamShakeUpdate(evtTask_tag *a0);
+bool evtCamShakeUpdate(evtTask *a0);
 void evtNoopEnd(s64 a0);
 void evtNoopUpdate(s64 a0);
-void evtStepParamReset(s64 a0, evtStepParamResetState_tag *a1);
-void evtStepParamRead(evtStepParamReadState_tag *a0, void *a1, s64 a2);
-void evtStepParamWrite(void *a0, evtStepOutputParam_tag *a1, u8 a2);
+void evtStepParamReset(s64 a0, evtStepParamResetState *a1);
+void evtStepParamRead(evtStepParamReadState *a0, void *a1, s64 a2);
+void evtStepParamWrite(void *a0, evtStepOutputParam *a1, u8 a2);
 #ifdef __cplusplus
 }
 #endif

@@ -3,256 +3,262 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlAuthenticCommandDrawContext_tag
+/// Size 0x300.
+typedef struct btlAuthenticCommandDrawContext_tag
 {
-    u8 unk0[752];
-    s64 pSpriteHead;
-    s64 pSpriteTail;
-};
-SIZE_ASSERT(btlAuthenticCommandDrawContext_tag, 768);
-OFFSET_ASSERT(btlAuthenticCommandDrawContext_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticCommandDrawContext_tag, pSpriteHead, 752);
-OFFSET_ASSERT(btlAuthenticCommandDrawContext_tag, pSpriteTail, 760);
+    u8 unk0[752]; ///< 0x0
+    s64 pSpriteHead; ///< 0x2F0
+    s64 pSpriteTail; ///< 0x2F8
+} btlAuthenticCommandDrawContext;
+SIZE_ASSERT(btlAuthenticCommandDrawContext, 768);
+OFFSET_ASSERT(btlAuthenticCommandDrawContext, unk0, 0);
+OFFSET_ASSERT(btlAuthenticCommandDrawContext, pSpriteHead, 752);
+OFFSET_ASSERT(btlAuthenticCommandDrawContext, pSpriteTail, 760);
 
-struct btlAuthenticCommandDraw_tag
+/// Size 0x3E8.
+typedef struct btlAuthenticCommandDraw_tag
 {
-    u8 unk0[56];
-    s64 pNumberNode;
-    u8 unk40[184];
-    s32 drawMode;
-    u8 unkfc[12];
-    u8 isVisible;
-    u8 unk109[3];
-    s32 frameNo;
-    u8 unk110[12];
-    u8 isEnabled;
-    u8 unk11d[3];
-    s32 colorIndex;
-    u8 unk124[12];
-    u8 isSelected;
-    u8 unk131[3];
-    s32 selectIndex;
-    u8 unk138[12];
-    u8 isHighlight;
-    u8 unk145[3];
-    s32 highlightIndex;
-    u8 unk14c[12];
-    u8 isBlink;
-    u8 unk159[3];
-    s32 blinkIndex;
-    u8 unk160[12];
-    u8 isFade;
-    u8 unk16d[3];
-    s32 fadeIndex;
-    u8 unk174[12];
-    u8 isEffect;
-    u8 unk181[3];
-    s32 effectStep;
-    u8 unk188[4];
-    s32 slotIndex;
-    u8 unk190[8];
-    f32 fadeAlpha;
-    u8 unk19c[28];
-    f32 posX;
-    f32 posY;
-    f32 sizeX;
-    f32 sizeY;
-    u8 unk1c8[4];
-    u8 isDrawn;
-    u8 unk1cd[119];
-    f32 alpha;
-    u8 unk248[4];
-    f32 scaleY;
-    u8 unk250[4];
-    u8 isMirror;
-    u8 unk255[3];
-    s32 texIndex;
-    s32 texFrame;
-    f32 offsetX;
-    f32 offsetY;
-    u8 hasOffset;
-    u8 unk269[3];
-    s32 itemId;
-    s32 itemIndex;
-    f32 angleX;
-    f32 angleY;
-    u8 hasAngle;
-    u8 unk27d[3];
-    s32 cmdId;
-    s32 cmdIndex;
-    f32 speedX;
-    f32 speedY;
-    u8 isMove;
-    u8 unk291[7];
-    s32 waitCount;
-    u8 unk29c[256];
-    f32 ratio;
-    f32 duration;
-    s32 phase;
-    btlAuthenticDrawBody_tag *pBody;
-    u8 unk3b0[8];
-    s32 score;
-    u8 unk3bc[12];
-    f32 fadeScale;
-    u8 unk3cc[16];
-    u8 isBonus;
-    u8 unk3dd[3];
-    u8 isChallenge;
-    u8 isNewRecord;
-    u8 isClear;
-    u8 isSkip;
-    u8 isDone;
-    u8 isRetry;
-    u8 pad_3e6[2];
-};
-SIZE_ASSERT(btlAuthenticCommandDraw_tag, 1000);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, pNumberNode, 56);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk40, 64);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, drawMode, 248);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unkfc, 252);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isVisible, 264);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk109, 265);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, frameNo, 268);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk110, 272);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isEnabled, 284);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk11d, 285);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, colorIndex, 288);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk124, 292);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isSelected, 304);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk131, 305);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, selectIndex, 308);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk138, 312);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isHighlight, 324);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk145, 325);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, highlightIndex, 328);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk14c, 332);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isBlink, 344);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk159, 345);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, blinkIndex, 348);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk160, 352);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isFade, 364);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk16d, 365);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, fadeIndex, 368);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk174, 372);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isEffect, 384);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk181, 385);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, effectStep, 388);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk188, 392);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, slotIndex, 396);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk190, 400);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, fadeAlpha, 408);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk19c, 412);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, posX, 440);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, posY, 444);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, sizeX, 448);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, sizeY, 452);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk1c8, 456);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isDrawn, 460);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk1cd, 461);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, alpha, 580);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk248, 584);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, scaleY, 588);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk250, 592);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isMirror, 596);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk255, 597);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, texIndex, 600);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, texFrame, 604);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, offsetX, 608);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, offsetY, 612);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, hasOffset, 616);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk269, 617);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, itemId, 620);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, itemIndex, 624);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, angleX, 628);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, angleY, 632);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, hasAngle, 636);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk27d, 637);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, cmdId, 640);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, cmdIndex, 644);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, speedX, 648);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, speedY, 652);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isMove, 656);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk291, 657);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, waitCount, 664);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk29c, 668);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, ratio, 924);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, duration, 928);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, phase, 932);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, pBody, 936);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk3b0, 944);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, score, 952);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk3bc, 956);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, fadeScale, 968);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk3cc, 972);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isBonus, 988);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, unk3dd, 989);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isChallenge, 992);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isNewRecord, 993);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isClear, 994);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isSkip, 995);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isDone, 996);
-OFFSET_ASSERT(btlAuthenticCommandDraw_tag, isRetry, 997);
+    u8 unk0[56]; ///< 0x0
+    s64 pNumberNode; ///< 0x38
+    u8 unk40[184]; ///< 0x40
+    s32 drawMode; ///< 0xF8
+    u8 unkfc[12]; ///< 0xFC
+    u8 isVisible; ///< 0x108
+    u8 unk109[3]; ///< 0x109
+    s32 frameNo; ///< 0x10C
+    u8 unk110[12]; ///< 0x110
+    u8 isEnabled; ///< 0x11C
+    u8 unk11d[3]; ///< 0x11D
+    s32 colorIndex; ///< 0x120
+    u8 unk124[12]; ///< 0x124
+    u8 isSelected; ///< 0x130
+    u8 unk131[3]; ///< 0x131
+    s32 selectIndex; ///< 0x134
+    u8 unk138[12]; ///< 0x138
+    u8 isHighlight; ///< 0x144
+    u8 unk145[3]; ///< 0x145
+    s32 highlightIndex; ///< 0x148
+    u8 unk14c[12]; ///< 0x14C
+    u8 isBlink; ///< 0x158
+    u8 unk159[3]; ///< 0x159
+    s32 blinkIndex; ///< 0x15C
+    u8 unk160[12]; ///< 0x160
+    u8 isFade; ///< 0x16C
+    u8 unk16d[3]; ///< 0x16D
+    s32 fadeIndex; ///< 0x170
+    u8 unk174[12]; ///< 0x174
+    u8 isEffect; ///< 0x180
+    u8 unk181[3]; ///< 0x181
+    s32 effectStep; ///< 0x184
+    u8 unk188[4]; ///< 0x188
+    s32 slotIndex; ///< 0x18C
+    u8 unk190[8]; ///< 0x190
+    f32 fadeAlpha; ///< 0x198
+    u8 unk19c[28]; ///< 0x19C
+    f32 posX; ///< 0x1B8
+    f32 posY; ///< 0x1BC
+    f32 sizeX; ///< 0x1C0
+    f32 sizeY; ///< 0x1C4
+    u8 unk1c8[4]; ///< 0x1C8
+    u8 isDrawn; ///< 0x1CC
+    u8 unk1cd[119]; ///< 0x1CD
+    f32 alpha; ///< 0x244
+    u8 unk248[4]; ///< 0x248
+    f32 scaleY; ///< 0x24C
+    u8 unk250[4]; ///< 0x250
+    u8 isMirror; ///< 0x254
+    u8 unk255[3]; ///< 0x255
+    s32 texIndex; ///< 0x258
+    s32 texFrame; ///< 0x25C
+    f32 offsetX; ///< 0x260
+    f32 offsetY; ///< 0x264
+    u8 hasOffset; ///< 0x268
+    u8 unk269[3]; ///< 0x269
+    s32 itemId; ///< 0x26C
+    s32 itemIndex; ///< 0x270
+    f32 angleX; ///< 0x274
+    f32 angleY; ///< 0x278
+    u8 hasAngle; ///< 0x27C
+    u8 unk27d[3]; ///< 0x27D
+    s32 cmdId; ///< 0x280
+    s32 cmdIndex; ///< 0x284
+    f32 speedX; ///< 0x288
+    f32 speedY; ///< 0x28C
+    u8 isMove; ///< 0x290
+    u8 unk291[7]; ///< 0x291
+    s32 waitCount; ///< 0x298
+    u8 unk29c[256]; ///< 0x29C
+    f32 ratio; ///< 0x39C
+    f32 duration; ///< 0x3A0
+    s32 phase; ///< 0x3A4
+    btlAuthenticDrawBody *pBody; ///< 0x3A8
+    u8 unk3b0[8]; ///< 0x3B0
+    s32 score; ///< 0x3B8
+    u8 unk3bc[12]; ///< 0x3BC
+    f32 fadeScale; ///< 0x3C8
+    u8 unk3cc[16]; ///< 0x3CC
+    u8 isBonus; ///< 0x3DC
+    u8 unk3dd[3]; ///< 0x3DD
+    u8 isChallenge; ///< 0x3E0
+    u8 isNewRecord; ///< 0x3E1
+    u8 isClear; ///< 0x3E2
+    u8 isSkip; ///< 0x3E3
+    u8 isDone; ///< 0x3E4
+    u8 isRetry; ///< 0x3E5
+    u8 pad_3e6[2]; ///< 0x3E6
+} btlAuthenticCommandDraw;
+SIZE_ASSERT(btlAuthenticCommandDraw, 1000);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk0, 0);
+OFFSET_ASSERT(btlAuthenticCommandDraw, pNumberNode, 56);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk40, 64);
+OFFSET_ASSERT(btlAuthenticCommandDraw, drawMode, 248);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unkfc, 252);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isVisible, 264);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk109, 265);
+OFFSET_ASSERT(btlAuthenticCommandDraw, frameNo, 268);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk110, 272);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isEnabled, 284);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk11d, 285);
+OFFSET_ASSERT(btlAuthenticCommandDraw, colorIndex, 288);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk124, 292);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isSelected, 304);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk131, 305);
+OFFSET_ASSERT(btlAuthenticCommandDraw, selectIndex, 308);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk138, 312);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isHighlight, 324);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk145, 325);
+OFFSET_ASSERT(btlAuthenticCommandDraw, highlightIndex, 328);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk14c, 332);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isBlink, 344);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk159, 345);
+OFFSET_ASSERT(btlAuthenticCommandDraw, blinkIndex, 348);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk160, 352);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isFade, 364);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk16d, 365);
+OFFSET_ASSERT(btlAuthenticCommandDraw, fadeIndex, 368);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk174, 372);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isEffect, 384);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk181, 385);
+OFFSET_ASSERT(btlAuthenticCommandDraw, effectStep, 388);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk188, 392);
+OFFSET_ASSERT(btlAuthenticCommandDraw, slotIndex, 396);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk190, 400);
+OFFSET_ASSERT(btlAuthenticCommandDraw, fadeAlpha, 408);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk19c, 412);
+OFFSET_ASSERT(btlAuthenticCommandDraw, posX, 440);
+OFFSET_ASSERT(btlAuthenticCommandDraw, posY, 444);
+OFFSET_ASSERT(btlAuthenticCommandDraw, sizeX, 448);
+OFFSET_ASSERT(btlAuthenticCommandDraw, sizeY, 452);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk1c8, 456);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isDrawn, 460);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk1cd, 461);
+OFFSET_ASSERT(btlAuthenticCommandDraw, alpha, 580);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk248, 584);
+OFFSET_ASSERT(btlAuthenticCommandDraw, scaleY, 588);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk250, 592);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isMirror, 596);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk255, 597);
+OFFSET_ASSERT(btlAuthenticCommandDraw, texIndex, 600);
+OFFSET_ASSERT(btlAuthenticCommandDraw, texFrame, 604);
+OFFSET_ASSERT(btlAuthenticCommandDraw, offsetX, 608);
+OFFSET_ASSERT(btlAuthenticCommandDraw, offsetY, 612);
+OFFSET_ASSERT(btlAuthenticCommandDraw, hasOffset, 616);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk269, 617);
+OFFSET_ASSERT(btlAuthenticCommandDraw, itemId, 620);
+OFFSET_ASSERT(btlAuthenticCommandDraw, itemIndex, 624);
+OFFSET_ASSERT(btlAuthenticCommandDraw, angleX, 628);
+OFFSET_ASSERT(btlAuthenticCommandDraw, angleY, 632);
+OFFSET_ASSERT(btlAuthenticCommandDraw, hasAngle, 636);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk27d, 637);
+OFFSET_ASSERT(btlAuthenticCommandDraw, cmdId, 640);
+OFFSET_ASSERT(btlAuthenticCommandDraw, cmdIndex, 644);
+OFFSET_ASSERT(btlAuthenticCommandDraw, speedX, 648);
+OFFSET_ASSERT(btlAuthenticCommandDraw, speedY, 652);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isMove, 656);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk291, 657);
+OFFSET_ASSERT(btlAuthenticCommandDraw, waitCount, 664);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk29c, 668);
+OFFSET_ASSERT(btlAuthenticCommandDraw, ratio, 924);
+OFFSET_ASSERT(btlAuthenticCommandDraw, duration, 928);
+OFFSET_ASSERT(btlAuthenticCommandDraw, phase, 932);
+OFFSET_ASSERT(btlAuthenticCommandDraw, pBody, 936);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk3b0, 944);
+OFFSET_ASSERT(btlAuthenticCommandDraw, score, 952);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk3bc, 956);
+OFFSET_ASSERT(btlAuthenticCommandDraw, fadeScale, 968);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk3cc, 972);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isBonus, 988);
+OFFSET_ASSERT(btlAuthenticCommandDraw, unk3dd, 989);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isChallenge, 992);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isNewRecord, 993);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isClear, 994);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isSkip, 995);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isDone, 996);
+OFFSET_ASSERT(btlAuthenticCommandDraw, isRetry, 997);
 
-struct btlAuthenticCommandListWork_tag
+/// Size 0x3E8.
+typedef struct btlAuthenticCommandListWork_tag
 {
-    u8 unk0[24];
-    s64 pSkillData;
-    u8 unk20[944];
-    f32 alpha;
-    u8 unk3d4[18];
-    u8 toggle;
-    u8 unk3e7[1];
-};
-SIZE_ASSERT(btlAuthenticCommandListWork_tag, 1000);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, pSkillData, 24);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, unk20, 32);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, alpha, 976);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, unk3d4, 980);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, toggle, 998);
-OFFSET_ASSERT(btlAuthenticCommandListWork_tag, unk3e7, 999);
+    u8 unk0[24]; ///< 0x0
+    s64 pSkillData; ///< 0x18
+    u8 unk20[944]; ///< 0x20
+    f32 alpha; ///< 0x3D0
+    u8 unk3d4[18]; ///< 0x3D4
+    u8 toggle; ///< 0x3E6
+    u8 unk3e7[1]; ///< 0x3E7
+} btlAuthenticCommandListWork;
+SIZE_ASSERT(btlAuthenticCommandListWork, 1000);
+OFFSET_ASSERT(btlAuthenticCommandListWork, unk0, 0);
+OFFSET_ASSERT(btlAuthenticCommandListWork, pSkillData, 24);
+OFFSET_ASSERT(btlAuthenticCommandListWork, unk20, 32);
+OFFSET_ASSERT(btlAuthenticCommandListWork, alpha, 976);
+OFFSET_ASSERT(btlAuthenticCommandListWork, unk3d4, 980);
+OFFSET_ASSERT(btlAuthenticCommandListWork, toggle, 998);
+OFFSET_ASSERT(btlAuthenticCommandListWork, unk3e7, 999);
 
-struct btlAuthenticCommandStatusWork_tag
+/// Size 0x2A0.
+typedef struct btlAuthenticCommandStatusWork_tag
 {
-    u8 unk0[664];
-    s32 active;
-    f32 time;
-};
-SIZE_ASSERT(btlAuthenticCommandStatusWork_tag, 672);
-OFFSET_ASSERT(btlAuthenticCommandStatusWork_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticCommandStatusWork_tag, active, 664);
-OFFSET_ASSERT(btlAuthenticCommandStatusWork_tag, time, 668);
+    u8 unk0[664]; ///< 0x0
+    s32 active; ///< 0x298
+    f32 time; ///< 0x29C
+} btlAuthenticCommandStatusWork;
+SIZE_ASSERT(btlAuthenticCommandStatusWork, 672);
+OFFSET_ASSERT(btlAuthenticCommandStatusWork, unk0, 0);
+OFFSET_ASSERT(btlAuthenticCommandStatusWork, active, 664);
+OFFSET_ASSERT(btlAuthenticCommandStatusWork, time, 668);
 
-struct btlAuthenticDrawBody_tag
+/// Size 0x338.
+typedef struct btlAuthenticDrawBody_tag
 {
-    u8 unk0[816];
-    btlAuthenticDrawItem_tag *unk330;
-};
-SIZE_ASSERT(btlAuthenticDrawBody_tag, 824);
-OFFSET_ASSERT(btlAuthenticDrawBody_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticDrawBody_tag, unk330, 816);
+    u8 unk0[816]; ///< 0x0
+    btlAuthenticDrawItem *unk330; ///< 0x330
+} btlAuthenticDrawBody;
+SIZE_ASSERT(btlAuthenticDrawBody, 824);
+OFFSET_ASSERT(btlAuthenticDrawBody, unk0, 0);
+OFFSET_ASSERT(btlAuthenticDrawBody, unk330, 816);
 
-struct btlAuthenticDrawItem_tag
+/// Size 0x10.
+typedef struct btlAuthenticDrawItem_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAuthenticDrawItem_tag, 16);
-OFFSET_ASSERT(btlAuthenticDrawItem_tag, unk0, 0);
-OFFSET_ASSERT(btlAuthenticDrawItem_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAuthenticDrawItem;
+SIZE_ASSERT(btlAuthenticDrawItem, 16);
+OFFSET_ASSERT(btlAuthenticDrawItem, unk0, 0);
+OFFSET_ASSERT(btlAuthenticDrawItem, unk8, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void btlGuiAuthenticCommandRenderStatus(btlAuthenticCommandStatusWork_tag *a0, btlAuthenticCommandDrawContext_tag *a1);
-void btlGuiAuthenticCommandRenderScore(btlAuthenticCommandDraw_tag *a0, s64 a1);
-void btlGuiAuthenticCommandRenderNumber(btlAuthenticCommandDraw_tag *a0, s64 a1);
-void btlGuiDrawResultMembers(btlAuthenticCommandDraw_tag *a0, s64 a1, long double a2, long double a3);
-s64 btlGuiAuthenticCommandRenderList(btlAuthenticCommandListWork_tag *a0, s64 a1);
-void btlGuiAuthenticCommandRenderEffectList(btlAuthenticCommandDraw_tag *a0, s64 a1, long double a2, long double a3);
-void btlGuiAuthenticCommandRenderGauge(btlAuthenticCommandDraw_tag *a0, btlAuthenticCommandDrawState_tag *a1, long double a2, f64 a3, long double a4);
-f32 btlGuiAuthenticCommandGetSpriteWidth(s64 a0, btlAuthenticCommandDrawState_tag *a1, s32 a2);
+void btlGuiAuthenticCommandRenderStatus(btlAuthenticCommandStatusWork *a0, btlAuthenticCommandDrawContext *a1);
+void btlGuiAuthenticCommandRenderScore(btlAuthenticCommandDraw *a0, s64 a1);
+void btlGuiAuthenticCommandRenderNumber(btlAuthenticCommandDraw *a0, s64 a1);
+void btlGuiDrawResultMembers(btlAuthenticCommandDraw *a0, s64 a1, long double a2, long double a3);
+s64 btlGuiAuthenticCommandRenderList(btlAuthenticCommandListWork *a0, s64 a1);
+void btlGuiAuthenticCommandRenderEffectList(btlAuthenticCommandDraw *a0, s64 a1);
+void btlGuiAuthenticCommandRenderGauge(btlAuthenticCommandDraw *a0, btlAuthenticCommandDrawState *a1);
+f32 btlGuiAuthenticCommandGetSpriteWidth(s64 a0, btlAuthenticCommandDrawState *a1, s32 a2);
 #ifdef __cplusplus
 }
 #endif

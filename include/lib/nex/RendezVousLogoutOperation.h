@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct RendezVousLogoutOperation
+class RendezVousLogoutOperation
 {
+public:
     // layout unknown: no IDB struct
     ~RendezVousLogoutOperation();
     s64 GetType() const;

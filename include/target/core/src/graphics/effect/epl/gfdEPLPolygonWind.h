@@ -4,382 +4,395 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct gfdEPLLineEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLLineEmitter_tag
 {
-    u8 unk0[100];
-    s32 randSeed;
-    u8 unk68[48];
-    s64 pParam;
-};
-SIZE_ASSERT(gfdEPLLineEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLLineEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLLineEmitter_tag, randSeed, 100);
-OFFSET_ASSERT(gfdEPLLineEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLLineEmitter_tag, pParam, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 randSeed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 pParam; ///< 0x98
+} gfdEPLLineEmitter;
+SIZE_ASSERT(gfdEPLLineEmitter, 160);
+OFFSET_ASSERT(gfdEPLLineEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLLineEmitter, randSeed, 100);
+OFFSET_ASSERT(gfdEPLLineEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLLineEmitter, pParam, 152);
 
-struct gfdEPLLineParam_tag
+/// Size 0x16C.
+typedef struct gfdEPLLineParam_tag
 {
-    u8 unk0[144];
-    f32 posX;
-    f32 posXRange;
-    f32 posY;
-    f32 posYRange;
-    u8 unka0[16];
-    f32 velX;
-    f32 velXRange;
-    f32 velY;
-    f32 velYRange;
-    u8 unkc0[68];
-    f32 velZ;
-    f32 velZRange;
-    f32 scale;
-    f32 scaleRange;
-    u8 unk114[64];
-    f32 life;
-    f32 lifeRange;
-    f32 alpha;
-    f32 alphaRange;
-    f32 alphaStep;
-    s32 flags;
-};
-SIZE_ASSERT(gfdEPLLineParam_tag, 364);
-OFFSET_ASSERT(gfdEPLLineParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLLineParam_tag, posX, 144);
-OFFSET_ASSERT(gfdEPLLineParam_tag, posXRange, 148);
-OFFSET_ASSERT(gfdEPLLineParam_tag, posY, 152);
-OFFSET_ASSERT(gfdEPLLineParam_tag, posYRange, 156);
-OFFSET_ASSERT(gfdEPLLineParam_tag, unka0, 160);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velX, 176);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velXRange, 180);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velY, 184);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velYRange, 188);
-OFFSET_ASSERT(gfdEPLLineParam_tag, unkc0, 192);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velZ, 260);
-OFFSET_ASSERT(gfdEPLLineParam_tag, velZRange, 264);
-OFFSET_ASSERT(gfdEPLLineParam_tag, scale, 268);
-OFFSET_ASSERT(gfdEPLLineParam_tag, scaleRange, 272);
-OFFSET_ASSERT(gfdEPLLineParam_tag, unk114, 276);
-OFFSET_ASSERT(gfdEPLLineParam_tag, life, 340);
-OFFSET_ASSERT(gfdEPLLineParam_tag, lifeRange, 344);
-OFFSET_ASSERT(gfdEPLLineParam_tag, alpha, 348);
-OFFSET_ASSERT(gfdEPLLineParam_tag, alphaRange, 352);
-OFFSET_ASSERT(gfdEPLLineParam_tag, alphaStep, 356);
-OFFSET_ASSERT(gfdEPLLineParam_tag, flags, 360);
+    u8 unk0[144]; ///< 0x0
+    f32 posX; ///< 0x90
+    f32 posXRange; ///< 0x94
+    f32 posY; ///< 0x98
+    f32 posYRange; ///< 0x9C
+    u8 unka0[16]; ///< 0xA0
+    f32 velX; ///< 0xB0
+    f32 velXRange; ///< 0xB4
+    f32 velY; ///< 0xB8
+    f32 velYRange; ///< 0xBC
+    u8 unkc0[68]; ///< 0xC0
+    f32 velZ; ///< 0x104
+    f32 velZRange; ///< 0x108
+    f32 scale; ///< 0x10C
+    f32 scaleRange; ///< 0x110
+    u8 unk114[64]; ///< 0x114
+    f32 life; ///< 0x154
+    f32 lifeRange; ///< 0x158
+    f32 alpha; ///< 0x15C
+    f32 alphaRange; ///< 0x160
+    f32 alphaStep; ///< 0x164
+    s32 flags; ///< 0x168
+} gfdEPLLineParam;
+SIZE_ASSERT(gfdEPLLineParam, 364);
+OFFSET_ASSERT(gfdEPLLineParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLLineParam, posX, 144);
+OFFSET_ASSERT(gfdEPLLineParam, posXRange, 148);
+OFFSET_ASSERT(gfdEPLLineParam, posY, 152);
+OFFSET_ASSERT(gfdEPLLineParam, posYRange, 156);
+OFFSET_ASSERT(gfdEPLLineParam, unka0, 160);
+OFFSET_ASSERT(gfdEPLLineParam, velX, 176);
+OFFSET_ASSERT(gfdEPLLineParam, velXRange, 180);
+OFFSET_ASSERT(gfdEPLLineParam, velY, 184);
+OFFSET_ASSERT(gfdEPLLineParam, velYRange, 188);
+OFFSET_ASSERT(gfdEPLLineParam, unkc0, 192);
+OFFSET_ASSERT(gfdEPLLineParam, velZ, 260);
+OFFSET_ASSERT(gfdEPLLineParam, velZRange, 264);
+OFFSET_ASSERT(gfdEPLLineParam, scale, 268);
+OFFSET_ASSERT(gfdEPLLineParam, scaleRange, 272);
+OFFSET_ASSERT(gfdEPLLineParam, unk114, 276);
+OFFSET_ASSERT(gfdEPLLineParam, life, 340);
+OFFSET_ASSERT(gfdEPLLineParam, lifeRange, 344);
+OFFSET_ASSERT(gfdEPLLineParam, alpha, 348);
+OFFSET_ASSERT(gfdEPLLineParam, alphaRange, 352);
+OFFSET_ASSERT(gfdEPLLineParam, alphaStep, 356);
+OFFSET_ASSERT(gfdEPLLineParam, flags, 360);
 
-struct gfdEPLPolygonWindParam_tag
+/// Size 0xA8.
+typedef struct gfdEPLPolygonWindParam_tag
 {
-    u8 unk0[160];
-    s64 pRes;
-};
-SIZE_ASSERT(gfdEPLPolygonWindParam_tag, 168);
-OFFSET_ASSERT(gfdEPLPolygonWindParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindParam_tag, pRes, 160);
+    u8 unk0[160]; ///< 0x0
+    s64 pRes; ///< 0xA0
+} gfdEPLPolygonWindParam;
+SIZE_ASSERT(gfdEPLPolygonWindParam, 168);
+OFFSET_ASSERT(gfdEPLPolygonWindParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindParam, pRes, 160);
 
-struct gfdEPLPolygonWindRing_tag
+/// Size 0x16C.
+typedef struct gfdEPLPolygonWindRing_tag
 {
-    u8 unk0[172];
-    s16 curveX;
-    u8 unkae[2];
-    f32 unkb0;
-    f32 unkb4;
-    f32 unkb8;
-    f32 unkbc;
-    u8 unkc0[64];
-    s16 curveY;
-    u8 unk102[2];
-    s32 unk104;
-    f32 unk108;
-    s32 unk10c;
-    f32 unk110;
-    u8 unk114[64];
-    f32 sizeMin;
-    f32 unk158;
-    f32 sizeMax;
-    f32 unk160;
-    f32 sizeRate;
-    s32 numSeg;
-};
-SIZE_ASSERT(gfdEPLPolygonWindRing_tag, 364);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, curveX, 172);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkae, 174);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkb0, 176);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkb4, 180);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkb8, 184);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkbc, 188);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unkc0, 192);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, curveY, 256);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk102, 258);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk104, 260);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk108, 264);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk10c, 268);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk110, 272);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk114, 276);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, sizeMin, 340);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk158, 344);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, sizeMax, 348);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, unk160, 352);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, sizeRate, 356);
-OFFSET_ASSERT(gfdEPLPolygonWindRing_tag, numSeg, 360);
+    u8 unk0[172]; ///< 0x0
+    s16 curveX; ///< 0xAC
+    u8 unkae[2]; ///< 0xAE
+    f32 unkb0; ///< 0xB0
+    f32 unkb4; ///< 0xB4
+    f32 unkb8; ///< 0xB8
+    f32 unkbc; ///< 0xBC
+    u8 unkc0[64]; ///< 0xC0
+    s16 curveY; ///< 0x100
+    u8 unk102[2]; ///< 0x102
+    s32 unk104; ///< 0x104
+    f32 unk108; ///< 0x108
+    s32 unk10c; ///< 0x10C
+    f32 unk110; ///< 0x110
+    u8 unk114[64]; ///< 0x114
+    f32 sizeMin; ///< 0x154
+    f32 unk158; ///< 0x158
+    f32 sizeMax; ///< 0x15C
+    f32 unk160; ///< 0x160
+    f32 sizeRate; ///< 0x164
+    s32 numSeg; ///< 0x168
+} gfdEPLPolygonWindRing;
+SIZE_ASSERT(gfdEPLPolygonWindRing, 364);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, curveX, 172);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkae, 174);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkb0, 176);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkb4, 180);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkb8, 184);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkbc, 188);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unkc0, 192);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, curveY, 256);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk102, 258);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk104, 260);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk108, 264);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk10c, 268);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk110, 272);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk114, 276);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, sizeMin, 340);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk158, 344);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, sizeMax, 348);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, unk160, 352);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, sizeRate, 356);
+OFFSET_ASSERT(gfdEPLPolygonWindRing, numSeg, 360);
 
-struct gfdEPLPolygonWindSetup_tag
+/// Size 0xB0.
+typedef struct gfdEPLPolygonWindSetup_tag
 {
-    u8 flags;
-    u8 unk1[3];
-    f32 duration;
-    s32 numSeg;
-    f32 rangeMin;
-    f32 rangeMax;
-    u8 unk14[120];
-    s32 numVert;
-    u8 unk90[24];
-    s32 seed;
-    u8 unkac[4];
-};
-SIZE_ASSERT(gfdEPLPolygonWindSetup_tag, 176);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, flags, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, unk1, 1);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, duration, 4);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, numSeg, 8);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, rangeMin, 12);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, rangeMax, 16);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, unk14, 20);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, numVert, 140);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, unk90, 144);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, seed, 168);
-OFFSET_ASSERT(gfdEPLPolygonWindSetup_tag, unkac, 172);
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 duration; ///< 0x4
+    s32 numSeg; ///< 0x8
+    f32 rangeMin; ///< 0xC
+    f32 rangeMax; ///< 0x10
+    u8 unk14[120]; ///< 0x14
+    s32 numVert; ///< 0x8C
+    u8 unk90[24]; ///< 0x90
+    s32 seed; ///< 0xA8
+    u8 unkac[4]; ///< 0xAC
+} gfdEPLPolygonWindSetup;
+SIZE_ASSERT(gfdEPLPolygonWindSetup, 176);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, flags, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, unk1, 1);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, duration, 4);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, numSeg, 8);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, rangeMin, 12);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, rangeMax, 16);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, unk14, 20);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, numVert, 140);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, unk90, 144);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, seed, 168);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, unkac, 172);
 
-struct gfdEPLPolygonWindTrail_tag
+/// Size 0x1C8.
+typedef struct gfdEPLPolygonWindTrail_tag
 {
-    u8 unk0[172];
-    s16 curveX;
-    u8 unkae[2];
-    s32 unkb0;
-    f32 unkb4;
-    f32 unkb8;
-    f32 unkbc;
-    u8 unkc0[64];
-    s16 curveY;
-    u8 unk102[2];
-    s32 unk104;
-    f32 unk108;
-    f32 unk10c;
-    f32 unk110;
-    u8 unk114[64];
-    s16 curveZ;
-    u8 unk156[2];
-    f32 unk158;
-    f32 unk15c;
-    f32 unk160;
-    f32 unk164;
-    u8 unk168[64];
-    f32 lifeMin;
-    f32 unk1ac;
-    f32 lifeMax;
-    f32 unk1b4;
-    f32 sizeMin;
-    f32 unk1bc;
-    f32 sizeMax;
-    s32 numSeg;
-};
-SIZE_ASSERT(gfdEPLPolygonWindTrail_tag, 456);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, curveX, 172);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkae, 174);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkb0, 176);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkb4, 180);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkb8, 184);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkbc, 188);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unkc0, 192);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, curveY, 256);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk102, 258);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk104, 260);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk108, 264);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk10c, 268);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk110, 272);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk114, 276);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, curveZ, 340);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk156, 342);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk158, 344);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk15c, 348);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk160, 352);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk164, 356);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk168, 360);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, lifeMin, 424);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk1ac, 428);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, lifeMax, 432);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, sizeMin, 440);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, unk1bc, 444);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, sizeMax, 448);
-OFFSET_ASSERT(gfdEPLPolygonWindTrail_tag, numSeg, 452);
+    u8 unk0[172]; ///< 0x0
+    s16 curveX; ///< 0xAC
+    u8 unkae[2]; ///< 0xAE
+    s32 unkb0; ///< 0xB0
+    f32 unkb4; ///< 0xB4
+    f32 unkb8; ///< 0xB8
+    f32 unkbc; ///< 0xBC
+    u8 unkc0[64]; ///< 0xC0
+    s16 curveY; ///< 0x100
+    u8 unk102[2]; ///< 0x102
+    s32 unk104; ///< 0x104
+    f32 unk108; ///< 0x108
+    f32 unk10c; ///< 0x10C
+    f32 unk110; ///< 0x110
+    u8 unk114[64]; ///< 0x114
+    s16 curveZ; ///< 0x154
+    u8 unk156[2]; ///< 0x156
+    f32 unk158; ///< 0x158
+    f32 unk15c; ///< 0x15C
+    f32 unk160; ///< 0x160
+    f32 unk164; ///< 0x164
+    u8 unk168[64]; ///< 0x168
+    f32 lifeMin; ///< 0x1A8
+    f32 unk1ac; ///< 0x1AC
+    f32 lifeMax; ///< 0x1B0
+    f32 unk1b4; ///< 0x1B4
+    f32 sizeMin; ///< 0x1B8
+    f32 unk1bc; ///< 0x1BC
+    f32 sizeMax; ///< 0x1C0
+    s32 numSeg; ///< 0x1C4
+} gfdEPLPolygonWindTrail;
+SIZE_ASSERT(gfdEPLPolygonWindTrail, 456);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, curveX, 172);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkae, 174);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkb0, 176);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkb4, 180);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkb8, 184);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkbc, 188);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unkc0, 192);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, curveY, 256);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk102, 258);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk104, 260);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk108, 264);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk10c, 268);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk110, 272);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk114, 276);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, curveZ, 340);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk156, 342);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk158, 344);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk15c, 348);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk160, 352);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk164, 356);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk168, 360);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, lifeMin, 424);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk1ac, 428);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, lifeMax, 432);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk1b4, 436);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, sizeMin, 440);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, unk1bc, 444);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, sizeMax, 448);
+OFFSET_ASSERT(gfdEPLPolygonWindTrail, numSeg, 452);
 
-struct gfdEPLPolygonWindWaveData_tag
+/// Size 0x118.
+typedef struct gfdEPLPolygonWindWaveData_tag
 {
-    u8 unk0[272];
-    f32 amplitude;
-    s32 numWave;
-};
-SIZE_ASSERT(gfdEPLPolygonWindWaveData_tag, 280);
-OFFSET_ASSERT(gfdEPLPolygonWindWaveData_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindWaveData_tag, amplitude, 272);
-OFFSET_ASSERT(gfdEPLPolygonWindWaveData_tag, numWave, 276);
+    u8 unk0[272]; ///< 0x0
+    f32 amplitude; ///< 0x110
+    s32 numWave; ///< 0x114
+} gfdEPLPolygonWindWaveData;
+SIZE_ASSERT(gfdEPLPolygonWindWaveData, 280);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, amplitude, 272);
+OFFSET_ASSERT(gfdEPLPolygonWindWaveData, numWave, 276);
 
-struct gfdEPLPolygonWindWave_tag
+/// Size 0x120.
+typedef struct gfdEPLPolygonWindWave_tag
 {
-    u8 unk0[272];
-    f32 amplitude;
-    s32 numWave;
-    void *pRange;
-};
-SIZE_ASSERT(gfdEPLPolygonWindWave_tag, 288);
-OFFSET_ASSERT(gfdEPLPolygonWindWave_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindWave_tag, amplitude, 272);
-OFFSET_ASSERT(gfdEPLPolygonWindWave_tag, numWave, 276);
-OFFSET_ASSERT(gfdEPLPolygonWindWave_tag, pRange, 280);
+    u8 unk0[272]; ///< 0x0
+    f32 amplitude; ///< 0x110
+    s32 numWave; ///< 0x114
+    void *pRange; ///< 0x118
+} gfdEPLPolygonWindWave;
+SIZE_ASSERT(gfdEPLPolygonWindWave, 288);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, amplitude, 272);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, numWave, 276);
+OFFSET_ASSERT(gfdEPLPolygonWindWave, pRange, 280);
 
-struct gfdEPLPolygonWind_tag
+/// Size 0xB0.
+typedef struct gfdEPLPolygonWind_tag
 {
-    _VmathMatrix4 transform;
-    _VmathVector3 scale;
-    s32 type;
-    s32 number;
-    s32 rgba;
-    f32 time;
-    f32 refresh;
-    s32 seed;
-    s32 base;
-    s32 dirty;
-    gfdEPLPolygonWind_tag_70_t *material;
-    void *vertexBuffer;
-    void *command[2];
-    void *jobData;
-    void *parts;
-    gfdEPLPolygonWind_tag_A0_t *params;
-    u8 unka8[8];
-};
-SIZE_ASSERT(gfdEPLPolygonWind_tag, 176);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, transform, 0);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, scale, 64);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, type, 80);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, number, 84);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, rgba, 88);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, time, 92);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, refresh, 96);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, seed, 100);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, base, 104);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, dirty, 108);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, material, 112);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, vertexBuffer, 120);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, command, 128);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, jobData, 144);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, parts, 152);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, params, 160);
-OFFSET_ASSERT(gfdEPLPolygonWind_tag, unka8, 168);
+    _VmathMatrix4 transform; ///< 0x0
+    _VmathVector3 scale; ///< 0x40
+    s32 type; ///< 0x50
+    s32 number; ///< 0x54
+    s32 rgba; ///< 0x58
+    f32 time; ///< 0x5C
+    f32 refresh; ///< 0x60
+    s32 seed; ///< 0x64
+    s32 base; ///< 0x68
+    s32 dirty; ///< 0x6C
+    gfdEPLPolygonWind_tag_70_t *material; ///< 0x70
+    void *vertexBuffer; ///< 0x78
+    void *command[2]; ///< 0x80
+    void *jobData; ///< 0x90
+    void *parts; ///< 0x98
+    gfdEPLPolygonWind_tag_A0_t *params; ///< 0xA0
+    u8 unka8[8]; ///< 0xA8
+} gfdEPLPolygonWind;
+SIZE_ASSERT(gfdEPLPolygonWind, 176);
+OFFSET_ASSERT(gfdEPLPolygonWind, transform, 0);
+OFFSET_ASSERT(gfdEPLPolygonWind, scale, 64);
+OFFSET_ASSERT(gfdEPLPolygonWind, type, 80);
+OFFSET_ASSERT(gfdEPLPolygonWind, number, 84);
+OFFSET_ASSERT(gfdEPLPolygonWind, rgba, 88);
+OFFSET_ASSERT(gfdEPLPolygonWind, time, 92);
+OFFSET_ASSERT(gfdEPLPolygonWind, refresh, 96);
+OFFSET_ASSERT(gfdEPLPolygonWind, seed, 100);
+OFFSET_ASSERT(gfdEPLPolygonWind, base, 104);
+OFFSET_ASSERT(gfdEPLPolygonWind, dirty, 108);
+OFFSET_ASSERT(gfdEPLPolygonWind, material, 112);
+OFFSET_ASSERT(gfdEPLPolygonWind, vertexBuffer, 120);
+OFFSET_ASSERT(gfdEPLPolygonWind, command, 128);
+OFFSET_ASSERT(gfdEPLPolygonWind, jobData, 144);
+OFFSET_ASSERT(gfdEPLPolygonWind, parts, 152);
+OFFSET_ASSERT(gfdEPLPolygonWind, params, 160);
+OFFSET_ASSERT(gfdEPLPolygonWind, unka8, 168);
 
+/// Size 0x10.
 struct gfdEPLPolygonWind_tag_70_t
 {
-    s64 pAsset;
-    s64 pTexture;
+    s64 pAsset; ///< 0x0
+    s64 pTexture; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLPolygonWind_tag_70_t, 16);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_70_t, pAsset, 0);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_70_t, pTexture, 8);
 
+/// Size 0x8.
 struct gfdEPLPolygonWind_tag_A0_t
 {
-    s64 pParams;
+    s64 pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLPolygonWind_tag_A0_t, 8);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_A0_t, pParams, 0);
 
-struct gfdEPLTrailEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLTrailEmitter_tag
 {
-    u8 unk0[100];
-    s32 randSeed;
-    u8 unk68[48];
-    s64 pParam;
-};
-SIZE_ASSERT(gfdEPLTrailEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLTrailEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLTrailEmitter_tag, randSeed, 100);
-OFFSET_ASSERT(gfdEPLTrailEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLTrailEmitter_tag, pParam, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 randSeed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 pParam; ///< 0x98
+} gfdEPLTrailEmitter;
+SIZE_ASSERT(gfdEPLTrailEmitter, 160);
+OFFSET_ASSERT(gfdEPLTrailEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLTrailEmitter, randSeed, 100);
+OFFSET_ASSERT(gfdEPLTrailEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLTrailEmitter, pParam, 152);
 
-struct gfdEPLTrailParam_tag
+/// Size 0x120.
+typedef struct gfdEPLTrailParam_tag
 {
-    u8 unk0[144];
-    f32 sizeBase;
-    f32 sizeRand;
-    f32 alphaBase;
-    f32 alphaRand;
-    u8 unka0[16];
-    f32 posXBase;
-    f32 posXRand;
-    f32 posYBase;
-    f32 posYRand;
-    u8 unkc0[64];
-    f32 posZBase;
-    f32 posZRand;
-    f32 speedBase;
-    f32 speedRand;
-    f32 speedScale;
-    s32 flags;
-    f32 lifeBase;
-    f32 lifeRand;
-};
-SIZE_ASSERT(gfdEPLTrailParam_tag, 288);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, sizeBase, 144);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, sizeRand, 148);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, alphaBase, 152);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, alphaRand, 156);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, unka0, 160);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posXBase, 176);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posXRand, 180);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posYBase, 184);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posYRand, 188);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, unkc0, 192);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posZBase, 256);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, posZRand, 260);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, speedBase, 264);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, speedRand, 268);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, speedScale, 272);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, flags, 276);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, lifeBase, 280);
-OFFSET_ASSERT(gfdEPLTrailParam_tag, lifeRand, 284);
+    u8 unk0[144]; ///< 0x0
+    f32 sizeBase; ///< 0x90
+    f32 sizeRand; ///< 0x94
+    f32 alphaBase; ///< 0x98
+    f32 alphaRand; ///< 0x9C
+    u8 unka0[16]; ///< 0xA0
+    f32 posXBase; ///< 0xB0
+    f32 posXRand; ///< 0xB4
+    f32 posYBase; ///< 0xB8
+    f32 posYRand; ///< 0xBC
+    u8 unkc0[64]; ///< 0xC0
+    f32 posZBase; ///< 0x100
+    f32 posZRand; ///< 0x104
+    f32 speedBase; ///< 0x108
+    f32 speedRand; ///< 0x10C
+    f32 speedScale; ///< 0x110
+    s32 flags; ///< 0x114
+    f32 lifeBase; ///< 0x118
+    f32 lifeRand; ///< 0x11C
+} gfdEPLTrailParam;
+SIZE_ASSERT(gfdEPLTrailParam, 288);
+OFFSET_ASSERT(gfdEPLTrailParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLTrailParam, sizeBase, 144);
+OFFSET_ASSERT(gfdEPLTrailParam, sizeRand, 148);
+OFFSET_ASSERT(gfdEPLTrailParam, alphaBase, 152);
+OFFSET_ASSERT(gfdEPLTrailParam, alphaRand, 156);
+OFFSET_ASSERT(gfdEPLTrailParam, unka0, 160);
+OFFSET_ASSERT(gfdEPLTrailParam, posXBase, 176);
+OFFSET_ASSERT(gfdEPLTrailParam, posXRand, 180);
+OFFSET_ASSERT(gfdEPLTrailParam, posYBase, 184);
+OFFSET_ASSERT(gfdEPLTrailParam, posYRand, 188);
+OFFSET_ASSERT(gfdEPLTrailParam, unkc0, 192);
+OFFSET_ASSERT(gfdEPLTrailParam, posZBase, 256);
+OFFSET_ASSERT(gfdEPLTrailParam, posZRand, 260);
+OFFSET_ASSERT(gfdEPLTrailParam, speedBase, 264);
+OFFSET_ASSERT(gfdEPLTrailParam, speedRand, 268);
+OFFSET_ASSERT(gfdEPLTrailParam, speedScale, 272);
+OFFSET_ASSERT(gfdEPLTrailParam, flags, 276);
+OFFSET_ASSERT(gfdEPLTrailParam, lifeBase, 280);
+OFFSET_ASSERT(gfdEPLTrailParam, lifeRand, 284);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLPolygonWindTrailStreamRead(gfdStream_tag *a0, gfdEPLPolygonWindTrail_tag *a1);
-s64 gfdEPLPolygonWindTrailStreamWrite(gfdStream_tag *a0, gfdEPLPolygonWindTrail_tag *a1);
-void gfdEPLTrailInit(gfdEPLTrailEmitter_tag *a0, gfdEPLTrailParam_tag *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindWaveStreamRead(gfdStream_tag *a0, gfdEPLPolygonWindWave_tag *a1);
-s64 gfdEPLPolygonWindWaveStreamWrite(gfdStream_tag *a0, gfdEPLPolygonWindWaveData_tag *a1);
-void gfdEPLLineInit(gfdEPLLineEmitter_tag *a0, gfdEPLLineParam_tag *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindRingStreamRead(gfdStream_tag *a0, gfdEPLPolygonWindRing_tag *a1);
-s64 gfdEPLPolygonWindRingStreamWrite(gfdStream_tag *a0, gfdEPLPolygonWindRing_tag *a1);
+void gfdEPLPolygonWindTrailStreamRead(gfdStream *a0, gfdEPLPolygonWindTrail *a1);
+s64 gfdEPLPolygonWindTrailStreamWrite(gfdStream *a0, gfdEPLPolygonWindTrail *a1);
+void gfdEPLTrailInit(gfdEPLTrailEmitter *a0, gfdEPLTrailParam *a1, u32 a2, f32 a3);
+void gfdEPLPolygonWindWaveStreamRead(gfdStream *a0, gfdEPLPolygonWindWave *a1);
+s64 gfdEPLPolygonWindWaveStreamWrite(gfdStream *a0, gfdEPLPolygonWindWaveData *a1);
+void gfdEPLLineInit(gfdEPLLineEmitter *a0, gfdEPLLineParam *a1, u32 a2, f32 a3);
+void gfdEPLPolygonWindRingStreamRead(gfdStream *a0, gfdEPLPolygonWindRing *a1);
+s64 gfdEPLPolygonWindRingStreamWrite(gfdStream *a0, gfdEPLPolygonWindRing *a1);
 s64 gfdEPLPolygonWindCreate(s64 a1, s64 a1_);
-gfdEPLPolygonWind_tag *gfdEPLPolygonWindAlloc(u32 type, gfdEPLPolygonWindSetup_tag *a1);
-s64 gfdEPLPolygonWindRelease(gfdEPLPolygonWind_tag *a0);
-gfdEPLPolygonWind_tag *gfdEPLPolygonWindClone(gfdEPLPolygonWind_tag *pSrc);
-void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind_tag *pPolyWind, f32 deltaTime);
-void gfdEPLPolygonWindRender(u32 prioGrp, gfdEPLPolygonWind_tag *pPolyWind);
-void gfdEPLPolygonWindSetTransform(gfdEPLPolygonWind_tag *pPolyWind, _VmathMatrix4 *pMat);
-void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind_tag *pPolyWind, _VmathVector3 *pScl);
-void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind_tag *pPolyWind, u32 color);
-void gfdEPLPolygonWindReset(gfdEPLPolygonWind_tag *pPolyWind);
+gfdEPLPolygonWind *gfdEPLPolygonWindAlloc(u32 type, gfdEPLPolygonWindSetup *a1);
+s64 gfdEPLPolygonWindRelease(gfdEPLPolygonWind *a0);
+gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc);
+void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind *pPolyWind, f32 deltaTime);
+void gfdEPLPolygonWindRender(u32 prioGrp, gfdEPLPolygonWind *pPolyWind);
+void gfdEPLPolygonWindSetTransform(gfdEPLPolygonWind *pPolyWind, _VmathMatrix4 *pMat);
+void gfdEPLPolygonWindSetScale(gfdEPLPolygonWind *pPolyWind, _VmathVector3 *pScl);
+void gfdEPLPolygonWindSetColor(gfdEPLPolygonWind *pPolyWind, u32 color);
+void gfdEPLPolygonWindReset(gfdEPLPolygonWind *pPolyWind);
 u32 gfdEPLPolygonWindGetTypeMax(void);
 char *gfdEPLPolygonWindGetName(u32 type);
-void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind_tag *pPolyWind, gfdAsset_tag *pAsset, u32 slot);
-gfdAsset_tag *gfdEPLPolygonWindGetAsset(gfdEPLPolygonWind_tag *pPolyWind, u32 slot);
-gfdEPLPolygonWind_tag *gfdEPLPolygonWindStreamRead(gfdStream_tag *a0);
-s64 gfdEPLPolygonWindStreamWrite(gfdStream_tag *a0, gfdEPLPolygonWind_tag *a1);
-void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind_tag *pPolyWind, void *pParams);
-s64 gfdEPLPolygonWindGetParam(gfdEPLPolygonWindParam_tag *a0);
-void gfdEPLPolygonWindApplyKey(gfdEPLPolygonWind_tag *pPolyWind, gfdKeyTrack_tag *pKey);
-void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind_tag *pPolyWind);
+void gfdEPLPolygonWindSetAsset(gfdEPLPolygonWind *pPolyWind, gfdAsset *pAsset, u32 slot);
+gfdAsset *gfdEPLPolygonWindGetAsset(gfdEPLPolygonWind *pPolyWind, u32 slot);
+gfdEPLPolygonWind *gfdEPLPolygonWindStreamRead(gfdStream *a0);
+s64 gfdEPLPolygonWindStreamWrite(gfdStream *a0, gfdEPLPolygonWind *a1);
+void gfdEPLPolygonWindSetParameter(gfdEPLPolygonWind *pPolyWind, void *pParams);
+s64 gfdEPLPolygonWindGetParam(gfdEPLPolygonWindParam *a0);
+void gfdEPLPolygonWindApplyKey(gfdEPLPolygonWind *pPolyWind, gfdKeyTrack *pKey);
+void gfdEPLPolygonWindSetDirty(gfdEPLPolygonWind *pPolyWind);
 #ifdef __cplusplus
 }
 #endif

@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace session { 
-struct CommonMatchmakeSession
+class CommonMatchmakeSession
 {
+public:
     // layout unknown: no IDB struct
     s64 GetMinPlayers();
     s64 GetMaxPlayers();
@@ -19,7 +20,7 @@ struct CommonMatchmakeSession
     s64 ConvertGatheringIdToPersistentGatheringCode(unsigned int a0);
     s64 ConvertPersistentGatheringCodeToGatheringId(unsigned long a0);
     s64 GetBrowsedCommunityResult();
-    nn_pia_Result UpdateSelectionPriority(unsigned int a0, unsigned char a1);
+    nn::pia::Result UpdateSelectionPriority(unsigned int a0, unsigned char a1);
     s64 IsUpdatableSelectionPriority(unsigned char a0);
     s64 UpdateStationInfoList();
     ~CommonMatchmakeSession();

@@ -4,129 +4,140 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_MatchmakeSession
+/// Size 0x148.
+class _DDL_MatchmakeSession
 {
-    s64 m_unk0;
-    u8 m_unk8;
-    u8 m_unk9[3];
-    s32 m_unkc;
-    s64 m_unk10;
-    s64 m_unk18;
-    u16 m_unk20;
-    u16 m_unk22;
-    s32 m_unk24;
-    s32 m_unk28;
-    s32 m_unk2c;
-    s32 m_unk30;
-    u8 m_unk34[4];
-    s64 m_unk38;
-    u8 m_unk40;
-    u8 m_unk41[15];
-    s64 m_unk50;
-    s64 m_unk58;
-    u8 m_unk60;
-    u8 m_unk61[3];
-    s32 m_unk64;
-    s64 m_unk68;
-    s64 m_unk70;
-    s64 m_unk78;
-    u8 m_unk80;
-    u8 m_unk81[3];
-    s32 m_unk84;
-    s64 m_unk88;
-    s64 m_unk90;
-    s64 m_unk98;
-    s32 m_unka0;
-    u8 m_unka4;
-    u8 m_unka5[3];
-    s64 m_unka8;
-    s64 m_unkb0;
-    s64 m_unkb8;
-    s32 m_unkc0;
-    u8 m_unkc4[4];
-    s64 m_unkc8;
-    u8 m_unkd0;
-    u8 m_unkd1[7];
-    s64 m_unkd8;
-    s64 m_unke0;
-    s64 m_unke8;
-    u8 m_unkf0[8];
-    s64 m_unkf8;
-    u8 m_unk100[16];
-    s64 m_unk110;
-    u8 m_unk118[8];
-    s32 m_unk120;
-    u8 m_unk124;
-    u8 m_unk125;
-    u8 m_unk126[26];
-    s64 m_unk140;
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_isInitialized; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    s32 m_matchmakeType; ///< 0xC
+    s64 m_pAttributes; ///< 0x10
+    s64 m_pCursor; ///< 0x18
+    u16 m_minimumParticipants; ///< 0x20
+    u16 m_maximumParticipants; ///< 0x22
+    s32 m_participationPolicy; ///< 0x24
+    s32 m_policyArgument; ///< 0x28
+    s32 m_flags; ///< 0x2C
+    s32 m_state; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    s64 m_description; ///< 0x38
+    u8 m_isLocal; ///< 0x40
+    u8 m_unk41[15]; ///< 0x41
+    s64 m_pDescriptionData; ///< 0x50
+    s64 m_capacity; ///< 0x58
+    u8 m_isOpen; ///< 0x60
+    u8 m_unk61[3]; ///< 0x61
+    s32 m_matchmakeSystemType; ///< 0x64
+    s64 m_pIds; ///< 0x68
+    s64 m_pIdsEnd; ///< 0x70
+    s64 m_pIdsCapacityEnd; ///< 0x78
+    u8 m_isListed; ///< 0x80
+    u8 m_unk81[3]; ///< 0x81
+    s32 m_participantCount; ///< 0x84
+    s64 m_pData; ///< 0x88
+    s64 m_pDataEnd; ///< 0x90
+    s64 m_pDataCapacityEnd; ///< 0x98
+    s32 m_sessionVersion; ///< 0xA0
+    u8 m_isRunning; ///< 0xA4
+    u8 m_unka5[3]; ///< 0xA5
+    s64 m_pBlob; ///< 0xA8
+    s64 m_pBlobEnd; ///< 0xB0
+    s64 m_pBlobCapacityEnd; ///< 0xB8
+    s32 m_gatheringType; ///< 0xC0
+    u8 m_unkc4[4]; ///< 0xC4
+    s64 m_matchmakeParam; ///< 0xC8
+    u8 m_isRegistered; ///< 0xD0
+    u8 m_unkd1[7]; ///< 0xD1
+    s64 m_pTreeRoot; ///< 0xD8
+    s64 m_pTreeHead; ///< 0xE0
+    s64 m_treeSize; ///< 0xE8
+    u8 m_unkf0[8]; ///< 0xF0
+    s64 m_name; ///< 0xF8
+    s8 m_nameInline; ///< 0x100
+    u8 m_unk101[15]; ///< 0x101
+    s64 m_pNameData; ///< 0x110
+    s64 m_nameCapacity; ///< 0x118
+    s32 m_slotCount; ///< 0x120
+    u8 m_isJoinable; ///< 0x124
+    u8 m_isReserved; ///< 0x125
+    u8 m_unk126[2]; ///< 0x126
+    s64 m_extraStr; ///< 0x128
+    s8 m_extraInline; ///< 0x130
+    u8 m_unk131[15]; ///< 0x131
+    s64 m_pExtraText; ///< 0x140
+
     ~_DDL_MatchmakeSession();
+    void ExtractWithDefault(nn::nex::ProtocolCallContext *a0);
+    void operator=(nn::nex::_DDL_MatchmakeSession const&a0);
+    s64 Add(nn::nex::Message *a0, nn::nex::_DDL_MatchmakeSession const&a1);
+    s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_MatchmakeSession *a1);
     s64 Clone() const;
-    nn_nex_String GetGatheringType() const;
-    s64 IsA(nn_nex_String const&a0) const;
-    s64 IsAKindOf(nn_nex_String const&a0) const;
-    s64 StreamIn(nn_nex_Message*a0) const;
-    s64 StreamOut(nn_nex_Message*a0);
-    void ExtractWithDefault(nn_nex_ProtocolCallContext*a0);
-    void operator=(nn_nex__DDL_MatchmakeSession const&a0);
-    s64 Add(nn_nex_Message*a0, nn_nex__DDL_MatchmakeSession const&a1);
-    s64 Extract(nn_nex_Message*a0, nn_nex__DDL_MatchmakeSession*a1);
+    nn::nex::String GetGatheringType() const;
+    s64 IsA(nn::nex::String const&a0) const;
+    s64 IsAKindOf(nn::nex::String const&a0) const;
+    s64 StreamIn(nn::nex::Message *a0) const;
+    s64 StreamOut(nn::nex::Message *a0);
     s64 Destroy();
-    _DDL_MatchmakeSession(nn_nex__DDL_MatchmakeSession const&a0);
+    _DDL_MatchmakeSession(nn::nex::_DDL_MatchmakeSession const&a0);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_MatchmakeSession, 328);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkc, 12);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk20, 32);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk22, 34);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk24, 36);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk28, 40);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk2c, 44);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk30, 48);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk34, 52);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk40, 64);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk41, 65);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk50, 80);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk58, 88);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk60, 96);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk61, 97);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk64, 100);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk68, 104);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk70, 112);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk78, 120);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk80, 128);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk81, 129);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk84, 132);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk88, 136);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk90, 144);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk98, 152);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unka0, 160);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unka4, 164);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unka5, 165);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unka8, 168);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkc4, 196);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkd1, 209);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unke0, 224);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unke8, 232);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk100, 256);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk110, 272);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk118, 280);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk120, 288);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk124, 292);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk125, 293);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk126, 294);
-OFFSET_ASSERT(nn_nex__DDL_MatchmakeSession, m_unk140, 320);
+SIZE_ASSERT(nn::nex::_DDL_MatchmakeSession, 328);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isInitialized, 8);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_matchmakeType, 12);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pAttributes, 16);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pCursor, 24);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_minimumParticipants, 32);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_maximumParticipants, 34);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_participationPolicy, 36);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_policyArgument, 40);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_flags, 44);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_state, 48);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk34, 52);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_description, 56);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isLocal, 64);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk41, 65);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pDescriptionData, 80);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_capacity, 88);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isOpen, 96);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk61, 97);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_matchmakeSystemType, 100);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pIds, 104);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pIdsEnd, 112);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pIdsCapacityEnd, 120);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isListed, 128);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk81, 129);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_participantCount, 132);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pData, 136);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pDataEnd, 144);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pDataCapacityEnd, 152);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_sessionVersion, 160);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isRunning, 164);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unka5, 165);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pBlob, 168);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pBlobEnd, 176);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pBlobCapacityEnd, 184);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_gatheringType, 192);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unkc4, 196);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_matchmakeParam, 200);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isRegistered, 208);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unkd1, 209);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pTreeRoot, 216);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pTreeHead, 224);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_treeSize, 232);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unkf0, 240);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_name, 248);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_nameInline, 256);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk101, 257);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pNameData, 272);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_nameCapacity, 280);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_slotCount, 288);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isJoinable, 292);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_isReserved, 293);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk126, 294);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_extraStr, 296);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_extraInline, 304);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_unk131, 305);
+OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, m_pExtraText, 320);

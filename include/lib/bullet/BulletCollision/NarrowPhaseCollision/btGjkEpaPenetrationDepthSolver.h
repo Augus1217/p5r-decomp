@@ -3,376 +3,404 @@
 #include "types.h"
 #include "forward.h"
 
-struct btGjkEpaPenetrationDepthSolver
+class btGjkEpaPenetrationDepthSolver
 {
+public:
     // layout unknown: no IDB struct
-    static s64 calcPenDepth(btVoronoiSimplexSolver&a0, btConvexShape const*a1, btConvexShape const*a2, btTransform const&a3, btTransform const&a4, btVector3&a5, btVector3&a6, btVector3&a7, btIDebugDraw*a8, btStackAlloc*a9);
+    static s64 calcPenDepth(btVoronoiSimplexSolver &a0, btConvexShape const*a1, btConvexShape const*a2, btTransform const&a3, btTransform const&a4, btVector3 &a5, btVector3 &a6, btVector3 &a7, btIDebugDraw *a8, btStackAlloc *a9);
     ~btGjkEpaPenetrationDepthSolver();
 };
 
-struct bulletBasisRows_tag
+/// Size 0x40.
+typedef struct bulletBasisRows_tag
 {
-    u8 unk0[4];
-    f32 rowAx;
-    f32 rowAy;
-    u8 unkc[4];
-    f32 rowBx;
-    f32 rowBy;
-    f32 rowBz;
-    u8 unk1c[4];
-    f32 rowCx;
-    f32 rowCy;
-    f32 rowCz;
-    u8 unk2c[4];
-    f32 rowDx;
-    f32 rowDy;
-    f32 rowDz;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(bulletBasisRows_tag, 64);
-OFFSET_ASSERT(bulletBasisRows_tag, unk0, 0);
-OFFSET_ASSERT(bulletBasisRows_tag, rowAx, 4);
-OFFSET_ASSERT(bulletBasisRows_tag, rowAy, 8);
-OFFSET_ASSERT(bulletBasisRows_tag, unkc, 12);
-OFFSET_ASSERT(bulletBasisRows_tag, rowBx, 16);
-OFFSET_ASSERT(bulletBasisRows_tag, rowBy, 20);
-OFFSET_ASSERT(bulletBasisRows_tag, rowBz, 24);
-OFFSET_ASSERT(bulletBasisRows_tag, unk1c, 28);
-OFFSET_ASSERT(bulletBasisRows_tag, rowCx, 32);
-OFFSET_ASSERT(bulletBasisRows_tag, rowCy, 36);
-OFFSET_ASSERT(bulletBasisRows_tag, rowCz, 40);
-OFFSET_ASSERT(bulletBasisRows_tag, unk2c, 44);
-OFFSET_ASSERT(bulletBasisRows_tag, rowDx, 48);
-OFFSET_ASSERT(bulletBasisRows_tag, rowDy, 52);
-OFFSET_ASSERT(bulletBasisRows_tag, rowDz, 56);
-OFFSET_ASSERT(bulletBasisRows_tag, unk3c, 60);
+    f32 rowAz; ///< 0x0
+    f32 rowAx; ///< 0x4
+    f32 rowAy; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 rowBx; ///< 0x10
+    f32 rowBy; ///< 0x14
+    f32 rowBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 rowCx; ///< 0x20
+    f32 rowCy; ///< 0x24
+    f32 rowCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 rowDx; ///< 0x30
+    f32 rowDy; ///< 0x34
+    f32 rowDz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} bulletBasisRows;
+SIZE_ASSERT(bulletBasisRows, 64);
+OFFSET_ASSERT(bulletBasisRows, rowAz, 0);
+OFFSET_ASSERT(bulletBasisRows, rowAx, 4);
+OFFSET_ASSERT(bulletBasisRows, rowAy, 8);
+OFFSET_ASSERT(bulletBasisRows, unkc, 12);
+OFFSET_ASSERT(bulletBasisRows, rowBx, 16);
+OFFSET_ASSERT(bulletBasisRows, rowBy, 20);
+OFFSET_ASSERT(bulletBasisRows, rowBz, 24);
+OFFSET_ASSERT(bulletBasisRows, unk1c, 28);
+OFFSET_ASSERT(bulletBasisRows, rowCx, 32);
+OFFSET_ASSERT(bulletBasisRows, rowCy, 36);
+OFFSET_ASSERT(bulletBasisRows, rowCz, 40);
+OFFSET_ASSERT(bulletBasisRows, unk2c, 44);
+OFFSET_ASSERT(bulletBasisRows, rowDx, 48);
+OFFSET_ASSERT(bulletBasisRows, rowDy, 52);
+OFFSET_ASSERT(bulletBasisRows, rowDz, 56);
+OFFSET_ASSERT(bulletBasisRows, unk3c, 60);
 
-struct bulletContextSlot_tag
+/// Size 0x1C8.
+typedef struct bulletContextSlot_tag
 {
-    u8 unk0[448];
-    s64 pPoints;
-};
-SIZE_ASSERT(bulletContextSlot_tag, 456);
-OFFSET_ASSERT(bulletContextSlot_tag, unk0, 0);
-OFFSET_ASSERT(bulletContextSlot_tag, pPoints, 448);
+    u8 unk0[440]; ///< 0x0
+    s64 pCache; ///< 0x1B8
+    s64 pPoints; ///< 0x1C0
+} bulletContextSlot;
+SIZE_ASSERT(bulletContextSlot, 456);
+OFFSET_ASSERT(bulletContextSlot, unk0, 0);
+OFFSET_ASSERT(bulletContextSlot, pCache, 440);
+OFFSET_ASSERT(bulletContextSlot, pPoints, 448);
 
-struct bulletHullPlane_tag
+/// Size 0x20.
+typedef struct bulletHullPlane_tag
 {
-    f32 normalX;
-    f32 normalY;
-    f32 normalZ;
-    s32 kind;
-    f32 pointX;
-    f32 pointY;
-    f32 pointZ;
-    s32 flags;
-};
-SIZE_ASSERT(bulletHullPlane_tag, 32);
-OFFSET_ASSERT(bulletHullPlane_tag, normalX, 0);
-OFFSET_ASSERT(bulletHullPlane_tag, normalY, 4);
-OFFSET_ASSERT(bulletHullPlane_tag, normalZ, 8);
-OFFSET_ASSERT(bulletHullPlane_tag, kind, 12);
-OFFSET_ASSERT(bulletHullPlane_tag, pointX, 16);
-OFFSET_ASSERT(bulletHullPlane_tag, pointY, 20);
-OFFSET_ASSERT(bulletHullPlane_tag, pointZ, 24);
-OFFSET_ASSERT(bulletHullPlane_tag, flags, 28);
+    f32 normalX; ///< 0x0
+    f32 normalY; ///< 0x4
+    f32 normalZ; ///< 0x8
+    s32 kind; ///< 0xC
+    f32 pointX; ///< 0x10
+    f32 pointY; ///< 0x14
+    f32 pointZ; ///< 0x18
+    s32 flags; ///< 0x1C
+} bulletHullPlane;
+SIZE_ASSERT(bulletHullPlane, 32);
+OFFSET_ASSERT(bulletHullPlane, normalX, 0);
+OFFSET_ASSERT(bulletHullPlane, normalY, 4);
+OFFSET_ASSERT(bulletHullPlane, normalZ, 8);
+OFFSET_ASSERT(bulletHullPlane, kind, 12);
+OFFSET_ASSERT(bulletHullPlane, pointX, 16);
+OFFSET_ASSERT(bulletHullPlane, pointY, 20);
+OFFSET_ASSERT(bulletHullPlane, pointZ, 24);
+OFFSET_ASSERT(bulletHullPlane, flags, 28);
 
-struct bulletHullState_tag
+/// Size 0x90.
+typedef struct bulletHullState_tag
 {
-    u8 unk0[128];
-    s64 pName;
-    s64 pData;
-};
-SIZE_ASSERT(bulletHullState_tag, 144);
-OFFSET_ASSERT(bulletHullState_tag, unk0, 0);
-OFFSET_ASSERT(bulletHullState_tag, pName, 128);
-OFFSET_ASSERT(bulletHullState_tag, pData, 136);
+    s64 pBase; ///< 0x0
+    u8 unk8[120]; ///< 0x8
+    s64 pName; ///< 0x80
+    s64 pData; ///< 0x88
+} bulletHullState;
+SIZE_ASSERT(bulletHullState, 144);
+OFFSET_ASSERT(bulletHullState, pBase, 0);
+OFFSET_ASSERT(bulletHullState, unk8, 8);
+OFFSET_ASSERT(bulletHullState, pName, 128);
+OFFSET_ASSERT(bulletHullState, pData, 136);
 
-struct bulletIndexVector_tag
+/// Size 0x10.
+typedef struct bulletIndexVector_tag
 {
-    s32 weightA;
-    s32 weightB;
-    s32 weightC;
-    s32 weightD;
-};
-SIZE_ASSERT(bulletIndexVector_tag, 16);
-OFFSET_ASSERT(bulletIndexVector_tag, weightA, 0);
-OFFSET_ASSERT(bulletIndexVector_tag, weightB, 4);
-OFFSET_ASSERT(bulletIndexVector_tag, weightC, 8);
-OFFSET_ASSERT(bulletIndexVector_tag, weightD, 12);
+    s32 weightA; ///< 0x0
+    s32 weightB; ///< 0x4
+    s32 weightC; ///< 0x8
+    s32 weightD; ///< 0xC
+} bulletIndexVector;
+SIZE_ASSERT(bulletIndexVector, 16);
+OFFSET_ASSERT(bulletIndexVector, weightA, 0);
+OFFSET_ASSERT(bulletIndexVector, weightB, 4);
+OFFSET_ASSERT(bulletIndexVector, weightC, 8);
+OFFSET_ASSERT(bulletIndexVector, weightD, 12);
 
-struct bulletPenDepthOut_tag
+/// Size 0x10.
+typedef struct bulletPenDepthOut_tag
 {
-    u8 unk0[8];
-    s64 penDepth;
-};
-SIZE_ASSERT(bulletPenDepthOut_tag, 16);
-OFFSET_ASSERT(bulletPenDepthOut_tag, unk0, 0);
-OFFSET_ASSERT(bulletPenDepthOut_tag, penDepth, 8);
+    s64 penId; ///< 0x0
+    s64 penDepth; ///< 0x8
+} bulletPenDepthOut;
+SIZE_ASSERT(bulletPenDepthOut, 16);
+OFFSET_ASSERT(bulletPenDepthOut, penId, 0);
+OFFSET_ASSERT(bulletPenDepthOut, penDepth, 8);
 
-struct bulletPenNormalOut_tag
+/// Size 0x10.
+typedef struct bulletPenNormalOut_tag
 {
-    u8 unk0[8];
-    s64 penNormal;
-};
-SIZE_ASSERT(bulletPenNormalOut_tag, 16);
-OFFSET_ASSERT(bulletPenNormalOut_tag, unk0, 0);
-OFFSET_ASSERT(bulletPenNormalOut_tag, penNormal, 8);
+    s64 penId; ///< 0x0
+    s64 penNormal; ///< 0x8
+} bulletPenNormalOut;
+SIZE_ASSERT(bulletPenNormalOut, 16);
+OFFSET_ASSERT(bulletPenNormalOut, penId, 0);
+OFFSET_ASSERT(bulletPenNormalOut, penNormal, 8);
 
-struct bulletPenPointOut_tag
+/// Size 0x10.
+typedef struct bulletPenPointOut_tag
 {
-    u8 unk0[8];
-    s64 penPoint;
-};
-SIZE_ASSERT(bulletPenPointOut_tag, 16);
-OFFSET_ASSERT(bulletPenPointOut_tag, unk0, 0);
-OFFSET_ASSERT(bulletPenPointOut_tag, penPoint, 8);
+    s64 penId; ///< 0x0
+    s64 penPoint; ///< 0x8
+} bulletPenPointOut;
+SIZE_ASSERT(bulletPenPointOut, 16);
+OFFSET_ASSERT(bulletPenPointOut, penId, 0);
+OFFSET_ASSERT(bulletPenPointOut, penPoint, 8);
 
-struct bulletSnapshotTail_tag
+/// Size 0x10.
+typedef struct bulletSnapshotTail_tag
 {
-    u8 unk0[8];
-    s64 tailData;
-};
-SIZE_ASSERT(bulletSnapshotTail_tag, 16);
-OFFSET_ASSERT(bulletSnapshotTail_tag, unk0, 0);
-OFFSET_ASSERT(bulletSnapshotTail_tag, tailData, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 tailData; ///< 0x8
+} bulletSnapshotTail;
+SIZE_ASSERT(bulletSnapshotTail, 16);
+OFFSET_ASSERT(bulletSnapshotTail, unk0, 0);
+OFFSET_ASSERT(bulletSnapshotTail, tailData, 8);
 
-struct bulletStateSnapshot_tag
+/// Size 0x90.
+typedef struct bulletStateSnapshot_tag
 {
-    u8 unk0[8];
-    s64 pBody;
-    s64 vecA;
-    s64 vecB;
-    s64 vecC;
-    s64 vecD;
-    s64 vecE;
-    s64 vecF;
-    s64 vecG;
-    s64 vecH;
-    s64 vecI;
-    s64 vecJ;
-    s64 vecK;
-    s64 vecL;
-    s64 vecM;
-    s64 vecN;
-    s64 pSupport;
-    s64 vtableOffset;
-};
-SIZE_ASSERT(bulletStateSnapshot_tag, 144);
-OFFSET_ASSERT(bulletStateSnapshot_tag, unk0, 0);
-OFFSET_ASSERT(bulletStateSnapshot_tag, pBody, 8);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecA, 16);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecB, 24);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecC, 32);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecD, 40);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecE, 48);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecF, 56);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecG, 64);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecH, 72);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecI, 80);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecJ, 88);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecK, 96);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecL, 104);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecM, 112);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vecN, 120);
-OFFSET_ASSERT(bulletStateSnapshot_tag, pSupport, 128);
-OFFSET_ASSERT(bulletStateSnapshot_tag, vtableOffset, 136);
+    s64 pCtx; ///< 0x0
+    s64 pBody; ///< 0x8
+    s64 vecA; ///< 0x10
+    s64 vecB; ///< 0x18
+    s64 vecC; ///< 0x20
+    s64 vecD; ///< 0x28
+    s64 vecE; ///< 0x30
+    s64 vecF; ///< 0x38
+    s64 vecG; ///< 0x40
+    s64 vecH; ///< 0x48
+    s64 vecI; ///< 0x50
+    s64 vecJ; ///< 0x58
+    s64 vecK; ///< 0x60
+    s64 vecL; ///< 0x68
+    s64 vecM; ///< 0x70
+    s64 vecN; ///< 0x78
+    s64 pSupport; ///< 0x80
+    s64 vtableOffset; ///< 0x88
+} bulletStateSnapshot;
+SIZE_ASSERT(bulletStateSnapshot, 144);
+OFFSET_ASSERT(bulletStateSnapshot, pCtx, 0);
+OFFSET_ASSERT(bulletStateSnapshot, pBody, 8);
+OFFSET_ASSERT(bulletStateSnapshot, vecA, 16);
+OFFSET_ASSERT(bulletStateSnapshot, vecB, 24);
+OFFSET_ASSERT(bulletStateSnapshot, vecC, 32);
+OFFSET_ASSERT(bulletStateSnapshot, vecD, 40);
+OFFSET_ASSERT(bulletStateSnapshot, vecE, 48);
+OFFSET_ASSERT(bulletStateSnapshot, vecF, 56);
+OFFSET_ASSERT(bulletStateSnapshot, vecG, 64);
+OFFSET_ASSERT(bulletStateSnapshot, vecH, 72);
+OFFSET_ASSERT(bulletStateSnapshot, vecI, 80);
+OFFSET_ASSERT(bulletStateSnapshot, vecJ, 88);
+OFFSET_ASSERT(bulletStateSnapshot, vecK, 96);
+OFFSET_ASSERT(bulletStateSnapshot, vecL, 104);
+OFFSET_ASSERT(bulletStateSnapshot, vecM, 112);
+OFFSET_ASSERT(bulletStateSnapshot, vecN, 120);
+OFFSET_ASSERT(bulletStateSnapshot, pSupport, 128);
+OFFSET_ASSERT(bulletStateSnapshot, vtableOffset, 136);
 
-struct bulletVectorOut_tag
+/// Size 0x10.
+typedef struct bulletVectorOut_tag
 {
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 unkc[4];
-};
-SIZE_ASSERT(bulletVectorOut_tag, 16);
-OFFSET_ASSERT(bulletVectorOut_tag, x, 0);
-OFFSET_ASSERT(bulletVectorOut_tag, y, 4);
-OFFSET_ASSERT(bulletVectorOut_tag, z, 8);
-OFFSET_ASSERT(bulletVectorOut_tag, unkc, 12);
+    s32 x; ///< 0x0
+    s32 y; ///< 0x4
+    s32 z; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} bulletVectorOut;
+SIZE_ASSERT(bulletVectorOut, 16);
+OFFSET_ASSERT(bulletVectorOut, x, 0);
+OFFSET_ASSERT(bulletVectorOut, y, 4);
+OFFSET_ASSERT(bulletVectorOut, z, 8);
+OFFSET_ASSERT(bulletVectorOut, unkc, 12);
 
-struct gameBulletIndexStack_tag
+/// Size 0x1C8.
+typedef struct gameBulletIndexStack_tag
 {
-    u8 unk0[440];
-    s32 top;
-    u8 unk1bc[4];
-    s64 pData;
-};
-SIZE_ASSERT(gameBulletIndexStack_tag, 456);
-OFFSET_ASSERT(gameBulletIndexStack_tag, unk0, 0);
-OFFSET_ASSERT(gameBulletIndexStack_tag, top, 440);
-OFFSET_ASSERT(gameBulletIndexStack_tag, unk1bc, 444);
-OFFSET_ASSERT(gameBulletIndexStack_tag, pData, 448);
+    u8 unk0[440]; ///< 0x0
+    s32 top; ///< 0x1B8
+    u8 unk1bc[4]; ///< 0x1BC
+    s64 pData; ///< 0x1C0
+} gameBulletIndexStack;
+SIZE_ASSERT(gameBulletIndexStack, 456);
+OFFSET_ASSERT(gameBulletIndexStack, unk0, 0);
+OFFSET_ASSERT(gameBulletIndexStack, top, 440);
+OFFSET_ASSERT(gameBulletIndexStack, unk1bc, 444);
+OFFSET_ASSERT(gameBulletIndexStack, pData, 448);
 
-struct gameBulletNodePool_tag
+/// Size 0x3880.
+typedef struct gameBulletNodePool_tag
 {
-    s32 state;
-    u8 unk4[14428];
-    s64 pFreeHead;
-    s32 freeNum;
-    u8 unk386c[4];
-    s64 pBusyHead;
-    s32 busyNum;
-    u8 unk387c[4];
-};
-SIZE_ASSERT(gameBulletNodePool_tag, 14464);
-OFFSET_ASSERT(gameBulletNodePool_tag, state, 0);
-OFFSET_ASSERT(gameBulletNodePool_tag, unk4, 4);
-OFFSET_ASSERT(gameBulletNodePool_tag, pFreeHead, 14432);
-OFFSET_ASSERT(gameBulletNodePool_tag, freeNum, 14440);
-OFFSET_ASSERT(gameBulletNodePool_tag, unk386c, 14444);
-OFFSET_ASSERT(gameBulletNodePool_tag, pBusyHead, 14448);
-OFFSET_ASSERT(gameBulletNodePool_tag, busyNum, 14456);
-OFFSET_ASSERT(gameBulletNodePool_tag, unk387c, 14460);
+    s32 state; ///< 0x0
+    u8 unk4[14428]; ///< 0x4
+    s64 pFreeHead; ///< 0x3860
+    s32 freeNum; ///< 0x3868
+    u8 unk386c[4]; ///< 0x386C
+    s64 pBusyHead; ///< 0x3870
+    s32 busyNum; ///< 0x3878
+    u8 unk387c[4]; ///< 0x387C
+} gameBulletNodePool;
+SIZE_ASSERT(gameBulletNodePool, 14464);
+OFFSET_ASSERT(gameBulletNodePool, state, 0);
+OFFSET_ASSERT(gameBulletNodePool, unk4, 4);
+OFFSET_ASSERT(gameBulletNodePool, pFreeHead, 14432);
+OFFSET_ASSERT(gameBulletNodePool, freeNum, 14440);
+OFFSET_ASSERT(gameBulletNodePool, unk386c, 14444);
+OFFSET_ASSERT(gameBulletNodePool, pBusyHead, 14448);
+OFFSET_ASSERT(gameBulletNodePool, busyNum, 14456);
+OFFSET_ASSERT(gameBulletNodePool, unk387c, 14460);
 
-struct gameBulletNode_tag
+/// Size 0x60.
+typedef struct gameBulletNode_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unkc[4];
-    f32 dist;
-    u8 unk14[52];
-    s64 pPrev;
-    s64 pNext;
-    u8 unk58[3];
-    u8 pairId;
-    u8 unk5c[4];
-};
-SIZE_ASSERT(gameBulletNode_tag, 96);
-OFFSET_ASSERT(gameBulletNode_tag, posX, 0);
-OFFSET_ASSERT(gameBulletNode_tag, posY, 4);
-OFFSET_ASSERT(gameBulletNode_tag, posZ, 8);
-OFFSET_ASSERT(gameBulletNode_tag, unkc, 12);
-OFFSET_ASSERT(gameBulletNode_tag, dist, 16);
-OFFSET_ASSERT(gameBulletNode_tag, unk14, 20);
-OFFSET_ASSERT(gameBulletNode_tag, pPrev, 72);
-OFFSET_ASSERT(gameBulletNode_tag, pNext, 80);
-OFFSET_ASSERT(gameBulletNode_tag, unk58, 88);
-OFFSET_ASSERT(gameBulletNode_tag, pairId, 91);
-OFFSET_ASSERT(gameBulletNode_tag, unk5c, 92);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 dist; ///< 0x10
+    u8 unk14[52]; ///< 0x14
+    s64 pPrev; ///< 0x48
+    s64 pNext; ///< 0x50
+    u8 unk58[3]; ///< 0x58
+    u8 pairId; ///< 0x5B
+    u8 unk5c[4]; ///< 0x5C
+} gameBulletNode;
+SIZE_ASSERT(gameBulletNode, 96);
+OFFSET_ASSERT(gameBulletNode, posX, 0);
+OFFSET_ASSERT(gameBulletNode, posY, 4);
+OFFSET_ASSERT(gameBulletNode, posZ, 8);
+OFFSET_ASSERT(gameBulletNode, unkc, 12);
+OFFSET_ASSERT(gameBulletNode, dist, 16);
+OFFSET_ASSERT(gameBulletNode, unk14, 20);
+OFFSET_ASSERT(gameBulletNode, pPrev, 72);
+OFFSET_ASSERT(gameBulletNode, pNext, 80);
+OFFSET_ASSERT(gameBulletNode, unk58, 88);
+OFFSET_ASSERT(gameBulletNode, pairId, 91);
+OFFSET_ASSERT(gameBulletNode, unk5c, 92);
 
-struct gameBulletPairPool_tag
+/// Size 0x3880.
+typedef struct gameBulletPairPool_tag
 {
-    u8 unk0[14432];
-    s64 pFreeHead;
-    s32 freeNum;
-    u8 unk386c[4];
-    s64 pBusyHead;
-    s32 busyNum;
-    u8 unk387c[4];
-};
-SIZE_ASSERT(gameBulletPairPool_tag, 14464);
-OFFSET_ASSERT(gameBulletPairPool_tag, unk0, 0);
-OFFSET_ASSERT(gameBulletPairPool_tag, pFreeHead, 14432);
-OFFSET_ASSERT(gameBulletPairPool_tag, freeNum, 14440);
-OFFSET_ASSERT(gameBulletPairPool_tag, unk386c, 14444);
-OFFSET_ASSERT(gameBulletPairPool_tag, pBusyHead, 14448);
-OFFSET_ASSERT(gameBulletPairPool_tag, busyNum, 14456);
-OFFSET_ASSERT(gameBulletPairPool_tag, unk387c, 14460);
+    u8 unk0[14432]; ///< 0x0
+    s64 pFreeHead; ///< 0x3860
+    s32 freeNum; ///< 0x3868
+    u8 unk386c[4]; ///< 0x386C
+    s64 pBusyHead; ///< 0x3870
+    s32 busyNum; ///< 0x3878
+    u8 unk387c[4]; ///< 0x387C
+} gameBulletPairPool;
+SIZE_ASSERT(gameBulletPairPool, 14464);
+OFFSET_ASSERT(gameBulletPairPool, unk0, 0);
+OFFSET_ASSERT(gameBulletPairPool, pFreeHead, 14432);
+OFFSET_ASSERT(gameBulletPairPool, freeNum, 14440);
+OFFSET_ASSERT(gameBulletPairPool, unk386c, 14444);
+OFFSET_ASSERT(gameBulletPairPool, pBusyHead, 14448);
+OFFSET_ASSERT(gameBulletPairPool, busyNum, 14456);
+OFFSET_ASSERT(gameBulletPairPool, unk387c, 14460);
 
-struct gameBulletPoint_tag
+/// Size 0x20.
+typedef struct gameBulletPoint_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-};
-SIZE_ASSERT(gameBulletPoint_tag, 32);
-OFFSET_ASSERT(gameBulletPoint_tag, unk0, 0);
-OFFSET_ASSERT(gameBulletPoint_tag, posX, 16);
-OFFSET_ASSERT(gameBulletPoint_tag, posY, 20);
-OFFSET_ASSERT(gameBulletPoint_tag, posZ, 24);
-OFFSET_ASSERT(gameBulletPoint_tag, unk1c, 28);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} gameBulletPoint;
+SIZE_ASSERT(gameBulletPoint, 32);
+OFFSET_ASSERT(gameBulletPoint, unk0, 0);
+OFFSET_ASSERT(gameBulletPoint, posX, 16);
+OFFSET_ASSERT(gameBulletPoint, posY, 20);
+OFFSET_ASSERT(gameBulletPoint, posZ, 24);
+OFFSET_ASSERT(gameBulletPoint, unk1c, 28);
 
-struct gameBulletStepState_tag
+/// Size 0x90.
+typedef struct gameBulletStepState_tag
 {
-    u8 unk0[8];
-    s64 pBuf;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    f32 accX;
-    f32 accY;
-    f32 accZ;
-    u8 unk2c[4];
-    f32 velX;
-    f32 velY;
-    f32 velZ;
-    u8 unk3c[4];
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    u8 unk4c[36];
-    f32 scale;
-    u8 unk74[12];
-    s64 pOut;
-    s64 size;
-};
-SIZE_ASSERT(gameBulletStepState_tag, 144);
-OFFSET_ASSERT(gameBulletStepState_tag, unk0, 0);
-OFFSET_ASSERT(gameBulletStepState_tag, pBuf, 8);
-OFFSET_ASSERT(gameBulletStepState_tag, posX, 16);
-OFFSET_ASSERT(gameBulletStepState_tag, posY, 20);
-OFFSET_ASSERT(gameBulletStepState_tag, posZ, 24);
-OFFSET_ASSERT(gameBulletStepState_tag, unk1c, 28);
-OFFSET_ASSERT(gameBulletStepState_tag, accX, 32);
-OFFSET_ASSERT(gameBulletStepState_tag, accY, 36);
-OFFSET_ASSERT(gameBulletStepState_tag, accZ, 40);
-OFFSET_ASSERT(gameBulletStepState_tag, unk2c, 44);
-OFFSET_ASSERT(gameBulletStepState_tag, velX, 48);
-OFFSET_ASSERT(gameBulletStepState_tag, velY, 52);
-OFFSET_ASSERT(gameBulletStepState_tag, velZ, 56);
-OFFSET_ASSERT(gameBulletStepState_tag, unk3c, 60);
-OFFSET_ASSERT(gameBulletStepState_tag, rotX, 64);
-OFFSET_ASSERT(gameBulletStepState_tag, rotY, 68);
-OFFSET_ASSERT(gameBulletStepState_tag, rotZ, 72);
-OFFSET_ASSERT(gameBulletStepState_tag, unk4c, 76);
-OFFSET_ASSERT(gameBulletStepState_tag, scale, 112);
-OFFSET_ASSERT(gameBulletStepState_tag, unk74, 116);
-OFFSET_ASSERT(gameBulletStepState_tag, pOut, 128);
-OFFSET_ASSERT(gameBulletStepState_tag, size, 136);
+    u8 unk0[8]; ///< 0x0
+    s64 pBuf; ///< 0x8
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 accX; ///< 0x20
+    f32 accY; ///< 0x24
+    f32 accZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 velX; ///< 0x30
+    f32 velY; ///< 0x34
+    f32 velZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 rotX; ///< 0x40
+    f32 rotY; ///< 0x44
+    f32 rotZ; ///< 0x48
+    u8 unk4c[36]; ///< 0x4C
+    f32 scale; ///< 0x70
+    u8 unk74[12]; ///< 0x74
+    s64 pOut; ///< 0x80
+    s64 size; ///< 0x88
+} gameBulletStepState;
+SIZE_ASSERT(gameBulletStepState, 144);
+OFFSET_ASSERT(gameBulletStepState, unk0, 0);
+OFFSET_ASSERT(gameBulletStepState, pBuf, 8);
+OFFSET_ASSERT(gameBulletStepState, posX, 16);
+OFFSET_ASSERT(gameBulletStepState, posY, 20);
+OFFSET_ASSERT(gameBulletStepState, posZ, 24);
+OFFSET_ASSERT(gameBulletStepState, unk1c, 28);
+OFFSET_ASSERT(gameBulletStepState, accX, 32);
+OFFSET_ASSERT(gameBulletStepState, accY, 36);
+OFFSET_ASSERT(gameBulletStepState, accZ, 40);
+OFFSET_ASSERT(gameBulletStepState, unk2c, 44);
+OFFSET_ASSERT(gameBulletStepState, velX, 48);
+OFFSET_ASSERT(gameBulletStepState, velY, 52);
+OFFSET_ASSERT(gameBulletStepState, velZ, 56);
+OFFSET_ASSERT(gameBulletStepState, unk3c, 60);
+OFFSET_ASSERT(gameBulletStepState, rotX, 64);
+OFFSET_ASSERT(gameBulletStepState, rotY, 68);
+OFFSET_ASSERT(gameBulletStepState, rotZ, 72);
+OFFSET_ASSERT(gameBulletStepState, unk4c, 76);
+OFFSET_ASSERT(gameBulletStepState, scale, 112);
+OFFSET_ASSERT(gameBulletStepState, unk74, 116);
+OFFSET_ASSERT(gameBulletStepState, pOut, 128);
+OFFSET_ASSERT(gameBulletStepState, size, 136);
 
-struct gameVec3Ref_tag
+/// Size 0x10.
+typedef struct gameVec3Ref_tag
 {
-    u8 unk0[4];
-    f32 x;
-    f32 y;
-    u8 unkc[4];
-};
-SIZE_ASSERT(gameVec3Ref_tag, 16);
-OFFSET_ASSERT(gameVec3Ref_tag, unk0, 0);
-OFFSET_ASSERT(gameVec3Ref_tag, x, 4);
-OFFSET_ASSERT(gameVec3Ref_tag, y, 8);
-OFFSET_ASSERT(gameVec3Ref_tag, unkc, 12);
+    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x4
+    f32 y; ///< 0x8
+    s32 z; ///< 0xC
+} gameVec3Ref;
+SIZE_ASSERT(gameVec3Ref, 16);
+OFFSET_ASSERT(gameVec3Ref, unk0, 0);
+OFFSET_ASSERT(gameVec3Ref, x, 4);
+OFFSET_ASSERT(gameVec3Ref, y, 8);
+OFFSET_ASSERT(gameVec3Ref, z, 12);
 
-struct needleInputLayoutParams_tag
+/// Size 0x28.
+typedef struct needleInputLayoutParams_tag
 {
-    u8 unk0[8];
-    s64 pSource;
-    u8 unk10[16];
-    s32 pData;
-    u8 unk24[4];
-};
-SIZE_ASSERT(needleInputLayoutParams_tag, 40);
-OFFSET_ASSERT(needleInputLayoutParams_tag, unk0, 0);
-OFFSET_ASSERT(needleInputLayoutParams_tag, pSource, 8);
-OFFSET_ASSERT(needleInputLayoutParams_tag, unk10, 16);
-OFFSET_ASSERT(needleInputLayoutParams_tag, pData, 32);
-OFFSET_ASSERT(needleInputLayoutParams_tag, unk24, 36);
+    s64 pOut; ///< 0x0
+    s64 pSource; ///< 0x8
+    u32 num; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pInfo; ///< 0x18
+    s32 pData; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} needleInputLayoutParams;
+SIZE_ASSERT(needleInputLayoutParams, 40);
+OFFSET_ASSERT(needleInputLayoutParams, pOut, 0);
+OFFSET_ASSERT(needleInputLayoutParams, pSource, 8);
+OFFSET_ASSERT(needleInputLayoutParams, num, 16);
+OFFSET_ASSERT(needleInputLayoutParams, unk14, 20);
+OFFSET_ASSERT(needleInputLayoutParams, pInfo, 24);
+OFFSET_ASSERT(needleInputLayoutParams, pData, 32);
+OFFSET_ASSERT(needleInputLayoutParams, unk24, 36);
 
 extern "C" {
-s64 bulletGjkEpaSupportSolve(s64 ctx, bulletBasisRows_tag *shapeA, s64 unused1, bulletBasisRows_tag *shapeB, u64 *solver, s64 out);
-s64 bulletSimplexSolve(s64 work, bulletStateSnapshot_tag *snapshot, bulletSnapshotTail_tag *tail);
-s64 bulletGjkEpaPenDepthSolve(s64 ctx, bulletBasisRows_tag *shapeA, s64 unused1, bulletBasisRows_tag *shapeB, gameVec3Ref_tag *dir, s64 out, char flag);
-s64 bulletContextSlotSolve(s32 *result, bulletContextSlot_tag *slot, gameVec3Ref_tag *dir);
-long double bulletTriangleClosestPoint(gameVec3Ref_tag *a, gameVec3Ref_tag *b, gameVec3Ref_tag *c, bulletVectorOut_tag *out, u32 *face, long double point, long double dist);
-long double bulletTetrahedronClosestPoint(gameVec3Ref_tag *p0, gameVec3Ref_tag *p1, gameVec3Ref_tag *p2, gameVec3Ref_tag *p3, bulletIndexVector_tag *weights, u32 *face, long double point, long double dist);
-f32 bulletHullPlaneSupport(bulletHullState_tag *hull, gameVec3Ref_tag *dir, bulletHullPlane_tag *plane);
-long double bulletHullSupportValue(gameBulletStepState_tag *state, gameVec3Ref_tag *dir);
-s64 bulletIndexStackTraverse(gameBulletIndexStack_tag *stack);
-s64 bulletNodePoolActivate(gameBulletNodePool_tag *pool, gameBulletPoint_tag *p0, gameBulletPoint_tag *p1, gameBulletPoint_tag *p2, char keepNegative);
-s64 bulletPairPoolCollide(gameBulletPairPool_tag *pool, s64 pairId, gameBulletPoint_tag *a, gameBulletNode_tag *node, u32 index, needleInputLayoutParams_tag *out);
+s64 bulletGjkEpaSupportSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, u64 *solver, s64 out);
+s64 bulletSimplexSolve(s64 work, bulletStateSnapshot *snapshot, bulletSnapshotTail *tail);
+s64 bulletGjkEpaPenDepthSolve(s64 ctx, bulletBasisRows *shapeA, s64 unused1, bulletBasisRows *shapeB, gameVec3Ref *dir, s64 out, char flag);
+s64 bulletContextSlotSolve(s32 *result, bulletContextSlot *slot, gameVec3Ref *dir);
+long double bulletTriangleClosestPoint(gameVec3Ref *a, gameVec3Ref *b, gameVec3Ref *c, bulletVectorOut *out, u32 *face, long double point, long double dist);
+long double bulletTetrahedronClosestPoint(gameVec3Ref *p0, gameVec3Ref *p1, gameVec3Ref *p2, gameVec3Ref *p3, bulletIndexVector *weights, u32 *face, long double point, long double dist);
+f32 bulletHullPlaneSupport(bulletHullState *hull, gameVec3Ref *dir, bulletHullPlane *plane);
+long double bulletHullSupportValue(gameBulletStepState *state, gameVec3Ref *dir);
+s64 bulletIndexStackTraverse(gameBulletIndexStack *stack);
+s64 bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
+s64 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
 }

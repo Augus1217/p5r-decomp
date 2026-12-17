@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct WatermarkManager
+class WatermarkManager
 {
+public:
     // layout unknown: no IDB struct
     WatermarkManager();
     s64 GetWatermark(int a0);

@@ -4,21 +4,30 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DynamicGathering
+/// Size 0x68.
+class _DDL_DynamicGathering
 {
-    u8 m_unk0[96];
-    u8 m_unk60;
-    u8 m_unk61[7];
-    ~_DDL_DynamicGathering();
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[48]; ///< 0x8
+    s64 m_name; ///< 0x38
+    u8 m_unk40[32]; ///< 0x40
+    u8 m_isDynamic; ///< 0x60
+    u8 m_unk61[7]; ///< 0x61
+
     s64 Clone() const;
-    nn_nex_String GetGatheringType() const;
-    s64 IsA(nn_nex_String const&a0) const;
-    s64 IsAKindOf(nn_nex_String const&a0) const;
-    s64 StreamIn(nn_nex_Message*a0) const;
-    s64 StreamOut(nn_nex_Message*a0);
+    nn::nex::String GetGatheringType() const;
+    s64 IsA(nn::nex::String const&a0) const;
+    s64 IsAKindOf(nn::nex::String const&a0) const;
+    s64 StreamIn(nn::nex::Message *a0) const;
+    s64 StreamOut(nn::nex::Message *a0);
+    ~_DDL_DynamicGathering();
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DynamicGathering, 104);
-OFFSET_ASSERT(nn_nex__DDL_DynamicGathering, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DynamicGathering, m_unk60, 96);
-OFFSET_ASSERT(nn_nex__DDL_DynamicGathering, m_unk61, 97);
+SIZE_ASSERT(nn::nex::_DDL_DynamicGathering, 104);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_name, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_unk40, 64);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_isDynamic, 96);
+OFFSET_ASSERT(nn::nex::_DDL_DynamicGathering, m_unk61, 97);

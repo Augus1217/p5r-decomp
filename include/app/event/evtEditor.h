@@ -6,12 +6,12 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtTaskCreateFromPath(gfdTask_tag *a0, s64 a1, char a2);
-s64 evtTaskUpdate(gfdTask_tag *a0, f32 a1);
-s64 evtEditorUpdateCameraClipPlaneCore(fldCrossFadeTask_tag *a0);
-gfdTask_tag *evtTaskShutdown(gfdTask_tag *a0);
-gfdTask_tag *evtFileGetTaskEndFlag(gfdTask_tag *result);
-gfdTask_tag *evtTaskRequestStopEvent(gfdTask_tag *result);
+s64 evtTaskCreateFromPath(gfdTask *a0, s64 a1, char a2);
+s64 evtTaskUpdate(gfdTask *a0, f32 a1);
+s64 evtEditorUpdateCameraClipPlaneCore(fldCrossFadeTask *a0);
+gfdTask *evtTaskShutdown(gfdTask *a0);
+gfdTask *evtFileGetTaskEndFlag(gfdTask *result);
+gfdTask *evtTaskRequestStopEvent(gfdTask *result);
 #ifdef __cplusplus
 }
 #endif

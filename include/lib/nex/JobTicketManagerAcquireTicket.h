@@ -5,47 +5,50 @@
 #include "lib/nex/CallContext.h"
 
 namespace nn { namespace nex { 
-struct JobTicketManagerAcquireTicket
+/// Size 0x198.
+class JobTicketManagerAcquireTicket
 {
-    s64 m_unk0;
-    u8 m_unk8[152];
-    s32 m_unka0;
-    u8 m_unka4[4];
-    s64 m_unka8;
-    s64 m_unkb0;
-    s64 m_unkb8;
-    s64 m_unkc0;
-    u8 m_unkc8[20];
-    s32 m_unkdc;
-    u8 m_unke0[112];
-    s64 m_unk150;
-    u8 m_unk158[48];
-    s64 m_unk188;
-    u8 m_unk190[4];
-    u8 m_unk194;
-    u8 m_unk195[3];
-    ~JobTicketManagerAcquireTicket();
-    JobTicketManagerAcquireTicket(unsigned int a0, nn_nex_TicketManager*a1, unsigned long a2, unsigned long a3, nn::nex::SharedPtr<nn_nex_Ticket>*a4);
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[152]; ///< 0x8
+    s32 m_mode; ///< 0xA0
+    u8 m_unka4[4]; ///< 0xA4
+    s64 m_pTicketManager; ///< 0xA8
+    s64 m_request; ///< 0xB0
+    s64 m_pCallback; ///< 0xB8
+    s64 m_pContext; ///< 0xC0
+    u8 m_unkc8[20]; ///< 0xC8
+    s32 m_state; ///< 0xDC
+    u8 m_unke0[112]; ///< 0xE0
+    s64 m_ticketId; ///< 0x150
+    u8 m_unk158[48]; ///< 0x158
+    s64 m_buffer; ///< 0x188
+    u8 m_unk190[4]; ///< 0x190
+    u8 m_isAcquired; ///< 0x194
+    u8 m_unk195[3]; ///< 0x195
+
+    JobTicketManagerAcquireTicket(unsigned int a0, nn::nex::TicketManager *a1, unsigned long a2, unsigned long a3, nn::nex::SharedPtr<nn::nex::Ticket>*a4);
     s64 PrepareCall();
-    s64 CompleteJob(nn_nex_CallContext_State a0);
+    ~JobTicketManagerAcquireTicket();
+    s64 CompleteJob(nn::nex::CallContext::State a0);
     s64 ProcessResponse();
 };
 } }
-SIZE_ASSERT(nn_nex_JobTicketManagerAcquireTicket, 408);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unkdc, 220);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk150, 336);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk158, 344);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk188, 392);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk190, 400);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk194, 404);
-OFFSET_ASSERT(nn_nex_JobTicketManagerAcquireTicket, m_unk195, 405);
+SIZE_ASSERT(nn::nex::JobTicketManagerAcquireTicket, 408);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_mode, 160);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_pTicketManager, 168);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_request, 176);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_pCallback, 184);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_pContext, 192);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unkc8, 200);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_state, 220);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unke0, 224);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_ticketId, 336);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk158, 344);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_buffer, 392);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk190, 400);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_isAcquired, 404);
+OFFSET_ASSERT(nn::nex::JobTicketManagerAcquireTicket, m_unk195, 405);

@@ -4,20 +4,23 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct ThreadVariableRoot
+/// Size 0x18.
+class ThreadVariableRoot
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
+public:
+    s64 m_pVtable; ///< 0x0
+    s64 m_pNext; ///< 0x8
+    s64 m_pPrev; ///< 0x10
+
+    ThreadVariableRoot();
     ~ThreadVariableRoot();
+    u64 GetThreadID();
     s64 ResetValues();
     s64 ClearValue();
     s64 ClearValue(unsigned long a0);
-    ThreadVariableRoot();
-    u64 GetThreadID();
 };
 } }
-SIZE_ASSERT(nn_nex_ThreadVariableRoot, 24);
-OFFSET_ASSERT(nn_nex_ThreadVariableRoot, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_ThreadVariableRoot, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_ThreadVariableRoot, m_unk10, 16);
+SIZE_ASSERT(nn::nex::ThreadVariableRoot, 24);
+OFFSET_ASSERT(nn::nex::ThreadVariableRoot, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::ThreadVariableRoot, m_pNext, 8);
+OFFSET_ASSERT(nn::nex::ThreadVariableRoot, m_pPrev, 16);

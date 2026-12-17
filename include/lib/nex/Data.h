@@ -4,13 +4,16 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Data
+/// Size 0x8.
+class Data
 {
-    s64 m_unk0;
-    ~Data();
+public:
+    s64 m_vtable; ///< 0x0
+
     s64 Destroy();
     Data();
+    ~Data();
 };
 } }
-SIZE_ASSERT(nn_nex_Data, 8);
-OFFSET_ASSERT(nn_nex_Data, m_unk0, 0);
+SIZE_ASSERT(nn::nex::Data, 8);
+OFFSET_ASSERT(nn::nex::Data, m_vtable, 0);

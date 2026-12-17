@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSaveHeroName_fields
+/// Size 0x18.
+class appSaveHeroName
 {
-    s64 m_pBuffer;
-    s32 m_Size;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveHeroName_fields, 16);
-OFFSET_ASSERT(appSaveHeroName_fields, m_pBuffer, 0);
-OFFSET_ASSERT(appSaveHeroName_fields, m_Size, 8);
-OFFSET_ASSERT(appSaveHeroName_fields, m_unk14, 12);
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveHeroName
-{
-    appSaveHeroName_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 Bind(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool Store();
     virtual bool Load();
     virtual bool IsSet();
 };
 SIZE_ASSERT(appSaveHeroName, 24);
-OFFSET_ASSERT(appSaveHeroName, fields, 8);
-
-struct appSaveHeroName_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*Bind)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Store)(void);
-    bool(*Load)(void);
-    bool(*IsSet)(void);
-};
-SIZE_ASSERT(appSaveHeroName_vtbl, 56);
-OFFSET_ASSERT(appSaveHeroName_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveHeroName_vtbl, Bind, 8);
-OFFSET_ASSERT(appSaveHeroName_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveHeroName_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveHeroName_vtbl, Store, 32);
-OFFSET_ASSERT(appSaveHeroName_vtbl, Load, 40);
-OFFSET_ASSERT(appSaveHeroName_vtbl, IsSet, 48);
+OFFSET_ASSERT(appSaveHeroName, m_pBuffer, 8);
+OFFSET_ASSERT(appSaveHeroName, m_Size, 16);
+OFFSET_ASSERT(appSaveHeroName, m_unk14, 20);

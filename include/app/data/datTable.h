@@ -3,1198 +3,1236 @@
 #include "types.h"
 #include "forward.h"
 
-struct datAIXls_Sub_tag
+/// Size 0x140.
+typedef struct datAIXls_Sub_tag
 {
-    uint8_t sub[320];
-};
-SIZE_ASSERT(datAIXls_Sub_tag, 320);
-OFFSET_ASSERT(datAIXls_Sub_tag, sub, 0);
+    uint8_t sub[320]; ///< 0x0
+} datAIXls_Sub_t;
+SIZE_ASSERT(datAIXls_Sub_t, 320);
+OFFSET_ASSERT(datAIXls_Sub_t, sub, 0);
 
-struct datEncountEnemy_tag
+/// Size 0x44.
+typedef struct datEncountEnemy_tag
 {
-    uint32_t flags;
-    uint8_t arcana;
-    uint8_t reserve5;
-    uint16_t arcanaExt;
-    uint32_t maxhp;
-    uint32_t maxsp;
-    uint8_t params[5];
-    uint8_t reserve15;
-    uint16_t skill[8];
-    uint16_t exp;
-    uint16_t money;
-    uint16_t item0Id;
-    uint16_t item0Prob;
-    uint16_t item1Id;
-    uint16_t item1Prob;
-    uint16_t item2Id;
-    uint16_t item2Prob;
-    uint16_t item3Id;
-    uint16_t item3Prob;
-    uint16_t eventitemEvent;
-    uint16_t eventitemId;
-    uint16_t eventitemProb;
-    uint8_t attackAttr;
-    uint8_t attackAttrSub;
-    uint16_t attackPower;
-};
-SIZE_ASSERT(datEncountEnemy_tag, 68);
-OFFSET_ASSERT(datEncountEnemy_tag, flags, 0);
-OFFSET_ASSERT(datEncountEnemy_tag, arcana, 4);
-OFFSET_ASSERT(datEncountEnemy_tag, reserve5, 5);
-OFFSET_ASSERT(datEncountEnemy_tag, arcanaExt, 6);
-OFFSET_ASSERT(datEncountEnemy_tag, maxhp, 8);
-OFFSET_ASSERT(datEncountEnemy_tag, maxsp, 12);
-OFFSET_ASSERT(datEncountEnemy_tag, params, 16);
-OFFSET_ASSERT(datEncountEnemy_tag, reserve15, 21);
-OFFSET_ASSERT(datEncountEnemy_tag, skill, 22);
-OFFSET_ASSERT(datEncountEnemy_tag, exp, 38);
-OFFSET_ASSERT(datEncountEnemy_tag, money, 40);
-OFFSET_ASSERT(datEncountEnemy_tag, item0Id, 42);
-OFFSET_ASSERT(datEncountEnemy_tag, item0Prob, 44);
-OFFSET_ASSERT(datEncountEnemy_tag, item1Id, 46);
-OFFSET_ASSERT(datEncountEnemy_tag, item1Prob, 48);
-OFFSET_ASSERT(datEncountEnemy_tag, item2Id, 50);
-OFFSET_ASSERT(datEncountEnemy_tag, item2Prob, 52);
-OFFSET_ASSERT(datEncountEnemy_tag, item3Id, 54);
-OFFSET_ASSERT(datEncountEnemy_tag, item3Prob, 56);
-OFFSET_ASSERT(datEncountEnemy_tag, eventitemEvent, 58);
-OFFSET_ASSERT(datEncountEnemy_tag, eventitemId, 60);
-OFFSET_ASSERT(datEncountEnemy_tag, eventitemProb, 62);
-OFFSET_ASSERT(datEncountEnemy_tag, attackAttr, 64);
-OFFSET_ASSERT(datEncountEnemy_tag, attackAttrSub, 65);
-OFFSET_ASSERT(datEncountEnemy_tag, attackPower, 66);
+    uint32_t flags; ///< 0x0
+    uint8_t arcana; ///< 0x4
+    uint8_t reserve5; ///< 0x5
+    uint16_t arcanaExt; ///< 0x6
+    uint32_t maxhp; ///< 0x8
+    uint32_t maxsp; ///< 0xC
+    uint8_t params[5]; ///< 0x10
+    uint8_t reserve15; ///< 0x15
+    uint16_t skill[8]; ///< 0x16
+    uint16_t exp; ///< 0x26
+    uint16_t money; ///< 0x28
+    uint16_t item0Id; ///< 0x2A
+    uint16_t item0Prob; ///< 0x2C
+    uint16_t item1Id; ///< 0x2E
+    uint16_t item1Prob; ///< 0x30
+    uint16_t item2Id; ///< 0x32
+    uint16_t item2Prob; ///< 0x34
+    uint16_t item3Id; ///< 0x36
+    uint16_t item3Prob; ///< 0x38
+    uint16_t eventitemEvent; ///< 0x3A
+    uint16_t eventitemId; ///< 0x3C
+    uint16_t eventitemProb; ///< 0x3E
+    uint8_t attackAttr; ///< 0x40
+    uint8_t attackAttrSub; ///< 0x41
+    uint16_t attackPower; ///< 0x42
+} datEncountEnemy;
+SIZE_ASSERT(datEncountEnemy, 68);
+OFFSET_ASSERT(datEncountEnemy, flags, 0);
+OFFSET_ASSERT(datEncountEnemy, arcana, 4);
+OFFSET_ASSERT(datEncountEnemy, reserve5, 5);
+OFFSET_ASSERT(datEncountEnemy, arcanaExt, 6);
+OFFSET_ASSERT(datEncountEnemy, maxhp, 8);
+OFFSET_ASSERT(datEncountEnemy, maxsp, 12);
+OFFSET_ASSERT(datEncountEnemy, params, 16);
+OFFSET_ASSERT(datEncountEnemy, reserve15, 21);
+OFFSET_ASSERT(datEncountEnemy, skill, 22);
+OFFSET_ASSERT(datEncountEnemy, exp, 38);
+OFFSET_ASSERT(datEncountEnemy, money, 40);
+OFFSET_ASSERT(datEncountEnemy, item0Id, 42);
+OFFSET_ASSERT(datEncountEnemy, item0Prob, 44);
+OFFSET_ASSERT(datEncountEnemy, item1Id, 46);
+OFFSET_ASSERT(datEncountEnemy, item1Prob, 48);
+OFFSET_ASSERT(datEncountEnemy, item2Id, 50);
+OFFSET_ASSERT(datEncountEnemy, item2Prob, 52);
+OFFSET_ASSERT(datEncountEnemy, item3Id, 54);
+OFFSET_ASSERT(datEncountEnemy, item3Prob, 56);
+OFFSET_ASSERT(datEncountEnemy, eventitemEvent, 58);
+OFFSET_ASSERT(datEncountEnemy, eventitemId, 60);
+OFFSET_ASSERT(datEncountEnemy, eventitemProb, 62);
+OFFSET_ASSERT(datEncountEnemy, attackAttr, 64);
+OFFSET_ASSERT(datEncountEnemy, attackAttrSub, 65);
+OFFSET_ASSERT(datEncountEnemy, attackPower, 66);
 
-struct datEncountForcedPartyTable_tag
+/// Size 0x8.
+typedef struct datEncountForcedPartyTable_tag
 {
-    uint16_t values[4];
-};
-SIZE_ASSERT(datEncountForcedPartyTable_tag, 8);
-OFFSET_ASSERT(datEncountForcedPartyTable_tag, values, 0);
+    uint16_t values[4]; ///< 0x0
+} datEncountForcedPartyTable;
+SIZE_ASSERT(datEncountForcedPartyTable, 8);
+OFFSET_ASSERT(datEncountForcedPartyTable, values, 0);
 
-struct datEnemyAi_tag
+/// Size 0x2C.
+typedef struct datEnemyAi_tag
 {
-    uint8_t flags[2];
-    uint16_t scripID;
-    uint32_t aiXLCheckIDs[10];
-};
-SIZE_ASSERT(datEnemyAi_tag, 44);
-OFFSET_ASSERT(datEnemyAi_tag, flags, 0);
-OFFSET_ASSERT(datEnemyAi_tag, scripID, 2);
-OFFSET_ASSERT(datEnemyAi_tag, aiXLCheckIDs, 4);
+    uint8_t flags[2]; ///< 0x0
+    uint16_t scripID; ///< 0x2
+    uint32_t aiXLCheckIDs[10]; ///< 0x4
+} datEnemyAi;
+SIZE_ASSERT(datEnemyAi, 44);
+OFFSET_ASSERT(datEnemyAi, flags, 0);
+OFFSET_ASSERT(datEnemyAi, scripID, 2);
+OFFSET_ASSERT(datEnemyAi, aiXLCheckIDs, 4);
 
-struct datEnemyCameraTable_tag
+/// Size 0x168.
+typedef struct datEnemyCameraTable_tag
 {
-    uint8_t target[360];
-};
-SIZE_ASSERT(datEnemyCameraTable_tag, 360);
-OFFSET_ASSERT(datEnemyCameraTable_tag, target, 0);
+    uint8_t target[360]; ///< 0x0
+} datEnemyCameraTable;
+SIZE_ASSERT(datEnemyCameraTable, 360);
+OFFSET_ASSERT(datEnemyCameraTable, target, 0);
 
-struct datEquipItem_tag
+/// Size 0x30.
+typedef struct datEquipItem_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint32_t equip;
-    uint16_t resist;
-    uint16_t resistExt;
-    uint16_t evade;
-    uint8_t params[5];
-    uint8_t paramsPad;
-    uint16_t skill[3];
-    uint16_t level;
-    uint16_t value;
-    uint8_t reserve22[2];
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint16_t shopFlags;
-};
-SIZE_ASSERT(datEquipItem_tag, 48);
-OFFSET_ASSERT(datEquipItem_tag, type, 0);
-OFFSET_ASSERT(datEquipItem_tag, sort, 4);
-OFFSET_ASSERT(datEquipItem_tag, equip, 8);
-OFFSET_ASSERT(datEquipItem_tag, resist, 12);
-OFFSET_ASSERT(datEquipItem_tag, resistExt, 14);
-OFFSET_ASSERT(datEquipItem_tag, evade, 16);
-OFFSET_ASSERT(datEquipItem_tag, params, 18);
-OFFSET_ASSERT(datEquipItem_tag, paramsPad, 23);
-OFFSET_ASSERT(datEquipItem_tag, skill, 24);
-OFFSET_ASSERT(datEquipItem_tag, level, 30);
-OFFSET_ASSERT(datEquipItem_tag, value, 32);
-OFFSET_ASSERT(datEquipItem_tag, reserve22, 34);
-OFFSET_ASSERT(datEquipItem_tag, buy, 36);
-OFFSET_ASSERT(datEquipItem_tag, sale, 40);
-OFFSET_ASSERT(datEquipItem_tag, month, 44);
-OFFSET_ASSERT(datEquipItem_tag, day, 45);
-OFFSET_ASSERT(datEquipItem_tag, shopFlags, 46);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint32_t equip; ///< 0x8
+    uint16_t resist; ///< 0xC
+    uint16_t resistExt; ///< 0xE
+    uint16_t evade; ///< 0x10
+    uint8_t params[5]; ///< 0x12
+    uint8_t paramsPad; ///< 0x17
+    uint16_t skill[3]; ///< 0x18
+    uint16_t level; ///< 0x1E
+    uint16_t value; ///< 0x20
+    uint8_t reserve22[2]; ///< 0x22
+    uint32_t buy; ///< 0x24
+    uint32_t sale; ///< 0x28
+    uint8_t month; ///< 0x2C
+    uint8_t day; ///< 0x2D
+    uint16_t shopFlags; ///< 0x2E
+} datEquipItem;
+SIZE_ASSERT(datEquipItem, 48);
+OFFSET_ASSERT(datEquipItem, type, 0);
+OFFSET_ASSERT(datEquipItem, sort, 4);
+OFFSET_ASSERT(datEquipItem, equip, 8);
+OFFSET_ASSERT(datEquipItem, resist, 12);
+OFFSET_ASSERT(datEquipItem, resistExt, 14);
+OFFSET_ASSERT(datEquipItem, evade, 16);
+OFFSET_ASSERT(datEquipItem, params, 18);
+OFFSET_ASSERT(datEquipItem, paramsPad, 23);
+OFFSET_ASSERT(datEquipItem, skill, 24);
+OFFSET_ASSERT(datEquipItem, level, 30);
+OFFSET_ASSERT(datEquipItem, value, 32);
+OFFSET_ASSERT(datEquipItem, reserve22, 34);
+OFFSET_ASSERT(datEquipItem, buy, 36);
+OFFSET_ASSERT(datEquipItem, sale, 40);
+OFFSET_ASSERT(datEquipItem, month, 44);
+OFFSET_ASSERT(datEquipItem, day, 45);
+OFFSET_ASSERT(datEquipItem, shopFlags, 46);
 
-struct datGunTable_tag
+/// Size 0x84.
+typedef struct datGunTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint32_t equip;
-    uint16_t attack;
-    uint8_t attr;
-    uint8_t reservef;
-    uint16_t accuracy;
-    uint16_t accuracyExt;
-    uint16_t bullet;
-    uint8_t params[5];
-    uint8_t reserve1b;
-    uint16_t skill[3];
-    uint16_t level;
-    uint16_t value;
-    uint8_t customParams[2];
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint16_t longBarrelEnhancementRangedItemUpgradable2;
-    uint16_t gunBarrelEnhancementRangedItemUpgradable1;
-    uint16_t longBarrelEnhancementAccuracy1;
-    uint16_t longBarrelEnhancementRounds1;
-    uint16_t gunBarrelEnhancementRangedUpgradable1;
-    uint16_t gigaBarrelEnhancementRangedItemUpgradable2;
-    uint16_t gigaBarrelEnhancementAttack1;
-    uint16_t gigaBarrelEnhancementRangedUpgradable2;
-    uint16_t gigaBarrelEnhancementRounds1;
-    uint16_t gigaBarrelEnhancementEffect;
-    uint16_t gigaBarrelEnhancementRangedUpgradable1;
-    uint16_t powerReceiverAttack1;
-    uint16_t powerReceiverAccuracy1;
-    uint16_t powerReceiverRounds1;
-    uint16_t powerReceiverEffect;
-    uint16_t highPowerReceiverRangedItemUpgradable2;
-    uint16_t highPowerReceiverAttack1;
-    uint16_t highPowerReceiverAccuracy1;
-    uint16_t highPowerReceiverRounds1;
-    uint16_t highPowerReceiverEffect;
-    uint16_t megaPowerReceiverRangedItemUpgradable2;
-    uint16_t megaPowerReceiverAttack1;
-    uint16_t megaPowerReceiverAccuracy1;
-    uint16_t megaPowerReceiverRounds1;
-    uint16_t megaPowerReceiverEffect;
-    uint16_t fireCamoRangedItemUpgradable2;
-    uint16_t fireCamoAttack1;
-    uint16_t fireCamoAccuracy1;
-    uint16_t fireCamoRounds1;
-    uint16_t fireCamoEffect;
-    uint16_t electricCamoRangedItemUpgradable2;
-    uint16_t electricCamoAttack1;
-    uint16_t electricCamoAccuracy1;
-    uint16_t electricCamoRounds1;
-    uint16_t electricCamoEffect;
-    uint16_t iceCamoRangedItemUpgradable2;
-    uint16_t iceCamoAttack1;
-    uint16_t iceCamoAccuracy1;
-    uint16_t iceCamoRounds1;
-    uint16_t iceCamoEffect;
-    uint8_t reserve82[2];
-};
-SIZE_ASSERT(datGunTable_tag, 132);
-OFFSET_ASSERT(datGunTable_tag, type, 0);
-OFFSET_ASSERT(datGunTable_tag, sort, 4);
-OFFSET_ASSERT(datGunTable_tag, equip, 8);
-OFFSET_ASSERT(datGunTable_tag, attack, 12);
-OFFSET_ASSERT(datGunTable_tag, attr, 14);
-OFFSET_ASSERT(datGunTable_tag, reservef, 15);
-OFFSET_ASSERT(datGunTable_tag, accuracy, 16);
-OFFSET_ASSERT(datGunTable_tag, accuracyExt, 18);
-OFFSET_ASSERT(datGunTable_tag, bullet, 20);
-OFFSET_ASSERT(datGunTable_tag, params, 22);
-OFFSET_ASSERT(datGunTable_tag, reserve1b, 27);
-OFFSET_ASSERT(datGunTable_tag, skill, 28);
-OFFSET_ASSERT(datGunTable_tag, level, 34);
-OFFSET_ASSERT(datGunTable_tag, value, 36);
-OFFSET_ASSERT(datGunTable_tag, customParams, 38);
-OFFSET_ASSERT(datGunTable_tag, buy, 40);
-OFFSET_ASSERT(datGunTable_tag, sale, 44);
-OFFSET_ASSERT(datGunTable_tag, month, 48);
-OFFSET_ASSERT(datGunTable_tag, day, 49);
-OFFSET_ASSERT(datGunTable_tag, longBarrelEnhancementRangedItemUpgradable2, 50);
-OFFSET_ASSERT(datGunTable_tag, gunBarrelEnhancementRangedItemUpgradable1, 52);
-OFFSET_ASSERT(datGunTable_tag, longBarrelEnhancementAccuracy1, 54);
-OFFSET_ASSERT(datGunTable_tag, longBarrelEnhancementRounds1, 56);
-OFFSET_ASSERT(datGunTable_tag, gunBarrelEnhancementRangedUpgradable1, 58);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementRangedItemUpgradable2, 60);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementAttack1, 62);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementRangedUpgradable2, 64);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementRounds1, 66);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementEffect, 68);
-OFFSET_ASSERT(datGunTable_tag, gigaBarrelEnhancementRangedUpgradable1, 70);
-OFFSET_ASSERT(datGunTable_tag, powerReceiverAttack1, 72);
-OFFSET_ASSERT(datGunTable_tag, powerReceiverAccuracy1, 74);
-OFFSET_ASSERT(datGunTable_tag, powerReceiverRounds1, 76);
-OFFSET_ASSERT(datGunTable_tag, powerReceiverEffect, 78);
-OFFSET_ASSERT(datGunTable_tag, highPowerReceiverRangedItemUpgradable2, 80);
-OFFSET_ASSERT(datGunTable_tag, highPowerReceiverAttack1, 82);
-OFFSET_ASSERT(datGunTable_tag, highPowerReceiverAccuracy1, 84);
-OFFSET_ASSERT(datGunTable_tag, highPowerReceiverRounds1, 86);
-OFFSET_ASSERT(datGunTable_tag, highPowerReceiverEffect, 88);
-OFFSET_ASSERT(datGunTable_tag, megaPowerReceiverRangedItemUpgradable2, 90);
-OFFSET_ASSERT(datGunTable_tag, megaPowerReceiverAttack1, 92);
-OFFSET_ASSERT(datGunTable_tag, megaPowerReceiverAccuracy1, 94);
-OFFSET_ASSERT(datGunTable_tag, megaPowerReceiverRounds1, 96);
-OFFSET_ASSERT(datGunTable_tag, megaPowerReceiverEffect, 98);
-OFFSET_ASSERT(datGunTable_tag, fireCamoRangedItemUpgradable2, 100);
-OFFSET_ASSERT(datGunTable_tag, fireCamoAttack1, 102);
-OFFSET_ASSERT(datGunTable_tag, fireCamoAccuracy1, 104);
-OFFSET_ASSERT(datGunTable_tag, fireCamoRounds1, 106);
-OFFSET_ASSERT(datGunTable_tag, fireCamoEffect, 108);
-OFFSET_ASSERT(datGunTable_tag, electricCamoRangedItemUpgradable2, 110);
-OFFSET_ASSERT(datGunTable_tag, electricCamoAttack1, 112);
-OFFSET_ASSERT(datGunTable_tag, electricCamoAccuracy1, 114);
-OFFSET_ASSERT(datGunTable_tag, electricCamoRounds1, 116);
-OFFSET_ASSERT(datGunTable_tag, electricCamoEffect, 118);
-OFFSET_ASSERT(datGunTable_tag, iceCamoRangedItemUpgradable2, 120);
-OFFSET_ASSERT(datGunTable_tag, iceCamoAttack1, 122);
-OFFSET_ASSERT(datGunTable_tag, iceCamoAccuracy1, 124);
-OFFSET_ASSERT(datGunTable_tag, iceCamoRounds1, 126);
-OFFSET_ASSERT(datGunTable_tag, iceCamoEffect, 128);
-OFFSET_ASSERT(datGunTable_tag, reserve82, 130);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint32_t equip; ///< 0x8
+    uint16_t attack; ///< 0xC
+    uint8_t attr; ///< 0xE
+    uint8_t reservef; ///< 0xF
+    uint16_t accuracy; ///< 0x10
+    uint16_t accuracyExt; ///< 0x12
+    uint16_t bullet; ///< 0x14
+    uint8_t params[5]; ///< 0x16
+    uint8_t reserve1b; ///< 0x1B
+    uint16_t skill[3]; ///< 0x1C
+    uint16_t level; ///< 0x22
+    uint16_t value; ///< 0x24
+    uint8_t customParams[2]; ///< 0x26
+    uint32_t buy; ///< 0x28
+    uint32_t sale; ///< 0x2C
+    uint8_t month; ///< 0x30
+    uint8_t day; ///< 0x31
+    uint16_t longBarrelEnhancementRangedItemUpgradable2; ///< 0x32
+    uint16_t gunBarrelEnhancementRangedItemUpgradable1; ///< 0x34
+    uint16_t longBarrelEnhancementAccuracy1; ///< 0x36
+    uint16_t longBarrelEnhancementRounds1; ///< 0x38
+    uint16_t gunBarrelEnhancementRangedUpgradable1; ///< 0x3A
+    uint16_t gigaBarrelEnhancementRangedItemUpgradable2; ///< 0x3C
+    uint16_t gigaBarrelEnhancementAttack1; ///< 0x3E
+    uint16_t gigaBarrelEnhancementRangedUpgradable2; ///< 0x40
+    uint16_t gigaBarrelEnhancementRounds1; ///< 0x42
+    uint16_t gigaBarrelEnhancementEffect; ///< 0x44
+    uint16_t gigaBarrelEnhancementRangedUpgradable1; ///< 0x46
+    uint16_t powerReceiverAttack1; ///< 0x48
+    uint16_t powerReceiverAccuracy1; ///< 0x4A
+    uint16_t powerReceiverRounds1; ///< 0x4C
+    uint16_t powerReceiverEffect; ///< 0x4E
+    uint16_t highPowerReceiverRangedItemUpgradable2; ///< 0x50
+    uint16_t highPowerReceiverAttack1; ///< 0x52
+    uint16_t highPowerReceiverAccuracy1; ///< 0x54
+    uint16_t highPowerReceiverRounds1; ///< 0x56
+    uint16_t highPowerReceiverEffect; ///< 0x58
+    uint16_t megaPowerReceiverRangedItemUpgradable2; ///< 0x5A
+    uint16_t megaPowerReceiverAttack1; ///< 0x5C
+    uint16_t megaPowerReceiverAccuracy1; ///< 0x5E
+    uint16_t megaPowerReceiverRounds1; ///< 0x60
+    uint16_t megaPowerReceiverEffect; ///< 0x62
+    uint16_t fireCamoRangedItemUpgradable2; ///< 0x64
+    uint16_t fireCamoAttack1; ///< 0x66
+    uint16_t fireCamoAccuracy1; ///< 0x68
+    uint16_t fireCamoRounds1; ///< 0x6A
+    uint16_t fireCamoEffect; ///< 0x6C
+    uint16_t electricCamoRangedItemUpgradable2; ///< 0x6E
+    uint16_t electricCamoAttack1; ///< 0x70
+    uint16_t electricCamoAccuracy1; ///< 0x72
+    uint16_t electricCamoRounds1; ///< 0x74
+    uint16_t electricCamoEffect; ///< 0x76
+    uint16_t iceCamoRangedItemUpgradable2; ///< 0x78
+    uint16_t iceCamoAttack1; ///< 0x7A
+    uint16_t iceCamoAccuracy1; ///< 0x7C
+    uint16_t iceCamoRounds1; ///< 0x7E
+    uint16_t iceCamoEffect; ///< 0x80
+    uint8_t reserve82[2]; ///< 0x82
+} datGunTable;
+SIZE_ASSERT(datGunTable, 132);
+OFFSET_ASSERT(datGunTable, type, 0);
+OFFSET_ASSERT(datGunTable, sort, 4);
+OFFSET_ASSERT(datGunTable, equip, 8);
+OFFSET_ASSERT(datGunTable, attack, 12);
+OFFSET_ASSERT(datGunTable, attr, 14);
+OFFSET_ASSERT(datGunTable, reservef, 15);
+OFFSET_ASSERT(datGunTable, accuracy, 16);
+OFFSET_ASSERT(datGunTable, accuracyExt, 18);
+OFFSET_ASSERT(datGunTable, bullet, 20);
+OFFSET_ASSERT(datGunTable, params, 22);
+OFFSET_ASSERT(datGunTable, reserve1b, 27);
+OFFSET_ASSERT(datGunTable, skill, 28);
+OFFSET_ASSERT(datGunTable, level, 34);
+OFFSET_ASSERT(datGunTable, value, 36);
+OFFSET_ASSERT(datGunTable, customParams, 38);
+OFFSET_ASSERT(datGunTable, buy, 40);
+OFFSET_ASSERT(datGunTable, sale, 44);
+OFFSET_ASSERT(datGunTable, month, 48);
+OFFSET_ASSERT(datGunTable, day, 49);
+OFFSET_ASSERT(datGunTable, longBarrelEnhancementRangedItemUpgradable2, 50);
+OFFSET_ASSERT(datGunTable, gunBarrelEnhancementRangedItemUpgradable1, 52);
+OFFSET_ASSERT(datGunTable, longBarrelEnhancementAccuracy1, 54);
+OFFSET_ASSERT(datGunTable, longBarrelEnhancementRounds1, 56);
+OFFSET_ASSERT(datGunTable, gunBarrelEnhancementRangedUpgradable1, 58);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementRangedItemUpgradable2, 60);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementAttack1, 62);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementRangedUpgradable2, 64);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementRounds1, 66);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementEffect, 68);
+OFFSET_ASSERT(datGunTable, gigaBarrelEnhancementRangedUpgradable1, 70);
+OFFSET_ASSERT(datGunTable, powerReceiverAttack1, 72);
+OFFSET_ASSERT(datGunTable, powerReceiverAccuracy1, 74);
+OFFSET_ASSERT(datGunTable, powerReceiverRounds1, 76);
+OFFSET_ASSERT(datGunTable, powerReceiverEffect, 78);
+OFFSET_ASSERT(datGunTable, highPowerReceiverRangedItemUpgradable2, 80);
+OFFSET_ASSERT(datGunTable, highPowerReceiverAttack1, 82);
+OFFSET_ASSERT(datGunTable, highPowerReceiverAccuracy1, 84);
+OFFSET_ASSERT(datGunTable, highPowerReceiverRounds1, 86);
+OFFSET_ASSERT(datGunTable, highPowerReceiverEffect, 88);
+OFFSET_ASSERT(datGunTable, megaPowerReceiverRangedItemUpgradable2, 90);
+OFFSET_ASSERT(datGunTable, megaPowerReceiverAttack1, 92);
+OFFSET_ASSERT(datGunTable, megaPowerReceiverAccuracy1, 94);
+OFFSET_ASSERT(datGunTable, megaPowerReceiverRounds1, 96);
+OFFSET_ASSERT(datGunTable, megaPowerReceiverEffect, 98);
+OFFSET_ASSERT(datGunTable, fireCamoRangedItemUpgradable2, 100);
+OFFSET_ASSERT(datGunTable, fireCamoAttack1, 102);
+OFFSET_ASSERT(datGunTable, fireCamoAccuracy1, 104);
+OFFSET_ASSERT(datGunTable, fireCamoRounds1, 106);
+OFFSET_ASSERT(datGunTable, fireCamoEffect, 108);
+OFFSET_ASSERT(datGunTable, electricCamoRangedItemUpgradable2, 110);
+OFFSET_ASSERT(datGunTable, electricCamoAttack1, 112);
+OFFSET_ASSERT(datGunTable, electricCamoAccuracy1, 114);
+OFFSET_ASSERT(datGunTable, electricCamoRounds1, 116);
+OFFSET_ASSERT(datGunTable, electricCamoEffect, 118);
+OFFSET_ASSERT(datGunTable, iceCamoRangedItemUpgradable2, 120);
+OFFSET_ASSERT(datGunTable, iceCamoAttack1, 122);
+OFFSET_ASSERT(datGunTable, iceCamoAccuracy1, 124);
+OFFSET_ASSERT(datGunTable, iceCamoRounds1, 126);
+OFFSET_ASSERT(datGunTable, iceCamoEffect, 128);
+OFFSET_ASSERT(datGunTable, reserve82, 130);
 
-struct datItemAccessoryTable_tag
+/// Size 0x40.
+typedef struct datItemAccessoryTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint32_t equip;
-    uint16_t flag;
-    uint8_t params[5];
-    uint8_t pad_13[1];
-    uint16_t skill[3];
-    uint16_t level;
-    uint16_t value;
-    uint8_t pad_1e[2];
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint8_t pad_2a[2];
-    uint32_t material[5];
-};
-SIZE_ASSERT(datItemAccessoryTable_tag, 64);
-OFFSET_ASSERT(datItemAccessoryTable_tag, type, 0);
-OFFSET_ASSERT(datItemAccessoryTable_tag, sort, 4);
-OFFSET_ASSERT(datItemAccessoryTable_tag, equip, 8);
-OFFSET_ASSERT(datItemAccessoryTable_tag, flag, 12);
-OFFSET_ASSERT(datItemAccessoryTable_tag, params, 14);
-OFFSET_ASSERT(datItemAccessoryTable_tag, pad_13, 19);
-OFFSET_ASSERT(datItemAccessoryTable_tag, skill, 20);
-OFFSET_ASSERT(datItemAccessoryTable_tag, level, 26);
-OFFSET_ASSERT(datItemAccessoryTable_tag, value, 28);
-OFFSET_ASSERT(datItemAccessoryTable_tag, pad_1e, 30);
-OFFSET_ASSERT(datItemAccessoryTable_tag, buy, 32);
-OFFSET_ASSERT(datItemAccessoryTable_tag, sale, 36);
-OFFSET_ASSERT(datItemAccessoryTable_tag, month, 40);
-OFFSET_ASSERT(datItemAccessoryTable_tag, day, 41);
-OFFSET_ASSERT(datItemAccessoryTable_tag, pad_2a, 42);
-OFFSET_ASSERT(datItemAccessoryTable_tag, material, 44);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint32_t equip; ///< 0x8
+    uint16_t flag; ///< 0xC
+    uint8_t params[5]; ///< 0xE
+    uint8_t pad_13[1]; ///< 0x13
+    uint16_t skill[3]; ///< 0x14
+    uint16_t level; ///< 0x1A
+    uint16_t value; ///< 0x1C
+    uint8_t pad_1e[2]; ///< 0x1E
+    uint32_t buy; ///< 0x20
+    uint32_t sale; ///< 0x24
+    uint8_t month; ///< 0x28
+    uint8_t day; ///< 0x29
+    uint8_t pad_2a[2]; ///< 0x2A
+    uint32_t material[5]; ///< 0x2C
+} datItemAccessoryTable;
+SIZE_ASSERT(datItemAccessoryTable, 64);
+OFFSET_ASSERT(datItemAccessoryTable, type, 0);
+OFFSET_ASSERT(datItemAccessoryTable, sort, 4);
+OFFSET_ASSERT(datItemAccessoryTable, equip, 8);
+OFFSET_ASSERT(datItemAccessoryTable, flag, 12);
+OFFSET_ASSERT(datItemAccessoryTable, params, 14);
+OFFSET_ASSERT(datItemAccessoryTable, pad_13, 19);
+OFFSET_ASSERT(datItemAccessoryTable, skill, 20);
+OFFSET_ASSERT(datItemAccessoryTable, level, 26);
+OFFSET_ASSERT(datItemAccessoryTable, value, 28);
+OFFSET_ASSERT(datItemAccessoryTable, pad_1e, 30);
+OFFSET_ASSERT(datItemAccessoryTable, buy, 32);
+OFFSET_ASSERT(datItemAccessoryTable, sale, 36);
+OFFSET_ASSERT(datItemAccessoryTable, month, 40);
+OFFSET_ASSERT(datItemAccessoryTable, day, 41);
+OFFSET_ASSERT(datItemAccessoryTable, pad_2a, 42);
+OFFSET_ASSERT(datItemAccessoryTable, material, 44);
 
-struct datItemConsumableTable_tag
+/// Size 0x30.
+typedef struct datItemConsumableTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint16_t flag;
-    uint16_t area;
-    uint16_t skillID;
-    uint8_t pad_e[2];
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint8_t pad_1a[2];
-    uint32_t material[5];
-};
-SIZE_ASSERT(datItemConsumableTable_tag, 48);
-OFFSET_ASSERT(datItemConsumableTable_tag, type, 0);
-OFFSET_ASSERT(datItemConsumableTable_tag, sort, 4);
-OFFSET_ASSERT(datItemConsumableTable_tag, flag, 8);
-OFFSET_ASSERT(datItemConsumableTable_tag, area, 10);
-OFFSET_ASSERT(datItemConsumableTable_tag, skillID, 12);
-OFFSET_ASSERT(datItemConsumableTable_tag, pad_e, 14);
-OFFSET_ASSERT(datItemConsumableTable_tag, buy, 16);
-OFFSET_ASSERT(datItemConsumableTable_tag, sale, 20);
-OFFSET_ASSERT(datItemConsumableTable_tag, month, 24);
-OFFSET_ASSERT(datItemConsumableTable_tag, day, 25);
-OFFSET_ASSERT(datItemConsumableTable_tag, pad_1a, 26);
-OFFSET_ASSERT(datItemConsumableTable_tag, material, 28);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint16_t flag; ///< 0x8
+    uint16_t area; ///< 0xA
+    uint16_t skillID; ///< 0xC
+    uint8_t pad_e[2]; ///< 0xE
+    uint32_t buy; ///< 0x10
+    uint32_t sale; ///< 0x14
+    uint8_t month; ///< 0x18
+    uint8_t day; ///< 0x19
+    uint8_t pad_1a[2]; ///< 0x1A
+    uint32_t material[5]; ///< 0x1C
+} datItemConsumableTable;
+SIZE_ASSERT(datItemConsumableTable, 48);
+OFFSET_ASSERT(datItemConsumableTable, type, 0);
+OFFSET_ASSERT(datItemConsumableTable, sort, 4);
+OFFSET_ASSERT(datItemConsumableTable, flag, 8);
+OFFSET_ASSERT(datItemConsumableTable, area, 10);
+OFFSET_ASSERT(datItemConsumableTable, skillID, 12);
+OFFSET_ASSERT(datItemConsumableTable, pad_e, 14);
+OFFSET_ASSERT(datItemConsumableTable, buy, 16);
+OFFSET_ASSERT(datItemConsumableTable, sale, 20);
+OFFSET_ASSERT(datItemConsumableTable, month, 24);
+OFFSET_ASSERT(datItemConsumableTable, day, 25);
+OFFSET_ASSERT(datItemConsumableTable, pad_1a, 26);
+OFFSET_ASSERT(datItemConsumableTable, material, 28);
 
-struct datItemCostumeTable_tag
+/// Size 0x20.
+typedef struct datItemCostumeTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint32_t equip;
-    uint16_t flag;
-    uint16_t skill[3];
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint8_t pad_1e[2];
-};
-SIZE_ASSERT(datItemCostumeTable_tag, 32);
-OFFSET_ASSERT(datItemCostumeTable_tag, type, 0);
-OFFSET_ASSERT(datItemCostumeTable_tag, sort, 4);
-OFFSET_ASSERT(datItemCostumeTable_tag, equip, 8);
-OFFSET_ASSERT(datItemCostumeTable_tag, flag, 12);
-OFFSET_ASSERT(datItemCostumeTable_tag, skill, 14);
-OFFSET_ASSERT(datItemCostumeTable_tag, buy, 20);
-OFFSET_ASSERT(datItemCostumeTable_tag, sale, 24);
-OFFSET_ASSERT(datItemCostumeTable_tag, month, 28);
-OFFSET_ASSERT(datItemCostumeTable_tag, day, 29);
-OFFSET_ASSERT(datItemCostumeTable_tag, pad_1e, 30);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint32_t equip; ///< 0x8
+    uint16_t flag; ///< 0xC
+    uint16_t skill[3]; ///< 0xE
+    uint32_t buy; ///< 0x14
+    uint32_t sale; ///< 0x18
+    uint8_t month; ///< 0x1C
+    uint8_t day; ///< 0x1D
+    uint8_t pad_1e[2]; ///< 0x1E
+} datItemCostumeTable;
+SIZE_ASSERT(datItemCostumeTable, 32);
+OFFSET_ASSERT(datItemCostumeTable, type, 0);
+OFFSET_ASSERT(datItemCostumeTable, sort, 4);
+OFFSET_ASSERT(datItemCostumeTable, equip, 8);
+OFFSET_ASSERT(datItemCostumeTable, flag, 12);
+OFFSET_ASSERT(datItemCostumeTable, skill, 14);
+OFFSET_ASSERT(datItemCostumeTable, buy, 20);
+OFFSET_ASSERT(datItemCostumeTable, sale, 24);
+OFFSET_ASSERT(datItemCostumeTable, month, 28);
+OFFSET_ASSERT(datItemCostumeTable, day, 29);
+OFFSET_ASSERT(datItemCostumeTable, pad_1e, 30);
 
-struct datItemEventTable_tag
+/// Size 0xC.
+typedef struct datItemEventTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint16_t flag;
-    uint8_t pad_a[2];
-};
-SIZE_ASSERT(datItemEventTable_tag, 12);
-OFFSET_ASSERT(datItemEventTable_tag, type, 0);
-OFFSET_ASSERT(datItemEventTable_tag, sort, 4);
-OFFSET_ASSERT(datItemEventTable_tag, flag, 8);
-OFFSET_ASSERT(datItemEventTable_tag, pad_a, 10);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint16_t flag; ///< 0x8
+    uint8_t pad_a[2]; ///< 0xA
+} datItemEventTable;
+SIZE_ASSERT(datItemEventTable, 12);
+OFFSET_ASSERT(datItemEventTable, type, 0);
+OFFSET_ASSERT(datItemEventTable, sort, 4);
+OFFSET_ASSERT(datItemEventTable, flag, 8);
+OFFSET_ASSERT(datItemEventTable, pad_a, 10);
 
-struct datItemMaterialTable_tag
+/// Size 0x2C.
+typedef struct datItemMaterialTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint16_t flag;
-    uint16_t value;
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint8_t pad_16[2];
-    uint32_t material[5];
-};
-SIZE_ASSERT(datItemMaterialTable_tag, 44);
-OFFSET_ASSERT(datItemMaterialTable_tag, type, 0);
-OFFSET_ASSERT(datItemMaterialTable_tag, sort, 4);
-OFFSET_ASSERT(datItemMaterialTable_tag, flag, 8);
-OFFSET_ASSERT(datItemMaterialTable_tag, value, 10);
-OFFSET_ASSERT(datItemMaterialTable_tag, buy, 12);
-OFFSET_ASSERT(datItemMaterialTable_tag, sale, 16);
-OFFSET_ASSERT(datItemMaterialTable_tag, month, 20);
-OFFSET_ASSERT(datItemMaterialTable_tag, day, 21);
-OFFSET_ASSERT(datItemMaterialTable_tag, pad_16, 22);
-OFFSET_ASSERT(datItemMaterialTable_tag, material, 24);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint16_t flag; ///< 0x8
+    uint16_t value; ///< 0xA
+    uint32_t buy; ///< 0xC
+    uint32_t sale; ///< 0x10
+    uint8_t month; ///< 0x14
+    uint8_t day; ///< 0x15
+    uint8_t pad_16[2]; ///< 0x16
+    uint32_t material[5]; ///< 0x18
+} datItemMaterialTable;
+SIZE_ASSERT(datItemMaterialTable, 44);
+OFFSET_ASSERT(datItemMaterialTable, type, 0);
+OFFSET_ASSERT(datItemMaterialTable, sort, 4);
+OFFSET_ASSERT(datItemMaterialTable, flag, 8);
+OFFSET_ASSERT(datItemMaterialTable, value, 10);
+OFFSET_ASSERT(datItemMaterialTable, buy, 12);
+OFFSET_ASSERT(datItemMaterialTable, sale, 16);
+OFFSET_ASSERT(datItemMaterialTable, month, 20);
+OFFSET_ASSERT(datItemMaterialTable, day, 21);
+OFFSET_ASSERT(datItemMaterialTable, pad_16, 22);
+OFFSET_ASSERT(datItemMaterialTable, material, 24);
 
-struct datItemSkillcardTable_tag
+/// Size 0x18.
+typedef struct datItemSkillcardTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint16_t flag;
-    uint16_t skillID;
-    uint16_t level;
-    uint16_t value;
-    uint32_t buy;
-    uint32_t sale;
-};
-SIZE_ASSERT(datItemSkillcardTable_tag, 24);
-OFFSET_ASSERT(datItemSkillcardTable_tag, type, 0);
-OFFSET_ASSERT(datItemSkillcardTable_tag, sort, 4);
-OFFSET_ASSERT(datItemSkillcardTable_tag, flag, 8);
-OFFSET_ASSERT(datItemSkillcardTable_tag, skillID, 10);
-OFFSET_ASSERT(datItemSkillcardTable_tag, level, 12);
-OFFSET_ASSERT(datItemSkillcardTable_tag, value, 14);
-OFFSET_ASSERT(datItemSkillcardTable_tag, buy, 16);
-OFFSET_ASSERT(datItemSkillcardTable_tag, sale, 20);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint16_t flag; ///< 0x8
+    uint16_t skillID; ///< 0xA
+    uint16_t level; ///< 0xC
+    uint16_t value; ///< 0xE
+    uint32_t buy; ///< 0x10
+    uint32_t sale; ///< 0x14
+} datItemSkillcardTable;
+SIZE_ASSERT(datItemSkillcardTable, 24);
+OFFSET_ASSERT(datItemSkillcardTable, type, 0);
+OFFSET_ASSERT(datItemSkillcardTable, sort, 4);
+OFFSET_ASSERT(datItemSkillcardTable, flag, 8);
+OFFSET_ASSERT(datItemSkillcardTable, skillID, 10);
+OFFSET_ASSERT(datItemSkillcardTable, level, 12);
+OFFSET_ASSERT(datItemSkillcardTable, value, 14);
+OFFSET_ASSERT(datItemSkillcardTable, buy, 16);
+OFFSET_ASSERT(datItemSkillcardTable, sale, 20);
 
-struct datItemTable_tag
+/// Size 0x30.
+typedef struct datItemTable_tag
 {
-    uint32_t type;
-    uint32_t sort;
-    uint32_t id;
-    uint16_t flag;
-    uint8_t flagExt[2];
-    uint16_t power;
-    uint16_t hit;
-    uint8_t params[5];
-    uint8_t reserve19;
-    uint16_t skill[3];
-    uint16_t level;
-    uint16_t value;
-    uint32_t buy;
-    uint32_t sale;
-    uint8_t month;
-    uint8_t day;
-    uint16_t attrFlags;
-};
-SIZE_ASSERT(datItemTable_tag, 48);
-OFFSET_ASSERT(datItemTable_tag, type, 0);
-OFFSET_ASSERT(datItemTable_tag, sort, 4);
-OFFSET_ASSERT(datItemTable_tag, id, 8);
-OFFSET_ASSERT(datItemTable_tag, flag, 12);
-OFFSET_ASSERT(datItemTable_tag, flagExt, 14);
-OFFSET_ASSERT(datItemTable_tag, power, 16);
-OFFSET_ASSERT(datItemTable_tag, hit, 18);
-OFFSET_ASSERT(datItemTable_tag, params, 20);
-OFFSET_ASSERT(datItemTable_tag, reserve19, 25);
-OFFSET_ASSERT(datItemTable_tag, skill, 26);
-OFFSET_ASSERT(datItemTable_tag, level, 32);
-OFFSET_ASSERT(datItemTable_tag, value, 34);
-OFFSET_ASSERT(datItemTable_tag, buy, 36);
-OFFSET_ASSERT(datItemTable_tag, sale, 40);
-OFFSET_ASSERT(datItemTable_tag, month, 44);
-OFFSET_ASSERT(datItemTable_tag, day, 45);
-OFFSET_ASSERT(datItemTable_tag, attrFlags, 46);
+    uint32_t type; ///< 0x0
+    uint32_t sort; ///< 0x4
+    uint32_t id; ///< 0x8
+    uint16_t flag; ///< 0xC
+    uint8_t flagExt[2]; ///< 0xE
+    uint16_t power; ///< 0x10
+    uint16_t hit; ///< 0x12
+    uint8_t params[5]; ///< 0x14
+    uint8_t reserve19; ///< 0x19
+    uint16_t skill[3]; ///< 0x1A
+    uint16_t level; ///< 0x20
+    uint16_t value; ///< 0x22
+    uint32_t buy; ///< 0x24
+    uint32_t sale; ///< 0x28
+    uint8_t month; ///< 0x2C
+    uint8_t day; ///< 0x2D
+    uint16_t attrFlags; ///< 0x2E
+} datItemTable;
+SIZE_ASSERT(datItemTable, 48);
+OFFSET_ASSERT(datItemTable, type, 0);
+OFFSET_ASSERT(datItemTable, sort, 4);
+OFFSET_ASSERT(datItemTable, id, 8);
+OFFSET_ASSERT(datItemTable, flag, 12);
+OFFSET_ASSERT(datItemTable, flagExt, 14);
+OFFSET_ASSERT(datItemTable, power, 16);
+OFFSET_ASSERT(datItemTable, hit, 18);
+OFFSET_ASSERT(datItemTable, params, 20);
+OFFSET_ASSERT(datItemTable, reserve19, 25);
+OFFSET_ASSERT(datItemTable, skill, 26);
+OFFSET_ASSERT(datItemTable, level, 32);
+OFFSET_ASSERT(datItemTable, value, 34);
+OFFSET_ASSERT(datItemTable, buy, 36);
+OFFSET_ASSERT(datItemTable, sale, 40);
+OFFSET_ASSERT(datItemTable, month, 44);
+OFFSET_ASSERT(datItemTable, day, 45);
+OFFSET_ASSERT(datItemTable, attrFlags, 46);
 
-struct datNameLoadSize_tag
+/// Size 0x8.
+typedef struct datNameLoadSize_tag
 {
-    s64 size;
-};
-SIZE_ASSERT(datNameLoadSize_tag, 8);
-OFFSET_ASSERT(datNameLoadSize_tag, size, 0);
+    s64 size; ///< 0x0
+} datNameLoadSize;
+SIZE_ASSERT(datNameLoadSize, 8);
+OFFSET_ASSERT(datNameLoadSize, size, 0);
 
-struct datNormalSkillTable_tag
+/// Size 0x30.
+typedef struct datNormalSkillTable_tag
 {
-    uint32_t condition;
-    uint16_t placeUsage;
-    uint8_t damageStat;
-    uint8_t costType;
-    uint16_t skillCost;
-    uint16_t add2PhysicalOrMagic;
-    uint8_t targetType;
-    uint8_t validTargets;
-    uint8_t targetFlags;
-    uint8_t reservef;
-    uint32_t untargetbadstat;
-    uint8_t hpn;
-    uint8_t hpnExt;
-    uint8_t hpnPad;
-    uint8_t hptype;
-    uint16_t costSub;
-    uint8_t sptype;
-    uint8_t reserve1b;
-    uint16_t spn;
-    uint8_t badtype;
-    uint8_t badn;
-    uint32_t badstatus;
-    uint32_t support;
-    uint32_t supportFlags;
-    uint8_t extraEffect;
-    uint8_t critChance;
-    uint8_t forItem;
-    uint8_t reserve2f;
-};
-SIZE_ASSERT(datNormalSkillTable_tag, 48);
-OFFSET_ASSERT(datNormalSkillTable_tag, condition, 0);
-OFFSET_ASSERT(datNormalSkillTable_tag, placeUsage, 4);
-OFFSET_ASSERT(datNormalSkillTable_tag, damageStat, 6);
-OFFSET_ASSERT(datNormalSkillTable_tag, costType, 7);
-OFFSET_ASSERT(datNormalSkillTable_tag, skillCost, 8);
-OFFSET_ASSERT(datNormalSkillTable_tag, add2PhysicalOrMagic, 10);
-OFFSET_ASSERT(datNormalSkillTable_tag, targetType, 12);
-OFFSET_ASSERT(datNormalSkillTable_tag, validTargets, 13);
-OFFSET_ASSERT(datNormalSkillTable_tag, targetFlags, 14);
-OFFSET_ASSERT(datNormalSkillTable_tag, reservef, 15);
-OFFSET_ASSERT(datNormalSkillTable_tag, untargetbadstat, 16);
-OFFSET_ASSERT(datNormalSkillTable_tag, hpn, 20);
-OFFSET_ASSERT(datNormalSkillTable_tag, hpnExt, 21);
-OFFSET_ASSERT(datNormalSkillTable_tag, hpnPad, 22);
-OFFSET_ASSERT(datNormalSkillTable_tag, hptype, 23);
-OFFSET_ASSERT(datNormalSkillTable_tag, costSub, 24);
-OFFSET_ASSERT(datNormalSkillTable_tag, sptype, 26);
-OFFSET_ASSERT(datNormalSkillTable_tag, reserve1b, 27);
-OFFSET_ASSERT(datNormalSkillTable_tag, spn, 28);
-OFFSET_ASSERT(datNormalSkillTable_tag, badtype, 30);
-OFFSET_ASSERT(datNormalSkillTable_tag, badn, 31);
-OFFSET_ASSERT(datNormalSkillTable_tag, badstatus, 32);
-OFFSET_ASSERT(datNormalSkillTable_tag, support, 36);
-OFFSET_ASSERT(datNormalSkillTable_tag, supportFlags, 40);
-OFFSET_ASSERT(datNormalSkillTable_tag, extraEffect, 44);
-OFFSET_ASSERT(datNormalSkillTable_tag, critChance, 45);
-OFFSET_ASSERT(datNormalSkillTable_tag, forItem, 46);
-OFFSET_ASSERT(datNormalSkillTable_tag, reserve2f, 47);
+    uint32_t condition; ///< 0x0
+    uint16_t placeUsage; ///< 0x4
+    uint8_t damageStat; ///< 0x6
+    uint8_t costType; ///< 0x7
+    uint16_t skillCost; ///< 0x8
+    uint16_t add2PhysicalOrMagic; ///< 0xA
+    uint8_t targetType; ///< 0xC
+    uint8_t validTargets; ///< 0xD
+    uint8_t targetFlags; ///< 0xE
+    uint8_t reservef; ///< 0xF
+    uint32_t untargetbadstat; ///< 0x10
+    uint8_t hpn; ///< 0x14
+    uint8_t hpnExt; ///< 0x15
+    uint8_t hpnPad; ///< 0x16
+    uint8_t hptype; ///< 0x17
+    uint16_t costSub; ///< 0x18
+    uint8_t sptype; ///< 0x1A
+    uint8_t reserve1b; ///< 0x1B
+    uint16_t spn; ///< 0x1C
+    uint8_t badtype; ///< 0x1E
+    uint8_t badn; ///< 0x1F
+    uint32_t badstatus; ///< 0x20
+    uint32_t support; ///< 0x24
+    uint32_t supportFlags; ///< 0x28
+    uint8_t extraEffect; ///< 0x2C
+    uint8_t critChance; ///< 0x2D
+    uint8_t forItem; ///< 0x2E
+    uint8_t reserve2f; ///< 0x2F
+} datNormalSkillTable;
+SIZE_ASSERT(datNormalSkillTable, 48);
+OFFSET_ASSERT(datNormalSkillTable, condition, 0);
+OFFSET_ASSERT(datNormalSkillTable, placeUsage, 4);
+OFFSET_ASSERT(datNormalSkillTable, damageStat, 6);
+OFFSET_ASSERT(datNormalSkillTable, costType, 7);
+OFFSET_ASSERT(datNormalSkillTable, skillCost, 8);
+OFFSET_ASSERT(datNormalSkillTable, add2PhysicalOrMagic, 10);
+OFFSET_ASSERT(datNormalSkillTable, targetType, 12);
+OFFSET_ASSERT(datNormalSkillTable, validTargets, 13);
+OFFSET_ASSERT(datNormalSkillTable, targetFlags, 14);
+OFFSET_ASSERT(datNormalSkillTable, reservef, 15);
+OFFSET_ASSERT(datNormalSkillTable, untargetbadstat, 16);
+OFFSET_ASSERT(datNormalSkillTable, hpn, 20);
+OFFSET_ASSERT(datNormalSkillTable, hpnExt, 21);
+OFFSET_ASSERT(datNormalSkillTable, hpnPad, 22);
+OFFSET_ASSERT(datNormalSkillTable, hptype, 23);
+OFFSET_ASSERT(datNormalSkillTable, costSub, 24);
+OFFSET_ASSERT(datNormalSkillTable, sptype, 26);
+OFFSET_ASSERT(datNormalSkillTable, reserve1b, 27);
+OFFSET_ASSERT(datNormalSkillTable, spn, 28);
+OFFSET_ASSERT(datNormalSkillTable, badtype, 30);
+OFFSET_ASSERT(datNormalSkillTable, badn, 31);
+OFFSET_ASSERT(datNormalSkillTable, badstatus, 32);
+OFFSET_ASSERT(datNormalSkillTable, support, 36);
+OFFSET_ASSERT(datNormalSkillTable, supportFlags, 40);
+OFFSET_ASSERT(datNormalSkillTable, extraEffect, 44);
+OFFSET_ASSERT(datNormalSkillTable, critChance, 45);
+OFFSET_ASSERT(datNormalSkillTable, forItem, 46);
+OFFSET_ASSERT(datNormalSkillTable, reserve2f, 47);
 
-struct datPersonaAllyExpTable_tag
+/// Size 0x188.
+typedef struct datPersonaAllyExpTable_tag
 {
-    uint32_t v[98];
-};
-SIZE_ASSERT(datPersonaAllyExpTable_tag, 392);
-OFFSET_ASSERT(datPersonaAllyExpTable_tag, v, 0);
+    uint32_t v[98]; ///< 0x0
+} datPersonaAllyExpTable;
+SIZE_ASSERT(datPersonaAllyExpTable, 392);
+OFFSET_ASSERT(datPersonaAllyExpTable, v, 0);
 
-struct datPersonaAllyGrowthTable_tag
+/// Size 0x26E.
+typedef struct datPersonaAllyGrowthTable_tag
 {
-    uint16_t playerID;
-    uint8_t levelmax;
-    uint8_t pad_3[1];
-    uint8_t event[128];
-    uint8_t paramsUp[490];
-};
-SIZE_ASSERT(datPersonaAllyGrowthTable_tag, 622);
-OFFSET_ASSERT(datPersonaAllyGrowthTable_tag, playerID, 0);
-OFFSET_ASSERT(datPersonaAllyGrowthTable_tag, levelmax, 2);
-OFFSET_ASSERT(datPersonaAllyGrowthTable_tag, pad_3, 3);
-OFFSET_ASSERT(datPersonaAllyGrowthTable_tag, event, 4);
-OFFSET_ASSERT(datPersonaAllyGrowthTable_tag, paramsUp, 132);
+    uint16_t playerID; ///< 0x0
+    uint8_t levelmax; ///< 0x2
+    uint8_t pad_3[1]; ///< 0x3
+    uint8_t event[128]; ///< 0x4
+    uint8_t paramsUp[490]; ///< 0x84
+} datPersonaAllyGrowthTable;
+SIZE_ASSERT(datPersonaAllyGrowthTable, 622);
+OFFSET_ASSERT(datPersonaAllyGrowthTable, playerID, 0);
+OFFSET_ASSERT(datPersonaAllyGrowthTable, levelmax, 2);
+OFFSET_ASSERT(datPersonaAllyGrowthTable, pad_3, 3);
+OFFSET_ASSERT(datPersonaAllyGrowthTable, event, 4);
+OFFSET_ASSERT(datPersonaAllyGrowthTable, paramsUp, 132);
 
-struct datPersonaCamera_tag
+/// Size 0x240.
+typedef struct datPersonaCamera_tag
 {
-    uint32_t personaId;
-    uint32_t modelId;
-    uint32_t cameraSeq;
-    uint32_t cameraFrames;
-    uint32_t skillModelId;
-    uint32_t cameraEase;
-    uint32_t cameraDelay;
-    uint32_t cameraSpeed;
-    uint32_t cameraFov;
-    uint32_t cameraNear;
-    uint32_t cameraFar;
-    uint32_t cameraPitch;
-    uint32_t cameraYaw;
-    uint32_t cameraRoll;
-    uint32_t cameraBlend;
-    uint32_t cameraHold;
-    uint32_t cameraCut;
-    uint32_t cameraLock;
-    uint32_t skillOffsetRotZ;
-    uint32_t reserve4c;
-    uint32_t reserve50;
-    uint32_t reserve54;
-    uint32_t skillOffsetRotX;
-    uint32_t reserve5c;
-    uint32_t reserve60;
-    uint32_t reserve64;
-    uint32_t skillOffsetRotY;
-    uint32_t reserve6c;
-    uint32_t reserve70;
-    uint32_t reserve74;
-    uint32_t reserve78;
-    uint32_t reserve7c;
-    uint32_t reserve80;
-    uint32_t reserve84;
-    uint32_t reserve88;
-    uint32_t reserve8c;
-    uint32_t reserve90;
-    uint32_t reserve94;
-    uint32_t reserve98;
-    uint32_t reserve9c;
-    uint32_t reservea0;
-    uint32_t reservea4;
-    uint32_t reservea8;
-    uint32_t reserveac;
-    uint32_t reserveb0;
-    uint32_t skillOffsetFlags;
-    uint32_t reserveb8;
-    uint32_t skillOffsetX;
-    uint32_t reservec0;
-    uint32_t reservec4;
-    uint32_t reservec8;
-    uint32_t reservecc;
-    uint32_t skillOffsetY;
-    uint32_t reserved4;
-    uint32_t reserved8;
-    uint32_t reservedc;
-    uint32_t reservee0;
-    uint32_t reservee4;
-    uint32_t reservee8;
-    uint32_t reserveec;
-    uint32_t reservef0;
-    uint32_t skillOffsetZ;
-    uint32_t skillScale;
-    uint32_t reservefc;
-    uint32_t skillScaleExt;
-    uint32_t reserve104;
-    uint32_t reserve108;
-    uint32_t reserve10c;
-    uint32_t reserve110;
-    uint32_t reserve114;
-    uint32_t reserve118;
-    uint32_t reserve11c;
-    uint32_t reserve120;
-    uint32_t effectOffsetX;
-    uint32_t reserve128;
-    uint32_t reserve12c;
-    uint32_t reserve130;
-    uint32_t reserve134;
-    uint32_t effectOffsetY;
-    uint32_t reserve13c;
-    uint32_t reserve140;
-    uint32_t reserve144;
-    uint32_t reserve148;
-    uint32_t reserve14c;
-    uint32_t effectOffsetZ;
-    uint32_t reserve154;
-    uint32_t reserve158;
-    uint32_t reserve15c;
-    uint32_t reserve160;
-    uint32_t reserve164;
-    uint32_t cameraOffsetZ;
-    uint32_t reserve16c;
-    uint32_t reserve170;
-    uint32_t reserve174;
-    uint32_t reserve178;
-    uint32_t reserve17c;
-    uint32_t reserve180;
-    uint32_t cameraOffsetX;
-    uint32_t reserve188;
-    uint32_t reserve18c;
-    uint32_t reserve190;
-    uint32_t reserve194;
-    uint32_t reserve198;
-    uint32_t reserve19c;
-    uint32_t cameraOffsetY;
-    uint32_t reserve1a4;
-    uint32_t reserve1a8;
-    uint32_t reserve1ac;
-    uint32_t reserve1b0;
-    uint32_t reserve1b4;
-    uint32_t reserve1b8;
-    uint32_t reserve1bc;
-    uint32_t reserve1c0;
-    uint32_t reserve1c4;
-    uint32_t reserve1c8;
-    uint32_t reserve1cc;
-    uint32_t reserve1d0;
-    uint32_t reserve1d4;
-    uint32_t reserve1d8;
-    uint32_t reserve1dc;
-    uint32_t reserve1e0;
-    uint32_t reserve1e4;
-    uint32_t reserve1e8;
-    uint32_t reserve1ec;
-    uint32_t reserve1f0;
-    uint32_t reserve1f4;
-    uint32_t cameraAnimTable;
-    uint32_t reserve1fc;
-    uint32_t reserve200;
-    uint32_t reserve204;
-    uint32_t reserve208;
-    uint32_t reserve20c;
-    uint32_t reserve210;
-    uint32_t reserve214;
-    uint32_t reserve218;
-    uint32_t reserve21c;
-    uint32_t reserve220;
-    uint32_t reserve224;
-    uint32_t reserve228;
-    uint32_t reserve22c;
-    uint32_t reserve230;
-    uint32_t reserve234;
-    uint32_t reserve238;
-    uint32_t reserve23c;
-};
-SIZE_ASSERT(datPersonaCamera_tag, 576);
-OFFSET_ASSERT(datPersonaCamera_tag, personaId, 0);
-OFFSET_ASSERT(datPersonaCamera_tag, modelId, 4);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraSeq, 8);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraFrames, 12);
-OFFSET_ASSERT(datPersonaCamera_tag, skillModelId, 16);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraEase, 20);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraDelay, 24);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraSpeed, 28);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraFov, 32);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraNear, 36);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraFar, 40);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraPitch, 44);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraYaw, 48);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraRoll, 52);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraBlend, 56);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraHold, 60);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraCut, 64);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraLock, 68);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetRotZ, 72);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve4c, 76);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve50, 80);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve54, 84);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetRotX, 88);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve5c, 92);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve60, 96);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve64, 100);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetRotY, 104);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve6c, 108);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve70, 112);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve74, 116);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve78, 120);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve7c, 124);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve80, 128);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve84, 132);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve88, 136);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve8c, 140);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve90, 144);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve94, 148);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve98, 152);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve9c, 156);
-OFFSET_ASSERT(datPersonaCamera_tag, reservea0, 160);
-OFFSET_ASSERT(datPersonaCamera_tag, reservea4, 164);
-OFFSET_ASSERT(datPersonaCamera_tag, reservea8, 168);
-OFFSET_ASSERT(datPersonaCamera_tag, reserveac, 172);
-OFFSET_ASSERT(datPersonaCamera_tag, reserveb0, 176);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetFlags, 180);
-OFFSET_ASSERT(datPersonaCamera_tag, reserveb8, 184);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetX, 188);
-OFFSET_ASSERT(datPersonaCamera_tag, reservec0, 192);
-OFFSET_ASSERT(datPersonaCamera_tag, reservec4, 196);
-OFFSET_ASSERT(datPersonaCamera_tag, reservec8, 200);
-OFFSET_ASSERT(datPersonaCamera_tag, reservecc, 204);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetY, 208);
-OFFSET_ASSERT(datPersonaCamera_tag, reserved4, 212);
-OFFSET_ASSERT(datPersonaCamera_tag, reserved8, 216);
-OFFSET_ASSERT(datPersonaCamera_tag, reservedc, 220);
-OFFSET_ASSERT(datPersonaCamera_tag, reservee0, 224);
-OFFSET_ASSERT(datPersonaCamera_tag, reservee4, 228);
-OFFSET_ASSERT(datPersonaCamera_tag, reservee8, 232);
-OFFSET_ASSERT(datPersonaCamera_tag, reserveec, 236);
-OFFSET_ASSERT(datPersonaCamera_tag, reservef0, 240);
-OFFSET_ASSERT(datPersonaCamera_tag, skillOffsetZ, 244);
-OFFSET_ASSERT(datPersonaCamera_tag, skillScale, 248);
-OFFSET_ASSERT(datPersonaCamera_tag, reservefc, 252);
-OFFSET_ASSERT(datPersonaCamera_tag, skillScaleExt, 256);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve104, 260);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve108, 264);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve10c, 268);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve110, 272);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve114, 276);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve118, 280);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve11c, 284);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve120, 288);
-OFFSET_ASSERT(datPersonaCamera_tag, effectOffsetX, 292);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve128, 296);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve12c, 300);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve130, 304);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve134, 308);
-OFFSET_ASSERT(datPersonaCamera_tag, effectOffsetY, 312);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve13c, 316);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve140, 320);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve144, 324);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve148, 328);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve14c, 332);
-OFFSET_ASSERT(datPersonaCamera_tag, effectOffsetZ, 336);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve154, 340);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve158, 344);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve15c, 348);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve160, 352);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve164, 356);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraOffsetZ, 360);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve16c, 364);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve170, 368);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve174, 372);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve178, 376);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve17c, 380);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve180, 384);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraOffsetX, 388);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve188, 392);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve18c, 396);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve190, 400);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve194, 404);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve198, 408);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve19c, 412);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraOffsetY, 416);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1a4, 420);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1a8, 424);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1ac, 428);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1b0, 432);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1b4, 436);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1b8, 440);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1bc, 444);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1c0, 448);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1c4, 452);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1c8, 456);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1cc, 460);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1d0, 464);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1d4, 468);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1d8, 472);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1dc, 476);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1e0, 480);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1e4, 484);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1e8, 488);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1ec, 492);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1f0, 496);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1f4, 500);
-OFFSET_ASSERT(datPersonaCamera_tag, cameraAnimTable, 504);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve1fc, 508);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve200, 512);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve204, 516);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve208, 520);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve20c, 524);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve210, 528);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve214, 532);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve218, 536);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve21c, 540);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve220, 544);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve224, 548);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve228, 552);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve22c, 556);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve230, 560);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve234, 564);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve238, 568);
-OFFSET_ASSERT(datPersonaCamera_tag, reserve23c, 572);
+    uint32_t personaId; ///< 0x0
+    uint32_t modelId; ///< 0x4
+    uint32_t cameraSeq; ///< 0x8
+    uint32_t cameraFrames; ///< 0xC
+    uint32_t skillModelId; ///< 0x10
+    uint32_t cameraEase; ///< 0x14
+    uint32_t cameraDelay; ///< 0x18
+    uint32_t cameraSpeed; ///< 0x1C
+    uint32_t cameraFov; ///< 0x20
+    uint32_t cameraNear; ///< 0x24
+    uint32_t cameraFar; ///< 0x28
+    uint32_t cameraPitch; ///< 0x2C
+    uint32_t cameraYaw; ///< 0x30
+    uint32_t cameraRoll; ///< 0x34
+    uint32_t cameraBlend; ///< 0x38
+    uint32_t cameraHold; ///< 0x3C
+    uint32_t cameraCut; ///< 0x40
+    uint32_t cameraLock; ///< 0x44
+    uint32_t skillOffsetRotZ; ///< 0x48
+    uint32_t reserve4c; ///< 0x4C
+    uint32_t reserve50; ///< 0x50
+    uint32_t reserve54; ///< 0x54
+    uint32_t skillOffsetRotX; ///< 0x58
+    uint32_t reserve5c; ///< 0x5C
+    uint32_t reserve60; ///< 0x60
+    uint32_t reserve64; ///< 0x64
+    uint32_t skillOffsetRotY; ///< 0x68
+    uint32_t reserve6c; ///< 0x6C
+    uint32_t reserve70; ///< 0x70
+    uint32_t reserve74; ///< 0x74
+    uint32_t reserve78; ///< 0x78
+    uint32_t reserve7c; ///< 0x7C
+    uint32_t reserve80; ///< 0x80
+    uint32_t reserve84; ///< 0x84
+    uint32_t reserve88; ///< 0x88
+    uint32_t reserve8c; ///< 0x8C
+    uint32_t reserve90; ///< 0x90
+    uint32_t reserve94; ///< 0x94
+    uint32_t reserve98; ///< 0x98
+    uint32_t reserve9c; ///< 0x9C
+    uint32_t reservea0; ///< 0xA0
+    uint32_t reservea4; ///< 0xA4
+    uint32_t reservea8; ///< 0xA8
+    uint32_t reserveac; ///< 0xAC
+    uint32_t reserveb0; ///< 0xB0
+    uint32_t skillOffsetFlags; ///< 0xB4
+    uint32_t reserveb8; ///< 0xB8
+    uint32_t skillOffsetX; ///< 0xBC
+    uint32_t reservec0; ///< 0xC0
+    uint32_t reservec4; ///< 0xC4
+    uint32_t reservec8; ///< 0xC8
+    uint32_t reservecc; ///< 0xCC
+    uint32_t skillOffsetY; ///< 0xD0
+    uint32_t reserved4; ///< 0xD4
+    uint32_t reserved8; ///< 0xD8
+    uint32_t reservedc; ///< 0xDC
+    uint32_t reservee0; ///< 0xE0
+    uint32_t reservee4; ///< 0xE4
+    uint32_t reservee8; ///< 0xE8
+    uint32_t reserveec; ///< 0xEC
+    uint32_t reservef0; ///< 0xF0
+    uint32_t skillOffsetZ; ///< 0xF4
+    uint32_t skillScale; ///< 0xF8
+    uint32_t reservefc; ///< 0xFC
+    uint32_t skillScaleExt; ///< 0x100
+    uint32_t reserve104; ///< 0x104
+    uint32_t reserve108; ///< 0x108
+    uint32_t reserve10c; ///< 0x10C
+    uint32_t reserve110; ///< 0x110
+    uint32_t reserve114; ///< 0x114
+    uint32_t reserve118; ///< 0x118
+    uint32_t reserve11c; ///< 0x11C
+    uint32_t reserve120; ///< 0x120
+    uint32_t effectOffsetX; ///< 0x124
+    uint32_t reserve128; ///< 0x128
+    uint32_t reserve12c; ///< 0x12C
+    uint32_t reserve130; ///< 0x130
+    uint32_t reserve134; ///< 0x134
+    uint32_t effectOffsetY; ///< 0x138
+    uint32_t reserve13c; ///< 0x13C
+    uint32_t reserve140; ///< 0x140
+    uint32_t reserve144; ///< 0x144
+    uint32_t reserve148; ///< 0x148
+    uint32_t reserve14c; ///< 0x14C
+    uint32_t effectOffsetZ; ///< 0x150
+    uint32_t reserve154; ///< 0x154
+    uint32_t reserve158; ///< 0x158
+    uint32_t reserve15c; ///< 0x15C
+    uint32_t reserve160; ///< 0x160
+    uint32_t reserve164; ///< 0x164
+    uint32_t cameraOffsetZ; ///< 0x168
+    uint32_t reserve16c; ///< 0x16C
+    uint32_t reserve170; ///< 0x170
+    uint32_t reserve174; ///< 0x174
+    uint32_t reserve178; ///< 0x178
+    uint32_t reserve17c; ///< 0x17C
+    uint32_t reserve180; ///< 0x180
+    uint32_t cameraOffsetX; ///< 0x184
+    uint32_t reserve188; ///< 0x188
+    uint32_t reserve18c; ///< 0x18C
+    uint32_t reserve190; ///< 0x190
+    uint32_t reserve194; ///< 0x194
+    uint32_t reserve198; ///< 0x198
+    uint32_t reserve19c; ///< 0x19C
+    uint32_t cameraOffsetY; ///< 0x1A0
+    uint32_t reserve1a4; ///< 0x1A4
+    uint32_t reserve1a8; ///< 0x1A8
+    uint32_t reserve1ac; ///< 0x1AC
+    uint32_t reserve1b0; ///< 0x1B0
+    uint32_t reserve1b4; ///< 0x1B4
+    uint32_t reserve1b8; ///< 0x1B8
+    uint32_t reserve1bc; ///< 0x1BC
+    uint32_t reserve1c0; ///< 0x1C0
+    uint32_t reserve1c4; ///< 0x1C4
+    uint32_t reserve1c8; ///< 0x1C8
+    uint32_t reserve1cc; ///< 0x1CC
+    uint32_t reserve1d0; ///< 0x1D0
+    uint32_t reserve1d4; ///< 0x1D4
+    uint32_t reserve1d8; ///< 0x1D8
+    uint32_t reserve1dc; ///< 0x1DC
+    uint32_t reserve1e0; ///< 0x1E0
+    uint32_t reserve1e4; ///< 0x1E4
+    uint32_t reserve1e8; ///< 0x1E8
+    uint32_t reserve1ec; ///< 0x1EC
+    uint32_t reserve1f0; ///< 0x1F0
+    uint32_t reserve1f4; ///< 0x1F4
+    uint32_t cameraAnimTable; ///< 0x1F8
+    uint32_t reserve1fc; ///< 0x1FC
+    uint32_t reserve200; ///< 0x200
+    uint32_t reserve204; ///< 0x204
+    uint32_t reserve208; ///< 0x208
+    uint32_t reserve20c; ///< 0x20C
+    uint32_t reserve210; ///< 0x210
+    uint32_t reserve214; ///< 0x214
+    uint32_t reserve218; ///< 0x218
+    uint32_t reserve21c; ///< 0x21C
+    uint32_t reserve220; ///< 0x220
+    uint32_t reserve224; ///< 0x224
+    uint32_t reserve228; ///< 0x228
+    uint32_t reserve22c; ///< 0x22C
+    uint32_t reserve230; ///< 0x230
+    uint32_t reserve234; ///< 0x234
+    uint32_t reserve238; ///< 0x238
+    uint32_t reserve23c; ///< 0x23C
+} datPersonaCamera;
+SIZE_ASSERT(datPersonaCamera, 576);
+OFFSET_ASSERT(datPersonaCamera, personaId, 0);
+OFFSET_ASSERT(datPersonaCamera, modelId, 4);
+OFFSET_ASSERT(datPersonaCamera, cameraSeq, 8);
+OFFSET_ASSERT(datPersonaCamera, cameraFrames, 12);
+OFFSET_ASSERT(datPersonaCamera, skillModelId, 16);
+OFFSET_ASSERT(datPersonaCamera, cameraEase, 20);
+OFFSET_ASSERT(datPersonaCamera, cameraDelay, 24);
+OFFSET_ASSERT(datPersonaCamera, cameraSpeed, 28);
+OFFSET_ASSERT(datPersonaCamera, cameraFov, 32);
+OFFSET_ASSERT(datPersonaCamera, cameraNear, 36);
+OFFSET_ASSERT(datPersonaCamera, cameraFar, 40);
+OFFSET_ASSERT(datPersonaCamera, cameraPitch, 44);
+OFFSET_ASSERT(datPersonaCamera, cameraYaw, 48);
+OFFSET_ASSERT(datPersonaCamera, cameraRoll, 52);
+OFFSET_ASSERT(datPersonaCamera, cameraBlend, 56);
+OFFSET_ASSERT(datPersonaCamera, cameraHold, 60);
+OFFSET_ASSERT(datPersonaCamera, cameraCut, 64);
+OFFSET_ASSERT(datPersonaCamera, cameraLock, 68);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetRotZ, 72);
+OFFSET_ASSERT(datPersonaCamera, reserve4c, 76);
+OFFSET_ASSERT(datPersonaCamera, reserve50, 80);
+OFFSET_ASSERT(datPersonaCamera, reserve54, 84);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetRotX, 88);
+OFFSET_ASSERT(datPersonaCamera, reserve5c, 92);
+OFFSET_ASSERT(datPersonaCamera, reserve60, 96);
+OFFSET_ASSERT(datPersonaCamera, reserve64, 100);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetRotY, 104);
+OFFSET_ASSERT(datPersonaCamera, reserve6c, 108);
+OFFSET_ASSERT(datPersonaCamera, reserve70, 112);
+OFFSET_ASSERT(datPersonaCamera, reserve74, 116);
+OFFSET_ASSERT(datPersonaCamera, reserve78, 120);
+OFFSET_ASSERT(datPersonaCamera, reserve7c, 124);
+OFFSET_ASSERT(datPersonaCamera, reserve80, 128);
+OFFSET_ASSERT(datPersonaCamera, reserve84, 132);
+OFFSET_ASSERT(datPersonaCamera, reserve88, 136);
+OFFSET_ASSERT(datPersonaCamera, reserve8c, 140);
+OFFSET_ASSERT(datPersonaCamera, reserve90, 144);
+OFFSET_ASSERT(datPersonaCamera, reserve94, 148);
+OFFSET_ASSERT(datPersonaCamera, reserve98, 152);
+OFFSET_ASSERT(datPersonaCamera, reserve9c, 156);
+OFFSET_ASSERT(datPersonaCamera, reservea0, 160);
+OFFSET_ASSERT(datPersonaCamera, reservea4, 164);
+OFFSET_ASSERT(datPersonaCamera, reservea8, 168);
+OFFSET_ASSERT(datPersonaCamera, reserveac, 172);
+OFFSET_ASSERT(datPersonaCamera, reserveb0, 176);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetFlags, 180);
+OFFSET_ASSERT(datPersonaCamera, reserveb8, 184);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetX, 188);
+OFFSET_ASSERT(datPersonaCamera, reservec0, 192);
+OFFSET_ASSERT(datPersonaCamera, reservec4, 196);
+OFFSET_ASSERT(datPersonaCamera, reservec8, 200);
+OFFSET_ASSERT(datPersonaCamera, reservecc, 204);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetY, 208);
+OFFSET_ASSERT(datPersonaCamera, reserved4, 212);
+OFFSET_ASSERT(datPersonaCamera, reserved8, 216);
+OFFSET_ASSERT(datPersonaCamera, reservedc, 220);
+OFFSET_ASSERT(datPersonaCamera, reservee0, 224);
+OFFSET_ASSERT(datPersonaCamera, reservee4, 228);
+OFFSET_ASSERT(datPersonaCamera, reservee8, 232);
+OFFSET_ASSERT(datPersonaCamera, reserveec, 236);
+OFFSET_ASSERT(datPersonaCamera, reservef0, 240);
+OFFSET_ASSERT(datPersonaCamera, skillOffsetZ, 244);
+OFFSET_ASSERT(datPersonaCamera, skillScale, 248);
+OFFSET_ASSERT(datPersonaCamera, reservefc, 252);
+OFFSET_ASSERT(datPersonaCamera, skillScaleExt, 256);
+OFFSET_ASSERT(datPersonaCamera, reserve104, 260);
+OFFSET_ASSERT(datPersonaCamera, reserve108, 264);
+OFFSET_ASSERT(datPersonaCamera, reserve10c, 268);
+OFFSET_ASSERT(datPersonaCamera, reserve110, 272);
+OFFSET_ASSERT(datPersonaCamera, reserve114, 276);
+OFFSET_ASSERT(datPersonaCamera, reserve118, 280);
+OFFSET_ASSERT(datPersonaCamera, reserve11c, 284);
+OFFSET_ASSERT(datPersonaCamera, reserve120, 288);
+OFFSET_ASSERT(datPersonaCamera, effectOffsetX, 292);
+OFFSET_ASSERT(datPersonaCamera, reserve128, 296);
+OFFSET_ASSERT(datPersonaCamera, reserve12c, 300);
+OFFSET_ASSERT(datPersonaCamera, reserve130, 304);
+OFFSET_ASSERT(datPersonaCamera, reserve134, 308);
+OFFSET_ASSERT(datPersonaCamera, effectOffsetY, 312);
+OFFSET_ASSERT(datPersonaCamera, reserve13c, 316);
+OFFSET_ASSERT(datPersonaCamera, reserve140, 320);
+OFFSET_ASSERT(datPersonaCamera, reserve144, 324);
+OFFSET_ASSERT(datPersonaCamera, reserve148, 328);
+OFFSET_ASSERT(datPersonaCamera, reserve14c, 332);
+OFFSET_ASSERT(datPersonaCamera, effectOffsetZ, 336);
+OFFSET_ASSERT(datPersonaCamera, reserve154, 340);
+OFFSET_ASSERT(datPersonaCamera, reserve158, 344);
+OFFSET_ASSERT(datPersonaCamera, reserve15c, 348);
+OFFSET_ASSERT(datPersonaCamera, reserve160, 352);
+OFFSET_ASSERT(datPersonaCamera, reserve164, 356);
+OFFSET_ASSERT(datPersonaCamera, cameraOffsetZ, 360);
+OFFSET_ASSERT(datPersonaCamera, reserve16c, 364);
+OFFSET_ASSERT(datPersonaCamera, reserve170, 368);
+OFFSET_ASSERT(datPersonaCamera, reserve174, 372);
+OFFSET_ASSERT(datPersonaCamera, reserve178, 376);
+OFFSET_ASSERT(datPersonaCamera, reserve17c, 380);
+OFFSET_ASSERT(datPersonaCamera, reserve180, 384);
+OFFSET_ASSERT(datPersonaCamera, cameraOffsetX, 388);
+OFFSET_ASSERT(datPersonaCamera, reserve188, 392);
+OFFSET_ASSERT(datPersonaCamera, reserve18c, 396);
+OFFSET_ASSERT(datPersonaCamera, reserve190, 400);
+OFFSET_ASSERT(datPersonaCamera, reserve194, 404);
+OFFSET_ASSERT(datPersonaCamera, reserve198, 408);
+OFFSET_ASSERT(datPersonaCamera, reserve19c, 412);
+OFFSET_ASSERT(datPersonaCamera, cameraOffsetY, 416);
+OFFSET_ASSERT(datPersonaCamera, reserve1a4, 420);
+OFFSET_ASSERT(datPersonaCamera, reserve1a8, 424);
+OFFSET_ASSERT(datPersonaCamera, reserve1ac, 428);
+OFFSET_ASSERT(datPersonaCamera, reserve1b0, 432);
+OFFSET_ASSERT(datPersonaCamera, reserve1b4, 436);
+OFFSET_ASSERT(datPersonaCamera, reserve1b8, 440);
+OFFSET_ASSERT(datPersonaCamera, reserve1bc, 444);
+OFFSET_ASSERT(datPersonaCamera, reserve1c0, 448);
+OFFSET_ASSERT(datPersonaCamera, reserve1c4, 452);
+OFFSET_ASSERT(datPersonaCamera, reserve1c8, 456);
+OFFSET_ASSERT(datPersonaCamera, reserve1cc, 460);
+OFFSET_ASSERT(datPersonaCamera, reserve1d0, 464);
+OFFSET_ASSERT(datPersonaCamera, reserve1d4, 468);
+OFFSET_ASSERT(datPersonaCamera, reserve1d8, 472);
+OFFSET_ASSERT(datPersonaCamera, reserve1dc, 476);
+OFFSET_ASSERT(datPersonaCamera, reserve1e0, 480);
+OFFSET_ASSERT(datPersonaCamera, reserve1e4, 484);
+OFFSET_ASSERT(datPersonaCamera, reserve1e8, 488);
+OFFSET_ASSERT(datPersonaCamera, reserve1ec, 492);
+OFFSET_ASSERT(datPersonaCamera, reserve1f0, 496);
+OFFSET_ASSERT(datPersonaCamera, reserve1f4, 500);
+OFFSET_ASSERT(datPersonaCamera, cameraAnimTable, 504);
+OFFSET_ASSERT(datPersonaCamera, reserve1fc, 508);
+OFFSET_ASSERT(datPersonaCamera, reserve200, 512);
+OFFSET_ASSERT(datPersonaCamera, reserve204, 516);
+OFFSET_ASSERT(datPersonaCamera, reserve208, 520);
+OFFSET_ASSERT(datPersonaCamera, reserve20c, 524);
+OFFSET_ASSERT(datPersonaCamera, reserve210, 528);
+OFFSET_ASSERT(datPersonaCamera, reserve214, 532);
+OFFSET_ASSERT(datPersonaCamera, reserve218, 536);
+OFFSET_ASSERT(datPersonaCamera, reserve21c, 540);
+OFFSET_ASSERT(datPersonaCamera, reserve220, 544);
+OFFSET_ASSERT(datPersonaCamera, reserve224, 548);
+OFFSET_ASSERT(datPersonaCamera, reserve228, 552);
+OFFSET_ASSERT(datPersonaCamera, reserve22c, 556);
+OFFSET_ASSERT(datPersonaCamera, reserve230, 560);
+OFFSET_ASSERT(datPersonaCamera, reserve234, 564);
+OFFSET_ASSERT(datPersonaCamera, reserve238, 568);
+OFFSET_ASSERT(datPersonaCamera, reserve23c, 572);
 
-struct datPersonaGrowthTable_tag
+/// Size 0x46.
+typedef struct datPersonaGrowthTable_tag
 {
-    uint8_t paramsUp[5];
-    uint8_t pad_5[1];
-    uint8_t event[64];
-};
-SIZE_ASSERT(datPersonaGrowthTable_tag, 70);
-OFFSET_ASSERT(datPersonaGrowthTable_tag, paramsUp, 0);
-OFFSET_ASSERT(datPersonaGrowthTable_tag, pad_5, 5);
-OFFSET_ASSERT(datPersonaGrowthTable_tag, event, 6);
+    uint8_t paramsUp[5]; ///< 0x0
+    uint8_t pad_5[1]; ///< 0x5
+    uint8_t event[64]; ///< 0x6
+} datPersonaGrowthTable;
+SIZE_ASSERT(datPersonaGrowthTable, 70);
+OFFSET_ASSERT(datPersonaGrowthTable, paramsUp, 0);
+OFFSET_ASSERT(datPersonaGrowthTable, pad_5, 5);
+OFFSET_ASSERT(datPersonaGrowthTable, event, 6);
 
-struct datPersonaModel_tag
+/// Size 0x94.
+typedef struct datPersonaModel_tag
 {
-    uint32_t flags;
-    f32 normalCylinderCenterX;
-    f32 normalCylinderCenterY;
-    f32 normalCylinderCenterZ;
-    f32 normalCylinderVirtualHeight;
-    f32 normalCylinderVirtualRadius;
-    f32 buturiCylinderCenterX;
-    f32 buturiCylinderCenterY;
-    f32 buturiCylinderCenterZ;
-    f32 buturiCylinderVirtualHeight;
-    f32 buturiCylinderVirtualRadius;
-    f32 skillCCylinderCenterX;
-    f32 skillCCylinderCenterY;
-    f32 skillCCylinderCenterZ;
-    f32 skillCCylinderVirtualHeight;
-    f32 skillCCylinderVirtualRadius;
-    f32 skillSCylinderCenterX;
-    f32 skillSCylinderCenterY;
-    f32 skillSCylinderCenterZ;
-    f32 skillSCylinderVirtualHeight;
-    f32 skillSCylinderVirtualRadius;
-    uint16_t buturiPositionX;
-    uint16_t buturiPositionY;
-    uint16_t buturiPositionZ;
-    uint16_t magicPositionX;
-    uint16_t magicPositionY;
-    uint16_t magicPositionZ;
-    uint16_t battleModelScale;
-    uint16_t frameDataPersonaNormalAttackAttackHitRegFrames[8];
-    uint16_t frameDataPersonaNormalAttackAttackAnimationSpeed;
-    uint16_t frameDataPersonaNormalAttackDistanceFromTarget;
-    uint16_t frameDataPersonaNormalAttackStop;
-    uint16_t frameDataPersonaNormalAttackBlend;
-    uint16_t frameDataPersonaMagicAttackAttackHitRegFrames[8];
-    uint16_t frameDataPersonaMagicAttackAttackAnimationSpeed;
-    uint16_t frameDataPersonaMagicAttackDistanceFromTarget;
-    uint16_t frameDataPersonaMagicAttackStop;
-    uint16_t frameDataPersonaMagicAttackBlend;
-    uint8_t alpha;
-    uint8_t alignmentReserve;
-};
-SIZE_ASSERT(datPersonaModel_tag, 148);
-OFFSET_ASSERT(datPersonaModel_tag, flags, 0);
-OFFSET_ASSERT(datPersonaModel_tag, normalCylinderCenterX, 4);
-OFFSET_ASSERT(datPersonaModel_tag, normalCylinderCenterY, 8);
-OFFSET_ASSERT(datPersonaModel_tag, normalCylinderCenterZ, 12);
-OFFSET_ASSERT(datPersonaModel_tag, normalCylinderVirtualHeight, 16);
-OFFSET_ASSERT(datPersonaModel_tag, normalCylinderVirtualRadius, 20);
-OFFSET_ASSERT(datPersonaModel_tag, buturiCylinderCenterX, 24);
-OFFSET_ASSERT(datPersonaModel_tag, buturiCylinderCenterY, 28);
-OFFSET_ASSERT(datPersonaModel_tag, buturiCylinderCenterZ, 32);
-OFFSET_ASSERT(datPersonaModel_tag, buturiCylinderVirtualHeight, 36);
-OFFSET_ASSERT(datPersonaModel_tag, buturiCylinderVirtualRadius, 40);
-OFFSET_ASSERT(datPersonaModel_tag, skillCCylinderCenterX, 44);
-OFFSET_ASSERT(datPersonaModel_tag, skillCCylinderCenterY, 48);
-OFFSET_ASSERT(datPersonaModel_tag, skillCCylinderCenterZ, 52);
-OFFSET_ASSERT(datPersonaModel_tag, skillCCylinderVirtualHeight, 56);
-OFFSET_ASSERT(datPersonaModel_tag, skillCCylinderVirtualRadius, 60);
-OFFSET_ASSERT(datPersonaModel_tag, skillSCylinderCenterX, 64);
-OFFSET_ASSERT(datPersonaModel_tag, skillSCylinderCenterY, 68);
-OFFSET_ASSERT(datPersonaModel_tag, skillSCylinderCenterZ, 72);
-OFFSET_ASSERT(datPersonaModel_tag, skillSCylinderVirtualHeight, 76);
-OFFSET_ASSERT(datPersonaModel_tag, skillSCylinderVirtualRadius, 80);
-OFFSET_ASSERT(datPersonaModel_tag, buturiPositionX, 84);
-OFFSET_ASSERT(datPersonaModel_tag, buturiPositionY, 86);
-OFFSET_ASSERT(datPersonaModel_tag, buturiPositionZ, 88);
-OFFSET_ASSERT(datPersonaModel_tag, magicPositionX, 90);
-OFFSET_ASSERT(datPersonaModel_tag, magicPositionY, 92);
-OFFSET_ASSERT(datPersonaModel_tag, magicPositionZ, 94);
-OFFSET_ASSERT(datPersonaModel_tag, battleModelScale, 96);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaNormalAttackAttackHitRegFrames, 98);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaNormalAttackAttackAnimationSpeed, 114);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaNormalAttackDistanceFromTarget, 116);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaNormalAttackStop, 118);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaNormalAttackBlend, 120);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaMagicAttackAttackHitRegFrames, 122);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaMagicAttackAttackAnimationSpeed, 138);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaMagicAttackDistanceFromTarget, 140);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaMagicAttackStop, 142);
-OFFSET_ASSERT(datPersonaModel_tag, frameDataPersonaMagicAttackBlend, 144);
-OFFSET_ASSERT(datPersonaModel_tag, alpha, 146);
-OFFSET_ASSERT(datPersonaModel_tag, alignmentReserve, 147);
+    uint32_t flags; ///< 0x0
+    f32 normalCylinderCenterX; ///< 0x4
+    f32 normalCylinderCenterY; ///< 0x8
+    f32 normalCylinderCenterZ; ///< 0xC
+    f32 normalCylinderVirtualHeight; ///< 0x10
+    f32 normalCylinderVirtualRadius; ///< 0x14
+    f32 buturiCylinderCenterX; ///< 0x18
+    f32 buturiCylinderCenterY; ///< 0x1C
+    f32 buturiCylinderCenterZ; ///< 0x20
+    f32 buturiCylinderVirtualHeight; ///< 0x24
+    f32 buturiCylinderVirtualRadius; ///< 0x28
+    f32 skillCCylinderCenterX; ///< 0x2C
+    f32 skillCCylinderCenterY; ///< 0x30
+    f32 skillCCylinderCenterZ; ///< 0x34
+    f32 skillCCylinderVirtualHeight; ///< 0x38
+    f32 skillCCylinderVirtualRadius; ///< 0x3C
+    f32 skillSCylinderCenterX; ///< 0x40
+    f32 skillSCylinderCenterY; ///< 0x44
+    f32 skillSCylinderCenterZ; ///< 0x48
+    f32 skillSCylinderVirtualHeight; ///< 0x4C
+    f32 skillSCylinderVirtualRadius; ///< 0x50
+    uint16_t buturiPositionX; ///< 0x54
+    uint16_t buturiPositionY; ///< 0x56
+    uint16_t buturiPositionZ; ///< 0x58
+    uint16_t magicPositionX; ///< 0x5A
+    uint16_t magicPositionY; ///< 0x5C
+    uint16_t magicPositionZ; ///< 0x5E
+    uint16_t battleModelScale; ///< 0x60
+    uint16_t frameDataPersonaNormalAttackAttackHitRegFrames[8]; ///< 0x62
+    uint16_t frameDataPersonaNormalAttackAttackAnimationSpeed; ///< 0x72
+    uint16_t frameDataPersonaNormalAttackDistanceFromTarget; ///< 0x74
+    uint16_t frameDataPersonaNormalAttackStop; ///< 0x76
+    uint16_t frameDataPersonaNormalAttackBlend; ///< 0x78
+    uint16_t frameDataPersonaMagicAttackAttackHitRegFrames[8]; ///< 0x7A
+    uint16_t frameDataPersonaMagicAttackAttackAnimationSpeed; ///< 0x8A
+    uint16_t frameDataPersonaMagicAttackDistanceFromTarget; ///< 0x8C
+    uint16_t frameDataPersonaMagicAttackStop; ///< 0x8E
+    uint16_t frameDataPersonaMagicAttackBlend; ///< 0x90
+    uint8_t alpha; ///< 0x92
+    uint8_t alignmentReserve; ///< 0x93
+} datPersonaModel;
+SIZE_ASSERT(datPersonaModel, 148);
+OFFSET_ASSERT(datPersonaModel, flags, 0);
+OFFSET_ASSERT(datPersonaModel, normalCylinderCenterX, 4);
+OFFSET_ASSERT(datPersonaModel, normalCylinderCenterY, 8);
+OFFSET_ASSERT(datPersonaModel, normalCylinderCenterZ, 12);
+OFFSET_ASSERT(datPersonaModel, normalCylinderVirtualHeight, 16);
+OFFSET_ASSERT(datPersonaModel, normalCylinderVirtualRadius, 20);
+OFFSET_ASSERT(datPersonaModel, buturiCylinderCenterX, 24);
+OFFSET_ASSERT(datPersonaModel, buturiCylinderCenterY, 28);
+OFFSET_ASSERT(datPersonaModel, buturiCylinderCenterZ, 32);
+OFFSET_ASSERT(datPersonaModel, buturiCylinderVirtualHeight, 36);
+OFFSET_ASSERT(datPersonaModel, buturiCylinderVirtualRadius, 40);
+OFFSET_ASSERT(datPersonaModel, skillCCylinderCenterX, 44);
+OFFSET_ASSERT(datPersonaModel, skillCCylinderCenterY, 48);
+OFFSET_ASSERT(datPersonaModel, skillCCylinderCenterZ, 52);
+OFFSET_ASSERT(datPersonaModel, skillCCylinderVirtualHeight, 56);
+OFFSET_ASSERT(datPersonaModel, skillCCylinderVirtualRadius, 60);
+OFFSET_ASSERT(datPersonaModel, skillSCylinderCenterX, 64);
+OFFSET_ASSERT(datPersonaModel, skillSCylinderCenterY, 68);
+OFFSET_ASSERT(datPersonaModel, skillSCylinderCenterZ, 72);
+OFFSET_ASSERT(datPersonaModel, skillSCylinderVirtualHeight, 76);
+OFFSET_ASSERT(datPersonaModel, skillSCylinderVirtualRadius, 80);
+OFFSET_ASSERT(datPersonaModel, buturiPositionX, 84);
+OFFSET_ASSERT(datPersonaModel, buturiPositionY, 86);
+OFFSET_ASSERT(datPersonaModel, buturiPositionZ, 88);
+OFFSET_ASSERT(datPersonaModel, magicPositionX, 90);
+OFFSET_ASSERT(datPersonaModel, magicPositionY, 92);
+OFFSET_ASSERT(datPersonaModel, magicPositionZ, 94);
+OFFSET_ASSERT(datPersonaModel, battleModelScale, 96);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaNormalAttackAttackHitRegFrames, 98);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaNormalAttackAttackAnimationSpeed, 114);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaNormalAttackDistanceFromTarget, 116);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaNormalAttackStop, 118);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaNormalAttackBlend, 120);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaMagicAttackAttackHitRegFrames, 122);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaMagicAttackAttackAnimationSpeed, 138);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaMagicAttackDistanceFromTarget, 140);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaMagicAttackStop, 142);
+OFFSET_ASSERT(datPersonaModel, frameDataPersonaMagicAttackBlend, 144);
+OFFSET_ASSERT(datPersonaModel, alpha, 146);
+OFFSET_ASSERT(datPersonaModel, alignmentReserve, 147);
 
-struct datPersonaTable_tag
+/// Size 0xE.
+typedef struct datPersonaTable_tag
 {
-    u16 flag;
-    u8 race;
-    u8 level;
-    u8 params[5];
-    u8 breakage;
-    u16 succession;
-    u8 conception;
-    u8 message;
-};
-SIZE_ASSERT(datPersonaTable_tag, 14);
-OFFSET_ASSERT(datPersonaTable_tag, flag, 0);
-OFFSET_ASSERT(datPersonaTable_tag, race, 2);
-OFFSET_ASSERT(datPersonaTable_tag, level, 3);
-OFFSET_ASSERT(datPersonaTable_tag, params, 4);
-OFFSET_ASSERT(datPersonaTable_tag, breakage, 9);
-OFFSET_ASSERT(datPersonaTable_tag, succession, 10);
-OFFSET_ASSERT(datPersonaTable_tag, conception, 12);
-OFFSET_ASSERT(datPersonaTable_tag, message, 13);
+    u16 flag; ///< 0x0
+    u8 race; ///< 0x2
+    u8 level; ///< 0x3
+    u8 params[5]; ///< 0x4
+    u8 breakage; ///< 0x9
+    u16 succession; ///< 0xA
+    u8 conception; ///< 0xC
+    u8 message; ///< 0xD
+} datPersonaTable;
+SIZE_ASSERT(datPersonaTable, 14);
+OFFSET_ASSERT(datPersonaTable, flag, 0);
+OFFSET_ASSERT(datPersonaTable, race, 2);
+OFFSET_ASSERT(datPersonaTable, level, 3);
+OFFSET_ASSERT(datPersonaTable, params, 4);
+OFFSET_ASSERT(datPersonaTable, breakage, 9);
+OFFSET_ASSERT(datPersonaTable, succession, 10);
+OFFSET_ASSERT(datPersonaTable, conception, 12);
+OFFSET_ASSERT(datPersonaTable, message, 13);
 
-struct datPlayerCameraTable_tag
+/// Size 0x288.
+typedef struct datPlayerCameraTable_tag
 {
-    uint8_t target[648];
-};
-SIZE_ASSERT(datPlayerCameraTable_tag, 648);
-OFFSET_ASSERT(datPlayerCameraTable_tag, target, 0);
+    uint8_t target[648]; ///< 0x0
+} datPlayerCameraTable;
+SIZE_ASSERT(datPlayerCameraTable, 648);
+OFFSET_ASSERT(datPlayerCameraTable, target, 0);
 
-struct datPlayerVisualTable_tag
+/// Size 0x194.
+typedef struct datPlayerVisualTable_tag
 {
-    uint8_t collision[260];
-    uint16_t scale;
-    uint16_t status_scale;
-    uint16_t effect_scale;
-    uint8_t pad_10a[2];
-    uint8_t move[16];
-    uint8_t animation[120];
-};
-SIZE_ASSERT(datPlayerVisualTable_tag, 404);
-OFFSET_ASSERT(datPlayerVisualTable_tag, collision, 0);
-OFFSET_ASSERT(datPlayerVisualTable_tag, scale, 260);
-OFFSET_ASSERT(datPlayerVisualTable_tag, status_scale, 262);
-OFFSET_ASSERT(datPlayerVisualTable_tag, effect_scale, 264);
-OFFSET_ASSERT(datPlayerVisualTable_tag, pad_10a, 266);
-OFFSET_ASSERT(datPlayerVisualTable_tag, move, 268);
-OFFSET_ASSERT(datPlayerVisualTable_tag, animation, 284);
+    uint8_t collision[260]; ///< 0x0
+    uint16_t scale; ///< 0x104
+    uint16_t status_scale; ///< 0x106
+    uint16_t effect_scale; ///< 0x108
+    uint8_t pad_10a[2]; ///< 0x10A
+    uint8_t move[16]; ///< 0x10C
+    uint8_t animation[120]; ///< 0x11C
+} datPlayerVisualTable;
+SIZE_ASSERT(datPlayerVisualTable, 404);
+OFFSET_ASSERT(datPlayerVisualTable, collision, 0);
+OFFSET_ASSERT(datPlayerVisualTable, scale, 260);
+OFFSET_ASSERT(datPlayerVisualTable, status_scale, 262);
+OFFSET_ASSERT(datPlayerVisualTable, effect_scale, 264);
+OFFSET_ASSERT(datPlayerVisualTable, pad_10a, 266);
+OFFSET_ASSERT(datPlayerVisualTable, move, 268);
+OFFSET_ASSERT(datPlayerVisualTable, animation, 284);
 
-struct datSkillTable_tag
+/// Size 0x8.
+typedef struct datSkillTable_tag
 {
-    uint8_t attr;
-    uint8_t type;
-    uint8_t inheritableSkill;
-    uint8_t reserve3;
-    uint32_t rawValue;
-};
-SIZE_ASSERT(datSkillTable_tag, 8);
-OFFSET_ASSERT(datSkillTable_tag, attr, 0);
-OFFSET_ASSERT(datSkillTable_tag, type, 1);
-OFFSET_ASSERT(datSkillTable_tag, inheritableSkill, 2);
-OFFSET_ASSERT(datSkillTable_tag, reserve3, 3);
-OFFSET_ASSERT(datSkillTable_tag, rawValue, 4);
+    uint8_t attr; ///< 0x0
+    uint8_t type; ///< 0x1
+    uint8_t inheritableSkill; ///< 0x2
+    uint8_t reserve3; ///< 0x3
+    uint32_t rawValue; ///< 0x4
+} datSkillTable;
+SIZE_ASSERT(datSkillTable, 8);
+OFFSET_ASSERT(datSkillTable, attr, 0);
+OFFSET_ASSERT(datSkillTable, type, 1);
+OFFSET_ASSERT(datSkillTable, inheritableSkill, 2);
+OFFSET_ASSERT(datSkillTable, reserve3, 3);
+OFFSET_ASSERT(datSkillTable, rawValue, 4);
 
-struct datTableFindResult_tag
+/// Size 0x10.
+typedef struct datTableFindResult_tag
 {
-    u8 id[4];
-    s32 chance;
-    u8 unk8[4];
-    f32 scale;
-};
-SIZE_ASSERT(datTableFindResult_tag, 16);
-OFFSET_ASSERT(datTableFindResult_tag, id, 0);
-OFFSET_ASSERT(datTableFindResult_tag, chance, 4);
-OFFSET_ASSERT(datTableFindResult_tag, unk8, 8);
-OFFSET_ASSERT(datTableFindResult_tag, scale, 12);
+    u8 id[4]; ///< 0x0
+    s32 chance; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 scale; ///< 0xC
+} datTableFindResult;
+SIZE_ASSERT(datTableFindResult, 16);
+OFFSET_ASSERT(datTableFindResult, id, 0);
+OFFSET_ASSERT(datTableFindResult, chance, 4);
+OFFSET_ASSERT(datTableFindResult, unk8, 8);
+OFFSET_ASSERT(datTableFindResult, scale, 12);
 
-struct datTableFlagEntry_tag
+/// Size 0x8.
+typedef struct datTableFlagEntry_tag
 {
-    u8 key[1];
-    u8 flags;
-    u8 unk2[6];
-};
-SIZE_ASSERT(datTableFlagEntry_tag, 8);
-OFFSET_ASSERT(datTableFlagEntry_tag, key, 0);
-OFFSET_ASSERT(datTableFlagEntry_tag, flags, 1);
-OFFSET_ASSERT(datTableFlagEntry_tag, unk2, 2);
+    u8 key[1]; ///< 0x0
+    u8 flags; ///< 0x1
+    u8 unk2[6]; ///< 0x2
+} datTableFlagEntry;
+SIZE_ASSERT(datTableFlagEntry, 8);
+OFFSET_ASSERT(datTableFlagEntry, key, 0);
+OFFSET_ASSERT(datTableFlagEntry, flags, 1);
+OFFSET_ASSERT(datTableFlagEntry, unk2, 2);
 
-struct datTableFlagGroup_tag
+/// Size 0x3.
+typedef struct datTableFlagGroup_tag
 {
-    u8 unk0[2];
-    u8 flags;
-};
-SIZE_ASSERT(datTableFlagGroup_tag, 3);
-OFFSET_ASSERT(datTableFlagGroup_tag, unk0, 0);
-OFFSET_ASSERT(datTableFlagGroup_tag, flags, 2);
+    u8 unk0[2]; ///< 0x0
+    u8 flags; ///< 0x2
+} datTableFlagGroup;
+SIZE_ASSERT(datTableFlagGroup, 3);
+OFFSET_ASSERT(datTableFlagGroup, unk0, 0);
+OFFSET_ASSERT(datTableFlagGroup, flags, 2);
 
-struct datTableGroupHeader_tag
+/// Size 0x3.
+typedef struct datTableGroupHeader_tag
 {
-    u8 unk0[2];
-    u8 entryCount;
-};
-SIZE_ASSERT(datTableGroupHeader_tag, 3);
-OFFSET_ASSERT(datTableGroupHeader_tag, unk0, 0);
-OFFSET_ASSERT(datTableGroupHeader_tag, entryCount, 2);
+    u8 unk0[2]; ///< 0x0
+    u8 entryCount; ///< 0x2
+} datTableGroupHeader;
+SIZE_ASSERT(datTableGroupHeader, 3);
+OFFSET_ASSERT(datTableGroupHeader, unk0, 0);
+OFFSET_ASSERT(datTableGroupHeader, entryCount, 2);
 
-struct datTablePersonaResult_tag
+/// Size 0x10.
+typedef struct datTablePersonaResult_tag
 {
-    u8 unk0[4];
-    s32 rate;
-    u8 unk8[4];
-    f32 scale;
-};
-SIZE_ASSERT(datTablePersonaResult_tag, 16);
-OFFSET_ASSERT(datTablePersonaResult_tag, unk0, 0);
-OFFSET_ASSERT(datTablePersonaResult_tag, rate, 4);
-OFFSET_ASSERT(datTablePersonaResult_tag, unk8, 8);
-OFFSET_ASSERT(datTablePersonaResult_tag, scale, 12);
+    s16 personaId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 rate; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 scale; ///< 0xC
+} datTablePersonaResult;
+SIZE_ASSERT(datTablePersonaResult, 16);
+OFFSET_ASSERT(datTablePersonaResult, personaId, 0);
+OFFSET_ASSERT(datTablePersonaResult, unk2, 2);
+OFFSET_ASSERT(datTablePersonaResult, rate, 4);
+OFFSET_ASSERT(datTablePersonaResult, unk8, 8);
+OFFSET_ASSERT(datTablePersonaResult, scale, 12);
 
-struct datTableTalkInfo_tag
+/// Size 0x8.
+typedef struct datTableTalkInfo_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(datTableTalkInfo_tag, 8);
-OFFSET_ASSERT(datTableTalkInfo_tag, unk0, 0);
-OFFSET_ASSERT(datTableTalkInfo_tag, flags, 4);
+    s16 talkId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 flags; ///< 0x4
+} datTableTalkInfo;
+SIZE_ASSERT(datTableTalkInfo, 8);
+OFFSET_ASSERT(datTableTalkInfo, talkId, 0);
+OFFSET_ASSERT(datTableTalkInfo, unk2, 2);
+OFFSET_ASSERT(datTableTalkInfo, flags, 4);
 
-struct datTableU16Row_tag
+/// Size 0x64.
+typedef struct datTableU16Row_tag
 {
-    s16 cellA;
-    s16 cellB;
-    s16 cellC;
-    s16 cellD;
-    s16 cellE;
-    s16 cellF;
-    s16 cellG;
-    s16 cellH;
-    s16 cellI;
-    s16 cellJ;
-    s16 cellK;
-    s16 cellL;
-    s16 cellM;
-    s16 cellN;
-    s16 cellO;
-    s16 cellP;
-    s16 cellQ;
-    s16 cellR;
-    s16 cellS;
-    s16 cellT;
-    s16 cellU;
-    s16 cellV;
-    s16 cellW;
-    s16 cellX;
-    s16 cellY;
-    s16 cellZ;
-    s16 cellAa;
-    s16 cellAb;
-    s16 cellAc;
-    s16 cellAd;
-    s16 cellAe;
-    s16 cellAf;
-    s16 cellAg;
-    s16 cellAh;
-    s16 cellAi;
-    s16 cellAj;
-    s16 cellAk;
-    s16 cellAl;
-    s16 cellAm;
-    s16 cellAn;
-    s16 cellAo;
-    s16 cellAp;
-    s16 cellAq;
-    s16 cellAr;
-    s16 cellAs;
-    s16 cellAt;
-    s16 cellAu;
-    s16 cellAv;
-    s16 cellAw;
-    s16 cellAx;
-};
-SIZE_ASSERT(datTableU16Row_tag, 100);
-OFFSET_ASSERT(datTableU16Row_tag, cellA, 0);
-OFFSET_ASSERT(datTableU16Row_tag, cellB, 2);
-OFFSET_ASSERT(datTableU16Row_tag, cellC, 4);
-OFFSET_ASSERT(datTableU16Row_tag, cellD, 6);
-OFFSET_ASSERT(datTableU16Row_tag, cellE, 8);
-OFFSET_ASSERT(datTableU16Row_tag, cellF, 10);
-OFFSET_ASSERT(datTableU16Row_tag, cellG, 12);
-OFFSET_ASSERT(datTableU16Row_tag, cellH, 14);
-OFFSET_ASSERT(datTableU16Row_tag, cellI, 16);
-OFFSET_ASSERT(datTableU16Row_tag, cellJ, 18);
-OFFSET_ASSERT(datTableU16Row_tag, cellK, 20);
-OFFSET_ASSERT(datTableU16Row_tag, cellL, 22);
-OFFSET_ASSERT(datTableU16Row_tag, cellM, 24);
-OFFSET_ASSERT(datTableU16Row_tag, cellN, 26);
-OFFSET_ASSERT(datTableU16Row_tag, cellO, 28);
-OFFSET_ASSERT(datTableU16Row_tag, cellP, 30);
-OFFSET_ASSERT(datTableU16Row_tag, cellQ, 32);
-OFFSET_ASSERT(datTableU16Row_tag, cellR, 34);
-OFFSET_ASSERT(datTableU16Row_tag, cellS, 36);
-OFFSET_ASSERT(datTableU16Row_tag, cellT, 38);
-OFFSET_ASSERT(datTableU16Row_tag, cellU, 40);
-OFFSET_ASSERT(datTableU16Row_tag, cellV, 42);
-OFFSET_ASSERT(datTableU16Row_tag, cellW, 44);
-OFFSET_ASSERT(datTableU16Row_tag, cellX, 46);
-OFFSET_ASSERT(datTableU16Row_tag, cellY, 48);
-OFFSET_ASSERT(datTableU16Row_tag, cellZ, 50);
-OFFSET_ASSERT(datTableU16Row_tag, cellAa, 52);
-OFFSET_ASSERT(datTableU16Row_tag, cellAb, 54);
-OFFSET_ASSERT(datTableU16Row_tag, cellAc, 56);
-OFFSET_ASSERT(datTableU16Row_tag, cellAd, 58);
-OFFSET_ASSERT(datTableU16Row_tag, cellAe, 60);
-OFFSET_ASSERT(datTableU16Row_tag, cellAf, 62);
-OFFSET_ASSERT(datTableU16Row_tag, cellAg, 64);
-OFFSET_ASSERT(datTableU16Row_tag, cellAh, 66);
-OFFSET_ASSERT(datTableU16Row_tag, cellAi, 68);
-OFFSET_ASSERT(datTableU16Row_tag, cellAj, 70);
-OFFSET_ASSERT(datTableU16Row_tag, cellAk, 72);
-OFFSET_ASSERT(datTableU16Row_tag, cellAl, 74);
-OFFSET_ASSERT(datTableU16Row_tag, cellAm, 76);
-OFFSET_ASSERT(datTableU16Row_tag, cellAn, 78);
-OFFSET_ASSERT(datTableU16Row_tag, cellAo, 80);
-OFFSET_ASSERT(datTableU16Row_tag, cellAp, 82);
-OFFSET_ASSERT(datTableU16Row_tag, cellAq, 84);
-OFFSET_ASSERT(datTableU16Row_tag, cellAr, 86);
-OFFSET_ASSERT(datTableU16Row_tag, cellAs, 88);
-OFFSET_ASSERT(datTableU16Row_tag, cellAt, 90);
-OFFSET_ASSERT(datTableU16Row_tag, cellAu, 92);
-OFFSET_ASSERT(datTableU16Row_tag, cellAv, 94);
-OFFSET_ASSERT(datTableU16Row_tag, cellAw, 96);
-OFFSET_ASSERT(datTableU16Row_tag, cellAx, 98);
+    s16 cellA; ///< 0x0
+    s16 cellB; ///< 0x2
+    s16 cellC; ///< 0x4
+    s16 cellD; ///< 0x6
+    s16 cellE; ///< 0x8
+    s16 cellF; ///< 0xA
+    s16 cellG; ///< 0xC
+    s16 cellH; ///< 0xE
+    s16 cellI; ///< 0x10
+    s16 cellJ; ///< 0x12
+    s16 cellK; ///< 0x14
+    s16 cellL; ///< 0x16
+    s16 cellM; ///< 0x18
+    s16 cellN; ///< 0x1A
+    s16 cellO; ///< 0x1C
+    s16 cellP; ///< 0x1E
+    s16 cellQ; ///< 0x20
+    s16 cellR; ///< 0x22
+    s16 cellS; ///< 0x24
+    s16 cellT; ///< 0x26
+    s16 cellU; ///< 0x28
+    s16 cellV; ///< 0x2A
+    s16 cellW; ///< 0x2C
+    s16 cellX; ///< 0x2E
+    s16 cellY; ///< 0x30
+    s16 cellZ; ///< 0x32
+    s16 cellAa; ///< 0x34
+    s16 cellAb; ///< 0x36
+    s16 cellAc; ///< 0x38
+    s16 cellAd; ///< 0x3A
+    s16 cellAe; ///< 0x3C
+    s16 cellAf; ///< 0x3E
+    s16 cellAg; ///< 0x40
+    s16 cellAh; ///< 0x42
+    s16 cellAi; ///< 0x44
+    s16 cellAj; ///< 0x46
+    s16 cellAk; ///< 0x48
+    s16 cellAl; ///< 0x4A
+    s16 cellAm; ///< 0x4C
+    s16 cellAn; ///< 0x4E
+    s16 cellAo; ///< 0x50
+    s16 cellAp; ///< 0x52
+    s16 cellAq; ///< 0x54
+    s16 cellAr; ///< 0x56
+    s16 cellAs; ///< 0x58
+    s16 cellAt; ///< 0x5A
+    s16 cellAu; ///< 0x5C
+    s16 cellAv; ///< 0x5E
+    s16 cellAw; ///< 0x60
+    s16 cellAx; ///< 0x62
+} datTableU16Row;
+SIZE_ASSERT(datTableU16Row, 100);
+OFFSET_ASSERT(datTableU16Row, cellA, 0);
+OFFSET_ASSERT(datTableU16Row, cellB, 2);
+OFFSET_ASSERT(datTableU16Row, cellC, 4);
+OFFSET_ASSERT(datTableU16Row, cellD, 6);
+OFFSET_ASSERT(datTableU16Row, cellE, 8);
+OFFSET_ASSERT(datTableU16Row, cellF, 10);
+OFFSET_ASSERT(datTableU16Row, cellG, 12);
+OFFSET_ASSERT(datTableU16Row, cellH, 14);
+OFFSET_ASSERT(datTableU16Row, cellI, 16);
+OFFSET_ASSERT(datTableU16Row, cellJ, 18);
+OFFSET_ASSERT(datTableU16Row, cellK, 20);
+OFFSET_ASSERT(datTableU16Row, cellL, 22);
+OFFSET_ASSERT(datTableU16Row, cellM, 24);
+OFFSET_ASSERT(datTableU16Row, cellN, 26);
+OFFSET_ASSERT(datTableU16Row, cellO, 28);
+OFFSET_ASSERT(datTableU16Row, cellP, 30);
+OFFSET_ASSERT(datTableU16Row, cellQ, 32);
+OFFSET_ASSERT(datTableU16Row, cellR, 34);
+OFFSET_ASSERT(datTableU16Row, cellS, 36);
+OFFSET_ASSERT(datTableU16Row, cellT, 38);
+OFFSET_ASSERT(datTableU16Row, cellU, 40);
+OFFSET_ASSERT(datTableU16Row, cellV, 42);
+OFFSET_ASSERT(datTableU16Row, cellW, 44);
+OFFSET_ASSERT(datTableU16Row, cellX, 46);
+OFFSET_ASSERT(datTableU16Row, cellY, 48);
+OFFSET_ASSERT(datTableU16Row, cellZ, 50);
+OFFSET_ASSERT(datTableU16Row, cellAa, 52);
+OFFSET_ASSERT(datTableU16Row, cellAb, 54);
+OFFSET_ASSERT(datTableU16Row, cellAc, 56);
+OFFSET_ASSERT(datTableU16Row, cellAd, 58);
+OFFSET_ASSERT(datTableU16Row, cellAe, 60);
+OFFSET_ASSERT(datTableU16Row, cellAf, 62);
+OFFSET_ASSERT(datTableU16Row, cellAg, 64);
+OFFSET_ASSERT(datTableU16Row, cellAh, 66);
+OFFSET_ASSERT(datTableU16Row, cellAi, 68);
+OFFSET_ASSERT(datTableU16Row, cellAj, 70);
+OFFSET_ASSERT(datTableU16Row, cellAk, 72);
+OFFSET_ASSERT(datTableU16Row, cellAl, 74);
+OFFSET_ASSERT(datTableU16Row, cellAm, 76);
+OFFSET_ASSERT(datTableU16Row, cellAn, 78);
+OFFSET_ASSERT(datTableU16Row, cellAo, 80);
+OFFSET_ASSERT(datTableU16Row, cellAp, 82);
+OFFSET_ASSERT(datTableU16Row, cellAq, 84);
+OFFSET_ASSERT(datTableU16Row, cellAr, 86);
+OFFSET_ASSERT(datTableU16Row, cellAs, 88);
+OFFSET_ASSERT(datTableU16Row, cellAt, 90);
+OFFSET_ASSERT(datTableU16Row, cellAu, 92);
+OFFSET_ASSERT(datTableU16Row, cellAv, 94);
+OFFSET_ASSERT(datTableU16Row, cellAw, 96);
+OFFSET_ASSERT(datTableU16Row, cellAx, 98);
 
-struct datTalkTable_tag
+/// Size 0x18.
+typedef struct datTalkTable_tag
 {
-    uint8_t talkType;
-    uint8_t talkPerson;
-    uint8_t voiceAbcValue;
-    uint8_t talkFlags;
-    uint16_t talkMoneyMin;
-    uint16_t talkMoneyMax;
-    uint16_t talkItem[4];
-    uint16_t talkItemCount[4];
-};
-SIZE_ASSERT(datTalkTable_tag, 24);
-OFFSET_ASSERT(datTalkTable_tag, talkType, 0);
-OFFSET_ASSERT(datTalkTable_tag, talkPerson, 1);
-OFFSET_ASSERT(datTalkTable_tag, voiceAbcValue, 2);
-OFFSET_ASSERT(datTalkTable_tag, talkFlags, 3);
-OFFSET_ASSERT(datTalkTable_tag, talkMoneyMin, 4);
-OFFSET_ASSERT(datTalkTable_tag, talkMoneyMax, 6);
-OFFSET_ASSERT(datTalkTable_tag, talkItem, 8);
-OFFSET_ASSERT(datTalkTable_tag, talkItemCount, 16);
+    uint8_t talkType; ///< 0x0
+    uint8_t talkPerson; ///< 0x1
+    uint8_t voiceAbcValue; ///< 0x2
+    uint8_t talkFlags; ///< 0x3
+    uint16_t talkMoneyMin; ///< 0x4
+    uint16_t talkMoneyMax; ///< 0x6
+    uint16_t talkItem[4]; ///< 0x8
+    uint16_t talkItemCount[4]; ///< 0x10
+} datTalkTable;
+SIZE_ASSERT(datTalkTable, 24);
+OFFSET_ASSERT(datTalkTable, talkType, 0);
+OFFSET_ASSERT(datTalkTable, talkPerson, 1);
+OFFSET_ASSERT(datTalkTable, voiceAbcValue, 2);
+OFFSET_ASSERT(datTalkTable, talkFlags, 3);
+OFFSET_ASSERT(datTalkTable, talkMoneyMin, 4);
+OFFSET_ASSERT(datTalkTable, talkMoneyMax, 6);
+OFFSET_ASSERT(datTalkTable, talkItem, 8);
+OFFSET_ASSERT(datTalkTable, talkItemCount, 16);
 
-struct datTechnicalTable_tag
+/// Size 0x28.
+typedef struct datTechnicalTable_tag
 {
-    uint32_t applicableAilments;
-    uint32_t allAffinitiesAreTechnical;
-    uint32_t affinityMasks[5];
-    f32 technicalMult;
-    uint32_t reserve20;
-    uint32_t requiresKnowingTheHeart;
-};
-SIZE_ASSERT(datTechnicalTable_tag, 40);
-OFFSET_ASSERT(datTechnicalTable_tag, applicableAilments, 0);
-OFFSET_ASSERT(datTechnicalTable_tag, allAffinitiesAreTechnical, 4);
-OFFSET_ASSERT(datTechnicalTable_tag, affinityMasks, 8);
-OFFSET_ASSERT(datTechnicalTable_tag, technicalMult, 28);
-OFFSET_ASSERT(datTechnicalTable_tag, reserve20, 32);
-OFFSET_ASSERT(datTechnicalTable_tag, requiresKnowingTheHeart, 36);
+    uint32_t applicableAilments; ///< 0x0
+    uint32_t allAffinitiesAreTechnical; ///< 0x4
+    uint32_t affinityMasks[5]; ///< 0x8
+    f32 technicalMult; ///< 0x1C
+    uint32_t reserve20; ///< 0x20
+    uint32_t requiresKnowingTheHeart; ///< 0x24
+} datTechnicalTable;
+SIZE_ASSERT(datTechnicalTable, 40);
+OFFSET_ASSERT(datTechnicalTable, applicableAilments, 0);
+OFFSET_ASSERT(datTechnicalTable, allAffinitiesAreTechnical, 4);
+OFFSET_ASSERT(datTechnicalTable, affinityMasks, 8);
+OFFSET_ASSERT(datTechnicalTable, technicalMult, 28);
+OFFSET_ASSERT(datTechnicalTable, reserve20, 32);
+OFFSET_ASSERT(datTechnicalTable, requiresKnowingTheHeart, 36);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *gameSaveTableSwap(datTableU16Row_tag *a1);
+u16 *gameSaveTableSwap(datTableU16Row *a1);
 s64 gameSaveTableRead(s64 a1, s64 a1_, s64 a3);
 s64 gameSaveTableHeadWrite(s64 a1, s64 a1_, s64 a3);
 s64 gameSaveTableHeadRead(s64 a1, s64 a1_, s64 a3);
@@ -1210,77 +1248,77 @@ s64 gameSaveGameDataRead(s64 a1, s64 a1_, s64 a3);
 s64 gameSaveAppWorkWrite(s64 a1, s64 a1_, s64 a3);
 s64 gameSaveChunkLoadAppData(s64 a1, s64 a1_, s64 a3);
 void awardAddProgressDummy(void);
-u16 *datTableByteSwapU16Row(datTableU16Row_tag *a0);
+u16 *datTableByteSwapU16Row(datTableU16Row *a0);
 s64 datTableCompareIdFirst(u16 *a1, u16 *a1_);
 s64 datTableCompareIdSecond(u16 *a1, u16 *a1_);
 s64 datTableGetEntryValue(s64 a1);
 s64 datPlayerLookupMaxHp(u32 a0, s16 a1);
 s64 datPlayerLookupMaxSp(s64 a1, s64 a1_);
-datPlayerVisualTable_tag *datPlayerGetVisualTable(u32 a0);
-datPlayerCameraTable_tag *datPlayerGetCameraTable(u32 a0);
+datPlayerVisualTable *datPlayerGetVisualTable(u32 a0);
+datPlayerCameraTable *datPlayerGetCameraTable(u32 a0);
 void *datTableGetRecord(u32 id);
 void *datTableGetSlot(u32 id);
 void *datTableGetCode(u32 id);
-datSkillTable_tag *datSkillGetTable(u16 a0);
-datNormalSkillTable_tag *datNormalSkillGetTable(u16 a0);
-datTechnicalTable_tag *datSkillGetTechnicalTable(void);
+datSkillTable *datSkillGetTable(u16 a0);
+datNormalSkillTable *datNormalSkillGetTable(u16 a0);
+datTechnicalTable *datSkillGetTechnicalTable(void);
 u16 datTableGetLoadedCount(void);
-datPersonaTraitTable_tag *datTableGetPersonaTrait(u16 a0);
-datTableFindResult_tag *datTableFindByUnit(datUnit_tag *a0, u64 a1);
-datTablePersonaResult_tag *datTableFindByPersona(datPersonaWork_tag *a0, u64 a1);
+datPersonaTraitTable *datTableGetPersonaTrait(u16 a0);
+datTableFindResult *datTableFindByUnit(datUnit *a0, u64 a1);
+datTablePersonaResult *datTableFindByPersona(datPersonaWork *a0, u64 a1);
 void *datTableGetSkillName(u16 id);
-datPersonaTable_tag *datPersonaGetTable(u16 id);
-datPersonaGrowthTable_tag *datPersonaGetGrowthTable(u16 a0);
-datPersonaAllyGrowthTable_tag *datPersonaGetAllyGrowthTable(u16 a0);
-datPersonaAllyExpTable_tag *datPersonaGetAllyExpTable(u16 a0);
+datPersonaTable *datPersonaGetTable(u16 id);
+datPersonaGrowthTable *datPersonaGetGrowthTable(u16 a0);
+datPersonaAllyGrowthTable *datPersonaGetAllyGrowthTable(u16 a0);
+datPersonaAllyExpTable *datPersonaGetAllyExpTable(u16 a0);
 u16 datPersonaGetAffinityTable(u16 id, s16 attr);
-datPersonaModel_tag *datPersonaGetVisualTable(u16 a0);
-datPersonaCamera_tag *datPersonaGetCameraTable(u32 a0);
-datEncountEnemy_tag *datEnemyGetTable(u16 a0);
+datPersonaModel *datPersonaGetVisualTable(u16 a0);
+datPersonaCamera *datPersonaGetCameraTable(u32 a0);
+datEncountEnemy *datEnemyGetTable(u16 a0);
 s32 datTableGetPersonaIndex(u16 id);
 s32 datTableGetModelIndex(u16 id);
 s32 datTableGetModelVariant(u16 id);
 s64 datEnemyGetAffinityTable(u16 a0, s16 a1);
-datEnemyCylinder_tag *datEnemyGetVisualTable(u16 a0);
-datEnemyCameraTable_tag *datEnemyGetCameraTable(u32 a0);
-datTalkTable_tag *datEnemyGetTalkTable(u16 a0);
+datEnemyCylinder *datEnemyGetVisualTable(u16 a0);
+datEnemyCameraTable *datEnemyGetCameraTable(u32 a0);
+datTalkTable *datEnemyGetTalkTable(u16 a0);
 void *datTableGetEntries(void);
 u32 datTableGetEntryCount(void);
-datItemTable_tag *datItemGetWeaponTable(u16 a0);
+datItemTable *datItemGetWeaponTable(u16 a0);
 s32 datTableGetTitleKey(void);
-datEquipItem_tag *datItemGetArmorTable(u16 a0);
+datEquipItem *datItemGetArmorTable(u16 a0);
 u32 datItemGetArmorTableCount(void);
-datItemAccessoryTable_tag *datItemGetAccessoryTable(u16 a0);
+datItemAccessoryTable *datItemGetAccessoryTable(u16 a0);
 u32 datItemGetAccessoryTableCount(void);
-datItemConsumableTable_tag *datItemGetConsumableTable(u16 a0);
+datItemConsumableTable *datItemGetConsumableTable(u16 a0);
 u32 datItemGetConsumableTableCount(void);
-datItemEventTable_tag *datItemGetEventTable(u16 a0);
+datItemEventTable *datItemGetEventTable(u16 a0);
 u32 datItemGetEventTableCount(void);
-datItemMaterialTable_tag *datItemGetMaterialTable(u16 a0);
+datItemMaterialTable *datItemGetMaterialTable(u16 a0);
 u32 datItemGetMaterialTableCount(void);
-datItemCostumeTable_tag *datItemGetCostumeTable(u16 a0);
+datItemCostumeTable *datItemGetCostumeTable(u16 a0);
 u32 datItemGetCostumeTableCount(void);
-datItemSkillcardTable_tag *datItemGetSkillcardTable(u16 a0);
+datItemSkillcardTable *datItemGetSkillcardTable(u16 a0);
 u32 datItemGetSkillcardTableCount(void);
-datGunTable_tag *datItemGetGunTable(u16 a0);
+datGunTable *datItemGetGunTable(u16 a0);
 s32 datTableGetTitleCount(void);
 void *datTableGetItemRecord(u16 id);
 s32 datTableGetFieldCount(void);
-datTableTalkInfo_tag *datTableGetTalkInfo(u16 id);
+datTableTalkInfo *datTableGetTalkInfo(u16 id);
 s32 datTableGetTalkInfoCount(void);
-datTableGroupHeader_tag *datTableFindGroup(u32 groupId);
-datTableFlagEntry_tag *datTableGetFlagEntry(u16 index);
-datTableFlagGroup_tag *datTableFindFlagGroup(u32 groupId);
-datTableEntry_tag *datTableFind(s64 key);
+datTableGroupHeader *datTableFindGroup(u32 groupId);
+datTableFlagEntry *datTableGetFlagEntry(u16 index);
+datTableFlagGroup *datTableFindFlagGroup(u32 groupId);
+datTableEntry *datTableFind(s64 key);
 f32 datTableGetRate(s64 a1);
 f32 datTableGetScale(s64 a1);
 f32 datTableGetCalcFloat(s64 a1);
 void *datTableGetSupport(u32 id);
 f32 datTableGetLevelExp(u32 level);
-datEncountTable_tag *datEncountGetTable(u16 a0);
-datEncountForcedPartyTable_tag *datEncountGetForcedPartyTable(u16 a0);
+datEncountTable *datEncountGetTable(u16 a0);
+datEncountForcedPartyTable *datEncountGetForcedPartyTable(u16 a0);
 s32 datTableCheckSlot(u32 slot);
-datChallenge_tag *datEncountGetChallengeTable(u32 a0);
+datChallenge *datEncountGetChallengeTable(u32 a0);
 char *datRaceGetName(u16 index);
 char *datSkillGetName(u16 index);
 void *datTableGetSkillInfo(u16 id);
@@ -1295,11 +1333,11 @@ char *datNameGetTextK(u32 index);
 char *datNameGetTextN(u32 index);
 char *datNameGetTextO(u32 index);
 s64 datGetTableString(s64 a1);
-datEnemyAi_tag *datEnemyAIXlsGetTable(u16 a0);
-datAIXls_Sub_tag *datEnemyAIXlsSubGetTable(u16 a0);
+datEnemyAi *datEnemyAIXlsGetTable(u16 a0);
+datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 a0);
 s64 datTableFileLoadCreateTask(void);
-s64 datTableFileLoadUpdate(gfdTask_tag *a0);
-s64 datFreeWorkData(gfdTask_tag *a0);
+s64 datTableFileLoadUpdate(gfdTask *a0);
+s64 datFreeWorkData(gfdTask *a0);
 s64 datUnitFreeTables(void);
 s64 datSkillTableLoad(s64 a1);
 void datUnitTableLoad(s64 a1);
@@ -1312,7 +1350,7 @@ void datItemTableLoad(s64 a1);
 void datVisualTableLoad(s64 a1);
 void datExistTableLoad(s64 a1);
 s64 datNameTableLoad(s64 a1, s64 a1_);
-void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize_tag *pSize);
+void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize);
 #ifdef __cplusplus
 }
 #endif

@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NatProbeRequestList
+class NatProbeRequestList
 {
+public:
     // layout unknown: no IDB struct
     static void Trace();
     NatProbeRequestList();

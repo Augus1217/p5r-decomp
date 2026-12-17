@@ -3,200 +3,216 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCommandArgSky_tag
+/// Size 0x40.
+typedef struct evtCommandArgSky_tag
 {
-    u8 unk0[32];
-    evtCommandDataSky_tag *pData;
-    u8 unk28[16];
-    evtCommandWorkSky_tag *pWork;
-};
-SIZE_ASSERT(evtCommandArgSky_tag, 64);
-OFFSET_ASSERT(evtCommandArgSky_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandArgSky_tag, pData, 32);
-OFFSET_ASSERT(evtCommandArgSky_tag, unk28, 40);
-OFFSET_ASSERT(evtCommandArgSky_tag, pWork, 56);
+    u8 unk0[32]; ///< 0x0
+    evtCommandDataSky *pData; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    evtCommandWorkSky *pWork; ///< 0x38
+} evtCommandArgSky;
+SIZE_ASSERT(evtCommandArgSky, 64);
+OFFSET_ASSERT(evtCommandArgSky, unk0, 0);
+OFFSET_ASSERT(evtCommandArgSky, pData, 32);
+OFFSET_ASSERT(evtCommandArgSky, unk28, 40);
+OFFSET_ASSERT(evtCommandArgSky, pWork, 56);
 
-struct evtCommandDataSky_tag
+/// Size 0x40.
+typedef struct evtCommandDataSky_tag
 {
-    u8 unk0[24];
-    s32 stepNum;
-    u8 unk1c[28];
-    evtCommandParamSky_tag *pParam;
-};
-SIZE_ASSERT(evtCommandDataSky_tag, 64);
-OFFSET_ASSERT(evtCommandDataSky_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandDataSky_tag, stepNum, 24);
-OFFSET_ASSERT(evtCommandDataSky_tag, unk1c, 28);
-OFFSET_ASSERT(evtCommandDataSky_tag, pParam, 56);
+    u8 unk0[24]; ///< 0x0
+    s32 stepNum; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    evtCommandParamSky *pParam; ///< 0x38
+} evtCommandDataSky;
+SIZE_ASSERT(evtCommandDataSky, 64);
+OFFSET_ASSERT(evtCommandDataSky, unk0, 0);
+OFFSET_ASSERT(evtCommandDataSky, stepNum, 24);
+OFFSET_ASSERT(evtCommandDataSky, unk1c, 28);
+OFFSET_ASSERT(evtCommandDataSky, pParam, 56);
 
-struct evtCommandParamSky_tag
+/// Size 0x10.
+typedef struct evtCommandParamSky_tag
 {
-    s32 visible;
-    s32 sceneNo;
-    f32 ratio;
-    s32 blendType;
-};
-SIZE_ASSERT(evtCommandParamSky_tag, 16);
-OFFSET_ASSERT(evtCommandParamSky_tag, visible, 0);
-OFFSET_ASSERT(evtCommandParamSky_tag, sceneNo, 4);
-OFFSET_ASSERT(evtCommandParamSky_tag, ratio, 8);
-OFFSET_ASSERT(evtCommandParamSky_tag, blendType, 12);
+    s32 visible; ///< 0x0
+    s32 sceneNo; ///< 0x4
+    f32 ratio; ///< 0x8
+    s32 blendType; ///< 0xC
+} evtCommandParamSky;
+SIZE_ASSERT(evtCommandParamSky, 16);
+OFFSET_ASSERT(evtCommandParamSky, visible, 0);
+OFFSET_ASSERT(evtCommandParamSky, sceneNo, 4);
+OFFSET_ASSERT(evtCommandParamSky, ratio, 8);
+OFFSET_ASSERT(evtCommandParamSky, blendType, 12);
 
-struct evtCommandWorkSky_tag
+/// Size 0xC.
+typedef struct evtCommandWorkSky_tag
 {
-    s32 count;
-    f32 alpha;
-    f32 scale;
-};
-SIZE_ASSERT(evtCommandWorkSky_tag, 12);
-OFFSET_ASSERT(evtCommandWorkSky_tag, count, 0);
-OFFSET_ASSERT(evtCommandWorkSky_tag, alpha, 4);
-OFFSET_ASSERT(evtCommandWorkSky_tag, scale, 8);
+    s32 count; ///< 0x0
+    f32 alpha; ///< 0x4
+    f32 scale; ///< 0x8
+} evtCommandWorkSky;
+SIZE_ASSERT(evtCommandWorkSky, 12);
+OFFSET_ASSERT(evtCommandWorkSky, count, 0);
+OFFSET_ASSERT(evtCommandWorkSky, alpha, 4);
+OFFSET_ASSERT(evtCommandWorkSky, scale, 8);
 
-struct evtFileCommandWriteCmd_tag
+/// Size 0x40.
+typedef struct evtFileCommandWriteCmd_tag
 {
-    u8 unk0[56];
-    evtFileCommandWriteData_tag *pData;
-};
-SIZE_ASSERT(evtFileCommandWriteCmd_tag, 64);
-OFFSET_ASSERT(evtFileCommandWriteCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtFileCommandWriteCmd_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileCommandWriteData *pData; ///< 0x38
+} evtFileCommandWriteCmd;
+SIZE_ASSERT(evtFileCommandWriteCmd, 64);
+OFFSET_ASSERT(evtFileCommandWriteCmd, unk0, 0);
+OFFSET_ASSERT(evtFileCommandWriteCmd, pData, 56);
 
-struct evtFileCommandWriteData_tag
+/// Size 0x14.
+typedef struct evtFileCommandWriteData_tag
 {
-    s32 intValue;
-    f32 floatX;
-    f32 floatY;
-    s32 flags;
-    s32 mask;
-};
-SIZE_ASSERT(evtFileCommandWriteData_tag, 20);
-OFFSET_ASSERT(evtFileCommandWriteData_tag, intValue, 0);
-OFFSET_ASSERT(evtFileCommandWriteData_tag, floatX, 4);
-OFFSET_ASSERT(evtFileCommandWriteData_tag, floatY, 8);
-OFFSET_ASSERT(evtFileCommandWriteData_tag, flags, 12);
-OFFSET_ASSERT(evtFileCommandWriteData_tag, mask, 16);
+    s32 intValue; ///< 0x0
+    f32 floatX; ///< 0x4
+    f32 floatY; ///< 0x8
+    s32 flags; ///< 0xC
+    s32 mask; ///< 0x10
+} evtFileCommandWriteData;
+SIZE_ASSERT(evtFileCommandWriteData, 20);
+OFFSET_ASSERT(evtFileCommandWriteData, intValue, 0);
+OFFSET_ASSERT(evtFileCommandWriteData, floatX, 4);
+OFFSET_ASSERT(evtFileCommandWriteData, floatY, 8);
+OFFSET_ASSERT(evtFileCommandWriteData, flags, 12);
+OFFSET_ASSERT(evtFileCommandWriteData, mask, 16);
 
-struct evtFileMixedData_tag
+/// Size 0x10.
+typedef struct evtFileMixedData_tag
 {
-    u8 unk0[4];
-    s32 uintVal;
-    f32 floatVal;
-    s32 intVal;
-};
-SIZE_ASSERT(evtFileMixedData_tag, 16);
-OFFSET_ASSERT(evtFileMixedData_tag, unk0, 0);
-OFFSET_ASSERT(evtFileMixedData_tag, uintVal, 4);
-OFFSET_ASSERT(evtFileMixedData_tag, floatVal, 8);
-OFFSET_ASSERT(evtFileMixedData_tag, intVal, 12);
+    s32 rawVal; ///< 0x0
+    s32 uintVal; ///< 0x4
+    f32 floatVal; ///< 0x8
+    s32 intVal; ///< 0xC
+} evtFileMixedData;
+SIZE_ASSERT(evtFileMixedData, 16);
+OFFSET_ASSERT(evtFileMixedData, rawVal, 0);
+OFFSET_ASSERT(evtFileMixedData, uintVal, 4);
+OFFSET_ASSERT(evtFileMixedData, floatVal, 8);
+OFFSET_ASSERT(evtFileMixedData, intVal, 12);
 
-struct evtFileMixedReadState_tag
+/// Size 0x40.
+typedef struct evtFileMixedReadState_tag
 {
-    u8 unk0[56];
-    evtFileMixedData_tag *pData;
-};
-SIZE_ASSERT(evtFileMixedReadState_tag, 64);
-OFFSET_ASSERT(evtFileMixedReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtFileMixedReadState_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileMixedData *pData; ///< 0x38
+} evtFileMixedReadState;
+SIZE_ASSERT(evtFileMixedReadState, 64);
+OFFSET_ASSERT(evtFileMixedReadState, unk0, 0);
+OFFSET_ASSERT(evtFileMixedReadState, pData, 56);
 
-struct evtFileMixedWriteCmd_tag
+/// Size 0x40.
+typedef struct evtFileMixedWriteCmd_tag
 {
-    u8 unk0[56];
-    evtFileMixedWriteData_tag *pData;
-};
-SIZE_ASSERT(evtFileMixedWriteCmd_tag, 64);
-OFFSET_ASSERT(evtFileMixedWriteCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtFileMixedWriteCmd_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileMixedWriteData *pData; ///< 0x38
+} evtFileMixedWriteCmd;
+SIZE_ASSERT(evtFileMixedWriteCmd, 64);
+OFFSET_ASSERT(evtFileMixedWriteCmd, unk0, 0);
+OFFSET_ASSERT(evtFileMixedWriteCmd, pData, 56);
 
-struct evtFileMixedWriteData_tag
+/// Size 0x10.
+typedef struct evtFileMixedWriteData_tag
 {
-    s32 idx;
-    s32 uintVal;
-    f32 floatVal;
-    s32 intVal;
-};
-SIZE_ASSERT(evtFileMixedWriteData_tag, 16);
-OFFSET_ASSERT(evtFileMixedWriteData_tag, idx, 0);
-OFFSET_ASSERT(evtFileMixedWriteData_tag, uintVal, 4);
-OFFSET_ASSERT(evtFileMixedWriteData_tag, floatVal, 8);
-OFFSET_ASSERT(evtFileMixedWriteData_tag, intVal, 12);
+    s32 idx; ///< 0x0
+    s32 uintVal; ///< 0x4
+    f32 floatVal; ///< 0x8
+    s32 intVal; ///< 0xC
+} evtFileMixedWriteData;
+SIZE_ASSERT(evtFileMixedWriteData, 16);
+OFFSET_ASSERT(evtFileMixedWriteData, idx, 0);
+OFFSET_ASSERT(evtFileMixedWriteData, uintVal, 4);
+OFFSET_ASSERT(evtFileMixedWriteData, floatVal, 8);
+OFFSET_ASSERT(evtFileMixedWriteData, intVal, 12);
 
-struct evtFileRumbleLink_tag
+/// Size 0x40.
+typedef struct evtFileRumbleLink_tag
 {
-    u8 unk0[56];
-    s64 pState;
-};
-SIZE_ASSERT(evtFileRumbleLink_tag, 64);
-OFFSET_ASSERT(evtFileRumbleLink_tag, unk0, 0);
-OFFSET_ASSERT(evtFileRumbleLink_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pState; ///< 0x38
+} evtFileRumbleLink;
+SIZE_ASSERT(evtFileRumbleLink, 64);
+OFFSET_ASSERT(evtFileRumbleLink, unk0, 0);
+OFFSET_ASSERT(evtFileRumbleLink, pState, 56);
 
-struct evtFileRumbleParam_tag
+/// Size 0x28.
+typedef struct evtFileRumbleParam_tag
 {
-    u8 unk0[32];
-    evtFileRumbleLink_tag *pLink;
-};
-SIZE_ASSERT(evtFileRumbleParam_tag, 40);
-OFFSET_ASSERT(evtFileRumbleParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileRumbleParam_tag, pLink, 32);
+    u8 unk0[32]; ///< 0x0
+    evtFileRumbleLink *pLink; ///< 0x20
+} evtFileRumbleParam;
+SIZE_ASSERT(evtFileRumbleParam, 40);
+OFFSET_ASSERT(evtFileRumbleParam, unk0, 0);
+OFFSET_ASSERT(evtFileRumbleParam, pLink, 32);
 
-struct evtFileSkyData_tag
+/// Size 0x10.
+typedef struct evtFileSkyData_tag
 {
-    u8 unk0[4];
-    s32 skyIndex;
-    f32 alpha;
-    s32 mode;
-};
-SIZE_ASSERT(evtFileSkyData_tag, 16);
-OFFSET_ASSERT(evtFileSkyData_tag, unk0, 0);
-OFFSET_ASSERT(evtFileSkyData_tag, skyIndex, 4);
-OFFSET_ASSERT(evtFileSkyData_tag, alpha, 8);
-OFFSET_ASSERT(evtFileSkyData_tag, mode, 12);
+    s32 flags; ///< 0x0
+    s32 skyIndex; ///< 0x4
+    f32 alpha; ///< 0x8
+    s32 mode; ///< 0xC
+} evtFileSkyData;
+SIZE_ASSERT(evtFileSkyData, 16);
+OFFSET_ASSERT(evtFileSkyData, flags, 0);
+OFFSET_ASSERT(evtFileSkyData, skyIndex, 4);
+OFFSET_ASSERT(evtFileSkyData, alpha, 8);
+OFFSET_ASSERT(evtFileSkyData, mode, 12);
 
-struct evtFileSkyParam_tag
+/// Size 0x40.
+typedef struct evtFileSkyParam_tag
 {
-    u8 unk0[56];
-    evtFileSkyData_tag *pSky;
-};
-SIZE_ASSERT(evtFileSkyParam_tag, 64);
-OFFSET_ASSERT(evtFileSkyParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileSkyParam_tag, pSky, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileSkyData *pSky; ///< 0x38
+} evtFileSkyParam;
+SIZE_ASSERT(evtFileSkyParam, 64);
+OFFSET_ASSERT(evtFileSkyParam, unk0, 0);
+OFFSET_ASSERT(evtFileSkyParam, pSky, 56);
 
-struct evtFileU32ReadState_tag
+/// Size 0x40.
+typedef struct evtFileU32ReadState_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtFileU32ReadState_tag, 64);
-OFFSET_ASSERT(evtFileU32ReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtFileU32ReadState_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtFileU32ReadState;
+SIZE_ASSERT(evtFileU32ReadState, 64);
+OFFSET_ASSERT(evtFileU32ReadState, unk0, 0);
+OFFSET_ASSERT(evtFileU32ReadState, pData, 56);
 
-struct evtFileU32WriteParam_tag
+/// Size 0x40.
+typedef struct evtFileU32WriteParam_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtFileU32WriteParam_tag, 64);
-OFFSET_ASSERT(evtFileU32WriteParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileU32WriteParam_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtFileU32WriteParam;
+SIZE_ASSERT(evtFileU32WriteParam, 64);
+OFFSET_ASSERT(evtFileU32WriteParam, unk0, 0);
+OFFSET_ASSERT(evtFileU32WriteParam, pData, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileWriteCommandArgs(void *a0, evtFileCommandWriteCmd_tag *a1, u8 a2);
-s64 evtFileRumbleUpdate(evtFileRumbleParam_tag *a0);
+void evtFileWriteCommandArgs(void *a0, evtFileCommandWriteCmd *a1, u8 a2);
+s64 evtFileRumbleUpdate(evtFileRumbleParam *a0);
 s64 evtCommandReturnZero(void);
 void evtFileSkipInit(s64 task);
 void evtFileSkipUpdate(s64 task);
 void evtFileSkipDraw(s64 task);
-s64 evtFileReadUInt32Args(evtFileU32ReadState_tag *a0, void *a1, s64 a2);
-void evtFileWriteUInt32Args(void *a0, evtFileU32WriteParam_tag *a1, u8 a2);
-s64 evtCommandRequestSkyFade(evtCommandArgSky_tag *a0);
-bool evtCommandUpdateSkyFade(evtCommandArgSky_tag *a0);
+s64 evtFileReadUInt32Args(evtFileU32ReadState *a0, void *a1, s64 a2);
+void evtFileWriteUInt32Args(void *a0, evtFileU32WriteParam *a1, u8 a2);
+s64 evtCommandRequestSkyFade(evtCommandArgSky *a0);
+bool evtCommandUpdateSkyFade(evtCommandArgSky *a0);
 void evtFileSkipEnd(s64 task);
 void evtFileSkipReset(s64 task);
-s64 evtFileGetSkyState(s64 a0, evtFileSkyParam_tag *a1);
-s64 evtFileReadMixedArgs(evtFileMixedReadState_tag *a0, void *a1, s64 a2);
-void evtFileWriteMixedArgs(void *a0, evtFileMixedWriteCmd_tag *a1, u8 a2);
+s64 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1);
+s64 evtFileReadMixedArgs(evtFileMixedReadState *a0, void *a1, s64 a2);
+void evtFileWriteMixedArgs(void *a0, evtFileMixedWriteCmd *a1, u8 a2);
 #ifdef __cplusplus
 }
 #endif

@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/community/cmmMiscComplete.h"
 
-INCLUDE_ASM(cmmMiscAddCount); // cmmMiscCountText_tag *cmmMiscAddCount(__int64 a1, int a2)
+INCLUDE_ASM(cmmMiscAddCount); // cmmMiscCountText *cmmMiscAddCount(__int64 a1, int a2)
 INCLUDE_ASM(cmmMiscGetCount); // unsigned int cmmMiscGetCount(__int64 id)
 INCLUDE_ASM(cmmMiscSetComplete); // void cmmMiscSetComplete(_DWORD)
 INCLUDE_ASM(cmmMiscGetComplete); // unsigned __int8 cmmMiscGetComplete(__int64 id)

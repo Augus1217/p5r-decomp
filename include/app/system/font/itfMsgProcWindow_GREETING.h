@@ -3,25 +3,26 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfMsgDrawPos_tag
+/// Size 0x1C0.
+typedef struct itfMsgDrawPos_tag
 {
-    u8 unk0[24];
-    f32 posX;
-    f32 posY;
-    u8 unk20[412];
-    f32 scale;
-};
-SIZE_ASSERT(itfMsgDrawPos_tag, 448);
-OFFSET_ASSERT(itfMsgDrawPos_tag, unk0, 0);
-OFFSET_ASSERT(itfMsgDrawPos_tag, posX, 24);
-OFFSET_ASSERT(itfMsgDrawPos_tag, posY, 28);
-OFFSET_ASSERT(itfMsgDrawPos_tag, unk20, 32);
-OFFSET_ASSERT(itfMsgDrawPos_tag, scale, 444);
+    u8 unk0[24]; ///< 0x0
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    u8 unk20[412]; ///< 0x20
+    f32 scale; ///< 0x1BC
+} itfMsgDrawPos;
+SIZE_ASSERT(itfMsgDrawPos, 448);
+OFFSET_ASSERT(itfMsgDrawPos, unk0, 0);
+OFFSET_ASSERT(itfMsgDrawPos, posX, 24);
+OFFSET_ASSERT(itfMsgDrawPos, posY, 28);
+OFFSET_ASSERT(itfMsgDrawPos, unk20, 32);
+OFFSET_ASSERT(itfMsgDrawPos, scale, 444);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void drawMsgWindowCallback_GREETING(void *pData, itfMsgDrawPos_tag *a1);
+void drawMsgWindowCallback_GREETING(void *pData, itfMsgDrawPos *a1);
 #ifdef __cplusplus
 }
 #endif

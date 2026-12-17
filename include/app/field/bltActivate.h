@@ -3,20 +3,21 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldPhysicsObjWork_tag
+/// Size 0x2A8.
+typedef struct fldPhysicsObjWork_tag
 {
-    u8 unk0[672];
-    s64 pObjList;
-};
-SIZE_ASSERT(fldPhysicsObjWork_tag, 680);
-OFFSET_ASSERT(fldPhysicsObjWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPhysicsObjWork_tag, pObjList, 672);
+    u8 unk0[672]; ///< 0x0
+    s64 pObjList; ///< 0x2A0
+} fldPhysicsObjWork;
+SIZE_ASSERT(fldPhysicsObjWork, 680);
+OFFSET_ASSERT(fldPhysicsObjWork, unk0, 0);
+OFFSET_ASSERT(fldPhysicsObjWork, pObjList, 672);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void activatePhysicsObjectFromPos(fldMainWork_tag *pWork, fldBGBit_tag *pBit, _VmathVector3 *pPos, bltHitAttr_tag *pAttr);
-s64 bltActivatePhysicsObject(fldPhysicsObjWork_tag *a0, s64 a1);
+void activatePhysicsObjectFromPos(fldMainWork_t *pWork, fldBGBit_t *pBit, _VmathVector3 *pPos, bltHitAttr_t *pAttr);
+s64 bltActivatePhysicsObject(fldPhysicsObjWork *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

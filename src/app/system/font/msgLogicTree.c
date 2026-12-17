@@ -8,5 +8,5 @@ INCLUDE_ASM(msgLogicTreeScript_LOGICTREE_CLOSE_SYNC); // int msgLogicTreeScript_
 INCLUDE_ASM(msgLogicTreeScript_LOGICTREE_SET_BRANCH); // int msgLogicTreeScript_LOGICTREE_SET_BRANCH()
 INCLUDE_ASM(msgLogicTreeScript_LOGICTREE_RESET_BRANCH); // int msgLogicTreeScript_LOGICTREE_RESET_BRANCH()
 INCLUDE_ASM(msgLogicTreeScript_LOGICTREE_CLEAR_BRANCH); // int msgLogicTreeScript_LOGICTREE_CLEAR_BRANCH()
-INCLUDE_ASM(msgLogicTreeUpdateTask); // void *msgLogicTreeUpdateTask(gfdTask_tag *a_TaskID, float a_DeltaTime)
-INCLUDE_ASM(msgLogicTreeShutdownTask); // void msgLogicTreeShutdownTask(gfdTask_tag *a_TaskID)
+INCLUDE_ASM(msgLogicTreeUpdateTask); // void *msgLogicTreeUpdateTask(gfdTask *a_TaskID, float a_DeltaTime)
+INCLUDE_ASM(msgLogicTreeShutdownTask); // void msgLogicTreeShutdownTask(gfdTask *a_TaskID)

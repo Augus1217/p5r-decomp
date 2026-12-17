@@ -3,75 +3,81 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtFileReadMixedPairState_tag
+/// Size 0x40.
+typedef struct evtFileReadMixedPairState_tag
 {
-    u8 unk0[56];
-    s64 pArgValues;
-};
-SIZE_ASSERT(evtFileReadMixedPairState_tag, 64);
-OFFSET_ASSERT(evtFileReadMixedPairState_tag, unk0, 0);
-OFFSET_ASSERT(evtFileReadMixedPairState_tag, pArgValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgValues; ///< 0x38
+} evtFileReadMixedPairState;
+SIZE_ASSERT(evtFileReadMixedPairState, 64);
+OFFSET_ASSERT(evtFileReadMixedPairState, unk0, 0);
+OFFSET_ASSERT(evtFileReadMixedPairState, pArgValues, 56);
 
-struct evtFileResetPairParam_tag
+/// Size 0x40.
+typedef struct evtFileResetPairParam_tag
 {
-    u8 unk0[56];
-    evtFileResetPair_tag *pPair;
-};
-SIZE_ASSERT(evtFileResetPairParam_tag, 64);
-OFFSET_ASSERT(evtFileResetPairParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileResetPairParam_tag, pPair, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileResetPair *pPair; ///< 0x38
+} evtFileResetPairParam;
+SIZE_ASSERT(evtFileResetPairParam, 64);
+OFFSET_ASSERT(evtFileResetPairParam, unk0, 0);
+OFFSET_ASSERT(evtFileResetPairParam, pPair, 56);
 
-struct evtFileResetPair_tag
+/// Size 0x10.
+typedef struct evtFileResetPair_tag
 {
-    u8 unk0[8];
-    s64 value;
-};
-SIZE_ASSERT(evtFileResetPair_tag, 16);
-OFFSET_ASSERT(evtFileResetPair_tag, unk0, 0);
-OFFSET_ASSERT(evtFileResetPair_tag, value, 8);
+    s64 key; ///< 0x0
+    s64 value; ///< 0x8
+} evtFileResetPair;
+SIZE_ASSERT(evtFileResetPair, 16);
+OFFSET_ASSERT(evtFileResetPair, key, 0);
+OFFSET_ASSERT(evtFileResetPair, value, 8);
 
-struct evtFileWriteMixedPairCmd_tag
+/// Size 0x40.
+typedef struct evtFileWriteMixedPairCmd_tag
 {
-    u8 unk0[56];
-    evtFileWriteMixedPair_tag *pData;
-};
-SIZE_ASSERT(evtFileWriteMixedPairCmd_tag, 64);
-OFFSET_ASSERT(evtFileWriteMixedPairCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtFileWriteMixedPairCmd_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileWriteMixedPair_t *pData; ///< 0x38
+} evtFileWriteMixedPairCmd;
+SIZE_ASSERT(evtFileWriteMixedPairCmd, 64);
+OFFSET_ASSERT(evtFileWriteMixedPairCmd, unk0, 0);
+OFFSET_ASSERT(evtFileWriteMixedPairCmd, pData, 56);
 
-struct evtFileWriteMixedPair_tag
+/// Size 0x10.
+typedef struct evtFileWriteMixedPair_tag
 {
-    s32 first;
-    s32 second;
-    s32 third;
-    s32 fourth;
-};
-SIZE_ASSERT(evtFileWriteMixedPair_tag, 16);
-OFFSET_ASSERT(evtFileWriteMixedPair_tag, first, 0);
-OFFSET_ASSERT(evtFileWriteMixedPair_tag, second, 4);
-OFFSET_ASSERT(evtFileWriteMixedPair_tag, third, 8);
-OFFSET_ASSERT(evtFileWriteMixedPair_tag, fourth, 12);
+    s32 first; ///< 0x0
+    s32 second; ///< 0x4
+    s32 third; ///< 0x8
+    s32 fourth; ///< 0xC
+} evtFileWriteMixedPair_t;
+SIZE_ASSERT(evtFileWriteMixedPair_t, 16);
+OFFSET_ASSERT(evtFileWriteMixedPair_t, first, 0);
+OFFSET_ASSERT(evtFileWriteMixedPair_t, second, 4);
+OFFSET_ASSERT(evtFileWriteMixedPair_t, third, 8);
+OFFSET_ASSERT(evtFileWriteMixedPair_t, fourth, 12);
 
-struct evtMiscFlagRecordCmd_tag
+/// Size 0x40.
+typedef struct evtMiscFlagRecordCmd_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscFlagRecordCmd_tag, 64);
-OFFSET_ASSERT(evtMiscFlagRecordCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscFlagRecordCmd_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscFlagRecordCmd;
+SIZE_ASSERT(evtMiscFlagRecordCmd, 64);
+OFFSET_ASSERT(evtMiscFlagRecordCmd, unk0, 0);
+OFFSET_ASSERT(evtMiscFlagRecordCmd, pRecord, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileResetPairWork(s64 a0, evtFileResetPairParam_tag *a1);
-s64 evtFileReadMixedPair(evtFileReadMixedPairState_tag *a0, void *a1, s64 a2);
-void evtFileWriteMixedPair(void *a0, evtFileWriteMixedPairCmd_tag *a1, u8 a2);
-s64 evtFileUpdateMovieResrc(evtModelCommand_tag *a0);
-s64 evtFileAssetUpdateMovie(evtModelCommand_tag *a0);
-void evtFileResetArgWork(s64 a0, evtCmdWork_tag *a1);
-s64 evtFileReadCommandArgs(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteFlagRecord(void *a0, evtMiscFlagRecordCmd_tag *a1, char a2);
+void evtFileResetPairWork(s64 a0, evtFileResetPairParam *a1);
+s64 evtFileReadMixedPair(evtFileReadMixedPairState *a0, void *a1, s64 a2);
+void evtFileWriteMixedPair(void *a0, evtFileWriteMixedPairCmd *a1, u8 a2);
+s64 evtFileUpdateMovieResrc(evtModelCommand *a0);
+s64 evtFileAssetUpdateMovie(evtModelCommand *a0);
+void evtFileResetArgWork(s64 a0, evtCmdWork *a1);
+s64 evtFileReadCommandArgs(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteFlagRecord(void *a0, evtMiscFlagRecordCmd *a1, char a2);
 #ifdef __cplusplus
 }
 #endif

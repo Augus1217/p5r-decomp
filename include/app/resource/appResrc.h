@@ -3,22 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcRelocBlock_tag
+/// Size 0x28.
+typedef struct appResrcRelocBlock_tag
 {
-    s32 size;
-    u8 flags[4];
-    s64 section0Offset;
-    s64 section1Offset;
-    s64 section2Offset;
-    s64 section3Offset;
-};
-SIZE_ASSERT(appResrcRelocBlock_tag, 40);
-OFFSET_ASSERT(appResrcRelocBlock_tag, size, 0);
-OFFSET_ASSERT(appResrcRelocBlock_tag, flags, 4);
-OFFSET_ASSERT(appResrcRelocBlock_tag, section0Offset, 8);
-OFFSET_ASSERT(appResrcRelocBlock_tag, section1Offset, 16);
-OFFSET_ASSERT(appResrcRelocBlock_tag, section2Offset, 24);
-OFFSET_ASSERT(appResrcRelocBlock_tag, section3Offset, 32);
+    s32 size; ///< 0x0
+    u8 flags[4]; ///< 0x4
+    s64 section0Offset; ///< 0x8
+    s64 section1Offset; ///< 0x10
+    s64 section2Offset; ///< 0x18
+    s64 section3Offset; ///< 0x20
+} appResrcRelocBlock;
+SIZE_ASSERT(appResrcRelocBlock, 40);
+OFFSET_ASSERT(appResrcRelocBlock, size, 0);
+OFFSET_ASSERT(appResrcRelocBlock, flags, 4);
+OFFSET_ASSERT(appResrcRelocBlock, section0Offset, 8);
+OFFSET_ASSERT(appResrcRelocBlock, section1Offset, 16);
+OFFSET_ASSERT(appResrcRelocBlock, section2Offset, 24);
+OFFSET_ASSERT(appResrcRelocBlock, section3Offset, 32);
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,7 +30,7 @@ u32 *fldSwapWordsU32(u32 *result);
 u16 *appResrcCullBlockSwapEndian(u16 *result);
 u32 *appResrcCullSizeSwapEndian(u32 *result);
 u16 *fldSwapWordsU16(u16 *result);
-u64 *appResrcRelocDataClone(appResrcRelocBlock_tag *pSrc);
+u64 *appResrcRelocDataClone(appResrcRelocBlock *pSrc);
 void fldFreeIfSet(void *a1);
 #ifdef __cplusplus
 }

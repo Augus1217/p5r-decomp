@@ -3,77 +3,83 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcObjSetPriorityParams_tag
+/// Size 0x8.
+typedef struct appResrcObjSetPriorityParams_tag
 {
-    u8 unk0[7];
-    u8 priority;
-};
-SIZE_ASSERT(appResrcObjSetPriorityParams_tag, 8);
-OFFSET_ASSERT(appResrcObjSetPriorityParams_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetPriorityParams_tag, priority, 7);
+    u8 unk0[7]; ///< 0x0
+    u8 priority; ///< 0x7
+} appResrcObjSetPriorityParams;
+SIZE_ASSERT(appResrcObjSetPriorityParams, 8);
+OFFSET_ASSERT(appResrcObjSetPriorityParams, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetPriorityParams, priority, 7);
 
-struct appResrcObjSetPriority_tag
+/// Size 0x50.
+typedef struct appResrcObjSetPriority_tag
 {
-    u8 unk0[72];
-    appResrcObjSetPriorityParams_tag *pParams;
-};
-SIZE_ASSERT(appResrcObjSetPriority_tag, 80);
-OFFSET_ASSERT(appResrcObjSetPriority_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetPriority_tag, pParams, 72);
+    u8 unk0[72]; ///< 0x0
+    appResrcObjSetPriorityParams *pParams; ///< 0x48
+} appResrcObjSetPriority;
+SIZE_ASSERT(appResrcObjSetPriority, 80);
+OFFSET_ASSERT(appResrcObjSetPriority, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetPriority, pParams, 72);
 
-struct appResrcObjSetType_tag
+/// Size 0x50.
+typedef struct appResrcObjSetType_tag
 {
-    u8 unk0[72];
-    s64 pMeshParam;
-};
-SIZE_ASSERT(appResrcObjSetType_tag, 80);
-OFFSET_ASSERT(appResrcObjSetType_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetType_tag, pMeshParam, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pMeshParam; ///< 0x48
+} appResrcObjSetType;
+SIZE_ASSERT(appResrcObjSetType, 80);
+OFFSET_ASSERT(appResrcObjSetType, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetType, pMeshParam, 72);
 
-struct appResrcObjSetVisibleFlags_tag
+/// Size 0x7.
+typedef struct appResrcObjSetVisibleFlags_tag
 {
-    u8 unk0[6];
-    u8 visibleFlags;
-};
-SIZE_ASSERT(appResrcObjSetVisibleFlags_tag, 7);
-OFFSET_ASSERT(appResrcObjSetVisibleFlags_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetVisibleFlags_tag, visibleFlags, 6);
+    u8 unk0[6]; ///< 0x0
+    u8 visibleFlags; ///< 0x6
+} appResrcObjSetVisibleFlags;
+SIZE_ASSERT(appResrcObjSetVisibleFlags, 7);
+OFFSET_ASSERT(appResrcObjSetVisibleFlags, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetVisibleFlags, visibleFlags, 6);
 
-struct appResrcObjSetVisible_tag
+/// Size 0x50.
+typedef struct appResrcObjSetVisible_tag
 {
-    u8 unk0[72];
-    appResrcObjSetVisibleFlags_tag *pFlags;
-};
-SIZE_ASSERT(appResrcObjSetVisible_tag, 80);
-OFFSET_ASSERT(appResrcObjSetVisible_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetVisible_tag, pFlags, 72);
+    u8 unk0[72]; ///< 0x0
+    appResrcObjSetVisibleFlags *pFlags; ///< 0x48
+} appResrcObjSetVisible;
+SIZE_ASSERT(appResrcObjSetVisible, 80);
+OFFSET_ASSERT(appResrcObjSetVisible, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetVisible, pFlags, 72);
 
-struct fldScreenTexture_tag
+/// Size 0x10.
+typedef struct fldScreenTexture_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(fldScreenTexture_tag, 16);
-OFFSET_ASSERT(fldScreenTexture_tag, unk0, 0);
-OFFSET_ASSERT(fldScreenTexture_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} fldScreenTexture;
+SIZE_ASSERT(fldScreenTexture, 16);
+OFFSET_ASSERT(fldScreenTexture, unk0, 0);
+OFFSET_ASSERT(fldScreenTexture, pTexture, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcFieldGridFilterTaskCreate(gfdTask_tag *a0);
-s64 fldFillEffectTaskUpdate(gfdTask_tag *a1);
-s64 gameFreeWorkDataB(gfdTask_tag *a0);
-void appResrcMeshSetVisible(appResrcObjSetVisible_tag *a0, char a1);
-void appResrcMeshSetPriority(appResrcObjSetPriority_tag *a0, char a1);
-void appResrcMeshSetType(appResrcObjSetType_tag *a0, char a1, char a2);
+s64 appResrcFieldGridFilterTaskCreate(gfdTask *a0);
+s64 fldFillEffectTaskUpdate(gfdTask *a1);
+s64 gameFreeWorkDataB(gfdTask *a0);
+void appResrcMeshSetVisible(appResrcObjSetVisible *a0, char a1);
+void appResrcMeshSetPriority(appResrcObjSetPriority *a0, char a1);
+void appResrcMeshSetType(appResrcObjSetType *a0, char a1, char a2);
 s64 appResrcGetTypeGroup(s64 a1);
 s64 appResrcCalcSlotIndex(s64 a1, s64 a1_, s64 a3);
-gfdTask_tag *fldPauseLoopStart(gfdTask_tag *a1);
-s64 fldScreenCaptureTaskUpdate(gfdTask_tag *a1);
-s64 fldScreenCaptureTaskDestroy(gfdTask_tag *a0);
-s64 fldLocalMainTaskSetPauseFlag(gfdTask_tag *result);
-s64 fldLocalMainTaskSetResumeFlag(gfdTask_tag *a0);
-void fldScreenTextureDraw(s64 a0, fldScreenTexture_tag *a1);
+gfdTask *fldPauseLoopStart(gfdTask *a1);
+s64 fldScreenCaptureTaskUpdate(gfdTask *a1);
+s64 fldScreenCaptureTaskDestroy(gfdTask *a0);
+s64 fldLocalMainTaskSetPauseFlag(gfdTask *result);
+s64 fldLocalMainTaskSetResumeFlag(gfdTask *a0);
+void fldScreenTextureDraw(s64 a0, fldScreenTexture *a1);
 #ifdef __cplusplus
 }
 #endif

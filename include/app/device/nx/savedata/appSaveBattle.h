@@ -3,81 +3,64 @@
 #include "types.h"
 #include "forward.h"
 
-struct appMenuSortLhsKey_tag
+/// Size 0x14.
+typedef struct appMenuSortLhsKey_tag
 {
-    u8 unk0[16];
-    s32 sortKey;
-};
-SIZE_ASSERT(appMenuSortLhsKey_tag, 20);
-OFFSET_ASSERT(appMenuSortLhsKey_tag, unk0, 0);
-OFFSET_ASSERT(appMenuSortLhsKey_tag, sortKey, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 sortKey; ///< 0x10
+} appMenuSortLhsKey;
+SIZE_ASSERT(appMenuSortLhsKey, 20);
+OFFSET_ASSERT(appMenuSortLhsKey, unk0, 0);
+OFFSET_ASSERT(appMenuSortLhsKey, sortKey, 16);
 
-struct appMenuSortLhs_tag
+/// Size 0x8.
+typedef struct appMenuSortLhs_tag
 {
-    appMenuSortLhsKey_tag *pEntry;
-};
-SIZE_ASSERT(appMenuSortLhs_tag, 8);
-OFFSET_ASSERT(appMenuSortLhs_tag, pEntry, 0);
+    appMenuSortLhsKey *pEntry; ///< 0x0
+} appMenuSortLhs;
+SIZE_ASSERT(appMenuSortLhs, 8);
+OFFSET_ASSERT(appMenuSortLhs, pEntry, 0);
 
-struct appMenuSortRhsKey_tag
+/// Size 0x14.
+typedef struct appMenuSortRhsKey_tag
 {
-    u8 unk0[16];
-    s32 sortKey;
-};
-SIZE_ASSERT(appMenuSortRhsKey_tag, 20);
-OFFSET_ASSERT(appMenuSortRhsKey_tag, unk0, 0);
-OFFSET_ASSERT(appMenuSortRhsKey_tag, sortKey, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 sortKey; ///< 0x10
+} appMenuSortRhsKey;
+SIZE_ASSERT(appMenuSortRhsKey, 20);
+OFFSET_ASSERT(appMenuSortRhsKey, unk0, 0);
+OFFSET_ASSERT(appMenuSortRhsKey, sortKey, 16);
 
-struct appMenuSortRhs_tag
+/// Size 0x8.
+typedef struct appMenuSortRhs_tag
 {
-    appMenuSortRhsKey_tag *pEntry;
-};
-SIZE_ASSERT(appMenuSortRhs_tag, 8);
-OFFSET_ASSERT(appMenuSortRhs_tag, pEntry, 0);
+    appMenuSortRhsKey *pEntry; ///< 0x0
+} appMenuSortRhs;
+SIZE_ASSERT(appMenuSortRhs, 8);
+OFFSET_ASSERT(appMenuSortRhs, pEntry, 0);
 
-struct appSaveBattle_fields
+/// Size 0x18.
+class appSaveBattle
 {
-    s64 m_pBattleData;
-    s32 m_Num;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveBattle_fields, 16);
-OFFSET_ASSERT(appSaveBattle_fields, m_pBattleData, 0);
-OFFSET_ASSERT(appSaveBattle_fields, m_Num, 8);
-OFFSET_ASSERT(appSaveBattle_fields, m_unk14, 12);
+public:
+    s64 m_pBattleData; ///< 0x8
+    s32 m_Num; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveBattle
-{
-    appSaveBattle_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
     virtual s64 ByteSwap();
 };
 SIZE_ASSERT(appSaveBattle, 24);
-OFFSET_ASSERT(appSaveBattle, fields, 8);
-
-struct appSaveBattle_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Save)(void);
-    bool(*Load)(void);
-    s64(*ByteSwap)(void);
-};
-SIZE_ASSERT(appSaveBattle_vtbl, 56);
-OFFSET_ASSERT(appSaveBattle_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveBattle_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSaveBattle_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveBattle_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveBattle_vtbl, Save, 32);
-OFFSET_ASSERT(appSaveBattle_vtbl, Load, 40);
-OFFSET_ASSERT(appSaveBattle_vtbl, ByteSwap, 48);
+OFFSET_ASSERT(appSaveBattle, m_pBattleData, 8);
+OFFSET_ASSERT(appSaveBattle, m_Num, 16);
+OFFSET_ASSERT(appSaveBattle, m_unk14, 20);
 
 extern "C" {
-s64 appMenuSortCompare(appMenuSortLhs_tag *a0, appMenuSortRhs_tag *a1);
+s64 appMenuSortCompare(appMenuSortLhs *a0, appMenuSortRhs *a1);
 s64 appFindMatchLevel(s64 a1, s64 a1_);
 }

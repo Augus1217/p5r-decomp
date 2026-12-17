@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "lib/cri/CriHeap/cri_heap.h"
 
-INCLUDE_ASM(criHeapFreeObject);
+INCLUDE_ASM(criHeapFreeObject); // __int64 criHeapFreeObject(char *, __int64)
 INCLUDE_ASM(_ZN12CriAllocator17GetWorstExtraSizeEj); // __int64 CriAllocator::GetWorstExtraSize(CriAllocator *this, unsigned int)
 INCLUDE_ASM(criHeap_Initialize); // void criHeap_Initialize()
 INCLUDE_ASM(criHeap_Finalize); // void criHeap_Finalize()

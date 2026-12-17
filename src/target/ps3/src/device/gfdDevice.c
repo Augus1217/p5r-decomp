@@ -3,4 +3,4 @@
 
 INCLUDE_ASM(gfdDeviceRippleFlareRenderBegin); // __int64 gfdDeviceRippleFlareRenderBegin()
 INCLUDE_ASM(gfdDeviceRippleFlareRenderEnd); // __int64 gfdDeviceRippleFlareRenderEnd()
-INCLUDE_ASM(gfdDeviceRippleFlareRender); // __int64 gfdDeviceRippleFlareRender(int32x4_t *, gfdDeviceRippleFlareParam_tag *, __int64)
+INCLUDE_ASM(gfdDeviceRippleFlareRender); // __int64 gfdDeviceRippleFlareRender(int32x4_t *, gfdDeviceRippleFlareParam *, __int64)

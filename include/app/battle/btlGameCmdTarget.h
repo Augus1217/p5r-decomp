@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlGameCmdTarget
+class btlGameCmdTarget
 {
+public:
     // layout unknown: no IDB struct
     void NoOp76();
     void NoOp77();

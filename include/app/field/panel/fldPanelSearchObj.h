@@ -3,387 +3,368 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldLocalCameraWork_tag
+/// Size 0x108.
+typedef struct fldLocalCameraWork_tag
 {
-    u8 unk0[256];
-    s64 pCameraTask;
-};
-SIZE_ASSERT(fldLocalCameraWork_tag, 264);
-OFFSET_ASSERT(fldLocalCameraWork_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalCameraWork_tag, pCameraTask, 256);
+    u8 unk0[256]; ///< 0x0
+    s64 pCameraTask; ///< 0x100
+} fldLocalCameraWork;
+SIZE_ASSERT(fldLocalCameraWork, 264);
+OFFSET_ASSERT(fldLocalCameraWork, unk0, 0);
+OFFSET_ASSERT(fldLocalCameraWork, pCameraTask, 256);
 
-struct fldPanelMemeWork_tag
+/// Size 0x130.
+typedef struct fldPanelMemeWork_tag
 {
-    u8 unk0[6];
-    s16 state;
-    s16 prevState;
-    u8 unka[198];
-    f32 rndTime;
-    f32 fadeInTime;
-    u8 unkd8[4];
-    f32 holdTime;
-    f32 fadeOutTime;
-    u8 unke4[4];
-    f32 moveTime;
-    f32 stayTime;
-    u8 unkf0[4];
-    f32 exitTime;
-    f32 endTime;
-    u8 unkfc[4];
-    s64 pIdTable;
-    s64 pPosTable;
-    s64 pSizeTable;
-    s64 pFrameTable;
-    s64 pTimeTable;
-    s64 pColorTable;
-};
-SIZE_ASSERT(fldPanelMemeWork_tag, 304);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMemeWork_tag, state, 6);
-OFFSET_ASSERT(fldPanelMemeWork_tag, prevState, 8);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unka, 10);
-OFFSET_ASSERT(fldPanelMemeWork_tag, rndTime, 208);
-OFFSET_ASSERT(fldPanelMemeWork_tag, fadeInTime, 212);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unkd8, 216);
-OFFSET_ASSERT(fldPanelMemeWork_tag, holdTime, 220);
-OFFSET_ASSERT(fldPanelMemeWork_tag, fadeOutTime, 224);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unke4, 228);
-OFFSET_ASSERT(fldPanelMemeWork_tag, moveTime, 232);
-OFFSET_ASSERT(fldPanelMemeWork_tag, stayTime, 236);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unkf0, 240);
-OFFSET_ASSERT(fldPanelMemeWork_tag, exitTime, 244);
-OFFSET_ASSERT(fldPanelMemeWork_tag, endTime, 248);
-OFFSET_ASSERT(fldPanelMemeWork_tag, unkfc, 252);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pIdTable, 256);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pPosTable, 264);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pSizeTable, 272);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pFrameTable, 280);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pTimeTable, 288);
-OFFSET_ASSERT(fldPanelMemeWork_tag, pColorTable, 296);
+    u8 unk0[6]; ///< 0x0
+    s16 state; ///< 0x6
+    s16 prevState; ///< 0x8
+    u8 unka[198]; ///< 0xA
+    f32 rndTime; ///< 0xD0
+    f32 fadeInTime; ///< 0xD4
+    u8 unkd8[4]; ///< 0xD8
+    f32 holdTime; ///< 0xDC
+    f32 fadeOutTime; ///< 0xE0
+    u8 unke4[4]; ///< 0xE4
+    f32 moveTime; ///< 0xE8
+    f32 stayTime; ///< 0xEC
+    u8 unkf0[4]; ///< 0xF0
+    f32 exitTime; ///< 0xF4
+    f32 endTime; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+    s64 pIdTable; ///< 0x100
+    s64 pPosTable; ///< 0x108
+    s64 pSizeTable; ///< 0x110
+    s64 pFrameTable; ///< 0x118
+    s64 pTimeTable; ///< 0x120
+    s64 pColorTable; ///< 0x128
+} fldPanelMemeWork;
+SIZE_ASSERT(fldPanelMemeWork, 304);
+OFFSET_ASSERT(fldPanelMemeWork, unk0, 0);
+OFFSET_ASSERT(fldPanelMemeWork, state, 6);
+OFFSET_ASSERT(fldPanelMemeWork, prevState, 8);
+OFFSET_ASSERT(fldPanelMemeWork, unka, 10);
+OFFSET_ASSERT(fldPanelMemeWork, rndTime, 208);
+OFFSET_ASSERT(fldPanelMemeWork, fadeInTime, 212);
+OFFSET_ASSERT(fldPanelMemeWork, unkd8, 216);
+OFFSET_ASSERT(fldPanelMemeWork, holdTime, 220);
+OFFSET_ASSERT(fldPanelMemeWork, fadeOutTime, 224);
+OFFSET_ASSERT(fldPanelMemeWork, unke4, 228);
+OFFSET_ASSERT(fldPanelMemeWork, moveTime, 232);
+OFFSET_ASSERT(fldPanelMemeWork, stayTime, 236);
+OFFSET_ASSERT(fldPanelMemeWork, unkf0, 240);
+OFFSET_ASSERT(fldPanelMemeWork, exitTime, 244);
+OFFSET_ASSERT(fldPanelMemeWork, endTime, 248);
+OFFSET_ASSERT(fldPanelMemeWork, unkfc, 252);
+OFFSET_ASSERT(fldPanelMemeWork, pIdTable, 256);
+OFFSET_ASSERT(fldPanelMemeWork, pPosTable, 264);
+OFFSET_ASSERT(fldPanelMemeWork, pSizeTable, 272);
+OFFSET_ASSERT(fldPanelMemeWork, pFrameTable, 280);
+OFFSET_ASSERT(fldPanelMemeWork, pTimeTable, 288);
+OFFSET_ASSERT(fldPanelMemeWork, pColorTable, 296);
 
-struct fldPanelSearchObjAnimGroup_tag
+/// Size 0x138.
+typedef struct fldPanelSearchObjAnimGroup_tag
 {
-    u8 unk0[56];
-    s64 pAnimMain;
-    u8 unk40[64];
-    s64 pAnimSub;
-    u8 unk88[120];
-    s64 pAnimIcon;
-    s64 pAnimText;
-    s64 pAnimCursor;
-    s64 pAnimFrame;
-    s64 pAnimGlow;
-    s64 pAnimBack;
-    s64 pAnimTail;
-};
-SIZE_ASSERT(fldPanelSearchObjAnimGroup_tag, 312);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimMain, 56);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, unk40, 64);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimSub, 128);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, unk88, 136);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimIcon, 256);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimText, 264);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimCursor, 272);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimFrame, 280);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimGlow, 288);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimBack, 296);
-OFFSET_ASSERT(fldPanelSearchObjAnimGroup_tag, pAnimTail, 304);
+    u8 unk0[56]; ///< 0x0
+    s64 pAnimMain; ///< 0x38
+    u8 unk40[64]; ///< 0x40
+    s64 pAnimSub; ///< 0x80
+    u8 unk88[120]; ///< 0x88
+    s64 pAnimIcon; ///< 0x100
+    s64 pAnimText; ///< 0x108
+    s64 pAnimCursor; ///< 0x110
+    s64 pAnimFrame; ///< 0x118
+    s64 pAnimGlow; ///< 0x120
+    s64 pAnimBack; ///< 0x128
+    s64 pAnimTail; ///< 0x130
+} fldPanelSearchObjAnimGroup;
+SIZE_ASSERT(fldPanelSearchObjAnimGroup, 312);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimMain, 56);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, unk40, 64);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimSub, 128);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, unk88, 136);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimIcon, 256);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimText, 264);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimCursor, 272);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimFrame, 280);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimGlow, 288);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimBack, 296);
+OFFSET_ASSERT(fldPanelSearchObjAnimGroup, pAnimTail, 304);
 
-struct fldPanelSearchObjOtDrawParam_tag
+/// Size 0x198.
+typedef struct fldPanelSearchObjOtDrawParam_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 unk5[43];
-    s32 mode;
-    s16 kind;
-    u8 unk36[330];
-    f32 phase;
-    u8 unk184[4];
-    f32 angle;
-    u8 unk18c[4];
-    f32 timer;
-    u8 unk194[4];
-};
-SIZE_ASSERT(fldPanelSearchObjOtDrawParam_tag, 408);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, flags, 4);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk5, 5);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, mode, 48);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, kind, 52);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk36, 54);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, phase, 384);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk184, 388);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, angle, 392);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk18c, 396);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, timer, 400);
-OFFSET_ASSERT(fldPanelSearchObjOtDrawParam_tag, unk194, 404);
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[43]; ///< 0x5
+    s32 mode; ///< 0x30
+    s16 kind; ///< 0x34
+    u8 unk36[330]; ///< 0x36
+    f32 phase; ///< 0x180
+    u8 unk184[4]; ///< 0x184
+    f32 angle; ///< 0x188
+    u8 unk18c[4]; ///< 0x18C
+    f32 timer; ///< 0x190
+    u8 unk194[4]; ///< 0x194
+} fldPanelSearchObjOtDrawParam;
+SIZE_ASSERT(fldPanelSearchObjOtDrawParam, 408);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, flags, 4);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk5, 5);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, mode, 48);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, kind, 52);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk36, 54);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, phase, 384);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk184, 388);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, angle, 392);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk18c, 396);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, timer, 400);
+OFFSET_ASSERT(fldPanelSearchObjOtDrawParam, unk194, 404);
 
-struct fldPanelSearchObjPanel_tag
+/// Size 0x178.
+typedef struct fldPanelSearchObjPanel_tag
 {
-    u8 unk0[32];
-    s64 pSprite;
-    s64 pRectColor;
-    s32 numMode;
-    u8 unk34[28];
-    s32 count;
-    u8 unk54[16];
-    f32 posX;
-    f32 posY;
-    u8 unk6c[36];
-    f32 delay;
-    s32 shownCount;
-    u8 unk98[48];
-    f32 progress;
-    u8 unkcc[64];
-    u8 isSelected;
-    u8 unk10d[35];
-    f32 rot;
-    u8 unk134[44];
-    f32 offZ;
-    f32 offW;
-    u8 unk168[8];
-    f32 ratio;
-    u8 pad_174[4];
-};
-SIZE_ASSERT(fldPanelSearchObjPanel_tag, 376);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, pSprite, 32);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, pRectColor, 40);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, numMode, 48);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk34, 52);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, count, 80);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk54, 84);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, posX, 100);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, posY, 104);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk6c, 108);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, delay, 144);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, shownCount, 148);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk98, 152);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, progress, 200);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unkcc, 204);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, isSelected, 268);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk10d, 269);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, rot, 304);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk134, 308);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, offZ, 352);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, offW, 356);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, unk168, 360);
-OFFSET_ASSERT(fldPanelSearchObjPanel_tag, ratio, 368);
+    u8 unk0[32]; ///< 0x0
+    s64 pSprite; ///< 0x20
+    s64 pRectColor; ///< 0x28
+    s32 numMode; ///< 0x30
+    u8 unk34[28]; ///< 0x34
+    s32 count; ///< 0x50
+    u8 unk54[16]; ///< 0x54
+    f32 posX; ///< 0x64
+    f32 posY; ///< 0x68
+    u8 unk6c[36]; ///< 0x6C
+    f32 delay; ///< 0x90
+    s32 shownCount; ///< 0x94
+    u8 unk98[48]; ///< 0x98
+    f32 progress; ///< 0xC8
+    u8 unkcc[64]; ///< 0xCC
+    u8 isSelected; ///< 0x10C
+    u8 unk10d[35]; ///< 0x10D
+    f32 rot; ///< 0x130
+    u8 unk134[44]; ///< 0x134
+    f32 offZ; ///< 0x160
+    f32 offW; ///< 0x164
+    u8 unk168[8]; ///< 0x168
+    f32 ratio; ///< 0x170
+    u8 pad_174[4]; ///< 0x174
+} fldPanelSearchObjPanel;
+SIZE_ASSERT(fldPanelSearchObjPanel, 376);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjPanel, pSprite, 32);
+OFFSET_ASSERT(fldPanelSearchObjPanel, pRectColor, 40);
+OFFSET_ASSERT(fldPanelSearchObjPanel, numMode, 48);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk34, 52);
+OFFSET_ASSERT(fldPanelSearchObjPanel, count, 80);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk54, 84);
+OFFSET_ASSERT(fldPanelSearchObjPanel, posX, 100);
+OFFSET_ASSERT(fldPanelSearchObjPanel, posY, 104);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk6c, 108);
+OFFSET_ASSERT(fldPanelSearchObjPanel, delay, 144);
+OFFSET_ASSERT(fldPanelSearchObjPanel, shownCount, 148);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk98, 152);
+OFFSET_ASSERT(fldPanelSearchObjPanel, progress, 200);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unkcc, 204);
+OFFSET_ASSERT(fldPanelSearchObjPanel, isSelected, 268);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk10d, 269);
+OFFSET_ASSERT(fldPanelSearchObjPanel, rot, 304);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk134, 308);
+OFFSET_ASSERT(fldPanelSearchObjPanel, offZ, 352);
+OFFSET_ASSERT(fldPanelSearchObjPanel, offW, 356);
+OFFSET_ASSERT(fldPanelSearchObjPanel, unk168, 360);
+OFFSET_ASSERT(fldPanelSearchObjPanel, ratio, 368);
 
-struct fldPanelSearchObjState_tag
+/// Size 0x198.
+typedef struct fldPanelSearchObjState_tag
 {
-    u8 unk0[132];
-    s32 prevState;
-    s64 offsetXY;
-    s64 rotSpd;
-    s32 frameIdx;
-    s32 frameCnt;
-    s32 pauseCnt;
-    s32 fadeCnt;
-    s32 fadeIdx;
-    s32 fadeDelay;
-    s32 holdCnt;
-    s32 holdDelay;
-    s32 scaleStart;
-    s32 scaleEnd;
-    s32 scaleX;
-    s32 scaleY;
-    s32 alphaStart;
-    s32 alphaEnd;
-    s32 alphaCur;
-    s32 alphaStep;
-    u8 isVisible;
-    u8 isActive;
-    u8 isLocked;
-    u8 isDone;
-    s32 idleTime;
-    s32 idleCnt;
-    s32 moveCnt;
-    s32 moveDelay;
-    s32 slideStartX;
-    s32 slideStartY;
-    s32 slideEndX;
-    s32 slideEndY;
-    s32 colorStart;
-    s32 colorEnd;
-    s32 colorStep;
-    s32 colorCur;
-    u8 isFlipX;
-    u8 isFlipY;
-    u8 isHidden;
-    u8 isFocused;
-    s32 bgAlphaA;
-    s32 bgAlphaB;
-    s32 bgAlphaC;
-    s32 bgAlphaD;
-    s32 glowStart;
-    s32 glowEnd;
-    s32 glowStep;
-    s32 glowCur;
-    s32 pulseStart;
-    s32 pulseEnd;
-    s32 pulseStep;
-    s32 pulseCur;
-    s32 waitCnt;
-    s32 waitDelay;
-    s32 flashCnt;
-    s32 flashScale;
-    s32 blinkCnt;
-    s32 blinkDelay;
-    s32 shakeCnt;
-    s32 shakeDelay;
-    f32 posX;
-    f32 posY;
-    f32 anchorX;
-    f32 anchorY;
-    u8 unk170[40];
-};
-SIZE_ASSERT(fldPanelSearchObjState_tag, 408);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, prevState, 132);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, offsetXY, 136);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, rotSpd, 144);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, frameIdx, 152);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, frameCnt, 156);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, pauseCnt, 160);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, fadeCnt, 164);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, fadeIdx, 168);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, fadeDelay, 172);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, holdCnt, 176);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, holdDelay, 180);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, scaleStart, 184);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, scaleEnd, 188);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, scaleX, 192);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, scaleY, 196);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, alphaStart, 200);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, alphaEnd, 204);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, alphaCur, 208);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, alphaStep, 212);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isVisible, 216);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isActive, 217);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isLocked, 218);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isDone, 219);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, idleTime, 220);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, idleCnt, 224);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, moveCnt, 228);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, moveDelay, 232);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, slideStartX, 236);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, slideStartY, 240);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, slideEndX, 244);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, slideEndY, 248);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, colorStart, 252);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, colorEnd, 256);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, colorStep, 260);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, colorCur, 264);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isFlipX, 268);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isFlipY, 269);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isHidden, 270);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, isFocused, 271);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, bgAlphaA, 272);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, bgAlphaB, 276);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, bgAlphaC, 280);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, bgAlphaD, 284);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, glowStart, 288);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, glowEnd, 292);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, glowStep, 296);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, glowCur, 300);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, pulseStart, 304);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, pulseEnd, 308);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, pulseStep, 312);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, pulseCur, 316);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, waitCnt, 320);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, waitDelay, 324);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, flashCnt, 328);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, flashScale, 332);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, blinkCnt, 336);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, blinkDelay, 340);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, shakeCnt, 344);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, shakeDelay, 348);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, posX, 352);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, posY, 356);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, anchorX, 360);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, anchorY, 364);
-OFFSET_ASSERT(fldPanelSearchObjState_tag, unk170, 368);
+    u8 unk0[132]; ///< 0x0
+    s32 prevState; ///< 0x84
+    s64 offsetXY; ///< 0x88
+    s64 rotSpd; ///< 0x90
+    s32 frameIdx; ///< 0x98
+    s32 frameCnt; ///< 0x9C
+    s32 pauseCnt; ///< 0xA0
+    s32 fadeCnt; ///< 0xA4
+    s32 fadeIdx; ///< 0xA8
+    s32 fadeDelay; ///< 0xAC
+    s32 holdCnt; ///< 0xB0
+    s32 holdDelay; ///< 0xB4
+    s32 scaleStart; ///< 0xB8
+    s32 scaleEnd; ///< 0xBC
+    s32 scaleX; ///< 0xC0
+    s32 scaleY; ///< 0xC4
+    s32 alphaStart; ///< 0xC8
+    s32 alphaEnd; ///< 0xCC
+    s32 alphaCur; ///< 0xD0
+    s32 alphaStep; ///< 0xD4
+    u8 isVisible; ///< 0xD8
+    u8 isActive; ///< 0xD9
+    u8 isLocked; ///< 0xDA
+    u8 isDone; ///< 0xDB
+    s32 idleTime; ///< 0xDC
+    s32 idleCnt; ///< 0xE0
+    s32 moveCnt; ///< 0xE4
+    s32 moveDelay; ///< 0xE8
+    s32 slideStartX; ///< 0xEC
+    s32 slideStartY; ///< 0xF0
+    s32 slideEndX; ///< 0xF4
+    s32 slideEndY; ///< 0xF8
+    s32 colorStart; ///< 0xFC
+    s32 colorEnd; ///< 0x100
+    s32 colorStep; ///< 0x104
+    s32 colorCur; ///< 0x108
+    u8 isFlipX; ///< 0x10C
+    u8 isFlipY; ///< 0x10D
+    u8 isHidden; ///< 0x10E
+    u8 isFocused; ///< 0x10F
+    s32 bgAlphaA; ///< 0x110
+    s32 bgAlphaB; ///< 0x114
+    s32 bgAlphaC; ///< 0x118
+    s32 bgAlphaD; ///< 0x11C
+    s32 glowStart; ///< 0x120
+    s32 glowEnd; ///< 0x124
+    s32 glowStep; ///< 0x128
+    s32 glowCur; ///< 0x12C
+    s32 pulseStart; ///< 0x130
+    s32 pulseEnd; ///< 0x134
+    s32 pulseStep; ///< 0x138
+    s32 pulseCur; ///< 0x13C
+    s32 waitCnt; ///< 0x140
+    s32 waitDelay; ///< 0x144
+    s32 flashCnt; ///< 0x148
+    s32 flashScale; ///< 0x14C
+    s32 blinkCnt; ///< 0x150
+    s32 blinkDelay; ///< 0x154
+    s32 shakeCnt; ///< 0x158
+    s32 shakeDelay; ///< 0x15C
+    f32 posX; ///< 0x160
+    f32 posY; ///< 0x164
+    f32 anchorX; ///< 0x168
+    f32 anchorY; ///< 0x16C
+    u8 unk170[40]; ///< 0x170
+} fldPanelSearchObjState_t;
+SIZE_ASSERT(fldPanelSearchObjState_t, 408);
+OFFSET_ASSERT(fldPanelSearchObjState_t, unk0, 0);
+OFFSET_ASSERT(fldPanelSearchObjState_t, prevState, 132);
+OFFSET_ASSERT(fldPanelSearchObjState_t, offsetXY, 136);
+OFFSET_ASSERT(fldPanelSearchObjState_t, rotSpd, 144);
+OFFSET_ASSERT(fldPanelSearchObjState_t, frameIdx, 152);
+OFFSET_ASSERT(fldPanelSearchObjState_t, frameCnt, 156);
+OFFSET_ASSERT(fldPanelSearchObjState_t, pauseCnt, 160);
+OFFSET_ASSERT(fldPanelSearchObjState_t, fadeCnt, 164);
+OFFSET_ASSERT(fldPanelSearchObjState_t, fadeIdx, 168);
+OFFSET_ASSERT(fldPanelSearchObjState_t, fadeDelay, 172);
+OFFSET_ASSERT(fldPanelSearchObjState_t, holdCnt, 176);
+OFFSET_ASSERT(fldPanelSearchObjState_t, holdDelay, 180);
+OFFSET_ASSERT(fldPanelSearchObjState_t, scaleStart, 184);
+OFFSET_ASSERT(fldPanelSearchObjState_t, scaleEnd, 188);
+OFFSET_ASSERT(fldPanelSearchObjState_t, scaleX, 192);
+OFFSET_ASSERT(fldPanelSearchObjState_t, scaleY, 196);
+OFFSET_ASSERT(fldPanelSearchObjState_t, alphaStart, 200);
+OFFSET_ASSERT(fldPanelSearchObjState_t, alphaEnd, 204);
+OFFSET_ASSERT(fldPanelSearchObjState_t, alphaCur, 208);
+OFFSET_ASSERT(fldPanelSearchObjState_t, alphaStep, 212);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isVisible, 216);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isActive, 217);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isLocked, 218);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isDone, 219);
+OFFSET_ASSERT(fldPanelSearchObjState_t, idleTime, 220);
+OFFSET_ASSERT(fldPanelSearchObjState_t, idleCnt, 224);
+OFFSET_ASSERT(fldPanelSearchObjState_t, moveCnt, 228);
+OFFSET_ASSERT(fldPanelSearchObjState_t, moveDelay, 232);
+OFFSET_ASSERT(fldPanelSearchObjState_t, slideStartX, 236);
+OFFSET_ASSERT(fldPanelSearchObjState_t, slideStartY, 240);
+OFFSET_ASSERT(fldPanelSearchObjState_t, slideEndX, 244);
+OFFSET_ASSERT(fldPanelSearchObjState_t, slideEndY, 248);
+OFFSET_ASSERT(fldPanelSearchObjState_t, colorStart, 252);
+OFFSET_ASSERT(fldPanelSearchObjState_t, colorEnd, 256);
+OFFSET_ASSERT(fldPanelSearchObjState_t, colorStep, 260);
+OFFSET_ASSERT(fldPanelSearchObjState_t, colorCur, 264);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isFlipX, 268);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isFlipY, 269);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isHidden, 270);
+OFFSET_ASSERT(fldPanelSearchObjState_t, isFocused, 271);
+OFFSET_ASSERT(fldPanelSearchObjState_t, bgAlphaA, 272);
+OFFSET_ASSERT(fldPanelSearchObjState_t, bgAlphaB, 276);
+OFFSET_ASSERT(fldPanelSearchObjState_t, bgAlphaC, 280);
+OFFSET_ASSERT(fldPanelSearchObjState_t, bgAlphaD, 284);
+OFFSET_ASSERT(fldPanelSearchObjState_t, glowStart, 288);
+OFFSET_ASSERT(fldPanelSearchObjState_t, glowEnd, 292);
+OFFSET_ASSERT(fldPanelSearchObjState_t, glowStep, 296);
+OFFSET_ASSERT(fldPanelSearchObjState_t, glowCur, 300);
+OFFSET_ASSERT(fldPanelSearchObjState_t, pulseStart, 304);
+OFFSET_ASSERT(fldPanelSearchObjState_t, pulseEnd, 308);
+OFFSET_ASSERT(fldPanelSearchObjState_t, pulseStep, 312);
+OFFSET_ASSERT(fldPanelSearchObjState_t, pulseCur, 316);
+OFFSET_ASSERT(fldPanelSearchObjState_t, waitCnt, 320);
+OFFSET_ASSERT(fldPanelSearchObjState_t, waitDelay, 324);
+OFFSET_ASSERT(fldPanelSearchObjState_t, flashCnt, 328);
+OFFSET_ASSERT(fldPanelSearchObjState_t, flashScale, 332);
+OFFSET_ASSERT(fldPanelSearchObjState_t, blinkCnt, 336);
+OFFSET_ASSERT(fldPanelSearchObjState_t, blinkDelay, 340);
+OFFSET_ASSERT(fldPanelSearchObjState_t, shakeCnt, 344);
+OFFSET_ASSERT(fldPanelSearchObjState_t, shakeDelay, 348);
+OFFSET_ASSERT(fldPanelSearchObjState_t, posX, 352);
+OFFSET_ASSERT(fldPanelSearchObjState_t, posY, 356);
+OFFSET_ASSERT(fldPanelSearchObjState_t, anchorX, 360);
+OFFSET_ASSERT(fldPanelSearchObjState_t, anchorY, 364);
+OFFSET_ASSERT(fldPanelSearchObjState_t, unk170, 368);
 
 #ifdef __cplusplus
-struct fldPanelSearchObject
+/// Size 0x8.
+class fldPanelSearchObject
 {
+public:
     virtual ~fldPanelSearchObject();
-    fldPanelSearchObject(fldAllocator_tag*a0);
+    virtual s64 PanelSearchObjGameDataGet();
+    fldPanelSearchObject(fldAllocator *a0);
 };
-#else
-struct fldPanelSearchObject
-{
-    fldPanelSearchObject_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldPanelSearchObject, 8);
-
-struct fldPanelSearchObject_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*PanelSearchObjGameDataGet)(void);
-};
-SIZE_ASSERT(fldPanelSearchObject_vtbl, 24);
-OFFSET_ASSERT(fldPanelSearchObject_vtbl, dtor, 0);
-OFFSET_ASSERT(fldPanelSearchObject_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldPanelSearchObject_vtbl, PanelSearchObjGameDataGet, 16);
+#endif
 
 #ifdef __cplusplus
-struct fldPanelStamp
+/// Size 0x8.
+class fldPanelStamp
 {
+public:
     virtual ~fldPanelStamp();
 };
-#else
-struct fldPanelStamp
-{
-    fldPanelStamp_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldPanelStamp, 8);
-
-struct fldPanelStamp_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(fldPanelStamp_vtbl, 16);
-OFFSET_ASSERT(fldPanelStamp_vtbl, dtor, 0);
-OFFSET_ASSERT(fldPanelStamp_vtbl, dtor_del, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPanelSearchObjectCustomCreate(gfdTask_tag *a1, u32 *a1_, s64 a3, s32 a4, char a5, char a6, long double a7);
+s64 fldPanelSearchObjectCustomCreate(gfdTask *a1, u32 *a1_, s64 a3, s32 a4, char a5, char a6, long double a7);
 s64 fldPanelSearchObjCreateFromList(void *entryList, s32 entryCount, long double scale);
 void fldPanelSearchObjOpenItemWindow(s16 a0, char a1, s32 a2);
 s64 fldPanelSearchObjCreateItems(s16 *a1, s32 *x1_0, s32 a3, s32 a4, long double a5);
 s64 fldPanelSearchObjCreateMoney(s64 a1, s64 a1_, long double a3);
 s64 fldPanelSearchObjCreatePersona(s64 a1, s64 a1_, long double a3);
-void fldPanelSearchObjInit(fldPanelSearchObjState_tag *a0);
-s64 searchObjUpdate(gfdTask_tag *a0, long double a1, f64 a2, long double a3);
-void **searchObjShutdown(gfdTask_tag *a0);
+void fldPanelSearchObjInit(fldPanelSearchObjState_t *a0);
+s64 searchObjUpdate(gfdTask *a0, long double a1, f64 a2, long double a3);
+void **searchObjShutdown(gfdTask *a0);
 void fldPanelSearchObjectDestroy(void);
 char fldPanelSearchObjectTaskExist(void);
 s64 fldIsSubTaskReady(void);
 s64 fldPanelSearchObjGameDataGet(void);
-void searchObjDrawOT_callback(void *data, fldPanelSearchObjOtDrawParam_tag *a1);
-void fldPanelSearchObjDraw(fldPanelSearchObjPanel_tag *a0, s64 a1, long double a2);
+void searchObjDrawOT_callback(void *data, fldPanelSearchObjOtDrawParam *a1);
+void fldPanelSearchObjDraw(fldPanelSearchObjPanel *a0, s64 a1, long double a2);
 s64 fldPanelSearchObjDataInit(void);
-s64 fldPanelStampCreate(gfdTask_tag *a1, s16 a1_, s16 a3);
-s64 fldPanelMemeUpdate(gfdTask_tag *a1, f32 a1_);
-s64 fldPanelSearchObjTaskDestroy(gfdTask_tag *a0);
+s64 fldPanelStampCreate(gfdTask *a1, s16 a1_, s16 a3);
+s64 fldPanelMemeUpdate(gfdTask *a1, f32 a1_);
+s64 fldPanelSearchObjTaskDestroy(gfdTask *a0);
 void fldPanelSearchObjTBoxSetFlag1(void);
 s64 fldPanelSearchObjTBoxCountOver5(void);
 void fldPanelSearchObjTBoxSetFlag2(void);
 s64 fldPanelSearchObjTBoxCountOver10(void);
 s64 fldPanelSearchObjTBoxIsNull(void);
-s64 fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet_tag *animSet);
-void fldPanelMemeSetState(fldPanelMemeWork_tag *a0, u8 a1);
-bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup_tag *group);
-void fldPanelSearchObjUpdateDraw(__n128 a0, void *a1, fldLocalCameraWork_tag *a2);
+s64 fldPanelSearchObjAnimSetFree(fldPanelSearchObjAnimSet *animSet);
+void fldPanelMemeSetState(fldPanelMemeWork *a0, u8 a1);
+bool fldPanelSearchObjAnimGroupIsIdle(fldPanelSearchObjAnimGroup *group);
+void fldPanelSearchObjUpdateDraw(__n128 a0, void *a1, fldLocalCameraWork *a2);
 utlListNodeWork_s *fldPanelSearchObjSetSlot(utlListNodeWork_s *node, u16 slot);
 s64 fldPanelSearchObjStampClear(void);
 #ifdef __cplusplus

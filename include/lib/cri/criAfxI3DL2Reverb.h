@@ -17,7 +17,7 @@ u32 *criAfxI3DL2Reverb_Process(void *a0, u64 *a1, u64 *a2, s32 a3, s32 a4, u32 *
 s64 criAfxI3DL2Reverb_SetParameter(u64 a0, u32 a1, f32 a2);
 f32 criAfxI3DL2Reverb_GetParameter(s64 a0, u32 a1);
 u32 *criAfxPitchShifter_GetRange(void *a0, u32 *a1, u32 *a2);
-float32x4_t *criAfxI3DL2Reverb_MixSumDiff(void *a0, float32x4_t *a1, float32x4_t *a2, float32x4_t *a3, u32 a4, int32x2_t a5, f64 a6);
+float32x4_t *criAfxI3DL2Reverb_MixSumDiff(void *a0, float32x4_t *a1, float32x4_t *a2, float32x4_t *a3, u32 a4, int32x2_t a5);
 void *criAfxOscillator_GetDescriptor(void);
 #ifdef __cplusplus
 }

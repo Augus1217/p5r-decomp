@@ -1,9 +1,9 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appDeviceEnumKind6.h"
 
-INCLUDE_ASM(_ZN18appDeviceEnumKind6C1Ev); // __int64 appDeviceEnumKind6::appDeviceEnumKind6(appDeviceEnumKind6Layout_tag *)
-INCLUDE_ASM(_ZN18appDeviceEnumKind5C1Ev); // __int64 appDeviceEnumKind5::appDeviceEnumKind5(appDeviceEnumKind5Layout_tag *)
-INCLUDE_ASM(_ZN18appDeviceEnumKind4C1Ev); // __int64 appDeviceEnumKind4::appDeviceEnumKind4(appDeviceEnumKind4Layout_tag *)
+INCLUDE_ASM(_ZN18appDeviceEnumKind6C1Ev); // __int64 appDeviceEnumKind6::appDeviceEnumKind6(appDeviceEnumKind6Layout *)
+INCLUDE_ASM(_ZN18appDeviceEnumKind5C1Ev); // __int64 appDeviceEnumKind5::appDeviceEnumKind5(appDeviceEnumKind5Layout *)
+INCLUDE_ASM(_ZN18appDeviceEnumKind4C1Ev); // __int64 appDeviceEnumKind4::appDeviceEnumKind4(appDeviceEnumKind4Layout *)
 INCLUDE_ASM(_ZN14appDeviceTableC1Ev); // __int64 appDeviceTable::appDeviceTable(appDeviceTable *)
 INCLUDE_ASM(_ZN20appDeviceLookupTableC1Ev); // __int64 appDeviceLookupTable::appDeviceLookupTable(appDeviceLookupTable *)
 INCLUDE_ASM(appSaveDataCheckSystemVersion); // __int64 appSaveDataCheckSystemVersion(__int64 a1, __int64 a2, __int64 a3)

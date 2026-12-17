@@ -4,426 +4,430 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11CoreCommon_fields
+/// Size 0x3DB8.
+class Rsdx11CoreCommon
 {
-    u8 m_unk8[2672];
-    s16 m_unka78;
-    s16 m_unka7a;
-    u8 m_unka7c[64];
-    s16 m_unkabc;
-    s16 m_unkabe;
-    u8 m_unkac0[13048];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11CoreCommon_fields, 15792);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unk8, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unka78, 2672);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unka7a, 2674);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unka7c, 2676);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unkabc, 2740);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unkabe, 2742);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_fields, m_unkac0, 2744);
+public:
+    u8 m_unk8[2672]; ///< 0x8
+    s16 m_unka78; ///< 0xA78
+    s16 m_unka7a; ///< 0xA7A
+    u8 m_unka7c[64]; ///< 0xA7C
+    s16 m_unkabc; ///< 0xABC
+    s16 m_unkabe; ///< 0xABE
+    u8 m_unkac0[13048]; ///< 0xAC0
 
-namespace hh { namespace needle { 
-struct Rsdx11CoreCommon
-{
-    hh_needle_Rsdx11CoreCommon_fields fields;
+    virtual void DeviceEnd();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11CoreCommon();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11CoreCommon, 15800);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon, fields, 8);
+SIZE_ASSERT(hh::needle::Rsdx11CoreCommon, 15800);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unka78, 2680);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unka7a, 2682);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unka7c, 2684);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unkabc, 2748);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unkabe, 2750);
+OFFSET_ASSERT(hh::needle::Rsdx11CoreCommon, m_unkac0, 2752);
 
-namespace hh { namespace needle { 
-struct Rsdx11CoreCommon_vtbl
+/// Size 0x8.
+typedef struct needleAllocatorRecord_tag
 {
-    void(*DeviceEnd)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, DeviceEnd, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11CoreCommon_vtbl, DeviceBegin, 32);
+    s64 pNext; ///< 0x0
+} needleAllocatorRecord;
+SIZE_ASSERT(needleAllocatorRecord, 8);
+OFFSET_ASSERT(needleAllocatorRecord, pNext, 0);
 
-struct needleAllocatorRecord_tag
+/// Size 0xB68.
+typedef struct needleBufferPool_tag
 {
-    s64 pNext;
-};
-SIZE_ASSERT(needleAllocatorRecord_tag, 8);
-OFFSET_ASSERT(needleAllocatorRecord_tag, pNext, 0);
+    u8 unk0[2896]; ///< 0x0
+    s64 pBase; ///< 0xB50
+    s64 pEnd; ///< 0xB58
+    s32 count; ///< 0xB60
+    u8 unkb64[4]; ///< 0xB64
+} needleBufferPool;
+SIZE_ASSERT(needleBufferPool, 2920);
+OFFSET_ASSERT(needleBufferPool, unk0, 0);
+OFFSET_ASSERT(needleBufferPool, pBase, 2896);
+OFFSET_ASSERT(needleBufferPool, pEnd, 2904);
+OFFSET_ASSERT(needleBufferPool, count, 2912);
+OFFSET_ASSERT(needleBufferPool, unkb64, 2916);
 
-struct needleBufferPool_tag
+/// Size 0x10.
+typedef struct needleBufferRange_tag
 {
-    u8 unk0[2896];
-    s64 pBase;
-    s64 pEnd;
-    s32 count;
-    u8 unkb64[4];
-};
-SIZE_ASSERT(needleBufferPool_tag, 2920);
-OFFSET_ASSERT(needleBufferPool_tag, unk0, 0);
-OFFSET_ASSERT(needleBufferPool_tag, pBase, 2896);
-OFFSET_ASSERT(needleBufferPool_tag, pEnd, 2904);
-OFFSET_ASSERT(needleBufferPool_tag, count, 2912);
-OFFSET_ASSERT(needleBufferPool_tag, unkb64, 2916);
+    s64 pStart; ///< 0x0
+    s64 pBegin; ///< 0x8
+} needleBufferRange;
+SIZE_ASSERT(needleBufferRange, 16);
+OFFSET_ASSERT(needleBufferRange, pStart, 0);
+OFFSET_ASSERT(needleBufferRange, pBegin, 8);
 
-struct needleBufferRange_tag
+/// Size 0xBB0.
+typedef struct needleDevice11DrawSync_tag
 {
-    u8 unk0[8];
-    s64 pBegin;
-};
-SIZE_ASSERT(needleBufferRange_tag, 16);
-OFFSET_ASSERT(needleBufferRange_tag, unk0, 0);
-OFFSET_ASSERT(needleBufferRange_tag, pBegin, 8);
+    u8 unk0[2976]; ///< 0x0
+    s64 syncHandle; ///< 0xBA0
+    s64 syncValue; ///< 0xBA8
+} needleDevice11DrawSync;
+SIZE_ASSERT(needleDevice11DrawSync, 2992);
+OFFSET_ASSERT(needleDevice11DrawSync, unk0, 0);
+OFFSET_ASSERT(needleDevice11DrawSync, syncHandle, 2976);
+OFFSET_ASSERT(needleDevice11DrawSync, syncValue, 2984);
 
-struct needleDevice11DrawSync_tag
+/// Size 0x20.
+typedef struct needleDeviceCmdBuffer_tag
 {
-    u8 unk0[2976];
-    s64 syncHandle;
-    s64 syncValue;
-};
-SIZE_ASSERT(needleDevice11DrawSync_tag, 2992);
-OFFSET_ASSERT(needleDevice11DrawSync_tag, unk0, 0);
-OFFSET_ASSERT(needleDevice11DrawSync_tag, syncHandle, 2976);
-OFFSET_ASSERT(needleDevice11DrawSync_tag, syncValue, 2984);
+    u8 unk0[24]; ///< 0x0
+    s64 bufferSize; ///< 0x18
+} needleDeviceCmdBuffer;
+SIZE_ASSERT(needleDeviceCmdBuffer, 32);
+OFFSET_ASSERT(needleDeviceCmdBuffer, unk0, 0);
+OFFSET_ASSERT(needleDeviceCmdBuffer, bufferSize, 24);
 
-struct needleDeviceCmdBuffer_tag
+/// Size 0xBA8.
+typedef struct needleDeviceCore_tag
 {
-    u8 unk0[24];
-    s64 bufferSize;
-};
-SIZE_ASSERT(needleDeviceCmdBuffer_tag, 32);
-OFFSET_ASSERT(needleDeviceCmdBuffer_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceCmdBuffer_tag, bufferSize, 24);
+    u8 unk0[2976]; ///< 0x0
+    s64 frameIndex; ///< 0xBA0
+} needleDeviceCore_t;
+SIZE_ASSERT(needleDeviceCore_t, 2984);
+OFFSET_ASSERT(needleDeviceCore_t, unk0, 0);
+OFFSET_ASSERT(needleDeviceCore_t, frameIndex, 2976);
 
-struct needleDeviceCore_tag
+/// Size 0x1D78.
+typedef struct needleDeviceFrame_tag
 {
-    u8 unk0[2976];
-    s64 frameIndex;
-};
-SIZE_ASSERT(needleDeviceCore_tag, 2984);
-OFFSET_ASSERT(needleDeviceCore_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceCore_tag, frameIndex, 2976);
+    u8 unk0[2960]; ///< 0x0
+    s64 pFreeListA; ///< 0xB90
+    s64 pFreeListB; ///< 0xB98
+    s64 currentTimestamp; ///< 0xBA0
+    u8 unkba8[4552]; ///< 0xBA8
+    s64 pFrameQueue; ///< 0x1D70
+} needleDeviceFrame;
+SIZE_ASSERT(needleDeviceFrame, 7544);
+OFFSET_ASSERT(needleDeviceFrame, unk0, 0);
+OFFSET_ASSERT(needleDeviceFrame, pFreeListA, 2960);
+OFFSET_ASSERT(needleDeviceFrame, pFreeListB, 2968);
+OFFSET_ASSERT(needleDeviceFrame, currentTimestamp, 2976);
+OFFSET_ASSERT(needleDeviceFrame, unkba8, 2984);
+OFFSET_ASSERT(needleDeviceFrame, pFrameQueue, 7536);
 
-struct needleDeviceFrame_tag
+/// Size 0xBB8.
+typedef struct needleDeviceFreeList_tag
 {
-    u8 unk0[2960];
-    s64 pFreeListA;
-    s64 pFreeListB;
-    s64 currentTimestamp;
-    u8 unkba8[4552];
-    s64 pFrameQueue;
-};
-SIZE_ASSERT(needleDeviceFrame_tag, 7544);
-OFFSET_ASSERT(needleDeviceFrame_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceFrame_tag, pFreeListA, 2960);
-OFFSET_ASSERT(needleDeviceFrame_tag, pFreeListB, 2968);
-OFFSET_ASSERT(needleDeviceFrame_tag, currentTimestamp, 2976);
-OFFSET_ASSERT(needleDeviceFrame_tag, unkba8, 2984);
-OFFSET_ASSERT(needleDeviceFrame_tag, pFrameQueue, 7536);
+    needleDeviceFreeList *pNext; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 freedTimestamp; ///< 0x10
+    u8 unk18[2952]; ///< 0x18
+    s64 currentTimestamp; ///< 0xBA0
+    u8 unkba8[8]; ///< 0xBA8
+    s64 lastFreedTimestamp; ///< 0xBB0
+} needleDeviceFreeList;
+SIZE_ASSERT(needleDeviceFreeList, 3000);
+OFFSET_ASSERT(needleDeviceFreeList, pNext, 0);
+OFFSET_ASSERT(needleDeviceFreeList, unk8, 8);
+OFFSET_ASSERT(needleDeviceFreeList, freedTimestamp, 16);
+OFFSET_ASSERT(needleDeviceFreeList, unk18, 24);
+OFFSET_ASSERT(needleDeviceFreeList, currentTimestamp, 2976);
+OFFSET_ASSERT(needleDeviceFreeList, unkba8, 2984);
+OFFSET_ASSERT(needleDeviceFreeList, lastFreedTimestamp, 2992);
 
-struct needleDeviceFreeList_tag
+/// Size 0x1D78.
+typedef struct needleDeviceInit_tag
 {
-    u8 unk0[2976];
-    s64 currentTimestamp;
-    u8 unkba8[8];
-    s64 lastFreedTimestamp;
-};
-SIZE_ASSERT(needleDeviceFreeList_tag, 3000);
-OFFSET_ASSERT(needleDeviceFreeList_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceFreeList_tag, currentTimestamp, 2976);
-OFFSET_ASSERT(needleDeviceFreeList_tag, unkba8, 2984);
-OFFSET_ASSERT(needleDeviceFreeList_tag, lastFreedTimestamp, 2992);
+    u8 unk0[2152]; ///< 0x0
+    s64 pHeapBase; ///< 0x868
+    s32 heapState; ///< 0x870
+    s32 isDebugHeap; ///< 0x874
+    u8 unk878[720]; ///< 0x878
+    s64 pGfxDevice; ///< 0xB48
+    u8 unkb50[16]; ///< 0xB50
+    s32 isReady; ///< 0xB60
+    u8 unkb64[4]; ///< 0xB64
+    s64 pFrameData; ///< 0xB68
+    s64 pSwapChain; ///< 0xB70
+    s64 pRenderTarget; ///< 0xB78
+    s64 pDepthTarget; ///< 0xB80
+    s32 viewCount; ///< 0xB88
+    u8 unkb8c[84]; ///< 0xB8C
+    s64 pDescPool; ///< 0xBE0
+    s64 pSamplerPool; ///< 0xBE8
+    u8 unkbf0[4480]; ///< 0xBF0
+    s64 pCacheBuffer; ///< 0x1D70
+} needleDeviceInit;
+SIZE_ASSERT(needleDeviceInit, 7544);
+OFFSET_ASSERT(needleDeviceInit, unk0, 0);
+OFFSET_ASSERT(needleDeviceInit, pHeapBase, 2152);
+OFFSET_ASSERT(needleDeviceInit, heapState, 2160);
+OFFSET_ASSERT(needleDeviceInit, isDebugHeap, 2164);
+OFFSET_ASSERT(needleDeviceInit, unk878, 2168);
+OFFSET_ASSERT(needleDeviceInit, pGfxDevice, 2888);
+OFFSET_ASSERT(needleDeviceInit, unkb50, 2896);
+OFFSET_ASSERT(needleDeviceInit, isReady, 2912);
+OFFSET_ASSERT(needleDeviceInit, unkb64, 2916);
+OFFSET_ASSERT(needleDeviceInit, pFrameData, 2920);
+OFFSET_ASSERT(needleDeviceInit, pSwapChain, 2928);
+OFFSET_ASSERT(needleDeviceInit, pRenderTarget, 2936);
+OFFSET_ASSERT(needleDeviceInit, pDepthTarget, 2944);
+OFFSET_ASSERT(needleDeviceInit, viewCount, 2952);
+OFFSET_ASSERT(needleDeviceInit, unkb8c, 2956);
+OFFSET_ASSERT(needleDeviceInit, pDescPool, 3040);
+OFFSET_ASSERT(needleDeviceInit, pSamplerPool, 3048);
+OFFSET_ASSERT(needleDeviceInit, unkbf0, 3056);
+OFFSET_ASSERT(needleDeviceInit, pCacheBuffer, 7536);
 
-struct needleDeviceInit_tag
+/// Size 0x1D78.
+typedef struct needleDeviceInstance_tag
 {
-    u8 unk0[2152];
-    s64 pHeapBase;
-    s32 heapState;
-    s32 isDebugHeap;
-    u8 unk878[720];
-    s64 pGfxDevice;
-    u8 unkb50[16];
-    s32 isReady;
-    u8 unkb64[4];
-    s64 pFrameData;
-    s64 pSwapChain;
-    s64 pRenderTarget;
-    s64 pDepthTarget;
-    s32 viewCount;
-    u8 unkb8c[84];
-    s64 pDescPool;
-    s64 pSamplerPool;
-    u8 unkbf0[4480];
-    s64 pCacheBuffer;
-};
-SIZE_ASSERT(needleDeviceInit_tag, 7544);
-OFFSET_ASSERT(needleDeviceInit_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceInit_tag, pHeapBase, 2152);
-OFFSET_ASSERT(needleDeviceInit_tag, heapState, 2160);
-OFFSET_ASSERT(needleDeviceInit_tag, isDebugHeap, 2164);
-OFFSET_ASSERT(needleDeviceInit_tag, unk878, 2168);
-OFFSET_ASSERT(needleDeviceInit_tag, pGfxDevice, 2888);
-OFFSET_ASSERT(needleDeviceInit_tag, unkb50, 2896);
-OFFSET_ASSERT(needleDeviceInit_tag, isReady, 2912);
-OFFSET_ASSERT(needleDeviceInit_tag, unkb64, 2916);
-OFFSET_ASSERT(needleDeviceInit_tag, pFrameData, 2920);
-OFFSET_ASSERT(needleDeviceInit_tag, pSwapChain, 2928);
-OFFSET_ASSERT(needleDeviceInit_tag, pRenderTarget, 2936);
-OFFSET_ASSERT(needleDeviceInit_tag, pDepthTarget, 2944);
-OFFSET_ASSERT(needleDeviceInit_tag, viewCount, 2952);
-OFFSET_ASSERT(needleDeviceInit_tag, unkb8c, 2956);
-OFFSET_ASSERT(needleDeviceInit_tag, pDescPool, 3040);
-OFFSET_ASSERT(needleDeviceInit_tag, pSamplerPool, 3048);
-OFFSET_ASSERT(needleDeviceInit_tag, unkbf0, 3056);
-OFFSET_ASSERT(needleDeviceInit_tag, pCacheBuffer, 7536);
+    s64 pVtable; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pBuffer; ///< 0x10
+    s32 flags; ///< 0x18
+    u8 unk1c[2124]; ///< 0x1C
+    s64 pDesc; ///< 0x868
+    s32 stageNum; ///< 0x870
+    s32 stageIdx; ///< 0x874
+    u8 unk878[512]; ///< 0x878
+    s64 idxTableA; ///< 0xA78
+    s64 idxTableB; ///< 0xA80
+    s64 idxTableC; ///< 0xA88
+    s64 idxTableD; ///< 0xA90
+    s64 idxTableE; ///< 0xA98
+    s64 idxTableF; ///< 0xAA0
+    s64 idxTableG; ///< 0xAA8
+    s64 idxTableH; ///< 0xAB0
+    s64 idxTableI; ///< 0xAB8
+    s64 idxTableJ; ///< 0xAC0
+    s64 idxTableK; ///< 0xAC8
+    s64 idxTableL; ///< 0xAD0
+    s64 idxTableM; ///< 0xAD8
+    s64 idxTableN; ///< 0xAE0
+    s64 idxTableO; ///< 0xAE8
+    s64 idxTableP; ///< 0xAF0
+    s64 idxTableQ; ///< 0xAF8
+    u8 unkb00[72]; ///< 0xB00
+    s64 pFreeList; ///< 0xB48
+    s64 pUsedList; ///< 0xB50
+    s64 pCacheHead; ///< 0xB58
+    s32 cacheNum; ///< 0xB60
+    u8 unkb64[4]; ///< 0xB64
+    s64 pCacheTail; ///< 0xB68
+    s64 pTarget; ///< 0xB70
+    s64 pUser; ///< 0xB78
+    s32 mode; ///< 0xB80
+    s32 isActive; ///< 0xB84
+    u8 unkb88[8]; ///< 0xB88
+    s64 pSlotA; ///< 0xB90
+    s64 pSlotB; ///< 0xB98
+    s64 pSlotC; ///< 0xBA0
+    s64 pSlotD; ///< 0xBA8
+    s64 pSlotE; ///< 0xBB0
+    s64 pSlotF; ///< 0xBB8
+    s64 pSlotG; ///< 0xBC0
+    s64 pSlotH; ///< 0xBC8
+    s64 pSlotI; ///< 0xBD0
+    s64 pSlotJ; ///< 0xBD8
+    s64 pSlotK; ///< 0xBE0
+    s64 pSlotL; ///< 0xBE8
+    u8 unkbf0[4480]; ///< 0xBF0
+    s64 pLast; ///< 0x1D70
+} needleDeviceInstance;
+SIZE_ASSERT(needleDeviceInstance, 7544);
+OFFSET_ASSERT(needleDeviceInstance, pVtable, 0);
+OFFSET_ASSERT(needleDeviceInstance, unk8, 8);
+OFFSET_ASSERT(needleDeviceInstance, pBuffer, 16);
+OFFSET_ASSERT(needleDeviceInstance, flags, 24);
+OFFSET_ASSERT(needleDeviceInstance, unk1c, 28);
+OFFSET_ASSERT(needleDeviceInstance, pDesc, 2152);
+OFFSET_ASSERT(needleDeviceInstance, stageNum, 2160);
+OFFSET_ASSERT(needleDeviceInstance, stageIdx, 2164);
+OFFSET_ASSERT(needleDeviceInstance, unk878, 2168);
+OFFSET_ASSERT(needleDeviceInstance, idxTableA, 2680);
+OFFSET_ASSERT(needleDeviceInstance, idxTableB, 2688);
+OFFSET_ASSERT(needleDeviceInstance, idxTableC, 2696);
+OFFSET_ASSERT(needleDeviceInstance, idxTableD, 2704);
+OFFSET_ASSERT(needleDeviceInstance, idxTableE, 2712);
+OFFSET_ASSERT(needleDeviceInstance, idxTableF, 2720);
+OFFSET_ASSERT(needleDeviceInstance, idxTableG, 2728);
+OFFSET_ASSERT(needleDeviceInstance, idxTableH, 2736);
+OFFSET_ASSERT(needleDeviceInstance, idxTableI, 2744);
+OFFSET_ASSERT(needleDeviceInstance, idxTableJ, 2752);
+OFFSET_ASSERT(needleDeviceInstance, idxTableK, 2760);
+OFFSET_ASSERT(needleDeviceInstance, idxTableL, 2768);
+OFFSET_ASSERT(needleDeviceInstance, idxTableM, 2776);
+OFFSET_ASSERT(needleDeviceInstance, idxTableN, 2784);
+OFFSET_ASSERT(needleDeviceInstance, idxTableO, 2792);
+OFFSET_ASSERT(needleDeviceInstance, idxTableP, 2800);
+OFFSET_ASSERT(needleDeviceInstance, idxTableQ, 2808);
+OFFSET_ASSERT(needleDeviceInstance, unkb00, 2816);
+OFFSET_ASSERT(needleDeviceInstance, pFreeList, 2888);
+OFFSET_ASSERT(needleDeviceInstance, pUsedList, 2896);
+OFFSET_ASSERT(needleDeviceInstance, pCacheHead, 2904);
+OFFSET_ASSERT(needleDeviceInstance, cacheNum, 2912);
+OFFSET_ASSERT(needleDeviceInstance, unkb64, 2916);
+OFFSET_ASSERT(needleDeviceInstance, pCacheTail, 2920);
+OFFSET_ASSERT(needleDeviceInstance, pTarget, 2928);
+OFFSET_ASSERT(needleDeviceInstance, pUser, 2936);
+OFFSET_ASSERT(needleDeviceInstance, mode, 2944);
+OFFSET_ASSERT(needleDeviceInstance, isActive, 2948);
+OFFSET_ASSERT(needleDeviceInstance, unkb88, 2952);
+OFFSET_ASSERT(needleDeviceInstance, pSlotA, 2960);
+OFFSET_ASSERT(needleDeviceInstance, pSlotB, 2968);
+OFFSET_ASSERT(needleDeviceInstance, pSlotC, 2976);
+OFFSET_ASSERT(needleDeviceInstance, pSlotD, 2984);
+OFFSET_ASSERT(needleDeviceInstance, pSlotE, 2992);
+OFFSET_ASSERT(needleDeviceInstance, pSlotF, 3000);
+OFFSET_ASSERT(needleDeviceInstance, pSlotG, 3008);
+OFFSET_ASSERT(needleDeviceInstance, pSlotH, 3016);
+OFFSET_ASSERT(needleDeviceInstance, pSlotI, 3024);
+OFFSET_ASSERT(needleDeviceInstance, pSlotJ, 3032);
+OFFSET_ASSERT(needleDeviceInstance, pSlotK, 3040);
+OFFSET_ASSERT(needleDeviceInstance, pSlotL, 3048);
+OFFSET_ASSERT(needleDeviceInstance, unkbf0, 3056);
+OFFSET_ASSERT(needleDeviceInstance, pLast, 7536);
 
-struct needleDeviceInstance_tag
+/// Size 0xBC0.
+typedef struct needleDeviceMemoryPool_tag
 {
-    s64 pVtable;
-    u8 unk8[8];
-    s64 pBuffer;
-    s32 flags;
-    u8 unk1c[2124];
-    s64 pDesc;
-    s32 stageNum;
-    s32 stageIdx;
-    u8 unk878[512];
-    s64 idxTableA;
-    s64 idxTableB;
-    s64 idxTableC;
-    s64 idxTableD;
-    s64 idxTableE;
-    s64 idxTableF;
-    s64 idxTableG;
-    s64 idxTableH;
-    s64 idxTableI;
-    s64 idxTableJ;
-    s64 idxTableK;
-    s64 idxTableL;
-    s64 idxTableM;
-    s64 idxTableN;
-    s64 idxTableO;
-    s64 idxTableP;
-    s64 idxTableQ;
-    u8 unkb00[72];
-    s64 pFreeList;
-    s64 pUsedList;
-    s64 pCacheHead;
-    s32 cacheNum;
-    u8 unkb64[4];
-    s64 pCacheTail;
-    s64 pTarget;
-    s64 pUser;
-    s32 mode;
-    s32 isActive;
-    u8 unkb88[8];
-    s64 pSlotA;
-    s64 pSlotB;
-    s64 pSlotC;
-    s64 pSlotD;
-    s64 pSlotE;
-    s64 pSlotF;
-    s64 pSlotG;
-    s64 pSlotH;
-    s64 pSlotI;
-    s64 pSlotJ;
-    s64 pSlotK;
-    s64 pSlotL;
-    u8 unkbf0[4480];
-    s64 pLast;
-};
-SIZE_ASSERT(needleDeviceInstance_tag, 7544);
-OFFSET_ASSERT(needleDeviceInstance_tag, pVtable, 0);
-OFFSET_ASSERT(needleDeviceInstance_tag, unk8, 8);
-OFFSET_ASSERT(needleDeviceInstance_tag, pBuffer, 16);
-OFFSET_ASSERT(needleDeviceInstance_tag, flags, 24);
-OFFSET_ASSERT(needleDeviceInstance_tag, unk1c, 28);
-OFFSET_ASSERT(needleDeviceInstance_tag, pDesc, 2152);
-OFFSET_ASSERT(needleDeviceInstance_tag, stageNum, 2160);
-OFFSET_ASSERT(needleDeviceInstance_tag, stageIdx, 2164);
-OFFSET_ASSERT(needleDeviceInstance_tag, unk878, 2168);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableA, 2680);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableB, 2688);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableC, 2696);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableD, 2704);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableE, 2712);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableF, 2720);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableG, 2728);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableH, 2736);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableI, 2744);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableJ, 2752);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableK, 2760);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableL, 2768);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableM, 2776);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableN, 2784);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableO, 2792);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableP, 2800);
-OFFSET_ASSERT(needleDeviceInstance_tag, idxTableQ, 2808);
-OFFSET_ASSERT(needleDeviceInstance_tag, unkb00, 2816);
-OFFSET_ASSERT(needleDeviceInstance_tag, pFreeList, 2888);
-OFFSET_ASSERT(needleDeviceInstance_tag, pUsedList, 2896);
-OFFSET_ASSERT(needleDeviceInstance_tag, pCacheHead, 2904);
-OFFSET_ASSERT(needleDeviceInstance_tag, cacheNum, 2912);
-OFFSET_ASSERT(needleDeviceInstance_tag, unkb64, 2916);
-OFFSET_ASSERT(needleDeviceInstance_tag, pCacheTail, 2920);
-OFFSET_ASSERT(needleDeviceInstance_tag, pTarget, 2928);
-OFFSET_ASSERT(needleDeviceInstance_tag, pUser, 2936);
-OFFSET_ASSERT(needleDeviceInstance_tag, mode, 2944);
-OFFSET_ASSERT(needleDeviceInstance_tag, isActive, 2948);
-OFFSET_ASSERT(needleDeviceInstance_tag, unkb88, 2952);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotA, 2960);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotB, 2968);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotC, 2976);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotD, 2984);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotE, 2992);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotF, 3000);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotG, 3008);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotH, 3016);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotI, 3024);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotJ, 3032);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotK, 3040);
-OFFSET_ASSERT(needleDeviceInstance_tag, pSlotL, 3048);
-OFFSET_ASSERT(needleDeviceInstance_tag, unkbf0, 3056);
-OFFSET_ASSERT(needleDeviceInstance_tag, pLast, 7536);
+    u8 unk0[2976]; ///< 0x0
+    s64 currentTimestamp; ///< 0xBA0
+    s64 completedTimestamp; ///< 0xBA8
+    s64 lastFreedTimestamp; ///< 0xBB0
+    s64 pPendingFreeList; ///< 0xBB8
+} needleDeviceMemoryPool;
+SIZE_ASSERT(needleDeviceMemoryPool, 3008);
+OFFSET_ASSERT(needleDeviceMemoryPool, unk0, 0);
+OFFSET_ASSERT(needleDeviceMemoryPool, currentTimestamp, 2976);
+OFFSET_ASSERT(needleDeviceMemoryPool, completedTimestamp, 2984);
+OFFSET_ASSERT(needleDeviceMemoryPool, lastFreedTimestamp, 2992);
+OFFSET_ASSERT(needleDeviceMemoryPool, pPendingFreeList, 3000);
 
-struct needleDeviceMemoryPool_tag
+/// Size 0x1D78.
+typedef struct needleDeviceMemory_tag
 {
-    u8 unk0[2976];
-    s64 currentTimestamp;
-    s64 completedTimestamp;
-    s64 lastFreedTimestamp;
-    s64 pPendingFreeList;
-};
-SIZE_ASSERT(needleDeviceMemoryPool_tag, 3008);
-OFFSET_ASSERT(needleDeviceMemoryPool_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceMemoryPool_tag, currentTimestamp, 2976);
-OFFSET_ASSERT(needleDeviceMemoryPool_tag, completedTimestamp, 2984);
-OFFSET_ASSERT(needleDeviceMemoryPool_tag, lastFreedTimestamp, 2992);
-OFFSET_ASSERT(needleDeviceMemoryPool_tag, pPendingFreeList, 3000);
+    u8 unk0[2952]; ///< 0x0
+    s32 frameCount; ///< 0xB88
+    u8 unkb8c[20]; ///< 0xB8C
+    s64 currentTimestamp; ///< 0xBA0
+    s64 completedTimestamp; ///< 0xBA8
+    s64 lastFreedTimestamp; ///< 0xBB0
+    s64 pPendingFreeList; ///< 0xBB8
+    u8 unkbc0[4528]; ///< 0xBC0
+    s64 pFrameQueue; ///< 0x1D70
+} needleDeviceMemory;
+SIZE_ASSERT(needleDeviceMemory, 7544);
+OFFSET_ASSERT(needleDeviceMemory, unk0, 0);
+OFFSET_ASSERT(needleDeviceMemory, frameCount, 2952);
+OFFSET_ASSERT(needleDeviceMemory, unkb8c, 2956);
+OFFSET_ASSERT(needleDeviceMemory, currentTimestamp, 2976);
+OFFSET_ASSERT(needleDeviceMemory, completedTimestamp, 2984);
+OFFSET_ASSERT(needleDeviceMemory, lastFreedTimestamp, 2992);
+OFFSET_ASSERT(needleDeviceMemory, pPendingFreeList, 3000);
+OFFSET_ASSERT(needleDeviceMemory, unkbc0, 3008);
+OFFSET_ASSERT(needleDeviceMemory, pFrameQueue, 7536);
 
-struct needleDeviceMemory_tag
+/// Size 0x8.
+typedef struct needleDeviceObject_tag
 {
-    u8 unk0[2952];
-    s32 frameCount;
-    u8 unkb8c[20];
-    s64 currentTimestamp;
-    s64 completedTimestamp;
-    s64 lastFreedTimestamp;
-    s64 pPendingFreeList;
-    u8 unkbc0[4528];
-    s64 pFrameQueue;
-};
-SIZE_ASSERT(needleDeviceMemory_tag, 7544);
-OFFSET_ASSERT(needleDeviceMemory_tag, unk0, 0);
-OFFSET_ASSERT(needleDeviceMemory_tag, frameCount, 2952);
-OFFSET_ASSERT(needleDeviceMemory_tag, unkb8c, 2956);
-OFFSET_ASSERT(needleDeviceMemory_tag, currentTimestamp, 2976);
-OFFSET_ASSERT(needleDeviceMemory_tag, completedTimestamp, 2984);
-OFFSET_ASSERT(needleDeviceMemory_tag, lastFreedTimestamp, 2992);
-OFFSET_ASSERT(needleDeviceMemory_tag, pPendingFreeList, 3000);
-OFFSET_ASSERT(needleDeviceMemory_tag, unkbc0, 3008);
-OFFSET_ASSERT(needleDeviceMemory_tag, pFrameQueue, 7536);
+    s64 pVtable; ///< 0x0
+} needleDeviceObject;
+SIZE_ASSERT(needleDeviceObject, 8);
+OFFSET_ASSERT(needleDeviceObject, pVtable, 0);
 
-struct needleDeviceObject_tag
+/// Size 0x1D78.
+typedef struct needleProcess_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleDeviceObject_tag, 8);
-OFFSET_ASSERT(needleDeviceObject_tag, pVtable, 0);
+    u8 unk0[7536]; ///< 0x0
+    s64 pTarget; ///< 0x1D70
+} needleProcess;
+SIZE_ASSERT(needleProcess, 7544);
+OFFSET_ASSERT(needleProcess, unk0, 0);
+OFFSET_ASSERT(needleProcess, pTarget, 7536);
 
-struct needleProcess_tag
+/// Size 0x10.
+typedef struct needleRefCounted_tag
 {
-    u8 unk0[7536];
-    s64 pTarget;
-};
-SIZE_ASSERT(needleProcess_tag, 7544);
-OFFSET_ASSERT(needleProcess_tag, unk0, 0);
-OFFSET_ASSERT(needleProcess_tag, pTarget, 7536);
+    u8 unk0[8]; ///< 0x0
+    s32 refCount; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} needleRefCounted;
+SIZE_ASSERT(needleRefCounted, 16);
+OFFSET_ASSERT(needleRefCounted, unk0, 0);
+OFFSET_ASSERT(needleRefCounted, refCount, 8);
+OFFSET_ASSERT(needleRefCounted, unkc, 12);
 
-struct needleRefCounted_tag
+/// Size 0xAC0.
+typedef struct needleRsdxDeviceStateBody_tag
 {
-    u8 unk0[8];
-    s32 refCount;
-    u8 unkc[4];
-};
-SIZE_ASSERT(needleRefCounted_tag, 16);
-OFFSET_ASSERT(needleRefCounted_tag, unk0, 0);
-OFFSET_ASSERT(needleRefCounted_tag, refCount, 8);
-OFFSET_ASSERT(needleRefCounted_tag, unkc, 12);
+    s64 pVtable; ///< 0x0
+    u8 unk8[2672]; ///< 0x8
+    s16 freeHead; ///< 0xA78
+    s16 freeTail; ///< 0xA7A
+    u8 unka7c[64]; ///< 0xA7C
+    s16 usedHead; ///< 0xABC
+    s16 usedTail; ///< 0xABE
+} needleRsdxDeviceStateBody;
+SIZE_ASSERT(needleRsdxDeviceStateBody, 2752);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, pVtable, 0);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, unk8, 8);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, freeHead, 2680);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, freeTail, 2682);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, unka7c, 2684);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, usedHead, 2748);
+OFFSET_ASSERT(needleRsdxDeviceStateBody, usedTail, 2750);
 
-struct needleRsdxDeviceStateBody_tag
+/// Size 0xBC0.
+typedef struct nxCoreCommon_tag
 {
-    s64 pVtable;
-    u8 unk8[2672];
-    s16 freeHead;
-    s16 freeTail;
-    u8 unka7c[64];
-    s16 usedHead;
-    s16 usedTail;
-};
-SIZE_ASSERT(needleRsdxDeviceStateBody_tag, 2752);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, pVtable, 0);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, unk8, 8);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, freeHead, 2680);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, freeTail, 2682);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, unka7c, 2684);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, usedHead, 2748);
-OFFSET_ASSERT(needleRsdxDeviceStateBody_tag, usedTail, 2750);
+    u8 unk0[2152]; ///< 0x0
+    s64 pHeap; ///< 0x868
+    u8 unk870[656]; ///< 0x870
+    u8 state; ///< 0xB00
+    u8 unkb01[71]; ///< 0xB01
+    s64 pFreeBuf; ///< 0xB48
+    u8 unkb50[64]; ///< 0xB50
+    s64 pFreeList; ///< 0xB90
+    s64 pFreeNode; ///< 0xB98
+    s64 freeSize; ///< 0xBA0
+    u8 unkba8[16]; ///< 0xBA8
+    s64 pSyncNode; ///< 0xBB8
+} nxCoreCommon;
+SIZE_ASSERT(nxCoreCommon, 3008);
+OFFSET_ASSERT(nxCoreCommon, unk0, 0);
+OFFSET_ASSERT(nxCoreCommon, pHeap, 2152);
+OFFSET_ASSERT(nxCoreCommon, unk870, 2160);
+OFFSET_ASSERT(nxCoreCommon, state, 2816);
+OFFSET_ASSERT(nxCoreCommon, unkb01, 2817);
+OFFSET_ASSERT(nxCoreCommon, pFreeBuf, 2888);
+OFFSET_ASSERT(nxCoreCommon, unkb50, 2896);
+OFFSET_ASSERT(nxCoreCommon, pFreeList, 2960);
+OFFSET_ASSERT(nxCoreCommon, pFreeNode, 2968);
+OFFSET_ASSERT(nxCoreCommon, freeSize, 2976);
+OFFSET_ASSERT(nxCoreCommon, unkba8, 2984);
+OFFSET_ASSERT(nxCoreCommon, pSyncNode, 3000);
 
-struct nxCoreCommon_tag
-{
-    u8 unk0[2152];
-    s64 pHeap;
-    u8 unk870[656];
-    u8 state;
-    u8 unkb01[71];
-    s64 pFreeBuf;
-    u8 unkb50[64];
-    s64 pFreeList;
-    s64 pFreeNode;
-    s64 freeSize;
-    u8 unkba8[16];
-    s64 pSyncNode;
-};
-SIZE_ASSERT(nxCoreCommon_tag, 3008);
-OFFSET_ASSERT(nxCoreCommon_tag, unk0, 0);
-OFFSET_ASSERT(nxCoreCommon_tag, pHeap, 2152);
-OFFSET_ASSERT(nxCoreCommon_tag, unk870, 2160);
-OFFSET_ASSERT(nxCoreCommon_tag, state, 2816);
-OFFSET_ASSERT(nxCoreCommon_tag, unkb01, 2817);
-OFFSET_ASSERT(nxCoreCommon_tag, pFreeBuf, 2888);
-OFFSET_ASSERT(nxCoreCommon_tag, unkb50, 2896);
-OFFSET_ASSERT(nxCoreCommon_tag, pFreeList, 2960);
-OFFSET_ASSERT(nxCoreCommon_tag, pFreeNode, 2968);
-OFFSET_ASSERT(nxCoreCommon_tag, freeSize, 2976);
-OFFSET_ASSERT(nxCoreCommon_tag, unkba8, 2984);
-OFFSET_ASSERT(nxCoreCommon_tag, pSyncNode, 3000);
-
-namespace hh { namespace needle { s64 AllocDynamicBuffer(needleBufferPool_tag*a0, int a1, needleBufferRange_tag*a2, unsigned long*a3); } }
-namespace hh { namespace needle { s64 nxGfxRenderDeviceInit(needleDeviceInit_tag*a0, long a1, needleDeviceParams_tag*a2); } }
-namespace hh { namespace needle { s64 DeviceCollectFreedMemory(needleDeviceMemory_tag*a0); } }
-namespace hh { namespace needle { void nxGfxCoreCommonFinalize(nxCoreCommon_tag*a0); } }
-namespace hh { namespace needle { s64 GetFrameIndex(needleDeviceCore_tag*a0); } }
-namespace hh { namespace needle { s64 WaitFence(needleDevice11DrawSync_tag*pSync); } }
-namespace hh { namespace needle { s64 DeviceAllocPageMemoryHeader(needleDeviceMemoryPool_tag*device, unsigned int type, unsigned long size, unsigned long align); } }
-namespace hh { namespace needle { s64 DeviceWaitFreeMemory(needleDeviceMemoryPool_tag*a0, long a1); } }
-namespace hh { namespace needle { void DeviceFreeInside(needleDeviceFreeList_tag*a0, unsigned long*a1, long a2); } }
+namespace hh { namespace needle { s64 AllocDynamicBuffer(needleBufferPool *a0, int a1, needleBufferRange *a2, unsigned long *a3); } }
+namespace hh { namespace needle { s64 nxGfxRenderDeviceInit(needleDeviceInit *a0, long a1, needleDeviceParams *a2); } }
+namespace hh { namespace needle { s64 DeviceCollectFreedMemory(needleDeviceMemory *a0); } }
+namespace hh { namespace needle { void nxGfxCoreCommonFinalize(nxCoreCommon *a0); } }
+namespace hh { namespace needle { s64 GetFrameIndex(needleDeviceCore_t *a0); } }
+namespace hh { namespace needle { s64 WaitFence(needleDevice11DrawSync *pSync); } }
+namespace hh { namespace needle { s64 DeviceAllocPageMemoryHeader(needleDeviceMemoryPool *device, unsigned int type, unsigned long size, unsigned long align); } }
+namespace hh { namespace needle { s64 DeviceWaitFreeMemory(needleDeviceMemoryPool *a0, long a1); } }
+namespace hh { namespace needle { void DeviceFreeInside(needleDeviceFreeList *a0, unsigned long *a1, long a2); } }
 namespace hh { namespace needle { void DeviceFreeLocked(long a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 UpdateAllocatorState(needleAllocatorRecord_tag*a1); } }
-namespace hh { namespace needle { s64 SyncMemoryResetMappedNodes(needleAllocatorRecord_tag*a0); } }
-namespace hh { namespace needle { needleRefCounted_tag *GetPreallocatedObject(needleDeviceCore_tag*pDevice, unsigned int poolIndex); } }
-namespace hh { namespace needle { s64 DeviceDeletePreallocatedObject(long a0, unsigned int a1, needleDeviceObject_tag*a2); } }
-namespace hh { namespace needle { s64 DeviceAllocGpuBuffer(unsigned long*a0, unsigned int a1, unsigned int a2, needleGpuBufferSlice_tag*a3); } }
-namespace hh { namespace needle { s64 DeviceGetGpuBufferAtomic(unsigned int a0, long a1, needleGpuBufferSlice_tag*a2, long a3); } }
-namespace hh { namespace needle { void ShrinkGPUBufferFromNodeHeader(long pCore, unsigned int index, unsigned long newSize, needleDeviceCmdBuffer_tag*pLockInfo, long*pFrameHeaders); } }
-namespace hh { namespace needle { s64 DeviceAllocGpuBufferFromNode(unsigned long*a0, unsigned int a1, unsigned long a2, needleGpuBufferSlice_tag*a3, long a4); } }
-namespace hh { namespace needle { s64 nxGfxCoreCommonConstruct(needleDeviceInstance_tag*a0); } }
-namespace hh { namespace needle { s64 DeviceEndFrameFree(needleDeviceFrame_tag*a0); } }
-namespace hh { namespace needle { s64 ProcessFinalize(needleProcess_tag*a1); } }
+namespace hh { namespace needle { s64 UpdateAllocatorState(needleAllocatorRecord *a1); } }
+namespace hh { namespace needle { s64 SyncMemoryResetMappedNodes(needleAllocatorRecord *a0); } }
+namespace hh { namespace needle { needleRefCounted *GetPreallocatedObject(needleDeviceCore_t *pDevice, unsigned int poolIndex); } }
+namespace hh { namespace needle { s64 DeviceDeletePreallocatedObject(long a0, unsigned int a1, needleDeviceObject *a2); } }
+namespace hh { namespace needle { s64 DeviceAllocGpuBuffer(unsigned long *a0, unsigned int a1, unsigned int a2, needleGpuBufferSlice *a3); } }
+namespace hh { namespace needle { s64 DeviceGetGpuBufferAtomic(unsigned int a0, long a1, needleGpuBufferSlice *a2, long a3); } }
+namespace hh { namespace needle { void ShrinkGPUBufferFromNodeHeader(long pCore, unsigned int index, unsigned long newSize, needleDeviceCmdBuffer *pLockInfo, long *pFrameHeaders); } }
+namespace hh { namespace needle { s64 DeviceAllocGpuBufferFromNode(unsigned long *a0, unsigned int a1, unsigned long a2, needleGpuBufferSlice *a3, long a4); } }
+namespace hh { namespace needle { s64 ResetMappedNodes(void *a0, needleAllocatorRecord *a1); } }
+namespace hh { namespace needle { s64 nxGfxCoreCommonConstruct(needleDeviceInstance *a0); } }
+namespace hh { namespace needle { s64 DeviceEndFrameFree(needleDeviceFrame *a0); } }
+namespace hh { namespace needle { s64 ProcessFinalize(needleProcess *a1); } }

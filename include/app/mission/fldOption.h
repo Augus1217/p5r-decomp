@@ -3,82 +3,85 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldOptionDefaults_tag
+/// Size 0x38.
+typedef struct fldOptionDefaults_tag
 {
-    s16 optWord;
-    u8 flags;
-    u8 pad_3[1];
-    s32 level;
-    u8 bits;
-    u8 pad_9[3];
-    s32 slot;
-    u8 mode;
-    u8 unkd[3];
-    s32 setting;
-    u8 unk14[8];
-    s64 count;
-    s32 rate;
-    u8 pad_2c[4];
-    s64 unk28;
-};
-SIZE_ASSERT(fldOptionDefaults_tag, 56);
-OFFSET_ASSERT(fldOptionDefaults_tag, optWord, 0);
-OFFSET_ASSERT(fldOptionDefaults_tag, flags, 2);
-OFFSET_ASSERT(fldOptionDefaults_tag, level, 4);
-OFFSET_ASSERT(fldOptionDefaults_tag, bits, 8);
-OFFSET_ASSERT(fldOptionDefaults_tag, slot, 12);
-OFFSET_ASSERT(fldOptionDefaults_tag, mode, 16);
-OFFSET_ASSERT(fldOptionDefaults_tag, unkd, 17);
-OFFSET_ASSERT(fldOptionDefaults_tag, setting, 20);
-OFFSET_ASSERT(fldOptionDefaults_tag, unk14, 24);
-OFFSET_ASSERT(fldOptionDefaults_tag, count, 32);
-OFFSET_ASSERT(fldOptionDefaults_tag, rate, 40);
-OFFSET_ASSERT(fldOptionDefaults_tag, unk28, 48);
+    s16 optWord; ///< 0x0
+    u8 flags; ///< 0x2
+    u8 pad_3[1]; ///< 0x3
+    s32 level; ///< 0x4
+    u8 bits; ///< 0x8
+    u8 pad_9[3]; ///< 0x9
+    s32 slot; ///< 0xC
+    u8 mode; ///< 0x10
+    u8 unkd[3]; ///< 0x11
+    s32 setting; ///< 0x14
+    u8 unk14[8]; ///< 0x18
+    s64 count; ///< 0x20
+    s32 rate; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+    s64 unk28; ///< 0x30
+} fldOptionDefaults;
+SIZE_ASSERT(fldOptionDefaults, 56);
+OFFSET_ASSERT(fldOptionDefaults, optWord, 0);
+OFFSET_ASSERT(fldOptionDefaults, flags, 2);
+OFFSET_ASSERT(fldOptionDefaults, level, 4);
+OFFSET_ASSERT(fldOptionDefaults, bits, 8);
+OFFSET_ASSERT(fldOptionDefaults, slot, 12);
+OFFSET_ASSERT(fldOptionDefaults, mode, 16);
+OFFSET_ASSERT(fldOptionDefaults, unkd, 17);
+OFFSET_ASSERT(fldOptionDefaults, setting, 20);
+OFFSET_ASSERT(fldOptionDefaults, unk14, 24);
+OFFSET_ASSERT(fldOptionDefaults, count, 32);
+OFFSET_ASSERT(fldOptionDefaults, rate, 40);
+OFFSET_ASSERT(fldOptionDefaults, unk28, 48);
 
-struct fldOptionLanguage_tag
+/// Size 0x30.
+typedef struct fldOptionLanguage_tag
 {
-    u8 unk0[20];
-    s16 langId;
-    u8 unk16[18];
-    s64 setting;
-};
-SIZE_ASSERT(fldOptionLanguage_tag, 48);
-OFFSET_ASSERT(fldOptionLanguage_tag, unk0, 0);
-OFFSET_ASSERT(fldOptionLanguage_tag, langId, 20);
-OFFSET_ASSERT(fldOptionLanguage_tag, unk16, 22);
-OFFSET_ASSERT(fldOptionLanguage_tag, setting, 40);
+    u8 unk0[20]; ///< 0x0
+    s16 langId; ///< 0x14
+    u8 unk16[18]; ///< 0x16
+    s64 setting; ///< 0x28
+} fldOptionLanguage;
+SIZE_ASSERT(fldOptionLanguage, 48);
+OFFSET_ASSERT(fldOptionLanguage, unk0, 0);
+OFFSET_ASSERT(fldOptionLanguage, langId, 20);
+OFFSET_ASSERT(fldOptionLanguage, unk16, 22);
+OFFSET_ASSERT(fldOptionLanguage, setting, 40);
 
-struct gameDeviceBuffer_tag
+/// Size 0x30.
+typedef struct gameDeviceBuffer_tag
 {
-    u8 unk0[16];
-    s16 version;
-    s16 flags;
-    s32 size;
-    s32 count;
-    s32 offset;
-    s32 entryNum;
-    s32 dataSize;
-    s32 crc;
-    s32 unitNum;
-};
-SIZE_ASSERT(gameDeviceBuffer_tag, 48);
-OFFSET_ASSERT(gameDeviceBuffer_tag, unk0, 0);
-OFFSET_ASSERT(gameDeviceBuffer_tag, version, 16);
-OFFSET_ASSERT(gameDeviceBuffer_tag, flags, 18);
-OFFSET_ASSERT(gameDeviceBuffer_tag, size, 20);
-OFFSET_ASSERT(gameDeviceBuffer_tag, count, 24);
-OFFSET_ASSERT(gameDeviceBuffer_tag, offset, 28);
-OFFSET_ASSERT(gameDeviceBuffer_tag, entryNum, 32);
-OFFSET_ASSERT(gameDeviceBuffer_tag, dataSize, 36);
-OFFSET_ASSERT(gameDeviceBuffer_tag, crc, 40);
-OFFSET_ASSERT(gameDeviceBuffer_tag, unitNum, 44);
+    u8 unk0[16]; ///< 0x0
+    s16 version; ///< 0x10
+    s16 flags; ///< 0x12
+    s32 size; ///< 0x14
+    s32 count; ///< 0x18
+    s32 offset; ///< 0x1C
+    s32 entryNum; ///< 0x20
+    s32 dataSize; ///< 0x24
+    s32 crc; ///< 0x28
+    s32 unitNum; ///< 0x2C
+} gameDeviceBuffer;
+SIZE_ASSERT(gameDeviceBuffer, 48);
+OFFSET_ASSERT(gameDeviceBuffer, unk0, 0);
+OFFSET_ASSERT(gameDeviceBuffer, version, 16);
+OFFSET_ASSERT(gameDeviceBuffer, flags, 18);
+OFFSET_ASSERT(gameDeviceBuffer, size, 20);
+OFFSET_ASSERT(gameDeviceBuffer, count, 24);
+OFFSET_ASSERT(gameDeviceBuffer, offset, 28);
+OFFSET_ASSERT(gameDeviceBuffer, entryNum, 32);
+OFFSET_ASSERT(gameDeviceBuffer, dataSize, 36);
+OFFSET_ASSERT(gameDeviceBuffer, crc, 40);
+OFFSET_ASSERT(gameDeviceBuffer, unitNum, 44);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldOptionInitDefaults(fldOptionDefaults_tag *a0);
-s64 fldOptionInitLanguage(fldOptionLanguage_tag *a0);
-void fldOptionSwapEndian(gameDeviceBuffer_tag *a0);
+s64 fldOptionInitDefaults(fldOptionDefaults *a0);
+s64 fldOptionInitLanguage(fldOptionLanguage *a0);
+void fldOptionSwapEndian(gameDeviceBuffer *a0);
 s64 fldOptionReset(void);
 void fldOptionSetDefaultFlags(void);
 void fldProcOptionSetGameWordFlag(s32 a0);

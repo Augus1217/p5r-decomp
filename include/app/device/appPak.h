@@ -3,33 +3,34 @@
 #include "types.h"
 #include "forward.h"
 
-struct appPakLoadRequestNode_tag
+/// Size 0xC0.
+typedef struct appPakLoadRequestNode_tag
 {
-    s32 isDone;
-    s32 state;
-    u8 name[128];
-    s32 dataSize;
-    s16 loadCount;
-    u8 unk8e[10];
-    s64 pData;
-    u8 unka0[8];
-    s64 pLoader;
-    s64 pCacheNode;
-    u8 isCached;
-    u8 pad_b9[7];
-};
-SIZE_ASSERT(appPakLoadRequestNode_tag, 192);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, isDone, 0);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, state, 4);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, name, 8);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, dataSize, 136);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, loadCount, 140);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, unk8e, 142);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, pData, 152);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, unka0, 160);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, pLoader, 168);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, pCacheNode, 176);
-OFFSET_ASSERT(appPakLoadRequestNode_tag, isCached, 184);
+    s32 isDone; ///< 0x0
+    s32 state; ///< 0x4
+    u8 name[128]; ///< 0x8
+    s32 dataSize; ///< 0x88
+    s16 loadCount; ///< 0x8C
+    u8 unk8e[10]; ///< 0x8E
+    s64 pData; ///< 0x98
+    u8 unka0[8]; ///< 0xA0
+    s64 pLoader; ///< 0xA8
+    s64 pCacheNode; ///< 0xB0
+    u8 isCached; ///< 0xB8
+    u8 pad_b9[7]; ///< 0xB9
+} appPakLoadRequestNode;
+SIZE_ASSERT(appPakLoadRequestNode, 192);
+OFFSET_ASSERT(appPakLoadRequestNode, isDone, 0);
+OFFSET_ASSERT(appPakLoadRequestNode, state, 4);
+OFFSET_ASSERT(appPakLoadRequestNode, name, 8);
+OFFSET_ASSERT(appPakLoadRequestNode, dataSize, 136);
+OFFSET_ASSERT(appPakLoadRequestNode, loadCount, 140);
+OFFSET_ASSERT(appPakLoadRequestNode, unk8e, 142);
+OFFSET_ASSERT(appPakLoadRequestNode, pData, 152);
+OFFSET_ASSERT(appPakLoadRequestNode, unka0, 160);
+OFFSET_ASSERT(appPakLoadRequestNode, pLoader, 168);
+OFFSET_ASSERT(appPakLoadRequestNode, pCacheNode, 176);
+OFFSET_ASSERT(appPakLoadRequestNode, isCached, 184);
 
 #ifdef __cplusplus
 extern "C" {
@@ -47,8 +48,8 @@ s64 appPakFileBusyBegin(void);
 s64 appPakFileSlotEnd(s64 a1);
 void appPakReadNoop(void);
 s64 appPakLoadThreadMain(void);
-void appPakRequestUpdateLoad(appPakLoadRequestNode_tag *a0);
-__n128 appPakFileListAddEntries(appPakLoadRequestNode_tag *a0);
+void appPakRequestUpdateLoad(appPakLoadRequestNode *a0);
+__n128 appPakFileListAddEntries(appPakLoadRequestNode *a0);
 s64 appPakFileListAdd(s64 a1, s64 a1_, s64 a3, s64 a4);
 void appPakInitNoop(void);
 s64 appPakIsInstalled(void);

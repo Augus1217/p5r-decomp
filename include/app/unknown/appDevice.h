@@ -3,14 +3,15 @@
 #include "types.h"
 #include "forward.h"
 
-struct needleScannerCheck_tag
+/// Size 0x38.
+typedef struct needleScannerCheck_tag
 {
-    u8 unk0[48];
-    s64 pScanner;
-};
-SIZE_ASSERT(needleScannerCheck_tag, 56);
-OFFSET_ASSERT(needleScannerCheck_tag, unk0, 0);
-OFFSET_ASSERT(needleScannerCheck_tag, pScanner, 48);
+    u8 unk0[48]; ///< 0x0
+    s64 pScanner; ///< 0x30
+} needleScannerCheck;
+SIZE_ASSERT(needleScannerCheck, 56);
+OFFSET_ASSERT(needleScannerCheck, unk0, 0);
+OFFSET_ASSERT(needleScannerCheck, pScanner, 48);
 
 #ifdef __cplusplus
 extern "C" {
@@ -26,10 +27,10 @@ s64 appDeviceScannerGetCur(s64 a1);
 s64 appDeviceLoadSettings(s64 a1, u8 *a1_, s64 a3);
 void appDeviceStub(void);
 s64 j_j__ZdlPv_got_0(void *a0);
-gameScanner_tag *appDeviceParseParams(gameScanner_tag *result, s64 a1);
-needleScannerCheck_tag *appDeviceParseRegion(needleScannerCheck_tag *result, s64 a1);
-needleScannerCheck_tag *appDeviceParseLanguage(needleScannerCheck_tag *result, s64 a1);
-needleScannerCheck_tag *appDeviceParseDbgInitState(needleScannerCheck_tag *result, s64 a1);
+gameScanner *appDeviceParseParams(gameScanner *result, s64 a1);
+needleScannerCheck *appDeviceParseRegion(needleScannerCheck *result, s64 a1);
+needleScannerCheck *appDeviceParseLanguage(needleScannerCheck *result, s64 a1);
+needleScannerCheck *appDeviceParseDbgInitState(needleScannerCheck *result, s64 a1);
 s64 appDeviceParseFps(s64 result, s64 a1);
 s64 appDeviceParseResolutionWidth(s64 result, s64 a1);
 s64 appDeviceParseResolutionHeight(s64 result, s64 a1);
@@ -49,7 +50,7 @@ s64 appDeviceParseAgingStory(s64 result, u64 *a1);
 s64 appDeviceParseEnableCrashpad(s64 result, u64 *a1);
 s64 appDeviceParseEnablePrism(s64 result, u64 *a1);
 s64 appDeviceParsePerfMemOutput(s64 result, u64 *a1);
-needleScannerCheck_tag *appDeviceParseReleaseDebugMenuLanguage(needleScannerCheck_tag *result, s64 a1);
+needleScannerCheck *appDeviceParseReleaseDebugMenuLanguage(needleScannerCheck *result, s64 a1);
 s64 appDeviceParsePauseLostDevice(s64 result, u64 *a1);
 u64 *appDeviceConfigSetDefaults(u64 *result);
 u64 *appDeviceConfigMerge(u64 *result, s64 *a1, s64 a3);

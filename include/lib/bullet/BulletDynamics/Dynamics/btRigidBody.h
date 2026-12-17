@@ -4,559 +4,541 @@
 #include "forward.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 
-struct bltBodyBase_tag
+/// Size 0x1D8.
+typedef struct bltBodyBase_tag
 {
-    u8 unk0[460];
-    f32 posX;
-    f32 posY;
-    u8 unk1d4[4];
-};
-SIZE_ASSERT(bltBodyBase_tag, 472);
-OFFSET_ASSERT(bltBodyBase_tag, unk0, 0);
-OFFSET_ASSERT(bltBodyBase_tag, posX, 460);
-OFFSET_ASSERT(bltBodyBase_tag, posY, 464);
-OFFSET_ASSERT(bltBodyBase_tag, unk1d4, 468);
+    u8 unk0[460]; ///< 0x0
+    f32 posX; ///< 0x1CC
+    f32 posY; ///< 0x1D0
+    u8 unk1d4[4]; ///< 0x1D4
+} bltBodyBase;
+SIZE_ASSERT(bltBodyBase, 472);
+OFFSET_ASSERT(bltBodyBase, unk0, 0);
+OFFSET_ASSERT(bltBodyBase, posX, 460);
+OFFSET_ASSERT(bltBodyBase, posY, 464);
+OFFSET_ASSERT(bltBodyBase, unk1d4, 468);
 
-struct btConstraintSolver
+class btConstraintSolver
 {
+public:
     // layout unknown: no IDB struct
     void prepareSolve(int a0, int a1);
-    void allSolved(btContactSolverInfo const&a0, btIDebugDraw*a1, btStackAlloc*a2);
+    void allSolved(btContactSolverInfo const&a0, btIDebugDraw *a1, btStackAlloc *a2);
 };
 
-struct btRigidBody_fields
+/// Size 0x118.
+class btRigidBody : public btCollisionObject
 {
-    btCollisionObject_fields base;
-};
-SIZE_ASSERT(btRigidBody_fields, 272);
-OFFSET_ASSERT(btRigidBody_fields, base, 0);
-
-struct btRigidBody
-{
-    btRigidBody_fields fields;
-    virtual s64 checkCollideWithOverride(btCollisionObject*a0);
+public:
+    virtual s64 checkCollideWithOverride(btCollisionObject *a0);
     virtual ~btRigidBody();
     virtual s32 calculateSerializeBufferSize() const;
-    virtual const char *serialize(void*a0, btSerializer*a1) const;
-    virtual s64 serializeSingleObject(btSerializer*a0) const;
-    btRigidBody(long a0, long a1, long*a2, float a3);
+    virtual const char *serialize(void *a0, btSerializer *a1) const;
+    virtual s64 serializeSingleObject(btSerializer *a0) const;
+    btRigidBody(long a0, long a1, long *a2, float a3);
     s64 setDamping(float linDamping, float angDamping);
 };
 SIZE_ASSERT(btRigidBody, 280);
-OFFSET_ASSERT(btRigidBody, fields, 8);
 
-struct btRigidBody_vtbl
+/// Size 0x260.
+typedef struct bulletBodyCache_tag
 {
-    s64(*checkCollideWithOverride)(void);
-    void(*dtor_del)(void);
-    s64(*dtor_2)(void);
-    s64(*setCollisionShape)(btBvhTriangleMeshShape *);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64);
-    s64(*serializeSingleObject)(s64);
-    void *vf7;
-    void *vf8;
-};
-SIZE_ASSERT(btRigidBody_vtbl, 72);
-OFFSET_ASSERT(btRigidBody_vtbl, checkCollideWithOverride, 0);
-OFFSET_ASSERT(btRigidBody_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btRigidBody_vtbl, dtor_2, 16);
-OFFSET_ASSERT(btRigidBody_vtbl, setCollisionShape, 24);
-OFFSET_ASSERT(btRigidBody_vtbl, calculateSerializeBufferSize, 32);
-OFFSET_ASSERT(btRigidBody_vtbl, serialize, 40);
-OFFSET_ASSERT(btRigidBody_vtbl, serializeSingleObject, 48);
-OFFSET_ASSERT(btRigidBody_vtbl, vf7, 56);
-OFFSET_ASSERT(btRigidBody_vtbl, vf8, 64);
+    u8 unk0[224]; ///< 0x0
+    s32 flags; ///< 0xE0
+    u8 unke4[132]; ///< 0xE4
+    f32 invMass; ///< 0x168
+    f32 linDamping; ///< 0x16C
+    f32 angRateX; ///< 0x170
+    f32 angRateY; ///< 0x174
+    u8 unk178[4]; ///< 0x178
+    f32 velX; ///< 0x17C
+    f32 velY; ///< 0x180
+    f32 velZ; ///< 0x184
+    s32 sleepCount; ///< 0x188
+    f32 stepX; ///< 0x18C
+    f32 stepY; ///< 0x190
+    f32 stepZ; ///< 0x194
+    u8 unk198[4]; ///< 0x198
+    f32 accX; ///< 0x19C
+    f32 accY; ///< 0x1A0
+    f32 accZ; ///< 0x1A4
+    s32 hitCount; ///< 0x1A8
+    u8 unk1ac[164]; ///< 0x1AC
+    f32 contactX; ///< 0x250
+    f32 contactY; ///< 0x254
+    f32 contactZ; ///< 0x258
+    s32 contactCount; ///< 0x25C
+} bulletBodyCache;
+SIZE_ASSERT(bulletBodyCache, 608);
+OFFSET_ASSERT(bulletBodyCache, unk0, 0);
+OFFSET_ASSERT(bulletBodyCache, flags, 224);
+OFFSET_ASSERT(bulletBodyCache, unke4, 228);
+OFFSET_ASSERT(bulletBodyCache, invMass, 360);
+OFFSET_ASSERT(bulletBodyCache, linDamping, 364);
+OFFSET_ASSERT(bulletBodyCache, angRateX, 368);
+OFFSET_ASSERT(bulletBodyCache, angRateY, 372);
+OFFSET_ASSERT(bulletBodyCache, unk178, 376);
+OFFSET_ASSERT(bulletBodyCache, velX, 380);
+OFFSET_ASSERT(bulletBodyCache, velY, 384);
+OFFSET_ASSERT(bulletBodyCache, velZ, 388);
+OFFSET_ASSERT(bulletBodyCache, sleepCount, 392);
+OFFSET_ASSERT(bulletBodyCache, stepX, 396);
+OFFSET_ASSERT(bulletBodyCache, stepY, 400);
+OFFSET_ASSERT(bulletBodyCache, stepZ, 404);
+OFFSET_ASSERT(bulletBodyCache, unk198, 408);
+OFFSET_ASSERT(bulletBodyCache, accX, 412);
+OFFSET_ASSERT(bulletBodyCache, accY, 416);
+OFFSET_ASSERT(bulletBodyCache, accZ, 420);
+OFFSET_ASSERT(bulletBodyCache, hitCount, 424);
+OFFSET_ASSERT(bulletBodyCache, unk1ac, 428);
+OFFSET_ASSERT(bulletBodyCache, contactX, 592);
+OFFSET_ASSERT(bulletBodyCache, contactY, 596);
+OFFSET_ASSERT(bulletBodyCache, contactZ, 600);
+OFFSET_ASSERT(bulletBodyCache, contactCount, 604);
 
-struct bulletBodyCache_tag
+/// Size 0x8.
+typedef struct bulletBodySerializer_tag
 {
-    u8 unk0[224];
-    s32 flags;
-    u8 unke4[132];
-    f32 invMass;
-    f32 linDamping;
-    f32 angRateX;
-    f32 angRateY;
-    u8 unk178[4];
-    f32 velX;
-    f32 velY;
-    f32 velZ;
-    s32 sleepCount;
-    f32 stepX;
-    f32 stepY;
-    f32 stepZ;
-    u8 unk198[4];
-    f32 accX;
-    f32 accY;
-    f32 accZ;
-    s32 hitCount;
-    u8 unk1ac[164];
-    f32 contactX;
-    f32 contactY;
-    f32 contactZ;
-    s32 contactCount;
-};
-SIZE_ASSERT(bulletBodyCache_tag, 608);
-OFFSET_ASSERT(bulletBodyCache_tag, unk0, 0);
-OFFSET_ASSERT(bulletBodyCache_tag, flags, 224);
-OFFSET_ASSERT(bulletBodyCache_tag, unke4, 228);
-OFFSET_ASSERT(bulletBodyCache_tag, invMass, 360);
-OFFSET_ASSERT(bulletBodyCache_tag, linDamping, 364);
-OFFSET_ASSERT(bulletBodyCache_tag, angRateX, 368);
-OFFSET_ASSERT(bulletBodyCache_tag, angRateY, 372);
-OFFSET_ASSERT(bulletBodyCache_tag, unk178, 376);
-OFFSET_ASSERT(bulletBodyCache_tag, velX, 380);
-OFFSET_ASSERT(bulletBodyCache_tag, velY, 384);
-OFFSET_ASSERT(bulletBodyCache_tag, velZ, 388);
-OFFSET_ASSERT(bulletBodyCache_tag, sleepCount, 392);
-OFFSET_ASSERT(bulletBodyCache_tag, stepX, 396);
-OFFSET_ASSERT(bulletBodyCache_tag, stepY, 400);
-OFFSET_ASSERT(bulletBodyCache_tag, stepZ, 404);
-OFFSET_ASSERT(bulletBodyCache_tag, unk198, 408);
-OFFSET_ASSERT(bulletBodyCache_tag, accX, 412);
-OFFSET_ASSERT(bulletBodyCache_tag, accY, 416);
-OFFSET_ASSERT(bulletBodyCache_tag, accZ, 420);
-OFFSET_ASSERT(bulletBodyCache_tag, hitCount, 424);
-OFFSET_ASSERT(bulletBodyCache_tag, unk1ac, 428);
-OFFSET_ASSERT(bulletBodyCache_tag, contactX, 592);
-OFFSET_ASSERT(bulletBodyCache_tag, contactY, 596);
-OFFSET_ASSERT(bulletBodyCache_tag, contactZ, 600);
-OFFSET_ASSERT(bulletBodyCache_tag, contactCount, 604);
+    s64 pVtbl; ///< 0x0
+} bulletBodySerializer;
+SIZE_ASSERT(bulletBodySerializer, 8);
+OFFSET_ASSERT(bulletBodySerializer, pVtbl, 0);
 
-struct bulletBodySerializer_tag
+/// Size 0x10.
+typedef struct bulletConstructInfo_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(bulletBodySerializer_tag, 8);
-OFFSET_ASSERT(bulletBodySerializer_tag, pVtbl, 0);
+    s64 pWorld; ///< 0x0
+    s64 pShape; ///< 0x8
+} bulletConstructInfo;
+SIZE_ASSERT(bulletConstructInfo, 16);
+OFFSET_ASSERT(bulletConstructInfo, pWorld, 0);
+OFFSET_ASSERT(bulletConstructInfo, pShape, 8);
 
-struct bulletConstructInfo_tag
+/// Size 0x100.
+typedef struct bulletContactObject_tag
 {
-    u8 unk0[8];
-    s64 pShape;
-};
-SIZE_ASSERT(bulletConstructInfo_tag, 16);
-OFFSET_ASSERT(bulletConstructInfo_tag, unk0, 0);
-OFFSET_ASSERT(bulletConstructInfo_tag, pShape, 8);
+    u8 unk0[252]; ///< 0x0
+    u8 flags; ///< 0xFC
+    u8 unkfd[3]; ///< 0xFD
+} bulletContactObject;
+SIZE_ASSERT(bulletContactObject, 256);
+OFFSET_ASSERT(bulletContactObject, unk0, 0);
+OFFSET_ASSERT(bulletContactObject, flags, 252);
+OFFSET_ASSERT(bulletContactObject, unkfd, 253);
 
-struct bulletContactObject_tag
+/// Size 0x98.
+typedef struct bulletMotionState_tag
 {
-    u8 unk0[252];
-    u8 flags;
-    u8 unkfd[3];
-};
-SIZE_ASSERT(bulletContactObject_tag, 256);
-OFFSET_ASSERT(bulletContactObject_tag, unk0, 0);
-OFFSET_ASSERT(bulletContactObject_tag, flags, 252);
-OFFSET_ASSERT(bulletContactObject_tag, unkfd, 253);
+    f32 mass; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 bodyId; ///< 0x8
+    s64 pUserData; ///< 0x10
+    s64 pShape; ///< 0x18
+    s64 pContact; ///< 0x20
+    s64 linearVel; ///< 0x28
+    s64 angularVel; ///< 0x30
+    s64 inertiaTensor; ///< 0x38
+    s64 centerOfMass; ///< 0x40
+    s64 pForce; ///< 0x48
+    s64 pCallback; ///< 0x50
+    f32 sleepThreshold; ///< 0x58
+    f32 timeScale; ///< 0x5C
+    f32 gravityX; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+    f32 gravityY; ///< 0x68
+    f32 gravityZ; ///< 0x6C
+    s32 contactFlags; ///< 0x70
+    s32 collisionGroup; ///< 0x74
+    s32 collisionMask; ///< 0x78
+    s32 userIndex; ///< 0x7C
+    u8 isKinematic; ///< 0x80
+    u8 unk81[3]; ///< 0x81
+    s32 angularSleep; ///< 0x84
+    s32 contactCount; ///< 0x88
+    s32 solverIterations; ///< 0x8C
+    s32 bodyKind; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+} bulletMotionState_t;
+SIZE_ASSERT(bulletMotionState_t, 152);
+OFFSET_ASSERT(bulletMotionState_t, mass, 0);
+OFFSET_ASSERT(bulletMotionState_t, unk4, 4);
+OFFSET_ASSERT(bulletMotionState_t, bodyId, 8);
+OFFSET_ASSERT(bulletMotionState_t, pUserData, 16);
+OFFSET_ASSERT(bulletMotionState_t, pShape, 24);
+OFFSET_ASSERT(bulletMotionState_t, pContact, 32);
+OFFSET_ASSERT(bulletMotionState_t, linearVel, 40);
+OFFSET_ASSERT(bulletMotionState_t, angularVel, 48);
+OFFSET_ASSERT(bulletMotionState_t, inertiaTensor, 56);
+OFFSET_ASSERT(bulletMotionState_t, centerOfMass, 64);
+OFFSET_ASSERT(bulletMotionState_t, pForce, 72);
+OFFSET_ASSERT(bulletMotionState_t, pCallback, 80);
+OFFSET_ASSERT(bulletMotionState_t, sleepThreshold, 88);
+OFFSET_ASSERT(bulletMotionState_t, timeScale, 92);
+OFFSET_ASSERT(bulletMotionState_t, gravityX, 96);
+OFFSET_ASSERT(bulletMotionState_t, unk64, 100);
+OFFSET_ASSERT(bulletMotionState_t, gravityY, 104);
+OFFSET_ASSERT(bulletMotionState_t, gravityZ, 108);
+OFFSET_ASSERT(bulletMotionState_t, contactFlags, 112);
+OFFSET_ASSERT(bulletMotionState_t, collisionGroup, 116);
+OFFSET_ASSERT(bulletMotionState_t, collisionMask, 120);
+OFFSET_ASSERT(bulletMotionState_t, userIndex, 124);
+OFFSET_ASSERT(bulletMotionState_t, isKinematic, 128);
+OFFSET_ASSERT(bulletMotionState_t, unk81, 129);
+OFFSET_ASSERT(bulletMotionState_t, angularSleep, 132);
+OFFSET_ASSERT(bulletMotionState_t, contactCount, 136);
+OFFSET_ASSERT(bulletMotionState_t, solverIterations, 140);
+OFFSET_ASSERT(bulletMotionState_t, bodyKind, 144);
+OFFSET_ASSERT(bulletMotionState_t, unk94, 148);
 
-struct bulletMotionState_tag
+/// Size 0x210.
+typedef struct bulletOverlapState_tag
 {
-    f32 mass;
-    u8 unk4[4];
-    s64 bodyId;
-    s64 pUserData;
-    s64 pShape;
-    s64 pContact;
-    s64 linearVel;
-    s64 angularVel;
-    s64 inertiaTensor;
-    s64 centerOfMass;
-    s64 pForce;
-    s64 pCallback;
-    f32 sleepThreshold;
-    f32 timeScale;
-    f32 gravityX;
-    u8 unk64[4];
-    f32 gravityY;
-    f32 gravityZ;
-    s32 contactFlags;
-    s32 collisionGroup;
-    s32 collisionMask;
-    s32 userIndex;
-    u8 isKinematic;
-    u8 unk81[3];
-    s32 angularSleep;
-    s32 contactCount;
-    s32 solverIterations;
-    s32 bodyKind;
-    u8 unk94[4];
-};
-SIZE_ASSERT(bulletMotionState_tag, 152);
-OFFSET_ASSERT(bulletMotionState_tag, mass, 0);
-OFFSET_ASSERT(bulletMotionState_tag, unk4, 4);
-OFFSET_ASSERT(bulletMotionState_tag, bodyId, 8);
-OFFSET_ASSERT(bulletMotionState_tag, pUserData, 16);
-OFFSET_ASSERT(bulletMotionState_tag, pShape, 24);
-OFFSET_ASSERT(bulletMotionState_tag, pContact, 32);
-OFFSET_ASSERT(bulletMotionState_tag, linearVel, 40);
-OFFSET_ASSERT(bulletMotionState_tag, angularVel, 48);
-OFFSET_ASSERT(bulletMotionState_tag, inertiaTensor, 56);
-OFFSET_ASSERT(bulletMotionState_tag, centerOfMass, 64);
-OFFSET_ASSERT(bulletMotionState_tag, pForce, 72);
-OFFSET_ASSERT(bulletMotionState_tag, pCallback, 80);
-OFFSET_ASSERT(bulletMotionState_tag, sleepThreshold, 88);
-OFFSET_ASSERT(bulletMotionState_tag, timeScale, 92);
-OFFSET_ASSERT(bulletMotionState_tag, gravityX, 96);
-OFFSET_ASSERT(bulletMotionState_tag, unk64, 100);
-OFFSET_ASSERT(bulletMotionState_tag, gravityY, 104);
-OFFSET_ASSERT(bulletMotionState_tag, gravityZ, 108);
-OFFSET_ASSERT(bulletMotionState_tag, contactFlags, 112);
-OFFSET_ASSERT(bulletMotionState_tag, collisionGroup, 116);
-OFFSET_ASSERT(bulletMotionState_tag, collisionMask, 120);
-OFFSET_ASSERT(bulletMotionState_tag, userIndex, 124);
-OFFSET_ASSERT(bulletMotionState_tag, isKinematic, 128);
-OFFSET_ASSERT(bulletMotionState_tag, unk81, 129);
-OFFSET_ASSERT(bulletMotionState_tag, angularSleep, 132);
-OFFSET_ASSERT(bulletMotionState_tag, contactCount, 136);
-OFFSET_ASSERT(bulletMotionState_tag, solverIterations, 140);
-OFFSET_ASSERT(bulletMotionState_tag, bodyKind, 144);
-OFFSET_ASSERT(bulletMotionState_tag, unk94, 148);
+    u8 unk0[508]; ///< 0x0
+    s32 state; ///< 0x1FC
+    u8 unk200[8]; ///< 0x200
+    s64 pContext; ///< 0x208
+} bulletOverlapState;
+SIZE_ASSERT(bulletOverlapState, 528);
+OFFSET_ASSERT(bulletOverlapState, unk0, 0);
+OFFSET_ASSERT(bulletOverlapState, state, 508);
+OFFSET_ASSERT(bulletOverlapState, unk200, 512);
+OFFSET_ASSERT(bulletOverlapState, pContext, 520);
 
-struct bulletOverlapState_tag
+/// Size 0x218.
+typedef struct bulletRigidBodyData_tag
 {
-    u8 unk0[508];
-    s32 state;
-    u8 unk200[8];
-    s64 pContext;
-};
-SIZE_ASSERT(bulletOverlapState_tag, 528);
-OFFSET_ASSERT(bulletOverlapState_tag, unk0, 0);
-OFFSET_ASSERT(bulletOverlapState_tag, state, 508);
-OFFSET_ASSERT(bulletOverlapState_tag, unk200, 512);
-OFFSET_ASSERT(bulletOverlapState_tag, pContext, 520);
+    s64 pVtable; ///< 0x0
+    u8 unk8[512]; ///< 0x8
+    s64 pShape; ///< 0x208
+    u8 isStatic; ///< 0x210
+    u8 unk211[7]; ///< 0x211
+} bulletRigidBodyData;
+SIZE_ASSERT(bulletRigidBodyData, 536);
+OFFSET_ASSERT(bulletRigidBodyData, pVtable, 0);
+OFFSET_ASSERT(bulletRigidBodyData, unk8, 8);
+OFFSET_ASSERT(bulletRigidBodyData, pShape, 520);
+OFFSET_ASSERT(bulletRigidBodyData, isStatic, 528);
+OFFSET_ASSERT(bulletRigidBodyData, unk211, 529);
 
-struct bulletRigidBodyData_tag
+/// Size 0x250.
+typedef struct bulletSerialSource_tag
 {
-    s64 pVtable;
-    u8 unk8[512];
-    s64 pShape;
-    u8 isStatic;
-    u8 unk211[7];
-};
-SIZE_ASSERT(bulletRigidBodyData_tag, 536);
-OFFSET_ASSERT(bulletRigidBodyData_tag, pVtable, 0);
-OFFSET_ASSERT(bulletRigidBodyData_tag, unk8, 8);
-OFFSET_ASSERT(bulletRigidBodyData_tag, pShape, 520);
-OFFSET_ASSERT(bulletRigidBodyData_tag, isStatic, 528);
-OFFSET_ASSERT(bulletRigidBodyData_tag, unk211, 529);
+    u8 unk0[280]; ///< 0x0
+    s32 serialMode; ///< 0x118
+    s32 serialFlags; ///< 0x11C
+    s32 serialCount; ///< 0x120
+    s32 serialBase; ///< 0x124
+    s32 serialStep; ///< 0x128
+    s32 serialLimit; ///< 0x12C
+    s32 serialScale; ///< 0x130
+    s32 serialOffset; ///< 0x134
+    s32 serialRate; ///< 0x138
+    s32 serialTimer; ///< 0x13C
+    s32 serialTable; ///< 0x140
+    s32 serialIndex; ///< 0x144
+    s32 serialSize; ///< 0x148
+    s32 serialMask; ///< 0x14C
+    s32 serialSeed; ///< 0x150
+    s32 serialKind; ///< 0x154
+    s32 serialLevel; ///< 0x158
+    s32 serialDepth; ///< 0x15C
+    s32 serialWidth; ///< 0x160
+    s32 serialHeight; ///< 0x164
+    s32 serialTag; ///< 0x168
+    s32 serialId; ///< 0x16C
+    s32 serialSlot; ///< 0x170
+    s32 serialGroup; ///< 0x174
+    s32 serialClass; ///< 0x178
+    s32 serialPriority; ///< 0x17C
+    s32 serialWeight; ///< 0x180
+    s32 serialBias; ///< 0x184
+    s32 serialRange; ///< 0x188
+    s32 serialMin; ///< 0x18C
+    s32 serialMax; ///< 0x190
+    s32 serialAlpha; ///< 0x194
+    s32 serialBeta; ///< 0x198
+    s32 serialGamma; ///< 0x19C
+    s32 serialDelta; ///< 0x1A0
+    s32 serialEpsilon; ///< 0x1A4
+    s32 serialThreshold; ///< 0x1A8
+    s32 serialHold; ///< 0x1AC
+    s32 serialPhase; ///< 0x1B0
+    s32 serialCycle; ///< 0x1B4
+    s32 serialFrame; ///< 0x1B8
+    s32 serialStart; ///< 0x1BC
+    s32 serialEnd; ///< 0x1C0
+    s32 serialOrigin; ///< 0x1C4
+    s32 serialTarget; ///< 0x1C8
+    s32 serialFade; ///< 0x1CC
+    s32 serialSpin; ///< 0x1D0
+    u8 serialEnable; ///< 0x1D4
+    u8 unk1d5[3]; ///< 0x1D5
+    s32 serialHeadId; ///< 0x1D8
+    s32 serialTailId; ///< 0x1DC
+    s32 serialLinkA; ///< 0x1E0
+    s32 serialLinkB; ///< 0x1E4
+    s32 serialShade; ///< 0x1E8
+    s32 serialGlow; ///< 0x1EC
+    u8 unk1f0[80]; ///< 0x1F0
+    s32 serialExtraA; ///< 0x240
+    s32 serialExtraB; ///< 0x244
+    s32 serialExtraC; ///< 0x248
+    s32 serialExtraD; ///< 0x24C
+} bulletSerialSource;
+SIZE_ASSERT(bulletSerialSource, 592);
+OFFSET_ASSERT(bulletSerialSource, unk0, 0);
+OFFSET_ASSERT(bulletSerialSource, serialMode, 280);
+OFFSET_ASSERT(bulletSerialSource, serialFlags, 284);
+OFFSET_ASSERT(bulletSerialSource, serialCount, 288);
+OFFSET_ASSERT(bulletSerialSource, serialBase, 292);
+OFFSET_ASSERT(bulletSerialSource, serialStep, 296);
+OFFSET_ASSERT(bulletSerialSource, serialLimit, 300);
+OFFSET_ASSERT(bulletSerialSource, serialScale, 304);
+OFFSET_ASSERT(bulletSerialSource, serialOffset, 308);
+OFFSET_ASSERT(bulletSerialSource, serialRate, 312);
+OFFSET_ASSERT(bulletSerialSource, serialTimer, 316);
+OFFSET_ASSERT(bulletSerialSource, serialTable, 320);
+OFFSET_ASSERT(bulletSerialSource, serialIndex, 324);
+OFFSET_ASSERT(bulletSerialSource, serialSize, 328);
+OFFSET_ASSERT(bulletSerialSource, serialMask, 332);
+OFFSET_ASSERT(bulletSerialSource, serialSeed, 336);
+OFFSET_ASSERT(bulletSerialSource, serialKind, 340);
+OFFSET_ASSERT(bulletSerialSource, serialLevel, 344);
+OFFSET_ASSERT(bulletSerialSource, serialDepth, 348);
+OFFSET_ASSERT(bulletSerialSource, serialWidth, 352);
+OFFSET_ASSERT(bulletSerialSource, serialHeight, 356);
+OFFSET_ASSERT(bulletSerialSource, serialTag, 360);
+OFFSET_ASSERT(bulletSerialSource, serialId, 364);
+OFFSET_ASSERT(bulletSerialSource, serialSlot, 368);
+OFFSET_ASSERT(bulletSerialSource, serialGroup, 372);
+OFFSET_ASSERT(bulletSerialSource, serialClass, 376);
+OFFSET_ASSERT(bulletSerialSource, serialPriority, 380);
+OFFSET_ASSERT(bulletSerialSource, serialWeight, 384);
+OFFSET_ASSERT(bulletSerialSource, serialBias, 388);
+OFFSET_ASSERT(bulletSerialSource, serialRange, 392);
+OFFSET_ASSERT(bulletSerialSource, serialMin, 396);
+OFFSET_ASSERT(bulletSerialSource, serialMax, 400);
+OFFSET_ASSERT(bulletSerialSource, serialAlpha, 404);
+OFFSET_ASSERT(bulletSerialSource, serialBeta, 408);
+OFFSET_ASSERT(bulletSerialSource, serialGamma, 412);
+OFFSET_ASSERT(bulletSerialSource, serialDelta, 416);
+OFFSET_ASSERT(bulletSerialSource, serialEpsilon, 420);
+OFFSET_ASSERT(bulletSerialSource, serialThreshold, 424);
+OFFSET_ASSERT(bulletSerialSource, serialHold, 428);
+OFFSET_ASSERT(bulletSerialSource, serialPhase, 432);
+OFFSET_ASSERT(bulletSerialSource, serialCycle, 436);
+OFFSET_ASSERT(bulletSerialSource, serialFrame, 440);
+OFFSET_ASSERT(bulletSerialSource, serialStart, 444);
+OFFSET_ASSERT(bulletSerialSource, serialEnd, 448);
+OFFSET_ASSERT(bulletSerialSource, serialOrigin, 452);
+OFFSET_ASSERT(bulletSerialSource, serialTarget, 456);
+OFFSET_ASSERT(bulletSerialSource, serialFade, 460);
+OFFSET_ASSERT(bulletSerialSource, serialSpin, 464);
+OFFSET_ASSERT(bulletSerialSource, serialEnable, 468);
+OFFSET_ASSERT(bulletSerialSource, unk1d5, 469);
+OFFSET_ASSERT(bulletSerialSource, serialHeadId, 472);
+OFFSET_ASSERT(bulletSerialSource, serialTailId, 476);
+OFFSET_ASSERT(bulletSerialSource, serialLinkA, 480);
+OFFSET_ASSERT(bulletSerialSource, serialLinkB, 484);
+OFFSET_ASSERT(bulletSerialSource, serialShade, 488);
+OFFSET_ASSERT(bulletSerialSource, serialGlow, 492);
+OFFSET_ASSERT(bulletSerialSource, unk1f0, 496);
+OFFSET_ASSERT(bulletSerialSource, serialExtraA, 576);
+OFFSET_ASSERT(bulletSerialSource, serialExtraB, 580);
+OFFSET_ASSERT(bulletSerialSource, serialExtraC, 584);
+OFFSET_ASSERT(bulletSerialSource, serialExtraD, 588);
 
-struct bulletSerialSource_tag
+/// Size 0x1F0.
+typedef struct bulletSerialTarget_tag
 {
-    u8 unk0[280];
-    s32 serialMode;
-    s32 serialFlags;
-    s32 serialCount;
-    s32 serialBase;
-    s32 serialStep;
-    s32 serialLimit;
-    s32 serialScale;
-    s32 serialOffset;
-    s32 serialRate;
-    s32 serialTimer;
-    s32 serialTable;
-    s32 serialIndex;
-    s32 serialSize;
-    s32 serialMask;
-    s32 serialSeed;
-    s32 serialKind;
-    s32 serialLevel;
-    s32 serialDepth;
-    s32 serialWidth;
-    s32 serialHeight;
-    s32 serialTag;
-    s32 serialId;
-    s32 serialSlot;
-    s32 serialGroup;
-    s32 serialClass;
-    s32 serialPriority;
-    s32 serialWeight;
-    s32 serialBias;
-    s32 serialRange;
-    s32 serialMin;
-    s32 serialMax;
-    s32 serialAlpha;
-    s32 serialBeta;
-    s32 serialGamma;
-    s32 serialDelta;
-    s32 serialEpsilon;
-    s32 serialThreshold;
-    s32 serialHold;
-    s32 serialPhase;
-    s32 serialCycle;
-    s32 serialFrame;
-    s32 serialStart;
-    s32 serialEnd;
-    s32 serialOrigin;
-    s32 serialTarget;
-    s32 serialFade;
-    s32 serialSpin;
-    u8 serialEnable;
-    u8 unk1d5[3];
-    s32 serialHeadId;
-    s32 serialTailId;
-    s32 serialLinkA;
-    s32 serialLinkB;
-    s32 serialShade;
-    s32 serialGlow;
-    u8 unk1f0[80];
-    s32 serialExtraA;
-    s32 serialExtraB;
-    s32 serialExtraC;
-    s32 serialExtraD;
-};
-SIZE_ASSERT(bulletSerialSource_tag, 592);
-OFFSET_ASSERT(bulletSerialSource_tag, unk0, 0);
-OFFSET_ASSERT(bulletSerialSource_tag, serialMode, 280);
-OFFSET_ASSERT(bulletSerialSource_tag, serialFlags, 284);
-OFFSET_ASSERT(bulletSerialSource_tag, serialCount, 288);
-OFFSET_ASSERT(bulletSerialSource_tag, serialBase, 292);
-OFFSET_ASSERT(bulletSerialSource_tag, serialStep, 296);
-OFFSET_ASSERT(bulletSerialSource_tag, serialLimit, 300);
-OFFSET_ASSERT(bulletSerialSource_tag, serialScale, 304);
-OFFSET_ASSERT(bulletSerialSource_tag, serialOffset, 308);
-OFFSET_ASSERT(bulletSerialSource_tag, serialRate, 312);
-OFFSET_ASSERT(bulletSerialSource_tag, serialTimer, 316);
-OFFSET_ASSERT(bulletSerialSource_tag, serialTable, 320);
-OFFSET_ASSERT(bulletSerialSource_tag, serialIndex, 324);
-OFFSET_ASSERT(bulletSerialSource_tag, serialSize, 328);
-OFFSET_ASSERT(bulletSerialSource_tag, serialMask, 332);
-OFFSET_ASSERT(bulletSerialSource_tag, serialSeed, 336);
-OFFSET_ASSERT(bulletSerialSource_tag, serialKind, 340);
-OFFSET_ASSERT(bulletSerialSource_tag, serialLevel, 344);
-OFFSET_ASSERT(bulletSerialSource_tag, serialDepth, 348);
-OFFSET_ASSERT(bulletSerialSource_tag, serialWidth, 352);
-OFFSET_ASSERT(bulletSerialSource_tag, serialHeight, 356);
-OFFSET_ASSERT(bulletSerialSource_tag, serialTag, 360);
-OFFSET_ASSERT(bulletSerialSource_tag, serialId, 364);
-OFFSET_ASSERT(bulletSerialSource_tag, serialSlot, 368);
-OFFSET_ASSERT(bulletSerialSource_tag, serialGroup, 372);
-OFFSET_ASSERT(bulletSerialSource_tag, serialClass, 376);
-OFFSET_ASSERT(bulletSerialSource_tag, serialPriority, 380);
-OFFSET_ASSERT(bulletSerialSource_tag, serialWeight, 384);
-OFFSET_ASSERT(bulletSerialSource_tag, serialBias, 388);
-OFFSET_ASSERT(bulletSerialSource_tag, serialRange, 392);
-OFFSET_ASSERT(bulletSerialSource_tag, serialMin, 396);
-OFFSET_ASSERT(bulletSerialSource_tag, serialMax, 400);
-OFFSET_ASSERT(bulletSerialSource_tag, serialAlpha, 404);
-OFFSET_ASSERT(bulletSerialSource_tag, serialBeta, 408);
-OFFSET_ASSERT(bulletSerialSource_tag, serialGamma, 412);
-OFFSET_ASSERT(bulletSerialSource_tag, serialDelta, 416);
-OFFSET_ASSERT(bulletSerialSource_tag, serialEpsilon, 420);
-OFFSET_ASSERT(bulletSerialSource_tag, serialThreshold, 424);
-OFFSET_ASSERT(bulletSerialSource_tag, serialHold, 428);
-OFFSET_ASSERT(bulletSerialSource_tag, serialPhase, 432);
-OFFSET_ASSERT(bulletSerialSource_tag, serialCycle, 436);
-OFFSET_ASSERT(bulletSerialSource_tag, serialFrame, 440);
-OFFSET_ASSERT(bulletSerialSource_tag, serialStart, 444);
-OFFSET_ASSERT(bulletSerialSource_tag, serialEnd, 448);
-OFFSET_ASSERT(bulletSerialSource_tag, serialOrigin, 452);
-OFFSET_ASSERT(bulletSerialSource_tag, serialTarget, 456);
-OFFSET_ASSERT(bulletSerialSource_tag, serialFade, 460);
-OFFSET_ASSERT(bulletSerialSource_tag, serialSpin, 464);
-OFFSET_ASSERT(bulletSerialSource_tag, serialEnable, 468);
-OFFSET_ASSERT(bulletSerialSource_tag, unk1d5, 469);
-OFFSET_ASSERT(bulletSerialSource_tag, serialHeadId, 472);
-OFFSET_ASSERT(bulletSerialSource_tag, serialTailId, 476);
-OFFSET_ASSERT(bulletSerialSource_tag, serialLinkA, 480);
-OFFSET_ASSERT(bulletSerialSource_tag, serialLinkB, 484);
-OFFSET_ASSERT(bulletSerialSource_tag, serialShade, 488);
-OFFSET_ASSERT(bulletSerialSource_tag, serialGlow, 492);
-OFFSET_ASSERT(bulletSerialSource_tag, unk1f0, 496);
-OFFSET_ASSERT(bulletSerialSource_tag, serialExtraA, 576);
-OFFSET_ASSERT(bulletSerialSource_tag, serialExtraB, 580);
-OFFSET_ASSERT(bulletSerialSource_tag, serialExtraC, 584);
-OFFSET_ASSERT(bulletSerialSource_tag, serialExtraD, 588);
+    u8 unk0[264]; ///< 0x0
+    s32 destMode; ///< 0x108
+    s32 destFlags; ///< 0x10C
+    s32 destCount; ///< 0x110
+    s32 destBase; ///< 0x114
+    s32 destStep; ///< 0x118
+    s32 destLimit; ///< 0x11C
+    s32 destScale; ///< 0x120
+    s32 destOffset; ///< 0x124
+    s32 destRate; ///< 0x128
+    s32 destTimer; ///< 0x12C
+    s32 destTable; ///< 0x130
+    s32 destIndex; ///< 0x134
+    s32 destSize; ///< 0x138
+    s32 destMask; ///< 0x13C
+    s32 destSeed; ///< 0x140
+    s32 destKind; ///< 0x144
+    s32 destLevel; ///< 0x148
+    s32 destDepth; ///< 0x14C
+    s32 destWidth; ///< 0x150
+    s32 destHeight; ///< 0x154
+    s32 destTag; ///< 0x158
+    s32 destId; ///< 0x15C
+    s32 destSlot; ///< 0x160
+    s32 destGroup; ///< 0x164
+    s32 destClass; ///< 0x168
+    s32 destPriority; ///< 0x16C
+    s32 destWeight; ///< 0x170
+    s32 destBias; ///< 0x174
+    s32 destRange; ///< 0x178
+    s32 destMin; ///< 0x17C
+    s32 destMax; ///< 0x180
+    s32 destAlpha; ///< 0x184
+    s32 destBeta; ///< 0x188
+    s32 destGamma; ///< 0x18C
+    s32 destDelta; ///< 0x190
+    s32 destEpsilon; ///< 0x194
+    s32 destThreshold; ///< 0x198
+    s32 destHold; ///< 0x19C
+    s32 destPhase; ///< 0x1A0
+    s32 destCycle; ///< 0x1A4
+    s32 destFrame; ///< 0x1A8
+    s32 destStart; ///< 0x1AC
+    s32 destEnd; ///< 0x1B0
+    s32 destOrigin; ///< 0x1B4
+    s32 destTarget; ///< 0x1B8
+    s32 destFade; ///< 0x1BC
+    s32 destSpin; ///< 0x1C0
+    s32 destEnable; ///< 0x1C4
+    s32 destHeadId; ///< 0x1C8
+    s32 destTailId; ///< 0x1CC
+    s32 destLinkA; ///< 0x1D0
+    s32 destLinkB; ///< 0x1D4
+    s32 destShade; ///< 0x1D8
+    s32 destGlow; ///< 0x1DC
+    s32 destExtraA; ///< 0x1E0
+    s32 destExtraB; ///< 0x1E4
+    s32 destExtraC; ///< 0x1E8
+    s32 destExtraD; ///< 0x1EC
+} bulletSerialTarget;
+SIZE_ASSERT(bulletSerialTarget, 496);
+OFFSET_ASSERT(bulletSerialTarget, unk0, 0);
+OFFSET_ASSERT(bulletSerialTarget, destMode, 264);
+OFFSET_ASSERT(bulletSerialTarget, destFlags, 268);
+OFFSET_ASSERT(bulletSerialTarget, destCount, 272);
+OFFSET_ASSERT(bulletSerialTarget, destBase, 276);
+OFFSET_ASSERT(bulletSerialTarget, destStep, 280);
+OFFSET_ASSERT(bulletSerialTarget, destLimit, 284);
+OFFSET_ASSERT(bulletSerialTarget, destScale, 288);
+OFFSET_ASSERT(bulletSerialTarget, destOffset, 292);
+OFFSET_ASSERT(bulletSerialTarget, destRate, 296);
+OFFSET_ASSERT(bulletSerialTarget, destTimer, 300);
+OFFSET_ASSERT(bulletSerialTarget, destTable, 304);
+OFFSET_ASSERT(bulletSerialTarget, destIndex, 308);
+OFFSET_ASSERT(bulletSerialTarget, destSize, 312);
+OFFSET_ASSERT(bulletSerialTarget, destMask, 316);
+OFFSET_ASSERT(bulletSerialTarget, destSeed, 320);
+OFFSET_ASSERT(bulletSerialTarget, destKind, 324);
+OFFSET_ASSERT(bulletSerialTarget, destLevel, 328);
+OFFSET_ASSERT(bulletSerialTarget, destDepth, 332);
+OFFSET_ASSERT(bulletSerialTarget, destWidth, 336);
+OFFSET_ASSERT(bulletSerialTarget, destHeight, 340);
+OFFSET_ASSERT(bulletSerialTarget, destTag, 344);
+OFFSET_ASSERT(bulletSerialTarget, destId, 348);
+OFFSET_ASSERT(bulletSerialTarget, destSlot, 352);
+OFFSET_ASSERT(bulletSerialTarget, destGroup, 356);
+OFFSET_ASSERT(bulletSerialTarget, destClass, 360);
+OFFSET_ASSERT(bulletSerialTarget, destPriority, 364);
+OFFSET_ASSERT(bulletSerialTarget, destWeight, 368);
+OFFSET_ASSERT(bulletSerialTarget, destBias, 372);
+OFFSET_ASSERT(bulletSerialTarget, destRange, 376);
+OFFSET_ASSERT(bulletSerialTarget, destMin, 380);
+OFFSET_ASSERT(bulletSerialTarget, destMax, 384);
+OFFSET_ASSERT(bulletSerialTarget, destAlpha, 388);
+OFFSET_ASSERT(bulletSerialTarget, destBeta, 392);
+OFFSET_ASSERT(bulletSerialTarget, destGamma, 396);
+OFFSET_ASSERT(bulletSerialTarget, destDelta, 400);
+OFFSET_ASSERT(bulletSerialTarget, destEpsilon, 404);
+OFFSET_ASSERT(bulletSerialTarget, destThreshold, 408);
+OFFSET_ASSERT(bulletSerialTarget, destHold, 412);
+OFFSET_ASSERT(bulletSerialTarget, destPhase, 416);
+OFFSET_ASSERT(bulletSerialTarget, destCycle, 420);
+OFFSET_ASSERT(bulletSerialTarget, destFrame, 424);
+OFFSET_ASSERT(bulletSerialTarget, destStart, 428);
+OFFSET_ASSERT(bulletSerialTarget, destEnd, 432);
+OFFSET_ASSERT(bulletSerialTarget, destOrigin, 436);
+OFFSET_ASSERT(bulletSerialTarget, destTarget, 440);
+OFFSET_ASSERT(bulletSerialTarget, destFade, 444);
+OFFSET_ASSERT(bulletSerialTarget, destSpin, 448);
+OFFSET_ASSERT(bulletSerialTarget, destEnable, 452);
+OFFSET_ASSERT(bulletSerialTarget, destHeadId, 456);
+OFFSET_ASSERT(bulletSerialTarget, destTailId, 460);
+OFFSET_ASSERT(bulletSerialTarget, destLinkA, 464);
+OFFSET_ASSERT(bulletSerialTarget, destLinkB, 468);
+OFFSET_ASSERT(bulletSerialTarget, destShade, 472);
+OFFSET_ASSERT(bulletSerialTarget, destGlow, 476);
+OFFSET_ASSERT(bulletSerialTarget, destExtraA, 480);
+OFFSET_ASSERT(bulletSerialTarget, destExtraB, 484);
+OFFSET_ASSERT(bulletSerialTarget, destExtraC, 488);
+OFFSET_ASSERT(bulletSerialTarget, destExtraD, 492);
 
-struct bulletSerialTarget_tag
+/// Size 0x240.
+typedef struct bulletStepState_tag
 {
-    u8 unk0[264];
-    s32 destMode;
-    s32 destFlags;
-    s32 destCount;
-    s32 destBase;
-    s32 destStep;
-    s32 destLimit;
-    s32 destScale;
-    s32 destOffset;
-    s32 destRate;
-    s32 destTimer;
-    s32 destTable;
-    s32 destIndex;
-    s32 destSize;
-    s32 destMask;
-    s32 destSeed;
-    s32 destKind;
-    s32 destLevel;
-    s32 destDepth;
-    s32 destWidth;
-    s32 destHeight;
-    s32 destTag;
-    s32 destId;
-    s32 destSlot;
-    s32 destGroup;
-    s32 destClass;
-    s32 destPriority;
-    s32 destWeight;
-    s32 destBias;
-    s32 destRange;
-    s32 destMin;
-    s32 destMax;
-    s32 destAlpha;
-    s32 destBeta;
-    s32 destGamma;
-    s32 destDelta;
-    s32 destEpsilon;
-    s32 destThreshold;
-    s32 destHold;
-    s32 destPhase;
-    s32 destCycle;
-    s32 destFrame;
-    s32 destStart;
-    s32 destEnd;
-    s32 destOrigin;
-    s32 destTarget;
-    s32 destFade;
-    s32 destSpin;
-    s32 destEnable;
-    s32 destHeadId;
-    s32 destTailId;
-    s32 destLinkA;
-    s32 destLinkB;
-    s32 destShade;
-    s32 destGlow;
-    s32 destExtraA;
-    s32 destExtraB;
-    s32 destExtraC;
-    s32 destExtraD;
-};
-SIZE_ASSERT(bulletSerialTarget_tag, 496);
-OFFSET_ASSERT(bulletSerialTarget_tag, unk0, 0);
-OFFSET_ASSERT(bulletSerialTarget_tag, destMode, 264);
-OFFSET_ASSERT(bulletSerialTarget_tag, destFlags, 268);
-OFFSET_ASSERT(bulletSerialTarget_tag, destCount, 272);
-OFFSET_ASSERT(bulletSerialTarget_tag, destBase, 276);
-OFFSET_ASSERT(bulletSerialTarget_tag, destStep, 280);
-OFFSET_ASSERT(bulletSerialTarget_tag, destLimit, 284);
-OFFSET_ASSERT(bulletSerialTarget_tag, destScale, 288);
-OFFSET_ASSERT(bulletSerialTarget_tag, destOffset, 292);
-OFFSET_ASSERT(bulletSerialTarget_tag, destRate, 296);
-OFFSET_ASSERT(bulletSerialTarget_tag, destTimer, 300);
-OFFSET_ASSERT(bulletSerialTarget_tag, destTable, 304);
-OFFSET_ASSERT(bulletSerialTarget_tag, destIndex, 308);
-OFFSET_ASSERT(bulletSerialTarget_tag, destSize, 312);
-OFFSET_ASSERT(bulletSerialTarget_tag, destMask, 316);
-OFFSET_ASSERT(bulletSerialTarget_tag, destSeed, 320);
-OFFSET_ASSERT(bulletSerialTarget_tag, destKind, 324);
-OFFSET_ASSERT(bulletSerialTarget_tag, destLevel, 328);
-OFFSET_ASSERT(bulletSerialTarget_tag, destDepth, 332);
-OFFSET_ASSERT(bulletSerialTarget_tag, destWidth, 336);
-OFFSET_ASSERT(bulletSerialTarget_tag, destHeight, 340);
-OFFSET_ASSERT(bulletSerialTarget_tag, destTag, 344);
-OFFSET_ASSERT(bulletSerialTarget_tag, destId, 348);
-OFFSET_ASSERT(bulletSerialTarget_tag, destSlot, 352);
-OFFSET_ASSERT(bulletSerialTarget_tag, destGroup, 356);
-OFFSET_ASSERT(bulletSerialTarget_tag, destClass, 360);
-OFFSET_ASSERT(bulletSerialTarget_tag, destPriority, 364);
-OFFSET_ASSERT(bulletSerialTarget_tag, destWeight, 368);
-OFFSET_ASSERT(bulletSerialTarget_tag, destBias, 372);
-OFFSET_ASSERT(bulletSerialTarget_tag, destRange, 376);
-OFFSET_ASSERT(bulletSerialTarget_tag, destMin, 380);
-OFFSET_ASSERT(bulletSerialTarget_tag, destMax, 384);
-OFFSET_ASSERT(bulletSerialTarget_tag, destAlpha, 388);
-OFFSET_ASSERT(bulletSerialTarget_tag, destBeta, 392);
-OFFSET_ASSERT(bulletSerialTarget_tag, destGamma, 396);
-OFFSET_ASSERT(bulletSerialTarget_tag, destDelta, 400);
-OFFSET_ASSERT(bulletSerialTarget_tag, destEpsilon, 404);
-OFFSET_ASSERT(bulletSerialTarget_tag, destThreshold, 408);
-OFFSET_ASSERT(bulletSerialTarget_tag, destHold, 412);
-OFFSET_ASSERT(bulletSerialTarget_tag, destPhase, 416);
-OFFSET_ASSERT(bulletSerialTarget_tag, destCycle, 420);
-OFFSET_ASSERT(bulletSerialTarget_tag, destFrame, 424);
-OFFSET_ASSERT(bulletSerialTarget_tag, destStart, 428);
-OFFSET_ASSERT(bulletSerialTarget_tag, destEnd, 432);
-OFFSET_ASSERT(bulletSerialTarget_tag, destOrigin, 436);
-OFFSET_ASSERT(bulletSerialTarget_tag, destTarget, 440);
-OFFSET_ASSERT(bulletSerialTarget_tag, destFade, 444);
-OFFSET_ASSERT(bulletSerialTarget_tag, destSpin, 448);
-OFFSET_ASSERT(bulletSerialTarget_tag, destEnable, 452);
-OFFSET_ASSERT(bulletSerialTarget_tag, destHeadId, 456);
-OFFSET_ASSERT(bulletSerialTarget_tag, destTailId, 460);
-OFFSET_ASSERT(bulletSerialTarget_tag, destLinkA, 464);
-OFFSET_ASSERT(bulletSerialTarget_tag, destLinkB, 468);
-OFFSET_ASSERT(bulletSerialTarget_tag, destShade, 472);
-OFFSET_ASSERT(bulletSerialTarget_tag, destGlow, 476);
-OFFSET_ASSERT(bulletSerialTarget_tag, destExtraA, 480);
-OFFSET_ASSERT(bulletSerialTarget_tag, destExtraB, 484);
-OFFSET_ASSERT(bulletSerialTarget_tag, destExtraC, 488);
-OFFSET_ASSERT(bulletSerialTarget_tag, destExtraD, 492);
-
-struct bulletStepState_tag
-{
-    u8 unk0[8];
-    s64 rotX;
-    s64 rotY;
-    s64 rotZ;
-    s64 posX;
-    s64 posY;
-    s64 posZ;
-    s64 rotW;
-    s64 posW;
-    u8 unk48[256];
-    f32 accX;
-    f32 accY;
-    f32 accZ;
-    s32 dirty;
-    f32 dvX;
-    f32 dvY;
-    f32 dvZ;
-    s32 stale;
-    f32 damp;
-    u8 unk16c[180];
-    f32 dAccX;
-    f32 dAccY;
-    f32 dAccZ;
-    u8 unk22c[4];
-    f32 dDvX;
-    f32 dDvY;
-    f32 dDvZ;
-    u8 unk23c[4];
-};
-SIZE_ASSERT(bulletStepState_tag, 576);
-OFFSET_ASSERT(bulletStepState_tag, unk0, 0);
-OFFSET_ASSERT(bulletStepState_tag, rotX, 8);
-OFFSET_ASSERT(bulletStepState_tag, rotY, 16);
-OFFSET_ASSERT(bulletStepState_tag, rotZ, 24);
-OFFSET_ASSERT(bulletStepState_tag, posX, 32);
-OFFSET_ASSERT(bulletStepState_tag, posY, 40);
-OFFSET_ASSERT(bulletStepState_tag, posZ, 48);
-OFFSET_ASSERT(bulletStepState_tag, rotW, 56);
-OFFSET_ASSERT(bulletStepState_tag, posW, 64);
-OFFSET_ASSERT(bulletStepState_tag, unk48, 72);
-OFFSET_ASSERT(bulletStepState_tag, accX, 328);
-OFFSET_ASSERT(bulletStepState_tag, accY, 332);
-OFFSET_ASSERT(bulletStepState_tag, accZ, 336);
-OFFSET_ASSERT(bulletStepState_tag, dirty, 340);
-OFFSET_ASSERT(bulletStepState_tag, dvX, 344);
-OFFSET_ASSERT(bulletStepState_tag, dvY, 348);
-OFFSET_ASSERT(bulletStepState_tag, dvZ, 352);
-OFFSET_ASSERT(bulletStepState_tag, stale, 356);
-OFFSET_ASSERT(bulletStepState_tag, damp, 360);
-OFFSET_ASSERT(bulletStepState_tag, unk16c, 364);
-OFFSET_ASSERT(bulletStepState_tag, dAccX, 544);
-OFFSET_ASSERT(bulletStepState_tag, dAccY, 548);
-OFFSET_ASSERT(bulletStepState_tag, dAccZ, 552);
-OFFSET_ASSERT(bulletStepState_tag, unk22c, 556);
-OFFSET_ASSERT(bulletStepState_tag, dDvX, 560);
-OFFSET_ASSERT(bulletStepState_tag, dDvY, 564);
-OFFSET_ASSERT(bulletStepState_tag, dDvZ, 568);
-OFFSET_ASSERT(bulletStepState_tag, unk23c, 572);
+    u8 unk0[8]; ///< 0x0
+    s64 rotX; ///< 0x8
+    s64 rotY; ///< 0x10
+    s64 rotZ; ///< 0x18
+    s64 posX; ///< 0x20
+    s64 posY; ///< 0x28
+    s64 posZ; ///< 0x30
+    s64 rotW; ///< 0x38
+    s64 posW; ///< 0x40
+    u8 unk48[256]; ///< 0x48
+    f32 accX; ///< 0x148
+    f32 accY; ///< 0x14C
+    f32 accZ; ///< 0x150
+    s32 dirty; ///< 0x154
+    f32 dvX; ///< 0x158
+    f32 dvY; ///< 0x15C
+    f32 dvZ; ///< 0x160
+    s32 stale; ///< 0x164
+    f32 damp; ///< 0x168
+    u8 unk16c[180]; ///< 0x16C
+    f32 dAccX; ///< 0x220
+    f32 dAccY; ///< 0x224
+    f32 dAccZ; ///< 0x228
+    u8 unk22c[4]; ///< 0x22C
+    f32 dDvX; ///< 0x230
+    f32 dDvY; ///< 0x234
+    f32 dDvZ; ///< 0x238
+    u8 unk23c[4]; ///< 0x23C
+} bulletStepState;
+SIZE_ASSERT(bulletStepState, 576);
+OFFSET_ASSERT(bulletStepState, unk0, 0);
+OFFSET_ASSERT(bulletStepState, rotX, 8);
+OFFSET_ASSERT(bulletStepState, rotY, 16);
+OFFSET_ASSERT(bulletStepState, rotZ, 24);
+OFFSET_ASSERT(bulletStepState, posX, 32);
+OFFSET_ASSERT(bulletStepState, posY, 40);
+OFFSET_ASSERT(bulletStepState, posZ, 48);
+OFFSET_ASSERT(bulletStepState, rotW, 56);
+OFFSET_ASSERT(bulletStepState, posW, 64);
+OFFSET_ASSERT(bulletStepState, unk48, 72);
+OFFSET_ASSERT(bulletStepState, accX, 328);
+OFFSET_ASSERT(bulletStepState, accY, 332);
+OFFSET_ASSERT(bulletStepState, accZ, 336);
+OFFSET_ASSERT(bulletStepState, dirty, 340);
+OFFSET_ASSERT(bulletStepState, dvX, 344);
+OFFSET_ASSERT(bulletStepState, dvY, 348);
+OFFSET_ASSERT(bulletStepState, dvZ, 352);
+OFFSET_ASSERT(bulletStepState, stale, 356);
+OFFSET_ASSERT(bulletStepState, damp, 360);
+OFFSET_ASSERT(bulletStepState, unk16c, 364);
+OFFSET_ASSERT(bulletStepState, dAccX, 544);
+OFFSET_ASSERT(bulletStepState, dAccY, 548);
+OFFSET_ASSERT(bulletStepState, dAccZ, 552);
+OFFSET_ASSERT(bulletStepState, unk22c, 556);
+OFFSET_ASSERT(bulletStepState, dDvX, 560);
+OFFSET_ASSERT(bulletStepState, dDvY, 564);
+OFFSET_ASSERT(bulletStepState, dDvZ, 568);
+OFFSET_ASSERT(bulletStepState, unk23c, 572);
 
 extern "C" {
-f32 bulletMotionStateInit(s64 body, bulletMotionState_tag *state);
-f32 bulletBodyCacheSetMass(bulletBodyCache_tag *cache, gameVec3Ref_tag *massVec, f32 dt);
-void bulletStepStateAdvance(bulletStepState_tag *state, f32 dt);
+f32 bulletMotionStateInit(s64 body, bulletMotionState_t *state);
+f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt);
+void bulletStepStateAdvance(bulletStepState *state, f32 dt);
 }
 
 s64 btAlignedAllocInternal(unsigned int a0, int a1);
-void btAlignedFreeInternal(void*a0);
+void btAlignedFreeInternal(void *a0);

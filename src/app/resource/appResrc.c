@@ -7,5 +7,5 @@ INCLUDE_ASM(fldSwapWordsU32); // unsigned int *fldSwapWordsU32(unsigned int *res
 INCLUDE_ASM(appResrcCullBlockSwapEndian); // unsigned __int16 *appResrcCullBlockSwapEndian(unsigned __int16 *result)
 INCLUDE_ASM(appResrcCullSizeSwapEndian); // unsigned int *appResrcCullSizeSwapEndian(unsigned int *result)
 INCLUDE_ASM(fldSwapWordsU16); // unsigned __int16 *fldSwapWordsU16(unsigned __int16 *result)
-INCLUDE_ASM(appResrcRelocDataClone); // _QWORD *appResrcRelocDataClone(appResrcRelocBlock_tag *pSrc)
+INCLUDE_ASM(appResrcRelocDataClone); // _QWORD *appResrcRelocDataClone(appResrcRelocBlock *pSrc)
 INCLUDE_ASM(fldFreeIfSet); // void fldFreeIfSet(void *a1)

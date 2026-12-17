@@ -5,381 +5,407 @@
 #include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 #include "target/ps3/src/device/gfdDevicePostEffect.h"
 
-struct evtCameraDofWork_tag
+/// Size 0x1A8.
+typedef struct evtCameraDofWork_tag
 {
-    u8 unk0[416];
-    f32 focusDist;
-    f32 focusRange;
-};
-SIZE_ASSERT(evtCameraDofWork_tag, 424);
-OFFSET_ASSERT(evtCameraDofWork_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraDofWork_tag, focusDist, 416);
-OFFSET_ASSERT(evtCameraDofWork_tag, focusRange, 420);
+    u8 unk0[416]; ///< 0x0
+    f32 focusDist; ///< 0x1A0
+    f32 focusRange; ///< 0x1A4
+} evtCameraDofWork;
+SIZE_ASSERT(evtCameraDofWork, 424);
+OFFSET_ASSERT(evtCameraDofWork, unk0, 0);
+OFFSET_ASSERT(evtCameraDofWork, focusDist, 416);
+OFFSET_ASSERT(evtCameraDofWork, focusRange, 420);
 
-struct evtFileCommand_tag
+/// Size 0x48.
+typedef struct evtFileCommand_tag
 {
-    u8 unk0[4];
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    s16 unk8;
-    s16 handlerId;
-    s32 unkc;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1c;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2c;
-    s32 unk30;
-    u8 unk34[4];
-    s64 unk38;
-    s16 unk40;
-    u8 pad_42[6];
-};
-SIZE_ASSERT(evtFileCommand_tag, 72);
-OFFSET_ASSERT(evtFileCommand_tag, unk0, 0);
-OFFSET_ASSERT(evtFileCommand_tag, unk4, 4);
-OFFSET_ASSERT(evtFileCommand_tag, unk5, 5);
-OFFSET_ASSERT(evtFileCommand_tag, unk6, 6);
-OFFSET_ASSERT(evtFileCommand_tag, unk7, 7);
-OFFSET_ASSERT(evtFileCommand_tag, unk8, 8);
-OFFSET_ASSERT(evtFileCommand_tag, handlerId, 10);
-OFFSET_ASSERT(evtFileCommand_tag, unkc, 12);
-OFFSET_ASSERT(evtFileCommand_tag, unk10, 16);
-OFFSET_ASSERT(evtFileCommand_tag, unk14, 20);
-OFFSET_ASSERT(evtFileCommand_tag, unk18, 24);
-OFFSET_ASSERT(evtFileCommand_tag, unk1c, 28);
-OFFSET_ASSERT(evtFileCommand_tag, unk20, 32);
-OFFSET_ASSERT(evtFileCommand_tag, unk24, 36);
-OFFSET_ASSERT(evtFileCommand_tag, unk28, 40);
-OFFSET_ASSERT(evtFileCommand_tag, unk2c, 44);
-OFFSET_ASSERT(evtFileCommand_tag, unk30, 48);
-OFFSET_ASSERT(evtFileCommand_tag, unk34, 52);
-OFFSET_ASSERT(evtFileCommand_tag, unk38, 56);
-OFFSET_ASSERT(evtFileCommand_tag, unk40, 64);
+    u8 unk0[4]; ///< 0x0
+    u8 unk4; ///< 0x4
+    u8 unk5; ///< 0x5
+    u8 unk6; ///< 0x6
+    u8 unk7; ///< 0x7
+    s16 unk8; ///< 0x8
+    s16 handlerId; ///< 0xA
+    s32 unkc; ///< 0xC
+    s32 unk10; ///< 0x10
+    s32 unk14; ///< 0x14
+    s32 unk18; ///< 0x18
+    s32 unk1c; ///< 0x1C
+    s32 unk20; ///< 0x20
+    s32 unk24; ///< 0x24
+    s32 unk28; ///< 0x28
+    s32 unk2c; ///< 0x2C
+    s32 unk30; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 unk38; ///< 0x38
+    s16 unk40; ///< 0x40
+    u8 pad_42[6]; ///< 0x42
+} evtFileCommand;
+SIZE_ASSERT(evtFileCommand, 72);
+OFFSET_ASSERT(evtFileCommand, unk0, 0);
+OFFSET_ASSERT(evtFileCommand, unk4, 4);
+OFFSET_ASSERT(evtFileCommand, unk5, 5);
+OFFSET_ASSERT(evtFileCommand, unk6, 6);
+OFFSET_ASSERT(evtFileCommand, unk7, 7);
+OFFSET_ASSERT(evtFileCommand, unk8, 8);
+OFFSET_ASSERT(evtFileCommand, handlerId, 10);
+OFFSET_ASSERT(evtFileCommand, unkc, 12);
+OFFSET_ASSERT(evtFileCommand, unk10, 16);
+OFFSET_ASSERT(evtFileCommand, unk14, 20);
+OFFSET_ASSERT(evtFileCommand, unk18, 24);
+OFFSET_ASSERT(evtFileCommand, unk1c, 28);
+OFFSET_ASSERT(evtFileCommand, unk20, 32);
+OFFSET_ASSERT(evtFileCommand, unk24, 36);
+OFFSET_ASSERT(evtFileCommand, unk28, 40);
+OFFSET_ASSERT(evtFileCommand, unk2c, 44);
+OFFSET_ASSERT(evtFileCommand, unk30, 48);
+OFFSET_ASSERT(evtFileCommand, unk34, 52);
+OFFSET_ASSERT(evtFileCommand, unk38, 56);
+OFFSET_ASSERT(evtFileCommand, unk40, 64);
 
-struct evtFileDispRangeContext_tag
+/// Size 0x28.
+typedef struct evtFileDispRangeContext_tag
 {
-    u8 unk0[32];
-    evtFileDispRangeLink_tag *pLink;
-};
-SIZE_ASSERT(evtFileDispRangeContext_tag, 40);
-OFFSET_ASSERT(evtFileDispRangeContext_tag, unk0, 0);
-OFFSET_ASSERT(evtFileDispRangeContext_tag, pLink, 32);
+    u8 unk0[32]; ///< 0x0
+    evtFileDispRangeLink *pLink; ///< 0x20
+} evtFileDispRangeContext;
+SIZE_ASSERT(evtFileDispRangeContext, 40);
+OFFSET_ASSERT(evtFileDispRangeContext, unk0, 0);
+OFFSET_ASSERT(evtFileDispRangeContext, pLink, 32);
 
-struct evtFileDispRangeInfo_tag
+/// Size 0x8.
+typedef struct evtFileDispRangeInfo_tag
 {
-    u8 unk0[4];
-    s32 isEnabled;
-};
-SIZE_ASSERT(evtFileDispRangeInfo_tag, 8);
-OFFSET_ASSERT(evtFileDispRangeInfo_tag, unk0, 0);
-OFFSET_ASSERT(evtFileDispRangeInfo_tag, isEnabled, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 isEnabled; ///< 0x4
+} evtFileDispRangeInfo;
+SIZE_ASSERT(evtFileDispRangeInfo, 8);
+OFFSET_ASSERT(evtFileDispRangeInfo, unk0, 0);
+OFFSET_ASSERT(evtFileDispRangeInfo, isEnabled, 4);
 
-struct evtFileDispRangeLink_tag
+/// Size 0x40.
+typedef struct evtFileDispRangeLink_tag
 {
-    u8 unk0[56];
-    evtFileDispRangeInfo_tag *pInfo;
-};
-SIZE_ASSERT(evtFileDispRangeLink_tag, 64);
-OFFSET_ASSERT(evtFileDispRangeLink_tag, unk0, 0);
-OFFSET_ASSERT(evtFileDispRangeLink_tag, pInfo, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileDispRangeInfo *pInfo; ///< 0x38
+} evtFileDispRangeLink;
+SIZE_ASSERT(evtFileDispRangeLink, 64);
+OFFSET_ASSERT(evtFileDispRangeLink, unk0, 0);
+OFFSET_ASSERT(evtFileDispRangeLink, pInfo, 56);
 
-struct evtFileFindTaskInfo_tag
+/// Size 0x1F0.
+typedef struct evtFileFindTaskInfo_tag
 {
-    u8 unk0[488];
-    s64 taskUid;
-};
-SIZE_ASSERT(evtFileFindTaskInfo_tag, 496);
-OFFSET_ASSERT(evtFileFindTaskInfo_tag, unk0, 0);
-OFFSET_ASSERT(evtFileFindTaskInfo_tag, taskUid, 488);
+    u8 unk0[488]; ///< 0x0
+    s64 taskUid; ///< 0x1E8
+} evtFileFindTaskInfo;
+SIZE_ASSERT(evtFileFindTaskInfo, 496);
+OFFSET_ASSERT(evtFileFindTaskInfo, unk0, 0);
+OFFSET_ASSERT(evtFileFindTaskInfo, taskUid, 488);
 
-struct evtFileInitParamContext_tag
+/// Size 0x40.
+typedef struct evtFileInitParamContext_tag
 {
-    u8 unk0[56];
-    s64 pDefaultParam;
-};
-SIZE_ASSERT(evtFileInitParamContext_tag, 64);
-OFFSET_ASSERT(evtFileInitParamContext_tag, unk0, 0);
-OFFSET_ASSERT(evtFileInitParamContext_tag, pDefaultParam, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pDefaultParam; ///< 0x38
+} evtFileInitParamContext;
+SIZE_ASSERT(evtFileInitParamContext, 64);
+OFFSET_ASSERT(evtFileInitParamContext, unk0, 0);
+OFFSET_ASSERT(evtFileInitParamContext, pDefaultParam, 56);
 
-struct evtFileParamQueryContext_tag
+/// Size 0x40.
+typedef struct evtFileParamQueryContext_tag
 {
-    u8 unk0[56];
-    s64 pParam;
-};
-SIZE_ASSERT(evtFileParamQueryContext_tag, 64);
-OFFSET_ASSERT(evtFileParamQueryContext_tag, unk0, 0);
-OFFSET_ASSERT(evtFileParamQueryContext_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParam; ///< 0x38
+} evtFileParamQueryContext;
+SIZE_ASSERT(evtFileParamQueryContext, 64);
+OFFSET_ASSERT(evtFileParamQueryContext, unk0, 0);
+OFFSET_ASSERT(evtFileParamQueryContext, pParam, 56);
 
-struct evtFileReadyContext_tag
+/// Size 0x30.
+typedef struct evtFileReadyContext_tag
 {
-    u8 unk0[16];
-    s64 pWork;
-    u8 unk18[16];
-    s64 pFlags;
-};
-SIZE_ASSERT(evtFileReadyContext_tag, 48);
-OFFSET_ASSERT(evtFileReadyContext_tag, unk0, 0);
-OFFSET_ASSERT(evtFileReadyContext_tag, pWork, 16);
-OFFSET_ASSERT(evtFileReadyContext_tag, unk18, 24);
-OFFSET_ASSERT(evtFileReadyContext_tag, pFlags, 40);
+    u8 unk0[16]; ///< 0x0
+    s64 pWork; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pFlags; ///< 0x28
+} evtFileReadyContext;
+SIZE_ASSERT(evtFileReadyContext, 48);
+OFFSET_ASSERT(evtFileReadyContext, unk0, 0);
+OFFSET_ASSERT(evtFileReadyContext, pWork, 16);
+OFFSET_ASSERT(evtFileReadyContext, unk18, 24);
+OFFSET_ASSERT(evtFileReadyContext, pFlags, 40);
 
-struct evtFileSetArgValuesCmd_tag
+/// Size 0x40.
+typedef struct evtFileSetArgValuesCmd_tag
 {
-    u8 unk0[56];
-    s64 pArgValue;
-};
-SIZE_ASSERT(evtFileSetArgValuesCmd_tag, 64);
-OFFSET_ASSERT(evtFileSetArgValuesCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtFileSetArgValuesCmd_tag, pArgValue, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgValue; ///< 0x38
+} evtFileSetArgValuesCmd;
+SIZE_ASSERT(evtFileSetArgValuesCmd, 64);
+OFFSET_ASSERT(evtFileSetArgValuesCmd, unk0, 0);
+OFFSET_ASSERT(evtFileSetArgValuesCmd, pArgValue, 56);
 
-struct evtFileSetU32Target_tag
+/// Size 0x40.
+typedef struct evtFileSetU32Target_tag
 {
-    u8 unk0[56];
-    s64 pTarget;
-};
-SIZE_ASSERT(evtFileSetU32Target_tag, 64);
-OFFSET_ASSERT(evtFileSetU32Target_tag, unk0, 0);
-OFFSET_ASSERT(evtFileSetU32Target_tag, pTarget, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pTarget; ///< 0x38
+} evtFileSetU32Target;
+SIZE_ASSERT(evtFileSetU32Target, 64);
+OFFSET_ASSERT(evtFileSetU32Target, unk0, 0);
+OFFSET_ASSERT(evtFileSetU32Target, pTarget, 56);
 
-struct evtFileTaskFindContext_tag
+/// Size 0x30.
+typedef struct evtFileTaskFindContext_tag
 {
-    u8 unk0[40];
-    evtFileFindTaskInfo_tag *pFindInfo;
-};
-SIZE_ASSERT(evtFileTaskFindContext_tag, 48);
-OFFSET_ASSERT(evtFileTaskFindContext_tag, unk0, 0);
-OFFSET_ASSERT(evtFileTaskFindContext_tag, pFindInfo, 40);
+    u8 unk0[40]; ///< 0x0
+    evtFileFindTaskInfo *pFindInfo; ///< 0x28
+} evtFileTaskFindContext;
+SIZE_ASSERT(evtFileTaskFindContext, 48);
+OFFSET_ASSERT(evtFileTaskFindContext, unk0, 0);
+OFFSET_ASSERT(evtFileTaskFindContext, pFindInfo, 40);
 
-struct evtFileUInt32WriteCmd_tag
+/// Size 0x40.
+typedef struct evtFileUInt32WriteCmd_tag
 {
-    u8 unk0[56];
-    s64 pArgValues;
-};
-SIZE_ASSERT(evtFileUInt32WriteCmd_tag, 64);
-OFFSET_ASSERT(evtFileUInt32WriteCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtFileUInt32WriteCmd_tag, pArgValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgValues; ///< 0x38
+} evtFileUInt32WriteCmd;
+SIZE_ASSERT(evtFileUInt32WriteCmd, 64);
+OFFSET_ASSERT(evtFileUInt32WriteCmd, unk0, 0);
+OFFSET_ASSERT(evtFileUInt32WriteCmd, pArgValues, 56);
 
-struct evtMiscEnvRecordCmd_tag
+/// Size 0x40.
+typedef struct evtMiscEnvRecordCmd_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscEnvRecordCmd_tag, 64);
-OFFSET_ASSERT(evtMiscEnvRecordCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscEnvRecordCmd_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscEnvRecordCmd;
+SIZE_ASSERT(evtMiscEnvRecordCmd, 64);
+OFFSET_ASSERT(evtMiscEnvRecordCmd, unk0, 0);
+OFFSET_ASSERT(evtMiscEnvRecordCmd, pRecord, 56);
 
-struct evtMiscLightRecordCmd_tag
+/// Size 0x40.
+typedef struct evtMiscLightRecordCmd_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscLightRecordCmd_tag, 64);
-OFFSET_ASSERT(evtMiscLightRecordCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscLightRecordCmd_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscLightRecordCmd;
+SIZE_ASSERT(evtMiscLightRecordCmd, 64);
+OFFSET_ASSERT(evtMiscLightRecordCmd, unk0, 0);
+OFFSET_ASSERT(evtMiscLightRecordCmd, pRecord, 56);
 
-struct evtMiscListRecordWriteContext_tag
+/// Size 0x40.
+typedef struct evtMiscListRecordWriteContext_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscListRecordWriteContext_tag, 64);
-OFFSET_ASSERT(evtMiscListRecordWriteContext_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscListRecordWriteContext_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscListRecordWriteContext;
+SIZE_ASSERT(evtMiscListRecordWriteContext, 64);
+OFFSET_ASSERT(evtMiscListRecordWriteContext, unk0, 0);
+OFFSET_ASSERT(evtMiscListRecordWriteContext, pRecord, 56);
 
-struct fldNpcAssetMarker_tag
+/// Size 0x28.
+typedef struct fldNpcAssetMarker_tag
 {
-    u8 unk0[16];
-    s64 pEvtFile;
-    u8 unk18[8];
-    fldNpcAssetNode_tag *pAssetNode;
-};
-SIZE_ASSERT(fldNpcAssetMarker_tag, 40);
-OFFSET_ASSERT(fldNpcAssetMarker_tag, unk0, 0);
-OFFSET_ASSERT(fldNpcAssetMarker_tag, pEvtFile, 16);
-OFFSET_ASSERT(fldNpcAssetMarker_tag, unk18, 24);
-OFFSET_ASSERT(fldNpcAssetMarker_tag, pAssetNode, 32);
+    u8 unk0[16]; ///< 0x0
+    s64 pEvtFile; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    fldNpcAssetNode *pAssetNode; ///< 0x20
+} fldNpcAssetMarker;
+SIZE_ASSERT(fldNpcAssetMarker, 40);
+OFFSET_ASSERT(fldNpcAssetMarker, unk0, 0);
+OFFSET_ASSERT(fldNpcAssetMarker, pEvtFile, 16);
+OFFSET_ASSERT(fldNpcAssetMarker, unk18, 24);
+OFFSET_ASSERT(fldNpcAssetMarker, pAssetNode, 32);
 
-struct fldNpcAssetNode_tag
+/// Size 0xD.
+typedef struct fldNpcAssetNode_tag
 {
-    u8 unk0[12];
-    u8 assetId;
-};
-SIZE_ASSERT(fldNpcAssetNode_tag, 13);
-OFFSET_ASSERT(fldNpcAssetNode_tag, unk0, 0);
-OFFSET_ASSERT(fldNpcAssetNode_tag, assetId, 12);
+    u8 unk0[12]; ///< 0x0
+    u8 assetId; ///< 0xC
+} fldNpcAssetNode;
+SIZE_ASSERT(fldNpcAssetNode, 13);
+OFFSET_ASSERT(fldNpcAssetNode, unk0, 0);
+OFFSET_ASSERT(fldNpcAssetNode, assetId, 12);
 
-struct gfdDeviceDOFParams_tag
+/// Size 0x18.
+typedef struct gfdDeviceDOFParams_tag
 {
-    f32 focalPlane;
-    f32 nearBlurPlane;
-    f32 farBlurPlane;
-    f32 farBlurLimit;
-    f32 blurScale;
-    s32 gaussType;
-};
-SIZE_ASSERT(gfdDeviceDOFParams_tag, 24);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, focalPlane, 0);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, nearBlurPlane, 4);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, farBlurPlane, 8);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, farBlurLimit, 12);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, blurScale, 16);
-OFFSET_ASSERT(gfdDeviceDOFParams_tag, gaussType, 20);
+    f32 focalPlane; ///< 0x0
+    f32 nearBlurPlane; ///< 0x4
+    f32 farBlurPlane; ///< 0x8
+    f32 farBlurLimit; ///< 0xC
+    f32 blurScale; ///< 0x10
+    s32 gaussType; ///< 0x14
+} gfdDeviceDOFParams;
+SIZE_ASSERT(gfdDeviceDOFParams, 24);
+OFFSET_ASSERT(gfdDeviceDOFParams, focalPlane, 0);
+OFFSET_ASSERT(gfdDeviceDOFParams, nearBlurPlane, 4);
+OFFSET_ASSERT(gfdDeviceDOFParams, farBlurPlane, 8);
+OFFSET_ASSERT(gfdDeviceDOFParams, farBlurLimit, 12);
+OFFSET_ASSERT(gfdDeviceDOFParams, blurScale, 16);
+OFFSET_ASSERT(gfdDeviceDOFParams, gaussType, 20);
 
-struct gfdEnvironmentColorCorrect_tag
+/// Size 0x18.
+typedef struct gfdEnvironmentColorCorrect_tag
 {
-    u8 active;
-    u8 unk1[3];
-    f32 cmy[3];
-    f32 dodge;
-    f32 burn;
-};
-SIZE_ASSERT(gfdEnvironmentColorCorrect_tag, 24);
-OFFSET_ASSERT(gfdEnvironmentColorCorrect_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentColorCorrect_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentColorCorrect_tag, cmy, 4);
-OFFSET_ASSERT(gfdEnvironmentColorCorrect_tag, dodge, 16);
-OFFSET_ASSERT(gfdEnvironmentColorCorrect_tag, burn, 20);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 cmy[3]; ///< 0x4
+    f32 dodge; ///< 0x10
+    f32 burn; ///< 0x14
+} gfdEnvironmentColorCorrect;
+SIZE_ASSERT(gfdEnvironmentColorCorrect, 24);
+OFFSET_ASSERT(gfdEnvironmentColorCorrect, active, 0);
+OFFSET_ASSERT(gfdEnvironmentColorCorrect, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentColorCorrect, cmy, 4);
+OFFSET_ASSERT(gfdEnvironmentColorCorrect, dodge, 16);
+OFFSET_ASSERT(gfdEnvironmentColorCorrect, burn, 20);
 
-struct gfdEnvironmentDOF_tag
+/// Size 0x1C.
+typedef struct gfdEnvironmentDOF_tag
 {
-    u8 active;
-    u8 unk1[3];
-    gfdDeviceDOFParams_tag params;
-};
-SIZE_ASSERT(gfdEnvironmentDOF_tag, 28);
-OFFSET_ASSERT(gfdEnvironmentDOF_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentDOF_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentDOF_tag, params, 4);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    gfdDeviceDOFParams params; ///< 0x4
+} gfdEnvironmentDOF;
+SIZE_ASSERT(gfdEnvironmentDOF, 28);
+OFFSET_ASSERT(gfdEnvironmentDOF, active, 0);
+OFFSET_ASSERT(gfdEnvironmentDOF, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentDOF, params, 4);
 
-struct gfdEnvironmentHDR_tag
+/// Size 0x2C.
+typedef struct gfdEnvironmentHDR_tag
 {
-    u8 active;
-    u8 unk1[3];
-    gfdDeviceHDRParams_tag params;
-};
-SIZE_ASSERT(gfdEnvironmentHDR_tag, 44);
-OFFSET_ASSERT(gfdEnvironmentHDR_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentHDR_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentHDR_tag, params, 4);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    gfdDeviceHDRParams params; ///< 0x4
+} gfdEnvironmentHDR;
+SIZE_ASSERT(gfdEnvironmentHDR, 44);
+OFFSET_ASSERT(gfdEnvironmentHDR, active, 0);
+OFFSET_ASSERT(gfdEnvironmentHDR, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentHDR, params, 4);
 
-struct gfdEnvironmentWind_tag
+/// Size 0x20.
+typedef struct gfdEnvironmentWind_tag
 {
-    u8 active;
-    u8 unk1[3];
-    f32 direction[3];
-    gfdRange_tag power;
-    gfdRange_tag cycle;
-};
-SIZE_ASSERT(gfdEnvironmentWind_tag, 32);
-OFFSET_ASSERT(gfdEnvironmentWind_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentWind_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentWind_tag, direction, 4);
-OFFSET_ASSERT(gfdEnvironmentWind_tag, power, 16);
-OFFSET_ASSERT(gfdEnvironmentWind_tag, cycle, 24);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 direction[3]; ///< 0x4
+    gfdRange power; ///< 0x10
+    gfdRange cycle; ///< 0x18
+} gfdEnvironmentWind;
+SIZE_ASSERT(gfdEnvironmentWind, 32);
+OFFSET_ASSERT(gfdEnvironmentWind, active, 0);
+OFFSET_ASSERT(gfdEnvironmentWind, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentWind, direction, 4);
+OFFSET_ASSERT(gfdEnvironmentWind, power, 16);
+OFFSET_ASSERT(gfdEnvironmentWind, cycle, 24);
 
-struct gfdEnvironmentPhysics_tag
+/// Size 0x28.
+typedef struct gfdEnvironmentPhysics_tag
 {
-    u8 active;
-    u8 unk1[3];
-    f32 gravity;
-    gfdEnvironmentWind_tag wind;
-};
-SIZE_ASSERT(gfdEnvironmentPhysics_tag, 40);
-OFFSET_ASSERT(gfdEnvironmentPhysics_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentPhysics_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentPhysics_tag, gravity, 4);
-OFFSET_ASSERT(gfdEnvironmentPhysics_tag, wind, 8);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 gravity; ///< 0x4
+    gfdEnvironmentWind wind; ///< 0x8
+} gfdEnvironmentPhysics;
+SIZE_ASSERT(gfdEnvironmentPhysics, 40);
+OFFSET_ASSERT(gfdEnvironmentPhysics, active, 0);
+OFFSET_ASSERT(gfdEnvironmentPhysics, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentPhysics, gravity, 4);
+OFFSET_ASSERT(gfdEnvironmentPhysics, wind, 8);
 
+/// Size 0x10.
 union gfdEnvironmentShadow_tag_24_u
 {
-    u8 b[16];
-    s32 w[4];
+    u8 b[16]; ///< 0x0
+    s32 w[4]; ///< 0x0
 };
 SIZE_ASSERT(gfdEnvironmentShadow_tag_24_u, 16);
 OFFSET_ASSERT(gfdEnvironmentShadow_tag_24_u, b, 0);
 OFFSET_ASSERT(gfdEnvironmentShadow_tag_24_u, w, 0);
 
-struct gfdEnvironmentShadow_tag
+/// Size 0x34.
+typedef struct gfdEnvironmentShadow_tag
 {
-    u8 active;
-    u8 unk1[3];
-    s32 samples;
-    f32 depthRange;
-    f32 epsilon;
-    f32 dimmerAmb;
-    f32 dimmerDif;
-    f32 bias;
-    f32 split;
-    s32 flags;
-    gfdEnvironmentShadow_tag_24_u words;
-};
-SIZE_ASSERT(gfdEnvironmentShadow_tag, 52);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, samples, 4);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, depthRange, 8);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, epsilon, 12);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, dimmerAmb, 16);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, dimmerDif, 20);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, bias, 24);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, split, 28);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, flags, 32);
-OFFSET_ASSERT(gfdEnvironmentShadow_tag, words, 36);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 samples; ///< 0x4
+    f32 depthRange; ///< 0x8
+    f32 epsilon; ///< 0xC
+    f32 dimmerAmb; ///< 0x10
+    f32 dimmerDif; ///< 0x14
+    f32 bias; ///< 0x18
+    f32 split; ///< 0x1C
+    s32 flags; ///< 0x20
+    gfdEnvironmentShadow_tag_24_u words; ///< 0x24
+} gfdEnvironmentShadow;
+SIZE_ASSERT(gfdEnvironmentShadow, 52);
+OFFSET_ASSERT(gfdEnvironmentShadow, active, 0);
+OFFSET_ASSERT(gfdEnvironmentShadow, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentShadow, samples, 4);
+OFFSET_ASSERT(gfdEnvironmentShadow, depthRange, 8);
+OFFSET_ASSERT(gfdEnvironmentShadow, epsilon, 12);
+OFFSET_ASSERT(gfdEnvironmentShadow, dimmerAmb, 16);
+OFFSET_ASSERT(gfdEnvironmentShadow, dimmerDif, 20);
+OFFSET_ASSERT(gfdEnvironmentShadow, bias, 24);
+OFFSET_ASSERT(gfdEnvironmentShadow, split, 28);
+OFFSET_ASSERT(gfdEnvironmentShadow, flags, 32);
+OFFSET_ASSERT(gfdEnvironmentShadow, words, 36);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileSetArgValues(void *a0, evtFileSetArgValuesCmd_tag *a1, u8 a2);
-s64 evtFileFindTaskByUid(evtFileTaskFindContext_tag *a0);
-s64 evtFileUpdateReadyState(evtFileReadyContext_tag *a0);
-void evtFileInitArgValue(s64 a0, evtCmdWork_tag *a1);
-s64 evtFileGetArgUInt32(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtFileSetArgUInt32(void *a0, evtFileSetU32Target_tag *a1, u8 a2);
-s64 evtCommandRequestPfxBlur(evtCommandArgPfx_tag *a0);
-bool evtFileUpdateMoverRatio(evtMoverPfx_tag *a0);
-void evtFileDestroyMoverCommand(evtMoverPfx_tag *a0);
-void evtFileInitMoverParam(s64 a0, evtCmdWork_tag *a1);
-void evtFileGetMoverParam(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteLightRecord(void *a0, evtMiscLightRecordCmd_tag *a1, char a2);
-bool evtFileIsAssetResrcValid(evtModelCommand_tag *a0);
-s64 evtFileCheckEndFrame(evtFileModelTaskArg_tag *a0);
-void fldNpcDrawAssetMarker(fldNpcAssetMarker_tag *a0);
-evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand_tag *a0);
-void evtFileInitLocalParam(s64 a0, evtFileInitParamContext_tag *a1);
-s64 evtFileGetLocalParam(evtFileParamQueryContext_tag *a0, void *a1, s64 a2);
-void evtMiscWriteListRecord(void *a0, evtMiscListRecordWriteContext_tag *a1, u8 a2);
-s64 evtCommandRequestEnvFade(evtCommandArgEnv_tag *a0, s64 a1);
-s64 evtFileUpdateScreenFade(evtTask_tag *a0);
-void evtFileDrawDebugGrid(evtTask_tag *a0, long double a1);
-void evtFileColorCorrectDestroy(evtMoverPfx_tag *a0);
-void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect_tag *pCorrect);
+void evtFileSetArgValues(void *a0, evtFileSetArgValuesCmd *a1, u8 a2);
+s64 evtFileFindTaskByUid(evtFileTaskFindContext *a0);
+s64 evtFileUpdateReadyState(evtFileReadyContext *a0);
+void evtFileInitArgValue(s64 a0, evtCmdWork *a1);
+s64 evtFileGetArgUInt32(evtCmdWork *a0, void *a1, s64 a2);
+void evtFileSetArgUInt32(void *a0, evtFileSetU32Target *a1, u8 a2);
+s64 evtCommandRequestPfxBlur(evtCommandArgPfx *a0);
+bool evtFileUpdateMoverRatio(evtMoverPfx *a0);
+void evtFileDestroyMoverCommand(evtMoverPfx *a0);
+void evtFileInitMoverParam(s64 a0, evtCmdWork *a1);
+void evtFileGetMoverParam(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteLightRecord(void *a0, evtMiscLightRecordCmd *a1, char a2);
+bool evtFileIsAssetResrcValid(evtModelCommand *a0);
+s64 evtFileCheckEndFrame(evtFileModelTaskArg *a0);
+void fldNpcDrawAssetMarker(fldNpcAssetMarker *a0);
+evtFileAssetListData_s *evtFileSetAssetStencil(evtModelCommand *a0);
+void evtFileInitLocalParam(s64 a0, evtFileInitParamContext *a1);
+s64 evtFileGetLocalParam(evtFileParamQueryContext *a0, void *a1, s64 a2);
+void evtMiscWriteListRecord(void *a0, evtMiscListRecordWriteContext *a1, u8 a2);
+s64 evtCommandRequestEnvFade(evtCommandArgEnv *a0, s64 a1);
+s64 evtFileUpdateScreenFade(evtTask *a0);
+void evtFileDrawDebugGrid(evtTask *a0, long double a1);
+void evtFileColorCorrectDestroy(evtMoverPfx *a0);
+void evtFileColorCorrectApplyScene(s64 a1, gfdEnvironmentColorCorrect *pCorrect);
 void evtFileBuildDebugVertices(s32 a0, void *a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6);
-f32 evtFileScreenRectInit(s64 a0, evtCmdWork_tag *a1);
-void evtFileReadDispParams(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteEnvRecord(void *a0, evtMiscEnvRecordCmd_tag *a1, char a2);
-s64 evtFileUpdateResrcDispRange(evtFileDispRangeContext_tag *a0);
-s64 evtFileAssetGetDispRange(s64 a0, evtCmdWork_tag *a1);
-s64 evtFileReadUInt32Params(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtFileWriteUInt32Params(void *a0, evtFileUInt32WriteCmd_tag *a1, u8 a2);
+f32 evtFileScreenRectInit(s64 a0, evtCmdWork *a1);
+void evtFileReadDispParams(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteEnvRecord(void *a0, evtMiscEnvRecordCmd *a1, char a2);
+s64 evtFileUpdateResrcDispRange(evtFileDispRangeContext *a0);
+s64 evtFileAssetGetDispRange(s64 a0, evtCmdWork *a1);
+s64 evtFileReadUInt32Params(evtCmdWork *a0, void *a1, s64 a2);
+void evtFileWriteUInt32Params(void *a0, evtFileUInt32WriteCmd *a1, u8 a2);
 s64 evtMiscAddRenderCmdEnvColorGrade(s64 a1, s64 a1_);
-s64 evtFileEnvironmentHDRApply(s64 a1, gfdEnvironmentHDR_tag *pHdr);
-s64 evtFileEnvironmentDOFRequest(gfdEnvironmentDOF_tag *pParams, void *pWork);
-s64 evtFileEnvironmentDOFApply(s64 a1, gfdEnvironmentDOF_tag *pDof);
-void evtMiscDOFApplyScene(s64 a1, evtCameraDofWork_tag *a1_, s64 a3, f64 a4, f64 a5, f64 a6, f32 a7);
-void evtFileCameraDOFSync(s32 a0, evtCameraDofWork_tag *a1, s64 a2, long double a3, long double a4, long double a5, f32 a6);
+s64 evtFileEnvironmentHDRApply(s64 a1, gfdEnvironmentHDR *pHdr);
+s64 evtFileEnvironmentDOFRequest(gfdEnvironmentDOF *pParams, void *pWork);
+s64 evtFileEnvironmentDOFApply(s64 a1, gfdEnvironmentDOF *pDof);
+void evtMiscDOFApplyScene(s64 a1, evtCameraDofWork *a1_, s64 a3, f64 a4, f64 a5, f64 a6, f32 a7);
+void evtFileCameraDOFSync(s32 a0, evtCameraDofWork *a1, s64 a2, long double a3, long double a4, long double a5, f32 a6);
 s64 evtMiscAddRenderCmdEnvFilter(s64 a1, s64 a1_);
-void evtFileEnvironmentShadowApply(s64 a1, gfdEnvironmentShadow_tag *pShadow);
+void evtFileEnvironmentShadowApply(s64 a1, gfdEnvironmentShadow *pShadow);
 s64 evtMiscAddRenderCmdEnvHdr(s64 a1, s64 a1_);
-s64 evtFileEnvironmentStatusFlagsSet(s64 a1, shdPersonaStatusFlagSet_tag *pFlags);
+s64 evtFileEnvironmentStatusFlagsSet(s64 a1, shdPersonaStatusFlagSet *pFlags);
 s64 evtRenderPacketLink(s64 a1, s64 a1_);
-void evtFileEnvironmentPhysicsApply(s64 a1, gfdEnvironmentPhysics_tag *pPhysics);
-void evtFileCommandParamInput(evtFileCommand_tag *a0, s64 a1, u32 a2, u32 a3);
+void evtFileEnvironmentPhysicsApply(s64 a1, gfdEnvironmentPhysics *pPhysics);
+void evtFileCommandParamInput(evtFileCommand *a0, s64 a1, u32 a2, u32 a3);
 #ifdef __cplusplus
 }
 #endif

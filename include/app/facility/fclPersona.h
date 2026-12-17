@@ -3,96 +3,103 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclCmbCpdBuyMenu_tag
+/// Size 0x30.
+typedef struct fclCmbCpdBuyMenu_tag
 {
-    s64 pTask;
-    u8 unk8[36];
-    s16 menuState;
-    s16 prevState;
-};
-SIZE_ASSERT(fclCmbCpdBuyMenu_tag, 48);
-OFFSET_ASSERT(fclCmbCpdBuyMenu_tag, pTask, 0);
-OFFSET_ASSERT(fclCmbCpdBuyMenu_tag, unk8, 8);
-OFFSET_ASSERT(fclCmbCpdBuyMenu_tag, menuState, 44);
-OFFSET_ASSERT(fclCmbCpdBuyMenu_tag, prevState, 46);
+    s64 pTask; ///< 0x0
+    u8 unk8[36]; ///< 0x8
+    s16 menuState; ///< 0x2C
+    s16 prevState; ///< 0x2E
+} fclCmbCpdBuyMenu;
+SIZE_ASSERT(fclCmbCpdBuyMenu, 48);
+OFFSET_ASSERT(fclCmbCpdBuyMenu, pTask, 0);
+OFFSET_ASSERT(fclCmbCpdBuyMenu, unk8, 8);
+OFFSET_ASSERT(fclCmbCpdBuyMenu, menuState, 44);
+OFFSET_ASSERT(fclCmbCpdBuyMenu, prevState, 46);
 
-struct fclCmbCpdMenu_tag
+/// Size 0x10.
+typedef struct fclCmbCpdMenu_tag
 {
-    s64 pRootTask;
-    s64 pStatusTask;
-};
-SIZE_ASSERT(fclCmbCpdMenu_tag, 16);
-OFFSET_ASSERT(fclCmbCpdMenu_tag, pRootTask, 0);
-OFFSET_ASSERT(fclCmbCpdMenu_tag, pStatusTask, 8);
+    s64 pRootTask; ///< 0x0
+    s64 pStatusTask; ///< 0x8
+} fclCmbCpdMenu;
+SIZE_ASSERT(fclCmbCpdMenu, 16);
+OFFSET_ASSERT(fclCmbCpdMenu, pRootTask, 0);
+OFFSET_ASSERT(fclCmbCpdMenu, pStatusTask, 8);
 
-struct fclCmbMiscPersonaList_tag
+/// Size 0x6718.
+typedef struct fclCmbMiscPersonaList_tag
 {
-    u8 unk0[26384];
-    s16 slotBase;
-    s16 slotOffset;
-    u8 unk6714[4];
-};
-SIZE_ASSERT(fclCmbMiscPersonaList_tag, 26392);
-OFFSET_ASSERT(fclCmbMiscPersonaList_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscPersonaList_tag, slotBase, 26384);
-OFFSET_ASSERT(fclCmbMiscPersonaList_tag, slotOffset, 26386);
-OFFSET_ASSERT(fclCmbMiscPersonaList_tag, unk6714, 26388);
+    datPersonaWork *field_0; ///< 0x0
+    u8 unk8[26376]; ///< 0x8
+    s16 slotBase; ///< 0x6710
+    s16 slotOffset; ///< 0x6712
+    u8 unk6714[4]; ///< 0x6714
+} fclCmbMiscPersonaList;
+SIZE_ASSERT(fclCmbMiscPersonaList, 26392);
+OFFSET_ASSERT(fclCmbMiscPersonaList, field_0, 0);
+OFFSET_ASSERT(fclCmbMiscPersonaList, unk8, 8);
+OFFSET_ASSERT(fclCmbMiscPersonaList, slotBase, 26384);
+OFFSET_ASSERT(fclCmbMiscPersonaList, slotOffset, 26386);
+OFFSET_ASSERT(fclCmbMiscPersonaList, unk6714, 26388);
 
-struct fclPersonaWorkEntry_tag
+/// Size 0x38.
+typedef struct fclPersonaWorkEntry_tag
 {
-    s64 flags;
-    s64 exp;
-    s64 skill;
-    s64 skillLv;
-    s64 params;
-    s64 paramsUp;
-    s64 bonus;
-};
-SIZE_ASSERT(fclPersonaWorkEntry_tag, 56);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, flags, 0);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, exp, 8);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, skill, 16);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, skillLv, 24);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, params, 32);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, paramsUp, 40);
-OFFSET_ASSERT(fclPersonaWorkEntry_tag, bonus, 48);
+    s64 flags; ///< 0x0
+    s64 exp; ///< 0x8
+    s64 skill; ///< 0x10
+    s64 skillLv; ///< 0x18
+    s64 params; ///< 0x20
+    s64 paramsUp; ///< 0x28
+    s64 bonus; ///< 0x30
+} fclPersonaWorkEntry;
+SIZE_ASSERT(fclPersonaWorkEntry, 56);
+OFFSET_ASSERT(fclPersonaWorkEntry, flags, 0);
+OFFSET_ASSERT(fclPersonaWorkEntry, exp, 8);
+OFFSET_ASSERT(fclPersonaWorkEntry, skill, 16);
+OFFSET_ASSERT(fclPersonaWorkEntry, skillLv, 24);
+OFFSET_ASSERT(fclPersonaWorkEntry, params, 32);
+OFFSET_ASSERT(fclPersonaWorkEntry, paramsUp, 40);
+OFFSET_ASSERT(fclPersonaWorkEntry, bonus, 48);
 
-struct fclPersonaWorkMergeItem_tag
+/// Size 0x38.
+typedef struct fclPersonaWorkMergeItem_tag
 {
-    void *pData;
-    s64 flags;
-    s64 exp;
-    s64 skill;
-    s64 skillLv;
-    s64 bonus;
-    s64 params;
-};
-SIZE_ASSERT(fclPersonaWorkMergeItem_tag, 56);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, pData, 0);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, flags, 8);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, exp, 16);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, skill, 24);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, skillLv, 32);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, bonus, 40);
-OFFSET_ASSERT(fclPersonaWorkMergeItem_tag, params, 48);
+    void *pData; ///< 0x0
+    s64 flags; ///< 0x8
+    s64 exp; ///< 0x10
+    s64 skill; ///< 0x18
+    s64 skillLv; ///< 0x20
+    s64 bonus; ///< 0x28
+    s64 params; ///< 0x30
+} fclPersonaWorkMergeItem;
+SIZE_ASSERT(fclPersonaWorkMergeItem, 56);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, pData, 0);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, flags, 8);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, exp, 16);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, skill, 24);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, skillLv, 32);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, bonus, 40);
+OFFSET_ASSERT(fclPersonaWorkMergeItem, params, 48);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fclPersonaWorkSortInsertion(void *a0, s64 *a1, s64 a2, u64 a3, char *a4, s64 a5);
-void fclPersonaWorkSortMergeRange(fclPersonaWorkEntry_tag *a0, s64 *a1, s64 a2, u64 a3, char *a4);
-s64 fclPersonaWorkSortMergeStep(void *a0, fclPersonaWorkEntry_tag *a1, char *a2, s64 a3, s64 a4, s64 a5, fclPersonaWorkEntry_tag *a6, s64 a7);
-s64 fclCmbCpdSelectPersona(fclCmbCpdMenu_tag *a0, datPersonaWork_tag *a1, u64 a2);
-s64 fclCmbCpdUpdateButtonState(fclCmbCpdMenu_tag *a0, char a1);
+void fclPersonaWorkSortMergeRange(fclPersonaWorkEntry *a0, s64 *a1, s64 a2, u64 a3, char *a4);
+s64 fclPersonaWorkSortMergeStep(void *a0, fclPersonaWorkEntry *a1, char *a2, s64 a3, s64 a4, s64 a5, fclPersonaWorkEntry *a6, s64 a7);
+s64 fclCmbCpdSelectPersona(fclCmbCpdMenu *a0, datPersonaWork *a1, u64 a2);
+s64 fclCmbCpdUpdateButtonState(fclCmbCpdMenu *a0, char a1);
 void fclPersonaWorkSortMerge(void *a0, s64 *a1, s64 a2, u64 a3, s64 *a4, s64 a5);
-void fclPersonaWorkSortMergeToBuffer(fclPersonaWorkMergeItem_tag *a0, s64 *a1, s64 a2, u64 a3, s64 *a4);
-s64 fclPersonaWorkSortMergeAdaptive(s64 result, datPersonaWork_tag *a1, datPersonaWork_tag *a3, s64 a4, s64 a5, s64 a6, fclPersonaWorkEntry_tag *a6_, s64 a8);
-s64 fclPersonaWorkSortCompare(datPersonaWork_tag *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
-s64 fclPersonaWorkSortLess(datPersonaWork_tag *a1, datPersonaWork_tag *a1_);
-s64 fclPersonaWorkSortMergeSort(datPersonaWork_tag *result, datPersonaWork_tag *a1, s64 a3, u64 a4, s64 *a5);
-s64 fclPersonaWorkSortMergeInPlace(u64 a0, datPersonaWork_tag *a1, datPersonaWork_tag *a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
-s64 fclCmbCpdBuyPersonaCheck(fclCmbCpdBuyMenu_tag *a0);
-s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList_tag *a0);
+void fclPersonaWorkSortMergeToBuffer(fclPersonaWorkMergeItem *a0, s64 *a1, s64 a2, u64 a3, s64 *a4);
+s64 fclPersonaWorkSortMergeAdaptive(s64 result, datPersonaWork *a1, datPersonaWork *a3, s64 a4, s64 a5, s64 a6, fclPersonaWorkEntry *a6_, s64 a8);
+s64 fclPersonaWorkSortCompare(datPersonaWork *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
+s64 fclPersonaWorkSortLess(datPersonaWork *a1, datPersonaWork *a1_);
+s64 fclPersonaWorkSortMergeSort(datPersonaWork *result, datPersonaWork *a1, s64 a3, u64 a4, s64 *a5);
+s64 fclPersonaWorkSortMergeInPlace(u64 a0, datPersonaWork *a1, datPersonaWork *a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+s64 fclCmbCpdBuyPersonaCheck(fclCmbCpdBuyMenu *a0);
+s64 fclCmbMiscCheckFormat(fclCmbMiscPersonaList *a0);
 #ifdef __cplusplus
 }
 #endif

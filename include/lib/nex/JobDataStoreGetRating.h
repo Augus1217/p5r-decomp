@@ -5,132 +5,138 @@
 #include "lib/nex/PRUDPEndPoint.h"
 
 namespace nn { namespace nex { 
-struct DataStorePreparePostParamV1
+class DataStorePreparePostParamV1
 {
+public:
     // layout unknown: no IDB struct
     DataStorePreparePostParamV1();
 };
 } }
 
 namespace nn { namespace nex { 
-struct JobDataStoreGetRating
+/// Size 0x1E0.
+class JobDataStoreGetRating
 {
-    s64 m_unk0;
-    u8 m_unk8[152];
-    s32 m_unka0;
-    u8 m_unka4[4];
-    s64 m_unka8;
-    s64 m_unkb0;
-    s64 m_unkb8;
-    s64 m_unkc0;
-    s64 m_unkc8;
-    s64 m_unkd0;
-    u8 m_unkd8[8];
-    s64 m_unke0;
-    s64 m_unke8;
-    s64 m_unkf0;
-    s64 m_unkf8;
-    s64 m_unk100;
-    u8 m_unk108[8];
-    u8 m_unk110;
-    u8 m_unk111[199];
-    s64 m_unk1d8;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[152]; ///< 0x8
+    s32 m_resultCode; ///< 0xA0
+    u8 m_unka4[4]; ///< 0xA4
+    s64 m_pParam; ///< 0xA8
+    s64 m_pBegin; ///< 0xB0
+    s64 m_pEnd; ///< 0xB8
+    s64 m_pCapacity; ///< 0xC0
+    s64 m_pItems; ///< 0xC8
+    s64 m_pItemsEnd; ///< 0xD0
+    u8 m_unkd8[8]; ///< 0xD8
+    s64 m_pCallback; ///< 0xE0
+    s64 m_pContext; ///< 0xE8
+    s64 m_pTargets; ///< 0xF0
+    s64 m_pResults; ///< 0xF8
+    s64 m_pResultsEnd; ///< 0x100
+    u8 m_unk108[8]; ///< 0x108
+    u8 m_isComplete; ///< 0x110
+    u8 m_unk111[199]; ///< 0x111
+    s64 m_pCallbackData; ///< 0x1D8
+
     ~JobDataStoreGetRating();
     s64 Destroy();
-    nn_nex_qResult Initialize(unsigned int a0, nn_nex_DataStoreLogicServerClientInterface*a1, unsigned long const&a2, nn::nex::qMap<signed char, nn_nex_DataStoreRatingInfo>*a3, unsigned long a4);
-    nn_nex_qResult Initialize(unsigned int a0, nn_nex_DataStoreLogicServerClientInterface*a1, nn::nex::qVector<unsigned long> const&a2, nn::nex::qVector<nn::nex::qMap<signed char, nn_nex_DataStoreRatingInfo> >*a3, nn::nex::qVector<nn_nex_qResult>*a4);
-    void Complete(int*a0);
+    nn::nex::qResult Initialize(unsigned int a0, nn::nex::DataStoreLogicServerClientInterface *a1, unsigned long const&a2, nn::nex::qMap<signed char, nn::nex::DataStoreRatingInfo>*a3, unsigned long a4);
+    nn::nex::qResult Initialize(unsigned int a0, nn::nex::DataStoreLogicServerClientInterface *a1, nn::nex::qVector<unsigned long> const&a2, nn::nex::qVector<nn::nex::qMap<signed char, nn::nex::DataStoreRatingInfo> >*a3, nn::nex::qVector<nn::nex::qResult>*a4);
+    void Complete(int *a0);
     void ProcessRatingResult();
 };
 } }
-SIZE_ASSERT(nn_nex_JobDataStoreGetRating, 480);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk100, 256);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk108, 264);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk110, 272);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk111, 273);
-OFFSET_ASSERT(nn_nex_JobDataStoreGetRating, m_unk1d8, 472);
+SIZE_ASSERT(nn::nex::JobDataStoreGetRating, 480);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_resultCode, 160);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pParam, 168);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pBegin, 176);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pEnd, 184);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pCapacity, 192);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pItems, 200);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pItemsEnd, 208);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unkd8, 216);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pCallback, 224);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pContext, 232);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pTargets, 240);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pResults, 248);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pResultsEnd, 256);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unk108, 264);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_isComplete, 272);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_unk111, 273);
+OFFSET_ASSERT(nn::nex::JobDataStoreGetRating, m_pCallbackData, 472);
 
 namespace nn { namespace nex { 
+/// Size 0x3A8.
 struct JobDataStorePostObject
 {
-    s64 m_unk0;
-    u8 m_unk8[152];
-    s32 m_unka0;
-    u8 m_unka4[4];
-    s64 m_unka8;
-    s64 m_unkb0;
-    u8 m_unkb8;
-    u8 m_unkb9[7];
-    s64 m_unkc0;
-    s64 m_unkc8;
-    s64 m_unkd0;
-    s32 m_unkd8;
-    s32 m_unkdc;
-    s32 m_unke0;
-    u8 m_unke4[4];
-    s64 m_unke8;
-    s64 m_unkf0;
-    u8 m_unkf8[456];
-    s64 m_unk2c0;
-    u8 m_unk2c8[128];
-    s64 m_unk348;
-    s64 m_unk350;
-    u8 m_unk358[24];
-    s64 m_unk370;
-    s64 m_unk378;
-    u8 m_unk380[32];
-    s64 m_unk3a0;
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[152]; ///< 0x8
+    s32 m_mode; ///< 0xA0
+    u8 m_unka4[4]; ///< 0xA4
+    s64 m_pParam; ///< 0xA8
+    s64 m_pSource; ///< 0xB0
+    u8 m_isEnabled; ///< 0xB8
+    u8 m_unkb9[7]; ///< 0xB9
+    s64 m_dataSize; ///< 0xC0
+    s64 m_pData; ///< 0xC8
+    s64 m_ownerId; ///< 0xD0
+    s32 m_slot; ///< 0xD8
+    s32 m_priority; ///< 0xDC
+    s32 m_ownerType; ///< 0xE0
+    u8 m_unke4[4]; ///< 0xE4
+    s64 m_pName; ///< 0xE8
+    s64 m_pExtraData; ///< 0xF0
+    u8 m_unkf8[456]; ///< 0xF8
+    s64 m_pTags; ///< 0x2C0
+    u8 m_unk2c8[128]; ///< 0x2C8
+    s64 m_pBuffer; ///< 0x348
+    s64 m_pDataEnd; ///< 0x350
+    u8 m_unk358[24]; ///< 0x358
+    s64 m_pCursor; ///< 0x370
+    s64 m_pCursorEnd; ///< 0x378
+    u8 m_unk380[32]; ///< 0x380
+    s64 m_pOwner; ///< 0x3A0
 };
 } }
-SIZE_ASSERT(nn_nex_JobDataStorePostObject, 936);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkb9, 185);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkdc, 220);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unke4, 228);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk2c0, 704);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk2c8, 712);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk348, 840);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk350, 848);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk358, 856);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk370, 880);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk378, 888);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk380, 896);
-OFFSET_ASSERT(nn_nex_JobDataStorePostObject, m_unk3a0, 928);
+SIZE_ASSERT(nn::nex::JobDataStorePostObject, 936);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_mode, 160);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pParam, 168);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pSource, 176);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_isEnabled, 184);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unkb9, 185);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_dataSize, 192);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pData, 200);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_ownerId, 208);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_slot, 216);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_priority, 220);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_ownerType, 224);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unke4, 228);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pName, 232);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pExtraData, 240);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unkf8, 248);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pTags, 704);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk2c8, 712);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pBuffer, 840);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pDataEnd, 848);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk358, 856);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pCursor, 880);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pCursorEnd, 888);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_unk380, 896);
+OFFSET_ASSERT(nn::nex::JobDataStorePostObject, m_pOwner, 928);
 
 namespace nn { namespace nex { 
-struct JobDataStorePostObjectV0
+class JobDataStorePostObjectV0
 {
+public:
     // layout unknown: no IDB struct
-    void Complete(long*a0);
+    void Complete(long *a0);
     s64 Destroy();
 };
 } }

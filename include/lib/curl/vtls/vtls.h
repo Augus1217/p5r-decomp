@@ -18,6 +18,7 @@ s64 Curl_sslCheckVersionParams(Curl_easy *a1);
 s32 Curl_ssl_connect_nonblocking(connectdata *a0, s32 a1, bool *a2);
 void Curl_ssl_kill_session(curl_ssl_session *a0);
 void Curl_ssl_close_all(Curl_easy *a0);
+s64 curlReturnZero(void);
 void Curl_ssl_close(connectdata *a0, s32 a1);
 curl_slist *Curl_ssl_engines_list(Curl_easy *a0);
 s32 Curl_ssl_initsessions(Curl_easy *a0, u64 a1);

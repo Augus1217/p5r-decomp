@@ -4,12 +4,15 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _Proto_NotificationProtocolServer
+/// Size 0x8.
+class _Proto_NotificationProtocolServer
 {
-    s64 m_unk0;
-    static s64 DispatchProtocolMessage(nn_nex_Message*a0, nn_nex_Message*a1, bool*a2, nn_nex_EndPoint*a3);
-    static s64 ProtoStub_ProcessNotificationEvent(nn_nex_Message*a0, nn_nex_Message*a1, nn_nex__Proto_NotificationProtocolServer*a2);
+public:
+    s64 m_pVtbl; ///< 0x0
+
+    static s64 DispatchProtocolMessage(nn::nex::Message *a0, nn::nex::Message *a1, bool *a2, nn::nex::EndPoint *a3);
+    static s64 ProtoStub_ProcessNotificationEvent(nn::nex::Message *a0, nn::nex::Message *a1, nn::nex::_Proto_NotificationProtocolServer *a2);
 };
 } }
-SIZE_ASSERT(nn_nex__Proto_NotificationProtocolServer, 8);
-OFFSET_ASSERT(nn_nex__Proto_NotificationProtocolServer, m_unk0, 0);
+SIZE_ASSERT(nn::nex::_Proto_NotificationProtocolServer, 8);
+OFFSET_ASSERT(nn::nex::_Proto_NotificationProtocolServer, m_pVtbl, 0);

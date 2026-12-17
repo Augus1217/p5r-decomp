@@ -3,101 +3,116 @@
 #include "types.h"
 #include "forward.h"
 
-struct appKeyHelpWork_tag
+/// Size 0x28.
+typedef struct appKeyHelpWork_tag
 {
-    u8 unk0[4];
-    u8 isVisible;
-    u8 unk5[3];
-    s64 pTask;
-    u8 isEnabled;
-    u8 unk11[11];
-    s32 mode;
-    s16 layout;
-    u8 state;
-    u8 unk23[1];
-    s32 numLines;
-};
-SIZE_ASSERT(appKeyHelpWork_tag, 40);
-OFFSET_ASSERT(appKeyHelpWork_tag, unk0, 0);
-OFFSET_ASSERT(appKeyHelpWork_tag, isVisible, 4);
-OFFSET_ASSERT(appKeyHelpWork_tag, unk5, 5);
-OFFSET_ASSERT(appKeyHelpWork_tag, pTask, 8);
-OFFSET_ASSERT(appKeyHelpWork_tag, isEnabled, 16);
-OFFSET_ASSERT(appKeyHelpWork_tag, unk11, 17);
-OFFSET_ASSERT(appKeyHelpWork_tag, mode, 28);
-OFFSET_ASSERT(appKeyHelpWork_tag, layout, 32);
-OFFSET_ASSERT(appKeyHelpWork_tag, state, 34);
-OFFSET_ASSERT(appKeyHelpWork_tag, unk23, 35);
-OFFSET_ASSERT(appKeyHelpWork_tag, numLines, 36);
+    u8 unk0[1]; ///< 0x0
+    s8 isActive; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    u8 isVisible; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    s64 pTask; ///< 0x8
+    u8 isEnabled; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    f32 posX; ///< 0x14
+    f32 posY; ///< 0x18
+    s32 mode; ///< 0x1C
+    s16 layout; ///< 0x20
+    u8 state; ///< 0x22
+    u8 unk23[1]; ///< 0x23
+    s32 numLines; ///< 0x24
+} appKeyHelpWork_t;
+SIZE_ASSERT(appKeyHelpWork_t, 40);
+OFFSET_ASSERT(appKeyHelpWork_t, unk0, 0);
+OFFSET_ASSERT(appKeyHelpWork_t, isActive, 1);
+OFFSET_ASSERT(appKeyHelpWork_t, unk2, 2);
+OFFSET_ASSERT(appKeyHelpWork_t, isVisible, 4);
+OFFSET_ASSERT(appKeyHelpWork_t, unk5, 5);
+OFFSET_ASSERT(appKeyHelpWork_t, pTask, 8);
+OFFSET_ASSERT(appKeyHelpWork_t, isEnabled, 16);
+OFFSET_ASSERT(appKeyHelpWork_t, unk11, 17);
+OFFSET_ASSERT(appKeyHelpWork_t, posX, 20);
+OFFSET_ASSERT(appKeyHelpWork_t, posY, 24);
+OFFSET_ASSERT(appKeyHelpWork_t, mode, 28);
+OFFSET_ASSERT(appKeyHelpWork_t, layout, 32);
+OFFSET_ASSERT(appKeyHelpWork_t, state, 34);
+OFFSET_ASSERT(appKeyHelpWork_t, unk23, 35);
+OFFSET_ASSERT(appKeyHelpWork_t, numLines, 36);
 
-struct evtSaveTaskDoneFlag_tag
+/// Size 0x28.
+typedef struct evtSaveTaskDoneFlag_tag
 {
-    u8 unk0[34];
-    u8 doneFlag;
-    u8 unk23[5];
-};
-SIZE_ASSERT(evtSaveTaskDoneFlag_tag, 40);
-OFFSET_ASSERT(evtSaveTaskDoneFlag_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveTaskDoneFlag_tag, doneFlag, 34);
-OFFSET_ASSERT(evtSaveTaskDoneFlag_tag, unk23, 35);
+    u8 unk0[34]; ///< 0x0
+    u8 doneFlag; ///< 0x22
+    u8 unk23[5]; ///< 0x23
+} evtSaveTaskDoneFlag;
+SIZE_ASSERT(evtSaveTaskDoneFlag, 40);
+OFFSET_ASSERT(evtSaveTaskDoneFlag, unk0, 0);
+OFFSET_ASSERT(evtSaveTaskDoneFlag, doneFlag, 34);
+OFFSET_ASSERT(evtSaveTaskDoneFlag, unk23, 35);
 
-struct evtSaveTaskWaitFlag_tag
+/// Size 0x28.
+typedef struct evtSaveTaskWaitFlag_tag
 {
-    u8 unk0[33];
-    u8 waitFlag;
-    u8 unk22[6];
-};
-SIZE_ASSERT(evtSaveTaskWaitFlag_tag, 40);
-OFFSET_ASSERT(evtSaveTaskWaitFlag_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveTaskWaitFlag_tag, waitFlag, 33);
-OFFSET_ASSERT(evtSaveTaskWaitFlag_tag, unk22, 34);
+    u8 unk0[33]; ///< 0x0
+    u8 waitFlag; ///< 0x21
+    u8 unk22[6]; ///< 0x22
+} evtSaveTaskWaitFlag;
+SIZE_ASSERT(evtSaveTaskWaitFlag, 40);
+OFFSET_ASSERT(evtSaveTaskWaitFlag, unk0, 0);
+OFFSET_ASSERT(evtSaveTaskWaitFlag, waitFlag, 33);
+OFFSET_ASSERT(evtSaveTaskWaitFlag, unk22, 34);
 
-struct fldCrowdUnitPartList_tag
+/// Size 0x18.
+typedef struct fldCrowdUnitPartList_tag
 {
-    u8 unk0[16];
-    u8 isEnabled;
-    u8 unk11[7];
-};
-SIZE_ASSERT(fldCrowdUnitPartList_tag, 24);
-OFFSET_ASSERT(fldCrowdUnitPartList_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitPartList_tag, isEnabled, 16);
-OFFSET_ASSERT(fldCrowdUnitPartList_tag, unk11, 17);
+    s8 partId; ///< 0x0
+    u8 unk1[15]; ///< 0x1
+    u8 isEnabled; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+} fldCrowdUnitPartList;
+SIZE_ASSERT(fldCrowdUnitPartList, 24);
+OFFSET_ASSERT(fldCrowdUnitPartList, partId, 0);
+OFFSET_ASSERT(fldCrowdUnitPartList, unk1, 1);
+OFFSET_ASSERT(fldCrowdUnitPartList, isEnabled, 16);
+OFFSET_ASSERT(fldCrowdUnitPartList, unk11, 17);
 
-struct fldCrowdUnitPartPos_tag
+/// Size 0x20.
+typedef struct fldCrowdUnitPartPos_tag
 {
-    u8 unk0[20];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-};
-SIZE_ASSERT(fldCrowdUnitPartPos_tag, 32);
-OFFSET_ASSERT(fldCrowdUnitPartPos_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitPartPos_tag, posX, 20);
-OFFSET_ASSERT(fldCrowdUnitPartPos_tag, posY, 24);
-OFFSET_ASSERT(fldCrowdUnitPartPos_tag, posZ, 28);
+    u8 unk0[20]; ///< 0x0
+    s32 posX; ///< 0x14
+    s32 posY; ///< 0x18
+    s32 posZ; ///< 0x1C
+} fldCrowdUnitPartPos;
+SIZE_ASSERT(fldCrowdUnitPartPos, 32);
+OFFSET_ASSERT(fldCrowdUnitPartPos, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitPartPos, posX, 20);
+OFFSET_ASSERT(fldCrowdUnitPartPos, posY, 24);
+OFFSET_ASSERT(fldCrowdUnitPartPos, posZ, 28);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 appResrcSysGetWork(void);
-void appKeyHelpWorkInit(appKeyHelpWork_tag *a0);
+void appKeyHelpWorkInit(appKeyHelpWork_t *a0);
 void appStubNopArg(s64 a0);
 void appBoolSet(u8 *a0, char a1);
 s64 appBoolGet(u8 *a1);
-void appKeyHelpSetEnable(appKeyHelpWork_tag *a0, char a1);
+void appKeyHelpSetEnable(appKeyHelpWork_t *a0, char a1);
 s64 appResrcSysGetBindFlag(void);
 s64 appResrcSysGetCheckFlag(void);
 s64 appResrcSysGetMovieFlag(void);
 s64 appResrcSysGetVoiceLanguage(void);
 s64 appResrcSysGetBlockValue(void);
-void appKeyHelpSetActive(appKeyHelpWork_tag *a0, char a1);
-s64 fldResrcGetUnk10(fldCrowdUnitPartList_tag *a0);
-void appParamSet(appKeyHelpWork_tag *a0, s32 a1, f32 a2, f32 a3);
-void fldResrcGetCoord(fldCrowdUnitPartPos_tag *a0, u32 *a1, u32 *a2, u32 *a3);
+void appKeyHelpSetActive(appKeyHelpWork_t *a0, char a1);
+s64 fldResrcGetUnk10(fldCrowdUnitPartList *a0);
+void appParamSet(appKeyHelpWork_t *a0, s32 a1, f32 a2, f32 a3);
+void fldResrcGetCoord(fldCrowdUnitPartPos *a0, u32 *a1, u32 *a2, u32 *a3);
 s64 appResrcIsLoading(void);
-void evtArg0SetWaitFlag(evtSaveTaskWaitFlag_tag *a0, char a1);
+void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *a0, char a1);
 s64 appResrcIsFlagAOn(void);
-void evtArg0SetDoneFlag(evtSaveTaskDoneFlag_tag *a0, char a1);
+void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *a0, char a1);
 s64 appResrcIsFlagBOn(void);
 #ifdef __cplusplus
 }

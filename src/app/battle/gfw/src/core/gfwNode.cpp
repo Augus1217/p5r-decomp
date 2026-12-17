@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/gfw/src/core/gfwNode.h"
 
-INCLUDE_ASM(_ZN3gfw4Node22EvaluateWorldTransformEv_0); // void _ZN3gfw4Node22EvaluateWorldTransformEv_0(gfwEffectNode_tag *)
+INCLUDE_ASM(_ZN3gfw4Node22EvaluateWorldTransformEv_0); // void _ZN3gfw4Node22EvaluateWorldTransformEv_0(gfwEffectNode *)
 INCLUDE_ASM(_ZN3gfw4Node8FinalizeEv); // void gfw::Node::Finalize(gfw::Node *this)
 INCLUDE_ASM(_ZN3gfw4Node11AttachChildERS0_); // void gfw::Node::AttachChild(gfw::Node *this, gfw::Node *node)
 INCLUDE_ASM(_ZN3gfw4Node11DetachChildERS0_); // void gfw::Node::DetachChild(gfw::Node *node)

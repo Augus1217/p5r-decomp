@@ -4,15 +4,18 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexNatServerAddressResolveJob
+/// Size 0x60.
+class NexNatServerAddressResolveJob
 {
-    u8 m_unk0[88];
-    s64 m_unk58;
-    ~NexNatServerAddressResolveJob();
-    s64 CancelCleanup();
+public:
+    u8 m_unk0[88]; ///< 0x0
+    s64 m_pAsyncContext; ///< 0x58
+
     NexNatServerAddressResolveJob();
-    nn_pia_Result Startup(nn_pia_common_AsyncContext*a0);
+    ~NexNatServerAddressResolveJob();
+    nn::pia::Result Startup(nn::pia::common::AsyncContext *a0);
     s64 StepResolveNatServerAddress();
+    s64 CancelCleanup();
     s64 StepCheckMonitoring();
     s64 StepRequestRelayServerSetting();
     s64 StepWaitRequestRelayServerSetting();
@@ -20,10 +23,10 @@ struct NexNatServerAddressResolveJob
     s64 SignalResult();
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NexNatServerAddressResolveJob, 96);
-OFFSET_ASSERT(nn_pia_nex_NexNatServerAddressResolveJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NexNatServerAddressResolveJob, m_unk58, 88);
+SIZE_ASSERT(nn::pia::nex::NexNatServerAddressResolveJob, 96);
+OFFSET_ASSERT(nn::pia::nex::NexNatServerAddressResolveJob, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::nex::NexNatServerAddressResolveJob, m_pAsyncContext, 88);
 
 extern "C" {
-void j__ZN2nn3pia4mesh11JoinMeshJobD1Ev(nn_pia_mesh_JoinMeshJob *a0);
+void j__ZN2nn3pia4mesh11JoinMeshJobD1Ev(nn::pia::mesh::JoinMeshJob *a0);
 }

@@ -4,17 +4,20 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct NonReentrantableForcedCriticalSection
+/// Size 0x10.
+class NonReentrantableForcedCriticalSection
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    ~NonReentrantableForcedCriticalSection();
+public:
+    s64 m_pVtable; ///< 0x0
+    s64 m_pMutex; ///< 0x8
+
     static s64 IsReentrant();
-    s64 IsReentrantable() const;
     static s64 IsForced();
     static void Reset();
+    ~NonReentrantableForcedCriticalSection();
+    s64 IsReentrantable() const;
 };
 } }
-SIZE_ASSERT(nn_nex_NonReentrantableForcedCriticalSection, 16);
-OFFSET_ASSERT(nn_nex_NonReentrantableForcedCriticalSection, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_NonReentrantableForcedCriticalSection, m_unk8, 8);
+SIZE_ASSERT(nn::nex::NonReentrantableForcedCriticalSection, 16);
+OFFSET_ASSERT(nn::nex::NonReentrantableForcedCriticalSection, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::NonReentrantableForcedCriticalSection, m_pMutex, 8);

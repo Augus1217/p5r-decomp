@@ -3,72 +3,56 @@
 #include "types.h"
 #include "forward.h"
 
-struct btCompoundLeafCallback
+class btCompoundLeafCallback
 {
+public:
     // layout unknown: no IDB struct
     ~btCompoundLeafCallback();
     s64 Process(btDbvtNode const*a0);
 };
 
-struct bulletSoftBodyNode_fields
+/// Size 0x28.
+class bulletSoftBodyNode
 {
-    s64 m_pShape;
-    u8 m_unk10[16];
-    s64 m_pDesc;
-};
-SIZE_ASSERT(bulletSoftBodyNode_fields, 32);
-OFFSET_ASSERT(bulletSoftBodyNode_fields, m_pShape, 0);
-OFFSET_ASSERT(bulletSoftBodyNode_fields, m_unk10, 8);
-OFFSET_ASSERT(bulletSoftBodyNode_fields, m_pDesc, 24);
+public:
+    s64 m_pShape; ///< 0x8
+    u8 m_unk10[16]; ///< 0x10
+    s64 m_pDesc; ///< 0x20
 
-struct bulletSoftBodyNode
-{
-    bulletSoftBodyNode_fields fields;
     virtual ~bulletSoftBodyNode();
+    virtual void Process();
+    virtual s64 processLeaf(s64 a0);
+    virtual s64 processNode();
+    virtual s64 Descent();
+    virtual s64 AllLeaves();
 };
 SIZE_ASSERT(bulletSoftBodyNode, 40);
-OFFSET_ASSERT(bulletSoftBodyNode, fields, 8);
+OFFSET_ASSERT(bulletSoftBodyNode, m_pShape, 8);
+OFFSET_ASSERT(bulletSoftBodyNode, m_unk10, 16);
+OFFSET_ASSERT(bulletSoftBodyNode, m_pDesc, 32);
 
-struct bulletSoftBodyNode_vtbl
+/// Size 0x30.
+typedef struct gameAabbExtents_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Process)(void);
-    s64(*vf3)(s64);
-    s64(*vf4)(void);
-    s64(*Descent)(void);
-    s64(*AllLeaves)(void);
-};
-SIZE_ASSERT(bulletSoftBodyNode_vtbl, 56);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, Process, 16);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, Descent, 40);
-OFFSET_ASSERT(bulletSoftBodyNode_vtbl, AllLeaves, 48);
-
-struct gameAabbExtents_tag
-{
-    f32 minX;
-    f32 minY;
-    f32 minZ;
-    u8 unkc[4];
-    f32 maxX;
-    f32 maxY;
-    f32 maxZ;
-    u8 unk1c[12];
-    s32 flags;
-    u8 unk2c[4];
-};
-SIZE_ASSERT(gameAabbExtents_tag, 48);
-OFFSET_ASSERT(gameAabbExtents_tag, minX, 0);
-OFFSET_ASSERT(gameAabbExtents_tag, minY, 4);
-OFFSET_ASSERT(gameAabbExtents_tag, minZ, 8);
-OFFSET_ASSERT(gameAabbExtents_tag, unkc, 12);
-OFFSET_ASSERT(gameAabbExtents_tag, maxX, 16);
-OFFSET_ASSERT(gameAabbExtents_tag, maxY, 20);
-OFFSET_ASSERT(gameAabbExtents_tag, maxZ, 24);
-OFFSET_ASSERT(gameAabbExtents_tag, unk1c, 28);
-OFFSET_ASSERT(gameAabbExtents_tag, flags, 40);
-OFFSET_ASSERT(gameAabbExtents_tag, unk2c, 44);
+    f32 minX; ///< 0x0
+    f32 minY; ///< 0x4
+    f32 minZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 maxX; ///< 0x10
+    f32 maxY; ///< 0x14
+    f32 maxZ; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    s32 flags; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+} gameAabbExtents;
+SIZE_ASSERT(gameAabbExtents, 48);
+OFFSET_ASSERT(gameAabbExtents, minX, 0);
+OFFSET_ASSERT(gameAabbExtents, minY, 4);
+OFFSET_ASSERT(gameAabbExtents, minZ, 8);
+OFFSET_ASSERT(gameAabbExtents, unkc, 12);
+OFFSET_ASSERT(gameAabbExtents, maxX, 16);
+OFFSET_ASSERT(gameAabbExtents, maxY, 20);
+OFFSET_ASSERT(gameAabbExtents, maxZ, 24);
+OFFSET_ASSERT(gameAabbExtents, unk1c, 28);
+OFFSET_ASSERT(gameAabbExtents, flags, 40);
+OFFSET_ASSERT(gameAabbExtents, unk2c, 44);

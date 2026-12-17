@@ -4,14 +4,17 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JobSignalCallContext
+/// Size 0x8.
+class JobSignalCallContext
 {
-    s32 m_unk0;
-    u8 m_unk4[4];
+public:
+    s32 m_state; ///< 0x0
+    s32 m_contextId; ///< 0x4
+
     ~JobSignalCallContext();
     s64 Execute();
 };
 } }
-SIZE_ASSERT(nn_nex_JobSignalCallContext, 8);
-OFFSET_ASSERT(nn_nex_JobSignalCallContext, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobSignalCallContext, m_unk4, 4);
+SIZE_ASSERT(nn::nex::JobSignalCallContext, 8);
+OFFSET_ASSERT(nn::nex::JobSignalCallContext, m_state, 0);
+OFFSET_ASSERT(nn::nex::JobSignalCallContext, m_contextId, 4);

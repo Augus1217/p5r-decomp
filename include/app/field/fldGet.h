@@ -3,35 +3,37 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldOverlayCapture_tag
+/// Size 0x3F0.
+typedef struct fldOverlayCapture_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-    u8 unk10[990];
-    u8 pad_3ee[2];
-};
-SIZE_ASSERT(fldOverlayCapture_tag, 1008);
-OFFSET_ASSERT(fldOverlayCapture_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayCapture_tag, pTexture, 8);
-OFFSET_ASSERT(fldOverlayCapture_tag, unk10, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+    u8 unk10[990]; ///< 0x10
+    u8 pad_3ee[2]; ///< 0x3EE
+} fldOverlayCapture;
+SIZE_ASSERT(fldOverlayCapture, 1008);
+OFFSET_ASSERT(fldOverlayCapture, unk0, 0);
+OFFSET_ASSERT(fldOverlayCapture, pTexture, 8);
+OFFSET_ASSERT(fldOverlayCapture, unk10, 16);
 
-struct fldOverlayTask_tag
+/// Size 0x3B8.
+typedef struct fldOverlayTask_tag
 {
-    u8 unk0[948];
-    f32 timer;
-};
-SIZE_ASSERT(fldOverlayTask_tag, 952);
-OFFSET_ASSERT(fldOverlayTask_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayTask_tag, timer, 948);
+    u8 unk0[948]; ///< 0x0
+    f32 timer; ///< 0x3B4
+} fldOverlayTask;
+SIZE_ASSERT(fldOverlayTask, 952);
+OFFSET_ASSERT(fldOverlayTask, unk0, 0);
+OFFSET_ASSERT(fldOverlayTask, timer, 948);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldGetOverlayTaskSize(void);
-void fldCaptureOverlayTexture(fldOverlayCapture_tag *a0, long double a1);
-u64 *fldAddOverlayDrawPacket(fldOverlayTask_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
-s64 fldDrawOverlay(s64 ctx, fldOverlay_tag *pOverlay);
-gfdTexture_tag *fldScrWipeRainLoad(gfdTexture_tag **pWipe, long double a1);
+void fldCaptureOverlayTexture(fldOverlayCapture *a0, long double a1);
+u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
+s64 fldDrawOverlay(s64 ctx, fldOverlay *pOverlay);
+gfdTexture *fldScrWipeRainLoad(gfdTexture **pWipe, long double a1);
 #ifdef __cplusplus
 }
 #endif

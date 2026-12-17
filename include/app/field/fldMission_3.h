@@ -3,259 +3,318 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlTweenValue_tag
+/// Size 0x20.
+typedef struct btlTweenValue_tag
 {
-    s32 active;
-    u8 unk4[24];
-    f32 value;
-};
-SIZE_ASSERT(btlTweenValue_tag, 32);
-OFFSET_ASSERT(btlTweenValue_tag, active, 0);
-OFFSET_ASSERT(btlTweenValue_tag, unk4, 4);
-OFFSET_ASSERT(btlTweenValue_tag, value, 28);
+    s32 active; ///< 0x0
+    u8 unk4[24]; ///< 0x4
+    f32 value; ///< 0x1C
+} btlTweenValue;
+SIZE_ASSERT(btlTweenValue, 32);
+OFFSET_ASSERT(btlTweenValue, active, 0);
+OFFSET_ASSERT(btlTweenValue, unk4, 4);
+OFFSET_ASSERT(btlTweenValue, value, 28);
 
-struct cmpFadeAnim_tag
+/// Size 0x40.
+typedef struct cmpFadeAnim_tag
 {
-    s64 dims;
-    u8 mode;
-    u8 unk9[3];
-    u8 pad_c[4];
-    s64 unkc;
-    u8 unk14[12];
-    s32 frameCount;
-    s32 frameIndex;
-    u8 pad_2c[4];
-    s64 pKeyTable;
-    s64 unk30;
-};
-SIZE_ASSERT(cmpFadeAnim_tag, 64);
-OFFSET_ASSERT(cmpFadeAnim_tag, dims, 0);
-OFFSET_ASSERT(cmpFadeAnim_tag, mode, 8);
-OFFSET_ASSERT(cmpFadeAnim_tag, unk9, 9);
-OFFSET_ASSERT(cmpFadeAnim_tag, unkc, 16);
-OFFSET_ASSERT(cmpFadeAnim_tag, unk14, 24);
-OFFSET_ASSERT(cmpFadeAnim_tag, frameCount, 36);
-OFFSET_ASSERT(cmpFadeAnim_tag, frameIndex, 40);
-OFFSET_ASSERT(cmpFadeAnim_tag, pKeyTable, 48);
-OFFSET_ASSERT(cmpFadeAnim_tag, unk30, 56);
+    s64 dims; ///< 0x0
+    u8 mode; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    u8 pad_c[4]; ///< 0xC
+    s64 unkc; ///< 0x10
+    u8 unk14[8]; ///< 0x18
+    s32 startFrame; ///< 0x20
+    s32 frameCount; ///< 0x24
+    s32 frameIndex; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+    s64 pKeyTable; ///< 0x30
+    s64 unk30; ///< 0x38
+} cmpFadeAnim;
+SIZE_ASSERT(cmpFadeAnim, 64);
+OFFSET_ASSERT(cmpFadeAnim, dims, 0);
+OFFSET_ASSERT(cmpFadeAnim, mode, 8);
+OFFSET_ASSERT(cmpFadeAnim, unk9, 9);
+OFFSET_ASSERT(cmpFadeAnim, unkc, 16);
+OFFSET_ASSERT(cmpFadeAnim, unk14, 24);
+OFFSET_ASSERT(cmpFadeAnim, startFrame, 32);
+OFFSET_ASSERT(cmpFadeAnim, frameCount, 36);
+OFFSET_ASSERT(cmpFadeAnim, frameIndex, 40);
+OFFSET_ASSERT(cmpFadeAnim, pKeyTable, 48);
+OFFSET_ASSERT(cmpFadeAnim, unk30, 56);
 
-struct cmpFadeKeyTable_tag
+/// Size 0x10.
+typedef struct cmpFadeKeyTable_tag
 {
-    u8 unk0[4];
-    s32 keyCount;
-    s64 pKeys;
-};
-SIZE_ASSERT(cmpFadeKeyTable_tag, 16);
-OFFSET_ASSERT(cmpFadeKeyTable_tag, unk0, 0);
-OFFSET_ASSERT(cmpFadeKeyTable_tag, keyCount, 4);
-OFFSET_ASSERT(cmpFadeKeyTable_tag, pKeys, 8);
+    u8 unk0[4]; ///< 0x0
+    s32 keyCount; ///< 0x4
+    s64 pKeys; ///< 0x8
+} cmpFadeKeyTable;
+SIZE_ASSERT(cmpFadeKeyTable, 16);
+OFFSET_ASSERT(cmpFadeKeyTable, unk0, 0);
+OFFSET_ASSERT(cmpFadeKeyTable, keyCount, 4);
+OFFSET_ASSERT(cmpFadeKeyTable, pKeys, 8);
 
-struct fldFadeParam_tag
+/// Size 0x10.
+typedef struct fldFadeParam_tag
 {
-    s32 enable;
-    s32 count;
-    s64 pParam;
-};
-SIZE_ASSERT(fldFadeParam_tag, 16);
-OFFSET_ASSERT(fldFadeParam_tag, enable, 0);
-OFFSET_ASSERT(fldFadeParam_tag, count, 4);
-OFFSET_ASSERT(fldFadeParam_tag, pParam, 8);
+    s32 enable; ///< 0x0
+    s32 count; ///< 0x4
+    s64 pParam; ///< 0x8
+} fldFadeParam;
+SIZE_ASSERT(fldFadeParam, 16);
+OFFSET_ASSERT(fldFadeParam, enable, 0);
+OFFSET_ASSERT(fldFadeParam, count, 4);
+OFFSET_ASSERT(fldFadeParam, pParam, 8);
 
-struct fldFadeTarget_tag
+/// Size 0x10.
+typedef struct fldFadeTarget_tag
 {
-    s32 tableType;
-    s32 tableKey;
-    u8 unk8[8];
-};
-SIZE_ASSERT(fldFadeTarget_tag, 16);
-OFFSET_ASSERT(fldFadeTarget_tag, tableType, 0);
-OFFSET_ASSERT(fldFadeTarget_tag, tableKey, 4);
-OFFSET_ASSERT(fldFadeTarget_tag, unk8, 8);
+    s32 tableType; ///< 0x0
+    s32 tableKey; ///< 0x4
+    f32 fadeValue; ///< 0x8
+    f32 fadeTarget; ///< 0xC
+} fldFadeTarget;
+SIZE_ASSERT(fldFadeTarget, 16);
+OFFSET_ASSERT(fldFadeTarget, tableType, 0);
+OFFSET_ASSERT(fldFadeTarget, tableKey, 4);
+OFFSET_ASSERT(fldFadeTarget, fadeValue, 8);
+OFFSET_ASSERT(fldFadeTarget, fadeTarget, 12);
 
-struct fldMissionAcceFade_tag
+/// Size 0x38.
+typedef struct fldMissionAcceFade_tag
 {
-    u8 unk0[8];
-    u8 enabled;
-    u8 unk9[23];
-    s32 level;
-    u8 unk24[12];
-    s64 order;
-};
-SIZE_ASSERT(fldMissionAcceFade_tag, 56);
-OFFSET_ASSERT(fldMissionAcceFade_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionAcceFade_tag, enabled, 8);
-OFFSET_ASSERT(fldMissionAcceFade_tag, unk9, 9);
-OFFSET_ASSERT(fldMissionAcceFade_tag, level, 32);
-OFFSET_ASSERT(fldMissionAcceFade_tag, unk24, 36);
-OFFSET_ASSERT(fldMissionAcceFade_tag, order, 48);
+    s64 phase; ///< 0x0
+    u8 enabled; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    f32 fadeTime; ///< 0xC
+    s32 fadeState; ///< 0x10
+    u8 unk14[12]; ///< 0x14
+    s32 level; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s64 order; ///< 0x30
+} fldMissionAcceFade;
+SIZE_ASSERT(fldMissionAcceFade, 56);
+OFFSET_ASSERT(fldMissionAcceFade, phase, 0);
+OFFSET_ASSERT(fldMissionAcceFade, enabled, 8);
+OFFSET_ASSERT(fldMissionAcceFade, unk9, 9);
+OFFSET_ASSERT(fldMissionAcceFade, fadeTime, 12);
+OFFSET_ASSERT(fldMissionAcceFade, fadeState, 16);
+OFFSET_ASSERT(fldMissionAcceFade, unk14, 20);
+OFFSET_ASSERT(fldMissionAcceFade, level, 32);
+OFFSET_ASSERT(fldMissionAcceFade, unk24, 36);
+OFFSET_ASSERT(fldMissionAcceFade, order, 48);
 
-struct fldMissionAcceOrder_tag
+/// Size 0x10.
+typedef struct fldMissionAcceOrder_tag
 {
-    u8 unk0[4];
-    s32 keyIndex;
-    s64 pKeys;
-};
-SIZE_ASSERT(fldMissionAcceOrder_tag, 16);
-OFFSET_ASSERT(fldMissionAcceOrder_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionAcceOrder_tag, keyIndex, 4);
-OFFSET_ASSERT(fldMissionAcceOrder_tag, pKeys, 8);
+    u8 unk0[4]; ///< 0x0
+    s32 keyIndex; ///< 0x4
+    s64 pKeys; ///< 0x8
+} fldMissionAcceOrder;
+SIZE_ASSERT(fldMissionAcceOrder, 16);
+OFFSET_ASSERT(fldMissionAcceOrder, unk0, 0);
+OFFSET_ASSERT(fldMissionAcceOrder, keyIndex, 4);
+OFFSET_ASSERT(fldMissionAcceOrder, pKeys, 8);
 
-struct fldMissionAcceSlide_tag
+/// Size 0x38.
+typedef struct fldMissionAcceSlide_tag
 {
-    s32 mode;
-    s32 phase;
-    u8 unk8[4];
-    f32 duration;
-    f32 timer;
-    u8 unk14[12];
-    f32 slidePos;
-    u8 unk24[12];
-    s64 pOrder;
-};
-SIZE_ASSERT(fldMissionAcceSlide_tag, 56);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, mode, 0);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, phase, 4);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, unk8, 8);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, duration, 12);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, timer, 16);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, unk14, 20);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, slidePos, 32);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, unk24, 36);
-OFFSET_ASSERT(fldMissionAcceSlide_tag, pOrder, 48);
+    s32 mode; ///< 0x0
+    s32 phase; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 duration; ///< 0xC
+    f32 timer; ///< 0x10
+    u8 unk14[12]; ///< 0x14
+    f32 slidePos; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s64 pOrder; ///< 0x30
+} fldMissionAcceSlide;
+SIZE_ASSERT(fldMissionAcceSlide, 56);
+OFFSET_ASSERT(fldMissionAcceSlide, mode, 0);
+OFFSET_ASSERT(fldMissionAcceSlide, phase, 4);
+OFFSET_ASSERT(fldMissionAcceSlide, unk8, 8);
+OFFSET_ASSERT(fldMissionAcceSlide, duration, 12);
+OFFSET_ASSERT(fldMissionAcceSlide, timer, 16);
+OFFSET_ASSERT(fldMissionAcceSlide, unk14, 20);
+OFFSET_ASSERT(fldMissionAcceSlide, slidePos, 32);
+OFFSET_ASSERT(fldMissionAcceSlide, unk24, 36);
+OFFSET_ASSERT(fldMissionAcceSlide, pOrder, 48);
 
-struct fldMissionAcceTween_tag
+/// Size 0x90.
+typedef struct fldMissionAcceTween_tag
 {
-    s32 state;
-    u8 unk4[4];
-    s32 phase;
-    u8 unkc[1];
-    u8 isActive;
-    u8 unke[6];
-    f32 tweenTime;
-    u8 unk18[44];
-    s32 keyBase;
-    s32 keyCFirst;
-    s32 keyFirst;
-    s32 keyCSecond;
-    s32 keySecond;
-    s32 keyCThird;
-    s32 keyThird;
-    s32 keyCFourth;
-    s32 keyFourth;
-    s32 keyCFifth;
-    s32 keyFifth;
-    s32 keyCSixth;
-    s32 keySixth;
-    s32 keySeventh;
-    u8 unk7c[4];
-    s32 keyPos;
-    s32 keyIndex;
-    s64 pKeys;
-};
-SIZE_ASSERT(fldMissionAcceTween_tag, 144);
-OFFSET_ASSERT(fldMissionAcceTween_tag, state, 0);
-OFFSET_ASSERT(fldMissionAcceTween_tag, unk4, 4);
-OFFSET_ASSERT(fldMissionAcceTween_tag, phase, 8);
-OFFSET_ASSERT(fldMissionAcceTween_tag, unkc, 12);
-OFFSET_ASSERT(fldMissionAcceTween_tag, isActive, 13);
-OFFSET_ASSERT(fldMissionAcceTween_tag, unke, 14);
-OFFSET_ASSERT(fldMissionAcceTween_tag, tweenTime, 20);
-OFFSET_ASSERT(fldMissionAcceTween_tag, unk18, 24);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyBase, 68);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCFirst, 72);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyFirst, 76);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCSecond, 80);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keySecond, 84);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCThird, 88);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyThird, 92);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCFourth, 96);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyFourth, 100);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCFifth, 104);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyFifth, 108);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyCSixth, 112);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keySixth, 116);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keySeventh, 120);
-OFFSET_ASSERT(fldMissionAcceTween_tag, unk7c, 124);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyPos, 128);
-OFFSET_ASSERT(fldMissionAcceTween_tag, keyIndex, 132);
-OFFSET_ASSERT(fldMissionAcceTween_tag, pKeys, 136);
+    s32 state; ///< 0x0
+    s32 stepNo; ///< 0x4
+    s32 phase; ///< 0x8
+    s8 isReversed; ///< 0xC
+    u8 isActive; ///< 0xD
+    u8 unke[2]; ///< 0xE
+    f32 tweenDur; ///< 0x10
+    f32 tweenTime; ///< 0x14
+    f32 tweenElapsed; ///< 0x18
+    f32 easeT; ///< 0x1C
+    f32 startX; ///< 0x20
+    f32 endX; ///< 0x24
+    f32 curX; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 startY; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 endY; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 curY; ///< 0x40
+    s32 keyBase; ///< 0x44
+    s32 keyCFirst; ///< 0x48
+    s32 keyFirst; ///< 0x4C
+    s32 keyCSecond; ///< 0x50
+    s32 keySecond; ///< 0x54
+    s32 keyCThird; ///< 0x58
+    s32 keyThird; ///< 0x5C
+    s32 keyCFourth; ///< 0x60
+    s32 keyFourth; ///< 0x64
+    s32 keyCFifth; ///< 0x68
+    s32 keyFifth; ///< 0x6C
+    s32 keyCSixth; ///< 0x70
+    s32 keySixth; ///< 0x74
+    s32 keySeventh; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+    s32 keyPos; ///< 0x80
+    s32 keyIndex; ///< 0x84
+    s64 pKeys; ///< 0x88
+} fldMissionAcceTween;
+SIZE_ASSERT(fldMissionAcceTween, 144);
+OFFSET_ASSERT(fldMissionAcceTween, state, 0);
+OFFSET_ASSERT(fldMissionAcceTween, stepNo, 4);
+OFFSET_ASSERT(fldMissionAcceTween, phase, 8);
+OFFSET_ASSERT(fldMissionAcceTween, isReversed, 12);
+OFFSET_ASSERT(fldMissionAcceTween, isActive, 13);
+OFFSET_ASSERT(fldMissionAcceTween, unke, 14);
+OFFSET_ASSERT(fldMissionAcceTween, tweenDur, 16);
+OFFSET_ASSERT(fldMissionAcceTween, tweenTime, 20);
+OFFSET_ASSERT(fldMissionAcceTween, tweenElapsed, 24);
+OFFSET_ASSERT(fldMissionAcceTween, easeT, 28);
+OFFSET_ASSERT(fldMissionAcceTween, startX, 32);
+OFFSET_ASSERT(fldMissionAcceTween, endX, 36);
+OFFSET_ASSERT(fldMissionAcceTween, curX, 40);
+OFFSET_ASSERT(fldMissionAcceTween, unk2c, 44);
+OFFSET_ASSERT(fldMissionAcceTween, startY, 48);
+OFFSET_ASSERT(fldMissionAcceTween, unk34, 52);
+OFFSET_ASSERT(fldMissionAcceTween, endY, 56);
+OFFSET_ASSERT(fldMissionAcceTween, unk3c, 60);
+OFFSET_ASSERT(fldMissionAcceTween, curY, 64);
+OFFSET_ASSERT(fldMissionAcceTween, keyBase, 68);
+OFFSET_ASSERT(fldMissionAcceTween, keyCFirst, 72);
+OFFSET_ASSERT(fldMissionAcceTween, keyFirst, 76);
+OFFSET_ASSERT(fldMissionAcceTween, keyCSecond, 80);
+OFFSET_ASSERT(fldMissionAcceTween, keySecond, 84);
+OFFSET_ASSERT(fldMissionAcceTween, keyCThird, 88);
+OFFSET_ASSERT(fldMissionAcceTween, keyThird, 92);
+OFFSET_ASSERT(fldMissionAcceTween, keyCFourth, 96);
+OFFSET_ASSERT(fldMissionAcceTween, keyFourth, 100);
+OFFSET_ASSERT(fldMissionAcceTween, keyCFifth, 104);
+OFFSET_ASSERT(fldMissionAcceTween, keyFifth, 108);
+OFFSET_ASSERT(fldMissionAcceTween, keyCSixth, 112);
+OFFSET_ASSERT(fldMissionAcceTween, keySixth, 116);
+OFFSET_ASSERT(fldMissionAcceTween, keySeventh, 120);
+OFFSET_ASSERT(fldMissionAcceTween, unk7c, 124);
+OFFSET_ASSERT(fldMissionAcceTween, keyPos, 128);
+OFFSET_ASSERT(fldMissionAcceTween, keyIndex, 132);
+OFFSET_ASSERT(fldMissionAcceTween, pKeys, 136);
 
-struct fldTweenRecord_tag
+/// Size 0x48.
+typedef struct fldTweenRecord_tag
 {
-    s32 state;
-    u8 unk4[8];
-    s16 count;
-    u8 unke[2];
-    s64 pNext;
-    s64 pPrev;
-    s64 pData;
-    u8 unk28[24];
-    s32 param;
-    u8 pad_44[4];
-};
-SIZE_ASSERT(fldTweenRecord_tag, 72);
-OFFSET_ASSERT(fldTweenRecord_tag, state, 0);
-OFFSET_ASSERT(fldTweenRecord_tag, unk4, 4);
-OFFSET_ASSERT(fldTweenRecord_tag, count, 12);
-OFFSET_ASSERT(fldTweenRecord_tag, unke, 14);
-OFFSET_ASSERT(fldTweenRecord_tag, pNext, 16);
-OFFSET_ASSERT(fldTweenRecord_tag, pPrev, 24);
-OFFSET_ASSERT(fldTweenRecord_tag, pData, 32);
-OFFSET_ASSERT(fldTweenRecord_tag, unk28, 40);
-OFFSET_ASSERT(fldTweenRecord_tag, param, 64);
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s32 isActive; ///< 0x8
+    s16 count; ///< 0xC
+    u8 unke[2]; ///< 0xE
+    s64 pNext; ///< 0x10
+    s64 pPrev; ///< 0x18
+    s64 pData; ///< 0x20
+    u8 unk28[4]; ///< 0x28
+    s32 valA; ///< 0x2C
+    s32 valB; ///< 0x30
+    s32 valC; ///< 0x34
+    s32 valD; ///< 0x38
+    s32 valE; ///< 0x3C
+    s32 param; ///< 0x40
+    u8 pad_44[4]; ///< 0x44
+} fldTweenRecord;
+SIZE_ASSERT(fldTweenRecord, 72);
+OFFSET_ASSERT(fldTweenRecord, state, 0);
+OFFSET_ASSERT(fldTweenRecord, unk4, 4);
+OFFSET_ASSERT(fldTweenRecord, isActive, 8);
+OFFSET_ASSERT(fldTweenRecord, count, 12);
+OFFSET_ASSERT(fldTweenRecord, unke, 14);
+OFFSET_ASSERT(fldTweenRecord, pNext, 16);
+OFFSET_ASSERT(fldTweenRecord, pPrev, 24);
+OFFSET_ASSERT(fldTweenRecord, pData, 32);
+OFFSET_ASSERT(fldTweenRecord, unk28, 40);
+OFFSET_ASSERT(fldTweenRecord, valA, 44);
+OFFSET_ASSERT(fldTweenRecord, valB, 48);
+OFFSET_ASSERT(fldTweenRecord, valC, 52);
+OFFSET_ASSERT(fldTweenRecord, valD, 56);
+OFFSET_ASSERT(fldTweenRecord, valE, 60);
+OFFSET_ASSERT(fldTweenRecord, param, 64);
 
-struct gameTweenValue_tag
+/// Size 0x50.
+typedef struct gameTweenValue_tag
 {
-    s32 kind;
-    u8 pad_4[4];
-    s64 flags;
-    s16 count;
-    u8 unke[2];
-    u8 pad_14[4];
-    s64 pTarget;
-    s64 valueXY;
-    u8 unk20[16];
-    s64 timeLeft;
-    s64 easeId;
-    s32 unk40;
-    u8 pad_4c[4];
-};
-SIZE_ASSERT(gameTweenValue_tag, 80);
-OFFSET_ASSERT(gameTweenValue_tag, kind, 0);
-OFFSET_ASSERT(gameTweenValue_tag, flags, 8);
-OFFSET_ASSERT(gameTweenValue_tag, count, 16);
-OFFSET_ASSERT(gameTweenValue_tag, unke, 18);
-OFFSET_ASSERT(gameTweenValue_tag, pTarget, 24);
-OFFSET_ASSERT(gameTweenValue_tag, valueXY, 32);
-OFFSET_ASSERT(gameTweenValue_tag, unk20, 40);
-OFFSET_ASSERT(gameTweenValue_tag, timeLeft, 56);
-OFFSET_ASSERT(gameTweenValue_tag, easeId, 64);
-OFFSET_ASSERT(gameTweenValue_tag, unk40, 72);
+    s32 kind; ///< 0x0
+    u8 pad_4[4]; ///< 0x4
+    s64 flags; ///< 0x8
+    s16 count; ///< 0x10
+    u8 unke[2]; ///< 0x12
+    u8 pad_14[4]; ///< 0x14
+    s64 pTarget; ///< 0x18
+    s64 valueXY; ///< 0x20
+    f32 value; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s64 pCallback; ///< 0x30
+    s64 timeLeft; ///< 0x38
+    s64 easeId; ///< 0x40
+    s32 unk40; ///< 0x48
+    u8 pad_4c[4]; ///< 0x4C
+} gameTweenValue;
+SIZE_ASSERT(gameTweenValue, 80);
+OFFSET_ASSERT(gameTweenValue, kind, 0);
+OFFSET_ASSERT(gameTweenValue, flags, 8);
+OFFSET_ASSERT(gameTweenValue, count, 16);
+OFFSET_ASSERT(gameTweenValue, unke, 18);
+OFFSET_ASSERT(gameTweenValue, pTarget, 24);
+OFFSET_ASSERT(gameTweenValue, valueXY, 32);
+OFFSET_ASSERT(gameTweenValue, value, 40);
+OFFSET_ASSERT(gameTweenValue, unk2c, 44);
+OFFSET_ASSERT(gameTweenValue, pCallback, 48);
+OFFSET_ASSERT(gameTweenValue, timeLeft, 56);
+OFFSET_ASSERT(gameTweenValue, easeId, 64);
+OFFSET_ASSERT(gameTweenValue, unk40, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldMissionAcceFadeInit(fldMissionAcceFade_tag *a0, fldMissionAcceOrder_tag *a1, s32 a2);
-void cmpFadeAnimInit(cmpFadeAnim_tag *a0, cmpFadeKeyTable_tag *a1, s32 a2);
-void fldMissionAcceFadeReset(fldMissionAcceFade_tag *a0, s32 a1);
-void fldMissionAcceSlideUpdate(fldMissionAcceSlide_tag *a0, f32 a1);
+void fldMissionAcceFadeInit(fldMissionAcceFade *a0, fldMissionAcceOrder *a1, s32 a2);
+void cmpFadeAnimInit(cmpFadeAnim *a0, cmpFadeKeyTable *a1, s32 a2);
+void fldMissionAcceFadeReset(fldMissionAcceFade *a0, s32 a1);
+void fldMissionAcceSlideUpdate(fldMissionAcceSlide *a0, f32 a1);
 s64 fldTimeToFrame30(f32 a1);
-void fldSplineKeySample(fldFadeParam_tag *a0, s32 a1, fldFadeTarget_tag *a2, char *a3);
-s64 fldMissionAcceFadeFindKey(fldMissionAcceFade_tag *a0, s32 a1, char *a2);
-s64 fldMissionAcceOrderFindKey(fldMissionAcceOrder_tag *a0, s32 a1, char *a2);
-bool fldMissionAcceSlideIsEnd(fldMissionAcceSlide_tag *a0);
-bool fldMissionAcceSlideIsStart(fldMissionAcceSlide_tag *a0);
-void fldTweenResetAll(fldMissionAcceTween_tag *a0);
-void royalAwardUpdate(gameTweenValue_tag *a0, f32 a1);
-void fldTweenRecordCopy(fldTweenRecord_tag *a0, u32 *a1);
-s64 cmpTweenInit(fldMissionAcceTween_tag *a0, s32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
-void fldMissionAcceTweenInit(fldMissionAcceTween_tag *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
-void btlMissionAcceTweenUpdate(fldMissionAcceTween_tag *a1, f32 a1_);
-void btlLerpVec2(btlPointF_tag *a1, btlPointF_tag *a1_, btlPointF_tag *a3, f32 a4);
+void fldSplineKeySample(fldFadeParam *a0, s32 a1, fldFadeTarget *a2, char *a3);
+s64 fldMissionAcceFadeFindKey(fldMissionAcceFade *a0, s32 a1, char *a2);
+s64 fldMissionAcceOrderFindKey(fldMissionAcceOrder *a0, s32 a1, char *a2);
+bool fldMissionAcceSlideIsEnd(fldMissionAcceSlide *a0);
+bool fldMissionAcceSlideIsStart(fldMissionAcceSlide *a0);
+void fldTweenResetAll(fldMissionAcceTween *a0);
+void royalAwardUpdate(gameTweenValue *a0, f32 a1);
+void fldTweenRecordCopy(fldTweenRecord *a0, u32 *a1);
+s64 cmpTweenInit(fldMissionAcceTween *a0, s32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
+void fldMissionAcceTweenInit(fldMissionAcceTween *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
+void btlMissionAcceTweenUpdate(fldMissionAcceTween *a1, f32 a1_);
+void btlLerpVec2(btlPointF *a1, btlPointF *a1_, btlPointF *a3, f32 a4);
 bool btlMenuIsStateSelect(s32 *a1);
 bool btlMenuIsStateConfirm(s32 *a1);
 bool btlMenuIsStateIdle(s32 *a1);
-f32 btlGetActiveValue(btlTweenValue_tag *a0);
+f32 btlGetActiveValue(btlTweenValue *a0);
 s64 btlWrapIndex(s64 a1, s64 a1_, s64 a3);
 f32 *fldTimeAccumulate(f32 *result, f32 delta);
 #ifdef __cplusplus

@@ -3,343 +3,356 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldEffectColor_tag
+/// Size 0x3C4.
+typedef struct fldEffectColor_tag
 {
-    u8 unk0[960];
-    s32 color;
-};
-SIZE_ASSERT(fldEffectColor_tag, 964);
-OFFSET_ASSERT(fldEffectColor_tag, unk0, 0);
-OFFSET_ASSERT(fldEffectColor_tag, color, 960);
+    u8 unk0[960]; ///< 0x0
+    s32 color; ///< 0x3C0
+} fldEffectColor;
+SIZE_ASSERT(fldEffectColor, 964);
+OFFSET_ASSERT(fldEffectColor, unk0, 0);
+OFFSET_ASSERT(fldEffectColor, color, 960);
 
-struct fldEffectLoop_tag
+/// Size 0x3EE.
+typedef struct fldEffectLoop_tag
 {
-    u8 unk0[1005];
-    u8 loopFlags;
-};
-SIZE_ASSERT(fldEffectLoop_tag, 1006);
-OFFSET_ASSERT(fldEffectLoop_tag, unk0, 0);
-OFFSET_ASSERT(fldEffectLoop_tag, loopFlags, 1005);
+    u8 unk0[1005]; ///< 0x0
+    u8 loopFlags; ///< 0x3ED
+} fldEffectLoop;
+SIZE_ASSERT(fldEffectLoop, 1006);
+OFFSET_ASSERT(fldEffectLoop, unk0, 0);
+OFFSET_ASSERT(fldEffectLoop, loopFlags, 1005);
 
-struct fldEffectNotState_tag
+/// Size 0x3ED.
+typedef struct fldEffectNotState_tag
 {
-    u8 unk0[1004];
-    u8 flags;
-};
-SIZE_ASSERT(fldEffectNotState_tag, 1005);
-OFFSET_ASSERT(fldEffectNotState_tag, unk0, 0);
-OFFSET_ASSERT(fldEffectNotState_tag, flags, 1004);
+    u8 unk0[1004]; ///< 0x0
+    u8 flags; ///< 0x3EC
+} fldEffectNotState;
+SIZE_ASSERT(fldEffectNotState, 1005);
+OFFSET_ASSERT(fldEffectNotState, unk0, 0);
+OFFSET_ASSERT(fldEffectNotState, flags, 1004);
 
-struct fldEffectPrepare_tag
+/// Size 0x3F0.
+typedef struct fldEffectPrepare_tag
 {
-    s64 pTexture;
-    u8 unk8[8];
-    s64 pMesh0;
-    u8 unk18[16];
-    s64 pMesh1;
-    u8 unk30[16];
-    s64 pMesh2;
-    u8 unk48[934];
-    u8 pad_3ee[2];
-};
-SIZE_ASSERT(fldEffectPrepare_tag, 1008);
-OFFSET_ASSERT(fldEffectPrepare_tag, pTexture, 0);
-OFFSET_ASSERT(fldEffectPrepare_tag, unk8, 8);
-OFFSET_ASSERT(fldEffectPrepare_tag, pMesh0, 16);
-OFFSET_ASSERT(fldEffectPrepare_tag, unk18, 24);
-OFFSET_ASSERT(fldEffectPrepare_tag, pMesh1, 40);
-OFFSET_ASSERT(fldEffectPrepare_tag, unk30, 48);
-OFFSET_ASSERT(fldEffectPrepare_tag, pMesh2, 64);
-OFFSET_ASSERT(fldEffectPrepare_tag, unk48, 72);
+    s64 pTexture; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pMesh0; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pMesh1; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s64 pMesh2; ///< 0x40
+    u8 unk48[934]; ///< 0x48
+    u8 pad_3ee[2]; ///< 0x3EE
+} fldEffectPrepare;
+SIZE_ASSERT(fldEffectPrepare, 1008);
+OFFSET_ASSERT(fldEffectPrepare, pTexture, 0);
+OFFSET_ASSERT(fldEffectPrepare, unk8, 8);
+OFFSET_ASSERT(fldEffectPrepare, pMesh0, 16);
+OFFSET_ASSERT(fldEffectPrepare, unk18, 24);
+OFFSET_ASSERT(fldEffectPrepare, pMesh1, 40);
+OFFSET_ASSERT(fldEffectPrepare, unk30, 48);
+OFFSET_ASSERT(fldEffectPrepare, pMesh2, 64);
+OFFSET_ASSERT(fldEffectPrepare, unk48, 72);
 
-struct fldEffectResource_tag
+/// Size 0x3F0.
+typedef struct fldEffectResource_tag
 {
-    s64 pTexture;
-    s64 pTexture1;
-    s64 pMesh0;
-    u8 unk18[16];
-    s64 pMesh1;
-    u8 unk30[16];
-    s64 pMesh2;
-    u8 unk48[600];
-    s32 meshPairCount;
-    u8 unk2a4[328];
-    s16 flags;
-    u8 pad_3ee[2];
-};
-SIZE_ASSERT(fldEffectResource_tag, 1008);
-OFFSET_ASSERT(fldEffectResource_tag, pTexture, 0);
-OFFSET_ASSERT(fldEffectResource_tag, pTexture1, 8);
-OFFSET_ASSERT(fldEffectResource_tag, pMesh0, 16);
-OFFSET_ASSERT(fldEffectResource_tag, unk18, 24);
-OFFSET_ASSERT(fldEffectResource_tag, pMesh1, 40);
-OFFSET_ASSERT(fldEffectResource_tag, unk30, 48);
-OFFSET_ASSERT(fldEffectResource_tag, pMesh2, 64);
-OFFSET_ASSERT(fldEffectResource_tag, unk48, 72);
-OFFSET_ASSERT(fldEffectResource_tag, meshPairCount, 672);
-OFFSET_ASSERT(fldEffectResource_tag, unk2a4, 676);
-OFFSET_ASSERT(fldEffectResource_tag, flags, 1004);
+    s64 pTexture; ///< 0x0
+    s64 pTexture1; ///< 0x8
+    s64 pMesh0; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pMesh1; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s64 pMesh2; ///< 0x40
+    u8 unk48[600]; ///< 0x48
+    s32 meshPairCount; ///< 0x2A0
+    u8 unk2a4[328]; ///< 0x2A4
+    s16 flags; ///< 0x3EC
+    u8 pad_3ee[2]; ///< 0x3EE
+} fldEffectResource;
+SIZE_ASSERT(fldEffectResource, 1008);
+OFFSET_ASSERT(fldEffectResource, pTexture, 0);
+OFFSET_ASSERT(fldEffectResource, pTexture1, 8);
+OFFSET_ASSERT(fldEffectResource, pMesh0, 16);
+OFFSET_ASSERT(fldEffectResource, unk18, 24);
+OFFSET_ASSERT(fldEffectResource, pMesh1, 40);
+OFFSET_ASSERT(fldEffectResource, unk30, 48);
+OFFSET_ASSERT(fldEffectResource, pMesh2, 64);
+OFFSET_ASSERT(fldEffectResource, unk48, 72);
+OFFSET_ASSERT(fldEffectResource, meshPairCount, 672);
+OFFSET_ASSERT(fldEffectResource, unk2a4, 676);
+OFFSET_ASSERT(fldEffectResource, flags, 1004);
 
-struct fldOverlayView_tag
+/// Size 0x3F0.
+typedef struct fldOverlayView_tag
 {
-    u8 unk0[956];
-    f32 curPos;
-    u8 unk3c0[36];
-    f32 targetPos;
-    s16 colorFrom;
-    s16 colorTo;
-    u8 flags;
-    u8 unk3ed[3];
-};
-SIZE_ASSERT(fldOverlayView_tag, 1008);
-OFFSET_ASSERT(fldOverlayView_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayView_tag, curPos, 956);
-OFFSET_ASSERT(fldOverlayView_tag, unk3c0, 960);
-OFFSET_ASSERT(fldOverlayView_tag, targetPos, 996);
-OFFSET_ASSERT(fldOverlayView_tag, colorFrom, 1000);
-OFFSET_ASSERT(fldOverlayView_tag, colorTo, 1002);
-OFFSET_ASSERT(fldOverlayView_tag, flags, 1004);
-OFFSET_ASSERT(fldOverlayView_tag, unk3ed, 1005);
+    u8 unk0[956]; ///< 0x0
+    f32 curPos; ///< 0x3BC
+    u8 unk3c0[36]; ///< 0x3C0
+    f32 targetPos; ///< 0x3E4
+    s16 colorFrom; ///< 0x3E8
+    s16 colorTo; ///< 0x3EA
+    u8 flags; ///< 0x3EC
+    u8 unk3ed[3]; ///< 0x3ED
+} fldOverlayView;
+SIZE_ASSERT(fldOverlayView, 1008);
+OFFSET_ASSERT(fldOverlayView, unk0, 0);
+OFFSET_ASSERT(fldOverlayView, curPos, 956);
+OFFSET_ASSERT(fldOverlayView, unk3c0, 960);
+OFFSET_ASSERT(fldOverlayView, targetPos, 996);
+OFFSET_ASSERT(fldOverlayView, colorFrom, 1000);
+OFFSET_ASSERT(fldOverlayView, colorTo, 1002);
+OFFSET_ASSERT(fldOverlayView, flags, 1004);
+OFFSET_ASSERT(fldOverlayView, unk3ed, 1005);
 
-struct fldOverlay_tag
+/// Size 0x3F8.
+typedef struct fldOverlay_tag
 {
-    u8 unk0[8];
-    s64 handle;
-    u8 unk10[940];
-    f32 curPos;
-    u8 unk3c0[28];
-    f32 alpha;
-    f32 fade;
-    f32 targetPos;
-    s16 colorFrom;
-    s16 colorTo;
-    u8 unk3ec[2];
-    s16 colorIdx;
-    u8 level;
-    u8 pad_3f1[7];
-};
-SIZE_ASSERT(fldOverlay_tag, 1016);
-OFFSET_ASSERT(fldOverlay_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlay_tag, handle, 8);
-OFFSET_ASSERT(fldOverlay_tag, unk10, 16);
-OFFSET_ASSERT(fldOverlay_tag, curPos, 956);
-OFFSET_ASSERT(fldOverlay_tag, unk3c0, 960);
-OFFSET_ASSERT(fldOverlay_tag, alpha, 988);
-OFFSET_ASSERT(fldOverlay_tag, fade, 992);
-OFFSET_ASSERT(fldOverlay_tag, targetPos, 996);
-OFFSET_ASSERT(fldOverlay_tag, colorFrom, 1000);
-OFFSET_ASSERT(fldOverlay_tag, colorTo, 1002);
-OFFSET_ASSERT(fldOverlay_tag, unk3ec, 1004);
-OFFSET_ASSERT(fldOverlay_tag, colorIdx, 1006);
-OFFSET_ASSERT(fldOverlay_tag, level, 1008);
+    u8 unk0[8]; ///< 0x0
+    s64 handle; ///< 0x8
+    u8 unk10[940]; ///< 0x10
+    f32 curPos; ///< 0x3BC
+    u8 unk3c0[28]; ///< 0x3C0
+    f32 alpha; ///< 0x3DC
+    f32 fade; ///< 0x3E0
+    f32 targetPos; ///< 0x3E4
+    s16 colorFrom; ///< 0x3E8
+    s16 colorTo; ///< 0x3EA
+    u8 unk3ec[1]; ///< 0x3EC
+    s8 flags; ///< 0x3ED
+    s16 colorIdx; ///< 0x3EE
+    u8 level; ///< 0x3F0
+    u8 pad_3f1[7]; ///< 0x3F1
+} fldOverlay;
+SIZE_ASSERT(fldOverlay, 1016);
+OFFSET_ASSERT(fldOverlay, unk0, 0);
+OFFSET_ASSERT(fldOverlay, handle, 8);
+OFFSET_ASSERT(fldOverlay, unk10, 16);
+OFFSET_ASSERT(fldOverlay, curPos, 956);
+OFFSET_ASSERT(fldOverlay, unk3c0, 960);
+OFFSET_ASSERT(fldOverlay, alpha, 988);
+OFFSET_ASSERT(fldOverlay, fade, 992);
+OFFSET_ASSERT(fldOverlay, targetPos, 996);
+OFFSET_ASSERT(fldOverlay, colorFrom, 1000);
+OFFSET_ASSERT(fldOverlay, colorTo, 1002);
+OFFSET_ASSERT(fldOverlay, unk3ec, 1004);
+OFFSET_ASSERT(fldOverlay, flags, 1005);
+OFFSET_ASSERT(fldOverlay, colorIdx, 1006);
+OFFSET_ASSERT(fldOverlay, level, 1008);
 
-struct fldUmbrellaSceneBlock_tag
+/// Size 0x30.
+typedef struct fldUmbrellaSceneBlock_tag
 {
-    u8 unk0[40];
-    s64 unk28;
-};
-SIZE_ASSERT(fldUmbrellaSceneBlock_tag, 48);
-OFFSET_ASSERT(fldUmbrellaSceneBlock_tag, unk0, 0);
-OFFSET_ASSERT(fldUmbrellaSceneBlock_tag, unk28, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 unk28; ///< 0x28
+} fldUmbrellaSceneBlock;
+SIZE_ASSERT(fldUmbrellaSceneBlock, 48);
+OFFSET_ASSERT(fldUmbrellaSceneBlock, unk0, 0);
+OFFSET_ASSERT(fldUmbrellaSceneBlock, unk28, 40);
 
-struct fldUmbrellaScene_tag
+/// Size 0x3F8.
+typedef struct fldUmbrellaScene_tag
 {
-    u8 unk0[8];
-    s64 pTex;
-    s64 pMesh;
-    u8 unk18[8];
-    s32 flags;
-    u8 unk24[156];
-    fldUmbrellaSceneBlock_tag *pBlock;
-    u8 unkc8[472];
-    s32 num;
-    u8 unk2a4[8];
-    f32 posX;
-    f32 posY;
-    u8 unk2b4[4];
-    f32 curB;
-    f32 startX;
-    f32 baseY;
-    f32 endX;
-    f32 baseZ;
-    f32 startB;
-    f32 endB;
-    f32 lastTime;
-    f32 duration;
-    f32 timer;
-    u8 unk2e0[16];
-    f32 curC;
-    f32 curD;
-    u8 unk2f8[4];
-    f32 curE;
-    f32 startC;
-    f32 baseD;
-    f32 endC;
-    f32 baseE;
-    f32 startE;
-    f32 endE;
-    f32 lastE;
-    f32 durationE;
-    f32 timerE;
-    u8 unk324[16];
-    f32 curF;
-    f32 curG;
-    u8 unk33c[4];
-    f32 curH;
-    f32 startF;
-    f32 baseG;
-    f32 endF;
-    f32 baseH;
-    f32 startH;
-    f32 endH;
-    f32 lastH;
-    f32 durationH;
-    f32 timerH;
-    u8 unk368[16];
-    f32 curI;
-    f32 curJ;
-    u8 unk380[4];
-    f32 curK;
-    f32 startI;
-    f32 baseI;
-    f32 endI;
-    f32 baseJ;
-    f32 startJ;
-    f32 endJ;
-    f32 lastJ;
-    f32 durationJ;
-    f32 timerJ;
-    u8 unk3ac[8];
-    f32 stepRate;
-    u8 unk3b8[4];
-    f32 accum;
-    u8 unk3c0[4];
-    f32 centerX;
-    f32 centerY;
-    f32 width;
-    f32 height;
-    s32 initScale;
-    f32 angle;
-    u8 unk3dc[8];
-    s32 lastAccum;
-    s16 curIdx;
-    s16 nextIdx;
-    u8 unk3ec[2];
-    s16 mode;
-    u8 state;
-    u8 prevIdx;
-    u8 keyIdx;
-    u8 pad_3f3[5];
-};
-SIZE_ASSERT(fldUmbrellaScene_tag, 1016);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk0, 0);
-OFFSET_ASSERT(fldUmbrellaScene_tag, pTex, 8);
-OFFSET_ASSERT(fldUmbrellaScene_tag, pMesh, 16);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk18, 24);
-OFFSET_ASSERT(fldUmbrellaScene_tag, flags, 32);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk24, 36);
-OFFSET_ASSERT(fldUmbrellaScene_tag, pBlock, 192);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unkc8, 200);
-OFFSET_ASSERT(fldUmbrellaScene_tag, num, 672);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk2a4, 676);
-OFFSET_ASSERT(fldUmbrellaScene_tag, posX, 684);
-OFFSET_ASSERT(fldUmbrellaScene_tag, posY, 688);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk2b4, 692);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curB, 696);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startX, 700);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseY, 704);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endX, 708);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseZ, 712);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startB, 716);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endB, 720);
-OFFSET_ASSERT(fldUmbrellaScene_tag, lastTime, 724);
-OFFSET_ASSERT(fldUmbrellaScene_tag, duration, 728);
-OFFSET_ASSERT(fldUmbrellaScene_tag, timer, 732);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk2e0, 736);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curC, 752);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curD, 756);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk2f8, 760);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curE, 764);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startC, 768);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseD, 772);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endC, 776);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseE, 780);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startE, 784);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endE, 788);
-OFFSET_ASSERT(fldUmbrellaScene_tag, lastE, 792);
-OFFSET_ASSERT(fldUmbrellaScene_tag, durationE, 796);
-OFFSET_ASSERT(fldUmbrellaScene_tag, timerE, 800);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk324, 804);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curF, 820);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curG, 824);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk33c, 828);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curH, 832);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startF, 836);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseG, 840);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endF, 844);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseH, 848);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startH, 852);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endH, 856);
-OFFSET_ASSERT(fldUmbrellaScene_tag, lastH, 860);
-OFFSET_ASSERT(fldUmbrellaScene_tag, durationH, 864);
-OFFSET_ASSERT(fldUmbrellaScene_tag, timerH, 868);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk368, 872);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curI, 888);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curJ, 892);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk380, 896);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curK, 900);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startI, 904);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseI, 908);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endI, 912);
-OFFSET_ASSERT(fldUmbrellaScene_tag, baseJ, 916);
-OFFSET_ASSERT(fldUmbrellaScene_tag, startJ, 920);
-OFFSET_ASSERT(fldUmbrellaScene_tag, endJ, 924);
-OFFSET_ASSERT(fldUmbrellaScene_tag, lastJ, 928);
-OFFSET_ASSERT(fldUmbrellaScene_tag, durationJ, 932);
-OFFSET_ASSERT(fldUmbrellaScene_tag, timerJ, 936);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk3ac, 940);
-OFFSET_ASSERT(fldUmbrellaScene_tag, stepRate, 948);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk3b8, 952);
-OFFSET_ASSERT(fldUmbrellaScene_tag, accum, 956);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk3c0, 960);
-OFFSET_ASSERT(fldUmbrellaScene_tag, centerX, 964);
-OFFSET_ASSERT(fldUmbrellaScene_tag, centerY, 968);
-OFFSET_ASSERT(fldUmbrellaScene_tag, width, 972);
-OFFSET_ASSERT(fldUmbrellaScene_tag, height, 976);
-OFFSET_ASSERT(fldUmbrellaScene_tag, initScale, 980);
-OFFSET_ASSERT(fldUmbrellaScene_tag, angle, 984);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk3dc, 988);
-OFFSET_ASSERT(fldUmbrellaScene_tag, lastAccum, 996);
-OFFSET_ASSERT(fldUmbrellaScene_tag, curIdx, 1000);
-OFFSET_ASSERT(fldUmbrellaScene_tag, nextIdx, 1002);
-OFFSET_ASSERT(fldUmbrellaScene_tag, unk3ec, 1004);
-OFFSET_ASSERT(fldUmbrellaScene_tag, mode, 1006);
-OFFSET_ASSERT(fldUmbrellaScene_tag, state, 1008);
-OFFSET_ASSERT(fldUmbrellaScene_tag, prevIdx, 1009);
-OFFSET_ASSERT(fldUmbrellaScene_tag, keyIdx, 1010);
+    u8 unk0[8]; ///< 0x0
+    s64 pTex; ///< 0x8
+    s64 pMesh; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s32 flags; ///< 0x20
+    u8 unk24[156]; ///< 0x24
+    fldUmbrellaSceneBlock *pBlock; ///< 0xC0
+    u8 unkc8[472]; ///< 0xC8
+    s32 num; ///< 0x2A0
+    u8 unk2a4[8]; ///< 0x2A4
+    f32 posX; ///< 0x2AC
+    f32 posY; ///< 0x2B0
+    u8 unk2b4[4]; ///< 0x2B4
+    f32 curB; ///< 0x2B8
+    f32 startX; ///< 0x2BC
+    f32 baseY; ///< 0x2C0
+    f32 endX; ///< 0x2C4
+    f32 baseZ; ///< 0x2C8
+    f32 startB; ///< 0x2CC
+    f32 endB; ///< 0x2D0
+    f32 lastTime; ///< 0x2D4
+    f32 duration; ///< 0x2D8
+    f32 timer; ///< 0x2DC
+    u8 unk2e0[16]; ///< 0x2E0
+    f32 curC; ///< 0x2F0
+    f32 curD; ///< 0x2F4
+    u8 unk2f8[4]; ///< 0x2F8
+    f32 curE; ///< 0x2FC
+    f32 startC; ///< 0x300
+    f32 baseD; ///< 0x304
+    f32 endC; ///< 0x308
+    f32 baseE; ///< 0x30C
+    f32 startE; ///< 0x310
+    f32 endE; ///< 0x314
+    f32 lastE; ///< 0x318
+    f32 durationE; ///< 0x31C
+    f32 timerE; ///< 0x320
+    u8 unk324[16]; ///< 0x324
+    f32 curF; ///< 0x334
+    f32 curG; ///< 0x338
+    u8 unk33c[4]; ///< 0x33C
+    f32 curH; ///< 0x340
+    f32 startF; ///< 0x344
+    f32 baseG; ///< 0x348
+    f32 endF; ///< 0x34C
+    f32 baseH; ///< 0x350
+    f32 startH; ///< 0x354
+    f32 endH; ///< 0x358
+    f32 lastH; ///< 0x35C
+    f32 durationH; ///< 0x360
+    f32 timerH; ///< 0x364
+    u8 unk368[16]; ///< 0x368
+    f32 curI; ///< 0x378
+    f32 curJ; ///< 0x37C
+    u8 unk380[4]; ///< 0x380
+    f32 curK; ///< 0x384
+    f32 startI; ///< 0x388
+    f32 baseI; ///< 0x38C
+    f32 endI; ///< 0x390
+    f32 baseJ; ///< 0x394
+    f32 startJ; ///< 0x398
+    f32 endJ; ///< 0x39C
+    f32 lastJ; ///< 0x3A0
+    f32 durationJ; ///< 0x3A4
+    f32 timerJ; ///< 0x3A8
+    u8 unk3ac[8]; ///< 0x3AC
+    f32 stepRate; ///< 0x3B4
+    f32 elapsed; ///< 0x3B8
+    f32 accum; ///< 0x3BC
+    u8 unk3c0[4]; ///< 0x3C0
+    f32 centerX; ///< 0x3C4
+    f32 centerY; ///< 0x3C8
+    f32 width; ///< 0x3CC
+    f32 height; ///< 0x3D0
+    s32 initScale; ///< 0x3D4
+    f32 angle; ///< 0x3D8
+    f32 ratio; ///< 0x3DC
+    f32 ratioInv; ///< 0x3E0
+    s32 lastAccum; ///< 0x3E4
+    s16 curIdx; ///< 0x3E8
+    s16 nextIdx; ///< 0x3EA
+    u8 unk3ec[2]; ///< 0x3EC
+    s16 mode; ///< 0x3EE
+    u8 state; ///< 0x3F0
+    u8 prevIdx; ///< 0x3F1
+    u8 keyIdx; ///< 0x3F2
+    u8 pad_3f3[5]; ///< 0x3F3
+} fldUmbrellaScene;
+SIZE_ASSERT(fldUmbrellaScene, 1016);
+OFFSET_ASSERT(fldUmbrellaScene, unk0, 0);
+OFFSET_ASSERT(fldUmbrellaScene, pTex, 8);
+OFFSET_ASSERT(fldUmbrellaScene, pMesh, 16);
+OFFSET_ASSERT(fldUmbrellaScene, unk18, 24);
+OFFSET_ASSERT(fldUmbrellaScene, flags, 32);
+OFFSET_ASSERT(fldUmbrellaScene, unk24, 36);
+OFFSET_ASSERT(fldUmbrellaScene, pBlock, 192);
+OFFSET_ASSERT(fldUmbrellaScene, unkc8, 200);
+OFFSET_ASSERT(fldUmbrellaScene, num, 672);
+OFFSET_ASSERT(fldUmbrellaScene, unk2a4, 676);
+OFFSET_ASSERT(fldUmbrellaScene, posX, 684);
+OFFSET_ASSERT(fldUmbrellaScene, posY, 688);
+OFFSET_ASSERT(fldUmbrellaScene, unk2b4, 692);
+OFFSET_ASSERT(fldUmbrellaScene, curB, 696);
+OFFSET_ASSERT(fldUmbrellaScene, startX, 700);
+OFFSET_ASSERT(fldUmbrellaScene, baseY, 704);
+OFFSET_ASSERT(fldUmbrellaScene, endX, 708);
+OFFSET_ASSERT(fldUmbrellaScene, baseZ, 712);
+OFFSET_ASSERT(fldUmbrellaScene, startB, 716);
+OFFSET_ASSERT(fldUmbrellaScene, endB, 720);
+OFFSET_ASSERT(fldUmbrellaScene, lastTime, 724);
+OFFSET_ASSERT(fldUmbrellaScene, duration, 728);
+OFFSET_ASSERT(fldUmbrellaScene, timer, 732);
+OFFSET_ASSERT(fldUmbrellaScene, unk2e0, 736);
+OFFSET_ASSERT(fldUmbrellaScene, curC, 752);
+OFFSET_ASSERT(fldUmbrellaScene, curD, 756);
+OFFSET_ASSERT(fldUmbrellaScene, unk2f8, 760);
+OFFSET_ASSERT(fldUmbrellaScene, curE, 764);
+OFFSET_ASSERT(fldUmbrellaScene, startC, 768);
+OFFSET_ASSERT(fldUmbrellaScene, baseD, 772);
+OFFSET_ASSERT(fldUmbrellaScene, endC, 776);
+OFFSET_ASSERT(fldUmbrellaScene, baseE, 780);
+OFFSET_ASSERT(fldUmbrellaScene, startE, 784);
+OFFSET_ASSERT(fldUmbrellaScene, endE, 788);
+OFFSET_ASSERT(fldUmbrellaScene, lastE, 792);
+OFFSET_ASSERT(fldUmbrellaScene, durationE, 796);
+OFFSET_ASSERT(fldUmbrellaScene, timerE, 800);
+OFFSET_ASSERT(fldUmbrellaScene, unk324, 804);
+OFFSET_ASSERT(fldUmbrellaScene, curF, 820);
+OFFSET_ASSERT(fldUmbrellaScene, curG, 824);
+OFFSET_ASSERT(fldUmbrellaScene, unk33c, 828);
+OFFSET_ASSERT(fldUmbrellaScene, curH, 832);
+OFFSET_ASSERT(fldUmbrellaScene, startF, 836);
+OFFSET_ASSERT(fldUmbrellaScene, baseG, 840);
+OFFSET_ASSERT(fldUmbrellaScene, endF, 844);
+OFFSET_ASSERT(fldUmbrellaScene, baseH, 848);
+OFFSET_ASSERT(fldUmbrellaScene, startH, 852);
+OFFSET_ASSERT(fldUmbrellaScene, endH, 856);
+OFFSET_ASSERT(fldUmbrellaScene, lastH, 860);
+OFFSET_ASSERT(fldUmbrellaScene, durationH, 864);
+OFFSET_ASSERT(fldUmbrellaScene, timerH, 868);
+OFFSET_ASSERT(fldUmbrellaScene, unk368, 872);
+OFFSET_ASSERT(fldUmbrellaScene, curI, 888);
+OFFSET_ASSERT(fldUmbrellaScene, curJ, 892);
+OFFSET_ASSERT(fldUmbrellaScene, unk380, 896);
+OFFSET_ASSERT(fldUmbrellaScene, curK, 900);
+OFFSET_ASSERT(fldUmbrellaScene, startI, 904);
+OFFSET_ASSERT(fldUmbrellaScene, baseI, 908);
+OFFSET_ASSERT(fldUmbrellaScene, endI, 912);
+OFFSET_ASSERT(fldUmbrellaScene, baseJ, 916);
+OFFSET_ASSERT(fldUmbrellaScene, startJ, 920);
+OFFSET_ASSERT(fldUmbrellaScene, endJ, 924);
+OFFSET_ASSERT(fldUmbrellaScene, lastJ, 928);
+OFFSET_ASSERT(fldUmbrellaScene, durationJ, 932);
+OFFSET_ASSERT(fldUmbrellaScene, timerJ, 936);
+OFFSET_ASSERT(fldUmbrellaScene, unk3ac, 940);
+OFFSET_ASSERT(fldUmbrellaScene, stepRate, 948);
+OFFSET_ASSERT(fldUmbrellaScene, elapsed, 952);
+OFFSET_ASSERT(fldUmbrellaScene, accum, 956);
+OFFSET_ASSERT(fldUmbrellaScene, unk3c0, 960);
+OFFSET_ASSERT(fldUmbrellaScene, centerX, 964);
+OFFSET_ASSERT(fldUmbrellaScene, centerY, 968);
+OFFSET_ASSERT(fldUmbrellaScene, width, 972);
+OFFSET_ASSERT(fldUmbrellaScene, height, 976);
+OFFSET_ASSERT(fldUmbrellaScene, initScale, 980);
+OFFSET_ASSERT(fldUmbrellaScene, angle, 984);
+OFFSET_ASSERT(fldUmbrellaScene, ratio, 988);
+OFFSET_ASSERT(fldUmbrellaScene, ratioInv, 992);
+OFFSET_ASSERT(fldUmbrellaScene, lastAccum, 996);
+OFFSET_ASSERT(fldUmbrellaScene, curIdx, 1000);
+OFFSET_ASSERT(fldUmbrellaScene, nextIdx, 1002);
+OFFSET_ASSERT(fldUmbrellaScene, unk3ec, 1004);
+OFFSET_ASSERT(fldUmbrellaScene, mode, 1006);
+OFFSET_ASSERT(fldUmbrellaScene, state, 1008);
+OFFSET_ASSERT(fldUmbrellaScene, prevIdx, 1009);
+OFFSET_ASSERT(fldUmbrellaScene, keyIdx, 1010);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEffectCheckPrepared(fldEffectPrepare_tag *a0);
-s64 fldEffectColorInit(fldEffectColor_tag *a0);
-void fldUmbrellaSceneUpdate(fldUmbrellaScene_tag *a0);
-void fldUmbrellaSceneSetup(fldUmbrellaScene_tag *a0);
-void fldUmbrellaSceneRearrange(fldUmbrellaScene_tag *a0);
-void fldUmbrellaShuffle(fldUmbrellaScene_tag *a0);
-bool fldEffectCheckNotDone(fldEffectNotState_tag *a0);
-void fldDrawOverlayMode(s64 a0, fldOverlay_tag *a1);
-void fldUmbrellaSceneDraw(fldUmbrellaScene_tag *a0, s16 a1, f32 a2, char *a3, u32 a4);
-void fldEffectRelease(fldEffectResource_tag *a0);
-s64 fldEffectCheckLoop(fldEffectLoop_tag *a0);
-void fldDrawOverlayQuad(fldOverlay_tag *a0);
-void fldUmbrellaRespawn(fldUmbrellaScene_tag *a0, f32 *a1, char a2);
-s64 fldUmbrellaTryLayout(fldUmbrellaScene_tag *a0, u8 a1);
-void fldDrawOverlayTint(fldOverlay_tag *a0);
-void fldDrawOverlaySprites(fldOverlay_tag *a0);
-f32 fldDrawOverlayStrip(fldOverlayView_tag *a0);
-void takeuchiSceneTestUpdateTask(fldUmbrellaScene_tag *a0, long double a1);
-gfdNode_tag *fldEffectMeshRelease(fldMeshNode_tag *a0);
+s64 fldEffectCheckPrepared(fldEffectPrepare *a0);
+s64 fldEffectColorInit(fldEffectColor *a0);
+void fldUmbrellaSceneUpdate(fldUmbrellaScene *a0);
+void fldUmbrellaSceneSetup(fldUmbrellaScene *a0);
+void fldUmbrellaSceneRearrange(fldUmbrellaScene *a0);
+void fldUmbrellaShuffle(fldUmbrellaScene *a0);
+bool fldEffectCheckNotDone(fldEffectNotState *a0);
+void fldDrawOverlayMode(s64 a0, fldOverlay *a1);
+void fldUmbrellaSceneDraw(fldUmbrellaScene *a0, s16 a1, f32 a2, char *a3, u32 a4);
+void fldEffectRelease(fldEffectResource *a0);
+s64 fldEffectCheckLoop(fldEffectLoop *a0);
+void fldDrawOverlayQuad(fldOverlay *a0);
+void fldUmbrellaRespawn(fldUmbrellaScene *a0, f32 *a1, char a2);
+s64 fldUmbrellaTryLayout(fldUmbrellaScene *a0, u8 a1);
+void fldDrawOverlayTint(fldOverlay *a0);
+void fldDrawOverlaySprites(fldOverlay *a0);
+f32 fldDrawOverlayStrip(fldOverlayView *a0);
+void takeuchiSceneTestUpdateTask(fldUmbrellaScene *a0, long double a1);
+gfdNode *fldEffectMeshRelease(fldMeshNode *a0);
 #ifdef __cplusplus
 }
 #endif

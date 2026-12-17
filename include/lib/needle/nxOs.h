@@ -3,121 +3,129 @@
 #include "types.h"
 #include "forward.h"
 
-struct needleTlsfAllocState_tag
+/// Size 0x28.
+typedef struct needleTlsfAllocState_tag
 {
-    u8 unk0[32];
-    s32 flBitmap;
-    u8 slBitmap[4];
-};
-SIZE_ASSERT(needleTlsfAllocState_tag, 40);
-OFFSET_ASSERT(needleTlsfAllocState_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfAllocState_tag, flBitmap, 32);
-OFFSET_ASSERT(needleTlsfAllocState_tag, slBitmap, 36);
+    u8 unk0[32]; ///< 0x0
+    s32 flBitmap; ///< 0x20
+    u8 slBitmap[4]; ///< 0x24
+} needleTlsfAllocState;
+SIZE_ASSERT(needleTlsfAllocState, 40);
+OFFSET_ASSERT(needleTlsfAllocState, unk0, 0);
+OFFSET_ASSERT(needleTlsfAllocState, flBitmap, 32);
+OFFSET_ASSERT(needleTlsfAllocState, slBitmap, 36);
 
-struct needleTlsfBlock_tag
+/// Size 0x10.
+typedef struct needleTlsfBlock_tag
 {
-    u8 unk0[8];
-    s64 sizeBits;
-};
-SIZE_ASSERT(needleTlsfBlock_tag, 16);
-OFFSET_ASSERT(needleTlsfBlock_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfBlock_tag, sizeBits, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 sizeBits; ///< 0x8
+} needleTlsfBlock;
+SIZE_ASSERT(needleTlsfBlock, 16);
+OFFSET_ASSERT(needleTlsfBlock, unk0, 0);
+OFFSET_ASSERT(needleTlsfBlock, sizeBits, 8);
 
-struct needleTlsfControl_tag
+/// Size 0x28.
+typedef struct needleTlsfControl_tag
 {
-    u8 unk0[32];
-    s32 bitmap;
-    u8 unk24[4];
-};
-SIZE_ASSERT(needleTlsfControl_tag, 40);
-OFFSET_ASSERT(needleTlsfControl_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfControl_tag, bitmap, 32);
-OFFSET_ASSERT(needleTlsfControl_tag, unk24, 36);
+    u8 unk0[32]; ///< 0x0
+    s32 bitmap; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} needleTlsfControl;
+SIZE_ASSERT(needleTlsfControl, 40);
+OFFSET_ASSERT(needleTlsfControl, unk0, 0);
+OFFSET_ASSERT(needleTlsfControl, bitmap, 32);
+OFFSET_ASSERT(needleTlsfControl, unk24, 36);
 
-struct needleTlsfFreeBlock_tag
+/// Size 0x10.
+typedef struct needleTlsfFreeBlock_tag
 {
-    u8 unk0[8];
-    s64 sizeBits;
-};
-SIZE_ASSERT(needleTlsfFreeBlock_tag, 16);
-OFFSET_ASSERT(needleTlsfFreeBlock_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfFreeBlock_tag, sizeBits, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 sizeBits; ///< 0x8
+} needleTlsfFreeBlock;
+SIZE_ASSERT(needleTlsfFreeBlock, 16);
+OFFSET_ASSERT(needleTlsfFreeBlock, unk0, 0);
+OFFSET_ASSERT(needleTlsfFreeBlock, sizeBits, 8);
 
-struct needleTlsfFreeState_tag
+/// Size 0x28.
+typedef struct needleTlsfFreeState_tag
 {
-    u8 unk0[8];
-    s64 pHead;
-    s64 pTail;
-    s64 pNext;
-    s32 flBitmap;
-    u8 slBitmap[4];
-};
-SIZE_ASSERT(needleTlsfFreeState_tag, 40);
-OFFSET_ASSERT(needleTlsfFreeState_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfFreeState_tag, pHead, 8);
-OFFSET_ASSERT(needleTlsfFreeState_tag, pTail, 16);
-OFFSET_ASSERT(needleTlsfFreeState_tag, pNext, 24);
-OFFSET_ASSERT(needleTlsfFreeState_tag, flBitmap, 32);
-OFFSET_ASSERT(needleTlsfFreeState_tag, slBitmap, 36);
+    u8 unk0[8]; ///< 0x0
+    s64 pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    s64 pNext; ///< 0x18
+    s32 flBitmap; ///< 0x20
+    u8 slBitmap[4]; ///< 0x24
+} needleTlsfFreeState;
+SIZE_ASSERT(needleTlsfFreeState, 40);
+OFFSET_ASSERT(needleTlsfFreeState, unk0, 0);
+OFFSET_ASSERT(needleTlsfFreeState, pHead, 8);
+OFFSET_ASSERT(needleTlsfFreeState, pTail, 16);
+OFFSET_ASSERT(needleTlsfFreeState, pNext, 24);
+OFFSET_ASSERT(needleTlsfFreeState, flBitmap, 32);
+OFFSET_ASSERT(needleTlsfFreeState, slBitmap, 36);
 
-struct needleTlsfInsertState_tag
+/// Size 0x28.
+typedef struct needleTlsfInsertState_tag
 {
-    u8 unk0[32];
-    s32 flBitmap;
-    u8 slBitmap[4];
-};
-SIZE_ASSERT(needleTlsfInsertState_tag, 40);
-OFFSET_ASSERT(needleTlsfInsertState_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfInsertState_tag, flBitmap, 32);
-OFFSET_ASSERT(needleTlsfInsertState_tag, slBitmap, 36);
+    u8 unk0[32]; ///< 0x0
+    s32 flBitmap; ///< 0x20
+    u8 slBitmap[4]; ///< 0x24
+} needleTlsfInsertState;
+SIZE_ASSERT(needleTlsfInsertState, 40);
+OFFSET_ASSERT(needleTlsfInsertState, unk0, 0);
+OFFSET_ASSERT(needleTlsfInsertState, flBitmap, 32);
+OFFSET_ASSERT(needleTlsfInsertState, slBitmap, 36);
 
-struct needleTlsfSplitState_tag
+/// Size 0x28.
+typedef struct needleTlsfSplitState_tag
 {
-    u8 unk0[32];
-    s32 flBitmap;
-    u8 slBitmap[4];
-};
-SIZE_ASSERT(needleTlsfSplitState_tag, 40);
-OFFSET_ASSERT(needleTlsfSplitState_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfSplitState_tag, flBitmap, 32);
-OFFSET_ASSERT(needleTlsfSplitState_tag, slBitmap, 36);
+    u8 unk0[32]; ///< 0x0
+    s32 flBitmap; ///< 0x20
+    u8 slBitmap[4]; ///< 0x24
+} needleTlsfSplitState;
+SIZE_ASSERT(needleTlsfSplitState, 40);
+OFFSET_ASSERT(needleTlsfSplitState, unk0, 0);
+OFFSET_ASSERT(needleTlsfSplitState, flBitmap, 32);
+OFFSET_ASSERT(needleTlsfSplitState, slBitmap, 36);
 
-struct needleTlsf_tag
+/// Size 0x88.
+typedef struct needleTlsf_tag
 {
-    u8 unk0[16];
-    s64 nullPrev;
-    s64 nullNext;
-    s64 flBitmap;
-    s64 pFreeHead;
-    s64 pFreeTail;
-    s64 pFreeFirst;
-    s64 pFreeLast;
-    s64 pFreeNext;
-    s64 pFreePrev;
-    s64 pFreeMid;
-    s64 pFreeEnd;
-    s64 pBlockHead;
-    s64 pBlockTail;
-    s64 pBlockNext;
-    s64 pBlockPrev;
-};
-SIZE_ASSERT(needleTlsf_tag, 136);
-OFFSET_ASSERT(needleTlsf_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsf_tag, nullPrev, 16);
-OFFSET_ASSERT(needleTlsf_tag, nullNext, 24);
-OFFSET_ASSERT(needleTlsf_tag, flBitmap, 32);
-OFFSET_ASSERT(needleTlsf_tag, pFreeHead, 40);
-OFFSET_ASSERT(needleTlsf_tag, pFreeTail, 48);
-OFFSET_ASSERT(needleTlsf_tag, pFreeFirst, 56);
-OFFSET_ASSERT(needleTlsf_tag, pFreeLast, 64);
-OFFSET_ASSERT(needleTlsf_tag, pFreeNext, 72);
-OFFSET_ASSERT(needleTlsf_tag, pFreePrev, 80);
-OFFSET_ASSERT(needleTlsf_tag, pFreeMid, 88);
-OFFSET_ASSERT(needleTlsf_tag, pFreeEnd, 96);
-OFFSET_ASSERT(needleTlsf_tag, pBlockHead, 104);
-OFFSET_ASSERT(needleTlsf_tag, pBlockTail, 112);
-OFFSET_ASSERT(needleTlsf_tag, pBlockNext, 120);
-OFFSET_ASSERT(needleTlsf_tag, pBlockPrev, 128);
+    u8 unk0[16]; ///< 0x0
+    s64 nullPrev; ///< 0x10
+    s64 nullNext; ///< 0x18
+    s64 flBitmap; ///< 0x20
+    s64 pFreeHead; ///< 0x28
+    s64 pFreeTail; ///< 0x30
+    s64 pFreeFirst; ///< 0x38
+    s64 pFreeLast; ///< 0x40
+    s64 pFreeNext; ///< 0x48
+    s64 pFreePrev; ///< 0x50
+    s64 pFreeMid; ///< 0x58
+    s64 pFreeEnd; ///< 0x60
+    s64 pBlockHead; ///< 0x68
+    s64 pBlockTail; ///< 0x70
+    s64 pBlockNext; ///< 0x78
+    s64 pBlockPrev; ///< 0x80
+} needleTlsf;
+SIZE_ASSERT(needleTlsf, 136);
+OFFSET_ASSERT(needleTlsf, unk0, 0);
+OFFSET_ASSERT(needleTlsf, nullPrev, 16);
+OFFSET_ASSERT(needleTlsf, nullNext, 24);
+OFFSET_ASSERT(needleTlsf, flBitmap, 32);
+OFFSET_ASSERT(needleTlsf, pFreeHead, 40);
+OFFSET_ASSERT(needleTlsf, pFreeTail, 48);
+OFFSET_ASSERT(needleTlsf, pFreeFirst, 56);
+OFFSET_ASSERT(needleTlsf, pFreeLast, 64);
+OFFSET_ASSERT(needleTlsf, pFreeNext, 72);
+OFFSET_ASSERT(needleTlsf, pFreePrev, 80);
+OFFSET_ASSERT(needleTlsf, pFreeMid, 88);
+OFFSET_ASSERT(needleTlsf, pFreeEnd, 96);
+OFFSET_ASSERT(needleTlsf, pBlockHead, 104);
+OFFSET_ASSERT(needleTlsf, pBlockTail, 112);
+OFFSET_ASSERT(needleTlsf, pBlockNext, 120);
+OFFSET_ASSERT(needleTlsf, pBlockPrev, 128);
 
 extern "C" {
 s64 nxOsAllocateTlsSlot(void);
@@ -127,15 +135,15 @@ s64 nxOsGetSystemTick(s64 *a1);
 }
 
 namespace hh { namespace needle { void HeapNoop(); } }
-namespace hh { namespace needle { s64 HeapFreeThunk(void*p); } }
-namespace hh { namespace needle { s64 ObjectReleaseChildren(needleShaderAllocInfo_tag*a0, long a1); } }
-namespace hh { namespace needle { s64 Strncpy(unsigned char*a1, unsigned char*a1_, long a3); } }
-namespace hh { namespace needle { s64 Strncat(char*dst, char const*src, long a2); } }
-namespace hh { namespace needle { s64 ListHeaderInit(errMsgWire_tag*a0); } }
+namespace hh { namespace needle { s64 HeapFreeThunk(void *p); } }
+namespace hh { namespace needle { s64 ObjectReleaseChildren(needleShaderAllocInfo *a0, long a1); } }
+namespace hh { namespace needle { s64 Strncpy(unsigned char *a1, unsigned char *a1_, long a3); } }
+namespace hh { namespace needle { s64 Strncat(char *dst, char const*src, long a2); } }
+namespace hh { namespace needle { s64 ListHeaderInit(errMsgWire *a0); } }
 namespace hh { namespace needle { void SysInitNoop(); } }
-namespace hh { namespace needle { u64 *TlsfAddPool(needleTlsfControl_tag*a0, hh_needle_HandlePair*a1, long a2); } }
-namespace hh { namespace needle { u64 *TlsfCreate(needleTlsf_tag*a0); } }
-namespace hh { namespace needle { s64 TlsfBlockFindSuitable(needleTlsfAllocState_tag*a0, unsigned long a1); } }
-namespace hh { namespace needle { s64 TlsfBlockSplitInsert(needleTlsfSplitState_tag*a0, needleTlsfBlock_tag*a1, long a2); } }
-namespace hh { namespace needle { s64 TlsfBlockFreeMergeInsert(needleTlsfFreeState_tag*a0, long a1); } }
-namespace hh { namespace needle { s64 TlsfBlockInsert(needleTlsfInsertState_tag*a0, needleTlsfFreeBlock_tag*a1); } }
+namespace hh { namespace needle { u64 *TlsfAddPool(needleTlsfControl *a0, hh::needle::HandlePair *a1, long a2); } }
+namespace hh { namespace needle { u64 *TlsfCreate(needleTlsf *a0); } }
+namespace hh { namespace needle { s64 TlsfBlockFindSuitable(needleTlsfAllocState *a0, unsigned long a1); } }
+namespace hh { namespace needle { s64 TlsfBlockSplitInsert(needleTlsfSplitState *a0, needleTlsfBlock *a1, long a2); } }
+namespace hh { namespace needle { s64 TlsfBlockFreeMergeInsert(needleTlsfFreeState *a0, long a1); } }
+namespace hh { namespace needle { s64 TlsfBlockInsert(needleTlsfInsertState *a0, needleTlsfFreeBlock *a1); } }

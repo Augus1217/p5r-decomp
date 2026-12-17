@@ -3,106 +3,115 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdResBuffer_tag
+/// Size 0x20.
+typedef struct gfdResBuffer_tag
 {
-    u8 unk0[24];
-    s64 pAllocator;
-};
-SIZE_ASSERT(gfdResBuffer_tag, 32);
-OFFSET_ASSERT(gfdResBuffer_tag, unk0, 0);
-OFFSET_ASSERT(gfdResBuffer_tag, pAllocator, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pAllocator; ///< 0x18
+} gfdResBuffer;
+SIZE_ASSERT(gfdResBuffer, 32);
+OFFSET_ASSERT(gfdResBuffer, unk0, 0);
+OFFSET_ASSERT(gfdResBuffer, pAllocator, 24);
 
+/// Size 0x8.
 struct gfdResourcesAllocEx_ret_t
 {
-    s64 pBlock;
+    s64 pBlock; ///< 0x0
 };
 SIZE_ASSERT(gfdResourcesAllocEx_ret_t, 8);
 OFFSET_ASSERT(gfdResourcesAllocEx_ret_t, pBlock, 0);
 
-struct gfdResourcesAllocator_tag
+/// Size 0x18.
+typedef struct gfdResourcesAllocator_tag
 {
-    u8 unk0[16];
-    s64 pTlsfHead;
-};
-SIZE_ASSERT(gfdResourcesAllocator_tag, 24);
-OFFSET_ASSERT(gfdResourcesAllocator_tag, unk0, 0);
-OFFSET_ASSERT(gfdResourcesAllocator_tag, pTlsfHead, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pTlsfHead; ///< 0x10
+} gfdResourcesAllocator;
+SIZE_ASSERT(gfdResourcesAllocator, 24);
+OFFSET_ASSERT(gfdResourcesAllocator, unk0, 0);
+OFFSET_ASSERT(gfdResourcesAllocator, pTlsfHead, 16);
 
-struct gfdResourcesEntry_tag
+/// Size 0x20.
+typedef struct gfdResourcesEntry_tag
 {
-    u8 unk0[24];
-    gfdResourcesOwner_tag *pOwner;
-};
-SIZE_ASSERT(gfdResourcesEntry_tag, 32);
-OFFSET_ASSERT(gfdResourcesEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdResourcesEntry_tag, pOwner, 24);
+    u8 unk0[24]; ///< 0x0
+    gfdResourcesOwner *pOwner; ///< 0x18
+} gfdResourcesEntry;
+SIZE_ASSERT(gfdResourcesEntry, 32);
+OFFSET_ASSERT(gfdResourcesEntry, unk0, 0);
+OFFSET_ASSERT(gfdResourcesEntry, pOwner, 24);
 
-struct gfdResourcesHandle_tag
+/// Size 0x40.
+typedef struct gfdResourcesHandle_tag
 {
-    s64 pPool;
-    s64 size;
-    s64 pHeap;
-    u8 unk18[32];
-    u8 isValid;
-    u8 unk39[7];
-};
-SIZE_ASSERT(gfdResourcesHandle_tag, 64);
-OFFSET_ASSERT(gfdResourcesHandle_tag, pPool, 0);
-OFFSET_ASSERT(gfdResourcesHandle_tag, size, 8);
-OFFSET_ASSERT(gfdResourcesHandle_tag, pHeap, 16);
-OFFSET_ASSERT(gfdResourcesHandle_tag, unk18, 24);
-OFFSET_ASSERT(gfdResourcesHandle_tag, isValid, 56);
-OFFSET_ASSERT(gfdResourcesHandle_tag, unk39, 57);
+    s64 pPool; ///< 0x0
+    s64 size; ///< 0x8
+    s64 pHeap; ///< 0x10
+    u8 unk18[32]; ///< 0x18
+    u8 isValid; ///< 0x38
+    u8 unk39[7]; ///< 0x39
+} gfdResourcesHandle;
+SIZE_ASSERT(gfdResourcesHandle, 64);
+OFFSET_ASSERT(gfdResourcesHandle, pPool, 0);
+OFFSET_ASSERT(gfdResourcesHandle, size, 8);
+OFFSET_ASSERT(gfdResourcesHandle, pHeap, 16);
+OFFSET_ASSERT(gfdResourcesHandle, unk18, 24);
+OFFSET_ASSERT(gfdResourcesHandle, isValid, 56);
+OFFSET_ASSERT(gfdResourcesHandle, unk39, 57);
 
-struct gfdResourcesOwner_tag
+/// Size 0x18.
+typedef struct gfdResourcesOwner_tag
 {
-    u8 unk0[16];
-    gfdResourcesPool_tag *pPool;
-};
-SIZE_ASSERT(gfdResourcesOwner_tag, 24);
-OFFSET_ASSERT(gfdResourcesOwner_tag, unk0, 0);
-OFFSET_ASSERT(gfdResourcesOwner_tag, pPool, 16);
+    u8 unk0[16]; ///< 0x0
+    gfdResourcesPool *pPool; ///< 0x10
+} gfdResourcesOwner;
+SIZE_ASSERT(gfdResourcesOwner, 24);
+OFFSET_ASSERT(gfdResourcesOwner, unk0, 0);
+OFFSET_ASSERT(gfdResourcesOwner, pPool, 16);
 
-struct gfdResourcesPool_tag
+/// Size 0x28.
+typedef struct gfdResourcesPool_tag
 {
-    u8 unk0[32];
-    s32 usedBits;
-    u8 unk24[4];
-};
-SIZE_ASSERT(gfdResourcesPool_tag, 40);
-OFFSET_ASSERT(gfdResourcesPool_tag, unk0, 0);
-OFFSET_ASSERT(gfdResourcesPool_tag, usedBits, 32);
-OFFSET_ASSERT(gfdResourcesPool_tag, unk24, 36);
+    u8 unk0[32]; ///< 0x0
+    s32 usedBits; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} gfdResourcesPool;
+SIZE_ASSERT(gfdResourcesPool, 40);
+OFFSET_ASSERT(gfdResourcesPool, unk0, 0);
+OFFSET_ASSERT(gfdResourcesPool, usedBits, 32);
+OFFSET_ASSERT(gfdResourcesPool, unk24, 36);
 
-struct gfdTlsfBlock_tag
+/// Size 0x10.
+typedef struct gfdTlsfBlock_tag
 {
-    u8 unk0[8];
-    s64 size;
-};
-SIZE_ASSERT(gfdTlsfBlock_tag, 16);
-OFFSET_ASSERT(gfdTlsfBlock_tag, unk0, 0);
-OFFSET_ASSERT(gfdTlsfBlock_tag, size, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 size; ///< 0x8
+} gfdTlsfBlock;
+SIZE_ASSERT(gfdTlsfBlock, 16);
+OFFSET_ASSERT(gfdTlsfBlock, unk0, 0);
+OFFSET_ASSERT(gfdTlsfBlock, size, 8);
 
-struct gfdTlsfControl_tag
+/// Size 0x24.
+typedef struct gfdTlsfControl_tag
 {
-    u8 unk0[32];
-    s32 flBitmap;
-};
-SIZE_ASSERT(gfdTlsfControl_tag, 36);
-OFFSET_ASSERT(gfdTlsfControl_tag, unk0, 0);
-OFFSET_ASSERT(gfdTlsfControl_tag, flBitmap, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 flBitmap; ///< 0x20
+} gfdTlsfControl;
+SIZE_ASSERT(gfdTlsfControl, 36);
+OFFSET_ASSERT(gfdTlsfControl, unk0, 0);
+OFFSET_ASSERT(gfdTlsfControl, flBitmap, 32);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void tlsf_free(gfdResourcesPool_tag *a0, void *ptr);
-gfdTlsfBlock_tag *gfdResourcesFreeBlock(gfdTlsfControl_tag *a0, gfdTlsfBlock_tag *a1);
-gfdResourcesHandle_tag *gfdResourcesCreate(gfdTlsfPool_tag *pool, s64 size, char *label, s64 allocArg);
-void gfdResourcesRelease(gfdResources_tag *pResources);
-gfdResourcesAllocEx_ret_t *gfdResourcesAllocEx(gfdResourcesAllocator_tag *a0, s64 a1);
-void gfdResourcesEntryFree(gfdResourcesEntry_tag *entry);
-void gfdResourcesFreeDelayed(gfdResBuffer_tag *pResBuffer);
-void gfdResourcesFree(gfdResBuffer_tag *pResBuffer);
+void tlsf_free(gfdResourcesPool *a0, void *ptr);
+gfdTlsfBlock *gfdResourcesFreeBlock(gfdTlsfControl *a0, gfdTlsfBlock *a1);
+gfdResourcesHandle *gfdResourcesCreate(gfdTlsfPool *pool, s64 size, char *label, s64 allocArg);
+void gfdResourcesRelease(gfdResources *pResources);
+gfdResourcesAllocEx_ret_t *gfdResourcesAllocEx(gfdResourcesAllocator *a0, s64 a1);
+void gfdResourcesEntryFree(gfdResourcesEntry *entry);
+void gfdResourcesFreeDelayed(gfdResBuffer *pResBuffer);
+void gfdResourcesFree(gfdResBuffer *pResBuffer);
 #ifdef __cplusplus
 }
 #endif

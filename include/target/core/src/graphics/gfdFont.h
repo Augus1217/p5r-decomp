@@ -3,32 +3,33 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdResourceObject_tag
+/// Size 0x40.
+typedef struct gfdResourceObject_tag
 {
-    s64 pNode;
-    u8 unk8[32];
-    s32 resourceKind;
-    u8 unk2c[4];
-    void *pBuffer;
-    u8 ownsBuffer;
-    u8 unk39[7];
-};
-SIZE_ASSERT(gfdResourceObject_tag, 64);
-OFFSET_ASSERT(gfdResourceObject_tag, pNode, 0);
-OFFSET_ASSERT(gfdResourceObject_tag, unk8, 8);
-OFFSET_ASSERT(gfdResourceObject_tag, resourceKind, 40);
-OFFSET_ASSERT(gfdResourceObject_tag, unk2c, 44);
-OFFSET_ASSERT(gfdResourceObject_tag, pBuffer, 48);
-OFFSET_ASSERT(gfdResourceObject_tag, ownsBuffer, 56);
-OFFSET_ASSERT(gfdResourceObject_tag, unk39, 57);
+    s64 pNode; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    s32 resourceKind; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    void *pBuffer; ///< 0x30
+    u8 ownsBuffer; ///< 0x38
+    u8 unk39[7]; ///< 0x39
+} gfdResourceObject;
+SIZE_ASSERT(gfdResourceObject, 64);
+OFFSET_ASSERT(gfdResourceObject, pNode, 0);
+OFFSET_ASSERT(gfdResourceObject, unk8, 8);
+OFFSET_ASSERT(gfdResourceObject, resourceKind, 40);
+OFFSET_ASSERT(gfdResourceObject, unk2c, 44);
+OFFSET_ASSERT(gfdResourceObject, pBuffer, 48);
+OFFSET_ASSERT(gfdResourceObject, ownsBuffer, 56);
+OFFSET_ASSERT(gfdResourceObject, unk39, 57);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void gfdFontSystemInitialize(void);
 void gfdTextureDefaultRelease(void);
-gfdFont_tag *gfdFontCreateSystemFont(u32 type, gfdFontParams_tag *pParams);
-s64 gfdResourceRelease(gfdResourceObject_tag *a0);
+gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams);
+s64 gfdResourceRelease(gfdResourceObject *a0);
 #ifdef __cplusplus
 }
 #endif

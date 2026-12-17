@@ -4,81 +4,53 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Cam_overview_fields
+/// Size 0x80.
+class CutsceneCmd_Cam_overview
 {
-    u8 m_unk8[8];
-    s32 m_Type;
-    u8 m_unk14[44];
-    btlCutsceneAreaLink_tag *m_pAreaListTail;
-    s64 m_pAreaListBuffer;
-    u8 m_unk50[48];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_Type, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_unk14, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_pAreaListTail, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_pAreaListBuffer, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_fields, m_unk50, 72);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Type; ///< 0x10
+    u8 m_unk14[28]; ///< 0x14
+    s64 m_pBase; ///< 0x30
+    void *m_pAreaList; ///< 0x38
+    btlCutsceneAreaLink *m_pAreaListTail; ///< 0x40
+    s64 m_pAreaListBuffer; ///< 0x48
+    u8 m_unk50[48]; ///< 0x50
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_overview
-{
-    btl_event_CutsceneCmd_Cam_overview_fields fields;
     virtual ~CutsceneCmd_Cam_overview();
-    virtual s64 Read(void**a0, btl_event_CutsceneDataHeader*a1);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
+    virtual s64 Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void vf15();
     CutsceneCmd_Cam_overview();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_overview, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_overview, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_Type, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_pBase, 48);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_pAreaList, 56);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_pAreaListTail, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_pAreaListBuffer, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_overview, m_unk50, 80);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Cam_overview_vtbl
+/// Size 0x10.
+typedef struct btlCutsceneAreaLink_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*Init)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Cam_overview_vtbl, Init, 120);
-
-struct btlCutsceneAreaLink_tag
-{
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlCutsceneAreaLink_tag, 16);
-OFFSET_ASSERT(btlCutsceneAreaLink_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneAreaLink_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlCutsceneAreaLink;
+SIZE_ASSERT(btlCutsceneAreaLink, 16);
+OFFSET_ASSERT(btlCutsceneAreaLink, unk0, 0);
+OFFSET_ASSERT(btlCutsceneAreaLink, pNext, 8);

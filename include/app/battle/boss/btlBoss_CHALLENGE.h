@@ -4,499 +4,358 @@
 #include "forward.h"
 
 namespace btl { namespace boss { 
-struct CHALLENGE_fields
+/// Size 0x58.
+class CHALLENGE
 {
-    u8 m_unk8[80];
-};
-} }
-SIZE_ASSERT(btl_boss_CHALLENGE_fields, 80);
-OFFSET_ASSERT(btl_boss_CHALLENGE_fields, m_unk8, 0);
+public:
+    u8 m_unk8[48]; ///< 0x8
+    s64 m_pObject; ///< 0x38
+    btlParticipateListNode *m_pHead; ///< 0x40
+    btlBossActionListEntry **m_ppTail; ///< 0x48
+    s32 m_Count; ///< 0x50
+    u8 m_unk54[4]; ///< 0x54
 
-namespace btl { namespace boss { 
-struct CHALLENGE
-{
-    btl_boss_CHALLENGE_fields fields;
     virtual ~CHALLENGE();
-    static void Initialize(btl_Package*a1);
-    virtual s64 SortOrder(btlPackageEncountTable_tag*pkg, btlUnitList_tag*order);
-    virtual void CreateFormationFilename(char*a0, btl_Package*a1);
+    virtual void Load();
+    virtual s64 IsReady();
+    virtual s64 Update();
+    virtual void Initialize(btl::Package *a1);
+    virtual s64 SortOrder(btlPackageEncountTable *pkg, btlUnitList_t *order);
+    virtual void StartCharacterOrder(void *a0);
+    virtual btl::CameraController *ResetCamera();
+    virtual void CreateFormationFilename(char *a0, btl::Package *a1);
     virtual s64 PhaseBeginning(long a0);
-    virtual s64 ActionAIStart(long a0, btlActionHeroRef_tag*a1);
+    virtual s64 NopUpdate();
+    virtual s64 NopDraw();
+    virtual s64 IsEnabled();
+    virtual s64 PhaseBeginning_14();
+    virtual s64 ActionStandby();
+    virtual s64 NopInit();
+    virtual s64 ActionAIStart(long a0, btlActionHeroRef *a1);
     virtual s64 ActionAIStartForward();
+    virtual s64 Update_19();
+    virtual s64 NopFinish();
+    virtual s64 SetSkillLastAffect();
     virtual void UpdateOrder();
-    virtual void ActionPrepare(long a0, btl_action_Participate*a1);
+    virtual s64 ActionEndTurn();
+    virtual s64 ObjectCallIfFlag();
+    virtual s64 ActionDispatch();
+    virtual void ActionPrepare(long a0, btl::action::Participate *a1);
+    virtual s64 Finalize();
+    virtual s64 ApplyStage();
+    virtual s64 ActionStandby_29();
+    virtual s64 vf30();
+    virtual s64 ActionAIEnd();
+    virtual s64 BossProsecutorCalcEfficacy();
+    virtual s64 SetSkillLastAffect_33();
+    virtual s64 ActionEndTurn_34();
+    virtual s64 ActionEndInterrupt();
+    virtual s64 ActionDispatch_36();
+    virtual s64 vf37();
+    virtual s64 ActionReinforcement();
+    virtual s64 IsExtensionCheckHoldUp();
+    virtual s64 IsOccurrenceHoldUp();
+    virtual s64 IsMiss();
+    virtual s64 IsRecoveryDown();
+    virtual s64 IsPersonaPreparationAppearance();
+    virtual s64 SkillLookTarget();
+    virtual s64 SkillLookEmploy();
+    virtual s64 CreateSkillBEDEffectAndSEFilename();
+    virtual s64 IsLookingTargetOnCommandview();
+    virtual s64 UnitUpdateControl();
+    virtual s64 IsSwitchToChantSkillExtensionAnimation();
     virtual s64 IsChangeSkillExtensionAnimation();
+    virtual s64 ChangeSkillExtensionAnimation();
+    virtual s64 IsShowChantEffect();
+    virtual f64 GetSkillShotTiming();
+    virtual s64 IsLoadExtension();
+    virtual s64 HoldUpResult();
+    virtual s64 OnEnterNoop();
+    virtual s64 GetFlagOff();
     virtual s64 GetBossFlag();
     virtual s64 CalculateCamera();
-    virtual bool IsEnemyActionUnit(btlActionUnitWrapper_tag*a0);
+    virtual s64 GetKindNone();
+    virtual s64 GetCameraCollision();
+    virtual s64 PassThroughU32(s64 a0, s64 a1, s64 a2);
+    virtual s64 UpdateLocation();
+    virtual s64 IsAttackMovable();
+    virtual s64 GetInvalidId();
+    virtual s64 GetFormationData();
+    virtual s64 GetInvalidCollisionType();
+    virtual s64 AffectSkillEfficacy();
+    virtual s64 GetModeNone();
+    virtual s64 IsVisible();
+    virtual s64 IsEnabledAlways();
+    virtual s64 PlayInfoSupport_Command();
+    virtual s64 Summon();
+    virtual s64 OnUpdateNoop();
+    virtual s64 GetResultNone();
+    virtual s64 NoopThis();
+    virtual s64 GetCollisionType(s64 a0, s64 a1, s64 a2);
+    virtual s64 ReturnZero();
+    virtual s64 ReturnZeroB();
+    virtual s64 ReturnZeroC();
+    virtual bool IsEnemyActionUnit(btlActionUnitWrapper *a0);
     virtual s64 CheckSkillTrigger();
-    virtual s64 IsEnemyActionTarget(btlActionTargetRef_tag*a0);
-    virtual s64 GetEnemyActionValue(long a0, btlActionValueRef_tag*a1);
-    virtual bool IsEnemyFlagMatch(long a0, btlActionHeroRef_tag*a1);
+    virtual s64 ReturnZeroF();
+    virtual s64 IsEnemyActionTarget(btlActionTargetRef *a0);
+    virtual s64 GetEnemyActionValue(long a0, btlActionValueRef *a1);
+    virtual s64 ReturnZeroI();
+    virtual s64 NoopThisB();
+    virtual s64 ReturnOne();
+    virtual s64 ReturnZeroJ();
+    virtual s64 ReturnZeroK();
+    virtual s64 ReturnOneB();
+    virtual s64 ReturnZeroL();
+    virtual s64 ReturnOneC();
+    virtual bool IsEnemyFlagMatch(long a0, btlActionHeroRef *a1);
+    virtual s64 ReturnZeroM();
+    virtual s64 ReturnOneD();
+    virtual bool IsFlagUnset();
+    virtual void EmptyStrInitA();
+    virtual void EmptyStrInitB();
+    virtual void EmptyStrInitC();
+    virtual void EmptyStrInitD();
+    virtual void EmptyStrInitE();
+    virtual void EmptyStrInitF();
     virtual s64 IsCutsceneEnabled();
-    virtual void CreateCutscene(btlBossActionList_tag*pActions);
+    virtual void CreateCutscene(btlBossActionList *pActions);
+    virtual s64 HoldUpResult_106();
+    virtual s64 Crossfade();
+    virtual s64 CalculateCamera_108();
+    virtual s64 GetCameraCollision_109();
+    virtual s64 ConvertCameraInvisibleFlags();
+    virtual s64 UpdateLocation_111();
+    virtual s64 IsAttackMovable_112();
+    virtual s64 IsFormationFree(s64 a0, s32 a1, s32 a2);
+    virtual s64 GetFormationData_114();
+    virtual s64 GetCollisionType_115();
+    virtual s64 AffectSkillEfficacy_116(s64 a0, s64 a1, s64 a2);
+    virtual f64 IsVictory();
+    virtual s64 IsResult();
+    virtual s64 PlayInfoSupport_Command_119();
+    virtual s64 StubFalseA();
+    virtual s64 StubTrueA();
+    virtual s64 StubTrueB();
+    virtual s64 Arg0SetValue(s32 a0);
+    virtual s64 Arg0GetValue();
+    virtual s64 StubFalseB();
+    virtual s64 StubFalseC();
+    virtual s64 StubVoidA();
+    virtual s64 StubFalseD();
+    virtual s64 StubVoidB();
+    virtual s64 StubFalseE();
+    virtual s64 TruncToU16(s64 a0);
+    virtual s64 Summon_132();
 };
 } }
-SIZE_ASSERT(btl_boss_CHALLENGE, 88);
-OFFSET_ASSERT(btl_boss_CHALLENGE, fields, 8);
+SIZE_ASSERT(btl::boss::CHALLENGE, 88);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_unk8, 8);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_pObject, 56);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_pHead, 64);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_ppTail, 72);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_Count, 80);
+OFFSET_ASSERT(btl::boss::CHALLENGE, m_unk54, 84);
 
-namespace btl { namespace boss { 
-struct CHALLENGE_vtbl
+/// Size 0x30.
+typedef struct btlActionTargetLinkBody_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Load)(btlResidentDataBossParam_tag *);
-    s64(*IsReady)(void);
-    s64(*Update)(void);
-    void(*Initialize)(void);
-    s64(*SortOrder)(s64, s64);
-    void(*StartCharacterOrder)(btl_Package *, void *);
-    btl_CameraController *(*ResetCamera)(btl_Package *);
-    void(*CreateFormationFilename)(char *, btl_Package *);
-    s64(*PhaseBeginning)(void);
-    s64(*NopUpdate)(void);
-    s64(*NopDraw)(void);
-    s64(*IsEnabled)(void);
-    s64(*PhaseBeginning_14)(void);
-    s64(*ActionStandby)(void);
-    s64(*NopInit)(void);
-    s64(*Load_17)(void);
-    s64(*IsReady_18)(btlBossReadyState_tag *);
-    s64(*Update_19)(void);
-    s64(*NopFinish)(void);
-    s64(*SetSkillLastAffect)(void);
-    s64(*UpdateOrder)(void);
-    s64(*ActionEndTurn)(void);
-    s64(*ObjectCallIfFlag)(btlActorFlags_tag *);
-    s64(*ActionDispatch)(void);
-    s64(*PhaseBeginning_26)(void);
-    s64(*Finalize)(void);
-    s64(*ApplyStage)(void);
-    s64(*ActionStandby_29)(void);
-    s64(*ActionAIStart)(void);
-    s64(*ActionAIEnd)(void);
-    s64(*BossProsecutorCalcEfficacy)(void);
-    s64(*SetSkillLastAffect_33)(void);
-    s64(*ActionEndTurn_34)(void);
-    s64(*ActionEndInterrupt)(void);
-    s64(*ActionDispatch_36)(void);
-    s64(*ActionPrepare)(void);
-    s64(*ActionReinforcement)(void);
-    s64(*IsExtensionCheckHoldUp)(void);
-    s64(*IsOccurrenceHoldUp)(void);
-    s64(*IsMiss)(void);
-    s64(*IsRecoveryDown)(void);
-    s64(*IsPersonaPreparationAppearance)(void);
-    s64(*SkillLookTarget)(void);
-    s64(*SkillLookEmploy)(void);
-    s64(*CreateSkillBEDEffectAndSEFilename)(void);
-    s64(*IsLookingTargetOnCommandview)(void);
-    s64(*UnitUpdateControl)(void);
-    s64(*IsSwitchToChantSkillExtensionAnimation)(void);
-    s64(*IsChangeSkillExtensionAnimation)(void);
-    s64(*ChangeSkillExtensionAnimation)(void);
-    s64(*IsShowChantEffect)(void);
-    f64(*GetSkillShotTiming)(void);
-    s64(*IsLoadExtension)(void);
-    s64(*HoldUpResult)(void);
-    s64(*OnEnterNoop)(void);
-    s64(*GetFlagOff)(void);
-    s64(*GetBossFlag)(void);
-    s64(*CalculateCamera)(void);
-    s64(*GetKindNone)(void);
-    s64(*GetCameraCollision)(void);
-    s64(*PassThroughU32)(s64, s64, s64);
-    s64(*UpdateLocation)(void);
-    s64(*IsAttackMovable)(void);
-    s64(*GetInvalidId)(void);
-    s64(*GetFormationData)(void);
-    s64(*GetInvalidCollisionType)(void);
-    s64(*AffectSkillEfficacy)(void);
-    s64(*GetModeNone)(void);
-    s64(*IsVisible)(void);
-    s64(*IsEnabledAlways)(void);
-    s64(*PlayInfoSupport_Command)(void);
-    s64(*Summon)(void);
-    s64(*OnUpdateNoop)(void);
-    s64(*GetResultNone)(void);
-    s64(*NoopThis)(void);
-    s64(*GetCollisionType)(s64, s64, s64);
-    s64(*ReturnZero)(void);
-    s64(*ReturnZeroB)(void);
-    s64(*ReturnZeroC)(void);
-    s64(*IsEnemyActionUnit)(void);
-    s64(*CheckSkillTrigger)(void);
-    s64(*ReturnZeroF)(void);
-    s64(*IsEnemyActionTarget)(void);
-    s64(*GetEnemyActionValue)(void);
-    s64(*ReturnZeroI)(void);
-    s64(*NoopThisB)(void);
-    s64(*ReturnOne)(void);
-    s64(*ReturnZeroJ)(void);
-    s64(*ReturnZeroK)(void);
-    s64(*ReturnOneB)(void);
-    s64(*ReturnZeroL)(void);
-    s64(*ReturnOneC)(void);
-    bool(*IsEnemyFlagMatch)(s64, btlBossActionData_tag *);
-    s64(*ReturnZeroM)(void);
-    s64(*ReturnOneD)(void);
-    bool(*IsFlagUnset)(btlActor_tag *);
-    void *EmptyStrInitA;
-    void *EmptyStrInitB;
-    void *EmptyStrInitC;
-    void *EmptyStrInitD;
-    void *EmptyStrInitE;
-    void *EmptyStrInitF;
-    s64(*IsCutsceneEnabled)(btlBossProsecutorEncountTable_tag *, btlBossProsecutorUpdateWork_tag *);
-    void(*CreateCutscene)(btlBossProsecutorCutsceneSource_tag *);
-    s64(*HoldUpResult_106)(void);
-    s64(*Crossfade)(void);
-    s64(*CalculateCamera_108)(void);
-    s64(*GetCameraCollision_109)(void);
-    s64(*ConvertCameraInvisibleFlags)(void);
-    s64(*UpdateLocation_111)(void);
-    s64(*IsAttackMovable_112)(void);
-    s64(*IsFormationFree)(s64, s32, s32);
-    s64(*GetFormationData_114)(void);
-    s64(*GetCollisionType_115)(void);
-    s64(*AffectSkillEfficacy_116)(s64, s64, s64);
-    f64(*IsVictory)(void);
-    s64(*IsResult)(void);
-    s64(*PlayInfoSupport_Command_119)(void);
-    s64(*StubFalseA)(void);
-    s64(*StubTrueA)(void);
-    s64(*StubTrueB)(void);
-    s64(*Arg0SetValue)(s32);
-    s64(*Arg0GetValue)(void);
-    s64(*StubFalseB)(void);
-    s64(*StubFalseC)(void);
-    s64(*StubVoidA)(void);
-    s64(*StubFalseD)(void);
-    s64(*StubVoidB)(void);
-    s64(*StubFalseE)(void);
-    s64(*TruncToU16)(s64);
-    s64(*Summon_132)(void);
-};
-} }
-SIZE_ASSERT(btl_boss_CHALLENGE_vtbl, 1064);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Load, 16);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsReady, 24);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Update, 32);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Initialize, 40);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, SortOrder, 48);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StartCharacterOrder, 56);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ResetCamera, 64);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CreateFormationFilename, 72);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PhaseBeginning, 80);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NopUpdate, 88);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NopDraw, 96);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsEnabled, 104);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PhaseBeginning_14, 112);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionStandby, 120);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NopInit, 128);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Load_17, 136);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsReady_18, 144);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Update_19, 152);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NopFinish, 160);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, SetSkillLastAffect, 168);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, UpdateOrder, 176);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionEndTurn, 184);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ObjectCallIfFlag, 192);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionDispatch, 200);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PhaseBeginning_26, 208);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Finalize, 216);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ApplyStage, 224);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionStandby_29, 232);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionAIStart, 240);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionAIEnd, 248);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, BossProsecutorCalcEfficacy, 256);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, SetSkillLastAffect_33, 264);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionEndTurn_34, 272);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionEndInterrupt, 280);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionDispatch_36, 288);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionPrepare, 296);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ActionReinforcement, 304);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsExtensionCheckHoldUp, 312);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsOccurrenceHoldUp, 320);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsMiss, 328);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsRecoveryDown, 336);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsPersonaPreparationAppearance, 344);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, SkillLookTarget, 352);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, SkillLookEmploy, 360);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CreateSkillBEDEffectAndSEFilename, 368);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsLookingTargetOnCommandview, 376);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, UnitUpdateControl, 384);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsSwitchToChantSkillExtensionAnimation, 392);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsChangeSkillExtensionAnimation, 400);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ChangeSkillExtensionAnimation, 408);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsShowChantEffect, 416);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetSkillShotTiming, 424);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsLoadExtension, 432);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, HoldUpResult, 440);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, OnEnterNoop, 448);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetFlagOff, 456);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetBossFlag, 464);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CalculateCamera, 472);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetKindNone, 480);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetCameraCollision, 488);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PassThroughU32, 496);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, UpdateLocation, 504);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsAttackMovable, 512);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetInvalidId, 520);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetFormationData, 528);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetInvalidCollisionType, 536);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, AffectSkillEfficacy, 544);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetModeNone, 552);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsVisible, 560);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsEnabledAlways, 568);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PlayInfoSupport_Command, 576);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Summon, 584);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, OnUpdateNoop, 592);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetResultNone, 600);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NoopThis, 608);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetCollisionType, 616);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZero, 624);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroB, 632);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroC, 640);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsEnemyActionUnit, 648);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CheckSkillTrigger, 656);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroF, 664);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsEnemyActionTarget, 672);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetEnemyActionValue, 680);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroI, 688);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, NoopThisB, 696);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnOne, 704);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroJ, 712);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroK, 720);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnOneB, 728);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroL, 736);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnOneC, 744);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsEnemyFlagMatch, 752);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnZeroM, 760);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ReturnOneD, 768);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsFlagUnset, 776);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitA, 784);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitB, 792);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitC, 800);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitD, 808);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitE, 816);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, EmptyStrInitF, 824);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsCutsceneEnabled, 832);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CreateCutscene, 840);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, HoldUpResult_106, 848);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Crossfade, 856);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, CalculateCamera_108, 864);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetCameraCollision_109, 872);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, ConvertCameraInvisibleFlags, 880);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, UpdateLocation_111, 888);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsAttackMovable_112, 896);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsFormationFree, 904);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetFormationData_114, 912);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, GetCollisionType_115, 920);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, AffectSkillEfficacy_116, 928);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsVictory, 936);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, IsResult, 944);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, PlayInfoSupport_Command_119, 952);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubFalseA, 960);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubTrueA, 968);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubTrueB, 976);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Arg0SetValue, 984);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Arg0GetValue, 992);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubFalseB, 1000);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubFalseC, 1008);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubVoidA, 1016);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubFalseD, 1024);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubVoidB, 1032);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, StubFalseE, 1040);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, TruncToU16, 1048);
-OFFSET_ASSERT(btl_boss_CHALLENGE_vtbl, Summon_132, 1056);
+    btlSmartPointerNode *pUnit; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlActionTargetLink *pLink; ///< 0x28
+} btlActionTargetLinkBody;
+SIZE_ASSERT(btlActionTargetLinkBody, 48);
+OFFSET_ASSERT(btlActionTargetLinkBody, pUnit, 0);
+OFFSET_ASSERT(btlActionTargetLinkBody, unk8, 8);
+OFFSET_ASSERT(btlActionTargetLinkBody, pLink, 40);
 
-struct btlActionTargetLinkBody_tag
+/// Size 0x20.
+typedef struct btlActionTargetRef_tag
 {
-    u8 unk0[40];
-    btlActionTargetLink_tag *pLink;
-};
-SIZE_ASSERT(btlActionTargetLinkBody_tag, 48);
-OFFSET_ASSERT(btlActionTargetLinkBody_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTargetLinkBody_tag, pLink, 40);
+    u8 unk0[24]; ///< 0x0
+    btlActionTargetLinkBody *pLinkBody; ///< 0x18
+} btlActionTargetRef;
+SIZE_ASSERT(btlActionTargetRef, 32);
+OFFSET_ASSERT(btlActionTargetRef, unk0, 0);
+OFFSET_ASSERT(btlActionTargetRef, pLinkBody, 24);
 
-struct btlActionTargetRef_tag
+/// Size 0x30.
+typedef struct btlActionUnitBody_tag
 {
-    u8 unk0[24];
-    btlActionTargetLinkBody_tag *pLinkBody;
-};
-SIZE_ASSERT(btlActionTargetRef_tag, 32);
-OFFSET_ASSERT(btlActionTargetRef_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTargetRef_tag, pLinkBody, 24);
+    btlSmartPointerNode *pUnit; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlActionUnitLink *pLink; ///< 0x28
+} btlActionUnitBody;
+SIZE_ASSERT(btlActionUnitBody, 48);
+OFFSET_ASSERT(btlActionUnitBody, pUnit, 0);
+OFFSET_ASSERT(btlActionUnitBody, unk8, 8);
+OFFSET_ASSERT(btlActionUnitBody, pLink, 40);
 
-struct btlActionUnitBody_tag
+/// Size 0x10.
+typedef struct btlActionUnitLink_tag
 {
-    u8 unk0[40];
-    btlActionUnitLink_tag *pLink;
-};
-SIZE_ASSERT(btlActionUnitBody_tag, 48);
-OFFSET_ASSERT(btlActionUnitBody_tag, unk0, 0);
-OFFSET_ASSERT(btlActionUnitBody_tag, pLink, 40);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionUnitLink;
+SIZE_ASSERT(btlActionUnitLink, 16);
+OFFSET_ASSERT(btlActionUnitLink, unk0, 0);
+OFFSET_ASSERT(btlActionUnitLink, unk8, 8);
 
-struct btlActionUnitLink_tag
+/// Size 0x20.
+typedef struct btlActionUnitWrapper_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionUnitLink_tag, 16);
-OFFSET_ASSERT(btlActionUnitLink_tag, unk0, 0);
-OFFSET_ASSERT(btlActionUnitLink_tag, unk8, 8);
+    u8 unk0[24]; ///< 0x0
+    btlActionUnitBody *pBody; ///< 0x18
+} btlActionUnitWrapper;
+SIZE_ASSERT(btlActionUnitWrapper, 32);
+OFFSET_ASSERT(btlActionUnitWrapper, unk0, 0);
+OFFSET_ASSERT(btlActionUnitWrapper, pBody, 24);
 
-struct btlActionUnitWrapper_tag
+/// Size 0x60.
+typedef struct btlActionValueBody_tag
 {
-    u8 unk0[24];
-    btlActionUnitBody_tag *pBody;
-};
-SIZE_ASSERT(btlActionUnitWrapper_tag, 32);
-OFFSET_ASSERT(btlActionUnitWrapper_tag, unk0, 0);
-OFFSET_ASSERT(btlActionUnitWrapper_tag, pBody, 24);
+    u8 unk0[40]; ///< 0x0
+    btlActionValueLink *pLink; ///< 0x28
+    btlSmartPointerNode *pNode; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    btlActionValueSlot *unk50; ///< 0x50
+    btlActionValueTail *unk58; ///< 0x58
+} btlActionValueBody;
+SIZE_ASSERT(btlActionValueBody, 96);
+OFFSET_ASSERT(btlActionValueBody, unk0, 0);
+OFFSET_ASSERT(btlActionValueBody, pLink, 40);
+OFFSET_ASSERT(btlActionValueBody, pNode, 48);
+OFFSET_ASSERT(btlActionValueBody, unk38, 56);
+OFFSET_ASSERT(btlActionValueBody, unk50, 80);
+OFFSET_ASSERT(btlActionValueBody, unk58, 88);
 
-struct btlActionValueBody_tag
+/// Size 0x10.
+typedef struct btlActionValueLink_tag
 {
-    u8 unk0[40];
-    btlActionValueLink_tag *pLink;
-    u8 unk30[32];
-    btlActionValueSlot_tag *unk50;
-    btlActionValueTail_tag *unk58;
-};
-SIZE_ASSERT(btlActionValueBody_tag, 96);
-OFFSET_ASSERT(btlActionValueBody_tag, unk0, 0);
-OFFSET_ASSERT(btlActionValueBody_tag, pLink, 40);
-OFFSET_ASSERT(btlActionValueBody_tag, unk30, 48);
-OFFSET_ASSERT(btlActionValueBody_tag, unk50, 80);
-OFFSET_ASSERT(btlActionValueBody_tag, unk58, 88);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionValueLink;
+SIZE_ASSERT(btlActionValueLink, 16);
+OFFSET_ASSERT(btlActionValueLink, unk0, 0);
+OFFSET_ASSERT(btlActionValueLink, unk8, 8);
 
-struct btlActionValueLink_tag
+/// Size 0x20.
+typedef struct btlActionValueRef_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionValueLink_tag, 16);
-OFFSET_ASSERT(btlActionValueLink_tag, unk0, 0);
-OFFSET_ASSERT(btlActionValueLink_tag, unk8, 8);
+    u8 unk0[24]; ///< 0x0
+    btlActionValueBody *pBody; ///< 0x18
+} btlActionValueRef;
+SIZE_ASSERT(btlActionValueRef, 32);
+OFFSET_ASSERT(btlActionValueRef, unk0, 0);
+OFFSET_ASSERT(btlActionValueRef, pBody, 24);
 
-struct btlActionValueRef_tag
+/// Size 0x10.
+typedef struct btlActionValueSlot_tag
 {
-    u8 unk0[24];
-    btlActionValueBody_tag *pBody;
-};
-SIZE_ASSERT(btlActionValueRef_tag, 32);
-OFFSET_ASSERT(btlActionValueRef_tag, unk0, 0);
-OFFSET_ASSERT(btlActionValueRef_tag, pBody, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionValueSlot;
+SIZE_ASSERT(btlActionValueSlot, 16);
+OFFSET_ASSERT(btlActionValueSlot, unk0, 0);
+OFFSET_ASSERT(btlActionValueSlot, unk8, 8);
 
-struct btlActionValueSlot_tag
+/// Size 0x34.
+typedef struct btlActionValueTail_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionValueSlot_tag, 16);
-OFFSET_ASSERT(btlActionValueSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlActionValueSlot_tag, unk8, 8);
+    u8 unk0[48]; ///< 0x0
+    s32 unk30; ///< 0x30
+} btlActionValueTail;
+SIZE_ASSERT(btlActionValueTail, 52);
+OFFSET_ASSERT(btlActionValueTail, unk0, 0);
+OFFSET_ASSERT(btlActionValueTail, unk30, 48);
 
-struct btlActionValueTail_tag
+/// Size 0x10.
+typedef struct btlBossActionListEntry_tag
 {
-    u8 unk0[48];
-    s32 unk30;
-};
-SIZE_ASSERT(btlActionValueTail_tag, 52);
-OFFSET_ASSERT(btlActionValueTail_tag, unk0, 0);
-OFFSET_ASSERT(btlActionValueTail_tag, unk30, 48);
+    s64 pNext; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossActionListEntry;
+SIZE_ASSERT(btlBossActionListEntry, 16);
+OFFSET_ASSERT(btlBossActionListEntry, pNext, 0);
+OFFSET_ASSERT(btlBossActionListEntry, pPrev, 8);
 
-struct btlBossActionListEntry_tag
+/// Size 0x138.
+typedef struct btlBossActionList_tag
 {
-    s64 pNext;
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossActionListEntry_tag, 16);
-OFFSET_ASSERT(btlBossActionListEntry_tag, pNext, 0);
-OFFSET_ASSERT(btlBossActionListEntry_tag, pPrev, 8);
+    u8 unk0[304]; ///< 0x0
+    btlBossActionListEntry *pActionList; ///< 0x130
+} btlBossActionList;
+SIZE_ASSERT(btlBossActionList, 312);
+OFFSET_ASSERT(btlBossActionList, unk0, 0);
+OFFSET_ASSERT(btlBossActionList, pActionList, 304);
 
-struct btlBossActionList_tag
+/// Size 0x48.
+typedef struct btlBossChallengeWideNodeOwner_tag
 {
-    u8 unk0[304];
-    btlBossActionListEntry_tag *pActionList;
-};
-SIZE_ASSERT(btlBossActionList_tag, 312);
-OFFSET_ASSERT(btlBossActionList_tag, unk0, 0);
-OFFSET_ASSERT(btlBossActionList_tag, pActionList, 304);
+    s64 pVtbl; ///< 0x0
+    s64 pSmartPtr; ///< 0x8
+    s64 pAllocator; ///< 0x10
+    s64 pNode; ///< 0x18
+    s64 pObject; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 nodeList; ///< 0x38
+    s64 listHead; ///< 0x40
+} btlBossChallengeWideNodeOwner;
+SIZE_ASSERT(btlBossChallengeWideNodeOwner, 72);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, pVtbl, 0);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, pSmartPtr, 8);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, pAllocator, 16);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, pNode, 24);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, pObject, 32);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, unk28, 40);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, nodeList, 56);
+OFFSET_ASSERT(btlBossChallengeWideNodeOwner, listHead, 64);
 
-struct btlBossChallengeWideNodeOwner_tag
+/// Size 0x8.
+class btlBossWideNodeList
 {
-    u8 unk0[8];
-    s64 pSmartPtr;
-    s64 pAllocator;
-    s64 pNode;
-    s64 pObject;
-    u8 unk28[16];
-    s64 nodeList;
-    s64 listHead;
-};
-SIZE_ASSERT(btlBossChallengeWideNodeOwner_tag, 72);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, unk0, 0);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, pSmartPtr, 8);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, pAllocator, 16);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, pNode, 24);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, pObject, 32);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, unk28, 40);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, nodeList, 56);
-OFFSET_ASSERT(btlBossChallengeWideNodeOwner_tag, listHead, 64);
-
-struct btlBossNodeListOps_tag
-{
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(btlBossNodeListOps_tag, 32);
-OFFSET_ASSERT(btlBossNodeListOps_tag, unk0, 0);
-OFFSET_ASSERT(btlBossNodeListOps_tag, pCallback, 24);
-
-struct btlBossWideNodeList
-{
+public:
     virtual ~btlBossWideNodeList();
-    s64 NewNode(long a0, long a3, long a4);
-    void FreeNode(void*a0);
+    virtual s64 NewNode(long a0, long a3, long a4);
+    virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlBossWideNodeList, 8);
 
-struct btlBossWideNodeListData_tag
+/// Size 0x20.
+class btlBossWideNodeListData_tag
 {
-    btlBossNodeListOps_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlBossWideNodeListData_tag, 32);
-OFFSET_ASSERT(btlBossWideNodeListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlBossWideNodeListData_tag, pHead, 8);
-OFFSET_ASSERT(btlBossWideNodeListData_tag, unk10, 16);
-OFFSET_ASSERT(btlBossWideNodeListData_tag, unk18, 24);
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlBossWideNodeList_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*NewNode)(s64, s64, s64);
-    void(*FreeNode)(s64);
+    virtual ~btlBossWideNodeListData_tag();
 };
-SIZE_ASSERT(btlBossWideNodeList_vtbl, 32);
-OFFSET_ASSERT(btlBossWideNodeList_vtbl, dtor, 0);
-OFFSET_ASSERT(btlBossWideNodeList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlBossWideNodeList_vtbl, NewNode, 16);
-OFFSET_ASSERT(btlBossWideNodeList_vtbl, FreeNode, 24);
+SIZE_ASSERT(btlBossWideNodeListData, 32);
+OFFSET_ASSERT(btlBossWideNodeListData, pHead, 8);
+OFFSET_ASSERT(btlBossWideNodeListData, unk10, 16);
+OFFSET_ASSERT(btlBossWideNodeListData, unk18, 24);
 
-struct btlPackageEncountTable_tag
+/// Size 0x280.
+typedef struct btlPackageEncountTable_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlPackageEncountTable_tag, 640);
-OFFSET_ASSERT(btlPackageEncountTable_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageEncountTable_tag, encountId, 636);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlPackageEncountTable;
+SIZE_ASSERT(btlPackageEncountTable, 640);
+OFFSET_ASSERT(btlPackageEncountTable, unk0, 0);
+OFFSET_ASSERT(btlPackageEncountTable, encountId, 636);
+
+/// Size 0x18.
+typedef struct btlParticipateListNode_tag
+{
+    btlParticipateListNode *pNext; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 num; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} btlParticipateListNode;
+SIZE_ASSERT(btlParticipateListNode, 24);
+OFFSET_ASSERT(btlParticipateListNode, pNext, 0);
+OFFSET_ASSERT(btlParticipateListNode, unk8, 8);
+OFFSET_ASSERT(btlParticipateListNode, num, 16);
+OFFSET_ASSERT(btlParticipateListNode, unk14, 20);

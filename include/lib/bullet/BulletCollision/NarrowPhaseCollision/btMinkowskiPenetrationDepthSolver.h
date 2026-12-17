@@ -3,96 +3,73 @@
 #include "types.h"
 #include "forward.h"
 
-struct btMinkowskiPenetrationDepthSolver
+class btMinkowskiPenetrationDepthSolver
 {
+public:
     // layout unknown: no IDB struct
-    static bool calcPenDepth(btVoronoiSimplexSolver&a0, btConvexShape const*a1, btConvexShape const*a2, btTransform const&a3, btTransform const&a4, btVector3&a5, btVector3&a6, btVector3&a7, btIDebugDraw*a8, btStackAlloc*a9);
+    static bool calcPenDepth(btVoronoiSimplexSolver &a0, btConvexShape const*a1, btConvexShape const*a2, btTransform const&a3, btTransform const&a4, btVector3 &a5, btVector3 &a6, btVector3 &a7, btIDebugDraw *a8, btStackAlloc *a9);
     static s64 *getPenetrationDirections();
     ~btMinkowskiPenetrationDepthSolver();
 };
 
-struct bulletManifoldCache_fields
+/// Size 0x30.
+class bulletManifoldCache
 {
-    s64 m_pObjectA;
-    s64 m_pObjectB;
-    s64 m_pPool;
-    s64 m_pNext;
-    f32 m_threshold;
-    u8 m_isValid;
-    u8 m_unk2d[3];
-};
-SIZE_ASSERT(bulletManifoldCache_fields, 40);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_pObjectA, 0);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_pObjectB, 8);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_pPool, 16);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_pNext, 24);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_threshold, 32);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_isValid, 36);
-OFFSET_ASSERT(bulletManifoldCache_fields, m_unk2d, 37);
+public:
+    s64 m_pObjectA; ///< 0x8
+    s64 m_pObjectB; ///< 0x10
+    s64 m_pPool; ///< 0x18
+    s64 m_pNext; ///< 0x20
+    f32 m_threshold; ///< 0x28
+    u8 m_isValid; ///< 0x2C
+    u8 m_unk2d[3]; ///< 0x2D
 
-struct bulletManifoldCache
-{
-    bulletManifoldCache_fields fields;
     virtual ~bulletManifoldCache();
 };
 SIZE_ASSERT(bulletManifoldCache, 48);
-OFFSET_ASSERT(bulletManifoldCache, fields, 8);
+OFFSET_ASSERT(bulletManifoldCache, m_pObjectA, 8);
+OFFSET_ASSERT(bulletManifoldCache, m_pObjectB, 16);
+OFFSET_ASSERT(bulletManifoldCache, m_pPool, 24);
+OFFSET_ASSERT(bulletManifoldCache, m_pNext, 32);
+OFFSET_ASSERT(bulletManifoldCache, m_threshold, 40);
+OFFSET_ASSERT(bulletManifoldCache, m_isValid, 44);
+OFFSET_ASSERT(bulletManifoldCache, m_unk2d, 45);
 
-struct bulletManifoldCache_vtbl
+/// Size 0x8.
+class bulletPenetrationDepthSolver
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*vf2)(void);
-    void(*vf3)(void);
-    s64(*vf4)(u64 *, s64 *, f32);
-};
-SIZE_ASSERT(bulletManifoldCache_vtbl, 40);
-OFFSET_ASSERT(bulletManifoldCache_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletManifoldCache_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletManifoldCache_vtbl, vf2, 16);
-OFFSET_ASSERT(bulletManifoldCache_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletManifoldCache_vtbl, vf4, 32);
-
-struct bulletPenetrationDepthSolver
-{
+public:
     virtual ~bulletPenetrationDepthSolver();
+    virtual bool calcPenDepth(s64 a0, u32 *a1, u32 *a2, f32 *a3, f32 *a4, f32 *a5, s64 a6, u64 *a7, s64 a8);
 };
 SIZE_ASSERT(bulletPenetrationDepthSolver, 8);
 
-struct bulletPenetrationDepthSolver_vtbl
+/// Size 0x10.
+typedef struct gameDepthOutput_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*calcPenDepth)(s64, u32 *, u32 *, f32 *, f32 *, f32 *, s64, u64 *, s64);
-};
-SIZE_ASSERT(bulletPenetrationDepthSolver_vtbl, 24);
-OFFSET_ASSERT(bulletPenetrationDepthSolver_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletPenetrationDepthSolver_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletPenetrationDepthSolver_vtbl, calcPenDepth, 16);
+    s64 posX; ///< 0x0
+    s64 depth; ///< 0x8
+} gameDepthOutput;
+SIZE_ASSERT(gameDepthOutput, 16);
+OFFSET_ASSERT(gameDepthOutput, posX, 0);
+OFFSET_ASSERT(gameDepthOutput, depth, 8);
 
-struct gameDepthOutput_tag
+/// Size 0x10.
+typedef struct gameFieldDestRef_tag
 {
-    u8 unk0[8];
-    s64 depth;
-};
-SIZE_ASSERT(gameDepthOutput_tag, 16);
-OFFSET_ASSERT(gameDepthOutput_tag, unk0, 0);
-OFFSET_ASSERT(gameDepthOutput_tag, depth, 8);
+    s64 pObject; ///< 0x0
+    s64 ref; ///< 0x8
+} gameFieldDestRef;
+SIZE_ASSERT(gameFieldDestRef, 16);
+OFFSET_ASSERT(gameFieldDestRef, pObject, 0);
+OFFSET_ASSERT(gameFieldDestRef, ref, 8);
 
-struct gameFieldDestRef_tag
+/// Size 0x10.
+typedef struct gameFieldSourceRef_tag
 {
-    u8 unk0[8];
-    s64 ref;
-};
-SIZE_ASSERT(gameFieldDestRef_tag, 16);
-OFFSET_ASSERT(gameFieldDestRef_tag, unk0, 0);
-OFFSET_ASSERT(gameFieldDestRef_tag, ref, 8);
-
-struct gameFieldSourceRef_tag
-{
-    u8 unk0[8];
-    s64 ref;
-};
-SIZE_ASSERT(gameFieldSourceRef_tag, 16);
-OFFSET_ASSERT(gameFieldSourceRef_tag, unk0, 0);
-OFFSET_ASSERT(gameFieldSourceRef_tag, ref, 8);
+    s64 pObject; ///< 0x0
+    s64 ref; ///< 0x8
+} gameFieldSourceRef;
+SIZE_ASSERT(gameFieldSourceRef, 16);
+OFFSET_ASSERT(gameFieldSourceRef, pObject, 0);
+OFFSET_ASSERT(gameFieldSourceRef, ref, 8);

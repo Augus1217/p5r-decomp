@@ -5,41 +5,44 @@
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct ConnectStationJob
+/// Size 0x78.
+class ConnectStationJob
 {
-    s64 m_unk0;
-    u8 m_unk8[40];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[24];
-    s32 m_unk60;
-    u8 m_unk64[4];
-    s64 m_unk68;
-    s64 m_unk70;
-    ~ConnectStationJob();
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
-    nn_pia_Result StartupImpl(nn_pia_common_AsyncContext*a0, nn_pia_mesh_MeshStation*a1, nn_pia_transport_StationLocation const&a2, bool a3);
-    s64 CleanupImpl();
-    s64 CheckErrorOccurredImpl();
-    void *Delete(void*a0);
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
+    s64 m_pModuleData; ///< 0x30
+    s64 m_pRequest; ///< 0x38
+    s64 m_pStepName; ///< 0x40
+    u8 m_unk48[24]; ///< 0x48
+    s32 m_retryCount; ///< 0x60
+    u8 m_unk64[4]; ///< 0x64
+    s64 m_pAsyncContext; ///< 0x68
+    s64 m_pStation; ///< 0x70
+
+    void *Delete(void *a0);
     ConnectStationJob();
-    s64 Startup(nn_pia_common_AsyncContext*a0, nn_pia_mesh_MeshStation*a1, nn_pia_transport_StationLocation const&a2, bool a3, int a4);
+    ~ConnectStationJob();
+    s64 Startup(nn::pia::common::AsyncContext *a0, nn::pia::mesh::MeshStation *a1, nn::pia::transport::StationLocation const&a2, bool a3, int a4);
+    nn::pia::Result StartupImpl(nn::pia::common::AsyncContext *a0, nn::pia::mesh::MeshStation *a1, nn::pia::transport::StationLocation const&a2, bool a3);
     s64 Update();
     bool SendRequest();
     s64 Fail();
     s64 CheckConnectionResult();
-    static s64 Create(nn_pia_common_HeapManager*a0);
+    s64 CheckErrorOccurredImpl();
+    s64 CleanupImpl();
+    void Trace(nn::pia::common::TraceFlag const&a0) const;
+    static s64 Create(nn::pia::common::HeapManager *a0);
 };
 } } }
-SIZE_ASSERT(nn_pia_mesh_ConnectStationJob, 120);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk64, 100);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_mesh_ConnectStationJob, m_unk70, 112);
+SIZE_ASSERT(nn::pia::mesh::ConnectStationJob, 120);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pModuleData, 48);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pRequest, 56);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pStepName, 64);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_retryCount, 96);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pAsyncContext, 104);
+OFFSET_ASSERT(nn::pia::mesh::ConnectStationJob, m_pStation, 112);

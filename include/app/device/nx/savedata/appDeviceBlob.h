@@ -3,81 +3,70 @@
 #include "types.h"
 #include "forward.h"
 
-struct appBlobCallback_tag
+/// Size 0x28.
+typedef struct appBlobCallback_tag
 {
-    u8 unk0[32];
-    s64 pNext;
-};
-SIZE_ASSERT(appBlobCallback_tag, 40);
-OFFSET_ASSERT(appBlobCallback_tag, unk0, 0);
-OFFSET_ASSERT(appBlobCallback_tag, pNext, 32);
+    s64 pVtbl; ///< 0x0
+    s64 pCallback; ///< 0x8
+    s64 pArg; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pNext; ///< 0x20
+} appBlobCallback;
+SIZE_ASSERT(appBlobCallback, 40);
+OFFSET_ASSERT(appBlobCallback, pVtbl, 0);
+OFFSET_ASSERT(appBlobCallback, pCallback, 8);
+OFFSET_ASSERT(appBlobCallback, pArg, 16);
+OFFSET_ASSERT(appBlobCallback, unk18, 24);
+OFFSET_ASSERT(appBlobCallback, pNext, 32);
 
-struct appDeviceBlob
+/// Size 0x8.
+class appDeviceBlob
 {
+public:
     virtual ~appDeviceBlob();
     virtual bool MatchId(long a0, unsigned long a1);
     virtual s64 GetSize();
-    virtual s64 Load(appBlobBuf_tag*a0);
+    virtual s64 Load(appBlobBuf *a0);
     virtual s64 Visit();
+    virtual s64 SaveDataPackIsItemsReady();
     virtual s64 Pack();
     virtual s64 Unpack();
+    virtual s64 ObjectReset();
     appDeviceBlob(long a0);
 };
 SIZE_ASSERT(appDeviceBlob, 8);
 
-struct appDeviceBlob_vtbl
+/// Size 0x28.
+typedef struct appSaveArchiveBlock_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*MatchId)(s64, u64);
-    s64(*GetSize)(void);
-    s64(*Load)(appSaveBuffer_tag *);
-    s64(*Visit)(void);
-    s64(*vf6)(void);
-    s64(*Pack)(void);
-    s64(*Unpack)(void);
-    s64(*ObjectReset)(void);
-};
-SIZE_ASSERT(appDeviceBlob_vtbl, 80);
-OFFSET_ASSERT(appDeviceBlob_vtbl, dtor, 0);
-OFFSET_ASSERT(appDeviceBlob_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceBlob_vtbl, MatchId, 16);
-OFFSET_ASSERT(appDeviceBlob_vtbl, GetSize, 24);
-OFFSET_ASSERT(appDeviceBlob_vtbl, Load, 32);
-OFFSET_ASSERT(appDeviceBlob_vtbl, Visit, 40);
-OFFSET_ASSERT(appDeviceBlob_vtbl, vf6, 48);
-OFFSET_ASSERT(appDeviceBlob_vtbl, Pack, 56);
-OFFSET_ASSERT(appDeviceBlob_vtbl, Unpack, 64);
-OFFSET_ASSERT(appDeviceBlob_vtbl, ObjectReset, 72);
+    u8 unk0[24]; ///< 0x0
+    s64 pGetCount; ///< 0x18
+    s64 pGetItem; ///< 0x20
+} appSaveArchiveBlock;
+SIZE_ASSERT(appSaveArchiveBlock, 40);
+OFFSET_ASSERT(appSaveArchiveBlock, unk0, 0);
+OFFSET_ASSERT(appSaveArchiveBlock, pGetCount, 24);
+OFFSET_ASSERT(appSaveArchiveBlock, pGetItem, 32);
 
-struct appSaveArchiveBlock_tag
+/// Size 0x8.
+typedef struct appSaveArchiveSystem_tag
 {
-    u8 unk0[24];
-    s64 pGetCount;
-    s64 pGetItem;
-};
-SIZE_ASSERT(appSaveArchiveBlock_tag, 40);
-OFFSET_ASSERT(appSaveArchiveBlock_tag, unk0, 0);
-OFFSET_ASSERT(appSaveArchiveBlock_tag, pGetCount, 24);
-OFFSET_ASSERT(appSaveArchiveBlock_tag, pGetItem, 32);
+    appSaveArchiveBlock *pBlock; ///< 0x0
+} appSaveArchiveSystem;
+SIZE_ASSERT(appSaveArchiveSystem, 8);
+OFFSET_ASSERT(appSaveArchiveSystem, pBlock, 0);
 
-struct appSaveArchiveSystem_tag
+/// Size 0x8.
+typedef struct appSerialNodeRef_tag
 {
-    appSaveArchiveBlock_tag *pBlock;
-};
-SIZE_ASSERT(appSaveArchiveSystem_tag, 8);
-OFFSET_ASSERT(appSaveArchiveSystem_tag, pBlock, 0);
-
-struct appSerialNodeRef_tag
-{
-    appResrcMoviePacket_tag *pPacket;
-};
-SIZE_ASSERT(appSerialNodeRef_tag, 8);
-OFFSET_ASSERT(appSerialNodeRef_tag, pPacket, 0);
+    appResrcMoviePacket *pPacket; ///< 0x0
+} appSerialNodeRef;
+SIZE_ASSERT(appSerialNodeRef, 8);
+OFFSET_ASSERT(appSerialNodeRef, pPacket, 0);
 
 extern "C" {
 s64 appDeviceCheckMagic(s64 a1, s64 a1_, s64 a3);
-s64 appSerialListGetSize(appSaveArchiveSystem_tag *a0);
-s64 appSerialNodeCommitIfReady(appSerialNodeRef_tag *a0);
-s64 appSerialListWrite(appDeviceBlob *a0, appBlobCallback_tag *a1);
+s64 appSerialListGetSize(appSaveArchiveSystem *a0);
+s64 appSerialNodeCommitIfReady(appSerialNodeRef *a0);
+s64 appSerialListWrite(appDeviceBlob *a0, appBlobCallback *a1);
 }

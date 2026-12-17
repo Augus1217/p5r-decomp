@@ -3,36 +3,42 @@
 #include "types.h"
 #include "forward.h"
 
-struct datDataEntry_tag
+/// Size 0x4.
+typedef struct datDataEntry_tag
 {
-    u8 unk0[2];
-    s16 value;
-};
-SIZE_ASSERT(datDataEntry_tag, 4);
-OFFSET_ASSERT(datDataEntry_tag, unk0, 0);
-OFFSET_ASSERT(datDataEntry_tag, value, 2);
+    s8 endCode; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 value; ///< 0x2
+} datDataEntry;
+SIZE_ASSERT(datDataEntry, 4);
+OFFSET_ASSERT(datDataEntry, endCode, 0);
+OFFSET_ASSERT(datDataEntry, unk1, 1);
+OFFSET_ASSERT(datDataEntry, value, 2);
 
-struct fldCalendarRet_tag
+/// Size 0x4.
+typedef struct fldCalendarRet_tag
 {
-    s16 entryId;
-    u8 unk2[1];
-    u8 shopKind;
-};
-SIZE_ASSERT(fldCalendarRet_tag, 4);
-OFFSET_ASSERT(fldCalendarRet_tag, entryId, 0);
-OFFSET_ASSERT(fldCalendarRet_tag, unk2, 2);
-OFFSET_ASSERT(fldCalendarRet_tag, shopKind, 3);
+    s16 entryId; ///< 0x0
+    s8 isEnabled; ///< 0x2
+    u8 shopKind; ///< 0x3
+} fldCalendarRet;
+SIZE_ASSERT(fldCalendarRet, 4);
+OFFSET_ASSERT(fldCalendarRet, entryId, 0);
+OFFSET_ASSERT(fldCalendarRet, isEnabled, 2);
+OFFSET_ASSERT(fldCalendarRet, shopKind, 3);
 
+/// Size 0x2.
 struct sub_9857F0_ret_t
 {
-    s16 itemId;
+    s16 itemId; ///< 0x0
 };
 SIZE_ASSERT(sub_9857F0_ret_t, 2);
 OFFSET_ASSERT(sub_9857F0_ret_t, itemId, 0);
 
+/// Size 0x2.
 struct sub_985810_ret_t
 {
-    s16 itemId;
+    s16 itemId; ///< 0x0
 };
 SIZE_ASSERT(sub_985810_ret_t, 2);
 OFFSET_ASSERT(sub_985810_ret_t, itemId, 0);
@@ -46,11 +52,11 @@ f32 gfdScaleByFrameTime(f32 a1);
 s64 fldGetLayerCount(void);
 s64 fldLayerGetEntry(s64 a1);
 s64 fldGetPageCount(void);
-fclShopResult_tag *fclShopResultGet(s64 index);
+fclShopResult *fclShopResultGet(s64 index);
 s64 fclIndexCount(void);
-datDataEntry_tag *datDataGetEntry(s64 index);
+datDataEntry *datDataGetEntry(s64 index);
 s64 fclIndexGet(s64 a1);
-fldCalendarRet_tag *fclIndexTableGetCalendarEntry(s64 a1);
+fldCalendarRet *fclIndexTableGetCalendarEntry(s64 a1);
 s64 fclPublicShopGetItemText(s64 a1);
 s64 fclPublicShopGetTitleText(s64 a1);
 sub_9857F0_ret_t *fclShopBaseGetBuyItemId(s64 a1);

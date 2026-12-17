@@ -5,62 +5,64 @@
 #include "app/field/fldMisc.h"
 #include "target/core/src/graphics/extension/gfdExtension.h"
 
-struct gfdExtensionShaderEdgeParam_tag
+/// Size 0x40.
+typedef struct gfdExtensionShaderEdgeParam_tag
 {
-    u8 unk0[24];
-    s32 edgeMode;
-    s32 edgeColor;
-    s32 edgeWidth;
-    s32 edgeAlpha;
-    s32 depthBias;
-    s32 blend;
-    s32 fill;
-    s32 stencil;
-    s32 layer;
-    s32 priority;
-};
-SIZE_ASSERT(gfdExtensionShaderEdgeParam_tag, 64);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, edgeMode, 24);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, edgeColor, 28);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, edgeWidth, 32);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, edgeAlpha, 36);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, depthBias, 40);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, blend, 44);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, fill, 48);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, stencil, 52);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, layer, 56);
-OFFSET_ASSERT(gfdExtensionShaderEdgeParam_tag, priority, 60);
+    u8 unk0[24]; ///< 0x0
+    s32 edgeMode; ///< 0x18
+    s32 edgeColor; ///< 0x1C
+    s32 edgeWidth; ///< 0x20
+    s32 edgeAlpha; ///< 0x24
+    s32 depthBias; ///< 0x28
+    s32 blend; ///< 0x2C
+    s32 fill; ///< 0x30
+    s32 stencil; ///< 0x34
+    s32 layer; ///< 0x38
+    s32 priority; ///< 0x3C
+} gfdExtensionShaderEdgeParam;
+SIZE_ASSERT(gfdExtensionShaderEdgeParam, 64);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, unk0, 0);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, edgeMode, 24);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, edgeColor, 28);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, edgeWidth, 32);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, edgeAlpha, 36);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, depthBias, 40);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, blend, 44);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, fill, 48);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, stencil, 52);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, layer, 56);
+OFFSET_ASSERT(gfdExtensionShaderEdgeParam, priority, 60);
 
-struct gfdExtensionShaderEdge_tag
+/// Size 0x50.
+typedef struct gfdExtensionShaderEdge_tag
 {
-    gfdExtensionObject_tag object;
-    gfdRGBAFloat_tag lightColor;
-    f32 lightThreshold;
-    f32 lightFactor;
-    gfdRGBAFloat_tag shadowColor;
-    f32 shadowThreshold;
-    f32 shadowFactor;
-    s32 flags;
-    u8 pad_4c[4];
-};
-SIZE_ASSERT(gfdExtensionShaderEdge_tag, 80);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, object, 0);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, lightColor, 24);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, lightThreshold, 40);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, lightFactor, 44);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, shadowColor, 48);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, shadowThreshold, 64);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, shadowFactor, 68);
-OFFSET_ASSERT(gfdExtensionShaderEdge_tag, flags, 72);
+    gfdExtensionObject object; ///< 0x0
+    gfdRGBAFloat lightColor; ///< 0x18
+    f32 lightThreshold; ///< 0x28
+    f32 lightFactor; ///< 0x2C
+    gfdRGBAFloat shadowColor; ///< 0x30
+    f32 shadowThreshold; ///< 0x40
+    f32 shadowFactor; ///< 0x44
+    s32 flags; ///< 0x48
+    u8 pad_4c[4]; ///< 0x4C
+} gfdExtensionShaderEdge;
+SIZE_ASSERT(gfdExtensionShaderEdge, 80);
+OFFSET_ASSERT(gfdExtensionShaderEdge, object, 0);
+OFFSET_ASSERT(gfdExtensionShaderEdge, lightColor, 24);
+OFFSET_ASSERT(gfdExtensionShaderEdge, lightThreshold, 40);
+OFFSET_ASSERT(gfdExtensionShaderEdge, lightFactor, 44);
+OFFSET_ASSERT(gfdExtensionShaderEdge, shadowColor, 48);
+OFFSET_ASSERT(gfdExtensionShaderEdge, shadowThreshold, 64);
+OFFSET_ASSERT(gfdExtensionShaderEdge, shadowFactor, 68);
+OFFSET_ASSERT(gfdExtensionShaderEdge, flags, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 gfdExtensionShaderEdgeRelease_0(s64 a1);
-u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam_tag *a0, u32 a1, char *a2, u32 a3);
-void *gfdExtensionShaderEdgeStreamRead(gfdStream_tag *pStream);
-s32 gfdExtensionShaderEdgeStreamWrite(gfdStream_tag *pStream, gfdExtensionShaderEdge_tag *pEdge);
+u32 *gfdExtensionShaderEdgeCreate(gfdExtensionShaderEdgeParam *a0, u32 a1, char *a2, u32 a3);
+void *gfdExtensionShaderEdgeStreamRead(gfdStream *pStream);
+s32 gfdExtensionShaderEdgeStreamWrite(gfdStream *pStream, gfdExtensionShaderEdge *pEdge);
 #ifdef __cplusplus
 }
 #endif

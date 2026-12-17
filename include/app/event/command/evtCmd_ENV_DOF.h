@@ -3,32 +3,35 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtEnvDofParamsData_tag
+/// Size 0x14.
+typedef struct evtEnvDofParamsData_tag
 {
-    u8 unk0[16];
-    s32 paramCount;
-};
-SIZE_ASSERT(evtEnvDofParamsData_tag, 20);
-OFFSET_ASSERT(evtEnvDofParamsData_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvDofParamsData_tag, paramCount, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 paramCount; ///< 0x10
+} evtEnvDofParamsData;
+SIZE_ASSERT(evtEnvDofParamsData, 20);
+OFFSET_ASSERT(evtEnvDofParamsData, unk0, 0);
+OFFSET_ASSERT(evtEnvDofParamsData, paramCount, 16);
 
-struct evtEnvDofParamsGet_tag
+/// Size 0x40.
+typedef struct evtEnvDofParamsGet_tag
 {
-    u8 unk0[56];
-    evtEnvDofParamsData_tag *pData;
-};
-SIZE_ASSERT(evtEnvDofParamsGet_tag, 64);
-OFFSET_ASSERT(evtEnvDofParamsGet_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvDofParamsGet_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtEnvDofParamsData *pData; ///< 0x38
+} evtEnvDofParamsGet_t;
+SIZE_ASSERT(evtEnvDofParamsGet_t, 64);
+OFFSET_ASSERT(evtEnvDofParamsGet_t, unk0, 0);
+OFFSET_ASSERT(evtEnvDofParamsGet_t, pData, 56);
 
-struct evtMoverHandleDestroy_tag
+/// Size 0x40.
+typedef struct evtMoverHandleDestroy_tag
 {
-    u8 unk0[56];
-    s64 pMover;
-};
-SIZE_ASSERT(evtMoverHandleDestroy_tag, 64);
-OFFSET_ASSERT(evtMoverHandleDestroy_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverHandleDestroy_tag, pMover, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMover; ///< 0x38
+} evtMoverHandleDestroy_t;
+SIZE_ASSERT(evtMoverHandleDestroy_t, 64);
+OFFSET_ASSERT(evtMoverHandleDestroy_t, unk0, 0);
+OFFSET_ASSERT(evtMoverHandleDestroy_t, pMover, 56);
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,8 +40,8 @@ void evtFileParamInput_ENV_DOF(evtFileCommandData_s *a_pCommandData, void *a_pCo
 void evtFileParamOutput_ENV_DOF(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
 char evtCommandRequest_ENV_DOF(evtCommandWork_s *work);
 u32 evtCommandUpdate_ENV_DOF(evtCommandWork_s *work);
-void evtMoverHandleDestroy(evtMoverHandleDestroy_tag *a0);
-s64 evtEnvDofParamsGet(s64 a0, evtEnvDofParamsGet_tag *a1);
+void evtMoverHandleDestroy(evtMoverHandleDestroy_t *a0);
+s64 evtEnvDofParamsGet(s64 a0, evtEnvDofParamsGet_t *a1);
 #ifdef __cplusplus
 }
 #endif

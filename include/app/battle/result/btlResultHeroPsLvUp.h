@@ -3,23 +3,24 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlResultFadeTask_tag
+/// Size 0x50.
+typedef struct btlResultFadeTask_tag
 {
-    u8 header[72];
-    s64 pState;
-};
-SIZE_ASSERT(btlResultFadeTask_tag, 80);
-OFFSET_ASSERT(btlResultFadeTask_tag, header, 0);
-OFFSET_ASSERT(btlResultFadeTask_tag, pState, 72);
+    u8 header[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} btlResultFadeTask;
+SIZE_ASSERT(btlResultFadeTask, 80);
+OFFSET_ASSERT(btlResultFadeTask, header, 0);
+OFFSET_ASSERT(btlResultFadeTask, pState, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlResultHeroPsLvUpStart(gfdTask_tag *a0);
-void *btlResultHeroPsLvUpProc(gfdTask_tag *id, f32 deltaTime);
-void btlResultHeroPsLvUpShutdown(gfdTask_tag *id);
-gfdTask_tag *btlResultExitItemBegin(btlResultExitContext_tag *a0);
-s64 btlResultIsFadeDone(btlResultFadeTask_tag *a0);
+s64 btlResultHeroPsLvUpStart(gfdTask *a0);
+void *btlResultHeroPsLvUpProc(gfdTask *id, f32 deltaTime);
+void btlResultHeroPsLvUpShutdown(gfdTask *id);
+gfdTask *btlResultExitItemBegin(btlResultExitContext *a0);
+s64 btlResultIsFadeDone(btlResultFadeTask *a0);
 s64 j_j_cmpDrawResetStateCurrentPrio(s64 a1);
 #ifdef __cplusplus
 }

@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct NATTraversalDDLDeclarations
+class NATTraversalDDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     s64 Init();
     ~NATTraversalDDLDeclarations();

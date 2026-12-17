@@ -14,11 +14,11 @@ s64 fadeGetType(void);
 s64 fadeUpdateStep(void);
 char IsFadeEnd(void);
 u32 SyncFade(void);
-s64 SetFadeColor(gfdRGBA_tag *a0);
+s64 SetFadeColor(gfdRGBA *a0);
 s64 fadeCheckSync(void);
-s64 TaskFadeCreate(gfdTask_tag *a0);
-s64 taskUpdate_0(gfdTask_tag *id, long double deltaTime);
-s64 fadeTaskShutdown(gfdTask_tag *a0);
+s64 TaskFadeCreate(gfdTask *a0);
+s64 taskUpdate_0(gfdTask *id, long double deltaTime);
+s64 fadeTaskShutdown(gfdTask *a0);
 void fadeRequestEnd(void);
 #ifdef __cplusplus
 }

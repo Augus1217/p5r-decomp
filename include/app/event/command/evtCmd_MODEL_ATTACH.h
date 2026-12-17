@@ -3,39 +3,42 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtAttachAnimInitCommand_tag
+/// Size 0x40.
+typedef struct evtAttachAnimInitCommand_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtAttachAnimInitCommand_tag, 64);
-OFFSET_ASSERT(evtAttachAnimInitCommand_tag, unk0, 0);
-OFFSET_ASSERT(evtAttachAnimInitCommand_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtAttachAnimInitCommand;
+SIZE_ASSERT(evtAttachAnimInitCommand, 64);
+OFFSET_ASSERT(evtAttachAnimInitCommand, unk0, 0);
+OFFSET_ASSERT(evtAttachAnimInitCommand, pData, 56);
 
-struct evtDetachInitCommand_tag
+/// Size 0x40.
+typedef struct evtDetachInitCommand_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtDetachInitCommand_tag, 64);
-OFFSET_ASSERT(evtDetachInitCommand_tag, unk0, 0);
-OFFSET_ASSERT(evtDetachInitCommand_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtDetachInitCommand;
+SIZE_ASSERT(evtDetachInitCommand, 64);
+OFFSET_ASSERT(evtDetachInitCommand, unk0, 0);
+OFFSET_ASSERT(evtDetachInitCommand, pData, 56);
 
+/// Size 0x30.
 struct evtFileCommandHeader_t
 {
-    u8 CommandCode[4];
-    s16 CommandVersion;
-    s16 CommandType;
-    s32 AssetID;
-    s32 Flags;
-    s32 FrameStart;
-    s32 FrameLength;
-    s32 CommandParamOfs;
-    s32 CommandParamSize;
-    s32 CondType;
-    s32 CondIndex;
-    s32 CondValue;
-    s32 CondCompType;
+    u8 CommandCode[4]; ///< 0x0
+    s16 CommandVersion; ///< 0x4
+    s16 CommandType; ///< 0x6
+    s32 AssetID; ///< 0x8
+    s32 Flags; ///< 0xC
+    s32 FrameStart; ///< 0x10
+    s32 FrameLength; ///< 0x14
+    s32 CommandParamOfs; ///< 0x18
+    s32 CommandParamSize; ///< 0x1C
+    s32 CondType; ///< 0x20
+    s32 CondIndex; ///< 0x24
+    s32 CondValue; ///< 0x28
+    s32 CondCompType; ///< 0x2C
 };
 SIZE_ASSERT(evtFileCommandHeader_t, 48);
 OFFSET_ASSERT(evtFileCommandHeader_t, CommandCode, 0);
@@ -52,12 +55,13 @@ OFFSET_ASSERT(evtFileCommandHeader_t, CondIndex, 36);
 OFFSET_ASSERT(evtFileCommandHeader_t, CondValue, 40);
 OFFSET_ASSERT(evtFileCommandHeader_t, CondCompType, 44);
 
+/// Size 0x40.
 struct evtFileCommandData_s
 {
-    s32 CommandID;
-    evtFileCommandHeader_t Header;
-    u8 unk34[4];
-    evtFileCommandData_s_38_t *pParam;
+    s32 CommandID; ///< 0x0
+    evtFileCommandHeader_t Header; ///< 0x4
+    u8 unk34[4]; ///< 0x34
+    evtFileCommandData_s_38_t *pParam; ///< 0x38
 };
 SIZE_ASSERT(evtFileCommandData_s, 64);
 OFFSET_ASSERT(evtFileCommandData_s, CommandID, 0);
@@ -65,37 +69,38 @@ OFFSET_ASSERT(evtFileCommandData_s, Header, 4);
 OFFSET_ASSERT(evtFileCommandData_s, unk34, 52);
 OFFSET_ASSERT(evtFileCommandData_s, pParam, 56);
 
+/// Size 0x60.
 struct evtFileCommandData_s_38_t
 {
-    s32 flags;
-    s32 posX;
-    u8 unk8[4];
-    s32 posZ;
-    f32 posY;
-    f32 rotX;
-    s32 rotZ;
-    f32 fovY;
-    f32 mode;
-    f32 focalPlane;
-    f32 nearBlurPlane;
-    f32 farBlurPlane;
-    s32 blurScale;
-    s32 gaussType;
-    s32 aperture;
-    s32 focusDist;
-    s32 kind;
-    s32 auxA;
-    s32 auxB;
-    s32 auxC;
-    s32 auxD;
-    s32 auxE;
-    s32 auxF;
-    s32 auxG;
+    s32 flags; ///< 0x0
+    s32 posX; ///< 0x4
+    f32 time; ///< 0x8
+    s32 posZ; ///< 0xC
+    f32 posY; ///< 0x10
+    f32 rotX; ///< 0x14
+    s32 rotZ; ///< 0x18
+    f32 fovY; ///< 0x1C
+    f32 mode; ///< 0x20
+    f32 focalPlane; ///< 0x24
+    f32 nearBlurPlane; ///< 0x28
+    f32 farBlurPlane; ///< 0x2C
+    s32 blurScale; ///< 0x30
+    s32 gaussType; ///< 0x34
+    s32 aperture; ///< 0x38
+    s32 focusDist; ///< 0x3C
+    s32 kind; ///< 0x40
+    s32 auxA; ///< 0x44
+    s32 auxB; ///< 0x48
+    s32 auxC; ///< 0x4C
+    s32 auxD; ///< 0x50
+    s32 auxE; ///< 0x54
+    s32 auxF; ///< 0x58
+    s32 auxG; ///< 0x5C
 };
 SIZE_ASSERT(evtFileCommandData_s_38_t, 96);
 OFFSET_ASSERT(evtFileCommandData_s_38_t, flags, 0);
 OFFSET_ASSERT(evtFileCommandData_s_38_t, posX, 4);
-OFFSET_ASSERT(evtFileCommandData_s_38_t, unk8, 8);
+OFFSET_ASSERT(evtFileCommandData_s_38_t, time, 8);
 OFFSET_ASSERT(evtFileCommandData_s_38_t, posZ, 12);
 OFFSET_ASSERT(evtFileCommandData_s_38_t, posY, 16);
 OFFSET_ASSERT(evtFileCommandData_s_38_t, rotX, 20);
@@ -123,12 +128,12 @@ extern "C" {
 #endif
 void evtFileParamInput_MODEL_ATTACH(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_ATTACH(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
-s64 evtFileAttachAsset(evtModelCommand_tag *a0);
-void evtDetachInit(s64 a0, evtDetachInitCommand_tag *a1);
+s64 evtFileAttachAsset(evtModelCommand *a0);
+void evtDetachInit(s64 a0, evtDetachInitCommand *a1);
 void evtFileParamInput_MODEL_DETACH(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_DETACH(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
-s64 evtFileDetachAsset(evtModelCommand_tag *a0);
-void evtAttachAnimInit(s64 a0, evtAttachAnimInitCommand_tag *a1);
+s64 evtFileDetachAsset(evtModelCommand *a0);
+void evtAttachAnimInit(s64 a0, evtAttachAnimInitCommand *a1);
 #ifdef __cplusplus
 }
 #endif

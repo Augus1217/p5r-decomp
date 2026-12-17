@@ -3,139 +3,156 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdIm2DVertexG4_tag
+/// Size 0x10.
+typedef struct gfdIm2DVertexG4_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 rgba;
-};
-SIZE_ASSERT(gfdIm2DVertexG4_tag, 16);
-OFFSET_ASSERT(gfdIm2DVertexG4_tag, x, 0);
-OFFSET_ASSERT(gfdIm2DVertexG4_tag, y, 4);
-OFFSET_ASSERT(gfdIm2DVertexG4_tag, z, 8);
-OFFSET_ASSERT(gfdIm2DVertexG4_tag, rgba, 12);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    s32 rgba; ///< 0xC
+} gfdIm2DVertexG4;
+SIZE_ASSERT(gfdIm2DVertexG4, 16);
+OFFSET_ASSERT(gfdIm2DVertexG4, x, 0);
+OFFSET_ASSERT(gfdIm2DVertexG4, y, 4);
+OFFSET_ASSERT(gfdIm2DVertexG4, z, 8);
+OFFSET_ASSERT(gfdIm2DVertexG4, rgba, 12);
 
-struct gfdRect_tag
+/// Size 0x10.
+typedef struct gfdRect_tag
 {
-    f32 x;
-    f32 y;
-    f32 w;
-    f32 h;
-};
-SIZE_ASSERT(gfdRect_tag, 16);
-OFFSET_ASSERT(gfdRect_tag, x, 0);
-OFFSET_ASSERT(gfdRect_tag, y, 4);
-OFFSET_ASSERT(gfdRect_tag, w, 8);
-OFFSET_ASSERT(gfdRect_tag, h, 12);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 w; ///< 0x8
+    f32 h; ///< 0xC
+} gfdRect;
+SIZE_ASSERT(gfdRect, 16);
+OFFSET_ASSERT(gfdRect, x, 0);
+OFFSET_ASSERT(gfdRect, y, 4);
+OFFSET_ASSERT(gfdRect, w, 8);
+OFFSET_ASSERT(gfdRect, h, 12);
 
-struct shdPrimRectangleData_tag
+/// Size 0x20.
+typedef struct shdPrimRectangleData_tag
 {
-    u8 unk0[20];
-    f32 z;
-    u8 stateOn;
-    u8 unk19[7];
-};
-SIZE_ASSERT(shdPrimRectangleData_tag, 32);
-OFFSET_ASSERT(shdPrimRectangleData_tag, unk0, 0);
-OFFSET_ASSERT(shdPrimRectangleData_tag, z, 20);
-OFFSET_ASSERT(shdPrimRectangleData_tag, stateOn, 24);
-OFFSET_ASSERT(shdPrimRectangleData_tag, unk19, 25);
+    s32 rgba; ///< 0x0
+    u8 unk4[16]; ///< 0x4
+    f32 z; ///< 0x14
+    u8 stateOn; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+} shdPrimRectangleData;
+SIZE_ASSERT(shdPrimRectangleData, 32);
+OFFSET_ASSERT(shdPrimRectangleData, rgba, 0);
+OFFSET_ASSERT(shdPrimRectangleData, unk4, 4);
+OFFSET_ASSERT(shdPrimRectangleData, z, 20);
+OFFSET_ASSERT(shdPrimRectangleData, stateOn, 24);
+OFFSET_ASSERT(shdPrimRectangleData, unk19, 25);
 
-struct shdPrimitiveG4DrawData_tag
+/// Size 0x18.
+typedef struct shdPrimitiveG4DrawData_tag
 {
-    u8 unk0[8];
-    s64 pVertices;
-    s32 numVertices;
-    u8 unk14[4];
-};
-SIZE_ASSERT(shdPrimitiveG4DrawData_tag, 24);
-OFFSET_ASSERT(shdPrimitiveG4DrawData_tag, unk0, 0);
-OFFSET_ASSERT(shdPrimitiveG4DrawData_tag, pVertices, 8);
-OFFSET_ASSERT(shdPrimitiveG4DrawData_tag, numVertices, 16);
-OFFSET_ASSERT(shdPrimitiveG4DrawData_tag, unk14, 20);
+    s8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pVertices; ///< 0x8
+    s32 numVertices; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} shdPrimitiveG4DrawData;
+SIZE_ASSERT(shdPrimitiveG4DrawData, 24);
+OFFSET_ASSERT(shdPrimitiveG4DrawData, flags, 0);
+OFFSET_ASSERT(shdPrimitiveG4DrawData, unk1, 1);
+OFFSET_ASSERT(shdPrimitiveG4DrawData, pVertices, 8);
+OFFSET_ASSERT(shdPrimitiveG4DrawData, numVertices, 16);
+OFFSET_ASSERT(shdPrimitiveG4DrawData, unk14, 20);
 
-struct shdPrimitiveG4IndexedOtDrawData_tag
+/// Size 0x28.
+typedef struct shdPrimitiveG4IndexedOtDrawData_tag
 {
-    u8 unk0[8];
-    s64 pVertices;
-    s32 numVertices;
-    u8 unk14[4];
-    s64 pIndices;
-    s32 numIndices;
-    u8 unk24[4];
-};
-SIZE_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, 40);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, unk0, 0);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, pVertices, 8);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, numVertices, 16);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, unk14, 20);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, pIndices, 24);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, numIndices, 32);
-OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData_tag, unk24, 36);
+    s8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pVertices; ///< 0x8
+    s32 numVertices; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pIndices; ///< 0x18
+    s32 numIndices; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} shdPrimitiveG4IndexedOtDrawData;
+SIZE_ASSERT(shdPrimitiveG4IndexedOtDrawData, 40);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, flags, 0);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, unk1, 1);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, pVertices, 8);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, numVertices, 16);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, unk14, 20);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, pIndices, 24);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, numIndices, 32);
+OFFSET_ASSERT(shdPrimitiveG4IndexedOtDrawData, unk24, 36);
 
-struct shdPrimitiveIndexedOtDrawData_tag
+/// Size 0x30.
+typedef struct shdPrimitiveIndexedOtDrawData_tag
 {
-    u8 unk0[8];
-    s64 pVertices;
-    s32 numVertices;
-    u8 unk14[4];
-    s64 pIndices;
-    s32 numIndices;
-    u8 unk24[4];
-    s64 pUserData;
-};
-SIZE_ASSERT(shdPrimitiveIndexedOtDrawData_tag, 48);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, unk0, 0);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, pVertices, 8);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, numVertices, 16);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, unk14, 20);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, pIndices, 24);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, numIndices, 32);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, unk24, 36);
-OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData_tag, pUserData, 40);
+    s8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pVertices; ///< 0x8
+    s32 numVertices; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pIndices; ///< 0x18
+    s32 numIndices; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pUserData; ///< 0x28
+} shdPrimitiveIndexedOtDrawData;
+SIZE_ASSERT(shdPrimitiveIndexedOtDrawData, 48);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, flags, 0);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, unk1, 1);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, pVertices, 8);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, numVertices, 16);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, unk14, 20);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, pIndices, 24);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, numIndices, 32);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, unk24, 36);
+OFFSET_ASSERT(shdPrimitiveIndexedOtDrawData, pUserData, 40);
 
-struct shdPrimitiveOtDrawData_tag
+/// Size 0x20.
+typedef struct shdPrimitiveOtDrawData_tag
 {
-    u8 unk0[8];
-    s64 pVertices;
-    s32 numPrims;
-    u8 unk14[4];
-    s64 pIndices;
-};
-SIZE_ASSERT(shdPrimitiveOtDrawData_tag, 32);
-OFFSET_ASSERT(shdPrimitiveOtDrawData_tag, unk0, 0);
-OFFSET_ASSERT(shdPrimitiveOtDrawData_tag, pVertices, 8);
-OFFSET_ASSERT(shdPrimitiveOtDrawData_tag, numPrims, 16);
-OFFSET_ASSERT(shdPrimitiveOtDrawData_tag, unk14, 20);
-OFFSET_ASSERT(shdPrimitiveOtDrawData_tag, pIndices, 24);
+    s8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pVertices; ///< 0x8
+    s32 numPrims; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 pIndices; ///< 0x18
+} shdPrimitiveOtDrawData;
+SIZE_ASSERT(shdPrimitiveOtDrawData, 32);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, flags, 0);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, unk1, 1);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, pVertices, 8);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, numPrims, 16);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, unk14, 20);
+OFFSET_ASSERT(shdPrimitiveOtDrawData, pIndices, 24);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 u32 shdPrimCurrentRenderPrio(void);
 void shdRenderState2DPresetPrio(u32 prio);
-s64 shdPrimRectangle2D(u32 a1, u32 *a1_, gfdRect_tag *a3, char a4, f32 a5);
-s64 shdPrimRectangle2DCurrentPrio(u32 *color, gfdRect_tag *a1, u64 a2, long double a3);
-void shdPrimRectangle2DOT(gfdRGBA_tag *pRGBA, gfdRect_tag *pRect, f32 z, char state_on, shdOt_tag *pOt);
-void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData_tag *a1);
-void shdPrimSprite2D_native(u32 prio, gfdRGBA_tag *pRGBA, gfdRect_tag *pRect, gfdRect_tag *pUV, f32 z, gfdTexture_tag *pTexture, char state_on);
-void shdPrimSprite2D(gfdRGBA_tag *pRGBA, gfdRect_tag *pRect, gfdRect_tag *pUV, f32 z, gfdTexture_tag *pTexture, char state_on);
+s64 shdPrimRectangle2D(u32 a1, u32 *a1_, gfdRect *a3, char a4, f32 a5);
+s64 shdPrimRectangle2DCurrentPrio(u32 *color, gfdRect *a1, u64 a2, long double a3);
+void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, shdOt_t *pOt);
+void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1);
+void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
+void shdPrimSprite2D(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
 s64 shdIm2DRenderPrimitive_native(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex_tag *pVertices, s32 numVertices, u32 flags, gfdTexture_tag *pTexture);
+void shdIm2DRenderPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, u32 flags, gfdTexture *pTexture);
 s64 shdIm2DRenderPrimitiveOT(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-void shdIm2DRenderPrimitiveOT_func(s64 a0, shdPrimitiveOtDrawData_tag *a1);
+void shdIm2DRenderPrimitiveOT_func(s64 a0, shdPrimitiveOtDrawData *a1);
 s64 j_gfdIm2DRenderPrimitiveG4(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-void shdIm2DRenderPrimitiveG4(u8 primType, gfdIm2DVertexG4_tag *pVertices, s32 numVertices, u32 flags);
-void shdIm2DRenderPrimitiveG4OT_func(s64 a0, shdPrimitiveG4DrawData_tag *a1);
+void shdIm2DRenderPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, u32 flags);
+void shdIm2DRenderPrimitiveG4OT_func(s64 a0, shdPrimitiveG4DrawData *a1);
 s64 shdIm2DRenderIndexedPrimitive_native(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
-void shdIm2DRenderIndexedPrimitive(u8 primType, gfdIm2DVertex_tag *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, gfdTexture_tag *pTexture);
+void shdIm2DRenderIndexedPrimitive(u8 primType, gfdIm2DVertex *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, gfdTexture *pTexture);
 s64 shdIm2DRenderIndexedPrimitiveOT(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
-void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4_tag *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, shdOt_tag *pOt);
-void shdIm2DRenderIndexedPrimitiveOT_func(s64 a0, shdPrimitiveIndexedOtDrawData_tag *a1);
-void shdIm2DRenderIndexedPrimitiveG4_native(u32 prio, u8 primType, gfdIm2DVertexG4_tag *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags);
-void shdIm2DRenderIndexedPrimitiveG4(u8 primType, gfdIm2DVertexG4_tag *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags);
-void shdIm2DRenderIndexedPrimitiveG4OT_func(s64 a0, shdPrimitiveG4IndexedOtDrawData_tag *a1);
+void shdIm2DRenderIndexedPrimitiveG4OT(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags, shdOt_t *pOt);
+void shdIm2DRenderIndexedPrimitiveOT_func(s64 a0, shdPrimitiveIndexedOtDrawData *a1);
+void shdIm2DRenderIndexedPrimitiveG4_native(u32 prio, u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags);
+void shdIm2DRenderIndexedPrimitiveG4(u8 primType, gfdIm2DVertexG4 *pVertices, s32 numVertices, void *pIndices, s32 numIndices, u32 flags);
+void shdIm2DRenderIndexedPrimitiveG4OT_func(s64 a0, shdPrimitiveG4IndexedOtDrawData *a1);
 void shdAlphaMask_BeforeClear(void);
 void shdAlphaMask_BeforeMask(char srcFlag, char drawFlag);
 void shdAlphaMask_DrawTexAlpha(void);

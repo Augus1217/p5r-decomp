@@ -5,138 +5,92 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Helper.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Unit_HelperGoto_fields
+/// Size 0xB0.
+class CutsceneCmd_Unit_HelperGoto : public CutsceneCmd_Unit_Helper
 {
-    btl_event_CutsceneCmd_Unit_Helper_fields base;
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_fields, 168);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_fields, base, 0);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_HelperGoto
-{
-    btl_event_CutsceneCmd_Unit_HelperGoto_fields fields;
+public:
     virtual ~CutsceneCmd_Unit_HelperGoto();
-    virtual void Read(void*&a0, btl_event_CutsceneDataHeader const*a3);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
+    virtual void Read(void *&a0, btl::event::CutsceneDataHeader const*a3);
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
     CutsceneCmd_Unit_HelperGoto();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto, 176);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_HelperGoto, 176);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_HelperGoto_vtbl
+/// Size 0x10.
+typedef struct btlCutsceneBlurLink_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_HelperGoto_vtbl, ReadBaseData, 120);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlCutsceneBlurLink;
+SIZE_ASSERT(btlCutsceneBlurLink, 16);
+OFFSET_ASSERT(btlCutsceneBlurLink, unk0, 0);
+OFFSET_ASSERT(btlCutsceneBlurLink, unk8, 8);
 
-struct btlCutsceneBlurLink_tag
+/// Size 0xC8.
+typedef struct btlEnvBlurParam_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlCutsceneBlurLink_tag, 16);
-OFFSET_ASSERT(btlCutsceneBlurLink_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneBlurLink_tag, unk8, 8);
+    s64 pPackage; ///< 0x0
+    u8 unk8[184]; ///< 0x8
+    f32 radius; ///< 0xC0
+    u8 pad_c4[4]; ///< 0xC4
+} btlEnvBlurParam;
+SIZE_ASSERT(btlEnvBlurParam, 200);
+OFFSET_ASSERT(btlEnvBlurParam, pPackage, 0);
+OFFSET_ASSERT(btlEnvBlurParam, unk8, 8);
+OFFSET_ASSERT(btlEnvBlurParam, radius, 192);
 
-struct btlEnvBlurParam_tag
+/// Size 0x30.
+class btlEnvBlurSourceEntry_tag
 {
-    s64 pPackage;
-    u8 unk8[184];
-    f32 radius;
-    u8 pad_c4[4];
-};
-SIZE_ASSERT(btlEnvBlurParam_tag, 200);
-OFFSET_ASSERT(btlEnvBlurParam_tag, pPackage, 0);
-OFFSET_ASSERT(btlEnvBlurParam_tag, unk8, 8);
-OFFSET_ASSERT(btlEnvBlurParam_tag, radius, 192);
+public:
+    u8 unk8[32]; ///< 0x8
+    btlCutsceneBlurLink *pLink; ///< 0x28
 
-struct btlEnvBlurSourceEntry_tag
-{
-    u8 unk8[32];
-    btlCutsceneBlurLink_tag *pLink;
     virtual ~btlEnvBlurSourceEntry_tag();
 };
-SIZE_ASSERT(btlEnvBlurSourceEntry_tag, 48);
-OFFSET_ASSERT(btlEnvBlurSourceEntry_tag, unk8, 8);
-OFFSET_ASSERT(btlEnvBlurSourceEntry_tag, pLink, 40);
+SIZE_ASSERT(btlEnvBlurSourceEntry, 48);
+OFFSET_ASSERT(btlEnvBlurSourceEntry, unk8, 8);
+OFFSET_ASSERT(btlEnvBlurSourceEntry, pLink, 40);
 
-struct btlEnvBlurSourceEntry_tag_vtbl
+/// Size 0x20.
+typedef struct btlEnvBlurSource_tag
 {
-    void *vf0;
-    void(*vf1)(btlEnvBlurSourceEntry_tag *);
-};
-SIZE_ASSERT(btlEnvBlurSourceEntry_tag_vtbl, 16);
-OFFSET_ASSERT(btlEnvBlurSourceEntry_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlEnvBlurSourceEntry_tag_vtbl, vf1, 8);
+    s64 pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pPrev; ///< 0x8
+    btlSmartPointerNode *pNode; ///< 0x10
+    btlEnvBlurSourceEntry *pEntry; ///< 0x18
+} btlEnvBlurSource;
+SIZE_ASSERT(btlEnvBlurSource, 32);
+OFFSET_ASSERT(btlEnvBlurSource, pVtbl, 0);
+OFFSET_ASSERT(btlEnvBlurSource, pPrev, 8);
+OFFSET_ASSERT(btlEnvBlurSource, pNode, 16);
+OFFSET_ASSERT(btlEnvBlurSource, pEntry, 24);
 
-struct btlEnvBlurSource_tag
+/// Size 0xB0.
+typedef struct btlEnvBlurUnit_tag
 {
-    u8 unk0[24];
-    btlEnvBlurSourceEntry_tag *pEntry;
-};
-SIZE_ASSERT(btlEnvBlurSource_tag, 32);
-OFFSET_ASSERT(btlEnvBlurSource_tag, unk0, 0);
-OFFSET_ASSERT(btlEnvBlurSource_tag, pEntry, 24);
-
-struct btlEnvBlurUnit_tag
-{
-    u8 unk0[24];
-    f32 alpha;
-    u8 unk1c[124];
-    s32 mode;
-    s32 sampleNum;
-    f32 angle;
-    u8 unka4[4];
-    u8 isVisible;
-    u8 unka9[7];
-};
-SIZE_ASSERT(btlEnvBlurUnit_tag, 176);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, unk0, 0);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, alpha, 24);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, unk1c, 28);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, mode, 152);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, sampleNum, 156);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, angle, 160);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, unka4, 164);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, isVisible, 168);
-OFFSET_ASSERT(btlEnvBlurUnit_tag, unka9, 169);
+    u8 unk0[24]; ///< 0x0
+    f32 alpha; ///< 0x18
+    u8 unk1c[124]; ///< 0x1C
+    s32 mode; ///< 0x98
+    s32 sampleNum; ///< 0x9C
+    f32 angle; ///< 0xA0
+    u8 unka4[4]; ///< 0xA4
+    u8 isVisible; ///< 0xA8
+    u8 unka9[7]; ///< 0xA9
+} btlEnvBlurUnit;
+SIZE_ASSERT(btlEnvBlurUnit, 176);
+OFFSET_ASSERT(btlEnvBlurUnit, unk0, 0);
+OFFSET_ASSERT(btlEnvBlurUnit, alpha, 24);
+OFFSET_ASSERT(btlEnvBlurUnit, unk1c, 28);
+OFFSET_ASSERT(btlEnvBlurUnit, mode, 152);
+OFFSET_ASSERT(btlEnvBlurUnit, sampleNum, 156);
+OFFSET_ASSERT(btlEnvBlurUnit, angle, 160);
+OFFSET_ASSERT(btlEnvBlurUnit, unka4, 164);
+OFFSET_ASSERT(btlEnvBlurUnit, isVisible, 168);
+OFFSET_ASSERT(btlEnvBlurUnit, unka9, 169);
 
 extern "C" {
-s64 btlCutsceneEnvBlurApply(btlEnvBlurUnit_tag *a0, btlEnvBlurParam_tag *a1, btlEnvBlurSource_tag *a2, f32 *a3, long double a4);
+s64 btlCutsceneEnvBlurApply(btlEnvBlurUnit *a0, btlEnvBlurParam *a1, btlEnvBlurSource *a2, f32 *a3, long double a4);
 }

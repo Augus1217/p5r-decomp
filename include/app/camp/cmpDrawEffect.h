@@ -3,39 +3,42 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpRefHolderEntry_tag
+/// Size 0x20.
+typedef struct cmpRefHolderEntry_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(cmpRefHolderEntry_tag, 32);
-OFFSET_ASSERT(cmpRefHolderEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpRefHolderEntry_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} cmpRefHolderEntry;
+SIZE_ASSERT(cmpRefHolderEntry, 32);
+OFFSET_ASSERT(cmpRefHolderEntry, unk0, 0);
+OFFSET_ASSERT(cmpRefHolderEntry, pCallback, 24);
 
-struct cmpRefHolderOwner_tag
+/// Size 0x8.
+typedef struct cmpRefHolderOwner_tag
 {
-    cmpRefHolderEntry_tag *pEntry;
-};
-SIZE_ASSERT(cmpRefHolderOwner_tag, 8);
-OFFSET_ASSERT(cmpRefHolderOwner_tag, pEntry, 0);
+    cmpRefHolderEntry *pEntry; ///< 0x0
+} cmpRefHolderOwner;
+SIZE_ASSERT(cmpRefHolderOwner, 8);
+OFFSET_ASSERT(cmpRefHolderOwner, pEntry, 0);
 
-struct cmpRefHolder_tag
+/// Size 0x18.
+typedef struct cmpRefHolder_tag
 {
-    s64 pVtbl;
-    cmpRefHolderOwner_tag *pOwner;
-    s64 pRef;
-};
-SIZE_ASSERT(cmpRefHolder_tag, 24);
-OFFSET_ASSERT(cmpRefHolder_tag, pVtbl, 0);
-OFFSET_ASSERT(cmpRefHolder_tag, pOwner, 8);
-OFFSET_ASSERT(cmpRefHolder_tag, pRef, 16);
+    s64 pVtbl; ///< 0x0
+    cmpRefHolderOwner *pOwner; ///< 0x8
+    s64 pRef; ///< 0x10
+} cmpRefHolder;
+SIZE_ASSERT(cmpRefHolder, 24);
+OFFSET_ASSERT(cmpRefHolder, pVtbl, 0);
+OFFSET_ASSERT(cmpRefHolder, pOwner, 8);
+OFFSET_ASSERT(cmpRefHolder, pRef, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void cmpDrawKeyHelpIcon(s16 a0, u8 a1, void *a2, long double a3, long double a4);
-u32 *cmpRefHolderRelease(cmpRefHolder_tag *a0);
-s64 cmpRefHolderDestroy(cmpRefHolder_tag *a0);
+u32 *cmpRefHolderRelease(cmpRefHolder *a0);
+s64 cmpRefHolderDestroy(cmpRefHolder *a0);
 s64 j_cmpDrawResetStateCurrentPrio(s64 a0);
 s64 cmpDrawStateUpdate(s64 a1);
 void cmpEffectSpawn(f32 *a0, s64 a1, char a2);

@@ -3,100 +3,89 @@
 #include "types.h"
 #include "forward.h"
 
-struct btDiscreteCollisionDetectorInterface
+class btDiscreteCollisionDetectorInterface
 {
-    struct Result;
-    typedef Result btDiscreteCollisionDetectorInterface_Result;
+public:
+    class Result;
     struct ClosestPointInput;
-    typedef ClosestPointInput btDiscreteCollisionDetectorInterface_ClosestPointInput;
-    struct Result
+    class Result
     {
+    public:
         // layout unknown: no IDB struct
         ~Result();
     };
     ~btDiscreteCollisionDetectorInterface();
 };
-typedef btDiscreteCollisionDetectorInterface::Result btDiscreteCollisionDetectorInterface_Result;
-typedef btDiscreteCollisionDetectorInterface::ClosestPointInput btDiscreteCollisionDetectorInterface_ClosestPointInput;
 
-struct bulletIndexList_fields
+/// Size 0x18.
+class bulletIndexList
 {
-    s64 m_pBegin;
-    s64 m_pEnd;
-};
-SIZE_ASSERT(bulletIndexList_fields, 16);
-OFFSET_ASSERT(bulletIndexList_fields, m_pBegin, 0);
-OFFSET_ASSERT(bulletIndexList_fields, m_pEnd, 8);
+public:
+    s64 m_pBegin; ///< 0x8
+    s64 m_pEnd; ///< 0x10
 
-struct bulletIndexList
-{
-    bulletIndexList_fields fields;
-    bulletIndexList(long a0, long a1);
     virtual ~bulletIndexList();
+    virtual s64 getClosestPoints();
+    bulletIndexList(long a0, long a1);
 };
 SIZE_ASSERT(bulletIndexList, 24);
-OFFSET_ASSERT(bulletIndexList, fields, 8);
+OFFSET_ASSERT(bulletIndexList, m_pBegin, 8);
+OFFSET_ASSERT(bulletIndexList, m_pEnd, 16);
 
-struct bulletIndexList_vtbl
+/// Size 0x70.
+typedef struct gameVectorSetSource_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*vf2)(u32 *);
-};
-SIZE_ASSERT(bulletIndexList_vtbl, 24);
-OFFSET_ASSERT(bulletIndexList_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletIndexList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletIndexList_vtbl, vf2, 16);
-
-struct gameVectorSetSource_tag
-{
-    u8 unk0[4];
-    f32 x;
-    f32 y;
-    u8 unkc[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk2c[20];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    u8 unk4c[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk5c[4];
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    u8 unk6c[4];
-};
-SIZE_ASSERT(gameVectorSetSource_tag, 112);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk0, 0);
-OFFSET_ASSERT(gameVectorSetSource_tag, x, 4);
-OFFSET_ASSERT(gameVectorSetSource_tag, y, 8);
-OFFSET_ASSERT(gameVectorSetSource_tag, unkc, 12);
-OFFSET_ASSERT(gameVectorSetSource_tag, posX, 16);
-OFFSET_ASSERT(gameVectorSetSource_tag, posY, 20);
-OFFSET_ASSERT(gameVectorSetSource_tag, posZ, 24);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk1c, 28);
-OFFSET_ASSERT(gameVectorSetSource_tag, dirX, 32);
-OFFSET_ASSERT(gameVectorSetSource_tag, dirY, 36);
-OFFSET_ASSERT(gameVectorSetSource_tag, dirZ, 40);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk2c, 44);
-OFFSET_ASSERT(gameVectorSetSource_tag, scaleX, 64);
-OFFSET_ASSERT(gameVectorSetSource_tag, scaleY, 68);
-OFFSET_ASSERT(gameVectorSetSource_tag, scaleZ, 72);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk4c, 76);
-OFFSET_ASSERT(gameVectorSetSource_tag, offX, 80);
-OFFSET_ASSERT(gameVectorSetSource_tag, offY, 84);
-OFFSET_ASSERT(gameVectorSetSource_tag, offZ, 88);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk5c, 92);
-OFFSET_ASSERT(gameVectorSetSource_tag, rotX, 96);
-OFFSET_ASSERT(gameVectorSetSource_tag, rotY, 100);
-OFFSET_ASSERT(gameVectorSetSource_tag, rotZ, 104);
-OFFSET_ASSERT(gameVectorSetSource_tag, unk6c, 108);
+    s32 kind; ///< 0x0
+    f32 x; ///< 0x4
+    f32 y; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 dirX; ///< 0x20
+    f32 dirY; ///< 0x24
+    f32 dirZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s64 marginFrom; ///< 0x30
+    s64 marginTo; ///< 0x38
+    f32 scaleX; ///< 0x40
+    f32 scaleY; ///< 0x44
+    f32 scaleZ; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 offX; ///< 0x50
+    f32 offY; ///< 0x54
+    f32 offZ; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    f32 rotX; ///< 0x60
+    f32 rotY; ///< 0x64
+    f32 rotZ; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+} gameVectorSetSource;
+SIZE_ASSERT(gameVectorSetSource, 112);
+OFFSET_ASSERT(gameVectorSetSource, kind, 0);
+OFFSET_ASSERT(gameVectorSetSource, x, 4);
+OFFSET_ASSERT(gameVectorSetSource, y, 8);
+OFFSET_ASSERT(gameVectorSetSource, unkc, 12);
+OFFSET_ASSERT(gameVectorSetSource, posX, 16);
+OFFSET_ASSERT(gameVectorSetSource, posY, 20);
+OFFSET_ASSERT(gameVectorSetSource, posZ, 24);
+OFFSET_ASSERT(gameVectorSetSource, unk1c, 28);
+OFFSET_ASSERT(gameVectorSetSource, dirX, 32);
+OFFSET_ASSERT(gameVectorSetSource, dirY, 36);
+OFFSET_ASSERT(gameVectorSetSource, dirZ, 40);
+OFFSET_ASSERT(gameVectorSetSource, unk2c, 44);
+OFFSET_ASSERT(gameVectorSetSource, marginFrom, 48);
+OFFSET_ASSERT(gameVectorSetSource, marginTo, 56);
+OFFSET_ASSERT(gameVectorSetSource, scaleX, 64);
+OFFSET_ASSERT(gameVectorSetSource, scaleY, 68);
+OFFSET_ASSERT(gameVectorSetSource, scaleZ, 72);
+OFFSET_ASSERT(gameVectorSetSource, unk4c, 76);
+OFFSET_ASSERT(gameVectorSetSource, offX, 80);
+OFFSET_ASSERT(gameVectorSetSource, offY, 84);
+OFFSET_ASSERT(gameVectorSetSource, offZ, 88);
+OFFSET_ASSERT(gameVectorSetSource, unk5c, 92);
+OFFSET_ASSERT(gameVectorSetSource, rotX, 96);
+OFFSET_ASSERT(gameVectorSetSource, rotY, 100);
+OFFSET_ASSERT(gameVectorSetSource, rotZ, 104);
+OFFSET_ASSERT(gameVectorSetSource, unk6c, 108);

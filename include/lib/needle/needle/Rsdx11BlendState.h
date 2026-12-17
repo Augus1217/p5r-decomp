@@ -4,54 +4,35 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11BlendState_fields
+/// Size 0x150.
+class Rsdx11BlendState
 {
-    u8 m_unk8[328];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11BlendState_fields, 328);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_fields, m_unk8, 0);
+public:
+    u8 m_unk8[328]; ///< 0x8
 
-namespace hh { namespace needle { 
-struct Rsdx11BlendState
-{
-    hh_needle_Rsdx11BlendState_fields fields;
+    virtual void DeviceEnd();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11BlendState();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11BlendState, 336);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState, fields, 8);
+SIZE_ASSERT(hh::needle::Rsdx11BlendState, 336);
+OFFSET_ASSERT(hh::needle::Rsdx11BlendState, m_unk8, 8);
 
-namespace hh { namespace needle { 
-struct Rsdx11BlendState_vtbl
+/// Size 0x40.
+typedef struct nxBlendStateObject_tag
 {
-    void(*DeviceEnd)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11BlendState_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_vtbl, DeviceEnd, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11BlendState_vtbl, DeviceBegin, 32);
-
-struct nxBlendStateObject_tag
-{
-    s64 pVtable;
-    u8 unk8[8];
-    s64 pStateMemory;
-    u8 unk18[36];
-    u8 initState;
-    u8 unk3d[3];
-};
-SIZE_ASSERT(nxBlendStateObject_tag, 64);
-OFFSET_ASSERT(nxBlendStateObject_tag, pVtable, 0);
-OFFSET_ASSERT(nxBlendStateObject_tag, unk8, 8);
-OFFSET_ASSERT(nxBlendStateObject_tag, pStateMemory, 16);
-OFFSET_ASSERT(nxBlendStateObject_tag, unk18, 24);
-OFFSET_ASSERT(nxBlendStateObject_tag, initState, 60);
-OFFSET_ASSERT(nxBlendStateObject_tag, unk3d, 61);
+    s64 pVtable; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pStateMemory; ///< 0x10
+    u8 unk18[36]; ///< 0x18
+    u8 initState; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+} nxBlendStateObject;
+SIZE_ASSERT(nxBlendStateObject, 64);
+OFFSET_ASSERT(nxBlendStateObject, pVtable, 0);
+OFFSET_ASSERT(nxBlendStateObject, unk8, 8);
+OFFSET_ASSERT(nxBlendStateObject, pStateMemory, 16);
+OFFSET_ASSERT(nxBlendStateObject, unk18, 24);
+OFFSET_ASSERT(nxBlendStateObject, initState, 60);
+OFFSET_ASSERT(nxBlendStateObject, unk3d, 61);

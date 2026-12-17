@@ -4,229 +4,174 @@
 #include "forward.h"
 #include "lib/needle/needle/HeapBase.h"
 
-struct TlsfHeap_fields
+/// Size 0xC0.
+class TlsfHeap : public hh::needle::HeapBase
 {
-    hh_needle_HeapBase_fields base;
-    u8 m_unk70[64];
-    s32 m_Used;
-    u8 m_unkb4[4];
-    s64 m_pFreeState;
-};
-SIZE_ASSERT(TlsfHeap_fields, 184);
-OFFSET_ASSERT(TlsfHeap_fields, base, 0);
-OFFSET_ASSERT(TlsfHeap_fields, m_unk70, 104);
-OFFSET_ASSERT(TlsfHeap_fields, m_Used, 168);
-OFFSET_ASSERT(TlsfHeap_fields, m_unkb4, 172);
-OFFSET_ASSERT(TlsfHeap_fields, m_pFreeState, 176);
+public:
+    u8 m_unk70[40]; ///< 0x70
+    s32 m_BlockNum; ///< 0x98
+    u8 m_unk9c[4]; ///< 0x9C
+    s64 m_FreeSize; ///< 0xA0
+    u8 m_unka8[8]; ///< 0xA8
+    s32 m_Used; ///< 0xB0
+    u8 m_unkb4[4]; ///< 0xB4
+    s64 m_pFreeState; ///< 0xB8
 
-struct TlsfHeap
-{
-    TlsfHeap_fields fields;
-    virtual s64 GetName();
+    virtual const char *GetName();
     virtual ~TlsfHeap();
-    virtual needleTlsfSplitBlock_tag *alloc(unsigned long a0, unsigned int a1);
-    static s64 allocTail(unsigned long a0, unsigned int a1);
-    virtual s64 free(void*a0);
-    static s64 getTypeName();
-    virtual bool contains(void const*a0);
-    virtual u64 getBlockSize(void const*a0);
-    virtual u64 getInfo(void*a0);
-    virtual s64 getStats(void*a0);
-    virtual s64 getBufferStart();
-    virtual s64 getBufferEnd();
-    virtual s64 getAllocCount();
-    virtual s64 getAllocCallCount();
-    virtual s64 verifyBlock(void*a0);
-    virtual s64 forEachFreeBlock(void*a0);
-    virtual s64 GetFreeSize();
+    virtual void free(void *a0) = 0;
+    virtual s64 getTypeName() = 0;
+    virtual bool contains(void const*a0) = 0;
+    virtual s64 getBlockSize(void const*a0) = 0;
+    virtual s64 getStats(void *a0) = 0;
+    virtual s64 getBufferStart() = 0;
+    virtual s64 getBufferEnd() = 0;
+    virtual s64 getAllocCount() = 0;
+    virtual s64 getAllocCallCount() = 0;
+    virtual s64 verifyBlock(void *a0) = 0;
     virtual s64 GetLargestFreeSize();
+    s64 GetFreeSize();
     TlsfHeap(char const*a0);
-    void initialize(void*a0, unsigned long a1);
+    void initialize(void *a0, unsigned long a1);
+    needleTlsfSplitBlock *alloc(unsigned long a0, unsigned int a1);
+    static s64 allocTail(unsigned long a0, unsigned int a1);
+    u64 getInfo(void *a0);
+    s64 forEachFreeBlock(void *a0);
 };
 SIZE_ASSERT(TlsfHeap, 192);
-OFFSET_ASSERT(TlsfHeap, fields, 8);
+OFFSET_ASSERT(TlsfHeap, m_unk70, 112);
+OFFSET_ASSERT(TlsfHeap, m_BlockNum, 152);
+OFFSET_ASSERT(TlsfHeap, m_unk9c, 156);
+OFFSET_ASSERT(TlsfHeap, m_FreeSize, 160);
+OFFSET_ASSERT(TlsfHeap, m_unka8, 168);
+OFFSET_ASSERT(TlsfHeap, m_Used, 176);
+OFFSET_ASSERT(TlsfHeap, m_unkb4, 180);
+OFFSET_ASSERT(TlsfHeap, m_pFreeState, 184);
 
-struct TlsfHeap_vtbl
+/// Size 0x8.
+typedef struct needleHeapBase_tag
 {
-    const char *(*GetName)(void);
-    u64 *(*dtor)(void);
-    void(*dtor_del)(const char *);
-    s64(*alloc)(s64, s64);
-    s64(*allocTail)(s64, s64);
-    s64(*free)(s64);
-    s64(*getTypeName)(void);
-    bool(*contains)(u64);
-    s64(*getBlockSize)(s64);
-    void(*getInfo)(void);
-    s64(*getStats)(s64);
-    s64(*getBufferStart)(void);
-    s64(*getBufferEnd)(void);
-    s64(*getAllocCount)(void);
-    s64(*getAllocCallCount)(void);
-    s64(*IsReady)(void);
-    void(*OnInit)(void);
-    s64(*verifyBlock)(s64);
-    s64(*SetCheckOnFree)(char);
-    s64(*SetFillOnAlloc)(char);
-    s64(*SetFillOnFree)(char);
-    void(*OnStop)(void);
-    s64(*forEachFreeBlock)(void);
-    s64(*GetFreeSize)(void);
-    s64(*GetLargestFreeSize)(void);
-    s64(*GetValue)(void);
-    void(*OnFlush)(void);
-    void(*OnIdle)(void);
-    s64(*IsVerifying)(void);
-    s64(*OnReset)(void);
-};
-SIZE_ASSERT(TlsfHeap_vtbl, 240);
-OFFSET_ASSERT(TlsfHeap_vtbl, GetName, 0);
-OFFSET_ASSERT(TlsfHeap_vtbl, dtor, 8);
-OFFSET_ASSERT(TlsfHeap_vtbl, dtor_del, 16);
-OFFSET_ASSERT(TlsfHeap_vtbl, alloc, 24);
-OFFSET_ASSERT(TlsfHeap_vtbl, allocTail, 32);
-OFFSET_ASSERT(TlsfHeap_vtbl, free, 40);
-OFFSET_ASSERT(TlsfHeap_vtbl, getTypeName, 48);
-OFFSET_ASSERT(TlsfHeap_vtbl, contains, 56);
-OFFSET_ASSERT(TlsfHeap_vtbl, getBlockSize, 64);
-OFFSET_ASSERT(TlsfHeap_vtbl, getInfo, 72);
-OFFSET_ASSERT(TlsfHeap_vtbl, getStats, 80);
-OFFSET_ASSERT(TlsfHeap_vtbl, getBufferStart, 88);
-OFFSET_ASSERT(TlsfHeap_vtbl, getBufferEnd, 96);
-OFFSET_ASSERT(TlsfHeap_vtbl, getAllocCount, 104);
-OFFSET_ASSERT(TlsfHeap_vtbl, getAllocCallCount, 112);
-OFFSET_ASSERT(TlsfHeap_vtbl, IsReady, 120);
-OFFSET_ASSERT(TlsfHeap_vtbl, OnInit, 128);
-OFFSET_ASSERT(TlsfHeap_vtbl, verifyBlock, 136);
-OFFSET_ASSERT(TlsfHeap_vtbl, SetCheckOnFree, 144);
-OFFSET_ASSERT(TlsfHeap_vtbl, SetFillOnAlloc, 152);
-OFFSET_ASSERT(TlsfHeap_vtbl, SetFillOnFree, 160);
-OFFSET_ASSERT(TlsfHeap_vtbl, OnStop, 168);
-OFFSET_ASSERT(TlsfHeap_vtbl, forEachFreeBlock, 176);
-OFFSET_ASSERT(TlsfHeap_vtbl, GetFreeSize, 184);
-OFFSET_ASSERT(TlsfHeap_vtbl, GetLargestFreeSize, 192);
-OFFSET_ASSERT(TlsfHeap_vtbl, GetValue, 200);
-OFFSET_ASSERT(TlsfHeap_vtbl, OnFlush, 208);
-OFFSET_ASSERT(TlsfHeap_vtbl, OnIdle, 216);
-OFFSET_ASSERT(TlsfHeap_vtbl, IsVerifying, 224);
-OFFSET_ASSERT(TlsfHeap_vtbl, OnReset, 232);
+    s64 vtable; ///< 0x0
+} needleHeapBase;
+SIZE_ASSERT(needleHeapBase, 8);
+OFFSET_ASSERT(needleHeapBase, vtable, 0);
 
-struct needleHeapBase_tag
+/// Size 0xC8.
+typedef struct needleTlsfAllocator_tag
 {
-    s64 vtable;
-};
-SIZE_ASSERT(needleHeapBase_tag, 8);
-OFFSET_ASSERT(needleHeapBase_tag, vtable, 0);
+    s64 pVtable; ///< 0x0
+    u8 unk8[176]; ///< 0x8
+    s64 pBuffer; ///< 0xB8
+    u8 ownsBuffer; ///< 0xC0
+    u8 unkc1[7]; ///< 0xC1
+} needleTlsfAllocator;
+SIZE_ASSERT(needleTlsfAllocator, 200);
+OFFSET_ASSERT(needleTlsfAllocator, pVtable, 0);
+OFFSET_ASSERT(needleTlsfAllocator, unk8, 8);
+OFFSET_ASSERT(needleTlsfAllocator, pBuffer, 184);
+OFFSET_ASSERT(needleTlsfAllocator, ownsBuffer, 192);
+OFFSET_ASSERT(needleTlsfAllocator, unkc1, 193);
 
-struct needleTlsfAllocator_tag
+/// Size 0xC0.
+typedef struct needleTlsfHeapAllocState_tag
 {
-    s64 pVtable;
-    u8 unk8[176];
-    s64 pBuffer;
-    u8 ownsBuffer;
-    u8 unkc1[7];
-};
-SIZE_ASSERT(needleTlsfAllocator_tag, 200);
-OFFSET_ASSERT(needleTlsfAllocator_tag, pVtable, 0);
-OFFSET_ASSERT(needleTlsfAllocator_tag, unk8, 8);
-OFFSET_ASSERT(needleTlsfAllocator_tag, pBuffer, 184);
-OFFSET_ASSERT(needleTlsfAllocator_tag, ownsBuffer, 192);
-OFFSET_ASSERT(needleTlsfAllocator_tag, unkc1, 193);
+    u8 unk0[152]; ///< 0x0
+    s32 allocCount; ///< 0x98
+    s32 freeCount; ///< 0x9C
+    s64 pFirstBlock; ///< 0xA0
+    s64 pLastBlock; ///< 0xA8
+    s32 numBlocks; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+    s64 pAllocState; ///< 0xB8
+} needleTlsfHeapAllocState;
+SIZE_ASSERT(needleTlsfHeapAllocState, 192);
+OFFSET_ASSERT(needleTlsfHeapAllocState, unk0, 0);
+OFFSET_ASSERT(needleTlsfHeapAllocState, allocCount, 152);
+OFFSET_ASSERT(needleTlsfHeapAllocState, freeCount, 156);
+OFFSET_ASSERT(needleTlsfHeapAllocState, pFirstBlock, 160);
+OFFSET_ASSERT(needleTlsfHeapAllocState, pLastBlock, 168);
+OFFSET_ASSERT(needleTlsfHeapAllocState, numBlocks, 176);
+OFFSET_ASSERT(needleTlsfHeapAllocState, unkb4, 180);
+OFFSET_ASSERT(needleTlsfHeapAllocState, pAllocState, 184);
 
-struct needleTlsfHeapAllocState_tag
+/// Size 0xA0.
+typedef struct needleTlsfHeapInfo_tag
 {
-    u8 unk0[152];
-    s32 allocCount;
-    s32 freeCount;
-    s64 pFirstBlock;
-    s64 pLastBlock;
-    s32 numBlocks;
-    u8 unkb4[4];
-    s64 pAllocState;
-};
-SIZE_ASSERT(needleTlsfHeapAllocState_tag, 192);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, allocCount, 152);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, freeCount, 156);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, pFirstBlock, 160);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, pLastBlock, 168);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, numBlocks, 176);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, unkb4, 180);
-OFFSET_ASSERT(needleTlsfHeapAllocState_tag, pAllocState, 184);
+    u8 unk0[136]; ///< 0x0
+    s64 pStart; ///< 0x88
+    s64 pEnd; ///< 0x90
+    s32 flags; ///< 0x98
+    u8 unk9c[4]; ///< 0x9C
+} needleTlsfHeapInfo;
+SIZE_ASSERT(needleTlsfHeapInfo, 160);
+OFFSET_ASSERT(needleTlsfHeapInfo, unk0, 0);
+OFFSET_ASSERT(needleTlsfHeapInfo, pStart, 136);
+OFFSET_ASSERT(needleTlsfHeapInfo, pEnd, 144);
+OFFSET_ASSERT(needleTlsfHeapInfo, flags, 152);
+OFFSET_ASSERT(needleTlsfHeapInfo, unk9c, 156);
 
-struct needleTlsfHeapInfo_tag
+/// Size 0xC8.
+typedef struct needleTlsfHeapInit_tag
 {
-    u8 unk0[136];
-    s64 pStart;
-    s64 pEnd;
-    s32 flags;
-    u8 unk9c[4];
-};
-SIZE_ASSERT(needleTlsfHeapInfo_tag, 160);
-OFFSET_ASSERT(needleTlsfHeapInfo_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfHeapInfo_tag, pStart, 136);
-OFFSET_ASSERT(needleTlsfHeapInfo_tag, pEnd, 144);
-OFFSET_ASSERT(needleTlsfHeapInfo_tag, flags, 152);
-OFFSET_ASSERT(needleTlsfHeapInfo_tag, unk9c, 156);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[128]; ///< 0x8
+    s64 pPool; ///< 0x88
+    s64 poolSize; ///< 0x90
+    s64 usedBytes; ///< 0x98
+    s64 freeBytes; ///< 0xA0
+    s64 maxBytes; ///< 0xA8
+    s32 blockCount; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+    s64 pControl; ///< 0xB8
+    u8 isInitialized; ///< 0xC0
+    u8 unkc1[7]; ///< 0xC1
+} needleTlsfHeapInit;
+SIZE_ASSERT(needleTlsfHeapInit, 200);
+OFFSET_ASSERT(needleTlsfHeapInit, pVtbl, 0);
+OFFSET_ASSERT(needleTlsfHeapInit, unk8, 8);
+OFFSET_ASSERT(needleTlsfHeapInit, pPool, 136);
+OFFSET_ASSERT(needleTlsfHeapInit, poolSize, 144);
+OFFSET_ASSERT(needleTlsfHeapInit, usedBytes, 152);
+OFFSET_ASSERT(needleTlsfHeapInit, freeBytes, 160);
+OFFSET_ASSERT(needleTlsfHeapInit, maxBytes, 168);
+OFFSET_ASSERT(needleTlsfHeapInit, blockCount, 176);
+OFFSET_ASSERT(needleTlsfHeapInit, unkb4, 180);
+OFFSET_ASSERT(needleTlsfHeapInit, pControl, 184);
+OFFSET_ASSERT(needleTlsfHeapInit, isInitialized, 192);
+OFFSET_ASSERT(needleTlsfHeapInit, unkc1, 193);
 
-struct needleTlsfHeapInit_tag
+/// Size 0xB0.
+typedef struct needleTlsfHeapStats_tag
 {
-    s64 pVtbl;
-    u8 unk8[128];
-    s64 pPool;
-    s64 poolSize;
-    s64 usedBytes;
-    s64 freeBytes;
-    s64 maxBytes;
-    s32 blockCount;
-    u8 unkb4[4];
-    s64 pControl;
-    u8 isInitialized;
-    u8 unkc1[7];
-};
-SIZE_ASSERT(needleTlsfHeapInit_tag, 200);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, pVtbl, 0);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, unk8, 8);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, pPool, 136);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, poolSize, 144);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, usedBytes, 152);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, freeBytes, 160);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, maxBytes, 168);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, blockCount, 176);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, unkb4, 180);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, pControl, 184);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, isInitialized, 192);
-OFFSET_ASSERT(needleTlsfHeapInit_tag, unkc1, 193);
+    u8 unk0[136]; ///< 0x0
+    s64 pStart; ///< 0x88
+    s64 pEnd; ///< 0x90
+    s32 allocCount; ///< 0x98
+    s32 freeCount; ///< 0x9C
+    s64 pFirstBlock; ///< 0xA0
+    s64 pLastBlock; ///< 0xA8
+} needleTlsfHeapStats;
+SIZE_ASSERT(needleTlsfHeapStats, 176);
+OFFSET_ASSERT(needleTlsfHeapStats, unk0, 0);
+OFFSET_ASSERT(needleTlsfHeapStats, pStart, 136);
+OFFSET_ASSERT(needleTlsfHeapStats, pEnd, 144);
+OFFSET_ASSERT(needleTlsfHeapStats, allocCount, 152);
+OFFSET_ASSERT(needleTlsfHeapStats, freeCount, 156);
+OFFSET_ASSERT(needleTlsfHeapStats, pFirstBlock, 160);
+OFFSET_ASSERT(needleTlsfHeapStats, pLastBlock, 168);
 
-struct needleTlsfHeapStats_tag
+/// Size 0x8.
+typedef struct needleTlsfHeapView_tag
 {
-    u8 unk0[136];
-    s64 pStart;
-    s64 pEnd;
-    s32 allocCount;
-    s32 freeCount;
-    s64 pFirstBlock;
-    s64 pLastBlock;
-};
-SIZE_ASSERT(needleTlsfHeapStats_tag, 176);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, unk0, 0);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, pStart, 136);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, pEnd, 144);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, allocCount, 152);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, freeCount, 156);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, pFirstBlock, 160);
-OFFSET_ASSERT(needleTlsfHeapStats_tag, pLastBlock, 168);
+    s64 pVtbl; ///< 0x0
+} needleTlsfHeapView;
+SIZE_ASSERT(needleTlsfHeapView, 8);
+OFFSET_ASSERT(needleTlsfHeapView, pVtbl, 0);
 
-struct needleTlsfHeapView_tag
+/// Size 0x8.
+typedef struct needleTlsfSplitBlock_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(needleTlsfHeapView_tag, 8);
-OFFSET_ASSERT(needleTlsfHeapView_tag, pVtbl, 0);
-
-struct needleTlsfSplitBlock_tag
-{
-    s64 sizeFlags;
-};
-SIZE_ASSERT(needleTlsfSplitBlock_tag, 8);
-OFFSET_ASSERT(needleTlsfSplitBlock_tag, sizeFlags, 0);
+    s64 sizeFlags; ///< 0x0
+} needleTlsfSplitBlock;
+SIZE_ASSERT(needleTlsfSplitBlock, 8);
+OFFSET_ASSERT(needleTlsfSplitBlock, sizeFlags, 0);

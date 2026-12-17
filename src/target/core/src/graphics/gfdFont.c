@@ -3,5 +3,5 @@
 
 INCLUDE_ASM(gfdFontSystemInitialize); // void gfdFontSystemInitialize()
 INCLUDE_ASM(gfdTextureDefaultRelease); // void gfdTextureDefaultRelease()
-INCLUDE_ASM(gfdFontCreateSystemFont); // gfdFont_tag *gfdFontCreateSystemFont(unsigned int type, gfdFontParams_tag *pParams)
-INCLUDE_ASM(gfdResourceRelease); // __int64 gfdResourceRelease(gfdResourceObject_tag *)
+INCLUDE_ASM(gfdFontCreateSystemFont); // gfdFont *gfdFontCreateSystemFont(unsigned int type, gfdFontParams *pParams)
+INCLUDE_ASM(gfdResourceRelease); // __int64 gfdResourceRelease(gfdResourceObject *)

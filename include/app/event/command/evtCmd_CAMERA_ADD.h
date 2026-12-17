@@ -3,126 +3,135 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCamShakeInitState_tag
+/// Size 0x40.
+typedef struct evtCamShakeInitState_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtCamShakeInitState_tag, 64);
-OFFSET_ASSERT(evtCamShakeInitState_tag, unk0, 0);
-OFFSET_ASSERT(evtCamShakeInitState_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtCamShakeInitState;
+SIZE_ASSERT(evtCamShakeInitState, 64);
+OFFSET_ASSERT(evtCamShakeInitState, unk0, 0);
+OFFSET_ASSERT(evtCamShakeInitState, pData, 56);
 
-struct evtCamShakeReadState_tag
+/// Size 0x40.
+typedef struct evtCamShakeReadState_tag
 {
-    u8 unk0[56];
-    s64 pArgs;
-};
-SIZE_ASSERT(evtCamShakeReadState_tag, 64);
-OFFSET_ASSERT(evtCamShakeReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtCamShakeReadState_tag, pArgs, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgs; ///< 0x38
+} evtCamShakeReadState;
+SIZE_ASSERT(evtCamShakeReadState, 64);
+OFFSET_ASSERT(evtCamShakeReadState, unk0, 0);
+OFFSET_ASSERT(evtCamShakeReadState, pArgs, 56);
 
-struct evtCamShakeWriteParam_tag
+/// Size 0x40.
+typedef struct evtCamShakeWriteParam_tag
 {
-    u8 unk0[56];
-    s64 pValues;
-};
-SIZE_ASSERT(evtCamShakeWriteParam_tag, 64);
-OFFSET_ASSERT(evtCamShakeWriteParam_tag, unk0, 0);
-OFFSET_ASSERT(evtCamShakeWriteParam_tag, pValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pValues; ///< 0x38
+} evtCamShakeWriteParam;
+SIZE_ASSERT(evtCamShakeWriteParam, 64);
+OFFSET_ASSERT(evtCamShakeWriteParam, unk0, 0);
+OFFSET_ASSERT(evtCamShakeWriteParam, pValues, 56);
 
-struct evtCameraAddParam_tag
+/// Size 0x30.
+typedef struct evtCameraAddParam_tag
 {
-    u8 unk0[4];
-    s32 targetId;
-    s32 offset;
-    f32 ease;
-    s32 mode;
-    s32 flags;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-};
-SIZE_ASSERT(evtCameraAddParam_tag, 48);
-OFFSET_ASSERT(evtCameraAddParam_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraAddParam_tag, targetId, 4);
-OFFSET_ASSERT(evtCameraAddParam_tag, offset, 8);
-OFFSET_ASSERT(evtCameraAddParam_tag, ease, 12);
-OFFSET_ASSERT(evtCameraAddParam_tag, mode, 16);
-OFFSET_ASSERT(evtCameraAddParam_tag, flags, 20);
-OFFSET_ASSERT(evtCameraAddParam_tag, posX, 24);
-OFFSET_ASSERT(evtCameraAddParam_tag, posY, 28);
-OFFSET_ASSERT(evtCameraAddParam_tag, posZ, 32);
-OFFSET_ASSERT(evtCameraAddParam_tag, rotX, 36);
-OFFSET_ASSERT(evtCameraAddParam_tag, rotY, 40);
-OFFSET_ASSERT(evtCameraAddParam_tag, rotZ, 44);
+    s32 kind; ///< 0x0
+    s32 targetId; ///< 0x4
+    s32 offset; ///< 0x8
+    f32 ease; ///< 0xC
+    s32 mode; ///< 0x10
+    s32 flags; ///< 0x14
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 posZ; ///< 0x20
+    f32 rotX; ///< 0x24
+    f32 rotY; ///< 0x28
+    f32 rotZ; ///< 0x2C
+} evtCameraAddParam;
+SIZE_ASSERT(evtCameraAddParam, 48);
+OFFSET_ASSERT(evtCameraAddParam, kind, 0);
+OFFSET_ASSERT(evtCameraAddParam, targetId, 4);
+OFFSET_ASSERT(evtCameraAddParam, offset, 8);
+OFFSET_ASSERT(evtCameraAddParam, ease, 12);
+OFFSET_ASSERT(evtCameraAddParam, mode, 16);
+OFFSET_ASSERT(evtCameraAddParam, flags, 20);
+OFFSET_ASSERT(evtCameraAddParam, posX, 24);
+OFFSET_ASSERT(evtCameraAddParam, posY, 28);
+OFFSET_ASSERT(evtCameraAddParam, posZ, 32);
+OFFSET_ASSERT(evtCameraAddParam, rotX, 36);
+OFFSET_ASSERT(evtCameraAddParam, rotY, 40);
+OFFSET_ASSERT(evtCameraAddParam, rotZ, 44);
 
-struct evtCameraAddReadState_tag
+/// Size 0x40.
+typedef struct evtCameraAddReadState_tag
 {
-    u8 unk0[56];
-    evtCameraAddParam_tag *pParam;
-};
-SIZE_ASSERT(evtCameraAddReadState_tag, 64);
-OFFSET_ASSERT(evtCameraAddReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraAddReadState_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    evtCameraAddParam *pParam; ///< 0x38
+} evtCameraAddReadState;
+SIZE_ASSERT(evtCameraAddReadState, 64);
+OFFSET_ASSERT(evtCameraAddReadState, unk0, 0);
+OFFSET_ASSERT(evtCameraAddReadState, pParam, 56);
 
-struct evtCameraAddResetBlock_tag
+/// Size 0x10.
+typedef struct evtCameraAddResetBlock_tag
 {
-    u8 unk0[12];
-    s32 scale;
-};
-SIZE_ASSERT(evtCameraAddResetBlock_tag, 16);
-OFFSET_ASSERT(evtCameraAddResetBlock_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraAddResetBlock_tag, scale, 12);
+    u8 unk0[12]; ///< 0x0
+    s32 scale; ///< 0xC
+} evtCameraAddResetBlock;
+SIZE_ASSERT(evtCameraAddResetBlock, 16);
+OFFSET_ASSERT(evtCameraAddResetBlock, unk0, 0);
+OFFSET_ASSERT(evtCameraAddResetBlock, scale, 12);
 
-struct evtCameraAddResetTaskContext_tag
+/// Size 0x40.
+typedef struct evtCameraAddResetTaskContext_tag
 {
-    u8 unk0[56];
-    evtCameraAddResetBlock_tag *pBlock;
-};
-SIZE_ASSERT(evtCameraAddResetTaskContext_tag, 64);
-OFFSET_ASSERT(evtCameraAddResetTaskContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraAddResetTaskContext_tag, pBlock, 56);
+    u8 unk0[56]; ///< 0x0
+    evtCameraAddResetBlock *pBlock; ///< 0x38
+} evtCameraAddResetTaskContext;
+SIZE_ASSERT(evtCameraAddResetTaskContext, 64);
+OFFSET_ASSERT(evtCameraAddResetTaskContext, unk0, 0);
+OFFSET_ASSERT(evtCameraAddResetTaskContext, pBlock, 56);
 
-struct evtCameraAddWriteBlock_tag
+/// Size 0x30.
+typedef struct evtCameraAddWriteBlock_tag
 {
-    s32 targetId;
-    s32 mode;
-    s32 offset;
-    f32 ease;
-    s32 flags;
-    s32 keyCount;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-};
-SIZE_ASSERT(evtCameraAddWriteBlock_tag, 48);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, targetId, 0);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, mode, 4);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, offset, 8);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, ease, 12);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, flags, 16);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, keyCount, 20);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, posX, 24);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, posY, 28);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, posZ, 32);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, rotX, 36);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, rotY, 40);
-OFFSET_ASSERT(evtCameraAddWriteBlock_tag, rotZ, 44);
+    s32 targetId; ///< 0x0
+    s32 mode; ///< 0x4
+    s32 offset; ///< 0x8
+    f32 ease; ///< 0xC
+    s32 flags; ///< 0x10
+    s32 keyCount; ///< 0x14
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 posZ; ///< 0x20
+    f32 rotX; ///< 0x24
+    f32 rotY; ///< 0x28
+    f32 rotZ; ///< 0x2C
+} evtCameraAddWriteBlock;
+SIZE_ASSERT(evtCameraAddWriteBlock, 48);
+OFFSET_ASSERT(evtCameraAddWriteBlock, targetId, 0);
+OFFSET_ASSERT(evtCameraAddWriteBlock, mode, 4);
+OFFSET_ASSERT(evtCameraAddWriteBlock, offset, 8);
+OFFSET_ASSERT(evtCameraAddWriteBlock, ease, 12);
+OFFSET_ASSERT(evtCameraAddWriteBlock, flags, 16);
+OFFSET_ASSERT(evtCameraAddWriteBlock, keyCount, 20);
+OFFSET_ASSERT(evtCameraAddWriteBlock, posX, 24);
+OFFSET_ASSERT(evtCameraAddWriteBlock, posY, 28);
+OFFSET_ASSERT(evtCameraAddWriteBlock, posZ, 32);
+OFFSET_ASSERT(evtCameraAddWriteBlock, rotX, 36);
+OFFSET_ASSERT(evtCameraAddWriteBlock, rotY, 40);
+OFFSET_ASSERT(evtCameraAddWriteBlock, rotZ, 44);
 
-struct evtCameraAddWriteParam_tag
+/// Size 0x40.
+typedef struct evtCameraAddWriteParam_tag
 {
-    u8 unk0[56];
-    evtCameraAddWriteBlock_tag *pBlock;
-};
-SIZE_ASSERT(evtCameraAddWriteParam_tag, 64);
-OFFSET_ASSERT(evtCameraAddWriteParam_tag, unk0, 0);
-OFFSET_ASSERT(evtCameraAddWriteParam_tag, pBlock, 56);
+    u8 unk0[56]; ///< 0x0
+    evtCameraAddWriteBlock *pBlock; ///< 0x38
+} evtCameraAddWriteParam;
+SIZE_ASSERT(evtCameraAddWriteParam, 64);
+OFFSET_ASSERT(evtCameraAddWriteParam, unk0, 0);
+OFFSET_ASSERT(evtCameraAddWriteParam, pBlock, 56);
 
 #ifdef __cplusplus
 extern "C" {
@@ -131,14 +140,14 @@ void evtFileParamOutput_CAMERA_ADD_ASSET(void *a_pBuffer, evtFileCommandData_s *
 char evtCommandRequest_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 u32 evtCommandUpdate_CAMERA_ADD_ASSET(evtCommandWork_s *work);
 void evtNoopInit(s64 a0);
-void evtCommandSyncCallback_CAMERA_ADD_ASSET(gfdMesh_tag *a_pMesh, evtFileWork_s **a_pUserData);
-void evtCameraAddResetInit(s64 a0, evtCameraAddResetTaskContext_tag *a1);
-void evtCameraAddRead(evtCameraAddReadState_tag *a0, void *a1, s64 a2);
-void evtCameraAddWrite(void *a0, evtCameraAddWriteParam_tag *a1, u8 a2);
-s64 evtCameraAddApply(evtFileModelTaskArg_tag *a0);
-void evtCamShakeInit(s64 a0, evtCamShakeInitState_tag *a1);
-s64 evtCamShakeRead(evtCamShakeReadState_tag *a0, void *a1, s64 a2);
-void evtCamShakeWrite(void *a0, evtCamShakeWriteParam_tag *a1, u8 a2);
+void evtCommandSyncCallback_CAMERA_ADD_ASSET(gfdMesh *a_pMesh, evtFileWork_s **a_pUserData);
+void evtCameraAddResetInit(s64 a0, evtCameraAddResetTaskContext *a1);
+void evtCameraAddRead(evtCameraAddReadState *a0, void *a1, s64 a2);
+void evtCameraAddWrite(void *a0, evtCameraAddWriteParam *a1, u8 a2);
+s64 evtCameraAddApply(evtFileModelTaskArg *a0);
+void evtCamShakeInit(s64 a0, evtCamShakeInitState *a1);
+s64 evtCamShakeRead(evtCamShakeReadState *a0, void *a1, s64 a2);
+void evtCamShakeWrite(void *a0, evtCamShakeWriteParam *a1, u8 a2);
 #ifdef __cplusplus
 }
 #endif

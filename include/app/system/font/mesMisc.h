@@ -3,54 +3,57 @@
 #include "types.h"
 #include "forward.h"
 
-struct mesMessageUpdateState_tag
+/// Size 0x9C.
+typedef struct mesMessageUpdateState_tag
 {
-    s32 msgId;
-    u8 state;
-    u8 isReady;
-    u8 unk6[2];
-    s32 selectArg;
-    s32 selectValue;
-    s32 selectNo;
-    s32 phase;
-    u8 unk18[132];
-};
-SIZE_ASSERT(mesMessageUpdateState_tag, 156);
-OFFSET_ASSERT(mesMessageUpdateState_tag, msgId, 0);
-OFFSET_ASSERT(mesMessageUpdateState_tag, state, 4);
-OFFSET_ASSERT(mesMessageUpdateState_tag, isReady, 5);
-OFFSET_ASSERT(mesMessageUpdateState_tag, unk6, 6);
-OFFSET_ASSERT(mesMessageUpdateState_tag, selectArg, 8);
-OFFSET_ASSERT(mesMessageUpdateState_tag, selectValue, 12);
-OFFSET_ASSERT(mesMessageUpdateState_tag, selectNo, 16);
-OFFSET_ASSERT(mesMessageUpdateState_tag, phase, 20);
-OFFSET_ASSERT(mesMessageUpdateState_tag, unk18, 24);
+    s32 msgId; ///< 0x0
+    u8 state; ///< 0x4
+    u8 isReady; ///< 0x5
+    u8 unk6[2]; ///< 0x6
+    s32 selectArg; ///< 0x8
+    s32 selectValue; ///< 0xC
+    s32 selectNo; ///< 0x10
+    s32 phase; ///< 0x14
+    u8 unk18[132]; ///< 0x18
+} mesMessageUpdateState;
+SIZE_ASSERT(mesMessageUpdateState, 156);
+OFFSET_ASSERT(mesMessageUpdateState, msgId, 0);
+OFFSET_ASSERT(mesMessageUpdateState, state, 4);
+OFFSET_ASSERT(mesMessageUpdateState, isReady, 5);
+OFFSET_ASSERT(mesMessageUpdateState, unk6, 6);
+OFFSET_ASSERT(mesMessageUpdateState, selectArg, 8);
+OFFSET_ASSERT(mesMessageUpdateState, selectValue, 12);
+OFFSET_ASSERT(mesMessageUpdateState, selectNo, 16);
+OFFSET_ASSERT(mesMessageUpdateState, phase, 20);
+OFFSET_ASSERT(mesMessageUpdateState, unk18, 24);
 
-struct mesMiscMessage_tag
+/// Size 0x18.
+typedef struct mesMiscMessage_tag
 {
-    u8 managerId[4];
-    s16 state;
-    u8 unk6[2];
-    s64 initA;
-    s64 initB;
-};
-SIZE_ASSERT(mesMiscMessage_tag, 24);
-OFFSET_ASSERT(mesMiscMessage_tag, managerId, 0);
-OFFSET_ASSERT(mesMiscMessage_tag, state, 4);
-OFFSET_ASSERT(mesMiscMessage_tag, unk6, 6);
-OFFSET_ASSERT(mesMiscMessage_tag, initA, 8);
-OFFSET_ASSERT(mesMiscMessage_tag, initB, 16);
+    u8 managerId[4]; ///< 0x0
+    s16 state; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s64 initA; ///< 0x8
+    s64 initB; ///< 0x10
+} mesMiscMessage;
+SIZE_ASSERT(mesMiscMessage, 24);
+OFFSET_ASSERT(mesMiscMessage, managerId, 0);
+OFFSET_ASSERT(mesMiscMessage, state, 4);
+OFFSET_ASSERT(mesMiscMessage, unk6, 6);
+OFFSET_ASSERT(mesMiscMessage, initA, 8);
+OFFSET_ASSERT(mesMiscMessage, initB, 16);
 
+/// Size 0x10.
 struct mesMsgStatus_s
 {
-    s32 gMsgID;
-    u8 gMsgFlag;
-    u8 gMsgInvFlag;
-    u8 unk6[2];
-    s32 gSelMsgNo;
-    u8 gSelMsgPos;
-    u8 gLastSelMsgPos;
-    u8 unke[2];
+    s32 gMsgID; ///< 0x0
+    u8 gMsgFlag; ///< 0x4
+    u8 gMsgInvFlag; ///< 0x5
+    u8 unk6[2]; ///< 0x6
+    s32 gSelMsgNo; ///< 0x8
+    u8 gSelMsgPos; ///< 0xC
+    u8 gLastSelMsgPos; ///< 0xD
+    u8 unke[2]; ///< 0xE
 };
 SIZE_ASSERT(mesMsgStatus_s, 16);
 OFFSET_ASSERT(mesMsgStatus_s, gMsgID, 0);
@@ -70,7 +73,7 @@ void mesMsgStatusReset(mesMsgStatus_s *pStatus);
 char mesInitMessageGetId(void *pData);
 s32 mesGetMesTypeSetId(char Id, s32 MsgNo);
 s32 mesStartMessage(s32 MsgNo);
-s64 mesMiscStartMessage(mesMiscMessage_tag *a0, u32 a1, s32 a2, char a3, char a4);
+s64 mesMiscStartMessage(mesMiscMessage *a0, u32 a1, s32 a2, char a3, char a4);
 s64 mesMiscStartMessageByType(s64 a1, s64 a1_, s64 a3);
 s64 mesMiscStartSlotMessage(s64 a1, s64 a1_, s64 a3);
 s64 mesMiscStartMessageDefault(s64 a1, s64 a1_);
@@ -97,7 +100,7 @@ s64 mesMiscGetMessageState(void);
 s32 mesChkMessageSetId(char Id);
 s64 mesChkSelMessage(s64 a1);
 s64 mesMiscMessageUpdate(s64 arg);
-s64 mesUpdateMessageEx(mesMessageUpdateState_tag *a0, u32 a1, s32 a2);
+s64 mesUpdateMessageEx(mesMessageUpdateState *a0, u32 a1, s32 a2);
 s64 mesUpdateMessageExSetId(s64 a1, s64 a1_);
 s64 mesUpdateMessageSetId(s64 a1);
 void mesSetMessageVar(s32 Index, char *pStr);

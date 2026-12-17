@@ -4,1725 +4,1651 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct appAllocator_tag
+/// Size 0x8.
+class appAllocator_tag
 {
+public:
     virtual ~appAllocator_tag();
 };
-#else
-struct appAllocator_tag
-{
-    appAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(appAllocator, 8);
 #endif
-SIZE_ASSERT(appAllocator_tag, 8);
-
-struct appAllocator_tag_vtbl
-{
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(appAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(appAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(appAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(appAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(appAllocator_tag_vtbl, vf2, 16);
-
-struct appClickArea_fields
-{
-    appClickAreaDelegate_tag *m_pDelegate;
-};
-SIZE_ASSERT(appClickArea_fields, 8);
-OFFSET_ASSERT(appClickArea_fields, m_pDelegate, 0);
 
 #ifdef __cplusplus
-struct appClickArea
+/// Size 0x10.
+class appClickArea
 {
-    appClickArea_fields fields;
-    virtual ~appClickArea();
+public:
+    appClickAreaDelegate *m_pDelegate; ///< 0x8
+
+    virtual s64 dtor();
     virtual s64 Destroy();
-    virtual s64 IsOutside(gamePoint_tag*point);
+    virtual s64 IsOutside(gamePoint *point);
+    virtual s64 EmptyFuncA();
+    virtual s64 EmptyFuncB();
+    ~appClickArea();
 };
-#else
-struct appClickArea
-{
-    appClickArea_vtbl *__vftable;
-    appClickArea_fields fields;
-};
-#endif
 SIZE_ASSERT(appClickArea, 16);
-OFFSET_ASSERT(appClickArea, fields, 8);
+OFFSET_ASSERT(appClickArea, m_pDelegate, 8);
+#endif
 
-struct appClickAreaDelegateData_tag
+/// Size 0x20.
+typedef struct appClickAreaDelegateData_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(appClickAreaDelegateData_tag, 32);
-OFFSET_ASSERT(appClickAreaDelegateData_tag, unk0, 0);
-OFFSET_ASSERT(appClickAreaDelegateData_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} appClickAreaDelegateData;
+SIZE_ASSERT(appClickAreaDelegateData, 32);
+OFFSET_ASSERT(appClickAreaDelegateData, unk0, 0);
+OFFSET_ASSERT(appClickAreaDelegateData, pCallback, 24);
 
-struct appClickAreaDelegate_tag
+/// Size 0x8.
+typedef struct appClickAreaDelegate_tag
 {
-    appClickAreaDelegateData_tag *pData;
-};
-SIZE_ASSERT(appClickAreaDelegate_tag, 8);
-OFFSET_ASSERT(appClickAreaDelegate_tag, pData, 0);
-
-struct appClickArea_vtbl
-{
-    s64(*dtor)(void);
-    s64(*Destroy)(void);
-    s64(*IsOutside)(gamePoint_tag *);
-    s64(*EmptyFuncA)(void);
-    s64(*EmptyFuncB)(void);
-};
-SIZE_ASSERT(appClickArea_vtbl, 40);
-OFFSET_ASSERT(appClickArea_vtbl, dtor, 0);
-OFFSET_ASSERT(appClickArea_vtbl, Destroy, 8);
-OFFSET_ASSERT(appClickArea_vtbl, IsOutside, 16);
-OFFSET_ASSERT(appClickArea_vtbl, EmptyFuncA, 24);
-OFFSET_ASSERT(appClickArea_vtbl, EmptyFuncB, 32);
-
-struct appClickTarget_fields
-{
-    appClickTargetDelegate_tag *m_pDelegate;
-};
-SIZE_ASSERT(appClickTarget_fields, 8);
-OFFSET_ASSERT(appClickTarget_fields, m_pDelegate, 0);
+    appClickAreaDelegateData *pData; ///< 0x0
+} appClickAreaDelegate;
+SIZE_ASSERT(appClickAreaDelegate, 8);
+OFFSET_ASSERT(appClickAreaDelegate, pData, 0);
 
 #ifdef __cplusplus
-struct appClickTarget
+/// Size 0x10.
+class appClickTarget
 {
-    appClickTarget_fields fields;
+public:
+    appClickTargetDelegate *m_pDelegate; ///< 0x8
+
+    virtual s64 dtor();
     virtual s64 Destroy();
     virtual s64 IsOutside();
+    virtual s64 EmptyFuncA();
+    virtual s64 EmptyFuncB();
 };
-#else
-struct appClickTarget
-{
-    appClickTarget_vtbl *__vftable;
-    appClickTarget_fields fields;
-};
-#endif
 SIZE_ASSERT(appClickTarget, 16);
-OFFSET_ASSERT(appClickTarget, fields, 8);
+OFFSET_ASSERT(appClickTarget, m_pDelegate, 8);
+#endif
 
-struct appClickTargetDelegateData_tag
+/// Size 0x20.
+typedef struct appClickTargetDelegateData_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(appClickTargetDelegateData_tag, 32);
-OFFSET_ASSERT(appClickTargetDelegateData_tag, unk0, 0);
-OFFSET_ASSERT(appClickTargetDelegateData_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} appClickTargetDelegateData;
+SIZE_ASSERT(appClickTargetDelegateData, 32);
+OFFSET_ASSERT(appClickTargetDelegateData, unk0, 0);
+OFFSET_ASSERT(appClickTargetDelegateData, pCallback, 24);
 
-struct appClickTargetDelegate_tag
+/// Size 0x8.
+typedef struct appClickTargetDelegate_tag
 {
-    appClickTargetDelegateData_tag *pData;
-};
-SIZE_ASSERT(appClickTargetDelegate_tag, 8);
-OFFSET_ASSERT(appClickTargetDelegate_tag, pData, 0);
-
-struct appClickTarget_vtbl
-{
-    s64(*dtor)(void);
-    s64(*Destroy)(void);
-    s64(*IsOutside)(void);
-    s64(*EmptyFuncA)(void);
-    s64(*EmptyFuncB)(void);
-};
-SIZE_ASSERT(appClickTarget_vtbl, 40);
-OFFSET_ASSERT(appClickTarget_vtbl, dtor, 0);
-OFFSET_ASSERT(appClickTarget_vtbl, Destroy, 8);
-OFFSET_ASSERT(appClickTarget_vtbl, IsOutside, 16);
-OFFSET_ASSERT(appClickTarget_vtbl, EmptyFuncA, 24);
-OFFSET_ASSERT(appClickTarget_vtbl, EmptyFuncB, 32);
+    appClickTargetDelegateData *pData; ///< 0x0
+} appClickTargetDelegate;
+SIZE_ASSERT(appClickTargetDelegate, 8);
+OFFSET_ASSERT(appClickTargetDelegate, pData, 0);
 
 #ifdef __cplusplus
-struct appFullscreenClickChecker
+class appFullscreenClickChecker
 {
+public:
     // layout unknown: no IDB struct
-    appFullscreenClickChecker(appAllocator_tag*a0);
+    appFullscreenClickChecker(appAllocator *a0);
 };
-#else
 #endif
 
 #ifdef __cplusplus
-struct appInputOwner_tag
+/// Size 0x8.
+class appInputOwner_tag
 {
+public:
     virtual ~appInputOwner_tag();
 };
-#else
-struct appInputOwner_tag
-{
-    appInputOwner_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(appInputOwner, 8);
 #endif
-SIZE_ASSERT(appInputOwner_tag, 8);
-
-struct appInputOwner_tag_vtbl
-{
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(appInputOwner_tag *, s64, s64);
-};
-SIZE_ASSERT(appInputOwner_tag_vtbl, 24);
-OFFSET_ASSERT(appInputOwner_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(appInputOwner_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(appInputOwner_tag_vtbl, vf2, 16);
 
 #ifdef __cplusplus
-struct appInputRegistry_tag
+/// Size 0x8.
+class appInputRegistry_tag
 {
+public:
     virtual ~appInputRegistry_tag();
 };
-#else
-struct appInputRegistry_tag
-{
-    appInputRegistry_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(appInputRegistry, 8);
 #endif
-SIZE_ASSERT(appInputRegistry_tag, 8);
 
-struct appInputRegistry_tag_vtbl
+/// Size 0x118.
+typedef struct appPartQuery_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(appInputRegistry_tag *, s64, s64);
-};
-SIZE_ASSERT(appInputRegistry_tag_vtbl, 24);
-OFFSET_ASSERT(appInputRegistry_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(appInputRegistry_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(appInputRegistry_tag_vtbl, vf2, 16);
-
-struct appPartQuery_tag
-{
-    u8 unk0[128];
-    s64 pTable;
-    s64 count;
-    u8 unk90[56];
-    s64 pCurrent;
-    u8 unkd0[20];
-    s32 state;
-    u8 unke8[24];
-    s64 pTarget;
-    u8 unk108[8];
-    s64 pResult;
-};
-SIZE_ASSERT(appPartQuery_tag, 280);
-OFFSET_ASSERT(appPartQuery_tag, unk0, 0);
-OFFSET_ASSERT(appPartQuery_tag, pTable, 128);
-OFFSET_ASSERT(appPartQuery_tag, count, 136);
-OFFSET_ASSERT(appPartQuery_tag, unk90, 144);
-OFFSET_ASSERT(appPartQuery_tag, pCurrent, 200);
-OFFSET_ASSERT(appPartQuery_tag, unkd0, 208);
-OFFSET_ASSERT(appPartQuery_tag, state, 228);
-OFFSET_ASSERT(appPartQuery_tag, unke8, 232);
-OFFSET_ASSERT(appPartQuery_tag, pTarget, 256);
-OFFSET_ASSERT(appPartQuery_tag, unk108, 264);
-OFFSET_ASSERT(appPartQuery_tag, pResult, 272);
+    u8 unk0[128]; ///< 0x0
+    s64 pTable; ///< 0x80
+    s64 count; ///< 0x88
+    u8 unk90[56]; ///< 0x90
+    s64 pCurrent; ///< 0xC8
+    u8 unkd0[20]; ///< 0xD0
+    s32 state; ///< 0xE4
+    u8 unke8[24]; ///< 0xE8
+    s64 pTarget; ///< 0x100
+    u8 unk108[8]; ///< 0x108
+    s64 pResult; ///< 0x110
+} appPartQuery;
+SIZE_ASSERT(appPartQuery, 280);
+OFFSET_ASSERT(appPartQuery, unk0, 0);
+OFFSET_ASSERT(appPartQuery, pTable, 128);
+OFFSET_ASSERT(appPartQuery, count, 136);
+OFFSET_ASSERT(appPartQuery, unk90, 144);
+OFFSET_ASSERT(appPartQuery, pCurrent, 200);
+OFFSET_ASSERT(appPartQuery, unkd0, 208);
+OFFSET_ASSERT(appPartQuery, state, 228);
+OFFSET_ASSERT(appPartQuery, unke8, 232);
+OFFSET_ASSERT(appPartQuery, pTarget, 256);
+OFFSET_ASSERT(appPartQuery, unk108, 264);
+OFFSET_ASSERT(appPartQuery, pResult, 272);
 
 #ifdef __cplusplus
-struct appRefHolder
+/// Size 0x8.
+class appRefHolder
 {
+public:
     virtual ~appRefHolder();
 };
-#else
-struct appRefHolder
-{
-    appRefHolder_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(appRefHolder, 8);
+#endif
 
-struct appRefHolder_vtbl
+/// Size 0x10.
+typedef struct appSwitchPoints_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(appRefHolder_vtbl, 16);
-OFFSET_ASSERT(appRefHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(appRefHolder_vtbl, dtor_del, 8);
+    appUiPoint *pPoints; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+} appSwitchPoints;
+SIZE_ASSERT(appSwitchPoints, 16);
+OFFSET_ASSERT(appSwitchPoints, pPoints, 0);
+OFFSET_ASSERT(appSwitchPoints, unk8, 8);
 
-struct appSwitchPoints_tag
+/// Size 0x8.
+typedef struct appUiPoint_tag
 {
-    appUiPoint_tag *pPoints;
-    u8 unk8[8];
-};
-SIZE_ASSERT(appSwitchPoints_tag, 16);
-OFFSET_ASSERT(appSwitchPoints_tag, pPoints, 0);
-OFFSET_ASSERT(appSwitchPoints_tag, unk8, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+} appUiPoint;
+SIZE_ASSERT(appUiPoint, 8);
+OFFSET_ASSERT(appUiPoint, x, 0);
+OFFSET_ASSERT(appUiPoint, y, 4);
 
-struct appUiPoint_tag
+/// Size 0xF0.
+typedef struct btlGuiButtonMashRefObject_tag
 {
-    u8 unk0[4];
-    f32 y;
-};
-SIZE_ASSERT(appUiPoint_tag, 8);
-OFFSET_ASSERT(appUiPoint_tag, unk0, 0);
-OFFSET_ASSERT(appUiPoint_tag, y, 4);
+    u8 unk0[16]; ///< 0x0
+    s8 isEnabled; ///< 0x10
+    u8 unk11[215]; ///< 0x11
+    s32 buttonMask; ///< 0xE8
+    u8 unkec[4]; ///< 0xEC
+} btlGuiButtonMashRefObject;
+SIZE_ASSERT(btlGuiButtonMashRefObject, 240);
+OFFSET_ASSERT(btlGuiButtonMashRefObject, unk0, 0);
+OFFSET_ASSERT(btlGuiButtonMashRefObject, isEnabled, 16);
+OFFSET_ASSERT(btlGuiButtonMashRefObject, unk11, 17);
+OFFSET_ASSERT(btlGuiButtonMashRefObject, buttonMask, 232);
+OFFSET_ASSERT(btlGuiButtonMashRefObject, unkec, 236);
 
-struct btlGuiButtonMashRefObject_tag
+/// Size 0x48.
+typedef struct btlSelectList_tag
 {
-    u8 unk0[232];
-    s32 buttonMask;
-    u8 unkec[4];
-};
-SIZE_ASSERT(btlGuiButtonMashRefObject_tag, 240);
-OFFSET_ASSERT(btlGuiButtonMashRefObject_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiButtonMashRefObject_tag, buttonMask, 232);
-OFFSET_ASSERT(btlGuiButtonMashRefObject_tag, unkec, 236);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    u8 unk10[20]; ///< 0x10
+    s32 firstIdx; ///< 0x24
+    s64 pRefCounted; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s32 scrollIdx; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} btlSelectList;
+SIZE_ASSERT(btlSelectList, 72);
+OFFSET_ASSERT(btlSelectList, unk0, 0);
+OFFSET_ASSERT(btlSelectList, pInputSource, 8);
+OFFSET_ASSERT(btlSelectList, unk10, 16);
+OFFSET_ASSERT(btlSelectList, firstIdx, 36);
+OFFSET_ASSERT(btlSelectList, pRefCounted, 40);
+OFFSET_ASSERT(btlSelectList, unk30, 48);
+OFFSET_ASSERT(btlSelectList, scrollIdx, 64);
+OFFSET_ASSERT(btlSelectList, unk44, 68);
 
-struct btlSelectList_tag
+/// Size 0x78.
+typedef struct cmpListTaskButtonState_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    u8 unk10[20];
-    s32 firstIdx;
-    s64 pRefCounted;
-    u8 unk30[16];
-    s32 scrollIdx;
-    u8 unk44[4];
-};
-SIZE_ASSERT(btlSelectList_tag, 72);
-OFFSET_ASSERT(btlSelectList_tag, unk0, 0);
-OFFSET_ASSERT(btlSelectList_tag, pInputSource, 8);
-OFFSET_ASSERT(btlSelectList_tag, unk10, 16);
-OFFSET_ASSERT(btlSelectList_tag, firstIdx, 36);
-OFFSET_ASSERT(btlSelectList_tag, pRefCounted, 40);
-OFFSET_ASSERT(btlSelectList_tag, unk30, 48);
-OFFSET_ASSERT(btlSelectList_tag, scrollIdx, 64);
-OFFSET_ASSERT(btlSelectList_tag, unk44, 68);
+    u8 unk0[24]; ///< 0x0
+    s64 pWork; ///< 0x18
+    s32 state; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pDrawState; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s32 mode; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s32 frame; ///< 0x58
+    s32 counter; ///< 0x5C
+    s32 value; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+    s64 pData; ///< 0x68
+    s64 pHandle; ///< 0x70
+} cmpListTaskButtonState;
+SIZE_ASSERT(cmpListTaskButtonState, 120);
+OFFSET_ASSERT(cmpListTaskButtonState, unk0, 0);
+OFFSET_ASSERT(cmpListTaskButtonState, pWork, 24);
+OFFSET_ASSERT(cmpListTaskButtonState, state, 32);
+OFFSET_ASSERT(cmpListTaskButtonState, unk24, 36);
+OFFSET_ASSERT(cmpListTaskButtonState, pDrawState, 40);
+OFFSET_ASSERT(cmpListTaskButtonState, unk30, 48);
+OFFSET_ASSERT(cmpListTaskButtonState, mode, 64);
+OFFSET_ASSERT(cmpListTaskButtonState, unk44, 68);
+OFFSET_ASSERT(cmpListTaskButtonState, frame, 88);
+OFFSET_ASSERT(cmpListTaskButtonState, counter, 92);
+OFFSET_ASSERT(cmpListTaskButtonState, value, 96);
+OFFSET_ASSERT(cmpListTaskButtonState, unk64, 100);
+OFFSET_ASSERT(cmpListTaskButtonState, pData, 104);
+OFFSET_ASSERT(cmpListTaskButtonState, pHandle, 112);
 
-struct cmpListTaskButtonState_tag
+/// Size 0x68.
+typedef struct cmpListTaskState_tag
 {
-    u8 unk0[24];
-    s64 pWork;
-    s32 state;
-    u8 unk24[4];
-    s64 pDrawState;
-    u8 unk30[16];
-    s32 mode;
-    u8 unk44[20];
-    s32 frame;
-    s32 counter;
-    s32 value;
-    u8 unk64[4];
-    s64 pData;
-    s64 pHandle;
-};
-SIZE_ASSERT(cmpListTaskButtonState_tag, 120);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, unk0, 0);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, pWork, 24);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, state, 32);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, unk24, 36);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, pDrawState, 40);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, unk30, 48);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, mode, 64);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, unk44, 68);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, frame, 88);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, counter, 92);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, value, 96);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, unk64, 100);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, pData, 104);
-OFFSET_ASSERT(cmpListTaskButtonState_tag, pHandle, 112);
+    u8 unk0[24]; ///< 0x0
+    s64 pWork; ///< 0x18
+    s32 total; ///< 0x20
+    u8 unk24[28]; ///< 0x24
+    s32 pos; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s32 base; ///< 0x58
+    s32 index; ///< 0x5C
+    s32 next; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} cmpListTaskState;
+SIZE_ASSERT(cmpListTaskState, 104);
+OFFSET_ASSERT(cmpListTaskState, unk0, 0);
+OFFSET_ASSERT(cmpListTaskState, pWork, 24);
+OFFSET_ASSERT(cmpListTaskState, total, 32);
+OFFSET_ASSERT(cmpListTaskState, unk24, 36);
+OFFSET_ASSERT(cmpListTaskState, pos, 64);
+OFFSET_ASSERT(cmpListTaskState, unk44, 68);
+OFFSET_ASSERT(cmpListTaskState, base, 88);
+OFFSET_ASSERT(cmpListTaskState, index, 92);
+OFFSET_ASSERT(cmpListTaskState, next, 96);
+OFFSET_ASSERT(cmpListTaskState, unk64, 100);
 
-struct cmpListTaskState_tag
+/// Size 0x68.
+typedef struct cmpListTaskStickState_tag
 {
-    u8 unk0[24];
-    s64 pWork;
-    s32 total;
-    u8 unk24[28];
-    s32 pos;
-    u8 unk44[20];
-    s32 base;
-    s32 index;
-    s32 next;
-    u8 unk64[4];
-};
-SIZE_ASSERT(cmpListTaskState_tag, 104);
-OFFSET_ASSERT(cmpListTaskState_tag, unk0, 0);
-OFFSET_ASSERT(cmpListTaskState_tag, pWork, 24);
-OFFSET_ASSERT(cmpListTaskState_tag, total, 32);
-OFFSET_ASSERT(cmpListTaskState_tag, unk24, 36);
-OFFSET_ASSERT(cmpListTaskState_tag, pos, 64);
-OFFSET_ASSERT(cmpListTaskState_tag, unk44, 68);
-OFFSET_ASSERT(cmpListTaskState_tag, base, 88);
-OFFSET_ASSERT(cmpListTaskState_tag, index, 92);
-OFFSET_ASSERT(cmpListTaskState_tag, next, 96);
-OFFSET_ASSERT(cmpListTaskState_tag, unk64, 100);
+    u8 unk0[24]; ///< 0x0
+    s64 pWork; ///< 0x18
+    s32 active; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pOwner; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s32 pos; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s32 base; ///< 0x58
+    s32 index; ///< 0x5C
+    s32 next; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} cmpListTaskStickState;
+SIZE_ASSERT(cmpListTaskStickState, 104);
+OFFSET_ASSERT(cmpListTaskStickState, unk0, 0);
+OFFSET_ASSERT(cmpListTaskStickState, pWork, 24);
+OFFSET_ASSERT(cmpListTaskStickState, active, 32);
+OFFSET_ASSERT(cmpListTaskStickState, unk24, 36);
+OFFSET_ASSERT(cmpListTaskStickState, pOwner, 40);
+OFFSET_ASSERT(cmpListTaskStickState, unk30, 48);
+OFFSET_ASSERT(cmpListTaskStickState, pos, 64);
+OFFSET_ASSERT(cmpListTaskStickState, unk44, 68);
+OFFSET_ASSERT(cmpListTaskStickState, base, 88);
+OFFSET_ASSERT(cmpListTaskStickState, index, 92);
+OFFSET_ASSERT(cmpListTaskStickState, next, 96);
+OFFSET_ASSERT(cmpListTaskStickState, unk64, 100);
 
-struct cmpListTaskStickState_tag
+/// Size 0x40.
+typedef struct cmpSystemSeqInputOwner_tag
 {
-    u8 unk0[24];
-    s64 pWork;
-    s32 active;
-    u8 unk24[4];
-    s64 pOwner;
-    u8 unk30[16];
-    s32 pos;
-    u8 unk44[20];
-    s32 base;
-    s32 index;
-    s32 next;
-    u8 unk64[4];
-};
-SIZE_ASSERT(cmpListTaskStickState_tag, 104);
-OFFSET_ASSERT(cmpListTaskStickState_tag, unk0, 0);
-OFFSET_ASSERT(cmpListTaskStickState_tag, pWork, 24);
-OFFSET_ASSERT(cmpListTaskStickState_tag, active, 32);
-OFFSET_ASSERT(cmpListTaskStickState_tag, unk24, 36);
-OFFSET_ASSERT(cmpListTaskStickState_tag, pOwner, 40);
-OFFSET_ASSERT(cmpListTaskStickState_tag, unk30, 48);
-OFFSET_ASSERT(cmpListTaskStickState_tag, pos, 64);
-OFFSET_ASSERT(cmpListTaskStickState_tag, unk44, 68);
-OFFSET_ASSERT(cmpListTaskStickState_tag, base, 88);
-OFFSET_ASSERT(cmpListTaskStickState_tag, index, 92);
-OFFSET_ASSERT(cmpListTaskStickState_tag, next, 96);
-OFFSET_ASSERT(cmpListTaskStickState_tag, unk64, 100);
+    u8 unk0[56]; ///< 0x0
+    s64 pHandles; ///< 0x38
+} cmpSystemSeqInputOwner;
+SIZE_ASSERT(cmpSystemSeqInputOwner, 64);
+OFFSET_ASSERT(cmpSystemSeqInputOwner, unk0, 0);
+OFFSET_ASSERT(cmpSystemSeqInputOwner, pHandles, 56);
 
-struct cmpSystemSeqInputOwner_tag
+/// Size 0x108.
+typedef struct fldInputHandlerArg_tag
 {
-    u8 unk0[56];
-    s64 pHandles;
-};
-SIZE_ASSERT(cmpSystemSeqInputOwner_tag, 64);
-OFFSET_ASSERT(cmpSystemSeqInputOwner_tag, unk0, 0);
-OFFSET_ASSERT(cmpSystemSeqInputOwner_tag, pHandles, 56);
+    u8 unk0[52]; ///< 0x0
+    s32 kind; ///< 0x34
+    u8 unk38[136]; ///< 0x38
+    s32 enabled; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pRefObj; ///< 0xC8
+    u8 unkd0[20]; ///< 0xD0
+    s32 holdCount; ///< 0xE4
+    u8 unke8[8]; ///< 0xE8
+    s64 pTaskConfig; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pOwner; ///< 0x100
+} fldInputHandlerArg;
+SIZE_ASSERT(fldInputHandlerArg, 264);
+OFFSET_ASSERT(fldInputHandlerArg, unk0, 0);
+OFFSET_ASSERT(fldInputHandlerArg, kind, 52);
+OFFSET_ASSERT(fldInputHandlerArg, unk38, 56);
+OFFSET_ASSERT(fldInputHandlerArg, enabled, 192);
+OFFSET_ASSERT(fldInputHandlerArg, unkc4, 196);
+OFFSET_ASSERT(fldInputHandlerArg, pRefObj, 200);
+OFFSET_ASSERT(fldInputHandlerArg, unkd0, 208);
+OFFSET_ASSERT(fldInputHandlerArg, holdCount, 228);
+OFFSET_ASSERT(fldInputHandlerArg, unke8, 232);
+OFFSET_ASSERT(fldInputHandlerArg, pTaskConfig, 240);
+OFFSET_ASSERT(fldInputHandlerArg, unkf8, 248);
+OFFSET_ASSERT(fldInputHandlerArg, pOwner, 256);
 
-struct fldInputHandlerArg_tag
+/// Size 0x28.
+typedef struct fldInputHold_tag
 {
-    u8 unk0[52];
-    s32 kind;
-    u8 unk38[136];
-    s32 enabled;
-    u8 unkc4[4];
-    s64 pRefObj;
-    u8 unkd0[20];
-    s32 holdCount;
-    u8 unke8[8];
-    s64 pTaskConfig;
-    u8 unkf8[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(fldInputHandlerArg_tag, 264);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandlerArg_tag, kind, 52);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unk38, 56);
-OFFSET_ASSERT(fldInputHandlerArg_tag, enabled, 192);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputHandlerArg_tag, pRefObj, 200);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputHandlerArg_tag, holdCount, 228);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unke8, 232);
-OFFSET_ASSERT(fldInputHandlerArg_tag, pTaskConfig, 240);
-OFFSET_ASSERT(fldInputHandlerArg_tag, unkf8, 248);
-OFFSET_ASSERT(fldInputHandlerArg_tag, pOwner, 256);
+    s64 pVtable; ///< 0x0
+    gameInputOwner *pOwner; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    void *pTarget; ///< 0x18
+    s64 pFlag; ///< 0x20
+} fldInputHold;
+SIZE_ASSERT(fldInputHold, 40);
+OFFSET_ASSERT(fldInputHold, pVtable, 0);
+OFFSET_ASSERT(fldInputHold, pOwner, 8);
+OFFSET_ASSERT(fldInputHold, unk10, 16);
+OFFSET_ASSERT(fldInputHold, pTarget, 24);
+OFFSET_ASSERT(fldInputHold, pFlag, 32);
 
-struct fldInputHold_tag
+/// Size 0x20.
+typedef struct fldInputListNode_tag
 {
-    s64 pVtable;
-    gameInputOwner_tag *pOwner;
-    u8 unk10[8];
-    void *pTarget;
-    s64 pFlag;
-};
-SIZE_ASSERT(fldInputHold_tag, 40);
-OFFSET_ASSERT(fldInputHold_tag, pVtable, 0);
-OFFSET_ASSERT(fldInputHold_tag, pOwner, 8);
-OFFSET_ASSERT(fldInputHold_tag, unk10, 16);
-OFFSET_ASSERT(fldInputHold_tag, pTarget, 24);
-OFFSET_ASSERT(fldInputHold_tag, pFlag, 32);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+    s64 pPrev; ///< 0x18
+} fldInputListNode;
+SIZE_ASSERT(fldInputListNode, 32);
+OFFSET_ASSERT(fldInputListNode, unk0, 0);
+OFFSET_ASSERT(fldInputListNode, pNext, 16);
+OFFSET_ASSERT(fldInputListNode, pPrev, 24);
 
-struct fldInputListNode_tag
+/// Size 0x8.
+typedef struct fldInputListOwnerRef_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-    s64 pPrev;
-};
-SIZE_ASSERT(fldInputListNode_tag, 32);
-OFFSET_ASSERT(fldInputListNode_tag, unk0, 0);
-OFFSET_ASSERT(fldInputListNode_tag, pNext, 16);
-OFFSET_ASSERT(fldInputListNode_tag, pPrev, 24);
+    fldInputListNode *pNode; ///< 0x0
+} fldInputListOwnerRef;
+SIZE_ASSERT(fldInputListOwnerRef, 8);
+OFFSET_ASSERT(fldInputListOwnerRef, pNode, 0);
 
-struct fldInputListOwnerRef_tag
+/// Size 0x8.
+typedef struct fldInputListSlotRef_tag
 {
-    fldInputListNode_tag *pNode;
-};
-SIZE_ASSERT(fldInputListOwnerRef_tag, 8);
-OFFSET_ASSERT(fldInputListOwnerRef_tag, pNode, 0);
+    s64 value; ///< 0x0
+} fldInputListSlotRef;
+SIZE_ASSERT(fldInputListSlotRef, 8);
+OFFSET_ASSERT(fldInputListSlotRef, value, 0);
 
-struct fldInputListSlotRef_tag
+/// Size 0x68.
+typedef struct fldInputListState_tag
 {
-    s64 value;
-};
-SIZE_ASSERT(fldInputListSlotRef_tag, 8);
-OFFSET_ASSERT(fldInputListSlotRef_tag, value, 0);
+    u8 unk0[24]; ///< 0x0
+    s64 pListRef; ///< 0x18
+    s32 slotIndex; ///< 0x20
+    s32 refCount; ///< 0x24
+    u8 unk28[8]; ///< 0x28
+    u8 isEnabled; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    fldInputListSlotRef *pSlotRefs; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    fldInputListOwnerRef *pOwner; ///< 0x50
+    s32 mode; ///< 0x58
+    s32 nextMode; ///< 0x5C
+    s32 flags; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+} fldInputListState;
+SIZE_ASSERT(fldInputListState, 104);
+OFFSET_ASSERT(fldInputListState, unk0, 0);
+OFFSET_ASSERT(fldInputListState, pListRef, 24);
+OFFSET_ASSERT(fldInputListState, slotIndex, 32);
+OFFSET_ASSERT(fldInputListState, refCount, 36);
+OFFSET_ASSERT(fldInputListState, unk28, 40);
+OFFSET_ASSERT(fldInputListState, isEnabled, 48);
+OFFSET_ASSERT(fldInputListState, unk31, 49);
+OFFSET_ASSERT(fldInputListState, pSlotRefs, 56);
+OFFSET_ASSERT(fldInputListState, unk40, 64);
+OFFSET_ASSERT(fldInputListState, pOwner, 80);
+OFFSET_ASSERT(fldInputListState, mode, 88);
+OFFSET_ASSERT(fldInputListState, nextMode, 92);
+OFFSET_ASSERT(fldInputListState, flags, 96);
 
-struct fldInputListState_tag
+/// Size 0x20.
+typedef struct fldInputOwnerEntry_tag
 {
-    u8 unk0[24];
-    s64 pListRef;
-    s32 slotIndex;
-    s32 refCount;
-    u8 unk28[8];
-    u8 isEnabled;
-    u8 unk31[7];
-    fldInputListSlotRef_tag *pSlotRefs;
-    u8 unk40[16];
-    fldInputListOwnerRef_tag *pOwner;
-    s32 mode;
-    s32 nextMode;
-    s32 flags;
-    u8 pad_64[4];
-};
-SIZE_ASSERT(fldInputListState_tag, 104);
-OFFSET_ASSERT(fldInputListState_tag, unk0, 0);
-OFFSET_ASSERT(fldInputListState_tag, pListRef, 24);
-OFFSET_ASSERT(fldInputListState_tag, slotIndex, 32);
-OFFSET_ASSERT(fldInputListState_tag, refCount, 36);
-OFFSET_ASSERT(fldInputListState_tag, unk28, 40);
-OFFSET_ASSERT(fldInputListState_tag, isEnabled, 48);
-OFFSET_ASSERT(fldInputListState_tag, unk31, 49);
-OFFSET_ASSERT(fldInputListState_tag, pSlotRefs, 56);
-OFFSET_ASSERT(fldInputListState_tag, unk40, 64);
-OFFSET_ASSERT(fldInputListState_tag, pOwner, 80);
-OFFSET_ASSERT(fldInputListState_tag, mode, 88);
-OFFSET_ASSERT(fldInputListState_tag, nextMode, 92);
-OFFSET_ASSERT(fldInputListState_tag, flags, 96);
-
-struct fldInputOwnerEntry_tag
-{
-    u8 unk0[24];
-    s64 callback;
-};
-SIZE_ASSERT(fldInputOwnerEntry_tag, 32);
-OFFSET_ASSERT(fldInputOwnerEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldInputOwnerEntry_tag, callback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 callback; ///< 0x18
+} fldInputOwnerEntry;
+SIZE_ASSERT(fldInputOwnerEntry, 32);
+OFFSET_ASSERT(fldInputOwnerEntry, unk0, 0);
+OFFSET_ASSERT(fldInputOwnerEntry, callback, 24);
 
 #ifdef __cplusplus
-struct fldInputSource_tag
+/// Size 0x8.
+class fldInputSource_tag
 {
+public:
     virtual ~fldInputSource_tag();
 };
-#else
-struct fldInputSource_tag
-{
-    fldInputSource_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(fldInputSource, 8);
 #endif
-SIZE_ASSERT(fldInputSource_tag, 8);
 
-struct fldInputSource_tag_vtbl
+/// Size 0x118.
+typedef struct fldInputTaskBase_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(fldInputSource_tag *, s64, s64);
-};
-SIZE_ASSERT(fldInputSource_tag_vtbl, 24);
-OFFSET_ASSERT(fldInputSource_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(fldInputSource_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(fldInputSource_tag_vtbl, vf2, 16);
+    u8 unk0[52]; ///< 0x0
+    s8 flags; ///< 0x34
+    u8 unk35[75]; ///< 0x35
+    s64 ppSwitches; ///< 0x80
+    s64 pInput; ///< 0x88
+    u8 unk90[48]; ///< 0x90
+    s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    fldInputTaskExtra *pExtra; ///< 0xC8
+    u8 unkd0[20]; ///< 0xD0
+    s32 holdFrames; ///< 0xE4
+    s32 holdTime; ///< 0xE8
+    u8 unkec[4]; ///< 0xEC
+    s64 pWork; ///< 0xF0
+    s32 timer; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+    s64 pRefCounted; ///< 0x100
+    s64 unk108; ///< 0x108
+    s64 pCurRef; ///< 0x110
+} fldInputTaskBase;
+SIZE_ASSERT(fldInputTaskBase, 280);
+OFFSET_ASSERT(fldInputTaskBase, unk0, 0);
+OFFSET_ASSERT(fldInputTaskBase, flags, 52);
+OFFSET_ASSERT(fldInputTaskBase, unk35, 53);
+OFFSET_ASSERT(fldInputTaskBase, ppSwitches, 128);
+OFFSET_ASSERT(fldInputTaskBase, pInput, 136);
+OFFSET_ASSERT(fldInputTaskBase, unk90, 144);
+OFFSET_ASSERT(fldInputTaskBase, state, 192);
+OFFSET_ASSERT(fldInputTaskBase, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskBase, pExtra, 200);
+OFFSET_ASSERT(fldInputTaskBase, unkd0, 208);
+OFFSET_ASSERT(fldInputTaskBase, holdFrames, 228);
+OFFSET_ASSERT(fldInputTaskBase, holdTime, 232);
+OFFSET_ASSERT(fldInputTaskBase, unkec, 236);
+OFFSET_ASSERT(fldInputTaskBase, pWork, 240);
+OFFSET_ASSERT(fldInputTaskBase, timer, 248);
+OFFSET_ASSERT(fldInputTaskBase, unkfc, 252);
+OFFSET_ASSERT(fldInputTaskBase, pRefCounted, 256);
+OFFSET_ASSERT(fldInputTaskBase, unk108, 264);
+OFFSET_ASSERT(fldInputTaskBase, pCurRef, 272);
 
-struct fldInputTaskBase_tag
+/// Size 0x40.
+typedef struct fldInputTaskExtra_tag
 {
-    u8 unk0[128];
-    s64 ppSwitches;
-    s64 pInput;
-    u8 unk90[48];
-    s32 state;
-    u8 unkc4[4];
-    fldInputTaskExtra_tag *pExtra;
-    u8 unkd0[24];
-    s32 holdTime;
-    u8 unkec[4];
-    s64 pWork;
-    s32 timer;
-    u8 unkfc[4];
-    s64 pRefCounted;
-    s64 unk108;
-    s64 pCurRef;
-};
-SIZE_ASSERT(fldInputTaskBase_tag, 280);
-OFFSET_ASSERT(fldInputTaskBase_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskBase_tag, ppSwitches, 128);
-OFFSET_ASSERT(fldInputTaskBase_tag, pInput, 136);
-OFFSET_ASSERT(fldInputTaskBase_tag, unk90, 144);
-OFFSET_ASSERT(fldInputTaskBase_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskBase_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskBase_tag, pExtra, 200);
-OFFSET_ASSERT(fldInputTaskBase_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputTaskBase_tag, holdTime, 232);
-OFFSET_ASSERT(fldInputTaskBase_tag, unkec, 236);
-OFFSET_ASSERT(fldInputTaskBase_tag, pWork, 240);
-OFFSET_ASSERT(fldInputTaskBase_tag, timer, 248);
-OFFSET_ASSERT(fldInputTaskBase_tag, unkfc, 252);
-OFFSET_ASSERT(fldInputTaskBase_tag, pRefCounted, 256);
-OFFSET_ASSERT(fldInputTaskBase_tag, unk108, 264);
-OFFSET_ASSERT(fldInputTaskBase_tag, pCurRef, 272);
+    u8 unk0[60]; ///< 0x0
+    s32 holdFrames; ///< 0x3C
+} fldInputTaskExtra;
+SIZE_ASSERT(fldInputTaskExtra, 64);
+OFFSET_ASSERT(fldInputTaskExtra, unk0, 0);
+OFFSET_ASSERT(fldInputTaskExtra, holdFrames, 60);
 
-struct fldInputTaskExtra_tag
+/// Size 0x118.
+typedef struct fldInputTaskHoldWork_tag
 {
-    u8 unk0[60];
-    s32 holdFrames;
-};
-SIZE_ASSERT(fldInputTaskExtra_tag, 64);
-OFFSET_ASSERT(fldInputTaskExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskExtra_tag, holdFrames, 60);
+    u8 unk0[52]; ///< 0x0
+    u8 flags; ///< 0x34
+    u8 unk35[139]; ///< 0x35
+    s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pRefCounted; ///< 0xC8
+    u8 unkd0[32]; ///< 0xD0
+    s64 pWork; ///< 0xF0
+    u8 unkf8[24]; ///< 0xF8
+    s64 pCurRef; ///< 0x110
+} fldInputTaskHoldWork;
+SIZE_ASSERT(fldInputTaskHoldWork, 280);
+OFFSET_ASSERT(fldInputTaskHoldWork, unk0, 0);
+OFFSET_ASSERT(fldInputTaskHoldWork, flags, 52);
+OFFSET_ASSERT(fldInputTaskHoldWork, unk35, 53);
+OFFSET_ASSERT(fldInputTaskHoldWork, state, 192);
+OFFSET_ASSERT(fldInputTaskHoldWork, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskHoldWork, pRefCounted, 200);
+OFFSET_ASSERT(fldInputTaskHoldWork, unkd0, 208);
+OFFSET_ASSERT(fldInputTaskHoldWork, pWork, 240);
+OFFSET_ASSERT(fldInputTaskHoldWork, unkf8, 248);
+OFFSET_ASSERT(fldInputTaskHoldWork, pCurRef, 272);
 
-struct fldInputTaskHoldWork_tag
+/// Size 0x108.
+typedef struct fldInputTaskPauseWork_tag
 {
-    u8 unk0[52];
-    u8 flags;
-    u8 unk35[139];
-    s32 state;
-    u8 unkc4[4];
-    s64 pRefCounted;
-    u8 unkd0[32];
-    s64 pWork;
-    u8 unkf8[24];
-    s64 pCurRef;
-};
-SIZE_ASSERT(fldInputTaskHoldWork_tag, 280);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, flags, 52);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, unk35, 53);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, pRefCounted, 200);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, pWork, 240);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, unkf8, 248);
-OFFSET_ASSERT(fldInputTaskHoldWork_tag, pCurRef, 272);
+    u8 unk0[52]; ///< 0x0
+    u8 flags; ///< 0x34
+    u8 unk35[139]; ///< 0x35
+    s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pInputState; ///< 0xC8
+    u8 unkd0[32]; ///< 0xD0
+    s64 pWork; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pPrevState; ///< 0x100
+} fldInputTaskPauseWork;
+SIZE_ASSERT(fldInputTaskPauseWork, 264);
+OFFSET_ASSERT(fldInputTaskPauseWork, unk0, 0);
+OFFSET_ASSERT(fldInputTaskPauseWork, flags, 52);
+OFFSET_ASSERT(fldInputTaskPauseWork, unk35, 53);
+OFFSET_ASSERT(fldInputTaskPauseWork, state, 192);
+OFFSET_ASSERT(fldInputTaskPauseWork, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskPauseWork, pInputState, 200);
+OFFSET_ASSERT(fldInputTaskPauseWork, unkd0, 208);
+OFFSET_ASSERT(fldInputTaskPauseWork, pWork, 240);
+OFFSET_ASSERT(fldInputTaskPauseWork, unkf8, 248);
+OFFSET_ASSERT(fldInputTaskPauseWork, pPrevState, 256);
 
-struct fldInputTaskPauseWork_tag
+/// Size 0xF8.
+typedef struct fldInputTaskReleaseWork_tag
 {
-    u8 unk0[52];
-    u8 flags;
-    u8 unk35[139];
-    s32 state;
-    u8 unkc4[4];
-    s64 pInputState;
-    u8 unkd0[32];
-    s64 pWork;
-    u8 unkf8[8];
-    s64 pPrevState;
-};
-SIZE_ASSERT(fldInputTaskPauseWork_tag, 264);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, flags, 52);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, unk35, 53);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, pInputState, 200);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, pWork, 240);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, unkf8, 248);
-OFFSET_ASSERT(fldInputTaskPauseWork_tag, pPrevState, 256);
+    u8 unk0[52]; ///< 0x0
+    u8 flags; ///< 0x34
+    u8 unk35[139]; ///< 0x35
+    s32 state; ///< 0xC0
+    u8 unkc4[44]; ///< 0xC4
+    s64 pWork; ///< 0xF0
+} fldInputTaskReleaseWork;
+SIZE_ASSERT(fldInputTaskReleaseWork, 248);
+OFFSET_ASSERT(fldInputTaskReleaseWork, unk0, 0);
+OFFSET_ASSERT(fldInputTaskReleaseWork, flags, 52);
+OFFSET_ASSERT(fldInputTaskReleaseWork, unk35, 53);
+OFFSET_ASSERT(fldInputTaskReleaseWork, state, 192);
+OFFSET_ASSERT(fldInputTaskReleaseWork, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskReleaseWork, pWork, 240);
 
-struct fldInputTaskReleaseWork_tag
+/// Size 0x4.
+typedef struct fldInputTaskResult_tag
 {
-    u8 unk0[52];
-    u8 flags;
-    u8 unk35[139];
-    s32 state;
-    u8 unkc4[44];
-    s64 pWork;
-};
-SIZE_ASSERT(fldInputTaskReleaseWork_tag, 248);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, flags, 52);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, unk35, 53);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskReleaseWork_tag, pWork, 240);
+    s32 resultCode; ///< 0x0
+} fldInputTaskResult;
+SIZE_ASSERT(fldInputTaskResult, 4);
+OFFSET_ASSERT(fldInputTaskResult, resultCode, 0);
 
-struct fldInputTaskResult_tag
+/// Size 0xE8.
+typedef struct fldInputTaskSelectWork_tag
 {
-    s32 resultCode;
-};
-SIZE_ASSERT(fldInputTaskResult_tag, 4);
-OFFSET_ASSERT(fldInputTaskResult_tag, resultCode, 0);
+    u8 unk0[52]; ///< 0x0
+    u8 flags; ///< 0x34
+    u8 unk35[139]; ///< 0x35
+    s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pExtra; ///< 0xC8
+    u8 unkd0[20]; ///< 0xD0
+    s32 selectIndex; ///< 0xE4
+} fldInputTaskSelectWork;
+SIZE_ASSERT(fldInputTaskSelectWork, 232);
+OFFSET_ASSERT(fldInputTaskSelectWork, unk0, 0);
+OFFSET_ASSERT(fldInputTaskSelectWork, flags, 52);
+OFFSET_ASSERT(fldInputTaskSelectWork, unk35, 53);
+OFFSET_ASSERT(fldInputTaskSelectWork, state, 192);
+OFFSET_ASSERT(fldInputTaskSelectWork, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskSelectWork, pExtra, 200);
+OFFSET_ASSERT(fldInputTaskSelectWork, unkd0, 208);
+OFFSET_ASSERT(fldInputTaskSelectWork, selectIndex, 228);
 
-struct fldInputTaskSelectWork_tag
+/// Size 0x118.
+typedef struct fldInputTaskWork_tag
 {
-    u8 unk0[52];
-    u8 flags;
-    u8 unk35[139];
-    s32 state;
-    u8 unkc4[4];
-    s64 pExtra;
-    u8 unkd0[20];
-    s32 selectIndex;
-};
-SIZE_ASSERT(fldInputTaskSelectWork_tag, 232);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, flags, 52);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, unk35, 53);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, pExtra, 200);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputTaskSelectWork_tag, selectIndex, 228);
+    u8 unk0[52]; ///< 0x0
+    u8 flags; ///< 0x34
+    u8 unk35[75]; ///< 0x35
+    s64 pInputEntries; ///< 0x80
+    s64 inputEntryCount; ///< 0x88
+    u8 unk90[48]; ///< 0x90
+    s32 state; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pRefCounted; ///< 0xC8
+    u8 unkd0[20]; ///< 0xD0
+    s32 selectIndex; ///< 0xE4
+    u8 unke8[8]; ///< 0xE8
+    s64 pWork; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pBackRef; ///< 0x100
+    u8 unk108[8]; ///< 0x108
+    s64 pCurRef; ///< 0x110
+} fldInputTaskWork;
+SIZE_ASSERT(fldInputTaskWork, 280);
+OFFSET_ASSERT(fldInputTaskWork, unk0, 0);
+OFFSET_ASSERT(fldInputTaskWork, flags, 52);
+OFFSET_ASSERT(fldInputTaskWork, unk35, 53);
+OFFSET_ASSERT(fldInputTaskWork, pInputEntries, 128);
+OFFSET_ASSERT(fldInputTaskWork, inputEntryCount, 136);
+OFFSET_ASSERT(fldInputTaskWork, unk90, 144);
+OFFSET_ASSERT(fldInputTaskWork, state, 192);
+OFFSET_ASSERT(fldInputTaskWork, unkc4, 196);
+OFFSET_ASSERT(fldInputTaskWork, pRefCounted, 200);
+OFFSET_ASSERT(fldInputTaskWork, unkd0, 208);
+OFFSET_ASSERT(fldInputTaskWork, selectIndex, 228);
+OFFSET_ASSERT(fldInputTaskWork, unke8, 232);
+OFFSET_ASSERT(fldInputTaskWork, pWork, 240);
+OFFSET_ASSERT(fldInputTaskWork, unkf8, 248);
+OFFSET_ASSERT(fldInputTaskWork, pBackRef, 256);
+OFFSET_ASSERT(fldInputTaskWork, unk108, 264);
+OFFSET_ASSERT(fldInputTaskWork, pCurRef, 272);
 
-struct fldInputTaskWork_tag
+/// Size 0x48.
+typedef struct fldMenuGroup_tag
 {
-    u8 unk0[52];
-    u8 flags;
-    u8 unk35[75];
-    s64 pInputEntries;
-    s64 inputEntryCount;
-    u8 unk90[48];
-    s32 state;
-    u8 unkc4[4];
-    s64 pRefCounted;
-    u8 unkd0[20];
-    s32 selectIndex;
-    u8 unke8[8];
-    s64 pWork;
-    u8 unkf8[8];
-    s64 pBackRef;
-    u8 unk108[8];
-    s64 pCurRef;
-};
-SIZE_ASSERT(fldInputTaskWork_tag, 280);
-OFFSET_ASSERT(fldInputTaskWork_tag, unk0, 0);
-OFFSET_ASSERT(fldInputTaskWork_tag, flags, 52);
-OFFSET_ASSERT(fldInputTaskWork_tag, unk35, 53);
-OFFSET_ASSERT(fldInputTaskWork_tag, pInputEntries, 128);
-OFFSET_ASSERT(fldInputTaskWork_tag, inputEntryCount, 136);
-OFFSET_ASSERT(fldInputTaskWork_tag, unk90, 144);
-OFFSET_ASSERT(fldInputTaskWork_tag, state, 192);
-OFFSET_ASSERT(fldInputTaskWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldInputTaskWork_tag, pRefCounted, 200);
-OFFSET_ASSERT(fldInputTaskWork_tag, unkd0, 208);
-OFFSET_ASSERT(fldInputTaskWork_tag, selectIndex, 228);
-OFFSET_ASSERT(fldInputTaskWork_tag, unke8, 232);
-OFFSET_ASSERT(fldInputTaskWork_tag, pWork, 240);
-OFFSET_ASSERT(fldInputTaskWork_tag, unkf8, 248);
-OFFSET_ASSERT(fldInputTaskWork_tag, pBackRef, 256);
-OFFSET_ASSERT(fldInputTaskWork_tag, unk108, 264);
-OFFSET_ASSERT(fldInputTaskWork_tag, pCurRef, 272);
+    u8 unk0[32]; ///< 0x0
+    s32 num; ///< 0x20
+    u8 unk24[20]; ///< 0x24
+    s64 pHandles; ///< 0x38
+    s64 handleNum; ///< 0x40
+} fldMenuGroup;
+SIZE_ASSERT(fldMenuGroup, 72);
+OFFSET_ASSERT(fldMenuGroup, unk0, 0);
+OFFSET_ASSERT(fldMenuGroup, num, 32);
+OFFSET_ASSERT(fldMenuGroup, unk24, 36);
+OFFSET_ASSERT(fldMenuGroup, pHandles, 56);
+OFFSET_ASSERT(fldMenuGroup, handleNum, 64);
 
-struct fldMenuGroup_tag
+/// Size 0x48.
+typedef struct fldMenuInputList_tag
 {
-    u8 unk0[32];
-    s32 num;
-    u8 unk24[20];
-    s64 pHandles;
-    s64 handleNum;
-};
-SIZE_ASSERT(fldMenuGroup_tag, 72);
-OFFSET_ASSERT(fldMenuGroup_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuGroup_tag, num, 32);
-OFFSET_ASSERT(fldMenuGroup_tag, unk24, 36);
-OFFSET_ASSERT(fldMenuGroup_tag, pHandles, 56);
-OFFSET_ASSERT(fldMenuGroup_tag, handleNum, 64);
+    u8 unk0[56]; ///< 0x0
+    s64 pPartList; ///< 0x38
+    s64 num; ///< 0x40
+} fldMenuInputList;
+SIZE_ASSERT(fldMenuInputList, 72);
+OFFSET_ASSERT(fldMenuInputList, unk0, 0);
+OFFSET_ASSERT(fldMenuInputList, pPartList, 56);
+OFFSET_ASSERT(fldMenuInputList, num, 64);
 
-struct fldMenuInputList_tag
+/// Size 0x40.
+typedef struct fldMissionAcceMenu_tag
 {
-    u8 unk0[56];
-    s64 pPartList;
-    s64 num;
-};
-SIZE_ASSERT(fldMenuInputList_tag, 72);
-OFFSET_ASSERT(fldMenuInputList_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuInputList_tag, pPartList, 56);
-OFFSET_ASSERT(fldMenuInputList_tag, num, 64);
+    u8 unk0[56]; ///< 0x0
+    s64 pNext; ///< 0x38
+} fldMissionAcceMenu;
+SIZE_ASSERT(fldMissionAcceMenu, 64);
+OFFSET_ASSERT(fldMissionAcceMenu, unk0, 0);
+OFFSET_ASSERT(fldMissionAcceMenu, pNext, 56);
 
-struct fldMissionAcceMenu_tag
+/// Size 0x20.
+typedef struct fldObjectListAllocEntry_tag
 {
-    u8 unk0[56];
-    s64 pNext;
-};
-SIZE_ASSERT(fldMissionAcceMenu_tag, 64);
-OFFSET_ASSERT(fldMissionAcceMenu_tag, unk0, 0);
-OFFSET_ASSERT(fldMissionAcceMenu_tag, pNext, 56);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fldObjectListAllocEntry;
+SIZE_ASSERT(fldObjectListAllocEntry, 32);
+OFFSET_ASSERT(fldObjectListAllocEntry, unk0, 0);
+OFFSET_ASSERT(fldObjectListAllocEntry, pCallback, 24);
 
-struct fldObjectListAllocEntry_tag
+/// Size 0x20.
+typedef struct fldObjectListBufferEntry_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fldObjectListAllocEntry_tag, 32);
-OFFSET_ASSERT(fldObjectListAllocEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldObjectListAllocEntry_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fldObjectListBufferEntry;
+SIZE_ASSERT(fldObjectListBufferEntry, 32);
+OFFSET_ASSERT(fldObjectListBufferEntry, unk0, 0);
+OFFSET_ASSERT(fldObjectListBufferEntry, pCallback, 24);
 
-struct fldObjectListBufferEntry_tag
+/// Size 0x11.
+typedef struct fldObjectListItemRecord_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fldObjectListBufferEntry_tag, 32);
-OFFSET_ASSERT(fldObjectListBufferEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldObjectListBufferEntry_tag, pCallback, 24);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldObjectListItemRecord;
+SIZE_ASSERT(fldObjectListItemRecord, 17);
+OFFSET_ASSERT(fldObjectListItemRecord, unk0, 0);
+OFFSET_ASSERT(fldObjectListItemRecord, unk10, 16);
 
-struct fldObjectListItemRecord_tag
+/// Size 0x20.
+typedef struct fldObjectListOwnerEntry_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldObjectListItemRecord_tag, 17);
-OFFSET_ASSERT(fldObjectListItemRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldObjectListItemRecord_tag, unk10, 16);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fldObjectListOwnerEntry;
+SIZE_ASSERT(fldObjectListOwnerEntry, 32);
+OFFSET_ASSERT(fldObjectListOwnerEntry, unk0, 0);
+OFFSET_ASSERT(fldObjectListOwnerEntry, pCallback, 24);
 
-struct fldObjectListOwnerEntry_tag
+/// Size 0xE8.
+typedef struct fldPersonaStatusDrawState_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fldObjectListOwnerEntry_tag, 32);
-OFFSET_ASSERT(fldObjectListOwnerEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldObjectListOwnerEntry_tag, pCallback, 24);
+    s8 drawStep; ///< 0x0
+    u8 unk1[15]; ///< 0x1
+    s8 isActive; ///< 0x10
+    u8 unk11[211]; ///< 0x11
+    s32 drawFlags; ///< 0xE4
+} fldPersonaStatusDrawState;
+SIZE_ASSERT(fldPersonaStatusDrawState, 232);
+OFFSET_ASSERT(fldPersonaStatusDrawState, drawStep, 0);
+OFFSET_ASSERT(fldPersonaStatusDrawState, unk1, 1);
+OFFSET_ASSERT(fldPersonaStatusDrawState, isActive, 16);
+OFFSET_ASSERT(fldPersonaStatusDrawState, unk11, 17);
+OFFSET_ASSERT(fldPersonaStatusDrawState, drawFlags, 228);
 
-struct fldPersonaStatusDrawState_tag
+/// Size 0xC8.
+typedef struct fldPersonaStatusPanelState_tag
 {
-    u8 unk0[228];
-    s32 drawFlags;
-};
-SIZE_ASSERT(fldPersonaStatusDrawState_tag, 232);
-OFFSET_ASSERT(fldPersonaStatusDrawState_tag, unk0, 0);
-OFFSET_ASSERT(fldPersonaStatusDrawState_tag, drawFlags, 228);
+    u8 unk0[16]; ///< 0x0
+    s8 isActive; ///< 0x10
+    u8 unk11[175]; ///< 0x11
+    s32 panelState; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+} fldPersonaStatusPanelState;
+SIZE_ASSERT(fldPersonaStatusPanelState, 200);
+OFFSET_ASSERT(fldPersonaStatusPanelState, unk0, 0);
+OFFSET_ASSERT(fldPersonaStatusPanelState, isActive, 16);
+OFFSET_ASSERT(fldPersonaStatusPanelState, unk11, 17);
+OFFSET_ASSERT(fldPersonaStatusPanelState, panelState, 192);
+OFFSET_ASSERT(fldPersonaStatusPanelState, unkc4, 196);
 
-struct fldPersonaStatusPanelState_tag
+/// Size 0x68.
+typedef struct fldPersonaTaskState_tag
 {
-    u8 unk0[192];
-    s32 panelState;
-    u8 unkc4[4];
-};
-SIZE_ASSERT(fldPersonaStatusPanelState_tag, 200);
-OFFSET_ASSERT(fldPersonaStatusPanelState_tag, unk0, 0);
-OFFSET_ASSERT(fldPersonaStatusPanelState_tag, panelState, 192);
-OFFSET_ASSERT(fldPersonaStatusPanelState_tag, unkc4, 196);
+    u8 unk0[16]; ///< 0x0
+    s8 isEnabled; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pScrollBar; ///< 0x18
+    s32 itemNum; ///< 0x20
+    s32 topIndex; ///< 0x24
+    s64 pInputMode; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s32 visibleNum; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s32 scrollPos; ///< 0x58
+    s32 cursorIndex; ///< 0x5C
+    s32 cursorPrev; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} fldPersonaTaskState;
+SIZE_ASSERT(fldPersonaTaskState, 104);
+OFFSET_ASSERT(fldPersonaTaskState, unk0, 0);
+OFFSET_ASSERT(fldPersonaTaskState, isEnabled, 16);
+OFFSET_ASSERT(fldPersonaTaskState, unk11, 17);
+OFFSET_ASSERT(fldPersonaTaskState, pScrollBar, 24);
+OFFSET_ASSERT(fldPersonaTaskState, itemNum, 32);
+OFFSET_ASSERT(fldPersonaTaskState, topIndex, 36);
+OFFSET_ASSERT(fldPersonaTaskState, pInputMode, 40);
+OFFSET_ASSERT(fldPersonaTaskState, unk30, 48);
+OFFSET_ASSERT(fldPersonaTaskState, visibleNum, 64);
+OFFSET_ASSERT(fldPersonaTaskState, unk44, 68);
+OFFSET_ASSERT(fldPersonaTaskState, scrollPos, 88);
+OFFSET_ASSERT(fldPersonaTaskState, cursorIndex, 92);
+OFFSET_ASSERT(fldPersonaTaskState, cursorPrev, 96);
+OFFSET_ASSERT(fldPersonaTaskState, unk64, 100);
 
-struct fldPersonaTaskState_tag
+/// Size 0x20.
+typedef struct fldSelectMenuAllocSlot_tag
 {
-    u8 unk0[24];
-    s64 pScrollBar;
-    s32 itemNum;
-    s32 topIndex;
-    s64 pInputMode;
-    u8 unk30[16];
-    s32 visibleNum;
-    u8 unk44[20];
-    s32 scrollPos;
-    s32 cursorIndex;
-    s32 cursorPrev;
-    u8 unk64[4];
-};
-SIZE_ASSERT(fldPersonaTaskState_tag, 104);
-OFFSET_ASSERT(fldPersonaTaskState_tag, unk0, 0);
-OFFSET_ASSERT(fldPersonaTaskState_tag, pScrollBar, 24);
-OFFSET_ASSERT(fldPersonaTaskState_tag, itemNum, 32);
-OFFSET_ASSERT(fldPersonaTaskState_tag, topIndex, 36);
-OFFSET_ASSERT(fldPersonaTaskState_tag, pInputMode, 40);
-OFFSET_ASSERT(fldPersonaTaskState_tag, unk30, 48);
-OFFSET_ASSERT(fldPersonaTaskState_tag, visibleNum, 64);
-OFFSET_ASSERT(fldPersonaTaskState_tag, unk44, 68);
-OFFSET_ASSERT(fldPersonaTaskState_tag, scrollPos, 88);
-OFFSET_ASSERT(fldPersonaTaskState_tag, cursorIndex, 92);
-OFFSET_ASSERT(fldPersonaTaskState_tag, cursorPrev, 96);
-OFFSET_ASSERT(fldPersonaTaskState_tag, unk64, 100);
+    u8 unk0[24]; ///< 0x0
+    s64 pAllocator; ///< 0x18
+} fldSelectMenuAllocSlot;
+SIZE_ASSERT(fldSelectMenuAllocSlot, 32);
+OFFSET_ASSERT(fldSelectMenuAllocSlot, unk0, 0);
+OFFSET_ASSERT(fldSelectMenuAllocSlot, pAllocator, 24);
 
-struct fldSelectMenuAllocSlot_tag
+/// Size 0x20.
+typedef struct fldSelectMenuItemAllocSlot_tag
 {
-    u8 unk0[24];
-    s64 pAllocator;
-};
-SIZE_ASSERT(fldSelectMenuAllocSlot_tag, 32);
-OFFSET_ASSERT(fldSelectMenuAllocSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectMenuAllocSlot_tag, pAllocator, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pAllocator; ///< 0x18
+} fldSelectMenuItemAllocSlot;
+SIZE_ASSERT(fldSelectMenuItemAllocSlot, 32);
+OFFSET_ASSERT(fldSelectMenuItemAllocSlot, unk0, 0);
+OFFSET_ASSERT(fldSelectMenuItemAllocSlot, pAllocator, 24);
 
-struct fldSelectMenuItemAllocSlot_tag
+/// Size 0x20.
+typedef struct fldSelectMenuItemListEntry_tag
 {
-    u8 unk0[24];
-    s64 pAllocator;
-};
-SIZE_ASSERT(fldSelectMenuItemAllocSlot_tag, 32);
-OFFSET_ASSERT(fldSelectMenuItemAllocSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectMenuItemAllocSlot_tag, pAllocator, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pPrev; ///< 0x10
+    s64 pNext; ///< 0x18
+} fldSelectMenuItemListEntry;
+SIZE_ASSERT(fldSelectMenuItemListEntry, 32);
+OFFSET_ASSERT(fldSelectMenuItemListEntry, unk0, 0);
+OFFSET_ASSERT(fldSelectMenuItemListEntry, pPrev, 16);
+OFFSET_ASSERT(fldSelectMenuItemListEntry, pNext, 24);
 
-struct fldSelectMenuItemListEntry_tag
+/// Size 0x8.
+typedef struct fldSelectMenuItemList_tag
 {
-    u8 unk0[16];
-    s64 pPrev;
-    s64 pNext;
-};
-SIZE_ASSERT(fldSelectMenuItemListEntry_tag, 32);
-OFFSET_ASSERT(fldSelectMenuItemListEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectMenuItemListEntry_tag, pPrev, 16);
-OFFSET_ASSERT(fldSelectMenuItemListEntry_tag, pNext, 24);
+    fldSelectMenuItemListEntry *pFirstEntry; ///< 0x0
+} fldSelectMenuItemList;
+SIZE_ASSERT(fldSelectMenuItemList, 8);
+OFFSET_ASSERT(fldSelectMenuItemList, pFirstEntry, 0);
 
-struct fldSelectMenuItemList_tag
+/// Size 0x8.
+typedef struct fldSelectMenuLink_tag
 {
-    fldSelectMenuItemListEntry_tag *pFirstEntry;
-};
-SIZE_ASSERT(fldSelectMenuItemList_tag, 8);
-OFFSET_ASSERT(fldSelectMenuItemList_tag, pFirstEntry, 0);
+    s64 nodeValue; ///< 0x0
+} fldSelectMenuLink;
+SIZE_ASSERT(fldSelectMenuLink, 8);
+OFFSET_ASSERT(fldSelectMenuLink, nodeValue, 0);
 
-struct fldSelectMenuLink_tag
+/// Size 0x20.
+typedef struct fldSelectMenuOwnerSlot_tag
 {
-    s64 nodeValue;
-};
-SIZE_ASSERT(fldSelectMenuLink_tag, 8);
-OFFSET_ASSERT(fldSelectMenuLink_tag, nodeValue, 0);
+    u8 unk0[24]; ///< 0x0
+    s64 pOwner; ///< 0x18
+} fldSelectMenuOwnerSlot;
+SIZE_ASSERT(fldSelectMenuOwnerSlot, 32);
+OFFSET_ASSERT(fldSelectMenuOwnerSlot, unk0, 0);
+OFFSET_ASSERT(fldSelectMenuOwnerSlot, pOwner, 24);
 
-struct fldSelectMenuOwnerSlot_tag
+/// Size 0xC0.
+typedef struct fldSelectViewItems_tag
 {
-    u8 unk0[24];
-    s64 pOwner;
-};
-SIZE_ASSERT(fldSelectMenuOwnerSlot_tag, 32);
-OFFSET_ASSERT(fldSelectMenuOwnerSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectMenuOwnerSlot_tag, pOwner, 24);
-
-struct fldSelectViewItems_tag
-{
-    u8 unk0[160];
-    s64 pRefArray;
-    s64 viewIndex;
-    s64 indexVersion;
-    s64 pAllocator;
-};
-SIZE_ASSERT(fldSelectViewItems_tag, 192);
-OFFSET_ASSERT(fldSelectViewItems_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectViewItems_tag, pRefArray, 160);
-OFFSET_ASSERT(fldSelectViewItems_tag, viewIndex, 168);
-OFFSET_ASSERT(fldSelectViewItems_tag, indexVersion, 176);
-OFFSET_ASSERT(fldSelectViewItems_tag, pAllocator, 184);
+    u8 unk0[160]; ///< 0x0
+    s64 pRefArray; ///< 0xA0
+    s64 viewIndex; ///< 0xA8
+    s64 indexVersion; ///< 0xB0
+    s64 pAllocator; ///< 0xB8
+} fldSelectViewItems;
+SIZE_ASSERT(fldSelectViewItems, 192);
+OFFSET_ASSERT(fldSelectViewItems, unk0, 0);
+OFFSET_ASSERT(fldSelectViewItems, pRefArray, 160);
+OFFSET_ASSERT(fldSelectViewItems, viewIndex, 168);
+OFFSET_ASSERT(fldSelectViewItems, indexVersion, 176);
+OFFSET_ASSERT(fldSelectViewItems, pAllocator, 184);
 
 #ifdef __cplusplus
-struct fldSwitchBindingHolder
+class fldSwitchBindingHolder
 {
+public:
     // layout unknown: no IDB struct
     ~fldSwitchBindingHolder();
 };
-#else
 #endif
 
-struct fldSwitchKeyListHead_tag
+/// Size 0x8.
+typedef struct fldSwitchKeyListHead_tag
 {
-    fldSwitchKeyNode_tag *pNode;
-};
-SIZE_ASSERT(fldSwitchKeyListHead_tag, 8);
-OFFSET_ASSERT(fldSwitchKeyListHead_tag, pNode, 0);
+    fldSwitchKeyNode *pNode; ///< 0x0
+} fldSwitchKeyListHead;
+SIZE_ASSERT(fldSwitchKeyListHead, 8);
+OFFSET_ASSERT(fldSwitchKeyListHead, pNode, 0);
 
-struct fldSwitchKeyList_tag
+/// Size 0x40.
+typedef struct fldSwitchKeyList_tag
 {
-    u8 unk0[24];
-    s64 pData;
-    s32 len;
-    s32 flags;
-    fldSwitchKeyListHead_tag *pHead;
-    s32 keyA;
-    s32 keyB;
-    s32 keyC;
-    s32 keyD;
-};
-SIZE_ASSERT(fldSwitchKeyList_tag, 64);
-OFFSET_ASSERT(fldSwitchKeyList_tag, unk0, 0);
-OFFSET_ASSERT(fldSwitchKeyList_tag, pData, 24);
-OFFSET_ASSERT(fldSwitchKeyList_tag, len, 32);
-OFFSET_ASSERT(fldSwitchKeyList_tag, flags, 36);
-OFFSET_ASSERT(fldSwitchKeyList_tag, pHead, 40);
-OFFSET_ASSERT(fldSwitchKeyList_tag, keyA, 48);
-OFFSET_ASSERT(fldSwitchKeyList_tag, keyB, 52);
-OFFSET_ASSERT(fldSwitchKeyList_tag, keyC, 56);
-OFFSET_ASSERT(fldSwitchKeyList_tag, keyD, 60);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s8 isActive; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pData; ///< 0x18
+    s32 len; ///< 0x20
+    s32 flags; ///< 0x24
+    fldSwitchKeyListHead *pHead; ///< 0x28
+    s32 keyA; ///< 0x30
+    s32 keyB; ///< 0x34
+    s32 keyC; ///< 0x38
+    s32 keyD; ///< 0x3C
+} fldSwitchKeyList;
+SIZE_ASSERT(fldSwitchKeyList, 64);
+OFFSET_ASSERT(fldSwitchKeyList, pVtbl, 0);
+OFFSET_ASSERT(fldSwitchKeyList, unk8, 8);
+OFFSET_ASSERT(fldSwitchKeyList, isActive, 16);
+OFFSET_ASSERT(fldSwitchKeyList, unk11, 17);
+OFFSET_ASSERT(fldSwitchKeyList, pData, 24);
+OFFSET_ASSERT(fldSwitchKeyList, len, 32);
+OFFSET_ASSERT(fldSwitchKeyList, flags, 36);
+OFFSET_ASSERT(fldSwitchKeyList, pHead, 40);
+OFFSET_ASSERT(fldSwitchKeyList, keyA, 48);
+OFFSET_ASSERT(fldSwitchKeyList, keyB, 52);
+OFFSET_ASSERT(fldSwitchKeyList, keyC, 56);
+OFFSET_ASSERT(fldSwitchKeyList, keyD, 60);
 
-struct fldSwitchKeyNode_tag
+/// Size 0x20.
+typedef struct fldSwitchKeyNode_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-    s64 pPrev;
-};
-SIZE_ASSERT(fldSwitchKeyNode_tag, 32);
-OFFSET_ASSERT(fldSwitchKeyNode_tag, unk0, 0);
-OFFSET_ASSERT(fldSwitchKeyNode_tag, pNext, 16);
-OFFSET_ASSERT(fldSwitchKeyNode_tag, pPrev, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+    s64 pPrev; ///< 0x18
+} fldSwitchKeyNode;
+SIZE_ASSERT(fldSwitchKeyNode, 32);
+OFFSET_ASSERT(fldSwitchKeyNode, unk0, 0);
+OFFSET_ASSERT(fldSwitchKeyNode, pNext, 16);
+OFFSET_ASSERT(fldSwitchKeyNode, pPrev, 24);
 
-struct fldTaskContext_tag
+/// Size 0x68.
+typedef struct fldTaskContext_tag
 {
-    u8 unk0[24];
-    s64 pScrollBar;
-    s32 listNum;
-    s32 baseIndex;
-    s64 pQuery;
-    u8 mode;
-    u8 unk31[15];
-    s32 listCount;
-    u8 unk44[20];
-    s32 scrollPos;
-    s32 scrollTarget;
-    s32 scrollNext;
-    u8 unk64[4];
-};
-SIZE_ASSERT(fldTaskContext_tag, 104);
-OFFSET_ASSERT(fldTaskContext_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskContext_tag, pScrollBar, 24);
-OFFSET_ASSERT(fldTaskContext_tag, listNum, 32);
-OFFSET_ASSERT(fldTaskContext_tag, baseIndex, 36);
-OFFSET_ASSERT(fldTaskContext_tag, pQuery, 40);
-OFFSET_ASSERT(fldTaskContext_tag, mode, 48);
-OFFSET_ASSERT(fldTaskContext_tag, unk31, 49);
-OFFSET_ASSERT(fldTaskContext_tag, listCount, 64);
-OFFSET_ASSERT(fldTaskContext_tag, unk44, 68);
-OFFSET_ASSERT(fldTaskContext_tag, scrollPos, 88);
-OFFSET_ASSERT(fldTaskContext_tag, scrollTarget, 92);
-OFFSET_ASSERT(fldTaskContext_tag, scrollNext, 96);
-OFFSET_ASSERT(fldTaskContext_tag, unk64, 100);
+    u8 unk0[16]; ///< 0x0
+    s8 isEnabled; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pScrollBar; ///< 0x18
+    s32 listNum; ///< 0x20
+    s32 baseIndex; ///< 0x24
+    s64 pQuery; ///< 0x28
+    u8 mode; ///< 0x30
+    u8 unk31[15]; ///< 0x31
+    s32 listCount; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s32 scrollPos; ///< 0x58
+    s32 scrollTarget; ///< 0x5C
+    s32 scrollNext; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} fldTaskContext;
+SIZE_ASSERT(fldTaskContext, 104);
+OFFSET_ASSERT(fldTaskContext, unk0, 0);
+OFFSET_ASSERT(fldTaskContext, isEnabled, 16);
+OFFSET_ASSERT(fldTaskContext, unk11, 17);
+OFFSET_ASSERT(fldTaskContext, pScrollBar, 24);
+OFFSET_ASSERT(fldTaskContext, listNum, 32);
+OFFSET_ASSERT(fldTaskContext, baseIndex, 36);
+OFFSET_ASSERT(fldTaskContext, pQuery, 40);
+OFFSET_ASSERT(fldTaskContext, mode, 48);
+OFFSET_ASSERT(fldTaskContext, unk31, 49);
+OFFSET_ASSERT(fldTaskContext, listCount, 64);
+OFFSET_ASSERT(fldTaskContext, unk44, 68);
+OFFSET_ASSERT(fldTaskContext, scrollPos, 88);
+OFFSET_ASSERT(fldTaskContext, scrollTarget, 92);
+OFFSET_ASSERT(fldTaskContext, scrollNext, 96);
+OFFSET_ASSERT(fldTaskContext, unk64, 100);
 
-struct fldTaskEventHold_tag
+/// Size 0x4.
+typedef struct fldTaskEventHold_tag
 {
-    s32 eventCode;
-};
-SIZE_ASSERT(fldTaskEventHold_tag, 4);
-OFFSET_ASSERT(fldTaskEventHold_tag, eventCode, 0);
+    s32 eventCode; ///< 0x0
+} fldTaskEventHold;
+SIZE_ASSERT(fldTaskEventHold, 4);
+OFFSET_ASSERT(fldTaskEventHold, eventCode, 0);
 
-struct fldTaskEventPanel_tag
+/// Size 0x4.
+typedef struct fldTaskEventPanel_tag
 {
-    s32 eventCode;
-};
-SIZE_ASSERT(fldTaskEventPanel_tag, 4);
-OFFSET_ASSERT(fldTaskEventPanel_tag, eventCode, 0);
+    s32 eventCode; ///< 0x0
+} fldTaskEventPanel;
+SIZE_ASSERT(fldTaskEventPanel, 4);
+OFFSET_ASSERT(fldTaskEventPanel, eventCode, 0);
 
-struct fldTaskEventPause_tag
+/// Size 0x4.
+typedef struct fldTaskEventPause_tag
 {
-    s32 eventCode;
-};
-SIZE_ASSERT(fldTaskEventPause_tag, 4);
-OFFSET_ASSERT(fldTaskEventPause_tag, eventCode, 0);
+    s32 eventCode; ///< 0x0
+} fldTaskEventPause;
+SIZE_ASSERT(fldTaskEventPause, 4);
+OFFSET_ASSERT(fldTaskEventPause, eventCode, 0);
 
-struct fldTaskEventRelease_tag
+/// Size 0x4.
+typedef struct fldTaskEventRelease_tag
 {
-    s32 eventCode;
-};
-SIZE_ASSERT(fldTaskEventRelease_tag, 4);
-OFFSET_ASSERT(fldTaskEventRelease_tag, eventCode, 0);
+    s32 eventCode; ///< 0x0
+} fldTaskEventRelease;
+SIZE_ASSERT(fldTaskEventRelease, 4);
+OFFSET_ASSERT(fldTaskEventRelease, eventCode, 0);
 
-struct fldTaskEventSelect_tag
+/// Size 0x4.
+typedef struct fldTaskEventSelect_tag
 {
-    s32 eventCode;
-};
-SIZE_ASSERT(fldTaskEventSelect_tag, 4);
-OFFSET_ASSERT(fldTaskEventSelect_tag, eventCode, 0);
+    s32 eventCode; ///< 0x0
+} fldTaskEventSelect;
+SIZE_ASSERT(fldTaskEventSelect, 4);
+OFFSET_ASSERT(fldTaskEventSelect, eventCode, 0);
 
-struct gameInputEvent_tag
+/// Size 0xD0.
+typedef struct gameInputEvent_tag
 {
-    u8 unk0[192];
-    s32 kind;
-    u8 unkc4[4];
-    s64 pSource;
-};
-SIZE_ASSERT(gameInputEvent_tag, 208);
-OFFSET_ASSERT(gameInputEvent_tag, unk0, 0);
-OFFSET_ASSERT(gameInputEvent_tag, kind, 192);
-OFFSET_ASSERT(gameInputEvent_tag, unkc4, 196);
-OFFSET_ASSERT(gameInputEvent_tag, pSource, 200);
+    u8 unk0[192]; ///< 0x0
+    s32 kind; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pSource; ///< 0xC8
+} gameInputEvent;
+SIZE_ASSERT(gameInputEvent, 208);
+OFFSET_ASSERT(gameInputEvent, unk0, 0);
+OFFSET_ASSERT(gameInputEvent, kind, 192);
+OFFSET_ASSERT(gameInputEvent, unkc4, 196);
+OFFSET_ASSERT(gameInputEvent, pSource, 200);
 
 #ifdef __cplusplus
-struct gameInputHold
+class gameInputHold
 {
+public:
     // layout unknown: no IDB struct
     ~gameInputHold();
-    u32 *SetKeyList(unsigned int*a0);
+    u32 *SetKeyList(unsigned int *a0);
     void OnReset();
-    s64 UpdateHold(gameInputEvent_tag*a0);
+    s64 UpdateHold(gameInputEvent *a0);
 };
-#else
 #endif
 
-struct gameInputOwner_tag
+/// Size 0x8.
+typedef struct gameInputOwner_tag
 {
-    fldInputOwnerEntry_tag *pEntry;
-};
-SIZE_ASSERT(gameInputOwner_tag, 8);
-OFFSET_ASSERT(gameInputOwner_tag, pEntry, 0);
+    fldInputOwnerEntry *pEntry; ///< 0x0
+} gameInputOwner;
+SIZE_ASSERT(gameInputOwner, 8);
+OFFSET_ASSERT(gameInputOwner, pEntry, 0);
 
 #ifdef __cplusplus
-struct gameMouseManager
+/// Size 0x8.
+class gameMouseManager
 {
+public:
     virtual ~gameMouseManager();
-    gameMouseManager(gameAllocator_tag*a0, long double a1);
+    gameMouseManager(gameAllocator *a0, long double a1);
 };
-#else
-struct gameMouseManager
-{
-    gameMouseManager_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameMouseManager, 8);
+#endif
 
 #ifdef __cplusplus
-struct gameMouseManagerCtorAllocator_tag
+/// Size 0x8.
+class gameMouseManagerCtorAllocator_tag
 {
+public:
     virtual ~gameMouseManagerCtorAllocator_tag();
 };
-#else
-struct gameMouseManagerCtorAllocator_tag
-{
-    gameMouseManagerCtorAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(gameMouseManagerCtorAllocator, 8);
 #endif
-SIZE_ASSERT(gameMouseManagerCtorAllocator_tag, 8);
-
-struct gameMouseManagerCtorAllocator_tag_vtbl
-{
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(gameMouseManagerCtorAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(gameMouseManagerCtorAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(gameMouseManagerCtorAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(gameMouseManagerCtorAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(gameMouseManagerCtorAllocator_tag_vtbl, vf2, 16);
-
-struct gameMouseManager_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(gameMouseManager_vtbl, 16);
-OFFSET_ASSERT(gameMouseManager_vtbl, dtor, 0);
-OFFSET_ASSERT(gameMouseManager_vtbl, dtor_del, 8);
-
-struct gameObjectList_fields
-{
-    gameObjectListOwner_tag *m_pOwner;
-    u8 m_unk10[8];
-    s64 m_pFirst;
-    u8 m_unk20[8];
-    s64 m_pLast;
-    u8 m_unk30[8];
-    gameObjectListItem_tag *m_pItems;
-    s64 m_Count;
-    u8 m_unk48[8];
-    gameObjectListAllocator_tag *m_pAllocator;
-    u8 m_unk58[16];
-    s64 m_pData;
-    s64 m_pScratch;
-    u8 m_unk78[8];
-    gameObjectListBuffer_tag *m_pBuffer;
-};
-SIZE_ASSERT(gameObjectList_fields, 128);
-OFFSET_ASSERT(gameObjectList_fields, m_pOwner, 0);
-OFFSET_ASSERT(gameObjectList_fields, m_unk10, 8);
-OFFSET_ASSERT(gameObjectList_fields, m_pFirst, 16);
-OFFSET_ASSERT(gameObjectList_fields, m_unk20, 24);
-OFFSET_ASSERT(gameObjectList_fields, m_pLast, 32);
-OFFSET_ASSERT(gameObjectList_fields, m_unk30, 40);
-OFFSET_ASSERT(gameObjectList_fields, m_pItems, 48);
-OFFSET_ASSERT(gameObjectList_fields, m_Count, 56);
-OFFSET_ASSERT(gameObjectList_fields, m_unk48, 64);
-OFFSET_ASSERT(gameObjectList_fields, m_pAllocator, 72);
-OFFSET_ASSERT(gameObjectList_fields, m_unk58, 80);
-OFFSET_ASSERT(gameObjectList_fields, m_pData, 96);
-OFFSET_ASSERT(gameObjectList_fields, m_pScratch, 104);
-OFFSET_ASSERT(gameObjectList_fields, m_unk78, 112);
-OFFSET_ASSERT(gameObjectList_fields, m_pBuffer, 120);
 
 #ifdef __cplusplus
-struct gameObjectList
+/// Size 0x88.
+class gameObjectList
 {
-    gameObjectList_fields fields;
+public:
+    gameObjectListOwner *m_pOwner; ///< 0x8
+    u8 m_unk10[8]; ///< 0x10
+    s64 m_pFirst; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    s64 m_pLast; ///< 0x28
+    u8 m_unk30[8]; ///< 0x30
+    gameObjectListItem *m_pItems; ///< 0x38
+    s64 m_Count; ///< 0x40
+    s32 m_saveFlags; ///< 0x48
+    u8 m_unk4c[4]; ///< 0x4C
+    gameObjectListAllocator *m_pAllocator; ///< 0x50
+    u8 m_unk58[16]; ///< 0x58
+    s64 m_pData; ///< 0x68
+    s64 m_pScratch; ///< 0x70
+    s32 m_lock; ///< 0x78
+    u8 m_unk7c[4]; ///< 0x7C
+    gameObjectListBuffer *m_pBuffer; ///< 0x80
+
     virtual ~gameObjectList();
-    virtual s64 Emit(utlRefCounted_tag*a0);
+    virtual s64 Emit(utlRefCounted *a0);
     virtual s64 Flush(long a0);
+    virtual s64 EmptyFunc();
 };
-#else
-struct gameObjectList
-{
-    gameObjectList_vtbl *__vftable;
-    gameObjectList_fields fields;
-};
-#endif
 SIZE_ASSERT(gameObjectList, 136);
-OFFSET_ASSERT(gameObjectList, fields, 8);
+OFFSET_ASSERT(gameObjectList, m_pOwner, 8);
+OFFSET_ASSERT(gameObjectList, m_unk10, 16);
+OFFSET_ASSERT(gameObjectList, m_pFirst, 24);
+OFFSET_ASSERT(gameObjectList, m_unk20, 32);
+OFFSET_ASSERT(gameObjectList, m_pLast, 40);
+OFFSET_ASSERT(gameObjectList, m_unk30, 48);
+OFFSET_ASSERT(gameObjectList, m_pItems, 56);
+OFFSET_ASSERT(gameObjectList, m_Count, 64);
+OFFSET_ASSERT(gameObjectList, m_saveFlags, 72);
+OFFSET_ASSERT(gameObjectList, m_unk4c, 76);
+OFFSET_ASSERT(gameObjectList, m_pAllocator, 80);
+OFFSET_ASSERT(gameObjectList, m_unk58, 88);
+OFFSET_ASSERT(gameObjectList, m_pData, 104);
+OFFSET_ASSERT(gameObjectList, m_pScratch, 112);
+OFFSET_ASSERT(gameObjectList, m_lock, 120);
+OFFSET_ASSERT(gameObjectList, m_unk7c, 124);
+OFFSET_ASSERT(gameObjectList, m_pBuffer, 128);
+#endif
 
-struct gameObjectListAllocator_tag
+/// Size 0x8.
+typedef struct gameObjectListAllocator_tag
 {
-    fldObjectListAllocEntry_tag *pEntry;
-};
-SIZE_ASSERT(gameObjectListAllocator_tag, 8);
-OFFSET_ASSERT(gameObjectListAllocator_tag, pEntry, 0);
+    fldObjectListAllocEntry *pEntry; ///< 0x0
+} gameObjectListAllocator;
+SIZE_ASSERT(gameObjectListAllocator, 8);
+OFFSET_ASSERT(gameObjectListAllocator, pEntry, 0);
 
-struct gameObjectListBuffer_tag
+/// Size 0x8.
+typedef struct gameObjectListBuffer_tag
 {
-    fldObjectListBufferEntry_tag *pEntry;
-};
-SIZE_ASSERT(gameObjectListBuffer_tag, 8);
-OFFSET_ASSERT(gameObjectListBuffer_tag, pEntry, 0);
+    fldObjectListBufferEntry *pEntry; ///< 0x0
+} gameObjectListBuffer;
+SIZE_ASSERT(gameObjectListBuffer, 8);
+OFFSET_ASSERT(gameObjectListBuffer, pEntry, 0);
 
-struct gameObjectListItem_tag
+/// Size 0x8.
+typedef struct gameObjectListItem_tag
 {
-    fldObjectListItemRecord_tag *pRecord;
-};
-SIZE_ASSERT(gameObjectListItem_tag, 8);
-OFFSET_ASSERT(gameObjectListItem_tag, pRecord, 0);
+    fldObjectListItemRecord *pRecord; ///< 0x0
+} gameObjectListItem;
+SIZE_ASSERT(gameObjectListItem, 8);
+OFFSET_ASSERT(gameObjectListItem, pRecord, 0);
 
-struct gameObjectListOwner_tag
+/// Size 0x8.
+typedef struct gameObjectListOwner_tag
 {
-    fldObjectListOwnerEntry_tag *pEntry;
-};
-SIZE_ASSERT(gameObjectListOwner_tag, 8);
-OFFSET_ASSERT(gameObjectListOwner_tag, pEntry, 0);
-
-struct gameObjectList_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*Emit)(s64);
-    s64(*Flush)(s64);
-    s64(*EmptyFunc)(void);
-};
-SIZE_ASSERT(gameObjectList_vtbl, 40);
-OFFSET_ASSERT(gameObjectList_vtbl, dtor, 0);
-OFFSET_ASSERT(gameObjectList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameObjectList_vtbl, Emit, 16);
-OFFSET_ASSERT(gameObjectList_vtbl, Flush, 24);
-OFFSET_ASSERT(gameObjectList_vtbl, EmptyFunc, 32);
-
-struct gameOwnerBase_fields
-{
-    s64 m_pOwner;
-    u8 m_Enabled;
-    u8 m_unk11[3];
-    s32 m_Index;
-};
-SIZE_ASSERT(gameOwnerBase_fields, 16);
-OFFSET_ASSERT(gameOwnerBase_fields, m_pOwner, 0);
-OFFSET_ASSERT(gameOwnerBase_fields, m_Enabled, 8);
-OFFSET_ASSERT(gameOwnerBase_fields, m_unk11, 9);
-OFFSET_ASSERT(gameOwnerBase_fields, m_Index, 12);
+    fldObjectListOwnerEntry *pEntry; ///< 0x0
+} gameObjectListOwner;
+SIZE_ASSERT(gameObjectListOwner, 8);
+OFFSET_ASSERT(gameObjectListOwner, pEntry, 0);
 
 #ifdef __cplusplus
-struct gameOwnerBase
+/// Size 0x18.
+class gameOwnerBase
 {
-    gameOwnerBase_fields fields;
+public:
+    s64 m_pOwner; ///< 0x8
+    u8 m_Enabled; ///< 0x10
+    u8 m_unk11[3]; ///< 0x11
+    s32 m_Index; ///< 0x14
+
     virtual void OnRelease();
     virtual s64 NotifyOwner();
     virtual void OnReset();
     virtual void OnEnd();
+    virtual s64 EmptyFunc();
     gameOwnerBase(long a0);
 };
-#else
-struct gameOwnerBase
-{
-    gameOwnerBase_vtbl *__vftable;
-    gameOwnerBase_fields fields;
-};
-#endif
 SIZE_ASSERT(gameOwnerBase, 24);
-OFFSET_ASSERT(gameOwnerBase, fields, 8);
-
-struct gameOwnerBase_vtbl
-{
-    void(*OnRelease)(void);
-    s64(*NotifyOwner)(void);
-    s64(*OnReset)(void);
-    s64(*OnEnd)(void);
-    s64(*EmptyFunc)(void);
-};
-SIZE_ASSERT(gameOwnerBase_vtbl, 40);
-OFFSET_ASSERT(gameOwnerBase_vtbl, OnRelease, 0);
-OFFSET_ASSERT(gameOwnerBase_vtbl, NotifyOwner, 8);
-OFFSET_ASSERT(gameOwnerBase_vtbl, OnReset, 16);
-OFFSET_ASSERT(gameOwnerBase_vtbl, OnEnd, 24);
-OFFSET_ASSERT(gameOwnerBase_vtbl, EmptyFunc, 32);
-
-struct gamePoint_tag
-{
-    f32 x;
-    f32 y;
-};
-SIZE_ASSERT(gamePoint_tag, 8);
-OFFSET_ASSERT(gamePoint_tag, x, 0);
-OFFSET_ASSERT(gamePoint_tag, y, 4);
-
-struct gameSelectMenu_fields
-{
-    gameSelectMenuOwner_tag *m_pOwner;
-    u8 m_unk10;
-    u8 m_unk11[3];
-    s32 m_unk14;
-    s64 m_unk18;
-    u8 m_unk20[8];
-    gameSelectMenuAlloc_tag *m_unk28;
-    s64 m_unk30;
-    u8 m_unk38[72];
-    gameSelectMenuItem_tag *m_unk80;
-    s64 m_unk88;
-    u8 m_unk90[8];
-    gameSelectMenuItemAlloc_tag *m_unk98;
-    fldSelectMenuLink_tag *m_unka0;
-    s64 m_unka8;
-    u8 m_unkb0[8];
-    fldSelectMenuItemList_tag *m_unkb8;
-    s32 m_unkc0;
-    u8 m_unkc4[4];
-    s64 m_unkc8;
-    s64 m_unkd0;
-    s64 m_unkd8;
-    s64 m_unke0;
-    s32 m_unke8;
-    u8 m_unkec[4];
-    s64 m_unkf0;
-    s32 m_unkf8;
-    u8 m_unkfc[4];
-    s64 m_unk100;
-    s64 m_unk108;
-    s64 m_unk110;
-};
-SIZE_ASSERT(gameSelectMenu_fields, 272);
-OFFSET_ASSERT(gameSelectMenu_fields, m_pOwner, 0);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk10, 8);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk11, 9);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk14, 12);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk18, 16);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk20, 24);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk28, 32);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk30, 40);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk38, 48);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk80, 120);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk88, 128);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk90, 136);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk98, 144);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unka0, 152);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unka8, 160);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkb0, 168);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkb8, 176);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkc0, 184);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkc4, 188);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkc8, 192);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkd0, 200);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkd8, 208);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unke0, 216);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unke8, 224);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkec, 228);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkf0, 232);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkf8, 240);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unkfc, 244);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk100, 248);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk108, 256);
-OFFSET_ASSERT(gameSelectMenu_fields, m_unk110, 264);
-
-#ifdef __cplusplus
-struct gameSelectMenu
-{
-    gameSelectMenu_fields fields;
-    virtual ~gameSelectMenu();
-    gameSelectMenu(utlAllocator_tag*a0);
-};
-#else
-struct gameSelectMenu
-{
-    gameSelectMenu_vtbl *__vftable;
-    gameSelectMenu_fields fields;
-};
+OFFSET_ASSERT(gameOwnerBase, m_pOwner, 8);
+OFFSET_ASSERT(gameOwnerBase, m_Enabled, 16);
+OFFSET_ASSERT(gameOwnerBase, m_unk11, 17);
+OFFSET_ASSERT(gameOwnerBase, m_Index, 20);
 #endif
-SIZE_ASSERT(gameSelectMenu, 280);
-OFFSET_ASSERT(gameSelectMenu, fields, 8);
 
-struct gameSelectMenuAlloc_tag
+/// Size 0x8.
+typedef struct gamePoint_tag
 {
-    fldSelectMenuAllocSlot_tag *pSlot;
-};
-SIZE_ASSERT(gameSelectMenuAlloc_tag, 8);
-OFFSET_ASSERT(gameSelectMenuAlloc_tag, pSlot, 0);
-
-struct gameSelectMenuItemAlloc_tag
-{
-    fldSelectMenuItemAllocSlot_tag *pSlot;
-};
-SIZE_ASSERT(gameSelectMenuItemAlloc_tag, 8);
-OFFSET_ASSERT(gameSelectMenuItemAlloc_tag, pSlot, 0);
-
-struct gameSelectMenuItem_tag
-{
-    s64 pNode;
-};
-SIZE_ASSERT(gameSelectMenuItem_tag, 8);
-OFFSET_ASSERT(gameSelectMenuItem_tag, pNode, 0);
-
-struct gameSelectMenuOwner_tag
-{
-    fldSelectMenuOwnerSlot_tag *pSlot;
-};
-SIZE_ASSERT(gameSelectMenuOwner_tag, 8);
-OFFSET_ASSERT(gameSelectMenuOwner_tag, pSlot, 0);
-
-struct gameSelectMenuScaleOwner_tag
-{
-    u8 unk0[32];
-    s64 pNext;
-    s64 pPrev;
-    u8 unk30[24];
-    s64 pOwner;
-};
-SIZE_ASSERT(gameSelectMenuScaleOwner_tag, 80);
-OFFSET_ASSERT(gameSelectMenuScaleOwner_tag, unk0, 0);
-OFFSET_ASSERT(gameSelectMenuScaleOwner_tag, pNext, 32);
-OFFSET_ASSERT(gameSelectMenuScaleOwner_tag, pPrev, 40);
-OFFSET_ASSERT(gameSelectMenuScaleOwner_tag, unk30, 48);
-OFFSET_ASSERT(gameSelectMenuScaleOwner_tag, pOwner, 72);
-
-struct gameSelectMenu_tag
-{
-    s64 pVtbl;
-    gameSelectMenuOwner_tag *pOwner;
-    u8 enabled;
-    u8 unk11[3];
-    s32 index;
-    s64 pActive;
-    u8 unk20[8];
-    gameSelectMenuAlloc_tag *pAlloc;
-    s64 pTail;
-    u8 unk38[72];
-    gameSelectMenuItem_tag *pItems;
-    s64 itemNum;
-    u8 unk90[8];
-    gameSelectMenuItemAlloc_tag *pItemAlloc;
-    fldSelectMenuLink_tag *pLink;
-    s64 linkCount;
-    u8 unkb0[8];
-    fldSelectMenuItemList_tag *pItemList;
-    s32 visible;
-    u8 unkc4[4];
-    s64 pNode;
-    s64 saveHandle;
-    s64 userData;
-    s64 pExtra;
-    s32 scroll;
-    u8 unkec[4];
-    s64 pCallback;
-    s32 cursor;
-    u8 unkfc[4];
-    s64 pRefCounted;
-    s64 pRefObject;
-    s64 pRefNode;
-};
-SIZE_ASSERT(gameSelectMenu_tag, 280);
-OFFSET_ASSERT(gameSelectMenu_tag, pVtbl, 0);
-OFFSET_ASSERT(gameSelectMenu_tag, pOwner, 8);
-OFFSET_ASSERT(gameSelectMenu_tag, enabled, 16);
-OFFSET_ASSERT(gameSelectMenu_tag, unk11, 17);
-OFFSET_ASSERT(gameSelectMenu_tag, index, 20);
-OFFSET_ASSERT(gameSelectMenu_tag, pActive, 24);
-OFFSET_ASSERT(gameSelectMenu_tag, unk20, 32);
-OFFSET_ASSERT(gameSelectMenu_tag, pAlloc, 40);
-OFFSET_ASSERT(gameSelectMenu_tag, pTail, 48);
-OFFSET_ASSERT(gameSelectMenu_tag, unk38, 56);
-OFFSET_ASSERT(gameSelectMenu_tag, pItems, 128);
-OFFSET_ASSERT(gameSelectMenu_tag, itemNum, 136);
-OFFSET_ASSERT(gameSelectMenu_tag, unk90, 144);
-OFFSET_ASSERT(gameSelectMenu_tag, pItemAlloc, 152);
-OFFSET_ASSERT(gameSelectMenu_tag, pLink, 160);
-OFFSET_ASSERT(gameSelectMenu_tag, linkCount, 168);
-OFFSET_ASSERT(gameSelectMenu_tag, unkb0, 176);
-OFFSET_ASSERT(gameSelectMenu_tag, pItemList, 184);
-OFFSET_ASSERT(gameSelectMenu_tag, visible, 192);
-OFFSET_ASSERT(gameSelectMenu_tag, unkc4, 196);
-OFFSET_ASSERT(gameSelectMenu_tag, pNode, 200);
-OFFSET_ASSERT(gameSelectMenu_tag, saveHandle, 208);
-OFFSET_ASSERT(gameSelectMenu_tag, userData, 216);
-OFFSET_ASSERT(gameSelectMenu_tag, pExtra, 224);
-OFFSET_ASSERT(gameSelectMenu_tag, scroll, 232);
-OFFSET_ASSERT(gameSelectMenu_tag, unkec, 236);
-OFFSET_ASSERT(gameSelectMenu_tag, pCallback, 240);
-OFFSET_ASSERT(gameSelectMenu_tag, cursor, 248);
-OFFSET_ASSERT(gameSelectMenu_tag, unkfc, 252);
-OFFSET_ASSERT(gameSelectMenu_tag, pRefCounted, 256);
-OFFSET_ASSERT(gameSelectMenu_tag, pRefObject, 264);
-OFFSET_ASSERT(gameSelectMenu_tag, pRefNode, 272);
-
-struct gameSelectMenu_vtbl
-{
-    u32 *(*dtor)(void);
-    u32 *(*dtor_del)(void);
-};
-SIZE_ASSERT(gameSelectMenu_vtbl, 16);
-OFFSET_ASSERT(gameSelectMenu_vtbl, dtor, 0);
-OFFSET_ASSERT(gameSelectMenu_vtbl, dtor_del, 8);
-
-struct gfdNodeGroup_tag
-{
-    u8 unk0[32];
-    s64 pEntries;
-    s64 pEntryEnd;
-    u8 unk30[24];
-    s64 pCurItem;
-    u8 unk50[8];
-    s64 streamWordA;
-    s64 streamWordB;
-    s32 streamFlags;
-    u8 unk6c[4];
-};
-SIZE_ASSERT(gfdNodeGroup_tag, 112);
-OFFSET_ASSERT(gfdNodeGroup_tag, unk0, 0);
-OFFSET_ASSERT(gfdNodeGroup_tag, pEntries, 32);
-OFFSET_ASSERT(gfdNodeGroup_tag, pEntryEnd, 40);
-OFFSET_ASSERT(gfdNodeGroup_tag, unk30, 48);
-OFFSET_ASSERT(gfdNodeGroup_tag, pCurItem, 72);
-OFFSET_ASSERT(gfdNodeGroup_tag, unk50, 80);
-OFFSET_ASSERT(gfdNodeGroup_tag, streamWordA, 88);
-OFFSET_ASSERT(gfdNodeGroup_tag, streamWordB, 96);
-OFFSET_ASSERT(gfdNodeGroup_tag, streamFlags, 104);
-OFFSET_ASSERT(gfdNodeGroup_tag, unk6c, 108);
-
-struct gfdNodeItem_tag
-{
-    u8 unk0[52];
-    s32 flags;
-    u8 unk38[104];
-    s64 ppHandler;
-    s64 pHandlerEnd;
-    u8 unkb0[16];
-    s32 groupIdx;
-    u8 unkc4[12];
-    s64 userA;
-    s64 userB;
-    s32 userFlags;
-    u8 unke4[12];
-    s64 pSource;
-};
-SIZE_ASSERT(gfdNodeItem_tag, 248);
-OFFSET_ASSERT(gfdNodeItem_tag, unk0, 0);
-OFFSET_ASSERT(gfdNodeItem_tag, flags, 52);
-OFFSET_ASSERT(gfdNodeItem_tag, unk38, 56);
-OFFSET_ASSERT(gfdNodeItem_tag, ppHandler, 160);
-OFFSET_ASSERT(gfdNodeItem_tag, pHandlerEnd, 168);
-OFFSET_ASSERT(gfdNodeItem_tag, unkb0, 176);
-OFFSET_ASSERT(gfdNodeItem_tag, groupIdx, 192);
-OFFSET_ASSERT(gfdNodeItem_tag, unkc4, 196);
-OFFSET_ASSERT(gfdNodeItem_tag, userA, 208);
-OFFSET_ASSERT(gfdNodeItem_tag, userB, 216);
-OFFSET_ASSERT(gfdNodeItem_tag, userFlags, 224);
-OFFSET_ASSERT(gfdNodeItem_tag, unke4, 228);
-OFFSET_ASSERT(gfdNodeItem_tag, pSource, 240);
-
-struct gfdNodeParam_tag
-{
-    s32 posX;
-    u8 pad_4[4];
-    s64 posY;
-    s64 posZ;
-    s32 flags;
-    u8 unk18;
-    u8 pad_1d[3];
-};
-SIZE_ASSERT(gfdNodeParam_tag, 32);
-OFFSET_ASSERT(gfdNodeParam_tag, posX, 0);
-OFFSET_ASSERT(gfdNodeParam_tag, posY, 8);
-OFFSET_ASSERT(gfdNodeParam_tag, posZ, 16);
-OFFSET_ASSERT(gfdNodeParam_tag, flags, 24);
-OFFSET_ASSERT(gfdNodeParam_tag, unk18, 28);
-
-struct gfdOptionalRef_tag
-{
-    u8 unk0[24];
-    s64 pValue;
-    s32 hasValue;
-    u8 pad_24[4];
-};
-SIZE_ASSERT(gfdOptionalRef_tag, 40);
-OFFSET_ASSERT(gfdOptionalRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdOptionalRef_tag, pValue, 24);
-OFFSET_ASSERT(gfdOptionalRef_tag, hasValue, 32);
-
-struct gfdTaskEvent_tag
-{
-    s32 code_;
-};
-SIZE_ASSERT(gfdTaskEvent_tag, 4);
-OFFSET_ASSERT(gfdTaskEvent_tag, code_, 0);
-
-struct gfdTaskMsg_tag
-{
-    s32 code_;
-};
-SIZE_ASSERT(gfdTaskMsg_tag, 4);
-OFFSET_ASSERT(gfdTaskMsg_tag, code_, 0);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+} gamePoint;
+SIZE_ASSERT(gamePoint, 8);
+OFFSET_ASSERT(gamePoint, x, 0);
+OFFSET_ASSERT(gamePoint, y, 4);
 
 #ifdef __cplusplus
-struct utlAllocator_tag
+/// Size 0x118.
+class gameSelectMenu
 {
+public:
+    gameSelectMenuOwner *m_pOwner; ///< 0x8
+    u8 m_unk10; ///< 0x10
+    u8 m_unk11[3]; ///< 0x11
+    s32 m_unk14; ///< 0x14
+    s64 m_unk18; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    gameSelectMenuAlloc *m_unk28; ///< 0x28
+    s64 m_unk30; ///< 0x30
+    u8 m_unk38[72]; ///< 0x38
+    gameSelectMenuItem *m_unk80; ///< 0x80
+    s64 m_unk88; ///< 0x88
+    u8 m_unk90[8]; ///< 0x90
+    gameSelectMenuItemAlloc *m_unk98; ///< 0x98
+    fldSelectMenuLink *m_unka0; ///< 0xA0
+    s64 m_unka8; ///< 0xA8
+    u8 m_unkb0[8]; ///< 0xB0
+    fldSelectMenuItemList *m_unkb8; ///< 0xB8
+    s32 m_unkc0; ///< 0xC0
+    u8 m_unkc4[4]; ///< 0xC4
+    s64 m_unkc8; ///< 0xC8
+    s64 m_unkd0; ///< 0xD0
+    s64 m_unkd8; ///< 0xD8
+    s64 m_unke0; ///< 0xE0
+    s32 m_unke8; ///< 0xE8
+    u8 m_unkec[4]; ///< 0xEC
+    s64 m_unkf0; ///< 0xF0
+    s32 m_unkf8; ///< 0xF8
+    u8 m_unkfc[4]; ///< 0xFC
+    s64 m_unk100; ///< 0x100
+    s64 m_unk108; ///< 0x108
+    s64 m_unk110; ///< 0x110
+
+    virtual ~gameSelectMenu();
+    gameSelectMenu(utlAllocator *a0);
+};
+SIZE_ASSERT(gameSelectMenu, 280);
+OFFSET_ASSERT(gameSelectMenu, m_pOwner, 8);
+OFFSET_ASSERT(gameSelectMenu, m_unk10, 16);
+OFFSET_ASSERT(gameSelectMenu, m_unk11, 17);
+OFFSET_ASSERT(gameSelectMenu, m_unk14, 20);
+OFFSET_ASSERT(gameSelectMenu, m_unk18, 24);
+OFFSET_ASSERT(gameSelectMenu, m_unk20, 32);
+OFFSET_ASSERT(gameSelectMenu, m_unk28, 40);
+OFFSET_ASSERT(gameSelectMenu, m_unk30, 48);
+OFFSET_ASSERT(gameSelectMenu, m_unk38, 56);
+OFFSET_ASSERT(gameSelectMenu, m_unk80, 128);
+OFFSET_ASSERT(gameSelectMenu, m_unk88, 136);
+OFFSET_ASSERT(gameSelectMenu, m_unk90, 144);
+OFFSET_ASSERT(gameSelectMenu, m_unk98, 152);
+OFFSET_ASSERT(gameSelectMenu, m_unka0, 160);
+OFFSET_ASSERT(gameSelectMenu, m_unka8, 168);
+OFFSET_ASSERT(gameSelectMenu, m_unkb0, 176);
+OFFSET_ASSERT(gameSelectMenu, m_unkb8, 184);
+OFFSET_ASSERT(gameSelectMenu, m_unkc0, 192);
+OFFSET_ASSERT(gameSelectMenu, m_unkc4, 196);
+OFFSET_ASSERT(gameSelectMenu, m_unkc8, 200);
+OFFSET_ASSERT(gameSelectMenu, m_unkd0, 208);
+OFFSET_ASSERT(gameSelectMenu, m_unkd8, 216);
+OFFSET_ASSERT(gameSelectMenu, m_unke0, 224);
+OFFSET_ASSERT(gameSelectMenu, m_unke8, 232);
+OFFSET_ASSERT(gameSelectMenu, m_unkec, 236);
+OFFSET_ASSERT(gameSelectMenu, m_unkf0, 240);
+OFFSET_ASSERT(gameSelectMenu, m_unkf8, 248);
+OFFSET_ASSERT(gameSelectMenu, m_unkfc, 252);
+OFFSET_ASSERT(gameSelectMenu, m_unk100, 256);
+OFFSET_ASSERT(gameSelectMenu, m_unk108, 264);
+OFFSET_ASSERT(gameSelectMenu, m_unk110, 272);
+#endif
+
+/// Size 0x8.
+typedef struct gameSelectMenuAlloc_tag
+{
+    fldSelectMenuAllocSlot *pSlot; ///< 0x0
+} gameSelectMenuAlloc;
+SIZE_ASSERT(gameSelectMenuAlloc, 8);
+OFFSET_ASSERT(gameSelectMenuAlloc, pSlot, 0);
+
+/// Size 0x8.
+typedef struct gameSelectMenuItemAlloc_tag
+{
+    fldSelectMenuItemAllocSlot *pSlot; ///< 0x0
+} gameSelectMenuItemAlloc;
+SIZE_ASSERT(gameSelectMenuItemAlloc, 8);
+OFFSET_ASSERT(gameSelectMenuItemAlloc, pSlot, 0);
+
+/// Size 0x8.
+typedef struct gameSelectMenuItem_tag
+{
+    s64 pNode; ///< 0x0
+} gameSelectMenuItem;
+SIZE_ASSERT(gameSelectMenuItem, 8);
+OFFSET_ASSERT(gameSelectMenuItem, pNode, 0);
+
+/// Size 0x8.
+typedef struct gameSelectMenuOwner_tag
+{
+    fldSelectMenuOwnerSlot *pSlot; ///< 0x0
+} gameSelectMenuOwner;
+SIZE_ASSERT(gameSelectMenuOwner, 8);
+OFFSET_ASSERT(gameSelectMenuOwner, pSlot, 0);
+
+/// Size 0x50.
+typedef struct gameSelectMenuScaleOwner_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s64 pNext; ///< 0x20
+    s64 pPrev; ///< 0x28
+    u8 unk30[24]; ///< 0x30
+    s64 pOwner; ///< 0x48
+} gameSelectMenuScaleOwner;
+SIZE_ASSERT(gameSelectMenuScaleOwner, 80);
+OFFSET_ASSERT(gameSelectMenuScaleOwner, unk0, 0);
+OFFSET_ASSERT(gameSelectMenuScaleOwner, pNext, 32);
+OFFSET_ASSERT(gameSelectMenuScaleOwner, pPrev, 40);
+OFFSET_ASSERT(gameSelectMenuScaleOwner, unk30, 48);
+OFFSET_ASSERT(gameSelectMenuScaleOwner, pOwner, 72);
+
+/// Size 0x118.
+typedef struct gameSelectMenu_tag
+{
+    s64 pVtbl; ///< 0x0
+    gameSelectMenuOwner *pOwner; ///< 0x8
+    u8 enabled; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 index; ///< 0x14
+    s64 pActive; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    s32 flags; ///< 0x24
+    gameSelectMenuAlloc *pAlloc; ///< 0x28
+    s64 pTail; ///< 0x30
+    u8 unk38[72]; ///< 0x38
+    gameSelectMenuItem *pItems; ///< 0x80
+    s64 itemNum; ///< 0x88
+    s32 state; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+    gameSelectMenuItemAlloc *pItemAlloc; ///< 0x98
+    fldSelectMenuLink *pLink; ///< 0xA0
+    s64 linkCount; ///< 0xA8
+    u8 unkb0[8]; ///< 0xB0
+    fldSelectMenuItemList *pItemList; ///< 0xB8
+    s32 visible; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s64 pNode; ///< 0xC8
+    s64 saveHandle; ///< 0xD0
+    s64 userData; ///< 0xD8
+    s64 pExtra; ///< 0xE0
+    s32 scroll; ///< 0xE8
+    u8 unkec[4]; ///< 0xEC
+    s64 pCallback; ///< 0xF0
+    s32 cursor; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+    s64 pRefCounted; ///< 0x100
+    s64 pRefObject; ///< 0x108
+    s64 pRefNode; ///< 0x110
+} gameSelectMenu_t;
+SIZE_ASSERT(gameSelectMenu_t, 280);
+OFFSET_ASSERT(gameSelectMenu_t, pVtbl, 0);
+OFFSET_ASSERT(gameSelectMenu_t, pOwner, 8);
+OFFSET_ASSERT(gameSelectMenu_t, enabled, 16);
+OFFSET_ASSERT(gameSelectMenu_t, unk11, 17);
+OFFSET_ASSERT(gameSelectMenu_t, index, 20);
+OFFSET_ASSERT(gameSelectMenu_t, pActive, 24);
+OFFSET_ASSERT(gameSelectMenu_t, unk20, 32);
+OFFSET_ASSERT(gameSelectMenu_t, flags, 36);
+OFFSET_ASSERT(gameSelectMenu_t, pAlloc, 40);
+OFFSET_ASSERT(gameSelectMenu_t, pTail, 48);
+OFFSET_ASSERT(gameSelectMenu_t, unk38, 56);
+OFFSET_ASSERT(gameSelectMenu_t, pItems, 128);
+OFFSET_ASSERT(gameSelectMenu_t, itemNum, 136);
+OFFSET_ASSERT(gameSelectMenu_t, state, 144);
+OFFSET_ASSERT(gameSelectMenu_t, unk94, 148);
+OFFSET_ASSERT(gameSelectMenu_t, pItemAlloc, 152);
+OFFSET_ASSERT(gameSelectMenu_t, pLink, 160);
+OFFSET_ASSERT(gameSelectMenu_t, linkCount, 168);
+OFFSET_ASSERT(gameSelectMenu_t, unkb0, 176);
+OFFSET_ASSERT(gameSelectMenu_t, pItemList, 184);
+OFFSET_ASSERT(gameSelectMenu_t, visible, 192);
+OFFSET_ASSERT(gameSelectMenu_t, unkc4, 196);
+OFFSET_ASSERT(gameSelectMenu_t, pNode, 200);
+OFFSET_ASSERT(gameSelectMenu_t, saveHandle, 208);
+OFFSET_ASSERT(gameSelectMenu_t, userData, 216);
+OFFSET_ASSERT(gameSelectMenu_t, pExtra, 224);
+OFFSET_ASSERT(gameSelectMenu_t, scroll, 232);
+OFFSET_ASSERT(gameSelectMenu_t, unkec, 236);
+OFFSET_ASSERT(gameSelectMenu_t, pCallback, 240);
+OFFSET_ASSERT(gameSelectMenu_t, cursor, 248);
+OFFSET_ASSERT(gameSelectMenu_t, unkfc, 252);
+OFFSET_ASSERT(gameSelectMenu_t, pRefCounted, 256);
+OFFSET_ASSERT(gameSelectMenu_t, pRefObject, 264);
+OFFSET_ASSERT(gameSelectMenu_t, pRefNode, 272);
+
+/// Size 0x70.
+typedef struct gfdNodeGroup_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s64 pEntries; ///< 0x20
+    s64 pEntryEnd; ///< 0x28
+    u8 unk30[24]; ///< 0x30
+    s64 pCurItem; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 streamWordA; ///< 0x58
+    s64 streamWordB; ///< 0x60
+    s32 streamFlags; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+} gfdNodeGroup;
+SIZE_ASSERT(gfdNodeGroup, 112);
+OFFSET_ASSERT(gfdNodeGroup, unk0, 0);
+OFFSET_ASSERT(gfdNodeGroup, pEntries, 32);
+OFFSET_ASSERT(gfdNodeGroup, pEntryEnd, 40);
+OFFSET_ASSERT(gfdNodeGroup, unk30, 48);
+OFFSET_ASSERT(gfdNodeGroup, pCurItem, 72);
+OFFSET_ASSERT(gfdNodeGroup, unk50, 80);
+OFFSET_ASSERT(gfdNodeGroup, streamWordA, 88);
+OFFSET_ASSERT(gfdNodeGroup, streamWordB, 96);
+OFFSET_ASSERT(gfdNodeGroup, streamFlags, 104);
+OFFSET_ASSERT(gfdNodeGroup, unk6c, 108);
+
+/// Size 0xF8.
+typedef struct gfdNodeItem_tag
+{
+    u8 unk0[52]; ///< 0x0
+    s32 flags; ///< 0x34
+    u8 unk38[104]; ///< 0x38
+    s64 ppHandler; ///< 0xA0
+    s64 pHandlerEnd; ///< 0xA8
+    u8 unkb0[16]; ///< 0xB0
+    s32 groupIdx; ///< 0xC0
+    u8 unkc4[12]; ///< 0xC4
+    s64 userA; ///< 0xD0
+    s64 userB; ///< 0xD8
+    s32 userFlags; ///< 0xE0
+    u8 unke4[12]; ///< 0xE4
+    s64 pSource; ///< 0xF0
+} gfdNodeItem;
+SIZE_ASSERT(gfdNodeItem, 248);
+OFFSET_ASSERT(gfdNodeItem, unk0, 0);
+OFFSET_ASSERT(gfdNodeItem, flags, 52);
+OFFSET_ASSERT(gfdNodeItem, unk38, 56);
+OFFSET_ASSERT(gfdNodeItem, ppHandler, 160);
+OFFSET_ASSERT(gfdNodeItem, pHandlerEnd, 168);
+OFFSET_ASSERT(gfdNodeItem, unkb0, 176);
+OFFSET_ASSERT(gfdNodeItem, groupIdx, 192);
+OFFSET_ASSERT(gfdNodeItem, unkc4, 196);
+OFFSET_ASSERT(gfdNodeItem, userA, 208);
+OFFSET_ASSERT(gfdNodeItem, userB, 216);
+OFFSET_ASSERT(gfdNodeItem, userFlags, 224);
+OFFSET_ASSERT(gfdNodeItem, unke4, 228);
+OFFSET_ASSERT(gfdNodeItem, pSource, 240);
+
+/// Size 0x20.
+typedef struct gfdNodeParam_tag
+{
+    s32 posX; ///< 0x0
+    u8 pad_4[4]; ///< 0x4
+    s64 posY; ///< 0x8
+    s64 posZ; ///< 0x10
+    s32 flags; ///< 0x18
+    u8 unk18; ///< 0x1C
+    u8 pad_1d[3]; ///< 0x1D
+} gfdNodeParam;
+SIZE_ASSERT(gfdNodeParam, 32);
+OFFSET_ASSERT(gfdNodeParam, posX, 0);
+OFFSET_ASSERT(gfdNodeParam, posY, 8);
+OFFSET_ASSERT(gfdNodeParam, posZ, 16);
+OFFSET_ASSERT(gfdNodeParam, flags, 24);
+OFFSET_ASSERT(gfdNodeParam, unk18, 28);
+
+/// Size 0x28.
+typedef struct gfdOptionalRef_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s8 refKind; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+    s8 refId; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pValue; ///< 0x18
+    s32 hasValue; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+} gfdOptionalRef;
+SIZE_ASSERT(gfdOptionalRef, 40);
+OFFSET_ASSERT(gfdOptionalRef, unk0, 0);
+OFFSET_ASSERT(gfdOptionalRef, refKind, 8);
+OFFSET_ASSERT(gfdOptionalRef, unk9, 9);
+OFFSET_ASSERT(gfdOptionalRef, refId, 16);
+OFFSET_ASSERT(gfdOptionalRef, unk11, 17);
+OFFSET_ASSERT(gfdOptionalRef, pValue, 24);
+OFFSET_ASSERT(gfdOptionalRef, hasValue, 32);
+
+/// Size 0x4.
+typedef struct gfdTaskEvent_tag
+{
+    s32 code_; ///< 0x0
+} gfdTaskEvent;
+SIZE_ASSERT(gfdTaskEvent, 4);
+OFFSET_ASSERT(gfdTaskEvent, code_, 0);
+
+/// Size 0x4.
+typedef struct gfdTaskMsg_tag
+{
+    s32 code_; ///< 0x0
+} gfdTaskMsg;
+SIZE_ASSERT(gfdTaskMsg, 4);
+OFFSET_ASSERT(gfdTaskMsg, code_, 0);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class utlAllocator_tag
+{
+public:
     virtual ~utlAllocator_tag();
 };
-#else
-struct utlAllocator_tag
-{
-    utlAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(utlAllocator, 8);
 #endif
-SIZE_ASSERT(utlAllocator_tag, 8);
 
-struct utlAllocator_tag_vtbl
+/// Size 0x30.
+typedef struct utlBindingList_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(utlAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(utlAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(utlAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(utlAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(utlAllocator_tag_vtbl, vf2, 16);
+    u8 unk0[40]; ///< 0x0
+    s64 pHead; ///< 0x28
+} utlBindingList;
+SIZE_ASSERT(utlBindingList, 48);
+OFFSET_ASSERT(utlBindingList, unk0, 0);
+OFFSET_ASSERT(utlBindingList, pHead, 40);
 
-struct utlBindingList_tag
+/// Size 0xA0.
+typedef struct utlRefCounted_tag
 {
-    u8 unk0[40];
-    s64 pHead;
-};
-SIZE_ASSERT(utlBindingList_tag, 48);
-OFFSET_ASSERT(utlBindingList_tag, unk0, 0);
-OFFSET_ASSERT(utlBindingList_tag, pHead, 40);
+    u8 unk0[128]; ///< 0x0
+    s64 pHead; ///< 0x80
+    s64 count; ///< 0x88
+    s64 maskedId; ///< 0x90
+    s64 pHandler; ///< 0x98
+} utlRefCounted;
+SIZE_ASSERT(utlRefCounted, 160);
+OFFSET_ASSERT(utlRefCounted, unk0, 0);
+OFFSET_ASSERT(utlRefCounted, pHead, 128);
+OFFSET_ASSERT(utlRefCounted, count, 136);
+OFFSET_ASSERT(utlRefCounted, maskedId, 144);
+OFFSET_ASSERT(utlRefCounted, pHandler, 152);
 
-struct utlRefCounted_tag
+/// Size 0x38.
+typedef struct utlRefObject_tag
 {
-    u8 unk0[128];
-    s64 pHead;
-    s64 count;
-    s64 maskedId;
-    s64 pHandler;
-};
-SIZE_ASSERT(utlRefCounted_tag, 160);
-OFFSET_ASSERT(utlRefCounted_tag, unk0, 0);
-OFFSET_ASSERT(utlRefCounted_tag, pHead, 128);
-OFFSET_ASSERT(utlRefCounted_tag, count, 136);
-OFFSET_ASSERT(utlRefCounted_tag, maskedId, 144);
-OFFSET_ASSERT(utlRefCounted_tag, pHandler, 152);
+    u8 unk0[16]; ///< 0x0
+    s8 isAlive; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pData; ///< 0x18
+    s32 refCount; ///< 0x20
+    s32 flags; ///< 0x24
+    utlTaskObjectAllocator *pSwitchBinding; ///< 0x28
+    s32 handle; ///< 0x30
+    s32 stateFlags; ///< 0x34
+} utlRefObject;
+SIZE_ASSERT(utlRefObject, 56);
+OFFSET_ASSERT(utlRefObject, unk0, 0);
+OFFSET_ASSERT(utlRefObject, isAlive, 16);
+OFFSET_ASSERT(utlRefObject, unk11, 17);
+OFFSET_ASSERT(utlRefObject, pData, 24);
+OFFSET_ASSERT(utlRefObject, refCount, 32);
+OFFSET_ASSERT(utlRefObject, flags, 36);
+OFFSET_ASSERT(utlRefObject, pSwitchBinding, 40);
+OFFSET_ASSERT(utlRefObject, handle, 48);
+OFFSET_ASSERT(utlRefObject, stateFlags, 52);
 
-struct utlRefObject_tag
+/// Size 0x8.
+typedef struct utlTaskObjectAllocator_tag
 {
-    u8 unk0[24];
-    s64 pData;
-    s32 refCount;
-    s32 flags;
-    utlTaskObjectAllocator_tag *pSwitchBinding;
-    s32 handle;
-    s32 stateFlags;
-};
-SIZE_ASSERT(utlRefObject_tag, 56);
-OFFSET_ASSERT(utlRefObject_tag, unk0, 0);
-OFFSET_ASSERT(utlRefObject_tag, pData, 24);
-OFFSET_ASSERT(utlRefObject_tag, refCount, 32);
-OFFSET_ASSERT(utlRefObject_tag, flags, 36);
-OFFSET_ASSERT(utlRefObject_tag, pSwitchBinding, 40);
-OFFSET_ASSERT(utlRefObject_tag, handle, 48);
-OFFSET_ASSERT(utlRefObject_tag, stateFlags, 52);
+    utlTaskObjectChunk *pChunk; ///< 0x0
+} utlTaskObjectAllocator;
+SIZE_ASSERT(utlTaskObjectAllocator, 8);
+OFFSET_ASSERT(utlTaskObjectAllocator, pChunk, 0);
 
-struct utlTaskObjectAllocator_tag
+/// Size 0x20.
+typedef struct utlTaskObjectChunk_tag
 {
-    utlTaskObjectChunk_tag *pChunk;
-};
-SIZE_ASSERT(utlTaskObjectAllocator_tag, 8);
-OFFSET_ASSERT(utlTaskObjectAllocator_tag, pChunk, 0);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+    s64 freeFn; ///< 0x18
+} utlTaskObjectChunk;
+SIZE_ASSERT(utlTaskObjectChunk, 32);
+OFFSET_ASSERT(utlTaskObjectChunk, unk0, 0);
+OFFSET_ASSERT(utlTaskObjectChunk, allocFn, 16);
+OFFSET_ASSERT(utlTaskObjectChunk, freeFn, 24);
 
-struct utlTaskObjectChunk_tag
+/// Size 0x60.
+typedef struct utlTimeScaleState_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-    s64 freeFn;
-};
-SIZE_ASSERT(utlTaskObjectChunk_tag, 32);
-OFFSET_ASSERT(utlTaskObjectChunk_tag, unk0, 0);
-OFFSET_ASSERT(utlTaskObjectChunk_tag, allocFn, 16);
-OFFSET_ASSERT(utlTaskObjectChunk_tag, freeFn, 24);
-
-struct utlTimeScaleState_tag
-{
-    u8 unk0[16];
-    f32 screenWidth;
-    f32 screenHeight;
-    u8 unk18[8];
-    s64 pRefObjects;
-    s64 pTarget;
-    u8 unk30[32];
-    s32 mode;
-    s32 activeState;
-    f32 scale;
-    f32 scaleTarget;
-};
-SIZE_ASSERT(utlTimeScaleState_tag, 96);
-OFFSET_ASSERT(utlTimeScaleState_tag, unk0, 0);
-OFFSET_ASSERT(utlTimeScaleState_tag, screenWidth, 16);
-OFFSET_ASSERT(utlTimeScaleState_tag, screenHeight, 20);
-OFFSET_ASSERT(utlTimeScaleState_tag, unk18, 24);
-OFFSET_ASSERT(utlTimeScaleState_tag, pRefObjects, 32);
-OFFSET_ASSERT(utlTimeScaleState_tag, pTarget, 40);
-OFFSET_ASSERT(utlTimeScaleState_tag, unk30, 48);
-OFFSET_ASSERT(utlTimeScaleState_tag, mode, 80);
-OFFSET_ASSERT(utlTimeScaleState_tag, activeState, 84);
-OFFSET_ASSERT(utlTimeScaleState_tag, scale, 88);
-OFFSET_ASSERT(utlTimeScaleState_tag, scaleTarget, 92);
+    u8 unk0[16]; ///< 0x0
+    f32 screenWidth; ///< 0x10
+    f32 screenHeight; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s64 pRefObjects; ///< 0x20
+    s64 pTarget; ///< 0x28
+    u8 unk30[32]; ///< 0x30
+    s32 mode; ///< 0x50
+    s32 activeState; ///< 0x54
+    f32 scale; ///< 0x58
+    f32 scaleTarget; ///< 0x5C
+} utlTimeScaleState;
+SIZE_ASSERT(utlTimeScaleState, 96);
+OFFSET_ASSERT(utlTimeScaleState, unk0, 0);
+OFFSET_ASSERT(utlTimeScaleState, screenWidth, 16);
+OFFSET_ASSERT(utlTimeScaleState, screenHeight, 20);
+OFFSET_ASSERT(utlTimeScaleState, unk18, 24);
+OFFSET_ASSERT(utlTimeScaleState, pRefObjects, 32);
+OFFSET_ASSERT(utlTimeScaleState, pTarget, 40);
+OFFSET_ASSERT(utlTimeScaleState, unk30, 48);
+OFFSET_ASSERT(utlTimeScaleState, mode, 80);
+OFFSET_ASSERT(utlTimeScaleState, activeState, 84);
+OFFSET_ASSERT(utlTimeScaleState, scale, 88);
+OFFSET_ASSERT(utlTimeScaleState, scaleTarget, 92);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldInputBindingCreate(fldInputSource_tag *a1, evtSwitchEntry_tag *a1_, fldSwitchBinding_tag **a3);
-void appInputKeyListCreate(s64 *a1, fldSwitchKeyList_tag **a1_, appInputRegistry_tag *a3);
-void appInputKeyListCreateByName(fldSwitchKeyList_tag **a1, appInputOwner_tag *a1_, s64 a3);
-void appUiCircleDraw(gamePoint_tag *a0, s32 *a1, f32 a2);
-void appUiPolygonDraw(appSwitchPoints_tag *a0, s32 *a1, char a2);
+#ifdef __cplusplus
+s64 fldInputBindingCreate(fldInputSource *a1, evtSwitchEntry *a1_, fldSwitchBinding_t **a3);
+#else
+s64 fldInputBindingCreate(void *a1, evtSwitchEntry *a1_, fldSwitchBinding_t **a3);
+#endif
+#ifdef __cplusplus
+void appInputKeyListCreate(s64 *a1, fldSwitchKeyList **a1_, appInputRegistry *a3);
+#else
+void appInputKeyListCreate(s64 *a1, fldSwitchKeyList **a1_, void *a3);
+#endif
+#ifdef __cplusplus
+void appInputKeyListCreateByName(fldSwitchKeyList **a1, appInputOwner *a1_, s64 a3);
+#else
+void appInputKeyListCreateByName(fldSwitchKeyList **a1, void *a1_, s64 a3);
+#endif
+void appUiCircleDraw(gamePoint *a0, s32 *a1, f32 a2);
+void appUiPolygonDraw(appSwitchPoints *a0, s32 *a1, char a2);
 u32 *appResrcHoldCreate(u32 **a1, void *a1_);
-u32 *fldInputListInit(fldInputListState_tag *a0, s64 *a1);
+u32 *fldInputListInit(fldInputListState *a0, s64 *a1);
 void cmpQuadAddSubdividedRects(u32 *a0, s32 a1, f32 *a2, s32 a3);
-u32 *btlSelectListBindItem(btlSelectList_tag *a0, s32 a1, s64 a2, s32 a3);
-u32 *utlBindingListAddBinding(utlBindingList_tag *a0, s64 *a1);
+u32 *btlSelectListBindItem(btlSelectList *a0, s32 a1, s64 a2, s32 a3);
+u32 *utlBindingListAddBinding(utlBindingList *a0, s64 *a1);
 void fldInputListSetCount(void *a0, s32 a1);
-void fldMenuGroupResetInputHandles(fldMenuGroup_tag *a0);
-f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu_tag *a0, s32 a1);
-s64 fldMissionMenuRefreshItem(fldMissionAcceMenu_tag *a0, s32 a1);
-s64 cmpSystemSeqReleaseInputHandle(cmpSystemSeqInputOwner_tag *a0, s32 a1);
-void fldInputListRefresh(fldMenuInputList_tag *a0);
+void fldMenuGroupResetInputHandles(fldMenuGroup *a0);
+f32 fldMissionMenuGetItemVertexX(fldMissionAcceMenu *a0, s32 a1);
+s64 fldMissionMenuRefreshItem(fldMissionAcceMenu *a0, s32 a1);
+s64 cmpSystemSeqReleaseInputHandle(cmpSystemSeqInputOwner *a0, s32 a1);
+void fldInputListRefresh(fldMenuInputList *a0);
 void utlIntPairArrayPush(void *a0, s32 a1, s32 a2);
-s64 fldListQueryChanged(fldTaskContext_tag *a0, utlListCtrlWork_s *a1);
-s64 cmpListTaskPadInput(cmpListTaskState_tag *a0, utlListCtrlWork_s *a1);
-void cmpListTaskSyncScroll(cmpListTaskState_tag *a0);
-s64 cmpListTaskButtonInput(cmpListTaskButtonState_tag *a0);
-s64 cmpListTaskStickScroll(cmpListTaskStickState_tag *a0);
-s64 cmpListTaskUpdateInput(fldPersonaTaskState_tag *a0, utlListCtrlWork_s *a1, u64 a2, u64 a3, u64 a4);
-s64 cmpListTaskPageUp(cmpListTaskState_tag *a0);
-s64 cmpListTaskPageDown(cmpListTaskState_tag *a0);
+s64 fldListQueryChanged(fldTaskContext *a0, utlListCtrlWork_s *a1);
+s64 cmpListTaskPadInput(cmpListTaskState *a0, utlListCtrlWork_s *a1);
+void cmpListTaskSyncScroll(cmpListTaskState *a0);
+s64 cmpListTaskButtonInput(cmpListTaskButtonState *a0);
+s64 cmpListTaskStickScroll(cmpListTaskStickState *a0);
+s64 cmpListTaskUpdateInput(fldPersonaTaskState *a0, utlListCtrlWork_s *a1, u64 a2, u64 a3, u64 a4);
+s64 cmpListTaskPageUp(cmpListTaskState *a0);
+s64 cmpListTaskPageDown(cmpListTaskState *a0);
 u32 *fldInputListCreate(s64 *a1, s64 *a1_, s64 a3);
 void gameEmptyFunc(s64 a0);
 s64 utlScreenBorderCreate(void);
 s64 appTimeScaleOwnerRelease(void);
-s64 utlTimeScaleUpdate(utlTimeScaleState_tag *a0, f32 a1);
-s64 gfdNodeGroupApply(gfdNodeGroup_tag *a0, gfdNodeParam_tag *a1);
+s64 utlTimeScaleUpdate(utlTimeScaleState *a0, f32 a1);
+s64 gfdNodeGroupApply(gfdNodeGroup *a0, gfdNodeParam *a1);
 void utlTaskListInsert(void *a0, s64 a1);
-gameSelectMenuScaleOwner_tag *gfdTimeScaleOwnerRemove(gameSelectMenuScaleOwner_tag *result, s64 a1);
+gameSelectMenuScaleOwner *gfdTimeScaleOwnerRemove(gameSelectMenuScaleOwner *result, s64 a1);
 f32 fldInputDebugDraw(s64 a1, f32 a1_, f32 a3);
 s64 gfdTimeScaleSet(f32 scale);
 s64 fldBaseFlagCheckBit1(void);
 s64 fldBaseFlagCheckBit0(void);
 s64 fldStateFlagCheckBit1(void);
 s64 fldIsFlagSetNotBlocked(void);
-s64 fldButtonQueryGetIndex(fldButtonQueryState_tag *a0);
-s64 utlTaskObjectInit(utlRefObject_tag *a0, s64 *a1);
-s64 fldInputTaskHandlerRelease(fldInputHandlerArg_tag *a1, fldTaskEvent_tag *a1_, s64 a3);
-void utlTaskObjectSetActive(utlRefObject_tag *a0, char a1);
-u32 *utlRefListInsertSorted(utlRefCounted_tag *a0, s64 *a1);
-u32 *fldInputTaskRemoveRef(appPartQuery_tag *a0, u32 **a1);
-s64 fldInputListAddRef(fldSelectViewItems_tag *a0, u64 *a1);
+s64 fldButtonQueryGetIndex(fldButtonQueryState *a0);
+s64 utlTaskObjectInit(utlRefObject *a0, s64 *a1);
+s64 fldInputTaskHandlerRelease(fldInputHandlerArg *a1, fldTaskEvent *a1_, s64 a3);
+void utlTaskObjectSetActive(utlRefObject *a0, char a1);
+u32 *utlRefListInsertSorted(utlRefCounted *a0, s64 *a1);
+u32 *fldInputTaskRemoveRef(appPartQuery *a0, u32 **a1);
+s64 fldInputListAddRef(fldSelectViewItems *a0, u64 *a1);
 s64 fldInputTypeGetName(s64 a1);
-bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState_tag *a0, s32 a1);
-bool fldInputMaskCheckAny(btlGuiButtonMashRefObject_tag *a0, s32 a1);
-bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState_tag *a0);
-void *gfdGetPointerOrDefault(gfdOptionalRef_tag *a0);
-s64 gfdObjectGetFlags(utlRefObject_tag *a0);
-void gfdTaskInputProc(gfdTask_tag *task, gfdTaskMsg_tag *msg, s64 arg);
-void gfdNodeItemSetFlag(gfdNodeItem_tag *a0, char a1);
-s64 gfdNodeItemUpdate(gfdNodeItem_tag *a0, u32 *a1);
-s64 gfdTaskCollectInputs(fldInputTaskBase_tag *a0);
+bool fldPersonaStatusCheckHold(fldPersonaStatusDrawState *a0, s32 a1);
+bool fldInputMaskCheckAny(btlGuiButtonMashRefObject *a0, s32 a1);
+bool fldPersonaStatusCheckCancel(fldPersonaStatusPanelState *a0);
+void *gfdGetPointerOrDefault(gfdOptionalRef *a0);
+s64 gfdObjectGetFlags(utlRefObject *a0);
+void gfdTaskInputProc(gfdTask *task, gfdTaskMsg *msg, s64 arg);
+void gfdNodeItemSetFlag(gfdNodeItem *a0, char a1);
+s64 gfdNodeItemUpdate(gfdNodeItem *a0, u32 *a1);
+s64 gfdTaskCollectInputs(fldInputTaskBase *a0);
 void gfdTaskDispatch(s32 *a1, s64 a1_, s64 a3);
-void gfdTaskHandleEvent(gfdTask_tag *task, gfdTaskEvent_tag *event, s64 arg);
-void fldInputTaskHandlerState8(fldInputTaskHoldWork_tag *a0, fldTaskEventHold_tag *a1, s64 a2);
-void fldInputTaskHandlerState3(fldInputTaskBase_tag *a0, cmpConfigDisplayEvent_tag *a1, s64 a2);
-void fldInputTaskHandlerState7(fldInputTaskReleaseWork_tag *a0, fldTaskEventRelease_tag *a1, s64 a2);
-void fldInputTaskHandlerState4(fldInputTaskPauseWork_tag *a0, fldTaskEventPause_tag *a1, s64 a2);
-void fldInputTaskDispatchResult(fldInputTaskWork_tag *a0, fldInputTaskResult_tag *a1, s64 a2);
-void fldInputTaskHandlerState6(fldPersonaStatusPanelState_tag *a0, fldTaskEventPanel_tag *a1, s64 a2);
-void fldInputTaskHandlerState5(fldInputTaskSelectWork_tag *a0, fldTaskEventSelect_tag *a1, s64 a2);
+void gfdTaskHandleEvent(gfdTask *task, gfdTaskEvent *event, s64 arg);
+void fldInputTaskHandlerState8(fldInputTaskHoldWork *a0, fldTaskEventHold *a1, s64 a2);
+void fldInputTaskHandlerState3(fldInputTaskBase *a0, cmpConfigDisplayEvent *a1, s64 a2);
+void fldInputTaskHandlerState7(fldInputTaskReleaseWork *a0, fldTaskEventRelease *a1, s64 a2);
+void fldInputTaskHandlerState4(fldInputTaskPauseWork *a0, fldTaskEventPause *a1, s64 a2);
+void fldInputTaskDispatchResult(fldInputTaskWork *a0, fldInputTaskResult *a1, s64 a2);
+void fldInputTaskHandlerState6(fldPersonaStatusPanelState *a0, fldTaskEventPanel *a1, s64 a2);
+void fldInputTaskHandlerState5(fldInputTaskSelectWork *a0, fldTaskEventSelect *a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

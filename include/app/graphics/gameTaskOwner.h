@@ -3,350 +3,353 @@
 #include "types.h"
 #include "forward.h"
 
-struct appPreviewRequestEntry_tag
+/// Size 0x8.
+typedef struct appPreviewRequestEntry_tag
 {
-    u8 kind[4];
-    s32 slotId;
-};
-SIZE_ASSERT(appPreviewRequestEntry_tag, 8);
-OFFSET_ASSERT(appPreviewRequestEntry_tag, kind, 0);
-OFFSET_ASSERT(appPreviewRequestEntry_tag, slotId, 4);
+    u8 kind[4]; ///< 0x0
+    s32 slotId; ///< 0x4
+} appPreviewRequestEntry;
+SIZE_ASSERT(appPreviewRequestEntry, 8);
+OFFSET_ASSERT(appPreviewRequestEntry, kind, 0);
+OFFSET_ASSERT(appPreviewRequestEntry, slotId, 4);
 
-struct appTaskOwnerHeap_tag
+/// Size 0x8.
+typedef struct appTaskOwnerHeap_tag
 {
-    fldTaskOwnerHeapNode_tag *pNode;
-};
-SIZE_ASSERT(appTaskOwnerHeap_tag, 8);
-OFFSET_ASSERT(appTaskOwnerHeap_tag, pNode, 0);
+    fldTaskOwnerHeapNode *pNode; ///< 0x0
+} appTaskOwnerHeap;
+SIZE_ASSERT(appTaskOwnerHeap, 8);
+OFFSET_ASSERT(appTaskOwnerHeap, pNode, 0);
 
-struct appTaskOwner_tag
+/// Size 0xB0.
+typedef struct appTaskOwner_tag
 {
-    s64 pSubButtonTable;
-    appTaskOwnerHeap_tag *unk8;
-    u8 unk10[32];
-    s64 zeroHandle;
-    s64 zeroSerial;
-    u8 unk40[8];
-    fldTaskOwnerEntryFirst_tag *pEntryFirst;
-    s64 firstHandle;
-    s64 firstSerial;
-    u8 unk60[8];
-    fldTaskOwnerEntrySecond_tag *pEntrySecond;
-    s64 secondHandle;
-    s64 secondSerial;
-    u8 unk80[8];
-    fldTaskOwnerEntryThird_tag *pEntryThird;
-    s64 thirdHandle;
-    s64 thirdSerial;
-    u8 unka0[8];
-    fldTaskOwnerEntryFourth_tag *pEntryFourth;
-};
-SIZE_ASSERT(appTaskOwner_tag, 176);
-OFFSET_ASSERT(appTaskOwner_tag, pSubButtonTable, 0);
-OFFSET_ASSERT(appTaskOwner_tag, unk8, 8);
-OFFSET_ASSERT(appTaskOwner_tag, unk10, 16);
-OFFSET_ASSERT(appTaskOwner_tag, zeroHandle, 48);
-OFFSET_ASSERT(appTaskOwner_tag, zeroSerial, 56);
-OFFSET_ASSERT(appTaskOwner_tag, unk40, 64);
-OFFSET_ASSERT(appTaskOwner_tag, pEntryFirst, 72);
-OFFSET_ASSERT(appTaskOwner_tag, firstHandle, 80);
-OFFSET_ASSERT(appTaskOwner_tag, firstSerial, 88);
-OFFSET_ASSERT(appTaskOwner_tag, unk60, 96);
-OFFSET_ASSERT(appTaskOwner_tag, pEntrySecond, 104);
-OFFSET_ASSERT(appTaskOwner_tag, secondHandle, 112);
-OFFSET_ASSERT(appTaskOwner_tag, secondSerial, 120);
-OFFSET_ASSERT(appTaskOwner_tag, unk80, 128);
-OFFSET_ASSERT(appTaskOwner_tag, pEntryThird, 136);
-OFFSET_ASSERT(appTaskOwner_tag, thirdHandle, 144);
-OFFSET_ASSERT(appTaskOwner_tag, thirdSerial, 152);
-OFFSET_ASSERT(appTaskOwner_tag, unka0, 160);
-OFFSET_ASSERT(appTaskOwner_tag, pEntryFourth, 168);
+    s64 pSubButtonTable; ///< 0x0
+    appTaskOwnerHeap *unk8; ///< 0x8
+    u8 unk10[32]; ///< 0x10
+    s64 zeroHandle; ///< 0x30
+    s64 zeroSerial; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    fldTaskOwnerEntryFirst *pEntryFirst; ///< 0x48
+    s64 firstHandle; ///< 0x50
+    s64 firstSerial; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    fldTaskOwnerEntrySecond *pEntrySecond; ///< 0x68
+    s64 secondHandle; ///< 0x70
+    s64 secondSerial; ///< 0x78
+    u8 unk80[8]; ///< 0x80
+    fldTaskOwnerEntryThird *pEntryThird; ///< 0x88
+    s64 thirdHandle; ///< 0x90
+    s64 thirdSerial; ///< 0x98
+    u8 unka0[8]; ///< 0xA0
+    fldTaskOwnerEntryFourth *pEntryFourth; ///< 0xA8
+} appTaskOwner;
+SIZE_ASSERT(appTaskOwner, 176);
+OFFSET_ASSERT(appTaskOwner, pSubButtonTable, 0);
+OFFSET_ASSERT(appTaskOwner, unk8, 8);
+OFFSET_ASSERT(appTaskOwner, unk10, 16);
+OFFSET_ASSERT(appTaskOwner, zeroHandle, 48);
+OFFSET_ASSERT(appTaskOwner, zeroSerial, 56);
+OFFSET_ASSERT(appTaskOwner, unk40, 64);
+OFFSET_ASSERT(appTaskOwner, pEntryFirst, 72);
+OFFSET_ASSERT(appTaskOwner, firstHandle, 80);
+OFFSET_ASSERT(appTaskOwner, firstSerial, 88);
+OFFSET_ASSERT(appTaskOwner, unk60, 96);
+OFFSET_ASSERT(appTaskOwner, pEntrySecond, 104);
+OFFSET_ASSERT(appTaskOwner, secondHandle, 112);
+OFFSET_ASSERT(appTaskOwner, secondSerial, 120);
+OFFSET_ASSERT(appTaskOwner, unk80, 128);
+OFFSET_ASSERT(appTaskOwner, pEntryThird, 136);
+OFFSET_ASSERT(appTaskOwner, thirdHandle, 144);
+OFFSET_ASSERT(appTaskOwner, thirdSerial, 152);
+OFFSET_ASSERT(appTaskOwner, unka0, 160);
+OFFSET_ASSERT(appTaskOwner, pEntryFourth, 168);
 
-struct fldIconTextureSetEnd_tag
+/// Size 0x118.
+typedef struct fldIconTextureSetEnd_tag
 {
-    u8 unk0[272];
-    u8 done;
-    u8 unk111[7];
-};
-SIZE_ASSERT(fldIconTextureSetEnd_tag, 280);
-OFFSET_ASSERT(fldIconTextureSetEnd_tag, unk0, 0);
-OFFSET_ASSERT(fldIconTextureSetEnd_tag, done, 272);
-OFFSET_ASSERT(fldIconTextureSetEnd_tag, unk111, 273);
+    u8 unk0[272]; ///< 0x0
+    u8 done; ///< 0x110
+    u8 unk111[7]; ///< 0x111
+} fldIconTextureSetEnd;
+SIZE_ASSERT(fldIconTextureSetEnd, 280);
+OFFSET_ASSERT(fldIconTextureSetEnd, unk0, 0);
+OFFSET_ASSERT(fldIconTextureSetEnd, done, 272);
+OFFSET_ASSERT(fldIconTextureSetEnd, unk111, 273);
 
-struct fldTaskOwnerEntryFirstNode_tag
+/// Size 0x20.
+typedef struct fldTaskOwnerEntryFirstNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldTaskOwnerEntryFirstNode_tag, 32);
-OFFSET_ASSERT(fldTaskOwnerEntryFirstNode_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskOwnerEntryFirstNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldTaskOwnerEntryFirstNode;
+SIZE_ASSERT(fldTaskOwnerEntryFirstNode, 32);
+OFFSET_ASSERT(fldTaskOwnerEntryFirstNode, unk0, 0);
+OFFSET_ASSERT(fldTaskOwnerEntryFirstNode, unk18, 24);
 
-struct fldTaskOwnerEntryFirst_tag
+/// Size 0x8.
+typedef struct fldTaskOwnerEntryFirst_tag
 {
-    fldTaskOwnerEntryFirstNode_tag *unk0;
-};
-SIZE_ASSERT(fldTaskOwnerEntryFirst_tag, 8);
-OFFSET_ASSERT(fldTaskOwnerEntryFirst_tag, unk0, 0);
+    fldTaskOwnerEntryFirstNode *unk0; ///< 0x0
+} fldTaskOwnerEntryFirst;
+SIZE_ASSERT(fldTaskOwnerEntryFirst, 8);
+OFFSET_ASSERT(fldTaskOwnerEntryFirst, unk0, 0);
 
-struct fldTaskOwnerEntryFourthNode_tag
+/// Size 0x20.
+typedef struct fldTaskOwnerEntryFourthNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldTaskOwnerEntryFourthNode_tag, 32);
-OFFSET_ASSERT(fldTaskOwnerEntryFourthNode_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskOwnerEntryFourthNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldTaskOwnerEntryFourthNode;
+SIZE_ASSERT(fldTaskOwnerEntryFourthNode, 32);
+OFFSET_ASSERT(fldTaskOwnerEntryFourthNode, unk0, 0);
+OFFSET_ASSERT(fldTaskOwnerEntryFourthNode, unk18, 24);
 
-struct fldTaskOwnerEntryFourth_tag
+/// Size 0x8.
+typedef struct fldTaskOwnerEntryFourth_tag
 {
-    fldTaskOwnerEntryFourthNode_tag *unk0;
-};
-SIZE_ASSERT(fldTaskOwnerEntryFourth_tag, 8);
-OFFSET_ASSERT(fldTaskOwnerEntryFourth_tag, unk0, 0);
+    fldTaskOwnerEntryFourthNode *unk0; ///< 0x0
+} fldTaskOwnerEntryFourth;
+SIZE_ASSERT(fldTaskOwnerEntryFourth, 8);
+OFFSET_ASSERT(fldTaskOwnerEntryFourth, unk0, 0);
 
-struct fldTaskOwnerEntrySecondNode_tag
+/// Size 0x20.
+typedef struct fldTaskOwnerEntrySecondNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldTaskOwnerEntrySecondNode_tag, 32);
-OFFSET_ASSERT(fldTaskOwnerEntrySecondNode_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskOwnerEntrySecondNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldTaskOwnerEntrySecondNode;
+SIZE_ASSERT(fldTaskOwnerEntrySecondNode, 32);
+OFFSET_ASSERT(fldTaskOwnerEntrySecondNode, unk0, 0);
+OFFSET_ASSERT(fldTaskOwnerEntrySecondNode, unk18, 24);
 
-struct fldTaskOwnerEntrySecond_tag
+/// Size 0x8.
+typedef struct fldTaskOwnerEntrySecond_tag
 {
-    fldTaskOwnerEntrySecondNode_tag *unk0;
-};
-SIZE_ASSERT(fldTaskOwnerEntrySecond_tag, 8);
-OFFSET_ASSERT(fldTaskOwnerEntrySecond_tag, unk0, 0);
+    fldTaskOwnerEntrySecondNode *unk0; ///< 0x0
+} fldTaskOwnerEntrySecond;
+SIZE_ASSERT(fldTaskOwnerEntrySecond, 8);
+OFFSET_ASSERT(fldTaskOwnerEntrySecond, unk0, 0);
 
-struct fldTaskOwnerEntryThirdNode_tag
+/// Size 0x20.
+typedef struct fldTaskOwnerEntryThirdNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldTaskOwnerEntryThirdNode_tag, 32);
-OFFSET_ASSERT(fldTaskOwnerEntryThirdNode_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskOwnerEntryThirdNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldTaskOwnerEntryThirdNode;
+SIZE_ASSERT(fldTaskOwnerEntryThirdNode, 32);
+OFFSET_ASSERT(fldTaskOwnerEntryThirdNode, unk0, 0);
+OFFSET_ASSERT(fldTaskOwnerEntryThirdNode, unk18, 24);
 
-struct fldTaskOwnerEntryThird_tag
+/// Size 0x8.
+typedef struct fldTaskOwnerEntryThird_tag
 {
-    fldTaskOwnerEntryThirdNode_tag *unk0;
-};
-SIZE_ASSERT(fldTaskOwnerEntryThird_tag, 8);
-OFFSET_ASSERT(fldTaskOwnerEntryThird_tag, unk0, 0);
+    fldTaskOwnerEntryThirdNode *unk0; ///< 0x0
+} fldTaskOwnerEntryThird;
+SIZE_ASSERT(fldTaskOwnerEntryThird, 8);
+OFFSET_ASSERT(fldTaskOwnerEntryThird, unk0, 0);
 
-struct fldTaskOwnerHeapNode_tag
+/// Size 0x20.
+typedef struct fldTaskOwnerHeapNode_tag
 {
-    u8 unk0[24];
-    s64 pOwner;
-};
-SIZE_ASSERT(fldTaskOwnerHeapNode_tag, 32);
-OFFSET_ASSERT(fldTaskOwnerHeapNode_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskOwnerHeapNode_tag, pOwner, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pOwner; ///< 0x18
+} fldTaskOwnerHeapNode;
+SIZE_ASSERT(fldTaskOwnerHeapNode, 32);
+OFFSET_ASSERT(fldTaskOwnerHeapNode, unk0, 0);
+OFFSET_ASSERT(fldTaskOwnerHeapNode, pOwner, 24);
 
-struct gameAllocatorAuxBlock_tag
+/// Size 0x20.
+typedef struct gameAllocatorAuxBlock_tag
 {
-    u8 unk0[16];
-    s64 size;
-    s64 pBuf;
-};
-SIZE_ASSERT(gameAllocatorAuxBlock_tag, 32);
-OFFSET_ASSERT(gameAllocatorAuxBlock_tag, unk0, 0);
-OFFSET_ASSERT(gameAllocatorAuxBlock_tag, size, 16);
-OFFSET_ASSERT(gameAllocatorAuxBlock_tag, pBuf, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 size; ///< 0x10
+    s64 pBuf; ///< 0x18
+} gameAllocatorAuxBlock;
+SIZE_ASSERT(gameAllocatorAuxBlock, 32);
+OFFSET_ASSERT(gameAllocatorAuxBlock, unk0, 0);
+OFFSET_ASSERT(gameAllocatorAuxBlock, size, 16);
+OFFSET_ASSERT(gameAllocatorAuxBlock, pBuf, 24);
 
-struct gameAllocatorAux_tag
+/// Size 0x8.
+typedef struct gameAllocatorAux_tag
 {
-    gameAllocatorAuxBlock_tag *pVtbl;
-};
-SIZE_ASSERT(gameAllocatorAux_tag, 8);
-OFFSET_ASSERT(gameAllocatorAux_tag, pVtbl, 0);
+    gameAllocatorAuxBlock *pVtbl; ///< 0x0
+} gameAllocatorAux;
+SIZE_ASSERT(gameAllocatorAux, 8);
+OFFSET_ASSERT(gameAllocatorAux, pVtbl, 0);
 
-struct gameAllocatorBlock_tag
+/// Size 0x20.
+typedef struct gameAllocatorBlock_tag
 {
-    u8 unk0[16];
-    s64 size;
-    s64 pBuf;
-};
-SIZE_ASSERT(gameAllocatorBlock_tag, 32);
-OFFSET_ASSERT(gameAllocatorBlock_tag, unk0, 0);
-OFFSET_ASSERT(gameAllocatorBlock_tag, size, 16);
-OFFSET_ASSERT(gameAllocatorBlock_tag, pBuf, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 size; ///< 0x10
+    s64 pBuf; ///< 0x18
+} gameAllocatorBlock;
+SIZE_ASSERT(gameAllocatorBlock, 32);
+OFFSET_ASSERT(gameAllocatorBlock, unk0, 0);
+OFFSET_ASSERT(gameAllocatorBlock, size, 16);
+OFFSET_ASSERT(gameAllocatorBlock, pBuf, 24);
 
-struct gameAllocator_tag
+/// Size 0x8.
+typedef struct gameAllocator_tag
 {
-    gameAllocatorBlock_tag *pVtbl;
-};
-SIZE_ASSERT(gameAllocator_tag, 8);
-OFFSET_ASSERT(gameAllocator_tag, pVtbl, 0);
+    gameAllocatorBlock *pVtbl; ///< 0x0
+} gameAllocator;
+SIZE_ASSERT(gameAllocator, 8);
+OFFSET_ASSERT(gameAllocator, pVtbl, 0);
 
-struct gameIconTextureSetCtx_tag
+/// Size 0x80.
+typedef struct gameIconTextureSetCtx_tag
 {
-    u8 unk0[112];
-    s64 pEntries;
-    s64 refCount;
-};
-SIZE_ASSERT(gameIconTextureSetCtx_tag, 128);
-OFFSET_ASSERT(gameIconTextureSetCtx_tag, unk0, 0);
-OFFSET_ASSERT(gameIconTextureSetCtx_tag, pEntries, 112);
-OFFSET_ASSERT(gameIconTextureSetCtx_tag, refCount, 120);
+    u8 unk0[112]; ///< 0x0
+    s64 pEntries; ///< 0x70
+    s64 refCount; ///< 0x78
+} gameIconTextureSetCtx;
+SIZE_ASSERT(gameIconTextureSetCtx, 128);
+OFFSET_ASSERT(gameIconTextureSetCtx, unk0, 0);
+OFFSET_ASSERT(gameIconTextureSetCtx, pEntries, 112);
+OFFSET_ASSERT(gameIconTextureSetCtx, refCount, 120);
 
-struct gamePreviewCtx_tag
+/// Size 0xC0.
+typedef struct gamePreviewCtx_tag
 {
-    u8 unk0[32];
-    s64 pEntryBegin;
-    s64 pEntryEnd;
-    s64 sliceNext;
-    appPreviewRequestEntry_tag *pEntryCur;
-    u8 unk40[16];
-    s64 pIndexTable;
-    s64 unk58;
-    u8 unk60[16];
-    s64 pEntries;
-    s64 entryNum;
-    u8 unk80[8];
-    gameAllocator_tag *pAllocator;
-    s64 pSlots;
-    s64 slotNum;
-    u8 unka0[8];
-    gameAllocatorAux_tag *pAllocatorAux;
-    s64 entryIndex;
-    s64 entryMax;
-};
-SIZE_ASSERT(gamePreviewCtx_tag, 192);
-OFFSET_ASSERT(gamePreviewCtx_tag, unk0, 0);
-OFFSET_ASSERT(gamePreviewCtx_tag, pEntryBegin, 32);
-OFFSET_ASSERT(gamePreviewCtx_tag, pEntryEnd, 40);
-OFFSET_ASSERT(gamePreviewCtx_tag, sliceNext, 48);
-OFFSET_ASSERT(gamePreviewCtx_tag, pEntryCur, 56);
-OFFSET_ASSERT(gamePreviewCtx_tag, unk40, 64);
-OFFSET_ASSERT(gamePreviewCtx_tag, pIndexTable, 80);
-OFFSET_ASSERT(gamePreviewCtx_tag, unk58, 88);
-OFFSET_ASSERT(gamePreviewCtx_tag, unk60, 96);
-OFFSET_ASSERT(gamePreviewCtx_tag, pEntries, 112);
-OFFSET_ASSERT(gamePreviewCtx_tag, entryNum, 120);
-OFFSET_ASSERT(gamePreviewCtx_tag, unk80, 128);
-OFFSET_ASSERT(gamePreviewCtx_tag, pAllocator, 136);
-OFFSET_ASSERT(gamePreviewCtx_tag, pSlots, 144);
-OFFSET_ASSERT(gamePreviewCtx_tag, slotNum, 152);
-OFFSET_ASSERT(gamePreviewCtx_tag, unka0, 160);
-OFFSET_ASSERT(gamePreviewCtx_tag, pAllocatorAux, 168);
-OFFSET_ASSERT(gamePreviewCtx_tag, entryIndex, 176);
-OFFSET_ASSERT(gamePreviewCtx_tag, entryMax, 184);
+    u8 unk0[32]; ///< 0x0
+    s64 pEntryBegin; ///< 0x20
+    s64 pEntryEnd; ///< 0x28
+    s64 sliceNext; ///< 0x30
+    appPreviewRequestEntry *pEntryCur; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 pIndexTable; ///< 0x50
+    s64 unk58; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 pEntries; ///< 0x70
+    s64 entryNum; ///< 0x78
+    u8 unk80[8]; ///< 0x80
+    gameAllocator *pAllocator; ///< 0x88
+    s64 pSlots; ///< 0x90
+    s64 slotNum; ///< 0x98
+    u8 unka0[8]; ///< 0xA0
+    gameAllocatorAux *pAllocatorAux; ///< 0xA8
+    s64 entryIndex; ///< 0xB0
+    s64 entryMax; ///< 0xB8
+} gamePreviewCtx;
+SIZE_ASSERT(gamePreviewCtx, 192);
+OFFSET_ASSERT(gamePreviewCtx, unk0, 0);
+OFFSET_ASSERT(gamePreviewCtx, pEntryBegin, 32);
+OFFSET_ASSERT(gamePreviewCtx, pEntryEnd, 40);
+OFFSET_ASSERT(gamePreviewCtx, sliceNext, 48);
+OFFSET_ASSERT(gamePreviewCtx, pEntryCur, 56);
+OFFSET_ASSERT(gamePreviewCtx, unk40, 64);
+OFFSET_ASSERT(gamePreviewCtx, pIndexTable, 80);
+OFFSET_ASSERT(gamePreviewCtx, unk58, 88);
+OFFSET_ASSERT(gamePreviewCtx, unk60, 96);
+OFFSET_ASSERT(gamePreviewCtx, pEntries, 112);
+OFFSET_ASSERT(gamePreviewCtx, entryNum, 120);
+OFFSET_ASSERT(gamePreviewCtx, unk80, 128);
+OFFSET_ASSERT(gamePreviewCtx, pAllocator, 136);
+OFFSET_ASSERT(gamePreviewCtx, pSlots, 144);
+OFFSET_ASSERT(gamePreviewCtx, slotNum, 152);
+OFFSET_ASSERT(gamePreviewCtx, unka0, 160);
+OFFSET_ASSERT(gamePreviewCtx, pAllocatorAux, 168);
+OFFSET_ASSERT(gamePreviewCtx, entryIndex, 176);
+OFFSET_ASSERT(gamePreviewCtx, entryMax, 184);
 
 #ifdef __cplusplus
-struct gameSubButtonTask
+class gameSubButtonTask
 {
+public:
     // layout unknown: no IDB struct
     ~gameSubButtonTask();
 };
-#else
 #endif
-
-struct gameTaskOwner_fields
-{
-    appTaskOwnerHeap_tag *m_pHeap;
-    u8 m_unk10[32];
-    s64 m_unk30;
-    s64 m_unk38;
-    u8 m_unk40[8];
-    fldTaskOwnerEntryFirst_tag *m_unk48;
-    s64 m_unk50;
-    s64 m_unk58;
-    u8 m_unk60[8];
-    fldTaskOwnerEntrySecond_tag *m_unk68;
-    s64 m_unk70;
-    s64 m_unk78;
-    u8 m_unk80[8];
-    fldTaskOwnerEntryThird_tag *m_unk88;
-    s64 m_unk90;
-    s64 m_unk98;
-    u8 m_unka0[8];
-    fldTaskOwnerEntryFourth_tag *m_unka8;
-};
-SIZE_ASSERT(gameTaskOwner_fields, 168);
-OFFSET_ASSERT(gameTaskOwner_fields, m_pHeap, 0);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk10, 8);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk30, 40);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk38, 48);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk40, 56);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk48, 64);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk50, 72);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk58, 80);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk60, 88);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk68, 96);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk70, 104);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk78, 112);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk80, 120);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk88, 128);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk90, 136);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unk98, 144);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unka0, 152);
-OFFSET_ASSERT(gameTaskOwner_fields, m_unka8, 160);
 
 #ifdef __cplusplus
-struct gameTaskOwner
+/// Size 0xB0.
+class gameTaskOwner
 {
-    gameTaskOwner_fields fields;
-    virtual gfdTask_tag *Destroy();
+public:
+    appTaskOwnerHeap *m_pHeap; ///< 0x8
+    u8 m_unk10[32]; ///< 0x10
+    s64 m_unk30; ///< 0x30
+    s64 m_unk38; ///< 0x38
+    u8 m_unk40[8]; ///< 0x40
+    fldTaskOwnerEntryFirst *m_unk48; ///< 0x48
+    s64 m_unk50; ///< 0x50
+    s64 m_unk58; ///< 0x58
+    u8 m_unk60[8]; ///< 0x60
+    fldTaskOwnerEntrySecond *m_unk68; ///< 0x68
+    s64 m_unk70; ///< 0x70
+    s64 m_unk78; ///< 0x78
+    u8 m_unk80[8]; ///< 0x80
+    fldTaskOwnerEntryThird *m_unk88; ///< 0x88
+    s64 m_unk90; ///< 0x90
+    s64 m_unk98; ///< 0x98
+    u8 m_unka0[8]; ///< 0xA0
+    fldTaskOwnerEntryFourth *m_unka8; ///< 0xA8
+
+    virtual gfdTask *dtor();
+    virtual gfdTask *Destroy();
 };
-#else
-struct gameTaskOwner
-{
-    gameTaskOwner_vtbl *__vftable;
-    gameTaskOwner_fields fields;
-};
-#endif
 SIZE_ASSERT(gameTaskOwner, 176);
-OFFSET_ASSERT(gameTaskOwner, fields, 8);
+OFFSET_ASSERT(gameTaskOwner, m_pHeap, 8);
+OFFSET_ASSERT(gameTaskOwner, m_unk10, 16);
+OFFSET_ASSERT(gameTaskOwner, m_unk30, 48);
+OFFSET_ASSERT(gameTaskOwner, m_unk38, 56);
+OFFSET_ASSERT(gameTaskOwner, m_unk40, 64);
+OFFSET_ASSERT(gameTaskOwner, m_unk48, 72);
+OFFSET_ASSERT(gameTaskOwner, m_unk50, 80);
+OFFSET_ASSERT(gameTaskOwner, m_unk58, 88);
+OFFSET_ASSERT(gameTaskOwner, m_unk60, 96);
+OFFSET_ASSERT(gameTaskOwner, m_unk68, 104);
+OFFSET_ASSERT(gameTaskOwner, m_unk70, 112);
+OFFSET_ASSERT(gameTaskOwner, m_unk78, 120);
+OFFSET_ASSERT(gameTaskOwner, m_unk80, 128);
+OFFSET_ASSERT(gameTaskOwner, m_unk88, 136);
+OFFSET_ASSERT(gameTaskOwner, m_unk90, 144);
+OFFSET_ASSERT(gameTaskOwner, m_unk98, 152);
+OFFSET_ASSERT(gameTaskOwner, m_unka0, 160);
+OFFSET_ASSERT(gameTaskOwner, m_unka8, 168);
+#endif
 
-struct gameTaskOwner_vtbl
+/// Size 0x78.
+typedef struct gfdCollectCtx_tag
 {
-    gfdTask_tag *(*dtor)(void);
-    gfdTask_tag *(*Destroy)(void);
-};
-SIZE_ASSERT(gameTaskOwner_vtbl, 16);
-OFFSET_ASSERT(gameTaskOwner_vtbl, dtor, 0);
-OFFSET_ASSERT(gameTaskOwner_vtbl, Destroy, 8);
+    u8 unk0[112]; ///< 0x0
+    s64 pTarget; ///< 0x70
+} gfdCollectCtx;
+SIZE_ASSERT(gfdCollectCtx, 120);
+OFFSET_ASSERT(gfdCollectCtx, unk0, 0);
+OFFSET_ASSERT(gfdCollectCtx, pTarget, 112);
 
-struct gfdCollectCtx_tag
+/// Size 0x8.
+typedef struct itfPreviewRequest_tag
 {
-    u8 unk0[112];
-    s64 pTarget;
-};
-SIZE_ASSERT(gfdCollectCtx_tag, 120);
-OFFSET_ASSERT(gfdCollectCtx_tag, unk0, 0);
-OFFSET_ASSERT(gfdCollectCtx_tag, pTarget, 112);
-
-struct itfPreviewRequest_tag
-{
-    s32 state;
-    u8 unk4[4];
-};
-SIZE_ASSERT(itfPreviewRequest_tag, 8);
-OFFSET_ASSERT(itfPreviewRequest_tag, state, 0);
-OFFSET_ASSERT(itfPreviewRequest_tag, unk4, 4);
+    s32 state; ///< 0x0
+    u32 slotId; ///< 0x4
+} itfPreviewRequest;
+SIZE_ASSERT(itfPreviewRequest, 8);
+OFFSET_ASSERT(itfPreviewRequest, state, 0);
+OFFSET_ASSERT(itfPreviewRequest, slotId, 4);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldIconTextureSetRequestEnd(fldIconTextureSetEnd_tag *a0);
+void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *a0);
 s64 gameIconPreviewCtxFlushIfValid(s64 a1, s64 a1_);
-s64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx_tag *a0);
+s64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx *a0);
 s64 gameIconPreviewCtxFlushQueue(void *a1);
-void itfPreviewDraw(gamePreviewCtx_tag *a0, s32 *a1);
-void gfdRenderSlotPreview(gamePreviewCtx_tag *a0, itfPreviewRequest_tag *a1);
+void itfPreviewDraw(gamePreviewCtx *a0, s32 *a1);
+void gfdRenderSlotPreview(gamePreviewCtx *a0, itfPreviewRequest *a1);
 s64 itfGetKeyName(s64 a0);
-void gfdCollectModelSlots(gfdCollectCtx_tag *a0, s64 *a1, s32 mode, s32 row);
+void gfdCollectModelSlots(gfdCollectCtx *a0, s64 *a1, s32 mode, s32 row);
 s64 gameIconTextureContextInit(void);
 s64 gfdKeyHelpSlotsInit(void);
 s64 subButtonInfoLoadTaskGet(void);
 void subButtonInfoCreate(void);
 s64 subButtonInfoDestroy(void);
-void subButtonInfoLoadUpdate(sprMainSpriteSet_tag *a0, long double a1);
-s64 subButtonInfoParse(sprMainSpriteSet_tag *a0);
+void subButtonInfoLoadUpdate(sprMainSpriteSet *a0, long double a1);
+s64 subButtonInfoParse(sprMainSpriteSet *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -56,6 +56,7 @@ CriUtfRtvObjTag *criCpkHeaderInfo_LoadTocInfo(s64 a0, s64 a1, s64 a2, void *a3);
 s32 criCpkHeaderInfo_GetItocInfo(CriCpkHeaderInfoTag *a0, CriCpkItocInfoTag *a1, void *a2, void *a3);
 s32 criCpkHeaderInfo_GetGtocInfo(CriCpkHeaderInfoTag *a0, CriCpkGtocInfoTag *a1, void *a2, void *a3, CriCpkTocInfoTag *a4);
 s32 criCpkHeaderInfo_IsSorted(CriCpkHeaderInfoTag *a0);
+s64 criCpkHeaderInfo_GetCpkFlag(s64 a0);
 void criCpkAnalyzer_Initialize(CriCpkAnalyzerTag *a0);
 s64 criCpkAnalyzer_GetHeaderInfoRtE(s64 a0, s64 a1, u8 *a2, void *a3);
 s32 criCpkAnalyzer_GetHeaderInfo(CriCpkAnalyzerTag *a0, CriCpkHeaderInfoTag *a1, void *a2, void *a3);

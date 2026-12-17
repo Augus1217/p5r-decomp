@@ -8,5 +8,5 @@ INCLUDE_ASM(evtSoundPlay); // void evtSoundPlay(int kind, unsigned int index, in
 INCLUDE_ASM(evtSoundStop); // void evtSoundStop(int kind, unsigned int index, int fadeFrames)
 INCLUDE_ASM(evtFileGetSoundPlayer); // __int64 evtFileGetSoundPlayer(__int64 a1)
 INCLUDE_ASM(evtFileSetSoundMute); // void evtFileSetSoundMute(__int64 a1)
-INCLUDE_ASM(evtUpdateAisacFade); // __int64 evtUpdateAisacFade(gfdTask_tag *a1, float a2)
-INCLUDE_ASM(evtFreeWorkDataD); // __int64 evtFreeWorkDataD(gfdTask_tag *)
+INCLUDE_ASM(evtUpdateAisacFade); // __int64 evtUpdateAisacFade(gfdTask *a1, float a2)
+INCLUDE_ASM(evtFreeWorkDataD); // __int64 evtFreeWorkDataD(gfdTask *)

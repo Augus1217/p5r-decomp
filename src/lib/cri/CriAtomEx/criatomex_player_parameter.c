@@ -5,7 +5,7 @@ INCLUDE_ASM(criAtomExPlayerParameter_ApplyToParameter2); // void criAtomExPlayer
 INCLUDE_ASM(criAtomExPlayerParameter_RemoveInvalid); // void *criAtomExPlayerParameter_RemoveInvalid(void *pParam)
 INCLUDE_ASM(criAtomExPlayerParameter_Reset); // void *criAtomExPlayerParameter_Reset(void *pParam)
 INCLUDE_ASM(criAtomExPlayerParameter_FindParameterWithAllocateIfNotFound); // __int64 criAtomExPlayerParameter_FindParameterWithAllocateIfNotFound(void *, int, int)
-INCLUDE_ASM(criAtomExPlayerParameter_SetParameterFloat32);
+INCLUDE_ASM(criAtomExPlayerParameter_SetParameterFloat32); // __int64 criAtomExPlayerParameter_SetParameterFloat32(void *, int, float)
 INCLUDE_ASM(criAtomExPlayerParameter_GetVoicePoolParameter); // __int64 criAtomExPlayerParameter_GetVoicePoolParameter(void *, int, int)
 INCLUDE_ASM(criAtomExPlayerParameter_GetSoundRendererParameter); // __int64 criAtomExPlayerParameter_GetSoundRendererParameter(void *, int, int)
 INCLUDE_ASM(criAtomExPlayerParameter_GetValueById); // __int64 criAtomExPlayerParameter_GetValueById(__int64, unsigned __int16)

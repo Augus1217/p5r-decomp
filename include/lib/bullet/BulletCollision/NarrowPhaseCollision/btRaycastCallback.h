@@ -3,190 +3,180 @@
 #include "types.h"
 #include "forward.h"
 
-struct btTriangleConvexcastCallback
+class btTriangleConvexcastCallback
 {
+public:
     // layout unknown: no IDB struct
-    void processTriangle(btVector3*a0, int a1, int a2);
+    void processTriangle(btVector3 *a0, int a1, int a2);
     ~btTriangleConvexcastCallback();
 };
 
-struct btTriangleRaycastCallback
+/// Size 0x8.
+class btTriangleRaycastCallback
 {
+public:
     virtual ~btTriangleRaycastCallback();
-    static void processTriangle(btVector3*a0, int a1, int a2);
+    virtual void processTriangle(btVector3 *a0, int a1, int a2);
+    virtual void vf3() = 0;
     btTriangleRaycastCallback(btVector3 const&a0, btVector3 const&a1, unsigned int a2);
 };
 SIZE_ASSERT(btTriangleRaycastCallback, 8);
 
-struct btTriangleRaycastCallback_vtbl
+/// Size 0x8.
+class bulletAbstractInterface
 {
-    void(*dtor)(void);
-    u64 *(*dtor_del)(s64, s64, s64);
-    void(*vf2)(f32 *);
-    void(*__cxa_pure_virtual)(void);
-};
-SIZE_ASSERT(btTriangleRaycastCallback_vtbl, 32);
-OFFSET_ASSERT(btTriangleRaycastCallback_vtbl, dtor, 0);
-OFFSET_ASSERT(btTriangleRaycastCallback_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btTriangleRaycastCallback_vtbl, vf2, 16);
-OFFSET_ASSERT(btTriangleRaycastCallback_vtbl, __cxa_pure_virtual, 24);
-
-struct bulletAbstractInterface
-{
-    bulletAbstractInterface(long a0, unsigned long*a1, unsigned long*a2, unsigned long*a3, float a4);
+public:
     virtual ~bulletAbstractInterface();
+    virtual void processTriangle(u32 a0, u32 a1);
+    virtual void vf3() = 0;
+    bulletAbstractInterface(long a0, unsigned long *a1, unsigned long *a2, unsigned long *a3, float a4);
 };
 SIZE_ASSERT(bulletAbstractInterface, 8);
 
-struct bulletAbstractInterface_vtbl
+/// Size 0xD8.
+typedef struct gameBulletPairTable_tag
 {
-    void(*dtor)(void);
-    u64 *(*dtor_del)(s64, s64, s64);
-    void(*vf2)(s64 *, u32, u32);
-    void(*__cxa_pure_virtual)(void);
-};
-SIZE_ASSERT(bulletAbstractInterface_vtbl, 32);
-OFFSET_ASSERT(bulletAbstractInterface_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletAbstractInterface_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletAbstractInterface_vtbl, vf2, 16);
-OFFSET_ASSERT(bulletAbstractInterface_vtbl, __cxa_pure_virtual, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pOwner; ///< 0x8
+    s64 firstKey; ///< 0x10
+    s64 firstValue; ///< 0x18
+    s64 secondKey; ///< 0x20
+    s64 secondValue; ///< 0x28
+    s64 thirdKey; ///< 0x30
+    s64 thirdValue; ///< 0x38
+    s64 fourthKey; ///< 0x40
+    s64 fourthValue; ///< 0x48
+    s64 bFirstKey; ///< 0x50
+    s64 bFirstValue; ///< 0x58
+    s64 bSecondKey; ///< 0x60
+    s64 bSecondValue; ///< 0x68
+    s64 bThirdKey; ///< 0x70
+    s64 bThirdValue; ///< 0x78
+    s64 bFourthKey; ///< 0x80
+    s64 bFourthValue; ///< 0x88
+    s64 cFirstKey; ///< 0x90
+    s64 cFirstValue; ///< 0x98
+    s64 cSecondKey; ///< 0xA0
+    s64 cSecondValue; ///< 0xA8
+    s64 cThirdKey; ///< 0xB0
+    s64 cThirdValue; ///< 0xB8
+    s64 cFourthKey; ///< 0xC0
+    s64 cFourthValue; ///< 0xC8
+    s32 mode; ///< 0xD0
+    f32 margin; ///< 0xD4
+} gameBulletPairTable;
+SIZE_ASSERT(gameBulletPairTable, 216);
+OFFSET_ASSERT(gameBulletPairTable, pVtbl, 0);
+OFFSET_ASSERT(gameBulletPairTable, pOwner, 8);
+OFFSET_ASSERT(gameBulletPairTable, firstKey, 16);
+OFFSET_ASSERT(gameBulletPairTable, firstValue, 24);
+OFFSET_ASSERT(gameBulletPairTable, secondKey, 32);
+OFFSET_ASSERT(gameBulletPairTable, secondValue, 40);
+OFFSET_ASSERT(gameBulletPairTable, thirdKey, 48);
+OFFSET_ASSERT(gameBulletPairTable, thirdValue, 56);
+OFFSET_ASSERT(gameBulletPairTable, fourthKey, 64);
+OFFSET_ASSERT(gameBulletPairTable, fourthValue, 72);
+OFFSET_ASSERT(gameBulletPairTable, bFirstKey, 80);
+OFFSET_ASSERT(gameBulletPairTable, bFirstValue, 88);
+OFFSET_ASSERT(gameBulletPairTable, bSecondKey, 96);
+OFFSET_ASSERT(gameBulletPairTable, bSecondValue, 104);
+OFFSET_ASSERT(gameBulletPairTable, bThirdKey, 112);
+OFFSET_ASSERT(gameBulletPairTable, bThirdValue, 120);
+OFFSET_ASSERT(gameBulletPairTable, bFourthKey, 128);
+OFFSET_ASSERT(gameBulletPairTable, bFourthValue, 136);
+OFFSET_ASSERT(gameBulletPairTable, cFirstKey, 144);
+OFFSET_ASSERT(gameBulletPairTable, cFirstValue, 152);
+OFFSET_ASSERT(gameBulletPairTable, cSecondKey, 160);
+OFFSET_ASSERT(gameBulletPairTable, cSecondValue, 168);
+OFFSET_ASSERT(gameBulletPairTable, cThirdKey, 176);
+OFFSET_ASSERT(gameBulletPairTable, cThirdValue, 184);
+OFFSET_ASSERT(gameBulletPairTable, cFourthKey, 192);
+OFFSET_ASSERT(gameBulletPairTable, cFourthValue, 200);
+OFFSET_ASSERT(gameBulletPairTable, mode, 208);
+OFFSET_ASSERT(gameBulletPairTable, margin, 212);
 
-struct gameBulletPairTable_tag
+/// Size 0xD8.
+typedef struct gameConvexCastState_tag
 {
-    s64 pVtbl;
-    s64 pOwner;
-    s64 firstKey;
-    s64 firstValue;
-    s64 secondKey;
-    s64 secondValue;
-    s64 thirdKey;
-    s64 thirdValue;
-    s64 fourthKey;
-    s64 fourthValue;
-    s64 bFirstKey;
-    s64 bFirstValue;
-    s64 bSecondKey;
-    s64 bSecondValue;
-    s64 bThirdKey;
-    s64 bThirdValue;
-    s64 bFourthKey;
-    s64 bFourthValue;
-    s64 cFirstKey;
-    s64 cFirstValue;
-    s64 cSecondKey;
-    s64 cSecondValue;
-    s64 cThirdKey;
-    s64 cThirdValue;
-    s64 cFourthKey;
-    s64 cFourthValue;
-    s32 mode;
-    f32 margin;
-};
-SIZE_ASSERT(gameBulletPairTable_tag, 216);
-OFFSET_ASSERT(gameBulletPairTable_tag, pVtbl, 0);
-OFFSET_ASSERT(gameBulletPairTable_tag, pOwner, 8);
-OFFSET_ASSERT(gameBulletPairTable_tag, firstKey, 16);
-OFFSET_ASSERT(gameBulletPairTable_tag, firstValue, 24);
-OFFSET_ASSERT(gameBulletPairTable_tag, secondKey, 32);
-OFFSET_ASSERT(gameBulletPairTable_tag, secondValue, 40);
-OFFSET_ASSERT(gameBulletPairTable_tag, thirdKey, 48);
-OFFSET_ASSERT(gameBulletPairTable_tag, thirdValue, 56);
-OFFSET_ASSERT(gameBulletPairTable_tag, fourthKey, 64);
-OFFSET_ASSERT(gameBulletPairTable_tag, fourthValue, 72);
-OFFSET_ASSERT(gameBulletPairTable_tag, bFirstKey, 80);
-OFFSET_ASSERT(gameBulletPairTable_tag, bFirstValue, 88);
-OFFSET_ASSERT(gameBulletPairTable_tag, bSecondKey, 96);
-OFFSET_ASSERT(gameBulletPairTable_tag, bSecondValue, 104);
-OFFSET_ASSERT(gameBulletPairTable_tag, bThirdKey, 112);
-OFFSET_ASSERT(gameBulletPairTable_tag, bThirdValue, 120);
-OFFSET_ASSERT(gameBulletPairTable_tag, bFourthKey, 128);
-OFFSET_ASSERT(gameBulletPairTable_tag, bFourthValue, 136);
-OFFSET_ASSERT(gameBulletPairTable_tag, cFirstKey, 144);
-OFFSET_ASSERT(gameBulletPairTable_tag, cFirstValue, 152);
-OFFSET_ASSERT(gameBulletPairTable_tag, cSecondKey, 160);
-OFFSET_ASSERT(gameBulletPairTable_tag, cSecondValue, 168);
-OFFSET_ASSERT(gameBulletPairTable_tag, cThirdKey, 176);
-OFFSET_ASSERT(gameBulletPairTable_tag, cThirdValue, 184);
-OFFSET_ASSERT(gameBulletPairTable_tag, cFourthKey, 192);
-OFFSET_ASSERT(gameBulletPairTable_tag, cFourthValue, 200);
-OFFSET_ASSERT(gameBulletPairTable_tag, mode, 208);
-OFFSET_ASSERT(gameBulletPairTable_tag, margin, 212);
+    s64 pVtbl; ///< 0x0
+    s64 pShape; ///< 0x8
+    u8 unk10[192]; ///< 0x10
+    f32 maxDist; ///< 0xD0
+    f32 margin; ///< 0xD4
+} gameConvexCastState;
+SIZE_ASSERT(gameConvexCastState, 216);
+OFFSET_ASSERT(gameConvexCastState, pVtbl, 0);
+OFFSET_ASSERT(gameConvexCastState, pShape, 8);
+OFFSET_ASSERT(gameConvexCastState, unk10, 16);
+OFFSET_ASSERT(gameConvexCastState, maxDist, 208);
+OFFSET_ASSERT(gameConvexCastState, margin, 212);
 
-struct gameConvexCastState_tag
+/// Size 0x10.
+typedef struct gameRaycastEnd_tag
 {
-    s64 pVtbl;
-    s64 pShape;
-    u8 unk10[192];
-    f32 maxDist;
-    f32 margin;
-};
-SIZE_ASSERT(gameConvexCastState_tag, 216);
-OFFSET_ASSERT(gameConvexCastState_tag, pVtbl, 0);
-OFFSET_ASSERT(gameConvexCastState_tag, pShape, 8);
-OFFSET_ASSERT(gameConvexCastState_tag, unk10, 16);
-OFFSET_ASSERT(gameConvexCastState_tag, maxDist, 208);
-OFFSET_ASSERT(gameConvexCastState_tag, margin, 212);
+    u8 unk0[4]; ///< 0x0
+    f32 dist; ///< 0x4
+    s64 pos; ///< 0x8
+} gameRaycastEnd;
+SIZE_ASSERT(gameRaycastEnd, 16);
+OFFSET_ASSERT(gameRaycastEnd, unk0, 0);
+OFFSET_ASSERT(gameRaycastEnd, dist, 4);
+OFFSET_ASSERT(gameRaycastEnd, pos, 8);
 
-struct gameRaycastEnd_tag
+/// Size 0x10.
+typedef struct gameRaycastStart_tag
 {
-    u8 unk0[8];
-    s64 pos;
-};
-SIZE_ASSERT(gameRaycastEnd_tag, 16);
-OFFSET_ASSERT(gameRaycastEnd_tag, unk0, 0);
-OFFSET_ASSERT(gameRaycastEnd_tag, pos, 8);
+    s64 pMesh; ///< 0x0
+    s64 pos; ///< 0x8
+} gameRaycastStart;
+SIZE_ASSERT(gameRaycastStart, 16);
+OFFSET_ASSERT(gameRaycastStart, pMesh, 0);
+OFFSET_ASSERT(gameRaycastStart, pos, 8);
 
-struct gameRaycastStart_tag
+/// Size 0x30.
+typedef struct gameSweepState_tag
 {
-    u8 unk0[8];
-    s64 pos;
-};
-SIZE_ASSERT(gameRaycastStart_tag, 16);
-OFFSET_ASSERT(gameRaycastStart_tag, unk0, 0);
-OFFSET_ASSERT(gameRaycastStart_tag, pos, 8);
+    s64 pVtbl; ///< 0x0
+    f32 startX; ///< 0x8
+    f32 startY; ///< 0xC
+    f32 startZ; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 endX; ///< 0x18
+    f32 endY; ///< 0x1C
+    f32 endZ; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 flags; ///< 0x28
+    f32 hitTime; ///< 0x2C
+} gameSweepState;
+SIZE_ASSERT(gameSweepState, 48);
+OFFSET_ASSERT(gameSweepState, pVtbl, 0);
+OFFSET_ASSERT(gameSweepState, startX, 8);
+OFFSET_ASSERT(gameSweepState, startY, 12);
+OFFSET_ASSERT(gameSweepState, startZ, 16);
+OFFSET_ASSERT(gameSweepState, unk14, 20);
+OFFSET_ASSERT(gameSweepState, endX, 24);
+OFFSET_ASSERT(gameSweepState, endY, 28);
+OFFSET_ASSERT(gameSweepState, endZ, 32);
+OFFSET_ASSERT(gameSweepState, unk24, 36);
+OFFSET_ASSERT(gameSweepState, flags, 40);
+OFFSET_ASSERT(gameSweepState, hitTime, 44);
 
-struct gameSweepState_tag
+/// Size 0x30.
+typedef struct needleResourceArena_tag
 {
-    s64 pVtbl;
-    f32 startX;
-    f32 startY;
-    f32 startZ;
-    u8 unk14[4];
-    f32 endX;
-    f32 endY;
-    f32 endZ;
-    u8 unk24[4];
-    s32 flags;
-    f32 hitTime;
-};
-SIZE_ASSERT(gameSweepState_tag, 48);
-OFFSET_ASSERT(gameSweepState_tag, pVtbl, 0);
-OFFSET_ASSERT(gameSweepState_tag, startX, 8);
-OFFSET_ASSERT(gameSweepState_tag, startY, 12);
-OFFSET_ASSERT(gameSweepState_tag, startZ, 16);
-OFFSET_ASSERT(gameSweepState_tag, unk14, 20);
-OFFSET_ASSERT(gameSweepState_tag, endX, 24);
-OFFSET_ASSERT(gameSweepState_tag, endY, 28);
-OFFSET_ASSERT(gameSweepState_tag, endZ, 32);
-OFFSET_ASSERT(gameSweepState_tag, unk24, 36);
-OFFSET_ASSERT(gameSweepState_tag, flags, 40);
-OFFSET_ASSERT(gameSweepState_tag, hitTime, 44);
-
-struct needleResourceArena_tag
-{
-    s64 pVtable;
-    s64 pMesh;
-    s64 pCallback;
-    s64 pUserData;
-    s64 maxDist;
-    s32 mask;
-    s32 scale;
-};
-SIZE_ASSERT(needleResourceArena_tag, 48);
-OFFSET_ASSERT(needleResourceArena_tag, pVtable, 0);
-OFFSET_ASSERT(needleResourceArena_tag, pMesh, 8);
-OFFSET_ASSERT(needleResourceArena_tag, pCallback, 16);
-OFFSET_ASSERT(needleResourceArena_tag, pUserData, 24);
-OFFSET_ASSERT(needleResourceArena_tag, maxDist, 32);
-OFFSET_ASSERT(needleResourceArena_tag, mask, 40);
-OFFSET_ASSERT(needleResourceArena_tag, scale, 44);
+    s64 pVtable; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 pCallback; ///< 0x10
+    s64 pUserData; ///< 0x18
+    s64 maxDist; ///< 0x20
+    s32 mask; ///< 0x28
+    s32 scale; ///< 0x2C
+} needleResourceArena;
+SIZE_ASSERT(needleResourceArena, 48);
+OFFSET_ASSERT(needleResourceArena, pVtable, 0);
+OFFSET_ASSERT(needleResourceArena, pMesh, 8);
+OFFSET_ASSERT(needleResourceArena, pCallback, 16);
+OFFSET_ASSERT(needleResourceArena, pUserData, 24);
+OFFSET_ASSERT(needleResourceArena, maxDist, 32);
+OFFSET_ASSERT(needleResourceArena, mask, 40);
+OFFSET_ASSERT(needleResourceArena, scale, 44);

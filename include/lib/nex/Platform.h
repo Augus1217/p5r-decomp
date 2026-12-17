@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Platform
+class Platform
 {
+public:
     // layout unknown: no IDB struct
     u64 Sleep(unsigned int a0);
     s64 GetRandomNumber(unsigned int a0);

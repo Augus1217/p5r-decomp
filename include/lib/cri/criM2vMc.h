@@ -15,7 +15,7 @@ s64 criM2vMc_BiAvgHorzChroma(u8 *src, u8 *dst, s64 unused, s32 stride, s32 rows)
 s64 criM2vMc_BiAvgVertChroma(u8 *src, u8 *dst, s32 srcStride, s32 stride, s32 rows);
 s64 criMpvMc_BiAvgEdge8(u8 *src, u8 *dst, s64 unused, s32 stride, s32 rows);
 s64 criM2vMc_BiAvgDiagChroma(u8 *src, u8 *dst, s32 srcStride, s32 stride, s32 rows);
-s64 cri_1282F00(u8 *src, u8 *dst, s64 unused, s32 stride, s32 rows);
+s64 criMv_averageRows(u8 *src, u8 *dst, s64 unused, s32 stride, s32 rows);
 s64 criM2vMc_BiAvgVert(u8 *src, u8 *dst, s32 srcStride, s32 stride, s32 rows);
 s64 criM2vMc_BiAvgHorz(u8 *src, u8 *dst, s64 unused, s32 stride, s32 rows);
 s64 criM2vMc_BiAvgDiag(u8 *src, u8 *dst, s32 srcStride, s32 stride, s32 rows);

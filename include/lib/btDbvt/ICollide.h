@@ -3,9 +3,10 @@
 #include "types.h"
 #include "forward.h"
 
-struct gameCallbackOwner_tag
+/// Size 0x8.
+typedef struct gameCallbackOwner_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(gameCallbackOwner_tag, 8);
-OFFSET_ASSERT(gameCallbackOwner_tag, pVtbl, 0);
+    s64 pVtbl; ///< 0x0
+} gameCallbackOwner;
+SIZE_ASSERT(gameCallbackOwner, 8);
+OFFSET_ASSERT(gameCallbackOwner, pVtbl, 0);

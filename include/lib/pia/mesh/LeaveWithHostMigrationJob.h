@@ -4,51 +4,54 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct LeaveWithHostMigrationJob
+/// Size 0x98.
+class LeaveWithHostMigrationJob
 {
-    s64 m_unk0;
-    u8 m_unk8[40];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[16];
-    s64 m_unk58;
-    s64 m_unk60;
-    u8 m_unk68[5];
-    u8 m_unk6d;
-    u8 m_unk6e[32];
-    u8 m_unk8e;
-    u8 m_unk8f[1];
-    s32 m_unk90;
-    u8 m_unk94[4];
-    ~LeaveWithHostMigrationJob();
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
-    void ResetCleanupStatus();
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
+    s64 m_pSession; ///< 0x30
+    s64 m_pPeer; ///< 0x38
+    s64 m_pJobName; ///< 0x40
+    u8 m_unk48[16]; ///< 0x48
+    s64 m_pAsyncContext; ///< 0x58
+    s64 m_timeoutTick; ///< 0x60
+    u8 m_unk68[5]; ///< 0x68
+    u8 m_isHost; ///< 0x6D
+    u8 m_unk6e[32]; ///< 0x6E
+    u8 m_isMigrating; ///< 0x8E
+    u8 m_unk8f[1]; ///< 0x8F
+    s32 m_stationId; ///< 0x90
+    u8 m_unk94[4]; ///< 0x94
+
     static s64 HandleNexError(unsigned long a0, long a1);
     s64 Delete();
     static s64 FindNewHostStation();
+    ~LeaveWithHostMigrationJob();
     s64 WaitHostMigrationProcess();
     s64 SendStartMultiMigrationMessage();
     s64 SendStartMigrationMessage();
     s64 CleanupMesh();
     s64 WaitMigrationResponse();
     s64 WaitDisconnectStations();
+    void ResetCleanupStatus();
     s64 Cleanup();
+    void Trace(nn::pia::common::TraceFlag const&a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, 152);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk6d, 109);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk6e, 110);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk8e, 142);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk8f, 143);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk90, 144);
-OFFSET_ASSERT(nn_pia_mesh_LeaveWithHostMigrationJob, m_unk94, 148);
+SIZE_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, 152);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pSession, 48);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pPeer, 56);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pJobName, 64);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_pAsyncContext, 88);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_timeoutTick, 96);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk68, 104);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_isHost, 109);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk6e, 110);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_isMigrating, 142);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk8f, 143);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_stationId, 144);
+OFFSET_ASSERT(nn::pia::mesh::LeaveWithHostMigrationJob, m_unk94, 148);

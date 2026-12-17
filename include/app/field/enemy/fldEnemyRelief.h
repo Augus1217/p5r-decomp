@@ -3,23 +3,32 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldFlagQueryCtx_tag
+/// Size 0x670.
+typedef struct fldFlagQueryCtx_tag
 {
-    u8 unk0[1640];
-    s64 pFlagInfo;
-};
-SIZE_ASSERT(fldFlagQueryCtx_tag, 1648);
-OFFSET_ASSERT(fldFlagQueryCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagQueryCtx_tag, pFlagInfo, 1640);
+    u8 unk0[1640]; ///< 0x0
+    s64 pFlagInfo; ///< 0x668
+} fldFlagQueryCtx;
+SIZE_ASSERT(fldFlagQueryCtx, 1648);
+OFFSET_ASSERT(fldFlagQueryCtx, unk0, 0);
+OFFSET_ASSERT(fldFlagQueryCtx, pFlagInfo, 1640);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldEnemyReliefTerm(fldEmyInfo_tag *pEmyInfo);
-s64 fldFlagGet(fldFlagQueryCtx_tag *a0);
-s64 fldEnemyCheckLeaveMode(fldEmyBaseStateUnit_tag *a1);
-bool fldEmyOtherCheckSearchFsmState(fldEmyBaseStateUnit_tag *a1);
-s64 fldEnemyReliefCheckEncountHit(fldUnit_tag *a1);
+void fldEnemyReliefTerm(fldEmyInfo_t *pEmyInfo);
+s64 fldFlagGet(fldFlagQueryCtx *a0);
+#ifdef __cplusplus
+s64 fldEnemyCheckLeaveMode(fldEmyBaseStateUnit *a1);
+#else
+s64 fldEnemyCheckLeaveMode(void *a1);
+#endif
+#ifdef __cplusplus
+bool fldEmyOtherCheckSearchFsmState(fldEmyBaseStateUnit *a1);
+#else
+bool fldEmyOtherCheckSearchFsmState(void *a1);
+#endif
+s64 fldEnemyReliefCheckEncountHit(fldUnit_t *a1);
 #ifdef __cplusplus
 }
 #endif

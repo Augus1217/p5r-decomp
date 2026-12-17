@@ -3,62 +3,80 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfSparkWork_tag
+/// Size 0x28.
+typedef struct itfSparkWork_tag
 {
-    s32 index;
-    u8 unk4[36];
-};
-SIZE_ASSERT(itfSparkWork_tag, 40);
-OFFSET_ASSERT(itfSparkWork_tag, index, 0);
-OFFSET_ASSERT(itfSparkWork_tag, unk4, 4);
+    s32 index; ///< 0x0
+    f32 elapsedTime; ///< 0x4
+    f32 angle; ///< 0x8
+    f32 scale; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 blendFrom; ///< 0x14
+    f32 blendCur; ///< 0x18
+    f32 lastVal; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    f32 speed; ///< 0x24
+} itfSparkWork;
+SIZE_ASSERT(itfSparkWork, 40);
+OFFSET_ASSERT(itfSparkWork, index, 0);
+OFFSET_ASSERT(itfSparkWork, elapsedTime, 4);
+OFFSET_ASSERT(itfSparkWork, angle, 8);
+OFFSET_ASSERT(itfSparkWork, scale, 12);
+OFFSET_ASSERT(itfSparkWork, unk10, 16);
+OFFSET_ASSERT(itfSparkWork, blendFrom, 20);
+OFFSET_ASSERT(itfSparkWork, blendCur, 24);
+OFFSET_ASSERT(itfSparkWork, lastVal, 28);
+OFFSET_ASSERT(itfSparkWork, unk20, 32);
+OFFSET_ASSERT(itfSparkWork, speed, 36);
 
-struct itfTweenWork_tag
+/// Size 0x25C.
+typedef struct itfTweenWork_tag
 {
-    s32 state;
-    s32 valueX;
-    s32 valueY;
-    f32 posX;
-    f32 posY;
-    s32 targetX;
-    s32 targetY;
-    u8 unk1c[20];
-    f32 progress;
-    f32 elapsed;
-    f32 duration;
-    u8 unk3c[542];
-    u8 pad_25a[2];
-};
-SIZE_ASSERT(itfTweenWork_tag, 604);
-OFFSET_ASSERT(itfTweenWork_tag, state, 0);
-OFFSET_ASSERT(itfTweenWork_tag, valueX, 4);
-OFFSET_ASSERT(itfTweenWork_tag, valueY, 8);
-OFFSET_ASSERT(itfTweenWork_tag, posX, 12);
-OFFSET_ASSERT(itfTweenWork_tag, posY, 16);
-OFFSET_ASSERT(itfTweenWork_tag, targetX, 20);
-OFFSET_ASSERT(itfTweenWork_tag, targetY, 24);
-OFFSET_ASSERT(itfTweenWork_tag, unk1c, 28);
-OFFSET_ASSERT(itfTweenWork_tag, progress, 48);
-OFFSET_ASSERT(itfTweenWork_tag, elapsed, 52);
-OFFSET_ASSERT(itfTweenWork_tag, duration, 56);
-OFFSET_ASSERT(itfTweenWork_tag, unk3c, 60);
+    s32 state; ///< 0x0
+    s32 valueX; ///< 0x4
+    s32 valueY; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    s32 targetX; ///< 0x14
+    s32 targetY; ///< 0x18
+    u8 unk1c[20]; ///< 0x1C
+    f32 progress; ///< 0x30
+    f32 elapsed; ///< 0x34
+    f32 duration; ///< 0x38
+    u8 unk3c[542]; ///< 0x3C
+    u8 pad_25a[2]; ///< 0x25A
+} itfTweenWork;
+SIZE_ASSERT(itfTweenWork, 604);
+OFFSET_ASSERT(itfTweenWork, state, 0);
+OFFSET_ASSERT(itfTweenWork, valueX, 4);
+OFFSET_ASSERT(itfTweenWork, valueY, 8);
+OFFSET_ASSERT(itfTweenWork, posX, 12);
+OFFSET_ASSERT(itfTweenWork, posY, 16);
+OFFSET_ASSERT(itfTweenWork, targetX, 20);
+OFFSET_ASSERT(itfTweenWork, targetY, 24);
+OFFSET_ASSERT(itfTweenWork, unk1c, 28);
+OFFSET_ASSERT(itfTweenWork, progress, 48);
+OFFSET_ASSERT(itfTweenWork, elapsed, 52);
+OFFSET_ASSERT(itfTweenWork, duration, 56);
+OFFSET_ASSERT(itfTweenWork, unk3c, 60);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void itfMsgSetFontAngleLayout(s32 a0);
-f32 itfTweenUpdate(itfTweenWork_tag *a0);
+f32 itfTweenUpdate(itfTweenWork *a0);
 void itfMsgSystemFontLayout(s32 a0);
-s64 itfSparkUpdate(itfSparkWork_tag *a0, f32 a1);
+s64 itfSparkUpdate(itfSparkWork *a0, f32 a1);
 s64 itfMsgWindowUpdate(s64 id);
-u32 *itfMsgStyleSetAlt(s32 a0, itfMsgStyle_tag *a1);
+u32 *itfMsgStyleSetAlt(s32 a0, itfMsgStyle *a1);
 s64 itfMsgRepeatScaleSet(s64 flags);
 void itfWaitAnimShow(s64 a0);
 void itfWaitAnimHide(void);
 void itfMsgSelectReset(s64 a0);
-void shdPrimSprite2DOT(gfdRGBA_tag *pRGBA, gfdRect_tag *pRect, gfdRect_tag *pUV, f32 z, gfdTexture_tag *pTexture, char state_on, shdOt_tag *pOt);
+void shdPrimSprite2DOT(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on, shdOt_t *pOt);
 s64 itfMsgDestroy(void);
-s64 itfMsgPictureLoad(gfdTask_tag *a0);
-void itfTaskFreeTexture(gfdTask_tag *a0);
+s64 itfMsgPictureLoad(gfdTask *a0);
+void itfTaskFreeTexture(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

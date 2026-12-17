@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct CryptoSecurePseudoRandomGenerator
+class CryptoSecurePseudoRandomGenerator
 {
+public:
     // layout unknown: no IDB struct
     ~CryptoSecurePseudoRandomGenerator();
     s64 GenerateId();

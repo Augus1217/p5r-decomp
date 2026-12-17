@@ -3,205 +3,181 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceSaveLoadMessage_tag
+/// Size 0x88.
+typedef struct appDeviceSaveLoadMessage_tag
 {
-    u8 unk0[100];
-    s32 msgType;
-    u8 unk68[16];
-    s64 pPakFile;
-    u8 slot;
-    u8 unk81[7];
-};
-SIZE_ASSERT(appDeviceSaveLoadMessage_tag, 136);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, unk0, 0);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, msgType, 100);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, unk68, 104);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, pPakFile, 120);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, slot, 128);
-OFFSET_ASSERT(appDeviceSaveLoadMessage_tag, unk81, 129);
+    u8 unk0[100]; ///< 0x0
+    s32 msgType; ///< 0x64
+    u8 unk68[16]; ///< 0x68
+    s64 pPakFile; ///< 0x78
+    u8 slot; ///< 0x80
+    u8 unk81[7]; ///< 0x81
+} appDeviceSaveLoadMessage;
+SIZE_ASSERT(appDeviceSaveLoadMessage, 136);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, unk0, 0);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, msgType, 100);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, unk68, 104);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, pPakFile, 120);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, slot, 128);
+OFFSET_ASSERT(appDeviceSaveLoadMessage, unk81, 129);
 
-struct appDeviceSaveLoadTaskEvent_tag
+/// Size 0x4.
+typedef struct appDeviceSaveLoadTaskEvent_tag
 {
-    s32 type;
-};
-SIZE_ASSERT(appDeviceSaveLoadTaskEvent_tag, 4);
-OFFSET_ASSERT(appDeviceSaveLoadTaskEvent_tag, type, 0);
+    s32 type; ///< 0x0
+} appDeviceSaveLoadTaskEvent;
+SIZE_ASSERT(appDeviceSaveLoadTaskEvent, 4);
+OFFSET_ASSERT(appDeviceSaveLoadTaskEvent, type, 0);
 
 #ifdef __cplusplus
-struct appSaveDataWrite
+/// Size 0x8.
+class appSaveDataWrite
 {
+public:
     virtual ~appSaveDataWrite();
     virtual s64 Update();
 };
-#else
-struct appSaveDataWrite
-{
-    appSaveDataWrite_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(appSaveDataWrite, 8);
+#endif
 
-struct appSaveDataWrite_vtbl
+/// Size 0x4.
+typedef struct fldSaveMessageEvent_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Update)(void);
-};
-SIZE_ASSERT(appSaveDataWrite_vtbl, 24);
-OFFSET_ASSERT(appSaveDataWrite_vtbl, dtor, 0);
-OFFSET_ASSERT(appSaveDataWrite_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appSaveDataWrite_vtbl, Update, 16);
+    s32 eventId; ///< 0x0
+} fldSaveMessageEvent;
+SIZE_ASSERT(fldSaveMessageEvent, 4);
+OFFSET_ASSERT(fldSaveMessageEvent, eventId, 0);
 
-struct fldSaveMessageEvent_tag
+/// Size 0x4.
+typedef struct fldSaveMessageModeEvent_tag
 {
-    s32 eventId;
-};
-SIZE_ASSERT(fldSaveMessageEvent_tag, 4);
-OFFSET_ASSERT(fldSaveMessageEvent_tag, eventId, 0);
+    s32 eventId; ///< 0x0
+} fldSaveMessageModeEvent;
+SIZE_ASSERT(fldSaveMessageModeEvent, 4);
+OFFSET_ASSERT(fldSaveMessageModeEvent, eventId, 0);
 
-struct fldSaveMessageModeEvent_tag
+/// Size 0x88.
+typedef struct fldSaveMessageModeTask_tag
 {
-    s32 eventId;
-};
-SIZE_ASSERT(fldSaveMessageModeEvent_tag, 4);
-OFFSET_ASSERT(fldSaveMessageModeEvent_tag, eventId, 0);
+    u8 unk0[16]; ///< 0x0
+    u8 flags; ///< 0x10
+    u8 unk11[79]; ///< 0x11
+    s32 mode; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+    s32 waitFlag; ///< 0x68
+    u8 unk6c[12]; ///< 0x6C
+    s64 pPakFile; ///< 0x78
+    u8 messageSetId; ///< 0x80
+    u8 unk81[3]; ///< 0x81
+    s32 resultCode; ///< 0x84
+} fldSaveMessageModeTask;
+SIZE_ASSERT(fldSaveMessageModeTask, 136);
+OFFSET_ASSERT(fldSaveMessageModeTask, unk0, 0);
+OFFSET_ASSERT(fldSaveMessageModeTask, flags, 16);
+OFFSET_ASSERT(fldSaveMessageModeTask, unk11, 17);
+OFFSET_ASSERT(fldSaveMessageModeTask, mode, 96);
+OFFSET_ASSERT(fldSaveMessageModeTask, unk64, 100);
+OFFSET_ASSERT(fldSaveMessageModeTask, waitFlag, 104);
+OFFSET_ASSERT(fldSaveMessageModeTask, unk6c, 108);
+OFFSET_ASSERT(fldSaveMessageModeTask, pPakFile, 120);
+OFFSET_ASSERT(fldSaveMessageModeTask, messageSetId, 128);
+OFFSET_ASSERT(fldSaveMessageModeTask, unk81, 129);
+OFFSET_ASSERT(fldSaveMessageModeTask, resultCode, 132);
 
-struct fldSaveMessageModeTask_tag
+/// Size 0x88.
+typedef struct fldSaveMessageRetryTask_tag
 {
-    u8 unk0[16];
-    u8 flags;
-    u8 unk11[79];
-    s32 mode;
-    u8 unk64[4];
-    s32 waitFlag;
-    u8 unk6c[12];
-    s64 pPakFile;
-    u8 messageSetId;
-    u8 unk81[3];
-    s32 resultCode;
-};
-SIZE_ASSERT(fldSaveMessageModeTask_tag, 136);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, unk0, 0);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, flags, 16);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, unk11, 17);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, mode, 96);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, unk64, 100);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, waitFlag, 104);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, unk6c, 108);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, pPakFile, 120);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, messageSetId, 128);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, unk81, 129);
-OFFSET_ASSERT(fldSaveMessageModeTask_tag, resultCode, 132);
+    u8 unk0[16]; ///< 0x0
+    u8 flags; ///< 0x10
+    u8 unk11[87]; ///< 0x11
+    s32 waitFlag; ///< 0x68
+    u8 unk6c[12]; ///< 0x6C
+    s64 pPakFile; ///< 0x78
+    u8 messageSetId; ///< 0x80
+    u8 unk81[3]; ///< 0x81
+    s32 retryCount; ///< 0x84
+} fldSaveMessageRetryTask;
+SIZE_ASSERT(fldSaveMessageRetryTask, 136);
+OFFSET_ASSERT(fldSaveMessageRetryTask, unk0, 0);
+OFFSET_ASSERT(fldSaveMessageRetryTask, flags, 16);
+OFFSET_ASSERT(fldSaveMessageRetryTask, unk11, 17);
+OFFSET_ASSERT(fldSaveMessageRetryTask, waitFlag, 104);
+OFFSET_ASSERT(fldSaveMessageRetryTask, unk6c, 108);
+OFFSET_ASSERT(fldSaveMessageRetryTask, pPakFile, 120);
+OFFSET_ASSERT(fldSaveMessageRetryTask, messageSetId, 128);
+OFFSET_ASSERT(fldSaveMessageRetryTask, unk81, 129);
+OFFSET_ASSERT(fldSaveMessageRetryTask, retryCount, 132);
 
-struct fldSaveMessageRetryTask_tag
+/// Size 0x4.
+typedef struct fldSaveMessageSimpleEvent_tag
 {
-    u8 unk0[16];
-    u8 flags;
-    u8 unk11[87];
-    s32 waitFlag;
-    u8 unk6c[12];
-    s64 pPakFile;
-    u8 messageSetId;
-    u8 unk81[3];
-    s32 retryCount;
-};
-SIZE_ASSERT(fldSaveMessageRetryTask_tag, 136);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, unk0, 0);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, flags, 16);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, unk11, 17);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, waitFlag, 104);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, unk6c, 108);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, pPakFile, 120);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, messageSetId, 128);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, unk81, 129);
-OFFSET_ASSERT(fldSaveMessageRetryTask_tag, retryCount, 132);
-
-struct fldSaveMessageSimpleEvent_tag
-{
-    s32 eventId;
-};
-SIZE_ASSERT(fldSaveMessageSimpleEvent_tag, 4);
-OFFSET_ASSERT(fldSaveMessageSimpleEvent_tag, eventId, 0);
+    s32 eventId; ///< 0x0
+} fldSaveMessageSimpleEvent;
+SIZE_ASSERT(fldSaveMessageSimpleEvent, 4);
+OFFSET_ASSERT(fldSaveMessageSimpleEvent, eventId, 0);
 
 #ifdef __cplusplus
-struct gameRainTextureSaveLoad
+/// Size 0x8.
+class gameRainTextureSaveLoad
 {
+public:
     virtual ~gameRainTextureSaveLoad();
     virtual s64 Start(int a0, int a1, int a2, long a3);
     virtual s64 Update();
     virtual s64 IsDone();
-    gameRainTextureSaveLoad(fldSubArg_tag*a0);
+    gameRainTextureSaveLoad(fldSubArg *a0);
 };
-#else
-struct gameRainTextureSaveLoad
-{
-    gameRainTextureSaveLoad_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameRainTextureSaveLoad, 8);
+#endif
 
-struct gameRainTextureSaveLoad_vtbl
+/// Size 0x88.
+typedef struct itfFileSizeTask_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Start)(s32, s32, s32, s64);
-    s64(*Update)(void);
-    s64(*IsDone)(void);
-};
-SIZE_ASSERT(gameRainTextureSaveLoad_vtbl, 40);
-OFFSET_ASSERT(gameRainTextureSaveLoad_vtbl, dtor, 0);
-OFFSET_ASSERT(gameRainTextureSaveLoad_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameRainTextureSaveLoad_vtbl, Start, 16);
-OFFSET_ASSERT(gameRainTextureSaveLoad_vtbl, Update, 24);
-OFFSET_ASSERT(gameRainTextureSaveLoad_vtbl, IsDone, 32);
-
-struct itfFileSizeTask_tag
-{
-    u8 unk0[24];
-    s64 unk18;
-    s64 unk20;
-    s64 unk28;
-    u8 unk30;
-    u8 unk31[7];
-    s64 unk38;
-    s64 unk40;
-    s64 unk48;
-    u8 unk50;
-    u8 unk51[7];
-    u8 unk58;
-    u8 unk59[23];
-    s64 fileSize;
-    s64 pPakFile;
-    u8 messageId;
-    u8 pad_81[7];
-};
-SIZE_ASSERT(itfFileSizeTask_tag, 136);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk0, 0);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk18, 24);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk20, 32);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk28, 40);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk30, 48);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk31, 49);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk38, 56);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk40, 64);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk48, 72);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk50, 80);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk51, 81);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk58, 88);
-OFFSET_ASSERT(itfFileSizeTask_tag, unk59, 89);
-OFFSET_ASSERT(itfFileSizeTask_tag, fileSize, 112);
-OFFSET_ASSERT(itfFileSizeTask_tag, pPakFile, 120);
-OFFSET_ASSERT(itfFileSizeTask_tag, messageId, 128);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    u8 unk30; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    u8 unk50; ///< 0x50
+    u8 unk51[7]; ///< 0x51
+    u8 unk58; ///< 0x58
+    u8 unk59[23]; ///< 0x59
+    s64 fileSize; ///< 0x70
+    s64 pPakFile; ///< 0x78
+    u8 messageId; ///< 0x80
+    u8 pad_81[7]; ///< 0x81
+} itfFileSizeTask;
+SIZE_ASSERT(itfFileSizeTask, 136);
+OFFSET_ASSERT(itfFileSizeTask, unk0, 0);
+OFFSET_ASSERT(itfFileSizeTask, unk18, 24);
+OFFSET_ASSERT(itfFileSizeTask, unk20, 32);
+OFFSET_ASSERT(itfFileSizeTask, unk28, 40);
+OFFSET_ASSERT(itfFileSizeTask, unk30, 48);
+OFFSET_ASSERT(itfFileSizeTask, unk31, 49);
+OFFSET_ASSERT(itfFileSizeTask, unk38, 56);
+OFFSET_ASSERT(itfFileSizeTask, unk40, 64);
+OFFSET_ASSERT(itfFileSizeTask, unk48, 72);
+OFFSET_ASSERT(itfFileSizeTask, unk50, 80);
+OFFSET_ASSERT(itfFileSizeTask, unk51, 81);
+OFFSET_ASSERT(itfFileSizeTask, unk58, 88);
+OFFSET_ASSERT(itfFileSizeTask, unk59, 89);
+OFFSET_ASSERT(itfFileSizeTask, fileSize, 112);
+OFFSET_ASSERT(itfFileSizeTask, pPakFile, 120);
+OFFSET_ASSERT(itfFileSizeTask, messageId, 128);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void fldMenuTaskDefaultUpdate(u32 *x1_0, s64 a1);
-void appDeviceSaveLoadMessageTaskUpdate(appDeviceSaveLoadMessage_tag *a0, appDeviceSaveLoadTaskEvent_tag *a1, s64 a2);
-_FRQ *itfFileSizeMessageSet(itfFileSizeTask_tag *a0);
-void fldSaveMessageRetryTaskUpdate(fldSaveMessageRetryTask_tag *a0, fldSaveMessageEvent_tag *a1, s64 a2);
-void fldSaveMessageNoRetryTaskUpdate(fldSaveMessageRetryTask_tag *a0, fldSaveMessageSimpleEvent_tag *a1, s64 a2);
-void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask_tag *a0, fldSaveMessageModeEvent_tag *a1, s64 a2);
+void appDeviceSaveLoadMessageTaskUpdate(appDeviceSaveLoadMessage *a0, appDeviceSaveLoadTaskEvent *a1, s64 a2);
+_FRQ *itfFileSizeMessageSet(itfFileSizeTask *a0);
+void fldSaveMessageRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageEvent *a1, s64 a2);
+void fldSaveMessageNoRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageSimpleEvent *a1, s64 a2);
+void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask *a0, fldSaveMessageModeEvent *a1, s64 a2);
 void fldStringFormat(s64 a1, s64 a1_, ...);
 s64 fldCallMemberFunc(s64 a0, char **a1, void *a2);
 void fldSaveTaskDefaultUpdate(u32 *x1_0, s64 a1);

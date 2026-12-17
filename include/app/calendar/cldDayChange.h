@@ -3,431 +3,467 @@
 #include "types.h"
 #include "forward.h"
 
-struct cldDayCellDrawWork_tag
+/// Size 0x48.
+typedef struct cldDayCellDrawWork_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 scaleRatio;
-    u8 unk18[40];
-    f32 alpha;
-    u8 unk44[4];
-};
-SIZE_ASSERT(cldDayCellDrawWork_tag, 72);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, posX, 16);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, scaleRatio, 20);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, unk18, 24);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, alpha, 64);
-OFFSET_ASSERT(cldDayCellDrawWork_tag, unk44, 68);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 scaleRatio; ///< 0x14
+    u8 unk18[40]; ///< 0x18
+    f32 alpha; ///< 0x40
+    f32 tint; ///< 0x44
+} cldDayCellDrawWork;
+SIZE_ASSERT(cldDayCellDrawWork, 72);
+OFFSET_ASSERT(cldDayCellDrawWork, unk0, 0);
+OFFSET_ASSERT(cldDayCellDrawWork, posX, 16);
+OFFSET_ASSERT(cldDayCellDrawWork, scaleRatio, 20);
+OFFSET_ASSERT(cldDayCellDrawWork, unk18, 24);
+OFFSET_ASSERT(cldDayCellDrawWork, alpha, 64);
+OFFSET_ASSERT(cldDayCellDrawWork, tint, 68);
 
-struct cldDayHighlightDrawState_tag
+/// Size 0x7D8.
+typedef struct cldDayHighlightDrawState_tag
 {
-    u8 unk0[8];
-    u8 flags;
-    u8 unk9[7];
-    f32 posX;
-    f32 posY;
-    u8 unk18[12];
-    f32 scale;
-    u8 unk28[1964];
-    f32 zoom;
-};
-SIZE_ASSERT(cldDayHighlightDrawState_tag, 2008);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, unk0, 0);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, flags, 8);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, unk9, 9);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, posX, 16);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, posY, 20);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, unk18, 24);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, scale, 36);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, unk28, 40);
-OFFSET_ASSERT(cldDayHighlightDrawState_tag, zoom, 2004);
+    u8 unk0[8]; ///< 0x0
+    u8 flags; ///< 0x8
+    u8 unk9[7]; ///< 0x9
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    u8 unk18[12]; ///< 0x18
+    f32 scale; ///< 0x24
+    u8 unk28[1964]; ///< 0x28
+    f32 zoom; ///< 0x7D4
+} cldDayHighlightDrawState;
+SIZE_ASSERT(cldDayHighlightDrawState, 2008);
+OFFSET_ASSERT(cldDayHighlightDrawState, unk0, 0);
+OFFSET_ASSERT(cldDayHighlightDrawState, flags, 8);
+OFFSET_ASSERT(cldDayHighlightDrawState, unk9, 9);
+OFFSET_ASSERT(cldDayHighlightDrawState, posX, 16);
+OFFSET_ASSERT(cldDayHighlightDrawState, posY, 20);
+OFFSET_ASSERT(cldDayHighlightDrawState, unk18, 24);
+OFFSET_ASSERT(cldDayHighlightDrawState, scale, 36);
+OFFSET_ASSERT(cldDayHighlightDrawState, unk28, 40);
+OFFSET_ASSERT(cldDayHighlightDrawState, zoom, 2004);
 
-struct cldDayNumberDrawParam_tag
+/// Size 0x58.
+typedef struct cldDayNumberDrawParam_tag
 {
-    u8 unk0[8];
-    f32 posX;
-    f32 posY;
-    f32 alpha;
-    u8 unk14[16];
-    f32 offsetX;
-    f32 offsetY;
-    f32 shadowX;
-    f32 shadowY;
-    s32 tableIdx;
-    u8 unk38[8];
-    f32 jitter;
-    s32 hasUnread;
-    u8 unk48[16];
-};
-SIZE_ASSERT(cldDayNumberDrawParam_tag, 88);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, posX, 8);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, posY, 12);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, alpha, 16);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, unk14, 20);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, offsetX, 36);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, offsetY, 40);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, shadowX, 44);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, shadowY, 48);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, tableIdx, 52);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, unk38, 56);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, jitter, 64);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, hasUnread, 68);
-OFFSET_ASSERT(cldDayNumberDrawParam_tag, unk48, 72);
+    u8 unk0[8]; ///< 0x0
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 alpha; ///< 0x10
+    f32 fadeAlpha; ///< 0x14
+    f32 scaleRatio; ///< 0x18
+    f32 baseScale; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    f32 offsetX; ///< 0x24
+    f32 offsetY; ///< 0x28
+    f32 shadowX; ///< 0x2C
+    f32 shadowY; ///< 0x30
+    s32 tableIdx; ///< 0x34
+    f32 timer; ///< 0x38
+    f32 elapsed; ///< 0x3C
+    f32 jitter; ///< 0x40
+    s32 hasUnread; ///< 0x44
+    f32 animTime; ///< 0x48
+    f32 animRate; ///< 0x4C
+    f32 slideTime; ///< 0x50
+    f32 holdTime; ///< 0x54
+} cldDayNumberDrawParam;
+SIZE_ASSERT(cldDayNumberDrawParam, 88);
+OFFSET_ASSERT(cldDayNumberDrawParam, unk0, 0);
+OFFSET_ASSERT(cldDayNumberDrawParam, posX, 8);
+OFFSET_ASSERT(cldDayNumberDrawParam, posY, 12);
+OFFSET_ASSERT(cldDayNumberDrawParam, alpha, 16);
+OFFSET_ASSERT(cldDayNumberDrawParam, fadeAlpha, 20);
+OFFSET_ASSERT(cldDayNumberDrawParam, scaleRatio, 24);
+OFFSET_ASSERT(cldDayNumberDrawParam, baseScale, 28);
+OFFSET_ASSERT(cldDayNumberDrawParam, unk20, 32);
+OFFSET_ASSERT(cldDayNumberDrawParam, offsetX, 36);
+OFFSET_ASSERT(cldDayNumberDrawParam, offsetY, 40);
+OFFSET_ASSERT(cldDayNumberDrawParam, shadowX, 44);
+OFFSET_ASSERT(cldDayNumberDrawParam, shadowY, 48);
+OFFSET_ASSERT(cldDayNumberDrawParam, tableIdx, 52);
+OFFSET_ASSERT(cldDayNumberDrawParam, timer, 56);
+OFFSET_ASSERT(cldDayNumberDrawParam, elapsed, 60);
+OFFSET_ASSERT(cldDayNumberDrawParam, jitter, 64);
+OFFSET_ASSERT(cldDayNumberDrawParam, hasUnread, 68);
+OFFSET_ASSERT(cldDayNumberDrawParam, animTime, 72);
+OFFSET_ASSERT(cldDayNumberDrawParam, animRate, 76);
+OFFSET_ASSERT(cldDayNumberDrawParam, slideTime, 80);
+OFFSET_ASSERT(cldDayNumberDrawParam, holdTime, 84);
 
-struct cldGoodGaugeTaskParam_tag
+/// Size 0x50.
+typedef struct cldGoodGaugeTaskParam_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(cldGoodGaugeTaskParam_tag, 80);
-OFFSET_ASSERT(cldGoodGaugeTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(cldGoodGaugeTaskParam_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} cldGoodGaugeTaskParam;
+SIZE_ASSERT(cldGoodGaugeTaskParam, 80);
+OFFSET_ASSERT(cldGoodGaugeTaskParam, unk0, 0);
+OFFSET_ASSERT(cldGoodGaugeTaskParam, pWork, 72);
 
-struct cldHigawariScrollTaskState_tag
+/// Size 0x50.
+typedef struct cldHigawariScrollTaskState_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(cldHigawariScrollTaskState_tag, 80);
-OFFSET_ASSERT(cldHigawariScrollTaskState_tag, unk0, 0);
-OFFSET_ASSERT(cldHigawariScrollTaskState_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} cldHigawariScrollTaskState;
+SIZE_ASSERT(cldHigawariScrollTaskState, 80);
+OFFSET_ASSERT(cldHigawariScrollTaskState, unk0, 0);
+OFFSET_ASSERT(cldHigawariScrollTaskState, pWork, 72);
 
-struct cldHigawariTaskState_tag
+/// Size 0x50.
+typedef struct cldHigawariTaskState_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(cldHigawariTaskState_tag, 80);
-OFFSET_ASSERT(cldHigawariTaskState_tag, unk0, 0);
-OFFSET_ASSERT(cldHigawariTaskState_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} cldHigawariTaskState;
+SIZE_ASSERT(cldHigawariTaskState, 80);
+OFFSET_ASSERT(cldHigawariTaskState, unk0, 0);
+OFFSET_ASSERT(cldHigawariTaskState, pWork, 72);
 
-struct cldHighlightWork_tag
+/// Size 0x48.
+typedef struct cldHighlightWork_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    u8 unk18[40];
-    f32 sizeX;
-    f32 alpha;
-};
-SIZE_ASSERT(cldHighlightWork_tag, 72);
-OFFSET_ASSERT(cldHighlightWork_tag, unk0, 0);
-OFFSET_ASSERT(cldHighlightWork_tag, posX, 16);
-OFFSET_ASSERT(cldHighlightWork_tag, posY, 20);
-OFFSET_ASSERT(cldHighlightWork_tag, unk18, 24);
-OFFSET_ASSERT(cldHighlightWork_tag, sizeX, 64);
-OFFSET_ASSERT(cldHighlightWork_tag, alpha, 68);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    u8 unk18[40]; ///< 0x18
+    f32 sizeX; ///< 0x40
+    f32 alpha; ///< 0x44
+} cldHighlightWork;
+SIZE_ASSERT(cldHighlightWork, 72);
+OFFSET_ASSERT(cldHighlightWork, unk0, 0);
+OFFSET_ASSERT(cldHighlightWork, posX, 16);
+OFFSET_ASSERT(cldHighlightWork, posY, 20);
+OFFSET_ASSERT(cldHighlightWork, unk18, 24);
+OFFSET_ASSERT(cldHighlightWork, sizeX, 64);
+OFFSET_ASSERT(cldHighlightWork, alpha, 68);
 
-struct cldInputWork_tag
+/// Size 0x7E8.
+typedef struct cldInputWork_tag
 {
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    u8 unk18[12];
-    f32 speed;
-    u8 unk28[1964];
-    f32 scale;
-    u8 unk7d8[8];
-    f32 saved;
-    u8 unk7e4[4];
-};
-SIZE_ASSERT(cldInputWork_tag, 2024);
-OFFSET_ASSERT(cldInputWork_tag, unk0, 0);
-OFFSET_ASSERT(cldInputWork_tag, posX, 16);
-OFFSET_ASSERT(cldInputWork_tag, posY, 20);
-OFFSET_ASSERT(cldInputWork_tag, unk18, 24);
-OFFSET_ASSERT(cldInputWork_tag, speed, 36);
-OFFSET_ASSERT(cldInputWork_tag, unk28, 40);
-OFFSET_ASSERT(cldInputWork_tag, scale, 2004);
-OFFSET_ASSERT(cldInputWork_tag, unk7d8, 2008);
-OFFSET_ASSERT(cldInputWork_tag, saved, 2016);
-OFFSET_ASSERT(cldInputWork_tag, unk7e4, 2020);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    u8 unk18[12]; ///< 0x18
+    f32 speed; ///< 0x24
+    u8 unk28[1964]; ///< 0x28
+    f32 scale; ///< 0x7D4
+    u8 unk7d8[8]; ///< 0x7D8
+    f32 saved; ///< 0x7E0
+    u8 unk7e4[4]; ///< 0x7E4
+} cldInputWork;
+SIZE_ASSERT(cldInputWork, 2024);
+OFFSET_ASSERT(cldInputWork, unk0, 0);
+OFFSET_ASSERT(cldInputWork, posX, 16);
+OFFSET_ASSERT(cldInputWork, posY, 20);
+OFFSET_ASSERT(cldInputWork, unk18, 24);
+OFFSET_ASSERT(cldInputWork, speed, 36);
+OFFSET_ASSERT(cldInputWork, unk28, 40);
+OFFSET_ASSERT(cldInputWork, scale, 2004);
+OFFSET_ASSERT(cldInputWork, unk7d8, 2008);
+OFFSET_ASSERT(cldInputWork, saved, 2016);
+OFFSET_ASSERT(cldInputWork, unk7e4, 2020);
 
-struct cldMainWork_tag
+/// Size 0x828.
+typedef struct cldMainWork_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 unk5[3];
-    u8 subFlags;
-    u8 unk9[3];
-    s32 month;
-    f32 posX;
-    f32 posY;
-    u8 unk18[12];
-    f32 scale;
-    u8 unk28[12];
-    f32 posZ;
-    u8 unk38[8];
-    f32 pivotX;
-    f32 alpha;
-    u8 unk48[24];
-    f32 mtxXx;
-    f32 mtxXy;
-    f32 mtxXz;
-    f32 mtxXw;
-    f32 mtxYx;
-    f32 mtxYy;
-    f32 mtxYz;
-    f32 mtxYw;
-    f32 mtxZx;
-    f32 mtxZy;
-    f32 mtxZz;
-    f32 mtxZw;
-    f32 mtxWx;
-    f32 mtxWy;
-    f32 mtxWz;
-    f32 mtxWw;
-    f32 altXx;
-    f32 altXy;
-    f32 altXz;
-    f32 altXw;
-    f32 altYx;
-    f32 altYy;
-    f32 altYz;
-    f32 altYw;
-    f32 altZx;
-    f32 altZy;
-    f32 altZz;
-    f32 altZw;
-    f32 altWx;
-    f32 altWy;
-    f32 altWz;
-    f32 altWw;
-    u8 unke0[1752];
-    s32 frame;
-    u8 ctrlFlags;
-    u8 unk7bd[15];
-    f32 dist;
-    u8 unk7d0[4];
-    f32 speed;
-    u8 unk7d8[4];
-    f32 delay;
-    f32 timer;
-    u8 unk7e4[24];
-    f32 angle;
-    u8 unk800[4];
-    u8 visFlags;
-    u8 unk805[3];
-    s64 pTexture;
-    u8 unk810[16];
-    s64 pTexNext;
-};
-SIZE_ASSERT(cldMainWork_tag, 2088);
-OFFSET_ASSERT(cldMainWork_tag, unk0, 0);
-OFFSET_ASSERT(cldMainWork_tag, flags, 4);
-OFFSET_ASSERT(cldMainWork_tag, unk5, 5);
-OFFSET_ASSERT(cldMainWork_tag, subFlags, 8);
-OFFSET_ASSERT(cldMainWork_tag, unk9, 9);
-OFFSET_ASSERT(cldMainWork_tag, month, 12);
-OFFSET_ASSERT(cldMainWork_tag, posX, 16);
-OFFSET_ASSERT(cldMainWork_tag, posY, 20);
-OFFSET_ASSERT(cldMainWork_tag, unk18, 24);
-OFFSET_ASSERT(cldMainWork_tag, scale, 36);
-OFFSET_ASSERT(cldMainWork_tag, unk28, 40);
-OFFSET_ASSERT(cldMainWork_tag, posZ, 52);
-OFFSET_ASSERT(cldMainWork_tag, unk38, 56);
-OFFSET_ASSERT(cldMainWork_tag, pivotX, 64);
-OFFSET_ASSERT(cldMainWork_tag, alpha, 68);
-OFFSET_ASSERT(cldMainWork_tag, unk48, 72);
-OFFSET_ASSERT(cldMainWork_tag, mtxXx, 96);
-OFFSET_ASSERT(cldMainWork_tag, mtxXy, 100);
-OFFSET_ASSERT(cldMainWork_tag, mtxXz, 104);
-OFFSET_ASSERT(cldMainWork_tag, mtxXw, 108);
-OFFSET_ASSERT(cldMainWork_tag, mtxYx, 112);
-OFFSET_ASSERT(cldMainWork_tag, mtxYy, 116);
-OFFSET_ASSERT(cldMainWork_tag, mtxYz, 120);
-OFFSET_ASSERT(cldMainWork_tag, mtxYw, 124);
-OFFSET_ASSERT(cldMainWork_tag, mtxZx, 128);
-OFFSET_ASSERT(cldMainWork_tag, mtxZy, 132);
-OFFSET_ASSERT(cldMainWork_tag, mtxZz, 136);
-OFFSET_ASSERT(cldMainWork_tag, mtxZw, 140);
-OFFSET_ASSERT(cldMainWork_tag, mtxWx, 144);
-OFFSET_ASSERT(cldMainWork_tag, mtxWy, 148);
-OFFSET_ASSERT(cldMainWork_tag, mtxWz, 152);
-OFFSET_ASSERT(cldMainWork_tag, mtxWw, 156);
-OFFSET_ASSERT(cldMainWork_tag, altXx, 160);
-OFFSET_ASSERT(cldMainWork_tag, altXy, 164);
-OFFSET_ASSERT(cldMainWork_tag, altXz, 168);
-OFFSET_ASSERT(cldMainWork_tag, altXw, 172);
-OFFSET_ASSERT(cldMainWork_tag, altYx, 176);
-OFFSET_ASSERT(cldMainWork_tag, altYy, 180);
-OFFSET_ASSERT(cldMainWork_tag, altYz, 184);
-OFFSET_ASSERT(cldMainWork_tag, altYw, 188);
-OFFSET_ASSERT(cldMainWork_tag, altZx, 192);
-OFFSET_ASSERT(cldMainWork_tag, altZy, 196);
-OFFSET_ASSERT(cldMainWork_tag, altZz, 200);
-OFFSET_ASSERT(cldMainWork_tag, altZw, 204);
-OFFSET_ASSERT(cldMainWork_tag, altWx, 208);
-OFFSET_ASSERT(cldMainWork_tag, altWy, 212);
-OFFSET_ASSERT(cldMainWork_tag, altWz, 216);
-OFFSET_ASSERT(cldMainWork_tag, altWw, 220);
-OFFSET_ASSERT(cldMainWork_tag, unke0, 224);
-OFFSET_ASSERT(cldMainWork_tag, frame, 1976);
-OFFSET_ASSERT(cldMainWork_tag, ctrlFlags, 1980);
-OFFSET_ASSERT(cldMainWork_tag, unk7bd, 1981);
-OFFSET_ASSERT(cldMainWork_tag, dist, 1996);
-OFFSET_ASSERT(cldMainWork_tag, unk7d0, 2000);
-OFFSET_ASSERT(cldMainWork_tag, speed, 2004);
-OFFSET_ASSERT(cldMainWork_tag, unk7d8, 2008);
-OFFSET_ASSERT(cldMainWork_tag, delay, 2012);
-OFFSET_ASSERT(cldMainWork_tag, timer, 2016);
-OFFSET_ASSERT(cldMainWork_tag, unk7e4, 2020);
-OFFSET_ASSERT(cldMainWork_tag, angle, 2044);
-OFFSET_ASSERT(cldMainWork_tag, unk800, 2048);
-OFFSET_ASSERT(cldMainWork_tag, visFlags, 2052);
-OFFSET_ASSERT(cldMainWork_tag, unk805, 2053);
-OFFSET_ASSERT(cldMainWork_tag, pTexture, 2056);
-OFFSET_ASSERT(cldMainWork_tag, unk810, 2064);
-OFFSET_ASSERT(cldMainWork_tag, pTexNext, 2080);
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    u8 subFlags; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    s32 month; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    u8 unk18[12]; ///< 0x18
+    f32 scale; ///< 0x24
+    u8 unk28[12]; ///< 0x28
+    f32 posZ; ///< 0x34
+    u8 unk38[8]; ///< 0x38
+    f32 pivotX; ///< 0x40
+    f32 alpha; ///< 0x44
+    u8 unk48[24]; ///< 0x48
+    f32 mtxXx; ///< 0x60
+    f32 mtxXy; ///< 0x64
+    f32 mtxXz; ///< 0x68
+    f32 mtxXw; ///< 0x6C
+    f32 mtxYx; ///< 0x70
+    f32 mtxYy; ///< 0x74
+    f32 mtxYz; ///< 0x78
+    f32 mtxYw; ///< 0x7C
+    f32 mtxZx; ///< 0x80
+    f32 mtxZy; ///< 0x84
+    f32 mtxZz; ///< 0x88
+    f32 mtxZw; ///< 0x8C
+    f32 mtxWx; ///< 0x90
+    f32 mtxWy; ///< 0x94
+    f32 mtxWz; ///< 0x98
+    f32 mtxWw; ///< 0x9C
+    f32 altXx; ///< 0xA0
+    f32 altXy; ///< 0xA4
+    f32 altXz; ///< 0xA8
+    f32 altXw; ///< 0xAC
+    f32 altYx; ///< 0xB0
+    f32 altYy; ///< 0xB4
+    f32 altYz; ///< 0xB8
+    f32 altYw; ///< 0xBC
+    f32 altZx; ///< 0xC0
+    f32 altZy; ///< 0xC4
+    f32 altZz; ///< 0xC8
+    f32 altZw; ///< 0xCC
+    f32 altWx; ///< 0xD0
+    f32 altWy; ///< 0xD4
+    f32 altWz; ///< 0xD8
+    f32 altWw; ///< 0xDC
+    u8 unke0[1752]; ///< 0xE0
+    s32 frame; ///< 0x7B8
+    u8 ctrlFlags; ///< 0x7BC
+    u8 unk7bd[15]; ///< 0x7BD
+    f32 dist; ///< 0x7CC
+    u8 unk7d0[4]; ///< 0x7D0
+    f32 speed; ///< 0x7D4
+    u8 unk7d8[4]; ///< 0x7D8
+    f32 delay; ///< 0x7DC
+    f32 timer; ///< 0x7E0
+    u8 unk7e4[24]; ///< 0x7E4
+    f32 angle; ///< 0x7FC
+    u8 unk800[4]; ///< 0x800
+    u8 visFlags; ///< 0x804
+    u8 unk805[3]; ///< 0x805
+    s64 pTexture; ///< 0x808
+    u8 unk810[16]; ///< 0x810
+    s64 pTexNext; ///< 0x820
+} cldMainWork;
+SIZE_ASSERT(cldMainWork, 2088);
+OFFSET_ASSERT(cldMainWork, unk0, 0);
+OFFSET_ASSERT(cldMainWork, flags, 4);
+OFFSET_ASSERT(cldMainWork, unk5, 5);
+OFFSET_ASSERT(cldMainWork, subFlags, 8);
+OFFSET_ASSERT(cldMainWork, unk9, 9);
+OFFSET_ASSERT(cldMainWork, month, 12);
+OFFSET_ASSERT(cldMainWork, posX, 16);
+OFFSET_ASSERT(cldMainWork, posY, 20);
+OFFSET_ASSERT(cldMainWork, unk18, 24);
+OFFSET_ASSERT(cldMainWork, scale, 36);
+OFFSET_ASSERT(cldMainWork, unk28, 40);
+OFFSET_ASSERT(cldMainWork, posZ, 52);
+OFFSET_ASSERT(cldMainWork, unk38, 56);
+OFFSET_ASSERT(cldMainWork, pivotX, 64);
+OFFSET_ASSERT(cldMainWork, alpha, 68);
+OFFSET_ASSERT(cldMainWork, unk48, 72);
+OFFSET_ASSERT(cldMainWork, mtxXx, 96);
+OFFSET_ASSERT(cldMainWork, mtxXy, 100);
+OFFSET_ASSERT(cldMainWork, mtxXz, 104);
+OFFSET_ASSERT(cldMainWork, mtxXw, 108);
+OFFSET_ASSERT(cldMainWork, mtxYx, 112);
+OFFSET_ASSERT(cldMainWork, mtxYy, 116);
+OFFSET_ASSERT(cldMainWork, mtxYz, 120);
+OFFSET_ASSERT(cldMainWork, mtxYw, 124);
+OFFSET_ASSERT(cldMainWork, mtxZx, 128);
+OFFSET_ASSERT(cldMainWork, mtxZy, 132);
+OFFSET_ASSERT(cldMainWork, mtxZz, 136);
+OFFSET_ASSERT(cldMainWork, mtxZw, 140);
+OFFSET_ASSERT(cldMainWork, mtxWx, 144);
+OFFSET_ASSERT(cldMainWork, mtxWy, 148);
+OFFSET_ASSERT(cldMainWork, mtxWz, 152);
+OFFSET_ASSERT(cldMainWork, mtxWw, 156);
+OFFSET_ASSERT(cldMainWork, altXx, 160);
+OFFSET_ASSERT(cldMainWork, altXy, 164);
+OFFSET_ASSERT(cldMainWork, altXz, 168);
+OFFSET_ASSERT(cldMainWork, altXw, 172);
+OFFSET_ASSERT(cldMainWork, altYx, 176);
+OFFSET_ASSERT(cldMainWork, altYy, 180);
+OFFSET_ASSERT(cldMainWork, altYz, 184);
+OFFSET_ASSERT(cldMainWork, altYw, 188);
+OFFSET_ASSERT(cldMainWork, altZx, 192);
+OFFSET_ASSERT(cldMainWork, altZy, 196);
+OFFSET_ASSERT(cldMainWork, altZz, 200);
+OFFSET_ASSERT(cldMainWork, altZw, 204);
+OFFSET_ASSERT(cldMainWork, altWx, 208);
+OFFSET_ASSERT(cldMainWork, altWy, 212);
+OFFSET_ASSERT(cldMainWork, altWz, 216);
+OFFSET_ASSERT(cldMainWork, altWw, 220);
+OFFSET_ASSERT(cldMainWork, unke0, 224);
+OFFSET_ASSERT(cldMainWork, frame, 1976);
+OFFSET_ASSERT(cldMainWork, ctrlFlags, 1980);
+OFFSET_ASSERT(cldMainWork, unk7bd, 1981);
+OFFSET_ASSERT(cldMainWork, dist, 1996);
+OFFSET_ASSERT(cldMainWork, unk7d0, 2000);
+OFFSET_ASSERT(cldMainWork, speed, 2004);
+OFFSET_ASSERT(cldMainWork, unk7d8, 2008);
+OFFSET_ASSERT(cldMainWork, delay, 2012);
+OFFSET_ASSERT(cldMainWork, timer, 2016);
+OFFSET_ASSERT(cldMainWork, unk7e4, 2020);
+OFFSET_ASSERT(cldMainWork, angle, 2044);
+OFFSET_ASSERT(cldMainWork, unk800, 2048);
+OFFSET_ASSERT(cldMainWork, visFlags, 2052);
+OFFSET_ASSERT(cldMainWork, unk805, 2053);
+OFFSET_ASSERT(cldMainWork, pTexture, 2056);
+OFFSET_ASSERT(cldMainWork, unk810, 2064);
+OFFSET_ASSERT(cldMainWork, pTexNext, 2080);
 
-struct cldOverlayDrawState_tag
+/// Size 0x820.
+typedef struct cldOverlayDrawState_tag
 {
-    u8 unk0[4];
-    u8 drawMode;
-    u8 unk5[3];
-    u8 flags;
-    u8 unk9[2067];
-    f32 alpha;
-};
-SIZE_ASSERT(cldOverlayDrawState_tag, 2080);
-OFFSET_ASSERT(cldOverlayDrawState_tag, unk0, 0);
-OFFSET_ASSERT(cldOverlayDrawState_tag, drawMode, 4);
-OFFSET_ASSERT(cldOverlayDrawState_tag, unk5, 5);
-OFFSET_ASSERT(cldOverlayDrawState_tag, flags, 8);
-OFFSET_ASSERT(cldOverlayDrawState_tag, unk9, 9);
-OFFSET_ASSERT(cldOverlayDrawState_tag, alpha, 2076);
+    u8 unk0[4]; ///< 0x0
+    u8 drawMode; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+    u8 flags; ///< 0x8
+    u8 unk9[2067]; ///< 0x9
+    f32 alpha; ///< 0x81C
+} cldOverlayDrawState;
+SIZE_ASSERT(cldOverlayDrawState, 2080);
+OFFSET_ASSERT(cldOverlayDrawState, unk0, 0);
+OFFSET_ASSERT(cldOverlayDrawState, drawMode, 4);
+OFFSET_ASSERT(cldOverlayDrawState, unk5, 5);
+OFFSET_ASSERT(cldOverlayDrawState, flags, 8);
+OFFSET_ASSERT(cldOverlayDrawState, unk9, 9);
+OFFSET_ASSERT(cldOverlayDrawState, alpha, 2076);
 
-struct cldPageLeftWork_tag
+/// Size 0x50.
+typedef struct cldPageLeftWork_tag
 {
-    u8 unk0[72];
-    s64 pDraw;
-};
-SIZE_ASSERT(cldPageLeftWork_tag, 80);
-OFFSET_ASSERT(cldPageLeftWork_tag, unk0, 0);
-OFFSET_ASSERT(cldPageLeftWork_tag, pDraw, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pDraw; ///< 0x48
+} cldPageLeftWork;
+SIZE_ASSERT(cldPageLeftWork, 80);
+OFFSET_ASSERT(cldPageLeftWork, unk0, 0);
+OFFSET_ASSERT(cldPageLeftWork, pDraw, 72);
 
-struct cldPageRightWork_tag
+/// Size 0x50.
+typedef struct cldPageRightWork_tag
 {
-    u8 unk0[72];
-    s64 pDraw;
-};
-SIZE_ASSERT(cldPageRightWork_tag, 80);
-OFFSET_ASSERT(cldPageRightWork_tag, unk0, 0);
-OFFSET_ASSERT(cldPageRightWork_tag, pDraw, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pDraw; ///< 0x48
+} cldPageRightWork;
+SIZE_ASSERT(cldPageRightWork, 80);
+OFFSET_ASSERT(cldPageRightWork, unk0, 0);
+OFFSET_ASSERT(cldPageRightWork, pDraw, 72);
 
-struct cldPanelDisableState_tag
+/// Size 0x8.
+typedef struct cldPanelDisableState_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(cldPanelDisableState_tag, 8);
-OFFSET_ASSERT(cldPanelDisableState_tag, unk0, 0);
-OFFSET_ASSERT(cldPanelDisableState_tag, flags, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+} cldPanelDisableState;
+SIZE_ASSERT(cldPanelDisableState, 8);
+OFFSET_ASSERT(cldPanelDisableState, unk0, 0);
+OFFSET_ASSERT(cldPanelDisableState, flags, 4);
 
-struct cldPanelEnableState_tag
+/// Size 0x8.
+typedef struct cldPanelEnableState_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(cldPanelEnableState_tag, 8);
-OFFSET_ASSERT(cldPanelEnableState_tag, unk0, 0);
-OFFSET_ASSERT(cldPanelEnableState_tag, flags, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+} cldPanelEnableState;
+SIZE_ASSERT(cldPanelEnableState, 8);
+OFFSET_ASSERT(cldPanelEnableState, unk0, 0);
+OFFSET_ASSERT(cldPanelEnableState, flags, 4);
 
-struct cldPanelHideState_tag
+/// Size 0x8.
+typedef struct cldPanelHideState_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(cldPanelHideState_tag, 8);
-OFFSET_ASSERT(cldPanelHideState_tag, unk0, 0);
-OFFSET_ASSERT(cldPanelHideState_tag, flags, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+} cldPanelHideState;
+SIZE_ASSERT(cldPanelHideState, 8);
+OFFSET_ASSERT(cldPanelHideState, unk0, 0);
+OFFSET_ASSERT(cldPanelHideState, flags, 4);
 
-struct cldPanelInitState_tag
+/// Size 0x60.
+typedef struct cldPanelInitState_tag
 {
-    u8 unk0[8];
-    s64 initPos;
-    s64 initRot;
-    s64 initScale;
-    s32 initAlpha;
-    u8 pad_24[4];
-    s64 initTime;
-    s64 unk2c;
-    u8 unk34[36];
-    u8 pad_5c[4];
-};
-SIZE_ASSERT(cldPanelInitState_tag, 96);
-OFFSET_ASSERT(cldPanelInitState_tag, unk0, 0);
-OFFSET_ASSERT(cldPanelInitState_tag, initPos, 8);
-OFFSET_ASSERT(cldPanelInitState_tag, initRot, 16);
-OFFSET_ASSERT(cldPanelInitState_tag, initScale, 24);
-OFFSET_ASSERT(cldPanelInitState_tag, initAlpha, 32);
-OFFSET_ASSERT(cldPanelInitState_tag, initTime, 40);
-OFFSET_ASSERT(cldPanelInitState_tag, unk2c, 48);
-OFFSET_ASSERT(cldPanelInitState_tag, unk34, 56);
+    u8 unk0[8]; ///< 0x0
+    s64 initPos; ///< 0x8
+    s64 initRot; ///< 0x10
+    s64 initScale; ///< 0x18
+    s32 initAlpha; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+    s64 initTime; ///< 0x28
+    s64 unk2c; ///< 0x30
+    u8 unk34[36]; ///< 0x38
+    u8 pad_5c[4]; ///< 0x5C
+} cldPanelInitState;
+SIZE_ASSERT(cldPanelInitState, 96);
+OFFSET_ASSERT(cldPanelInitState, unk0, 0);
+OFFSET_ASSERT(cldPanelInitState, initPos, 8);
+OFFSET_ASSERT(cldPanelInitState, initRot, 16);
+OFFSET_ASSERT(cldPanelInitState, initScale, 24);
+OFFSET_ASSERT(cldPanelInitState, initAlpha, 32);
+OFFSET_ASSERT(cldPanelInitState, initTime, 40);
+OFFSET_ASSERT(cldPanelInitState, unk2c, 48);
+OFFSET_ASSERT(cldPanelInitState, unk34, 56);
 
-struct cldPanelMapBlockFlags_tag
+/// Size 0x10.
+typedef struct cldPanelMapBlockFlags_tag
 {
-    s16 colorLow;
-    u8 colorHigh;
-    u8 unk3[13];
-};
-SIZE_ASSERT(cldPanelMapBlockFlags_tag, 16);
-OFFSET_ASSERT(cldPanelMapBlockFlags_tag, colorLow, 0);
-OFFSET_ASSERT(cldPanelMapBlockFlags_tag, colorHigh, 2);
-OFFSET_ASSERT(cldPanelMapBlockFlags_tag, unk3, 3);
+    s16 colorLow; ///< 0x0
+    u8 colorHigh; ///< 0x2
+    u8 unk3[5]; ///< 0x3
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+} cldPanelMapBlockFlags;
+SIZE_ASSERT(cldPanelMapBlockFlags, 16);
+OFFSET_ASSERT(cldPanelMapBlockFlags, colorLow, 0);
+OFFSET_ASSERT(cldPanelMapBlockFlags, colorHigh, 2);
+OFFSET_ASSERT(cldPanelMapBlockFlags, unk3, 3);
+OFFSET_ASSERT(cldPanelMapBlockFlags, posX, 8);
+OFFSET_ASSERT(cldPanelMapBlockFlags, posY, 12);
 
-struct cldPanelVisibleState_tag
+/// Size 0x8.
+typedef struct cldPanelVisibleState_tag
 {
-    u8 unk0[4];
-    s32 flags;
-};
-SIZE_ASSERT(cldPanelVisibleState_tag, 8);
-OFFSET_ASSERT(cldPanelVisibleState_tag, unk0, 0);
-OFFSET_ASSERT(cldPanelVisibleState_tag, flags, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+} cldPanelVisibleState;
+SIZE_ASSERT(cldPanelVisibleState, 8);
+OFFSET_ASSERT(cldPanelVisibleState, unk0, 0);
+OFFSET_ASSERT(cldPanelVisibleState, flags, 4);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cldDrawDayHighlight(s64 a0, cldDayHighlightDrawState_tag *a1);
-void cldUpdateMain(s64 a1, cldMainWork_tag *a1_);
-s64 cldDrawGaugeNeedleFromInput(cldInputWork_tag *a0);
-s64 cldUpdateInput(cldMainWork_tag *a0);
-void cldDrawGaugeBand(cldMainWork_tag *a0);
-s64 cldDrawGaugeNeedle(cldMainWork_tag *a0);
-cldDayCellDrawWork_tag *cldDrawDayCell(cldDayCellDrawWork_tag *result, s32 a1, s32 a3, f32 a4);
-void cldCheckSlideActive(cldMainWork_tag *a0, s64 a1, s64 a2);
-s64 cldDrawDayCellLeft(cldMainWork_tag *a0);
-s64 cldDrawDayCellRight(cldMainWork_tag *a0);
-s64 cldDrawMonthTitle(cldMainWork_tag *a0);
-s64 cldCalcSlideOffset(cldMainWork_tag *a0);
-s64 cldGetSlideColor(cldMainWork_tag *a0);
-s64 cldDrawYearTitle(cldMainWork_tag *a0, s64 a1);
-s64 cldDrawEventIcon(cldMainWork_tag *a0, s64 a1);
-cldHighlightWork_tag *cldDrawHighlight(cldHighlightWork_tag *result, s32 a1);
+void cldDrawDayHighlight(s64 a0, cldDayHighlightDrawState *a1);
+void cldUpdateMain(s64 a1, cldMainWork *a1_);
+s64 cldDrawGaugeNeedleFromInput(cldInputWork *a0);
+s64 cldUpdateInput(cldMainWork *a0);
+void cldDrawGaugeBand(cldMainWork *a0);
+s64 cldDrawGaugeNeedle(cldMainWork *a0);
+cldDayCellDrawWork *cldDrawDayCell(cldDayCellDrawWork *result, s32 a1, s32 a3, f32 a4);
+void cldCheckSlideActive(cldMainWork *a0, s64 a1, s64 a2);
+s64 cldDrawDayCellLeft(cldMainWork *a0);
+s64 cldDrawDayCellRight(cldMainWork *a0);
+s64 cldDrawMonthTitle(cldMainWork *a0);
+s64 cldCalcSlideOffset(cldMainWork *a0);
+s64 cldGetSlideColor(cldMainWork *a0);
+s64 cldDrawYearTitle(cldMainWork *a0, s64 a1);
+s64 cldDrawEventIcon(cldMainWork *a0, s64 a1);
+cldHighlightWork *cldDrawHighlight(cldHighlightWork *result, s32 a1);
 s64 cldDrawNeedleQuad(f32 a1, f32 a1_, f32 a3, f32 a4, f32 a5);
-void cldOverlayDraw(s64 a0, cldOverlayDrawState_tag *a1);
-void cldPanelMapGetBlock(cldPanelMapBlockFlags_tag *a0);
-s64 cldAlertRingStart(gfdTask_tag *a0);
-s64 cldAlertRingUpdate(gfdTask_tag *a1, f32 a1_);
-s64 cldAlertRingFree(gfdTask_tag *a0);
+void cldOverlayDraw(s64 a0, cldOverlayDrawState *a1);
+void cldPanelMapGetBlock(cldPanelMapBlockFlags *a0);
+s64 cldAlertRingStart(gfdTask *a0);
+s64 cldAlertRingUpdate(gfdTask *a1, f32 a1_);
+s64 cldAlertRingFree(gfdTask *a0);
 void cldCalcDayPos(f32 a1, f32 a1_, f32 a3, f32 a4, long double a5);
 void cldGetWeekdayColor(long double a1, f32 a1_, long double a3, f32 a4, long double a5);
 s64 cldPanelDrawRect(char r, char g, char b, f32 x, f32 y, long double unused, f32 alpha, f32 scale);
-void cldPanelInit(cldPanelInitState_tag *a0);
-void cldDrawDayNumber(f32 *a0, cldDayNumberDrawParam_tag *a1);
-s64 cldPanelEnable(cldPanelEnableState_tag *a0);
-void cldPanelDisable(cldPanelDisableState_tag *a0);
-s64 cldPanelEnableVisible(cldPanelVisibleState_tag *a0);
-void cldPanelDisableVisible(cldPanelHideState_tag *a0);
-gfdTask_tag *cldDayChangeStartProcess(gfdTask_tag *parent, s32 dayA, s32 dayB, void *ot);
-s64 cldHigawariUpdate(cldHigawariTaskState_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
-void cldDrawPageLeft(cldPageLeftWork_tag *a0);
-s64 cldHigawariScrollUpdate(cldHigawariScrollTaskState_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
-void cldDrawPageRight(cldPageRightWork_tag *a0);
-gfdTask_tag *cldGoodGaugeInit(cldGoodGaugeTaskParam_tag *a0);
-bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam_tag *a0);
+void cldPanelInit(cldPanelInitState *a0);
+void cldDrawDayNumber(f32 *a0, cldDayNumberDrawParam *a1);
+s64 cldPanelEnable(cldPanelEnableState *a0);
+void cldPanelDisable(cldPanelDisableState *a0);
+s64 cldPanelEnableVisible(cldPanelVisibleState *a0);
+void cldPanelDisableVisible(cldPanelHideState *a0);
+gfdTask *cldDayChangeStartProcess(gfdTask *parent, s32 dayA, s32 dayB, void *ot);
+s64 cldHigawariUpdate(cldHigawariTaskState *a0, f32 a1, u32 a2, char *a3, u32 a4);
+void cldDrawPageLeft(cldPageLeftWork *a0);
+s64 cldHigawariScrollUpdate(cldHigawariScrollTaskState *a0, f32 a1, u32 a2, char *a3, u32 a4);
+void cldDrawPageRight(cldPageRightWork *a0);
+gfdTask *cldGoodGaugeInit(cldGoodGaugeTaskParam *a0);
+bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *a0);
 s64 cldSetDayWeather(s64 a1, s64 a1_);
 #ifdef __cplusplus
 }

@@ -13,8 +13,8 @@ void evtSoundPlay(s32 kind, u32 index, s32 soundId);
 void evtSoundStop(s32 kind, u32 index, s32 fadeFrames);
 s64 evtFileGetSoundPlayer(s64 a1);
 void evtFileSetSoundMute(s64 a1);
-s64 evtUpdateAisacFade(gfdTask_tag *a1, f32 a1_);
-s64 evtFreeWorkDataD(gfdTask_tag *a0);
+s64 evtUpdateAisacFade(gfdTask *a1, f32 a1_);
+s64 evtFreeWorkDataD(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

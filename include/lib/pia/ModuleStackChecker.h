@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace pia { 
-struct ModuleStackChecker
+class ModuleStackChecker
 {
+public:
     // layout unknown: no IDB struct
-    static nn_pia_Result Register(int a0);
-    nn_pia_Result Unregister(nn_pia_ModuleType a0);
+    static nn::pia::Result Register(int a0);
+    nn::pia::Result Unregister(nn::pia::ModuleType a0);
 };
 } }

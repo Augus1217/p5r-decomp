@@ -4,42 +4,48 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct CreateMeshJob
+/// Size 0x60.
+class CreateMeshJob
 {
-    s64 m_unk0;
-    u8 m_unk8[80];
-    s64 m_unk58;
-    ~CreateMeshJob();
-    s64 Destroy(nn_pia_common_Job*a0);
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
-    s64 CleanupImpl();
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[80]; ///< 0x8
+    s64 m_pAsyncContext; ///< 0x58
+
     void Destroy();
-    ReturnBuffer24 Startup(nn_pia_common_AsyncContext*a0);
+    ~CreateMeshJob();
+    s64 Destroy(nn::pia::common::Job *a0);
+    ReturnBuffer24 Startup(nn::pia::common::AsyncContext *a0);
     s64 Cleanup();
     s64 SetupLocalStation();
+    s64 CleanupImpl();
+    void Trace(nn::pia::common::TraceFlag const&a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_mesh_CreateMeshJob, 96);
-OFFSET_ASSERT(nn_pia_mesh_CreateMeshJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_mesh_CreateMeshJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_mesh_CreateMeshJob, m_unk58, 88);
+SIZE_ASSERT(nn::pia::mesh::CreateMeshJob, 96);
+OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::mesh::CreateMeshJob, m_pAsyncContext, 88);
 
 namespace nn { namespace pia { namespace session { 
-struct CreateMeshJob
+/// Size 0x48.
+class CreateMeshJob
 {
-    s64 m_unk0;
-    u8 m_unk8[40];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    nn_pia_Result StartSetupLocalPlayerInfo();
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
+    s64 m_pSessionData; ///< 0x30
+    s64 m_pContext; ///< 0x38
+    s64 m_pStepName; ///< 0x40
+
+    nn::pia::Result StartSetupLocalPlayerInfo();
     s64 SetupLocalPlayerInfo();
-    nn_pia_session_CreateMeshJob *StartSetupLocalStation();
+    nn::pia::session::CreateMeshJob *StartSetupLocalStation();
 };
 } } }
-SIZE_ASSERT(nn_pia_session_CreateMeshJob, 72);
-OFFSET_ASSERT(nn_pia_session_CreateMeshJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_session_CreateMeshJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_session_CreateMeshJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_session_CreateMeshJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_session_CreateMeshJob, m_unk40, 64);
+SIZE_ASSERT(nn::pia::session::CreateMeshJob, 72);
+OFFSET_ASSERT(nn::pia::session::CreateMeshJob, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::session::CreateMeshJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::session::CreateMeshJob, m_pSessionData, 48);
+OFFSET_ASSERT(nn::pia::session::CreateMeshJob, m_pContext, 56);
+OFFSET_ASSERT(nn::pia::session::CreateMeshJob, m_pStepName, 64);

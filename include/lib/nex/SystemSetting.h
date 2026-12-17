@@ -4,11 +4,14 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct SystemSetting
+/// Size 0x8.
+class SystemSetting
 {
-    s64 m_unk0;
+public:
+    s64 m_pVtable; ///< 0x0
+
     ~SystemSetting();
 };
 } }
-SIZE_ASSERT(nn_nex_SystemSetting, 8);
-OFFSET_ASSERT(nn_nex_SystemSetting, m_unk0, 0);
+SIZE_ASSERT(nn::nex::SystemSetting, 8);
+OFFSET_ASSERT(nn::nex::SystemSetting, m_pVtable, 0);

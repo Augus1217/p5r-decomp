@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct SigloAccountFacade
+class SigloAccountFacade
 {
+public:
     // layout unknown: no IDB struct
     ~SigloAccountFacade();
 };

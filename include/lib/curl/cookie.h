@@ -3,19 +3,21 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
 struct Cookie
 {
-    s64 m_unk0;
+    s64 next; ///< 0x0
 };
 SIZE_ASSERT(Cookie, 8);
-OFFSET_ASSERT(Cookie, m_unk0, 0);
+OFFSET_ASSERT(Cookie, next, 0);
 
+/// Size 0x8.
 struct CookieInfo
 {
-    s64 m_unk0;
+    s64 cookies; ///< 0x0
 };
 SIZE_ASSERT(CookieInfo, 8);
-OFFSET_ASSERT(CookieInfo, m_unk0, 0);
+OFFSET_ASSERT(CookieInfo, cookies, 0);
 
 #ifdef __cplusplus
 extern "C" {

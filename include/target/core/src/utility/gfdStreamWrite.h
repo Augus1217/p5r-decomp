@@ -3,216 +3,228 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdAnimationLight_tag
+/// Size 0x10.
+typedef struct gfdAnimationLight_tag
 {
-    s32 type;
-    f32 colorR;
-    f32 colorG;
-    f32 colorB;
-};
-SIZE_ASSERT(gfdAnimationLight_tag, 16);
-OFFSET_ASSERT(gfdAnimationLight_tag, type, 0);
-OFFSET_ASSERT(gfdAnimationLight_tag, colorR, 4);
-OFFSET_ASSERT(gfdAnimationLight_tag, colorG, 8);
-OFFSET_ASSERT(gfdAnimationLight_tag, colorB, 12);
+    s32 type; ///< 0x0
+    f32 colorR; ///< 0x4
+    f32 colorG; ///< 0x8
+    f32 colorB; ///< 0xC
+} gfdAnimationLight;
+SIZE_ASSERT(gfdAnimationLight, 16);
+OFFSET_ASSERT(gfdAnimationLight, type, 0);
+OFFSET_ASSERT(gfdAnimationLight, colorR, 4);
+OFFSET_ASSERT(gfdAnimationLight, colorG, 8);
+OFFSET_ASSERT(gfdAnimationLight, colorB, 12);
 
-struct gfdEPLVector3_tag
+/// Size 0xC.
+typedef struct gfdEPLVector3_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(gfdEPLVector3_tag, 12);
-OFFSET_ASSERT(gfdEPLVector3_tag, x, 0);
-OFFSET_ASSERT(gfdEPLVector3_tag, y, 4);
-OFFSET_ASSERT(gfdEPLVector3_tag, z, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} gfdEPLVector3;
+SIZE_ASSERT(gfdEPLVector3, 12);
+OFFSET_ASSERT(gfdEPLVector3, x, 0);
+OFFSET_ASSERT(gfdEPLVector3, y, 4);
+OFFSET_ASSERT(gfdEPLVector3, z, 8);
 
-struct gfdEaseGoal_tag
+/// Size 0x8.
+typedef struct gfdEaseGoal_tag
 {
-    u8 unk0[4];
-    f32 target;
-};
-SIZE_ASSERT(gfdEaseGoal_tag, 8);
-OFFSET_ASSERT(gfdEaseGoal_tag, unk0, 0);
-OFFSET_ASSERT(gfdEaseGoal_tag, target, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 target; ///< 0x4
+} gfdEaseGoal;
+SIZE_ASSERT(gfdEaseGoal, 8);
+OFFSET_ASSERT(gfdEaseGoal, unk0, 0);
+OFFSET_ASSERT(gfdEaseGoal, target, 4);
 
-struct gfdFloatFrom_tag
+/// Size 0x8.
+typedef struct gfdFloatFrom_tag
 {
-    u8 unk0[4];
-    f32 value;
-};
-SIZE_ASSERT(gfdFloatFrom_tag, 8);
-OFFSET_ASSERT(gfdFloatFrom_tag, unk0, 0);
-OFFSET_ASSERT(gfdFloatFrom_tag, value, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 value; ///< 0x4
+} gfdFloatFrom;
+SIZE_ASSERT(gfdFloatFrom, 8);
+OFFSET_ASSERT(gfdFloatFrom, unk0, 0);
+OFFSET_ASSERT(gfdFloatFrom, value, 4);
 
-struct gfdFloatTo_tag
+/// Size 0x8.
+typedef struct gfdFloatTo_tag
 {
-    u8 unk0[4];
-    f32 value;
-};
-SIZE_ASSERT(gfdFloatTo_tag, 8);
-OFFSET_ASSERT(gfdFloatTo_tag, unk0, 0);
-OFFSET_ASSERT(gfdFloatTo_tag, value, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 value; ///< 0x4
+} gfdFloatTo;
+SIZE_ASSERT(gfdFloatTo, 8);
+OFFSET_ASSERT(gfdFloatTo, unk0, 0);
+OFFSET_ASSERT(gfdFloatTo, value, 4);
 
-struct gfdIdTable_tag
+/// Size 0x14.
+typedef struct gfdIdTable_tag
 {
-    s32 id;
-    s32 unk4;
-    s32 unk8;
-    s32 unkc;
-    s32 unk10;
-};
-SIZE_ASSERT(gfdIdTable_tag, 20);
-OFFSET_ASSERT(gfdIdTable_tag, id, 0);
-OFFSET_ASSERT(gfdIdTable_tag, unk4, 4);
-OFFSET_ASSERT(gfdIdTable_tag, unk8, 8);
-OFFSET_ASSERT(gfdIdTable_tag, unkc, 12);
-OFFSET_ASSERT(gfdIdTable_tag, unk10, 16);
+    s32 id; ///< 0x0
+    s32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s32 unkc; ///< 0xC
+    s32 unk10; ///< 0x10
+} gfdIdTable;
+SIZE_ASSERT(gfdIdTable, 20);
+OFFSET_ASSERT(gfdIdTable, id, 0);
+OFFSET_ASSERT(gfdIdTable, unk4, 4);
+OFFSET_ASSERT(gfdIdTable, unk8, 8);
+OFFSET_ASSERT(gfdIdTable, unkc, 12);
+OFFSET_ASSERT(gfdIdTable, unk10, 16);
 
-struct gfdPose_tag
+/// Size 0x28.
+typedef struct gfdPose_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 rotW;
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-};
-SIZE_ASSERT(gfdPose_tag, 40);
-OFFSET_ASSERT(gfdPose_tag, posX, 0);
-OFFSET_ASSERT(gfdPose_tag, posY, 4);
-OFFSET_ASSERT(gfdPose_tag, posZ, 8);
-OFFSET_ASSERT(gfdPose_tag, rotX, 12);
-OFFSET_ASSERT(gfdPose_tag, rotY, 16);
-OFFSET_ASSERT(gfdPose_tag, rotZ, 20);
-OFFSET_ASSERT(gfdPose_tag, rotW, 24);
-OFFSET_ASSERT(gfdPose_tag, scaleX, 28);
-OFFSET_ASSERT(gfdPose_tag, scaleY, 32);
-OFFSET_ASSERT(gfdPose_tag, scaleZ, 36);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    f32 rotX; ///< 0xC
+    f32 rotY; ///< 0x10
+    f32 rotZ; ///< 0x14
+    f32 rotW; ///< 0x18
+    f32 scaleX; ///< 0x1C
+    f32 scaleY; ///< 0x20
+    f32 scaleZ; ///< 0x24
+} gfdPose;
+SIZE_ASSERT(gfdPose, 40);
+OFFSET_ASSERT(gfdPose, posX, 0);
+OFFSET_ASSERT(gfdPose, posY, 4);
+OFFSET_ASSERT(gfdPose, posZ, 8);
+OFFSET_ASSERT(gfdPose, rotX, 12);
+OFFSET_ASSERT(gfdPose, rotY, 16);
+OFFSET_ASSERT(gfdPose, rotZ, 20);
+OFFSET_ASSERT(gfdPose, rotW, 24);
+OFFSET_ASSERT(gfdPose, scaleX, 28);
+OFFSET_ASSERT(gfdPose, scaleY, 32);
+OFFSET_ASSERT(gfdPose, scaleZ, 36);
 
-struct gfdStreamRecord_tag
+/// Size 0x2C.
+typedef struct gfdStreamRecord_tag
 {
-    s32 enabled;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 alpha;
-};
-SIZE_ASSERT(gfdStreamRecord_tag, 44);
-OFFSET_ASSERT(gfdStreamRecord_tag, enabled, 0);
-OFFSET_ASSERT(gfdStreamRecord_tag, posX, 4);
-OFFSET_ASSERT(gfdStreamRecord_tag, posY, 8);
-OFFSET_ASSERT(gfdStreamRecord_tag, posZ, 12);
-OFFSET_ASSERT(gfdStreamRecord_tag, scaleX, 16);
-OFFSET_ASSERT(gfdStreamRecord_tag, scaleY, 20);
-OFFSET_ASSERT(gfdStreamRecord_tag, scaleZ, 24);
-OFFSET_ASSERT(gfdStreamRecord_tag, rotX, 28);
-OFFSET_ASSERT(gfdStreamRecord_tag, rotY, 32);
-OFFSET_ASSERT(gfdStreamRecord_tag, rotZ, 36);
-OFFSET_ASSERT(gfdStreamRecord_tag, alpha, 40);
+    s32 enabled; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 scaleX; ///< 0x10
+    f32 scaleY; ///< 0x14
+    f32 scaleZ; ///< 0x18
+    f32 rotX; ///< 0x1C
+    f32 rotY; ///< 0x20
+    f32 rotZ; ///< 0x24
+    f32 alpha; ///< 0x28
+} gfdStreamRecord;
+SIZE_ASSERT(gfdStreamRecord, 44);
+OFFSET_ASSERT(gfdStreamRecord, enabled, 0);
+OFFSET_ASSERT(gfdStreamRecord, posX, 4);
+OFFSET_ASSERT(gfdStreamRecord, posY, 8);
+OFFSET_ASSERT(gfdStreamRecord, posZ, 12);
+OFFSET_ASSERT(gfdStreamRecord, scaleX, 16);
+OFFSET_ASSERT(gfdStreamRecord, scaleY, 20);
+OFFSET_ASSERT(gfdStreamRecord, scaleZ, 24);
+OFFSET_ASSERT(gfdStreamRecord, rotX, 28);
+OFFSET_ASSERT(gfdStreamRecord, rotY, 32);
+OFFSET_ASSERT(gfdStreamRecord, rotZ, 36);
+OFFSET_ASSERT(gfdStreamRecord, alpha, 40);
 
-struct gfdTrackSource_tag
+/// Size 0x4.
+typedef struct gfdTrackSource_tag
 {
-    s32 kind;
-};
-SIZE_ASSERT(gfdTrackSource_tag, 4);
-OFFSET_ASSERT(gfdTrackSource_tag, kind, 0);
+    s32 kind; ///< 0x0
+} gfdTrackSource;
+SIZE_ASSERT(gfdTrackSource, 4);
+OFFSET_ASSERT(gfdTrackSource, kind, 0);
 
-struct gfdTrack_tag
+/// Size 0x4.
+typedef struct gfdTrack_tag
 {
-    s32 id;
-};
-SIZE_ASSERT(gfdTrack_tag, 4);
-OFFSET_ASSERT(gfdTrack_tag, id, 0);
+    s32 id; ///< 0x0
+} gfdTrack;
+SIZE_ASSERT(gfdTrack, 4);
+OFFSET_ASSERT(gfdTrack, id, 0);
 
-struct gfdTransform_tag
+/// Size 0x28.
+typedef struct gfdTransform_tag
 {
-    u8 unk0[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 rotW;
-    f32 scaleX;
-    f32 scaleY;
-};
-SIZE_ASSERT(gfdTransform_tag, 40);
-OFFSET_ASSERT(gfdTransform_tag, unk0, 0);
-OFFSET_ASSERT(gfdTransform_tag, posX, 4);
-OFFSET_ASSERT(gfdTransform_tag, posY, 8);
-OFFSET_ASSERT(gfdTransform_tag, posZ, 12);
-OFFSET_ASSERT(gfdTransform_tag, rotX, 16);
-OFFSET_ASSERT(gfdTransform_tag, rotY, 20);
-OFFSET_ASSERT(gfdTransform_tag, rotZ, 24);
-OFFSET_ASSERT(gfdTransform_tag, rotW, 28);
-OFFSET_ASSERT(gfdTransform_tag, scaleX, 32);
-OFFSET_ASSERT(gfdTransform_tag, scaleY, 36);
+    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 rotX; ///< 0x10
+    f32 rotY; ///< 0x14
+    f32 rotZ; ///< 0x18
+    f32 rotW; ///< 0x1C
+    f32 scaleX; ///< 0x20
+    f32 scaleY; ///< 0x24
+} gfdTransform;
+SIZE_ASSERT(gfdTransform, 40);
+OFFSET_ASSERT(gfdTransform, unk0, 0);
+OFFSET_ASSERT(gfdTransform, posX, 4);
+OFFSET_ASSERT(gfdTransform, posY, 8);
+OFFSET_ASSERT(gfdTransform, posZ, 12);
+OFFSET_ASSERT(gfdTransform, rotX, 16);
+OFFSET_ASSERT(gfdTransform, rotY, 20);
+OFFSET_ASSERT(gfdTransform, rotZ, 24);
+OFFSET_ASSERT(gfdTransform, rotW, 28);
+OFFSET_ASSERT(gfdTransform, scaleX, 32);
+OFFSET_ASSERT(gfdTransform, scaleY, 36);
 
-struct gfdVec3Key_tag
+/// Size 0x10.
+typedef struct gfdVec3Key_tag
 {
-    u8 unk0[4];
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(gfdVec3Key_tag, 16);
-OFFSET_ASSERT(gfdVec3Key_tag, unk0, 0);
-OFFSET_ASSERT(gfdVec3Key_tag, x, 4);
-OFFSET_ASSERT(gfdVec3Key_tag, y, 8);
-OFFSET_ASSERT(gfdVec3Key_tag, z, 12);
+    u8 unk0[4]; ///< 0x0
+    f32 x; ///< 0x4
+    f32 y; ///< 0x8
+    f32 z; ///< 0xC
+} gfdVec3Key;
+SIZE_ASSERT(gfdVec3Key, 16);
+OFFSET_ASSERT(gfdVec3Key, unk0, 0);
+OFFSET_ASSERT(gfdVec3Key, x, 4);
+OFFSET_ASSERT(gfdVec3Key, y, 8);
+OFFSET_ASSERT(gfdVec3Key, z, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdStreamReadTransform(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteTransform(gfdStream_tag *a1, f32 *a1_);
-f32 gfdTransformAngleDist(gfdTransform_tag *a, gfdTransform_tag *b);
-void gfdStreamReadPose(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWritePose(gfdStream_tag *a0, gfdPose_tag *a1);
-f32 gfdPoseDistance(gfdPose_tag *a, gfdPose_tag *b);
-void gfdStreamReadVec3(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteVec3(gfdStream_tag *a1, f32 *a1_);
-f32 gfdVec3Compare(gfdEPLVector3_tag *a, gfdEPLVector3_tag *b);
-void gfdStreamReadVec4(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteVec4(gfdStream_tag *a1, f32 *a1_);
-f32 gfdFadeRectCompare(gfdFadeRect_tag *a, gfdFadeRect_tag *b);
-void gfdStreamReadScalar(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteScalar(gfdStream_tag *a1, f32 *a1_);
+void gfdStreamReadTransform(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteTransform(gfdStream *a1, f32 *a1_);
+f32 gfdTransformAngleDist(gfdTransform *a, gfdTransform *b);
+void gfdStreamReadPose(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWritePose(gfdStream *a0, gfdPose *a1);
+f32 gfdPoseDistance(gfdPose *a, gfdPose *b);
+void gfdStreamReadVec3(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteVec3(gfdStream *a1, f32 *a1_);
+f32 gfdVec3Compare(gfdEPLVector3 *a, gfdEPLVector3 *b);
+void gfdStreamReadVec4(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteVec4(gfdStream *a1, f32 *a1_);
+f32 gfdFadeRectCompare(gfdFadeRect *a, gfdFadeRect *b);
+void gfdStreamReadScalar(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteScalar(gfdStream *a1, f32 *a1_);
 f32 gfdFloatAbsDiff(f32 *a, f32 *b);
-void gfdStreamReadFloat5(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteFloat5(gfdStream_tag *a1, f32 *a1_);
-f32 gfdValue5Compare(gfdFadeParams_tag *a, gfdFadeParams_tag *b);
+void gfdStreamReadFloat5(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteFloat5(gfdStream *a1, f32 *a1_);
+f32 gfdValue5Compare(gfdFadeParams *a, gfdFadeParams *b);
 u32 *gfdWordCopy(u32 *dst, u32 *src);
-void gfdStreamReadFloatOut(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteFloatOut(gfdStream_tag *a1, f32 *a1_);
+void gfdStreamReadFloatOut(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteFloatOut(gfdStream *a1, f32 *a1_);
 f32 gfdFloatAbsDelta(f32 *a, f32 *b);
-void gfdTrackApply(gfdTrack_tag *a0, gfdTrackSource_tag *a1, s64 a2, f32 a3);
-s64 gfdStreamReadRecord(gfdStream_tag *a1, gfdStreamRecord_tag *a1_);
-s64 gfdStreamWritePoseFlagged(gfdStream_tag *a1, u32 *a1_);
+void gfdTrackApply(gfdTrack *a0, gfdTrackSource *a1, s64 a2, f32 a3);
+s64 gfdStreamReadRecord(gfdStream *a1, gfdStreamRecord *a1_);
+s64 gfdStreamWritePoseFlagged(gfdStream *a1, u32 *a1_);
 f32 gfdPoseDistanceOffset(void *a, void *b);
-void gfdTweenUpdate(gfdAnimationLight_tag *a0, gfdAnimationLight_tag *a1, f32 *a2, f32 a3);
-s64 gfdTweenRead(gfdStream_tag *a1, gfdAnimationLight_tag *a1_);
-s64 gfdTweenWrite(gfdStream_tag *a1, f32 *a1_);
-f32 gfdVec3EqualDist(gfdVec3Key_tag *a, gfdVec3Key_tag *b);
-void gfdEaseUpdate(f32 *a0, f32 *a1, gfdEaseGoal_tag *a2, f32 a3);
-s64 gfdStreamReadFlaggedFloat(gfdStream_tag *a1, gfdAnimationShape_tag *a1_);
-s64 gfdStreamWriteFlaggedFloat(gfdStream_tag *a1, f32 *a1_);
-f32 gfdFloatDist(gfdFloatFrom_tag *a0, gfdFloatTo_tag *a1);
-s32 *gfdIdTableCopy(gfdIdTable_tag *dst, gfdIdTable_tag *src);
-void gfdStreamReadFloats(gfdStream_tag *a1, f32 *a1_);
-s64 gfdStreamWriteFloats(gfdStream_tag *a1, f32 *a1_);
+void gfdTweenUpdate(gfdAnimationLight *a0, gfdAnimationLight *a1, f32 *a2, f32 a3);
+s64 gfdTweenRead(gfdStream *a1, gfdAnimationLight *a1_);
+s64 gfdTweenWrite(gfdStream *a1, f32 *a1_);
+f32 gfdVec3EqualDist(gfdVec3Key *a, gfdVec3Key *b);
+void gfdEaseUpdate(f32 *a0, f32 *a1, gfdEaseGoal *a2, f32 a3);
+s64 gfdStreamReadFlaggedFloat(gfdStream *a1, gfdAnimationShape *a1_);
+s64 gfdStreamWriteFlaggedFloat(gfdStream *a1, f32 *a1_);
+f32 gfdFloatDist(gfdFloatFrom *a0, gfdFloatTo *a1);
+s32 *gfdIdTableCopy(gfdIdTable *dst, gfdIdTable *src);
+void gfdStreamReadFloats(gfdStream *a1, f32 *a1_);
+s64 gfdStreamWriteFloats(gfdStream *a1, f32 *a1_);
 f64 gfdGetFloatMax(void);
 s64 gfdMemCopyRecord(s64 a1, s64 a1_);
 #ifdef __cplusplus

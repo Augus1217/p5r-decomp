@@ -3,400 +3,454 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdAlphaTestCmd_tag
+/// Size 0x10.
+typedef struct gfdAlphaTestCmd_tag
 {
-    u8 unk0[8];
-    gfdAlphaTestEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdAlphaTestCmd_tag, 16);
-OFFSET_ASSERT(gfdAlphaTestCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdAlphaTestCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdAlphaTestEntry *pEntry; ///< 0x8
+} gfdAlphaTestCmd;
+SIZE_ASSERT(gfdAlphaTestCmd, 16);
+OFFSET_ASSERT(gfdAlphaTestCmd, unk0, 0);
+OFFSET_ASSERT(gfdAlphaTestCmd, pEntry, 8);
 
-struct gfdAlphaTestEntry_tag
+/// Size 0xB.
+typedef struct gfdAlphaTestEntry_tag
 {
-    u8 unk0[10];
-    u8 value;
-};
-SIZE_ASSERT(gfdAlphaTestEntry_tag, 11);
-OFFSET_ASSERT(gfdAlphaTestEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdAlphaTestEntry_tag, value, 10);
+    u8 unk0[10]; ///< 0x0
+    u8 value; ///< 0xA
+} gfdAlphaTestEntry;
+SIZE_ASSERT(gfdAlphaTestEntry, 11);
+OFFSET_ASSERT(gfdAlphaTestEntry, unk0, 0);
+OFFSET_ASSERT(gfdAlphaTestEntry, value, 10);
 
-struct gfdBlendFuncCmd_tag
+/// Size 0x10.
+typedef struct gfdBlendFuncCmd_tag
 {
-    u8 unk0[8];
-    gfdBlendFuncEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdBlendFuncCmd_tag, 16);
-OFFSET_ASSERT(gfdBlendFuncCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdBlendFuncCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdBlendFuncEntry *pEntry; ///< 0x8
+} gfdBlendFuncCmd;
+SIZE_ASSERT(gfdBlendFuncCmd, 16);
+OFFSET_ASSERT(gfdBlendFuncCmd, unk0, 0);
+OFFSET_ASSERT(gfdBlendFuncCmd, pEntry, 8);
 
-struct gfdBlendFuncEntry_tag
+/// Size 0x10.
+typedef struct gfdBlendFuncEntry_tag
 {
-    u8 unk0[8];
-    s16 srcRgb;
-    s16 dstRgb;
-    s16 srcAlpha;
-    s16 dstAlpha;
-};
-SIZE_ASSERT(gfdBlendFuncEntry_tag, 16);
-OFFSET_ASSERT(gfdBlendFuncEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdBlendFuncEntry_tag, srcRgb, 8);
-OFFSET_ASSERT(gfdBlendFuncEntry_tag, dstRgb, 10);
-OFFSET_ASSERT(gfdBlendFuncEntry_tag, srcAlpha, 12);
-OFFSET_ASSERT(gfdBlendFuncEntry_tag, dstAlpha, 14);
+    u8 unk0[8]; ///< 0x0
+    s16 srcRgb; ///< 0x8
+    s16 dstRgb; ///< 0xA
+    s16 srcAlpha; ///< 0xC
+    s16 dstAlpha; ///< 0xE
+} gfdBlendFuncEntry;
+SIZE_ASSERT(gfdBlendFuncEntry, 16);
+OFFSET_ASSERT(gfdBlendFuncEntry, unk0, 0);
+OFFSET_ASSERT(gfdBlendFuncEntry, srcRgb, 8);
+OFFSET_ASSERT(gfdBlendFuncEntry, dstRgb, 10);
+OFFSET_ASSERT(gfdBlendFuncEntry, srcAlpha, 12);
+OFFSET_ASSERT(gfdBlendFuncEntry, dstAlpha, 14);
 
-struct gfdBlendModeCmd_tag
+/// Size 0x10.
+typedef struct gfdBlendModeCmd_tag
 {
-    u8 unk0[8];
-    s64 pParam;
-};
-SIZE_ASSERT(gfdBlendModeCmd_tag, 16);
-OFFSET_ASSERT(gfdBlendModeCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdBlendModeCmd_tag, pParam, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pParam; ///< 0x8
+} gfdBlendModeCmd;
+SIZE_ASSERT(gfdBlendModeCmd, 16);
+OFFSET_ASSERT(gfdBlendModeCmd, unk0, 0);
+OFFSET_ASSERT(gfdBlendModeCmd, pParam, 8);
 
-struct gfdBlendOpCmd_tag
+/// Size 0x10.
+typedef struct gfdBlendOpCmd_tag
 {
-    u8 unk0[8];
-    gfdBlendOpEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdBlendOpCmd_tag, 16);
-OFFSET_ASSERT(gfdBlendOpCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdBlendOpCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdBlendOpEntry *pEntry; ///< 0x8
+} gfdBlendOpCmd;
+SIZE_ASSERT(gfdBlendOpCmd, 16);
+OFFSET_ASSERT(gfdBlendOpCmd, unk0, 0);
+OFFSET_ASSERT(gfdBlendOpCmd, pEntry, 8);
 
-struct gfdBlendOpEntry_tag
+/// Size 0xC.
+typedef struct gfdBlendOpEntry_tag
 {
-    u8 unk0[8];
-    s16 src;
-    s16 dst;
-};
-SIZE_ASSERT(gfdBlendOpEntry_tag, 12);
-OFFSET_ASSERT(gfdBlendOpEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdBlendOpEntry_tag, src, 8);
-OFFSET_ASSERT(gfdBlendOpEntry_tag, dst, 10);
+    u8 unk0[8]; ///< 0x0
+    s16 src; ///< 0x8
+    s16 dst; ///< 0xA
+} gfdBlendOpEntry;
+SIZE_ASSERT(gfdBlendOpEntry, 12);
+OFFSET_ASSERT(gfdBlendOpEntry, unk0, 0);
+OFFSET_ASSERT(gfdBlendOpEntry, src, 8);
+OFFSET_ASSERT(gfdBlendOpEntry, dst, 10);
 
-struct gfdColorMaskCmd_tag
+/// Size 0x10.
+typedef struct gfdColorMaskCmd_tag
 {
-    u8 unk0[8];
-    gfdColorMaskEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdColorMaskCmd_tag, 16);
-OFFSET_ASSERT(gfdColorMaskCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdColorMaskCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdColorMaskEntry *pEntry; ///< 0x8
+} gfdColorMaskCmd;
+SIZE_ASSERT(gfdColorMaskCmd, 16);
+OFFSET_ASSERT(gfdColorMaskCmd, unk0, 0);
+OFFSET_ASSERT(gfdColorMaskCmd, pEntry, 8);
 
-struct gfdColorMaskEntry_tag
+/// Size 0xC.
+typedef struct gfdColorMaskEntry_tag
 {
-    u8 unk0[8];
-    s32 mask;
-};
-SIZE_ASSERT(gfdColorMaskEntry_tag, 12);
-OFFSET_ASSERT(gfdColorMaskEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdColorMaskEntry_tag, mask, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 mask; ///< 0x8
+} gfdColorMaskEntry;
+SIZE_ASSERT(gfdColorMaskEntry, 12);
+OFFSET_ASSERT(gfdColorMaskEntry, unk0, 0);
+OFFSET_ASSERT(gfdColorMaskEntry, mask, 8);
 
-struct gfdDevCmdCullEntry_tag
+/// Size 0xA.
+typedef struct gfdDevCmdCullEntry_tag
 {
-    u8 unk0[8];
-    s16 cullMode;
-};
-SIZE_ASSERT(gfdDevCmdCullEntry_tag, 10);
-OFFSET_ASSERT(gfdDevCmdCullEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdCullEntry_tag, cullMode, 8);
+    u8 unk0[8]; ///< 0x0
+    s16 cullMode; ///< 0x8
+} gfdDevCmdCullEntry;
+SIZE_ASSERT(gfdDevCmdCullEntry, 10);
+OFFSET_ASSERT(gfdDevCmdCullEntry, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdCullEntry, cullMode, 8);
 
-struct gfdDevCmdCullStream_tag
+/// Size 0x10.
+typedef struct gfdDevCmdCullStream_tag
 {
-    u8 unk0[8];
-    gfdDevCmdCullEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdDevCmdCullStream_tag, 16);
-OFFSET_ASSERT(gfdDevCmdCullStream_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdCullStream_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdDevCmdCullEntry *pEntry; ///< 0x8
+} gfdDevCmdCullStream;
+SIZE_ASSERT(gfdDevCmdCullStream, 16);
+OFFSET_ASSERT(gfdDevCmdCullStream, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdCullStream, pEntry, 8);
 
-struct gfdDevCmdMaterialArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdMaterialArgs_tag
 {
-    u8 unk0[8];
-    gfdMaterialSlot_tag *pSlot;
-};
-SIZE_ASSERT(gfdDevCmdMaterialArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdMaterialArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdMaterialArgs_tag, pSlot, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdMaterialSlot *pSlot; ///< 0x8
+} gfdDevCmdMaterialArgs;
+SIZE_ASSERT(gfdDevCmdMaterialArgs, 16);
+OFFSET_ASSERT(gfdDevCmdMaterialArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdMaterialArgs, pSlot, 8);
 
-struct gfdDevCmdMorphArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdMorphArgs_tag
 {
-    u8 unk0[8];
-    s64 pCursor;
-};
-SIZE_ASSERT(gfdDevCmdMorphArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdMorphArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdMorphArgs_tag, pCursor, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pCursor; ///< 0x8
+} gfdDevCmdMorphArgs;
+SIZE_ASSERT(gfdDevCmdMorphArgs, 16);
+OFFSET_ASSERT(gfdDevCmdMorphArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdMorphArgs, pCursor, 8);
 
-struct gfdDevCmdResetMaterialArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdResetMaterialArgs_tag
 {
-    u8 unk0[8];
-    s64 pCursor;
-};
-SIZE_ASSERT(gfdDevCmdResetMaterialArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdResetMaterialArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdResetMaterialArgs_tag, pCursor, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pCursor; ///< 0x8
+} gfdDevCmdResetMaterialArgs;
+SIZE_ASSERT(gfdDevCmdResetMaterialArgs, 16);
+OFFSET_ASSERT(gfdDevCmdResetMaterialArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdResetMaterialArgs, pCursor, 8);
 
-struct gfdDevCmdResetStream_tag
+/// Size 0x10.
+typedef struct gfdDevCmdResetStream_tag
 {
-    u8 unk0[8];
-    s64 pCursor;
-};
-SIZE_ASSERT(gfdDevCmdResetStream_tag, 16);
-OFFSET_ASSERT(gfdDevCmdResetStream_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdResetStream_tag, pCursor, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pCursor; ///< 0x8
+} gfdDevCmdResetStream;
+SIZE_ASSERT(gfdDevCmdResetStream, 16);
+OFFSET_ASSERT(gfdDevCmdResetStream, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdResetStream, pCursor, 8);
 
-struct gfdDevCmdSkinnedArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdSkinnedArgs_tag
 {
-    u8 unk0[8];
-    gfdSkinnedCmdBlock_tag *pCursor;
-};
-SIZE_ASSERT(gfdDevCmdSkinnedArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdSkinnedArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdSkinnedArgs_tag, pCursor, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdSkinnedCmdBlock *pCursor; ///< 0x8
+} gfdDevCmdSkinnedArgs;
+SIZE_ASSERT(gfdDevCmdSkinnedArgs, 16);
+OFFSET_ASSERT(gfdDevCmdSkinnedArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdSkinnedArgs, pCursor, 8);
 
-struct gfdDevCmdVertexBufferArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdVertexBufferArgs_tag
 {
-    u8 unk0[8];
-    gfdVertexBufferSlots_tag *pSlots;
-};
-SIZE_ASSERT(gfdDevCmdVertexBufferArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdVertexBufferArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdVertexBufferArgs_tag, pSlots, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdVertexBufferSlots *pSlots; ///< 0x8
+} gfdDevCmdVertexBufferArgs;
+SIZE_ASSERT(gfdDevCmdVertexBufferArgs, 16);
+OFFSET_ASSERT(gfdDevCmdVertexBufferArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdVertexBufferArgs, pSlots, 8);
 
-struct gfdDevCmdVertexBufferList_tag
+/// Size 0x10.
+typedef struct gfdDevCmdVertexBufferList_tag
 {
-    u8 unk0[8];
-    s64 pIdTriples;
-};
-SIZE_ASSERT(gfdDevCmdVertexBufferList_tag, 16);
-OFFSET_ASSERT(gfdDevCmdVertexBufferList_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdVertexBufferList_tag, pIdTriples, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pIdTriples; ///< 0x8
+} gfdDevCmdVertexBufferList;
+SIZE_ASSERT(gfdDevCmdVertexBufferList, 16);
+OFFSET_ASSERT(gfdDevCmdVertexBufferList, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdVertexBufferList, pIdTriples, 8);
 
-struct gfdDevCmdWorldArgs_tag
+/// Size 0x10.
+typedef struct gfdDevCmdWorldArgs_tag
 {
-    u8 unk0[8];
-    s64 pTriple;
-};
-SIZE_ASSERT(gfdDevCmdWorldArgs_tag, 16);
-OFFSET_ASSERT(gfdDevCmdWorldArgs_tag, unk0, 0);
-OFFSET_ASSERT(gfdDevCmdWorldArgs_tag, pTriple, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTriple; ///< 0x8
+} gfdDevCmdWorldArgs;
+SIZE_ASSERT(gfdDevCmdWorldArgs, 16);
+OFFSET_ASSERT(gfdDevCmdWorldArgs, unk0, 0);
+OFFSET_ASSERT(gfdDevCmdWorldArgs, pTriple, 8);
 
-struct gfdDrawArgList_tag
+/// Size 0x30.
+typedef struct gfdDrawArgList_tag
 {
-    u8 unk0[40];
-    gfdDrawIndexTable_tag *pIndexTable;
-};
-SIZE_ASSERT(gfdDrawArgList_tag, 48);
-OFFSET_ASSERT(gfdDrawArgList_tag, unk0, 0);
-OFFSET_ASSERT(gfdDrawArgList_tag, pIndexTable, 40);
+    u8 unk0[40]; ///< 0x0
+    gfdDrawIndexTable *pIndexTable; ///< 0x28
+} gfdDrawArgList;
+SIZE_ASSERT(gfdDrawArgList, 48);
+OFFSET_ASSERT(gfdDrawArgList, unk0, 0);
+OFFSET_ASSERT(gfdDrawArgList, pIndexTable, 40);
 
-struct gfdDrawCmd_tag
+/// Size 0x10.
+typedef struct gfdDrawCmd_tag
 {
-    u8 unk0[8];
-    gfdDrawArgList_tag *pArgList;
-};
-SIZE_ASSERT(gfdDrawCmd_tag, 16);
-OFFSET_ASSERT(gfdDrawCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdDrawCmd_tag, pArgList, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdDrawArgList *pArgList; ///< 0x8
+} gfdDrawCmd;
+SIZE_ASSERT(gfdDrawCmd, 16);
+OFFSET_ASSERT(gfdDrawCmd, unk0, 0);
+OFFSET_ASSERT(gfdDrawCmd, pArgList, 8);
 
-struct gfdDrawIndexTable_tag
+/// Size 0x198.
+typedef struct gfdDrawIndexTable_tag
 {
-    u8 unk0[400];
-    s64 pEntries;
-};
-SIZE_ASSERT(gfdDrawIndexTable_tag, 408);
-OFFSET_ASSERT(gfdDrawIndexTable_tag, unk0, 0);
-OFFSET_ASSERT(gfdDrawIndexTable_tag, pEntries, 400);
+    u8 unk0[400]; ///< 0x0
+    s64 pEntries; ///< 0x190
+} gfdDrawIndexTable;
+SIZE_ASSERT(gfdDrawIndexTable, 408);
+OFFSET_ASSERT(gfdDrawIndexTable, unk0, 0);
+OFFSET_ASSERT(gfdDrawIndexTable, pEntries, 400);
 
-struct gfdMaterialSlot_tag
+/// Size 0x1C0.
+typedef struct gfdMaterialSlot_tag
 {
-    u8 unk0[432];
-    gfdMaterialTextureRef_tag *unk1b0;
-    u8 unk1b8[4];
-    u8 unk1bc;
-    u8 unk1bd;
-    u8 unk1be;
-    u8 pad_1bf[1];
-};
-SIZE_ASSERT(gfdMaterialSlot_tag, 448);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk0, 0);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk1b0, 432);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk1b8, 440);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk1bc, 444);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk1bd, 445);
-OFFSET_ASSERT(gfdMaterialSlot_tag, unk1be, 446);
+    u8 unk0[432]; ///< 0x0
+    gfdMaterialTextureRef *unk1b0; ///< 0x1B0
+    u8 unk1b8[4]; ///< 0x1B8
+    u8 unk1bc; ///< 0x1BC
+    u8 unk1bd; ///< 0x1BD
+    u8 unk1be; ///< 0x1BE
+    u8 pad_1bf[1]; ///< 0x1BF
+} gfdMaterialSlot;
+SIZE_ASSERT(gfdMaterialSlot, 448);
+OFFSET_ASSERT(gfdMaterialSlot, unk0, 0);
+OFFSET_ASSERT(gfdMaterialSlot, unk1b0, 432);
+OFFSET_ASSERT(gfdMaterialSlot, unk1b8, 440);
+OFFSET_ASSERT(gfdMaterialSlot, unk1bc, 444);
+OFFSET_ASSERT(gfdMaterialSlot, unk1bd, 445);
+OFFSET_ASSERT(gfdMaterialSlot, unk1be, 446);
 
-struct gfdMaterialTextureRef_tag
+/// Size 0x10.
+typedef struct gfdMaterialTextureRef_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(gfdMaterialTextureRef_tag, 16);
-OFFSET_ASSERT(gfdMaterialTextureRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdMaterialTextureRef_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} gfdMaterialTextureRef;
+SIZE_ASSERT(gfdMaterialTextureRef, 16);
+OFFSET_ASSERT(gfdMaterialTextureRef, unk0, 0);
+OFFSET_ASSERT(gfdMaterialTextureRef, unk8, 8);
 
-struct gfdSamplerCmd_tag
+/// Size 0x10.
+typedef struct gfdSamplerCmd_tag
 {
-    u8 unk0[8];
-    gfdSamplerEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdSamplerCmd_tag, 16);
-OFFSET_ASSERT(gfdSamplerCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdSamplerCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdSamplerEntry *pEntry; ///< 0x8
+} gfdSamplerCmd;
+SIZE_ASSERT(gfdSamplerCmd, 16);
+OFFSET_ASSERT(gfdSamplerCmd, unk0, 0);
+OFFSET_ASSERT(gfdSamplerCmd, pEntry, 8);
 
-struct gfdSamplerEntry_tag
+/// Size 0x10.
+typedef struct gfdSamplerEntry_tag
 {
-    u8 unk0[8];
-    s64 pState;
-};
-SIZE_ASSERT(gfdSamplerEntry_tag, 16);
-OFFSET_ASSERT(gfdSamplerEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdSamplerEntry_tag, pState, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pState; ///< 0x8
+} gfdSamplerEntry;
+SIZE_ASSERT(gfdSamplerEntry, 16);
+OFFSET_ASSERT(gfdSamplerEntry, unk0, 0);
+OFFSET_ASSERT(gfdSamplerEntry, pState, 8);
 
-struct gfdSkinnedCmdBlockSlot_tag
+/// Size 0x1C.
+typedef struct gfdSkinnedCmdBlockSlot_tag
 {
-    u8 unk0[24];
-    s32 index;
-};
-SIZE_ASSERT(gfdSkinnedCmdBlockSlot_tag, 28);
-OFFSET_ASSERT(gfdSkinnedCmdBlockSlot_tag, unk0, 0);
-OFFSET_ASSERT(gfdSkinnedCmdBlockSlot_tag, index, 24);
+    u8 unk0[24]; ///< 0x0
+    s32 index; ///< 0x18
+} gfdSkinnedCmdBlockSlot;
+SIZE_ASSERT(gfdSkinnedCmdBlockSlot, 28);
+OFFSET_ASSERT(gfdSkinnedCmdBlockSlot, unk0, 0);
+OFFSET_ASSERT(gfdSkinnedCmdBlockSlot, index, 24);
 
-struct gfdSkinnedCmdBlock_tag
+/// Size 0x20.
+typedef struct gfdSkinnedCmdBlock_tag
 {
-    u8 unk0[16];
-    gfdSkinnedCmdBoneRange_tag *pBoneRange;
-    gfdSkinnedCmdBlockSlot_tag *pSlot;
-};
-SIZE_ASSERT(gfdSkinnedCmdBlock_tag, 32);
-OFFSET_ASSERT(gfdSkinnedCmdBlock_tag, unk0, 0);
-OFFSET_ASSERT(gfdSkinnedCmdBlock_tag, pBoneRange, 16);
-OFFSET_ASSERT(gfdSkinnedCmdBlock_tag, pSlot, 24);
+    gfdSkinnedStateCounter *pStateCounter; ///< 0x0
+    u64 *pValues; ///< 0x8
+    gfdSkinnedCmdBoneRange *pBoneRange; ///< 0x10
+    gfdSkinnedCmdBlockSlot *pSlot; ///< 0x18
+} gfdSkinnedCmdBlock;
+SIZE_ASSERT(gfdSkinnedCmdBlock, 32);
+OFFSET_ASSERT(gfdSkinnedCmdBlock, pStateCounter, 0);
+OFFSET_ASSERT(gfdSkinnedCmdBlock, pValues, 8);
+OFFSET_ASSERT(gfdSkinnedCmdBlock, pBoneRange, 16);
+OFFSET_ASSERT(gfdSkinnedCmdBlock, pSlot, 24);
 
-struct gfdSkinnedCmdBoneRange_tag
+/// Size 0x18.
+typedef struct gfdSkinnedCmdBoneRange_tag
 {
-    u8 unk0[16];
-    s32 flags;
-    s32 count;
-};
-SIZE_ASSERT(gfdSkinnedCmdBoneRange_tag, 24);
-OFFSET_ASSERT(gfdSkinnedCmdBoneRange_tag, unk0, 0);
-OFFSET_ASSERT(gfdSkinnedCmdBoneRange_tag, flags, 16);
-OFFSET_ASSERT(gfdSkinnedCmdBoneRange_tag, count, 20);
+    u8 unk0[16]; ///< 0x0
+    s32 flags; ///< 0x10
+    s32 count; ///< 0x14
+} gfdSkinnedCmdBoneRange;
+SIZE_ASSERT(gfdSkinnedCmdBoneRange, 24);
+OFFSET_ASSERT(gfdSkinnedCmdBoneRange, unk0, 0);
+OFFSET_ASSERT(gfdSkinnedCmdBoneRange, flags, 16);
+OFFSET_ASSERT(gfdSkinnedCmdBoneRange, count, 20);
 
-struct gfdStencilFuncCmd_tag
+/// Size 0x18.
+typedef struct gfdSkinnedStateCounter_tag
 {
-    u8 unk0[8];
-    s64 pParam;
-};
-SIZE_ASSERT(gfdStencilFuncCmd_tag, 16);
-OFFSET_ASSERT(gfdStencilFuncCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdStencilFuncCmd_tag, pParam, 8);
+    s64 value; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s16 count; ///< 0x10
+    u8 unk12[6]; ///< 0x12
+} gfdSkinnedStateCounter;
+SIZE_ASSERT(gfdSkinnedStateCounter, 24);
+OFFSET_ASSERT(gfdSkinnedStateCounter, value, 0);
+OFFSET_ASSERT(gfdSkinnedStateCounter, unk8, 8);
+OFFSET_ASSERT(gfdSkinnedStateCounter, count, 16);
+OFFSET_ASSERT(gfdSkinnedStateCounter, unk12, 18);
 
-struct gfdStencilOpCmd_tag
+/// Size 0x10.
+typedef struct gfdStencilFuncCmd_tag
 {
-    u8 unk0[8];
-    gfdStencilOpEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdStencilOpCmd_tag, 16);
-OFFSET_ASSERT(gfdStencilOpCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdStencilOpCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pParam; ///< 0x8
+} gfdStencilFuncCmd;
+SIZE_ASSERT(gfdStencilFuncCmd, 16);
+OFFSET_ASSERT(gfdStencilFuncCmd, unk0, 0);
+OFFSET_ASSERT(gfdStencilFuncCmd, pParam, 8);
 
-struct gfdStencilOpEntry_tag
+/// Size 0x10.
+typedef struct gfdStencilOpCmd_tag
 {
-    u8 unk0[8];
-    s32 failOp;
-    s32 depthFailOp;
-    s32 passOp;
-};
-SIZE_ASSERT(gfdStencilOpEntry_tag, 20);
-OFFSET_ASSERT(gfdStencilOpEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdStencilOpEntry_tag, failOp, 8);
-OFFSET_ASSERT(gfdStencilOpEntry_tag, depthFailOp, 12);
-OFFSET_ASSERT(gfdStencilOpEntry_tag, passOp, 16);
+    u8 unk0[8]; ///< 0x0
+    gfdStencilOpEntry *pEntry; ///< 0x8
+} gfdStencilOpCmd;
+SIZE_ASSERT(gfdStencilOpCmd, 16);
+OFFSET_ASSERT(gfdStencilOpCmd, unk0, 0);
+OFFSET_ASSERT(gfdStencilOpCmd, pEntry, 8);
 
-struct gfdStencilTestCmd_tag
+/// Size 0x14.
+typedef struct gfdStencilOpEntry_tag
 {
-    u8 unk0[8];
-    gfdStencilTestEntry_tag *pEntry;
-};
-SIZE_ASSERT(gfdStencilTestCmd_tag, 16);
-OFFSET_ASSERT(gfdStencilTestCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdStencilTestCmd_tag, pEntry, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 failOp; ///< 0x8
+    s32 depthFailOp; ///< 0xC
+    s32 passOp; ///< 0x10
+} gfdStencilOpEntry;
+SIZE_ASSERT(gfdStencilOpEntry, 20);
+OFFSET_ASSERT(gfdStencilOpEntry, unk0, 0);
+OFFSET_ASSERT(gfdStencilOpEntry, failOp, 8);
+OFFSET_ASSERT(gfdStencilOpEntry, depthFailOp, 12);
+OFFSET_ASSERT(gfdStencilOpEntry, passOp, 16);
 
-struct gfdStencilTestEntry_tag
+/// Size 0x10.
+typedef struct gfdStencilTestCmd_tag
 {
-    u8 unk0[8];
-    u8 func;
-};
-SIZE_ASSERT(gfdStencilTestEntry_tag, 9);
-OFFSET_ASSERT(gfdStencilTestEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdStencilTestEntry_tag, func, 8);
+    u8 unk0[8]; ///< 0x0
+    gfdStencilTestEntry *pEntry; ///< 0x8
+} gfdStencilTestCmd;
+SIZE_ASSERT(gfdStencilTestCmd, 16);
+OFFSET_ASSERT(gfdStencilTestCmd, unk0, 0);
+OFFSET_ASSERT(gfdStencilTestCmd, pEntry, 8);
 
-struct gfdTextureCmd_tag
+/// Size 0x9.
+typedef struct gfdStencilTestEntry_tag
 {
-    u8 unk0[8];
-    s64 pCursor;
-};
-SIZE_ASSERT(gfdTextureCmd_tag, 16);
-OFFSET_ASSERT(gfdTextureCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdTextureCmd_tag, pCursor, 8);
+    u8 unk0[8]; ///< 0x0
+    u8 func; ///< 0x8
+} gfdStencilTestEntry;
+SIZE_ASSERT(gfdStencilTestEntry, 9);
+OFFSET_ASSERT(gfdStencilTestEntry, unk0, 0);
+OFFSET_ASSERT(gfdStencilTestEntry, func, 8);
 
-struct gfdThJobListEntry_tag
+/// Size 0x10.
+typedef struct gfdTextureCmd_tag
 {
-    u8 unk0[48];
-    s64 pNext;
-};
-SIZE_ASSERT(gfdThJobListEntry_tag, 56);
-OFFSET_ASSERT(gfdThJobListEntry_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobListEntry_tag, pNext, 48);
+    u8 unk0[8]; ///< 0x0
+    s64 pCursor; ///< 0x8
+} gfdTextureCmd;
+SIZE_ASSERT(gfdTextureCmd, 16);
+OFFSET_ASSERT(gfdTextureCmd, unk0, 0);
+OFFSET_ASSERT(gfdTextureCmd, pCursor, 8);
 
-struct gfdVertexBufferSlots_tag
+/// Size 0x38.
+typedef struct gfdThJobListEntry_tag
 {
-    u8 unk0[8];
-    s64 pBufferState;
-};
-SIZE_ASSERT(gfdVertexBufferSlots_tag, 16);
-OFFSET_ASSERT(gfdVertexBufferSlots_tag, unk0, 0);
-OFFSET_ASSERT(gfdVertexBufferSlots_tag, pBufferState, 8);
+    u8 unk0[48]; ///< 0x0
+    s64 pNext; ///< 0x30
+} gfdThJobListEntry;
+SIZE_ASSERT(gfdThJobListEntry, 56);
+OFFSET_ASSERT(gfdThJobListEntry, unk0, 0);
+OFFSET_ASSERT(gfdThJobListEntry, pNext, 48);
 
-struct gfdVertexFormatCmd_tag
+/// Size 0x10.
+typedef struct gfdVertexBufferSlots_tag
 {
-    u8 unk0[8];
-    s64 pParam;
-};
-SIZE_ASSERT(gfdVertexFormatCmd_tag, 16);
-OFFSET_ASSERT(gfdVertexFormatCmd_tag, unk0, 0);
-OFFSET_ASSERT(gfdVertexFormatCmd_tag, pParam, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pBufferState; ///< 0x8
+} gfdVertexBufferSlots;
+SIZE_ASSERT(gfdVertexBufferSlots, 16);
+OFFSET_ASSERT(gfdVertexBufferSlots, unk0, 0);
+OFFSET_ASSERT(gfdVertexBufferSlots, pBufferState, 8);
+
+/// Size 0x10.
+typedef struct gfdVertexFormatCmd_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pParam; ///< 0x8
+} gfdVertexFormatCmd;
+SIZE_ASSERT(gfdVertexFormatCmd, 16);
+OFFSET_ASSERT(gfdVertexFormatCmd, unk0, 0);
+OFFSET_ASSERT(gfdVertexFormatCmd, pParam, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 gfdDevCmdAllocCrowdRes(void);
-void gfdDevCmdUpdateCrowdRes(s64 *a0, gfdThJobListEntry_tag *a1, u64 a2, u32 a3);
+void gfdDevCmdUpdateCrowdRes(s64 *a0, gfdThJobListEntry *a1, u64 a2, u32 a3);
 s64(*(*gfdDevCmdExecute(s64(*(*result))(u64))))(u64);
-s64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs_tag *a0, long double a1);
-s64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs_tag *a0);
-s64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs_tag *a0);
-s64 gfdDevCmdExecSetGeometryVertexBuffers(gfdDevCmdVertexBufferArgs_tag *a0);
-s64 gfdDevCmdExecSetMaterial(gfdDevCmdMaterialArgs_tag *a0);
-s64 gfdDevCmdExecResetMaterial(gfdDevCmdResetMaterialArgs_tag *a0);
-s64 gfdDevCmdExecSetImmediateVertexFormat(gfdVertexFormatCmd_tag *a0);
-s64 gfdDevCmdExecDraw(gfdDrawCmd_tag *a0);
-s64 gfdDevCmdExecSetTextureSampler(gfdSamplerCmd_tag *a0);
-s64 gfdDevCmdExecSetTexture(gfdTextureCmd_tag *a0);
-u8 *gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd_tag *a0);
-u8 *gfdDevCmdExecSetBlendOp(gfdBlendOpCmd_tag *a0);
-u8 *gfdDevCmdExecSetBlendMode(gfdBlendModeCmd_tag *a0);
-s64 gfdDevCmdExecSetAlphaTest(gfdAlphaTestCmd_tag *a0, f32 a1);
-s64 gfdDevCmdExecSetColorMask(gfdColorMaskCmd_tag *a0);
-s64 gfdDevCmdExecSetStencilTestEnable(gfdStencilTestCmd_tag *a0);
-s64 gfdDevCmdExecSetStencilOp(gfdStencilOpCmd_tag *a0);
-u8 *gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd_tag *a0);
-s64 gfdDevCmdExecSetCullMode(gfdDevCmdCullStream_tag *a0);
-s64 gfdDevCmdExecSetVertexBuffers(gfdDevCmdVertexBufferList_tag *a0);
-s64 gfdDevCmdExecResetCullMode(gfdDevCmdResetStream_tag *a0);
+s64 gfdDevCmdExecSetMorphGeometry(gfdDevCmdMorphArgs *a0, long double a1);
+s64 gfdDevCmdExecSetSkinnedGeometry(gfdDevCmdSkinnedArgs *a0);
+s64 gfdDevCmdExecSetWorldMatrix(gfdDevCmdWorldArgs *a0);
+s64 gfdDevCmdExecSetGeometryVertexBuffers(gfdDevCmdVertexBufferArgs *a0);
+s64 gfdDevCmdExecSetMaterial(gfdDevCmdMaterialArgs *a0);
+s64 gfdDevCmdExecResetMaterial(gfdDevCmdResetMaterialArgs *a0);
+s64 gfdDevCmdExecSetImmediateVertexFormat(gfdVertexFormatCmd *a0);
+s64 gfdDevCmdExecDraw(gfdDrawCmd *a0);
+s64 gfdDevCmdExecSetTextureSampler(gfdSamplerCmd *a0);
+s64 gfdDevCmdExecSetTexture(gfdTextureCmd *a0);
+u8 *gfdDevCmdExecSetBlendFunc(gfdBlendFuncCmd *a0);
+u8 *gfdDevCmdExecSetBlendOp(gfdBlendOpCmd *a0);
+u8 *gfdDevCmdExecSetBlendMode(gfdBlendModeCmd *a0);
+s64 gfdDevCmdExecSetAlphaTest(gfdAlphaTestCmd *a0, f32 a1);
+s64 gfdDevCmdExecSetColorMask(gfdColorMaskCmd *a0);
+s64 gfdDevCmdExecSetStencilTestEnable(gfdStencilTestCmd *a0);
+s64 gfdDevCmdExecSetStencilOp(gfdStencilOpCmd *a0);
+u8 *gfdDevCmdExecSetStencilFunc(gfdStencilFuncCmd *a0);
+s64 gfdDevCmdExecSetCullMode(gfdDevCmdCullStream *a0);
+s64 gfdDevCmdExecSetVertexBuffers(gfdDevCmdVertexBufferList *a0);
+s64 gfdDevCmdExecResetCullMode(gfdDevCmdResetStream *a0);
 #ifdef __cplusplus
 }
 #endif

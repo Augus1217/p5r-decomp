@@ -3,12 +3,13 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x20.
 struct iitem_s
 {
-    iitem_s_0_t *pList;
-    iitem_s_8_t *pPrev;
-    iitem_s_10_t *pNext;
-    void *pWork;
+    iitem_s_0_t *pList; ///< 0x0
+    iitem_s_8_t *pPrev; ///< 0x8
+    iitem_s_10_t *pNext; ///< 0x10
+    void *pWork; ///< 0x18
 };
 SIZE_ASSERT(iitem_s, 32);
 OFFSET_ASSERT(iitem_s, pList, 0);
@@ -16,73 +17,97 @@ OFFSET_ASSERT(iitem_s, pPrev, 8);
 OFFSET_ASSERT(iitem_s, pNext, 16);
 OFFSET_ASSERT(iitem_s, pWork, 24);
 
+/// Size 0x20.
 struct iitem_s_0_t
 {
-    u8 unk0[24];
-    s64 pHandler;
+    u8 unk0[24]; ///< 0x0
+    s64 pHandler; ///< 0x18
 };
 SIZE_ASSERT(iitem_s_0_t, 32);
 OFFSET_ASSERT(iitem_s_0_t, unk0, 0);
 OFFSET_ASSERT(iitem_s_0_t, pHandler, 24);
 
+/// Size 0x10.
 struct iitem_s_10_t
 {
-    u8 unk0[8];
-    s64 value;
+    u8 unk0[8]; ///< 0x0
+    s64 value; ///< 0x8
 };
 SIZE_ASSERT(iitem_s_10_t, 16);
 OFFSET_ASSERT(iitem_s_10_t, unk0, 0);
 OFFSET_ASSERT(iitem_s_10_t, value, 8);
 
+/// Size 0x20.
 struct iitem_s_8_t
 {
-    u8 unk0[24];
-    iitem_s_8_t_18_t *unk18;
+    u8 unk0[24]; ///< 0x0
+    iitem_s_8_t_18_t *unk18; ///< 0x18
 };
 SIZE_ASSERT(iitem_s_8_t, 32);
 OFFSET_ASSERT(iitem_s_8_t, unk0, 0);
 OFFSET_ASSERT(iitem_s_8_t, unk18, 24);
 
+/// Size 0x50.
 struct iitem_s_8_t_18_t
 {
-    u8 unk0[72];
-    s64 unk48;
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
 };
 SIZE_ASSERT(iitem_s_8_t_18_t, 80);
 OFFSET_ASSERT(iitem_s_8_t_18_t, unk0, 0);
 OFFSET_ASSERT(iitem_s_8_t_18_t, unk48, 72);
 
+/// Size 0x28.
 struct ilist_s
 {
-    u8 Link[24];
-    void *proc;
-    void *pWork;
+    u8 Link[24]; ///< 0x0
+    void *proc; ///< 0x18
+    void *pWork; ///< 0x20
 };
 SIZE_ASSERT(ilist_s, 40);
 OFFSET_ASSERT(ilist_s, Link, 0);
 OFFSET_ASSERT(ilist_s, proc, 24);
 OFFSET_ASSERT(ilist_s, pWork, 32);
 
+/// Size 0x440.
 struct list_getParentList_ret_t
 {
-    u8 unk0[4];
-    s32 mode;
-    s32 mesId;
-    u8 flags;
-    u8 unkd[35];
-    s64 pMesManager;
-    u8 unk38[8];
-    s64 pMesOwner;
-    list_getParentList_ret_t_48_t *unk48;
-    u8 unk50[56];
-    s16 order;
-    u8 unk8a[6];
-    s16 status;
-    u8 unk92[390];
-    s16 listNum;
-    u8 unk21a[542];
-    s32 listId;
-    u8 pad_43c[4];
+    u8 unk0[4]; ///< 0x0
+    s32 mode; ///< 0x4
+    s32 mesId; ///< 0x8
+    u8 flags; ///< 0xC
+    u8 unkd[7]; ///< 0xD
+    s8 msgStatus; ///< 0x14
+    u8 unk15[27]; ///< 0x15
+    s64 pMesManager; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s64 pMesOwner; ///< 0x40
+    list_getParentList_ret_t_48_t *unk48; ///< 0x48
+    u8 unk50[56]; ///< 0x50
+    s16 order; ///< 0x88
+    u8 unk8a[6]; ///< 0x8A
+    s16 status; ///< 0x90
+    u8 unk92[278]; ///< 0x92
+    s32 drawState; ///< 0x1A8
+    u8 unk1ac[4]; ///< 0x1AC
+    s32 lineTick; ///< 0x1B0
+    s32 lineNum; ///< 0x1B4
+    void *pFont; ///< 0x1B8
+    _FRQ *pRowReq; ///< 0x1C0
+    s32 phase; ///< 0x1C8
+    f32 posY; ///< 0x1CC
+    f32 height; ///< 0x1D0
+    f32 width; ///< 0x1D4
+    u8 unk1d8[14]; ///< 0x1D8
+    s8 rankNo; ///< 0x1E6
+    s8 rankSub; ///< 0x1E7
+    u8 unk1e8[48]; ///< 0x1E8
+    s16 listNum; ///< 0x218
+    u8 unk21a[226]; ///< 0x21A
+    f32 scrollOfs; ///< 0x2FC
+    u8 unk300[312]; ///< 0x300
+    s32 listId; ///< 0x438
+    u8 pad_43c[4]; ///< 0x43C
 };
 SIZE_ASSERT(list_getParentList_ret_t, 1088);
 OFFSET_ASSERT(list_getParentList_ret_t, unk0, 0);
@@ -90,6 +115,8 @@ OFFSET_ASSERT(list_getParentList_ret_t, mode, 4);
 OFFSET_ASSERT(list_getParentList_ret_t, mesId, 8);
 OFFSET_ASSERT(list_getParentList_ret_t, flags, 12);
 OFFSET_ASSERT(list_getParentList_ret_t, unkd, 13);
+OFFSET_ASSERT(list_getParentList_ret_t, msgStatus, 20);
+OFFSET_ASSERT(list_getParentList_ret_t, unk15, 21);
 OFFSET_ASSERT(list_getParentList_ret_t, pMesManager, 48);
 OFFSET_ASSERT(list_getParentList_ret_t, unk38, 56);
 OFFSET_ASSERT(list_getParentList_ret_t, pMesOwner, 64);
@@ -99,28 +126,46 @@ OFFSET_ASSERT(list_getParentList_ret_t, order, 136);
 OFFSET_ASSERT(list_getParentList_ret_t, unk8a, 138);
 OFFSET_ASSERT(list_getParentList_ret_t, status, 144);
 OFFSET_ASSERT(list_getParentList_ret_t, unk92, 146);
+OFFSET_ASSERT(list_getParentList_ret_t, drawState, 424);
+OFFSET_ASSERT(list_getParentList_ret_t, unk1ac, 428);
+OFFSET_ASSERT(list_getParentList_ret_t, lineTick, 432);
+OFFSET_ASSERT(list_getParentList_ret_t, lineNum, 436);
+OFFSET_ASSERT(list_getParentList_ret_t, pFont, 440);
+OFFSET_ASSERT(list_getParentList_ret_t, pRowReq, 448);
+OFFSET_ASSERT(list_getParentList_ret_t, phase, 456);
+OFFSET_ASSERT(list_getParentList_ret_t, posY, 460);
+OFFSET_ASSERT(list_getParentList_ret_t, height, 464);
+OFFSET_ASSERT(list_getParentList_ret_t, width, 468);
+OFFSET_ASSERT(list_getParentList_ret_t, unk1d8, 472);
+OFFSET_ASSERT(list_getParentList_ret_t, rankNo, 486);
+OFFSET_ASSERT(list_getParentList_ret_t, rankSub, 487);
+OFFSET_ASSERT(list_getParentList_ret_t, unk1e8, 488);
 OFFSET_ASSERT(list_getParentList_ret_t, listNum, 536);
 OFFSET_ASSERT(list_getParentList_ret_t, unk21a, 538);
+OFFSET_ASSERT(list_getParentList_ret_t, scrollOfs, 764);
+OFFSET_ASSERT(list_getParentList_ret_t, unk300, 768);
 OFFSET_ASSERT(list_getParentList_ret_t, listId, 1080);
 
+/// Size 0x48.
 struct list_getParentList_ret_t_48_t
 {
-    u8 unk0[64];
-    s64 unk40;
+    u8 unk0[64]; ///< 0x0
+    s64 unk40; ///< 0x40
 };
 SIZE_ASSERT(list_getParentList_ret_t_48_t, 72);
 OFFSET_ASSERT(list_getParentList_ret_t_48_t, unk0, 0);
 OFFSET_ASSERT(list_getParentList_ret_t_48_t, unk40, 64);
 
+/// Size 0x158.
 struct list_getWork_ret_t
 {
-    u8 unk0[16];
-    s64 pWorkData;
-    s64 unk18;
-    u8 unk20[296];
-    s32 unk148;
-    u8 unk14c[8];
-    s32 workIndex;
+    u8 unk0[16]; ///< 0x0
+    s64 pWorkData; ///< 0x10
+    s64 unk18; ///< 0x18
+    u8 unk20[296]; ///< 0x20
+    s32 unk148; ///< 0x148
+    u8 unk14c[8]; ///< 0x14C
+    s32 workIndex; ///< 0x154
 };
 SIZE_ASSERT(list_getWork_ret_t, 344);
 OFFSET_ASSERT(list_getWork_ret_t, unk0, 0);

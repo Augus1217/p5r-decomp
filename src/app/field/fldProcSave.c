@@ -2,7 +2,7 @@
 #include "app/field/fldProcSave.h"
 
 INCLUDE_ASM(fldProcOptionTableSave); // __int64 fldProcOptionTableSave(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldProcOptionTableSwapEndian); // unsigned __int16 *fldProcOptionTableSwapEndian(appSaveBlockData_tag *)
+INCLUDE_ASM(fldProcOptionTableSwapEndian); // unsigned __int16 *fldProcOptionTableSwapEndian(appSaveBlockData *)
 INCLUDE_ASM(fldProcOptionTableLoad); // __int64 fldProcOptionTableLoad(__int64 a1, __int64 a2, __int64 a3)
 INCLUDE_ASM(fldProcOptionPointSave); // __int64 fldProcOptionPointSave(__int64 a1, __int64 a2, __int64 a3)
 INCLUDE_ASM(fldProcOptionPointLoad); // __int64 fldProcOptionPointLoad(__int64 a1, __int64 a2, __int64 a3)

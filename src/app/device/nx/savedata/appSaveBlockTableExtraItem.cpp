@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSaveBlockTableExtraItem.h"
 
-INCLUDE_ASM(_ZN26appSaveBlockTableExtraItemC1Ev); // void appSaveBlockTableExtraItem::appSaveBlockTableExtraItem(appSaveBlockTableExtraItem_tag *)
+INCLUDE_ASM(_ZN26appSaveBlockTableExtraItemC1Ev); // void appSaveBlockTableExtraItem::appSaveBlockTableExtraItem(appSaveBlockTableExtraItem_t *)
 INCLUDE_ASM(_ZN22appSaveBlockTableExtraD0Ev); // __int64 appSaveBlockTableExtra::~appSaveBlockTableExtra(appSaveBlockTableExtra *this)
 INCLUDE_ASM(_ZN22appSaveBlockTableExtra5ResetEv); // __int64 appSaveBlockTableExtra::Reset(appSaveBlockTableExtra *this)
 INCLUDE_ASM(_ZN22appSaveBlockTableExtra8GetCountEv); // unsigned __int64 appSaveBlockTableExtra::GetCount(appSaveBlockTableExtra *this)

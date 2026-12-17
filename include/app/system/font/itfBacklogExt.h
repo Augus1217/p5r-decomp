@@ -3,183 +3,221 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfBacklogDrawContext_tag
+/// Size 0x1150.
+typedef struct itfBacklogDrawContext_tag
 {
-    u8 unk0[40];
-    f32 unk28;
-    u8 unk2c[12];
-    s64 fadeState;
-    s32 keyIdx;
-    u8 unk44[20];
-    f32 posOffsetX;
-    u8 unk5c[4];
-    u8 posOffsetY;
-    u8 unk61[7];
-    s64 delayTime;
-    s32 unk70;
-    u8 unk74[4];
-    s32 unk78;
-    u8 unk7c[4];
-    s32 unk80;
-    u8 unk84[4];
-    f32 unk88;
-    u8 unk8c[4];
-    f32 unk90;
-    u8 unk94[4];
-    f32 unk98;
-    u8 unk9c[4];
-    f32 unka0;
-    u8 unka4[4];
-    f32 unka8;
-    u8 unkac[4];
-    f32 unkb0;
-    u8 unkb4[4];
-    f32 unkb8;
-    u8 unkbc[4];
-    f32 unkc0;
-    u8 unkc4[4];
-    s32 unkc8;
-    u8 unkcc[4];
-    f32 unkd0;
-    u8 unkd4[4];
-    f32 unkd8;
-    u8 unkdc[196];
-    u8 unk1a0;
-    u8 unk1a1[551];
-    f32 unk3c8;
-    u8 unk3cc[4];
-    f32 unk3d0;
-    u8 unk3d4[52];
-    f32 unk408;
-    u8 unk40c[4];
-    f32 scrollX;
-    u8 unk414[4];
-    f32 scrollY;
-    u8 unk41c[60];
-    f32 unk458;
-    u8 unk45c[4];
-    f32 unk460;
-    u8 unk464[36];
-    f32 unk488;
-    u8 unk48c[20];
-    f32 unk4a0;
-    u8 unk4a4[4];
-    f32 unk4a8;
-    u8 unk4ac[404];
-    s16 unk640;
-    u8 unk642[478];
-    f32 unk820;
-    u8 unk824[4];
-    f32 unk828;
-    u8 unk82c[4];
-    f32 unk830;
-    u8 unk834[20];
-    s16 unk848;
-    u8 unk84a[78];
-    s16 unk898;
-    u8 unk89a[1014];
-    u8 unkc90;
-    u8 unkc91[1199];
-    u8 unk1140;
-    u8 unk1141[7];
-    u8 unk1148;
-    u8 unk1149[7];
-};
-SIZE_ASSERT(itfBacklogDrawContext_tag, 4432);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk0, 0);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk28, 40);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk2c, 44);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, fadeState, 56);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, keyIdx, 64);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk44, 68);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, posOffsetX, 88);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk5c, 92);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, posOffsetY, 96);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk61, 97);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, delayTime, 104);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk70, 112);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk74, 116);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk78, 120);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk7c, 124);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk80, 128);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk84, 132);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk88, 136);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk8c, 140);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk90, 144);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk94, 148);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk98, 152);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk9c, 156);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unka0, 160);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unka4, 164);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unka8, 168);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkac, 172);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkb0, 176);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkb4, 180);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkb8, 184);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkbc, 188);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkc0, 192);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkc4, 196);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkc8, 200);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkcc, 204);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkd0, 208);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkd4, 212);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkd8, 216);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkdc, 220);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1a0, 416);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1a1, 417);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk3c8, 968);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk3cc, 972);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk3d0, 976);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk3d4, 980);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk408, 1032);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk40c, 1036);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, scrollX, 1040);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk414, 1044);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, scrollY, 1048);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk41c, 1052);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk458, 1112);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk45c, 1116);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk460, 1120);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk464, 1124);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk488, 1160);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk48c, 1164);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk4a0, 1184);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk4a4, 1188);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk4a8, 1192);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk4ac, 1196);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk640, 1600);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk642, 1602);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk820, 2080);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk824, 2084);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk828, 2088);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk82c, 2092);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk830, 2096);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk834, 2100);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk848, 2120);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk84a, 2122);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk898, 2200);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk89a, 2202);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkc90, 3216);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unkc91, 3217);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1140, 4416);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1141, 4417);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1148, 4424);
-OFFSET_ASSERT(itfBacklogDrawContext_tag, unk1149, 4425);
+    void *pPool; ///< 0x0
+    u8 unk8[4]; ///< 0x8
+    s8 flags; ///< 0xC
+    u8 unkd[7]; ///< 0xD
+    f32 animTime; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s32 curIdx; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 unk28; ///< 0x28
+    f32 startX; ///< 0x2C
+    u8 unk30[4]; ///< 0x30
+    s8 mode; ///< 0x34
+    u8 unk35[3]; ///< 0x35
+    s64 fadeState; ///< 0x38
+    s32 keyIdx; ///< 0x40
+    f32 baseX; ///< 0x44
+    f32 posBaseX; ///< 0x48
+    f32 posBaseY; ///< 0x4C
+    f32 posBaseZ; ///< 0x50
+    f32 rotBaseX; ///< 0x54
+    f32 posOffsetX; ///< 0x58
+    f32 rotBaseZ; ///< 0x5C
+    u8 posOffsetY; ///< 0x60
+    u8 unk61[3]; ///< 0x61
+    f32 randOffset; ///< 0x64
+    s64 delayTime; ///< 0x68
+    s32 unk70; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s32 unk78; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+    s32 unk80; ///< 0x80
+    u8 unk84[4]; ///< 0x84
+    f32 unk88; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    f32 unk90; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+    f32 unk98; ///< 0x98
+    u8 unk9c[4]; ///< 0x9C
+    f32 unka0; ///< 0xA0
+    u8 unka4[4]; ///< 0xA4
+    f32 unka8; ///< 0xA8
+    u8 unkac[4]; ///< 0xAC
+    f32 unkb0; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+    f32 unkb8; ///< 0xB8
+    u8 unkbc[4]; ///< 0xBC
+    f32 unkc0; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    s32 unkc8; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
+    f32 unkd0; ///< 0xD0
+    u8 unkd4[4]; ///< 0xD4
+    f32 unkd8; ///< 0xD8
+    u8 unkdc[180]; ///< 0xDC
+    s16 animIdx; ///< 0x190
+    s8 isActive; ///< 0x192
+    u8 unk193[13]; ///< 0x193
+    u8 unk1a0; ///< 0x1A0
+    u8 unk1a1[551]; ///< 0x1A1
+    f32 unk3c8; ///< 0x3C8
+    u8 unk3cc[4]; ///< 0x3CC
+    f32 unk3d0; ///< 0x3D0
+    u8 unk3d4[52]; ///< 0x3D4
+    f32 unk408; ///< 0x408
+    u8 unk40c[4]; ///< 0x40C
+    f32 scrollX; ///< 0x410
+    f32 scrollSpd; ///< 0x414
+    f32 scrollY; ///< 0x418
+    u8 unk41c[60]; ///< 0x41C
+    f32 unk458; ///< 0x458
+    u8 unk45c[4]; ///< 0x45C
+    f32 unk460; ///< 0x460
+    u8 unk464[36]; ///< 0x464
+    f32 unk488; ///< 0x488
+    u8 unk48c[20]; ///< 0x48C
+    f32 unk4a0; ///< 0x4A0
+    u8 unk4a4[4]; ///< 0x4A4
+    f32 unk4a8; ///< 0x4A8
+    u8 unk4ac[404]; ///< 0x4AC
+    s16 unk640; ///< 0x640
+    u8 unk642[478]; ///< 0x642
+    f32 unk820; ///< 0x820
+    u8 unk824[4]; ///< 0x824
+    f32 unk828; ///< 0x828
+    u8 unk82c[4]; ///< 0x82C
+    f32 unk830; ///< 0x830
+    u8 unk834[20]; ///< 0x834
+    s16 unk848; ///< 0x848
+    u8 unk84a[78]; ///< 0x84A
+    s16 unk898; ///< 0x898
+    u8 unk89a[1014]; ///< 0x89A
+    u8 unkc90; ///< 0xC90
+    u8 unkc91[1199]; ///< 0xC91
+    u8 unk1140; ///< 0x1140
+    u8 unk1141[7]; ///< 0x1141
+    u8 unk1148; ///< 0x1148
+    u8 unk1149[7]; ///< 0x1149
+} itfBacklogDrawContext;
+SIZE_ASSERT(itfBacklogDrawContext, 4432);
+OFFSET_ASSERT(itfBacklogDrawContext, pPool, 0);
+OFFSET_ASSERT(itfBacklogDrawContext, unk8, 8);
+OFFSET_ASSERT(itfBacklogDrawContext, flags, 12);
+OFFSET_ASSERT(itfBacklogDrawContext, unkd, 13);
+OFFSET_ASSERT(itfBacklogDrawContext, animTime, 20);
+OFFSET_ASSERT(itfBacklogDrawContext, unk18, 24);
+OFFSET_ASSERT(itfBacklogDrawContext, curIdx, 32);
+OFFSET_ASSERT(itfBacklogDrawContext, unk24, 36);
+OFFSET_ASSERT(itfBacklogDrawContext, unk28, 40);
+OFFSET_ASSERT(itfBacklogDrawContext, startX, 44);
+OFFSET_ASSERT(itfBacklogDrawContext, unk30, 48);
+OFFSET_ASSERT(itfBacklogDrawContext, mode, 52);
+OFFSET_ASSERT(itfBacklogDrawContext, unk35, 53);
+OFFSET_ASSERT(itfBacklogDrawContext, fadeState, 56);
+OFFSET_ASSERT(itfBacklogDrawContext, keyIdx, 64);
+OFFSET_ASSERT(itfBacklogDrawContext, baseX, 68);
+OFFSET_ASSERT(itfBacklogDrawContext, posBaseX, 72);
+OFFSET_ASSERT(itfBacklogDrawContext, posBaseY, 76);
+OFFSET_ASSERT(itfBacklogDrawContext, posBaseZ, 80);
+OFFSET_ASSERT(itfBacklogDrawContext, rotBaseX, 84);
+OFFSET_ASSERT(itfBacklogDrawContext, posOffsetX, 88);
+OFFSET_ASSERT(itfBacklogDrawContext, rotBaseZ, 92);
+OFFSET_ASSERT(itfBacklogDrawContext, posOffsetY, 96);
+OFFSET_ASSERT(itfBacklogDrawContext, unk61, 97);
+OFFSET_ASSERT(itfBacklogDrawContext, randOffset, 100);
+OFFSET_ASSERT(itfBacklogDrawContext, delayTime, 104);
+OFFSET_ASSERT(itfBacklogDrawContext, unk70, 112);
+OFFSET_ASSERT(itfBacklogDrawContext, unk74, 116);
+OFFSET_ASSERT(itfBacklogDrawContext, unk78, 120);
+OFFSET_ASSERT(itfBacklogDrawContext, unk7c, 124);
+OFFSET_ASSERT(itfBacklogDrawContext, unk80, 128);
+OFFSET_ASSERT(itfBacklogDrawContext, unk84, 132);
+OFFSET_ASSERT(itfBacklogDrawContext, unk88, 136);
+OFFSET_ASSERT(itfBacklogDrawContext, unk8c, 140);
+OFFSET_ASSERT(itfBacklogDrawContext, unk90, 144);
+OFFSET_ASSERT(itfBacklogDrawContext, unk94, 148);
+OFFSET_ASSERT(itfBacklogDrawContext, unk98, 152);
+OFFSET_ASSERT(itfBacklogDrawContext, unk9c, 156);
+OFFSET_ASSERT(itfBacklogDrawContext, unka0, 160);
+OFFSET_ASSERT(itfBacklogDrawContext, unka4, 164);
+OFFSET_ASSERT(itfBacklogDrawContext, unka8, 168);
+OFFSET_ASSERT(itfBacklogDrawContext, unkac, 172);
+OFFSET_ASSERT(itfBacklogDrawContext, unkb0, 176);
+OFFSET_ASSERT(itfBacklogDrawContext, unkb4, 180);
+OFFSET_ASSERT(itfBacklogDrawContext, unkb8, 184);
+OFFSET_ASSERT(itfBacklogDrawContext, unkbc, 188);
+OFFSET_ASSERT(itfBacklogDrawContext, unkc0, 192);
+OFFSET_ASSERT(itfBacklogDrawContext, unkc4, 196);
+OFFSET_ASSERT(itfBacklogDrawContext, unkc8, 200);
+OFFSET_ASSERT(itfBacklogDrawContext, unkcc, 204);
+OFFSET_ASSERT(itfBacklogDrawContext, unkd0, 208);
+OFFSET_ASSERT(itfBacklogDrawContext, unkd4, 212);
+OFFSET_ASSERT(itfBacklogDrawContext, unkd8, 216);
+OFFSET_ASSERT(itfBacklogDrawContext, unkdc, 220);
+OFFSET_ASSERT(itfBacklogDrawContext, animIdx, 400);
+OFFSET_ASSERT(itfBacklogDrawContext, isActive, 402);
+OFFSET_ASSERT(itfBacklogDrawContext, unk193, 403);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1a0, 416);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1a1, 417);
+OFFSET_ASSERT(itfBacklogDrawContext, unk3c8, 968);
+OFFSET_ASSERT(itfBacklogDrawContext, unk3cc, 972);
+OFFSET_ASSERT(itfBacklogDrawContext, unk3d0, 976);
+OFFSET_ASSERT(itfBacklogDrawContext, unk3d4, 980);
+OFFSET_ASSERT(itfBacklogDrawContext, unk408, 1032);
+OFFSET_ASSERT(itfBacklogDrawContext, unk40c, 1036);
+OFFSET_ASSERT(itfBacklogDrawContext, scrollX, 1040);
+OFFSET_ASSERT(itfBacklogDrawContext, scrollSpd, 1044);
+OFFSET_ASSERT(itfBacklogDrawContext, scrollY, 1048);
+OFFSET_ASSERT(itfBacklogDrawContext, unk41c, 1052);
+OFFSET_ASSERT(itfBacklogDrawContext, unk458, 1112);
+OFFSET_ASSERT(itfBacklogDrawContext, unk45c, 1116);
+OFFSET_ASSERT(itfBacklogDrawContext, unk460, 1120);
+OFFSET_ASSERT(itfBacklogDrawContext, unk464, 1124);
+OFFSET_ASSERT(itfBacklogDrawContext, unk488, 1160);
+OFFSET_ASSERT(itfBacklogDrawContext, unk48c, 1164);
+OFFSET_ASSERT(itfBacklogDrawContext, unk4a0, 1184);
+OFFSET_ASSERT(itfBacklogDrawContext, unk4a4, 1188);
+OFFSET_ASSERT(itfBacklogDrawContext, unk4a8, 1192);
+OFFSET_ASSERT(itfBacklogDrawContext, unk4ac, 1196);
+OFFSET_ASSERT(itfBacklogDrawContext, unk640, 1600);
+OFFSET_ASSERT(itfBacklogDrawContext, unk642, 1602);
+OFFSET_ASSERT(itfBacklogDrawContext, unk820, 2080);
+OFFSET_ASSERT(itfBacklogDrawContext, unk824, 2084);
+OFFSET_ASSERT(itfBacklogDrawContext, unk828, 2088);
+OFFSET_ASSERT(itfBacklogDrawContext, unk82c, 2092);
+OFFSET_ASSERT(itfBacklogDrawContext, unk830, 2096);
+OFFSET_ASSERT(itfBacklogDrawContext, unk834, 2100);
+OFFSET_ASSERT(itfBacklogDrawContext, unk848, 2120);
+OFFSET_ASSERT(itfBacklogDrawContext, unk84a, 2122);
+OFFSET_ASSERT(itfBacklogDrawContext, unk898, 2200);
+OFFSET_ASSERT(itfBacklogDrawContext, unk89a, 2202);
+OFFSET_ASSERT(itfBacklogDrawContext, unkc90, 3216);
+OFFSET_ASSERT(itfBacklogDrawContext, unkc91, 3217);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1140, 4416);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1141, 4417);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1148, 4424);
+OFFSET_ASSERT(itfBacklogDrawContext, unk1149, 4425);
 
-struct itfBacklogDrawList_tag
+/// Size 0x10.
+typedef struct itfBacklogDrawList_tag
 {
-    u8 unk0[8];
-    s64 pList;
-};
-SIZE_ASSERT(itfBacklogDrawList_tag, 16);
-OFFSET_ASSERT(itfBacklogDrawList_tag, unk0, 0);
-OFFSET_ASSERT(itfBacklogDrawList_tag, pList, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pList; ///< 0x8
+} itfBacklogDrawList_t;
+SIZE_ASSERT(itfBacklogDrawList_t, 16);
+OFFSET_ASSERT(itfBacklogDrawList_t, unk0, 0);
+OFFSET_ASSERT(itfBacklogDrawList_t, pList, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext_tag *a1_);
-void itfBacklogDrawItem(itfBacklogDrawList_tag *a0, s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
+s64 itfBacklogDrawOT_Callback(s64 a1, itfBacklogDrawContext *a1_);
+void itfBacklogDrawItem(itfBacklogDrawList_t *a0, s32 a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 #ifdef __cplusplus
 }
 #endif

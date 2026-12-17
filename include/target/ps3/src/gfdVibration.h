@@ -3,151 +3,127 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdFifoBuffer_fields
-{
-    s32 m_Size;
-    u8 m_unkc[60];
-    s32 m_Count;
-    s32 m_State;
-};
-SIZE_ASSERT(gfdFifoBuffer_fields, 72);
-OFFSET_ASSERT(gfdFifoBuffer_fields, m_Size, 0);
-OFFSET_ASSERT(gfdFifoBuffer_fields, m_unkc, 4);
-OFFSET_ASSERT(gfdFifoBuffer_fields, m_Count, 64);
-OFFSET_ASSERT(gfdFifoBuffer_fields, m_State, 68);
-
 #ifdef __cplusplus
-struct gfdFifoBuffer
+/// Size 0x50.
+class gfdFifoBuffer
 {
-    gfdFifoBuffer_fields fields;
-    virtual ~gfdFifoBuffer();
+public:
+    s32 m_Size; ///< 0x8
+    u8 m_unkc[60]; ///< 0xC
+    s32 m_Count; ///< 0x48
+    s32 m_State; ///< 0x4C
+
+    virtual s64 DevNop3();
+    virtual s64 dtor_del();
+    virtual void VibrationAltSetMode();
+    virtual s64 VibrationAltGetMode();
+    virtual s64 VibrationAltGetInfo(u64 a0);
+    ~gfdFifoBuffer();
 };
-#else
-struct gfdFifoBuffer
-{
-    gfdFifoBuffer_vtbl *__vftable;
-    gfdFifoBuffer_fields fields;
-};
-#endif
 SIZE_ASSERT(gfdFifoBuffer, 80);
-OFFSET_ASSERT(gfdFifoBuffer, fields, 8);
-
-struct gfdFifoBuffer_vtbl
-{
-    s64(*DevNop3)(void);
-    s64(*dtor_del)(void);
-    void(*VibrationAltSetMode)(s32 *);
-    s64(*VibrationAltGetMode)(void);
-    s64(*VibrationAltGetInfo)(void *, u64);
-};
-SIZE_ASSERT(gfdFifoBuffer_vtbl, 40);
-OFFSET_ASSERT(gfdFifoBuffer_vtbl, DevNop3, 0);
-OFFSET_ASSERT(gfdFifoBuffer_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfdFifoBuffer_vtbl, VibrationAltSetMode, 16);
-OFFSET_ASSERT(gfdFifoBuffer_vtbl, VibrationAltGetMode, 24);
-OFFSET_ASSERT(gfdFifoBuffer_vtbl, VibrationAltGetInfo, 32);
-
-struct gfdPacketBuffer_fields
-{
-    s32 m_Size;
-    u8 m_unkc[60];
-    s32 m_Num;
-    s32 m_State;
-};
-SIZE_ASSERT(gfdPacketBuffer_fields, 72);
-OFFSET_ASSERT(gfdPacketBuffer_fields, m_Size, 0);
-OFFSET_ASSERT(gfdPacketBuffer_fields, m_unkc, 4);
-OFFSET_ASSERT(gfdPacketBuffer_fields, m_Num, 64);
-OFFSET_ASSERT(gfdPacketBuffer_fields, m_State, 68);
+OFFSET_ASSERT(gfdFifoBuffer, m_Size, 8);
+OFFSET_ASSERT(gfdFifoBuffer, m_unkc, 12);
+OFFSET_ASSERT(gfdFifoBuffer, m_Count, 72);
+OFFSET_ASSERT(gfdFifoBuffer, m_State, 76);
+#endif
 
 #ifdef __cplusplus
-struct gfdPacketBuffer
+/// Size 0x50.
+class gfdPacketBuffer
 {
-    gfdPacketBuffer_fields fields;
-    virtual ~gfdPacketBuffer();
+public:
+    s32 m_Size; ///< 0x8
+    u8 m_unkc[60]; ///< 0xC
+    s32 m_Num; ///< 0x48
+    s32 m_State; ///< 0x4C
+
+    virtual s64 DevNop3();
+    virtual s64 dtor_del();
+    virtual void VibrationExtSetMode();
+    virtual s64 VibrationExtGetMode();
+    virtual s64 VibrationDeviceListGetInfo(u64 a0);
+    ~gfdPacketBuffer();
 };
-#else
-struct gfdPacketBuffer
-{
-    gfdPacketBuffer_vtbl *__vftable;
-    gfdPacketBuffer_fields fields;
-};
-#endif
 SIZE_ASSERT(gfdPacketBuffer, 80);
-OFFSET_ASSERT(gfdPacketBuffer, fields, 8);
-
-struct gfdPacketBuffer_vtbl
-{
-    s64(*DevNop3)(void);
-    s64(*dtor_del)(void);
-    void(*VibrationExtSetMode)(s32 *);
-    s64(*VibrationExtGetMode)(void);
-    s64(*VibrationDeviceListGetInfo)(void *, u64);
-};
-SIZE_ASSERT(gfdPacketBuffer_vtbl, 40);
-OFFSET_ASSERT(gfdPacketBuffer_vtbl, DevNop3, 0);
-OFFSET_ASSERT(gfdPacketBuffer_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfdPacketBuffer_vtbl, VibrationExtSetMode, 16);
-OFFSET_ASSERT(gfdPacketBuffer_vtbl, VibrationExtGetMode, 24);
-OFFSET_ASSERT(gfdPacketBuffer_vtbl, VibrationDeviceListGetInfo, 32);
-
-struct gfdRingBuffer_fields
-{
-    s32 m_Size;
-    u8 m_unkc[60];
-    s32 m_Count;
-    s32 m_State;
-};
-SIZE_ASSERT(gfdRingBuffer_fields, 72);
-OFFSET_ASSERT(gfdRingBuffer_fields, m_Size, 0);
-OFFSET_ASSERT(gfdRingBuffer_fields, m_unkc, 4);
-OFFSET_ASSERT(gfdRingBuffer_fields, m_Count, 64);
-OFFSET_ASSERT(gfdRingBuffer_fields, m_State, 68);
+OFFSET_ASSERT(gfdPacketBuffer, m_Size, 8);
+OFFSET_ASSERT(gfdPacketBuffer, m_unkc, 12);
+OFFSET_ASSERT(gfdPacketBuffer, m_Num, 72);
+OFFSET_ASSERT(gfdPacketBuffer, m_State, 76);
+#endif
 
 #ifdef __cplusplus
-struct gfdRingBuffer
+/// Size 0x50.
+class gfdRingBuffer
 {
-    gfdRingBuffer_fields fields;
-    virtual ~gfdRingBuffer();
-};
-#else
-struct gfdRingBuffer
-{
-    gfdRingBuffer_vtbl *__vftable;
-    gfdRingBuffer_fields fields;
-};
-#endif
-SIZE_ASSERT(gfdRingBuffer, 80);
-OFFSET_ASSERT(gfdRingBuffer, fields, 8);
+public:
+    s32 m_Size; ///< 0x8
+    u8 m_unkc[60]; ///< 0xC
+    s32 m_Count; ///< 0x48
+    s32 m_State; ///< 0x4C
 
-struct gfdRingBuffer_vtbl
-{
-    s64(*DevNop3)(void);
-    s64(*dtor_del)(void);
-    void(*VibrationPrimarySetMode)(s32 *);
-    s64(*VibrationPrimaryGetMode)(void);
-    s64(*VibrationPrimaryGetInfo)(void *, u64);
+    virtual s64 DevNop3();
+    virtual s64 dtor_del();
+    virtual void VibrationPrimarySetMode();
+    virtual s64 VibrationPrimaryGetMode();
+    virtual s64 VibrationPrimaryGetInfo(u64 a0);
+    ~gfdRingBuffer();
 };
-SIZE_ASSERT(gfdRingBuffer_vtbl, 40);
-OFFSET_ASSERT(gfdRingBuffer_vtbl, DevNop3, 0);
-OFFSET_ASSERT(gfdRingBuffer_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfdRingBuffer_vtbl, VibrationPrimarySetMode, 16);
-OFFSET_ASSERT(gfdRingBuffer_vtbl, VibrationPrimaryGetMode, 24);
-OFFSET_ASSERT(gfdRingBuffer_vtbl, VibrationPrimaryGetInfo, 32);
+SIZE_ASSERT(gfdRingBuffer, 80);
+OFFSET_ASSERT(gfdRingBuffer, m_Size, 8);
+OFFSET_ASSERT(gfdRingBuffer, m_unkc, 12);
+OFFSET_ASSERT(gfdRingBuffer, m_Count, 72);
+OFFSET_ASSERT(gfdRingBuffer, m_State, 76);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+#ifdef __cplusplus
 void gfdVibrationPrimarySetMode(gfdRingBuffer *a0, s32 *a1);
+#else
+void gfdVibrationPrimarySetMode(void *a0, s32 *a1);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationPrimaryGetMode(gfdRingBuffer *a0);
+#else
+s64 gfdVibrationPrimaryGetMode(void *a0);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationPrimaryGetInfo(gfdRingBuffer *a0, void *a1, u64 a2);
+#else
+s64 gfdVibrationPrimaryGetInfo(void *a0, void *a1, u64 a2);
+#endif
+#ifdef __cplusplus
 void gfdVibrationAltSetMode(gfdFifoBuffer *a0, s32 *a1);
+#else
+void gfdVibrationAltSetMode(void *a0, s32 *a1);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationAltGetMode(gfdFifoBuffer *a0);
+#else
+s64 gfdVibrationAltGetMode(void *a0);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationAltGetInfo(gfdFifoBuffer *a0, void *a1, u64 a2);
+#else
+s64 gfdVibrationAltGetInfo(void *a0, void *a1, u64 a2);
+#endif
 void gfdDevNop3(s64 a0);
+#ifdef __cplusplus
 void gfdVibrationExtSetMode(gfdPacketBuffer *a0, s32 *a1);
+#else
+void gfdVibrationExtSetMode(void *a0, s32 *a1);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationExtGetMode(gfdPacketBuffer *a0);
+#else
+s64 gfdVibrationExtGetMode(void *a0);
+#endif
+#ifdef __cplusplus
 s64 gfdVibrationDeviceListGetInfo(gfdPacketBuffer *a0, void *a1, u64 a2);
+#else
+s64 gfdVibrationDeviceListGetInfo(void *a0, void *a1, u64 a2);
+#endif
 #ifdef __cplusplus
 }
 #endif

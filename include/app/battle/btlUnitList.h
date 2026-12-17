@@ -3,69 +3,54 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlActionWork_tag
+/// Size 0xB48.
+typedef struct btlActionWork_tag
 {
-    u8 unk0[304];
-    s64 pEntryHead;
-    u8 unk138[324];
-    s32 encounterId;
-    u8 unk280[2240];
-    s32 unkb40;
-    u8 pad_b44[4];
-};
-SIZE_ASSERT(btlActionWork_tag, 2888);
-OFFSET_ASSERT(btlActionWork_tag, unk0, 0);
-OFFSET_ASSERT(btlActionWork_tag, pEntryHead, 304);
-OFFSET_ASSERT(btlActionWork_tag, unk138, 312);
-OFFSET_ASSERT(btlActionWork_tag, encounterId, 636);
-OFFSET_ASSERT(btlActionWork_tag, unk280, 640);
-OFFSET_ASSERT(btlActionWork_tag, unkb40, 2880);
-
-struct btlUnitList_fields
-{
-    s64 m_pAllocOps;
-    u8 m_unk10[4];
-    s32 m_Mode;
-    u8 m_unk18[4];
-    s32 m_Stage;
-    s32 m_Count;
-    s16 m_Index;
-    u8 m_unk26[2];
-    s64 m_pCurrent;
-    u8 m_unk30[4];
-    s32 m_Flags;
-    u8 m_unk38[16];
-    s64 m_pRecordList;
-    u8 m_unk50[8];
-    s64 m_pLast;
-    s32 m_RecordNum;
-    u8 m_unk64[20];
-};
-SIZE_ASSERT(btlUnitList_fields, 112);
-OFFSET_ASSERT(btlUnitList_fields, m_pAllocOps, 0);
-OFFSET_ASSERT(btlUnitList_fields, m_unk10, 8);
-OFFSET_ASSERT(btlUnitList_fields, m_Mode, 12);
-OFFSET_ASSERT(btlUnitList_fields, m_unk18, 16);
-OFFSET_ASSERT(btlUnitList_fields, m_Stage, 20);
-OFFSET_ASSERT(btlUnitList_fields, m_Count, 24);
-OFFSET_ASSERT(btlUnitList_fields, m_Index, 28);
-OFFSET_ASSERT(btlUnitList_fields, m_unk26, 30);
-OFFSET_ASSERT(btlUnitList_fields, m_pCurrent, 32);
-OFFSET_ASSERT(btlUnitList_fields, m_unk30, 40);
-OFFSET_ASSERT(btlUnitList_fields, m_Flags, 44);
-OFFSET_ASSERT(btlUnitList_fields, m_unk38, 48);
-OFFSET_ASSERT(btlUnitList_fields, m_pRecordList, 64);
-OFFSET_ASSERT(btlUnitList_fields, m_unk50, 72);
-OFFSET_ASSERT(btlUnitList_fields, m_pLast, 80);
-OFFSET_ASSERT(btlUnitList_fields, m_RecordNum, 88);
-OFFSET_ASSERT(btlUnitList_fields, m_unk64, 92);
+    u8 unk0[304]; ///< 0x0
+    s64 pEntryHead; ///< 0x130
+    u8 unk138[324]; ///< 0x138
+    s32 encounterId; ///< 0x27C
+    u8 unk280[2240]; ///< 0x280
+    s32 unkb40; ///< 0xB40
+    u8 pad_b44[4]; ///< 0xB44
+} btlActionWork_t;
+SIZE_ASSERT(btlActionWork_t, 2888);
+OFFSET_ASSERT(btlActionWork_t, unk0, 0);
+OFFSET_ASSERT(btlActionWork_t, pEntryHead, 304);
+OFFSET_ASSERT(btlActionWork_t, unk138, 312);
+OFFSET_ASSERT(btlActionWork_t, encounterId, 636);
+OFFSET_ASSERT(btlActionWork_t, unk280, 640);
+OFFSET_ASSERT(btlActionWork_t, unkb40, 2880);
 
 #ifdef __cplusplus
-struct btlUnitList
+/// Size 0x78.
+class btlUnitList
 {
-    btlUnitList_fields fields;
+public:
+    s64 m_pAllocOps; ///< 0x8
+    s8 m_pHead; ///< 0x10
+    u8 m_unk11[3]; ///< 0x11
+    s32 m_Mode; ///< 0x14
+    s32 m_Id; ///< 0x18
+    s32 m_Stage; ///< 0x1C
+    s32 m_Count; ///< 0x20
+    s16 m_Index; ///< 0x24
+    u8 m_unk26[2]; ///< 0x26
+    s64 m_pCurrent; ///< 0x28
+    s16 m_State; ///< 0x30
+    u8 m_unk32[2]; ///< 0x32
+    s32 m_Flags; ///< 0x34
+    u8 m_unk38[16]; ///< 0x38
+    s64 m_pRecordList; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    s64 m_pLast; ///< 0x58
+    s32 m_RecordNum; ///< 0x60
+    u8 m_unk64[12]; ///< 0x64
+    s32 m_pEnd; ///< 0x70
+    u8 m_unk74[4]; ///< 0x74
+
     virtual ~btlUnitList();
-    virtual void Update(btl_Package*a0, char a1, long double a2);
+    virtual void Update(btl::Package *a0, char a1, long double a2);
     virtual void CreateRand();
     virtual void CreateByMode();
     virtual void AddByFlag();
@@ -101,225 +86,99 @@ struct btlUnitList
     virtual void EnsureSlotD();
     virtual void EnsureSlotE();
     virtual void EnsureSlotF();
-    virtual s64 ExecuteAction(btlActionWork*a0, btl_action_Participate*a1);
-    virtual s64 CheckSupport(btlActionWorkHeader*a0, unsigned long*a1);
-    virtual bool CheckActionUnit(fldFieldState_tag*a0, unsigned short a1, unsigned short a2);
+    virtual s64 EnsureSlot();
+    virtual s64 EnsureSlotAlt();
+    virtual s64 SpawnFlagged();
+    virtual s64 ApplyPackage();
+    virtual s64 CreateMarkedAlt();
+    virtual s64 Nop();
+    virtual s64 AddEnemyNode();
+    virtual s64 AddRandNode();
+    virtual s64 AddUniqueNode();
+    virtual s64 AddModeNode();
+    virtual s64 Idle();
+    virtual s64 Pause();
+    virtual s64 Resume();
+    virtual s64 Cancel();
+    virtual s64 Finish();
+    virtual s64 Skip();
+    virtual s64 Commit();
+    virtual s64 btlFieldBuilder_Clear();
+    virtual s64 AddPairNode();
+    virtual s64 AddDuoNode();
+    virtual s64 AddOnceNode();
+    virtual s64 AddTripleNode();
+    virtual s64 NewNode();
+    virtual s64 SelectFormation();
+    virtual s64 AddCoinNode();
+    virtual s64 RunActions();
+    virtual s64 AddChoiceNode();
+    virtual s64 AddPickNode();
+    virtual s64 AddStepNode();
+    virtual s64 ResetAddNode();
+    virtual s64 Hold();
+    virtual s64 Wait();
+    virtual s64 Flush();
+    virtual s64 ResetAddTripleNode();
+    virtual s64 ResetAddNodeSet();
+    virtual s64 ResetAddNodeKind();
+    virtual s64 PushSupportMsg();
+    virtual s64 PushSupportMsgAlt();
+    virtual s64 AddFlagNode();
+    virtual s64 ResetAddNodeRand();
+    virtual s64 PushMsg();
+    virtual s64 PushMsgFlagged();
+    virtual s64 FindMsg();
+    virtual s64 GetRate();
+    virtual s64 CheckParty();
+    virtual s64 CheckPartyMember();
+    virtual s64 CheckChance();
+    virtual s64 ExecuteAction(btlActionWork *a0, btl::action::Participate *a1);
+    virtual s64 SelectTarget();
+    virtual s64 SelectEncount();
+    virtual s64 SelectRandomFire();
+    virtual s64 SelectAllyDead();
+    virtual s64 SelectAllyDying();
+    virtual s64 SelectAllyDown();
+    virtual s64 SelectCommand();
+    virtual s64 CheckSupport(btlActionWorkHeader *a0, unsigned long *a1);
+    virtual s64 SelectEnemyDead();
+    virtual bool CheckActionUnit(fldFieldState *a0, unsigned short a1, unsigned short a2);
+    virtual s64 PushMsgWeak();
+    virtual s64 PushMsgCritical();
 };
-#else
-struct btlUnitList
-{
-    btlUnitList_vtbl *__vftable;
-    btlUnitList_fields fields;
-};
-#endif
 SIZE_ASSERT(btlUnitList, 120);
-OFFSET_ASSERT(btlUnitList, fields, 8);
-
-struct btlUnitList_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Update)(void);
-    s64(*CreateRand)(void);
-    s64(*CreateByMode)(void);
-    s64(*AddByFlag)(void);
-    s64(*AddBattle)(void);
-    s64(*AddStatus)(void);
-    s64(*CreatePlaced)(void);
-    s64(*AddFlagged)(void);
-    s64(*AddById)(void);
-    s64(*UpdateTurn)(void);
-    s64(*Reset)(void);
-    s64(*UpdatePkg)(void);
-    s64(*UpdatePkgEnemy)(void);
-    s64(*CreateRandB)(void);
-    s64(*SetEnemy)(void);
-    s64(*SetEnemyAct)(void);
-    s64(*SetEnemyBuf)(void);
-    s64(*TurnStep)(void);
-    s64(*SetStatusBad)(void);
-    s64(*CreateRandC)(void);
-    s64(*Clear)(void);
-    s64(*Rebuild)(void);
-    s64(*ResetMarkedA)(void);
-    s64(*ResetMarkedB)(void);
-    s64(*CreateLinked)(void);
-    s64(*CreateMarked)(void);
-    s64(*NoopFirst)(void);
-    s64(*NoopSecond)(void);
-    s64(*SpawnRandomA)(void);
-    s64(*SpawnRandomB)(void);
-    s64(*EnsureSlotA)(void);
-    s64(*EnsureSlotB)(void);
-    s64(*EnsureSlotC)(void);
-    s64(*EnsureSlotD)(void);
-    s64(*EnsureSlotE)(void);
-    s64(*EnsureSlotF)(void);
-    s64(*EnsureSlot)(void);
-    s64(*EnsureSlotAlt)(void);
-    s64(*SpawnFlagged)(void);
-    s64(*ApplyPackage)(void);
-    s64(*CreateMarkedAlt)(void);
-    s64(*Nop)(void);
-    s64(*AddEnemyNode)(void);
-    s64(*AddRandNode)(void);
-    s64(*AddUniqueNode)(void);
-    s64(*AddModeNode)(void);
-    s64(*Idle)(void);
-    s64(*Pause)(void);
-    s64(*Resume)(void);
-    s64(*Cancel)(void);
-    s64(*Finish)(void);
-    s64(*Skip)(void);
-    s64(*Commit)(void);
-    s64(*btlFieldBuilder_Clear)(void);
-    s64(*AddPairNode)(void);
-    s64(*AddDuoNode)(void);
-    s64(*AddOnceNode)(void);
-    s64(*AddTripleNode)(void);
-    s64(*NewNode)(void);
-    s64(*SelectFormation)(void);
-    s64(*AddCoinNode)(void);
-    s64(*RunActions)(void);
-    s64(*AddChoiceNode)(void);
-    s64(*AddPickNode)(void);
-    s64(*AddStepNode)(void);
-    s64(*ResetAddNode)(void);
-    s64(*Hold)(void);
-    s64(*Wait)(void);
-    s64(*Flush)(void);
-    s64(*ResetAddTripleNode)(void);
-    s64(*ResetAddNodeSet)(void);
-    s64(*ResetAddNodeKind)(void);
-    s64(*PushSupportMsg)(void);
-    s64(*PushSupportMsgAlt)(void);
-    s64(*AddFlagNode)(void);
-    s64(*ResetAddNodeRand)(void);
-    s64(*PushMsg)(void);
-    s64(*PushMsgFlagged)(void);
-    s64(*FindMsg)(void);
-    s64(*GetRate)(void);
-    s64(*CheckParty)(void);
-    s64(*CheckPartyMember)(void);
-    s64(*CheckChance)(void);
-    s64(*ExecuteAction)(btlActionWork_tag *, btl_action_Participate *);
-    s64(*SelectTarget)(void);
-    s64(*SelectEncount)(void);
-    s64(*SelectRandomFire)(void);
-    s64(*SelectAllyDead)(void);
-    s64(*SelectAllyDying)(void);
-    s64(*SelectAllyDown)(void);
-    s64(*SelectCommand)(void);
-    s64(*CheckSupport)(btlActionWorkHeader_tag *, u64 *);
-    s64(*SelectEnemyDead)(void);
-    bool(*CheckActionUnit)(fldFieldState_tag *, u16, u16);
-    s64(*PushMsgWeak)(void);
-    s64(*PushMsgCritical)(void);
-};
-SIZE_ASSERT(btlUnitList_vtbl, 784);
-OFFSET_ASSERT(btlUnitList_vtbl, dtor, 0);
-OFFSET_ASSERT(btlUnitList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlUnitList_vtbl, Update, 16);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateRand, 24);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateByMode, 32);
-OFFSET_ASSERT(btlUnitList_vtbl, AddByFlag, 40);
-OFFSET_ASSERT(btlUnitList_vtbl, AddBattle, 48);
-OFFSET_ASSERT(btlUnitList_vtbl, AddStatus, 56);
-OFFSET_ASSERT(btlUnitList_vtbl, CreatePlaced, 64);
-OFFSET_ASSERT(btlUnitList_vtbl, AddFlagged, 72);
-OFFSET_ASSERT(btlUnitList_vtbl, AddById, 80);
-OFFSET_ASSERT(btlUnitList_vtbl, UpdateTurn, 88);
-OFFSET_ASSERT(btlUnitList_vtbl, Reset, 96);
-OFFSET_ASSERT(btlUnitList_vtbl, UpdatePkg, 104);
-OFFSET_ASSERT(btlUnitList_vtbl, UpdatePkgEnemy, 112);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateRandB, 120);
-OFFSET_ASSERT(btlUnitList_vtbl, SetEnemy, 128);
-OFFSET_ASSERT(btlUnitList_vtbl, SetEnemyAct, 136);
-OFFSET_ASSERT(btlUnitList_vtbl, SetEnemyBuf, 144);
-OFFSET_ASSERT(btlUnitList_vtbl, TurnStep, 152);
-OFFSET_ASSERT(btlUnitList_vtbl, SetStatusBad, 160);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateRandC, 168);
-OFFSET_ASSERT(btlUnitList_vtbl, Clear, 176);
-OFFSET_ASSERT(btlUnitList_vtbl, Rebuild, 184);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetMarkedA, 192);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetMarkedB, 200);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateLinked, 208);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateMarked, 216);
-OFFSET_ASSERT(btlUnitList_vtbl, NoopFirst, 224);
-OFFSET_ASSERT(btlUnitList_vtbl, NoopSecond, 232);
-OFFSET_ASSERT(btlUnitList_vtbl, SpawnRandomA, 240);
-OFFSET_ASSERT(btlUnitList_vtbl, SpawnRandomB, 248);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotA, 256);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotB, 264);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotC, 272);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotD, 280);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotE, 288);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotF, 296);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlot, 304);
-OFFSET_ASSERT(btlUnitList_vtbl, EnsureSlotAlt, 312);
-OFFSET_ASSERT(btlUnitList_vtbl, SpawnFlagged, 320);
-OFFSET_ASSERT(btlUnitList_vtbl, ApplyPackage, 328);
-OFFSET_ASSERT(btlUnitList_vtbl, CreateMarkedAlt, 336);
-OFFSET_ASSERT(btlUnitList_vtbl, Nop, 344);
-OFFSET_ASSERT(btlUnitList_vtbl, AddEnemyNode, 352);
-OFFSET_ASSERT(btlUnitList_vtbl, AddRandNode, 360);
-OFFSET_ASSERT(btlUnitList_vtbl, AddUniqueNode, 368);
-OFFSET_ASSERT(btlUnitList_vtbl, AddModeNode, 376);
-OFFSET_ASSERT(btlUnitList_vtbl, Idle, 384);
-OFFSET_ASSERT(btlUnitList_vtbl, Pause, 392);
-OFFSET_ASSERT(btlUnitList_vtbl, Resume, 400);
-OFFSET_ASSERT(btlUnitList_vtbl, Cancel, 408);
-OFFSET_ASSERT(btlUnitList_vtbl, Finish, 416);
-OFFSET_ASSERT(btlUnitList_vtbl, Skip, 424);
-OFFSET_ASSERT(btlUnitList_vtbl, Commit, 432);
-OFFSET_ASSERT(btlUnitList_vtbl, btlFieldBuilder_Clear, 440);
-OFFSET_ASSERT(btlUnitList_vtbl, AddPairNode, 448);
-OFFSET_ASSERT(btlUnitList_vtbl, AddDuoNode, 456);
-OFFSET_ASSERT(btlUnitList_vtbl, AddOnceNode, 464);
-OFFSET_ASSERT(btlUnitList_vtbl, AddTripleNode, 472);
-OFFSET_ASSERT(btlUnitList_vtbl, NewNode, 480);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectFormation, 488);
-OFFSET_ASSERT(btlUnitList_vtbl, AddCoinNode, 496);
-OFFSET_ASSERT(btlUnitList_vtbl, RunActions, 504);
-OFFSET_ASSERT(btlUnitList_vtbl, AddChoiceNode, 512);
-OFFSET_ASSERT(btlUnitList_vtbl, AddPickNode, 520);
-OFFSET_ASSERT(btlUnitList_vtbl, AddStepNode, 528);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetAddNode, 536);
-OFFSET_ASSERT(btlUnitList_vtbl, Hold, 544);
-OFFSET_ASSERT(btlUnitList_vtbl, Wait, 552);
-OFFSET_ASSERT(btlUnitList_vtbl, Flush, 560);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetAddTripleNode, 568);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetAddNodeSet, 576);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetAddNodeKind, 584);
-OFFSET_ASSERT(btlUnitList_vtbl, PushSupportMsg, 592);
-OFFSET_ASSERT(btlUnitList_vtbl, PushSupportMsgAlt, 600);
-OFFSET_ASSERT(btlUnitList_vtbl, AddFlagNode, 608);
-OFFSET_ASSERT(btlUnitList_vtbl, ResetAddNodeRand, 616);
-OFFSET_ASSERT(btlUnitList_vtbl, PushMsg, 624);
-OFFSET_ASSERT(btlUnitList_vtbl, PushMsgFlagged, 632);
-OFFSET_ASSERT(btlUnitList_vtbl, FindMsg, 640);
-OFFSET_ASSERT(btlUnitList_vtbl, GetRate, 648);
-OFFSET_ASSERT(btlUnitList_vtbl, CheckParty, 656);
-OFFSET_ASSERT(btlUnitList_vtbl, CheckPartyMember, 664);
-OFFSET_ASSERT(btlUnitList_vtbl, CheckChance, 672);
-OFFSET_ASSERT(btlUnitList_vtbl, ExecuteAction, 680);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectTarget, 688);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectEncount, 696);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectRandomFire, 704);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectAllyDead, 712);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectAllyDying, 720);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectAllyDown, 728);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectCommand, 736);
-OFFSET_ASSERT(btlUnitList_vtbl, CheckSupport, 744);
-OFFSET_ASSERT(btlUnitList_vtbl, SelectEnemyDead, 752);
-OFFSET_ASSERT(btlUnitList_vtbl, CheckActionUnit, 760);
-OFFSET_ASSERT(btlUnitList_vtbl, PushMsgWeak, 768);
-OFFSET_ASSERT(btlUnitList_vtbl, PushMsgCritical, 776);
+OFFSET_ASSERT(btlUnitList, m_pAllocOps, 8);
+OFFSET_ASSERT(btlUnitList, m_pHead, 16);
+OFFSET_ASSERT(btlUnitList, m_unk11, 17);
+OFFSET_ASSERT(btlUnitList, m_Mode, 20);
+OFFSET_ASSERT(btlUnitList, m_Id, 24);
+OFFSET_ASSERT(btlUnitList, m_Stage, 28);
+OFFSET_ASSERT(btlUnitList, m_Count, 32);
+OFFSET_ASSERT(btlUnitList, m_Index, 36);
+OFFSET_ASSERT(btlUnitList, m_unk26, 38);
+OFFSET_ASSERT(btlUnitList, m_pCurrent, 40);
+OFFSET_ASSERT(btlUnitList, m_State, 48);
+OFFSET_ASSERT(btlUnitList, m_unk32, 50);
+OFFSET_ASSERT(btlUnitList, m_Flags, 52);
+OFFSET_ASSERT(btlUnitList, m_unk38, 56);
+OFFSET_ASSERT(btlUnitList, m_pRecordList, 72);
+OFFSET_ASSERT(btlUnitList, m_unk50, 80);
+OFFSET_ASSERT(btlUnitList, m_pLast, 88);
+OFFSET_ASSERT(btlUnitList, m_RecordNum, 96);
+OFFSET_ASSERT(btlUnitList, m_unk64, 100);
+OFFSET_ASSERT(btlUnitList, m_pEnd, 112);
+OFFSET_ASSERT(btlUnitList, m_unk74, 116);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlGetSupportAssistType(btl_Package *pPkg, btl_Package *a1, s32 a2, s32 a3, char a4);
+#ifdef __cplusplus
+s64 btlGetSupportAssistType(btl::Package *pPkg, btl::Package *a1, s32 a2, s32 a3, char a4);
+#else
+s64 btlGetSupportAssistType(void *pPkg, void *a1, s32 a2, s32 a3, char a4);
+#endif
 #ifdef __cplusplus
 }
 #endif

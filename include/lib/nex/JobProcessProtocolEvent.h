@@ -4,16 +4,19 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JobProcessProtocolEvent
+/// Size 0x78.
+class JobProcessProtocolEvent
 {
-    s64 m_unk0;
-    u8 m_unk8[104];
-    s64 m_unk70;
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[104]; ///< 0x8
+    s64 m_pEvent; ///< 0x70
+
     ~JobProcessProtocolEvent();
     s64 Trace(unsigned long a0);
 };
 } }
-SIZE_ASSERT(nn_nex_JobProcessProtocolEvent, 120);
-OFFSET_ASSERT(nn_nex_JobProcessProtocolEvent, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobProcessProtocolEvent, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobProcessProtocolEvent, m_unk70, 112);
+SIZE_ASSERT(nn::nex::JobProcessProtocolEvent, 120);
+OFFSET_ASSERT(nn::nex::JobProcessProtocolEvent, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::JobProcessProtocolEvent, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobProcessProtocolEvent, m_pEvent, 112);

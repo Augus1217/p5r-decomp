@@ -3,222 +3,192 @@
 #include "types.h"
 #include "forward.h"
 
-struct HeapAllocatorFallback_fields
-{
-    gameHeapPrimary_tag *m_pPrimary;
-    s64 m_pBackend;
-};
-SIZE_ASSERT(HeapAllocatorFallback_fields, 16);
-OFFSET_ASSERT(HeapAllocatorFallback_fields, m_pPrimary, 0);
-OFFSET_ASSERT(HeapAllocatorFallback_fields, m_pBackend, 8);
-
 #ifdef __cplusplus
-struct HeapAllocatorFallback
+/// Size 0x18.
+class HeapAllocatorFallback
 {
-    HeapAllocatorFallback_fields fields;
+public:
+    gameHeapPrimary *m_pPrimary; ///< 0x8
+    s64 m_pBackend; ///< 0x10
+
     virtual ~HeapAllocatorFallback();
     virtual s64 Alloc(long a0, int a1);
     virtual s64 Free(long a0);
 };
-#else
-struct HeapAllocatorFallback
-{
-    HeapAllocatorFallback_vtbl *__vftable;
-    HeapAllocatorFallback_fields fields;
-};
-#endif
 SIZE_ASSERT(HeapAllocatorFallback, 24);
-OFFSET_ASSERT(HeapAllocatorFallback, fields, 8);
-
-struct HeapAllocatorFallback_vtbl
-{
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Alloc)(s64, s32);
-    s64(*Free)(s64);
-};
-SIZE_ASSERT(HeapAllocatorFallback_vtbl, 32);
-OFFSET_ASSERT(HeapAllocatorFallback_vtbl, dtor, 0);
-OFFSET_ASSERT(HeapAllocatorFallback_vtbl, dtor_del, 8);
-OFFSET_ASSERT(HeapAllocatorFallback_vtbl, Alloc, 16);
-OFFSET_ASSERT(HeapAllocatorFallback_vtbl, Free, 24);
-
-struct HeapStack_fields
-{
-    s64 m_pBuffer;
-    s32 m_Size;
-    u8 m_unk14[12];
-    s64 m_Top;
-};
-SIZE_ASSERT(HeapStack_fields, 32);
-OFFSET_ASSERT(HeapStack_fields, m_pBuffer, 0);
-OFFSET_ASSERT(HeapStack_fields, m_Size, 8);
-OFFSET_ASSERT(HeapStack_fields, m_unk14, 12);
-OFFSET_ASSERT(HeapStack_fields, m_Top, 24);
+OFFSET_ASSERT(HeapAllocatorFallback, m_pPrimary, 8);
+OFFSET_ASSERT(HeapAllocatorFallback, m_pBackend, 16);
+#endif
 
 #ifdef __cplusplus
-struct HeapStack
+/// Size 0x28.
+class HeapStack
 {
-    HeapStack_fields fields;
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[12]; ///< 0x14
+    s64 m_Top; ///< 0x20
+
     virtual ~HeapStack();
-    u32 *Alloc(int a0);
-    s64 Free(void*a0);
+    virtual u32 *Alloc(int a0);
+    virtual s64 Free(void *a0);
 };
-#else
-struct HeapStack
-{
-    HeapStack_vtbl *__vftable;
-    HeapStack_fields fields;
-};
-#endif
 SIZE_ASSERT(HeapStack, 40);
-OFFSET_ASSERT(HeapStack, fields, 8);
+OFFSET_ASSERT(HeapStack, m_pBuffer, 8);
+OFFSET_ASSERT(HeapStack, m_Size, 16);
+OFFSET_ASSERT(HeapStack, m_unk14, 20);
+OFFSET_ASSERT(HeapStack, m_Top, 32);
+#endif
 
-struct HeapStack_vtbl
+/// Size 0x8.
+typedef struct cmpTlsAllocator_tag
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    u32 *(*Alloc)(s32);
-    s64(*Free)(void *);
-};
-SIZE_ASSERT(HeapStack_vtbl, 32);
-OFFSET_ASSERT(HeapStack_vtbl, dtor, 0);
-OFFSET_ASSERT(HeapStack_vtbl, dtor_del, 8);
-OFFSET_ASSERT(HeapStack_vtbl, Alloc, 16);
-OFFSET_ASSERT(HeapStack_vtbl, Free, 24);
+    sub_F3507C_ret_t_0_t *pContext; ///< 0x0
+} cmpTlsAllocator;
+SIZE_ASSERT(cmpTlsAllocator, 8);
+OFFSET_ASSERT(cmpTlsAllocator, pContext, 0);
 
-struct cmpTlsAllocator_tag
+/// Size 0x8.
+typedef struct gameHeapPrimary_tag
 {
-    sub_F3507C_ret_t_0_t *pContext;
-};
-SIZE_ASSERT(cmpTlsAllocator_tag, 8);
-OFFSET_ASSERT(cmpTlsAllocator_tag, pContext, 0);
+    utlGameHeapBlock *pBlock; ///< 0x0
+} gameHeapPrimary;
+SIZE_ASSERT(gameHeapPrimary, 8);
+OFFSET_ASSERT(gameHeapPrimary, pBlock, 0);
 
-struct gameHeapPrimary_tag
-{
-    utlGameHeapBlock_tag *pBlock;
-};
-SIZE_ASSERT(gameHeapPrimary_tag, 8);
-OFFSET_ASSERT(gameHeapPrimary_tag, pBlock, 0);
-
+/// Size 0x10.
 struct sub_F35064_ret_t
 {
-    sub_F35064_ret_t_0_t *pAllocator;
-    s64 heapId;
+    sub_F35064_ret_t_0_t *pAllocator; ///< 0x0
+    s64 heapId; ///< 0x8
 };
 SIZE_ASSERT(sub_F35064_ret_t, 16);
 OFFSET_ASSERT(sub_F35064_ret_t, pAllocator, 0);
 OFFSET_ASSERT(sub_F35064_ret_t, heapId, 8);
 
+/// Size 0x8.
 struct sub_F35064_ret_t_0_t
 {
-    sub_F35064_ret_t_0_t_0_t *pVtbl;
+    sub_F35064_ret_t_0_t_0_t *pVtbl; ///< 0x0
 };
 SIZE_ASSERT(sub_F35064_ret_t_0_t, 8);
 OFFSET_ASSERT(sub_F35064_ret_t_0_t, pVtbl, 0);
 
+/// Size 0x18.
 struct sub_F35064_ret_t_0_t_0_t
 {
-    u8 unk0[16];
-    s64 allocFn;
+    void *pAllocator; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 allocFn; ///< 0x10
 };
 SIZE_ASSERT(sub_F35064_ret_t_0_t_0_t, 24);
-OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, unk0, 0);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, pAllocator, 0);
+OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, unk8, 8);
 OFFSET_ASSERT(sub_F35064_ret_t_0_t_0_t, allocFn, 16);
 
+/// Size 0x20.
 struct sub_F3507C_ret_t_0_t
 {
-    u8 unk0[16];
-    s64 allocFn;
-    s64 freeFn;
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+    s64 freeFn; ///< 0x18
 };
 SIZE_ASSERT(sub_F3507C_ret_t_0_t, 32);
 OFFSET_ASSERT(sub_F3507C_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_F3507C_ret_t_0_t, allocFn, 16);
 OFFSET_ASSERT(sub_F3507C_ret_t_0_t, freeFn, 24);
 
-struct utlFloatValue_tag
+/// Size 0x4.
+typedef struct utlFloatValue_tag
 {
-    f32 value;
-};
-SIZE_ASSERT(utlFloatValue_tag, 4);
-OFFSET_ASSERT(utlFloatValue_tag, value, 0);
+    f32 value; ///< 0x0
+} utlFloatValue;
+SIZE_ASSERT(utlFloatValue, 4);
+OFFSET_ASSERT(utlFloatValue, value, 0);
 
-struct utlGameHeapBlock_tag
+/// Size 0x30.
+typedef struct utlGameHeapBlock_tag
 {
-    u8 unk0[40];
-    s64 fnGetBlock;
-};
-SIZE_ASSERT(utlGameHeapBlock_tag, 48);
-OFFSET_ASSERT(utlGameHeapBlock_tag, unk0, 0);
-OFFSET_ASSERT(utlGameHeapBlock_tag, fnGetBlock, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 fnGetBlock; ///< 0x28
+} utlGameHeapBlock;
+SIZE_ASSERT(utlGameHeapBlock, 48);
+OFFSET_ASSERT(utlGameHeapBlock, unk0, 0);
+OFFSET_ASSERT(utlGameHeapBlock, fnGetBlock, 40);
 
-struct utlRefCounted2_tag
+/// Size 0x18.
+typedef struct utlRefCounted2_tag
 {
-    s64 pVtbl;
-    u8 unk8[8];
-    u8 isAttached;
-    u8 unk11[7];
-};
-SIZE_ASSERT(utlRefCounted2_tag, 24);
-OFFSET_ASSERT(utlRefCounted2_tag, pVtbl, 0);
-OFFSET_ASSERT(utlRefCounted2_tag, unk8, 8);
-OFFSET_ASSERT(utlRefCounted2_tag, isAttached, 16);
-OFFSET_ASSERT(utlRefCounted2_tag, unk11, 17);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    u8 isAttached; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+} utlRefCounted2;
+SIZE_ASSERT(utlRefCounted2, 24);
+OFFSET_ASSERT(utlRefCounted2, pVtbl, 0);
+OFFSET_ASSERT(utlRefCounted2, unk8, 8);
+OFFSET_ASSERT(utlRefCounted2, isAttached, 16);
+OFFSET_ASSERT(utlRefCounted2, unk11, 17);
 
-struct utlStreamReader_tag
+/// Size 0x40.
+typedef struct utlStreamReader_tag
 {
-    u8 unk0[32];
-    s64 pData;
-    s32 size;
-    s32 pos;
-    u8 unk30[8];
-    s32 total;
-    u8 pad_3c[4];
-};
-SIZE_ASSERT(utlStreamReader_tag, 64);
-OFFSET_ASSERT(utlStreamReader_tag, unk0, 0);
-OFFSET_ASSERT(utlStreamReader_tag, pData, 32);
-OFFSET_ASSERT(utlStreamReader_tag, size, 40);
-OFFSET_ASSERT(utlStreamReader_tag, pos, 44);
-OFFSET_ASSERT(utlStreamReader_tag, unk30, 48);
-OFFSET_ASSERT(utlStreamReader_tag, total, 56);
+    u8 unk0[32]; ///< 0x0
+    s64 pData; ///< 0x20
+    s32 size; ///< 0x28
+    s32 pos; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
+    s32 total; ///< 0x38
+    u8 pad_3c[4]; ///< 0x3C
+} utlStreamReader;
+SIZE_ASSERT(utlStreamReader, 64);
+OFFSET_ASSERT(utlStreamReader, unk0, 0);
+OFFSET_ASSERT(utlStreamReader, pData, 32);
+OFFSET_ASSERT(utlStreamReader, size, 40);
+OFFSET_ASSERT(utlStreamReader, pos, 44);
+OFFSET_ASSERT(utlStreamReader, unk30, 48);
+OFFSET_ASSERT(utlStreamReader, total, 56);
 
-struct utlTableInfoDecoder_tag
+/// Size 0x38.
+typedef struct utlTableInfoDecoder_tag
 {
-    u8 unk0[48];
-    s64 pTable;
-};
-SIZE_ASSERT(utlTableInfoDecoder_tag, 56);
-OFFSET_ASSERT(utlTableInfoDecoder_tag, unk0, 0);
-OFFSET_ASSERT(utlTableInfoDecoder_tag, pTable, 48);
+    u8 unk0[48]; ///< 0x0
+    s64 pTable; ///< 0x30
+} utlTableInfoDecoder;
+SIZE_ASSERT(utlTableInfoDecoder, 56);
+OFFSET_ASSERT(utlTableInfoDecoder, unk0, 0);
+OFFSET_ASSERT(utlTableInfoDecoder, pTable, 48);
 
+/// Size 0x20.
 struct utlTableInfoGetLineNums_ret_t
 {
-    u8 unk0[28];
-    s32 lineCount;
+    u8 unk0[28]; ///< 0x0
+    s32 lineCount; ///< 0x1C
 };
 SIZE_ASSERT(utlTableInfoGetLineNums_ret_t, 32);
 OFFSET_ASSERT(utlTableInfoGetLineNums_ret_t, unk0, 0);
 OFFSET_ASSERT(utlTableInfoGetLineNums_ret_t, lineCount, 28);
 
-struct utlTableInfoHeader_tag
+/// Size 0xE.
+typedef struct utlTableInfoHeader_tag
 {
-    u8 unk0[12];
-    s16 entryCount;
-};
-SIZE_ASSERT(utlTableInfoHeader_tag, 14);
-OFFSET_ASSERT(utlTableInfoHeader_tag, unk0, 0);
-OFFSET_ASSERT(utlTableInfoHeader_tag, entryCount, 12);
+    u8 unk0[12]; ///< 0x0
+    s16 entryCount; ///< 0xC
+} utlTableInfoHeader;
+SIZE_ASSERT(utlTableInfoHeader, 14);
+OFFSET_ASSERT(utlTableInfoHeader, unk0, 0);
+OFFSET_ASSERT(utlTableInfoHeader, entryCount, 12);
 
+/// Size 0x40.
 struct utlTableInfo_s
 {
-    u8 unk0[16];
-    s64 pData;
-    u8 unk18[24];
-    s64 pName;
-    s32 num;
-    u8 unk3c[4];
+    u8 unk0[16]; ///< 0x0
+    s64 pData; ///< 0x10
+    u8 unk18[24]; ///< 0x18
+    s64 pName; ///< 0x30
+    s32 num; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
 };
 SIZE_ASSERT(utlTableInfo_s, 64);
 OFFSET_ASSERT(utlTableInfo_s, unk0, 0);
@@ -228,44 +198,45 @@ OFFSET_ASSERT(utlTableInfo_s, pName, 48);
 OFFSET_ASSERT(utlTableInfo_s, num, 56);
 OFFSET_ASSERT(utlTableInfo_s, unk3c, 60);
 
-struct utlTableInfo_tag
+/// Size 0x38.
+typedef struct utlTableInfo_tag
 {
-    u8 unk0[48];
-    s64 pTable;
-};
-SIZE_ASSERT(utlTableInfo_tag, 56);
-OFFSET_ASSERT(utlTableInfo_tag, unk0, 0);
-OFFSET_ASSERT(utlTableInfo_tag, pTable, 48);
+    u8 unk0[48]; ///< 0x0
+    s64 pTable; ///< 0x30
+} utlTableInfo;
+SIZE_ASSERT(utlTableInfo, 56);
+OFFSET_ASSERT(utlTableInfo, unk0, 0);
+OFFSET_ASSERT(utlTableInfo, pTable, 48);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 utlTableInfo_s *utlTableInfoCreate(void *pData, s32 DataSize);
 void utlTableInfoFree(utlTableInfo_s *pInfo);
-s64 utlTableInfoGetId(utlTableInfoHeader_tag *a0);
+s64 utlTableInfoGetId(utlTableInfoHeader *a0);
 utlTableInfoGetLineNums_ret_t *utlTableInfoGetLineNums(s32 *a1, s32 a1_);
-void utlTableInfoGetOrCreate(utlTableInfo_tag *a0, u32 *a1, long double a2);
+void utlTableInfoGetOrCreate(utlTableInfo *a0, u32 *a1);
 s64 *utlTableInfoParse(u32 *a1, s32 *a1_);
-s64 utlStreamGetU32(utlStreamReader_tag *a0);
-void utlTableInfoDecodeStart(utlTableInfoDecoder_tag *a0, s32 a1, s64 a2);
-s64 utlTableInfoDecodeThread(utlDecodeJob_tag *a0);
-s64 utlTableInfoDecodeUpdate(gfdTask_tag *a0);
-s64 utlTableInfoDecodeEnd(gfdTask_tag *a0);
+s64 utlStreamGetU32(utlStreamReader *a0);
+void utlTableInfoDecodeStart(utlTableInfoDecoder *a0, s32 a1, s64 a2);
+s64 utlTableInfoDecodeThread(utlDecodeJob *a0);
+s64 utlTableInfoDecodeUpdate(gfdTask *a0);
+s64 utlTableInfoDecodeEnd(gfdTask *a0);
 s64 utlTableInfoDecodeAlloc(s64 a1, s64 a1_);
 s64 utlTableInfoDecodeFree(s64 a1, s64 a1_);
 void utlIntValueReset(u32 *a0);
 void utlFloatValueReset(u32 *a0);
 f32 *utlFloatValueSet(f32 *result, f32 a1);
-f32 utlFloatValueGet(utlFloatValue_tag *a0);
+f32 utlFloatValueGet(utlFloatValue *a0);
 void utlAddDeltaTimeScaled(f32 *a0, f32 a1);
 void utlSubDeltaTimeScaled(f32 *a0, f32 a1);
 void utlFloatValueSub(f32 *a0, f32 a1);
-s64 utlRefCountedRelease(utlRefCounted2_tag *a0);
+s64 utlRefCountedRelease(utlRefCounted2 *a0);
 s64 nxOsFreeTlsSlot(s64 *a1);
 s64 utlHeapScopeCreate(s64 *a1, s64 a1_);
 sub_F35064_ret_t *utlGetAllocatorRoot(void);
 void utlUserWorkSet(s64 a0);
-cmpTlsAllocator_tag *utlGetTlsContext(void);
+cmpTlsAllocator *utlGetTlsContext(void);
 s64 utlTlsSlotInit(void);
 #ifdef __cplusplus
 }

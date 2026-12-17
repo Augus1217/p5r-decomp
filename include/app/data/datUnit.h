@@ -4,32 +4,35 @@
 #include "forward.h"
 #include "app/data/datPersona.h"
 
+/// Size 0x8.
 struct datGetLevel_ret_t
 {
-    datGetLevel_ret_t_0_t *unk0;
+    datGetLevel_ret_t_0_t *unk0; ///< 0x0
 };
 SIZE_ASSERT(datGetLevel_ret_t, 8);
 OFFSET_ASSERT(datGetLevel_ret_t, unk0, 0);
 
+/// Size 0x10.
 struct datGetLevel_ret_t_0_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(datGetLevel_ret_t_0_t, 16);
 OFFSET_ASSERT(datGetLevel_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(datGetLevel_ret_t_0_t, unk8, 8);
 
+/// Size 0x10.
 struct datGetSkillList_ret_t
 {
-    s16 skillHead;
-    s16 skillTail;
-    s16 skillSpec;
-    s16 skillPassive;
-    s16 skillActive;
-    s16 skillSub;
-    s16 skillUlt;
-    s16 skillLearn;
+    s16 skillHead; ///< 0x0
+    s16 skillTail; ///< 0x2
+    s16 skillSpec; ///< 0x4
+    s16 skillPassive; ///< 0x6
+    s16 skillActive; ///< 0x8
+    s16 skillSub; ///< 0xA
+    s16 skillUlt; ///< 0xC
+    s16 skillLearn; ///< 0xE
 };
 SIZE_ASSERT(datGetSkillList_ret_t, 16);
 OFFSET_ASSERT(datGetSkillList_ret_t, skillHead, 0);
@@ -41,238 +44,248 @@ OFFSET_ASSERT(datGetSkillList_ret_t, skillSub, 10);
 OFFSET_ASSERT(datGetSkillList_ret_t, skillUlt, 12);
 OFFSET_ASSERT(datGetSkillList_ret_t, skillLearn, 14);
 
-struct datUnitCheckResult_tag
+/// Size 0x38.
+typedef struct datUnitCheckResult_tag
 {
-    datUnit_8A4FA0_ret_t_0_t *unk0;
-    u8 unk8[32];
-    s64 unk28;
-    datUnit_8A4FA0_ret_t_30_t *unk30;
-};
-SIZE_ASSERT(datUnitCheckResult_tag, 56);
-OFFSET_ASSERT(datUnitCheckResult_tag, unk0, 0);
-OFFSET_ASSERT(datUnitCheckResult_tag, unk8, 8);
-OFFSET_ASSERT(datUnitCheckResult_tag, unk28, 40);
-OFFSET_ASSERT(datUnitCheckResult_tag, unk30, 48);
+    datUnit_8A4FA0_ret_t_0_t *unk0; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    s64 unk28; ///< 0x28
+    datUnit_8A4FA0_ret_t_30_t *unk30; ///< 0x30
+} datUnitCheckResult;
+SIZE_ASSERT(datUnitCheckResult, 56);
+OFFSET_ASSERT(datUnitCheckResult, unk0, 0);
+OFFSET_ASSERT(datUnitCheckResult, unk8, 8);
+OFFSET_ASSERT(datUnitCheckResult, unk28, 40);
+OFFSET_ASSERT(datUnitCheckResult, unk30, 48);
 
-struct datUnitDropItem_tag
+/// Size 0x8.
+typedef struct datUnitDropItem_tag
 {
-    s32 enemyId;
-    u8 isSet;
-    u8 unk5[3];
-};
-SIZE_ASSERT(datUnitDropItem_tag, 8);
-OFFSET_ASSERT(datUnitDropItem_tag, enemyId, 0);
-OFFSET_ASSERT(datUnitDropItem_tag, isSet, 4);
-OFFSET_ASSERT(datUnitDropItem_tag, unk5, 5);
+    s32 enemyId; ///< 0x0
+    u8 isSet; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} datUnitDropItem;
+SIZE_ASSERT(datUnitDropItem, 8);
+OFFSET_ASSERT(datUnitDropItem, enemyId, 0);
+OFFSET_ASSERT(datUnitDropItem, isSet, 4);
+OFFSET_ASSERT(datUnitDropItem, unk5, 5);
 
-struct datUnitItem_tag
+/// Size 0xA.
+typedef struct datUnitItem_tag
 {
-    s16 equip[5];
-};
-SIZE_ASSERT(datUnitItem_tag, 10);
-OFFSET_ASSERT(datUnitItem_tag, equip, 0);
+    s16 equip[5]; ///< 0x0
+} datUnitItem;
+SIZE_ASSERT(datUnitItem, 10);
+OFFSET_ASSERT(datUnitItem, equip, 0);
 
-struct datUnitPersona_tag
+/// Size 0x244.
+typedef struct datUnitPersona_tag
 {
-    s16 equip;
-    u8 unk2[2];
-    datPersonaWork_tag stock[12];
-};
-SIZE_ASSERT(datUnitPersona_tag, 580);
-OFFSET_ASSERT(datUnitPersona_tag, equip, 0);
-OFFSET_ASSERT(datUnitPersona_tag, unk2, 2);
-OFFSET_ASSERT(datUnitPersona_tag, stock, 4);
+    s16 equip; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    datPersonaWork stock[12]; ///< 0x4
+} datUnitPersona;
+SIZE_ASSERT(datUnitPersona, 580);
+OFFSET_ASSERT(datUnitPersona, equip, 0);
+OFFSET_ASSERT(datUnitPersona, unk2, 2);
+OFFSET_ASSERT(datUnitPersona, stock, 4);
 
-struct datUnitStatus_tag
+/// Size 0x18.
+typedef struct datUnitStatus_tag
 {
-    s32 hp;
-    s32 sp;
-    s32 bad;
-    s16 level;
-    u8 unke[2];
-    s32 exp;
-    s16 affinity;
-    u8 unk16[2];
-};
-SIZE_ASSERT(datUnitStatus_tag, 24);
-OFFSET_ASSERT(datUnitStatus_tag, hp, 0);
-OFFSET_ASSERT(datUnitStatus_tag, sp, 4);
-OFFSET_ASSERT(datUnitStatus_tag, bad, 8);
-OFFSET_ASSERT(datUnitStatus_tag, level, 12);
-OFFSET_ASSERT(datUnitStatus_tag, unke, 14);
-OFFSET_ASSERT(datUnitStatus_tag, exp, 16);
-OFFSET_ASSERT(datUnitStatus_tag, affinity, 20);
-OFFSET_ASSERT(datUnitStatus_tag, unk16, 22);
+    s32 hp; ///< 0x0
+    s32 sp; ///< 0x4
+    s32 bad; ///< 0x8
+    s16 level; ///< 0xC
+    u8 unke[2]; ///< 0xE
+    s32 exp; ///< 0x10
+    s16 affinity; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+} datUnitStatus;
+SIZE_ASSERT(datUnitStatus, 24);
+OFFSET_ASSERT(datUnitStatus, hp, 0);
+OFFSET_ASSERT(datUnitStatus, sp, 4);
+OFFSET_ASSERT(datUnitStatus, bad, 8);
+OFFSET_ASSERT(datUnitStatus, level, 12);
+OFFSET_ASSERT(datUnitStatus, unke, 14);
+OFFSET_ASSERT(datUnitStatus, exp, 16);
+OFFSET_ASSERT(datUnitStatus, affinity, 20);
+OFFSET_ASSERT(datUnitStatus, unk16, 22);
 
-struct datUnitSupport_tag
+/// Size 0x1C.
+typedef struct datUnitSupport_tag
 {
-    s32 valid;
-    s32 appointment;
-    u8 point[10];
-    u8 turn[10];
-};
-SIZE_ASSERT(datUnitSupport_tag, 28);
-OFFSET_ASSERT(datUnitSupport_tag, valid, 0);
-OFFSET_ASSERT(datUnitSupport_tag, appointment, 4);
-OFFSET_ASSERT(datUnitSupport_tag, point, 8);
-OFFSET_ASSERT(datUnitSupport_tag, turn, 18);
+    s32 valid; ///< 0x0
+    s32 appointment; ///< 0x4
+    u8 point[10]; ///< 0x8
+    u8 turn[10]; ///< 0x12
+} datUnitSupport;
+SIZE_ASSERT(datUnitSupport, 28);
+OFFSET_ASSERT(datUnitSupport, valid, 0);
+OFFSET_ASSERT(datUnitSupport, appointment, 4);
+OFFSET_ASSERT(datUnitSupport, point, 8);
+OFFSET_ASSERT(datUnitSupport, turn, 18);
 
+/// Size 0x10.
 struct datUnit_8A4FA0_ret_t_0_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(datUnit_8A4FA0_ret_t_0_t, 16);
 OFFSET_ASSERT(datUnit_8A4FA0_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(datUnit_8A4FA0_ret_t_0_t, unk8, 8);
 
+/// Size 0x10.
 struct datUnit_8A4FA0_ret_t_30_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(datUnit_8A4FA0_ret_t_30_t, 16);
 OFFSET_ASSERT(datUnit_8A4FA0_ret_t_30_t, unk0, 0);
 OFFSET_ASSERT(datUnit_8A4FA0_ret_t_30_t, unk8, 8);
 
-struct gfdReference_tag
+/// Size 0x4.
+typedef struct gfdReference_tag
 {
-    s32 count;
-};
-SIZE_ASSERT(gfdReference_tag, 4);
-OFFSET_ASSERT(gfdReference_tag, count, 0);
+    s32 count; ///< 0x0
+} gfdReference;
+SIZE_ASSERT(gfdReference, 4);
+OFFSET_ASSERT(gfdReference, count, 0);
 
-struct datUnit_tag
+/// Size 0x2A0.
+typedef struct datUnit_tag
 {
-    s32 flags;
-    s16 genus;
-    u8 subGenus[2];
-    s32 id;
-    datUnitStatus_tag status;
-    datUnitSupport_tag support;
-    datUnitPersona_tag persona;
-    datUnitItem_tag item;
-    s16 observation;
-    s16 voltage;
-    s16 operation;
-    s16 message;
-    s16 messageArg;
-    gfdReference_tag ref;
-    s16 refArg;
-    s16 refFlags;
-};
-SIZE_ASSERT(datUnit_tag, 672);
-OFFSET_ASSERT(datUnit_tag, flags, 0);
-OFFSET_ASSERT(datUnit_tag, genus, 4);
-OFFSET_ASSERT(datUnit_tag, subGenus, 6);
-OFFSET_ASSERT(datUnit_tag, id, 8);
-OFFSET_ASSERT(datUnit_tag, status, 12);
-OFFSET_ASSERT(datUnit_tag, support, 36);
-OFFSET_ASSERT(datUnit_tag, persona, 64);
-OFFSET_ASSERT(datUnit_tag, item, 644);
-OFFSET_ASSERT(datUnit_tag, observation, 654);
-OFFSET_ASSERT(datUnit_tag, voltage, 656);
-OFFSET_ASSERT(datUnit_tag, operation, 658);
-OFFSET_ASSERT(datUnit_tag, message, 660);
-OFFSET_ASSERT(datUnit_tag, messageArg, 662);
-OFFSET_ASSERT(datUnit_tag, ref, 664);
-OFFSET_ASSERT(datUnit_tag, refArg, 668);
-OFFSET_ASSERT(datUnit_tag, refFlags, 670);
+    s32 flags; ///< 0x0
+    s16 genus; ///< 0x4
+    u8 subGenus[2]; ///< 0x6
+    s32 id; ///< 0x8
+    datUnitStatus status; ///< 0xC
+    datUnitSupport support; ///< 0x24
+    datUnitPersona persona; ///< 0x40
+    datUnitItem item; ///< 0x284
+    s16 observation; ///< 0x28E
+    s16 voltage; ///< 0x290
+    s16 operation; ///< 0x292
+    s16 message; ///< 0x294
+    s16 messageArg; ///< 0x296
+    gfdReference ref; ///< 0x298
+    s16 refArg; ///< 0x29C
+    s16 refFlags; ///< 0x29E
+} datUnit;
+SIZE_ASSERT(datUnit, 672);
+OFFSET_ASSERT(datUnit, flags, 0);
+OFFSET_ASSERT(datUnit, genus, 4);
+OFFSET_ASSERT(datUnit, subGenus, 6);
+OFFSET_ASSERT(datUnit, id, 8);
+OFFSET_ASSERT(datUnit, status, 12);
+OFFSET_ASSERT(datUnit, support, 36);
+OFFSET_ASSERT(datUnit, persona, 64);
+OFFSET_ASSERT(datUnit, item, 644);
+OFFSET_ASSERT(datUnit, observation, 654);
+OFFSET_ASSERT(datUnit, voltage, 656);
+OFFSET_ASSERT(datUnit, operation, 658);
+OFFSET_ASSERT(datUnit, message, 660);
+OFFSET_ASSERT(datUnit, messageArg, 662);
+OFFSET_ASSERT(datUnit, ref, 664);
+OFFSET_ASSERT(datUnit, refArg, 668);
+OFFSET_ASSERT(datUnit, refFlags, 670);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 datIsHero(datUnit_tag *a0);
-datIsEnemy_ret_t *datIsEnemy(datUnit_tag *a0);
-bool datIsPersona(datUnit_tag *a1);
-s64 datUnitGetEnemyFlags(datUnit_tag *a1);
-s64 datGetGenus(datUnit_tag *a0);
-__n128 datGetID(datUnit_tag *a0);
-datGetLevel_ret_t *datGetLevel(datUnit_tag *a0);
-s64 datGetHP(datUnit_tag *a0);
-s64 datGetSP(datUnit_tag *a0);
-s64 datSetLevel(datUnit_tag *a1, u32 a1_);
-s32 datSetHP(datUnit_tag *pUnit, s32 hp);
-s32 datSetSP(datUnit_tag *pUnit, s32 sp);
-s64 datGetMaxHP(datUnit_tag *a0);
-u16 datGetEquipItemAddEffectCount(datUnit_tag *pUnit, u32 id);
-char datHaveSkill(datUnit_tag *pUnit, u32 id);
-s64 datGetMaxSP(datUnit_tag *a0);
-datUnit_tag *datUnitAddRefArg(datUnit_tag *a0, u64 a1);
-s64 datUnitGetRefArg(datUnit_tag *a1);
-datUnit_tag *datUnitAddRefFlags(datUnit_tag *result, s16 a1);
-s64 datUnitGetRefFlags(datUnit_tag *a1);
-s32 datAddHP(datUnit_tag *pUnit, s32 add);
-s32 datAddSP(datUnit_tag *pUnit, s32 add);
-u32 datSetBadStatus(datUnit_tag *pUnit, u32 bad);
-s64 datGetBadStatus(datUnit_tag *a0);
-u32 datGetBadStatusAll(datUnit_tag *pUnit);
-u32 datClearBadStatus(datUnit_tag *pUnit, u32 bad);
-char datCheckBadStatus(datUnit_tag *pUnit, u32 bad);
+s64 datIsHero(datUnit *a0);
+datIsEnemy_ret_t *datIsEnemy(datUnit *a0);
+bool datIsPersona(datUnit *a1);
+s64 datUnitGetEnemyFlags(datUnit *a1);
+s64 datGetGenus(datUnit *a0);
+__n128 datGetID(datUnit *a0);
+datGetLevel_ret_t *datGetLevel(datUnit *a0);
+s64 datGetHP(datUnit *a0);
+s64 datGetSP(datUnit *a0);
+s64 datSetLevel(datUnit *a1, u32 a1_);
+s32 datSetHP(datUnit *pUnit, s32 hp);
+s32 datSetSP(datUnit *pUnit, s32 sp);
+s64 datGetMaxHP(datUnit *a0);
+u16 datGetEquipItemAddEffectCount(datUnit *pUnit, u32 id);
+char datHaveSkill(datUnit *pUnit, u32 id);
+s64 datGetMaxSP(datUnit *a0);
+datUnit *datUnitAddRefArg(datUnit *a0, u64 a1);
+s64 datUnitGetRefArg(datUnit *a1);
+datUnit *datUnitAddRefFlags(datUnit *result, s16 a1);
+s64 datUnitGetRefFlags(datUnit *a1);
+s32 datAddHP(datUnit *pUnit, s32 add);
+s32 datAddSP(datUnit *pUnit, s32 add);
+u32 datSetBadStatus(datUnit *pUnit, u32 bad);
+s64 datGetBadStatus(datUnit *a0);
+u32 datGetBadStatusAll(datUnit *pUnit);
+u32 datClearBadStatus(datUnit *pUnit, u32 bad);
+char datCheckBadStatus(datUnit *pUnit, u32 bad);
 s64 datUnitGetSupportSlotCount(void);
-datGetSkillList_ret_t *datGetSkillList(datUnit_tag *a0);
-u16 datGetEquipItem(datUnit_tag *pUnit, u16 type);
-u16 datGetParam(datUnit_tag *pUnit, u16 type);
-u32 datUnitGetParam(datUnit_tag *a0, u32 paramID);
-u32 datGetAffinity(datUnit_tag *pUnit, s16 attr);
-s64 datIsDefense(datUnit_tag *a0);
-char datGetSupportPoint(datUnit_tag *pUnit, u8 type);
-char datIsEquipItemAddEffect(datUnit_tag *pUnit, u32 id);
-s64 datUnitGetSkillAttrs(datUnit_tag *a1);
-s64 datAddSupportPoint(datUnit_tag *a0, u64 a1, u64 a2, u64 a3);
-void datClearSupport(datUnit_tag *pUnit, u8 type);
-s64 datClearSupportAll(datUnit_tag *a0);
-void datClearSupportAppointment(datUnit_tag *pUnit, u8 type);
-void datResetSupportAppointment(datUnit_tag *pUnit);
-s64 datUnitIsAppointed(datUnit_tag *a1, char a1_);
-s64 datUnitDecrementSupportTurns(datUnit_tag *a0);
-void datUpdateSupport(datUnit_tag *pUnit);
-u32 datGetSupportExpire(datUnit_tag *pUnit);
+datGetSkillList_ret_t *datGetSkillList(datUnit *a0);
+u16 datGetEquipItem(datUnit *pUnit, u16 type);
+u16 datGetParam(datUnit *pUnit, u16 type);
+u32 datUnitGetParam(datUnit *a0, u32 paramID);
+u32 datGetAffinity(datUnit *pUnit, s16 attr);
+s64 datIsDefense(datUnit *a0);
+char datGetSupportPoint(datUnit *pUnit, u8 type);
+char datIsEquipItemAddEffect(datUnit *pUnit, u32 id);
+s64 datUnitGetSkillAttrs(datUnit *a1);
+s64 datAddSupportPoint(datUnit *a0, u64 a1, u64 a2, u64 a3);
+void datClearSupport(datUnit *pUnit, u8 type);
+s64 datClearSupportAll(datUnit *a0);
+void datClearSupportAppointment(datUnit *pUnit, u8 type);
+void datResetSupportAppointment(datUnit *pUnit);
+s64 datUnitIsAppointed(datUnit *a1, char a1_);
+s64 datUnitDecrementSupportTurns(datUnit *a0);
+void datUpdateSupport(datUnit *pUnit);
+u32 datGetSupportExpire(datUnit *pUnit);
 s64 datUnitHasActiveSupport(s64 a1, s64 a1_);
-datUnitCheckResult_tag *datUnitCheckSupportAny(datUnit_tag *a0, u64 a1, long double a2);
-s64 datUnitCheckSupportEffect(datUnit_tag *a0, u64 a1, u64 a2);
-s64 datUnitCheckSupportAppoint(datUnit_tag *a0, u64 a1);
-bool datUnitHasSupportChange(datUnit_tag *a1);
+datUnitCheckResult *datUnitCheckSupportAny(datUnit *a0, u64 a1, long double a2);
+s64 datUnitCheckSupportEffect(datUnit *a0, u64 a1, u64 a2);
+s64 datUnitCheckSupportAppoint(datUnit *a0, u64 a1);
+bool datUnitHasSupportChange(datUnit *a1);
 s64 datUnitCheckSupportMask(void *a1, s64 a1_);
-s64 datUnitCheckSupportRank(datUnit_tag *a0, u64 a1);
-s64 datUnitCheckSupportTurn(datUnit_tag *a0, u64 a1);
-s64 datUnitCheckSupportTurnTable(datUnit_tag *a0, u64 a1, u64 a2);
-s64 datAffectSupport(datUnit_tag *a0, u64 a1, u64 a2, u64 a3);
-s64 datUnitApplySupportFlags(datUnit_tag *result, s32 a1, char a3, s64 a4);
-char datIsDown(datUnit_tag *pUnit);
-void datSetDefense(datUnit_tag *pUnit);
-void datClearDefense(datUnit_tag *pUnit);
-char datIsPossibleEquipItem(datUnit_tag *pUnit, u16 itemID);
-void datSetEquipItem(datUnit_tag *a0, u16 a1, s16 a2);
-s64 datGetEquipWeaponParam(datUnit_tag *a1, char a1_);
-s64 datGetEquipGunParam(datUnit_tag *a1, char a1_);
-s64 datGetEquipArmorParam(datUnit_tag *a1, u8 a1_);
-s32 datUnitIsEquipSkill(datUnit_tag *a1, u16 a1_, s32 a3);
-s32 datIsEquipItemAddEffectArea(datUnit_tag *a1, u16 a1_, u32 a3, u32 a4);
-s64 datFullRecovery(datUnit_tag *a0);
-u32 *datUnitResetSupport(datUnit_tag *result);
-s64 datRevive(datUnit_tag *a0);
-char datIsEnableMove(datUnit_tag *pUnit, u32 type);
-s64 datGetDropExp(datUnit_tag *a0);
-s64 datGetDropMoney(datUnit_tag *a0);
-char datGetDropItem(datUnitDropItem_tag *pOut, datUnit_tag *pUnit);
-void datSetObservation(datUnit_tag *pUnit, u16 value);
-void datSetVoltage(datUnit_tag *pUnit, s16 value);
-void datSetOperation(datUnit_tag *pUnit, u16 op);
-u16 datGetOperation(datUnit_tag *pUnit);
-u16 datGetBulletCount(datUnit_tag *pUnit);
-s64 datUnitAddBullet(datUnit_tag *a0, u64 a1);
-s64 datUnitConsumeMessage(datUnit_tag *result, u16 a1);
-s64 datGetObservation(datUnit_tag *a0);
-s64 datUnitFillBullet(datUnit_tag *a0);
-bool datUnitIsPersonaId7(datUnit_tag *a1);
-bool datUnitIsPersonaId4(datUnit_tag *a1);
-s64 datUnitIsTargetable(datUnit_tag *a1);
-datUnit_tag *datUnitCreate(u16 genus, u32 id);
-void datUnitRelease(datUnit_tag *pUnit);
-u32 datUnitAddRef(datUnit_tag *pUnit);
-datUnit_tag *datUnitClone(datUnit_tag *pSrc);
-s64 datUnitIsBoss(datUnit_tag *a1);
+s64 datUnitCheckSupportRank(datUnit *a0, u64 a1);
+s64 datUnitCheckSupportTurn(datUnit *a0, u64 a1);
+s64 datUnitCheckSupportTurnTable(datUnit *a0, u64 a1, u64 a2);
+s64 datAffectSupport(datUnit *a0, u64 a1, u64 a2, u64 a3);
+s64 datUnitApplySupportFlags(datUnit *result, s32 a1, char a3, s64 a4);
+char datIsDown(datUnit *pUnit);
+void datSetDefense(datUnit *pUnit);
+void datClearDefense(datUnit *pUnit);
+char datIsPossibleEquipItem(datUnit *pUnit, u16 itemID);
+void datSetEquipItem(datUnit *a0, u16 a1, s16 a2);
+s64 datGetEquipWeaponParam(datUnit *a1, char a1_);
+s64 datGetEquipGunParam(datUnit *a1, char a1_);
+s64 datGetEquipArmorParam(datUnit *a1, u8 a1_);
+s32 datUnitIsEquipSkill(datUnit *a1, u16 a1_, s32 a3);
+s32 datIsEquipItemAddEffectArea(datUnit *a1, u16 a1_, u32 a3, u32 a4);
+s64 datFullRecovery(datUnit *a0);
+u32 *datUnitResetSupport(datUnit *result);
+s64 datRevive(datUnit *a0);
+char datIsEnableMove(datUnit *pUnit, u32 type);
+s64 datGetDropExp(datUnit *a0);
+s64 datGetDropMoney(datUnit *a0);
+char datGetDropItem(datUnitDropItem *pOut, datUnit *pUnit);
+void datSetObservation(datUnit *pUnit, u16 value);
+void datSetVoltage(datUnit *pUnit, s16 value);
+void datSetOperation(datUnit *pUnit, u16 op);
+u16 datGetOperation(datUnit *pUnit);
+u16 datGetBulletCount(datUnit *pUnit);
+s64 datUnitAddBullet(datUnit *a0, u64 a1);
+s64 datUnitConsumeMessage(datUnit *result, u16 a1);
+s64 datGetObservation(datUnit *a0);
+s64 datUnitFillBullet(datUnit *a0);
+bool datUnitIsPersonaId7(datUnit *a1);
+bool datUnitIsPersonaId4(datUnit *a1);
+s64 datUnitIsTargetable(datUnit *a1);
+datUnit *datUnitCreate(u16 genus, u32 id);
+void datUnitRelease(datUnit *pUnit);
+u32 datUnitAddRef(datUnit *pUnit);
+datUnit *datUnitClone(datUnit *pSrc);
+s64 datUnitIsBoss(datUnit *a1);
 s64 datUnitGetFusionResult(s64 a1, s64 a1_, s64 a3);
 #ifdef __cplusplus
 }

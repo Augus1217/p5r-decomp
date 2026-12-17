@@ -3,739 +3,783 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlArgBindList_tag
+/// Size 0x48.
+typedef struct btlArgBindList_tag
 {
-    u8 unk0[20];
-    s32 bindId;
-    u8 unk18[40];
-    s64 pBind;
-};
-SIZE_ASSERT(btlArgBindList_tag, 72);
-OFFSET_ASSERT(btlArgBindList_tag, unk0, 0);
-OFFSET_ASSERT(btlArgBindList_tag, bindId, 20);
-OFFSET_ASSERT(btlArgBindList_tag, unk18, 24);
-OFFSET_ASSERT(btlArgBindList_tag, pBind, 64);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[12]; ///< 0x8
+    s32 bindId; ///< 0x14
+    u8 unk18[40]; ///< 0x18
+    s64 pBind; ///< 0x40
+} btlArgBindList;
+SIZE_ASSERT(btlArgBindList, 72);
+OFFSET_ASSERT(btlArgBindList, pVtbl, 0);
+OFFSET_ASSERT(btlArgBindList, unk8, 8);
+OFFSET_ASSERT(btlArgBindList, bindId, 20);
+OFFSET_ASSERT(btlArgBindList, unk18, 24);
+OFFSET_ASSERT(btlArgBindList, pBind, 64);
 
-struct btlArgQuery_tag
+/// Size 0xC4.
+typedef struct btlArgQuery_tag
 {
-    u8 unk0[192];
-    s32 queryResult;
-};
-SIZE_ASSERT(btlArgQuery_tag, 196);
-OFFSET_ASSERT(btlArgQuery_tag, unk0, 0);
-OFFSET_ASSERT(btlArgQuery_tag, queryResult, 192);
+    u8 unk0[16]; ///< 0x0
+    s8 isQueried; ///< 0x10
+    u8 unk11[175]; ///< 0x11
+    s32 queryResult; ///< 0xC0
+} btlArgQuery;
+SIZE_ASSERT(btlArgQuery, 196);
+OFFSET_ASSERT(btlArgQuery, unk0, 0);
+OFFSET_ASSERT(btlArgQuery, isQueried, 16);
+OFFSET_ASSERT(btlArgQuery, unk11, 17);
+OFFSET_ASSERT(btlArgQuery, queryResult, 192);
 
-struct btlArgScroll_tag
+/// Size 0x100.
+typedef struct btlArgScroll_tag
 {
-    u8 unk0[248];
-    s64 pSelectList;
-};
-SIZE_ASSERT(btlArgScroll_tag, 256);
-OFFSET_ASSERT(btlArgScroll_tag, unk0, 0);
-OFFSET_ASSERT(btlArgScroll_tag, pSelectList, 248);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[240]; ///< 0x8
+    s64 pSelectList; ///< 0xF8
+} btlArgScroll;
+SIZE_ASSERT(btlArgScroll, 256);
+OFFSET_ASSERT(btlArgScroll, pVtbl, 0);
+OFFSET_ASSERT(btlArgScroll, unk8, 8);
+OFFSET_ASSERT(btlArgScroll, pSelectList, 248);
 
-struct btlArgState_tag
+/// Size 0x24.
+typedef struct btlArgState_tag
 {
-    u8 unk0[32];
-    s32 state;
-};
-SIZE_ASSERT(btlArgState_tag, 36);
-OFFSET_ASSERT(btlArgState_tag, unk0, 0);
-OFFSET_ASSERT(btlArgState_tag, state, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 state; ///< 0x20
+} btlArgState;
+SIZE_ASSERT(btlArgState, 36);
+OFFSET_ASSERT(btlArgState, unk0, 0);
+OFFSET_ASSERT(btlArgState, state, 32);
 
-struct btlBattleAllocItem_tag
+/// Size 0x20.
+typedef struct btlBattleAllocItem_tag
 {
-    u8 unk0[24];
-    s64 pAllocator;
-};
-SIZE_ASSERT(btlBattleAllocItem_tag, 32);
-OFFSET_ASSERT(btlBattleAllocItem_tag, unk0, 0);
-OFFSET_ASSERT(btlBattleAllocItem_tag, pAllocator, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pAllocator; ///< 0x18
+} btlBattleAllocItem;
+SIZE_ASSERT(btlBattleAllocItem, 32);
+OFFSET_ASSERT(btlBattleAllocItem, unk0, 0);
+OFFSET_ASSERT(btlBattleAllocItem, pAllocator, 24);
 
-struct btlBattleArrayAllocItem_tag
+/// Size 0x20.
+typedef struct btlBattleArrayAllocItem_tag
 {
-    u8 unk0[16];
-    s64 id;
-    s64 pAllocator;
-};
-SIZE_ASSERT(btlBattleArrayAllocItem_tag, 32);
-OFFSET_ASSERT(btlBattleArrayAllocItem_tag, unk0, 0);
-OFFSET_ASSERT(btlBattleArrayAllocItem_tag, id, 16);
-OFFSET_ASSERT(btlBattleArrayAllocItem_tag, pAllocator, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 id; ///< 0x10
+    s64 pAllocator; ///< 0x18
+} btlBattleArrayAllocItem;
+SIZE_ASSERT(btlBattleArrayAllocItem, 32);
+OFFSET_ASSERT(btlBattleArrayAllocItem, unk0, 0);
+OFFSET_ASSERT(btlBattleArrayAllocItem, id, 16);
+OFFSET_ASSERT(btlBattleArrayAllocItem, pAllocator, 24);
 
-struct btlBattleFieldsItem_tag
+/// Size 0x20.
+typedef struct btlBattleFieldsItem_tag
 {
-    u8 unk0[24];
-    s64 pFields;
-};
-SIZE_ASSERT(btlBattleFieldsItem_tag, 32);
-OFFSET_ASSERT(btlBattleFieldsItem_tag, unk0, 0);
-OFFSET_ASSERT(btlBattleFieldsItem_tag, pFields, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pFields; ///< 0x18
+} btlBattleFieldsItem;
+SIZE_ASSERT(btlBattleFieldsItem, 32);
+OFFSET_ASSERT(btlBattleFieldsItem, unk0, 0);
+OFFSET_ASSERT(btlBattleFieldsItem, pFields, 24);
 
-struct btlBattleFieldsLink_tag
+/// Size 0x8.
+typedef struct btlBattleFieldsLink_tag
 {
-    btlBattleFieldsItem_tag *pItem;
-};
-SIZE_ASSERT(btlBattleFieldsLink_tag, 8);
-OFFSET_ASSERT(btlBattleFieldsLink_tag, pItem, 0);
+    btlBattleFieldsItem *pItem; ///< 0x0
+} btlBattleFieldsLink;
+SIZE_ASSERT(btlBattleFieldsLink, 8);
+OFFSET_ASSERT(btlBattleFieldsLink, pItem, 0);
 
-struct btlBattleOwnerItem_tag
+/// Size 0x20.
+typedef struct btlBattleOwnerItem_tag
 {
-    u8 unk0[24];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlBattleOwnerItem_tag, 32);
-OFFSET_ASSERT(btlBattleOwnerItem_tag, unk0, 0);
-OFFSET_ASSERT(btlBattleOwnerItem_tag, pOwner, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pOwner; ///< 0x18
+} btlBattleOwnerItem;
+SIZE_ASSERT(btlBattleOwnerItem, 32);
+OFFSET_ASSERT(btlBattleOwnerItem, unk0, 0);
+OFFSET_ASSERT(btlBattleOwnerItem, pOwner, 24);
 
-struct btlBattleSubItem_tag
+/// Size 0x10.
+typedef struct btlBattleSubItem_tag
 {
-    u8 unk0[8];
-    s64 pSub;
-};
-SIZE_ASSERT(btlBattleSubItem_tag, 16);
-OFFSET_ASSERT(btlBattleSubItem_tag, unk0, 0);
-OFFSET_ASSERT(btlBattleSubItem_tag, pSub, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSub; ///< 0x8
+} btlBattleSubItem;
+SIZE_ASSERT(btlBattleSubItem, 16);
+OFFSET_ASSERT(btlBattleSubItem, unk0, 0);
+OFFSET_ASSERT(btlBattleSubItem, pSub, 8);
 
-struct btlCtrlTopInput_tag
+/// Size 0xF0.
+typedef struct btlCtrlTopInput_tag
 {
-    u8 unk0[232];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(btlCtrlTopInput_tag, 240);
-OFFSET_ASSERT(btlCtrlTopInput_tag, unk0, 0);
-OFFSET_ASSERT(btlCtrlTopInput_tag, pInputHandle, 232);
+    u8 unk0[232]; ///< 0x0
+    s64 pInputHandle; ///< 0xE8
+} btlCtrlTopInput;
+SIZE_ASSERT(btlCtrlTopInput, 240);
+OFFSET_ASSERT(btlCtrlTopInput, unk0, 0);
+OFFSET_ASSERT(btlCtrlTopInput, pInputHandle, 232);
 
-struct btlCtrlTopInputs_tag
+/// Size 0xF0.
+typedef struct btlCtrlTopInputs_tag
 {
-    u8 unk0[232];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(btlCtrlTopInputs_tag, 240);
-OFFSET_ASSERT(btlCtrlTopInputs_tag, unk0, 0);
-OFFSET_ASSERT(btlCtrlTopInputs_tag, pInputHandle, 232);
+    u8 unk0[232]; ///< 0x0
+    s64 pInputHandle; ///< 0xE8
+} btlCtrlTopInputs;
+SIZE_ASSERT(btlCtrlTopInputs, 240);
+OFFSET_ASSERT(btlCtrlTopInputs, unk0, 0);
+OFFSET_ASSERT(btlCtrlTopInputs, pInputHandle, 232);
 
-struct btlCtrlTop_tag
+/// Size 0xF0.
+typedef struct btlCtrlTop_tag
 {
-    u8 unk0[8];
-    s64 pUnitNode;
-    u8 unk10[24];
-    s64 pRefCounted;
-    u8 unk30[184];
-    s64 pRefOwner;
-};
-SIZE_ASSERT(btlCtrlTop_tag, 240);
-OFFSET_ASSERT(btlCtrlTop_tag, unk0, 0);
-OFFSET_ASSERT(btlCtrlTop_tag, pUnitNode, 8);
-OFFSET_ASSERT(btlCtrlTop_tag, unk10, 16);
-OFFSET_ASSERT(btlCtrlTop_tag, pRefCounted, 40);
-OFFSET_ASSERT(btlCtrlTop_tag, unk30, 48);
-OFFSET_ASSERT(btlCtrlTop_tag, pRefOwner, 232);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnitNode; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pRefCounted; ///< 0x28
+    u8 unk30[184]; ///< 0x30
+    s64 pRefOwner; ///< 0xE8
+} btlCtrlTop;
+SIZE_ASSERT(btlCtrlTop, 240);
+OFFSET_ASSERT(btlCtrlTop, unk0, 0);
+OFFSET_ASSERT(btlCtrlTop, pUnitNode, 8);
+OFFSET_ASSERT(btlCtrlTop, unk10, 16);
+OFFSET_ASSERT(btlCtrlTop, pRefCounted, 40);
+OFFSET_ASSERT(btlCtrlTop, unk30, 48);
+OFFSET_ASSERT(btlCtrlTop, pRefOwner, 232);
 
-struct btlGuiAuthenticCommandAnimTbl2_tag
+/// Size 0x50.
+typedef struct btlGuiAuthenticCommandAnimTbl2_tag
 {
-    u8 unk0[72];
-    s64 pHandles;
-};
-SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl2_tag, 80);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2_tag, pHandles, 72);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[64]; ///< 0x8
+    s64 pHandles; ///< 0x48
+} btlGuiAuthenticCommandAnimTbl2;
+SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl2, 80);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2, pVtbl, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2, unk8, 8);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl2, pHandles, 72);
 
-struct btlGuiAuthenticCommandAnimTbl3_tag
+/// Size 0x50.
+typedef struct btlGuiAuthenticCommandAnimTbl3_tag
 {
-    u8 unk0[72];
-    s64 pHandles;
-};
-SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl3_tag, 80);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl3_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl3_tag, pHandles, 72);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[64]; ///< 0x8
+    s64 pHandles; ///< 0x48
+} btlGuiAuthenticCommandAnimTbl3;
+SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl3, 80);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl3, pVtbl, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl3, unk8, 8);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl3, pHandles, 72);
 
-struct btlGuiAuthenticCommandAnimTbl_tag
+/// Size 0x50.
+typedef struct btlGuiAuthenticCommandAnimTbl_tag
 {
-    u8 unk0[72];
-    s64 pHandles;
-};
-SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl_tag, 80);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl_tag, pHandles, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pHandles; ///< 0x48
+} btlGuiAuthenticCommandAnimTbl;
+SIZE_ASSERT(btlGuiAuthenticCommandAnimTbl, 80);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl, unk0, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandAnimTbl, pHandles, 72);
 
-struct btlGuiAuthenticCommandListInsert_tag
+/// Size 0x10.
+typedef struct btlGuiAuthenticCommandListInsert_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-};
-SIZE_ASSERT(btlGuiAuthenticCommandListInsert_tag, 16);
-OFFSET_ASSERT(btlGuiAuthenticCommandListInsert_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiAuthenticCommandListInsert_tag, pInputSource, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pInputSource; ///< 0x8
+} btlGuiAuthenticCommandListInsert;
+SIZE_ASSERT(btlGuiAuthenticCommandListInsert, 16);
+OFFSET_ASSERT(btlGuiAuthenticCommandListInsert, pVtbl, 0);
+OFFSET_ASSERT(btlGuiAuthenticCommandListInsert, pInputSource, 8);
 
-struct btlGuiGunSelectCursorHide_tag
+/// Size 0x70.
+typedef struct btlGuiGunSelectCursorHide_tag
 {
-    u8 unk0[104];
-    s64 pEntries;
-};
-SIZE_ASSERT(btlGuiGunSelectCursorHide_tag, 112);
-OFFSET_ASSERT(btlGuiGunSelectCursorHide_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiGunSelectCursorHide_tag, pEntries, 104);
+    u8 unk0[104]; ///< 0x0
+    s64 pEntries; ///< 0x68
+} btlGuiGunSelectCursorHide;
+SIZE_ASSERT(btlGuiGunSelectCursorHide, 112);
+OFFSET_ASSERT(btlGuiGunSelectCursorHide, unk0, 0);
+OFFSET_ASSERT(btlGuiGunSelectCursorHide, pEntries, 104);
 
-struct btlGuiGunSelectCursorShow_tag
+/// Size 0x70.
+typedef struct btlGuiGunSelectCursorShow_tag
 {
-    u8 unk0[104];
-    s64 pEntries;
-};
-SIZE_ASSERT(btlGuiGunSelectCursorShow_tag, 112);
-OFFSET_ASSERT(btlGuiGunSelectCursorShow_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiGunSelectCursorShow_tag, pEntries, 104);
+    u8 unk0[104]; ///< 0x0
+    s64 pEntries; ///< 0x68
+} btlGuiGunSelectCursorShow;
+SIZE_ASSERT(btlGuiGunSelectCursorShow, 112);
+OFFSET_ASSERT(btlGuiGunSelectCursorShow, unk0, 0);
+OFFSET_ASSERT(btlGuiGunSelectCursorShow, pEntries, 104);
 
-struct btlGuiTaskNode_tag
+/// Size 0x38.
+typedef struct btlGuiTaskNode_tag
 {
-    u8 unk0[8];
-    s64 pResrc;
-    u8 unk10[32];
-    s64 pRefCounted;
-};
-SIZE_ASSERT(btlGuiTaskNode_tag, 56);
-OFFSET_ASSERT(btlGuiTaskNode_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiTaskNode_tag, pResrc, 8);
-OFFSET_ASSERT(btlGuiTaskNode_tag, unk10, 16);
-OFFSET_ASSERT(btlGuiTaskNode_tag, pRefCounted, 48);
+    s64 pVtbl; ///< 0x0
+    s64 pResrc; ///< 0x8
+    u8 unk10[32]; ///< 0x10
+    s64 pRefCounted; ///< 0x30
+} btlGuiTaskNode;
+SIZE_ASSERT(btlGuiTaskNode, 56);
+OFFSET_ASSERT(btlGuiTaskNode, pVtbl, 0);
+OFFSET_ASSERT(btlGuiTaskNode, pResrc, 8);
+OFFSET_ASSERT(btlGuiTaskNode, unk10, 16);
+OFFSET_ASSERT(btlGuiTaskNode, pRefCounted, 48);
 
-struct btlInputCtrlBody_tag
+/// Size 0x20.
+typedef struct btlInputCtrlBody_tag
 {
-    u8 unk0[24];
-    btlInputCtrlItem_tag *unk18;
-};
-SIZE_ASSERT(btlInputCtrlBody_tag, 32);
-OFFSET_ASSERT(btlInputCtrlBody_tag, unk0, 0);
-OFFSET_ASSERT(btlInputCtrlBody_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    btlInputCtrlItem *unk18; ///< 0x18
+} btlInputCtrlBody;
+SIZE_ASSERT(btlInputCtrlBody, 32);
+OFFSET_ASSERT(btlInputCtrlBody, unk0, 0);
+OFFSET_ASSERT(btlInputCtrlBody, unk18, 24);
 
-struct btlInputCtrlItem_tag
+/// Size 0x38.
+typedef struct btlInputCtrlItem_tag
 {
-    u8 unk0[52];
-    s32 unk34;
-};
-SIZE_ASSERT(btlInputCtrlItem_tag, 56);
-OFFSET_ASSERT(btlInputCtrlItem_tag, unk0, 0);
-OFFSET_ASSERT(btlInputCtrlItem_tag, unk34, 52);
+    u8 unk0[52]; ///< 0x0
+    s32 unk34; ///< 0x34
+} btlInputCtrlItem;
+SIZE_ASSERT(btlInputCtrlItem, 56);
+OFFSET_ASSERT(btlInputCtrlItem, unk0, 0);
+OFFSET_ASSERT(btlInputCtrlItem, unk34, 52);
 
-struct btlInputCtrl_tag
+/// Size 0x158.
+typedef struct btlInputCtrl_tag
 {
-    s64 pVtbl;
-    btlInputSource_tag *pInputSource;
-    s32 state;
-    s32 itemCount;
-    s32 curIdx;
-    u8 unk1c[4];
-    s32 selIdx;
-    u8 unk24[4];
-    void *pRefCounted;
-    s64 pRefBase;
-    btlInputItems_tag *pItems;
-    btlInputSlots_tag *pSlots;
-    void *pBindings;
-    s64 pOwner;
-    u8 unk58[16];
-    void *pArray;
-    s64 arrayNum;
-    u8 unk78[16];
-    btlInputCtrlBody_tag *pBody;
-    u8 unk90[88];
-    s64 pRefHandle;
-    s64 pRefSub;
-    void *pSwitchList;
-    s64 pCmdState;
-    u8 unk108[40];
-    u8 isEnabled;
-    u8 unk131[7];
-    s64 pRefSlot;
-    u8 isActive;
-    u8 unk141[7];
-    s64 pRefList;
-    s64 pSeqState;
-};
-SIZE_ASSERT(btlInputCtrl_tag, 344);
-OFFSET_ASSERT(btlInputCtrl_tag, pVtbl, 0);
-OFFSET_ASSERT(btlInputCtrl_tag, pInputSource, 8);
-OFFSET_ASSERT(btlInputCtrl_tag, state, 16);
-OFFSET_ASSERT(btlInputCtrl_tag, itemCount, 20);
-OFFSET_ASSERT(btlInputCtrl_tag, curIdx, 24);
-OFFSET_ASSERT(btlInputCtrl_tag, unk1c, 28);
-OFFSET_ASSERT(btlInputCtrl_tag, selIdx, 32);
-OFFSET_ASSERT(btlInputCtrl_tag, unk24, 36);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefCounted, 40);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefBase, 48);
-OFFSET_ASSERT(btlInputCtrl_tag, pItems, 56);
-OFFSET_ASSERT(btlInputCtrl_tag, pSlots, 64);
-OFFSET_ASSERT(btlInputCtrl_tag, pBindings, 72);
-OFFSET_ASSERT(btlInputCtrl_tag, pOwner, 80);
-OFFSET_ASSERT(btlInputCtrl_tag, unk58, 88);
-OFFSET_ASSERT(btlInputCtrl_tag, pArray, 104);
-OFFSET_ASSERT(btlInputCtrl_tag, arrayNum, 112);
-OFFSET_ASSERT(btlInputCtrl_tag, unk78, 120);
-OFFSET_ASSERT(btlInputCtrl_tag, pBody, 136);
-OFFSET_ASSERT(btlInputCtrl_tag, unk90, 144);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefHandle, 232);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefSub, 240);
-OFFSET_ASSERT(btlInputCtrl_tag, pSwitchList, 248);
-OFFSET_ASSERT(btlInputCtrl_tag, pCmdState, 256);
-OFFSET_ASSERT(btlInputCtrl_tag, unk108, 264);
-OFFSET_ASSERT(btlInputCtrl_tag, isEnabled, 304);
-OFFSET_ASSERT(btlInputCtrl_tag, unk131, 305);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefSlot, 312);
-OFFSET_ASSERT(btlInputCtrl_tag, isActive, 320);
-OFFSET_ASSERT(btlInputCtrl_tag, unk141, 321);
-OFFSET_ASSERT(btlInputCtrl_tag, pRefList, 328);
-OFFSET_ASSERT(btlInputCtrl_tag, pSeqState, 336);
+    s64 pVtbl; ///< 0x0
+    btlInputSource *pInputSource; ///< 0x8
+    s32 state; ///< 0x10
+    s32 itemCount; ///< 0x14
+    s32 curIdx; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 selIdx; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    void *pRefCounted; ///< 0x28
+    s64 pRefBase; ///< 0x30
+    btlInputItems *pItems; ///< 0x38
+    btlInputSlots *pSlots; ///< 0x40
+    void *pBindings; ///< 0x48
+    s64 pOwner; ///< 0x50
+    u8 unk58[16]; ///< 0x58
+    void *pArray; ///< 0x68
+    s64 arrayNum; ///< 0x70
+    u8 unk78[16]; ///< 0x78
+    btlInputCtrlBody *pBody; ///< 0x88
+    u8 unk90[88]; ///< 0x90
+    s64 pRefHandle; ///< 0xE8
+    s64 pRefSub; ///< 0xF0
+    void *pSwitchList; ///< 0xF8
+    s64 pCmdState; ///< 0x100
+    u8 unk108[40]; ///< 0x108
+    u8 isEnabled; ///< 0x130
+    u8 unk131[7]; ///< 0x131
+    s64 pRefSlot; ///< 0x138
+    u8 isActive; ///< 0x140
+    u8 unk141[7]; ///< 0x141
+    s64 pRefList; ///< 0x148
+    s64 pSeqState; ///< 0x150
+} btlInputCtrl;
+SIZE_ASSERT(btlInputCtrl, 344);
+OFFSET_ASSERT(btlInputCtrl, pVtbl, 0);
+OFFSET_ASSERT(btlInputCtrl, pInputSource, 8);
+OFFSET_ASSERT(btlInputCtrl, state, 16);
+OFFSET_ASSERT(btlInputCtrl, itemCount, 20);
+OFFSET_ASSERT(btlInputCtrl, curIdx, 24);
+OFFSET_ASSERT(btlInputCtrl, unk1c, 28);
+OFFSET_ASSERT(btlInputCtrl, selIdx, 32);
+OFFSET_ASSERT(btlInputCtrl, unk24, 36);
+OFFSET_ASSERT(btlInputCtrl, pRefCounted, 40);
+OFFSET_ASSERT(btlInputCtrl, pRefBase, 48);
+OFFSET_ASSERT(btlInputCtrl, pItems, 56);
+OFFSET_ASSERT(btlInputCtrl, pSlots, 64);
+OFFSET_ASSERT(btlInputCtrl, pBindings, 72);
+OFFSET_ASSERT(btlInputCtrl, pOwner, 80);
+OFFSET_ASSERT(btlInputCtrl, unk58, 88);
+OFFSET_ASSERT(btlInputCtrl, pArray, 104);
+OFFSET_ASSERT(btlInputCtrl, arrayNum, 112);
+OFFSET_ASSERT(btlInputCtrl, unk78, 120);
+OFFSET_ASSERT(btlInputCtrl, pBody, 136);
+OFFSET_ASSERT(btlInputCtrl, unk90, 144);
+OFFSET_ASSERT(btlInputCtrl, pRefHandle, 232);
+OFFSET_ASSERT(btlInputCtrl, pRefSub, 240);
+OFFSET_ASSERT(btlInputCtrl, pSwitchList, 248);
+OFFSET_ASSERT(btlInputCtrl, pCmdState, 256);
+OFFSET_ASSERT(btlInputCtrl, unk108, 264);
+OFFSET_ASSERT(btlInputCtrl, isEnabled, 304);
+OFFSET_ASSERT(btlInputCtrl, unk131, 305);
+OFFSET_ASSERT(btlInputCtrl, pRefSlot, 312);
+OFFSET_ASSERT(btlInputCtrl, isActive, 320);
+OFFSET_ASSERT(btlInputCtrl, unk141, 321);
+OFFSET_ASSERT(btlInputCtrl, pRefList, 328);
+OFFSET_ASSERT(btlInputCtrl, pSeqState, 336);
 
-struct btlInputItems_tag
+/// Size 0x11.
+typedef struct btlInputItems_tag
 {
-    u8 unk0[16];
-    u8 isValid;
-};
-SIZE_ASSERT(btlInputItems_tag, 17);
-OFFSET_ASSERT(btlInputItems_tag, unk0, 0);
-OFFSET_ASSERT(btlInputItems_tag, isValid, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 isValid; ///< 0x10
+} btlInputItems;
+SIZE_ASSERT(btlInputItems, 17);
+OFFSET_ASSERT(btlInputItems, unk0, 0);
+OFFSET_ASSERT(btlInputItems, isValid, 16);
 
-struct btlInputSlots_tag
+/// Size 0x11.
+typedef struct btlInputSlots_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(btlInputSlots_tag, 17);
-OFFSET_ASSERT(btlInputSlots_tag, unk0, 0);
-OFFSET_ASSERT(btlInputSlots_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} btlInputSlots;
+SIZE_ASSERT(btlInputSlots, 17);
+OFFSET_ASSERT(btlInputSlots, unk0, 0);
+OFFSET_ASSERT(btlInputSlots, unk10, 16);
 
-struct btlInputSourceItem_tag
+/// Size 0x20.
+typedef struct btlInputSourceItem_tag
 {
-    u8 unk0[16];
-    s64 pGetPanel;
-    s64 pGetButton;
-};
-SIZE_ASSERT(btlInputSourceItem_tag, 32);
-OFFSET_ASSERT(btlInputSourceItem_tag, unk0, 0);
-OFFSET_ASSERT(btlInputSourceItem_tag, pGetPanel, 16);
-OFFSET_ASSERT(btlInputSourceItem_tag, pGetButton, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pGetPanel; ///< 0x10
+    s64 pGetButton; ///< 0x18
+} btlInputSourceItem;
+SIZE_ASSERT(btlInputSourceItem, 32);
+OFFSET_ASSERT(btlInputSourceItem, unk0, 0);
+OFFSET_ASSERT(btlInputSourceItem, pGetPanel, 16);
+OFFSET_ASSERT(btlInputSourceItem, pGetButton, 24);
 
-struct btlInputSource_tag
+/// Size 0x8.
+typedef struct btlInputSource_tag
 {
-    btlInputSourceItem_tag *pItem;
-};
-SIZE_ASSERT(btlInputSource_tag, 8);
-OFFSET_ASSERT(btlInputSource_tag, pItem, 0);
+    btlInputSourceItem *pItem; ///< 0x0
+} btlInputSource;
+SIZE_ASSERT(btlInputSource, 8);
+OFFSET_ASSERT(btlInputSource, pItem, 0);
 
-struct btlItfMesState_tag
+/// Size 0x30.
+typedef struct btlItfMesState_tag
 {
-    u8 unk0[16];
-    s32 count;
-    u8 unk14[20];
-    btlArgQuery_tag *pArgQuery;
-};
-SIZE_ASSERT(btlItfMesState_tag, 48);
-OFFSET_ASSERT(btlItfMesState_tag, unk0, 0);
-OFFSET_ASSERT(btlItfMesState_tag, count, 16);
-OFFSET_ASSERT(btlItfMesState_tag, unk14, 20);
-OFFSET_ASSERT(btlItfMesState_tag, pArgQuery, 40);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 count; ///< 0x10
+    u8 unk14[20]; ///< 0x14
+    btlArgQuery *pArgQuery; ///< 0x28
+} btlItfMesState;
+SIZE_ASSERT(btlItfMesState, 48);
+OFFSET_ASSERT(btlItfMesState, pVtbl, 0);
+OFFSET_ASSERT(btlItfMesState, unk8, 8);
+OFFSET_ASSERT(btlItfMesState, count, 16);
+OFFSET_ASSERT(btlItfMesState, unk14, 20);
+OFFSET_ASSERT(btlItfMesState, pArgQuery, 40);
 
-struct btlItfMesWindow_tag
+/// Size 0x78.
+typedef struct btlItfMesWindow_tag
 {
-    u8 unk0[104];
-    s64 pBlock;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlItfMesWindow_tag, 120);
-OFFSET_ASSERT(btlItfMesWindow_tag, unk0, 0);
-OFFSET_ASSERT(btlItfMesWindow_tag, pBlock, 104);
-OFFSET_ASSERT(btlItfMesWindow_tag, pOwner, 112);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[96]; ///< 0x8
+    s64 pBlock; ///< 0x68
+    s64 pOwner; ///< 0x70
+} btlItfMesWindow;
+SIZE_ASSERT(btlItfMesWindow, 120);
+OFFSET_ASSERT(btlItfMesWindow, pVtbl, 0);
+OFFSET_ASSERT(btlItfMesWindow, unk8, 8);
+OFFSET_ASSERT(btlItfMesWindow, pBlock, 104);
+OFFSET_ASSERT(btlItfMesWindow, pOwner, 112);
 
-struct btlMesBufferOwnerItem_tag
+/// Size 0x20.
+typedef struct btlMesBufferOwnerItem_tag
 {
-    u8 unk0[24];
-    s64 pBufferOwner;
-};
-SIZE_ASSERT(btlMesBufferOwnerItem_tag, 32);
-OFFSET_ASSERT(btlMesBufferOwnerItem_tag, unk0, 0);
-OFFSET_ASSERT(btlMesBufferOwnerItem_tag, pBufferOwner, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pBufferOwner; ///< 0x18
+} btlMesBufferOwnerItem;
+SIZE_ASSERT(btlMesBufferOwnerItem, 32);
+OFFSET_ASSERT(btlMesBufferOwnerItem, unk0, 0);
+OFFSET_ASSERT(btlMesBufferOwnerItem, pBufferOwner, 24);
 
-struct btlNaviTalkListLink_tag
+/// Size 0x8.
+typedef struct btlNaviTalkListLink_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(btlNaviTalkListLink_tag, 8);
-OFFSET_ASSERT(btlNaviTalkListLink_tag, pVtbl, 0);
+    s64 pVtbl; ///< 0x0
+} btlNaviTalkListLink;
+SIZE_ASSERT(btlNaviTalkListLink, 8);
+OFFSET_ASSERT(btlNaviTalkListLink, pVtbl, 0);
 
-struct btlRainBlockUpdateArg_tag
+/// Size 0x78.
+typedef struct btlRainBlockUpdateArg_tag
 {
-    u8 unk0[28];
-    s32 state;
-    u8 unk20[72];
-    s64 pRainBlock;
-    s64 pRainBlockOwner;
-};
-SIZE_ASSERT(btlRainBlockUpdateArg_tag, 120);
-OFFSET_ASSERT(btlRainBlockUpdateArg_tag, unk0, 0);
-OFFSET_ASSERT(btlRainBlockUpdateArg_tag, state, 28);
-OFFSET_ASSERT(btlRainBlockUpdateArg_tag, unk20, 32);
-OFFSET_ASSERT(btlRainBlockUpdateArg_tag, pRainBlock, 104);
-OFFSET_ASSERT(btlRainBlockUpdateArg_tag, pRainBlockOwner, 112);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[20]; ///< 0x8
+    s32 state; ///< 0x1C
+    u8 unk20[72]; ///< 0x20
+    s64 pRainBlock; ///< 0x68
+    s64 pRainBlockOwner; ///< 0x70
+} btlRainBlockUpdateArg;
+SIZE_ASSERT(btlRainBlockUpdateArg, 120);
+OFFSET_ASSERT(btlRainBlockUpdateArg, pVtbl, 0);
+OFFSET_ASSERT(btlRainBlockUpdateArg, unk8, 8);
+OFFSET_ASSERT(btlRainBlockUpdateArg, state, 28);
+OFFSET_ASSERT(btlRainBlockUpdateArg, unk20, 32);
+OFFSET_ASSERT(btlRainBlockUpdateArg, pRainBlock, 104);
+OFFSET_ASSERT(btlRainBlockUpdateArg, pRainBlockOwner, 112);
 
-struct btlRushInputRef_tag
+/// Size 0xF8.
+typedef struct btlRushInputRef_tag
 {
-    u8 unk0[240];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(btlRushInputRef_tag, 248);
-OFFSET_ASSERT(btlRushInputRef_tag, unk0, 0);
-OFFSET_ASSERT(btlRushInputRef_tag, pInputHandle, 240);
+    s64 pVtable; ///< 0x0
+    u8 unk8[232]; ///< 0x8
+    s64 pInputHandle; ///< 0xF0
+} btlRushInputRef;
+SIZE_ASSERT(btlRushInputRef, 248);
+OFFSET_ASSERT(btlRushInputRef, pVtable, 0);
+OFFSET_ASSERT(btlRushInputRef, unk8, 8);
+OFFSET_ASSERT(btlRushInputRef, pInputHandle, 240);
 
-struct btlRushInput_tag
+/// Size 0xF8.
+typedef struct btlRushInput_tag
 {
-    u8 unk0[240];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(btlRushInput_tag, 248);
-OFFSET_ASSERT(btlRushInput_tag, unk0, 0);
-OFFSET_ASSERT(btlRushInput_tag, pInputHandle, 240);
+    s64 pVtable; ///< 0x0
+    u8 unk8[232]; ///< 0x8
+    s64 pInputHandle; ///< 0xF0
+} btlRushInput;
+SIZE_ASSERT(btlRushInput, 248);
+OFFSET_ASSERT(btlRushInput, pVtable, 0);
+OFFSET_ASSERT(btlRushInput, unk8, 8);
+OFFSET_ASSERT(btlRushInput, pInputHandle, 240);
 
-struct btlRush_tag
+/// Size 0xF8.
+typedef struct btlRush_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    u8 unk10[24];
-    s64 pRefCounted;
-    u8 unk30[192];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(btlRush_tag, 248);
-OFFSET_ASSERT(btlRush_tag, unk0, 0);
-OFFSET_ASSERT(btlRush_tag, pInputSource, 8);
-OFFSET_ASSERT(btlRush_tag, unk10, 16);
-OFFSET_ASSERT(btlRush_tag, pRefCounted, 40);
-OFFSET_ASSERT(btlRush_tag, unk30, 48);
-OFFSET_ASSERT(btlRush_tag, pInputHandle, 240);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pRefCounted; ///< 0x28
+    u8 unk30[192]; ///< 0x30
+    s64 pInputHandle; ///< 0xF0
+} btlRush;
+SIZE_ASSERT(btlRush, 248);
+OFFSET_ASSERT(btlRush, unk0, 0);
+OFFSET_ASSERT(btlRush, pInputSource, 8);
+OFFSET_ASSERT(btlRush, unk10, 16);
+OFFSET_ASSERT(btlRush, pRefCounted, 40);
+OFFSET_ASSERT(btlRush, unk30, 48);
+OFFSET_ASSERT(btlRush, pInputHandle, 240);
 
-struct btlSpriteSlotFlushArg_tag
+/// Size 0x70.
+typedef struct btlSpriteSlotFlushArg_tag
 {
-    u8 unk0[104];
-    s64 pSlots;
-};
-SIZE_ASSERT(btlSpriteSlotFlushArg_tag, 112);
-OFFSET_ASSERT(btlSpriteSlotFlushArg_tag, unk0, 0);
-OFFSET_ASSERT(btlSpriteSlotFlushArg_tag, pSlots, 104);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[96]; ///< 0x8
+    s64 pSlots; ///< 0x68
+} btlSpriteSlotFlushArg;
+SIZE_ASSERT(btlSpriteSlotFlushArg, 112);
+OFFSET_ASSERT(btlSpriteSlotFlushArg, pVtbl, 0);
+OFFSET_ASSERT(btlSpriteSlotFlushArg, unk8, 8);
+OFFSET_ASSERT(btlSpriteSlotFlushArg, pSlots, 104);
 
-struct btlSpriteSlotHandleArg_tag
+/// Size 0x90.
+typedef struct btlSpriteSlotHandleArg_tag
 {
-    u8 unk0[136];
-    s64 pSlots;
-};
-SIZE_ASSERT(btlSpriteSlotHandleArg_tag, 144);
-OFFSET_ASSERT(btlSpriteSlotHandleArg_tag, unk0, 0);
-OFFSET_ASSERT(btlSpriteSlotHandleArg_tag, pSlots, 136);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[128]; ///< 0x8
+    s64 pSlots; ///< 0x88
+} btlSpriteSlotHandleArg;
+SIZE_ASSERT(btlSpriteSlotHandleArg, 144);
+OFFSET_ASSERT(btlSpriteSlotHandleArg, pVtbl, 0);
+OFFSET_ASSERT(btlSpriteSlotHandleArg, unk8, 8);
+OFFSET_ASSERT(btlSpriteSlotHandleArg, pSlots, 136);
 
-struct btlSpriteSlotRectArg_tag
+/// Size 0x90.
+typedef struct btlSpriteSlotRectArg_tag
 {
-    u8 unk0[136];
-    s64 pSlots;
-};
-SIZE_ASSERT(btlSpriteSlotRectArg_tag, 144);
-OFFSET_ASSERT(btlSpriteSlotRectArg_tag, unk0, 0);
-OFFSET_ASSERT(btlSpriteSlotRectArg_tag, pSlots, 136);
+    u8 unk0[136]; ///< 0x0
+    s64 pSlots; ///< 0x88
+} btlSpriteSlotRectArg;
+SIZE_ASSERT(btlSpriteSlotRectArg, 144);
+OFFSET_ASSERT(btlSpriteSlotRectArg, unk0, 0);
+OFFSET_ASSERT(btlSpriteSlotRectArg, pSlots, 136);
 
-struct btlSwitchEntry_tag
+/// Size 0x10.
+typedef struct btlSwitchEntry_tag
 {
-    u8 owned;
-    u8 unk1[7];
-    s64 pRef;
-};
-SIZE_ASSERT(btlSwitchEntry_tag, 16);
-OFFSET_ASSERT(btlSwitchEntry_tag, owned, 0);
-OFFSET_ASSERT(btlSwitchEntry_tag, unk1, 1);
-OFFSET_ASSERT(btlSwitchEntry_tag, pRef, 8);
+    u8 owned; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pRef; ///< 0x8
+} btlSwitchEntry;
+SIZE_ASSERT(btlSwitchEntry, 16);
+OFFSET_ASSERT(btlSwitchEntry, owned, 0);
+OFFSET_ASSERT(btlSwitchEntry, unk1, 1);
+OFFSET_ASSERT(btlSwitchEntry, pRef, 8);
 
-struct btlSwitchList_tag
+/// Size 0x8.
+typedef struct btlSwitchList_tag
 {
-    s64 pLinks;
-};
-SIZE_ASSERT(btlSwitchList_tag, 8);
-OFFSET_ASSERT(btlSwitchList_tag, pLinks, 0);
-
-struct btlTalkMessage_fields
-{
-    btlTalkOwner_tag *m_pOwner;
-    u8 m_unk10;
-    u8 m_unk11[3];
-    s32 m_unk14;
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    s64 m_unk48;
-    s64 m_unk50;
-    s64 m_unk58;
-    s64 m_unk60;
-    s64 m_unk68;
-    s64 m_unk70;
-    s64 m_unk78;
-};
-SIZE_ASSERT(btlTalkMessage_fields, 120);
-OFFSET_ASSERT(btlTalkMessage_fields, m_pOwner, 0);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk10, 8);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk11, 9);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk14, 12);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk18, 16);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk20, 24);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk28, 32);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk30, 40);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk38, 48);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk40, 56);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk48, 64);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk50, 72);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk58, 80);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk60, 88);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk68, 96);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk70, 104);
-OFFSET_ASSERT(btlTalkMessage_fields, m_unk78, 112);
+    s64 pLinks; ///< 0x0
+} btlSwitchList;
+SIZE_ASSERT(btlSwitchList, 8);
+OFFSET_ASSERT(btlSwitchList, pLinks, 0);
 
 #ifdef __cplusplus
-struct btlTalkMessage
+/// Size 0x80.
+class btlTalkMessage
 {
-    btlTalkMessage_fields fields;
+public:
+    btlTalkOwner *m_pOwner; ///< 0x8
+    u8 m_unk10; ///< 0x10
+    u8 m_unk11[3]; ///< 0x11
+    s32 m_unk14; ///< 0x14
+    s64 m_unk18; ///< 0x18
+    s64 m_unk20; ///< 0x20
+    s64 m_unk28; ///< 0x28
+    s64 m_unk30; ///< 0x30
+    s64 m_unk38; ///< 0x38
+    s64 m_unk40; ///< 0x40
+    s64 m_unk48; ///< 0x48
+    s64 m_unk50; ///< 0x50
+    s64 m_unk58; ///< 0x58
+    s64 m_unk60; ///< 0x60
+    s64 m_unk68; ///< 0x68
+    s64 m_unk70; ///< 0x70
+    s64 m_unk78; ///< 0x78
+
+    virtual u32 *MesManagerRefDestroy();
     virtual u32 *GetMessage();
     virtual const char *GetName();
-    btlTalkMessage(btlTalkOwner_tag*a0);
+    btlTalkMessage(btlTalkOwner *a0);
 };
-#else
-struct btlTalkMessage
-{
-    btlTalkMessage_vtbl *__vftable;
-    btlTalkMessage_fields fields;
-};
-#endif
 SIZE_ASSERT(btlTalkMessage, 128);
-OFFSET_ASSERT(btlTalkMessage, fields, 8);
+OFFSET_ASSERT(btlTalkMessage, m_pOwner, 8);
+OFFSET_ASSERT(btlTalkMessage, m_unk10, 16);
+OFFSET_ASSERT(btlTalkMessage, m_unk11, 17);
+OFFSET_ASSERT(btlTalkMessage, m_unk14, 20);
+OFFSET_ASSERT(btlTalkMessage, m_unk18, 24);
+OFFSET_ASSERT(btlTalkMessage, m_unk20, 32);
+OFFSET_ASSERT(btlTalkMessage, m_unk28, 40);
+OFFSET_ASSERT(btlTalkMessage, m_unk30, 48);
+OFFSET_ASSERT(btlTalkMessage, m_unk38, 56);
+OFFSET_ASSERT(btlTalkMessage, m_unk40, 64);
+OFFSET_ASSERT(btlTalkMessage, m_unk48, 72);
+OFFSET_ASSERT(btlTalkMessage, m_unk50, 80);
+OFFSET_ASSERT(btlTalkMessage, m_unk58, 88);
+OFFSET_ASSERT(btlTalkMessage, m_unk60, 96);
+OFFSET_ASSERT(btlTalkMessage, m_unk68, 104);
+OFFSET_ASSERT(btlTalkMessage, m_unk70, 112);
+OFFSET_ASSERT(btlTalkMessage, m_unk78, 120);
+#endif
 
-struct btlTalkMessage_vtbl
+/// Size 0x20.
+typedef struct btlTalkOwnerItem_tag
 {
-    u32 *(*MesManagerRefDestroy)(void);
-    u32 *(*GetMessage)(void);
-    s64(*GetName)(void);
-};
-SIZE_ASSERT(btlTalkMessage_vtbl, 24);
-OFFSET_ASSERT(btlTalkMessage_vtbl, MesManagerRefDestroy, 0);
-OFFSET_ASSERT(btlTalkMessage_vtbl, GetMessage, 8);
-OFFSET_ASSERT(btlTalkMessage_vtbl, GetName, 16);
+    u8 unk0[24]; ///< 0x0
+    s64 pOwner; ///< 0x18
+} btlTalkOwnerItem;
+SIZE_ASSERT(btlTalkOwnerItem, 32);
+OFFSET_ASSERT(btlTalkOwnerItem, unk0, 0);
+OFFSET_ASSERT(btlTalkOwnerItem, pOwner, 24);
 
-struct btlTalkOwnerItem_tag
+/// Size 0x8.
+typedef struct btlTalkOwner_tag
 {
-    u8 unk0[24];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlTalkOwnerItem_tag, 32);
-OFFSET_ASSERT(btlTalkOwnerItem_tag, unk0, 0);
-OFFSET_ASSERT(btlTalkOwnerItem_tag, pOwner, 24);
+    btlTalkOwnerItem *pItem; ///< 0x0
+} btlTalkOwner;
+SIZE_ASSERT(btlTalkOwner, 8);
+OFFSET_ASSERT(btlTalkOwner, pItem, 0);
 
-struct btlTalkOwner_tag
+/// Size 0x80.
+typedef struct btlTalkTaskObj_tag
 {
-    btlTalkOwnerItem_tag *pItem;
-};
-SIZE_ASSERT(btlTalkOwner_tag, 8);
-OFFSET_ASSERT(btlTalkOwner_tag, pItem, 0);
-
-struct btlTalkTaskObj_tag
-{
-    s64 pVtbl;
-    btlTalkOwner_tag *pOwner;
-    u8 isLinked;
-    u8 unk11[3];
-    s32 priority;
-    s64 pResult;
-    s64 pData;
-    s64 pRefCounted;
-    s64 pLink;
-    s64 pRefList;
-    s64 pAux;
-    s64 pRefSub;
-    s64 pExtra;
-    s64 pRefMain;
-    s64 pMisc;
-    s64 pRefNext;
-    s64 pCache;
-    s64 pRefPrev;
-};
-SIZE_ASSERT(btlTalkTaskObj_tag, 128);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pVtbl, 0);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pOwner, 8);
-OFFSET_ASSERT(btlTalkTaskObj_tag, isLinked, 16);
-OFFSET_ASSERT(btlTalkTaskObj_tag, unk11, 17);
-OFFSET_ASSERT(btlTalkTaskObj_tag, priority, 20);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pResult, 24);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pData, 32);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefCounted, 40);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pLink, 48);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefList, 56);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pAux, 64);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefSub, 72);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pExtra, 80);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefMain, 88);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pMisc, 96);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefNext, 104);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pCache, 112);
-OFFSET_ASSERT(btlTalkTaskObj_tag, pRefPrev, 120);
-
-struct gameBattle_fields
-{
-    gameBattleOwner_tag *m_pOwner;
-    s64 m_limit;
-    s64 m_scale;
-    s32 m_index;
-    u8 m_unk24[4];
-    s64 m_pHead;
-    s64 m_pRefList;
-    s64 m_pRefStack;
-    s64 m_pRefTemp;
-    gameBattleRefItem_tag *m_pRefItems;
-    s64 m_refNum;
-    u8 m_unk58[8];
-    gameBattleAllocator_tag *m_pAllocator;
-    gameBattleRefPair_tag *m_pPairs;
-    s64 m_pairNum;
-    u8 m_unk78[8];
-    gameBattleArrayAllocator_tag *m_pArrayAllocator;
-    s64 m_pBuffer;
-    s64 m_bufNum;
-    u8 m_unk98[8];
-    btlBattleFieldsLink_tag *m_pLink;
-    u8 m_unka8[64];
-    s64 m_pRefPending;
-    s64 m_pRefDone;
-    s64 m_pBufCur;
-    s64 m_extra;
-    u8 m_unk108[8];
-    itfMesManagerBufferOwner_tag *m_pBufOwner;
-    u8 m_unk118[24];
-    s64 m_flagBits;
-    s64 m_pRefLocal;
-    s64 m_value;
-    s64 m_pRefCache;
-    gameBattleSub_tag *m_pSub;
-    s64 m_pMesManager;
-};
-SIZE_ASSERT(gameBattle_fields, 344);
-OFFSET_ASSERT(gameBattle_fields, m_pOwner, 0);
-OFFSET_ASSERT(gameBattle_fields, m_limit, 8);
-OFFSET_ASSERT(gameBattle_fields, m_scale, 16);
-OFFSET_ASSERT(gameBattle_fields, m_index, 24);
-OFFSET_ASSERT(gameBattle_fields, m_unk24, 28);
-OFFSET_ASSERT(gameBattle_fields, m_pHead, 32);
-OFFSET_ASSERT(gameBattle_fields, m_pRefList, 40);
-OFFSET_ASSERT(gameBattle_fields, m_pRefStack, 48);
-OFFSET_ASSERT(gameBattle_fields, m_pRefTemp, 56);
-OFFSET_ASSERT(gameBattle_fields, m_pRefItems, 64);
-OFFSET_ASSERT(gameBattle_fields, m_refNum, 72);
-OFFSET_ASSERT(gameBattle_fields, m_unk58, 80);
-OFFSET_ASSERT(gameBattle_fields, m_pAllocator, 88);
-OFFSET_ASSERT(gameBattle_fields, m_pPairs, 96);
-OFFSET_ASSERT(gameBattle_fields, m_pairNum, 104);
-OFFSET_ASSERT(gameBattle_fields, m_unk78, 112);
-OFFSET_ASSERT(gameBattle_fields, m_pArrayAllocator, 120);
-OFFSET_ASSERT(gameBattle_fields, m_pBuffer, 128);
-OFFSET_ASSERT(gameBattle_fields, m_bufNum, 136);
-OFFSET_ASSERT(gameBattle_fields, m_unk98, 144);
-OFFSET_ASSERT(gameBattle_fields, m_pLink, 152);
-OFFSET_ASSERT(gameBattle_fields, m_unka8, 160);
-OFFSET_ASSERT(gameBattle_fields, m_pRefPending, 224);
-OFFSET_ASSERT(gameBattle_fields, m_pRefDone, 232);
-OFFSET_ASSERT(gameBattle_fields, m_pBufCur, 240);
-OFFSET_ASSERT(gameBattle_fields, m_extra, 248);
-OFFSET_ASSERT(gameBattle_fields, m_unk108, 256);
-OFFSET_ASSERT(gameBattle_fields, m_pBufOwner, 264);
-OFFSET_ASSERT(gameBattle_fields, m_unk118, 272);
-OFFSET_ASSERT(gameBattle_fields, m_flagBits, 296);
-OFFSET_ASSERT(gameBattle_fields, m_pRefLocal, 304);
-OFFSET_ASSERT(gameBattle_fields, m_value, 312);
-OFFSET_ASSERT(gameBattle_fields, m_pRefCache, 320);
-OFFSET_ASSERT(gameBattle_fields, m_pSub, 328);
-OFFSET_ASSERT(gameBattle_fields, m_pMesManager, 336);
+    s64 pVtbl; ///< 0x0
+    btlTalkOwner *pOwner; ///< 0x8
+    u8 isLinked; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 priority; ///< 0x14
+    s64 pResult; ///< 0x18
+    s64 pData; ///< 0x20
+    s64 pRefCounted; ///< 0x28
+    s64 pLink; ///< 0x30
+    s64 pRefList; ///< 0x38
+    s64 pAux; ///< 0x40
+    s64 pRefSub; ///< 0x48
+    s64 pExtra; ///< 0x50
+    s64 pRefMain; ///< 0x58
+    s64 pMisc; ///< 0x60
+    s64 pRefNext; ///< 0x68
+    s64 pCache; ///< 0x70
+    s64 pRefPrev; ///< 0x78
+} btlTalkTaskObj;
+SIZE_ASSERT(btlTalkTaskObj, 128);
+OFFSET_ASSERT(btlTalkTaskObj, pVtbl, 0);
+OFFSET_ASSERT(btlTalkTaskObj, pOwner, 8);
+OFFSET_ASSERT(btlTalkTaskObj, isLinked, 16);
+OFFSET_ASSERT(btlTalkTaskObj, unk11, 17);
+OFFSET_ASSERT(btlTalkTaskObj, priority, 20);
+OFFSET_ASSERT(btlTalkTaskObj, pResult, 24);
+OFFSET_ASSERT(btlTalkTaskObj, pData, 32);
+OFFSET_ASSERT(btlTalkTaskObj, pRefCounted, 40);
+OFFSET_ASSERT(btlTalkTaskObj, pLink, 48);
+OFFSET_ASSERT(btlTalkTaskObj, pRefList, 56);
+OFFSET_ASSERT(btlTalkTaskObj, pAux, 64);
+OFFSET_ASSERT(btlTalkTaskObj, pRefSub, 72);
+OFFSET_ASSERT(btlTalkTaskObj, pExtra, 80);
+OFFSET_ASSERT(btlTalkTaskObj, pRefMain, 88);
+OFFSET_ASSERT(btlTalkTaskObj, pMisc, 96);
+OFFSET_ASSERT(btlTalkTaskObj, pRefNext, 104);
+OFFSET_ASSERT(btlTalkTaskObj, pCache, 112);
+OFFSET_ASSERT(btlTalkTaskObj, pRefPrev, 120);
 
 #ifdef __cplusplus
-struct gameBattle
+/// Size 0x160.
+class gameBattle
 {
-    gameBattle_fields fields;
+public:
+    gameBattleOwner *m_pOwner; ///< 0x8
+    s64 m_limit; ///< 0x10
+    s64 m_scale; ///< 0x18
+    s32 m_index; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    s64 m_pHead; ///< 0x28
+    s64 m_pRefList; ///< 0x30
+    s64 m_pRefStack; ///< 0x38
+    s64 m_pRefTemp; ///< 0x40
+    gameBattleRefItem *m_pRefItems; ///< 0x48
+    s64 m_refNum; ///< 0x50
+    s32 m_refFlags; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
+    gameBattleAllocator *m_pAllocator; ///< 0x60
+    gameBattleRefPair *m_pPairs; ///< 0x68
+    s64 m_pairNum; ///< 0x70
+    u8 m_unk78[8]; ///< 0x78
+    gameBattleArrayAllocator *m_pArrayAllocator; ///< 0x80
+    s64 m_pBuffer; ///< 0x88
+    s64 m_bufNum; ///< 0x90
+    s32 m_refMark; ///< 0x98
+    u8 m_unk9c[4]; ///< 0x9C
+    btlBattleFieldsLink *m_pLink; ///< 0xA0
+    u8 m_unka8[64]; ///< 0xA8
+    s64 m_pRefPending; ///< 0xE8
+    s64 m_pRefDone; ///< 0xF0
+    s64 m_pBufCur; ///< 0xF8
+    s64 m_extra; ///< 0x100
+    s32 m_refSeq; ///< 0x108
+    u8 m_unk10c[4]; ///< 0x10C
+    itfMesManagerBufferOwner *m_pBufOwner; ///< 0x110
+    u8 m_unk118[24]; ///< 0x118
+    s64 m_flagBits; ///< 0x130
+    s64 m_pRefLocal; ///< 0x138
+    s64 m_value; ///< 0x140
+    s64 m_pRefCache; ///< 0x148
+    gameBattleSub *m_pSub; ///< 0x150
+    s64 m_pMesManager; ///< 0x158
+
+    virtual u32 *MesManagerTaskReleaseMembers();
     virtual u32 *Reset();
     virtual s64 GetName();
-    gameBattle(gameBattleCreator_tag*a0);
+    gameBattle(gameBattleCreator *a0);
 };
-#else
-struct gameBattle
-{
-    gameBattle_vtbl *__vftable;
-    gameBattle_fields fields;
-};
-#endif
 SIZE_ASSERT(gameBattle, 352);
-OFFSET_ASSERT(gameBattle, fields, 8);
+OFFSET_ASSERT(gameBattle, m_pOwner, 8);
+OFFSET_ASSERT(gameBattle, m_limit, 16);
+OFFSET_ASSERT(gameBattle, m_scale, 24);
+OFFSET_ASSERT(gameBattle, m_index, 32);
+OFFSET_ASSERT(gameBattle, m_unk24, 36);
+OFFSET_ASSERT(gameBattle, m_pHead, 40);
+OFFSET_ASSERT(gameBattle, m_pRefList, 48);
+OFFSET_ASSERT(gameBattle, m_pRefStack, 56);
+OFFSET_ASSERT(gameBattle, m_pRefTemp, 64);
+OFFSET_ASSERT(gameBattle, m_pRefItems, 72);
+OFFSET_ASSERT(gameBattle, m_refNum, 80);
+OFFSET_ASSERT(gameBattle, m_refFlags, 88);
+OFFSET_ASSERT(gameBattle, m_unk5c, 92);
+OFFSET_ASSERT(gameBattle, m_pAllocator, 96);
+OFFSET_ASSERT(gameBattle, m_pPairs, 104);
+OFFSET_ASSERT(gameBattle, m_pairNum, 112);
+OFFSET_ASSERT(gameBattle, m_unk78, 120);
+OFFSET_ASSERT(gameBattle, m_pArrayAllocator, 128);
+OFFSET_ASSERT(gameBattle, m_pBuffer, 136);
+OFFSET_ASSERT(gameBattle, m_bufNum, 144);
+OFFSET_ASSERT(gameBattle, m_refMark, 152);
+OFFSET_ASSERT(gameBattle, m_unk9c, 156);
+OFFSET_ASSERT(gameBattle, m_pLink, 160);
+OFFSET_ASSERT(gameBattle, m_unka8, 168);
+OFFSET_ASSERT(gameBattle, m_pRefPending, 232);
+OFFSET_ASSERT(gameBattle, m_pRefDone, 240);
+OFFSET_ASSERT(gameBattle, m_pBufCur, 248);
+OFFSET_ASSERT(gameBattle, m_extra, 256);
+OFFSET_ASSERT(gameBattle, m_refSeq, 264);
+OFFSET_ASSERT(gameBattle, m_unk10c, 268);
+OFFSET_ASSERT(gameBattle, m_pBufOwner, 272);
+OFFSET_ASSERT(gameBattle, m_unk118, 280);
+OFFSET_ASSERT(gameBattle, m_flagBits, 304);
+OFFSET_ASSERT(gameBattle, m_pRefLocal, 312);
+OFFSET_ASSERT(gameBattle, m_value, 320);
+OFFSET_ASSERT(gameBattle, m_pRefCache, 328);
+OFFSET_ASSERT(gameBattle, m_pSub, 336);
+OFFSET_ASSERT(gameBattle, m_pMesManager, 344);
+#endif
 
-struct gameBattleAllocator_tag
+/// Size 0x8.
+typedef struct gameBattleAllocator_tag
 {
-    btlBattleAllocItem_tag *pItem;
-};
-SIZE_ASSERT(gameBattleAllocator_tag, 8);
-OFFSET_ASSERT(gameBattleAllocator_tag, pItem, 0);
+    btlBattleAllocItem *pItem; ///< 0x0
+} gameBattleAllocator;
+SIZE_ASSERT(gameBattleAllocator, 8);
+OFFSET_ASSERT(gameBattleAllocator, pItem, 0);
 
-struct gameBattleArrayAllocator_tag
+/// Size 0x8.
+typedef struct gameBattleArrayAllocator_tag
 {
-    btlBattleArrayAllocItem_tag *pItem;
-};
-SIZE_ASSERT(gameBattleArrayAllocator_tag, 8);
-OFFSET_ASSERT(gameBattleArrayAllocator_tag, pItem, 0);
+    btlBattleArrayAllocItem *pItem; ///< 0x0
+} gameBattleArrayAllocator;
+SIZE_ASSERT(gameBattleArrayAllocator, 8);
+OFFSET_ASSERT(gameBattleArrayAllocator, pItem, 0);
 
-struct gameBattleOwner_tag
+/// Size 0x8.
+typedef struct gameBattleOwner_tag
 {
-    btlBattleOwnerItem_tag *pItem;
-};
-SIZE_ASSERT(gameBattleOwner_tag, 8);
-OFFSET_ASSERT(gameBattleOwner_tag, pItem, 0);
+    btlBattleOwnerItem *pItem; ///< 0x0
+} gameBattleOwner;
+SIZE_ASSERT(gameBattleOwner, 8);
+OFFSET_ASSERT(gameBattleOwner, pItem, 0);
 
-struct gameBattleRefItem_tag
+/// Size 0x8.
+typedef struct gameBattleRefItem_tag
 {
-    s64 pRef;
-};
-SIZE_ASSERT(gameBattleRefItem_tag, 8);
-OFFSET_ASSERT(gameBattleRefItem_tag, pRef, 0);
+    s64 pRef; ///< 0x0
+} gameBattleRefItem;
+SIZE_ASSERT(gameBattleRefItem, 8);
+OFFSET_ASSERT(gameBattleRefItem, pRef, 0);
 
-struct gameBattleRefPair_tag
+/// Size 0x1.
+typedef struct gameBattleRefPair_tag
 {
-    u8 value;
-};
-SIZE_ASSERT(gameBattleRefPair_tag, 1);
-OFFSET_ASSERT(gameBattleRefPair_tag, value, 0);
+    u8 value; ///< 0x0
+} gameBattleRefPair;
+SIZE_ASSERT(gameBattleRefPair, 1);
+OFFSET_ASSERT(gameBattleRefPair, value, 0);
 
-struct gameBattleSub_tag
+/// Size 0x8.
+typedef struct gameBattleSub_tag
 {
-    btlBattleSubItem_tag *pItem;
-};
-SIZE_ASSERT(gameBattleSub_tag, 8);
-OFFSET_ASSERT(gameBattleSub_tag, pItem, 0);
+    btlBattleSubItem *pItem; ///< 0x0
+} gameBattleSub;
+SIZE_ASSERT(gameBattleSub, 8);
+OFFSET_ASSERT(gameBattleSub, pItem, 0);
 
-struct gameBattle_vtbl
-{
-    u32 *(*MesManagerTaskReleaseMembers)(void);
-    u32 *(*Reset)(void);
-    s64(*GetName)(void);
-};
-SIZE_ASSERT(gameBattle_vtbl, 24);
-OFFSET_ASSERT(gameBattle_vtbl, MesManagerTaskReleaseMembers, 0);
-OFFSET_ASSERT(gameBattle_vtbl, Reset, 8);
-OFFSET_ASSERT(gameBattle_vtbl, GetName, 16);
-
+/// Size 0x48.
 struct gfdTask_tag_50_t_18_t
 {
-    u8 unk0[16];
-    u8 isVisible;
-    u8 unk11[15];
-    u8 unk20;
-    u8 unk21[31];
-    gfdTask_tag_50_t_18_t_40_t *pQueue;
+    u8 unk0[16]; ///< 0x0
+    u8 isVisible; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    u8 unk20; ///< 0x20
+    u8 unk21[15]; ///< 0x21
+    s32 iconState; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+    gfdTask_tag_50_t_18_t_40_t *pQueue; ///< 0x40
 };
 SIZE_ASSERT(gfdTask_tag_50_t_18_t, 72);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk0, 0);
@@ -743,14 +787,17 @@ OFFSET_ASSERT(gfdTask_tag_50_t_18_t, isVisible, 16);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk11, 17);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk20, 32);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk21, 33);
+OFFSET_ASSERT(gfdTask_tag_50_t_18_t, iconState, 48);
+OFFSET_ASSERT(gfdTask_tag_50_t_18_t, unk34, 52);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t, pQueue, 64);
 
+/// Size 0xC4.
 struct gfdTask_tag_50_t_18_t_40_t
 {
-    u8 unk0[16];
-    u8 unk10;
-    u8 unk11[175];
-    s32 unkc0;
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+    u8 unk11[175]; ///< 0x11
+    s32 unkc0; ///< 0xC0
 };
 SIZE_ASSERT(gfdTask_tag_50_t_18_t_40_t, 196);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t_40_t, unk0, 0);
@@ -758,108 +805,116 @@ OFFSET_ASSERT(gfdTask_tag_50_t_18_t_40_t, unk10, 16);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t_40_t, unk11, 17);
 OFFSET_ASSERT(gfdTask_tag_50_t_18_t_40_t, unkc0, 192);
 
-struct itfMesManagerBufferOwner_tag
+/// Size 0x8.
+typedef struct itfMesManagerBufferOwner_tag
 {
-    btlMesBufferOwnerItem_tag *pItem;
-};
-SIZE_ASSERT(itfMesManagerBufferOwner_tag, 8);
-OFFSET_ASSERT(itfMesManagerBufferOwner_tag, pItem, 0);
+    btlMesBufferOwnerItem *pItem; ///< 0x0
+} itfMesManagerBufferOwner;
+SIZE_ASSERT(itfMesManagerBufferOwner, 8);
+OFFSET_ASSERT(itfMesManagerBufferOwner, pItem, 0);
 
-struct itfMesManagerRefSet_tag
+/// Size 0x80.
+typedef struct itfMesManagerRefSet_tag
 {
-    u8 unk0[16];
-    u8 isRefA;
-    u8 unk11[7];
-    s64 pRefA;
-    u8 isRefB;
-    u8 unk21[7];
-    s64 pRefB;
-    u8 isRefC;
-    u8 unk31[7];
-    s64 pRefC;
-    u8 isRefD;
-    u8 unk41[7];
-    s64 pRefD;
-    u8 isRefE;
-    u8 unk51[7];
-    s64 pRefE;
-    u8 isRefF;
-    u8 unk61[7];
-    s64 pRefF;
-    u8 isRefG;
-    u8 unk71[7];
-    s64 pRefG;
-};
-SIZE_ASSERT(itfMesManagerRefSet_tag, 128);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk0, 0);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefA, 16);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk11, 17);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefA, 24);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefB, 32);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk21, 33);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefB, 40);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefC, 48);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk31, 49);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefC, 56);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefD, 64);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk41, 65);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefD, 72);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefE, 80);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk51, 81);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefE, 88);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefF, 96);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk61, 97);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefF, 104);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, isRefG, 112);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, unk71, 113);
-OFFSET_ASSERT(itfMesManagerRefSet_tag, pRefG, 120);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    u8 isRefA; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    s64 pRefA; ///< 0x18
+    u8 isRefB; ///< 0x20
+    u8 unk21[7]; ///< 0x21
+    s64 pRefB; ///< 0x28
+    u8 isRefC; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 pRefC; ///< 0x38
+    u8 isRefD; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+    s64 pRefD; ///< 0x48
+    u8 isRefE; ///< 0x50
+    u8 unk51[7]; ///< 0x51
+    s64 pRefE; ///< 0x58
+    u8 isRefF; ///< 0x60
+    u8 unk61[7]; ///< 0x61
+    s64 pRefF; ///< 0x68
+    u8 isRefG; ///< 0x70
+    u8 unk71[7]; ///< 0x71
+    s64 pRefG; ///< 0x78
+} itfMesManagerRefSet;
+SIZE_ASSERT(itfMesManagerRefSet, 128);
+OFFSET_ASSERT(itfMesManagerRefSet, pVtbl, 0);
+OFFSET_ASSERT(itfMesManagerRefSet, unk8, 8);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefA, 16);
+OFFSET_ASSERT(itfMesManagerRefSet, unk11, 17);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefA, 24);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefB, 32);
+OFFSET_ASSERT(itfMesManagerRefSet, unk21, 33);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefB, 40);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefC, 48);
+OFFSET_ASSERT(itfMesManagerRefSet, unk31, 49);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefC, 56);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefD, 64);
+OFFSET_ASSERT(itfMesManagerRefSet, unk41, 65);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefD, 72);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefE, 80);
+OFFSET_ASSERT(itfMesManagerRefSet, unk51, 81);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefE, 88);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefF, 96);
+OFFSET_ASSERT(itfMesManagerRefSet, unk61, 97);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefF, 104);
+OFFSET_ASSERT(itfMesManagerRefSet, isRefG, 112);
+OFFSET_ASSERT(itfMesManagerRefSet, unk71, 113);
+OFFSET_ASSERT(itfMesManagerRefSet, pRefG, 120);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+#ifdef __cplusplus
 u32 *itfMesManagerTaskReleaseMembers(gameBattle *a0);
-s64 khBattleContextInit(btlInputCtrl_tag *a0);
-u32 *itfMesManagerGuiRelease(btlInputCtrl_tag *a0);
-void btlUpdateRainBlockFlags(btlRainBlockUpdateArg_tag *a0);
-void btlStateFillFlags(btlItfMesWindow_tag *a0);
+#else
+u32 *itfMesManagerTaskReleaseMembers(void *a0);
+#endif
+s64 khBattleContextInit(btlInputCtrl *a0);
+u32 *itfMesManagerGuiRelease(btlInputCtrl *a0);
+void btlUpdateRainBlockFlags(btlRainBlockUpdateArg *a0);
+void btlStateFillFlags(btlItfMesWindow *a0);
 s64 itfMesManagerBindTaskRef(s64 a1);
-u32 *btlInputListBuild(btlInputCtrl_tag *self, u32 mode);
-s64 btlSwitchBindingPush(btlSwitchList_tag *list, btlNaviTalkListLink_tag *binding);
-f32 *btlSpriteGetRect(btlGuiAuthenticCommandAnimTbl_tag *a0, s32 a1, s64 *a2);
-void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2_tag *a0, s32 a1);
-s64 btlInputSwitchDisable(btlGuiAuthenticCommandAnimTbl3_tag *a0, s32 a1);
-s64 btlKeyhelpBuild(btlInputCtrl_tag *self, s64 mode);
-u32 *btlSwitchListPush(u32 *a0, btlSwitchEntry_tag *a1);
-s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg_tag *self, s32 slot, s64 *sprite);
-void btlInputSlotEnable(btlGuiGunSelectCursorShow_tag *a0, s32 a1);
-void btlInputSlotDisable(btlGuiGunSelectCursorHide_tag *a0, s32 a1);
-void btlCtrlTopBind(btlCtrlTop_tag *self);
-s64 btlCtrlTopInputEnable(btlCtrlTopInput_tag *a0);
-s64 btlCtrlTopInputDisable(btlCtrlTopInputs_tag *a0);
-s64 btlRushBind(btlRush_tag *self);
-s64 btlRushInputEnable(btlRushInput_tag *a0);
-s64 btlRushInputDisable(btlRushInputRef_tag *a0);
-s64 btlStructBindGuardInputs(btlInputCtrl_tag *a0);
-u32 *btlStructInitSelect(btlInputCtrl_tag *a0, s32 a1, s32 a2, f32 *a3);
-s64 btlArgTestButtonState(btlItfMesState_tag *a0, s32 a1);
-void btlArgSetListValue(btlArgBindList_tag *a0, s64 a1);
-u32 *btlStructRebuildBindings(btlInputCtrl_tag *a0);
-u32 *btlOrderBindSwitch(btlGuiAuthenticCommandListInsert_tag *a0, s32 a1);
-f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg_tag *a0, s32 index, s64 *sprite);
-s64 btlArgClearHandle(btlSpriteSlotHandleArg_tag *a0, s32 a1);
-u32 *btlStructBindKeyRange(btlInputCtrl_tag *a0, s32 a1, s32 a2);
-s64 btlStructBindFullScreen(btlInputCtrl_tag *a0);
-s64 btlInputBindTable(btlInputCtrl_tag *self, s64 count);
-f32 *btlArgSetScrollPos(btlArgScroll_tag *a0, s32 a1, f64 a2, f32 a3);
-s64 btlStructBindConfirmChangeInputs(btlInputCtrl_tag *a0);
-u32 *btlStructBindConfirmInputs(btlInputCtrl_tag *a0);
+u32 *btlInputListBuild(btlInputCtrl *self, u32 mode);
+s64 btlSwitchBindingPush(btlSwitchList *list, btlNaviTalkListLink *binding);
+f32 *btlSpriteGetRect(btlGuiAuthenticCommandAnimTbl *a0, s32 a1, s64 *a2);
+void btlInputSwitchEnable(btlGuiAuthenticCommandAnimTbl2 *a0, s32 a1);
+s64 btlInputSwitchDisable(btlGuiAuthenticCommandAnimTbl3 *a0, s32 a1);
+s64 btlKeyhelpBuild(btlInputCtrl *self, s64 mode);
+u32 *btlSwitchListPush(u32 *a0, btlSwitchEntry *a1);
+s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *self, s32 slot, s64 *sprite);
+void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1);
+void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1);
+void btlCtrlTopBind(btlCtrlTop *self);
+s64 btlCtrlTopInputEnable(btlCtrlTopInput *a0);
+s64 btlCtrlTopInputDisable(btlCtrlTopInputs *a0);
+s64 btlRushBind(btlRush *self);
+s64 btlRushInputEnable(btlRushInput *a0);
+s64 btlRushInputDisable(btlRushInputRef *a0);
+s64 btlStructBindGuardInputs(btlInputCtrl *a0);
+u32 *btlStructInitSelect(btlInputCtrl *a0, s32 a1, s32 a2, f32 *a3);
+s64 btlArgTestButtonState(btlItfMesState *a0, s32 a1);
+void btlArgSetListValue(btlArgBindList *a0, s64 a1);
+u32 *btlStructRebuildBindings(btlInputCtrl *a0);
+u32 *btlOrderBindSwitch(btlGuiAuthenticCommandListInsert *a0, s32 a1);
+f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *a0, s32 index, s64 *sprite);
+s64 btlArgClearHandle(btlSpriteSlotHandleArg *a0, s32 a1);
+u32 *btlStructBindKeyRange(btlInputCtrl *a0, s32 a1, s32 a2);
+s64 btlStructBindFullScreen(btlInputCtrl *a0);
+s64 btlInputBindTable(btlInputCtrl *self, s64 count);
+f32 *btlArgSetScrollPos(btlArgScroll *a0, s32 a1, f64 a2, f32 a3);
+s64 btlStructBindConfirmChangeInputs(btlInputCtrl *a0);
+u32 *btlStructBindConfirmInputs(btlInputCtrl *a0);
 void btlScrollSetPos(s64 base, s32 index, f32 x, f32 y);
-u32 *btlArgSetInputHandle(btlGuiTaskNode_tag *a0);
-s64 btlArgSetStateChanged(btlArgState_tag *a0, s32 a1);
+u32 *btlArgSetInputHandle(btlGuiTaskNode *a0);
+s64 btlArgSetStateChanged(btlArgState *a0, s32 a1);
 void btlInitSwitchTable(void);
-gfdTask_tag *_FLog(gfdTask_tag_50_t_18_t **a1);
-u32 *itfMesManagerRefDestroy(btlTalkTaskObj_tag *a0);
-u32 *itfMesManagerClearRefSet(itfMesManagerRefSet_tag *a0);
+gfdTask *_FLog(gfdTask_tag_50_t_18_t **a1);
+u32 *itfMesManagerRefDestroy(btlTalkTaskObj *a0);
+u32 *itfMesManagerClearRefSet(itfMesManagerRefSet *a0);
 #ifdef __cplusplus
 }
 #endif

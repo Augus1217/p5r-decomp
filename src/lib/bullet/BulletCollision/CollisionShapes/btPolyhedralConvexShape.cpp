@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionShapes/btPolyhedralConvexShape.h"
 
-INCLUDE_ASM(_ZNK23btPolyhedralConvexShape37localGetSupportingVertexWithoutMarginERK9btVector3); // long double btPolyhedralConvexShape::localGetSupportingVertexWithoutMargin(bltConvexConcaveCollisionAlgorithmTriangleShape *this, bltVertex3_tag *)
+INCLUDE_ASM(_ZNK23btPolyhedralConvexShape37localGetSupportingVertexWithoutMarginERK9btVector3); // long double btPolyhedralConvexShape::localGetSupportingVertexWithoutMargin(bltConvexConcaveCollisionAlgorithmTriangleShape *this, bltVertex3 *)
 INCLUDE_ASM(_ZNK23btPolyhedralConvexShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i); // __int64 btPolyhedralConvexShape::batchedUnitVectorGetSupportingVertexWithoutMargin(bltConvexConcaveCollisionAlgorithmTriangleShape *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZNK23btPolyhedralConvexShape21calculateLocalInertiaEfR9btVector3); // float btPolyhedralConvexShape::calculateLocalInertia(bltConvexConcaveCollisionAlgorithmTriangleShape *this, bltVector3_tag *, float)
+INCLUDE_ASM(_ZNK23btPolyhedralConvexShape21calculateLocalInertiaEfR9btVector3); // float btPolyhedralConvexShape::calculateLocalInertia(bltConvexConcaveCollisionAlgorithmTriangleShape *this, bltVector3 *, float)
 INCLUDE_ASM(_ZN23btPolyhedralConvexShapeD0Ev); // float btPolyhedralConvexShape::~btPolyhedralConvexShape(bltConvexConcaveCollisionAlgorithmTriangleShape *this)

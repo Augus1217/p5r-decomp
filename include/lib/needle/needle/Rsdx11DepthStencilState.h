@@ -4,50 +4,31 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11DepthStencilState_fields
+/// Size 0x60.
+class Rsdx11DepthStencilState
 {
-    u8 m_unk8[88];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11DepthStencilState_fields, 88);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_fields, m_unk8, 0);
+public:
+    u8 m_unk8[88]; ///< 0x8
 
-namespace hh { namespace needle { 
-struct Rsdx11DepthStencilState
-{
-    hh_needle_Rsdx11DepthStencilState_fields fields;
+    virtual void DeviceEnd();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11DepthStencilState();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11DepthStencilState, 96);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState, fields, 8);
+SIZE_ASSERT(hh::needle::Rsdx11DepthStencilState, 96);
+OFFSET_ASSERT(hh::needle::Rsdx11DepthStencilState, m_unk8, 8);
 
-namespace hh { namespace needle { 
-struct Rsdx11DepthStencilState_vtbl
+/// Size 0x30.
+typedef struct nxDepthStencilStateObject_tag
 {
-    void(*DeviceEnd)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, DeviceEnd, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11DepthStencilState_vtbl, DeviceBegin, 32);
-
-struct nxDepthStencilStateObject_tag
-{
-    s64 pVtable;
-    u8 unk8[32];
-    u8 initState;
-    u8 unk29[7];
-};
-SIZE_ASSERT(nxDepthStencilStateObject_tag, 48);
-OFFSET_ASSERT(nxDepthStencilStateObject_tag, pVtable, 0);
-OFFSET_ASSERT(nxDepthStencilStateObject_tag, unk8, 8);
-OFFSET_ASSERT(nxDepthStencilStateObject_tag, initState, 40);
-OFFSET_ASSERT(nxDepthStencilStateObject_tag, unk29, 41);
+    s64 pVtable; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    u8 initState; ///< 0x28
+    u8 unk29[7]; ///< 0x29
+} nxDepthStencilStateObject;
+SIZE_ASSERT(nxDepthStencilStateObject, 48);
+OFFSET_ASSERT(nxDepthStencilStateObject, pVtable, 0);
+OFFSET_ASSERT(nxDepthStencilStateObject, unk8, 8);
+OFFSET_ASSERT(nxDepthStencilStateObject, initState, 40);
+OFFSET_ASSERT(nxDepthStencilStateObject, unk29, 41);

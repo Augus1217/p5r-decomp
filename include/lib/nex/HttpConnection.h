@@ -4,41 +4,43 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct HttpConnection
+/// Size 0x58.
+class HttpConnection
 {
+public:
     enum Method : u32
     {
     };
-    typedef Method nn_nex_HttpConnection_Method;
-    s64 m_unk0;
-    u8 m_unk8[4];
-    s32 m_unkc;
-    s64 m_unk10;
-    s64 m_unk18;
-    u8 m_unk20[1];
-    u8 pad_21[1];
-    u16 m_unk21;
-    u8 m_unk23;
-    u8 m_unk24[39];
-    u8 m_unk4b;
-    u8 m_unk4c[4];
-    u8 pad_51[7];
-    ~HttpConnection();
-    s64 IsUseChunkedPost() const;
-    s64 NoMoreResponseHeader();
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[4]; ///< 0x8
+    s32 m_status; ///< 0xC
+    s64 m_pRequest; ///< 0x10
+    s64 m_pResponse; ///< 0x18
+    s8 m_isActive; ///< 0x20
+    u8 pad_21[1]; ///< 0x21
+    u16 m_flags; ///< 0x22
+    u8 m_unk23; ///< 0x24
+    u8 m_unk24[38]; ///< 0x25
+    s8 m_isSecure; ///< 0x4B
+    u8 m_unk4b; ///< 0x4C
+    u8 m_unk4c[4]; ///< 0x4D
+
     s64 GetBoundaryString() const;
+    s64 IsUseChunkedPost() const;
+    ~HttpConnection();
+    s64 NoMoreResponseHeader();
 };
 } }
-typedef nn::nex::HttpConnection::Method nn_nex_HttpConnection_Method;
-SIZE_ASSERT(nn_nex_HttpConnection, 88);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk21, 34);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk23, 36);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk24, 37);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk4b, 76);
-OFFSET_ASSERT(nn_nex_HttpConnection, m_unk4c, 77);
+SIZE_ASSERT(nn::nex::HttpConnection, 88);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_status, 12);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_pRequest, 16);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_pResponse, 24);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_isActive, 32);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_flags, 34);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_unk23, 36);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_unk24, 37);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_isSecure, 75);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_unk4b, 76);
+OFFSET_ASSERT(nn::nex::HttpConnection, m_unk4c, 77);

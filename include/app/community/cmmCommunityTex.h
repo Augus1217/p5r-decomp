@@ -3,141 +3,175 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmmCommunityTexState_tag
+/// Size 0x50.
+typedef struct cmmCommunityTexState_tag
 {
-    u8 unk0[72];
-    s64 pRes;
-};
-SIZE_ASSERT(cmmCommunityTexState_tag, 80);
-OFFSET_ASSERT(cmmCommunityTexState_tag, unk0, 0);
-OFFSET_ASSERT(cmmCommunityTexState_tag, pRes, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pRes; ///< 0x48
+} cmmCommunityTexState;
+SIZE_ASSERT(cmmCommunityTexState, 80);
+OFFSET_ASSERT(cmmCommunityTexState, unk0, 0);
+OFFSET_ASSERT(cmmCommunityTexState, pRes, 72);
 
-struct cmmCommunityTexTask_tag
+/// Size 0x50.
+typedef struct cmmCommunityTexTask_tag
 {
-    u8 unk0[72];
-    fldCommunityTexBuffer_tag *pWork;
-};
-SIZE_ASSERT(cmmCommunityTexTask_tag, 80);
-OFFSET_ASSERT(cmmCommunityTexTask_tag, unk0, 0);
-OFFSET_ASSERT(cmmCommunityTexTask_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    fldCommunityTexBuffer *pWork; ///< 0x48
+} cmmCommunityTexTask;
+SIZE_ASSERT(cmmCommunityTexTask, 80);
+OFFSET_ASSERT(cmmCommunityTexTask, unk0, 0);
+OFFSET_ASSERT(cmmCommunityTexTask, pWork, 72);
 
-struct cmmParticle_tag
+/// Size 0xE0.
+typedef struct cmmParticle_tag
 {
-    s32 posX;
-    f32 posY;
-    s32 posXStart;
-    f32 posYStart;
-    f32 posXCur;
-    f32 posYCur;
-    f32 scale;
-    f32 colorR;
-    f32 colorG;
-    f32 colorB;
-    u8 unk28[4];
-    f32 lifeMin;
-    f32 lifeMax;
-    u8 unk34[52];
-    s16 unk68;
-    u8 unk6a[110];
-    u8 unkd8;
-    u8 unkd9[3];
-    u8 unkdc;
-    u8 unkdd[3];
-};
-SIZE_ASSERT(cmmParticle_tag, 224);
-OFFSET_ASSERT(cmmParticle_tag, posX, 0);
-OFFSET_ASSERT(cmmParticle_tag, posY, 4);
-OFFSET_ASSERT(cmmParticle_tag, posXStart, 8);
-OFFSET_ASSERT(cmmParticle_tag, posYStart, 12);
-OFFSET_ASSERT(cmmParticle_tag, posXCur, 16);
-OFFSET_ASSERT(cmmParticle_tag, posYCur, 20);
-OFFSET_ASSERT(cmmParticle_tag, scale, 24);
-OFFSET_ASSERT(cmmParticle_tag, colorR, 28);
-OFFSET_ASSERT(cmmParticle_tag, colorG, 32);
-OFFSET_ASSERT(cmmParticle_tag, colorB, 36);
-OFFSET_ASSERT(cmmParticle_tag, unk28, 40);
-OFFSET_ASSERT(cmmParticle_tag, lifeMin, 44);
-OFFSET_ASSERT(cmmParticle_tag, lifeMax, 48);
-OFFSET_ASSERT(cmmParticle_tag, unk34, 52);
-OFFSET_ASSERT(cmmParticle_tag, unk68, 104);
-OFFSET_ASSERT(cmmParticle_tag, unk6a, 106);
-OFFSET_ASSERT(cmmParticle_tag, unkd8, 216);
-OFFSET_ASSERT(cmmParticle_tag, unkd9, 217);
-OFFSET_ASSERT(cmmParticle_tag, unkdc, 220);
-OFFSET_ASSERT(cmmParticle_tag, unkdd, 221);
+    s32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 posXStart; ///< 0x8
+    f32 posYStart; ///< 0xC
+    f32 posXCur; ///< 0x10
+    f32 posYCur; ///< 0x14
+    f32 scale; ///< 0x18
+    f32 colorR; ///< 0x1C
+    f32 colorG; ///< 0x20
+    f32 colorB; ///< 0x24
+    u8 unk28[4]; ///< 0x28
+    f32 lifeMin; ///< 0x2C
+    f32 lifeMax; ///< 0x30
+    s16 spriteIdx; ///< 0x34
+    s8 kind; ///< 0x36
+    s8 flags; ///< 0x37
+    u8 unk38[48]; ///< 0x38
+    s16 unk68; ///< 0x68
+    u8 unk6a[110]; ///< 0x6A
+    u8 unkd8; ///< 0xD8
+    u8 unkd9[3]; ///< 0xD9
+    u8 unkdc; ///< 0xDC
+    u8 unkdd[3]; ///< 0xDD
+} cmmParticle;
+SIZE_ASSERT(cmmParticle, 224);
+OFFSET_ASSERT(cmmParticle, posX, 0);
+OFFSET_ASSERT(cmmParticle, posY, 4);
+OFFSET_ASSERT(cmmParticle, posXStart, 8);
+OFFSET_ASSERT(cmmParticle, posYStart, 12);
+OFFSET_ASSERT(cmmParticle, posXCur, 16);
+OFFSET_ASSERT(cmmParticle, posYCur, 20);
+OFFSET_ASSERT(cmmParticle, scale, 24);
+OFFSET_ASSERT(cmmParticle, colorR, 28);
+OFFSET_ASSERT(cmmParticle, colorG, 32);
+OFFSET_ASSERT(cmmParticle, colorB, 36);
+OFFSET_ASSERT(cmmParticle, unk28, 40);
+OFFSET_ASSERT(cmmParticle, lifeMin, 44);
+OFFSET_ASSERT(cmmParticle, lifeMax, 48);
+OFFSET_ASSERT(cmmParticle, spriteIdx, 52);
+OFFSET_ASSERT(cmmParticle, kind, 54);
+OFFSET_ASSERT(cmmParticle, flags, 55);
+OFFSET_ASSERT(cmmParticle, unk38, 56);
+OFFSET_ASSERT(cmmParticle, unk68, 104);
+OFFSET_ASSERT(cmmParticle, unk6a, 106);
+OFFSET_ASSERT(cmmParticle, unkd8, 216);
+OFFSET_ASSERT(cmmParticle, unkd9, 217);
+OFFSET_ASSERT(cmmParticle, unkdc, 220);
+OFFSET_ASSERT(cmmParticle, unkdd, 221);
 
-struct cmpIconEffectWork_tag
+/// Size 0x1428.
+typedef struct cmpIconEffectWork_tag
 {
-    u8 unk0[8];
-    s64 pRect;
-    s64 pSpr;
-    u8 unk18[41];
-    u8 particleNum;
-    u8 flags;
-    u8 unk43[5069];
-    s16 frameIdx;
-    u8 unk1412[2];
-    s16 stateFlags;
-    u8 unk1416[2];
-    f32 scale;
-    f32 step;
-    f32 elapsed;
-    u8 unk1424[4];
-};
-SIZE_ASSERT(cmpIconEffectWork_tag, 5160);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpIconEffectWork_tag, pRect, 8);
-OFFSET_ASSERT(cmpIconEffectWork_tag, pSpr, 16);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk18, 24);
-OFFSET_ASSERT(cmpIconEffectWork_tag, particleNum, 65);
-OFFSET_ASSERT(cmpIconEffectWork_tag, flags, 66);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk43, 67);
-OFFSET_ASSERT(cmpIconEffectWork_tag, frameIdx, 5136);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk1412, 5138);
-OFFSET_ASSERT(cmpIconEffectWork_tag, stateFlags, 5140);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk1416, 5142);
-OFFSET_ASSERT(cmpIconEffectWork_tag, scale, 5144);
-OFFSET_ASSERT(cmpIconEffectWork_tag, step, 5148);
-OFFSET_ASSERT(cmpIconEffectWork_tag, elapsed, 5152);
-OFFSET_ASSERT(cmpIconEffectWork_tag, unk1424, 5156);
+    u8 unk0[8]; ///< 0x0
+    s64 pRect; ///< 0x8
+    s64 pSpr; ///< 0x10
+    u8 unk18[41]; ///< 0x18
+    u8 particleNum; ///< 0x41
+    u8 flags; ///< 0x42
+    u8 unk43[5069]; ///< 0x43
+    s16 frameIdx; ///< 0x1410
+    u8 unk1412[2]; ///< 0x1412
+    s16 stateFlags; ///< 0x1414
+    u8 unk1416[2]; ///< 0x1416
+    f32 scale; ///< 0x1418
+    f32 step; ///< 0x141C
+    f32 elapsed; ///< 0x1420
+    u8 unk1424[4]; ///< 0x1424
+} cmpIconEffectWork;
+SIZE_ASSERT(cmpIconEffectWork, 5160);
+OFFSET_ASSERT(cmpIconEffectWork, unk0, 0);
+OFFSET_ASSERT(cmpIconEffectWork, pRect, 8);
+OFFSET_ASSERT(cmpIconEffectWork, pSpr, 16);
+OFFSET_ASSERT(cmpIconEffectWork, unk18, 24);
+OFFSET_ASSERT(cmpIconEffectWork, particleNum, 65);
+OFFSET_ASSERT(cmpIconEffectWork, flags, 66);
+OFFSET_ASSERT(cmpIconEffectWork, unk43, 67);
+OFFSET_ASSERT(cmpIconEffectWork, frameIdx, 5136);
+OFFSET_ASSERT(cmpIconEffectWork, unk1412, 5138);
+OFFSET_ASSERT(cmpIconEffectWork, stateFlags, 5140);
+OFFSET_ASSERT(cmpIconEffectWork, unk1416, 5142);
+OFFSET_ASSERT(cmpIconEffectWork, scale, 5144);
+OFFSET_ASSERT(cmpIconEffectWork, step, 5148);
+OFFSET_ASSERT(cmpIconEffectWork, elapsed, 5152);
+OFFSET_ASSERT(cmpIconEffectWork, unk1424, 5156);
 
-struct fldCommunityTexBuffer_tag
+/// Size 0x1416.
+typedef struct fldCommunityTexBuffer_tag
 {
-    u8 unk0[5140];
-    s16 flags;
-};
-SIZE_ASSERT(fldCommunityTexBuffer_tag, 5142);
-OFFSET_ASSERT(fldCommunityTexBuffer_tag, unk0, 0);
-OFFSET_ASSERT(fldCommunityTexBuffer_tag, flags, 5140);
+    u8 unk0[5140]; ///< 0x0
+    s16 flags; ///< 0x1414
+} fldCommunityTexBuffer;
+SIZE_ASSERT(fldCommunityTexBuffer, 5142);
+OFFSET_ASSERT(fldCommunityTexBuffer, unk0, 0);
+OFFSET_ASSERT(fldCommunityTexBuffer, flags, 5140);
 
-struct fldProcNodeTransform_tag
+/// Size 0x30.
+typedef struct fldProcNodeTransform_tag
 {
-    u8 unk0[8];
-    s32 tableKey;
-    u8 unkc[36];
-};
-SIZE_ASSERT(fldProcNodeTransform_tag, 48);
-OFFSET_ASSERT(fldProcNodeTransform_tag, unk0, 0);
-OFFSET_ASSERT(fldProcNodeTransform_tag, tableKey, 8);
-OFFSET_ASSERT(fldProcNodeTransform_tag, unkc, 12);
+    u8 unk0[2]; ///< 0x0
+    s16 lvTail; ///< 0x2
+    u8 unk4[2]; ///< 0x4
+    s16 lvCore; ///< 0x6
+    s32 tableKey; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 quatX; ///< 0x10
+    f32 quatY; ///< 0x14
+    f32 quatZ; ///< 0x18
+    f32 quatW; ///< 0x1C
+    s8 isActive; ///< 0x20
+    u8 unk21[1]; ///< 0x21
+    s16 flags; ///< 0x22
+    u8 unk24[12]; ///< 0x24
+} fldProcNodeTransform;
+SIZE_ASSERT(fldProcNodeTransform, 48);
+OFFSET_ASSERT(fldProcNodeTransform, unk0, 0);
+OFFSET_ASSERT(fldProcNodeTransform, lvTail, 2);
+OFFSET_ASSERT(fldProcNodeTransform, unk4, 4);
+OFFSET_ASSERT(fldProcNodeTransform, lvCore, 6);
+OFFSET_ASSERT(fldProcNodeTransform, tableKey, 8);
+OFFSET_ASSERT(fldProcNodeTransform, unkc, 12);
+OFFSET_ASSERT(fldProcNodeTransform, quatX, 16);
+OFFSET_ASSERT(fldProcNodeTransform, quatY, 20);
+OFFSET_ASSERT(fldProcNodeTransform, quatZ, 24);
+OFFSET_ASSERT(fldProcNodeTransform, quatW, 28);
+OFFSET_ASSERT(fldProcNodeTransform, isActive, 32);
+OFFSET_ASSERT(fldProcNodeTransform, unk21, 33);
+OFFSET_ASSERT(fldProcNodeTransform, flags, 34);
+OFFSET_ASSERT(fldProcNodeTransform, unk24, 36);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmmCommunityStartPcIcon(gfdTask_tag *a0, u64 a1);
-s64 cmmPcIconUpdate(gfdTask_tag *a1, f32 a1_);
-void cmmPcIconFree(cmmCommunityTexState_tag *a0);
-s64 cmmMiscTexIsReady(cmmCommunityTexTask_tag *a0);
-void cmmCommunityTexTaskSetFlag4(cmmCommunityTexTask_tag *a0);
-bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask_tag *a0);
-s64 cmmMiscTaskIsDone(cmmCommunityTexTask_tag *a0);
-bool cmmCommunityTexTaskCheckReady(cmmCommunityTexTask_tag *a0);
-bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask_tag *a0);
-__n128 cmmCommunityTexTaskSetTransform(cmmCommunityTexTask_tag *a0, s64 a1);
-void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask_tag *a0);
-gfdNode_tag *fldProcNodeTransformGet(fldProcNodeTransform_tag *a0, appResrcUnit_tag *a1);
-s64 cmpIconEffectUpdate(s64 a1, cmpIconEffectWork_tag *a1_);
-void cmmParticleInit(cmmParticle_tag *a0, f32 a1, f32 a2);
+s64 cmmCommunityStartPcIcon(gfdTask *a0, u64 a1);
+s64 cmmPcIconUpdate(gfdTask *a1, f32 a1_);
+void cmmPcIconFree(cmmCommunityTexState *a0);
+s64 cmmMiscTexIsReady(cmmCommunityTexTask *a0);
+void cmmCommunityTexTaskSetFlag4(cmmCommunityTexTask *a0);
+bool cmmCommunityTexTaskCheckFlag2Clear(cmmCommunityTexTask *a0);
+s64 cmmMiscTaskIsDone(cmmCommunityTexTask *a0);
+bool cmmCommunityTexTaskCheckReady(cmmCommunityTexTask *a0);
+bool cmmCommunityTexTaskCheckSlotReady(cmmCommunityTexTask *a0);
+__n128 cmmCommunityTexTaskSetTransform(cmmCommunityTexTask *a0, s64 a1);
+void cmmCommunityTexTaskSetFlag8(cmmCommunityTexTask *a0);
+gfdNode *fldProcNodeTransformGet(fldProcNodeTransform *a0, appResrcUnit *a1);
+s64 cmpIconEffectUpdate(s64 a1, cmpIconEffectWork *a1_);
+void cmmParticleInit(cmmParticle *a0, f32 a1, f32 a2);
 #ifdef __cplusplus
 }
 #endif

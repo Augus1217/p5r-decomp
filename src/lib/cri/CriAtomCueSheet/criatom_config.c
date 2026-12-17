@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(criAtomConfig_CalculateWorkSize); // int criAtomConfig_CalculateWorkSize()
 INCLUDE_ASM(criAtomConfig_Initialize); // void criAtomConfig_Initialize(void *, void *, int)
-INCLUDE_ASM(criAtomConfig_Finalize); // __int64 criAtomConfig_Finalize(__int64)
+INCLUDE_ASM(criAtomConfig_Finalize); // __int64 criAtomConfig_Finalize()
 INCLUDE_ASM(criAtomConfig_Unregister); // __int64 criAtomConfig_Unregister()
 INCLUDE_ASM(criAtomConfig_SetConfigForWorkSizeCalculation); // int criAtomConfig_SetConfigForWorkSizeCalculation(__int64)
 INCLUDE_ASM(criAtomConfig_CreateTables); // int criAtomConfig_CreateTables(CriAtomConfigObjTag *, unsigned __int8 *, int)

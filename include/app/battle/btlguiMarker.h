@@ -5,44 +5,21 @@
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
-struct guiMarker_fields
+/// Size 0x20.
+class guiMarker : public guiSystem
 {
-    btl_guiSystem_fields base;
-    u8 m_unk10[16];
-};
-}
-SIZE_ASSERT(btl_guiMarker_fields, 24);
-OFFSET_ASSERT(btl_guiMarker_fields, base, 0);
-OFFSET_ASSERT(btl_guiMarker_fields, m_unk10, 8);
+public:
+    f32 m_PosX; ///< 0x10
+    f32 m_PosY; ///< 0x14
+    s64 m_Offset; ///< 0x18
 
-namespace btl { 
-struct guiMarker
-{
-    btl_guiMarker_fields fields;
     virtual ~guiMarker();
-    virtual f32 Update(float a0);
-    virtual s64 Render(btl_Package*a0);
     guiMarker(int a0);
+    f32 Update(float a0);
+    virtual void Render(btl::Package *pkg);
 };
 }
-SIZE_ASSERT(btl_guiMarker, 32);
-OFFSET_ASSERT(btl_guiMarker, fields, 8);
-
-namespace btl { 
-struct guiMarker_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Initialize)(btl_Package *);
-    s64(*Update)(void);
-    void(*Update_4)(btl_Package *, f32);
-    void(*Render)(btl_Package *);
-};
-}
-SIZE_ASSERT(btl_guiMarker_vtbl, 48);
-OFFSET_ASSERT(btl_guiMarker_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_guiMarker_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_guiMarker_vtbl, Initialize, 16);
-OFFSET_ASSERT(btl_guiMarker_vtbl, Update, 24);
-OFFSET_ASSERT(btl_guiMarker_vtbl, Update_4, 32);
-OFFSET_ASSERT(btl_guiMarker_vtbl, Render, 40);
+SIZE_ASSERT(btl::guiMarker, 32);
+OFFSET_ASSERT(btl::guiMarker, m_PosX, 16);
+OFFSET_ASSERT(btl::guiMarker, m_PosY, 20);
+OFFSET_ASSERT(btl::guiMarker, m_Offset, 24);

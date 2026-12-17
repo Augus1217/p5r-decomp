@@ -3,61 +3,66 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlResultFriendPsLvUpData_tag
+/// Size 0x8.
+typedef struct btlResultFriendPsLvUpData_tag
 {
-    u8 unk0[4];
-    s32 lvUpType;
-};
-SIZE_ASSERT(btlResultFriendPsLvUpData_tag, 8);
-OFFSET_ASSERT(btlResultFriendPsLvUpData_tag, unk0, 0);
-OFFSET_ASSERT(btlResultFriendPsLvUpData_tag, lvUpType, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 lvUpType; ///< 0x4
+} btlResultFriendPsLvUpData;
+SIZE_ASSERT(btlResultFriendPsLvUpData, 8);
+OFFSET_ASSERT(btlResultFriendPsLvUpData, unk0, 0);
+OFFSET_ASSERT(btlResultFriendPsLvUpData, lvUpType, 4);
 
-struct btlResultFriendPsLvUpRenderArg_tag
+/// Size 0x20.
+typedef struct btlResultFriendPsLvUpRenderArg_tag
 {
-    u8 unk0[24];
-    s64 pTask;
-};
-SIZE_ASSERT(btlResultFriendPsLvUpRenderArg_tag, 32);
-OFFSET_ASSERT(btlResultFriendPsLvUpRenderArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultFriendPsLvUpRenderArg_tag, pTask, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pTask; ///< 0x18
+} btlResultFriendPsLvUpRenderArg;
+SIZE_ASSERT(btlResultFriendPsLvUpRenderArg, 32);
+OFFSET_ASSERT(btlResultFriendPsLvUpRenderArg, unk0, 0);
+OFFSET_ASSERT(btlResultFriendPsLvUpRenderArg, pTask, 24);
 
-struct btlResultFriendPsLvUp_tag
+/// Size 0x50.
+typedef struct btlResultFriendPsLvUp_tag
 {
-    u8 unk0[72];
-    btlResultFriendPsLvUpData_tag *pData;
-};
-SIZE_ASSERT(btlResultFriendPsLvUp_tag, 80);
-OFFSET_ASSERT(btlResultFriendPsLvUp_tag, unk0, 0);
-OFFSET_ASSERT(btlResultFriendPsLvUp_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    btlResultFriendPsLvUpData *pData; ///< 0x48
+} btlResultFriendPsLvUp;
+SIZE_ASSERT(btlResultFriendPsLvUp, 80);
+OFFSET_ASSERT(btlResultFriendPsLvUp, unk0, 0);
+OFFSET_ASSERT(btlResultFriendPsLvUp, pData, 72);
 
-struct btlResultUpdateSkipArg_tag
+/// Size 0x50.
+typedef struct btlResultUpdateSkipArg_tag
 {
-    u8 header[72];
-    btlResultUpdateSkipState_tag *pState;
-};
-SIZE_ASSERT(btlResultUpdateSkipArg_tag, 80);
-OFFSET_ASSERT(btlResultUpdateSkipArg_tag, header, 0);
-OFFSET_ASSERT(btlResultUpdateSkipArg_tag, pState, 72);
+    u8 header[72]; ///< 0x0
+    btlResultUpdateSkipState *pState; ///< 0x48
+} btlResultUpdateSkipArg;
+SIZE_ASSERT(btlResultUpdateSkipArg, 80);
+OFFSET_ASSERT(btlResultUpdateSkipArg, header, 0);
+OFFSET_ASSERT(btlResultUpdateSkipArg, pState, 72);
 
-struct btlResultUpdateSkipState_tag
+/// Size 0x39.
+typedef struct btlResultUpdateSkipState_tag
 {
-    u8 unk0[56];
-    u8 flags;
-};
-SIZE_ASSERT(btlResultUpdateSkipState_tag, 57);
-OFFSET_ASSERT(btlResultUpdateSkipState_tag, unk0, 0);
-OFFSET_ASSERT(btlResultUpdateSkipState_tag, flags, 56);
+    u8 unk0[56]; ///< 0x0
+    u8 flags; ///< 0x38
+} btlResultUpdateSkipState;
+SIZE_ASSERT(btlResultUpdateSkipState, 57);
+OFFSET_ASSERT(btlResultUpdateSkipState, unk0, 0);
+OFFSET_ASSERT(btlResultUpdateSkipState, flags, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlResultFriendPsLvUpStart(gfdTask_tag *a0);
-s64 btlResultFriendPsLvUpProc(gfdTask_tag *id, f32 deltaTime);
-void btlResultFriendPsLvUpShutdown(gfdTask_tag *proc);
-void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp_tag *a0);
-s64 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp_tag *a0);
-void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg_tag *a1);
-s64 btlResultIsUpdateSkipped(btlResultUpdateSkipArg_tag *a0);
+s64 btlResultFriendPsLvUpStart(gfdTask *a0);
+s64 btlResultFriendPsLvUpProc(gfdTask *id, f32 deltaTime);
+void btlResultFriendPsLvUpShutdown(gfdTask *proc);
+void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *a0);
+s64 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0);
+void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1);
+s64 btlResultIsUpdateSkipped(btlResultUpdateSkipArg *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -4,20 +4,23 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct NgsBridgeImp
+/// Size 0x10.
+class NgsBridgeImp
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    ~NgsBridgeImp();
+public:
+    s64 m_pVtable; ///< 0x0
+    s64 m_pBackEnd; ///< 0x8
+
     s64 GetCredentials();
     s64 GetPrincipalID();
-    s64 RegisterNotificationEventHandler(nn_nex_NotificationEventHandler*a0);
-    s64 UnregisterNotificationEventHandler(nn_nex_NotificationEventHandler*a0);
-    s64 ReplaceURL(nn_nex_ProtocolCallContext*a0, nn_nex_StationURL const&a1, nn_nex_StationURL const&a2);
+    s64 RegisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
+    s64 UnregisterNotificationEventHandler(nn::nex::NotificationEventHandler *a0);
+    s64 ReplaceURL(nn::nex::ProtocolCallContext *a0, nn::nex::StationURL const&a1, nn::nex::StationURL const&a2);
     s64 SendReport(unsigned int a0, void const*a1, unsigned int a2);
     s64 IsConnected() const;
+    ~NgsBridgeImp();
 };
 } }
-SIZE_ASSERT(nn_nex_NgsBridgeImp, 16);
-OFFSET_ASSERT(nn_nex_NgsBridgeImp, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_NgsBridgeImp, m_unk8, 8);
+SIZE_ASSERT(nn::nex::NgsBridgeImp, 16);
+OFFSET_ASSERT(nn::nex::NgsBridgeImp, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::NgsBridgeImp, m_pBackEnd, 8);

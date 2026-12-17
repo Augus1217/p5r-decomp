@@ -4,12 +4,21 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct ProcessDestroyMeshJob
+/// Size 0x68.
+class ProcessDestroyMeshJob
 {
-    // layout unknown: no IDB struct
+public:
+    u8 m_unk8[96]; ///< 0x8
+
+    virtual void vf0();
+    virtual s64 Destroy(nn::pia::common::Job *a0);
+    virtual void ResetState();
+    virtual void ExecuteCore();
+    virtual void CancelCleanup();
+    virtual void Trace(nn::pia::common::TraceFlag const&a0) const;
     ProcessDestroyMeshJob();
     ~ProcessDestroyMeshJob();
-    static s64 Destroy(nn_pia_common_Job*a0);
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
 };
 } } }
+SIZE_ASSERT(nn::pia::mesh::ProcessDestroyMeshJob, 104);
+OFFSET_ASSERT(nn::pia::mesh::ProcessDestroyMeshJob, m_unk8, 8);

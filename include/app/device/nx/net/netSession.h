@@ -3,26 +3,27 @@
 #include "types.h"
 #include "forward.h"
 
-struct appNetStartParam_tag
+/// Size 0x40.
+typedef struct appNetStartParam_tag
 {
-    s64 pData;
-    s64 pContext;
-    s64 mode;
-    s64 timeout;
-    s64 port;
-    s64 retry;
-    s64 version;
-    s64 size;
-};
-SIZE_ASSERT(appNetStartParam_tag, 64);
-OFFSET_ASSERT(appNetStartParam_tag, pData, 0);
-OFFSET_ASSERT(appNetStartParam_tag, pContext, 8);
-OFFSET_ASSERT(appNetStartParam_tag, mode, 16);
-OFFSET_ASSERT(appNetStartParam_tag, timeout, 24);
-OFFSET_ASSERT(appNetStartParam_tag, port, 32);
-OFFSET_ASSERT(appNetStartParam_tag, retry, 40);
-OFFSET_ASSERT(appNetStartParam_tag, version, 48);
-OFFSET_ASSERT(appNetStartParam_tag, size, 56);
+    s64 pData; ///< 0x0
+    s64 pContext; ///< 0x8
+    s64 mode; ///< 0x10
+    s64 timeout; ///< 0x18
+    s64 port; ///< 0x20
+    s64 retry; ///< 0x28
+    s64 version; ///< 0x30
+    s64 size; ///< 0x38
+} appNetStartParam;
+SIZE_ASSERT(appNetStartParam, 64);
+OFFSET_ASSERT(appNetStartParam, pData, 0);
+OFFSET_ASSERT(appNetStartParam, pContext, 8);
+OFFSET_ASSERT(appNetStartParam, mode, 16);
+OFFSET_ASSERT(appNetStartParam, timeout, 24);
+OFFSET_ASSERT(appNetStartParam, port, 32);
+OFFSET_ASSERT(appNetStartParam, retry, 40);
+OFFSET_ASSERT(appNetStartParam, version, 48);
+OFFSET_ASSERT(appNetStartParam, size, 56);
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,7 +32,7 @@ s64 netSessionFree(u64 *a1);
 s64 netSessionRelease(u64 *a1);
 s64 netPiaMemberDestroy(s64 a1);
 s64 netPiaMemberDelete(void *a1);
-s64 netSessionStart(s32 a1, appNetStartParam_tag *a1_);
+s64 netSessionStart(s32 a1, appNetStartParam *a1_);
 s64 netSessionForwardUpdate(void);
 s32 netSessionStartConnect(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s32 a6, s32 a7);
 s64 netSessionGetStatus(void);

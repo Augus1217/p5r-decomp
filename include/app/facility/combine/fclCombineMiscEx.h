@@ -4,16 +4,17 @@
 #include "forward.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
 
+/// Size 0xCB18.
 struct _fclCmbSearchWork_t
 {
-    u8 unk0[52];
-    s16 flags;
-    u8 unk36[51917];
-    u8 searchState;
-    u8 unkcb04[8];
-    s16 spreadIdA;
-    s16 spreadIdB;
-    u8 unkcb10[8];
+    u8 unk0[52]; ///< 0x0
+    s16 flags; ///< 0x34
+    u8 unk36[51917]; ///< 0x36
+    u8 searchState; ///< 0xCB03
+    u8 unkcb04[8]; ///< 0xCB04
+    s16 spreadIdA; ///< 0xCB0C
+    s16 spreadIdB; ///< 0xCB0E
+    u8 unkcb10[8]; ///< 0xCB10
 };
 SIZE_ASSERT(_fclCmbSearchWork_t, 51992);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unk0, 0);
@@ -25,16 +26,17 @@ OFFSET_ASSERT(_fclCmbSearchWork_t, spreadIdA, 51980);
 OFFSET_ASSERT(_fclCmbSearchWork_t, spreadIdB, 51982);
 OFFSET_ASSERT(_fclCmbSearchWork_t, unkcb10, 51984);
 
+/// Size 0x14.
 struct _fclPsSearchBuf_t
 {
-    s16 i;
-    s16 j;
-    s16 k;
-    s16 flag;
-    u8 end;
-    u8 unk9[3];
-    s32 countN;
-    s32 countT;
+    s16 i; ///< 0x0
+    s16 j; ///< 0x2
+    s16 k; ///< 0x4
+    s16 flag; ///< 0x6
+    u8 end; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    s32 countN; ///< 0xC
+    s32 countT; ///< 0x10
 };
 SIZE_ASSERT(_fclPsSearchBuf_t, 20);
 OFFSET_ASSERT(_fclPsSearchBuf_t, i, 0);
@@ -46,22 +48,24 @@ OFFSET_ASSERT(_fclPsSearchBuf_t, unk9, 9);
 OFFSET_ASSERT(_fclPsSearchBuf_t, countN, 12);
 OFFSET_ASSERT(_fclPsSearchBuf_t, countT, 16);
 
+/// Size 0x4.
 struct _fclPsSkillList_t
 {
-    s16 id;
-    s16 flag;
+    s16 id; ///< 0x0
+    s16 flag; ///< 0x2
 };
 SIZE_ASSERT(_fclPsSkillList_t, 4);
 OFFSET_ASSERT(_fclPsSkillList_t, id, 0);
 OFFSET_ASSERT(_fclPsSkillList_t, flag, 2);
 
+/// Size 0x188.
 struct _fclPsSkillData_t
 {
-    _fclPsSkillList_t sklList[96];
-    s16 listNum;
-    s16 scNum;
-    u8 flag;
-    u8 reserve[3];
+    _fclPsSkillList_t sklList[96]; ///< 0x0
+    s16 listNum; ///< 0x180
+    s16 scNum; ///< 0x182
+    u8 flag; ///< 0x184
+    u8 reserve[3]; ///< 0x185
 };
 SIZE_ASSERT(_fclPsSkillData_t, 392);
 OFFSET_ASSERT(_fclPsSkillData_t, sklList, 0);
@@ -70,16 +74,17 @@ OFFSET_ASSERT(_fclPsSkillData_t, scNum, 386);
 OFFSET_ASSERT(_fclPsSkillData_t, flag, 388);
 OFFSET_ASSERT(_fclPsSkillData_t, reserve, 389);
 
+/// Size 0xC.
 struct _fclSearchQuery_t
 {
-    u8 minLv;
-    u8 maxLv;
-    u8 raceID;
-    u8 flag;
-    s16 attr;
-    s16 affinity;
-    s16 skillCat;
-    s16 skillID;
+    u8 minLv; ///< 0x0
+    u8 maxLv; ///< 0x1
+    u8 raceID; ///< 0x2
+    u8 flag; ///< 0x3
+    s16 attr; ///< 0x4
+    s16 affinity; ///< 0x6
+    s16 skillCat; ///< 0x8
+    s16 skillID; ///< 0xA
 };
 SIZE_ASSERT(_fclSearchQuery_t, 12);
 OFFSET_ASSERT(_fclSearchQuery_t, minLv, 0);
@@ -91,135 +96,149 @@ OFFSET_ASSERT(_fclSearchQuery_t, affinity, 6);
 OFFSET_ASSERT(_fclSearchQuery_t, skillCat, 8);
 OFFSET_ASSERT(_fclSearchQuery_t, skillID, 10);
 
-struct fclCmbCombineInfo_tag
+/// Size 0x188.
+typedef struct fclCmbCombineInfo_tag
 {
-    u8 unk0[388];
-    u8 state;
-    u8 unk185[3];
-};
-SIZE_ASSERT(fclCmbCombineInfo_tag, 392);
-OFFSET_ASSERT(fclCmbCombineInfo_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbCombineInfo_tag, state, 388);
-OFFSET_ASSERT(fclCmbCombineInfo_tag, unk185, 389);
+    u8 unk0[388]; ///< 0x0
+    u8 state; ///< 0x184
+    u8 unk185[3]; ///< 0x185
+} fclCmbCombineInfo;
+SIZE_ASSERT(fclCmbCombineInfo, 392);
+OFFSET_ASSERT(fclCmbCombineInfo, unk0, 0);
+OFFSET_ASSERT(fclCmbCombineInfo, state, 388);
+OFFSET_ASSERT(fclCmbCombineInfo, unk185, 389);
 
-struct fclCmbMiscEntries_tag
+/// Size 0x50.
+typedef struct fclCmbMiscEntries_tag
 {
-    u8 unk0[78];
-    s16 entryNum;
-};
-SIZE_ASSERT(fclCmbMiscEntries_tag, 80);
-OFFSET_ASSERT(fclCmbMiscEntries_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscEntries_tag, entryNum, 78);
+    u8 unk0[78]; ///< 0x0
+    s16 entryNum; ///< 0x4E
+} fclCmbMiscEntries;
+SIZE_ASSERT(fclCmbMiscEntries, 80);
+OFFSET_ASSERT(fclCmbMiscEntries, unk0, 0);
+OFFSET_ASSERT(fclCmbMiscEntries, entryNum, 78);
 
-struct fclCmbMiscMergeSrc_tag
+/// Size 0x8.
+typedef struct fclCmbMiscMergeSrc_tag
 {
-    s32 sortKey;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fclCmbMiscMergeSrc_tag, 8);
-OFFSET_ASSERT(fclCmbMiscMergeSrc_tag, sortKey, 0);
-OFFSET_ASSERT(fclCmbMiscMergeSrc_tag, unk4, 4);
+    s32 sortKey; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fclCmbMiscMergeSrc;
+SIZE_ASSERT(fclCmbMiscMergeSrc, 8);
+OFFSET_ASSERT(fclCmbMiscMergeSrc, sortKey, 0);
+OFFSET_ASSERT(fclCmbMiscMergeSrc, unk4, 4);
 
-struct fclCmbMiscSkillSuccessionEntry_tag
+/// Size 0x8.
+typedef struct fclCmbMiscSkillSuccessionEntry_tag
 {
-    u8 unk0[2];
-    s16 skillId;
-    s16 ruleId;
-    u8 unk6[2];
-};
-SIZE_ASSERT(fclCmbMiscSkillSuccessionEntry_tag, 8);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry_tag, skillId, 2);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry_tag, ruleId, 4);
-OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry_tag, unk6, 6);
+    s16 parentId; ///< 0x0
+    s16 skillId; ///< 0x2
+    s16 ruleId; ///< 0x4
+    s16 entryNum; ///< 0x6
+} fclCmbMiscSkillSuccessionEntry;
+SIZE_ASSERT(fclCmbMiscSkillSuccessionEntry, 8);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, parentId, 0);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, skillId, 2);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, ruleId, 4);
+OFFSET_ASSERT(fclCmbMiscSkillSuccessionEntry, entryNum, 6);
 
-struct fclCmbMiscSortBuf_tag
+/// Size 0x8.
+typedef struct fclCmbMiscSortBuf_tag
 {
-    s32 sortKey;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fclCmbMiscSortBuf_tag, 8);
-OFFSET_ASSERT(fclCmbMiscSortBuf_tag, sortKey, 0);
-OFFSET_ASSERT(fclCmbMiscSortBuf_tag, unk4, 4);
+    s32 sortKey; ///< 0x0
+    s16 sortIdx; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+} fclCmbMiscSortBuf;
+SIZE_ASSERT(fclCmbMiscSortBuf, 8);
+OFFSET_ASSERT(fclCmbMiscSortBuf, sortKey, 0);
+OFFSET_ASSERT(fclCmbMiscSortBuf, sortIdx, 4);
+OFFSET_ASSERT(fclCmbMiscSortBuf, unk6, 6);
 
-struct fclCmbMiscSortDst_tag
+/// Size 0x8.
+typedef struct fclCmbMiscSortDst_tag
 {
-    s32 sortKey;
-    s32 sortAux;
-};
-SIZE_ASSERT(fclCmbMiscSortDst_tag, 8);
-OFFSET_ASSERT(fclCmbMiscSortDst_tag, sortKey, 0);
-OFFSET_ASSERT(fclCmbMiscSortDst_tag, sortAux, 4);
+    s32 sortKey; ///< 0x0
+    s32 sortAux; ///< 0x4
+} fclCmbMiscSortDst;
+SIZE_ASSERT(fclCmbMiscSortDst, 8);
+OFFSET_ASSERT(fclCmbMiscSortDst, sortKey, 0);
+OFFSET_ASSERT(fclCmbMiscSortDst, sortAux, 4);
 
-struct fclCmbMiscSortSrc_tag
+/// Size 0x8.
+typedef struct fclCmbMiscSortSrc_tag
 {
-    s32 sortKey;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fclCmbMiscSortSrc_tag, 8);
-OFFSET_ASSERT(fclCmbMiscSortSrc_tag, sortKey, 0);
-OFFSET_ASSERT(fclCmbMiscSortSrc_tag, unk4, 4);
+    s32 sortKey; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fclCmbMiscSortSrc;
+SIZE_ASSERT(fclCmbMiscSortSrc, 8);
+OFFSET_ASSERT(fclCmbMiscSortSrc, sortKey, 0);
+OFFSET_ASSERT(fclCmbMiscSortSrc, unk4, 4);
 
-struct fclCmbSkillInfo_tag
+/// Size 0x188.
+typedef struct fclCmbSkillInfo_tag
 {
-    u8 unk0[386];
-    s16 successionCount;
-    u8 unk184[4];
-};
-SIZE_ASSERT(fclCmbSkillInfo_tag, 392);
-OFFSET_ASSERT(fclCmbSkillInfo_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbSkillInfo_tag, successionCount, 386);
-OFFSET_ASSERT(fclCmbSkillInfo_tag, unk184, 388);
+    u8 unk0[386]; ///< 0x0
+    s16 successionCount; ///< 0x182
+    u8 unk184[4]; ///< 0x184
+} fclCmbSkillInfo;
+SIZE_ASSERT(fclCmbSkillInfo, 392);
+OFFSET_ASSERT(fclCmbSkillInfo, unk0, 0);
+OFFSET_ASSERT(fclCmbSkillInfo, successionCount, 386);
+OFFSET_ASSERT(fclCmbSkillInfo, unk184, 388);
 
-struct fclSkillEntryBuffer_tag
+/// Size 0x8.
+typedef struct fclSkillEntryBuffer_tag
 {
-    _F0855C99630D73C444EE8FFB262EB1AC sortKey;
-    s16 skillId;
-    u8 unk6[2];
-};
-SIZE_ASSERT(fclSkillEntryBuffer_tag, 8);
-OFFSET_ASSERT(fclSkillEntryBuffer_tag, sortKey, 0);
-OFFSET_ASSERT(fclSkillEntryBuffer_tag, skillId, 4);
-OFFSET_ASSERT(fclSkillEntryBuffer_tag, unk6, 6);
+    _F0855C99630D73C444EE8FFB262EB1AC sortKey; ///< 0x0
+    s16 skillId; ///< 0x4
+    s16 sortSub; ///< 0x6
+} fclSkillEntryBuffer;
+SIZE_ASSERT(fclSkillEntryBuffer, 8);
+OFFSET_ASSERT(fclSkillEntryBuffer, sortKey, 0);
+OFFSET_ASSERT(fclSkillEntryBuffer, skillId, 4);
+OFFSET_ASSERT(fclSkillEntryBuffer, sortSub, 6);
 
-struct fclSkillEntryRunHead_tag
+/// Size 0x8.
+typedef struct fclSkillEntryRunHead_tag
 {
-    _F0855C99630D73C444EE8FFB262EB1AC sortKey;
-    s16 sortSub;
-    u8 unk6[2];
-};
-SIZE_ASSERT(fclSkillEntryRunHead_tag, 8);
-OFFSET_ASSERT(fclSkillEntryRunHead_tag, sortKey, 0);
-OFFSET_ASSERT(fclSkillEntryRunHead_tag, sortSub, 4);
-OFFSET_ASSERT(fclSkillEntryRunHead_tag, unk6, 6);
+    _F0855C99630D73C444EE8FFB262EB1AC sortKey; ///< 0x0
+    s16 sortSub; ///< 0x4
+    s16 sortRank; ///< 0x6
+} fclSkillEntryRunHead;
+SIZE_ASSERT(fclSkillEntryRunHead, 8);
+OFFSET_ASSERT(fclSkillEntryRunHead, sortKey, 0);
+OFFSET_ASSERT(fclSkillEntryRunHead, sortSub, 4);
+OFFSET_ASSERT(fclSkillEntryRunHead, sortRank, 6);
 
-struct fclSkillEntryTemp_tag
+/// Size 0x10.
+typedef struct fclSkillEntryTemp_tag
 {
-    s32 sortKey;
-    s16 sortSub;
-    u8 pad_6[2];
-    s32 sortTail;
-    s16 unka;
-    u8 pad_e[2];
-};
-SIZE_ASSERT(fclSkillEntryTemp_tag, 16);
-OFFSET_ASSERT(fclSkillEntryTemp_tag, sortKey, 0);
-OFFSET_ASSERT(fclSkillEntryTemp_tag, sortSub, 4);
-OFFSET_ASSERT(fclSkillEntryTemp_tag, sortTail, 8);
-OFFSET_ASSERT(fclSkillEntryTemp_tag, unka, 12);
+    s32 sortKey; ///< 0x0
+    s16 sortSub; ///< 0x4
+    u8 pad_6[2]; ///< 0x6
+    s32 sortTail; ///< 0x8
+    s16 unka; ///< 0xC
+    u8 pad_e[2]; ///< 0xE
+} fclSkillEntryTemp;
+SIZE_ASSERT(fclSkillEntryTemp, 16);
+OFFSET_ASSERT(fclSkillEntryTemp, sortKey, 0);
+OFFSET_ASSERT(fclSkillEntryTemp, sortSub, 4);
+OFFSET_ASSERT(fclSkillEntryTemp, sortTail, 8);
+OFFSET_ASSERT(fclSkillEntryTemp, unka, 12);
 
-struct fclSkillSuccessionList_tag
+/// Size 0x50.
+typedef struct fclSkillSuccessionList_tag
 {
-    u8 unk0[4];
-    s16 entryId;
-    u8 unk6[72];
-    s16 unk4e;
-};
-SIZE_ASSERT(fclSkillSuccessionList_tag, 80);
-OFFSET_ASSERT(fclSkillSuccessionList_tag, unk0, 0);
-OFFSET_ASSERT(fclSkillSuccessionList_tag, entryId, 4);
-OFFSET_ASSERT(fclSkillSuccessionList_tag, unk6, 6);
-OFFSET_ASSERT(fclSkillSuccessionList_tag, unk4e, 78);
+    u8 unk0[4]; ///< 0x0
+    s16 entryId; ///< 0x4
+    u8 unk6[72]; ///< 0x6
+    s16 unk4e; ///< 0x4E
+} fclSkillSuccessionList;
+SIZE_ASSERT(fclSkillSuccessionList, 80);
+OFFSET_ASSERT(fclSkillSuccessionList, unk0, 0);
+OFFSET_ASSERT(fclSkillSuccessionList, entryId, 4);
+OFFSET_ASSERT(fclSkillSuccessionList, unk6, 6);
+OFFSET_ASSERT(fclSkillSuccessionList, unk4e, 78);
 
 #ifdef __cplusplus
 extern "C" {
@@ -235,30 +254,30 @@ char fclCmbMisc_SyncSearch(void);
 s32 fclCmbMisc_GetSearchList(void *pSearchList, _fclSearchQuery_t *pQuery);
 char fclCmbMisc_CheckStockSpace(void **pPsList, s32 listNum);
 s64 fclCmbMiscCalcPersonaPrice(s64 a1);
-s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork_tag *pPsResult, u16 psIDA, u16 psIDB);
+s32 fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, u16 psIDA, u16 psIDB);
 s32 fclCmbMisc_GetRaceIDTable(void **pArray, u8 raceID);
-void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork_tag *pPsResult, void **pPsList, s32 num);
+void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork *pPsResult, void **pPsList, s32 num);
 void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData);
-s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo_tag *a0);
-u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork_tag *a1_);
-bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo_tag *a0);
+s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *a0);
+u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a1_);
+bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0);
 s64 fclCmbMiscFindItemByBattleData(s64 a1);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
-s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry_tag *a1, datPersonaWork_tag *a1_, void **a3, s32 a4);
+s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a1_, void **a3, s32 a4);
 s64 fclCmbMiscResetResult(s64 a1);
-bool fclCmbMiscHasEntries(fclCmbMiscEntries_tag *a0);
+bool fclCmbMiscHasEntries(fclCmbMiscEntries *a0);
 void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle);
 void fclCmbMisc_InitSkcBook(void);
 s64 fclCmbMiscBookGetStatus(s64 a1);
-s32 fclCmbMisc_CopyBookData(datPersonaWork_tag *pPsWork, s16 psID);
-u32 fclCmbMisc_GetBookDrawOut(datPersonaWork_tag *pPsWork);
+s32 fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, s16 psID);
+u32 fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork);
 s32 fclCmbMisc_CreateSourceList(void *pPsList);
-void fclCmbMiscMergeSort(fclCmbMiscSortSrc_tag *a0, void *a1, s64 a3, s64 a4, void *a5, s64 a6);
-void fclCmbMiscMergeSortTo(fclCmbMiscMergeSrc_tag *a0, void *a1, s64 a2, s64 a3, fclCmbMiscSortDst_tag *a4);
-void fclCmbMiscSymMerge(char *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fclCmbMiscSortBuf_tag *a6, s64 a7);
-void fclSkillEntrySortRange(fclSkillSuccessionList_tag *a0, void *a1, s64 a2, s64 a3, void *a4, s64 a5);
-void fclSkillEntrySortCopy(fclSkillSuccessionList_tag *a0, void *a1, s64 a2, s64 a3, fclSkillEntryTemp_tag *a4);
-s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead_tag *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer_tag *a6, s64 a7);
+void fclCmbMiscMergeSort(fclCmbMiscSortSrc *a0, void *a1, s64 a3, s64 a4, void *a5, s64 a6);
+void fclCmbMiscMergeSortTo(fclCmbMiscMergeSrc *a0, void *a1, s64 a2, s64 a3, fclCmbMiscSortDst *a4);
+void fclCmbMiscSymMerge(char *a0, char *a1, char *a2, s64 a3, s64 a4, s64 a5, fclCmbMiscSortBuf *a6, s64 a7);
+void fclSkillEntrySortRange(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, void *a4, s64 a5);
+void fclSkillEntrySortCopy(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3, fclSkillEntryTemp *a4);
+s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer *a6, s64 a7);
 s64 fclCmbMiscTableLoad(void *a1, s64 a1_);
 s64 fclGetTypeEntry(s64 a1);
 #ifdef __cplusplus

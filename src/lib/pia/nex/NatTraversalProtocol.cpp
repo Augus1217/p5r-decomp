@@ -2,7 +2,7 @@
 #include "lib/pia/nex/NatTraversalProtocol.h"
 
 INCLUDE_ASM(_ZN2nn3pia3nex20NatTraversalProtocol7DestroyEv); // __int64 nn::pia::nex::NatTraversalProtocol::Destroy(nn::pia::nex::NatTraversalProtocol *this)
-INCLUDE_ASM(piaNatTraverserStartupCore);
+INCLUDE_ASM(piaNatTraverserStartupCore); // void __usercall piaNatTraverserStartupCore(__int64, nn::pia::nex::NatTraverser *, nn::pia::Result *)
 INCLUDE_ASM(_ZN2nn3pia3nex20NatTraversalProtocol19CleanupNatTraversalEv); // __int64 nn::pia::nex::NatTraversalProtocol::CleanupNatTraversal(nn::pia::nex::NatTraversalProtocol *this)
 INCLUDE_ASM(_ZN2nn3pia3nex20NatTraversalProtocol15AddProbeRequestERKNS1_15NatProbeRequestE); // nn::pia::Result nn::pia::nex::NatTraversalProtocol::AddProbeRequest(nn::pia::nex::NatTraversalProtocol *this, nn::pia::nex::NatProbeRequest *)
 INCLUDE_ASM(_ZN2nn3pia3nex20NatTraversalProtocol17ClearNatTraversalERKNS0_9transport15StationLocationEb); // __int64 nn::pia::nex::NatTraversalProtocol::ClearNatTraversal(nn::pia::nex::NatTraversalProtocol *this, nn::pia::transport::StationLocation *, bool)

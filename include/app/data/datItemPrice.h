@@ -3,35 +3,25 @@
 #include "types.h"
 #include "forward.h"
 
-struct datItemExtraValueFuncs_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class datItemExtraValueRef_tag
 {
-    s64(*vf0)(datItemExtraValueRef_tag *);
-    s64(*vf1)(datItemExtraValueRef_tag *);
+public:
+    virtual ~datItemExtraValueRef_tag();
 };
-SIZE_ASSERT(datItemExtraValueFuncs_tag, 16);
-OFFSET_ASSERT(datItemExtraValueFuncs_tag, vf0, 0);
-OFFSET_ASSERT(datItemExtraValueFuncs_tag, vf1, 8);
+SIZE_ASSERT(datItemExtraValueRef, 8);
+#endif
 
-struct datItemExtraValueRef_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class datItemWeaponFlagRef_tag
 {
-    datItemExtraValueFuncs_tag *__vftable;
+public:
+    virtual ~datItemWeaponFlagRef_tag();
 };
-SIZE_ASSERT(datItemExtraValueRef_tag, 8);
-OFFSET_ASSERT(datItemExtraValueRef_tag, __vftable, 0);
-
-struct datItemWeaponFlagFuncs_tag
-{
-    s64(*vf0)(datItemWeaponFlagRef_tag *);
-};
-SIZE_ASSERT(datItemWeaponFlagFuncs_tag, 8);
-OFFSET_ASSERT(datItemWeaponFlagFuncs_tag, vf0, 0);
-
-struct datItemWeaponFlagRef_tag
-{
-    datItemWeaponFlagFuncs_tag *__vftable;
-};
-SIZE_ASSERT(datItemWeaponFlagRef_tag, 8);
-OFFSET_ASSERT(datItemWeaponFlagRef_tag, __vftable, 0);
+SIZE_ASSERT(datItemWeaponFlagRef, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -74,10 +64,22 @@ s64 datItemGetAccessoryMaterial(s64 a1, s64 a1_);
 s64 datItemGetConsumableMaterial(s64 a1, s64 a1_);
 s64 datItemMaterialGetSlot(s64 a1, s64 a1_);
 s64 datItemDispatchData(s64 a1);
-s64 datItemGetWeaponExtraValue(datItemExtraValueRef_tag *a1);
-s64 datItemGetArmorExtraValue(datItemExtraValueRef_tag *a1);
+#ifdef __cplusplus
+s64 datItemGetWeaponExtraValue(datItemExtraValueRef *a1);
+#else
+s64 datItemGetWeaponExtraValue(void *a1);
+#endif
+#ifdef __cplusplus
+s64 datItemGetArmorExtraValue(datItemExtraValueRef *a1);
+#else
+s64 datItemGetArmorExtraValue(void *a1);
+#endif
 s64 datItemDispatchValue(s64 a1);
-s64 datItemCheckWeaponFlagBit4(datItemWeaponFlagRef_tag *a1);
+#ifdef __cplusplus
+s64 datItemCheckWeaponFlagBit4(datItemWeaponFlagRef *a1);
+#else
+s64 datItemCheckWeaponFlagBit4(void *a1);
+#endif
 s64 datItemGunHasAttackFlag(s64 a1);
 s64 datItemConsumableIsPlaceUsable(s64 a1);
 u16 datItemCheckAvailableInField(u16 id);

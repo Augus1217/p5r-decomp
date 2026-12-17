@@ -3,23 +3,25 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfBankManagerObjState_tag
+/// Size 0x8.
+typedef struct itfBankManagerObjState_tag
 {
-    u8 flags[4];
-    s32 state;
-};
-SIZE_ASSERT(itfBankManagerObjState_tag, 8);
-OFFSET_ASSERT(itfBankManagerObjState_tag, flags, 0);
-OFFSET_ASSERT(itfBankManagerObjState_tag, state, 4);
+    u8 flags[4]; ///< 0x0
+    s32 state; ///< 0x4
+} itfBankManagerObjState;
+SIZE_ASSERT(itfBankManagerObjState, 8);
+OFFSET_ASSERT(itfBankManagerObjState, flags, 0);
+OFFSET_ASSERT(itfBankManagerObjState, state, 4);
 
-struct itfBankManagerObj_tag
+/// Size 0x50.
+typedef struct itfBankManagerObj_tag
 {
-    u8 unk0[72];
-    itfBankManagerObjState_tag *pObjState;
-};
-SIZE_ASSERT(itfBankManagerObj_tag, 80);
-OFFSET_ASSERT(itfBankManagerObj_tag, unk0, 0);
-OFFSET_ASSERT(itfBankManagerObj_tag, pObjState, 72);
+    u8 unk0[72]; ///< 0x0
+    itfBankManagerObjState *pObjState; ///< 0x48
+} itfBankManagerObj;
+SIZE_ASSERT(itfBankManagerObj, 80);
+OFFSET_ASSERT(itfBankManagerObj, unk0, 0);
+OFFSET_ASSERT(itfBankManagerObj, pObjState, 72);
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,10 +32,10 @@ void fclBankManagerSetOffsetTable(s64 a0, s32 a1);
 void fclBankManagerSetDefault(s64 a0, char a1);
 s64 fclBankManagerCreateIcon(s64 a1, s64 a1_, s64 a3);
 s64 fclBankManagerReturnNone(void);
-s64 fclBankManagerTaskFreeWork(gfdTask_tag *a0);
-void fclBankManagerSetIconPos(itfBankManagerObj_tag *a0, s32 a1, s32 a2);
-bool fclBankManagerIsObjDone(itfBankManagerObj_tag *a0);
-void fclBankManagerSetObjDone(itfBankManagerObj_tag *a0);
+s64 fclBankManagerTaskFreeWork(gfdTask *a0);
+void fclBankManagerSetIconPos(itfBankManagerObj *a0, s32 a1, s32 a2);
+bool fclBankManagerIsObjDone(itfBankManagerObj *a0);
+void fclBankManagerSetObjDone(itfBankManagerObj *a0);
 void fclBankManagerGetIconOffset(s64 a0, s16 *a1, s16 *a2);
 #ifdef __cplusplus
 }

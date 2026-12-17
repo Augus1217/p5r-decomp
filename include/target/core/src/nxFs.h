@@ -3,236 +3,210 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldBufferHolder_tag
+/// Size 0x20.
+typedef struct fldBufferHolder_tag
 {
-    s64 pVtbl;
-    u8 flags;
-    u8 unk9[15];
-    s64 pBuffer;
-};
-SIZE_ASSERT(fldBufferHolder_tag, 32);
-OFFSET_ASSERT(fldBufferHolder_tag, pVtbl, 0);
-OFFSET_ASSERT(fldBufferHolder_tag, flags, 8);
-OFFSET_ASSERT(fldBufferHolder_tag, unk9, 9);
-OFFSET_ASSERT(fldBufferHolder_tag, pBuffer, 24);
+    s64 pVtbl; ///< 0x0
+    u8 flags; ///< 0x8
+    u8 unk9[15]; ///< 0x9
+    s64 pBuffer; ///< 0x18
+} fldBufferHolder;
+SIZE_ASSERT(fldBufferHolder, 32);
+OFFSET_ASSERT(fldBufferHolder, pVtbl, 0);
+OFFSET_ASSERT(fldBufferHolder, flags, 8);
+OFFSET_ASSERT(fldBufferHolder, unk9, 9);
+OFFSET_ASSERT(fldBufferHolder, pBuffer, 24);
 
-struct fldMenuBufferHolder_tag
+/// Size 0x20.
+typedef struct fldMenuBufferHolder_tag
 {
-    s64 pVtable;
-    u8 flags;
-    u8 unk9[15];
-    s64 pBuffer;
-};
-SIZE_ASSERT(fldMenuBufferHolder_tag, 32);
-OFFSET_ASSERT(fldMenuBufferHolder_tag, pVtable, 0);
-OFFSET_ASSERT(fldMenuBufferHolder_tag, flags, 8);
-OFFSET_ASSERT(fldMenuBufferHolder_tag, unk9, 9);
-OFFSET_ASSERT(fldMenuBufferHolder_tag, pBuffer, 24);
+    s64 pVtable; ///< 0x0
+    u8 flags; ///< 0x8
+    u8 unk9[15]; ///< 0x9
+    s64 pBuffer; ///< 0x18
+} fldMenuBufferHolder;
+SIZE_ASSERT(fldMenuBufferHolder, 32);
+OFFSET_ASSERT(fldMenuBufferHolder, pVtable, 0);
+OFFSET_ASSERT(fldMenuBufferHolder, flags, 8);
+OFFSET_ASSERT(fldMenuBufferHolder, unk9, 9);
+OFFSET_ASSERT(fldMenuBufferHolder, pBuffer, 24);
 
-struct gameBufferHolder
+class gameBufferHolder
 {
+public:
     // layout unknown: no IDB struct
     ~gameBufferHolder();
 };
 
-struct gameMenuBufferHolder
+class gameMenuBufferHolder
 {
+public:
     // layout unknown: no IDB struct
     ~gameMenuBufferHolder();
 };
 
-struct gameRange_fields
+/// Size 0x68.
+class gameRange
 {
-    u8 m_unk8[80];
-    s64 m_pBegin;
-    s64 m_pEnd;
-};
-SIZE_ASSERT(gameRange_fields, 96);
-OFFSET_ASSERT(gameRange_fields, m_unk8, 0);
-OFFSET_ASSERT(gameRange_fields, m_pBegin, 80);
-OFFSET_ASSERT(gameRange_fields, m_pEnd, 88);
+public:
+    u8 m_unk8[80]; ///< 0x8
+    s64 m_pBegin; ///< 0x58
+    s64 m_pEnd; ///< 0x60
 
-struct gameRange
-{
-    gameRange_fields fields;
-    bool IsEmpty();
     virtual ~gameRange();
+    bool IsEmpty();
 };
 SIZE_ASSERT(gameRange, 104);
-OFFSET_ASSERT(gameRange, fields, 8);
+OFFSET_ASSERT(gameRange, m_unk8, 8);
+OFFSET_ASSERT(gameRange, m_pBegin, 88);
+OFFSET_ASSERT(gameRange, m_pEnd, 96);
 
-struct gameRange_vtbl
+/// Size 0x30.
+typedef struct gfdHizSurfaceSet_tag
 {
-    void *dtor;
-    void *dtor_del;
-    bool(*IsEmpty)(void);
-};
-SIZE_ASSERT(gameRange_vtbl, 24);
-OFFSET_ASSERT(gameRange_vtbl, dtor, 0);
-OFFSET_ASSERT(gameRange_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameRange_vtbl, IsEmpty, 16);
+    void *pHizFull; ///< 0x0
+    s64 pStaging; ///< 0x8
+    s64 pHizFine; ///< 0x10
+    s64 pHizMid; ///< 0x18
+    s64 pHizCoarse; ///< 0x20
+    s64 pHizTop; ///< 0x28
+} gfdHizSurfaceSet;
+SIZE_ASSERT(gfdHizSurfaceSet, 48);
+OFFSET_ASSERT(gfdHizSurfaceSet, pHizFull, 0);
+OFFSET_ASSERT(gfdHizSurfaceSet, pStaging, 8);
+OFFSET_ASSERT(gfdHizSurfaceSet, pHizFine, 16);
+OFFSET_ASSERT(gfdHizSurfaceSet, pHizMid, 24);
+OFFSET_ASSERT(gfdHizSurfaceSet, pHizCoarse, 32);
+OFFSET_ASSERT(gfdHizSurfaceSet, pHizTop, 40);
 
-struct gfdHizSurfaceSet_tag
+/// Size 0x8.
+class gfdRainTextureResource
 {
-    u8 unk0[8];
-    s64 pStaging;
-    s64 pHizFine;
-    s64 pHizMid;
-    s64 pHizCoarse;
-    s64 pHizTop;
-};
-SIZE_ASSERT(gfdHizSurfaceSet_tag, 48);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, unk0, 0);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, pStaging, 8);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, pHizFine, 16);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, pHizMid, 24);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, pHizCoarse, 32);
-OFFSET_ASSERT(gfdHizSurfaceSet_tag, pHizTop, 40);
-
-struct gfdRainTextureResource
-{
+public:
     virtual ~gfdRainTextureResource();
-    bool IsIdle();
+    virtual bool IsIdle();
 };
 SIZE_ASSERT(gfdRainTextureResource, 8);
 
-struct gfdRainTextureResource_vtbl
+/// Size 0x68.
+class gfdRainTextureState
 {
-    void *dtor;
-    void *dtor_del;
-    bool(*IsIdle)(void);
-};
-SIZE_ASSERT(gfdRainTextureResource_vtbl, 24);
-OFFSET_ASSERT(gfdRainTextureResource_vtbl, dtor, 0);
-OFFSET_ASSERT(gfdRainTextureResource_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfdRainTextureResource_vtbl, IsIdle, 16);
+public:
+    u8 m_unk8[80]; ///< 0x8
+    gameRainTextureValue *m_pCurrent; ///< 0x58
+    s64 m_pEnd; ///< 0x60
 
-struct gfdRainTextureState_fields
-{
-    u8 m_unk8[80];
-    gameRainTextureValue_tag *m_pCurrent;
-    s64 m_pEnd;
-};
-SIZE_ASSERT(gfdRainTextureState_fields, 96);
-OFFSET_ASSERT(gfdRainTextureState_fields, m_unk8, 0);
-OFFSET_ASSERT(gfdRainTextureState_fields, m_pCurrent, 80);
-OFFSET_ASSERT(gfdRainTextureState_fields, m_pEnd, 88);
-
-struct gfdRainTextureState
-{
-    gfdRainTextureState_fields fields;
-    bool IsIdle();
     virtual ~gfdRainTextureState();
+    bool IsIdle();
 };
 SIZE_ASSERT(gfdRainTextureState, 104);
-OFFSET_ASSERT(gfdRainTextureState, fields, 8);
+OFFSET_ASSERT(gfdRainTextureState, m_unk8, 8);
+OFFSET_ASSERT(gfdRainTextureState, m_pCurrent, 88);
+OFFSET_ASSERT(gfdRainTextureState, m_pEnd, 96);
 
-struct gfdRainTextureState_vtbl
+/// Size 0x68.
+typedef struct gfdSaveDataHandle_tag
 {
-    void *vf0;
-    void *vf1;
-    bool(*IsIdle)(void);
-};
-SIZE_ASSERT(gfdRainTextureState_vtbl, 24);
-OFFSET_ASSERT(gfdRainTextureState_vtbl, vf0, 0);
-OFFSET_ASSERT(gfdRainTextureState_vtbl, vf1, 8);
-OFFSET_ASSERT(gfdRainTextureState_vtbl, IsIdle, 16);
+    s64 pOwner; ///< 0x0
+    s64 pResource; ///< 0x8
+    s32 slot; ///< 0x10
+    s32 mode; ///< 0x14
+    s32 mountState; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+    s64 bufA; ///< 0x20
+    s64 bufB; ///< 0x28
+    s64 bufC; ///< 0x30
+    s64 bufD; ///< 0x38
+    s64 bufE; ///< 0x40
+    s64 bufF; ///< 0x48
+    s64 bufG; ///< 0x50
+    s64 bufH; ///< 0x58
+    s32 isMounted; ///< 0x60
+    u8 unk60; ///< 0x64
+    u8 pad_65[3]; ///< 0x65
+} gfdSaveDataHandle;
+SIZE_ASSERT(gfdSaveDataHandle, 104);
+OFFSET_ASSERT(gfdSaveDataHandle, pOwner, 0);
+OFFSET_ASSERT(gfdSaveDataHandle, pResource, 8);
+OFFSET_ASSERT(gfdSaveDataHandle, slot, 16);
+OFFSET_ASSERT(gfdSaveDataHandle, mode, 20);
+OFFSET_ASSERT(gfdSaveDataHandle, mountState, 24);
+OFFSET_ASSERT(gfdSaveDataHandle, bufA, 32);
+OFFSET_ASSERT(gfdSaveDataHandle, bufB, 40);
+OFFSET_ASSERT(gfdSaveDataHandle, bufC, 48);
+OFFSET_ASSERT(gfdSaveDataHandle, bufD, 56);
+OFFSET_ASSERT(gfdSaveDataHandle, bufE, 64);
+OFFSET_ASSERT(gfdSaveDataHandle, bufF, 72);
+OFFSET_ASSERT(gfdSaveDataHandle, bufG, 80);
+OFFSET_ASSERT(gfdSaveDataHandle, bufH, 88);
+OFFSET_ASSERT(gfdSaveDataHandle, isMounted, 96);
+OFFSET_ASSERT(gfdSaveDataHandle, unk60, 100);
 
-struct gfdSaveDataHandle_tag
+/// Size 0x30.
+typedef struct gfdSaveDataRequestAlt_tag
 {
-    s64 pOwner;
-    s64 pResource;
-    s32 slot;
-    s32 mode;
-    s32 mountState;
-    u8 pad_1c[4];
-    s64 bufA;
-    s64 bufB;
-    s64 bufC;
-    s64 bufD;
-    s64 bufE;
-    s64 bufF;
-    s64 bufG;
-    s64 bufH;
-    s32 isMounted;
-    u8 unk60;
-    u8 pad_65[3];
-};
-SIZE_ASSERT(gfdSaveDataHandle_tag, 104);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, pOwner, 0);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, pResource, 8);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, slot, 16);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, mode, 20);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, mountState, 24);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufA, 32);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufB, 40);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufC, 48);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufD, 56);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufE, 64);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufF, 72);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufG, 80);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, bufH, 88);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, isMounted, 96);
-OFFSET_ASSERT(gfdSaveDataHandle_tag, unk60, 100);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 pEntries; ///< 0x10
+    s64 pHandle; ///< 0x18
+    s32 flags; ///< 0x20
+    s32 count; ///< 0x24
+    s64 pIdTriple; ///< 0x28
+} gfdSaveDataRequestAlt;
+SIZE_ASSERT(gfdSaveDataRequestAlt, 48);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, unk0, 0);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, unk8, 8);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, pEntries, 16);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, pHandle, 24);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, flags, 32);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, count, 36);
+OFFSET_ASSERT(gfdSaveDataRequestAlt, pIdTriple, 40);
 
-struct gfdSaveDataRequestAlt_tag
+/// Size 0x38.
+typedef struct gfdSaveDataRequest_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-    s64 pEntries;
-    s64 pHandle;
-    s32 flags;
-    s32 count;
-    s64 pIdTriple;
-};
-SIZE_ASSERT(gfdSaveDataRequestAlt_tag, 48);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, unk0, 0);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, unk8, 8);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, pEntries, 16);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, pHandle, 24);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, flags, 32);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, count, 36);
-OFFSET_ASSERT(gfdSaveDataRequestAlt_tag, pIdTriple, 40);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 pEntries; ///< 0x10
+    s64 pHandleList; ///< 0x18
+    s32 status; ///< 0x20
+    s32 mode; ///< 0x24
+    s64 pUserData; ///< 0x28
+    s64 pIdTriple; ///< 0x30
+} gfdSaveDataRequest;
+SIZE_ASSERT(gfdSaveDataRequest, 56);
+OFFSET_ASSERT(gfdSaveDataRequest, unk0, 0);
+OFFSET_ASSERT(gfdSaveDataRequest, unk8, 8);
+OFFSET_ASSERT(gfdSaveDataRequest, pEntries, 16);
+OFFSET_ASSERT(gfdSaveDataRequest, pHandleList, 24);
+OFFSET_ASSERT(gfdSaveDataRequest, status, 32);
+OFFSET_ASSERT(gfdSaveDataRequest, mode, 36);
+OFFSET_ASSERT(gfdSaveDataRequest, pUserData, 40);
+OFFSET_ASSERT(gfdSaveDataRequest, pIdTriple, 48);
 
-struct gfdSaveDataRequest_tag
+/// Size 0x28.
+typedef struct nxFsMountSave_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-    s64 pEntries;
-    s64 pHandleList;
-    s32 status;
-    s32 mode;
-    s64 pUserData;
-    s64 pIdTriple;
-};
-SIZE_ASSERT(gfdSaveDataRequest_tag, 56);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, unk0, 0);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, unk8, 8);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, pEntries, 16);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, pHandleList, 24);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, status, 32);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, mode, 36);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, pUserData, 40);
-OFFSET_ASSERT(gfdSaveDataRequest_tag, pIdTriple, 48);
-
-struct nxFsMountSave_tag
-{
-    u8 unk0[16];
-    u8 flags;
-    u8 unk11[15];
-    s64 pPath;
-};
-SIZE_ASSERT(nxFsMountSave_tag, 40);
-OFFSET_ASSERT(nxFsMountSave_tag, unk0, 0);
-OFFSET_ASSERT(nxFsMountSave_tag, flags, 16);
-OFFSET_ASSERT(nxFsMountSave_tag, unk11, 17);
-OFFSET_ASSERT(nxFsMountSave_tag, pPath, 32);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[4]; ///< 0x8
+    s32 openFlags; ///< 0xC
+    u8 flags; ///< 0x10
+    u8 unk11[15]; ///< 0x11
+    s64 pPath; ///< 0x20
+} nxFsMountSave;
+SIZE_ASSERT(nxFsMountSave, 40);
+OFFSET_ASSERT(nxFsMountSave, pVtbl, 0);
+OFFSET_ASSERT(nxFsMountSave, unk8, 8);
+OFFSET_ASSERT(nxFsMountSave, openFlags, 12);
+OFFSET_ASSERT(nxFsMountSave, flags, 16);
+OFFSET_ASSERT(nxFsMountSave, unk11, 17);
+OFFSET_ASSERT(nxFsMountSave, pPath, 32);
 
 extern "C" {
-u64 *nxFsSaveDataRequestA(gfdSaveDataHandle_tag *a0, gfdSaveDataRequest_tag *a1);
-u64 *nxFsSaveDataRequestB(gfdSaveDataHandle_tag *a0, gfdSaveDataRequestAlt_tag *a1);
-void gfdDeviceSaveVectorGrow(gfdHizSurfaceSet_tag *a0);
+u64 *nxFsSaveDataRequestA(gfdSaveDataHandle *a0, gfdSaveDataRequest *a1);
+u64 *nxFsSaveDataRequestB(gfdSaveDataHandle *a0, gfdSaveDataRequestAlt *a1);
+void gfdDeviceSaveVectorGrow(gfdHizSurfaceSet *a0);
 s64 nxFsSaveDataRequestDestroy(s64 a1);
-s64 nxFsMountSaveData(gfdSaveDataHandle_tag *a0, nxFsMountSave_tag *a1);
+s64 nxFsMountSaveData(gfdSaveDataHandle *a0, nxFsMountSave *a1);
 void nxFsJoinSavePath(u8 *a1, u8 *a1_, s64 a3);
 }

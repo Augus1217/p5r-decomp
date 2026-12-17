@@ -3,172 +3,155 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldGrassBoneRotateArg_tag
+/// Size 0x18.
+typedef struct fldGrassBoneRotateArg_tag
 {
-    s64 pNode;
-    s64 pBaseNode;
-    f32 angle;
-    u8 pad_14[4];
-};
-SIZE_ASSERT(fldGrassBoneRotateArg_tag, 24);
-OFFSET_ASSERT(fldGrassBoneRotateArg_tag, pNode, 0);
-OFFSET_ASSERT(fldGrassBoneRotateArg_tag, pBaseNode, 8);
-OFFSET_ASSERT(fldGrassBoneRotateArg_tag, angle, 16);
+    s64 pNode; ///< 0x0
+    s64 pBaseNode; ///< 0x8
+    f32 angle; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} fldGrassBoneRotateArg;
+SIZE_ASSERT(fldGrassBoneRotateArg, 24);
+OFFSET_ASSERT(fldGrassBoneRotateArg, pNode, 0);
+OFFSET_ASSERT(fldGrassBoneRotateArg, pBaseNode, 8);
+OFFSET_ASSERT(fldGrassBoneRotateArg, angle, 16);
 
-struct fldMyPalaceDrawArgs_tag
+/// Size 0x10.
+typedef struct fldMyPalaceDrawArgs_tag
 {
-    u8 unk0[8];
-    s32 fontIndex;
-    s32 mode;
-};
-SIZE_ASSERT(fldMyPalaceDrawArgs_tag, 16);
-OFFSET_ASSERT(fldMyPalaceDrawArgs_tag, unk0, 0);
-OFFSET_ASSERT(fldMyPalaceDrawArgs_tag, fontIndex, 8);
-OFFSET_ASSERT(fldMyPalaceDrawArgs_tag, mode, 12);
+    u8 unk0[8]; ///< 0x0
+    s32 fontIndex; ///< 0x8
+    s32 mode; ///< 0xC
+} fldMyPalaceDrawArgs;
+SIZE_ASSERT(fldMyPalaceDrawArgs, 16);
+OFFSET_ASSERT(fldMyPalaceDrawArgs, unk0, 0);
+OFFSET_ASSERT(fldMyPalaceDrawArgs, fontIndex, 8);
+OFFSET_ASSERT(fldMyPalaceDrawArgs, mode, 12);
 
 #ifdef __cplusplus
-struct fldMyPalaceEnter
+/// Size 0x8.
+class fldMyPalaceEnter
 {
+public:
     virtual ~fldMyPalaceEnter();
 };
-#else
-struct fldMyPalaceEnter
-{
-    fldMyPalaceEnter_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldMyPalaceEnter, 8);
+#endif
 
-struct fldMyPalaceEnter_vtbl
+/// Size 0x8.
+typedef struct fldObjFieldsHandle_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(fldMyPalaceEnter_vtbl, 16);
-OFFSET_ASSERT(fldMyPalaceEnter_vtbl, dtor, 0);
-OFFSET_ASSERT(fldMyPalaceEnter_vtbl, dtor_del, 8);
+    fldObjFieldsSlot *pSlot; ///< 0x0
+} fldObjFieldsHandle;
+SIZE_ASSERT(fldObjFieldsHandle, 8);
+OFFSET_ASSERT(fldObjFieldsHandle, pSlot, 0);
 
-struct fldObjFieldsHandle_tag
+/// Size 0x20.
+typedef struct fldObjFieldsSlot_tag
 {
-    fldObjFieldsSlot_tag *pSlot;
-};
-SIZE_ASSERT(fldObjFieldsHandle_tag, 8);
-OFFSET_ASSERT(fldObjFieldsHandle_tag, pSlot, 0);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fldObjFieldsSlot;
+SIZE_ASSERT(fldObjFieldsSlot, 32);
+OFFSET_ASSERT(fldObjFieldsSlot, unk0, 0);
+OFFSET_ASSERT(fldObjFieldsSlot, pCallback, 24);
 
-struct fldObjFieldsSlot_tag
+/// Size 0x58.
+typedef struct fldObjFields_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fldObjFieldsSlot_tag, 32);
-OFFSET_ASSERT(fldObjFieldsSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldObjFieldsSlot_tag, pCallback, 24);
+    s64 pObjBase; ///< 0x0
+    fldObjFieldsHandle *unk8; ///< 0x8
+    s64 pResult; ///< 0x10
+    s64 pList; ///< 0x18
+    s64 pExtra; ///< 0x20
+    s32 index; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    fldScrPuzzleCallback *pCallback; ///< 0x30
+    s64 pRefFirst; ///< 0x38
+    s64 pRefSecond; ///< 0x40
+    s64 pRefThird; ///< 0x48
+    s64 pRefFourth; ///< 0x50
+} fldObjFields;
+SIZE_ASSERT(fldObjFields, 88);
+OFFSET_ASSERT(fldObjFields, pObjBase, 0);
+OFFSET_ASSERT(fldObjFields, unk8, 8);
+OFFSET_ASSERT(fldObjFields, pResult, 16);
+OFFSET_ASSERT(fldObjFields, pList, 24);
+OFFSET_ASSERT(fldObjFields, pExtra, 32);
+OFFSET_ASSERT(fldObjFields, index, 40);
+OFFSET_ASSERT(fldObjFields, unk2c, 44);
+OFFSET_ASSERT(fldObjFields, pCallback, 48);
+OFFSET_ASSERT(fldObjFields, pRefFirst, 56);
+OFFSET_ASSERT(fldObjFields, pRefSecond, 64);
+OFFSET_ASSERT(fldObjFields, pRefThird, 72);
+OFFSET_ASSERT(fldObjFields, pRefFourth, 80);
 
-struct fldObjFields_tag
+/// Size 0x20.
+typedef struct fldScrPuzzleCallbackItem_tag
 {
-    s64 pObjBase;
-    fldObjFieldsHandle_tag *unk8;
-    s64 pResult;
-    s64 pList;
-    s64 pExtra;
-    u8 unk28[8];
-    fldScrPuzzleCallback_tag *pCallback;
-    s64 pRefFirst;
-    s64 pRefSecond;
-    s64 pRefThird;
-    s64 pRefFourth;
-};
-SIZE_ASSERT(fldObjFields_tag, 88);
-OFFSET_ASSERT(fldObjFields_tag, pObjBase, 0);
-OFFSET_ASSERT(fldObjFields_tag, unk8, 8);
-OFFSET_ASSERT(fldObjFields_tag, pResult, 16);
-OFFSET_ASSERT(fldObjFields_tag, pList, 24);
-OFFSET_ASSERT(fldObjFields_tag, pExtra, 32);
-OFFSET_ASSERT(fldObjFields_tag, unk28, 40);
-OFFSET_ASSERT(fldObjFields_tag, pCallback, 48);
-OFFSET_ASSERT(fldObjFields_tag, pRefFirst, 56);
-OFFSET_ASSERT(fldObjFields_tag, pRefSecond, 64);
-OFFSET_ASSERT(fldObjFields_tag, pRefThird, 72);
-OFFSET_ASSERT(fldObjFields_tag, pRefFourth, 80);
+    u8 unk0[24]; ///< 0x0
+    s64 callFn; ///< 0x18
+} fldScrPuzzleCallbackItem;
+SIZE_ASSERT(fldScrPuzzleCallbackItem, 32);
+OFFSET_ASSERT(fldScrPuzzleCallbackItem, unk0, 0);
+OFFSET_ASSERT(fldScrPuzzleCallbackItem, callFn, 24);
 
-struct fldScrPuzzleCallbackItem_tag
+/// Size 0x8.
+typedef struct fldScrPuzzleCallback_tag
 {
-    u8 unk0[24];
-    s64 callFn;
-};
-SIZE_ASSERT(fldScrPuzzleCallbackItem_tag, 32);
-OFFSET_ASSERT(fldScrPuzzleCallbackItem_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPuzzleCallbackItem_tag, callFn, 24);
-
-struct fldScrPuzzleCallback_tag
-{
-    fldScrPuzzleCallbackItem_tag *pItem;
-};
-SIZE_ASSERT(fldScrPuzzleCallback_tag, 8);
-OFFSET_ASSERT(fldScrPuzzleCallback_tag, pItem, 0);
-
-struct fldScrPuzzleObject_fields
-{
-    fldObjFieldsHandle_tag *m_pHandle;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    u8 m_unk28[8];
-    fldScrPuzzleCallback_tag *m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    s64 m_unk48;
-    s64 m_unk50;
-};
-SIZE_ASSERT(fldScrPuzzleObject_fields, 80);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_pHandle, 0);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk10, 8);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk18, 16);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk20, 24);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk28, 32);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk30, 40);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk38, 48);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk40, 56);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk48, 64);
-OFFSET_ASSERT(fldScrPuzzleObject_fields, m_unk50, 72);
+    fldScrPuzzleCallbackItem *pItem; ///< 0x0
+} fldScrPuzzleCallback;
+SIZE_ASSERT(fldScrPuzzleCallback, 8);
+OFFSET_ASSERT(fldScrPuzzleCallback, pItem, 0);
 
 #ifdef __cplusplus
-struct fldScrPuzzleObject
+/// Size 0x58.
+class fldScrPuzzleObject
 {
-    fldScrPuzzleObject_fields fields;
-    virtual ~fldScrPuzzleObject();
-};
-#else
-struct fldScrPuzzleObject
-{
-    fldScrPuzzleObject_vtbl *__vftable;
-    fldScrPuzzleObject_fields fields;
-};
-#endif
-SIZE_ASSERT(fldScrPuzzleObject, 88);
-OFFSET_ASSERT(fldScrPuzzleObject, fields, 8);
+public:
+    fldObjFieldsHandle *m_pHandle; ///< 0x8
+    s64 m_unk10; ///< 0x10
+    s64 m_unk18; ///< 0x18
+    s64 m_unk20; ///< 0x20
+    u8 m_unk28[8]; ///< 0x28
+    fldScrPuzzleCallback *m_unk30; ///< 0x30
+    s64 m_unk38; ///< 0x38
+    s64 m_unk40; ///< 0x40
+    s64 m_unk48; ///< 0x48
+    s64 m_unk50; ///< 0x50
 
-struct fldScrPuzzleObject_vtbl
-{
-    u32 *(*dtor)(void);
-    u32 *(*ObjDelete)(void);
-    s64(*ObjGetTypeKey)(void);
+    virtual u32 *dtor();
+    virtual u32 *ObjDelete();
+    virtual s64 ObjGetTypeKey();
+    ~fldScrPuzzleObject();
 };
-SIZE_ASSERT(fldScrPuzzleObject_vtbl, 24);
-OFFSET_ASSERT(fldScrPuzzleObject_vtbl, dtor, 0);
-OFFSET_ASSERT(fldScrPuzzleObject_vtbl, ObjDelete, 8);
-OFFSET_ASSERT(fldScrPuzzleObject_vtbl, ObjGetTypeKey, 16);
+SIZE_ASSERT(fldScrPuzzleObject, 88);
+OFFSET_ASSERT(fldScrPuzzleObject, m_pHandle, 8);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk10, 16);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk18, 24);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk20, 32);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk28, 40);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk30, 48);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk38, 56);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk40, 64);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk48, 72);
+OFFSET_ASSERT(fldScrPuzzleObject, m_unk50, 80);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldGrass_meshSyncCallback(gfdMesh_tag *a_pMesh, fldGrassBoneRotateArg_tag *a1);
-gfdTask_tag *fldMyPalaceEnterMswStart(u64 a0, u64 a1);
-void GrassNodeBoneRotate(gfdNode_tag *result, gfdNode_tag *a1, char a3, f32 a4);
-s64 fldMyPalaceEnterUpdate(gfdTask_tag *a1);
-s64 fldTaskFreeCallback(gfdTask_tag *a0);
-s64 fldMyPalaceEnterDraw(s64 a0, fldMyPalaceDrawArgs_tag *a1);
+void fldGrass_meshSyncCallback(gfdMesh *a_pMesh, fldGrassBoneRotateArg *a1);
+gfdTask *fldMyPalaceEnterMswStart(u64 a0, u64 a1);
+void GrassNodeBoneRotate(gfdNode *result, gfdNode *a1, char a3, f32 a4);
+s64 fldMyPalaceEnterUpdate(gfdTask *a1);
+s64 fldTaskFreeCallback(gfdTask *a0);
+s64 fldMyPalaceEnterDraw(s64 a0, fldMyPalaceDrawArgs *a1);
+#ifdef __cplusplus
 u32 *fldObjDelete(fldScrPuzzleObject *a0);
+#else
+u32 *fldObjDelete(void *a0);
+#endif
 #ifdef __cplusplus
 }
 #endif

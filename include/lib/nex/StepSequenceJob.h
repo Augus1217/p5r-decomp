@@ -5,89 +5,93 @@
 #include "lib/nex/WorkerThreads.h"
 
 namespace nn { namespace nex { 
-struct StepSequenceJob
+/// Size 0xA0.
+class StepSequenceJob
 {
-    struct Step;
-    typedef Step nn_nex_StepSequenceJob_Step;
-    struct Step
+public:
+    class Step;
+    /// Size 0x20.
+    class Step
     {
-        s64 m_unk0;
-        s64 m_unk8;
-        s64 m_unk10;
-        s64 m_unk18;
+    public:
+        s64 m_pVtable; ///< 0x0
+        s64 m_method; ///< 0x8
+        s64 m_methodOffset; ///< 0x10
+        s64 m_name; ///< 0x18
+
         ~Step();
     };
-    s64 m_unk0;
-    u8 m_unk8[4];
-    u8 m_unkc;
-    u8 m_unkd[3];
-    s64 m_unk10;
-    s64 m_unk18;
-    u8 m_unk20;
-    u8 m_unk21[7];
-    s64 m_unk28;
-    s32 m_unk30;
-    u8 m_unk34[4];
-    s32 m_unk38;
-    u8 m_unk3c[4];
-    s64 m_unk40;
-    s32 m_unk48;
-    u8 m_unk4c[4];
-    s64 m_unk50;
-    s64 m_unk58;
-    u16 m_unk60;
-    u8 m_unk62[6];
-    s64 m_unk68;
-    s32 m_unk70;
-    u8 m_unk74[4];
-    s64 m_unk78;
-    s64 m_unk80;
-    s64 m_unk88;
-    s64 m_unk90;
-    s64 m_unk98;
+    s64 m_pVtable; ///< 0x0
+    s32 m_status; ///< 0x8
+    u8 m_isDone; ///< 0xC
+    u8 m_unkd[3]; ///< 0xD
+    s64 m_timer; ///< 0x10
+    s64 m_isCanceled; ///< 0x18
+    u8 m_isCompleted; ///< 0x20
+    u8 m_unk21[7]; ///< 0x21
+    s64 m_pStepHead; ///< 0x28
+    s32 m_pStepBuffer; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    s32 m_pStepBufferEnd; ///< 0x38
+    u8 m_unk3c[4]; ///< 0x3C
+    s64 m_state; ///< 0x40
+    s32 m_stepCount; ///< 0x48
+    u8 m_unk4c[4]; ///< 0x4C
+    s64 m_refCount; ///< 0x50
+    s64 m_callContext; ///< 0x58
+    u16 m_resultCode; ///< 0x60
+    u8 m_unk62[6]; ///< 0x62
+    s64 m_pListeners; ///< 0x68
+    s32 m_attemptCount; ///< 0x70
+    s32 m_retryLimit; ///< 0x74
+    s64 m_pCallContextRegister; ///< 0x78
+    s64 m_method; ///< 0x80
+    s64 m_methodOffset; ///< 0x88
+    s64 m_savedCanceled; ///< 0x90
+    s64 m_bufferSize; ///< 0x98
+
+    StepSequenceJob(nn::nex::Job::JobType a0, nn::nex::DebugString const&a1);
     ~StepSequenceJob();
+    void SetStep(nn::nex::StepSequenceJob::Step const&a0);
+    s64 ResumeOnCallCompletion(nn::nex::CallContext *a0, nn::nex::StepSequenceJob::Step *a1);
     s64 Execute();
+    s64 ProcessCallResult(nn::nex::StepSequenceJob::Step *a0);
     s64 AddActivity(char const*a0);
-    nn_nex_String GetTraceInfo() const;
+    nn::nex::String GetTraceInfo() const;
     s64 CheckExceptions();
-    StepSequenceJob(nn_nex_Job_JobType a0, nn_nex_DebugString const&a1);
-    void SetStep(nn_nex_StepSequenceJob_Step const&a0);
-    s64 ResumeOnCallCompletion(nn_nex_CallContext*a0, nn_nex_StepSequenceJob_Step*a1);
-    s64 ProcessCallResult(nn_nex_StepSequenceJob_Step*a0);
 };
 } }
-typedef nn::nex::StepSequenceJob::Step nn_nex_StepSequenceJob_Step;
-SIZE_ASSERT(nn_nex_StepSequenceJob, 160);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unkd, 13);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk21, 33);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk34, 52);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk38, 56);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk3c, 60);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk40, 64);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk48, 72);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk4c, 76);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk50, 80);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk58, 88);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk60, 96);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk62, 98);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk68, 104);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk70, 112);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk74, 116);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk78, 120);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk80, 128);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk88, 136);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk90, 144);
-OFFSET_ASSERT(nn_nex_StepSequenceJob, m_unk98, 152);
-SIZE_ASSERT(nn_nex_StepSequenceJob_Step, 32);
-OFFSET_ASSERT(nn_nex_StepSequenceJob_Step, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_StepSequenceJob_Step, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_StepSequenceJob_Step, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_StepSequenceJob_Step, m_unk18, 24);
+SIZE_ASSERT(nn::nex::StepSequenceJob, 160);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_status, 8);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_isDone, 12);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unkd, 13);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_timer, 16);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_isCanceled, 24);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_isCompleted, 32);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unk21, 33);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pStepHead, 40);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pStepBuffer, 48);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unk34, 52);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pStepBufferEnd, 56);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unk3c, 60);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_state, 64);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_stepCount, 72);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unk4c, 76);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_refCount, 80);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_callContext, 88);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_resultCode, 96);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_unk62, 98);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pListeners, 104);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_attemptCount, 112);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_retryLimit, 116);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_pCallContextRegister, 120);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_method, 128);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_methodOffset, 136);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_savedCanceled, 144);
+OFFSET_ASSERT(nn::nex::StepSequenceJob, m_bufferSize, 152);
+SIZE_ASSERT(nn::nex::StepSequenceJob::Step, 32);
+OFFSET_ASSERT(nn::nex::StepSequenceJob::Step, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::StepSequenceJob::Step, m_method, 8);
+OFFSET_ASSERT(nn::nex::StepSequenceJob::Step, m_methodOffset, 16);
+OFFSET_ASSERT(nn::nex::StepSequenceJob::Step, m_name, 24);

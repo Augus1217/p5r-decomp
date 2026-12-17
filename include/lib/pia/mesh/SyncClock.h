@@ -4,13 +4,14 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct SyncClock
+class SyncClock
 {
+public:
     // layout unknown: no IDB struct
     SyncClock();
     ~SyncClock();
     s64 GetTime() const;
-    void SetBaseTime(nn_pia_common_Time const&a0);
+    void SetBaseTime(nn::pia::common::Time const&a0);
     void ClearBaseTime();
 };
 } } }

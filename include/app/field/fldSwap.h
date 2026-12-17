@@ -3,1159 +3,1182 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldBe16Block_tag
+/// Size 0x84.
+typedef struct fldBe16Block_tag
 {
-    s16 beA;
-    s16 beB;
-    s16 beC;
-    s16 beD;
-    s16 beE;
-    s16 beF;
-    s16 beG;
-    s16 beH;
-    s16 beI;
-    s16 beJ;
-    s16 beK;
-    s16 beL;
-    s16 beM;
-    s16 beN;
-    s16 beO;
-    s16 beP;
-    s16 beQ;
-    s16 beR;
-    s16 beS;
-    s16 beT;
-    s16 beU;
-    s16 beV;
-    s16 beW;
-    s16 beX;
-    s16 beY;
-    s16 beZ;
-    s16 beAa;
-    s16 beAb;
-    s16 beAc;
-    s16 beAd;
-    s16 beAe;
-    s16 beAf;
-    s16 beAg;
-    s16 beAh;
-    s16 beAi;
-    s16 beAj;
-    s16 beAk;
-    s16 beAl;
-    s16 beAm;
-    s16 beAn;
-    s16 beAo;
-    s16 beAp;
-    s16 beAq;
-    s16 beAr;
-    s16 beAs;
-    s16 beAt;
-    s16 beAu;
-    s16 beAv;
-    s16 beAw;
-    s16 beAx;
-    s16 beAy;
-    s16 beAz;
-    s16 beBa;
-    s16 beBb;
-    s16 beBc;
-    s16 beBd;
-    s16 beBe;
-    s16 beBf;
-    s16 beBg;
-    s16 beBh;
-    s16 beBi;
-    s16 beBj;
-    s16 beBk;
-    s16 beBl;
-    s16 beBm;
-    s16 beBn;
-};
-SIZE_ASSERT(fldBe16Block_tag, 132);
-OFFSET_ASSERT(fldBe16Block_tag, beA, 0);
-OFFSET_ASSERT(fldBe16Block_tag, beB, 2);
-OFFSET_ASSERT(fldBe16Block_tag, beC, 4);
-OFFSET_ASSERT(fldBe16Block_tag, beD, 6);
-OFFSET_ASSERT(fldBe16Block_tag, beE, 8);
-OFFSET_ASSERT(fldBe16Block_tag, beF, 10);
-OFFSET_ASSERT(fldBe16Block_tag, beG, 12);
-OFFSET_ASSERT(fldBe16Block_tag, beH, 14);
-OFFSET_ASSERT(fldBe16Block_tag, beI, 16);
-OFFSET_ASSERT(fldBe16Block_tag, beJ, 18);
-OFFSET_ASSERT(fldBe16Block_tag, beK, 20);
-OFFSET_ASSERT(fldBe16Block_tag, beL, 22);
-OFFSET_ASSERT(fldBe16Block_tag, beM, 24);
-OFFSET_ASSERT(fldBe16Block_tag, beN, 26);
-OFFSET_ASSERT(fldBe16Block_tag, beO, 28);
-OFFSET_ASSERT(fldBe16Block_tag, beP, 30);
-OFFSET_ASSERT(fldBe16Block_tag, beQ, 32);
-OFFSET_ASSERT(fldBe16Block_tag, beR, 34);
-OFFSET_ASSERT(fldBe16Block_tag, beS, 36);
-OFFSET_ASSERT(fldBe16Block_tag, beT, 38);
-OFFSET_ASSERT(fldBe16Block_tag, beU, 40);
-OFFSET_ASSERT(fldBe16Block_tag, beV, 42);
-OFFSET_ASSERT(fldBe16Block_tag, beW, 44);
-OFFSET_ASSERT(fldBe16Block_tag, beX, 46);
-OFFSET_ASSERT(fldBe16Block_tag, beY, 48);
-OFFSET_ASSERT(fldBe16Block_tag, beZ, 50);
-OFFSET_ASSERT(fldBe16Block_tag, beAa, 52);
-OFFSET_ASSERT(fldBe16Block_tag, beAb, 54);
-OFFSET_ASSERT(fldBe16Block_tag, beAc, 56);
-OFFSET_ASSERT(fldBe16Block_tag, beAd, 58);
-OFFSET_ASSERT(fldBe16Block_tag, beAe, 60);
-OFFSET_ASSERT(fldBe16Block_tag, beAf, 62);
-OFFSET_ASSERT(fldBe16Block_tag, beAg, 64);
-OFFSET_ASSERT(fldBe16Block_tag, beAh, 66);
-OFFSET_ASSERT(fldBe16Block_tag, beAi, 68);
-OFFSET_ASSERT(fldBe16Block_tag, beAj, 70);
-OFFSET_ASSERT(fldBe16Block_tag, beAk, 72);
-OFFSET_ASSERT(fldBe16Block_tag, beAl, 74);
-OFFSET_ASSERT(fldBe16Block_tag, beAm, 76);
-OFFSET_ASSERT(fldBe16Block_tag, beAn, 78);
-OFFSET_ASSERT(fldBe16Block_tag, beAo, 80);
-OFFSET_ASSERT(fldBe16Block_tag, beAp, 82);
-OFFSET_ASSERT(fldBe16Block_tag, beAq, 84);
-OFFSET_ASSERT(fldBe16Block_tag, beAr, 86);
-OFFSET_ASSERT(fldBe16Block_tag, beAs, 88);
-OFFSET_ASSERT(fldBe16Block_tag, beAt, 90);
-OFFSET_ASSERT(fldBe16Block_tag, beAu, 92);
-OFFSET_ASSERT(fldBe16Block_tag, beAv, 94);
-OFFSET_ASSERT(fldBe16Block_tag, beAw, 96);
-OFFSET_ASSERT(fldBe16Block_tag, beAx, 98);
-OFFSET_ASSERT(fldBe16Block_tag, beAy, 100);
-OFFSET_ASSERT(fldBe16Block_tag, beAz, 102);
-OFFSET_ASSERT(fldBe16Block_tag, beBa, 104);
-OFFSET_ASSERT(fldBe16Block_tag, beBb, 106);
-OFFSET_ASSERT(fldBe16Block_tag, beBc, 108);
-OFFSET_ASSERT(fldBe16Block_tag, beBd, 110);
-OFFSET_ASSERT(fldBe16Block_tag, beBe, 112);
-OFFSET_ASSERT(fldBe16Block_tag, beBf, 114);
-OFFSET_ASSERT(fldBe16Block_tag, beBg, 116);
-OFFSET_ASSERT(fldBe16Block_tag, beBh, 118);
-OFFSET_ASSERT(fldBe16Block_tag, beBi, 120);
-OFFSET_ASSERT(fldBe16Block_tag, beBj, 122);
-OFFSET_ASSERT(fldBe16Block_tag, beBk, 124);
-OFFSET_ASSERT(fldBe16Block_tag, beBl, 126);
-OFFSET_ASSERT(fldBe16Block_tag, beBm, 128);
-OFFSET_ASSERT(fldBe16Block_tag, beBn, 130);
+    s16 beA; ///< 0x0
+    s16 beB; ///< 0x2
+    s16 beC; ///< 0x4
+    s16 beD; ///< 0x6
+    s16 beE; ///< 0x8
+    s16 beF; ///< 0xA
+    s16 beG; ///< 0xC
+    s16 beH; ///< 0xE
+    s16 beI; ///< 0x10
+    s16 beJ; ///< 0x12
+    s16 beK; ///< 0x14
+    s16 beL; ///< 0x16
+    s16 beM; ///< 0x18
+    s16 beN; ///< 0x1A
+    s16 beO; ///< 0x1C
+    s16 beP; ///< 0x1E
+    s16 beQ; ///< 0x20
+    s16 beR; ///< 0x22
+    s16 beS; ///< 0x24
+    s16 beT; ///< 0x26
+    s16 beU; ///< 0x28
+    s16 beV; ///< 0x2A
+    s16 beW; ///< 0x2C
+    s16 beX; ///< 0x2E
+    s16 beY; ///< 0x30
+    s16 beZ; ///< 0x32
+    s16 beAa; ///< 0x34
+    s16 beAb; ///< 0x36
+    s16 beAc; ///< 0x38
+    s16 beAd; ///< 0x3A
+    s16 beAe; ///< 0x3C
+    s16 beAf; ///< 0x3E
+    s16 beAg; ///< 0x40
+    s16 beAh; ///< 0x42
+    s16 beAi; ///< 0x44
+    s16 beAj; ///< 0x46
+    s16 beAk; ///< 0x48
+    s16 beAl; ///< 0x4A
+    s16 beAm; ///< 0x4C
+    s16 beAn; ///< 0x4E
+    s16 beAo; ///< 0x50
+    s16 beAp; ///< 0x52
+    s16 beAq; ///< 0x54
+    s16 beAr; ///< 0x56
+    s16 beAs; ///< 0x58
+    s16 beAt; ///< 0x5A
+    s16 beAu; ///< 0x5C
+    s16 beAv; ///< 0x5E
+    s16 beAw; ///< 0x60
+    s16 beAx; ///< 0x62
+    s16 beAy; ///< 0x64
+    s16 beAz; ///< 0x66
+    s16 beBa; ///< 0x68
+    s16 beBb; ///< 0x6A
+    s16 beBc; ///< 0x6C
+    s16 beBd; ///< 0x6E
+    s16 beBe; ///< 0x70
+    s16 beBf; ///< 0x72
+    s16 beBg; ///< 0x74
+    s16 beBh; ///< 0x76
+    s16 beBi; ///< 0x78
+    s16 beBj; ///< 0x7A
+    s16 beBk; ///< 0x7C
+    s16 beBl; ///< 0x7E
+    s16 beBm; ///< 0x80
+    s16 beBn; ///< 0x82
+} fldBe16Block;
+SIZE_ASSERT(fldBe16Block, 132);
+OFFSET_ASSERT(fldBe16Block, beA, 0);
+OFFSET_ASSERT(fldBe16Block, beB, 2);
+OFFSET_ASSERT(fldBe16Block, beC, 4);
+OFFSET_ASSERT(fldBe16Block, beD, 6);
+OFFSET_ASSERT(fldBe16Block, beE, 8);
+OFFSET_ASSERT(fldBe16Block, beF, 10);
+OFFSET_ASSERT(fldBe16Block, beG, 12);
+OFFSET_ASSERT(fldBe16Block, beH, 14);
+OFFSET_ASSERT(fldBe16Block, beI, 16);
+OFFSET_ASSERT(fldBe16Block, beJ, 18);
+OFFSET_ASSERT(fldBe16Block, beK, 20);
+OFFSET_ASSERT(fldBe16Block, beL, 22);
+OFFSET_ASSERT(fldBe16Block, beM, 24);
+OFFSET_ASSERT(fldBe16Block, beN, 26);
+OFFSET_ASSERT(fldBe16Block, beO, 28);
+OFFSET_ASSERT(fldBe16Block, beP, 30);
+OFFSET_ASSERT(fldBe16Block, beQ, 32);
+OFFSET_ASSERT(fldBe16Block, beR, 34);
+OFFSET_ASSERT(fldBe16Block, beS, 36);
+OFFSET_ASSERT(fldBe16Block, beT, 38);
+OFFSET_ASSERT(fldBe16Block, beU, 40);
+OFFSET_ASSERT(fldBe16Block, beV, 42);
+OFFSET_ASSERT(fldBe16Block, beW, 44);
+OFFSET_ASSERT(fldBe16Block, beX, 46);
+OFFSET_ASSERT(fldBe16Block, beY, 48);
+OFFSET_ASSERT(fldBe16Block, beZ, 50);
+OFFSET_ASSERT(fldBe16Block, beAa, 52);
+OFFSET_ASSERT(fldBe16Block, beAb, 54);
+OFFSET_ASSERT(fldBe16Block, beAc, 56);
+OFFSET_ASSERT(fldBe16Block, beAd, 58);
+OFFSET_ASSERT(fldBe16Block, beAe, 60);
+OFFSET_ASSERT(fldBe16Block, beAf, 62);
+OFFSET_ASSERT(fldBe16Block, beAg, 64);
+OFFSET_ASSERT(fldBe16Block, beAh, 66);
+OFFSET_ASSERT(fldBe16Block, beAi, 68);
+OFFSET_ASSERT(fldBe16Block, beAj, 70);
+OFFSET_ASSERT(fldBe16Block, beAk, 72);
+OFFSET_ASSERT(fldBe16Block, beAl, 74);
+OFFSET_ASSERT(fldBe16Block, beAm, 76);
+OFFSET_ASSERT(fldBe16Block, beAn, 78);
+OFFSET_ASSERT(fldBe16Block, beAo, 80);
+OFFSET_ASSERT(fldBe16Block, beAp, 82);
+OFFSET_ASSERT(fldBe16Block, beAq, 84);
+OFFSET_ASSERT(fldBe16Block, beAr, 86);
+OFFSET_ASSERT(fldBe16Block, beAs, 88);
+OFFSET_ASSERT(fldBe16Block, beAt, 90);
+OFFSET_ASSERT(fldBe16Block, beAu, 92);
+OFFSET_ASSERT(fldBe16Block, beAv, 94);
+OFFSET_ASSERT(fldBe16Block, beAw, 96);
+OFFSET_ASSERT(fldBe16Block, beAx, 98);
+OFFSET_ASSERT(fldBe16Block, beAy, 100);
+OFFSET_ASSERT(fldBe16Block, beAz, 102);
+OFFSET_ASSERT(fldBe16Block, beBa, 104);
+OFFSET_ASSERT(fldBe16Block, beBb, 106);
+OFFSET_ASSERT(fldBe16Block, beBc, 108);
+OFFSET_ASSERT(fldBe16Block, beBd, 110);
+OFFSET_ASSERT(fldBe16Block, beBe, 112);
+OFFSET_ASSERT(fldBe16Block, beBf, 114);
+OFFSET_ASSERT(fldBe16Block, beBg, 116);
+OFFSET_ASSERT(fldBe16Block, beBh, 118);
+OFFSET_ASSERT(fldBe16Block, beBi, 120);
+OFFSET_ASSERT(fldBe16Block, beBj, 122);
+OFFSET_ASSERT(fldBe16Block, beBk, 124);
+OFFSET_ASSERT(fldBe16Block, beBl, 126);
+OFFSET_ASSERT(fldBe16Block, beBm, 128);
+OFFSET_ASSERT(fldBe16Block, beBn, 130);
 
-struct fldBe16Large_tag
+/// Size 0xA4.
+typedef struct fldBe16Large_tag
 {
-    s16 beA;
-    s16 beB;
-    s16 beC;
-    s16 beD;
-    s16 beE;
-    s16 beF;
-    s16 beG;
-    s16 beH;
-    s16 beI;
-    s16 beJ;
-    s16 beK;
-    u8 unk16[2];
-    s16 beL;
-    s16 beM;
-    s16 beN;
-    u8 unk1e[2];
-    s16 beO;
-    s16 beP;
-    s16 beQ;
-    u8 unk26[2];
-    s16 beR;
-    s16 beS;
-    s16 beT;
-    u8 unk2e[2];
-    s16 beU;
-    s16 beV;
-    s16 beW;
-    u8 unk36[2];
-    s16 beX;
-    s16 beY;
-    s16 beZ;
-    u8 unk3e[2];
-    s16 beAa;
-    s16 beAb;
-    s16 beAc;
-    u8 unk46[2];
-    s16 beAd;
-    s16 beAe;
-    s16 beAf;
-    u8 unk4e[2];
-    s16 beAg;
-    s16 beAh;
-    s16 beAi;
-    u8 unk56[2];
-    s16 beAj;
-    s16 beAk;
-    s16 beAl;
-    u8 unk5e[2];
-    s16 beAm;
-    s16 beAn;
-    s16 beAo;
-    u8 unk66[2];
-    s16 beAp;
-    s16 beAq;
-    s16 beAr;
-    u8 unk6e[2];
-    s16 beAs;
-    s16 beAt;
-    s16 beAu;
-    u8 unk76[2];
-    s16 beAv;
-    s16 beAw;
-    s16 beAx;
-    u8 unk7e[2];
-    s16 beAy;
-    s16 beAz;
-    s16 beBa;
-    u8 unk86[4];
-    s16 beBb;
-    s16 beBc;
-    s16 beBd;
-    s16 beBe;
-    s16 beBf;
-    s16 beBg;
-    u8 unk96[8];
-    s16 beBh;
-    s16 beBi;
-    s16 beBj;
-};
-SIZE_ASSERT(fldBe16Large_tag, 164);
-OFFSET_ASSERT(fldBe16Large_tag, beA, 0);
-OFFSET_ASSERT(fldBe16Large_tag, beB, 2);
-OFFSET_ASSERT(fldBe16Large_tag, beC, 4);
-OFFSET_ASSERT(fldBe16Large_tag, beD, 6);
-OFFSET_ASSERT(fldBe16Large_tag, beE, 8);
-OFFSET_ASSERT(fldBe16Large_tag, beF, 10);
-OFFSET_ASSERT(fldBe16Large_tag, beG, 12);
-OFFSET_ASSERT(fldBe16Large_tag, beH, 14);
-OFFSET_ASSERT(fldBe16Large_tag, beI, 16);
-OFFSET_ASSERT(fldBe16Large_tag, beJ, 18);
-OFFSET_ASSERT(fldBe16Large_tag, beK, 20);
-OFFSET_ASSERT(fldBe16Large_tag, unk16, 22);
-OFFSET_ASSERT(fldBe16Large_tag, beL, 24);
-OFFSET_ASSERT(fldBe16Large_tag, beM, 26);
-OFFSET_ASSERT(fldBe16Large_tag, beN, 28);
-OFFSET_ASSERT(fldBe16Large_tag, unk1e, 30);
-OFFSET_ASSERT(fldBe16Large_tag, beO, 32);
-OFFSET_ASSERT(fldBe16Large_tag, beP, 34);
-OFFSET_ASSERT(fldBe16Large_tag, beQ, 36);
-OFFSET_ASSERT(fldBe16Large_tag, unk26, 38);
-OFFSET_ASSERT(fldBe16Large_tag, beR, 40);
-OFFSET_ASSERT(fldBe16Large_tag, beS, 42);
-OFFSET_ASSERT(fldBe16Large_tag, beT, 44);
-OFFSET_ASSERT(fldBe16Large_tag, unk2e, 46);
-OFFSET_ASSERT(fldBe16Large_tag, beU, 48);
-OFFSET_ASSERT(fldBe16Large_tag, beV, 50);
-OFFSET_ASSERT(fldBe16Large_tag, beW, 52);
-OFFSET_ASSERT(fldBe16Large_tag, unk36, 54);
-OFFSET_ASSERT(fldBe16Large_tag, beX, 56);
-OFFSET_ASSERT(fldBe16Large_tag, beY, 58);
-OFFSET_ASSERT(fldBe16Large_tag, beZ, 60);
-OFFSET_ASSERT(fldBe16Large_tag, unk3e, 62);
-OFFSET_ASSERT(fldBe16Large_tag, beAa, 64);
-OFFSET_ASSERT(fldBe16Large_tag, beAb, 66);
-OFFSET_ASSERT(fldBe16Large_tag, beAc, 68);
-OFFSET_ASSERT(fldBe16Large_tag, unk46, 70);
-OFFSET_ASSERT(fldBe16Large_tag, beAd, 72);
-OFFSET_ASSERT(fldBe16Large_tag, beAe, 74);
-OFFSET_ASSERT(fldBe16Large_tag, beAf, 76);
-OFFSET_ASSERT(fldBe16Large_tag, unk4e, 78);
-OFFSET_ASSERT(fldBe16Large_tag, beAg, 80);
-OFFSET_ASSERT(fldBe16Large_tag, beAh, 82);
-OFFSET_ASSERT(fldBe16Large_tag, beAi, 84);
-OFFSET_ASSERT(fldBe16Large_tag, unk56, 86);
-OFFSET_ASSERT(fldBe16Large_tag, beAj, 88);
-OFFSET_ASSERT(fldBe16Large_tag, beAk, 90);
-OFFSET_ASSERT(fldBe16Large_tag, beAl, 92);
-OFFSET_ASSERT(fldBe16Large_tag, unk5e, 94);
-OFFSET_ASSERT(fldBe16Large_tag, beAm, 96);
-OFFSET_ASSERT(fldBe16Large_tag, beAn, 98);
-OFFSET_ASSERT(fldBe16Large_tag, beAo, 100);
-OFFSET_ASSERT(fldBe16Large_tag, unk66, 102);
-OFFSET_ASSERT(fldBe16Large_tag, beAp, 104);
-OFFSET_ASSERT(fldBe16Large_tag, beAq, 106);
-OFFSET_ASSERT(fldBe16Large_tag, beAr, 108);
-OFFSET_ASSERT(fldBe16Large_tag, unk6e, 110);
-OFFSET_ASSERT(fldBe16Large_tag, beAs, 112);
-OFFSET_ASSERT(fldBe16Large_tag, beAt, 114);
-OFFSET_ASSERT(fldBe16Large_tag, beAu, 116);
-OFFSET_ASSERT(fldBe16Large_tag, unk76, 118);
-OFFSET_ASSERT(fldBe16Large_tag, beAv, 120);
-OFFSET_ASSERT(fldBe16Large_tag, beAw, 122);
-OFFSET_ASSERT(fldBe16Large_tag, beAx, 124);
-OFFSET_ASSERT(fldBe16Large_tag, unk7e, 126);
-OFFSET_ASSERT(fldBe16Large_tag, beAy, 128);
-OFFSET_ASSERT(fldBe16Large_tag, beAz, 130);
-OFFSET_ASSERT(fldBe16Large_tag, beBa, 132);
-OFFSET_ASSERT(fldBe16Large_tag, unk86, 134);
-OFFSET_ASSERT(fldBe16Large_tag, beBb, 138);
-OFFSET_ASSERT(fldBe16Large_tag, beBc, 140);
-OFFSET_ASSERT(fldBe16Large_tag, beBd, 142);
-OFFSET_ASSERT(fldBe16Large_tag, beBe, 144);
-OFFSET_ASSERT(fldBe16Large_tag, beBf, 146);
-OFFSET_ASSERT(fldBe16Large_tag, beBg, 148);
-OFFSET_ASSERT(fldBe16Large_tag, unk96, 150);
-OFFSET_ASSERT(fldBe16Large_tag, beBh, 158);
-OFFSET_ASSERT(fldBe16Large_tag, beBi, 160);
-OFFSET_ASSERT(fldBe16Large_tag, beBj, 162);
+    s16 beA; ///< 0x0
+    s16 beB; ///< 0x2
+    s16 beC; ///< 0x4
+    s16 beD; ///< 0x6
+    s16 beE; ///< 0x8
+    s16 beF; ///< 0xA
+    s16 beG; ///< 0xC
+    s16 beH; ///< 0xE
+    s16 beI; ///< 0x10
+    s16 beJ; ///< 0x12
+    s16 beK; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+    s16 beL; ///< 0x18
+    s16 beM; ///< 0x1A
+    s16 beN; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+    s16 beO; ///< 0x20
+    s16 beP; ///< 0x22
+    s16 beQ; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s16 beR; ///< 0x28
+    s16 beS; ///< 0x2A
+    s16 beT; ///< 0x2C
+    u8 unk2e[2]; ///< 0x2E
+    s16 beU; ///< 0x30
+    s16 beV; ///< 0x32
+    s16 beW; ///< 0x34
+    u8 unk36[2]; ///< 0x36
+    s16 beX; ///< 0x38
+    s16 beY; ///< 0x3A
+    s16 beZ; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    s16 beAa; ///< 0x40
+    s16 beAb; ///< 0x42
+    s16 beAc; ///< 0x44
+    u8 unk46[2]; ///< 0x46
+    s16 beAd; ///< 0x48
+    s16 beAe; ///< 0x4A
+    s16 beAf; ///< 0x4C
+    u8 unk4e[2]; ///< 0x4E
+    s16 beAg; ///< 0x50
+    s16 beAh; ///< 0x52
+    s16 beAi; ///< 0x54
+    u8 unk56[2]; ///< 0x56
+    s16 beAj; ///< 0x58
+    s16 beAk; ///< 0x5A
+    s16 beAl; ///< 0x5C
+    u8 unk5e[2]; ///< 0x5E
+    s16 beAm; ///< 0x60
+    s16 beAn; ///< 0x62
+    s16 beAo; ///< 0x64
+    u8 unk66[2]; ///< 0x66
+    s16 beAp; ///< 0x68
+    s16 beAq; ///< 0x6A
+    s16 beAr; ///< 0x6C
+    u8 unk6e[2]; ///< 0x6E
+    s16 beAs; ///< 0x70
+    s16 beAt; ///< 0x72
+    s16 beAu; ///< 0x74
+    u8 unk76[2]; ///< 0x76
+    s16 beAv; ///< 0x78
+    s16 beAw; ///< 0x7A
+    s16 beAx; ///< 0x7C
+    u8 unk7e[2]; ///< 0x7E
+    s16 beAy; ///< 0x80
+    s16 beAz; ///< 0x82
+    s16 beBa; ///< 0x84
+    u8 unk86[4]; ///< 0x86
+    s16 beBb; ///< 0x8A
+    s16 beBc; ///< 0x8C
+    s16 beBd; ///< 0x8E
+    s16 beBe; ///< 0x90
+    s16 beBf; ///< 0x92
+    s16 beBg; ///< 0x94
+    u8 unk96[8]; ///< 0x96
+    s16 beBh; ///< 0x9E
+    s16 beBi; ///< 0xA0
+    s16 beBj; ///< 0xA2
+} fldBe16Large;
+SIZE_ASSERT(fldBe16Large, 164);
+OFFSET_ASSERT(fldBe16Large, beA, 0);
+OFFSET_ASSERT(fldBe16Large, beB, 2);
+OFFSET_ASSERT(fldBe16Large, beC, 4);
+OFFSET_ASSERT(fldBe16Large, beD, 6);
+OFFSET_ASSERT(fldBe16Large, beE, 8);
+OFFSET_ASSERT(fldBe16Large, beF, 10);
+OFFSET_ASSERT(fldBe16Large, beG, 12);
+OFFSET_ASSERT(fldBe16Large, beH, 14);
+OFFSET_ASSERT(fldBe16Large, beI, 16);
+OFFSET_ASSERT(fldBe16Large, beJ, 18);
+OFFSET_ASSERT(fldBe16Large, beK, 20);
+OFFSET_ASSERT(fldBe16Large, unk16, 22);
+OFFSET_ASSERT(fldBe16Large, beL, 24);
+OFFSET_ASSERT(fldBe16Large, beM, 26);
+OFFSET_ASSERT(fldBe16Large, beN, 28);
+OFFSET_ASSERT(fldBe16Large, unk1e, 30);
+OFFSET_ASSERT(fldBe16Large, beO, 32);
+OFFSET_ASSERT(fldBe16Large, beP, 34);
+OFFSET_ASSERT(fldBe16Large, beQ, 36);
+OFFSET_ASSERT(fldBe16Large, unk26, 38);
+OFFSET_ASSERT(fldBe16Large, beR, 40);
+OFFSET_ASSERT(fldBe16Large, beS, 42);
+OFFSET_ASSERT(fldBe16Large, beT, 44);
+OFFSET_ASSERT(fldBe16Large, unk2e, 46);
+OFFSET_ASSERT(fldBe16Large, beU, 48);
+OFFSET_ASSERT(fldBe16Large, beV, 50);
+OFFSET_ASSERT(fldBe16Large, beW, 52);
+OFFSET_ASSERT(fldBe16Large, unk36, 54);
+OFFSET_ASSERT(fldBe16Large, beX, 56);
+OFFSET_ASSERT(fldBe16Large, beY, 58);
+OFFSET_ASSERT(fldBe16Large, beZ, 60);
+OFFSET_ASSERT(fldBe16Large, unk3e, 62);
+OFFSET_ASSERT(fldBe16Large, beAa, 64);
+OFFSET_ASSERT(fldBe16Large, beAb, 66);
+OFFSET_ASSERT(fldBe16Large, beAc, 68);
+OFFSET_ASSERT(fldBe16Large, unk46, 70);
+OFFSET_ASSERT(fldBe16Large, beAd, 72);
+OFFSET_ASSERT(fldBe16Large, beAe, 74);
+OFFSET_ASSERT(fldBe16Large, beAf, 76);
+OFFSET_ASSERT(fldBe16Large, unk4e, 78);
+OFFSET_ASSERT(fldBe16Large, beAg, 80);
+OFFSET_ASSERT(fldBe16Large, beAh, 82);
+OFFSET_ASSERT(fldBe16Large, beAi, 84);
+OFFSET_ASSERT(fldBe16Large, unk56, 86);
+OFFSET_ASSERT(fldBe16Large, beAj, 88);
+OFFSET_ASSERT(fldBe16Large, beAk, 90);
+OFFSET_ASSERT(fldBe16Large, beAl, 92);
+OFFSET_ASSERT(fldBe16Large, unk5e, 94);
+OFFSET_ASSERT(fldBe16Large, beAm, 96);
+OFFSET_ASSERT(fldBe16Large, beAn, 98);
+OFFSET_ASSERT(fldBe16Large, beAo, 100);
+OFFSET_ASSERT(fldBe16Large, unk66, 102);
+OFFSET_ASSERT(fldBe16Large, beAp, 104);
+OFFSET_ASSERT(fldBe16Large, beAq, 106);
+OFFSET_ASSERT(fldBe16Large, beAr, 108);
+OFFSET_ASSERT(fldBe16Large, unk6e, 110);
+OFFSET_ASSERT(fldBe16Large, beAs, 112);
+OFFSET_ASSERT(fldBe16Large, beAt, 114);
+OFFSET_ASSERT(fldBe16Large, beAu, 116);
+OFFSET_ASSERT(fldBe16Large, unk76, 118);
+OFFSET_ASSERT(fldBe16Large, beAv, 120);
+OFFSET_ASSERT(fldBe16Large, beAw, 122);
+OFFSET_ASSERT(fldBe16Large, beAx, 124);
+OFFSET_ASSERT(fldBe16Large, unk7e, 126);
+OFFSET_ASSERT(fldBe16Large, beAy, 128);
+OFFSET_ASSERT(fldBe16Large, beAz, 130);
+OFFSET_ASSERT(fldBe16Large, beBa, 132);
+OFFSET_ASSERT(fldBe16Large, unk86, 134);
+OFFSET_ASSERT(fldBe16Large, beBb, 138);
+OFFSET_ASSERT(fldBe16Large, beBc, 140);
+OFFSET_ASSERT(fldBe16Large, beBd, 142);
+OFFSET_ASSERT(fldBe16Large, beBe, 144);
+OFFSET_ASSERT(fldBe16Large, beBf, 146);
+OFFSET_ASSERT(fldBe16Large, beBg, 148);
+OFFSET_ASSERT(fldBe16Large, unk96, 150);
+OFFSET_ASSERT(fldBe16Large, beBh, 158);
+OFFSET_ASSERT(fldBe16Large, beBi, 160);
+OFFSET_ASSERT(fldBe16Large, beBj, 162);
 
-struct fldBe16Long_tag
+/// Size 0xA6.
+typedef struct fldBe16Long_tag
 {
-    s16 headA;
-    s16 headB;
-    s16 headC;
-    s16 headD;
-    s16 headE;
-    s16 headF;
-    s16 headG;
-    s16 headH;
-    s16 headI;
-    s16 headJ;
-    s16 headK;
-    u8 unk16[2];
-    s16 rowAFirst;
-    s16 rowASecond;
-    s16 rowAThird;
-    u8 unk1e[2];
-    s16 rowBFirst;
-    s16 rowBSecond;
-    s16 rowBThird;
-    u8 unk26[2];
-    s16 rowCFirst;
-    s16 rowCSecond;
-    s16 rowCThird;
-    u8 unk2e[2];
-    s16 rowDFirst;
-    s16 rowDSecond;
-    s16 rowDThird;
-    u8 unk36[2];
-    s16 rowEFirst;
-    s16 rowESecond;
-    s16 rowEThird;
-    u8 unk3e[2];
-    s16 rowFFirst;
-    s16 rowFSecond;
-    s16 rowFThird;
-    u8 unk46[2];
-    s16 rowGFirst;
-    s16 rowGSecond;
-    s16 rowGThird;
-    u8 unk4e[2];
-    s16 rowHFirst;
-    s16 rowHSecond;
-    s16 rowHThird;
-    u8 unk56[2];
-    s16 rowIFirst;
-    s16 rowISecond;
-    s16 rowIThird;
-    u8 unk5e[2];
-    s16 rowJFirst;
-    s16 rowJSecond;
-    s16 rowJThird;
-    u8 unk66[2];
-    s16 rowKFirst;
-    s16 rowKSecond;
-    s16 rowKThird;
-    u8 unk6e[2];
-    s16 rowLFirst;
-    s16 rowLSecond;
-    s16 rowLThird;
-    u8 unk76[2];
-    s16 rowMFirst;
-    s16 rowMSecond;
-    s16 rowMThird;
-    u8 unk7e[2];
-    s16 rowNFirst;
-    s16 rowNSecond;
-    s16 rowNThird;
-    u8 unk86[4];
-    s16 tailA;
-    s16 tailB;
-    s16 tailC;
-    s16 tailD;
-    s16 tailE;
-    s16 tailF;
-    s16 tailG;
-    u8 unk98[8];
-    s16 endA;
-    s16 endB;
-    s16 endC;
-};
-SIZE_ASSERT(fldBe16Long_tag, 166);
-OFFSET_ASSERT(fldBe16Long_tag, headA, 0);
-OFFSET_ASSERT(fldBe16Long_tag, headB, 2);
-OFFSET_ASSERT(fldBe16Long_tag, headC, 4);
-OFFSET_ASSERT(fldBe16Long_tag, headD, 6);
-OFFSET_ASSERT(fldBe16Long_tag, headE, 8);
-OFFSET_ASSERT(fldBe16Long_tag, headF, 10);
-OFFSET_ASSERT(fldBe16Long_tag, headG, 12);
-OFFSET_ASSERT(fldBe16Long_tag, headH, 14);
-OFFSET_ASSERT(fldBe16Long_tag, headI, 16);
-OFFSET_ASSERT(fldBe16Long_tag, headJ, 18);
-OFFSET_ASSERT(fldBe16Long_tag, headK, 20);
-OFFSET_ASSERT(fldBe16Long_tag, unk16, 22);
-OFFSET_ASSERT(fldBe16Long_tag, rowAFirst, 24);
-OFFSET_ASSERT(fldBe16Long_tag, rowASecond, 26);
-OFFSET_ASSERT(fldBe16Long_tag, rowAThird, 28);
-OFFSET_ASSERT(fldBe16Long_tag, unk1e, 30);
-OFFSET_ASSERT(fldBe16Long_tag, rowBFirst, 32);
-OFFSET_ASSERT(fldBe16Long_tag, rowBSecond, 34);
-OFFSET_ASSERT(fldBe16Long_tag, rowBThird, 36);
-OFFSET_ASSERT(fldBe16Long_tag, unk26, 38);
-OFFSET_ASSERT(fldBe16Long_tag, rowCFirst, 40);
-OFFSET_ASSERT(fldBe16Long_tag, rowCSecond, 42);
-OFFSET_ASSERT(fldBe16Long_tag, rowCThird, 44);
-OFFSET_ASSERT(fldBe16Long_tag, unk2e, 46);
-OFFSET_ASSERT(fldBe16Long_tag, rowDFirst, 48);
-OFFSET_ASSERT(fldBe16Long_tag, rowDSecond, 50);
-OFFSET_ASSERT(fldBe16Long_tag, rowDThird, 52);
-OFFSET_ASSERT(fldBe16Long_tag, unk36, 54);
-OFFSET_ASSERT(fldBe16Long_tag, rowEFirst, 56);
-OFFSET_ASSERT(fldBe16Long_tag, rowESecond, 58);
-OFFSET_ASSERT(fldBe16Long_tag, rowEThird, 60);
-OFFSET_ASSERT(fldBe16Long_tag, unk3e, 62);
-OFFSET_ASSERT(fldBe16Long_tag, rowFFirst, 64);
-OFFSET_ASSERT(fldBe16Long_tag, rowFSecond, 66);
-OFFSET_ASSERT(fldBe16Long_tag, rowFThird, 68);
-OFFSET_ASSERT(fldBe16Long_tag, unk46, 70);
-OFFSET_ASSERT(fldBe16Long_tag, rowGFirst, 72);
-OFFSET_ASSERT(fldBe16Long_tag, rowGSecond, 74);
-OFFSET_ASSERT(fldBe16Long_tag, rowGThird, 76);
-OFFSET_ASSERT(fldBe16Long_tag, unk4e, 78);
-OFFSET_ASSERT(fldBe16Long_tag, rowHFirst, 80);
-OFFSET_ASSERT(fldBe16Long_tag, rowHSecond, 82);
-OFFSET_ASSERT(fldBe16Long_tag, rowHThird, 84);
-OFFSET_ASSERT(fldBe16Long_tag, unk56, 86);
-OFFSET_ASSERT(fldBe16Long_tag, rowIFirst, 88);
-OFFSET_ASSERT(fldBe16Long_tag, rowISecond, 90);
-OFFSET_ASSERT(fldBe16Long_tag, rowIThird, 92);
-OFFSET_ASSERT(fldBe16Long_tag, unk5e, 94);
-OFFSET_ASSERT(fldBe16Long_tag, rowJFirst, 96);
-OFFSET_ASSERT(fldBe16Long_tag, rowJSecond, 98);
-OFFSET_ASSERT(fldBe16Long_tag, rowJThird, 100);
-OFFSET_ASSERT(fldBe16Long_tag, unk66, 102);
-OFFSET_ASSERT(fldBe16Long_tag, rowKFirst, 104);
-OFFSET_ASSERT(fldBe16Long_tag, rowKSecond, 106);
-OFFSET_ASSERT(fldBe16Long_tag, rowKThird, 108);
-OFFSET_ASSERT(fldBe16Long_tag, unk6e, 110);
-OFFSET_ASSERT(fldBe16Long_tag, rowLFirst, 112);
-OFFSET_ASSERT(fldBe16Long_tag, rowLSecond, 114);
-OFFSET_ASSERT(fldBe16Long_tag, rowLThird, 116);
-OFFSET_ASSERT(fldBe16Long_tag, unk76, 118);
-OFFSET_ASSERT(fldBe16Long_tag, rowMFirst, 120);
-OFFSET_ASSERT(fldBe16Long_tag, rowMSecond, 122);
-OFFSET_ASSERT(fldBe16Long_tag, rowMThird, 124);
-OFFSET_ASSERT(fldBe16Long_tag, unk7e, 126);
-OFFSET_ASSERT(fldBe16Long_tag, rowNFirst, 128);
-OFFSET_ASSERT(fldBe16Long_tag, rowNSecond, 130);
-OFFSET_ASSERT(fldBe16Long_tag, rowNThird, 132);
-OFFSET_ASSERT(fldBe16Long_tag, unk86, 134);
-OFFSET_ASSERT(fldBe16Long_tag, tailA, 138);
-OFFSET_ASSERT(fldBe16Long_tag, tailB, 140);
-OFFSET_ASSERT(fldBe16Long_tag, tailC, 142);
-OFFSET_ASSERT(fldBe16Long_tag, tailD, 144);
-OFFSET_ASSERT(fldBe16Long_tag, tailE, 146);
-OFFSET_ASSERT(fldBe16Long_tag, tailF, 148);
-OFFSET_ASSERT(fldBe16Long_tag, tailG, 150);
-OFFSET_ASSERT(fldBe16Long_tag, unk98, 152);
-OFFSET_ASSERT(fldBe16Long_tag, endA, 160);
-OFFSET_ASSERT(fldBe16Long_tag, endB, 162);
-OFFSET_ASSERT(fldBe16Long_tag, endC, 164);
+    s16 headA; ///< 0x0
+    s16 headB; ///< 0x2
+    s16 headC; ///< 0x4
+    s16 headD; ///< 0x6
+    s16 headE; ///< 0x8
+    s16 headF; ///< 0xA
+    s16 headG; ///< 0xC
+    s16 headH; ///< 0xE
+    s16 headI; ///< 0x10
+    s16 headJ; ///< 0x12
+    s16 headK; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+    s16 rowAFirst; ///< 0x18
+    s16 rowASecond; ///< 0x1A
+    s16 rowAThird; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+    s16 rowBFirst; ///< 0x20
+    s16 rowBSecond; ///< 0x22
+    s16 rowBThird; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s16 rowCFirst; ///< 0x28
+    s16 rowCSecond; ///< 0x2A
+    s16 rowCThird; ///< 0x2C
+    u8 unk2e[2]; ///< 0x2E
+    s16 rowDFirst; ///< 0x30
+    s16 rowDSecond; ///< 0x32
+    s16 rowDThird; ///< 0x34
+    u8 unk36[2]; ///< 0x36
+    s16 rowEFirst; ///< 0x38
+    s16 rowESecond; ///< 0x3A
+    s16 rowEThird; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    s16 rowFFirst; ///< 0x40
+    s16 rowFSecond; ///< 0x42
+    s16 rowFThird; ///< 0x44
+    u8 unk46[2]; ///< 0x46
+    s16 rowGFirst; ///< 0x48
+    s16 rowGSecond; ///< 0x4A
+    s16 rowGThird; ///< 0x4C
+    u8 unk4e[2]; ///< 0x4E
+    s16 rowHFirst; ///< 0x50
+    s16 rowHSecond; ///< 0x52
+    s16 rowHThird; ///< 0x54
+    u8 unk56[2]; ///< 0x56
+    s16 rowIFirst; ///< 0x58
+    s16 rowISecond; ///< 0x5A
+    s16 rowIThird; ///< 0x5C
+    u8 unk5e[2]; ///< 0x5E
+    s16 rowJFirst; ///< 0x60
+    s16 rowJSecond; ///< 0x62
+    s16 rowJThird; ///< 0x64
+    u8 unk66[2]; ///< 0x66
+    s16 rowKFirst; ///< 0x68
+    s16 rowKSecond; ///< 0x6A
+    s16 rowKThird; ///< 0x6C
+    u8 unk6e[2]; ///< 0x6E
+    s16 rowLFirst; ///< 0x70
+    s16 rowLSecond; ///< 0x72
+    s16 rowLThird; ///< 0x74
+    u8 unk76[2]; ///< 0x76
+    s16 rowMFirst; ///< 0x78
+    s16 rowMSecond; ///< 0x7A
+    s16 rowMThird; ///< 0x7C
+    u8 unk7e[2]; ///< 0x7E
+    s16 rowNFirst; ///< 0x80
+    s16 rowNSecond; ///< 0x82
+    s16 rowNThird; ///< 0x84
+    u8 unk86[4]; ///< 0x86
+    s16 tailA; ///< 0x8A
+    s16 tailB; ///< 0x8C
+    s16 tailC; ///< 0x8E
+    s16 tailD; ///< 0x90
+    s16 tailE; ///< 0x92
+    s16 tailF; ///< 0x94
+    s16 tailG; ///< 0x96
+    u8 unk98[8]; ///< 0x98
+    s16 endA; ///< 0xA0
+    s16 endB; ///< 0xA2
+    s16 endC; ///< 0xA4
+} fldBe16Long;
+SIZE_ASSERT(fldBe16Long, 166);
+OFFSET_ASSERT(fldBe16Long, headA, 0);
+OFFSET_ASSERT(fldBe16Long, headB, 2);
+OFFSET_ASSERT(fldBe16Long, headC, 4);
+OFFSET_ASSERT(fldBe16Long, headD, 6);
+OFFSET_ASSERT(fldBe16Long, headE, 8);
+OFFSET_ASSERT(fldBe16Long, headF, 10);
+OFFSET_ASSERT(fldBe16Long, headG, 12);
+OFFSET_ASSERT(fldBe16Long, headH, 14);
+OFFSET_ASSERT(fldBe16Long, headI, 16);
+OFFSET_ASSERT(fldBe16Long, headJ, 18);
+OFFSET_ASSERT(fldBe16Long, headK, 20);
+OFFSET_ASSERT(fldBe16Long, unk16, 22);
+OFFSET_ASSERT(fldBe16Long, rowAFirst, 24);
+OFFSET_ASSERT(fldBe16Long, rowASecond, 26);
+OFFSET_ASSERT(fldBe16Long, rowAThird, 28);
+OFFSET_ASSERT(fldBe16Long, unk1e, 30);
+OFFSET_ASSERT(fldBe16Long, rowBFirst, 32);
+OFFSET_ASSERT(fldBe16Long, rowBSecond, 34);
+OFFSET_ASSERT(fldBe16Long, rowBThird, 36);
+OFFSET_ASSERT(fldBe16Long, unk26, 38);
+OFFSET_ASSERT(fldBe16Long, rowCFirst, 40);
+OFFSET_ASSERT(fldBe16Long, rowCSecond, 42);
+OFFSET_ASSERT(fldBe16Long, rowCThird, 44);
+OFFSET_ASSERT(fldBe16Long, unk2e, 46);
+OFFSET_ASSERT(fldBe16Long, rowDFirst, 48);
+OFFSET_ASSERT(fldBe16Long, rowDSecond, 50);
+OFFSET_ASSERT(fldBe16Long, rowDThird, 52);
+OFFSET_ASSERT(fldBe16Long, unk36, 54);
+OFFSET_ASSERT(fldBe16Long, rowEFirst, 56);
+OFFSET_ASSERT(fldBe16Long, rowESecond, 58);
+OFFSET_ASSERT(fldBe16Long, rowEThird, 60);
+OFFSET_ASSERT(fldBe16Long, unk3e, 62);
+OFFSET_ASSERT(fldBe16Long, rowFFirst, 64);
+OFFSET_ASSERT(fldBe16Long, rowFSecond, 66);
+OFFSET_ASSERT(fldBe16Long, rowFThird, 68);
+OFFSET_ASSERT(fldBe16Long, unk46, 70);
+OFFSET_ASSERT(fldBe16Long, rowGFirst, 72);
+OFFSET_ASSERT(fldBe16Long, rowGSecond, 74);
+OFFSET_ASSERT(fldBe16Long, rowGThird, 76);
+OFFSET_ASSERT(fldBe16Long, unk4e, 78);
+OFFSET_ASSERT(fldBe16Long, rowHFirst, 80);
+OFFSET_ASSERT(fldBe16Long, rowHSecond, 82);
+OFFSET_ASSERT(fldBe16Long, rowHThird, 84);
+OFFSET_ASSERT(fldBe16Long, unk56, 86);
+OFFSET_ASSERT(fldBe16Long, rowIFirst, 88);
+OFFSET_ASSERT(fldBe16Long, rowISecond, 90);
+OFFSET_ASSERT(fldBe16Long, rowIThird, 92);
+OFFSET_ASSERT(fldBe16Long, unk5e, 94);
+OFFSET_ASSERT(fldBe16Long, rowJFirst, 96);
+OFFSET_ASSERT(fldBe16Long, rowJSecond, 98);
+OFFSET_ASSERT(fldBe16Long, rowJThird, 100);
+OFFSET_ASSERT(fldBe16Long, unk66, 102);
+OFFSET_ASSERT(fldBe16Long, rowKFirst, 104);
+OFFSET_ASSERT(fldBe16Long, rowKSecond, 106);
+OFFSET_ASSERT(fldBe16Long, rowKThird, 108);
+OFFSET_ASSERT(fldBe16Long, unk6e, 110);
+OFFSET_ASSERT(fldBe16Long, rowLFirst, 112);
+OFFSET_ASSERT(fldBe16Long, rowLSecond, 114);
+OFFSET_ASSERT(fldBe16Long, rowLThird, 116);
+OFFSET_ASSERT(fldBe16Long, unk76, 118);
+OFFSET_ASSERT(fldBe16Long, rowMFirst, 120);
+OFFSET_ASSERT(fldBe16Long, rowMSecond, 122);
+OFFSET_ASSERT(fldBe16Long, rowMThird, 124);
+OFFSET_ASSERT(fldBe16Long, unk7e, 126);
+OFFSET_ASSERT(fldBe16Long, rowNFirst, 128);
+OFFSET_ASSERT(fldBe16Long, rowNSecond, 130);
+OFFSET_ASSERT(fldBe16Long, rowNThird, 132);
+OFFSET_ASSERT(fldBe16Long, unk86, 134);
+OFFSET_ASSERT(fldBe16Long, tailA, 138);
+OFFSET_ASSERT(fldBe16Long, tailB, 140);
+OFFSET_ASSERT(fldBe16Long, tailC, 142);
+OFFSET_ASSERT(fldBe16Long, tailD, 144);
+OFFSET_ASSERT(fldBe16Long, tailE, 146);
+OFFSET_ASSERT(fldBe16Long, tailF, 148);
+OFFSET_ASSERT(fldBe16Long, tailG, 150);
+OFFSET_ASSERT(fldBe16Long, unk98, 152);
+OFFSET_ASSERT(fldBe16Long, endA, 160);
+OFFSET_ASSERT(fldBe16Long, endB, 162);
+OFFSET_ASSERT(fldBe16Long, endC, 164);
 
-struct fldBe16Medium_tag
+/// Size 0x92.
+typedef struct fldBe16Medium_tag
 {
-    s16 headA;
-    s16 headB;
-    s16 headC;
-    s16 headD;
-    s16 headE;
-    s16 headF;
-    s16 headG;
-    s16 headH;
-    s16 headI;
-    s16 headJ;
-    s16 headK;
-    u8 unk16[2];
-    s16 rowAFirst;
-    s16 rowASecond;
-    s16 rowAThird;
-    u8 unk1e[2];
-    s16 rowBFirst;
-    s16 rowBSecond;
-    s16 rowBThird;
-    u8 unk26[2];
-    s16 rowCFirst;
-    s16 rowCSecond;
-    s16 rowCThird;
-    u8 unk2e[2];
-    s16 rowDFirst;
-    s16 rowDSecond;
-    s16 rowDThird;
-    u8 unk36[2];
-    s16 rowEFirst;
-    s16 rowESecond;
-    s16 rowEThird;
-    u8 unk3e[2];
-    s16 rowFFirst;
-    s16 rowFSecond;
-    s16 rowFThird;
-    u8 unk46[2];
-    s16 rowGFirst;
-    s16 rowGSecond;
-    s16 rowGThird;
-    u8 unk4e[2];
-    s16 rowHFirst;
-    s16 rowHSecond;
-    s16 rowHThird;
-    u8 unk56[2];
-    s16 rowIFirst;
-    s16 rowISecond;
-    s16 rowIThird;
-    u8 unk5e[2];
-    s16 rowJFirst;
-    s16 rowJSecond;
-    s16 rowJThird;
-    u8 unk66[2];
-    s16 rowKFirst;
-    s16 rowKSecond;
-    s16 rowKThird;
-    u8 unk6e[2];
-    s16 rowLFirst;
-    s16 rowLSecond;
-    s16 rowLThird;
-    u8 unk76[2];
-    s16 rowMFirst;
-    s16 rowMSecond;
-    s16 rowMThird;
-    u8 unk7e[2];
-    s16 rowNFirst;
-    s16 rowNSecond;
-    s16 rowNThird;
-    u8 unk86[4];
-    s16 tailA;
-    s16 tailB;
-    s16 tailC;
-    s16 tailD;
-};
-SIZE_ASSERT(fldBe16Medium_tag, 146);
-OFFSET_ASSERT(fldBe16Medium_tag, headA, 0);
-OFFSET_ASSERT(fldBe16Medium_tag, headB, 2);
-OFFSET_ASSERT(fldBe16Medium_tag, headC, 4);
-OFFSET_ASSERT(fldBe16Medium_tag, headD, 6);
-OFFSET_ASSERT(fldBe16Medium_tag, headE, 8);
-OFFSET_ASSERT(fldBe16Medium_tag, headF, 10);
-OFFSET_ASSERT(fldBe16Medium_tag, headG, 12);
-OFFSET_ASSERT(fldBe16Medium_tag, headH, 14);
-OFFSET_ASSERT(fldBe16Medium_tag, headI, 16);
-OFFSET_ASSERT(fldBe16Medium_tag, headJ, 18);
-OFFSET_ASSERT(fldBe16Medium_tag, headK, 20);
-OFFSET_ASSERT(fldBe16Medium_tag, unk16, 22);
-OFFSET_ASSERT(fldBe16Medium_tag, rowAFirst, 24);
-OFFSET_ASSERT(fldBe16Medium_tag, rowASecond, 26);
-OFFSET_ASSERT(fldBe16Medium_tag, rowAThird, 28);
-OFFSET_ASSERT(fldBe16Medium_tag, unk1e, 30);
-OFFSET_ASSERT(fldBe16Medium_tag, rowBFirst, 32);
-OFFSET_ASSERT(fldBe16Medium_tag, rowBSecond, 34);
-OFFSET_ASSERT(fldBe16Medium_tag, rowBThird, 36);
-OFFSET_ASSERT(fldBe16Medium_tag, unk26, 38);
-OFFSET_ASSERT(fldBe16Medium_tag, rowCFirst, 40);
-OFFSET_ASSERT(fldBe16Medium_tag, rowCSecond, 42);
-OFFSET_ASSERT(fldBe16Medium_tag, rowCThird, 44);
-OFFSET_ASSERT(fldBe16Medium_tag, unk2e, 46);
-OFFSET_ASSERT(fldBe16Medium_tag, rowDFirst, 48);
-OFFSET_ASSERT(fldBe16Medium_tag, rowDSecond, 50);
-OFFSET_ASSERT(fldBe16Medium_tag, rowDThird, 52);
-OFFSET_ASSERT(fldBe16Medium_tag, unk36, 54);
-OFFSET_ASSERT(fldBe16Medium_tag, rowEFirst, 56);
-OFFSET_ASSERT(fldBe16Medium_tag, rowESecond, 58);
-OFFSET_ASSERT(fldBe16Medium_tag, rowEThird, 60);
-OFFSET_ASSERT(fldBe16Medium_tag, unk3e, 62);
-OFFSET_ASSERT(fldBe16Medium_tag, rowFFirst, 64);
-OFFSET_ASSERT(fldBe16Medium_tag, rowFSecond, 66);
-OFFSET_ASSERT(fldBe16Medium_tag, rowFThird, 68);
-OFFSET_ASSERT(fldBe16Medium_tag, unk46, 70);
-OFFSET_ASSERT(fldBe16Medium_tag, rowGFirst, 72);
-OFFSET_ASSERT(fldBe16Medium_tag, rowGSecond, 74);
-OFFSET_ASSERT(fldBe16Medium_tag, rowGThird, 76);
-OFFSET_ASSERT(fldBe16Medium_tag, unk4e, 78);
-OFFSET_ASSERT(fldBe16Medium_tag, rowHFirst, 80);
-OFFSET_ASSERT(fldBe16Medium_tag, rowHSecond, 82);
-OFFSET_ASSERT(fldBe16Medium_tag, rowHThird, 84);
-OFFSET_ASSERT(fldBe16Medium_tag, unk56, 86);
-OFFSET_ASSERT(fldBe16Medium_tag, rowIFirst, 88);
-OFFSET_ASSERT(fldBe16Medium_tag, rowISecond, 90);
-OFFSET_ASSERT(fldBe16Medium_tag, rowIThird, 92);
-OFFSET_ASSERT(fldBe16Medium_tag, unk5e, 94);
-OFFSET_ASSERT(fldBe16Medium_tag, rowJFirst, 96);
-OFFSET_ASSERT(fldBe16Medium_tag, rowJSecond, 98);
-OFFSET_ASSERT(fldBe16Medium_tag, rowJThird, 100);
-OFFSET_ASSERT(fldBe16Medium_tag, unk66, 102);
-OFFSET_ASSERT(fldBe16Medium_tag, rowKFirst, 104);
-OFFSET_ASSERT(fldBe16Medium_tag, rowKSecond, 106);
-OFFSET_ASSERT(fldBe16Medium_tag, rowKThird, 108);
-OFFSET_ASSERT(fldBe16Medium_tag, unk6e, 110);
-OFFSET_ASSERT(fldBe16Medium_tag, rowLFirst, 112);
-OFFSET_ASSERT(fldBe16Medium_tag, rowLSecond, 114);
-OFFSET_ASSERT(fldBe16Medium_tag, rowLThird, 116);
-OFFSET_ASSERT(fldBe16Medium_tag, unk76, 118);
-OFFSET_ASSERT(fldBe16Medium_tag, rowMFirst, 120);
-OFFSET_ASSERT(fldBe16Medium_tag, rowMSecond, 122);
-OFFSET_ASSERT(fldBe16Medium_tag, rowMThird, 124);
-OFFSET_ASSERT(fldBe16Medium_tag, unk7e, 126);
-OFFSET_ASSERT(fldBe16Medium_tag, rowNFirst, 128);
-OFFSET_ASSERT(fldBe16Medium_tag, rowNSecond, 130);
-OFFSET_ASSERT(fldBe16Medium_tag, rowNThird, 132);
-OFFSET_ASSERT(fldBe16Medium_tag, unk86, 134);
-OFFSET_ASSERT(fldBe16Medium_tag, tailA, 138);
-OFFSET_ASSERT(fldBe16Medium_tag, tailB, 140);
-OFFSET_ASSERT(fldBe16Medium_tag, tailC, 142);
-OFFSET_ASSERT(fldBe16Medium_tag, tailD, 144);
+    s16 headA; ///< 0x0
+    s16 headB; ///< 0x2
+    s16 headC; ///< 0x4
+    s16 headD; ///< 0x6
+    s16 headE; ///< 0x8
+    s16 headF; ///< 0xA
+    s16 headG; ///< 0xC
+    s16 headH; ///< 0xE
+    s16 headI; ///< 0x10
+    s16 headJ; ///< 0x12
+    s16 headK; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+    s16 rowAFirst; ///< 0x18
+    s16 rowASecond; ///< 0x1A
+    s16 rowAThird; ///< 0x1C
+    u8 unk1e[2]; ///< 0x1E
+    s16 rowBFirst; ///< 0x20
+    s16 rowBSecond; ///< 0x22
+    s16 rowBThird; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s16 rowCFirst; ///< 0x28
+    s16 rowCSecond; ///< 0x2A
+    s16 rowCThird; ///< 0x2C
+    u8 unk2e[2]; ///< 0x2E
+    s16 rowDFirst; ///< 0x30
+    s16 rowDSecond; ///< 0x32
+    s16 rowDThird; ///< 0x34
+    u8 unk36[2]; ///< 0x36
+    s16 rowEFirst; ///< 0x38
+    s16 rowESecond; ///< 0x3A
+    s16 rowEThird; ///< 0x3C
+    u8 unk3e[2]; ///< 0x3E
+    s16 rowFFirst; ///< 0x40
+    s16 rowFSecond; ///< 0x42
+    s16 rowFThird; ///< 0x44
+    u8 unk46[2]; ///< 0x46
+    s16 rowGFirst; ///< 0x48
+    s16 rowGSecond; ///< 0x4A
+    s16 rowGThird; ///< 0x4C
+    u8 unk4e[2]; ///< 0x4E
+    s16 rowHFirst; ///< 0x50
+    s16 rowHSecond; ///< 0x52
+    s16 rowHThird; ///< 0x54
+    u8 unk56[2]; ///< 0x56
+    s16 rowIFirst; ///< 0x58
+    s16 rowISecond; ///< 0x5A
+    s16 rowIThird; ///< 0x5C
+    u8 unk5e[2]; ///< 0x5E
+    s16 rowJFirst; ///< 0x60
+    s16 rowJSecond; ///< 0x62
+    s16 rowJThird; ///< 0x64
+    u8 unk66[2]; ///< 0x66
+    s16 rowKFirst; ///< 0x68
+    s16 rowKSecond; ///< 0x6A
+    s16 rowKThird; ///< 0x6C
+    u8 unk6e[2]; ///< 0x6E
+    s16 rowLFirst; ///< 0x70
+    s16 rowLSecond; ///< 0x72
+    s16 rowLThird; ///< 0x74
+    u8 unk76[2]; ///< 0x76
+    s16 rowMFirst; ///< 0x78
+    s16 rowMSecond; ///< 0x7A
+    s16 rowMThird; ///< 0x7C
+    u8 unk7e[2]; ///< 0x7E
+    s16 rowNFirst; ///< 0x80
+    s16 rowNSecond; ///< 0x82
+    s16 rowNThird; ///< 0x84
+    u8 unk86[4]; ///< 0x86
+    s16 tailA; ///< 0x8A
+    s16 tailB; ///< 0x8C
+    s16 tailC; ///< 0x8E
+    s16 tailD; ///< 0x90
+} fldBe16Medium;
+SIZE_ASSERT(fldBe16Medium, 146);
+OFFSET_ASSERT(fldBe16Medium, headA, 0);
+OFFSET_ASSERT(fldBe16Medium, headB, 2);
+OFFSET_ASSERT(fldBe16Medium, headC, 4);
+OFFSET_ASSERT(fldBe16Medium, headD, 6);
+OFFSET_ASSERT(fldBe16Medium, headE, 8);
+OFFSET_ASSERT(fldBe16Medium, headF, 10);
+OFFSET_ASSERT(fldBe16Medium, headG, 12);
+OFFSET_ASSERT(fldBe16Medium, headH, 14);
+OFFSET_ASSERT(fldBe16Medium, headI, 16);
+OFFSET_ASSERT(fldBe16Medium, headJ, 18);
+OFFSET_ASSERT(fldBe16Medium, headK, 20);
+OFFSET_ASSERT(fldBe16Medium, unk16, 22);
+OFFSET_ASSERT(fldBe16Medium, rowAFirst, 24);
+OFFSET_ASSERT(fldBe16Medium, rowASecond, 26);
+OFFSET_ASSERT(fldBe16Medium, rowAThird, 28);
+OFFSET_ASSERT(fldBe16Medium, unk1e, 30);
+OFFSET_ASSERT(fldBe16Medium, rowBFirst, 32);
+OFFSET_ASSERT(fldBe16Medium, rowBSecond, 34);
+OFFSET_ASSERT(fldBe16Medium, rowBThird, 36);
+OFFSET_ASSERT(fldBe16Medium, unk26, 38);
+OFFSET_ASSERT(fldBe16Medium, rowCFirst, 40);
+OFFSET_ASSERT(fldBe16Medium, rowCSecond, 42);
+OFFSET_ASSERT(fldBe16Medium, rowCThird, 44);
+OFFSET_ASSERT(fldBe16Medium, unk2e, 46);
+OFFSET_ASSERT(fldBe16Medium, rowDFirst, 48);
+OFFSET_ASSERT(fldBe16Medium, rowDSecond, 50);
+OFFSET_ASSERT(fldBe16Medium, rowDThird, 52);
+OFFSET_ASSERT(fldBe16Medium, unk36, 54);
+OFFSET_ASSERT(fldBe16Medium, rowEFirst, 56);
+OFFSET_ASSERT(fldBe16Medium, rowESecond, 58);
+OFFSET_ASSERT(fldBe16Medium, rowEThird, 60);
+OFFSET_ASSERT(fldBe16Medium, unk3e, 62);
+OFFSET_ASSERT(fldBe16Medium, rowFFirst, 64);
+OFFSET_ASSERT(fldBe16Medium, rowFSecond, 66);
+OFFSET_ASSERT(fldBe16Medium, rowFThird, 68);
+OFFSET_ASSERT(fldBe16Medium, unk46, 70);
+OFFSET_ASSERT(fldBe16Medium, rowGFirst, 72);
+OFFSET_ASSERT(fldBe16Medium, rowGSecond, 74);
+OFFSET_ASSERT(fldBe16Medium, rowGThird, 76);
+OFFSET_ASSERT(fldBe16Medium, unk4e, 78);
+OFFSET_ASSERT(fldBe16Medium, rowHFirst, 80);
+OFFSET_ASSERT(fldBe16Medium, rowHSecond, 82);
+OFFSET_ASSERT(fldBe16Medium, rowHThird, 84);
+OFFSET_ASSERT(fldBe16Medium, unk56, 86);
+OFFSET_ASSERT(fldBe16Medium, rowIFirst, 88);
+OFFSET_ASSERT(fldBe16Medium, rowISecond, 90);
+OFFSET_ASSERT(fldBe16Medium, rowIThird, 92);
+OFFSET_ASSERT(fldBe16Medium, unk5e, 94);
+OFFSET_ASSERT(fldBe16Medium, rowJFirst, 96);
+OFFSET_ASSERT(fldBe16Medium, rowJSecond, 98);
+OFFSET_ASSERT(fldBe16Medium, rowJThird, 100);
+OFFSET_ASSERT(fldBe16Medium, unk66, 102);
+OFFSET_ASSERT(fldBe16Medium, rowKFirst, 104);
+OFFSET_ASSERT(fldBe16Medium, rowKSecond, 106);
+OFFSET_ASSERT(fldBe16Medium, rowKThird, 108);
+OFFSET_ASSERT(fldBe16Medium, unk6e, 110);
+OFFSET_ASSERT(fldBe16Medium, rowLFirst, 112);
+OFFSET_ASSERT(fldBe16Medium, rowLSecond, 114);
+OFFSET_ASSERT(fldBe16Medium, rowLThird, 116);
+OFFSET_ASSERT(fldBe16Medium, unk76, 118);
+OFFSET_ASSERT(fldBe16Medium, rowMFirst, 120);
+OFFSET_ASSERT(fldBe16Medium, rowMSecond, 122);
+OFFSET_ASSERT(fldBe16Medium, rowMThird, 124);
+OFFSET_ASSERT(fldBe16Medium, unk7e, 126);
+OFFSET_ASSERT(fldBe16Medium, rowNFirst, 128);
+OFFSET_ASSERT(fldBe16Medium, rowNSecond, 130);
+OFFSET_ASSERT(fldBe16Medium, rowNThird, 132);
+OFFSET_ASSERT(fldBe16Medium, unk86, 134);
+OFFSET_ASSERT(fldBe16Medium, tailA, 138);
+OFFSET_ASSERT(fldBe16Medium, tailB, 140);
+OFFSET_ASSERT(fldBe16Medium, tailC, 142);
+OFFSET_ASSERT(fldBe16Medium, tailD, 144);
 
-struct fldBe16Quad_tag
+/// Size 0x8.
+typedef struct fldBe16Quad_tag
 {
-    s16 mode;
-    s16 enabled;
-    s16 state;
-    s16 ready;
-};
-SIZE_ASSERT(fldBe16Quad_tag, 8);
-OFFSET_ASSERT(fldBe16Quad_tag, mode, 0);
-OFFSET_ASSERT(fldBe16Quad_tag, enabled, 2);
-OFFSET_ASSERT(fldBe16Quad_tag, state, 4);
-OFFSET_ASSERT(fldBe16Quad_tag, ready, 6);
+    s16 mode; ///< 0x0
+    s16 enabled; ///< 0x2
+    s16 state; ///< 0x4
+    s16 ready; ///< 0x6
+} fldBe16Quad;
+SIZE_ASSERT(fldBe16Quad, 8);
+OFFSET_ASSERT(fldBe16Quad, mode, 0);
+OFFSET_ASSERT(fldBe16Quad, enabled, 2);
+OFFSET_ASSERT(fldBe16Quad, state, 4);
+OFFSET_ASSERT(fldBe16Quad, ready, 6);
 
-struct fldBe16Short_tag
+/// Size 0x14.
+typedef struct fldBe16Short_tag
 {
-    s16 headA;
-    s16 headB;
-    s16 headC;
-    s16 headD;
-    s16 headE;
-    s16 headF;
-    s16 headG;
-    s16 headH;
-    u8 unk10[2];
-    s16 tail;
-};
-SIZE_ASSERT(fldBe16Short_tag, 20);
-OFFSET_ASSERT(fldBe16Short_tag, headA, 0);
-OFFSET_ASSERT(fldBe16Short_tag, headB, 2);
-OFFSET_ASSERT(fldBe16Short_tag, headC, 4);
-OFFSET_ASSERT(fldBe16Short_tag, headD, 6);
-OFFSET_ASSERT(fldBe16Short_tag, headE, 8);
-OFFSET_ASSERT(fldBe16Short_tag, headF, 10);
-OFFSET_ASSERT(fldBe16Short_tag, headG, 12);
-OFFSET_ASSERT(fldBe16Short_tag, headH, 14);
-OFFSET_ASSERT(fldBe16Short_tag, unk10, 16);
-OFFSET_ASSERT(fldBe16Short_tag, tail, 18);
+    s16 headA; ///< 0x0
+    s16 headB; ///< 0x2
+    s16 headC; ///< 0x4
+    s16 headD; ///< 0x6
+    s16 headE; ///< 0x8
+    s16 headF; ///< 0xA
+    s16 headG; ///< 0xC
+    s16 headH; ///< 0xE
+    u8 unk10[2]; ///< 0x10
+    s16 tail; ///< 0x12
+} fldBe16Short;
+SIZE_ASSERT(fldBe16Short, 20);
+OFFSET_ASSERT(fldBe16Short, headA, 0);
+OFFSET_ASSERT(fldBe16Short, headB, 2);
+OFFSET_ASSERT(fldBe16Short, headC, 4);
+OFFSET_ASSERT(fldBe16Short, headD, 6);
+OFFSET_ASSERT(fldBe16Short, headE, 8);
+OFFSET_ASSERT(fldBe16Short, headF, 10);
+OFFSET_ASSERT(fldBe16Short, headG, 12);
+OFFSET_ASSERT(fldBe16Short, headH, 14);
+OFFSET_ASSERT(fldBe16Short, unk10, 16);
+OFFSET_ASSERT(fldBe16Short, tail, 18);
 
-struct fldBe16Six_tag
+/// Size 0xC.
+typedef struct fldBe16Six_tag
 {
-    s16 headA;
-    s16 headB;
-    s16 headC;
-    s16 headD;
-    s16 headE;
-    s16 headF;
-};
-SIZE_ASSERT(fldBe16Six_tag, 12);
-OFFSET_ASSERT(fldBe16Six_tag, headA, 0);
-OFFSET_ASSERT(fldBe16Six_tag, headB, 2);
-OFFSET_ASSERT(fldBe16Six_tag, headC, 4);
-OFFSET_ASSERT(fldBe16Six_tag, headD, 6);
-OFFSET_ASSERT(fldBe16Six_tag, headE, 8);
-OFFSET_ASSERT(fldBe16Six_tag, headF, 10);
+    s16 headA; ///< 0x0
+    s16 headB; ///< 0x2
+    s16 headC; ///< 0x4
+    s16 headD; ///< 0x6
+    s16 headE; ///< 0x8
+    s16 headF; ///< 0xA
+} fldBe16Six;
+SIZE_ASSERT(fldBe16Six, 12);
+OFFSET_ASSERT(fldBe16Six, headA, 0);
+OFFSET_ASSERT(fldBe16Six, headB, 2);
+OFFSET_ASSERT(fldBe16Six, headC, 4);
+OFFSET_ASSERT(fldBe16Six, headD, 6);
+OFFSET_ASSERT(fldBe16Six, headE, 8);
+OFFSET_ASSERT(fldBe16Six, headF, 10);
 
-struct fldBe16Sparse_tag
+/// Size 0x1A.
+typedef struct fldBe16Sparse_tag
 {
-    s16 headA;
-    s16 headB;
-    u8 unk4[6];
-    s16 tailA;
-    s16 tailB;
-    s16 tailC;
-    s16 tailD;
-    s16 tailE;
-    s16 tailF;
-    s16 tailG;
-    s16 tailH;
-};
-SIZE_ASSERT(fldBe16Sparse_tag, 26);
-OFFSET_ASSERT(fldBe16Sparse_tag, headA, 0);
-OFFSET_ASSERT(fldBe16Sparse_tag, headB, 2);
-OFFSET_ASSERT(fldBe16Sparse_tag, unk4, 4);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailA, 10);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailB, 12);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailC, 14);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailD, 16);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailE, 18);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailF, 20);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailG, 22);
-OFFSET_ASSERT(fldBe16Sparse_tag, tailH, 24);
+    s16 headA; ///< 0x0
+    s16 headB; ///< 0x2
+    u8 unk4[6]; ///< 0x4
+    s16 tailA; ///< 0xA
+    s16 tailB; ///< 0xC
+    s16 tailC; ///< 0xE
+    s16 tailD; ///< 0x10
+    s16 tailE; ///< 0x12
+    s16 tailF; ///< 0x14
+    s16 tailG; ///< 0x16
+    s16 tailH; ///< 0x18
+} fldBe16Sparse;
+SIZE_ASSERT(fldBe16Sparse, 26);
+OFFSET_ASSERT(fldBe16Sparse, headA, 0);
+OFFSET_ASSERT(fldBe16Sparse, headB, 2);
+OFFSET_ASSERT(fldBe16Sparse, unk4, 4);
+OFFSET_ASSERT(fldBe16Sparse, tailA, 10);
+OFFSET_ASSERT(fldBe16Sparse, tailB, 12);
+OFFSET_ASSERT(fldBe16Sparse, tailC, 14);
+OFFSET_ASSERT(fldBe16Sparse, tailD, 16);
+OFFSET_ASSERT(fldBe16Sparse, tailE, 18);
+OFFSET_ASSERT(fldBe16Sparse, tailF, 20);
+OFFSET_ASSERT(fldBe16Sparse, tailG, 22);
+OFFSET_ASSERT(fldBe16Sparse, tailH, 24);
 
-struct fldBe16Ten_tag
+/// Size 0x14.
+typedef struct fldBe16Ten_tag
 {
-    s16 posX;
-    s16 posY;
-    s16 posZ;
-    s16 rotX;
-    s16 rotY;
-    s16 rotZ;
-    s16 scaleX;
-    s16 scaleY;
-    s16 scaleZ;
-    s16 weight;
-};
-SIZE_ASSERT(fldBe16Ten_tag, 20);
-OFFSET_ASSERT(fldBe16Ten_tag, posX, 0);
-OFFSET_ASSERT(fldBe16Ten_tag, posY, 2);
-OFFSET_ASSERT(fldBe16Ten_tag, posZ, 4);
-OFFSET_ASSERT(fldBe16Ten_tag, rotX, 6);
-OFFSET_ASSERT(fldBe16Ten_tag, rotY, 8);
-OFFSET_ASSERT(fldBe16Ten_tag, rotZ, 10);
-OFFSET_ASSERT(fldBe16Ten_tag, scaleX, 12);
-OFFSET_ASSERT(fldBe16Ten_tag, scaleY, 14);
-OFFSET_ASSERT(fldBe16Ten_tag, scaleZ, 16);
-OFFSET_ASSERT(fldBe16Ten_tag, weight, 18);
+    s16 posX; ///< 0x0
+    s16 posY; ///< 0x2
+    s16 posZ; ///< 0x4
+    s16 rotX; ///< 0x6
+    s16 rotY; ///< 0x8
+    s16 rotZ; ///< 0xA
+    s16 scaleX; ///< 0xC
+    s16 scaleY; ///< 0xE
+    s16 scaleZ; ///< 0x10
+    s16 weight; ///< 0x12
+} fldBe16Ten;
+SIZE_ASSERT(fldBe16Ten, 20);
+OFFSET_ASSERT(fldBe16Ten, posX, 0);
+OFFSET_ASSERT(fldBe16Ten, posY, 2);
+OFFSET_ASSERT(fldBe16Ten, posZ, 4);
+OFFSET_ASSERT(fldBe16Ten, rotX, 6);
+OFFSET_ASSERT(fldBe16Ten, rotY, 8);
+OFFSET_ASSERT(fldBe16Ten, rotZ, 10);
+OFFSET_ASSERT(fldBe16Ten, scaleX, 12);
+OFFSET_ASSERT(fldBe16Ten, scaleY, 14);
+OFFSET_ASSERT(fldBe16Ten, scaleZ, 16);
+OFFSET_ASSERT(fldBe16Ten, weight, 18);
 
-struct fldBe32Then16_tag
+/// Size 0x8.
+typedef struct fldBe32Then16_tag
 {
-    s32 value;
-    s16 count;
-    u8 pad_6[2];
-};
-SIZE_ASSERT(fldBe32Then16_tag, 8);
-OFFSET_ASSERT(fldBe32Then16_tag, value, 0);
-OFFSET_ASSERT(fldBe32Then16_tag, count, 4);
+    s32 value; ///< 0x0
+    s16 count; ///< 0x4
+    u8 pad_6[2]; ///< 0x6
+} fldBe32Then16;
+SIZE_ASSERT(fldBe32Then16, 8);
+OFFSET_ASSERT(fldBe32Then16, value, 0);
+OFFSET_ASSERT(fldBe32Then16, count, 4);
 
-struct fldBigRecord_tag
+/// Size 0x70.
+typedef struct fldBigRecord_tag
 {
-    s16 keyCode;
-    s16 keyMod;
-    s16 timeStart;
-    s16 timeEnd;
-    s16 rowBase;
-    s16 rowLen;
-    s16 colBase;
-    s16 colLen;
-    s16 zoneId;
-    s16 zoneFlags;
-    s16 zoneMask;
-    s16 zoneMode;
-    s16 stepX;
-    s16 stepY;
-    s16 stepZ;
-    s16 stepW;
-    s16 offX;
-    s16 offY;
-    s16 offZ;
-    s16 offW;
-    s16 scaleX;
-    s16 scaleY;
-    s16 scaleZ;
-    s16 scaleW;
-    s32 pathSeed;
-    s32 pathCount;
-    s32 bufLen;
-    s32 bufCap;
-    s32 dataTag;
-    s32 dataSize;
-    s32 dataHash;
-    s16 tagKind;
-    s16 tagFlags;
-    s16 tagNext;
-    s16 tagPrev;
-    s16 mapX;
-    s16 mapY;
-    s16 mapZ;
-    s16 mapW;
-    s16 cellX;
-    s16 cellY;
-    s16 cellZ;
-    s16 cellW;
-    s16 linkX;
-    s16 linkY;
-    s16 linkZ;
-    s16 linkW;
-    s32 endFlags;
-};
-SIZE_ASSERT(fldBigRecord_tag, 112);
-OFFSET_ASSERT(fldBigRecord_tag, keyCode, 0);
-OFFSET_ASSERT(fldBigRecord_tag, keyMod, 2);
-OFFSET_ASSERT(fldBigRecord_tag, timeStart, 4);
-OFFSET_ASSERT(fldBigRecord_tag, timeEnd, 6);
-OFFSET_ASSERT(fldBigRecord_tag, rowBase, 8);
-OFFSET_ASSERT(fldBigRecord_tag, rowLen, 10);
-OFFSET_ASSERT(fldBigRecord_tag, colBase, 12);
-OFFSET_ASSERT(fldBigRecord_tag, colLen, 14);
-OFFSET_ASSERT(fldBigRecord_tag, zoneId, 16);
-OFFSET_ASSERT(fldBigRecord_tag, zoneFlags, 18);
-OFFSET_ASSERT(fldBigRecord_tag, zoneMask, 20);
-OFFSET_ASSERT(fldBigRecord_tag, zoneMode, 22);
-OFFSET_ASSERT(fldBigRecord_tag, stepX, 24);
-OFFSET_ASSERT(fldBigRecord_tag, stepY, 26);
-OFFSET_ASSERT(fldBigRecord_tag, stepZ, 28);
-OFFSET_ASSERT(fldBigRecord_tag, stepW, 30);
-OFFSET_ASSERT(fldBigRecord_tag, offX, 32);
-OFFSET_ASSERT(fldBigRecord_tag, offY, 34);
-OFFSET_ASSERT(fldBigRecord_tag, offZ, 36);
-OFFSET_ASSERT(fldBigRecord_tag, offW, 38);
-OFFSET_ASSERT(fldBigRecord_tag, scaleX, 40);
-OFFSET_ASSERT(fldBigRecord_tag, scaleY, 42);
-OFFSET_ASSERT(fldBigRecord_tag, scaleZ, 44);
-OFFSET_ASSERT(fldBigRecord_tag, scaleW, 46);
-OFFSET_ASSERT(fldBigRecord_tag, pathSeed, 48);
-OFFSET_ASSERT(fldBigRecord_tag, pathCount, 52);
-OFFSET_ASSERT(fldBigRecord_tag, bufLen, 56);
-OFFSET_ASSERT(fldBigRecord_tag, bufCap, 60);
-OFFSET_ASSERT(fldBigRecord_tag, dataTag, 64);
-OFFSET_ASSERT(fldBigRecord_tag, dataSize, 68);
-OFFSET_ASSERT(fldBigRecord_tag, dataHash, 72);
-OFFSET_ASSERT(fldBigRecord_tag, tagKind, 76);
-OFFSET_ASSERT(fldBigRecord_tag, tagFlags, 78);
-OFFSET_ASSERT(fldBigRecord_tag, tagNext, 80);
-OFFSET_ASSERT(fldBigRecord_tag, tagPrev, 82);
-OFFSET_ASSERT(fldBigRecord_tag, mapX, 84);
-OFFSET_ASSERT(fldBigRecord_tag, mapY, 86);
-OFFSET_ASSERT(fldBigRecord_tag, mapZ, 88);
-OFFSET_ASSERT(fldBigRecord_tag, mapW, 90);
-OFFSET_ASSERT(fldBigRecord_tag, cellX, 92);
-OFFSET_ASSERT(fldBigRecord_tag, cellY, 94);
-OFFSET_ASSERT(fldBigRecord_tag, cellZ, 96);
-OFFSET_ASSERT(fldBigRecord_tag, cellW, 98);
-OFFSET_ASSERT(fldBigRecord_tag, linkX, 100);
-OFFSET_ASSERT(fldBigRecord_tag, linkY, 102);
-OFFSET_ASSERT(fldBigRecord_tag, linkZ, 104);
-OFFSET_ASSERT(fldBigRecord_tag, linkW, 106);
-OFFSET_ASSERT(fldBigRecord_tag, endFlags, 108);
+    s16 keyCode; ///< 0x0
+    s16 keyMod; ///< 0x2
+    s16 timeStart; ///< 0x4
+    s16 timeEnd; ///< 0x6
+    s16 rowBase; ///< 0x8
+    s16 rowLen; ///< 0xA
+    s16 colBase; ///< 0xC
+    s16 colLen; ///< 0xE
+    s16 zoneId; ///< 0x10
+    s16 zoneFlags; ///< 0x12
+    s16 zoneMask; ///< 0x14
+    s16 zoneMode; ///< 0x16
+    s16 stepX; ///< 0x18
+    s16 stepY; ///< 0x1A
+    s16 stepZ; ///< 0x1C
+    s16 stepW; ///< 0x1E
+    s16 offX; ///< 0x20
+    s16 offY; ///< 0x22
+    s16 offZ; ///< 0x24
+    s16 offW; ///< 0x26
+    s16 scaleX; ///< 0x28
+    s16 scaleY; ///< 0x2A
+    s16 scaleZ; ///< 0x2C
+    s16 scaleW; ///< 0x2E
+    s32 pathSeed; ///< 0x30
+    s32 pathCount; ///< 0x34
+    s32 bufLen; ///< 0x38
+    s32 bufCap; ///< 0x3C
+    s32 dataTag; ///< 0x40
+    s32 dataSize; ///< 0x44
+    s32 dataHash; ///< 0x48
+    s16 tagKind; ///< 0x4C
+    s16 tagFlags; ///< 0x4E
+    s16 tagNext; ///< 0x50
+    s16 tagPrev; ///< 0x52
+    s16 mapX; ///< 0x54
+    s16 mapY; ///< 0x56
+    s16 mapZ; ///< 0x58
+    s16 mapW; ///< 0x5A
+    s16 cellX; ///< 0x5C
+    s16 cellY; ///< 0x5E
+    s16 cellZ; ///< 0x60
+    s16 cellW; ///< 0x62
+    s16 linkX; ///< 0x64
+    s16 linkY; ///< 0x66
+    s16 linkZ; ///< 0x68
+    s16 linkW; ///< 0x6A
+    s32 endFlags; ///< 0x6C
+} fldBigRecord;
+SIZE_ASSERT(fldBigRecord, 112);
+OFFSET_ASSERT(fldBigRecord, keyCode, 0);
+OFFSET_ASSERT(fldBigRecord, keyMod, 2);
+OFFSET_ASSERT(fldBigRecord, timeStart, 4);
+OFFSET_ASSERT(fldBigRecord, timeEnd, 6);
+OFFSET_ASSERT(fldBigRecord, rowBase, 8);
+OFFSET_ASSERT(fldBigRecord, rowLen, 10);
+OFFSET_ASSERT(fldBigRecord, colBase, 12);
+OFFSET_ASSERT(fldBigRecord, colLen, 14);
+OFFSET_ASSERT(fldBigRecord, zoneId, 16);
+OFFSET_ASSERT(fldBigRecord, zoneFlags, 18);
+OFFSET_ASSERT(fldBigRecord, zoneMask, 20);
+OFFSET_ASSERT(fldBigRecord, zoneMode, 22);
+OFFSET_ASSERT(fldBigRecord, stepX, 24);
+OFFSET_ASSERT(fldBigRecord, stepY, 26);
+OFFSET_ASSERT(fldBigRecord, stepZ, 28);
+OFFSET_ASSERT(fldBigRecord, stepW, 30);
+OFFSET_ASSERT(fldBigRecord, offX, 32);
+OFFSET_ASSERT(fldBigRecord, offY, 34);
+OFFSET_ASSERT(fldBigRecord, offZ, 36);
+OFFSET_ASSERT(fldBigRecord, offW, 38);
+OFFSET_ASSERT(fldBigRecord, scaleX, 40);
+OFFSET_ASSERT(fldBigRecord, scaleY, 42);
+OFFSET_ASSERT(fldBigRecord, scaleZ, 44);
+OFFSET_ASSERT(fldBigRecord, scaleW, 46);
+OFFSET_ASSERT(fldBigRecord, pathSeed, 48);
+OFFSET_ASSERT(fldBigRecord, pathCount, 52);
+OFFSET_ASSERT(fldBigRecord, bufLen, 56);
+OFFSET_ASSERT(fldBigRecord, bufCap, 60);
+OFFSET_ASSERT(fldBigRecord, dataTag, 64);
+OFFSET_ASSERT(fldBigRecord, dataSize, 68);
+OFFSET_ASSERT(fldBigRecord, dataHash, 72);
+OFFSET_ASSERT(fldBigRecord, tagKind, 76);
+OFFSET_ASSERT(fldBigRecord, tagFlags, 78);
+OFFSET_ASSERT(fldBigRecord, tagNext, 80);
+OFFSET_ASSERT(fldBigRecord, tagPrev, 82);
+OFFSET_ASSERT(fldBigRecord, mapX, 84);
+OFFSET_ASSERT(fldBigRecord, mapY, 86);
+OFFSET_ASSERT(fldBigRecord, mapZ, 88);
+OFFSET_ASSERT(fldBigRecord, mapW, 90);
+OFFSET_ASSERT(fldBigRecord, cellX, 92);
+OFFSET_ASSERT(fldBigRecord, cellY, 94);
+OFFSET_ASSERT(fldBigRecord, cellZ, 96);
+OFFSET_ASSERT(fldBigRecord, cellW, 98);
+OFFSET_ASSERT(fldBigRecord, linkX, 100);
+OFFSET_ASSERT(fldBigRecord, linkY, 102);
+OFFSET_ASSERT(fldBigRecord, linkZ, 104);
+OFFSET_ASSERT(fldBigRecord, linkW, 106);
+OFFSET_ASSERT(fldBigRecord, endFlags, 108);
 
-struct fldEntryHeader_tag
+/// Size 0x64.
+typedef struct fldEntryHeader_tag
 {
-    s16 kind;
-    s16 flags;
-    s16 count;
-    u8 unk6[14];
-    s32 dataOffset;
-    s32 dataSize;
-    s16 typeId;
-    s16 subType;
-    s16 listNum;
-    s16 listIndex;
-    s32 attrs;
-    s32 timeStart;
-    s32 timeEnd;
-    s32 scaleX;
-    s32 scaleY;
-    s32 posZ;
-    s32 angle;
-    s32 colorR;
-    s32 colorG;
-    s32 colorB;
-    s32 colorA;
-    s32 xOffset;
-    s32 yOffset;
-    s32 zOffset;
-    s32 delay;
-    s32 duration;
-};
-SIZE_ASSERT(fldEntryHeader_tag, 100);
-OFFSET_ASSERT(fldEntryHeader_tag, kind, 0);
-OFFSET_ASSERT(fldEntryHeader_tag, flags, 2);
-OFFSET_ASSERT(fldEntryHeader_tag, count, 4);
-OFFSET_ASSERT(fldEntryHeader_tag, unk6, 6);
-OFFSET_ASSERT(fldEntryHeader_tag, dataOffset, 20);
-OFFSET_ASSERT(fldEntryHeader_tag, dataSize, 24);
-OFFSET_ASSERT(fldEntryHeader_tag, typeId, 28);
-OFFSET_ASSERT(fldEntryHeader_tag, subType, 30);
-OFFSET_ASSERT(fldEntryHeader_tag, listNum, 32);
-OFFSET_ASSERT(fldEntryHeader_tag, listIndex, 34);
-OFFSET_ASSERT(fldEntryHeader_tag, attrs, 36);
-OFFSET_ASSERT(fldEntryHeader_tag, timeStart, 40);
-OFFSET_ASSERT(fldEntryHeader_tag, timeEnd, 44);
-OFFSET_ASSERT(fldEntryHeader_tag, scaleX, 48);
-OFFSET_ASSERT(fldEntryHeader_tag, scaleY, 52);
-OFFSET_ASSERT(fldEntryHeader_tag, posZ, 56);
-OFFSET_ASSERT(fldEntryHeader_tag, angle, 60);
-OFFSET_ASSERT(fldEntryHeader_tag, colorR, 64);
-OFFSET_ASSERT(fldEntryHeader_tag, colorG, 68);
-OFFSET_ASSERT(fldEntryHeader_tag, colorB, 72);
-OFFSET_ASSERT(fldEntryHeader_tag, colorA, 76);
-OFFSET_ASSERT(fldEntryHeader_tag, xOffset, 80);
-OFFSET_ASSERT(fldEntryHeader_tag, yOffset, 84);
-OFFSET_ASSERT(fldEntryHeader_tag, zOffset, 88);
-OFFSET_ASSERT(fldEntryHeader_tag, delay, 92);
-OFFSET_ASSERT(fldEntryHeader_tag, duration, 96);
+    s16 kind; ///< 0x0
+    s16 flags; ///< 0x2
+    s16 count; ///< 0x4
+    u8 unk6[14]; ///< 0x6
+    s32 dataOffset; ///< 0x14
+    s32 dataSize; ///< 0x18
+    s16 typeId; ///< 0x1C
+    s16 subType; ///< 0x1E
+    s16 listNum; ///< 0x20
+    s16 listIndex; ///< 0x22
+    s32 attrs; ///< 0x24
+    s32 timeStart; ///< 0x28
+    s32 timeEnd; ///< 0x2C
+    s32 scaleX; ///< 0x30
+    s32 scaleY; ///< 0x34
+    s32 posZ; ///< 0x38
+    s32 angle; ///< 0x3C
+    s32 colorR; ///< 0x40
+    s32 colorG; ///< 0x44
+    s32 colorB; ///< 0x48
+    s32 colorA; ///< 0x4C
+    s32 xOffset; ///< 0x50
+    s32 yOffset; ///< 0x54
+    s32 zOffset; ///< 0x58
+    s32 delay; ///< 0x5C
+    s32 duration; ///< 0x60
+} fldEntryHeader;
+SIZE_ASSERT(fldEntryHeader, 100);
+OFFSET_ASSERT(fldEntryHeader, kind, 0);
+OFFSET_ASSERT(fldEntryHeader, flags, 2);
+OFFSET_ASSERT(fldEntryHeader, count, 4);
+OFFSET_ASSERT(fldEntryHeader, unk6, 6);
+OFFSET_ASSERT(fldEntryHeader, dataOffset, 20);
+OFFSET_ASSERT(fldEntryHeader, dataSize, 24);
+OFFSET_ASSERT(fldEntryHeader, typeId, 28);
+OFFSET_ASSERT(fldEntryHeader, subType, 30);
+OFFSET_ASSERT(fldEntryHeader, listNum, 32);
+OFFSET_ASSERT(fldEntryHeader, listIndex, 34);
+OFFSET_ASSERT(fldEntryHeader, attrs, 36);
+OFFSET_ASSERT(fldEntryHeader, timeStart, 40);
+OFFSET_ASSERT(fldEntryHeader, timeEnd, 44);
+OFFSET_ASSERT(fldEntryHeader, scaleX, 48);
+OFFSET_ASSERT(fldEntryHeader, scaleY, 52);
+OFFSET_ASSERT(fldEntryHeader, posZ, 56);
+OFFSET_ASSERT(fldEntryHeader, angle, 60);
+OFFSET_ASSERT(fldEntryHeader, colorR, 64);
+OFFSET_ASSERT(fldEntryHeader, colorG, 68);
+OFFSET_ASSERT(fldEntryHeader, colorB, 72);
+OFFSET_ASSERT(fldEntryHeader, colorA, 76);
+OFFSET_ASSERT(fldEntryHeader, xOffset, 80);
+OFFSET_ASSERT(fldEntryHeader, yOffset, 84);
+OFFSET_ASSERT(fldEntryHeader, zOffset, 88);
+OFFSET_ASSERT(fldEntryHeader, delay, 92);
+OFFSET_ASSERT(fldEntryHeader, duration, 96);
 
-struct fldHalfTable_tag
+/// Size 0x2C.
+typedef struct fldHalfTable_tag
 {
-    s16 entryA;
-    s16 entryB;
-    s16 entryC;
-    s16 entryD;
-    s16 entryE;
-    s16 entryF;
-    s16 entryG;
-    s16 entryH;
-    s16 entryI;
-    s16 entryJ;
-    s16 entryK;
-    s16 entryL;
-    s16 entryM;
-    s16 entryN;
-    s16 entryO;
-    s16 entryP;
-    s16 entryQ;
-    s16 entryR;
-    s16 entryS;
-    s16 entryT;
-    s16 entryU;
-    s16 entryV;
-};
-SIZE_ASSERT(fldHalfTable_tag, 44);
-OFFSET_ASSERT(fldHalfTable_tag, entryA, 0);
-OFFSET_ASSERT(fldHalfTable_tag, entryB, 2);
-OFFSET_ASSERT(fldHalfTable_tag, entryC, 4);
-OFFSET_ASSERT(fldHalfTable_tag, entryD, 6);
-OFFSET_ASSERT(fldHalfTable_tag, entryE, 8);
-OFFSET_ASSERT(fldHalfTable_tag, entryF, 10);
-OFFSET_ASSERT(fldHalfTable_tag, entryG, 12);
-OFFSET_ASSERT(fldHalfTable_tag, entryH, 14);
-OFFSET_ASSERT(fldHalfTable_tag, entryI, 16);
-OFFSET_ASSERT(fldHalfTable_tag, entryJ, 18);
-OFFSET_ASSERT(fldHalfTable_tag, entryK, 20);
-OFFSET_ASSERT(fldHalfTable_tag, entryL, 22);
-OFFSET_ASSERT(fldHalfTable_tag, entryM, 24);
-OFFSET_ASSERT(fldHalfTable_tag, entryN, 26);
-OFFSET_ASSERT(fldHalfTable_tag, entryO, 28);
-OFFSET_ASSERT(fldHalfTable_tag, entryP, 30);
-OFFSET_ASSERT(fldHalfTable_tag, entryQ, 32);
-OFFSET_ASSERT(fldHalfTable_tag, entryR, 34);
-OFFSET_ASSERT(fldHalfTable_tag, entryS, 36);
-OFFSET_ASSERT(fldHalfTable_tag, entryT, 38);
-OFFSET_ASSERT(fldHalfTable_tag, entryU, 40);
-OFFSET_ASSERT(fldHalfTable_tag, entryV, 42);
+    s16 entryA; ///< 0x0
+    s16 entryB; ///< 0x2
+    s16 entryC; ///< 0x4
+    s16 entryD; ///< 0x6
+    s16 entryE; ///< 0x8
+    s16 entryF; ///< 0xA
+    s16 entryG; ///< 0xC
+    s16 entryH; ///< 0xE
+    s16 entryI; ///< 0x10
+    s16 entryJ; ///< 0x12
+    s16 entryK; ///< 0x14
+    s16 entryL; ///< 0x16
+    s16 entryM; ///< 0x18
+    s16 entryN; ///< 0x1A
+    s16 entryO; ///< 0x1C
+    s16 entryP; ///< 0x1E
+    s16 entryQ; ///< 0x20
+    s16 entryR; ///< 0x22
+    s16 entryS; ///< 0x24
+    s16 entryT; ///< 0x26
+    s16 entryU; ///< 0x28
+    s16 entryV; ///< 0x2A
+} fldHalfTable;
+SIZE_ASSERT(fldHalfTable, 44);
+OFFSET_ASSERT(fldHalfTable, entryA, 0);
+OFFSET_ASSERT(fldHalfTable, entryB, 2);
+OFFSET_ASSERT(fldHalfTable, entryC, 4);
+OFFSET_ASSERT(fldHalfTable, entryD, 6);
+OFFSET_ASSERT(fldHalfTable, entryE, 8);
+OFFSET_ASSERT(fldHalfTable, entryF, 10);
+OFFSET_ASSERT(fldHalfTable, entryG, 12);
+OFFSET_ASSERT(fldHalfTable, entryH, 14);
+OFFSET_ASSERT(fldHalfTable, entryI, 16);
+OFFSET_ASSERT(fldHalfTable, entryJ, 18);
+OFFSET_ASSERT(fldHalfTable, entryK, 20);
+OFFSET_ASSERT(fldHalfTable, entryL, 22);
+OFFSET_ASSERT(fldHalfTable, entryM, 24);
+OFFSET_ASSERT(fldHalfTable, entryN, 26);
+OFFSET_ASSERT(fldHalfTable, entryO, 28);
+OFFSET_ASSERT(fldHalfTable, entryP, 30);
+OFFSET_ASSERT(fldHalfTable, entryQ, 32);
+OFFSET_ASSERT(fldHalfTable, entryR, 34);
+OFFSET_ASSERT(fldHalfTable, entryS, 36);
+OFFSET_ASSERT(fldHalfTable, entryT, 38);
+OFFSET_ASSERT(fldHalfTable, entryU, 40);
+OFFSET_ASSERT(fldHalfTable, entryV, 42);
 
-struct fldMixedRecord_tag
+/// Size 0x3C.
+typedef struct fldMixedRecord_tag
 {
-    s16 count;
-    s16 kind;
-    s16 flags;
-    u8 unk6[2];
-    s32 startTime;
-    s32 startValue;
-    s32 endTime;
-    s32 endValue;
-    s32 midTime;
-    s32 midValue;
-    s32 stepTime;
-    s32 stepValue;
-    s32 holdTime;
-    s32 holdValue;
-    s16 tailFlags;
-    u8 unk32[2];
-    s32 tailTime;
-    s32 tailValue;
-};
-SIZE_ASSERT(fldMixedRecord_tag, 60);
-OFFSET_ASSERT(fldMixedRecord_tag, count, 0);
-OFFSET_ASSERT(fldMixedRecord_tag, kind, 2);
-OFFSET_ASSERT(fldMixedRecord_tag, flags, 4);
-OFFSET_ASSERT(fldMixedRecord_tag, unk6, 6);
-OFFSET_ASSERT(fldMixedRecord_tag, startTime, 8);
-OFFSET_ASSERT(fldMixedRecord_tag, startValue, 12);
-OFFSET_ASSERT(fldMixedRecord_tag, endTime, 16);
-OFFSET_ASSERT(fldMixedRecord_tag, endValue, 20);
-OFFSET_ASSERT(fldMixedRecord_tag, midTime, 24);
-OFFSET_ASSERT(fldMixedRecord_tag, midValue, 28);
-OFFSET_ASSERT(fldMixedRecord_tag, stepTime, 32);
-OFFSET_ASSERT(fldMixedRecord_tag, stepValue, 36);
-OFFSET_ASSERT(fldMixedRecord_tag, holdTime, 40);
-OFFSET_ASSERT(fldMixedRecord_tag, holdValue, 44);
-OFFSET_ASSERT(fldMixedRecord_tag, tailFlags, 48);
-OFFSET_ASSERT(fldMixedRecord_tag, unk32, 50);
-OFFSET_ASSERT(fldMixedRecord_tag, tailTime, 52);
-OFFSET_ASSERT(fldMixedRecord_tag, tailValue, 56);
+    s16 count; ///< 0x0
+    s16 kind; ///< 0x2
+    s16 flags; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s32 startTime; ///< 0x8
+    s32 startValue; ///< 0xC
+    s32 endTime; ///< 0x10
+    s32 endValue; ///< 0x14
+    s32 midTime; ///< 0x18
+    s32 midValue; ///< 0x1C
+    s32 stepTime; ///< 0x20
+    s32 stepValue; ///< 0x24
+    s32 holdTime; ///< 0x28
+    s32 holdValue; ///< 0x2C
+    s16 tailFlags; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    s32 tailTime; ///< 0x34
+    s32 tailValue; ///< 0x38
+} fldMixedRecord;
+SIZE_ASSERT(fldMixedRecord, 60);
+OFFSET_ASSERT(fldMixedRecord, count, 0);
+OFFSET_ASSERT(fldMixedRecord, kind, 2);
+OFFSET_ASSERT(fldMixedRecord, flags, 4);
+OFFSET_ASSERT(fldMixedRecord, unk6, 6);
+OFFSET_ASSERT(fldMixedRecord, startTime, 8);
+OFFSET_ASSERT(fldMixedRecord, startValue, 12);
+OFFSET_ASSERT(fldMixedRecord, endTime, 16);
+OFFSET_ASSERT(fldMixedRecord, endValue, 20);
+OFFSET_ASSERT(fldMixedRecord, midTime, 24);
+OFFSET_ASSERT(fldMixedRecord, midValue, 28);
+OFFSET_ASSERT(fldMixedRecord, stepTime, 32);
+OFFSET_ASSERT(fldMixedRecord, stepValue, 36);
+OFFSET_ASSERT(fldMixedRecord, holdTime, 40);
+OFFSET_ASSERT(fldMixedRecord, holdValue, 44);
+OFFSET_ASSERT(fldMixedRecord, tailFlags, 48);
+OFFSET_ASSERT(fldMixedRecord, unk32, 50);
+OFFSET_ASSERT(fldMixedRecord, tailTime, 52);
+OFFSET_ASSERT(fldMixedRecord, tailValue, 56);
 
-struct fldShortVector_tag
+/// Size 0x6.
+typedef struct fldShortVector_tag
 {
-    s16 x;
-    s16 y;
-    s16 z;
-};
-SIZE_ASSERT(fldShortVector_tag, 6);
-OFFSET_ASSERT(fldShortVector_tag, x, 0);
-OFFSET_ASSERT(fldShortVector_tag, y, 2);
-OFFSET_ASSERT(fldShortVector_tag, z, 4);
+    s16 x; ///< 0x0
+    s16 y; ///< 0x2
+    s16 z; ///< 0x4
+} fldShortVector;
+SIZE_ASSERT(fldShortVector, 6);
+OFFSET_ASSERT(fldShortVector, x, 0);
+OFFSET_ASSERT(fldShortVector, y, 2);
+OFFSET_ASSERT(fldShortVector, z, 4);
 
-struct fldSwapHalfArray_tag
+/// Size 0xA.
+typedef struct fldSwapHalfArray_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s16 halfC;
-    s16 halfD;
-    s16 halfE;
-};
-SIZE_ASSERT(fldSwapHalfArray_tag, 10);
-OFFSET_ASSERT(fldSwapHalfArray_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapHalfArray_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapHalfArray_tag, halfC, 4);
-OFFSET_ASSERT(fldSwapHalfArray_tag, halfD, 6);
-OFFSET_ASSERT(fldSwapHalfArray_tag, halfE, 8);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s16 halfC; ///< 0x4
+    s16 halfD; ///< 0x6
+    s16 halfE; ///< 0x8
+} fldSwapHalfArray_t;
+SIZE_ASSERT(fldSwapHalfArray_t, 10);
+OFFSET_ASSERT(fldSwapHalfArray_t, halfA, 0);
+OFFSET_ASSERT(fldSwapHalfArray_t, halfB, 2);
+OFFSET_ASSERT(fldSwapHalfArray_t, halfC, 4);
+OFFSET_ASSERT(fldSwapHalfArray_t, halfD, 6);
+OFFSET_ASSERT(fldSwapHalfArray_t, halfE, 8);
 
-struct fldSwapHalfBlock_tag
+/// Size 0x10.
+typedef struct fldSwapHalfBlock_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s16 halfC;
-    s16 halfD;
-    s16 halfE;
-    s16 halfF;
-    s16 halfG;
-    s16 halfH;
-};
-SIZE_ASSERT(fldSwapHalfBlock_tag, 16);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfC, 4);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfD, 6);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfE, 8);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfF, 10);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfG, 12);
-OFFSET_ASSERT(fldSwapHalfBlock_tag, halfH, 14);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s16 halfC; ///< 0x4
+    s16 halfD; ///< 0x6
+    s16 halfE; ///< 0x8
+    s16 halfF; ///< 0xA
+    s16 halfG; ///< 0xC
+    s16 halfH; ///< 0xE
+} fldSwapHalfBlock_t;
+SIZE_ASSERT(fldSwapHalfBlock_t, 16);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfA, 0);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfB, 2);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfC, 4);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfD, 6);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfE, 8);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfF, 10);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfG, 12);
+OFFSET_ASSERT(fldSwapHalfBlock_t, halfH, 14);
 
-struct fldSwapHalfRecord_tag
+/// Size 0xC.
+typedef struct fldSwapHalfRecord_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s32 wordA;
-    s16 halfC;
-    u8 pad_a[2];
-};
-SIZE_ASSERT(fldSwapHalfRecord_tag, 12);
-OFFSET_ASSERT(fldSwapHalfRecord_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapHalfRecord_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapHalfRecord_tag, wordA, 4);
-OFFSET_ASSERT(fldSwapHalfRecord_tag, halfC, 8);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s32 wordA; ///< 0x4
+    s16 halfC; ///< 0x8
+    u8 pad_a[2]; ///< 0xA
+} fldSwapHalfRecord_t;
+SIZE_ASSERT(fldSwapHalfRecord_t, 12);
+OFFSET_ASSERT(fldSwapHalfRecord_t, halfA, 0);
+OFFSET_ASSERT(fldSwapHalfRecord_t, halfB, 2);
+OFFSET_ASSERT(fldSwapHalfRecord_t, wordA, 4);
+OFFSET_ASSERT(fldSwapHalfRecord_t, halfC, 8);
 
-struct fldSwapMixedRecord_tag
+/// Size 0x10.
+typedef struct fldSwapMixedRecord_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s16 halfC;
-    u8 unk6[2];
-    s32 wordA;
-    s32 wordB;
-};
-SIZE_ASSERT(fldSwapMixedRecord_tag, 16);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, halfC, 4);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, unk6, 6);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, wordA, 8);
-OFFSET_ASSERT(fldSwapMixedRecord_tag, wordB, 12);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s16 halfC; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s32 wordA; ///< 0x8
+    s32 wordB; ///< 0xC
+} fldSwapMixedRecord_t;
+SIZE_ASSERT(fldSwapMixedRecord_t, 16);
+OFFSET_ASSERT(fldSwapMixedRecord_t, halfA, 0);
+OFFSET_ASSERT(fldSwapMixedRecord_t, halfB, 2);
+OFFSET_ASSERT(fldSwapMixedRecord_t, halfC, 4);
+OFFSET_ASSERT(fldSwapMixedRecord_t, unk6, 6);
+OFFSET_ASSERT(fldSwapMixedRecord_t, wordA, 8);
+OFFSET_ASSERT(fldSwapMixedRecord_t, wordB, 12);
 
-struct fldSwapPairWord_tag
+/// Size 0x8.
+typedef struct fldSwapPairWord_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s32 wordA;
-};
-SIZE_ASSERT(fldSwapPairWord_tag, 8);
-OFFSET_ASSERT(fldSwapPairWord_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapPairWord_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapPairWord_tag, wordA, 4);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s32 wordA; ///< 0x4
+} fldSwapPairWord_t;
+SIZE_ASSERT(fldSwapPairWord_t, 8);
+OFFSET_ASSERT(fldSwapPairWord_t, halfA, 0);
+OFFSET_ASSERT(fldSwapPairWord_t, halfB, 2);
+OFFSET_ASSERT(fldSwapPairWord_t, wordA, 4);
 
-struct fldSwapShortRecord_tag
+/// Size 0xC.
+typedef struct fldSwapShortRecord_tag
 {
-    s16 halfA;
-    s16 halfB;
-    s32 wordA;
-    s32 wordB;
-};
-SIZE_ASSERT(fldSwapShortRecord_tag, 12);
-OFFSET_ASSERT(fldSwapShortRecord_tag, halfA, 0);
-OFFSET_ASSERT(fldSwapShortRecord_tag, halfB, 2);
-OFFSET_ASSERT(fldSwapShortRecord_tag, wordA, 4);
-OFFSET_ASSERT(fldSwapShortRecord_tag, wordB, 8);
+    s16 halfA; ///< 0x0
+    s16 halfB; ///< 0x2
+    s32 wordA; ///< 0x4
+    s32 wordB; ///< 0x8
+} fldSwapShortRecord_t;
+SIZE_ASSERT(fldSwapShortRecord_t, 12);
+OFFSET_ASSERT(fldSwapShortRecord_t, halfA, 0);
+OFFSET_ASSERT(fldSwapShortRecord_t, halfB, 2);
+OFFSET_ASSERT(fldSwapShortRecord_t, wordA, 4);
+OFFSET_ASSERT(fldSwapShortRecord_t, wordB, 8);
 
-struct fldSwapWordHalfRecord_tag
+/// Size 0x8.
+typedef struct fldSwapWordHalfRecord_tag
 {
-    s32 wordA;
-    s16 halfA;
-    s16 halfB;
-};
-SIZE_ASSERT(fldSwapWordHalfRecord_tag, 8);
-OFFSET_ASSERT(fldSwapWordHalfRecord_tag, wordA, 0);
-OFFSET_ASSERT(fldSwapWordHalfRecord_tag, halfA, 4);
-OFFSET_ASSERT(fldSwapWordHalfRecord_tag, halfB, 6);
+    s32 wordA; ///< 0x0
+    s16 halfA; ///< 0x4
+    s16 halfB; ///< 0x6
+} fldSwapWordHalfRecord_t;
+SIZE_ASSERT(fldSwapWordHalfRecord_t, 8);
+OFFSET_ASSERT(fldSwapWordHalfRecord_t, wordA, 0);
+OFFSET_ASSERT(fldSwapWordHalfRecord_t, halfA, 4);
+OFFSET_ASSERT(fldSwapWordHalfRecord_t, halfB, 6);
 
-struct fldSwapWordRecord_tag
+/// Size 0x10.
+typedef struct fldSwapWordRecord_tag
 {
-    u8 unk0[4];
-    s32 wordA;
-    s32 wordB;
-    s32 wordC;
-};
-SIZE_ASSERT(fldSwapWordRecord_tag, 16);
-OFFSET_ASSERT(fldSwapWordRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldSwapWordRecord_tag, wordA, 4);
-OFFSET_ASSERT(fldSwapWordRecord_tag, wordB, 8);
-OFFSET_ASSERT(fldSwapWordRecord_tag, wordC, 12);
+    u8 unk0[4]; ///< 0x0
+    s32 wordA; ///< 0x4
+    s32 wordB; ///< 0x8
+    s32 wordC; ///< 0xC
+} fldSwapWordRecord_t;
+SIZE_ASSERT(fldSwapWordRecord_t, 16);
+OFFSET_ASSERT(fldSwapWordRecord_t, unk0, 0);
+OFFSET_ASSERT(fldSwapWordRecord_t, wordA, 4);
+OFFSET_ASSERT(fldSwapWordRecord_t, wordB, 8);
+OFFSET_ASSERT(fldSwapWordRecord_t, wordC, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-fldBe16Short_tag *fldSwapBe16Short(fldBe16Short_tag *rec);
-fldBe16Long_tag *fldSwapBe16Long(fldBe16Long_tag *rec);
-u16 *fldSwapBe16Trio(fldShortVector_tag *a0);
-fldBe16Quad_tag *fldSwapBe16Quad(fldBe16Quad_tag *rec);
+fldBe16Short *fldSwapBe16Short(fldBe16Short *rec);
+fldBe16Long *fldSwapBe16Long(fldBe16Long *rec);
+u16 *fldSwapBe16Trio(fldShortVector *a0);
+fldBe16Quad *fldSwapBe16Quad(fldBe16Quad *rec);
 void fldNoopVoid(s64 a0);
 s64 fldSwapBe32Run(void *a1);
 s64 fldSwapBe16Array(void *a1);
 u16 *fldSwapBe16Ptr(u16 *value);
-u16 *fldSwapBe16Pair(fldMapPos_tag *a0);
-fldBe16Block_tag *fldSwapBe16Block(fldBe16Block_tag *rec);
-fldBe16Ten_tag *fldSwapBe16Ten(fldBe16Ten_tag *rec);
-fldBe16Quad_tag *fldSwapBe16Words(fldBe16Quad_tag *rec);
-u16 *fldSwapBe32Mixed(fldEnvHeader_tag *a0);
-fldBe16Large_tag *fldSwapBe16Large(fldBe16Large_tag *rec);
-fldBe16Medium_tag *fldSwapBe16Medium(fldBe16Medium_tag *rec);
+u16 *fldSwapBe16Pair(fldMapPos_t *a0);
+fldBe16Block *fldSwapBe16Block(fldBe16Block *rec);
+fldBe16Ten *fldSwapBe16Ten(fldBe16Ten *rec);
+fldBe16Quad *fldSwapBe16Words(fldBe16Quad *rec);
+u16 *fldSwapBe32Mixed(fldEnvHeader *a0);
+fldBe16Large *fldSwapBe16Large(fldBe16Large *rec);
+fldBe16Medium *fldSwapBe16Medium(fldBe16Medium *rec);
 u32 *fldSwapBe32Ptr(u32 *value);
 void fldNoopVoidAlt(s64 a0);
-fldBe16Six_tag *fldSwapBe16Six(fldBe16Six_tag *rec);
-s64 fldSwapBe32Then16(fldBe32Then16_tag *a0);
-fldBe16Sparse_tag *fldSwapBe16Sparse(fldBe16Sparse_tag *rec);
+fldBe16Six *fldSwapBe16Six(fldBe16Six *rec);
+s64 fldSwapBe32Then16(fldBe32Then16 *a0);
+fldBe16Sparse *fldSwapBe16Sparse(fldBe16Sparse *rec);
 void fldSwapNop(s64 a0);
-u32 *fldSwapWordRecord(fldSwapWordRecord_tag *a0);
-u16 *fldSwapHalfRecord(fldSwapHalfRecord_tag *a0);
-u16 *fldSwapHalfPair(fldMapPos_tag *a0);
+u32 *fldSwapWordRecord(fldSwapWordRecord_t *a0);
+u16 *fldSwapHalfRecord(fldSwapHalfRecord_t *a0);
+u16 *fldSwapHalfPair(fldMapPos_t *a0);
 void fldSwapSkip(s64 a0);
 u16 *fldSwapHalfword(u16 *result);
-u16 *fldSwapMixedRecord(fldSwapMixedRecord_tag *a0);
-u16 *fldSwapShortRecord(fldSwapShortRecord_tag *a0);
-u16 *fldSwapShortRecordCopy(fldSwapShortRecord_tag *a0);
+u16 *fldSwapMixedRecord(fldSwapMixedRecord_t *a0);
+u16 *fldSwapShortRecord(fldSwapShortRecord_t *a0);
+u16 *fldSwapShortRecordCopy(fldSwapShortRecord_t *a0);
 void fldSwapVoidSkip(s64 a0);
 s64 fldSwapHalfTable(void *a1);
-u16 *fldSwapPairWord(fldSwapPairWord_tag *a0);
+u16 *fldSwapPairWord(fldSwapPairWord_t *a0);
 void fldSwapStub(s64 a0);
-u16 *fldSwapHalfArray(fldSwapHalfArray_tag *a0);
+u16 *fldSwapHalfArray(fldSwapHalfArray_t *a0);
 void fldSwapStubAlt(s64 a0);
-u16 *fldSwapHalfBlock(fldSwapHalfBlock_tag *a0);
-s64 fldSwapWordHalfRecord(fldSwapWordHalfRecord_tag *a0);
-u16 *fldSwapLeadRecord(fldSwapLeadRecord_tag *a0);
-u16 *fldSwapHalfWordPair(fldMapPos_tag *a0);
+u16 *fldSwapHalfBlock(fldSwapHalfBlock_t *a0);
+s64 fldSwapWordHalfRecord(fldSwapWordHalfRecord_t *a0);
+u16 *fldSwapLeadRecord(fldSwapLeadRecord_t *a0);
+u16 *fldSwapHalfWordPair(fldMapPos_t *a0);
 void fldSwapNopTail(s64 a0);
 s64 fldRecordsEndianSwap(s64 a1);
-fldEntryHeader_tag *fldEntryHeaderEndianSwap(fldEntryHeader_tag *a1);
+fldEntryHeader *fldEntryHeaderEndianSwap(fldEntryHeader *a1);
 u32 *fldWordEndianSwap_0(u32 *result);
-u16 *fldPairEndianSwap(fldMapPos_tag *a0);
-u16 *fldHalfTableEndianSwap(fldHalfTable_tag *a0);
-u16 *fldMixedRecordEndianSwap(fldMixedRecord_tag *a0);
-u16 *fldMiniRecordEndianSwap(fldSwapPairWord_tag *a0);
-u16 *fldTripleEndianSwap(fldShortVector_tag *a0);
-u16 *fldBigRecordEndianSwap(fldBigRecord_tag *a0);
+u16 *fldPairEndianSwap(fldMapPos_t *a0);
+u16 *fldHalfTableEndianSwap(fldHalfTable *a0);
+u16 *fldMixedRecordEndianSwap(fldMixedRecord *a0);
+u16 *fldMiniRecordEndianSwap(fldSwapPairWord_t *a0);
+u16 *fldTripleEndianSwap(fldShortVector *a0);
+u16 *fldBigRecordEndianSwap(fldBigRecord *a0);
 u32 *fldLongEndianSwap(u32 *result);
 u32 *fldIntEndianSwap(u32 *result);
 s64 fldReturnZero(void);

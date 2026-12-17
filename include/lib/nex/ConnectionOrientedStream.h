@@ -4,72 +4,76 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Stream
+/// Size 0x10.
+class Stream
 {
+public:
     enum Type : u32
     {
     };
-    typedef Type nn_nex_Stream_Type;
-    s64 m_unk0;
-    s32 m_unk8;
-    u8 m_unkc[4];
+    s64 m_pVtable; ///< 0x0
+    s32 m_streamId; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+
+    Stream(nn::nex::Stream::Type a0);
     ~Stream();
-    s64 IsDuplicateReorderingPacket(nn_nex_Packet*a0);
-    Stream(nn_nex_Stream_Type a0);
+    s64 IsDuplicateReorderingPacket(nn::nex::Packet *a0);
 };
 } }
-typedef nn::nex::Stream::Type nn_nex_Stream_Type;
-SIZE_ASSERT(nn_nex_Stream, 16);
-OFFSET_ASSERT(nn_nex_Stream, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_Stream, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_Stream, m_unkc, 12);
+SIZE_ASSERT(nn::nex::Stream, 16);
+OFFSET_ASSERT(nn::nex::Stream, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::Stream, m_streamId, 8);
+OFFSET_ASSERT(nn::nex::Stream, m_unkc, 12);
 
 namespace nn { namespace nex { 
-struct ConnectionOrientedStream
+/// Size 0x40.
+class ConnectionOrientedStream
 {
-    s64 m_unk0;
-    s32 m_unk8;
-    u8 m_unkc[4];
-    s64 m_unk10;
-    s64 m_unk18;
-    u8 m_unk20;
-    u8 m_unk21[7];
-    s64 m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
+public:
+    s64 m_pVtable; ///< 0x0
+    s32 m_type; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    s64 m_pManager; ///< 0x10
+    s64 m_pOwner; ///< 0x18
+    u8 m_isOpen; ///< 0x20
+    u8 m_unk21[7]; ///< 0x21
+    s64 m_pNext; ///< 0x28
+    s64 m_pPrev; ///< 0x30
+    s64 m_pBuffer; ///< 0x38
+
+    ConnectionOrientedStream(nn::nex::Stream::Type a0, nn::nex::RootTransport *a1);
     ~ConnectionOrientedStream();
-    s64 StartListen(unsigned char a0, unsigned char*a1);
+    nn::nex::qResult Initialize();
+    nn::nex::qResult Teardown();
+    s64 StartListen(unsigned char a0, unsigned char *a1);
     s64 StopListen();
-    s64 OpenEndPoint(nn_nex_EndPoint*a0);
+    s64 AddPIDEndPointAssociation(unsigned long a0, nn::nex::EndPoint *a1);
+    s64 RemovePIDEndPointAssociation(unsigned long a0, nn::nex::EndPoint *a1);
     s64 FindEndPointByPID(unsigned long a0);
-    s64 GetEndPointNumber();
+    s64 AddCIDEndPointAssociation(unsigned int a0, nn::nex::EndPoint *a1);
+    s64 RemoveCIDEndPointAssociation(unsigned int a0, nn::nex::EndPoint *a1);
     s64 FindEndPointByCID(unsigned int a0);
     ReturnBuffer24 GetAllConnectionIDs() const;
+    s64 GetEndPointNumber();
     s64 LockEndPointMap();
     s64 UnlockEndPointMap();
-    nn_nex_qResult Initialize();
-    nn_nex_qResult Teardown();
-    nn_nex_qResult RegisterEventHandler(nn_nex_TransportEventHandler*a0);
-    nn_nex_qResult SendBroadcast(nn_nex_StationURL*a0, nn_nex_Buffer*a1);
-    nn_nex_qResult Send(nn_nex_StationURL*a0, nn_nex_Buffer*a1);
-    nn_nex_qResult AddEndPointToGroup(nn_nex_EndPoint*a0, nn_nex_EndPointGroup*a1);
-    nn_nex_qResult RemoveEndPointFromGroup(nn_nex_EndPoint*a0, nn_nex_EndPointGroup*a1);
     s64 Trace(unsigned long a0);
-    s64 AddPIDEndPointAssociation(unsigned long a0, nn_nex_EndPoint*a1);
-    s64 RemovePIDEndPointAssociation(unsigned long a0, nn_nex_EndPoint*a1);
-    s64 AddCIDEndPointAssociation(unsigned int a0, nn_nex_EndPoint*a1);
-    s64 RemoveCIDEndPointAssociation(unsigned int a0, nn_nex_EndPoint*a1);
-    ConnectionOrientedStream(nn_nex_Stream_Type a0, nn_nex_RootTransport*a1);
+    nn::nex::qResult RegisterEventHandler(nn::nex::TransportEventHandler *a0);
+    s64 OpenEndPoint(nn::nex::EndPoint *a0);
+    nn::nex::qResult SendBroadcast(nn::nex::StationURL *a0, nn::nex::Buffer *a1);
+    nn::nex::qResult Send(nn::nex::StationURL *a0, nn::nex::Buffer *a1);
+    nn::nex::qResult AddEndPointToGroup(nn::nex::EndPoint *a0, nn::nex::EndPointGroup *a1);
+    nn::nex::qResult RemoveEndPointFromGroup(nn::nex::EndPoint *a0, nn::nex::EndPointGroup *a1);
 };
 } }
-SIZE_ASSERT(nn_nex_ConnectionOrientedStream, 64);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk21, 33);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_ConnectionOrientedStream, m_unk38, 56);
+SIZE_ASSERT(nn::nex::ConnectionOrientedStream, 64);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_type, 8);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_unkc, 12);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pManager, 16);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pOwner, 24);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_isOpen, 32);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_unk21, 33);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pNext, 40);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pPrev, 48);
+OFFSET_ASSERT(nn::nex::ConnectionOrientedStream, m_pBuffer, 56);

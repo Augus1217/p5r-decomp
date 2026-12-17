@@ -15,7 +15,7 @@ INCLUDE_ASM(criAtomExPlaybackInfo_Stop); // void criAtomExPlaybackInfo_Stop(__in
 INCLUDE_ASM(criAtomExPlaybackInfo_SetGroingToStopFlag); // void criAtomExPlaybackInfo_SetGroingToStopFlag(CriAtomExPlaybackInfoTag *)
 INCLUDE_ASM(criAtomExPlaybackInfo_StopWithoutReleaseTime); // void criAtomExPlaybackInfo_StopWithoutReleaseTime(__int64, unsigned int)
 INCLUDE_ASM(criAtomExPlaybackInfo_Mute); // void criAtomExPlaybackInfo_Mute(CriAtomExPlaybackInfoTag *, void *, int)
-INCLUDE_ASM(criAtomExPlaybackInfo_UpdateBeatSync); // _DWORD *criAtomExPlaybackInfo_UpdateBeatSync(__int64, _DWORD *, int, long double, long double, long double)
+INCLUDE_ASM(criAtomExPlaybackInfo_UpdateBeatSync); // _DWORD *criAtomExPlaybackInfo_UpdateBeatSync(__int64, _DWORD *, int)
 INCLUDE_ASM(criAtomExPlaybackInfo_UpdateInfo); // int criAtomExPlaybackInfo_UpdateInfo(CriAtomExPlaybackInfoTag *)
 INCLUDE_ASM(criAtomExPlaybackInfo_ApplyPlayerParameters); // __int64 criAtomExPlaybackInfo_ApplyPlayerParameters(unsigned __int64, __int64)
 INCLUDE_ASM(criAtomExPlaybackInfo_Pause); // void criAtomExPlaybackInfo_Pause(CriAtomExPlaybackInfoTag *, int)

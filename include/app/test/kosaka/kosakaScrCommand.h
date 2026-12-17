@@ -3,163 +3,142 @@
 #include "types.h"
 #include "forward.h"
 
-struct effPcStatusUpParam_tag
+/// Size 0x28.
+typedef struct effPcStatusUpParam_tag
 {
-    s64 statusId;
-    s64 statusFlags;
-    s64 statusLv;
-    s64 statusBase;
-    s64 statusExtra;
-};
-SIZE_ASSERT(effPcStatusUpParam_tag, 40);
-OFFSET_ASSERT(effPcStatusUpParam_tag, statusId, 0);
-OFFSET_ASSERT(effPcStatusUpParam_tag, statusFlags, 8);
-OFFSET_ASSERT(effPcStatusUpParam_tag, statusLv, 16);
-OFFSET_ASSERT(effPcStatusUpParam_tag, statusBase, 24);
-OFFSET_ASSERT(effPcStatusUpParam_tag, statusExtra, 32);
+    s64 statusId; ///< 0x0
+    s64 statusFlags; ///< 0x8
+    s64 statusLv; ///< 0x10
+    s64 statusBase; ///< 0x18
+    s64 statusExtra; ///< 0x20
+} effPcStatusUpParam;
+SIZE_ASSERT(effPcStatusUpParam, 40);
+OFFSET_ASSERT(effPcStatusUpParam, statusId, 0);
+OFFSET_ASSERT(effPcStatusUpParam, statusFlags, 8);
+OFFSET_ASSERT(effPcStatusUpParam, statusLv, 16);
+OFFSET_ASSERT(effPcStatusUpParam, statusBase, 24);
+OFFSET_ASSERT(effPcStatusUpParam, statusExtra, 32);
 
 #ifdef __cplusplus
-struct gameMouseWorkAllocator_tag
+/// Size 0x8.
+class gameMouseWorkAllocator_tag
 {
+public:
     virtual ~gameMouseWorkAllocator_tag();
 };
-#else
-struct gameMouseWorkAllocator_tag
-{
-    gameMouseWorkAllocator_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(gameMouseWorkAllocator, 8);
 #endif
-SIZE_ASSERT(gameMouseWorkAllocator_tag, 8);
-
-struct gameMouseWorkAllocator_tag_vtbl
-{
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(gameMouseWorkAllocator_tag *, s64, s64);
-};
-SIZE_ASSERT(gameMouseWorkAllocator_tag_vtbl, 24);
-OFFSET_ASSERT(gameMouseWorkAllocator_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(gameMouseWorkAllocator_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(gameMouseWorkAllocator_tag_vtbl, vf2, 16);
 
 #ifdef __cplusplus
-struct gameMouseWorkEffect
+/// Size 0x8.
+class gameMouseWorkEffect
 {
+public:
     virtual ~gameMouseWorkEffect();
-    gameMouseWorkEffect(gameMouseWorkAllocator_tag*a0);
+    gameMouseWorkEffect(gameMouseWorkAllocator *a0);
 };
-#else
-struct gameMouseWorkEffect
-{
-    gameMouseWorkEffect_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameMouseWorkEffect, 8);
+#endif
 
-struct gameMouseWorkEffect_vtbl
+/// Size 0x28.
+typedef struct kosakaTexDispDrawCtx_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(gameMouseWorkEffect_vtbl, 16);
-OFFSET_ASSERT(gameMouseWorkEffect_vtbl, dtor, 0);
-OFFSET_ASSERT(gameMouseWorkEffect_vtbl, dtor_del, 8);
+    u8 unk0[24]; ///< 0x0
+    u8 drawFlag; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+    kosakaTexDispTexRef *pTexRef; ///< 0x20
+} kosakaTexDispDrawCtx;
+SIZE_ASSERT(kosakaTexDispDrawCtx, 40);
+OFFSET_ASSERT(kosakaTexDispDrawCtx, unk0, 0);
+OFFSET_ASSERT(kosakaTexDispDrawCtx, drawFlag, 24);
+OFFSET_ASSERT(kosakaTexDispDrawCtx, unk19, 25);
+OFFSET_ASSERT(kosakaTexDispDrawCtx, pTexRef, 32);
 
-struct kosakaTexDispDrawCtx_tag
+/// Size 0x10.
+typedef struct kosakaTexDispTexRef_tag
 {
-    u8 unk0[24];
-    u8 drawFlag;
-    u8 unk19[7];
-    kosakaTexDispTexRef_tag *pTexRef;
-};
-SIZE_ASSERT(kosakaTexDispDrawCtx_tag, 40);
-OFFSET_ASSERT(kosakaTexDispDrawCtx_tag, unk0, 0);
-OFFSET_ASSERT(kosakaTexDispDrawCtx_tag, drawFlag, 24);
-OFFSET_ASSERT(kosakaTexDispDrawCtx_tag, unk19, 25);
-OFFSET_ASSERT(kosakaTexDispDrawCtx_tag, pTexRef, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} kosakaTexDispTexRef;
+SIZE_ASSERT(kosakaTexDispTexRef, 16);
+OFFSET_ASSERT(kosakaTexDispTexRef, unk0, 0);
+OFFSET_ASSERT(kosakaTexDispTexRef, pTexture, 8);
 
-struct kosakaTexDispTexRef_tag
+/// Size 0x50.
+typedef struct kosakaTexRemoveCtx_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(kosakaTexDispTexRef_tag, 16);
-OFFSET_ASSERT(kosakaTexDispTexRef_tag, unk0, 0);
-OFFSET_ASSERT(kosakaTexDispTexRef_tag, pTexture, 8);
+    u8 unk0[72]; ///< 0x0
+    s64 pTextures; ///< 0x48
+} kosakaTexRemoveCtx;
+SIZE_ASSERT(kosakaTexRemoveCtx, 80);
+OFFSET_ASSERT(kosakaTexRemoveCtx, unk0, 0);
+OFFSET_ASSERT(kosakaTexRemoveCtx, pTextures, 72);
 
-struct kosakaTexRemoveCtx_tag
+/// Size 0x40.
+typedef struct ktaiMenuTransform_tag
 {
-    u8 unk0[72];
-    s64 pTextures;
-};
-SIZE_ASSERT(kosakaTexRemoveCtx_tag, 80);
-OFFSET_ASSERT(kosakaTexRemoveCtx_tag, unk0, 0);
-OFFSET_ASSERT(kosakaTexRemoveCtx_tag, pTextures, 72);
-
-struct ktaiMenuTransform_tag
-{
-    s32 col0X;
-    s32 col0Y;
-    s32 col0Z;
-    s32 col0W;
-    s32 col1X;
-    s32 col1Y;
-    s32 col1Z;
-    s32 col1W;
-    s32 col2X;
-    s32 col2Y;
-    s32 col2Z;
-    s32 col2W;
-    s32 col3X;
-    s32 col3Y;
-    s32 col3Z;
-    s32 col3W;
-};
-SIZE_ASSERT(ktaiMenuTransform_tag, 64);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col0X, 0);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col0Y, 4);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col0Z, 8);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col0W, 12);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col1X, 16);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col1Y, 20);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col1Z, 24);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col1W, 28);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col2X, 32);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col2Y, 36);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col2Z, 40);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col2W, 44);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col3X, 48);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col3Y, 52);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col3Z, 56);
-OFFSET_ASSERT(ktaiMenuTransform_tag, col3W, 60);
+    s32 col0X; ///< 0x0
+    s32 col0Y; ///< 0x4
+    s32 col0Z; ///< 0x8
+    s32 col0W; ///< 0xC
+    s32 col1X; ///< 0x10
+    s32 col1Y; ///< 0x14
+    s32 col1Z; ///< 0x18
+    s32 col1W; ///< 0x1C
+    s32 col2X; ///< 0x20
+    s32 col2Y; ///< 0x24
+    s32 col2Z; ///< 0x28
+    s32 col2W; ///< 0x2C
+    s32 col3X; ///< 0x30
+    s32 col3Y; ///< 0x34
+    s32 col3Z; ///< 0x38
+    s32 col3W; ///< 0x3C
+} ktaiMenuTransform;
+SIZE_ASSERT(ktaiMenuTransform, 64);
+OFFSET_ASSERT(ktaiMenuTransform, col0X, 0);
+OFFSET_ASSERT(ktaiMenuTransform, col0Y, 4);
+OFFSET_ASSERT(ktaiMenuTransform, col0Z, 8);
+OFFSET_ASSERT(ktaiMenuTransform, col0W, 12);
+OFFSET_ASSERT(ktaiMenuTransform, col1X, 16);
+OFFSET_ASSERT(ktaiMenuTransform, col1Y, 20);
+OFFSET_ASSERT(ktaiMenuTransform, col1Z, 24);
+OFFSET_ASSERT(ktaiMenuTransform, col1W, 28);
+OFFSET_ASSERT(ktaiMenuTransform, col2X, 32);
+OFFSET_ASSERT(ktaiMenuTransform, col2Y, 36);
+OFFSET_ASSERT(ktaiMenuTransform, col2Z, 40);
+OFFSET_ASSERT(ktaiMenuTransform, col2W, 44);
+OFFSET_ASSERT(ktaiMenuTransform, col3X, 48);
+OFFSET_ASSERT(ktaiMenuTransform, col3Y, 52);
+OFFSET_ASSERT(ktaiMenuTransform, col3Z, 56);
+OFFSET_ASSERT(ktaiMenuTransform, col3W, 60);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *kosakaTextureDrawCreate(gfdTask_tag *pParent, s32 idx, s32 no);
-s64 texdispUpdate_0(gfdTask_tag *a0);
-s64 texdispShutdown(gfdTask_tag *a0);
+gfdTask *kosakaTextureDrawCreate(gfdTask *pParent, s32 idx, s32 no);
+s64 texdispUpdate_0(gfdTask *a0);
+s64 texdispShutdown(gfdTask *a0);
 char kosakaTextureDrawCheckReady(s32 idx);
 void kosakaTextureDrawStart(s32 idx, s32 fadeFrame);
 void kosakaTextureDrawEnd(s32 idx, s32 fadeFrame);
-void texdisp_primitiveDrawOT_callback_0(s64 a0, kosakaTexDispDrawCtx_tag *a1);
-s64 texRemover_0(kosakaTexRemoveCtx_tag *a0);
-s64 ktaiMenuTaskFreeWork(gfdTask_tag *a0);
-gfdTask_tag *ktaiMenuStart(gfdTask_tag *a0);
-s64 ktaiMenuTaskUpdate(gfdTask_tag *a0, f32 a1);
-s64 ktaiMenuTaskDestroy(gfdTask_tag *a0);
-bool ktaiMenuCheckOpened(gfdTask_tag *a1);
-s64 ktaiMenuSetVisible(gfdTask_tag *result, char a1);
-s64 ktaiMenuSetFade(gfdTask_tag *result, char a1);
-bool ktaiMenuCheckFadeDone(gfdTask_tag *a0);
-s64 ktaiMenuGetPad(gfdTask_tag *a1);
-s64 ktaiMenuCheckPadInput(gfdTask_tag *result);
-s64 ktaiMenuExit(gfdTask_tag *result);
-void ktaiMenuDrawQuad(gfdCamera_tag *a0, ktaiMenuTransform_tag *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-void ktaiMenuDrawSprite(gfdCamera_tag *a0, u32 a1, ktaiMenuTransform_tag *a2, sprWork_s *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-gfdTask_tag *effPcStatusUpStart(u64 a0, effPcStatusUpParam_tag *a1);
-s64 effPcStuUpProcUpdate(gfdTask_tag *a0);
-s64 effPcStuUpProcDestroy(gfdTask_tag *a0);
+void texdisp_primitiveDrawOT_callback_0(s64 a0, kosakaTexDispDrawCtx *a1);
+s64 texRemover_0(kosakaTexRemoveCtx *a0);
+s64 ktaiMenuTaskFreeWork(gfdTask *a0);
+gfdTask *ktaiMenuStart(gfdTask *a0);
+s64 ktaiMenuTaskUpdate(gfdTask *a0, f32 a1);
+s64 ktaiMenuTaskDestroy(gfdTask *a0);
+bool ktaiMenuCheckOpened(gfdTask *a1);
+s64 ktaiMenuSetVisible(gfdTask *result, char a1);
+s64 ktaiMenuSetFade(gfdTask *result, char a1);
+bool ktaiMenuCheckFadeDone(gfdTask *a0);
+s64 ktaiMenuGetPad(gfdTask *a1);
+s64 ktaiMenuCheckPadInput(gfdTask *result);
+s64 ktaiMenuExit(gfdTask *result);
+void ktaiMenuDrawQuad(gfdCamera *a0, ktaiMenuTransform *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
+void ktaiMenuDrawSprite(gfdCamera *a0, u32 a1, ktaiMenuTransform *a2, sprWork_s *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+gfdTask *effPcStatusUpStart(u64 a0, effPcStatusUpParam *a1);
+s64 effPcStuUpProcUpdate(gfdTask *a0);
+s64 effPcStuUpProcDestroy(gfdTask *a0);
 s64 effPcStuUpResetParam(void);
 #ifdef __cplusplus
 }

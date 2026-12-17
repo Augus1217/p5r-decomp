@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/resource/resrcWeapon.h"
 
-INCLUDE_ASM(resrcWeaponGetTable); // appResrcItemD_tag *resrcWeaponGetTable(__int64 a1, __int64 a2)
-INCLUDE_ASM(resrcWeaponGetGunTable); // appResrcItemC_tag *resrcWeaponGetGunTable(__int64 a1, __int64 a2)
+INCLUDE_ASM(resrcWeaponGetTable); // appResrcItemD *resrcWeaponGetTable(__int64 a1, __int64 a2)
+INCLUDE_ASM(resrcWeaponGetGunTable); // appResrcItemC *resrcWeaponGetGunTable(__int64 a1, __int64 a2)
 INCLUDE_ASM(resrcWeaponConvertSwordId); // unsigned __int16 resrcWeaponConvertSwordId(unsigned __int16 item_id)
 INCLUDE_ASM(resrcWeaponConvertGunId); // unsigned __int16 resrcWeaponConvertGunId(unsigned __int16 item_id)
 INCLUDE_ASM(resrcWeaponGetItemTypeLow); // __int64 resrcWeaponGetItemTypeLow(__int64 a1)

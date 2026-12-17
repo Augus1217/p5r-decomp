@@ -4,27 +4,31 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Condition
+/// Size 0x10.
+class Condition
 {
-    s64 m_unk0;
-    u8 m_unk8[4];
-    u8 m_unkc;
-    u8 m_unkd[3];
-    s64 WaitForEvent(nn_nex_NonReentrantableForcedCriticalSection*a0, unsigned int a1);
+public:
+    s64 m_pCondVar; ///< 0x0
+    u8 m_unk8[4]; ///< 0x8
+    u8 m_isSignaled; ///< 0xC
+    u8 m_unkd[3]; ///< 0xD
+
+    s64 WaitForEvent(nn::nex::NonReentrantableForcedCriticalSection *a0, unsigned int a1);
     u64 Notify();
     Condition(bool a0);
     ~Condition();
 };
 } }
-SIZE_ASSERT(nn_nex_Condition, 16);
-OFFSET_ASSERT(nn_nex_Condition, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_Condition, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_Condition, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_Condition, m_unkd, 13);
+SIZE_ASSERT(nn::nex::Condition, 16);
+OFFSET_ASSERT(nn::nex::Condition, m_pCondVar, 0);
+OFFSET_ASSERT(nn::nex::Condition, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Condition, m_isSignaled, 12);
+OFFSET_ASSERT(nn::nex::Condition, m_unkd, 13);
 
 namespace nn { namespace nex { 
-struct ForcedCriticalSection
+class ForcedCriticalSection
 {
+public:
     // layout unknown: no IDB struct
     s64 Enter();
     s64 Leave();
@@ -32,18 +36,19 @@ struct ForcedCriticalSection
 } }
 
 namespace nn { namespace nex { 
-struct RootObject
+/// Size 0x8.
+class RootObject
 {
+public:
     enum TargetPool : u32
     {
     };
-    typedef TargetPool nn_nex_RootObject_TargetPool;
-    u8 m_unk0;
-    u8 m_unk1[7];
+    u8 m_isValid; ///< 0x0
+    u8 m_unk1[7]; ///< 0x1
+
     ~RootObject();
 };
 } }
-typedef nn::nex::RootObject::TargetPool nn_nex_RootObject_TargetPool;
-SIZE_ASSERT(nn_nex_RootObject, 8);
-OFFSET_ASSERT(nn_nex_RootObject, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_RootObject, m_unk1, 1);
+SIZE_ASSERT(nn::nex::RootObject, 8);
+OFFSET_ASSERT(nn::nex::RootObject, m_isValid, 0);
+OFFSET_ASSERT(nn::nex::RootObject, m_unk1, 1);

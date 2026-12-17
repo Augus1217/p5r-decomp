@@ -4,12 +4,13 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct DnsClient
+class DnsClient
 {
+public:
     // layout unknown: no IDB struct
     DnsClient();
     ~DnsClient();
-    s64 Resolve(nn_nex_CallContext*a0, nn_nex_String const&a1, nn_nex_String*a2);
+    s64 Resolve(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::String *a2);
     s64 NormalizeAddress();
 };
 } }

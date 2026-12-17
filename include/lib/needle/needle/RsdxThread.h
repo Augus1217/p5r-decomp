@@ -4,56 +4,35 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct RsdxThread_fields
+/// Size 0x1E8.
+class RsdxThread
 {
-    u8 m_unk8[448];
-    s32 m_Status;
-    u8 m_unk1cc[28];
-};
-} }
-SIZE_ASSERT(hh_needle_RsdxThread_fields, 480);
-OFFSET_ASSERT(hh_needle_RsdxThread_fields, m_unk8, 0);
-OFFSET_ASSERT(hh_needle_RsdxThread_fields, m_Status, 448);
-OFFSET_ASSERT(hh_needle_RsdxThread_fields, m_unk1cc, 452);
+public:
+    u8 m_unk8[448]; ///< 0x8
+    s32 m_Status; ///< 0x1C8
+    u8 m_unk1cc[28]; ///< 0x1CC
 
-namespace hh { namespace needle { 
-struct RsdxThread
-{
-    hh_needle_RsdxThread_fields fields;
     virtual s64 IsReady();
     virtual s64 Terminate();
+    virtual s64 CallVirtualThenDestroy();
     virtual ~RsdxThread();
 };
 } }
-SIZE_ASSERT(hh_needle_RsdxThread, 488);
-OFFSET_ASSERT(hh_needle_RsdxThread, fields, 8);
+SIZE_ASSERT(hh::needle::RsdxThread, 488);
+OFFSET_ASSERT(hh::needle::RsdxThread, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::RsdxThread, m_Status, 456);
+OFFSET_ASSERT(hh::needle::RsdxThread, m_unk1cc, 460);
 
-namespace hh { namespace needle { 
-struct RsdxThread_vtbl
+/// Size 0x1D0.
+typedef struct nxOsThread_tag
 {
-    s64(*IsReady)(void);
-    s64(*Terminate)(void);
-    s64(*CallVirtualThenDestroy)(void);
-    void(*OsThreadDestroy)(void);
-    s64(*OsThreadDelete)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_RsdxThread_vtbl, 40);
-OFFSET_ASSERT(hh_needle_RsdxThread_vtbl, IsReady, 0);
-OFFSET_ASSERT(hh_needle_RsdxThread_vtbl, Terminate, 8);
-OFFSET_ASSERT(hh_needle_RsdxThread_vtbl, CallVirtualThenDestroy, 16);
-OFFSET_ASSERT(hh_needle_RsdxThread_vtbl, OsThreadDestroy, 24);
-OFFSET_ASSERT(hh_needle_RsdxThread_vtbl, OsThreadDelete, 32);
-
-struct nxOsThread_tag
-{
-    s64 pVtbl;
-    u8 pThread[448];
-    s32 state;
-    u8 unk1cc[4];
-};
-SIZE_ASSERT(nxOsThread_tag, 464);
-OFFSET_ASSERT(nxOsThread_tag, pVtbl, 0);
-OFFSET_ASSERT(nxOsThread_tag, pThread, 8);
-OFFSET_ASSERT(nxOsThread_tag, state, 456);
-OFFSET_ASSERT(nxOsThread_tag, unk1cc, 460);
+    s64 pVtbl; ///< 0x0
+    u8 pThread[448]; ///< 0x8
+    s32 state; ///< 0x1C8
+    u8 unk1cc[4]; ///< 0x1CC
+} nxOsThread;
+SIZE_ASSERT(nxOsThread, 464);
+OFFSET_ASSERT(nxOsThread, pVtbl, 0);
+OFFSET_ASSERT(nxOsThread, pThread, 8);
+OFFSET_ASSERT(nxOsThread, state, 456);
+OFFSET_ASSERT(nxOsThread, unk1cc, 460);

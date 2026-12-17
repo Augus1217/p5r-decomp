@@ -3,53 +3,58 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlUnitClearTaskParam_tag
+/// Size 0x278.
+typedef struct btlUnitClearTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlUnitClearTaskParam_tag, 632);
-OFFSET_ASSERT(btlUnitClearTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitClearTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlUnitClearTaskParam;
+SIZE_ASSERT(btlUnitClearTaskParam, 632);
+OFFSET_ASSERT(btlUnitClearTaskParam, unk0, 0);
+OFFSET_ASSERT(btlUnitClearTaskParam, flags, 624);
 
-struct btlUnitRebuildTaskParam_tag
+/// Size 0x278.
+typedef struct btlUnitRebuildTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlUnitRebuildTaskParam_tag, 632);
-OFFSET_ASSERT(btlUnitRebuildTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitRebuildTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlUnitRebuildTaskParam;
+SIZE_ASSERT(btlUnitRebuildTaskParam, 632);
+OFFSET_ASSERT(btlUnitRebuildTaskParam, unk0, 0);
+OFFSET_ASSERT(btlUnitRebuildTaskParam, flags, 624);
 
-struct btlUnitResetMarkedFirstTaskParam_tag
+/// Size 0x278.
+typedef struct btlUnitResetMarkedFirstTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlUnitResetMarkedFirstTaskParam_tag, 632);
-OFFSET_ASSERT(btlUnitResetMarkedFirstTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitResetMarkedFirstTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlUnitResetMarkedFirstTaskParam;
+SIZE_ASSERT(btlUnitResetMarkedFirstTaskParam, 632);
+OFFSET_ASSERT(btlUnitResetMarkedFirstTaskParam, unk0, 0);
+OFFSET_ASSERT(btlUnitResetMarkedFirstTaskParam, flags, 624);
 
-struct btlUnitResetMarkedSecondTaskParam_tag
+/// Size 0x278.
+typedef struct btlUnitResetMarkedSecondTaskParam_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlUnitResetMarkedSecondTaskParam_tag, 632);
-OFFSET_ASSERT(btlUnitResetMarkedSecondTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitResetMarkedSecondTaskParam_tag, flags, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlUnitResetMarkedSecondTaskParam;
+SIZE_ASSERT(btlUnitResetMarkedSecondTaskParam, 632);
+OFFSET_ASSERT(btlUnitResetMarkedSecondTaskParam, unk0, 0);
+OFFSET_ASSERT(btlUnitResetMarkedSecondTaskParam, flags, 624);
 
-struct btlUnitSpawner
+class btlUnitSpawner
 {
+public:
     // layout unknown: no IDB struct
-    s64 UnitClear(btlUnitClearArg_tag*a0);
-    s64 UnitRebuild(btlUnitRebuildArg_tag*a0);
-    s64 UnitResetMarkedA(btlUnitResetMarkedAArg_tag*a0);
-    s64 UnitResetMarkedB(btlUnitResetMarkedBArg_tag*a0);
+    s64 UnitClear(btlUnitClearArg *a0);
+    s64 UnitRebuild(btlUnitRebuildArg *a0);
+    s64 UnitResetMarkedA(btlUnitResetMarkedAArg *a0);
+    s64 UnitResetMarkedB(btlUnitResetMarkedBArg *a0);
     s64 UnitCreateLinked();
     s64 UnitCreateMarked();
     void UnitNoopFirst();

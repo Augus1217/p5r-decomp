@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *cmmFishingStart(gfdTask_tag *parent);
+gfdTask *cmmFishingStart(gfdTask *parent);
 #ifdef __cplusplus
 }
 #endif

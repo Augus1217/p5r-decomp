@@ -3,263 +3,296 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdDeviceDofSetParams_tag
+/// Size 0x18.
+typedef struct gfdDeviceDofSetParams_tag
 {
-    s32 nearStart;
-    s32 nearEnd;
-    s32 farStart;
-    s32 farEnd;
-    f32 scale;
-    s32 mode;
-};
-SIZE_ASSERT(gfdDeviceDofSetParams_tag, 24);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, nearStart, 0);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, nearEnd, 4);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, farStart, 8);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, farEnd, 12);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, scale, 16);
-OFFSET_ASSERT(gfdDeviceDofSetParams_tag, mode, 20);
+    s32 nearStart; ///< 0x0
+    s32 nearEnd; ///< 0x4
+    s32 farStart; ///< 0x8
+    s32 farEnd; ///< 0xC
+    f32 scale; ///< 0x10
+    s32 mode; ///< 0x14
+} gfdDeviceDofSetParams;
+SIZE_ASSERT(gfdDeviceDofSetParams, 24);
+OFFSET_ASSERT(gfdDeviceDofSetParams, nearStart, 0);
+OFFSET_ASSERT(gfdDeviceDofSetParams, nearEnd, 4);
+OFFSET_ASSERT(gfdDeviceDofSetParams, farStart, 8);
+OFFSET_ASSERT(gfdDeviceDofSetParams, farEnd, 12);
+OFFSET_ASSERT(gfdDeviceDofSetParams, scale, 16);
+OFFSET_ASSERT(gfdDeviceDofSetParams, mode, 20);
 
-struct gfdDeviceGaussKernel_tag
+/// Size 0xF0.
+typedef struct gfdDeviceGaussKernel_tag
 {
-    s64 srcHandle;
-    s64 dstHandle;
-    f32 tapX1;
-    f32 tapY1;
-    u8 unk18[8];
-    f32 tapX2;
-    f32 tapY2;
-    u8 unk28[8];
-    f32 tapX3;
-    f32 tapY3;
-    u8 unk38[8];
-    f32 tapX4;
-    f32 tapY4;
-    u8 unk48[8];
-    f32 tapX5;
-    f32 tapY5;
-    u8 unk58[8];
-    f32 tapX6;
-    f32 tapY6;
-    u8 unk68[8];
-    f32 tapX7;
-    f32 tapY7;
-    u8 unk78[8];
-    f32 negTapX1;
-    f32 negTapY1;
-    f32 negTapWeightA1;
-    f32 negTapWeightB1;
-    f32 negTapX2;
-    f32 negTapY2;
-    f32 negTapWeightA2;
-    f32 negTapWeightB2;
-    f32 negTapX3;
-    f32 negTapY3;
-    f32 negTapWeightA3;
-    f32 negTapWeightB3;
-    f32 negTapX4;
-    f32 negTapY4;
-    f32 negTapWeightA4;
-    f32 negTapWeightB4;
-    f32 negTapX5;
-    f32 negTapY5;
-    f32 negTapWeightA5;
-    f32 negTapWeightB5;
-    f32 negTapX6;
-    f32 negTapY6;
-    f32 negTapWeightA6;
-    f32 negTapWeightB6;
-    f32 negTapX7;
-    f32 negTapY7;
-    f32 negTapWeightA7;
-    f32 negTapWeightB7;
-};
-SIZE_ASSERT(gfdDeviceGaussKernel_tag, 240);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, srcHandle, 0);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, dstHandle, 8);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX1, 16);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY1, 20);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk18, 24);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX2, 32);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY2, 36);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk28, 40);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX3, 48);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY3, 52);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk38, 56);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX4, 64);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY4, 68);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk48, 72);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX5, 80);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY5, 84);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk58, 88);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX6, 96);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY6, 100);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk68, 104);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapX7, 112);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, tapY7, 116);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, unk78, 120);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX1, 128);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY1, 132);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA1, 136);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB1, 140);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX2, 144);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY2, 148);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA2, 152);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB2, 156);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX3, 160);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY3, 164);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA3, 168);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB3, 172);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX4, 176);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY4, 180);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA4, 184);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB4, 188);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX5, 192);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY5, 196);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA5, 200);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB5, 204);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX6, 208);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY6, 212);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA6, 216);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB6, 220);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapX7, 224);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapY7, 228);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightA7, 232);
-OFFSET_ASSERT(gfdDeviceGaussKernel_tag, negTapWeightB7, 236);
+    s64 srcHandle; ///< 0x0
+    s64 dstHandle; ///< 0x8
+    f32 tapX1; ///< 0x10
+    f32 tapY1; ///< 0x14
+    f32 tapBiasX1; ///< 0x18
+    f32 tapBiasY1; ///< 0x1C
+    f32 tapX2; ///< 0x20
+    f32 tapY2; ///< 0x24
+    f32 tapBiasX2; ///< 0x28
+    f32 tapBiasY2; ///< 0x2C
+    f32 tapX3; ///< 0x30
+    f32 tapY3; ///< 0x34
+    f32 tapBiasX3; ///< 0x38
+    f32 tapBiasY3; ///< 0x3C
+    f32 tapX4; ///< 0x40
+    f32 tapY4; ///< 0x44
+    f32 tapBiasX4; ///< 0x48
+    f32 tapBiasY4; ///< 0x4C
+    f32 tapX5; ///< 0x50
+    f32 tapY5; ///< 0x54
+    f32 tapBiasX5; ///< 0x58
+    f32 tapBiasY5; ///< 0x5C
+    f32 tapX6; ///< 0x60
+    f32 tapY6; ///< 0x64
+    f32 tapBiasX6; ///< 0x68
+    f32 tapBiasY6; ///< 0x6C
+    f32 tapX7; ///< 0x70
+    f32 tapY7; ///< 0x74
+    f32 tapBiasX7; ///< 0x78
+    f32 tapBiasY7; ///< 0x7C
+    f32 negTapX1; ///< 0x80
+    f32 negTapY1; ///< 0x84
+    f32 negTapWeightA1; ///< 0x88
+    f32 negTapWeightB1; ///< 0x8C
+    f32 negTapX2; ///< 0x90
+    f32 negTapY2; ///< 0x94
+    f32 negTapWeightA2; ///< 0x98
+    f32 negTapWeightB2; ///< 0x9C
+    f32 negTapX3; ///< 0xA0
+    f32 negTapY3; ///< 0xA4
+    f32 negTapWeightA3; ///< 0xA8
+    f32 negTapWeightB3; ///< 0xAC
+    f32 negTapX4; ///< 0xB0
+    f32 negTapY4; ///< 0xB4
+    f32 negTapWeightA4; ///< 0xB8
+    f32 negTapWeightB4; ///< 0xBC
+    f32 negTapX5; ///< 0xC0
+    f32 negTapY5; ///< 0xC4
+    f32 negTapWeightA5; ///< 0xC8
+    f32 negTapWeightB5; ///< 0xCC
+    f32 negTapX6; ///< 0xD0
+    f32 negTapY6; ///< 0xD4
+    f32 negTapWeightA6; ///< 0xD8
+    f32 negTapWeightB6; ///< 0xDC
+    f32 negTapX7; ///< 0xE0
+    f32 negTapY7; ///< 0xE4
+    f32 negTapWeightA7; ///< 0xE8
+    f32 negTapWeightB7; ///< 0xEC
+} gfdDeviceGaussKernel;
+SIZE_ASSERT(gfdDeviceGaussKernel, 240);
+OFFSET_ASSERT(gfdDeviceGaussKernel, srcHandle, 0);
+OFFSET_ASSERT(gfdDeviceGaussKernel, dstHandle, 8);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX1, 16);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY1, 20);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX1, 24);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY1, 28);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX2, 32);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY2, 36);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX2, 40);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY2, 44);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX3, 48);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY3, 52);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX3, 56);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY3, 60);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX4, 64);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY4, 68);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX4, 72);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY4, 76);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX5, 80);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY5, 84);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX5, 88);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY5, 92);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX6, 96);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY6, 100);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX6, 104);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY6, 108);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapX7, 112);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapY7, 116);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasX7, 120);
+OFFSET_ASSERT(gfdDeviceGaussKernel, tapBiasY7, 124);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX1, 128);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY1, 132);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA1, 136);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB1, 140);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX2, 144);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY2, 148);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA2, 152);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB2, 156);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX3, 160);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY3, 164);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA3, 168);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB3, 172);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX4, 176);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY4, 180);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA4, 184);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB4, 188);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX5, 192);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY5, 196);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA5, 200);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB5, 204);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX6, 208);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY6, 212);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA6, 216);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB6, 220);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapX7, 224);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapY7, 228);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightA7, 232);
+OFFSET_ASSERT(gfdDeviceGaussKernel, negTapWeightB7, 236);
 
-struct gfdDeviceGaussWeights_tag
+/// Size 0xF8.
+typedef struct gfdDeviceGaussWeights_tag
 {
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    s32 offsetW;
-    f32 weightA;
-    u8 unk14[8];
-    s32 weightAHi;
-    f32 weightB;
-    u8 unk24[8];
-    s32 weightBHi;
-    f32 weightC;
-    u8 unk34[8];
-    s32 weightCHi;
-    f32 weightD;
-    u8 unk44[8];
-    s32 weightDHi;
-    f32 weightE;
-    u8 unk54[8];
-    s32 weightEHi;
-    f32 weightF;
-    u8 unk64[8];
-    s32 weightFHi;
-    f32 weightG;
-    u8 unk74[8];
-    s32 weightGHi;
-    s32 weightALo;
-    u8 pad_84[4];
-    s64 weightAPacked;
-    s32 weightBLo;
-    s32 weightBMid;
-    s64 weightBPacked;
-    s32 weightCLo;
-    s32 weightCMid;
-    s64 weightCPacked;
-    s32 weightDLo;
-    s32 weightDMid;
-    s64 weightDPacked;
-    s32 weightELo;
-    s32 weightEMid;
-    s64 weightEPacked;
-    s32 weightFLo;
-    s32 weightFMid;
-    s64 weightFPacked;
-    s32 weightGLo;
-    s32 weightGMid;
-    s64 weightGPacked;
-    s32 unkec;
-    u8 pad_f4[4];
-};
-SIZE_ASSERT(gfdDeviceGaussWeights_tag, 248);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, offsetX, 0);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, offsetY, 4);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, offsetZ, 8);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, offsetW, 12);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightA, 16);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk14, 20);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightAHi, 28);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightB, 32);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk24, 36);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightBHi, 44);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightC, 48);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk34, 52);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightCHi, 60);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightD, 64);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk44, 68);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightDHi, 76);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightE, 80);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk54, 84);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightEHi, 92);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightF, 96);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk64, 100);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightFHi, 108);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightG, 112);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unk74, 116);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightGHi, 124);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightALo, 128);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightAPacked, 136);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightBLo, 144);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightBMid, 148);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightBPacked, 152);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightCLo, 160);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightCMid, 164);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightCPacked, 168);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightDLo, 176);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightDMid, 180);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightDPacked, 184);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightELo, 192);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightEMid, 196);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightEPacked, 200);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightFLo, 208);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightFMid, 212);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightFPacked, 216);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightGLo, 224);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightGMid, 228);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, weightGPacked, 232);
-OFFSET_ASSERT(gfdDeviceGaussWeights_tag, unkec, 240);
+    f32 offsetX; ///< 0x0
+    f32 offsetY; ///< 0x4
+    f32 offsetZ; ///< 0x8
+    s32 offsetW; ///< 0xC
+    f32 weightA; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 weightAScale; ///< 0x18
+    s32 weightAHi; ///< 0x1C
+    f32 weightB; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 weightBScale; ///< 0x28
+    s32 weightBHi; ///< 0x2C
+    f32 weightC; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 weightCScale; ///< 0x38
+    s32 weightCHi; ///< 0x3C
+    f32 weightD; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+    f32 weightDScale; ///< 0x48
+    s32 weightDHi; ///< 0x4C
+    f32 weightE; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    f32 weightEScale; ///< 0x58
+    s32 weightEHi; ///< 0x5C
+    f32 weightF; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+    f32 weightFScale; ///< 0x68
+    s32 weightFHi; ///< 0x6C
+    f32 weightG; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    f32 weightGScale; ///< 0x78
+    s32 weightGHi; ///< 0x7C
+    s32 weightALo; ///< 0x80
+    u8 pad_84[4]; ///< 0x84
+    s64 weightAPacked; ///< 0x88
+    s32 weightBLo; ///< 0x90
+    s32 weightBMid; ///< 0x94
+    s64 weightBPacked; ///< 0x98
+    s32 weightCLo; ///< 0xA0
+    s32 weightCMid; ///< 0xA4
+    s64 weightCPacked; ///< 0xA8
+    s32 weightDLo; ///< 0xB0
+    s32 weightDMid; ///< 0xB4
+    s64 weightDPacked; ///< 0xB8
+    s32 weightELo; ///< 0xC0
+    s32 weightEMid; ///< 0xC4
+    s64 weightEPacked; ///< 0xC8
+    s32 weightFLo; ///< 0xD0
+    s32 weightFMid; ///< 0xD4
+    s64 weightFPacked; ///< 0xD8
+    s32 weightGLo; ///< 0xE0
+    s32 weightGMid; ///< 0xE4
+    s64 weightGPacked; ///< 0xE8
+    s32 unkec; ///< 0xF0
+    u8 pad_f4[4]; ///< 0xF4
+} gfdDeviceGaussWeights;
+SIZE_ASSERT(gfdDeviceGaussWeights, 248);
+OFFSET_ASSERT(gfdDeviceGaussWeights, offsetX, 0);
+OFFSET_ASSERT(gfdDeviceGaussWeights, offsetY, 4);
+OFFSET_ASSERT(gfdDeviceGaussWeights, offsetZ, 8);
+OFFSET_ASSERT(gfdDeviceGaussWeights, offsetW, 12);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightA, 16);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk14, 20);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightAScale, 24);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightAHi, 28);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightB, 32);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk24, 36);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBScale, 40);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBHi, 44);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightC, 48);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk34, 52);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCScale, 56);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCHi, 60);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightD, 64);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk44, 68);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDScale, 72);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDHi, 76);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightE, 80);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk54, 84);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightEScale, 88);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightEHi, 92);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightF, 96);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk64, 100);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFScale, 104);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFHi, 108);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightG, 112);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unk74, 116);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGScale, 120);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGHi, 124);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightALo, 128);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightAPacked, 136);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBLo, 144);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBMid, 148);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightBPacked, 152);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCLo, 160);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCMid, 164);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightCPacked, 168);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDLo, 176);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDMid, 180);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightDPacked, 184);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightELo, 192);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightEMid, 196);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightEPacked, 200);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFLo, 208);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFMid, 212);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightFPacked, 216);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGLo, 224);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGMid, 228);
+OFFSET_ASSERT(gfdDeviceGaussWeights, weightGPacked, 232);
+OFFSET_ASSERT(gfdDeviceGaussWeights, unkec, 240);
 
-struct gfdDeviceHDRParams_tag
+/// Size 0x28.
+typedef struct gfdDeviceHDRParams_tag
 {
-    u8 toneMap;
-    u8 starFilter;
-    u8 adaptedLumAuto;
-    u8 unk3[1];
-    f32 middleGray;
-    f32 bloomScale;
-    f32 adaptedLum;
-    f32 elapsedTime;
-    s32 starNumLines;
-    f32 starScale;
-    f32 starLength;
-    f32 starGlareCA;
-    f32 starGlareSI;
-};
-SIZE_ASSERT(gfdDeviceHDRParams_tag, 40);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, toneMap, 0);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starFilter, 1);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, adaptedLumAuto, 2);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, unk3, 3);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, middleGray, 4);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, bloomScale, 8);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, adaptedLum, 12);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, elapsedTime, 16);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starNumLines, 20);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starScale, 24);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starLength, 28);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starGlareCA, 32);
-OFFSET_ASSERT(gfdDeviceHDRParams_tag, starGlareSI, 36);
+    u8 toneMap; ///< 0x0
+    u8 starFilter; ///< 0x1
+    u8 adaptedLumAuto; ///< 0x2
+    s8 glareMode; ///< 0x3
+    f32 middleGray; ///< 0x4
+    f32 bloomScale; ///< 0x8
+    f32 adaptedLum; ///< 0xC
+    f32 elapsedTime; ///< 0x10
+    s32 starNumLines; ///< 0x14
+    f32 starScale; ///< 0x18
+    f32 starLength; ///< 0x1C
+    f32 starGlareCA; ///< 0x20
+    f32 starGlareSI; ///< 0x24
+} gfdDeviceHDRParams;
+SIZE_ASSERT(gfdDeviceHDRParams, 40);
+OFFSET_ASSERT(gfdDeviceHDRParams, toneMap, 0);
+OFFSET_ASSERT(gfdDeviceHDRParams, starFilter, 1);
+OFFSET_ASSERT(gfdDeviceHDRParams, adaptedLumAuto, 2);
+OFFSET_ASSERT(gfdDeviceHDRParams, glareMode, 3);
+OFFSET_ASSERT(gfdDeviceHDRParams, middleGray, 4);
+OFFSET_ASSERT(gfdDeviceHDRParams, bloomScale, 8);
+OFFSET_ASSERT(gfdDeviceHDRParams, adaptedLum, 12);
+OFFSET_ASSERT(gfdDeviceHDRParams, elapsedTime, 16);
+OFFSET_ASSERT(gfdDeviceHDRParams, starNumLines, 20);
+OFFSET_ASSERT(gfdDeviceHDRParams, starScale, 24);
+OFFSET_ASSERT(gfdDeviceHDRParams, starLength, 28);
+OFFSET_ASSERT(gfdDeviceHDRParams, starGlareCA, 32);
+OFFSET_ASSERT(gfdDeviceHDRParams, starGlareSI, 36);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+void gfdDevicePostEffectSwapTextures(void);
 s64 gfdDevicePostEffectBeginFiltering(void);
 s64 gfdDevicePostEffectEndFiltering(void);
 void gfdDeviceDrawCopyToFrameBuffer(s64 a0);
@@ -272,19 +305,19 @@ void gfdShaderRelease(void);
 void gfdDevicePostEffectRelease(void);
 void gfdDeviceHDRInitBlurWeights(s64 a1, s64 a1_, s64 a3, s64 a4, f32 a5);
 void gfdDeviceHDRSetStarFilterParams(u32 a0, f32 a1, f32 a2, f32 a3);
-void gfdDeviceHDRInitGaussBlurKernel(s64 a0, u32 a1, gfdDeviceGaussKernel_tag *a2, gfdDeviceGaussWeights_tag *a3, f32 a4, f32 a5);
+void gfdDeviceHDRInitGaussBlurKernel(s64 a0, u32 a1, gfdDeviceGaussKernel *a2, gfdDeviceGaussWeights *a3, f32 a4, f32 a5);
 s64 gfdDeviceHDRFiltering(s64 a1);
 void gfdDeviceHDRStarFiltering(char a0);
 s64 gfdDeviceHDRGetEnable(void);
-void gfdDeviceHDRSetParams(gfdDeviceHDRParams_tag *pParams);
-void gfdDeviceHDRGetParams(gfdDeviceHDRParams_tag *pParams);
+void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams);
+void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams);
 void gfdDeviceSetFade(f32 a1);
 f32 gfdDeviceGetFade(void);
 f64 gfdDeviceGetTimeScale(void);
 s64 gfdPostEffectFiltering(void);
 s64 gfdDevicePostEffectIsBloomEnabled(void);
-s64 gfdDeviceDOFSetParams(gfdDeviceDofSetParams_tag *a0);
-void gfdDeviceDOFGetParams(gfdDeviceDofGetParams_tag *a0);
+s64 gfdDeviceDOFSetParams(gfdDeviceDofSetParams *a0);
+void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *a0);
 void gfdDeviceOUTLINEFiltering(s64 a1, s64 a1_, s64 a3);
 s64 gfdDeviceRenderDisableStencilTest(void);
 #ifdef __cplusplus

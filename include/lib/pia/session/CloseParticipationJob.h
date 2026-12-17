@@ -4,19 +4,24 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace session { 
-struct CloseParticipationJob
+/// Size 0x68.
+class CloseParticipationJob
 {
-    u8 m_unk0[88];
-    s64 m_unk58;
-    s32 m_unk60;
-    u8 m_unk64[4];
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[80]; ///< 0x8
+    s64 m_pAsyncContext; ///< 0x58
+    s32 m_asyncContext; ///< 0x60
+    u8 m_unk64[4]; ///< 0x64
+
     ~CloseParticipationJob();
-    void Trace(unsigned long a0) const;
     s64 Cleanup();
+    void Trace(unsigned long a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_session_CloseParticipationJob, 104);
-OFFSET_ASSERT(nn_pia_session_CloseParticipationJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_session_CloseParticipationJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_session_CloseParticipationJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_session_CloseParticipationJob, m_unk64, 100);
+SIZE_ASSERT(nn::pia::session::CloseParticipationJob, 104);
+OFFSET_ASSERT(nn::pia::session::CloseParticipationJob, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::session::CloseParticipationJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::session::CloseParticipationJob, m_pAsyncContext, 88);
+OFFSET_ASSERT(nn::pia::session::CloseParticipationJob, m_asyncContext, 96);
+OFFSET_ASSERT(nn::pia::session::CloseParticipationJob, m_unk64, 100);

@@ -4,18 +4,21 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_FindMatchmakeSessionByParticipantResult
+/// Size 0x18.
+class _DDL_FindMatchmakeSessionByParticipantResult
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_isFound; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_sessionId; ///< 0x10
+
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_FindMatchmakeSessionByParticipantResult *a1);
     ~_DDL_FindMatchmakeSessionByParticipantResult();
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_FindMatchmakeSessionByParticipantResult*a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_FindMatchmakeSessionByParticipantResult, 24);
-OFFSET_ASSERT(nn_nex__DDL_FindMatchmakeSessionByParticipantResult, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_FindMatchmakeSessionByParticipantResult, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_FindMatchmakeSessionByParticipantResult, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_FindMatchmakeSessionByParticipantResult, m_unk10, 16);
+SIZE_ASSERT(nn::nex::_DDL_FindMatchmakeSessionByParticipantResult, 24);
+OFFSET_ASSERT(nn::nex::_DDL_FindMatchmakeSessionByParticipantResult, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_FindMatchmakeSessionByParticipantResult, m_isFound, 8);
+OFFSET_ASSERT(nn::nex::_DDL_FindMatchmakeSessionByParticipantResult, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_FindMatchmakeSessionByParticipantResult, m_sessionId, 16);

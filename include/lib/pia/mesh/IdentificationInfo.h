@@ -3,4 +3,4 @@
 #include "types.h"
 #include "forward.h"
 
-namespace nn { namespace pia { namespace common { nn_pia_Result ValidateString(long a0); } } }
+namespace nn { namespace pia { namespace common { nn::pia::Result ValidateString(long a0); } } }

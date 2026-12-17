@@ -3,16 +3,21 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x40.
 struct conncache
 {
-    u8 m_unk0[48];
-    s64 m_unk30;
-    s64 m_unk38;
+    u8 m_unk0[16]; ///< 0x0
+    void *easy; ///< 0x10
+    u8 m_unk18[24]; ///< 0x18
+    s64 num_conn; ///< 0x30
+    s64 next_connection_id; ///< 0x38
 };
 SIZE_ASSERT(conncache, 64);
 OFFSET_ASSERT(conncache, m_unk0, 0);
-OFFSET_ASSERT(conncache, m_unk30, 48);
-OFFSET_ASSERT(conncache, m_unk38, 56);
+OFFSET_ASSERT(conncache, easy, 16);
+OFFSET_ASSERT(conncache, m_unk18, 24);
+OFFSET_ASSERT(conncache, num_conn, 48);
+OFFSET_ASSERT(conncache, next_connection_id, 56);
 
 #ifdef __cplusplus
 extern "C" {

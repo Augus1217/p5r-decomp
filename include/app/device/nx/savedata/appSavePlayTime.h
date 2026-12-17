@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSavePlayTime_fields
+/// Size 0x18.
+class appSavePlayTime
 {
-    s64 m_pBuffer;
-    s32 m_Size;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSavePlayTime_fields, 16);
-OFFSET_ASSERT(appSavePlayTime_fields, m_pBuffer, 0);
-OFFSET_ASSERT(appSavePlayTime_fields, m_Size, 8);
-OFFSET_ASSERT(appSavePlayTime_fields, m_unk14, 12);
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Size; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSavePlayTime
-{
-    appSavePlayTime_fields fields;
-    virtual s64 SetBuffer(void*a0, unsigned long a1);
+    virtual s64 ResetTarget();
+    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetMaxSize();
     virtual bool Save();
     virtual bool Load();
     virtual s64 SwapRecords();
 };
 SIZE_ASSERT(appSavePlayTime, 24);
-OFFSET_ASSERT(appSavePlayTime, fields, 8);
-
-struct appSavePlayTime_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetMaxSize)(void);
-    bool(*Save)(void);
-    bool(*Load)(void);
-    s64(*SwapRecords)(void);
-};
-SIZE_ASSERT(appSavePlayTime_vtbl, 56);
-OFFSET_ASSERT(appSavePlayTime_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSavePlayTime_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSavePlayTime_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSavePlayTime_vtbl, GetMaxSize, 24);
-OFFSET_ASSERT(appSavePlayTime_vtbl, Save, 32);
-OFFSET_ASSERT(appSavePlayTime_vtbl, Load, 40);
-OFFSET_ASSERT(appSavePlayTime_vtbl, SwapRecords, 48);
+OFFSET_ASSERT(appSavePlayTime, m_pBuffer, 8);
+OFFSET_ASSERT(appSavePlayTime, m_Size, 16);
+OFFSET_ASSERT(appSavePlayTime, m_unk14, 20);

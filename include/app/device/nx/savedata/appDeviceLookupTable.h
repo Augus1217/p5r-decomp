@@ -3,208 +3,171 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceLookupTable_fields
+/// Size 0x1A0.
+class appDeviceLookupTable
 {
-    s32 m_Mode;
-    u8 m_unkc[4];
-    s64 m_pSlotA;
-    s64 m_pSlotB;
-    s64 m_pSlotC;
-    s64 m_pSlotD;
-    s64 m_pSlotE;
-    s64 m_pSlotF;
-    s64 m_pSlotG;
-    s64 m_pSlotH;
-    s64 m_pSlotI;
-    s64 m_pSlotJ;
-    s64 m_pCurA;
-    s64 m_pCurB;
-    s64 m_pCurC;
-    s64 m_pCurD;
-    s64 m_pCurE;
-    s64 m_pCurF;
-    s64 m_pCurG;
-    s64 m_pCurH;
-    s64 m_pCurI;
-    s64 m_pCurJ;
-    s64 m_NodeJ;
-    s64 m_Flag;
-    s32 m_KeyA;
-    u8 m_unkc4[4];
-    s64 m_NodeA;
-    s64 m_pOwner;
-    s32 m_KeyB;
-    u8 m_unkdc[4];
-    s64 m_NodeB;
-    s64 m_pRoot;
-    s32 m_KeyC;
-    u8 m_unkf4[4];
-    s64 m_NodeC;
-    s64 m_pAux;
-    s32 m_KeyD;
-    u8 m_unk10c[4];
-    s64 m_NodeD;
-    s64 m_pExtra;
-    s32 m_KeyE;
-    u8 m_unk124[4];
-    s64 m_NodeE;
-    s64 m_pLink;
-    s32 m_KeyF;
-    u8 m_unk13c[4];
-    s64 m_NodeF;
-    s64 m_pSpare;
-    s32 m_KeyG;
-    u8 m_unk154[4];
-    s64 m_NodeG;
-    s64 m_pNext;
-    s32 m_KeyH;
-    u8 m_unk16c[4];
-    s64 m_NodeH;
-    s64 m_pPrev;
-    s32 m_KeyI;
-    u8 m_unk184[4];
-    s64 m_NodeI;
-    s64 m_pTail;
-    s32 m_Size;
-    u8 m_unk19c[4];
-};
-SIZE_ASSERT(appDeviceLookupTable_fields, 408);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_Mode, 0);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unkc, 4);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotA, 8);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotB, 16);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotC, 24);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotD, 32);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotE, 40);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotF, 48);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotG, 56);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotH, 64);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotI, 72);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSlotJ, 80);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurA, 88);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurB, 96);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurC, 104);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurD, 112);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurE, 120);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurF, 128);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurG, 136);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurH, 144);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurI, 152);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pCurJ, 160);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeJ, 168);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_Flag, 176);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyA, 184);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unkc4, 188);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeA, 192);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pOwner, 200);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyB, 208);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unkdc, 212);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeB, 216);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pRoot, 224);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyC, 232);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unkf4, 236);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeC, 240);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pAux, 248);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyD, 256);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk10c, 260);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeD, 264);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pExtra, 272);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyE, 280);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk124, 284);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeE, 288);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pLink, 296);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyF, 304);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk13c, 308);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeF, 312);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pSpare, 320);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyG, 328);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk154, 332);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeG, 336);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pNext, 344);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyH, 352);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk16c, 356);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeH, 360);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pPrev, 368);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_KeyI, 376);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk184, 380);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_NodeI, 384);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_pTail, 392);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_Size, 400);
-OFFSET_ASSERT(appDeviceLookupTable_fields, m_unk19c, 404);
+public:
+    s32 m_Mode; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    s64 m_pSlotA; ///< 0x10
+    s64 m_pSlotB; ///< 0x18
+    s64 m_pSlotC; ///< 0x20
+    s64 m_pSlotD; ///< 0x28
+    s64 m_pSlotE; ///< 0x30
+    s64 m_pSlotF; ///< 0x38
+    s64 m_pSlotG; ///< 0x40
+    s64 m_pSlotH; ///< 0x48
+    s64 m_pSlotI; ///< 0x50
+    s64 m_pSlotJ; ///< 0x58
+    s64 m_pCurA; ///< 0x60
+    s64 m_pCurB; ///< 0x68
+    s64 m_pCurC; ///< 0x70
+    s64 m_pCurD; ///< 0x78
+    s64 m_pCurE; ///< 0x80
+    s64 m_pCurF; ///< 0x88
+    s64 m_pCurG; ///< 0x90
+    s64 m_pCurH; ///< 0x98
+    s64 m_pCurI; ///< 0xA0
+    s64 m_pCurJ; ///< 0xA8
+    s64 m_NodeJ; ///< 0xB0
+    s64 m_Flag; ///< 0xB8
+    s32 m_KeyA; ///< 0xC0
+    u8 m_unkc4[4]; ///< 0xC4
+    s64 m_NodeA; ///< 0xC8
+    s64 m_pOwner; ///< 0xD0
+    s32 m_KeyB; ///< 0xD8
+    u8 m_unkdc[4]; ///< 0xDC
+    s64 m_NodeB; ///< 0xE0
+    s64 m_pRoot; ///< 0xE8
+    s32 m_KeyC; ///< 0xF0
+    u8 m_unkf4[4]; ///< 0xF4
+    s64 m_NodeC; ///< 0xF8
+    s64 m_pAux; ///< 0x100
+    s32 m_KeyD; ///< 0x108
+    u8 m_unk10c[4]; ///< 0x10C
+    s64 m_NodeD; ///< 0x110
+    s64 m_pExtra; ///< 0x118
+    s32 m_KeyE; ///< 0x120
+    u8 m_unk124[4]; ///< 0x124
+    s64 m_NodeE; ///< 0x128
+    s64 m_pLink; ///< 0x130
+    s32 m_KeyF; ///< 0x138
+    u8 m_unk13c[4]; ///< 0x13C
+    s64 m_NodeF; ///< 0x140
+    s64 m_pSpare; ///< 0x148
+    s32 m_KeyG; ///< 0x150
+    u8 m_unk154[4]; ///< 0x154
+    s64 m_NodeG; ///< 0x158
+    s64 m_pNext; ///< 0x160
+    s32 m_KeyH; ///< 0x168
+    u8 m_unk16c[4]; ///< 0x16C
+    s64 m_NodeH; ///< 0x170
+    s64 m_pPrev; ///< 0x178
+    s32 m_KeyI; ///< 0x180
+    u8 m_unk184[4]; ///< 0x184
+    s64 m_NodeI; ///< 0x188
+    s64 m_pTail; ///< 0x190
+    s32 m_Size; ///< 0x198
+    u8 m_unk19c[4]; ///< 0x19C
 
-struct appDeviceLookupTable
-{
-    appDeviceLookupTable_fields fields;
-    virtual ~appDeviceLookupTable();
+    virtual s64 NullFunc();
+    virtual s64 dtor_del();
     virtual s64 Reset();
     virtual s64 GetCount();
     virtual s64 GetEntry(long a0);
     virtual s64 FindEntry(unsigned int a0);
     appDeviceLookupTable();
+    ~appDeviceLookupTable();
 };
 SIZE_ASSERT(appDeviceLookupTable, 416);
-OFFSET_ASSERT(appDeviceLookupTable, fields, 8);
+OFFSET_ASSERT(appDeviceLookupTable, m_Mode, 8);
+OFFSET_ASSERT(appDeviceLookupTable, m_unkc, 12);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotA, 16);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotB, 24);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotC, 32);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotD, 40);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotE, 48);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotF, 56);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotG, 64);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotH, 72);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotI, 80);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSlotJ, 88);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurA, 96);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurB, 104);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurC, 112);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurD, 120);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurE, 128);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurF, 136);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurG, 144);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurH, 152);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurI, 160);
+OFFSET_ASSERT(appDeviceLookupTable, m_pCurJ, 168);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeJ, 176);
+OFFSET_ASSERT(appDeviceLookupTable, m_Flag, 184);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyA, 192);
+OFFSET_ASSERT(appDeviceLookupTable, m_unkc4, 196);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeA, 200);
+OFFSET_ASSERT(appDeviceLookupTable, m_pOwner, 208);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyB, 216);
+OFFSET_ASSERT(appDeviceLookupTable, m_unkdc, 220);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeB, 224);
+OFFSET_ASSERT(appDeviceLookupTable, m_pRoot, 232);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyC, 240);
+OFFSET_ASSERT(appDeviceLookupTable, m_unkf4, 244);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeC, 248);
+OFFSET_ASSERT(appDeviceLookupTable, m_pAux, 256);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyD, 264);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk10c, 268);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeD, 272);
+OFFSET_ASSERT(appDeviceLookupTable, m_pExtra, 280);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyE, 288);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk124, 292);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeE, 296);
+OFFSET_ASSERT(appDeviceLookupTable, m_pLink, 304);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyF, 312);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk13c, 316);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeF, 320);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSpare, 328);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyG, 336);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk154, 340);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeG, 344);
+OFFSET_ASSERT(appDeviceLookupTable, m_pNext, 352);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyH, 360);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk16c, 364);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeH, 368);
+OFFSET_ASSERT(appDeviceLookupTable, m_pPrev, 376);
+OFFSET_ASSERT(appDeviceLookupTable, m_KeyI, 384);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk184, 388);
+OFFSET_ASSERT(appDeviceLookupTable, m_NodeI, 392);
+OFFSET_ASSERT(appDeviceLookupTable, m_pTail, 400);
+OFFSET_ASSERT(appDeviceLookupTable, m_Size, 408);
+OFFSET_ASSERT(appDeviceLookupTable, m_unk19c, 412);
 
-struct appDeviceLookupTable_vtbl
+class appSaveTableBlock
 {
-    s64(*NullFunc)(void);
-    s64(*dtor_del)(void);
-    s64(*Reset)(void);
-    s64(*GetCount)(void);
-    s64(*GetEntry)(s64);
-    s64(*FindEntry)(s64);
-};
-SIZE_ASSERT(appDeviceLookupTable_vtbl, 48);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, NullFunc, 0);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, Reset, 16);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, GetCount, 24);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, GetEntry, 32);
-OFFSET_ASSERT(appDeviceLookupTable_vtbl, FindEntry, 40);
-
-struct appSaveTableBlock
-{
+public:
     // layout unknown: no IDB struct
     bool Save();
     s64 Convert();
 };
 
-struct gameDeviceSaveJob_fields
+/// Size 0x18.
+class gameDeviceSaveJob
 {
-    s64 m_pData;
-    s32 m_Count;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(gameDeviceSaveJob_fields, 16);
-OFFSET_ASSERT(gameDeviceSaveJob_fields, m_pData, 0);
-OFFSET_ASSERT(gameDeviceSaveJob_fields, m_Count, 8);
-OFFSET_ASSERT(gameDeviceSaveJob_fields, m_unk14, 12);
+public:
+    s64 m_pData; ///< 0x8
+    s32 m_Count; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct gameDeviceSaveJob
-{
-    gameDeviceSaveJob_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetBlockSize();
     virtual bool Process();
+    virtual bool Save();
+    virtual s64 Convert();
 };
 SIZE_ASSERT(gameDeviceSaveJob, 24);
-OFFSET_ASSERT(gameDeviceSaveJob, fields, 8);
-
-struct gameDeviceSaveJob_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetBlockSize)(void);
-    bool(*Process)(void);
-    bool(*Save)(void);
-    s64(*Convert)(void);
-};
-SIZE_ASSERT(gameDeviceSaveJob_vtbl, 56);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, GetValue, 16);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, GetBlockSize, 24);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, Process, 32);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, Save, 40);
-OFFSET_ASSERT(gameDeviceSaveJob_vtbl, Convert, 48);
+OFFSET_ASSERT(gameDeviceSaveJob, m_pData, 8);
+OFFSET_ASSERT(gameDeviceSaveJob, m_Count, 16);
+OFFSET_ASSERT(gameDeviceSaveJob, m_unk14, 20);

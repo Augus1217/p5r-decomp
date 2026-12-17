@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct CriticalSection
+class CriticalSection
 {
+public:
     // layout unknown: no IDB struct
     CriticalSection(int a0);
     ~CriticalSection();
@@ -15,11 +16,14 @@ struct CriticalSection
 } } }
 
 namespace nn { namespace pia { namespace common { 
-struct Time
+/// Size 0x8.
+class Time
 {
-    u8 unk0[8];
+public:
+    u8 unk0[8]; ///< 0x0
+
     void SetCurrentTime();
 };
 } } }
-SIZE_ASSERT(nn_pia_common_Time, 8);
-OFFSET_ASSERT(nn_pia_common_Time, unk0, 0);
+SIZE_ASSERT(nn::pia::common::Time, 8);
+OFFSET_ASSERT(nn::pia::common::Time, unk0, 0);

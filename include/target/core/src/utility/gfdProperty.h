@@ -4,42 +4,45 @@
 #include "forward.h"
 #include "app/data/datUnit.h"
 
-struct gfdPropertyChunk_tag
+/// Size 0x28.
+typedef struct gfdPropertyChunk_tag
 {
-    s32 kind;
-    u8 unk4[28];
-    s32 value;
-    u8 unk24[4];
-};
-SIZE_ASSERT(gfdPropertyChunk_tag, 40);
-OFFSET_ASSERT(gfdPropertyChunk_tag, kind, 0);
-OFFSET_ASSERT(gfdPropertyChunk_tag, unk4, 4);
-OFFSET_ASSERT(gfdPropertyChunk_tag, value, 32);
-OFFSET_ASSERT(gfdPropertyChunk_tag, unk24, 36);
+    s32 kind; ///< 0x0
+    u8 unk4[28]; ///< 0x4
+    s32 value; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} gfdPropertyChunk;
+SIZE_ASSERT(gfdPropertyChunk, 40);
+OFFSET_ASSERT(gfdPropertyChunk, kind, 0);
+OFFSET_ASSERT(gfdPropertyChunk, unk4, 4);
+OFFSET_ASSERT(gfdPropertyChunk, value, 32);
+OFFSET_ASSERT(gfdPropertyChunk, unk24, 36);
 
-struct gfdProperty_tag
+/// Size 0x20.
+typedef struct gfdProperty_tag
 {
-    s16 flags;
-    s16 access;
-    u8 unk4[4];
-    void *head;
-    gfdProperty_tag_10_t *tail;
-    s32 mutex;
-    gfdReference_tag ref;
-};
-SIZE_ASSERT(gfdProperty_tag, 32);
-OFFSET_ASSERT(gfdProperty_tag, flags, 0);
-OFFSET_ASSERT(gfdProperty_tag, access, 2);
-OFFSET_ASSERT(gfdProperty_tag, unk4, 4);
-OFFSET_ASSERT(gfdProperty_tag, head, 8);
-OFFSET_ASSERT(gfdProperty_tag, tail, 16);
-OFFSET_ASSERT(gfdProperty_tag, mutex, 24);
-OFFSET_ASSERT(gfdProperty_tag, ref, 28);
+    s16 flags; ///< 0x0
+    s16 access; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+    void *head; ///< 0x8
+    gfdProperty_tag_10_t *tail; ///< 0x10
+    s32 mutex; ///< 0x18
+    gfdReference ref; ///< 0x1C
+} gfdProperty;
+SIZE_ASSERT(gfdProperty, 32);
+OFFSET_ASSERT(gfdProperty, flags, 0);
+OFFSET_ASSERT(gfdProperty, access, 2);
+OFFSET_ASSERT(gfdProperty, unk4, 4);
+OFFSET_ASSERT(gfdProperty, head, 8);
+OFFSET_ASSERT(gfdProperty, tail, 16);
+OFFSET_ASSERT(gfdProperty, mutex, 24);
+OFFSET_ASSERT(gfdProperty, ref, 28);
 
+/// Size 0x40.
 struct gfdProperty_tag_10_t
 {
-    u8 unk0[56];
-    s64 pNext;
+    u8 unk0[56]; ///< 0x0
+    s64 pNext; ///< 0x38
 };
 SIZE_ASSERT(gfdProperty_tag_10_t, 64);
 OFFSET_ASSERT(gfdProperty_tag_10_t, unk0, 0);
@@ -48,11 +51,11 @@ OFFSET_ASSERT(gfdProperty_tag_10_t, pNext, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdPropertyRelease(gfdProperty_tag *pProperty);
-gfdPropertyChunk_tag *gfdPropertyFind(gfdProperty_tag *pProperty, char *pName);
-s64 gfdPropertyCountNodes(gfdProperty_tag *a1);
-gfdPropertyChunk_tag *gfdPropertyStreamRead(gfdStream_tag *a0);
-s64 gfdPropertyStreamWrite(gfdStream_tag *a0, gfdProperty_tag *a1);
+void gfdPropertyRelease(gfdProperty *pProperty);
+gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName);
+s64 gfdPropertyCountNodes(gfdProperty *a1);
+gfdPropertyChunk *gfdPropertyStreamRead(gfdStream *a0);
+s64 gfdPropertyStreamWrite(gfdStream *a0, gfdProperty *a1);
 #ifdef __cplusplus
 }
 #endif

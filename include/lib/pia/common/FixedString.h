@@ -4,22 +4,24 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
+/// Size 0x20.
 template <unsigned int T0>
-struct FixedString
+class FixedString
 {
-    u8 m_unk0[16];
-    s32 m_unk10;
-    s32 m_unk14;
-    s32 m_unk18;
-    u8 m_unk1c[4];
+public:
+    u8 m_unk0[16]; ///< 0x0
+    s32 m_capacity; ///< 0x10
+    s32 m_length; ///< 0x14
+    s32 m_flags; ///< 0x18
+    u8 m_unk1c[4]; ///< 0x1C
 };
 } } }
-SIZE_ASSERT(nn_pia_common_FixedString, 32);
-OFFSET_ASSERT(nn_pia_common_FixedString, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_common_FixedString, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_common_FixedString, m_unk14, 20);
-OFFSET_ASSERT(nn_pia_common_FixedString, m_unk18, 24);
-OFFSET_ASSERT(nn_pia_common_FixedString, m_unk1c, 28);
+SIZE_ASSERT(nn::pia::common::FixedString<>, 32);
+OFFSET_ASSERT(nn::pia::common::FixedString<>, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::common::FixedString<>, m_capacity, 16);
+OFFSET_ASSERT(nn::pia::common::FixedString<>, m_length, 20);
+OFFSET_ASSERT(nn::pia::common::FixedString<>, m_flags, 24);
+OFFSET_ASSERT(nn::pia::common::FixedString<>, m_unk1c, 28);
 
 extern "C" {
 s64 j_j__ZdlPv_got_7(void *a0);

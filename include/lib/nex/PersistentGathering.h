@@ -4,47 +4,76 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct PersistentGathering
+/// Size 0xD8.
+class PersistentGathering
 {
-    u8 m_unk0[12];
-    s32 m_unkc;
-    s64 m_unk10;
-    u8 m_unk18[8];
-    u16 m_unk20;
-    u16 m_unk22;
-    u8 m_unk24[44];
-    s64 m_unk50;
-    u8 m_unk58[12];
-    s32 m_unk64;
-    u8 m_unk68[64];
-    s64 m_unka8;
-    s64 m_unkb0;
-    u8 m_unkb8[24];
-    s32 m_unkd0;
-    s32 m_unkd4;
-    ~PersistentGathering();
+public:
+    s64 m_vptr; ///< 0x0
+    u8 m_unk8[4]; ///< 0x8
+    s32 m_communityId; ///< 0xC
+    s64 m_ownerPrincipalId; ///< 0x10
+    u8 m_unk18[8]; ///< 0x18
+    u16 m_minParticipantNum; ///< 0x20
+    u16 m_maxParticipantNum; ///< 0x22
+    u8 m_unk24[8]; ///< 0x24
+    s32 m_flags; ///< 0x2C
+    u8 m_unk30[32]; ///< 0x30
+    s64 m_pName; ///< 0x50
+    u8 m_unk58[8]; ///< 0x58
+    s8 m_isActive; ///< 0x60
+    u8 m_unk61[3]; ///< 0x61
+    s32 m_resultCode; ///< 0x64
+    s64 m_comment; ///< 0x68
+    s8 m_isDirty; ///< 0x70
+    u8 m_unk71[15]; ///< 0x71
+    s64 m_pDirtyFlag; ///< 0x80
+    s64 m_capacity; ///< 0x88
+    void *m_pIds; ///< 0x90
+    s64 m_pIdsEnd; ///< 0x98
+    s64 m_pIdsCap; ///< 0xA0
+    s64 m_pBuffer; ///< 0xA8
+    s64 m_pBufferEnd; ///< 0xB0
+    s64 m_pBufferCap; ///< 0xB8
+    u8 m_unkc0[16]; ///< 0xC0
+    s32 m_relatedSessionCount; ///< 0xD0
+    s32 m_currentParticipantNum; ///< 0xD4
+
     PersistentGathering();
     void Reset();
-    s64 SetPersistentGatheringType(nn_nex_PersistentGatheringType_PersistentGatheringType a0);
+    s64 SetPersistentGatheringType(nn::nex::PersistentGatheringType::PersistentGatheringType a0);
     s64 GetPersistentGatheringType() const;
     void SetAttribute(unsigned int a0, unsigned int a1);
     s64 GetAttribute(unsigned int a0) const;
+    ~PersistentGathering();
 };
 } }
-SIZE_ASSERT(nn_nex_PersistentGathering, 216);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk22, 34);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk24, 36);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk50, 80);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk58, 88);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk64, 100);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unk68, 104);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_PersistentGathering, m_unkd4, 212);
+SIZE_ASSERT(nn::nex::PersistentGathering, 216);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_vptr, 0);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_communityId, 12);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_ownerPrincipalId, 16);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_minParticipantNum, 32);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_maxParticipantNum, 34);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk24, 36);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_flags, 44);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk30, 48);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pName, 80);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk58, 88);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_isActive, 96);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk61, 97);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_resultCode, 100);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_comment, 104);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_isDirty, 112);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unk71, 113);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pDirtyFlag, 128);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_capacity, 136);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pIds, 144);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pIdsEnd, 152);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pIdsCap, 160);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBuffer, 168);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBufferEnd, 176);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_pBufferCap, 184);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_unkc0, 192);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_relatedSessionCount, 208);
+OFFSET_ASSERT(nn::nex::PersistentGathering, m_currentParticipantNum, 212);

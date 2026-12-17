@@ -3,12 +3,13 @@
 #include "types.h"
 #include "forward.h"
 
-struct CriManaSound
+class CriManaSound
 {
+public:
     // layout unknown: no IDB struct
     s64 Initialize();
     u64 Finalize();
-    s64 Create(_criheap_struct*a0, void*a1);
+    s64 Create(_criheap_struct *a0, void *a1);
     ~CriManaSound();
 };
 

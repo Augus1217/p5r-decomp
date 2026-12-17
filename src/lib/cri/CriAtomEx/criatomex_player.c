@@ -34,7 +34,7 @@ INCLUDE_ASM(criAtomExPlayer_StopByCategoryId); // void criAtomExPlayer_StopByCat
 INCLUDE_ASM(criAtomExPlayer_AttachSoundObject); // __int64 criAtomExPlayer_AttachSoundObject(unsigned __int64)
 INCLUDE_ASM(criAtomExPlayer_AddPlaybackInfoListEvent); // void criAtomExPlayer_AddPlaybackInfoListEvent(__int64, __int64)
 INCLUDE_ASM(criAtomExPlayer_EnumerateSoundObjectPlayers); // void criAtomExPlayer_EnumerateSoundObjectPlayers(__int64, void *)
-INCLUDE_ASM(j_criAtomExPlayer_AddPlaybackInfoListEvent); // void j_criAtomExPlayer_12AA04C(__int64, __int64)
+INCLUDE_ASM(j_criAtomExPlayer_AddPlaybackInfoListEvent); // void j_criAtomExPlayer_AddPlaybackInfoListEvent(__int64, __int64)
 INCLUDE_ASM(criAtomExPlayer_DetachSoundObject); // CriDsSNode *criAtomExPlayer_DetachSoundObject(CriAtomExPlayerTag *, CriAtomExSoundObjectTag *)
 INCLUDE_ASM(criAtomExPlayer_GetSoundObject); // __int64 criAtomExPlayer_GetSoundObject(__int64)
 INCLUDE_ASM(criAtomExPlayer_StopAcbPlayback); // __int64 criAtomExPlayer_StopAcbPlayback(__int64, int, unsigned int)

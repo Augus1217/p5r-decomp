@@ -3,52 +3,55 @@
 #include "types.h"
 #include "forward.h"
 
-struct resrcSoundEnvSheetData_tag
+/// Size 0x50.
+typedef struct resrcSoundEnvSheetData_tag
 {
-    u8 unk0[64];
-    s64 pPointSheet;
-    s64 pLineSheet;
-};
-SIZE_ASSERT(resrcSoundEnvSheetData_tag, 80);
-OFFSET_ASSERT(resrcSoundEnvSheetData_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvSheetData_tag, pPointSheet, 64);
-OFFSET_ASSERT(resrcSoundEnvSheetData_tag, pLineSheet, 72);
+    u8 unk0[64]; ///< 0x0
+    s64 pPointSheet; ///< 0x40
+    s64 pLineSheet; ///< 0x48
+} resrcSoundEnvSheetData;
+SIZE_ASSERT(resrcSoundEnvSheetData, 80);
+OFFSET_ASSERT(resrcSoundEnvSheetData, unk0, 0);
+OFFSET_ASSERT(resrcSoundEnvSheetData, pPointSheet, 64);
+OFFSET_ASSERT(resrcSoundEnvSheetData, pLineSheet, 72);
 
-struct resrcSoundSrcData_tag
+/// Size 0x40.
+typedef struct resrcSoundSrcData_tag
 {
-    u8 unk0[6];
-    u8 kind;
-    u8 isLine;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk14[28];
-    s16 flag;
-    u8 unk32[2];
-    f32 distNear;
-    f32 distFar;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(resrcSoundSrcData_tag, 64);
-OFFSET_ASSERT(resrcSoundSrcData_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundSrcData_tag, kind, 6);
-OFFSET_ASSERT(resrcSoundSrcData_tag, isLine, 7);
-OFFSET_ASSERT(resrcSoundSrcData_tag, posX, 8);
-OFFSET_ASSERT(resrcSoundSrcData_tag, posY, 12);
-OFFSET_ASSERT(resrcSoundSrcData_tag, posZ, 16);
-OFFSET_ASSERT(resrcSoundSrcData_tag, unk14, 20);
-OFFSET_ASSERT(resrcSoundSrcData_tag, flag, 48);
-OFFSET_ASSERT(resrcSoundSrcData_tag, unk32, 50);
-OFFSET_ASSERT(resrcSoundSrcData_tag, distNear, 52);
-OFFSET_ASSERT(resrcSoundSrcData_tag, distFar, 56);
-OFFSET_ASSERT(resrcSoundSrcData_tag, unk3c, 60);
+    u8 unk0[6]; ///< 0x0
+    u8 kind; ///< 0x6
+    u8 isLine; ///< 0x7
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 posZ; ///< 0x10
+    u8 unk14[28]; ///< 0x14
+    s16 flag; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    f32 distNear; ///< 0x34
+    f32 distFar; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} resrcSoundSrcData;
+SIZE_ASSERT(resrcSoundSrcData, 64);
+OFFSET_ASSERT(resrcSoundSrcData, unk0, 0);
+OFFSET_ASSERT(resrcSoundSrcData, kind, 6);
+OFFSET_ASSERT(resrcSoundSrcData, isLine, 7);
+OFFSET_ASSERT(resrcSoundSrcData, posX, 8);
+OFFSET_ASSERT(resrcSoundSrcData, posY, 12);
+OFFSET_ASSERT(resrcSoundSrcData, posZ, 16);
+OFFSET_ASSERT(resrcSoundSrcData, unk14, 20);
+OFFSET_ASSERT(resrcSoundSrcData, flag, 48);
+OFFSET_ASSERT(resrcSoundSrcData, unk32, 50);
+OFFSET_ASSERT(resrcSoundSrcData, distNear, 52);
+OFFSET_ASSERT(resrcSoundSrcData, distFar, 56);
+OFFSET_ASSERT(resrcSoundSrcData, unk3c, 60);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 resrcSoundSheetAddSource(resrcSoundEnvSheetData_tag *a0, resrcSoundSrcData_tag *a1, appResrcUnit_tag *a2);
-s64 appResrcRefreshHold(appResrcUnit_tag *a0, appResrcUnit_tag *a1);
-void appResrcSoundPlay(appResrcUnit_tag *a0);
+s64 resrcSoundSheetAddSource(resrcSoundEnvSheetData *a0, resrcSoundSrcData *a1, appResrcUnit *a2);
+s64 appResrcRefreshHold(appResrcUnit *a0, appResrcUnit *a1);
+void appResrcSoundPlay(appResrcUnit *a0);
+void fldSetCameraAisac(void *enable, f32 value);
 s64 resrcSoundBgEnvRead(void);
 s64 resrcSoundBgEnvSync(void);
 #ifdef __cplusplus

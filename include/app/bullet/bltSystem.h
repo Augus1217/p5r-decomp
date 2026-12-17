@@ -3,295 +3,320 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcBltSystem_tag
+/// Size 0x20.
+typedef struct appResrcBltSystem_tag
 {
-    u8 unk0[24];
-    s64 pFieldManage;
-};
-SIZE_ASSERT(appResrcBltSystem_tag, 32);
-OFFSET_ASSERT(appResrcBltSystem_tag, unk0, 0);
-OFFSET_ASSERT(appResrcBltSystem_tag, pFieldManage, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pFieldManage; ///< 0x18
+} appResrcBltSystem;
+SIZE_ASSERT(appResrcBltSystem, 32);
+OFFSET_ASSERT(appResrcBltSystem, unk0, 0);
+OFFSET_ASSERT(appResrcBltSystem, pFieldManage, 24);
 
-struct bltCollisionAdjustY_tag
+/// Size 0x38.
+typedef struct bltCollisionAdjustY_tag
 {
-    u8 unk0[49];
-    u8 adjustYEnable;
-    u8 unk32[6];
-};
-SIZE_ASSERT(bltCollisionAdjustY_tag, 56);
-OFFSET_ASSERT(bltCollisionAdjustY_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionAdjustY_tag, adjustYEnable, 49);
-OFFSET_ASSERT(bltCollisionAdjustY_tag, unk32, 50);
+    u8 unk0[49]; ///< 0x0
+    u8 adjustYEnable; ///< 0x31
+    u8 unk32[6]; ///< 0x32
+} bltCollisionAdjustY;
+SIZE_ASSERT(bltCollisionAdjustY, 56);
+OFFSET_ASSERT(bltCollisionAdjustY, unk0, 0);
+OFFSET_ASSERT(bltCollisionAdjustY, adjustYEnable, 49);
+OFFSET_ASSERT(bltCollisionAdjustY, unk32, 50);
 
-struct bltCollisionWallDot_tag
+/// Size 0x38.
+typedef struct bltCollisionWallDot_tag
 {
-    u8 unk0[52];
-    f32 wallDot;
-};
-SIZE_ASSERT(bltCollisionWallDot_tag, 56);
-OFFSET_ASSERT(bltCollisionWallDot_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionWallDot_tag, wallDot, 52);
+    u8 unk0[52]; ///< 0x0
+    f32 wallDot; ///< 0x34
+} bltCollisionWallDot;
+SIZE_ASSERT(bltCollisionWallDot, 56);
+OFFSET_ASSERT(bltCollisionWallDot, unk0, 0);
+OFFSET_ASSERT(bltCollisionWallDot, wallDot, 52);
 
-struct bltCollisionWeight_tag
+/// Size 0x40.
+typedef struct bltCollisionWeight_tag
 {
-    u8 unk0[56];
-    f32 weight;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(bltCollisionWeight_tag, 64);
-OFFSET_ASSERT(bltCollisionWeight_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionWeight_tag, weight, 56);
-OFFSET_ASSERT(bltCollisionWeight_tag, unk3c, 60);
+    u8 unk0[56]; ///< 0x0
+    f32 weight; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} bltCollisionWeight;
+SIZE_ASSERT(bltCollisionWeight, 64);
+OFFSET_ASSERT(bltCollisionWeight, unk0, 0);
+OFFSET_ASSERT(bltCollisionWeight, weight, 56);
+OFFSET_ASSERT(bltCollisionWeight, unk3c, 60);
 
-struct bltFieldContextFirstLaneData_tag
+/// Size 0x68.
+typedef struct bltFieldContextFirstLaneData_tag
 {
-    u8 unk0[96];
-    s64 pUpdateFn;
-};
-SIZE_ASSERT(bltFieldContextFirstLaneData_tag, 104);
-OFFSET_ASSERT(bltFieldContextFirstLaneData_tag, unk0, 0);
-OFFSET_ASSERT(bltFieldContextFirstLaneData_tag, pUpdateFn, 96);
+    u8 unk0[96]; ///< 0x0
+    s64 pUpdateFn; ///< 0x60
+} bltFieldContextFirstLaneData;
+SIZE_ASSERT(bltFieldContextFirstLaneData, 104);
+OFFSET_ASSERT(bltFieldContextFirstLaneData, unk0, 0);
+OFFSET_ASSERT(bltFieldContextFirstLaneData, pUpdateFn, 96);
 
-struct bltFieldContextFirstLane_tag
+/// Size 0x8.
+typedef struct bltFieldContextFirstLane_tag
 {
-    bltFieldContextFirstLaneData_tag *pData;
-};
-SIZE_ASSERT(bltFieldContextFirstLane_tag, 8);
-OFFSET_ASSERT(bltFieldContextFirstLane_tag, pData, 0);
+    bltFieldContextFirstLaneData *pData; ///< 0x0
+} bltFieldContextFirstLane;
+SIZE_ASSERT(bltFieldContextFirstLane, 8);
+OFFSET_ASSERT(bltFieldContextFirstLane, pData, 0);
 
-struct bltFieldContextLastLaneData_tag
+/// Size 0x68.
+typedef struct bltFieldContextLastLaneData_tag
 {
-    u8 unk0[96];
-    s64 unk60;
-};
-SIZE_ASSERT(bltFieldContextLastLaneData_tag, 104);
-OFFSET_ASSERT(bltFieldContextLastLaneData_tag, unk0, 0);
-OFFSET_ASSERT(bltFieldContextLastLaneData_tag, unk60, 96);
+    u8 unk0[96]; ///< 0x0
+    s64 unk60; ///< 0x60
+} bltFieldContextLastLaneData;
+SIZE_ASSERT(bltFieldContextLastLaneData, 104);
+OFFSET_ASSERT(bltFieldContextLastLaneData, unk0, 0);
+OFFSET_ASSERT(bltFieldContextLastLaneData, unk60, 96);
 
-struct bltFieldContextLastLane_tag
+/// Size 0x8.
+typedef struct bltFieldContextLastLane_tag
 {
-    bltFieldContextLastLaneData_tag *unk0;
-};
-SIZE_ASSERT(bltFieldContextLastLane_tag, 8);
-OFFSET_ASSERT(bltFieldContextLastLane_tag, unk0, 0);
+    bltFieldContextLastLaneData *unk0; ///< 0x0
+} bltFieldContextLastLane;
+SIZE_ASSERT(bltFieldContextLastLane, 8);
+OFFSET_ASSERT(bltFieldContextLastLane, unk0, 0);
 
-struct bltFieldContextMiddleLaneData_tag
+/// Size 0x68.
+typedef struct bltFieldContextMiddleLaneData_tag
 {
-    u8 unk0[96];
-    s64 pUpdateFn;
-};
-SIZE_ASSERT(bltFieldContextMiddleLaneData_tag, 104);
-OFFSET_ASSERT(bltFieldContextMiddleLaneData_tag, unk0, 0);
-OFFSET_ASSERT(bltFieldContextMiddleLaneData_tag, pUpdateFn, 96);
+    u8 unk0[96]; ///< 0x0
+    s64 pUpdateFn; ///< 0x60
+} bltFieldContextMiddleLaneData;
+SIZE_ASSERT(bltFieldContextMiddleLaneData, 104);
+OFFSET_ASSERT(bltFieldContextMiddleLaneData, unk0, 0);
+OFFSET_ASSERT(bltFieldContextMiddleLaneData, pUpdateFn, 96);
 
-struct bltFieldContextMiddleLane_tag
+/// Size 0x8.
+typedef struct bltFieldContextMiddleLane_tag
 {
-    bltFieldContextMiddleLaneData_tag *pData;
-};
-SIZE_ASSERT(bltFieldContextMiddleLane_tag, 8);
-OFFSET_ASSERT(bltFieldContextMiddleLane_tag, pData, 0);
+    bltFieldContextMiddleLaneData *pData; ///< 0x0
+} bltFieldContextMiddleLane;
+SIZE_ASSERT(bltFieldContextMiddleLane, 8);
+OFFSET_ASSERT(bltFieldContextMiddleLane, pData, 0);
 
-struct bltShapeFactoryRecord_tag
+/// Size 0x58.
+typedef struct bltShapeFactoryRecord_tag
 {
-    u8 unk0[64];
-    s64 pShape;
-    s64 pScaledShape;
-    s64 pShapeAlt;
-};
-SIZE_ASSERT(bltShapeFactoryRecord_tag, 88);
-OFFSET_ASSERT(bltShapeFactoryRecord_tag, unk0, 0);
-OFFSET_ASSERT(bltShapeFactoryRecord_tag, pShape, 64);
-OFFSET_ASSERT(bltShapeFactoryRecord_tag, pScaledShape, 72);
-OFFSET_ASSERT(bltShapeFactoryRecord_tag, pShapeAlt, 80);
+    u8 unk0[64]; ///< 0x0
+    s64 pShape; ///< 0x40
+    s64 pScaledShape; ///< 0x48
+    s64 pShapeAlt; ///< 0x50
+} bltShapeFactoryRecord;
+SIZE_ASSERT(bltShapeFactoryRecord, 88);
+OFFSET_ASSERT(bltShapeFactoryRecord, unk0, 0);
+OFFSET_ASSERT(bltShapeFactoryRecord, pShape, 64);
+OFFSET_ASSERT(bltShapeFactoryRecord, pScaledShape, 72);
+OFFSET_ASSERT(bltShapeFactoryRecord, pShapeAlt, 80);
 
-struct bltSystemBoxExtent_tag
+/// Size 0xC.
+typedef struct bltSystemBoxExtent_tag
 {
-    f32 extentX;
-    f32 extentY;
-    f32 extentZ;
-};
-SIZE_ASSERT(bltSystemBoxExtent_tag, 12);
-OFFSET_ASSERT(bltSystemBoxExtent_tag, extentX, 0);
-OFFSET_ASSERT(bltSystemBoxExtent_tag, extentY, 4);
-OFFSET_ASSERT(bltSystemBoxExtent_tag, extentZ, 8);
+    f32 extentX; ///< 0x0
+    f32 extentY; ///< 0x4
+    f32 extentZ; ///< 0x8
+} bltSystemBoxExtent;
+SIZE_ASSERT(bltSystemBoxExtent, 12);
+OFFSET_ASSERT(bltSystemBoxExtent, extentX, 0);
+OFFSET_ASSERT(bltSystemBoxExtent, extentY, 4);
+OFFSET_ASSERT(bltSystemBoxExtent, extentZ, 8);
 
-struct bltSystemCharaSource_tag
+/// Size 0x28.
+typedef struct bltSystemCharaSource_tag
 {
-    u8 unk0[8];
-    s64 pFactory;
-    s64 pResrc;
-    u8 unk18[8];
-    s64 pList;
-};
-SIZE_ASSERT(bltSystemCharaSource_tag, 40);
-OFFSET_ASSERT(bltSystemCharaSource_tag, unk0, 0);
-OFFSET_ASSERT(bltSystemCharaSource_tag, pFactory, 8);
-OFFSET_ASSERT(bltSystemCharaSource_tag, pResrc, 16);
-OFFSET_ASSERT(bltSystemCharaSource_tag, unk18, 24);
-OFFSET_ASSERT(bltSystemCharaSource_tag, pList, 32);
+    u64 *pObject; ///< 0x0
+    s64 pFactory; ///< 0x8
+    s64 pResrc; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pList; ///< 0x20
+} bltSystemCharaSource;
+SIZE_ASSERT(bltSystemCharaSource, 40);
+OFFSET_ASSERT(bltSystemCharaSource, pObject, 0);
+OFFSET_ASSERT(bltSystemCharaSource, pFactory, 8);
+OFFSET_ASSERT(bltSystemCharaSource, pResrc, 16);
+OFFSET_ASSERT(bltSystemCharaSource, unk18, 24);
+OFFSET_ASSERT(bltSystemCharaSource, pList, 32);
 
-struct bltSystemFactorySet_tag
+/// Size 0x28.
+typedef struct bltSystemFactorySet_tag
 {
-    bltSystemScaledShapeFactory_tag *pScaledShapeFactory;
-    bltSystemShapeFactory_tag *pShapeFactory;
-    bltSystemObjectFactory_tag *pObjectFactory;
-    s64 unk18;
-    s64 pCollisionList;
-};
-SIZE_ASSERT(bltSystemFactorySet_tag, 40);
-OFFSET_ASSERT(bltSystemFactorySet_tag, pScaledShapeFactory, 0);
-OFFSET_ASSERT(bltSystemFactorySet_tag, pShapeFactory, 8);
-OFFSET_ASSERT(bltSystemFactorySet_tag, pObjectFactory, 16);
-OFFSET_ASSERT(bltSystemFactorySet_tag, unk18, 24);
-OFFSET_ASSERT(bltSystemFactorySet_tag, pCollisionList, 32);
+    bltSystemScaledShapeFactory *pScaledShapeFactory; ///< 0x0
+    bltSystemShapeFactory *pShapeFactory; ///< 0x8
+    bltSystemObjectFactory *pObjectFactory; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 pCollisionList; ///< 0x20
+} bltSystemFactorySet;
+SIZE_ASSERT(bltSystemFactorySet, 40);
+OFFSET_ASSERT(bltSystemFactorySet, pScaledShapeFactory, 0);
+OFFSET_ASSERT(bltSystemFactorySet, pShapeFactory, 8);
+OFFSET_ASSERT(bltSystemFactorySet, pObjectFactory, 16);
+OFFSET_ASSERT(bltSystemFactorySet, unk18, 24);
+OFFSET_ASSERT(bltSystemFactorySet, pCollisionList, 32);
 
-struct bltSystemFieldContext_tag
+/// Size 0x20.
+typedef struct bltSystemFieldContext_tag
 {
-    bltFieldContextFirstLane_tag *pFirstLane;
-    bltFieldContextMiddleLane_tag *pMiddleLane;
-    bltFieldContextLastLane_tag *pLastLane;
-    s64 pFieldManage;
-};
-SIZE_ASSERT(bltSystemFieldContext_tag, 32);
-OFFSET_ASSERT(bltSystemFieldContext_tag, pFirstLane, 0);
-OFFSET_ASSERT(bltSystemFieldContext_tag, pMiddleLane, 8);
-OFFSET_ASSERT(bltSystemFieldContext_tag, pLastLane, 16);
-OFFSET_ASSERT(bltSystemFieldContext_tag, pFieldManage, 24);
+    bltFieldContextFirstLane *pFirstLane; ///< 0x0
+    bltFieldContextMiddleLane *pMiddleLane; ///< 0x8
+    bltFieldContextLastLane *pLastLane; ///< 0x10
+    s64 pFieldManage; ///< 0x18
+} bltSystemFieldContext;
+SIZE_ASSERT(bltSystemFieldContext, 32);
+OFFSET_ASSERT(bltSystemFieldContext, pFirstLane, 0);
+OFFSET_ASSERT(bltSystemFieldContext, pMiddleLane, 8);
+OFFSET_ASSERT(bltSystemFieldContext, pLastLane, 16);
+OFFSET_ASSERT(bltSystemFieldContext, pFieldManage, 24);
 
-struct bltSystemObjectFactory_tag
+/// Size 0x8.
+typedef struct bltSystemObjectFactory_tag
 {
-    bltShapeFactoryRecord_tag *pRecord;
-};
-SIZE_ASSERT(bltSystemObjectFactory_tag, 8);
-OFFSET_ASSERT(bltSystemObjectFactory_tag, pRecord, 0);
+    bltShapeFactoryRecord *pRecord; ///< 0x0
+} bltSystemObjectFactory;
+SIZE_ASSERT(bltSystemObjectFactory, 8);
+OFFSET_ASSERT(bltSystemObjectFactory, pRecord, 0);
 
-struct bltSystemObject_tag
+/// Size 0x88.
+typedef struct bltSystemObject_tag
 {
-    u8 unk0[24];
-    s64 pSource;
-    u8 unk20[96];
-    s32 state;
-    u8 pad_84[4];
-};
-SIZE_ASSERT(bltSystemObject_tag, 136);
-OFFSET_ASSERT(bltSystemObject_tag, unk0, 0);
-OFFSET_ASSERT(bltSystemObject_tag, pSource, 24);
-OFFSET_ASSERT(bltSystemObject_tag, unk20, 32);
-OFFSET_ASSERT(bltSystemObject_tag, state, 128);
+    u8 unk0[24]; ///< 0x0
+    s64 pSource; ///< 0x18
+    u8 unk20[96]; ///< 0x20
+    s32 state; ///< 0x80
+    u8 pad_84[4]; ///< 0x84
+} bltSystemObject;
+SIZE_ASSERT(bltSystemObject, 136);
+OFFSET_ASSERT(bltSystemObject, unk0, 0);
+OFFSET_ASSERT(bltSystemObject, pSource, 24);
+OFFSET_ASSERT(bltSystemObject, unk20, 32);
+OFFSET_ASSERT(bltSystemObject, state, 128);
 
-struct bltSystemScaledShapeFactory_tag
+/// Size 0x8.
+typedef struct bltSystemScaledShapeFactory_tag
 {
-    bltShapeFactoryRecord_tag *pRecord;
-};
-SIZE_ASSERT(bltSystemScaledShapeFactory_tag, 8);
-OFFSET_ASSERT(bltSystemScaledShapeFactory_tag, pRecord, 0);
+    bltShapeFactoryRecord *pRecord; ///< 0x0
+} bltSystemScaledShapeFactory;
+SIZE_ASSERT(bltSystemScaledShapeFactory, 8);
+OFFSET_ASSERT(bltSystemScaledShapeFactory, pRecord, 0);
 
-struct bltSystemShapeFactory_tag
+/// Size 0x8.
+typedef struct bltSystemShapeFactory_tag
 {
-    bltShapeFactoryRecord_tag *pRecord;
-};
-SIZE_ASSERT(bltSystemShapeFactory_tag, 8);
-OFFSET_ASSERT(bltSystemShapeFactory_tag, pRecord, 0);
+    bltShapeFactoryRecord *pRecord; ///< 0x0
+} bltSystemShapeFactory;
+SIZE_ASSERT(bltSystemShapeFactory, 8);
+OFFSET_ASSERT(bltSystemShapeFactory, pRecord, 0);
 
-struct gameCollisionProxy_tag
+/// Size 0x10.
+typedef struct gameCollisionProxy_tag
 {
-    u8 unk0[8];
-    s16 collisionGroup;
-    s16 collisionMask;
-    u8 unkc[4];
-};
-SIZE_ASSERT(gameCollisionProxy_tag, 16);
-OFFSET_ASSERT(gameCollisionProxy_tag, unk0, 0);
-OFFSET_ASSERT(gameCollisionProxy_tag, collisionGroup, 8);
-OFFSET_ASSERT(gameCollisionProxy_tag, collisionMask, 10);
-OFFSET_ASSERT(gameCollisionProxy_tag, unkc, 12);
+    u8 unk0[8]; ///< 0x0
+    s16 collisionGroup; ///< 0x8
+    s16 collisionMask; ///< 0xA
+    u8 unkc[4]; ///< 0xC
+} gameCollisionProxy;
+SIZE_ASSERT(gameCollisionProxy, 16);
+OFFSET_ASSERT(gameCollisionProxy, unk0, 0);
+OFFSET_ASSERT(gameCollisionProxy, collisionGroup, 8);
+OFFSET_ASSERT(gameCollisionProxy, collisionMask, 10);
+OFFSET_ASSERT(gameCollisionProxy, unkc, 12);
 
-struct gameConvexResultFilter_tag
+/// Size 0x10.
+typedef struct gameConvexResultFilter_tag
 {
-    u8 unk0[12];
-    s16 collisionGroup;
-    s16 collisionMask;
-};
-SIZE_ASSERT(gameConvexResultFilter_tag, 16);
-OFFSET_ASSERT(gameConvexResultFilter_tag, unk0, 0);
-OFFSET_ASSERT(gameConvexResultFilter_tag, collisionGroup, 12);
-OFFSET_ASSERT(gameConvexResultFilter_tag, collisionMask, 14);
+    u8 unk0[12]; ///< 0x0
+    s16 collisionGroup; ///< 0xC
+    s16 collisionMask; ///< 0xE
+} gameConvexResultFilter;
+SIZE_ASSERT(gameConvexResultFilter, 16);
+OFFSET_ASSERT(gameConvexResultFilter, unk0, 0);
+OFFSET_ASSERT(gameConvexResultFilter, collisionGroup, 12);
+OFFSET_ASSERT(gameConvexResultFilter, collisionMask, 14);
 
-struct gameRayResultFilter_tag
+/// Size 0x20.
+typedef struct gameRayResultFilter_tag
 {
-    u8 unk0[24];
-    s16 groupMask;
-    s16 layerMask;
-    u8 unk1c[4];
-};
-SIZE_ASSERT(gameRayResultFilter_tag, 32);
-OFFSET_ASSERT(gameRayResultFilter_tag, unk0, 0);
-OFFSET_ASSERT(gameRayResultFilter_tag, groupMask, 24);
-OFFSET_ASSERT(gameRayResultFilter_tag, layerMask, 26);
-OFFSET_ASSERT(gameRayResultFilter_tag, unk1c, 28);
+    u8 unk0[24]; ///< 0x0
+    s16 groupMask; ///< 0x18
+    s16 layerMask; ///< 0x1A
+    u8 unk1c[4]; ///< 0x1C
+} gameRayResultFilter;
+SIZE_ASSERT(gameRayResultFilter, 32);
+OFFSET_ASSERT(gameRayResultFilter, unk0, 0);
+OFFSET_ASSERT(gameRayResultFilter, groupMask, 24);
+OFFSET_ASSERT(gameRayResultFilter, layerMask, 26);
+OFFSET_ASSERT(gameRayResultFilter, unk1c, 28);
 
-struct resrcBltSystemKey_tag
+/// Size 0x28.
+typedef struct resrcBltSystemKey_tag
 {
-    u8 unk0[32];
-    s64 pNodeList;
-};
-SIZE_ASSERT(resrcBltSystemKey_tag, 40);
-OFFSET_ASSERT(resrcBltSystemKey_tag, unk0, 0);
-OFFSET_ASSERT(resrcBltSystemKey_tag, pNodeList, 32);
+    u8 unk0[32]; ///< 0x0
+    s64 pNodeList; ///< 0x20
+} resrcBltSystemKey;
+SIZE_ASSERT(resrcBltSystemKey, 40);
+OFFSET_ASSERT(resrcBltSystemKey, unk0, 0);
+OFFSET_ASSERT(resrcBltSystemKey, pNodeList, 32);
 
-struct resrcBltSystemRef_tag
+/// Size 0x8.
+typedef struct resrcBltSystemRef_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(resrcBltSystemRef_tag, 8);
-OFFSET_ASSERT(resrcBltSystemRef_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} resrcBltSystemRef;
+SIZE_ASSERT(resrcBltSystemRef, 8);
+OFFSET_ASSERT(resrcBltSystemRef, pVtable, 0);
 
-struct resrcBltSystem_tag
+/// Size 0x28.
+typedef struct resrcBltSystem_tag
 {
-    s64 pSystem;
-    s64 pRefMain;
-    s64 pRefSub;
-    s64 pFieldManage;
-    s64 pListHandle;
-};
-SIZE_ASSERT(resrcBltSystem_tag, 40);
-OFFSET_ASSERT(resrcBltSystem_tag, pSystem, 0);
-OFFSET_ASSERT(resrcBltSystem_tag, pRefMain, 8);
-OFFSET_ASSERT(resrcBltSystem_tag, pRefSub, 16);
-OFFSET_ASSERT(resrcBltSystem_tag, pFieldManage, 24);
-OFFSET_ASSERT(resrcBltSystem_tag, pListHandle, 32);
+    s64 pSystem; ///< 0x0
+    s64 pRefMain; ///< 0x8
+    s64 pRefSub; ///< 0x10
+    s64 pFieldManage; ///< 0x18
+    s64 pListHandle; ///< 0x20
+} resrcBltSystem;
+SIZE_ASSERT(resrcBltSystem, 40);
+OFFSET_ASSERT(resrcBltSystem, pSystem, 0);
+OFFSET_ASSERT(resrcBltSystem, pRefMain, 8);
+OFFSET_ASSERT(resrcBltSystem, pRefSub, 16);
+OFFSET_ASSERT(resrcBltSystem, pFieldManage, 24);
+OFFSET_ASSERT(resrcBltSystem, pListHandle, 32);
 
 extern "C" {
 void *bltSystemCreate(void);
 void bltSystemDynamicsInitialize(void *pSystem);
-void bltSystemDelete(resrcBltSystem_tag *a0);
-char bltSystemDeleteCollision(resrcBltSystemKey_tag *a0, void *pCol);
-char bltSystemAttachObject(utlMoverWork_s *pSys, bltSystemObject_tag *a1);
+void bltSystemDelete(resrcBltSystem *a0);
+char bltSystemDeleteCollision(resrcBltSystemKey *a0, void *pCol);
+char bltSystemAttachObject(utlMoverWork_s *pSys, bltSystemObject *a1);
 char bltSystemDetachObject(utlMoverWork_s *pSys, bltObject *pObj);
-s64 bltSystemGetActiveFlag(bltSystemFieldContext_tag *a0, bltObject *a1);
-s64 bltSystemAttachFieldObject(bltSystemFieldContext_tag *a0, bltSystemFieldObject_tag *fieldObject);
-s64 bltSystemOtherObjectActive(bltSystemFieldContext_tag *a0, bltSystemFieldObject_tag *fieldObject);
-char bltSystemDeleteFieldObject(appResrcBltSystem_tag *a0, bltObject *pObj);
-utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem_tag *a0);
-bltCollision *bltSystemCreateChara(bltSystemCharaSource_tag *a0, s64 a1, long double a3, long double a4);
-bltCollision *bltSystemCreateRigidBox(bltSystemFactorySet_tag *factories, s64 arg, bltSystemBoxExtent_tag *extent);
-bltCollision *bltSystemCreateRigidSphere(bltSystemFactorySet_tag *a0, s64 a1, long double a2);
-bltCollision *bltSystemCreateRigidCylinder(bltSystemFactorySet_tag *a0, s64 a1, long double a2, long double a3);
-bltObject *bltSystemAddFieldMesh(appResrcBltSystem_tag *a0, gfdMesh_tag *a1);
-char bltSystemCheckReyHitExtra(resrcBltSystemRef_tag *a0, appResrcBltSystem_tag *a1, _VmathVector3 *startPos, _VmathVector3 *endPos, _VmathVector3 *outVec, _VmathVector3 *normalVec);
-char bltSystemCheckCapsuleHitFromObject(resrcBltSystemRef_tag *a0, void *pObject, _VmathVector3 *startPos, _VmathVector3 *endPos, f32 radius, _VmathVector3 *outVec, _VmathVector3 *normalVec);
-void bltSystemUpdate(bltSystemFieldContext_tag *a0, long double a1);
+s64 bltSystemGetActiveFlag(bltSystemFieldContext *a0, bltObject *a1);
+s64 bltSystemAttachFieldObject(bltSystemFieldContext *a0, bltSystemFieldObject *fieldObject);
+s64 bltSystemOtherObjectActive(bltSystemFieldContext *a0, bltSystemFieldObject *fieldObject);
+char bltSystemDeleteFieldObject(appResrcBltSystem *a0, bltObject *pObj);
+utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem *a0);
+bltCollision *bltSystemCreateChara(bltSystemCharaSource *a0, s64 a1, long double a3, long double a4);
+bltCollision *bltSystemCreateRigidBox(bltSystemFactorySet *factories, s64 arg, bltSystemBoxExtent *extent);
+bltCollision *bltSystemCreateRigidSphere(bltSystemFactorySet *a0, s64 a1, long double a2);
+bltCollision *bltSystemCreateRigidCylinder(bltSystemFactorySet *a0, s64 a1, long double a2, long double a3);
+bltObject *bltSystemAddFieldMesh(appResrcBltSystem *a0, gfdMesh *a1);
+char bltSystemCheckReyHitExtra(resrcBltSystemRef *a0, appResrcBltSystem *a1, _VmathVector3 *startPos, _VmathVector3 *endPos, _VmathVector3 *outVec, _VmathVector3 *normalVec);
+char bltSystemCheckCapsuleHitFromObject(resrcBltSystemRef *a0, void *pObject, _VmathVector3 *startPos, _VmathVector3 *endPos, f32 radius, _VmathVector3 *outVec, _VmathVector3 *normalVec);
+void bltSystemUpdate(bltSystemFieldContext *a0, long double a1);
 void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec);
 void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos);
-void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode_tag *pNode, _VmathVector3 *pOffset);
-void bltSystemCollisionSetAdjustYEnable(bltCollisionAdjustY_tag *a0, char enable);
-void bltSystemCollisionSetAdjustWallDot(bltCollisionWallDot_tag *a0, f32 value);
-void bltSystemCollisionSetWeight(bltCollisionWeight_tag *a0, f32 value);
-void bltSystemCollisionSetHitAttribute(void *pCollision, bltHitAttr_tag *pAttr);
+void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode *pNode, _VmathVector3 *pOffset);
+void bltSystemCollisionSetAdjustYEnable(bltCollisionAdjustY *a0, char enable);
+void bltSystemCollisionSetAdjustWallDot(bltCollisionWallDot *a0, f32 value);
+void bltSystemCollisionSetWeight(bltCollisionWeight *a0, f32 value);
+void bltSystemCollisionSetHitAttribute(void *pCollision, bltHitAttr_t *pAttr);
 s64 bltObjectSetHitAttribute(bltObject *a1, s64 attr);
 s64 bltSystemInitThunk(s64 a1, s64 a1_);
 utlListNodeWork_s *bltSystemCreateNodeThunk(void *a1, f32 a1_);
 utlListNodeWork_s *bltSystemAddNodeThunk(void *a1, f32 a1_);
 }
 
-void bltSystemCollisionListDestructor(void*pData);
+void bltSystemCollisionListDestructor(void *pData);

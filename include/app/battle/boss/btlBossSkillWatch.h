@@ -3,355 +3,210 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlBossSkillWatch_fields
+/// Size 0x38.
+class btlBossSkillWatch
 {
-    u8 m_BossState[44];
-    u8 m_bReacted;
-    u8 m_Flags[3];
-};
-SIZE_ASSERT(btlBossSkillWatch_fields, 48);
-OFFSET_ASSERT(btlBossSkillWatch_fields, m_BossState, 0);
-OFFSET_ASSERT(btlBossSkillWatch_fields, m_bReacted, 44);
-OFFSET_ASSERT(btlBossSkillWatch_fields, m_Flags, 45);
+public:
+    u8 m_BossState[44]; ///< 0x8
+    u8 m_bReacted; ///< 0x34
+    u8 m_Flags[3]; ///< 0x35
 
-struct btlBossSkillWatch
-{
-    btlBossSkillWatch_fields fields;
     virtual ~btlBossSkillWatch();
-    virtual void Initialize(btlBossSkillWatchInit_tag*a0);
+    virtual void BossPlayEventSe();
+    virtual s64 BossIsActive();
+    virtual s64 NopEnter();
+    virtual void Initialize(btlBossSkillWatchInit *a0);
     virtual s64 GetValue();
-    virtual void CreateFormationFilename(btlBossSkillWatchFormation_tag*arg, btl_Package*pkg);
-    virtual void Prepare(btlBossSkillWatchPrepare_tag*a0);
-    virtual s64 OnParticipate(btlBossSkillWatchParticipate_tag*a0, long a1, btl_action_Participate*a2);
+    virtual void StartCharacterOrder(void *a0);
+    virtual btl::CameraController *ResetCamera();
+    virtual void CreateFormationFilename(btlBossSkillWatchFormation *arg, btl::Package *pkg);
+    virtual void Prepare(btlBossSkillWatchPrepare *a0);
+    virtual s64 NopUpdate();
+    virtual s64 NopDraw();
+    virtual s64 IsEnabled();
+    virtual s64 PhaseBeginning();
+    virtual s64 NopReset();
+    virtual s64 NopInit();
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 Update();
+    virtual s64 OnParticipate(btlBossSkillWatchParticipate *a0, long a1, btl::action::Participate *a2);
+    virtual s64 NopPause();
+    virtual s64 NopResume();
+    virtual s64 OnTargetUnit();
+    virtual s64 ObjectCallIfFlag();
+    virtual s64 NopStop();
+    virtual s64 ClearUnitFlag();
+    virtual s64 Finalize();
+    virtual s64 ApplyStage();
+    virtual s64 ActionStandby();
+    virtual s64 ActionAIStart();
+    virtual s64 ActionAIEnd();
+    virtual s64 BossProsecutorCalcEfficacy();
+    virtual s64 SetSkillLastAffect();
+    virtual s64 ActionEndTurn();
+    virtual s64 ActionEndInterrupt();
+    virtual s64 ActionDispatch();
+    virtual s64 ActionPrepare();
+    virtual s64 ActionReinforcement();
+    virtual s64 IsExtensionCheckHoldUp();
+    virtual s64 IsOccurrenceHoldUp();
+    virtual s64 IsMiss();
+    virtual s64 IsRecoveryDown();
+    virtual s64 IsPersonaPreparationAppearance();
+    virtual s64 SkillLookTarget();
+    virtual s64 SkillLookEmploy();
+    virtual s64 CreateSkillBEDEffectAndSEFilename();
+    virtual s64 IsLookingTargetOnCommandview();
+    virtual s64 NopClear();
+    virtual s64 IsSwitchToChantSkillExtensionAnimation();
     virtual s64 IsSkippable();
+    virtual s64 ChangeSkillExtensionAnimation();
+    virtual s64 IsShowChantEffect();
+    virtual f64 GetSkillShotTiming();
+    virtual s64 IsLoadExtension();
+    virtual s64 NopTick();
+    virtual s64 OnEnterNoop();
+    virtual s64 GetFlagOff();
+    virtual s64 GetCountZero();
+    virtual s64 GetStateNone();
+    virtual s64 GetKindNone();
+    virtual s64 GetIndexNone();
+    virtual s64 PassThroughU32(s64 a0, s64 a1, s64 a2);
+    virtual s64 OnExitNoop();
+    virtual s64 IsAvailable();
+    virtual s64 GetInvalidId();
+    virtual s64 GetFormationNone();
+    virtual s64 GetInvalidCollisionType();
+    virtual s64 OnDrawNoop();
+    virtual s64 GetModeNone();
+    virtual s64 IsVisible();
+    virtual s64 IsEnabledAlways();
+    virtual s64 GetSlotNone();
+    virtual s64 GetUnitNone();
+    virtual s64 OnUpdateNoop();
     virtual s64 IsActive();
+    virtual s64 NoopThis();
+    virtual s64 ReturnArg(s64 a0, s64 a1, s64 a2);
+    virtual s64 ReturnZero();
+    virtual s64 ReturnZeroB();
+    virtual s64 ReturnZeroC();
+    virtual s64 ReturnZeroD();
+    virtual s64 ReturnZeroE();
+    virtual s64 ReturnZeroF();
+    virtual s64 ReturnZeroG();
+    virtual s64 ReturnZeroH();
+    virtual s64 ReturnZeroI();
+    virtual s64 NoopThisB();
+    virtual s64 ReturnOne();
+    virtual s64 ReturnZeroJ();
+    virtual s64 IsTargetable();
+    virtual s64 ReturnOneB();
+    virtual s64 ReturnZeroL();
+    virtual s64 ReturnOneC();
+    virtual bool IsUnitEnemyFlagClear(s64 a0, btlBossActionData *a1);
+    virtual s64 ReturnZeroM();
+    virtual s64 ReturnOneD();
+    virtual bool IsFlagUnset();
+    virtual void EmptyStrInitA();
+    virtual void EmptyStrInitB();
+    virtual void EmptyStrInitC();
+    virtual void EmptyStrInitD();
+    virtual void EmptyStrInitE();
+    virtual void EmptyStrInitF();
+    virtual s64 BossProsecutorIsEnemyEncounter(btlBossProsecutorUpdateWork *a0);
+    virtual void StartCutscene();
+    virtual s64 HoldUpResult();
+    virtual s64 Crossfade();
+    virtual s64 CalculateCamera();
+    virtual s64 GetCameraCollision();
+    virtual s64 ConvertCameraInvisibleFlags();
+    virtual s64 UpdateLocation();
+    virtual s64 IsAttackMovable();
+    virtual s64 IsFormationFree(s64 a0, s32 a1, s32 a2);
+    virtual s64 GetFormationData();
+    virtual s64 GetCollisionType();
+    virtual s64 AffectSkillEfficacy(s64 a0, s64 a1, s64 a2);
+    virtual f64 IsVictory();
+    virtual s64 IsResult();
+    virtual s64 PlayInfoSupport_Command();
+    virtual s64 StubFalseA();
+    virtual s64 StubTrueA();
+    virtual s64 StubTrueB();
+    virtual s64 Arg0SetValue(s32 a0);
+    virtual s64 Arg0GetValue();
+    virtual s64 StubFalseB();
+    virtual s64 StubFalseC();
+    virtual s64 StubVoidA();
+    virtual s64 StubFalseD();
+    virtual s64 StubVoidB();
+    virtual s64 StubFalseE();
+    virtual s64 TruncToU16(s64 a0);
+    virtual s64 Summon();
 };
 SIZE_ASSERT(btlBossSkillWatch, 56);
-OFFSET_ASSERT(btlBossSkillWatch, fields, 8);
+OFFSET_ASSERT(btlBossSkillWatch, m_BossState, 8);
+OFFSET_ASSERT(btlBossSkillWatch, m_bReacted, 52);
+OFFSET_ASSERT(btlBossSkillWatch, m_Flags, 53);
 
-struct btlBossSkillWatchFormation_tag
+/// Size 0x278.
+typedef struct btlBossSkillWatchFormation_tag
 {
-    u8 header[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlBossSkillWatchFormation_tag, 632);
-OFFSET_ASSERT(btlBossSkillWatchFormation_tag, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchFormation_tag, flags, 624);
+    u8 header[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlBossSkillWatchFormation;
+SIZE_ASSERT(btlBossSkillWatchFormation, 632);
+OFFSET_ASSERT(btlBossSkillWatchFormation, header, 0);
+OFFSET_ASSERT(btlBossSkillWatchFormation, flags, 624);
 
-struct btlBossSkillWatchInit_tag
+/// Size 0x278.
+typedef struct btlBossSkillWatchInit_tag
 {
-    u8 header[620];
-    u8 pad_26c[4];
-    s64 flags;
-};
-SIZE_ASSERT(btlBossSkillWatchInit_tag, 632);
-OFFSET_ASSERT(btlBossSkillWatchInit_tag, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchInit_tag, flags, 624);
+    u8 header[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlBossSkillWatchInit;
+SIZE_ASSERT(btlBossSkillWatchInit, 632);
+OFFSET_ASSERT(btlBossSkillWatchInit, header, 0);
+OFFSET_ASSERT(btlBossSkillWatchInit, flags, 624);
 
-struct btlBossSkillWatchParticipate_tag
+/// Size 0x20.
+typedef struct btlBossSkillWatchParticipate_tag
 {
-    u8 header[24];
-    s64 pUnitState;
-};
-SIZE_ASSERT(btlBossSkillWatchParticipate_tag, 32);
-OFFSET_ASSERT(btlBossSkillWatchParticipate_tag, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchParticipate_tag, pUnitState, 24);
+    u8 header[24]; ///< 0x0
+    s64 pUnitState; ///< 0x18
+} btlBossSkillWatchParticipate;
+SIZE_ASSERT(btlBossSkillWatchParticipate, 32);
+OFFSET_ASSERT(btlBossSkillWatchParticipate, header, 0);
+OFFSET_ASSERT(btlBossSkillWatchParticipate, pUnitState, 24);
 
-struct btlBossSkillWatchPrepareLink_tag
+/// Size 0x10.
+typedef struct btlBossSkillWatchPrepareLink_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossSkillWatchPrepareLink_tag, 16);
-OFFSET_ASSERT(btlBossSkillWatchPrepareLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossSkillWatchPrepareLink_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossSkillWatchPrepareLink;
+SIZE_ASSERT(btlBossSkillWatchPrepareLink, 16);
+OFFSET_ASSERT(btlBossSkillWatchPrepareLink, unk0, 0);
+OFFSET_ASSERT(btlBossSkillWatchPrepareLink, unk8, 8);
 
-struct btlBossSkillWatchPrepareState_tag
+/// Size 0x28.
+typedef struct btlBossSkillWatchPrepareState_tag
 {
-    u8 unk0[32];
-    btlBossSkillWatchPrepareLink_tag *unk20;
-};
-SIZE_ASSERT(btlBossSkillWatchPrepareState_tag, 40);
-OFFSET_ASSERT(btlBossSkillWatchPrepareState_tag, unk0, 0);
-OFFSET_ASSERT(btlBossSkillWatchPrepareState_tag, unk20, 32);
+    u8 unk0[32]; ///< 0x0
+    btlBossSkillWatchPrepareLink *unk20; ///< 0x20
+} btlBossSkillWatchPrepareState;
+SIZE_ASSERT(btlBossSkillWatchPrepareState, 40);
+OFFSET_ASSERT(btlBossSkillWatchPrepareState, unk0, 0);
+OFFSET_ASSERT(btlBossSkillWatchPrepareState, unk20, 32);
 
-struct btlBossSkillWatchPrepare_tag
+/// Size 0x118.
+typedef struct btlBossSkillWatchPrepare_tag
 {
-    u8 header[272];
-    btlBossSkillWatchPrepareState_tag *pUnitList;
-};
-SIZE_ASSERT(btlBossSkillWatchPrepare_tag, 280);
-OFFSET_ASSERT(btlBossSkillWatchPrepare_tag, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchPrepare_tag, pUnitList, 272);
-
-struct btlBossSkillWatch_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    void(*BossPlayEventSe)(btlResidentDataBossParam_tag *);
-    s64(*BossIsActive)(void);
-    s64(*NopEnter)(void);
-    void(*Initialize)(btlBossSkillWatchInit_tag *);
-    s64(*GetValue)(void);
-    void(*StartCharacterOrder)(btl_Package *, void *);
-    btl_CameraController *(*ResetCamera)(btl_Package *);
-    void(*CreateFormationFilename)(btlBossSkillWatchFormation_tag *, btl_Package *);
-    void(*Prepare)(btlBossSkillWatchPrepare_tag *);
-    s64(*NopUpdate)(void);
-    s64(*NopDraw)(void);
-    s64(*IsEnabled)(void);
-    s64(*PhaseBeginning)(void);
-    s64(*NopReset)(void);
-    s64(*NopInit)(void);
-    s64(*Load)(void);
-    s64(*IsReady)(btlBossReadyState_tag *);
-    s64(*Update)(void);
-    s64(*OnParticipate)(btlBossSkillWatchParticipate_tag *, s64, btl_action_Participate *);
-    s64(*NopPause)(void);
-    s64(*NopResume)(void);
-    s64(*OnTargetUnit)(void);
-    s64(*ObjectCallIfFlag)(btlActorFlags_tag *);
-    s64(*NopStop)(void);
-    s64(*ClearUnitFlag)(void);
-    s64(*Finalize)(void);
-    s64(*ApplyStage)(void);
-    s64(*ActionStandby)(void);
-    s64(*ActionAIStart)(void);
-    s64(*ActionAIEnd)(void);
-    s64(*BossProsecutorCalcEfficacy)(void);
-    s64(*SetSkillLastAffect)(void);
-    s64(*ActionEndTurn)(void);
-    s64(*ActionEndInterrupt)(void);
-    s64(*ActionDispatch)(void);
-    s64(*ActionPrepare)(void);
-    s64(*ActionReinforcement)(void);
-    s64(*IsExtensionCheckHoldUp)(void);
-    s64(*IsOccurrenceHoldUp)(void);
-    s64(*IsMiss)(void);
-    s64(*IsRecoveryDown)(void);
-    s64(*IsPersonaPreparationAppearance)(void);
-    s64(*SkillLookTarget)(void);
-    s64(*SkillLookEmploy)(void);
-    s64(*CreateSkillBEDEffectAndSEFilename)(void);
-    s64(*IsLookingTargetOnCommandview)(void);
-    s64(*NopClear)(void);
-    s64(*IsSwitchToChantSkillExtensionAnimation)(void);
-    s64(*IsSkippable)(void);
-    s64(*ChangeSkillExtensionAnimation)(void);
-    s64(*IsShowChantEffect)(void);
-    f64(*GetSkillShotTiming)(void);
-    s64(*IsLoadExtension)(void);
-    s64(*NopTick)(void);
-    s64(*OnEnterNoop)(void);
-    s64(*GetFlagOff)(void);
-    s64(*GetCountZero)(void);
-    s64(*GetStateNone)(void);
-    s64(*GetKindNone)(void);
-    s64(*GetIndexNone)(void);
-    s64(*PassThroughU32)(s64, s64, s64);
-    s64(*OnExitNoop)(void);
-    s64(*IsAvailable)(void);
-    s64(*GetInvalidId)(void);
-    s64(*GetFormationNone)(void);
-    s64(*GetInvalidCollisionType)(void);
-    s64(*OnDrawNoop)(void);
-    s64(*GetModeNone)(void);
-    s64(*IsVisible)(void);
-    s64(*IsEnabledAlways)(void);
-    s64(*GetSlotNone)(void);
-    s64(*GetUnitNone)(void);
-    s64(*OnUpdateNoop)(void);
-    s64(*IsActive)(void);
-    s64(*NoopThis)(void);
-    s64(*ReturnArg)(s64, s64, s64);
-    s64(*ReturnZero)(void);
-    s64(*ReturnZeroB)(void);
-    s64(*ReturnZeroC)(void);
-    s64(*ReturnZeroD)(void);
-    s64(*ReturnZeroE)(void);
-    s64(*ReturnZeroF)(void);
-    s64(*ReturnZeroG)(void);
-    s64(*ReturnZeroH)(void);
-    s64(*ReturnZeroI)(void);
-    s64(*NoopThisB)(void);
-    s64(*ReturnOne)(void);
-    s64(*ReturnZeroJ)(void);
-    s64(*IsTargetable)(void);
-    s64(*ReturnOneB)(void);
-    s64(*ReturnZeroL)(void);
-    s64(*ReturnOneC)(void);
-    bool(*IsUnitEnemyFlagClear)(s64, btlBossActionData_tag *);
-    s64(*ReturnZeroM)(void);
-    s64(*ReturnOneD)(void);
-    bool(*IsFlagUnset)(btlActor_tag *);
-    void *EmptyStrInitA;
-    void *EmptyStrInitB;
-    void *EmptyStrInitC;
-    void *EmptyStrInitD;
-    void *EmptyStrInitE;
-    void *EmptyStrInitF;
-    s64(*BossProsecutorIsEnemyEncounter)(btlBossProsecutorEncountTable_tag *, btlBossProsecutorUpdateWork_tag *);
-    void(*StartCutscene)(btlBossProsecutorCutsceneSource_tag *);
-    s64(*HoldUpResult)(void);
-    s64(*Crossfade)(void);
-    s64(*CalculateCamera)(void);
-    s64(*GetCameraCollision)(void);
-    s64(*ConvertCameraInvisibleFlags)(void);
-    s64(*UpdateLocation)(void);
-    s64(*IsAttackMovable)(void);
-    s64(*IsFormationFree)(s64, s32, s32);
-    s64(*GetFormationData)(void);
-    s64(*GetCollisionType)(void);
-    s64(*AffectSkillEfficacy)(s64, s64, s64);
-    f64(*IsVictory)(void);
-    s64(*IsResult)(void);
-    s64(*PlayInfoSupport_Command)(void);
-    s64(*StubFalseA)(void);
-    s64(*StubTrueA)(void);
-    s64(*StubTrueB)(void);
-    s64(*Arg0SetValue)(s32);
-    s64(*Arg0GetValue)(void);
-    s64(*StubFalseB)(void);
-    s64(*StubFalseC)(void);
-    s64(*StubVoidA)(void);
-    s64(*StubFalseD)(void);
-    s64(*StubVoidB)(void);
-    s64(*StubFalseE)(void);
-    s64(*TruncToU16)(s64);
-    s64(*Summon)(void);
-};
-SIZE_ASSERT(btlBossSkillWatch_vtbl, 1064);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, dtor, 0);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, BossPlayEventSe, 16);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, BossIsActive, 24);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopEnter, 32);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Initialize, 40);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetValue, 48);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StartCharacterOrder, 56);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ResetCamera, 64);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, CreateFormationFilename, 72);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Prepare, 80);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopUpdate, 88);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopDraw, 96);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsEnabled, 104);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, PhaseBeginning, 112);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopReset, 120);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopInit, 128);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Load, 136);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsReady, 144);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Update, 152);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnParticipate, 160);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopPause, 168);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopResume, 176);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnTargetUnit, 184);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ObjectCallIfFlag, 192);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopStop, 200);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ClearUnitFlag, 208);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Finalize, 216);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ApplyStage, 224);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionStandby, 232);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionAIStart, 240);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionAIEnd, 248);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, BossProsecutorCalcEfficacy, 256);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, SetSkillLastAffect, 264);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionEndTurn, 272);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionEndInterrupt, 280);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionDispatch, 288);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionPrepare, 296);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ActionReinforcement, 304);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsExtensionCheckHoldUp, 312);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsOccurrenceHoldUp, 320);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsMiss, 328);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsRecoveryDown, 336);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsPersonaPreparationAppearance, 344);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, SkillLookTarget, 352);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, SkillLookEmploy, 360);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, CreateSkillBEDEffectAndSEFilename, 368);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsLookingTargetOnCommandview, 376);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopClear, 384);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsSwitchToChantSkillExtensionAnimation, 392);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsSkippable, 400);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ChangeSkillExtensionAnimation, 408);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsShowChantEffect, 416);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetSkillShotTiming, 424);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsLoadExtension, 432);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NopTick, 440);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnEnterNoop, 448);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetFlagOff, 456);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetCountZero, 464);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetStateNone, 472);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetKindNone, 480);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetIndexNone, 488);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, PassThroughU32, 496);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnExitNoop, 504);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsAvailable, 512);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetInvalidId, 520);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetFormationNone, 528);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetInvalidCollisionType, 536);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnDrawNoop, 544);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetModeNone, 552);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsVisible, 560);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsEnabledAlways, 568);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetSlotNone, 576);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetUnitNone, 584);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, OnUpdateNoop, 592);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsActive, 600);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NoopThis, 608);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnArg, 616);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZero, 624);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroB, 632);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroC, 640);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroD, 648);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroE, 656);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroF, 664);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroG, 672);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroH, 680);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroI, 688);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, NoopThisB, 696);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnOne, 704);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroJ, 712);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsTargetable, 720);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnOneB, 728);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroL, 736);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnOneC, 744);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsUnitEnemyFlagClear, 752);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnZeroM, 760);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ReturnOneD, 768);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsFlagUnset, 776);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitA, 784);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitB, 792);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitC, 800);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitD, 808);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitE, 816);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, EmptyStrInitF, 824);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, BossProsecutorIsEnemyEncounter, 832);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StartCutscene, 840);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, HoldUpResult, 848);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Crossfade, 856);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, CalculateCamera, 864);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetCameraCollision, 872);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, ConvertCameraInvisibleFlags, 880);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, UpdateLocation, 888);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsAttackMovable, 896);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsFormationFree, 904);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetFormationData, 912);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, GetCollisionType, 920);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, AffectSkillEfficacy, 928);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsVictory, 936);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, IsResult, 944);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, PlayInfoSupport_Command, 952);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubFalseA, 960);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubTrueA, 968);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubTrueB, 976);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Arg0SetValue, 984);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Arg0GetValue, 992);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubFalseB, 1000);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubFalseC, 1008);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubVoidA, 1016);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubFalseD, 1024);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubVoidB, 1032);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, StubFalseE, 1040);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, TruncToU16, 1048);
-OFFSET_ASSERT(btlBossSkillWatch_vtbl, Summon, 1056);
+    u8 header[272]; ///< 0x0
+    btlBossSkillWatchPrepareState *pUnitList; ///< 0x110
+} btlBossSkillWatchPrepare;
+SIZE_ASSERT(btlBossSkillWatchPrepare, 280);
+OFFSET_ASSERT(btlBossSkillWatchPrepare, header, 0);
+OFFSET_ASSERT(btlBossSkillWatchPrepare, pUnitList, 272);

@@ -3,26 +3,27 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x40.
 struct btDispatcherInfo
 {
-    f32 m_timeStep;
-    s32 m_stepCount;
-    s32 m_dispatchFunc;
-    f32 m_timeOfImpact;
-    u8 m_useContinuous;
-    u8 m_unk11[7];
-    void *m_debugDraw;
-    u8 m_enableSatConvex;
-    u8 m_enableSPU;
-    u8 m_useEpa;
-    u8 m_unk23[1];
-    f32 m_allowedCcdPenetration;
-    u8 m_useConvexConservativeDistanceUtil;
-    u8 m_unk29[3];
-    f32 m_convexConservativeDistanceThreshold;
-    u8 m_convexMaxDistanceUseCPT;
-    u8 m_unk31[7];
-    void *m_stackAllocator;
+    f32 m_timeStep; ///< 0x0
+    s32 m_stepCount; ///< 0x4
+    s32 m_dispatchFunc; ///< 0x8
+    f32 m_timeOfImpact; ///< 0xC
+    u8 m_useContinuous; ///< 0x10
+    u8 m_unk11[7]; ///< 0x11
+    void *m_debugDraw; ///< 0x18
+    u8 m_enableSatConvex; ///< 0x20
+    u8 m_enableSPU; ///< 0x21
+    u8 m_useEpa; ///< 0x22
+    u8 m_unk23[1]; ///< 0x23
+    f32 m_allowedCcdPenetration; ///< 0x24
+    u8 m_useConvexConservativeDistanceUtil; ///< 0x28
+    u8 m_unk29[3]; ///< 0x29
+    f32 m_convexConservativeDistanceThreshold; ///< 0x2C
+    u8 m_convexMaxDistanceUseCPT; ///< 0x30
+    u8 m_unk31[7]; ///< 0x31
+    void *m_stackAllocator; ///< 0x38
 };
 SIZE_ASSERT(btDispatcherInfo, 64);
 OFFSET_ASSERT(btDispatcherInfo, m_timeStep, 0);
@@ -44,58 +45,34 @@ OFFSET_ASSERT(btDispatcherInfo, m_convexMaxDistanceUseCPT, 48);
 OFFSET_ASSERT(btDispatcherInfo, m_unk31, 49);
 OFFSET_ASSERT(btDispatcherInfo, m_stackAllocator, 56);
 
-struct btEmptyAlgorithm
+/// Size 0x8.
+class btEmptyAlgorithm
 {
-    struct CreateFunc;
-    typedef CreateFunc btEmptyAlgorithm_CreateFunc;
-    struct CreateFunc
+public:
+    class CreateFunc;
+    class CreateFunc
     {
+    public:
         // layout unknown: no IDB struct
         ~CreateFunc();
-        bulletCollisionAlgorithm_tag *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo&a0, btCollisionObject*a1, btCollisionObject*a2);
+        bulletCollisionAlgorithm_t *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
     };
     virtual ~btEmptyAlgorithm();
-    virtual void processCollision(btCollisionObject*a0, btCollisionObject*a1, btDispatcherInfo const&a2, btManifoldResult*a3);
-    virtual f32 calculateTimeOfImpact(btCollisionObject*a0, btCollisionObject*a1, btDispatcherInfo const&a2, btManifoldResult*a3);
-    virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold*>&a0);
+    virtual void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
+    virtual f32 calculateTimeOfImpact(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);
+    virtual void getAllContactManifolds(btAlignedObjectArray<btPersistentManifold *>&a0);
     btEmptyAlgorithm(btCollisionAlgorithmConstructionInfo const&a0);
 };
-typedef btEmptyAlgorithm::CreateFunc btEmptyAlgorithm_CreateFunc;
 SIZE_ASSERT(btEmptyAlgorithm, 8);
 
-struct btEmptyAlgorithm_vtbl
+/// Size 0x8.
+class bulletContactAdder
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(s64);
-    void(*processCollision)(s64, s64, s64, s64);
-    long double(*calculateTimeOfImpact)(f32 *, f32 *);
-    void(*getAllContactManifolds)(btAlignedObjectArray_ *);
-};
-SIZE_ASSERT(btEmptyAlgorithm_vtbl, 40);
-OFFSET_ASSERT(btEmptyAlgorithm_vtbl, dtor, 0);
-OFFSET_ASSERT(btEmptyAlgorithm_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btEmptyAlgorithm_vtbl, processCollision, 16);
-OFFSET_ASSERT(btEmptyAlgorithm_vtbl, calculateTimeOfImpact, 24);
-OFFSET_ASSERT(btEmptyAlgorithm_vtbl, getAllContactManifolds, 32);
-
-struct bulletContactAdder
-{
-    bulletContactAdder(unsigned long*a0, unsigned long*a1);
+public:
     virtual ~bulletContactAdder();
+    virtual s64 setShapeIdentifiersA(s32 a0, s32 a1);
+    virtual s64 setShapeIdentifiersB(s32 a0, s32 a1);
+    virtual void addContactPoint(f32 *a0, f32 a1);
+    bulletContactAdder(unsigned long *a0, unsigned long *a1);
 };
 SIZE_ASSERT(bulletContactAdder, 8);
-
-struct bulletContactAdder_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*setShapeIdentifiersA)(s32, s32);
-    s64(*setShapeIdentifiersB)(s32, s32);
-    void(*addContactPoint)(f32 *, f32 *, f32);
-};
-SIZE_ASSERT(bulletContactAdder_vtbl, 40);
-OFFSET_ASSERT(bulletContactAdder_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletContactAdder_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletContactAdder_vtbl, setShapeIdentifiersA, 16);
-OFFSET_ASSERT(bulletContactAdder_vtbl, setShapeIdentifiersB, 24);
-OFFSET_ASSERT(bulletContactAdder_vtbl, addContactPoint, 32);

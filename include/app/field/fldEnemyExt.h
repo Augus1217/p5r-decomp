@@ -3,79 +3,87 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldEnemyHoldStatus_tag
+/// Size 0x5C.
+typedef struct fldEnemyHoldStatus_tag
 {
-    u8 unk0[88];
-    s32 flags;
-};
-SIZE_ASSERT(fldEnemyHoldStatus_tag, 92);
-OFFSET_ASSERT(fldEnemyHoldStatus_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyHoldStatus_tag, flags, 88);
+    u8 unk0[88]; ///< 0x0
+    s32 flags; ///< 0x58
+} fldEnemyHoldStatus;
+SIZE_ASSERT(fldEnemyHoldStatus, 92);
+OFFSET_ASSERT(fldEnemyHoldStatus, unk0, 0);
+OFFSET_ASSERT(fldEnemyHoldStatus, flags, 88);
 
-struct fldEnemyLockStatus_tag
+/// Size 0x5C.
+typedef struct fldEnemyLockStatus_tag
 {
-    u8 unk0[88];
-    s32 flags;
-};
-SIZE_ASSERT(fldEnemyLockStatus_tag, 92);
-OFFSET_ASSERT(fldEnemyLockStatus_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyLockStatus_tag, flags, 88);
+    s8 lockFlags; ///< 0x0
+    u8 unk1[87]; ///< 0x1
+    s32 flags; ///< 0x58
+} fldEnemyLockStatus;
+SIZE_ASSERT(fldEnemyLockStatus, 92);
+OFFSET_ASSERT(fldEnemyLockStatus, lockFlags, 0);
+OFFSET_ASSERT(fldEnemyLockStatus, unk1, 1);
+OFFSET_ASSERT(fldEnemyLockStatus, flags, 88);
 
-struct fldEnemyPathStatus_tag
+/// Size 0x5C.
+typedef struct fldEnemyPathStatus_tag
 {
-    u8 unk0[88];
-    s32 flags;
-};
-SIZE_ASSERT(fldEnemyPathStatus_tag, 92);
-OFFSET_ASSERT(fldEnemyPathStatus_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyPathStatus_tag, flags, 88);
+    u8 unk0[88]; ///< 0x0
+    s32 flags; ///< 0x58
+} fldEnemyPathStatus;
+SIZE_ASSERT(fldEnemyPathStatus, 92);
+OFFSET_ASSERT(fldEnemyPathStatus, unk0, 0);
+OFFSET_ASSERT(fldEnemyPathStatus, flags, 88);
 
-struct fldEnemySummonEvent_tag
+/// Size 0x5C.
+typedef struct fldEnemySummonEvent_tag
 {
-    u8 unk0[76];
-    s32 done;
-    u8 unk50[8];
-    s32 flags;
-};
-SIZE_ASSERT(fldEnemySummonEvent_tag, 92);
-OFFSET_ASSERT(fldEnemySummonEvent_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemySummonEvent_tag, done, 76);
-OFFSET_ASSERT(fldEnemySummonEvent_tag, unk50, 80);
-OFFSET_ASSERT(fldEnemySummonEvent_tag, flags, 88);
+    u8 unk0[76]; ///< 0x0
+    s32 done; ///< 0x4C
+    u8 unk50[8]; ///< 0x50
+    s32 flags; ///< 0x58
+} fldEnemySummonEvent;
+SIZE_ASSERT(fldEnemySummonEvent, 92);
+OFFSET_ASSERT(fldEnemySummonEvent, unk0, 0);
+OFFSET_ASSERT(fldEnemySummonEvent, done, 76);
+OFFSET_ASSERT(fldEnemySummonEvent, unk50, 80);
+OFFSET_ASSERT(fldEnemySummonEvent, flags, 88);
 
-struct fldEnemyTask_tag
+/// Size 0x28.
+typedef struct fldEnemyTask_tag
 {
-    s64 taskParam;
-    u8 unk8[24];
-    s64 pTask;
-};
-SIZE_ASSERT(fldEnemyTask_tag, 40);
-OFFSET_ASSERT(fldEnemyTask_tag, taskParam, 0);
-OFFSET_ASSERT(fldEnemyTask_tag, unk8, 8);
-OFFSET_ASSERT(fldEnemyTask_tag, pTask, 32);
+    s64 taskParam; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pTask; ///< 0x20
+} fldEnemyTask;
+SIZE_ASSERT(fldEnemyTask, 40);
+OFFSET_ASSERT(fldEnemyTask, taskParam, 0);
+OFFSET_ASSERT(fldEnemyTask, unk8, 8);
+OFFSET_ASSERT(fldEnemyTask, pTask, 32);
 
-struct fldUnitTurnTarget_tag
+/// Size 0x670.
+typedef struct fldUnitTurnTarget_tag
 {
-    u8 unk0[280];
-    f32 turnSpeed;
-    u8 unk11c[1356];
-    s64 pEmyBase;
-};
-SIZE_ASSERT(fldUnitTurnTarget_tag, 1648);
-OFFSET_ASSERT(fldUnitTurnTarget_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitTurnTarget_tag, turnSpeed, 280);
-OFFSET_ASSERT(fldUnitTurnTarget_tag, unk11c, 284);
-OFFSET_ASSERT(fldUnitTurnTarget_tag, pEmyBase, 1640);
+    u8 unk0[280]; ///< 0x0
+    f32 turnSpeed; ///< 0x118
+    u8 unk11c[1356]; ///< 0x11C
+    s64 pEmyBase; ///< 0x668
+} fldUnitTurnTarget;
+SIZE_ASSERT(fldUnitTurnTarget, 1648);
+OFFSET_ASSERT(fldUnitTurnTarget, unk0, 0);
+OFFSET_ASSERT(fldUnitTurnTarget, turnSpeed, 280);
+OFFSET_ASSERT(fldUnitTurnTarget, unk11c, 284);
+OFFSET_ASSERT(fldUnitTurnTarget, pEmyBase, 1640);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldEnemyResetEvent(fldEnemySummonEvent_tag *a0);
-void fldEnemySetHold(fldEnemyHoldStatus_tag *a0);
-void fldEnemySetPathFlag(fldEnemyPathStatus_tag *a0, char a1);
-void fldEnemySetLock(fldEnemyLockStatus_tag *a0);
-s64 fldEnemyReleaseTask(fldEnemyTask_tag *a0);
-s64 fldEnemyCreateUnit(fldUnitTurnTarget_tag *a0);
+void fldEnemyResetEvent(fldEnemySummonEvent *a0);
+void fldEnemySetHold(fldEnemyHoldStatus *a0);
+void fldEnemySetPathFlag(fldEnemyPathStatus *a0, char a1);
+void fldEnemySetLock(fldEnemyLockStatus *a0);
+s64 fldEnemyReleaseTask(fldEnemyTask *a0);
+s64 fldEnemyCreateUnit(fldUnitTurnTarget *a0);
 #ifdef __cplusplus
 }
 #endif

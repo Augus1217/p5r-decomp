@@ -2,7 +2,7 @@
 #include "app/system/font/mesGreeting.h"
 
 INCLUDE_ASM(mesGreetingProcessStart); // void mesGreetingProcessStart()
-INCLUDE_ASM(mesGreetingMessageCalc); // void *mesGreetingMessageCalc(gfdTask_tag *id, float deltaTime)
+INCLUDE_ASM(mesGreetingMessageCalc); // void *mesGreetingMessageCalc(gfdTask *id, float deltaTime)
 INCLUDE_ASM(mesGreetingCheck); // __int64 mesGreetingCheck()
 INCLUDE_ASM(mesGreetingNop); // void mesGreetingNop()
 INCLUDE_ASM(mesGreetingSetAssistValue); // void mesGreetingSetAssistValue(__int64)

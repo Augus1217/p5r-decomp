@@ -3,86 +3,97 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpMenuBase_tag
+/// Size 0x38.
+typedef struct cmpMenuBase_tag
 {
-    s64 pVtbl;
-    s64 pParam;
-    cmpMenuExtra_tag *pExtra;
-    s64 state;
-    s64 extent;
-    s64 count;
-    s64 timer;
-};
-SIZE_ASSERT(cmpMenuBase_tag, 56);
-OFFSET_ASSERT(cmpMenuBase_tag, pVtbl, 0);
-OFFSET_ASSERT(cmpMenuBase_tag, pParam, 8);
-OFFSET_ASSERT(cmpMenuBase_tag, pExtra, 16);
-OFFSET_ASSERT(cmpMenuBase_tag, state, 24);
-OFFSET_ASSERT(cmpMenuBase_tag, extent, 32);
-OFFSET_ASSERT(cmpMenuBase_tag, count, 40);
-OFFSET_ASSERT(cmpMenuBase_tag, timer, 48);
+    s64 pVtbl; ///< 0x0
+    s64 pParam; ///< 0x8
+    cmpMenuExtra *pExtra; ///< 0x10
+    s64 state; ///< 0x18
+    s64 extent; ///< 0x20
+    s64 count; ///< 0x28
+    s64 timer; ///< 0x30
+} cmpMenuBase;
+SIZE_ASSERT(cmpMenuBase, 56);
+OFFSET_ASSERT(cmpMenuBase, pVtbl, 0);
+OFFSET_ASSERT(cmpMenuBase, pParam, 8);
+OFFSET_ASSERT(cmpMenuBase, pExtra, 16);
+OFFSET_ASSERT(cmpMenuBase, state, 24);
+OFFSET_ASSERT(cmpMenuBase, extent, 32);
+OFFSET_ASSERT(cmpMenuBase, count, 40);
+OFFSET_ASSERT(cmpMenuBase, timer, 48);
 
-struct cmpMenuExtra_tag
+/// Size 0x50.
+typedef struct cmpMenuExtra_tag
 {
-    u8 unk0[72];
-    s64 pData;
-};
-SIZE_ASSERT(cmpMenuExtra_tag, 80);
-OFFSET_ASSERT(cmpMenuExtra_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuExtra_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pData; ///< 0x48
+} cmpMenuExtra;
+SIZE_ASSERT(cmpMenuExtra, 80);
+OFFSET_ASSERT(cmpMenuExtra, unk0, 0);
+OFFSET_ASSERT(cmpMenuExtra, pData, 72);
 
-struct cmpMenuLayout_tag
+/// Size 0x28.
+typedef struct cmpMenuLayout_tag
 {
-    u8 unk0[24];
-    s32 index;
-    s32 width;
-    s32 height;
-    s32 spacing;
-};
-SIZE_ASSERT(cmpMenuLayout_tag, 40);
-OFFSET_ASSERT(cmpMenuLayout_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuLayout_tag, index, 24);
-OFFSET_ASSERT(cmpMenuLayout_tag, width, 28);
-OFFSET_ASSERT(cmpMenuLayout_tag, height, 32);
-OFFSET_ASSERT(cmpMenuLayout_tag, spacing, 36);
+    u8 unk0[24]; ///< 0x0
+    s32 index; ///< 0x18
+    s32 width; ///< 0x1C
+    s32 height; ///< 0x20
+    s32 spacing; ///< 0x24
+} cmpMenuLayout;
+SIZE_ASSERT(cmpMenuLayout, 40);
+OFFSET_ASSERT(cmpMenuLayout, unk0, 0);
+OFFSET_ASSERT(cmpMenuLayout, index, 24);
+OFFSET_ASSERT(cmpMenuLayout, width, 28);
+OFFSET_ASSERT(cmpMenuLayout, height, 32);
+OFFSET_ASSERT(cmpMenuLayout, spacing, 36);
 
-struct cmpMenuTaskHead_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class cmpMenuTaskHead_tag
 {
-    cmpMenuHeadVtable_tag *__vftable;
+public:
+    virtual ~cmpMenuTaskHead_tag();
 };
-SIZE_ASSERT(cmpMenuTaskHead_tag, 8);
-OFFSET_ASSERT(cmpMenuTaskHead_tag, __vftable, 0);
+SIZE_ASSERT(cmpMenuTaskHead, 8);
+#endif
 
-struct cmpMenuTask_tag
+/// Size 0x40.
+typedef struct cmpMenuTask_tag
 {
-    u8 unk0[16];
-    s64 pTask;
-    s32 mode;
-    u8 pad_1c[4];
-    s64 userData;
-    s32 subMode;
-    u8 pad_2c[4];
-    s64 pParam;
-    s64 unk30;
-};
-SIZE_ASSERT(cmpMenuTask_tag, 64);
-OFFSET_ASSERT(cmpMenuTask_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuTask_tag, pTask, 16);
-OFFSET_ASSERT(cmpMenuTask_tag, mode, 24);
-OFFSET_ASSERT(cmpMenuTask_tag, userData, 32);
-OFFSET_ASSERT(cmpMenuTask_tag, subMode, 40);
-OFFSET_ASSERT(cmpMenuTask_tag, pParam, 48);
-OFFSET_ASSERT(cmpMenuTask_tag, unk30, 56);
+    u8 unk0[16]; ///< 0x0
+    s64 pTask; ///< 0x10
+    s32 mode; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+    s64 userData; ///< 0x20
+    s32 subMode; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+    s64 pParam; ///< 0x30
+    s64 unk30; ///< 0x38
+} cmpMenuTask;
+SIZE_ASSERT(cmpMenuTask, 64);
+OFFSET_ASSERT(cmpMenuTask, unk0, 0);
+OFFSET_ASSERT(cmpMenuTask, pTask, 16);
+OFFSET_ASSERT(cmpMenuTask, mode, 24);
+OFFSET_ASSERT(cmpMenuTask, userData, 32);
+OFFSET_ASSERT(cmpMenuTask, subMode, 40);
+OFFSET_ASSERT(cmpMenuTask, pParam, 48);
+OFFSET_ASSERT(cmpMenuTask, unk30, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmpMenuTaskInit(cmpMenuBase_tag *a0, s64 a1);
-s64 cmpMenuBaseFinalize(cmpMenuBase_tag *a0);
-s64 cmpMenuTaskStartStub(cmpMenuTaskHead_tag *a1, s64 a1_, s64 a3);
-void cmpMenuTaskStart(cmpMenuTask_tag *a0, char *a1, cmpMenuInitParam_tag *a2);
-void cmpMenuLayoutSet(cmpMenuLayout_tag *a0, u32 a1);
-gfdTask_tag *cmpTaskRefGet(gfdTask_tag *result, u32 **a1);
+void cmpMenuTaskInit(cmpMenuBase *a0, s64 a1);
+s64 cmpMenuBaseFinalize(cmpMenuBase *a0);
+#ifdef __cplusplus
+s64 cmpMenuTaskStartStub(cmpMenuTaskHead *a1, s64 a1_, s64 a3);
+#else
+s64 cmpMenuTaskStartStub(void *a1, s64 a1_, s64 a3);
+#endif
+void cmpMenuTaskStart(cmpMenuTask *a0, char *a1, cmpMenuInitParam *a2);
+void cmpMenuLayoutSet(cmpMenuLayout *a0, u32 a1);
+gfdTask *cmpTaskRefGet(gfdTask *result, u32 **a1);
 #ifdef __cplusplus
 }
 #endif

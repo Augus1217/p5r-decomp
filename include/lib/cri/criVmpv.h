@@ -4,13 +4,13 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct CriVpdSwitch
+class CriVpdSwitch
 {
+public:
     // layout unknown: no IDB struct
     ~CriVpdSwitch();
     s64 Destroy();
 };
-#else
 #endif
 
 #ifdef __cplusplus
@@ -50,6 +50,7 @@ s64 criVmpv_GetAlphaFramePointer(s64 a0, s64 a1);
 s64 criVmpv_ReleaseAlphaFramePointer(s64 a0, s64 *a1);
 void *criVmpv_GetInterface(void);
 void *criVmpv_GetAlphaInterface(void);
+u32 criVmpv_CalcMovieHandleWorkSize(u32 num);
 s64 criVmpv_SetupMovieHandleWork(s32 a0, s64 a1, u32 a2);
 void criMvPly_SendDlgParams(s32 a0, s64 *a1, s32 *a2);
 u32 *criVmpv_CalcFrameInfo(void *a0, s64 a1);

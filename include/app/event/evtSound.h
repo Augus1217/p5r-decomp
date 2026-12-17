@@ -4,148 +4,146 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct evtSkipObject
+/// Size 0x8.
+class evtSkipObject
 {
+public:
     virtual ~evtSkipObject();
+    virtual s64 SoundGetListEnd();
 };
-#else
-struct evtSkipObject
-{
-    evtSkipObject_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(evtSkipObject, 8);
+#endif
 
-struct evtSkipObject_vtbl
+/// Size 0x80.
+typedef struct fldEffect_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*SoundGetListEnd)(void);
-};
-SIZE_ASSERT(evtSkipObject_vtbl, 24);
-OFFSET_ASSERT(evtSkipObject_vtbl, dtor, 0);
-OFFSET_ASSERT(evtSkipObject_vtbl, dtor_del, 8);
-OFFSET_ASSERT(evtSkipObject_vtbl, SoundGetListEnd, 16);
+    u8 unk0[48]; ///< 0x0
+    s32 mode; ///< 0x30
+    u8 unk34[1]; ///< 0x34
+    u8 visible; ///< 0x35
+    u8 unk36[2]; ///< 0x36
+    u8 flags; ///< 0x38
+    u8 stateFlags; ///< 0x39
+    u8 unk3a[1]; ///< 0x3A
+    u8 ctrlFlags; ///< 0x3B
+    u8 unk3c[4]; ///< 0x3C
+    s32 enabled; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    f32 phase; ///< 0x58
+    f32 pulseTimer; ///< 0x5C
+    s32 prevValue; ///< 0x60
+    f32 value; ///< 0x64
+    f32 target; ///< 0x68
+    f32 timer; ///< 0x6C
+    s32 scale; ///< 0x70
+    f32 frameTimer; ///< 0x74
+    s32 frame; ///< 0x78
+    u8 drawFlags; ///< 0x7C
+    u8 pad_7d[3]; ///< 0x7D
+} fldEffect;
+SIZE_ASSERT(fldEffect, 128);
+OFFSET_ASSERT(fldEffect, unk0, 0);
+OFFSET_ASSERT(fldEffect, mode, 48);
+OFFSET_ASSERT(fldEffect, unk34, 52);
+OFFSET_ASSERT(fldEffect, visible, 53);
+OFFSET_ASSERT(fldEffect, unk36, 54);
+OFFSET_ASSERT(fldEffect, flags, 56);
+OFFSET_ASSERT(fldEffect, stateFlags, 57);
+OFFSET_ASSERT(fldEffect, unk3a, 58);
+OFFSET_ASSERT(fldEffect, ctrlFlags, 59);
+OFFSET_ASSERT(fldEffect, unk3c, 60);
+OFFSET_ASSERT(fldEffect, enabled, 64);
+OFFSET_ASSERT(fldEffect, unk44, 68);
+OFFSET_ASSERT(fldEffect, phase, 88);
+OFFSET_ASSERT(fldEffect, pulseTimer, 92);
+OFFSET_ASSERT(fldEffect, prevValue, 96);
+OFFSET_ASSERT(fldEffect, value, 100);
+OFFSET_ASSERT(fldEffect, target, 104);
+OFFSET_ASSERT(fldEffect, timer, 108);
+OFFSET_ASSERT(fldEffect, scale, 112);
+OFFSET_ASSERT(fldEffect, frameTimer, 116);
+OFFSET_ASSERT(fldEffect, frame, 120);
+OFFSET_ASSERT(fldEffect, drawFlags, 124);
 
-struct fldEffect_tag
+/// Size 0x80.
+typedef struct fldMenuItem_tag
 {
-    u8 unk0[48];
-    s32 mode;
-    u8 unk34[1];
-    u8 visible;
-    u8 unk36[2];
-    u8 flags;
-    u8 stateFlags;
-    u8 unk3a[1];
-    u8 ctrlFlags;
-    u8 unk3c[4];
-    s32 enabled;
-    u8 unk44[20];
-    f32 phase;
-    f32 pulseTimer;
-    s32 prevValue;
-    f32 value;
-    f32 target;
-    f32 timer;
-    s32 scale;
-    f32 frameTimer;
-    s32 frame;
-    u8 drawFlags;
-    u8 pad_7d[3];
-};
-SIZE_ASSERT(fldEffect_tag, 128);
-OFFSET_ASSERT(fldEffect_tag, unk0, 0);
-OFFSET_ASSERT(fldEffect_tag, mode, 48);
-OFFSET_ASSERT(fldEffect_tag, unk34, 52);
-OFFSET_ASSERT(fldEffect_tag, visible, 53);
-OFFSET_ASSERT(fldEffect_tag, unk36, 54);
-OFFSET_ASSERT(fldEffect_tag, flags, 56);
-OFFSET_ASSERT(fldEffect_tag, stateFlags, 57);
-OFFSET_ASSERT(fldEffect_tag, unk3a, 58);
-OFFSET_ASSERT(fldEffect_tag, ctrlFlags, 59);
-OFFSET_ASSERT(fldEffect_tag, unk3c, 60);
-OFFSET_ASSERT(fldEffect_tag, enabled, 64);
-OFFSET_ASSERT(fldEffect_tag, unk44, 68);
-OFFSET_ASSERT(fldEffect_tag, phase, 88);
-OFFSET_ASSERT(fldEffect_tag, pulseTimer, 92);
-OFFSET_ASSERT(fldEffect_tag, prevValue, 96);
-OFFSET_ASSERT(fldEffect_tag, value, 100);
-OFFSET_ASSERT(fldEffect_tag, target, 104);
-OFFSET_ASSERT(fldEffect_tag, timer, 108);
-OFFSET_ASSERT(fldEffect_tag, scale, 112);
-OFFSET_ASSERT(fldEffect_tag, frameTimer, 116);
-OFFSET_ASSERT(fldEffect_tag, frame, 120);
-OFFSET_ASSERT(fldEffect_tag, drawFlags, 124);
+    s64 pSpr; ///< 0x0
+    u8 unk8[40]; ///< 0x8
+    s32 index; ///< 0x30
+    u8 isActive; ///< 0x34
+    u8 isVisible; ///< 0x35
+    u8 unk36[3]; ///< 0x36
+    s8 subFlags; ///< 0x39
+    u8 unk3a[1]; ///< 0x3A
+    s8 lockFlags; ///< 0x3B
+    u8 unk3c[4]; ///< 0x3C
+    s32 state; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    f32 posX; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    f32 posY; ///< 0x60
+    u8 unk64[12]; ///< 0x64
+    f32 scale; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s32 iconIndex; ///< 0x78
+    u8 flags; ///< 0x7C
+    u8 unk7d[1]; ///< 0x7D
+    u8 attrs; ///< 0x7E
+    u8 pad_7f[1]; ///< 0x7F
+} fldMenuItem;
+SIZE_ASSERT(fldMenuItem, 128);
+OFFSET_ASSERT(fldMenuItem, pSpr, 0);
+OFFSET_ASSERT(fldMenuItem, unk8, 8);
+OFFSET_ASSERT(fldMenuItem, index, 48);
+OFFSET_ASSERT(fldMenuItem, isActive, 52);
+OFFSET_ASSERT(fldMenuItem, isVisible, 53);
+OFFSET_ASSERT(fldMenuItem, unk36, 54);
+OFFSET_ASSERT(fldMenuItem, subFlags, 57);
+OFFSET_ASSERT(fldMenuItem, unk3a, 58);
+OFFSET_ASSERT(fldMenuItem, lockFlags, 59);
+OFFSET_ASSERT(fldMenuItem, unk3c, 60);
+OFFSET_ASSERT(fldMenuItem, state, 64);
+OFFSET_ASSERT(fldMenuItem, unk44, 68);
+OFFSET_ASSERT(fldMenuItem, posX, 88);
+OFFSET_ASSERT(fldMenuItem, unk5c, 92);
+OFFSET_ASSERT(fldMenuItem, posY, 96);
+OFFSET_ASSERT(fldMenuItem, unk64, 100);
+OFFSET_ASSERT(fldMenuItem, scale, 112);
+OFFSET_ASSERT(fldMenuItem, unk74, 116);
+OFFSET_ASSERT(fldMenuItem, iconIndex, 120);
+OFFSET_ASSERT(fldMenuItem, flags, 124);
+OFFSET_ASSERT(fldMenuItem, unk7d, 125);
+OFFSET_ASSERT(fldMenuItem, attrs, 126);
 
-struct fldMenuItem_tag
+/// Size 0x18.
+typedef struct fldMeshMaterial_tag
 {
-    s64 pSpr;
-    u8 unk8[40];
-    s32 index;
-    u8 isActive;
-    u8 isVisible;
-    u8 unk36[10];
-    s32 state;
-    u8 unk44[20];
-    f32 posX;
-    u8 unk5c[4];
-    f32 posY;
-    u8 unk64[12];
-    f32 scale;
-    u8 unk74[4];
-    s32 iconIndex;
-    u8 flags;
-    u8 unk7d[1];
-    u8 attrs;
-    u8 pad_7f[1];
-};
-SIZE_ASSERT(fldMenuItem_tag, 128);
-OFFSET_ASSERT(fldMenuItem_tag, pSpr, 0);
-OFFSET_ASSERT(fldMenuItem_tag, unk8, 8);
-OFFSET_ASSERT(fldMenuItem_tag, index, 48);
-OFFSET_ASSERT(fldMenuItem_tag, isActive, 52);
-OFFSET_ASSERT(fldMenuItem_tag, isVisible, 53);
-OFFSET_ASSERT(fldMenuItem_tag, unk36, 54);
-OFFSET_ASSERT(fldMenuItem_tag, state, 64);
-OFFSET_ASSERT(fldMenuItem_tag, unk44, 68);
-OFFSET_ASSERT(fldMenuItem_tag, posX, 88);
-OFFSET_ASSERT(fldMenuItem_tag, unk5c, 92);
-OFFSET_ASSERT(fldMenuItem_tag, posY, 96);
-OFFSET_ASSERT(fldMenuItem_tag, unk64, 100);
-OFFSET_ASSERT(fldMenuItem_tag, scale, 112);
-OFFSET_ASSERT(fldMenuItem_tag, unk74, 116);
-OFFSET_ASSERT(fldMenuItem_tag, iconIndex, 120);
-OFFSET_ASSERT(fldMenuItem_tag, flags, 124);
-OFFSET_ASSERT(fldMenuItem_tag, unk7d, 125);
-OFFSET_ASSERT(fldMenuItem_tag, attrs, 126);
-
-struct fldMeshMaterial_tag
-{
-    u8 unk0[8];
-    s32 flags;
-    u8 unkc[4];
-    s64 pMaterials;
-};
-SIZE_ASSERT(fldMeshMaterial_tag, 24);
-OFFSET_ASSERT(fldMeshMaterial_tag, unk0, 0);
-OFFSET_ASSERT(fldMeshMaterial_tag, flags, 8);
-OFFSET_ASSERT(fldMeshMaterial_tag, unkc, 12);
-OFFSET_ASSERT(fldMeshMaterial_tag, pMaterials, 16);
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pMaterials; ///< 0x10
+} fldMeshMaterial;
+SIZE_ASSERT(fldMeshMaterial, 24);
+OFFSET_ASSERT(fldMeshMaterial, unk0, 0);
+OFFSET_ASSERT(fldMeshMaterial, flags, 8);
+OFFSET_ASSERT(fldMeshMaterial, unkc, 12);
+OFFSET_ASSERT(fldMeshMaterial, pMaterials, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *evtSoundEplSetPadEnable(char a1);
-gfdTask_tag *fldUpdateMovieFlag(void);
-void addMeshTexture(fldMeshMaterial_tag *a0, gfdTexture_tag *a1, gfdTexture_tag **a3);
-void fldEffectUpdate(fldEffect_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
+gfdTask *evtSoundEplSetPadEnable(char a1);
+gfdTask *fldUpdateMovieFlag(void);
+void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3);
+void fldEffectUpdate(fldEffect *a0, f32 a1, u32 a2, char *a3, u32 a4);
 void fldDrawScreenBorder(void);
-void fldDrawMenuItem(s64 a0, fldMenuItem_tag *a1);
+void fldDrawMenuItem(s64 a0, fldMenuItem *a1);
 s64 fldSpriteDraw(sprWork_s *pSprite, s64 animId, s64 initFlags, s64 drawPrio, s64 posMode, f32 x, f32 y, f64 rotDeg, f64 scale);
 bool fldCanDrawMenu(void);
-gfdNode_tag *fldMeshCalcScreenBox(gfdMesh_tag *a0);
+gfdNode *fldMeshCalcScreenBox(gfdMesh *a0);
 f32 fldMatrix4Mul(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
-void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture_tag *a7);
+void fldDrawScreenTexture(long double a0, f64 a1, f64 a2, f64 a3, f64 a4, long double a5, s64 a6, cmpDetailPageTexture *a7);
 s64 evtSoundGetListEnd(void);
 s64 evtSoundMakeLsdPath(s64 a1);
 s64 evtSoundRequestSetup(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
@@ -153,7 +151,7 @@ s64 evtSoundRequestSetupFlags(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
 char evtSoundSyncSetup(void);
 void evtSoundRelease(s64 a1);
 s64 evtSoundStopAll(void);
-sndAppPlayer_tag *evtSoundFadeOutMainPlayer(u64 a0);
+sndAppPlayer *evtSoundFadeOutMainPlayer(u64 a0);
 s64 evtSoundStopSE(s64 a1, s64 a1_);
 s64 evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);

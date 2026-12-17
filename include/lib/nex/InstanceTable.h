@@ -4,31 +4,35 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct InstanceControl
+/// Size 0x20.
+class InstanceControl
 {
-    s64 m_unk0;
-    s32 m_unk8;
-    s32 m_unkc;
-    s64 m_unk10;
-    u8 m_unk18;
-    u8 m_unk19[7];
+public:
+    s64 m_pVtable; ///< 0x0
+    s32 m_count; ///< 0x8
+    s32 m_maxCount; ///< 0xC
+    s64 m_pOwner; ///< 0x10
+    u8 m_isActive; ///< 0x18
+    u8 m_unk19[7]; ///< 0x19
+
+    s64 SetDelegatorInstance(void *a0);
     ~InstanceControl();
-    s64 SetDelegatorInstance(void*a0);
 };
 } }
-SIZE_ASSERT(nn_nex_InstanceControl, 32);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_InstanceControl, m_unk19, 25);
+SIZE_ASSERT(nn::nex::InstanceControl, 32);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_count, 8);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_maxCount, 12);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_pOwner, 16);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_isActive, 24);
+OFFSET_ASSERT(nn::nex::InstanceControl, m_unk19, 25);
 
 namespace nn { namespace nex { 
-struct InstanceTable
+class InstanceTable
 {
+public:
     // layout unknown: no IDB struct
-    s64 AddInstance(nn_nex_InstanceControl*a0, unsigned int a1, unsigned int a2);
+    s64 AddInstance(nn::nex::InstanceControl *a0, unsigned int a1, unsigned int a2);
     ~InstanceTable();
 };
 } }

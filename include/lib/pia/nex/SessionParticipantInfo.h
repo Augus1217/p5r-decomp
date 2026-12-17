@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct SessionParticipantInfo
+class SessionParticipantInfo
 {
+public:
     // layout unknown: no IDB struct
     SessionParticipantInfo();
     void RemoveObsoleteEntry();

@@ -13,7 +13,7 @@ INCLUDE_ASM(Curl_sslCheckVersionParams); // __int64 Curl_sslCheckVersionParams(s
 INCLUDE_ASM(Curl_ssl_connect_nonblocking); // int Curl_ssl_connect_nonblocking(connectdata *, int, bool *)
 INCLUDE_ASM(Curl_ssl_kill_session); // void Curl_ssl_kill_session(curl_ssl_session *)
 INCLUDE_ASM(Curl_ssl_close_all); // void Curl_ssl_close_all(struct Curl_easy *)
-INCLUDE_ASM(curlReturnZero);
+INCLUDE_ASM(curlReturnZero); // __int64 curlReturnZero()
 INCLUDE_ASM(Curl_ssl_close); // void Curl_ssl_close(struct connectdata *, int)
 INCLUDE_ASM(Curl_ssl_engines_list); // struct curl_slist *Curl_ssl_engines_list(struct Curl_easy *)
 INCLUDE_ASM(Curl_ssl_initsessions); // int Curl_ssl_initsessions(struct Curl_easy *, unsigned __int64)

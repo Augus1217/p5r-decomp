@@ -3,164 +3,148 @@
 #include "types.h"
 #include "forward.h"
 
-struct btTriangleIndexVertexArray
+class btTriangleIndexVertexArray
 {
+public:
     // layout unknown: no IDB struct
     static void unLockVertexBase(int a0);
     void unLockReadOnlyVertexBase(int a0) const;
     s64 getNumSubParts() const;
     ~btTriangleIndexVertexArray();
-    s64 getLockedVertexIndexBase(unsigned char**a0, int&a1, PHY_ScalarType&a2, int&a3, unsigned char**a4, int&a5, int&a6, PHY_ScalarType&a7, int a8);
-    s64 getLockedReadOnlyVertexIndexBase(unsigned char const**a0, int&a1, PHY_ScalarType&a2, int&a3, unsigned char const**a4, int&a5, int&a6, PHY_ScalarType&a7, int a8) const;
+    s64 getLockedVertexIndexBase(unsigned char **a0, int &a1, PHY_ScalarType &a2, int &a3, unsigned char **a4, int &a5, int &a6, PHY_ScalarType &a7, int a8);
+    s64 getLockedReadOnlyVertexIndexBase(unsigned char const**a0, int &a1, PHY_ScalarType &a2, int &a3, unsigned char const**a4, int &a5, int &a6, PHY_ScalarType &a7, int a8) const;
     bool hasPremadeAabb() const;
     s64 setPremadeAabb(btVector3 const&a0, btVector3 const&a1) const;
-    s64 getPremadeAabb(btVector3*a0, btVector3*a1) const;
+    s64 getPremadeAabb(btVector3 *a0, btVector3 *a1) const;
     void preallocateVertices(int a0);
 };
 
-struct bulletIndexVertexArray_tag
+/// Size 0x38.
+typedef struct bulletIndexVertexArray_tag
 {
-    s64 pVtbl;
-    u8 unk8[32];
-    s64 pCache;
-    u8 isReady;
-    u8 unk31[7];
-};
-SIZE_ASSERT(bulletIndexVertexArray_tag, 56);
-OFFSET_ASSERT(bulletIndexVertexArray_tag, pVtbl, 0);
-OFFSET_ASSERT(bulletIndexVertexArray_tag, unk8, 8);
-OFFSET_ASSERT(bulletIndexVertexArray_tag, pCache, 40);
-OFFSET_ASSERT(bulletIndexVertexArray_tag, isReady, 48);
-OFFSET_ASSERT(bulletIndexVertexArray_tag, unk31, 49);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    s64 pCache; ///< 0x28
+    u8 isReady; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+} bulletIndexVertexArray;
+SIZE_ASSERT(bulletIndexVertexArray, 56);
+OFFSET_ASSERT(bulletIndexVertexArray, pVtbl, 0);
+OFFSET_ASSERT(bulletIndexVertexArray, unk8, 8);
+OFFSET_ASSERT(bulletIndexVertexArray, pCache, 40);
+OFFSET_ASSERT(bulletIndexVertexArray, isReady, 48);
+OFFSET_ASSERT(bulletIndexVertexArray, unk31, 49);
 
-struct bulletPairInput_tag
+/// Size 0x10.
+typedef struct bulletPairInput_tag
 {
-    u8 unk0[8];
-    s64 pPairCache;
-};
-SIZE_ASSERT(bulletPairInput_tag, 16);
-OFFSET_ASSERT(bulletPairInput_tag, unk0, 0);
-OFFSET_ASSERT(bulletPairInput_tag, pPairCache, 8);
+    s64 pairValue; ///< 0x0
+    s64 pPairCache; ///< 0x8
+} bulletPairInput;
+SIZE_ASSERT(bulletPairInput, 16);
+OFFSET_ASSERT(bulletPairInput, pairValue, 0);
+OFFSET_ASSERT(bulletPairInput, pPairCache, 8);
 
-struct bulletPairOutput_tag
+/// Size 0x10.
+typedef struct bulletPairOutput_tag
 {
-    u8 unk0[8];
-    s64 pPair;
-};
-SIZE_ASSERT(bulletPairOutput_tag, 16);
-OFFSET_ASSERT(bulletPairOutput_tag, unk0, 0);
-OFFSET_ASSERT(bulletPairOutput_tag, pPair, 8);
+    s64 pairValue; ///< 0x0
+    s64 pPair; ///< 0x8
+} bulletPairOutput;
+SIZE_ASSERT(bulletPairOutput, 16);
+OFFSET_ASSERT(bulletPairOutput, pairValue, 0);
+OFFSET_ASSERT(bulletPairOutput, pPair, 8);
 
-struct bulletStatusRecord_tag
+/// Size 0x48.
+typedef struct bulletStatusRecord_tag
 {
-    u8 unk0[64];
-    s32 state;
-    u8 unk44[4];
-};
-SIZE_ASSERT(bulletStatusRecord_tag, 72);
-OFFSET_ASSERT(bulletStatusRecord_tag, unk0, 0);
-OFFSET_ASSERT(bulletStatusRecord_tag, state, 64);
-OFFSET_ASSERT(bulletStatusRecord_tag, unk44, 68);
+    u8 unk0[64]; ///< 0x0
+    s32 state; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} bulletStatusRecord;
+SIZE_ASSERT(bulletStatusRecord, 72);
+OFFSET_ASSERT(bulletStatusRecord, unk0, 0);
+OFFSET_ASSERT(bulletStatusRecord, state, 64);
+OFFSET_ASSERT(bulletStatusRecord, unk44, 68);
 
-struct bulletSubPartTable_tag
+/// Size 0x30.
+typedef struct bulletSubPartTable_tag
 {
-    u8 unk0[40];
-    s64 pParts;
-};
-SIZE_ASSERT(bulletSubPartTable_tag, 48);
-OFFSET_ASSERT(bulletSubPartTable_tag, unk0, 0);
-OFFSET_ASSERT(bulletSubPartTable_tag, pParts, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pParts; ///< 0x28
+} bulletSubPartTable;
+SIZE_ASSERT(bulletSubPartTable, 48);
+OFFSET_ASSERT(bulletSubPartTable, unk0, 0);
+OFFSET_ASSERT(bulletSubPartTable, pParts, 40);
 
-struct bulletSubPartView_tag
+/// Size 0x30.
+typedef struct bulletSubPartView_tag
 {
-    u8 unk0[40];
-    s64 pParts;
-};
-SIZE_ASSERT(bulletSubPartView_tag, 48);
-OFFSET_ASSERT(bulletSubPartView_tag, unk0, 0);
-OFFSET_ASSERT(bulletSubPartView_tag, pParts, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pParts; ///< 0x28
+} bulletSubPartView;
+SIZE_ASSERT(bulletSubPartView, 48);
+OFFSET_ASSERT(bulletSubPartView, unk0, 0);
+OFFSET_ASSERT(bulletSubPartView, pParts, 40);
 
-struct bulletTriangleMesh_fields
+/// Size 0x38.
+class bulletTriangleMesh
 {
-    u8 m_unk8[32];
-    s64 m_pData;
-    u8 m_Owned;
-    u8 m_unk31[7];
-};
-SIZE_ASSERT(bulletTriangleMesh_fields, 48);
-OFFSET_ASSERT(bulletTriangleMesh_fields, m_unk8, 0);
-OFFSET_ASSERT(bulletTriangleMesh_fields, m_pData, 32);
-OFFSET_ASSERT(bulletTriangleMesh_fields, m_Owned, 40);
-OFFSET_ASSERT(bulletTriangleMesh_fields, m_unk31, 41);
+public:
+    u8 m_unk8[32]; ///< 0x8
+    s64 m_pData; ///< 0x28
+    u8 m_Owned; ///< 0x30
+    u8 m_unk31[7]; ///< 0x31
 
-struct bulletTriangleMesh
-{
-    bulletTriangleMesh_fields fields;
     virtual ~bulletTriangleMesh();
+    virtual s64 InternalProcessAllTriangles(s64 a0);
+    virtual s64 getLockedVertexIndexBase(u32 *a0, u32 *a1, u32 *a2, u64 *a3, u32 *a4, u32 *a5, u32 *a6, s32 a7);
+    virtual s64 getLockedReadOnlyVertexIndexBase(u32 *a0, u32 *a1, u32 *a2, u64 *a3, u32 *a4, u32 *a5, u32 *a6, s32 a7);
+    virtual void unLockVertexBase();
+    virtual void unLockReadOnlyVertexBase();
+    virtual s64 getNumSubParts();
+    virtual void preallocateVertices();
+    virtual void preallocateIndices();
+    virtual bool hasPremadeAabb();
+    virtual s64 setPremadeAabb(u64 *a0);
+    virtual s64 getPremadeAabb(u64 *a0);
+    virtual s64 calculateSerializeBufferSize();
+    virtual const char *serialize(s64 a0, s64 *a1);
 };
 SIZE_ASSERT(bulletTriangleMesh, 56);
-OFFSET_ASSERT(bulletTriangleMesh, fields, 8);
+OFFSET_ASSERT(bulletTriangleMesh, m_unk8, 8);
+OFFSET_ASSERT(bulletTriangleMesh, m_pData, 40);
+OFFSET_ASSERT(bulletTriangleMesh, m_Owned, 48);
+OFFSET_ASSERT(bulletTriangleMesh, m_unk31, 49);
 
-struct bulletTriangleMesh_vtbl
+/// Size 0x10.
+typedef struct bulletWorkInput_tag
 {
-    void(*vf0)(void);
-    s64(*dtor)(void);
-    s64(*InternalProcessAllTriangles)(s64);
-    s64(*vf3)(u64 *, u32 *, u32 *, u32 *, u64 *, u32 *, u32 *, u32 *, s32);
-    s64(*vf4)(u64 *, u32 *, u32 *, u32 *, u64 *, u32 *, u32 *, u32 *, s32);
-    void(*vf5)(void);
-    void(*unLockReadOnlyVertexBase)(void);
-    s64(*getNumSubParts)(void);
-    void(*preallocateVertices)(void);
-    void *vf9;
-    bool(*vf10)(void);
-    s64(*vf11)(s64 *, u64 *);
-    s64(*vf12)(u64 *, u64 *);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64 *);
-};
-SIZE_ASSERT(bulletTriangleMesh_vtbl, 120);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf0, 0);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, dtor, 8);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, InternalProcessAllTriangles, 16);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf5, 40);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, unLockReadOnlyVertexBase, 48);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, getNumSubParts, 56);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, preallocateVertices, 64);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf9, 72);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf10, 80);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf11, 88);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, vf12, 96);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, calculateSerializeBufferSize, 104);
-OFFSET_ASSERT(bulletTriangleMesh_vtbl, serialize, 112);
+    s64 workId; ///< 0x0
+    s64 pInput; ///< 0x8
+} bulletWorkInput;
+SIZE_ASSERT(bulletWorkInput, 16);
+OFFSET_ASSERT(bulletWorkInput, workId, 0);
+OFFSET_ASSERT(bulletWorkInput, pInput, 8);
 
-struct bulletWorkInput_tag
+/// Size 0x48.
+typedef struct bulletWorkItem_tag
 {
-    u8 unk0[8];
-    s64 pInput;
-};
-SIZE_ASSERT(bulletWorkInput_tag, 16);
-OFFSET_ASSERT(bulletWorkInput_tag, unk0, 0);
-OFFSET_ASSERT(bulletWorkInput_tag, pInput, 8);
+    u8 unk0[64]; ///< 0x0
+    s32 state; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} bulletWorkItem;
+SIZE_ASSERT(bulletWorkItem, 72);
+OFFSET_ASSERT(bulletWorkItem, unk0, 0);
+OFFSET_ASSERT(bulletWorkItem, state, 64);
+OFFSET_ASSERT(bulletWorkItem, unk44, 68);
 
-struct bulletWorkItem_tag
+/// Size 0x10.
+typedef struct bulletWorkOutput_tag
 {
-    u8 unk0[64];
-    s32 state;
-    u8 unk44[4];
-};
-SIZE_ASSERT(bulletWorkItem_tag, 72);
-OFFSET_ASSERT(bulletWorkItem_tag, unk0, 0);
-OFFSET_ASSERT(bulletWorkItem_tag, state, 64);
-OFFSET_ASSERT(bulletWorkItem_tag, unk44, 68);
-
-struct bulletWorkOutput_tag
-{
-    u8 unk0[8];
-    s64 pOutput;
-};
-SIZE_ASSERT(bulletWorkOutput_tag, 16);
-OFFSET_ASSERT(bulletWorkOutput_tag, unk0, 0);
-OFFSET_ASSERT(bulletWorkOutput_tag, pOutput, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pOutput; ///< 0x8
+} bulletWorkOutput;
+SIZE_ASSERT(bulletWorkOutput, 16);
+OFFSET_ASSERT(bulletWorkOutput, unk0, 0);
+OFFSET_ASSERT(bulletWorkOutput, pOutput, 8);

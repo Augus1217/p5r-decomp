@@ -3,34 +3,36 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcObjSetBody_tag
+/// Size 0x52A0.
+typedef struct appResrcObjSetBody_tag
 {
-    u8 unk0[21144];
-    s64 owner;
-};
-SIZE_ASSERT(appResrcObjSetBody_tag, 21152);
-OFFSET_ASSERT(appResrcObjSetBody_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetBody_tag, owner, 21144);
+    u8 unk0[21144]; ///< 0x0
+    s64 owner; ///< 0x5298
+} appResrcObjSetBody;
+SIZE_ASSERT(appResrcObjSetBody, 21152);
+OFFSET_ASSERT(appResrcObjSetBody, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetBody, owner, 21144);
 
-struct appResrcObjSetWork_tag
+/// Size 0x50.
+typedef struct appResrcObjSetWork_tag
 {
-    u8 unk0[72];
-    appResrcObjSetBody_tag *pBody;
-};
-SIZE_ASSERT(appResrcObjSetWork_tag, 80);
-OFFSET_ASSERT(appResrcObjSetWork_tag, unk0, 0);
-OFFSET_ASSERT(appResrcObjSetWork_tag, pBody, 72);
+    u8 unk0[72]; ///< 0x0
+    appResrcObjSetBody *pBody; ///< 0x48
+} appResrcObjSetWork;
+SIZE_ASSERT(appResrcObjSetWork, 80);
+OFFSET_ASSERT(appResrcObjSetWork, unk0, 0);
+OFFSET_ASSERT(appResrcObjSetWork, pBody, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 taskUpdate(gfdTask_tag *id, long double deltaTime);
-s64 taskShutdown(gfdTask_tag *a0);
-gfdTask_tag *fldGrassCreateFromMesh(gfdTask_tag *a_ParentTaskID, gfdMesh_tag *pMesh, gfdNode_tag *pNode);
-void fldGrassSetCollideNode(gfdTask_tag *task, gfdNode_tag *pNode);
-void fldGrassEraseCollideNode(gfdTask_tag *task, gfdNode_tag *pNode);
+s64 taskUpdate(gfdTask *id, long double deltaTime);
+s64 taskShutdown(gfdTask *a0);
+gfdTask *fldGrassCreateFromMesh(gfdTask *a_ParentTaskID, gfdMesh *pMesh, gfdNode *pNode);
+void fldGrassSetCollideNode(gfdTask *task, gfdNode *pNode);
+void fldGrassEraseCollideNode(gfdTask *task, gfdNode *pNode);
 void appResrcGetDevMemEntry(void *pDst, u8 index);
-void appResrcSetObjWork(appResrcObjSetWork_tag *a0, s64 a1);
+void appResrcSetObjWork(appResrcObjSetWork *a0, s64 a1);
 #ifdef __cplusplus
 }
 #endif

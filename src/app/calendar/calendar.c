@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/calendar/calendar.h"
 
-INCLUDE_ASM(startCalendar); // gfdTask_tag *startCalendar()
+INCLUDE_ASM(startCalendar); // gfdTask *startCalendar()
 INCLUDE_ASM(calendarCheckMenu); // char calendarCheckMenu()
 INCLUDE_ASM(calendarExitMenu); // void calendarExitMenu()
 INCLUDE_ASM(calendarInputCallMenu); // void calendarInputCallMenu(void *data)
@@ -63,6 +63,6 @@ INCLUDE_ASM(cldGetFieldWeather); // __int64 cldGetFieldWeather(__int64 a1)
 INCLUDE_ASM(cldGetFclTime); // char cldGetFclTime(int mon, int day)
 INCLUDE_ASM(cldIsPublicHoliday); // __int64 cldIsPublicHoliday(__int64 a1)
 INCLUDE_ASM(cldGetDayFlags); // __int64 cldGetDayFlags(__int64 a1)
-INCLUDE_ASM(cldSchedulerTaskUpdate); // int cldSchedulerTaskUpdate(gfdTask_tag *, float)
-INCLUDE_ASM(cldTaskDestroy); // int cldTaskDestroy(gfdTask_tag *)
+INCLUDE_ASM(cldSchedulerTaskUpdate); // int cldSchedulerTaskUpdate(gfdTask *, float)
+INCLUDE_ASM(cldTaskDestroy); // int cldTaskDestroy(gfdTask *)
 INCLUDE_ASM(cldTaskNoop); // int cldTaskNoop()

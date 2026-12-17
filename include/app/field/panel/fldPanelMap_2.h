@@ -7,12 +7,13 @@
 #include "app/battle/camera/btlCamera.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
 
+/// Size 0x8.
 union _E3E5ED3EFA1286F4AE3D37C03EB4EA7F
 {
-    u8 b[8];
-    s16 i16[4];
-    f32 f32_[2];
-    s64 i64[1];
+    u8 b[8]; ///< 0x0
+    s16 i16[4]; ///< 0x0
+    f32 f32_[2]; ///< 0x0
+    s64 i64[1]; ///< 0x0
 };
 SIZE_ASSERT(_E3E5ED3EFA1286F4AE3D37C03EB4EA7F, 8);
 OFFSET_ASSERT(_E3E5ED3EFA1286F4AE3D37C03EB4EA7F, b, 0);
@@ -20,3442 +21,3774 @@ OFFSET_ASSERT(_E3E5ED3EFA1286F4AE3D37C03EB4EA7F, i16, 0);
 OFFSET_ASSERT(_E3E5ED3EFA1286F4AE3D37C03EB4EA7F, f32_, 0);
 OFFSET_ASSERT(_E3E5ED3EFA1286F4AE3D37C03EB4EA7F, i64, 0);
 
-struct campDrawEffect_tag
+/// Size 0x50.
+typedef struct campDrawEffect_tag
 {
-    u8 unk0[64];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    s32 seed;
-};
-SIZE_ASSERT(campDrawEffect_tag, 80);
-OFFSET_ASSERT(campDrawEffect_tag, unk0, 0);
-OFFSET_ASSERT(campDrawEffect_tag, posX, 64);
-OFFSET_ASSERT(campDrawEffect_tag, posY, 68);
-OFFSET_ASSERT(campDrawEffect_tag, posZ, 72);
-OFFSET_ASSERT(campDrawEffect_tag, seed, 76);
+    u8 unk0[64]; ///< 0x0
+    f32 posX; ///< 0x40
+    f32 posY; ///< 0x44
+    f32 posZ; ///< 0x48
+    s32 seed; ///< 0x4C
+} campDrawEffect;
+SIZE_ASSERT(campDrawEffect, 80);
+OFFSET_ASSERT(campDrawEffect, unk0, 0);
+OFFSET_ASSERT(campDrawEffect, posX, 64);
+OFFSET_ASSERT(campDrawEffect, posY, 68);
+OFFSET_ASSERT(campDrawEffect, posZ, 72);
+OFFSET_ASSERT(campDrawEffect, seed, 76);
 
-struct cmpDrawParam_tag
+/// Size 0x30.
+typedef struct cmpDrawParam_tag
 {
-    s32 posX;
-    u8 unk4[8];
-    f32 posY;
-    f32 posZ;
-    u8 unk14[4];
-    f32 fadeStart;
-    f32 scale;
-    f32 alpha;
-    s16 index;
-    u8 unk26[6];
-    u8 flags;
-    u8 visible;
-    u8 unk2e[2];
-};
-SIZE_ASSERT(cmpDrawParam_tag, 48);
-OFFSET_ASSERT(cmpDrawParam_tag, posX, 0);
-OFFSET_ASSERT(cmpDrawParam_tag, unk4, 4);
-OFFSET_ASSERT(cmpDrawParam_tag, posY, 12);
-OFFSET_ASSERT(cmpDrawParam_tag, posZ, 16);
-OFFSET_ASSERT(cmpDrawParam_tag, unk14, 20);
-OFFSET_ASSERT(cmpDrawParam_tag, fadeStart, 24);
-OFFSET_ASSERT(cmpDrawParam_tag, scale, 28);
-OFFSET_ASSERT(cmpDrawParam_tag, alpha, 32);
-OFFSET_ASSERT(cmpDrawParam_tag, index, 36);
-OFFSET_ASSERT(cmpDrawParam_tag, unk26, 38);
-OFFSET_ASSERT(cmpDrawParam_tag, flags, 44);
-OFFSET_ASSERT(cmpDrawParam_tag, visible, 45);
-OFFSET_ASSERT(cmpDrawParam_tag, unk2e, 46);
+    s32 posX; ///< 0x0
+    f32 slotIdx; ///< 0x4
+    s32 height; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 posZ; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 fadeStart; ///< 0x18
+    f32 scale; ///< 0x1C
+    f32 alpha; ///< 0x20
+    s16 index; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s16 stepCount; ///< 0x28
+    s16 drawMode; ///< 0x2A
+    u8 flags; ///< 0x2C
+    u8 visible; ///< 0x2D
+    u8 unk2e[2]; ///< 0x2E
+} cmpDrawParam;
+SIZE_ASSERT(cmpDrawParam, 48);
+OFFSET_ASSERT(cmpDrawParam, posX, 0);
+OFFSET_ASSERT(cmpDrawParam, slotIdx, 4);
+OFFSET_ASSERT(cmpDrawParam, height, 8);
+OFFSET_ASSERT(cmpDrawParam, posY, 12);
+OFFSET_ASSERT(cmpDrawParam, posZ, 16);
+OFFSET_ASSERT(cmpDrawParam, unk14, 20);
+OFFSET_ASSERT(cmpDrawParam, fadeStart, 24);
+OFFSET_ASSERT(cmpDrawParam, scale, 28);
+OFFSET_ASSERT(cmpDrawParam, alpha, 32);
+OFFSET_ASSERT(cmpDrawParam, index, 36);
+OFFSET_ASSERT(cmpDrawParam, unk26, 38);
+OFFSET_ASSERT(cmpDrawParam, stepCount, 40);
+OFFSET_ASSERT(cmpDrawParam, drawMode, 42);
+OFFSET_ASSERT(cmpDrawParam, flags, 44);
+OFFSET_ASSERT(cmpDrawParam, visible, 45);
+OFFSET_ASSERT(cmpDrawParam, unk2e, 46);
 
-struct cmpMapPanelMain_tag
+/// Size 0x2EE0.
+typedef struct cmpMapPanelMain_tag
 {
-    u8 unk0[8];
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    s32 mode;
-    u8 unk10[48];
-    s64 pSprite;
-    u8 unk48[8];
-    s64 pRectColor;
-    u8 unk58[48];
-    f32 posTimer;
-    u8 unk8c[16];
-    s32 posState;
-    u8 unka0[312];
-    f32 workPosX;
-    u8 unk1dc[16];
-    s32 workState;
-    u8 unk1f0[1656];
-    f32 camX;
-    u8 unk86c[16];
-    s32 camMode;
-    u8 unk880[4];
-    f32 lerpFrom;
-    u8 unk888[4];
-    f32 lerpTo;
-    u8 unk890[8];
-    f32 baseX;
-    u8 unk89c[16];
-    s32 baseState;
-    u8 unk8b0[504];
-    f32 selX;
-    u8 unkaac[16];
-    s32 selMode;
-    u8 unkac0[24];
-    f32 selScale;
-    u8 unkadc[16];
-    s32 selVisible;
-    u8 unkaf0[24];
-    f32 listX;
-    u8 unkb0c[16];
-    s32 listMode;
-    u8 unkb20[24];
-    f32 listY;
-    u8 unkb3c[16];
-    s32 listState;
-    u8 unkb50[120];
-    f32 ptX;
-    f32 ptY;
-    f32 ptSize;
-    u8 unkbd4[24];
-    f32 ptVelX;
-    f32 ptVelY;
-    f32 ptVelZoom;
-    u8 unkbf8[1756];
-    s32 pendingMode;
-    u8 unk12d8[1432];
-    s16 cursorIdx;
-    u8 unk1872[250];
-    f32 clipX;
-    f32 clipY;
-    u8 unk1974[1248];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk1e60[2088];
-    s16 itemIdx;
-    s16 itemPrevIdx;
-    u8 unk268c[600];
-    u8 miscFlags;
-    u8 unk28e5[25];
-    u8 drawFlags;
-    u8 unk28ff[13];
-    f32 posX;
-    f32 posY;
-    u8 unk2914[16];
-    f32 slotX;
-    u8 unk2928[12];
-    f32 slotScale;
-    u8 unk2938[12];
-    f32 ctrX;
-    f32 ctrY;
-    u8 unk294c[16];
-    f32 ctrScale;
-    u8 unk2960[16];
-    s64 pTexture;
-    u8 unk2978[1376];
-    _B6733AC314D88DA0C444A622E59D68DE stateFlags;
-    u8 unk2edc[4];
-};
-SIZE_ASSERT(cmpMapPanelMain_tag, 12000);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk0, 0);
-OFFSET_ASSERT(cmpMapPanelMain_tag, flags, 8);
-OFFSET_ASSERT(cmpMapPanelMain_tag, mode, 12);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk10, 16);
-OFFSET_ASSERT(cmpMapPanelMain_tag, pSprite, 64);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk48, 72);
-OFFSET_ASSERT(cmpMapPanelMain_tag, pRectColor, 80);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk58, 88);
-OFFSET_ASSERT(cmpMapPanelMain_tag, posTimer, 136);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk8c, 140);
-OFFSET_ASSERT(cmpMapPanelMain_tag, posState, 156);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unka0, 160);
-OFFSET_ASSERT(cmpMapPanelMain_tag, workPosX, 472);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk1dc, 476);
-OFFSET_ASSERT(cmpMapPanelMain_tag, workState, 492);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk1f0, 496);
-OFFSET_ASSERT(cmpMapPanelMain_tag, camX, 2152);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk86c, 2156);
-OFFSET_ASSERT(cmpMapPanelMain_tag, camMode, 2172);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk880, 2176);
-OFFSET_ASSERT(cmpMapPanelMain_tag, lerpFrom, 2180);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk888, 2184);
-OFFSET_ASSERT(cmpMapPanelMain_tag, lerpTo, 2188);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk890, 2192);
-OFFSET_ASSERT(cmpMapPanelMain_tag, baseX, 2200);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk89c, 2204);
-OFFSET_ASSERT(cmpMapPanelMain_tag, baseState, 2220);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk8b0, 2224);
-OFFSET_ASSERT(cmpMapPanelMain_tag, selX, 2728);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkaac, 2732);
-OFFSET_ASSERT(cmpMapPanelMain_tag, selMode, 2748);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkac0, 2752);
-OFFSET_ASSERT(cmpMapPanelMain_tag, selScale, 2776);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkadc, 2780);
-OFFSET_ASSERT(cmpMapPanelMain_tag, selVisible, 2796);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkaf0, 2800);
-OFFSET_ASSERT(cmpMapPanelMain_tag, listX, 2824);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkb0c, 2828);
-OFFSET_ASSERT(cmpMapPanelMain_tag, listMode, 2844);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkb20, 2848);
-OFFSET_ASSERT(cmpMapPanelMain_tag, listY, 2872);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkb3c, 2876);
-OFFSET_ASSERT(cmpMapPanelMain_tag, listState, 2892);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkb50, 2896);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptX, 3016);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptY, 3020);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptSize, 3024);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkbd4, 3028);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptVelX, 3052);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptVelY, 3056);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ptVelZoom, 3060);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unkbf8, 3064);
-OFFSET_ASSERT(cmpMapPanelMain_tag, pendingMode, 4820);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk12d8, 4824);
-OFFSET_ASSERT(cmpMapPanelMain_tag, cursorIdx, 6256);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk1872, 6258);
-OFFSET_ASSERT(cmpMapPanelMain_tag, clipX, 6508);
-OFFSET_ASSERT(cmpMapPanelMain_tag, clipY, 6512);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk1974, 6516);
-OFFSET_ASSERT(cmpMapPanelMain_tag, offX, 7764);
-OFFSET_ASSERT(cmpMapPanelMain_tag, offY, 7768);
-OFFSET_ASSERT(cmpMapPanelMain_tag, offZ, 7772);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk1e60, 7776);
-OFFSET_ASSERT(cmpMapPanelMain_tag, itemIdx, 9864);
-OFFSET_ASSERT(cmpMapPanelMain_tag, itemPrevIdx, 9866);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk268c, 9868);
-OFFSET_ASSERT(cmpMapPanelMain_tag, miscFlags, 10468);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk28e5, 10469);
-OFFSET_ASSERT(cmpMapPanelMain_tag, drawFlags, 10494);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk28ff, 10495);
-OFFSET_ASSERT(cmpMapPanelMain_tag, posX, 10508);
-OFFSET_ASSERT(cmpMapPanelMain_tag, posY, 10512);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2914, 10516);
-OFFSET_ASSERT(cmpMapPanelMain_tag, slotX, 10532);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2928, 10536);
-OFFSET_ASSERT(cmpMapPanelMain_tag, slotScale, 10548);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2938, 10552);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ctrX, 10564);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ctrY, 10568);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk294c, 10572);
-OFFSET_ASSERT(cmpMapPanelMain_tag, ctrScale, 10588);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2960, 10592);
-OFFSET_ASSERT(cmpMapPanelMain_tag, pTexture, 10608);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2978, 10616);
-OFFSET_ASSERT(cmpMapPanelMain_tag, stateFlags, 11992);
-OFFSET_ASSERT(cmpMapPanelMain_tag, unk2edc, 11996);
+    u8 unk0[8]; ///< 0x0
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x8
+    s32 mode; ///< 0xC
+    u8 unk10[48]; ///< 0x10
+    s64 pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pRectColor; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    f32 posTimer; ///< 0x88
+    u8 unk8c[16]; ///< 0x8C
+    s32 posState; ///< 0x9C
+    u8 unka0[312]; ///< 0xA0
+    f32 workPosX; ///< 0x1D8
+    u8 unk1dc[16]; ///< 0x1DC
+    s32 workState; ///< 0x1EC
+    u8 unk1f0[1656]; ///< 0x1F0
+    f32 camX; ///< 0x868
+    u8 unk86c[16]; ///< 0x86C
+    s32 camMode; ///< 0x87C
+    u8 unk880[4]; ///< 0x880
+    f32 lerpFrom; ///< 0x884
+    u8 unk888[4]; ///< 0x888
+    f32 lerpTo; ///< 0x88C
+    u8 unk890[8]; ///< 0x890
+    f32 baseX; ///< 0x898
+    u8 unk89c[16]; ///< 0x89C
+    s32 baseState; ///< 0x8AC
+    u8 unk8b0[504]; ///< 0x8B0
+    f32 selX; ///< 0xAA8
+    u8 unkaac[16]; ///< 0xAAC
+    s32 selMode; ///< 0xABC
+    u8 unkac0[24]; ///< 0xAC0
+    f32 selScale; ///< 0xAD8
+    u8 unkadc[16]; ///< 0xADC
+    s32 selVisible; ///< 0xAEC
+    u8 unkaf0[24]; ///< 0xAF0
+    f32 listX; ///< 0xB08
+    u8 unkb0c[16]; ///< 0xB0C
+    s32 listMode; ///< 0xB1C
+    u8 unkb20[24]; ///< 0xB20
+    f32 listY; ///< 0xB38
+    u8 unkb3c[16]; ///< 0xB3C
+    s32 listState; ///< 0xB4C
+    u8 unkb50[120]; ///< 0xB50
+    f32 ptX; ///< 0xBC8
+    f32 ptY; ///< 0xBCC
+    f32 ptSize; ///< 0xBD0
+    u8 unkbd4[24]; ///< 0xBD4
+    f32 ptVelX; ///< 0xBEC
+    f32 ptVelY; ///< 0xBF0
+    f32 ptVelZoom; ///< 0xBF4
+    u8 unkbf8[1756]; ///< 0xBF8
+    s32 pendingMode; ///< 0x12D4
+    u8 unk12d8[1432]; ///< 0x12D8
+    s16 cursorIdx; ///< 0x1870
+    u8 unk1872[250]; ///< 0x1872
+    f32 clipX; ///< 0x196C
+    f32 clipY; ///< 0x1970
+    u8 unk1974[1248]; ///< 0x1974
+    f32 offX; ///< 0x1E54
+    f32 offY; ///< 0x1E58
+    f32 offZ; ///< 0x1E5C
+    u8 unk1e60[2088]; ///< 0x1E60
+    s16 itemIdx; ///< 0x2688
+    s16 itemPrevIdx; ///< 0x268A
+    u8 unk268c[600]; ///< 0x268C
+    u8 miscFlags; ///< 0x28E4
+    u8 unk28e5[25]; ///< 0x28E5
+    u8 drawFlags; ///< 0x28FE
+    u8 unk28ff[13]; ///< 0x28FF
+    f32 posX; ///< 0x290C
+    f32 posY; ///< 0x2910
+    u8 unk2914[16]; ///< 0x2914
+    f32 slotX; ///< 0x2924
+    u8 unk2928[12]; ///< 0x2928
+    f32 slotScale; ///< 0x2934
+    u8 unk2938[12]; ///< 0x2938
+    f32 ctrX; ///< 0x2944
+    f32 ctrY; ///< 0x2948
+    u8 unk294c[16]; ///< 0x294C
+    f32 ctrScale; ///< 0x295C
+    u8 unk2960[16]; ///< 0x2960
+    s64 pTexture; ///< 0x2970
+    u8 unk2978[1376]; ///< 0x2978
+    _B6733AC314D88DA0C444A622E59D68DE stateFlags; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+} cmpMapPanelMain;
+SIZE_ASSERT(cmpMapPanelMain, 12000);
+OFFSET_ASSERT(cmpMapPanelMain, unk0, 0);
+OFFSET_ASSERT(cmpMapPanelMain, flags, 8);
+OFFSET_ASSERT(cmpMapPanelMain, mode, 12);
+OFFSET_ASSERT(cmpMapPanelMain, unk10, 16);
+OFFSET_ASSERT(cmpMapPanelMain, pSprite, 64);
+OFFSET_ASSERT(cmpMapPanelMain, unk48, 72);
+OFFSET_ASSERT(cmpMapPanelMain, pRectColor, 80);
+OFFSET_ASSERT(cmpMapPanelMain, unk58, 88);
+OFFSET_ASSERT(cmpMapPanelMain, posTimer, 136);
+OFFSET_ASSERT(cmpMapPanelMain, unk8c, 140);
+OFFSET_ASSERT(cmpMapPanelMain, posState, 156);
+OFFSET_ASSERT(cmpMapPanelMain, unka0, 160);
+OFFSET_ASSERT(cmpMapPanelMain, workPosX, 472);
+OFFSET_ASSERT(cmpMapPanelMain, unk1dc, 476);
+OFFSET_ASSERT(cmpMapPanelMain, workState, 492);
+OFFSET_ASSERT(cmpMapPanelMain, unk1f0, 496);
+OFFSET_ASSERT(cmpMapPanelMain, camX, 2152);
+OFFSET_ASSERT(cmpMapPanelMain, unk86c, 2156);
+OFFSET_ASSERT(cmpMapPanelMain, camMode, 2172);
+OFFSET_ASSERT(cmpMapPanelMain, unk880, 2176);
+OFFSET_ASSERT(cmpMapPanelMain, lerpFrom, 2180);
+OFFSET_ASSERT(cmpMapPanelMain, unk888, 2184);
+OFFSET_ASSERT(cmpMapPanelMain, lerpTo, 2188);
+OFFSET_ASSERT(cmpMapPanelMain, unk890, 2192);
+OFFSET_ASSERT(cmpMapPanelMain, baseX, 2200);
+OFFSET_ASSERT(cmpMapPanelMain, unk89c, 2204);
+OFFSET_ASSERT(cmpMapPanelMain, baseState, 2220);
+OFFSET_ASSERT(cmpMapPanelMain, unk8b0, 2224);
+OFFSET_ASSERT(cmpMapPanelMain, selX, 2728);
+OFFSET_ASSERT(cmpMapPanelMain, unkaac, 2732);
+OFFSET_ASSERT(cmpMapPanelMain, selMode, 2748);
+OFFSET_ASSERT(cmpMapPanelMain, unkac0, 2752);
+OFFSET_ASSERT(cmpMapPanelMain, selScale, 2776);
+OFFSET_ASSERT(cmpMapPanelMain, unkadc, 2780);
+OFFSET_ASSERT(cmpMapPanelMain, selVisible, 2796);
+OFFSET_ASSERT(cmpMapPanelMain, unkaf0, 2800);
+OFFSET_ASSERT(cmpMapPanelMain, listX, 2824);
+OFFSET_ASSERT(cmpMapPanelMain, unkb0c, 2828);
+OFFSET_ASSERT(cmpMapPanelMain, listMode, 2844);
+OFFSET_ASSERT(cmpMapPanelMain, unkb20, 2848);
+OFFSET_ASSERT(cmpMapPanelMain, listY, 2872);
+OFFSET_ASSERT(cmpMapPanelMain, unkb3c, 2876);
+OFFSET_ASSERT(cmpMapPanelMain, listState, 2892);
+OFFSET_ASSERT(cmpMapPanelMain, unkb50, 2896);
+OFFSET_ASSERT(cmpMapPanelMain, ptX, 3016);
+OFFSET_ASSERT(cmpMapPanelMain, ptY, 3020);
+OFFSET_ASSERT(cmpMapPanelMain, ptSize, 3024);
+OFFSET_ASSERT(cmpMapPanelMain, unkbd4, 3028);
+OFFSET_ASSERT(cmpMapPanelMain, ptVelX, 3052);
+OFFSET_ASSERT(cmpMapPanelMain, ptVelY, 3056);
+OFFSET_ASSERT(cmpMapPanelMain, ptVelZoom, 3060);
+OFFSET_ASSERT(cmpMapPanelMain, unkbf8, 3064);
+OFFSET_ASSERT(cmpMapPanelMain, pendingMode, 4820);
+OFFSET_ASSERT(cmpMapPanelMain, unk12d8, 4824);
+OFFSET_ASSERT(cmpMapPanelMain, cursorIdx, 6256);
+OFFSET_ASSERT(cmpMapPanelMain, unk1872, 6258);
+OFFSET_ASSERT(cmpMapPanelMain, clipX, 6508);
+OFFSET_ASSERT(cmpMapPanelMain, clipY, 6512);
+OFFSET_ASSERT(cmpMapPanelMain, unk1974, 6516);
+OFFSET_ASSERT(cmpMapPanelMain, offX, 7764);
+OFFSET_ASSERT(cmpMapPanelMain, offY, 7768);
+OFFSET_ASSERT(cmpMapPanelMain, offZ, 7772);
+OFFSET_ASSERT(cmpMapPanelMain, unk1e60, 7776);
+OFFSET_ASSERT(cmpMapPanelMain, itemIdx, 9864);
+OFFSET_ASSERT(cmpMapPanelMain, itemPrevIdx, 9866);
+OFFSET_ASSERT(cmpMapPanelMain, unk268c, 9868);
+OFFSET_ASSERT(cmpMapPanelMain, miscFlags, 10468);
+OFFSET_ASSERT(cmpMapPanelMain, unk28e5, 10469);
+OFFSET_ASSERT(cmpMapPanelMain, drawFlags, 10494);
+OFFSET_ASSERT(cmpMapPanelMain, unk28ff, 10495);
+OFFSET_ASSERT(cmpMapPanelMain, posX, 10508);
+OFFSET_ASSERT(cmpMapPanelMain, posY, 10512);
+OFFSET_ASSERT(cmpMapPanelMain, unk2914, 10516);
+OFFSET_ASSERT(cmpMapPanelMain, slotX, 10532);
+OFFSET_ASSERT(cmpMapPanelMain, unk2928, 10536);
+OFFSET_ASSERT(cmpMapPanelMain, slotScale, 10548);
+OFFSET_ASSERT(cmpMapPanelMain, unk2938, 10552);
+OFFSET_ASSERT(cmpMapPanelMain, ctrX, 10564);
+OFFSET_ASSERT(cmpMapPanelMain, ctrY, 10568);
+OFFSET_ASSERT(cmpMapPanelMain, unk294c, 10572);
+OFFSET_ASSERT(cmpMapPanelMain, ctrScale, 10588);
+OFFSET_ASSERT(cmpMapPanelMain, unk2960, 10592);
+OFFSET_ASSERT(cmpMapPanelMain, pTexture, 10608);
+OFFSET_ASSERT(cmpMapPanelMain, unk2978, 10616);
+OFFSET_ASSERT(cmpMapPanelMain, stateFlags, 11992);
+OFFSET_ASSERT(cmpMapPanelMain, unk2edc, 11996);
 
-struct cmpMenuMainWork_tag
+/// Size 0x2EE0.
+typedef struct cmpMenuMainWork_tag
 {
-    u8 unk0[4];
-    s16 unk4;
-    u8 unk6[6];
-    s32 unkc;
-    u8 unk10[48];
-    s64 pSprite;
-    u8 unk48[8];
-    s64 pRectColor;
-    u8 unk58[48];
-    f32 unk88;
-    u8 unk8c[16];
-    s32 unk9c;
-    u8 unka0[312];
-    f32 unk1d8;
-    u8 unk1dc[16];
-    s32 unk1ec;
-    u8 unk1f0[456];
-    f32 unk3b8;
-    u8 unk3bc[16];
-    s32 unk3cc;
-    u8 unk3d0[16];
-    f32 unk3e0;
-    u8 unk3e4[388];
-    f32 alpha;
-    u8 unk56c[16];
-    s32 state;
-    u8 unk580[16];
-    f32 scale;
-    u8 unk594[344];
-    f32 rangeMin;
-    f32 rangeSize;
-    f32 rangeMax;
-    u8 unk6f8[32];
-    f32 unk718;
-    u8 unk71c[16];
-    s32 unk72c;
-    u8 unk730[312];
-    f32 unk868;
-    u8 unk86c[16];
-    s32 unk87c;
-    u8 unk880[4];
-    f32 unk884;
-    u8 unk888[4];
-    f32 unk88c;
-    u8 unk890[8];
-    f32 unk898;
-    u8 unk89c[16];
-    s32 unk8ac;
-    u8 unk8b0[504];
-    f32 unkaa8;
-    u8 unkaac[16];
-    s32 unkabc;
-    u8 unkac0[24];
-    f32 unkad8;
-    u8 unkadc[16];
-    s32 unkaec;
-    u8 unkaf0[24];
-    f32 unkb08;
-    u8 unkb0c[16];
-    s32 unkb1c;
-    u8 unkb20[24];
-    f32 unkb38;
-    u8 unkb3c[16];
-    s32 unkb4c;
-    u8 unkb50[120];
-    f32 unkbc8;
-    f32 unkbcc;
-    f32 offsetX;
-    u8 unkbd4[24];
-    f32 unkbec;
-    f32 unkbf0;
-    f32 offsetY;
-    u8 unkbf8[1756];
-    s32 unk12d4;
-    u8 unk12d8[848];
-    f32 posX;
-    f32 posY;
-    u8 unk1630[208];
-    f32 unk1700;
-    s16 unk1704;
-    u8 unk1706[2];
-    s32 flags;
-    u8 unk170c[356];
-    s16 selIndex;
-    u8 unk1872[250];
-    f32 unk196c;
-    f32 unk1970;
-    u8 unk1974[1248];
-    f32 unk1e54;
-    f32 unk1e58;
-    f32 baseY;
-    u8 unk1e60[2732];
-    f32 unk290c;
-    f32 unk2910;
-    u8 unk2914[16];
-    f32 unk2924;
-    u8 unk2928[12];
-    f32 unk2934;
-    u8 unk2938[12];
-    f32 unk2944;
-    f32 unk2948;
-    u8 unk294c[16];
-    f32 unk295c;
-    u8 unk2960[16];
-    s64 unk2970;
-    u8 unk2978[1376];
-    s32 viewFlags;
-    f32 unk2edc;
-};
-SIZE_ASSERT(cmpMenuMainWork_tag, 12000);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk0, 0);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk4, 4);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk6, 6);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkc, 12);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk10, 16);
-OFFSET_ASSERT(cmpMenuMainWork_tag, pSprite, 64);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk48, 72);
-OFFSET_ASSERT(cmpMenuMainWork_tag, pRectColor, 80);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk58, 88);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk88, 136);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk8c, 140);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk9c, 156);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unka0, 160);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1d8, 472);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1dc, 476);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1ec, 492);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1f0, 496);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3b8, 952);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3bc, 956);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3cc, 972);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3d0, 976);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3e0, 992);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk3e4, 996);
-OFFSET_ASSERT(cmpMenuMainWork_tag, alpha, 1384);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk56c, 1388);
-OFFSET_ASSERT(cmpMenuMainWork_tag, state, 1404);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk580, 1408);
-OFFSET_ASSERT(cmpMenuMainWork_tag, scale, 1424);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk594, 1428);
-OFFSET_ASSERT(cmpMenuMainWork_tag, rangeMin, 1772);
-OFFSET_ASSERT(cmpMenuMainWork_tag, rangeSize, 1776);
-OFFSET_ASSERT(cmpMenuMainWork_tag, rangeMax, 1780);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk6f8, 1784);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk718, 1816);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk71c, 1820);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk72c, 1836);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk730, 1840);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk868, 2152);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk86c, 2156);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk87c, 2172);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk880, 2176);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk884, 2180);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk888, 2184);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk88c, 2188);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk890, 2192);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk898, 2200);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk89c, 2204);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk8ac, 2220);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk8b0, 2224);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkaa8, 2728);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkaac, 2732);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkabc, 2748);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkac0, 2752);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkad8, 2776);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkadc, 2780);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkaec, 2796);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkaf0, 2800);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb08, 2824);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb0c, 2828);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb1c, 2844);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb20, 2848);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb38, 2872);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb3c, 2876);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb4c, 2892);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkb50, 2896);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbc8, 3016);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbcc, 3020);
-OFFSET_ASSERT(cmpMenuMainWork_tag, offsetX, 3024);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbd4, 3028);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbec, 3052);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbf0, 3056);
-OFFSET_ASSERT(cmpMenuMainWork_tag, offsetY, 3060);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unkbf8, 3064);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk12d4, 4820);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk12d8, 4824);
-OFFSET_ASSERT(cmpMenuMainWork_tag, posX, 5672);
-OFFSET_ASSERT(cmpMenuMainWork_tag, posY, 5676);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1630, 5680);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1700, 5888);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1704, 5892);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1706, 5894);
-OFFSET_ASSERT(cmpMenuMainWork_tag, flags, 5896);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk170c, 5900);
-OFFSET_ASSERT(cmpMenuMainWork_tag, selIndex, 6256);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1872, 6258);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk196c, 6508);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1970, 6512);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1974, 6516);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1e54, 7764);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1e58, 7768);
-OFFSET_ASSERT(cmpMenuMainWork_tag, baseY, 7772);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk1e60, 7776);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk290c, 10508);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2910, 10512);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2914, 10516);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2924, 10532);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2928, 10536);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2934, 10548);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2938, 10552);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2944, 10564);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2948, 10568);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk294c, 10572);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk295c, 10588);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2960, 10592);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2970, 10608);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2978, 10616);
-OFFSET_ASSERT(cmpMenuMainWork_tag, viewFlags, 11992);
-OFFSET_ASSERT(cmpMenuMainWork_tag, unk2edc, 11996);
+    u8 unk0[4]; ///< 0x0
+    s16 unk4; ///< 0x4
+    u8 unk6[6]; ///< 0x6
+    s32 unkc; ///< 0xC
+    u8 unk10[48]; ///< 0x10
+    s64 pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pRectColor; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    f32 unk88; ///< 0x88
+    u8 unk8c[16]; ///< 0x8C
+    s32 unk9c; ///< 0x9C
+    u8 unka0[312]; ///< 0xA0
+    f32 unk1d8; ///< 0x1D8
+    u8 unk1dc[16]; ///< 0x1DC
+    s32 unk1ec; ///< 0x1EC
+    u8 unk1f0[456]; ///< 0x1F0
+    f32 unk3b8; ///< 0x3B8
+    u8 unk3bc[16]; ///< 0x3BC
+    s32 unk3cc; ///< 0x3CC
+    u8 unk3d0[16]; ///< 0x3D0
+    f32 unk3e0; ///< 0x3E0
+    u8 unk3e4[388]; ///< 0x3E4
+    f32 alpha; ///< 0x568
+    u8 unk56c[16]; ///< 0x56C
+    s32 state; ///< 0x57C
+    u8 unk580[16]; ///< 0x580
+    f32 scale; ///< 0x590
+    u8 unk594[344]; ///< 0x594
+    f32 rangeMin; ///< 0x6EC
+    f32 rangeSize; ///< 0x6F0
+    f32 rangeMax; ///< 0x6F4
+    u8 unk6f8[32]; ///< 0x6F8
+    f32 unk718; ///< 0x718
+    u8 unk71c[16]; ///< 0x71C
+    s32 unk72c; ///< 0x72C
+    u8 unk730[312]; ///< 0x730
+    f32 unk868; ///< 0x868
+    u8 unk86c[16]; ///< 0x86C
+    s32 unk87c; ///< 0x87C
+    u8 unk880[4]; ///< 0x880
+    f32 unk884; ///< 0x884
+    u8 unk888[4]; ///< 0x888
+    f32 unk88c; ///< 0x88C
+    u8 unk890[8]; ///< 0x890
+    f32 unk898; ///< 0x898
+    u8 unk89c[16]; ///< 0x89C
+    s32 unk8ac; ///< 0x8AC
+    u8 unk8b0[504]; ///< 0x8B0
+    f32 unkaa8; ///< 0xAA8
+    u8 unkaac[16]; ///< 0xAAC
+    s32 unkabc; ///< 0xABC
+    u8 unkac0[24]; ///< 0xAC0
+    f32 unkad8; ///< 0xAD8
+    u8 unkadc[16]; ///< 0xADC
+    s32 unkaec; ///< 0xAEC
+    u8 unkaf0[24]; ///< 0xAF0
+    f32 unkb08; ///< 0xB08
+    u8 unkb0c[16]; ///< 0xB0C
+    s32 unkb1c; ///< 0xB1C
+    u8 unkb20[24]; ///< 0xB20
+    f32 unkb38; ///< 0xB38
+    u8 unkb3c[16]; ///< 0xB3C
+    s32 unkb4c; ///< 0xB4C
+    u8 unkb50[120]; ///< 0xB50
+    f32 unkbc8; ///< 0xBC8
+    f32 unkbcc; ///< 0xBCC
+    f32 offsetX; ///< 0xBD0
+    u8 unkbd4[24]; ///< 0xBD4
+    f32 unkbec; ///< 0xBEC
+    f32 unkbf0; ///< 0xBF0
+    f32 offsetY; ///< 0xBF4
+    u8 unkbf8[1756]; ///< 0xBF8
+    s32 unk12d4; ///< 0x12D4
+    u8 unk12d8[848]; ///< 0x12D8
+    f32 posX; ///< 0x1628
+    f32 posY; ///< 0x162C
+    u8 unk1630[208]; ///< 0x1630
+    f32 unk1700; ///< 0x1700
+    s16 unk1704; ///< 0x1704
+    u8 unk1706[2]; ///< 0x1706
+    s32 flags; ///< 0x1708
+    u8 unk170c[356]; ///< 0x170C
+    s16 selIndex; ///< 0x1870
+    u8 unk1872[250]; ///< 0x1872
+    f32 unk196c; ///< 0x196C
+    f32 unk1970; ///< 0x1970
+    u8 unk1974[1248]; ///< 0x1974
+    f32 unk1e54; ///< 0x1E54
+    f32 unk1e58; ///< 0x1E58
+    f32 baseY; ///< 0x1E5C
+    u8 unk1e60[2732]; ///< 0x1E60
+    f32 unk290c; ///< 0x290C
+    f32 unk2910; ///< 0x2910
+    u8 unk2914[16]; ///< 0x2914
+    f32 unk2924; ///< 0x2924
+    u8 unk2928[12]; ///< 0x2928
+    f32 unk2934; ///< 0x2934
+    u8 unk2938[12]; ///< 0x2938
+    f32 unk2944; ///< 0x2944
+    f32 unk2948; ///< 0x2948
+    u8 unk294c[16]; ///< 0x294C
+    f32 unk295c; ///< 0x295C
+    u8 unk2960[16]; ///< 0x2960
+    s64 unk2970; ///< 0x2970
+    u8 unk2978[1376]; ///< 0x2978
+    s32 viewFlags; ///< 0x2ED8
+    f32 unk2edc; ///< 0x2EDC
+} cmpMenuMainWork;
+SIZE_ASSERT(cmpMenuMainWork, 12000);
+OFFSET_ASSERT(cmpMenuMainWork, unk0, 0);
+OFFSET_ASSERT(cmpMenuMainWork, unk4, 4);
+OFFSET_ASSERT(cmpMenuMainWork, unk6, 6);
+OFFSET_ASSERT(cmpMenuMainWork, unkc, 12);
+OFFSET_ASSERT(cmpMenuMainWork, unk10, 16);
+OFFSET_ASSERT(cmpMenuMainWork, pSprite, 64);
+OFFSET_ASSERT(cmpMenuMainWork, unk48, 72);
+OFFSET_ASSERT(cmpMenuMainWork, pRectColor, 80);
+OFFSET_ASSERT(cmpMenuMainWork, unk58, 88);
+OFFSET_ASSERT(cmpMenuMainWork, unk88, 136);
+OFFSET_ASSERT(cmpMenuMainWork, unk8c, 140);
+OFFSET_ASSERT(cmpMenuMainWork, unk9c, 156);
+OFFSET_ASSERT(cmpMenuMainWork, unka0, 160);
+OFFSET_ASSERT(cmpMenuMainWork, unk1d8, 472);
+OFFSET_ASSERT(cmpMenuMainWork, unk1dc, 476);
+OFFSET_ASSERT(cmpMenuMainWork, unk1ec, 492);
+OFFSET_ASSERT(cmpMenuMainWork, unk1f0, 496);
+OFFSET_ASSERT(cmpMenuMainWork, unk3b8, 952);
+OFFSET_ASSERT(cmpMenuMainWork, unk3bc, 956);
+OFFSET_ASSERT(cmpMenuMainWork, unk3cc, 972);
+OFFSET_ASSERT(cmpMenuMainWork, unk3d0, 976);
+OFFSET_ASSERT(cmpMenuMainWork, unk3e0, 992);
+OFFSET_ASSERT(cmpMenuMainWork, unk3e4, 996);
+OFFSET_ASSERT(cmpMenuMainWork, alpha, 1384);
+OFFSET_ASSERT(cmpMenuMainWork, unk56c, 1388);
+OFFSET_ASSERT(cmpMenuMainWork, state, 1404);
+OFFSET_ASSERT(cmpMenuMainWork, unk580, 1408);
+OFFSET_ASSERT(cmpMenuMainWork, scale, 1424);
+OFFSET_ASSERT(cmpMenuMainWork, unk594, 1428);
+OFFSET_ASSERT(cmpMenuMainWork, rangeMin, 1772);
+OFFSET_ASSERT(cmpMenuMainWork, rangeSize, 1776);
+OFFSET_ASSERT(cmpMenuMainWork, rangeMax, 1780);
+OFFSET_ASSERT(cmpMenuMainWork, unk6f8, 1784);
+OFFSET_ASSERT(cmpMenuMainWork, unk718, 1816);
+OFFSET_ASSERT(cmpMenuMainWork, unk71c, 1820);
+OFFSET_ASSERT(cmpMenuMainWork, unk72c, 1836);
+OFFSET_ASSERT(cmpMenuMainWork, unk730, 1840);
+OFFSET_ASSERT(cmpMenuMainWork, unk868, 2152);
+OFFSET_ASSERT(cmpMenuMainWork, unk86c, 2156);
+OFFSET_ASSERT(cmpMenuMainWork, unk87c, 2172);
+OFFSET_ASSERT(cmpMenuMainWork, unk880, 2176);
+OFFSET_ASSERT(cmpMenuMainWork, unk884, 2180);
+OFFSET_ASSERT(cmpMenuMainWork, unk888, 2184);
+OFFSET_ASSERT(cmpMenuMainWork, unk88c, 2188);
+OFFSET_ASSERT(cmpMenuMainWork, unk890, 2192);
+OFFSET_ASSERT(cmpMenuMainWork, unk898, 2200);
+OFFSET_ASSERT(cmpMenuMainWork, unk89c, 2204);
+OFFSET_ASSERT(cmpMenuMainWork, unk8ac, 2220);
+OFFSET_ASSERT(cmpMenuMainWork, unk8b0, 2224);
+OFFSET_ASSERT(cmpMenuMainWork, unkaa8, 2728);
+OFFSET_ASSERT(cmpMenuMainWork, unkaac, 2732);
+OFFSET_ASSERT(cmpMenuMainWork, unkabc, 2748);
+OFFSET_ASSERT(cmpMenuMainWork, unkac0, 2752);
+OFFSET_ASSERT(cmpMenuMainWork, unkad8, 2776);
+OFFSET_ASSERT(cmpMenuMainWork, unkadc, 2780);
+OFFSET_ASSERT(cmpMenuMainWork, unkaec, 2796);
+OFFSET_ASSERT(cmpMenuMainWork, unkaf0, 2800);
+OFFSET_ASSERT(cmpMenuMainWork, unkb08, 2824);
+OFFSET_ASSERT(cmpMenuMainWork, unkb0c, 2828);
+OFFSET_ASSERT(cmpMenuMainWork, unkb1c, 2844);
+OFFSET_ASSERT(cmpMenuMainWork, unkb20, 2848);
+OFFSET_ASSERT(cmpMenuMainWork, unkb38, 2872);
+OFFSET_ASSERT(cmpMenuMainWork, unkb3c, 2876);
+OFFSET_ASSERT(cmpMenuMainWork, unkb4c, 2892);
+OFFSET_ASSERT(cmpMenuMainWork, unkb50, 2896);
+OFFSET_ASSERT(cmpMenuMainWork, unkbc8, 3016);
+OFFSET_ASSERT(cmpMenuMainWork, unkbcc, 3020);
+OFFSET_ASSERT(cmpMenuMainWork, offsetX, 3024);
+OFFSET_ASSERT(cmpMenuMainWork, unkbd4, 3028);
+OFFSET_ASSERT(cmpMenuMainWork, unkbec, 3052);
+OFFSET_ASSERT(cmpMenuMainWork, unkbf0, 3056);
+OFFSET_ASSERT(cmpMenuMainWork, offsetY, 3060);
+OFFSET_ASSERT(cmpMenuMainWork, unkbf8, 3064);
+OFFSET_ASSERT(cmpMenuMainWork, unk12d4, 4820);
+OFFSET_ASSERT(cmpMenuMainWork, unk12d8, 4824);
+OFFSET_ASSERT(cmpMenuMainWork, posX, 5672);
+OFFSET_ASSERT(cmpMenuMainWork, posY, 5676);
+OFFSET_ASSERT(cmpMenuMainWork, unk1630, 5680);
+OFFSET_ASSERT(cmpMenuMainWork, unk1700, 5888);
+OFFSET_ASSERT(cmpMenuMainWork, unk1704, 5892);
+OFFSET_ASSERT(cmpMenuMainWork, unk1706, 5894);
+OFFSET_ASSERT(cmpMenuMainWork, flags, 5896);
+OFFSET_ASSERT(cmpMenuMainWork, unk170c, 5900);
+OFFSET_ASSERT(cmpMenuMainWork, selIndex, 6256);
+OFFSET_ASSERT(cmpMenuMainWork, unk1872, 6258);
+OFFSET_ASSERT(cmpMenuMainWork, unk196c, 6508);
+OFFSET_ASSERT(cmpMenuMainWork, unk1970, 6512);
+OFFSET_ASSERT(cmpMenuMainWork, unk1974, 6516);
+OFFSET_ASSERT(cmpMenuMainWork, unk1e54, 7764);
+OFFSET_ASSERT(cmpMenuMainWork, unk1e58, 7768);
+OFFSET_ASSERT(cmpMenuMainWork, baseY, 7772);
+OFFSET_ASSERT(cmpMenuMainWork, unk1e60, 7776);
+OFFSET_ASSERT(cmpMenuMainWork, unk290c, 10508);
+OFFSET_ASSERT(cmpMenuMainWork, unk2910, 10512);
+OFFSET_ASSERT(cmpMenuMainWork, unk2914, 10516);
+OFFSET_ASSERT(cmpMenuMainWork, unk2924, 10532);
+OFFSET_ASSERT(cmpMenuMainWork, unk2928, 10536);
+OFFSET_ASSERT(cmpMenuMainWork, unk2934, 10548);
+OFFSET_ASSERT(cmpMenuMainWork, unk2938, 10552);
+OFFSET_ASSERT(cmpMenuMainWork, unk2944, 10564);
+OFFSET_ASSERT(cmpMenuMainWork, unk2948, 10568);
+OFFSET_ASSERT(cmpMenuMainWork, unk294c, 10572);
+OFFSET_ASSERT(cmpMenuMainWork, unk295c, 10588);
+OFFSET_ASSERT(cmpMenuMainWork, unk2960, 10592);
+OFFSET_ASSERT(cmpMenuMainWork, unk2970, 10608);
+OFFSET_ASSERT(cmpMenuMainWork, unk2978, 10616);
+OFFSET_ASSERT(cmpMenuMainWork, viewFlags, 11992);
+OFFSET_ASSERT(cmpMenuMainWork, unk2edc, 11996);
 
-struct cmpPanelRectParam_tag
+/// Size 0x30.
+typedef struct cmpPanelRectParam_tag
 {
-    u8 unk0[4];
-    s32 flags;
-    u8 unk8[4];
-    f32 offsetX;
-    f32 offsetY;
-    s32 anchor;
-    f32 width;
-    f32 height;
-    u8 unk20[4];
-    s16 layer;
-    u8 unk26[4];
-    s16 mode;
-    u8 hasClip;
-    u8 unk2d[3];
-};
-SIZE_ASSERT(cmpPanelRectParam_tag, 48);
-OFFSET_ASSERT(cmpPanelRectParam_tag, unk0, 0);
-OFFSET_ASSERT(cmpPanelRectParam_tag, flags, 4);
-OFFSET_ASSERT(cmpPanelRectParam_tag, unk8, 8);
-OFFSET_ASSERT(cmpPanelRectParam_tag, offsetX, 12);
-OFFSET_ASSERT(cmpPanelRectParam_tag, offsetY, 16);
-OFFSET_ASSERT(cmpPanelRectParam_tag, anchor, 20);
-OFFSET_ASSERT(cmpPanelRectParam_tag, width, 24);
-OFFSET_ASSERT(cmpPanelRectParam_tag, height, 28);
-OFFSET_ASSERT(cmpPanelRectParam_tag, unk20, 32);
-OFFSET_ASSERT(cmpPanelRectParam_tag, layer, 36);
-OFFSET_ASSERT(cmpPanelRectParam_tag, unk26, 38);
-OFFSET_ASSERT(cmpPanelRectParam_tag, mode, 42);
-OFFSET_ASSERT(cmpPanelRectParam_tag, hasClip, 44);
-OFFSET_ASSERT(cmpPanelRectParam_tag, unk2d, 45);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 offsetX; ///< 0xC
+    f32 offsetY; ///< 0x10
+    s32 anchor; ///< 0x14
+    f32 width; ///< 0x18
+    f32 height; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    s16 layer; ///< 0x24
+    u8 unk26[4]; ///< 0x26
+    s16 mode; ///< 0x2A
+    u8 hasClip; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} cmpPanelRectParam;
+SIZE_ASSERT(cmpPanelRectParam, 48);
+OFFSET_ASSERT(cmpPanelRectParam, unk0, 0);
+OFFSET_ASSERT(cmpPanelRectParam, flags, 4);
+OFFSET_ASSERT(cmpPanelRectParam, unk8, 8);
+OFFSET_ASSERT(cmpPanelRectParam, offsetX, 12);
+OFFSET_ASSERT(cmpPanelRectParam, offsetY, 16);
+OFFSET_ASSERT(cmpPanelRectParam, anchor, 20);
+OFFSET_ASSERT(cmpPanelRectParam, width, 24);
+OFFSET_ASSERT(cmpPanelRectParam, height, 28);
+OFFSET_ASSERT(cmpPanelRectParam, unk20, 32);
+OFFSET_ASSERT(cmpPanelRectParam, layer, 36);
+OFFSET_ASSERT(cmpPanelRectParam, unk26, 38);
+OFFSET_ASSERT(cmpPanelRectParam, mode, 42);
+OFFSET_ASSERT(cmpPanelRectParam, hasClip, 44);
+OFFSET_ASSERT(cmpPanelRectParam, unk2d, 45);
 
-struct cmpPanelSpriteParam_tag
+/// Size 0x18.
+typedef struct cmpPanelSpriteParam_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 ofsX;
-    f32 ofsY;
-    f32 scale;
-    s32 spriteNo;
-};
-SIZE_ASSERT(cmpPanelSpriteParam_tag, 24);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, posX, 0);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, posY, 4);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, ofsX, 8);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, ofsY, 12);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, scale, 16);
-OFFSET_ASSERT(cmpPanelSpriteParam_tag, spriteNo, 20);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 ofsX; ///< 0x8
+    f32 ofsY; ///< 0xC
+    f32 scale; ///< 0x10
+    s32 spriteNo; ///< 0x14
+} cmpPanelSpriteParam;
+SIZE_ASSERT(cmpPanelSpriteParam, 24);
+OFFSET_ASSERT(cmpPanelSpriteParam, posX, 0);
+OFFSET_ASSERT(cmpPanelSpriteParam, posY, 4);
+OFFSET_ASSERT(cmpPanelSpriteParam, ofsX, 8);
+OFFSET_ASSERT(cmpPanelSpriteParam, ofsY, 12);
+OFFSET_ASSERT(cmpPanelSpriteParam, scale, 16);
+OFFSET_ASSERT(cmpPanelSpriteParam, spriteNo, 20);
 
-struct fldATDngFloorPanel_tag
+/// Size 0xBBF8.
+typedef struct fldATDngFloorPanel_tag
 {
-    u8 unk0[2];
-    s16 state;
-    u8 unk4[12];
-    s64 pStateEntry;
-    u8 unk18[40];
-    s64 pSprite;
-    u8 unk48[8];
-    s64 pRectColor;
-    u8 unk58[1440];
-    f32 timer;
-    u8 unk5fc[16];
-    s32 frameNum;
-    u8 unk610[8];
-    f32 viewX;
-    f32 viewY;
-    u8 unk620[204];
-    f32 rangeMin;
-    f32 rangeSize;
-    f32 rangeMax;
-    u8 unk6f8[101];
-    u8 flags;
-    u8 unk75e[1266];
-    s16 tileA;
-    u8 unkc52[74];
-    s16 tileB;
-    u8 unkc9e[74];
-    s16 tileC;
-    u8 unkcea[74];
-    s16 tileD;
-    u8 unkd36[74];
-    s16 tileE;
-    u8 unkd82[74];
-    s16 tileF;
-    u8 unkdce[74];
-    s16 tileG;
-    u8 unke1a[74];
-    s16 tileH;
-    u8 unke66[74];
-    s16 tileI;
-    u8 unkeb2[74];
-    s16 tileJ;
-    u8 unkefe[74];
-    s16 tileK;
-    u8 unkf4a[846];
-    s32 limit;
-    u8 unk129c[1464];
-    f32 offsetX;
-    f32 offsetY;
-    f32 angle;
-    u8 unk1860[16];
-    s16 curIdx;
-    s16 baseIdx;
-    s16 lineNum;
-    s16 level;
-    s16 offsetIdx;
-    u8 unk187a[5727];
-    u8 enabled;
-    u8 unk2eda[2];
-    f32 speed;
-    u8 unk2ee0[20];
-    _F0855C99630D73C444EE8FFB262EB1AC statusFlags;
-    f32 distance;
-    f32 moveX;
-    f32 moveY;
-    u8 unk2f04[36076];
-    s64 unkbbf0;
-};
-SIZE_ASSERT(fldATDngFloorPanel_tag, 48120);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk0, 0);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, state, 2);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk4, 4);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, pStateEntry, 16);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk18, 24);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, pSprite, 64);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk48, 72);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, pRectColor, 80);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk58, 88);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, timer, 1528);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk5fc, 1532);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, frameNum, 1548);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk610, 1552);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, viewX, 1560);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, viewY, 1564);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk620, 1568);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, rangeMin, 1772);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, rangeSize, 1776);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, rangeMax, 1780);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk6f8, 1784);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, flags, 1885);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk75e, 1886);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileA, 3152);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkc52, 3154);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileB, 3228);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkc9e, 3230);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileC, 3304);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkcea, 3306);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileD, 3380);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkd36, 3382);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileE, 3456);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkd82, 3458);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileF, 3532);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkdce, 3534);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileG, 3608);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unke1a, 3610);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileH, 3684);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unke66, 3686);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileI, 3760);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkeb2, 3762);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileJ, 3836);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkefe, 3838);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, tileK, 3912);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkf4a, 3914);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, limit, 4760);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk129c, 4764);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, offsetX, 6228);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, offsetY, 6232);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, angle, 6236);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk1860, 6240);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, curIdx, 6256);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, baseIdx, 6258);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, lineNum, 6260);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, level, 6262);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, offsetIdx, 6264);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk187a, 6266);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, enabled, 11993);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk2eda, 11994);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, speed, 11996);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk2ee0, 12000);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, statusFlags, 12020);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, distance, 12024);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, moveX, 12028);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, moveY, 12032);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unk2f04, 12036);
-OFFSET_ASSERT(fldATDngFloorPanel_tag, unkbbf0, 48112);
+    s16 prevState; ///< 0x0
+    s16 state; ///< 0x2
+    u8 unk4[12]; ///< 0x4
+    s64 pStateEntry; ///< 0x10
+    u8 unk18[40]; ///< 0x18
+    s64 pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pRectColor; ///< 0x50
+    u8 unk58[1440]; ///< 0x58
+    f32 timer; ///< 0x5F8
+    u8 unk5fc[16]; ///< 0x5FC
+    s32 frameNum; ///< 0x60C
+    u8 unk610[8]; ///< 0x610
+    f32 viewX; ///< 0x618
+    f32 viewY; ///< 0x61C
+    u8 unk620[204]; ///< 0x620
+    f32 rangeMin; ///< 0x6EC
+    f32 rangeSize; ///< 0x6F0
+    f32 rangeMax; ///< 0x6F4
+    u8 unk6f8[101]; ///< 0x6F8
+    u8 flags; ///< 0x75D
+    u8 unk75e[1266]; ///< 0x75E
+    s16 tileA; ///< 0xC50
+    u8 unkc52[74]; ///< 0xC52
+    s16 tileB; ///< 0xC9C
+    u8 unkc9e[74]; ///< 0xC9E
+    s16 tileC; ///< 0xCE8
+    u8 unkcea[74]; ///< 0xCEA
+    s16 tileD; ///< 0xD34
+    u8 unkd36[74]; ///< 0xD36
+    s16 tileE; ///< 0xD80
+    u8 unkd82[74]; ///< 0xD82
+    s16 tileF; ///< 0xDCC
+    u8 unkdce[74]; ///< 0xDCE
+    s16 tileG; ///< 0xE18
+    u8 unke1a[74]; ///< 0xE1A
+    s16 tileH; ///< 0xE64
+    u8 unke66[74]; ///< 0xE66
+    s16 tileI; ///< 0xEB0
+    u8 unkeb2[74]; ///< 0xEB2
+    s16 tileJ; ///< 0xEFC
+    u8 unkefe[74]; ///< 0xEFE
+    s16 tileK; ///< 0xF48
+    u8 unkf4a[846]; ///< 0xF4A
+    s32 limit; ///< 0x1298
+    u8 unk129c[1464]; ///< 0x129C
+    f32 offsetX; ///< 0x1854
+    f32 offsetY; ///< 0x1858
+    f32 angle; ///< 0x185C
+    u8 unk1860[16]; ///< 0x1860
+    s16 curIdx; ///< 0x1870
+    s16 baseIdx; ///< 0x1872
+    s16 lineNum; ///< 0x1874
+    s16 level; ///< 0x1876
+    s16 offsetIdx; ///< 0x1878
+    u8 unk187a[5727]; ///< 0x187A
+    u8 enabled; ///< 0x2ED9
+    u8 unk2eda[2]; ///< 0x2EDA
+    f32 speed; ///< 0x2EDC
+    u8 unk2ee0[20]; ///< 0x2EE0
+    _F0855C99630D73C444EE8FFB262EB1AC statusFlags; ///< 0x2EF4
+    f32 distance; ///< 0x2EF8
+    f32 moveX; ///< 0x2EFC
+    f32 moveY; ///< 0x2F00
+    u8 unk2f04[36076]; ///< 0x2F04
+    s64 unkbbf0; ///< 0xBBF0
+} fldATDngFloorPanel;
+SIZE_ASSERT(fldATDngFloorPanel, 48120);
+OFFSET_ASSERT(fldATDngFloorPanel, prevState, 0);
+OFFSET_ASSERT(fldATDngFloorPanel, state, 2);
+OFFSET_ASSERT(fldATDngFloorPanel, unk4, 4);
+OFFSET_ASSERT(fldATDngFloorPanel, pStateEntry, 16);
+OFFSET_ASSERT(fldATDngFloorPanel, unk18, 24);
+OFFSET_ASSERT(fldATDngFloorPanel, pSprite, 64);
+OFFSET_ASSERT(fldATDngFloorPanel, unk48, 72);
+OFFSET_ASSERT(fldATDngFloorPanel, pRectColor, 80);
+OFFSET_ASSERT(fldATDngFloorPanel, unk58, 88);
+OFFSET_ASSERT(fldATDngFloorPanel, timer, 1528);
+OFFSET_ASSERT(fldATDngFloorPanel, unk5fc, 1532);
+OFFSET_ASSERT(fldATDngFloorPanel, frameNum, 1548);
+OFFSET_ASSERT(fldATDngFloorPanel, unk610, 1552);
+OFFSET_ASSERT(fldATDngFloorPanel, viewX, 1560);
+OFFSET_ASSERT(fldATDngFloorPanel, viewY, 1564);
+OFFSET_ASSERT(fldATDngFloorPanel, unk620, 1568);
+OFFSET_ASSERT(fldATDngFloorPanel, rangeMin, 1772);
+OFFSET_ASSERT(fldATDngFloorPanel, rangeSize, 1776);
+OFFSET_ASSERT(fldATDngFloorPanel, rangeMax, 1780);
+OFFSET_ASSERT(fldATDngFloorPanel, unk6f8, 1784);
+OFFSET_ASSERT(fldATDngFloorPanel, flags, 1885);
+OFFSET_ASSERT(fldATDngFloorPanel, unk75e, 1886);
+OFFSET_ASSERT(fldATDngFloorPanel, tileA, 3152);
+OFFSET_ASSERT(fldATDngFloorPanel, unkc52, 3154);
+OFFSET_ASSERT(fldATDngFloorPanel, tileB, 3228);
+OFFSET_ASSERT(fldATDngFloorPanel, unkc9e, 3230);
+OFFSET_ASSERT(fldATDngFloorPanel, tileC, 3304);
+OFFSET_ASSERT(fldATDngFloorPanel, unkcea, 3306);
+OFFSET_ASSERT(fldATDngFloorPanel, tileD, 3380);
+OFFSET_ASSERT(fldATDngFloorPanel, unkd36, 3382);
+OFFSET_ASSERT(fldATDngFloorPanel, tileE, 3456);
+OFFSET_ASSERT(fldATDngFloorPanel, unkd82, 3458);
+OFFSET_ASSERT(fldATDngFloorPanel, tileF, 3532);
+OFFSET_ASSERT(fldATDngFloorPanel, unkdce, 3534);
+OFFSET_ASSERT(fldATDngFloorPanel, tileG, 3608);
+OFFSET_ASSERT(fldATDngFloorPanel, unke1a, 3610);
+OFFSET_ASSERT(fldATDngFloorPanel, tileH, 3684);
+OFFSET_ASSERT(fldATDngFloorPanel, unke66, 3686);
+OFFSET_ASSERT(fldATDngFloorPanel, tileI, 3760);
+OFFSET_ASSERT(fldATDngFloorPanel, unkeb2, 3762);
+OFFSET_ASSERT(fldATDngFloorPanel, tileJ, 3836);
+OFFSET_ASSERT(fldATDngFloorPanel, unkefe, 3838);
+OFFSET_ASSERT(fldATDngFloorPanel, tileK, 3912);
+OFFSET_ASSERT(fldATDngFloorPanel, unkf4a, 3914);
+OFFSET_ASSERT(fldATDngFloorPanel, limit, 4760);
+OFFSET_ASSERT(fldATDngFloorPanel, unk129c, 4764);
+OFFSET_ASSERT(fldATDngFloorPanel, offsetX, 6228);
+OFFSET_ASSERT(fldATDngFloorPanel, offsetY, 6232);
+OFFSET_ASSERT(fldATDngFloorPanel, angle, 6236);
+OFFSET_ASSERT(fldATDngFloorPanel, unk1860, 6240);
+OFFSET_ASSERT(fldATDngFloorPanel, curIdx, 6256);
+OFFSET_ASSERT(fldATDngFloorPanel, baseIdx, 6258);
+OFFSET_ASSERT(fldATDngFloorPanel, lineNum, 6260);
+OFFSET_ASSERT(fldATDngFloorPanel, level, 6262);
+OFFSET_ASSERT(fldATDngFloorPanel, offsetIdx, 6264);
+OFFSET_ASSERT(fldATDngFloorPanel, unk187a, 6266);
+OFFSET_ASSERT(fldATDngFloorPanel, enabled, 11993);
+OFFSET_ASSERT(fldATDngFloorPanel, unk2eda, 11994);
+OFFSET_ASSERT(fldATDngFloorPanel, speed, 11996);
+OFFSET_ASSERT(fldATDngFloorPanel, unk2ee0, 12000);
+OFFSET_ASSERT(fldATDngFloorPanel, statusFlags, 12020);
+OFFSET_ASSERT(fldATDngFloorPanel, distance, 12024);
+OFFSET_ASSERT(fldATDngFloorPanel, moveX, 12028);
+OFFSET_ASSERT(fldATDngFloorPanel, moveY, 12032);
+OFFSET_ASSERT(fldATDngFloorPanel, unk2f04, 12036);
+OFFSET_ASSERT(fldATDngFloorPanel, unkbbf0, 48112);
 
-struct fldATDngPanelLayout_tag
+/// Size 0x2EE0.
+typedef struct fldATDngPanelLayout_tag
 {
-    u8 unk0[8];
-    s32 flags;
-    s32 kind;
-    u8 unk10[48];
-    s64 pSprite;
-    u8 unk48[2944];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unkbd4[24];
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    u8 unkbf8[3448];
-    f32 alpha;
-    u8 unk1974[36];
-    f32 rateX;
-    f32 rateY;
-    f32 rateZ;
-    f32 rateW;
-    u8 unk19a8[28];
-    u8 isOpen;
-    u8 unk19c5[47];
-    u8 isLocked;
-    u8 unk19f5[731];
-    f32 cropX;
-    f32 cropY;
-    f32 cropAlpha;
-    u8 unk1cdc[28];
-    u8 isSelected;
-    u8 unk1cf9[11];
-    f32 hitX;
-    f32 hitY;
-    f32 hitAlpha;
-    u8 unk1d10[28];
-    u8 isBlink;
-    u8 unk1d2d[11];
-    f32 shadowX;
-    f32 shadowY;
-    f32 shadowAlpha;
-    u8 unk1d44[28];
-    u8 isPressed;
-    u8 unk1d61[211];
-    u8 isMoving;
-    u8 unk1e35[27];
-    s32 mode;
-    f32 targetX;
-    f32 targetY;
-    f32 targetZ;
-    u8 unk1e60[120];
-    f32 scale;
-    u8 unk1edc[20];
-    u8 isInit;
-    u8 unk1ef1[7];
-    f32 fade;
-    u8 unk1efc[28];
-    f32 weightA;
-    u8 unk1f1c[36];
-    f32 weightB;
-    u8 unk1f44[28];
-    u8 isDone;
-    u8 unk1f61[7];
-    f32 weightC;
-    u8 unk1f6c[28];
-    u8 isReady;
-    u8 unk1f89[3919];
-    s32 stateFlags;
-    u8 unk2edc[4];
-};
-SIZE_ASSERT(fldATDngPanelLayout_tag, 12000);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk0, 0);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, flags, 8);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, kind, 12);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk10, 16);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, pSprite, 64);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk48, 72);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, posX, 3016);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, posY, 3020);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, posZ, 3024);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unkbd4, 3028);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, offsetX, 3052);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, offsetY, 3056);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, offsetZ, 3060);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unkbf8, 3064);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, alpha, 6512);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1974, 6516);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, rateX, 6552);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, rateY, 6556);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, rateZ, 6560);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, rateW, 6564);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk19a8, 6568);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isOpen, 6596);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk19c5, 6597);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isLocked, 6644);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk19f5, 6645);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, cropX, 7376);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, cropY, 7380);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, cropAlpha, 7384);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1cdc, 7388);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isSelected, 7416);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1cf9, 7417);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, hitX, 7428);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, hitY, 7432);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, hitAlpha, 7436);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1d10, 7440);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isBlink, 7468);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1d2d, 7469);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, shadowX, 7480);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, shadowY, 7484);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, shadowAlpha, 7488);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1d44, 7492);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isPressed, 7520);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1d61, 7521);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isMoving, 7732);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1e35, 7733);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, mode, 7760);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, targetX, 7764);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, targetY, 7768);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, targetZ, 7772);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1e60, 7776);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, scale, 7896);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1edc, 7900);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isInit, 7920);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1ef1, 7921);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, fade, 7928);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1efc, 7932);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, weightA, 7960);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1f1c, 7964);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, weightB, 8000);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1f44, 8004);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isDone, 8032);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1f61, 8033);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, weightC, 8040);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1f6c, 8044);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, isReady, 8072);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk1f89, 8073);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, stateFlags, 11992);
-OFFSET_ASSERT(fldATDngPanelLayout_tag, unk2edc, 11996);
+    u8 unk0[8]; ///< 0x0
+    s32 flags; ///< 0x8
+    s32 kind; ///< 0xC
+    u8 unk10[48]; ///< 0x10
+    s64 pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    polygonRectColor *pRectColor; ///< 0x50
+    u8 unk58[2928]; ///< 0x58
+    f32 posX; ///< 0xBC8
+    f32 posY; ///< 0xBCC
+    f32 posZ; ///< 0xBD0
+    u8 unkbd4[24]; ///< 0xBD4
+    f32 offsetX; ///< 0xBEC
+    f32 offsetY; ///< 0xBF0
+    f32 offsetZ; ///< 0xBF4
+    u8 unkbf8[3448]; ///< 0xBF8
+    f32 alpha; ///< 0x1970
+    f32 colorR; ///< 0x1974
+    f32 colorG; ///< 0x1978
+    u8 unk197c[4]; ///< 0x197C
+    f32 colorB; ///< 0x1980
+    u8 unk1984[16]; ///< 0x1984
+    s8 isVisible; ///< 0x1994
+    u8 unk1995[3]; ///< 0x1995
+    f32 rateX; ///< 0x1998
+    f32 rateY; ///< 0x199C
+    f32 rateZ; ///< 0x19A0
+    f32 rateW; ///< 0x19A4
+    u8 unk19a8[28]; ///< 0x19A8
+    u8 isOpen; ///< 0x19C4
+    u8 unk19c5[3]; ///< 0x19C5
+    f32 sizeX; ///< 0x19C8
+    f32 sizeY; ///< 0x19CC
+    f32 sizeZ; ///< 0x19D0
+    f32 sizeW; ///< 0x19D4
+    u8 unk19d8[28]; ///< 0x19D8
+    u8 isLocked; ///< 0x19F4
+    u8 unk19f5[731]; ///< 0x19F5
+    f32 cropX; ///< 0x1CD0
+    f32 cropY; ///< 0x1CD4
+    f32 cropAlpha; ///< 0x1CD8
+    u8 unk1cdc[28]; ///< 0x1CDC
+    u8 isSelected; ///< 0x1CF8
+    u8 unk1cf9[11]; ///< 0x1CF9
+    f32 hitX; ///< 0x1D04
+    f32 hitY; ///< 0x1D08
+    f32 hitAlpha; ///< 0x1D0C
+    u8 unk1d10[28]; ///< 0x1D10
+    u8 isBlink; ///< 0x1D2C
+    u8 unk1d2d[11]; ///< 0x1D2D
+    f32 shadowX; ///< 0x1D38
+    f32 shadowY; ///< 0x1D3C
+    f32 shadowAlpha; ///< 0x1D40
+    u8 unk1d44[28]; ///< 0x1D44
+    u8 isPressed; ///< 0x1D60
+    u8 unk1d61[3]; ///< 0x1D61
+    f32 tintR; ///< 0x1D64
+    f32 tintG; ///< 0x1D68
+    u8 unk1d6c[24]; ///< 0x1D6C
+    s8 isFrozen; ///< 0x1D84
+    u8 unk1d85[147]; ///< 0x1D85
+    f32 mixA; ///< 0x1E18
+    f32 mixB; ///< 0x1E1C
+    u8 unk1e20[20]; ///< 0x1E20
+    u8 isMoving; ///< 0x1E34
+    u8 unk1e35[3]; ///< 0x1E35
+    f32 mixC; ///< 0x1E38
+    u8 unk1e3c[20]; ///< 0x1E3C
+    s32 mode; ///< 0x1E50
+    f32 targetX; ///< 0x1E54
+    f32 targetY; ///< 0x1E58
+    f32 targetZ; ///< 0x1E5C
+    u8 unk1e60[112]; ///< 0x1E60
+    s8 drawFlags; ///< 0x1ED0
+    u8 unk1ed1[7]; ///< 0x1ED1
+    f32 scale; ///< 0x1ED8
+    u8 unk1edc[20]; ///< 0x1EDC
+    u8 isInit; ///< 0x1EF0
+    u8 unk1ef1[3]; ///< 0x1EF1
+    f32 fadeScale; ///< 0x1EF4
+    f32 fade; ///< 0x1EF8
+    u8 unk1efc[20]; ///< 0x1EFC
+    s8 isPaused; ///< 0x1F10
+    u8 unk1f11[3]; ///< 0x1F11
+    f32 speedA; ///< 0x1F14
+    f32 weightA; ///< 0x1F18
+    u8 unk1f1c[28]; ///< 0x1F1C
+    s8 isEnabled; ///< 0x1F38
+    u8 unk1f39[3]; ///< 0x1F39
+    f32 speedB; ///< 0x1F3C
+    f32 weightB; ///< 0x1F40
+    u8 unk1f44[28]; ///< 0x1F44
+    u8 isDone; ///< 0x1F60
+    u8 unk1f61[3]; ///< 0x1F61
+    f32 speedC; ///< 0x1F64
+    f32 weightC; ///< 0x1F68
+    u8 unk1f6c[28]; ///< 0x1F6C
+    u8 isReady; ///< 0x1F88
+    u8 unk1f89[3919]; ///< 0x1F89
+    s32 stateFlags; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+} fldATDngPanelLayout;
+SIZE_ASSERT(fldATDngPanelLayout, 12000);
+OFFSET_ASSERT(fldATDngPanelLayout, unk0, 0);
+OFFSET_ASSERT(fldATDngPanelLayout, flags, 8);
+OFFSET_ASSERT(fldATDngPanelLayout, kind, 12);
+OFFSET_ASSERT(fldATDngPanelLayout, unk10, 16);
+OFFSET_ASSERT(fldATDngPanelLayout, pSprite, 64);
+OFFSET_ASSERT(fldATDngPanelLayout, unk48, 72);
+OFFSET_ASSERT(fldATDngPanelLayout, pRectColor, 80);
+OFFSET_ASSERT(fldATDngPanelLayout, unk58, 88);
+OFFSET_ASSERT(fldATDngPanelLayout, posX, 3016);
+OFFSET_ASSERT(fldATDngPanelLayout, posY, 3020);
+OFFSET_ASSERT(fldATDngPanelLayout, posZ, 3024);
+OFFSET_ASSERT(fldATDngPanelLayout, unkbd4, 3028);
+OFFSET_ASSERT(fldATDngPanelLayout, offsetX, 3052);
+OFFSET_ASSERT(fldATDngPanelLayout, offsetY, 3056);
+OFFSET_ASSERT(fldATDngPanelLayout, offsetZ, 3060);
+OFFSET_ASSERT(fldATDngPanelLayout, unkbf8, 3064);
+OFFSET_ASSERT(fldATDngPanelLayout, alpha, 6512);
+OFFSET_ASSERT(fldATDngPanelLayout, colorR, 6516);
+OFFSET_ASSERT(fldATDngPanelLayout, colorG, 6520);
+OFFSET_ASSERT(fldATDngPanelLayout, unk197c, 6524);
+OFFSET_ASSERT(fldATDngPanelLayout, colorB, 6528);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1984, 6532);
+OFFSET_ASSERT(fldATDngPanelLayout, isVisible, 6548);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1995, 6549);
+OFFSET_ASSERT(fldATDngPanelLayout, rateX, 6552);
+OFFSET_ASSERT(fldATDngPanelLayout, rateY, 6556);
+OFFSET_ASSERT(fldATDngPanelLayout, rateZ, 6560);
+OFFSET_ASSERT(fldATDngPanelLayout, rateW, 6564);
+OFFSET_ASSERT(fldATDngPanelLayout, unk19a8, 6568);
+OFFSET_ASSERT(fldATDngPanelLayout, isOpen, 6596);
+OFFSET_ASSERT(fldATDngPanelLayout, unk19c5, 6597);
+OFFSET_ASSERT(fldATDngPanelLayout, sizeX, 6600);
+OFFSET_ASSERT(fldATDngPanelLayout, sizeY, 6604);
+OFFSET_ASSERT(fldATDngPanelLayout, sizeZ, 6608);
+OFFSET_ASSERT(fldATDngPanelLayout, sizeW, 6612);
+OFFSET_ASSERT(fldATDngPanelLayout, unk19d8, 6616);
+OFFSET_ASSERT(fldATDngPanelLayout, isLocked, 6644);
+OFFSET_ASSERT(fldATDngPanelLayout, unk19f5, 6645);
+OFFSET_ASSERT(fldATDngPanelLayout, cropX, 7376);
+OFFSET_ASSERT(fldATDngPanelLayout, cropY, 7380);
+OFFSET_ASSERT(fldATDngPanelLayout, cropAlpha, 7384);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1cdc, 7388);
+OFFSET_ASSERT(fldATDngPanelLayout, isSelected, 7416);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1cf9, 7417);
+OFFSET_ASSERT(fldATDngPanelLayout, hitX, 7428);
+OFFSET_ASSERT(fldATDngPanelLayout, hitY, 7432);
+OFFSET_ASSERT(fldATDngPanelLayout, hitAlpha, 7436);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d10, 7440);
+OFFSET_ASSERT(fldATDngPanelLayout, isBlink, 7468);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d2d, 7469);
+OFFSET_ASSERT(fldATDngPanelLayout, shadowX, 7480);
+OFFSET_ASSERT(fldATDngPanelLayout, shadowY, 7484);
+OFFSET_ASSERT(fldATDngPanelLayout, shadowAlpha, 7488);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d44, 7492);
+OFFSET_ASSERT(fldATDngPanelLayout, isPressed, 7520);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d61, 7521);
+OFFSET_ASSERT(fldATDngPanelLayout, tintR, 7524);
+OFFSET_ASSERT(fldATDngPanelLayout, tintG, 7528);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d6c, 7532);
+OFFSET_ASSERT(fldATDngPanelLayout, isFrozen, 7556);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1d85, 7557);
+OFFSET_ASSERT(fldATDngPanelLayout, mixA, 7704);
+OFFSET_ASSERT(fldATDngPanelLayout, mixB, 7708);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1e20, 7712);
+OFFSET_ASSERT(fldATDngPanelLayout, isMoving, 7732);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1e35, 7733);
+OFFSET_ASSERT(fldATDngPanelLayout, mixC, 7736);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1e3c, 7740);
+OFFSET_ASSERT(fldATDngPanelLayout, mode, 7760);
+OFFSET_ASSERT(fldATDngPanelLayout, targetX, 7764);
+OFFSET_ASSERT(fldATDngPanelLayout, targetY, 7768);
+OFFSET_ASSERT(fldATDngPanelLayout, targetZ, 7772);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1e60, 7776);
+OFFSET_ASSERT(fldATDngPanelLayout, drawFlags, 7888);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1ed1, 7889);
+OFFSET_ASSERT(fldATDngPanelLayout, scale, 7896);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1edc, 7900);
+OFFSET_ASSERT(fldATDngPanelLayout, isInit, 7920);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1ef1, 7921);
+OFFSET_ASSERT(fldATDngPanelLayout, fadeScale, 7924);
+OFFSET_ASSERT(fldATDngPanelLayout, fade, 7928);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1efc, 7932);
+OFFSET_ASSERT(fldATDngPanelLayout, isPaused, 7952);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f11, 7953);
+OFFSET_ASSERT(fldATDngPanelLayout, speedA, 7956);
+OFFSET_ASSERT(fldATDngPanelLayout, weightA, 7960);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f1c, 7964);
+OFFSET_ASSERT(fldATDngPanelLayout, isEnabled, 7992);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f39, 7993);
+OFFSET_ASSERT(fldATDngPanelLayout, speedB, 7996);
+OFFSET_ASSERT(fldATDngPanelLayout, weightB, 8000);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f44, 8004);
+OFFSET_ASSERT(fldATDngPanelLayout, isDone, 8032);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f61, 8033);
+OFFSET_ASSERT(fldATDngPanelLayout, speedC, 8036);
+OFFSET_ASSERT(fldATDngPanelLayout, weightC, 8040);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f6c, 8044);
+OFFSET_ASSERT(fldATDngPanelLayout, isReady, 8072);
+OFFSET_ASSERT(fldATDngPanelLayout, unk1f89, 8073);
+OFFSET_ASSERT(fldATDngPanelLayout, stateFlags, 11992);
+OFFSET_ASSERT(fldATDngPanelLayout, unk2edc, 11996);
 
-struct fldATDngPanelMain_tag
+/// Size 0x2EE0.
+typedef struct fldATDngPanelMain_tag
 {
-    u8 unk0[9];
-    u8 isActive;
-    u8 unka[3014];
-    f32 offsetX;
-    u8 unkbd4[32];
-    f32 offsetY;
-    u8 unkbf8[4708];
-    f32 posY;
-    u8 unk1e60[4218];
-    u8 flags;
-    u8 unk2edb[5];
-};
-SIZE_ASSERT(fldATDngPanelMain_tag, 12000);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unk0, 0);
-OFFSET_ASSERT(fldATDngPanelMain_tag, isActive, 9);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unka, 10);
-OFFSET_ASSERT(fldATDngPanelMain_tag, offsetX, 3024);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unkbd4, 3028);
-OFFSET_ASSERT(fldATDngPanelMain_tag, offsetY, 3060);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unkbf8, 3064);
-OFFSET_ASSERT(fldATDngPanelMain_tag, posY, 7772);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unk1e60, 7776);
-OFFSET_ASSERT(fldATDngPanelMain_tag, flags, 11994);
-OFFSET_ASSERT(fldATDngPanelMain_tag, unk2edb, 11995);
+    u8 unk0[9]; ///< 0x0
+    u8 isActive; ///< 0x9
+    u8 unka[6]; ///< 0xA
+    s64 pParent; ///< 0x10
+    u8 unk18[40]; ///< 0x18
+    sprWork_s *pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    polygonRectColor *pRectColor; ///< 0x50
+    u8 unk58[384]; ///< 0x58
+    f32 timer; ///< 0x1D8
+    u8 unk1dc[16]; ///< 0x1DC
+    s32 tickNum; ///< 0x1EC
+    u8 unk1f0[888]; ///< 0x1F0
+    f32 speed; ///< 0x568
+    u8 unk56c[16]; ///< 0x56C
+    s32 stateFlags; ///< 0x57C
+    u8 unk580[16]; ///< 0x580
+    f32 scale; ///< 0x590
+    u8 unk594[148]; ///< 0x594
+    f32 angle; ///< 0x628
+    u8 unk62c[16]; ///< 0x62C
+    s32 count; ///< 0x63C
+    u8 unk640[72]; ///< 0x640
+    f32 cropX; ///< 0x688
+    u8 unk68c[16]; ///< 0x68C
+    s32 cropMode; ///< 0x69C
+    u8 unk6a0[24]; ///< 0x6A0
+    f32 hitX; ///< 0x6B8
+    u8 unk6bc[16]; ///< 0x6BC
+    s32 hitMode; ///< 0x6CC
+    u8 unk6d0[264]; ///< 0x6D0
+    f32 rate; ///< 0x7D8
+    u8 unk7dc[16]; ///< 0x7DC
+    s32 frameNum; ///< 0x7EC
+    u8 unk7f0[888]; ///< 0x7F0
+    f32 weightA; ///< 0xB68
+    u8 unkb6c[16]; ///< 0xB6C
+    s32 kind; ///< 0xB7C
+    u8 unkb80[24]; ///< 0xB80
+    f32 weightB; ///< 0xB98
+    u8 unkb9c[16]; ///< 0xB9C
+    s32 phase; ///< 0xBAC
+    u8 unkbb0[24]; ///< 0xBB0
+    f32 baseX; ///< 0xBC8
+    f32 baseY; ///< 0xBCC
+    f32 offsetX; ///< 0xBD0
+    u8 unkbd4[24]; ///< 0xBD4
+    f32 shiftX; ///< 0xBEC
+    f32 shiftY; ///< 0xBF0
+    f32 offsetY; ///< 0xBF4
+    u8 unkbf8[4708]; ///< 0xBF8
+    f32 posY; ///< 0x1E5C
+    u8 unk1e60[4218]; ///< 0x1E60
+    u8 flags; ///< 0x2EDA
+    u8 unk2edb[5]; ///< 0x2EDB
+} fldATDngPanelMain;
+SIZE_ASSERT(fldATDngPanelMain, 12000);
+OFFSET_ASSERT(fldATDngPanelMain, unk0, 0);
+OFFSET_ASSERT(fldATDngPanelMain, isActive, 9);
+OFFSET_ASSERT(fldATDngPanelMain, unka, 10);
+OFFSET_ASSERT(fldATDngPanelMain, pParent, 16);
+OFFSET_ASSERT(fldATDngPanelMain, unk18, 24);
+OFFSET_ASSERT(fldATDngPanelMain, pSprite, 64);
+OFFSET_ASSERT(fldATDngPanelMain, unk48, 72);
+OFFSET_ASSERT(fldATDngPanelMain, pRectColor, 80);
+OFFSET_ASSERT(fldATDngPanelMain, unk58, 88);
+OFFSET_ASSERT(fldATDngPanelMain, timer, 472);
+OFFSET_ASSERT(fldATDngPanelMain, unk1dc, 476);
+OFFSET_ASSERT(fldATDngPanelMain, tickNum, 492);
+OFFSET_ASSERT(fldATDngPanelMain, unk1f0, 496);
+OFFSET_ASSERT(fldATDngPanelMain, speed, 1384);
+OFFSET_ASSERT(fldATDngPanelMain, unk56c, 1388);
+OFFSET_ASSERT(fldATDngPanelMain, stateFlags, 1404);
+OFFSET_ASSERT(fldATDngPanelMain, unk580, 1408);
+OFFSET_ASSERT(fldATDngPanelMain, scale, 1424);
+OFFSET_ASSERT(fldATDngPanelMain, unk594, 1428);
+OFFSET_ASSERT(fldATDngPanelMain, angle, 1576);
+OFFSET_ASSERT(fldATDngPanelMain, unk62c, 1580);
+OFFSET_ASSERT(fldATDngPanelMain, count, 1596);
+OFFSET_ASSERT(fldATDngPanelMain, unk640, 1600);
+OFFSET_ASSERT(fldATDngPanelMain, cropX, 1672);
+OFFSET_ASSERT(fldATDngPanelMain, unk68c, 1676);
+OFFSET_ASSERT(fldATDngPanelMain, cropMode, 1692);
+OFFSET_ASSERT(fldATDngPanelMain, unk6a0, 1696);
+OFFSET_ASSERT(fldATDngPanelMain, hitX, 1720);
+OFFSET_ASSERT(fldATDngPanelMain, unk6bc, 1724);
+OFFSET_ASSERT(fldATDngPanelMain, hitMode, 1740);
+OFFSET_ASSERT(fldATDngPanelMain, unk6d0, 1744);
+OFFSET_ASSERT(fldATDngPanelMain, rate, 2008);
+OFFSET_ASSERT(fldATDngPanelMain, unk7dc, 2012);
+OFFSET_ASSERT(fldATDngPanelMain, frameNum, 2028);
+OFFSET_ASSERT(fldATDngPanelMain, unk7f0, 2032);
+OFFSET_ASSERT(fldATDngPanelMain, weightA, 2920);
+OFFSET_ASSERT(fldATDngPanelMain, unkb6c, 2924);
+OFFSET_ASSERT(fldATDngPanelMain, kind, 2940);
+OFFSET_ASSERT(fldATDngPanelMain, unkb80, 2944);
+OFFSET_ASSERT(fldATDngPanelMain, weightB, 2968);
+OFFSET_ASSERT(fldATDngPanelMain, unkb9c, 2972);
+OFFSET_ASSERT(fldATDngPanelMain, phase, 2988);
+OFFSET_ASSERT(fldATDngPanelMain, unkbb0, 2992);
+OFFSET_ASSERT(fldATDngPanelMain, baseX, 3016);
+OFFSET_ASSERT(fldATDngPanelMain, baseY, 3020);
+OFFSET_ASSERT(fldATDngPanelMain, offsetX, 3024);
+OFFSET_ASSERT(fldATDngPanelMain, unkbd4, 3028);
+OFFSET_ASSERT(fldATDngPanelMain, shiftX, 3052);
+OFFSET_ASSERT(fldATDngPanelMain, shiftY, 3056);
+OFFSET_ASSERT(fldATDngPanelMain, offsetY, 3060);
+OFFSET_ASSERT(fldATDngPanelMain, unkbf8, 3064);
+OFFSET_ASSERT(fldATDngPanelMain, posY, 7772);
+OFFSET_ASSERT(fldATDngPanelMain, unk1e60, 7776);
+OFFSET_ASSERT(fldATDngPanelMain, flags, 11994);
+OFFSET_ASSERT(fldATDngPanelMain, unk2edb, 11995);
 
-struct fldATDngStencilWork_tag
+/// Size 0x1850.
+typedef struct fldATDngStencilWork_tag
 {
-    u8 unk0[9];
-    u8 isActive;
-    u8 unka[30];
-    s32 mode;
-    u8 unk2c[4];
-    s32 kind;
-    u8 unk34[28];
-    s64 pRectColor;
-    u8 unk58[6040];
-    f32 posX;
-    f32 posY;
-    f32 targetX;
-    f32 targetY;
-    f32 scale;
-    f32 lerpRate;
-    u8 unk1808[20];
-    s32 flags;
-    f32 colorX;
-    f32 colorY;
-    f32 anchorX;
-    f32 anchorY;
-    f32 outScale;
-    f32 anchorRate;
-    u8 unk1838[20];
-    s32 outFlags;
-};
-SIZE_ASSERT(fldATDngStencilWork_tag, 6224);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk0, 0);
-OFFSET_ASSERT(fldATDngStencilWork_tag, isActive, 9);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unka, 10);
-OFFSET_ASSERT(fldATDngStencilWork_tag, mode, 40);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk2c, 44);
-OFFSET_ASSERT(fldATDngStencilWork_tag, kind, 48);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk34, 52);
-OFFSET_ASSERT(fldATDngStencilWork_tag, pRectColor, 80);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk58, 88);
-OFFSET_ASSERT(fldATDngStencilWork_tag, posX, 6128);
-OFFSET_ASSERT(fldATDngStencilWork_tag, posY, 6132);
-OFFSET_ASSERT(fldATDngStencilWork_tag, targetX, 6136);
-OFFSET_ASSERT(fldATDngStencilWork_tag, targetY, 6140);
-OFFSET_ASSERT(fldATDngStencilWork_tag, scale, 6144);
-OFFSET_ASSERT(fldATDngStencilWork_tag, lerpRate, 6148);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk1808, 6152);
-OFFSET_ASSERT(fldATDngStencilWork_tag, flags, 6172);
-OFFSET_ASSERT(fldATDngStencilWork_tag, colorX, 6176);
-OFFSET_ASSERT(fldATDngStencilWork_tag, colorY, 6180);
-OFFSET_ASSERT(fldATDngStencilWork_tag, anchorX, 6184);
-OFFSET_ASSERT(fldATDngStencilWork_tag, anchorY, 6188);
-OFFSET_ASSERT(fldATDngStencilWork_tag, outScale, 6192);
-OFFSET_ASSERT(fldATDngStencilWork_tag, anchorRate, 6196);
-OFFSET_ASSERT(fldATDngStencilWork_tag, unk1838, 6200);
-OFFSET_ASSERT(fldATDngStencilWork_tag, outFlags, 6220);
+    u8 unk0[9]; ///< 0x0
+    u8 isActive; ///< 0x9
+    u8 unka[30]; ///< 0xA
+    s32 mode; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 kind; ///< 0x30
+    u8 unk34[28]; ///< 0x34
+    s64 pRectColor; ///< 0x50
+    u8 unk58[6040]; ///< 0x58
+    f32 posX; ///< 0x17F0
+    f32 posY; ///< 0x17F4
+    f32 targetX; ///< 0x17F8
+    f32 targetY; ///< 0x17FC
+    f32 scale; ///< 0x1800
+    f32 lerpRate; ///< 0x1804
+    u8 unk1808[20]; ///< 0x1808
+    s32 flags; ///< 0x181C
+    f32 colorX; ///< 0x1820
+    f32 colorY; ///< 0x1824
+    f32 anchorX; ///< 0x1828
+    f32 anchorY; ///< 0x182C
+    f32 outScale; ///< 0x1830
+    f32 anchorRate; ///< 0x1834
+    u8 unk1838[20]; ///< 0x1838
+    s32 outFlags; ///< 0x184C
+} fldATDngStencilWork;
+SIZE_ASSERT(fldATDngStencilWork, 6224);
+OFFSET_ASSERT(fldATDngStencilWork, unk0, 0);
+OFFSET_ASSERT(fldATDngStencilWork, isActive, 9);
+OFFSET_ASSERT(fldATDngStencilWork, unka, 10);
+OFFSET_ASSERT(fldATDngStencilWork, mode, 40);
+OFFSET_ASSERT(fldATDngStencilWork, unk2c, 44);
+OFFSET_ASSERT(fldATDngStencilWork, kind, 48);
+OFFSET_ASSERT(fldATDngStencilWork, unk34, 52);
+OFFSET_ASSERT(fldATDngStencilWork, pRectColor, 80);
+OFFSET_ASSERT(fldATDngStencilWork, unk58, 88);
+OFFSET_ASSERT(fldATDngStencilWork, posX, 6128);
+OFFSET_ASSERT(fldATDngStencilWork, posY, 6132);
+OFFSET_ASSERT(fldATDngStencilWork, targetX, 6136);
+OFFSET_ASSERT(fldATDngStencilWork, targetY, 6140);
+OFFSET_ASSERT(fldATDngStencilWork, scale, 6144);
+OFFSET_ASSERT(fldATDngStencilWork, lerpRate, 6148);
+OFFSET_ASSERT(fldATDngStencilWork, unk1808, 6152);
+OFFSET_ASSERT(fldATDngStencilWork, flags, 6172);
+OFFSET_ASSERT(fldATDngStencilWork, colorX, 6176);
+OFFSET_ASSERT(fldATDngStencilWork, colorY, 6180);
+OFFSET_ASSERT(fldATDngStencilWork, anchorX, 6184);
+OFFSET_ASSERT(fldATDngStencilWork, anchorY, 6188);
+OFFSET_ASSERT(fldATDngStencilWork, outScale, 6192);
+OFFSET_ASSERT(fldATDngStencilWork, anchorRate, 6196);
+OFFSET_ASSERT(fldATDngStencilWork, unk1838, 6200);
+OFFSET_ASSERT(fldATDngStencilWork, outFlags, 6220);
 
-struct fldLocalMapEndWork_tag
+/// Size 0x1850.
+typedef struct fldLocalMapEndWork_tag
 {
-    u8 unk0[9];
-    u8 flags;
-    u8 unka[6162];
-    s32 doneFlags;
-    u8 unk1820[44];
-    s32 endFlags;
-};
-SIZE_ASSERT(fldLocalMapEndWork_tag, 6224);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, flags, 9);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, unka, 10);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, doneFlags, 6172);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, unk1820, 6176);
-OFFSET_ASSERT(fldLocalMapEndWork_tag, endFlags, 6220);
+    u8 unk0[9]; ///< 0x0
+    u8 flags; ///< 0x9
+    u8 unka[6162]; ///< 0xA
+    s32 doneFlags; ///< 0x181C
+    u8 unk1820[44]; ///< 0x1820
+    s32 endFlags; ///< 0x184C
+} fldLocalMapEndWork;
+SIZE_ASSERT(fldLocalMapEndWork, 6224);
+OFFSET_ASSERT(fldLocalMapEndWork, unk0, 0);
+OFFSET_ASSERT(fldLocalMapEndWork, flags, 9);
+OFFSET_ASSERT(fldLocalMapEndWork, unka, 10);
+OFFSET_ASSERT(fldLocalMapEndWork, doneFlags, 6172);
+OFFSET_ASSERT(fldLocalMapEndWork, unk1820, 6176);
+OFFSET_ASSERT(fldLocalMapEndWork, endFlags, 6220);
 
-struct fldMenuListEntry_tag
+/// Size 0x88.
+typedef struct fldMenuListEntry_tag
 {
-    u8 unk0[24];
-    s32 frame;
-    u8 unk1c[12];
-    f32 minVal;
-    f32 maxVal;
-    f32 value;
-    u8 unk34[80];
-    s32 fontIndex;
-};
-SIZE_ASSERT(fldMenuListEntry_tag, 136);
-OFFSET_ASSERT(fldMenuListEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuListEntry_tag, frame, 24);
-OFFSET_ASSERT(fldMenuListEntry_tag, unk1c, 28);
-OFFSET_ASSERT(fldMenuListEntry_tag, minVal, 40);
-OFFSET_ASSERT(fldMenuListEntry_tag, maxVal, 44);
-OFFSET_ASSERT(fldMenuListEntry_tag, value, 48);
-OFFSET_ASSERT(fldMenuListEntry_tag, unk34, 52);
-OFFSET_ASSERT(fldMenuListEntry_tag, fontIndex, 132);
+    u8 unk0[24]; ///< 0x0
+    s32 frame; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    f32 minVal; ///< 0x28
+    f32 maxVal; ///< 0x2C
+    f32 value; ///< 0x30
+    u8 unk34[80]; ///< 0x34
+    s32 fontIndex; ///< 0x84
+} fldMenuListEntry;
+SIZE_ASSERT(fldMenuListEntry, 136);
+OFFSET_ASSERT(fldMenuListEntry, unk0, 0);
+OFFSET_ASSERT(fldMenuListEntry, frame, 24);
+OFFSET_ASSERT(fldMenuListEntry, unk1c, 28);
+OFFSET_ASSERT(fldMenuListEntry, minVal, 40);
+OFFSET_ASSERT(fldMenuListEntry, maxVal, 44);
+OFFSET_ASSERT(fldMenuListEntry, value, 48);
+OFFSET_ASSERT(fldMenuListEntry, unk34, 52);
+OFFSET_ASSERT(fldMenuListEntry, fontIndex, 132);
 
-struct fldMenuListItem_tag
+/// Size 0x8.
+typedef struct fldMenuListItem_tag
 {
-    u8 unk0[6];
-    u8 isOn;
-    u8 unk7[1];
-};
-SIZE_ASSERT(fldMenuListItem_tag, 8);
-OFFSET_ASSERT(fldMenuListItem_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuListItem_tag, isOn, 6);
-OFFSET_ASSERT(fldMenuListItem_tag, unk7, 7);
+    s16 entryId; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    u8 isOn; ///< 0x6
+    u8 unk7[1]; ///< 0x7
+} fldMenuListItem;
+SIZE_ASSERT(fldMenuListItem, 8);
+OFFSET_ASSERT(fldMenuListItem, entryId, 0);
+OFFSET_ASSERT(fldMenuListItem, unk2, 2);
+OFFSET_ASSERT(fldMenuListItem, isOn, 6);
+OFFSET_ASSERT(fldMenuListItem, unk7, 7);
 
-struct fldMenuTaskWork_tag
+/// Size 0x2D50.
+typedef struct fldMenuTaskWork_tag
 {
-    s32 state;
-    u8 unk4[20];
-    s64 pSprWork;
-    u8 unk20[24];
-    f32 posX;
-    f32 posY;
-    f32 alpha;
-    f32 colorScale;
-    u8 unk48[4];
-    s32 stopped;
-    u8 tableIndex;
-    u8 unk51[7];
-    s64 pItemList;
-    s32 num;
-    s32 cursor;
-    s32 index;
-    u8 unk6c[4];
-    s32 isActive;
-    u8 unk74[8];
-    s32 numVisible;
-    u8 isEnabled;
-    u8 unk81[15];
-    s64 pPageSet;
-    u8 unk98[12];
-    f32 angle;
-    u8 unka8[16];
-    f32 startX;
-    f32 startY;
-    u8 unkc0[1488];
-    f32 scrollPos;
-    u8 unk694[60];
-    f32 scrollSpeed;
-    u8 unk6d4[7356];
-    f32 fadeAlpha;
-    u8 unk2394[2060];
-    f32 rowPosStart;
-    u8 unk2ba4[60];
-    f32 rowPosEnd;
-    u8 unk2be4[212];
-    f32 scaleX;
-    u8 unk2cbc[140];
-    f32 scaleY;
-    u8 pad_2d4c[4];
-};
-SIZE_ASSERT(fldMenuTaskWork_tag, 11600);
-OFFSET_ASSERT(fldMenuTaskWork_tag, state, 0);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk4, 4);
-OFFSET_ASSERT(fldMenuTaskWork_tag, pSprWork, 24);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk20, 32);
-OFFSET_ASSERT(fldMenuTaskWork_tag, posX, 56);
-OFFSET_ASSERT(fldMenuTaskWork_tag, posY, 60);
-OFFSET_ASSERT(fldMenuTaskWork_tag, alpha, 64);
-OFFSET_ASSERT(fldMenuTaskWork_tag, colorScale, 68);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk48, 72);
-OFFSET_ASSERT(fldMenuTaskWork_tag, stopped, 76);
-OFFSET_ASSERT(fldMenuTaskWork_tag, tableIndex, 80);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk51, 81);
-OFFSET_ASSERT(fldMenuTaskWork_tag, pItemList, 88);
-OFFSET_ASSERT(fldMenuTaskWork_tag, num, 96);
-OFFSET_ASSERT(fldMenuTaskWork_tag, cursor, 100);
-OFFSET_ASSERT(fldMenuTaskWork_tag, index, 104);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk6c, 108);
-OFFSET_ASSERT(fldMenuTaskWork_tag, isActive, 112);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk74, 116);
-OFFSET_ASSERT(fldMenuTaskWork_tag, numVisible, 124);
-OFFSET_ASSERT(fldMenuTaskWork_tag, isEnabled, 128);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk81, 129);
-OFFSET_ASSERT(fldMenuTaskWork_tag, pPageSet, 144);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk98, 152);
-OFFSET_ASSERT(fldMenuTaskWork_tag, angle, 164);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unka8, 168);
-OFFSET_ASSERT(fldMenuTaskWork_tag, startX, 184);
-OFFSET_ASSERT(fldMenuTaskWork_tag, startY, 188);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unkc0, 192);
-OFFSET_ASSERT(fldMenuTaskWork_tag, scrollPos, 1680);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk694, 1684);
-OFFSET_ASSERT(fldMenuTaskWork_tag, scrollSpeed, 1744);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk6d4, 1748);
-OFFSET_ASSERT(fldMenuTaskWork_tag, fadeAlpha, 9104);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk2394, 9108);
-OFFSET_ASSERT(fldMenuTaskWork_tag, rowPosStart, 11168);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk2ba4, 11172);
-OFFSET_ASSERT(fldMenuTaskWork_tag, rowPosEnd, 11232);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk2be4, 11236);
-OFFSET_ASSERT(fldMenuTaskWork_tag, scaleX, 11448);
-OFFSET_ASSERT(fldMenuTaskWork_tag, unk2cbc, 11452);
-OFFSET_ASSERT(fldMenuTaskWork_tag, scaleY, 11592);
+    s32 state; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    s64 pSprWork; ///< 0x18
+    u8 unk20[24]; ///< 0x20
+    f32 posX; ///< 0x38
+    f32 posY; ///< 0x3C
+    f32 alpha; ///< 0x40
+    f32 colorScale; ///< 0x44
+    u8 unk48[4]; ///< 0x48
+    s32 stopped; ///< 0x4C
+    u8 tableIndex; ///< 0x50
+    u8 unk51[7]; ///< 0x51
+    s64 pItemList; ///< 0x58
+    s32 num; ///< 0x60
+    s32 cursor; ///< 0x64
+    s32 index; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    s32 isActive; ///< 0x70
+    u8 unk74[8]; ///< 0x74
+    s32 numVisible; ///< 0x7C
+    u8 isEnabled; ///< 0x80
+    u8 unk81[15]; ///< 0x81
+    s64 pPageSet; ///< 0x90
+    u8 unk98[12]; ///< 0x98
+    f32 angle; ///< 0xA4
+    u8 unka8[16]; ///< 0xA8
+    f32 startX; ///< 0xB8
+    f32 startY; ///< 0xBC
+    u8 unkc0[1488]; ///< 0xC0
+    f32 scrollPos; ///< 0x690
+    u8 unk694[60]; ///< 0x694
+    f32 scrollSpeed; ///< 0x6D0
+    u8 unk6d4[7356]; ///< 0x6D4
+    f32 fadeAlpha; ///< 0x2390
+    u8 unk2394[2060]; ///< 0x2394
+    f32 rowPosStart; ///< 0x2BA0
+    u8 unk2ba4[60]; ///< 0x2BA4
+    f32 rowPosEnd; ///< 0x2BE0
+    u8 unk2be4[212]; ///< 0x2BE4
+    f32 scaleX; ///< 0x2CB8
+    u8 unk2cbc[140]; ///< 0x2CBC
+    f32 scaleY; ///< 0x2D48
+    u8 pad_2d4c[4]; ///< 0x2D4C
+} fldMenuTaskWork;
+SIZE_ASSERT(fldMenuTaskWork, 11600);
+OFFSET_ASSERT(fldMenuTaskWork, state, 0);
+OFFSET_ASSERT(fldMenuTaskWork, unk4, 4);
+OFFSET_ASSERT(fldMenuTaskWork, pSprWork, 24);
+OFFSET_ASSERT(fldMenuTaskWork, unk20, 32);
+OFFSET_ASSERT(fldMenuTaskWork, posX, 56);
+OFFSET_ASSERT(fldMenuTaskWork, posY, 60);
+OFFSET_ASSERT(fldMenuTaskWork, alpha, 64);
+OFFSET_ASSERT(fldMenuTaskWork, colorScale, 68);
+OFFSET_ASSERT(fldMenuTaskWork, unk48, 72);
+OFFSET_ASSERT(fldMenuTaskWork, stopped, 76);
+OFFSET_ASSERT(fldMenuTaskWork, tableIndex, 80);
+OFFSET_ASSERT(fldMenuTaskWork, unk51, 81);
+OFFSET_ASSERT(fldMenuTaskWork, pItemList, 88);
+OFFSET_ASSERT(fldMenuTaskWork, num, 96);
+OFFSET_ASSERT(fldMenuTaskWork, cursor, 100);
+OFFSET_ASSERT(fldMenuTaskWork, index, 104);
+OFFSET_ASSERT(fldMenuTaskWork, unk6c, 108);
+OFFSET_ASSERT(fldMenuTaskWork, isActive, 112);
+OFFSET_ASSERT(fldMenuTaskWork, unk74, 116);
+OFFSET_ASSERT(fldMenuTaskWork, numVisible, 124);
+OFFSET_ASSERT(fldMenuTaskWork, isEnabled, 128);
+OFFSET_ASSERT(fldMenuTaskWork, unk81, 129);
+OFFSET_ASSERT(fldMenuTaskWork, pPageSet, 144);
+OFFSET_ASSERT(fldMenuTaskWork, unk98, 152);
+OFFSET_ASSERT(fldMenuTaskWork, angle, 164);
+OFFSET_ASSERT(fldMenuTaskWork, unka8, 168);
+OFFSET_ASSERT(fldMenuTaskWork, startX, 184);
+OFFSET_ASSERT(fldMenuTaskWork, startY, 188);
+OFFSET_ASSERT(fldMenuTaskWork, unkc0, 192);
+OFFSET_ASSERT(fldMenuTaskWork, scrollPos, 1680);
+OFFSET_ASSERT(fldMenuTaskWork, unk694, 1684);
+OFFSET_ASSERT(fldMenuTaskWork, scrollSpeed, 1744);
+OFFSET_ASSERT(fldMenuTaskWork, unk6d4, 1748);
+OFFSET_ASSERT(fldMenuTaskWork, fadeAlpha, 9104);
+OFFSET_ASSERT(fldMenuTaskWork, unk2394, 9108);
+OFFSET_ASSERT(fldMenuTaskWork, rowPosStart, 11168);
+OFFSET_ASSERT(fldMenuTaskWork, unk2ba4, 11172);
+OFFSET_ASSERT(fldMenuTaskWork, rowPosEnd, 11232);
+OFFSET_ASSERT(fldMenuTaskWork, unk2be4, 11236);
+OFFSET_ASSERT(fldMenuTaskWork, scaleX, 11448);
+OFFSET_ASSERT(fldMenuTaskWork, unk2cbc, 11452);
+OFFSET_ASSERT(fldMenuTaskWork, scaleY, 11592);
 
-struct fldMmtMapWorkHead_tag
+/// Size 0xA658.
+typedef struct fldMmtMapWorkHead_tag
 {
-    u8 unk0[2];
-    s16 presetIdx;
-    s16 mapState;
-    s16 presetIdxNext;
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    s32 mode;
-    s64 pMsgWork;
-    s64 pCursorEntry;
-    s64 cursorUid;
-    s64 initParam;
-    s32 phase;
-    u8 unk34[84];
-    f32 fadeAlpha;
-    u8 unk8c[12];
-    s32 lastState;
-    _B6733AC314D88DA0C444A622E59D68DE statusFlags;
-    u8 unka0[184];
-    s32 resetNum;
-    s32 dirtyFlags;
-    s32 lastPosX;
-    s32 lastPosY;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 posX;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 posY;
-    u8 unk170[24];
-    s32 navCount;
-    s32 navFlags;
-    u8 unk190[16];
-    s64 homePos;
-    u8 unk1a8[16];
-    s32 cacheNum;
-    s32 cacheFlags;
-    u8 unk1c0[16];
-    s64 viewOffset;
-    u8 unk1d8[88];
-    s64 unk230;
-    u8 unk238[760];
-    s64 unk530;
-    u8 unk538[112];
-    s32 hitNum;
-    s32 hitFlags;
-    u8 unk5b0[40];
-    s32 animNum;
-    s32 animFlags;
-    u8 unk5e0[16];
-    s64 unk5f0;
-    u8 unk5f8[16];
-    s32 subNum;
-    s32 subFlags;
-    u8 unk610[8];
-    s64 bgPos;
-    u8 unk620[24];
-    s32 eventNum;
-    s32 eventFlags;
-    u8 unk640[88];
-    s32 effectNum;
-    s32 effectFlags;
-    u8 unk6a0[16];
-    s64 unk6b0;
-    u8 unk6b8[16];
-    s32 soundNum;
-    s32 soundFlags;
-    u8 unk6d0[40];
-    s32 iconNum;
-    s32 iconFlags;
-    u8 unk700[72];
-    f32 npcTime;
-    u8 unk74c[12];
-    s32 npcNum;
-    s32 npcFlags;
-    u8 unk760[24];
-    f32 npcPhaseTime;
-    u8 unk77c[12];
-    s32 npcCount;
-    s32 npcState;
-    u8 unk790[88];
-    s32 stopNum;
-    s32 stopFlags;
-    u8 unk7f0[40];
-    s32 moveNum;
-    s32 moveFlags;
-    u8 unk820[24];
-    f32 moveTime;
-    u8 unk83c[12];
-    s32 waitNum;
-    _B6733AC314D88DA0C444A622E59D68DE waitFlags;
-    u8 unk850[40];
-    s32 pathNum;
-    s32 pathFlags;
-    s32 scaleX;
-    s32 scaleXBase;
-    _7A729F41986D5A20E2F0944D97588777 scaleXY;
-    s32 scaleY;
-    s32 scaleYBase;
-    u8 unk898[16];
-    s32 lockNum;
-    s32 lockFlags;
-    u8 unk8b0[520];
-    s32 linkNum;
-    s32 linkFlags;
-    u8 unkac0[40];
-    s32 queueNum;
-    s32 queueFlags;
-    u8 unkaf0[40];
-    s32 trayNum;
-    s32 trayFlags;
-    u8 unkb20[72];
-    f32 stepTime;
-    u8 unkb6c[12];
-    s32 stepNum;
-    s32 stepFlags;
-    u8 unkb80[40];
-    s32 fadeNum;
-    s32 fadeFlags;
-    u8 unkbb0[48];
-    f32 vecX;
-    f32 vecY;
-    f32 vecZ;
-    u8 unkbec[100];
-    s32 pendingNum;
-    u8 unkc54[1604];
-    s32 listNum;
-    f32 partX;
-    f32 partY;
-    f32 partVelX;
-    f32 partTime;
-    f32 partVelY;
-    f32 partScale;
-    f32 partVelZ;
-    f32 partScaleRnd;
-    f32 partAccX;
-    f32 partSizeRnd;
-    f32 partAccY;
-    f32 partSize;
-    u8 unk12cc[4];
-    s32 cellNum;
-    s32 cellIdx;
-    u8 unk12d8[32];
-    f32 swayA;
-    f32 swayB;
-    f32 wobbleCosA;
-    f32 wobbleAmpA;
-    f32 wobbleCosB;
-    f32 wobbleAmpB;
-    f32 wobbleCosC;
-    f32 wobbleAmpC;
-    f32 wobbleCosD;
-    f32 wobbleAmpD;
-    f32 wobbleCosE;
-    f32 wobbleAmpE;
-    f32 wobbleCosF;
-    f32 wobbleAmpF;
-    f32 wobbleCosG;
-    f32 wobbleAmpG;
-    f32 wobbleCosH;
-    f32 wobbleAmpH;
-    f32 wobbleCosI;
-    f32 wobbleAmpI;
-    f32 wobbleCosJ;
-    f32 wobbleAmpJ;
-    u8 unk1350[800];
-    s64 unk1670;
-    u8 unk1678[176];
-    f32 animTimeA;
-    u8 unk172c[4];
-    s64 unk1730;
-    u8 unk1738[4];
-    f32 animTimeB;
-    u8 unk1740[16];
-    f32 animTimeC;
-    u8 unk1754[16];
-    f32 animTimeD;
-    u8 unk1768[16];
-    f32 animTimeE;
-    u8 unk177c[16];
-    f32 animTimeF;
-    u8 unk1790[16];
-    f32 animTimeG;
-    u8 unk17a4[16];
-    f32 animTimeH;
-    u8 unk17b8[16];
-    f32 animTimeI;
-    u8 unk17cc[16];
-    f32 animTimeJ;
-    u8 unk17e0[16];
-    s64 unk17f0;
-    u8 unk17f8[36];
-    s16 busyA;
-    u8 unk181e[46];
-    s16 busyB;
-    u8 unk184e[6];
-    f32 boxX;
-    f32 boxY;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 boxScale;
-    f32 boxOffset;
-    s32 cellFlags;
-    s32 floorIdx;
-    s32 prevIdx;
-    s16 npcIdx;
-    s16 buttonIdx;
-    s16 pageSize;
-    s16 pageMax;
-    s16 slotIdx;
-    s16 slotVal;
-    u8 unk187c[4];
-    s32 menuFlags;
-    s32 spriteState;
-    f32 frameTime;
-    u8 unk188c[36];
-    s64 unk18b0;
-    u8 unk18b8[108];
-    s32 frameNum;
-    s32 lastFrame;
-    s32 frameDelta;
-    f32 rangeMin;
-    f32 rangeMax;
-    f32 rangeCur;
-    u8 unk193c[48];
-    f32 scrollOffset;
-    f32 scrollTarget;
-    f32 baseY;
-    u8 unk1978[4];
-    f32 timer;
-    f32 target;
-    f32 startTime;
-    f32 duration;
-    u8 unk198c[4];
-    s32 lastKind;
-    _F0855C99630D73C444EE8FFB262EB1AC updateFlags;
-    f32 offsetX;
-    f32 offsetY;
-    _4E71D63C2E7C212AB9418F9925A6CB5A scale;
-    f32 animTime;
-    f32 orbitX;
-    f32 orbitY;
-    f32 animStart;
-    f32 animDur;
-    u8 unk19bc[8];
-    _F0855C99630D73C444EE8FFB262EB1AC orbitFlags;
-    f32 curX;
-    f32 curY;
-    _4E71D63C2E7C212AB9418F9925A6CB5A pivotScale;
-    f32 delayTime;
-    f32 swayX;
-    f32 swayY;
-    f32 swayStart;
-    f32 swayDur;
-    u8 unk19ec[8];
-    _F0855C99630D73C444EE8FFB262EB1AC swayFlags;
-    u8 unk19f8[56];
-    s64 unk1a30;
-    u8 unk1a38[184];
-    s64 unk1af0;
-    u8 unk1af8[184];
-    s64 unk1bb0;
-    u8 unk1bb8[280];
-    s32 prevMode;
-    f32 curSpd;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 alpha;
-    s32 nextMode;
-    f32 baseSpd;
-    f32 fadeTime;
-    f32 fadeStart;
-    f32 fadeDur;
-    f32 fadeDelay;
-    u8 unk1cf4[4];
-    _F0855C99630D73C444EE8FFB262EB1AC ctrlFlags;
-    f32 jitterX;
-    f32 jitterY;
-    s32 waveBits;
-    f32 wave;
-    s32 weight;
-    _4E71D63C2E7C212AB9418F9925A6CB5A waveParam;
-    f32 lifeTime;
-    f32 lifeStart;
-    f32 lifeDur;
-    f32 lifeDelay;
-    u8 unk1d28[4];
-    _F0855C99630D73C444EE8FFB262EB1AC stateFlags;
-    _7A729F41986D5A20E2F0944D97588777 randScale;
-    s32 rateLast;
-    f32 curRate;
-    s32 initWeight;
-    s32 rateBits;
-    f32 baseRate;
-    f32 holdTime;
-    f32 holdStart;
-    f32 holdDur;
-    f32 holdDelay;
-    u8 unk1d5c[4];
-    _F0855C99630D73C444EE8FFB262EB1AC holdFlags;
-    f32 fadeCoef;
-    u8 unk1d68[8];
-    f32 bobTime;
-    f32 bobStart;
-    f32 bobDur;
-    u8 unk1d7c[8];
-    _F0855C99630D73C444EE8FFB262EB1AC bobFlags;
-    f32 bobAmp;
-    f32 bobScale;
-    f32 bobSpeed;
-    f32 waveTime;
-    f32 waveStart;
-    f32 waveDur;
-    u8 unk1da0[8];
-    s16 waveFlags;
-    u8 unk1daa[2];
-    f32 tiltAmp;
-    f32 tiltScale;
-    f32 tiltSpeed;
-    f32 tiltTime;
-    f32 tiltStart;
-    f32 tiltDur;
-    u8 unk1dc4[8];
-    s16 tiltFlags;
-    u8 unk1dce[2];
-    f32 spinAmp;
-    f32 spinScale;
-    f32 spinSpeed;
-    f32 spinTime;
-    f32 spinStart;
-    f32 spinDur;
-    u8 unk1de8[8];
-    _E3E5ED3EFA1286F4AE3D37C03EB4EA7F spinFlags;
-    f32 zoomScale;
-    f32 zoomSpeed;
-    f32 zoomTime;
-    f32 zoomStart;
-    f32 zoomDur;
-    u8 unk1e0c[8];
-    s16 zoomFlags;
-    u8 unk1e16[2];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeIn;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeOut;
-    f32 pulseTime;
-    f32 pulseStart;
-    f32 pulseDur;
-    u8 unk1e2c[8];
-    _F0855C99630D73C444EE8FFB262EB1AC pulseFlags;
-    f32 curveVal;
-    f32 curveTime;
-    f32 curveStart;
-    f32 curveDur;
-    u8 unk1e48[8];
-    s32 curveFlags;
-    u8 unk1e54[12];
-    _055B979D277805594691668546E814ED pivot;
-    u8 unk1e68[8];
-    s32 drawMode;
-    u8 unk1e74[20];
-    s32 enabled;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpOut;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpFrom;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpTo;
-    f32 lerpTime;
-    f32 lerpStart;
-    f32 lerpDur;
-    u8 unk1ea4[8];
-    s32 lerpFlags;
-    u8 unk1eb0[12];
-    f32 prevVal;
-    u8 unk1ec0[16];
-    s32 prevCount;
-    u8 unk1ed4[4];
-    f32 easeCoef;
-    f32 easeTime;
-    f32 easeStart;
-    f32 easeDur;
-    u8 unk1ee8[8];
-    _F0855C99630D73C444EE8FFB262EB1AC easeFlags;
-    f32 easeOut;
-    f32 easeScale;
-    f32 shakeTime;
-    f32 shakeStart;
-    f32 shakeMin;
-    f32 shakeMax;
-    u8 unk1f0c[4];
-    _F0855C99630D73C444EE8FFB262EB1AC shakeFlags;
-    f32 shakeOut;
-    f32 lerp2Out;
-    f32 lerp2Time;
-    _7A729F41986D5A20E2F0944D97588777 lerp2Range;
-    f32 lerp2Delay;
-    f32 lerp2Start;
-    f32 lerp2Dur;
-    s32 lerp2Mode;
-    _F0855C99630D73C444EE8FFB262EB1AC lerp2Flags;
-    f32 dirX;
-    f32 dirY;
-    f32 dirTime;
-    _7A729F41986D5A20E2F0944D97588777 dirRange;
-    f32 dirStart;
-    f32 dirDur;
-    f32 dirDelay;
-    s32 dirMode;
-    _F0855C99630D73C444EE8FFB262EB1AC dirFlags;
-    f32 dirScale;
-    f32 dirAlpha;
-    f32 alphaTime;
-    _7A729F41986D5A20E2F0944D97588777 alphaRange;
-    f32 alphaStart;
-    f32 alphaDur;
-    f32 alphaDelay;
-    s32 alphaMode;
-    _F0855C99630D73C444EE8FFB262EB1AC miscFlags;
-    u8 unk1f8c[164];
-    s64 unk2030;
-    u8 unk2038[184];
-    s64 unk20f0;
-    u8 unk20f8[120];
-    s32 state;
-    u8 unk2174[60];
-    s64 unk21b0;
-    u8 unk21b8[184];
-    s64 unk2270;
-    u8 unk2278[980];
-    f32 phaseTimeA;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 phaseTimeB;
-    f32 blendA;
-    f32 blendB;
-    f32 blendFromA;
-    f32 blendFromB;
-    f32 blendToA;
-    f32 blendToB;
-    u8 unk266c[8];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseA;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseC;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseD;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseE;
-    u8 unk2688[268];
-    f32 accumTime;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 fade;
-    u8 unk279c[324];
-    f32 easeT;
-    u8 unk28e4[32];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 rateTimer;
-    f32 rateTime;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenX;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenY;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 dirCurX;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 dirCurY;
-    f32 targetX;
-    f32 targetY;
-    f32 pos;
-    f32 vel;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 sineTimer;
-    f32 sineTime;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 sineVal;
-    u8 unk2938[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 rateTimerB;
-    f32 rateTimeB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenXB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenYB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 posXB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 posYB;
-    f32 targetXB;
-    f32 targetYB;
-    f32 posB;
-    f32 velB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 sineTimerB;
-    f32 sineTimeB;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 sineValB;
-    u8 unk2970[28];
-    f32 easeTimeShort;
-    u8 unk2990[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 loopTime;
-    f32 timeSec;
-    s32 baseScale;
-    u8 unk29a0[272];
-    s64 unk2ab0;
-    u8 unk2ab8[184];
-    s64 unk2b70;
-    u8 unk2b78[184];
-    s64 unk2c30;
-    u8 unk2c38[376];
-    s64 unk2db0;
-    u8 unk2db8[184];
-    s64 unk2e70;
-    u8 unk2e78[80];
-    s32 prevSelect;
-    s32 prevIndex;
-    s32 selectIdx;
-    s32 index;
-    _F0855C99630D73C444EE8FFB262EB1AC mapFlags;
-    f32 deltaTime;
-    f32 prevTime;
-    u8 unk2ee4[16];
-    s32 calendarRec;
-    u8 unk2ef8[32];
-    s64 pData;
-    s64 pScript;
-    u8 unk2f28[8];
-    s32 scriptSize;
-    u8 unk2f34[17884];
-    s64 unk7510;
-    u8 unk7518[1304];
-    s64 unk7a30;
-    u8 unk7a38[11288];
-    s64 unka650;
-};
-SIZE_ASSERT(fldMmtMapWorkHead_tag, 42584);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk0, 0);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, presetIdx, 2);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, mapState, 4);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, presetIdxNext, 6);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, flags, 8);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, mode, 12);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pMsgWork, 16);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pCursorEntry, 24);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cursorUid, 32);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, initParam, 40);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, phase, 48);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk34, 52);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeAlpha, 136);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk8c, 140);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lastState, 152);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, statusFlags, 156);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unka0, 160);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, resetNum, 344);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirtyFlags, 348);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lastPosX, 352);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lastPosY, 356);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, posX, 360);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, posY, 364);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk170, 368);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, navCount, 392);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, navFlags, 396);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk190, 400);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, homePos, 416);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1a8, 424);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cacheNum, 440);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cacheFlags, 444);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1c0, 448);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, viewOffset, 464);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1d8, 472);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk230, 560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk238, 568);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk530, 1328);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk538, 1336);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, hitNum, 1448);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, hitFlags, 1452);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk5b0, 1456);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animNum, 1496);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animFlags, 1500);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk5e0, 1504);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk5f0, 1520);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk5f8, 1528);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, subNum, 1544);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, subFlags, 1548);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk610, 1552);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bgPos, 1560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk620, 1568);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, eventNum, 1592);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, eventFlags, 1596);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk640, 1600);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, effectNum, 1688);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, effectFlags, 1692);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk6a0, 1696);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk6b0, 1712);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk6b8, 1720);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, soundNum, 1736);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, soundFlags, 1740);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk6d0, 1744);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, iconNum, 1784);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, iconFlags, 1788);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk700, 1792);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcTime, 1864);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk74c, 1868);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcNum, 1880);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcFlags, 1884);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk760, 1888);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcPhaseTime, 1912);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk77c, 1916);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcCount, 1928);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcState, 1932);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk790, 1936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stopNum, 2024);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stopFlags, 2028);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk7f0, 2032);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, moveNum, 2072);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, moveFlags, 2076);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk820, 2080);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, moveTime, 2104);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk83c, 2108);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waitNum, 2120);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waitFlags, 2124);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk850, 2128);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pathNum, 2168);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pathFlags, 2172);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scaleX, 2176);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scaleXBase, 2180);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scaleXY, 2184);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scaleY, 2192);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scaleYBase, 2196);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk898, 2200);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lockNum, 2216);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lockFlags, 2220);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk8b0, 2224);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, linkNum, 2744);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, linkFlags, 2748);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkac0, 2752);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, queueNum, 2792);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, queueFlags, 2796);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkaf0, 2800);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, trayNum, 2840);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, trayFlags, 2844);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkb20, 2848);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stepTime, 2920);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkb6c, 2924);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stepNum, 2936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stepFlags, 2940);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkb80, 2944);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeNum, 2984);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeFlags, 2988);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkbb0, 2992);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, vecX, 3040);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, vecY, 3044);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, vecZ, 3048);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkbec, 3052);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pendingNum, 3152);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unkc54, 3156);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, listNum, 4760);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partX, 4764);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partY, 4768);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partVelX, 4772);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partTime, 4776);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partVelY, 4780);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partScale, 4784);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partVelZ, 4788);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partScaleRnd, 4792);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partAccX, 4796);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partSizeRnd, 4800);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partAccY, 4804);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, partSize, 4808);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk12cc, 4812);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cellNum, 4816);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cellIdx, 4820);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk12d8, 4824);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayA, 4856);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayB, 4860);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosA, 4864);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpA, 4868);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosB, 4872);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpB, 4876);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosC, 4880);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpC, 4884);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosD, 4888);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpD, 4892);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosE, 4896);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpE, 4900);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosF, 4904);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpF, 4908);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosG, 4912);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpG, 4916);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosH, 4920);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpH, 4924);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosI, 4928);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpI, 4932);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleCosJ, 4936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wobbleAmpJ, 4940);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1350, 4944);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1670, 5744);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1678, 5752);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeA, 5928);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk172c, 5932);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1730, 5936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1738, 5944);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeB, 5948);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1740, 5952);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeC, 5968);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1754, 5972);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeD, 5988);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1768, 5992);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeE, 6008);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk177c, 6012);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeF, 6028);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1790, 6032);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeG, 6048);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17a4, 6052);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeH, 6068);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17b8, 6072);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeI, 6088);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17cc, 6092);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTimeJ, 6108);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17e0, 6112);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17f0, 6128);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk17f8, 6136);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, busyA, 6172);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk181e, 6174);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, busyB, 6220);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk184e, 6222);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, boxX, 6228);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, boxY, 6232);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, boxScale, 6236);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, boxOffset, 6240);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, cellFlags, 6244);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, floorIdx, 6248);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevIdx, 6252);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, npcIdx, 6256);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, buttonIdx, 6258);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pageSize, 6260);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pageMax, 6262);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, slotIdx, 6264);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, slotVal, 6266);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk187c, 6268);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, menuFlags, 6272);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spriteState, 6276);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, frameTime, 6280);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk188c, 6284);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk18b0, 6320);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk18b8, 6328);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, frameNum, 6436);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lastFrame, 6440);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, frameDelta, 6444);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rangeMin, 6448);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rangeMax, 6452);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rangeCur, 6456);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk193c, 6460);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scrollOffset, 6508);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scrollTarget, 6512);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, baseY, 6516);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1978, 6520);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, timer, 6524);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, target, 6528);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, startTime, 6532);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, duration, 6536);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk198c, 6540);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lastKind, 6544);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, updateFlags, 6548);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, offsetX, 6552);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, offsetY, 6556);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scale, 6560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animTime, 6568);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, orbitX, 6572);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, orbitY, 6576);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animStart, 6580);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, animDur, 6584);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk19bc, 6588);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, orbitFlags, 6596);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curX, 6600);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curY, 6604);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pivotScale, 6608);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, delayTime, 6616);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayX, 6620);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayY, 6624);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayStart, 6628);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayDur, 6632);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk19ec, 6636);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, swayFlags, 6644);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk19f8, 6648);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1a30, 6704);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1a38, 6712);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1af0, 6896);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1af8, 6904);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1bb0, 7088);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1bb8, 7096);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevMode, 7376);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curSpd, 7380);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alpha, 7384);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, nextMode, 7388);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, baseSpd, 7392);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeTime, 7396);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeStart, 7400);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeDur, 7404);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeDelay, 7408);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1cf4, 7412);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, ctrlFlags, 7416);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, jitterX, 7420);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, jitterY, 7424);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveBits, 7428);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, wave, 7432);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, weight, 7436);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveParam, 7440);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lifeTime, 7448);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lifeStart, 7452);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lifeDur, 7456);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lifeDelay, 7460);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1d28, 7464);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, stateFlags, 7468);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, randScale, 7472);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateLast, 7480);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curRate, 7484);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, initWeight, 7488);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateBits, 7492);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, baseRate, 7496);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, holdTime, 7500);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, holdStart, 7504);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, holdDur, 7508);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, holdDelay, 7512);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1d5c, 7516);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, holdFlags, 7520);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeCoef, 7524);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1d68, 7528);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobTime, 7536);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobStart, 7540);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobDur, 7544);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1d7c, 7548);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobFlags, 7556);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobAmp, 7560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobScale, 7564);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, bobSpeed, 7568);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveTime, 7572);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveStart, 7576);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveDur, 7580);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1da0, 7584);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, waveFlags, 7592);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1daa, 7594);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltAmp, 7596);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltScale, 7600);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltSpeed, 7604);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltTime, 7608);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltStart, 7612);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltDur, 7616);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1dc4, 7620);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tiltFlags, 7628);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1dce, 7630);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinAmp, 7632);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinScale, 7636);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinSpeed, 7640);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinTime, 7644);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinStart, 7648);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinDur, 7652);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1de8, 7656);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, spinFlags, 7664);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomScale, 7672);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomSpeed, 7676);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomTime, 7680);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomStart, 7684);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomDur, 7688);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e0c, 7692);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, zoomFlags, 7700);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e16, 7702);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeIn, 7704);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fadeOut, 7708);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseTime, 7712);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseStart, 7716);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseDur, 7720);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e2c, 7724);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseFlags, 7732);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curveVal, 7736);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curveTime, 7740);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curveStart, 7744);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curveDur, 7748);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e48, 7752);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, curveFlags, 7760);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e54, 7764);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pivot, 7776);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e68, 7784);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, drawMode, 7792);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1e74, 7796);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, enabled, 7816);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpOut, 7820);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpFrom, 7824);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpTo, 7828);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpTime, 7832);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpStart, 7836);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpDur, 7840);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1ea4, 7844);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerpFlags, 7852);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1eb0, 7856);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevVal, 7868);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1ec0, 7872);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevCount, 7888);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1ed4, 7892);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeCoef, 7896);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeTime, 7900);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeStart, 7904);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeDur, 7908);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1ee8, 7912);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeFlags, 7920);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeOut, 7924);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeScale, 7928);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeTime, 7932);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeStart, 7936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeMin, 7940);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeMax, 7944);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1f0c, 7948);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeFlags, 7952);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, shakeOut, 7956);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Out, 7960);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Time, 7964);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Range, 7968);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Delay, 7976);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Start, 7980);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Dur, 7984);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Mode, 7988);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, lerp2Flags, 7992);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirX, 7996);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirY, 8000);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirTime, 8004);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirRange, 8008);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirStart, 8016);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirDur, 8020);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirDelay, 8024);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirMode, 8028);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirFlags, 8032);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirScale, 8036);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirAlpha, 8040);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaTime, 8044);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaRange, 8048);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaStart, 8056);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaDur, 8060);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaDelay, 8064);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, alphaMode, 8068);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, miscFlags, 8072);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk1f8c, 8076);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2030, 8240);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2038, 8248);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk20f0, 8432);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk20f8, 8440);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, state, 8560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2174, 8564);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk21b0, 8624);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk21b8, 8632);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2270, 8816);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2278, 8824);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, phaseTimeA, 9804);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, phaseTimeB, 9808);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendA, 9812);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendB, 9816);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendFromA, 9820);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendFromB, 9824);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendToA, 9828);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, blendToB, 9832);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk266c, 9836);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseA, 9844);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseB, 9848);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseC, 9852);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseD, 9856);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pulseE, 9860);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2688, 9864);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, accumTime, 10132);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, fade, 10136);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk279c, 10140);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeT, 10464);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk28e4, 10468);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateTimer, 10500);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateTime, 10504);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tweenX, 10508);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tweenY, 10512);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirCurX, 10516);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, dirCurY, 10520);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, targetX, 10524);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, targetY, 10528);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pos, 10532);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, vel, 10536);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineTimer, 10540);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineTime, 10544);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineVal, 10548);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2938, 10552);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateTimerB, 10556);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, rateTimeB, 10560);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tweenXB, 10564);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, tweenYB, 10568);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, posXB, 10572);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, posYB, 10576);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, targetXB, 10580);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, targetYB, 10584);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, posB, 10588);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, velB, 10592);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineTimerB, 10596);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineTimeB, 10600);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, sineValB, 10604);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2970, 10608);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, easeTimeShort, 10636);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2990, 10640);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, loopTime, 10644);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, timeSec, 10648);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, baseScale, 10652);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk29a0, 10656);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2ab0, 10928);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2ab8, 10936);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2b70, 11120);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2b78, 11128);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2c30, 11312);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2c38, 11320);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2db0, 11696);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2db8, 11704);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2e70, 11888);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2e78, 11896);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevSelect, 11976);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevIndex, 11980);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, selectIdx, 11984);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, index, 11988);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, mapFlags, 11992);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, deltaTime, 11996);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, prevTime, 12000);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2ee4, 12004);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, calendarRec, 12020);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2ef8, 12024);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pData, 12056);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, pScript, 12064);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2f28, 12072);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, scriptSize, 12080);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk2f34, 12084);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk7510, 29968);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk7518, 29976);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk7a30, 31280);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unk7a38, 31288);
-OFFSET_ASSERT(fldMmtMapWorkHead_tag, unka650, 42576);
+    u8 unk0[2]; ///< 0x0
+    s16 presetIdx; ///< 0x2
+    s16 mapState; ///< 0x4
+    s16 presetIdxNext; ///< 0x6
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x8
+    s32 mode; ///< 0xC
+    s64 pMsgWork; ///< 0x10
+    s64 pCursorEntry; ///< 0x18
+    s64 cursorUid; ///< 0x20
+    s64 initParam; ///< 0x28
+    s32 phase; ///< 0x30
+    u8 unk34[84]; ///< 0x34
+    f32 fadeAlpha; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s32 lastState; ///< 0x98
+    _B6733AC314D88DA0C444A622E59D68DE statusFlags; ///< 0x9C
+    u8 unka0[184]; ///< 0xA0
+    s32 resetNum; ///< 0x158
+    s32 dirtyFlags; ///< 0x15C
+    s32 lastPosX; ///< 0x160
+    s32 lastPosY; ///< 0x164
+    _C3AD596546F8B2B617B3DDAC6587CCD2 posX; ///< 0x168
+    _C3AD596546F8B2B617B3DDAC6587CCD2 posY; ///< 0x16C
+    u8 unk170[24]; ///< 0x170
+    s32 navCount; ///< 0x188
+    s32 navFlags; ///< 0x18C
+    u8 unk190[16]; ///< 0x190
+    s64 homePos; ///< 0x1A0
+    u8 unk1a8[16]; ///< 0x1A8
+    s32 cacheNum; ///< 0x1B8
+    s32 cacheFlags; ///< 0x1BC
+    u8 unk1c0[16]; ///< 0x1C0
+    s64 viewOffset; ///< 0x1D0
+    u8 unk1d8[88]; ///< 0x1D8
+    s64 unk230; ///< 0x230
+    u8 unk238[760]; ///< 0x238
+    s64 unk530; ///< 0x530
+    u8 unk538[112]; ///< 0x538
+    s32 hitNum; ///< 0x5A8
+    s32 hitFlags; ///< 0x5AC
+    u8 unk5b0[40]; ///< 0x5B0
+    s32 animNum; ///< 0x5D8
+    s32 animFlags; ///< 0x5DC
+    u8 unk5e0[16]; ///< 0x5E0
+    s64 unk5f0; ///< 0x5F0
+    u8 unk5f8[16]; ///< 0x5F8
+    s32 subNum; ///< 0x608
+    s32 subFlags; ///< 0x60C
+    u8 unk610[8]; ///< 0x610
+    s64 bgPos; ///< 0x618
+    u8 unk620[24]; ///< 0x620
+    s32 eventNum; ///< 0x638
+    s32 eventFlags; ///< 0x63C
+    u8 unk640[88]; ///< 0x640
+    s32 effectNum; ///< 0x698
+    s32 effectFlags; ///< 0x69C
+    u8 unk6a0[16]; ///< 0x6A0
+    s64 unk6b0; ///< 0x6B0
+    u8 unk6b8[16]; ///< 0x6B8
+    s32 soundNum; ///< 0x6C8
+    s32 soundFlags; ///< 0x6CC
+    u8 unk6d0[40]; ///< 0x6D0
+    s32 iconNum; ///< 0x6F8
+    s32 iconFlags; ///< 0x6FC
+    u8 unk700[72]; ///< 0x700
+    f32 npcTime; ///< 0x748
+    u8 unk74c[12]; ///< 0x74C
+    s32 npcNum; ///< 0x758
+    s32 npcFlags; ///< 0x75C
+    u8 unk760[24]; ///< 0x760
+    f32 npcPhaseTime; ///< 0x778
+    u8 unk77c[12]; ///< 0x77C
+    s32 npcCount; ///< 0x788
+    s32 npcState; ///< 0x78C
+    u8 unk790[88]; ///< 0x790
+    s32 stopNum; ///< 0x7E8
+    s32 stopFlags; ///< 0x7EC
+    u8 unk7f0[40]; ///< 0x7F0
+    s32 moveNum; ///< 0x818
+    s32 moveFlags; ///< 0x81C
+    u8 unk820[24]; ///< 0x820
+    f32 moveTime; ///< 0x838
+    u8 unk83c[12]; ///< 0x83C
+    s32 waitNum; ///< 0x848
+    _B6733AC314D88DA0C444A622E59D68DE waitFlags; ///< 0x84C
+    u8 unk850[40]; ///< 0x850
+    s32 pathNum; ///< 0x878
+    s32 pathFlags; ///< 0x87C
+    s32 scaleX; ///< 0x880
+    s32 scaleXBase; ///< 0x884
+    _7A729F41986D5A20E2F0944D97588777 scaleXY; ///< 0x888
+    s32 scaleY; ///< 0x890
+    s32 scaleYBase; ///< 0x894
+    u8 unk898[16]; ///< 0x898
+    s32 lockNum; ///< 0x8A8
+    s32 lockFlags; ///< 0x8AC
+    u8 unk8b0[520]; ///< 0x8B0
+    s32 linkNum; ///< 0xAB8
+    s32 linkFlags; ///< 0xABC
+    u8 unkac0[40]; ///< 0xAC0
+    s32 queueNum; ///< 0xAE8
+    s32 queueFlags; ///< 0xAEC
+    u8 unkaf0[40]; ///< 0xAF0
+    s32 trayNum; ///< 0xB18
+    s32 trayFlags; ///< 0xB1C
+    u8 unkb20[72]; ///< 0xB20
+    f32 stepTime; ///< 0xB68
+    u8 unkb6c[12]; ///< 0xB6C
+    s32 stepNum; ///< 0xB78
+    s32 stepFlags; ///< 0xB7C
+    u8 unkb80[40]; ///< 0xB80
+    s32 fadeNum; ///< 0xBA8
+    s32 fadeFlags; ///< 0xBAC
+    u8 unkbb0[48]; ///< 0xBB0
+    f32 vecX; ///< 0xBE0
+    f32 vecY; ///< 0xBE4
+    f32 vecZ; ///< 0xBE8
+    u8 unkbec[100]; ///< 0xBEC
+    s32 pendingNum; ///< 0xC50
+    u8 unkc54[1604]; ///< 0xC54
+    s32 listNum; ///< 0x1298
+    f32 partX; ///< 0x129C
+    f32 partY; ///< 0x12A0
+    f32 partVelX; ///< 0x12A4
+    f32 partTime; ///< 0x12A8
+    f32 partVelY; ///< 0x12AC
+    f32 partScale; ///< 0x12B0
+    f32 partVelZ; ///< 0x12B4
+    f32 partScaleRnd; ///< 0x12B8
+    f32 partAccX; ///< 0x12BC
+    f32 partSizeRnd; ///< 0x12C0
+    f32 partAccY; ///< 0x12C4
+    f32 partSize; ///< 0x12C8
+    u8 unk12cc[4]; ///< 0x12CC
+    s32 cellNum; ///< 0x12D0
+    s32 cellIdx; ///< 0x12D4
+    u8 unk12d8[32]; ///< 0x12D8
+    f32 swayA; ///< 0x12F8
+    f32 swayB; ///< 0x12FC
+    f32 wobbleCosA; ///< 0x1300
+    f32 wobbleAmpA; ///< 0x1304
+    f32 wobbleCosB; ///< 0x1308
+    f32 wobbleAmpB; ///< 0x130C
+    f32 wobbleCosC; ///< 0x1310
+    f32 wobbleAmpC; ///< 0x1314
+    f32 wobbleCosD; ///< 0x1318
+    f32 wobbleAmpD; ///< 0x131C
+    f32 wobbleCosE; ///< 0x1320
+    f32 wobbleAmpE; ///< 0x1324
+    f32 wobbleCosF; ///< 0x1328
+    f32 wobbleAmpF; ///< 0x132C
+    f32 wobbleCosG; ///< 0x1330
+    f32 wobbleAmpG; ///< 0x1334
+    f32 wobbleCosH; ///< 0x1338
+    f32 wobbleAmpH; ///< 0x133C
+    f32 wobbleCosI; ///< 0x1340
+    f32 wobbleAmpI; ///< 0x1344
+    f32 wobbleCosJ; ///< 0x1348
+    f32 wobbleAmpJ; ///< 0x134C
+    u8 unk1350[800]; ///< 0x1350
+    s64 unk1670; ///< 0x1670
+    u8 unk1678[176]; ///< 0x1678
+    f32 animTimeA; ///< 0x1728
+    u8 unk172c[4]; ///< 0x172C
+    s64 unk1730; ///< 0x1730
+    u8 unk1738[4]; ///< 0x1738
+    f32 animTimeB; ///< 0x173C
+    u8 unk1740[16]; ///< 0x1740
+    f32 animTimeC; ///< 0x1750
+    u8 unk1754[16]; ///< 0x1754
+    f32 animTimeD; ///< 0x1764
+    u8 unk1768[16]; ///< 0x1768
+    f32 animTimeE; ///< 0x1778
+    u8 unk177c[16]; ///< 0x177C
+    f32 animTimeF; ///< 0x178C
+    u8 unk1790[16]; ///< 0x1790
+    f32 animTimeG; ///< 0x17A0
+    u8 unk17a4[16]; ///< 0x17A4
+    f32 animTimeH; ///< 0x17B4
+    u8 unk17b8[16]; ///< 0x17B8
+    f32 animTimeI; ///< 0x17C8
+    u8 unk17cc[16]; ///< 0x17CC
+    f32 animTimeJ; ///< 0x17DC
+    u8 unk17e0[16]; ///< 0x17E0
+    s64 unk17f0; ///< 0x17F0
+    u8 unk17f8[36]; ///< 0x17F8
+    s16 busyA; ///< 0x181C
+    u8 unk181e[46]; ///< 0x181E
+    s16 busyB; ///< 0x184C
+    u8 unk184e[6]; ///< 0x184E
+    f32 boxX; ///< 0x1854
+    f32 boxY; ///< 0x1858
+    _C3AD596546F8B2B617B3DDAC6587CCD2 boxScale; ///< 0x185C
+    f32 boxOffset; ///< 0x1860
+    s32 cellFlags; ///< 0x1864
+    s32 floorIdx; ///< 0x1868
+    s32 prevIdx; ///< 0x186C
+    s16 npcIdx; ///< 0x1870
+    s16 buttonIdx; ///< 0x1872
+    s16 pageSize; ///< 0x1874
+    s16 pageMax; ///< 0x1876
+    s16 slotIdx; ///< 0x1878
+    s16 slotVal; ///< 0x187A
+    u8 unk187c[4]; ///< 0x187C
+    s32 menuFlags; ///< 0x1880
+    s32 spriteState; ///< 0x1884
+    f32 frameTime; ///< 0x1888
+    u8 unk188c[36]; ///< 0x188C
+    s64 unk18b0; ///< 0x18B0
+    u8 unk18b8[108]; ///< 0x18B8
+    s32 frameNum; ///< 0x1924
+    s32 lastFrame; ///< 0x1928
+    s32 frameDelta; ///< 0x192C
+    f32 rangeMin; ///< 0x1930
+    f32 rangeMax; ///< 0x1934
+    f32 rangeCur; ///< 0x1938
+    u8 unk193c[48]; ///< 0x193C
+    f32 scrollOffset; ///< 0x196C
+    f32 scrollTarget; ///< 0x1970
+    f32 baseY; ///< 0x1974
+    u8 unk1978[4]; ///< 0x1978
+    f32 timer; ///< 0x197C
+    f32 target; ///< 0x1980
+    f32 startTime; ///< 0x1984
+    f32 duration; ///< 0x1988
+    u8 unk198c[4]; ///< 0x198C
+    s32 lastKind; ///< 0x1990
+    _F0855C99630D73C444EE8FFB262EB1AC updateFlags; ///< 0x1994
+    f32 offsetX; ///< 0x1998
+    f32 offsetY; ///< 0x199C
+    _4E71D63C2E7C212AB9418F9925A6CB5A scale; ///< 0x19A0
+    f32 animTime; ///< 0x19A8
+    f32 orbitX; ///< 0x19AC
+    f32 orbitY; ///< 0x19B0
+    f32 animStart; ///< 0x19B4
+    f32 animDur; ///< 0x19B8
+    u8 unk19bc[8]; ///< 0x19BC
+    _F0855C99630D73C444EE8FFB262EB1AC orbitFlags; ///< 0x19C4
+    f32 curX; ///< 0x19C8
+    f32 curY; ///< 0x19CC
+    _4E71D63C2E7C212AB9418F9925A6CB5A pivotScale; ///< 0x19D0
+    f32 delayTime; ///< 0x19D8
+    f32 swayX; ///< 0x19DC
+    f32 swayY; ///< 0x19E0
+    f32 swayStart; ///< 0x19E4
+    f32 swayDur; ///< 0x19E8
+    u8 unk19ec[8]; ///< 0x19EC
+    _F0855C99630D73C444EE8FFB262EB1AC swayFlags; ///< 0x19F4
+    u8 unk19f8[56]; ///< 0x19F8
+    s64 unk1a30; ///< 0x1A30
+    u8 unk1a38[184]; ///< 0x1A38
+    s64 unk1af0; ///< 0x1AF0
+    u8 unk1af8[184]; ///< 0x1AF8
+    s64 unk1bb0; ///< 0x1BB0
+    u8 unk1bb8[280]; ///< 0x1BB8
+    s32 prevMode; ///< 0x1CD0
+    f32 curSpd; ///< 0x1CD4
+    _C3AD596546F8B2B617B3DDAC6587CCD2 alpha; ///< 0x1CD8
+    s32 nextMode; ///< 0x1CDC
+    f32 baseSpd; ///< 0x1CE0
+    f32 fadeTime; ///< 0x1CE4
+    f32 fadeStart; ///< 0x1CE8
+    f32 fadeDur; ///< 0x1CEC
+    f32 fadeDelay; ///< 0x1CF0
+    u8 unk1cf4[4]; ///< 0x1CF4
+    _F0855C99630D73C444EE8FFB262EB1AC ctrlFlags; ///< 0x1CF8
+    f32 jitterX; ///< 0x1CFC
+    f32 jitterY; ///< 0x1D00
+    s32 waveBits; ///< 0x1D04
+    f32 wave; ///< 0x1D08
+    s32 weight; ///< 0x1D0C
+    _4E71D63C2E7C212AB9418F9925A6CB5A waveParam; ///< 0x1D10
+    f32 lifeTime; ///< 0x1D18
+    f32 lifeStart; ///< 0x1D1C
+    f32 lifeDur; ///< 0x1D20
+    f32 lifeDelay; ///< 0x1D24
+    u8 unk1d28[4]; ///< 0x1D28
+    _F0855C99630D73C444EE8FFB262EB1AC stateFlags; ///< 0x1D2C
+    _7A729F41986D5A20E2F0944D97588777 randScale; ///< 0x1D30
+    s32 rateLast; ///< 0x1D38
+    f32 curRate; ///< 0x1D3C
+    s32 initWeight; ///< 0x1D40
+    s32 rateBits; ///< 0x1D44
+    f32 baseRate; ///< 0x1D48
+    f32 holdTime; ///< 0x1D4C
+    f32 holdStart; ///< 0x1D50
+    f32 holdDur; ///< 0x1D54
+    f32 holdDelay; ///< 0x1D58
+    u8 unk1d5c[4]; ///< 0x1D5C
+    _F0855C99630D73C444EE8FFB262EB1AC holdFlags; ///< 0x1D60
+    f32 fadeCoef; ///< 0x1D64
+    u8 unk1d68[8]; ///< 0x1D68
+    f32 bobTime; ///< 0x1D70
+    f32 bobStart; ///< 0x1D74
+    f32 bobDur; ///< 0x1D78
+    u8 unk1d7c[8]; ///< 0x1D7C
+    _F0855C99630D73C444EE8FFB262EB1AC bobFlags; ///< 0x1D84
+    f32 bobAmp; ///< 0x1D88
+    f32 bobScale; ///< 0x1D8C
+    f32 bobSpeed; ///< 0x1D90
+    f32 waveTime; ///< 0x1D94
+    f32 waveStart; ///< 0x1D98
+    f32 waveDur; ///< 0x1D9C
+    u8 unk1da0[8]; ///< 0x1DA0
+    s16 waveFlags; ///< 0x1DA8
+    u8 unk1daa[2]; ///< 0x1DAA
+    f32 tiltAmp; ///< 0x1DAC
+    f32 tiltScale; ///< 0x1DB0
+    f32 tiltSpeed; ///< 0x1DB4
+    f32 tiltTime; ///< 0x1DB8
+    f32 tiltStart; ///< 0x1DBC
+    f32 tiltDur; ///< 0x1DC0
+    u8 unk1dc4[8]; ///< 0x1DC4
+    s16 tiltFlags; ///< 0x1DCC
+    u8 unk1dce[2]; ///< 0x1DCE
+    f32 spinAmp; ///< 0x1DD0
+    f32 spinScale; ///< 0x1DD4
+    f32 spinSpeed; ///< 0x1DD8
+    f32 spinTime; ///< 0x1DDC
+    f32 spinStart; ///< 0x1DE0
+    f32 spinDur; ///< 0x1DE4
+    u8 unk1de8[8]; ///< 0x1DE8
+    _E3E5ED3EFA1286F4AE3D37C03EB4EA7F spinFlags; ///< 0x1DF0
+    f32 zoomScale; ///< 0x1DF8
+    f32 zoomSpeed; ///< 0x1DFC
+    f32 zoomTime; ///< 0x1E00
+    f32 zoomStart; ///< 0x1E04
+    f32 zoomDur; ///< 0x1E08
+    u8 unk1e0c[8]; ///< 0x1E0C
+    s16 zoomFlags; ///< 0x1E14
+    u8 unk1e16[2]; ///< 0x1E16
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeIn; ///< 0x1E18
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeOut; ///< 0x1E1C
+    f32 pulseTime; ///< 0x1E20
+    f32 pulseStart; ///< 0x1E24
+    f32 pulseDur; ///< 0x1E28
+    u8 unk1e2c[8]; ///< 0x1E2C
+    _F0855C99630D73C444EE8FFB262EB1AC pulseFlags; ///< 0x1E34
+    f32 curveVal; ///< 0x1E38
+    f32 curveTime; ///< 0x1E3C
+    f32 curveStart; ///< 0x1E40
+    f32 curveDur; ///< 0x1E44
+    u8 unk1e48[8]; ///< 0x1E48
+    s32 curveFlags; ///< 0x1E50
+    u8 unk1e54[12]; ///< 0x1E54
+    _055B979D277805594691668546E814ED pivot; ///< 0x1E60
+    u8 unk1e68[8]; ///< 0x1E68
+    s32 drawMode; ///< 0x1E70
+    u8 unk1e74[20]; ///< 0x1E74
+    s32 enabled; ///< 0x1E88
+    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpOut; ///< 0x1E8C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpFrom; ///< 0x1E90
+    _C3AD596546F8B2B617B3DDAC6587CCD2 lerpTo; ///< 0x1E94
+    f32 lerpTime; ///< 0x1E98
+    f32 lerpStart; ///< 0x1E9C
+    f32 lerpDur; ///< 0x1EA0
+    u8 unk1ea4[8]; ///< 0x1EA4
+    s32 lerpFlags; ///< 0x1EAC
+    u8 unk1eb0[12]; ///< 0x1EB0
+    f32 prevVal; ///< 0x1EBC
+    u8 unk1ec0[16]; ///< 0x1EC0
+    s32 prevCount; ///< 0x1ED0
+    u8 unk1ed4[4]; ///< 0x1ED4
+    f32 easeCoef; ///< 0x1ED8
+    f32 easeTime; ///< 0x1EDC
+    f32 easeStart; ///< 0x1EE0
+    f32 easeDur; ///< 0x1EE4
+    u8 unk1ee8[8]; ///< 0x1EE8
+    _F0855C99630D73C444EE8FFB262EB1AC easeFlags; ///< 0x1EF0
+    f32 easeOut; ///< 0x1EF4
+    f32 easeScale; ///< 0x1EF8
+    f32 shakeTime; ///< 0x1EFC
+    f32 shakeStart; ///< 0x1F00
+    f32 shakeMin; ///< 0x1F04
+    f32 shakeMax; ///< 0x1F08
+    u8 unk1f0c[4]; ///< 0x1F0C
+    _F0855C99630D73C444EE8FFB262EB1AC shakeFlags; ///< 0x1F10
+    f32 shakeOut; ///< 0x1F14
+    f32 lerp2Out; ///< 0x1F18
+    f32 lerp2Time; ///< 0x1F1C
+    _7A729F41986D5A20E2F0944D97588777 lerp2Range; ///< 0x1F20
+    f32 lerp2Delay; ///< 0x1F28
+    f32 lerp2Start; ///< 0x1F2C
+    f32 lerp2Dur; ///< 0x1F30
+    s32 lerp2Mode; ///< 0x1F34
+    _F0855C99630D73C444EE8FFB262EB1AC lerp2Flags; ///< 0x1F38
+    f32 dirX; ///< 0x1F3C
+    f32 dirY; ///< 0x1F40
+    f32 dirTime; ///< 0x1F44
+    _7A729F41986D5A20E2F0944D97588777 dirRange; ///< 0x1F48
+    f32 dirStart; ///< 0x1F50
+    f32 dirDur; ///< 0x1F54
+    f32 dirDelay; ///< 0x1F58
+    s32 dirMode; ///< 0x1F5C
+    _F0855C99630D73C444EE8FFB262EB1AC dirFlags; ///< 0x1F60
+    f32 dirScale; ///< 0x1F64
+    f32 dirAlpha; ///< 0x1F68
+    f32 alphaTime; ///< 0x1F6C
+    _7A729F41986D5A20E2F0944D97588777 alphaRange; ///< 0x1F70
+    f32 alphaStart; ///< 0x1F78
+    f32 alphaDur; ///< 0x1F7C
+    f32 alphaDelay; ///< 0x1F80
+    s32 alphaMode; ///< 0x1F84
+    _F0855C99630D73C444EE8FFB262EB1AC miscFlags; ///< 0x1F88
+    u8 unk1f8c[164]; ///< 0x1F8C
+    s64 unk2030; ///< 0x2030
+    u8 unk2038[184]; ///< 0x2038
+    s64 unk20f0; ///< 0x20F0
+    u8 unk20f8[120]; ///< 0x20F8
+    s32 state; ///< 0x2170
+    u8 unk2174[60]; ///< 0x2174
+    s64 unk21b0; ///< 0x21B0
+    u8 unk21b8[184]; ///< 0x21B8
+    s64 unk2270; ///< 0x2270
+    u8 unk2278[980]; ///< 0x2278
+    f32 phaseTimeA; ///< 0x264C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 phaseTimeB; ///< 0x2650
+    f32 blendA; ///< 0x2654
+    f32 blendB; ///< 0x2658
+    f32 blendFromA; ///< 0x265C
+    f32 blendFromB; ///< 0x2660
+    f32 blendToA; ///< 0x2664
+    f32 blendToB; ///< 0x2668
+    u8 unk266c[8]; ///< 0x266C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseA; ///< 0x2674
+    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseB; ///< 0x2678
+    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseC; ///< 0x267C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseD; ///< 0x2680
+    _C3AD596546F8B2B617B3DDAC6587CCD2 pulseE; ///< 0x2684
+    u8 unk2688[268]; ///< 0x2688
+    f32 accumTime; ///< 0x2794
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fade; ///< 0x2798
+    u8 unk279c[324]; ///< 0x279C
+    f32 easeT; ///< 0x28E0
+    u8 unk28e4[32]; ///< 0x28E4
+    _C3AD596546F8B2B617B3DDAC6587CCD2 rateTimer; ///< 0x2904
+    f32 rateTime; ///< 0x2908
+    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenX; ///< 0x290C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenY; ///< 0x2910
+    _C3AD596546F8B2B617B3DDAC6587CCD2 dirCurX; ///< 0x2914
+    _C3AD596546F8B2B617B3DDAC6587CCD2 dirCurY; ///< 0x2918
+    f32 targetX; ///< 0x291C
+    f32 targetY; ///< 0x2920
+    f32 pos; ///< 0x2924
+    f32 vel; ///< 0x2928
+    _C3AD596546F8B2B617B3DDAC6587CCD2 sineTimer; ///< 0x292C
+    f32 sineTime; ///< 0x2930
+    _C3AD596546F8B2B617B3DDAC6587CCD2 sineVal; ///< 0x2934
+    u8 unk2938[4]; ///< 0x2938
+    _C3AD596546F8B2B617B3DDAC6587CCD2 rateTimerB; ///< 0x293C
+    f32 rateTimeB; ///< 0x2940
+    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenXB; ///< 0x2944
+    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenYB; ///< 0x2948
+    _C3AD596546F8B2B617B3DDAC6587CCD2 posXB; ///< 0x294C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 posYB; ///< 0x2950
+    f32 targetXB; ///< 0x2954
+    f32 targetYB; ///< 0x2958
+    f32 posB; ///< 0x295C
+    f32 velB; ///< 0x2960
+    _C3AD596546F8B2B617B3DDAC6587CCD2 sineTimerB; ///< 0x2964
+    f32 sineTimeB; ///< 0x2968
+    _C3AD596546F8B2B617B3DDAC6587CCD2 sineValB; ///< 0x296C
+    u8 unk2970[28]; ///< 0x2970
+    f32 easeTimeShort; ///< 0x298C
+    u8 unk2990[4]; ///< 0x2990
+    _C3AD596546F8B2B617B3DDAC6587CCD2 loopTime; ///< 0x2994
+    f32 timeSec; ///< 0x2998
+    s32 baseScale; ///< 0x299C
+    u8 unk29a0[272]; ///< 0x29A0
+    s64 unk2ab0; ///< 0x2AB0
+    u8 unk2ab8[184]; ///< 0x2AB8
+    s64 unk2b70; ///< 0x2B70
+    u8 unk2b78[184]; ///< 0x2B78
+    s64 unk2c30; ///< 0x2C30
+    u8 unk2c38[376]; ///< 0x2C38
+    s64 unk2db0; ///< 0x2DB0
+    u8 unk2db8[184]; ///< 0x2DB8
+    s64 unk2e70; ///< 0x2E70
+    u8 unk2e78[80]; ///< 0x2E78
+    s32 prevSelect; ///< 0x2EC8
+    s32 prevIndex; ///< 0x2ECC
+    s32 selectIdx; ///< 0x2ED0
+    s32 index; ///< 0x2ED4
+    _F0855C99630D73C444EE8FFB262EB1AC mapFlags; ///< 0x2ED8
+    f32 deltaTime; ///< 0x2EDC
+    f32 prevTime; ///< 0x2EE0
+    u8 unk2ee4[16]; ///< 0x2EE4
+    s32 calendarRec; ///< 0x2EF4
+    u8 unk2ef8[32]; ///< 0x2EF8
+    s64 pData; ///< 0x2F18
+    s64 pScript; ///< 0x2F20
+    u8 unk2f28[8]; ///< 0x2F28
+    s32 scriptSize; ///< 0x2F30
+    u8 unk2f34[17884]; ///< 0x2F34
+    s64 unk7510; ///< 0x7510
+    u8 unk7518[1304]; ///< 0x7518
+    s64 unk7a30; ///< 0x7A30
+    u8 unk7a38[11288]; ///< 0x7A38
+    s64 unka650; ///< 0xA650
+} fldMmtMapWorkHead;
+SIZE_ASSERT(fldMmtMapWorkHead, 42584);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk0, 0);
+OFFSET_ASSERT(fldMmtMapWorkHead, presetIdx, 2);
+OFFSET_ASSERT(fldMmtMapWorkHead, mapState, 4);
+OFFSET_ASSERT(fldMmtMapWorkHead, presetIdxNext, 6);
+OFFSET_ASSERT(fldMmtMapWorkHead, flags, 8);
+OFFSET_ASSERT(fldMmtMapWorkHead, mode, 12);
+OFFSET_ASSERT(fldMmtMapWorkHead, pMsgWork, 16);
+OFFSET_ASSERT(fldMmtMapWorkHead, pCursorEntry, 24);
+OFFSET_ASSERT(fldMmtMapWorkHead, cursorUid, 32);
+OFFSET_ASSERT(fldMmtMapWorkHead, initParam, 40);
+OFFSET_ASSERT(fldMmtMapWorkHead, phase, 48);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk34, 52);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeAlpha, 136);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk8c, 140);
+OFFSET_ASSERT(fldMmtMapWorkHead, lastState, 152);
+OFFSET_ASSERT(fldMmtMapWorkHead, statusFlags, 156);
+OFFSET_ASSERT(fldMmtMapWorkHead, unka0, 160);
+OFFSET_ASSERT(fldMmtMapWorkHead, resetNum, 344);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirtyFlags, 348);
+OFFSET_ASSERT(fldMmtMapWorkHead, lastPosX, 352);
+OFFSET_ASSERT(fldMmtMapWorkHead, lastPosY, 356);
+OFFSET_ASSERT(fldMmtMapWorkHead, posX, 360);
+OFFSET_ASSERT(fldMmtMapWorkHead, posY, 364);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk170, 368);
+OFFSET_ASSERT(fldMmtMapWorkHead, navCount, 392);
+OFFSET_ASSERT(fldMmtMapWorkHead, navFlags, 396);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk190, 400);
+OFFSET_ASSERT(fldMmtMapWorkHead, homePos, 416);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1a8, 424);
+OFFSET_ASSERT(fldMmtMapWorkHead, cacheNum, 440);
+OFFSET_ASSERT(fldMmtMapWorkHead, cacheFlags, 444);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1c0, 448);
+OFFSET_ASSERT(fldMmtMapWorkHead, viewOffset, 464);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1d8, 472);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk230, 560);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk238, 568);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk530, 1328);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk538, 1336);
+OFFSET_ASSERT(fldMmtMapWorkHead, hitNum, 1448);
+OFFSET_ASSERT(fldMmtMapWorkHead, hitFlags, 1452);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk5b0, 1456);
+OFFSET_ASSERT(fldMmtMapWorkHead, animNum, 1496);
+OFFSET_ASSERT(fldMmtMapWorkHead, animFlags, 1500);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk5e0, 1504);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk5f0, 1520);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk5f8, 1528);
+OFFSET_ASSERT(fldMmtMapWorkHead, subNum, 1544);
+OFFSET_ASSERT(fldMmtMapWorkHead, subFlags, 1548);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk610, 1552);
+OFFSET_ASSERT(fldMmtMapWorkHead, bgPos, 1560);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk620, 1568);
+OFFSET_ASSERT(fldMmtMapWorkHead, eventNum, 1592);
+OFFSET_ASSERT(fldMmtMapWorkHead, eventFlags, 1596);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk640, 1600);
+OFFSET_ASSERT(fldMmtMapWorkHead, effectNum, 1688);
+OFFSET_ASSERT(fldMmtMapWorkHead, effectFlags, 1692);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk6a0, 1696);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk6b0, 1712);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk6b8, 1720);
+OFFSET_ASSERT(fldMmtMapWorkHead, soundNum, 1736);
+OFFSET_ASSERT(fldMmtMapWorkHead, soundFlags, 1740);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk6d0, 1744);
+OFFSET_ASSERT(fldMmtMapWorkHead, iconNum, 1784);
+OFFSET_ASSERT(fldMmtMapWorkHead, iconFlags, 1788);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk700, 1792);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcTime, 1864);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk74c, 1868);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcNum, 1880);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcFlags, 1884);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk760, 1888);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcPhaseTime, 1912);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk77c, 1916);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcCount, 1928);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcState, 1932);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk790, 1936);
+OFFSET_ASSERT(fldMmtMapWorkHead, stopNum, 2024);
+OFFSET_ASSERT(fldMmtMapWorkHead, stopFlags, 2028);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk7f0, 2032);
+OFFSET_ASSERT(fldMmtMapWorkHead, moveNum, 2072);
+OFFSET_ASSERT(fldMmtMapWorkHead, moveFlags, 2076);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk820, 2080);
+OFFSET_ASSERT(fldMmtMapWorkHead, moveTime, 2104);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk83c, 2108);
+OFFSET_ASSERT(fldMmtMapWorkHead, waitNum, 2120);
+OFFSET_ASSERT(fldMmtMapWorkHead, waitFlags, 2124);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk850, 2128);
+OFFSET_ASSERT(fldMmtMapWorkHead, pathNum, 2168);
+OFFSET_ASSERT(fldMmtMapWorkHead, pathFlags, 2172);
+OFFSET_ASSERT(fldMmtMapWorkHead, scaleX, 2176);
+OFFSET_ASSERT(fldMmtMapWorkHead, scaleXBase, 2180);
+OFFSET_ASSERT(fldMmtMapWorkHead, scaleXY, 2184);
+OFFSET_ASSERT(fldMmtMapWorkHead, scaleY, 2192);
+OFFSET_ASSERT(fldMmtMapWorkHead, scaleYBase, 2196);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk898, 2200);
+OFFSET_ASSERT(fldMmtMapWorkHead, lockNum, 2216);
+OFFSET_ASSERT(fldMmtMapWorkHead, lockFlags, 2220);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk8b0, 2224);
+OFFSET_ASSERT(fldMmtMapWorkHead, linkNum, 2744);
+OFFSET_ASSERT(fldMmtMapWorkHead, linkFlags, 2748);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkac0, 2752);
+OFFSET_ASSERT(fldMmtMapWorkHead, queueNum, 2792);
+OFFSET_ASSERT(fldMmtMapWorkHead, queueFlags, 2796);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkaf0, 2800);
+OFFSET_ASSERT(fldMmtMapWorkHead, trayNum, 2840);
+OFFSET_ASSERT(fldMmtMapWorkHead, trayFlags, 2844);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkb20, 2848);
+OFFSET_ASSERT(fldMmtMapWorkHead, stepTime, 2920);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkb6c, 2924);
+OFFSET_ASSERT(fldMmtMapWorkHead, stepNum, 2936);
+OFFSET_ASSERT(fldMmtMapWorkHead, stepFlags, 2940);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkb80, 2944);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeNum, 2984);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeFlags, 2988);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkbb0, 2992);
+OFFSET_ASSERT(fldMmtMapWorkHead, vecX, 3040);
+OFFSET_ASSERT(fldMmtMapWorkHead, vecY, 3044);
+OFFSET_ASSERT(fldMmtMapWorkHead, vecZ, 3048);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkbec, 3052);
+OFFSET_ASSERT(fldMmtMapWorkHead, pendingNum, 3152);
+OFFSET_ASSERT(fldMmtMapWorkHead, unkc54, 3156);
+OFFSET_ASSERT(fldMmtMapWorkHead, listNum, 4760);
+OFFSET_ASSERT(fldMmtMapWorkHead, partX, 4764);
+OFFSET_ASSERT(fldMmtMapWorkHead, partY, 4768);
+OFFSET_ASSERT(fldMmtMapWorkHead, partVelX, 4772);
+OFFSET_ASSERT(fldMmtMapWorkHead, partTime, 4776);
+OFFSET_ASSERT(fldMmtMapWorkHead, partVelY, 4780);
+OFFSET_ASSERT(fldMmtMapWorkHead, partScale, 4784);
+OFFSET_ASSERT(fldMmtMapWorkHead, partVelZ, 4788);
+OFFSET_ASSERT(fldMmtMapWorkHead, partScaleRnd, 4792);
+OFFSET_ASSERT(fldMmtMapWorkHead, partAccX, 4796);
+OFFSET_ASSERT(fldMmtMapWorkHead, partSizeRnd, 4800);
+OFFSET_ASSERT(fldMmtMapWorkHead, partAccY, 4804);
+OFFSET_ASSERT(fldMmtMapWorkHead, partSize, 4808);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk12cc, 4812);
+OFFSET_ASSERT(fldMmtMapWorkHead, cellNum, 4816);
+OFFSET_ASSERT(fldMmtMapWorkHead, cellIdx, 4820);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk12d8, 4824);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayA, 4856);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayB, 4860);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosA, 4864);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpA, 4868);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosB, 4872);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpB, 4876);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosC, 4880);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpC, 4884);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosD, 4888);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpD, 4892);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosE, 4896);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpE, 4900);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosF, 4904);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpF, 4908);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosG, 4912);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpG, 4916);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosH, 4920);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpH, 4924);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosI, 4928);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpI, 4932);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleCosJ, 4936);
+OFFSET_ASSERT(fldMmtMapWorkHead, wobbleAmpJ, 4940);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1350, 4944);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1670, 5744);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1678, 5752);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeA, 5928);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk172c, 5932);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1730, 5936);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1738, 5944);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeB, 5948);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1740, 5952);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeC, 5968);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1754, 5972);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeD, 5988);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1768, 5992);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeE, 6008);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk177c, 6012);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeF, 6028);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1790, 6032);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeG, 6048);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17a4, 6052);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeH, 6068);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17b8, 6072);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeI, 6088);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17cc, 6092);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTimeJ, 6108);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17e0, 6112);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17f0, 6128);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk17f8, 6136);
+OFFSET_ASSERT(fldMmtMapWorkHead, busyA, 6172);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk181e, 6174);
+OFFSET_ASSERT(fldMmtMapWorkHead, busyB, 6220);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk184e, 6222);
+OFFSET_ASSERT(fldMmtMapWorkHead, boxX, 6228);
+OFFSET_ASSERT(fldMmtMapWorkHead, boxY, 6232);
+OFFSET_ASSERT(fldMmtMapWorkHead, boxScale, 6236);
+OFFSET_ASSERT(fldMmtMapWorkHead, boxOffset, 6240);
+OFFSET_ASSERT(fldMmtMapWorkHead, cellFlags, 6244);
+OFFSET_ASSERT(fldMmtMapWorkHead, floorIdx, 6248);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevIdx, 6252);
+OFFSET_ASSERT(fldMmtMapWorkHead, npcIdx, 6256);
+OFFSET_ASSERT(fldMmtMapWorkHead, buttonIdx, 6258);
+OFFSET_ASSERT(fldMmtMapWorkHead, pageSize, 6260);
+OFFSET_ASSERT(fldMmtMapWorkHead, pageMax, 6262);
+OFFSET_ASSERT(fldMmtMapWorkHead, slotIdx, 6264);
+OFFSET_ASSERT(fldMmtMapWorkHead, slotVal, 6266);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk187c, 6268);
+OFFSET_ASSERT(fldMmtMapWorkHead, menuFlags, 6272);
+OFFSET_ASSERT(fldMmtMapWorkHead, spriteState, 6276);
+OFFSET_ASSERT(fldMmtMapWorkHead, frameTime, 6280);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk188c, 6284);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk18b0, 6320);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk18b8, 6328);
+OFFSET_ASSERT(fldMmtMapWorkHead, frameNum, 6436);
+OFFSET_ASSERT(fldMmtMapWorkHead, lastFrame, 6440);
+OFFSET_ASSERT(fldMmtMapWorkHead, frameDelta, 6444);
+OFFSET_ASSERT(fldMmtMapWorkHead, rangeMin, 6448);
+OFFSET_ASSERT(fldMmtMapWorkHead, rangeMax, 6452);
+OFFSET_ASSERT(fldMmtMapWorkHead, rangeCur, 6456);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk193c, 6460);
+OFFSET_ASSERT(fldMmtMapWorkHead, scrollOffset, 6508);
+OFFSET_ASSERT(fldMmtMapWorkHead, scrollTarget, 6512);
+OFFSET_ASSERT(fldMmtMapWorkHead, baseY, 6516);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1978, 6520);
+OFFSET_ASSERT(fldMmtMapWorkHead, timer, 6524);
+OFFSET_ASSERT(fldMmtMapWorkHead, target, 6528);
+OFFSET_ASSERT(fldMmtMapWorkHead, startTime, 6532);
+OFFSET_ASSERT(fldMmtMapWorkHead, duration, 6536);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk198c, 6540);
+OFFSET_ASSERT(fldMmtMapWorkHead, lastKind, 6544);
+OFFSET_ASSERT(fldMmtMapWorkHead, updateFlags, 6548);
+OFFSET_ASSERT(fldMmtMapWorkHead, offsetX, 6552);
+OFFSET_ASSERT(fldMmtMapWorkHead, offsetY, 6556);
+OFFSET_ASSERT(fldMmtMapWorkHead, scale, 6560);
+OFFSET_ASSERT(fldMmtMapWorkHead, animTime, 6568);
+OFFSET_ASSERT(fldMmtMapWorkHead, orbitX, 6572);
+OFFSET_ASSERT(fldMmtMapWorkHead, orbitY, 6576);
+OFFSET_ASSERT(fldMmtMapWorkHead, animStart, 6580);
+OFFSET_ASSERT(fldMmtMapWorkHead, animDur, 6584);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk19bc, 6588);
+OFFSET_ASSERT(fldMmtMapWorkHead, orbitFlags, 6596);
+OFFSET_ASSERT(fldMmtMapWorkHead, curX, 6600);
+OFFSET_ASSERT(fldMmtMapWorkHead, curY, 6604);
+OFFSET_ASSERT(fldMmtMapWorkHead, pivotScale, 6608);
+OFFSET_ASSERT(fldMmtMapWorkHead, delayTime, 6616);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayX, 6620);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayY, 6624);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayStart, 6628);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayDur, 6632);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk19ec, 6636);
+OFFSET_ASSERT(fldMmtMapWorkHead, swayFlags, 6644);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk19f8, 6648);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1a30, 6704);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1a38, 6712);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1af0, 6896);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1af8, 6904);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1bb0, 7088);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1bb8, 7096);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevMode, 7376);
+OFFSET_ASSERT(fldMmtMapWorkHead, curSpd, 7380);
+OFFSET_ASSERT(fldMmtMapWorkHead, alpha, 7384);
+OFFSET_ASSERT(fldMmtMapWorkHead, nextMode, 7388);
+OFFSET_ASSERT(fldMmtMapWorkHead, baseSpd, 7392);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeTime, 7396);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeStart, 7400);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeDur, 7404);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeDelay, 7408);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1cf4, 7412);
+OFFSET_ASSERT(fldMmtMapWorkHead, ctrlFlags, 7416);
+OFFSET_ASSERT(fldMmtMapWorkHead, jitterX, 7420);
+OFFSET_ASSERT(fldMmtMapWorkHead, jitterY, 7424);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveBits, 7428);
+OFFSET_ASSERT(fldMmtMapWorkHead, wave, 7432);
+OFFSET_ASSERT(fldMmtMapWorkHead, weight, 7436);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveParam, 7440);
+OFFSET_ASSERT(fldMmtMapWorkHead, lifeTime, 7448);
+OFFSET_ASSERT(fldMmtMapWorkHead, lifeStart, 7452);
+OFFSET_ASSERT(fldMmtMapWorkHead, lifeDur, 7456);
+OFFSET_ASSERT(fldMmtMapWorkHead, lifeDelay, 7460);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1d28, 7464);
+OFFSET_ASSERT(fldMmtMapWorkHead, stateFlags, 7468);
+OFFSET_ASSERT(fldMmtMapWorkHead, randScale, 7472);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateLast, 7480);
+OFFSET_ASSERT(fldMmtMapWorkHead, curRate, 7484);
+OFFSET_ASSERT(fldMmtMapWorkHead, initWeight, 7488);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateBits, 7492);
+OFFSET_ASSERT(fldMmtMapWorkHead, baseRate, 7496);
+OFFSET_ASSERT(fldMmtMapWorkHead, holdTime, 7500);
+OFFSET_ASSERT(fldMmtMapWorkHead, holdStart, 7504);
+OFFSET_ASSERT(fldMmtMapWorkHead, holdDur, 7508);
+OFFSET_ASSERT(fldMmtMapWorkHead, holdDelay, 7512);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1d5c, 7516);
+OFFSET_ASSERT(fldMmtMapWorkHead, holdFlags, 7520);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeCoef, 7524);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1d68, 7528);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobTime, 7536);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobStart, 7540);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobDur, 7544);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1d7c, 7548);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobFlags, 7556);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobAmp, 7560);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobScale, 7564);
+OFFSET_ASSERT(fldMmtMapWorkHead, bobSpeed, 7568);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveTime, 7572);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveStart, 7576);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveDur, 7580);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1da0, 7584);
+OFFSET_ASSERT(fldMmtMapWorkHead, waveFlags, 7592);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1daa, 7594);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltAmp, 7596);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltScale, 7600);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltSpeed, 7604);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltTime, 7608);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltStart, 7612);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltDur, 7616);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1dc4, 7620);
+OFFSET_ASSERT(fldMmtMapWorkHead, tiltFlags, 7628);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1dce, 7630);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinAmp, 7632);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinScale, 7636);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinSpeed, 7640);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinTime, 7644);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinStart, 7648);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinDur, 7652);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1de8, 7656);
+OFFSET_ASSERT(fldMmtMapWorkHead, spinFlags, 7664);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomScale, 7672);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomSpeed, 7676);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomTime, 7680);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomStart, 7684);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomDur, 7688);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e0c, 7692);
+OFFSET_ASSERT(fldMmtMapWorkHead, zoomFlags, 7700);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e16, 7702);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeIn, 7704);
+OFFSET_ASSERT(fldMmtMapWorkHead, fadeOut, 7708);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseTime, 7712);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseStart, 7716);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseDur, 7720);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e2c, 7724);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseFlags, 7732);
+OFFSET_ASSERT(fldMmtMapWorkHead, curveVal, 7736);
+OFFSET_ASSERT(fldMmtMapWorkHead, curveTime, 7740);
+OFFSET_ASSERT(fldMmtMapWorkHead, curveStart, 7744);
+OFFSET_ASSERT(fldMmtMapWorkHead, curveDur, 7748);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e48, 7752);
+OFFSET_ASSERT(fldMmtMapWorkHead, curveFlags, 7760);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e54, 7764);
+OFFSET_ASSERT(fldMmtMapWorkHead, pivot, 7776);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e68, 7784);
+OFFSET_ASSERT(fldMmtMapWorkHead, drawMode, 7792);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1e74, 7796);
+OFFSET_ASSERT(fldMmtMapWorkHead, enabled, 7816);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpOut, 7820);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpFrom, 7824);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpTo, 7828);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpTime, 7832);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpStart, 7836);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpDur, 7840);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1ea4, 7844);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerpFlags, 7852);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1eb0, 7856);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevVal, 7868);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1ec0, 7872);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevCount, 7888);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1ed4, 7892);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeCoef, 7896);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeTime, 7900);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeStart, 7904);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeDur, 7908);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1ee8, 7912);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeFlags, 7920);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeOut, 7924);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeScale, 7928);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeTime, 7932);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeStart, 7936);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeMin, 7940);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeMax, 7944);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1f0c, 7948);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeFlags, 7952);
+OFFSET_ASSERT(fldMmtMapWorkHead, shakeOut, 7956);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Out, 7960);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Time, 7964);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Range, 7968);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Delay, 7976);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Start, 7980);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Dur, 7984);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Mode, 7988);
+OFFSET_ASSERT(fldMmtMapWorkHead, lerp2Flags, 7992);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirX, 7996);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirY, 8000);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirTime, 8004);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirRange, 8008);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirStart, 8016);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirDur, 8020);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirDelay, 8024);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirMode, 8028);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirFlags, 8032);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirScale, 8036);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirAlpha, 8040);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaTime, 8044);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaRange, 8048);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaStart, 8056);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaDur, 8060);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaDelay, 8064);
+OFFSET_ASSERT(fldMmtMapWorkHead, alphaMode, 8068);
+OFFSET_ASSERT(fldMmtMapWorkHead, miscFlags, 8072);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk1f8c, 8076);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2030, 8240);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2038, 8248);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk20f0, 8432);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk20f8, 8440);
+OFFSET_ASSERT(fldMmtMapWorkHead, state, 8560);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2174, 8564);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk21b0, 8624);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk21b8, 8632);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2270, 8816);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2278, 8824);
+OFFSET_ASSERT(fldMmtMapWorkHead, phaseTimeA, 9804);
+OFFSET_ASSERT(fldMmtMapWorkHead, phaseTimeB, 9808);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendA, 9812);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendB, 9816);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendFromA, 9820);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendFromB, 9824);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendToA, 9828);
+OFFSET_ASSERT(fldMmtMapWorkHead, blendToB, 9832);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk266c, 9836);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseA, 9844);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseB, 9848);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseC, 9852);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseD, 9856);
+OFFSET_ASSERT(fldMmtMapWorkHead, pulseE, 9860);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2688, 9864);
+OFFSET_ASSERT(fldMmtMapWorkHead, accumTime, 10132);
+OFFSET_ASSERT(fldMmtMapWorkHead, fade, 10136);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk279c, 10140);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeT, 10464);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk28e4, 10468);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateTimer, 10500);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateTime, 10504);
+OFFSET_ASSERT(fldMmtMapWorkHead, tweenX, 10508);
+OFFSET_ASSERT(fldMmtMapWorkHead, tweenY, 10512);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirCurX, 10516);
+OFFSET_ASSERT(fldMmtMapWorkHead, dirCurY, 10520);
+OFFSET_ASSERT(fldMmtMapWorkHead, targetX, 10524);
+OFFSET_ASSERT(fldMmtMapWorkHead, targetY, 10528);
+OFFSET_ASSERT(fldMmtMapWorkHead, pos, 10532);
+OFFSET_ASSERT(fldMmtMapWorkHead, vel, 10536);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineTimer, 10540);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineTime, 10544);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineVal, 10548);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2938, 10552);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateTimerB, 10556);
+OFFSET_ASSERT(fldMmtMapWorkHead, rateTimeB, 10560);
+OFFSET_ASSERT(fldMmtMapWorkHead, tweenXB, 10564);
+OFFSET_ASSERT(fldMmtMapWorkHead, tweenYB, 10568);
+OFFSET_ASSERT(fldMmtMapWorkHead, posXB, 10572);
+OFFSET_ASSERT(fldMmtMapWorkHead, posYB, 10576);
+OFFSET_ASSERT(fldMmtMapWorkHead, targetXB, 10580);
+OFFSET_ASSERT(fldMmtMapWorkHead, targetYB, 10584);
+OFFSET_ASSERT(fldMmtMapWorkHead, posB, 10588);
+OFFSET_ASSERT(fldMmtMapWorkHead, velB, 10592);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineTimerB, 10596);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineTimeB, 10600);
+OFFSET_ASSERT(fldMmtMapWorkHead, sineValB, 10604);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2970, 10608);
+OFFSET_ASSERT(fldMmtMapWorkHead, easeTimeShort, 10636);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2990, 10640);
+OFFSET_ASSERT(fldMmtMapWorkHead, loopTime, 10644);
+OFFSET_ASSERT(fldMmtMapWorkHead, timeSec, 10648);
+OFFSET_ASSERT(fldMmtMapWorkHead, baseScale, 10652);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk29a0, 10656);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2ab0, 10928);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2ab8, 10936);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2b70, 11120);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2b78, 11128);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2c30, 11312);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2c38, 11320);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2db0, 11696);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2db8, 11704);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2e70, 11888);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2e78, 11896);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevSelect, 11976);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevIndex, 11980);
+OFFSET_ASSERT(fldMmtMapWorkHead, selectIdx, 11984);
+OFFSET_ASSERT(fldMmtMapWorkHead, index, 11988);
+OFFSET_ASSERT(fldMmtMapWorkHead, mapFlags, 11992);
+OFFSET_ASSERT(fldMmtMapWorkHead, deltaTime, 11996);
+OFFSET_ASSERT(fldMmtMapWorkHead, prevTime, 12000);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2ee4, 12004);
+OFFSET_ASSERT(fldMmtMapWorkHead, calendarRec, 12020);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2ef8, 12024);
+OFFSET_ASSERT(fldMmtMapWorkHead, pData, 12056);
+OFFSET_ASSERT(fldMmtMapWorkHead, pScript, 12064);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2f28, 12072);
+OFFSET_ASSERT(fldMmtMapWorkHead, scriptSize, 12080);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk2f34, 12084);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk7510, 29968);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk7518, 29976);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk7a30, 31280);
+OFFSET_ASSERT(fldMmtMapWorkHead, unk7a38, 31288);
+OFFSET_ASSERT(fldMmtMapWorkHead, unka650, 42576);
 
-struct fldPanelArrowParam_tag
+/// Size 0x28.
+typedef struct fldPanelArrowParam_tag
 {
-    u8 unk0[4];
-    s32 dir;
-    u8 unk8[4];
-    f32 posX;
-    f32 posY;
-    s32 flags;
-    f32 scale;
-    f32 alpha;
-    u8 unk20[4];
-    s16 style;
-    u8 pad_26[2];
-};
-SIZE_ASSERT(fldPanelArrowParam_tag, 40);
-OFFSET_ASSERT(fldPanelArrowParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelArrowParam_tag, dir, 4);
-OFFSET_ASSERT(fldPanelArrowParam_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelArrowParam_tag, posX, 12);
-OFFSET_ASSERT(fldPanelArrowParam_tag, posY, 16);
-OFFSET_ASSERT(fldPanelArrowParam_tag, flags, 20);
-OFFSET_ASSERT(fldPanelArrowParam_tag, scale, 24);
-OFFSET_ASSERT(fldPanelArrowParam_tag, alpha, 28);
-OFFSET_ASSERT(fldPanelArrowParam_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelArrowParam_tag, style, 36);
+    u8 unk0[4]; ///< 0x0
+    s32 dir; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    s32 flags; ///< 0x14
+    f32 scale; ///< 0x18
+    f32 alpha; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    s16 style; ///< 0x24
+    u8 pad_26[2]; ///< 0x26
+} fldPanelArrowParam;
+SIZE_ASSERT(fldPanelArrowParam, 40);
+OFFSET_ASSERT(fldPanelArrowParam, unk0, 0);
+OFFSET_ASSERT(fldPanelArrowParam, dir, 4);
+OFFSET_ASSERT(fldPanelArrowParam, unk8, 8);
+OFFSET_ASSERT(fldPanelArrowParam, posX, 12);
+OFFSET_ASSERT(fldPanelArrowParam, posY, 16);
+OFFSET_ASSERT(fldPanelArrowParam, flags, 20);
+OFFSET_ASSERT(fldPanelArrowParam, scale, 24);
+OFFSET_ASSERT(fldPanelArrowParam, alpha, 28);
+OFFSET_ASSERT(fldPanelArrowParam, unk20, 32);
+OFFSET_ASSERT(fldPanelArrowParam, style, 36);
 
-struct fldPanelBarParam_tag
+/// Size 0x20.
+typedef struct fldPanelBarParam_tag
 {
-    s32 index;
-    s32 width;
-    s32 height;
-    s32 mode;
-    u8 unk10[4];
-    f32 angle;
-    f32 offsetX;
-    f32 offsetY;
-};
-SIZE_ASSERT(fldPanelBarParam_tag, 32);
-OFFSET_ASSERT(fldPanelBarParam_tag, index, 0);
-OFFSET_ASSERT(fldPanelBarParam_tag, width, 4);
-OFFSET_ASSERT(fldPanelBarParam_tag, height, 8);
-OFFSET_ASSERT(fldPanelBarParam_tag, mode, 12);
-OFFSET_ASSERT(fldPanelBarParam_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelBarParam_tag, angle, 20);
-OFFSET_ASSERT(fldPanelBarParam_tag, offsetX, 24);
-OFFSET_ASSERT(fldPanelBarParam_tag, offsetY, 28);
+    s32 index; ///< 0x0
+    s32 width; ///< 0x4
+    s32 height; ///< 0x8
+    s32 mode; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 angle; ///< 0x14
+    f32 offsetX; ///< 0x18
+    f32 offsetY; ///< 0x1C
+} fldPanelBarParam;
+SIZE_ASSERT(fldPanelBarParam, 32);
+OFFSET_ASSERT(fldPanelBarParam, index, 0);
+OFFSET_ASSERT(fldPanelBarParam, width, 4);
+OFFSET_ASSERT(fldPanelBarParam, height, 8);
+OFFSET_ASSERT(fldPanelBarParam, mode, 12);
+OFFSET_ASSERT(fldPanelBarParam, unk10, 16);
+OFFSET_ASSERT(fldPanelBarParam, angle, 20);
+OFFSET_ASSERT(fldPanelBarParam, offsetX, 24);
+OFFSET_ASSERT(fldPanelBarParam, offsetY, 28);
 
-struct fldPanelEdgeParam_tag
+/// Size 0x30.
+typedef struct fldPanelEdgeParam_tag
 {
-    u8 unk0[4];
-    s32 index;
-    u8 unk8[4];
-    f32 posX;
-    f32 posY;
-    s32 flags;
-    f32 offsetX;
-    f32 scale;
-    u8 unk20[4];
-    s16 kind;
-    u8 unk26[6];
-    u8 isEnabled;
-    u8 unk2d[3];
-};
-SIZE_ASSERT(fldPanelEdgeParam_tag, 48);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, index, 4);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, posX, 12);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, posY, 16);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, flags, 20);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, offsetX, 24);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, scale, 28);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, kind, 36);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, unk26, 38);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, isEnabled, 44);
-OFFSET_ASSERT(fldPanelEdgeParam_tag, unk2d, 45);
+    s32 floorIndex; ///< 0x0
+    s32 index; ///< 0x4
+    s32 cornerId; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    s32 flags; ///< 0x14
+    f32 offsetX; ///< 0x18
+    f32 scale; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    s16 kind; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s16 count; ///< 0x28
+    s16 mode; ///< 0x2A
+    u8 isEnabled; ///< 0x2C
+    u8 unk2d[3]; ///< 0x2D
+} fldPanelEdgeParam;
+SIZE_ASSERT(fldPanelEdgeParam, 48);
+OFFSET_ASSERT(fldPanelEdgeParam, floorIndex, 0);
+OFFSET_ASSERT(fldPanelEdgeParam, index, 4);
+OFFSET_ASSERT(fldPanelEdgeParam, cornerId, 8);
+OFFSET_ASSERT(fldPanelEdgeParam, posX, 12);
+OFFSET_ASSERT(fldPanelEdgeParam, posY, 16);
+OFFSET_ASSERT(fldPanelEdgeParam, flags, 20);
+OFFSET_ASSERT(fldPanelEdgeParam, offsetX, 24);
+OFFSET_ASSERT(fldPanelEdgeParam, scale, 28);
+OFFSET_ASSERT(fldPanelEdgeParam, unk20, 32);
+OFFSET_ASSERT(fldPanelEdgeParam, kind, 36);
+OFFSET_ASSERT(fldPanelEdgeParam, unk26, 38);
+OFFSET_ASSERT(fldPanelEdgeParam, count, 40);
+OFFSET_ASSERT(fldPanelEdgeParam, mode, 42);
+OFFSET_ASSERT(fldPanelEdgeParam, isEnabled, 44);
+OFFSET_ASSERT(fldPanelEdgeParam, unk2d, 45);
 
-struct fldPanelFrameParam_tag
+/// Size 0x30.
+typedef struct fldPanelFrameParam_tag
 {
-    s32 tableIdx;
-    u8 unk4[8];
-    f32 originX;
-    f32 originY;
-    u8 unk14[4];
-    f32 ratio;
-    f32 scale;
-    f32 depth;
-    s16 effectKind;
-    u8 unk26[6];
-    u8 isEnabled;
-    u8 isVisible;
-    u8 pad_2e[2];
-};
-SIZE_ASSERT(fldPanelFrameParam_tag, 48);
-OFFSET_ASSERT(fldPanelFrameParam_tag, tableIdx, 0);
-OFFSET_ASSERT(fldPanelFrameParam_tag, unk4, 4);
-OFFSET_ASSERT(fldPanelFrameParam_tag, originX, 12);
-OFFSET_ASSERT(fldPanelFrameParam_tag, originY, 16);
-OFFSET_ASSERT(fldPanelFrameParam_tag, unk14, 20);
-OFFSET_ASSERT(fldPanelFrameParam_tag, ratio, 24);
-OFFSET_ASSERT(fldPanelFrameParam_tag, scale, 28);
-OFFSET_ASSERT(fldPanelFrameParam_tag, depth, 32);
-OFFSET_ASSERT(fldPanelFrameParam_tag, effectKind, 36);
-OFFSET_ASSERT(fldPanelFrameParam_tag, unk26, 38);
-OFFSET_ASSERT(fldPanelFrameParam_tag, isEnabled, 44);
-OFFSET_ASSERT(fldPanelFrameParam_tag, isVisible, 45);
+    s32 tableIdx; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    f32 originX; ///< 0xC
+    f32 originY; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    f32 ratio; ///< 0x18
+    f32 scale; ///< 0x1C
+    f32 depth; ///< 0x20
+    s16 effectKind; ///< 0x24
+    u8 unk26[6]; ///< 0x26
+    u8 isEnabled; ///< 0x2C
+    u8 isVisible; ///< 0x2D
+    u8 pad_2e[2]; ///< 0x2E
+} fldPanelFrameParam;
+SIZE_ASSERT(fldPanelFrameParam, 48);
+OFFSET_ASSERT(fldPanelFrameParam, tableIdx, 0);
+OFFSET_ASSERT(fldPanelFrameParam, unk4, 4);
+OFFSET_ASSERT(fldPanelFrameParam, originX, 12);
+OFFSET_ASSERT(fldPanelFrameParam, originY, 16);
+OFFSET_ASSERT(fldPanelFrameParam, unk14, 20);
+OFFSET_ASSERT(fldPanelFrameParam, ratio, 24);
+OFFSET_ASSERT(fldPanelFrameParam, scale, 28);
+OFFSET_ASSERT(fldPanelFrameParam, depth, 32);
+OFFSET_ASSERT(fldPanelFrameParam, effectKind, 36);
+OFFSET_ASSERT(fldPanelFrameParam, unk26, 38);
+OFFSET_ASSERT(fldPanelFrameParam, isEnabled, 44);
+OFFSET_ASSERT(fldPanelFrameParam, isVisible, 45);
 
-struct fldPanelMmtMapExtra_tag
+/// Size 0x14.
+typedef struct fldPanelMmtMapExtra_tag
 {
-    u8 unk0[16];
-    s32 dataOffset;
-};
-SIZE_ASSERT(fldPanelMmtMapExtra_tag, 20);
-OFFSET_ASSERT(fldPanelMmtMapExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMmtMapExtra_tag, dataOffset, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 dataOffset; ///< 0x10
+} fldPanelMmtMapExtra;
+SIZE_ASSERT(fldPanelMmtMapExtra, 20);
+OFFSET_ASSERT(fldPanelMmtMapExtra, unk0, 0);
+OFFSET_ASSERT(fldPanelMmtMapExtra, dataOffset, 16);
 
-struct fldPanelMmtMapHandlerEntry_tag
+/// Size 0x18.
+typedef struct fldPanelMmtMapHandlerEntry_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fldPanelMmtMapHandlerEntry_tag, 24);
-OFFSET_ASSERT(fldPanelMmtMapHandlerEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMmtMapHandlerEntry_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fldPanelMmtMapHandlerEntry;
+SIZE_ASSERT(fldPanelMmtMapHandlerEntry, 24);
+OFFSET_ASSERT(fldPanelMmtMapHandlerEntry, unk0, 0);
+OFFSET_ASSERT(fldPanelMmtMapHandlerEntry, unk10, 16);
 
-struct fldPanelMmtMapHandlerObject_tag
+/// Size 0x8.
+typedef struct fldPanelMmtMapHandlerObject_tag
 {
-    fldPanelMmtMapHandlerEntry_tag *unk0;
-};
-SIZE_ASSERT(fldPanelMmtMapHandlerObject_tag, 8);
-OFFSET_ASSERT(fldPanelMmtMapHandlerObject_tag, unk0, 0);
+    fldPanelMmtMapHandlerEntry *unk0; ///< 0x0
+} fldPanelMmtMapHandlerObject;
+SIZE_ASSERT(fldPanelMmtMapHandlerObject, 8);
+OFFSET_ASSERT(fldPanelMmtMapHandlerObject, unk0, 0);
 
-struct fldPanelMmtMapHandler_tag
+/// Size 0x58.
+typedef struct fldPanelMmtMapHandler_tag
 {
-    u8 unk0[80];
-    fldPanelMmtMapHandlerObject_tag *pObject;
-};
-SIZE_ASSERT(fldPanelMmtMapHandler_tag, 88);
-OFFSET_ASSERT(fldPanelMmtMapHandler_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMmtMapHandler_tag, pObject, 80);
+    u8 unk0[80]; ///< 0x0
+    fldPanelMmtMapHandlerObject *pObject; ///< 0x50
+} fldPanelMmtMapHandler;
+SIZE_ASSERT(fldPanelMmtMapHandler, 88);
+OFFSET_ASSERT(fldPanelMmtMapHandler, unk0, 0);
+OFFSET_ASSERT(fldPanelMmtMapHandler, pObject, 80);
 
-struct fldPanelMmtMapMain_tag
+/// Size 0x2F50.
+typedef struct fldPanelMmtMapMain_tag
 {
-    s16 unk0;
-    s16 pageNo;
-    s16 posTbl;
-    s16 unk6;
-    u8 unk8[4];
-    s32 indexBase;
-    fldPanelMmtMapHandler_tag *pHandler;
-    s64 unk18;
-    s64 unk20;
-    s64 unk28;
-    s32 mode;
-    u8 unk34[12];
-    s64 pSprite;
-    u8 unk48[8];
-    s64 pRectColor;
-    u8 unk58[48];
-    f32 posX;
-    u8 unk8c[12];
-    s32 isActive;
-    u8 unk9c[172];
-    f32 timeScale;
-    u8 pad_14c[4];
-    s64 unk14c;
-    u8 unk154[4];
-    s32 startTime;
-    s32 posStartX;
-    s32 posStartY;
-    s32 posEndX;
-    f32 posEndY;
-    f32 unk16c;
-    u8 unk170[12];
-    s64 unk17c;
-    u8 unk184[4];
-    s32 unk188;
-    s32 unk18c;
-    u8 unk190[16];
-    u8 pad_1a4[4];
-    s64 unk1a0;
-    u8 unk1a8[4];
-    u8 pad_1b4[4];
-    s64 unk1ac;
-    u8 unk1b4[4];
-    s32 unk1b8;
-    s32 unk1bc;
-    u8 unk1c0[16];
-    u8 pad_1dc[4];
-    s64 unk1d0;
-    u8 unk1d8[960];
-    f32 timer;
-    u8 pad_5ac[4];
-    s64 unk59c;
-    u8 unk5a4[4];
-    s32 unk5a8;
-    s32 unk5ac;
-    u8 unk5b0[24];
-    f32 scale;
-    s64 unk5cc;
-    u8 unk5d4[4];
-    s32 unk5d8;
-    s32 unk5dc;
-    u8 unk5e0[24];
-    f32 unk5f8;
-    s64 unk5fc;
-    u8 unk604[4];
-    s32 unk608;
-    s32 unk60c;
-    u8 unk610[28];
-    s64 unk62c;
-    u8 unk634[4];
-    s32 unk638;
-    s32 unk63c;
-    u8 unk640[76];
-    s64 unk68c;
-    u8 unk694[4];
-    s32 unk698;
-    s32 unk69c;
-    u8 unk6a0[28];
-    s64 unk6bc;
-    u8 unk6c4[4];
-    s32 unk6c8;
-    s32 unk6cc;
-    u8 unk6d0[24];
-    f32 flags;
-    u8 unk6ec[8];
-    f32 unk6f4;
-    s32 unk6f8;
-    u8 unk6fc[32];
-    s64 unk71c;
-    u8 unk724[4];
-    s32 unk728;
-    s32 unk72c;
-    u8 unk730[24];
-    f32 unk748;
-    s64 unk74c;
-    u8 unk754[4];
-    s32 unk758;
-    u8 unk75c[28];
-    f32 unk778;
-    s64 unk77c;
-    u8 unk784[4];
-    s32 unk788;
-    s32 unk78c;
-    u8 unk790[24];
-    f32 stateBits;
-    s32 unk7ac;
-    f32 unk7b0;
-    u8 unk7b4[4];
-    s32 unk7b8;
-    u8 unk7bc[32];
-    s64 unk7dc;
-    u8 unk7e4[4];
-    s32 unk7e8;
-    s32 unk7ec;
-    u8 unk7f0[24];
-    f32 ctrlFlags;
-    s64 unk80c;
-    u8 unk814[4];
-    s32 unk818;
-    s32 unk81c;
-    u8 unk820[24];
-    f32 unk838;
-    s64 unk83c;
-    u8 unk844[4];
-    s32 unk848;
-    u8 unk84c[32];
-    s64 unk86c;
-    u8 unk874[4];
-    s32 unk878;
-    s32 unk87c;
-    s32 unk880;
-    s32 unk884;
-    u8 unk888[8];
-    s32 unk890;
-    s32 unk894;
-    u8 unk898[4];
-    s64 unk89c;
-    u8 unk8a4[4];
-    s32 unk8a8;
-    s32 unk8ac;
-    u8 unk8b0[508];
-    s64 unkaac;
-    u8 unkab4[4];
-    s32 unkab8;
-    s32 unkabc;
-    u8 unkac0[28];
-    s64 unkadc;
-    u8 unkae4[4];
-    s32 unkae8;
-    s32 unkaec;
-    u8 unkaf0[28];
-    s64 unkb0c;
-    u8 unkb14[4];
-    s32 unkb18;
-    s32 unkb1c;
-    u8 unkb20[72];
-    f32 unkb68;
-    s64 unkb6c;
-    u8 unkb74[4];
-    s32 unkb78;
-    s32 unkb7c;
-    u8 unkb80[28];
-    s64 unkb9c;
-    u8 unkba4[4];
-    s32 unkba8;
-    s32 unkbac;
-    u8 unkbb0[24];
-    f32 lerpFrom;
-    f32 curX;
-    f32 curY;
-    f32 lerpTo;
-    f32 prevPosX;
-    f32 prevPosY;
-    f32 prevPosZ;
-    f32 curPosX;
-    f32 curPosY;
-    f32 curPosZ;
-    f32 dstPosX;
-    f32 dstPosY;
-    f32 dstPosZ;
-    f32 unkbfc;
-    f32 unkc00;
-    u8 unkc04[4];
-    f32 unkc08;
-    f32 unkc0c;
-    u8 unkc10[1672];
-    s32 unk1298;
-    f32 unk129c;
-    f32 unk12a0;
-    f32 unk12a4;
-    f32 unk12a8;
-    f32 unk12ac;
-    f32 unk12b0;
-    f32 unk12b4;
-    f32 unk12b8;
-    f32 angleX;
-    f32 angleY;
-    f32 unk12c4;
-    f32 unk12c8;
-    u8 unk12cc[4];
-    s32 unk12d0;
-    s32 unk12d4;
-    u8 unk12d8[32];
-    f32 swayA;
-    f32 swayB;
-    f32 swayC;
-    f32 swayD;
-    f32 swayE;
-    f32 swayF;
-    f32 swayG;
-    f32 swayH;
-    f32 swayI;
-    f32 swayJ;
-    f32 swayK;
-    f32 swayL;
-    f32 swayM;
-    f32 swayN;
-    f32 swayO;
-    f32 swayP;
-    f32 swayQ;
-    f32 unk133c;
-    f32 unk1340;
-    f32 pScale;
-    f32 unk1348;
-    f32 unk134c;
-    u8 unk1350[984];
-    f32 unk1728;
-    u8 unk172c[16];
-    f32 unk173c;
-    u8 unk1740[16];
-    f32 unk1750;
-    u8 unk1754[16];
-    f32 unk1764;
-    u8 unk1768[16];
-    f32 unk1778;
-    u8 unk177c[16];
-    f32 unk178c;
-    u8 unk1790[16];
-    f32 unk17a0;
-    u8 unk17a4[16];
-    f32 unk17b4;
-    u8 unk17b8[16];
-    f32 unk17c8;
-    u8 unk17cc[16];
-    f32 unk17dc;
-    u8 unk17e0[32];
-    s32 speedX;
-    s32 speedY;
-    f32 isReady;
-    f32 unk180c;
-    f32 unk1810;
-    f32 unk1814;
-    f32 unk1818;
-    s32 alpha;
-    u8 unk1820[16];
-    s32 dirX;
-    s32 dirY;
-    f32 isDone;
-    f32 unk183c;
-    f32 unk1840;
-    f32 unk1844;
-    f32 unk1848;
-    s32 unk184c;
-    u8 unk1850[4];
-    f32 cursorX;
-    f32 cursorY;
-    f32 cursorPos;
-    f32 scrollMax;
-    s32 scrollPos;
-    s32 unk1868;
-    s32 unk186c;
-    s16 unk1870;
-    s16 unk1872;
-    s16 unk1874;
-    s16 unk1876;
-    s16 unk1878;
-    s16 unk187a;
-    u8 unk187c[4];
-    s32 unk1880;
-    s32 unk1884;
-    f32 unk1888;
-    u8 unk188c[32];
-    f32 unk18ac;
-    f32 unk18b0;
-    u8 unk18b4[24];
-    f32 unk18cc;
-    f32 unk18d0;
-    u8 unk18d4[24];
-    f32 unk18ec;
-    f32 unk18f0;
-    u8 unk18f4[24];
-    f32 unk190c;
-    f32 unk1910;
-    u8 unk1914[16];
-    s32 unk1924;
-    s32 lerpScale;
-    s32 angleDeg;
-    f32 unk1930;
-    f32 unk1934;
-    f32 unk1938;
-    s32 unk193c;
-    f32 unk1940;
-    u8 unk1944[40];
-    f32 unk196c;
-    f32 unk1970;
-    f32 unk1974;
-    f32 unk1978;
-    f32 unk197c;
-    f32 unk1980;
-    f32 unk1984;
-    f32 unk1988;
-    u8 unk198c[4];
-    s32 unk1990;
-    s32 unk1994;
-    f32 unk1998;
-    f32 unk199c;
-    u8 unk19a0[8];
-    f32 unk19a8;
-    f32 unk19ac;
-    f32 unk19b0;
-    f32 unk19b4;
-    f32 unk19b8;
-    u8 unk19bc[8];
-    s32 unk19c4;
-    f32 unk19c8;
-    f32 unk19cc;
-    u8 unk19d0[8];
-    f32 unk19d8;
-    f32 unk19dc;
-    f32 unk19e0;
-    f32 unk19e4;
-    f32 unk19e8;
-    u8 unk19ec[8];
-    s32 unk19f4;
-    u8 unk19f8[728];
-    s32 unk1cd0;
-    f32 unk1cd4;
-    s32 unk1cd8;
-    s32 unk1cdc;
-    f32 unk1ce0;
-    f32 unk1ce4;
-    f32 unk1ce8;
-    f32 unk1cec;
-    f32 unk1cf0;
-    u8 unk1cf4[4];
-    s32 unk1cf8;
-    f32 unk1cfc;
-    f32 unk1d00;
-    s32 unk1d04;
-    f32 unk1d08;
-    s32 unk1d0c;
-    u8 unk1d10[8];
-    f32 unk1d18;
-    f32 unk1d1c;
-    f32 unk1d20;
-    f32 unk1d24;
-    u8 unk1d28[4];
-    s32 unk1d2c;
-    f32 unk1d30;
-    f32 unk1d34;
-    s32 unk1d38;
-    f32 unk1d3c;
-    s32 unk1d40;
-    s32 unk1d44;
-    f32 unk1d48;
-    f32 unk1d4c;
-    f32 unk1d50;
-    f32 unk1d54;
-    f32 unk1d58;
-    u8 unk1d5c[4];
-    s32 unk1d60;
-    f32 unk1d64;
-    u8 unk1d68[8];
-    f32 unk1d70;
-    f32 unk1d74;
-    f32 unk1d78;
-    u8 unk1d7c[8];
-    s32 unk1d84;
-    f32 unk1d88;
-    f32 unk1d8c;
-    f32 unk1d90;
-    f32 unk1d94;
-    f32 unk1d98;
-    f32 unk1d9c;
-    u8 unk1da0[12];
-    f32 unk1dac;
-    f32 unk1db0;
-    f32 unk1db4;
-    f32 unk1db8;
-    f32 unk1dbc;
-    f32 unk1dc0;
-    u8 unk1dc4[12];
-    f32 unk1dd0;
-    f32 unk1dd4;
-    f32 unk1dd8;
-    f32 unk1ddc;
-    f32 unk1de0;
-    f32 unk1de4;
-    u8 unk1de8[12];
-    f32 unk1df4;
-    f32 unk1df8;
-    f32 unk1dfc;
-    f32 unk1e00;
-    f32 unk1e04;
-    f32 unk1e08;
-    u8 unk1e0c[12];
-    s32 unk1e18;
-    s32 unk1e1c;
-    f32 unk1e20;
-    f32 unk1e24;
-    f32 unk1e28;
-    u8 unk1e2c[8];
-    s32 unk1e34;
-    f32 unk1e38;
-    f32 unk1e3c;
-    f32 velX;
-    f32 velY;
-    u8 unk1e48[8];
-    s32 accel;
-    f32 unk1e54;
-    f32 unk1e58;
-    u8 unk1e5c[20];
-    s32 unk1e70;
-    f32 prevScale;
-    f32 unk1e78;
-    f32 unk1e7c;
-    f32 unk1e80;
-    u8 unk1e84[4];
-    s32 unk1e88;
-    s32 unk1e8c;
-    s32 unk1e90;
-    s32 unk1e94;
-    f32 unk1e98;
-    f32 pSceneObj;
-    f32 unk1ea0;
-    u8 unk1ea4[8];
-    s32 duration;
-    u8 pad_1ec4[4];
-    s64 sceneFlags;
-    f32 drawFlags;
-    f32 unk1ebc;
-    f32 unk1ec0;
-    f32 unk1ec4;
-    u8 unk1ec8[4];
-    s32 unk1ecc;
-    s32 unk1ed0;
-    u8 unk1ed4[4];
-    f32 unk1ed8;
-    f32 unk1edc;
-    f32 unk1ee0;
-    f32 unk1ee4;
-    u8 unk1ee8[8];
-    s32 unk1ef0;
-    f32 unk1ef4;
-    f32 unk1ef8;
-    f32 unk1efc;
-    f32 unk1f00;
-    f32 unk1f04;
-    f32 unk1f08;
-    u8 unk1f0c[4];
-    s32 unk1f10;
-    f32 unk1f14;
-    f32 unk1f18;
-    f32 unk1f1c;
-    u8 unk1f20[8];
-    f32 unk1f28;
-    f32 unk1f2c;
-    f32 unk1f30;
-    s32 unk1f34;
-    s32 unk1f38;
-    f32 unk1f3c;
-    f32 unk1f40;
-    f32 unk1f44;
-    u8 unk1f48[8];
-    f32 unk1f50;
-    f32 unk1f54;
-    f32 unk1f58;
-    s32 unk1f5c;
-    s32 unk1f60;
-    f32 unk1f64;
-    f32 unk1f68;
-    f32 unk1f6c;
-    u8 unk1f70[8];
-    f32 unk1f78;
-    f32 unk1f7c;
-    f32 unk1f80;
-    s32 unk1f84;
-    s32 unk1f88;
-    u8 unk1f8c[484];
-    s32 unk2170;
-    u8 unk2174[1240];
-    f32 unk264c;
-    f32 unk2650;
-    f32 unk2654;
-    f32 unk2658;
-    f32 unk265c;
-    f32 unk2660;
-    f32 unk2664;
-    f32 unk2668;
-    f32 unk266c;
-    f32 unk2670;
-    s32 unk2674;
-    s32 unk2678;
-    s32 unk267c;
-    s32 unk2680;
-    f32 unk2684;
-    u8 unk2688[268];
-    f32 unk2794;
-    s32 unk2798;
-    u8 unk279c[324];
-    f32 unk28e0;
-    u8 unk28e4[32];
-    f32 unk2904;
-    f32 unk2908;
-    f32 unk290c;
-    f32 unk2910;
-    f32 unk2914;
-    f32 unk2918;
-    f32 unk291c;
-    f32 unk2920;
-    f32 unk2924;
-    f32 unk2928;
-    f32 unk292c;
-    f32 unk2930;
-    f32 unk2934;
-    u8 unk2938[4];
-    f32 unk293c;
-    f32 unk2940;
-    f32 unk2944;
-    f32 unk2948;
-    f32 unk294c;
-    f32 unk2950;
-    f32 unk2954;
-    f32 unk2958;
-    f32 unk295c;
-    f32 unk2960;
-    f32 unk2964;
-    f32 unk2968;
-    f32 unk296c;
-    u8 unk2970[28];
-    f32 unk298c;
-    u8 unk2990[4];
-    f32 unk2994;
-    f32 unk2998;
-    s32 unk299c;
-    u8 unk29a0[1320];
-    s32 unk2ec8;
-    s32 unk2ecc;
-    s32 unk2ed0;
-    s32 unk2ed4;
-    s32 stampEntry;
-    f32 unk2edc;
-    f32 unk2ee0;
-    u8 unk2ee4[16];
-    s32 unk2ef4;
-    f32 unk2ef8;
-    f32 unk2efc;
-    f32 unk2f00;
-    u8 unk2f04[12];
-    s64 unk2f10;
-    s64 unk2f18;
-    s64 unk2f20;
-    u8 unk2f28[8];
-    s32 unk2f30;
-    u8 pad_2f4c[4];
-};
-SIZE_ASSERT(fldPanelMmtMapMain_tag, 12112);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pageNo, 2);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posTbl, 4);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6, 6);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, indexBase, 12);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pHandler, 16);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18, 24);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk28, 40);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, mode, 48);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk34, 52);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pSprite, 64);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk48, 72);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pRectColor, 80);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk58, 88);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posX, 136);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8c, 140);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, isActive, 152);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk9c, 156);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, timeScale, 328);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk14c, 336);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk154, 344);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, startTime, 348);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posStartX, 352);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posStartY, 356);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posEndX, 360);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, posEndY, 364);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk16c, 368);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk170, 372);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17c, 384);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk184, 392);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk188, 396);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18c, 400);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk190, 404);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1a0, 424);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1a8, 432);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ac, 440);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1b4, 448);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1b8, 452);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1bc, 456);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1c0, 460);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d0, 480);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d8, 488);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, timer, 1448);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk59c, 1456);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5a4, 1464);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5a8, 1468);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5ac, 1472);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5b0, 1476);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, scale, 1500);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5cc, 1504);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5d4, 1512);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5d8, 1516);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5dc, 1520);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5e0, 1524);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5f8, 1548);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk5fc, 1552);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk604, 1560);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk608, 1564);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk60c, 1568);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk610, 1572);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk62c, 1600);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk634, 1608);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk638, 1612);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk63c, 1616);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk640, 1620);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk68c, 1696);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk694, 1704);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk698, 1708);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk69c, 1712);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6a0, 1716);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6bc, 1744);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6c4, 1752);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6c8, 1756);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6cc, 1760);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6d0, 1764);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, flags, 1788);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6ec, 1792);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6f4, 1800);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6f8, 1804);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk6fc, 1808);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk71c, 1840);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk724, 1848);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk728, 1852);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk72c, 1856);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk730, 1860);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk748, 1884);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk74c, 1888);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk754, 1896);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk758, 1900);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk75c, 1904);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk778, 1932);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk77c, 1936);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk784, 1944);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk788, 1948);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk78c, 1952);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk790, 1956);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, stateBits, 1980);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7ac, 1984);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7b0, 1988);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7b4, 1992);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7b8, 1996);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7bc, 2000);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7dc, 2032);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7e4, 2040);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7e8, 2044);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7ec, 2048);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk7f0, 2052);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, ctrlFlags, 2076);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk80c, 2080);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk814, 2088);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk818, 2092);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk81c, 2096);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk820, 2100);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk838, 2124);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk83c, 2128);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk844, 2136);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk848, 2140);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk84c, 2144);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk86c, 2176);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk874, 2184);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk878, 2188);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk87c, 2192);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk880, 2196);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk884, 2200);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk888, 2204);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk890, 2212);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk894, 2216);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk898, 2220);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk89c, 2224);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8a4, 2232);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8a8, 2236);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8ac, 2240);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk8b0, 2244);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkaac, 2752);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkab4, 2760);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkab8, 2764);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkabc, 2768);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkac0, 2772);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkadc, 2800);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkae4, 2808);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkae8, 2812);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkaec, 2816);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkaf0, 2820);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb0c, 2848);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb14, 2856);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb18, 2860);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb1c, 2864);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb20, 2868);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb68, 2940);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb6c, 2944);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb74, 2952);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb78, 2956);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb7c, 2960);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb80, 2964);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkb9c, 2992);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkba4, 3000);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkba8, 3004);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkbac, 3008);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkbb0, 3012);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, lerpFrom, 3036);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, curX, 3040);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, curY, 3044);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, lerpTo, 3048);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, prevPosX, 3052);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, prevPosY, 3056);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, prevPosZ, 3060);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, curPosX, 3064);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, curPosY, 3068);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, curPosZ, 3072);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, dstPosX, 3076);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, dstPosY, 3080);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, dstPosZ, 3084);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkbfc, 3088);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkc00, 3092);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkc04, 3096);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkc08, 3100);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkc0c, 3104);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unkc10, 3108);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1298, 4780);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk129c, 4784);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12a0, 4788);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12a4, 4792);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12a8, 4796);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12ac, 4800);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12b0, 4804);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12b4, 4808);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12b8, 4812);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, angleX, 4816);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, angleY, 4820);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12c4, 4824);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12c8, 4828);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12cc, 4832);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12d0, 4836);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12d4, 4840);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk12d8, 4844);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayA, 4876);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayB, 4880);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayC, 4884);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayD, 4888);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayE, 4892);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayF, 4896);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayG, 4900);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayH, 4904);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayI, 4908);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayJ, 4912);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayK, 4916);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayL, 4920);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayM, 4924);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayN, 4928);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayO, 4932);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayP, 4936);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, swayQ, 4940);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk133c, 4944);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1340, 4948);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pScale, 4952);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1348, 4956);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk134c, 4960);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1350, 4964);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1728, 5948);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk172c, 5952);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk173c, 5968);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1740, 5972);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1750, 5988);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1754, 5992);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1764, 6008);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1768, 6012);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1778, 6028);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk177c, 6032);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk178c, 6048);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1790, 6052);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17a0, 6068);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17a4, 6072);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17b4, 6088);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17b8, 6092);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17c8, 6108);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17cc, 6112);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17dc, 6128);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk17e0, 6132);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, speedX, 6164);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, speedY, 6168);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, isReady, 6172);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk180c, 6176);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1810, 6180);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1814, 6184);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1818, 6188);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, alpha, 6192);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1820, 6196);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, dirX, 6212);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, dirY, 6216);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, isDone, 6220);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk183c, 6224);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1840, 6228);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1844, 6232);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1848, 6236);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk184c, 6240);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1850, 6244);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, cursorX, 6248);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, cursorY, 6252);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, cursorPos, 6256);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, scrollMax, 6260);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, scrollPos, 6264);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1868, 6268);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk186c, 6272);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1870, 6276);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1872, 6278);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1874, 6280);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1876, 6282);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1878, 6284);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk187a, 6286);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk187c, 6288);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1880, 6292);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1884, 6296);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1888, 6300);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk188c, 6304);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18ac, 6336);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18b0, 6340);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18b4, 6344);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18cc, 6368);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18d0, 6372);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18d4, 6376);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18ec, 6400);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18f0, 6404);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk18f4, 6408);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk190c, 6432);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1910, 6436);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1914, 6440);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1924, 6456);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, lerpScale, 6460);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, angleDeg, 6464);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1930, 6468);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1934, 6472);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1938, 6476);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk193c, 6480);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1940, 6484);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1944, 6488);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk196c, 6528);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1970, 6532);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1974, 6536);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1978, 6540);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk197c, 6544);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1980, 6548);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1984, 6552);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1988, 6556);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk198c, 6560);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1990, 6564);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1994, 6568);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1998, 6572);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk199c, 6576);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19a0, 6580);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19a8, 6588);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19ac, 6592);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19b0, 6596);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19b4, 6600);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19b8, 6604);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19bc, 6608);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19c4, 6616);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19c8, 6620);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19cc, 6624);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19d0, 6628);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19d8, 6636);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19dc, 6640);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19e0, 6644);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19e4, 6648);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19e8, 6652);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19ec, 6656);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19f4, 6664);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk19f8, 6668);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cd0, 7396);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cd4, 7400);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cd8, 7404);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cdc, 7408);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ce0, 7412);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ce4, 7416);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ce8, 7420);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cec, 7424);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cf0, 7428);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cf4, 7432);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cf8, 7436);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1cfc, 7440);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d00, 7444);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d04, 7448);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d08, 7452);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d0c, 7456);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d10, 7460);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d18, 7468);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d1c, 7472);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d20, 7476);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d24, 7480);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d28, 7484);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d2c, 7488);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d30, 7492);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d34, 7496);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d38, 7500);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d3c, 7504);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d40, 7508);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d44, 7512);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d48, 7516);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d4c, 7520);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d50, 7524);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d54, 7528);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d58, 7532);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d5c, 7536);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d60, 7540);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d64, 7544);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d68, 7548);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d70, 7556);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d74, 7560);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d78, 7564);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d7c, 7568);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d84, 7576);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d88, 7580);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d8c, 7584);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d90, 7588);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d94, 7592);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d98, 7596);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1d9c, 7600);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1da0, 7604);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dac, 7616);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1db0, 7620);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1db4, 7624);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1db8, 7628);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dbc, 7632);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dc0, 7636);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dc4, 7640);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dd0, 7652);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dd4, 7656);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dd8, 7660);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ddc, 7664);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1de0, 7668);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1de4, 7672);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1de8, 7676);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1df4, 7688);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1df8, 7692);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1dfc, 7696);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e00, 7700);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e04, 7704);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e08, 7708);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e0c, 7712);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e18, 7724);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e1c, 7728);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e20, 7732);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e24, 7736);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e28, 7740);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e2c, 7744);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e34, 7752);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e38, 7756);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e3c, 7760);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, velX, 7764);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, velY, 7768);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e48, 7772);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, accel, 7780);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e54, 7784);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e58, 7788);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e5c, 7792);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e70, 7812);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, prevScale, 7816);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e78, 7820);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e7c, 7824);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e80, 7828);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e84, 7832);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e88, 7836);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e8c, 7840);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e90, 7844);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e94, 7848);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1e98, 7852);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, pSceneObj, 7856);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ea0, 7860);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ea4, 7864);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, duration, 7872);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, sceneFlags, 7880);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, drawFlags, 7888);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ebc, 7892);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ec0, 7896);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ec4, 7900);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ec8, 7904);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ecc, 7908);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ed0, 7912);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ed4, 7916);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ed8, 7920);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1edc, 7924);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ee0, 7928);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ee4, 7932);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ee8, 7936);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ef0, 7944);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ef4, 7948);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1ef8, 7952);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1efc, 7956);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f00, 7960);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f04, 7964);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f08, 7968);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f0c, 7972);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f10, 7976);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f14, 7980);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f18, 7984);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f1c, 7988);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f20, 7992);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f28, 8000);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f2c, 8004);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f30, 8008);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f34, 8012);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f38, 8016);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f3c, 8020);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f40, 8024);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f44, 8028);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f48, 8032);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f50, 8040);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f54, 8044);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f58, 8048);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f5c, 8052);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f60, 8056);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f64, 8060);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f68, 8064);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f6c, 8068);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f70, 8072);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f78, 8080);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f7c, 8084);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f80, 8088);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f84, 8092);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f88, 8096);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk1f8c, 8100);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2170, 8584);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2174, 8588);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk264c, 9828);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2650, 9832);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2654, 9836);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2658, 9840);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk265c, 9844);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2660, 9848);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2664, 9852);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2668, 9856);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk266c, 9860);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2670, 9864);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2674, 9868);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2678, 9872);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk267c, 9876);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2680, 9880);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2684, 9884);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2688, 9888);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2794, 10156);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2798, 10160);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk279c, 10164);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk28e0, 10488);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk28e4, 10492);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2904, 10524);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2908, 10528);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk290c, 10532);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2910, 10536);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2914, 10540);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2918, 10544);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk291c, 10548);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2920, 10552);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2924, 10556);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2928, 10560);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk292c, 10564);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2930, 10568);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2934, 10572);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2938, 10576);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk293c, 10580);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2940, 10584);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2944, 10588);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2948, 10592);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk294c, 10596);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2950, 10600);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2954, 10604);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2958, 10608);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk295c, 10612);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2960, 10616);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2964, 10620);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2968, 10624);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk296c, 10628);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2970, 10632);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk298c, 10660);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2990, 10664);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2994, 10668);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2998, 10672);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk299c, 10676);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk29a0, 10680);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ec8, 12000);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ecc, 12004);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ed0, 12008);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ed4, 12012);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, stampEntry, 12016);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2edc, 12020);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ee0, 12024);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ee4, 12028);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ef4, 12044);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2ef8, 12048);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2efc, 12052);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f00, 12056);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f04, 12060);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f10, 12072);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f18, 12080);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f20, 12088);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f28, 12096);
-OFFSET_ASSERT(fldPanelMmtMapMain_tag, unk2f30, 12104);
+    s16 unk0; ///< 0x0
+    s16 pageNo; ///< 0x2
+    s16 posTbl; ///< 0x4
+    s16 unk6; ///< 0x6
+    u8 unk8[1]; ///< 0x8
+    s8 pageFlags; ///< 0x9
+    u8 unka[2]; ///< 0xA
+    s32 indexBase; ///< 0xC
+    fldPanelMmtMapHandler *pHandler; ///< 0x10
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s32 mode; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+    s64 pSprite; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pRectColor; ///< 0x50
+    u8 unk58[48]; ///< 0x58
+    f32 posX; ///< 0x88
+    s32 resetCount; ///< 0x8C
+    f32 fadeTime; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+    s32 isActive; ///< 0x98
+    u8 unk9c[172]; ///< 0x9C
+    f32 timeScale; ///< 0x148
+    u8 pad_14c[4]; ///< 0x14C
+    s64 unk14c; ///< 0x150
+    u8 unk154[4]; ///< 0x158
+    s32 startTime; ///< 0x15C
+    s32 posStartX; ///< 0x160
+    s32 posStartY; ///< 0x164
+    s32 posEndX; ///< 0x168
+    f32 posEndY; ///< 0x16C
+    f32 unk16c; ///< 0x170
+    u8 unk170[12]; ///< 0x174
+    s64 unk17c; ///< 0x180
+    u8 unk184[4]; ///< 0x188
+    s32 unk188; ///< 0x18C
+    s32 unk18c; ///< 0x190
+    u8 unk190[16]; ///< 0x194
+    u8 pad_1a4[4]; ///< 0x1A4
+    s64 unk1a0; ///< 0x1A8
+    u8 unk1a8[4]; ///< 0x1B0
+    u8 pad_1b4[4]; ///< 0x1B4
+    s64 unk1ac; ///< 0x1B8
+    u8 unk1b4[4]; ///< 0x1C0
+    s32 unk1b8; ///< 0x1C4
+    s32 unk1bc; ///< 0x1C8
+    u8 unk1c0[16]; ///< 0x1CC
+    u8 pad_1dc[4]; ///< 0x1DC
+    s64 unk1d0; ///< 0x1E0
+    u8 unk1d8[944]; ///< 0x1E8
+    f32 baseX; ///< 0x598
+    u8 unk59c_[12]; ///< 0x59C
+    f32 timer; ///< 0x5A8
+    u8 pad_5ac[4]; ///< 0x5AC
+    s64 unk59c; ///< 0x5B0
+    u8 unk5a4[4]; ///< 0x5B8
+    s32 unk5a8; ///< 0x5BC
+    s32 unk5ac; ///< 0x5C0
+    u8 unk5b0[4]; ///< 0x5C4
+    f32 baseY; ///< 0x5C8
+    u8 unk5cc_[16]; ///< 0x5CC
+    f32 scale; ///< 0x5DC
+    s64 unk5cc; ///< 0x5E0
+    u8 unk5d4[4]; ///< 0x5E8
+    s32 unk5d8; ///< 0x5EC
+    s32 unk5dc; ///< 0x5F0
+    u8 unk5e0[24]; ///< 0x5F4
+    f32 unk5f8; ///< 0x60C
+    s64 unk5fc; ///< 0x610
+    u8 unk604[4]; ///< 0x618
+    s32 unk608; ///< 0x61C
+    s32 unk60c; ///< 0x620
+    u8 unk610[28]; ///< 0x624
+    s64 unk62c; ///< 0x640
+    u8 unk634[4]; ///< 0x648
+    s32 unk638; ///< 0x64C
+    s32 unk63c; ///< 0x650
+    u8 unk640[76]; ///< 0x654
+    s64 unk68c; ///< 0x6A0
+    u8 unk694[4]; ///< 0x6A8
+    s32 unk698; ///< 0x6AC
+    s32 unk69c; ///< 0x6B0
+    u8 unk6a0[28]; ///< 0x6B4
+    s64 unk6bc; ///< 0x6D0
+    u8 unk6c4[4]; ///< 0x6D8
+    s32 unk6c8; ///< 0x6DC
+    s32 unk6cc; ///< 0x6E0
+    u8 unk6d0[4]; ///< 0x6E4
+    f32 progress; ///< 0x6E8
+    u8 unk6ec_[12]; ///< 0x6EC
+    s32 phase; ///< 0x6F8
+    f32 flags; ///< 0x6FC
+    u8 unk6ec[8]; ///< 0x700
+    f32 unk6f4; ///< 0x708
+    s32 unk6f8; ///< 0x70C
+    u8 unk6fc[24]; ///< 0x710
+    s32 cursorNo; ///< 0x728
+    s32 updFlags; ///< 0x72C
+    s64 unk71c; ///< 0x730
+    u8 unk724[4]; ///< 0x738
+    s32 unk728; ///< 0x73C
+    s32 unk72c; ///< 0x740
+    u8 unk730[24]; ///< 0x744
+    f32 unk748; ///< 0x75C
+    s64 unk74c; ///< 0x760
+    u8 unk754[4]; ///< 0x768
+    s32 unk758; ///< 0x76C
+    u8 unk75c[28]; ///< 0x770
+    f32 unk778; ///< 0x78C
+    s64 unk77c; ///< 0x790
+    u8 unk784[4]; ///< 0x798
+    s32 unk788; ///< 0x79C
+    s32 unk78c; ///< 0x7A0
+    u8 unk790[4]; ///< 0x7A4
+    f32 fadeRatio; ///< 0x7A8
+    s32 animNo; ///< 0x7AC
+    f32 slideTime; ///< 0x7B0
+    u8 unk7b4_[4]; ///< 0x7B4
+    s32 lastState; ///< 0x7B8
+    f32 stateBits; ///< 0x7BC
+    s32 unk7ac; ///< 0x7C0
+    f32 unk7b0; ///< 0x7C4
+    u8 unk7b4[4]; ///< 0x7C8
+    s32 unk7b8; ///< 0x7CC
+    u8 unk7bc[32]; ///< 0x7D0
+    s64 unk7dc; ///< 0x7F0
+    u8 unk7e4[4]; ///< 0x7F8
+    s32 unk7e8; ///< 0x7FC
+    s32 unk7ec; ///< 0x800
+    u8 unk7f0[4]; ///< 0x804
+    f32 moveRatio; ///< 0x808
+    u8 unk80c_[16]; ///< 0x80C
+    f32 ctrlFlags; ///< 0x81C
+    s64 unk80c; ///< 0x820
+    u8 unk814[4]; ///< 0x828
+    s32 unk818; ///< 0x82C
+    s32 unk81c; ///< 0x830
+    u8 unk820[24]; ///< 0x834
+    f32 unk838; ///< 0x84C
+    s64 unk83c; ///< 0x850
+    u8 unk844[4]; ///< 0x858
+    s32 unk848; ///< 0x85C
+    u8 unk84c[32]; ///< 0x860
+    s64 unk86c; ///< 0x880
+    u8 unk874[4]; ///< 0x888
+    s32 unk878; ///< 0x88C
+    s32 unk87c; ///< 0x890
+    s32 unk880; ///< 0x894
+    s32 unk884; ///< 0x898
+    u8 unk888[8]; ///< 0x89C
+    s32 unk890; ///< 0x8A4
+    s32 unk894; ///< 0x8A8
+    u8 unk898[4]; ///< 0x8AC
+    s64 unk89c; ///< 0x8B0
+    u8 unk8a4[4]; ///< 0x8B8
+    s32 unk8a8; ///< 0x8BC
+    s32 unk8ac; ///< 0x8C0
+    u8 unk8b0[508]; ///< 0x8C4
+    s64 unkaac; ///< 0xAC0
+    u8 unkab4[4]; ///< 0xAC8
+    s32 unkab8; ///< 0xACC
+    s32 unkabc; ///< 0xAD0
+    u8 unkac0[28]; ///< 0xAD4
+    s64 unkadc; ///< 0xAF0
+    u8 unkae4[4]; ///< 0xAF8
+    s32 unkae8; ///< 0xAFC
+    s32 unkaec; ///< 0xB00
+    u8 unkaf0[28]; ///< 0xB04
+    s64 unkb0c; ///< 0xB20
+    u8 unkb14[4]; ///< 0xB28
+    s32 unkb18; ///< 0xB2C
+    s32 unkb1c; ///< 0xB30
+    u8 unkb20[72]; ///< 0xB34
+    f32 unkb68; ///< 0xB7C
+    s64 unkb6c; ///< 0xB80
+    u8 unkb74[4]; ///< 0xB88
+    s32 unkb78; ///< 0xB8C
+    s32 unkb7c; ///< 0xB90
+    u8 unkb80[28]; ///< 0xB94
+    s64 unkb9c; ///< 0xBB0
+    u8 unkba4[4]; ///< 0xBB8
+    s32 unkba8; ///< 0xBBC
+    s32 unkbac; ///< 0xBC0
+    u8 unkbb0[4]; ///< 0xBC4
+    f32 nextPosX; ///< 0xBC8
+    f32 nextPosY; ///< 0xBCC
+    f32 nextPosZ; ///< 0xBD0
+    f32 lerpPosX; ///< 0xBD4
+    f32 lerpPosY; ///< 0xBD8
+    f32 lerpFrom; ///< 0xBDC
+    f32 curX; ///< 0xBE0
+    f32 curY; ///< 0xBE4
+    f32 lerpTo; ///< 0xBE8
+    f32 prevPosX; ///< 0xBEC
+    f32 prevPosY; ///< 0xBF0
+    f32 prevPosZ; ///< 0xBF4
+    f32 curPosX; ///< 0xBF8
+    f32 curPosY; ///< 0xBFC
+    f32 curPosZ; ///< 0xC00
+    f32 dstPosX; ///< 0xC04
+    f32 dstPosY; ///< 0xC08
+    f32 dstPosZ; ///< 0xC0C
+    f32 unkbfc; ///< 0xC10
+    f32 unkc00; ///< 0xC14
+    u8 unkc04[4]; ///< 0xC18
+    f32 unkc08; ///< 0xC1C
+    f32 unkc0c; ///< 0xC20
+    u8 unkc10[1672]; ///< 0xC24
+    s32 unk1298; ///< 0x12AC
+    f32 unk129c; ///< 0x12B0
+    f32 unk12a0; ///< 0x12B4
+    f32 unk12a4; ///< 0x12B8
+    f32 unk12a8; ///< 0x12BC
+    f32 unk12ac; ///< 0x12C0
+    f32 unk12b0; ///< 0x12C4
+    f32 unk12b4; ///< 0x12C8
+    f32 unk12b8; ///< 0x12CC
+    f32 angleX; ///< 0x12D0
+    f32 angleY; ///< 0x12D4
+    f32 unk12c4; ///< 0x12D8
+    f32 unk12c8; ///< 0x12DC
+    u8 unk12cc[4]; ///< 0x12E0
+    s32 unk12d0; ///< 0x12E4
+    s32 unk12d4; ///< 0x12E8
+    u8 unk12d8[20]; ///< 0x12EC
+    f32 wobbleX; ///< 0x1300
+    f32 wobbleY; ///< 0x1304
+    f32 wobbleZ; ///< 0x1308
+    f32 swayA; ///< 0x130C
+    f32 swayB; ///< 0x1310
+    f32 swayC; ///< 0x1314
+    f32 swayD; ///< 0x1318
+    f32 swayE; ///< 0x131C
+    f32 swayF; ///< 0x1320
+    f32 swayG; ///< 0x1324
+    f32 swayH; ///< 0x1328
+    f32 swayI; ///< 0x132C
+    f32 swayJ; ///< 0x1330
+    f32 swayK; ///< 0x1334
+    f32 swayL; ///< 0x1338
+    f32 swayM; ///< 0x133C
+    f32 swayN; ///< 0x1340
+    f32 swayO; ///< 0x1344
+    f32 swayP; ///< 0x1348
+    f32 swayQ; ///< 0x134C
+    f32 unk133c; ///< 0x1350
+    f32 unk1340; ///< 0x1354
+    f32 pScale; ///< 0x1358
+    f32 unk1348; ///< 0x135C
+    f32 unk134c; ///< 0x1360
+    u8 unk1350[984]; ///< 0x1364
+    f32 unk1728; ///< 0x173C
+    u8 unk172c[16]; ///< 0x1740
+    f32 unk173c; ///< 0x1750
+    u8 unk1740[16]; ///< 0x1754
+    f32 unk1750; ///< 0x1764
+    u8 unk1754[16]; ///< 0x1768
+    f32 unk1764; ///< 0x1778
+    u8 unk1768[16]; ///< 0x177C
+    f32 unk1778; ///< 0x178C
+    u8 unk177c[16]; ///< 0x1790
+    f32 unk178c; ///< 0x17A0
+    u8 unk1790[16]; ///< 0x17A4
+    f32 unk17a0; ///< 0x17B4
+    u8 unk17a4[16]; ///< 0x17B8
+    f32 unk17b4; ///< 0x17C8
+    u8 unk17b8[16]; ///< 0x17CC
+    f32 unk17c8; ///< 0x17DC
+    u8 unk17cc[16]; ///< 0x17E0
+    f32 unk17dc; ///< 0x17F0
+    u8 unk17e0[12]; ///< 0x17F4
+    f32 scaleX; ///< 0x1800
+    f32 scaleY; ///< 0x1804
+    f32 offsetX; ///< 0x1808
+    f32 stepX; ///< 0x180C
+    f32 offsetY; ///< 0x1810
+    s32 speedX; ///< 0x1814
+    s32 speedY; ///< 0x1818
+    f32 isReady; ///< 0x181C
+    f32 unk180c; ///< 0x1820
+    f32 unk1810; ///< 0x1824
+    f32 unk1814; ///< 0x1828
+    f32 unk1818; ///< 0x182C
+    s32 alpha; ///< 0x1830
+    f32 scaleZ; ///< 0x1834
+    f32 offsetZ; ///< 0x1838
+    f32 stepY; ///< 0x183C
+    f32 stepZ; ///< 0x1840
+    s32 dirX; ///< 0x1844
+    s32 dirY; ///< 0x1848
+    f32 isDone; ///< 0x184C
+    f32 unk183c; ///< 0x1850
+    f32 unk1840; ///< 0x1854
+    f32 unk1844; ///< 0x1858
+    f32 unk1848; ///< 0x185C
+    s32 unk184c; ///< 0x1860
+    u8 unk1850[4]; ///< 0x1864
+    f32 cursorX; ///< 0x1868
+    f32 cursorY; ///< 0x186C
+    f32 cursorPos; ///< 0x1870
+    f32 scrollMax; ///< 0x1874
+    s32 scrollPos; ///< 0x1878
+    s32 unk1868; ///< 0x187C
+    s32 unk186c; ///< 0x1880
+    s16 unk1870; ///< 0x1884
+    s16 unk1872; ///< 0x1886
+    s16 unk1874; ///< 0x1888
+    s16 unk1876; ///< 0x188A
+    s16 unk1878; ///< 0x188C
+    s16 unk187a; ///< 0x188E
+    u8 unk187c[4]; ///< 0x1890
+    s32 unk1880; ///< 0x1894
+    s32 unk1884; ///< 0x1898
+    f32 unk1888; ///< 0x189C
+    u8 unk188c[12]; ///< 0x18A0
+    f32 vtxX0; ///< 0x18AC
+    f32 vtxY0; ///< 0x18B0
+    u8 unk18b4_[12]; ///< 0x18B4
+    f32 unk18ac; ///< 0x18C0
+    f32 unk18b0; ///< 0x18C4
+    u8 unk18b4[4]; ///< 0x18C8
+    f32 vtxX1; ///< 0x18CC
+    f32 vtxY1; ///< 0x18D0
+    u8 unk18d4_[12]; ///< 0x18D4
+    f32 unk18cc; ///< 0x18E0
+    f32 unk18d0; ///< 0x18E4
+    u8 unk18d4[4]; ///< 0x18E8
+    f32 vtxX2; ///< 0x18EC
+    f32 vtxY2; ///< 0x18F0
+    u8 unk18f4_[12]; ///< 0x18F4
+    f32 unk18ec; ///< 0x1900
+    f32 unk18f0; ///< 0x1904
+    u8 unk18f4[4]; ///< 0x1908
+    f32 vtxX3; ///< 0x190C
+    f32 vtxY3; ///< 0x1910
+    u8 unk1914_[12]; ///< 0x1914
+    f32 unk190c; ///< 0x1920
+    f32 unk1910; ///< 0x1924
+    u8 unk1914[16]; ///< 0x1928
+    s32 unk1924; ///< 0x1938
+    s32 lerpScale; ///< 0x193C
+    s32 angleDeg; ///< 0x1940
+    f32 unk1930; ///< 0x1944
+    f32 unk1934; ///< 0x1948
+    f32 unk1938; ///< 0x194C
+    s32 unk193c; ///< 0x1950
+    f32 unk1940; ///< 0x1954
+    u8 unk1944[24]; ///< 0x1958
+    f32 rampT; ///< 0x1970
+    f32 rampA; ///< 0x1974
+    f32 rampB; ///< 0x1978
+    u8 unk197c_[4]; ///< 0x197C
+    f32 unk196c; ///< 0x1980
+    f32 unk1970; ///< 0x1984
+    f32 unk1974; ///< 0x1988
+    f32 unk1978; ///< 0x198C
+    f32 unk197c; ///< 0x1990
+    f32 unk1980; ///< 0x1994
+    f32 unk1984; ///< 0x1998
+    f32 unk1988; ///< 0x199C
+    u8 unk198c[4]; ///< 0x19A0
+    s32 unk1990; ///< 0x19A4
+    s32 unk1994; ///< 0x19A8
+    f32 unk1998; ///< 0x19AC
+    f32 unk199c; ///< 0x19B0
+    u8 unk19a0[8]; ///< 0x19B4
+    f32 unk19a8; ///< 0x19BC
+    f32 unk19ac; ///< 0x19C0
+    f32 unk19b0; ///< 0x19C4
+    f32 unk19b4; ///< 0x19C8
+    f32 unk19b8; ///< 0x19CC
+    u8 unk19bc[8]; ///< 0x19D0
+    s32 unk19c4; ///< 0x19D8
+    f32 unk19c8; ///< 0x19DC
+    f32 unk19cc; ///< 0x19E0
+    u8 unk19d0[8]; ///< 0x19E4
+    f32 unk19d8; ///< 0x19EC
+    f32 unk19dc; ///< 0x19F0
+    f32 unk19e0; ///< 0x19F4
+    f32 unk19e4; ///< 0x19F8
+    f32 unk19e8; ///< 0x19FC
+    u8 unk19ec[8]; ///< 0x1A00
+    s32 unk19f4; ///< 0x1A08
+    u8 unk19f8[728]; ///< 0x1A0C
+    s32 unk1cd0; ///< 0x1CE4
+    f32 unk1cd4; ///< 0x1CE8
+    s32 unk1cd8; ///< 0x1CEC
+    s32 unk1cdc; ///< 0x1CF0
+    f32 unk1ce0; ///< 0x1CF4
+    f32 unk1ce4; ///< 0x1CF8
+    f32 unk1ce8; ///< 0x1CFC
+    f32 unk1cec; ///< 0x1D00
+    f32 unk1cf0; ///< 0x1D04
+    u8 unk1cf4[4]; ///< 0x1D08
+    s32 unk1cf8; ///< 0x1D0C
+    f32 unk1cfc; ///< 0x1D10
+    f32 unk1d00; ///< 0x1D14
+    s32 unk1d04; ///< 0x1D18
+    f32 unk1d08; ///< 0x1D1C
+    s32 unk1d0c; ///< 0x1D20
+    u8 unk1d10[8]; ///< 0x1D24
+    f32 unk1d18; ///< 0x1D2C
+    f32 unk1d1c; ///< 0x1D30
+    f32 unk1d20; ///< 0x1D34
+    f32 unk1d24; ///< 0x1D38
+    u8 unk1d28[4]; ///< 0x1D3C
+    s32 unk1d2c; ///< 0x1D40
+    f32 unk1d30; ///< 0x1D44
+    f32 unk1d34; ///< 0x1D48
+    s32 unk1d38; ///< 0x1D4C
+    f32 unk1d3c; ///< 0x1D50
+    s32 unk1d40; ///< 0x1D54
+    s32 unk1d44; ///< 0x1D58
+    f32 unk1d48; ///< 0x1D5C
+    f32 unk1d4c; ///< 0x1D60
+    f32 unk1d50; ///< 0x1D64
+    f32 unk1d54; ///< 0x1D68
+    f32 unk1d58; ///< 0x1D6C
+    u8 unk1d5c[4]; ///< 0x1D70
+    s32 unk1d60; ///< 0x1D74
+    f32 unk1d64; ///< 0x1D78
+    u8 unk1d68[8]; ///< 0x1D7C
+    f32 unk1d70; ///< 0x1D84
+    f32 unk1d74; ///< 0x1D88
+    f32 unk1d78; ///< 0x1D8C
+    u8 unk1d7c[8]; ///< 0x1D90
+    s32 unk1d84; ///< 0x1D98
+    f32 unk1d88; ///< 0x1D9C
+    f32 unk1d8c; ///< 0x1DA0
+    f32 unk1d90; ///< 0x1DA4
+    f32 unk1d94; ///< 0x1DA8
+    f32 unk1d98; ///< 0x1DAC
+    f32 unk1d9c; ///< 0x1DB0
+    u8 unk1da0[12]; ///< 0x1DB4
+    f32 unk1dac; ///< 0x1DC0
+    f32 unk1db0; ///< 0x1DC4
+    f32 unk1db4; ///< 0x1DC8
+    f32 unk1db8; ///< 0x1DCC
+    f32 unk1dbc; ///< 0x1DD0
+    f32 unk1dc0; ///< 0x1DD4
+    u8 unk1dc4[12]; ///< 0x1DD8
+    f32 unk1dd0; ///< 0x1DE4
+    f32 unk1dd4; ///< 0x1DE8
+    f32 unk1dd8; ///< 0x1DEC
+    f32 unk1ddc; ///< 0x1DF0
+    f32 unk1de0; ///< 0x1DF4
+    f32 unk1de4; ///< 0x1DF8
+    u8 unk1de8[12]; ///< 0x1DFC
+    f32 unk1df4; ///< 0x1E08
+    f32 unk1df8; ///< 0x1E0C
+    f32 unk1dfc; ///< 0x1E10
+    f32 unk1e00; ///< 0x1E14
+    f32 unk1e04; ///< 0x1E18
+    f32 unk1e08; ///< 0x1E1C
+    u8 unk1e0c[12]; ///< 0x1E20
+    s32 unk1e18; ///< 0x1E2C
+    s32 unk1e1c; ///< 0x1E30
+    f32 unk1e20; ///< 0x1E34
+    f32 unk1e24; ///< 0x1E38
+    f32 unk1e28; ///< 0x1E3C
+    u8 unk1e2c[8]; ///< 0x1E40
+    s32 unk1e34; ///< 0x1E48
+    f32 unk1e38; ///< 0x1E4C
+    f32 unk1e3c; ///< 0x1E50
+    f32 velX; ///< 0x1E54
+    f32 velY; ///< 0x1E58
+    u8 unk1e48[4]; ///< 0x1E5C
+    f32 accelScale; ///< 0x1E60
+    s32 accel; ///< 0x1E64
+    f32 unk1e54; ///< 0x1E68
+    f32 unk1e58; ///< 0x1E6C
+    s32 stepNo; ///< 0x1E70
+    f32 timeAcc; ///< 0x1E74
+    f32 gapX; ///< 0x1E78
+    f32 gapY; ///< 0x1E7C
+    f32 gapZ; ///< 0x1E80
+    s32 unk1e70; ///< 0x1E84
+    f32 prevScale; ///< 0x1E88
+    f32 unk1e78; ///< 0x1E8C
+    f32 unk1e7c; ///< 0x1E90
+    f32 unk1e80; ///< 0x1E94
+    u8 unk1e84[4]; ///< 0x1E98
+    s32 unk1e88; ///< 0x1E9C
+    s32 unk1e8c; ///< 0x1EA0
+    s32 unk1e90; ///< 0x1EA4
+    s32 unk1e94; ///< 0x1EA8
+    f32 unk1e98; ///< 0x1EAC
+    f32 pSceneObj; ///< 0x1EB0
+    f32 unk1ea0; ///< 0x1EB4
+    f32 moveAcc; ///< 0x1EB8
+    f32 holdTime; ///< 0x1EBC
+    s32 duration; ///< 0x1EC0
+    u8 pad_1ec4[4]; ///< 0x1EC4
+    s64 sceneFlags; ///< 0x1EC8
+    f32 drawFlags; ///< 0x1ED0
+    f32 unk1ebc; ///< 0x1ED4
+    f32 unk1ec0; ///< 0x1ED8
+    f32 unk1ec4; ///< 0x1EDC
+    u8 unk1ec8[4]; ///< 0x1EE0
+    s32 unk1ecc; ///< 0x1EE4
+    s32 unk1ed0; ///< 0x1EE8
+    u8 unk1ed4[4]; ///< 0x1EEC
+    f32 unk1ed8; ///< 0x1EF0
+    f32 unk1edc; ///< 0x1EF4
+    f32 unk1ee0; ///< 0x1EF8
+    f32 unk1ee4; ///< 0x1EFC
+    u8 unk1ee8[8]; ///< 0x1F00
+    s32 unk1ef0; ///< 0x1F08
+    f32 unk1ef4; ///< 0x1F0C
+    f32 unk1ef8; ///< 0x1F10
+    f32 unk1efc; ///< 0x1F14
+    f32 unk1f00; ///< 0x1F18
+    f32 unk1f04; ///< 0x1F1C
+    f32 unk1f08; ///< 0x1F20
+    u8 unk1f0c[4]; ///< 0x1F24
+    s32 unk1f10; ///< 0x1F28
+    f32 unk1f14; ///< 0x1F2C
+    f32 unk1f18; ///< 0x1F30
+    f32 unk1f1c; ///< 0x1F34
+    u8 unk1f20[8]; ///< 0x1F38
+    f32 unk1f28; ///< 0x1F40
+    f32 unk1f2c; ///< 0x1F44
+    f32 unk1f30; ///< 0x1F48
+    s32 unk1f34; ///< 0x1F4C
+    s32 unk1f38; ///< 0x1F50
+    f32 unk1f3c; ///< 0x1F54
+    f32 unk1f40; ///< 0x1F58
+    f32 unk1f44; ///< 0x1F5C
+    u8 unk1f48[8]; ///< 0x1F60
+    f32 unk1f50; ///< 0x1F68
+    f32 unk1f54; ///< 0x1F6C
+    f32 unk1f58; ///< 0x1F70
+    s32 unk1f5c; ///< 0x1F74
+    s32 unk1f60; ///< 0x1F78
+    f32 unk1f64; ///< 0x1F7C
+    f32 unk1f68; ///< 0x1F80
+    f32 unk1f6c; ///< 0x1F84
+    u8 unk1f70[8]; ///< 0x1F88
+    f32 unk1f78; ///< 0x1F90
+    f32 unk1f7c; ///< 0x1F94
+    f32 unk1f80; ///< 0x1F98
+    s32 unk1f84; ///< 0x1F9C
+    s32 unk1f88; ///< 0x1FA0
+    u8 unk1f8c[484]; ///< 0x1FA4
+    s32 unk2170; ///< 0x2188
+    u8 unk2174[1240]; ///< 0x218C
+    f32 unk264c; ///< 0x2664
+    f32 unk2650; ///< 0x2668
+    f32 unk2654; ///< 0x266C
+    f32 unk2658; ///< 0x2670
+    f32 unk265c; ///< 0x2674
+    f32 unk2660; ///< 0x2678
+    f32 unk2664; ///< 0x267C
+    f32 unk2668; ///< 0x2680
+    f32 unk266c; ///< 0x2684
+    f32 unk2670; ///< 0x2688
+    s32 unk2674; ///< 0x268C
+    s32 unk2678; ///< 0x2690
+    s32 unk267c; ///< 0x2694
+    s32 unk2680; ///< 0x2698
+    f32 unk2684; ///< 0x269C
+    u8 unk2688[268]; ///< 0x26A0
+    f32 unk2794; ///< 0x27AC
+    s32 unk2798; ///< 0x27B0
+    u8 unk279c[324]; ///< 0x27B4
+    f32 unk28e0; ///< 0x28F8
+    u8 unk28e4[32]; ///< 0x28FC
+    f32 unk2904; ///< 0x291C
+    f32 unk2908; ///< 0x2920
+    f32 unk290c; ///< 0x2924
+    f32 unk2910; ///< 0x2928
+    f32 unk2914; ///< 0x292C
+    f32 unk2918; ///< 0x2930
+    f32 unk291c; ///< 0x2934
+    f32 unk2920; ///< 0x2938
+    f32 unk2924; ///< 0x293C
+    f32 unk2928; ///< 0x2940
+    f32 unk292c; ///< 0x2944
+    f32 unk2930; ///< 0x2948
+    f32 unk2934; ///< 0x294C
+    u8 unk2938[4]; ///< 0x2950
+    f32 unk293c; ///< 0x2954
+    f32 unk2940; ///< 0x2958
+    f32 unk2944; ///< 0x295C
+    f32 unk2948; ///< 0x2960
+    f32 unk294c; ///< 0x2964
+    f32 unk2950; ///< 0x2968
+    f32 unk2954; ///< 0x296C
+    f32 unk2958; ///< 0x2970
+    f32 unk295c; ///< 0x2974
+    f32 unk2960; ///< 0x2978
+    f32 unk2964; ///< 0x297C
+    f32 unk2968; ///< 0x2980
+    f32 unk296c; ///< 0x2984
+    u8 unk2970[28]; ///< 0x2988
+    f32 unk298c; ///< 0x29A4
+    u8 unk2990[4]; ///< 0x29A8
+    f32 unk2994; ///< 0x29AC
+    f32 unk2998; ///< 0x29B0
+    s32 unk299c; ///< 0x29B4
+    u8 unk29a0[1296]; ///< 0x29B8
+    s32 tileNo; ///< 0x2EC8
+    s32 tileCount; ///< 0x2ECC
+    s32 tileFlags; ///< 0x2ED0
+    s32 tileAlpha; ///< 0x2ED4
+    s32 dirtyFlags; ///< 0x2ED8
+    f32 scrollSpd; ///< 0x2EDC
+    s32 unk2ec8; ///< 0x2EE0
+    s32 unk2ecc; ///< 0x2EE4
+    s32 unk2ed0; ///< 0x2EE8
+    s32 unk2ed4; ///< 0x2EEC
+    s32 stampEntry; ///< 0x2EF0
+    f32 unk2edc; ///< 0x2EF4
+    f32 unk2ee0; ///< 0x2EF8
+    u8 unk2ee4[16]; ///< 0x2EFC
+    s32 unk2ef4; ///< 0x2F0C
+    f32 unk2ef8; ///< 0x2F10
+    f32 unk2efc; ///< 0x2F14
+    f32 unk2f00; ///< 0x2F18
+    u8 unk2f04[12]; ///< 0x2F1C
+    s64 unk2f10; ///< 0x2F28
+    s64 unk2f18; ///< 0x2F30
+    s64 unk2f20; ///< 0x2F38
+    u8 unk2f28[8]; ///< 0x2F40
+    s32 unk2f30; ///< 0x2F48
+    u8 pad_2f4c[4]; ///< 0x2F4C
+} fldPanelMmtMapMain;
+SIZE_ASSERT(fldPanelMmtMapMain, 12112);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk0, 0);
+OFFSET_ASSERT(fldPanelMmtMapMain, pageNo, 2);
+OFFSET_ASSERT(fldPanelMmtMapMain, posTbl, 4);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6, 6);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk8, 8);
+OFFSET_ASSERT(fldPanelMmtMapMain, pageFlags, 9);
+OFFSET_ASSERT(fldPanelMmtMapMain, unka, 10);
+OFFSET_ASSERT(fldPanelMmtMapMain, indexBase, 12);
+OFFSET_ASSERT(fldPanelMmtMapMain, pHandler, 16);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18, 24);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk20, 32);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk28, 40);
+OFFSET_ASSERT(fldPanelMmtMapMain, mode, 48);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk34, 52);
+OFFSET_ASSERT(fldPanelMmtMapMain, pSprite, 64);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk48, 72);
+OFFSET_ASSERT(fldPanelMmtMapMain, pRectColor, 80);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk58, 88);
+OFFSET_ASSERT(fldPanelMmtMapMain, posX, 136);
+OFFSET_ASSERT(fldPanelMmtMapMain, resetCount, 140);
+OFFSET_ASSERT(fldPanelMmtMapMain, fadeTime, 144);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk94, 148);
+OFFSET_ASSERT(fldPanelMmtMapMain, isActive, 152);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk9c, 156);
+OFFSET_ASSERT(fldPanelMmtMapMain, timeScale, 328);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk14c, 336);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk154, 344);
+OFFSET_ASSERT(fldPanelMmtMapMain, startTime, 348);
+OFFSET_ASSERT(fldPanelMmtMapMain, posStartX, 352);
+OFFSET_ASSERT(fldPanelMmtMapMain, posStartY, 356);
+OFFSET_ASSERT(fldPanelMmtMapMain, posEndX, 360);
+OFFSET_ASSERT(fldPanelMmtMapMain, posEndY, 364);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk16c, 368);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk170, 372);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17c, 384);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk184, 392);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk188, 396);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18c, 400);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk190, 404);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1a0, 424);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1a8, 432);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ac, 440);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1b4, 448);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1b8, 452);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1bc, 456);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1c0, 460);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d0, 480);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d8, 488);
+OFFSET_ASSERT(fldPanelMmtMapMain, baseX, 1432);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk59c_, 1436);
+OFFSET_ASSERT(fldPanelMmtMapMain, timer, 1448);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk59c, 1456);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5a4, 1464);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5a8, 1468);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5ac, 1472);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5b0, 1476);
+OFFSET_ASSERT(fldPanelMmtMapMain, baseY, 1480);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5cc_, 1484);
+OFFSET_ASSERT(fldPanelMmtMapMain, scale, 1500);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5cc, 1504);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5d4, 1512);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5d8, 1516);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5dc, 1520);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5e0, 1524);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5f8, 1548);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk5fc, 1552);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk604, 1560);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk608, 1564);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk60c, 1568);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk610, 1572);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk62c, 1600);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk634, 1608);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk638, 1612);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk63c, 1616);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk640, 1620);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk68c, 1696);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk694, 1704);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk698, 1708);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk69c, 1712);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6a0, 1716);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6bc, 1744);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6c4, 1752);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6c8, 1756);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6cc, 1760);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6d0, 1764);
+OFFSET_ASSERT(fldPanelMmtMapMain, progress, 1768);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6ec_, 1772);
+OFFSET_ASSERT(fldPanelMmtMapMain, phase, 1784);
+OFFSET_ASSERT(fldPanelMmtMapMain, flags, 1788);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6ec, 1792);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6f4, 1800);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6f8, 1804);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk6fc, 1808);
+OFFSET_ASSERT(fldPanelMmtMapMain, cursorNo, 1832);
+OFFSET_ASSERT(fldPanelMmtMapMain, updFlags, 1836);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk71c, 1840);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk724, 1848);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk728, 1852);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk72c, 1856);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk730, 1860);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk748, 1884);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk74c, 1888);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk754, 1896);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk758, 1900);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk75c, 1904);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk778, 1932);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk77c, 1936);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk784, 1944);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk788, 1948);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk78c, 1952);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk790, 1956);
+OFFSET_ASSERT(fldPanelMmtMapMain, fadeRatio, 1960);
+OFFSET_ASSERT(fldPanelMmtMapMain, animNo, 1964);
+OFFSET_ASSERT(fldPanelMmtMapMain, slideTime, 1968);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7b4_, 1972);
+OFFSET_ASSERT(fldPanelMmtMapMain, lastState, 1976);
+OFFSET_ASSERT(fldPanelMmtMapMain, stateBits, 1980);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7ac, 1984);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7b0, 1988);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7b4, 1992);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7b8, 1996);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7bc, 2000);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7dc, 2032);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7e4, 2040);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7e8, 2044);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7ec, 2048);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk7f0, 2052);
+OFFSET_ASSERT(fldPanelMmtMapMain, moveRatio, 2056);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk80c_, 2060);
+OFFSET_ASSERT(fldPanelMmtMapMain, ctrlFlags, 2076);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk80c, 2080);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk814, 2088);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk818, 2092);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk81c, 2096);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk820, 2100);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk838, 2124);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk83c, 2128);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk844, 2136);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk848, 2140);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk84c, 2144);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk86c, 2176);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk874, 2184);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk878, 2188);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk87c, 2192);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk880, 2196);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk884, 2200);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk888, 2204);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk890, 2212);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk894, 2216);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk898, 2220);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk89c, 2224);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk8a4, 2232);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk8a8, 2236);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk8ac, 2240);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk8b0, 2244);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkaac, 2752);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkab4, 2760);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkab8, 2764);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkabc, 2768);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkac0, 2772);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkadc, 2800);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkae4, 2808);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkae8, 2812);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkaec, 2816);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkaf0, 2820);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb0c, 2848);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb14, 2856);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb18, 2860);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb1c, 2864);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb20, 2868);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb68, 2940);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb6c, 2944);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb74, 2952);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb78, 2956);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb7c, 2960);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb80, 2964);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkb9c, 2992);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkba4, 3000);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkba8, 3004);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkbac, 3008);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkbb0, 3012);
+OFFSET_ASSERT(fldPanelMmtMapMain, nextPosX, 3016);
+OFFSET_ASSERT(fldPanelMmtMapMain, nextPosY, 3020);
+OFFSET_ASSERT(fldPanelMmtMapMain, nextPosZ, 3024);
+OFFSET_ASSERT(fldPanelMmtMapMain, lerpPosX, 3028);
+OFFSET_ASSERT(fldPanelMmtMapMain, lerpPosY, 3032);
+OFFSET_ASSERT(fldPanelMmtMapMain, lerpFrom, 3036);
+OFFSET_ASSERT(fldPanelMmtMapMain, curX, 3040);
+OFFSET_ASSERT(fldPanelMmtMapMain, curY, 3044);
+OFFSET_ASSERT(fldPanelMmtMapMain, lerpTo, 3048);
+OFFSET_ASSERT(fldPanelMmtMapMain, prevPosX, 3052);
+OFFSET_ASSERT(fldPanelMmtMapMain, prevPosY, 3056);
+OFFSET_ASSERT(fldPanelMmtMapMain, prevPosZ, 3060);
+OFFSET_ASSERT(fldPanelMmtMapMain, curPosX, 3064);
+OFFSET_ASSERT(fldPanelMmtMapMain, curPosY, 3068);
+OFFSET_ASSERT(fldPanelMmtMapMain, curPosZ, 3072);
+OFFSET_ASSERT(fldPanelMmtMapMain, dstPosX, 3076);
+OFFSET_ASSERT(fldPanelMmtMapMain, dstPosY, 3080);
+OFFSET_ASSERT(fldPanelMmtMapMain, dstPosZ, 3084);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkbfc, 3088);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkc00, 3092);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkc04, 3096);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkc08, 3100);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkc0c, 3104);
+OFFSET_ASSERT(fldPanelMmtMapMain, unkc10, 3108);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1298, 4780);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk129c, 4784);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12a0, 4788);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12a4, 4792);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12a8, 4796);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12ac, 4800);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12b0, 4804);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12b4, 4808);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12b8, 4812);
+OFFSET_ASSERT(fldPanelMmtMapMain, angleX, 4816);
+OFFSET_ASSERT(fldPanelMmtMapMain, angleY, 4820);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12c4, 4824);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12c8, 4828);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12cc, 4832);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12d0, 4836);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12d4, 4840);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk12d8, 4844);
+OFFSET_ASSERT(fldPanelMmtMapMain, wobbleX, 4864);
+OFFSET_ASSERT(fldPanelMmtMapMain, wobbleY, 4868);
+OFFSET_ASSERT(fldPanelMmtMapMain, wobbleZ, 4872);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayA, 4876);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayB, 4880);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayC, 4884);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayD, 4888);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayE, 4892);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayF, 4896);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayG, 4900);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayH, 4904);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayI, 4908);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayJ, 4912);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayK, 4916);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayL, 4920);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayM, 4924);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayN, 4928);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayO, 4932);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayP, 4936);
+OFFSET_ASSERT(fldPanelMmtMapMain, swayQ, 4940);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk133c, 4944);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1340, 4948);
+OFFSET_ASSERT(fldPanelMmtMapMain, pScale, 4952);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1348, 4956);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk134c, 4960);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1350, 4964);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1728, 5948);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk172c, 5952);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk173c, 5968);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1740, 5972);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1750, 5988);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1754, 5992);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1764, 6008);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1768, 6012);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1778, 6028);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk177c, 6032);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk178c, 6048);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1790, 6052);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17a0, 6068);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17a4, 6072);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17b4, 6088);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17b8, 6092);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17c8, 6108);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17cc, 6112);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17dc, 6128);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk17e0, 6132);
+OFFSET_ASSERT(fldPanelMmtMapMain, scaleX, 6144);
+OFFSET_ASSERT(fldPanelMmtMapMain, scaleY, 6148);
+OFFSET_ASSERT(fldPanelMmtMapMain, offsetX, 6152);
+OFFSET_ASSERT(fldPanelMmtMapMain, stepX, 6156);
+OFFSET_ASSERT(fldPanelMmtMapMain, offsetY, 6160);
+OFFSET_ASSERT(fldPanelMmtMapMain, speedX, 6164);
+OFFSET_ASSERT(fldPanelMmtMapMain, speedY, 6168);
+OFFSET_ASSERT(fldPanelMmtMapMain, isReady, 6172);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk180c, 6176);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1810, 6180);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1814, 6184);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1818, 6188);
+OFFSET_ASSERT(fldPanelMmtMapMain, alpha, 6192);
+OFFSET_ASSERT(fldPanelMmtMapMain, scaleZ, 6196);
+OFFSET_ASSERT(fldPanelMmtMapMain, offsetZ, 6200);
+OFFSET_ASSERT(fldPanelMmtMapMain, stepY, 6204);
+OFFSET_ASSERT(fldPanelMmtMapMain, stepZ, 6208);
+OFFSET_ASSERT(fldPanelMmtMapMain, dirX, 6212);
+OFFSET_ASSERT(fldPanelMmtMapMain, dirY, 6216);
+OFFSET_ASSERT(fldPanelMmtMapMain, isDone, 6220);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk183c, 6224);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1840, 6228);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1844, 6232);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1848, 6236);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk184c, 6240);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1850, 6244);
+OFFSET_ASSERT(fldPanelMmtMapMain, cursorX, 6248);
+OFFSET_ASSERT(fldPanelMmtMapMain, cursorY, 6252);
+OFFSET_ASSERT(fldPanelMmtMapMain, cursorPos, 6256);
+OFFSET_ASSERT(fldPanelMmtMapMain, scrollMax, 6260);
+OFFSET_ASSERT(fldPanelMmtMapMain, scrollPos, 6264);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1868, 6268);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk186c, 6272);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1870, 6276);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1872, 6278);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1874, 6280);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1876, 6282);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1878, 6284);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk187a, 6286);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk187c, 6288);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1880, 6292);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1884, 6296);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1888, 6300);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk188c, 6304);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxX0, 6316);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxY0, 6320);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18b4_, 6324);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18ac, 6336);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18b0, 6340);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18b4, 6344);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxX1, 6348);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxY1, 6352);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18d4_, 6356);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18cc, 6368);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18d0, 6372);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18d4, 6376);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxX2, 6380);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxY2, 6384);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18f4_, 6388);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18ec, 6400);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18f0, 6404);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk18f4, 6408);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxX3, 6412);
+OFFSET_ASSERT(fldPanelMmtMapMain, vtxY3, 6416);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1914_, 6420);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk190c, 6432);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1910, 6436);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1914, 6440);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1924, 6456);
+OFFSET_ASSERT(fldPanelMmtMapMain, lerpScale, 6460);
+OFFSET_ASSERT(fldPanelMmtMapMain, angleDeg, 6464);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1930, 6468);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1934, 6472);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1938, 6476);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk193c, 6480);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1940, 6484);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1944, 6488);
+OFFSET_ASSERT(fldPanelMmtMapMain, rampT, 6512);
+OFFSET_ASSERT(fldPanelMmtMapMain, rampA, 6516);
+OFFSET_ASSERT(fldPanelMmtMapMain, rampB, 6520);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk197c_, 6524);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk196c, 6528);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1970, 6532);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1974, 6536);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1978, 6540);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk197c, 6544);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1980, 6548);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1984, 6552);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1988, 6556);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk198c, 6560);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1990, 6564);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1994, 6568);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1998, 6572);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk199c, 6576);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19a0, 6580);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19a8, 6588);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19ac, 6592);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19b0, 6596);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19b4, 6600);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19b8, 6604);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19bc, 6608);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19c4, 6616);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19c8, 6620);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19cc, 6624);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19d0, 6628);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19d8, 6636);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19dc, 6640);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19e0, 6644);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19e4, 6648);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19e8, 6652);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19ec, 6656);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19f4, 6664);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk19f8, 6668);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cd0, 7396);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cd4, 7400);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cd8, 7404);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cdc, 7408);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ce0, 7412);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ce4, 7416);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ce8, 7420);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cec, 7424);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cf0, 7428);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cf4, 7432);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cf8, 7436);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1cfc, 7440);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d00, 7444);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d04, 7448);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d08, 7452);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d0c, 7456);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d10, 7460);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d18, 7468);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d1c, 7472);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d20, 7476);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d24, 7480);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d28, 7484);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d2c, 7488);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d30, 7492);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d34, 7496);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d38, 7500);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d3c, 7504);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d40, 7508);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d44, 7512);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d48, 7516);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d4c, 7520);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d50, 7524);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d54, 7528);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d58, 7532);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d5c, 7536);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d60, 7540);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d64, 7544);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d68, 7548);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d70, 7556);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d74, 7560);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d78, 7564);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d7c, 7568);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d84, 7576);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d88, 7580);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d8c, 7584);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d90, 7588);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d94, 7592);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d98, 7596);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1d9c, 7600);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1da0, 7604);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dac, 7616);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1db0, 7620);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1db4, 7624);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1db8, 7628);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dbc, 7632);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dc0, 7636);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dc4, 7640);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dd0, 7652);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dd4, 7656);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dd8, 7660);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ddc, 7664);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1de0, 7668);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1de4, 7672);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1de8, 7676);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1df4, 7688);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1df8, 7692);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1dfc, 7696);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e00, 7700);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e04, 7704);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e08, 7708);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e0c, 7712);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e18, 7724);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e1c, 7728);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e20, 7732);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e24, 7736);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e28, 7740);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e2c, 7744);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e34, 7752);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e38, 7756);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e3c, 7760);
+OFFSET_ASSERT(fldPanelMmtMapMain, velX, 7764);
+OFFSET_ASSERT(fldPanelMmtMapMain, velY, 7768);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e48, 7772);
+OFFSET_ASSERT(fldPanelMmtMapMain, accelScale, 7776);
+OFFSET_ASSERT(fldPanelMmtMapMain, accel, 7780);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e54, 7784);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e58, 7788);
+OFFSET_ASSERT(fldPanelMmtMapMain, stepNo, 7792);
+OFFSET_ASSERT(fldPanelMmtMapMain, timeAcc, 7796);
+OFFSET_ASSERT(fldPanelMmtMapMain, gapX, 7800);
+OFFSET_ASSERT(fldPanelMmtMapMain, gapY, 7804);
+OFFSET_ASSERT(fldPanelMmtMapMain, gapZ, 7808);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e70, 7812);
+OFFSET_ASSERT(fldPanelMmtMapMain, prevScale, 7816);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e78, 7820);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e7c, 7824);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e80, 7828);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e84, 7832);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e88, 7836);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e8c, 7840);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e90, 7844);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e94, 7848);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1e98, 7852);
+OFFSET_ASSERT(fldPanelMmtMapMain, pSceneObj, 7856);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ea0, 7860);
+OFFSET_ASSERT(fldPanelMmtMapMain, moveAcc, 7864);
+OFFSET_ASSERT(fldPanelMmtMapMain, holdTime, 7868);
+OFFSET_ASSERT(fldPanelMmtMapMain, duration, 7872);
+OFFSET_ASSERT(fldPanelMmtMapMain, sceneFlags, 7880);
+OFFSET_ASSERT(fldPanelMmtMapMain, drawFlags, 7888);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ebc, 7892);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ec0, 7896);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ec4, 7900);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ec8, 7904);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ecc, 7908);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ed0, 7912);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ed4, 7916);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ed8, 7920);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1edc, 7924);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ee0, 7928);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ee4, 7932);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ee8, 7936);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ef0, 7944);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ef4, 7948);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1ef8, 7952);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1efc, 7956);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f00, 7960);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f04, 7964);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f08, 7968);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f0c, 7972);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f10, 7976);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f14, 7980);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f18, 7984);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f1c, 7988);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f20, 7992);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f28, 8000);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f2c, 8004);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f30, 8008);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f34, 8012);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f38, 8016);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f3c, 8020);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f40, 8024);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f44, 8028);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f48, 8032);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f50, 8040);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f54, 8044);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f58, 8048);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f5c, 8052);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f60, 8056);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f64, 8060);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f68, 8064);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f6c, 8068);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f70, 8072);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f78, 8080);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f7c, 8084);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f80, 8088);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f84, 8092);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f88, 8096);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk1f8c, 8100);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2170, 8584);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2174, 8588);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk264c, 9828);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2650, 9832);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2654, 9836);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2658, 9840);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk265c, 9844);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2660, 9848);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2664, 9852);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2668, 9856);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk266c, 9860);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2670, 9864);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2674, 9868);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2678, 9872);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk267c, 9876);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2680, 9880);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2684, 9884);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2688, 9888);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2794, 10156);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2798, 10160);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk279c, 10164);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk28e0, 10488);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk28e4, 10492);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2904, 10524);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2908, 10528);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk290c, 10532);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2910, 10536);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2914, 10540);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2918, 10544);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk291c, 10548);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2920, 10552);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2924, 10556);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2928, 10560);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk292c, 10564);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2930, 10568);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2934, 10572);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2938, 10576);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk293c, 10580);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2940, 10584);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2944, 10588);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2948, 10592);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk294c, 10596);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2950, 10600);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2954, 10604);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2958, 10608);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk295c, 10612);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2960, 10616);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2964, 10620);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2968, 10624);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk296c, 10628);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2970, 10632);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk298c, 10660);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2990, 10664);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2994, 10668);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2998, 10672);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk299c, 10676);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk29a0, 10680);
+OFFSET_ASSERT(fldPanelMmtMapMain, tileNo, 11976);
+OFFSET_ASSERT(fldPanelMmtMapMain, tileCount, 11980);
+OFFSET_ASSERT(fldPanelMmtMapMain, tileFlags, 11984);
+OFFSET_ASSERT(fldPanelMmtMapMain, tileAlpha, 11988);
+OFFSET_ASSERT(fldPanelMmtMapMain, dirtyFlags, 11992);
+OFFSET_ASSERT(fldPanelMmtMapMain, scrollSpd, 11996);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ec8, 12000);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ecc, 12004);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ed0, 12008);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ed4, 12012);
+OFFSET_ASSERT(fldPanelMmtMapMain, stampEntry, 12016);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2edc, 12020);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ee0, 12024);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ee4, 12028);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ef4, 12044);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2ef8, 12048);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2efc, 12052);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f00, 12056);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f04, 12060);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f10, 12072);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f18, 12080);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f20, 12088);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f28, 12096);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2f30, 12104);
 
-struct fldPanelMmtMapSprite_tag
+/// Size 0xC0.
+typedef struct fldPanelMmtMapSprite_tag
 {
-    u8 unk0[32];
-    s32 frameNo;
-    f32 spawnX;
-    f32 offsetX;
-    f32 offsetY;
-    f32 velX;
-    f32 velY;
-    f32 pivotX;
-    f32 pivotY;
-    s32 kind;
-    f32 lifeTime;
-    f32 scaleX;
-    f32 scaleY;
-    f32 endScaleX;
-    f32 endScaleY;
-    f32 dirX;
-    f32 dirY;
-    s32 phase;
-    f32 fadeTime;
-    f32 startX;
-    f32 startY;
-    f32 endX;
-    f32 endY;
-    f32 tiltX;
-    f32 tiltY;
-    s32 loopNo;
-    f32 delay;
-    f32 speedX;
-    f32 speedY;
-    f32 accelX;
-    f32 accelY;
-    f32 gravX;
-    f32 gravY;
-    u8 unka0[4];
-    s32 frameMin;
-    s32 frameMax;
-    f32 randMin;
-    f32 randMax;
-    f32 zoom;
-    u8 unkb8[4];
-    f32 jitter;
-};
-SIZE_ASSERT(fldPanelMmtMapSprite_tag, 192);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, frameNo, 32);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, spawnX, 36);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, offsetX, 40);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, offsetY, 44);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, velX, 48);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, velY, 52);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, pivotX, 56);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, pivotY, 60);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, kind, 64);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, lifeTime, 68);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, scaleX, 72);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, scaleY, 76);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, endScaleX, 80);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, endScaleY, 84);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, dirX, 88);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, dirY, 92);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, phase, 96);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, fadeTime, 100);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, startX, 104);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, startY, 108);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, endX, 112);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, endY, 116);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, tiltX, 120);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, tiltY, 124);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, loopNo, 128);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, delay, 132);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, speedX, 136);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, speedY, 140);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, accelX, 144);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, accelY, 148);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, gravX, 152);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, gravY, 156);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, unka0, 160);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, frameMin, 164);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, frameMax, 168);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, randMin, 172);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, randMax, 176);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, zoom, 180);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, unkb8, 184);
-OFFSET_ASSERT(fldPanelMmtMapSprite_tag, jitter, 188);
+    u8 unk0[32]; ///< 0x0
+    s32 frameNo; ///< 0x20
+    f32 spawnX; ///< 0x24
+    f32 offsetX; ///< 0x28
+    f32 offsetY; ///< 0x2C
+    f32 velX; ///< 0x30
+    f32 velY; ///< 0x34
+    f32 pivotX; ///< 0x38
+    f32 pivotY; ///< 0x3C
+    s32 kind; ///< 0x40
+    f32 lifeTime; ///< 0x44
+    f32 scaleX; ///< 0x48
+    f32 scaleY; ///< 0x4C
+    f32 endScaleX; ///< 0x50
+    f32 endScaleY; ///< 0x54
+    f32 dirX; ///< 0x58
+    f32 dirY; ///< 0x5C
+    s32 phase; ///< 0x60
+    f32 fadeTime; ///< 0x64
+    f32 startX; ///< 0x68
+    f32 startY; ///< 0x6C
+    f32 endX; ///< 0x70
+    f32 endY; ///< 0x74
+    f32 tiltX; ///< 0x78
+    f32 tiltY; ///< 0x7C
+    s32 loopNo; ///< 0x80
+    f32 delay; ///< 0x84
+    f32 speedX; ///< 0x88
+    f32 speedY; ///< 0x8C
+    f32 accelX; ///< 0x90
+    f32 accelY; ///< 0x94
+    f32 gravX; ///< 0x98
+    f32 gravY; ///< 0x9C
+    u8 unka0[4]; ///< 0xA0
+    s32 frameMin; ///< 0xA4
+    s32 frameMax; ///< 0xA8
+    f32 randMin; ///< 0xAC
+    f32 randMax; ///< 0xB0
+    f32 zoom; ///< 0xB4
+    u8 unkb8[4]; ///< 0xB8
+    f32 jitter; ///< 0xBC
+} fldPanelMmtMapSprite;
+SIZE_ASSERT(fldPanelMmtMapSprite, 192);
+OFFSET_ASSERT(fldPanelMmtMapSprite, unk0, 0);
+OFFSET_ASSERT(fldPanelMmtMapSprite, frameNo, 32);
+OFFSET_ASSERT(fldPanelMmtMapSprite, spawnX, 36);
+OFFSET_ASSERT(fldPanelMmtMapSprite, offsetX, 40);
+OFFSET_ASSERT(fldPanelMmtMapSprite, offsetY, 44);
+OFFSET_ASSERT(fldPanelMmtMapSprite, velX, 48);
+OFFSET_ASSERT(fldPanelMmtMapSprite, velY, 52);
+OFFSET_ASSERT(fldPanelMmtMapSprite, pivotX, 56);
+OFFSET_ASSERT(fldPanelMmtMapSprite, pivotY, 60);
+OFFSET_ASSERT(fldPanelMmtMapSprite, kind, 64);
+OFFSET_ASSERT(fldPanelMmtMapSprite, lifeTime, 68);
+OFFSET_ASSERT(fldPanelMmtMapSprite, scaleX, 72);
+OFFSET_ASSERT(fldPanelMmtMapSprite, scaleY, 76);
+OFFSET_ASSERT(fldPanelMmtMapSprite, endScaleX, 80);
+OFFSET_ASSERT(fldPanelMmtMapSprite, endScaleY, 84);
+OFFSET_ASSERT(fldPanelMmtMapSprite, dirX, 88);
+OFFSET_ASSERT(fldPanelMmtMapSprite, dirY, 92);
+OFFSET_ASSERT(fldPanelMmtMapSprite, phase, 96);
+OFFSET_ASSERT(fldPanelMmtMapSprite, fadeTime, 100);
+OFFSET_ASSERT(fldPanelMmtMapSprite, startX, 104);
+OFFSET_ASSERT(fldPanelMmtMapSprite, startY, 108);
+OFFSET_ASSERT(fldPanelMmtMapSprite, endX, 112);
+OFFSET_ASSERT(fldPanelMmtMapSprite, endY, 116);
+OFFSET_ASSERT(fldPanelMmtMapSprite, tiltX, 120);
+OFFSET_ASSERT(fldPanelMmtMapSprite, tiltY, 124);
+OFFSET_ASSERT(fldPanelMmtMapSprite, loopNo, 128);
+OFFSET_ASSERT(fldPanelMmtMapSprite, delay, 132);
+OFFSET_ASSERT(fldPanelMmtMapSprite, speedX, 136);
+OFFSET_ASSERT(fldPanelMmtMapSprite, speedY, 140);
+OFFSET_ASSERT(fldPanelMmtMapSprite, accelX, 144);
+OFFSET_ASSERT(fldPanelMmtMapSprite, accelY, 148);
+OFFSET_ASSERT(fldPanelMmtMapSprite, gravX, 152);
+OFFSET_ASSERT(fldPanelMmtMapSprite, gravY, 156);
+OFFSET_ASSERT(fldPanelMmtMapSprite, unka0, 160);
+OFFSET_ASSERT(fldPanelMmtMapSprite, frameMin, 164);
+OFFSET_ASSERT(fldPanelMmtMapSprite, frameMax, 168);
+OFFSET_ASSERT(fldPanelMmtMapSprite, randMin, 172);
+OFFSET_ASSERT(fldPanelMmtMapSprite, randMax, 176);
+OFFSET_ASSERT(fldPanelMmtMapSprite, zoom, 180);
+OFFSET_ASSERT(fldPanelMmtMapSprite, unkb8, 184);
+OFFSET_ASSERT(fldPanelMmtMapSprite, jitter, 188);
 
-struct fldPanelMmtMapWork_tag
+/// Size 0x2F28.
+typedef struct fldPanelMmtMapWork_tag
 {
-    s16 packNo;
-    s16 floorNo;
-    s16 targetPackNo;
-    s16 targetFloorNo;
-    u8 flags;
-    u8 unk9[31];
-    s32 phase;
-    u8 unk2c[4];
-    s32 mode;
-    u8 unk34[88];
-    u8 pad_8c[4];
-    s64 unk8c;
-    u8 unk94[4];
-    s32 dirtyFlags;
-    s32 unk9c;
-    u8 unka0[316];
-    s64 unk1dc;
-    u8 unk1e4[4];
-    s32 renderFlags;
-    s32 unk1ec;
-    u8 unk1f0[2656];
-    u8 pad_c54[4];
-    s64 unkc50;
-    u8 unkc58[1600];
-    s32 unk1298;
-    u8 unk129c[1496];
-    s16 unk1874;
-    s16 unk1876;
-    u8 unk1878[5728];
-    s32 markerNum;
-    u8 unk2edc[4];
-    s32 unk2ee0;
-    u8 unk2ee4[44];
-    fldPanelMmtMapExtra_tag *pExtra;
-    s64 unk2f18;
-};
-SIZE_ASSERT(fldPanelMmtMapWork_tag, 12072);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, packNo, 0);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, floorNo, 2);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, targetPackNo, 4);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, targetFloorNo, 6);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, flags, 8);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk9, 9);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, phase, 40);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk2c, 44);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, mode, 48);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk34, 52);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk8c, 144);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk94, 152);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, dirtyFlags, 156);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk9c, 160);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unka0, 164);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1dc, 480);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1e4, 488);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, renderFlags, 492);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1ec, 496);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1f0, 500);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unkc50, 3160);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unkc58, 3168);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1298, 4768);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk129c, 4772);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1874, 6268);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1876, 6270);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk1878, 6272);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, markerNum, 12000);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk2edc, 12004);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk2ee0, 12008);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk2ee4, 12012);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, pExtra, 12056);
-OFFSET_ASSERT(fldPanelMmtMapWork_tag, unk2f18, 12064);
+    s16 packNo; ///< 0x0
+    s16 floorNo; ///< 0x2
+    s16 targetPackNo; ///< 0x4
+    s16 targetFloorNo; ///< 0x6
+    u8 flags; ///< 0x8
+    s8 subFlags; ///< 0x9
+    u8 unka[2]; ///< 0xA
+    s32 loadNo; ///< 0xC
+    u8 unk10[24]; ///< 0x10
+    s32 phase; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 mode; ///< 0x30
+    u8 unk34[88]; ///< 0x34
+    u8 pad_8c[4]; ///< 0x8C
+    s64 unk8c; ///< 0x90
+    s32 cmdNo; ///< 0x98
+    s32 dirtyFlags; ///< 0x9C
+    s32 unk9c; ///< 0xA0
+    u8 unka0[316]; ///< 0xA4
+    s64 unk1dc; ///< 0x1E0
+    s32 renderState; ///< 0x1E8
+    s32 renderFlags; ///< 0x1EC
+    s32 unk1ec; ///< 0x1F0
+    u8 unk1f0[2656]; ///< 0x1F4
+    u8 pad_c54[4]; ///< 0xC54
+    s64 unkc50; ///< 0xC58
+    u8 unkc58[1600]; ///< 0xC60
+    s32 unk1298; ///< 0x12A0
+    u8 unk129c[1496]; ///< 0x12A4
+    s16 unk1874; ///< 0x187C
+    s16 unk1876; ///< 0x187E
+    u8 unk1878[5728]; ///< 0x1880
+    s32 markerNum; ///< 0x2EE0
+    u8 unk2edc[4]; ///< 0x2EE4
+    s32 unk2ee0; ///< 0x2EE8
+    u8 unk2ee4[2]; ///< 0x2EEC
+    s16 pairFlags; ///< 0x2EEE
+    u8 unk2ef0[32]; ///< 0x2EF0
+    s64 pQuestList; ///< 0x2F10
+    fldPanelMmtMapExtra *pExtra; ///< 0x2F18
+    s64 unk2f18; ///< 0x2F20
+} fldPanelMmtMapWork;
+SIZE_ASSERT(fldPanelMmtMapWork, 12072);
+OFFSET_ASSERT(fldPanelMmtMapWork, packNo, 0);
+OFFSET_ASSERT(fldPanelMmtMapWork, floorNo, 2);
+OFFSET_ASSERT(fldPanelMmtMapWork, targetPackNo, 4);
+OFFSET_ASSERT(fldPanelMmtMapWork, targetFloorNo, 6);
+OFFSET_ASSERT(fldPanelMmtMapWork, flags, 8);
+OFFSET_ASSERT(fldPanelMmtMapWork, subFlags, 9);
+OFFSET_ASSERT(fldPanelMmtMapWork, unka, 10);
+OFFSET_ASSERT(fldPanelMmtMapWork, loadNo, 12);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk10, 16);
+OFFSET_ASSERT(fldPanelMmtMapWork, phase, 40);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2c, 44);
+OFFSET_ASSERT(fldPanelMmtMapWork, mode, 48);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk34, 52);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk8c, 144);
+OFFSET_ASSERT(fldPanelMmtMapWork, cmdNo, 152);
+OFFSET_ASSERT(fldPanelMmtMapWork, dirtyFlags, 156);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk9c, 160);
+OFFSET_ASSERT(fldPanelMmtMapWork, unka0, 164);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1dc, 480);
+OFFSET_ASSERT(fldPanelMmtMapWork, renderState, 488);
+OFFSET_ASSERT(fldPanelMmtMapWork, renderFlags, 492);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1ec, 496);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1f0, 500);
+OFFSET_ASSERT(fldPanelMmtMapWork, unkc50, 3160);
+OFFSET_ASSERT(fldPanelMmtMapWork, unkc58, 3168);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1298, 4768);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk129c, 4772);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1874, 6268);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1876, 6270);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk1878, 6272);
+OFFSET_ASSERT(fldPanelMmtMapWork, markerNum, 12000);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2edc, 12004);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2ee0, 12008);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2ee4, 12012);
+OFFSET_ASSERT(fldPanelMmtMapWork, pairFlags, 12014);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2ef0, 12016);
+OFFSET_ASSERT(fldPanelMmtMapWork, pQuestList, 12048);
+OFFSET_ASSERT(fldPanelMmtMapWork, pExtra, 12056);
+OFFSET_ASSERT(fldPanelMmtMapWork, unk2f18, 12064);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldPanelMmtMapUpdate(gfdTask_tag *a0);
-void fldPanelMmtMapInit(fldPanelMmtMapWork_tag *a0);
-s64 fldPanelMmtMapUpdateInit(gfdTask_tag *a0);
-s64 fldLocalCheckMapReady(gfdTask_tag *a1);
-s64 fldLocalEndMapEffect(gfdTask_tag *a0);
-void fldMmtMapInitEndEffect(fldLocalMapEndWork_tag *a0);
-s64 fldMmtMapCheckEndReady(gfdTask_tag *a0);
-s64 fldMmtMapEnd(gfdTask_tag *a0);
-gfdTask_tag *fldPanelMementosMapGetTask(u64 a0);
+s64 fldPanelMmtMapUpdate(gfdTask *a0);
+void fldPanelMmtMapInit(fldPanelMmtMapWork *a0);
+s64 fldPanelMmtMapUpdateInit(gfdTask *a0);
+s64 fldLocalCheckMapReady(gfdTask *a1);
+s64 fldLocalEndMapEffect(gfdTask *a0);
+void fldMmtMapInitEndEffect(fldLocalMapEndWork *a0);
+s64 fldMmtMapCheckEndReady(gfdTask *a0);
+s64 fldMmtMapEnd(gfdTask *a0);
+gfdTask *fldPanelMementosMapGetTask(u64 a0);
 s64 fldPanelMementosExists(void);
 s64 fldPanelMmapWhole(s64 a1);
 s64 fldPanelMmapWholeIsDone(void);
@@ -3466,57 +3799,57 @@ s64 fldMmtMapEndByName(void);
 s64 fldPanelMmapStageExitIsDone(void);
 s64 fldMainUpdateAllowed(void);
 s64 fldGetDataTable(void);
-void fldMmtMapUpdateMain(fldMmtMapWorkHead_tag *a0);
-void fldColorFadeUpdate(fldPanelMmtMapMain_tag *a0);
-void fldPanelMmtMapUpdateCameraBlend(fldPanelMmtMapMain_tag *a0);
-void fldPanelMmtMapRandomizeDirections(fldPanelMmtMapMain_tag *a0);
-f32 fldATDngStencilMaskDraw(__n128 a0, void *a1, fldATDngStencilWork_tag *a2);
+void fldMmtMapUpdateMain(fldMmtMapWorkHead *a0);
+void fldColorFadeUpdate(fldPanelMmtMapMain *a0);
+void fldPanelMmtMapUpdateCameraBlend(fldPanelMmtMapMain *a0);
+void fldPanelMmtMapRandomizeDirections(fldPanelMmtMapMain *a0);
+f32 fldATDngStencilMaskDraw(__n128 a0, void *a1, fldATDngStencilWork *a2);
 s64 fldPanelMmtMapNop(void);
 u16 *fldPanelMmtMapSwapShortPair(u16 *result);
-void fldPanelMmtMapUpdateOpen(fldPanelMmtMapMain_tag *a0);
-void fldPanelMmtMapUpdateEaseTimers(fldPanelMmtMapMain_tag *a0);
-void fldPanelMmtMapUpdateEnvFade(fldPanelMmtMapMain_tag *a0);
+void fldPanelMmtMapUpdateOpen(fldPanelMmtMapMain *a0);
+void fldPanelMmtMapUpdateEaseTimers(fldPanelMmtMapMain *a0);
+void fldPanelMmtMapUpdateEnvFade(fldPanelMmtMapMain *a0);
 s64 fldPanelIconGetSpriteNo(s64 a1);
-void fldPanelMmtMapSelectCameraPreset(fldPanelMmtMapMain_tag *a0, char a1);
+void fldPanelMmtMapSelectCameraPreset(fldPanelMmtMapMain *a0, char a1);
 s64 fldPanelMmtMapCheckRangeQuestDone(void);
-void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain_tag *a0, char a1);
+void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *a0, char a1);
 s64 fldATDngCheckAreaOpen(s64 a1);
-void fldPanelMmtMapSpriteInitParticles(fldPanelMmtMapSprite_tag *a0);
+void fldPanelMmtMapSpriteInitParticles(fldPanelMmtMapSprite *a0);
 void fldPanelMmtMapSetFloorCellsLow(s64 a1, s64 a1_, s64 a3);
 void fldPanelMmtMapSetFloorCellsHigh(s64 a1, s64 a1_, s64 a3);
-u64 fldPanelMmtMapGetListPos(fldPanelMmtMapMain_tag *a0, f32 *a1, s32 a2);
-void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain_tag *a0);
+u64 fldPanelMmtMapGetListPos(fldPanelMmtMapMain *a0, f32 *a1, s32 a2);
+void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *a0);
 s64 fldRenderStateSetDefault2D(void);
-s64 fldATDngPanelDraw(fldATDngPanelMain_tag *a0);
-__n128 cmpMenuMainDrawPanels(fldATDngPanelLayout_tag *a0);
+s64 fldATDngPanelDraw(fldATDngPanelMain *a0);
+__n128 cmpMenuMainDrawPanels(fldATDngPanelLayout *a0);
 void fldATDngMarkListDraw(void *a0);
-void cmpDungeonMenuDraw(cmpMapPanelMain_tag *a0);
-void fldATDngFloorPanelDraw(fldATDngFloorPanel_tag *a0);
+void cmpDungeonMenuDraw(cmpMapPanelMain *a0);
+void fldATDngFloorPanelDraw(fldATDngFloorPanel *a0);
 s64 fldPanelRingDraw(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5);
 void cmpPanelSpriteDrawSet(s64 a0, f32 *a1, s32 a2);
-void cmpDungeonFloorMarkDraw(cmpMenuMainWork_tag *a0, f32 *a1, s32 a2);
-void cmpPanelSpriteDraw(cmpMenuMainWork_tag *a0, f32 *a1, s32 a2);
-void cmpPanelSpriteFadeDraw(cmpMenuMainWork_tag *a0, cmpPanelPosition_tag *a1, cmpPanelSpriteParam_tag *a2, u32 a3, f32 a4);
-void cmpRingMeshDraw(cmpMenuMainWork_tag *a0, f32 *a1, f32 *a2, f32 a3);
+void cmpDungeonFloorMarkDraw(cmpMenuMainWork *a0, f32 *a1, s32 a2);
+void cmpPanelSpriteDraw(cmpMenuMainWork *a0, f32 *a1, s32 a2);
+void cmpPanelSpriteFadeDraw(cmpMenuMainWork *a0, cmpPanelPosition *a1, cmpPanelSpriteParam *a2, u32 a3, f32 a4);
+void cmpRingMeshDraw(cmpMenuMainWork *a0, f32 *a1, f32 *a2, f32 a3);
 void cmpCircleMeshDraw(s32 a1, s64 a1_, s32 *a3, f32 a4, f32 a5, f32 a6);
-void cmpPanelIconDraw(cmpMenuMainWork_tag *a0, f32 *a1, s32 a2, s32 a3, long double a4, long double a5);
-void cmpMapPanelMarkerDraw(fldPanelMmtMapMain_tag *a0);
-void cmpMapPanelGetEntryPosition(fldPanelMmtMapMain_tag *a0, f32 *a1, s32 a2);
-void cmpPanelRectDraw(fldPanelMmtMapMain_tag *a0, cmpPanelRectParam_tag *a1);
-void campDrawWipeQuad(s64 a0, cmpDrawParam_tag *a1);
-void fldPanelFrameQuadDraw(s64 a0, fldPanelFrameParam_tag *a1);
-f32 campDrawEffectBuildQuad(campDrawEffect_tag *a0, s32 a1, char a2, s32 a3, char a4, f32 *a5, f32 *a6, f32 *a7, f32 a8, char a9);
+void cmpPanelIconDraw(cmpMenuMainWork *a0, f32 *a1, s32 a2, s32 a3, long double a4, long double a5);
+void cmpMapPanelMarkerDraw(fldPanelMmtMapMain *a0);
+void cmpMapPanelGetEntryPosition(fldPanelMmtMapMain *a0, f32 *a1, s32 a2);
+void cmpPanelRectDraw(fldPanelMmtMapMain *a0, cmpPanelRectParam *a1);
+void campDrawWipeQuad(s64 a0, cmpDrawParam *a1);
+void fldPanelFrameQuadDraw(s64 a0, fldPanelFrameParam *a1);
+f32 campDrawEffectBuildQuad(campDrawEffect *a0, s32 a1, char a2, s32 a3, char a4, f32 *a5, f32 *a6, f32 *a7, f32 a8, char a9);
 void fldPanelCornerSpriteDraw(void *a0, s32 *a1);
-void fldPanelEdgeDraw(fldPanelMmtMapMain_tag *a0, fldPanelEdgeParam_tag *a1);
-void fldPanelArrowDraw(void *a0, fldPanelArrowParam_tag *a1);
+void fldPanelEdgeDraw(fldPanelMmtMapMain *a0, fldPanelEdgeParam *a1);
+void fldPanelArrowDraw(void *a0, fldPanelArrowParam *a1);
 s64 fldPanelCornerDraw(void *a0, s32 *a1);
-void fldPanelBarDraw(fldPanelBarWork_tag *a0, char a1);
-void fldPanelSpriteBarDraw(u16 *a0, fldPanelBarParam_tag *a1, char a2);
-void fldSpriteDrawDistortMesh(sprWork_s *a0, s64 a1, fldPair_tag *a2, f32 *a3, s32 a4, fldPair_tag *a5, f32 a6, f32 a7);
-void fldPanelMmtMapInitMarkers(fldBe16Quad_tag *a0, s32 a1);
+void fldPanelBarDraw(fldPanelBarWork *a0, char a1);
+void fldPanelSpriteBarDraw(u16 *a0, fldPanelBarParam *a1, char a2);
+void fldSpriteDrawDistortMesh(sprWork_s *a0, s64 a1, fldPair *a2, f32 *a3, s32 a4, fldPair *a5, f32 a6, f32 a7);
+void fldPanelMmtMapInitMarkers(fldBe16Quad *a0, s32 a1);
 void campInitHelpTable(void);
-void fldMenuDraw(s64 a0, fldMenuTaskWork_tag *a1);
-void fldMenuListEntryDraw(fldMenuTaskWork_tag *a0, fldMenuListEntry_tag *a1, u8 a2, fldMenuListItem_tag *a3, f32 a4, f32 a5);
+void fldMenuDraw(s64 a0, fldMenuTaskWork *a1);
+void fldMenuListEntryDraw(fldMenuTaskWork *a0, fldMenuListEntry *a1, u8 a2, fldMenuListItem *a3, f32 a4, f32 a5);
 #ifdef __cplusplus
 }
 #endif

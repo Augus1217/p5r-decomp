@@ -17,11 +17,12 @@
 #include "target/core/src/graphics/gfdObject.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 
+/// Size 0x4.
 union _C3AD596546F8B2B617B3DDAC6587CCD2
 {
-    u8 b[4];
-    s32 i32[1];
-    f32 f32_[1];
+    u8 b[4]; ///< 0x0
+    s32 i32[1]; ///< 0x0
+    f32 f32_[1]; ///< 0x0
 };
 SIZE_ASSERT(_C3AD596546F8B2B617B3DDAC6587CCD2, 4);
 OFFSET_ASSERT(_C3AD596546F8B2B617B3DDAC6587CCD2, b, 0);
@@ -30,1142 +31,905 @@ OFFSET_ASSERT(_C3AD596546F8B2B617B3DDAC6587CCD2, f32_, 0);
 
 #ifdef __cplusplus
 namespace btl { 
+/// Size 0x20.
 union Debug_8_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-#else
-union btl_Debug_8_u
-{
-    u8 b[32];
-    s64 q[4];
-};
+SIZE_ASSERT(btl::Debug_8_u, 32);
+OFFSET_ASSERT(btl::Debug_8_u, b, 0);
+OFFSET_ASSERT(btl::Debug_8_u, q, 0);
 #endif
-SIZE_ASSERT(btl_Debug_8_u, 32);
-OFFSET_ASSERT(btl_Debug_8_u, b, 0);
-OFFSET_ASSERT(btl_Debug_8_u, q, 0);
 
 #ifdef __cplusplus
 namespace btl { 
-struct Debug
+/// Size 0x48.
+class Debug
 {
-    void *_vptr_;
-    btl_Debug_8_u m_spData;
-    u8 m_spControlWidget[32];
-    ~Debug();
+public:
+    btl::Debug_8_u m_spData; ///< 0x8
+    u8 m_spControlWidget[32]; ///< 0x28
+
+    virtual ~Debug();
     s64 Create();
 };
 }
-#else
-struct btl_Debug
-{
-    void *_vptr_;
-    btl_Debug_8_u m_spData;
-    u8 m_spControlWidget[32];
-};
+SIZE_ASSERT(btl::Debug, 72);
+OFFSET_ASSERT(btl::Debug, m_spData, 8);
+OFFSET_ASSERT(btl::Debug, m_spControlWidget, 40);
 #endif
-SIZE_ASSERT(btl_Debug, 72);
-OFFSET_ASSERT(btl_Debug, _vptr_, 0);
-OFFSET_ASSERT(btl_Debug, m_spData, 8);
-OFFSET_ASSERT(btl_Debug, m_spControlWidget, 40);
 
 #ifdef __cplusplus
 namespace btl { namespace action { 
-struct Participate_fields
+/// Size 0x7A98.
+class Participate : public btl::Action
 {
-    btl_Action_fields base;
-    gfw_FiberProcedure base_228;
-    u8 Sequence[16];
-    datSkillConfiguration_tag m_EmploySkillConfig;
-    datSkillMultipleConfiguration_tag m_TargetSkillConfig;
-    s64 m_spEffect;
-    btlActionParticipateEntryNode_tag *m_pEntryNode;
-    btlParticipateStep_tag *m_pStep;
-    s64 m_pEffect;
-    s64 m_spSubEffect;
-    btlActionParticipateSlotNode_tag *m_pSlotNode;
-    btlActionParticipateListAnchor_tag *m_pListAnchor;
-    s64 m_pAttachEffect;
-    s64 m_pAttachLink;
-    btlParticipateActor_tag *m_pActor;
-    btlParticipateHandle_tag *m_pHandle;
-    s64 m_pAttachEffectSub;
-    s64 m_pEventLink;
-    btlParticipateEvent_tag *m_pEvent;
-    btlParticipateCursor_tag *m_pCursor;
-    s64 m_pPlayEffect;
-    s64 m_pCueLink;
-    btlActionEffectRefStart_tag *m_pRefStart;
-    btlActionEffectRefStartList_tag *m_pRefStartList;
-    s64 m_pFadeEffect;
-    s64 m_pFadeLink;
-    btlActionEffectRefEnd_tag *m_pRefEnd;
-    btlActionEffectRefEndList_tag *m_pRefEndList;
-    s64 m_pAnimEffect;
-    s64 m_pAnimLink;
-    btlActionEffectPointer_tag *m_pPointer;
-    btlActionEffectLink_tag *m_pLink;
-    s64 m_pEndEffect;
-    u8 m_unk7948[8];
-    u8 m_spCurrentBED[32];
-    gfw_PointerList m_BEDList;
-    f32 m_BEDLoadStartTime;
-    u8 m_unk7994[4];
-    gfw_PointerList m_ObjectList;
-    s64 m_Flags;
-    s64 m_pTask;
-    u8 m_unk79c8[72];
-    s64 m_pVtblRef;
-    btlParticipateSlot7A18_tag *m_pSlot;
-    btlParticipateMark_tag *m_pMark;
-    s64 m_pSubHolder;
-    s64 m_Modifier;
-    u8 m_pModifierState[8];
-    s64 m_pNodeListVtbl;
-    s64 m_pListNext;
-    s64 m_pListPrev;
-    u8 m_unk7a58[8];
-    s64 m_pBossListVtbl;
-    s64 m_pRateList;
-    s64 m_Count;
-    s32 m_State;
-    u8 m_unk7a7c[4];
-    s64 m_Result;
-    s64 m_Scale;
-    s32 m_unk7a90;
-    u8 m_unk7a94[4];
-};
-} }
-#else
-struct btl_action_Participate_fields
-{
-    btl_Action_fields base;
-    gfw_FiberProcedure base_228;
-    u8 Sequence[16];
-    datSkillConfiguration_tag m_EmploySkillConfig;
-    datSkillMultipleConfiguration_tag m_TargetSkillConfig;
-    s64 m_spEffect;
-    btlActionParticipateEntryNode_tag *m_pEntryNode;
-    btlParticipateStep_tag *m_pStep;
-    s64 m_pEffect;
-    s64 m_spSubEffect;
-    btlActionParticipateSlotNode_tag *m_pSlotNode;
-    btlActionParticipateListAnchor_tag *m_pListAnchor;
-    s64 m_pAttachEffect;
-    s64 m_pAttachLink;
-    btlParticipateActor_tag *m_pActor;
-    btlParticipateHandle_tag *m_pHandle;
-    s64 m_pAttachEffectSub;
-    s64 m_pEventLink;
-    btlParticipateEvent_tag *m_pEvent;
-    btlParticipateCursor_tag *m_pCursor;
-    s64 m_pPlayEffect;
-    s64 m_pCueLink;
-    btlActionEffectRefStart_tag *m_pRefStart;
-    btlActionEffectRefStartList_tag *m_pRefStartList;
-    s64 m_pFadeEffect;
-    s64 m_pFadeLink;
-    btlActionEffectRefEnd_tag *m_pRefEnd;
-    btlActionEffectRefEndList_tag *m_pRefEndList;
-    s64 m_pAnimEffect;
-    s64 m_pAnimLink;
-    btlActionEffectPointer_tag *m_pPointer;
-    btlActionEffectLink_tag *m_pLink;
-    s64 m_pEndEffect;
-    u8 m_unk7948[8];
-    u8 m_spCurrentBED[32];
-    gfw_PointerList m_BEDList;
-    f32 m_BEDLoadStartTime;
-    u8 m_unk7994[4];
-    gfw_PointerList m_ObjectList;
-    s64 m_Flags;
-    s64 m_pTask;
-    u8 m_unk79c8[72];
-    s64 m_pVtblRef;
-    btlParticipateSlot7A18_tag *m_pSlot;
-    btlParticipateMark_tag *m_pMark;
-    s64 m_pSubHolder;
-    s64 m_Modifier;
-    u8 m_pModifierState[8];
-    s64 m_pNodeListVtbl;
-    s64 m_pListNext;
-    s64 m_pListPrev;
-    u8 m_unk7a58[8];
-    s64 m_pBossListVtbl;
-    s64 m_pRateList;
-    s64 m_Count;
-    s32 m_State;
-    u8 m_unk7a7c[4];
-    s64 m_Result;
-    s64 m_Scale;
-    s32 m_unk7a90;
-    u8 m_unk7a94[4];
-};
-#endif
-SIZE_ASSERT(btl_action_Participate_fields, 31376);
-OFFSET_ASSERT(btl_action_Participate_fields, base, 0);
-OFFSET_ASSERT(btl_action_Participate_fields, base_228, 544);
-OFFSET_ASSERT(btl_action_Participate_fields, Sequence, 552);
-OFFSET_ASSERT(btl_action_Participate_fields, m_EmploySkillConfig, 568);
-OFFSET_ASSERT(btl_action_Participate_fields, m_TargetSkillConfig, 2008);
-OFFSET_ASSERT(btl_action_Participate_fields, m_spEffect, 30816);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pEntryNode, 30824);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pStep, 30832);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pEffect, 30840);
-OFFSET_ASSERT(btl_action_Participate_fields, m_spSubEffect, 30848);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pSlotNode, 30856);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pListAnchor, 30864);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pAttachEffect, 30872);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pAttachLink, 30880);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pActor, 30888);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pHandle, 30896);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pAttachEffectSub, 30904);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pEventLink, 30912);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pEvent, 30920);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pCursor, 30928);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pPlayEffect, 30936);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pCueLink, 30944);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pRefStart, 30952);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pRefStartList, 30960);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pFadeEffect, 30968);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pFadeLink, 30976);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pRefEnd, 30984);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pRefEndList, 30992);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pAnimEffect, 31000);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pAnimLink, 31008);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pPointer, 31016);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pLink, 31024);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pEndEffect, 31032);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7948, 31040);
-OFFSET_ASSERT(btl_action_Participate_fields, m_spCurrentBED, 31048);
-OFFSET_ASSERT(btl_action_Participate_fields, m_BEDList, 31080);
-OFFSET_ASSERT(btl_action_Participate_fields, m_BEDLoadStartTime, 31112);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7994, 31116);
-OFFSET_ASSERT(btl_action_Participate_fields, m_ObjectList, 31120);
-OFFSET_ASSERT(btl_action_Participate_fields, m_Flags, 31152);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pTask, 31160);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk79c8, 31168);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pVtblRef, 31240);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pSlot, 31248);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pMark, 31256);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pSubHolder, 31264);
-OFFSET_ASSERT(btl_action_Participate_fields, m_Modifier, 31272);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pModifierState, 31280);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pNodeListVtbl, 31288);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pListNext, 31296);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pListPrev, 31304);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7a58, 31312);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pBossListVtbl, 31320);
-OFFSET_ASSERT(btl_action_Participate_fields, m_pRateList, 31328);
-OFFSET_ASSERT(btl_action_Participate_fields, m_Count, 31336);
-OFFSET_ASSERT(btl_action_Participate_fields, m_State, 31344);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7a7c, 31348);
-OFFSET_ASSERT(btl_action_Participate_fields, m_Result, 31352);
-OFFSET_ASSERT(btl_action_Participate_fields, m_Scale, 31360);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7a90, 31368);
-OFFSET_ASSERT(btl_action_Participate_fields, m_unk7a94, 31372);
+public:
+    gfw::FiberProcedure base_228; ///< 0x228
+    u8 Sequence[16]; ///< 0x230
+    datSkillConfiguration m_EmploySkillConfig; ///< 0x240
+    datSkillMultipleConfiguration m_TargetSkillConfig; ///< 0x7E0
+    s64 m_spEffect; ///< 0x7868
+    btlActionParticipateEntryNode *m_pEntryNode; ///< 0x7870
+    btlParticipateStep *m_pStep; ///< 0x7878
+    s64 m_pEffect; ///< 0x7880
+    s64 m_spSubEffect; ///< 0x7888
+    btlActionParticipateSlotNode *m_pSlotNode; ///< 0x7890
+    btlActionParticipateListAnchor *m_pListAnchor; ///< 0x7898
+    s64 m_pAttachEffect; ///< 0x78A0
+    s64 m_pAttachLink; ///< 0x78A8
+    btlParticipateActor *m_pActor; ///< 0x78B0
+    btlParticipateHandle *m_pHandle; ///< 0x78B8
+    s64 m_pAttachEffectSub; ///< 0x78C0
+    s64 m_pEventLink; ///< 0x78C8
+    btlParticipateEvent *m_pEvent; ///< 0x78D0
+    btlParticipateCursor *m_pCursor; ///< 0x78D8
+    s64 m_pPlayEffect; ///< 0x78E0
+    s64 m_pCueLink; ///< 0x78E8
+    btlActionEffectRefStart *m_pRefStart; ///< 0x78F0
+    btlActionEffectRefStartList *m_pRefStartList; ///< 0x78F8
+    s64 m_pFadeEffect; ///< 0x7900
+    s64 m_pFadeLink; ///< 0x7908
+    btlActionEffectRefEnd *m_pRefEnd; ///< 0x7910
+    btlActionEffectRefEndList *m_pRefEndList; ///< 0x7918
+    s64 m_pAnimEffect; ///< 0x7920
+    s64 m_pAnimLink; ///< 0x7928
+    btlActionEffectPointer *m_pPointer; ///< 0x7930
+    btlActionEffectLink *m_pLink; ///< 0x7938
+    s64 m_pEndEffect; ///< 0x7940
+    s32 m_ActionState; ///< 0x7948
+    u8 m_unk794c[4]; ///< 0x794C
+    u8 m_spCurrentBED[32]; ///< 0x7950
+    gfw::PointerList<>m_BEDList; ///< 0x7970
+    f32 m_BEDLoadStartTime; ///< 0x7990
+    u8 m_unk7994[4]; ///< 0x7994
+    gfw::PointerList<>m_ObjectList; ///< 0x7998
+    s64 m_Flags; ///< 0x79B8
+    s64 m_pTask; ///< 0x79C0
+    s16 m_Status; ///< 0x79C8
+    u8 m_unk79ca[70]; ///< 0x79CA
+    s64 m_pVtblRef; ///< 0x7A10
+    btlParticipateSlot7A18 *m_pSlot; ///< 0x7A18
+    btlParticipateMark *m_pMark; ///< 0x7A20
+    s64 m_pSubHolder; ///< 0x7A28
+    s64 m_Modifier; ///< 0x7A30
+    u8 m_pModifierState[8]; ///< 0x7A38
+    s64 m_pNodeListVtbl; ///< 0x7A40
+    s64 m_pListNext; ///< 0x7A48
+    s64 m_pListPrev; ///< 0x7A50
+    s32 m_Num; ///< 0x7A58
+    u8 m_unk7a5c[4]; ///< 0x7A5C
+    s64 m_pBossListVtbl; ///< 0x7A60
+    s64 m_pRateList; ///< 0x7A68
+    s64 m_Count; ///< 0x7A70
+    s32 m_State; ///< 0x7A78
+    u8 m_unk7a7c[4]; ///< 0x7A7C
+    s64 m_Result; ///< 0x7A80
+    s64 m_Scale; ///< 0x7A88
+    s32 m_unk7a90; ///< 0x7A90
+    u8 m_unk7a94[4]; ///< 0x7A94
 
-#ifdef __cplusplus
-namespace btl { namespace action { 
-struct Participate
-{
-    btl_action_Participate_fields fields;
     virtual ~Participate();
-    virtual char IsIdle() const;
-    virtual char IsStandby() const;
-    virtual char IsCommandSelecting() const;
-    virtual char IsPlayingBED() const;
-    virtual s64 GetEmployEfficacy();
-    virtual s64 GetTargetEfficacy();
+    virtual char IsIdle() const = 0;
+    virtual char IsStandby() const = 0;
+    virtual char IsCommandSelecting() const = 0;
+    virtual char IsPlayingBED() const = 0;
+    virtual s64 GetEmployEfficacy() = 0;
+    virtual s64 GetTargetEfficacy() = 0;
     virtual s64 IsKnockedOut();
     virtual bool HasStatusFlags();
     virtual s64 IsStatusFlagSet();
-    virtual s64 NextTurn(btl_Package*a0);
-    virtual void ExecuteCommand(btlActionBattleContext_tag*a0);
-    virtual s64 ClearRequests();
-    virtual void SelectSkill(btlActionSkillSelectArg_tag*a0);
-    virtual s64 CheckDown(btlActionBattleStatus_tag*a0);
-    virtual s64 UpdateChainTotal();
-    virtual s64 CheckPlayerFlag();
-    virtual u64 *SetPlayerFlag();
-    virtual s64 GetModifiedAmount();
-    virtual s64 GetAmount();
-    virtual s64 GetBaseAmount();
-    virtual f32 GetModifierRate();
-    virtual s64 AddChainEntry(btlActionBattleStatus_tag*a0, int a1);
-    virtual s64 HasChainEntry(btlActionBattleContext_tag*context, long value);
-    virtual s64 ResetModifier();
-    virtual s64 ClearModifier();
-    virtual bool IsTimeUp(float a0);
-    virtual datUnit_tag **Prepare(btl_Package*a0);
-    virtual s64 AttachSourceEffect(btl_Package*a0);
-    virtual u8 *FadeOutEffect(float a0);
-    virtual u32 *AttachTargetEffect(btl_Package*a0);
-    virtual s64 ResetAttachEffect(btl_Package*a0);
-    virtual void FadeInAttachEffect(float time);
-    virtual void FadeOutAttachEffect(float time);
-    virtual void SetRealTime(char a0);
-    virtual s64 SetVoiceVolume(float a0);
-    virtual s64 SetVoicePitch(float a0);
-    virtual long double GetUnitSize();
-    virtual long double GetUnitBodySize();
-    virtual s64 CalcAttackResult(unsigned short*a0, btl_Package*a1);
-    virtual s64 ExecuteFiber(bool a0, long a1, long a2, long a3);
-    virtual s32 FiberEntry(void*a0);
+    virtual s64 NextTurn(btl::Package *a0) = 0;
+    virtual void ExecuteCommand(btlActionBattleContext *a0) = 0;
+    virtual s64 ClearRequests() = 0;
+    virtual void SelectSkill(btlActionSkillSelectArg *a0) = 0;
+    virtual s64 CheckDown(btlActionBattleStatus *a0) = 0;
+    virtual s64 UpdateChainTotal() = 0;
+    virtual s64 CheckPlayerFlag() = 0;
+    virtual u64 *SetPlayerFlag() = 0;
+    virtual s64 GetModifiedAmount() = 0;
+    virtual s64 GetAmount() = 0;
+    virtual s64 GetBaseAmount() = 0;
+    virtual f32 GetModifierRate() = 0;
+    virtual s64 AddChainEntry(btlActionBattleStatus *a0, int a1) = 0;
+    virtual s64 HasChainEntry(btlActionBattleContext *context, long value) = 0;
+    virtual s64 ResetModifier() = 0;
+    virtual s64 ClearModifier() = 0;
+    virtual bool IsTimeUp(float a0) = 0;
+    virtual datUnit **Prepare(btl::Package *a0) = 0;
+    virtual s64 AttachSourceEffect(btl::Package *a0) = 0;
+    virtual u8 *FadeOutEffect(float a0) = 0;
+    virtual u32 *AttachTargetEffect(btl::Package *a0) = 0;
+    virtual s64 ResetAttachEffect(btl::Package *a0) = 0;
+    virtual void FadeInAttachEffect(float time) = 0;
+    virtual void FadeOutAttachEffect(float time) = 0;
+    virtual void SetRealTime(char a0) = 0;
+    virtual s64 SetVoiceVolume(float a0) = 0;
+    virtual s64 SetVoicePitch(float a0) = 0;
+    virtual long double GetUnitSize() = 0;
+    virtual long double GetUnitBodySize() = 0;
+    virtual s64 CalcAttackResult(unsigned short *a0, btl::Package *a1) = 0;
+    virtual s64 ExecuteFiber(bool a0, long a1, long a2, long a3) = 0;
+    virtual s32 FiberEntry(void *a0);
     s64 GetUnitId();
-    s64 Standby(btl_Package*a0);
-    s64 EndTurn(btl_Package*a0);
+    s64 Standby(btl::Package *a0);
+    s64 EndTurn(btl::Package *a0);
     char IsExpireSupport();
-    void UpdatePersonalAnimation(btl_Package*pkg, gfw::SmartPointer<btl_Unit> a1, gfw::SmartPointer<btl_Animation> a2);
-    s64 Exit(btl_Package*a0);
-    s64 GeneralAttack(btl_Package*a0);
-    s64 Talk(btl_Package*a0);
-    s64 SelectCommand(btl_Package*a0);
-    s64 ExpireSupport(btl_Package*a0);
-    s64 RecoveryBadStatus(btl_Package*a0);
-    s64 Start(btl_Package*a0);
-    s64 UseItem(btl_Package*a0);
-    s64 Escape(btl_Package*a0);
-    s64 SwitchPersona(btl_Package*a0);
-    s64 Analyze(btl_Package*a0);
-    s64 Surrender(btl_Package*a0);
-    s64 TakeOver(btl_Package*a0);
-    void Change(btl_Package*a0);
-    s64 Reinforcement(btl_Package*a0);
-    s64 SelectAttackTarget(long*a0, btlActionBattleContext_tag*a1, gfw_SmartPointer*a2);
-    s64 AI(btl_Package*a0);
-    s64 AISelectAction(btl_Package*a0);
-    s64 AttackSkill(btl_Package*a0);
-    s64 ConcertedPursuit(btl_Package*a0);
-    s64 ConcertedPursuitGun(btl_Package*a0);
-    s64 ConcertedBadStatus(btl_Package*a0);
-    s64 ChantSkillBegin(btl_Package*a0);
-    s64 ChantSkillEnd(btl_Package*a0);
-    s64 PrepareSkill(btl_Package*a0);
+    void UpdatePersonalAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Unit> a1, gfw::SmartPointer<btl::Animation> a2);
+    s64 Exit(btl::Package *a0);
+    s64 GeneralAttack(btl::Package *a0);
+    s64 Talk(btl::Package *a0);
+    s64 SelectCommand(btl::Package *a0);
+    s64 ExpireSupport(btl::Package *a0);
+    s64 RecoveryBadStatus(btl::Package *a0);
+    s64 Start(btl::Package *a0);
+    s64 UseItem(btl::Package *a0);
+    s64 Escape(btl::Package *a0);
+    s64 SwitchPersona(btl::Package *a0);
+    s64 Analyze(btl::Package *a0);
+    s64 Surrender(btl::Package *a0);
+    s64 TakeOver(btl::Package *a0);
+    void Change(btl::Package *a0);
+    s64 Reinforcement(btl::Package *a0);
+    s64 SelectAttackTarget(long *a0, btlActionBattleContext *a1, gfw::SmartPointer<> *a2);
+    s64 AI(btl::Package *a0);
+    s64 AISelectAction(btl::Package *a0);
+    s64 AttackSkill(btl::Package *a0);
+    s64 ConcertedPursuit(btl::Package *a0);
+    s64 ConcertedPursuitGun(btl::Package *a0);
+    s64 ConcertedBadStatus(btl::Package *a0);
+    s64 ChantSkillBegin(btl::Package *a0);
+    s64 ChantSkillEnd(btl::Package *a0);
+    s64 PrepareSkill(btl::Package *a0);
     s64 CheckSkillCost(unsigned int a0);
     s64 CheckSkillAttribute(unsigned int a0);
-    s64 CalcSkill(unsigned short a0, long a1, btlActionCalcSkillContext_tag*a2, long a3, unsigned short a4, unsigned short a5, unsigned short a6, unsigned int a7, unsigned char a8);
+    s64 CalcSkill(unsigned short a0, long a1, btlActionCalcSkillContext *a2, long a3, unsigned short a4, unsigned short a5, unsigned short a6, unsigned int a7, unsigned char a8);
     s64 UpdatePersonaFade(float a0, float a1, long a2, char a3);
     bool IsSpecialEnemy();
 };
 } }
-#else
-struct btl_action_Participate
-{
-    btl_action_Participate_vtbl *__vftable;
-    btl_action_Participate_fields fields;
-};
+SIZE_ASSERT(btl::action::Participate, 31384);
+OFFSET_ASSERT(btl::action::Participate, base_228, 552);
+OFFSET_ASSERT(btl::action::Participate, Sequence, 560);
+OFFSET_ASSERT(btl::action::Participate, m_EmploySkillConfig, 576);
+OFFSET_ASSERT(btl::action::Participate, m_TargetSkillConfig, 2016);
+OFFSET_ASSERT(btl::action::Participate, m_spEffect, 30824);
+OFFSET_ASSERT(btl::action::Participate, m_pEntryNode, 30832);
+OFFSET_ASSERT(btl::action::Participate, m_pStep, 30840);
+OFFSET_ASSERT(btl::action::Participate, m_pEffect, 30848);
+OFFSET_ASSERT(btl::action::Participate, m_spSubEffect, 30856);
+OFFSET_ASSERT(btl::action::Participate, m_pSlotNode, 30864);
+OFFSET_ASSERT(btl::action::Participate, m_pListAnchor, 30872);
+OFFSET_ASSERT(btl::action::Participate, m_pAttachEffect, 30880);
+OFFSET_ASSERT(btl::action::Participate, m_pAttachLink, 30888);
+OFFSET_ASSERT(btl::action::Participate, m_pActor, 30896);
+OFFSET_ASSERT(btl::action::Participate, m_pHandle, 30904);
+OFFSET_ASSERT(btl::action::Participate, m_pAttachEffectSub, 30912);
+OFFSET_ASSERT(btl::action::Participate, m_pEventLink, 30920);
+OFFSET_ASSERT(btl::action::Participate, m_pEvent, 30928);
+OFFSET_ASSERT(btl::action::Participate, m_pCursor, 30936);
+OFFSET_ASSERT(btl::action::Participate, m_pPlayEffect, 30944);
+OFFSET_ASSERT(btl::action::Participate, m_pCueLink, 30952);
+OFFSET_ASSERT(btl::action::Participate, m_pRefStart, 30960);
+OFFSET_ASSERT(btl::action::Participate, m_pRefStartList, 30968);
+OFFSET_ASSERT(btl::action::Participate, m_pFadeEffect, 30976);
+OFFSET_ASSERT(btl::action::Participate, m_pFadeLink, 30984);
+OFFSET_ASSERT(btl::action::Participate, m_pRefEnd, 30992);
+OFFSET_ASSERT(btl::action::Participate, m_pRefEndList, 31000);
+OFFSET_ASSERT(btl::action::Participate, m_pAnimEffect, 31008);
+OFFSET_ASSERT(btl::action::Participate, m_pAnimLink, 31016);
+OFFSET_ASSERT(btl::action::Participate, m_pPointer, 31024);
+OFFSET_ASSERT(btl::action::Participate, m_pLink, 31032);
+OFFSET_ASSERT(btl::action::Participate, m_pEndEffect, 31040);
+OFFSET_ASSERT(btl::action::Participate, m_ActionState, 31048);
+OFFSET_ASSERT(btl::action::Participate, m_unk794c, 31052);
+OFFSET_ASSERT(btl::action::Participate, m_spCurrentBED, 31056);
+OFFSET_ASSERT(btl::action::Participate, m_BEDList, 31088);
+OFFSET_ASSERT(btl::action::Participate, m_BEDLoadStartTime, 31120);
+OFFSET_ASSERT(btl::action::Participate, m_unk7994, 31124);
+OFFSET_ASSERT(btl::action::Participate, m_ObjectList, 31128);
+OFFSET_ASSERT(btl::action::Participate, m_Flags, 31160);
+OFFSET_ASSERT(btl::action::Participate, m_pTask, 31168);
+OFFSET_ASSERT(btl::action::Participate, m_Status, 31176);
+OFFSET_ASSERT(btl::action::Participate, m_unk79ca, 31178);
+OFFSET_ASSERT(btl::action::Participate, m_pVtblRef, 31248);
+OFFSET_ASSERT(btl::action::Participate, m_pSlot, 31256);
+OFFSET_ASSERT(btl::action::Participate, m_pMark, 31264);
+OFFSET_ASSERT(btl::action::Participate, m_pSubHolder, 31272);
+OFFSET_ASSERT(btl::action::Participate, m_Modifier, 31280);
+OFFSET_ASSERT(btl::action::Participate, m_pModifierState, 31288);
+OFFSET_ASSERT(btl::action::Participate, m_pNodeListVtbl, 31296);
+OFFSET_ASSERT(btl::action::Participate, m_pListNext, 31304);
+OFFSET_ASSERT(btl::action::Participate, m_pListPrev, 31312);
+OFFSET_ASSERT(btl::action::Participate, m_Num, 31320);
+OFFSET_ASSERT(btl::action::Participate, m_unk7a5c, 31324);
+OFFSET_ASSERT(btl::action::Participate, m_pBossListVtbl, 31328);
+OFFSET_ASSERT(btl::action::Participate, m_pRateList, 31336);
+OFFSET_ASSERT(btl::action::Participate, m_Count, 31344);
+OFFSET_ASSERT(btl::action::Participate, m_State, 31352);
+OFFSET_ASSERT(btl::action::Participate, m_unk7a7c, 31356);
+OFFSET_ASSERT(btl::action::Participate, m_Result, 31360);
+OFFSET_ASSERT(btl::action::Participate, m_Scale, 31368);
+OFFSET_ASSERT(btl::action::Participate, m_unk7a90, 31376);
+OFFSET_ASSERT(btl::action::Participate, m_unk7a94, 31380);
 #endif
-SIZE_ASSERT(btl_action_Participate, 31384);
-OFFSET_ASSERT(btl_action_Participate, fields, 8);
+
+/// Size 0x38.
+typedef struct btlActionActorLinks_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNode; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pHead; ///< 0x28
+    s64 pTail; ///< 0x30
+} btlActionActorLinks;
+SIZE_ASSERT(btlActionActorLinks, 56);
+OFFSET_ASSERT(btlActionActorLinks, unk0, 0);
+OFFSET_ASSERT(btlActionActorLinks, pNode, 8);
+OFFSET_ASSERT(btlActionActorLinks, unk10, 16);
+OFFSET_ASSERT(btlActionActorLinks, pHead, 40);
+OFFSET_ASSERT(btlActionActorLinks, pTail, 48);
 
 #ifdef __cplusplus
-namespace btl { namespace action { 
-struct Participate_vtbl
+/// Size 0x15C18.
+class btlActionAffinityData_tag
 {
-    s64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*Action_IsReady)(void);
-    bool(*IsReady)(void);
-    char(*IsRunning)(void);
-    char(*IsIdle)(void);
-    char(*IsStandby)(void);
-    char(*IsCommandSelecting)(void);
-    char(*IsPlayingBED)(void);
-    s64(*GetEmployEfficacy)(void);
-    s64(*GetTargetEfficacy)(void);
-    char(*IsPossibleCameraTarget)(char);
-    char(*IsPossibleAITarget)(void);
-    char(*IsPossibleControlGroupTarget)(void);
-    char(*IsPossibleCylinderTarget)(char);
-    s64(*IsKnockedOut)(void);
-    char(*IsPossibleAction)(void);
-    bool(*HasStatusFlags)(void);
-    s64(*IsStatusFlagSet)(void);
-    s64(*NextTurn)(btl_Package *);
-    void(*ExecuteCommand)(s64);
-    s64(*ClearRequests)(void);
-    void(*SelectSkill)(btlActionSkillSelectWork_tag *);
-    s64(*CheckDown)(btlActionBattleStatus_tag *);
-    s64(*UpdateChainTotal)(void);
-    s64(*CheckPlayerFlag)(void);
-    u64 *(*SetPlayerFlag)(void);
-    s64(*GetModifiedAmount)(void);
-    s64(*GetAmount)(void);
-    s64(*GetBaseAmount)(void);
-    f32(*GetModifierRate)(void);
-    s64(*AddChainEntry)(btlActionBattleStatus_tag *, s32);
-    s64(*HasChainEntry)(btlActionWork_tag *, s64);
-    s64(*ResetModifier)(void);
-    s64(*ClearModifier)(void);
-    bool(*IsTimeUp)(f32);
-    void *ActionCommandviewMain;
-    datUnit_tag **(*Prepare)(u64 *);
-    s64(*AttachSourceEffect)(btl_Package *);
-    u8 *(*FadeOutEffect)(f32);
-    u32 *(*AttachTargetEffect)(btl_Package *);
-    s64(*ResetAttachEffect)(btl_Package *);
-    void(*FadeInAttachEffect)(f32);
-    void(*FadeOutAttachEffect)(f32);
-    void(*SetRealTime)(char);
-    s64(*SetVoiceVolume)(f32);
-    s64(*SetVoicePitch)(f32);
-    long double(*GetUnitSize)(void);
-    long double(*GetUnitBodySize)(void);
-    s64(*CalcAttackResult)(u16 *, btl_Package *);
-    s64(*ExecuteFiber)(char, s64, s64, s64);
-    s32(*FiberEntry)(void *);
+public:
+    u8 unk8[89100]; ///< 0x8
+    s32 num; ///< 0x15C14
+
+    virtual ~btlActionAffinityData_tag();
 };
-} }
-#else
-struct btl_action_Participate_vtbl
-{
-    s64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*Action_IsReady)(void);
-    bool(*IsReady)(void);
-    char(*IsRunning)(void);
-    char(*IsIdle)(void);
-    char(*IsStandby)(void);
-    char(*IsCommandSelecting)(void);
-    char(*IsPlayingBED)(void);
-    s64(*GetEmployEfficacy)(void);
-    s64(*GetTargetEfficacy)(void);
-    char(*IsPossibleCameraTarget)(char);
-    char(*IsPossibleAITarget)(void);
-    char(*IsPossibleControlGroupTarget)(void);
-    char(*IsPossibleCylinderTarget)(char);
-    s64(*IsKnockedOut)(void);
-    char(*IsPossibleAction)(void);
-    bool(*HasStatusFlags)(void);
-    s64(*IsStatusFlagSet)(void);
-    s64(*NextTurn)(btl_Package *);
-    void(*ExecuteCommand)(s64);
-    s64(*ClearRequests)(void);
-    void(*SelectSkill)(btlActionSkillSelectWork_tag *);
-    s64(*CheckDown)(btlActionBattleStatus_tag *);
-    s64(*UpdateChainTotal)(void);
-    s64(*CheckPlayerFlag)(void);
-    u64 *(*SetPlayerFlag)(void);
-    s64(*GetModifiedAmount)(void);
-    s64(*GetAmount)(void);
-    s64(*GetBaseAmount)(void);
-    f32(*GetModifierRate)(void);
-    s64(*AddChainEntry)(btlActionBattleStatus_tag *, s32);
-    s64(*HasChainEntry)(btlActionWork_tag *, s64);
-    s64(*ResetModifier)(void);
-    s64(*ClearModifier)(void);
-    bool(*IsTimeUp)(f32);
-    void *ActionCommandviewMain;
-    datUnit_tag **(*Prepare)(u64 *);
-    s64(*AttachSourceEffect)(btl_Package *);
-    u8 *(*FadeOutEffect)(f32);
-    u32 *(*AttachTargetEffect)(btl_Package *);
-    s64(*ResetAttachEffect)(btl_Package *);
-    void(*FadeInAttachEffect)(f32);
-    void(*FadeOutAttachEffect)(f32);
-    void(*SetRealTime)(char);
-    s64(*SetVoiceVolume)(f32);
-    s64(*SetVoicePitch)(f32);
-    long double(*GetUnitSize)(void);
-    long double(*GetUnitBodySize)(void);
-    s64(*CalcAttackResult)(u16 *, btl_Package *);
-    s64(*ExecuteFiber)(char, s64, s64, s64);
-    s32(*FiberEntry)(void *);
-};
+SIZE_ASSERT(btlActionAffinityData, 89112);
+OFFSET_ASSERT(btlActionAffinityData, unk8, 8);
+OFFSET_ASSERT(btlActionAffinityData, num, 89108);
 #endif
-SIZE_ASSERT(btl_action_Participate_vtbl, 416);
-OFFSET_ASSERT(btl_action_Participate_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_action_Participate_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_action_Participate_vtbl, Action_IsReady, 16);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsReady, 24);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsRunning, 32);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsIdle, 40);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsStandby, 48);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsCommandSelecting, 56);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPlayingBED, 64);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetEmployEfficacy, 72);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetTargetEfficacy, 80);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPossibleCameraTarget, 88);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPossibleAITarget, 96);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPossibleControlGroupTarget, 104);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPossibleCylinderTarget, 112);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsKnockedOut, 120);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsPossibleAction, 128);
-OFFSET_ASSERT(btl_action_Participate_vtbl, HasStatusFlags, 136);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsStatusFlagSet, 144);
-OFFSET_ASSERT(btl_action_Participate_vtbl, NextTurn, 152);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ExecuteCommand, 160);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ClearRequests, 168);
-OFFSET_ASSERT(btl_action_Participate_vtbl, SelectSkill, 176);
-OFFSET_ASSERT(btl_action_Participate_vtbl, CheckDown, 184);
-OFFSET_ASSERT(btl_action_Participate_vtbl, UpdateChainTotal, 192);
-OFFSET_ASSERT(btl_action_Participate_vtbl, CheckPlayerFlag, 200);
-OFFSET_ASSERT(btl_action_Participate_vtbl, SetPlayerFlag, 208);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetModifiedAmount, 216);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetAmount, 224);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetBaseAmount, 232);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetModifierRate, 240);
-OFFSET_ASSERT(btl_action_Participate_vtbl, AddChainEntry, 248);
-OFFSET_ASSERT(btl_action_Participate_vtbl, HasChainEntry, 256);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ResetModifier, 264);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ClearModifier, 272);
-OFFSET_ASSERT(btl_action_Participate_vtbl, IsTimeUp, 280);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ActionCommandviewMain, 288);
-OFFSET_ASSERT(btl_action_Participate_vtbl, Prepare, 296);
-OFFSET_ASSERT(btl_action_Participate_vtbl, AttachSourceEffect, 304);
-OFFSET_ASSERT(btl_action_Participate_vtbl, FadeOutEffect, 312);
-OFFSET_ASSERT(btl_action_Participate_vtbl, AttachTargetEffect, 320);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ResetAttachEffect, 328);
-OFFSET_ASSERT(btl_action_Participate_vtbl, FadeInAttachEffect, 336);
-OFFSET_ASSERT(btl_action_Participate_vtbl, FadeOutAttachEffect, 344);
-OFFSET_ASSERT(btl_action_Participate_vtbl, SetRealTime, 352);
-OFFSET_ASSERT(btl_action_Participate_vtbl, SetVoiceVolume, 360);
-OFFSET_ASSERT(btl_action_Participate_vtbl, SetVoicePitch, 368);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetUnitSize, 376);
-OFFSET_ASSERT(btl_action_Participate_vtbl, GetUnitBodySize, 384);
-OFFSET_ASSERT(btl_action_Participate_vtbl, CalcAttackResult, 392);
-OFFSET_ASSERT(btl_action_Participate_vtbl, ExecuteFiber, 400);
-OFFSET_ASSERT(btl_action_Participate_vtbl, FiberEntry, 408);
 
-struct btlActionActorLinks_tag
+/// Size 0xCF8.
+typedef struct btlActionBattleContext_tag
 {
-    u8 unk0[40];
-    s64 pHead;
-    s64 pTail;
-};
-SIZE_ASSERT(btlActionActorLinks_tag, 56);
-OFFSET_ASSERT(btlActionActorLinks_tag, unk0, 0);
-OFFSET_ASSERT(btlActionActorLinks_tag, pHead, 40);
-OFFSET_ASSERT(btlActionActorLinks_tag, pTail, 48);
+    u8 unk0[272]; ///< 0x0
+    s64 pUnitLink; ///< 0x110
+    u8 unk118[312]; ///< 0x118
+    s64 pUnitLinkSub; ///< 0x250
+    u8 unk258[28]; ///< 0x258
+    s32 phase; ///< 0x274
+    u8 unk278[4]; ///< 0x278
+    s32 encountId; ///< 0x27C
+    u8 unk280[176]; ///< 0x280
+    btlActionTargetNode *pTargetNode; ///< 0x330
+    s64 pTarget; ///< 0x338
+    u8 unk340[920]; ///< 0x340
+    s32 remainNum; ///< 0x6D8
+    u8 resetFlag; ///< 0x6DC
+    u8 unk6dd[1115]; ///< 0x6DD
+    s16 targetKeyLo; ///< 0xB38
+    s16 targetKeyHi; ///< 0xB3A
+    u8 unkb3c[4]; ///< 0xB3C
+    s32 pendingNum; ///< 0xB40
+    u8 unkb44[428]; ///< 0xB44
+    s32 state; ///< 0xCF0
+    u8 pad_cf4[4]; ///< 0xCF4
+} btlActionBattleContext;
+SIZE_ASSERT(btlActionBattleContext, 3320);
+OFFSET_ASSERT(btlActionBattleContext, unk0, 0);
+OFFSET_ASSERT(btlActionBattleContext, pUnitLink, 272);
+OFFSET_ASSERT(btlActionBattleContext, unk118, 280);
+OFFSET_ASSERT(btlActionBattleContext, pUnitLinkSub, 592);
+OFFSET_ASSERT(btlActionBattleContext, unk258, 600);
+OFFSET_ASSERT(btlActionBattleContext, phase, 628);
+OFFSET_ASSERT(btlActionBattleContext, unk278, 632);
+OFFSET_ASSERT(btlActionBattleContext, encountId, 636);
+OFFSET_ASSERT(btlActionBattleContext, unk280, 640);
+OFFSET_ASSERT(btlActionBattleContext, pTargetNode, 816);
+OFFSET_ASSERT(btlActionBattleContext, pTarget, 824);
+OFFSET_ASSERT(btlActionBattleContext, unk340, 832);
+OFFSET_ASSERT(btlActionBattleContext, remainNum, 1752);
+OFFSET_ASSERT(btlActionBattleContext, resetFlag, 1756);
+OFFSET_ASSERT(btlActionBattleContext, unk6dd, 1757);
+OFFSET_ASSERT(btlActionBattleContext, targetKeyLo, 2872);
+OFFSET_ASSERT(btlActionBattleContext, targetKeyHi, 2874);
+OFFSET_ASSERT(btlActionBattleContext, unkb3c, 2876);
+OFFSET_ASSERT(btlActionBattleContext, pendingNum, 2880);
+OFFSET_ASSERT(btlActionBattleContext, unkb44, 2884);
+OFFSET_ASSERT(btlActionBattleContext, state, 3312);
 
-struct btlActionBattleContext_tag
+/// Size 0x28.
+typedef struct btlActionBattleStatusBlock_tag
 {
-    u8 unk0[272];
-    s64 pUnitLink;
-    u8 unk118[312];
-    s64 pUnitLinkSub;
-    u8 unk258[28];
-    s32 phase;
-    u8 unk278[4];
-    s32 encountId;
-    u8 unk280[176];
-    btlActionTargetNode_tag *pTargetNode;
-    s64 pTarget;
-    u8 unk340[920];
-    s32 remainNum;
-    u8 resetFlag;
-    u8 unk6dd[1115];
-    s16 targetKeyLo;
-    s16 targetKeyHi;
-    u8 unkb3c[4];
-    s32 pendingNum;
-    u8 unkb44[428];
-    s32 state;
-    u8 pad_cf4[4];
-};
-SIZE_ASSERT(btlActionBattleContext_tag, 3320);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk0, 0);
-OFFSET_ASSERT(btlActionBattleContext_tag, pUnitLink, 272);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk118, 280);
-OFFSET_ASSERT(btlActionBattleContext_tag, pUnitLinkSub, 592);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk258, 600);
-OFFSET_ASSERT(btlActionBattleContext_tag, phase, 628);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk278, 632);
-OFFSET_ASSERT(btlActionBattleContext_tag, encountId, 636);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk280, 640);
-OFFSET_ASSERT(btlActionBattleContext_tag, pTargetNode, 816);
-OFFSET_ASSERT(btlActionBattleContext_tag, pTarget, 824);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk340, 832);
-OFFSET_ASSERT(btlActionBattleContext_tag, remainNum, 1752);
-OFFSET_ASSERT(btlActionBattleContext_tag, resetFlag, 1756);
-OFFSET_ASSERT(btlActionBattleContext_tag, unk6dd, 1757);
-OFFSET_ASSERT(btlActionBattleContext_tag, targetKeyLo, 2872);
-OFFSET_ASSERT(btlActionBattleContext_tag, targetKeyHi, 2874);
-OFFSET_ASSERT(btlActionBattleContext_tag, unkb3c, 2876);
-OFFSET_ASSERT(btlActionBattleContext_tag, pendingNum, 2880);
-OFFSET_ASSERT(btlActionBattleContext_tag, unkb44, 2884);
-OFFSET_ASSERT(btlActionBattleContext_tag, state, 3312);
+    u8 unk0[32]; ///< 0x0
+    btlActionBattleStatusSub *unk20; ///< 0x20
+} btlActionBattleStatusBlock;
+SIZE_ASSERT(btlActionBattleStatusBlock, 40);
+OFFSET_ASSERT(btlActionBattleStatusBlock, unk0, 0);
+OFFSET_ASSERT(btlActionBattleStatusBlock, unk20, 32);
 
-struct btlActionBattleStatusBlock_tag
+/// Size 0x10.
+typedef struct btlActionBattleStatusSub_tag
 {
-    u8 unk0[32];
-    btlActionBattleStatusSub_tag *unk20;
-};
-SIZE_ASSERT(btlActionBattleStatusBlock_tag, 40);
-OFFSET_ASSERT(btlActionBattleStatusBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlActionBattleStatusBlock_tag, unk20, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionBattleStatusSub;
+SIZE_ASSERT(btlActionBattleStatusSub, 16);
+OFFSET_ASSERT(btlActionBattleStatusSub, unk0, 0);
+OFFSET_ASSERT(btlActionBattleStatusSub, unk8, 8);
 
-struct btlActionBattleStatusSub_tag
+/// Size 0xB48.
+typedef struct btlActionBattleStatus_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionBattleStatusSub_tag, 16);
-OFFSET_ASSERT(btlActionBattleStatusSub_tag, unk0, 0);
-OFFSET_ASSERT(btlActionBattleStatusSub_tag, unk8, 8);
+    u8 unk0[272]; ///< 0x0
+    btlActionBattleStatusBlock *pBlock; ///< 0x110
+    u8 unk118[2600]; ///< 0x118
+    s32 pendingNum; ///< 0xB40
+    u8 pad_b44[4]; ///< 0xB44
+} btlActionBattleStatus;
+SIZE_ASSERT(btlActionBattleStatus, 2888);
+OFFSET_ASSERT(btlActionBattleStatus, unk0, 0);
+OFFSET_ASSERT(btlActionBattleStatus, pBlock, 272);
+OFFSET_ASSERT(btlActionBattleStatus, unk118, 280);
+OFFSET_ASSERT(btlActionBattleStatus, pendingNum, 2880);
 
-struct btlActionBattleStatus_tag
+/// Size 0x298.
+typedef struct btlActionCheckWork_tag
 {
-    u8 unk0[272];
-    btlActionBattleStatusBlock_tag *pBlock;
-    u8 unk118[2600];
-    s32 pendingNum;
-    u8 pad_b44[4];
-};
-SIZE_ASSERT(btlActionBattleStatus_tag, 2888);
-OFFSET_ASSERT(btlActionBattleStatus_tag, unk0, 0);
-OFFSET_ASSERT(btlActionBattleStatus_tag, pBlock, 272);
-OFFSET_ASSERT(btlActionBattleStatus_tag, unk118, 280);
-OFFSET_ASSERT(btlActionBattleStatus_tag, pendingNum, 2880);
+    u8 header[120]; ///< 0x0
+    btlActionUnitInfoNode *pUnitInfo; ///< 0x78
+    btlActionUnitStatus *pStatus; ///< 0x80
+    u8 statusData[484]; ///< 0x88
+    u8 pad_26c[4]; ///< 0x26C
+    s64 stateFlags; ///< 0x270
+    u8 turnData[8]; ///< 0x278
+    s32 turnCount; ///< 0x280
+    u8 targetData[16]; ///< 0x284
+    s32 targetCount; ///< 0x294
+} btlActionCheckWork;
+SIZE_ASSERT(btlActionCheckWork, 664);
+OFFSET_ASSERT(btlActionCheckWork, header, 0);
+OFFSET_ASSERT(btlActionCheckWork, pUnitInfo, 120);
+OFFSET_ASSERT(btlActionCheckWork, pStatus, 128);
+OFFSET_ASSERT(btlActionCheckWork, statusData, 136);
+OFFSET_ASSERT(btlActionCheckWork, stateFlags, 624);
+OFFSET_ASSERT(btlActionCheckWork, turnData, 632);
+OFFSET_ASSERT(btlActionCheckWork, turnCount, 640);
+OFFSET_ASSERT(btlActionCheckWork, targetData, 644);
+OFFSET_ASSERT(btlActionCheckWork, targetCount, 660);
 
-struct btlActionCheckWork_tag
+/// Size 0x10.
+typedef struct btlActionCutscenePlayerObject_tag
 {
-    u8 header[120];
-    btlActionUnitInfoNode_tag *pUnitInfo;
-    btlActionUnitStatus_tag *pStatus;
-    u8 statusData[484];
-    u8 pad_26c[4];
-    s64 stateFlags;
-    u8 turnData[8];
-    s32 turnCount;
-    u8 targetData[16];
-    s32 targetCount;
-};
-SIZE_ASSERT(btlActionCheckWork_tag, 664);
-OFFSET_ASSERT(btlActionCheckWork_tag, header, 0);
-OFFSET_ASSERT(btlActionCheckWork_tag, pUnitInfo, 120);
-OFFSET_ASSERT(btlActionCheckWork_tag, pStatus, 128);
-OFFSET_ASSERT(btlActionCheckWork_tag, statusData, 136);
-OFFSET_ASSERT(btlActionCheckWork_tag, stateFlags, 624);
-OFFSET_ASSERT(btlActionCheckWork_tag, turnData, 632);
-OFFSET_ASSERT(btlActionCheckWork_tag, turnCount, 640);
-OFFSET_ASSERT(btlActionCheckWork_tag, targetData, 644);
-OFFSET_ASSERT(btlActionCheckWork_tag, targetCount, 660);
-
-struct btlActionCutscenePlayerObject_tag
-{
-    u8 pVtbl[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlActionCutscenePlayerObject_tag, 16);
-OFFSET_ASSERT(btlActionCutscenePlayerObject_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionCutscenePlayerObject_tag, pUnit, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlActionCutscenePlayerObject;
+SIZE_ASSERT(btlActionCutscenePlayerObject, 16);
+OFFSET_ASSERT(btlActionCutscenePlayerObject, pVtbl, 0);
+OFFSET_ASSERT(btlActionCutscenePlayerObject, pUnit, 8);
 
 #ifdef __cplusplus
-struct btlActionCutscenePlayerRef_tag
+/// Size 0x20.
+class btlActionCutscenePlayerRef_tag
 {
-    u8 link[16];
-    btlActionCutscenePlayerObject_tag *pObject;
+public:
+    u8 link[16]; ///< 0x8
+    btlActionCutscenePlayerObject *pObject; ///< 0x18
+
     virtual ~btlActionCutscenePlayerRef_tag();
 };
-#else
-struct btlActionCutscenePlayerRef_tag
-{
-    btlActionCutscenePlayerRef_tag_vtbl *__vftable;
-    u8 link[16];
-    btlActionCutscenePlayerObject_tag *pObject;
-};
+SIZE_ASSERT(btlActionCutscenePlayerRef, 32);
+OFFSET_ASSERT(btlActionCutscenePlayerRef, link, 8);
+OFFSET_ASSERT(btlActionCutscenePlayerRef, pObject, 24);
 #endif
-SIZE_ASSERT(btlActionCutscenePlayerRef_tag, 32);
-OFFSET_ASSERT(btlActionCutscenePlayerRef_tag, link, 8);
-OFFSET_ASSERT(btlActionCutscenePlayerRef_tag, pObject, 24);
 
-struct btlActionCutscenePlayerRef_tag_vtbl
+/// Size 0x20.
+typedef struct btlActionCutsceneRefLink_tag
 {
-    void *vf0;
-    void(*vf1)(btlActionCutscenePlayerRef_tag *);
-};
-SIZE_ASSERT(btlActionCutscenePlayerRef_tag_vtbl, 16);
-OFFSET_ASSERT(btlActionCutscenePlayerRef_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionCutscenePlayerRef_tag_vtbl, vf1, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 pNext; ///< 0x10
+    s64 p; ///< 0x18
+} btlActionCutsceneRefLink;
+SIZE_ASSERT(btlActionCutsceneRefLink, 32);
+OFFSET_ASSERT(btlActionCutsceneRefLink, pVtbl, 0);
+OFFSET_ASSERT(btlActionCutsceneRefLink, pPrev, 8);
+OFFSET_ASSERT(btlActionCutsceneRefLink, pNext, 16);
+OFFSET_ASSERT(btlActionCutsceneRefLink, p, 24);
 
-struct btlActionCutsceneRefLink_tag
+/// Size 0x10.
+typedef struct btlActionCutsceneRefNode_tag
 {
-    u8 unk0[8];
-    s64 pPrev;
-    s64 pNext;
-    s64 p;
-};
-SIZE_ASSERT(btlActionCutsceneRefLink_tag, 32);
-OFFSET_ASSERT(btlActionCutsceneRefLink_tag, unk0, 0);
-OFFSET_ASSERT(btlActionCutsceneRefLink_tag, pPrev, 8);
-OFFSET_ASSERT(btlActionCutsceneRefLink_tag, pNext, 16);
-OFFSET_ASSERT(btlActionCutsceneRefLink_tag, p, 24);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionCutsceneRefNode;
+SIZE_ASSERT(btlActionCutsceneRefNode, 16);
+OFFSET_ASSERT(btlActionCutsceneRefNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionCutsceneRefNode, pPrev, 8);
 
-struct btlActionCutsceneRefNode_tag
+/// Size 0x10.
+typedef struct btlActionEffectLink_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlActionCutsceneRefNode_tag, 16);
-OFFSET_ASSERT(btlActionCutsceneRefNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionCutsceneRefNode_tag, pPrev, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionEffectLink;
+SIZE_ASSERT(btlActionEffectLink, 16);
+OFFSET_ASSERT(btlActionEffectLink, unk0, 0);
+OFFSET_ASSERT(btlActionEffectLink, pNext, 8);
 
-struct btlActionEffectPointer_tag
+/// Size 0x18.
+typedef struct btlActionEffectPointer_tag
 {
-    u8 unk0[16];
-    s64 pEffect;
-};
-SIZE_ASSERT(btlActionEffectPointer_tag, 24);
-OFFSET_ASSERT(btlActionEffectPointer_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEffectPointer_tag, pEffect, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pEffect; ///< 0x10
+} btlActionEffectPointer;
+SIZE_ASSERT(btlActionEffectPointer, 24);
+OFFSET_ASSERT(btlActionEffectPointer, unk0, 0);
+OFFSET_ASSERT(btlActionEffectPointer, pEffect, 16);
 
-struct btlActionEffectRefEndList_tag
+/// Size 0x10.
+typedef struct btlActionEffectRefEndList_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionEffectRefEndList_tag, 16);
-OFFSET_ASSERT(btlActionEffectRefEndList_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEffectRefEndList_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionEffectRefEndList;
+SIZE_ASSERT(btlActionEffectRefEndList, 16);
+OFFSET_ASSERT(btlActionEffectRefEndList, unk0, 0);
+OFFSET_ASSERT(btlActionEffectRefEndList, pNext, 8);
 
-struct btlActionEffectRefEnd_tag
+/// Size 0x18.
+typedef struct btlActionEffectRefEnd_tag
 {
-    u8 unk0[16];
-    s64 pEffect;
-};
-SIZE_ASSERT(btlActionEffectRefEnd_tag, 24);
-OFFSET_ASSERT(btlActionEffectRefEnd_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEffectRefEnd_tag, pEffect, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pEffect; ///< 0x10
+} btlActionEffectRefEnd;
+SIZE_ASSERT(btlActionEffectRefEnd, 24);
+OFFSET_ASSERT(btlActionEffectRefEnd, unk0, 0);
+OFFSET_ASSERT(btlActionEffectRefEnd, pEffect, 16);
 
-struct btlActionEffectRefStartList_tag
+/// Size 0x10.
+typedef struct btlActionEffectRefStartList_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionEffectRefStartList_tag, 16);
-OFFSET_ASSERT(btlActionEffectRefStartList_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEffectRefStartList_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionEffectRefStartList;
+SIZE_ASSERT(btlActionEffectRefStartList, 16);
+OFFSET_ASSERT(btlActionEffectRefStartList, unk0, 0);
+OFFSET_ASSERT(btlActionEffectRefStartList, pNext, 8);
 
-struct btlActionEffectRefStart_tag
+/// Size 0x18.
+typedef struct btlActionEffectRefStart_tag
 {
-    u8 unk0[16];
-    s64 pEffect;
-};
-SIZE_ASSERT(btlActionEffectRefStart_tag, 24);
-OFFSET_ASSERT(btlActionEffectRefStart_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEffectRefStart_tag, pEffect, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pEffect; ///< 0x10
+} btlActionEffectRefStart;
+SIZE_ASSERT(btlActionEffectRefStart, 24);
+OFFSET_ASSERT(btlActionEffectRefStart, unk0, 0);
+OFFSET_ASSERT(btlActionEffectRefStart, pEffect, 16);
 
-struct btlActionEndTurnEventArg_tag
+/// Size 0xA38.
+typedef struct btlActionEndTurnEventArg_tag
 {
-    u8 unk0[2608];
-    s64 pState;
-};
-SIZE_ASSERT(btlActionEndTurnEventArg_tag, 2616);
-OFFSET_ASSERT(btlActionEndTurnEventArg_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEndTurnEventArg_tag, pState, 2608);
+    u8 unk0[24]; ///< 0x0
+    btlEndTurnUnitWork *pUnit; ///< 0x18
+    u8 unk20[2576]; ///< 0x20
+    s64 pState; ///< 0xA30
+} btlActionEndTurnEventArg;
+SIZE_ASSERT(btlActionEndTurnEventArg, 2616);
+OFFSET_ASSERT(btlActionEndTurnEventArg, unk0, 0);
+OFFSET_ASSERT(btlActionEndTurnEventArg, pUnit, 24);
+OFFSET_ASSERT(btlActionEndTurnEventArg, unk20, 32);
+OFFSET_ASSERT(btlActionEndTurnEventArg, pState, 2608);
 
-struct btlActionEndTurnInfo_tag
+/// Size 0x20.
+typedef struct btlActionEndTurnInfo_tag
 {
-    u8 header[24];
-    s64 pData;
-};
-SIZE_ASSERT(btlActionEndTurnInfo_tag, 32);
-OFFSET_ASSERT(btlActionEndTurnInfo_tag, header, 0);
-OFFSET_ASSERT(btlActionEndTurnInfo_tag, pData, 24);
+    u8 header[24]; ///< 0x0
+    s64 pData; ///< 0x18
+} btlActionEndTurnInfo;
+SIZE_ASSERT(btlActionEndTurnInfo, 32);
+OFFSET_ASSERT(btlActionEndTurnInfo, header, 0);
+OFFSET_ASSERT(btlActionEndTurnInfo, pData, 24);
 
-struct btlActionEndTurnUnitNode_tag
+/// Size 0x10.
+typedef struct btlActionEndTurnUnitNode_tag
 {
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionEndTurnUnitNode_tag, 16);
-OFFSET_ASSERT(btlActionEndTurnUnitNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionEndTurnUnitNode_tag, pNext, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionEndTurnUnitNode;
+SIZE_ASSERT(btlActionEndTurnUnitNode, 16);
+OFFSET_ASSERT(btlActionEndTurnUnitNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionEndTurnUnitNode, pNext, 8);
 
-struct btlActionEndTurnWork_tag
+/// Size 0x298.
+typedef struct btlActionEndTurnWork_tag
 {
-    u8 header[120];
-    btlActionEndTurnUnitNode_tag *pUnitInfo;
-    s64 pStatus;
-    u8 statusData[136];
-    btlActionEnemyList_tag *pEnemyList;
-    u8 listNode[24];
-    btlActionPartyList_tag *pPartyList;
-    u8 partyData[308];
-    u8 pad_26c[4];
-    s64 stateFlags;
-    u8 turnData[8];
-    s32 turnCount;
-    u8 targetData[16];
-    s32 targetCount;
-};
-SIZE_ASSERT(btlActionEndTurnWork_tag, 664);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, header, 0);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, pUnitInfo, 120);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, pStatus, 128);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, statusData, 136);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, pEnemyList, 272);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, listNode, 280);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, pPartyList, 304);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, partyData, 312);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, stateFlags, 624);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, turnData, 632);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, turnCount, 640);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, targetData, 644);
-OFFSET_ASSERT(btlActionEndTurnWork_tag, targetCount, 660);
+    u8 header[120]; ///< 0x0
+    btlActionEndTurnUnitNode *pUnitInfo; ///< 0x78
+    s64 pStatus; ///< 0x80
+    u8 statusData[136]; ///< 0x88
+    btlActionEnemyList *pEnemyList; ///< 0x110
+    u8 listNode[24]; ///< 0x118
+    btlActionPartyList *pPartyList; ///< 0x130
+    u8 partyData[308]; ///< 0x138
+    u8 pad_26c[4]; ///< 0x26C
+    s64 stateFlags; ///< 0x270
+    u8 turnData[8]; ///< 0x278
+    s32 turnCount; ///< 0x280
+    u8 targetData[16]; ///< 0x284
+    s32 targetCount; ///< 0x294
+} btlActionEndTurnWork;
+SIZE_ASSERT(btlActionEndTurnWork, 664);
+OFFSET_ASSERT(btlActionEndTurnWork, header, 0);
+OFFSET_ASSERT(btlActionEndTurnWork, pUnitInfo, 120);
+OFFSET_ASSERT(btlActionEndTurnWork, pStatus, 128);
+OFFSET_ASSERT(btlActionEndTurnWork, statusData, 136);
+OFFSET_ASSERT(btlActionEndTurnWork, pEnemyList, 272);
+OFFSET_ASSERT(btlActionEndTurnWork, listNode, 280);
+OFFSET_ASSERT(btlActionEndTurnWork, pPartyList, 304);
+OFFSET_ASSERT(btlActionEndTurnWork, partyData, 312);
+OFFSET_ASSERT(btlActionEndTurnWork, stateFlags, 624);
+OFFSET_ASSERT(btlActionEndTurnWork, turnData, 632);
+OFFSET_ASSERT(btlActionEndTurnWork, turnCount, 640);
+OFFSET_ASSERT(btlActionEndTurnWork, targetData, 644);
+OFFSET_ASSERT(btlActionEndTurnWork, targetCount, 660);
 
-struct btlActionEnemyList_tag
+/// Size 0x28.
+typedef struct btlActionEnemyList_tag
 {
-    u8 header[32];
-    btlActionEnemyNode_tag *pListTail;
-};
-SIZE_ASSERT(btlActionEnemyList_tag, 40);
-OFFSET_ASSERT(btlActionEnemyList_tag, header, 0);
-OFFSET_ASSERT(btlActionEnemyList_tag, pListTail, 32);
+    u8 header[32]; ///< 0x0
+    btlActionEnemyNode *pListTail; ///< 0x20
+} btlActionEnemyList;
+SIZE_ASSERT(btlActionEnemyList, 40);
+OFFSET_ASSERT(btlActionEnemyList, header, 0);
+OFFSET_ASSERT(btlActionEnemyList, pListTail, 32);
 
-struct btlActionEnemyNode_tag
+/// Size 0x10.
+typedef struct btlActionEnemyNode_tag
 {
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionEnemyNode_tag, 16);
-OFFSET_ASSERT(btlActionEnemyNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionEnemyNode_tag, pNext, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionEnemyNode;
+SIZE_ASSERT(btlActionEnemyNode, 16);
+OFFSET_ASSERT(btlActionEnemyNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionEnemyNode, pNext, 8);
 
-struct btlActionEscapeState_tag
+/// Size 0x240.
+typedef struct btlActionEscapeState_tag
 {
-    u8 unk0[8];
-    s64 flags;
-    u8 unk10[24];
-    s64 pNode;
-    s64 pList;
-    u8 unk38[24];
-    s64 pPrev;
-    s64 pCameraRef;
-    u8 unk60[16];
-    s64 pNext;
-    s64 pSmart;
-    u8 unk80[16];
-    s64 pListHead;
-    s64 pTask;
-    s64 pPersona;
-    u8 unka8[392];
-    s64 pTarget;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlActionEscapeState_tag, 576);
-OFFSET_ASSERT(btlActionEscapeState_tag, unk0, 0);
-OFFSET_ASSERT(btlActionEscapeState_tag, flags, 8);
-OFFSET_ASSERT(btlActionEscapeState_tag, unk10, 16);
-OFFSET_ASSERT(btlActionEscapeState_tag, pNode, 40);
-OFFSET_ASSERT(btlActionEscapeState_tag, pList, 48);
-OFFSET_ASSERT(btlActionEscapeState_tag, unk38, 56);
-OFFSET_ASSERT(btlActionEscapeState_tag, pPrev, 80);
-OFFSET_ASSERT(btlActionEscapeState_tag, pCameraRef, 88);
-OFFSET_ASSERT(btlActionEscapeState_tag, unk60, 96);
-OFFSET_ASSERT(btlActionEscapeState_tag, pNext, 112);
-OFFSET_ASSERT(btlActionEscapeState_tag, pSmart, 120);
-OFFSET_ASSERT(btlActionEscapeState_tag, unk80, 128);
-OFFSET_ASSERT(btlActionEscapeState_tag, pListHead, 144);
-OFFSET_ASSERT(btlActionEscapeState_tag, pTask, 152);
-OFFSET_ASSERT(btlActionEscapeState_tag, pPersona, 160);
-OFFSET_ASSERT(btlActionEscapeState_tag, unka8, 168);
-OFFSET_ASSERT(btlActionEscapeState_tag, pTarget, 560);
-OFFSET_ASSERT(btlActionEscapeState_tag, pOwner, 568);
+    s64 pVtbl; ///< 0x0
+    s64 flags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pNode; ///< 0x28
+    s64 pList; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 pPrev; ///< 0x50
+    s64 pCameraRef; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 pNext; ///< 0x70
+    s64 pSmart; ///< 0x78
+    u8 unk80[16]; ///< 0x80
+    s64 pListHead; ///< 0x90
+    s64 pTask; ///< 0x98
+    s64 pPersona; ///< 0xA0
+    u8 unka8[392]; ///< 0xA8
+    s64 pTarget; ///< 0x230
+    s64 pOwner; ///< 0x238
+} btlActionEscapeState;
+SIZE_ASSERT(btlActionEscapeState, 576);
+OFFSET_ASSERT(btlActionEscapeState, pVtbl, 0);
+OFFSET_ASSERT(btlActionEscapeState, flags, 8);
+OFFSET_ASSERT(btlActionEscapeState, unk10, 16);
+OFFSET_ASSERT(btlActionEscapeState, pNode, 40);
+OFFSET_ASSERT(btlActionEscapeState, pList, 48);
+OFFSET_ASSERT(btlActionEscapeState, unk38, 56);
+OFFSET_ASSERT(btlActionEscapeState, pPrev, 80);
+OFFSET_ASSERT(btlActionEscapeState, pCameraRef, 88);
+OFFSET_ASSERT(btlActionEscapeState, unk60, 96);
+OFFSET_ASSERT(btlActionEscapeState, pNext, 112);
+OFFSET_ASSERT(btlActionEscapeState, pSmart, 120);
+OFFSET_ASSERT(btlActionEscapeState, unk80, 128);
+OFFSET_ASSERT(btlActionEscapeState, pListHead, 144);
+OFFSET_ASSERT(btlActionEscapeState, pTask, 152);
+OFFSET_ASSERT(btlActionEscapeState, pPersona, 160);
+OFFSET_ASSERT(btlActionEscapeState, unka8, 168);
+OFFSET_ASSERT(btlActionEscapeState, pTarget, 560);
+OFFSET_ASSERT(btlActionEscapeState, pOwner, 568);
 
-struct btlActionFiberState_tag
+/// Size 0x1368.
+typedef struct btlActionFiberState_tag
 {
-    u8 unk0[368];
-    s64 pListHead;
-    u8 unk178[244];
-    s32 fiberFlags;
-    u8 unk270[192];
-    s64 pEffect;
-    s64 pGui;
-    u8 unk340[4128];
-    s64 unk1360;
-};
-SIZE_ASSERT(btlActionFiberState_tag, 4968);
-OFFSET_ASSERT(btlActionFiberState_tag, unk0, 0);
-OFFSET_ASSERT(btlActionFiberState_tag, pListHead, 368);
-OFFSET_ASSERT(btlActionFiberState_tag, unk178, 376);
-OFFSET_ASSERT(btlActionFiberState_tag, fiberFlags, 620);
-OFFSET_ASSERT(btlActionFiberState_tag, unk270, 624);
-OFFSET_ASSERT(btlActionFiberState_tag, pEffect, 816);
-OFFSET_ASSERT(btlActionFiberState_tag, pGui, 824);
-OFFSET_ASSERT(btlActionFiberState_tag, unk340, 832);
-OFFSET_ASSERT(btlActionFiberState_tag, unk1360, 4960);
+    u8 unk0[368]; ///< 0x0
+    s64 pListHead; ///< 0x170
+    u8 unk178[244]; ///< 0x178
+    s32 fiberFlags; ///< 0x26C
+    u8 unk270[192]; ///< 0x270
+    s64 pEffect; ///< 0x330
+    s64 pGui; ///< 0x338
+    u8 unk340[4128]; ///< 0x340
+    s64 unk1360; ///< 0x1360
+} btlActionFiberState;
+SIZE_ASSERT(btlActionFiberState, 4968);
+OFFSET_ASSERT(btlActionFiberState, unk0, 0);
+OFFSET_ASSERT(btlActionFiberState, pListHead, 368);
+OFFSET_ASSERT(btlActionFiberState, unk178, 376);
+OFFSET_ASSERT(btlActionFiberState, fiberFlags, 620);
+OFFSET_ASSERT(btlActionFiberState, unk270, 624);
+OFFSET_ASSERT(btlActionFiberState, pEffect, 816);
+OFFSET_ASSERT(btlActionFiberState, pGui, 824);
+OFFSET_ASSERT(btlActionFiberState, unk340, 832);
+OFFSET_ASSERT(btlActionFiberState, unk1360, 4960);
 
-struct btlActionHoldUpWork_tag
+/// Size 0x20.
+typedef struct btlActionHoldUpWork_tag
 {
-    u8 header[24];
-    btlActionSkillCheckData_tag *pSkillData;
-};
-SIZE_ASSERT(btlActionHoldUpWork_tag, 32);
-OFFSET_ASSERT(btlActionHoldUpWork_tag, header, 0);
-OFFSET_ASSERT(btlActionHoldUpWork_tag, pSkillData, 24);
+    u8 header[24]; ///< 0x0
+    btlActionSkillCheckData *pSkillData; ///< 0x18
+} btlActionHoldUpWork;
+SIZE_ASSERT(btlActionHoldUpWork, 32);
+OFFSET_ASSERT(btlActionHoldUpWork, header, 0);
+OFFSET_ASSERT(btlActionHoldUpWork, pSkillData, 24);
 
-struct btlActionInvokeRefNode_tag
+/// Size 0x10.
+typedef struct btlActionInvokeRefNode_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlActionInvokeRefNode_tag, 16);
-OFFSET_ASSERT(btlActionInvokeRefNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionInvokeRefNode_tag, pPrev, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionInvokeRefNode;
+SIZE_ASSERT(btlActionInvokeRefNode, 16);
+OFFSET_ASSERT(btlActionInvokeRefNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionInvokeRefNode, pPrev, 8);
 
 #ifdef __cplusplus
-struct btlActionListFirstNode_tag
+/// Size 0x10.
+class btlActionListFirstNode_tag
 {
-    s64 pUnit;
+public:
+    s64 pUnit; ///< 0x8
+
     virtual ~btlActionListFirstNode_tag();
 };
-#else
-struct btlActionListFirstNode_tag
-{
-    btlActionListFirstNode_tag_vtbl *__vftable;
-    s64 pUnit;
-};
+SIZE_ASSERT(btlActionListFirstNode, 16);
+OFFSET_ASSERT(btlActionListFirstNode, pUnit, 8);
 #endif
-SIZE_ASSERT(btlActionListFirstNode_tag, 16);
-OFFSET_ASSERT(btlActionListFirstNode_tag, pUnit, 8);
 
-struct btlActionListFirstNode_tag_vtbl
+/// Size 0x20.
+typedef struct btlActionListFirst_tag
 {
-    void *vf0;
-    void(*vf1)(btlActionListFirstNode_tag *);
-};
-SIZE_ASSERT(btlActionListFirstNode_tag_vtbl, 16);
-OFFSET_ASSERT(btlActionListFirstNode_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionListFirstNode_tag_vtbl, vf1, 8);
-
-struct btlActionListFirst_tag
-{
-    u8 unk0[24];
-    btlActionListFirstNode_tag *pNode;
-};
-SIZE_ASSERT(btlActionListFirst_tag, 32);
-OFFSET_ASSERT(btlActionListFirst_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListFirst_tag, pNode, 24);
+    s64 pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pPrev; ///< 0x8
+    btlSmartPointerNode *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlActionListFirstNode *pNode; ///< 0x18
+#else
+    void *pNode; ///< 0x18
+#endif
+} btlActionListFirst;
+SIZE_ASSERT(btlActionListFirst, 32);
+OFFSET_ASSERT(btlActionListFirst, pVtbl, 0);
+OFFSET_ASSERT(btlActionListFirst, pPrev, 8);
+OFFSET_ASSERT(btlActionListFirst, pNext, 16);
+OFFSET_ASSERT(btlActionListFirst, pNode, 24);
 
 #ifdef __cplusplus
-struct btlActionListSecondNode_tag
+/// Size 0x10.
+class btlActionListSecondNode_tag
 {
-    s64 pUnit;
+public:
+    s64 pUnit; ///< 0x8
+
     virtual ~btlActionListSecondNode_tag();
 };
-#else
-struct btlActionListSecondNode_tag
-{
-    btlActionListSecondNode_tag_vtbl *__vftable;
-    s64 pUnit;
-};
+SIZE_ASSERT(btlActionListSecondNode, 16);
+OFFSET_ASSERT(btlActionListSecondNode, pUnit, 8);
 #endif
-SIZE_ASSERT(btlActionListSecondNode_tag, 16);
-OFFSET_ASSERT(btlActionListSecondNode_tag, pUnit, 8);
 
-struct btlActionListSecondNode_tag_vtbl
+/// Size 0x20.
+typedef struct btlActionListSecond_tag
 {
-    void *vf0;
-    void(*vf1)(btlActionListSecondNode_tag *);
-};
-SIZE_ASSERT(btlActionListSecondNode_tag_vtbl, 16);
-OFFSET_ASSERT(btlActionListSecondNode_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionListSecondNode_tag_vtbl, vf1, 8);
+    s64 pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pPrev; ///< 0x8
+    btlSmartPointerNode *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlActionListSecondNode *pNode; ///< 0x18
+#else
+    void *pNode; ///< 0x18
+#endif
+} btlActionListSecond;
+SIZE_ASSERT(btlActionListSecond, 32);
+OFFSET_ASSERT(btlActionListSecond, pVtbl, 0);
+OFFSET_ASSERT(btlActionListSecond, pPrev, 8);
+OFFSET_ASSERT(btlActionListSecond, pNext, 16);
+OFFSET_ASSERT(btlActionListSecond, pNode, 24);
 
-struct btlActionListSecond_tag
+/// Size 0x60.
+typedef struct btlActionOrderWork_tag
 {
-    u8 unk0[24];
-    btlActionListSecondNode_tag *pNode;
-};
-SIZE_ASSERT(btlActionListSecond_tag, 32);
-OFFSET_ASSERT(btlActionListSecond_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListSecond_tag, pNode, 24);
+    u8 header[40]; ///< 0x0
+    s64 pListTail; ///< 0x28
+    s64 pUnit; ///< 0x30
+    u8 orderNode[24]; ///< 0x38
+    s64 pOrderTail; ///< 0x50
+    s64 pOrderNext; ///< 0x58
+} btlActionOrderWork;
+SIZE_ASSERT(btlActionOrderWork, 96);
+OFFSET_ASSERT(btlActionOrderWork, header, 0);
+OFFSET_ASSERT(btlActionOrderWork, pListTail, 40);
+OFFSET_ASSERT(btlActionOrderWork, pUnit, 48);
+OFFSET_ASSERT(btlActionOrderWork, orderNode, 56);
+OFFSET_ASSERT(btlActionOrderWork, pOrderTail, 80);
+OFFSET_ASSERT(btlActionOrderWork, pOrderNext, 88);
 
-struct btlActionOrderWork_tag
+/// Size 0xCF8.
+typedef struct btlActionPackageChange_tag
 {
-    u8 header[40];
-    s64 pListTail;
-    s64 pUnit;
-    u8 orderNode[24];
-    s64 pOrderTail;
-    s64 pOrderNext;
-};
-SIZE_ASSERT(btlActionOrderWork_tag, 96);
-OFFSET_ASSERT(btlActionOrderWork_tag, header, 0);
-OFFSET_ASSERT(btlActionOrderWork_tag, pListTail, 40);
-OFFSET_ASSERT(btlActionOrderWork_tag, pUnit, 48);
-OFFSET_ASSERT(btlActionOrderWork_tag, orderNode, 56);
-OFFSET_ASSERT(btlActionOrderWork_tag, pOrderTail, 80);
-OFFSET_ASSERT(btlActionOrderWork_tag, pOrderNext, 88);
+    u8 pVtbl[152]; ///< 0x0
+    s64 pRefHead; ///< 0x98
+    s64 pTargetRef; ///< 0xA0
+    u8 changeWork[648]; ///< 0xA8
+    s64 pPlayerRef; ///< 0x330
+    s64 pEnemyRef; ///< 0x338
+    u8 enemyWork[2480]; ///< 0x340
+    s32 changeMode; ///< 0xCF0
+    u8 unkcf4[4]; ///< 0xCF4
+} btlActionPackageChange;
+SIZE_ASSERT(btlActionPackageChange, 3320);
+OFFSET_ASSERT(btlActionPackageChange, pVtbl, 0);
+OFFSET_ASSERT(btlActionPackageChange, pRefHead, 152);
+OFFSET_ASSERT(btlActionPackageChange, pTargetRef, 160);
+OFFSET_ASSERT(btlActionPackageChange, changeWork, 168);
+OFFSET_ASSERT(btlActionPackageChange, pPlayerRef, 816);
+OFFSET_ASSERT(btlActionPackageChange, pEnemyRef, 824);
+OFFSET_ASSERT(btlActionPackageChange, enemyWork, 832);
+OFFSET_ASSERT(btlActionPackageChange, changeMode, 3312);
+OFFSET_ASSERT(btlActionPackageChange, unkcf4, 3316);
 
-struct btlActionPackageChange_tag
+/// Size 0x28.
+typedef struct btlActionPackageRefreshArg_tag
 {
-    u8 pVtbl[152];
-    s64 pRefHead;
-    s64 pTargetRef;
-    u8 changeWork[648];
-    s64 pPlayerRef;
-    s64 pEnemyRef;
-    u8 enemyWork[2480];
-    s32 changeMode;
-    u8 unkcf4[4];
-};
-SIZE_ASSERT(btlActionPackageChange_tag, 3320);
-OFFSET_ASSERT(btlActionPackageChange_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionPackageChange_tag, pRefHead, 152);
-OFFSET_ASSERT(btlActionPackageChange_tag, pTargetRef, 160);
-OFFSET_ASSERT(btlActionPackageChange_tag, changeWork, 168);
-OFFSET_ASSERT(btlActionPackageChange_tag, pPlayerRef, 816);
-OFFSET_ASSERT(btlActionPackageChange_tag, pEnemyRef, 824);
-OFFSET_ASSERT(btlActionPackageChange_tag, enemyWork, 832);
-OFFSET_ASSERT(btlActionPackageChange_tag, changeMode, 3312);
-OFFSET_ASSERT(btlActionPackageChange_tag, unkcf4, 3316);
+    u8 unk0[32]; ///< 0x0
+    btlActionPackageRefreshEntry *unk20; ///< 0x20
+} btlActionPackageRefreshArg;
+SIZE_ASSERT(btlActionPackageRefreshArg, 40);
+OFFSET_ASSERT(btlActionPackageRefreshArg, unk0, 0);
+OFFSET_ASSERT(btlActionPackageRefreshArg, unk20, 32);
 
-struct btlActionPackageRefreshArg_tag
+/// Size 0x10.
+typedef struct btlActionPackageRefreshEntry_tag
 {
-    u8 unk0[32];
-    btlActionPackageRefreshEntry_tag *unk20;
-};
-SIZE_ASSERT(btlActionPackageRefreshArg_tag, 40);
-OFFSET_ASSERT(btlActionPackageRefreshArg_tag, unk0, 0);
-OFFSET_ASSERT(btlActionPackageRefreshArg_tag, unk20, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionPackageRefreshEntry;
+SIZE_ASSERT(btlActionPackageRefreshEntry, 16);
+OFFSET_ASSERT(btlActionPackageRefreshEntry, unk0, 0);
+OFFSET_ASSERT(btlActionPackageRefreshEntry, unk8, 8);
 
-struct btlActionPackageRefreshEntry_tag
+/// Size 0x278.
+typedef struct btlActionPackageRefresh_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionPackageRefreshEntry_tag, 16);
-OFFSET_ASSERT(btlActionPackageRefreshEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlActionPackageRefreshEntry_tag, unk8, 8);
+    u8 pVtbl[120]; ///< 0x0
+    btlActionInvokeRefNode *pInvokeRefHead; ///< 0x78
+    s64 pInvokeRef; ///< 0x80
+    u8 invokeWork[80]; ///< 0x88
+    btlActionTargetListRefNode *pTargetRefHead; ///< 0xD8
+    s64 pTargetRef; ///< 0xE0
+    u8 targetWork[40]; ///< 0xE8
+    btlActionPackageRefreshArg *pPlayerList; ///< 0x110
+    u8 playerWork[340]; ///< 0x118
+    u8 pad_26c[4]; ///< 0x26C
+    s64 guiParam; ///< 0x270
+} btlActionPackageRefresh;
+SIZE_ASSERT(btlActionPackageRefresh, 632);
+OFFSET_ASSERT(btlActionPackageRefresh, pVtbl, 0);
+OFFSET_ASSERT(btlActionPackageRefresh, pInvokeRefHead, 120);
+OFFSET_ASSERT(btlActionPackageRefresh, pInvokeRef, 128);
+OFFSET_ASSERT(btlActionPackageRefresh, invokeWork, 136);
+OFFSET_ASSERT(btlActionPackageRefresh, pTargetRefHead, 216);
+OFFSET_ASSERT(btlActionPackageRefresh, pTargetRef, 224);
+OFFSET_ASSERT(btlActionPackageRefresh, targetWork, 232);
+OFFSET_ASSERT(btlActionPackageRefresh, pPlayerList, 272);
+OFFSET_ASSERT(btlActionPackageRefresh, playerWork, 280);
+OFFSET_ASSERT(btlActionPackageRefresh, guiParam, 624);
 
-struct btlActionPackageRefresh_tag
+/// Size 0xB48.
+typedef struct btlActionPackageTurn_tag
 {
-    u8 pVtbl[120];
-    btlActionInvokeRefNode_tag *pInvokeRefHead;
-    s64 pInvokeRef;
-    u8 invokeWork[80];
-    btlActionTargetListRefNode_tag *pTargetRefHead;
-    s64 pTargetRef;
-    u8 targetWork[40];
-    btlActionPackageRefreshArg_tag *pPlayerList;
-    u8 playerWork[340];
-    u8 pad_26c[4];
-    s64 guiParam;
-};
-SIZE_ASSERT(btlActionPackageRefresh_tag, 632);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pInvokeRefHead, 120);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pInvokeRef, 128);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, invokeWork, 136);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pTargetRefHead, 216);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pTargetRef, 224);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, targetWork, 232);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, pPlayerList, 272);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, playerWork, 280);
-OFFSET_ASSERT(btlActionPackageRefresh_tag, guiParam, 624);
+    u8 pVtbl[272]; ///< 0x0
+    btlActionTurnArg *pTargetList; ///< 0x110
+    u8 skillWork[2600]; ///< 0x118
+    s32 skillId; ///< 0xB40
+    u8 pad_b44[4]; ///< 0xB44
+} btlActionPackageTurn;
+SIZE_ASSERT(btlActionPackageTurn, 2888);
+OFFSET_ASSERT(btlActionPackageTurn, pVtbl, 0);
+OFFSET_ASSERT(btlActionPackageTurn, pTargetList, 272);
+OFFSET_ASSERT(btlActionPackageTurn, skillWork, 280);
+OFFSET_ASSERT(btlActionPackageTurn, skillId, 2880);
 
-struct btlActionPackageTurn_tag
+/// Size 0x990.
+typedef struct btlActionPackage_tag
 {
-    u8 pVtbl[272];
-    btlActionTurnArg_tag *pTargetList;
-    u8 skillWork[2600];
-    s32 skillId;
-    u8 pad_b44[4];
-};
-SIZE_ASSERT(btlActionPackageTurn_tag, 2888);
-OFFSET_ASSERT(btlActionPackageTurn_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionPackageTurn_tag, pTargetList, 272);
-OFFSET_ASSERT(btlActionPackageTurn_tag, skillWork, 280);
-OFFSET_ASSERT(btlActionPackageTurn_tag, skillId, 2880);
-
-struct btlActionPackage_tag
-{
-    u8 unk0[120];
-    s64 unk78;
-    s64 unk80;
-    u8 unk88[168];
-    s64 unk130;
-    u8 unk138[24];
-    s64 unk150;
-    u8 unk158[284];
-    s32 unk274;
-    u8 unk278[1800];
-    s64 unk980;
-    s64 unk988;
-};
-SIZE_ASSERT(btlActionPackage_tag, 2448);
-OFFSET_ASSERT(btlActionPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlActionPackage_tag, unk78, 120);
-OFFSET_ASSERT(btlActionPackage_tag, unk80, 128);
-OFFSET_ASSERT(btlActionPackage_tag, unk88, 136);
-OFFSET_ASSERT(btlActionPackage_tag, unk130, 304);
-OFFSET_ASSERT(btlActionPackage_tag, unk138, 312);
-OFFSET_ASSERT(btlActionPackage_tag, unk150, 336);
-OFFSET_ASSERT(btlActionPackage_tag, unk158, 344);
-OFFSET_ASSERT(btlActionPackage_tag, unk274, 628);
-OFFSET_ASSERT(btlActionPackage_tag, unk278, 632);
-OFFSET_ASSERT(btlActionPackage_tag, unk980, 2432);
-OFFSET_ASSERT(btlActionPackage_tag, unk988, 2440);
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+    s64 unk80; ///< 0x80
+    u8 unk88[168]; ///< 0x88
+    s64 unk130; ///< 0x130
+    u8 unk138[24]; ///< 0x138
+    s64 unk150; ///< 0x150
+    u8 unk158[284]; ///< 0x158
+    s32 unk274; ///< 0x274
+    u8 unk278[1800]; ///< 0x278
+    s64 unk980; ///< 0x980
+    s64 unk988; ///< 0x988
+} btlActionPackage;
+SIZE_ASSERT(btlActionPackage, 2448);
+OFFSET_ASSERT(btlActionPackage, unk0, 0);
+OFFSET_ASSERT(btlActionPackage, unk78, 120);
+OFFSET_ASSERT(btlActionPackage, unk80, 128);
+OFFSET_ASSERT(btlActionPackage, unk88, 136);
+OFFSET_ASSERT(btlActionPackage, unk130, 304);
+OFFSET_ASSERT(btlActionPackage, unk138, 312);
+OFFSET_ASSERT(btlActionPackage, unk150, 336);
+OFFSET_ASSERT(btlActionPackage, unk158, 344);
+OFFSET_ASSERT(btlActionPackage, unk274, 628);
+OFFSET_ASSERT(btlActionPackage, unk278, 632);
+OFFSET_ASSERT(btlActionPackage, unk980, 2432);
+OFFSET_ASSERT(btlActionPackage, unk988, 2440);
 
 #ifdef __cplusplus
-struct btlActionParticipate
+/// Size 0x7A10.
+class btlActionParticipate
 {
-    s64 m_Flags;
-    s16 m_Bits;
-    u8 unk12[22];
-    s64 m_pHead;
-    s64 m_pEffectNode;
-    u8 unk38[24];
-    s64 m_pNode;
-    s64 m_pCommandNode;
-    u8 unk60[16];
-    s64 m_pQueueNode;
-    s64 m_pController;
-    u8 unk80[32];
-    s64 m_pPersona;
-    u8 unka8[248];
-    u8 m_IsWaiting;
-    u8 unk1a1[111];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 m_Timer;
-    s32 m_Index;
-    u8 unk218[24];
-    s64 m_pCallback;
-    s64 m_pCallbackArg;
-    u8 unk240[30612];
-    s16 m_Phase;
-    u8 unk79d6[50];
-    s16 m_Slot;
-    u8 unk7a0a[6];
+public:
+    s64 m_Flags; ///< 0x8
+    s16 m_Bits; ///< 0x10
+    u8 unk12[22]; ///< 0x12
+    s64 m_pHead; ///< 0x28
+    s64 m_pEffectNode; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 m_pNode; ///< 0x50
+    s64 m_pCommandNode; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 m_pQueueNode; ///< 0x70
+    s64 m_pController; ///< 0x78
+    u8 unk80[32]; ///< 0x80
+    s64 m_pPersona; ///< 0xA0
+    u8 unka8[248]; ///< 0xA8
+    u8 m_IsWaiting; ///< 0x1A0
+    u8 unk1a1[111]; ///< 0x1A1
+    _C3AD596546F8B2B617B3DDAC6587CCD2 m_Timer; ///< 0x210
+    s32 m_Index; ///< 0x214
+    u8 unk218[24]; ///< 0x218
+    s64 m_pCallback; ///< 0x230
+    s64 m_pCallbackArg; ///< 0x238
+    u8 unk240[30604]; ///< 0x240
+    s32 m_State; ///< 0x79CC
+    u8 unk79d0[4]; ///< 0x79D0
+    s16 m_Phase; ///< 0x79D4
+    u8 unk79d6[50]; ///< 0x79D6
+    s16 m_Slot; ///< 0x7A08
+    u8 unk7a0a[6]; ///< 0x7A0A
+
     virtual ~btlActionParticipate();
 };
-#else
-struct btlActionParticipate
-{
-    btlActionParticipate_vtbl *__vftable;
-    s64 m_Flags;
-    s16 m_Bits;
-    u8 unk12[22];
-    s64 m_pHead;
-    s64 m_pEffectNode;
-    u8 unk38[24];
-    s64 m_pNode;
-    s64 m_pCommandNode;
-    u8 unk60[16];
-    s64 m_pQueueNode;
-    s64 m_pController;
-    u8 unk80[32];
-    s64 m_pPersona;
-    u8 unka8[248];
-    u8 m_IsWaiting;
-    u8 unk1a1[111];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 m_Timer;
-    s32 m_Index;
-    u8 unk218[24];
-    s64 m_pCallback;
-    s64 m_pCallbackArg;
-    u8 unk240[30612];
-    s16 m_Phase;
-    u8 unk79d6[50];
-    s16 m_Slot;
-    u8 unk7a0a[6];
-};
-#endif
 SIZE_ASSERT(btlActionParticipate, 31248);
 OFFSET_ASSERT(btlActionParticipate, m_Flags, 8);
 OFFSET_ASSERT(btlActionParticipate, m_Bits, 16);
@@ -1189,1130 +953,1121 @@ OFFSET_ASSERT(btlActionParticipate, unk218, 536);
 OFFSET_ASSERT(btlActionParticipate, m_pCallback, 560);
 OFFSET_ASSERT(btlActionParticipate, m_pCallbackArg, 568);
 OFFSET_ASSERT(btlActionParticipate, unk240, 576);
+OFFSET_ASSERT(btlActionParticipate, m_State, 31180);
+OFFSET_ASSERT(btlActionParticipate, unk79d0, 31184);
 OFFSET_ASSERT(btlActionParticipate, m_Phase, 31188);
 OFFSET_ASSERT(btlActionParticipate, unk79d6, 31190);
 OFFSET_ASSERT(btlActionParticipate, m_Slot, 31240);
 OFFSET_ASSERT(btlActionParticipate, unk7a0a, 31242);
+#endif
 
-struct btlActionParticipateCutscene_tag
+/// Size 0x60.
+typedef struct btlActionParticipateCutscene_tag
 {
-    u8 pVtbl[80];
-    btlActionCutsceneRefNode_tag *pPlayerRefHead;
-    btlActionCutscenePlayerRef_tag *pPlayerRef;
-};
-SIZE_ASSERT(btlActionParticipateCutscene_tag, 96);
-OFFSET_ASSERT(btlActionParticipateCutscene_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionParticipateCutscene_tag, pPlayerRefHead, 80);
-OFFSET_ASSERT(btlActionParticipateCutscene_tag, pPlayerRef, 88);
+    u8 pVtbl[80]; ///< 0x0
+    btlActionCutsceneRefNode *pPlayerRefHead; ///< 0x50
+#ifdef __cplusplus
+    btlActionCutscenePlayerRef *pPlayerRef; ///< 0x58
+#else
+    void *pPlayerRef; ///< 0x58
+#endif
+} btlActionParticipateCutscene;
+SIZE_ASSERT(btlActionParticipateCutscene, 96);
+OFFSET_ASSERT(btlActionParticipateCutscene, pVtbl, 0);
+OFFSET_ASSERT(btlActionParticipateCutscene, pPlayerRefHead, 80);
+OFFSET_ASSERT(btlActionParticipateCutscene, pPlayerRef, 88);
 
-struct btlActionParticipateEntryNode_tag
+/// Size 0x18.
+typedef struct btlActionParticipateEntryNode_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionParticipateEntryNode_tag, 24);
-OFFSET_ASSERT(btlActionParticipateEntryNode_tag, unk0, 0);
-OFFSET_ASSERT(btlActionParticipateEntryNode_tag, pNext, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlActionParticipateEntryNode;
+SIZE_ASSERT(btlActionParticipateEntryNode, 24);
+OFFSET_ASSERT(btlActionParticipateEntryNode, unk0, 0);
+OFFSET_ASSERT(btlActionParticipateEntryNode, pNext, 16);
 
-struct btlActionParticipateListAnchor_tag
+/// Size 0x10.
+typedef struct btlActionParticipateListAnchor_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionParticipateListAnchor_tag, 16);
-OFFSET_ASSERT(btlActionParticipateListAnchor_tag, unk0, 0);
-OFFSET_ASSERT(btlActionParticipateListAnchor_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionParticipateListAnchor;
+SIZE_ASSERT(btlActionParticipateListAnchor, 16);
+OFFSET_ASSERT(btlActionParticipateListAnchor, unk0, 0);
+OFFSET_ASSERT(btlActionParticipateListAnchor, pNext, 8);
 
-struct btlActionParticipateSlotNode_tag
+/// Size 0x18.
+typedef struct btlActionParticipateSlotNode_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionParticipateSlotNode_tag, 24);
-OFFSET_ASSERT(btlActionParticipateSlotNode_tag, unk0, 0);
-OFFSET_ASSERT(btlActionParticipateSlotNode_tag, pNext, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlActionParticipateSlotNode;
+SIZE_ASSERT(btlActionParticipateSlotNode, 24);
+OFFSET_ASSERT(btlActionParticipateSlotNode, unk0, 0);
+OFFSET_ASSERT(btlActionParticipateSlotNode, pNext, 16);
 
-struct btlActionParticipateState_tag
+/// Size 0x1A8.
+typedef struct btlActionParticipateState_tag
 {
-    u8 unk0[80];
-    s64 pLink;
-    s64 pQueue;
-    u8 unk60[320];
-    u8 isWaiting;
-    u8 unk1a1[7];
-};
-SIZE_ASSERT(btlActionParticipateState_tag, 424);
-OFFSET_ASSERT(btlActionParticipateState_tag, unk0, 0);
-OFFSET_ASSERT(btlActionParticipateState_tag, pLink, 80);
-OFFSET_ASSERT(btlActionParticipateState_tag, pQueue, 88);
-OFFSET_ASSERT(btlActionParticipateState_tag, unk60, 96);
-OFFSET_ASSERT(btlActionParticipateState_tag, isWaiting, 416);
-OFFSET_ASSERT(btlActionParticipateState_tag, unk1a1, 417);
+    u8 unk0[80]; ///< 0x0
+    s64 pLink; ///< 0x50
+    s64 pQueue; ///< 0x58
+    u8 unk60[320]; ///< 0x60
+    u8 isWaiting; ///< 0x1A0
+    u8 unk1a1[7]; ///< 0x1A1
+} btlActionParticipateState;
+SIZE_ASSERT(btlActionParticipateState, 424);
+OFFSET_ASSERT(btlActionParticipateState, unk0, 0);
+OFFSET_ASSERT(btlActionParticipateState, pLink, 80);
+OFFSET_ASSERT(btlActionParticipateState, pQueue, 88);
+OFFSET_ASSERT(btlActionParticipateState, unk60, 96);
+OFFSET_ASSERT(btlActionParticipateState, isWaiting, 416);
+OFFSET_ASSERT(btlActionParticipateState, unk1a1, 417);
 
-struct btlActionParticipateStatus_tag
+/// Size 0x1A0.
+typedef struct btlActionParticipateStatus_tag
 {
-    u8 pVtbl[8];
-    s64 pOwner;
-    u8 pOwnerLink[24];
-    s64 pActorRefHead;
-    s64 pActorRef;
-    u8 pActorWork[356];
-    s16 disableFlags;
-    u8 unk19e[2];
-};
-SIZE_ASSERT(btlActionParticipateStatus_tag, 416);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pOwner, 8);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pOwnerLink, 16);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pActorRefHead, 40);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pActorRef, 48);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, pActorWork, 56);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, disableFlags, 412);
-OFFSET_ASSERT(btlActionParticipateStatus_tag, unk19e, 414);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+    u8 pOwnerLink[24]; ///< 0x10
+    s64 pActorRefHead; ///< 0x28
+    s64 pActorRef; ///< 0x30
+    u8 pActorWork[356]; ///< 0x38
+    s16 disableFlags; ///< 0x19C
+    u8 unk19e[2]; ///< 0x19E
+} btlActionParticipateStatus;
+SIZE_ASSERT(btlActionParticipateStatus, 416);
+OFFSET_ASSERT(btlActionParticipateStatus, pVtbl, 0);
+OFFSET_ASSERT(btlActionParticipateStatus, pOwner, 8);
+OFFSET_ASSERT(btlActionParticipateStatus, pOwnerLink, 16);
+OFFSET_ASSERT(btlActionParticipateStatus, pActorRefHead, 40);
+OFFSET_ASSERT(btlActionParticipateStatus, pActorRef, 48);
+OFFSET_ASSERT(btlActionParticipateStatus, pActorWork, 56);
+OFFSET_ASSERT(btlActionParticipateStatus, disableFlags, 412);
+OFFSET_ASSERT(btlActionParticipateStatus, unk19e, 414);
 
-struct btlActionParticipateTurn_tag
+/// Size 0xA88.
+typedef struct btlActionParticipateTurn_tag
 {
-    s64 pVtbl;
-    s64 pOwner;
-    s16 actionKind;
-    u8 actionWork[62];
-    btlActionTurnActorRefNode_tag *pActorRefHead;
-    btlActionTurnTargetRef_tag *pTargetRef;
-    u8 pTargetWork[312];
-    s32 selectIndex;
-    u8 turnWork[2280];
-    s16 turnCount;
-    u8 pad_a86[2];
-};
-SIZE_ASSERT(btlActionParticipateTurn_tag, 2696);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, pOwner, 8);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, actionKind, 16);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, actionWork, 18);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, pActorRefHead, 80);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, pTargetRef, 88);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, pTargetWork, 96);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, selectIndex, 408);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, turnWork, 412);
-OFFSET_ASSERT(btlActionParticipateTurn_tag, turnCount, 2692);
+    s64 pVtbl; ///< 0x0
+    s64 pOwner; ///< 0x8
+    s16 actionKind; ///< 0x10
+    u8 actionWork[62]; ///< 0x12
+    btlActionTurnActorRefNode *pActorRefHead; ///< 0x50
+    btlActionTurnTargetRef *pTargetRef; ///< 0x58
+    u8 pTargetWork[312]; ///< 0x60
+    s32 selectIndex; ///< 0x198
+    u8 turnWork[2280]; ///< 0x19C
+    s16 turnCount; ///< 0xA84
+    u8 pad_a86[2]; ///< 0xA86
+} btlActionParticipateTurn;
+SIZE_ASSERT(btlActionParticipateTurn, 2696);
+OFFSET_ASSERT(btlActionParticipateTurn, pVtbl, 0);
+OFFSET_ASSERT(btlActionParticipateTurn, pOwner, 8);
+OFFSET_ASSERT(btlActionParticipateTurn, actionKind, 16);
+OFFSET_ASSERT(btlActionParticipateTurn, actionWork, 18);
+OFFSET_ASSERT(btlActionParticipateTurn, pActorRefHead, 80);
+OFFSET_ASSERT(btlActionParticipateTurn, pTargetRef, 88);
+OFFSET_ASSERT(btlActionParticipateTurn, pTargetWork, 96);
+OFFSET_ASSERT(btlActionParticipateTurn, selectIndex, 408);
+OFFSET_ASSERT(btlActionParticipateTurn, turnWork, 412);
+OFFSET_ASSERT(btlActionParticipateTurn, turnCount, 2692);
 
 #ifdef __cplusplus
-struct btlActionParticipate_tag
+/// Size 0x1A0.
+class btlActionParticipate_tag
 {
-    s64 flags;
-    u8 unk10[24];
-    s64 pLink;
-    s64 pUnitRef;
-    u8 unk38[356];
-    s16 index;
-    s16 num;
+public:
+    s64 flags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pLink; ///< 0x28
+    s64 pUnitRef; ///< 0x30
+    u8 unk38[356]; ///< 0x38
+    s16 index; ///< 0x19C
+    s16 num; ///< 0x19E
+
     virtual ~btlActionParticipate_tag();
 };
-#else
-struct btlActionParticipate_tag
-{
-    btlActionParticipatetagvtbl_tag *__vftable;
-    s64 flags;
-    u8 unk10[24];
-    s64 pLink;
-    s64 pUnitRef;
-    u8 unk38[356];
-    s16 index;
-    s16 num;
-};
+SIZE_ASSERT(btlActionParticipate_t, 416);
+OFFSET_ASSERT(btlActionParticipate_t, flags, 8);
+OFFSET_ASSERT(btlActionParticipate_t, unk10, 16);
+OFFSET_ASSERT(btlActionParticipate_t, pLink, 40);
+OFFSET_ASSERT(btlActionParticipate_t, pUnitRef, 48);
+OFFSET_ASSERT(btlActionParticipate_t, unk38, 56);
+OFFSET_ASSERT(btlActionParticipate_t, index, 412);
+OFFSET_ASSERT(btlActionParticipate_t, num, 414);
 #endif
-SIZE_ASSERT(btlActionParticipate_tag, 416);
-OFFSET_ASSERT(btlActionParticipate_tag, flags, 8);
-OFFSET_ASSERT(btlActionParticipate_tag, unk10, 16);
-OFFSET_ASSERT(btlActionParticipate_tag, pLink, 40);
-OFFSET_ASSERT(btlActionParticipate_tag, pUnitRef, 48);
-OFFSET_ASSERT(btlActionParticipate_tag, unk38, 56);
-OFFSET_ASSERT(btlActionParticipate_tag, index, 412);
-OFFSET_ASSERT(btlActionParticipate_tag, num, 414);
 
-struct btlActionParticipate_vtbl
+/// Size 0x80.
+typedef struct btlActionPartyListItem_tag
 {
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    void *vf3;
-    void *vf4;
-    void *vf5;
-    void *vf6;
-    void *vf7;
-    void *vf8;
-    void *vf9;
-    void *vf10;
-    void *vf11;
-    void *vf12;
-    void *vf13;
-    void *vf14;
-    s64(*vf15)(btlActionParticipate *);
-    void *vf16;
-    s64(*vf17)(btlActionParticipate *);
-};
-SIZE_ASSERT(btlActionParticipate_vtbl, 144);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf1, 8);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf2, 16);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf3, 24);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf4, 32);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf5, 40);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf6, 48);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf7, 56);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf8, 64);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf9, 72);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf10, 80);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf11, 88);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf12, 96);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf13, 104);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf14, 112);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf15, 120);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf16, 128);
-OFFSET_ASSERT(btlActionParticipate_vtbl, vf17, 136);
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+} btlActionPartyListItem;
+SIZE_ASSERT(btlActionPartyListItem, 128);
+OFFSET_ASSERT(btlActionPartyListItem, unk0, 0);
+OFFSET_ASSERT(btlActionPartyListItem, unk78, 120);
 
-struct btlActionParticipatetagvtbl_tag
+/// Size 0x8.
+typedef struct btlActionPartyListItems_tag
 {
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    void *vf3;
-    void *vf4;
-    void *vf5;
-    void *vf6;
-    void *vf7;
-    void *vf8;
-    void *vf9;
-    void *vf10;
-    void *vf11;
-    void *vf12;
-    void *vf13;
-    void *vf14;
-    s64(*vf15)(btlActionParticipate_tag *);
-    s64(*vf16)(btlActionParticipate_tag *);
-};
-SIZE_ASSERT(btlActionParticipatetagvtbl_tag, 136);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf0, 0);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf1, 8);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf2, 16);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf3, 24);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf4, 32);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf5, 40);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf6, 48);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf7, 56);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf8, 64);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf9, 72);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf10, 80);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf11, 88);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf12, 96);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf13, 104);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf14, 112);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf15, 120);
-OFFSET_ASSERT(btlActionParticipatetagvtbl_tag, vf16, 128);
+    btlActionPartyListItem *unk0; ///< 0x0
+} btlActionPartyListItems;
+SIZE_ASSERT(btlActionPartyListItems, 8);
+OFFSET_ASSERT(btlActionPartyListItems, unk0, 0);
 
-struct btlActionPartyListItem_tag
+/// Size 0x30.
+typedef struct btlActionPartyList_tag
 {
-    u8 unk0[120];
-    s64 unk78;
-};
-SIZE_ASSERT(btlActionPartyListItem_tag, 128);
-OFFSET_ASSERT(btlActionPartyListItem_tag, unk0, 0);
-OFFSET_ASSERT(btlActionPartyListItem_tag, unk78, 120);
+    u8 header[32]; ///< 0x0
+    btlActionPartyNode *pListTail; ///< 0x20
+    btlActionPartyListItems *pListHead; ///< 0x28
+} btlActionPartyList;
+SIZE_ASSERT(btlActionPartyList, 48);
+OFFSET_ASSERT(btlActionPartyList, header, 0);
+OFFSET_ASSERT(btlActionPartyList, pListTail, 32);
+OFFSET_ASSERT(btlActionPartyList, pListHead, 40);
 
-struct btlActionPartyListItems_tag
+/// Size 0x10.
+typedef struct btlActionPartyNode_tag
 {
-    btlActionPartyListItem_tag *unk0;
-};
-SIZE_ASSERT(btlActionPartyListItems_tag, 8);
-OFFSET_ASSERT(btlActionPartyListItems_tag, unk0, 0);
-
-struct btlActionPartyList_tag
-{
-    u8 header[32];
-    btlActionPartyNode_tag *pListTail;
-    btlActionPartyListItems_tag *pListHead;
-};
-SIZE_ASSERT(btlActionPartyList_tag, 48);
-OFFSET_ASSERT(btlActionPartyList_tag, header, 0);
-OFFSET_ASSERT(btlActionPartyList_tag, pListTail, 32);
-OFFSET_ASSERT(btlActionPartyList_tag, pListHead, 40);
-
-struct btlActionPartyNode_tag
-{
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionPartyNode_tag, 16);
-OFFSET_ASSERT(btlActionPartyNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionPartyNode_tag, pNext, 8);
-
-struct btlActionPointerListVtbl_tag
-{
-    u8 unk0[24];
-    s64 pDestroyNode;
-};
-SIZE_ASSERT(btlActionPointerListVtbl_tag, 32);
-OFFSET_ASSERT(btlActionPointerListVtbl_tag, unk0, 0);
-OFFSET_ASSERT(btlActionPointerListVtbl_tag, pDestroyNode, 24);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionPartyNode;
+SIZE_ASSERT(btlActionPartyNode, 16);
+OFFSET_ASSERT(btlActionPartyNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionPartyNode, pNext, 8);
 
 #ifdef __cplusplus
-struct btlActionPointerList_tag
+/// Size 0x20.
+class btlActionPointerList_tag
 {
-    s64 pHead;
-    s64 pTail;
-    s32 count;
-    u8 unk1c[4];
+public:
+    s64 pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    s32 count; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+
     virtual ~btlActionPointerList_tag();
 };
-#else
-struct btlActionPointerList_tag
-{
-    btlActionPointerListtagvtbl_tag *__vftable;
-    s64 pHead;
-    s64 pTail;
-    s32 count;
-    u8 unk1c[4];
-};
+SIZE_ASSERT(btlActionPointerList, 32);
+OFFSET_ASSERT(btlActionPointerList, pHead, 8);
+OFFSET_ASSERT(btlActionPointerList, pTail, 16);
+OFFSET_ASSERT(btlActionPointerList, count, 24);
+OFFSET_ASSERT(btlActionPointerList, unk1c, 28);
 #endif
-SIZE_ASSERT(btlActionPointerList_tag, 32);
-OFFSET_ASSERT(btlActionPointerList_tag, pHead, 8);
-OFFSET_ASSERT(btlActionPointerList_tag, pTail, 16);
-OFFSET_ASSERT(btlActionPointerList_tag, count, 24);
-OFFSET_ASSERT(btlActionPointerList_tag, unk1c, 28);
 
-struct btlActionPointerListtagvtbl_tag
+/// Size 0x10.
+typedef struct btlActionPtrLinkNode_tag
 {
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    s64(*vf3)(btlActionPointerList_tag *);
-};
-SIZE_ASSERT(btlActionPointerListtagvtbl_tag, 32);
-OFFSET_ASSERT(btlActionPointerListtagvtbl_tag, vf0, 0);
-OFFSET_ASSERT(btlActionPointerListtagvtbl_tag, vf1, 8);
-OFFSET_ASSERT(btlActionPointerListtagvtbl_tag, vf2, 16);
-OFFSET_ASSERT(btlActionPointerListtagvtbl_tag, vf3, 24);
+    btlActionPtrLinkNode *pVtbl; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionPtrLinkNode;
+SIZE_ASSERT(btlActionPtrLinkNode, 16);
+OFFSET_ASSERT(btlActionPtrLinkNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionPtrLinkNode, pPrev, 8);
 
-struct btlActionResultWork_tag
+/// Size 0x280.
+typedef struct btlActionResultWork_tag
 {
-    u8 header[272];
-    s64 pUnitList;
-    u8 listNode[56];
-    s64 pTargetList;
-    u8 targetData[292];
-    s32 state;
-};
-SIZE_ASSERT(btlActionResultWork_tag, 640);
-OFFSET_ASSERT(btlActionResultWork_tag, header, 0);
-OFFSET_ASSERT(btlActionResultWork_tag, pUnitList, 272);
-OFFSET_ASSERT(btlActionResultWork_tag, listNode, 280);
-OFFSET_ASSERT(btlActionResultWork_tag, pTargetList, 336);
-OFFSET_ASSERT(btlActionResultWork_tag, targetData, 344);
-OFFSET_ASSERT(btlActionResultWork_tag, state, 636);
+    u8 header[272]; ///< 0x0
+    s64 pUnitList; ///< 0x110
+    u8 listNode[56]; ///< 0x118
+    s64 pTargetList; ///< 0x150
+    u8 targetData[292]; ///< 0x158
+    s32 state; ///< 0x27C
+} btlActionResultWork;
+SIZE_ASSERT(btlActionResultWork, 640);
+OFFSET_ASSERT(btlActionResultWork, header, 0);
+OFFSET_ASSERT(btlActionResultWork, pUnitList, 272);
+OFFSET_ASSERT(btlActionResultWork, listNode, 280);
+OFFSET_ASSERT(btlActionResultWork, pTargetList, 336);
+OFFSET_ASSERT(btlActionResultWork, targetData, 344);
+OFFSET_ASSERT(btlActionResultWork, state, 636);
 
-struct btlActionRetData_tag
+/// Size 0x10.
+typedef struct btlActionRetData_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionRetData_tag, 16);
-OFFSET_ASSERT(btlActionRetData_tag, unk0, 0);
-OFFSET_ASSERT(btlActionRetData_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionRetData;
+SIZE_ASSERT(btlActionRetData, 16);
+OFFSET_ASSERT(btlActionRetData, unk0, 0);
+OFFSET_ASSERT(btlActionRetData, unk8, 8);
 
-struct btlActionSkillCheckData_tag
+/// Size 0x54.
+typedef struct btlActionSkillCheckData_tag
 {
-    u8 header[80];
-    s32 targetType;
-};
-SIZE_ASSERT(btlActionSkillCheckData_tag, 84);
-OFFSET_ASSERT(btlActionSkillCheckData_tag, header, 0);
-OFFSET_ASSERT(btlActionSkillCheckData_tag, targetType, 80);
+    u8 header[80]; ///< 0x0
+    s32 targetType; ///< 0x50
+} btlActionSkillCheckData;
+SIZE_ASSERT(btlActionSkillCheckData, 84);
+OFFSET_ASSERT(btlActionSkillCheckData, header, 0);
+OFFSET_ASSERT(btlActionSkillCheckData, targetType, 80);
 
-struct btlActionSkillSelectWork_tag
+/// Size 0x118.
+typedef struct btlActionSkillSelectWork_tag
 {
-    u8 unk0[272];
-    s64 pUnitLinkHolder;
-};
-SIZE_ASSERT(btlActionSkillSelectWork_tag, 280);
-OFFSET_ASSERT(btlActionSkillSelectWork_tag, unk0, 0);
-OFFSET_ASSERT(btlActionSkillSelectWork_tag, pUnitLinkHolder, 272);
+    u8 unk0[24]; ///< 0x0
+    btlActionUnitLinkHolder *pLinkHolder; ///< 0x18
+    u8 unk20[120]; ///< 0x20
+    btlActionPtrLinkNode *pPtrLink; ///< 0x98
+#ifdef __cplusplus
+    btlActionAffinityData *pAffinity; ///< 0xA0
+#else
+    void *pAffinity; ///< 0xA0
+#endif
+    u8 unka8[104]; ///< 0xA8
+    s64 pUnitLinkHolder; ///< 0x110
+} btlActionSkillSelectWork;
+SIZE_ASSERT(btlActionSkillSelectWork, 280);
+OFFSET_ASSERT(btlActionSkillSelectWork, unk0, 0);
+OFFSET_ASSERT(btlActionSkillSelectWork, pLinkHolder, 24);
+OFFSET_ASSERT(btlActionSkillSelectWork, unk20, 32);
+OFFSET_ASSERT(btlActionSkillSelectWork, pPtrLink, 152);
+OFFSET_ASSERT(btlActionSkillSelectWork, pAffinity, 160);
+OFFSET_ASSERT(btlActionSkillSelectWork, unka8, 168);
+OFFSET_ASSERT(btlActionSkillSelectWork, pUnitLinkHolder, 272);
 
-struct btlActionSmartPointerTarget_tag
+/// Size 0x10.
+typedef struct btlActionSmartPointerTarget_tag
 {
-    u8 unk0[8];
-    s64 pAllocator;
-};
-SIZE_ASSERT(btlActionSmartPointerTarget_tag, 16);
-OFFSET_ASSERT(btlActionSmartPointerTarget_tag, unk0, 0);
-OFFSET_ASSERT(btlActionSmartPointerTarget_tag, pAllocator, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pAllocator; ///< 0x8
+} btlActionSmartPointerTarget;
+SIZE_ASSERT(btlActionSmartPointerTarget, 16);
+OFFSET_ASSERT(btlActionSmartPointerTarget, unk0, 0);
+OFFSET_ASSERT(btlActionSmartPointerTarget, pAllocator, 8);
 
-struct btlActionSmartPointer_tag
+/// Size 0x8.
+typedef struct btlActionSmartPointer_tag
 {
-    btlActionRetData_tag *unk0;
-};
-SIZE_ASSERT(btlActionSmartPointer_tag, 8);
-OFFSET_ASSERT(btlActionSmartPointer_tag, unk0, 0);
-
-struct btlActionSmartPtrListData_tag
-{
-    btlActionPointerListVtbl_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlActionSmartPtrListData_tag, 32);
-OFFSET_ASSERT(btlActionSmartPtrListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlActionSmartPtrListData_tag, pHead, 8);
-OFFSET_ASSERT(btlActionSmartPtrListData_tag, unk10, 16);
-OFFSET_ASSERT(btlActionSmartPtrListData_tag, unk18, 24);
-
-struct btlActionStateObject_tag
-{
-    u8 pVtbl[80];
-    s64 pActorRefHead;
-    s64 pActorRef;
-    u8 pTargetWork[464];
-    s64 pStateFunc;
-    s64 stateParam;
-};
-SIZE_ASSERT(btlActionStateObject_tag, 576);
-OFFSET_ASSERT(btlActionStateObject_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionStateObject_tag, pActorRefHead, 80);
-OFFSET_ASSERT(btlActionStateObject_tag, pActorRef, 88);
-OFFSET_ASSERT(btlActionStateObject_tag, pTargetWork, 96);
-OFFSET_ASSERT(btlActionStateObject_tag, pStateFunc, 560);
-OFFSET_ASSERT(btlActionStateObject_tag, stateParam, 568);
-
-struct btlActionStateOwner_tag
-{
-    u8 pVtbl[560];
-    s64 pStateFunc;
-    s64 stateParam;
-};
-SIZE_ASSERT(btlActionStateOwner_tag, 576);
-OFFSET_ASSERT(btlActionStateOwner_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionStateOwner_tag, pStateFunc, 560);
-OFFSET_ASSERT(btlActionStateOwner_tag, stateParam, 568);
-
-struct btlActionSurrenderState_tag
-{
-    u8 unk0[8];
-    s64 flags;
-    u8 unk10[24];
-    s64 pNodeHead;
-    s64 pList;
-    u8 unk38[24];
-    s64 pListLink;
-    s64 pSmartRef;
-    u8 unk60[48];
-    s64 pTarget;
-    s64 pCamera;
-    u8 unka0[252];
-    s16 index;
-    s16 count;
-    u8 unk1a0[144];
-    s64 pStateFunc;
-    s64 stateArg;
-    u8 unk240[672];
-    u8 mode;
-    u8 unk4e1[7];
-};
-SIZE_ASSERT(btlActionSurrenderState_tag, 1256);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk0, 0);
-OFFSET_ASSERT(btlActionSurrenderState_tag, flags, 8);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk10, 16);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pNodeHead, 40);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pList, 48);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk38, 56);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pListLink, 80);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pSmartRef, 88);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk60, 96);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pTarget, 144);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pCamera, 152);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unka0, 160);
-OFFSET_ASSERT(btlActionSurrenderState_tag, index, 412);
-OFFSET_ASSERT(btlActionSurrenderState_tag, count, 414);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk1a0, 416);
-OFFSET_ASSERT(btlActionSurrenderState_tag, pStateFunc, 560);
-OFFSET_ASSERT(btlActionSurrenderState_tag, stateArg, 568);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk240, 576);
-OFFSET_ASSERT(btlActionSurrenderState_tag, mode, 1248);
-OFFSET_ASSERT(btlActionSurrenderState_tag, unk4e1, 1249);
-
-struct btlActionSwitchPersonaState_tag
-{
-    u8 unk0[8];
-    s64 flags;
-    u8 unk10[64];
-    s64 pPendingLink;
-    s64 pUnit;
-    u8 unk60[16];
-    s64 pSwitchNode;
-    s64 pEffect;
-    u8 unk80[432];
-    s64 pStateFunc;
-    s64 stateArg;
-};
-SIZE_ASSERT(btlActionSwitchPersonaState_tag, 576);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, unk0, 0);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, flags, 8);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, unk10, 16);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, pPendingLink, 80);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, pUnit, 88);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, unk60, 96);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, pSwitchNode, 112);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, pEffect, 120);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, unk80, 128);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, pStateFunc, 560);
-OFFSET_ASSERT(btlActionSwitchPersonaState_tag, stateArg, 568);
-
-struct btlActionTalkParams_tag
-{
-    u8 unk0[48];
-    s32 mode;
-};
-SIZE_ASSERT(btlActionTalkParams_tag, 52);
-OFFSET_ASSERT(btlActionTalkParams_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTalkParams_tag, mode, 48);
-
-struct btlActionTalkWork_tag
-{
-    u8 header[24];
-    btlActionTalkParams_tag *pData;
-};
-SIZE_ASSERT(btlActionTalkWork_tag, 32);
-OFFSET_ASSERT(btlActionTalkWork_tag, header, 0);
-OFFSET_ASSERT(btlActionTalkWork_tag, pData, 24);
-
-struct btlActionTargetLink_tag
-{
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionTargetLink_tag, 16);
-OFFSET_ASSERT(btlActionTargetLink_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTargetLink_tag, pNext, 8);
-
-struct btlActionTargetListRefNode_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlActionTargetListRefNode_tag, 16);
-OFFSET_ASSERT(btlActionTargetListRefNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionTargetListRefNode_tag, pPrev, 8);
-
-struct btlActionTargetNode_tag
-{
-    u8 unk0[24];
-    btlActionTargetLink_tag *pLink;
-};
-SIZE_ASSERT(btlActionTargetNode_tag, 32);
-OFFSET_ASSERT(btlActionTargetNode_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTargetNode_tag, pLink, 24);
-
-struct btlActionTurnActorRefNode_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlActionTurnActorRefNode_tag, 16);
-OFFSET_ASSERT(btlActionTurnActorRefNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionTurnActorRefNode_tag, pPrev, 8);
-
-struct btlActionTurnArgBody_tag
-{
-    u8 unk0[264];
-    s64 unk108;
-};
-SIZE_ASSERT(btlActionTurnArgBody_tag, 272);
-OFFSET_ASSERT(btlActionTurnArgBody_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTurnArgBody_tag, unk108, 264);
-
-struct btlActionTurnArgExtra_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionTurnArgExtra_tag, 16);
-OFFSET_ASSERT(btlActionTurnArgExtra_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTurnArgExtra_tag, unk8, 8);
-
-struct btlActionTurnArgLink_tag
-{
-    btlActionTurnArgBody_tag *unk0;
-};
-SIZE_ASSERT(btlActionTurnArgLink_tag, 8);
-OFFSET_ASSERT(btlActionTurnArgLink_tag, unk0, 0);
-
-struct btlActionTurnArg_tag
-{
-    u8 unk0[32];
-    btlActionTurnArgExtra_tag *unk20;
-    btlActionTurnArgLink_tag *unk28;
-};
-SIZE_ASSERT(btlActionTurnArg_tag, 48);
-OFFSET_ASSERT(btlActionTurnArg_tag, unk0, 0);
-OFFSET_ASSERT(btlActionTurnArg_tag, unk20, 32);
-OFFSET_ASSERT(btlActionTurnArg_tag, unk28, 40);
-
-struct btlActionTurnTargetObject_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlActionTurnTargetObject_tag, 16);
-OFFSET_ASSERT(btlActionTurnTargetObject_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionTurnTargetObject_tag, pPrev, 8);
-
-struct btlActionTurnTargetRef_tag
-{
-    u8 link[24];
-    btlActionTurnTargetObject_tag *pObject;
-};
-SIZE_ASSERT(btlActionTurnTargetRef_tag, 32);
-OFFSET_ASSERT(btlActionTurnTargetRef_tag, link, 0);
-OFFSET_ASSERT(btlActionTurnTargetRef_tag, pObject, 24);
-
-struct btlActionUnitInfoNode_tag
-{
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionUnitInfoNode_tag, 16);
-OFFSET_ASSERT(btlActionUnitInfoNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionUnitInfoNode_tag, pNext, 8);
-
-struct btlActionUnitListEntry_tag
-{
-    u8 unk0[120];
-    s64 pCheckFunc;
-};
-SIZE_ASSERT(btlActionUnitListEntry_tag, 128);
-OFFSET_ASSERT(btlActionUnitListEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlActionUnitListEntry_tag, pCheckFunc, 120);
-
-struct btlActionUnitListItem_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionUnitListItem_tag, 16);
-OFFSET_ASSERT(btlActionUnitListItem_tag, unk0, 0);
-OFFSET_ASSERT(btlActionUnitListItem_tag, unk8, 8);
-
-struct btlActionUnitListWork_tag
-{
-    btlActionUnitListEntry_tag *pVtbl;
-    s64 pOwner;
-    u8 listNode[24];
-    btlActionUnitNode_tag *pListTail;
-    btlActionUnitListItem_tag *pUnit;
-};
-SIZE_ASSERT(btlActionUnitListWork_tag, 56);
-OFFSET_ASSERT(btlActionUnitListWork_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionUnitListWork_tag, pOwner, 8);
-OFFSET_ASSERT(btlActionUnitListWork_tag, listNode, 16);
-OFFSET_ASSERT(btlActionUnitListWork_tag, pListTail, 40);
-OFFSET_ASSERT(btlActionUnitListWork_tag, pUnit, 48);
-
-struct btlActionUnitNode_tag
-{
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionUnitNode_tag, 16);
-OFFSET_ASSERT(btlActionUnitNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionUnitNode_tag, pNext, 8);
-
-struct btlActionUnitStateData_tag
-{
-    u8 header[40];
-    btlActionUnitStateNode_tag *pListTail;
-};
-SIZE_ASSERT(btlActionUnitStateData_tag, 48);
-OFFSET_ASSERT(btlActionUnitStateData_tag, header, 0);
-OFFSET_ASSERT(btlActionUnitStateData_tag, pListTail, 40);
-
-struct btlActionUnitStateNode_tag
-{
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlActionUnitStateNode_tag, 16);
-OFFSET_ASSERT(btlActionUnitStateNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlActionUnitStateNode_tag, pNext, 8);
-
-struct btlActionUnitStateWork_tag
-{
-    u8 header[24];
-    btlActionUnitStateData_tag *pData;
-};
-SIZE_ASSERT(btlActionUnitStateWork_tag, 32);
-OFFSET_ASSERT(btlActionUnitStateWork_tag, header, 0);
-OFFSET_ASSERT(btlActionUnitStateWork_tag, pData, 24);
-
-struct btlActionUnitStatus_tag
-{
-    u8 header[96];
-    s32 state;
-};
-SIZE_ASSERT(btlActionUnitStatus_tag, 100);
-OFFSET_ASSERT(btlActionUnitStatus_tag, header, 0);
-OFFSET_ASSERT(btlActionUnitStatus_tag, state, 96);
-
-struct btlBadStatusArg_tag
-{
-    u8 unk0[120];
-    s64 unk78;
-    s64 unk80;
-};
-SIZE_ASSERT(btlBadStatusArg_tag, 136);
-OFFSET_ASSERT(btlBadStatusArg_tag, unk0, 0);
-OFFSET_ASSERT(btlBadStatusArg_tag, unk78, 120);
-OFFSET_ASSERT(btlBadStatusArg_tag, unk80, 128);
-
-struct btlBadStatusRecoveryUnitCtx_tag
-{
-    u8 unk0[272];
-    btlRecoveryRollUnitList_tag *pUnitList;
-    u8 unk118[348];
-    s32 flags;
-};
-SIZE_ASSERT(btlBadStatusRecoveryUnitCtx_tag, 632);
-OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx_tag, pUnitList, 272);
-OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx_tag, unk118, 280);
-OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx_tag, flags, 628);
-
-struct btlBossActionParamLink_tag
-{
-    u8 unk0[8];
-    s64 pParam;
-};
-SIZE_ASSERT(btlBossActionParamLink_tag, 16);
-OFFSET_ASSERT(btlBossActionParamLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossActionParamLink_tag, pParam, 8);
-
-struct btlBossActionParam_tag
-{
-    u8 unk0[80];
-    btlBossActionParamLink_tag *pLink;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlBossActionParam_tag, 96);
-OFFSET_ASSERT(btlBossActionParam_tag, unk0, 0);
-OFFSET_ASSERT(btlBossActionParam_tag, pLink, 80);
-OFFSET_ASSERT(btlBossActionParam_tag, pOwner, 88);
-
-struct btlBossEndTurnActionRef_tag
-{
-    u8 unk0[8];
-    s64 flags;
-    u8 unk10[24];
-    s64 pLink;
-    s64 pStateData;
-};
-SIZE_ASSERT(btlBossEndTurnActionRef_tag, 56);
-OFFSET_ASSERT(btlBossEndTurnActionRef_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEndTurnActionRef_tag, flags, 8);
-OFFSET_ASSERT(btlBossEndTurnActionRef_tag, unk10, 16);
-OFFSET_ASSERT(btlBossEndTurnActionRef_tag, pLink, 40);
-OFFSET_ASSERT(btlBossEndTurnActionRef_tag, pStateData, 48);
-
-struct btlBossFormationUnitFlags_tag
-{
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 stateFlags;
-};
-SIZE_ASSERT(btlBossFormationUnitFlags_tag, 632);
-OFFSET_ASSERT(btlBossFormationUnitFlags_tag, unk0, 0);
-OFFSET_ASSERT(btlBossFormationUnitFlags_tag, stateFlags, 624);
-
-struct btlBossPyramidVf80ArgsNode_tag
-{
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlBossPyramidVf80ArgsNode_tag, 16);
-OFFSET_ASSERT(btlBossPyramidVf80ArgsNode_tag, unk0, 0);
-OFFSET_ASSERT(btlBossPyramidVf80ArgsNode_tag, pOwner, 8);
-
-struct btlBossPyramidVf80Args_tag
-{
-    u8 unk0[8];
-    s64 pUnit;
-    u8 unk10[24];
-    btlBossPyramidVf80ArgsNode_tag *pNode;
-    s64 pActor;
-};
-SIZE_ASSERT(btlBossPyramidVf80Args_tag, 56);
-OFFSET_ASSERT(btlBossPyramidVf80Args_tag, unk0, 0);
-OFFSET_ASSERT(btlBossPyramidVf80Args_tag, pUnit, 8);
-OFFSET_ASSERT(btlBossPyramidVf80Args_tag, unk10, 16);
-OFFSET_ASSERT(btlBossPyramidVf80Args_tag, pNode, 40);
-OFFSET_ASSERT(btlBossPyramidVf80Args_tag, pActor, 48);
-
-struct btlCameraMatrix_tag
-{
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(btlCameraMatrix_tag, 64);
-OFFSET_ASSERT(btlCameraMatrix_tag, m00, 0);
-OFFSET_ASSERT(btlCameraMatrix_tag, m01, 4);
-OFFSET_ASSERT(btlCameraMatrix_tag, m02, 8);
-OFFSET_ASSERT(btlCameraMatrix_tag, m03, 12);
-OFFSET_ASSERT(btlCameraMatrix_tag, m10, 16);
-OFFSET_ASSERT(btlCameraMatrix_tag, m11, 20);
-OFFSET_ASSERT(btlCameraMatrix_tag, m12, 24);
-OFFSET_ASSERT(btlCameraMatrix_tag, m13, 28);
-OFFSET_ASSERT(btlCameraMatrix_tag, m20, 32);
-OFFSET_ASSERT(btlCameraMatrix_tag, m21, 36);
-OFFSET_ASSERT(btlCameraMatrix_tag, m22, 40);
-OFFSET_ASSERT(btlCameraMatrix_tag, m23, 44);
-OFFSET_ASSERT(btlCameraMatrix_tag, m30, 48);
-OFFSET_ASSERT(btlCameraMatrix_tag, m31, 52);
-OFFSET_ASSERT(btlCameraMatrix_tag, m32, 56);
-OFFSET_ASSERT(btlCameraMatrix_tag, m33, 60);
-
-struct btlCommandviewPackage_tag
-{
-    u8 unk0[16];
-    s64 flags;
-};
-SIZE_ASSERT(btlCommandviewPackage_tag, 24);
-OFFSET_ASSERT(btlCommandviewPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlCommandviewPackage_tag, flags, 16);
-
-struct btlCutsceneCmdAreaListVtbl_tag
-{
-    u8 unk0[8];
-    s64 pNode;
-};
-SIZE_ASSERT(btlCutsceneCmdAreaListVtbl_tag, 16);
-OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl_tag, pNode, 8);
-
-struct btlJoinCheckContext_tag
-{
-    u8 unk0[24];
-    btlJoinListArgTag_tag *pJoinTag;
-};
-SIZE_ASSERT(btlJoinCheckContext_tag, 32);
-OFFSET_ASSERT(btlJoinCheckContext_tag, unk0, 0);
-OFFSET_ASSERT(btlJoinCheckContext_tag, pJoinTag, 24);
-
-struct btlJoinListArgTagLink_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlJoinListArgTagLink_tag, 16);
-OFFSET_ASSERT(btlJoinListArgTagLink_tag, unk0, 0);
-OFFSET_ASSERT(btlJoinListArgTagLink_tag, unk8, 8);
+    btlActionRetData *unk0; ///< 0x0
+} btlActionSmartPointer;
+SIZE_ASSERT(btlActionSmartPointer, 8);
+OFFSET_ASSERT(btlActionSmartPointer, unk0, 0);
 
 #ifdef __cplusplus
-struct btlJoinListArgTag_tag
+/// Size 0x20.
+class btlActionSmartPtrListData_tag
 {
-    u8 unk8[16];
-    btlJoinListArgTagLink_tag *pLink;
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
+
+    virtual ~btlActionSmartPtrListData_tag();
+};
+SIZE_ASSERT(btlActionSmartPtrListData, 32);
+OFFSET_ASSERT(btlActionSmartPtrListData, pHead, 8);
+OFFSET_ASSERT(btlActionSmartPtrListData, unk10, 16);
+OFFSET_ASSERT(btlActionSmartPtrListData, unk18, 24);
+#endif
+
+/// Size 0x240.
+typedef struct btlActionStateObject_tag
+{
+    u8 pVtbl[80]; ///< 0x0
+    s64 pActorRefHead; ///< 0x50
+    s64 pActorRef; ///< 0x58
+    u8 pTargetWork[464]; ///< 0x60
+    s64 pStateFunc; ///< 0x230
+    s64 stateParam; ///< 0x238
+} btlActionStateObject;
+SIZE_ASSERT(btlActionStateObject, 576);
+OFFSET_ASSERT(btlActionStateObject, pVtbl, 0);
+OFFSET_ASSERT(btlActionStateObject, pActorRefHead, 80);
+OFFSET_ASSERT(btlActionStateObject, pActorRef, 88);
+OFFSET_ASSERT(btlActionStateObject, pTargetWork, 96);
+OFFSET_ASSERT(btlActionStateObject, pStateFunc, 560);
+OFFSET_ASSERT(btlActionStateObject, stateParam, 568);
+
+/// Size 0x240.
+typedef struct btlActionStateOwner_tag
+{
+    u8 pVtbl[560]; ///< 0x0
+    s64 pStateFunc; ///< 0x230
+    s64 stateParam; ///< 0x238
+} btlActionStateOwner;
+SIZE_ASSERT(btlActionStateOwner, 576);
+OFFSET_ASSERT(btlActionStateOwner, pVtbl, 0);
+OFFSET_ASSERT(btlActionStateOwner, pStateFunc, 560);
+OFFSET_ASSERT(btlActionStateOwner, stateParam, 568);
+
+/// Size 0x4E8.
+typedef struct btlActionSurrenderState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 flags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pNodeHead; ///< 0x28
+    s64 pList; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 pListLink; ///< 0x50
+    s64 pSmartRef; ///< 0x58
+    u8 unk60[48]; ///< 0x60
+    s64 pTarget; ///< 0x90
+    s64 pCamera; ///< 0x98
+    u8 unka0[252]; ///< 0xA0
+    s16 index; ///< 0x19C
+    s16 count; ///< 0x19E
+    u8 unk1a0[144]; ///< 0x1A0
+    s64 pStateFunc; ///< 0x230
+    s64 stateArg; ///< 0x238
+    u8 unk240[672]; ///< 0x240
+    u8 mode; ///< 0x4E0
+    u8 unk4e1[7]; ///< 0x4E1
+} btlActionSurrenderState;
+SIZE_ASSERT(btlActionSurrenderState, 1256);
+OFFSET_ASSERT(btlActionSurrenderState, unk0, 0);
+OFFSET_ASSERT(btlActionSurrenderState, flags, 8);
+OFFSET_ASSERT(btlActionSurrenderState, unk10, 16);
+OFFSET_ASSERT(btlActionSurrenderState, pNodeHead, 40);
+OFFSET_ASSERT(btlActionSurrenderState, pList, 48);
+OFFSET_ASSERT(btlActionSurrenderState, unk38, 56);
+OFFSET_ASSERT(btlActionSurrenderState, pListLink, 80);
+OFFSET_ASSERT(btlActionSurrenderState, pSmartRef, 88);
+OFFSET_ASSERT(btlActionSurrenderState, unk60, 96);
+OFFSET_ASSERT(btlActionSurrenderState, pTarget, 144);
+OFFSET_ASSERT(btlActionSurrenderState, pCamera, 152);
+OFFSET_ASSERT(btlActionSurrenderState, unka0, 160);
+OFFSET_ASSERT(btlActionSurrenderState, index, 412);
+OFFSET_ASSERT(btlActionSurrenderState, count, 414);
+OFFSET_ASSERT(btlActionSurrenderState, unk1a0, 416);
+OFFSET_ASSERT(btlActionSurrenderState, pStateFunc, 560);
+OFFSET_ASSERT(btlActionSurrenderState, stateArg, 568);
+OFFSET_ASSERT(btlActionSurrenderState, unk240, 576);
+OFFSET_ASSERT(btlActionSurrenderState, mode, 1248);
+OFFSET_ASSERT(btlActionSurrenderState, unk4e1, 1249);
+
+/// Size 0x240.
+typedef struct btlActionSwitchPersonaState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 flags; ///< 0x8
+    u8 unk10[64]; ///< 0x10
+    s64 pPendingLink; ///< 0x50
+    s64 pUnit; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 pSwitchNode; ///< 0x70
+    s64 pEffect; ///< 0x78
+    u8 unk80[432]; ///< 0x80
+    s64 pStateFunc; ///< 0x230
+    s64 stateArg; ///< 0x238
+} btlActionSwitchPersonaState;
+SIZE_ASSERT(btlActionSwitchPersonaState, 576);
+OFFSET_ASSERT(btlActionSwitchPersonaState, unk0, 0);
+OFFSET_ASSERT(btlActionSwitchPersonaState, flags, 8);
+OFFSET_ASSERT(btlActionSwitchPersonaState, unk10, 16);
+OFFSET_ASSERT(btlActionSwitchPersonaState, pPendingLink, 80);
+OFFSET_ASSERT(btlActionSwitchPersonaState, pUnit, 88);
+OFFSET_ASSERT(btlActionSwitchPersonaState, unk60, 96);
+OFFSET_ASSERT(btlActionSwitchPersonaState, pSwitchNode, 112);
+OFFSET_ASSERT(btlActionSwitchPersonaState, pEffect, 120);
+OFFSET_ASSERT(btlActionSwitchPersonaState, unk80, 128);
+OFFSET_ASSERT(btlActionSwitchPersonaState, pStateFunc, 560);
+OFFSET_ASSERT(btlActionSwitchPersonaState, stateArg, 568);
+
+/// Size 0x34.
+typedef struct btlActionTalkParams_tag
+{
+    u8 unk0[48]; ///< 0x0
+    s32 mode; ///< 0x30
+} btlActionTalkParams;
+SIZE_ASSERT(btlActionTalkParams, 52);
+OFFSET_ASSERT(btlActionTalkParams, unk0, 0);
+OFFSET_ASSERT(btlActionTalkParams, mode, 48);
+
+/// Size 0x20.
+typedef struct btlActionTalkWork_tag
+{
+    u8 header[24]; ///< 0x0
+    btlActionTalkParams *pData; ///< 0x18
+} btlActionTalkWork;
+SIZE_ASSERT(btlActionTalkWork, 32);
+OFFSET_ASSERT(btlActionTalkWork, header, 0);
+OFFSET_ASSERT(btlActionTalkWork, pData, 24);
+
+/// Size 0x10.
+typedef struct btlActionTargetLink_tag
+{
+    void *pData; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionTargetLink;
+SIZE_ASSERT(btlActionTargetLink, 16);
+OFFSET_ASSERT(btlActionTargetLink, pData, 0);
+OFFSET_ASSERT(btlActionTargetLink, pNext, 8);
+
+/// Size 0x10.
+typedef struct btlActionTargetListRefNode_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionTargetListRefNode;
+SIZE_ASSERT(btlActionTargetListRefNode, 16);
+OFFSET_ASSERT(btlActionTargetListRefNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionTargetListRefNode, pPrev, 8);
+
+/// Size 0x20.
+typedef struct btlActionTargetNode_tag
+{
+    btlSmartPointerNode *pUnit; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    btlActionTargetLink *pLink; ///< 0x18
+} btlActionTargetNode;
+SIZE_ASSERT(btlActionTargetNode, 32);
+OFFSET_ASSERT(btlActionTargetNode, pUnit, 0);
+OFFSET_ASSERT(btlActionTargetNode, unk8, 8);
+OFFSET_ASSERT(btlActionTargetNode, pLink, 24);
+
+/// Size 0x10.
+typedef struct btlActionTurnActorRefNode_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionTurnActorRefNode;
+SIZE_ASSERT(btlActionTurnActorRefNode, 16);
+OFFSET_ASSERT(btlActionTurnActorRefNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionTurnActorRefNode, pPrev, 8);
+
+/// Size 0x110.
+typedef struct btlActionTurnArgBody_tag
+{
+    u8 unk0[264]; ///< 0x0
+    s64 unk108; ///< 0x108
+} btlActionTurnArgBody;
+SIZE_ASSERT(btlActionTurnArgBody, 272);
+OFFSET_ASSERT(btlActionTurnArgBody, unk0, 0);
+OFFSET_ASSERT(btlActionTurnArgBody, unk108, 264);
+
+/// Size 0x10.
+typedef struct btlActionTurnArgExtra_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionTurnArgExtra;
+SIZE_ASSERT(btlActionTurnArgExtra, 16);
+OFFSET_ASSERT(btlActionTurnArgExtra, unk0, 0);
+OFFSET_ASSERT(btlActionTurnArgExtra, unk8, 8);
+
+/// Size 0x8.
+typedef struct btlActionTurnArgLink_tag
+{
+    btlActionTurnArgBody *unk0; ///< 0x0
+} btlActionTurnArgLink;
+SIZE_ASSERT(btlActionTurnArgLink, 8);
+OFFSET_ASSERT(btlActionTurnArgLink, unk0, 0);
+
+/// Size 0x30.
+typedef struct btlActionTurnArg_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlActionTurnArgExtra *unk20; ///< 0x20
+    btlActionTurnArgLink *unk28; ///< 0x28
+} btlActionTurnArg;
+SIZE_ASSERT(btlActionTurnArg, 48);
+OFFSET_ASSERT(btlActionTurnArg, unk0, 0);
+OFFSET_ASSERT(btlActionTurnArg, unk20, 32);
+OFFSET_ASSERT(btlActionTurnArg, unk28, 40);
+
+/// Size 0x10.
+typedef struct btlActionTurnTargetObject_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlActionTurnTargetObject;
+SIZE_ASSERT(btlActionTurnTargetObject, 16);
+OFFSET_ASSERT(btlActionTurnTargetObject, pVtbl, 0);
+OFFSET_ASSERT(btlActionTurnTargetObject, pPrev, 8);
+
+/// Size 0x20.
+typedef struct btlActionTurnTargetRef_tag
+{
+    u8 link[24]; ///< 0x0
+    btlActionTurnTargetObject *pObject; ///< 0x18
+} btlActionTurnTargetRef;
+SIZE_ASSERT(btlActionTurnTargetRef, 32);
+OFFSET_ASSERT(btlActionTurnTargetRef, link, 0);
+OFFSET_ASSERT(btlActionTurnTargetRef, pObject, 24);
+
+/// Size 0x10.
+typedef struct btlActionUnitInfoNode_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionUnitInfoNode;
+SIZE_ASSERT(btlActionUnitInfoNode, 16);
+OFFSET_ASSERT(btlActionUnitInfoNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionUnitInfoNode, pNext, 8);
+
+/// Size 0x30.
+typedef struct btlActionUnitLinkHolder_tag
+{
+    btlActionUnitLinkHolder *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pNode; ///< 0x20
+    s64 pOwner; ///< 0x28
+} btlActionUnitLinkHolder;
+SIZE_ASSERT(btlActionUnitLinkHolder, 48);
+OFFSET_ASSERT(btlActionUnitLinkHolder, pNext, 0);
+OFFSET_ASSERT(btlActionUnitLinkHolder, unk8, 8);
+OFFSET_ASSERT(btlActionUnitLinkHolder, pNode, 32);
+OFFSET_ASSERT(btlActionUnitLinkHolder, pOwner, 40);
+
+/// Size 0x80.
+typedef struct btlActionUnitListEntry_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 pCheckFunc; ///< 0x78
+} btlActionUnitListEntry;
+SIZE_ASSERT(btlActionUnitListEntry, 128);
+OFFSET_ASSERT(btlActionUnitListEntry, unk0, 0);
+OFFSET_ASSERT(btlActionUnitListEntry, pCheckFunc, 120);
+
+/// Size 0x10.
+typedef struct btlActionUnitListItem_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionUnitListItem;
+SIZE_ASSERT(btlActionUnitListItem, 16);
+OFFSET_ASSERT(btlActionUnitListItem, unk0, 0);
+OFFSET_ASSERT(btlActionUnitListItem, unk8, 8);
+
+/// Size 0x38.
+typedef struct btlActionUnitListWork_tag
+{
+    btlActionUnitListEntry *pVtbl; ///< 0x0
+    s64 pOwner; ///< 0x8
+    u8 listNode[24]; ///< 0x10
+    btlActionUnitNode *pListTail; ///< 0x28
+    btlActionUnitListItem *pUnit; ///< 0x30
+} btlActionUnitListWork;
+SIZE_ASSERT(btlActionUnitListWork, 56);
+OFFSET_ASSERT(btlActionUnitListWork, pVtbl, 0);
+OFFSET_ASSERT(btlActionUnitListWork, pOwner, 8);
+OFFSET_ASSERT(btlActionUnitListWork, listNode, 16);
+OFFSET_ASSERT(btlActionUnitListWork, pListTail, 40);
+OFFSET_ASSERT(btlActionUnitListWork, pUnit, 48);
+
+/// Size 0x10.
+typedef struct btlActionUnitNode_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionUnitNode;
+SIZE_ASSERT(btlActionUnitNode, 16);
+OFFSET_ASSERT(btlActionUnitNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionUnitNode, pNext, 8);
+
+/// Size 0x30.
+typedef struct btlActionUnitStateData_tag
+{
+    u8 header[40]; ///< 0x0
+    btlActionUnitStateNode *pListTail; ///< 0x28
+} btlActionUnitStateData;
+SIZE_ASSERT(btlActionUnitStateData, 48);
+OFFSET_ASSERT(btlActionUnitStateData, header, 0);
+OFFSET_ASSERT(btlActionUnitStateData, pListTail, 40);
+
+/// Size 0x10.
+typedef struct btlActionUnitStateNode_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlActionUnitStateNode;
+SIZE_ASSERT(btlActionUnitStateNode, 16);
+OFFSET_ASSERT(btlActionUnitStateNode, pVtbl, 0);
+OFFSET_ASSERT(btlActionUnitStateNode, pNext, 8);
+
+/// Size 0x20.
+typedef struct btlActionUnitStateWork_tag
+{
+    u8 header[24]; ///< 0x0
+    btlActionUnitStateData *pData; ///< 0x18
+} btlActionUnitStateWork;
+SIZE_ASSERT(btlActionUnitStateWork, 32);
+OFFSET_ASSERT(btlActionUnitStateWork, header, 0);
+OFFSET_ASSERT(btlActionUnitStateWork, pData, 24);
+
+/// Size 0x64.
+typedef struct btlActionUnitStatus_tag
+{
+    u8 header[96]; ///< 0x0
+    s32 state; ///< 0x60
+} btlActionUnitStatus;
+SIZE_ASSERT(btlActionUnitStatus, 100);
+OFFSET_ASSERT(btlActionUnitStatus, header, 0);
+OFFSET_ASSERT(btlActionUnitStatus, state, 96);
+
+/// Size 0x88.
+typedef struct btlBadStatusArg_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+    s64 unk80; ///< 0x80
+} btlBadStatusArg;
+SIZE_ASSERT(btlBadStatusArg, 136);
+OFFSET_ASSERT(btlBadStatusArg, unk0, 0);
+OFFSET_ASSERT(btlBadStatusArg, unk78, 120);
+OFFSET_ASSERT(btlBadStatusArg, unk80, 128);
+
+/// Size 0x278.
+typedef struct btlBadStatusRecoveryUnitCtx_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 encountId; ///< 0x4
+    u8 unk8[264]; ///< 0x8
+    btlRecoveryRollUnitList *pUnitList; ///< 0x110
+    u8 unk118[348]; ///< 0x118
+    s32 flags; ///< 0x274
+} btlBadStatusRecoveryUnitCtx;
+SIZE_ASSERT(btlBadStatusRecoveryUnitCtx, 632);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, unk0, 0);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, encountId, 4);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, unk8, 8);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, pUnitList, 272);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, unk118, 280);
+OFFSET_ASSERT(btlBadStatusRecoveryUnitCtx, flags, 628);
+
+/// Size 0x10.
+typedef struct btlBossActionParamLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pParam; ///< 0x8
+} btlBossActionParamLink;
+SIZE_ASSERT(btlBossActionParamLink, 16);
+OFFSET_ASSERT(btlBossActionParamLink, unk0, 0);
+OFFSET_ASSERT(btlBossActionParamLink, pParam, 8);
+
+/// Size 0x60.
+typedef struct btlBossActionParam_tag
+{
+    u8 unk0[40]; ///< 0x0
+    void *pData; ///< 0x28
+    void *pObject; ///< 0x30
+    u8 unk38[16]; ///< 0x38
+    s16 actionId; ///< 0x48
+    u8 unk4a[6]; ///< 0x4A
+    btlBossActionParamLink *pLink; ///< 0x50
+    s64 pOwner; ///< 0x58
+} btlBossActionParam;
+SIZE_ASSERT(btlBossActionParam, 96);
+OFFSET_ASSERT(btlBossActionParam, unk0, 0);
+OFFSET_ASSERT(btlBossActionParam, pData, 40);
+OFFSET_ASSERT(btlBossActionParam, pObject, 48);
+OFFSET_ASSERT(btlBossActionParam, unk38, 56);
+OFFSET_ASSERT(btlBossActionParam, actionId, 72);
+OFFSET_ASSERT(btlBossActionParam, unk4a, 74);
+OFFSET_ASSERT(btlBossActionParam, pLink, 80);
+OFFSET_ASSERT(btlBossActionParam, pOwner, 88);
+
+/// Size 0x38.
+typedef struct btlBossEndTurnActionRef_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 flags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pLink; ///< 0x28
+    s64 pStateData; ///< 0x30
+} btlBossEndTurnActionRef;
+SIZE_ASSERT(btlBossEndTurnActionRef, 56);
+OFFSET_ASSERT(btlBossEndTurnActionRef, pVtbl, 0);
+OFFSET_ASSERT(btlBossEndTurnActionRef, flags, 8);
+OFFSET_ASSERT(btlBossEndTurnActionRef, unk10, 16);
+OFFSET_ASSERT(btlBossEndTurnActionRef, pLink, 40);
+OFFSET_ASSERT(btlBossEndTurnActionRef, pStateData, 48);
+
+/// Size 0x278.
+typedef struct btlBossFormationUnitFlags_tag
+{
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 stateFlags; ///< 0x270
+} btlBossFormationUnitFlags;
+SIZE_ASSERT(btlBossFormationUnitFlags, 632);
+OFFSET_ASSERT(btlBossFormationUnitFlags, unk0, 0);
+OFFSET_ASSERT(btlBossFormationUnitFlags, stateFlags, 624);
+
+/// Size 0x10.
+typedef struct btlBossPyramidVf80ArgsNode_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlBossPyramidVf80ArgsNode;
+SIZE_ASSERT(btlBossPyramidVf80ArgsNode, 16);
+OFFSET_ASSERT(btlBossPyramidVf80ArgsNode, unk0, 0);
+OFFSET_ASSERT(btlBossPyramidVf80ArgsNode, pOwner, 8);
+
+/// Size 0x38.
+typedef struct btlBossPyramidVf80Args_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossPyramidVf80ArgsNode *pNode; ///< 0x28
+    s64 pActor; ///< 0x30
+} btlBossPyramidVf80Args;
+SIZE_ASSERT(btlBossPyramidVf80Args, 56);
+OFFSET_ASSERT(btlBossPyramidVf80Args, unk0, 0);
+OFFSET_ASSERT(btlBossPyramidVf80Args, pUnit, 8);
+OFFSET_ASSERT(btlBossPyramidVf80Args, unk10, 16);
+OFFSET_ASSERT(btlBossPyramidVf80Args, pNode, 40);
+OFFSET_ASSERT(btlBossPyramidVf80Args, pActor, 48);
+
+/// Size 0x30.
+typedef struct btlBossRefListNode_tag
+{
+    void *pLink; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pNext; ///< 0x20
+    s64 pObj; ///< 0x28
+} btlBossRefListNode;
+SIZE_ASSERT(btlBossRefListNode, 48);
+OFFSET_ASSERT(btlBossRefListNode, pLink, 0);
+OFFSET_ASSERT(btlBossRefListNode, unk8, 8);
+OFFSET_ASSERT(btlBossRefListNode, pNext, 32);
+OFFSET_ASSERT(btlBossRefListNode, pObj, 40);
+
+/// Size 0x40.
+typedef struct btlCameraMatrix_tag
+{
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} btlCameraMatrix;
+SIZE_ASSERT(btlCameraMatrix, 64);
+OFFSET_ASSERT(btlCameraMatrix, m00, 0);
+OFFSET_ASSERT(btlCameraMatrix, m01, 4);
+OFFSET_ASSERT(btlCameraMatrix, m02, 8);
+OFFSET_ASSERT(btlCameraMatrix, m03, 12);
+OFFSET_ASSERT(btlCameraMatrix, m10, 16);
+OFFSET_ASSERT(btlCameraMatrix, m11, 20);
+OFFSET_ASSERT(btlCameraMatrix, m12, 24);
+OFFSET_ASSERT(btlCameraMatrix, m13, 28);
+OFFSET_ASSERT(btlCameraMatrix, m20, 32);
+OFFSET_ASSERT(btlCameraMatrix, m21, 36);
+OFFSET_ASSERT(btlCameraMatrix, m22, 40);
+OFFSET_ASSERT(btlCameraMatrix, m23, 44);
+OFFSET_ASSERT(btlCameraMatrix, m30, 48);
+OFFSET_ASSERT(btlCameraMatrix, m31, 52);
+OFFSET_ASSERT(btlCameraMatrix, m32, 56);
+OFFSET_ASSERT(btlCameraMatrix, m33, 60);
+
+/// Size 0x18.
+typedef struct btlCommandviewPackage_tag
+{
+    s64 pSavedRef; ///< 0x0
+    s64 pNext; ///< 0x8
+    s64 flags; ///< 0x10
+} btlCommandviewPackage;
+SIZE_ASSERT(btlCommandviewPackage, 24);
+OFFSET_ASSERT(btlCommandviewPackage, pSavedRef, 0);
+OFFSET_ASSERT(btlCommandviewPackage, pNext, 8);
+OFFSET_ASSERT(btlCommandviewPackage, flags, 16);
+
+/// Size 0x10.
+typedef struct btlCutsceneCmdAreaListVtbl_tag
+{
+    void *pVtbl; ///< 0x0
+    s64 pNode; ///< 0x8
+} btlCutsceneCmdAreaListVtbl;
+SIZE_ASSERT(btlCutsceneCmdAreaListVtbl, 16);
+OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pVtbl, 0);
+OFFSET_ASSERT(btlCutsceneCmdAreaListVtbl, pNode, 8);
+
+/// Size 0x58.
+typedef struct btlEndTurnUnitWork_tag
+{
+    u8 header[48]; ///< 0x0
+    s32 targetId; ///< 0x30
+    u8 targetData[12]; ///< 0x34
+    s64 pUnitList; ///< 0x40
+    u8 unitData[8]; ///< 0x48
+    s32 unitCount; ///< 0x50
+    u8 unitFlags[4]; ///< 0x54
+} btlEndTurnUnitWork;
+SIZE_ASSERT(btlEndTurnUnitWork, 88);
+OFFSET_ASSERT(btlEndTurnUnitWork, header, 0);
+OFFSET_ASSERT(btlEndTurnUnitWork, targetId, 48);
+OFFSET_ASSERT(btlEndTurnUnitWork, targetData, 52);
+OFFSET_ASSERT(btlEndTurnUnitWork, pUnitList, 64);
+OFFSET_ASSERT(btlEndTurnUnitWork, unitData, 72);
+OFFSET_ASSERT(btlEndTurnUnitWork, unitCount, 80);
+OFFSET_ASSERT(btlEndTurnUnitWork, unitFlags, 84);
+
+/// Size 0x20.
+typedef struct btlJoinCheckContext_tag
+{
+    u8 unk0[24]; ///< 0x0
+#ifdef __cplusplus
+    btlJoinListArgTag *pJoinTag; ///< 0x18
+#else
+    void *pJoinTag; ///< 0x18
+#endif
+} btlJoinCheckContext;
+SIZE_ASSERT(btlJoinCheckContext, 32);
+OFFSET_ASSERT(btlJoinCheckContext, unk0, 0);
+OFFSET_ASSERT(btlJoinCheckContext, pJoinTag, 24);
+
+/// Size 0x10.
+typedef struct btlJoinListArgTagLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlJoinListArgTagLink;
+SIZE_ASSERT(btlJoinListArgTagLink, 16);
+OFFSET_ASSERT(btlJoinListArgTagLink, unk0, 0);
+OFFSET_ASSERT(btlJoinListArgTagLink, unk8, 8);
+
+#ifdef __cplusplus
+/// Size 0x20.
+class btlJoinListArgTag_tag
+{
+public:
+    u8 unk8[16]; ///< 0x8
+    btlJoinListArgTagLink *pLink; ///< 0x18
+
     virtual ~btlJoinListArgTag_tag();
 };
-#else
-struct btlJoinListArgTag_tag
-{
-    btlJoinListArgTag_tag_vtbl *__vftable;
-    u8 unk8[16];
-    btlJoinListArgTagLink_tag *pLink;
-};
+SIZE_ASSERT(btlJoinListArgTag, 32);
+OFFSET_ASSERT(btlJoinListArgTag, unk8, 8);
+OFFSET_ASSERT(btlJoinListArgTag, pLink, 24);
 #endif
-SIZE_ASSERT(btlJoinListArgTag_tag, 32);
-OFFSET_ASSERT(btlJoinListArgTag_tag, unk8, 8);
-OFFSET_ASSERT(btlJoinListArgTag_tag, pLink, 24);
 
-struct btlJoinListArgTag_tag_vtbl
+/// Size 0x10.
+typedef struct btlJyokyoHelpActionLink_tag
 {
-    void *vf0;
-    void(*vf1)(btlJoinListArgTag_tag *);
-};
-SIZE_ASSERT(btlJoinListArgTag_tag_vtbl, 16);
-OFFSET_ASSERT(btlJoinListArgTag_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlJoinListArgTag_tag_vtbl, vf1, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlJyokyoHelpActionLink;
+SIZE_ASSERT(btlJyokyoHelpActionLink, 16);
+OFFSET_ASSERT(btlJyokyoHelpActionLink, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpActionLink, pPrev, 8);
 
-struct btlJyokyoHelpActionLink_tag
+/// Size 0x10.
+typedef struct btlJyokyoHelpCameraLink_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlJyokyoHelpActionLink_tag, 16);
-OFFSET_ASSERT(btlJyokyoHelpActionLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpActionLink_tag, pPrev, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlJyokyoHelpCameraLink;
+SIZE_ASSERT(btlJyokyoHelpCameraLink, 16);
+OFFSET_ASSERT(btlJyokyoHelpCameraLink, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpCameraLink, pPrev, 8);
 
-struct btlJyokyoHelpCameraLink_tag
+/// Size 0x50.
+typedef struct btlJyokyoHelpOrderLink_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlJyokyoHelpCameraLink_tag, 16);
-OFFSET_ASSERT(btlJyokyoHelpCameraLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpCameraLink_tag, pPrev, 8);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+    u8 pNext[56]; ///< 0x10
+    btlJyokyoHelpOrderNode *pOrderNode; ///< 0x48
+} btlJyokyoHelpOrderLink;
+SIZE_ASSERT(btlJyokyoHelpOrderLink, 80);
+OFFSET_ASSERT(btlJyokyoHelpOrderLink, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpOrderLink, pPrev, 8);
+OFFSET_ASSERT(btlJyokyoHelpOrderLink, pNext, 16);
+OFFSET_ASSERT(btlJyokyoHelpOrderLink, pOrderNode, 72);
 
-struct btlJyokyoHelpOrderLink_tag
+/// Size 0x10.
+typedef struct btlJyokyoHelpOrderNode_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-    u8 pNext[56];
-    btlJyokyoHelpOrderNode_tag *pOrderNode;
-};
-SIZE_ASSERT(btlJyokyoHelpOrderLink_tag, 80);
-OFFSET_ASSERT(btlJyokyoHelpOrderLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpOrderLink_tag, pPrev, 8);
-OFFSET_ASSERT(btlJyokyoHelpOrderLink_tag, pNext, 16);
-OFFSET_ASSERT(btlJyokyoHelpOrderLink_tag, pOrderNode, 72);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlJyokyoHelpOrderNode;
+SIZE_ASSERT(btlJyokyoHelpOrderNode, 16);
+OFFSET_ASSERT(btlJyokyoHelpOrderNode, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpOrderNode, pNext, 8);
 
-struct btlJyokyoHelpOrderNode_tag
+/// Size 0x240.
+typedef struct btlJyokyoHelpOwner_tag
 {
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlJyokyoHelpOrderNode_tag, 16);
-OFFSET_ASSERT(btlJyokyoHelpOrderNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpOrderNode_tag, pNext, 8);
+    u8 pVtbl[40]; ///< 0x0
+    btlJyokyoHelpCameraLink *pCameraLink; ///< 0x28
+    btlJyokyoHelpOrderLink *pOrderLink; ///< 0x30
+    u8 linkPad[24]; ///< 0x38
+    btlJyokyoHelpActionLink *pActionLink; ///< 0x50
+    s64 pActionList; ///< 0x58
+    u8 nodePad[16]; ///< 0x60
+    btlJyokyoHelpUnitLink *pUnitLink; ///< 0x70
+    s64 pGuiLink; ///< 0x78
+    u8 workData[432]; ///< 0x80
+    s64 helpId; ///< 0x230
+    s64 helpFlag; ///< 0x238
+} btlJyokyoHelpOwner;
+SIZE_ASSERT(btlJyokyoHelpOwner, 576);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pCameraLink, 40);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pOrderLink, 48);
+OFFSET_ASSERT(btlJyokyoHelpOwner, linkPad, 56);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pActionLink, 80);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pActionList, 88);
+OFFSET_ASSERT(btlJyokyoHelpOwner, nodePad, 96);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pUnitLink, 112);
+OFFSET_ASSERT(btlJyokyoHelpOwner, pGuiLink, 120);
+OFFSET_ASSERT(btlJyokyoHelpOwner, workData, 128);
+OFFSET_ASSERT(btlJyokyoHelpOwner, helpId, 560);
+OFFSET_ASSERT(btlJyokyoHelpOwner, helpFlag, 568);
 
-struct btlJyokyoHelpOwner_tag
+/// Size 0x10.
+typedef struct btlJyokyoHelpUnitLink_tag
 {
-    u8 pVtbl[40];
-    btlJyokyoHelpCameraLink_tag *pCameraLink;
-    btlJyokyoHelpOrderLink_tag *pOrderLink;
-    u8 linkPad[24];
-    btlJyokyoHelpActionLink_tag *pActionLink;
-    s64 pActionList;
-    u8 nodePad[16];
-    btlJyokyoHelpUnitLink_tag *pUnitLink;
-    s64 pGuiLink;
-    u8 workData[432];
-    s64 helpId;
-    s64 helpFlag;
-};
-SIZE_ASSERT(btlJyokyoHelpOwner_tag, 576);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pCameraLink, 40);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pOrderLink, 48);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, linkPad, 56);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pActionLink, 80);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pActionList, 88);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, nodePad, 96);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pUnitLink, 112);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, pGuiLink, 120);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, workData, 128);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, helpId, 560);
-OFFSET_ASSERT(btlJyokyoHelpOwner_tag, helpFlag, 568);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlJyokyoHelpUnitLink;
+SIZE_ASSERT(btlJyokyoHelpUnitLink, 16);
+OFFSET_ASSERT(btlJyokyoHelpUnitLink, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpUnitLink, pPrev, 8);
 
-struct btlJyokyoHelpUnitLink_tag
+/// Size 0x18.
+typedef struct btlParticipateActor_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlJyokyoHelpUnitLink_tag, 16);
-OFFSET_ASSERT(btlJyokyoHelpUnitLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpUnitLink_tag, pPrev, 8);
-
-struct btlParticipateActor_tag
-{
-    u8 unk0[16];
-    s64 pTarget;
-};
-SIZE_ASSERT(btlParticipateActor_tag, 24);
-OFFSET_ASSERT(btlParticipateActor_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateActor_tag, pTarget, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pTarget; ///< 0x10
+} btlParticipateActor;
+SIZE_ASSERT(btlParticipateActor, 24);
+OFFSET_ASSERT(btlParticipateActor, unk0, 0);
+OFFSET_ASSERT(btlParticipateActor, pTarget, 16);
 
 #ifdef __cplusplus
-struct btlParticipateBedCallback_tag
+/// Size 0x8.
+class btlParticipateBedCallback_tag
 {
+public:
     virtual ~btlParticipateBedCallback_tag();
 };
-#else
-struct btlParticipateBedCallback_tag
-{
-    btlParticipateBedCallback_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(btlParticipateBedCallback, 8);
 #endif
-SIZE_ASSERT(btlParticipateBedCallback_tag, 8);
-
-struct btlParticipateBedCallback_tag_vtbl
-{
-    void *vf0;
-    void(*vf1)(btlParticipateBedCallback_tag *);
-};
-SIZE_ASSERT(btlParticipateBedCallback_tag_vtbl, 16);
-OFFSET_ASSERT(btlParticipateBedCallback_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlParticipateBedCallback_tag_vtbl, vf1, 8);
-
-struct btlParticipateBedPointerListVtbl_tag
-{
-    u8 unk0[24];
-    s64 pDestroyNode;
-};
-SIZE_ASSERT(btlParticipateBedPointerListVtbl_tag, 32);
-OFFSET_ASSERT(btlParticipateBedPointerListVtbl_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateBedPointerListVtbl_tag, pDestroyNode, 24);
-
-struct btlParticipateBedSmartPtrListData_tag
-{
-    btlParticipateBedPointerListVtbl_tag *__vftable;
-    s64 pCallback;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlParticipateBedSmartPtrListData_tag, 32);
-OFFSET_ASSERT(btlParticipateBedSmartPtrListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlParticipateBedSmartPtrListData_tag, pCallback, 8);
-OFFSET_ASSERT(btlParticipateBedSmartPtrListData_tag, unk10, 16);
-OFFSET_ASSERT(btlParticipateBedSmartPtrListData_tag, unk18, 24);
-
-struct btlParticipateCursor_tag
-{
-    u8 unk0[8];
-    s64 pTarget;
-};
-SIZE_ASSERT(btlParticipateCursor_tag, 16);
-OFFSET_ASSERT(btlParticipateCursor_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateCursor_tag, pTarget, 8);
-
-struct btlParticipateEvent_tag
-{
-    u8 unk0[16];
-    s64 pTarget;
-};
-SIZE_ASSERT(btlParticipateEvent_tag, 24);
-OFFSET_ASSERT(btlParticipateEvent_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateEvent_tag, pTarget, 16);
-
-struct btlParticipateHandle_tag
-{
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlParticipateHandle_tag, 16);
-OFFSET_ASSERT(btlParticipateHandle_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateHandle_tag, pOwner, 8);
-
-struct btlParticipateMark_tag
-{
-    u8 unk0[8];
-    s64 pTarget;
-};
-SIZE_ASSERT(btlParticipateMark_tag, 16);
-OFFSET_ASSERT(btlParticipateMark_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateMark_tag, pTarget, 8);
-
-struct btlParticipateSlot7A18_tag
-{
-    u8 unk0[16];
-    s64 pParent;
-};
-SIZE_ASSERT(btlParticipateSlot7A18_tag, 24);
-OFFSET_ASSERT(btlParticipateSlot7A18_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateSlot7A18_tag, pParent, 16);
-
-struct btlParticipateSlot_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlParticipateSlot_tag, 16);
-OFFSET_ASSERT(btlParticipateSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateSlot_tag, unk8, 8);
 
 #ifdef __cplusplus
-struct btlParticipateStartThis
+/// Size 0x20.
+class btlParticipateBedSmartPtrListData_tag
 {
-    s64 unk8;
-    s16 unk10;
-    u8 unk12[22];
-    s64 unk28;
-    s64 unk30;
-    u8 unk38[24];
-    s64 unk50;
-    s64 unk58;
-    u8 unk60[16];
-    s64 unk70;
-    s64 unk78;
-    u8 unk80[432];
-    s64 unk230;
-    s64 unk238;
-    u8 unk240[672];
-    u8 unk4e0;
-    u8 unk4e1[1445];
-    u8 unka86;
-    u8 unka87[28385];
-    s64 unk7968;
-    s64 unk7970;
-    u8 unk7978[8];
-    s64 unk7980;
-    s32 unk7988;
-    u8 unk798c[4];
-    s32 unk7990;
-    u8 unk7994[52];
-    s16 unk79c8;
-    u8 unk79ca[2];
-    s32 unk79cc;
+public:
+    s64 pCallback; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
+
+    virtual ~btlParticipateBedSmartPtrListData_tag();
+};
+SIZE_ASSERT(btlParticipateBedSmartPtrListData, 32);
+OFFSET_ASSERT(btlParticipateBedSmartPtrListData, pCallback, 8);
+OFFSET_ASSERT(btlParticipateBedSmartPtrListData, unk10, 16);
+OFFSET_ASSERT(btlParticipateBedSmartPtrListData, unk18, 24);
+#endif
+
+/// Size 0x10.
+typedef struct btlParticipateCursor_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} btlParticipateCursor;
+SIZE_ASSERT(btlParticipateCursor, 16);
+OFFSET_ASSERT(btlParticipateCursor, unk0, 0);
+OFFSET_ASSERT(btlParticipateCursor, pTarget, 8);
+
+/// Size 0x18.
+typedef struct btlParticipateEvent_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pTarget; ///< 0x10
+} btlParticipateEvent;
+SIZE_ASSERT(btlParticipateEvent, 24);
+OFFSET_ASSERT(btlParticipateEvent, unk0, 0);
+OFFSET_ASSERT(btlParticipateEvent, pTarget, 16);
+
+/// Size 0x10.
+typedef struct btlParticipateHandle_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlParticipateHandle;
+SIZE_ASSERT(btlParticipateHandle, 16);
+OFFSET_ASSERT(btlParticipateHandle, unk0, 0);
+OFFSET_ASSERT(btlParticipateHandle, pOwner, 8);
+
+/// Size 0x10.
+typedef struct btlParticipateMark_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} btlParticipateMark;
+SIZE_ASSERT(btlParticipateMark, 16);
+OFFSET_ASSERT(btlParticipateMark, unk0, 0);
+OFFSET_ASSERT(btlParticipateMark, pTarget, 8);
+
+/// Size 0x18.
+typedef struct btlParticipateSlot7A18_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pParent; ///< 0x10
+} btlParticipateSlot7A18;
+SIZE_ASSERT(btlParticipateSlot7A18, 24);
+OFFSET_ASSERT(btlParticipateSlot7A18, unk0, 0);
+OFFSET_ASSERT(btlParticipateSlot7A18, pParent, 16);
+
+/// Size 0x10.
+typedef struct btlParticipateSlot_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlParticipateSlot;
+SIZE_ASSERT(btlParticipateSlot, 16);
+OFFSET_ASSERT(btlParticipateSlot, unk0, 0);
+OFFSET_ASSERT(btlParticipateSlot, unk8, 8);
+
+#ifdef __cplusplus
+/// Size 0x79D0.
+class btlParticipateStartThis
+{
+public:
+    s64 unk8; ///< 0x8
+    s16 unk10; ///< 0x10
+    u8 unk12[22]; ///< 0x12
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 unk70; ///< 0x70
+    s64 unk78; ///< 0x78
+    u8 unk80[432]; ///< 0x80
+    s64 unk230; ///< 0x230
+    s64 unk238; ///< 0x238
+    u8 unk240[672]; ///< 0x240
+    u8 unk4e0; ///< 0x4E0
+    u8 unk4e1[1445]; ///< 0x4E1
+    u8 unka86; ///< 0xA86
+    u8 unka87[28385]; ///< 0xA87
+    s64 unk7968; ///< 0x7968
+    s64 unk7970; ///< 0x7970
+    u8 unk7978[8]; ///< 0x7978
+    s64 unk7980; ///< 0x7980
+    s32 unk7988; ///< 0x7988
+    u8 unk798c[4]; ///< 0x798C
+    s32 unk7990; ///< 0x7990
+    u8 unk7994[52]; ///< 0x7994
+    s16 unk79c8; ///< 0x79C8
+    u8 unk79ca[2]; ///< 0x79CA
+    s32 unk79cc; ///< 0x79CC
+
     virtual ~btlParticipateStartThis();
 };
-#else
-struct btlParticipateStartThis
-{
-    btlParticipateStartThis_vtbl *__vftable;
-    s64 unk8;
-    s16 unk10;
-    u8 unk12[22];
-    s64 unk28;
-    s64 unk30;
-    u8 unk38[24];
-    s64 unk50;
-    s64 unk58;
-    u8 unk60[16];
-    s64 unk70;
-    s64 unk78;
-    u8 unk80[432];
-    s64 unk230;
-    s64 unk238;
-    u8 unk240[672];
-    u8 unk4e0;
-    u8 unk4e1[1445];
-    u8 unka86;
-    u8 unka87[28385];
-    s64 unk7968;
-    s64 unk7970;
-    u8 unk7978[8];
-    s64 unk7980;
-    s32 unk7988;
-    u8 unk798c[4];
-    s32 unk7990;
-    u8 unk7994[52];
-    s16 unk79c8;
-    u8 unk79ca[2];
-    s32 unk79cc;
-};
-#endif
 SIZE_ASSERT(btlParticipateStartThis, 31184);
 OFFSET_ASSERT(btlParticipateStartThis, unk8, 8);
 OFFSET_ASSERT(btlParticipateStartThis, unk10, 16);
@@ -2344,607 +2099,640 @@ OFFSET_ASSERT(btlParticipateStartThis, unk7994, 31124);
 OFFSET_ASSERT(btlParticipateStartThis, unk79c8, 31176);
 OFFSET_ASSERT(btlParticipateStartThis, unk79ca, 31178);
 OFFSET_ASSERT(btlParticipateStartThis, unk79cc, 31180);
+#endif
 
-struct btlParticipateStartThis_vtbl
+/// Size 0x240.
+typedef struct btlParticipateState_tag
 {
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    void *vf3;
-    void *vf4;
-    void *vf5;
-    void *vf6;
-    void *vf7;
-    void *vf8;
-    void *vf9;
-    void *vf10;
-    void *vf11;
-    void *vf12;
-    void *vf13;
-    void *vf14;
-    void *vf15;
-    void *vf16;
-    s64(*vf17)(btlParticipateStartThis *);
-};
-SIZE_ASSERT(btlParticipateStartThis_vtbl, 144);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf0, 0);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf1, 8);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf2, 16);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf3, 24);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf4, 32);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf5, 40);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf6, 48);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf7, 56);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf8, 64);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf9, 72);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf10, 80);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf11, 88);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf12, 96);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf13, 104);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf14, 112);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf15, 120);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf16, 128);
-OFFSET_ASSERT(btlParticipateStartThis_vtbl, vf17, 136);
+    u8 unk0[80]; ///< 0x0
+    s64 pLink; ///< 0x50
+    s64 pAnalyzeUnit; ///< 0x58
+    u8 unk60[464]; ///< 0x60
+    s64 pCurrent; ///< 0x230
+    s64 pPrevious; ///< 0x238
+} btlParticipateState;
+SIZE_ASSERT(btlParticipateState, 576);
+OFFSET_ASSERT(btlParticipateState, unk0, 0);
+OFFSET_ASSERT(btlParticipateState, pLink, 80);
+OFFSET_ASSERT(btlParticipateState, pAnalyzeUnit, 88);
+OFFSET_ASSERT(btlParticipateState, unk60, 96);
+OFFSET_ASSERT(btlParticipateState, pCurrent, 560);
+OFFSET_ASSERT(btlParticipateState, pPrevious, 568);
 
-struct btlParticipateState_tag
+/// Size 0x38.
+typedef struct btlParticipateStatusContext_tag
 {
-    u8 unk0[80];
-    s64 pLink;
-    s64 pAnalyzeUnit;
-    u8 unk60[464];
-    s64 pCurrent;
-    s64 pPrevious;
-};
-SIZE_ASSERT(btlParticipateState_tag, 576);
-OFFSET_ASSERT(btlParticipateState_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateState_tag, pLink, 80);
-OFFSET_ASSERT(btlParticipateState_tag, pAnalyzeUnit, 88);
-OFFSET_ASSERT(btlParticipateState_tag, unk60, 96);
-OFFSET_ASSERT(btlParticipateState_tag, pCurrent, 560);
-OFFSET_ASSERT(btlParticipateState_tag, pPrevious, 568);
+    s64 pVtbl; ///< 0x0
+    s64 flags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 next; ///< 0x28
+    s64 pUnit; ///< 0x30
+} btlParticipateStatusContext;
+SIZE_ASSERT(btlParticipateStatusContext, 56);
+OFFSET_ASSERT(btlParticipateStatusContext, pVtbl, 0);
+OFFSET_ASSERT(btlParticipateStatusContext, flags, 8);
+OFFSET_ASSERT(btlParticipateStatusContext, unk10, 16);
+OFFSET_ASSERT(btlParticipateStatusContext, next, 40);
+OFFSET_ASSERT(btlParticipateStatusContext, pUnit, 48);
 
-struct btlParticipateStatusContext_tag
+/// Size 0x10.
+typedef struct btlParticipateStep_tag
 {
-    s64 pVtbl;
-    s64 flags;
-    u8 unk10[24];
-    s64 next;
-    s64 pUnit;
-};
-SIZE_ASSERT(btlParticipateStatusContext_tag, 56);
-OFFSET_ASSERT(btlParticipateStatusContext_tag, pVtbl, 0);
-OFFSET_ASSERT(btlParticipateStatusContext_tag, flags, 8);
-OFFSET_ASSERT(btlParticipateStatusContext_tag, unk10, 16);
-OFFSET_ASSERT(btlParticipateStatusContext_tag, next, 40);
-OFFSET_ASSERT(btlParticipateStatusContext_tag, pUnit, 48);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlParticipateStep;
+SIZE_ASSERT(btlParticipateStep, 16);
+OFFSET_ASSERT(btlParticipateStep, unk0, 0);
+OFFSET_ASSERT(btlParticipateStep, pNext, 8);
 
-struct btlParticipateStep_tag
+/// Size 0xE8.
+typedef struct btlParticipateSupportPackage_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlParticipateStep_tag, 16);
-OFFSET_ASSERT(btlParticipateStep_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateStep_tag, pNext, 8);
+    u8 unk0[120]; ///< 0x0
+    s64 pCmdQueue; ///< 0x78
+    s64 pOrder; ///< 0x80
+    u8 unk88[80]; ///< 0x88
+    s64 pTimer; ///< 0xD8
+    s64 pCounter; ///< 0xE0
+} btlParticipateSupportPackage;
+SIZE_ASSERT(btlParticipateSupportPackage, 232);
+OFFSET_ASSERT(btlParticipateSupportPackage, unk0, 0);
+OFFSET_ASSERT(btlParticipateSupportPackage, pCmdQueue, 120);
+OFFSET_ASSERT(btlParticipateSupportPackage, pOrder, 128);
+OFFSET_ASSERT(btlParticipateSupportPackage, unk88, 136);
+OFFSET_ASSERT(btlParticipateSupportPackage, pTimer, 216);
+OFFSET_ASSERT(btlParticipateSupportPackage, pCounter, 224);
 
-struct btlParticipateSupportPackage_tag
+/// Size 0x80.
+typedef struct btlParticipateSupportState_tag
 {
-    u8 unk0[120];
-    s64 pCmdQueue;
-    s64 pOrder;
-    u8 unk88[80];
-    s64 pTimer;
-    s64 pCounter;
-};
-SIZE_ASSERT(btlParticipateSupportPackage_tag, 232);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, pCmdQueue, 120);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, pOrder, 128);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, unk88, 136);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, pTimer, 216);
-OFFSET_ASSERT(btlParticipateSupportPackage_tag, pCounter, 224);
+    u8 unk0[32]; ///< 0x0
+    s16 targetIdx; ///< 0x20
+    s16 subIdx; ///< 0x22
+    u8 unk24[4]; ///< 0x24
+    s64 pEfficacyRef; ///< 0x28
+    btlParticipateSlot *pSlot; ///< 0x30
+    s64 count; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 pEffectQueue; ///< 0x50
+    s64 pTrigger; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 pStateQueue; ///< 0x70
+    s64 pEffect; ///< 0x78
+} btlParticipateSupportState;
+SIZE_ASSERT(btlParticipateSupportState, 128);
+OFFSET_ASSERT(btlParticipateSupportState, unk0, 0);
+OFFSET_ASSERT(btlParticipateSupportState, targetIdx, 32);
+OFFSET_ASSERT(btlParticipateSupportState, subIdx, 34);
+OFFSET_ASSERT(btlParticipateSupportState, unk24, 36);
+OFFSET_ASSERT(btlParticipateSupportState, pEfficacyRef, 40);
+OFFSET_ASSERT(btlParticipateSupportState, pSlot, 48);
+OFFSET_ASSERT(btlParticipateSupportState, count, 56);
+OFFSET_ASSERT(btlParticipateSupportState, unk40, 64);
+OFFSET_ASSERT(btlParticipateSupportState, pEffectQueue, 80);
+OFFSET_ASSERT(btlParticipateSupportState, pTrigger, 88);
+OFFSET_ASSERT(btlParticipateSupportState, unk60, 96);
+OFFSET_ASSERT(btlParticipateSupportState, pStateQueue, 112);
+OFFSET_ASSERT(btlParticipateSupportState, pEffect, 120);
 
-struct btlParticipateSupportState_tag
+/// Size 0x20.
+typedef struct btlPrepareSkillCheckContext_tag
 {
-    u8 unk0[40];
-    s64 pEfficacyRef;
-    btlParticipateSlot_tag *pSlot;
-    u8 unk38[24];
-    s64 pEffectQueue;
-    s64 pTrigger;
-    u8 unk60[16];
-    s64 pStateQueue;
-    s64 pEffect;
-};
-SIZE_ASSERT(btlParticipateSupportState_tag, 128);
-OFFSET_ASSERT(btlParticipateSupportState_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pEfficacyRef, 40);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pSlot, 48);
-OFFSET_ASSERT(btlParticipateSupportState_tag, unk38, 56);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pEffectQueue, 80);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pTrigger, 88);
-OFFSET_ASSERT(btlParticipateSupportState_tag, unk60, 96);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pStateQueue, 112);
-OFFSET_ASSERT(btlParticipateSupportState_tag, pEffect, 120);
+    u8 header[24]; ///< 0x0
+    btlPrepareSkillState *pState; ///< 0x18
+} btlPrepareSkillCheckContext;
+SIZE_ASSERT(btlPrepareSkillCheckContext, 32);
+OFFSET_ASSERT(btlPrepareSkillCheckContext, header, 0);
+OFFSET_ASSERT(btlPrepareSkillCheckContext, pState, 24);
 
-struct btlPrepareSkillCheckContext_tag
+/// Size 0x7868.
+typedef struct btlPrepareSkillOwner_tag
 {
-    u8 header[24];
-    btlPrepareSkillState_tag *pState;
-};
-SIZE_ASSERT(btlPrepareSkillCheckContext_tag, 32);
-OFFSET_ASSERT(btlPrepareSkillCheckContext_tag, header, 0);
-OFFSET_ASSERT(btlPrepareSkillCheckContext_tag, pState, 24);
+    u8 header[40]; ///< 0x0
+    s64 pLinkHead; ///< 0x28
+    s64 pUnitPair; ///< 0x30
+    u8 linkPad[2632]; ///< 0x38
+    u8 skillFlagA; ///< 0xA80
+    u8 skillFlagB[28127]; ///< 0xA81
+    s32 turnCount; ///< 0x7860
+    u8 turnLimit[4]; ///< 0x7864
+} btlPrepareSkillOwner;
+SIZE_ASSERT(btlPrepareSkillOwner, 30824);
+OFFSET_ASSERT(btlPrepareSkillOwner, header, 0);
+OFFSET_ASSERT(btlPrepareSkillOwner, pLinkHead, 40);
+OFFSET_ASSERT(btlPrepareSkillOwner, pUnitPair, 48);
+OFFSET_ASSERT(btlPrepareSkillOwner, linkPad, 56);
+OFFSET_ASSERT(btlPrepareSkillOwner, skillFlagA, 2688);
+OFFSET_ASSERT(btlPrepareSkillOwner, skillFlagB, 2689);
+OFFSET_ASSERT(btlPrepareSkillOwner, turnCount, 30816);
+OFFSET_ASSERT(btlPrepareSkillOwner, turnLimit, 30820);
 
-struct btlPrepareSkillOwner_tag
+/// Size 0x54.
+typedef struct btlPrepareSkillState_tag
 {
-    u8 header[40];
-    s64 pLinkHead;
-    s64 pUnitPair;
-    u8 linkPad[2632];
-    u8 skillFlagA;
-    u8 skillFlagB[28127];
-    s32 turnCount;
-    u8 turnLimit[4];
-};
-SIZE_ASSERT(btlPrepareSkillOwner_tag, 30824);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, header, 0);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, pLinkHead, 40);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, pUnitPair, 48);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, linkPad, 56);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, skillFlagA, 2688);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, skillFlagB, 2689);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, turnCount, 30816);
-OFFSET_ASSERT(btlPrepareSkillOwner_tag, turnLimit, 30820);
+    u8 header[80]; ///< 0x0
+    s32 skillId; ///< 0x50
+} btlPrepareSkillState;
+SIZE_ASSERT(btlPrepareSkillState, 84);
+OFFSET_ASSERT(btlPrepareSkillState, header, 0);
+OFFSET_ASSERT(btlPrepareSkillState, skillId, 80);
 
-struct btlPrepareSkillState_tag
+/// Size 0x28.
+typedef struct btlRecoveryRollUnitList_tag
 {
-    u8 header[80];
-    s32 skillId;
-};
-SIZE_ASSERT(btlPrepareSkillState_tag, 84);
-OFFSET_ASSERT(btlPrepareSkillState_tag, header, 0);
-OFFSET_ASSERT(btlPrepareSkillState_tag, skillId, 80);
+    u8 unk0[32]; ///< 0x0
+    btlRecoveryRollUnitNode *unk20; ///< 0x20
+} btlRecoveryRollUnitList;
+SIZE_ASSERT(btlRecoveryRollUnitList, 40);
+OFFSET_ASSERT(btlRecoveryRollUnitList, unk0, 0);
+OFFSET_ASSERT(btlRecoveryRollUnitList, unk20, 32);
 
-struct btlRecoveryRollUnitList_tag
+/// Size 0x10.
+typedef struct btlRecoveryRollUnitNode_tag
 {
-    u8 unk0[32];
-    btlRecoveryRollUnitNode_tag *unk20;
-};
-SIZE_ASSERT(btlRecoveryRollUnitList_tag, 40);
-OFFSET_ASSERT(btlRecoveryRollUnitList_tag, unk0, 0);
-OFFSET_ASSERT(btlRecoveryRollUnitList_tag, unk20, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlRecoveryRollUnitNode;
+SIZE_ASSERT(btlRecoveryRollUnitNode, 16);
+OFFSET_ASSERT(btlRecoveryRollUnitNode, unk0, 0);
+OFFSET_ASSERT(btlRecoveryRollUnitNode, unk8, 8);
 
-struct btlRecoveryRollUnitNode_tag
+/// Size 0x7868.
+typedef struct btlSacrificeCandidateUnit_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlRecoveryRollUnitNode_tag, 16);
-OFFSET_ASSERT(btlRecoveryRollUnitNode_tag, unk0, 0);
-OFFSET_ASSERT(btlRecoveryRollUnitNode_tag, unk8, 8);
+    u8 unk0[40]; ///< 0x0
+    s64 next; ///< 0x28
+    s64 pUnit; ///< 0x30
+    u8 unk38[2632]; ///< 0x38
+    s32 stateFlags; ///< 0xA80
+    u8 unka84[28124]; ///< 0xA84
+    s32 state; ///< 0x7860
+    u8 unk7864[4]; ///< 0x7864
+} btlSacrificeCandidateUnit;
+SIZE_ASSERT(btlSacrificeCandidateUnit, 30824);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, unk0, 0);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, next, 40);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, pUnit, 48);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, unk38, 56);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, stateFlags, 2688);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, unka84, 2692);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, state, 30816);
+OFFSET_ASSERT(btlSacrificeCandidateUnit, unk7864, 30820);
 
-struct btlSacrificeCandidateUnit_tag
+/// Size 0x20.
+typedef struct btlSacrificeEntryHolder_tag
 {
-    u8 unk0[40];
-    s64 next;
-    s64 pUnit;
-    u8 unk38[2632];
-    s32 stateFlags;
-    u8 unka84[28124];
-    s32 state;
-    u8 unk7864[4];
-};
-SIZE_ASSERT(btlSacrificeCandidateUnit_tag, 30824);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, unk0, 0);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, next, 40);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, pUnit, 48);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, unk38, 56);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, stateFlags, 2688);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, unka84, 2692);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, state, 30816);
-OFFSET_ASSERT(btlSacrificeCandidateUnit_tag, unk7864, 30820);
+    u8 unk0[24]; ///< 0x0
+    s64 pEntry; ///< 0x18
+} btlSacrificeEntryHolder;
+SIZE_ASSERT(btlSacrificeEntryHolder, 32);
+OFFSET_ASSERT(btlSacrificeEntryHolder, unk0, 0);
+OFFSET_ASSERT(btlSacrificeEntryHolder, pEntry, 24);
 
-struct btlSacrificeEntryHolder_tag
+/// Size 0x118.
+typedef struct btlSacrificeUnitListCtx_tag
 {
-    u8 unk0[24];
-    s64 pEntry;
-};
-SIZE_ASSERT(btlSacrificeEntryHolder_tag, 32);
-OFFSET_ASSERT(btlSacrificeEntryHolder_tag, unk0, 0);
-OFFSET_ASSERT(btlSacrificeEntryHolder_tag, pEntry, 24);
+    u8 unk0[272]; ///< 0x0
+    btlSacrificeUnitList *pUnitList; ///< 0x110
+} btlSacrificeUnitListCtx;
+SIZE_ASSERT(btlSacrificeUnitListCtx, 280);
+OFFSET_ASSERT(btlSacrificeUnitListCtx, unk0, 0);
+OFFSET_ASSERT(btlSacrificeUnitListCtx, pUnitList, 272);
 
-struct btlSacrificeUnitListCtx_tag
+/// Size 0x28.
+typedef struct btlSacrificeUnitList_tag
 {
-    u8 unk0[272];
-    btlSacrificeUnitList_tag *pUnitList;
-};
-SIZE_ASSERT(btlSacrificeUnitListCtx_tag, 280);
-OFFSET_ASSERT(btlSacrificeUnitListCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlSacrificeUnitListCtx_tag, pUnitList, 272);
+    u8 unk0[32]; ///< 0x0
+    btlSacrificeUnitNode *unk20; ///< 0x20
+} btlSacrificeUnitList;
+SIZE_ASSERT(btlSacrificeUnitList, 40);
+OFFSET_ASSERT(btlSacrificeUnitList, unk0, 0);
+OFFSET_ASSERT(btlSacrificeUnitList, unk20, 32);
 
-struct btlSacrificeUnitList_tag
+/// Size 0x10.
+typedef struct btlSacrificeUnitNode_tag
 {
-    u8 unk0[32];
-    btlSacrificeUnitNode_tag *unk20;
-};
-SIZE_ASSERT(btlSacrificeUnitList_tag, 40);
-OFFSET_ASSERT(btlSacrificeUnitList_tag, unk0, 0);
-OFFSET_ASSERT(btlSacrificeUnitList_tag, unk20, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlSacrificeUnitNode;
+SIZE_ASSERT(btlSacrificeUnitNode, 16);
+OFFSET_ASSERT(btlSacrificeUnitNode, unk0, 0);
+OFFSET_ASSERT(btlSacrificeUnitNode, unk8, 8);
 
-struct btlSacrificeUnitNode_tag
+/// Size 0x10.
+typedef struct btlSetupEntry_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlSacrificeUnitNode_tag, 16);
-OFFSET_ASSERT(btlSacrificeUnitNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSacrificeUnitNode_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSetupEntry;
+SIZE_ASSERT(btlSetupEntry, 16);
+OFFSET_ASSERT(btlSetupEntry, unk0, 0);
+OFFSET_ASSERT(btlSetupEntry, pNext, 8);
 
-struct btlSetupEntry_tag
+/// Size 0x40.
+typedef struct btlSetupParams_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSetupEntry_tag, 16);
-OFFSET_ASSERT(btlSetupEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlSetupEntry_tag, pNext, 8);
+    u8 unk0[56]; ///< 0x0
+    btlSetupTable *pTable; ///< 0x38
+} btlSetupParams;
+SIZE_ASSERT(btlSetupParams, 64);
+OFFSET_ASSERT(btlSetupParams, unk0, 0);
+OFFSET_ASSERT(btlSetupParams, pTable, 56);
 
-struct btlSetupParams_tag
+/// Size 0x30.
+typedef struct btlSetupTable_tag
 {
-    u8 unk0[56];
-    btlSetupTable_tag *pTable;
-};
-SIZE_ASSERT(btlSetupParams_tag, 64);
-OFFSET_ASSERT(btlSetupParams_tag, unk0, 0);
-OFFSET_ASSERT(btlSetupParams_tag, pTable, 56);
+    gfwActorEffectView *pView; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlSetupEntry *pEntry; ///< 0x28
+} btlSetupTable;
+SIZE_ASSERT(btlSetupTable, 48);
+OFFSET_ASSERT(btlSetupTable, pView, 0);
+OFFSET_ASSERT(btlSetupTable, unk8, 8);
+OFFSET_ASSERT(btlSetupTable, pEntry, 40);
 
-struct btlSetupTable_tag
+/// Size 0x240.
+typedef struct btlShowtimeWork_tag
 {
-    u8 unk0[40];
-    btlSetupEntry_tag *pEntry;
-};
-SIZE_ASSERT(btlSetupTable_tag, 48);
-OFFSET_ASSERT(btlSetupTable_tag, unk0, 0);
-OFFSET_ASSERT(btlSetupTable_tag, pEntry, 40);
+    u8 unk0[560]; ///< 0x0
+    s64 pHead; ///< 0x230
+    s64 pTail; ///< 0x238
+} btlShowtimeWork;
+SIZE_ASSERT(btlShowtimeWork, 576);
+OFFSET_ASSERT(btlShowtimeWork, unk0, 0);
+OFFSET_ASSERT(btlShowtimeWork, pHead, 560);
+OFFSET_ASSERT(btlShowtimeWork, pTail, 568);
 
-struct btlShowtimeWork_tag
+/// Size 0x98.
+typedef struct btlSkillTimelineStartWork_tag
 {
-    u8 unk0[560];
-    s64 pHead;
-    s64 pTail;
-};
-SIZE_ASSERT(btlShowtimeWork_tag, 576);
-OFFSET_ASSERT(btlShowtimeWork_tag, unk0, 0);
-OFFSET_ASSERT(btlShowtimeWork_tag, pHead, 560);
-OFFSET_ASSERT(btlShowtimeWork_tag, pTail, 568);
+    s64 unk0; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+    s32 state; ///< 0x28
+    s32 unk2c; ///< 0x2C
+    u8 unk30; ///< 0x30
+    u8 unk31[15]; ///< 0x31
+    s64 unk40; ///< 0x40
+    s64 pTimelineRef; ///< 0x48
+    s64 pTimeline; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 pBossRef; ///< 0x60
+    s64 unk68; ///< 0x68
+    s32 unk70; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s64 unk78; ///< 0x78
+    s64 pBossHead; ///< 0x80
+    s64 unk88; ///< 0x88
+    s32 unk90; ///< 0x90
+    u8 pad_94[4]; ///< 0x94
+} btlSkillTimelineStartWork;
+SIZE_ASSERT(btlSkillTimelineStartWork, 152);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk0, 0);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk8, 8);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk18, 24);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk20, 32);
+OFFSET_ASSERT(btlSkillTimelineStartWork, state, 40);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk2c, 44);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk30, 48);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk31, 49);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk40, 64);
+OFFSET_ASSERT(btlSkillTimelineStartWork, pTimelineRef, 72);
+OFFSET_ASSERT(btlSkillTimelineStartWork, pTimeline, 80);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk58, 88);
+OFFSET_ASSERT(btlSkillTimelineStartWork, pBossRef, 96);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk68, 104);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk70, 112);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk74, 116);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk78, 120);
+OFFSET_ASSERT(btlSkillTimelineStartWork, pBossHead, 128);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk88, 136);
+OFFSET_ASSERT(btlSkillTimelineStartWork, unk90, 144);
 
-struct btlSkillTimelineStartWork_tag
+/// Size 0x98.
+typedef struct btlSkillTimelineWork_tag
 {
-    s64 unk0;
-    u8 unk8[16];
-    s64 unk18;
-    s64 unk20;
-    s32 state;
-    s32 unk2c;
-    u8 unk30;
-    u8 unk31[15];
-    s64 unk40;
-    s64 pTimelineRef;
-    s64 pTimeline;
-    s64 unk58;
-    s64 pBossRef;
-    s64 unk68;
-    s32 unk70;
-    u8 unk74[4];
-    s64 unk78;
-    s64 pBossHead;
-    s64 unk88;
-    s32 unk90;
-    u8 pad_94[4];
-};
-SIZE_ASSERT(btlSkillTimelineStartWork_tag, 152);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk0, 0);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk8, 8);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk18, 24);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk20, 32);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, state, 40);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk2c, 44);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk30, 48);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk31, 49);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk40, 64);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, pTimelineRef, 72);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, pTimeline, 80);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk58, 88);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, pBossRef, 96);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk68, 104);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk70, 112);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk74, 116);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk78, 120);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, pBossHead, 128);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk88, 136);
-OFFSET_ASSERT(btlSkillTimelineStartWork_tag, unk90, 144);
+    u8 unk0[16]; ///< 0x0
+    gameSupportMsgAllocator *pAllocHead; ///< 0x10
+    btlSmartPointerNode *pNode; ///< 0x18
+#ifdef __cplusplus
+    btlCutsceneCmdUnitNode *pCmd; ///< 0x20
+#else
+    void *pCmd; ///< 0x20
+#endif
+    s32 cutId; ///< 0x28
+    s32 state; ///< 0x2C
+    s8 isCutDone; ///< 0x30
+    s8 isCutPlaying; ///< 0x31
+    u8 unk32[14]; ///< 0x32
+    gameSupportMsgAllocator *pAllocTail; ///< 0x40
+    btlSmartPointerNode *pNodeNext; ///< 0x48
+    s64 pTimeline; ///< 0x50
+    u8 unk58[8]; ///< 0x58
+    btlBossRefListNode *pRefHead; ///< 0x60
+    u8 unk68[24]; ///< 0x68
+    s64 pNodeHead; ///< 0x80
+    u8 unk88[12]; ///< 0x88
+    u8 pad_94[4]; ///< 0x94
+} btlSkillTimelineWork;
+SIZE_ASSERT(btlSkillTimelineWork, 152);
+OFFSET_ASSERT(btlSkillTimelineWork, unk0, 0);
+OFFSET_ASSERT(btlSkillTimelineWork, pAllocHead, 16);
+OFFSET_ASSERT(btlSkillTimelineWork, pNode, 24);
+OFFSET_ASSERT(btlSkillTimelineWork, pCmd, 32);
+OFFSET_ASSERT(btlSkillTimelineWork, cutId, 40);
+OFFSET_ASSERT(btlSkillTimelineWork, state, 44);
+OFFSET_ASSERT(btlSkillTimelineWork, isCutDone, 48);
+OFFSET_ASSERT(btlSkillTimelineWork, isCutPlaying, 49);
+OFFSET_ASSERT(btlSkillTimelineWork, unk32, 50);
+OFFSET_ASSERT(btlSkillTimelineWork, pAllocTail, 64);
+OFFSET_ASSERT(btlSkillTimelineWork, pNodeNext, 72);
+OFFSET_ASSERT(btlSkillTimelineWork, pTimeline, 80);
+OFFSET_ASSERT(btlSkillTimelineWork, unk58, 88);
+OFFSET_ASSERT(btlSkillTimelineWork, pRefHead, 96);
+OFFSET_ASSERT(btlSkillTimelineWork, unk68, 104);
+OFFSET_ASSERT(btlSkillTimelineWork, pNodeHead, 128);
+OFFSET_ASSERT(btlSkillTimelineWork, unk88, 136);
 
-struct btlSkillTimelineWork_tag
+/// Size 0x18.
+typedef struct btlSmartPointerActionRef_tag
 {
-    u8 unk0[44];
-    s32 state;
-    u8 unk30[32];
-    s64 pTimeline;
-    u8 unk58[40];
-    s64 pNodeHead;
-    u8 unk88[12];
-    u8 pad_94[4];
-};
-SIZE_ASSERT(btlSkillTimelineWork_tag, 152);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, unk0, 0);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, state, 44);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, unk30, 48);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, pTimeline, 80);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, unk58, 88);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, pNodeHead, 128);
-OFFSET_ASSERT(btlSkillTimelineWork_tag, unk88, 136);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlActionSmartPointerTarget *pNode; ///< 0x10
+} btlSmartPointerActionRef;
+SIZE_ASSERT(btlSmartPointerActionRef, 24);
+OFFSET_ASSERT(btlSmartPointerActionRef, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerActionRef, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerActionRef, pNode, 16);
 
-struct btlSmartPointerActionRef_tag
+/// Size 0x18.
+typedef struct btlSmartPointerNodeNext_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlActionSmartPointerTarget_tag *pNode;
-};
-SIZE_ASSERT(btlSmartPointerActionRef_tag, 24);
-OFFSET_ASSERT(btlSmartPointerActionRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerActionRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerActionRef_tag, pNode, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlSmartPointerNodeNext;
+SIZE_ASSERT(btlSmartPointerNodeNext, 24);
+OFFSET_ASSERT(btlSmartPointerNodeNext, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerNodeNext, pPrev, 8);
+OFFSET_ASSERT(btlSmartPointerNodeNext, unk10, 16);
 
-struct btlSmartPointerNodeNext_tag
+/// Size 0x18.
+typedef struct btlSmartPointerNodePrev_tag
 {
-    u8 unk0[8];
-    s64 pPrev;
-    s64 unk10;
-};
-SIZE_ASSERT(btlSmartPointerNodeNext_tag, 24);
-OFFSET_ASSERT(btlSmartPointerNodeNext_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerNodeNext_tag, pPrev, 8);
-OFFSET_ASSERT(btlSmartPointerNodeNext_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlSmartPointerNodePrev;
+SIZE_ASSERT(btlSmartPointerNodePrev, 24);
+OFFSET_ASSERT(btlSmartPointerNodePrev, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerNodePrev, pNext, 16);
 
-struct btlSmartPointerNodePrev_tag
+/// Size 0x20.
+typedef struct btlSmartPointerNode_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerNodePrev_tag, 24);
-OFFSET_ASSERT(btlSmartPointerNodePrev_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerNodePrev_tag, pNext, 16);
+    btlCutsceneCmdAreaListVtbl *pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pPrev; ///< 0x8
+    btlSmartPointerNodeNext *pNext; ///< 0x10
+    s64 pObject; ///< 0x18
+} btlSmartPointerNode;
+SIZE_ASSERT(btlSmartPointerNode, 32);
+OFFSET_ASSERT(btlSmartPointerNode, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerNode, pPrev, 8);
+OFFSET_ASSERT(btlSmartPointerNode, pNext, 16);
+OFFSET_ASSERT(btlSmartPointerNode, pObject, 24);
 
-struct btlSmartPointerNode_tag
+/// Size 0x20.
+typedef struct btlStandbyDeadCheckContext_tag
 {
-    btlCutsceneCmdAreaListVtbl_tag *pVtbl;
-    btlSmartPointerNodePrev_tag *pPrev;
-    btlSmartPointerNodeNext_tag *pNext;
-    s64 pObject;
-};
-SIZE_ASSERT(btlSmartPointerNode_tag, 32);
-OFFSET_ASSERT(btlSmartPointerNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerNode_tag, pPrev, 8);
-OFFSET_ASSERT(btlSmartPointerNode_tag, pNext, 16);
-OFFSET_ASSERT(btlSmartPointerNode_tag, pObject, 24);
+    u8 header[24]; ///< 0x0
+#ifdef __cplusplus
+    btlStandbyDeadState *pState; ///< 0x18
+#else
+    void *pState; ///< 0x18
+#endif
+} btlStandbyDeadCheckContext;
+SIZE_ASSERT(btlStandbyDeadCheckContext, 32);
+OFFSET_ASSERT(btlStandbyDeadCheckContext, header, 0);
+OFFSET_ASSERT(btlStandbyDeadCheckContext, pState, 24);
 
-struct btlStandbyDeadCheckContext_tag
+/// Size 0x10.
+typedef struct btlStandbyDeadNode_tag
 {
-    u8 header[24];
-    btlStandbyDeadState_tag *pState;
-};
-SIZE_ASSERT(btlStandbyDeadCheckContext_tag, 32);
-OFFSET_ASSERT(btlStandbyDeadCheckContext_tag, header, 0);
-OFFSET_ASSERT(btlStandbyDeadCheckContext_tag, pState, 24);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlStandbyDeadNode;
+SIZE_ASSERT(btlStandbyDeadNode, 16);
+OFFSET_ASSERT(btlStandbyDeadNode, pVtbl, 0);
+OFFSET_ASSERT(btlStandbyDeadNode, pPrev, 8);
 
-struct btlStandbyDeadNode_tag
+/// Size 0x10.
+typedef struct btlStandbyDeadStateAux_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlStandbyDeadNode_tag, 16);
-OFFSET_ASSERT(btlStandbyDeadNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlStandbyDeadNode_tag, pPrev, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlStandbyDeadStateAux;
+SIZE_ASSERT(btlStandbyDeadStateAux, 16);
+OFFSET_ASSERT(btlStandbyDeadStateAux, unk0, 0);
+OFFSET_ASSERT(btlStandbyDeadStateAux, unk8, 8);
 
-struct btlStandbyDeadStateAux_tag
+/// Size 0x38.
+typedef struct btlStandbyDeadStateData_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlStandbyDeadStateAux_tag, 16);
-OFFSET_ASSERT(btlStandbyDeadStateAux_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyDeadStateAux_tag, unk8, 8);
+    u8 unk0[40]; ///< 0x0
+    btlStandbyDeadStateRef *unk28; ///< 0x28
+    btlStandbyDeadStateAux *unk30; ///< 0x30
+} btlStandbyDeadStateData;
+SIZE_ASSERT(btlStandbyDeadStateData, 56);
+OFFSET_ASSERT(btlStandbyDeadStateData, unk0, 0);
+OFFSET_ASSERT(btlStandbyDeadStateData, unk28, 40);
+OFFSET_ASSERT(btlStandbyDeadStateData, unk30, 48);
 
-struct btlStandbyDeadStateData_tag
+/// Size 0x10.
+typedef struct btlStandbyDeadStateRef_tag
 {
-    u8 unk0[40];
-    btlStandbyDeadStateRef_tag *unk28;
-    btlStandbyDeadStateAux_tag *unk30;
-};
-SIZE_ASSERT(btlStandbyDeadStateData_tag, 56);
-OFFSET_ASSERT(btlStandbyDeadStateData_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyDeadStateData_tag, unk28, 40);
-OFFSET_ASSERT(btlStandbyDeadStateData_tag, unk30, 48);
-
-struct btlStandbyDeadStateRef_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlStandbyDeadStateRef_tag, 16);
-OFFSET_ASSERT(btlStandbyDeadStateRef_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyDeadStateRef_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlStandbyDeadStateRef;
+SIZE_ASSERT(btlStandbyDeadStateRef, 16);
+OFFSET_ASSERT(btlStandbyDeadStateRef, unk0, 0);
+OFFSET_ASSERT(btlStandbyDeadStateRef, unk8, 8);
 
 #ifdef __cplusplus
-struct btlStandbyDeadState_tag
+/// Size 0x28.
+class btlStandbyDeadState_tag
 {
-    u8 pLinkPrev[16];
-    btlStandbyDeadNode_tag *pLinkHead;
-    btlStandbyDeadStateData_tag *pUnitList;
+public:
+    u8 pLinkPrev[16]; ///< 0x8
+    btlStandbyDeadNode *pLinkHead; ///< 0x18
+    btlStandbyDeadStateData *pUnitList; ///< 0x20
+
     virtual ~btlStandbyDeadState_tag();
 };
-#else
-struct btlStandbyDeadState_tag
-{
-    btlStandbyDeadState_tag_vtbl *__vftable;
-    u8 pLinkPrev[16];
-    btlStandbyDeadNode_tag *pLinkHead;
-    btlStandbyDeadStateData_tag *pUnitList;
-};
+SIZE_ASSERT(btlStandbyDeadState, 40);
+OFFSET_ASSERT(btlStandbyDeadState, pLinkPrev, 8);
+OFFSET_ASSERT(btlStandbyDeadState, pLinkHead, 24);
+OFFSET_ASSERT(btlStandbyDeadState, pUnitList, 32);
 #endif
-SIZE_ASSERT(btlStandbyDeadState_tag, 40);
-OFFSET_ASSERT(btlStandbyDeadState_tag, pLinkPrev, 8);
-OFFSET_ASSERT(btlStandbyDeadState_tag, pLinkHead, 24);
-OFFSET_ASSERT(btlStandbyDeadState_tag, pUnitList, 32);
 
-struct btlStandbyDeadState_tag_vtbl
+/// Size 0x20.
+typedef struct btlStandbyHpSpCheckContext_tag
 {
-    void *vf0;
-    s64(*vf1)(btlStandbyDeadState_tag *);
-};
-SIZE_ASSERT(btlStandbyDeadState_tag_vtbl, 16);
-OFFSET_ASSERT(btlStandbyDeadState_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlStandbyDeadState_tag_vtbl, vf1, 8);
+    u8 header[24]; ///< 0x0
+#ifdef __cplusplus
+    btlStandbyHpSpState *pState; ///< 0x18
+#else
+    void *pState; ///< 0x18
+#endif
+} btlStandbyHpSpCheckContext;
+SIZE_ASSERT(btlStandbyHpSpCheckContext, 32);
+OFFSET_ASSERT(btlStandbyHpSpCheckContext, header, 0);
+OFFSET_ASSERT(btlStandbyHpSpCheckContext, pState, 24);
 
-struct btlStandbyHpSpCheckContext_tag
+/// Size 0x10.
+typedef struct btlStandbyHpSpNode_tag
 {
-    u8 header[24];
-    btlStandbyHpSpState_tag *pState;
-};
-SIZE_ASSERT(btlStandbyHpSpCheckContext_tag, 32);
-OFFSET_ASSERT(btlStandbyHpSpCheckContext_tag, header, 0);
-OFFSET_ASSERT(btlStandbyHpSpCheckContext_tag, pState, 24);
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlStandbyHpSpNode;
+SIZE_ASSERT(btlStandbyHpSpNode, 16);
+OFFSET_ASSERT(btlStandbyHpSpNode, pVtbl, 0);
+OFFSET_ASSERT(btlStandbyHpSpNode, pPrev, 8);
 
-struct btlStandbyHpSpNode_tag
+/// Size 0x10.
+typedef struct btlStandbyHpSpStateAux_tag
 {
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlStandbyHpSpNode_tag, 16);
-OFFSET_ASSERT(btlStandbyHpSpNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlStandbyHpSpNode_tag, pPrev, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlStandbyHpSpStateAux;
+SIZE_ASSERT(btlStandbyHpSpStateAux, 16);
+OFFSET_ASSERT(btlStandbyHpSpStateAux, unk0, 0);
+OFFSET_ASSERT(btlStandbyHpSpStateAux, unk8, 8);
 
-struct btlStandbyHpSpStateAux_tag
+/// Size 0x38.
+typedef struct btlStandbyHpSpStateData_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlStandbyHpSpStateAux_tag, 16);
-OFFSET_ASSERT(btlStandbyHpSpStateAux_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyHpSpStateAux_tag, unk8, 8);
+    u8 unk0[40]; ///< 0x0
+    btlStandbyHpSpStateRef *unk28; ///< 0x28
+    btlStandbyHpSpStateAux *unk30; ///< 0x30
+} btlStandbyHpSpStateData;
+SIZE_ASSERT(btlStandbyHpSpStateData, 56);
+OFFSET_ASSERT(btlStandbyHpSpStateData, unk0, 0);
+OFFSET_ASSERT(btlStandbyHpSpStateData, unk28, 40);
+OFFSET_ASSERT(btlStandbyHpSpStateData, unk30, 48);
 
-struct btlStandbyHpSpStateData_tag
+/// Size 0x10.
+typedef struct btlStandbyHpSpStateRef_tag
 {
-    u8 unk0[40];
-    btlStandbyHpSpStateRef_tag *unk28;
-    btlStandbyHpSpStateAux_tag *unk30;
-};
-SIZE_ASSERT(btlStandbyHpSpStateData_tag, 56);
-OFFSET_ASSERT(btlStandbyHpSpStateData_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyHpSpStateData_tag, unk28, 40);
-OFFSET_ASSERT(btlStandbyHpSpStateData_tag, unk30, 48);
-
-struct btlStandbyHpSpStateRef_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlStandbyHpSpStateRef_tag, 16);
-OFFSET_ASSERT(btlStandbyHpSpStateRef_tag, unk0, 0);
-OFFSET_ASSERT(btlStandbyHpSpStateRef_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlStandbyHpSpStateRef;
+SIZE_ASSERT(btlStandbyHpSpStateRef, 16);
+OFFSET_ASSERT(btlStandbyHpSpStateRef, unk0, 0);
+OFFSET_ASSERT(btlStandbyHpSpStateRef, unk8, 8);
 
 #ifdef __cplusplus
-struct btlStandbyHpSpState_tag
+/// Size 0x28.
+class btlStandbyHpSpState_tag
 {
-    u8 pLinkPrev[16];
-    btlStandbyHpSpNode_tag *pLinkHead;
-    btlStandbyHpSpStateData_tag *pUnitList;
+public:
+    u8 pLinkPrev[16]; ///< 0x8
+    btlStandbyHpSpNode *pLinkHead; ///< 0x18
+    btlStandbyHpSpStateData *pUnitList; ///< 0x20
+
     virtual ~btlStandbyHpSpState_tag();
 };
-#else
-struct btlStandbyHpSpState_tag
-{
-    btlStandbyHpSpState_tag_vtbl *__vftable;
-    u8 pLinkPrev[16];
-    btlStandbyHpSpNode_tag *pLinkHead;
-    btlStandbyHpSpStateData_tag *pUnitList;
-};
+SIZE_ASSERT(btlStandbyHpSpState, 40);
+OFFSET_ASSERT(btlStandbyHpSpState, pLinkPrev, 8);
+OFFSET_ASSERT(btlStandbyHpSpState, pLinkHead, 24);
+OFFSET_ASSERT(btlStandbyHpSpState, pUnitList, 32);
 #endif
-SIZE_ASSERT(btlStandbyHpSpState_tag, 40);
-OFFSET_ASSERT(btlStandbyHpSpState_tag, pLinkPrev, 8);
-OFFSET_ASSERT(btlStandbyHpSpState_tag, pLinkHead, 24);
-OFFSET_ASSERT(btlStandbyHpSpState_tag, pUnitList, 32);
 
-struct btlStandbyHpSpState_tag_vtbl
+/// Size 0x38.
+typedef struct btlSupportUnitNode_tag
 {
-    void *vf0;
-    void(*vf1)(btlStandbyHpSpState_tag *);
-};
-SIZE_ASSERT(btlStandbyHpSpState_tag_vtbl, 16);
-OFFSET_ASSERT(btlStandbyHpSpState_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlStandbyHpSpState_tag_vtbl, vf1, 8);
+    void *pVtbl; ///< 0x0
+    void *pPrev; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pNext; ///< 0x28
+    s64 pUnit; ///< 0x30
+} btlSupportUnitNode;
+SIZE_ASSERT(btlSupportUnitNode, 56);
+OFFSET_ASSERT(btlSupportUnitNode, pVtbl, 0);
+OFFSET_ASSERT(btlSupportUnitNode, pPrev, 8);
+OFFSET_ASSERT(btlSupportUnitNode, unk10, 16);
+OFFSET_ASSERT(btlSupportUnitNode, pNext, 40);
+OFFSET_ASSERT(btlSupportUnitNode, pUnit, 48);
 
-struct btlSupportUnitNode_tag
+/// Size 0x20.
+typedef struct btlUnitListEntryNode_tag
 {
-    u8 unk0[40];
-    s64 pNext;
-    s64 pUnit;
-};
-SIZE_ASSERT(btlSupportUnitNode_tag, 56);
-OFFSET_ASSERT(btlSupportUnitNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportUnitNode_tag, pNext, 40);
-OFFSET_ASSERT(btlSupportUnitNode_tag, pUnit, 48);
+    u8 unk0[16]; ///< 0x0
+    s64 pGetEntry; ///< 0x10
+    s64 pRunEntry; ///< 0x18
+} btlUnitListEntryNode;
+SIZE_ASSERT(btlUnitListEntryNode, 32);
+OFFSET_ASSERT(btlUnitListEntryNode, unk0, 0);
+OFFSET_ASSERT(btlUnitListEntryNode, pGetEntry, 16);
+OFFSET_ASSERT(btlUnitListEntryNode, pRunEntry, 24);
 
-struct btlUnitListEntryNode_tag
+/// Size 0x18.
+typedef struct btlUnitListNode_tag
 {
-    u8 unk0[16];
-    s64 pGetEntry;
-    s64 pRunEntry;
-};
-SIZE_ASSERT(btlUnitListEntryNode_tag, 32);
-OFFSET_ASSERT(btlUnitListEntryNode_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitListEntryNode_tag, pGetEntry, 16);
-OFFSET_ASSERT(btlUnitListEntryNode_tag, pRunEntry, 24);
+    btlUnitListNode *pNext; ///< 0x0
+    u64 *ppPrev; ///< 0x8
+    s64 pUnit; ///< 0x10
+} btlUnitListNode;
+SIZE_ASSERT(btlUnitListNode, 24);
+OFFSET_ASSERT(btlUnitListNode, pNext, 0);
+OFFSET_ASSERT(btlUnitListNode, ppPrev, 8);
+OFFSET_ASSERT(btlUnitListNode, pUnit, 16);
 
-struct btlUnitListNode_tag
+/// Size 0x20.
+typedef struct btlUnitList_tag
 {
-    u8 unk0[16];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlUnitListNode_tag, 24);
-OFFSET_ASSERT(btlUnitListNode_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitListNode_tag, pUnit, 16);
+    btlUnitListEntryNode *pEntryNode; ///< 0x0
+    btlUnitListNode *pListNode; ///< 0x8
+    s64 pTail; ///< 0x10
+    s32 num; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+} btlUnitList_t;
+SIZE_ASSERT(btlUnitList_t, 32);
+OFFSET_ASSERT(btlUnitList_t, pEntryNode, 0);
+OFFSET_ASSERT(btlUnitList_t, pListNode, 8);
+OFFSET_ASSERT(btlUnitList_t, pTail, 16);
+OFFSET_ASSERT(btlUnitList_t, num, 24);
 
-struct btlUnitList_tag
+/// Size 0x18.
+typedef struct gameSupportMsgAllocator_tag
 {
-    btlUnitListEntryNode_tag *pEntryNode;
-    btlUnitListNode_tag *pListNode;
-    s64 pTail;
-    s32 num;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlUnitList_tag, 32);
-OFFSET_ASSERT(btlUnitList_tag, pEntryNode, 0);
-OFFSET_ASSERT(btlUnitList_tag, pListNode, 8);
-OFFSET_ASSERT(btlUnitList_tag, pTail, 16);
-OFFSET_ASSERT(btlUnitList_tag, num, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pfnAllocNode; ///< 0x10
+} gameSupportMsgAllocator;
+SIZE_ASSERT(gameSupportMsgAllocator, 24);
+OFFSET_ASSERT(gameSupportMsgAllocator, unk0, 0);
+OFFSET_ASSERT(gameSupportMsgAllocator, pfnAllocNode, 16);
 
-struct gameSupportMsgPackageView_tag
+/// Size 0x118.
+typedef struct gameSupportMsgPackageView_tag
 {
-    u8 unk0[272];
-    s64 pBossRef;
-};
-SIZE_ASSERT(gameSupportMsgPackageView_tag, 280);
-OFFSET_ASSERT(gameSupportMsgPackageView_tag, unk0, 0);
-OFFSET_ASSERT(gameSupportMsgPackageView_tag, pBossRef, 272);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[264]; ///< 0x8
+    s64 pBossRef; ///< 0x110
+} gameSupportMsgPackageView;
+SIZE_ASSERT(gameSupportMsgPackageView, 280);
+OFFSET_ASSERT(gameSupportMsgPackageView, pVtbl, 0);
+OFFSET_ASSERT(gameSupportMsgPackageView, unk8, 8);
+OFFSET_ASSERT(gameSupportMsgPackageView, pBossRef, 272);
 
+/// Size 0x10.
 struct _VmathVector4
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
 };
 SIZE_ASSERT(_VmathVector4, 16);
 OFFSET_ASSERT(_VmathVector4, x, 0);
@@ -2952,12 +2740,13 @@ OFFSET_ASSERT(_VmathVector4, y, 4);
 OFFSET_ASSERT(_VmathVector4, z, 8);
 OFFSET_ASSERT(_VmathVector4, w, 12);
 
+/// Size 0x40.
 struct _VmathMatrix4
 {
-    _VmathVector4 col0;
-    _VmathVector4 col1;
-    _VmathVector4 col2;
-    _VmathVector4 col3;
+    _VmathVector4 col0; ///< 0x0
+    _VmathVector4 col1; ///< 0x10
+    _VmathVector4 col2; ///< 0x20
+    _VmathVector4 col3; ///< 0x30
 };
 SIZE_ASSERT(_VmathMatrix4, 64);
 OFFSET_ASSERT(_VmathMatrix4, col0, 0);
@@ -2967,1185 +2756,1149 @@ OFFSET_ASSERT(_VmathMatrix4, col3, 48);
 
 #ifdef __cplusplus
 namespace gfw { 
-struct Matrix4
+/// Size 0x40.
+class Matrix4
 {
-    _VmathMatrix4 m_Mat;
-    u64 *inverse(gfw_Matrix4 const&a0);
+public:
+    _VmathMatrix4 m_Mat; ///< 0x0
+
+    u64 *inverse(gfw::Matrix4 const&a0);
 };
 }
-#else
-struct gfw_Matrix4
-{
-    _VmathMatrix4 m_Mat;
-};
+SIZE_ASSERT(gfw::Matrix4, 64);
+OFFSET_ASSERT(gfw::Matrix4, m_Mat, 0);
 #endif
-SIZE_ASSERT(gfw_Matrix4, 64);
-OFFSET_ASSERT(gfw_Matrix4, m_Mat, 0);
 
 #ifdef __cplusplus
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace action { namespace Participate { 
-struct BED___
+/// Size 0x8.
+class BED___
 {
-    s64 NewItem(long a0, long a3, long a4);
-    void PointerList(btlParticipateBedCallback_tag*a0);
+public:
     virtual ~BED___();
+    s64 NewItem(long a0, long a3, long a4);
+    void PointerList(btlParticipateBedCallback *a0);
 };
 } } } } }
-#else
-struct gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED___
-{
-    gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl *__vftable;
-};
+SIZE_ASSERT(gfw::PointerList_gfw::SmartPointer_btl::action::Participate::BED___, 8);
 #endif
-SIZE_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED___, 8);
-
-#ifdef __cplusplus
-namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespace action { namespace Participate { 
-struct BED____vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*NewItem)(s64, s64, s64);
-    void(*PointerList)(btlGuiTalkList_tag *);
-};
-} } } } }
-#else
-struct gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*NewItem)(s64, s64, s64);
-    void(*PointerList)(btlGuiTalkList_tag *);
-};
-#endif
-SIZE_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl, 32);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl, NewItem, 16);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_action_Participate_BED____vtbl, PointerList, 24);
 
 #ifdef __cplusplus
 namespace gfw { namespace SmartPointer_btl { 
-struct Object_
+/// Size 0x8.
+class Object_
 {
+public:
     virtual ~Object_();
 };
 } }
-#else
-struct gfw_SmartPointer_btl_Object_
-{
-    gfw_SmartPointer_btl_Object__vtbl *__vftable;
-};
+SIZE_ASSERT(gfw::SmartPointer_btl::Object_, 8);
 #endif
-SIZE_ASSERT(gfw_SmartPointer_btl_Object_, 8);
 
-#ifdef __cplusplus
-namespace gfw { namespace SmartPointer_btl { 
-struct Object__vtbl
-{
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} }
-#else
-struct gfw_SmartPointer_btl_Object__vtbl
-{
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-#endif
-SIZE_ASSERT(gfw_SmartPointer_btl_Object__vtbl, 16);
-OFFSET_ASSERT(gfw_SmartPointer_btl_Object__vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_SmartPointer_btl_Object__vtbl, dtor_del, 8);
-
+/// Size 0x8.
 struct sub_345DC_ret_t
 {
-    sub_345DC_ret_t_0_t *unk0;
+    sub_345DC_ret_t_0_t *unk0; ///< 0x0
 };
 SIZE_ASSERT(sub_345DC_ret_t, 8);
 OFFSET_ASSERT(sub_345DC_ret_t, unk0, 0);
 
+/// Size 0x10.
 struct sub_345DC_ret_t_0_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(sub_345DC_ret_t_0_t, 16);
 OFFSET_ASSERT(sub_345DC_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_345DC_ret_t_0_t, unk8, 8);
 
+/// Size 0x8.
 union _055B979D277805594691668546E814ED
 {
-    u8 b[8];
-    s32 i32[2];
-    s64 i64[1];
+    u8 b[8]; ///< 0x0
+    s32 i32[2]; ///< 0x0
+    s64 i64[1]; ///< 0x0
 };
 SIZE_ASSERT(_055B979D277805594691668546E814ED, 8);
 OFFSET_ASSERT(_055B979D277805594691668546E814ED, b, 0);
 OFFSET_ASSERT(_055B979D277805594691668546E814ED, i32, 0);
 OFFSET_ASSERT(_055B979D277805594691668546E814ED, i64, 0);
 
+/// Size 0x8.
 union _7A729F41986D5A20E2F0944D97588777
 {
-    u8 b[8];
-    f32 f32_[2];
-    s64 i64[1];
+    u8 b[8]; ///< 0x0
+    f32 f32_[2]; ///< 0x0
+    s64 i64[1]; ///< 0x0
 };
 SIZE_ASSERT(_7A729F41986D5A20E2F0944D97588777, 8);
 OFFSET_ASSERT(_7A729F41986D5A20E2F0944D97588777, b, 0);
 OFFSET_ASSERT(_7A729F41986D5A20E2F0944D97588777, f32_, 0);
 OFFSET_ASSERT(_7A729F41986D5A20E2F0944D97588777, i64, 0);
 
+/// Size 0x2.
 union _98941AE0DA0456EEDF8DECB24F052F31
 {
-    u8 b[2];
-    s16 i16[1];
+    u8 b[2]; ///< 0x0
+    s16 i16[1]; ///< 0x0
 };
 SIZE_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, 2);
 OFFSET_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, b, 0);
 OFFSET_ASSERT(_98941AE0DA0456EEDF8DECB24F052F31, i16, 0);
 
-struct btlMatrix44_tag
+/// Size 0x40.
+typedef struct btlMatrix44_tag
 {
-    u8 m00[4];
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(btlMatrix44_tag, 64);
-OFFSET_ASSERT(btlMatrix44_tag, m00, 0);
-OFFSET_ASSERT(btlMatrix44_tag, m01, 4);
-OFFSET_ASSERT(btlMatrix44_tag, m02, 8);
-OFFSET_ASSERT(btlMatrix44_tag, m03, 12);
-OFFSET_ASSERT(btlMatrix44_tag, m10, 16);
-OFFSET_ASSERT(btlMatrix44_tag, m11, 20);
-OFFSET_ASSERT(btlMatrix44_tag, m12, 24);
-OFFSET_ASSERT(btlMatrix44_tag, m13, 28);
-OFFSET_ASSERT(btlMatrix44_tag, m20, 32);
-OFFSET_ASSERT(btlMatrix44_tag, m21, 36);
-OFFSET_ASSERT(btlMatrix44_tag, m22, 40);
-OFFSET_ASSERT(btlMatrix44_tag, m23, 44);
-OFFSET_ASSERT(btlMatrix44_tag, m30, 48);
-OFFSET_ASSERT(btlMatrix44_tag, m31, 52);
-OFFSET_ASSERT(btlMatrix44_tag, m32, 56);
-OFFSET_ASSERT(btlMatrix44_tag, m33, 60);
+    u8 m00[4]; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} btlMatrix44;
+SIZE_ASSERT(btlMatrix44, 64);
+OFFSET_ASSERT(btlMatrix44, m00, 0);
+OFFSET_ASSERT(btlMatrix44, m01, 4);
+OFFSET_ASSERT(btlMatrix44, m02, 8);
+OFFSET_ASSERT(btlMatrix44, m03, 12);
+OFFSET_ASSERT(btlMatrix44, m10, 16);
+OFFSET_ASSERT(btlMatrix44, m11, 20);
+OFFSET_ASSERT(btlMatrix44, m12, 24);
+OFFSET_ASSERT(btlMatrix44, m13, 28);
+OFFSET_ASSERT(btlMatrix44, m20, 32);
+OFFSET_ASSERT(btlMatrix44, m21, 36);
+OFFSET_ASSERT(btlMatrix44, m22, 40);
+OFFSET_ASSERT(btlMatrix44, m23, 44);
+OFFSET_ASSERT(btlMatrix44, m30, 48);
+OFFSET_ASSERT(btlMatrix44, m31, 52);
+OFFSET_ASSERT(btlMatrix44, m32, 56);
+OFFSET_ASSERT(btlMatrix44, m33, 60);
 
 #ifdef __cplusplus
-struct btlRefHolder
+/// Size 0x8.
+class btlRefHolder
 {
+public:
     virtual ~btlRefHolder();
 };
-#else
-struct btlRefHolder
-{
-    btlRefHolder_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(btlRefHolder, 8);
+#endif
 
-struct btlRefHolder_vtbl
+/// Size 0x660.
+typedef struct btlResultCommonWork_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(btlRefHolder_vtbl, 16);
-OFFSET_ASSERT(btlRefHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(btlRefHolder_vtbl, dtor_del, 8);
+    f32 unk0; ///< 0x0
+    f32 unk4; ///< 0x4
+    f32 unk8; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 unk10; ///< 0x10
+    u8 unk14[696]; ///< 0x14
+    f32 elapsedTime; ///< 0x2CC
+    s32 step; ///< 0x2D0
+    u8 unk2d4[12]; ///< 0x2D4
+    s64 pTask; ///< 0x2E0
+    u8 pPacket[16]; ///< 0x2E8
+    f32 deltaTime; ///< 0x2F8
+    u8 unk2fc[8]; ///< 0x2FC
+    f32 scrollY; ///< 0x304
+    f32 flashTime; ///< 0x308
+    f32 unk30c; ///< 0x30C
+    u8 unk310[2]; ///< 0x310
+    u8 unk312; ///< 0x312
+    u8 unk313; ///< 0x313
+    u8 unk314[2]; ///< 0x314
+    u8 unk316; ///< 0x316
+    u8 unk317; ///< 0x317
+    u8 unk318; ///< 0x318
+    u8 unk319; ///< 0x319
+    u8 unk31a; ///< 0x31A
+    u8 unk31b; ///< 0x31B
+    u8 unk31c; ///< 0x31C
+    u8 unk31d[11]; ///< 0x31D
+    s64 unk328; ///< 0x328
+    u8 unk330[32]; ///< 0x330
+    s64 unk350; ///< 0x350
+    u8 unk358[32]; ///< 0x358
+    s64 unk378; ///< 0x378
+    u8 unk380[32]; ///< 0x380
+    s64 unk3a0; ///< 0x3A0
+    u8 unk3a8[32]; ///< 0x3A8
+    s64 unk3c8; ///< 0x3C8
+    u8 unk3d0[32]; ///< 0x3D0
+    s64 unk3f0; ///< 0x3F0
+    u8 unk3f8[32]; ///< 0x3F8
+    s64 unk418; ///< 0x418
+    u8 unk420[32]; ///< 0x420
+    s64 unk440; ///< 0x440
+    u8 unk448[32]; ///< 0x448
+    s64 unk468; ///< 0x468
+    u8 unk470[24]; ///< 0x470
+    u8 unk488; ///< 0x488
+    u8 unk489; ///< 0x489
+    u8 unk48a; ///< 0x48A
+    u8 unk48b[1]; ///< 0x48B
+    u8 unk48c; ///< 0x48C
+    u8 unk48d; ///< 0x48D
+    u8 unk48e; ///< 0x48E
+    u8 unk48f[3]; ///< 0x48F
+    u8 unk492; ///< 0x492
+    u8 unk493; ///< 0x493
+    u8 unk494; ///< 0x494
+    u8 unk495; ///< 0x495
+    u8 unk496; ///< 0x496
+    u8 unk497; ///< 0x497
+    u8 unk498; ///< 0x498
+    u8 unk499; ///< 0x499
+    u8 unk49a; ///< 0x49A
+    u8 unk49b; ///< 0x49B
+    u8 unk49c[20]; ///< 0x49C
+    s16 unk4b0; ///< 0x4B0
+    s16 unk4b2; ///< 0x4B2
+    s16 unk4b4; ///< 0x4B4
+    s16 unk4b6; ///< 0x4B6
+    s16 unk4b8; ///< 0x4B8
+    s16 levelUpType; ///< 0x4BA
+    s16 unk4bc; ///< 0x4BC
+    s16 unk4be; ///< 0x4BE
+    s16 unk4c0; ///< 0x4C0
+    s16 unk4c2; ///< 0x4C2
+    u8 unk4c4[32]; ///< 0x4C4
+    f32 unk4e4; ///< 0x4E4
+    f32 unk4e8; ///< 0x4E8
+    f32 unk4ec; ///< 0x4EC
+    f32 unk4f0; ///< 0x4F0
+    f32 unk4f4; ///< 0x4F4
+    f32 unk4f8; ///< 0x4F8
+    f32 unk4fc; ///< 0x4FC
+    f32 unk500; ///< 0x500
+    f32 unk504; ///< 0x504
+    f32 unk508; ///< 0x508
+    s16 personaId; ///< 0x50C
+    s16 unk50e; ///< 0x50E
+    s16 unk510; ///< 0x510
+    s16 unk512; ///< 0x512
+    s16 unk514; ///< 0x514
+    s16 unk516; ///< 0x516
+    s16 unk518; ///< 0x518
+    s16 unk51a; ///< 0x51A
+    s16 unk51c; ///< 0x51C
+    s16 unk51e; ///< 0x51E
+    s16 unk520; ///< 0x520
+    s16 unk522; ///< 0x522
+    u8 personaLevel[48]; ///< 0x524
+    s32 expValue; ///< 0x554
+    s32 moneyValue; ///< 0x558
+    u8 unk55c[56]; ///< 0x55C
+    f32 scrollTime; ///< 0x594
+    s64 pPolygon; ///< 0x598
+    s64 pPrimHandleA; ///< 0x5A0
+    s64 pPrimHandleB; ///< 0x5A8
+    u8 unk5b0; ///< 0x5B0
+    u8 bHideBonus; ///< 0x5B1
+    u8 unk5b2[1]; ///< 0x5B2
+    u8 unk5b3; ///< 0x5B3
+    u8 unk5b4; ///< 0x5B4
+    u8 unk5b5; ///< 0x5B5
+    u8 unk5b6[10]; ///< 0x5B6
+    u8 unk5c0; ///< 0x5C0
+    u8 unk5c1[3]; ///< 0x5C1
+    f32 unk5c4; ///< 0x5C4
+    u8 unk5c8; ///< 0x5C8
+    u8 unk5c9[3]; ///< 0x5C9
+    f32 unk5cc; ///< 0x5CC
+    u8 unk5d0; ///< 0x5D0
+    u8 unk5d1[11]; ///< 0x5D1
+    f32 unk5dc; ///< 0x5DC
+    u8 unk5e0; ///< 0x5E0
+    u8 unk5e1; ///< 0x5E1
+    u8 unk5e2; ///< 0x5E2
+    u8 unk5e3[5]; ///< 0x5E3
+    f32 unk5e8; ///< 0x5E8
+    u8 unk5ec[4]; ///< 0x5EC
+    s64 unk5f0; ///< 0x5F0
+    u8 unk5f8[12]; ///< 0x5F8
+    f32 unk604; ///< 0x604
+    u8 unk608; ///< 0x608
+    u8 unk609[7]; ///< 0x609
+    f32 unk610; ///< 0x610
+    u8 unk614[4]; ///< 0x614
+    s64 unk618; ///< 0x618
+    s32 unk620; ///< 0x620
+    s32 unk624; ///< 0x624
+    u8 unk628[4]; ///< 0x628
+    f32 unk62c; ///< 0x62C
+    u8 unk630; ///< 0x630
+    u8 unk631[7]; ///< 0x631
+    f32 unk638; ///< 0x638
+    u8 unk63c[4]; ///< 0x63C
+    s64 unk640; ///< 0x640
+    s32 unk648; ///< 0x648
+    s32 unk64c; ///< 0x64C
+    u8 unk650[4]; ///< 0x650
+    f32 unk654; ///< 0x654
+    u8 unk658; ///< 0x658
+    u8 pad_659[7]; ///< 0x659
+} btlResultCommonWork;
+SIZE_ASSERT(btlResultCommonWork, 1632);
+OFFSET_ASSERT(btlResultCommonWork, unk0, 0);
+OFFSET_ASSERT(btlResultCommonWork, unk4, 4);
+OFFSET_ASSERT(btlResultCommonWork, unk8, 8);
+OFFSET_ASSERT(btlResultCommonWork, unkc, 12);
+OFFSET_ASSERT(btlResultCommonWork, unk10, 16);
+OFFSET_ASSERT(btlResultCommonWork, unk14, 20);
+OFFSET_ASSERT(btlResultCommonWork, elapsedTime, 716);
+OFFSET_ASSERT(btlResultCommonWork, step, 720);
+OFFSET_ASSERT(btlResultCommonWork, unk2d4, 724);
+OFFSET_ASSERT(btlResultCommonWork, pTask, 736);
+OFFSET_ASSERT(btlResultCommonWork, pPacket, 744);
+OFFSET_ASSERT(btlResultCommonWork, deltaTime, 760);
+OFFSET_ASSERT(btlResultCommonWork, unk2fc, 764);
+OFFSET_ASSERT(btlResultCommonWork, scrollY, 772);
+OFFSET_ASSERT(btlResultCommonWork, flashTime, 776);
+OFFSET_ASSERT(btlResultCommonWork, unk30c, 780);
+OFFSET_ASSERT(btlResultCommonWork, unk310, 784);
+OFFSET_ASSERT(btlResultCommonWork, unk312, 786);
+OFFSET_ASSERT(btlResultCommonWork, unk313, 787);
+OFFSET_ASSERT(btlResultCommonWork, unk314, 788);
+OFFSET_ASSERT(btlResultCommonWork, unk316, 790);
+OFFSET_ASSERT(btlResultCommonWork, unk317, 791);
+OFFSET_ASSERT(btlResultCommonWork, unk318, 792);
+OFFSET_ASSERT(btlResultCommonWork, unk319, 793);
+OFFSET_ASSERT(btlResultCommonWork, unk31a, 794);
+OFFSET_ASSERT(btlResultCommonWork, unk31b, 795);
+OFFSET_ASSERT(btlResultCommonWork, unk31c, 796);
+OFFSET_ASSERT(btlResultCommonWork, unk31d, 797);
+OFFSET_ASSERT(btlResultCommonWork, unk328, 808);
+OFFSET_ASSERT(btlResultCommonWork, unk330, 816);
+OFFSET_ASSERT(btlResultCommonWork, unk350, 848);
+OFFSET_ASSERT(btlResultCommonWork, unk358, 856);
+OFFSET_ASSERT(btlResultCommonWork, unk378, 888);
+OFFSET_ASSERT(btlResultCommonWork, unk380, 896);
+OFFSET_ASSERT(btlResultCommonWork, unk3a0, 928);
+OFFSET_ASSERT(btlResultCommonWork, unk3a8, 936);
+OFFSET_ASSERT(btlResultCommonWork, unk3c8, 968);
+OFFSET_ASSERT(btlResultCommonWork, unk3d0, 976);
+OFFSET_ASSERT(btlResultCommonWork, unk3f0, 1008);
+OFFSET_ASSERT(btlResultCommonWork, unk3f8, 1016);
+OFFSET_ASSERT(btlResultCommonWork, unk418, 1048);
+OFFSET_ASSERT(btlResultCommonWork, unk420, 1056);
+OFFSET_ASSERT(btlResultCommonWork, unk440, 1088);
+OFFSET_ASSERT(btlResultCommonWork, unk448, 1096);
+OFFSET_ASSERT(btlResultCommonWork, unk468, 1128);
+OFFSET_ASSERT(btlResultCommonWork, unk470, 1136);
+OFFSET_ASSERT(btlResultCommonWork, unk488, 1160);
+OFFSET_ASSERT(btlResultCommonWork, unk489, 1161);
+OFFSET_ASSERT(btlResultCommonWork, unk48a, 1162);
+OFFSET_ASSERT(btlResultCommonWork, unk48b, 1163);
+OFFSET_ASSERT(btlResultCommonWork, unk48c, 1164);
+OFFSET_ASSERT(btlResultCommonWork, unk48d, 1165);
+OFFSET_ASSERT(btlResultCommonWork, unk48e, 1166);
+OFFSET_ASSERT(btlResultCommonWork, unk48f, 1167);
+OFFSET_ASSERT(btlResultCommonWork, unk492, 1170);
+OFFSET_ASSERT(btlResultCommonWork, unk493, 1171);
+OFFSET_ASSERT(btlResultCommonWork, unk494, 1172);
+OFFSET_ASSERT(btlResultCommonWork, unk495, 1173);
+OFFSET_ASSERT(btlResultCommonWork, unk496, 1174);
+OFFSET_ASSERT(btlResultCommonWork, unk497, 1175);
+OFFSET_ASSERT(btlResultCommonWork, unk498, 1176);
+OFFSET_ASSERT(btlResultCommonWork, unk499, 1177);
+OFFSET_ASSERT(btlResultCommonWork, unk49a, 1178);
+OFFSET_ASSERT(btlResultCommonWork, unk49b, 1179);
+OFFSET_ASSERT(btlResultCommonWork, unk49c, 1180);
+OFFSET_ASSERT(btlResultCommonWork, unk4b0, 1200);
+OFFSET_ASSERT(btlResultCommonWork, unk4b2, 1202);
+OFFSET_ASSERT(btlResultCommonWork, unk4b4, 1204);
+OFFSET_ASSERT(btlResultCommonWork, unk4b6, 1206);
+OFFSET_ASSERT(btlResultCommonWork, unk4b8, 1208);
+OFFSET_ASSERT(btlResultCommonWork, levelUpType, 1210);
+OFFSET_ASSERT(btlResultCommonWork, unk4bc, 1212);
+OFFSET_ASSERT(btlResultCommonWork, unk4be, 1214);
+OFFSET_ASSERT(btlResultCommonWork, unk4c0, 1216);
+OFFSET_ASSERT(btlResultCommonWork, unk4c2, 1218);
+OFFSET_ASSERT(btlResultCommonWork, unk4c4, 1220);
+OFFSET_ASSERT(btlResultCommonWork, unk4e4, 1252);
+OFFSET_ASSERT(btlResultCommonWork, unk4e8, 1256);
+OFFSET_ASSERT(btlResultCommonWork, unk4ec, 1260);
+OFFSET_ASSERT(btlResultCommonWork, unk4f0, 1264);
+OFFSET_ASSERT(btlResultCommonWork, unk4f4, 1268);
+OFFSET_ASSERT(btlResultCommonWork, unk4f8, 1272);
+OFFSET_ASSERT(btlResultCommonWork, unk4fc, 1276);
+OFFSET_ASSERT(btlResultCommonWork, unk500, 1280);
+OFFSET_ASSERT(btlResultCommonWork, unk504, 1284);
+OFFSET_ASSERT(btlResultCommonWork, unk508, 1288);
+OFFSET_ASSERT(btlResultCommonWork, personaId, 1292);
+OFFSET_ASSERT(btlResultCommonWork, unk50e, 1294);
+OFFSET_ASSERT(btlResultCommonWork, unk510, 1296);
+OFFSET_ASSERT(btlResultCommonWork, unk512, 1298);
+OFFSET_ASSERT(btlResultCommonWork, unk514, 1300);
+OFFSET_ASSERT(btlResultCommonWork, unk516, 1302);
+OFFSET_ASSERT(btlResultCommonWork, unk518, 1304);
+OFFSET_ASSERT(btlResultCommonWork, unk51a, 1306);
+OFFSET_ASSERT(btlResultCommonWork, unk51c, 1308);
+OFFSET_ASSERT(btlResultCommonWork, unk51e, 1310);
+OFFSET_ASSERT(btlResultCommonWork, unk520, 1312);
+OFFSET_ASSERT(btlResultCommonWork, unk522, 1314);
+OFFSET_ASSERT(btlResultCommonWork, personaLevel, 1316);
+OFFSET_ASSERT(btlResultCommonWork, expValue, 1364);
+OFFSET_ASSERT(btlResultCommonWork, moneyValue, 1368);
+OFFSET_ASSERT(btlResultCommonWork, unk55c, 1372);
+OFFSET_ASSERT(btlResultCommonWork, scrollTime, 1428);
+OFFSET_ASSERT(btlResultCommonWork, pPolygon, 1432);
+OFFSET_ASSERT(btlResultCommonWork, pPrimHandleA, 1440);
+OFFSET_ASSERT(btlResultCommonWork, pPrimHandleB, 1448);
+OFFSET_ASSERT(btlResultCommonWork, unk5b0, 1456);
+OFFSET_ASSERT(btlResultCommonWork, bHideBonus, 1457);
+OFFSET_ASSERT(btlResultCommonWork, unk5b2, 1458);
+OFFSET_ASSERT(btlResultCommonWork, unk5b3, 1459);
+OFFSET_ASSERT(btlResultCommonWork, unk5b4, 1460);
+OFFSET_ASSERT(btlResultCommonWork, unk5b5, 1461);
+OFFSET_ASSERT(btlResultCommonWork, unk5b6, 1462);
+OFFSET_ASSERT(btlResultCommonWork, unk5c0, 1472);
+OFFSET_ASSERT(btlResultCommonWork, unk5c1, 1473);
+OFFSET_ASSERT(btlResultCommonWork, unk5c4, 1476);
+OFFSET_ASSERT(btlResultCommonWork, unk5c8, 1480);
+OFFSET_ASSERT(btlResultCommonWork, unk5c9, 1481);
+OFFSET_ASSERT(btlResultCommonWork, unk5cc, 1484);
+OFFSET_ASSERT(btlResultCommonWork, unk5d0, 1488);
+OFFSET_ASSERT(btlResultCommonWork, unk5d1, 1489);
+OFFSET_ASSERT(btlResultCommonWork, unk5dc, 1500);
+OFFSET_ASSERT(btlResultCommonWork, unk5e0, 1504);
+OFFSET_ASSERT(btlResultCommonWork, unk5e1, 1505);
+OFFSET_ASSERT(btlResultCommonWork, unk5e2, 1506);
+OFFSET_ASSERT(btlResultCommonWork, unk5e3, 1507);
+OFFSET_ASSERT(btlResultCommonWork, unk5e8, 1512);
+OFFSET_ASSERT(btlResultCommonWork, unk5ec, 1516);
+OFFSET_ASSERT(btlResultCommonWork, unk5f0, 1520);
+OFFSET_ASSERT(btlResultCommonWork, unk5f8, 1528);
+OFFSET_ASSERT(btlResultCommonWork, unk604, 1540);
+OFFSET_ASSERT(btlResultCommonWork, unk608, 1544);
+OFFSET_ASSERT(btlResultCommonWork, unk609, 1545);
+OFFSET_ASSERT(btlResultCommonWork, unk610, 1552);
+OFFSET_ASSERT(btlResultCommonWork, unk614, 1556);
+OFFSET_ASSERT(btlResultCommonWork, unk618, 1560);
+OFFSET_ASSERT(btlResultCommonWork, unk620, 1568);
+OFFSET_ASSERT(btlResultCommonWork, unk624, 1572);
+OFFSET_ASSERT(btlResultCommonWork, unk628, 1576);
+OFFSET_ASSERT(btlResultCommonWork, unk62c, 1580);
+OFFSET_ASSERT(btlResultCommonWork, unk630, 1584);
+OFFSET_ASSERT(btlResultCommonWork, unk631, 1585);
+OFFSET_ASSERT(btlResultCommonWork, unk638, 1592);
+OFFSET_ASSERT(btlResultCommonWork, unk63c, 1596);
+OFFSET_ASSERT(btlResultCommonWork, unk640, 1600);
+OFFSET_ASSERT(btlResultCommonWork, unk648, 1608);
+OFFSET_ASSERT(btlResultCommonWork, unk64c, 1612);
+OFFSET_ASSERT(btlResultCommonWork, unk650, 1616);
+OFFSET_ASSERT(btlResultCommonWork, unk654, 1620);
+OFFSET_ASSERT(btlResultCommonWork, unk658, 1624);
 
-struct btlResultCommonWork_tag
+/// Size 0x5B4.
+typedef struct btlResultContextData_tag
 {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkc;
-    f32 unk10;
-    u8 unk14[696];
-    f32 elapsedTime;
-    s32 step;
-    u8 unk2d4[12];
-    s64 pTask;
-    u8 pPacket[16];
-    f32 deltaTime;
-    u8 unk2fc[8];
-    f32 scrollY;
-    f32 flashTime;
-    f32 unk30c;
-    u8 unk310[2];
-    u8 unk312;
-    u8 unk313;
-    u8 unk314[2];
-    u8 unk316;
-    u8 unk317;
-    u8 unk318;
-    u8 unk319;
-    u8 unk31a;
-    u8 unk31b;
-    u8 unk31c;
-    u8 unk31d[11];
-    s64 unk328;
-    u8 unk330[32];
-    s64 unk350;
-    u8 unk358[32];
-    s64 unk378;
-    u8 unk380[32];
-    s64 unk3a0;
-    u8 unk3a8[32];
-    s64 unk3c8;
-    u8 unk3d0[32];
-    s64 unk3f0;
-    u8 unk3f8[32];
-    s64 unk418;
-    u8 unk420[32];
-    s64 unk440;
-    u8 unk448[32];
-    s64 unk468;
-    u8 unk470[24];
-    u8 unk488;
-    u8 unk489;
-    u8 unk48a;
-    u8 unk48b[1];
-    u8 unk48c;
-    u8 unk48d;
-    u8 unk48e;
-    u8 unk48f[3];
-    u8 unk492;
-    u8 unk493;
-    u8 unk494;
-    u8 unk495;
-    u8 unk496;
-    u8 unk497;
-    u8 unk498;
-    u8 unk499;
-    u8 unk49a;
-    u8 unk49b;
-    u8 unk49c[20];
-    s16 unk4b0;
-    s16 unk4b2;
-    s16 unk4b4;
-    s16 unk4b6;
-    s16 unk4b8;
-    s16 levelUpType;
-    s16 unk4bc;
-    s16 unk4be;
-    s16 unk4c0;
-    s16 unk4c2;
-    u8 unk4c4[32];
-    f32 unk4e4;
-    f32 unk4e8;
-    f32 unk4ec;
-    f32 unk4f0;
-    f32 unk4f4;
-    f32 unk4f8;
-    f32 unk4fc;
-    f32 unk500;
-    f32 unk504;
-    f32 unk508;
-    s16 personaId;
-    s16 unk50e;
-    s16 unk510;
-    s16 unk512;
-    s16 unk514;
-    s16 unk516;
-    s16 unk518;
-    s16 unk51a;
-    s16 unk51c;
-    s16 unk51e;
-    s16 unk520;
-    s16 unk522;
-    u8 personaLevel[48];
-    s32 expValue;
-    s32 moneyValue;
-    u8 unk55c[56];
-    f32 scrollTime;
-    s64 pPolygon;
-    s64 pPrimHandleA;
-    s64 pPrimHandleB;
-    u8 unk5b0;
-    u8 bHideBonus;
-    u8 unk5b2[1];
-    u8 unk5b3;
-    u8 unk5b4;
-    u8 unk5b5;
-    u8 unk5b6[10];
-    u8 unk5c0;
-    u8 unk5c1[3];
-    f32 unk5c4;
-    u8 unk5c8;
-    u8 unk5c9[3];
-    f32 unk5cc;
-    u8 unk5d0;
-    u8 unk5d1[11];
-    f32 unk5dc;
-    u8 unk5e0;
-    u8 unk5e1;
-    u8 unk5e2;
-    u8 unk5e3[5];
-    f32 unk5e8;
-    u8 unk5ec[4];
-    s64 unk5f0;
-    u8 unk5f8[12];
-    f32 unk604;
-    u8 unk608;
-    u8 unk609[7];
-    f32 unk610;
-    u8 unk614[4];
-    s64 unk618;
-    s32 unk620;
-    s32 unk624;
-    u8 unk628[4];
-    f32 unk62c;
-    u8 unk630;
-    u8 unk631[7];
-    f32 unk638;
-    u8 unk63c[4];
-    s64 unk640;
-    s32 unk648;
-    s32 unk64c;
-    u8 unk650[4];
-    f32 unk654;
-    u8 unk658;
-    u8 pad_659[7];
-};
-SIZE_ASSERT(btlResultCommonWork_tag, 1632);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk0, 0);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4, 4);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk8, 8);
-OFFSET_ASSERT(btlResultCommonWork_tag, unkc, 12);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk10, 16);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk14, 20);
-OFFSET_ASSERT(btlResultCommonWork_tag, elapsedTime, 716);
-OFFSET_ASSERT(btlResultCommonWork_tag, step, 720);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk2d4, 724);
-OFFSET_ASSERT(btlResultCommonWork_tag, pTask, 736);
-OFFSET_ASSERT(btlResultCommonWork_tag, pPacket, 744);
-OFFSET_ASSERT(btlResultCommonWork_tag, deltaTime, 760);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk2fc, 764);
-OFFSET_ASSERT(btlResultCommonWork_tag, scrollY, 772);
-OFFSET_ASSERT(btlResultCommonWork_tag, flashTime, 776);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk30c, 780);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk310, 784);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk312, 786);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk313, 787);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk314, 788);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk316, 790);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk317, 791);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk318, 792);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk319, 793);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk31a, 794);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk31b, 795);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk31c, 796);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk31d, 797);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk328, 808);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk330, 816);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk350, 848);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk358, 856);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk378, 888);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk380, 896);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3a0, 928);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3a8, 936);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3c8, 968);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3d0, 976);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3f0, 1008);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk3f8, 1016);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk418, 1048);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk420, 1056);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk440, 1088);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk448, 1096);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk468, 1128);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk470, 1136);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk488, 1160);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk489, 1161);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48a, 1162);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48b, 1163);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48c, 1164);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48d, 1165);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48e, 1166);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk48f, 1167);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk492, 1170);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk493, 1171);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk494, 1172);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk495, 1173);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk496, 1174);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk497, 1175);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk498, 1176);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk499, 1177);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk49a, 1178);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk49b, 1179);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk49c, 1180);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4b0, 1200);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4b2, 1202);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4b4, 1204);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4b6, 1206);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4b8, 1208);
-OFFSET_ASSERT(btlResultCommonWork_tag, levelUpType, 1210);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4bc, 1212);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4be, 1214);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4c0, 1216);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4c2, 1218);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4c4, 1220);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4e4, 1252);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4e8, 1256);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4ec, 1260);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4f0, 1264);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4f4, 1268);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4f8, 1272);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk4fc, 1276);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk500, 1280);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk504, 1284);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk508, 1288);
-OFFSET_ASSERT(btlResultCommonWork_tag, personaId, 1292);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk50e, 1294);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk510, 1296);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk512, 1298);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk514, 1300);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk516, 1302);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk518, 1304);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk51a, 1306);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk51c, 1308);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk51e, 1310);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk520, 1312);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk522, 1314);
-OFFSET_ASSERT(btlResultCommonWork_tag, personaLevel, 1316);
-OFFSET_ASSERT(btlResultCommonWork_tag, expValue, 1364);
-OFFSET_ASSERT(btlResultCommonWork_tag, moneyValue, 1368);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk55c, 1372);
-OFFSET_ASSERT(btlResultCommonWork_tag, scrollTime, 1428);
-OFFSET_ASSERT(btlResultCommonWork_tag, pPolygon, 1432);
-OFFSET_ASSERT(btlResultCommonWork_tag, pPrimHandleA, 1440);
-OFFSET_ASSERT(btlResultCommonWork_tag, pPrimHandleB, 1448);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b0, 1456);
-OFFSET_ASSERT(btlResultCommonWork_tag, bHideBonus, 1457);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b2, 1458);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b3, 1459);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b4, 1460);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b5, 1461);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5b6, 1462);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5c0, 1472);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5c1, 1473);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5c4, 1476);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5c8, 1480);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5c9, 1481);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5cc, 1484);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5d0, 1488);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5d1, 1489);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5dc, 1500);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5e0, 1504);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5e1, 1505);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5e2, 1506);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5e3, 1507);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5e8, 1512);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5ec, 1516);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5f0, 1520);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk5f8, 1528);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk604, 1540);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk608, 1544);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk609, 1545);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk610, 1552);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk614, 1556);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk618, 1560);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk620, 1568);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk624, 1572);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk628, 1576);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk62c, 1580);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk630, 1584);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk631, 1585);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk638, 1592);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk63c, 1596);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk640, 1600);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk648, 1608);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk64c, 1612);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk650, 1616);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk654, 1620);
-OFFSET_ASSERT(btlResultCommonWork_tag, unk658, 1624);
+    u8 unk0[24]; ///< 0x0
+    s32 state; ///< 0x18
+    u8 unk1c[728]; ///< 0x1C
+    s32 mode; ///< 0x2F4
+    u8 unk2f8[696]; ///< 0x2F8
+    u8 bResult; ///< 0x5B0
+    u8 bFinish; ///< 0x5B1
+    u8 bAbort; ///< 0x5B2
+    u8 pad_5b3[1]; ///< 0x5B3
+} btlResultContextData;
+SIZE_ASSERT(btlResultContextData, 1460);
+OFFSET_ASSERT(btlResultContextData, unk0, 0);
+OFFSET_ASSERT(btlResultContextData, state, 24);
+OFFSET_ASSERT(btlResultContextData, unk1c, 28);
+OFFSET_ASSERT(btlResultContextData, mode, 756);
+OFFSET_ASSERT(btlResultContextData, unk2f8, 760);
+OFFSET_ASSERT(btlResultContextData, bResult, 1456);
+OFFSET_ASSERT(btlResultContextData, bFinish, 1457);
+OFFSET_ASSERT(btlResultContextData, bAbort, 1458);
 
-struct btlResultContextData_tag
+/// Size 0x50.
+typedef struct btlResultContext_tag
 {
-    u8 unk0[756];
-    s32 mode;
-    u8 unk2f8[696];
-    u8 bResult;
-    u8 bFinish;
-    u8 bAbort;
-    u8 pad_5b3[1];
-};
-SIZE_ASSERT(btlResultContextData_tag, 1460);
-OFFSET_ASSERT(btlResultContextData_tag, unk0, 0);
-OFFSET_ASSERT(btlResultContextData_tag, mode, 756);
-OFFSET_ASSERT(btlResultContextData_tag, unk2f8, 760);
-OFFSET_ASSERT(btlResultContextData_tag, bResult, 1456);
-OFFSET_ASSERT(btlResultContextData_tag, bFinish, 1457);
-OFFSET_ASSERT(btlResultContextData_tag, bAbort, 1458);
+    u8 header[72]; ///< 0x0
+    btlResultContextData *pData; ///< 0x48
+} btlResultContext;
+SIZE_ASSERT(btlResultContext, 80);
+OFFSET_ASSERT(btlResultContext, header, 0);
+OFFSET_ASSERT(btlResultContext, pData, 72);
 
-struct btlResultContext_tag
+/// Size 0x4C0.
+typedef struct btlResultLevelUpPlateWork_tag
 {
-    u8 header[72];
-    btlResultContextData_tag *pData;
-};
-SIZE_ASSERT(btlResultContext_tag, 80);
-OFFSET_ASSERT(btlResultContext_tag, header, 0);
-OFFSET_ASSERT(btlResultContext_tag, pData, 72);
+    u8 unk0[736]; ///< 0x0
+    s64 pTask; ///< 0x2E0
+    u8 pPacket[24]; ///< 0x2E8
+    f32 scrollX; ///< 0x300
+    f32 scrollY; ///< 0x304
+    u8 flashTime[434]; ///< 0x308
+    s16 levelUpType; ///< 0x4BA
+    u8 unk4bc[4]; ///< 0x4BC
+} btlResultLevelUpPlateWork;
+SIZE_ASSERT(btlResultLevelUpPlateWork, 1216);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, unk0, 0);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, pTask, 736);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, pPacket, 744);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, scrollX, 768);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, scrollY, 772);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, flashTime, 776);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, levelUpType, 1210);
+OFFSET_ASSERT(btlResultLevelUpPlateWork, unk4bc, 1212);
 
-struct btlResultLevelUpPlateWork_tag
+/// Size 0x5B8.
+typedef struct btlResultLevelUpWork_tag
 {
-    u8 unk0[736];
-    s64 pTask;
-    u8 pPacket[24];
-    f32 scrollX;
-    f32 scrollY;
-    u8 flashTime[434];
-    s16 levelUpType;
-    u8 unk4bc[4];
-};
-SIZE_ASSERT(btlResultLevelUpPlateWork_tag, 1216);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, unk0, 0);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, pTask, 736);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, pPacket, 744);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, scrollX, 768);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, scrollY, 772);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, flashTime, 776);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, levelUpType, 1210);
-OFFSET_ASSERT(btlResultLevelUpPlateWork_tag, unk4bc, 1212);
+    u8 unk0[736]; ///< 0x0
+    s64 pTask; ///< 0x2E0
+    u8 pPacket[32]; ///< 0x2E8
+    f32 flashTime; ///< 0x308
+    u8 unk30c[430]; ///< 0x30C
+    s16 levelUpType; ///< 0x4BA
+    u8 unk4bc[80]; ///< 0x4BC
+    s16 personaId; ///< 0x50C
+    s16 gainHp; ///< 0x50E
+    s16 gainSp; ///< 0x510
+    s16 gainKnowledge; ///< 0x512
+    s16 gainGuts; ///< 0x514
+    s16 gainProficiency; ///< 0x516
+    s16 gainKindness; ///< 0x518
+    s16 gainCharm; ///< 0x51A
+    s16 gainAtk; ///< 0x51C
+    s16 gainDef; ///< 0x51E
+    s16 gainAgi; ///< 0x520
+    s16 gainLuk; ///< 0x522
+    u8 personaLevel[124]; ///< 0x524
+    s64 pPrimHandleA; ///< 0x5A0
+    s64 pPrimHandleB; ///< 0x5A8
+    u8 unk5b0[1]; ///< 0x5B0
+    u8 isSkipped; ///< 0x5B1
+    u8 unk5b2[3]; ///< 0x5B2
+    u8 isFast; ///< 0x5B5
+    u8 unk5b6[2]; ///< 0x5B6
+} btlResultLevelUpWork;
+SIZE_ASSERT(btlResultLevelUpWork, 1464);
+OFFSET_ASSERT(btlResultLevelUpWork, unk0, 0);
+OFFSET_ASSERT(btlResultLevelUpWork, pTask, 736);
+OFFSET_ASSERT(btlResultLevelUpWork, pPacket, 744);
+OFFSET_ASSERT(btlResultLevelUpWork, flashTime, 776);
+OFFSET_ASSERT(btlResultLevelUpWork, unk30c, 780);
+OFFSET_ASSERT(btlResultLevelUpWork, levelUpType, 1210);
+OFFSET_ASSERT(btlResultLevelUpWork, unk4bc, 1212);
+OFFSET_ASSERT(btlResultLevelUpWork, personaId, 1292);
+OFFSET_ASSERT(btlResultLevelUpWork, gainHp, 1294);
+OFFSET_ASSERT(btlResultLevelUpWork, gainSp, 1296);
+OFFSET_ASSERT(btlResultLevelUpWork, gainKnowledge, 1298);
+OFFSET_ASSERT(btlResultLevelUpWork, gainGuts, 1300);
+OFFSET_ASSERT(btlResultLevelUpWork, gainProficiency, 1302);
+OFFSET_ASSERT(btlResultLevelUpWork, gainKindness, 1304);
+OFFSET_ASSERT(btlResultLevelUpWork, gainCharm, 1306);
+OFFSET_ASSERT(btlResultLevelUpWork, gainAtk, 1308);
+OFFSET_ASSERT(btlResultLevelUpWork, gainDef, 1310);
+OFFSET_ASSERT(btlResultLevelUpWork, gainAgi, 1312);
+OFFSET_ASSERT(btlResultLevelUpWork, gainLuk, 1314);
+OFFSET_ASSERT(btlResultLevelUpWork, personaLevel, 1316);
+OFFSET_ASSERT(btlResultLevelUpWork, pPrimHandleA, 1440);
+OFFSET_ASSERT(btlResultLevelUpWork, pPrimHandleB, 1448);
+OFFSET_ASSERT(btlResultLevelUpWork, unk5b0, 1456);
+OFFSET_ASSERT(btlResultLevelUpWork, isSkipped, 1457);
+OFFSET_ASSERT(btlResultLevelUpWork, unk5b2, 1458);
+OFFSET_ASSERT(btlResultLevelUpWork, isFast, 1461);
+OFFSET_ASSERT(btlResultLevelUpWork, unk5b6, 1462);
 
-struct btlResultLevelUpWork_tag
+/// Size 0x50.
+typedef struct btlResultMainTask_tag
 {
-    u8 unk0[736];
-    s64 pTask;
-    u8 pPacket[32];
-    f32 flashTime;
-    u8 unk30c[430];
-    s16 levelUpType;
-    u8 unk4bc[80];
-    s16 personaId;
-    s16 gainHp;
-    s16 gainSp;
-    s16 gainKnowledge;
-    s16 gainGuts;
-    s16 gainProficiency;
-    s16 gainKindness;
-    s16 gainCharm;
-    s16 gainAtk;
-    s16 gainDef;
-    s16 gainAgi;
-    s16 gainLuk;
-    u8 personaLevel[124];
-    s64 pPrimHandleA;
-    s64 pPrimHandleB;
-    u8 unk5b0[1];
-    u8 isSkipped;
-    u8 unk5b2[3];
-    u8 isFast;
-    u8 unk5b6[2];
-};
-SIZE_ASSERT(btlResultLevelUpWork_tag, 1464);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk0, 0);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, pTask, 736);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, pPacket, 744);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, flashTime, 776);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk30c, 780);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, levelUpType, 1210);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk4bc, 1212);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, personaId, 1292);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainHp, 1294);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainSp, 1296);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainKnowledge, 1298);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainGuts, 1300);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainProficiency, 1302);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainKindness, 1304);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainCharm, 1306);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainAtk, 1308);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainDef, 1310);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainAgi, 1312);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, gainLuk, 1314);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, personaLevel, 1316);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, pPrimHandleA, 1440);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, pPrimHandleB, 1448);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk5b0, 1456);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, isSkipped, 1457);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk5b2, 1458);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, isFast, 1461);
-OFFSET_ASSERT(btlResultLevelUpWork_tag, unk5b6, 1462);
+    u8 unk0[72]; ///< 0x0
+    s64 pLayout; ///< 0x48
+} btlResultMainTask;
+SIZE_ASSERT(btlResultMainTask, 80);
+OFFSET_ASSERT(btlResultMainTask, unk0, 0);
+OFFSET_ASSERT(btlResultMainTask, pLayout, 72);
 
-struct btlResultMainTask_tag
+/// Size 0x308.
+typedef struct btlResultMeshPosXY_tag
 {
-    u8 unk0[72];
-    s64 pLayout;
-};
-SIZE_ASSERT(btlResultMainTask_tag, 80);
-OFFSET_ASSERT(btlResultMainTask_tag, unk0, 0);
-OFFSET_ASSERT(btlResultMainTask_tag, pLayout, 72);
+    u8 unk0[768]; ///< 0x0
+    f32 x; ///< 0x300
+    f32 y; ///< 0x304
+} btlResultMeshPosXY;
+SIZE_ASSERT(btlResultMeshPosXY, 776);
+OFFSET_ASSERT(btlResultMeshPosXY, unk0, 0);
+OFFSET_ASSERT(btlResultMeshPosXY, x, 768);
+OFFSET_ASSERT(btlResultMeshPosXY, y, 772);
 
-struct btlResultMeshPosXY_tag
+/// Size 0x308.
+typedef struct btlResultMeshPosX_tag
 {
-    u8 unk0[768];
-    f32 x;
-    f32 y;
-};
-SIZE_ASSERT(btlResultMeshPosXY_tag, 776);
-OFFSET_ASSERT(btlResultMeshPosXY_tag, unk0, 0);
-OFFSET_ASSERT(btlResultMeshPosXY_tag, x, 768);
-OFFSET_ASSERT(btlResultMeshPosXY_tag, y, 772);
+    u8 unk0[768]; ///< 0x0
+    f32 x; ///< 0x300
+    u8 unk304[4]; ///< 0x304
+} btlResultMeshPosX;
+SIZE_ASSERT(btlResultMeshPosX, 776);
+OFFSET_ASSERT(btlResultMeshPosX, unk0, 0);
+OFFSET_ASSERT(btlResultMeshPosX, x, 768);
+OFFSET_ASSERT(btlResultMeshPosX, unk304, 772);
 
-struct btlResultMeshPosX_tag
+/// Size 0x5E1.
+typedef struct btlResultPersonaData_tag
 {
-    u8 unk0[768];
-    f32 x;
-    u8 unk304[4];
-};
-SIZE_ASSERT(btlResultMeshPosX_tag, 776);
-OFFSET_ASSERT(btlResultMeshPosX_tag, unk0, 0);
-OFFSET_ASSERT(btlResultMeshPosX_tag, x, 768);
-OFFSET_ASSERT(btlResultMeshPosX_tag, unk304, 772);
+    u8 unk0[1459]; ///< 0x0
+    u8 isVisible; ///< 0x5B3
+    u8 unk5b4[44]; ///< 0x5B4
+    u8 isLocked; ///< 0x5E0
+} btlResultPersonaData;
+SIZE_ASSERT(btlResultPersonaData, 1505);
+OFFSET_ASSERT(btlResultPersonaData, unk0, 0);
+OFFSET_ASSERT(btlResultPersonaData, isVisible, 1459);
+OFFSET_ASSERT(btlResultPersonaData, unk5b4, 1460);
+OFFSET_ASSERT(btlResultPersonaData, isLocked, 1504);
 
-struct btlResultPersonaData_tag
+/// Size 0x50.
+typedef struct btlResultPersonaTask_tag
 {
-    u8 unk0[1459];
-    u8 isVisible;
-    u8 unk5b4[44];
-    u8 isLocked;
-};
-SIZE_ASSERT(btlResultPersonaData_tag, 1505);
-OFFSET_ASSERT(btlResultPersonaData_tag, unk0, 0);
-OFFSET_ASSERT(btlResultPersonaData_tag, isVisible, 1459);
-OFFSET_ASSERT(btlResultPersonaData_tag, unk5b4, 1460);
-OFFSET_ASSERT(btlResultPersonaData_tag, isLocked, 1504);
+    u8 unk0[72]; ///< 0x0
+    btlResultPersonaData *pLayout; ///< 0x48
+} btlResultPersonaTask;
+SIZE_ASSERT(btlResultPersonaTask, 80);
+OFFSET_ASSERT(btlResultPersonaTask, unk0, 0);
+OFFSET_ASSERT(btlResultPersonaTask, pLayout, 72);
 
-struct btlResultPersonaTask_tag
+/// Size 0x10.
+typedef struct btlResultRect_tag
 {
-    u8 unk0[72];
-    btlResultPersonaData_tag *pLayout;
-};
-SIZE_ASSERT(btlResultPersonaTask_tag, 80);
-OFFSET_ASSERT(btlResultPersonaTask_tag, unk0, 0);
-OFFSET_ASSERT(btlResultPersonaTask_tag, pLayout, 72);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 scale; ///< 0x8
+    s32 color; ///< 0xC
+} btlResultRect;
+SIZE_ASSERT(btlResultRect, 16);
+OFFSET_ASSERT(btlResultRect, posX, 0);
+OFFSET_ASSERT(btlResultRect, posY, 4);
+OFFSET_ASSERT(btlResultRect, scale, 8);
+OFFSET_ASSERT(btlResultRect, color, 12);
 
-struct btlResultRect_tag
+/// Size 0x308.
+typedef struct btlResultSceneLayout_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 scale;
-    s32 color;
-};
-SIZE_ASSERT(btlResultRect_tag, 16);
-OFFSET_ASSERT(btlResultRect_tag, posX, 0);
-OFFSET_ASSERT(btlResultRect_tag, posY, 4);
-OFFSET_ASSERT(btlResultRect_tag, scale, 8);
-OFFSET_ASSERT(btlResultRect_tag, color, 12);
+    u8 unk0[736]; ///< 0x0
+    s64 pTask; ///< 0x2E0
+    u8 unk2e8[24]; ///< 0x2E8
+    f32 posX; ///< 0x300
+    f32 posY; ///< 0x304
+} btlResultSceneLayout;
+SIZE_ASSERT(btlResultSceneLayout, 776);
+OFFSET_ASSERT(btlResultSceneLayout, unk0, 0);
+OFFSET_ASSERT(btlResultSceneLayout, pTask, 736);
+OFFSET_ASSERT(btlResultSceneLayout, unk2e8, 744);
+OFFSET_ASSERT(btlResultSceneLayout, posX, 768);
+OFFSET_ASSERT(btlResultSceneLayout, posY, 772);
 
-struct btlResultSceneLayout_tag
+/// Size 0x308.
+typedef struct btlResultScene_tag
 {
-    u8 unk0[736];
-    s64 pTask;
-    u8 unk2e8[24];
-    f32 posX;
-    f32 posY;
-};
-SIZE_ASSERT(btlResultSceneLayout_tag, 776);
-OFFSET_ASSERT(btlResultSceneLayout_tag, unk0, 0);
-OFFSET_ASSERT(btlResultSceneLayout_tag, pTask, 736);
-OFFSET_ASSERT(btlResultSceneLayout_tag, unk2e8, 744);
-OFFSET_ASSERT(btlResultSceneLayout_tag, posX, 768);
-OFFSET_ASSERT(btlResultSceneLayout_tag, posY, 772);
+    u8 unk0[736]; ///< 0x0
+    s64 pTask; ///< 0x2E0
+    u8 unk2e8[24]; ///< 0x2E8
+    f32 posX; ///< 0x300
+    u8 posY[4]; ///< 0x304
+} btlResultScene;
+SIZE_ASSERT(btlResultScene, 776);
+OFFSET_ASSERT(btlResultScene, unk0, 0);
+OFFSET_ASSERT(btlResultScene, pTask, 736);
+OFFSET_ASSERT(btlResultScene, unk2e8, 744);
+OFFSET_ASSERT(btlResultScene, posX, 768);
+OFFSET_ASSERT(btlResultScene, posY, 772);
 
-struct btlResultScene_tag
+/// Size 0x660.
+typedef struct btlResultWorkA_tag
 {
-    u8 unk0[736];
-    s64 pTask;
-    u8 unk2e8[24];
-    f32 posX;
-    u8 posY[4];
-};
-SIZE_ASSERT(btlResultScene_tag, 776);
-OFFSET_ASSERT(btlResultScene_tag, unk0, 0);
-OFFSET_ASSERT(btlResultScene_tag, pTask, 736);
-OFFSET_ASSERT(btlResultScene_tag, unk2e8, 744);
-OFFSET_ASSERT(btlResultScene_tag, posX, 768);
-OFFSET_ASSERT(btlResultScene_tag, posY, 772);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 velX; ///< 0x8
+    f32 velY; ///< 0xC
+    f32 decayRate; ///< 0x10
+    u8 unk14[696]; ///< 0x14
+    _C3AD596546F8B2B617B3DDAC6587CCD2 elapsedTime; ///< 0x2CC
+    s32 step; ///< 0x2D0
+    u8 unk2d4[12]; ///< 0x2D4
+    s64 pTask; ///< 0x2E0
+    u8 pPacket[16]; ///< 0x2E8
+    f32 deltaTime; ///< 0x2F8
+    u8 unk2fc[4]; ///< 0x2FC
+    f32 scrollX; ///< 0x300
+    u8 scrollY[4]; ///< 0x304
+    s32 flashTime; ///< 0x308
+    _C3AD596546F8B2B617B3DDAC6587CCD2 waitTime; ///< 0x30C
+    u8 unk310[1]; ///< 0x310
+    u8 bStarted; ///< 0x311
+    u8 bDone; ///< 0x312
+    u8 bSkip; ///< 0x313
+    _98941AE0DA0456EEDF8DECB24F052F31 stateFlags; ///< 0x314
+    u8 bFade; ///< 0x316
+    u8 bHit; ///< 0x317
+    u8 bHitDone; ///< 0x318
+    u8 unk319[1]; ///< 0x319
+    u8 bMoney; ///< 0x31A
+    u8 bExp; ///< 0x31B
+    u8 bPs; ///< 0x31C
+    u8 unk31d[11]; ///< 0x31D
+    s64 pLinkFirst; ///< 0x328
+    u8 unk330[32]; ///< 0x330
+    s64 pLinkSecond; ///< 0x350
+    u8 unk358[32]; ///< 0x358
+    s64 pLinkThird; ///< 0x378
+    u8 unk380[32]; ///< 0x380
+    s64 pLinkFourth; ///< 0x3A0
+    u8 unk3a8[32]; ///< 0x3A8
+    s64 pLinkFifth; ///< 0x3C8
+    u8 unk3d0[32]; ///< 0x3D0
+    s64 pLinkSixth; ///< 0x3F0
+    u8 unk3f8[32]; ///< 0x3F8
+    s64 pLinkSeventh; ///< 0x418
+    u8 unk420[32]; ///< 0x420
+    s64 pLinkEighth; ///< 0x440
+    u8 unk448[32]; ///< 0x448
+    s64 pLinkNinth; ///< 0x468
+    u8 unk470[34]; ///< 0x470
+    u8 bGroupFirst; ///< 0x492
+    u8 bGroupSecond; ///< 0x493
+    u8 bGroupThird; ///< 0x494
+    u8 bGroupFourth; ///< 0x495
+    u8 bGroupFifth; ///< 0x496
+    u8 bGroupSixth; ///< 0x497
+    u8 bGroupSeventh; ///< 0x498
+    u8 bGroupEighth; ///< 0x499
+    u8 bGroupNinth; ///< 0x49A
+    u8 bGroupTenth; ///< 0x49B
+    u8 unk49c[20]; ///< 0x49C
+    s16 groupFirstNum; ///< 0x4B0
+    s16 groupSecondNum; ///< 0x4B2
+    s16 groupThirdNum; ///< 0x4B4
+    s16 groupFourthNum; ///< 0x4B6
+    s16 groupFifthNum; ///< 0x4B8
+    s16 groupSixthNum; ///< 0x4BA
+    s16 groupSeventhNum; ///< 0x4BC
+    s16 groupEighthNum; ///< 0x4BE
+    s16 groupNinthNum; ///< 0x4C0
+    s16 groupTenthNum; ///< 0x4C2
+    u8 unk4c4[32]; ///< 0x4C4
+    f32 timerFirst; ///< 0x4E4
+    f32 timerSecond; ///< 0x4E8
+    f32 timerThird; ///< 0x4EC
+    f32 timerFourth; ///< 0x4F0
+    f32 timerFifth; ///< 0x4F4
+    f32 timerSixth; ///< 0x4F8
+    f32 timerSeventh; ///< 0x4FC
+    f32 timerEighth; ///< 0x500
+    f32 timerNinth; ///< 0x504
+    f32 timerTenth; ///< 0x508
+    u8 unk50c[72]; ///< 0x50C
+    s32 expValue; ///< 0x554
+    s32 moneyValue; ///< 0x558
+    u8 unk55c[56]; ///< 0x55C
+    f32 scrollTime; ///< 0x594
+    u8 unk598[24]; ///< 0x598
+    u8 bBonus; ///< 0x5B0
+    u8 bHideBonus; ///< 0x5B1
+    u8 unk5b2[46]; ///< 0x5B2
+    u8 bRetry; ///< 0x5E0
+    u8 unk5e1[7]; ///< 0x5E1
+    f32 timerAnim; ///< 0x5E8
+    u8 unk5ec[4]; ///< 0x5EC
+    s64 pMesh; ///< 0x5F0
+    _055B979D277805594691668546E814ED meshInfo; ///< 0x5F8
+    u8 unk600[4]; ///< 0x600
+    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeAlpha; ///< 0x604
+    u8 bVisible; ///< 0x608
+    u8 unk609[7]; ///< 0x609
+    f32 timerMove; ///< 0x610
+    u8 unk614[4]; ///< 0x614
+    s64 pMeshSub; ///< 0x618
+    _F0855C99630D73C444EE8FFB262EB1AC effectFlags; ///< 0x620
+    s32 styleId; ///< 0x624
+    u8 unk628[4]; ///< 0x628
+    _C3AD596546F8B2B617B3DDAC6587CCD2 scaleRate; ///< 0x62C
+    u8 bUseScale; ///< 0x630
+    u8 unk631[7]; ///< 0x631
+    f32 timerScale; ///< 0x638
+    u8 unk63c[4]; ///< 0x63C
+    s64 pMeshTail; ///< 0x640
+    s32 stepNum; ///< 0x648
+    s32 styleIdAlt; ///< 0x64C
+    u8 unk650[4]; ///< 0x650
+    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenRate; ///< 0x654
+    u8 bHideAll; ///< 0x658
+    u8 unk659[7]; ///< 0x659
+} btlResultWorkA;
+SIZE_ASSERT(btlResultWorkA, 1632);
+OFFSET_ASSERT(btlResultWorkA, posX, 0);
+OFFSET_ASSERT(btlResultWorkA, posY, 4);
+OFFSET_ASSERT(btlResultWorkA, velX, 8);
+OFFSET_ASSERT(btlResultWorkA, velY, 12);
+OFFSET_ASSERT(btlResultWorkA, decayRate, 16);
+OFFSET_ASSERT(btlResultWorkA, unk14, 20);
+OFFSET_ASSERT(btlResultWorkA, elapsedTime, 716);
+OFFSET_ASSERT(btlResultWorkA, step, 720);
+OFFSET_ASSERT(btlResultWorkA, unk2d4, 724);
+OFFSET_ASSERT(btlResultWorkA, pTask, 736);
+OFFSET_ASSERT(btlResultWorkA, pPacket, 744);
+OFFSET_ASSERT(btlResultWorkA, deltaTime, 760);
+OFFSET_ASSERT(btlResultWorkA, unk2fc, 764);
+OFFSET_ASSERT(btlResultWorkA, scrollX, 768);
+OFFSET_ASSERT(btlResultWorkA, scrollY, 772);
+OFFSET_ASSERT(btlResultWorkA, flashTime, 776);
+OFFSET_ASSERT(btlResultWorkA, waitTime, 780);
+OFFSET_ASSERT(btlResultWorkA, unk310, 784);
+OFFSET_ASSERT(btlResultWorkA, bStarted, 785);
+OFFSET_ASSERT(btlResultWorkA, bDone, 786);
+OFFSET_ASSERT(btlResultWorkA, bSkip, 787);
+OFFSET_ASSERT(btlResultWorkA, stateFlags, 788);
+OFFSET_ASSERT(btlResultWorkA, bFade, 790);
+OFFSET_ASSERT(btlResultWorkA, bHit, 791);
+OFFSET_ASSERT(btlResultWorkA, bHitDone, 792);
+OFFSET_ASSERT(btlResultWorkA, unk319, 793);
+OFFSET_ASSERT(btlResultWorkA, bMoney, 794);
+OFFSET_ASSERT(btlResultWorkA, bExp, 795);
+OFFSET_ASSERT(btlResultWorkA, bPs, 796);
+OFFSET_ASSERT(btlResultWorkA, unk31d, 797);
+OFFSET_ASSERT(btlResultWorkA, pLinkFirst, 808);
+OFFSET_ASSERT(btlResultWorkA, unk330, 816);
+OFFSET_ASSERT(btlResultWorkA, pLinkSecond, 848);
+OFFSET_ASSERT(btlResultWorkA, unk358, 856);
+OFFSET_ASSERT(btlResultWorkA, pLinkThird, 888);
+OFFSET_ASSERT(btlResultWorkA, unk380, 896);
+OFFSET_ASSERT(btlResultWorkA, pLinkFourth, 928);
+OFFSET_ASSERT(btlResultWorkA, unk3a8, 936);
+OFFSET_ASSERT(btlResultWorkA, pLinkFifth, 968);
+OFFSET_ASSERT(btlResultWorkA, unk3d0, 976);
+OFFSET_ASSERT(btlResultWorkA, pLinkSixth, 1008);
+OFFSET_ASSERT(btlResultWorkA, unk3f8, 1016);
+OFFSET_ASSERT(btlResultWorkA, pLinkSeventh, 1048);
+OFFSET_ASSERT(btlResultWorkA, unk420, 1056);
+OFFSET_ASSERT(btlResultWorkA, pLinkEighth, 1088);
+OFFSET_ASSERT(btlResultWorkA, unk448, 1096);
+OFFSET_ASSERT(btlResultWorkA, pLinkNinth, 1128);
+OFFSET_ASSERT(btlResultWorkA, unk470, 1136);
+OFFSET_ASSERT(btlResultWorkA, bGroupFirst, 1170);
+OFFSET_ASSERT(btlResultWorkA, bGroupSecond, 1171);
+OFFSET_ASSERT(btlResultWorkA, bGroupThird, 1172);
+OFFSET_ASSERT(btlResultWorkA, bGroupFourth, 1173);
+OFFSET_ASSERT(btlResultWorkA, bGroupFifth, 1174);
+OFFSET_ASSERT(btlResultWorkA, bGroupSixth, 1175);
+OFFSET_ASSERT(btlResultWorkA, bGroupSeventh, 1176);
+OFFSET_ASSERT(btlResultWorkA, bGroupEighth, 1177);
+OFFSET_ASSERT(btlResultWorkA, bGroupNinth, 1178);
+OFFSET_ASSERT(btlResultWorkA, bGroupTenth, 1179);
+OFFSET_ASSERT(btlResultWorkA, unk49c, 1180);
+OFFSET_ASSERT(btlResultWorkA, groupFirstNum, 1200);
+OFFSET_ASSERT(btlResultWorkA, groupSecondNum, 1202);
+OFFSET_ASSERT(btlResultWorkA, groupThirdNum, 1204);
+OFFSET_ASSERT(btlResultWorkA, groupFourthNum, 1206);
+OFFSET_ASSERT(btlResultWorkA, groupFifthNum, 1208);
+OFFSET_ASSERT(btlResultWorkA, groupSixthNum, 1210);
+OFFSET_ASSERT(btlResultWorkA, groupSeventhNum, 1212);
+OFFSET_ASSERT(btlResultWorkA, groupEighthNum, 1214);
+OFFSET_ASSERT(btlResultWorkA, groupNinthNum, 1216);
+OFFSET_ASSERT(btlResultWorkA, groupTenthNum, 1218);
+OFFSET_ASSERT(btlResultWorkA, unk4c4, 1220);
+OFFSET_ASSERT(btlResultWorkA, timerFirst, 1252);
+OFFSET_ASSERT(btlResultWorkA, timerSecond, 1256);
+OFFSET_ASSERT(btlResultWorkA, timerThird, 1260);
+OFFSET_ASSERT(btlResultWorkA, timerFourth, 1264);
+OFFSET_ASSERT(btlResultWorkA, timerFifth, 1268);
+OFFSET_ASSERT(btlResultWorkA, timerSixth, 1272);
+OFFSET_ASSERT(btlResultWorkA, timerSeventh, 1276);
+OFFSET_ASSERT(btlResultWorkA, timerEighth, 1280);
+OFFSET_ASSERT(btlResultWorkA, timerNinth, 1284);
+OFFSET_ASSERT(btlResultWorkA, timerTenth, 1288);
+OFFSET_ASSERT(btlResultWorkA, unk50c, 1292);
+OFFSET_ASSERT(btlResultWorkA, expValue, 1364);
+OFFSET_ASSERT(btlResultWorkA, moneyValue, 1368);
+OFFSET_ASSERT(btlResultWorkA, unk55c, 1372);
+OFFSET_ASSERT(btlResultWorkA, scrollTime, 1428);
+OFFSET_ASSERT(btlResultWorkA, unk598, 1432);
+OFFSET_ASSERT(btlResultWorkA, bBonus, 1456);
+OFFSET_ASSERT(btlResultWorkA, bHideBonus, 1457);
+OFFSET_ASSERT(btlResultWorkA, unk5b2, 1458);
+OFFSET_ASSERT(btlResultWorkA, bRetry, 1504);
+OFFSET_ASSERT(btlResultWorkA, unk5e1, 1505);
+OFFSET_ASSERT(btlResultWorkA, timerAnim, 1512);
+OFFSET_ASSERT(btlResultWorkA, unk5ec, 1516);
+OFFSET_ASSERT(btlResultWorkA, pMesh, 1520);
+OFFSET_ASSERT(btlResultWorkA, meshInfo, 1528);
+OFFSET_ASSERT(btlResultWorkA, unk600, 1536);
+OFFSET_ASSERT(btlResultWorkA, fadeAlpha, 1540);
+OFFSET_ASSERT(btlResultWorkA, bVisible, 1544);
+OFFSET_ASSERT(btlResultWorkA, unk609, 1545);
+OFFSET_ASSERT(btlResultWorkA, timerMove, 1552);
+OFFSET_ASSERT(btlResultWorkA, unk614, 1556);
+OFFSET_ASSERT(btlResultWorkA, pMeshSub, 1560);
+OFFSET_ASSERT(btlResultWorkA, effectFlags, 1568);
+OFFSET_ASSERT(btlResultWorkA, styleId, 1572);
+OFFSET_ASSERT(btlResultWorkA, unk628, 1576);
+OFFSET_ASSERT(btlResultWorkA, scaleRate, 1580);
+OFFSET_ASSERT(btlResultWorkA, bUseScale, 1584);
+OFFSET_ASSERT(btlResultWorkA, unk631, 1585);
+OFFSET_ASSERT(btlResultWorkA, timerScale, 1592);
+OFFSET_ASSERT(btlResultWorkA, unk63c, 1596);
+OFFSET_ASSERT(btlResultWorkA, pMeshTail, 1600);
+OFFSET_ASSERT(btlResultWorkA, stepNum, 1608);
+OFFSET_ASSERT(btlResultWorkA, styleIdAlt, 1612);
+OFFSET_ASSERT(btlResultWorkA, unk650, 1616);
+OFFSET_ASSERT(btlResultWorkA, tweenRate, 1620);
+OFFSET_ASSERT(btlResultWorkA, bHideAll, 1624);
+OFFSET_ASSERT(btlResultWorkA, unk659, 1625);
 
-struct btlResultWorkA_tag
+/// Size 0x2EA8.
+typedef struct btlResultWorkB_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 velX;
-    f32 velY;
-    f32 decayRate;
-    u8 unk14[696];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 elapsedTime;
-    s32 step;
-    u8 unk2d4[12];
-    s64 pTask;
-    u8 pPacket[16];
-    f32 deltaTime;
-    u8 unk2fc[4];
-    f32 scrollX;
-    u8 scrollY[4];
-    s32 flashTime;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 waitTime;
-    u8 unk310[1];
-    u8 bStarted;
-    u8 bDone;
-    u8 bSkip;
-    _98941AE0DA0456EEDF8DECB24F052F31 stateFlags;
-    u8 bFade;
-    u8 bHit;
-    u8 bHitDone;
-    u8 unk319[1];
-    u8 bMoney;
-    u8 bExp;
-    u8 bPs;
-    u8 unk31d[11];
-    s64 pLinkFirst;
-    u8 unk330[32];
-    s64 pLinkSecond;
-    u8 unk358[32];
-    s64 pLinkThird;
-    u8 unk380[32];
-    s64 pLinkFourth;
-    u8 unk3a8[32];
-    s64 pLinkFifth;
-    u8 unk3d0[32];
-    s64 pLinkSixth;
-    u8 unk3f8[32];
-    s64 pLinkSeventh;
-    u8 unk420[32];
-    s64 pLinkEighth;
-    u8 unk448[32];
-    s64 pLinkNinth;
-    u8 unk470[34];
-    u8 bGroupFirst;
-    u8 bGroupSecond;
-    u8 bGroupThird;
-    u8 bGroupFourth;
-    u8 bGroupFifth;
-    u8 bGroupSixth;
-    u8 bGroupSeventh;
-    u8 bGroupEighth;
-    u8 bGroupNinth;
-    u8 bGroupTenth;
-    u8 unk49c[20];
-    s16 groupFirstNum;
-    s16 groupSecondNum;
-    s16 groupThirdNum;
-    s16 groupFourthNum;
-    s16 groupFifthNum;
-    s16 groupSixthNum;
-    s16 groupSeventhNum;
-    s16 groupEighthNum;
-    s16 groupNinthNum;
-    s16 groupTenthNum;
-    u8 unk4c4[32];
-    f32 timerFirst;
-    f32 timerSecond;
-    f32 timerThird;
-    f32 timerFourth;
-    f32 timerFifth;
-    f32 timerSixth;
-    f32 timerSeventh;
-    f32 timerEighth;
-    f32 timerNinth;
-    f32 timerTenth;
-    u8 unk50c[72];
-    s32 expValue;
-    s32 moneyValue;
-    u8 unk55c[56];
-    f32 scrollTime;
-    u8 unk598[24];
-    u8 bBonus;
-    u8 bHideBonus;
-    u8 unk5b2[46];
-    u8 bRetry;
-    u8 unk5e1[7];
-    f32 timerAnim;
-    u8 unk5ec[4];
-    s64 pMesh;
-    _055B979D277805594691668546E814ED meshInfo;
-    u8 unk600[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 fadeAlpha;
-    u8 bVisible;
-    u8 unk609[7];
-    f32 timerMove;
-    u8 unk614[4];
-    s64 pMeshSub;
-    _F0855C99630D73C444EE8FFB262EB1AC effectFlags;
-    s32 styleId;
-    u8 unk628[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 scaleRate;
-    u8 bUseScale;
-    u8 unk631[7];
-    f32 timerScale;
-    u8 unk63c[4];
-    s64 pMeshTail;
-    s32 stepNum;
-    s32 styleIdAlt;
-    u8 unk650[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 tweenRate;
-    u8 bHideAll;
-    u8 unk659[7];
-};
-SIZE_ASSERT(btlResultWorkA_tag, 1632);
-OFFSET_ASSERT(btlResultWorkA_tag, posX, 0);
-OFFSET_ASSERT(btlResultWorkA_tag, posY, 4);
-OFFSET_ASSERT(btlResultWorkA_tag, velX, 8);
-OFFSET_ASSERT(btlResultWorkA_tag, velY, 12);
-OFFSET_ASSERT(btlResultWorkA_tag, decayRate, 16);
-OFFSET_ASSERT(btlResultWorkA_tag, unk14, 20);
-OFFSET_ASSERT(btlResultWorkA_tag, elapsedTime, 716);
-OFFSET_ASSERT(btlResultWorkA_tag, step, 720);
-OFFSET_ASSERT(btlResultWorkA_tag, unk2d4, 724);
-OFFSET_ASSERT(btlResultWorkA_tag, pTask, 736);
-OFFSET_ASSERT(btlResultWorkA_tag, pPacket, 744);
-OFFSET_ASSERT(btlResultWorkA_tag, deltaTime, 760);
-OFFSET_ASSERT(btlResultWorkA_tag, unk2fc, 764);
-OFFSET_ASSERT(btlResultWorkA_tag, scrollX, 768);
-OFFSET_ASSERT(btlResultWorkA_tag, scrollY, 772);
-OFFSET_ASSERT(btlResultWorkA_tag, flashTime, 776);
-OFFSET_ASSERT(btlResultWorkA_tag, waitTime, 780);
-OFFSET_ASSERT(btlResultWorkA_tag, unk310, 784);
-OFFSET_ASSERT(btlResultWorkA_tag, bStarted, 785);
-OFFSET_ASSERT(btlResultWorkA_tag, bDone, 786);
-OFFSET_ASSERT(btlResultWorkA_tag, bSkip, 787);
-OFFSET_ASSERT(btlResultWorkA_tag, stateFlags, 788);
-OFFSET_ASSERT(btlResultWorkA_tag, bFade, 790);
-OFFSET_ASSERT(btlResultWorkA_tag, bHit, 791);
-OFFSET_ASSERT(btlResultWorkA_tag, bHitDone, 792);
-OFFSET_ASSERT(btlResultWorkA_tag, unk319, 793);
-OFFSET_ASSERT(btlResultWorkA_tag, bMoney, 794);
-OFFSET_ASSERT(btlResultWorkA_tag, bExp, 795);
-OFFSET_ASSERT(btlResultWorkA_tag, bPs, 796);
-OFFSET_ASSERT(btlResultWorkA_tag, unk31d, 797);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkFirst, 808);
-OFFSET_ASSERT(btlResultWorkA_tag, unk330, 816);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkSecond, 848);
-OFFSET_ASSERT(btlResultWorkA_tag, unk358, 856);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkThird, 888);
-OFFSET_ASSERT(btlResultWorkA_tag, unk380, 896);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkFourth, 928);
-OFFSET_ASSERT(btlResultWorkA_tag, unk3a8, 936);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkFifth, 968);
-OFFSET_ASSERT(btlResultWorkA_tag, unk3d0, 976);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkSixth, 1008);
-OFFSET_ASSERT(btlResultWorkA_tag, unk3f8, 1016);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkSeventh, 1048);
-OFFSET_ASSERT(btlResultWorkA_tag, unk420, 1056);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkEighth, 1088);
-OFFSET_ASSERT(btlResultWorkA_tag, unk448, 1096);
-OFFSET_ASSERT(btlResultWorkA_tag, pLinkNinth, 1128);
-OFFSET_ASSERT(btlResultWorkA_tag, unk470, 1136);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupFirst, 1170);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupSecond, 1171);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupThird, 1172);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupFourth, 1173);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupFifth, 1174);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupSixth, 1175);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupSeventh, 1176);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupEighth, 1177);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupNinth, 1178);
-OFFSET_ASSERT(btlResultWorkA_tag, bGroupTenth, 1179);
-OFFSET_ASSERT(btlResultWorkA_tag, unk49c, 1180);
-OFFSET_ASSERT(btlResultWorkA_tag, groupFirstNum, 1200);
-OFFSET_ASSERT(btlResultWorkA_tag, groupSecondNum, 1202);
-OFFSET_ASSERT(btlResultWorkA_tag, groupThirdNum, 1204);
-OFFSET_ASSERT(btlResultWorkA_tag, groupFourthNum, 1206);
-OFFSET_ASSERT(btlResultWorkA_tag, groupFifthNum, 1208);
-OFFSET_ASSERT(btlResultWorkA_tag, groupSixthNum, 1210);
-OFFSET_ASSERT(btlResultWorkA_tag, groupSeventhNum, 1212);
-OFFSET_ASSERT(btlResultWorkA_tag, groupEighthNum, 1214);
-OFFSET_ASSERT(btlResultWorkA_tag, groupNinthNum, 1216);
-OFFSET_ASSERT(btlResultWorkA_tag, groupTenthNum, 1218);
-OFFSET_ASSERT(btlResultWorkA_tag, unk4c4, 1220);
-OFFSET_ASSERT(btlResultWorkA_tag, timerFirst, 1252);
-OFFSET_ASSERT(btlResultWorkA_tag, timerSecond, 1256);
-OFFSET_ASSERT(btlResultWorkA_tag, timerThird, 1260);
-OFFSET_ASSERT(btlResultWorkA_tag, timerFourth, 1264);
-OFFSET_ASSERT(btlResultWorkA_tag, timerFifth, 1268);
-OFFSET_ASSERT(btlResultWorkA_tag, timerSixth, 1272);
-OFFSET_ASSERT(btlResultWorkA_tag, timerSeventh, 1276);
-OFFSET_ASSERT(btlResultWorkA_tag, timerEighth, 1280);
-OFFSET_ASSERT(btlResultWorkA_tag, timerNinth, 1284);
-OFFSET_ASSERT(btlResultWorkA_tag, timerTenth, 1288);
-OFFSET_ASSERT(btlResultWorkA_tag, unk50c, 1292);
-OFFSET_ASSERT(btlResultWorkA_tag, expValue, 1364);
-OFFSET_ASSERT(btlResultWorkA_tag, moneyValue, 1368);
-OFFSET_ASSERT(btlResultWorkA_tag, unk55c, 1372);
-OFFSET_ASSERT(btlResultWorkA_tag, scrollTime, 1428);
-OFFSET_ASSERT(btlResultWorkA_tag, unk598, 1432);
-OFFSET_ASSERT(btlResultWorkA_tag, bBonus, 1456);
-OFFSET_ASSERT(btlResultWorkA_tag, bHideBonus, 1457);
-OFFSET_ASSERT(btlResultWorkA_tag, unk5b2, 1458);
-OFFSET_ASSERT(btlResultWorkA_tag, bRetry, 1504);
-OFFSET_ASSERT(btlResultWorkA_tag, unk5e1, 1505);
-OFFSET_ASSERT(btlResultWorkA_tag, timerAnim, 1512);
-OFFSET_ASSERT(btlResultWorkA_tag, unk5ec, 1516);
-OFFSET_ASSERT(btlResultWorkA_tag, pMesh, 1520);
-OFFSET_ASSERT(btlResultWorkA_tag, meshInfo, 1528);
-OFFSET_ASSERT(btlResultWorkA_tag, unk600, 1536);
-OFFSET_ASSERT(btlResultWorkA_tag, fadeAlpha, 1540);
-OFFSET_ASSERT(btlResultWorkA_tag, bVisible, 1544);
-OFFSET_ASSERT(btlResultWorkA_tag, unk609, 1545);
-OFFSET_ASSERT(btlResultWorkA_tag, timerMove, 1552);
-OFFSET_ASSERT(btlResultWorkA_tag, unk614, 1556);
-OFFSET_ASSERT(btlResultWorkA_tag, pMeshSub, 1560);
-OFFSET_ASSERT(btlResultWorkA_tag, effectFlags, 1568);
-OFFSET_ASSERT(btlResultWorkA_tag, styleId, 1572);
-OFFSET_ASSERT(btlResultWorkA_tag, unk628, 1576);
-OFFSET_ASSERT(btlResultWorkA_tag, scaleRate, 1580);
-OFFSET_ASSERT(btlResultWorkA_tag, bUseScale, 1584);
-OFFSET_ASSERT(btlResultWorkA_tag, unk631, 1585);
-OFFSET_ASSERT(btlResultWorkA_tag, timerScale, 1592);
-OFFSET_ASSERT(btlResultWorkA_tag, unk63c, 1596);
-OFFSET_ASSERT(btlResultWorkA_tag, pMeshTail, 1600);
-OFFSET_ASSERT(btlResultWorkA_tag, stepNum, 1608);
-OFFSET_ASSERT(btlResultWorkA_tag, styleIdAlt, 1612);
-OFFSET_ASSERT(btlResultWorkA_tag, unk650, 1616);
-OFFSET_ASSERT(btlResultWorkA_tag, tweenRate, 1620);
-OFFSET_ASSERT(btlResultWorkA_tag, bHideAll, 1624);
-OFFSET_ASSERT(btlResultWorkA_tag, unk659, 1625);
+    u8 unk0[716]; ///< 0x0
+    _C3AD596546F8B2B617B3DDAC6587CCD2 elapsedTime; ///< 0x2CC
+    s32 step; ///< 0x2D0
+    u8 unk2d4[12]; ///< 0x2D4
+    s64 pTask; ///< 0x2E0
+    u8 pPacket[16]; ///< 0x2E8
+    f32 deltaTime; ///< 0x2F8
+    u8 unk2fc[4]; ///< 0x2FC
+    _7A729F41986D5A20E2F0944D97588777 pos; ///< 0x300
+    u8 unk308[4]; ///< 0x308
+    _C3AD596546F8B2B617B3DDAC6587CCD2 waitTime; ///< 0x30C
+    u8 unk310[1]; ///< 0x310
+    u8 bStarted; ///< 0x311
+    u8 bDone; ///< 0x312
+    u8 unk313[6]; ///< 0x313
+    u8 bSkip; ///< 0x319
+    u8 unk31a[366]; ///< 0x31A
+    u8 bReady; ///< 0x488
+    u8 bWait; ///< 0x489
+    u8 bLock; ///< 0x48A
+    u8 unk48b[1]; ///< 0x48B
+    u8 bPhaseEarly; ///< 0x48C
+    u8 bPhaseMid; ///< 0x48D
+    u8 bPhaseLate; ///< 0x48E
+    u8 unk48f[3]; ///< 0x48F
+    u8 bGroupFirst; ///< 0x492
+    u8 bGroupSecond; ///< 0x493
+    u8 bGroupThird; ///< 0x494
+    u8 bGroupFourth; ///< 0x495
+    u8 bGroupFifth; ///< 0x496
+    u8 bGroupSixth; ///< 0x497
+    u8 bGroupSeventh; ///< 0x498
+    u8 bGroupEighth; ///< 0x499
+    u8 bGroupNinth; ///< 0x49A
+    u8 bGroupTenth; ///< 0x49B
+    u8 unk49c[20]; ///< 0x49C
+    s16 groupFirstNum; ///< 0x4B0
+    s16 groupSecondNum; ///< 0x4B2
+    s16 groupThirdNum; ///< 0x4B4
+    s16 groupFourthNum; ///< 0x4B6
+    s16 groupFifthNum; ///< 0x4B8
+    s16 groupSixthNum; ///< 0x4BA
+    s16 groupSeventhNum; ///< 0x4BC
+    s16 groupEighthNum; ///< 0x4BE
+    s16 groupNinthNum; ///< 0x4C0
+    s16 groupTenthNum; ///< 0x4C2
+    u8 unk4c4[32]; ///< 0x4C4
+    f32 timerFirst; ///< 0x4E4
+    f32 timerSecond; ///< 0x4E8
+    f32 timerThird; ///< 0x4EC
+    f32 timerFourth; ///< 0x4F0
+    f32 timerFifth; ///< 0x4F4
+    f32 timerSixth; ///< 0x4F8
+    f32 timerSeventh; ///< 0x4FC
+    f32 timerEighth; ///< 0x500
+    f32 timerNinth; ///< 0x504
+    f32 timerTenth; ///< 0x508
+    u8 unk50c[72]; ///< 0x50C
+    s32 expValue; ///< 0x554
+    s32 moneyValue; ///< 0x558
+    u8 unk55c[56]; ///< 0x55C
+    f32 scrollTime; ///< 0x594
+    u8 unk598[24]; ///< 0x598
+    u8 bBonus; ///< 0x5B0
+    u8 unk5b1[2]; ///< 0x5B1
+    u8 bSkipBonus; ///< 0x5B3
+    u8 bHold; ///< 0x5B4
+    u8 unk5b5[11]; ///< 0x5B5
+    u8 bAnimOn; ///< 0x5C0
+    u8 unk5c1[3]; ///< 0x5C1
+    _C3AD596546F8B2B617B3DDAC6587CCD2 timerHold; ///< 0x5C4
+    u8 bOpen; ///< 0x5C8
+    u8 unk5c9[3]; ///< 0x5C9
+    _C3AD596546F8B2B617B3DDAC6587CCD2 timerFade; ///< 0x5CC
+    u8 bClose; ///< 0x5D0
+    u8 unk5d1[3]; ///< 0x5D1
+    f32 timerSlide; ///< 0x5D4
+    f32 scale; ///< 0x5D8
+    _C3AD596546F8B2B617B3DDAC6587CCD2 easeValue; ///< 0x5DC
+    u8 unk5e0[1]; ///< 0x5E0
+    u8 bLoop; ///< 0x5E1
+    u8 bReverse; ///< 0x5E2
+    u8 unk5e3[10429]; ///< 0x5E3
+    s64 unk2ea0; ///< 0x2EA0
+} btlResultWorkB;
+SIZE_ASSERT(btlResultWorkB, 11944);
+OFFSET_ASSERT(btlResultWorkB, unk0, 0);
+OFFSET_ASSERT(btlResultWorkB, elapsedTime, 716);
+OFFSET_ASSERT(btlResultWorkB, step, 720);
+OFFSET_ASSERT(btlResultWorkB, unk2d4, 724);
+OFFSET_ASSERT(btlResultWorkB, pTask, 736);
+OFFSET_ASSERT(btlResultWorkB, pPacket, 744);
+OFFSET_ASSERT(btlResultWorkB, deltaTime, 760);
+OFFSET_ASSERT(btlResultWorkB, unk2fc, 764);
+OFFSET_ASSERT(btlResultWorkB, pos, 768);
+OFFSET_ASSERT(btlResultWorkB, unk308, 776);
+OFFSET_ASSERT(btlResultWorkB, waitTime, 780);
+OFFSET_ASSERT(btlResultWorkB, unk310, 784);
+OFFSET_ASSERT(btlResultWorkB, bStarted, 785);
+OFFSET_ASSERT(btlResultWorkB, bDone, 786);
+OFFSET_ASSERT(btlResultWorkB, unk313, 787);
+OFFSET_ASSERT(btlResultWorkB, bSkip, 793);
+OFFSET_ASSERT(btlResultWorkB, unk31a, 794);
+OFFSET_ASSERT(btlResultWorkB, bReady, 1160);
+OFFSET_ASSERT(btlResultWorkB, bWait, 1161);
+OFFSET_ASSERT(btlResultWorkB, bLock, 1162);
+OFFSET_ASSERT(btlResultWorkB, unk48b, 1163);
+OFFSET_ASSERT(btlResultWorkB, bPhaseEarly, 1164);
+OFFSET_ASSERT(btlResultWorkB, bPhaseMid, 1165);
+OFFSET_ASSERT(btlResultWorkB, bPhaseLate, 1166);
+OFFSET_ASSERT(btlResultWorkB, unk48f, 1167);
+OFFSET_ASSERT(btlResultWorkB, bGroupFirst, 1170);
+OFFSET_ASSERT(btlResultWorkB, bGroupSecond, 1171);
+OFFSET_ASSERT(btlResultWorkB, bGroupThird, 1172);
+OFFSET_ASSERT(btlResultWorkB, bGroupFourth, 1173);
+OFFSET_ASSERT(btlResultWorkB, bGroupFifth, 1174);
+OFFSET_ASSERT(btlResultWorkB, bGroupSixth, 1175);
+OFFSET_ASSERT(btlResultWorkB, bGroupSeventh, 1176);
+OFFSET_ASSERT(btlResultWorkB, bGroupEighth, 1177);
+OFFSET_ASSERT(btlResultWorkB, bGroupNinth, 1178);
+OFFSET_ASSERT(btlResultWorkB, bGroupTenth, 1179);
+OFFSET_ASSERT(btlResultWorkB, unk49c, 1180);
+OFFSET_ASSERT(btlResultWorkB, groupFirstNum, 1200);
+OFFSET_ASSERT(btlResultWorkB, groupSecondNum, 1202);
+OFFSET_ASSERT(btlResultWorkB, groupThirdNum, 1204);
+OFFSET_ASSERT(btlResultWorkB, groupFourthNum, 1206);
+OFFSET_ASSERT(btlResultWorkB, groupFifthNum, 1208);
+OFFSET_ASSERT(btlResultWorkB, groupSixthNum, 1210);
+OFFSET_ASSERT(btlResultWorkB, groupSeventhNum, 1212);
+OFFSET_ASSERT(btlResultWorkB, groupEighthNum, 1214);
+OFFSET_ASSERT(btlResultWorkB, groupNinthNum, 1216);
+OFFSET_ASSERT(btlResultWorkB, groupTenthNum, 1218);
+OFFSET_ASSERT(btlResultWorkB, unk4c4, 1220);
+OFFSET_ASSERT(btlResultWorkB, timerFirst, 1252);
+OFFSET_ASSERT(btlResultWorkB, timerSecond, 1256);
+OFFSET_ASSERT(btlResultWorkB, timerThird, 1260);
+OFFSET_ASSERT(btlResultWorkB, timerFourth, 1264);
+OFFSET_ASSERT(btlResultWorkB, timerFifth, 1268);
+OFFSET_ASSERT(btlResultWorkB, timerSixth, 1272);
+OFFSET_ASSERT(btlResultWorkB, timerSeventh, 1276);
+OFFSET_ASSERT(btlResultWorkB, timerEighth, 1280);
+OFFSET_ASSERT(btlResultWorkB, timerNinth, 1284);
+OFFSET_ASSERT(btlResultWorkB, timerTenth, 1288);
+OFFSET_ASSERT(btlResultWorkB, unk50c, 1292);
+OFFSET_ASSERT(btlResultWorkB, expValue, 1364);
+OFFSET_ASSERT(btlResultWorkB, moneyValue, 1368);
+OFFSET_ASSERT(btlResultWorkB, unk55c, 1372);
+OFFSET_ASSERT(btlResultWorkB, scrollTime, 1428);
+OFFSET_ASSERT(btlResultWorkB, unk598, 1432);
+OFFSET_ASSERT(btlResultWorkB, bBonus, 1456);
+OFFSET_ASSERT(btlResultWorkB, unk5b1, 1457);
+OFFSET_ASSERT(btlResultWorkB, bSkipBonus, 1459);
+OFFSET_ASSERT(btlResultWorkB, bHold, 1460);
+OFFSET_ASSERT(btlResultWorkB, unk5b5, 1461);
+OFFSET_ASSERT(btlResultWorkB, bAnimOn, 1472);
+OFFSET_ASSERT(btlResultWorkB, unk5c1, 1473);
+OFFSET_ASSERT(btlResultWorkB, timerHold, 1476);
+OFFSET_ASSERT(btlResultWorkB, bOpen, 1480);
+OFFSET_ASSERT(btlResultWorkB, unk5c9, 1481);
+OFFSET_ASSERT(btlResultWorkB, timerFade, 1484);
+OFFSET_ASSERT(btlResultWorkB, bClose, 1488);
+OFFSET_ASSERT(btlResultWorkB, unk5d1, 1489);
+OFFSET_ASSERT(btlResultWorkB, timerSlide, 1492);
+OFFSET_ASSERT(btlResultWorkB, scale, 1496);
+OFFSET_ASSERT(btlResultWorkB, easeValue, 1500);
+OFFSET_ASSERT(btlResultWorkB, unk5e0, 1504);
+OFFSET_ASSERT(btlResultWorkB, bLoop, 1505);
+OFFSET_ASSERT(btlResultWorkB, bReverse, 1506);
+OFFSET_ASSERT(btlResultWorkB, unk5e3, 1507);
+OFFSET_ASSERT(btlResultWorkB, unk2ea0, 11936);
 
-struct btlResultWorkB_tag
+/// Size 0x18.
+typedef struct btlSmartPtrNode_tag
 {
-    u8 unk0[716];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 elapsedTime;
-    s32 step;
-    u8 unk2d4[12];
-    s64 pTask;
-    u8 pPacket[16];
-    f32 deltaTime;
-    u8 unk2fc[4];
-    _7A729F41986D5A20E2F0944D97588777 pos;
-    u8 unk308[4];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 waitTime;
-    u8 unk310[1];
-    u8 bStarted;
-    u8 bDone;
-    u8 unk313[6];
-    u8 bSkip;
-    u8 unk31a[366];
-    u8 bReady;
-    u8 bWait;
-    u8 bLock;
-    u8 unk48b[1];
-    u8 bPhaseEarly;
-    u8 bPhaseMid;
-    u8 bPhaseLate;
-    u8 unk48f[3];
-    u8 bGroupFirst;
-    u8 bGroupSecond;
-    u8 bGroupThird;
-    u8 bGroupFourth;
-    u8 bGroupFifth;
-    u8 bGroupSixth;
-    u8 bGroupSeventh;
-    u8 bGroupEighth;
-    u8 bGroupNinth;
-    u8 bGroupTenth;
-    u8 unk49c[20];
-    s16 groupFirstNum;
-    s16 groupSecondNum;
-    s16 groupThirdNum;
-    s16 groupFourthNum;
-    s16 groupFifthNum;
-    s16 groupSixthNum;
-    s16 groupSeventhNum;
-    s16 groupEighthNum;
-    s16 groupNinthNum;
-    s16 groupTenthNum;
-    u8 unk4c4[32];
-    f32 timerFirst;
-    f32 timerSecond;
-    f32 timerThird;
-    f32 timerFourth;
-    f32 timerFifth;
-    f32 timerSixth;
-    f32 timerSeventh;
-    f32 timerEighth;
-    f32 timerNinth;
-    f32 timerTenth;
-    u8 unk50c[72];
-    s32 expValue;
-    s32 moneyValue;
-    u8 unk55c[56];
-    f32 scrollTime;
-    u8 unk598[24];
-    u8 bBonus;
-    u8 unk5b1[2];
-    u8 bSkipBonus;
-    u8 bHold;
-    u8 unk5b5[11];
-    u8 bAnimOn;
-    u8 unk5c1[3];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 timerHold;
-    u8 bOpen;
-    u8 unk5c9[3];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 timerFade;
-    u8 bClose;
-    u8 unk5d1[3];
-    f32 timerSlide;
-    f32 scale;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 easeValue;
-    u8 unk5e0[1];
-    u8 bLoop;
-    u8 bReverse;
-    u8 unk5e3[10429];
-    s64 unk2ea0;
-};
-SIZE_ASSERT(btlResultWorkB_tag, 11944);
-OFFSET_ASSERT(btlResultWorkB_tag, unk0, 0);
-OFFSET_ASSERT(btlResultWorkB_tag, elapsedTime, 716);
-OFFSET_ASSERT(btlResultWorkB_tag, step, 720);
-OFFSET_ASSERT(btlResultWorkB_tag, unk2d4, 724);
-OFFSET_ASSERT(btlResultWorkB_tag, pTask, 736);
-OFFSET_ASSERT(btlResultWorkB_tag, pPacket, 744);
-OFFSET_ASSERT(btlResultWorkB_tag, deltaTime, 760);
-OFFSET_ASSERT(btlResultWorkB_tag, unk2fc, 764);
-OFFSET_ASSERT(btlResultWorkB_tag, pos, 768);
-OFFSET_ASSERT(btlResultWorkB_tag, unk308, 776);
-OFFSET_ASSERT(btlResultWorkB_tag, waitTime, 780);
-OFFSET_ASSERT(btlResultWorkB_tag, unk310, 784);
-OFFSET_ASSERT(btlResultWorkB_tag, bStarted, 785);
-OFFSET_ASSERT(btlResultWorkB_tag, bDone, 786);
-OFFSET_ASSERT(btlResultWorkB_tag, unk313, 787);
-OFFSET_ASSERT(btlResultWorkB_tag, bSkip, 793);
-OFFSET_ASSERT(btlResultWorkB_tag, unk31a, 794);
-OFFSET_ASSERT(btlResultWorkB_tag, bReady, 1160);
-OFFSET_ASSERT(btlResultWorkB_tag, bWait, 1161);
-OFFSET_ASSERT(btlResultWorkB_tag, bLock, 1162);
-OFFSET_ASSERT(btlResultWorkB_tag, unk48b, 1163);
-OFFSET_ASSERT(btlResultWorkB_tag, bPhaseEarly, 1164);
-OFFSET_ASSERT(btlResultWorkB_tag, bPhaseMid, 1165);
-OFFSET_ASSERT(btlResultWorkB_tag, bPhaseLate, 1166);
-OFFSET_ASSERT(btlResultWorkB_tag, unk48f, 1167);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupFirst, 1170);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupSecond, 1171);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupThird, 1172);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupFourth, 1173);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupFifth, 1174);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupSixth, 1175);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupSeventh, 1176);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupEighth, 1177);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupNinth, 1178);
-OFFSET_ASSERT(btlResultWorkB_tag, bGroupTenth, 1179);
-OFFSET_ASSERT(btlResultWorkB_tag, unk49c, 1180);
-OFFSET_ASSERT(btlResultWorkB_tag, groupFirstNum, 1200);
-OFFSET_ASSERT(btlResultWorkB_tag, groupSecondNum, 1202);
-OFFSET_ASSERT(btlResultWorkB_tag, groupThirdNum, 1204);
-OFFSET_ASSERT(btlResultWorkB_tag, groupFourthNum, 1206);
-OFFSET_ASSERT(btlResultWorkB_tag, groupFifthNum, 1208);
-OFFSET_ASSERT(btlResultWorkB_tag, groupSixthNum, 1210);
-OFFSET_ASSERT(btlResultWorkB_tag, groupSeventhNum, 1212);
-OFFSET_ASSERT(btlResultWorkB_tag, groupEighthNum, 1214);
-OFFSET_ASSERT(btlResultWorkB_tag, groupNinthNum, 1216);
-OFFSET_ASSERT(btlResultWorkB_tag, groupTenthNum, 1218);
-OFFSET_ASSERT(btlResultWorkB_tag, unk4c4, 1220);
-OFFSET_ASSERT(btlResultWorkB_tag, timerFirst, 1252);
-OFFSET_ASSERT(btlResultWorkB_tag, timerSecond, 1256);
-OFFSET_ASSERT(btlResultWorkB_tag, timerThird, 1260);
-OFFSET_ASSERT(btlResultWorkB_tag, timerFourth, 1264);
-OFFSET_ASSERT(btlResultWorkB_tag, timerFifth, 1268);
-OFFSET_ASSERT(btlResultWorkB_tag, timerSixth, 1272);
-OFFSET_ASSERT(btlResultWorkB_tag, timerSeventh, 1276);
-OFFSET_ASSERT(btlResultWorkB_tag, timerEighth, 1280);
-OFFSET_ASSERT(btlResultWorkB_tag, timerNinth, 1284);
-OFFSET_ASSERT(btlResultWorkB_tag, timerTenth, 1288);
-OFFSET_ASSERT(btlResultWorkB_tag, unk50c, 1292);
-OFFSET_ASSERT(btlResultWorkB_tag, expValue, 1364);
-OFFSET_ASSERT(btlResultWorkB_tag, moneyValue, 1368);
-OFFSET_ASSERT(btlResultWorkB_tag, unk55c, 1372);
-OFFSET_ASSERT(btlResultWorkB_tag, scrollTime, 1428);
-OFFSET_ASSERT(btlResultWorkB_tag, unk598, 1432);
-OFFSET_ASSERT(btlResultWorkB_tag, bBonus, 1456);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5b1, 1457);
-OFFSET_ASSERT(btlResultWorkB_tag, bSkipBonus, 1459);
-OFFSET_ASSERT(btlResultWorkB_tag, bHold, 1460);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5b5, 1461);
-OFFSET_ASSERT(btlResultWorkB_tag, bAnimOn, 1472);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5c1, 1473);
-OFFSET_ASSERT(btlResultWorkB_tag, timerHold, 1476);
-OFFSET_ASSERT(btlResultWorkB_tag, bOpen, 1480);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5c9, 1481);
-OFFSET_ASSERT(btlResultWorkB_tag, timerFade, 1484);
-OFFSET_ASSERT(btlResultWorkB_tag, bClose, 1488);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5d1, 1489);
-OFFSET_ASSERT(btlResultWorkB_tag, timerSlide, 1492);
-OFFSET_ASSERT(btlResultWorkB_tag, scale, 1496);
-OFFSET_ASSERT(btlResultWorkB_tag, easeValue, 1500);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5e0, 1504);
-OFFSET_ASSERT(btlResultWorkB_tag, bLoop, 1505);
-OFFSET_ASSERT(btlResultWorkB_tag, bReverse, 1506);
-OFFSET_ASSERT(btlResultWorkB_tag, unk5e3, 1507);
-OFFSET_ASSERT(btlResultWorkB_tag, unk2ea0, 11936);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlSmartPtrNode;
+SIZE_ASSERT(btlSmartPtrNode, 24);
+OFFSET_ASSERT(btlSmartPtrNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPtrNode, pNext, 16);
 
-struct btlSmartPtrNode_tag
+/// Size 0x40.
+typedef struct resrcCamInfoMatrix_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPtrNode_tag, 24);
-OFFSET_ASSERT(btlSmartPtrNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPtrNode_tag, pNext, 16);
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} resrcCamInfoMatrix;
+SIZE_ASSERT(resrcCamInfoMatrix, 64);
+OFFSET_ASSERT(resrcCamInfoMatrix, m00, 0);
+OFFSET_ASSERT(resrcCamInfoMatrix, m01, 4);
+OFFSET_ASSERT(resrcCamInfoMatrix, m02, 8);
+OFFSET_ASSERT(resrcCamInfoMatrix, m03, 12);
+OFFSET_ASSERT(resrcCamInfoMatrix, m10, 16);
+OFFSET_ASSERT(resrcCamInfoMatrix, m11, 20);
+OFFSET_ASSERT(resrcCamInfoMatrix, m12, 24);
+OFFSET_ASSERT(resrcCamInfoMatrix, m13, 28);
+OFFSET_ASSERT(resrcCamInfoMatrix, m20, 32);
+OFFSET_ASSERT(resrcCamInfoMatrix, m21, 36);
+OFFSET_ASSERT(resrcCamInfoMatrix, m22, 40);
+OFFSET_ASSERT(resrcCamInfoMatrix, m23, 44);
+OFFSET_ASSERT(resrcCamInfoMatrix, m30, 48);
+OFFSET_ASSERT(resrcCamInfoMatrix, m31, 52);
+OFFSET_ASSERT(resrcCamInfoMatrix, m32, 56);
+OFFSET_ASSERT(resrcCamInfoMatrix, m33, 60);
 
-struct resrcCamInfoMatrix_tag
-{
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(resrcCamInfoMatrix_tag, 64);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m00, 0);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m01, 4);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m02, 8);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m03, 12);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m10, 16);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m11, 20);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m12, 24);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m13, 28);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m20, 32);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m21, 36);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m22, 40);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m23, 44);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m30, 48);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m31, 52);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m32, 56);
-OFFSET_ASSERT(resrcCamInfoMatrix_tag, m33, 60);
-
+/// Size 0x30.
 struct evtFileAssetData_t
 {
-    s32 AssetID;
-    s32 ResrcTypeID;
-    s32 ResrcCategory;
-    s32 ResrcUniqueID;
-    s32 ResrcMajorID;
-    s16 ResrcSubID;
-    s16 ResrcMinorID;
-    s32 Flags;
-    s32 BaseMotNo;
-    s32 ExtBaseMotNo;
-    s32 ExtAddMotNo;
-    s32 Reserve_3_3;
-    s32 Reserve_3_4;
+    s32 AssetID; ///< 0x0
+    s32 ResrcTypeID; ///< 0x4
+    s32 ResrcCategory; ///< 0x8
+    s32 ResrcUniqueID; ///< 0xC
+    s32 ResrcMajorID; ///< 0x10
+    s16 ResrcSubID; ///< 0x14
+    s16 ResrcMinorID; ///< 0x16
+    s32 Flags; ///< 0x18
+    s32 BaseMotNo; ///< 0x1C
+    s32 ExtBaseMotNo; ///< 0x20
+    s32 ExtAddMotNo; ///< 0x24
+    s32 Reserve_3_3; ///< 0x28
+    s32 Reserve_3_4; ///< 0x2C
 };
 SIZE_ASSERT(evtFileAssetData_t, 48);
 OFFSET_ASSERT(evtFileAssetData_t, AssetID, 0);
@@ -4162,132 +3915,135 @@ OFFSET_ASSERT(evtFileAssetData_t, ExtAddMotNo, 36);
 OFFSET_ASSERT(evtFileAssetData_t, Reserve_3_3, 40);
 OFFSET_ASSERT(evtFileAssetData_t, Reserve_3_4, 44);
 
-struct evtFileAssetInfo_tag
+/// Size 0x1C0.
+typedef struct evtFileAssetInfo_tag
 {
-    u8 unk0[4];
-    s32 resrcTypeId;
-    s32 resrcMajorId;
-    s32 resrcMinorId;
-    s32 resrcUniqueId;
-    s32 resrcSubId;
-    u8 unk18[40];
-    s16 resrcKind;
-    u8 unk42[2];
-    s32 typeId;
-    s32 majorId;
-    s32 minorId;
-    s32 uniqueId;
-    s32 subId;
-    u8 unk58[12];
-    f32 unk64;
-    u8 unk68[12];
-    s32 unk74;
-    s32 unk78;
-    u8 unk7c[8];
-    s32 unk84;
-    u8 unk88[4];
-    s32 unk8c;
-    u8 unk90[4];
-    f32 unk94;
-    u8 unk98[8];
-    s32 unka0;
-    s32 unka4;
-    s32 unka8;
-    u8 unkac[14];
-    s16 unkba;
-    u8 unkbc[4];
-    s64 unkc0;
-    u8 unkc8[248];
-};
-SIZE_ASSERT(evtFileAssetInfo_tag, 448);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk0, 0);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcTypeId, 4);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcMajorId, 8);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcMinorId, 12);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcUniqueId, 16);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcSubId, 20);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk18, 24);
-OFFSET_ASSERT(evtFileAssetInfo_tag, resrcKind, 64);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk42, 66);
-OFFSET_ASSERT(evtFileAssetInfo_tag, typeId, 68);
-OFFSET_ASSERT(evtFileAssetInfo_tag, majorId, 72);
-OFFSET_ASSERT(evtFileAssetInfo_tag, minorId, 76);
-OFFSET_ASSERT(evtFileAssetInfo_tag, uniqueId, 80);
-OFFSET_ASSERT(evtFileAssetInfo_tag, subId, 84);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk58, 88);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk64, 100);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk68, 104);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk74, 116);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk78, 120);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk7c, 124);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk84, 132);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk88, 136);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk8c, 140);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk90, 144);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk94, 148);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unk98, 152);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unka0, 160);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unka4, 164);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unka8, 168);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unkac, 172);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unkba, 186);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unkbc, 188);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unkc0, 192);
-OFFSET_ASSERT(evtFileAssetInfo_tag, unkc8, 200);
+    u8 unk0[4]; ///< 0x0
+    s32 resrcTypeId; ///< 0x4
+    s32 resrcMajorId; ///< 0x8
+    s32 resrcMinorId; ///< 0xC
+    s32 resrcUniqueId; ///< 0x10
+    s32 resrcSubId; ///< 0x14
+    u8 unk18[40]; ///< 0x18
+    s16 resrcKind; ///< 0x40
+    u8 unk42[2]; ///< 0x42
+    s32 typeId; ///< 0x44
+    s32 majorId; ///< 0x48
+    s32 minorId; ///< 0x4C
+    s32 uniqueId; ///< 0x50
+    s32 subId; ///< 0x54
+    u8 unk58[12]; ///< 0x58
+    f32 unk64; ///< 0x64
+    u8 unk68[12]; ///< 0x68
+    s32 unk74; ///< 0x74
+    s32 unk78; ///< 0x78
+    u8 unk7c[8]; ///< 0x7C
+    s32 unk84; ///< 0x84
+    u8 unk88[4]; ///< 0x88
+    s32 unk8c; ///< 0x8C
+    u8 unk90[4]; ///< 0x90
+    f32 unk94; ///< 0x94
+    u8 unk98[8]; ///< 0x98
+    s32 unka0; ///< 0xA0
+    s32 unka4; ///< 0xA4
+    s32 unka8; ///< 0xA8
+    u8 unkac[14]; ///< 0xAC
+    s16 unkba; ///< 0xBA
+    u8 unkbc[4]; ///< 0xBC
+    s64 unkc0; ///< 0xC0
+    u8 unkc8[248]; ///< 0xC8
+} evtFileAssetInfo;
+SIZE_ASSERT(evtFileAssetInfo, 448);
+OFFSET_ASSERT(evtFileAssetInfo, unk0, 0);
+OFFSET_ASSERT(evtFileAssetInfo, resrcTypeId, 4);
+OFFSET_ASSERT(evtFileAssetInfo, resrcMajorId, 8);
+OFFSET_ASSERT(evtFileAssetInfo, resrcMinorId, 12);
+OFFSET_ASSERT(evtFileAssetInfo, resrcUniqueId, 16);
+OFFSET_ASSERT(evtFileAssetInfo, resrcSubId, 20);
+OFFSET_ASSERT(evtFileAssetInfo, unk18, 24);
+OFFSET_ASSERT(evtFileAssetInfo, resrcKind, 64);
+OFFSET_ASSERT(evtFileAssetInfo, unk42, 66);
+OFFSET_ASSERT(evtFileAssetInfo, typeId, 68);
+OFFSET_ASSERT(evtFileAssetInfo, majorId, 72);
+OFFSET_ASSERT(evtFileAssetInfo, minorId, 76);
+OFFSET_ASSERT(evtFileAssetInfo, uniqueId, 80);
+OFFSET_ASSERT(evtFileAssetInfo, subId, 84);
+OFFSET_ASSERT(evtFileAssetInfo, unk58, 88);
+OFFSET_ASSERT(evtFileAssetInfo, unk64, 100);
+OFFSET_ASSERT(evtFileAssetInfo, unk68, 104);
+OFFSET_ASSERT(evtFileAssetInfo, unk74, 116);
+OFFSET_ASSERT(evtFileAssetInfo, unk78, 120);
+OFFSET_ASSERT(evtFileAssetInfo, unk7c, 124);
+OFFSET_ASSERT(evtFileAssetInfo, unk84, 132);
+OFFSET_ASSERT(evtFileAssetInfo, unk88, 136);
+OFFSET_ASSERT(evtFileAssetInfo, unk8c, 140);
+OFFSET_ASSERT(evtFileAssetInfo, unk90, 144);
+OFFSET_ASSERT(evtFileAssetInfo, unk94, 148);
+OFFSET_ASSERT(evtFileAssetInfo, unk98, 152);
+OFFSET_ASSERT(evtFileAssetInfo, unka0, 160);
+OFFSET_ASSERT(evtFileAssetInfo, unka4, 164);
+OFFSET_ASSERT(evtFileAssetInfo, unka8, 168);
+OFFSET_ASSERT(evtFileAssetInfo, unkac, 172);
+OFFSET_ASSERT(evtFileAssetInfo, unkba, 186);
+OFFSET_ASSERT(evtFileAssetInfo, unkbc, 188);
+OFFSET_ASSERT(evtFileAssetInfo, unkc0, 192);
+OFFSET_ASSERT(evtFileAssetInfo, unkc8, 200);
 
+/// Size 0x10.
 struct _VmathVector3
 {
-    u8 vec128[16];
+    u8 vec128[16]; ///< 0x0
 };
 SIZE_ASSERT(_VmathVector3, 16);
 OFFSET_ASSERT(_VmathVector3, vec128, 0);
 
+/// Size 0x1B8.
 struct evtFileAssetListData_s
 {
-    evtFileAssetData_t AssetData;
-    Resrc_t *pResrc;
-    s32 Flags;
-    s16 ResrcType;
-    s16 Reserve;
-    s32 ResrcTypeID;
-    s32 ResrcCategory;
-    s32 ResrcMajorID;
-    s16 ResrcMinorID;
-    s16 ResrcSubID;
-    s32 ResrcUniqueID;
-    s32 MainMemBase;
-    s32 MainMemSize;
-    s32 LocalMemBase;
-    s32 LocalMemSize;
-    s32 attachFlags;
-    s32 attachMode;
-    u8 unk6c[4];
-    _VmathVector3 Translate;
-    _VmathVector3 RotateDeg;
-    _VmathQuat Rotate;
-    _VmathVector3 Scale;
-    gfdRGBA_tag Color;
-    s32 RenderPrio;
-    s32 BlendType;
-    gfdRect_tag UV;
-    s32 TransparencyMode;
-    f32 AnimBaseCurrentTime;
-    f32 AnimBaseStopTime;
-    s32 ResetPhysicsCount;
-    s32 AddSceneNo;
-    void *hAttachList;
-    s32 LatestMoveCommandID;
-    s32 LatestAnimCommandID[8];
-    s32 LatestRotateCommandID;
-    s32 LatestColorCommandID;
-    u8 unk114[4];
-    void *pAttachOfsNode0;
-    void *pAttachOfsNode1;
-    u8 unk128[8];
-    _VmathMatrix4 AttachWorldTm;
-    _VmathMatrix4 DetachWorldTm;
-    f32 fadeAlpha;
-    f32 fadeTime;
+    evtFileAssetData_t AssetData; ///< 0x0
+    Resrc_t *pResrc; ///< 0x30
+    s32 Flags; ///< 0x38
+    s16 ResrcType; ///< 0x3C
+    s16 Reserve; ///< 0x3E
+    s32 ResrcTypeID; ///< 0x40
+    s32 ResrcCategory; ///< 0x44
+    s32 ResrcMajorID; ///< 0x48
+    s16 ResrcMinorID; ///< 0x4C
+    s16 ResrcSubID; ///< 0x4E
+    s32 ResrcUniqueID; ///< 0x50
+    s32 MainMemBase; ///< 0x54
+    s32 MainMemSize; ///< 0x58
+    s32 LocalMemBase; ///< 0x5C
+    s32 LocalMemSize; ///< 0x60
+    s32 attachFlags; ///< 0x64
+    s32 attachMode; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    _VmathVector3 Translate; ///< 0x70
+    _VmathVector3 RotateDeg; ///< 0x80
+    _VmathQuat Rotate; ///< 0x90
+    _VmathVector3 Scale; ///< 0xA0
+    gfdRGBA Color; ///< 0xB0
+    s32 RenderPrio; ///< 0xB4
+    s32 BlendType; ///< 0xB8
+    gfdRect UV; ///< 0xBC
+    s32 TransparencyMode; ///< 0xCC
+    f32 AnimBaseCurrentTime; ///< 0xD0
+    f32 AnimBaseStopTime; ///< 0xD4
+    s32 ResetPhysicsCount; ///< 0xD8
+    s32 AddSceneNo; ///< 0xDC
+    void *hAttachList; ///< 0xE0
+    s32 LatestMoveCommandID; ///< 0xE8
+    s32 LatestAnimCommandID[8]; ///< 0xEC
+    s32 LatestRotateCommandID; ///< 0x10C
+    s32 LatestColorCommandID; ///< 0x110
+    u8 unk114[4]; ///< 0x114
+    void *pAttachOfsNode0; ///< 0x118
+    void *pAttachOfsNode1; ///< 0x120
+    u8 unk128[8]; ///< 0x128
+    _VmathMatrix4 AttachWorldTm; ///< 0x130
+    _VmathMatrix4 DetachWorldTm; ///< 0x170
+    f32 fadeAlpha; ///< 0x1B0
+    f32 fadeTime; ///< 0x1B4
 };
 SIZE_ASSERT(evtFileAssetListData_s, 440);
 OFFSET_ASSERT(evtFileAssetListData_s, AssetData, 0);
@@ -4335,53 +4091,56 @@ OFFSET_ASSERT(evtFileAssetListData_s, DetachWorldTm, 368);
 OFFSET_ASSERT(evtFileAssetListData_s, fadeAlpha, 432);
 OFFSET_ASSERT(evtFileAssetListData_s, fadeTime, 436);
 
-struct evtFileAssetNode_tag
+/// Size 0x48.
+typedef struct evtFileAssetNode_tag
 {
-    u8 unk0[48];
-    s64 pResrcUnit;
-    s32 flags;
-    u8 unk3c[4];
-    s16 resrcKind;
-    u8 pad_42[6];
-};
-SIZE_ASSERT(evtFileAssetNode_tag, 72);
-OFFSET_ASSERT(evtFileAssetNode_tag, unk0, 0);
-OFFSET_ASSERT(evtFileAssetNode_tag, pResrcUnit, 48);
-OFFSET_ASSERT(evtFileAssetNode_tag, flags, 56);
-OFFSET_ASSERT(evtFileAssetNode_tag, unk3c, 60);
-OFFSET_ASSERT(evtFileAssetNode_tag, resrcKind, 64);
+    u8 unk0[48]; ///< 0x0
+    s64 pResrcUnit; ///< 0x30
+    s32 flags; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    s16 resrcKind; ///< 0x40
+    u8 pad_42[6]; ///< 0x42
+} evtFileAssetNode;
+SIZE_ASSERT(evtFileAssetNode, 72);
+OFFSET_ASSERT(evtFileAssetNode, unk0, 0);
+OFFSET_ASSERT(evtFileAssetNode, pResrcUnit, 48);
+OFFSET_ASSERT(evtFileAssetNode, flags, 56);
+OFFSET_ASSERT(evtFileAssetNode, unk3c, 60);
+OFFSET_ASSERT(evtFileAssetNode, resrcKind, 64);
 
-struct evtFileAssetRef_tag
+/// Size 0x40.
+typedef struct evtFileAssetRef_tag
 {
-    u8 unk0[60];
-    s32 refId;
-};
-SIZE_ASSERT(evtFileAssetRef_tag, 64);
-OFFSET_ASSERT(evtFileAssetRef_tag, unk0, 0);
-OFFSET_ASSERT(evtFileAssetRef_tag, refId, 60);
+    u8 unk0[60]; ///< 0x0
+    s32 refId; ///< 0x3C
+} evtFileAssetRef;
+SIZE_ASSERT(evtFileAssetRef, 64);
+OFFSET_ASSERT(evtFileAssetRef, unk0, 0);
+OFFSET_ASSERT(evtFileAssetRef, refId, 60);
 
+/// Size 0x48.
 struct evtFileCommandListData_t
 {
-    u8 unk0[5];
-    u8 argA;
-    u8 argB;
-    u8 argC;
-    s16 srcId;
-    s16 slotCount;
-    s32 cmdId;
-    s32 flags;
-    s32 valueA;
-    s32 valueB;
-    s32 valueC;
-    s32 valueD;
-    s32 valueE;
-    s32 valueF;
-    s32 valueG;
-    s32 valueH;
-    u8 unk34[4];
-    s64 pBody;
-    s16 prevSlotCount;
-    u8 unk42[6];
+    u8 unk0[5]; ///< 0x0
+    u8 argA; ///< 0x5
+    u8 argB; ///< 0x6
+    u8 argC; ///< 0x7
+    s16 srcId; ///< 0x8
+    s16 slotCount; ///< 0xA
+    s32 cmdId; ///< 0xC
+    s32 flags; ///< 0x10
+    s32 valueA; ///< 0x14
+    s32 valueB; ///< 0x18
+    s32 valueC; ///< 0x1C
+    s32 valueD; ///< 0x20
+    s32 valueE; ///< 0x24
+    s32 valueF; ///< 0x28
+    s32 valueG; ///< 0x2C
+    s32 valueH; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pBody; ///< 0x38
+    s16 prevSlotCount; ///< 0x40
+    u8 unk42[6]; ///< 0x42
 };
 SIZE_ASSERT(evtFileCommandListData_t, 72);
 OFFSET_ASSERT(evtFileCommandListData_t, unk0, 0);
@@ -4405,21 +4164,23 @@ OFFSET_ASSERT(evtFileCommandListData_t, pBody, 56);
 OFFSET_ASSERT(evtFileCommandListData_t, prevSlotCount, 64);
 OFFSET_ASSERT(evtFileCommandListData_t, unk42, 66);
 
-struct evtFileCommandList_tag
+/// Size 0x40.
+typedef struct evtFileCommandList_tag
 {
-    u8 unk0[56];
-    s64 pHead;
-};
-SIZE_ASSERT(evtFileCommandList_tag, 64);
-OFFSET_ASSERT(evtFileCommandList_tag, unk0, 0);
-OFFSET_ASSERT(evtFileCommandList_tag, pHead, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pHead; ///< 0x38
+} evtFileCommandList;
+SIZE_ASSERT(evtFileCommandList, 64);
+OFFSET_ASSERT(evtFileCommandList, unk0, 0);
+OFFSET_ASSERT(evtFileCommandList, pHead, 56);
 
+/// Size 0x18.
 struct evtFileGetCommandData_ret_t
 {
-    u8 unk0[10];
-    s16 commandId;
-    u8 unkc[8];
-    s32 commandIndex;
+    u8 unk0[10]; ///< 0x0
+    s16 commandId; ///< 0xA
+    u8 unkc[8]; ///< 0xC
+    s32 commandIndex; ///< 0x14
 };
 SIZE_ASSERT(evtFileGetCommandData_ret_t, 24);
 OFFSET_ASSERT(evtFileGetCommandData_ret_t, unk0, 0);
@@ -4427,44 +4188,45 @@ OFFSET_ASSERT(evtFileGetCommandData_ret_t, commandId, 10);
 OFFSET_ASSERT(evtFileGetCommandData_ret_t, unkc, 12);
 OFFSET_ASSERT(evtFileGetCommandData_ret_t, commandIndex, 20);
 
+/// Size 0x90.
 struct evtFileHeader_t
 {
-    u8 MagicCode[3];
-    u8 EndianType;
-    s32 FileVersion;
-    s16 MajorID;
-    s16 MinorID;
-    u8 Rank;
-    u8 Level;
-    s16 Reserve_1_4;
-    s32 FileSize;
-    s32 FileHeaderSize;
-    s32 Flags;
-    s32 TotalFrame;
-    u8 FrameRate;
-    u8 InitScriptIndex;
-    s16 StartFrame;
-    s16 LetterBoxInFrame;
-    s16 Reserve_3_2;
-    s32 InitEnvAssetID;
-    s32 InitEnvAssetIDDbg;
-    s32 AssetNums;
-    s32 AssetDataOfs;
-    s32 AssetDataSize;
-    s32 AssetReserve;
-    s32 CommandNums;
-    s32 CommandHeaderOfs;
-    s32 CommandHeaderSize;
-    s32 CommandReserve;
-    s32 MessagePathOfs;
-    s32 MessagePathSize;
-    s32 MessageFileOfs;
-    s32 MessageFileSize;
-    s32 ScriptPathOfs;
-    s32 ScriptPathSize;
-    s32 ScriptFileOfs;
-    s32 ScriptFileSize;
-    s32 MarkerFrame[8];
+    u8 MagicCode[3]; ///< 0x0
+    u8 EndianType; ///< 0x3
+    s32 FileVersion; ///< 0x4
+    s16 MajorID; ///< 0x8
+    s16 MinorID; ///< 0xA
+    u8 Rank; ///< 0xC
+    u8 Level; ///< 0xD
+    s16 Reserve_1_4; ///< 0xE
+    s32 FileSize; ///< 0x10
+    s32 FileHeaderSize; ///< 0x14
+    s32 Flags; ///< 0x18
+    s32 TotalFrame; ///< 0x1C
+    u8 FrameRate; ///< 0x20
+    u8 InitScriptIndex; ///< 0x21
+    s16 StartFrame; ///< 0x22
+    s16 LetterBoxInFrame; ///< 0x24
+    s16 Reserve_3_2; ///< 0x26
+    s32 InitEnvAssetID; ///< 0x28
+    s32 InitEnvAssetIDDbg; ///< 0x2C
+    s32 AssetNums; ///< 0x30
+    s32 AssetDataOfs; ///< 0x34
+    s32 AssetDataSize; ///< 0x38
+    s32 AssetReserve; ///< 0x3C
+    s32 CommandNums; ///< 0x40
+    s32 CommandHeaderOfs; ///< 0x44
+    s32 CommandHeaderSize; ///< 0x48
+    s32 CommandReserve; ///< 0x4C
+    s32 MessagePathOfs; ///< 0x50
+    s32 MessagePathSize; ///< 0x54
+    s32 MessageFileOfs; ///< 0x58
+    s32 MessageFileSize; ///< 0x5C
+    s32 ScriptPathOfs; ///< 0x60
+    s32 ScriptPathSize; ///< 0x64
+    s32 ScriptFileOfs; ///< 0x68
+    s32 ScriptFileSize; ///< 0x6C
+    s32 MarkerFrame[8]; ///< 0x70
 };
 SIZE_ASSERT(evtFileHeader_t, 144);
 OFFSET_ASSERT(evtFileHeader_t, MagicCode, 0);
@@ -4504,320 +4266,344 @@ OFFSET_ASSERT(evtFileHeader_t, ScriptFileOfs, 104);
 OFFSET_ASSERT(evtFileHeader_t, ScriptFileSize, 108);
 OFFSET_ASSERT(evtFileHeader_t, MarkerFrame, 112);
 
-struct evtFilePathPrefix_tag
+/// Size 0x8.
+typedef struct evtFilePathPrefix_tag
 {
-    u8 unk0[1];
-    u8 charA;
-    u8 charB;
-    u8 charC;
-    u8 sepChar;
-    u8 unk5[3];
-};
-SIZE_ASSERT(evtFilePathPrefix_tag, 8);
-OFFSET_ASSERT(evtFilePathPrefix_tag, unk0, 0);
-OFFSET_ASSERT(evtFilePathPrefix_tag, charA, 1);
-OFFSET_ASSERT(evtFilePathPrefix_tag, charB, 2);
-OFFSET_ASSERT(evtFilePathPrefix_tag, charC, 3);
-OFFSET_ASSERT(evtFilePathPrefix_tag, sepChar, 4);
-OFFSET_ASSERT(evtFilePathPrefix_tag, unk5, 5);
+    u8 unk0[1]; ///< 0x0
+    u8 charA; ///< 0x1
+    u8 charB; ///< 0x2
+    u8 charC; ///< 0x3
+    u8 sepChar; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} evtFilePathPrefix;
+SIZE_ASSERT(evtFilePathPrefix, 8);
+OFFSET_ASSERT(evtFilePathPrefix, unk0, 0);
+OFFSET_ASSERT(evtFilePathPrefix, charA, 1);
+OFFSET_ASSERT(evtFilePathPrefix, charB, 2);
+OFFSET_ASSERT(evtFilePathPrefix, charC, 3);
+OFFSET_ASSERT(evtFilePathPrefix, sepChar, 4);
+OFFSET_ASSERT(evtFilePathPrefix, unk5, 5);
 
-struct evtFileQuat_tag
+/// Size 0x10.
+typedef struct evtFileQuat_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-};
-SIZE_ASSERT(evtFileQuat_tag, 16);
-OFFSET_ASSERT(evtFileQuat_tag, x, 0);
-OFFSET_ASSERT(evtFileQuat_tag, y, 4);
-OFFSET_ASSERT(evtFileQuat_tag, z, 8);
-OFFSET_ASSERT(evtFileQuat_tag, w, 12);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
+} evtFileQuat;
+SIZE_ASSERT(evtFileQuat, 16);
+OFFSET_ASSERT(evtFileQuat, x, 0);
+OFFSET_ASSERT(evtFileQuat, y, 4);
+OFFSET_ASSERT(evtFileQuat, z, 8);
+OFFSET_ASSERT(evtFileQuat, w, 12);
 
-struct evtFileWorkHead_tag
+/// Size 0x11C8.
+typedef struct evtFileWorkHead_tag
 {
-    s64 pAddr;
-    u8 unk8[4536];
-    s64 pAssetList;
-};
-SIZE_ASSERT(evtFileWorkHead_tag, 4552);
-OFFSET_ASSERT(evtFileWorkHead_tag, pAddr, 0);
-OFFSET_ASSERT(evtFileWorkHead_tag, unk8, 8);
-OFFSET_ASSERT(evtFileWorkHead_tag, pAssetList, 4544);
+    s64 pAddr; ///< 0x0
+    u8 unk8[60]; ///< 0x8
+    s32 nodeType; ///< 0x44
+    u8 unk48[4180]; ///< 0x48
+    s8 assetType; ///< 0x109C
+    u8 unk109d[291]; ///< 0x109D
+    s64 pAssetList; ///< 0x11C0
+} evtFileWorkHead;
+SIZE_ASSERT(evtFileWorkHead, 4552);
+OFFSET_ASSERT(evtFileWorkHead, pAddr, 0);
+OFFSET_ASSERT(evtFileWorkHead, unk8, 8);
+OFFSET_ASSERT(evtFileWorkHead, nodeType, 68);
+OFFSET_ASSERT(evtFileWorkHead, unk48, 72);
+OFFSET_ASSERT(evtFileWorkHead, assetType, 4252);
+OFFSET_ASSERT(evtFileWorkHead, unk109d, 4253);
+OFFSET_ASSERT(evtFileWorkHead, pAssetList, 4544);
 
+/// Size 0x400.
 union evtFileWork_s_C68_u
 {
-    u8 b[1024];
-    s32 w[256];
+    u8 b[1024]; ///< 0x0
+    s32 w[256]; ///< 0x0
 };
 SIZE_ASSERT(evtFileWork_s_C68_u, 1024);
 OFFSET_ASSERT(evtFileWork_s_C68_u, b, 0);
 OFFSET_ASSERT(evtFileWork_s_C68_u, w, 0);
 
+/// Size 0x98.
 union evtFileWork_s_1128_u
 {
-    u8 b[152];
-    s32 w[38];
+    u8 b[152]; ///< 0x0
+    s32 w[38]; ///< 0x0
 };
 SIZE_ASSERT(evtFileWork_s_1128_u, 152);
 OFFSET_ASSERT(evtFileWork_s_1128_u, b, 0);
 OFFSET_ASSERT(evtFileWork_s_1128_u, w, 0);
 
-struct gfdLightAttenuation_tag
+/// Size 0x1C.
+typedef struct gfdLightAttenuation_tag
 {
-    f32 kC;
-    f32 kL;
-    f32 kQ;
-    f32 dS;
-    f32 dE;
-    f32 theta;
-    f32 phi;
-};
-SIZE_ASSERT(gfdLightAttenuation_tag, 28);
-OFFSET_ASSERT(gfdLightAttenuation_tag, kC, 0);
-OFFSET_ASSERT(gfdLightAttenuation_tag, kL, 4);
-OFFSET_ASSERT(gfdLightAttenuation_tag, kQ, 8);
-OFFSET_ASSERT(gfdLightAttenuation_tag, dS, 12);
-OFFSET_ASSERT(gfdLightAttenuation_tag, dE, 16);
-OFFSET_ASSERT(gfdLightAttenuation_tag, theta, 20);
-OFFSET_ASSERT(gfdLightAttenuation_tag, phi, 24);
+    f32 kC; ///< 0x0
+    f32 kL; ///< 0x4
+    f32 kQ; ///< 0x8
+    f32 dS; ///< 0xC
+    f32 dE; ///< 0x10
+    f32 theta; ///< 0x14
+    f32 phi; ///< 0x18
+} gfdLightAttenuation;
+SIZE_ASSERT(gfdLightAttenuation, 28);
+OFFSET_ASSERT(gfdLightAttenuation, kC, 0);
+OFFSET_ASSERT(gfdLightAttenuation, kL, 4);
+OFFSET_ASSERT(gfdLightAttenuation, kQ, 8);
+OFFSET_ASSERT(gfdLightAttenuation, dS, 12);
+OFFSET_ASSERT(gfdLightAttenuation, dE, 16);
+OFFSET_ASSERT(gfdLightAttenuation, theta, 20);
+OFFSET_ASSERT(gfdLightAttenuation, phi, 24);
 
+/// Size 0x10.
 struct _VmathPoint3
 {
-    u8 vec128[16];
+    u8 vec128[16]; ///< 0x0
 };
 SIZE_ASSERT(_VmathPoint3, 16);
 OFFSET_ASSERT(_VmathPoint3, vec128, 0);
 
-struct gfdEnvironmentLight_tag
+/// Size 0x80.
+typedef struct gfdEnvironmentLight_tag
 {
-    u8 active;
-    u8 unk1[3];
-    s32 type;
-    gfdRGBAFloat_tag ambient;
-    gfdRGBAFloat_tag diffuse;
-    gfdRGBAFloat_tag specular;
-    gfdLightAttenuation_tag attenuation;
-    u8 unk54[12];
-    _VmathPoint3 position;
-    _VmathVector3 direction;
-};
-SIZE_ASSERT(gfdEnvironmentLight_tag, 128);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, type, 4);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, ambient, 8);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, diffuse, 24);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, specular, 40);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, attenuation, 56);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, unk54, 84);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, position, 96);
-OFFSET_ASSERT(gfdEnvironmentLight_tag, direction, 112);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 type; ///< 0x4
+    gfdRGBAFloat ambient; ///< 0x8
+    gfdRGBAFloat diffuse; ///< 0x18
+    gfdRGBAFloat specular; ///< 0x28
+    gfdLightAttenuation attenuation; ///< 0x38
+    u8 unk54[12]; ///< 0x54
+    _VmathPoint3 position; ///< 0x60
+    _VmathVector3 direction; ///< 0x70
+} gfdEnvironmentLight;
+SIZE_ASSERT(gfdEnvironmentLight, 128);
+OFFSET_ASSERT(gfdEnvironmentLight, active, 0);
+OFFSET_ASSERT(gfdEnvironmentLight, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentLight, type, 4);
+OFFSET_ASSERT(gfdEnvironmentLight, ambient, 8);
+OFFSET_ASSERT(gfdEnvironmentLight, diffuse, 24);
+OFFSET_ASSERT(gfdEnvironmentLight, specular, 40);
+OFFSET_ASSERT(gfdEnvironmentLight, attenuation, 56);
+OFFSET_ASSERT(gfdEnvironmentLight, unk54, 84);
+OFFSET_ASSERT(gfdEnvironmentLight, position, 96);
+OFFSET_ASSERT(gfdEnvironmentLight, direction, 112);
 
-struct gfdEnvironmentCamera_tag
+/// Size 0xC.
+typedef struct gfdEnvironmentCamera_tag
 {
-    f32 fovy;
-    f32 nearClip;
-    f32 farClip;
-};
-SIZE_ASSERT(gfdEnvironmentCamera_tag, 12);
-OFFSET_ASSERT(gfdEnvironmentCamera_tag, fovy, 0);
-OFFSET_ASSERT(gfdEnvironmentCamera_tag, nearClip, 4);
-OFFSET_ASSERT(gfdEnvironmentCamera_tag, farClip, 8);
+    f32 fovy; ///< 0x0
+    f32 nearClip; ///< 0x4
+    f32 farClip; ///< 0x8
+} gfdEnvironmentCamera;
+SIZE_ASSERT(gfdEnvironmentCamera, 12);
+OFFSET_ASSERT(gfdEnvironmentCamera, fovy, 0);
+OFFSET_ASSERT(gfdEnvironmentCamera, nearClip, 4);
+OFFSET_ASSERT(gfdEnvironmentCamera, farClip, 8);
 
-struct gfdEnvironmentFog_tag
+/// Size 0x24.
+typedef struct gfdEnvironmentFog_tag
 {
-    u8 active;
-    u8 unk1[3];
-    s32 mode;
-    u8 cameraClip;
-    u8 unk9[3];
-    f32 nearClip;
-    f32 farClip;
-    gfdRGBAFloat_tag color;
-};
-SIZE_ASSERT(gfdEnvironmentFog_tag, 36);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, mode, 4);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, cameraClip, 8);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, unk9, 9);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, nearClip, 12);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, farClip, 16);
-OFFSET_ASSERT(gfdEnvironmentFog_tag, color, 20);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 mode; ///< 0x4
+    u8 cameraClip; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    f32 nearClip; ///< 0xC
+    f32 farClip; ///< 0x10
+    gfdRGBAFloat color; ///< 0x14
+} gfdEnvironmentFog;
+SIZE_ASSERT(gfdEnvironmentFog, 36);
+OFFSET_ASSERT(gfdEnvironmentFog, active, 0);
+OFFSET_ASSERT(gfdEnvironmentFog, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentFog, mode, 4);
+OFFSET_ASSERT(gfdEnvironmentFog, cameraClip, 8);
+OFFSET_ASSERT(gfdEnvironmentFog, unk9, 9);
+OFFSET_ASSERT(gfdEnvironmentFog, nearClip, 12);
+OFFSET_ASSERT(gfdEnvironmentFog, farClip, 16);
+OFFSET_ASSERT(gfdEnvironmentFog, color, 20);
 
-struct gfdEnvironmentHeightFog_tag
+/// Size 0x1C.
+typedef struct gfdEnvironmentHeightFog_tag
 {
-    u8 active;
-    u8 unk1[3];
-    f32 start;
-    f32 end;
-    gfdRGBAFloat_tag color;
-};
-SIZE_ASSERT(gfdEnvironmentHeightFog_tag, 28);
-OFFSET_ASSERT(gfdEnvironmentHeightFog_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentHeightFog_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentHeightFog_tag, start, 4);
-OFFSET_ASSERT(gfdEnvironmentHeightFog_tag, end, 8);
-OFFSET_ASSERT(gfdEnvironmentHeightFog_tag, color, 12);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 start; ///< 0x4
+    f32 end; ///< 0x8
+    gfdRGBAFloat color; ///< 0xC
+} gfdEnvironmentHeightFog;
+SIZE_ASSERT(gfdEnvironmentHeightFog, 28);
+OFFSET_ASSERT(gfdEnvironmentHeightFog, active, 0);
+OFFSET_ASSERT(gfdEnvironmentHeightFog, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentHeightFog, start, 4);
+OFFSET_ASSERT(gfdEnvironmentHeightFog, end, 8);
+OFFSET_ASSERT(gfdEnvironmentHeightFog, color, 12);
 
+/// Size 0x9C.
 union gfdEnvironment_tag_24C_u
 {
-    u8 b[156];
-    s32 w[39];
-    f32 f[39];
+    u8 b[156]; ///< 0x0
+    s32 w[39]; ///< 0x0
+    f32 f[39]; ///< 0x0
 };
 SIZE_ASSERT(gfdEnvironment_tag_24C_u, 156);
 OFFSET_ASSERT(gfdEnvironment_tag_24C_u, b, 0);
 OFFSET_ASSERT(gfdEnvironment_tag_24C_u, w, 0);
 OFFSET_ASSERT(gfdEnvironment_tag_24C_u, f, 0);
 
-struct gfdEnvironmentSSAO_tag
+/// Size 0x18.
+typedef struct gfdEnvironmentSSAO_tag
 {
-    u8 active;
-    u8 unk1[3];
-    f32 occluderRadius;
-    f32 falloffRadius;
-    f32 blurScale;
-    f32 brightness;
-    f32 depthRange;
-};
-SIZE_ASSERT(gfdEnvironmentSSAO_tag, 24);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, active, 0);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, unk1, 1);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, occluderRadius, 4);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, falloffRadius, 8);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, blurScale, 12);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, brightness, 16);
-OFFSET_ASSERT(gfdEnvironmentSSAO_tag, depthRange, 20);
+    u8 active; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 occluderRadius; ///< 0x4
+    f32 falloffRadius; ///< 0x8
+    f32 blurScale; ///< 0xC
+    f32 brightness; ///< 0x10
+    f32 depthRange; ///< 0x14
+} gfdEnvironmentSSAO;
+SIZE_ASSERT(gfdEnvironmentSSAO, 24);
+OFFSET_ASSERT(gfdEnvironmentSSAO, active, 0);
+OFFSET_ASSERT(gfdEnvironmentSSAO, unk1, 1);
+OFFSET_ASSERT(gfdEnvironmentSSAO, occluderRadius, 4);
+OFFSET_ASSERT(gfdEnvironmentSSAO, falloffRadius, 8);
+OFFSET_ASSERT(gfdEnvironmentSSAO, blurScale, 12);
+OFFSET_ASSERT(gfdEnvironmentSSAO, brightness, 16);
+OFFSET_ASSERT(gfdEnvironmentSSAO, depthRange, 20);
 
+/// Size 0x28.
 union gfdEnvironment_tag_350_u
 {
-    u8 b[40];
-    s32 w[10];
-    f32 f[10];
+    u8 b[40]; ///< 0x0
+    s32 w[10]; ///< 0x0
+    f32 f[10]; ///< 0x0
 };
 SIZE_ASSERT(gfdEnvironment_tag_350_u, 40);
 OFFSET_ASSERT(gfdEnvironment_tag_350_u, b, 0);
 OFFSET_ASSERT(gfdEnvironment_tag_350_u, w, 0);
 OFFSET_ASSERT(gfdEnvironment_tag_350_u, f, 0);
 
-struct gfdEnvironment_tag
+/// Size 0x460.
+typedef struct gfdEnvironment_tag
 {
-    gfdEnvironmentLight_tag light[3];
-    gfdEnvironmentLight_tag independenceLight;
-    gfdEnvironmentCamera_tag camera;
-    gfdEnvironmentFog_tag fog;
-    gfdEnvironmentHeightFog_tag heightFog;
-    gfdEnvironment_tag_24C_u hdr;
-    gfdEnvironmentDOF_tag dof;
-    gfdEnvironmentSSAO_tag ssao;
-    gfdEnvironmentShadow_tag shadow;
-    gfdEnvironment_tag_350_u correct;
-    u8 statusFlags;
-    u8 unk379[3];
-    s32 exposure;
-    s32 bloomThreshold;
-    s32 bloomScale;
-    s32 depthNear;
-    s32 depthFar;
-    s32 depthScale;
-    gfdEnvironmentPhysics_tag physics;
-    s32 clearColor;
-    s32 flags;
-    u8 unk3c4[4];
-    s32 mode;
-    u8 fogEnabled;
-    u8 heightFogEnabled;
-    u8 shadowEnabled;
-    u8 unk3cf[1];
-    s32 texSize;
-    u8 debugView;
-    u8 unk3d5[3];
-    s32 filterMode;
-    u8 reflectEnabled;
-    u8 unk3dd[131];
-};
-SIZE_ASSERT(gfdEnvironment_tag, 1120);
-OFFSET_ASSERT(gfdEnvironment_tag, light, 0);
-OFFSET_ASSERT(gfdEnvironment_tag, independenceLight, 384);
-OFFSET_ASSERT(gfdEnvironment_tag, camera, 512);
-OFFSET_ASSERT(gfdEnvironment_tag, fog, 524);
-OFFSET_ASSERT(gfdEnvironment_tag, heightFog, 560);
-OFFSET_ASSERT(gfdEnvironment_tag, hdr, 588);
-OFFSET_ASSERT(gfdEnvironment_tag, dof, 744);
-OFFSET_ASSERT(gfdEnvironment_tag, ssao, 772);
-OFFSET_ASSERT(gfdEnvironment_tag, shadow, 796);
-OFFSET_ASSERT(gfdEnvironment_tag, correct, 848);
-OFFSET_ASSERT(gfdEnvironment_tag, statusFlags, 888);
-OFFSET_ASSERT(gfdEnvironment_tag, unk379, 889);
-OFFSET_ASSERT(gfdEnvironment_tag, exposure, 892);
-OFFSET_ASSERT(gfdEnvironment_tag, bloomThreshold, 896);
-OFFSET_ASSERT(gfdEnvironment_tag, bloomScale, 900);
-OFFSET_ASSERT(gfdEnvironment_tag, depthNear, 904);
-OFFSET_ASSERT(gfdEnvironment_tag, depthFar, 908);
-OFFSET_ASSERT(gfdEnvironment_tag, depthScale, 912);
-OFFSET_ASSERT(gfdEnvironment_tag, physics, 916);
-OFFSET_ASSERT(gfdEnvironment_tag, clearColor, 956);
-OFFSET_ASSERT(gfdEnvironment_tag, flags, 960);
-OFFSET_ASSERT(gfdEnvironment_tag, unk3c4, 964);
-OFFSET_ASSERT(gfdEnvironment_tag, mode, 968);
-OFFSET_ASSERT(gfdEnvironment_tag, fogEnabled, 972);
-OFFSET_ASSERT(gfdEnvironment_tag, heightFogEnabled, 973);
-OFFSET_ASSERT(gfdEnvironment_tag, shadowEnabled, 974);
-OFFSET_ASSERT(gfdEnvironment_tag, unk3cf, 975);
-OFFSET_ASSERT(gfdEnvironment_tag, texSize, 976);
-OFFSET_ASSERT(gfdEnvironment_tag, debugView, 980);
-OFFSET_ASSERT(gfdEnvironment_tag, unk3d5, 981);
-OFFSET_ASSERT(gfdEnvironment_tag, filterMode, 984);
-OFFSET_ASSERT(gfdEnvironment_tag, reflectEnabled, 988);
-OFFSET_ASSERT(gfdEnvironment_tag, unk3dd, 989);
+    gfdEnvironmentLight light[3]; ///< 0x0
+    gfdEnvironmentLight independenceLight; ///< 0x180
+    gfdEnvironmentCamera camera; ///< 0x200
+    gfdEnvironmentFog fog; ///< 0x20C
+    gfdEnvironmentHeightFog heightFog; ///< 0x230
+    gfdEnvironment_tag_24C_u hdr; ///< 0x24C
+    gfdEnvironmentDOF dof; ///< 0x2E8
+    gfdEnvironmentSSAO ssao; ///< 0x304
+    gfdEnvironmentShadow shadow; ///< 0x31C
+    gfdEnvironment_tag_350_u correct; ///< 0x350
+    u8 statusFlags; ///< 0x378
+    u8 unk379[3]; ///< 0x379
+    s32 exposure; ///< 0x37C
+    s32 bloomThreshold; ///< 0x380
+    s32 bloomScale; ///< 0x384
+    s32 depthNear; ///< 0x388
+    s32 depthFar; ///< 0x38C
+    s32 depthScale; ///< 0x390
+    gfdEnvironmentPhysics physics; ///< 0x394
+    s32 clearColor; ///< 0x3BC
+    s32 flags; ///< 0x3C0
+    u8 unk3c4[4]; ///< 0x3C4
+    s32 mode; ///< 0x3C8
+    u8 fogEnabled; ///< 0x3CC
+    u8 heightFogEnabled; ///< 0x3CD
+    u8 shadowEnabled; ///< 0x3CE
+    u8 unk3cf[1]; ///< 0x3CF
+    s32 texSize; ///< 0x3D0
+    u8 debugView; ///< 0x3D4
+    u8 unk3d5[3]; ///< 0x3D5
+    s32 filterMode; ///< 0x3D8
+    u8 reflectEnabled; ///< 0x3DC
+    u8 unk3dd[131]; ///< 0x3DD
+} gfdEnvironment;
+SIZE_ASSERT(gfdEnvironment, 1120);
+OFFSET_ASSERT(gfdEnvironment, light, 0);
+OFFSET_ASSERT(gfdEnvironment, independenceLight, 384);
+OFFSET_ASSERT(gfdEnvironment, camera, 512);
+OFFSET_ASSERT(gfdEnvironment, fog, 524);
+OFFSET_ASSERT(gfdEnvironment, heightFog, 560);
+OFFSET_ASSERT(gfdEnvironment, hdr, 588);
+OFFSET_ASSERT(gfdEnvironment, dof, 744);
+OFFSET_ASSERT(gfdEnvironment, ssao, 772);
+OFFSET_ASSERT(gfdEnvironment, shadow, 796);
+OFFSET_ASSERT(gfdEnvironment, correct, 848);
+OFFSET_ASSERT(gfdEnvironment, statusFlags, 888);
+OFFSET_ASSERT(gfdEnvironment, unk379, 889);
+OFFSET_ASSERT(gfdEnvironment, exposure, 892);
+OFFSET_ASSERT(gfdEnvironment, bloomThreshold, 896);
+OFFSET_ASSERT(gfdEnvironment, bloomScale, 900);
+OFFSET_ASSERT(gfdEnvironment, depthNear, 904);
+OFFSET_ASSERT(gfdEnvironment, depthFar, 908);
+OFFSET_ASSERT(gfdEnvironment, depthScale, 912);
+OFFSET_ASSERT(gfdEnvironment, physics, 916);
+OFFSET_ASSERT(gfdEnvironment, clearColor, 956);
+OFFSET_ASSERT(gfdEnvironment, flags, 960);
+OFFSET_ASSERT(gfdEnvironment, unk3c4, 964);
+OFFSET_ASSERT(gfdEnvironment, mode, 968);
+OFFSET_ASSERT(gfdEnvironment, fogEnabled, 972);
+OFFSET_ASSERT(gfdEnvironment, heightFogEnabled, 973);
+OFFSET_ASSERT(gfdEnvironment, shadowEnabled, 974);
+OFFSET_ASSERT(gfdEnvironment, unk3cf, 975);
+OFFSET_ASSERT(gfdEnvironment, texSize, 976);
+OFFSET_ASSERT(gfdEnvironment, debugView, 980);
+OFFSET_ASSERT(gfdEnvironment, unk3d5, 981);
+OFFSET_ASSERT(gfdEnvironment, filterMode, 984);
+OFFSET_ASSERT(gfdEnvironment, reflectEnabled, 988);
+OFFSET_ASSERT(gfdEnvironment, unk3dd, 989);
 
+/// Size 0x1760.
 struct evtFileWork_s
 {
-    void *pAddr;
-    s32 Flags;
-    u8 EventFilePath[1024];
-    u8 unk40c[4];
-    PAK_FILE *pFileEvent;
-    void *pResrcEventOpen;
-    void *pResrcEventSave;
-    s32 ResrcEventSaveSize;
-    u8 SoundFilePath[1024];
-    u8 unk82c[4];
-    PAK_FILE *pFileSound;
-    void *pResrcSoundOpen;
-    void *pResrcSoundSave;
-    s32 ResrcSoundSaveSize;
-    u8 MessageFilePath[1024];
-    u8 unkc4c[4];
-    PAK_FILE *pPakFileMessage;
-    void *pResrcMessage;
-    s32 ResrcMessageSize;
-    s32 MessageID;
-    evtFileWork_s_C68_u ScriptFilePath;
-    PAK_FILE *pPakFileScript;
-    void *pResrcScript;
-    s32 ResrcScriptSize;
-    u8 unk107c[4];
-    void *ScriptTaskID;
-    evtFileHeader_t Header;
-    void *hAssetList;
-    void *hCommandList;
-    evtFileWork_s_1128_u words;
-    s64 nodeList;
-    s64 idList;
-    void *hRegisterList;
-    void *hFieldDispList;
-    void *hFieldAnimList;
-    s32 InitEnvAssetID;
-    u8 unk11ec[4];
-    gfdEnvironment_tag InitEnv;
-    evtCmd_SKY_FILTER_GB_t SKY_FILTER_GB_Backup;
-    _VmathMatrix4 RootMatrix;
-    _VmathMatrix4 CameraAddMatrix;
-    _VmathMatrix4 CameraAddMatrixAnim;
-    _VmathMatrix4 CameraAddMatrixOfs;
+    void *pAddr; ///< 0x0
+    s32 Flags; ///< 0x8
+    u8 EventFilePath[1024]; ///< 0xC
+    u8 unk40c[4]; ///< 0x40C
+    PAK_FILE *pFileEvent; ///< 0x410
+    void *pResrcEventOpen; ///< 0x418
+    void *pResrcEventSave; ///< 0x420
+    s32 ResrcEventSaveSize; ///< 0x428
+    u8 SoundFilePath[1024]; ///< 0x42C
+    u8 unk82c[4]; ///< 0x82C
+    PAK_FILE *pFileSound; ///< 0x830
+    void *pResrcSoundOpen; ///< 0x838
+    void *pResrcSoundSave; ///< 0x840
+    s32 ResrcSoundSaveSize; ///< 0x848
+    u8 MessageFilePath[1024]; ///< 0x84C
+    u8 unkc4c[4]; ///< 0xC4C
+    PAK_FILE *pPakFileMessage; ///< 0xC50
+    void *pResrcMessage; ///< 0xC58
+    s32 ResrcMessageSize; ///< 0xC60
+    s32 MessageID; ///< 0xC64
+    evtFileWork_s_C68_u ScriptFilePath; ///< 0xC68
+    PAK_FILE *pPakFileScript; ///< 0x1068
+    void *pResrcScript; ///< 0x1070
+    s32 ResrcScriptSize; ///< 0x1078
+    u8 unk107c[4]; ///< 0x107C
+    void *ScriptTaskID; ///< 0x1080
+    evtFileHeader_t Header; ///< 0x1088
+    void *hAssetList; ///< 0x1118
+    void *hCommandList; ///< 0x1120
+    evtFileWork_s_1128_u words; ///< 0x1128
+    s64 nodeList; ///< 0x11C0
+    s64 idList; ///< 0x11C8
+    void *hRegisterList; ///< 0x11D0
+    void *hFieldDispList; ///< 0x11D8
+    void *hFieldAnimList; ///< 0x11E0
+    s32 InitEnvAssetID; ///< 0x11E8
+    u8 unk11ec[4]; ///< 0x11EC
+    gfdEnvironment InitEnv; ///< 0x11F0
+    evtCmd_SKY_FILTER_GB_t SKY_FILTER_GB_Backup; ///< 0x1650
+    _VmathMatrix4 RootMatrix; ///< 0x1660
+    _VmathMatrix4 CameraAddMatrix; ///< 0x16A0
+    _VmathMatrix4 CameraAddMatrixAnim; ///< 0x16E0
+    _VmathMatrix4 CameraAddMatrixOfs; ///< 0x1720
 };
 SIZE_ASSERT(evtFileWork_s, 5984);
 OFFSET_ASSERT(evtFileWork_s, pAddr, 0);
@@ -4864,3452 +4650,3704 @@ OFFSET_ASSERT(evtFileWork_s, CameraAddMatrix, 5792);
 OFFSET_ASSERT(evtFileWork_s, CameraAddMatrixAnim, 5856);
 OFFSET_ASSERT(evtFileWork_s, CameraAddMatrixOfs, 5920);
 
+/// Size 0x42.
 struct evtFile_8F08D0_ret_t
 {
-    u8 unk0[64];
-    s16 status;
+    u8 unk0[64]; ///< 0x0
+    s16 status; ///< 0x40
 };
 SIZE_ASSERT(evtFile_8F08D0_ret_t, 66);
 OFFSET_ASSERT(evtFile_8F08D0_ret_t, unk0, 0);
 OFFSET_ASSERT(evtFile_8F08D0_ret_t, status, 64);
 
-struct collisLine_tag
-{
-    _VmathPoint3 start;
-    _VmathPoint3 end;
-};
-SIZE_ASSERT(collisLine_tag, 32);
-OFFSET_ASSERT(collisLine_tag, start, 0);
-OFFSET_ASSERT(collisLine_tag, end, 16);
-
-struct collisOBB_tag
-{
-    _VmathPoint3 center;
-    _VmathVector3 vec[3];
-    f32 scalar[3];
-    u8 unk4c[4];
-};
-SIZE_ASSERT(collisOBB_tag, 80);
-OFFSET_ASSERT(collisOBB_tag, center, 0);
-OFFSET_ASSERT(collisOBB_tag, vec, 16);
-OFFSET_ASSERT(collisOBB_tag, scalar, 64);
-OFFSET_ASSERT(collisOBB_tag, unk4c, 76);
-
-struct collisObject_tag
-{
-    u8 name[64];
-    u8 boundingBox[24];
-    u8 boundingBox_tm[24];
-    s32 trinum;
-    u8 unk74[4];
-    void *pTriList;
-    void *pTriList_tm;
-    s32 on;
-    s32 param;
-    u8 paramBool;
-    u8 param8;
-    s16 param16;
-    u8 unk94[4];
-    void *pCamera;
-    void *pCameraTarget;
-    void *pCameraArray;
-    void *pPathData;
-    u8 anim;
-    u8 anim_wait;
-    u8 loop;
-    u8 objnum;
-    u8 anim_next;
-    u8 anim_next_wait;
-    u8 next;
-    u8 infinity;
-    s16 major[4];
-    s16 minor[4];
-    s16 uid[4];
-    void *pResrc[4];
-    s32 parentIdx;
-    s32 childIdx;
-    s32 nextIdx;
-    u8 iconOff;
-    u8 unk105[3];
-};
-SIZE_ASSERT(collisObject_tag, 264);
-OFFSET_ASSERT(collisObject_tag, name, 0);
-OFFSET_ASSERT(collisObject_tag, boundingBox, 64);
-OFFSET_ASSERT(collisObject_tag, boundingBox_tm, 88);
-OFFSET_ASSERT(collisObject_tag, trinum, 112);
-OFFSET_ASSERT(collisObject_tag, unk74, 116);
-OFFSET_ASSERT(collisObject_tag, pTriList, 120);
-OFFSET_ASSERT(collisObject_tag, pTriList_tm, 128);
-OFFSET_ASSERT(collisObject_tag, on, 136);
-OFFSET_ASSERT(collisObject_tag, param, 140);
-OFFSET_ASSERT(collisObject_tag, paramBool, 144);
-OFFSET_ASSERT(collisObject_tag, param8, 145);
-OFFSET_ASSERT(collisObject_tag, param16, 146);
-OFFSET_ASSERT(collisObject_tag, unk94, 148);
-OFFSET_ASSERT(collisObject_tag, pCamera, 152);
-OFFSET_ASSERT(collisObject_tag, pCameraTarget, 160);
-OFFSET_ASSERT(collisObject_tag, pCameraArray, 168);
-OFFSET_ASSERT(collisObject_tag, pPathData, 176);
-OFFSET_ASSERT(collisObject_tag, anim, 184);
-OFFSET_ASSERT(collisObject_tag, anim_wait, 185);
-OFFSET_ASSERT(collisObject_tag, loop, 186);
-OFFSET_ASSERT(collisObject_tag, objnum, 187);
-OFFSET_ASSERT(collisObject_tag, anim_next, 188);
-OFFSET_ASSERT(collisObject_tag, anim_next_wait, 189);
-OFFSET_ASSERT(collisObject_tag, next, 190);
-OFFSET_ASSERT(collisObject_tag, infinity, 191);
-OFFSET_ASSERT(collisObject_tag, major, 192);
-OFFSET_ASSERT(collisObject_tag, minor, 200);
-OFFSET_ASSERT(collisObject_tag, uid, 208);
-OFFSET_ASSERT(collisObject_tag, pResrc, 216);
-OFFSET_ASSERT(collisObject_tag, parentIdx, 248);
-OFFSET_ASSERT(collisObject_tag, childIdx, 252);
-OFFSET_ASSERT(collisObject_tag, nextIdx, 256);
-OFFSET_ASSERT(collisObject_tag, iconOff, 260);
-OFFSET_ASSERT(collisObject_tag, unk105, 261);
-
-struct fldBoxPropChild_tag
-{
-    u8 unk0[224];
-    s64 pNext;
-};
-SIZE_ASSERT(fldBoxPropChild_tag, 232);
-OFFSET_ASSERT(fldBoxPropChild_tag, unk0, 0);
-OFFSET_ASSERT(fldBoxPropChild_tag, pNext, 224);
-
-struct fldBoxPropLink_tag
-{
-    u8 unk0[24];
-    s64 pNext;
-};
-SIZE_ASSERT(fldBoxPropLink_tag, 32);
-OFFSET_ASSERT(fldBoxPropLink_tag, unk0, 0);
-OFFSET_ASSERT(fldBoxPropLink_tag, pNext, 24);
-
-struct fldBoxPropNode_tag
-{
-    u8 unk0[36];
-    f32 unk24;
-    f32 unk28;
-    u8 unk2c[8];
-    f32 unk34;
-    f32 unk38;
-    u8 unk3c[8];
-    f32 unk44;
-    f32 unk48;
-    u8 unk4c[4];
-    f32 unk50;
-    f32 unk54;
-    f32 unk58;
-    u8 unk5c[124];
-    fldBoxPropChild_tag *pChild;
-    u8 unke0[48];
-    fldBoxPropLink_tag *pLinks;
-};
-SIZE_ASSERT(fldBoxPropNode_tag, 280);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk0, 0);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk24, 36);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk28, 40);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk2c, 44);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk34, 52);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk38, 56);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk3c, 60);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk44, 68);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk48, 72);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk4c, 76);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk50, 80);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk54, 84);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk58, 88);
-OFFSET_ASSERT(fldBoxPropNode_tag, unk5c, 92);
-OFFSET_ASSERT(fldBoxPropNode_tag, pChild, 216);
-OFFSET_ASSERT(fldBoxPropNode_tag, unke0, 224);
-OFFSET_ASSERT(fldBoxPropNode_tag, pLinks, 272);
-
-struct fldBoxPropRoot_tag
-{
-    u8 unk0[40];
-    s64 pProp;
-};
-SIZE_ASSERT(fldBoxPropRoot_tag, 48);
-OFFSET_ASSERT(fldBoxPropRoot_tag, unk0, 0);
-OFFSET_ASSERT(fldBoxPropRoot_tag, pProp, 40);
-
-struct fldBufferOwner_tag
-{
-    u8 unk0[8];
-    s64 pOwned;
-};
-SIZE_ASSERT(fldBufferOwner_tag, 16);
-OFFSET_ASSERT(fldBufferOwner_tag, unk0, 0);
-OFFSET_ASSERT(fldBufferOwner_tag, pOwned, 8);
-
-struct fldCollisAabb_tag
-{
-    f32 minX;
-    f32 minY;
-    f32 minZ;
-    f32 maxX;
-    f32 maxY;
-    f32 maxZ;
-};
-SIZE_ASSERT(fldCollisAabb_tag, 24);
-OFFSET_ASSERT(fldCollisAabb_tag, minX, 0);
-OFFSET_ASSERT(fldCollisAabb_tag, minY, 4);
-OFFSET_ASSERT(fldCollisAabb_tag, minZ, 8);
-OFFSET_ASSERT(fldCollisAabb_tag, maxX, 12);
-OFFSET_ASSERT(fldCollisAabb_tag, maxY, 16);
-OFFSET_ASSERT(fldCollisAabb_tag, maxZ, 20);
-
-struct fldCollisBox_tag
-{
-    u8 unk0[4];
-    f32 axisAY;
-    f32 axisAZ;
-    u8 unkc[4];
-    f32 axisBX;
-    f32 axisBY;
-    f32 axisBZ;
-    u8 unk1c[4];
-    f32 axisCX;
-    f32 axisCY;
-    f32 axisCZ;
-    u8 unk2c[4];
-    f32 axisDX;
-    f32 axisDY;
-    f32 axisDZ;
-    u8 unk3c[4];
-    f32 planeX;
-    f32 planeY;
-    f32 planeZ;
-    u8 unk4c[4];
-};
-SIZE_ASSERT(fldCollisBox_tag, 80);
-OFFSET_ASSERT(fldCollisBox_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisBox_tag, axisAY, 4);
-OFFSET_ASSERT(fldCollisBox_tag, axisAZ, 8);
-OFFSET_ASSERT(fldCollisBox_tag, unkc, 12);
-OFFSET_ASSERT(fldCollisBox_tag, axisBX, 16);
-OFFSET_ASSERT(fldCollisBox_tag, axisBY, 20);
-OFFSET_ASSERT(fldCollisBox_tag, axisBZ, 24);
-OFFSET_ASSERT(fldCollisBox_tag, unk1c, 28);
-OFFSET_ASSERT(fldCollisBox_tag, axisCX, 32);
-OFFSET_ASSERT(fldCollisBox_tag, axisCY, 36);
-OFFSET_ASSERT(fldCollisBox_tag, axisCZ, 40);
-OFFSET_ASSERT(fldCollisBox_tag, unk2c, 44);
-OFFSET_ASSERT(fldCollisBox_tag, axisDX, 48);
-OFFSET_ASSERT(fldCollisBox_tag, axisDY, 52);
-OFFSET_ASSERT(fldCollisBox_tag, axisDZ, 56);
-OFFSET_ASSERT(fldCollisBox_tag, unk3c, 60);
-OFFSET_ASSERT(fldCollisBox_tag, planeX, 64);
-OFFSET_ASSERT(fldCollisBox_tag, planeY, 68);
-OFFSET_ASSERT(fldCollisBox_tag, planeZ, 72);
-OFFSET_ASSERT(fldCollisBox_tag, unk4c, 76);
-
-struct fldCollisFloatMatrix_tag
-{
-    f32 xAxisX;
-    f32 xAxisY;
-    f32 xAxisZ;
-    u8 unkc[4];
-    f32 yAxisX;
-    f32 yAxisY;
-    f32 yAxisZ;
-    u8 unk1c[4];
-    f32 zAxisX;
-    f32 zAxisY;
-    f32 zAxisZ;
-    u8 unk2c[4];
-    f32 rangeMin;
-    f32 angleDeg;
-};
-SIZE_ASSERT(fldCollisFloatMatrix_tag, 56);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, xAxisX, 0);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, xAxisY, 4);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, xAxisZ, 8);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, unkc, 12);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, yAxisX, 16);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, yAxisY, 20);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, yAxisZ, 24);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, unk1c, 28);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, zAxisX, 32);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, zAxisY, 36);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, zAxisZ, 40);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, unk2c, 44);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, rangeMin, 48);
-OFFSET_ASSERT(fldCollisFloatMatrix_tag, angleDeg, 52);
-
-struct fldCollisHit_tag
-{
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unkc[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-};
-SIZE_ASSERT(fldCollisHit_tag, 28);
-OFFSET_ASSERT(fldCollisHit_tag, posX, 0);
-OFFSET_ASSERT(fldCollisHit_tag, posY, 4);
-OFFSET_ASSERT(fldCollisHit_tag, posZ, 8);
-OFFSET_ASSERT(fldCollisHit_tag, unkc, 12);
-OFFSET_ASSERT(fldCollisHit_tag, dirX, 16);
-OFFSET_ASSERT(fldCollisHit_tag, dirY, 20);
-OFFSET_ASSERT(fldCollisHit_tag, dirZ, 24);
-
-struct fldCollisObjectArray_tag
-{
-    s32 num;
-    u8 unk4[4];
-    s64 pObjList;
-};
-SIZE_ASSERT(fldCollisObjectArray_tag, 16);
-OFFSET_ASSERT(fldCollisObjectArray_tag, num, 0);
-OFFSET_ASSERT(fldCollisObjectArray_tag, unk4, 4);
-OFFSET_ASSERT(fldCollisObjectArray_tag, pObjList, 8);
-
-struct fldCollisObject_tag
-{
-    u8 unk0[64];
-    f32 tmAx;
-    f32 tmAy;
-    f32 tmAz;
-    f32 tmAw;
-    f32 tmBx;
-    f32 tmBy;
-    f32 tmBz;
-    f32 tmBw;
-    f32 tmCx;
-    f32 tmCy;
-    f32 tmCz;
-    f32 tmCw;
-    s32 vertNum;
-    u8 unk74[4];
-    s64 pVertex;
-    s64 pTransPoint;
-    u8 unk88[120];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk10c[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 pad_11c[4];
-};
-SIZE_ASSERT(fldCollisObject_tag, 288);
-OFFSET_ASSERT(fldCollisObject_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisObject_tag, tmAx, 64);
-OFFSET_ASSERT(fldCollisObject_tag, tmAy, 68);
-OFFSET_ASSERT(fldCollisObject_tag, tmAz, 72);
-OFFSET_ASSERT(fldCollisObject_tag, tmAw, 76);
-OFFSET_ASSERT(fldCollisObject_tag, tmBx, 80);
-OFFSET_ASSERT(fldCollisObject_tag, tmBy, 84);
-OFFSET_ASSERT(fldCollisObject_tag, tmBz, 88);
-OFFSET_ASSERT(fldCollisObject_tag, tmBw, 92);
-OFFSET_ASSERT(fldCollisObject_tag, tmCx, 96);
-OFFSET_ASSERT(fldCollisObject_tag, tmCy, 100);
-OFFSET_ASSERT(fldCollisObject_tag, tmCz, 104);
-OFFSET_ASSERT(fldCollisObject_tag, tmCw, 108);
-OFFSET_ASSERT(fldCollisObject_tag, vertNum, 112);
-OFFSET_ASSERT(fldCollisObject_tag, unk74, 116);
-OFFSET_ASSERT(fldCollisObject_tag, pVertex, 120);
-OFFSET_ASSERT(fldCollisObject_tag, pTransPoint, 128);
-OFFSET_ASSERT(fldCollisObject_tag, unk88, 136);
-OFFSET_ASSERT(fldCollisObject_tag, posX, 256);
-OFFSET_ASSERT(fldCollisObject_tag, posY, 260);
-OFFSET_ASSERT(fldCollisObject_tag, posZ, 264);
-OFFSET_ASSERT(fldCollisObject_tag, unk10c, 268);
-OFFSET_ASSERT(fldCollisObject_tag, dirX, 272);
-OFFSET_ASSERT(fldCollisObject_tag, dirY, 276);
-OFFSET_ASSERT(fldCollisObject_tag, dirZ, 280);
-
-struct fldCollisOutPos_tag
-{
-    u8 unk0[4];
-    f32 posY;
-    u8 unk8[24];
-    f32 limitY;
-    f32 tolerance;
-};
-SIZE_ASSERT(fldCollisOutPos_tag, 40);
-OFFSET_ASSERT(fldCollisOutPos_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisOutPos_tag, posY, 4);
-OFFSET_ASSERT(fldCollisOutPos_tag, unk8, 8);
-OFFSET_ASSERT(fldCollisOutPos_tag, limitY, 32);
-OFFSET_ASSERT(fldCollisOutPos_tag, tolerance, 36);
-
-struct fldCollisPoint_tag
-{
-    f32 x;
-    f32 y;
-};
-SIZE_ASSERT(fldCollisPoint_tag, 8);
-OFFSET_ASSERT(fldCollisPoint_tag, x, 0);
-OFFSET_ASSERT(fldCollisPoint_tag, y, 4);
-
-struct fldCollisPos_tag
-{
-    f32 x;
-    s32 y;
-    s32 z;
-};
-SIZE_ASSERT(fldCollisPos_tag, 12);
-OFFSET_ASSERT(fldCollisPos_tag, x, 0);
-OFFSET_ASSERT(fldCollisPos_tag, y, 4);
-OFFSET_ASSERT(fldCollisPos_tag, z, 8);
-
-struct fldCollisRequest_tag
-{
-    u8 unk0[8];
-    s64 pCellList;
-};
-SIZE_ASSERT(fldCollisRequest_tag, 16);
-OFFSET_ASSERT(fldCollisRequest_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisRequest_tag, pCellList, 8);
-
-struct fldCollisResult_tag
-{
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 unkc[4];
-    f32 dist;
-};
-SIZE_ASSERT(fldCollisResult_tag, 20);
-OFFSET_ASSERT(fldCollisResult_tag, x, 0);
-OFFSET_ASSERT(fldCollisResult_tag, y, 4);
-OFFSET_ASSERT(fldCollisResult_tag, z, 8);
-OFFSET_ASSERT(fldCollisResult_tag, unkc, 12);
-OFFSET_ASSERT(fldCollisResult_tag, dist, 16);
-
-struct fldCollisSrc_tag
-{
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(fldCollisSrc_tag, 12);
-OFFSET_ASSERT(fldCollisSrc_tag, x, 0);
-OFFSET_ASSERT(fldCollisSrc_tag, y, 4);
-OFFSET_ASSERT(fldCollisSrc_tag, z, 8);
-
-struct fldCollisTransform_tag
-{
-    u8 unk0[4];
-    f32 colAx;
-    f32 colAy;
-    u8 unkc[4];
-    f32 colBx;
-    f32 colBy;
-    f32 colBz;
-    u8 unk1c[4];
-    f32 colCx;
-    f32 colCy;
-    f32 colCz;
-    u8 unk2c[4];
-    f32 transX;
-    f32 transY;
-    f32 transZ;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(fldCollisTransform_tag, 64);
-OFFSET_ASSERT(fldCollisTransform_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisTransform_tag, colAx, 4);
-OFFSET_ASSERT(fldCollisTransform_tag, colAy, 8);
-OFFSET_ASSERT(fldCollisTransform_tag, unkc, 12);
-OFFSET_ASSERT(fldCollisTransform_tag, colBx, 16);
-OFFSET_ASSERT(fldCollisTransform_tag, colBy, 20);
-OFFSET_ASSERT(fldCollisTransform_tag, colBz, 24);
-OFFSET_ASSERT(fldCollisTransform_tag, unk1c, 28);
-OFFSET_ASSERT(fldCollisTransform_tag, colCx, 32);
-OFFSET_ASSERT(fldCollisTransform_tag, colCy, 36);
-OFFSET_ASSERT(fldCollisTransform_tag, colCz, 40);
-OFFSET_ASSERT(fldCollisTransform_tag, unk2c, 44);
-OFFSET_ASSERT(fldCollisTransform_tag, transX, 48);
-OFFSET_ASSERT(fldCollisTransform_tag, transY, 52);
-OFFSET_ASSERT(fldCollisTransform_tag, transZ, 56);
-OFFSET_ASSERT(fldCollisTransform_tag, unk3c, 60);
-
-struct fldCollisVec4_tag
-{
-    u8 unk0[4];
-    f32 posY;
-    f32 posZ;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fldCollisVec4_tag, 16);
-OFFSET_ASSERT(fldCollisVec4_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisVec4_tag, posY, 4);
-OFFSET_ASSERT(fldCollisVec4_tag, posZ, 8);
-OFFSET_ASSERT(fldCollisVec4_tag, unkc, 12);
-
-struct fldCollisVertex_tag
-{
-    u8 unk0[4];
-    f32 posY;
-};
-SIZE_ASSERT(fldCollisVertex_tag, 8);
-OFFSET_ASSERT(fldCollisVertex_tag, unk0, 0);
-OFFSET_ASSERT(fldCollisVertex_tag, posY, 4);
-
-struct fldCrowdUnitCollisSphere_tag
-{
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unkc[20];
-    f32 radius;
-    f32 height;
-};
-SIZE_ASSERT(fldCrowdUnitCollisSphere_tag, 40);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, posX, 0);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, posY, 4);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, posZ, 8);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, unkc, 12);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, radius, 32);
-OFFSET_ASSERT(fldCrowdUnitCollisSphere_tag, height, 36);
-
-struct fldEmyMiscCollis_tag
-{
-    s32 posX;
-    f32 posY;
-    s32 posZ;
-    u8 unkc[4];
-    f32 normX;
-    f32 normY;
-    f32 normZ;
-    u8 unk1c[4];
-    f32 axisX;
-    f32 axisY;
-    f32 axisZ;
-    u8 unk2c[4];
-    f32 length;
-    f32 angle;
-    u8 unk38[8];
-};
-SIZE_ASSERT(fldEmyMiscCollis_tag, 64);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, posX, 0);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, posY, 4);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, posZ, 8);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, unkc, 12);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, normX, 16);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, normY, 20);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, normZ, 24);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, unk1c, 28);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, axisX, 32);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, axisY, 36);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, axisZ, 40);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, unk2c, 44);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, length, 48);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, angle, 52);
-OFFSET_ASSERT(fldEmyMiscCollis_tag, unk38, 56);
-
-struct fldLocalFtdHeader_tag
-{
-    u8 unk0[16];
-    s32 rootOffset;
-    s32 dataOffset;
-    s32 dataNum;
-    s32 tableOffset;
-};
-SIZE_ASSERT(fldLocalFtdHeader_tag, 32);
-OFFSET_ASSERT(fldLocalFtdHeader_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalFtdHeader_tag, rootOffset, 16);
-OFFSET_ASSERT(fldLocalFtdHeader_tag, dataOffset, 20);
-OFFSET_ASSERT(fldLocalFtdHeader_tag, dataNum, 24);
-OFFSET_ASSERT(fldLocalFtdHeader_tag, tableOffset, 28);
-
-struct fldLocalListLeft_tag
-{
-    s32 count;
-    u8 unk4[4];
-    s64 pItems;
-};
-SIZE_ASSERT(fldLocalListLeft_tag, 16);
-OFFSET_ASSERT(fldLocalListLeft_tag, count, 0);
-OFFSET_ASSERT(fldLocalListLeft_tag, unk4, 4);
-OFFSET_ASSERT(fldLocalListLeft_tag, pItems, 8);
-
-struct fldLocalListRight_tag
-{
-    s32 count;
-    u8 unk4[4];
-    s64 pItems;
-};
-SIZE_ASSERT(fldLocalListRight_tag, 16);
-OFFSET_ASSERT(fldLocalListRight_tag, count, 0);
-OFFSET_ASSERT(fldLocalListRight_tag, unk4, 4);
-OFFSET_ASSERT(fldLocalListRight_tag, pItems, 8);
-
-struct gfdBoundingBox_tag
-{
-    f32 max[3];
-    f32 min[3];
-};
-SIZE_ASSERT(gfdBoundingBox_tag, 24);
-OFFSET_ASSERT(gfdBoundingBox_tag, max, 0);
-OFFSET_ASSERT(gfdBoundingBox_tag, min, 12);
-
-struct gfdCommonVec2_tag
-{
-    f32 x;
-    f32 y;
-};
-SIZE_ASSERT(gfdCommonVec2_tag, 8);
-OFFSET_ASSERT(gfdCommonVec2_tag, x, 0);
-OFFSET_ASSERT(gfdCommonVec2_tag, y, 4);
-
-struct resrcCollisPointVec_tag
-{
-    u8 x[4];
-    f32 y;
-    f32 z;
-    u8 unkc[4];
-};
-SIZE_ASSERT(resrcCollisPointVec_tag, 16);
-OFFSET_ASSERT(resrcCollisPointVec_tag, x, 0);
-OFFSET_ASSERT(resrcCollisPointVec_tag, y, 4);
-OFFSET_ASSERT(resrcCollisPointVec_tag, z, 8);
-OFFSET_ASSERT(resrcCollisPointVec_tag, unkc, 12);
-
-struct resrcObjList_tag
-{
-    u8 pItems[8];
-    s64 count;
-};
-SIZE_ASSERT(resrcObjList_tag, 16);
-OFFSET_ASSERT(resrcObjList_tag, pItems, 0);
-OFFSET_ASSERT(resrcObjList_tag, count, 8);
-
-struct fldCPosLoop_tag
-{
-    void *pResBuf[9];
-    s32 cposCount[9];
-    s32 count;
-    s16 resIdx;
-    s16 orderIdx;
-    s32 cposIdx;
-};
-SIZE_ASSERT(fldCPosLoop_tag, 120);
-OFFSET_ASSERT(fldCPosLoop_tag, pResBuf, 0);
-OFFSET_ASSERT(fldCPosLoop_tag, cposCount, 72);
-OFFSET_ASSERT(fldCPosLoop_tag, count, 108);
-OFFSET_ASSERT(fldCPosLoop_tag, resIdx, 112);
-OFFSET_ASSERT(fldCPosLoop_tag, orderIdx, 114);
-OFFSET_ASSERT(fldCPosLoop_tag, cposIdx, 116);
-
-struct fldMainWorkObjMask_tag
-{
-    u8 unk0[672];
-    s64 pScene;
-};
-SIZE_ASSERT(fldMainWorkObjMask_tag, 680);
-OFFSET_ASSERT(fldMainWorkObjMask_tag, unk0, 0);
-OFFSET_ASSERT(fldMainWorkObjMask_tag, pScene, 672);
-
-struct fldNearEnemyHolder_tag
-{
-    u8 unk0[248];
-    s64 pPakFile;
-};
-SIZE_ASSERT(fldNearEnemyHolder_tag, 256);
-OFFSET_ASSERT(fldNearEnemyHolder_tag, unk0, 0);
-OFFSET_ASSERT(fldNearEnemyHolder_tag, pPakFile, 248);
-
-struct fldPCActionState_tag
-{
-    u8 unk0[1504];
-    s16 isIdle;
-};
-SIZE_ASSERT(fldPCActionState_tag, 1506);
-OFFSET_ASSERT(fldPCActionState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCActionState_tag, isIdle, 1504);
-
-struct fldPCActionWork_tag
-{
-    u8 unk0[11344];
-    s16 actKind;
-    u8 unk2c52[550];
-    u8 flags;
-    u8 unk2e79[7];
-};
-SIZE_ASSERT(fldPCActionWork_tag, 11904);
-OFFSET_ASSERT(fldPCActionWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCActionWork_tag, actKind, 11344);
-OFFSET_ASSERT(fldPCActionWork_tag, unk2c52, 11346);
-OFFSET_ASSERT(fldPCActionWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCActionWork_tag, unk2e79, 11897);
-
-struct fldPCAlertWork_tag
-{
-    u8 unk0[11348];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCAlertWork_tag, 11352);
-OFFSET_ASSERT(fldPCAlertWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCAlertWork_tag, flags, 11348);
-
-struct fldPCAttackFlags_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[1055];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCAttackFlags_tag, 2562);
-OFFSET_ASSERT(fldPCAttackFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCAttackFlags_tag, state, 1504);
-OFFSET_ASSERT(fldPCAttackFlags_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCAttackFlags_tag, flags, 2561);
-
-struct fldPCCWork_tag
-{
-    u8 unk0[672];
-    s64 pSubWork;
-    u8 unk2a8[904];
-    s64 pTarget;
-    u8 unk638[9756];
-    s32 flags;
-    u8 unk2c58[184];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk2d1c[112];
-    s32 coneCos;
-    u8 unk2d90[96];
-    s32 moveState;
-    u8 unk2df4[1020];
-    s32 posId;
-    u8 pad_31f4[4];
-};
-SIZE_ASSERT(fldPCCWork_tag, 12792);
-OFFSET_ASSERT(fldPCCWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCWork_tag, pSubWork, 672);
-OFFSET_ASSERT(fldPCCWork_tag, unk2a8, 680);
-OFFSET_ASSERT(fldPCCWork_tag, pTarget, 1584);
-OFFSET_ASSERT(fldPCCWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCCWork_tag, flags, 11348);
-OFFSET_ASSERT(fldPCCWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCCWork_tag, dirX, 11536);
-OFFSET_ASSERT(fldPCCWork_tag, dirY, 11540);
-OFFSET_ASSERT(fldPCCWork_tag, dirZ, 11544);
-OFFSET_ASSERT(fldPCCWork_tag, unk2d1c, 11548);
-OFFSET_ASSERT(fldPCCWork_tag, coneCos, 11660);
-OFFSET_ASSERT(fldPCCWork_tag, unk2d90, 11664);
-OFFSET_ASSERT(fldPCCWork_tag, moveState, 11760);
-OFFSET_ASSERT(fldPCCWork_tag, unk2df4, 11764);
-OFFSET_ASSERT(fldPCCWork_tag, posId, 12784);
-
-struct fldPCCamera_tag
-{
-    u8 unk0[256];
-    s64 pCamera;
-    u8 unk108[11084];
-    s32 flags;
-    u8 unk2c58[1176];
-    s32 prevPosX;
-    s32 prevPosY;
-    s32 prevPosZ;
-    u8 unk30fc[4];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk310c[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk311c[4];
-    s32 offsetX;
-    s32 offsetY;
-    s32 offsetZ;
-    u8 unk312c[12];
-    s64 taskUid;
-    s64 pTask;
-};
-SIZE_ASSERT(fldPCCamera_tag, 12616);
-OFFSET_ASSERT(fldPCCamera_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCamera_tag, pCamera, 256);
-OFFSET_ASSERT(fldPCCamera_tag, unk108, 264);
-OFFSET_ASSERT(fldPCCamera_tag, flags, 11348);
-OFFSET_ASSERT(fldPCCamera_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCCamera_tag, prevPosX, 12528);
-OFFSET_ASSERT(fldPCCamera_tag, prevPosY, 12532);
-OFFSET_ASSERT(fldPCCamera_tag, prevPosZ, 12536);
-OFFSET_ASSERT(fldPCCamera_tag, unk30fc, 12540);
-OFFSET_ASSERT(fldPCCamera_tag, posX, 12544);
-OFFSET_ASSERT(fldPCCamera_tag, posY, 12548);
-OFFSET_ASSERT(fldPCCamera_tag, posZ, 12552);
-OFFSET_ASSERT(fldPCCamera_tag, unk310c, 12556);
-OFFSET_ASSERT(fldPCCamera_tag, dirX, 12560);
-OFFSET_ASSERT(fldPCCamera_tag, dirY, 12564);
-OFFSET_ASSERT(fldPCCamera_tag, dirZ, 12568);
-OFFSET_ASSERT(fldPCCamera_tag, unk311c, 12572);
-OFFSET_ASSERT(fldPCCamera_tag, offsetX, 12576);
-OFFSET_ASSERT(fldPCCamera_tag, offsetY, 12580);
-OFFSET_ASSERT(fldPCCamera_tag, offsetZ, 12584);
-OFFSET_ASSERT(fldPCCamera_tag, unk312c, 12588);
-OFFSET_ASSERT(fldPCCamera_tag, taskUid, 12600);
-OFFSET_ASSERT(fldPCCamera_tag, pTask, 12608);
-
-struct fldPCCoverCWork_tag
-{
-    u8 unk0[11440];
-    s32 cposFlags;
-    s32 coverFlags;
-};
-SIZE_ASSERT(fldPCCoverCWork_tag, 11448);
-OFFSET_ASSERT(fldPCCoverCWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCoverCWork_tag, cposFlags, 11440);
-OFFSET_ASSERT(fldPCCoverCWork_tag, coverFlags, 11444);
-
-struct fldPCCoverCtrl_tag
-{
-    u8 unk0[2914];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCCoverCtrl_tag, 2915);
-OFFSET_ASSERT(fldPCCoverCtrl_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCoverCtrl_tag, flags, 2914);
-
-struct fldPCCoverFlags_tag
-{
-    u8 unk0[2914];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCCoverFlags_tag, 2915);
-OFFSET_ASSERT(fldPCCoverFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCoverFlags_tag, flags, 2914);
-
-struct fldPCCoverSearchWork_tag
-{
-    u8 unk0[1584];
-    s64 pPanel;
-    u8 unk638[9756];
-    s32 flags;
-    u8 unk2c58[1432];
-    s32 cposId;
-    u8 unk31f4[704];
-    f32 distX;
-    f32 distY;
-    u8 pad_34bc[4];
-};
-SIZE_ASSERT(fldPCCoverSearchWork_tag, 13504);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, pPanel, 1584);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, flags, 11348);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, cposId, 12784);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, unk31f4, 12788);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, distX, 13492);
-OFFSET_ASSERT(fldPCCoverSearchWork_tag, distY, 13496);
-
-struct fldPCCoverState_tag
-{
-    u8 unk0[12784];
-    s32 cposId;
-};
-SIZE_ASSERT(fldPCCoverState_tag, 12788);
-OFFSET_ASSERT(fldPCCoverState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCoverState_tag, cposId, 12784);
-
-struct fldPCCposTarget_tag
-{
-    u8 unk0[2944];
-    s32 cposTarget;
-};
-SIZE_ASSERT(fldPCCposTarget_tag, 2948);
-OFFSET_ASSERT(fldPCCposTarget_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCposTarget_tag, cposTarget, 2944);
-
-struct fldPCCposWork_tag
-{
-    u8 unk0[5724];
-    s16 unk165c;
-    u8 unk165e[5718];
-    u8 flags;
-    u8 unk2cb5[3];
-};
-SIZE_ASSERT(fldPCCposWork_tag, 11448);
-OFFSET_ASSERT(fldPCCposWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCposWork_tag, unk165c, 5724);
-OFFSET_ASSERT(fldPCCposWork_tag, unk165e, 5726);
-OFFSET_ASSERT(fldPCCposWork_tag, flags, 11444);
-OFFSET_ASSERT(fldPCCposWork_tag, unk2cb5, 11445);
-
-struct fldPCCtrlFlags_tag
-{
-    u8 unk0[1508];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCCtrlFlags_tag, 1512);
-OFFSET_ASSERT(fldPCCtrlFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCCtrlFlags_tag, flags, 1508);
-
-struct fldPCDropWork_tag
-{
-    u8 unk0[144];
-    s64 uid;
-    u8 unk98[96];
-    fldPCTaskDropRef_tag *pDropRef;
-    s64 pCamera;
-    u8 unk108[120];
-    s64 pDashFilter;
-    u8 unk188[96];
-    s32 state;
-    u8 unk1ec[772];
-    s64 pResrc;
-    u8 unk4f8[160];
-    s64 eplSrcA;
-    s64 eplSrcB;
-    u8 unk5a8[80];
-    s64 eplSrcC;
-    u8 unk600[48];
-    s64 pPanel;
-    u8 unk638[176];
-    s64 pTask;
-    u8 unk6f0[8064];
-    s64 unit;
-    u8 unk2678[1500];
-    s32 flags;
-    u8 unk2c58[808];
-    s64 pEpl;
-    s64 pEplFade;
-    s64 pEffHandle;
-    s64 pEplOffset;
-    s64 pRunTask;
-    s64 runUid;
-    s64 reqUid;
-    u8 unk2fb8[8];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    u8 unk2fcc[4];
-    f32 forcePosX;
-    f32 forcePosY;
-    f32 forcePosZ;
-    u8 unk2fdc[12];
-    s32 pitch;
-    u8 unk2fec[12];
-    s32 yaw;
-    u8 unk2ffc[4];
-    s32 srcX;
-    s32 srcY;
-    s32 srcZ;
-    u8 unk300c[4];
-    s32 anchorX;
-    s32 anchorY;
-    s32 anchorZ;
-    u8 unk301c[4];
-    f32 curX;
-    f32 curY;
-    f32 curZ;
-    u8 unk302c[4];
-    f32 effX;
-    f32 effY;
-    f32 effZ;
-    u8 unk303c[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk304c[4];
-    f32 savedX;
-    f32 savedY;
-    f32 savedZ;
-    s32 savedW;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 rotW;
-    u8 unk3070[8];
-    s64 pNode;
-    u8 unk3080[16];
-    s64 pNodeAlt;
-    u8 unk3098[8];
-    f32 timer;
-    f32 phase;
-    f32 duration;
-    f32 ratio;
-    f32 blend;
-    f32 blendAlt;
-    f32 angle;
-    s32 angleBits;
-    f32 lerpStart;
-    f32 lerpEnd;
-    s32 velocity;
-    s32 stiffness;
-    f32 damping;
-    f32 swing;
-    f32 swingLimit;
-    f32 swingTarget;
-    u8 unk30e0[8];
-    f32 stopHeight;
-    u8 unk30ec[308];
-    s64 pRingBuf;
-    u8 unk3228[744];
-    s32 pcPoint;
-    s32 pcPointId;
-    s32 pcPointRank;
-    u8 pad_351c[4];
-};
-SIZE_ASSERT(fldPCDropWork_tag, 13600);
-OFFSET_ASSERT(fldPCDropWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCDropWork_tag, uid, 144);
-OFFSET_ASSERT(fldPCDropWork_tag, unk98, 152);
-OFFSET_ASSERT(fldPCDropWork_tag, pDropRef, 248);
-OFFSET_ASSERT(fldPCDropWork_tag, pCamera, 256);
-OFFSET_ASSERT(fldPCDropWork_tag, unk108, 264);
-OFFSET_ASSERT(fldPCDropWork_tag, pDashFilter, 384);
-OFFSET_ASSERT(fldPCDropWork_tag, unk188, 392);
-OFFSET_ASSERT(fldPCDropWork_tag, state, 488);
-OFFSET_ASSERT(fldPCDropWork_tag, unk1ec, 492);
-OFFSET_ASSERT(fldPCDropWork_tag, pResrc, 1264);
-OFFSET_ASSERT(fldPCDropWork_tag, unk4f8, 1272);
-OFFSET_ASSERT(fldPCDropWork_tag, eplSrcA, 1432);
-OFFSET_ASSERT(fldPCDropWork_tag, eplSrcB, 1440);
-OFFSET_ASSERT(fldPCDropWork_tag, unk5a8, 1448);
-OFFSET_ASSERT(fldPCDropWork_tag, eplSrcC, 1528);
-OFFSET_ASSERT(fldPCDropWork_tag, unk600, 1536);
-OFFSET_ASSERT(fldPCDropWork_tag, pPanel, 1584);
-OFFSET_ASSERT(fldPCDropWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCDropWork_tag, pTask, 1768);
-OFFSET_ASSERT(fldPCDropWork_tag, unk6f0, 1776);
-OFFSET_ASSERT(fldPCDropWork_tag, unit, 9840);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2678, 9848);
-OFFSET_ASSERT(fldPCDropWork_tag, flags, 11348);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCDropWork_tag, pEpl, 12160);
-OFFSET_ASSERT(fldPCDropWork_tag, pEplFade, 12168);
-OFFSET_ASSERT(fldPCDropWork_tag, pEffHandle, 12176);
-OFFSET_ASSERT(fldPCDropWork_tag, pEplOffset, 12184);
-OFFSET_ASSERT(fldPCDropWork_tag, pRunTask, 12192);
-OFFSET_ASSERT(fldPCDropWork_tag, runUid, 12200);
-OFFSET_ASSERT(fldPCDropWork_tag, reqUid, 12208);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2fb8, 12216);
-OFFSET_ASSERT(fldPCDropWork_tag, scaleX, 12224);
-OFFSET_ASSERT(fldPCDropWork_tag, scaleY, 12228);
-OFFSET_ASSERT(fldPCDropWork_tag, scaleZ, 12232);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2fcc, 12236);
-OFFSET_ASSERT(fldPCDropWork_tag, forcePosX, 12240);
-OFFSET_ASSERT(fldPCDropWork_tag, forcePosY, 12244);
-OFFSET_ASSERT(fldPCDropWork_tag, forcePosZ, 12248);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2fdc, 12252);
-OFFSET_ASSERT(fldPCDropWork_tag, pitch, 12264);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2fec, 12268);
-OFFSET_ASSERT(fldPCDropWork_tag, yaw, 12280);
-OFFSET_ASSERT(fldPCDropWork_tag, unk2ffc, 12284);
-OFFSET_ASSERT(fldPCDropWork_tag, srcX, 12288);
-OFFSET_ASSERT(fldPCDropWork_tag, srcY, 12292);
-OFFSET_ASSERT(fldPCDropWork_tag, srcZ, 12296);
-OFFSET_ASSERT(fldPCDropWork_tag, unk300c, 12300);
-OFFSET_ASSERT(fldPCDropWork_tag, anchorX, 12304);
-OFFSET_ASSERT(fldPCDropWork_tag, anchorY, 12308);
-OFFSET_ASSERT(fldPCDropWork_tag, anchorZ, 12312);
-OFFSET_ASSERT(fldPCDropWork_tag, unk301c, 12316);
-OFFSET_ASSERT(fldPCDropWork_tag, curX, 12320);
-OFFSET_ASSERT(fldPCDropWork_tag, curY, 12324);
-OFFSET_ASSERT(fldPCDropWork_tag, curZ, 12328);
-OFFSET_ASSERT(fldPCDropWork_tag, unk302c, 12332);
-OFFSET_ASSERT(fldPCDropWork_tag, effX, 12336);
-OFFSET_ASSERT(fldPCDropWork_tag, effY, 12340);
-OFFSET_ASSERT(fldPCDropWork_tag, effZ, 12344);
-OFFSET_ASSERT(fldPCDropWork_tag, unk303c, 12348);
-OFFSET_ASSERT(fldPCDropWork_tag, dirX, 12352);
-OFFSET_ASSERT(fldPCDropWork_tag, dirY, 12356);
-OFFSET_ASSERT(fldPCDropWork_tag, dirZ, 12360);
-OFFSET_ASSERT(fldPCDropWork_tag, unk304c, 12364);
-OFFSET_ASSERT(fldPCDropWork_tag, savedX, 12368);
-OFFSET_ASSERT(fldPCDropWork_tag, savedY, 12372);
-OFFSET_ASSERT(fldPCDropWork_tag, savedZ, 12376);
-OFFSET_ASSERT(fldPCDropWork_tag, savedW, 12380);
-OFFSET_ASSERT(fldPCDropWork_tag, rotX, 12384);
-OFFSET_ASSERT(fldPCDropWork_tag, rotY, 12388);
-OFFSET_ASSERT(fldPCDropWork_tag, rotZ, 12392);
-OFFSET_ASSERT(fldPCDropWork_tag, rotW, 12396);
-OFFSET_ASSERT(fldPCDropWork_tag, unk3070, 12400);
-OFFSET_ASSERT(fldPCDropWork_tag, pNode, 12408);
-OFFSET_ASSERT(fldPCDropWork_tag, unk3080, 12416);
-OFFSET_ASSERT(fldPCDropWork_tag, pNodeAlt, 12432);
-OFFSET_ASSERT(fldPCDropWork_tag, unk3098, 12440);
-OFFSET_ASSERT(fldPCDropWork_tag, timer, 12448);
-OFFSET_ASSERT(fldPCDropWork_tag, phase, 12452);
-OFFSET_ASSERT(fldPCDropWork_tag, duration, 12456);
-OFFSET_ASSERT(fldPCDropWork_tag, ratio, 12460);
-OFFSET_ASSERT(fldPCDropWork_tag, blend, 12464);
-OFFSET_ASSERT(fldPCDropWork_tag, blendAlt, 12468);
-OFFSET_ASSERT(fldPCDropWork_tag, angle, 12472);
-OFFSET_ASSERT(fldPCDropWork_tag, angleBits, 12476);
-OFFSET_ASSERT(fldPCDropWork_tag, lerpStart, 12480);
-OFFSET_ASSERT(fldPCDropWork_tag, lerpEnd, 12484);
-OFFSET_ASSERT(fldPCDropWork_tag, velocity, 12488);
-OFFSET_ASSERT(fldPCDropWork_tag, stiffness, 12492);
-OFFSET_ASSERT(fldPCDropWork_tag, damping, 12496);
-OFFSET_ASSERT(fldPCDropWork_tag, swing, 12500);
-OFFSET_ASSERT(fldPCDropWork_tag, swingLimit, 12504);
-OFFSET_ASSERT(fldPCDropWork_tag, swingTarget, 12508);
-OFFSET_ASSERT(fldPCDropWork_tag, unk30e0, 12512);
-OFFSET_ASSERT(fldPCDropWork_tag, stopHeight, 12520);
-OFFSET_ASSERT(fldPCDropWork_tag, unk30ec, 12524);
-OFFSET_ASSERT(fldPCDropWork_tag, pRingBuf, 12832);
-OFFSET_ASSERT(fldPCDropWork_tag, unk3228, 12840);
-OFFSET_ASSERT(fldPCDropWork_tag, pcPoint, 13584);
-OFFSET_ASSERT(fldPCDropWork_tag, pcPointId, 13588);
-OFFSET_ASSERT(fldPCDropWork_tag, pcPointRank, 13592);
-
-struct fldPCFade_tag
-{
-    u8 unk0[3448];
-    s32 fadeTimer;
-    s32 fadeFrame;
-    s32 fadePrevFrame;
-    f32 fadeRatio;
-    s16 fadeFlags;
-    u8 pad_d8a[2];
-};
-SIZE_ASSERT(fldPCFade_tag, 3468);
-OFFSET_ASSERT(fldPCFade_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFade_tag, fadeTimer, 3448);
-OFFSET_ASSERT(fldPCFade_tag, fadeFrame, 3452);
-OFFSET_ASSERT(fldPCFade_tag, fadePrevFrame, 3456);
-OFFSET_ASSERT(fldPCFade_tag, fadeRatio, 3460);
-OFFSET_ASSERT(fldPCFade_tag, fadeFlags, 3464);
-
-struct fldPCFallInfo_tag
-{
-    s32 startX;
-    f32 startY;
-    s32 startZ;
-    u8 unkc[4];
-    s32 endX;
-    f32 endY;
-    s32 endZ;
-    u8 unk1c[4];
-    s32 midX;
-    u8 unk24[4];
-    s32 midY;
-    u8 unk2c[4];
-    s32 midZ;
-    f32 lowY;
-    s32 lowZ;
-};
-SIZE_ASSERT(fldPCFallInfo_tag, 60);
-OFFSET_ASSERT(fldPCFallInfo_tag, startX, 0);
-OFFSET_ASSERT(fldPCFallInfo_tag, startY, 4);
-OFFSET_ASSERT(fldPCFallInfo_tag, startZ, 8);
-OFFSET_ASSERT(fldPCFallInfo_tag, unkc, 12);
-OFFSET_ASSERT(fldPCFallInfo_tag, endX, 16);
-OFFSET_ASSERT(fldPCFallInfo_tag, endY, 20);
-OFFSET_ASSERT(fldPCFallInfo_tag, endZ, 24);
-OFFSET_ASSERT(fldPCFallInfo_tag, unk1c, 28);
-OFFSET_ASSERT(fldPCFallInfo_tag, midX, 32);
-OFFSET_ASSERT(fldPCFallInfo_tag, unk24, 36);
-OFFSET_ASSERT(fldPCFallInfo_tag, midY, 40);
-OFFSET_ASSERT(fldPCFallInfo_tag, unk2c, 44);
-OFFSET_ASSERT(fldPCFallInfo_tag, midZ, 48);
-OFFSET_ASSERT(fldPCFallInfo_tag, lowY, 52);
-OFFSET_ASSERT(fldPCFallInfo_tag, lowZ, 56);
-
-struct fldPCFallMoveWork_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e79[7];
-};
-SIZE_ASSERT(fldPCFallMoveWork_tag, 11904);
-OFFSET_ASSERT(fldPCFallMoveWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFallMoveWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCFallMoveWork_tag, unk2e79, 11897);
-
-struct fldPCFallWork_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e7c[52];
-    u8 pad_2ead[3];
-    s32 startX;
-    s32 startY;
-    s32 startZ;
-    u8 unk2ebc[4];
-    s32 dirX;
-    s32 dirY;
-    s32 dirZ;
-    u8 unk2ecc[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk2edc[4];
-    f32 velX;
-    f32 velY;
-    f32 velZ;
-    u8 unk2eec[4];
-    s32 pivotX;
-    s32 pivotY;
-    s32 pivotZ;
-    u8 unk2efc[4];
-};
-SIZE_ASSERT(fldPCFallWork_tag, 12032);
-OFFSET_ASSERT(fldPCFallWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFallWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2e7c, 11897);
-OFFSET_ASSERT(fldPCFallWork_tag, startX, 11952);
-OFFSET_ASSERT(fldPCFallWork_tag, startY, 11956);
-OFFSET_ASSERT(fldPCFallWork_tag, startZ, 11960);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCFallWork_tag, dirX, 11968);
-OFFSET_ASSERT(fldPCFallWork_tag, dirY, 11972);
-OFFSET_ASSERT(fldPCFallWork_tag, dirZ, 11976);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCFallWork_tag, offX, 11984);
-OFFSET_ASSERT(fldPCFallWork_tag, offY, 11988);
-OFFSET_ASSERT(fldPCFallWork_tag, offZ, 11992);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2edc, 11996);
-OFFSET_ASSERT(fldPCFallWork_tag, velX, 12000);
-OFFSET_ASSERT(fldPCFallWork_tag, velY, 12004);
-OFFSET_ASSERT(fldPCFallWork_tag, velZ, 12008);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2eec, 12012);
-OFFSET_ASSERT(fldPCFallWork_tag, pivotX, 12016);
-OFFSET_ASSERT(fldPCFallWork_tag, pivotY, 12020);
-OFFSET_ASSERT(fldPCFallWork_tag, pivotZ, 12024);
-OFFSET_ASSERT(fldPCFallWork_tag, unk2efc, 12028);
-
-struct fldPCFieldFlags_tag
-{
-    u8 unk0[1509];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCFieldFlags_tag, 1510);
-OFFSET_ASSERT(fldPCFieldFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFieldFlags_tag, flags, 1509);
-
-struct fldPCFlagWork_tag
-{
-    u8 unk0[2944];
-    s32 active;
-};
-SIZE_ASSERT(fldPCFlagWork_tag, 2948);
-OFFSET_ASSERT(fldPCFlagWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFlagWork_tag, active, 2944);
-
-struct fldPCFlag_tag
-{
-    u8 unk0[1508];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCFlag_tag, 1512);
-OFFSET_ASSERT(fldPCFlag_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFlag_tag, flags, 1508);
-
-struct fldPCFloatingState_tag
-{
-    u8 unk0[3376];
-    s16 flags;
-};
-SIZE_ASSERT(fldPCFloatingState_tag, 3378);
-OFFSET_ASSERT(fldPCFloatingState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFloatingState_tag, flags, 3376);
-
-struct fldPCFloatingWork_tag
-{
-    u8 unk0[3376];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCFloatingWork_tag, 3377);
-OFFSET_ASSERT(fldPCFloatingWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFloatingWork_tag, flags, 3376);
-
-struct fldPCFloorCtx_tag
-{
-    u8 unk0[672];
-    s64 pHitTarget;
-};
-SIZE_ASSERT(fldPCFloorCtx_tag, 680);
-OFFSET_ASSERT(fldPCFloorCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldPCFloorCtx_tag, pHitTarget, 672);
-
-struct fldPCFrame_tag
-{
-    s32 weightA;
-    u8 unk4[16];
-    s32 weightB;
-    u8 unk18[16];
-    s32 weightC;
-    u8 unk2c[16];
-    s32 weightD;
-};
-SIZE_ASSERT(fldPCFrame_tag, 64);
-OFFSET_ASSERT(fldPCFrame_tag, weightA, 0);
-OFFSET_ASSERT(fldPCFrame_tag, unk4, 4);
-OFFSET_ASSERT(fldPCFrame_tag, weightB, 20);
-OFFSET_ASSERT(fldPCFrame_tag, unk18, 24);
-OFFSET_ASSERT(fldPCFrame_tag, weightC, 40);
-OFFSET_ASSERT(fldPCFrame_tag, unk2c, 44);
-OFFSET_ASSERT(fldPCFrame_tag, weightD, 60);
-
-struct fldPCGimmickMoveWork_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e79[55];
-    s32 startX;
-    s32 startY;
-    s32 startZ;
-    u8 unk2ebc[4];
-    s32 srcX;
-    s32 srcY;
-    s32 srcZ;
-    u8 unk2ecc[20];
-    s32 velX;
-    s32 velY;
-    s32 velZ;
-    u8 unk2eec[4];
-    s32 normX;
-    s32 normY;
-    s32 normZ;
-    u8 unk2efc[4];
-    s32 pivotX;
-    s32 pivotY;
-    s32 pivotZ;
-    u8 unk2f0c[4];
-};
-SIZE_ASSERT(fldPCGimmickMoveWork_tag, 12048);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2e79, 11897);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, startX, 11952);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, startY, 11956);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, startZ, 11960);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, srcX, 11968);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, srcY, 11972);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, srcZ, 11976);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, velX, 12000);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, velY, 12004);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, velZ, 12008);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2eec, 12012);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, normX, 12016);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, normY, 12020);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, normZ, 12024);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2efc, 12028);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, pivotX, 12032);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, pivotY, 12036);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, pivotZ, 12040);
-OFFSET_ASSERT(fldPCGimmickMoveWork_tag, unk2f0c, 12044);
-
-struct fldPCGlimpse_tag
-{
-    u8 unk0[1508];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCGlimpse_tag, 1512);
-OFFSET_ASSERT(fldPCGlimpse_tag, unk0, 0);
-OFFSET_ASSERT(fldPCGlimpse_tag, flags, 1508);
-
-struct fldPCGoal_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e79[23];
-    s32 startX;
-    s32 startY;
-    s32 startZ;
-    u8 unk2e9c[4];
-    s32 enemyX;
-    s32 enemyY;
-    s32 enemyZ;
-    u8 unk2eac[4];
-    s32 vecX;
-    s32 vecY;
-    s32 vecZ;
-    u8 unk2ebc[4];
-    s32 dirX;
-    s32 dirY;
-    s32 dirZ;
-    u8 unk2ecc[4];
-    s32 closestX;
-    s32 closestY;
-    s32 closestZ;
-    u8 unk2edc[4];
-};
-SIZE_ASSERT(fldPCGoal_tag, 12000);
-OFFSET_ASSERT(fldPCGoal_tag, unk0, 0);
-OFFSET_ASSERT(fldPCGoal_tag, flags, 11896);
-OFFSET_ASSERT(fldPCGoal_tag, unk2e79, 11897);
-OFFSET_ASSERT(fldPCGoal_tag, startX, 11920);
-OFFSET_ASSERT(fldPCGoal_tag, startY, 11924);
-OFFSET_ASSERT(fldPCGoal_tag, startZ, 11928);
-OFFSET_ASSERT(fldPCGoal_tag, unk2e9c, 11932);
-OFFSET_ASSERT(fldPCGoal_tag, enemyX, 11936);
-OFFSET_ASSERT(fldPCGoal_tag, enemyY, 11940);
-OFFSET_ASSERT(fldPCGoal_tag, enemyZ, 11944);
-OFFSET_ASSERT(fldPCGoal_tag, unk2eac, 11948);
-OFFSET_ASSERT(fldPCGoal_tag, vecX, 11952);
-OFFSET_ASSERT(fldPCGoal_tag, vecY, 11956);
-OFFSET_ASSERT(fldPCGoal_tag, vecZ, 11960);
-OFFSET_ASSERT(fldPCGoal_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCGoal_tag, dirX, 11968);
-OFFSET_ASSERT(fldPCGoal_tag, dirY, 11972);
-OFFSET_ASSERT(fldPCGoal_tag, dirZ, 11976);
-OFFSET_ASSERT(fldPCGoal_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCGoal_tag, closestX, 11984);
-OFFSET_ASSERT(fldPCGoal_tag, closestY, 11988);
-OFFSET_ASSERT(fldPCGoal_tag, closestZ, 11992);
-OFFSET_ASSERT(fldPCGoal_tag, unk2edc, 11996);
-
-struct fldPCHiddenWork_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[102];
-    s16 mode;
-};
-SIZE_ASSERT(fldPCHiddenWork_tag, 1610);
-OFFSET_ASSERT(fldPCHiddenWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCHiddenWork_tag, state, 1504);
-OFFSET_ASSERT(fldPCHiddenWork_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCHiddenWork_tag, mode, 1608);
-
-struct fldPCHideUnit_tag
-{
-    u8 unk0[1511];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCHideUnit_tag, 1512);
-OFFSET_ASSERT(fldPCHideUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldPCHideUnit_tag, flags, 1511);
-
-struct fldPCHitObjectWork_tag
-{
-    u8 unk0[248];
-    s64 pTask;
-    u8 unk100[416];
-    s64 pHitResource;
-    u8 unk2a8[12408];
-    s32 posX;
-    s32 unk3324;
-    s32 posZ;
-    u8 unk332c[28];
-    s64 pHitInfo;
-    u8 unk3350[4];
-    f32 timer;
-};
-SIZE_ASSERT(fldPCHitObjectWork_tag, 13144);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, pTask, 248);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk100, 256);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, pHitResource, 672);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk2a8, 680);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, posX, 13088);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk3324, 13092);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, posZ, 13096);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk332c, 13100);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, pHitInfo, 13128);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, unk3350, 13136);
-OFFSET_ASSERT(fldPCHitObjectWork_tag, timer, 13140);
-
-struct fldPCInfoFlagWork_tag
-{
-    u8 unk0[1508];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCInfoFlagWork_tag, 1512);
-OFFSET_ASSERT(fldPCInfoFlagWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCInfoFlagWork_tag, flags, 1508);
-
-struct fldPCInfo_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[6];
-    s32 timeLimit;
-    u8 unk5ec[68];
-    s64 pMarkTask;
-    s64 markUid;
-    s32 index;
-    u8 flags;
-    u8 unk645[1339];
-    s32 lastValue;
-    u8 unkb84[44];
-    s64 pRingBuf;
-    u8 unkbb8[144];
-    s64 runUid;
-    s64 pRunTask;
-    u8 unkc58[56];
-    s64 extentXY;
-    u8 unkc98[112];
-    s64 pEffectTask;
-    s64 effectUid;
-    u8 unkd18[152];
-    s64 pEplTask;
-    s64 eplUid;
-    u8 unkdc0[280];
-    s64 waitUid;
-    s64 existUid;
-    s64 altRunUid;
-    s64 pWaitTask;
-    s64 pExistTask;
-    s64 pAltRunTask;
-    s64 altExistUid;
-    s64 pAltExistTask;
-    s64 subExistUid;
-    s64 pSubExistTask;
-};
-SIZE_ASSERT(fldPCInfo_tag, 3880);
-OFFSET_ASSERT(fldPCInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldPCInfo_tag, state, 1504);
-OFFSET_ASSERT(fldPCInfo_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCInfo_tag, timeLimit, 1512);
-OFFSET_ASSERT(fldPCInfo_tag, unk5ec, 1516);
-OFFSET_ASSERT(fldPCInfo_tag, pMarkTask, 1584);
-OFFSET_ASSERT(fldPCInfo_tag, markUid, 1592);
-OFFSET_ASSERT(fldPCInfo_tag, index, 1600);
-OFFSET_ASSERT(fldPCInfo_tag, flags, 1604);
-OFFSET_ASSERT(fldPCInfo_tag, unk645, 1605);
-OFFSET_ASSERT(fldPCInfo_tag, lastValue, 2944);
-OFFSET_ASSERT(fldPCInfo_tag, unkb84, 2948);
-OFFSET_ASSERT(fldPCInfo_tag, pRingBuf, 2992);
-OFFSET_ASSERT(fldPCInfo_tag, unkbb8, 3000);
-OFFSET_ASSERT(fldPCInfo_tag, runUid, 3144);
-OFFSET_ASSERT(fldPCInfo_tag, pRunTask, 3152);
-OFFSET_ASSERT(fldPCInfo_tag, unkc58, 3160);
-OFFSET_ASSERT(fldPCInfo_tag, extentXY, 3216);
-OFFSET_ASSERT(fldPCInfo_tag, unkc98, 3224);
-OFFSET_ASSERT(fldPCInfo_tag, pEffectTask, 3336);
-OFFSET_ASSERT(fldPCInfo_tag, effectUid, 3344);
-OFFSET_ASSERT(fldPCInfo_tag, unkd18, 3352);
-OFFSET_ASSERT(fldPCInfo_tag, pEplTask, 3504);
-OFFSET_ASSERT(fldPCInfo_tag, eplUid, 3512);
-OFFSET_ASSERT(fldPCInfo_tag, unkdc0, 3520);
-OFFSET_ASSERT(fldPCInfo_tag, waitUid, 3800);
-OFFSET_ASSERT(fldPCInfo_tag, existUid, 3808);
-OFFSET_ASSERT(fldPCInfo_tag, altRunUid, 3816);
-OFFSET_ASSERT(fldPCInfo_tag, pWaitTask, 3824);
-OFFSET_ASSERT(fldPCInfo_tag, pExistTask, 3832);
-OFFSET_ASSERT(fldPCInfo_tag, pAltRunTask, 3840);
-OFFSET_ASSERT(fldPCInfo_tag, altExistUid, 3848);
-OFFSET_ASSERT(fldPCInfo_tag, pAltExistTask, 3856);
-OFFSET_ASSERT(fldPCInfo_tag, subExistUid, 3864);
-OFFSET_ASSERT(fldPCInfo_tag, pSubExistTask, 3872);
-
-struct fldPCInputState_tag
-{
-    u8 unk0[2912];
-    u8 mode;
-    u8 subMode;
-    u8 flags;
-};
-SIZE_ASSERT(fldPCInputState_tag, 2915);
-OFFSET_ASSERT(fldPCInputState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCInputState_tag, mode, 2912);
-OFFSET_ASSERT(fldPCInputState_tag, subMode, 2913);
-OFFSET_ASSERT(fldPCInputState_tag, flags, 2914);
-
-struct fldPCJumpMove_tag
-{
-    u8 unk0[11348];
-    s32 flags;
-    u8 unk2c58[600];
-    s64 prevPos;
-    s32 prevPosCount;
-    u8 unk2ebc[4];
-    s64 prevVel;
-    s32 prevFrame;
-    u8 unk2ecc[36];
-    s64 prevAngle;
-    s32 prevVelZ;
-    u8 unk2efc[500];
-    s64 curPos;
-    s32 curPosCount;
-    u8 unk30fc[4];
-    s64 curVel;
-    s32 curFrame;
-    u8 unk310c[4];
-    s64 curAngle;
-    s32 curVelZ;
-    u8 pad_311c[4];
-};
-SIZE_ASSERT(fldPCJumpMove_tag, 12576);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk0, 0);
-OFFSET_ASSERT(fldPCJumpMove_tag, flags, 11348);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevPos, 11952);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevPosCount, 11960);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevVel, 11968);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevFrame, 11976);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevAngle, 12016);
-OFFSET_ASSERT(fldPCJumpMove_tag, prevVelZ, 12024);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk2efc, 12028);
-OFFSET_ASSERT(fldPCJumpMove_tag, curPos, 12528);
-OFFSET_ASSERT(fldPCJumpMove_tag, curPosCount, 12536);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk30fc, 12540);
-OFFSET_ASSERT(fldPCJumpMove_tag, curVel, 12544);
-OFFSET_ASSERT(fldPCJumpMove_tag, curFrame, 12552);
-OFFSET_ASSERT(fldPCJumpMove_tag, unk310c, 12556);
-OFFSET_ASSERT(fldPCJumpMove_tag, curAngle, 12560);
-OFFSET_ASSERT(fldPCJumpMove_tag, curVelZ, 12568);
-
-struct fldPCJump_tag
-{
-    u8 unk0[11896];
-    u8 jumpFlags;
-    u8 unk2e79[55];
-    s32 jumpStartX;
-    s32 jumpStartY;
-    s32 jumpStartZ;
-    u8 unk2ebc[4];
-    s32 jumpVelX;
-    s32 jumpVelY;
-    s32 jumpVelZ;
-    u8 unk2ecc[4];
-    s32 jumpEndX;
-    s32 jumpEndY;
-    s32 jumpEndZ;
-    u8 unk2edc[4];
-    s32 jumpParamX;
-    s32 jumpParamY;
-    s32 jumpParamZ;
-    u8 unk2eec[4];
-    s32 clsPosX;
-    s32 clsPosY;
-    s32 clsPosZ;
-    u8 unk2efc[4];
-};
-SIZE_ASSERT(fldPCJump_tag, 12032);
-OFFSET_ASSERT(fldPCJump_tag, unk0, 0);
-OFFSET_ASSERT(fldPCJump_tag, jumpFlags, 11896);
-OFFSET_ASSERT(fldPCJump_tag, unk2e79, 11897);
-OFFSET_ASSERT(fldPCJump_tag, jumpStartX, 11952);
-OFFSET_ASSERT(fldPCJump_tag, jumpStartY, 11956);
-OFFSET_ASSERT(fldPCJump_tag, jumpStartZ, 11960);
-OFFSET_ASSERT(fldPCJump_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCJump_tag, jumpVelX, 11968);
-OFFSET_ASSERT(fldPCJump_tag, jumpVelY, 11972);
-OFFSET_ASSERT(fldPCJump_tag, jumpVelZ, 11976);
-OFFSET_ASSERT(fldPCJump_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCJump_tag, jumpEndX, 11984);
-OFFSET_ASSERT(fldPCJump_tag, jumpEndY, 11988);
-OFFSET_ASSERT(fldPCJump_tag, jumpEndZ, 11992);
-OFFSET_ASSERT(fldPCJump_tag, unk2edc, 11996);
-OFFSET_ASSERT(fldPCJump_tag, jumpParamX, 12000);
-OFFSET_ASSERT(fldPCJump_tag, jumpParamY, 12004);
-OFFSET_ASSERT(fldPCJump_tag, jumpParamZ, 12008);
-OFFSET_ASSERT(fldPCJump_tag, unk2eec, 12012);
-OFFSET_ASSERT(fldPCJump_tag, clsPosX, 12016);
-OFFSET_ASSERT(fldPCJump_tag, clsPosY, 12020);
-OFFSET_ASSERT(fldPCJump_tag, clsPosZ, 12024);
-OFFSET_ASSERT(fldPCJump_tag, unk2efc, 12028);
-
-struct fldPCLocalRef_tag
-{
-    u8 unk0[72];
-    s64 pLocal;
-};
-SIZE_ASSERT(fldPCLocalRef_tag, 80);
-OFFSET_ASSERT(fldPCLocalRef_tag, unk0, 0);
-OFFSET_ASSERT(fldPCLocalRef_tag, pLocal, 72);
-
-struct fldPCLookAroundWork_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[98];
-    u8 flags;
-    u8 unk645[1339];
-    s32 timer;
-};
-SIZE_ASSERT(fldPCLookAroundWork_tag, 2948);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, state, 1504);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, flags, 1604);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, unk645, 1605);
-OFFSET_ASSERT(fldPCLookAroundWork_tag, timer, 2944);
-
-struct fldPCLookAround_tag
-{
-    u8 unk0[3100];
-    s32 timer;
-    s16 step;
-    s16 mode;
-    s16 flags;
-    u8 pad_c26[2];
-};
-SIZE_ASSERT(fldPCLookAround_tag, 3112);
-OFFSET_ASSERT(fldPCLookAround_tag, unk0, 0);
-OFFSET_ASSERT(fldPCLookAround_tag, timer, 3100);
-OFFSET_ASSERT(fldPCLookAround_tag, step, 3104);
-OFFSET_ASSERT(fldPCLookAround_tag, mode, 3106);
-OFFSET_ASSERT(fldPCLookAround_tag, flags, 3108);
-
-struct fldPCMainUpdateWork_tag
-{
-    u8 unk0[248];
-    s64 pTask;
-    s64 pCameraTask;
-    s64 pGreetingProc;
-    u8 unk110[224];
-    s16 subTableMajor;
-    s16 subTableMinor;
-    u8 unk1f4[172];
-    s64 pFieldMng;
-    u8 unk2a8[856];
-    s64 pEpl;
-    u8 unk608[40];
-    s64 pPanelTask;
-    u8 unk638[176];
-    s64 pParentTask;
-    u8 unk6f0[8064];
-    s64 moveHistory;
-    u8 unk2678[704];
-    f32 speedScale;
-    u8 unk293c[792];
-    _B6733AC314D88DA0C444A622E59D68DE stateFlags;
-    u8 unk2c58[4];
-    s32 checkCount;
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk2c6c[36];
-    f32 moveLen;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 timer;
-    u8 unk2c98[24];
-    s32 prevCoverState;
-    u8 unk2cb4[428];
-    f32 upX;
-    f32 upY;
-    f32 upZ;
-    u8 unk2e6c[4];
-    _055B979D277805594691668546E814ED mode;
-    u8 unk2e78[8];
-    s32 transX;
-    s32 transY;
-    s32 transZ;
-    u8 unk2e8c[20];
-    s64 srcXY;
-    s32 srcZ;
-    u8 unk2eac[4];
-    s64 startXY;
-    s32 startZ;
-    u8 unk2ebc[4];
-    s64 pointXY;
-    s32 pointZ;
-    u8 unk2ecc[4];
-    s64 targetXY;
-    s32 targetZ;
-    u8 unk2edc[4];
-    s64 goalXY;
-    s32 goalZ;
-    u8 unk2eec[4];
-    s64 homeXY;
-    s32 homeZ;
-    u8 unk2efc[180];
-    s64 pRes;
-    u8 unk2fb8[8];
-    s32 baseX;
-    s32 baseY;
-    s32 baseZ;
-    u8 unk2fcc[4];
-    s32 scaleX;
-    s32 scaleY;
-    s32 scaleZ;
-    u8 unk2fdc[68];
-    s32 localX;
-    s32 localY;
-    s32 localZ;
-    u8 unk302c[76];
-    s64 pNode;
-    u8 unk3080[112];
-    s64 sampleXY;
-    s32 sampleZ;
-    u8 unk30fc[4];
-    s64 lastXY;
-    s32 lastZ;
-    u8 unk310c[4];
-    s64 prevXY;
-    s32 prevZ;
-    u8 unk311c[212];
-    s32 coverState;
-    u8 unk31f4[12];
-    s32 ptX;
-    s32 ptY;
-    s32 ptZ;
-    u8 unk320c[4];
-    s32 savedMode;
-    u8 unk3214[12];
-    s64 pRingBuf;
-    u8 unk3228[88];
-    s32 count;
-    u8 unk3284[28];
-    s64 pResUnit;
-    u8 unk32a8[364];
-    f32 elapsed;
-    u8 flags;
-    u8 unk3419[7];
-    s64 pEplTask;
-    s64 eplUid;
-    u8 unk3430[8];
-    s32 delay;
-    u8 unk343c[20];
-    f32 prevTouchW;
-    f32 prevTouchH;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 touchDx;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 touchDy;
-    u8 unk3460[176];
-    s32 inputX;
-    s32 inputY;
-    s32 inputZ;
-    u8 unk351c[4];
-};
-SIZE_ASSERT(fldPCMainUpdateWork_tag, 13600);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pTask, 248);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pCameraTask, 256);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pGreetingProc, 264);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk110, 272);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, subTableMajor, 496);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, subTableMinor, 498);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk1f4, 500);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pFieldMng, 672);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2a8, 680);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pEpl, 1536);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk608, 1544);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pPanelTask, 1584);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pParentTask, 1768);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk6f0, 1776);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, moveHistory, 9840);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2678, 9848);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, speedScale, 10552);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk293c, 10556);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, stateFlags, 11348);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, checkCount, 11356);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, dirX, 11360);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, dirY, 11364);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, dirZ, 11368);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2c6c, 11372);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, moveLen, 11408);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, timer, 11412);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2c98, 11416);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, prevCoverState, 11440);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2cb4, 11444);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, upX, 11872);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, upY, 11876);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, upZ, 11880);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2e6c, 11884);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, mode, 11888);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2e78, 11896);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, transX, 11904);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, transY, 11908);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, transZ, 11912);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2e8c, 11916);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, srcXY, 11936);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, srcZ, 11944);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2eac, 11948);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, startXY, 11952);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, startZ, 11960);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pointXY, 11968);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pointZ, 11976);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, targetXY, 11984);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, targetZ, 11992);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2edc, 11996);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, goalXY, 12000);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, goalZ, 12008);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2eec, 12012);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, homeXY, 12016);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, homeZ, 12024);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2efc, 12028);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pRes, 12208);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2fb8, 12216);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, baseX, 12224);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, baseY, 12228);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, baseZ, 12232);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2fcc, 12236);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, scaleX, 12240);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, scaleY, 12244);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, scaleZ, 12248);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk2fdc, 12252);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, localX, 12320);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, localY, 12324);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, localZ, 12328);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk302c, 12332);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pNode, 12408);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3080, 12416);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, sampleXY, 12528);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, sampleZ, 12536);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk30fc, 12540);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, lastXY, 12544);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, lastZ, 12552);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk310c, 12556);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, prevXY, 12560);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, prevZ, 12568);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk311c, 12572);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, coverState, 12784);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk31f4, 12788);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, ptX, 12800);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, ptY, 12804);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, ptZ, 12808);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk320c, 12812);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, savedMode, 12816);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3214, 12820);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pRingBuf, 12832);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3228, 12840);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, count, 12928);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3284, 12932);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pResUnit, 12960);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk32a8, 12968);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, elapsed, 13332);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, flags, 13336);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3419, 13337);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, pEplTask, 13344);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, eplUid, 13352);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3430, 13360);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, delay, 13368);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk343c, 13372);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, prevTouchW, 13392);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, prevTouchH, 13396);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, touchDx, 13400);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, touchDy, 13404);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk3460, 13408);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, inputX, 13584);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, inputY, 13588);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, inputZ, 13592);
-OFFSET_ASSERT(fldPCMainUpdateWork_tag, unk351c, 13596);
-
-struct fldPCMapCache_tag
-{
-    u8 unk0[248];
-    s64 pMapWork;
-    u8 unk100[240];
-    s16 mapMajor;
-    s16 mapMinor;
-    u8 pad_1f4[4];
-};
-SIZE_ASSERT(fldPCMapCache_tag, 504);
-OFFSET_ASSERT(fldPCMapCache_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMapCache_tag, pMapWork, 248);
-OFFSET_ASSERT(fldPCMapCache_tag, unk100, 256);
-OFFSET_ASSERT(fldPCMapCache_tag, mapMajor, 496);
-OFFSET_ASSERT(fldPCMapCache_tag, mapMinor, 498);
-
-struct fldPCMatrix_tag
-{
-    f32 rightX;
-    f32 rightY;
-    f32 rightZ;
-    f32 rightW;
-    f32 upX;
-    f32 upY;
-    f32 upZ;
-    f32 upW;
-    f32 frontX;
-    f32 frontY;
-    f32 frontZ;
-    f32 frontW;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 posW;
-};
-SIZE_ASSERT(fldPCMatrix_tag, 64);
-OFFSET_ASSERT(fldPCMatrix_tag, rightX, 0);
-OFFSET_ASSERT(fldPCMatrix_tag, rightY, 4);
-OFFSET_ASSERT(fldPCMatrix_tag, rightZ, 8);
-OFFSET_ASSERT(fldPCMatrix_tag, rightW, 12);
-OFFSET_ASSERT(fldPCMatrix_tag, upX, 16);
-OFFSET_ASSERT(fldPCMatrix_tag, upY, 20);
-OFFSET_ASSERT(fldPCMatrix_tag, upZ, 24);
-OFFSET_ASSERT(fldPCMatrix_tag, upW, 28);
-OFFSET_ASSERT(fldPCMatrix_tag, frontX, 32);
-OFFSET_ASSERT(fldPCMatrix_tag, frontY, 36);
-OFFSET_ASSERT(fldPCMatrix_tag, frontZ, 40);
-OFFSET_ASSERT(fldPCMatrix_tag, frontW, 44);
-OFFSET_ASSERT(fldPCMatrix_tag, posX, 48);
-OFFSET_ASSERT(fldPCMatrix_tag, posY, 52);
-OFFSET_ASSERT(fldPCMatrix_tag, posZ, 56);
-OFFSET_ASSERT(fldPCMatrix_tag, posW, 60);
-
-struct fldPCModelUpdate_tag
-{
-    u8 unk0[248];
-    s64 pTask;
-    u8 unk100[12760];
-    s64 pResUnit;
-    s64 pNode;
-    s64 pTargetNode;
-    s64 pRootNode;
-    u8 flags;
-    u8 unk32fc[4];
-    u8 pad_32fd[3];
-};
-SIZE_ASSERT(fldPCModelUpdate_tag, 13056);
-OFFSET_ASSERT(fldPCModelUpdate_tag, unk0, 0);
-OFFSET_ASSERT(fldPCModelUpdate_tag, pTask, 248);
-OFFSET_ASSERT(fldPCModelUpdate_tag, unk100, 256);
-OFFSET_ASSERT(fldPCModelUpdate_tag, pResUnit, 13016);
-OFFSET_ASSERT(fldPCModelUpdate_tag, pNode, 13024);
-OFFSET_ASSERT(fldPCModelUpdate_tag, pTargetNode, 13032);
-OFFSET_ASSERT(fldPCModelUpdate_tag, pRootNode, 13040);
-OFFSET_ASSERT(fldPCModelUpdate_tag, flags, 13048);
-OFFSET_ASSERT(fldPCModelUpdate_tag, unk32fc, 13049);
-
-struct fldPCMoveFlags_tag
-{
-    u8 unk0[3416];
-    s16 moveFlags;
-};
-SIZE_ASSERT(fldPCMoveFlags_tag, 3418);
-OFFSET_ASSERT(fldPCMoveFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMoveFlags_tag, moveFlags, 3416);
-
-struct fldPCMoveResetWork_tag
-{
-    u8 unk0[11348];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCMoveResetWork_tag, 11352);
-OFFSET_ASSERT(fldPCMoveResetWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMoveResetWork_tag, flags, 11348);
-
-struct fldPCMoveState_tag
-{
-    u8 unk0[1504];
-    s16 moveState;
-    u8 unk5e2[98];
-    u8 moveFlags;
-    u8 pad_645[1];
-};
-SIZE_ASSERT(fldPCMoveState_tag, 1606);
-OFFSET_ASSERT(fldPCMoveState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMoveState_tag, moveState, 1504);
-OFFSET_ASSERT(fldPCMoveState_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCMoveState_tag, moveFlags, 1604);
-
-struct fldPCMoveWork_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e79[39];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk2eac[4];
-    s32 prevPosX;
-    s32 prevPosY;
-    s32 prevPosZ;
-    u8 unk2ebc[4];
-    s32 srcPosX;
-    s32 srcPosY;
-    s32 srcPosZ;
-    u8 unk2ecc[4];
-    s32 dirX;
-    s32 dirY;
-    s32 dirZ;
-    u8 unk2edc[4];
-    s32 clsPosX;
-    s32 clsPosY;
-    s32 clsPosZ;
-    u8 unk2eec[4];
-};
-SIZE_ASSERT(fldPCMoveWork_tag, 12016);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMoveWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2e79, 11897);
-OFFSET_ASSERT(fldPCMoveWork_tag, posX, 11936);
-OFFSET_ASSERT(fldPCMoveWork_tag, posY, 11940);
-OFFSET_ASSERT(fldPCMoveWork_tag, posZ, 11944);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2eac, 11948);
-OFFSET_ASSERT(fldPCMoveWork_tag, prevPosX, 11952);
-OFFSET_ASSERT(fldPCMoveWork_tag, prevPosY, 11956);
-OFFSET_ASSERT(fldPCMoveWork_tag, prevPosZ, 11960);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCMoveWork_tag, srcPosX, 11968);
-OFFSET_ASSERT(fldPCMoveWork_tag, srcPosY, 11972);
-OFFSET_ASSERT(fldPCMoveWork_tag, srcPosZ, 11976);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2ecc, 11980);
-OFFSET_ASSERT(fldPCMoveWork_tag, dirX, 11984);
-OFFSET_ASSERT(fldPCMoveWork_tag, dirY, 11988);
-OFFSET_ASSERT(fldPCMoveWork_tag, dirZ, 11992);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2edc, 11996);
-OFFSET_ASSERT(fldPCMoveWork_tag, clsPosX, 12000);
-OFFSET_ASSERT(fldPCMoveWork_tag, clsPosY, 12004);
-OFFSET_ASSERT(fldPCMoveWork_tag, clsPosZ, 12008);
-OFFSET_ASSERT(fldPCMoveWork_tag, unk2eec, 12012);
-
-struct fldPCMoveableWork_tag
-{
-    u8 unk0[1504];
-    s16 moveState;
-};
-SIZE_ASSERT(fldPCMoveableWork_tag, 1506);
-OFFSET_ASSERT(fldPCMoveableWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCMoveableWork_tag, moveState, 1504);
-
-struct fldPCNodeRef_tag
-{
-    u8 unk0[4];
-    s32 posY;
-};
-SIZE_ASSERT(fldPCNodeRef_tag, 8);
-OFFSET_ASSERT(fldPCNodeRef_tag, unk0, 0);
-OFFSET_ASSERT(fldPCNodeRef_tag, posY, 4);
-
-struct fldPCPassGate_tag
-{
-    u8 unk0[3376];
-    u8 enabled;
-};
-SIZE_ASSERT(fldPCPassGate_tag, 3377);
-OFFSET_ASSERT(fldPCPassGate_tag, unk0, 0);
-OFFSET_ASSERT(fldPCPassGate_tag, enabled, 3376);
-
-struct fldPCPauseState_tag
-{
-    u8 unk0[3570];
-    s16 pauseFlags;
-    u8 unkdf4[68];
-    s64 pPauseTask;
-    u8 unke40[4];
-    u8 pad_e44[4];
-    s64 pPauseWork;
-    s64 unke4c;
-};
-SIZE_ASSERT(fldPCPauseState_tag, 3672);
-OFFSET_ASSERT(fldPCPauseState_tag, unk0, 0);
-OFFSET_ASSERT(fldPCPauseState_tag, pauseFlags, 3570);
-OFFSET_ASSERT(fldPCPauseState_tag, unkdf4, 3572);
-OFFSET_ASSERT(fldPCPauseState_tag, pPauseTask, 3640);
-OFFSET_ASSERT(fldPCPauseState_tag, unke40, 3648);
-OFFSET_ASSERT(fldPCPauseState_tag, pPauseWork, 3656);
-OFFSET_ASSERT(fldPCPauseState_tag, unke4c, 3664);
-
-struct fldPCPauseWork_tag
-{
-    u8 unk0[3316];
-    s16 pauseFlags;
-};
-SIZE_ASSERT(fldPCPauseWork_tag, 3318);
-OFFSET_ASSERT(fldPCPauseWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCPauseWork_tag, pauseFlags, 3316);
-
-struct fldPCPosWork_tag
-{
-    u8 unk0[11344];
-    s16 state;
-    u8 unk2c52[94];
-    s32 count;
-    u8 unk2cb4[4];
-};
-SIZE_ASSERT(fldPCPosWork_tag, 11448);
-OFFSET_ASSERT(fldPCPosWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCPosWork_tag, state, 11344);
-OFFSET_ASSERT(fldPCPosWork_tag, unk2c52, 11346);
-OFFSET_ASSERT(fldPCPosWork_tag, count, 11440);
-OFFSET_ASSERT(fldPCPosWork_tag, unk2cb4, 11444);
-
-struct fldPCRollVector_tag
-{
-    s32 x;
-    s32 y;
-    s32 z;
-};
-SIZE_ASSERT(fldPCRollVector_tag, 12);
-OFFSET_ASSERT(fldPCRollVector_tag, x, 0);
-OFFSET_ASSERT(fldPCRollVector_tag, y, 4);
-OFFSET_ASSERT(fldPCRollVector_tag, z, 8);
-
-struct fldPCRollWork_tag
-{
-    u8 unk0[11896];
-    u8 flags;
-    u8 unk2e79[39];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk2eac[4];
-    s32 prevPosX;
-    s32 prevPosY;
-    s32 prevPosZ;
-    u8 unk2ebc[4];
-    s32 srcPosX;
-    s32 srcPosY;
-    s32 srcPosZ;
-    u8 unk2ecc[4];
-};
-SIZE_ASSERT(fldPCRollWork_tag, 11984);
-OFFSET_ASSERT(fldPCRollWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCRollWork_tag, flags, 11896);
-OFFSET_ASSERT(fldPCRollWork_tag, unk2e79, 11897);
-OFFSET_ASSERT(fldPCRollWork_tag, posX, 11936);
-OFFSET_ASSERT(fldPCRollWork_tag, posY, 11940);
-OFFSET_ASSERT(fldPCRollWork_tag, posZ, 11944);
-OFFSET_ASSERT(fldPCRollWork_tag, unk2eac, 11948);
-OFFSET_ASSERT(fldPCRollWork_tag, prevPosX, 11952);
-OFFSET_ASSERT(fldPCRollWork_tag, prevPosY, 11956);
-OFFSET_ASSERT(fldPCRollWork_tag, prevPosZ, 11960);
-OFFSET_ASSERT(fldPCRollWork_tag, unk2ebc, 11964);
-OFFSET_ASSERT(fldPCRollWork_tag, srcPosX, 11968);
-OFFSET_ASSERT(fldPCRollWork_tag, srcPosY, 11972);
-OFFSET_ASSERT(fldPCRollWork_tag, srcPosZ, 11976);
-OFFSET_ASSERT(fldPCRollWork_tag, unk2ecc, 11980);
-
-struct fldPCRotWork_tag
-{
-    u8 unk0[12304];
-    s32 rotX;
-    s32 rotY;
-    s32 rotZ;
-    u8 unk301c[92];
-    s64 pNodeMain;
-    s64 pNodeSub;
-    s64 pNodeChild;
-    u8 unk3090[8];
-    s64 pNodeAim;
-    u8 unk30a0[12];
-    f32 eulerX;
-    u8 unk30b0[8];
-    f32 eulerZ;
-    u8 pad_30bc[4];
-};
-SIZE_ASSERT(fldPCRotWork_tag, 12480);
-OFFSET_ASSERT(fldPCRotWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCRotWork_tag, rotX, 12304);
-OFFSET_ASSERT(fldPCRotWork_tag, rotY, 12308);
-OFFSET_ASSERT(fldPCRotWork_tag, rotZ, 12312);
-OFFSET_ASSERT(fldPCRotWork_tag, unk301c, 12316);
-OFFSET_ASSERT(fldPCRotWork_tag, pNodeMain, 12408);
-OFFSET_ASSERT(fldPCRotWork_tag, pNodeSub, 12416);
-OFFSET_ASSERT(fldPCRotWork_tag, pNodeChild, 12424);
-OFFSET_ASSERT(fldPCRotWork_tag, unk3090, 12432);
-OFFSET_ASSERT(fldPCRotWork_tag, pNodeAim, 12440);
-OFFSET_ASSERT(fldPCRotWork_tag, unk30a0, 12448);
-OFFSET_ASSERT(fldPCRotWork_tag, eulerX, 12460);
-OFFSET_ASSERT(fldPCRotWork_tag, unk30b0, 12464);
-OFFSET_ASSERT(fldPCRotWork_tag, eulerZ, 12472);
-
-struct fldPCSearchLightQuery_tag
-{
-    u8 unk0[3616];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCSearchLightQuery_tag, 3617);
-OFFSET_ASSERT(fldPCSearchLightQuery_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSearchLightQuery_tag, flags, 3616);
-
-struct fldPCSearchLightWork_tag
-{
-    u8 unk0[3616];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCSearchLightWork_tag, 3617);
-OFFSET_ASSERT(fldPCSearchLightWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSearchLightWork_tag, flags, 3616);
-
-struct fldPCSearchModeWork_tag
-{
-    u8 unk0[248];
-    s64 pTask;
-    u8 unk100[416];
-    s64 pResrcUnit;
-    u8 unk2a8[904];
-    s64 pSearchTask;
-    u8 unk638[9756];
-    s32 flags;
-    u8 unk2c58[1584];
-    s32 searchCount;
-    u8 unk328c[232];
-    s32 modeFlags;
-};
-SIZE_ASSERT(fldPCSearchModeWork_tag, 13176);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, pTask, 248);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk100, 256);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, pResrcUnit, 672);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk2a8, 680);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, pSearchTask, 1584);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, flags, 11348);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, searchCount, 12936);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, unk328c, 12940);
-OFFSET_ASSERT(fldPCSearchModeWork_tag, modeFlags, 13172);
-
-struct fldPCSearch_tag
-{
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unkc[4];
-    s32 prevPosX;
-    s32 prevPosY;
-    s32 prevPosZ;
-    u8 unk1c[4];
-    s32 timer;
-    s32 scale;
-    u8 isActive;
-    u8 unk29[1];
-    s16 index;
-    u8 unk2c[4];
-    s64 pTarget;
-};
-SIZE_ASSERT(fldPCSearch_tag, 56);
-OFFSET_ASSERT(fldPCSearch_tag, posX, 0);
-OFFSET_ASSERT(fldPCSearch_tag, posY, 4);
-OFFSET_ASSERT(fldPCSearch_tag, posZ, 8);
-OFFSET_ASSERT(fldPCSearch_tag, unkc, 12);
-OFFSET_ASSERT(fldPCSearch_tag, prevPosX, 16);
-OFFSET_ASSERT(fldPCSearch_tag, prevPosY, 20);
-OFFSET_ASSERT(fldPCSearch_tag, prevPosZ, 24);
-OFFSET_ASSERT(fldPCSearch_tag, unk1c, 28);
-OFFSET_ASSERT(fldPCSearch_tag, timer, 32);
-OFFSET_ASSERT(fldPCSearch_tag, scale, 36);
-OFFSET_ASSERT(fldPCSearch_tag, isActive, 40);
-OFFSET_ASSERT(fldPCSearch_tag, unk29, 41);
-OFFSET_ASSERT(fldPCSearch_tag, index, 42);
-OFFSET_ASSERT(fldPCSearch_tag, unk2c, 44);
-OFFSET_ASSERT(fldPCSearch_tag, pTarget, 48);
-
-struct fldPCSlide_tag
-{
-    u8 unk0[11920];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk2e9c[4];
-    s32 dstPosX;
-    s32 dstPosY;
-    s32 dstPosZ;
-    u8 unk2eac[4];
-    s32 refPosX;
-    s32 refPosY;
-    s32 refPosZ;
-};
-SIZE_ASSERT(fldPCSlide_tag, 11964);
-OFFSET_ASSERT(fldPCSlide_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSlide_tag, posX, 11920);
-OFFSET_ASSERT(fldPCSlide_tag, posY, 11924);
-OFFSET_ASSERT(fldPCSlide_tag, posZ, 11928);
-OFFSET_ASSERT(fldPCSlide_tag, unk2e9c, 11932);
-OFFSET_ASSERT(fldPCSlide_tag, dstPosX, 11936);
-OFFSET_ASSERT(fldPCSlide_tag, dstPosY, 11940);
-OFFSET_ASSERT(fldPCSlide_tag, dstPosZ, 11944);
-OFFSET_ASSERT(fldPCSlide_tag, unk2eac, 11948);
-OFFSET_ASSERT(fldPCSlide_tag, refPosX, 11952);
-OFFSET_ASSERT(fldPCSlide_tag, refPosY, 11956);
-OFFSET_ASSERT(fldPCSlide_tag, refPosZ, 11960);
-
-struct fldPCSneakFlags_tag
-{
-    u8 unk0[1510];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCSneakFlags_tag, 1511);
-OFFSET_ASSERT(fldPCSneakFlags_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSneakFlags_tag, flags, 1510);
-
-struct fldPCSortItem_tag
-{
-    u8 unk0[8];
-    f32 sortKey;
-};
-SIZE_ASSERT(fldPCSortItem_tag, 12);
-OFFSET_ASSERT(fldPCSortItem_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSortItem_tag, sortKey, 8);
-
-struct fldPCSortKey_tag
-{
-    u8 unk0[8];
-    f32 value;
-};
-SIZE_ASSERT(fldPCSortKey_tag, 12);
-OFFSET_ASSERT(fldPCSortKey_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSortKey_tag, value, 8);
-
-struct fldPCStateHitWork_tag
-{
-    u8 unk0[11348];
-    s16 hitFlags;
-    u8 unk2c56[6];
-    s32 hitState;
-};
-SIZE_ASSERT(fldPCStateHitWork_tag, 11360);
-OFFSET_ASSERT(fldPCStateHitWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStateHitWork_tag, hitFlags, 11348);
-OFFSET_ASSERT(fldPCStateHitWork_tag, unk2c56, 11350);
-OFFSET_ASSERT(fldPCStateHitWork_tag, hitState, 11356);
-
-struct fldPCStateView_tag
-{
-    u8 unk0[1504];
-    s16 state;
-};
-SIZE_ASSERT(fldPCStateView_tag, 1506);
-OFFSET_ASSERT(fldPCStateView_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStateView_tag, state, 1504);
-
-struct fldPCStateWork_tag
-{
-    u8 unk0[1504];
-    s16 state;
-};
-SIZE_ASSERT(fldPCStateWork_tag, 1506);
-OFFSET_ASSERT(fldPCStateWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStateWork_tag, state, 1504);
-
-struct fldPCStatus_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[98];
-    s32 flags;
-};
-SIZE_ASSERT(fldPCStatus_tag, 1608);
-OFFSET_ASSERT(fldPCStatus_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStatus_tag, state, 1504);
-OFFSET_ASSERT(fldPCStatus_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCStatus_tag, flags, 1604);
-
-struct fldPCStealthActionWork_tag
-{
-    u8 unk0[256];
-    s64 pCamera;
-    u8 unk108[1320];
-    s64 pLockOnTarget;
-    u8 unk638[8];
-    s64 pEplData;
-    u8 unk648[160];
-    s64 pPrevTask;
-    u8 unk6f0[9668];
-    s32 flags;
-    u8 unk2cb8[88];
-    f32 savedPosX;
-    f32 savedPosY;
-    f32 savedPosZ;
-    u8 unk2d1c[20];
-    f32 homeX;
-    f32 homeY;
-    f32 homeZ;
-    u8 unk2d3c[1044];
-    s64 pSavePos;
-    u8 unk3158[8];
-    f32 targetX;
-    f32 targetY;
-    f32 targetZ;
-    u8 unk316c[101];
-    u8 actionState;
-    u8 moveFlags;
-    u8 unk31d3[1];
-    s32 emyIndex;
-    s32 attackCount;
-    u8 unk31dc[16];
-    f32 dist;
-    u8 unk31f0[856];
-    s64 pEffect;
-    u8 unk3550[16];
-    s64 pFollowTask;
-    u8 unk3568[16];
-    s64 taskId;
-    s64 pTask;
-};
-SIZE_ASSERT(fldPCStealthActionWork_tag, 13704);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pCamera, 256);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk108, 264);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pLockOnTarget, 1584);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pEplData, 1600);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk648, 1608);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pPrevTask, 1768);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk6f0, 1776);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, flags, 11444);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk2cb8, 11448);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, savedPosX, 11536);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, savedPosY, 11540);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, savedPosZ, 11544);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk2d1c, 11548);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, homeX, 11568);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, homeY, 11572);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, homeZ, 11576);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk2d3c, 11580);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pSavePos, 12624);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk3158, 12632);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, targetX, 12640);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, targetY, 12644);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, targetZ, 12648);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk316c, 12652);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, actionState, 12753);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, moveFlags, 12754);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk31d3, 12755);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, emyIndex, 12756);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, attackCount, 12760);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk31dc, 12764);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, dist, 12780);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk31f0, 12784);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pEffect, 13640);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk3550, 13648);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pFollowTask, 13664);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, unk3568, 13672);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, taskId, 13688);
-OFFSET_ASSERT(fldPCStealthActionWork_tag, pTask, 13696);
-
-struct fldPCStealthWork_tag
-{
-    u8 unk0[2914];
-    u8 flags;
-};
-SIZE_ASSERT(fldPCStealthWork_tag, 2915);
-OFFSET_ASSERT(fldPCStealthWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCStealthWork_tag, flags, 2914);
-
-struct fldPCSync_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[1438];
-    s32 curTick;
-    u8 unkb84[4];
-    s32 prevTick;
-};
-SIZE_ASSERT(fldPCSync_tag, 2956);
-OFFSET_ASSERT(fldPCSync_tag, unk0, 0);
-OFFSET_ASSERT(fldPCSync_tag, state, 1504);
-OFFSET_ASSERT(fldPCSync_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCSync_tag, curTick, 2944);
-OFFSET_ASSERT(fldPCSync_tag, unkb84, 2948);
-OFFSET_ASSERT(fldPCSync_tag, prevTick, 2952);
-
-struct fldPCTargetEnemyWork_tag
-{
-    u8 unk0[11344];
-    s16 state;
-    u8 unk2c52[1438];
-    s32 enemyId;
-    u8 unk31f4[4];
-};
-SIZE_ASSERT(fldPCTargetEnemyWork_tag, 12792);
-OFFSET_ASSERT(fldPCTargetEnemyWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCTargetEnemyWork_tag, state, 11344);
-OFFSET_ASSERT(fldPCTargetEnemyWork_tag, unk2c52, 11346);
-OFFSET_ASSERT(fldPCTargetEnemyWork_tag, enemyId, 12784);
-OFFSET_ASSERT(fldPCTargetEnemyWork_tag, unk31f4, 12788);
-
-struct fldPCTaskDropNode_tag
-{
-    u8 unk0[72];
-    s64 unk48;
-};
-SIZE_ASSERT(fldPCTaskDropNode_tag, 80);
-OFFSET_ASSERT(fldPCTaskDropNode_tag, unk0, 0);
-OFFSET_ASSERT(fldPCTaskDropNode_tag, unk48, 72);
-
-struct fldPCTaskDropRef_tag
-{
-    u8 unk0[72];
-    fldPCTaskDropTarget_tag *pTarget;
-};
-SIZE_ASSERT(fldPCTaskDropRef_tag, 80);
-OFFSET_ASSERT(fldPCTaskDropRef_tag, unk0, 0);
-OFFSET_ASSERT(fldPCTaskDropRef_tag, pTarget, 72);
-
-struct fldPCTaskDropTarget_tag
-{
-    u8 unk0[248];
-    fldPCTaskDropNode_tag *unkf8;
-};
-SIZE_ASSERT(fldPCTaskDropTarget_tag, 256);
-OFFSET_ASSERT(fldPCTaskDropTarget_tag, unk0, 0);
-OFFSET_ASSERT(fldPCTaskDropTarget_tag, unkf8, 248);
-
-struct fldPCTransform_tag
-{
-    u8 unk0[4];
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-};
-SIZE_ASSERT(fldPCTransform_tag, 64);
-OFFSET_ASSERT(fldPCTransform_tag, unk0, 0);
-OFFSET_ASSERT(fldPCTransform_tag, m00, 4);
-OFFSET_ASSERT(fldPCTransform_tag, m01, 8);
-OFFSET_ASSERT(fldPCTransform_tag, m02, 12);
-OFFSET_ASSERT(fldPCTransform_tag, m03, 16);
-OFFSET_ASSERT(fldPCTransform_tag, m10, 20);
-OFFSET_ASSERT(fldPCTransform_tag, m11, 24);
-OFFSET_ASSERT(fldPCTransform_tag, m12, 28);
-OFFSET_ASSERT(fldPCTransform_tag, m13, 32);
-OFFSET_ASSERT(fldPCTransform_tag, m20, 36);
-OFFSET_ASSERT(fldPCTransform_tag, m21, 40);
-OFFSET_ASSERT(fldPCTransform_tag, m22, 44);
-OFFSET_ASSERT(fldPCTransform_tag, m23, 48);
-OFFSET_ASSERT(fldPCTransform_tag, m30, 52);
-OFFSET_ASSERT(fldPCTransform_tag, m31, 56);
-OFFSET_ASSERT(fldPCTransform_tag, m32, 60);
-
-struct fldPCUnit_tag
-{
-    u8 unk0[3584];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unke0c[4];
-    s32 velX;
-    s32 velY;
-    s32 velZ;
-    u8 unke1c[4];
-    s16 flags;
-    u8 unke22[6];
-};
-SIZE_ASSERT(fldPCUnit_tag, 3624);
-OFFSET_ASSERT(fldPCUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldPCUnit_tag, posX, 3584);
-OFFSET_ASSERT(fldPCUnit_tag, posY, 3588);
-OFFSET_ASSERT(fldPCUnit_tag, posZ, 3592);
-OFFSET_ASSERT(fldPCUnit_tag, unke0c, 3596);
-OFFSET_ASSERT(fldPCUnit_tag, velX, 3600);
-OFFSET_ASSERT(fldPCUnit_tag, velY, 3604);
-OFFSET_ASSERT(fldPCUnit_tag, velZ, 3608);
-OFFSET_ASSERT(fldPCUnit_tag, unke1c, 3612);
-OFFSET_ASSERT(fldPCUnit_tag, flags, 3616);
-OFFSET_ASSERT(fldPCUnit_tag, unke22, 3618);
-
-struct fldPCVec3_tag
-{
-    u8 unk0[4];
-    f32 x;
-    f32 y;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fldPCVec3_tag, 16);
-OFFSET_ASSERT(fldPCVec3_tag, unk0, 0);
-OFFSET_ASSERT(fldPCVec3_tag, x, 4);
-OFFSET_ASSERT(fldPCVec3_tag, y, 8);
-OFFSET_ASSERT(fldPCVec3_tag, unkc, 12);
-
-struct fldPCWireMove_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[846];
-    s64 pTask;
-    s64 taskKey;
-    u8 unk940[193];
-    u8 flags;
-    s16 level;
-    u8 pad_a04[4];
-};
-SIZE_ASSERT(fldPCWireMove_tag, 2568);
-OFFSET_ASSERT(fldPCWireMove_tag, unk0, 0);
-OFFSET_ASSERT(fldPCWireMove_tag, state, 1504);
-OFFSET_ASSERT(fldPCWireMove_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCWireMove_tag, pTask, 2352);
-OFFSET_ASSERT(fldPCWireMove_tag, taskKey, 2360);
-OFFSET_ASSERT(fldPCWireMove_tag, unk940, 2368);
-OFFSET_ASSERT(fldPCWireMove_tag, flags, 2561);
-OFFSET_ASSERT(fldPCWireMove_tag, level, 2562);
-
-struct fldPCWireSetupParam_tag
-{
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldPCWireSetupParam_tag, 80);
-OFFSET_ASSERT(fldPCWireSetupParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPCWireSetupParam_tag, pWork, 72);
-
-struct fldPCWireSetupWork_tag
-{
-    u8 unk0[248];
-    fldPCWireSetupParam_tag *pParam;
-    u8 unk100[1008];
-    s64 pResrc;
-    u8 unk4f8[312];
-    s64 pPanel;
-    u8 unk638[10600];
-    s64 pAlignUnit;
-    s64 alignCache;
-    s64 bgId;
-    u8 unk2fb8[8];
-    f32 homeX;
-    f32 homeY;
-    f32 homeZ;
-    u8 unk2fcc[52];
-    s32 savePosX;
-    s32 savePosY;
-    s32 savePosZ;
-    u8 unk300c[20];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk302c[36];
-    s32 rotQuat;
-    s32 unk3054;
-    s32 unk3058;
-    s32 unk305c;
-    s32 hitFlag;
-    f32 offX;
-    s32 offFlag;
-    f32 offY;
-    u8 unk3070[16];
-    s64 pHelperNode;
-    s64 pTelescopicNode;
-    s64 pAttachNode;
-    s64 pNode;
-    u8 unk30a0[4];
-    f32 angle;
-    u8 unk30a8[24];
-    s64 scale;
-};
-SIZE_ASSERT(fldPCWireSetupWork_tag, 12488);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pParam, 248);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk100, 256);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pResrc, 1264);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk4f8, 1272);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pPanel, 1584);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pAlignUnit, 12192);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, alignCache, 12200);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, bgId, 12208);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk2fb8, 12216);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, homeX, 12224);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, homeY, 12228);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, homeZ, 12232);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk2fcc, 12236);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, savePosX, 12288);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, savePosY, 12292);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, savePosZ, 12296);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk300c, 12300);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, posX, 12320);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, posY, 12324);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, posZ, 12328);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk302c, 12332);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, rotQuat, 12368);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk3054, 12372);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk3058, 12376);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk305c, 12380);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, hitFlag, 12384);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, offX, 12388);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, offFlag, 12392);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, offY, 12396);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk3070, 12400);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pHelperNode, 12416);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pTelescopicNode, 12424);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pAttachNode, 12432);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, pNode, 12440);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk30a0, 12448);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, angle, 12452);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, unk30a8, 12456);
-OFFSET_ASSERT(fldPCWireSetupWork_tag, scale, 12480);
-
-struct fldPCWireSpeed_tag
-{
-    u8 unk0[1504];
-    s16 state;
-    u8 unk5e2[1134];
-    f32 wireSpeedX;
-    f32 wireSpeedY;
-};
-SIZE_ASSERT(fldPCWireSpeed_tag, 2648);
-OFFSET_ASSERT(fldPCWireSpeed_tag, unk0, 0);
-OFFSET_ASSERT(fldPCWireSpeed_tag, state, 1504);
-OFFSET_ASSERT(fldPCWireSpeed_tag, unk5e2, 1506);
-OFFSET_ASSERT(fldPCWireSpeed_tag, wireSpeedX, 2640);
-OFFSET_ASSERT(fldPCWireSpeed_tag, wireSpeedY, 2644);
-
-struct fldPC_tag
-{
-    u8 unk0[11348];
-    s32 flags;
-    u8 unk2c58[1992];
-    s64 pTask;
-    s64 taskKey;
-};
-SIZE_ASSERT(fldPC_tag, 13360);
-OFFSET_ASSERT(fldPC_tag, unk0, 0);
-OFFSET_ASSERT(fldPC_tag, flags, 11348);
-OFFSET_ASSERT(fldPC_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPC_tag, pTask, 13344);
-OFFSET_ASSERT(fldPC_tag, taskKey, 13352);
-
-struct fldPcCameraCollisWork_tag
-{
-    u8 unk0[256];
-    s64 pCameraTask;
-    u8 unk108[1320];
-    s64 pFieldTask;
-    u8 unk638[8248];
-    s64 unit;
-    u8 unk2678[1500];
-    _B6733AC314D88DA0C444A622E59D68DE stateFlags;
-    u8 unk2c58[2136];
-    f32 yawAngle;
-    u8 unk34b4[108];
-    s32 hitState;
-    u8 unk3524[4];
-};
-SIZE_ASSERT(fldPcCameraCollisWork_tag, 13608);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, pCameraTask, 256);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk108, 264);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, pFieldTask, 1584);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unit, 9840);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk2678, 9848);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, stateFlags, 11348);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, yawAngle, 13488);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk34b4, 13492);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, hitState, 13600);
-OFFSET_ASSERT(fldPcCameraCollisWork_tag, unk3524, 13604);
-
-struct fldPcDngMapContext_tag
-{
-    u8 unk0[72];
-    s64 pOwner;
-};
-SIZE_ASSERT(fldPcDngMapContext_tag, 80);
-OFFSET_ASSERT(fldPcDngMapContext_tag, unk0, 0);
-OFFSET_ASSERT(fldPcDngMapContext_tag, pOwner, 72);
-
-struct fldPcResetWork_tag
-{
-    u8 unk0[248];
-    s64 pEnvTask;
-    s64 pCameraTask;
-    u8 unk108[1320];
-    s64 pPanelTask;
-    u8 unk638[9756];
-    s32 stateFlags;
-    u8 unk2c58[72];
-    s64 pResetTask;
-    u8 unk2ca8[424];
-    s32 savedRotX;
-    s32 savedRotY;
-    s32 savedRotZ;
-    u8 unk2e5c[916];
-    s32 actionState;
-    u8 unk31f4[132];
-    s16 resetFlags;
-    u8 unk327a[2];
-    s32 resetTimer;
-};
-SIZE_ASSERT(fldPcResetWork_tag, 12928);
-OFFSET_ASSERT(fldPcResetWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPcResetWork_tag, pEnvTask, 248);
-OFFSET_ASSERT(fldPcResetWork_tag, pCameraTask, 256);
-OFFSET_ASSERT(fldPcResetWork_tag, unk108, 264);
-OFFSET_ASSERT(fldPcResetWork_tag, pPanelTask, 1584);
-OFFSET_ASSERT(fldPcResetWork_tag, unk638, 1592);
-OFFSET_ASSERT(fldPcResetWork_tag, stateFlags, 11348);
-OFFSET_ASSERT(fldPcResetWork_tag, unk2c58, 11352);
-OFFSET_ASSERT(fldPcResetWork_tag, pResetTask, 11424);
-OFFSET_ASSERT(fldPcResetWork_tag, unk2ca8, 11432);
-OFFSET_ASSERT(fldPcResetWork_tag, savedRotX, 11856);
-OFFSET_ASSERT(fldPcResetWork_tag, savedRotY, 11860);
-OFFSET_ASSERT(fldPcResetWork_tag, savedRotZ, 11864);
-OFFSET_ASSERT(fldPcResetWork_tag, unk2e5c, 11868);
-OFFSET_ASSERT(fldPcResetWork_tag, actionState, 12784);
-OFFSET_ASSERT(fldPcResetWork_tag, unk31f4, 12788);
-OFFSET_ASSERT(fldPcResetWork_tag, resetFlags, 12920);
-OFFSET_ASSERT(fldPcResetWork_tag, unk327a, 12922);
-OFFSET_ASSERT(fldPcResetWork_tag, resetTimer, 12924);
-
-struct fldPcSearchBcParam_tag
-{
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unkc[28];
-    s16 searchFlags;
-    s16 searchAngle;
-    u8 unk2c[4];
-    s64 pWorkData;
-};
-SIZE_ASSERT(fldPcSearchBcParam_tag, 56);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, posX, 0);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, posY, 4);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, posZ, 8);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, unkc, 12);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, searchFlags, 40);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, searchAngle, 42);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, unk2c, 44);
-OFFSET_ASSERT(fldPcSearchBcParam_tag, pWorkData, 48);
-
-struct fldPcSearchInitParam_tag
-{
-    u8 unk0[16];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk1c[8];
-    s32 initScale;
-    s16 initFlags;
-    u8 unk2a[6];
-    s64 pWorkData;
-};
-SIZE_ASSERT(fldPcSearchInitParam_tag, 56);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, posX, 16);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, posY, 20);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, posZ, 24);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, unk1c, 28);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, initScale, 36);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, initFlags, 40);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, unk2a, 42);
-OFFSET_ASSERT(fldPcSearchInitParam_tag, pWorkData, 48);
-
-struct fldUnitInfo_tag
-{
-    u8 unk0[1000];
-    s32 infoId;
-};
-SIZE_ASSERT(fldUnitInfo_tag, 1004);
-OFFSET_ASSERT(fldUnitInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitInfo_tag, infoId, 1000);
-
-struct fldUnitView5E2C_tag
-{
-    u8 unk0[1504];
-    s16 mode;
-};
-SIZE_ASSERT(fldUnitView5E2C_tag, 1506);
-OFFSET_ASSERT(fldUnitView5E2C_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitView5E2C_tag, mode, 1504);
-
-struct fldUnitView5E6_tag
-{
-    u8 unk0[1509];
-    u8 flags;
-};
-SIZE_ASSERT(fldUnitView5E6_tag, 1510);
-OFFSET_ASSERT(fldUnitView5E6_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitView5E6_tag, flags, 1509);
-
-struct fldUnitView5E8A_tag
-{
-    u8 unk0[1504];
-    s16 mode;
-    u8 unk5e2[6];
-};
-SIZE_ASSERT(fldUnitView5E8A_tag, 1512);
-OFFSET_ASSERT(fldUnitView5E8A_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitView5E8A_tag, mode, 1504);
-OFFSET_ASSERT(fldUnitView5E8A_tag, unk5e2, 1506);
-
-struct gfdCameraInputMatrix_tag
-{
-    u8 unk0[4];
-    f32 col0Y;
-    f32 col0Z;
-    f32 col0W;
-    f32 col1X;
-    f32 col1Y;
-    f32 col1Z;
-    f32 col1W;
-    f32 col2X;
-    f32 col2Y;
-    f32 col2Z;
-    f32 col2W;
-    f32 col3X;
-    f32 col3Y;
-    f32 col3Z;
-    f32 col3W;
-};
-SIZE_ASSERT(gfdCameraInputMatrix_tag, 64);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, unk0, 0);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col0Y, 4);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col0Z, 8);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col0W, 12);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col1X, 16);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col1Y, 20);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col1Z, 24);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col1W, 28);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col2X, 32);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col2Y, 36);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col2Z, 40);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col2W, 44);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col3X, 48);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col3Y, 52);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col3Z, 56);
-OFFSET_ASSERT(gfdCameraInputMatrix_tag, col3W, 60);
-
-struct gfdCameraMatrix_tag
-{
-    f32 col0X;
-    f32 col0Y;
-    f32 col0Z;
-    f32 col0W;
-    f32 col1X;
-    f32 col1Y;
-    f32 col1Z;
-    f32 col1W;
-    f32 col2X;
-    f32 col2Y;
-    f32 col2Z;
-    f32 col2W;
-    f32 col3X;
-    f32 col3Y;
-    f32 col3Z;
-    f32 col3W;
-};
-SIZE_ASSERT(gfdCameraMatrix_tag, 64);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col0X, 0);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col0Y, 4);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col0Z, 8);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col0W, 12);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col1X, 16);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col1Y, 20);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col1Z, 24);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col1W, 28);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col2X, 32);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col2Y, 36);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col2Z, 40);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col2W, 44);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col3X, 48);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col3Y, 52);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col3Z, 56);
-OFFSET_ASSERT(gfdCameraMatrix_tag, col3W, 60);
-
-struct gfdCullInfo_tag
-{
-    _VmathVector4 planeFrustum[6];
-    _VmathVector3 vecFrustum[8];
-};
-SIZE_ASSERT(gfdCullInfo_tag, 224);
-OFFSET_ASSERT(gfdCullInfo_tag, planeFrustum, 0);
-OFFSET_ASSERT(gfdCullInfo_tag, vecFrustum, 96);
-
-struct gfdCamera_tag
-{
-    gfdObject_tag object;
-    _VmathMatrix4 view;
-    _VmathMatrix4 projection;
-    s32 flags;
-    u8 unka4[12];
-    gfdCullInfo_tag cull;
-    f32 nearClip;
-    f32 farClip;
-    f32 fovy;
-    f32 aspect;
-    f32 roll;
-    s32 dirty;
-    void *sync;
-    gfdReference_tag ref;
-    u8 unk1b4[4];
-    s64 pDirtyObj;
-};
-SIZE_ASSERT(gfdCamera_tag, 448);
-OFFSET_ASSERT(gfdCamera_tag, object, 0);
-OFFSET_ASSERT(gfdCamera_tag, view, 32);
-OFFSET_ASSERT(gfdCamera_tag, projection, 96);
-OFFSET_ASSERT(gfdCamera_tag, flags, 160);
-OFFSET_ASSERT(gfdCamera_tag, unka4, 164);
-OFFSET_ASSERT(gfdCamera_tag, cull, 176);
-OFFSET_ASSERT(gfdCamera_tag, nearClip, 400);
-OFFSET_ASSERT(gfdCamera_tag, farClip, 404);
-OFFSET_ASSERT(gfdCamera_tag, fovy, 408);
-OFFSET_ASSERT(gfdCamera_tag, aspect, 412);
-OFFSET_ASSERT(gfdCamera_tag, roll, 416);
-OFFSET_ASSERT(gfdCamera_tag, dirty, 420);
-OFFSET_ASSERT(gfdCamera_tag, sync, 424);
-OFFSET_ASSERT(gfdCamera_tag, ref, 432);
-OFFSET_ASSERT(gfdCamera_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdCamera_tag, pDirtyObj, 440);
-
-struct gfdCullCorners_tag
-{
-    s32 cornerAx;
-    s32 cornerAy;
-    s32 cornerAz;
-    u8 unkc[4];
-    s32 cornerBx;
-    s32 cornerBy;
-    s32 cornerBz;
-    u8 unk1c[4];
-    s32 cornerCx;
-    s32 cornerCy;
-    s32 cornerCz;
-    u8 unk2c[4];
-    s32 cornerDx;
-    s32 cornerDy;
-    s32 cornerDz;
-    u8 unk3c[4];
-    s32 cornerEx;
-    s32 cornerEy;
-    s32 cornerEz;
-    u8 unk4c[4];
-    s32 cornerFx;
-    s32 cornerFy;
-    s32 cornerFz;
-    u8 unk5c[4];
-    s32 cornerGx;
-    s32 cornerGy;
-    s32 cornerGz;
-    u8 unk6c[4];
-    s32 cornerHx;
-    s32 cornerHy;
-    s32 cornerHz;
-    u8 unk7c[4];
-};
-SIZE_ASSERT(gfdCullCorners_tag, 128);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerAx, 0);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerAy, 4);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerAz, 8);
-OFFSET_ASSERT(gfdCullCorners_tag, unkc, 12);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerBx, 16);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerBy, 20);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerBz, 24);
-OFFSET_ASSERT(gfdCullCorners_tag, unk1c, 28);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerCx, 32);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerCy, 36);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerCz, 40);
-OFFSET_ASSERT(gfdCullCorners_tag, unk2c, 44);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerDx, 48);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerDy, 52);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerDz, 56);
-OFFSET_ASSERT(gfdCullCorners_tag, unk3c, 60);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerEx, 64);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerEy, 68);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerEz, 72);
-OFFSET_ASSERT(gfdCullCorners_tag, unk4c, 76);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerFx, 80);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerFy, 84);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerFz, 88);
-OFFSET_ASSERT(gfdCullCorners_tag, unk5c, 92);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerGx, 96);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerGy, 100);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerGz, 104);
-OFFSET_ASSERT(gfdCullCorners_tag, unk6c, 108);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerHx, 112);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerHy, 116);
-OFFSET_ASSERT(gfdCullCorners_tag, cornerHz, 120);
-OFFSET_ASSERT(gfdCullCorners_tag, unk7c, 124);
-
-struct gfdCullFrustumPlanes_tag
-{
-    f32 leftNx;
-    f32 leftNy;
-    f32 leftNz;
-    f32 leftD;
-    f32 rightNx;
-    f32 rightNy;
-    f32 rightNz;
-    f32 rightD;
-    f32 bottomNx;
-    f32 bottomNy;
-    f32 bottomNz;
-    f32 bottomD;
-    f32 topNx;
-    f32 topNy;
-    f32 topNz;
-    f32 topD;
-    f32 nearNx;
-    f32 nearNy;
-    f32 nearNz;
-    f32 nearD;
-    f32 farNx;
-    f32 farNy;
-    f32 farNz;
-    f32 farD;
-};
-SIZE_ASSERT(gfdCullFrustumPlanes_tag, 96);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, leftNx, 0);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, leftNy, 4);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, leftNz, 8);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, leftD, 12);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, rightNx, 16);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, rightNy, 20);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, rightNz, 24);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, rightD, 28);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, bottomNx, 32);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, bottomNy, 36);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, bottomNz, 40);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, bottomD, 44);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, topNx, 48);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, topNy, 52);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, topNz, 56);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, topD, 60);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, nearNx, 64);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, nearNy, 68);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, nearNz, 72);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, nearD, 76);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, farNx, 80);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, farNy, 84);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, farNz, 88);
-OFFSET_ASSERT(gfdCullFrustumPlanes_tag, farD, 92);
-
-struct gfdDeviceDofGetParams_tag
-{
-    u8 unk0[4];
-    s32 focusNear;
-    s32 focusFar;
-    s32 nearBlur;
-    s32 farBlur;
-    s32 blurScale;
-};
-SIZE_ASSERT(gfdDeviceDofGetParams_tag, 24);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, unk0, 0);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, focusNear, 4);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, focusFar, 8);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, nearBlur, 12);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, farBlur, 16);
-OFFSET_ASSERT(gfdDeviceDofGetParams_tag, blurScale, 20);
-
-struct gfdEplMatrixOut_tag
-{
-    u8 unk0[4];
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(gfdEplMatrixOut_tag, 64);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m01, 4);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m02, 8);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m03, 12);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m10, 16);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m11, 20);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m12, 24);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m13, 28);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m20, 32);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m21, 36);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m22, 40);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m23, 44);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m30, 48);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m31, 52);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m32, 56);
-OFFSET_ASSERT(gfdEplMatrixOut_tag, m33, 60);
-
-struct resrcCamInfoMatrixSet_tag
-{
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-    f32 m40;
-    f32 m41;
-    f32 m42;
-    f32 m43;
-    f32 m50;
-    f32 m51;
-    f32 m52;
-    f32 m53;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk6c[4];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unk7c[4];
-    f32 targetX;
-    f32 targetY;
-    f32 targetZ;
-    u8 unk8c[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk9c[4];
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    u8 unkac[4];
-    f32 upX;
-    f32 upY;
-    f32 upZ;
-    u8 unkbc[4];
-    f32 rightX;
-    f32 rightY;
-    f32 rightZ;
-    u8 unkcc[4];
-    f32 fwdX;
-    f32 fwdY;
-    f32 fwdZ;
-    u8 unkdc[4];
-    s32 rawX;
-    s32 rawY;
-    s32 rawZ;
-    s32 rawW;
-};
-SIZE_ASSERT(resrcCamInfoMatrixSet_tag, 240);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m00, 0);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m01, 4);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m02, 8);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m03, 12);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m10, 16);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m11, 20);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m12, 24);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m13, 28);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m20, 32);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m21, 36);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m22, 40);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m23, 44);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m30, 48);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m31, 52);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m32, 56);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m33, 60);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m40, 64);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m41, 68);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m42, 72);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m43, 76);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m50, 80);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m51, 84);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m52, 88);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, m53, 92);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, posX, 96);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, posY, 100);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, posZ, 104);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unk6c, 108);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, dirX, 112);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, dirY, 116);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, dirZ, 120);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unk7c, 124);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, targetX, 128);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, targetY, 132);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, targetZ, 136);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unk8c, 140);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, offX, 144);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, offY, 148);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, offZ, 152);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unk9c, 156);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rotX, 160);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rotY, 164);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rotZ, 168);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unkac, 172);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, upX, 176);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, upY, 180);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, upZ, 184);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unkbc, 188);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rightX, 192);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rightY, 196);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rightZ, 200);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unkcc, 204);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, fwdX, 208);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, fwdY, 212);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, fwdZ, 216);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, unkdc, 220);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rawX, 224);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rawY, 228);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rawZ, 232);
-OFFSET_ASSERT(resrcCamInfoMatrixSet_tag, rawW, 236);
-
-struct resrcCamInfoProjMatrix_tag
-{
-    f32 m00;
-    f32 m01;
-    f32 unk8;
-    f32 m03;
-    f32 unk10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 unk24;
-    f32 m22;
-    f32 m23;
-    f32 unk30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(resrcCamInfoProjMatrix_tag, 64);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m00, 0);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m01, 4);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, unk8, 8);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m03, 12);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, unk10, 16);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m11, 20);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m12, 24);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m13, 28);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m20, 32);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, unk24, 36);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m22, 40);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m23, 44);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, unk30, 48);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m31, 52);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m32, 56);
-OFFSET_ASSERT(resrcCamInfoProjMatrix_tag, m33, 60);
-
-struct gfdEnvironmentObject_tag
-{
-    u8 unk0[964];
-    s32 loadStatus;
-    u8 unk3c8[152];
-};
-SIZE_ASSERT(gfdEnvironmentObject_tag, 1120);
-OFFSET_ASSERT(gfdEnvironmentObject_tag, unk0, 0);
-OFFSET_ASSERT(gfdEnvironmentObject_tag, loadStatus, 964);
-OFFSET_ASSERT(gfdEnvironmentObject_tag, unk3c8, 968);
-
-struct gfdLightMapSceneState_tag
-{
-    u8 unk0[4];
-    s32 keyLightA;
-    s32 keyLightB;
-    s32 keyLightC;
-};
-SIZE_ASSERT(gfdLightMapSceneState_tag, 16);
-OFFSET_ASSERT(gfdLightMapSceneState_tag, unk0, 0);
-OFFSET_ASSERT(gfdLightMapSceneState_tag, keyLightA, 4);
-OFFSET_ASSERT(gfdLightMapSceneState_tag, keyLightB, 8);
-OFFSET_ASSERT(gfdLightMapSceneState_tag, keyLightC, 12);
-
-struct shdPersonaStatusFlagSet_tag
-{
-    u8 flags;
-    u8 unk1[3];
-    s32 posX;
-    s32 posY;
-    s32 blend;
-    s32 scaleX;
-    s32 scaleY;
-};
-SIZE_ASSERT(shdPersonaStatusFlagSet_tag, 24);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, flags, 0);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, unk1, 1);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, posX, 4);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, posY, 8);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, blend, 12);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, scaleX, 16);
-OFFSET_ASSERT(shdPersonaStatusFlagSet_tag, scaleY, 20);
+/// Size 0x20.
+typedef struct collisLine_tag
+{
+    _VmathPoint3 start; ///< 0x0
+    _VmathPoint3 end; ///< 0x10
+} collisLine_t;
+SIZE_ASSERT(collisLine_t, 32);
+OFFSET_ASSERT(collisLine_t, start, 0);
+OFFSET_ASSERT(collisLine_t, end, 16);
+
+/// Size 0x50.
+typedef struct collisOBB_tag
+{
+    _VmathPoint3 center; ///< 0x0
+    _VmathVector3 vec[3]; ///< 0x10
+    f32 scalar[3]; ///< 0x40
+    u8 unk4c[4]; ///< 0x4C
+} collisOBB_t;
+SIZE_ASSERT(collisOBB_t, 80);
+OFFSET_ASSERT(collisOBB_t, center, 0);
+OFFSET_ASSERT(collisOBB_t, vec, 16);
+OFFSET_ASSERT(collisOBB_t, scalar, 64);
+OFFSET_ASSERT(collisOBB_t, unk4c, 76);
+
+/// Size 0x108.
+typedef struct collisObject_tag
+{
+    u8 name[64]; ///< 0x0
+    u8 boundingBox[24]; ///< 0x40
+    u8 boundingBox_tm[24]; ///< 0x58
+    s32 trinum; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    void *pTriList; ///< 0x78
+    void *pTriList_tm; ///< 0x80
+    s32 on; ///< 0x88
+    s32 param; ///< 0x8C
+    u8 paramBool; ///< 0x90
+    u8 param8; ///< 0x91
+    s16 param16; ///< 0x92
+    u8 unk94[4]; ///< 0x94
+    void *pCamera; ///< 0x98
+    void *pCameraTarget; ///< 0xA0
+    void *pCameraArray; ///< 0xA8
+    void *pPathData; ///< 0xB0
+    u8 anim; ///< 0xB8
+    u8 anim_wait; ///< 0xB9
+    u8 loop; ///< 0xBA
+    u8 objnum; ///< 0xBB
+    u8 anim_next; ///< 0xBC
+    u8 anim_next_wait; ///< 0xBD
+    u8 next; ///< 0xBE
+    u8 infinity; ///< 0xBF
+    s16 major[4]; ///< 0xC0
+    s16 minor[4]; ///< 0xC8
+    s16 uid[4]; ///< 0xD0
+    void *pResrc[4]; ///< 0xD8
+    s32 parentIdx; ///< 0xF8
+    s32 childIdx; ///< 0xFC
+    s32 nextIdx; ///< 0x100
+    u8 iconOff; ///< 0x104
+    u8 unk105[3]; ///< 0x105
+} collisObject_t;
+SIZE_ASSERT(collisObject_t, 264);
+OFFSET_ASSERT(collisObject_t, name, 0);
+OFFSET_ASSERT(collisObject_t, boundingBox, 64);
+OFFSET_ASSERT(collisObject_t, boundingBox_tm, 88);
+OFFSET_ASSERT(collisObject_t, trinum, 112);
+OFFSET_ASSERT(collisObject_t, unk74, 116);
+OFFSET_ASSERT(collisObject_t, pTriList, 120);
+OFFSET_ASSERT(collisObject_t, pTriList_tm, 128);
+OFFSET_ASSERT(collisObject_t, on, 136);
+OFFSET_ASSERT(collisObject_t, param, 140);
+OFFSET_ASSERT(collisObject_t, paramBool, 144);
+OFFSET_ASSERT(collisObject_t, param8, 145);
+OFFSET_ASSERT(collisObject_t, param16, 146);
+OFFSET_ASSERT(collisObject_t, unk94, 148);
+OFFSET_ASSERT(collisObject_t, pCamera, 152);
+OFFSET_ASSERT(collisObject_t, pCameraTarget, 160);
+OFFSET_ASSERT(collisObject_t, pCameraArray, 168);
+OFFSET_ASSERT(collisObject_t, pPathData, 176);
+OFFSET_ASSERT(collisObject_t, anim, 184);
+OFFSET_ASSERT(collisObject_t, anim_wait, 185);
+OFFSET_ASSERT(collisObject_t, loop, 186);
+OFFSET_ASSERT(collisObject_t, objnum, 187);
+OFFSET_ASSERT(collisObject_t, anim_next, 188);
+OFFSET_ASSERT(collisObject_t, anim_next_wait, 189);
+OFFSET_ASSERT(collisObject_t, next, 190);
+OFFSET_ASSERT(collisObject_t, infinity, 191);
+OFFSET_ASSERT(collisObject_t, major, 192);
+OFFSET_ASSERT(collisObject_t, minor, 200);
+OFFSET_ASSERT(collisObject_t, uid, 208);
+OFFSET_ASSERT(collisObject_t, pResrc, 216);
+OFFSET_ASSERT(collisObject_t, parentIdx, 248);
+OFFSET_ASSERT(collisObject_t, childIdx, 252);
+OFFSET_ASSERT(collisObject_t, nextIdx, 256);
+OFFSET_ASSERT(collisObject_t, iconOff, 260);
+OFFSET_ASSERT(collisObject_t, unk105, 261);
+
+/// Size 0xE8.
+typedef struct fldBoxPropChild_tag
+{
+    u8 unk0[224]; ///< 0x0
+    s64 pNext; ///< 0xE0
+} fldBoxPropChild;
+SIZE_ASSERT(fldBoxPropChild, 232);
+OFFSET_ASSERT(fldBoxPropChild, unk0, 0);
+OFFSET_ASSERT(fldBoxPropChild, pNext, 224);
+
+/// Size 0x20.
+typedef struct fldBoxPropLink_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pNext; ///< 0x18
+} fldBoxPropLink;
+SIZE_ASSERT(fldBoxPropLink, 32);
+OFFSET_ASSERT(fldBoxPropLink, unk0, 0);
+OFFSET_ASSERT(fldBoxPropLink, pNext, 24);
+
+/// Size 0x118.
+typedef struct fldBoxPropNode_tag
+{
+    u8 unk0[36]; ///< 0x0
+    f32 unk24; ///< 0x24
+    f32 unk28; ///< 0x28
+    u8 unk2c[8]; ///< 0x2C
+    f32 unk34; ///< 0x34
+    f32 unk38; ///< 0x38
+    u8 unk3c[8]; ///< 0x3C
+    f32 unk44; ///< 0x44
+    f32 unk48; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 unk50; ///< 0x50
+    f32 unk54; ///< 0x54
+    f32 unk58; ///< 0x58
+    u8 unk5c[124]; ///< 0x5C
+    fldBoxPropChild *pChild; ///< 0xD8
+    u8 unke0[48]; ///< 0xE0
+    fldBoxPropLink *pLinks; ///< 0x110
+} fldBoxPropNode;
+SIZE_ASSERT(fldBoxPropNode, 280);
+OFFSET_ASSERT(fldBoxPropNode, unk0, 0);
+OFFSET_ASSERT(fldBoxPropNode, unk24, 36);
+OFFSET_ASSERT(fldBoxPropNode, unk28, 40);
+OFFSET_ASSERT(fldBoxPropNode, unk2c, 44);
+OFFSET_ASSERT(fldBoxPropNode, unk34, 52);
+OFFSET_ASSERT(fldBoxPropNode, unk38, 56);
+OFFSET_ASSERT(fldBoxPropNode, unk3c, 60);
+OFFSET_ASSERT(fldBoxPropNode, unk44, 68);
+OFFSET_ASSERT(fldBoxPropNode, unk48, 72);
+OFFSET_ASSERT(fldBoxPropNode, unk4c, 76);
+OFFSET_ASSERT(fldBoxPropNode, unk50, 80);
+OFFSET_ASSERT(fldBoxPropNode, unk54, 84);
+OFFSET_ASSERT(fldBoxPropNode, unk58, 88);
+OFFSET_ASSERT(fldBoxPropNode, unk5c, 92);
+OFFSET_ASSERT(fldBoxPropNode, pChild, 216);
+OFFSET_ASSERT(fldBoxPropNode, unke0, 224);
+OFFSET_ASSERT(fldBoxPropNode, pLinks, 272);
+
+/// Size 0x30.
+typedef struct fldBoxPropRoot_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s64 pProp; ///< 0x28
+} fldBoxPropRoot;
+SIZE_ASSERT(fldBoxPropRoot, 48);
+OFFSET_ASSERT(fldBoxPropRoot, unk0, 0);
+OFFSET_ASSERT(fldBoxPropRoot, pProp, 40);
+
+/// Size 0x10.
+typedef struct fldBufferOwner_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pOwned; ///< 0x8
+} fldBufferOwner;
+SIZE_ASSERT(fldBufferOwner, 16);
+OFFSET_ASSERT(fldBufferOwner, unk0, 0);
+OFFSET_ASSERT(fldBufferOwner, pOwned, 8);
+
+/// Size 0x18.
+typedef struct fldCollisAabb_tag
+{
+    f32 minX; ///< 0x0
+    f32 minY; ///< 0x4
+    f32 minZ; ///< 0x8
+    f32 maxX; ///< 0xC
+    f32 maxY; ///< 0x10
+    f32 maxZ; ///< 0x14
+} fldCollisAabb;
+SIZE_ASSERT(fldCollisAabb, 24);
+OFFSET_ASSERT(fldCollisAabb, minX, 0);
+OFFSET_ASSERT(fldCollisAabb, minY, 4);
+OFFSET_ASSERT(fldCollisAabb, minZ, 8);
+OFFSET_ASSERT(fldCollisAabb, maxX, 12);
+OFFSET_ASSERT(fldCollisAabb, maxY, 16);
+OFFSET_ASSERT(fldCollisAabb, maxZ, 20);
+
+/// Size 0x50.
+typedef struct fldCollisBox_tag
+{
+    f32 axisAX; ///< 0x0
+    f32 axisAY; ///< 0x4
+    f32 axisAZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 axisBX; ///< 0x10
+    f32 axisBY; ///< 0x14
+    f32 axisBZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 axisCX; ///< 0x20
+    f32 axisCY; ///< 0x24
+    f32 axisCZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 axisDX; ///< 0x30
+    f32 axisDY; ///< 0x34
+    f32 axisDZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 planeX; ///< 0x40
+    f32 planeY; ///< 0x44
+    f32 planeZ; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+} fldCollisBox;
+SIZE_ASSERT(fldCollisBox, 80);
+OFFSET_ASSERT(fldCollisBox, axisAX, 0);
+OFFSET_ASSERT(fldCollisBox, axisAY, 4);
+OFFSET_ASSERT(fldCollisBox, axisAZ, 8);
+OFFSET_ASSERT(fldCollisBox, unkc, 12);
+OFFSET_ASSERT(fldCollisBox, axisBX, 16);
+OFFSET_ASSERT(fldCollisBox, axisBY, 20);
+OFFSET_ASSERT(fldCollisBox, axisBZ, 24);
+OFFSET_ASSERT(fldCollisBox, unk1c, 28);
+OFFSET_ASSERT(fldCollisBox, axisCX, 32);
+OFFSET_ASSERT(fldCollisBox, axisCY, 36);
+OFFSET_ASSERT(fldCollisBox, axisCZ, 40);
+OFFSET_ASSERT(fldCollisBox, unk2c, 44);
+OFFSET_ASSERT(fldCollisBox, axisDX, 48);
+OFFSET_ASSERT(fldCollisBox, axisDY, 52);
+OFFSET_ASSERT(fldCollisBox, axisDZ, 56);
+OFFSET_ASSERT(fldCollisBox, unk3c, 60);
+OFFSET_ASSERT(fldCollisBox, planeX, 64);
+OFFSET_ASSERT(fldCollisBox, planeY, 68);
+OFFSET_ASSERT(fldCollisBox, planeZ, 72);
+OFFSET_ASSERT(fldCollisBox, unk4c, 76);
+
+/// Size 0x38.
+typedef struct fldCollisFloatMatrix_tag
+{
+    f32 xAxisX; ///< 0x0
+    f32 xAxisY; ///< 0x4
+    f32 xAxisZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 yAxisX; ///< 0x10
+    f32 yAxisY; ///< 0x14
+    f32 yAxisZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 zAxisX; ///< 0x20
+    f32 zAxisY; ///< 0x24
+    f32 zAxisZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 rangeMin; ///< 0x30
+    f32 angleDeg; ///< 0x34
+} fldCollisFloatMatrix;
+SIZE_ASSERT(fldCollisFloatMatrix, 56);
+OFFSET_ASSERT(fldCollisFloatMatrix, xAxisX, 0);
+OFFSET_ASSERT(fldCollisFloatMatrix, xAxisY, 4);
+OFFSET_ASSERT(fldCollisFloatMatrix, xAxisZ, 8);
+OFFSET_ASSERT(fldCollisFloatMatrix, unkc, 12);
+OFFSET_ASSERT(fldCollisFloatMatrix, yAxisX, 16);
+OFFSET_ASSERT(fldCollisFloatMatrix, yAxisY, 20);
+OFFSET_ASSERT(fldCollisFloatMatrix, yAxisZ, 24);
+OFFSET_ASSERT(fldCollisFloatMatrix, unk1c, 28);
+OFFSET_ASSERT(fldCollisFloatMatrix, zAxisX, 32);
+OFFSET_ASSERT(fldCollisFloatMatrix, zAxisY, 36);
+OFFSET_ASSERT(fldCollisFloatMatrix, zAxisZ, 40);
+OFFSET_ASSERT(fldCollisFloatMatrix, unk2c, 44);
+OFFSET_ASSERT(fldCollisFloatMatrix, rangeMin, 48);
+OFFSET_ASSERT(fldCollisFloatMatrix, angleDeg, 52);
+
+/// Size 0x1C.
+typedef struct fldCollisHit_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 dirX; ///< 0x10
+    f32 dirY; ///< 0x14
+    f32 dirZ; ///< 0x18
+} fldCollisHit;
+SIZE_ASSERT(fldCollisHit, 28);
+OFFSET_ASSERT(fldCollisHit, posX, 0);
+OFFSET_ASSERT(fldCollisHit, posY, 4);
+OFFSET_ASSERT(fldCollisHit, posZ, 8);
+OFFSET_ASSERT(fldCollisHit, unkc, 12);
+OFFSET_ASSERT(fldCollisHit, dirX, 16);
+OFFSET_ASSERT(fldCollisHit, dirY, 20);
+OFFSET_ASSERT(fldCollisHit, dirZ, 24);
+
+/// Size 0x10.
+typedef struct fldCollisObjectArray_tag
+{
+    s32 num; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pObjList; ///< 0x8
+} fldCollisObjectArray;
+SIZE_ASSERT(fldCollisObjectArray, 16);
+OFFSET_ASSERT(fldCollisObjectArray, num, 0);
+OFFSET_ASSERT(fldCollisObjectArray, unk4, 4);
+OFFSET_ASSERT(fldCollisObjectArray, pObjList, 8);
+
+/// Size 0x120.
+typedef struct fldCollisObject_tag
+{
+    u8 unk0[64]; ///< 0x0
+    f32 tmAx; ///< 0x40
+    f32 tmAy; ///< 0x44
+    f32 tmAz; ///< 0x48
+    f32 tmAw; ///< 0x4C
+    f32 tmBx; ///< 0x50
+    f32 tmBy; ///< 0x54
+    f32 tmBz; ///< 0x58
+    f32 tmBw; ///< 0x5C
+    f32 tmCx; ///< 0x60
+    f32 tmCy; ///< 0x64
+    f32 tmCz; ///< 0x68
+    f32 tmCw; ///< 0x6C
+    s32 vertNum; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s64 pVertex; ///< 0x78
+    s64 pTransPoint; ///< 0x80
+    u8 unk88[120]; ///< 0x88
+    f32 posX; ///< 0x100
+    f32 posY; ///< 0x104
+    f32 posZ; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+    f32 dirX; ///< 0x110
+    f32 dirY; ///< 0x114
+    f32 dirZ; ///< 0x118
+    u8 pad_11c[4]; ///< 0x11C
+} fldCollisObject;
+SIZE_ASSERT(fldCollisObject, 288);
+OFFSET_ASSERT(fldCollisObject, unk0, 0);
+OFFSET_ASSERT(fldCollisObject, tmAx, 64);
+OFFSET_ASSERT(fldCollisObject, tmAy, 68);
+OFFSET_ASSERT(fldCollisObject, tmAz, 72);
+OFFSET_ASSERT(fldCollisObject, tmAw, 76);
+OFFSET_ASSERT(fldCollisObject, tmBx, 80);
+OFFSET_ASSERT(fldCollisObject, tmBy, 84);
+OFFSET_ASSERT(fldCollisObject, tmBz, 88);
+OFFSET_ASSERT(fldCollisObject, tmBw, 92);
+OFFSET_ASSERT(fldCollisObject, tmCx, 96);
+OFFSET_ASSERT(fldCollisObject, tmCy, 100);
+OFFSET_ASSERT(fldCollisObject, tmCz, 104);
+OFFSET_ASSERT(fldCollisObject, tmCw, 108);
+OFFSET_ASSERT(fldCollisObject, vertNum, 112);
+OFFSET_ASSERT(fldCollisObject, unk74, 116);
+OFFSET_ASSERT(fldCollisObject, pVertex, 120);
+OFFSET_ASSERT(fldCollisObject, pTransPoint, 128);
+OFFSET_ASSERT(fldCollisObject, unk88, 136);
+OFFSET_ASSERT(fldCollisObject, posX, 256);
+OFFSET_ASSERT(fldCollisObject, posY, 260);
+OFFSET_ASSERT(fldCollisObject, posZ, 264);
+OFFSET_ASSERT(fldCollisObject, unk10c, 268);
+OFFSET_ASSERT(fldCollisObject, dirX, 272);
+OFFSET_ASSERT(fldCollisObject, dirY, 276);
+OFFSET_ASSERT(fldCollisObject, dirZ, 280);
+
+/// Size 0x28.
+typedef struct fldCollisOutPos_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 posY; ///< 0x4
+    u8 unk8[24]; ///< 0x8
+    f32 limitY; ///< 0x20
+    f32 tolerance; ///< 0x24
+} fldCollisOutPos;
+SIZE_ASSERT(fldCollisOutPos, 40);
+OFFSET_ASSERT(fldCollisOutPos, unk0, 0);
+OFFSET_ASSERT(fldCollisOutPos, posY, 4);
+OFFSET_ASSERT(fldCollisOutPos, unk8, 8);
+OFFSET_ASSERT(fldCollisOutPos, limitY, 32);
+OFFSET_ASSERT(fldCollisOutPos, tolerance, 36);
+
+/// Size 0x8.
+typedef struct fldCollisPoint_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+} fldCollisPoint;
+SIZE_ASSERT(fldCollisPoint, 8);
+OFFSET_ASSERT(fldCollisPoint, x, 0);
+OFFSET_ASSERT(fldCollisPoint, y, 4);
+
+/// Size 0xC.
+typedef struct fldCollisPos_tag
+{
+    f32 x; ///< 0x0
+    s32 y; ///< 0x4
+    s32 z; ///< 0x8
+} fldCollisPos;
+SIZE_ASSERT(fldCollisPos, 12);
+OFFSET_ASSERT(fldCollisPos, x, 0);
+OFFSET_ASSERT(fldCollisPos, y, 4);
+OFFSET_ASSERT(fldCollisPos, z, 8);
+
+/// Size 0x10.
+typedef struct fldCollisRequest_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pCellList; ///< 0x8
+} fldCollisRequest;
+SIZE_ASSERT(fldCollisRequest, 16);
+OFFSET_ASSERT(fldCollisRequest, unk0, 0);
+OFFSET_ASSERT(fldCollisRequest, pCellList, 8);
+
+/// Size 0x14.
+typedef struct fldCollisResult_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 dist; ///< 0x10
+} fldCollisResult;
+SIZE_ASSERT(fldCollisResult, 20);
+OFFSET_ASSERT(fldCollisResult, x, 0);
+OFFSET_ASSERT(fldCollisResult, y, 4);
+OFFSET_ASSERT(fldCollisResult, z, 8);
+OFFSET_ASSERT(fldCollisResult, unkc, 12);
+OFFSET_ASSERT(fldCollisResult, dist, 16);
+
+/// Size 0xC.
+typedef struct fldCollisSrc_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} fldCollisSrc;
+SIZE_ASSERT(fldCollisSrc, 12);
+OFFSET_ASSERT(fldCollisSrc, x, 0);
+OFFSET_ASSERT(fldCollisSrc, y, 4);
+OFFSET_ASSERT(fldCollisSrc, z, 8);
+
+/// Size 0x40.
+typedef struct fldCollisTransform_tag
+{
+    f32 colAz; ///< 0x0
+    f32 colAx; ///< 0x4
+    f32 colAy; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 colBx; ///< 0x10
+    f32 colBy; ///< 0x14
+    f32 colBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 colCx; ///< 0x20
+    f32 colCy; ///< 0x24
+    f32 colCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 transX; ///< 0x30
+    f32 transY; ///< 0x34
+    f32 transZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} fldCollisTransform;
+SIZE_ASSERT(fldCollisTransform, 64);
+OFFSET_ASSERT(fldCollisTransform, colAz, 0);
+OFFSET_ASSERT(fldCollisTransform, colAx, 4);
+OFFSET_ASSERT(fldCollisTransform, colAy, 8);
+OFFSET_ASSERT(fldCollisTransform, unkc, 12);
+OFFSET_ASSERT(fldCollisTransform, colBx, 16);
+OFFSET_ASSERT(fldCollisTransform, colBy, 20);
+OFFSET_ASSERT(fldCollisTransform, colBz, 24);
+OFFSET_ASSERT(fldCollisTransform, unk1c, 28);
+OFFSET_ASSERT(fldCollisTransform, colCx, 32);
+OFFSET_ASSERT(fldCollisTransform, colCy, 36);
+OFFSET_ASSERT(fldCollisTransform, colCz, 40);
+OFFSET_ASSERT(fldCollisTransform, unk2c, 44);
+OFFSET_ASSERT(fldCollisTransform, transX, 48);
+OFFSET_ASSERT(fldCollisTransform, transY, 52);
+OFFSET_ASSERT(fldCollisTransform, transZ, 56);
+OFFSET_ASSERT(fldCollisTransform, unk3c, 60);
+
+/// Size 0x10.
+typedef struct fldCollisVec4_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldCollisVec4;
+SIZE_ASSERT(fldCollisVec4, 16);
+OFFSET_ASSERT(fldCollisVec4, posX, 0);
+OFFSET_ASSERT(fldCollisVec4, posY, 4);
+OFFSET_ASSERT(fldCollisVec4, posZ, 8);
+OFFSET_ASSERT(fldCollisVec4, unkc, 12);
+
+/// Size 0x8.
+typedef struct fldCollisVertex_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+} fldCollisVertex;
+SIZE_ASSERT(fldCollisVertex, 8);
+OFFSET_ASSERT(fldCollisVertex, posX, 0);
+OFFSET_ASSERT(fldCollisVertex, posY, 4);
+
+/// Size 0x28.
+typedef struct fldCrowdUnitCollisSphere_tag
+{
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
+    u8 unkc[20]; ///< 0xC
+    f32 radius; ///< 0x20
+    f32 height; ///< 0x24
+} fldCrowdUnitCollisSphere;
+SIZE_ASSERT(fldCrowdUnitCollisSphere, 40);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, posX, 0);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, posY, 4);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, posZ, 8);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, unkc, 12);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, radius, 32);
+OFFSET_ASSERT(fldCrowdUnitCollisSphere, height, 36);
+
+/// Size 0x40.
+typedef struct fldEmyMiscCollis_tag
+{
+    s32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 normX; ///< 0x10
+    f32 normY; ///< 0x14
+    f32 normZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 axisX; ///< 0x20
+    f32 axisY; ///< 0x24
+    f32 axisZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 length; ///< 0x30
+    f32 angle; ///< 0x34
+    u8 unk38[8]; ///< 0x38
+} fldEmyMiscCollis;
+SIZE_ASSERT(fldEmyMiscCollis, 64);
+OFFSET_ASSERT(fldEmyMiscCollis, posX, 0);
+OFFSET_ASSERT(fldEmyMiscCollis, posY, 4);
+OFFSET_ASSERT(fldEmyMiscCollis, posZ, 8);
+OFFSET_ASSERT(fldEmyMiscCollis, unkc, 12);
+OFFSET_ASSERT(fldEmyMiscCollis, normX, 16);
+OFFSET_ASSERT(fldEmyMiscCollis, normY, 20);
+OFFSET_ASSERT(fldEmyMiscCollis, normZ, 24);
+OFFSET_ASSERT(fldEmyMiscCollis, unk1c, 28);
+OFFSET_ASSERT(fldEmyMiscCollis, axisX, 32);
+OFFSET_ASSERT(fldEmyMiscCollis, axisY, 36);
+OFFSET_ASSERT(fldEmyMiscCollis, axisZ, 40);
+OFFSET_ASSERT(fldEmyMiscCollis, unk2c, 44);
+OFFSET_ASSERT(fldEmyMiscCollis, length, 48);
+OFFSET_ASSERT(fldEmyMiscCollis, angle, 52);
+OFFSET_ASSERT(fldEmyMiscCollis, unk38, 56);
+
+/// Size 0x20.
+typedef struct fldLocalFtdHeader_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 rootOffset; ///< 0x10
+    s32 dataOffset; ///< 0x14
+    s32 dataNum; ///< 0x18
+    s32 tableOffset; ///< 0x1C
+} fldLocalFtdHeader;
+SIZE_ASSERT(fldLocalFtdHeader, 32);
+OFFSET_ASSERT(fldLocalFtdHeader, unk0, 0);
+OFFSET_ASSERT(fldLocalFtdHeader, rootOffset, 16);
+OFFSET_ASSERT(fldLocalFtdHeader, dataOffset, 20);
+OFFSET_ASSERT(fldLocalFtdHeader, dataNum, 24);
+OFFSET_ASSERT(fldLocalFtdHeader, tableOffset, 28);
+
+/// Size 0x10.
+typedef struct fldLocalListLeft_tag
+{
+    s32 count; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pItems; ///< 0x8
+} fldLocalListLeft;
+SIZE_ASSERT(fldLocalListLeft, 16);
+OFFSET_ASSERT(fldLocalListLeft, count, 0);
+OFFSET_ASSERT(fldLocalListLeft, unk4, 4);
+OFFSET_ASSERT(fldLocalListLeft, pItems, 8);
+
+/// Size 0x10.
+typedef struct fldLocalListRight_tag
+{
+    s32 count; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pItems; ///< 0x8
+} fldLocalListRight;
+SIZE_ASSERT(fldLocalListRight, 16);
+OFFSET_ASSERT(fldLocalListRight, count, 0);
+OFFSET_ASSERT(fldLocalListRight, unk4, 4);
+OFFSET_ASSERT(fldLocalListRight, pItems, 8);
+
+/// Size 0x18.
+typedef struct gfdBoundingBox_tag
+{
+    f32 max[3]; ///< 0x0
+    f32 min[3]; ///< 0xC
+} gfdBoundingBox;
+SIZE_ASSERT(gfdBoundingBox, 24);
+OFFSET_ASSERT(gfdBoundingBox, max, 0);
+OFFSET_ASSERT(gfdBoundingBox, min, 12);
+
+/// Size 0x8.
+typedef struct gfdCommonVec2_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+} gfdCommonVec2;
+SIZE_ASSERT(gfdCommonVec2, 8);
+OFFSET_ASSERT(gfdCommonVec2, x, 0);
+OFFSET_ASSERT(gfdCommonVec2, y, 4);
+
+/// Size 0x10.
+typedef struct resrcCollisPointVec_tag
+{
+    u8 x[4]; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} resrcCollisPointVec;
+SIZE_ASSERT(resrcCollisPointVec, 16);
+OFFSET_ASSERT(resrcCollisPointVec, x, 0);
+OFFSET_ASSERT(resrcCollisPointVec, y, 4);
+OFFSET_ASSERT(resrcCollisPointVec, z, 8);
+OFFSET_ASSERT(resrcCollisPointVec, unkc, 12);
+
+/// Size 0x10.
+typedef struct resrcObjList_tag
+{
+    u8 pItems[8]; ///< 0x0
+    s64 count; ///< 0x8
+} resrcObjList;
+SIZE_ASSERT(resrcObjList, 16);
+OFFSET_ASSERT(resrcObjList, pItems, 0);
+OFFSET_ASSERT(resrcObjList, count, 8);
+
+/// Size 0x78.
+typedef struct fldCPosLoop_tag
+{
+    void *pResBuf[9]; ///< 0x0
+    s32 cposCount[9]; ///< 0x48
+    s32 count; ///< 0x6C
+    s16 resIdx; ///< 0x70
+    s16 orderIdx; ///< 0x72
+    s32 cposIdx; ///< 0x74
+} fldCPosLoop_t;
+SIZE_ASSERT(fldCPosLoop_t, 120);
+OFFSET_ASSERT(fldCPosLoop_t, pResBuf, 0);
+OFFSET_ASSERT(fldCPosLoop_t, cposCount, 72);
+OFFSET_ASSERT(fldCPosLoop_t, count, 108);
+OFFSET_ASSERT(fldCPosLoop_t, resIdx, 112);
+OFFSET_ASSERT(fldCPosLoop_t, orderIdx, 114);
+OFFSET_ASSERT(fldCPosLoop_t, cposIdx, 116);
+
+/// Size 0x2A8.
+typedef struct fldMainWorkObjMask_tag
+{
+    u8 unk0[672]; ///< 0x0
+    s64 pScene; ///< 0x2A0
+} fldMainWorkObjMask;
+SIZE_ASSERT(fldMainWorkObjMask, 680);
+OFFSET_ASSERT(fldMainWorkObjMask, unk0, 0);
+OFFSET_ASSERT(fldMainWorkObjMask, pScene, 672);
+
+/// Size 0x100.
+typedef struct fldNearEnemyHolder_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pPakFile; ///< 0xF8
+} fldNearEnemyHolder;
+SIZE_ASSERT(fldNearEnemyHolder, 256);
+OFFSET_ASSERT(fldNearEnemyHolder, unk0, 0);
+OFFSET_ASSERT(fldNearEnemyHolder, pPakFile, 248);
+
+/// Size 0x5E2.
+typedef struct fldPCActionState_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 isIdle; ///< 0x5E0
+} fldPCActionState;
+SIZE_ASSERT(fldPCActionState, 1506);
+OFFSET_ASSERT(fldPCActionState, unk0, 0);
+OFFSET_ASSERT(fldPCActionState, isIdle, 1504);
+
+/// Size 0x2E80.
+typedef struct fldPCActionWork_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 actKind; ///< 0x2C50
+    u8 unk2c52[550]; ///< 0x2C52
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[7]; ///< 0x2E79
+} fldPCActionWork;
+SIZE_ASSERT(fldPCActionWork, 11904);
+OFFSET_ASSERT(fldPCActionWork, unk0, 0);
+OFFSET_ASSERT(fldPCActionWork, actKind, 11344);
+OFFSET_ASSERT(fldPCActionWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCActionWork, flags, 11896);
+OFFSET_ASSERT(fldPCActionWork, unk2e79, 11897);
+
+/// Size 0x2C58.
+typedef struct fldPCAlertWork_tag
+{
+    u8 unk0[11348]; ///< 0x0
+    s32 flags; ///< 0x2C54
+} fldPCAlertWork;
+SIZE_ASSERT(fldPCAlertWork, 11352);
+OFFSET_ASSERT(fldPCAlertWork, unk0, 0);
+OFFSET_ASSERT(fldPCAlertWork, flags, 11348);
+
+/// Size 0xA02.
+typedef struct fldPCAttackFlags_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[1055]; ///< 0x5E2
+    u8 flags; ///< 0xA01
+} fldPCAttackFlags;
+SIZE_ASSERT(fldPCAttackFlags, 2562);
+OFFSET_ASSERT(fldPCAttackFlags, unk0, 0);
+OFFSET_ASSERT(fldPCAttackFlags, state, 1504);
+OFFSET_ASSERT(fldPCAttackFlags, unk5e2, 1506);
+OFFSET_ASSERT(fldPCAttackFlags, flags, 2561);
+
+/// Size 0x31F8.
+typedef struct fldPCCWork_tag
+{
+    u8 unk0[672]; ///< 0x0
+    s64 pSubWork; ///< 0x2A0
+    u8 unk2a8[904]; ///< 0x2A8
+    s64 pTarget; ///< 0x630
+    u8 unk638[9752]; ///< 0x638
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[184]; ///< 0x2C58
+    f32 dirX; ///< 0x2D10
+    f32 dirY; ///< 0x2D14
+    f32 dirZ; ///< 0x2D18
+    u8 unk2d1c[112]; ///< 0x2D1C
+    s32 coneCos; ///< 0x2D8C
+    u8 unk2d90[96]; ///< 0x2D90
+    s32 moveState; ///< 0x2DF0
+    u8 unk2df4[1020]; ///< 0x2DF4
+    s32 posId; ///< 0x31F0
+    u8 pad_31f4[4]; ///< 0x31F4
+} fldPCCWork;
+SIZE_ASSERT(fldPCCWork, 12792);
+OFFSET_ASSERT(fldPCCWork, unk0, 0);
+OFFSET_ASSERT(fldPCCWork, pSubWork, 672);
+OFFSET_ASSERT(fldPCCWork, unk2a8, 680);
+OFFSET_ASSERT(fldPCCWork, pTarget, 1584);
+OFFSET_ASSERT(fldPCCWork, unk638, 1592);
+OFFSET_ASSERT(fldPCCWork, state, 11344);
+OFFSET_ASSERT(fldPCCWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCCWork, flags, 11348);
+OFFSET_ASSERT(fldPCCWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPCCWork, dirX, 11536);
+OFFSET_ASSERT(fldPCCWork, dirY, 11540);
+OFFSET_ASSERT(fldPCCWork, dirZ, 11544);
+OFFSET_ASSERT(fldPCCWork, unk2d1c, 11548);
+OFFSET_ASSERT(fldPCCWork, coneCos, 11660);
+OFFSET_ASSERT(fldPCCWork, unk2d90, 11664);
+OFFSET_ASSERT(fldPCCWork, moveState, 11760);
+OFFSET_ASSERT(fldPCCWork, unk2df4, 11764);
+OFFSET_ASSERT(fldPCCWork, posId, 12784);
+
+/// Size 0x3148.
+typedef struct fldPCCamera_tag
+{
+    u8 unk0[256]; ///< 0x0
+    s64 pCamera; ///< 0x100
+    u8 unk108[11084]; ///< 0x108
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[1176]; ///< 0x2C58
+    s32 prevPosX; ///< 0x30F0
+    s32 prevPosY; ///< 0x30F4
+    s32 prevPosZ; ///< 0x30F8
+    u8 unk30fc[4]; ///< 0x30FC
+    s32 posX; ///< 0x3100
+    s32 posY; ///< 0x3104
+    s32 posZ; ///< 0x3108
+    u8 unk310c[4]; ///< 0x310C
+    f32 dirX; ///< 0x3110
+    f32 dirY; ///< 0x3114
+    f32 dirZ; ///< 0x3118
+    u8 unk311c[4]; ///< 0x311C
+    s32 offsetX; ///< 0x3120
+    s32 offsetY; ///< 0x3124
+    s32 offsetZ; ///< 0x3128
+    u8 unk312c[4]; ///< 0x312C
+    s16 isActive; ///< 0x3130
+    u8 unk3132[6]; ///< 0x3132
+    s64 taskUid; ///< 0x3138
+    s64 pTask; ///< 0x3140
+} fldPCCamera;
+SIZE_ASSERT(fldPCCamera, 12616);
+OFFSET_ASSERT(fldPCCamera, unk0, 0);
+OFFSET_ASSERT(fldPCCamera, pCamera, 256);
+OFFSET_ASSERT(fldPCCamera, unk108, 264);
+OFFSET_ASSERT(fldPCCamera, flags, 11348);
+OFFSET_ASSERT(fldPCCamera, unk2c58, 11352);
+OFFSET_ASSERT(fldPCCamera, prevPosX, 12528);
+OFFSET_ASSERT(fldPCCamera, prevPosY, 12532);
+OFFSET_ASSERT(fldPCCamera, prevPosZ, 12536);
+OFFSET_ASSERT(fldPCCamera, unk30fc, 12540);
+OFFSET_ASSERT(fldPCCamera, posX, 12544);
+OFFSET_ASSERT(fldPCCamera, posY, 12548);
+OFFSET_ASSERT(fldPCCamera, posZ, 12552);
+OFFSET_ASSERT(fldPCCamera, unk310c, 12556);
+OFFSET_ASSERT(fldPCCamera, dirX, 12560);
+OFFSET_ASSERT(fldPCCamera, dirY, 12564);
+OFFSET_ASSERT(fldPCCamera, dirZ, 12568);
+OFFSET_ASSERT(fldPCCamera, unk311c, 12572);
+OFFSET_ASSERT(fldPCCamera, offsetX, 12576);
+OFFSET_ASSERT(fldPCCamera, offsetY, 12580);
+OFFSET_ASSERT(fldPCCamera, offsetZ, 12584);
+OFFSET_ASSERT(fldPCCamera, unk312c, 12588);
+OFFSET_ASSERT(fldPCCamera, isActive, 12592);
+OFFSET_ASSERT(fldPCCamera, unk3132, 12594);
+OFFSET_ASSERT(fldPCCamera, taskUid, 12600);
+OFFSET_ASSERT(fldPCCamera, pTask, 12608);
+
+/// Size 0x2CB8.
+typedef struct fldPCCoverCWork_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[3]; ///< 0x2C52
+    s8 flags; ///< 0x2C55
+    u8 unk2c56[90]; ///< 0x2C56
+    s32 cposFlags; ///< 0x2CB0
+    s32 coverFlags; ///< 0x2CB4
+} fldPCCoverCWork;
+SIZE_ASSERT(fldPCCoverCWork, 11448);
+OFFSET_ASSERT(fldPCCoverCWork, unk0, 0);
+OFFSET_ASSERT(fldPCCoverCWork, state, 11344);
+OFFSET_ASSERT(fldPCCoverCWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCCoverCWork, flags, 11349);
+OFFSET_ASSERT(fldPCCoverCWork, unk2c56, 11350);
+OFFSET_ASSERT(fldPCCoverCWork, cposFlags, 11440);
+OFFSET_ASSERT(fldPCCoverCWork, coverFlags, 11444);
+
+/// Size 0xB63.
+typedef struct fldPCCoverCtrl_tag
+{
+    u8 unk0[2914]; ///< 0x0
+    u8 flags; ///< 0xB62
+} fldPCCoverCtrl;
+SIZE_ASSERT(fldPCCoverCtrl, 2915);
+OFFSET_ASSERT(fldPCCoverCtrl, unk0, 0);
+OFFSET_ASSERT(fldPCCoverCtrl, flags, 2914);
+
+/// Size 0xB63.
+typedef struct fldPCCoverFlags_tag
+{
+    u8 unk0[2914]; ///< 0x0
+    u8 flags; ///< 0xB62
+} fldPCCoverFlags;
+SIZE_ASSERT(fldPCCoverFlags, 2915);
+OFFSET_ASSERT(fldPCCoverFlags, unk0, 0);
+OFFSET_ASSERT(fldPCCoverFlags, flags, 2914);
+
+/// Size 0x34C0.
+typedef struct fldPCCoverSearchWork_tag
+{
+    u8 unk0[1584]; ///< 0x0
+    s64 pPanel; ///< 0x630
+    u8 unk638[9752]; ///< 0x638
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[1432]; ///< 0x2C58
+    s32 cposId; ///< 0x31F0
+    u8 unk31f4[704]; ///< 0x31F4
+    f32 distX; ///< 0x34B4
+    f32 distY; ///< 0x34B8
+    u8 pad_34bc[4]; ///< 0x34BC
+} fldPCCoverSearchWork;
+SIZE_ASSERT(fldPCCoverSearchWork, 13504);
+OFFSET_ASSERT(fldPCCoverSearchWork, unk0, 0);
+OFFSET_ASSERT(fldPCCoverSearchWork, pPanel, 1584);
+OFFSET_ASSERT(fldPCCoverSearchWork, unk638, 1592);
+OFFSET_ASSERT(fldPCCoverSearchWork, state, 11344);
+OFFSET_ASSERT(fldPCCoverSearchWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCCoverSearchWork, flags, 11348);
+OFFSET_ASSERT(fldPCCoverSearchWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPCCoverSearchWork, cposId, 12784);
+OFFSET_ASSERT(fldPCCoverSearchWork, unk31f4, 12788);
+OFFSET_ASSERT(fldPCCoverSearchWork, distX, 13492);
+OFFSET_ASSERT(fldPCCoverSearchWork, distY, 13496);
+
+/// Size 0x31F4.
+typedef struct fldPCCoverState_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[3]; ///< 0x2C52
+    s8 flags; ///< 0x2C55
+    u8 unk2c56[1434]; ///< 0x2C56
+    s32 cposId; ///< 0x31F0
+} fldPCCoverState;
+SIZE_ASSERT(fldPCCoverState, 12788);
+OFFSET_ASSERT(fldPCCoverState, unk0, 0);
+OFFSET_ASSERT(fldPCCoverState, state, 11344);
+OFFSET_ASSERT(fldPCCoverState, unk2c52, 11346);
+OFFSET_ASSERT(fldPCCoverState, flags, 11349);
+OFFSET_ASSERT(fldPCCoverState, unk2c56, 11350);
+OFFSET_ASSERT(fldPCCoverState, cposId, 12784);
+
+/// Size 0xB84.
+typedef struct fldPCCposTarget_tag
+{
+    u8 unk0[2944]; ///< 0x0
+    s32 cposTarget; ///< 0xB80
+} fldPCCposTarget;
+SIZE_ASSERT(fldPCCposTarget, 2948);
+OFFSET_ASSERT(fldPCCposTarget, unk0, 0);
+OFFSET_ASSERT(fldPCCposTarget, cposTarget, 2944);
+
+/// Size 0x2CB8.
+typedef struct fldPCCposWork_tag
+{
+    u8 unk0[5724]; ///< 0x0
+    s16 unk165c; ///< 0x165C
+    u8 unk165e[5698]; ///< 0x165E
+    gfdTask *pTask; ///< 0x2CA0
+    s64 taskUid; ///< 0x2CA8
+    u8 unk2cb0[4]; ///< 0x2CB0
+    u8 flags; ///< 0x2CB4
+    u8 unk2cb5[3]; ///< 0x2CB5
+} fldPCCposWork;
+SIZE_ASSERT(fldPCCposWork, 11448);
+OFFSET_ASSERT(fldPCCposWork, unk0, 0);
+OFFSET_ASSERT(fldPCCposWork, unk165c, 5724);
+OFFSET_ASSERT(fldPCCposWork, unk165e, 5726);
+OFFSET_ASSERT(fldPCCposWork, pTask, 11424);
+OFFSET_ASSERT(fldPCCposWork, taskUid, 11432);
+OFFSET_ASSERT(fldPCCposWork, unk2cb0, 11440);
+OFFSET_ASSERT(fldPCCposWork, flags, 11444);
+OFFSET_ASSERT(fldPCCposWork, unk2cb5, 11445);
+
+/// Size 0x5E8.
+typedef struct fldPCCtrlFlags_tag
+{
+    u8 unk0[1508]; ///< 0x0
+    s32 flags; ///< 0x5E4
+} fldPCCtrlFlags;
+SIZE_ASSERT(fldPCCtrlFlags, 1512);
+OFFSET_ASSERT(fldPCCtrlFlags, unk0, 0);
+OFFSET_ASSERT(fldPCCtrlFlags, flags, 1508);
+
+/// Size 0x3520.
+typedef struct fldPCDropWork_tag
+{
+    u8 unk0[144]; ///< 0x0
+    s64 uid; ///< 0x90
+    u8 unk98[96]; ///< 0x98
+    fldPCTaskDropRef *pDropRef; ///< 0xF8
+    s64 pCamera; ///< 0x100
+    u8 unk108[120]; ///< 0x108
+    s64 pDashFilter; ///< 0x180
+    u8 unk188[96]; ///< 0x188
+    s32 state; ///< 0x1E8
+    u8 unk1ec[772]; ///< 0x1EC
+    s64 pResrc; ///< 0x4F0
+    u8 unk4f8[160]; ///< 0x4F8
+    s64 eplSrcA; ///< 0x598
+    s64 eplSrcB; ///< 0x5A0
+    u8 unk5a8[80]; ///< 0x5A8
+    s64 eplSrcC; ///< 0x5F8
+    u8 unk600[48]; ///< 0x600
+    s64 pPanel; ///< 0x630
+    u8 unk638[176]; ///< 0x638
+    s64 pTask; ///< 0x6E8
+    u8 unk6f0[8064]; ///< 0x6F0
+    s64 unit; ///< 0x2670
+    u8 unk2678[1500]; ///< 0x2678
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[808]; ///< 0x2C58
+    s64 pEpl; ///< 0x2F80
+    s64 pEplFade; ///< 0x2F88
+    s64 pEffHandle; ///< 0x2F90
+    s64 pEplOffset; ///< 0x2F98
+    s64 pRunTask; ///< 0x2FA0
+    s64 runUid; ///< 0x2FA8
+    s64 reqUid; ///< 0x2FB0
+    u8 unk2fb8[8]; ///< 0x2FB8
+    f32 scaleX; ///< 0x2FC0
+    f32 scaleY; ///< 0x2FC4
+    f32 scaleZ; ///< 0x2FC8
+    u8 unk2fcc[4]; ///< 0x2FCC
+    f32 forcePosX; ///< 0x2FD0
+    f32 forcePosY; ///< 0x2FD4
+    f32 forcePosZ; ///< 0x2FD8
+    u8 unk2fdc[8]; ///< 0x2FDC
+    f32 pitchRad; ///< 0x2FE4
+    s32 pitch; ///< 0x2FE8
+    u8 unk2fec[8]; ///< 0x2FEC
+    f32 yawRad; ///< 0x2FF4
+    s32 yaw; ///< 0x2FF8
+    u8 unk2ffc[4]; ///< 0x2FFC
+    s32 srcX; ///< 0x3000
+    s32 srcY; ///< 0x3004
+    s32 srcZ; ///< 0x3008
+    u8 unk300c[4]; ///< 0x300C
+    s32 anchorX; ///< 0x3010
+    s32 anchorY; ///< 0x3014
+    s32 anchorZ; ///< 0x3018
+    u8 unk301c[4]; ///< 0x301C
+    f32 curX; ///< 0x3020
+    f32 curY; ///< 0x3024
+    f32 curZ; ///< 0x3028
+    u8 unk302c[4]; ///< 0x302C
+    f32 effX; ///< 0x3030
+    f32 effY; ///< 0x3034
+    f32 effZ; ///< 0x3038
+    u8 unk303c[4]; ///< 0x303C
+    f32 dirX; ///< 0x3040
+    f32 dirY; ///< 0x3044
+    f32 dirZ; ///< 0x3048
+    u8 unk304c[4]; ///< 0x304C
+    f32 savedX; ///< 0x3050
+    f32 savedY; ///< 0x3054
+    f32 savedZ; ///< 0x3058
+    s32 savedW; ///< 0x305C
+    f32 rotX; ///< 0x3060
+    f32 rotY; ///< 0x3064
+    f32 rotZ; ///< 0x3068
+    f32 rotW; ///< 0x306C
+    u8 unk3070[1]; ///< 0x3070
+    s8 dropFlags; ///< 0x3071
+    s16 subState; ///< 0x3072
+    s16 animIdx; ///< 0x3074
+    u8 unk3076[2]; ///< 0x3076
+    s64 pNode; ///< 0x3078
+    u8 unk3080[16]; ///< 0x3080
+    s64 pNodeAlt; ///< 0x3090
+    u8 unk3098[8]; ///< 0x3098
+    f32 timer; ///< 0x30A0
+    f32 phase; ///< 0x30A4
+    f32 duration; ///< 0x30A8
+    f32 ratio; ///< 0x30AC
+    f32 blend; ///< 0x30B0
+    f32 blendAlt; ///< 0x30B4
+    f32 angle; ///< 0x30B8
+    s32 angleBits; ///< 0x30BC
+    f32 lerpStart; ///< 0x30C0
+    f32 lerpEnd; ///< 0x30C4
+    s32 velocity; ///< 0x30C8
+    s32 stiffness; ///< 0x30CC
+    f32 damping; ///< 0x30D0
+    f32 swing; ///< 0x30D4
+    f32 swingLimit; ///< 0x30D8
+    f32 swingTarget; ///< 0x30DC
+    f32 curHeight; ///< 0x30E0
+    f32 switchTime; ///< 0x30E4
+    f32 stopHeight; ///< 0x30E8
+    u8 unk30ec[308]; ///< 0x30EC
+    s64 pRingBuf; ///< 0x3220
+    u8 unk3228[58]; ///< 0x3228
+    s16 retryNum; ///< 0x3262
+    u8 unk3264[684]; ///< 0x3264
+    s32 pcPoint; ///< 0x3510
+    s32 pcPointId; ///< 0x3514
+    s32 pcPointRank; ///< 0x3518
+    u8 pad_351c[4]; ///< 0x351C
+} fldPCDropWork;
+SIZE_ASSERT(fldPCDropWork, 13600);
+OFFSET_ASSERT(fldPCDropWork, unk0, 0);
+OFFSET_ASSERT(fldPCDropWork, uid, 144);
+OFFSET_ASSERT(fldPCDropWork, unk98, 152);
+OFFSET_ASSERT(fldPCDropWork, pDropRef, 248);
+OFFSET_ASSERT(fldPCDropWork, pCamera, 256);
+OFFSET_ASSERT(fldPCDropWork, unk108, 264);
+OFFSET_ASSERT(fldPCDropWork, pDashFilter, 384);
+OFFSET_ASSERT(fldPCDropWork, unk188, 392);
+OFFSET_ASSERT(fldPCDropWork, state, 488);
+OFFSET_ASSERT(fldPCDropWork, unk1ec, 492);
+OFFSET_ASSERT(fldPCDropWork, pResrc, 1264);
+OFFSET_ASSERT(fldPCDropWork, unk4f8, 1272);
+OFFSET_ASSERT(fldPCDropWork, eplSrcA, 1432);
+OFFSET_ASSERT(fldPCDropWork, eplSrcB, 1440);
+OFFSET_ASSERT(fldPCDropWork, unk5a8, 1448);
+OFFSET_ASSERT(fldPCDropWork, eplSrcC, 1528);
+OFFSET_ASSERT(fldPCDropWork, unk600, 1536);
+OFFSET_ASSERT(fldPCDropWork, pPanel, 1584);
+OFFSET_ASSERT(fldPCDropWork, unk638, 1592);
+OFFSET_ASSERT(fldPCDropWork, pTask, 1768);
+OFFSET_ASSERT(fldPCDropWork, unk6f0, 1776);
+OFFSET_ASSERT(fldPCDropWork, unit, 9840);
+OFFSET_ASSERT(fldPCDropWork, unk2678, 9848);
+OFFSET_ASSERT(fldPCDropWork, flags, 11348);
+OFFSET_ASSERT(fldPCDropWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPCDropWork, pEpl, 12160);
+OFFSET_ASSERT(fldPCDropWork, pEplFade, 12168);
+OFFSET_ASSERT(fldPCDropWork, pEffHandle, 12176);
+OFFSET_ASSERT(fldPCDropWork, pEplOffset, 12184);
+OFFSET_ASSERT(fldPCDropWork, pRunTask, 12192);
+OFFSET_ASSERT(fldPCDropWork, runUid, 12200);
+OFFSET_ASSERT(fldPCDropWork, reqUid, 12208);
+OFFSET_ASSERT(fldPCDropWork, unk2fb8, 12216);
+OFFSET_ASSERT(fldPCDropWork, scaleX, 12224);
+OFFSET_ASSERT(fldPCDropWork, scaleY, 12228);
+OFFSET_ASSERT(fldPCDropWork, scaleZ, 12232);
+OFFSET_ASSERT(fldPCDropWork, unk2fcc, 12236);
+OFFSET_ASSERT(fldPCDropWork, forcePosX, 12240);
+OFFSET_ASSERT(fldPCDropWork, forcePosY, 12244);
+OFFSET_ASSERT(fldPCDropWork, forcePosZ, 12248);
+OFFSET_ASSERT(fldPCDropWork, unk2fdc, 12252);
+OFFSET_ASSERT(fldPCDropWork, pitchRad, 12260);
+OFFSET_ASSERT(fldPCDropWork, pitch, 12264);
+OFFSET_ASSERT(fldPCDropWork, unk2fec, 12268);
+OFFSET_ASSERT(fldPCDropWork, yawRad, 12276);
+OFFSET_ASSERT(fldPCDropWork, yaw, 12280);
+OFFSET_ASSERT(fldPCDropWork, unk2ffc, 12284);
+OFFSET_ASSERT(fldPCDropWork, srcX, 12288);
+OFFSET_ASSERT(fldPCDropWork, srcY, 12292);
+OFFSET_ASSERT(fldPCDropWork, srcZ, 12296);
+OFFSET_ASSERT(fldPCDropWork, unk300c, 12300);
+OFFSET_ASSERT(fldPCDropWork, anchorX, 12304);
+OFFSET_ASSERT(fldPCDropWork, anchorY, 12308);
+OFFSET_ASSERT(fldPCDropWork, anchorZ, 12312);
+OFFSET_ASSERT(fldPCDropWork, unk301c, 12316);
+OFFSET_ASSERT(fldPCDropWork, curX, 12320);
+OFFSET_ASSERT(fldPCDropWork, curY, 12324);
+OFFSET_ASSERT(fldPCDropWork, curZ, 12328);
+OFFSET_ASSERT(fldPCDropWork, unk302c, 12332);
+OFFSET_ASSERT(fldPCDropWork, effX, 12336);
+OFFSET_ASSERT(fldPCDropWork, effY, 12340);
+OFFSET_ASSERT(fldPCDropWork, effZ, 12344);
+OFFSET_ASSERT(fldPCDropWork, unk303c, 12348);
+OFFSET_ASSERT(fldPCDropWork, dirX, 12352);
+OFFSET_ASSERT(fldPCDropWork, dirY, 12356);
+OFFSET_ASSERT(fldPCDropWork, dirZ, 12360);
+OFFSET_ASSERT(fldPCDropWork, unk304c, 12364);
+OFFSET_ASSERT(fldPCDropWork, savedX, 12368);
+OFFSET_ASSERT(fldPCDropWork, savedY, 12372);
+OFFSET_ASSERT(fldPCDropWork, savedZ, 12376);
+OFFSET_ASSERT(fldPCDropWork, savedW, 12380);
+OFFSET_ASSERT(fldPCDropWork, rotX, 12384);
+OFFSET_ASSERT(fldPCDropWork, rotY, 12388);
+OFFSET_ASSERT(fldPCDropWork, rotZ, 12392);
+OFFSET_ASSERT(fldPCDropWork, rotW, 12396);
+OFFSET_ASSERT(fldPCDropWork, unk3070, 12400);
+OFFSET_ASSERT(fldPCDropWork, dropFlags, 12401);
+OFFSET_ASSERT(fldPCDropWork, subState, 12402);
+OFFSET_ASSERT(fldPCDropWork, animIdx, 12404);
+OFFSET_ASSERT(fldPCDropWork, unk3076, 12406);
+OFFSET_ASSERT(fldPCDropWork, pNode, 12408);
+OFFSET_ASSERT(fldPCDropWork, unk3080, 12416);
+OFFSET_ASSERT(fldPCDropWork, pNodeAlt, 12432);
+OFFSET_ASSERT(fldPCDropWork, unk3098, 12440);
+OFFSET_ASSERT(fldPCDropWork, timer, 12448);
+OFFSET_ASSERT(fldPCDropWork, phase, 12452);
+OFFSET_ASSERT(fldPCDropWork, duration, 12456);
+OFFSET_ASSERT(fldPCDropWork, ratio, 12460);
+OFFSET_ASSERT(fldPCDropWork, blend, 12464);
+OFFSET_ASSERT(fldPCDropWork, blendAlt, 12468);
+OFFSET_ASSERT(fldPCDropWork, angle, 12472);
+OFFSET_ASSERT(fldPCDropWork, angleBits, 12476);
+OFFSET_ASSERT(fldPCDropWork, lerpStart, 12480);
+OFFSET_ASSERT(fldPCDropWork, lerpEnd, 12484);
+OFFSET_ASSERT(fldPCDropWork, velocity, 12488);
+OFFSET_ASSERT(fldPCDropWork, stiffness, 12492);
+OFFSET_ASSERT(fldPCDropWork, damping, 12496);
+OFFSET_ASSERT(fldPCDropWork, swing, 12500);
+OFFSET_ASSERT(fldPCDropWork, swingLimit, 12504);
+OFFSET_ASSERT(fldPCDropWork, swingTarget, 12508);
+OFFSET_ASSERT(fldPCDropWork, curHeight, 12512);
+OFFSET_ASSERT(fldPCDropWork, switchTime, 12516);
+OFFSET_ASSERT(fldPCDropWork, stopHeight, 12520);
+OFFSET_ASSERT(fldPCDropWork, unk30ec, 12524);
+OFFSET_ASSERT(fldPCDropWork, pRingBuf, 12832);
+OFFSET_ASSERT(fldPCDropWork, unk3228, 12840);
+OFFSET_ASSERT(fldPCDropWork, retryNum, 12898);
+OFFSET_ASSERT(fldPCDropWork, unk3264, 12900);
+OFFSET_ASSERT(fldPCDropWork, pcPoint, 13584);
+OFFSET_ASSERT(fldPCDropWork, pcPointId, 13588);
+OFFSET_ASSERT(fldPCDropWork, pcPointRank, 13592);
+
+/// Size 0xD8C.
+typedef struct fldPCFade_tag
+{
+    u8 unk0[3448]; ///< 0x0
+    s32 fadeTimer; ///< 0xD78
+    s32 fadeFrame; ///< 0xD7C
+    s32 fadePrevFrame; ///< 0xD80
+    f32 fadeRatio; ///< 0xD84
+    s16 fadeFlags; ///< 0xD88
+    u8 pad_d8a[2]; ///< 0xD8A
+} fldPCFade;
+SIZE_ASSERT(fldPCFade, 3468);
+OFFSET_ASSERT(fldPCFade, unk0, 0);
+OFFSET_ASSERT(fldPCFade, fadeTimer, 3448);
+OFFSET_ASSERT(fldPCFade, fadeFrame, 3452);
+OFFSET_ASSERT(fldPCFade, fadePrevFrame, 3456);
+OFFSET_ASSERT(fldPCFade, fadeRatio, 3460);
+OFFSET_ASSERT(fldPCFade, fadeFlags, 3464);
+
+/// Size 0x3C.
+typedef struct fldPCFallInfo_tag
+{
+    s32 startX; ///< 0x0
+    f32 startY; ///< 0x4
+    s32 startZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 endX; ///< 0x10
+    f32 endY; ///< 0x14
+    s32 endZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 midX; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s32 midY; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 midZ; ///< 0x30
+    f32 lowY; ///< 0x34
+    s32 lowZ; ///< 0x38
+} fldPCFallInfo;
+SIZE_ASSERT(fldPCFallInfo, 60);
+OFFSET_ASSERT(fldPCFallInfo, startX, 0);
+OFFSET_ASSERT(fldPCFallInfo, startY, 4);
+OFFSET_ASSERT(fldPCFallInfo, startZ, 8);
+OFFSET_ASSERT(fldPCFallInfo, unkc, 12);
+OFFSET_ASSERT(fldPCFallInfo, endX, 16);
+OFFSET_ASSERT(fldPCFallInfo, endY, 20);
+OFFSET_ASSERT(fldPCFallInfo, endZ, 24);
+OFFSET_ASSERT(fldPCFallInfo, unk1c, 28);
+OFFSET_ASSERT(fldPCFallInfo, midX, 32);
+OFFSET_ASSERT(fldPCFallInfo, unk24, 36);
+OFFSET_ASSERT(fldPCFallInfo, midY, 40);
+OFFSET_ASSERT(fldPCFallInfo, unk2c, 44);
+OFFSET_ASSERT(fldPCFallInfo, midZ, 48);
+OFFSET_ASSERT(fldPCFallInfo, lowY, 52);
+OFFSET_ASSERT(fldPCFallInfo, lowZ, 56);
+
+/// Size 0x2E80.
+typedef struct fldPCFallMoveWork_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[7]; ///< 0x2E79
+} fldPCFallMoveWork;
+SIZE_ASSERT(fldPCFallMoveWork, 11904);
+OFFSET_ASSERT(fldPCFallMoveWork, unk0, 0);
+OFFSET_ASSERT(fldPCFallMoveWork, flags, 11896);
+OFFSET_ASSERT(fldPCFallMoveWork, unk2e79, 11897);
+
+/// Size 0x2F00.
+typedef struct fldPCFallWork_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e7c[52]; ///< 0x2E79
+    u8 pad_2ead[3]; ///< 0x2EAD
+    s32 startX; ///< 0x2EB0
+    s32 startY; ///< 0x2EB4
+    s32 startZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 dirX; ///< 0x2EC0
+    s32 dirY; ///< 0x2EC4
+    s32 dirZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+    f32 offX; ///< 0x2ED0
+    f32 offY; ///< 0x2ED4
+    f32 offZ; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+    f32 velX; ///< 0x2EE0
+    f32 velY; ///< 0x2EE4
+    f32 velZ; ///< 0x2EE8
+    u8 unk2eec[4]; ///< 0x2EEC
+    s32 pivotX; ///< 0x2EF0
+    s32 pivotY; ///< 0x2EF4
+    s32 pivotZ; ///< 0x2EF8
+    u8 unk2efc[4]; ///< 0x2EFC
+} fldPCFallWork;
+SIZE_ASSERT(fldPCFallWork, 12032);
+OFFSET_ASSERT(fldPCFallWork, unk0, 0);
+OFFSET_ASSERT(fldPCFallWork, flags, 11896);
+OFFSET_ASSERT(fldPCFallWork, unk2e7c, 11897);
+OFFSET_ASSERT(fldPCFallWork, startX, 11952);
+OFFSET_ASSERT(fldPCFallWork, startY, 11956);
+OFFSET_ASSERT(fldPCFallWork, startZ, 11960);
+OFFSET_ASSERT(fldPCFallWork, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCFallWork, dirX, 11968);
+OFFSET_ASSERT(fldPCFallWork, dirY, 11972);
+OFFSET_ASSERT(fldPCFallWork, dirZ, 11976);
+OFFSET_ASSERT(fldPCFallWork, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCFallWork, offX, 11984);
+OFFSET_ASSERT(fldPCFallWork, offY, 11988);
+OFFSET_ASSERT(fldPCFallWork, offZ, 11992);
+OFFSET_ASSERT(fldPCFallWork, unk2edc, 11996);
+OFFSET_ASSERT(fldPCFallWork, velX, 12000);
+OFFSET_ASSERT(fldPCFallWork, velY, 12004);
+OFFSET_ASSERT(fldPCFallWork, velZ, 12008);
+OFFSET_ASSERT(fldPCFallWork, unk2eec, 12012);
+OFFSET_ASSERT(fldPCFallWork, pivotX, 12016);
+OFFSET_ASSERT(fldPCFallWork, pivotY, 12020);
+OFFSET_ASSERT(fldPCFallWork, pivotZ, 12024);
+OFFSET_ASSERT(fldPCFallWork, unk2efc, 12028);
+
+/// Size 0x5E6.
+typedef struct fldPCFieldFlags_tag
+{
+    u8 unk0[1509]; ///< 0x0
+    u8 flags; ///< 0x5E5
+} fldPCFieldFlags;
+SIZE_ASSERT(fldPCFieldFlags, 1510);
+OFFSET_ASSERT(fldPCFieldFlags, unk0, 0);
+OFFSET_ASSERT(fldPCFieldFlags, flags, 1509);
+
+/// Size 0xB84.
+typedef struct fldPCFlagWork_tag
+{
+    u8 unk0[2944]; ///< 0x0
+    s32 active; ///< 0xB80
+} fldPCFlagWork;
+SIZE_ASSERT(fldPCFlagWork, 2948);
+OFFSET_ASSERT(fldPCFlagWork, unk0, 0);
+OFFSET_ASSERT(fldPCFlagWork, active, 2944);
+
+/// Size 0x5E8.
+typedef struct fldPCFlag_tag
+{
+    u8 unk0[1508]; ///< 0x0
+    s32 flags; ///< 0x5E4
+} fldPCFlag;
+SIZE_ASSERT(fldPCFlag, 1512);
+OFFSET_ASSERT(fldPCFlag, unk0, 0);
+OFFSET_ASSERT(fldPCFlag, flags, 1508);
+
+/// Size 0xD32.
+typedef struct fldPCFloatingState_tag
+{
+    u8 unk0[3376]; ///< 0x0
+    s16 flags; ///< 0xD30
+} fldPCFloatingState;
+SIZE_ASSERT(fldPCFloatingState, 3378);
+OFFSET_ASSERT(fldPCFloatingState, unk0, 0);
+OFFSET_ASSERT(fldPCFloatingState, flags, 3376);
+
+/// Size 0xD31.
+typedef struct fldPCFloatingWork_tag
+{
+    u8 unk0[3376]; ///< 0x0
+    u8 flags; ///< 0xD30
+} fldPCFloatingWork;
+SIZE_ASSERT(fldPCFloatingWork, 3377);
+OFFSET_ASSERT(fldPCFloatingWork, unk0, 0);
+OFFSET_ASSERT(fldPCFloatingWork, flags, 3376);
+
+/// Size 0x2A8.
+typedef struct fldPCFloorCtx_tag
+{
+    u8 unk0[672]; ///< 0x0
+    s64 pHitTarget; ///< 0x2A0
+} fldPCFloorCtx;
+SIZE_ASSERT(fldPCFloorCtx, 680);
+OFFSET_ASSERT(fldPCFloorCtx, unk0, 0);
+OFFSET_ASSERT(fldPCFloorCtx, pHitTarget, 672);
+
+/// Size 0x40.
+typedef struct fldPCFrame_tag
+{
+    s32 weightA; ///< 0x0
+    f32 vecX; ///< 0x4
+    f32 vecY; ///< 0x8
+    f32 vecZ; ///< 0xC
+    f32 vecW; ///< 0x10
+    s32 weightB; ///< 0x14
+    f32 altX; ///< 0x18
+    s32 altY; ///< 0x1C
+    f32 altZ; ///< 0x20
+    f32 altW; ///< 0x24
+    s32 weightC; ///< 0x28
+    f32 subX; ///< 0x2C
+    s32 subY; ///< 0x30
+    f32 subZ; ///< 0x34
+    s32 subW; ///< 0x38
+    s32 weightD; ///< 0x3C
+} fldPCFrame;
+SIZE_ASSERT(fldPCFrame, 64);
+OFFSET_ASSERT(fldPCFrame, weightA, 0);
+OFFSET_ASSERT(fldPCFrame, vecX, 4);
+OFFSET_ASSERT(fldPCFrame, vecY, 8);
+OFFSET_ASSERT(fldPCFrame, vecZ, 12);
+OFFSET_ASSERT(fldPCFrame, vecW, 16);
+OFFSET_ASSERT(fldPCFrame, weightB, 20);
+OFFSET_ASSERT(fldPCFrame, altX, 24);
+OFFSET_ASSERT(fldPCFrame, altY, 28);
+OFFSET_ASSERT(fldPCFrame, altZ, 32);
+OFFSET_ASSERT(fldPCFrame, altW, 36);
+OFFSET_ASSERT(fldPCFrame, weightC, 40);
+OFFSET_ASSERT(fldPCFrame, subX, 44);
+OFFSET_ASSERT(fldPCFrame, subY, 48);
+OFFSET_ASSERT(fldPCFrame, subZ, 52);
+OFFSET_ASSERT(fldPCFrame, subW, 56);
+OFFSET_ASSERT(fldPCFrame, weightD, 60);
+
+/// Size 0x2F10.
+typedef struct fldPCGimmickMoveWork_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[55]; ///< 0x2E79
+    s32 startX; ///< 0x2EB0
+    s32 startY; ///< 0x2EB4
+    s32 startZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 srcX; ///< 0x2EC0
+    s32 srcY; ///< 0x2EC4
+    s32 srcZ; ///< 0x2EC8
+    u8 unk2ecc[20]; ///< 0x2ECC
+    s32 velX; ///< 0x2EE0
+    s32 velY; ///< 0x2EE4
+    s32 velZ; ///< 0x2EE8
+    u8 unk2eec[4]; ///< 0x2EEC
+    s32 normX; ///< 0x2EF0
+    s32 normY; ///< 0x2EF4
+    s32 normZ; ///< 0x2EF8
+    u8 unk2efc[4]; ///< 0x2EFC
+    s32 pivotX; ///< 0x2F00
+    s32 pivotY; ///< 0x2F04
+    s32 pivotZ; ///< 0x2F08
+    u8 unk2f0c[4]; ///< 0x2F0C
+} fldPCGimmickMoveWork;
+SIZE_ASSERT(fldPCGimmickMoveWork, 12048);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk0, 0);
+OFFSET_ASSERT(fldPCGimmickMoveWork, flags, 11896);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2e79, 11897);
+OFFSET_ASSERT(fldPCGimmickMoveWork, startX, 11952);
+OFFSET_ASSERT(fldPCGimmickMoveWork, startY, 11956);
+OFFSET_ASSERT(fldPCGimmickMoveWork, startZ, 11960);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCGimmickMoveWork, srcX, 11968);
+OFFSET_ASSERT(fldPCGimmickMoveWork, srcY, 11972);
+OFFSET_ASSERT(fldPCGimmickMoveWork, srcZ, 11976);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCGimmickMoveWork, velX, 12000);
+OFFSET_ASSERT(fldPCGimmickMoveWork, velY, 12004);
+OFFSET_ASSERT(fldPCGimmickMoveWork, velZ, 12008);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2eec, 12012);
+OFFSET_ASSERT(fldPCGimmickMoveWork, normX, 12016);
+OFFSET_ASSERT(fldPCGimmickMoveWork, normY, 12020);
+OFFSET_ASSERT(fldPCGimmickMoveWork, normZ, 12024);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2efc, 12028);
+OFFSET_ASSERT(fldPCGimmickMoveWork, pivotX, 12032);
+OFFSET_ASSERT(fldPCGimmickMoveWork, pivotY, 12036);
+OFFSET_ASSERT(fldPCGimmickMoveWork, pivotZ, 12040);
+OFFSET_ASSERT(fldPCGimmickMoveWork, unk2f0c, 12044);
+
+/// Size 0x5E8.
+typedef struct fldPCGlimpse_tag
+{
+    u8 unk0[1508]; ///< 0x0
+    s32 flags; ///< 0x5E4
+} fldPCGlimpse;
+SIZE_ASSERT(fldPCGlimpse, 1512);
+OFFSET_ASSERT(fldPCGlimpse, unk0, 0);
+OFFSET_ASSERT(fldPCGlimpse, flags, 1508);
+
+/// Size 0x2EE0.
+typedef struct fldPCGoal_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[23]; ///< 0x2E79
+    s32 startX; ///< 0x2E90
+    s32 startY; ///< 0x2E94
+    s32 startZ; ///< 0x2E98
+    u8 unk2e9c[4]; ///< 0x2E9C
+    s32 enemyX; ///< 0x2EA0
+    s32 enemyY; ///< 0x2EA4
+    s32 enemyZ; ///< 0x2EA8
+    u8 unk2eac[4]; ///< 0x2EAC
+    s32 vecX; ///< 0x2EB0
+    s32 vecY; ///< 0x2EB4
+    s32 vecZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 dirX; ///< 0x2EC0
+    s32 dirY; ///< 0x2EC4
+    s32 dirZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+    s32 closestX; ///< 0x2ED0
+    s32 closestY; ///< 0x2ED4
+    s32 closestZ; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+} fldPCGoal;
+SIZE_ASSERT(fldPCGoal, 12000);
+OFFSET_ASSERT(fldPCGoal, unk0, 0);
+OFFSET_ASSERT(fldPCGoal, flags, 11896);
+OFFSET_ASSERT(fldPCGoal, unk2e79, 11897);
+OFFSET_ASSERT(fldPCGoal, startX, 11920);
+OFFSET_ASSERT(fldPCGoal, startY, 11924);
+OFFSET_ASSERT(fldPCGoal, startZ, 11928);
+OFFSET_ASSERT(fldPCGoal, unk2e9c, 11932);
+OFFSET_ASSERT(fldPCGoal, enemyX, 11936);
+OFFSET_ASSERT(fldPCGoal, enemyY, 11940);
+OFFSET_ASSERT(fldPCGoal, enemyZ, 11944);
+OFFSET_ASSERT(fldPCGoal, unk2eac, 11948);
+OFFSET_ASSERT(fldPCGoal, vecX, 11952);
+OFFSET_ASSERT(fldPCGoal, vecY, 11956);
+OFFSET_ASSERT(fldPCGoal, vecZ, 11960);
+OFFSET_ASSERT(fldPCGoal, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCGoal, dirX, 11968);
+OFFSET_ASSERT(fldPCGoal, dirY, 11972);
+OFFSET_ASSERT(fldPCGoal, dirZ, 11976);
+OFFSET_ASSERT(fldPCGoal, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCGoal, closestX, 11984);
+OFFSET_ASSERT(fldPCGoal, closestY, 11988);
+OFFSET_ASSERT(fldPCGoal, closestZ, 11992);
+OFFSET_ASSERT(fldPCGoal, unk2edc, 11996);
+
+/// Size 0x64A.
+typedef struct fldPCHiddenWork_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[102]; ///< 0x5E2
+    s16 mode; ///< 0x648
+} fldPCHiddenWork;
+SIZE_ASSERT(fldPCHiddenWork, 1610);
+OFFSET_ASSERT(fldPCHiddenWork, unk0, 0);
+OFFSET_ASSERT(fldPCHiddenWork, state, 1504);
+OFFSET_ASSERT(fldPCHiddenWork, unk5e2, 1506);
+OFFSET_ASSERT(fldPCHiddenWork, mode, 1608);
+
+/// Size 0x5E8.
+typedef struct fldPCHideUnit_tag
+{
+    u8 unk0[1511]; ///< 0x0
+    u8 flags; ///< 0x5E7
+} fldPCHideUnit;
+SIZE_ASSERT(fldPCHideUnit, 1512);
+OFFSET_ASSERT(fldPCHideUnit, unk0, 0);
+OFFSET_ASSERT(fldPCHideUnit, flags, 1511);
+
+/// Size 0x3358.
+typedef struct fldPCHitObjectWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pTask; ///< 0xF8
+    u8 unk100[416]; ///< 0x100
+    s64 pHitResource; ///< 0x2A0
+    u8 unk2a8[12408]; ///< 0x2A8
+    s32 posX; ///< 0x3320
+    s32 unk3324; ///< 0x3324
+    s32 posZ; ///< 0x3328
+    u8 unk332c[28]; ///< 0x332C
+    s64 pHitInfo; ///< 0x3348
+    u8 unk3350[4]; ///< 0x3350
+    f32 timer; ///< 0x3354
+} fldPCHitObjectWork;
+SIZE_ASSERT(fldPCHitObjectWork, 13144);
+OFFSET_ASSERT(fldPCHitObjectWork, unk0, 0);
+OFFSET_ASSERT(fldPCHitObjectWork, pTask, 248);
+OFFSET_ASSERT(fldPCHitObjectWork, unk100, 256);
+OFFSET_ASSERT(fldPCHitObjectWork, pHitResource, 672);
+OFFSET_ASSERT(fldPCHitObjectWork, unk2a8, 680);
+OFFSET_ASSERT(fldPCHitObjectWork, posX, 13088);
+OFFSET_ASSERT(fldPCHitObjectWork, unk3324, 13092);
+OFFSET_ASSERT(fldPCHitObjectWork, posZ, 13096);
+OFFSET_ASSERT(fldPCHitObjectWork, unk332c, 13100);
+OFFSET_ASSERT(fldPCHitObjectWork, pHitInfo, 13128);
+OFFSET_ASSERT(fldPCHitObjectWork, unk3350, 13136);
+OFFSET_ASSERT(fldPCHitObjectWork, timer, 13140);
+
+/// Size 0x5E8.
+typedef struct fldPCInfoFlagWork_tag
+{
+    u8 unk0[1508]; ///< 0x0
+    s32 flags; ///< 0x5E4
+} fldPCInfoFlagWork;
+SIZE_ASSERT(fldPCInfoFlagWork, 1512);
+OFFSET_ASSERT(fldPCInfoFlagWork, unk0, 0);
+OFFSET_ASSERT(fldPCInfoFlagWork, flags, 1508);
+
+/// Size 0xF28.
+typedef struct fldPCInfo_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[6]; ///< 0x5E2
+    s32 timeLimit; ///< 0x5E8
+    u8 unk5ec[68]; ///< 0x5EC
+    s64 pMarkTask; ///< 0x630
+    s64 markUid; ///< 0x638
+    s32 index; ///< 0x640
+    u8 flags; ///< 0x644
+    u8 unk645[1339]; ///< 0x645
+    s32 lastValue; ///< 0xB80
+    u8 unkb84[44]; ///< 0xB84
+    s64 pRingBuf; ///< 0xBB0
+    u8 unkbb8[144]; ///< 0xBB8
+    s64 runUid; ///< 0xC48
+    s64 pRunTask; ///< 0xC50
+    u8 unkc58[56]; ///< 0xC58
+    s64 extentXY; ///< 0xC90
+    u8 unkc98[112]; ///< 0xC98
+    s64 pEffectTask; ///< 0xD08
+    s64 effectUid; ///< 0xD10
+    u8 unkd18[152]; ///< 0xD18
+    s64 pEplTask; ///< 0xDB0
+    s64 eplUid; ///< 0xDB8
+    u8 unkdc0[280]; ///< 0xDC0
+    s64 waitUid; ///< 0xED8
+    s64 existUid; ///< 0xEE0
+    s64 altRunUid; ///< 0xEE8
+    s64 pWaitTask; ///< 0xEF0
+    s64 pExistTask; ///< 0xEF8
+    s64 pAltRunTask; ///< 0xF00
+    s64 altExistUid; ///< 0xF08
+    s64 pAltExistTask; ///< 0xF10
+    s64 subExistUid; ///< 0xF18
+    s64 pSubExistTask; ///< 0xF20
+} fldPCInfo_t;
+SIZE_ASSERT(fldPCInfo_t, 3880);
+OFFSET_ASSERT(fldPCInfo_t, unk0, 0);
+OFFSET_ASSERT(fldPCInfo_t, state, 1504);
+OFFSET_ASSERT(fldPCInfo_t, unk5e2, 1506);
+OFFSET_ASSERT(fldPCInfo_t, timeLimit, 1512);
+OFFSET_ASSERT(fldPCInfo_t, unk5ec, 1516);
+OFFSET_ASSERT(fldPCInfo_t, pMarkTask, 1584);
+OFFSET_ASSERT(fldPCInfo_t, markUid, 1592);
+OFFSET_ASSERT(fldPCInfo_t, index, 1600);
+OFFSET_ASSERT(fldPCInfo_t, flags, 1604);
+OFFSET_ASSERT(fldPCInfo_t, unk645, 1605);
+OFFSET_ASSERT(fldPCInfo_t, lastValue, 2944);
+OFFSET_ASSERT(fldPCInfo_t, unkb84, 2948);
+OFFSET_ASSERT(fldPCInfo_t, pRingBuf, 2992);
+OFFSET_ASSERT(fldPCInfo_t, unkbb8, 3000);
+OFFSET_ASSERT(fldPCInfo_t, runUid, 3144);
+OFFSET_ASSERT(fldPCInfo_t, pRunTask, 3152);
+OFFSET_ASSERT(fldPCInfo_t, unkc58, 3160);
+OFFSET_ASSERT(fldPCInfo_t, extentXY, 3216);
+OFFSET_ASSERT(fldPCInfo_t, unkc98, 3224);
+OFFSET_ASSERT(fldPCInfo_t, pEffectTask, 3336);
+OFFSET_ASSERT(fldPCInfo_t, effectUid, 3344);
+OFFSET_ASSERT(fldPCInfo_t, unkd18, 3352);
+OFFSET_ASSERT(fldPCInfo_t, pEplTask, 3504);
+OFFSET_ASSERT(fldPCInfo_t, eplUid, 3512);
+OFFSET_ASSERT(fldPCInfo_t, unkdc0, 3520);
+OFFSET_ASSERT(fldPCInfo_t, waitUid, 3800);
+OFFSET_ASSERT(fldPCInfo_t, existUid, 3808);
+OFFSET_ASSERT(fldPCInfo_t, altRunUid, 3816);
+OFFSET_ASSERT(fldPCInfo_t, pWaitTask, 3824);
+OFFSET_ASSERT(fldPCInfo_t, pExistTask, 3832);
+OFFSET_ASSERT(fldPCInfo_t, pAltRunTask, 3840);
+OFFSET_ASSERT(fldPCInfo_t, altExistUid, 3848);
+OFFSET_ASSERT(fldPCInfo_t, pAltExistTask, 3856);
+OFFSET_ASSERT(fldPCInfo_t, subExistUid, 3864);
+OFFSET_ASSERT(fldPCInfo_t, pSubExistTask, 3872);
+
+/// Size 0xB63.
+typedef struct fldPCInputState_tag
+{
+    u8 unk0[2912]; ///< 0x0
+    u8 mode; ///< 0xB60
+    u8 subMode; ///< 0xB61
+    u8 flags; ///< 0xB62
+} fldPCInputState;
+SIZE_ASSERT(fldPCInputState, 2915);
+OFFSET_ASSERT(fldPCInputState, unk0, 0);
+OFFSET_ASSERT(fldPCInputState, mode, 2912);
+OFFSET_ASSERT(fldPCInputState, subMode, 2913);
+OFFSET_ASSERT(fldPCInputState, flags, 2914);
+
+/// Size 0x3120.
+typedef struct fldPCJumpMove_tag
+{
+    u8 unk0[11348]; ///< 0x0
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[600]; ///< 0x2C58
+    s64 prevPos; ///< 0x2EB0
+    s32 prevPosCount; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s64 prevVel; ///< 0x2EC0
+    s32 prevFrame; ///< 0x2EC8
+    u8 unk2ecc[36]; ///< 0x2ECC
+    s64 prevAngle; ///< 0x2EF0
+    s32 prevVelZ; ///< 0x2EF8
+    u8 unk2efc[500]; ///< 0x2EFC
+    s64 curPos; ///< 0x30F0
+    s32 curPosCount; ///< 0x30F8
+    u8 unk30fc[4]; ///< 0x30FC
+    s64 curVel; ///< 0x3100
+    s32 curFrame; ///< 0x3108
+    u8 unk310c[4]; ///< 0x310C
+    s64 curAngle; ///< 0x3110
+    s32 curVelZ; ///< 0x3118
+    u8 pad_311c[4]; ///< 0x311C
+} fldPCJumpMove;
+SIZE_ASSERT(fldPCJumpMove, 12576);
+OFFSET_ASSERT(fldPCJumpMove, unk0, 0);
+OFFSET_ASSERT(fldPCJumpMove, flags, 11348);
+OFFSET_ASSERT(fldPCJumpMove, unk2c58, 11352);
+OFFSET_ASSERT(fldPCJumpMove, prevPos, 11952);
+OFFSET_ASSERT(fldPCJumpMove, prevPosCount, 11960);
+OFFSET_ASSERT(fldPCJumpMove, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCJumpMove, prevVel, 11968);
+OFFSET_ASSERT(fldPCJumpMove, prevFrame, 11976);
+OFFSET_ASSERT(fldPCJumpMove, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCJumpMove, prevAngle, 12016);
+OFFSET_ASSERT(fldPCJumpMove, prevVelZ, 12024);
+OFFSET_ASSERT(fldPCJumpMove, unk2efc, 12028);
+OFFSET_ASSERT(fldPCJumpMove, curPos, 12528);
+OFFSET_ASSERT(fldPCJumpMove, curPosCount, 12536);
+OFFSET_ASSERT(fldPCJumpMove, unk30fc, 12540);
+OFFSET_ASSERT(fldPCJumpMove, curVel, 12544);
+OFFSET_ASSERT(fldPCJumpMove, curFrame, 12552);
+OFFSET_ASSERT(fldPCJumpMove, unk310c, 12556);
+OFFSET_ASSERT(fldPCJumpMove, curAngle, 12560);
+OFFSET_ASSERT(fldPCJumpMove, curVelZ, 12568);
+
+/// Size 0x2F00.
+typedef struct fldPCJump_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 jumpFlags; ///< 0x2E78
+    u8 unk2e79[55]; ///< 0x2E79
+    s32 jumpStartX; ///< 0x2EB0
+    s32 jumpStartY; ///< 0x2EB4
+    s32 jumpStartZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 jumpVelX; ///< 0x2EC0
+    s32 jumpVelY; ///< 0x2EC4
+    s32 jumpVelZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+    s32 jumpEndX; ///< 0x2ED0
+    s32 jumpEndY; ///< 0x2ED4
+    s32 jumpEndZ; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+    s32 jumpParamX; ///< 0x2EE0
+    s32 jumpParamY; ///< 0x2EE4
+    s32 jumpParamZ; ///< 0x2EE8
+    u8 unk2eec[4]; ///< 0x2EEC
+    s32 clsPosX; ///< 0x2EF0
+    s32 clsPosY; ///< 0x2EF4
+    s32 clsPosZ; ///< 0x2EF8
+    u8 unk2efc[4]; ///< 0x2EFC
+} fldPCJump_t;
+SIZE_ASSERT(fldPCJump_t, 12032);
+OFFSET_ASSERT(fldPCJump_t, unk0, 0);
+OFFSET_ASSERT(fldPCJump_t, jumpFlags, 11896);
+OFFSET_ASSERT(fldPCJump_t, unk2e79, 11897);
+OFFSET_ASSERT(fldPCJump_t, jumpStartX, 11952);
+OFFSET_ASSERT(fldPCJump_t, jumpStartY, 11956);
+OFFSET_ASSERT(fldPCJump_t, jumpStartZ, 11960);
+OFFSET_ASSERT(fldPCJump_t, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCJump_t, jumpVelX, 11968);
+OFFSET_ASSERT(fldPCJump_t, jumpVelY, 11972);
+OFFSET_ASSERT(fldPCJump_t, jumpVelZ, 11976);
+OFFSET_ASSERT(fldPCJump_t, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCJump_t, jumpEndX, 11984);
+OFFSET_ASSERT(fldPCJump_t, jumpEndY, 11988);
+OFFSET_ASSERT(fldPCJump_t, jumpEndZ, 11992);
+OFFSET_ASSERT(fldPCJump_t, unk2edc, 11996);
+OFFSET_ASSERT(fldPCJump_t, jumpParamX, 12000);
+OFFSET_ASSERT(fldPCJump_t, jumpParamY, 12004);
+OFFSET_ASSERT(fldPCJump_t, jumpParamZ, 12008);
+OFFSET_ASSERT(fldPCJump_t, unk2eec, 12012);
+OFFSET_ASSERT(fldPCJump_t, clsPosX, 12016);
+OFFSET_ASSERT(fldPCJump_t, clsPosY, 12020);
+OFFSET_ASSERT(fldPCJump_t, clsPosZ, 12024);
+OFFSET_ASSERT(fldPCJump_t, unk2efc, 12028);
+
+/// Size 0x50.
+typedef struct fldPCLocalRef_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pLocal; ///< 0x48
+} fldPCLocalRef;
+SIZE_ASSERT(fldPCLocalRef, 80);
+OFFSET_ASSERT(fldPCLocalRef, unk0, 0);
+OFFSET_ASSERT(fldPCLocalRef, pLocal, 72);
+
+/// Size 0xB84.
+typedef struct fldPCLookAroundWork_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[98]; ///< 0x5E2
+    u8 flags; ///< 0x644
+    u8 unk645[1339]; ///< 0x645
+    s32 timer; ///< 0xB80
+} fldPCLookAroundWork;
+SIZE_ASSERT(fldPCLookAroundWork, 2948);
+OFFSET_ASSERT(fldPCLookAroundWork, unk0, 0);
+OFFSET_ASSERT(fldPCLookAroundWork, state, 1504);
+OFFSET_ASSERT(fldPCLookAroundWork, unk5e2, 1506);
+OFFSET_ASSERT(fldPCLookAroundWork, flags, 1604);
+OFFSET_ASSERT(fldPCLookAroundWork, unk645, 1605);
+OFFSET_ASSERT(fldPCLookAroundWork, timer, 2944);
+
+/// Size 0xC28.
+typedef struct fldPCLookAround_tag
+{
+    u8 unk0[3100]; ///< 0x0
+    s32 timer; ///< 0xC1C
+    s16 step; ///< 0xC20
+    s16 mode; ///< 0xC22
+    s16 flags; ///< 0xC24
+    u8 pad_c26[2]; ///< 0xC26
+} fldPCLookAround_t;
+SIZE_ASSERT(fldPCLookAround_t, 3112);
+OFFSET_ASSERT(fldPCLookAround_t, unk0, 0);
+OFFSET_ASSERT(fldPCLookAround_t, timer, 3100);
+OFFSET_ASSERT(fldPCLookAround_t, step, 3104);
+OFFSET_ASSERT(fldPCLookAround_t, mode, 3106);
+OFFSET_ASSERT(fldPCLookAround_t, flags, 3108);
+
+/// Size 0x3520.
+typedef struct fldPCMainUpdateWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pTask; ///< 0xF8
+    s64 pCameraTask; ///< 0x100
+    s64 pGreetingProc; ///< 0x108
+    u8 unk110[224]; ///< 0x110
+    s16 subTableMajor; ///< 0x1F0
+    s16 subTableMinor; ///< 0x1F2
+    u8 unk1f4[172]; ///< 0x1F4
+    s64 pFieldMng; ///< 0x2A0
+    u8 unk2a8[856]; ///< 0x2A8
+    s64 pEpl; ///< 0x600
+    u8 unk608[40]; ///< 0x608
+    s64 pPanelTask; ///< 0x630
+    u8 unk638[176]; ///< 0x638
+    s64 pParentTask; ///< 0x6E8
+    u8 unk6f0[8064]; ///< 0x6F0
+    s64 moveHistory; ///< 0x2670
+    u8 unk2678[704]; ///< 0x2678
+    f32 speedScale; ///< 0x2938
+    u8 unk293c[792]; ///< 0x293C
+    _B6733AC314D88DA0C444A622E59D68DE stateFlags; ///< 0x2C54
+    u8 unk2c58[4]; ///< 0x2C58
+    s32 checkCount; ///< 0x2C5C
+    f32 dirX; ///< 0x2C60
+    f32 dirY; ///< 0x2C64
+    f32 dirZ; ///< 0x2C68
+    u8 unk2c6c[36]; ///< 0x2C6C
+    f32 moveLen; ///< 0x2C90
+    _C3AD596546F8B2B617B3DDAC6587CCD2 timer; ///< 0x2C94
+    u8 unk2c98[24]; ///< 0x2C98
+    s32 prevCoverState; ///< 0x2CB0
+    u8 unk2cb4[428]; ///< 0x2CB4
+    f32 upX; ///< 0x2E60
+    f32 upY; ///< 0x2E64
+    f32 upZ; ///< 0x2E68
+    u8 unk2e6c[4]; ///< 0x2E6C
+    _055B979D277805594691668546E814ED mode; ///< 0x2E70
+    u8 unk2e78[8]; ///< 0x2E78
+    s32 transX; ///< 0x2E80
+    s32 transY; ///< 0x2E84
+    s32 transZ; ///< 0x2E88
+    u8 unk2e8c[20]; ///< 0x2E8C
+    s64 srcXY; ///< 0x2EA0
+    s32 srcZ; ///< 0x2EA8
+    u8 unk2eac[4]; ///< 0x2EAC
+    s64 startXY; ///< 0x2EB0
+    s32 startZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s64 pointXY; ///< 0x2EC0
+    s32 pointZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+    s64 targetXY; ///< 0x2ED0
+    s32 targetZ; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+    s64 goalXY; ///< 0x2EE0
+    s32 goalZ; ///< 0x2EE8
+    u8 unk2eec[4]; ///< 0x2EEC
+    s64 homeXY; ///< 0x2EF0
+    s32 homeZ; ///< 0x2EF8
+    u8 unk2efc[180]; ///< 0x2EFC
+    s64 pRes; ///< 0x2FB0
+    u8 unk2fb8[8]; ///< 0x2FB8
+    s32 baseX; ///< 0x2FC0
+    s32 baseY; ///< 0x2FC4
+    s32 baseZ; ///< 0x2FC8
+    u8 unk2fcc[4]; ///< 0x2FCC
+    s32 scaleX; ///< 0x2FD0
+    s32 scaleY; ///< 0x2FD4
+    s32 scaleZ; ///< 0x2FD8
+    u8 unk2fdc[68]; ///< 0x2FDC
+    s32 localX; ///< 0x3020
+    s32 localY; ///< 0x3024
+    s32 localZ; ///< 0x3028
+    u8 unk302c[76]; ///< 0x302C
+    s64 pNode; ///< 0x3078
+    u8 unk3080[112]; ///< 0x3080
+    s64 sampleXY; ///< 0x30F0
+    s32 sampleZ; ///< 0x30F8
+    u8 unk30fc[4]; ///< 0x30FC
+    s64 lastXY; ///< 0x3100
+    s32 lastZ; ///< 0x3108
+    u8 unk310c[4]; ///< 0x310C
+    s64 prevXY; ///< 0x3110
+    s32 prevZ; ///< 0x3118
+    u8 unk311c[212]; ///< 0x311C
+    s32 coverState; ///< 0x31F0
+    u8 unk31f4[12]; ///< 0x31F4
+    s32 ptX; ///< 0x3200
+    s32 ptY; ///< 0x3204
+    s32 ptZ; ///< 0x3208
+    u8 unk320c[4]; ///< 0x320C
+    s32 savedMode; ///< 0x3210
+    u8 unk3214[12]; ///< 0x3214
+    s64 pRingBuf; ///< 0x3220
+    u8 unk3228[88]; ///< 0x3228
+    s32 count; ///< 0x3280
+    u8 unk3284[28]; ///< 0x3284
+    s64 pResUnit; ///< 0x32A0
+    u8 unk32a8[364]; ///< 0x32A8
+    f32 elapsed; ///< 0x3414
+    u8 flags; ///< 0x3418
+    u8 unk3419[7]; ///< 0x3419
+    s64 pEplTask; ///< 0x3420
+    s64 eplUid; ///< 0x3428
+    u8 unk3430[8]; ///< 0x3430
+    s32 delay; ///< 0x3438
+    u8 unk343c[20]; ///< 0x343C
+    f32 prevTouchW; ///< 0x3450
+    f32 prevTouchH; ///< 0x3454
+    _C3AD596546F8B2B617B3DDAC6587CCD2 touchDx; ///< 0x3458
+    _C3AD596546F8B2B617B3DDAC6587CCD2 touchDy; ///< 0x345C
+    u8 unk3460[176]; ///< 0x3460
+    s32 inputX; ///< 0x3510
+    s32 inputY; ///< 0x3514
+    s32 inputZ; ///< 0x3518
+    u8 unk351c[4]; ///< 0x351C
+} fldPCMainUpdateWork;
+SIZE_ASSERT(fldPCMainUpdateWork, 13600);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk0, 0);
+OFFSET_ASSERT(fldPCMainUpdateWork, pTask, 248);
+OFFSET_ASSERT(fldPCMainUpdateWork, pCameraTask, 256);
+OFFSET_ASSERT(fldPCMainUpdateWork, pGreetingProc, 264);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk110, 272);
+OFFSET_ASSERT(fldPCMainUpdateWork, subTableMajor, 496);
+OFFSET_ASSERT(fldPCMainUpdateWork, subTableMinor, 498);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk1f4, 500);
+OFFSET_ASSERT(fldPCMainUpdateWork, pFieldMng, 672);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2a8, 680);
+OFFSET_ASSERT(fldPCMainUpdateWork, pEpl, 1536);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk608, 1544);
+OFFSET_ASSERT(fldPCMainUpdateWork, pPanelTask, 1584);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk638, 1592);
+OFFSET_ASSERT(fldPCMainUpdateWork, pParentTask, 1768);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk6f0, 1776);
+OFFSET_ASSERT(fldPCMainUpdateWork, moveHistory, 9840);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2678, 9848);
+OFFSET_ASSERT(fldPCMainUpdateWork, speedScale, 10552);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk293c, 10556);
+OFFSET_ASSERT(fldPCMainUpdateWork, stateFlags, 11348);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPCMainUpdateWork, checkCount, 11356);
+OFFSET_ASSERT(fldPCMainUpdateWork, dirX, 11360);
+OFFSET_ASSERT(fldPCMainUpdateWork, dirY, 11364);
+OFFSET_ASSERT(fldPCMainUpdateWork, dirZ, 11368);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2c6c, 11372);
+OFFSET_ASSERT(fldPCMainUpdateWork, moveLen, 11408);
+OFFSET_ASSERT(fldPCMainUpdateWork, timer, 11412);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2c98, 11416);
+OFFSET_ASSERT(fldPCMainUpdateWork, prevCoverState, 11440);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2cb4, 11444);
+OFFSET_ASSERT(fldPCMainUpdateWork, upX, 11872);
+OFFSET_ASSERT(fldPCMainUpdateWork, upY, 11876);
+OFFSET_ASSERT(fldPCMainUpdateWork, upZ, 11880);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2e6c, 11884);
+OFFSET_ASSERT(fldPCMainUpdateWork, mode, 11888);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2e78, 11896);
+OFFSET_ASSERT(fldPCMainUpdateWork, transX, 11904);
+OFFSET_ASSERT(fldPCMainUpdateWork, transY, 11908);
+OFFSET_ASSERT(fldPCMainUpdateWork, transZ, 11912);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2e8c, 11916);
+OFFSET_ASSERT(fldPCMainUpdateWork, srcXY, 11936);
+OFFSET_ASSERT(fldPCMainUpdateWork, srcZ, 11944);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2eac, 11948);
+OFFSET_ASSERT(fldPCMainUpdateWork, startXY, 11952);
+OFFSET_ASSERT(fldPCMainUpdateWork, startZ, 11960);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCMainUpdateWork, pointXY, 11968);
+OFFSET_ASSERT(fldPCMainUpdateWork, pointZ, 11976);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCMainUpdateWork, targetXY, 11984);
+OFFSET_ASSERT(fldPCMainUpdateWork, targetZ, 11992);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2edc, 11996);
+OFFSET_ASSERT(fldPCMainUpdateWork, goalXY, 12000);
+OFFSET_ASSERT(fldPCMainUpdateWork, goalZ, 12008);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2eec, 12012);
+OFFSET_ASSERT(fldPCMainUpdateWork, homeXY, 12016);
+OFFSET_ASSERT(fldPCMainUpdateWork, homeZ, 12024);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2efc, 12028);
+OFFSET_ASSERT(fldPCMainUpdateWork, pRes, 12208);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2fb8, 12216);
+OFFSET_ASSERT(fldPCMainUpdateWork, baseX, 12224);
+OFFSET_ASSERT(fldPCMainUpdateWork, baseY, 12228);
+OFFSET_ASSERT(fldPCMainUpdateWork, baseZ, 12232);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2fcc, 12236);
+OFFSET_ASSERT(fldPCMainUpdateWork, scaleX, 12240);
+OFFSET_ASSERT(fldPCMainUpdateWork, scaleY, 12244);
+OFFSET_ASSERT(fldPCMainUpdateWork, scaleZ, 12248);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk2fdc, 12252);
+OFFSET_ASSERT(fldPCMainUpdateWork, localX, 12320);
+OFFSET_ASSERT(fldPCMainUpdateWork, localY, 12324);
+OFFSET_ASSERT(fldPCMainUpdateWork, localZ, 12328);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk302c, 12332);
+OFFSET_ASSERT(fldPCMainUpdateWork, pNode, 12408);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3080, 12416);
+OFFSET_ASSERT(fldPCMainUpdateWork, sampleXY, 12528);
+OFFSET_ASSERT(fldPCMainUpdateWork, sampleZ, 12536);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk30fc, 12540);
+OFFSET_ASSERT(fldPCMainUpdateWork, lastXY, 12544);
+OFFSET_ASSERT(fldPCMainUpdateWork, lastZ, 12552);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk310c, 12556);
+OFFSET_ASSERT(fldPCMainUpdateWork, prevXY, 12560);
+OFFSET_ASSERT(fldPCMainUpdateWork, prevZ, 12568);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk311c, 12572);
+OFFSET_ASSERT(fldPCMainUpdateWork, coverState, 12784);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk31f4, 12788);
+OFFSET_ASSERT(fldPCMainUpdateWork, ptX, 12800);
+OFFSET_ASSERT(fldPCMainUpdateWork, ptY, 12804);
+OFFSET_ASSERT(fldPCMainUpdateWork, ptZ, 12808);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk320c, 12812);
+OFFSET_ASSERT(fldPCMainUpdateWork, savedMode, 12816);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3214, 12820);
+OFFSET_ASSERT(fldPCMainUpdateWork, pRingBuf, 12832);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3228, 12840);
+OFFSET_ASSERT(fldPCMainUpdateWork, count, 12928);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3284, 12932);
+OFFSET_ASSERT(fldPCMainUpdateWork, pResUnit, 12960);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk32a8, 12968);
+OFFSET_ASSERT(fldPCMainUpdateWork, elapsed, 13332);
+OFFSET_ASSERT(fldPCMainUpdateWork, flags, 13336);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3419, 13337);
+OFFSET_ASSERT(fldPCMainUpdateWork, pEplTask, 13344);
+OFFSET_ASSERT(fldPCMainUpdateWork, eplUid, 13352);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3430, 13360);
+OFFSET_ASSERT(fldPCMainUpdateWork, delay, 13368);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk343c, 13372);
+OFFSET_ASSERT(fldPCMainUpdateWork, prevTouchW, 13392);
+OFFSET_ASSERT(fldPCMainUpdateWork, prevTouchH, 13396);
+OFFSET_ASSERT(fldPCMainUpdateWork, touchDx, 13400);
+OFFSET_ASSERT(fldPCMainUpdateWork, touchDy, 13404);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk3460, 13408);
+OFFSET_ASSERT(fldPCMainUpdateWork, inputX, 13584);
+OFFSET_ASSERT(fldPCMainUpdateWork, inputY, 13588);
+OFFSET_ASSERT(fldPCMainUpdateWork, inputZ, 13592);
+OFFSET_ASSERT(fldPCMainUpdateWork, unk351c, 13596);
+
+/// Size 0x1F8.
+typedef struct fldPCMapCache_tag
+{
+    u8 unk0[216]; ///< 0x0
+    s16 cacheMajor; ///< 0xD8
+    s16 cacheMinor; ///< 0xDA
+    s16 cacheIdA; ///< 0xDC
+    s16 cacheIdB; ///< 0xDE
+    s16 cacheIdC; ///< 0xE0
+    u8 unke2[22]; ///< 0xE2
+    s64 pMapWork; ///< 0xF8
+    u8 unk100[240]; ///< 0x100
+    s16 mapMajor; ///< 0x1F0
+    s16 mapMinor; ///< 0x1F2
+    u8 pad_1f4[4]; ///< 0x1F4
+} fldPCMapCache;
+SIZE_ASSERT(fldPCMapCache, 504);
+OFFSET_ASSERT(fldPCMapCache, unk0, 0);
+OFFSET_ASSERT(fldPCMapCache, cacheMajor, 216);
+OFFSET_ASSERT(fldPCMapCache, cacheMinor, 218);
+OFFSET_ASSERT(fldPCMapCache, cacheIdA, 220);
+OFFSET_ASSERT(fldPCMapCache, cacheIdB, 222);
+OFFSET_ASSERT(fldPCMapCache, cacheIdC, 224);
+OFFSET_ASSERT(fldPCMapCache, unke2, 226);
+OFFSET_ASSERT(fldPCMapCache, pMapWork, 248);
+OFFSET_ASSERT(fldPCMapCache, unk100, 256);
+OFFSET_ASSERT(fldPCMapCache, mapMajor, 496);
+OFFSET_ASSERT(fldPCMapCache, mapMinor, 498);
+
+/// Size 0x40.
+typedef struct fldPCMatrix_tag
+{
+    f32 rightX; ///< 0x0
+    f32 rightY; ///< 0x4
+    f32 rightZ; ///< 0x8
+    f32 rightW; ///< 0xC
+    f32 upX; ///< 0x10
+    f32 upY; ///< 0x14
+    f32 upZ; ///< 0x18
+    f32 upW; ///< 0x1C
+    f32 frontX; ///< 0x20
+    f32 frontY; ///< 0x24
+    f32 frontZ; ///< 0x28
+    f32 frontW; ///< 0x2C
+    f32 posX; ///< 0x30
+    f32 posY; ///< 0x34
+    f32 posZ; ///< 0x38
+    f32 posW; ///< 0x3C
+} fldPCMatrix;
+SIZE_ASSERT(fldPCMatrix, 64);
+OFFSET_ASSERT(fldPCMatrix, rightX, 0);
+OFFSET_ASSERT(fldPCMatrix, rightY, 4);
+OFFSET_ASSERT(fldPCMatrix, rightZ, 8);
+OFFSET_ASSERT(fldPCMatrix, rightW, 12);
+OFFSET_ASSERT(fldPCMatrix, upX, 16);
+OFFSET_ASSERT(fldPCMatrix, upY, 20);
+OFFSET_ASSERT(fldPCMatrix, upZ, 24);
+OFFSET_ASSERT(fldPCMatrix, upW, 28);
+OFFSET_ASSERT(fldPCMatrix, frontX, 32);
+OFFSET_ASSERT(fldPCMatrix, frontY, 36);
+OFFSET_ASSERT(fldPCMatrix, frontZ, 40);
+OFFSET_ASSERT(fldPCMatrix, frontW, 44);
+OFFSET_ASSERT(fldPCMatrix, posX, 48);
+OFFSET_ASSERT(fldPCMatrix, posY, 52);
+OFFSET_ASSERT(fldPCMatrix, posZ, 56);
+OFFSET_ASSERT(fldPCMatrix, posW, 60);
+
+/// Size 0x3300.
+typedef struct fldPCModelUpdate_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pTask; ///< 0xF8
+    u8 unk100[12760]; ///< 0x100
+    s64 pResUnit; ///< 0x32D8
+    s64 pNode; ///< 0x32E0
+    s64 pTargetNode; ///< 0x32E8
+    s64 pRootNode; ///< 0x32F0
+    u8 flags; ///< 0x32F8
+    u8 unk32fc[4]; ///< 0x32F9
+    u8 pad_32fd[3]; ///< 0x32FD
+} fldPCModelUpdate;
+SIZE_ASSERT(fldPCModelUpdate, 13056);
+OFFSET_ASSERT(fldPCModelUpdate, unk0, 0);
+OFFSET_ASSERT(fldPCModelUpdate, pTask, 248);
+OFFSET_ASSERT(fldPCModelUpdate, unk100, 256);
+OFFSET_ASSERT(fldPCModelUpdate, pResUnit, 13016);
+OFFSET_ASSERT(fldPCModelUpdate, pNode, 13024);
+OFFSET_ASSERT(fldPCModelUpdate, pTargetNode, 13032);
+OFFSET_ASSERT(fldPCModelUpdate, pRootNode, 13040);
+OFFSET_ASSERT(fldPCModelUpdate, flags, 13048);
+OFFSET_ASSERT(fldPCModelUpdate, unk32fc, 13049);
+
+/// Size 0xD5A.
+typedef struct fldPCMoveFlags_tag
+{
+    u8 unk0[3416]; ///< 0x0
+    s16 moveFlags; ///< 0xD58
+} fldPCMoveFlags;
+SIZE_ASSERT(fldPCMoveFlags, 3418);
+OFFSET_ASSERT(fldPCMoveFlags, unk0, 0);
+OFFSET_ASSERT(fldPCMoveFlags, moveFlags, 3416);
+
+/// Size 0x2C58.
+typedef struct fldPCMoveResetWork_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
+    s32 flags; ///< 0x2C54
+} fldPCMoveResetWork;
+SIZE_ASSERT(fldPCMoveResetWork, 11352);
+OFFSET_ASSERT(fldPCMoveResetWork, unk0, 0);
+OFFSET_ASSERT(fldPCMoveResetWork, state, 11344);
+OFFSET_ASSERT(fldPCMoveResetWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCMoveResetWork, flags, 11348);
+
+/// Size 0x646.
+typedef struct fldPCMoveState_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 moveState; ///< 0x5E0
+    u8 unk5e2[98]; ///< 0x5E2
+    u8 moveFlags; ///< 0x644
+    u8 pad_645[1]; ///< 0x645
+} fldPCMoveState;
+SIZE_ASSERT(fldPCMoveState, 1606);
+OFFSET_ASSERT(fldPCMoveState, unk0, 0);
+OFFSET_ASSERT(fldPCMoveState, moveState, 1504);
+OFFSET_ASSERT(fldPCMoveState, unk5e2, 1506);
+OFFSET_ASSERT(fldPCMoveState, moveFlags, 1604);
+
+/// Size 0x2EF0.
+typedef struct fldPCMoveWork_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[39]; ///< 0x2E79
+    s32 posX; ///< 0x2EA0
+    s32 posY; ///< 0x2EA4
+    s32 posZ; ///< 0x2EA8
+    u8 unk2eac[4]; ///< 0x2EAC
+    s32 prevPosX; ///< 0x2EB0
+    s32 prevPosY; ///< 0x2EB4
+    s32 prevPosZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 srcPosX; ///< 0x2EC0
+    s32 srcPosY; ///< 0x2EC4
+    s32 srcPosZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+    s32 dirX; ///< 0x2ED0
+    s32 dirY; ///< 0x2ED4
+    s32 dirZ; ///< 0x2ED8
+    u8 unk2edc[4]; ///< 0x2EDC
+    s32 clsPosX; ///< 0x2EE0
+    s32 clsPosY; ///< 0x2EE4
+    s32 clsPosZ; ///< 0x2EE8
+    u8 unk2eec[4]; ///< 0x2EEC
+} fldPCMoveWork;
+SIZE_ASSERT(fldPCMoveWork, 12016);
+OFFSET_ASSERT(fldPCMoveWork, unk0, 0);
+OFFSET_ASSERT(fldPCMoveWork, flags, 11896);
+OFFSET_ASSERT(fldPCMoveWork, unk2e79, 11897);
+OFFSET_ASSERT(fldPCMoveWork, posX, 11936);
+OFFSET_ASSERT(fldPCMoveWork, posY, 11940);
+OFFSET_ASSERT(fldPCMoveWork, posZ, 11944);
+OFFSET_ASSERT(fldPCMoveWork, unk2eac, 11948);
+OFFSET_ASSERT(fldPCMoveWork, prevPosX, 11952);
+OFFSET_ASSERT(fldPCMoveWork, prevPosY, 11956);
+OFFSET_ASSERT(fldPCMoveWork, prevPosZ, 11960);
+OFFSET_ASSERT(fldPCMoveWork, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCMoveWork, srcPosX, 11968);
+OFFSET_ASSERT(fldPCMoveWork, srcPosY, 11972);
+OFFSET_ASSERT(fldPCMoveWork, srcPosZ, 11976);
+OFFSET_ASSERT(fldPCMoveWork, unk2ecc, 11980);
+OFFSET_ASSERT(fldPCMoveWork, dirX, 11984);
+OFFSET_ASSERT(fldPCMoveWork, dirY, 11988);
+OFFSET_ASSERT(fldPCMoveWork, dirZ, 11992);
+OFFSET_ASSERT(fldPCMoveWork, unk2edc, 11996);
+OFFSET_ASSERT(fldPCMoveWork, clsPosX, 12000);
+OFFSET_ASSERT(fldPCMoveWork, clsPosY, 12004);
+OFFSET_ASSERT(fldPCMoveWork, clsPosZ, 12008);
+OFFSET_ASSERT(fldPCMoveWork, unk2eec, 12012);
+
+/// Size 0x5E2.
+typedef struct fldPCMoveableWork_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 moveState; ///< 0x5E0
+} fldPCMoveableWork;
+SIZE_ASSERT(fldPCMoveableWork, 1506);
+OFFSET_ASSERT(fldPCMoveableWork, unk0, 0);
+OFFSET_ASSERT(fldPCMoveableWork, moveState, 1504);
+
+/// Size 0x8.
+typedef struct fldPCNodeRef_tag
+{
+    s32 posX; ///< 0x0
+    s32 posY; ///< 0x4
+} fldPCNodeRef;
+SIZE_ASSERT(fldPCNodeRef, 8);
+OFFSET_ASSERT(fldPCNodeRef, posX, 0);
+OFFSET_ASSERT(fldPCNodeRef, posY, 4);
+
+/// Size 0xD31.
+typedef struct fldPCPassGate_tag
+{
+    u8 unk0[3376]; ///< 0x0
+    u8 enabled; ///< 0xD30
+} fldPCPassGate;
+SIZE_ASSERT(fldPCPassGate, 3377);
+OFFSET_ASSERT(fldPCPassGate, unk0, 0);
+OFFSET_ASSERT(fldPCPassGate, enabled, 3376);
+
+/// Size 0xE58.
+typedef struct fldPCPauseState_tag
+{
+    u8 unk0[3570]; ///< 0x0
+    s16 pauseFlags; ///< 0xDF2
+    u8 unkdf4[68]; ///< 0xDF4
+    s64 pPauseTask; ///< 0xE38
+    u8 unke40[4]; ///< 0xE40
+    u8 pad_e44[4]; ///< 0xE44
+    s64 pPauseWork; ///< 0xE48
+    s64 unke4c; ///< 0xE50
+} fldPCPauseState;
+SIZE_ASSERT(fldPCPauseState, 3672);
+OFFSET_ASSERT(fldPCPauseState, unk0, 0);
+OFFSET_ASSERT(fldPCPauseState, pauseFlags, 3570);
+OFFSET_ASSERT(fldPCPauseState, unkdf4, 3572);
+OFFSET_ASSERT(fldPCPauseState, pPauseTask, 3640);
+OFFSET_ASSERT(fldPCPauseState, unke40, 3648);
+OFFSET_ASSERT(fldPCPauseState, pPauseWork, 3656);
+OFFSET_ASSERT(fldPCPauseState, unke4c, 3664);
+
+/// Size 0xCF6.
+typedef struct fldPCPauseWork_tag
+{
+    u8 unk0[3316]; ///< 0x0
+    s16 pauseFlags; ///< 0xCF4
+} fldPCPauseWork;
+SIZE_ASSERT(fldPCPauseWork, 3318);
+OFFSET_ASSERT(fldPCPauseWork, unk0, 0);
+OFFSET_ASSERT(fldPCPauseWork, pauseFlags, 3316);
+
+/// Size 0x2CB8.
+typedef struct fldPCPosWork_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[94]; ///< 0x2C52
+    s32 count; ///< 0x2CB0
+    u8 unk2cb4[4]; ///< 0x2CB4
+} fldPCPosWork;
+SIZE_ASSERT(fldPCPosWork, 11448);
+OFFSET_ASSERT(fldPCPosWork, unk0, 0);
+OFFSET_ASSERT(fldPCPosWork, state, 11344);
+OFFSET_ASSERT(fldPCPosWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCPosWork, count, 11440);
+OFFSET_ASSERT(fldPCPosWork, unk2cb4, 11444);
+
+/// Size 0xC.
+typedef struct fldPCRollVector_tag
+{
+    s32 x; ///< 0x0
+    s32 y; ///< 0x4
+    s32 z; ///< 0x8
+} fldPCRollVector;
+SIZE_ASSERT(fldPCRollVector, 12);
+OFFSET_ASSERT(fldPCRollVector, x, 0);
+OFFSET_ASSERT(fldPCRollVector, y, 4);
+OFFSET_ASSERT(fldPCRollVector, z, 8);
+
+/// Size 0x2ED0.
+typedef struct fldPCRollWork_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    u8 flags; ///< 0x2E78
+    u8 unk2e79[39]; ///< 0x2E79
+    s32 posX; ///< 0x2EA0
+    s32 posY; ///< 0x2EA4
+    s32 posZ; ///< 0x2EA8
+    u8 unk2eac[4]; ///< 0x2EAC
+    s32 prevPosX; ///< 0x2EB0
+    s32 prevPosY; ///< 0x2EB4
+    s32 prevPosZ; ///< 0x2EB8
+    u8 unk2ebc[4]; ///< 0x2EBC
+    s32 srcPosX; ///< 0x2EC0
+    s32 srcPosY; ///< 0x2EC4
+    s32 srcPosZ; ///< 0x2EC8
+    u8 unk2ecc[4]; ///< 0x2ECC
+} fldPCRollWork;
+SIZE_ASSERT(fldPCRollWork, 11984);
+OFFSET_ASSERT(fldPCRollWork, unk0, 0);
+OFFSET_ASSERT(fldPCRollWork, flags, 11896);
+OFFSET_ASSERT(fldPCRollWork, unk2e79, 11897);
+OFFSET_ASSERT(fldPCRollWork, posX, 11936);
+OFFSET_ASSERT(fldPCRollWork, posY, 11940);
+OFFSET_ASSERT(fldPCRollWork, posZ, 11944);
+OFFSET_ASSERT(fldPCRollWork, unk2eac, 11948);
+OFFSET_ASSERT(fldPCRollWork, prevPosX, 11952);
+OFFSET_ASSERT(fldPCRollWork, prevPosY, 11956);
+OFFSET_ASSERT(fldPCRollWork, prevPosZ, 11960);
+OFFSET_ASSERT(fldPCRollWork, unk2ebc, 11964);
+OFFSET_ASSERT(fldPCRollWork, srcPosX, 11968);
+OFFSET_ASSERT(fldPCRollWork, srcPosY, 11972);
+OFFSET_ASSERT(fldPCRollWork, srcPosZ, 11976);
+OFFSET_ASSERT(fldPCRollWork, unk2ecc, 11980);
+
+/// Size 0x30C0.
+typedef struct fldPCRotWork_tag
+{
+    u8 unk0[12304]; ///< 0x0
+    s32 rotX; ///< 0x3010
+    s32 rotY; ///< 0x3014
+    s32 rotZ; ///< 0x3018
+    u8 unk301c[84]; ///< 0x301C
+    s8 flags; ///< 0x3070
+    u8 unk3071[7]; ///< 0x3071
+    s64 pNodeMain; ///< 0x3078
+    s64 pNodeSub; ///< 0x3080
+    s64 pNodeChild; ///< 0x3088
+    u8 unk3090[8]; ///< 0x3090
+    s64 pNodeAim; ///< 0x3098
+    u8 unk30a0[12]; ///< 0x30A0
+    f32 eulerX; ///< 0x30AC
+    u8 unk30b0[8]; ///< 0x30B0
+    f32 eulerZ; ///< 0x30B8
+    u8 pad_30bc[4]; ///< 0x30BC
+} fldPCRotWork;
+SIZE_ASSERT(fldPCRotWork, 12480);
+OFFSET_ASSERT(fldPCRotWork, unk0, 0);
+OFFSET_ASSERT(fldPCRotWork, rotX, 12304);
+OFFSET_ASSERT(fldPCRotWork, rotY, 12308);
+OFFSET_ASSERT(fldPCRotWork, rotZ, 12312);
+OFFSET_ASSERT(fldPCRotWork, unk301c, 12316);
+OFFSET_ASSERT(fldPCRotWork, flags, 12400);
+OFFSET_ASSERT(fldPCRotWork, unk3071, 12401);
+OFFSET_ASSERT(fldPCRotWork, pNodeMain, 12408);
+OFFSET_ASSERT(fldPCRotWork, pNodeSub, 12416);
+OFFSET_ASSERT(fldPCRotWork, pNodeChild, 12424);
+OFFSET_ASSERT(fldPCRotWork, unk3090, 12432);
+OFFSET_ASSERT(fldPCRotWork, pNodeAim, 12440);
+OFFSET_ASSERT(fldPCRotWork, unk30a0, 12448);
+OFFSET_ASSERT(fldPCRotWork, eulerX, 12460);
+OFFSET_ASSERT(fldPCRotWork, unk30b0, 12464);
+OFFSET_ASSERT(fldPCRotWork, eulerZ, 12472);
+
+/// Size 0xE21.
+typedef struct fldPCSearchLightQuery_tag
+{
+    u8 unk0[3616]; ///< 0x0
+    u8 flags; ///< 0xE20
+} fldPCSearchLightQuery;
+SIZE_ASSERT(fldPCSearchLightQuery, 3617);
+OFFSET_ASSERT(fldPCSearchLightQuery, unk0, 0);
+OFFSET_ASSERT(fldPCSearchLightQuery, flags, 3616);
+
+/// Size 0xE21.
+typedef struct fldPCSearchLightWork_tag
+{
+    u8 unk0[3616]; ///< 0x0
+    u8 flags; ///< 0xE20
+} fldPCSearchLightWork;
+SIZE_ASSERT(fldPCSearchLightWork, 3617);
+OFFSET_ASSERT(fldPCSearchLightWork, unk0, 0);
+OFFSET_ASSERT(fldPCSearchLightWork, flags, 3616);
+
+/// Size 0x3378.
+typedef struct fldPCSearchModeWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pTask; ///< 0xF8
+    u8 unk100[416]; ///< 0x100
+    s64 pResrcUnit; ///< 0x2A0
+    u8 unk2a8[904]; ///< 0x2A8
+    s64 pSearchTask; ///< 0x630
+    u8 unk638[9752]; ///< 0x638
+    s16 state; ///< 0x2C50
+    u8 unk2c52[2]; ///< 0x2C52
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[96]; ///< 0x2C58
+    s16 subState; ///< 0x2CB8
+    u8 unk2cba[951]; ///< 0x2CBA
+    s8 searchFlags; ///< 0x3071
+    u8 unk3072[534]; ///< 0x3072
+    s32 searchCount; ///< 0x3288
+    u8 unk328c[232]; ///< 0x328C
+    s32 modeFlags; ///< 0x3374
+} fldPCSearchModeWork;
+SIZE_ASSERT(fldPCSearchModeWork, 13176);
+OFFSET_ASSERT(fldPCSearchModeWork, unk0, 0);
+OFFSET_ASSERT(fldPCSearchModeWork, pTask, 248);
+OFFSET_ASSERT(fldPCSearchModeWork, unk100, 256);
+OFFSET_ASSERT(fldPCSearchModeWork, pResrcUnit, 672);
+OFFSET_ASSERT(fldPCSearchModeWork, unk2a8, 680);
+OFFSET_ASSERT(fldPCSearchModeWork, pSearchTask, 1584);
+OFFSET_ASSERT(fldPCSearchModeWork, unk638, 1592);
+OFFSET_ASSERT(fldPCSearchModeWork, state, 11344);
+OFFSET_ASSERT(fldPCSearchModeWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCSearchModeWork, flags, 11348);
+OFFSET_ASSERT(fldPCSearchModeWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPCSearchModeWork, subState, 11448);
+OFFSET_ASSERT(fldPCSearchModeWork, unk2cba, 11450);
+OFFSET_ASSERT(fldPCSearchModeWork, searchFlags, 12401);
+OFFSET_ASSERT(fldPCSearchModeWork, unk3072, 12402);
+OFFSET_ASSERT(fldPCSearchModeWork, searchCount, 12936);
+OFFSET_ASSERT(fldPCSearchModeWork, unk328c, 12940);
+OFFSET_ASSERT(fldPCSearchModeWork, modeFlags, 13172);
+
+/// Size 0x38.
+typedef struct fldPCSearch_tag
+{
+    s32 posX; ///< 0x0
+    s32 posY; ///< 0x4
+    s32 posZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 prevPosX; ///< 0x10
+    s32 prevPosY; ///< 0x14
+    s32 prevPosZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 timer; ///< 0x20
+    s32 scale; ///< 0x24
+    u8 isActive; ///< 0x28
+    u8 unk29[1]; ///< 0x29
+    s16 index; ///< 0x2A
+    u8 unk2c[4]; ///< 0x2C
+    s64 pTarget; ///< 0x30
+} fldPCSearch;
+SIZE_ASSERT(fldPCSearch, 56);
+OFFSET_ASSERT(fldPCSearch, posX, 0);
+OFFSET_ASSERT(fldPCSearch, posY, 4);
+OFFSET_ASSERT(fldPCSearch, posZ, 8);
+OFFSET_ASSERT(fldPCSearch, unkc, 12);
+OFFSET_ASSERT(fldPCSearch, prevPosX, 16);
+OFFSET_ASSERT(fldPCSearch, prevPosY, 20);
+OFFSET_ASSERT(fldPCSearch, prevPosZ, 24);
+OFFSET_ASSERT(fldPCSearch, unk1c, 28);
+OFFSET_ASSERT(fldPCSearch, timer, 32);
+OFFSET_ASSERT(fldPCSearch, scale, 36);
+OFFSET_ASSERT(fldPCSearch, isActive, 40);
+OFFSET_ASSERT(fldPCSearch, unk29, 41);
+OFFSET_ASSERT(fldPCSearch, index, 42);
+OFFSET_ASSERT(fldPCSearch, unk2c, 44);
+OFFSET_ASSERT(fldPCSearch, pTarget, 48);
+
+/// Size 0x2EBC.
+typedef struct fldPCSlide_tag
+{
+    u8 unk0[11896]; ///< 0x0
+    s8 flags; ///< 0x2E78
+    u8 unk2e79[23]; ///< 0x2E79
+    s32 posX; ///< 0x2E90
+    s32 posY; ///< 0x2E94
+    s32 posZ; ///< 0x2E98
+    u8 unk2e9c[4]; ///< 0x2E9C
+    s32 dstPosX; ///< 0x2EA0
+    s32 dstPosY; ///< 0x2EA4
+    s32 dstPosZ; ///< 0x2EA8
+    u8 unk2eac[4]; ///< 0x2EAC
+    s32 refPosX; ///< 0x2EB0
+    s32 refPosY; ///< 0x2EB4
+    s32 refPosZ; ///< 0x2EB8
+} fldPCSlide;
+SIZE_ASSERT(fldPCSlide, 11964);
+OFFSET_ASSERT(fldPCSlide, unk0, 0);
+OFFSET_ASSERT(fldPCSlide, flags, 11896);
+OFFSET_ASSERT(fldPCSlide, unk2e79, 11897);
+OFFSET_ASSERT(fldPCSlide, posX, 11920);
+OFFSET_ASSERT(fldPCSlide, posY, 11924);
+OFFSET_ASSERT(fldPCSlide, posZ, 11928);
+OFFSET_ASSERT(fldPCSlide, unk2e9c, 11932);
+OFFSET_ASSERT(fldPCSlide, dstPosX, 11936);
+OFFSET_ASSERT(fldPCSlide, dstPosY, 11940);
+OFFSET_ASSERT(fldPCSlide, dstPosZ, 11944);
+OFFSET_ASSERT(fldPCSlide, unk2eac, 11948);
+OFFSET_ASSERT(fldPCSlide, refPosX, 11952);
+OFFSET_ASSERT(fldPCSlide, refPosY, 11956);
+OFFSET_ASSERT(fldPCSlide, refPosZ, 11960);
+
+/// Size 0x5E7.
+typedef struct fldPCSneakFlags_tag
+{
+    u8 unk0[1510]; ///< 0x0
+    u8 flags; ///< 0x5E6
+} fldPCSneakFlags;
+SIZE_ASSERT(fldPCSneakFlags, 1511);
+OFFSET_ASSERT(fldPCSneakFlags, unk0, 0);
+OFFSET_ASSERT(fldPCSneakFlags, flags, 1510);
+
+/// Size 0xC.
+typedef struct fldPCSortItem_tag
+{
+    u8 unk0[8]; ///< 0x0
+    f32 sortKey; ///< 0x8
+} fldPCSortItem;
+SIZE_ASSERT(fldPCSortItem, 12);
+OFFSET_ASSERT(fldPCSortItem, unk0, 0);
+OFFSET_ASSERT(fldPCSortItem, sortKey, 8);
+
+/// Size 0xC.
+typedef struct fldPCSortKey_tag
+{
+    u8 unk0[8]; ///< 0x0
+    f32 value; ///< 0x8
+} fldPCSortKey;
+SIZE_ASSERT(fldPCSortKey, 12);
+OFFSET_ASSERT(fldPCSortKey, unk0, 0);
+OFFSET_ASSERT(fldPCSortKey, value, 8);
+
+/// Size 0x2C60.
+typedef struct fldPCStateHitWork_tag
+{
+    u8 unk0[11348]; ///< 0x0
+    s16 hitFlags; ///< 0x2C54
+    u8 unk2c56[6]; ///< 0x2C56
+    s32 hitState; ///< 0x2C5C
+} fldPCStateHitWork;
+SIZE_ASSERT(fldPCStateHitWork, 11360);
+OFFSET_ASSERT(fldPCStateHitWork, unk0, 0);
+OFFSET_ASSERT(fldPCStateHitWork, hitFlags, 11348);
+OFFSET_ASSERT(fldPCStateHitWork, unk2c56, 11350);
+OFFSET_ASSERT(fldPCStateHitWork, hitState, 11356);
+
+/// Size 0x5E2.
+typedef struct fldPCStateView_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+} fldPCStateView;
+SIZE_ASSERT(fldPCStateView, 1506);
+OFFSET_ASSERT(fldPCStateView, unk0, 0);
+OFFSET_ASSERT(fldPCStateView, state, 1504);
+
+/// Size 0x5E2.
+typedef struct fldPCStateWork_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+} fldPCStateWork;
+SIZE_ASSERT(fldPCStateWork, 1506);
+OFFSET_ASSERT(fldPCStateWork, unk0, 0);
+OFFSET_ASSERT(fldPCStateWork, state, 1504);
+
+/// Size 0x648.
+typedef struct fldPCStatus_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[98]; ///< 0x5E2
+    s32 flags; ///< 0x644
+} fldPCStatus;
+SIZE_ASSERT(fldPCStatus, 1608);
+OFFSET_ASSERT(fldPCStatus, unk0, 0);
+OFFSET_ASSERT(fldPCStatus, state, 1504);
+OFFSET_ASSERT(fldPCStatus, unk5e2, 1506);
+OFFSET_ASSERT(fldPCStatus, flags, 1604);
+
+/// Size 0x3588.
+typedef struct fldPCStealthActionWork_tag
+{
+    u8 unk0[256]; ///< 0x0
+    s64 pCamera; ///< 0x100
+    u8 unk108[1320]; ///< 0x108
+    s64 pLockOnTarget; ///< 0x630
+    u8 unk638[8]; ///< 0x638
+    s64 pEplData; ///< 0x640
+    u8 unk648[160]; ///< 0x648
+    s64 pPrevTask; ///< 0x6E8
+    u8 unk6f0[9668]; ///< 0x6F0
+    s32 flags; ///< 0x2CB4
+    u8 unk2cb8[88]; ///< 0x2CB8
+    f32 savedPosX; ///< 0x2D10
+    f32 savedPosY; ///< 0x2D14
+    f32 savedPosZ; ///< 0x2D18
+    u8 unk2d1c[20]; ///< 0x2D1C
+    f32 homeX; ///< 0x2D30
+    f32 homeY; ///< 0x2D34
+    f32 homeZ; ///< 0x2D38
+    u8 unk2d3c[1044]; ///< 0x2D3C
+    s64 pSavePos; ///< 0x3150
+    u8 unk3158[8]; ///< 0x3158
+    f32 targetX; ///< 0x3160
+    f32 targetY; ///< 0x3164
+    f32 targetZ; ///< 0x3168
+    u8 unk316c[101]; ///< 0x316C
+    u8 actionState; ///< 0x31D1
+    u8 moveFlags; ///< 0x31D2
+    u8 unk31d3[1]; ///< 0x31D3
+    s32 emyIndex; ///< 0x31D4
+    s32 attackCount; ///< 0x31D8
+    u8 unk31dc[16]; ///< 0x31DC
+    f32 dist; ///< 0x31EC
+    u8 unk31f0[856]; ///< 0x31F0
+    s64 pEffect; ///< 0x3548
+    u8 unk3550[16]; ///< 0x3550
+    s64 pFollowTask; ///< 0x3560
+    u8 unk3568[16]; ///< 0x3568
+    s64 taskId; ///< 0x3578
+    s64 pTask; ///< 0x3580
+} fldPCStealthActionWork;
+SIZE_ASSERT(fldPCStealthActionWork, 13704);
+OFFSET_ASSERT(fldPCStealthActionWork, unk0, 0);
+OFFSET_ASSERT(fldPCStealthActionWork, pCamera, 256);
+OFFSET_ASSERT(fldPCStealthActionWork, unk108, 264);
+OFFSET_ASSERT(fldPCStealthActionWork, pLockOnTarget, 1584);
+OFFSET_ASSERT(fldPCStealthActionWork, unk638, 1592);
+OFFSET_ASSERT(fldPCStealthActionWork, pEplData, 1600);
+OFFSET_ASSERT(fldPCStealthActionWork, unk648, 1608);
+OFFSET_ASSERT(fldPCStealthActionWork, pPrevTask, 1768);
+OFFSET_ASSERT(fldPCStealthActionWork, unk6f0, 1776);
+OFFSET_ASSERT(fldPCStealthActionWork, flags, 11444);
+OFFSET_ASSERT(fldPCStealthActionWork, unk2cb8, 11448);
+OFFSET_ASSERT(fldPCStealthActionWork, savedPosX, 11536);
+OFFSET_ASSERT(fldPCStealthActionWork, savedPosY, 11540);
+OFFSET_ASSERT(fldPCStealthActionWork, savedPosZ, 11544);
+OFFSET_ASSERT(fldPCStealthActionWork, unk2d1c, 11548);
+OFFSET_ASSERT(fldPCStealthActionWork, homeX, 11568);
+OFFSET_ASSERT(fldPCStealthActionWork, homeY, 11572);
+OFFSET_ASSERT(fldPCStealthActionWork, homeZ, 11576);
+OFFSET_ASSERT(fldPCStealthActionWork, unk2d3c, 11580);
+OFFSET_ASSERT(fldPCStealthActionWork, pSavePos, 12624);
+OFFSET_ASSERT(fldPCStealthActionWork, unk3158, 12632);
+OFFSET_ASSERT(fldPCStealthActionWork, targetX, 12640);
+OFFSET_ASSERT(fldPCStealthActionWork, targetY, 12644);
+OFFSET_ASSERT(fldPCStealthActionWork, targetZ, 12648);
+OFFSET_ASSERT(fldPCStealthActionWork, unk316c, 12652);
+OFFSET_ASSERT(fldPCStealthActionWork, actionState, 12753);
+OFFSET_ASSERT(fldPCStealthActionWork, moveFlags, 12754);
+OFFSET_ASSERT(fldPCStealthActionWork, unk31d3, 12755);
+OFFSET_ASSERT(fldPCStealthActionWork, emyIndex, 12756);
+OFFSET_ASSERT(fldPCStealthActionWork, attackCount, 12760);
+OFFSET_ASSERT(fldPCStealthActionWork, unk31dc, 12764);
+OFFSET_ASSERT(fldPCStealthActionWork, dist, 12780);
+OFFSET_ASSERT(fldPCStealthActionWork, unk31f0, 12784);
+OFFSET_ASSERT(fldPCStealthActionWork, pEffect, 13640);
+OFFSET_ASSERT(fldPCStealthActionWork, unk3550, 13648);
+OFFSET_ASSERT(fldPCStealthActionWork, pFollowTask, 13664);
+OFFSET_ASSERT(fldPCStealthActionWork, unk3568, 13672);
+OFFSET_ASSERT(fldPCStealthActionWork, taskId, 13688);
+OFFSET_ASSERT(fldPCStealthActionWork, pTask, 13696);
+
+/// Size 0xB63.
+typedef struct fldPCStealthWork_tag
+{
+    u8 unk0[2914]; ///< 0x0
+    u8 flags; ///< 0xB62
+} fldPCStealthWork;
+SIZE_ASSERT(fldPCStealthWork, 2915);
+OFFSET_ASSERT(fldPCStealthWork, unk0, 0);
+OFFSET_ASSERT(fldPCStealthWork, flags, 2914);
+
+/// Size 0xB8C.
+typedef struct fldPCSync_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[1438]; ///< 0x5E2
+    s32 curTick; ///< 0xB80
+    u8 unkb84[4]; ///< 0xB84
+    s32 prevTick; ///< 0xB88
+} fldPCSync;
+SIZE_ASSERT(fldPCSync, 2956);
+OFFSET_ASSERT(fldPCSync, unk0, 0);
+OFFSET_ASSERT(fldPCSync, state, 1504);
+OFFSET_ASSERT(fldPCSync, unk5e2, 1506);
+OFFSET_ASSERT(fldPCSync, curTick, 2944);
+OFFSET_ASSERT(fldPCSync, unkb84, 2948);
+OFFSET_ASSERT(fldPCSync, prevTick, 2952);
+
+/// Size 0x31F8.
+typedef struct fldPCTargetEnemyWork_tag
+{
+    u8 unk0[11344]; ///< 0x0
+    s16 state; ///< 0x2C50
+    u8 unk2c52[1438]; ///< 0x2C52
+    s32 enemyId; ///< 0x31F0
+    u8 unk31f4[4]; ///< 0x31F4
+} fldPCTargetEnemyWork;
+SIZE_ASSERT(fldPCTargetEnemyWork, 12792);
+OFFSET_ASSERT(fldPCTargetEnemyWork, unk0, 0);
+OFFSET_ASSERT(fldPCTargetEnemyWork, state, 11344);
+OFFSET_ASSERT(fldPCTargetEnemyWork, unk2c52, 11346);
+OFFSET_ASSERT(fldPCTargetEnemyWork, enemyId, 12784);
+OFFSET_ASSERT(fldPCTargetEnemyWork, unk31f4, 12788);
+
+/// Size 0x50.
+typedef struct fldPCTaskDropNode_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
+} fldPCTaskDropNode;
+SIZE_ASSERT(fldPCTaskDropNode, 80);
+OFFSET_ASSERT(fldPCTaskDropNode, unk0, 0);
+OFFSET_ASSERT(fldPCTaskDropNode, unk48, 72);
+
+/// Size 0x50.
+typedef struct fldPCTaskDropRef_tag
+{
+    u8 unk0[72]; ///< 0x0
+    fldPCTaskDropTarget *pTarget; ///< 0x48
+} fldPCTaskDropRef;
+SIZE_ASSERT(fldPCTaskDropRef, 80);
+OFFSET_ASSERT(fldPCTaskDropRef, unk0, 0);
+OFFSET_ASSERT(fldPCTaskDropRef, pTarget, 72);
+
+/// Size 0x100.
+typedef struct fldPCTaskDropTarget_tag
+{
+    u8 unk0[248]; ///< 0x0
+    fldPCTaskDropNode *unkf8; ///< 0xF8
+} fldPCTaskDropTarget;
+SIZE_ASSERT(fldPCTaskDropTarget, 256);
+OFFSET_ASSERT(fldPCTaskDropTarget, unk0, 0);
+OFFSET_ASSERT(fldPCTaskDropTarget, unkf8, 248);
+
+/// Size 0x40.
+typedef struct fldPCTransform_tag
+{
+    f32 vecX; ///< 0x0
+    f32 m00; ///< 0x4
+    f32 m01; ///< 0x8
+    f32 m02; ///< 0xC
+    f32 m03; ///< 0x10
+    f32 m10; ///< 0x14
+    f32 m11; ///< 0x18
+    f32 m12; ///< 0x1C
+    f32 m13; ///< 0x20
+    f32 m20; ///< 0x24
+    f32 m21; ///< 0x28
+    f32 m22; ///< 0x2C
+    f32 m23; ///< 0x30
+    f32 m30; ///< 0x34
+    f32 m31; ///< 0x38
+    f32 m32; ///< 0x3C
+} fldPCTransform;
+SIZE_ASSERT(fldPCTransform, 64);
+OFFSET_ASSERT(fldPCTransform, vecX, 0);
+OFFSET_ASSERT(fldPCTransform, m00, 4);
+OFFSET_ASSERT(fldPCTransform, m01, 8);
+OFFSET_ASSERT(fldPCTransform, m02, 12);
+OFFSET_ASSERT(fldPCTransform, m03, 16);
+OFFSET_ASSERT(fldPCTransform, m10, 20);
+OFFSET_ASSERT(fldPCTransform, m11, 24);
+OFFSET_ASSERT(fldPCTransform, m12, 28);
+OFFSET_ASSERT(fldPCTransform, m13, 32);
+OFFSET_ASSERT(fldPCTransform, m20, 36);
+OFFSET_ASSERT(fldPCTransform, m21, 40);
+OFFSET_ASSERT(fldPCTransform, m22, 44);
+OFFSET_ASSERT(fldPCTransform, m23, 48);
+OFFSET_ASSERT(fldPCTransform, m30, 52);
+OFFSET_ASSERT(fldPCTransform, m31, 56);
+OFFSET_ASSERT(fldPCTransform, m32, 60);
+
+/// Size 0xE28.
+typedef struct fldPCUnit_tag
+{
+    u8 unk0[3584]; ///< 0x0
+    s32 posX; ///< 0xE00
+    s32 posY; ///< 0xE04
+    s32 posZ; ///< 0xE08
+    u8 unke0c[4]; ///< 0xE0C
+    s32 velX; ///< 0xE10
+    s32 velY; ///< 0xE14
+    s32 velZ; ///< 0xE18
+    u8 unke1c[4]; ///< 0xE1C
+    s16 flags; ///< 0xE20
+    u8 unke22[6]; ///< 0xE22
+} fldPCUnit;
+SIZE_ASSERT(fldPCUnit, 3624);
+OFFSET_ASSERT(fldPCUnit, unk0, 0);
+OFFSET_ASSERT(fldPCUnit, posX, 3584);
+OFFSET_ASSERT(fldPCUnit, posY, 3588);
+OFFSET_ASSERT(fldPCUnit, posZ, 3592);
+OFFSET_ASSERT(fldPCUnit, unke0c, 3596);
+OFFSET_ASSERT(fldPCUnit, velX, 3600);
+OFFSET_ASSERT(fldPCUnit, velY, 3604);
+OFFSET_ASSERT(fldPCUnit, velZ, 3608);
+OFFSET_ASSERT(fldPCUnit, unke1c, 3612);
+OFFSET_ASSERT(fldPCUnit, flags, 3616);
+OFFSET_ASSERT(fldPCUnit, unke22, 3618);
+
+/// Size 0x10.
+typedef struct fldPCVec3_tag
+{
+    f32 posZ; ///< 0x0
+    f32 x; ///< 0x4
+    f32 y; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldPCVec3;
+SIZE_ASSERT(fldPCVec3, 16);
+OFFSET_ASSERT(fldPCVec3, posZ, 0);
+OFFSET_ASSERT(fldPCVec3, x, 4);
+OFFSET_ASSERT(fldPCVec3, y, 8);
+OFFSET_ASSERT(fldPCVec3, unkc, 12);
+
+/// Size 0xA08.
+typedef struct fldPCWireMove_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[846]; ///< 0x5E2
+    s64 pTask; ///< 0x930
+    s64 taskKey; ///< 0x938
+    u8 unk940[193]; ///< 0x940
+    u8 flags; ///< 0xA01
+    s16 level; ///< 0xA02
+    u8 pad_a04[4]; ///< 0xA04
+} fldPCWireMove;
+SIZE_ASSERT(fldPCWireMove, 2568);
+OFFSET_ASSERT(fldPCWireMove, unk0, 0);
+OFFSET_ASSERT(fldPCWireMove, state, 1504);
+OFFSET_ASSERT(fldPCWireMove, unk5e2, 1506);
+OFFSET_ASSERT(fldPCWireMove, pTask, 2352);
+OFFSET_ASSERT(fldPCWireMove, taskKey, 2360);
+OFFSET_ASSERT(fldPCWireMove, unk940, 2368);
+OFFSET_ASSERT(fldPCWireMove, flags, 2561);
+OFFSET_ASSERT(fldPCWireMove, level, 2562);
+
+/// Size 0x50.
+typedef struct fldPCWireSetupParam_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldPCWireSetupParam;
+SIZE_ASSERT(fldPCWireSetupParam, 80);
+OFFSET_ASSERT(fldPCWireSetupParam, unk0, 0);
+OFFSET_ASSERT(fldPCWireSetupParam, pWork, 72);
+
+/// Size 0x30C8.
+typedef struct fldPCWireSetupWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    fldPCWireSetupParam *pParam; ///< 0xF8
+    u8 unk100[1008]; ///< 0x100
+    s64 pResrc; ///< 0x4F0
+    u8 unk4f8[312]; ///< 0x4F8
+    s64 pPanel; ///< 0x630
+    u8 unk638[10600]; ///< 0x638
+    s64 pAlignUnit; ///< 0x2FA0
+    s64 alignCache; ///< 0x2FA8
+    s64 bgId; ///< 0x2FB0
+    u8 unk2fb8[8]; ///< 0x2FB8
+    f32 homeX; ///< 0x2FC0
+    f32 homeY; ///< 0x2FC4
+    f32 homeZ; ///< 0x2FC8
+    u8 unk2fcc[52]; ///< 0x2FCC
+    s32 savePosX; ///< 0x3000
+    s32 savePosY; ///< 0x3004
+    s32 savePosZ; ///< 0x3008
+    u8 unk300c[20]; ///< 0x300C
+    f32 posX; ///< 0x3020
+    f32 posY; ///< 0x3024
+    f32 posZ; ///< 0x3028
+    u8 unk302c[36]; ///< 0x302C
+    s32 rotQuat; ///< 0x3050
+    s32 unk3054; ///< 0x3054
+    s32 unk3058; ///< 0x3058
+    s32 unk305c; ///< 0x305C
+    s32 hitFlag; ///< 0x3060
+    f32 offX; ///< 0x3064
+    s32 offFlag; ///< 0x3068
+    f32 offY; ///< 0x306C
+    u8 unk3070[6]; ///< 0x3070
+    s16 alignIndex; ///< 0x3076
+    u8 unk3078[8]; ///< 0x3078
+    s64 pHelperNode; ///< 0x3080
+    s64 pTelescopicNode; ///< 0x3088
+    s64 pAttachNode; ///< 0x3090
+    s64 pNode; ///< 0x3098
+    u8 unk30a0[4]; ///< 0x30A0
+    f32 angle; ///< 0x30A4
+    u8 unk30a8[24]; ///< 0x30A8
+    s64 scale; ///< 0x30C0
+} fldPCWireSetupWork;
+SIZE_ASSERT(fldPCWireSetupWork, 12488);
+OFFSET_ASSERT(fldPCWireSetupWork, unk0, 0);
+OFFSET_ASSERT(fldPCWireSetupWork, pParam, 248);
+OFFSET_ASSERT(fldPCWireSetupWork, unk100, 256);
+OFFSET_ASSERT(fldPCWireSetupWork, pResrc, 1264);
+OFFSET_ASSERT(fldPCWireSetupWork, unk4f8, 1272);
+OFFSET_ASSERT(fldPCWireSetupWork, pPanel, 1584);
+OFFSET_ASSERT(fldPCWireSetupWork, unk638, 1592);
+OFFSET_ASSERT(fldPCWireSetupWork, pAlignUnit, 12192);
+OFFSET_ASSERT(fldPCWireSetupWork, alignCache, 12200);
+OFFSET_ASSERT(fldPCWireSetupWork, bgId, 12208);
+OFFSET_ASSERT(fldPCWireSetupWork, unk2fb8, 12216);
+OFFSET_ASSERT(fldPCWireSetupWork, homeX, 12224);
+OFFSET_ASSERT(fldPCWireSetupWork, homeY, 12228);
+OFFSET_ASSERT(fldPCWireSetupWork, homeZ, 12232);
+OFFSET_ASSERT(fldPCWireSetupWork, unk2fcc, 12236);
+OFFSET_ASSERT(fldPCWireSetupWork, savePosX, 12288);
+OFFSET_ASSERT(fldPCWireSetupWork, savePosY, 12292);
+OFFSET_ASSERT(fldPCWireSetupWork, savePosZ, 12296);
+OFFSET_ASSERT(fldPCWireSetupWork, unk300c, 12300);
+OFFSET_ASSERT(fldPCWireSetupWork, posX, 12320);
+OFFSET_ASSERT(fldPCWireSetupWork, posY, 12324);
+OFFSET_ASSERT(fldPCWireSetupWork, posZ, 12328);
+OFFSET_ASSERT(fldPCWireSetupWork, unk302c, 12332);
+OFFSET_ASSERT(fldPCWireSetupWork, rotQuat, 12368);
+OFFSET_ASSERT(fldPCWireSetupWork, unk3054, 12372);
+OFFSET_ASSERT(fldPCWireSetupWork, unk3058, 12376);
+OFFSET_ASSERT(fldPCWireSetupWork, unk305c, 12380);
+OFFSET_ASSERT(fldPCWireSetupWork, hitFlag, 12384);
+OFFSET_ASSERT(fldPCWireSetupWork, offX, 12388);
+OFFSET_ASSERT(fldPCWireSetupWork, offFlag, 12392);
+OFFSET_ASSERT(fldPCWireSetupWork, offY, 12396);
+OFFSET_ASSERT(fldPCWireSetupWork, unk3070, 12400);
+OFFSET_ASSERT(fldPCWireSetupWork, alignIndex, 12406);
+OFFSET_ASSERT(fldPCWireSetupWork, unk3078, 12408);
+OFFSET_ASSERT(fldPCWireSetupWork, pHelperNode, 12416);
+OFFSET_ASSERT(fldPCWireSetupWork, pTelescopicNode, 12424);
+OFFSET_ASSERT(fldPCWireSetupWork, pAttachNode, 12432);
+OFFSET_ASSERT(fldPCWireSetupWork, pNode, 12440);
+OFFSET_ASSERT(fldPCWireSetupWork, unk30a0, 12448);
+OFFSET_ASSERT(fldPCWireSetupWork, angle, 12452);
+OFFSET_ASSERT(fldPCWireSetupWork, unk30a8, 12456);
+OFFSET_ASSERT(fldPCWireSetupWork, scale, 12480);
+
+/// Size 0xA58.
+typedef struct fldPCWireSpeed_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 state; ///< 0x5E0
+    u8 unk5e2[1134]; ///< 0x5E2
+    f32 wireSpeedX; ///< 0xA50
+    f32 wireSpeedY; ///< 0xA54
+} fldPCWireSpeed;
+SIZE_ASSERT(fldPCWireSpeed, 2648);
+OFFSET_ASSERT(fldPCWireSpeed, unk0, 0);
+OFFSET_ASSERT(fldPCWireSpeed, state, 1504);
+OFFSET_ASSERT(fldPCWireSpeed, unk5e2, 1506);
+OFFSET_ASSERT(fldPCWireSpeed, wireSpeedX, 2640);
+OFFSET_ASSERT(fldPCWireSpeed, wireSpeedY, 2644);
+
+/// Size 0x3430.
+typedef struct fldPC_tag
+{
+    u8 unk0[11348]; ///< 0x0
+    s32 flags; ///< 0x2C54
+    u8 unk2c58[1992]; ///< 0x2C58
+    s64 pTask; ///< 0x3420
+    s64 taskKey; ///< 0x3428
+} fldPC;
+SIZE_ASSERT(fldPC, 13360);
+OFFSET_ASSERT(fldPC, unk0, 0);
+OFFSET_ASSERT(fldPC, flags, 11348);
+OFFSET_ASSERT(fldPC, unk2c58, 11352);
+OFFSET_ASSERT(fldPC, pTask, 13344);
+OFFSET_ASSERT(fldPC, taskKey, 13352);
+
+/// Size 0x3528.
+typedef struct fldPcCameraCollisWork_tag
+{
+    u8 unk0[256]; ///< 0x0
+    s64 pCameraTask; ///< 0x100
+    u8 unk108[1320]; ///< 0x108
+    s64 pFieldTask; ///< 0x630
+    u8 unk638[8248]; ///< 0x638
+    s64 unit; ///< 0x2670
+    u8 unk2678[1500]; ///< 0x2678
+    _B6733AC314D88DA0C444A622E59D68DE stateFlags; ///< 0x2C54
+    u8 unk2c58[2136]; ///< 0x2C58
+    f32 yawAngle; ///< 0x34B0
+    u8 unk34b4[108]; ///< 0x34B4
+    s32 hitState; ///< 0x3520
+    u8 unk3524[4]; ///< 0x3524
+} fldPcCameraCollisWork;
+SIZE_ASSERT(fldPcCameraCollisWork, 13608);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk0, 0);
+OFFSET_ASSERT(fldPcCameraCollisWork, pCameraTask, 256);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk108, 264);
+OFFSET_ASSERT(fldPcCameraCollisWork, pFieldTask, 1584);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk638, 1592);
+OFFSET_ASSERT(fldPcCameraCollisWork, unit, 9840);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk2678, 9848);
+OFFSET_ASSERT(fldPcCameraCollisWork, stateFlags, 11348);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPcCameraCollisWork, yawAngle, 13488);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk34b4, 13492);
+OFFSET_ASSERT(fldPcCameraCollisWork, hitState, 13600);
+OFFSET_ASSERT(fldPcCameraCollisWork, unk3524, 13604);
+
+/// Size 0x50.
+typedef struct fldPcDngMapContext_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 pOwner; ///< 0x48
+} fldPcDngMapContext;
+SIZE_ASSERT(fldPcDngMapContext, 80);
+OFFSET_ASSERT(fldPcDngMapContext, unk0, 0);
+OFFSET_ASSERT(fldPcDngMapContext, pOwner, 72);
+
+/// Size 0x3280.
+typedef struct fldPcResetWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    s64 pEnvTask; ///< 0xF8
+    s64 pCameraTask; ///< 0x100
+    u8 unk108[1320]; ///< 0x108
+    s64 pPanelTask; ///< 0x630
+    u8 unk638[9756]; ///< 0x638
+    s32 stateFlags; ///< 0x2C54
+    u8 unk2c58[72]; ///< 0x2C58
+    s64 pResetTask; ///< 0x2CA0
+    u8 unk2ca8[424]; ///< 0x2CA8
+    s32 savedRotX; ///< 0x2E50
+    s32 savedRotY; ///< 0x2E54
+    s32 savedRotZ; ///< 0x2E58
+    u8 unk2e5c[916]; ///< 0x2E5C
+    s32 actionState; ///< 0x31F0
+    u8 unk31f4[132]; ///< 0x31F4
+    s16 resetFlags; ///< 0x3278
+    u8 unk327a[2]; ///< 0x327A
+    s32 resetTimer; ///< 0x327C
+} fldPcResetWork;
+SIZE_ASSERT(fldPcResetWork, 12928);
+OFFSET_ASSERT(fldPcResetWork, unk0, 0);
+OFFSET_ASSERT(fldPcResetWork, pEnvTask, 248);
+OFFSET_ASSERT(fldPcResetWork, pCameraTask, 256);
+OFFSET_ASSERT(fldPcResetWork, unk108, 264);
+OFFSET_ASSERT(fldPcResetWork, pPanelTask, 1584);
+OFFSET_ASSERT(fldPcResetWork, unk638, 1592);
+OFFSET_ASSERT(fldPcResetWork, stateFlags, 11348);
+OFFSET_ASSERT(fldPcResetWork, unk2c58, 11352);
+OFFSET_ASSERT(fldPcResetWork, pResetTask, 11424);
+OFFSET_ASSERT(fldPcResetWork, unk2ca8, 11432);
+OFFSET_ASSERT(fldPcResetWork, savedRotX, 11856);
+OFFSET_ASSERT(fldPcResetWork, savedRotY, 11860);
+OFFSET_ASSERT(fldPcResetWork, savedRotZ, 11864);
+OFFSET_ASSERT(fldPcResetWork, unk2e5c, 11868);
+OFFSET_ASSERT(fldPcResetWork, actionState, 12784);
+OFFSET_ASSERT(fldPcResetWork, unk31f4, 12788);
+OFFSET_ASSERT(fldPcResetWork, resetFlags, 12920);
+OFFSET_ASSERT(fldPcResetWork, unk327a, 12922);
+OFFSET_ASSERT(fldPcResetWork, resetTimer, 12924);
+
+/// Size 0x38.
+typedef struct fldPcSearchBcParam_tag
+{
+    s32 posX; ///< 0x0
+    s32 posY; ///< 0x4
+    s32 posZ; ///< 0x8
+    u8 unkc[28]; ///< 0xC
+    s16 searchFlags; ///< 0x28
+    s16 searchAngle; ///< 0x2A
+    u8 unk2c[4]; ///< 0x2C
+    s64 pWorkData; ///< 0x30
+} fldPcSearchBcParam;
+SIZE_ASSERT(fldPcSearchBcParam, 56);
+OFFSET_ASSERT(fldPcSearchBcParam, posX, 0);
+OFFSET_ASSERT(fldPcSearchBcParam, posY, 4);
+OFFSET_ASSERT(fldPcSearchBcParam, posZ, 8);
+OFFSET_ASSERT(fldPcSearchBcParam, unkc, 12);
+OFFSET_ASSERT(fldPcSearchBcParam, searchFlags, 40);
+OFFSET_ASSERT(fldPcSearchBcParam, searchAngle, 42);
+OFFSET_ASSERT(fldPcSearchBcParam, unk2c, 44);
+OFFSET_ASSERT(fldPcSearchBcParam, pWorkData, 48);
+
+/// Size 0x38.
+typedef struct fldPcSearchInitParam_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s32 posX; ///< 0x10
+    s32 posY; ///< 0x14
+    s32 posZ; ///< 0x18
+    u8 unk1c[8]; ///< 0x1C
+    s32 initScale; ///< 0x24
+    s16 initFlags; ///< 0x28
+    u8 unk2a[6]; ///< 0x2A
+    s64 pWorkData; ///< 0x30
+} fldPcSearchInitParam;
+SIZE_ASSERT(fldPcSearchInitParam, 56);
+OFFSET_ASSERT(fldPcSearchInitParam, unk0, 0);
+OFFSET_ASSERT(fldPcSearchInitParam, posX, 16);
+OFFSET_ASSERT(fldPcSearchInitParam, posY, 20);
+OFFSET_ASSERT(fldPcSearchInitParam, posZ, 24);
+OFFSET_ASSERT(fldPcSearchInitParam, unk1c, 28);
+OFFSET_ASSERT(fldPcSearchInitParam, initScale, 36);
+OFFSET_ASSERT(fldPcSearchInitParam, initFlags, 40);
+OFFSET_ASSERT(fldPcSearchInitParam, unk2a, 42);
+OFFSET_ASSERT(fldPcSearchInitParam, pWorkData, 48);
+
+/// Size 0x3EC.
+typedef struct fldUnitInfo_tag
+{
+    u8 unk0[1000]; ///< 0x0
+    s32 infoId; ///< 0x3E8
+} fldUnitInfo;
+SIZE_ASSERT(fldUnitInfo, 1004);
+OFFSET_ASSERT(fldUnitInfo, unk0, 0);
+OFFSET_ASSERT(fldUnitInfo, infoId, 1000);
+
+/// Size 0x5E2.
+typedef struct fldUnitView5E2C_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 mode; ///< 0x5E0
+} fldUnitView5E2C;
+SIZE_ASSERT(fldUnitView5E2C, 1506);
+OFFSET_ASSERT(fldUnitView5E2C, unk0, 0);
+OFFSET_ASSERT(fldUnitView5E2C, mode, 1504);
+
+/// Size 0x5E6.
+typedef struct fldUnitView5E6_tag
+{
+    u8 unk0[1509]; ///< 0x0
+    u8 flags; ///< 0x5E5
+} fldUnitView5E6;
+SIZE_ASSERT(fldUnitView5E6, 1510);
+OFFSET_ASSERT(fldUnitView5E6, unk0, 0);
+OFFSET_ASSERT(fldUnitView5E6, flags, 1509);
+
+/// Size 0x5E8.
+typedef struct fldUnitView5E8A_tag
+{
+    u8 unk0[1504]; ///< 0x0
+    s16 mode; ///< 0x5E0
+    u8 unk5e2[6]; ///< 0x5E2
+} fldUnitView5E8A;
+SIZE_ASSERT(fldUnitView5E8A, 1512);
+OFFSET_ASSERT(fldUnitView5E8A, unk0, 0);
+OFFSET_ASSERT(fldUnitView5E8A, mode, 1504);
+OFFSET_ASSERT(fldUnitView5E8A, unk5e2, 1506);
+
+/// Size 0x40.
+typedef struct gfdCameraInputMatrix_tag
+{
+    f32 col0X; ///< 0x0
+    f32 col0Y; ///< 0x4
+    f32 col0Z; ///< 0x8
+    f32 col0W; ///< 0xC
+    f32 col1X; ///< 0x10
+    f32 col1Y; ///< 0x14
+    f32 col1Z; ///< 0x18
+    f32 col1W; ///< 0x1C
+    f32 col2X; ///< 0x20
+    f32 col2Y; ///< 0x24
+    f32 col2Z; ///< 0x28
+    f32 col2W; ///< 0x2C
+    f32 col3X; ///< 0x30
+    f32 col3Y; ///< 0x34
+    f32 col3Z; ///< 0x38
+    f32 col3W; ///< 0x3C
+} gfdCameraInputMatrix;
+SIZE_ASSERT(gfdCameraInputMatrix, 64);
+OFFSET_ASSERT(gfdCameraInputMatrix, col0X, 0);
+OFFSET_ASSERT(gfdCameraInputMatrix, col0Y, 4);
+OFFSET_ASSERT(gfdCameraInputMatrix, col0Z, 8);
+OFFSET_ASSERT(gfdCameraInputMatrix, col0W, 12);
+OFFSET_ASSERT(gfdCameraInputMatrix, col1X, 16);
+OFFSET_ASSERT(gfdCameraInputMatrix, col1Y, 20);
+OFFSET_ASSERT(gfdCameraInputMatrix, col1Z, 24);
+OFFSET_ASSERT(gfdCameraInputMatrix, col1W, 28);
+OFFSET_ASSERT(gfdCameraInputMatrix, col2X, 32);
+OFFSET_ASSERT(gfdCameraInputMatrix, col2Y, 36);
+OFFSET_ASSERT(gfdCameraInputMatrix, col2Z, 40);
+OFFSET_ASSERT(gfdCameraInputMatrix, col2W, 44);
+OFFSET_ASSERT(gfdCameraInputMatrix, col3X, 48);
+OFFSET_ASSERT(gfdCameraInputMatrix, col3Y, 52);
+OFFSET_ASSERT(gfdCameraInputMatrix, col3Z, 56);
+OFFSET_ASSERT(gfdCameraInputMatrix, col3W, 60);
+
+/// Size 0x40.
+typedef struct gfdCameraMatrix_tag
+{
+    f32 col0X; ///< 0x0
+    f32 col0Y; ///< 0x4
+    f32 col0Z; ///< 0x8
+    f32 col0W; ///< 0xC
+    f32 col1X; ///< 0x10
+    f32 col1Y; ///< 0x14
+    f32 col1Z; ///< 0x18
+    f32 col1W; ///< 0x1C
+    f32 col2X; ///< 0x20
+    f32 col2Y; ///< 0x24
+    f32 col2Z; ///< 0x28
+    f32 col2W; ///< 0x2C
+    f32 col3X; ///< 0x30
+    f32 col3Y; ///< 0x34
+    f32 col3Z; ///< 0x38
+    f32 col3W; ///< 0x3C
+} gfdCameraMatrix;
+SIZE_ASSERT(gfdCameraMatrix, 64);
+OFFSET_ASSERT(gfdCameraMatrix, col0X, 0);
+OFFSET_ASSERT(gfdCameraMatrix, col0Y, 4);
+OFFSET_ASSERT(gfdCameraMatrix, col0Z, 8);
+OFFSET_ASSERT(gfdCameraMatrix, col0W, 12);
+OFFSET_ASSERT(gfdCameraMatrix, col1X, 16);
+OFFSET_ASSERT(gfdCameraMatrix, col1Y, 20);
+OFFSET_ASSERT(gfdCameraMatrix, col1Z, 24);
+OFFSET_ASSERT(gfdCameraMatrix, col1W, 28);
+OFFSET_ASSERT(gfdCameraMatrix, col2X, 32);
+OFFSET_ASSERT(gfdCameraMatrix, col2Y, 36);
+OFFSET_ASSERT(gfdCameraMatrix, col2Z, 40);
+OFFSET_ASSERT(gfdCameraMatrix, col2W, 44);
+OFFSET_ASSERT(gfdCameraMatrix, col3X, 48);
+OFFSET_ASSERT(gfdCameraMatrix, col3Y, 52);
+OFFSET_ASSERT(gfdCameraMatrix, col3Z, 56);
+OFFSET_ASSERT(gfdCameraMatrix, col3W, 60);
+
+/// Size 0xE0.
+typedef struct gfdCullInfo_tag
+{
+    _VmathVector4 planeFrustum[6]; ///< 0x0
+    _VmathVector3 vecFrustum[8]; ///< 0x60
+} gfdCullInfo;
+SIZE_ASSERT(gfdCullInfo, 224);
+OFFSET_ASSERT(gfdCullInfo, planeFrustum, 0);
+OFFSET_ASSERT(gfdCullInfo, vecFrustum, 96);
+
+/// Size 0x1C0.
+typedef struct gfdCamera_tag
+{
+    gfdObject object; ///< 0x0
+    _VmathMatrix4 view; ///< 0x20
+    _VmathMatrix4 projection; ///< 0x60
+    s32 flags; ///< 0xA0
+    u8 unka4[12]; ///< 0xA4
+    gfdCullInfo cull; ///< 0xB0
+    f32 nearClip; ///< 0x190
+    f32 farClip; ///< 0x194
+    f32 fovy; ///< 0x198
+    f32 aspect; ///< 0x19C
+    f32 roll; ///< 0x1A0
+    s32 dirty; ///< 0x1A4
+    void *sync; ///< 0x1A8
+    gfdReference ref; ///< 0x1B0
+    u8 unk1b4[4]; ///< 0x1B4
+    s64 pDirtyObj; ///< 0x1B8
+} gfdCamera;
+SIZE_ASSERT(gfdCamera, 448);
+OFFSET_ASSERT(gfdCamera, object, 0);
+OFFSET_ASSERT(gfdCamera, view, 32);
+OFFSET_ASSERT(gfdCamera, projection, 96);
+OFFSET_ASSERT(gfdCamera, flags, 160);
+OFFSET_ASSERT(gfdCamera, unka4, 164);
+OFFSET_ASSERT(gfdCamera, cull, 176);
+OFFSET_ASSERT(gfdCamera, nearClip, 400);
+OFFSET_ASSERT(gfdCamera, farClip, 404);
+OFFSET_ASSERT(gfdCamera, fovy, 408);
+OFFSET_ASSERT(gfdCamera, aspect, 412);
+OFFSET_ASSERT(gfdCamera, roll, 416);
+OFFSET_ASSERT(gfdCamera, dirty, 420);
+OFFSET_ASSERT(gfdCamera, sync, 424);
+OFFSET_ASSERT(gfdCamera, ref, 432);
+OFFSET_ASSERT(gfdCamera, unk1b4, 436);
+OFFSET_ASSERT(gfdCamera, pDirtyObj, 440);
+
+/// Size 0x80.
+typedef struct gfdCullCorners_tag
+{
+    s32 cornerAx; ///< 0x0
+    s32 cornerAy; ///< 0x4
+    s32 cornerAz; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 cornerBx; ///< 0x10
+    s32 cornerBy; ///< 0x14
+    s32 cornerBz; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 cornerCx; ///< 0x20
+    s32 cornerCy; ///< 0x24
+    s32 cornerCz; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 cornerDx; ///< 0x30
+    s32 cornerDy; ///< 0x34
+    s32 cornerDz; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    s32 cornerEx; ///< 0x40
+    s32 cornerEy; ///< 0x44
+    s32 cornerEz; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s32 cornerFx; ///< 0x50
+    s32 cornerFy; ///< 0x54
+    s32 cornerFz; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    s32 cornerGx; ///< 0x60
+    s32 cornerGy; ///< 0x64
+    s32 cornerGz; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    s32 cornerHx; ///< 0x70
+    s32 cornerHy; ///< 0x74
+    s32 cornerHz; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+} gfdCullCorners;
+SIZE_ASSERT(gfdCullCorners, 128);
+OFFSET_ASSERT(gfdCullCorners, cornerAx, 0);
+OFFSET_ASSERT(gfdCullCorners, cornerAy, 4);
+OFFSET_ASSERT(gfdCullCorners, cornerAz, 8);
+OFFSET_ASSERT(gfdCullCorners, unkc, 12);
+OFFSET_ASSERT(gfdCullCorners, cornerBx, 16);
+OFFSET_ASSERT(gfdCullCorners, cornerBy, 20);
+OFFSET_ASSERT(gfdCullCorners, cornerBz, 24);
+OFFSET_ASSERT(gfdCullCorners, unk1c, 28);
+OFFSET_ASSERT(gfdCullCorners, cornerCx, 32);
+OFFSET_ASSERT(gfdCullCorners, cornerCy, 36);
+OFFSET_ASSERT(gfdCullCorners, cornerCz, 40);
+OFFSET_ASSERT(gfdCullCorners, unk2c, 44);
+OFFSET_ASSERT(gfdCullCorners, cornerDx, 48);
+OFFSET_ASSERT(gfdCullCorners, cornerDy, 52);
+OFFSET_ASSERT(gfdCullCorners, cornerDz, 56);
+OFFSET_ASSERT(gfdCullCorners, unk3c, 60);
+OFFSET_ASSERT(gfdCullCorners, cornerEx, 64);
+OFFSET_ASSERT(gfdCullCorners, cornerEy, 68);
+OFFSET_ASSERT(gfdCullCorners, cornerEz, 72);
+OFFSET_ASSERT(gfdCullCorners, unk4c, 76);
+OFFSET_ASSERT(gfdCullCorners, cornerFx, 80);
+OFFSET_ASSERT(gfdCullCorners, cornerFy, 84);
+OFFSET_ASSERT(gfdCullCorners, cornerFz, 88);
+OFFSET_ASSERT(gfdCullCorners, unk5c, 92);
+OFFSET_ASSERT(gfdCullCorners, cornerGx, 96);
+OFFSET_ASSERT(gfdCullCorners, cornerGy, 100);
+OFFSET_ASSERT(gfdCullCorners, cornerGz, 104);
+OFFSET_ASSERT(gfdCullCorners, unk6c, 108);
+OFFSET_ASSERT(gfdCullCorners, cornerHx, 112);
+OFFSET_ASSERT(gfdCullCorners, cornerHy, 116);
+OFFSET_ASSERT(gfdCullCorners, cornerHz, 120);
+OFFSET_ASSERT(gfdCullCorners, unk7c, 124);
+
+/// Size 0x60.
+typedef struct gfdCullFrustumPlanes_tag
+{
+    f32 leftNx; ///< 0x0
+    f32 leftNy; ///< 0x4
+    f32 leftNz; ///< 0x8
+    f32 leftD; ///< 0xC
+    f32 rightNx; ///< 0x10
+    f32 rightNy; ///< 0x14
+    f32 rightNz; ///< 0x18
+    f32 rightD; ///< 0x1C
+    f32 bottomNx; ///< 0x20
+    f32 bottomNy; ///< 0x24
+    f32 bottomNz; ///< 0x28
+    f32 bottomD; ///< 0x2C
+    f32 topNx; ///< 0x30
+    f32 topNy; ///< 0x34
+    f32 topNz; ///< 0x38
+    f32 topD; ///< 0x3C
+    f32 nearNx; ///< 0x40
+    f32 nearNy; ///< 0x44
+    f32 nearNz; ///< 0x48
+    f32 nearD; ///< 0x4C
+    f32 farNx; ///< 0x50
+    f32 farNy; ///< 0x54
+    f32 farNz; ///< 0x58
+    f32 farD; ///< 0x5C
+} gfdCullFrustumPlanes;
+SIZE_ASSERT(gfdCullFrustumPlanes, 96);
+OFFSET_ASSERT(gfdCullFrustumPlanes, leftNx, 0);
+OFFSET_ASSERT(gfdCullFrustumPlanes, leftNy, 4);
+OFFSET_ASSERT(gfdCullFrustumPlanes, leftNz, 8);
+OFFSET_ASSERT(gfdCullFrustumPlanes, leftD, 12);
+OFFSET_ASSERT(gfdCullFrustumPlanes, rightNx, 16);
+OFFSET_ASSERT(gfdCullFrustumPlanes, rightNy, 20);
+OFFSET_ASSERT(gfdCullFrustumPlanes, rightNz, 24);
+OFFSET_ASSERT(gfdCullFrustumPlanes, rightD, 28);
+OFFSET_ASSERT(gfdCullFrustumPlanes, bottomNx, 32);
+OFFSET_ASSERT(gfdCullFrustumPlanes, bottomNy, 36);
+OFFSET_ASSERT(gfdCullFrustumPlanes, bottomNz, 40);
+OFFSET_ASSERT(gfdCullFrustumPlanes, bottomD, 44);
+OFFSET_ASSERT(gfdCullFrustumPlanes, topNx, 48);
+OFFSET_ASSERT(gfdCullFrustumPlanes, topNy, 52);
+OFFSET_ASSERT(gfdCullFrustumPlanes, topNz, 56);
+OFFSET_ASSERT(gfdCullFrustumPlanes, topD, 60);
+OFFSET_ASSERT(gfdCullFrustumPlanes, nearNx, 64);
+OFFSET_ASSERT(gfdCullFrustumPlanes, nearNy, 68);
+OFFSET_ASSERT(gfdCullFrustumPlanes, nearNz, 72);
+OFFSET_ASSERT(gfdCullFrustumPlanes, nearD, 76);
+OFFSET_ASSERT(gfdCullFrustumPlanes, farNx, 80);
+OFFSET_ASSERT(gfdCullFrustumPlanes, farNy, 84);
+OFFSET_ASSERT(gfdCullFrustumPlanes, farNz, 88);
+OFFSET_ASSERT(gfdCullFrustumPlanes, farD, 92);
+
+/// Size 0x18.
+typedef struct gfdDeviceDofGetParams_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 focusNear; ///< 0x4
+    s32 focusFar; ///< 0x8
+    s32 nearBlur; ///< 0xC
+    s32 farBlur; ///< 0x10
+    s32 blurScale; ///< 0x14
+} gfdDeviceDofGetParams;
+SIZE_ASSERT(gfdDeviceDofGetParams, 24);
+OFFSET_ASSERT(gfdDeviceDofGetParams, unk0, 0);
+OFFSET_ASSERT(gfdDeviceDofGetParams, focusNear, 4);
+OFFSET_ASSERT(gfdDeviceDofGetParams, focusFar, 8);
+OFFSET_ASSERT(gfdDeviceDofGetParams, nearBlur, 12);
+OFFSET_ASSERT(gfdDeviceDofGetParams, farBlur, 16);
+OFFSET_ASSERT(gfdDeviceDofGetParams, blurScale, 20);
+
+/// Size 0x40.
+typedef struct gfdEplMatrixOut_tag
+{
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} gfdEplMatrixOut;
+SIZE_ASSERT(gfdEplMatrixOut, 64);
+OFFSET_ASSERT(gfdEplMatrixOut, m00, 0);
+OFFSET_ASSERT(gfdEplMatrixOut, m01, 4);
+OFFSET_ASSERT(gfdEplMatrixOut, m02, 8);
+OFFSET_ASSERT(gfdEplMatrixOut, m03, 12);
+OFFSET_ASSERT(gfdEplMatrixOut, m10, 16);
+OFFSET_ASSERT(gfdEplMatrixOut, m11, 20);
+OFFSET_ASSERT(gfdEplMatrixOut, m12, 24);
+OFFSET_ASSERT(gfdEplMatrixOut, m13, 28);
+OFFSET_ASSERT(gfdEplMatrixOut, m20, 32);
+OFFSET_ASSERT(gfdEplMatrixOut, m21, 36);
+OFFSET_ASSERT(gfdEplMatrixOut, m22, 40);
+OFFSET_ASSERT(gfdEplMatrixOut, m23, 44);
+OFFSET_ASSERT(gfdEplMatrixOut, m30, 48);
+OFFSET_ASSERT(gfdEplMatrixOut, m31, 52);
+OFFSET_ASSERT(gfdEplMatrixOut, m32, 56);
+OFFSET_ASSERT(gfdEplMatrixOut, m33, 60);
+
+/// Size 0xF0.
+typedef struct resrcCamInfoMatrixSet_tag
+{
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+    f32 m40; ///< 0x40
+    f32 m41; ///< 0x44
+    f32 m42; ///< 0x48
+    f32 m43; ///< 0x4C
+    f32 m50; ///< 0x50
+    f32 m51; ///< 0x54
+    f32 m52; ///< 0x58
+    f32 m53; ///< 0x5C
+    f32 posX; ///< 0x60
+    f32 posY; ///< 0x64
+    f32 posZ; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 dirX; ///< 0x70
+    f32 dirY; ///< 0x74
+    f32 dirZ; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+    f32 targetX; ///< 0x80
+    f32 targetY; ///< 0x84
+    f32 targetZ; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    f32 offX; ///< 0x90
+    f32 offY; ///< 0x94
+    f32 offZ; ///< 0x98
+    u8 unk9c[4]; ///< 0x9C
+    f32 rotX; ///< 0xA0
+    f32 rotY; ///< 0xA4
+    f32 rotZ; ///< 0xA8
+    u8 unkac[4]; ///< 0xAC
+    f32 upX; ///< 0xB0
+    f32 upY; ///< 0xB4
+    f32 upZ; ///< 0xB8
+    u8 unkbc[4]; ///< 0xBC
+    f32 rightX; ///< 0xC0
+    f32 rightY; ///< 0xC4
+    f32 rightZ; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
+    f32 fwdX; ///< 0xD0
+    f32 fwdY; ///< 0xD4
+    f32 fwdZ; ///< 0xD8
+    u8 unkdc[4]; ///< 0xDC
+    s32 rawX; ///< 0xE0
+    s32 rawY; ///< 0xE4
+    s32 rawZ; ///< 0xE8
+    s32 rawW; ///< 0xEC
+} resrcCamInfoMatrixSet;
+SIZE_ASSERT(resrcCamInfoMatrixSet, 240);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m00, 0);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m01, 4);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m02, 8);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m03, 12);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m10, 16);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m11, 20);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m12, 24);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m13, 28);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m20, 32);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m21, 36);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m22, 40);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m23, 44);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m30, 48);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m31, 52);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m32, 56);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m33, 60);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m40, 64);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m41, 68);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m42, 72);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m43, 76);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m50, 80);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m51, 84);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m52, 88);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, m53, 92);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, posX, 96);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, posY, 100);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, posZ, 104);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unk6c, 108);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, dirX, 112);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, dirY, 116);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, dirZ, 120);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unk7c, 124);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, targetX, 128);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, targetY, 132);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, targetZ, 136);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unk8c, 140);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, offX, 144);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, offY, 148);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, offZ, 152);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unk9c, 156);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rotX, 160);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rotY, 164);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rotZ, 168);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unkac, 172);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, upX, 176);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, upY, 180);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, upZ, 184);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unkbc, 188);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rightX, 192);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rightY, 196);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rightZ, 200);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unkcc, 204);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, fwdX, 208);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, fwdY, 212);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, fwdZ, 216);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, unkdc, 220);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rawX, 224);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rawY, 228);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rawZ, 232);
+OFFSET_ASSERT(resrcCamInfoMatrixSet, rawW, 236);
+
+/// Size 0x40.
+typedef struct resrcCamInfoProjMatrix_tag
+{
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 unk8; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 unk10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 unk24; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 unk30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} resrcCamInfoProjMatrix;
+SIZE_ASSERT(resrcCamInfoProjMatrix, 64);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m00, 0);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m01, 4);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, unk8, 8);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m03, 12);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, unk10, 16);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m11, 20);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m12, 24);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m13, 28);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m20, 32);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, unk24, 36);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m22, 40);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m23, 44);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, unk30, 48);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m31, 52);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m32, 56);
+OFFSET_ASSERT(resrcCamInfoProjMatrix, m33, 60);
+
+/// Size 0x460.
+typedef struct gfdEnvironmentObject_tag
+{
+    u8 unk0[964]; ///< 0x0
+    s32 loadStatus; ///< 0x3C4
+    u8 unk3c8[152]; ///< 0x3C8
+} gfdEnvironmentObject;
+SIZE_ASSERT(gfdEnvironmentObject, 1120);
+OFFSET_ASSERT(gfdEnvironmentObject, unk0, 0);
+OFFSET_ASSERT(gfdEnvironmentObject, loadStatus, 964);
+OFFSET_ASSERT(gfdEnvironmentObject, unk3c8, 968);
+
+/// Size 0x10.
+typedef struct gfdLightMapSceneState_tag
+{
+    s32 flags; ///< 0x0
+    s32 keyLightA; ///< 0x4
+    s32 keyLightB; ///< 0x8
+    s32 keyLightC; ///< 0xC
+} gfdLightMapSceneState;
+SIZE_ASSERT(gfdLightMapSceneState, 16);
+OFFSET_ASSERT(gfdLightMapSceneState, flags, 0);
+OFFSET_ASSERT(gfdLightMapSceneState, keyLightA, 4);
+OFFSET_ASSERT(gfdLightMapSceneState, keyLightB, 8);
+OFFSET_ASSERT(gfdLightMapSceneState, keyLightC, 12);
+
+/// Size 0x18.
+typedef struct shdPersonaStatusFlagSet_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 posX; ///< 0x4
+    s32 posY; ///< 0x8
+    s32 blend; ///< 0xC
+    s32 scaleX; ///< 0x10
+    s32 scaleY; ///< 0x14
+} shdPersonaStatusFlagSet;
+SIZE_ASSERT(shdPersonaStatusFlagSet, 24);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, flags, 0);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, unk1, 1);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, posX, 4);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, posY, 8);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, blend, 12);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleX, 16);
+OFFSET_ASSERT(shdPersonaStatusFlagSet, scaleY, 20);

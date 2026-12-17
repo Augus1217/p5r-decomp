@@ -3,182 +3,292 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
 struct Curl_send_buffer
 {
-    s64 m_unk0;
+    s64 buffer; ///< 0x0
 };
 SIZE_ASSERT(Curl_send_buffer, 8);
-OFFSET_ASSERT(Curl_send_buffer, m_unk0, 0);
+OFFSET_ASSERT(Curl_send_buffer, buffer, 0);
 
+/// Size 0x678.
 struct connectdata
 {
-    s64 m_unk0;
-    u8 m_unk8[44];
-    u8 pad_34[4];
-    s64 m_unk34;
-    u8 m_unk3c[4];
-    u8 pad_44[4];
-    s64 m_unk40;
-    s64 m_unk48;
-    u8 m_unk50[16];
-    s64 m_unk60;
-    u8 m_unk68[8];
-    s64 m_unk70;
-    s64 m_unk78;
-    s64 m_unk80;
-    u8 m_unk88[52];
-    s32 m_unkbc;
-    u8 m_unkc0[16];
-    s64 m_unkd0;
-    s64 m_unkd8;
-    u8 m_unke0[88];
-    s32 m_unk138;
-    u8 m_unk13c[60];
-    s32 m_unk178;
-    u8 m_unk17c[20];
-    s64 m_unk190;
-    s32 m_unk198;
-    u8 m_unk19c[52];
-    s64 m_unk1d0;
-    u8 m_unk1d8[48];
-    s64 m_unk208;
-    s64 m_unk210;
-    s64 m_unk218;
-    u8 m_unk220[8];
-    s64 m_unk228;
-    s32 m_unk230;
-    u8 m_unk234[40];
-    s32 m_unk25c;
-    s64 m_unk260;
-    u8 m_unk268[404];
-    s32 m_unk3fc;
-    s64 m_unk400;
-    s64 m_unk408;
-    s32 m_unk410;
-    u8 m_unk414[4];
-    s64 m_unk418;
-    s64 m_unk420;
-    s64 m_unk428;
-    u8 m_unk430[40];
-    s64 m_unk458;
-    s64 m_unk460;
-    s64 m_unk468;
-    s64 m_unk470;
-    s64 m_unk478;
-    s64 m_unk480;
-    s64 m_unk488;
-    s64 m_unk490;
-    u8 m_unk498[8];
-    s64 m_unk4a0;
-    s64 m_unk4a8;
-    u8 m_unk4b0[32];
-    s64 m_unk4d0;
-    u8 m_unk4d8[16];
-    s64 m_unk4e8;
-    s64 m_unk4f0;
-    s64 m_unk4f8;
-    s64 m_unk500;
-    s64 m_unk508;
-    u8 m_unk510[8];
-    s32 m_unk518;
-    u8 m_unk51c[4];
-    s64 m_unk520;
-    s32 m_unk528;
-    u8 m_unk52c[4];
-    s64 m_unk530;
-    u8 m_unk538;
-    u8 m_unk539[7];
-    s64 m_unk540;
-    s32 m_unk548;
-    s32 m_unk54c;
-    s64 m_unk550;
-    u8 m_unk558[264];
-    s64 m_unk660;
-    s32 m_unk668;
-    u8 m_unk66c;
-    u8 m_unk66d[3];
+    s64 data; ///< 0x0
+    u8 m_unk8[44]; ///< 0x8
+    u8 pad_34[4]; ///< 0x34
+    s64 state; ///< 0x38
+    u8 m_unk3c[4]; ///< 0x40
+    u8 pad_44[4]; ///< 0x44
+    s64 chunk_leftovers; ///< 0x48
+    s64 callback; ///< 0x50
+    s64 callback_arg; ///< 0x58
+    s64 connection_id; ///< 0x60
+    s64 dns_entry; ///< 0x68
+    u8 m_unk68[8]; ///< 0x70
+    s64 cursor; ///< 0x78
+    s64 addr; ///< 0x80
+    s64 remote_ip; ///< 0x88
+    u8 m_unk88[40]; ///< 0x90
+    s32 scope_id; ///< 0xB8
+    s32 ip_version; ///< 0xBC
+    u8 m_unkc0_[4]; ///< 0xC0
+    s32 m_unkbc; ///< 0xC4
+    u8 m_unkc0[8]; ///< 0xC8
+    void *hostname; ///< 0xD0
+    s64 host; ///< 0xD8
+    s64 m_unkd8; ///< 0xE0
+    void *proxy_hostname; ///< 0xE8
+    u8 m_unkf0[16]; ///< 0xF0
+    void *socks_hostname; ///< 0x100
+    u8 m_unk108[48]; ///< 0x108
+    s32 socks_state; ///< 0x138
+    u8 m_unk13c_[4]; ///< 0x13C
+    s32 socks_user; ///< 0x140
+    u8 m_unk13c[4]; ///< 0x144
+    const char *socks_passwd; ///< 0x148
+    u8 m_unk150[16]; ///< 0x150
+    char *socks_host; ///< 0x160
+    u8 m_unk168[8]; ///< 0x168
+    u32 addr_family_hint; ///< 0x170
+    u8 m_unk174[12]; ///< 0x174
+    s32 proxy_user; ///< 0x180
+    u8 m_unk17c[20]; ///< 0x184
+    s64 remote_port; ///< 0x198
+    s32 addr_family; ///< 0x1A0
+    u8 m_unk19c[44]; ///< 0x1A4
+    s64 remote_scope; ///< 0x1D0
+    s64 local_ip; ///< 0x1D8
+    u8 m_unk1d8[40]; ///< 0x1E0
+    s64 local_scope; ///< 0x208
+    s64 user; ///< 0x210
+    s64 passwd; ///< 0x218
+    s64 m_unk218; ///< 0x220
+    const char *oauth_bearer; ///< 0x228
+    s64 httpversion; ///< 0x230
+    s32 now_sec; ///< 0x238
+    u8 m_unk234[40]; ///< 0x23C
+    s32 m_unk25c; ///< 0x264
+    s64 state_flags; ///< 0x268
+    u8 m_unk268[404]; ///< 0x270
+    s32 m_unk3fc; ///< 0x404
+    s64 start_ms; ///< 0x408
+    s64 num_addresses; ///< 0x410
+    s32 timeout_ms; ///< 0x418
+    u8 m_unk414[4]; ///< 0x41C
+    s64 handler; ///< 0x420
+    s64 proxy_handler; ///< 0x428
+    s64 tunnel_state; ///< 0x430
+    u8 m_unk430[24]; ///< 0x438
+    s32 sock_read; ///< 0x450
+    u32 sock_write; ///< 0x454
+    void *proxy_custom_header; ///< 0x458
+    s64 proxy_passwd; ///< 0x460
+    s64 auth_user; ///< 0x468
+    s64 custom_header; ///< 0x470
+    s64 range; ///< 0x478
+    s64 referer; ///< 0x480
+    s64 host_header; ///< 0x488
+    s64 cookie; ///< 0x490
+    s64 m_unk490; ///< 0x498
+    void *connection_header; ///< 0x4A0
+    s64 head; ///< 0x4A8
+    s64 tail; ///< 0x4B0
+    u8 m_unk4b0[8]; ///< 0x4B8
+    s64 pending_len; ///< 0x4C0
+    u8 m_unk4c8[8]; ///< 0x4C8
+    curl_llist_element *bundle_node; ///< 0x4D0
+    s64 m_unk4d0; ///< 0x4D8
+    s64 pending_skip; ///< 0x4E0
+    void *recv_buf; ///< 0x4E8
+    s64 buf_pos; ///< 0x4F0
+    s64 buf_len; ///< 0x4F8
+    s64 fn_callback; ///< 0x500
+    s64 client_data; ///< 0x508
+    s64 async; ///< 0x510
+    s32 port; ///< 0x518
+    u8 m_unk51c_[4]; ///< 0x51C
+    s32 dns; ///< 0x520
+    u8 m_unk51c[4]; ///< 0x524
+    s64 dns_family; ///< 0x528
+    s32 thread; ///< 0x530
+    u8 m_unk52c[4]; ///< 0x534
+    s64 ready; ///< 0x538
+    u8 buf; ///< 0x540
+    u8 m_unk539[7]; ///< 0x541
+    s64 buf_size; ///< 0x548
+    s32 h2_session; ///< 0x550
+    s32 m_unk54c; ///< 0x554
+    s64 h2_settings; ///< 0x558
+    u8 m_unk558[72]; ///< 0x560
+    s64 h2_window; ///< 0x5A8
+    s64 h2_send_cb; ///< 0x5B0
+    s64 h2_recv_cb; ///< 0x5B8
+    void *h2_recv_buf; ///< 0x5C0
+    s64 h2_buf_len; ///< 0x5C8
+    s64 h2_buf_used; ///< 0x5D0
+    s32 h2_stream_id; ///< 0x5D8
+    u8 m_unk5dc[4]; ///< 0x5DC
+    s64 h2_pending; ///< 0x5E0
+    u32 h2_max_streams; ///< 0x5E8
+    u8 m_unk5ec[4]; ///< 0x5EC
+    s64 h2_settings_entry; ///< 0x5F0
+    u8 m_unk5f8[4]; ///< 0x5F8
+    s8 transfer_type; ///< 0x5FC
+    u8 m_unk5fd[3]; ///< 0x5FD
+    s32 proto_version; ///< 0x600
+    s32 pipe_enabled; ///< 0x604
+    s64 sockindex; ///< 0x608
+    s32 xfer_state; ///< 0x610
+    u8 m_unk614[44]; ///< 0x614
+    s32 is_busy; ///< 0x640
+    u8 m_unk644[4]; ///< 0x644
+    const char *remote_host; ///< 0x648
+    s16 ssl_version; ///< 0x650
+    u8 m_unk652[2]; ///< 0x652
+    s32 ssl_verify; ///< 0x654
+    s64 h2_ctx; ///< 0x658
+    void *bundle; ///< 0x660
+    s64 bits_ext; ///< 0x668
+    s32 m_unk668; ///< 0x670
+    u8 m_unk66c; ///< 0x674
+    u8 m_unk66d[3]; ///< 0x675
 };
 SIZE_ASSERT(connectdata, 1656);
-OFFSET_ASSERT(connectdata, m_unk0, 0);
+OFFSET_ASSERT(connectdata, data, 0);
 OFFSET_ASSERT(connectdata, m_unk8, 8);
-OFFSET_ASSERT(connectdata, m_unk34, 56);
+OFFSET_ASSERT(connectdata, state, 56);
 OFFSET_ASSERT(connectdata, m_unk3c, 64);
-OFFSET_ASSERT(connectdata, m_unk40, 72);
-OFFSET_ASSERT(connectdata, m_unk48, 80);
-OFFSET_ASSERT(connectdata, m_unk50, 88);
-OFFSET_ASSERT(connectdata, m_unk60, 104);
+OFFSET_ASSERT(connectdata, chunk_leftovers, 72);
+OFFSET_ASSERT(connectdata, callback, 80);
+OFFSET_ASSERT(connectdata, callback_arg, 88);
+OFFSET_ASSERT(connectdata, connection_id, 96);
+OFFSET_ASSERT(connectdata, dns_entry, 104);
 OFFSET_ASSERT(connectdata, m_unk68, 112);
-OFFSET_ASSERT(connectdata, m_unk70, 120);
-OFFSET_ASSERT(connectdata, m_unk78, 128);
-OFFSET_ASSERT(connectdata, m_unk80, 136);
+OFFSET_ASSERT(connectdata, cursor, 120);
+OFFSET_ASSERT(connectdata, addr, 128);
+OFFSET_ASSERT(connectdata, remote_ip, 136);
 OFFSET_ASSERT(connectdata, m_unk88, 144);
+OFFSET_ASSERT(connectdata, scope_id, 184);
+OFFSET_ASSERT(connectdata, ip_version, 188);
+OFFSET_ASSERT(connectdata, m_unkc0_, 192);
 OFFSET_ASSERT(connectdata, m_unkbc, 196);
 OFFSET_ASSERT(connectdata, m_unkc0, 200);
-OFFSET_ASSERT(connectdata, m_unkd0, 216);
+OFFSET_ASSERT(connectdata, hostname, 208);
+OFFSET_ASSERT(connectdata, host, 216);
 OFFSET_ASSERT(connectdata, m_unkd8, 224);
-OFFSET_ASSERT(connectdata, m_unke0, 232);
-OFFSET_ASSERT(connectdata, m_unk138, 320);
+OFFSET_ASSERT(connectdata, proxy_hostname, 232);
+OFFSET_ASSERT(connectdata, m_unkf0, 240);
+OFFSET_ASSERT(connectdata, socks_hostname, 256);
+OFFSET_ASSERT(connectdata, m_unk108, 264);
+OFFSET_ASSERT(connectdata, socks_state, 312);
+OFFSET_ASSERT(connectdata, m_unk13c_, 316);
+OFFSET_ASSERT(connectdata, socks_user, 320);
 OFFSET_ASSERT(connectdata, m_unk13c, 324);
-OFFSET_ASSERT(connectdata, m_unk178, 384);
+OFFSET_ASSERT(connectdata, socks_passwd, 328);
+OFFSET_ASSERT(connectdata, m_unk150, 336);
+OFFSET_ASSERT(connectdata, socks_host, 352);
+OFFSET_ASSERT(connectdata, m_unk168, 360);
+OFFSET_ASSERT(connectdata, addr_family_hint, 368);
+OFFSET_ASSERT(connectdata, m_unk174, 372);
+OFFSET_ASSERT(connectdata, proxy_user, 384);
 OFFSET_ASSERT(connectdata, m_unk17c, 388);
-OFFSET_ASSERT(connectdata, m_unk190, 408);
-OFFSET_ASSERT(connectdata, m_unk198, 416);
+OFFSET_ASSERT(connectdata, remote_port, 408);
+OFFSET_ASSERT(connectdata, addr_family, 416);
 OFFSET_ASSERT(connectdata, m_unk19c, 420);
-OFFSET_ASSERT(connectdata, m_unk1d0, 472);
+OFFSET_ASSERT(connectdata, remote_scope, 464);
+OFFSET_ASSERT(connectdata, local_ip, 472);
 OFFSET_ASSERT(connectdata, m_unk1d8, 480);
-OFFSET_ASSERT(connectdata, m_unk208, 528);
-OFFSET_ASSERT(connectdata, m_unk210, 536);
+OFFSET_ASSERT(connectdata, local_scope, 520);
+OFFSET_ASSERT(connectdata, user, 528);
+OFFSET_ASSERT(connectdata, passwd, 536);
 OFFSET_ASSERT(connectdata, m_unk218, 544);
-OFFSET_ASSERT(connectdata, m_unk220, 552);
-OFFSET_ASSERT(connectdata, m_unk228, 560);
-OFFSET_ASSERT(connectdata, m_unk230, 568);
+OFFSET_ASSERT(connectdata, oauth_bearer, 552);
+OFFSET_ASSERT(connectdata, httpversion, 560);
+OFFSET_ASSERT(connectdata, now_sec, 568);
 OFFSET_ASSERT(connectdata, m_unk234, 572);
 OFFSET_ASSERT(connectdata, m_unk25c, 612);
-OFFSET_ASSERT(connectdata, m_unk260, 616);
+OFFSET_ASSERT(connectdata, state_flags, 616);
 OFFSET_ASSERT(connectdata, m_unk268, 624);
 OFFSET_ASSERT(connectdata, m_unk3fc, 1028);
-OFFSET_ASSERT(connectdata, m_unk400, 1032);
-OFFSET_ASSERT(connectdata, m_unk408, 1040);
-OFFSET_ASSERT(connectdata, m_unk410, 1048);
+OFFSET_ASSERT(connectdata, start_ms, 1032);
+OFFSET_ASSERT(connectdata, num_addresses, 1040);
+OFFSET_ASSERT(connectdata, timeout_ms, 1048);
 OFFSET_ASSERT(connectdata, m_unk414, 1052);
-OFFSET_ASSERT(connectdata, m_unk418, 1056);
-OFFSET_ASSERT(connectdata, m_unk420, 1064);
-OFFSET_ASSERT(connectdata, m_unk428, 1072);
+OFFSET_ASSERT(connectdata, handler, 1056);
+OFFSET_ASSERT(connectdata, proxy_handler, 1064);
+OFFSET_ASSERT(connectdata, tunnel_state, 1072);
 OFFSET_ASSERT(connectdata, m_unk430, 1080);
-OFFSET_ASSERT(connectdata, m_unk458, 1120);
-OFFSET_ASSERT(connectdata, m_unk460, 1128);
-OFFSET_ASSERT(connectdata, m_unk468, 1136);
-OFFSET_ASSERT(connectdata, m_unk470, 1144);
-OFFSET_ASSERT(connectdata, m_unk478, 1152);
-OFFSET_ASSERT(connectdata, m_unk480, 1160);
-OFFSET_ASSERT(connectdata, m_unk488, 1168);
+OFFSET_ASSERT(connectdata, sock_read, 1104);
+OFFSET_ASSERT(connectdata, sock_write, 1108);
+OFFSET_ASSERT(connectdata, proxy_custom_header, 1112);
+OFFSET_ASSERT(connectdata, proxy_passwd, 1120);
+OFFSET_ASSERT(connectdata, auth_user, 1128);
+OFFSET_ASSERT(connectdata, custom_header, 1136);
+OFFSET_ASSERT(connectdata, range, 1144);
+OFFSET_ASSERT(connectdata, referer, 1152);
+OFFSET_ASSERT(connectdata, host_header, 1160);
+OFFSET_ASSERT(connectdata, cookie, 1168);
 OFFSET_ASSERT(connectdata, m_unk490, 1176);
-OFFSET_ASSERT(connectdata, m_unk498, 1184);
-OFFSET_ASSERT(connectdata, m_unk4a0, 1192);
-OFFSET_ASSERT(connectdata, m_unk4a8, 1200);
+OFFSET_ASSERT(connectdata, connection_header, 1184);
+OFFSET_ASSERT(connectdata, head, 1192);
+OFFSET_ASSERT(connectdata, tail, 1200);
 OFFSET_ASSERT(connectdata, m_unk4b0, 1208);
+OFFSET_ASSERT(connectdata, pending_len, 1216);
+OFFSET_ASSERT(connectdata, m_unk4c8, 1224);
+OFFSET_ASSERT(connectdata, bundle_node, 1232);
 OFFSET_ASSERT(connectdata, m_unk4d0, 1240);
-OFFSET_ASSERT(connectdata, m_unk4d8, 1248);
-OFFSET_ASSERT(connectdata, m_unk4e8, 1264);
-OFFSET_ASSERT(connectdata, m_unk4f0, 1272);
-OFFSET_ASSERT(connectdata, m_unk4f8, 1280);
-OFFSET_ASSERT(connectdata, m_unk500, 1288);
-OFFSET_ASSERT(connectdata, m_unk508, 1296);
-OFFSET_ASSERT(connectdata, m_unk510, 1304);
-OFFSET_ASSERT(connectdata, m_unk518, 1312);
+OFFSET_ASSERT(connectdata, pending_skip, 1248);
+OFFSET_ASSERT(connectdata, recv_buf, 1256);
+OFFSET_ASSERT(connectdata, buf_pos, 1264);
+OFFSET_ASSERT(connectdata, buf_len, 1272);
+OFFSET_ASSERT(connectdata, fn_callback, 1280);
+OFFSET_ASSERT(connectdata, client_data, 1288);
+OFFSET_ASSERT(connectdata, async, 1296);
+OFFSET_ASSERT(connectdata, port, 1304);
+OFFSET_ASSERT(connectdata, m_unk51c_, 1308);
+OFFSET_ASSERT(connectdata, dns, 1312);
 OFFSET_ASSERT(connectdata, m_unk51c, 1316);
-OFFSET_ASSERT(connectdata, m_unk520, 1320);
-OFFSET_ASSERT(connectdata, m_unk528, 1328);
+OFFSET_ASSERT(connectdata, dns_family, 1320);
+OFFSET_ASSERT(connectdata, thread, 1328);
 OFFSET_ASSERT(connectdata, m_unk52c, 1332);
-OFFSET_ASSERT(connectdata, m_unk530, 1336);
-OFFSET_ASSERT(connectdata, m_unk538, 1344);
+OFFSET_ASSERT(connectdata, ready, 1336);
+OFFSET_ASSERT(connectdata, buf, 1344);
 OFFSET_ASSERT(connectdata, m_unk539, 1345);
-OFFSET_ASSERT(connectdata, m_unk540, 1352);
-OFFSET_ASSERT(connectdata, m_unk548, 1360);
+OFFSET_ASSERT(connectdata, buf_size, 1352);
+OFFSET_ASSERT(connectdata, h2_session, 1360);
 OFFSET_ASSERT(connectdata, m_unk54c, 1364);
-OFFSET_ASSERT(connectdata, m_unk550, 1368);
+OFFSET_ASSERT(connectdata, h2_settings, 1368);
 OFFSET_ASSERT(connectdata, m_unk558, 1376);
-OFFSET_ASSERT(connectdata, m_unk660, 1640);
+OFFSET_ASSERT(connectdata, h2_window, 1448);
+OFFSET_ASSERT(connectdata, h2_send_cb, 1456);
+OFFSET_ASSERT(connectdata, h2_recv_cb, 1464);
+OFFSET_ASSERT(connectdata, h2_recv_buf, 1472);
+OFFSET_ASSERT(connectdata, h2_buf_len, 1480);
+OFFSET_ASSERT(connectdata, h2_buf_used, 1488);
+OFFSET_ASSERT(connectdata, h2_stream_id, 1496);
+OFFSET_ASSERT(connectdata, m_unk5dc, 1500);
+OFFSET_ASSERT(connectdata, h2_pending, 1504);
+OFFSET_ASSERT(connectdata, h2_max_streams, 1512);
+OFFSET_ASSERT(connectdata, m_unk5ec, 1516);
+OFFSET_ASSERT(connectdata, h2_settings_entry, 1520);
+OFFSET_ASSERT(connectdata, m_unk5f8, 1528);
+OFFSET_ASSERT(connectdata, transfer_type, 1532);
+OFFSET_ASSERT(connectdata, m_unk5fd, 1533);
+OFFSET_ASSERT(connectdata, proto_version, 1536);
+OFFSET_ASSERT(connectdata, pipe_enabled, 1540);
+OFFSET_ASSERT(connectdata, sockindex, 1544);
+OFFSET_ASSERT(connectdata, xfer_state, 1552);
+OFFSET_ASSERT(connectdata, m_unk614, 1556);
+OFFSET_ASSERT(connectdata, is_busy, 1600);
+OFFSET_ASSERT(connectdata, m_unk644, 1604);
+OFFSET_ASSERT(connectdata, remote_host, 1608);
+OFFSET_ASSERT(connectdata, ssl_version, 1616);
+OFFSET_ASSERT(connectdata, m_unk652, 1618);
+OFFSET_ASSERT(connectdata, ssl_verify, 1620);
+OFFSET_ASSERT(connectdata, h2_ctx, 1624);
+OFFSET_ASSERT(connectdata, bundle, 1632);
+OFFSET_ASSERT(connectdata, bits_ext, 1640);
 OFFSET_ASSERT(connectdata, m_unk668, 1648);
 OFFSET_ASSERT(connectdata, m_unk66c, 1652);
 OFFSET_ASSERT(connectdata, m_unk66d, 1653);
@@ -214,7 +324,7 @@ s32 Curl_add_timecondition(Curl_easy *a0, Curl_send_buffer *a1);
 s64 expect100(connectdata *conn, s64 data, s64 req);
 s32 Curl_http_readwrite_headers(Curl_easy *a0, connectdata *a1, s64 *a2, bool *a3);
 s64 header_append(Curl_easy *data, SingleRequest *k, size_t length);
-s64 checkprotoprefix(Curl_easy *data, connectdata *conn, const char *s, u64 len);
+s64 checkprotoprefix(Curl_easy *data, connectdata *conn, const char *s);
 #ifdef __cplusplus
 }
 #endif

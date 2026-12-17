@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_AnimC1Ev); // void btl::event::CutsceneCmd_Unit_Anim::CutsceneCmd_Unit_Anim(btl::event::CutsceneCmd_Unit_Anim *this)
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_AnimD1Ev); // void btl::event::CutsceneCmd_Unit_Anim::~CutsceneCmd_Unit_Anim(btl::event::CutsceneCmd_Unit_Anim *this)
-INCLUDE_ASM(_ZN3gfw11PointerListIPvED1Ev); // void gfw::PointerList<void*>::~PointerList(btlCutsceneObjectListData_tag *)
+INCLUDE_ASM(_ZN3gfw11PointerListIPvED1Ev); // void gfw::PointerList<void*>::~PointerList(btlCutsceneObjectListData *)
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EED1Ev); // void gfw::ObjectList<gfw::Point3>::~ObjectList(gfw::ObjectList *this)
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_AnimD0Ev); // __int64 btl::event::CutsceneCmd_Unit_Anim::~CutsceneCmd_Unit_Anim(__int64 a1)
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim4ReadERPvPKNS0_18CutsceneDataHeaderE); // void btl::event::CutsceneCmd_Unit_Anim::Read(btl::event::CutsceneCmd_Unit_Anim *this, void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
@@ -20,6 +20,6 @@ INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_Anim10SetEndTimeEf); // btl::event::
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EED0Ev); // __int64 gfw::ObjectList<gfw::Point3>::~ObjectList(gfw::ObjectList *)
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_PointerList7NewItemEv); // __int64 btl::event::CutsceneCmd_PointerList::NewItem(btl::event::CutsceneCmd_PointerList *this, __int64 a2, __int64 a3, __int64 a4)
 INCLUDE_ASM(_ZN3gfw10ObjectListINS_6Point3EE10DeleteItemEPNS_8ListItemIS1_EE); // void gfw::ObjectList<gfw::Point3>::DeleteItem(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_ObjectListD0Ev); // void btl::event::CutsceneCmd_ObjectList::~CutsceneCmd_ObjectList(btlCutsceneObjectListData_tag *)
+INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_ObjectListD0Ev); // void btl::event::CutsceneCmd_ObjectList::~CutsceneCmd_ObjectList(btlCutsceneObjectListData *)
 INCLUDE_ASM(_ZN3gfw11PointerListIPvE7NewItemEv); // __int64 gfw::PointerList<void*>::NewItem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 INCLUDE_ASM(_ZN3gfw11PointerListIPvE10DeleteItemEPNS_8ListItemIS1_EE); // void gfw::PointerList<void*>::DeleteItem(__int64 a1, __int64 a2)

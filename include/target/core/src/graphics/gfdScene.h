@@ -5,554 +5,582 @@
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/utility/gfdName.h"
 
-struct gfdAnimHolder_tag
+/// Size 0x78.
+typedef struct gfdAnimHolder_tag
 {
-    u8 unk0[112];
-    gfdAnimController_tag *pAnimController;
-};
-SIZE_ASSERT(gfdAnimHolder_tag, 120);
-OFFSET_ASSERT(gfdAnimHolder_tag, unk0, 0);
-OFFSET_ASSERT(gfdAnimHolder_tag, pAnimController, 112);
+    u8 unk0[112]; ///< 0x0
+    gfdAnimController *pAnimController; ///< 0x70
+} gfdAnimHolder;
+SIZE_ASSERT(gfdAnimHolder, 120);
+OFFSET_ASSERT(gfdAnimHolder, unk0, 0);
+OFFSET_ASSERT(gfdAnimHolder, pAnimController, 112);
 
-struct gfdRenderScene_tag
+/// Size 0x110.
+typedef struct gfdRenderScene_tag
 {
-    s32 state;
-    u8 unk4[252];
-    s64 pNamedNodes;
-    s64 pNamedTail;
-};
-SIZE_ASSERT(gfdRenderScene_tag, 272);
-OFFSET_ASSERT(gfdRenderScene_tag, state, 0);
-OFFSET_ASSERT(gfdRenderScene_tag, unk4, 4);
-OFFSET_ASSERT(gfdRenderScene_tag, pNamedNodes, 256);
-OFFSET_ASSERT(gfdRenderScene_tag, pNamedTail, 264);
+    s32 state; ///< 0x0
+    u8 unk4[252]; ///< 0x4
+    s64 pNamedNodes; ///< 0x100
+    s64 pNamedTail; ///< 0x108
+} gfdRenderScene;
+SIZE_ASSERT(gfdRenderScene, 272);
+OFFSET_ASSERT(gfdRenderScene, state, 0);
+OFFSET_ASSERT(gfdRenderScene, unk4, 4);
+OFFSET_ASSERT(gfdRenderScene, pNamedNodes, 256);
+OFFSET_ASSERT(gfdRenderScene, pNamedTail, 264);
 
-struct gfdSceneCameraFollow_tag
+/// Size 0x20.
+typedef struct gfdSceneCameraFollow_tag
 {
-    _VmathVector3 direction;
-    f32 distance;
-    f32 heightRate;
-    f32 pitchSpeed;
-    f32 turnSpeed;
-};
-SIZE_ASSERT(gfdSceneCameraFollow_tag, 32);
-OFFSET_ASSERT(gfdSceneCameraFollow_tag, direction, 0);
-OFFSET_ASSERT(gfdSceneCameraFollow_tag, distance, 16);
-OFFSET_ASSERT(gfdSceneCameraFollow_tag, heightRate, 20);
-OFFSET_ASSERT(gfdSceneCameraFollow_tag, pitchSpeed, 24);
-OFFSET_ASSERT(gfdSceneCameraFollow_tag, turnSpeed, 28);
+    _VmathVector3 direction; ///< 0x0
+    f32 distance; ///< 0x10
+    f32 heightRate; ///< 0x14
+    f32 pitchSpeed; ///< 0x18
+    f32 turnSpeed; ///< 0x1C
+} gfdSceneCameraFollow;
+SIZE_ASSERT(gfdSceneCameraFollow, 32);
+OFFSET_ASSERT(gfdSceneCameraFollow, direction, 0);
+OFFSET_ASSERT(gfdSceneCameraFollow, distance, 16);
+OFFSET_ASSERT(gfdSceneCameraFollow, heightRate, 20);
+OFFSET_ASSERT(gfdSceneCameraFollow, pitchSpeed, 24);
+OFFSET_ASSERT(gfdSceneCameraFollow, turnSpeed, 28);
 
-struct gfdSceneCamera_tag
+/// Size 0x30.
+typedef struct gfdSceneCamera_tag
 {
-    gfdSceneCameraFollow_tag follow;
-    s32 mode;
-    u8 unk24[12];
-};
-SIZE_ASSERT(gfdSceneCamera_tag, 48);
-OFFSET_ASSERT(gfdSceneCamera_tag, follow, 0);
-OFFSET_ASSERT(gfdSceneCamera_tag, mode, 32);
-OFFSET_ASSERT(gfdSceneCamera_tag, unk24, 36);
+    gfdSceneCameraFollow follow; ///< 0x0
+    s32 mode; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+} gfdSceneCamera;
+SIZE_ASSERT(gfdSceneCamera, 48);
+OFFSET_ASSERT(gfdSceneCamera, follow, 0);
+OFFSET_ASSERT(gfdSceneCamera, mode, 32);
+OFFSET_ASSERT(gfdSceneCamera, unk24, 36);
 
-struct gfdSceneData_tag
+/// Size 0x200.
+typedef struct gfdSceneData_tag
 {
-    s32 unk0;
-    s32 unk4;
-    u8 unk8[8];
-    s64 unk10;
-    u8 unk18[32];
-    s64 pIndividualLight;
-    s64 pLight;
-    s64 pLightAux;
-    s64 unk50;
-    u8 unk58[168];
-    s64 unk100;
-    u8 unk108[16];
-    s64 unk118;
-    u8 unk120[8];
-    s64 unk128;
-    u8 unk130[8];
-    s32 unk138;
-    u8 unk13c[36];
-    s64 pUpdate;
-    s64 pParamBlock;
-    s32 scale;
-    u8 unk174[4];
-    s64 unk178;
-    s64 unk180;
-    u8 unk188[32];
-    s64 unk1a8;
-    s32 refCount;
-    u8 unk1b4[12];
-    s64 paramBlock;
-    s32 intensity;
-    u8 unk1cc[4];
-    s64 shadowRange;
-    s64 shadowBias;
-    s32 mode;
-    u8 unk1e4[12];
-    s32 layerMask;
-    u8 unk1f4[12];
-};
-SIZE_ASSERT(gfdSceneData_tag, 512);
-OFFSET_ASSERT(gfdSceneData_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneData_tag, unk4, 4);
-OFFSET_ASSERT(gfdSceneData_tag, unk8, 8);
-OFFSET_ASSERT(gfdSceneData_tag, unk10, 16);
-OFFSET_ASSERT(gfdSceneData_tag, unk18, 24);
-OFFSET_ASSERT(gfdSceneData_tag, pIndividualLight, 56);
-OFFSET_ASSERT(gfdSceneData_tag, pLight, 64);
-OFFSET_ASSERT(gfdSceneData_tag, pLightAux, 72);
-OFFSET_ASSERT(gfdSceneData_tag, unk50, 80);
-OFFSET_ASSERT(gfdSceneData_tag, unk58, 88);
-OFFSET_ASSERT(gfdSceneData_tag, unk100, 256);
-OFFSET_ASSERT(gfdSceneData_tag, unk108, 264);
-OFFSET_ASSERT(gfdSceneData_tag, unk118, 280);
-OFFSET_ASSERT(gfdSceneData_tag, unk120, 288);
-OFFSET_ASSERT(gfdSceneData_tag, unk128, 296);
-OFFSET_ASSERT(gfdSceneData_tag, unk130, 304);
-OFFSET_ASSERT(gfdSceneData_tag, unk138, 312);
-OFFSET_ASSERT(gfdSceneData_tag, unk13c, 316);
-OFFSET_ASSERT(gfdSceneData_tag, pUpdate, 352);
-OFFSET_ASSERT(gfdSceneData_tag, pParamBlock, 360);
-OFFSET_ASSERT(gfdSceneData_tag, scale, 368);
-OFFSET_ASSERT(gfdSceneData_tag, unk174, 372);
-OFFSET_ASSERT(gfdSceneData_tag, unk178, 376);
-OFFSET_ASSERT(gfdSceneData_tag, unk180, 384);
-OFFSET_ASSERT(gfdSceneData_tag, unk188, 392);
-OFFSET_ASSERT(gfdSceneData_tag, unk1a8, 424);
-OFFSET_ASSERT(gfdSceneData_tag, refCount, 432);
-OFFSET_ASSERT(gfdSceneData_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdSceneData_tag, paramBlock, 448);
-OFFSET_ASSERT(gfdSceneData_tag, intensity, 456);
-OFFSET_ASSERT(gfdSceneData_tag, unk1cc, 460);
-OFFSET_ASSERT(gfdSceneData_tag, shadowRange, 464);
-OFFSET_ASSERT(gfdSceneData_tag, shadowBias, 472);
-OFFSET_ASSERT(gfdSceneData_tag, mode, 480);
-OFFSET_ASSERT(gfdSceneData_tag, unk1e4, 484);
-OFFSET_ASSERT(gfdSceneData_tag, layerMask, 496);
-OFFSET_ASSERT(gfdSceneData_tag, unk1f4, 500);
+    s32 unk0; ///< 0x0
+    s32 unk4; ///< 0x4
+    u8 unk8[8]; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[32]; ///< 0x18
+    s64 pIndividualLight; ///< 0x38
+    s64 pLight; ///< 0x40
+    s64 pLightAux; ///< 0x48
+    s64 unk50; ///< 0x50
+    u8 unk58[168]; ///< 0x58
+    s64 unk100; ///< 0x100
+    u8 unk108[16]; ///< 0x108
+    s64 unk118; ///< 0x118
+    u8 unk120[8]; ///< 0x120
+    s64 unk128; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    s32 unk138; ///< 0x138
+    u8 unk13c[36]; ///< 0x13C
+    s64 pUpdate; ///< 0x160
+    s64 pParamBlock; ///< 0x168
+    s32 scale; ///< 0x170
+    u8 unk174[4]; ///< 0x174
+    s64 unk178; ///< 0x178
+    s64 unk180; ///< 0x180
+    u8 unk188[32]; ///< 0x188
+    s64 unk1a8; ///< 0x1A8
+    s32 refCount; ///< 0x1B0
+    u8 unk1b4[12]; ///< 0x1B4
+    s64 paramBlock; ///< 0x1C0
+    s32 intensity; ///< 0x1C8
+    u8 unk1cc[4]; ///< 0x1CC
+    s64 shadowRange; ///< 0x1D0
+    s64 shadowBias; ///< 0x1D8
+    s32 mode; ///< 0x1E0
+    u8 unk1e4[12]; ///< 0x1E4
+    s32 layerMask; ///< 0x1F0
+    u8 unk1f4[12]; ///< 0x1F4
+} gfdSceneData;
+SIZE_ASSERT(gfdSceneData, 512);
+OFFSET_ASSERT(gfdSceneData, unk0, 0);
+OFFSET_ASSERT(gfdSceneData, unk4, 4);
+OFFSET_ASSERT(gfdSceneData, unk8, 8);
+OFFSET_ASSERT(gfdSceneData, unk10, 16);
+OFFSET_ASSERT(gfdSceneData, unk18, 24);
+OFFSET_ASSERT(gfdSceneData, pIndividualLight, 56);
+OFFSET_ASSERT(gfdSceneData, pLight, 64);
+OFFSET_ASSERT(gfdSceneData, pLightAux, 72);
+OFFSET_ASSERT(gfdSceneData, unk50, 80);
+OFFSET_ASSERT(gfdSceneData, unk58, 88);
+OFFSET_ASSERT(gfdSceneData, unk100, 256);
+OFFSET_ASSERT(gfdSceneData, unk108, 264);
+OFFSET_ASSERT(gfdSceneData, unk118, 280);
+OFFSET_ASSERT(gfdSceneData, unk120, 288);
+OFFSET_ASSERT(gfdSceneData, unk128, 296);
+OFFSET_ASSERT(gfdSceneData, unk130, 304);
+OFFSET_ASSERT(gfdSceneData, unk138, 312);
+OFFSET_ASSERT(gfdSceneData, unk13c, 316);
+OFFSET_ASSERT(gfdSceneData, pUpdate, 352);
+OFFSET_ASSERT(gfdSceneData, pParamBlock, 360);
+OFFSET_ASSERT(gfdSceneData, scale, 368);
+OFFSET_ASSERT(gfdSceneData, unk174, 372);
+OFFSET_ASSERT(gfdSceneData, unk178, 376);
+OFFSET_ASSERT(gfdSceneData, unk180, 384);
+OFFSET_ASSERT(gfdSceneData, unk188, 392);
+OFFSET_ASSERT(gfdSceneData, unk1a8, 424);
+OFFSET_ASSERT(gfdSceneData, refCount, 432);
+OFFSET_ASSERT(gfdSceneData, unk1b4, 436);
+OFFSET_ASSERT(gfdSceneData, paramBlock, 448);
+OFFSET_ASSERT(gfdSceneData, intensity, 456);
+OFFSET_ASSERT(gfdSceneData, unk1cc, 460);
+OFFSET_ASSERT(gfdSceneData, shadowRange, 464);
+OFFSET_ASSERT(gfdSceneData, shadowBias, 472);
+OFFSET_ASSERT(gfdSceneData, mode, 480);
+OFFSET_ASSERT(gfdSceneData, unk1e4, 484);
+OFFSET_ASSERT(gfdSceneData, layerMask, 496);
+OFFSET_ASSERT(gfdSceneData, unk1f4, 500);
 
-struct gfdSceneEplNode_tag
+/// Size 0x90.
+typedef struct gfdSceneEplNode_tag
 {
-    gfdEPL_tag *pEpl;
-    u8 unk8[64];
-    s32 renderMode;
-    u8 unk4c[36];
-    gfdSceneEplNode_tag *pNext;
-    u8 unk78[16];
-    s32 flags;
-    u8 unk8c[4];
-};
-SIZE_ASSERT(gfdSceneEplNode_tag, 144);
-OFFSET_ASSERT(gfdSceneEplNode_tag, pEpl, 0);
-OFFSET_ASSERT(gfdSceneEplNode_tag, unk8, 8);
-OFFSET_ASSERT(gfdSceneEplNode_tag, renderMode, 72);
-OFFSET_ASSERT(gfdSceneEplNode_tag, unk4c, 76);
-OFFSET_ASSERT(gfdSceneEplNode_tag, pNext, 112);
-OFFSET_ASSERT(gfdSceneEplNode_tag, unk78, 120);
-OFFSET_ASSERT(gfdSceneEplNode_tag, flags, 136);
-OFFSET_ASSERT(gfdSceneEplNode_tag, unk8c, 140);
+    gfdEPL *pEpl; ///< 0x0
+    u8 unk8[64]; ///< 0x8
+    s32 renderMode; ///< 0x48
+    u8 unk4c[36]; ///< 0x4C
+    gfdSceneEplNode *pNext; ///< 0x70
+    u8 unk78[16]; ///< 0x78
+    s32 flags; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+} gfdSceneEplNode;
+SIZE_ASSERT(gfdSceneEplNode, 144);
+OFFSET_ASSERT(gfdSceneEplNode, pEpl, 0);
+OFFSET_ASSERT(gfdSceneEplNode, unk8, 8);
+OFFSET_ASSERT(gfdSceneEplNode, renderMode, 72);
+OFFSET_ASSERT(gfdSceneEplNode, unk4c, 76);
+OFFSET_ASSERT(gfdSceneEplNode, pNext, 112);
+OFFSET_ASSERT(gfdSceneEplNode, unk78, 120);
+OFFSET_ASSERT(gfdSceneEplNode, flags, 136);
+OFFSET_ASSERT(gfdSceneEplNode, unk8c, 140);
 
-struct gfdSceneFieldLight_tag
+/// Size 0x18.
+typedef struct gfdSceneFieldLight_tag
 {
-    u8 illuminate[3];
-    u8 unk3[5];
-    void *individual;
-    void *container;
-};
-SIZE_ASSERT(gfdSceneFieldLight_tag, 24);
-OFFSET_ASSERT(gfdSceneFieldLight_tag, illuminate, 0);
-OFFSET_ASSERT(gfdSceneFieldLight_tag, unk3, 3);
-OFFSET_ASSERT(gfdSceneFieldLight_tag, individual, 8);
-OFFSET_ASSERT(gfdSceneFieldLight_tag, container, 16);
+    u8 illuminate[3]; ///< 0x0
+    u8 unk3[5]; ///< 0x3
+    void *individual; ///< 0x8
+    void *container; ///< 0x10
+} gfdSceneFieldLight;
+SIZE_ASSERT(gfdSceneFieldLight, 24);
+OFFSET_ASSERT(gfdSceneFieldLight, illuminate, 0);
+OFFSET_ASSERT(gfdSceneFieldLight, unk3, 3);
+OFFSET_ASSERT(gfdSceneFieldLight, individual, 8);
+OFFSET_ASSERT(gfdSceneFieldLight, container, 16);
 
-struct gfdSceneFieldLink_tag
+/// Size 0x10.
+typedef struct gfdSceneFieldLink_tag
 {
-    void *prev;
-    void *next;
-};
-SIZE_ASSERT(gfdSceneFieldLink_tag, 16);
-OFFSET_ASSERT(gfdSceneFieldLink_tag, prev, 0);
-OFFSET_ASSERT(gfdSceneFieldLink_tag, next, 8);
+    void *prev; ///< 0x0
+    void *next; ///< 0x8
+} gfdSceneFieldLink;
+SIZE_ASSERT(gfdSceneFieldLink, 16);
+OFFSET_ASSERT(gfdSceneFieldLink, prev, 0);
+OFFSET_ASSERT(gfdSceneFieldLink, next, 8);
 
-struct gfdSceneFieldOwner_tag
+/// Size 0x108.
+typedef struct gfdSceneFieldOwner_tag
 {
-    u8 unk0[256];
-    gfdSceneField_tag *pFirstField;
-};
-SIZE_ASSERT(gfdSceneFieldOwner_tag, 264);
-OFFSET_ASSERT(gfdSceneFieldOwner_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneFieldOwner_tag, pFirstField, 256);
+    u8 unk0[256]; ///< 0x0
+    gfdSceneField *pFirstField; ///< 0x100
+} gfdSceneFieldOwner;
+SIZE_ASSERT(gfdSceneFieldOwner, 264);
+OFFSET_ASSERT(gfdSceneFieldOwner, unk0, 0);
+OFFSET_ASSERT(gfdSceneFieldOwner, pFirstField, 256);
 
-struct gfdSceneField_tag
+/// Size 0x90.
+typedef struct gfdSceneField_tag
 {
-    gfdSceneField_tag_0_t *object;
-    gfdName_tag name;
-    gfdName_tag file;
-    void *params;
-    void *sync;
-    s32 prioGrp;
-    u8 unk4c[4];
-    gfdSceneFieldLight_tag light;
-    gfdSceneFieldLink_tag link;
-    gfdSceneFieldLink_tag linkAll;
-    s32 dirty;
-    u8 unk8c[4];
-};
-SIZE_ASSERT(gfdSceneField_tag, 144);
-OFFSET_ASSERT(gfdSceneField_tag, object, 0);
-OFFSET_ASSERT(gfdSceneField_tag, name, 8);
-OFFSET_ASSERT(gfdSceneField_tag, file, 32);
-OFFSET_ASSERT(gfdSceneField_tag, params, 56);
-OFFSET_ASSERT(gfdSceneField_tag, sync, 64);
-OFFSET_ASSERT(gfdSceneField_tag, prioGrp, 72);
-OFFSET_ASSERT(gfdSceneField_tag, unk4c, 76);
-OFFSET_ASSERT(gfdSceneField_tag, light, 80);
-OFFSET_ASSERT(gfdSceneField_tag, link, 104);
-OFFSET_ASSERT(gfdSceneField_tag, linkAll, 120);
-OFFSET_ASSERT(gfdSceneField_tag, dirty, 136);
-OFFSET_ASSERT(gfdSceneField_tag, unk8c, 140);
+    gfdSceneField_tag_0_t *object; ///< 0x0
+    gfdName name; ///< 0x8
+    gfdName file; ///< 0x20
+    void *params; ///< 0x38
+    void *sync; ///< 0x40
+    s32 prioGrp; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    gfdSceneFieldLight light; ///< 0x50
+    gfdSceneFieldLink link; ///< 0x68
+    gfdSceneFieldLink linkAll; ///< 0x78
+    s32 dirty; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+} gfdSceneField;
+SIZE_ASSERT(gfdSceneField, 144);
+OFFSET_ASSERT(gfdSceneField, object, 0);
+OFFSET_ASSERT(gfdSceneField, name, 8);
+OFFSET_ASSERT(gfdSceneField, file, 32);
+OFFSET_ASSERT(gfdSceneField, params, 56);
+OFFSET_ASSERT(gfdSceneField, sync, 64);
+OFFSET_ASSERT(gfdSceneField, prioGrp, 72);
+OFFSET_ASSERT(gfdSceneField, unk4c, 76);
+OFFSET_ASSERT(gfdSceneField, light, 80);
+OFFSET_ASSERT(gfdSceneField, link, 104);
+OFFSET_ASSERT(gfdSceneField, linkAll, 120);
+OFFSET_ASSERT(gfdSceneField, dirty, 136);
+OFFSET_ASSERT(gfdSceneField, unk8c, 140);
 
+/// Size 0x60.
 struct gfdSceneField_tag_0_t
 {
-    s32 objKind;
-    u8 unk4[84];
-    s64 pItemList;
+    s32 objKind; ///< 0x0
+    u8 unk4[84]; ///< 0x4
+    s64 pItemList; ///< 0x58
 };
 SIZE_ASSERT(gfdSceneField_tag_0_t, 96);
 OFFSET_ASSERT(gfdSceneField_tag_0_t, objKind, 0);
 OFFSET_ASSERT(gfdSceneField_tag_0_t, unk4, 4);
 OFFSET_ASSERT(gfdSceneField_tag_0_t, pItemList, 88);
 
-struct gfdSceneLightBuffer_tag
+/// Size 0x140.
+typedef struct gfdSceneLightBuffer_tag
 {
-    u8 unk0[280];
-    s64 pLightHead;
-    u8 unk120[8];
-    s64 pShadowHead;
-    u8 unk130[8];
-    s32 lightNum;
-    u8 unk13c[4];
-};
-SIZE_ASSERT(gfdSceneLightBuffer_tag, 320);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, pLightHead, 280);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, unk120, 288);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, pShadowHead, 296);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, unk130, 304);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, lightNum, 312);
-OFFSET_ASSERT(gfdSceneLightBuffer_tag, unk13c, 316);
+    u8 unk0[280]; ///< 0x0
+    s64 pLightHead; ///< 0x118
+    u8 unk120[8]; ///< 0x120
+    s64 pShadowHead; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    s32 lightNum; ///< 0x138
+    u8 unk13c[4]; ///< 0x13C
+} gfdSceneLightBuffer;
+SIZE_ASSERT(gfdSceneLightBuffer, 320);
+OFFSET_ASSERT(gfdSceneLightBuffer, unk0, 0);
+OFFSET_ASSERT(gfdSceneLightBuffer, pLightHead, 280);
+OFFSET_ASSERT(gfdSceneLightBuffer, unk120, 288);
+OFFSET_ASSERT(gfdSceneLightBuffer, pShadowHead, 296);
+OFFSET_ASSERT(gfdSceneLightBuffer, unk130, 304);
+OFFSET_ASSERT(gfdSceneLightBuffer, lightNum, 312);
+OFFSET_ASSERT(gfdSceneLightBuffer, unk13c, 316);
 
-struct gfdSceneLightList_tag
+/// Size 0x140.
+typedef struct gfdSceneLightList_tag
 {
-    u8 unk0[280];
-    s64 pHead;
-    s64 pTail;
-    s64 pShadowHead;
-    s64 pShadowTail;
-    s32 lightNum;
-    u8 unk13c[4];
-};
-SIZE_ASSERT(gfdSceneLightList_tag, 320);
-OFFSET_ASSERT(gfdSceneLightList_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneLightList_tag, pHead, 280);
-OFFSET_ASSERT(gfdSceneLightList_tag, pTail, 288);
-OFFSET_ASSERT(gfdSceneLightList_tag, pShadowHead, 296);
-OFFSET_ASSERT(gfdSceneLightList_tag, pShadowTail, 304);
-OFFSET_ASSERT(gfdSceneLightList_tag, lightNum, 312);
-OFFSET_ASSERT(gfdSceneLightList_tag, unk13c, 316);
+    u8 unk0[280]; ///< 0x0
+    s64 pHead; ///< 0x118
+    s64 pTail; ///< 0x120
+    s64 pShadowHead; ///< 0x128
+    s64 pShadowTail; ///< 0x130
+    s32 lightNum; ///< 0x138
+    u8 unk13c[4]; ///< 0x13C
+} gfdSceneLightList;
+SIZE_ASSERT(gfdSceneLightList, 320);
+OFFSET_ASSERT(gfdSceneLightList, unk0, 0);
+OFFSET_ASSERT(gfdSceneLightList, pHead, 280);
+OFFSET_ASSERT(gfdSceneLightList, pTail, 288);
+OFFSET_ASSERT(gfdSceneLightList, pShadowHead, 296);
+OFFSET_ASSERT(gfdSceneLightList, pShadowTail, 304);
+OFFSET_ASSERT(gfdSceneLightList, lightNum, 312);
+OFFSET_ASSERT(gfdSceneLightList, unk13c, 316);
 
-struct gfdSceneMatrix_tag
+/// Size 0x40.
+typedef struct gfdSceneMatrix_tag
 {
-    f32 xx;
-    f32 xy;
-    f32 xz;
-    f32 xw;
-    f32 yx;
-    f32 yy;
-    f32 yz;
-    f32 yw;
-    f32 zx;
-    f32 zy;
-    f32 zz;
-    f32 zw;
-    f32 wx;
-    f32 wy;
-    f32 wz;
-    f32 ww;
-};
-SIZE_ASSERT(gfdSceneMatrix_tag, 64);
-OFFSET_ASSERT(gfdSceneMatrix_tag, xx, 0);
-OFFSET_ASSERT(gfdSceneMatrix_tag, xy, 4);
-OFFSET_ASSERT(gfdSceneMatrix_tag, xz, 8);
-OFFSET_ASSERT(gfdSceneMatrix_tag, xw, 12);
-OFFSET_ASSERT(gfdSceneMatrix_tag, yx, 16);
-OFFSET_ASSERT(gfdSceneMatrix_tag, yy, 20);
-OFFSET_ASSERT(gfdSceneMatrix_tag, yz, 24);
-OFFSET_ASSERT(gfdSceneMatrix_tag, yw, 28);
-OFFSET_ASSERT(gfdSceneMatrix_tag, zx, 32);
-OFFSET_ASSERT(gfdSceneMatrix_tag, zy, 36);
-OFFSET_ASSERT(gfdSceneMatrix_tag, zz, 40);
-OFFSET_ASSERT(gfdSceneMatrix_tag, zw, 44);
-OFFSET_ASSERT(gfdSceneMatrix_tag, wx, 48);
-OFFSET_ASSERT(gfdSceneMatrix_tag, wy, 52);
-OFFSET_ASSERT(gfdSceneMatrix_tag, wz, 56);
-OFFSET_ASSERT(gfdSceneMatrix_tag, ww, 60);
+    f32 xx; ///< 0x0
+    f32 xy; ///< 0x4
+    f32 xz; ///< 0x8
+    f32 xw; ///< 0xC
+    f32 yx; ///< 0x10
+    f32 yy; ///< 0x14
+    f32 yz; ///< 0x18
+    f32 yw; ///< 0x1C
+    f32 zx; ///< 0x20
+    f32 zy; ///< 0x24
+    f32 zz; ///< 0x28
+    f32 zw; ///< 0x2C
+    f32 wx; ///< 0x30
+    f32 wy; ///< 0x34
+    f32 wz; ///< 0x38
+    f32 ww; ///< 0x3C
+} gfdSceneMatrix;
+SIZE_ASSERT(gfdSceneMatrix, 64);
+OFFSET_ASSERT(gfdSceneMatrix, xx, 0);
+OFFSET_ASSERT(gfdSceneMatrix, xy, 4);
+OFFSET_ASSERT(gfdSceneMatrix, xz, 8);
+OFFSET_ASSERT(gfdSceneMatrix, xw, 12);
+OFFSET_ASSERT(gfdSceneMatrix, yx, 16);
+OFFSET_ASSERT(gfdSceneMatrix, yy, 20);
+OFFSET_ASSERT(gfdSceneMatrix, yz, 24);
+OFFSET_ASSERT(gfdSceneMatrix, yw, 28);
+OFFSET_ASSERT(gfdSceneMatrix, zx, 32);
+OFFSET_ASSERT(gfdSceneMatrix, zy, 36);
+OFFSET_ASSERT(gfdSceneMatrix, zz, 40);
+OFFSET_ASSERT(gfdSceneMatrix, zw, 44);
+OFFSET_ASSERT(gfdSceneMatrix, wx, 48);
+OFFSET_ASSERT(gfdSceneMatrix, wy, 52);
+OFFSET_ASSERT(gfdSceneMatrix, wz, 56);
+OFFSET_ASSERT(gfdSceneMatrix, ww, 60);
 
-struct gfdSceneMeshNode_tag
+/// Size 0x90.
+typedef struct gfdSceneMeshNode_tag
 {
-    gfdMesh_tag *pMesh;
-    u8 unk8[64];
-    s32 renderMode;
-    u8 unk4c[4];
-    u8 isVisible;
-    u8 isShadow;
-    u8 isLit;
-    u8 unk53[13];
-    gfdMeshLightContainer_t *pLightContainer;
-    u8 unk68[8];
-    gfdSceneMeshNode_tag *pNext;
-    u8 unk78[16];
-    s32 flags;
-    u8 unk8c[4];
-};
-SIZE_ASSERT(gfdSceneMeshNode_tag, 144);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, pMesh, 0);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk8, 8);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, renderMode, 72);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk4c, 76);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, isVisible, 80);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, isShadow, 81);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, isLit, 82);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk53, 83);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, pLightContainer, 96);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk68, 104);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, pNext, 112);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk78, 120);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, flags, 136);
-OFFSET_ASSERT(gfdSceneMeshNode_tag, unk8c, 140);
+    gfdMesh *pMesh; ///< 0x0
+    u8 unk8[64]; ///< 0x8
+    s32 renderMode; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    u8 isVisible; ///< 0x50
+    u8 isShadow; ///< 0x51
+    u8 isLit; ///< 0x52
+    u8 unk53[13]; ///< 0x53
+    gfdMeshLightContainer_t *pLightContainer; ///< 0x60
+    u8 unk68[8]; ///< 0x68
+    gfdSceneMeshNode *pNext; ///< 0x70
+    u8 unk78[16]; ///< 0x78
+    s32 flags; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+} gfdSceneMeshNode;
+SIZE_ASSERT(gfdSceneMeshNode, 144);
+OFFSET_ASSERT(gfdSceneMeshNode, pMesh, 0);
+OFFSET_ASSERT(gfdSceneMeshNode, unk8, 8);
+OFFSET_ASSERT(gfdSceneMeshNode, renderMode, 72);
+OFFSET_ASSERT(gfdSceneMeshNode, unk4c, 76);
+OFFSET_ASSERT(gfdSceneMeshNode, isVisible, 80);
+OFFSET_ASSERT(gfdSceneMeshNode, isShadow, 81);
+OFFSET_ASSERT(gfdSceneMeshNode, isLit, 82);
+OFFSET_ASSERT(gfdSceneMeshNode, unk53, 83);
+OFFSET_ASSERT(gfdSceneMeshNode, pLightContainer, 96);
+OFFSET_ASSERT(gfdSceneMeshNode, unk68, 104);
+OFFSET_ASSERT(gfdSceneMeshNode, pNext, 112);
+OFFSET_ASSERT(gfdSceneMeshNode, unk78, 120);
+OFFSET_ASSERT(gfdSceneMeshNode, flags, 136);
+OFFSET_ASSERT(gfdSceneMeshNode, unk8c, 140);
 
-struct gfdSceneMeshObject_tag
+/// Size 0x60.
+typedef struct gfdSceneMeshObject_tag
 {
-    u8 unk0[88];
-    s64 pItemList;
-};
-SIZE_ASSERT(gfdSceneMeshObject_tag, 96);
-OFFSET_ASSERT(gfdSceneMeshObject_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneMeshObject_tag, pItemList, 88);
+    u32 refCount; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s8 pFunc; ///< 0x8
+    u8 unk9[79]; ///< 0x9
+    s64 pItemList; ///< 0x58
+} gfdSceneMeshObject;
+SIZE_ASSERT(gfdSceneMeshObject, 96);
+OFFSET_ASSERT(gfdSceneMeshObject, refCount, 0);
+OFFSET_ASSERT(gfdSceneMeshObject, unk4, 4);
+OFFSET_ASSERT(gfdSceneMeshObject, pFunc, 8);
+OFFSET_ASSERT(gfdSceneMeshObject, unk9, 9);
+OFFSET_ASSERT(gfdSceneMeshObject, pItemList, 88);
 
-struct gfdSceneOperationDefault_tag
+/// Size 0x40.
+typedef struct gfdSceneOperationDefault_tag
 {
-    gfdSceneCamera_tag camera;
-    s32 peripheralMap;
-    u8 unk34[4];
-    void *player;
-};
-SIZE_ASSERT(gfdSceneOperationDefault_tag, 64);
-OFFSET_ASSERT(gfdSceneOperationDefault_tag, camera, 0);
-OFFSET_ASSERT(gfdSceneOperationDefault_tag, peripheralMap, 48);
-OFFSET_ASSERT(gfdSceneOperationDefault_tag, unk34, 52);
-OFFSET_ASSERT(gfdSceneOperationDefault_tag, player, 56);
+    gfdSceneCamera camera; ///< 0x0
+    s32 peripheralMap; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    void *player; ///< 0x38
+} gfdSceneOperationDefault;
+SIZE_ASSERT(gfdSceneOperationDefault, 64);
+OFFSET_ASSERT(gfdSceneOperationDefault, camera, 0);
+OFFSET_ASSERT(gfdSceneOperationDefault, peripheralMap, 48);
+OFFSET_ASSERT(gfdSceneOperationDefault, unk34, 52);
+OFFSET_ASSERT(gfdSceneOperationDefault, player, 56);
 
-struct gfdSceneRoot_tag
+/// Size 0x198.
+typedef struct gfdSceneRoot_tag
 {
-    s32 resrcId;
-    u8 flags;
-    u8 unk5[123];
-    gfdSceneMeshNode_tag *pMeshList;
-    u8 unk88[72];
-    gfdSceneEplNode_tag *pEplList;
-    u8 unkd8[176];
-    void *pRenderCallback;
-    s64 callbackArg;
-};
-SIZE_ASSERT(gfdSceneRoot_tag, 408);
-OFFSET_ASSERT(gfdSceneRoot_tag, resrcId, 0);
-OFFSET_ASSERT(gfdSceneRoot_tag, flags, 4);
-OFFSET_ASSERT(gfdSceneRoot_tag, unk5, 5);
-OFFSET_ASSERT(gfdSceneRoot_tag, pMeshList, 128);
-OFFSET_ASSERT(gfdSceneRoot_tag, unk88, 136);
-OFFSET_ASSERT(gfdSceneRoot_tag, pEplList, 208);
-OFFSET_ASSERT(gfdSceneRoot_tag, unkd8, 216);
-OFFSET_ASSERT(gfdSceneRoot_tag, pRenderCallback, 392);
-OFFSET_ASSERT(gfdSceneRoot_tag, callbackArg, 400);
+    s32 resrcId; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[123]; ///< 0x5
+    gfdSceneMeshNode *pMeshList; ///< 0x80
+    u8 unk88[72]; ///< 0x88
+    gfdSceneEplNode *pEplList; ///< 0xD0
+    u8 unkd8[176]; ///< 0xD8
+    void *pRenderCallback; ///< 0x188
+    s64 callbackArg; ///< 0x190
+} gfdSceneRoot;
+SIZE_ASSERT(gfdSceneRoot, 408);
+OFFSET_ASSERT(gfdSceneRoot, resrcId, 0);
+OFFSET_ASSERT(gfdSceneRoot, flags, 4);
+OFFSET_ASSERT(gfdSceneRoot, unk5, 5);
+OFFSET_ASSERT(gfdSceneRoot, pMeshList, 128);
+OFFSET_ASSERT(gfdSceneRoot, unk88, 136);
+OFFSET_ASSERT(gfdSceneRoot, pEplList, 208);
+OFFSET_ASSERT(gfdSceneRoot, unkd8, 216);
+OFFSET_ASSERT(gfdSceneRoot, pRenderCallback, 392);
+OFFSET_ASSERT(gfdSceneRoot, callbackArg, 400);
 
-struct gfdSceneStateQuery_tag
+/// Size 0x8.
+typedef struct gfdSceneStateQuery_tag
 {
-    u8 unk0[4];
-    u8 queryFlags;
-    u8 unk5[3];
-};
-SIZE_ASSERT(gfdSceneStateQuery_tag, 8);
-OFFSET_ASSERT(gfdSceneStateQuery_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneStateQuery_tag, queryFlags, 4);
-OFFSET_ASSERT(gfdSceneStateQuery_tag, unk5, 5);
+    u8 unk0[4]; ///< 0x0
+    u8 queryFlags; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} gfdSceneStateQuery;
+SIZE_ASSERT(gfdSceneStateQuery, 8);
+OFFSET_ASSERT(gfdSceneStateQuery, unk0, 0);
+OFFSET_ASSERT(gfdSceneStateQuery, queryFlags, 4);
+OFFSET_ASSERT(gfdSceneStateQuery, unk5, 5);
 
-struct gfdSceneStateSet_tag
+/// Size 0x8.
+typedef struct gfdSceneStateSet_tag
 {
-    u8 unk0[4];
-    s32 stateFlags;
-};
-SIZE_ASSERT(gfdSceneStateSet_tag, 8);
-OFFSET_ASSERT(gfdSceneStateSet_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneStateSet_tag, stateFlags, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 stateFlags; ///< 0x4
+} gfdSceneStateSet;
+SIZE_ASSERT(gfdSceneStateSet, 8);
+OFFSET_ASSERT(gfdSceneStateSet, unk0, 0);
+OFFSET_ASSERT(gfdSceneStateSet, stateFlags, 4);
 
-struct gfdSceneTransform_tag
+/// Size 0x40.
+typedef struct gfdSceneTransform_tag
 {
-    u8 unk0[4];
-    f32 m01;
-    f32 m02;
-    f32 m03;
-    f32 m10;
-    f32 m11;
-    f32 m12;
-    f32 m13;
-    f32 m20;
-    f32 m21;
-    f32 m22;
-    f32 m23;
-    f32 m30;
-    f32 m31;
-    f32 m32;
-    f32 m33;
-};
-SIZE_ASSERT(gfdSceneTransform_tag, 64);
-OFFSET_ASSERT(gfdSceneTransform_tag, unk0, 0);
-OFFSET_ASSERT(gfdSceneTransform_tag, m01, 4);
-OFFSET_ASSERT(gfdSceneTransform_tag, m02, 8);
-OFFSET_ASSERT(gfdSceneTransform_tag, m03, 12);
-OFFSET_ASSERT(gfdSceneTransform_tag, m10, 16);
-OFFSET_ASSERT(gfdSceneTransform_tag, m11, 20);
-OFFSET_ASSERT(gfdSceneTransform_tag, m12, 24);
-OFFSET_ASSERT(gfdSceneTransform_tag, m13, 28);
-OFFSET_ASSERT(gfdSceneTransform_tag, m20, 32);
-OFFSET_ASSERT(gfdSceneTransform_tag, m21, 36);
-OFFSET_ASSERT(gfdSceneTransform_tag, m22, 40);
-OFFSET_ASSERT(gfdSceneTransform_tag, m23, 44);
-OFFSET_ASSERT(gfdSceneTransform_tag, m30, 48);
-OFFSET_ASSERT(gfdSceneTransform_tag, m31, 52);
-OFFSET_ASSERT(gfdSceneTransform_tag, m32, 56);
-OFFSET_ASSERT(gfdSceneTransform_tag, m33, 60);
+    f32 m00; ///< 0x0
+    f32 m01; ///< 0x4
+    f32 m02; ///< 0x8
+    f32 m03; ///< 0xC
+    f32 m10; ///< 0x10
+    f32 m11; ///< 0x14
+    f32 m12; ///< 0x18
+    f32 m13; ///< 0x1C
+    f32 m20; ///< 0x20
+    f32 m21; ///< 0x24
+    f32 m22; ///< 0x28
+    f32 m23; ///< 0x2C
+    f32 m30; ///< 0x30
+    f32 m31; ///< 0x34
+    f32 m32; ///< 0x38
+    f32 m33; ///< 0x3C
+} gfdSceneTransform;
+SIZE_ASSERT(gfdSceneTransform, 64);
+OFFSET_ASSERT(gfdSceneTransform, m00, 0);
+OFFSET_ASSERT(gfdSceneTransform, m01, 4);
+OFFSET_ASSERT(gfdSceneTransform, m02, 8);
+OFFSET_ASSERT(gfdSceneTransform, m03, 12);
+OFFSET_ASSERT(gfdSceneTransform, m10, 16);
+OFFSET_ASSERT(gfdSceneTransform, m11, 20);
+OFFSET_ASSERT(gfdSceneTransform, m12, 24);
+OFFSET_ASSERT(gfdSceneTransform, m13, 28);
+OFFSET_ASSERT(gfdSceneTransform, m20, 32);
+OFFSET_ASSERT(gfdSceneTransform, m21, 36);
+OFFSET_ASSERT(gfdSceneTransform, m22, 40);
+OFFSET_ASSERT(gfdSceneTransform, m23, 44);
+OFFSET_ASSERT(gfdSceneTransform, m30, 48);
+OFFSET_ASSERT(gfdSceneTransform, m31, 52);
+OFFSET_ASSERT(gfdSceneTransform, m32, 56);
+OFFSET_ASSERT(gfdSceneTransform, m33, 60);
 
-struct gfdScene_tag
+/// Size 0x1B0.
+typedef struct gfdScene_tag
 {
-    s32 refCount;
-    u8 unk4[4];
-    s64 pEnvironment;
-    s64 pCamera;
-    s64 pLightA;
-    s64 pLightB;
-    s64 pLightC;
-    s64 pLightD;
-    s64 pLightE;
-    s64 pLightF;
-    s64 pLightG;
-    s64 pHierarchy;
-    s64 pTerrain;
-    u8 unk60[32];
-    s64 pMeshLink;
-    u8 unk88[72];
-    s64 pEplList;
-    u8 unkd8[40];
-    s64 pFieldList;
-    u8 unk108[16];
-    s64 pResrcNode;
-    u8 unk120[8];
-    s64 pResrcNodeList;
-    u8 unk130[48];
-    s64 updateFn;
-    s64 pObjectRef;
-    f32 frequency;
-    u8 unk174[4];
-    s64 onEvent;
-    s64 eventArg;
-    u8 unk188[16];
-    s64 onRender;
-    s64 renderArg;
-    s64 pQuake;
-};
-SIZE_ASSERT(gfdScene_tag, 432);
-OFFSET_ASSERT(gfdScene_tag, refCount, 0);
-OFFSET_ASSERT(gfdScene_tag, unk4, 4);
-OFFSET_ASSERT(gfdScene_tag, pEnvironment, 8);
-OFFSET_ASSERT(gfdScene_tag, pCamera, 16);
-OFFSET_ASSERT(gfdScene_tag, pLightA, 24);
-OFFSET_ASSERT(gfdScene_tag, pLightB, 32);
-OFFSET_ASSERT(gfdScene_tag, pLightC, 40);
-OFFSET_ASSERT(gfdScene_tag, pLightD, 48);
-OFFSET_ASSERT(gfdScene_tag, pLightE, 56);
-OFFSET_ASSERT(gfdScene_tag, pLightF, 64);
-OFFSET_ASSERT(gfdScene_tag, pLightG, 72);
-OFFSET_ASSERT(gfdScene_tag, pHierarchy, 80);
-OFFSET_ASSERT(gfdScene_tag, pTerrain, 88);
-OFFSET_ASSERT(gfdScene_tag, unk60, 96);
-OFFSET_ASSERT(gfdScene_tag, pMeshLink, 128);
-OFFSET_ASSERT(gfdScene_tag, unk88, 136);
-OFFSET_ASSERT(gfdScene_tag, pEplList, 208);
-OFFSET_ASSERT(gfdScene_tag, unkd8, 216);
-OFFSET_ASSERT(gfdScene_tag, pFieldList, 256);
-OFFSET_ASSERT(gfdScene_tag, unk108, 264);
-OFFSET_ASSERT(gfdScene_tag, pResrcNode, 280);
-OFFSET_ASSERT(gfdScene_tag, unk120, 288);
-OFFSET_ASSERT(gfdScene_tag, pResrcNodeList, 296);
-OFFSET_ASSERT(gfdScene_tag, unk130, 304);
-OFFSET_ASSERT(gfdScene_tag, updateFn, 352);
-OFFSET_ASSERT(gfdScene_tag, pObjectRef, 360);
-OFFSET_ASSERT(gfdScene_tag, frequency, 368);
-OFFSET_ASSERT(gfdScene_tag, unk174, 372);
-OFFSET_ASSERT(gfdScene_tag, onEvent, 376);
-OFFSET_ASSERT(gfdScene_tag, eventArg, 384);
-OFFSET_ASSERT(gfdScene_tag, unk188, 392);
-OFFSET_ASSERT(gfdScene_tag, onRender, 408);
-OFFSET_ASSERT(gfdScene_tag, renderArg, 416);
-OFFSET_ASSERT(gfdScene_tag, pQuake, 424);
+    s32 refCount; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pEnvironment; ///< 0x8
+    s64 pCamera; ///< 0x10
+    s64 pLightA; ///< 0x18
+    s64 pLightB; ///< 0x20
+    s64 pLightC; ///< 0x28
+    s64 pLightD; ///< 0x30
+    s64 pLightE; ///< 0x38
+    s64 pLightF; ///< 0x40
+    s64 pLightG; ///< 0x48
+    s64 pHierarchy; ///< 0x50
+    s64 pTerrain; ///< 0x58
+    u8 unk60[32]; ///< 0x60
+    s64 pMeshLink; ///< 0x80
+    u8 unk88[72]; ///< 0x88
+    s64 pEplList; ///< 0xD0
+    u8 unkd8[40]; ///< 0xD8
+    s64 pFieldList; ///< 0x100
+    u8 unk108[16]; ///< 0x108
+    s64 pResrcNode; ///< 0x118
+    u8 unk120[8]; ///< 0x120
+    s64 pResrcNodeList; ///< 0x128
+    u8 unk130[48]; ///< 0x130
+    s64 updateFn; ///< 0x160
+    s64 pObjectRef; ///< 0x168
+    f32 frequency; ///< 0x170
+    u8 unk174[4]; ///< 0x174
+    s64 onEvent; ///< 0x178
+    s64 eventArg; ///< 0x180
+    u8 unk188[16]; ///< 0x188
+    s64 onRender; ///< 0x198
+    s64 renderArg; ///< 0x1A0
+    s64 pQuake; ///< 0x1A8
+} gfdScene;
+SIZE_ASSERT(gfdScene, 432);
+OFFSET_ASSERT(gfdScene, refCount, 0);
+OFFSET_ASSERT(gfdScene, unk4, 4);
+OFFSET_ASSERT(gfdScene, pEnvironment, 8);
+OFFSET_ASSERT(gfdScene, pCamera, 16);
+OFFSET_ASSERT(gfdScene, pLightA, 24);
+OFFSET_ASSERT(gfdScene, pLightB, 32);
+OFFSET_ASSERT(gfdScene, pLightC, 40);
+OFFSET_ASSERT(gfdScene, pLightD, 48);
+OFFSET_ASSERT(gfdScene, pLightE, 56);
+OFFSET_ASSERT(gfdScene, pLightF, 64);
+OFFSET_ASSERT(gfdScene, pLightG, 72);
+OFFSET_ASSERT(gfdScene, pHierarchy, 80);
+OFFSET_ASSERT(gfdScene, pTerrain, 88);
+OFFSET_ASSERT(gfdScene, unk60, 96);
+OFFSET_ASSERT(gfdScene, pMeshLink, 128);
+OFFSET_ASSERT(gfdScene, unk88, 136);
+OFFSET_ASSERT(gfdScene, pEplList, 208);
+OFFSET_ASSERT(gfdScene, unkd8, 216);
+OFFSET_ASSERT(gfdScene, pFieldList, 256);
+OFFSET_ASSERT(gfdScene, unk108, 264);
+OFFSET_ASSERT(gfdScene, pResrcNode, 280);
+OFFSET_ASSERT(gfdScene, unk120, 288);
+OFFSET_ASSERT(gfdScene, pResrcNodeList, 296);
+OFFSET_ASSERT(gfdScene, unk130, 304);
+OFFSET_ASSERT(gfdScene, updateFn, 352);
+OFFSET_ASSERT(gfdScene, pObjectRef, 360);
+OFFSET_ASSERT(gfdScene, frequency, 368);
+OFFSET_ASSERT(gfdScene, unk174, 372);
+OFFSET_ASSERT(gfdScene, onEvent, 376);
+OFFSET_ASSERT(gfdScene, eventArg, 384);
+OFFSET_ASSERT(gfdScene, unk188, 392);
+OFFSET_ASSERT(gfdScene, onRender, 408);
+OFFSET_ASSERT(gfdScene, renderArg, 416);
+OFFSET_ASSERT(gfdScene, pQuake, 424);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 gfdSceneFieldFindByName(gfdSceneFieldOwner_tag *a0, char *a1);
-gfdSceneField_tag *gfdSceneFieldFindByObject(gfdScene_tag *pScene, gfdObject_tag *pObject);
-s64 gfdSceneFieldSetSyncObject(gfdSceneField_tag *a0, u64 a1);
-s64 gfdSceneSetIndependenceLight(gfdSceneMeshObject_tag *a0, s64 a1);
-void gfdSceneFieldSetIlluminateLight(gfdSceneField_tag *pSceneFld, u32 index, u8 illuminate);
-gfdScene_tag *gfdSceneCreate(void);
-void gfdSceneOperationDefaultUpdate(gfdScene_tag *pScene, gfdSceneOperationDefault_tag *pOperation, f32 deltaTime);
-void gfdSceneReleaseDelayed(gfdScene_tag *pScene);
-void gfdSceneRelease(gfdScene_tag *pScene);
-bool gfdSceneIsVisible(gfdSceneStateQuery_tag *a0);
-void gfdSceneSetCulled(gfdSceneStateSet_tag *a0, char a1);
-s64 gfdSceneIsCulled(gfdSceneStateQuery_tag *a0);
-void gfdSceneUpdate(gfdScene_tag *pScene, long double deltaTime);
-void gfdSceneRender(gfdScene_tag *pScene);
-void gfdSceneMatrixMultiply(gfdSceneMatrix_tag *dst, gfdSceneMatrix_tag *lhs, gfdSceneTransform_tag *rhs);
-void gfdSceneDrawObjects(gfdSceneRoot_tag *a0);
-gfdSceneField_tag *gfdSceneAdd(gfdRenderScene_tag *a0, gfdSceneMeshObject_tag *a1, u64 a2, u64 a3);
-s64 gfdSceneAddPlacementLight(gfdSceneLightList_tag *a0, gfdLight_tag *a1, char a3);
-char gfdSceneRemoveDelayed(gfdScene_tag *pScene, gfdObject_tag *pObject);
-void gfdSceneCopyNodesToBuffer(gfdSceneLightBuffer_tag *a0);
-s64 gfdSceneLightRemoveDelayed(gfdSceneLightState_tag *scene, gfdLight_tag *a1);
-s64 gfdSceneRemoveDelayedPlacementLight(gfdSceneLightBuffer_tag *a0, gfdLight_tag *a1, u64 a2);
-void gfdSceneSetCamera(gfdScene_tag *pScene, gfdCamera_tag *pCamera);
-gfdCamera_tag *gfdSceneGetCamera(gfdScene_tag *pScene);
-void gfdSceneSetLight(gfdScene_tag *pScene, u32 index, gfdLight_tag *pLight);
-gfdLight_tag *gfdSceneGetLight(u64 a0, u64 a1);
-void gfdSceneSetShadowLight(gfdScene_tag *pScene, u32 index, gfdLight_tag *pLight);
+s64 gfdSceneFieldFindByName(gfdSceneFieldOwner *a0, char *a1);
+gfdSceneField *gfdSceneFieldFindByObject(gfdScene *pScene, gfdObject *pObject);
+s64 gfdSceneFieldSetSyncObject(gfdSceneField *a0, u64 a1);
+s64 gfdSceneSetIndependenceLight(gfdSceneMeshObject *a0, s64 a1);
+void gfdSceneFieldSetIlluminateLight(gfdSceneField *pSceneFld, u32 index, u8 illuminate);
+gfdScene *gfdSceneCreate(void);
+void gfdSceneOperationDefaultUpdate(gfdScene *pScene, gfdSceneOperationDefault *pOperation, f32 deltaTime);
+void gfdSceneReleaseDelayed(gfdScene *pScene);
+void gfdSceneRelease(gfdScene *pScene);
+bool gfdSceneIsVisible(gfdSceneStateQuery *a0);
+void gfdSceneSetCulled(gfdSceneStateSet *a0, char a1);
+s64 gfdSceneIsCulled(gfdSceneStateQuery *a0);
+void gfdSceneUpdate(gfdScene *pScene, long double deltaTime);
+void gfdSceneRender(gfdScene *pScene);
+void gfdSceneMatrixMultiply(gfdSceneMatrix *dst, gfdSceneMatrix *lhs, gfdSceneTransform *rhs);
+void gfdSceneDrawObjects(gfdSceneRoot *a0);
+gfdSceneField *gfdSceneAdd(gfdRenderScene *a0, gfdSceneMeshObject *a1, u64 a2, u64 a3);
+s64 gfdSceneAddPlacementLight(gfdSceneLightList *a0, gfdLight *a1, char a3);
+char gfdSceneRemoveDelayed(gfdScene *pScene, gfdObject *pObject);
+void gfdSceneCopyNodesToBuffer(gfdSceneLightBuffer *a0);
+s64 gfdSceneLightRemoveDelayed(gfdSceneLightState *scene, gfdLight *a1);
+s64 gfdSceneRemoveDelayedPlacementLight(gfdSceneLightBuffer *a0, gfdLight *a1, u64 a2);
+void gfdSceneSetCamera(gfdScene *pScene, gfdCamera *pCamera);
+gfdCamera *gfdSceneGetCamera(gfdScene *pScene);
+void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight);
+gfdLight *gfdSceneGetLight(u64 a0, u64 a1);
+void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight);
 s64 gfdSceneGetField(s64 scene, u32 index);
-s64 gfdSceneFieldSetIndividualLight(gfdSceneData_tag *a0, gfdLight_tag *a1);
-gfdLight_tag *gfdSceneGetIndependenceLight(gfdScene_tag *pScene);
-void gfdSceneSetQuake(gfdScene_tag *pScene, gfdQuake_tag *pQuake);
-gfdQuake_tag *gfdSceneGetQuake(gfdScene_tag *pScene);
-void gfdSceneSetNodeHierarchy(gfdScene_tag *pScene, gfdNode_tag *pHierarchy);
-void gfdSceneSetFrequency(gfdScene_tag *pScene, f32 frequency);
-f32 gfdSceneGetFrequency(gfdScene_tag *pScene);
-u32 gfdSceneAddRef(gfdScene_tag *pScene);
-void gfdSceneDestroy(gfdScene_tag *pScene);
-void gfdSceneFieldRelease(void *pScene, gfdSceneField_tag *pField, char delay);
+s64 gfdSceneFieldSetIndividualLight(gfdSceneData *a0, gfdLight *a1);
+gfdLight *gfdSceneGetIndependenceLight(gfdScene *pScene);
+void gfdSceneSetQuake(gfdScene *pScene, gfdQuake *pQuake);
+gfdQuake *gfdSceneGetQuake(gfdScene *pScene);
+void gfdSceneSetNodeHierarchy(gfdScene *pScene, gfdNode *pHierarchy);
+void gfdSceneSetFrequency(gfdScene *pScene, f32 frequency);
+f32 gfdSceneGetFrequency(gfdScene *pScene);
+u32 gfdSceneAddRef(gfdScene *pScene);
+void gfdSceneDestroy(gfdScene *pScene);
+void gfdSceneFieldRelease(void *pScene, gfdSceneField *pField, char delay);
 s64 gfdChipCreate(s64 a1, s64 a1_, s64 a3, s64 a4);
 s64 j_gfdChipFree_5(s64 a1);
-void gfdAnimHolderApply(gfdAnimHolder_tag *a0, f32 *a1);
-s64 gfdChipStreamRead(gfdStream_tag *a1);
-s64 gfdChipStreamWrite(gfdStream_tag *a1, f32 *a1_);
+void gfdAnimHolderApply(gfdAnimHolder *a0, f32 *a1);
+s64 gfdChipStreamRead(gfdStream *a1);
+s64 gfdChipStreamWrite(gfdStream *a1, f32 *a1_);
 #ifdef __cplusplus
 }
 #endif

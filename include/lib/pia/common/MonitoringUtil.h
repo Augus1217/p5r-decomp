@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct MonitoringUtil
+class MonitoringUtil
 {
+public:
     // layout unknown: no IDB struct
     u64 ResetDispatchTime();
     s64 *RecordDispatchTime();

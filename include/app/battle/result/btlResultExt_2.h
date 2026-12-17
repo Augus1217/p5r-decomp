@@ -3,56 +3,59 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlCutsceneGroup_fields
+/// Size 0x30.
+typedef struct btlCutsceneEntry_tag
 {
-    u8 m_unk8[32];
-};
-SIZE_ASSERT(btlCutsceneGroup_fields, 32);
-OFFSET_ASSERT(btlCutsceneGroup_fields, m_unk8, 0);
+    btlCutsceneEntry *pNext; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    s64 pAllocator; ///< 0x18
+    s64 pSmartNode; ///< 0x20
+    s64 pOwner; ///< 0x28
+} btlCutsceneEntry;
+SIZE_ASSERT(btlCutsceneEntry, 48);
+OFFSET_ASSERT(btlCutsceneEntry, pNext, 0);
+OFFSET_ASSERT(btlCutsceneEntry, unk8, 8);
+OFFSET_ASSERT(btlCutsceneEntry, pAllocator, 24);
+OFFSET_ASSERT(btlCutsceneEntry, pSmartNode, 32);
+OFFSET_ASSERT(btlCutsceneEntry, pOwner, 40);
 
-struct btlCutsceneGroup
+/// Size 0x28.
+class btlCutsceneGroup
 {
-    btlCutsceneGroup_fields fields;
+public:
+    s64 m_pVtbl; ///< 0x8
+    btlCutsceneEntry *m_pHead; ///< 0x10
+    s64 m_pTail; ///< 0x18
+    s32 m_Num; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+
     virtual ~btlCutsceneGroup();
     btlCutsceneGroup();
 };
 SIZE_ASSERT(btlCutsceneGroup, 40);
-OFFSET_ASSERT(btlCutsceneGroup, fields, 8);
+OFFSET_ASSERT(btlCutsceneGroup, m_pVtbl, 8);
+OFFSET_ASSERT(btlCutsceneGroup, m_pHead, 16);
+OFFSET_ASSERT(btlCutsceneGroup, m_pTail, 24);
+OFFSET_ASSERT(btlCutsceneGroup, m_Num, 32);
+OFFSET_ASSERT(btlCutsceneGroup, m_unk24, 36);
 
-struct btlCutsceneGroup_vtbl
+/// Size 0x20.
+class btlCutsceneListData_tag
 {
-    u64 *(*dtor)(void);
-    void(*dtor_del)(void);
-};
-SIZE_ASSERT(btlCutsceneGroup_vtbl, 16);
-OFFSET_ASSERT(btlCutsceneGroup_vtbl, dtor, 0);
-OFFSET_ASSERT(btlCutsceneGroup_vtbl, dtor_del, 8);
+public:
+    s64 listHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlCutsceneListCallbacks_tag
-{
-    u8 unk0[24];
-    s64 pfnCallback;
+    virtual ~btlCutsceneListData_tag();
 };
-SIZE_ASSERT(btlCutsceneListCallbacks_tag, 32);
-OFFSET_ASSERT(btlCutsceneListCallbacks_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneListCallbacks_tag, pfnCallback, 24);
-
-struct btlCutsceneListData_tag
-{
-    btlCutsceneListCallbacks_tag *__vftable;
-    s64 listHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlCutsceneListData_tag, 32);
-OFFSET_ASSERT(btlCutsceneListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlCutsceneListData_tag, listHead, 8);
-OFFSET_ASSERT(btlCutsceneListData_tag, unk10, 16);
-OFFSET_ASSERT(btlCutsceneListData_tag, unk18, 24);
+SIZE_ASSERT(btlCutsceneListData, 32);
+OFFSET_ASSERT(btlCutsceneListData, listHead, 8);
+OFFSET_ASSERT(btlCutsceneListData, unk10, 16);
+OFFSET_ASSERT(btlCutsceneListData, unk18, 24);
 
 extern "C" {
-bool btlResultIsState5(btlResultContext_tag *a0);
-void btlResultSetState3(btlResultExitContext_tag *a0);
+bool btlResultIsState5(btlResultContext *a0);
+void btlResultSetState3(btlResultExitContext *a0);
 s64 btlResultGetSeq(void);
 }

@@ -3,293 +3,342 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpChatListFrameRef_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class cmpChatListAllocator_tag
 {
-    u8 unk0[16];
-    u8 unk10;
+public:
+    virtual ~cmpChatListAllocator_tag();
 };
-SIZE_ASSERT(cmpChatListFrameRef_tag, 17);
-OFFSET_ASSERT(cmpChatListFrameRef_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListFrameRef_tag, unk10, 16);
+SIZE_ASSERT(cmpChatListAllocator, 8);
+#endif
 
-struct cmpChatListInput_tag
+/// Size 0x11.
+typedef struct cmpChatListFrameRef_tag
 {
-    u8 unk0[80];
-    cmpChatListPersonaView_tag *pPersonaView;
-    u8 unk58[8];
-    s64 pTaskContext;
-};
-SIZE_ASSERT(cmpChatListInput_tag, 104);
-OFFSET_ASSERT(cmpChatListInput_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListInput_tag, pPersonaView, 80);
-OFFSET_ASSERT(cmpChatListInput_tag, unk58, 88);
-OFFSET_ASSERT(cmpChatListInput_tag, pTaskContext, 96);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpChatListFrameRef;
+SIZE_ASSERT(cmpChatListFrameRef, 17);
+OFFSET_ASSERT(cmpChatListFrameRef, unk0, 0);
+OFFSET_ASSERT(cmpChatListFrameRef, unk10, 16);
 
-struct cmpChatListItemsRef_tag
+/// Size 0x68.
+typedef struct cmpChatListInput_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(cmpChatListItemsRef_tag, 17);
-OFFSET_ASSERT(cmpChatListItemsRef_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListItemsRef_tag, unk10, 16);
+    s64 pVtable; ///< 0x0
+    u8 unk8[72]; ///< 0x8
+    cmpChatListPersonaView *pPersonaView; ///< 0x50
+    u8 unk58[8]; ///< 0x58
+    s64 pTaskContext; ///< 0x60
+} cmpChatListInput;
+SIZE_ASSERT(cmpChatListInput, 104);
+OFFSET_ASSERT(cmpChatListInput, pVtable, 0);
+OFFSET_ASSERT(cmpChatListInput, unk8, 8);
+OFFSET_ASSERT(cmpChatListInput, pPersonaView, 80);
+OFFSET_ASSERT(cmpChatListInput, unk58, 88);
+OFFSET_ASSERT(cmpChatListInput, pTaskContext, 96);
 
-struct cmpChatListMenu_tag
+/// Size 0x11.
+typedef struct cmpChatListItemsRef_tag
 {
-    u8 unk0[40];
-    s64 pItems;
-    s64 unk30;
-};
-SIZE_ASSERT(cmpChatListMenu_tag, 56);
-OFFSET_ASSERT(cmpChatListMenu_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListMenu_tag, pItems, 40);
-OFFSET_ASSERT(cmpChatListMenu_tag, unk30, 48);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} cmpChatListItemsRef;
+SIZE_ASSERT(cmpChatListItemsRef, 17);
+OFFSET_ASSERT(cmpChatListItemsRef, unk0, 0);
+OFFSET_ASSERT(cmpChatListItemsRef, unk10, 16);
 
-struct cmpChatListPersonaView_tag
+/// Size 0x38.
+typedef struct cmpChatListMenu_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-    u8 unk11[175];
-    s32 slot;
-};
-SIZE_ASSERT(cmpChatListPersonaView_tag, 196);
-OFFSET_ASSERT(cmpChatListPersonaView_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListPersonaView_tag, unk10, 16);
-OFFSET_ASSERT(cmpChatListPersonaView_tag, unk11, 17);
-OFFSET_ASSERT(cmpChatListPersonaView_tag, slot, 192);
+    u8 unk0[8]; ///< 0x0
+#ifdef __cplusplus
+    cmpChatListAllocator *pAllocator; ///< 0x8
+#else
+    void *pAllocator; ///< 0x8
+#endif
+    u8 unk10[8]; ///< 0x10
+    void *pRefCounted; ///< 0x18
+    s64 pList; ///< 0x20
+    s64 pItems; ///< 0x28
+    s64 unk30; ///< 0x30
+} cmpChatListMenu;
+SIZE_ASSERT(cmpChatListMenu, 56);
+OFFSET_ASSERT(cmpChatListMenu, unk0, 0);
+OFFSET_ASSERT(cmpChatListMenu, pAllocator, 8);
+OFFSET_ASSERT(cmpChatListMenu, unk10, 16);
+OFFSET_ASSERT(cmpChatListMenu, pRefCounted, 24);
+OFFSET_ASSERT(cmpChatListMenu, pList, 32);
+OFFSET_ASSERT(cmpChatListMenu, pItems, 40);
+OFFSET_ASSERT(cmpChatListMenu, unk30, 48);
 
-struct cmpChatListRefs_tag
+/// Size 0xC4.
+typedef struct cmpChatListPersonaView_tag
 {
-    u8 unk0[48];
-    u8 isLocked;
-    u8 unk31[7];
-    s64 pRefA;
-    u8 isDirty;
-    u8 unk41[7];
-    s64 pRefB;
-    s64 pCounter;
-    s64 pRefC;
-    s64 pRefD;
-};
-SIZE_ASSERT(cmpChatListRefs_tag, 104);
-OFFSET_ASSERT(cmpChatListRefs_tag, unk0, 0);
-OFFSET_ASSERT(cmpChatListRefs_tag, isLocked, 48);
-OFFSET_ASSERT(cmpChatListRefs_tag, unk31, 49);
-OFFSET_ASSERT(cmpChatListRefs_tag, pRefA, 56);
-OFFSET_ASSERT(cmpChatListRefs_tag, isDirty, 64);
-OFFSET_ASSERT(cmpChatListRefs_tag, unk41, 65);
-OFFSET_ASSERT(cmpChatListRefs_tag, pRefB, 72);
-OFFSET_ASSERT(cmpChatListRefs_tag, pCounter, 80);
-OFFSET_ASSERT(cmpChatListRefs_tag, pRefC, 88);
-OFFSET_ASSERT(cmpChatListRefs_tag, pRefD, 96);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+    u8 unk11[175]; ///< 0x11
+    s32 slot; ///< 0xC0
+} cmpChatListPersonaView;
+SIZE_ASSERT(cmpChatListPersonaView, 196);
+OFFSET_ASSERT(cmpChatListPersonaView, unk0, 0);
+OFFSET_ASSERT(cmpChatListPersonaView, unk10, 16);
+OFFSET_ASSERT(cmpChatListPersonaView, unk11, 17);
+OFFSET_ASSERT(cmpChatListPersonaView, slot, 192);
 
-struct cmpChatMenuWork_tag
+/// Size 0x68.
+typedef struct cmpChatListRefs_tag
 {
-    u8 flags;
-    u8 unk1[1];
-    s16 state;
-    u8 unk4[8448];
-    f32 scrollX;
-    f32 scrollY;
-};
-SIZE_ASSERT(cmpChatMenuWork_tag, 8460);
-OFFSET_ASSERT(cmpChatMenuWork_tag, flags, 0);
-OFFSET_ASSERT(cmpChatMenuWork_tag, unk1, 1);
-OFFSET_ASSERT(cmpChatMenuWork_tag, state, 2);
-OFFSET_ASSERT(cmpChatMenuWork_tag, unk4, 4);
-OFFSET_ASSERT(cmpChatMenuWork_tag, scrollX, 8452);
-OFFSET_ASSERT(cmpChatMenuWork_tag, scrollY, 8456);
+    u8 unk0[48]; ///< 0x0
+    u8 isLocked; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 pRefA; ///< 0x38
+    u8 isDirty; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+    s64 pRefB; ///< 0x48
+    s64 pCounter; ///< 0x50
+    s64 pRefC; ///< 0x58
+    s64 pRefD; ///< 0x60
+} cmpChatListRefs;
+SIZE_ASSERT(cmpChatListRefs, 104);
+OFFSET_ASSERT(cmpChatListRefs, unk0, 0);
+OFFSET_ASSERT(cmpChatListRefs, isLocked, 48);
+OFFSET_ASSERT(cmpChatListRefs, unk31, 49);
+OFFSET_ASSERT(cmpChatListRefs, pRefA, 56);
+OFFSET_ASSERT(cmpChatListRefs, isDirty, 64);
+OFFSET_ASSERT(cmpChatListRefs, unk41, 65);
+OFFSET_ASSERT(cmpChatListRefs, pRefB, 72);
+OFFSET_ASSERT(cmpChatListRefs, pCounter, 80);
+OFFSET_ASSERT(cmpChatListRefs, pRefC, 88);
+OFFSET_ASSERT(cmpChatListRefs, pRefD, 96);
 
-struct cmpProcCloseMenu_tag
+/// Size 0x210C.
+typedef struct cmpChatMenuWork_tag
 {
-    u8 unk0[8];
-    s64 pSource;
-    u8 unk10[32];
-    u8 isDone;
-    u8 unk31[7];
-    s64 pRefHolder;
-    u8 isActive;
-    u8 unk41[7];
-    s64 pRefSlot;
-    s64 pViewItems;
-    cmpChatListFrameRef_tag *pFrameRef;
-    cmpChatListItemsRef_tag *pItemsRef;
-};
-SIZE_ASSERT(cmpProcCloseMenu_tag, 104);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, unk0, 0);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pSource, 8);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, unk10, 16);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, isDone, 48);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, unk31, 49);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pRefHolder, 56);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, isActive, 64);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, unk41, 65);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pRefSlot, 72);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pViewItems, 80);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pFrameRef, 88);
-OFFSET_ASSERT(cmpProcCloseMenu_tag, pItemsRef, 96);
+    u8 flags; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 state; ///< 0x2
+    u8 unk4[8448]; ///< 0x4
+    f32 scrollX; ///< 0x2104
+    f32 scrollY; ///< 0x2108
+} cmpChatMenuWork;
+SIZE_ASSERT(cmpChatMenuWork, 8460);
+OFFSET_ASSERT(cmpChatMenuWork, flags, 0);
+OFFSET_ASSERT(cmpChatMenuWork, unk1, 1);
+OFFSET_ASSERT(cmpChatMenuWork, state, 2);
+OFFSET_ASSERT(cmpChatMenuWork, unk4, 4);
+OFFSET_ASSERT(cmpChatMenuWork, scrollX, 8452);
+OFFSET_ASSERT(cmpChatMenuWork, scrollY, 8456);
 
-struct itfChatListWork_tag
+/// Size 0x68.
+typedef struct cmpProcCloseMenu_tag
 {
-    u8 unk0[4];
-    s16 selIndex;
-    s16 rowIndex;
-    s16 curIndex;
-    s16 maxIndex;
-    u8 unkc[400];
-    s32 entryCount;
-    u8 unk1a0[7804];
-    f32 offsetX;
-    f32 offsetY;
-    f32 blendRate;
-    u8 unk2028[192];
-    s32 scrollState;
-    f32 scrollTimer;
-    f32 rowX;
-    f32 rowY;
-    f32 rowAlpha;
-    s32 activeSlot;
-    f32 phase;
-    u8 unk2104[12];
-    f32 dirX;
-    f32 dirY;
-    f32 sizeX;
-    f32 sizeY;
-    u8 unk2120[12];
-    f32 alpha;
-    u8 unk2130[8];
-    f32 baseY;
-    u8 unk213c[52];
-    f32 baseX;
-    u8 unk2174[8];
-    f32 endY;
-    u8 unk2180[40];
-    s64 pTexture;
-};
-SIZE_ASSERT(itfChatListWork_tag, 8624);
-OFFSET_ASSERT(itfChatListWork_tag, unk0, 0);
-OFFSET_ASSERT(itfChatListWork_tag, selIndex, 4);
-OFFSET_ASSERT(itfChatListWork_tag, rowIndex, 6);
-OFFSET_ASSERT(itfChatListWork_tag, curIndex, 8);
-OFFSET_ASSERT(itfChatListWork_tag, maxIndex, 10);
-OFFSET_ASSERT(itfChatListWork_tag, unkc, 12);
-OFFSET_ASSERT(itfChatListWork_tag, entryCount, 412);
-OFFSET_ASSERT(itfChatListWork_tag, unk1a0, 416);
-OFFSET_ASSERT(itfChatListWork_tag, offsetX, 8220);
-OFFSET_ASSERT(itfChatListWork_tag, offsetY, 8224);
-OFFSET_ASSERT(itfChatListWork_tag, blendRate, 8228);
-OFFSET_ASSERT(itfChatListWork_tag, unk2028, 8232);
-OFFSET_ASSERT(itfChatListWork_tag, scrollState, 8424);
-OFFSET_ASSERT(itfChatListWork_tag, scrollTimer, 8428);
-OFFSET_ASSERT(itfChatListWork_tag, rowX, 8432);
-OFFSET_ASSERT(itfChatListWork_tag, rowY, 8436);
-OFFSET_ASSERT(itfChatListWork_tag, rowAlpha, 8440);
-OFFSET_ASSERT(itfChatListWork_tag, activeSlot, 8444);
-OFFSET_ASSERT(itfChatListWork_tag, phase, 8448);
-OFFSET_ASSERT(itfChatListWork_tag, unk2104, 8452);
-OFFSET_ASSERT(itfChatListWork_tag, dirX, 8464);
-OFFSET_ASSERT(itfChatListWork_tag, dirY, 8468);
-OFFSET_ASSERT(itfChatListWork_tag, sizeX, 8472);
-OFFSET_ASSERT(itfChatListWork_tag, sizeY, 8476);
-OFFSET_ASSERT(itfChatListWork_tag, unk2120, 8480);
-OFFSET_ASSERT(itfChatListWork_tag, alpha, 8492);
-OFFSET_ASSERT(itfChatListWork_tag, unk2130, 8496);
-OFFSET_ASSERT(itfChatListWork_tag, baseY, 8504);
-OFFSET_ASSERT(itfChatListWork_tag, unk213c, 8508);
-OFFSET_ASSERT(itfChatListWork_tag, baseX, 8560);
-OFFSET_ASSERT(itfChatListWork_tag, unk2174, 8564);
-OFFSET_ASSERT(itfChatListWork_tag, endY, 8572);
-OFFSET_ASSERT(itfChatListWork_tag, unk2180, 8576);
-OFFSET_ASSERT(itfChatListWork_tag, pTexture, 8616);
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+    u8 unk10[32]; ///< 0x10
+    u8 isDone; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+    s64 pRefHolder; ///< 0x38
+    u8 isActive; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+    s64 pRefSlot; ///< 0x48
+    s64 pViewItems; ///< 0x50
+    cmpChatListFrameRef *pFrameRef; ///< 0x58
+    cmpChatListItemsRef *pItemsRef; ///< 0x60
+} cmpProcCloseMenu;
+SIZE_ASSERT(cmpProcCloseMenu, 104);
+OFFSET_ASSERT(cmpProcCloseMenu, unk0, 0);
+OFFSET_ASSERT(cmpProcCloseMenu, pSource, 8);
+OFFSET_ASSERT(cmpProcCloseMenu, unk10, 16);
+OFFSET_ASSERT(cmpProcCloseMenu, isDone, 48);
+OFFSET_ASSERT(cmpProcCloseMenu, unk31, 49);
+OFFSET_ASSERT(cmpProcCloseMenu, pRefHolder, 56);
+OFFSET_ASSERT(cmpProcCloseMenu, isActive, 64);
+OFFSET_ASSERT(cmpProcCloseMenu, unk41, 65);
+OFFSET_ASSERT(cmpProcCloseMenu, pRefSlot, 72);
+OFFSET_ASSERT(cmpProcCloseMenu, pViewItems, 80);
+OFFSET_ASSERT(cmpProcCloseMenu, pFrameRef, 88);
+OFFSET_ASSERT(cmpProcCloseMenu, pItemsRef, 96);
 
-struct itfChatPanelAnim_tag
+/// Size 0x21B0.
+typedef struct itfChatListWork_tag
 {
-    u8 unk0[32];
-    f32 posX;
-    f32 velX;
-    f32 targetX;
-    f32 centerX;
-    f32 centerY;
-    f32 unk34;
-    f32 unk38;
-    f32 toCenterX;
-    f32 toCenterY;
-    f32 angle;
-    f32 angleVel;
-    f32 angleTarget;
-    f32 angleOffset;
-    f32 angleFrom;
-    f32 angleTo;
-};
-SIZE_ASSERT(itfChatPanelAnim_tag, 92);
-OFFSET_ASSERT(itfChatPanelAnim_tag, unk0, 0);
-OFFSET_ASSERT(itfChatPanelAnim_tag, posX, 32);
-OFFSET_ASSERT(itfChatPanelAnim_tag, velX, 36);
-OFFSET_ASSERT(itfChatPanelAnim_tag, targetX, 40);
-OFFSET_ASSERT(itfChatPanelAnim_tag, centerX, 44);
-OFFSET_ASSERT(itfChatPanelAnim_tag, centerY, 48);
-OFFSET_ASSERT(itfChatPanelAnim_tag, unk34, 52);
-OFFSET_ASSERT(itfChatPanelAnim_tag, unk38, 56);
-OFFSET_ASSERT(itfChatPanelAnim_tag, toCenterX, 60);
-OFFSET_ASSERT(itfChatPanelAnim_tag, toCenterY, 64);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angle, 68);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angleVel, 72);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angleTarget, 76);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angleOffset, 80);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angleFrom, 84);
-OFFSET_ASSERT(itfChatPanelAnim_tag, angleTo, 88);
+    u8 unk0[4]; ///< 0x0
+    s16 selIndex; ///< 0x4
+    s16 rowIndex; ///< 0x6
+    s16 curIndex; ///< 0x8
+    s16 maxIndex; ///< 0xA
+    u8 unkc[400]; ///< 0xC
+    s32 entryCount; ///< 0x19C
+    u8 unk1a0[7800]; ///< 0x1A0
+    s8 flags; ///< 0x2018
+    u8 unk2019[3]; ///< 0x2019
+    f32 offsetX; ///< 0x201C
+    f32 offsetY; ///< 0x2020
+    f32 blendRate; ///< 0x2024
+    s32 particleParam; ///< 0x2028
+    u8 unk202c[184]; ///< 0x202C
+    s8 viewFlags; ///< 0x20E4
+    u8 unk20e5[3]; ///< 0x20E5
+    s32 scrollState; ///< 0x20E8
+    f32 scrollTimer; ///< 0x20EC
+    f32 rowX; ///< 0x20F0
+    f32 rowY; ///< 0x20F4
+    f32 rowAlpha; ///< 0x20F8
+    s32 activeSlot; ///< 0x20FC
+    f32 phase; ///< 0x2100
+    u8 unk2104[12]; ///< 0x2104
+    f32 dirX; ///< 0x2110
+    f32 dirY; ///< 0x2114
+    f32 sizeX; ///< 0x2118
+    f32 sizeY; ///< 0x211C
+    u8 unk2120[12]; ///< 0x2120
+    f32 alpha; ///< 0x212C
+    u8 unk2130[8]; ///< 0x2130
+    f32 baseY; ///< 0x2138
+    u8 unk213c[52]; ///< 0x213C
+    f32 baseX; ///< 0x2170
+    u8 unk2174[8]; ///< 0x2174
+    f32 endY; ///< 0x217C
+    u8 unk2180[40]; ///< 0x2180
+    s64 pTexture; ///< 0x21A8
+} itfChatListWork;
+SIZE_ASSERT(itfChatListWork, 8624);
+OFFSET_ASSERT(itfChatListWork, unk0, 0);
+OFFSET_ASSERT(itfChatListWork, selIndex, 4);
+OFFSET_ASSERT(itfChatListWork, rowIndex, 6);
+OFFSET_ASSERT(itfChatListWork, curIndex, 8);
+OFFSET_ASSERT(itfChatListWork, maxIndex, 10);
+OFFSET_ASSERT(itfChatListWork, unkc, 12);
+OFFSET_ASSERT(itfChatListWork, entryCount, 412);
+OFFSET_ASSERT(itfChatListWork, unk1a0, 416);
+OFFSET_ASSERT(itfChatListWork, flags, 8216);
+OFFSET_ASSERT(itfChatListWork, unk2019, 8217);
+OFFSET_ASSERT(itfChatListWork, offsetX, 8220);
+OFFSET_ASSERT(itfChatListWork, offsetY, 8224);
+OFFSET_ASSERT(itfChatListWork, blendRate, 8228);
+OFFSET_ASSERT(itfChatListWork, particleParam, 8232);
+OFFSET_ASSERT(itfChatListWork, unk202c, 8236);
+OFFSET_ASSERT(itfChatListWork, viewFlags, 8420);
+OFFSET_ASSERT(itfChatListWork, unk20e5, 8421);
+OFFSET_ASSERT(itfChatListWork, scrollState, 8424);
+OFFSET_ASSERT(itfChatListWork, scrollTimer, 8428);
+OFFSET_ASSERT(itfChatListWork, rowX, 8432);
+OFFSET_ASSERT(itfChatListWork, rowY, 8436);
+OFFSET_ASSERT(itfChatListWork, rowAlpha, 8440);
+OFFSET_ASSERT(itfChatListWork, activeSlot, 8444);
+OFFSET_ASSERT(itfChatListWork, phase, 8448);
+OFFSET_ASSERT(itfChatListWork, unk2104, 8452);
+OFFSET_ASSERT(itfChatListWork, dirX, 8464);
+OFFSET_ASSERT(itfChatListWork, dirY, 8468);
+OFFSET_ASSERT(itfChatListWork, sizeX, 8472);
+OFFSET_ASSERT(itfChatListWork, sizeY, 8476);
+OFFSET_ASSERT(itfChatListWork, unk2120, 8480);
+OFFSET_ASSERT(itfChatListWork, alpha, 8492);
+OFFSET_ASSERT(itfChatListWork, unk2130, 8496);
+OFFSET_ASSERT(itfChatListWork, baseY, 8504);
+OFFSET_ASSERT(itfChatListWork, unk213c, 8508);
+OFFSET_ASSERT(itfChatListWork, baseX, 8560);
+OFFSET_ASSERT(itfChatListWork, unk2174, 8564);
+OFFSET_ASSERT(itfChatListWork, endY, 8572);
+OFFSET_ASSERT(itfChatListWork, unk2180, 8576);
+OFFSET_ASSERT(itfChatListWork, pTexture, 8616);
 
-struct itfEventFlags_tag
+/// Size 0x5C.
+typedef struct itfChatPanelAnim_tag
 {
-    u8 flags[1];
-    u8 month;
-    u8 day;
-    u8 calTime;
-    s32 nibbles;
-    s16 tableId;
-    s16 order;
-    u8 unkc[4];
-};
-SIZE_ASSERT(itfEventFlags_tag, 16);
-OFFSET_ASSERT(itfEventFlags_tag, flags, 0);
-OFFSET_ASSERT(itfEventFlags_tag, month, 1);
-OFFSET_ASSERT(itfEventFlags_tag, day, 2);
-OFFSET_ASSERT(itfEventFlags_tag, calTime, 3);
-OFFSET_ASSERT(itfEventFlags_tag, nibbles, 4);
-OFFSET_ASSERT(itfEventFlags_tag, tableId, 8);
-OFFSET_ASSERT(itfEventFlags_tag, order, 10);
-OFFSET_ASSERT(itfEventFlags_tag, unkc, 12);
+    u8 unk0[32]; ///< 0x0
+    f32 posX; ///< 0x20
+    f32 velX; ///< 0x24
+    f32 targetX; ///< 0x28
+    f32 centerX; ///< 0x2C
+    f32 centerY; ///< 0x30
+    f32 unk34; ///< 0x34
+    f32 unk38; ///< 0x38
+    f32 toCenterX; ///< 0x3C
+    f32 toCenterY; ///< 0x40
+    f32 angle; ///< 0x44
+    f32 angleVel; ///< 0x48
+    f32 angleTarget; ///< 0x4C
+    f32 angleOffset; ///< 0x50
+    f32 angleFrom; ///< 0x54
+    f32 angleTo; ///< 0x58
+} itfChatPanelAnim;
+SIZE_ASSERT(itfChatPanelAnim, 92);
+OFFSET_ASSERT(itfChatPanelAnim, unk0, 0);
+OFFSET_ASSERT(itfChatPanelAnim, posX, 32);
+OFFSET_ASSERT(itfChatPanelAnim, velX, 36);
+OFFSET_ASSERT(itfChatPanelAnim, targetX, 40);
+OFFSET_ASSERT(itfChatPanelAnim, centerX, 44);
+OFFSET_ASSERT(itfChatPanelAnim, centerY, 48);
+OFFSET_ASSERT(itfChatPanelAnim, unk34, 52);
+OFFSET_ASSERT(itfChatPanelAnim, unk38, 56);
+OFFSET_ASSERT(itfChatPanelAnim, toCenterX, 60);
+OFFSET_ASSERT(itfChatPanelAnim, toCenterY, 64);
+OFFSET_ASSERT(itfChatPanelAnim, angle, 68);
+OFFSET_ASSERT(itfChatPanelAnim, angleVel, 72);
+OFFSET_ASSERT(itfChatPanelAnim, angleTarget, 76);
+OFFSET_ASSERT(itfChatPanelAnim, angleOffset, 80);
+OFFSET_ASSERT(itfChatPanelAnim, angleFrom, 84);
+OFFSET_ASSERT(itfChatPanelAnim, angleTo, 88);
+
+/// Size 0x10.
+typedef struct itfEventFlags_tag
+{
+    u8 flags[1]; ///< 0x0
+    u8 month; ///< 0x1
+    u8 day; ///< 0x2
+    u8 calTime; ///< 0x3
+    s32 nibbles; ///< 0x4
+    s16 tableId; ///< 0x8
+    s16 order; ///< 0xA
+    s8 chatState; ///< 0xC
+    u8 unkd[1]; ///< 0xD
+    s16 entryNum; ///< 0xE
+} itfEventFlags;
+SIZE_ASSERT(itfEventFlags, 16);
+OFFSET_ASSERT(itfEventFlags, flags, 0);
+OFFSET_ASSERT(itfEventFlags, month, 1);
+OFFSET_ASSERT(itfEventFlags, day, 2);
+OFFSET_ASSERT(itfEventFlags, calTime, 3);
+OFFSET_ASSERT(itfEventFlags, nibbles, 4);
+OFFSET_ASSERT(itfEventFlags, tableId, 8);
+OFFSET_ASSERT(itfEventFlags, order, 10);
+OFFSET_ASSERT(itfEventFlags, chatState, 12);
+OFFSET_ASSERT(itfEventFlags, unkd, 13);
+OFFSET_ASSERT(itfEventFlags, entryNum, 14);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void itfChatPanelUpdateAnim(itfChatPanelAnim_tag *a0);
-s64 itfChatPanelDraw(s64 a0, itfChatPanelAnim_tag *a1);
-s64 subChatTaskCreate(gfdTask_tag *a0, u32 a1);
+void itfChatPanelUpdateAnim(itfChatPanelAnim *a0);
+s64 itfChatPanelDraw(s64 a0, itfChatPanelAnim *a1);
+s64 subChatTaskCreate(gfdTask *a0, u32 a1);
 s64 subChatTaskIsAbsent(void);
-void cmpChatListMouseInit(cmpChatListMenu_tag *a0);
-s64 cmpChatListSetFrameRect(cmpProcCloseMenu_tag *a0, s64 a1, s64 a2);
-s64 cmpChatListSetItemRects(cmpProcCloseMenu_tag *a0, s64 a1, s64 a2);
-u32 *fldProcCloseMenuInit(cmpProcCloseMenu_tag *a0);
-u32 *cmpChatListReleaseRefs(cmpChatListRefs_tag *a0);
+void cmpChatListMouseInit(cmpChatListMenu *a0);
+s64 cmpChatListSetFrameRect(cmpProcCloseMenu *a0, s64 a1, s64 a2);
+s64 cmpChatListSetItemRects(cmpProcCloseMenu *a0, s64 a1, s64 a2);
+u32 *fldProcCloseMenuInit(cmpProcCloseMenu *a0);
+u32 *cmpChatListReleaseRefs(cmpChatListRefs *a0);
 s64 itfChatGetEntryIndexOrAdd(s64 a1);
 s64 itfChatIsPastDeadline(s64 a1, s64 a1_);
-void itfChatListDraw(s64 a0, itfChatListWork_tag *a1);
-void itfChatListDrawBack(itfChatListWork_tag *a0, f32 a1, f32 a2, f32 a3);
-void itfChatListDrawQuad(itfChatListWork_tag *a0, u32 a1, u8 a2, f32 a3, f32 a4, f32 a5);
-void cmpChatListDrawIcon(s64 a0, cmpChatMenuWork_tag *a1);
-s64 cmpChatListUpdateInput(utlListCtrlWork_s *a0, u32 *a1, u32 *a2, cmpChatListInput_tag *a3);
-s64 cmpChatListTaskCreate(gfdTask_tag *a0);
-s64 cmpChatSystemTaskUpdate(gfdTask_tag *a0);
-void **cmpChatListTaskDestroy(gfdTask_tag *a0);
+void itfChatListDraw(s64 a0, itfChatListWork *a1);
+void itfChatListDrawBack(itfChatListWork *a0, f32 a1, f32 a2, f32 a3);
+void itfChatListDrawQuad(itfChatListWork *a0, u32 a1, u8 a2, f32 a3, f32 a4, f32 a5);
+void cmpChatListDrawIcon(s64 a0, cmpChatMenuWork *a1);
+s64 cmpChatListUpdateInput(utlListCtrlWork_s *a0, u32 *a1, u32 *a2, cmpChatListInput *a3);
+s64 cmpChatListTaskCreate(gfdTask *a0);
+s64 cmpChatSystemTaskUpdate(gfdTask *a0);
+void **cmpChatListTaskDestroy(gfdTask *a0);
 s64 itfChatSkipCheck(void);
 s64 itfChatIsListOpen(void);
 void itfChatCaptureFrame(void);
 s64 itfChatCheckDayEvents(void);
-itfEventFlags_tag *itfChatGetFlag(void);
+itfEventFlags *itfChatGetFlag(void);
 void itfChatClearExpiredFlags(void);
-s64 itfChatEventTaskUpdate(gfdTask_tag *a1);
-s64 fclTaskWorkFree(gfdTask_tag *a0);
+s64 itfChatEventTaskUpdate(gfdTask *a1);
+s64 fclTaskWorkFree(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

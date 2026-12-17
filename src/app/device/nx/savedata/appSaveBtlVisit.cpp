@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN15appSaveBtlVisit7GetSizeEv); // __int64 appSaveBtlVisit::GetSize
 INCLUDE_ASM(_ZN15appSaveBtlVisit4SaveEv); // bool appSaveBtlVisit::Save(appSaveBtlVisit *this)
 INCLUDE_ASM(_ZN20appDeviceSlotWideBtl14HasSecondEntryEv); // bool appDeviceSlotWideBtl::HasSecondEntry(appSaveBtlVisit *this)
 INCLUDE_ASM(_ZN20appDeviceSlotWideBtl10SwapEndianEv); // __int64 appDeviceSlotWideBtl::SwapEndian(appSaveBtlVisit *this)
-INCLUDE_ASM(appListSortCompare); // __int64 appListSortCompare(appListSortLhs_tag *, appListSortRhs_tag *)
+INCLUDE_ASM(appListSortCompare); // __int64 appListSortCompare(appListSortLhs *, appListSortRhs *)

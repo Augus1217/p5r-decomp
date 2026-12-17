@@ -3,253 +3,266 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfBankManagerFlagRef_tag
+/// Size 0x50.
+typedef struct itfBankManagerFlagRef_tag
 {
-    u8 unk0[72];
-    s64 pFlags;
-};
-SIZE_ASSERT(itfBankManagerFlagRef_tag, 80);
-OFFSET_ASSERT(itfBankManagerFlagRef_tag, unk0, 0);
-OFFSET_ASSERT(itfBankManagerFlagRef_tag, pFlags, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pFlags; ///< 0x48
+} itfBankManagerFlagRef;
+SIZE_ASSERT(itfBankManagerFlagRef, 80);
+OFFSET_ASSERT(itfBankManagerFlagRef, unk0, 0);
+OFFSET_ASSERT(itfBankManagerFlagRef, pFlags, 72);
 
-struct scrCommandArgs_tag
+/// Size 0x8.
+typedef struct scrCommandArgs_tag
 {
-    s16 argType;
-    s16 argSubtype;
-    s32 argValue;
-};
-SIZE_ASSERT(scrCommandArgs_tag, 8);
-OFFSET_ASSERT(scrCommandArgs_tag, argType, 0);
-OFFSET_ASSERT(scrCommandArgs_tag, argSubtype, 2);
-OFFSET_ASSERT(scrCommandArgs_tag, argValue, 4);
+    s16 argType; ///< 0x0
+    s16 argSubtype; ///< 0x2
+    s32 argValue; ///< 0x4
+} scrCommandArgs;
+SIZE_ASSERT(scrCommandArgs, 8);
+OFFSET_ASSERT(scrCommandArgs, argType, 0);
+OFFSET_ASSERT(scrCommandArgs, argSubtype, 2);
+OFFSET_ASSERT(scrCommandArgs, argValue, 4);
 
-struct shdSelectAllocatorState_tag
+/// Size 0x18.
+typedef struct shdSelectAllocatorState_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-};
-SIZE_ASSERT(shdSelectAllocatorState_tag, 24);
-OFFSET_ASSERT(shdSelectAllocatorState_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectAllocatorState_tag, allocFn, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+} shdSelectAllocatorState;
+SIZE_ASSERT(shdSelectAllocatorState, 24);
+OFFSET_ASSERT(shdSelectAllocatorState, unk0, 0);
+OFFSET_ASSERT(shdSelectAllocatorState, allocFn, 16);
 
-struct shdSelectAllocator_tag
+/// Size 0x8.
+typedef struct shdSelectAllocator_tag
 {
-    shdSelectAllocatorState_tag *pState;
-};
-SIZE_ASSERT(shdSelectAllocator_tag, 8);
-OFFSET_ASSERT(shdSelectAllocator_tag, pState, 0);
+    shdSelectAllocatorState *pState; ///< 0x0
+} shdSelectAllocator;
+SIZE_ASSERT(shdSelectAllocator, 8);
+OFFSET_ASSERT(shdSelectAllocator, pState, 0);
 
-struct shdSelectBaseAllocatorState_tag
+/// Size 0x20.
+typedef struct shdSelectBaseAllocatorState_tag
 {
-    u8 unk0[24];
-    s64 findFn;
-};
-SIZE_ASSERT(shdSelectBaseAllocatorState_tag, 32);
-OFFSET_ASSERT(shdSelectBaseAllocatorState_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectBaseAllocatorState_tag, findFn, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 findFn; ///< 0x18
+} shdSelectBaseAllocatorState;
+SIZE_ASSERT(shdSelectBaseAllocatorState, 32);
+OFFSET_ASSERT(shdSelectBaseAllocatorState, unk0, 0);
+OFFSET_ASSERT(shdSelectBaseAllocatorState, findFn, 24);
 
-struct shdSelectBaseAllocator_tag
+/// Size 0x8.
+typedef struct shdSelectBaseAllocator_tag
 {
-    shdSelectBaseAllocatorState_tag *pState;
-};
-SIZE_ASSERT(shdSelectBaseAllocator_tag, 8);
-OFFSET_ASSERT(shdSelectBaseAllocator_tag, pState, 0);
+    shdSelectBaseAllocatorState *pState; ///< 0x0
+} shdSelectBaseAllocator;
+SIZE_ASSERT(shdSelectBaseAllocator, 8);
+OFFSET_ASSERT(shdSelectBaseAllocator, pState, 0);
 
-struct shdSelectBase_tag
+/// Size 0x38.
+typedef struct shdSelectBase_tag
 {
-    s64 pVtable;
-    shdSelectBaseAllocator_tag *unk8;
-    s64 pRefObj;
-    u8 isActive;
-    u8 unk19[7];
-    s64 pRefItem;
-    u8 isLocked;
-    u8 unk29[7];
-    s64 pRefSel;
-};
-SIZE_ASSERT(shdSelectBase_tag, 56);
-OFFSET_ASSERT(shdSelectBase_tag, pVtable, 0);
-OFFSET_ASSERT(shdSelectBase_tag, unk8, 8);
-OFFSET_ASSERT(shdSelectBase_tag, pRefObj, 16);
-OFFSET_ASSERT(shdSelectBase_tag, isActive, 24);
-OFFSET_ASSERT(shdSelectBase_tag, unk19, 25);
-OFFSET_ASSERT(shdSelectBase_tag, pRefItem, 32);
-OFFSET_ASSERT(shdSelectBase_tag, isLocked, 40);
-OFFSET_ASSERT(shdSelectBase_tag, unk29, 41);
-OFFSET_ASSERT(shdSelectBase_tag, pRefSel, 48);
+    s64 pVtable; ///< 0x0
+    shdSelectBaseAllocator *unk8; ///< 0x8
+    s64 pRefObj; ///< 0x10
+    u8 isActive; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+    s64 pRefItem; ///< 0x20
+    u8 isLocked; ///< 0x28
+    u8 unk29[7]; ///< 0x29
+    s64 pRefSel; ///< 0x30
+} shdSelectBase;
+SIZE_ASSERT(shdSelectBase, 56);
+OFFSET_ASSERT(shdSelectBase, pVtable, 0);
+OFFSET_ASSERT(shdSelectBase, unk8, 8);
+OFFSET_ASSERT(shdSelectBase, pRefObj, 16);
+OFFSET_ASSERT(shdSelectBase, isActive, 24);
+OFFSET_ASSERT(shdSelectBase, unk19, 25);
+OFFSET_ASSERT(shdSelectBase, pRefItem, 32);
+OFFSET_ASSERT(shdSelectBase, isLocked, 40);
+OFFSET_ASSERT(shdSelectBase, unk29, 41);
+OFFSET_ASSERT(shdSelectBase, pRefSel, 48);
 
-struct shdSelectFuncTable_tag
+/// Size 0x18.
+typedef struct shdSelectGenericAllocatorState_tag
 {
-    u32 *(*dtor)(shdSelect_tag *);
-    u32 *(*vf1)(shdSelect_tag *);
-    s64(*vf2)(shdSelect_tag *);
-};
-SIZE_ASSERT(shdSelectFuncTable_tag, 24);
-OFFSET_ASSERT(shdSelectFuncTable_tag, dtor, 0);
-OFFSET_ASSERT(shdSelectFuncTable_tag, vf1, 8);
-OFFSET_ASSERT(shdSelectFuncTable_tag, vf2, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+} shdSelectGenericAllocatorState;
+SIZE_ASSERT(shdSelectGenericAllocatorState, 24);
+OFFSET_ASSERT(shdSelectGenericAllocatorState, unk0, 0);
+OFFSET_ASSERT(shdSelectGenericAllocatorState, allocFn, 16);
 
-struct shdSelectGenericAllocatorState_tag
+/// Size 0x8.
+typedef struct shdSelectGenericAllocator_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-};
-SIZE_ASSERT(shdSelectGenericAllocatorState_tag, 24);
-OFFSET_ASSERT(shdSelectGenericAllocatorState_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectGenericAllocatorState_tag, allocFn, 16);
+    shdSelectGenericAllocatorState *pState; ///< 0x0
+} shdSelectGenericAllocator;
+SIZE_ASSERT(shdSelectGenericAllocator, 8);
+OFFSET_ASSERT(shdSelectGenericAllocator, pState, 0);
 
-struct shdSelectGenericAllocator_tag
+/// Size 0x11.
+typedef struct shdSelectGenericCursor_tag
 {
-    shdSelectGenericAllocatorState_tag *pState;
-};
-SIZE_ASSERT(shdSelectGenericAllocator_tag, 8);
-OFFSET_ASSERT(shdSelectGenericAllocator_tag, pState, 0);
+    u8 unk0[16]; ///< 0x0
+    u8 isActive; ///< 0x10
+} shdSelectGenericCursor;
+SIZE_ASSERT(shdSelectGenericCursor, 17);
+OFFSET_ASSERT(shdSelectGenericCursor, unk0, 0);
+OFFSET_ASSERT(shdSelectGenericCursor, isActive, 16);
 
-struct shdSelectGenericCursor_tag
+/// Size 0x11.
+typedef struct shdSelectGenericList_tag
 {
-    u8 unk0[16];
-    u8 isActive;
-};
-SIZE_ASSERT(shdSelectGenericCursor_tag, 17);
-OFFSET_ASSERT(shdSelectGenericCursor_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectGenericCursor_tag, isActive, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} shdSelectGenericList;
+SIZE_ASSERT(shdSelectGenericList, 17);
+OFFSET_ASSERT(shdSelectGenericList, unk0, 0);
+OFFSET_ASSERT(shdSelectGenericList, unk10, 16);
 
-struct shdSelectGenericList_tag
+/// Size 0x18.
+typedef struct shdSelectGenericParam_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(shdSelectGenericList_tag, 17);
-OFFSET_ASSERT(shdSelectGenericList_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectGenericList_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 count; ///< 0x10
+    s32 listCount; ///< 0x14
+} shdSelectGenericParam;
+SIZE_ASSERT(shdSelectGenericParam, 24);
+OFFSET_ASSERT(shdSelectGenericParam, unk0, 0);
+OFFSET_ASSERT(shdSelectGenericParam, count, 16);
+OFFSET_ASSERT(shdSelectGenericParam, listCount, 20);
 
-struct shdSelectGenericParam_tag
+/// Size 0x48.
+typedef struct shdSelectGeneric_tag
 {
-    u8 unk0[16];
-    s32 count;
-    s32 listCount;
-};
-SIZE_ASSERT(shdSelectGenericParam_tag, 24);
-OFFSET_ASSERT(shdSelectGenericParam_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectGenericParam_tag, count, 16);
-OFFSET_ASSERT(shdSelectGenericParam_tag, listCount, 20);
+    s64 pWork; ///< 0x0
+    shdSelectGenericAllocator *pAllocator; ///< 0x8
+    u8 unk10[32]; ///< 0x10
+    s64 pViewItems; ///< 0x30
+    shdSelectGenericCursor *pCursor; ///< 0x38
+    shdSelectGenericList *pList; ///< 0x40
+} shdSelectGeneric;
+SIZE_ASSERT(shdSelectGeneric, 72);
+OFFSET_ASSERT(shdSelectGeneric, pWork, 0);
+OFFSET_ASSERT(shdSelectGeneric, pAllocator, 8);
+OFFSET_ASSERT(shdSelectGeneric, unk10, 16);
+OFFSET_ASSERT(shdSelectGeneric, pViewItems, 48);
+OFFSET_ASSERT(shdSelectGeneric, pCursor, 56);
+OFFSET_ASSERT(shdSelectGeneric, pList, 64);
 
-struct shdSelectGeneric_tag
+/// Size 0x38.
+typedef struct shdSelectMenu_tag
 {
-    u8 unk0[8];
-    shdSelectGenericAllocator_tag *pAllocator;
-    u8 unk10[32];
-    s64 pViewItems;
-    shdSelectGenericCursor_tag *pCursor;
-    shdSelectGenericList_tag *pList;
-};
-SIZE_ASSERT(shdSelectGeneric_tag, 72);
-OFFSET_ASSERT(shdSelectGeneric_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectGeneric_tag, pAllocator, 8);
-OFFSET_ASSERT(shdSelectGeneric_tag, unk10, 16);
-OFFSET_ASSERT(shdSelectGeneric_tag, pViewItems, 48);
-OFFSET_ASSERT(shdSelectGeneric_tag, pCursor, 56);
-OFFSET_ASSERT(shdSelectGeneric_tag, pList, 64);
+    u8 unk0[8]; ///< 0x0
+    shdSelectAllocator *pAllocator; ///< 0x8
+    s64 pRefCounted; ///< 0x10
+    u8 isActive; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+    s64 pRefObject; ///< 0x20
+    u8 isEnabled; ///< 0x28
+    u8 unk29[7]; ///< 0x29
+    s64 pRefItem; ///< 0x30
+} shdSelectMenu;
+SIZE_ASSERT(shdSelectMenu, 56);
+OFFSET_ASSERT(shdSelectMenu, unk0, 0);
+OFFSET_ASSERT(shdSelectMenu, pAllocator, 8);
+OFFSET_ASSERT(shdSelectMenu, pRefCounted, 16);
+OFFSET_ASSERT(shdSelectMenu, isActive, 24);
+OFFSET_ASSERT(shdSelectMenu, unk19, 25);
+OFFSET_ASSERT(shdSelectMenu, pRefObject, 32);
+OFFSET_ASSERT(shdSelectMenu, isEnabled, 40);
+OFFSET_ASSERT(shdSelectMenu, unk29, 41);
+OFFSET_ASSERT(shdSelectMenu, pRefItem, 48);
 
-struct shdSelectMenu_tag
+/// Size 0x20.
+typedef struct shdSelectUvQuad_tag
 {
-    u8 unk0[8];
-    shdSelectAllocator_tag *pAllocator;
-    s64 pRefCounted;
-    u8 isActive;
-    u8 unk19[7];
-    s64 pRefObject;
-    u8 isEnabled;
-    u8 unk29[7];
-    s64 pRefItem;
-};
-SIZE_ASSERT(shdSelectMenu_tag, 56);
-OFFSET_ASSERT(shdSelectMenu_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectMenu_tag, pAllocator, 8);
-OFFSET_ASSERT(shdSelectMenu_tag, pRefCounted, 16);
-OFFSET_ASSERT(shdSelectMenu_tag, isActive, 24);
-OFFSET_ASSERT(shdSelectMenu_tag, unk19, 25);
-OFFSET_ASSERT(shdSelectMenu_tag, pRefObject, 32);
-OFFSET_ASSERT(shdSelectMenu_tag, isEnabled, 40);
-OFFSET_ASSERT(shdSelectMenu_tag, unk29, 41);
-OFFSET_ASSERT(shdSelectMenu_tag, pRefItem, 48);
+    f32 uvScale; ///< 0x0
+    f32 uvOffset; ///< 0x4
+    f32 topLeftX; ///< 0x8
+    f32 topLeftY; ///< 0xC
+    f32 topRightX; ///< 0x10
+    f32 topRightY; ///< 0x14
+    f32 bottomLeftX; ///< 0x18
+    f32 bottomLeftY; ///< 0x1C
+} shdSelectUvQuad;
+SIZE_ASSERT(shdSelectUvQuad, 32);
+OFFSET_ASSERT(shdSelectUvQuad, uvScale, 0);
+OFFSET_ASSERT(shdSelectUvQuad, uvOffset, 4);
+OFFSET_ASSERT(shdSelectUvQuad, topLeftX, 8);
+OFFSET_ASSERT(shdSelectUvQuad, topLeftY, 12);
+OFFSET_ASSERT(shdSelectUvQuad, topRightX, 16);
+OFFSET_ASSERT(shdSelectUvQuad, topRightY, 20);
+OFFSET_ASSERT(shdSelectUvQuad, bottomLeftX, 24);
+OFFSET_ASSERT(shdSelectUvQuad, bottomLeftY, 28);
 
-struct shdSelectUvQuad_tag
+/// Size 0x30.
+typedef struct shdSelect_fields_tag
 {
-    u8 unk0[4];
-    f32 uvOffset;
-    f32 topLeftX;
-    f32 topLeftY;
-    f32 topRightX;
-    f32 topRightY;
-    f32 bottomLeftX;
-    f32 bottomLeftY;
-};
-SIZE_ASSERT(shdSelectUvQuad_tag, 32);
-OFFSET_ASSERT(shdSelectUvQuad_tag, unk0, 0);
-OFFSET_ASSERT(shdSelectUvQuad_tag, uvOffset, 4);
-OFFSET_ASSERT(shdSelectUvQuad_tag, topLeftX, 8);
-OFFSET_ASSERT(shdSelectUvQuad_tag, topLeftY, 12);
-OFFSET_ASSERT(shdSelectUvQuad_tag, topRightX, 16);
-OFFSET_ASSERT(shdSelectUvQuad_tag, topRightY, 20);
-OFFSET_ASSERT(shdSelectUvQuad_tag, bottomLeftX, 24);
-OFFSET_ASSERT(shdSelectUvQuad_tag, bottomLeftY, 28);
+    shdSelectBaseAllocator *pAllocator; ///< 0x0
+    s64 unk10; ///< 0x8
+    u8 unk18; ///< 0x10
+    u8 unk19[7]; ///< 0x11
+    s64 unk20; ///< 0x18
+    u8 unk28; ///< 0x20
+    u8 unk29[7]; ///< 0x21
+    s64 unk30; ///< 0x28
+} shdSelect_fields;
+SIZE_ASSERT(shdSelect_fields, 48);
+OFFSET_ASSERT(shdSelect_fields, pAllocator, 0);
+OFFSET_ASSERT(shdSelect_fields, unk10, 8);
+OFFSET_ASSERT(shdSelect_fields, unk18, 16);
+OFFSET_ASSERT(shdSelect_fields, unk19, 17);
+OFFSET_ASSERT(shdSelect_fields, unk20, 24);
+OFFSET_ASSERT(shdSelect_fields, unk28, 32);
+OFFSET_ASSERT(shdSelect_fields, unk29, 33);
+OFFSET_ASSERT(shdSelect_fields, unk30, 40);
 
-struct shdSelect_fields_tag
+#ifdef __cplusplus
+/// Size 0x38.
+class shdSelect_tag
 {
-    shdSelectBaseAllocator_tag *pAllocator;
-    s64 unk10;
-    u8 unk18;
-    u8 unk19[7];
-    s64 unk20;
-    u8 unk28;
-    u8 unk29[7];
-    s64 unk30;
-};
-SIZE_ASSERT(shdSelect_fields_tag, 48);
-OFFSET_ASSERT(shdSelect_fields_tag, pAllocator, 0);
-OFFSET_ASSERT(shdSelect_fields_tag, unk10, 8);
-OFFSET_ASSERT(shdSelect_fields_tag, unk18, 16);
-OFFSET_ASSERT(shdSelect_fields_tag, unk19, 17);
-OFFSET_ASSERT(shdSelect_fields_tag, unk20, 24);
-OFFSET_ASSERT(shdSelect_fields_tag, unk28, 32);
-OFFSET_ASSERT(shdSelect_fields_tag, unk29, 33);
-OFFSET_ASSERT(shdSelect_fields_tag, unk30, 40);
+public:
+    shdSelect_fields fields; ///< 0x8
 
-struct shdSelect_tag
-{
-    shdSelectFuncTable_tag *__vftable;
-    shdSelect_fields_tag fields;
+    virtual ~shdSelect_tag();
 };
-SIZE_ASSERT(shdSelect_tag, 56);
-OFFSET_ASSERT(shdSelect_tag, __vftable, 0);
-OFFSET_ASSERT(shdSelect_tag, fields, 8);
+SIZE_ASSERT(shdSelect, 56);
+OFFSET_ASSERT(shdSelect, fields, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 u32 *shdSelectRelease(u32 **a1);
-u32 *shdSelectInit(shdSelectMenu_tag *a0);
-u32 *shdSelectBaseDestruct(shdSelectBase_tag *a0);
-u32 *shdSelectDeleteThis(shdSelect_tag *a1);
-u32 *shdSelectLoadHelpButtons(shdSelectMenu_tag *a0);
-s64 shdSelectCalcItemUv(u64 a0, gfdTask_tag *a1, u64 a2, shdSelectUvQuad_tag *a3);
+u32 *shdSelectInit(shdSelectMenu *a0);
+u32 *shdSelectBaseDestruct(shdSelectBase *a0);
+#ifdef __cplusplus
+u32 *shdSelectDeleteThis(shdSelect *a1);
+#else
+u32 *shdSelectDeleteThis(void *a1);
+#endif
+u32 *shdSelectLoadHelpButtons(shdSelectMenu *a0);
+s64 shdSelectCalcItemUv(u64 a0, gfdTask *a1, u64 a2, shdSelectUvQuad *a3);
 s64 shdGenericSelectGetSubIndex(void);
 s64 shdGenericSelectGetIndex(void);
 f32 *shdSelectSetRectFromSprite(f32 *result, s32 a1, void **a3);
-u32 *shdSelectGenericInit(shdSelectGeneric_tag *a0, shdSelectGenericParam_tag *a1);
-s64 shdSelectGenericSetCursor(shdSelectGeneric_tag *a0, s64 a1, s64 a2);
-gfdTask_tag *scrSelectGenericStart(f32 a0, f32 a1, s64 a2, s32 a3, char a4, scrCommandArgs_tag *a5);
-s64 shdCampSharedTaskUpdate(gfdTask_tag *a0);
-bool shdSelectMenuIsStateOpen(gfdTask_tag *a1);
-s64 shdSelectMenuSetFlags(gfdTask_tag *result, char a1, char a3, char a4);
-bool shdSelectMenuIsStateClosing(gfdTask_tag *a1);
-__n128 shdSelectMenuSetScroll(gfdTask_tag *a0, u64 a1, u64 a2);
-s64 shdSelectMenuSetEnable(gfdTask_tag *result, char a1);
-s64 shdSelectMenuRequestClose(gfdTask_tag *result);
-s64 shdSelectMenuRequestCancel(gfdTask_tag *result);
+u32 *shdSelectGenericInit(shdSelectGeneric *a0, shdSelectGenericParam *a1);
+s64 shdSelectGenericSetCursor(shdSelectGeneric *a0, s64 a1, s64 a2);
+gfdTask *scrSelectGenericStart(f32 a0, f32 a1, s64 a2, s32 a3, char a4, scrCommandArgs *a5);
+s64 shdCampSharedTaskUpdate(gfdTask *a0);
+bool shdSelectMenuIsStateOpen(gfdTask *a1);
+s64 shdSelectMenuSetFlags(gfdTask *result, char a1, char a3, char a4);
+bool shdSelectMenuIsStateClosing(gfdTask *a1);
+__n128 shdSelectMenuSetScroll(gfdTask *a0, u64 a1, u64 a2);
+s64 shdSelectMenuSetEnable(gfdTask *result, char a1);
+s64 shdSelectMenuRequestClose(gfdTask *result);
+s64 shdSelectMenuRequestCancel(gfdTask *result);
 s64 scrSelectGenericIsEnd(void);
-void fclBankManagerSetNoRelease(itfBankManagerFlagRef_tag *a0, char a1);
+void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1);
 #ifdef __cplusplus
 }
 #endif

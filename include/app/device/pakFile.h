@@ -3,243 +3,271 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x90.
 struct PAK_FILE
 {
-    u8 unk0[142];
-    s16 refCount;
+    u8 unk0[8]; ///< 0x0
+    appPakDirEntry *pDirEntry; ///< 0x8
+    u8 unk10[126]; ///< 0x10
+    s16 refCount; ///< 0x8E
 };
 SIZE_ASSERT(PAK_FILE, 144);
 OFFSET_ASSERT(PAK_FILE, unk0, 0);
+OFFSET_ASSERT(PAK_FILE, pDirEntry, 8);
+OFFSET_ASSERT(PAK_FILE, unk10, 16);
 OFFSET_ASSERT(PAK_FILE, refCount, 142);
 
-struct appPakAsyncRead_tag
+/// Size 0xB0.
+typedef struct appPakAsyncRead_tag
 {
-    s64 pRequest;
-    s16 state;
-    u8 isStarted;
-    u8 unkb[128];
-    u8 isBusy;
-    u8 unk8c[4];
-    s64 pBuf;
-    s32 dataSize;
-    u8 unk9c[4];
-    s64 pNext;
-    s64 pSlot;
-};
-SIZE_ASSERT(appPakAsyncRead_tag, 176);
-OFFSET_ASSERT(appPakAsyncRead_tag, pRequest, 0);
-OFFSET_ASSERT(appPakAsyncRead_tag, state, 8);
-OFFSET_ASSERT(appPakAsyncRead_tag, isStarted, 10);
-OFFSET_ASSERT(appPakAsyncRead_tag, unkb, 11);
-OFFSET_ASSERT(appPakAsyncRead_tag, isBusy, 139);
-OFFSET_ASSERT(appPakAsyncRead_tag, unk8c, 140);
-OFFSET_ASSERT(appPakAsyncRead_tag, pBuf, 144);
-OFFSET_ASSERT(appPakAsyncRead_tag, dataSize, 152);
-OFFSET_ASSERT(appPakAsyncRead_tag, unk9c, 156);
-OFFSET_ASSERT(appPakAsyncRead_tag, pNext, 160);
-OFFSET_ASSERT(appPakAsyncRead_tag, pSlot, 168);
+    s64 pRequest; ///< 0x0
+    s16 state; ///< 0x8
+    u8 isStarted; ///< 0xA
+    u8 unkb[128]; ///< 0xB
+    u8 isBusy; ///< 0x8B
+    u8 unk8c[4]; ///< 0x8C
+    s64 pBuf; ///< 0x90
+    s32 dataSize; ///< 0x98
+    u8 unk9c[4]; ///< 0x9C
+    s64 pNext; ///< 0xA0
+    s64 pSlot; ///< 0xA8
+} appPakAsyncRead;
+SIZE_ASSERT(appPakAsyncRead, 176);
+OFFSET_ASSERT(appPakAsyncRead, pRequest, 0);
+OFFSET_ASSERT(appPakAsyncRead, state, 8);
+OFFSET_ASSERT(appPakAsyncRead, isStarted, 10);
+OFFSET_ASSERT(appPakAsyncRead, unkb, 11);
+OFFSET_ASSERT(appPakAsyncRead, isBusy, 139);
+OFFSET_ASSERT(appPakAsyncRead, unk8c, 140);
+OFFSET_ASSERT(appPakAsyncRead, pBuf, 144);
+OFFSET_ASSERT(appPakAsyncRead, dataSize, 152);
+OFFSET_ASSERT(appPakAsyncRead, unk9c, 156);
+OFFSET_ASSERT(appPakAsyncRead, pNext, 160);
+OFFSET_ASSERT(appPakAsyncRead, pSlot, 168);
 
-struct appPakDevBuffer_tag
+/// Size 0xA0.
+typedef struct appPakDevBuffer_tag
 {
-    u8 unk0[8];
-    s16 state;
-    u8 unka[134];
-    s64 pData;
-    s32 count;
-    u8 pad_9c[4];
-};
-SIZE_ASSERT(appPakDevBuffer_tag, 160);
-OFFSET_ASSERT(appPakDevBuffer_tag, unk0, 0);
-OFFSET_ASSERT(appPakDevBuffer_tag, state, 8);
-OFFSET_ASSERT(appPakDevBuffer_tag, unka, 10);
-OFFSET_ASSERT(appPakDevBuffer_tag, pData, 144);
-OFFSET_ASSERT(appPakDevBuffer_tag, count, 152);
+    u8 unk0[8]; ///< 0x0
+    s16 state; ///< 0x8
+    u8 unka[134]; ///< 0xA
+    s64 pData; ///< 0x90
+    s32 count; ///< 0x98
+    u8 pad_9c[4]; ///< 0x9C
+} appPakDevBuffer;
+SIZE_ASSERT(appPakDevBuffer, 160);
+OFFSET_ASSERT(appPakDevBuffer, unk0, 0);
+OFFSET_ASSERT(appPakDevBuffer, state, 8);
+OFFSET_ASSERT(appPakDevBuffer, unka, 10);
+OFFSET_ASSERT(appPakDevBuffer, pData, 144);
+OFFSET_ASSERT(appPakDevBuffer, count, 152);
 
-struct appPakDevCancelArg_tag
+/// Size 0x90.
+typedef struct appPakDevCancelArg_tag
 {
-    s64 pJob;
-    u8 unk8[132];
-    u8 isCancelled;
-    u8 pad_8d[3];
-};
-SIZE_ASSERT(appPakDevCancelArg_tag, 144);
-OFFSET_ASSERT(appPakDevCancelArg_tag, pJob, 0);
-OFFSET_ASSERT(appPakDevCancelArg_tag, unk8, 8);
-OFFSET_ASSERT(appPakDevCancelArg_tag, isCancelled, 140);
+    s64 pJob; ///< 0x0
+    u8 unk8[132]; ///< 0x8
+    u8 isCancelled; ///< 0x8C
+    u8 pad_8d[3]; ///< 0x8D
+} appPakDevCancelArg;
+SIZE_ASSERT(appPakDevCancelArg, 144);
+OFFSET_ASSERT(appPakDevCancelArg, pJob, 0);
+OFFSET_ASSERT(appPakDevCancelArg, unk8, 8);
+OFFSET_ASSERT(appPakDevCancelArg, isCancelled, 140);
 
-struct appPakDevFileRequest_tag
+/// Size 0xB0.
+typedef struct appPakDevFileRequest_tag
 {
-    s64 pHandle;
-    s16 state;
-    u8 isQueued;
-    u8 unkb[128];
-    u8 isOpen;
-    u8 isDone;
-    u8 unk8d[3];
-    s64 pBuf;
-    u8 unk98[8];
-    appPakDevRequestBufA_tag *pBufA;
-    appPakDevRequestBufB_tag *pBufB;
-};
-SIZE_ASSERT(appPakDevFileRequest_tag, 176);
-OFFSET_ASSERT(appPakDevFileRequest_tag, pHandle, 0);
-OFFSET_ASSERT(appPakDevFileRequest_tag, state, 8);
-OFFSET_ASSERT(appPakDevFileRequest_tag, isQueued, 10);
-OFFSET_ASSERT(appPakDevFileRequest_tag, unkb, 11);
-OFFSET_ASSERT(appPakDevFileRequest_tag, isOpen, 139);
-OFFSET_ASSERT(appPakDevFileRequest_tag, isDone, 140);
-OFFSET_ASSERT(appPakDevFileRequest_tag, unk8d, 141);
-OFFSET_ASSERT(appPakDevFileRequest_tag, pBuf, 144);
-OFFSET_ASSERT(appPakDevFileRequest_tag, unk98, 152);
-OFFSET_ASSERT(appPakDevFileRequest_tag, pBufA, 160);
-OFFSET_ASSERT(appPakDevFileRequest_tag, pBufB, 168);
+    s64 pHandle; ///< 0x0
+    s16 state; ///< 0x8
+    u8 isQueued; ///< 0xA
+    u8 unkb[128]; ///< 0xB
+    u8 isOpen; ///< 0x8B
+    u8 isDone; ///< 0x8C
+    u8 unk8d[3]; ///< 0x8D
+    s64 pBuf; ///< 0x90
+    u8 unk98[8]; ///< 0x98
+    appPakDevRequestBufA *pBufA; ///< 0xA0
+    appPakDevRequestBufB *pBufB; ///< 0xA8
+} appPakDevFileRequest;
+SIZE_ASSERT(appPakDevFileRequest, 176);
+OFFSET_ASSERT(appPakDevFileRequest, pHandle, 0);
+OFFSET_ASSERT(appPakDevFileRequest, state, 8);
+OFFSET_ASSERT(appPakDevFileRequest, isQueued, 10);
+OFFSET_ASSERT(appPakDevFileRequest, unkb, 11);
+OFFSET_ASSERT(appPakDevFileRequest, isOpen, 139);
+OFFSET_ASSERT(appPakDevFileRequest, isDone, 140);
+OFFSET_ASSERT(appPakDevFileRequest, unk8d, 141);
+OFFSET_ASSERT(appPakDevFileRequest, pBuf, 144);
+OFFSET_ASSERT(appPakDevFileRequest, unk98, 152);
+OFFSET_ASSERT(appPakDevFileRequest, pBufA, 160);
+OFFSET_ASSERT(appPakDevFileRequest, pBufB, 168);
 
-struct appPakDevRequestBufA_tag
+/// Size 0xB0.
+typedef struct appPakDevRequestBufA_tag
 {
-    u8 unk0[168];
-    s64 pPeer;
-};
-SIZE_ASSERT(appPakDevRequestBufA_tag, 176);
-OFFSET_ASSERT(appPakDevRequestBufA_tag, unk0, 0);
-OFFSET_ASSERT(appPakDevRequestBufA_tag, pPeer, 168);
+    u8 unk0[168]; ///< 0x0
+    s64 pPeer; ///< 0xA8
+} appPakDevRequestBufA;
+SIZE_ASSERT(appPakDevRequestBufA, 176);
+OFFSET_ASSERT(appPakDevRequestBufA, unk0, 0);
+OFFSET_ASSERT(appPakDevRequestBufA, pPeer, 168);
 
-struct appPakDevRequestBufB_tag
+/// Size 0xA8.
+typedef struct appPakDevRequestBufB_tag
 {
-    u8 unk0[160];
-    s64 pPeer;
-};
-SIZE_ASSERT(appPakDevRequestBufB_tag, 168);
-OFFSET_ASSERT(appPakDevRequestBufB_tag, unk0, 0);
-OFFSET_ASSERT(appPakDevRequestBufB_tag, pPeer, 160);
+    u8 unk0[160]; ///< 0x0
+    s64 pPeer; ///< 0xA0
+} appPakDevRequestBufB;
+SIZE_ASSERT(appPakDevRequestBufB, 168);
+OFFSET_ASSERT(appPakDevRequestBufB, unk0, 0);
+OFFSET_ASSERT(appPakDevRequestBufB, pPeer, 160);
 
-struct appPakDevStatus_tag
+/// Size 0xA.
+typedef struct appPakDevStatus_tag
 {
-    u8 unk0[8];
-    s16 state;
-};
-SIZE_ASSERT(appPakDevStatus_tag, 10);
-OFFSET_ASSERT(appPakDevStatus_tag, unk0, 0);
-OFFSET_ASSERT(appPakDevStatus_tag, state, 8);
+    u8 unk0[8]; ///< 0x0
+    s16 state; ///< 0x8
+} appPakDevStatus;
+SIZE_ASSERT(appPakDevStatus, 10);
+OFFSET_ASSERT(appPakDevStatus, unk0, 0);
+OFFSET_ASSERT(appPakDevStatus, state, 8);
 
-struct appPakDevWaitState_tag
+/// Size 0xA.
+typedef struct appPakDevWaitState_tag
 {
-    u8 unk0[8];
-    s16 state;
-};
-SIZE_ASSERT(appPakDevWaitState_tag, 10);
-OFFSET_ASSERT(appPakDevWaitState_tag, unk0, 0);
-OFFSET_ASSERT(appPakDevWaitState_tag, state, 8);
+    u8 unk0[8]; ///< 0x0
+    s16 state; ///< 0x8
+} appPakDevWaitState;
+SIZE_ASSERT(appPakDevWaitState, 10);
+OFFSET_ASSERT(appPakDevWaitState, unk0, 0);
+OFFSET_ASSERT(appPakDevWaitState, state, 8);
 
-struct appPakFileList_tag
+/// Size 0x100.
+typedef struct appPakDirEntry_tag
 {
-    s32 isLoaded;
-    u8 unk4[132];
-    s32 dataSize;
-    s16 entryCount;
-    u8 unk8e[10];
-    s64 pData;
-};
-SIZE_ASSERT(appPakFileList_tag, 160);
-OFFSET_ASSERT(appPakFileList_tag, isLoaded, 0);
-OFFSET_ASSERT(appPakFileList_tag, unk4, 4);
-OFFSET_ASSERT(appPakFileList_tag, dataSize, 136);
-OFFSET_ASSERT(appPakFileList_tag, entryCount, 140);
-OFFSET_ASSERT(appPakFileList_tag, unk8e, 142);
-OFFSET_ASSERT(appPakFileList_tag, pData, 152);
+    u8 isUsed; ///< 0x0
+    u8 unk1[251]; ///< 0x1
+    s32 dataSize; ///< 0xFC
+} appPakDirEntry;
+SIZE_ASSERT(appPakDirEntry, 256);
+OFFSET_ASSERT(appPakDirEntry, isUsed, 0);
+OFFSET_ASSERT(appPakDirEntry, unk1, 1);
+OFFSET_ASSERT(appPakDirEntry, dataSize, 252);
 
-struct appResrcPakData_tag
+/// Size 0xA0.
+typedef struct appPakFileList_tag
 {
-    u8 unk0[4];
-    s32 version;
-    s32 slotIndex;
-    s32 unkc;
-    s32 dataOffset;
-    s32 unk14;
-    s32 dataSize;
-    s32 unk1c;
-    s32 loadAddr;
-    s32 unk24;
-    s32 pakFlags;
-    s32 unk2c;
-    s32 mode;
-    s32 unk34;
-    s32 status;
-    s32 unk3c;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4c;
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
-    s32 unk5c;
-    s32 unk60;
-    s32 buttonEntries;
-    s32 unk68;
-    s32 unk6c;
-    s32 unk70;
-    s32 unk74;
-    s32 unk78;
-    s32 unk7c;
-    s32 unk80;
-    s32 unk84;
-    s32 unk88;
-    s32 unk8c;
-    s32 unk90;
-    s32 unk94;
-    s32 unk98;
-    s32 unk9c;
-};
-SIZE_ASSERT(appResrcPakData_tag, 160);
-OFFSET_ASSERT(appResrcPakData_tag, unk0, 0);
-OFFSET_ASSERT(appResrcPakData_tag, version, 4);
-OFFSET_ASSERT(appResrcPakData_tag, slotIndex, 8);
-OFFSET_ASSERT(appResrcPakData_tag, unkc, 12);
-OFFSET_ASSERT(appResrcPakData_tag, dataOffset, 16);
-OFFSET_ASSERT(appResrcPakData_tag, unk14, 20);
-OFFSET_ASSERT(appResrcPakData_tag, dataSize, 24);
-OFFSET_ASSERT(appResrcPakData_tag, unk1c, 28);
-OFFSET_ASSERT(appResrcPakData_tag, loadAddr, 32);
-OFFSET_ASSERT(appResrcPakData_tag, unk24, 36);
-OFFSET_ASSERT(appResrcPakData_tag, pakFlags, 40);
-OFFSET_ASSERT(appResrcPakData_tag, unk2c, 44);
-OFFSET_ASSERT(appResrcPakData_tag, mode, 48);
-OFFSET_ASSERT(appResrcPakData_tag, unk34, 52);
-OFFSET_ASSERT(appResrcPakData_tag, status, 56);
-OFFSET_ASSERT(appResrcPakData_tag, unk3c, 60);
-OFFSET_ASSERT(appResrcPakData_tag, unk40, 64);
-OFFSET_ASSERT(appResrcPakData_tag, unk44, 68);
-OFFSET_ASSERT(appResrcPakData_tag, unk48, 72);
-OFFSET_ASSERT(appResrcPakData_tag, unk4c, 76);
-OFFSET_ASSERT(appResrcPakData_tag, unk50, 80);
-OFFSET_ASSERT(appResrcPakData_tag, unk54, 84);
-OFFSET_ASSERT(appResrcPakData_tag, unk58, 88);
-OFFSET_ASSERT(appResrcPakData_tag, unk5c, 92);
-OFFSET_ASSERT(appResrcPakData_tag, unk60, 96);
-OFFSET_ASSERT(appResrcPakData_tag, buttonEntries, 100);
-OFFSET_ASSERT(appResrcPakData_tag, unk68, 104);
-OFFSET_ASSERT(appResrcPakData_tag, unk6c, 108);
-OFFSET_ASSERT(appResrcPakData_tag, unk70, 112);
-OFFSET_ASSERT(appResrcPakData_tag, unk74, 116);
-OFFSET_ASSERT(appResrcPakData_tag, unk78, 120);
-OFFSET_ASSERT(appResrcPakData_tag, unk7c, 124);
-OFFSET_ASSERT(appResrcPakData_tag, unk80, 128);
-OFFSET_ASSERT(appResrcPakData_tag, unk84, 132);
-OFFSET_ASSERT(appResrcPakData_tag, unk88, 136);
-OFFSET_ASSERT(appResrcPakData_tag, unk8c, 140);
-OFFSET_ASSERT(appResrcPakData_tag, unk90, 144);
-OFFSET_ASSERT(appResrcPakData_tag, unk94, 148);
-OFFSET_ASSERT(appResrcPakData_tag, unk98, 152);
-OFFSET_ASSERT(appResrcPakData_tag, unk9c, 156);
+    s32 isLoaded; ///< 0x0
+    u8 unk4[132]; ///< 0x4
+    s32 dataSize; ///< 0x88
+    s16 entryCount; ///< 0x8C
+    u8 unk8e[10]; ///< 0x8E
+    s64 pData; ///< 0x98
+} appPakFileList;
+SIZE_ASSERT(appPakFileList, 160);
+OFFSET_ASSERT(appPakFileList, isLoaded, 0);
+OFFSET_ASSERT(appPakFileList, unk4, 4);
+OFFSET_ASSERT(appPakFileList, dataSize, 136);
+OFFSET_ASSERT(appPakFileList, entryCount, 140);
+OFFSET_ASSERT(appPakFileList, unk8e, 142);
+OFFSET_ASSERT(appPakFileList, pData, 152);
 
+/// Size 0xA0.
+typedef struct appResrcPakData_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 version; ///< 0x4
+    s32 slotIndex; ///< 0x8
+    s32 unkc; ///< 0xC
+    s32 dataOffset; ///< 0x10
+    s32 unk14; ///< 0x14
+    s32 dataSize; ///< 0x18
+    s32 unk1c; ///< 0x1C
+    s32 loadAddr; ///< 0x20
+    s32 unk24; ///< 0x24
+    s32 pakFlags; ///< 0x28
+    s32 unk2c; ///< 0x2C
+    s32 mode; ///< 0x30
+    s32 unk34; ///< 0x34
+    s32 status; ///< 0x38
+    s32 unk3c; ///< 0x3C
+    s32 unk40; ///< 0x40
+    s32 unk44; ///< 0x44
+    s32 unk48; ///< 0x48
+    s32 unk4c; ///< 0x4C
+    s32 unk50; ///< 0x50
+    s32 unk54; ///< 0x54
+    s32 unk58; ///< 0x58
+    s32 unk5c; ///< 0x5C
+    s32 unk60; ///< 0x60
+    s32 buttonEntries; ///< 0x64
+    s32 unk68; ///< 0x68
+    s32 unk6c; ///< 0x6C
+    s32 unk70; ///< 0x70
+    s32 unk74; ///< 0x74
+    s32 unk78; ///< 0x78
+    s32 unk7c; ///< 0x7C
+    s32 unk80; ///< 0x80
+    s32 unk84; ///< 0x84
+    s32 unk88; ///< 0x88
+    s32 unk8c; ///< 0x8C
+    s32 unk90; ///< 0x90
+    s32 unk94; ///< 0x94
+    s32 unk98; ///< 0x98
+    s32 unk9c; ///< 0x9C
+} appResrcPakData;
+SIZE_ASSERT(appResrcPakData, 160);
+OFFSET_ASSERT(appResrcPakData, unk0, 0);
+OFFSET_ASSERT(appResrcPakData, version, 4);
+OFFSET_ASSERT(appResrcPakData, slotIndex, 8);
+OFFSET_ASSERT(appResrcPakData, unkc, 12);
+OFFSET_ASSERT(appResrcPakData, dataOffset, 16);
+OFFSET_ASSERT(appResrcPakData, unk14, 20);
+OFFSET_ASSERT(appResrcPakData, dataSize, 24);
+OFFSET_ASSERT(appResrcPakData, unk1c, 28);
+OFFSET_ASSERT(appResrcPakData, loadAddr, 32);
+OFFSET_ASSERT(appResrcPakData, unk24, 36);
+OFFSET_ASSERT(appResrcPakData, pakFlags, 40);
+OFFSET_ASSERT(appResrcPakData, unk2c, 44);
+OFFSET_ASSERT(appResrcPakData, mode, 48);
+OFFSET_ASSERT(appResrcPakData, unk34, 52);
+OFFSET_ASSERT(appResrcPakData, status, 56);
+OFFSET_ASSERT(appResrcPakData, unk3c, 60);
+OFFSET_ASSERT(appResrcPakData, unk40, 64);
+OFFSET_ASSERT(appResrcPakData, unk44, 68);
+OFFSET_ASSERT(appResrcPakData, unk48, 72);
+OFFSET_ASSERT(appResrcPakData, unk4c, 76);
+OFFSET_ASSERT(appResrcPakData, unk50, 80);
+OFFSET_ASSERT(appResrcPakData, unk54, 84);
+OFFSET_ASSERT(appResrcPakData, unk58, 88);
+OFFSET_ASSERT(appResrcPakData, unk5c, 92);
+OFFSET_ASSERT(appResrcPakData, unk60, 96);
+OFFSET_ASSERT(appResrcPakData, buttonEntries, 100);
+OFFSET_ASSERT(appResrcPakData, unk68, 104);
+OFFSET_ASSERT(appResrcPakData, unk6c, 108);
+OFFSET_ASSERT(appResrcPakData, unk70, 112);
+OFFSET_ASSERT(appResrcPakData, unk74, 116);
+OFFSET_ASSERT(appResrcPakData, unk78, 120);
+OFFSET_ASSERT(appResrcPakData, unk7c, 124);
+OFFSET_ASSERT(appResrcPakData, unk80, 128);
+OFFSET_ASSERT(appResrcPakData, unk84, 132);
+OFFSET_ASSERT(appResrcPakData, unk88, 136);
+OFFSET_ASSERT(appResrcPakData, unk8c, 140);
+OFFSET_ASSERT(appResrcPakData, unk90, 144);
+OFFSET_ASSERT(appResrcPakData, unk94, 148);
+OFFSET_ASSERT(appResrcPakData, unk98, 152);
+OFFSET_ASSERT(appResrcPakData, unk9c, 156);
+
+/// Size 0x3F0.
 struct cnvPostoPtrPakFile_ret_t
 {
-    u8 unk0[36];
-    s32 unk24;
-    u8 unk28[776];
-    cnvPostoPtrPakFile_ret_t_330_t *unk330;
-    u8 unk338[176];
-    cnvPostoPtrPakFile_ret_t_3E8_t *unk3e8;
+    u8 unk0[36]; ///< 0x0
+    s32 unk24; ///< 0x24
+    u8 unk28[776]; ///< 0x28
+    cnvPostoPtrPakFile_ret_t_330_t *unk330; ///< 0x330
+    u8 unk338[176]; ///< 0x338
+    cnvPostoPtrPakFile_ret_t_3E8_t *unk3e8; ///< 0x3E8
 };
 SIZE_ASSERT(cnvPostoPtrPakFile_ret_t, 1008);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk0, 0);
@@ -249,53 +277,57 @@ OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk330, 816);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk338, 824);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t, unk3e8, 1000);
 
+/// Size 0x10.
 struct cnvPostoPtrPakFile_ret_t_330_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, 16);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, unk0, 0);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_330_t, unk8, 8);
 
+/// Size 0x11.
 struct cnvPostoPtrPakFile_ret_t_3E8_t
 {
-    u8 unk0[16];
-    u8 unk10;
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
 };
 SIZE_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, 17);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk0, 0);
 OFFSET_ASSERT(cnvPostoPtrPakFile_ret_t_3E8_t, unk10, 16);
 
-struct soundRoyalCardPakFile_tag
+/// Size 0xA0.
+typedef struct soundRoyalCardPakFile_tag
 {
-    s32 isOpen;
-    u8 unk4[132];
-    s32 fileSize;
-    u8 unk8c[12];
-    s64 pInfo;
-};
-SIZE_ASSERT(soundRoyalCardPakFile_tag, 160);
-OFFSET_ASSERT(soundRoyalCardPakFile_tag, isOpen, 0);
-OFFSET_ASSERT(soundRoyalCardPakFile_tag, unk4, 4);
-OFFSET_ASSERT(soundRoyalCardPakFile_tag, fileSize, 136);
-OFFSET_ASSERT(soundRoyalCardPakFile_tag, unk8c, 140);
-OFFSET_ASSERT(soundRoyalCardPakFile_tag, pInfo, 152);
+    s32 isOpen; ///< 0x0
+    u8 unk4[132]; ///< 0x4
+    s32 fileSize; ///< 0x88
+    u8 unk8c[12]; ///< 0x8C
+    s64 pInfo; ///< 0x98
+} soundRoyalCardPakFile;
+SIZE_ASSERT(soundRoyalCardPakFile, 160);
+OFFSET_ASSERT(soundRoyalCardPakFile, isOpen, 0);
+OFFSET_ASSERT(soundRoyalCardPakFile, unk4, 4);
+OFFSET_ASSERT(soundRoyalCardPakFile, fileSize, 136);
+OFFSET_ASSERT(soundRoyalCardPakFile, unk8c, 140);
+OFFSET_ASSERT(soundRoyalCardPakFile, pInfo, 152);
 
-struct soundWidgetPakFile_tag
+/// Size 0xC0.
+typedef struct soundWidgetPakFile_tag
 {
-    u8 header[4];
-    s32 size;
-    u8 fileData[176];
-    u8 loadDone;
-    u8 unkb9[7];
-};
-SIZE_ASSERT(soundWidgetPakFile_tag, 192);
-OFFSET_ASSERT(soundWidgetPakFile_tag, header, 0);
-OFFSET_ASSERT(soundWidgetPakFile_tag, size, 4);
-OFFSET_ASSERT(soundWidgetPakFile_tag, fileData, 8);
-OFFSET_ASSERT(soundWidgetPakFile_tag, loadDone, 184);
-OFFSET_ASSERT(soundWidgetPakFile_tag, unkb9, 185);
+    u8 header[4]; ///< 0x0
+    s32 size; ///< 0x4
+    u8 fileData[176]; ///< 0x8
+    u8 loadDone; ///< 0xB8
+    u8 unkb9[7]; ///< 0xB9
+} soundWidgetPakFile;
+SIZE_ASSERT(soundWidgetPakFile, 192);
+OFFSET_ASSERT(soundWidgetPakFile, header, 0);
+OFFSET_ASSERT(soundWidgetPakFile, size, 4);
+OFFSET_ASSERT(soundWidgetPakFile, fileData, 8);
+OFFSET_ASSERT(soundWidgetPakFile, loadDone, 184);
+OFFSET_ASSERT(soundWidgetPakFile, unkb9, 185);
 
 #ifdef __cplusplus
 extern "C" {
@@ -311,23 +343,23 @@ void pakFileBattleLoadFlagClear(void);
 s64 readReqPakFile(s64 a1, s64 a1_);
 s64 pakFileRequestOpenDefault(s64 a1, s64 a1_);
 s64 pakFileRequestOpen(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 readCheckPakFile(soundWidgetPakFile_tag *a0);
+s64 readCheckPakFile(soundWidgetPakFile *a0);
 void pakFileInitFlagSet(void);
-s64 readEndPakFile(soundWidgetPakFile_tag *a0);
-cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile_tag *a0, s64 a1, s64 a3);
-appResrcPakData_tag *cnvFileNameToPtrPakFile(const char *a0, s32 *a1);
+s64 readEndPakFile(soundWidgetPakFile *a0);
+cnvPostoPtrPakFile_ret_t *cnvPostoPtrPakFile(soundRoyalCardPakFile *a0, s64 a1, s64 a3);
+appResrcPakData *cnvFileNameToPtrPakFile(const char *a0, s32 *a1);
 void appPathNormalize(void *a0, void *a1);
-s64 appPakFileListFind(appPakFileList_tag *a0, s64 a1, char *a2);
+s64 appPakFileListFind(appPakFileList *a0, s64 a1, char *a2);
 char *cnvPostoNamePakFile(PAK_FILE *a0, s32 a1);
 bool existPakFile(char *a0, s32 a1);
 bool pakDevExist(char *a0);
 s64 pakDevFileSyncThread(void);
-appPakAsyncRead_tag *pakDevReadAsync(char *a1, s64 a1_, s32 a3);
-s64 pakDevFileRelease(appPakDevFileRequest_tag *a0);
-bool pakDevReadCheckEnd(appPakDevStatus_tag *a0);
-s64 pakDevGetData(appPakDevBuffer_tag *a0, char *a1);
-void pakDevReadSync(appPakDevWaitState_tag *a0);
-s64 *pakDevCancel(appPakDevCancelArg_tag *a0);
+appPakAsyncRead *pakDevReadAsync(char *a1, s64 a1_, s32 a3);
+s64 pakDevFileRelease(appPakDevFileRequest *a0);
+bool pakDevReadCheckEnd(appPakDevStatus *a0);
+s64 pakDevGetData(appPakDevBuffer *a0, char *a1);
+void pakDevReadSync(appPakDevWaitState *a0);
+s64 *pakDevCancel(appPakDevCancelArg *a0);
 s64 j_pakDevExist(s64 a1, f64 a1_);
 s64 appBindDirectoryToBinder(s64 a1, s64 a1_);
 s64 bindVoiceDirPakFile(void);

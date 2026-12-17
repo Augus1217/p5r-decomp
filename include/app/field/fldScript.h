@@ -3,158 +3,165 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldScriptEnemyUnitInfo_tag
+/// Size 0xC.
+typedef struct fldScriptEnemyUnitInfo_tag
 {
-    u8 unk0[8];
-    s32 param;
-};
-SIZE_ASSERT(fldScriptEnemyUnitInfo_tag, 12);
-OFFSET_ASSERT(fldScriptEnemyUnitInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldScriptEnemyUnitInfo_tag, param, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 param; ///< 0x8
+} fldScriptEnemyUnitInfo;
+SIZE_ASSERT(fldScriptEnemyUnitInfo, 12);
+OFFSET_ASSERT(fldScriptEnemyUnitInfo, unk0, 0);
+OFFSET_ASSERT(fldScriptEnemyUnitInfo, param, 8);
 
-struct fldScriptEnemyUnit_tag
+/// Size 0x6A0.
+typedef struct fldScriptEnemyUnit_tag
 {
-    fldScriptEnemyUnitInfo_tag *pInfo;
-    u8 unk8[1680];
-    s64 pLayout;
-};
-SIZE_ASSERT(fldScriptEnemyUnit_tag, 1696);
-OFFSET_ASSERT(fldScriptEnemyUnit_tag, pInfo, 0);
-OFFSET_ASSERT(fldScriptEnemyUnit_tag, unk8, 8);
-OFFSET_ASSERT(fldScriptEnemyUnit_tag, pLayout, 1688);
+    fldScriptEnemyUnitInfo *pInfo; ///< 0x0
+    u8 unk8[1680]; ///< 0x8
+    s64 pLayout; ///< 0x698
+} fldScriptEnemyUnit;
+SIZE_ASSERT(fldScriptEnemyUnit, 1696);
+OFFSET_ASSERT(fldScriptEnemyUnit, pInfo, 0);
+OFFSET_ASSERT(fldScriptEnemyUnit, unk8, 8);
+OFFSET_ASSERT(fldScriptEnemyUnit, pLayout, 1688);
 
-struct fldScriptManagerWork_tag
+/// Size 0x7838.
+typedef struct fldScriptManagerWork_tag
 {
-    u8 unk0[30760];
-    s64 pHead;
-    s64 pTail;
-};
-SIZE_ASSERT(fldScriptManagerWork_tag, 30776);
-OFFSET_ASSERT(fldScriptManagerWork_tag, unk0, 0);
-OFFSET_ASSERT(fldScriptManagerWork_tag, pHead, 30760);
-OFFSET_ASSERT(fldScriptManagerWork_tag, pTail, 30768);
+    s64 typeTag; ///< 0x0
+    u8 unk8[30752]; ///< 0x8
+    s64 pHead; ///< 0x7828
+    s64 pTail; ///< 0x7830
+} fldScriptManagerWork;
+SIZE_ASSERT(fldScriptManagerWork, 30776);
+OFFSET_ASSERT(fldScriptManagerWork, typeTag, 0);
+OFFSET_ASSERT(fldScriptManagerWork, unk8, 8);
+OFFSET_ASSERT(fldScriptManagerWork, pHead, 30760);
+OFFSET_ASSERT(fldScriptManagerWork, pTail, 30768);
 
-struct fldScriptQuat_tag
+/// Size 0x8.
+typedef struct fldScriptQuat_tag
 {
-    s32 quatX;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fldScriptQuat_tag, 8);
-OFFSET_ASSERT(fldScriptQuat_tag, quatX, 0);
-OFFSET_ASSERT(fldScriptQuat_tag, unk4, 4);
+    s32 quatX; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+} fldScriptQuat;
+SIZE_ASSERT(fldScriptQuat, 8);
+OFFSET_ASSERT(fldScriptQuat, quatX, 0);
+OFFSET_ASSERT(fldScriptQuat, unk4, 4);
 
-struct fldScriptUnits_tag
+/// Size 0xEEC8.
+typedef struct fldScriptUnits_tag
 {
-    u8 unk0[9840];
-    s64 pResUnitA;
-    u8 unk2678[3880];
-    s64 pResUnitB;
-    u8 unk35a8[1656];
-    s64 pResUnitC;
-    u8 unk3c28[1656];
-    s64 pResUnitD;
-    u8 unk42a8[1656];
-    s64 pResUnitE;
-    u8 unk4928[8344];
-    s64 pResUnitF;
-    u8 unk69c8[1784];
-    s64 pResUnitG;
-    u8 unk70c8[1784];
-    s64 pResUnitH;
-    u8 unk77c8[1784];
-    s64 pResUnitI;
-    u8 unk7ec8[1784];
-    s64 pResUnitJ;
-    u8 unk85c8[1784];
-    s64 pResUnitK;
-    u8 unk8cc8[1784];
-    s64 pResUnitL;
-    u8 unk93c8[1784];
-    s64 pResUnitM;
-    u8 unk9ac8[1784];
-    s64 pResUnitN;
-    u8 unka1c8[1784];
-    s64 pResUnitO;
-    u8 unka8c8[1784];
-    s64 pResUnitP;
-    u8 unkafc8[1784];
-    s64 pResUnitQ;
-    u8 unkb6c8[1784];
-    s64 pResUnitR;
-    u8 unkbdc8[1784];
-    s64 pResUnitS;
-    u8 unkc4c8[1784];
-    s64 pResUnitT;
-    u8 unkcbc8[1784];
-    s64 pResUnitU;
-    u8 unkd2c8[1784];
-    s64 pResUnitV;
-    u8 unkd9c8[1784];
-    s64 pResUnitW;
-    u8 unke0c8[1784];
-    s64 pResUnitX;
-    u8 unke7c8[1784];
-    s64 pResUnitY;
-};
-SIZE_ASSERT(fldScriptUnits_tag, 61128);
-OFFSET_ASSERT(fldScriptUnits_tag, unk0, 0);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitA, 9840);
-OFFSET_ASSERT(fldScriptUnits_tag, unk2678, 9848);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitB, 13728);
-OFFSET_ASSERT(fldScriptUnits_tag, unk35a8, 13736);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitC, 15392);
-OFFSET_ASSERT(fldScriptUnits_tag, unk3c28, 15400);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitD, 17056);
-OFFSET_ASSERT(fldScriptUnits_tag, unk42a8, 17064);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitE, 18720);
-OFFSET_ASSERT(fldScriptUnits_tag, unk4928, 18728);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitF, 27072);
-OFFSET_ASSERT(fldScriptUnits_tag, unk69c8, 27080);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitG, 28864);
-OFFSET_ASSERT(fldScriptUnits_tag, unk70c8, 28872);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitH, 30656);
-OFFSET_ASSERT(fldScriptUnits_tag, unk77c8, 30664);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitI, 32448);
-OFFSET_ASSERT(fldScriptUnits_tag, unk7ec8, 32456);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitJ, 34240);
-OFFSET_ASSERT(fldScriptUnits_tag, unk85c8, 34248);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitK, 36032);
-OFFSET_ASSERT(fldScriptUnits_tag, unk8cc8, 36040);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitL, 37824);
-OFFSET_ASSERT(fldScriptUnits_tag, unk93c8, 37832);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitM, 39616);
-OFFSET_ASSERT(fldScriptUnits_tag, unk9ac8, 39624);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitN, 41408);
-OFFSET_ASSERT(fldScriptUnits_tag, unka1c8, 41416);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitO, 43200);
-OFFSET_ASSERT(fldScriptUnits_tag, unka8c8, 43208);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitP, 44992);
-OFFSET_ASSERT(fldScriptUnits_tag, unkafc8, 45000);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitQ, 46784);
-OFFSET_ASSERT(fldScriptUnits_tag, unkb6c8, 46792);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitR, 48576);
-OFFSET_ASSERT(fldScriptUnits_tag, unkbdc8, 48584);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitS, 50368);
-OFFSET_ASSERT(fldScriptUnits_tag, unkc4c8, 50376);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitT, 52160);
-OFFSET_ASSERT(fldScriptUnits_tag, unkcbc8, 52168);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitU, 53952);
-OFFSET_ASSERT(fldScriptUnits_tag, unkd2c8, 53960);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitV, 55744);
-OFFSET_ASSERT(fldScriptUnits_tag, unkd9c8, 55752);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitW, 57536);
-OFFSET_ASSERT(fldScriptUnits_tag, unke0c8, 57544);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitX, 59328);
-OFFSET_ASSERT(fldScriptUnits_tag, unke7c8, 59336);
-OFFSET_ASSERT(fldScriptUnits_tag, pResUnitY, 61120);
+    u8 unk0[9840]; ///< 0x0
+    s64 pResUnitA; ///< 0x2670
+    u8 unk2678[3880]; ///< 0x2678
+    s64 pResUnitB; ///< 0x35A0
+    u8 unk35a8[1656]; ///< 0x35A8
+    s64 pResUnitC; ///< 0x3C20
+    u8 unk3c28[1656]; ///< 0x3C28
+    s64 pResUnitD; ///< 0x42A0
+    u8 unk42a8[1656]; ///< 0x42A8
+    s64 pResUnitE; ///< 0x4920
+    u8 unk4928[8344]; ///< 0x4928
+    s64 pResUnitF; ///< 0x69C0
+    u8 unk69c8[1784]; ///< 0x69C8
+    s64 pResUnitG; ///< 0x70C0
+    u8 unk70c8[1784]; ///< 0x70C8
+    s64 pResUnitH; ///< 0x77C0
+    u8 unk77c8[1784]; ///< 0x77C8
+    s64 pResUnitI; ///< 0x7EC0
+    u8 unk7ec8[1784]; ///< 0x7EC8
+    s64 pResUnitJ; ///< 0x85C0
+    u8 unk85c8[1784]; ///< 0x85C8
+    s64 pResUnitK; ///< 0x8CC0
+    u8 unk8cc8[1784]; ///< 0x8CC8
+    s64 pResUnitL; ///< 0x93C0
+    u8 unk93c8[1784]; ///< 0x93C8
+    s64 pResUnitM; ///< 0x9AC0
+    u8 unk9ac8[1784]; ///< 0x9AC8
+    s64 pResUnitN; ///< 0xA1C0
+    u8 unka1c8[1784]; ///< 0xA1C8
+    s64 pResUnitO; ///< 0xA8C0
+    u8 unka8c8[1784]; ///< 0xA8C8
+    s64 pResUnitP; ///< 0xAFC0
+    u8 unkafc8[1784]; ///< 0xAFC8
+    s64 pResUnitQ; ///< 0xB6C0
+    u8 unkb6c8[1784]; ///< 0xB6C8
+    s64 pResUnitR; ///< 0xBDC0
+    u8 unkbdc8[1784]; ///< 0xBDC8
+    s64 pResUnitS; ///< 0xC4C0
+    u8 unkc4c8[1784]; ///< 0xC4C8
+    s64 pResUnitT; ///< 0xCBC0
+    u8 unkcbc8[1784]; ///< 0xCBC8
+    s64 pResUnitU; ///< 0xD2C0
+    u8 unkd2c8[1784]; ///< 0xD2C8
+    s64 pResUnitV; ///< 0xD9C0
+    u8 unkd9c8[1784]; ///< 0xD9C8
+    s64 pResUnitW; ///< 0xE0C0
+    u8 unke0c8[1784]; ///< 0xE0C8
+    s64 pResUnitX; ///< 0xE7C0
+    u8 unke7c8[1784]; ///< 0xE7C8
+    s64 pResUnitY; ///< 0xEEC0
+} fldScriptUnits;
+SIZE_ASSERT(fldScriptUnits, 61128);
+OFFSET_ASSERT(fldScriptUnits, unk0, 0);
+OFFSET_ASSERT(fldScriptUnits, pResUnitA, 9840);
+OFFSET_ASSERT(fldScriptUnits, unk2678, 9848);
+OFFSET_ASSERT(fldScriptUnits, pResUnitB, 13728);
+OFFSET_ASSERT(fldScriptUnits, unk35a8, 13736);
+OFFSET_ASSERT(fldScriptUnits, pResUnitC, 15392);
+OFFSET_ASSERT(fldScriptUnits, unk3c28, 15400);
+OFFSET_ASSERT(fldScriptUnits, pResUnitD, 17056);
+OFFSET_ASSERT(fldScriptUnits, unk42a8, 17064);
+OFFSET_ASSERT(fldScriptUnits, pResUnitE, 18720);
+OFFSET_ASSERT(fldScriptUnits, unk4928, 18728);
+OFFSET_ASSERT(fldScriptUnits, pResUnitF, 27072);
+OFFSET_ASSERT(fldScriptUnits, unk69c8, 27080);
+OFFSET_ASSERT(fldScriptUnits, pResUnitG, 28864);
+OFFSET_ASSERT(fldScriptUnits, unk70c8, 28872);
+OFFSET_ASSERT(fldScriptUnits, pResUnitH, 30656);
+OFFSET_ASSERT(fldScriptUnits, unk77c8, 30664);
+OFFSET_ASSERT(fldScriptUnits, pResUnitI, 32448);
+OFFSET_ASSERT(fldScriptUnits, unk7ec8, 32456);
+OFFSET_ASSERT(fldScriptUnits, pResUnitJ, 34240);
+OFFSET_ASSERT(fldScriptUnits, unk85c8, 34248);
+OFFSET_ASSERT(fldScriptUnits, pResUnitK, 36032);
+OFFSET_ASSERT(fldScriptUnits, unk8cc8, 36040);
+OFFSET_ASSERT(fldScriptUnits, pResUnitL, 37824);
+OFFSET_ASSERT(fldScriptUnits, unk93c8, 37832);
+OFFSET_ASSERT(fldScriptUnits, pResUnitM, 39616);
+OFFSET_ASSERT(fldScriptUnits, unk9ac8, 39624);
+OFFSET_ASSERT(fldScriptUnits, pResUnitN, 41408);
+OFFSET_ASSERT(fldScriptUnits, unka1c8, 41416);
+OFFSET_ASSERT(fldScriptUnits, pResUnitO, 43200);
+OFFSET_ASSERT(fldScriptUnits, unka8c8, 43208);
+OFFSET_ASSERT(fldScriptUnits, pResUnitP, 44992);
+OFFSET_ASSERT(fldScriptUnits, unkafc8, 45000);
+OFFSET_ASSERT(fldScriptUnits, pResUnitQ, 46784);
+OFFSET_ASSERT(fldScriptUnits, unkb6c8, 46792);
+OFFSET_ASSERT(fldScriptUnits, pResUnitR, 48576);
+OFFSET_ASSERT(fldScriptUnits, unkbdc8, 48584);
+OFFSET_ASSERT(fldScriptUnits, pResUnitS, 50368);
+OFFSET_ASSERT(fldScriptUnits, unkc4c8, 50376);
+OFFSET_ASSERT(fldScriptUnits, pResUnitT, 52160);
+OFFSET_ASSERT(fldScriptUnits, unkcbc8, 52168);
+OFFSET_ASSERT(fldScriptUnits, pResUnitU, 53952);
+OFFSET_ASSERT(fldScriptUnits, unkd2c8, 53960);
+OFFSET_ASSERT(fldScriptUnits, pResUnitV, 55744);
+OFFSET_ASSERT(fldScriptUnits, unkd9c8, 55752);
+OFFSET_ASSERT(fldScriptUnits, pResUnitW, 57536);
+OFFSET_ASSERT(fldScriptUnits, unke0c8, 57544);
+OFFSET_ASSERT(fldScriptUnits, pResUnitX, 59328);
+OFFSET_ASSERT(fldScriptUnits, unke7c8, 59336);
+OFFSET_ASSERT(fldScriptUnits, pResUnitY, 61120);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *fldScriptStart(s32 priority, void *pData, u32 size, s32 no);
-s64 fldScriptPollEnd(fldScriptManagerWork_tag *a0);
+gfdTask *fldScriptStart(s32 priority, void *pData, u32 size, s32 no);
+s64 fldScriptPollEnd(fldScriptManagerWork *a0);
 void fldScriptDeceaseScrStart(void);
-s64 taskKillDelayedUpdate(gfdTask_tag *id, f32 deltaTime);
+s64 taskKillDelayedUpdate(gfdTask *id, f32 deltaTime);
 void fldScriptGetIniFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetHitFileName(char *pFileName, s32 major, s32 minor, s32 index);
 s64 fldScriptVoiceHitPath(s64 a1);
@@ -163,8 +170,8 @@ void fldScriptGetObjHitFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetDungeonHitFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetDoorFileName(char *pFileName, s32 major, s32 minor);
 void fldScriptGetBoxFileName(char *pFileName, s32 major, s32 minor);
-fldUnit_tag *fldScriptCreateUnit(fldMainWork_tag *a0, appResrcUnit_tag *a1, u8 a2);
-s64 fldScriptFindUnitSlot(fldScriptUnits_tag *a0, appResrcUnit_tag *a1);
+fldUnit_t *fldScriptCreateUnit(fldMainWork_t *a0, appResrcUnit *a1, u8 a2);
+s64 fldScriptFindUnitSlot(fldScriptUnits *a0, appResrcUnit *a1);
 s64 fldScriptUnitSetMoveAction(s64 a1);
 s32 fldScript_CALL_FIELD(void);
 s32 fldScript_CALL_BKUP_FIELD(void);
@@ -255,7 +262,7 @@ s32 fldScript_FLD_MODEL_SET_ROTATE(void);
 void modelRotate(char add);
 s32 fldScript_FLD_MODEL_ADD_ROTATE(void);
 s32 fldScript_FLD_MODEL_POINT_ROTATE(void);
-void resrcPointRotate(appResrcUnit_tag *pRes, _VmathVector3 *pPos, s32 duration);
+void resrcPointRotate(appResrcUnit *pRes, _VmathVector3 *pPos, s32 duration);
 s32 fldScript_FLD_MODEL_ORIENT_ROTATE(void);
 s64 fldScript_FLD_MODEL_UNIT_ROTATE(void);
 s64 fldScript_FLD_MODEL_UNIT_POINT_ROTATE(void);
@@ -278,7 +285,7 @@ s64 fldScript_FLD_MODEL_TYPMOTION_LOAD(void);
 s32 fldScript_FLD_MODEL_COPY_POSE_ANIM(void);
 s32 fldScript_FLD_MODEL_TRANSLATION_KEY(void);
 s32 fldScript_FLD_MODEL_CLONE_ADDMOTION(void);
-appResrcUnit_tag *fldScript_FLD_MODEL_CLONE_TYPMOTION(void);
+appResrcUnit *fldScript_FLD_MODEL_CLONE_TYPMOTION(void);
 s32 fldScript_FLD_MODEL_REVERT_ADDMOTION(void);
 s64 fldScript_FLD_MODEL_ATTACH_TRANSLATE(void);
 s64 fldScript_FLD_MODEL_DETACH_TRANSLATE(void);
@@ -287,7 +294,7 @@ s64 fldScript_FLD_MODEL_DETACH_ROTATE(void);
 s64 fldScript_FLD_MODEL_SET_RIPPLE_EFF(void);
 s64 fldScript_FLD_MODEL_SET_SPOUT_EFF(void);
 s32 fldScript_FLD_PC_MODEL_CHANGE(void);
-gfdTask_tag *fldScript_FLD_PC_WEAPON_CHANGE(void);
+gfdTask *fldScript_FLD_PC_WEAPON_CHANGE(void);
 s32 fldScript_FLD_PC_MODEL_SET_POS(void);
 s32 fldScript_FLD_PC_MODEL_SET_DNG_POS(void);
 s64 fldScript_FLD_PC_MODEL_ACTION(void);
@@ -395,7 +402,7 @@ s32 fldScript_FLD_CAMERA_INTERP(void);
 s64 fldScript_FLD_CAMERA_INTERP_SMOOTH(void);
 s64 fldScript_FLD_CAMERA_INTERP_ASYNC(void);
 s64 gfdMatrix4Inverse_2(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
-f32 fldScriptQuatFromMatrix(fldScriptQuat_tag *a0, f32 *a1);
+f32 fldScriptQuatFromMatrix(fldScriptQuat *a0, f32 *a1);
 s32 fldScript_FLD_CAMERA_LOOKAT_INTERP(void);
 s64 fldScript_FLD_CAMERA_TUMBLE_INTERP(void);
 s32 fldScript_FLD_CAMERA_FOVY_INTERP(void);
@@ -407,7 +414,7 @@ s64 fldScript_FLD_CAMERA_SET_FIXED_REVERT(void);
 s64 fldScript_FLD_CAMERA_SET_FIXED_COLLIS(void);
 s32 fldScript_FLD_CAMERA_SET_PARAM(void);
 s32 fldScript_FLD_CAMERA_RESET_PARAM(void);
-char checkRotateCamera(fldMainWork_tag *pWork, s32 frame);
+char checkRotateCamera(fldMainWork_t *pWork, s32 frame);
 s32 fldScript_FLD_ROT_CAMERA(void);
 s32 fldScript_FLD_ROT_WORLD_CAMERA(void);
 s32 fldScript_FLD_ROT_DOOR_CAMERA(void);
@@ -514,14 +521,14 @@ s64 fldScript_FLD_GET_QUEST_ATDNG_PARAM(void);
 s64 fldScript_FLD_CHECK_DNG_FIND_PARTS(void);
 s64 fldScript_FLD_BREAK_WALL(void);
 s64 fldScript_FLD_CHECK_FIND_SOMETHING(void);
-gfdTask_tag *fldScript_FLD_DNG_SET_CENTER_POS(void);
+gfdTask *fldScript_FLD_DNG_SET_CENTER_POS(void);
 s64 fldScript_FLD_DNG_CHK_ACCIDENT(void);
 s64 fldScript_FLD_DNG_RESET_TBOX(void);
 s32 fldScript_FLD_GET_ENEMY_NUM(void);
 s32 fldScript_FLD_PROHIBIT_ENEMY_PATH(void);
 s32 fldScript_FLD_PROHIBIT_ENEMY_AREA(void);
 s32 fldScript_FLD_SET_ENEMY_ENCOUNT_NO(void);
-fldScriptEnemyUnit_tag *fldScriptFindEncountEnemy(s32 encountNo, s32 subNo);
+fldScriptEnemyUnit *fldScriptFindEncountEnemy(s32 encountNo, s32 subNo);
 s64 fldScript_FLD_SET_EVT_EMY_ENCOUNT_NO(void);
 s64 fldScript_FLD_SET_ALL_ENCOUNT_NO(void);
 s64 fldScript_FLD_SET_ENEMY_IGNORE(void);
@@ -677,7 +684,7 @@ s64 fldScript_FLD_ROADMAP_UPDATE(void);
 s32 fldScript_FLD_CAMERA_LOCK_INTERP(void);
 s32 fldScript_FLD_CAMERA_LOCK_SYNC_INTERP(void);
 s32 fldScript_FLD_EFFECT_START(void);
-s64 fldScriptGetFirstMissingTask(fldMainWork_tag *a0);
+s64 fldScriptGetFirstMissingTask(fldMainWork_t *a0);
 s32 fldScript_FLD_EFFECT_BANK_LOAD(void);
 s32 fldScript_FLD_EFFECT_BANK_SYNC(void);
 s32 fldScript_FLD_EFFECT_BANK_FREE(void);
@@ -741,8 +748,8 @@ s64 fldScript_FLD_UNIT_SET_SURPRISE(void);
 s64 fldScript_FLD_UNIT_SET_EVT_WAIT(void);
 s64 fldScript_FLD_UNIT_WAIT_DISABLE(void);
 s64 fldScript_FLD_UNIT_SET_COLLIS(void);
-gfdTask_tag *fldScript_FLD_CAR_ONOFF_CHANGE(void);
-f32 checkRotateRoute(fldMainWork_tag *pWork, _VmathVector3 *pSPos, _VmathVector3 *pDir, f32 radius, f32 rad, f32 length);
+gfdTask *fldScript_FLD_CAR_ONOFF_CHANGE(void);
+f32 checkRotateRoute(fldMainWork_t *pWork, _VmathVector3 *pSPos, _VmathVector3 *pDir, f32 radius, f32 rad, f32 length);
 s64 fldScript_FLD_GET_DUCT_POS(void);
 s64 fldScript_FLD_SET_RESHND_BANK(void);
 s64 fldScript_FLD_GET_RESHND_BANK(void);

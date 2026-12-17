@@ -4,1269 +4,1306 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct fldDngCounterHudState_tag
+/// Size 0x78.
+typedef struct fldDngCounterHudState_tag
 {
-    u8 unk0[8];
-    s64 pMainWork;
-    s32 state;
-    s32 num;
-    s64 pSprite;
-    s32 frame;
-    u8 unk24[12];
-    s32 value;
-    s32 mode;
-    s32 prevValue;
-    u8 unk3c[6];
-    u8 isHidden;
-    u8 isLeadZero;
-    u8 isCenter;
-    u8 unk45[15];
-    s32 colorIdx;
-    u8 unk58[12];
-    f32 scaleY;
-    u8 unk68[8];
-    s32 animIdx;
-    s32 animPrev;
-};
-SIZE_ASSERT(fldDngCounterHudState_tag, 120);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCounterHudState_tag, pMainWork, 8);
-OFFSET_ASSERT(fldDngCounterHudState_tag, state, 16);
-OFFSET_ASSERT(fldDngCounterHudState_tag, num, 20);
-OFFSET_ASSERT(fldDngCounterHudState_tag, pSprite, 24);
-OFFSET_ASSERT(fldDngCounterHudState_tag, frame, 32);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk24, 36);
-OFFSET_ASSERT(fldDngCounterHudState_tag, value, 48);
-OFFSET_ASSERT(fldDngCounterHudState_tag, mode, 52);
-OFFSET_ASSERT(fldDngCounterHudState_tag, prevValue, 56);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk3c, 60);
-OFFSET_ASSERT(fldDngCounterHudState_tag, isHidden, 66);
-OFFSET_ASSERT(fldDngCounterHudState_tag, isLeadZero, 67);
-OFFSET_ASSERT(fldDngCounterHudState_tag, isCenter, 68);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk45, 69);
-OFFSET_ASSERT(fldDngCounterHudState_tag, colorIdx, 84);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk58, 88);
-OFFSET_ASSERT(fldDngCounterHudState_tag, scaleY, 100);
-OFFSET_ASSERT(fldDngCounterHudState_tag, unk68, 104);
-OFFSET_ASSERT(fldDngCounterHudState_tag, animIdx, 112);
-OFFSET_ASSERT(fldDngCounterHudState_tag, animPrev, 116);
+    u8 unk0[8]; ///< 0x0
+    s64 pMainWork; ///< 0x8
+    s32 state; ///< 0x10
+    s32 num; ///< 0x14
+    s64 pSprite; ///< 0x18
+    s32 frame; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s32 value; ///< 0x30
+    s32 mode; ///< 0x34
+    s32 prevValue; ///< 0x38
+    u8 unk3c[6]; ///< 0x3C
+    u8 isHidden; ///< 0x42
+    u8 isLeadZero; ///< 0x43
+    u8 isCenter; ///< 0x44
+    u8 unk45[15]; ///< 0x45
+    s32 colorIdx; ///< 0x54
+    u8 unk58[12]; ///< 0x58
+    f32 scaleY; ///< 0x64
+    u8 unk68[8]; ///< 0x68
+    s32 animIdx; ///< 0x70
+    s32 animPrev; ///< 0x74
+} fldDngCounterHudState;
+SIZE_ASSERT(fldDngCounterHudState, 120);
+OFFSET_ASSERT(fldDngCounterHudState, unk0, 0);
+OFFSET_ASSERT(fldDngCounterHudState, pMainWork, 8);
+OFFSET_ASSERT(fldDngCounterHudState, state, 16);
+OFFSET_ASSERT(fldDngCounterHudState, num, 20);
+OFFSET_ASSERT(fldDngCounterHudState, pSprite, 24);
+OFFSET_ASSERT(fldDngCounterHudState, frame, 32);
+OFFSET_ASSERT(fldDngCounterHudState, unk24, 36);
+OFFSET_ASSERT(fldDngCounterHudState, value, 48);
+OFFSET_ASSERT(fldDngCounterHudState, mode, 52);
+OFFSET_ASSERT(fldDngCounterHudState, prevValue, 56);
+OFFSET_ASSERT(fldDngCounterHudState, unk3c, 60);
+OFFSET_ASSERT(fldDngCounterHudState, isHidden, 66);
+OFFSET_ASSERT(fldDngCounterHudState, isLeadZero, 67);
+OFFSET_ASSERT(fldDngCounterHudState, isCenter, 68);
+OFFSET_ASSERT(fldDngCounterHudState, unk45, 69);
+OFFSET_ASSERT(fldDngCounterHudState, colorIdx, 84);
+OFFSET_ASSERT(fldDngCounterHudState, unk58, 88);
+OFFSET_ASSERT(fldDngCounterHudState, scaleY, 100);
+OFFSET_ASSERT(fldDngCounterHudState, unk68, 104);
+OFFSET_ASSERT(fldDngCounterHudState, animIdx, 112);
+OFFSET_ASSERT(fldDngCounterHudState, animPrev, 116);
 
-struct fldEdgeMarker_tag
+/// Size 0x18.
+typedef struct fldEdgeMarker_tag
 {
-    s16 flags;
-    u8 unk2[10];
-    f32 angle;
-    f32 blendFrom;
-    f32 blendTo;
-};
-SIZE_ASSERT(fldEdgeMarker_tag, 24);
-OFFSET_ASSERT(fldEdgeMarker_tag, flags, 0);
-OFFSET_ASSERT(fldEdgeMarker_tag, unk2, 2);
-OFFSET_ASSERT(fldEdgeMarker_tag, angle, 12);
-OFFSET_ASSERT(fldEdgeMarker_tag, blendFrom, 16);
-OFFSET_ASSERT(fldEdgeMarker_tag, blendTo, 20);
+    s16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    f32 time; ///< 0x4
+    f32 duration; ///< 0x8
+    f32 angle; ///< 0xC
+    f32 blendFrom; ///< 0x10
+    f32 blendTo; ///< 0x14
+} fldEdgeMarker;
+SIZE_ASSERT(fldEdgeMarker, 24);
+OFFSET_ASSERT(fldEdgeMarker, flags, 0);
+OFFSET_ASSERT(fldEdgeMarker, unk2, 2);
+OFFSET_ASSERT(fldEdgeMarker, time, 4);
+OFFSET_ASSERT(fldEdgeMarker, duration, 8);
+OFFSET_ASSERT(fldEdgeMarker, angle, 12);
+OFFSET_ASSERT(fldEdgeMarker, blendFrom, 16);
+OFFSET_ASSERT(fldEdgeMarker, blendTo, 20);
 
-struct fldEdgePos_tag
+/// Size 0x8.
+typedef struct fldEdgePos_tag
 {
-    f32 posX;
-    s32 posY;
-};
-SIZE_ASSERT(fldEdgePos_tag, 8);
-OFFSET_ASSERT(fldEdgePos_tag, posX, 0);
-OFFSET_ASSERT(fldEdgePos_tag, posY, 4);
+    f32 posX; ///< 0x0
+    s32 posY; ///< 0x4
+} fldEdgePos;
+SIZE_ASSERT(fldEdgePos, 8);
+OFFSET_ASSERT(fldEdgePos, posX, 0);
+OFFSET_ASSERT(fldEdgePos, posY, 4);
 
-struct fldEdgeTargetWork_tag
+/// Size 0xA8.
+typedef struct fldEdgeTargetWork_tag
 {
-    u8 flags;
-    u8 unk1[3];
-    f32 frameStep;
-    f32 colorA;
-    u8 unkc[4];
-    s64 pOwner;
-    u8 unk18[8];
-    s16 stateBits;
-    u8 unk22[14];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk3c[4];
-    f32 phase;
-    f32 timer;
-    u8 unk48[16];
-    f32 angle;
-    u8 unk5c[8];
-    f32 fade;
-    f32 brightness;
-    u8 unk6c[16];
-    f32 pulseTime;
-    f32 pulseLen;
-    f32 blend;
-    f32 randOffset;
-    f32 jitter;
-    f32 alpha;
-    u8 unk94[12];
-    f32 phaseOffset;
-    u8 pad_a4[4];
-};
-SIZE_ASSERT(fldEdgeTargetWork_tag, 168);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, flags, 0);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk1, 1);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, frameStep, 4);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, colorA, 8);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unkc, 12);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, pOwner, 16);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk18, 24);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, stateBits, 32);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk22, 34);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, posX, 48);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, posY, 52);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, posZ, 56);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk3c, 60);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, phase, 64);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, timer, 68);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk48, 72);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, angle, 88);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk5c, 92);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, fade, 100);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, brightness, 104);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk6c, 108);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, pulseTime, 124);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, pulseLen, 128);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, blend, 132);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, randOffset, 136);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, jitter, 140);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, alpha, 144);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, unk94, 148);
-OFFSET_ASSERT(fldEdgeTargetWork_tag, phaseOffset, 160);
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    f32 frameStep; ///< 0x4
+    f32 colorA; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pOwner; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s16 stateBits; ///< 0x20
+    u8 unk22[14]; ///< 0x22
+    s32 posX; ///< 0x30
+    s32 posY; ///< 0x34
+    s32 posZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 phase; ///< 0x40
+    f32 timer; ///< 0x44
+    f32 blendAlpha; ///< 0x48
+    f32 blendScale; ///< 0x4C
+    f32 blendOffset; ///< 0x50
+    f32 sizeX; ///< 0x54
+    f32 angle; ///< 0x58
+    f32 rangeDeg; ///< 0x5C
+    f32 fadeScale; ///< 0x60
+    f32 fade; ///< 0x64
+    f32 brightness; ///< 0x68
+    f32 frameCount; ///< 0x6C
+    f32 subTimer; ///< 0x70
+    f32 pulseScale; ///< 0x74
+    s32 waveSeed; ///< 0x78
+    f32 pulseTime; ///< 0x7C
+    f32 pulseLen; ///< 0x80
+    f32 blend; ///< 0x84
+    f32 randOffset; ///< 0x88
+    f32 jitter; ///< 0x8C
+    f32 alpha; ///< 0x90
+    u8 unk94[12]; ///< 0x94
+    f32 phaseOffset; ///< 0xA0
+    u8 pad_a4[4]; ///< 0xA4
+} fldEdgeTargetWork;
+SIZE_ASSERT(fldEdgeTargetWork, 168);
+OFFSET_ASSERT(fldEdgeTargetWork, flags, 0);
+OFFSET_ASSERT(fldEdgeTargetWork, unk1, 1);
+OFFSET_ASSERT(fldEdgeTargetWork, frameStep, 4);
+OFFSET_ASSERT(fldEdgeTargetWork, colorA, 8);
+OFFSET_ASSERT(fldEdgeTargetWork, unkc, 12);
+OFFSET_ASSERT(fldEdgeTargetWork, pOwner, 16);
+OFFSET_ASSERT(fldEdgeTargetWork, unk18, 24);
+OFFSET_ASSERT(fldEdgeTargetWork, stateBits, 32);
+OFFSET_ASSERT(fldEdgeTargetWork, unk22, 34);
+OFFSET_ASSERT(fldEdgeTargetWork, posX, 48);
+OFFSET_ASSERT(fldEdgeTargetWork, posY, 52);
+OFFSET_ASSERT(fldEdgeTargetWork, posZ, 56);
+OFFSET_ASSERT(fldEdgeTargetWork, unk3c, 60);
+OFFSET_ASSERT(fldEdgeTargetWork, phase, 64);
+OFFSET_ASSERT(fldEdgeTargetWork, timer, 68);
+OFFSET_ASSERT(fldEdgeTargetWork, blendAlpha, 72);
+OFFSET_ASSERT(fldEdgeTargetWork, blendScale, 76);
+OFFSET_ASSERT(fldEdgeTargetWork, blendOffset, 80);
+OFFSET_ASSERT(fldEdgeTargetWork, sizeX, 84);
+OFFSET_ASSERT(fldEdgeTargetWork, angle, 88);
+OFFSET_ASSERT(fldEdgeTargetWork, rangeDeg, 92);
+OFFSET_ASSERT(fldEdgeTargetWork, fadeScale, 96);
+OFFSET_ASSERT(fldEdgeTargetWork, fade, 100);
+OFFSET_ASSERT(fldEdgeTargetWork, brightness, 104);
+OFFSET_ASSERT(fldEdgeTargetWork, frameCount, 108);
+OFFSET_ASSERT(fldEdgeTargetWork, subTimer, 112);
+OFFSET_ASSERT(fldEdgeTargetWork, pulseScale, 116);
+OFFSET_ASSERT(fldEdgeTargetWork, waveSeed, 120);
+OFFSET_ASSERT(fldEdgeTargetWork, pulseTime, 124);
+OFFSET_ASSERT(fldEdgeTargetWork, pulseLen, 128);
+OFFSET_ASSERT(fldEdgeTargetWork, blend, 132);
+OFFSET_ASSERT(fldEdgeTargetWork, randOffset, 136);
+OFFSET_ASSERT(fldEdgeTargetWork, jitter, 140);
+OFFSET_ASSERT(fldEdgeTargetWork, alpha, 144);
+OFFSET_ASSERT(fldEdgeTargetWork, unk94, 148);
+OFFSET_ASSERT(fldEdgeTargetWork, phaseOffset, 160);
 
-struct fldEdgeTarget_tag
+/// Size 0x74.
+typedef struct fldEdgeTarget_tag
 {
-    s16 state;
-    u8 unk2[14];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk1c[28];
-    f32 heading;
-    u8 unk3c[32];
-    s32 blinkState;
-    f32 blinkTime;
-    s32 blinkCount;
-    f32 randOffset;
-    f32 jitter;
-    s32 scale;
-};
-SIZE_ASSERT(fldEdgeTarget_tag, 116);
-OFFSET_ASSERT(fldEdgeTarget_tag, state, 0);
-OFFSET_ASSERT(fldEdgeTarget_tag, unk2, 2);
-OFFSET_ASSERT(fldEdgeTarget_tag, posX, 16);
-OFFSET_ASSERT(fldEdgeTarget_tag, posY, 20);
-OFFSET_ASSERT(fldEdgeTarget_tag, posZ, 24);
-OFFSET_ASSERT(fldEdgeTarget_tag, unk1c, 28);
-OFFSET_ASSERT(fldEdgeTarget_tag, heading, 56);
-OFFSET_ASSERT(fldEdgeTarget_tag, unk3c, 60);
-OFFSET_ASSERT(fldEdgeTarget_tag, blinkState, 92);
-OFFSET_ASSERT(fldEdgeTarget_tag, blinkTime, 96);
-OFFSET_ASSERT(fldEdgeTarget_tag, blinkCount, 100);
-OFFSET_ASSERT(fldEdgeTarget_tag, randOffset, 104);
-OFFSET_ASSERT(fldEdgeTarget_tag, jitter, 108);
-OFFSET_ASSERT(fldEdgeTarget_tag, scale, 112);
+    s16 state; ///< 0x0
+    u8 unk2[14]; ///< 0x2
+    s32 posX; ///< 0x10
+    s32 posY; ///< 0x14
+    s32 posZ; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    f32 heading; ///< 0x38
+    u8 unk3c[32]; ///< 0x3C
+    s32 blinkState; ///< 0x5C
+    f32 blinkTime; ///< 0x60
+    s32 blinkCount; ///< 0x64
+    f32 randOffset; ///< 0x68
+    f32 jitter; ///< 0x6C
+    s32 scale; ///< 0x70
+} fldEdgeTarget;
+SIZE_ASSERT(fldEdgeTarget, 116);
+OFFSET_ASSERT(fldEdgeTarget, state, 0);
+OFFSET_ASSERT(fldEdgeTarget, unk2, 2);
+OFFSET_ASSERT(fldEdgeTarget, posX, 16);
+OFFSET_ASSERT(fldEdgeTarget, posY, 20);
+OFFSET_ASSERT(fldEdgeTarget, posZ, 24);
+OFFSET_ASSERT(fldEdgeTarget, unk1c, 28);
+OFFSET_ASSERT(fldEdgeTarget, heading, 56);
+OFFSET_ASSERT(fldEdgeTarget, unk3c, 60);
+OFFSET_ASSERT(fldEdgeTarget, blinkState, 92);
+OFFSET_ASSERT(fldEdgeTarget, blinkTime, 96);
+OFFSET_ASSERT(fldEdgeTarget, blinkCount, 100);
+OFFSET_ASSERT(fldEdgeTarget, randOffset, 104);
+OFFSET_ASSERT(fldEdgeTarget, jitter, 108);
+OFFSET_ASSERT(fldEdgeTarget, scale, 112);
 
-struct fldMenuEntryTable_tag
+/// Size 0x8.
+typedef struct fldMenuEntryTable_tag
 {
-    fldMenuEntry_tag *unk0;
-};
-SIZE_ASSERT(fldMenuEntryTable_tag, 8);
-OFFSET_ASSERT(fldMenuEntryTable_tag, unk0, 0);
+    fldMenuEntry *unk0; ///< 0x0
+} fldMenuEntryTable;
+SIZE_ASSERT(fldMenuEntryTable, 8);
+OFFSET_ASSERT(fldMenuEntryTable, unk0, 0);
 
-struct fldMenuEntry_tag
+/// Size 0x18.
+typedef struct fldMenuEntry_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fldMenuEntry_tag, 24);
-OFFSET_ASSERT(fldMenuEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuEntry_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fldMenuEntry;
+SIZE_ASSERT(fldMenuEntry, 24);
+OFFSET_ASSERT(fldMenuEntry, unk0, 0);
+OFFSET_ASSERT(fldMenuEntry, unk10, 16);
 
-struct fldMenuHandle_tag
+/// Size 0x11.
+typedef struct fldMenuHandle_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldMenuHandle_tag, 17);
-OFFSET_ASSERT(fldMenuHandle_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuHandle_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldMenuHandle;
+SIZE_ASSERT(fldMenuHandle, 17);
+OFFSET_ASSERT(fldMenuHandle, unk0, 0);
+OFFSET_ASSERT(fldMenuHandle, unk10, 16);
 
-struct fldMenuSelect_tag
+/// Size 0x11.
+typedef struct fldMenuSelect_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldMenuSelect_tag, 17);
-OFFSET_ASSERT(fldMenuSelect_tag, unk0, 0);
-OFFSET_ASSERT(fldMenuSelect_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldMenuSelect;
+SIZE_ASSERT(fldMenuSelect, 17);
+OFFSET_ASSERT(fldMenuSelect, unk0, 0);
+OFFSET_ASSERT(fldMenuSelect, unk10, 16);
 
-struct fldMenu_tag
+/// Size 0x60.
+typedef struct fldMenu_tag
 {
-    u8 unk0[8];
-    fldMenuEntryTable_tag *pAllocator;
-    s64 unk10;
-    s64 unk18;
-    u8 unk20[8];
-    s64 unk28;
-    s64 pSceneRef;
-    s64 pMainRef;
-    s64 pSubRef;
-    s64 pToolWindow;
-    fldMenuHandle_tag *pHandle;
-    fldMenuSelect_tag *pSelect;
-};
-SIZE_ASSERT(fldMenu_tag, 96);
-OFFSET_ASSERT(fldMenu_tag, unk0, 0);
-OFFSET_ASSERT(fldMenu_tag, pAllocator, 8);
-OFFSET_ASSERT(fldMenu_tag, unk10, 16);
-OFFSET_ASSERT(fldMenu_tag, unk18, 24);
-OFFSET_ASSERT(fldMenu_tag, unk20, 32);
-OFFSET_ASSERT(fldMenu_tag, unk28, 40);
-OFFSET_ASSERT(fldMenu_tag, pSceneRef, 48);
-OFFSET_ASSERT(fldMenu_tag, pMainRef, 56);
-OFFSET_ASSERT(fldMenu_tag, pSubRef, 64);
-OFFSET_ASSERT(fldMenu_tag, pToolWindow, 72);
-OFFSET_ASSERT(fldMenu_tag, pHandle, 80);
-OFFSET_ASSERT(fldMenu_tag, pSelect, 88);
+    u8 unk0[8]; ///< 0x0
+    fldMenuEntryTable *pAllocator; ///< 0x8
+    s64 unk10; ///< 0x10
+    s64 unk18; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 pSceneRef; ///< 0x30
+    s64 pMainRef; ///< 0x38
+    s64 pSubRef; ///< 0x40
+    s64 pToolWindow; ///< 0x48
+    fldMenuHandle *pHandle; ///< 0x50
+    fldMenuSelect *pSelect; ///< 0x58
+} fldMenu_t;
+SIZE_ASSERT(fldMenu_t, 96);
+OFFSET_ASSERT(fldMenu_t, unk0, 0);
+OFFSET_ASSERT(fldMenu_t, pAllocator, 8);
+OFFSET_ASSERT(fldMenu_t, unk10, 16);
+OFFSET_ASSERT(fldMenu_t, unk18, 24);
+OFFSET_ASSERT(fldMenu_t, unk20, 32);
+OFFSET_ASSERT(fldMenu_t, unk28, 40);
+OFFSET_ASSERT(fldMenu_t, pSceneRef, 48);
+OFFSET_ASSERT(fldMenu_t, pMainRef, 56);
+OFFSET_ASSERT(fldMenu_t, pSubRef, 64);
+OFFSET_ASSERT(fldMenu_t, pToolWindow, 72);
+OFFSET_ASSERT(fldMenu_t, pHandle, 80);
+OFFSET_ASSERT(fldMenu_t, pSelect, 88);
 
-struct fldPanelCoin_tag
+/// Size 0x50.
+typedef struct fldPanelCoin_tag
 {
-    u8 unk0[72];
-    s64 pVisibleState;
-};
-SIZE_ASSERT(fldPanelCoin_tag, 80);
-OFFSET_ASSERT(fldPanelCoin_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelCoin_tag, pVisibleState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pVisibleState; ///< 0x48
+} fldPanelCoin;
+SIZE_ASSERT(fldPanelCoin, 80);
+OFFSET_ASSERT(fldPanelCoin, unk0, 0);
+OFFSET_ASSERT(fldPanelCoin, pVisibleState, 72);
 
-struct fldPanelEnable_tag
+/// Size 0x50.
+typedef struct fldPanelEnable_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(fldPanelEnable_tag, 80);
-OFFSET_ASSERT(fldPanelEnable_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelEnable_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} fldPanelEnable;
+SIZE_ASSERT(fldPanelEnable, 80);
+OFFSET_ASSERT(fldPanelEnable, unk0, 0);
+OFFSET_ASSERT(fldPanelEnable, pState, 72);
 
-struct fldPanelRender_tag
+/// Size 0xF0.
+typedef struct fldPanelRender_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 subFlags;
-    u8 unk6[2];
-    f32 scrollPos;
-    s32 selIdx;
-    s32 selIdxPrev;
-    s32 rowIdx;
-    s32 selIdxNext;
-    u8 unk1c[4];
-    f32 fade;
-    u8 unk24[4];
-    f32 baseScale;
-    u8 unk2c[4];
-    f32 weight;
-    u8 unk34[4];
-    f32 scale;
-    u8 unk3c[4];
-    f32 ratio;
-    u8 unk44[16];
-    f32 scaleMul;
-    u8 unk58[16];
-    f32 posX;
-    f32 posY;
-    u8 unk70[92];
-    f32 rate;
-    s64 pSpr;
-    s64 pSprMain;
-    u8 unke0[8];
-    s64 pRectColor;
-};
-SIZE_ASSERT(fldPanelRender_tag, 240);
-OFFSET_ASSERT(fldPanelRender_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelRender_tag, flags, 4);
-OFFSET_ASSERT(fldPanelRender_tag, subFlags, 5);
-OFFSET_ASSERT(fldPanelRender_tag, unk6, 6);
-OFFSET_ASSERT(fldPanelRender_tag, scrollPos, 8);
-OFFSET_ASSERT(fldPanelRender_tag, selIdx, 12);
-OFFSET_ASSERT(fldPanelRender_tag, selIdxPrev, 16);
-OFFSET_ASSERT(fldPanelRender_tag, rowIdx, 20);
-OFFSET_ASSERT(fldPanelRender_tag, selIdxNext, 24);
-OFFSET_ASSERT(fldPanelRender_tag, unk1c, 28);
-OFFSET_ASSERT(fldPanelRender_tag, fade, 32);
-OFFSET_ASSERT(fldPanelRender_tag, unk24, 36);
-OFFSET_ASSERT(fldPanelRender_tag, baseScale, 40);
-OFFSET_ASSERT(fldPanelRender_tag, unk2c, 44);
-OFFSET_ASSERT(fldPanelRender_tag, weight, 48);
-OFFSET_ASSERT(fldPanelRender_tag, unk34, 52);
-OFFSET_ASSERT(fldPanelRender_tag, scale, 56);
-OFFSET_ASSERT(fldPanelRender_tag, unk3c, 60);
-OFFSET_ASSERT(fldPanelRender_tag, ratio, 64);
-OFFSET_ASSERT(fldPanelRender_tag, unk44, 68);
-OFFSET_ASSERT(fldPanelRender_tag, scaleMul, 84);
-OFFSET_ASSERT(fldPanelRender_tag, unk58, 88);
-OFFSET_ASSERT(fldPanelRender_tag, posX, 104);
-OFFSET_ASSERT(fldPanelRender_tag, posY, 108);
-OFFSET_ASSERT(fldPanelRender_tag, unk70, 112);
-OFFSET_ASSERT(fldPanelRender_tag, rate, 204);
-OFFSET_ASSERT(fldPanelRender_tag, pSpr, 208);
-OFFSET_ASSERT(fldPanelRender_tag, pSprMain, 216);
-OFFSET_ASSERT(fldPanelRender_tag, unke0, 224);
-OFFSET_ASSERT(fldPanelRender_tag, pRectColor, 232);
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 subFlags; ///< 0x5
+    u8 unk6[2]; ///< 0x6
+    f32 scrollPos; ///< 0x8
+    s32 selIdx; ///< 0xC
+    s32 selIdxPrev; ///< 0x10
+    s32 rowIdx; ///< 0x14
+    s32 selIdxNext; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 fade; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 baseScale; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 weight; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 scale; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 ratio; ///< 0x40
+    u8 unk44[16]; ///< 0x44
+    f32 scaleMul; ///< 0x54
+    u8 unk58[16]; ///< 0x58
+    f32 posX; ///< 0x68
+    f32 posY; ///< 0x6C
+    u8 unk70[92]; ///< 0x70
+    f32 rate; ///< 0xCC
+    s64 pSpr; ///< 0xD0
+    s64 pSprMain; ///< 0xD8
+    u8 unke0[8]; ///< 0xE0
+    s64 pRectColor; ///< 0xE8
+} fldPanelRender;
+SIZE_ASSERT(fldPanelRender, 240);
+OFFSET_ASSERT(fldPanelRender, unk0, 0);
+OFFSET_ASSERT(fldPanelRender, flags, 4);
+OFFSET_ASSERT(fldPanelRender, subFlags, 5);
+OFFSET_ASSERT(fldPanelRender, unk6, 6);
+OFFSET_ASSERT(fldPanelRender, scrollPos, 8);
+OFFSET_ASSERT(fldPanelRender, selIdx, 12);
+OFFSET_ASSERT(fldPanelRender, selIdxPrev, 16);
+OFFSET_ASSERT(fldPanelRender, rowIdx, 20);
+OFFSET_ASSERT(fldPanelRender, selIdxNext, 24);
+OFFSET_ASSERT(fldPanelRender, unk1c, 28);
+OFFSET_ASSERT(fldPanelRender, fade, 32);
+OFFSET_ASSERT(fldPanelRender, unk24, 36);
+OFFSET_ASSERT(fldPanelRender, baseScale, 40);
+OFFSET_ASSERT(fldPanelRender, unk2c, 44);
+OFFSET_ASSERT(fldPanelRender, weight, 48);
+OFFSET_ASSERT(fldPanelRender, unk34, 52);
+OFFSET_ASSERT(fldPanelRender, scale, 56);
+OFFSET_ASSERT(fldPanelRender, unk3c, 60);
+OFFSET_ASSERT(fldPanelRender, ratio, 64);
+OFFSET_ASSERT(fldPanelRender, unk44, 68);
+OFFSET_ASSERT(fldPanelRender, scaleMul, 84);
+OFFSET_ASSERT(fldPanelRender, unk58, 88);
+OFFSET_ASSERT(fldPanelRender, posX, 104);
+OFFSET_ASSERT(fldPanelRender, posY, 108);
+OFFSET_ASSERT(fldPanelRender, unk70, 112);
+OFFSET_ASSERT(fldPanelRender, rate, 204);
+OFFSET_ASSERT(fldPanelRender, pSpr, 208);
+OFFSET_ASSERT(fldPanelRender, pSprMain, 216);
+OFFSET_ASSERT(fldPanelRender, unke0, 224);
+OFFSET_ASSERT(fldPanelRender, pRectColor, 232);
 
-struct fldPanelToolWinDrawParam_tag
+/// Size 0x1130.
+typedef struct fldPanelToolWinDrawParam_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 unk5[43];
-    s64 pSprite;
-    s64 pRectColor;
-    u8 unk40[16];
-    s64 pItemList;
-    u8 unk58[12];
-    u8 isActive;
-    u8 unk65[3];
-    f32 posX;
-    f32 posY;
-    f32 alpha;
-    f32 alphaMul;
-    u8 unk78[12];
-    s32 state;
-    f32 offsetX;
-    f32 offsetY;
-    f32 quadX0;
-    f32 quadY0;
-    f32 quadX1;
-    f32 quadY1;
-    u8 unka0[16];
-    u8 toggle;
-    u8 isOff;
-    u8 prevToggle;
-    u8 unkb3[1];
-    s32 scrollPos;
-    u8 unkb8[8];
-    s32 subMode;
-    s32 itemNum;
-    s32 rowNum;
-    u8 unkcc[4];
-    s16 curPage;
-    u8 unkd2[2];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 cursorRow;
-    s32 cursorCol;
-    u8 unkdc[528];
-    f32 frames;
-    u8 unk2f0[8];
-    s32 prevX;
-    s32 prevY;
-    u8 isOpen;
-    u8 isLocked;
-    u8 unk302[10];
-    f32 fadeInTimer;
-    f32 fadeOutTimer;
-    f32 scaleX;
-    u8 unk318[4];
-    f32 scaleY;
-    u8 unk320[4];
-    f32 scale;
-    f32 timer;
-    f32 animTime;
-    u8 unk330[68];
-    f32 animLen;
-    u8 unk378[68];
-    f32 animLen2;
-    u8 unk3c0[20];
-    f32 blendX;
-    f32 blendY;
-    u8 unk3dc[40];
-    f32 posBlendX;
-    f32 posBlendY;
-    u8 unk40c[40];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 angle;
-    u8 unk438[20];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 angleBase;
-    u8 unk450[20];
-    f32 angleSpan;
-    u8 unk468[44];
-    f32 progress;
-    u8 unk498[20];
-    f32 progTime;
-    u8 unk4b0[20];
-    s32 curIdx;
-    s32 drawMode;
-    u8 unk4cc[16];
-    u8 isDirty;
-    u8 unk4dd[79];
-    f32 fadeAlpha;
-    u8 unk530[112];
-    u8 hasFocus;
-    u8 isEnabled;
-    u8 unk5a2[234];
-    f32 rotation;
-    u8 unk690[20];
-    f32 shadeR;
-    f32 shadeG;
-    f32 shadeB;
-    u8 unk6b0[196];
-    f32 tintR;
-    f32 tintG;
-    f32 tintB;
-    u8 unk780[40];
-    s64 unk7a8;
-    u8 unk7b0[148];
-    f32 frameScaleX;
-    f32 frameAlpha;
-    f32 frameScaleY;
-    u8 unk850[200];
-    f32 hudAlpha;
-    u8 unk91c[200];
-    f32 pieceScaleX;
-    f32 pieceAlpha;
-    f32 pieceScaleY;
-    u8 unk9f0[196];
-    f32 iconScaleX;
-    f32 iconAlpha;
-    f32 iconScaleY;
-    u8 unkac0[196];
-    f32 textScaleX;
-    f32 textAlpha;
-    f32 textScaleY;
-    u8 unkb90[196];
-    f32 borderScaleX;
-    f32 borderAlpha;
-    f32 borderScaleY;
-    u8 unkc60[196];
-    f32 cursorScaleX;
-    f32 cursorAlpha;
-    f32 cursorScaleY;
-    u8 unkd30[196];
-    f32 arrowScaleX;
-    f32 arrowAlpha;
-    f32 arrowScaleY;
-    u8 unke00[232];
-    f32 labelX;
-    u8 unkeec[140];
-    f32 labelOffsetX;
-    u8 unkf7c[140];
-    f32 zoomIn;
-    u8 unk100c[140];
-    f32 zoomOut;
-    u8 unk109c[140];
-    f32 zoomMove;
-    u8 unk112c[4];
-};
-SIZE_ASSERT(fldPanelToolWinDrawParam_tag, 4400);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, flags, 4);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk5, 5);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pSprite, 48);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pRectColor, 56);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk40, 64);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pItemList, 80);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk58, 88);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isActive, 100);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk65, 101);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, posX, 104);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, posY, 108);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, alpha, 112);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, alphaMul, 116);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk78, 120);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, state, 132);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, offsetX, 136);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, offsetY, 140);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, quadX0, 144);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, quadY0, 148);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, quadX1, 152);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, quadY1, 156);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unka0, 160);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, toggle, 176);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isOff, 177);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, prevToggle, 178);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkb3, 179);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, scrollPos, 180);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkb8, 184);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, subMode, 192);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, itemNum, 196);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, rowNum, 200);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkcc, 204);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, curPage, 208);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkd2, 210);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, cursorRow, 212);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, cursorCol, 216);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkdc, 220);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, frames, 748);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk2f0, 752);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, prevX, 760);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, prevY, 764);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isOpen, 768);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isLocked, 769);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk302, 770);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, fadeInTimer, 780);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, fadeOutTimer, 784);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, scaleX, 788);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk318, 792);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, scaleY, 796);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk320, 800);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, scale, 804);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, timer, 808);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, animTime, 812);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk330, 816);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, animLen, 884);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk378, 888);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, animLen2, 956);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk3c0, 960);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, blendX, 980);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, blendY, 984);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk3dc, 988);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, posBlendX, 1028);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, posBlendY, 1032);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk40c, 1036);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, angle, 1076);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk438, 1080);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, angleBase, 1100);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk450, 1104);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, angleSpan, 1124);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk468, 1128);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, progress, 1172);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk498, 1176);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, progTime, 1196);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk4b0, 1200);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, curIdx, 1220);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, drawMode, 1224);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk4cc, 1228);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isDirty, 1244);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk4dd, 1245);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, fadeAlpha, 1324);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk530, 1328);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, hasFocus, 1440);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, isEnabled, 1441);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk5a2, 1442);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, rotation, 1676);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk690, 1680);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, shadeR, 1700);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, shadeG, 1704);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, shadeB, 1708);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk6b0, 1712);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, tintR, 1908);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, tintG, 1912);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, tintB, 1916);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk780, 1920);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk7a8, 1960);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk7b0, 1968);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, frameScaleX, 2116);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, frameAlpha, 2120);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, frameScaleY, 2124);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk850, 2128);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, hudAlpha, 2328);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk91c, 2332);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pieceScaleX, 2532);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pieceAlpha, 2536);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, pieceScaleY, 2540);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk9f0, 2544);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, iconScaleX, 2740);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, iconAlpha, 2744);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, iconScaleY, 2748);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkac0, 2752);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, textScaleX, 2948);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, textAlpha, 2952);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, textScaleY, 2956);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkb90, 2960);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, borderScaleX, 3156);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, borderAlpha, 3160);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, borderScaleY, 3164);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkc60, 3168);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, cursorScaleX, 3364);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, cursorAlpha, 3368);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, cursorScaleY, 3372);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkd30, 3376);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, arrowScaleX, 3572);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, arrowAlpha, 3576);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, arrowScaleY, 3580);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unke00, 3584);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, labelX, 3816);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkeec, 3820);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, labelOffsetX, 3960);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unkf7c, 3964);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, zoomIn, 4104);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk100c, 4108);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, zoomOut, 4248);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk109c, 4252);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, zoomMove, 4392);
-OFFSET_ASSERT(fldPanelToolWinDrawParam_tag, unk112c, 4396);
+    u8 unk0[4]; ///< 0x0
+    u8 flags; ///< 0x4
+    u8 unk5[43]; ///< 0x5
+    s64 pSprite; ///< 0x30
+    s64 pRectColor; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 pItemList; ///< 0x50
+    u8 unk58[12]; ///< 0x58
+    u8 isActive; ///< 0x64
+    u8 unk65[3]; ///< 0x65
+    f32 posX; ///< 0x68
+    f32 posY; ///< 0x6C
+    f32 alpha; ///< 0x70
+    f32 alphaMul; ///< 0x74
+    u8 unk78[12]; ///< 0x78
+    s32 state; ///< 0x84
+    f32 offsetX; ///< 0x88
+    f32 offsetY; ///< 0x8C
+    f32 quadX0; ///< 0x90
+    f32 quadY0; ///< 0x94
+    f32 quadX1; ///< 0x98
+    f32 quadY1; ///< 0x9C
+    u8 unka0[16]; ///< 0xA0
+    u8 toggle; ///< 0xB0
+    u8 isOff; ///< 0xB1
+    u8 prevToggle; ///< 0xB2
+    u8 unkb3[1]; ///< 0xB3
+    s32 scrollPos; ///< 0xB4
+    u8 unkb8[8]; ///< 0xB8
+    s32 subMode; ///< 0xC0
+    s32 itemNum; ///< 0xC4
+    s32 rowNum; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
+    s16 curPage; ///< 0xD0
+    u8 unkd2[2]; ///< 0xD2
+    _C3AD596546F8B2B617B3DDAC6587CCD2 cursorRow; ///< 0xD4
+    s32 cursorCol; ///< 0xD8
+    u8 unkdc[528]; ///< 0xDC
+    f32 frames; ///< 0x2EC
+    u8 unk2f0[8]; ///< 0x2F0
+    s32 prevX; ///< 0x2F8
+    s32 prevY; ///< 0x2FC
+    u8 isOpen; ///< 0x300
+    u8 isLocked; ///< 0x301
+    u8 unk302[10]; ///< 0x302
+    f32 fadeInTimer; ///< 0x30C
+    f32 fadeOutTimer; ///< 0x310
+    f32 scaleX; ///< 0x314
+    u8 unk318[4]; ///< 0x318
+    f32 scaleY; ///< 0x31C
+    u8 unk320[4]; ///< 0x320
+    f32 scale; ///< 0x324
+    f32 timer; ///< 0x328
+    f32 animTime; ///< 0x32C
+    u8 unk330[68]; ///< 0x330
+    f32 animLen; ///< 0x374
+    u8 unk378[68]; ///< 0x378
+    f32 animLen2; ///< 0x3BC
+    u8 unk3c0[20]; ///< 0x3C0
+    f32 blendX; ///< 0x3D4
+    f32 blendY; ///< 0x3D8
+    u8 unk3dc[40]; ///< 0x3DC
+    f32 posBlendX; ///< 0x404
+    f32 posBlendY; ///< 0x408
+    u8 unk40c[40]; ///< 0x40C
+    _C3AD596546F8B2B617B3DDAC6587CCD2 angle; ///< 0x434
+    u8 unk438[20]; ///< 0x438
+    _C3AD596546F8B2B617B3DDAC6587CCD2 angleBase; ///< 0x44C
+    u8 unk450[20]; ///< 0x450
+    f32 angleSpan; ///< 0x464
+    u8 unk468[44]; ///< 0x468
+    f32 progress; ///< 0x494
+    u8 unk498[20]; ///< 0x498
+    f32 progTime; ///< 0x4AC
+    u8 unk4b0[20]; ///< 0x4B0
+    s32 curIdx; ///< 0x4C4
+    s32 drawMode; ///< 0x4C8
+    u8 unk4cc[16]; ///< 0x4CC
+    u8 isDirty; ///< 0x4DC
+    u8 unk4dd[79]; ///< 0x4DD
+    f32 fadeAlpha; ///< 0x52C
+    u8 unk530[112]; ///< 0x530
+    u8 hasFocus; ///< 0x5A0
+    u8 isEnabled; ///< 0x5A1
+    u8 unk5a2[234]; ///< 0x5A2
+    f32 rotation; ///< 0x68C
+    u8 unk690[20]; ///< 0x690
+    f32 shadeR; ///< 0x6A4
+    f32 shadeG; ///< 0x6A8
+    f32 shadeB; ///< 0x6AC
+    u8 unk6b0[196]; ///< 0x6B0
+    f32 tintR; ///< 0x774
+    f32 tintG; ///< 0x778
+    f32 tintB; ///< 0x77C
+    u8 unk780[40]; ///< 0x780
+    s64 unk7a8; ///< 0x7A8
+    u8 unk7b0[148]; ///< 0x7B0
+    f32 frameScaleX; ///< 0x844
+    f32 frameAlpha; ///< 0x848
+    f32 frameScaleY; ///< 0x84C
+    u8 unk850[200]; ///< 0x850
+    f32 hudAlpha; ///< 0x918
+    u8 unk91c[200]; ///< 0x91C
+    f32 pieceScaleX; ///< 0x9E4
+    f32 pieceAlpha; ///< 0x9E8
+    f32 pieceScaleY; ///< 0x9EC
+    u8 unk9f0[196]; ///< 0x9F0
+    f32 iconScaleX; ///< 0xAB4
+    f32 iconAlpha; ///< 0xAB8
+    f32 iconScaleY; ///< 0xABC
+    u8 unkac0[196]; ///< 0xAC0
+    f32 textScaleX; ///< 0xB84
+    f32 textAlpha; ///< 0xB88
+    f32 textScaleY; ///< 0xB8C
+    u8 unkb90[196]; ///< 0xB90
+    f32 borderScaleX; ///< 0xC54
+    f32 borderAlpha; ///< 0xC58
+    f32 borderScaleY; ///< 0xC5C
+    u8 unkc60[196]; ///< 0xC60
+    f32 cursorScaleX; ///< 0xD24
+    f32 cursorAlpha; ///< 0xD28
+    f32 cursorScaleY; ///< 0xD2C
+    u8 unkd30[196]; ///< 0xD30
+    f32 arrowScaleX; ///< 0xDF4
+    f32 arrowAlpha; ///< 0xDF8
+    f32 arrowScaleY; ///< 0xDFC
+    u8 unke00[232]; ///< 0xE00
+    f32 labelX; ///< 0xEE8
+    u8 unkeec[140]; ///< 0xEEC
+    f32 labelOffsetX; ///< 0xF78
+    u8 unkf7c[140]; ///< 0xF7C
+    f32 zoomIn; ///< 0x1008
+    u8 unk100c[140]; ///< 0x100C
+    f32 zoomOut; ///< 0x1098
+    u8 unk109c[140]; ///< 0x109C
+    f32 zoomMove; ///< 0x1128
+    u8 unk112c[4]; ///< 0x112C
+} fldPanelToolWinDrawParam;
+SIZE_ASSERT(fldPanelToolWinDrawParam, 4400);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk0, 0);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, flags, 4);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk5, 5);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pSprite, 48);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pRectColor, 56);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk40, 64);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pItemList, 80);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk58, 88);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isActive, 100);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk65, 101);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, posX, 104);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, posY, 108);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, alpha, 112);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, alphaMul, 116);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk78, 120);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, state, 132);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, offsetX, 136);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, offsetY, 140);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadX0, 144);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadY0, 148);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadX1, 152);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, quadY1, 156);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unka0, 160);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, toggle, 176);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isOff, 177);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, prevToggle, 178);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkb3, 179);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, scrollPos, 180);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkb8, 184);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, subMode, 192);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, itemNum, 196);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, rowNum, 200);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkcc, 204);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, curPage, 208);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkd2, 210);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorRow, 212);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorCol, 216);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkdc, 220);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, frames, 748);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk2f0, 752);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, prevX, 760);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, prevY, 764);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isOpen, 768);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isLocked, 769);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk302, 770);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, fadeInTimer, 780);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, fadeOutTimer, 784);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, scaleX, 788);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk318, 792);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, scaleY, 796);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk320, 800);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, scale, 804);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, timer, 808);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, animTime, 812);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk330, 816);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, animLen, 884);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk378, 888);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, animLen2, 956);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk3c0, 960);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, blendX, 980);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, blendY, 984);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk3dc, 988);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, posBlendX, 1028);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, posBlendY, 1032);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk40c, 1036);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, angle, 1076);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk438, 1080);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, angleBase, 1100);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk450, 1104);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, angleSpan, 1124);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk468, 1128);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, progress, 1172);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk498, 1176);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, progTime, 1196);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk4b0, 1200);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, curIdx, 1220);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, drawMode, 1224);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk4cc, 1228);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isDirty, 1244);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk4dd, 1245);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, fadeAlpha, 1324);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk530, 1328);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, hasFocus, 1440);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, isEnabled, 1441);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk5a2, 1442);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, rotation, 1676);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk690, 1680);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, shadeR, 1700);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, shadeG, 1704);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, shadeB, 1708);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk6b0, 1712);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, tintR, 1908);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, tintG, 1912);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, tintB, 1916);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk780, 1920);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk7a8, 1960);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk7b0, 1968);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, frameScaleX, 2116);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, frameAlpha, 2120);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, frameScaleY, 2124);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk850, 2128);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, hudAlpha, 2328);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk91c, 2332);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pieceScaleX, 2532);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pieceAlpha, 2536);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, pieceScaleY, 2540);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk9f0, 2544);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, iconScaleX, 2740);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, iconAlpha, 2744);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, iconScaleY, 2748);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkac0, 2752);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, textScaleX, 2948);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, textAlpha, 2952);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, textScaleY, 2956);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkb90, 2960);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, borderScaleX, 3156);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, borderAlpha, 3160);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, borderScaleY, 3164);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkc60, 3168);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorScaleX, 3364);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorAlpha, 3368);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, cursorScaleY, 3372);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkd30, 3376);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, arrowScaleX, 3572);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, arrowAlpha, 3576);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, arrowScaleY, 3580);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unke00, 3584);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, labelX, 3816);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkeec, 3820);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, labelOffsetX, 3960);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unkf7c, 3964);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomIn, 4104);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk100c, 4108);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomOut, 4248);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk109c, 4252);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, zoomMove, 4392);
+OFFSET_ASSERT(fldPanelToolWinDrawParam, unk112c, 4396);
 
-struct fldPanelToolWinHeader_tag
+/// Size 0x50.
+typedef struct fldPanelToolWinHeader_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    u8 unk10[56];
-    s64 pRefCounted;
-};
-SIZE_ASSERT(fldPanelToolWinHeader_tag, 80);
-OFFSET_ASSERT(fldPanelToolWinHeader_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelToolWinHeader_tag, pInputSource, 8);
-OFFSET_ASSERT(fldPanelToolWinHeader_tag, unk10, 16);
-OFFSET_ASSERT(fldPanelToolWinHeader_tag, pRefCounted, 72);
+    s64 pVtbl; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    u8 unk10[56]; ///< 0x10
+    s64 pRefCounted; ///< 0x48
+} fldPanelToolWinHeader;
+SIZE_ASSERT(fldPanelToolWinHeader, 80);
+OFFSET_ASSERT(fldPanelToolWinHeader, pVtbl, 0);
+OFFSET_ASSERT(fldPanelToolWinHeader, pInputSource, 8);
+OFFSET_ASSERT(fldPanelToolWinHeader, unk10, 16);
+OFFSET_ASSERT(fldPanelToolWinHeader, pRefCounted, 72);
 
-struct fldPanelToolWinMain_tag
+/// Size 0x1B50.
+typedef struct fldPanelToolWinMain_tag
 {
-    u8 unk0[4];
-    s32 flags;
-    u8 unk8[56];
-    s64 pWork;
-    s32 lastIdx;
-    u8 unk4c[4];
-    s64 pItemList;
-    s64 pOwner;
-    s32 focusIdx;
-    u8 unk64[1];
-    u8 isActive;
-    u8 unk66[30];
-    s32 state;
-    u8 unk88[40];
-    u8 toggle;
-    u8 isOff;
-    u8 prevToggle;
-    u8 unkb3[1];
-    s32 flag;
-    s32 prevFlag;
-    u8 unkbc[4];
-    s32 subMode;
-    s32 itemNum;
-    u8 unkc8[8];
-    s16 curPage;
-    u8 unkd2[2];
-    s32 cursorRow;
-    s32 cursorCol;
-    u8 isReady;
-    u8 unkdd[551];
-    s32 selectedIdx;
-    s32 prevSelectedIdx;
-    s32 actionState;
-    u8 unk310[4];
-    u8 pad_314[4];
-    s64 ratioX;
-    s64 ratioY;
-    s64 unk324;
-    u8 unk32c[6172];
-    s32 unk1b48;
-};
-SIZE_ASSERT(fldPanelToolWinMain_tag, 6992);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, flags, 4);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, pWork, 64);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, lastIdx, 72);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk4c, 76);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, pItemList, 80);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, pOwner, 88);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, focusIdx, 96);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk64, 100);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, isActive, 101);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk66, 102);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, state, 132);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk88, 136);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, toggle, 176);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, isOff, 177);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, prevToggle, 178);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unkb3, 179);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, flag, 180);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, prevFlag, 184);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unkbc, 188);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, subMode, 192);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, itemNum, 196);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unkc8, 200);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, curPage, 208);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unkd2, 210);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, cursorRow, 212);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, cursorCol, 216);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, isReady, 220);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unkdd, 221);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, selectedIdx, 772);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, prevSelectedIdx, 776);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, actionState, 780);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk310, 784);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, ratioX, 792);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, ratioY, 800);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk324, 808);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk32c, 816);
-OFFSET_ASSERT(fldPanelToolWinMain_tag, unk1b48, 6988);
-
-struct fldPanelWire_fields
-{
-    fldPanelWireVtbl_tag *m_pVtbl;
-    s64 m_unk10;
-    s64 m_unk18;
-    u8 m_unk20[8];
-    fldPanelWireFieldList_tag *m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    s64 m_unk48;
-    s64 m_unk50;
-    s64 m_unk58;
-};
-SIZE_ASSERT(fldPanelWire_fields, 88);
-OFFSET_ASSERT(fldPanelWire_fields, m_pVtbl, 0);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk10, 8);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk18, 16);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk20, 24);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk28, 32);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk30, 40);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk38, 48);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk40, 56);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk48, 64);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk50, 72);
-OFFSET_ASSERT(fldPanelWire_fields, m_unk58, 80);
+    u8 unk0[4]; ///< 0x0
+    s32 flags; ///< 0x4
+    u8 unk8[56]; ///< 0x8
+    s64 pWork; ///< 0x40
+    s32 lastIdx; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s64 pItemList; ///< 0x50
+    s64 pOwner; ///< 0x58
+    s32 focusIdx; ///< 0x60
+    u8 unk64[1]; ///< 0x64
+    u8 isActive; ///< 0x65
+    u8 unk66[30]; ///< 0x66
+    s32 state; ///< 0x84
+    u8 unk88[40]; ///< 0x88
+    u8 toggle; ///< 0xB0
+    u8 isOff; ///< 0xB1
+    u8 prevToggle; ///< 0xB2
+    u8 unkb3[1]; ///< 0xB3
+    s32 flag; ///< 0xB4
+    s32 prevFlag; ///< 0xB8
+    u8 unkbc[4]; ///< 0xBC
+    s32 subMode; ///< 0xC0
+    s32 itemNum; ///< 0xC4
+    u8 unkc8[8]; ///< 0xC8
+    s16 curPage; ///< 0xD0
+    u8 unkd2[2]; ///< 0xD2
+    s32 cursorRow; ///< 0xD4
+    s32 cursorCol; ///< 0xD8
+    u8 isReady; ///< 0xDC
+    u8 unkdd[551]; ///< 0xDD
+    s32 selectedIdx; ///< 0x304
+    s32 prevSelectedIdx; ///< 0x308
+    s32 actionState; ///< 0x30C
+    u8 unk310[4]; ///< 0x310
+    u8 pad_314[4]; ///< 0x314
+    s64 ratioX; ///< 0x318
+    s64 ratioY; ///< 0x320
+    s64 unk324; ///< 0x328
+    u8 unk32c[6168]; ///< 0x330
+    u32 msgSetId; ///< 0x1B48
+    s32 unk1b48; ///< 0x1B4C
+} fldPanelToolWinMain;
+SIZE_ASSERT(fldPanelToolWinMain, 6992);
+OFFSET_ASSERT(fldPanelToolWinMain, unk0, 0);
+OFFSET_ASSERT(fldPanelToolWinMain, flags, 4);
+OFFSET_ASSERT(fldPanelToolWinMain, unk8, 8);
+OFFSET_ASSERT(fldPanelToolWinMain, pWork, 64);
+OFFSET_ASSERT(fldPanelToolWinMain, lastIdx, 72);
+OFFSET_ASSERT(fldPanelToolWinMain, unk4c, 76);
+OFFSET_ASSERT(fldPanelToolWinMain, pItemList, 80);
+OFFSET_ASSERT(fldPanelToolWinMain, pOwner, 88);
+OFFSET_ASSERT(fldPanelToolWinMain, focusIdx, 96);
+OFFSET_ASSERT(fldPanelToolWinMain, unk64, 100);
+OFFSET_ASSERT(fldPanelToolWinMain, isActive, 101);
+OFFSET_ASSERT(fldPanelToolWinMain, unk66, 102);
+OFFSET_ASSERT(fldPanelToolWinMain, state, 132);
+OFFSET_ASSERT(fldPanelToolWinMain, unk88, 136);
+OFFSET_ASSERT(fldPanelToolWinMain, toggle, 176);
+OFFSET_ASSERT(fldPanelToolWinMain, isOff, 177);
+OFFSET_ASSERT(fldPanelToolWinMain, prevToggle, 178);
+OFFSET_ASSERT(fldPanelToolWinMain, unkb3, 179);
+OFFSET_ASSERT(fldPanelToolWinMain, flag, 180);
+OFFSET_ASSERT(fldPanelToolWinMain, prevFlag, 184);
+OFFSET_ASSERT(fldPanelToolWinMain, unkbc, 188);
+OFFSET_ASSERT(fldPanelToolWinMain, subMode, 192);
+OFFSET_ASSERT(fldPanelToolWinMain, itemNum, 196);
+OFFSET_ASSERT(fldPanelToolWinMain, unkc8, 200);
+OFFSET_ASSERT(fldPanelToolWinMain, curPage, 208);
+OFFSET_ASSERT(fldPanelToolWinMain, unkd2, 210);
+OFFSET_ASSERT(fldPanelToolWinMain, cursorRow, 212);
+OFFSET_ASSERT(fldPanelToolWinMain, cursorCol, 216);
+OFFSET_ASSERT(fldPanelToolWinMain, isReady, 220);
+OFFSET_ASSERT(fldPanelToolWinMain, unkdd, 221);
+OFFSET_ASSERT(fldPanelToolWinMain, selectedIdx, 772);
+OFFSET_ASSERT(fldPanelToolWinMain, prevSelectedIdx, 776);
+OFFSET_ASSERT(fldPanelToolWinMain, actionState, 780);
+OFFSET_ASSERT(fldPanelToolWinMain, unk310, 784);
+OFFSET_ASSERT(fldPanelToolWinMain, ratioX, 792);
+OFFSET_ASSERT(fldPanelToolWinMain, ratioY, 800);
+OFFSET_ASSERT(fldPanelToolWinMain, unk324, 808);
+OFFSET_ASSERT(fldPanelToolWinMain, unk32c, 816);
+OFFSET_ASSERT(fldPanelToolWinMain, msgSetId, 6984);
+OFFSET_ASSERT(fldPanelToolWinMain, unk1b48, 6988);
 
 #ifdef __cplusplus
-struct fldPanelWire
+/// Size 0x60.
+class fldPanelWire
 {
-    fldPanelWire_fields fields;
-    virtual ~fldPanelWire();
+public:
+    fldPanelWireVtbl *m_pVtbl; ///< 0x8
+    s64 m_unk10; ///< 0x10
+    s64 m_unk18; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    fldPanelWireFieldList *m_unk28; ///< 0x28
+    s64 m_unk30; ///< 0x30
+    s64 m_unk38; ///< 0x38
+    s64 m_unk40; ///< 0x40
+    s64 m_unk48; ///< 0x48
+    s64 m_unk50; ///< 0x50
+    s64 m_unk58; ///< 0x58
+
+    virtual u32 *dtor();
+    virtual u32 *PanelWireDelete();
+    virtual s64 PanelWireDataGet();
+    ~fldPanelWire();
 };
-#else
-struct fldPanelWire
-{
-    fldPanelWire_vtbl *__vftable;
-    fldPanelWire_fields fields;
-};
-#endif
 SIZE_ASSERT(fldPanelWire, 96);
-OFFSET_ASSERT(fldPanelWire, fields, 8);
+OFFSET_ASSERT(fldPanelWire, m_pVtbl, 8);
+OFFSET_ASSERT(fldPanelWire, m_unk10, 16);
+OFFSET_ASSERT(fldPanelWire, m_unk18, 24);
+OFFSET_ASSERT(fldPanelWire, m_unk20, 32);
+OFFSET_ASSERT(fldPanelWire, m_unk28, 40);
+OFFSET_ASSERT(fldPanelWire, m_unk30, 48);
+OFFSET_ASSERT(fldPanelWire, m_unk38, 56);
+OFFSET_ASSERT(fldPanelWire, m_unk40, 64);
+OFFSET_ASSERT(fldPanelWire, m_unk48, 72);
+OFFSET_ASSERT(fldPanelWire, m_unk50, 80);
+OFFSET_ASSERT(fldPanelWire, m_unk58, 88);
+#endif
 
-struct fldPanelWireDrawWork_tag
+/// Size 0x10.
+typedef struct fldPanelWireDrawWork_tag
 {
-    u8 unk0[4];
-    f32 deltaTime;
-    u8 unk8[4];
-    f32 fadeAmount;
-};
-SIZE_ASSERT(fldPanelWireDrawWork_tag, 16);
-OFFSET_ASSERT(fldPanelWireDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelWireDrawWork_tag, deltaTime, 4);
-OFFSET_ASSERT(fldPanelWireDrawWork_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelWireDrawWork_tag, fadeAmount, 12);
+    u8 unk0[4]; ///< 0x0
+    f32 deltaTime; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 fadeAmount; ///< 0xC
+} fldPanelWireDrawWork;
+SIZE_ASSERT(fldPanelWireDrawWork, 16);
+OFFSET_ASSERT(fldPanelWireDrawWork, unk0, 0);
+OFFSET_ASSERT(fldPanelWireDrawWork, deltaTime, 4);
+OFFSET_ASSERT(fldPanelWireDrawWork, unk8, 8);
+OFFSET_ASSERT(fldPanelWireDrawWork, fadeAmount, 12);
 
-struct fldPanelWireFieldList_tag
+/// Size 0x8.
+typedef struct fldPanelWireFieldList_tag
 {
-    fldPanelWireField_tag *unk0;
-};
-SIZE_ASSERT(fldPanelWireFieldList_tag, 8);
-OFFSET_ASSERT(fldPanelWireFieldList_tag, unk0, 0);
+    fldPanelWireField *unk0; ///< 0x0
+} fldPanelWireFieldList;
+SIZE_ASSERT(fldPanelWireFieldList, 8);
+OFFSET_ASSERT(fldPanelWireFieldList, unk0, 0);
 
-struct fldPanelWireField_tag
+/// Size 0x20.
+typedef struct fldPanelWireField_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldPanelWireField_tag, 32);
-OFFSET_ASSERT(fldPanelWireField_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelWireField_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldPanelWireField;
+SIZE_ASSERT(fldPanelWireField, 32);
+OFFSET_ASSERT(fldPanelWireField, unk0, 0);
+OFFSET_ASSERT(fldPanelWireField, unk18, 24);
 
-struct fldPanelWireFields_tag
+/// Size 0x60.
+typedef struct fldPanelWireFields_tag
 {
-    s64 pToolWinEntry;
-    fldPanelWireVtbl_tag *unk8;
-    s64 pListNode;
-    s64 pCurNode;
-    u8 unk20[8];
-    fldPanelWireFieldList_tag *pFieldList;
-    s64 pWireItem;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
-    s64 pRefD;
-    s64 pRefE;
-};
-SIZE_ASSERT(fldPanelWireFields_tag, 96);
-OFFSET_ASSERT(fldPanelWireFields_tag, pToolWinEntry, 0);
-OFFSET_ASSERT(fldPanelWireFields_tag, unk8, 8);
-OFFSET_ASSERT(fldPanelWireFields_tag, pListNode, 16);
-OFFSET_ASSERT(fldPanelWireFields_tag, pCurNode, 24);
-OFFSET_ASSERT(fldPanelWireFields_tag, unk20, 32);
-OFFSET_ASSERT(fldPanelWireFields_tag, pFieldList, 40);
-OFFSET_ASSERT(fldPanelWireFields_tag, pWireItem, 48);
-OFFSET_ASSERT(fldPanelWireFields_tag, pRefA, 56);
-OFFSET_ASSERT(fldPanelWireFields_tag, pRefB, 64);
-OFFSET_ASSERT(fldPanelWireFields_tag, pRefC, 72);
-OFFSET_ASSERT(fldPanelWireFields_tag, pRefD, 80);
-OFFSET_ASSERT(fldPanelWireFields_tag, pRefE, 88);
+    s64 pToolWinEntry; ///< 0x0
+    fldPanelWireVtbl *unk8; ///< 0x8
+    s64 pListNode; ///< 0x10
+    s64 pCurNode; ///< 0x18
+    s32 flags; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    fldPanelWireFieldList *pFieldList; ///< 0x28
+    s64 pWireItem; ///< 0x30
+    s64 pRefA; ///< 0x38
+    s64 pRefB; ///< 0x40
+    s64 pRefC; ///< 0x48
+    s64 pRefD; ///< 0x50
+    s64 pRefE; ///< 0x58
+} fldPanelWireFields;
+SIZE_ASSERT(fldPanelWireFields, 96);
+OFFSET_ASSERT(fldPanelWireFields, pToolWinEntry, 0);
+OFFSET_ASSERT(fldPanelWireFields, unk8, 8);
+OFFSET_ASSERT(fldPanelWireFields, pListNode, 16);
+OFFSET_ASSERT(fldPanelWireFields, pCurNode, 24);
+OFFSET_ASSERT(fldPanelWireFields, flags, 32);
+OFFSET_ASSERT(fldPanelWireFields, unk24, 36);
+OFFSET_ASSERT(fldPanelWireFields, pFieldList, 40);
+OFFSET_ASSERT(fldPanelWireFields, pWireItem, 48);
+OFFSET_ASSERT(fldPanelWireFields, pRefA, 56);
+OFFSET_ASSERT(fldPanelWireFields, pRefB, 64);
+OFFSET_ASSERT(fldPanelWireFields, pRefC, 72);
+OFFSET_ASSERT(fldPanelWireFields, pRefD, 80);
+OFFSET_ASSERT(fldPanelWireFields, pRefE, 88);
 
-struct fldPanelWireSlot_tag
+/// Size 0x20.
+typedef struct fldPanelWireSlot_tag
 {
-    u8 unk0[24];
-    s64 handle;
-};
-SIZE_ASSERT(fldPanelWireSlot_tag, 32);
-OFFSET_ASSERT(fldPanelWireSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelWireSlot_tag, handle, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 handle; ///< 0x18
+} fldPanelWireSlot;
+SIZE_ASSERT(fldPanelWireSlot, 32);
+OFFSET_ASSERT(fldPanelWireSlot, unk0, 0);
+OFFSET_ASSERT(fldPanelWireSlot, handle, 24);
 
-struct fldPanelWireView_tag
+/// Size 0x1130.
+typedef struct fldPanelWireView_tag
 {
-    s32 mode;
-    u8 unk4;
-    u8 unk5[43];
-    void *pSprWork;
-    s64 unk38;
-    u8 unk40[16];
-    s64 unk50;
-    u8 unk58[12];
-    u8 unk64;
-    u8 unk65[3];
-    f32 posX;
-    f32 posY;
-    f32 alpha;
-    f32 unk74;
-    f32 posZ;
-    u8 unk7c[8];
-    s32 enabled;
-    f32 unk88;
-    f32 unk8c;
-    f32 unk90;
-    f32 unk94;
-    f32 unk98;
-    f32 unk9c;
-    f32 unka0;
-    f32 unka4;
-    f32 unka8;
-    f32 unkac;
-    u8 hidden;
-    u8 unkb1;
-    u8 unkb2;
-    u8 unkb3[1];
-    s32 unkb4;
-    u8 unkb8[8];
-    s32 unkc0;
-    s32 unkc4;
-    s32 unkc8;
-    u8 unkcc[4];
-    s16 phase;
-    u8 unkd2[2];
-    s32 unkd4;
-    s32 unkd8;
-    u8 unkdc[528];
-    f32 timer;
-    u8 unk2f0[8];
-    s32 unk2f8;
-    s32 unk2fc;
-    u8 unk300;
-    u8 unk301;
-    u8 unk302[2];
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk30c;
-    f32 unk310;
-    f32 unk314;
-    u8 unk318[4];
-    f32 unk31c;
-    u8 unk320[4];
-    f32 unk324;
-    f32 unk328;
-    f32 unk32c;
-    u8 unk330[68];
-    f32 unk374;
-    u8 unk378[68];
-    f32 unk3bc;
-    u8 unk3c0[68];
-    f32 unk404;
-    f32 unk408;
-    u8 unk40c[40];
-    f32 unk434;
-    u8 unk438[20];
-    f32 unk44c;
-    u8 unk450[20];
-    f32 unk464;
-    u8 unk468[44];
-    f32 unk494;
-    u8 unk498[20];
-    f32 unk4ac;
-    u8 unk4b0[20];
-    s32 unk4c4;
-    s32 unk4c8;
-    u8 unk4cc[16];
-    u8 unk4dc;
-    u8 unk4dd[79];
-    f32 fadeScale;
-    u8 unk530[112];
-    u8 unk5a0;
-    u8 unk5a1;
-    u8 unk5a2[134];
-    f32 baseX;
-    f32 baseY;
-    f32 angle;
-    s32 syncIndex;
-    u8 unk638[84];
-    f32 unk68c;
-    u8 unk690[20];
-    f32 unk6a4;
-    f32 unk6a8;
-    f32 unk6ac;
-    u8 unk6b0[196];
-    f32 unk774;
-    f32 unk778;
-    f32 unk77c;
-    u8 unk780[196];
-    f32 unk844;
-    f32 unk848;
-    f32 unk84c;
-    u8 unk850[200];
-    f32 unk918;
-    u8 unk91c[200];
-    f32 unk9e4;
-    f32 unk9e8;
-    f32 unk9ec;
-    u8 unk9f0[196];
-    f32 unkab4;
-    f32 unkab8;
-    f32 unkabc;
-    u8 unkac0[196];
-    f32 unkb84;
-    f32 unkb88;
-    f32 unkb8c;
-    u8 unkb90[196];
-    f32 unkc54;
-    f32 unkc58;
-    f32 unkc5c;
-    u8 unkc60[196];
-    f32 unkd24;
-    f32 unkd28;
-    f32 unkd2c;
-    u8 unkd30[196];
-    f32 unkdf4;
-    f32 unkdf8;
-    f32 unkdfc;
-    u8 unke00[232];
-    f32 unkee8;
-    u8 unkeec[140];
-    f32 unkf78;
-    u8 unkf7c[140];
-    f32 unk1008;
-    u8 unk100c[140];
-    f32 unk1098;
-    u8 unk109c[140];
-    f32 unk1128;
-    u8 pad_112c[4];
-};
-SIZE_ASSERT(fldPanelWireView_tag, 4400);
-OFFSET_ASSERT(fldPanelWireView_tag, mode, 0);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4, 4);
-OFFSET_ASSERT(fldPanelWireView_tag, unk5, 5);
-OFFSET_ASSERT(fldPanelWireView_tag, pSprWork, 48);
-OFFSET_ASSERT(fldPanelWireView_tag, unk38, 56);
-OFFSET_ASSERT(fldPanelWireView_tag, unk40, 64);
-OFFSET_ASSERT(fldPanelWireView_tag, unk50, 80);
-OFFSET_ASSERT(fldPanelWireView_tag, unk58, 88);
-OFFSET_ASSERT(fldPanelWireView_tag, unk64, 100);
-OFFSET_ASSERT(fldPanelWireView_tag, unk65, 101);
-OFFSET_ASSERT(fldPanelWireView_tag, posX, 104);
-OFFSET_ASSERT(fldPanelWireView_tag, posY, 108);
-OFFSET_ASSERT(fldPanelWireView_tag, alpha, 112);
-OFFSET_ASSERT(fldPanelWireView_tag, unk74, 116);
-OFFSET_ASSERT(fldPanelWireView_tag, posZ, 120);
-OFFSET_ASSERT(fldPanelWireView_tag, unk7c, 124);
-OFFSET_ASSERT(fldPanelWireView_tag, enabled, 132);
-OFFSET_ASSERT(fldPanelWireView_tag, unk88, 136);
-OFFSET_ASSERT(fldPanelWireView_tag, unk8c, 140);
-OFFSET_ASSERT(fldPanelWireView_tag, unk90, 144);
-OFFSET_ASSERT(fldPanelWireView_tag, unk94, 148);
-OFFSET_ASSERT(fldPanelWireView_tag, unk98, 152);
-OFFSET_ASSERT(fldPanelWireView_tag, unk9c, 156);
-OFFSET_ASSERT(fldPanelWireView_tag, unka0, 160);
-OFFSET_ASSERT(fldPanelWireView_tag, unka4, 164);
-OFFSET_ASSERT(fldPanelWireView_tag, unka8, 168);
-OFFSET_ASSERT(fldPanelWireView_tag, unkac, 172);
-OFFSET_ASSERT(fldPanelWireView_tag, hidden, 176);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb1, 177);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb2, 178);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb3, 179);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb4, 180);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb8, 184);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc0, 192);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc4, 196);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc8, 200);
-OFFSET_ASSERT(fldPanelWireView_tag, unkcc, 204);
-OFFSET_ASSERT(fldPanelWireView_tag, phase, 208);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd2, 210);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd4, 212);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd8, 216);
-OFFSET_ASSERT(fldPanelWireView_tag, unkdc, 220);
-OFFSET_ASSERT(fldPanelWireView_tag, timer, 748);
-OFFSET_ASSERT(fldPanelWireView_tag, unk2f0, 752);
-OFFSET_ASSERT(fldPanelWireView_tag, unk2f8, 760);
-OFFSET_ASSERT(fldPanelWireView_tag, unk2fc, 764);
-OFFSET_ASSERT(fldPanelWireView_tag, unk300, 768);
-OFFSET_ASSERT(fldPanelWireView_tag, unk301, 769);
-OFFSET_ASSERT(fldPanelWireView_tag, unk302, 770);
-OFFSET_ASSERT(fldPanelWireView_tag, offsetX, 772);
-OFFSET_ASSERT(fldPanelWireView_tag, offsetY, 776);
-OFFSET_ASSERT(fldPanelWireView_tag, unk30c, 780);
-OFFSET_ASSERT(fldPanelWireView_tag, unk310, 784);
-OFFSET_ASSERT(fldPanelWireView_tag, unk314, 788);
-OFFSET_ASSERT(fldPanelWireView_tag, unk318, 792);
-OFFSET_ASSERT(fldPanelWireView_tag, unk31c, 796);
-OFFSET_ASSERT(fldPanelWireView_tag, unk320, 800);
-OFFSET_ASSERT(fldPanelWireView_tag, unk324, 804);
-OFFSET_ASSERT(fldPanelWireView_tag, unk328, 808);
-OFFSET_ASSERT(fldPanelWireView_tag, unk32c, 812);
-OFFSET_ASSERT(fldPanelWireView_tag, unk330, 816);
-OFFSET_ASSERT(fldPanelWireView_tag, unk374, 884);
-OFFSET_ASSERT(fldPanelWireView_tag, unk378, 888);
-OFFSET_ASSERT(fldPanelWireView_tag, unk3bc, 956);
-OFFSET_ASSERT(fldPanelWireView_tag, unk3c0, 960);
-OFFSET_ASSERT(fldPanelWireView_tag, unk404, 1028);
-OFFSET_ASSERT(fldPanelWireView_tag, unk408, 1032);
-OFFSET_ASSERT(fldPanelWireView_tag, unk40c, 1036);
-OFFSET_ASSERT(fldPanelWireView_tag, unk434, 1076);
-OFFSET_ASSERT(fldPanelWireView_tag, unk438, 1080);
-OFFSET_ASSERT(fldPanelWireView_tag, unk44c, 1100);
-OFFSET_ASSERT(fldPanelWireView_tag, unk450, 1104);
-OFFSET_ASSERT(fldPanelWireView_tag, unk464, 1124);
-OFFSET_ASSERT(fldPanelWireView_tag, unk468, 1128);
-OFFSET_ASSERT(fldPanelWireView_tag, unk494, 1172);
-OFFSET_ASSERT(fldPanelWireView_tag, unk498, 1176);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4ac, 1196);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4b0, 1200);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4c4, 1220);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4c8, 1224);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4cc, 1228);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4dc, 1244);
-OFFSET_ASSERT(fldPanelWireView_tag, unk4dd, 1245);
-OFFSET_ASSERT(fldPanelWireView_tag, fadeScale, 1324);
-OFFSET_ASSERT(fldPanelWireView_tag, unk530, 1328);
-OFFSET_ASSERT(fldPanelWireView_tag, unk5a0, 1440);
-OFFSET_ASSERT(fldPanelWireView_tag, unk5a1, 1441);
-OFFSET_ASSERT(fldPanelWireView_tag, unk5a2, 1442);
-OFFSET_ASSERT(fldPanelWireView_tag, baseX, 1576);
-OFFSET_ASSERT(fldPanelWireView_tag, baseY, 1580);
-OFFSET_ASSERT(fldPanelWireView_tag, angle, 1584);
-OFFSET_ASSERT(fldPanelWireView_tag, syncIndex, 1588);
-OFFSET_ASSERT(fldPanelWireView_tag, unk638, 1592);
-OFFSET_ASSERT(fldPanelWireView_tag, unk68c, 1676);
-OFFSET_ASSERT(fldPanelWireView_tag, unk690, 1680);
-OFFSET_ASSERT(fldPanelWireView_tag, unk6a4, 1700);
-OFFSET_ASSERT(fldPanelWireView_tag, unk6a8, 1704);
-OFFSET_ASSERT(fldPanelWireView_tag, unk6ac, 1708);
-OFFSET_ASSERT(fldPanelWireView_tag, unk6b0, 1712);
-OFFSET_ASSERT(fldPanelWireView_tag, unk774, 1908);
-OFFSET_ASSERT(fldPanelWireView_tag, unk778, 1912);
-OFFSET_ASSERT(fldPanelWireView_tag, unk77c, 1916);
-OFFSET_ASSERT(fldPanelWireView_tag, unk780, 1920);
-OFFSET_ASSERT(fldPanelWireView_tag, unk844, 2116);
-OFFSET_ASSERT(fldPanelWireView_tag, unk848, 2120);
-OFFSET_ASSERT(fldPanelWireView_tag, unk84c, 2124);
-OFFSET_ASSERT(fldPanelWireView_tag, unk850, 2128);
-OFFSET_ASSERT(fldPanelWireView_tag, unk918, 2328);
-OFFSET_ASSERT(fldPanelWireView_tag, unk91c, 2332);
-OFFSET_ASSERT(fldPanelWireView_tag, unk9e4, 2532);
-OFFSET_ASSERT(fldPanelWireView_tag, unk9e8, 2536);
-OFFSET_ASSERT(fldPanelWireView_tag, unk9ec, 2540);
-OFFSET_ASSERT(fldPanelWireView_tag, unk9f0, 2544);
-OFFSET_ASSERT(fldPanelWireView_tag, unkab4, 2740);
-OFFSET_ASSERT(fldPanelWireView_tag, unkab8, 2744);
-OFFSET_ASSERT(fldPanelWireView_tag, unkabc, 2748);
-OFFSET_ASSERT(fldPanelWireView_tag, unkac0, 2752);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb84, 2948);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb88, 2952);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb8c, 2956);
-OFFSET_ASSERT(fldPanelWireView_tag, unkb90, 2960);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc54, 3156);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc58, 3160);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc5c, 3164);
-OFFSET_ASSERT(fldPanelWireView_tag, unkc60, 3168);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd24, 3364);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd28, 3368);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd2c, 3372);
-OFFSET_ASSERT(fldPanelWireView_tag, unkd30, 3376);
-OFFSET_ASSERT(fldPanelWireView_tag, unkdf4, 3572);
-OFFSET_ASSERT(fldPanelWireView_tag, unkdf8, 3576);
-OFFSET_ASSERT(fldPanelWireView_tag, unkdfc, 3580);
-OFFSET_ASSERT(fldPanelWireView_tag, unke00, 3584);
-OFFSET_ASSERT(fldPanelWireView_tag, unkee8, 3816);
-OFFSET_ASSERT(fldPanelWireView_tag, unkeec, 3820);
-OFFSET_ASSERT(fldPanelWireView_tag, unkf78, 3960);
-OFFSET_ASSERT(fldPanelWireView_tag, unkf7c, 3964);
-OFFSET_ASSERT(fldPanelWireView_tag, unk1008, 4104);
-OFFSET_ASSERT(fldPanelWireView_tag, unk100c, 4108);
-OFFSET_ASSERT(fldPanelWireView_tag, unk1098, 4248);
-OFFSET_ASSERT(fldPanelWireView_tag, unk109c, 4252);
-OFFSET_ASSERT(fldPanelWireView_tag, unk1128, 4392);
+    s32 mode; ///< 0x0
+    u8 unk4; ///< 0x4
+    u8 unk5[43]; ///< 0x5
+    void *pSprWork; ///< 0x30
+    s64 unk38; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 unk50; ///< 0x50
+    u8 unk58[12]; ///< 0x58
+    u8 unk64; ///< 0x64
+    u8 unk65[3]; ///< 0x65
+    f32 posX; ///< 0x68
+    f32 posY; ///< 0x6C
+    f32 alpha; ///< 0x70
+    f32 unk74; ///< 0x74
+    f32 posZ; ///< 0x78
+    u8 unk7c[8]; ///< 0x7C
+    s32 enabled; ///< 0x84
+    f32 unk88; ///< 0x88
+    f32 unk8c; ///< 0x8C
+    f32 unk90; ///< 0x90
+    f32 unk94; ///< 0x94
+    f32 unk98; ///< 0x98
+    f32 unk9c; ///< 0x9C
+    f32 unka0; ///< 0xA0
+    f32 unka4; ///< 0xA4
+    f32 unka8; ///< 0xA8
+    f32 unkac; ///< 0xAC
+    u8 hidden; ///< 0xB0
+    u8 unkb1; ///< 0xB1
+    u8 unkb2; ///< 0xB2
+    u8 unkb3[1]; ///< 0xB3
+    s32 unkb4; ///< 0xB4
+    u8 unkb8[8]; ///< 0xB8
+    s32 unkc0; ///< 0xC0
+    s32 unkc4; ///< 0xC4
+    s32 unkc8; ///< 0xC8
+    u8 unkcc[4]; ///< 0xCC
+    s16 phase; ///< 0xD0
+    u8 unkd2[2]; ///< 0xD2
+    s32 unkd4; ///< 0xD4
+    s32 unkd8; ///< 0xD8
+    u8 unkdc[528]; ///< 0xDC
+    f32 timer; ///< 0x2EC
+    u8 unk2f0[8]; ///< 0x2F0
+    s32 unk2f8; ///< 0x2F8
+    s32 unk2fc; ///< 0x2FC
+    u8 unk300; ///< 0x300
+    u8 unk301; ///< 0x301
+    u8 unk302[2]; ///< 0x302
+    f32 offsetX; ///< 0x304
+    f32 offsetY; ///< 0x308
+    f32 unk30c; ///< 0x30C
+    f32 unk310; ///< 0x310
+    f32 unk314; ///< 0x314
+    u8 unk318[4]; ///< 0x318
+    f32 unk31c; ///< 0x31C
+    u8 unk320[4]; ///< 0x320
+    f32 unk324; ///< 0x324
+    f32 unk328; ///< 0x328
+    f32 unk32c; ///< 0x32C
+    u8 unk330[68]; ///< 0x330
+    f32 unk374; ///< 0x374
+    u8 unk378[68]; ///< 0x378
+    f32 unk3bc; ///< 0x3BC
+    u8 unk3c0[68]; ///< 0x3C0
+    f32 unk404; ///< 0x404
+    f32 unk408; ///< 0x408
+    u8 unk40c[40]; ///< 0x40C
+    f32 unk434; ///< 0x434
+    u8 unk438[20]; ///< 0x438
+    f32 unk44c; ///< 0x44C
+    u8 unk450[20]; ///< 0x450
+    f32 unk464; ///< 0x464
+    u8 unk468[44]; ///< 0x468
+    f32 unk494; ///< 0x494
+    u8 unk498[20]; ///< 0x498
+    f32 unk4ac; ///< 0x4AC
+    u8 unk4b0[20]; ///< 0x4B0
+    s32 unk4c4; ///< 0x4C4
+    s32 unk4c8; ///< 0x4C8
+    u8 unk4cc[16]; ///< 0x4CC
+    u8 unk4dc; ///< 0x4DC
+    u8 unk4dd[79]; ///< 0x4DD
+    f32 fadeScale; ///< 0x52C
+    u8 unk530[112]; ///< 0x530
+    u8 unk5a0; ///< 0x5A0
+    u8 unk5a1; ///< 0x5A1
+    u8 unk5a2[134]; ///< 0x5A2
+    f32 baseX; ///< 0x628
+    f32 baseY; ///< 0x62C
+    f32 angle; ///< 0x630
+    s32 syncIndex; ///< 0x634
+    u8 unk638[84]; ///< 0x638
+    f32 unk68c; ///< 0x68C
+    u8 unk690[20]; ///< 0x690
+    f32 unk6a4; ///< 0x6A4
+    f32 unk6a8; ///< 0x6A8
+    f32 unk6ac; ///< 0x6AC
+    u8 unk6b0[196]; ///< 0x6B0
+    f32 unk774; ///< 0x774
+    f32 unk778; ///< 0x778
+    f32 unk77c; ///< 0x77C
+    u8 unk780[196]; ///< 0x780
+    f32 unk844; ///< 0x844
+    f32 unk848; ///< 0x848
+    f32 unk84c; ///< 0x84C
+    u8 unk850[200]; ///< 0x850
+    f32 unk918; ///< 0x918
+    u8 unk91c[48]; ///< 0x91C
+    s8 isActive; ///< 0x94C
+    u8 unk94d[151]; ///< 0x94D
+    f32 unk9e4; ///< 0x9E4
+    f32 unk9e8; ///< 0x9E8
+    f32 unk9ec; ///< 0x9EC
+    u8 unk9f0[196]; ///< 0x9F0
+    f32 unkab4; ///< 0xAB4
+    f32 unkab8; ///< 0xAB8
+    f32 unkabc; ///< 0xABC
+    u8 unkac0[196]; ///< 0xAC0
+    f32 unkb84; ///< 0xB84
+    f32 unkb88; ///< 0xB88
+    f32 unkb8c; ///< 0xB8C
+    u8 unkb90[196]; ///< 0xB90
+    f32 unkc54; ///< 0xC54
+    f32 unkc58; ///< 0xC58
+    f32 unkc5c; ///< 0xC5C
+    u8 unkc60[196]; ///< 0xC60
+    f32 unkd24; ///< 0xD24
+    f32 unkd28; ///< 0xD28
+    f32 unkd2c; ///< 0xD2C
+    u8 unkd30[196]; ///< 0xD30
+    f32 unkdf4; ///< 0xDF4
+    f32 unkdf8; ///< 0xDF8
+    f32 unkdfc; ///< 0xDFC
+    u8 unke00[232]; ///< 0xE00
+    f32 unkee8; ///< 0xEE8
+    u8 unkeec[140]; ///< 0xEEC
+    f32 unkf78; ///< 0xF78
+    u8 unkf7c[140]; ///< 0xF7C
+    f32 unk1008; ///< 0x1008
+    u8 unk100c[140]; ///< 0x100C
+    f32 unk1098; ///< 0x1098
+    u8 unk109c[140]; ///< 0x109C
+    f32 unk1128; ///< 0x1128
+    u8 pad_112c[4]; ///< 0x112C
+} fldPanelWireView;
+SIZE_ASSERT(fldPanelWireView, 4400);
+OFFSET_ASSERT(fldPanelWireView, mode, 0);
+OFFSET_ASSERT(fldPanelWireView, unk4, 4);
+OFFSET_ASSERT(fldPanelWireView, unk5, 5);
+OFFSET_ASSERT(fldPanelWireView, pSprWork, 48);
+OFFSET_ASSERT(fldPanelWireView, unk38, 56);
+OFFSET_ASSERT(fldPanelWireView, unk40, 64);
+OFFSET_ASSERT(fldPanelWireView, unk50, 80);
+OFFSET_ASSERT(fldPanelWireView, unk58, 88);
+OFFSET_ASSERT(fldPanelWireView, unk64, 100);
+OFFSET_ASSERT(fldPanelWireView, unk65, 101);
+OFFSET_ASSERT(fldPanelWireView, posX, 104);
+OFFSET_ASSERT(fldPanelWireView, posY, 108);
+OFFSET_ASSERT(fldPanelWireView, alpha, 112);
+OFFSET_ASSERT(fldPanelWireView, unk74, 116);
+OFFSET_ASSERT(fldPanelWireView, posZ, 120);
+OFFSET_ASSERT(fldPanelWireView, unk7c, 124);
+OFFSET_ASSERT(fldPanelWireView, enabled, 132);
+OFFSET_ASSERT(fldPanelWireView, unk88, 136);
+OFFSET_ASSERT(fldPanelWireView, unk8c, 140);
+OFFSET_ASSERT(fldPanelWireView, unk90, 144);
+OFFSET_ASSERT(fldPanelWireView, unk94, 148);
+OFFSET_ASSERT(fldPanelWireView, unk98, 152);
+OFFSET_ASSERT(fldPanelWireView, unk9c, 156);
+OFFSET_ASSERT(fldPanelWireView, unka0, 160);
+OFFSET_ASSERT(fldPanelWireView, unka4, 164);
+OFFSET_ASSERT(fldPanelWireView, unka8, 168);
+OFFSET_ASSERT(fldPanelWireView, unkac, 172);
+OFFSET_ASSERT(fldPanelWireView, hidden, 176);
+OFFSET_ASSERT(fldPanelWireView, unkb1, 177);
+OFFSET_ASSERT(fldPanelWireView, unkb2, 178);
+OFFSET_ASSERT(fldPanelWireView, unkb3, 179);
+OFFSET_ASSERT(fldPanelWireView, unkb4, 180);
+OFFSET_ASSERT(fldPanelWireView, unkb8, 184);
+OFFSET_ASSERT(fldPanelWireView, unkc0, 192);
+OFFSET_ASSERT(fldPanelWireView, unkc4, 196);
+OFFSET_ASSERT(fldPanelWireView, unkc8, 200);
+OFFSET_ASSERT(fldPanelWireView, unkcc, 204);
+OFFSET_ASSERT(fldPanelWireView, phase, 208);
+OFFSET_ASSERT(fldPanelWireView, unkd2, 210);
+OFFSET_ASSERT(fldPanelWireView, unkd4, 212);
+OFFSET_ASSERT(fldPanelWireView, unkd8, 216);
+OFFSET_ASSERT(fldPanelWireView, unkdc, 220);
+OFFSET_ASSERT(fldPanelWireView, timer, 748);
+OFFSET_ASSERT(fldPanelWireView, unk2f0, 752);
+OFFSET_ASSERT(fldPanelWireView, unk2f8, 760);
+OFFSET_ASSERT(fldPanelWireView, unk2fc, 764);
+OFFSET_ASSERT(fldPanelWireView, unk300, 768);
+OFFSET_ASSERT(fldPanelWireView, unk301, 769);
+OFFSET_ASSERT(fldPanelWireView, unk302, 770);
+OFFSET_ASSERT(fldPanelWireView, offsetX, 772);
+OFFSET_ASSERT(fldPanelWireView, offsetY, 776);
+OFFSET_ASSERT(fldPanelWireView, unk30c, 780);
+OFFSET_ASSERT(fldPanelWireView, unk310, 784);
+OFFSET_ASSERT(fldPanelWireView, unk314, 788);
+OFFSET_ASSERT(fldPanelWireView, unk318, 792);
+OFFSET_ASSERT(fldPanelWireView, unk31c, 796);
+OFFSET_ASSERT(fldPanelWireView, unk320, 800);
+OFFSET_ASSERT(fldPanelWireView, unk324, 804);
+OFFSET_ASSERT(fldPanelWireView, unk328, 808);
+OFFSET_ASSERT(fldPanelWireView, unk32c, 812);
+OFFSET_ASSERT(fldPanelWireView, unk330, 816);
+OFFSET_ASSERT(fldPanelWireView, unk374, 884);
+OFFSET_ASSERT(fldPanelWireView, unk378, 888);
+OFFSET_ASSERT(fldPanelWireView, unk3bc, 956);
+OFFSET_ASSERT(fldPanelWireView, unk3c0, 960);
+OFFSET_ASSERT(fldPanelWireView, unk404, 1028);
+OFFSET_ASSERT(fldPanelWireView, unk408, 1032);
+OFFSET_ASSERT(fldPanelWireView, unk40c, 1036);
+OFFSET_ASSERT(fldPanelWireView, unk434, 1076);
+OFFSET_ASSERT(fldPanelWireView, unk438, 1080);
+OFFSET_ASSERT(fldPanelWireView, unk44c, 1100);
+OFFSET_ASSERT(fldPanelWireView, unk450, 1104);
+OFFSET_ASSERT(fldPanelWireView, unk464, 1124);
+OFFSET_ASSERT(fldPanelWireView, unk468, 1128);
+OFFSET_ASSERT(fldPanelWireView, unk494, 1172);
+OFFSET_ASSERT(fldPanelWireView, unk498, 1176);
+OFFSET_ASSERT(fldPanelWireView, unk4ac, 1196);
+OFFSET_ASSERT(fldPanelWireView, unk4b0, 1200);
+OFFSET_ASSERT(fldPanelWireView, unk4c4, 1220);
+OFFSET_ASSERT(fldPanelWireView, unk4c8, 1224);
+OFFSET_ASSERT(fldPanelWireView, unk4cc, 1228);
+OFFSET_ASSERT(fldPanelWireView, unk4dc, 1244);
+OFFSET_ASSERT(fldPanelWireView, unk4dd, 1245);
+OFFSET_ASSERT(fldPanelWireView, fadeScale, 1324);
+OFFSET_ASSERT(fldPanelWireView, unk530, 1328);
+OFFSET_ASSERT(fldPanelWireView, unk5a0, 1440);
+OFFSET_ASSERT(fldPanelWireView, unk5a1, 1441);
+OFFSET_ASSERT(fldPanelWireView, unk5a2, 1442);
+OFFSET_ASSERT(fldPanelWireView, baseX, 1576);
+OFFSET_ASSERT(fldPanelWireView, baseY, 1580);
+OFFSET_ASSERT(fldPanelWireView, angle, 1584);
+OFFSET_ASSERT(fldPanelWireView, syncIndex, 1588);
+OFFSET_ASSERT(fldPanelWireView, unk638, 1592);
+OFFSET_ASSERT(fldPanelWireView, unk68c, 1676);
+OFFSET_ASSERT(fldPanelWireView, unk690, 1680);
+OFFSET_ASSERT(fldPanelWireView, unk6a4, 1700);
+OFFSET_ASSERT(fldPanelWireView, unk6a8, 1704);
+OFFSET_ASSERT(fldPanelWireView, unk6ac, 1708);
+OFFSET_ASSERT(fldPanelWireView, unk6b0, 1712);
+OFFSET_ASSERT(fldPanelWireView, unk774, 1908);
+OFFSET_ASSERT(fldPanelWireView, unk778, 1912);
+OFFSET_ASSERT(fldPanelWireView, unk77c, 1916);
+OFFSET_ASSERT(fldPanelWireView, unk780, 1920);
+OFFSET_ASSERT(fldPanelWireView, unk844, 2116);
+OFFSET_ASSERT(fldPanelWireView, unk848, 2120);
+OFFSET_ASSERT(fldPanelWireView, unk84c, 2124);
+OFFSET_ASSERT(fldPanelWireView, unk850, 2128);
+OFFSET_ASSERT(fldPanelWireView, unk918, 2328);
+OFFSET_ASSERT(fldPanelWireView, unk91c, 2332);
+OFFSET_ASSERT(fldPanelWireView, isActive, 2380);
+OFFSET_ASSERT(fldPanelWireView, unk94d, 2381);
+OFFSET_ASSERT(fldPanelWireView, unk9e4, 2532);
+OFFSET_ASSERT(fldPanelWireView, unk9e8, 2536);
+OFFSET_ASSERT(fldPanelWireView, unk9ec, 2540);
+OFFSET_ASSERT(fldPanelWireView, unk9f0, 2544);
+OFFSET_ASSERT(fldPanelWireView, unkab4, 2740);
+OFFSET_ASSERT(fldPanelWireView, unkab8, 2744);
+OFFSET_ASSERT(fldPanelWireView, unkabc, 2748);
+OFFSET_ASSERT(fldPanelWireView, unkac0, 2752);
+OFFSET_ASSERT(fldPanelWireView, unkb84, 2948);
+OFFSET_ASSERT(fldPanelWireView, unkb88, 2952);
+OFFSET_ASSERT(fldPanelWireView, unkb8c, 2956);
+OFFSET_ASSERT(fldPanelWireView, unkb90, 2960);
+OFFSET_ASSERT(fldPanelWireView, unkc54, 3156);
+OFFSET_ASSERT(fldPanelWireView, unkc58, 3160);
+OFFSET_ASSERT(fldPanelWireView, unkc5c, 3164);
+OFFSET_ASSERT(fldPanelWireView, unkc60, 3168);
+OFFSET_ASSERT(fldPanelWireView, unkd24, 3364);
+OFFSET_ASSERT(fldPanelWireView, unkd28, 3368);
+OFFSET_ASSERT(fldPanelWireView, unkd2c, 3372);
+OFFSET_ASSERT(fldPanelWireView, unkd30, 3376);
+OFFSET_ASSERT(fldPanelWireView, unkdf4, 3572);
+OFFSET_ASSERT(fldPanelWireView, unkdf8, 3576);
+OFFSET_ASSERT(fldPanelWireView, unkdfc, 3580);
+OFFSET_ASSERT(fldPanelWireView, unke00, 3584);
+OFFSET_ASSERT(fldPanelWireView, unkee8, 3816);
+OFFSET_ASSERT(fldPanelWireView, unkeec, 3820);
+OFFSET_ASSERT(fldPanelWireView, unkf78, 3960);
+OFFSET_ASSERT(fldPanelWireView, unkf7c, 3964);
+OFFSET_ASSERT(fldPanelWireView, unk1008, 4104);
+OFFSET_ASSERT(fldPanelWireView, unk100c, 4108);
+OFFSET_ASSERT(fldPanelWireView, unk1098, 4248);
+OFFSET_ASSERT(fldPanelWireView, unk109c, 4252);
+OFFSET_ASSERT(fldPanelWireView, unk1128, 4392);
 
-struct fldPanelWireVtbl_tag
+/// Size 0x8.
+typedef struct fldPanelWireVtbl_tag
 {
-    fldPanelWireSlot_tag *pSlot;
-};
-SIZE_ASSERT(fldPanelWireVtbl_tag, 8);
-OFFSET_ASSERT(fldPanelWireVtbl_tag, pSlot, 0);
+    fldPanelWireSlot *pSlot; ///< 0x0
+} fldPanelWireVtbl;
+SIZE_ASSERT(fldPanelWireVtbl, 8);
+OFFSET_ASSERT(fldPanelWireVtbl, pSlot, 0);
 
-struct fldPanelWire_vtbl
+/// Size 0x5A2.
+typedef struct fldRampBank_tag
 {
-    u32 *(*dtor)(void);
-    u32 *(*PanelWireDelete)(void);
-    s64(*PanelWireDataGet)(void);
-};
-SIZE_ASSERT(fldPanelWire_vtbl, 24);
-OFFSET_ASSERT(fldPanelWire_vtbl, dtor, 0);
-OFFSET_ASSERT(fldPanelWire_vtbl, PanelWireDelete, 8);
-OFFSET_ASSERT(fldPanelWire_vtbl, PanelWireDataGet, 16);
+    u8 unk0[1440]; ///< 0x0
+    u8 enabled; ///< 0x5A0
+    u8 active; ///< 0x5A1
+} fldRampBank;
+SIZE_ASSERT(fldRampBank, 1442);
+OFFSET_ASSERT(fldRampBank, unk0, 0);
+OFFSET_ASSERT(fldRampBank, enabled, 1440);
+OFFSET_ASSERT(fldRampBank, active, 1441);
 
-struct fldRampBank_tag
+/// Size 0xB4.
+typedef struct fldRampChannel_tag
 {
-    u8 unk0[1440];
-    u8 enabled;
-    u8 active;
-};
-SIZE_ASSERT(fldRampBank_tag, 1442);
-OFFSET_ASSERT(fldRampBank_tag, unk0, 0);
-OFFSET_ASSERT(fldRampBank_tag, enabled, 1440);
-OFFSET_ASSERT(fldRampBank_tag, active, 1441);
+    s32 state; ///< 0x0
+    s32 curValue; ///< 0x4
+    s32 outValue; ///< 0x8
+    s32 outLevel; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    s32 unk14; ///< 0x14
+    u8 unk18[24]; ///< 0x18
+    s32 nextValue; ///< 0x30
+    u8 unk34[32]; ///< 0x34
+    s32 unk54; ///< 0x54
+    u8 unk58[24]; ///< 0x58
+    s32 inValue; ///< 0x70
+    u8 unk74[32]; ///< 0x74
+    s32 unk94; ///< 0x94
+    u8 unk98[24]; ///< 0x98
+    s32 inLevel; ///< 0xB0
+} fldRampChannel;
+SIZE_ASSERT(fldRampChannel, 180);
+OFFSET_ASSERT(fldRampChannel, state, 0);
+OFFSET_ASSERT(fldRampChannel, curValue, 4);
+OFFSET_ASSERT(fldRampChannel, outValue, 8);
+OFFSET_ASSERT(fldRampChannel, outLevel, 12);
+OFFSET_ASSERT(fldRampChannel, unk10, 16);
+OFFSET_ASSERT(fldRampChannel, unk14, 20);
+OFFSET_ASSERT(fldRampChannel, unk18, 24);
+OFFSET_ASSERT(fldRampChannel, nextValue, 48);
+OFFSET_ASSERT(fldRampChannel, unk34, 52);
+OFFSET_ASSERT(fldRampChannel, unk54, 84);
+OFFSET_ASSERT(fldRampChannel, unk58, 88);
+OFFSET_ASSERT(fldRampChannel, inValue, 112);
+OFFSET_ASSERT(fldRampChannel, unk74, 116);
+OFFSET_ASSERT(fldRampChannel, unk94, 148);
+OFFSET_ASSERT(fldRampChannel, unk98, 152);
+OFFSET_ASSERT(fldRampChannel, inLevel, 176);
 
-struct fldRampChannel_tag
+/// Size 0x5A4.
+typedef struct fldRampState_tag
 {
-    s32 state;
-    s32 curValue;
-    s32 outValue;
-    s32 outLevel;
-    u8 unk10[4];
-    s32 unk14;
-    u8 unk18[24];
-    s32 nextValue;
-    u8 unk34[32];
-    s32 unk54;
-    u8 unk58[24];
-    s32 inValue;
-    u8 unk74[32];
-    s32 unk94;
-    u8 unk98[24];
-    s32 inLevel;
-};
-SIZE_ASSERT(fldRampChannel_tag, 180);
-OFFSET_ASSERT(fldRampChannel_tag, state, 0);
-OFFSET_ASSERT(fldRampChannel_tag, curValue, 4);
-OFFSET_ASSERT(fldRampChannel_tag, outValue, 8);
-OFFSET_ASSERT(fldRampChannel_tag, outLevel, 12);
-OFFSET_ASSERT(fldRampChannel_tag, unk10, 16);
-OFFSET_ASSERT(fldRampChannel_tag, unk14, 20);
-OFFSET_ASSERT(fldRampChannel_tag, unk18, 24);
-OFFSET_ASSERT(fldRampChannel_tag, nextValue, 48);
-OFFSET_ASSERT(fldRampChannel_tag, unk34, 52);
-OFFSET_ASSERT(fldRampChannel_tag, unk54, 84);
-OFFSET_ASSERT(fldRampChannel_tag, unk58, 88);
-OFFSET_ASSERT(fldRampChannel_tag, inValue, 112);
-OFFSET_ASSERT(fldRampChannel_tag, unk74, 116);
-OFFSET_ASSERT(fldRampChannel_tag, unk94, 148);
-OFFSET_ASSERT(fldRampChannel_tag, unk98, 152);
-OFFSET_ASSERT(fldRampChannel_tag, inLevel, 176);
+    u8 unk0[1312]; ///< 0x0
+    s32 stateA; ///< 0x520
+    f32 thresholdA; ///< 0x524
+    f32 timerA; ///< 0x528
+    f32 ratioA; ///< 0x52C
+    s32 stateB; ///< 0x530
+    f32 thresholdB; ///< 0x534
+    f32 timerB; ///< 0x538
+    f32 ratioB; ///< 0x53C
+    s32 stateC; ///< 0x540
+    f32 thresholdC; ///< 0x544
+    f32 timerC; ///< 0x548
+    f32 ratioC; ///< 0x54C
+    s32 stateD; ///< 0x550
+    f32 thresholdD; ///< 0x554
+    f32 timerD; ///< 0x558
+    f32 ratioD; ///< 0x55C
+    s32 stateE; ///< 0x560
+    f32 thresholdE; ///< 0x564
+    f32 timerE; ///< 0x568
+    f32 ratioE; ///< 0x56C
+    s32 stateF; ///< 0x570
+    f32 thresholdF; ///< 0x574
+    f32 timerF; ///< 0x578
+    f32 ratioF; ///< 0x57C
+    s32 stateG; ///< 0x580
+    f32 thresholdG; ///< 0x584
+    f32 timerG; ///< 0x588
+    f32 ratioG; ///< 0x58C
+    s32 stateH; ///< 0x590
+    f32 thresholdH; ///< 0x594
+    f32 timerH; ///< 0x598
+    f32 ratioH; ///< 0x59C
+    u8 enabled; ///< 0x5A0
+    u8 active; ///< 0x5A1
+    u8 pad_5a2[2]; ///< 0x5A2
+} fldRampState;
+SIZE_ASSERT(fldRampState, 1444);
+OFFSET_ASSERT(fldRampState, unk0, 0);
+OFFSET_ASSERT(fldRampState, stateA, 1312);
+OFFSET_ASSERT(fldRampState, thresholdA, 1316);
+OFFSET_ASSERT(fldRampState, timerA, 1320);
+OFFSET_ASSERT(fldRampState, ratioA, 1324);
+OFFSET_ASSERT(fldRampState, stateB, 1328);
+OFFSET_ASSERT(fldRampState, thresholdB, 1332);
+OFFSET_ASSERT(fldRampState, timerB, 1336);
+OFFSET_ASSERT(fldRampState, ratioB, 1340);
+OFFSET_ASSERT(fldRampState, stateC, 1344);
+OFFSET_ASSERT(fldRampState, thresholdC, 1348);
+OFFSET_ASSERT(fldRampState, timerC, 1352);
+OFFSET_ASSERT(fldRampState, ratioC, 1356);
+OFFSET_ASSERT(fldRampState, stateD, 1360);
+OFFSET_ASSERT(fldRampState, thresholdD, 1364);
+OFFSET_ASSERT(fldRampState, timerD, 1368);
+OFFSET_ASSERT(fldRampState, ratioD, 1372);
+OFFSET_ASSERT(fldRampState, stateE, 1376);
+OFFSET_ASSERT(fldRampState, thresholdE, 1380);
+OFFSET_ASSERT(fldRampState, timerE, 1384);
+OFFSET_ASSERT(fldRampState, ratioE, 1388);
+OFFSET_ASSERT(fldRampState, stateF, 1392);
+OFFSET_ASSERT(fldRampState, thresholdF, 1396);
+OFFSET_ASSERT(fldRampState, timerF, 1400);
+OFFSET_ASSERT(fldRampState, ratioF, 1404);
+OFFSET_ASSERT(fldRampState, stateG, 1408);
+OFFSET_ASSERT(fldRampState, thresholdG, 1412);
+OFFSET_ASSERT(fldRampState, timerG, 1416);
+OFFSET_ASSERT(fldRampState, ratioG, 1420);
+OFFSET_ASSERT(fldRampState, stateH, 1424);
+OFFSET_ASSERT(fldRampState, thresholdH, 1428);
+OFFSET_ASSERT(fldRampState, timerH, 1432);
+OFFSET_ASSERT(fldRampState, ratioH, 1436);
+OFFSET_ASSERT(fldRampState, enabled, 1440);
+OFFSET_ASSERT(fldRampState, active, 1441);
 
-struct fldRampState_tag
+/// Size 0x10.
+typedef struct fldScreenPos_tag
 {
-    u8 unk0[1312];
-    s32 stateA;
-    f32 thresholdA;
-    f32 timerA;
-    f32 ratioA;
-    s32 stateB;
-    f32 thresholdB;
-    f32 timerB;
-    f32 ratioB;
-    s32 stateC;
-    f32 thresholdC;
-    f32 timerC;
-    f32 ratioC;
-    s32 stateD;
-    f32 thresholdD;
-    f32 timerD;
-    f32 ratioD;
-    s32 stateE;
-    f32 thresholdE;
-    f32 timerE;
-    f32 ratioE;
-    s32 stateF;
-    f32 thresholdF;
-    f32 timerF;
-    f32 ratioF;
-    s32 stateG;
-    f32 thresholdG;
-    f32 timerG;
-    f32 ratioG;
-    s32 stateH;
-    f32 thresholdH;
-    f32 timerH;
-    f32 ratioH;
-    u8 enabled;
-    u8 active;
-    u8 pad_5a2[2];
-};
-SIZE_ASSERT(fldRampState_tag, 1444);
-OFFSET_ASSERT(fldRampState_tag, unk0, 0);
-OFFSET_ASSERT(fldRampState_tag, stateA, 1312);
-OFFSET_ASSERT(fldRampState_tag, thresholdA, 1316);
-OFFSET_ASSERT(fldRampState_tag, timerA, 1320);
-OFFSET_ASSERT(fldRampState_tag, ratioA, 1324);
-OFFSET_ASSERT(fldRampState_tag, stateB, 1328);
-OFFSET_ASSERT(fldRampState_tag, thresholdB, 1332);
-OFFSET_ASSERT(fldRampState_tag, timerB, 1336);
-OFFSET_ASSERT(fldRampState_tag, ratioB, 1340);
-OFFSET_ASSERT(fldRampState_tag, stateC, 1344);
-OFFSET_ASSERT(fldRampState_tag, thresholdC, 1348);
-OFFSET_ASSERT(fldRampState_tag, timerC, 1352);
-OFFSET_ASSERT(fldRampState_tag, ratioC, 1356);
-OFFSET_ASSERT(fldRampState_tag, stateD, 1360);
-OFFSET_ASSERT(fldRampState_tag, thresholdD, 1364);
-OFFSET_ASSERT(fldRampState_tag, timerD, 1368);
-OFFSET_ASSERT(fldRampState_tag, ratioD, 1372);
-OFFSET_ASSERT(fldRampState_tag, stateE, 1376);
-OFFSET_ASSERT(fldRampState_tag, thresholdE, 1380);
-OFFSET_ASSERT(fldRampState_tag, timerE, 1384);
-OFFSET_ASSERT(fldRampState_tag, ratioE, 1388);
-OFFSET_ASSERT(fldRampState_tag, stateF, 1392);
-OFFSET_ASSERT(fldRampState_tag, thresholdF, 1396);
-OFFSET_ASSERT(fldRampState_tag, timerF, 1400);
-OFFSET_ASSERT(fldRampState_tag, ratioF, 1404);
-OFFSET_ASSERT(fldRampState_tag, stateG, 1408);
-OFFSET_ASSERT(fldRampState_tag, thresholdG, 1412);
-OFFSET_ASSERT(fldRampState_tag, timerG, 1416);
-OFFSET_ASSERT(fldRampState_tag, ratioG, 1420);
-OFFSET_ASSERT(fldRampState_tag, stateH, 1424);
-OFFSET_ASSERT(fldRampState_tag, thresholdH, 1428);
-OFFSET_ASSERT(fldRampState_tag, timerH, 1432);
-OFFSET_ASSERT(fldRampState_tag, ratioH, 1436);
-OFFSET_ASSERT(fldRampState_tag, enabled, 1440);
-OFFSET_ASSERT(fldRampState_tag, active, 1441);
+    u8 unk0[12]; ///< 0x0
+    s32 fade; ///< 0xC
+} fldScreenPos;
+SIZE_ASSERT(fldScreenPos, 16);
+OFFSET_ASSERT(fldScreenPos, unk0, 0);
+OFFSET_ASSERT(fldScreenPos, fade, 12);
 
-struct fldScreenPos_tag
+/// Size 0x94.
+typedef struct fldWorldPos_tag
 {
-    u8 unk0[12];
-    s32 fade;
-};
-SIZE_ASSERT(fldScreenPos_tag, 16);
-OFFSET_ASSERT(fldScreenPos_tag, unk0, 0);
-OFFSET_ASSERT(fldScreenPos_tag, fade, 12);
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[116]; ///< 0x1C
+    s16 flags; ///< 0x90
+    u8 pad_92[2]; ///< 0x92
+} fldWorldPos;
+SIZE_ASSERT(fldWorldPos, 148);
+OFFSET_ASSERT(fldWorldPos, unk0, 0);
+OFFSET_ASSERT(fldWorldPos, posX, 16);
+OFFSET_ASSERT(fldWorldPos, posY, 20);
+OFFSET_ASSERT(fldWorldPos, posZ, 24);
+OFFSET_ASSERT(fldWorldPos, unk1c, 28);
+OFFSET_ASSERT(fldWorldPos, flags, 144);
 
-struct fldWorldPos_tag
-{
-    u8 unk0[16];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[116];
-    s16 flags;
-    u8 pad_92[2];
-};
-SIZE_ASSERT(fldWorldPos_tag, 148);
-OFFSET_ASSERT(fldWorldPos_tag, unk0, 0);
-OFFSET_ASSERT(fldWorldPos_tag, posX, 16);
-OFFSET_ASSERT(fldWorldPos_tag, posY, 20);
-OFFSET_ASSERT(fldWorldPos_tag, posZ, 24);
-OFFSET_ASSERT(fldWorldPos_tag, unk1c, 28);
-OFFSET_ASSERT(fldWorldPos_tag, flags, 144);
-
+/// Size 0xC0.
 struct sub_C4F740_ret_t
 {
-    u8 unk0[184];
-    s64 dataId;
+    u8 unk0[184]; ///< 0x0
+    s64 dataId; ///< 0xB8
 };
 SIZE_ASSERT(sub_C4F740_ret_t, 192);
 OFFSET_ASSERT(sub_C4F740_ret_t, unk0, 0);
@@ -1275,33 +1312,33 @@ OFFSET_ASSERT(sub_C4F740_ret_t, dataId, 184);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldPanelDraw(long double a0, s64 a1, fldPanelRender_tag *a2);
-sub_C4F740_ret_t *fldPanelTipCreate(gfdTask_tag *a0);
-s64 fldPanelCoinUpdate(gfdTask_tag *Flag, f32 a1);
-s64 fldPanelTipDestroy(gfdTask_tag *a0);
+void fldPanelDraw(long double a0, s64 a1, fldPanelRender *a2);
+sub_C4F740_ret_t *fldPanelTipCreate(gfdTask *a0);
+s64 fldPanelCoinUpdate(gfdTask *Flag, f32 a1);
+s64 fldPanelTipDestroy(gfdTask *a0);
 s64 fldDataIsIdle(void);
 void fldPanelCoinReset(void);
 void fldPanelCoinSetEnable(s64 a1, s64 a1_);
 void fldPanelSetVisibleFlag_0(s64 a1, s64 a1_);
-void fldPanelApplyVisible(fldPanelCoin_tag *a0, char a1);
-void fldPanelApplyEnable(fldPanelEnable_tag *a0, char a1);
+void fldPanelApplyVisible(fldPanelCoin *a0, char a1);
+void fldPanelApplyEnable(fldPanelEnable *a0, char a1);
 void fldPanelSetReadyFlag(s64 a1, s64 a1_);
-void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState_tag *a1);
-s64 fldMenuRelease(fldMenu_tag *menu);
-void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain_tag *a1);
-s64 fldMenuBuildToolDetail(fldMenu_tag *menu);
-void btlMenuSetupToolWindow(fldMenu_tag *a1);
-s64 fldMenuBuildSimple(fldMenu_tag *menu);
-s64 fldInputBindSwitchEntry(fldPanelToolWinHeader_tag *a0, s64 a1, s64 a3);
+void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1);
+s64 fldMenuRelease(fldMenu_t *menu);
+void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);
+s64 fldMenuBuildToolDetail(fldMenu_t *menu);
+void btlMenuSetupToolWindow(fldMenu_t *a1);
+s64 fldMenuBuildSimple(fldMenu_t *menu);
+s64 fldInputBindSwitchEntry(fldPanelToolWinHeader *a0, s64 a1, s64 a3);
 s64 fldInputBindSwitchList(void *a1, s64 a1_, s64 a3);
-s64 fldInputListInitHelp(fldMenu_tag *a0, s64 a1, s64 a2);
-s64 fldInputListInitRects(fldMenu_tag *a0, s64 a1, s64 a2);
-void fldPanelWireDrawMesh(s64 a0, s64 a1, s32 a2, s64 a3, s32 a4, s32 a5, __n128 a6, f32 a7, f32 a8, f32 a9);
+s64 fldInputListInitHelp(fldMenu_t *a0, s64 a1, s64 a2);
+s64 fldInputListInitRects(fldMenu_t *a0, s64 a1, s64 a2);
+void fldPanelWireDrawMesh(s64 a0, s64 a1, s32 a2, s64 a3, s32 a4, s32 a5, __n128 a6, f32 a7, f32 a8);
 void fldPanelSpriteGridDraw(sprWork_s *a0, s32 a1, s32 a2, s64 a3, s32 a4, s32 a5, s32 a6, s32 a7, __n128 a8, f32 a9, f32 a10, f32 a11);
 s64 datFontIconDrawRotated(s64 a1, s64 a1_, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 fldPanelToolWindowCreate(gfdTask_tag *a1, s32 a1_);
-s64 fldPanelToolWindowUpdate(gfdTask_tag *a1, long double a1_);
-void **fldPanelToolWindowDestroy(gfdTask_tag *a0);
+s64 fldPanelToolWindowCreate(gfdTask *a1, s32 a1_);
+s64 fldPanelToolWindowUpdate(gfdTask *a1, long double a1_);
+void **fldPanelToolWindowDestroy(gfdTask *a0);
 s64 fldToolIsActive(void);
 void fldToolRequestEnd(void);
 void fldToolEffectStart(void);
@@ -1315,46 +1352,51 @@ s64 fldItemCreate(void);
 s64 scrScriptProcessGetToolAccount(void);
 void scrScriptProcessSetToolDrawFlag(s64 a0);
 s64 fldBonusNumRoll(s64 tableId, s64 slot);
+#ifdef __cplusplus
 u32 *fldPanelWireDelete(fldPanelWire *a0);
+#else
+u32 *fldPanelWireDelete(void *a0);
+#endif
 s64 fldPanelWireDataGet(void);
-void fldAnimStateUpdate(fldAnimState_tag *a1, f32 a1_);
-void fldRampStateUpdate(fldRampState_tag *a0, f32 a1);
-void fldRampBankUpdate(fldRampBank_tag *a0, long double a1);
-void fldRampChannelUpdate(fldRampChannel_tag *a0, long double a1);
-void fldPanelToolWindowMenuUpdate(fldPanelToolWinMain_tag *a0, u32 *a1);
-void fldPanelToolWinDraw(s64 a0, fldPanelToolWinDrawParam_tag *a1);
+void fldAnimStateUpdate(fldAnimState *a1, f32 a1_);
+void fldRampStateUpdate(fldRampState *a0, f32 a1);
+void fldRampBankUpdate(fldRampBank *a0, long double a1);
+void fldRampChannelUpdate(fldRampChannel *a0, long double a1);
+void fldPanelToolWindowMenuUpdate(fldPanelToolWinMain *a0, u32 *a1);
+void fldPanelToolWinDraw(s64 a0, fldPanelToolWinDrawParam *a1);
 s64 fldPanelWireViewSetRenderState(void);
-void fldPanelWireViewDrawMasked(fldPanelWireView_tag *a0, long double a1);
-void fldPanelWireViewDrawQuadOrMesh(fldPanelWireView_tag *a0, long double a1);
-void fldPanelWireViewDrawStampQuad(fldPanelWireView_tag *a0, s32 a1, s32 a2, long double a3);
-void fldPanelWireViewDrawSpriteFade(fldPanelWireView_tag *a0, u32 a1, long double a2);
-void fldPanelWireDraw_0(fldPanelWireView_tag *a1, s64 layer, f32 dx, f32 dy, f32 a5, f32 x0, f32 y0, f32 x1, f32 y1);
-gfdTask_tag *fldPanelWireCreate(gfdTask_tag *a0);
-s64 fldWipeTexLoadUpdate(gfdTask_tag *a1, f32 a1_);
-s64 fldDrawWorkFree(gfdTask_tag *a0);
+void fldPanelWireViewDrawMasked(fldPanelWireView *a0, long double a1);
+void fldPanelWireViewDrawQuadOrMesh(fldPanelWireView *a0, long double a1);
+void fldPanelWireViewDrawStampQuad(fldPanelWireView *a0, s32 a1, s32 a2, long double a3);
+void fldPanelWireViewDrawSpriteFade(fldPanelWireView *a0, u32 a1, long double a2);
+void fldPanelWireDraw_0(fldPanelWireView *a1, s64 layer, f32 dx, f32 dy, f32 a5, f32 x0, f32 y0, f32 x1, f32 y1);
+gfdTask *fldPanelWireCreate(gfdTask *a0);
+s64 fldWipeTexLoadUpdate(gfdTask *a1, f32 a1_);
+s64 fldDrawWorkFree(gfdTask *a0);
 s64 fldPanelWireIsIdle(void);
 s64 fldPanelWireAddPoint(u64 a0, _VmathVector3 *a1);
-gfdTask_tag *fldPanelClearWireFlag(u16 id);
-gfdTask_tag *fldPanelWireTakeInput(void);
-gfdTask_tag *fldPanelWireSetFlag(char a1);
-gfdTask_tag *fldPanelWireSetValue(f32 a1);
-s64 fldWorldPosToScreen(fldWorldPos_tag *a0, fldScreenPos_tag *a1);
-s64 fldScreenPosClamp(fldEdgePos_tag *a1, fldPair_tag *a1_, char a3);
-void fldMatrixMul(fldCameraMatrix_tag *a1, fldCameraMatrix_tag *a1_, fldHitResult_tag *a3);
-s64 fldPanelWireUpdateDraw(s64 a0, fldPanelWireDrawWork_tag *a1);
-void fldDrawEntryList(s64 a0, gfdTexture_tag *a1, __n128 a2, long double a3, f32 a4, f32 a5, f32 a6, f32 a7);
-gfdTask_tag *fldPanelWireCreate_0(gfdTask_tag *a0);
-s64 fldPanelWireDraw(gfdTask_tag *a1, f32 a1_);
-s64 fldPanelWireDestroy(gfdTask_tag *a0);
-bool fldPanelWireIsActive(gfdTask_tag *a1);
-f32 fldPanelTargetNodeInit(gfdTask_tag *a0, _VmathVector3 *a1);
-s64 fldPanelWireSetVisible(gfdTask_tag *result, char a1);
-void fldEdgeTargetResetBlink(fldEdgeTarget_tag *a0);
-s64 fldEdgeTargetUpdateDraw(s64 a0, fldEdgeTargetWork_tag *a1);
-void fldEdgeMarkerUpdate(fldEdgeMarker_tag *a0, fldEdgeTarget_tag *a1, f32 a2);
-s64 fldPtyPanelTaskCreate(gfdTask_tag *a1);
-s64 fldPtyPanelTaskUpdate(gfdTask_tag *a1);
-s64 fldPartyPanelDestroy(gfdTask_tag *a0);
+gfdTask *fldPanelClearWireFlag(u16 id);
+gfdTask *fldPanelWireTakeInput(void);
+gfdTask *fldPanelWireSetFlag(char a1);
+gfdTask *fldPanelWireSetValue(f32 a1);
+s64 fldWorldPosToScreen(fldWorldPos *a0, fldScreenPos *a1);
+s64 fldScreenPosClamp(fldEdgePos *a1, fldPair *a1_, char a3);
+void fldMatrixMul(fldCameraMatrix *a1, fldCameraMatrix *a1_, fldHitResult *a3);
+s64 fldPanelWireUpdateDraw(s64 a0, fldPanelWireDrawWork *a1);
+void fldDrawEntryList(s64 a0, gfdTexture *a1, __n128 a2, long double a3, f32 a4, f32 a5, f32 a6);
+gfdTask *fldPanelWireCreate_0(gfdTask *a0);
+s64 fldPanelWireDraw(gfdTask *a1, f32 a1_);
+s64 fldPanelWireDestroy(gfdTask *a0);
+bool fldPanelWireIsActive(gfdTask *a1);
+f32 fldPanelTargetNodeInit(gfdTask *a0, _VmathVector3 *a1);
+void fldPanelResetScaleCore(gfdTask *task, u16 target);
+s64 fldPanelWireSetVisible(gfdTask *result, char a1);
+void fldEdgeTargetResetBlink(fldEdgeTarget *a0);
+s64 fldEdgeTargetUpdateDraw(s64 a0, fldEdgeTargetWork *a1);
+void fldEdgeMarkerUpdate(fldEdgeMarker *a0, fldEdgeTarget *a1, f32 a2);
+s64 fldPtyPanelTaskCreate(gfdTask *a1);
+s64 fldPtyPanelTaskUpdate(gfdTask *a1);
+s64 fldPartyPanelDestroy(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

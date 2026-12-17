@@ -3,14 +3,16 @@
 #include "types.h"
 #include "forward.h"
 
-struct btInternalTriangleIndexCallback
+class btInternalTriangleIndexCallback
 {
+public:
     // layout unknown: no IDB struct
     ~btInternalTriangleIndexCallback();
 };
 
-struct btTriangleCallback
+class btTriangleCallback
 {
+public:
     // layout unknown: no IDB struct
     ~btTriangleCallback();
 };

@@ -3,97 +3,108 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdJobHeader_tag
+/// Size 0x24.
+typedef struct gfdJobHeader_tag
 {
-    u8 unk0[32];
-    s32 queued;
-};
-SIZE_ASSERT(gfdJobHeader_tag, 36);
-OFFSET_ASSERT(gfdJobHeader_tag, unk0, 0);
-OFFSET_ASSERT(gfdJobHeader_tag, queued, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 queued; ///< 0x20
+} gfdJobHeader;
+SIZE_ASSERT(gfdJobHeader, 36);
+OFFSET_ASSERT(gfdJobHeader, unk0, 0);
+OFFSET_ASSERT(gfdJobHeader, queued, 32);
 
-struct gfdObject_tag
+/// Size 0x20.
+typedef struct gfdObject_tag
 {
-    s32 id;
-    u8 unk4[4];
-    gfdObject_tag_8_t *parent;
-    gfdObject_tag_10_t *prev;
-    gfdObject_tag_18_t *next;
-};
-SIZE_ASSERT(gfdObject_tag, 32);
-OFFSET_ASSERT(gfdObject_tag, id, 0);
-OFFSET_ASSERT(gfdObject_tag, unk4, 4);
-OFFSET_ASSERT(gfdObject_tag, parent, 8);
-OFFSET_ASSERT(gfdObject_tag, prev, 16);
-OFFSET_ASSERT(gfdObject_tag, next, 24);
+    s32 id; ///< 0x0
+    f32 posY; ///< 0x4
+    gfdObject_tag_8_t *parent; ///< 0x8
+#ifdef __cplusplus
+    gfdObject_tag_10_t *prev; ///< 0x10
+#else
+    void *prev; ///< 0x10
+#endif
+    gfdObject_tag_18_t *next; ///< 0x18
+} gfdObject;
+SIZE_ASSERT(gfdObject, 32);
+OFFSET_ASSERT(gfdObject, id, 0);
+OFFSET_ASSERT(gfdObject, posY, 4);
+OFFSET_ASSERT(gfdObject, parent, 8);
+OFFSET_ASSERT(gfdObject, prev, 16);
+OFFSET_ASSERT(gfdObject, next, 24);
 
 #ifdef __cplusplus
-struct gfdObject_tag_10_t
+/// Size 0x20.
+class gfdObject_tag_10_t
 {
-    u8 unk8[16];
-    s64 pNext;
+public:
+    u8 unk8[16]; ///< 0x8
+    s64 pNext; ///< 0x18
+
     virtual ~gfdObject_tag_10_t();
 };
-#else
-struct gfdObject_tag_10_t
-{
-    gfdObject_tag_10_t_vtbl *__vftable;
-    u8 unk8[16];
-    s64 pNext;
-};
-#endif
 SIZE_ASSERT(gfdObject_tag_10_t, 32);
 OFFSET_ASSERT(gfdObject_tag_10_t, unk8, 8);
 OFFSET_ASSERT(gfdObject_tag_10_t, pNext, 24);
+#endif
 
-struct gfdObject_tag_10_t_vtbl
-{
-    void *vf0;
-    void(*vf1)(gfdObject_tag_10_t *);
-};
-SIZE_ASSERT(gfdObject_tag_10_t_vtbl, 16);
-OFFSET_ASSERT(gfdObject_tag_10_t_vtbl, vf0, 0);
-OFFSET_ASSERT(gfdObject_tag_10_t_vtbl, vf1, 8);
-
+/// Size 0x18.
 struct gfdObject_tag_18_t
 {
-    u8 unk0[16];
-    s64 pNext;
+    u8 unk0[8]; ///< 0x0
+    s64 pData; ///< 0x8
+    s64 pNext; ///< 0x10
 };
 SIZE_ASSERT(gfdObject_tag_18_t, 24);
 OFFSET_ASSERT(gfdObject_tag_18_t, unk0, 0);
+OFFSET_ASSERT(gfdObject_tag_18_t, pData, 8);
 OFFSET_ASSERT(gfdObject_tag_18_t, pNext, 16);
 
+/// Size 0xE0.
 struct gfdObject_tag_8_t
 {
-    u8 unk0[216];
-    s64 pFirstChild;
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    __int128 rowX; ///< 0x20
+    __int128 rowY; ///< 0x30
+    __int128 rowZ; ///< 0x40
+    __int128 rowW; ///< 0x50
+    u8 unk60[120]; ///< 0x60
+    s64 pFirstChild; ///< 0xD8
 };
 SIZE_ASSERT(gfdObject_tag_8_t, 224);
 OFFSET_ASSERT(gfdObject_tag_8_t, unk0, 0);
+OFFSET_ASSERT(gfdObject_tag_8_t, pLink, 8);
+OFFSET_ASSERT(gfdObject_tag_8_t, unk10, 16);
+OFFSET_ASSERT(gfdObject_tag_8_t, rowX, 32);
+OFFSET_ASSERT(gfdObject_tag_8_t, rowY, 48);
+OFFSET_ASSERT(gfdObject_tag_8_t, rowZ, 64);
+OFFSET_ASSERT(gfdObject_tag_8_t, rowW, 80);
+OFFSET_ASSERT(gfdObject_tag_8_t, unk60, 96);
 OFFSET_ASSERT(gfdObject_tag_8_t, pFirstChild, 216);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdObjectInitialize(gfdObject_tag *pObject, u32 id);
-void gfdObjectSetNode(gfdObject_tag *pObject, gfdNode_tag *pNode);
+void gfdObjectInitialize(gfdObject *pObject, u32 id);
+void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode);
 s64 gfdObjectClone(u32 *a1);
-void gfdObjectReleaseDelayed(gfdObject_tag *pObject);
-s64 gfdObjectRelease(gfdMesh_tag *a0);
-void gfdObjectApplyKey(gfdObject_tag *pObject, gfdKeyTrack_tag *pKey);
-void gfdObjectSetVisible(gfdObject_tag *pObject, char visible);
-void gfdObjectSetCulled(gfdObject_tag *pObject, char cull);
-gfdObject_tag *gfdObjectStreamRead(gfdStream_tag *pStream);
-s32 gfdObjectStreamWrite(gfdStream_tag *pStream, gfdObject_tag *pObject);
-char *gfdObjectGetIdName(gfdObject_tag *pObject);
+void gfdObjectReleaseDelayed(gfdObject *pObject);
+s64 gfdObjectRelease(gfdMesh *a0);
+void gfdObjectApplyKey(gfdObject *pObject, gfdKeyTrack *pKey);
+void gfdObjectSetVisible(gfdObject *pObject, char visible);
+void gfdObjectSetCulled(gfdObject *pObject, char cull);
+gfdObject *gfdObjectStreamRead(gfdStream *pStream);
+s32 gfdObjectStreamWrite(gfdStream *pStream, gfdObject *pObject);
+char *gfdObjectGetIdName(gfdObject *pObject);
 s64 gfdObjectAddRef(u32 *a1);
 s64 gfdObjectIsCloneable(u32 *object);
-char gfdObjectCheckDirtied(gfdObject_tag *pObject, u32 mask);
-u64 gfdObjectEntrySyncCallback(s32 a1, s64 a1_, gfdMesh_tag *a3, s64 a4, s64 a5, gfdMesh_tag *a6, gfdMesh_tag *a7, s32 a8);
-bool gfdJobIsQueued(gfdJobHeader_tag *a0);
+char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask);
+u64 gfdObjectEntrySyncCallback(s32 a1, s64 a1_, gfdMesh *a3, s64 a4, s64 a5, gfdMesh *a6, gfdMesh *a7, s32 a8);
+bool gfdJobIsQueued(gfdJobHeader *a0);
 void gfdJobQueueDrain(u32 id);
-void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect_tag *rect, s32 flags, f32 z);
+void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z);
 #ifdef __cplusplus
 }
 #endif

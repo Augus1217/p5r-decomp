@@ -4,36 +4,47 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DataStoreReqPostInfoV1
+/// Size 0x78.
+class _DDL_DataStoreReqPostInfoV1
 {
-    s64 m_unk0;
-    u8 m_unk8[8];
-    s64 m_unk10;
-    u8 m_unk18[32];
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[8];
-    s64 m_unk50;
-    s64 m_unk58;
-    u8 m_unk60[8];
-    s64 m_unk68;
-    s64 m_unk70;
+public:
+    s64 m_vtable; ///< 0x0
+    s8 m_isSet; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_name; ///< 0x10
+    s8 m_nameInline; ///< 0x18
+    u8 m_unk19[15]; ///< 0x19
+    s64 m_pName; ///< 0x28
+    s64 m_nameCapacity; ///< 0x30
+    s64 m_pHead; ///< 0x38
+    s64 m_pTail; ///< 0x40
+    u8 m_unk48[8]; ///< 0x48
+    s64 m_pBuffer; ///< 0x50
+    s64 m_pBackup; ///< 0x58
+    u8 m_unk60[8]; ///< 0x60
+    s64 m_pBegin; ///< 0x68
+    s64 m_pEnd; ///< 0x70
+
     ~_DDL_DataStoreReqPostInfoV1();
-    s64 Destroy();
     static s64 Extract(unsigned long a0, long a1);
     s64 Delete();
+    s64 Destroy();
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, 120);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk40, 64);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk48, 72);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk50, 80);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk58, 88);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk60, 96);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk68, 104);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreReqPostInfoV1, m_unk70, 112);
+SIZE_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, 120);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_isSet, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_name, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_nameInline, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_unk19, 25);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pName, 40);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_nameCapacity, 48);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pHead, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pTail, 64);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_unk48, 72);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pBuffer, 80);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pBackup, 88);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_unk60, 96);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pBegin, 104);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreReqPostInfoV1, m_pEnd, 112);

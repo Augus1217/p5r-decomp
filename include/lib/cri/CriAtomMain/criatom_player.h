@@ -3,14 +3,15 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0xB98.
 struct CriAtomPlayerTag
 {
-    u8 unk0[2960];
-    s64 unkb90;
+    u8 unk0[2960]; ///< 0x0
+    s64 voice; ///< 0xB90
 };
 SIZE_ASSERT(CriAtomPlayerTag, 2968);
 OFFSET_ASSERT(CriAtomPlayerTag, unk0, 0);
-OFFSET_ASSERT(CriAtomPlayerTag, unkb90, 2960);
+OFFSET_ASSERT(CriAtomPlayerTag, voice, 2960);
 
 #ifdef __cplusplus
 extern "C" {

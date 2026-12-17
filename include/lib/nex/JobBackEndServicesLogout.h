@@ -4,72 +4,75 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JobBackEndServicesLogout
+/// Size 0x158.
+class JobBackEndServicesLogout
 {
-    s64 m_unk0;
-    u8 m_unk8[144];
-    s64 m_unk98;
-    s32 m_unka0;
-    u8 m_unka4[4];
-    s64 m_unka8;
-    s64 m_unkb0;
-    s64 m_unkb8;
-    s64 m_unkc0;
-    s64 m_unkc8;
-    u8 m_unkd0[4];
-    u8 m_unkd4;
-    u8 m_unkd5[3];
-    s64 m_unkd8;
-    s32 m_unke0;
-    u8 m_unke4[4];
-    s64 m_unke8;
-    s64 m_unkf0;
-    s64 m_unkf8;
-    s64 m_unk100;
-    s64 m_unk108;
-    s64 m_unk110;
-    s64 m_unk118;
-    u8 m_unk120[24];
-    s64 m_unk138;
-    s32 m_unk140;
-    u8 m_unk144[4];
-    s64 m_unk148;
-    s64 m_unk150;
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_unk8[144]; ///< 0x8
+    s64 m_bufferSize; ///< 0x98
+    s32 m_errorCode; ///< 0xA0
+    u8 m_unka4[4]; ///< 0xA4
+    s64 m_pBackEndServices; ///< 0xA8
+    s64 m_pClient; ///< 0xB0
+    s64 m_pStreamManager; ///< 0xB8
+    s64 m_pStream; ///< 0xC0
+    s64 m_callContext; ///< 0xC8
+    u8 m_unkd0[4]; ///< 0xD0
+    u8 m_isDone; ///< 0xD4
+    u8 m_unkd5[3]; ///< 0xD5
+    s64 m_pResponse; ///< 0xD8
+    s32 m_resultCode; ///< 0xE0
+    u8 m_unke4[4]; ///< 0xE4
+    s64 m_pendingList; ///< 0xE8
+    s64 m_pendingListTail; ///< 0xF0
+    s64 m_pSession; ///< 0xF8
+    s64 m_pEndPoint; ///< 0x100
+    s64 m_pCallback; ///< 0x108
+    s64 m_pCredentials; ///< 0x110
+    s64 m_pOptions; ///< 0x118
+    u8 m_unk120[24]; ///< 0x120
+    s64 m_deadline; ///< 0x138
+    s32 m_errorCount; ///< 0x140
+    u8 m_unk144[4]; ///< 0x144
+    s64 m_pResultOut; ///< 0x148
+    s64 m_pServiceInfo; ///< 0x150
+
+    JobBackEndServicesLogout(unsigned int a0, nn::nex::BackEndServices *a1, nn::nex::Credentials *a2);
     ~JobBackEndServicesLogout();
-    JobBackEndServicesLogout(unsigned int a0, nn_nex_BackEndServices*a1, nn_nex_Credentials*a2);
     s64 MarkCredentialsInvalid();
     s64 ProcessSecConnDisconnectionResult();
     s64 TerminateStreamManager();
     void StepReleaseStreams();
 };
 } }
-SIZE_ASSERT(nn_nex_JobBackEndServicesLogout, 344);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk98, 152);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkd4, 212);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkd5, 213);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unke4, 228);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk100, 256);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk108, 264);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk110, 272);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk118, 280);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk120, 288);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk138, 312);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk140, 320);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk144, 324);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk148, 328);
-OFFSET_ASSERT(nn_nex_JobBackEndServicesLogout, m_unk150, 336);
+SIZE_ASSERT(nn::nex::JobBackEndServicesLogout, 344);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_bufferSize, 152);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_errorCode, 160);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pBackEndServices, 168);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pClient, 176);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pStreamManager, 184);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pStream, 192);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_callContext, 200);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unkd0, 208);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_isDone, 212);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unkd5, 213);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pResponse, 216);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_resultCode, 224);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unke4, 228);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pendingList, 232);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pendingListTail, 240);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pSession, 248);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pEndPoint, 256);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pCallback, 264);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pCredentials, 272);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pOptions, 280);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unk120, 288);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_deadline, 312);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_errorCount, 320);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_unk144, 324);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pResultOut, 328);
+OFFSET_ASSERT(nn::nex::JobBackEndServicesLogout, m_pServiceInfo, 336);

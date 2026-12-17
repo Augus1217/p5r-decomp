@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JoinMatchmakeSessionParam
+class JoinMatchmakeSessionParam
 {
+public:
     // layout unknown: no IDB struct
     void Reset();
     ~JoinMatchmakeSessionParam();

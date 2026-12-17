@@ -2,10 +2,10 @@
 #include "app/calendar/cldAlert.h"
 
 INCLUDE_ASM(cldAlertUpdate); // int cldAlertUpdate(int frames)
-INCLUDE_ASM(cldAlertEnqueue); // sub_7235E0_ret_t *cldAlertEnqueue(cldAlertWork_tag *, unsigned int, float)
-INCLUDE_ASM(cldWantedCreate); // __int64 cldWantedCreate(gfdTask_tag *)
-INCLUDE_ASM(wantedUpdate); // __int64 wantedUpdate(gfdTask_tag *id, float deltaTime)
-INCLUDE_ASM(wantedShutdown); // void wantedShutdown(gfdTask_tag *id)
+INCLUDE_ASM(cldAlertEnqueue); // sub_7235E0_ret_t *cldAlertEnqueue(cldAlertWork *, unsigned int, float)
+INCLUDE_ASM(cldWantedCreate); // __int64 cldWantedCreate(gfdTask *)
+INCLUDE_ASM(wantedUpdate); // __int64 wantedUpdate(gfdTask *id, float deltaTime)
+INCLUDE_ASM(wantedShutdown); // void wantedShutdown(gfdTask *id)
 INCLUDE_ASM(cldAlertSetHold); // void cldAlertSetHold(int flags)
 INCLUDE_ASM(cldAlertIsVisible); // int cldAlertIsVisible()
 INCLUDE_ASM(cldAlertSeqAdvance); // void cldAlertSeqAdvance(int flags)

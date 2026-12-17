@@ -3,41 +3,47 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdSaveReadParam_tag
+/// Size 0x30.
+typedef struct gfdSaveReadParam_tag
 {
-    u8 unk0[8];
-    s64 pSlotName;
-    s64 pFileRequests;
-    s64 fileCount;
-    s64 pReadBuf;
-    s64 readSize;
-};
-SIZE_ASSERT(gfdSaveReadParam_tag, 48);
-OFFSET_ASSERT(gfdSaveReadParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdSaveReadParam_tag, pSlotName, 8);
-OFFSET_ASSERT(gfdSaveReadParam_tag, pFileRequests, 16);
-OFFSET_ASSERT(gfdSaveReadParam_tag, fileCount, 24);
-OFFSET_ASSERT(gfdSaveReadParam_tag, pReadBuf, 32);
-OFFSET_ASSERT(gfdSaveReadParam_tag, readSize, 40);
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pSlotName; ///< 0x8
+    s64 pFileRequests; ///< 0x10
+    s64 fileCount; ///< 0x18
+    s64 pReadBuf; ///< 0x20
+    s64 readSize; ///< 0x28
+} gfdSaveReadParam;
+SIZE_ASSERT(gfdSaveReadParam, 48);
+OFFSET_ASSERT(gfdSaveReadParam, state, 0);
+OFFSET_ASSERT(gfdSaveReadParam, unk4, 4);
+OFFSET_ASSERT(gfdSaveReadParam, pSlotName, 8);
+OFFSET_ASSERT(gfdSaveReadParam, pFileRequests, 16);
+OFFSET_ASSERT(gfdSaveReadParam, fileCount, 24);
+OFFSET_ASSERT(gfdSaveReadParam, pReadBuf, 32);
+OFFSET_ASSERT(gfdSaveReadParam, readSize, 40);
 
-struct gfdSaveWriteRequest_tag
+/// Size 0x38.
+typedef struct gfdSaveWriteRequest_tag
 {
-    u8 unk0[8];
-    s64 pSaveData;
-    s64 pFileList;
-    s64 isBusy;
-    s64 status;
-    s64 dataSize;
-    s64 pCallback;
-};
-SIZE_ASSERT(gfdSaveWriteRequest_tag, 56);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, unk0, 0);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, pSaveData, 8);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, pFileList, 16);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, isBusy, 24);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, status, 32);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, dataSize, 40);
-OFFSET_ASSERT(gfdSaveWriteRequest_tag, pCallback, 48);
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pSaveData; ///< 0x8
+    s64 pFileList; ///< 0x10
+    s64 isBusy; ///< 0x18
+    s64 status; ///< 0x20
+    s64 dataSize; ///< 0x28
+    s64 pCallback; ///< 0x30
+} gfdSaveWriteRequest;
+SIZE_ASSERT(gfdSaveWriteRequest, 56);
+OFFSET_ASSERT(gfdSaveWriteRequest, state, 0);
+OFFSET_ASSERT(gfdSaveWriteRequest, unk4, 4);
+OFFSET_ASSERT(gfdSaveWriteRequest, pSaveData, 8);
+OFFSET_ASSERT(gfdSaveWriteRequest, pFileList, 16);
+OFFSET_ASSERT(gfdSaveWriteRequest, isBusy, 24);
+OFFSET_ASSERT(gfdSaveWriteRequest, status, 32);
+OFFSET_ASSERT(gfdSaveWriteRequest, dataSize, 40);
+OFFSET_ASSERT(gfdSaveWriteRequest, pCallback, 48);
 
 #ifdef __cplusplus
 extern "C" {
@@ -46,10 +52,10 @@ s64 gfdSaveCreate(void);
 s64 gfdSaveRelease(void);
 s64 *gfdSaveHandleRegister(s64 a1, s64 **a1_);
 s64 gfdSaveUnregisterHandle(s64 a1);
-void gfdSaveWriteRequestInit(gfdSaveWriteRequest_tag *a0);
-void gfdSaveReadRequestInit(gfdSaveReadParam_tag *a0);
-s64 gfdSaveWrite(s64 a0, gfdSaveWriteRequest_tag *a1);
-s64 gfdSaveRead(s64 a0, gfdSaveReadRequest_tag *a1);
+void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0);
+void gfdSaveReadRequestInit(gfdSaveReadParam *a0);
+s64 gfdSaveWrite(s64 a0, gfdSaveWriteRequest *a1);
+s64 gfdSaveRead(s64 a0, gfdSaveReadRequest *a1);
 #ifdef __cplusplus
 }
 #endif

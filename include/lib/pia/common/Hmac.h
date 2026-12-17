@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct Hmac
+class Hmac
 {
+public:
     // layout unknown: no IDB struct
     Hmac();
     u64 *Initialize(long a0, void const*a1, unsigned int a2);

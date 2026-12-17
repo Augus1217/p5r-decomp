@@ -4,12 +4,13 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct TransportEventHandler
+class TransportEventHandler
 {
+public:
     // layout unknown: no IDB struct
-    s64 Receive(nn_nex_ConnectionOrientedStream*a0, nn_nex_Buffer*a1, nn_nex_StationURL const*a2);
-    s64 ReceiveBroadcast(nn_nex_ConnectionOrientedStream*a0, nn_nex_Buffer*a1, nn_nex_StationURL const*a2);
-    s64 DeviceDiscovery(nn_nex_ConnectionOrientedStream*a0, char*a1);
-    s64 SwitchToRoutingConnection(nn_nex_EndPoint*a0);
+    s64 Receive(nn::nex::ConnectionOrientedStream *a0, nn::nex::Buffer *a1, nn::nex::StationURL const*a2);
+    s64 ReceiveBroadcast(nn::nex::ConnectionOrientedStream *a0, nn::nex::Buffer *a1, nn::nex::StationURL const*a2);
+    s64 DeviceDiscovery(nn::nex::ConnectionOrientedStream *a0, char *a1);
+    s64 SwitchToRoutingConnection(nn::nex::EndPoint *a0);
 };
 } }

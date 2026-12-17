@@ -3,205 +3,209 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSwitchBindingArea_tag
+/// Size 0x78.
+typedef struct appSwitchBindingArea_tag
 {
-    s64 unk0;
-    fldSwitchBindingAreaRef_tag *unk8;
-    u8 unk10[52];
-    f32 posX;
-    f32 posY;
-    f32 width;
-    f32 height;
-    u8 unk54[4];
-    fldSwitchBindingAreaValue_tag *pPoints;
-    s64 pointCount;
-    u8 unk68[8];
-    fldSwitchBindingAreaLink_tag *unk70;
-};
-SIZE_ASSERT(appSwitchBindingArea_tag, 120);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk0, 0);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk8, 8);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk10, 16);
-OFFSET_ASSERT(appSwitchBindingArea_tag, posX, 68);
-OFFSET_ASSERT(appSwitchBindingArea_tag, posY, 72);
-OFFSET_ASSERT(appSwitchBindingArea_tag, width, 76);
-OFFSET_ASSERT(appSwitchBindingArea_tag, height, 80);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk54, 84);
-OFFSET_ASSERT(appSwitchBindingArea_tag, pPoints, 88);
-OFFSET_ASSERT(appSwitchBindingArea_tag, pointCount, 96);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk68, 104);
-OFFSET_ASSERT(appSwitchBindingArea_tag, unk70, 112);
+    s64 unk0; ///< 0x0
+    fldSwitchBindingAreaRef *unk8; ///< 0x8
+    u8 unk10[52]; ///< 0x10
+    f32 posX; ///< 0x44
+    f32 posY; ///< 0x48
+    f32 width; ///< 0x4C
+    f32 height; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    fldSwitchBindingAreaValue *pPoints; ///< 0x58
+    s64 pointCount; ///< 0x60
+    u8 unk68[8]; ///< 0x68
+    fldSwitchBindingAreaLink *unk70; ///< 0x70
+} appSwitchBindingArea;
+SIZE_ASSERT(appSwitchBindingArea, 120);
+OFFSET_ASSERT(appSwitchBindingArea, unk0, 0);
+OFFSET_ASSERT(appSwitchBindingArea, unk8, 8);
+OFFSET_ASSERT(appSwitchBindingArea, unk10, 16);
+OFFSET_ASSERT(appSwitchBindingArea, posX, 68);
+OFFSET_ASSERT(appSwitchBindingArea, posY, 72);
+OFFSET_ASSERT(appSwitchBindingArea, width, 76);
+OFFSET_ASSERT(appSwitchBindingArea, height, 80);
+OFFSET_ASSERT(appSwitchBindingArea, unk54, 84);
+OFFSET_ASSERT(appSwitchBindingArea, pPoints, 88);
+OFFSET_ASSERT(appSwitchBindingArea, pointCount, 96);
+OFFSET_ASSERT(appSwitchBindingArea, unk68, 104);
+OFFSET_ASSERT(appSwitchBindingArea, unk70, 112);
 
-struct fldKeyhelpSlotRef_tag
+/// Size 0x8.
+typedef struct fldKeyhelpSlotRef_tag
 {
-    u8 unk0[4];
-    s32 posY;
-};
-SIZE_ASSERT(fldKeyhelpSlotRef_tag, 8);
-OFFSET_ASSERT(fldKeyhelpSlotRef_tag, unk0, 0);
-OFFSET_ASSERT(fldKeyhelpSlotRef_tag, posY, 4);
+    f32 posX; ///< 0x0
+    s32 posY; ///< 0x4
+} fldKeyhelpSlotRef;
+SIZE_ASSERT(fldKeyhelpSlotRef, 8);
+OFFSET_ASSERT(fldKeyhelpSlotRef, posX, 0);
+OFFSET_ASSERT(fldKeyhelpSlotRef, posY, 4);
 
-struct fldRainDirVecList_tag
+/// Size 0x68.
+typedef struct fldRainDirVecList_tag
 {
-    u8 unk0[88];
-    gameRainTextureValue_tag *pVecs;
-    s64 vecCount;
-};
-SIZE_ASSERT(fldRainDirVecList_tag, 104);
-OFFSET_ASSERT(fldRainDirVecList_tag, unk0, 0);
-OFFSET_ASSERT(fldRainDirVecList_tag, pVecs, 88);
-OFFSET_ASSERT(fldRainDirVecList_tag, vecCount, 96);
+    u8 unk0[16]; ///< 0x0
+    s8 isEnabled; ///< 0x10
+    u8 unk11[71]; ///< 0x11
+    gameRainTextureValue *pVecs; ///< 0x58
+    s64 vecCount; ///< 0x60
+} fldRainDirVecList;
+SIZE_ASSERT(fldRainDirVecList, 104);
+OFFSET_ASSERT(fldRainDirVecList, unk0, 0);
+OFFSET_ASSERT(fldRainDirVecList, isEnabled, 16);
+OFFSET_ASSERT(fldRainDirVecList, unk11, 17);
+OFFSET_ASSERT(fldRainDirVecList, pVecs, 88);
+OFFSET_ASSERT(fldRainDirVecList, vecCount, 96);
 
-struct fldScrKeyBinding_tag
+/// Size 0x68.
+typedef struct fldScrKeyBinding_tag
 {
-    u8 unk0[88];
-    s64 pVertex;
-    s64 bindingKey;
-};
-SIZE_ASSERT(fldScrKeyBinding_tag, 104);
-OFFSET_ASSERT(fldScrKeyBinding_tag, unk0, 0);
-OFFSET_ASSERT(fldScrKeyBinding_tag, pVertex, 88);
-OFFSET_ASSERT(fldScrKeyBinding_tag, bindingKey, 96);
+    u8 unk0[88]; ///< 0x0
+    s64 pVertex; ///< 0x58
+    s64 bindingKey; ///< 0x60
+} fldScrKeyBinding;
+SIZE_ASSERT(fldScrKeyBinding, 104);
+OFFSET_ASSERT(fldScrKeyBinding, unk0, 0);
+OFFSET_ASSERT(fldScrKeyBinding, pVertex, 88);
+OFFSET_ASSERT(fldScrKeyBinding, bindingKey, 96);
 
-struct fldSelectRectAllocator_tag
+/// Size 0x8.
+typedef struct fldSelectRectAllocator_tag
 {
-    fldSelectRectNode_tag *pFirstNode;
-};
-SIZE_ASSERT(fldSelectRectAllocator_tag, 8);
-OFFSET_ASSERT(fldSelectRectAllocator_tag, pFirstNode, 0);
+    fldSelectRectNode *pFirstNode; ///< 0x0
+} fldSelectRectAllocator;
+SIZE_ASSERT(fldSelectRectAllocator, 8);
+OFFSET_ASSERT(fldSelectRectAllocator, pFirstNode, 0);
 
-struct fldSelectRectNode_tag
+/// Size 0x20.
+typedef struct fldSelectRectNode_tag
 {
-    u8 unk0[16];
-    s64 pPrev;
-    s64 pNext;
-};
-SIZE_ASSERT(fldSelectRectNode_tag, 32);
-OFFSET_ASSERT(fldSelectRectNode_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectRectNode_tag, pPrev, 16);
-OFFSET_ASSERT(fldSelectRectNode_tag, pNext, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pPrev; ///< 0x10
+    s64 pNext; ///< 0x18
+} fldSelectRectNode;
+SIZE_ASSERT(fldSelectRectNode, 32);
+OFFSET_ASSERT(fldSelectRectNode, unk0, 0);
+OFFSET_ASSERT(fldSelectRectNode, pPrev, 16);
+OFFSET_ASSERT(fldSelectRectNode, pNext, 24);
 
-struct fldSelectRect_tag
+/// Size 0x78.
+typedef struct fldSelectRect_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-    u8 unk11[3];
-    s32 unk14;
-    u8 unk18[64];
-    void *pVertexBuf;
-    s64 vertexNum;
-    u8 unk68[8];
-    fldSelectRectAllocator_tag *pAllocator;
-};
-SIZE_ASSERT(fldSelectRect_tag, 120);
-OFFSET_ASSERT(fldSelectRect_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectRect_tag, unk10, 16);
-OFFSET_ASSERT(fldSelectRect_tag, unk11, 17);
-OFFSET_ASSERT(fldSelectRect_tag, unk14, 20);
-OFFSET_ASSERT(fldSelectRect_tag, unk18, 24);
-OFFSET_ASSERT(fldSelectRect_tag, pVertexBuf, 88);
-OFFSET_ASSERT(fldSelectRect_tag, vertexNum, 96);
-OFFSET_ASSERT(fldSelectRect_tag, unk68, 104);
-OFFSET_ASSERT(fldSelectRect_tag, pAllocator, 112);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 unk14; ///< 0x14
+    u8 unk18[64]; ///< 0x18
+    void *pVertexBuf; ///< 0x58
+    s64 vertexNum; ///< 0x60
+    u8 unk68[8]; ///< 0x68
+    fldSelectRectAllocator *pAllocator; ///< 0x70
+} fldSelectRect;
+SIZE_ASSERT(fldSelectRect, 120);
+OFFSET_ASSERT(fldSelectRect, unk0, 0);
+OFFSET_ASSERT(fldSelectRect, unk10, 16);
+OFFSET_ASSERT(fldSelectRect, unk11, 17);
+OFFSET_ASSERT(fldSelectRect, unk14, 20);
+OFFSET_ASSERT(fldSelectRect, unk18, 24);
+OFFSET_ASSERT(fldSelectRect, pVertexBuf, 88);
+OFFSET_ASSERT(fldSelectRect, vertexNum, 96);
+OFFSET_ASSERT(fldSelectRect, unk68, 104);
+OFFSET_ASSERT(fldSelectRect, pAllocator, 112);
 
-struct fldSelectValueSet_tag
+/// Size 0x60.
+typedef struct fldSelectValueSet_tag
 {
-    u8 unk0[88];
-    s64 pValues;
-};
-SIZE_ASSERT(fldSelectValueSet_tag, 96);
-OFFSET_ASSERT(fldSelectValueSet_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectValueSet_tag, pValues, 88);
+    u8 unk0[16]; ///< 0x0
+    s8 isEnabled; ///< 0x10
+    u8 unk11[71]; ///< 0x11
+    s64 pValues; ///< 0x58
+} fldSelectValueSet;
+SIZE_ASSERT(fldSelectValueSet, 96);
+OFFSET_ASSERT(fldSelectValueSet, unk0, 0);
+OFFSET_ASSERT(fldSelectValueSet, isEnabled, 16);
+OFFSET_ASSERT(fldSelectValueSet, unk11, 17);
+OFFSET_ASSERT(fldSelectValueSet, pValues, 88);
 
 #ifdef __cplusplus
-struct fldSwitchBindingArea
+/// Size 0x8.
+class fldSwitchBindingArea
 {
+public:
     virtual ~fldSwitchBindingArea();
-    virtual s64 HitTest(float*a0);
-    virtual void Init(int*a0, char a1);
+    virtual s64 HitTest(float *a0);
+    virtual void Init(int *a0, char a1);
     virtual s64 Render();
 };
-#else
-struct fldSwitchBindingArea
-{
-    fldSwitchBindingArea_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldSwitchBindingArea, 8);
+#endif
 
-struct fldSwitchBindingAreaLinkNode_tag
+/// Size 0x20.
+typedef struct fldSwitchBindingAreaLinkNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldSwitchBindingAreaLinkNode_tag, 32);
-OFFSET_ASSERT(fldSwitchBindingAreaLinkNode_tag, unk0, 0);
-OFFSET_ASSERT(fldSwitchBindingAreaLinkNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldSwitchBindingAreaLinkNode;
+SIZE_ASSERT(fldSwitchBindingAreaLinkNode, 32);
+OFFSET_ASSERT(fldSwitchBindingAreaLinkNode, unk0, 0);
+OFFSET_ASSERT(fldSwitchBindingAreaLinkNode, unk18, 24);
 
-struct fldSwitchBindingAreaLink_tag
+/// Size 0x8.
+typedef struct fldSwitchBindingAreaLink_tag
 {
-    fldSwitchBindingAreaLinkNode_tag *unk0;
-};
-SIZE_ASSERT(fldSwitchBindingAreaLink_tag, 8);
-OFFSET_ASSERT(fldSwitchBindingAreaLink_tag, unk0, 0);
+    fldSwitchBindingAreaLinkNode *unk0; ///< 0x0
+} fldSwitchBindingAreaLink;
+SIZE_ASSERT(fldSwitchBindingAreaLink, 8);
+OFFSET_ASSERT(fldSwitchBindingAreaLink, unk0, 0);
 
-struct fldSwitchBindingAreaRefNode_tag
+/// Size 0x20.
+typedef struct fldSwitchBindingAreaRefNode_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(fldSwitchBindingAreaRefNode_tag, 32);
-OFFSET_ASSERT(fldSwitchBindingAreaRefNode_tag, unk0, 0);
-OFFSET_ASSERT(fldSwitchBindingAreaRefNode_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} fldSwitchBindingAreaRefNode;
+SIZE_ASSERT(fldSwitchBindingAreaRefNode, 32);
+OFFSET_ASSERT(fldSwitchBindingAreaRefNode, unk0, 0);
+OFFSET_ASSERT(fldSwitchBindingAreaRefNode, unk18, 24);
 
-struct fldSwitchBindingAreaRef_tag
+/// Size 0x8.
+typedef struct fldSwitchBindingAreaRef_tag
 {
-    fldSwitchBindingAreaRefNode_tag *unk0;
-};
-SIZE_ASSERT(fldSwitchBindingAreaRef_tag, 8);
-OFFSET_ASSERT(fldSwitchBindingAreaRef_tag, unk0, 0);
+    fldSwitchBindingAreaRefNode *unk0; ///< 0x0
+} fldSwitchBindingAreaRef;
+SIZE_ASSERT(fldSwitchBindingAreaRef, 8);
+OFFSET_ASSERT(fldSwitchBindingAreaRef, unk0, 0);
 
-struct fldSwitchBindingAreaValue_tag
+/// Size 0x8.
+typedef struct fldSwitchBindingAreaValue_tag
 {
-    u8 unk0[4];
-    f32 unk4;
-};
-SIZE_ASSERT(fldSwitchBindingAreaValue_tag, 8);
-OFFSET_ASSERT(fldSwitchBindingAreaValue_tag, unk0, 0);
-OFFSET_ASSERT(fldSwitchBindingAreaValue_tag, unk4, 4);
+    u8 unk0[4]; ///< 0x0
+    f32 unk4; ///< 0x4
+} fldSwitchBindingAreaValue;
+SIZE_ASSERT(fldSwitchBindingAreaValue, 8);
+OFFSET_ASSERT(fldSwitchBindingAreaValue, unk0, 0);
+OFFSET_ASSERT(fldSwitchBindingAreaValue, unk4, 4);
 
-struct fldSwitchBindingArea_vtbl
+/// Size 0x8.
+typedef struct gameRainTextureValue_tag
 {
-    s64(*dtor)(void);
-    s64(*dtor_del)(s64);
-    s64(*HitTest)(f32 *);
-    s64(*Init)(void);
-    s64(*Render)(void);
-};
-SIZE_ASSERT(fldSwitchBindingArea_vtbl, 40);
-OFFSET_ASSERT(fldSwitchBindingArea_vtbl, dtor, 0);
-OFFSET_ASSERT(fldSwitchBindingArea_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldSwitchBindingArea_vtbl, HitTest, 16);
-OFFSET_ASSERT(fldSwitchBindingArea_vtbl, Init, 24);
-OFFSET_ASSERT(fldSwitchBindingArea_vtbl, Render, 32);
-
-struct gameRainTextureValue_tag
-{
-    u8 unk0[4];
-    f32 value;
-};
-SIZE_ASSERT(gameRainTextureValue_tag, 8);
-OFFSET_ASSERT(gameRainTextureValue_tag, unk0, 0);
-OFFSET_ASSERT(gameRainTextureValue_tag, value, 4);
+    f32 x; ///< 0x0
+    f32 value; ///< 0x4
+} gameRainTextureValue;
+SIZE_ASSERT(gameRainTextureValue, 8);
+OFFSET_ASSERT(gameRainTextureValue, x, 0);
+OFFSET_ASSERT(gameRainTextureValue, value, 4);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef_tag *a1, s32 a2);
-f32 *fldSelectRectCopyVertices(fldSelectRect_tag *a0, s64 *a1);
-f32 fldSelectRectGetVertexX(fldSelectValueSet_tag *a0, s32 a1);
-f32 fldRainDirVecListGetMeanX(fldRainDirVecList_tag *a0);
-f32 *fldSelectRectMove(fldScrKeyBinding_tag *a0, f32 *a1);
+f32 *fldSelectRectSetVertices(void *a0, fldKeyhelpSlotRef *a1, s32 a2);
+f32 *fldSelectRectCopyVertices(fldSelectRect *a0, s64 *a1);
+f32 fldSelectRectGetVertexX(fldSelectValueSet *a0, s32 a1);
+f32 fldRainDirVecListGetMeanX(fldRainDirVecList *a0);
+f32 *fldSelectRectMove(fldScrKeyBinding *a0, f32 *a1);
 #ifdef __cplusplus
 }
 #endif

@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN20appSaveSettingsBlock7GetSizeEv); // __int64 appSaveSettingsBloc
 INCLUDE_ASM(_ZN20appSaveSettingsBlock4LoadEv); // bool appSaveSettingsBlock::Load(appSaveSettingsBlock *this)
 INCLUDE_ASM(_ZN17gameDeviceLoadJob7ProcessEv); // bool gameDeviceLoadJob::Process(appSaveSettingsBlock *this)
 INCLUDE_ASM(_ZN17gameDeviceLoadJob6FinishEv); // __int64 gameDeviceLoadJob::Finish(appSaveSettingsBlock *this)
-INCLUDE_ASM(appDeviceCompareRecordKey); // __int64 appDeviceCompareRecordKey(appRecordKeyLeft_tag *, appRecordKeyRight_tag *)
+INCLUDE_ASM(appDeviceCompareRecordKey); // __int64 appDeviceCompareRecordKey(appRecordKeyLeft *, appRecordKeyRight *)

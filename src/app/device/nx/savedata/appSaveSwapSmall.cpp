@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN16appSaveSwapSmall7GetSizeEv); // unsigned __int64 appSaveSwapSma
 INCLUDE_ASM(_ZN16appSaveSwapSmall4ReadEv); // bool appSaveSwapSmall::Read(appSaveSwapSmall *this)
 INCLUDE_ASM(_ZN17gameDeviceLoadCmd7ProcessEv); // bool gameDeviceLoadCmd::Process(appSaveSwapSmall *this)
 INCLUDE_ASM(_ZN17gameDeviceLoadCmd6FinishEv); // __int64 gameDeviceLoadCmd::Finish(appSaveSwapSmall *this)
-INCLUDE_ASM(appDeviceCompareItemKey); // __int64 appDeviceCompareItemKey(appItemKeyLeft_tag *, appItemKeyRight_tag *)
+INCLUDE_ASM(appDeviceCompareItemKey); // __int64 appDeviceCompareItemKey(appItemKeyLeft *, appItemKeyRight *)

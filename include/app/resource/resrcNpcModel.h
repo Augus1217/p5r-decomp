@@ -3,45 +3,46 @@
 #include "types.h"
 #include "forward.h"
 
-struct resrcNpcModelTbl_tag
+/// Size 0x18.
+typedef struct resrcNpcModelTbl_tag
 {
-    s16 index;
-    s16 flags;
-    s16 major;
-    u8 minor;
-    u8 sub;
-    s16 attach_major;
-    u8 attach_minor;
-    u8 umbrella;
-    s16 attach_major2;
-    u8 attach_minor2;
-    u8 anim_type;
-    s16 anim_base;
-    s16 anim_add;
-    s16 anim_base_rain;
-    s16 anim_add_rain;
-};
-SIZE_ASSERT(resrcNpcModelTbl_tag, 24);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, index, 0);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, flags, 2);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, major, 4);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, minor, 6);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, sub, 7);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, attach_major, 8);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, attach_minor, 10);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, umbrella, 11);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, attach_major2, 12);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, attach_minor2, 14);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, anim_type, 15);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, anim_base, 16);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, anim_add, 18);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, anim_base_rain, 20);
-OFFSET_ASSERT(resrcNpcModelTbl_tag, anim_add_rain, 22);
+    s16 index; ///< 0x0
+    s16 flags; ///< 0x2
+    s16 major; ///< 0x4
+    u8 minor; ///< 0x6
+    u8 sub; ///< 0x7
+    s16 attach_major; ///< 0x8
+    u8 attach_minor; ///< 0xA
+    u8 umbrella; ///< 0xB
+    s16 attach_major2; ///< 0xC
+    u8 attach_minor2; ///< 0xE
+    u8 anim_type; ///< 0xF
+    s16 anim_base; ///< 0x10
+    s16 anim_add; ///< 0x12
+    s16 anim_base_rain; ///< 0x14
+    s16 anim_add_rain; ///< 0x16
+} resrcNpcModelTbl_t;
+SIZE_ASSERT(resrcNpcModelTbl_t, 24);
+OFFSET_ASSERT(resrcNpcModelTbl_t, index, 0);
+OFFSET_ASSERT(resrcNpcModelTbl_t, flags, 2);
+OFFSET_ASSERT(resrcNpcModelTbl_t, major, 4);
+OFFSET_ASSERT(resrcNpcModelTbl_t, minor, 6);
+OFFSET_ASSERT(resrcNpcModelTbl_t, sub, 7);
+OFFSET_ASSERT(resrcNpcModelTbl_t, attach_major, 8);
+OFFSET_ASSERT(resrcNpcModelTbl_t, attach_minor, 10);
+OFFSET_ASSERT(resrcNpcModelTbl_t, umbrella, 11);
+OFFSET_ASSERT(resrcNpcModelTbl_t, attach_major2, 12);
+OFFSET_ASSERT(resrcNpcModelTbl_t, attach_minor2, 14);
+OFFSET_ASSERT(resrcNpcModelTbl_t, anim_type, 15);
+OFFSET_ASSERT(resrcNpcModelTbl_t, anim_base, 16);
+OFFSET_ASSERT(resrcNpcModelTbl_t, anim_add, 18);
+OFFSET_ASSERT(resrcNpcModelTbl_t, anim_base_rain, 20);
+OFFSET_ASSERT(resrcNpcModelTbl_t, anim_add_rain, 22);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-resrcNpcModelTbl_tag *resrcNpcModelTableGet(s32 index);
+resrcNpcModelTbl_t *resrcNpcModelTableGet(s32 index);
 void resrcNpcModelTableFree(void);
 s64 resrcNpcModelTableRead(void);
 #ifdef __cplusplus

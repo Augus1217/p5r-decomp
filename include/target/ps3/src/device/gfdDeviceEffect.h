@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x18.
 struct gfdDevice_FC4ED0_ret_t
 {
-    u8 unk0[16];
-    s64 pBuffer;
+    u8 unk0[16]; ///< 0x0
+    s64 pBuffer; ///< 0x10
 };
 SIZE_ASSERT(gfdDevice_FC4ED0_ret_t, 24);
 OFFSET_ASSERT(gfdDevice_FC4ED0_ret_t, unk0, 0);

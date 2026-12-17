@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void criAtomPlayer_Update(void);
 s64 criAtomPlayer_GetState(void);
-void cri_12884A0(void);
+void criMv_noop(void);
 s64 criAtomPlayer_GetNumChannels(void);
 void criAtomPlayer_Pause(void);
 void criAtomPlayer_Resume(void);
@@ -18,6 +18,7 @@ s64 criAtomPlayer_GetSamplingRate(void);
 void criAtomExPlayer_Stub(void);
 s64 criAtomExPlayer_GetCount(void);
 s64 criAtomVoice_GetNativeInterface(void);
+s64 criAtomVoice_SetNativeInterface(s64 result);
 void *criAtomExPlayer_SetWorkBuffer(void);
 void *criAtomVoice_GetFallbackInterface(void);
 s64 criAtomExPlayer_GetOptions(void);

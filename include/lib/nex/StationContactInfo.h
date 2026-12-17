@@ -4,21 +4,26 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct StationContactInfo
+/// Size 0x30.
+class StationContactInfo
 {
-    s64 m_unk0;
-    u8 m_unk8[16];
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pStationUrl; ///< 0x10
+    s64 m_listNext; ///< 0x18
+    s64 m_listPrev; ///< 0x20
+    s64 m_listCount; ///< 0x28
+
+    s64 AddURL(nn::nex::StationURL const&a0);
     ~StationContactInfo();
-    s64 AddURL(nn_nex_StationURL const&a0);
-    s64 SortAndFilterTarget(nn_nex_StationContactInfo&a0) const;
+    s64 SortAndFilterTarget(nn::nex::StationContactInfo &a0) const;
 };
 } }
-SIZE_ASSERT(nn_nex_StationContactInfo, 48);
-OFFSET_ASSERT(nn_nex_StationContactInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_StationContactInfo, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_StationContactInfo, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_StationContactInfo, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_StationContactInfo, m_unk28, 40);
+SIZE_ASSERT(nn::nex::StationContactInfo, 48);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_pStationUrl, 16);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_listNext, 24);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_listPrev, 32);
+OFFSET_ASSERT(nn::nex::StationContactInfo, m_listCount, 40);

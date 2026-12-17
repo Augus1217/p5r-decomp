@@ -4,93 +4,65 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Unit_pos_fields
+/// Size 0x80.
+class CutsceneCmd_Unit_pos
 {
-    u8 m_Data[120];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_pos_fields, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_fields, m_Data, 0);
+public:
+    u8 m_Data[120]; ///< 0x8
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_pos
-{
-    btl_event_CutsceneCmd_Unit_pos_fields fields;
     virtual ~CutsceneCmd_Unit_pos();
-    virtual void Load(void**reader);
-    virtual void Update(btl_event_CutsceneCmdPackage*a0);
+    virtual void Load(void **reader);
+    virtual s64 vf3();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Update(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Unit_pos();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_pos, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_pos, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_pos, m_Data, 8);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_pos_vtbl
+/// Size 0x10.
+typedef struct btlCutscenePosLink_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_pos_vtbl, ReadBaseData, 120);
+    u8 unk0[8]; ///< 0x0
+    s64 pNode; ///< 0x8
+} btlCutscenePosLink;
+SIZE_ASSERT(btlCutscenePosLink, 16);
+OFFSET_ASSERT(btlCutscenePosLink, unk0, 0);
+OFFSET_ASSERT(btlCutscenePosLink, pNode, 8);
 
-struct btlCutscenePosLink_tag
+/// Size 0x58.
+typedef struct btlCutscenePosPackageParam_tag
 {
-    u8 unk0[8];
-    s64 pNode;
-};
-SIZE_ASSERT(btlCutscenePosLink_tag, 16);
-OFFSET_ASSERT(btlCutscenePosLink_tag, unk0, 0);
-OFFSET_ASSERT(btlCutscenePosLink_tag, pNode, 8);
+    u8 unk0[80]; ///< 0x0
+    btlCutscenePosUnitNode *pUnitList; ///< 0x50
+} btlCutscenePosPackageParam;
+SIZE_ASSERT(btlCutscenePosPackageParam, 88);
+OFFSET_ASSERT(btlCutscenePosPackageParam, unk0, 0);
+OFFSET_ASSERT(btlCutscenePosPackageParam, pUnitList, 80);
 
-struct btlCutscenePosPackageParam_tag
+/// Size 0x28.
+typedef struct btlCutscenePosUnitNode_tag
 {
-    u8 unk0[80];
-    btlCutscenePosUnitNode_tag *pUnitList;
-};
-SIZE_ASSERT(btlCutscenePosPackageParam_tag, 88);
-OFFSET_ASSERT(btlCutscenePosPackageParam_tag, unk0, 0);
-OFFSET_ASSERT(btlCutscenePosPackageParam_tag, pUnitList, 80);
-
-struct btlCutscenePosUnitNode_tag
-{
-    u8 unk0[32];
-    btlCutscenePosLink_tag *pLink;
-};
-SIZE_ASSERT(btlCutscenePosUnitNode_tag, 40);
-OFFSET_ASSERT(btlCutscenePosUnitNode_tag, unk0, 0);
-OFFSET_ASSERT(btlCutscenePosUnitNode_tag, pLink, 32);
+    void *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlCutscenePosLink *pLink; ///< 0x20
+} btlCutscenePosUnitNode;
+SIZE_ASSERT(btlCutscenePosUnitNode, 40);
+OFFSET_ASSERT(btlCutscenePosUnitNode, pNext, 0);
+OFFSET_ASSERT(btlCutscenePosUnitNode, unk8, 8);
+OFFSET_ASSERT(btlCutscenePosUnitNode, pLink, 32);
 
 extern "C" {
-void btlCutsceneCmdDestructUnitList(btl_event_CutsceneCmd_Unit_state *a0);
+void btlCutsceneCmdDestructUnitList(btl::event::CutsceneCmd_Unit_state *a0);
 }

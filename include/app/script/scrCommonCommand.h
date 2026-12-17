@@ -102,7 +102,7 @@ s64 scrCommand_CAMERA_SET_RESRC(void);
 s32 scrCallCalendar(void);
 s32 scr_SET_DBG_DAY(void);
 s32 scr_SET_NEXT_DAY(void);
-gfdTask_tag *cldBalentianToByeByeStartProcess(void);
+gfdTask *cldBalentianToByeByeStartProcess(void);
 s32 scr_GET_MONTH(void);
 s32 scr_GET_DAY(void);
 s32 scr_GET_TOTAL_DAY(void);

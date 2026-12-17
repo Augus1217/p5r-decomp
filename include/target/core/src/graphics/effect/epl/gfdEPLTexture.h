@@ -4,111 +4,118 @@
 #include "forward.h"
 #include "app/data/datUnit.h"
 
-struct gfdEPLBoardGridParam_tag
+/// Size 0x2C.
+typedef struct gfdEPLBoardGridParam_tag
 {
-    u8 flags;
-    u8 unk1[11];
-    f32 scale;
-    u8 unk10[8];
-    s32 colNum;
-    u8 unk1c[4];
-    f32 cellSizeX;
-    f32 cellSizeY;
-    s32 maxCount;
-};
-SIZE_ASSERT(gfdEPLBoardGridParam_tag, 44);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, flags, 0);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, unk1, 1);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, scale, 12);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, unk10, 16);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, colNum, 24);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, unk1c, 28);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, cellSizeX, 32);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, cellSizeY, 36);
-OFFSET_ASSERT(gfdEPLBoardGridParam_tag, maxCount, 40);
+    u8 flags; ///< 0x0
+    u8 unk1[11]; ///< 0x1
+    f32 scale; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s32 colNum; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 cellSizeX; ///< 0x20
+    f32 cellSizeY; ///< 0x24
+    s32 maxCount; ///< 0x28
+} gfdEPLBoardGridParam;
+SIZE_ASSERT(gfdEPLBoardGridParam, 44);
+OFFSET_ASSERT(gfdEPLBoardGridParam, flags, 0);
+OFFSET_ASSERT(gfdEPLBoardGridParam, unk1, 1);
+OFFSET_ASSERT(gfdEPLBoardGridParam, scale, 12);
+OFFSET_ASSERT(gfdEPLBoardGridParam, unk10, 16);
+OFFSET_ASSERT(gfdEPLBoardGridParam, colNum, 24);
+OFFSET_ASSERT(gfdEPLBoardGridParam, unk1c, 28);
+OFFSET_ASSERT(gfdEPLBoardGridParam, cellSizeX, 32);
+OFFSET_ASSERT(gfdEPLBoardGridParam, cellSizeY, 36);
+OFFSET_ASSERT(gfdEPLBoardGridParam, maxCount, 40);
 
-struct gfdEPLBoardTiming_tag
+/// Size 0x10.
+typedef struct gfdEPLBoardTiming_tag
 {
-    f32 posX;
-    f32 posY;
-    s32 scaleX;
-    s32 scaleY;
-};
-SIZE_ASSERT(gfdEPLBoardTiming_tag, 16);
-OFFSET_ASSERT(gfdEPLBoardTiming_tag, posX, 0);
-OFFSET_ASSERT(gfdEPLBoardTiming_tag, posY, 4);
-OFFSET_ASSERT(gfdEPLBoardTiming_tag, scaleX, 8);
-OFFSET_ASSERT(gfdEPLBoardTiming_tag, scaleY, 12);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 scaleX; ///< 0x8
+    s32 scaleY; ///< 0xC
+} gfdEPLBoardTiming;
+SIZE_ASSERT(gfdEPLBoardTiming, 16);
+OFFSET_ASSERT(gfdEPLBoardTiming, posX, 0);
+OFFSET_ASSERT(gfdEPLBoardTiming, posY, 4);
+OFFSET_ASSERT(gfdEPLBoardTiming, scaleX, 8);
+OFFSET_ASSERT(gfdEPLBoardTiming, scaleY, 12);
 
-struct gfdEPLTextureHeader_tag
+/// Size 0x10.
+typedef struct gfdEPLTextureHeader_tag
 {
-    s32 flags;
-    s32 intervalW;
-    s32 intervalH;
-    s32 fps;
-};
-SIZE_ASSERT(gfdEPLTextureHeader_tag, 16);
-OFFSET_ASSERT(gfdEPLTextureHeader_tag, flags, 0);
-OFFSET_ASSERT(gfdEPLTextureHeader_tag, intervalW, 4);
-OFFSET_ASSERT(gfdEPLTextureHeader_tag, intervalH, 8);
-OFFSET_ASSERT(gfdEPLTextureHeader_tag, fps, 12);
+    s32 flags; ///< 0x0
+    s32 intervalW; ///< 0x4
+    s32 intervalH; ///< 0x8
+    s32 fps; ///< 0xC
+} gfdEPLTextureHeader;
+SIZE_ASSERT(gfdEPLTextureHeader, 16);
+OFFSET_ASSERT(gfdEPLTextureHeader, flags, 0);
+OFFSET_ASSERT(gfdEPLTextureHeader, intervalW, 4);
+OFFSET_ASSERT(gfdEPLTextureHeader, intervalH, 8);
+OFFSET_ASSERT(gfdEPLTextureHeader, fps, 12);
 
-struct gfdEPLTexture_tag
+/// Size 0x30.
+typedef struct gfdEPLTexture_tag
 {
-    gfdEPLTextureHeader_tag header;
-    gfdEPLTexture_tag_10_t *asset;
-    s32 repeatW;
-    s32 repeatH;
-    f32 pitchW;
-    f32 pitchH;
-    s32 length;
-    gfdReference_tag ref;
-};
-SIZE_ASSERT(gfdEPLTexture_tag, 48);
-OFFSET_ASSERT(gfdEPLTexture_tag, header, 0);
-OFFSET_ASSERT(gfdEPLTexture_tag, asset, 16);
-OFFSET_ASSERT(gfdEPLTexture_tag, repeatW, 24);
-OFFSET_ASSERT(gfdEPLTexture_tag, repeatH, 28);
-OFFSET_ASSERT(gfdEPLTexture_tag, pitchW, 32);
-OFFSET_ASSERT(gfdEPLTexture_tag, pitchH, 36);
-OFFSET_ASSERT(gfdEPLTexture_tag, length, 40);
-OFFSET_ASSERT(gfdEPLTexture_tag, ref, 44);
+    gfdEPLTextureHeader header; ///< 0x0
+    gfdEPLTexture_tag_10_t *asset; ///< 0x10
+    s32 repeatW; ///< 0x18
+    s32 repeatH; ///< 0x1C
+    f32 pitchW; ///< 0x20
+    f32 pitchH; ///< 0x24
+    s32 length; ///< 0x28
+    gfdReference ref; ///< 0x2C
+} gfdEPLTexture;
+SIZE_ASSERT(gfdEPLTexture, 48);
+OFFSET_ASSERT(gfdEPLTexture, header, 0);
+OFFSET_ASSERT(gfdEPLTexture, asset, 16);
+OFFSET_ASSERT(gfdEPLTexture, repeatW, 24);
+OFFSET_ASSERT(gfdEPLTexture, repeatH, 28);
+OFFSET_ASSERT(gfdEPLTexture, pitchW, 32);
+OFFSET_ASSERT(gfdEPLTexture, pitchH, 36);
+OFFSET_ASSERT(gfdEPLTexture, length, 40);
+OFFSET_ASSERT(gfdEPLTexture, ref, 44);
 
+/// Size 0x20.
 struct gfdEPLTexture_tag_10_t
 {
-    u8 unk0[24];
-    gfdEPLTexture_tag_10_t_18_t *pTexInfo;
+    u8 unk0[24]; ///< 0x0
+    gfdEPLTexture_tag_10_t_18_t *pTexInfo; ///< 0x18
 };
 SIZE_ASSERT(gfdEPLTexture_tag_10_t, 32);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t, pTexInfo, 24);
 
+/// Size 0x10.
 struct gfdEPLTexture_tag_10_t_18_t
 {
-    u8 unk0[8];
-    s64 pDesc;
+    u8 unk0[8]; ///< 0x0
+    s64 pDesc; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLTexture_tag_10_t_18_t, 16);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, unk0, 0);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, pDesc, 8);
 
-struct gfdResource_tag
+/// Size 0x18.
+typedef struct gfdResource_tag
 {
-    u8 unk0[16];
-    s64 pAsset;
-};
-SIZE_ASSERT(gfdResource_tag, 24);
-OFFSET_ASSERT(gfdResource_tag, unk0, 0);
-OFFSET_ASSERT(gfdResource_tag, pAsset, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pAsset; ///< 0x10
+} gfdResource;
+SIZE_ASSERT(gfdResource, 24);
+OFFSET_ASSERT(gfdResource, unk0, 0);
+OFFSET_ASSERT(gfdResource, pAsset, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEPLTexturePrepare(gfdEPLTexture_tag *pEPT);
-s64 gfdGridGetCellPos(gfdEPLBoardGridParam_tag *a0, gfdEPLBoardTiming_tag *a1, f32 a2);
+void gfdEPLTexturePrepare(gfdEPLTexture *pEPT);
+s64 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
 s64 gfdResourceLoad(s64 path, u32 arg);
-s64 gfdResourceStreamRead(gfdStream_tag *a1);
-void gfdResourceFree(gfdResource_tag *resource);
+s64 gfdResourceStreamRead(gfdStream *a1);
+void gfdResourceFree(gfdResource *resource);
 #ifdef __cplusplus
 }
 #endif

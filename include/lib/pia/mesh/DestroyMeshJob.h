@@ -5,105 +5,108 @@
 #include "lib/pia/session/Mesh.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct DestroyMeshJob
+/// Size 0x90.
+class DestroyMeshJob
 {
-    u8 m_unk0[48];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[16];
-    s64 m_unk58;
-    s64 m_unk60;
-    u8 m_unk68[4];
-    u8 m_unk6c;
-    u8 m_unk6d;
-    u8 m_unk6e;
-    u8 m_unk6f;
-    u8 m_unk70;
-    u8 m_unk71;
-    u8 m_unk72;
-    u8 m_unk73;
-    u8 m_unk74;
-    u8 m_unk75;
-    u8 m_unk76;
-    u8 m_unk77;
-    u8 m_unk78;
-    u8 m_unk79;
-    u8 m_unk7a;
-    u8 m_unk7b;
-    u8 m_unk7c;
-    u8 m_unk7d;
-    u8 m_unk7e;
-    u8 m_unk7f;
-    u8 m_unk80;
-    u8 m_unk81;
-    u8 m_unk82;
-    u8 m_unk83;
-    u8 m_unk84;
-    u8 m_unk85;
-    u8 m_unk86;
-    u8 m_unk87;
-    u8 m_unk88;
-    u8 m_unk89;
-    u8 m_unk8a;
-    u8 m_unk8b;
-    u16 m_unk8c;
-    u8 m_unk8e;
-    u8 m_unk8f[1];
-    ~DestroyMeshJob();
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
+public:
+    u8 m_unk0[48]; ///< 0x0
+    s64 m_pMesh; ///< 0x30
+    s64 m_pSession; ///< 0x38
+    s64 m_pJobName; ///< 0x40
+    u8 m_unk48[16]; ///< 0x48
+    s64 m_pAsyncContext; ///< 0x58
+    s64 m_timeoutTick; ///< 0x60
+    u8 m_unk68[4]; ///< 0x68
+    u8 m_isMeshCreated; ///< 0x6C
+    u8 m_isMeshLeft; ///< 0x6D
+    u8 m_isMeshJoined; ///< 0x6E
+    u8 m_isHostConfirmed; ///< 0x6F
+    u8 m_isClientConnected; ///< 0x70
+    u8 m_isSendDone; ///< 0x71
+    u8 m_isRecvDone; ///< 0x72
+    u8 m_isAckReceived; ///< 0x73
+    u8 m_isResendQueued; ///< 0x74
+    u8 m_isConnectReset; ///< 0x75
+    u8 m_isSessionClosed; ///< 0x76
+    u8 m_isStationRemoved; ///< 0x77
+    u8 m_isMigrationStarted; ///< 0x78
+    u8 m_isMigrationDone; ///< 0x79
+    u8 m_isKickPending; ///< 0x7A
+    u8 m_isKickSent; ///< 0x7B
+    u8 m_isLeaving; ///< 0x7C
+    u8 m_isJoinPending; ///< 0x7D
+    u8 m_isJoinAccepted; ///< 0x7E
+    u8 m_isRejected; ///< 0x7F
+    u8 m_isTimedOut; ///< 0x80
+    u8 m_isRetryPending; ///< 0x81
+    u8 m_isRetrying; ///< 0x82
+    u8 m_isCancelled; ///< 0x83
+    u8 m_isAborted; ///< 0x84
+    u8 m_isFinished; ///< 0x85
+    u8 m_isWaiting; ///< 0x86
+    u8 m_isBusy; ///< 0x87
+    u8 m_isReady; ///< 0x88
+    u8 m_isActive; ///< 0x89
+    u8 m_isHidden; ///< 0x8A
+    u8 m_isLocked; ///< 0x8B
+    u16 m_cleanupStep; ///< 0x8C
+    u8 m_isCleanupDone; ///< 0x8E
+    u8 m_unk8f[1]; ///< 0x8F
+
     static s64 Destroy();
     static s64 GetSize();
     static s64 GetType();
-    bool Startup(nn_pia_common_AsyncContext*a0, nn_pia_session_Mesh_DisconnectReason a3);
+    ~DestroyMeshJob();
+    bool Startup(nn::pia::common::AsyncContext *a0, nn::pia::session::Mesh::DisconnectReason a3);
     s64 WaitDestroyResponse();
     s64 Cleanup();
-    bool SendDestroyMesh(nn_pia_common_AsyncContext*a0);
+    bool SendDestroyMesh(nn::pia::common::AsyncContext *a0);
+    void Trace(nn::pia::common::TraceFlag const&a0) const;
     DestroyMeshJob();
-    static s64 Create(nn_pia_common_HeapManager*a0);
+    static s64 Create(nn::pia::common::HeapManager *a0);
 };
 } } }
-SIZE_ASSERT(nn_pia_mesh_DestroyMeshJob, 144);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk68, 104);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk6c, 108);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk6d, 109);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk6e, 110);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk6f, 111);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk70, 112);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk71, 113);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk72, 114);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk73, 115);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk74, 116);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk75, 117);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk76, 118);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk77, 119);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk78, 120);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk79, 121);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7a, 122);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7b, 123);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7c, 124);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7d, 125);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7e, 126);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk7f, 127);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk80, 128);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk81, 129);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk82, 130);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk83, 131);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk84, 132);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk85, 133);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk86, 134);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk87, 135);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk88, 136);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk89, 137);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk8a, 138);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk8b, 139);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk8c, 140);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk8e, 142);
-OFFSET_ASSERT(nn_pia_mesh_DestroyMeshJob, m_unk8f, 143);
+SIZE_ASSERT(nn::pia::mesh::DestroyMeshJob, 144);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pMesh, 48);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pSession, 56);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pJobName, 64);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_pAsyncContext, 88);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_timeoutTick, 96);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk68, 104);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshCreated, 108);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshLeft, 109);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMeshJoined, 110);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isHostConfirmed, 111);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isClientConnected, 112);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isSendDone, 113);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isRecvDone, 114);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isAckReceived, 115);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isResendQueued, 116);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isConnectReset, 117);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isSessionClosed, 118);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isStationRemoved, 119);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMigrationStarted, 120);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isMigrationDone, 121);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isKickPending, 122);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isKickSent, 123);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isLeaving, 124);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isJoinPending, 125);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isJoinAccepted, 126);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isRejected, 127);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isTimedOut, 128);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isRetryPending, 129);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isRetrying, 130);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isCancelled, 131);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isAborted, 132);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isFinished, 133);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isWaiting, 134);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isBusy, 135);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isReady, 136);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isActive, 137);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isHidden, 138);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isLocked, 139);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_cleanupStep, 140);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_isCleanupDone, 142);
+OFFSET_ASSERT(nn::pia::mesh::DestroyMeshJob, m_unk8f, 143);

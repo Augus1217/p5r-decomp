@@ -3,72 +3,74 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldBanner_tag
+/// Size 0x70.
+typedef struct fldBanner_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-    u8 unk10[70];
-    u8 mode;
-    u8 unk57[5];
-    f32 rate;
-    u8 unk60[8];
-    s64 pColor;
-};
-SIZE_ASSERT(fldBanner_tag, 112);
-OFFSET_ASSERT(fldBanner_tag, unk0, 0);
-OFFSET_ASSERT(fldBanner_tag, pTexture, 8);
-OFFSET_ASSERT(fldBanner_tag, unk10, 16);
-OFFSET_ASSERT(fldBanner_tag, mode, 86);
-OFFSET_ASSERT(fldBanner_tag, unk57, 87);
-OFFSET_ASSERT(fldBanner_tag, rate, 92);
-OFFSET_ASSERT(fldBanner_tag, unk60, 96);
-OFFSET_ASSERT(fldBanner_tag, pColor, 104);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+    u8 unk10[70]; ///< 0x10
+    u8 mode; ///< 0x56
+    u8 unk57[5]; ///< 0x57
+    f32 rate; ///< 0x5C
+    u8 unk60[8]; ///< 0x60
+    s64 pColor; ///< 0x68
+} fldBanner;
+SIZE_ASSERT(fldBanner, 112);
+OFFSET_ASSERT(fldBanner, unk0, 0);
+OFFSET_ASSERT(fldBanner, pTexture, 8);
+OFFSET_ASSERT(fldBanner, unk10, 16);
+OFFSET_ASSERT(fldBanner, mode, 86);
+OFFSET_ASSERT(fldBanner, unk57, 87);
+OFFSET_ASSERT(fldBanner, rate, 92);
+OFFSET_ASSERT(fldBanner, unk60, 96);
+OFFSET_ASSERT(fldBanner, pColor, 104);
 
-struct fldTransition_tag
+/// Size 0x70.
+typedef struct fldTransition_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-    u8 unk10[28];
-    s32 flags;
-    u8 unk30[8];
-    s32 frameNum;
-    s32 frameMax;
-    u8 unk40[22];
-    u8 mode;
-    u8 unk57[1];
-    f32 rate;
-    u8 unk5c[4];
-    void *pSprWork;
-    s64 pRectColor;
-};
-SIZE_ASSERT(fldTransition_tag, 112);
-OFFSET_ASSERT(fldTransition_tag, unk0, 0);
-OFFSET_ASSERT(fldTransition_tag, pTexture, 8);
-OFFSET_ASSERT(fldTransition_tag, unk10, 16);
-OFFSET_ASSERT(fldTransition_tag, flags, 44);
-OFFSET_ASSERT(fldTransition_tag, unk30, 48);
-OFFSET_ASSERT(fldTransition_tag, frameNum, 56);
-OFFSET_ASSERT(fldTransition_tag, frameMax, 60);
-OFFSET_ASSERT(fldTransition_tag, unk40, 64);
-OFFSET_ASSERT(fldTransition_tag, mode, 86);
-OFFSET_ASSERT(fldTransition_tag, unk57, 87);
-OFFSET_ASSERT(fldTransition_tag, rate, 88);
-OFFSET_ASSERT(fldTransition_tag, unk5c, 92);
-OFFSET_ASSERT(fldTransition_tag, pSprWork, 96);
-OFFSET_ASSERT(fldTransition_tag, pRectColor, 104);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+    u8 unk10[28]; ///< 0x10
+    s32 flags; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
+    s32 frameNum; ///< 0x38
+    s32 frameMax; ///< 0x3C
+    u8 unk40[22]; ///< 0x40
+    u8 mode; ///< 0x56
+    u8 unk57[1]; ///< 0x57
+    f32 rate; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    void *pSprWork; ///< 0x60
+    s64 pRectColor; ///< 0x68
+} fldTransition;
+SIZE_ASSERT(fldTransition, 112);
+OFFSET_ASSERT(fldTransition, unk0, 0);
+OFFSET_ASSERT(fldTransition, pTexture, 8);
+OFFSET_ASSERT(fldTransition, unk10, 16);
+OFFSET_ASSERT(fldTransition, flags, 44);
+OFFSET_ASSERT(fldTransition, unk30, 48);
+OFFSET_ASSERT(fldTransition, frameNum, 56);
+OFFSET_ASSERT(fldTransition, frameMax, 60);
+OFFSET_ASSERT(fldTransition, unk40, 64);
+OFFSET_ASSERT(fldTransition, mode, 86);
+OFFSET_ASSERT(fldTransition, unk57, 87);
+OFFSET_ASSERT(fldTransition, rate, 88);
+OFFSET_ASSERT(fldTransition, unk5c, 92);
+OFFSET_ASSERT(fldTransition, pSprWork, 96);
+OFFSET_ASSERT(fldTransition, pRectColor, 104);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLocalMypShortCutUpdate(gfdTask_tag *a1, long double a1_);
-s64 fldPanelTextureDestroy(gfdTask_tag *a0);
+s64 fldLocalMypShortCutUpdate(gfdTask *a1, long double a1_);
+s64 fldPanelTextureDestroy(gfdTask *a0);
 void fldLocalWorkSetFlagStop(s64 a0);
 s64 fldLocalWorkIsFlagSet(s64 a1);
 void fldLocalWorkSetFlagStopEx(s64 a0);
 s64 fldIsDataDone(s64 a1);
 void fldLocalWorkSetRequest(s64 a0, s32 a1, s32 a2, char a3);
-void fldDrawTransition(s64 a0, fldTransition_tag *a1);
-void fldDrawBanner(s64 a0, fldBanner_tag *a1);
+void fldDrawTransition(s64 a0, fldTransition *a1);
+void fldDrawBanner(s64 a0, fldBanner *a1);
 u32 *fldSwapEndianWords6(u32 *result);
 s64 fldSetRenderStateDefault(void);
 #ifdef __cplusplus

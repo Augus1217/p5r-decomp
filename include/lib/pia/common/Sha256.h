@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct StationAddressMonitor
+class StationAddressMonitor
 {
+public:
     // layout unknown: no IDB struct
     StationAddressMonitor();
 };
@@ -17,7 +18,7 @@ s64 j_j__ZdlPv_got_9(void *a0);
 
 namespace nn { namespace pia { namespace common { namespace Sha256 { s64 Initialize(); } } } }
 namespace nn { namespace pia { namespace common { namespace Sha256 { s64 Append(void const*a0, unsigned int a1); } } } }
-namespace nn { namespace pia { namespace common { namespace Sha256 { s64 Finish(unsigned int*a0); } } } }
+namespace nn { namespace pia { namespace common { namespace Sha256 { s64 Finish(unsigned int *a0); } } } }
 namespace nn { namespace pia { namespace common { namespace Sha256 { u32 *Transform(); } } } }
 namespace nn { namespace pia { namespace common { namespace Sha256 { s64 GetDigestSize(); } } } }
 namespace nn { namespace pia { namespace common { namespace Sha256 { s64 GetBlockSize(); } } } }

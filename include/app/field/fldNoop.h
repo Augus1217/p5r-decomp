@@ -3,247 +3,264 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldCaptureFade_tag
+/// Size 0x60.
+typedef struct fldCaptureFade_tag
 {
-    u8 unk0[2];
-    s16 phase;
-    s16 frames;
-    s16 mode;
-    f32 speed;
-    f32 timer;
-    f32 elapsed;
-    u8 alpha;
-    u8 alphaMin;
-    u8 alphaMax;
-    u8 unk17[1];
-    f32 scale;
-    u8 unk1c[4];
-    fldCaptureUnit_tag *pUnit;
-    u8 unk28[8];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk3c[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk4c[4];
-    s64 pName;
-    s64 pSubName;
-};
-SIZE_ASSERT(fldCaptureFade_tag, 96);
-OFFSET_ASSERT(fldCaptureFade_tag, unk0, 0);
-OFFSET_ASSERT(fldCaptureFade_tag, phase, 2);
-OFFSET_ASSERT(fldCaptureFade_tag, frames, 4);
-OFFSET_ASSERT(fldCaptureFade_tag, mode, 6);
-OFFSET_ASSERT(fldCaptureFade_tag, speed, 8);
-OFFSET_ASSERT(fldCaptureFade_tag, timer, 12);
-OFFSET_ASSERT(fldCaptureFade_tag, elapsed, 16);
-OFFSET_ASSERT(fldCaptureFade_tag, alpha, 20);
-OFFSET_ASSERT(fldCaptureFade_tag, alphaMin, 21);
-OFFSET_ASSERT(fldCaptureFade_tag, alphaMax, 22);
-OFFSET_ASSERT(fldCaptureFade_tag, unk17, 23);
-OFFSET_ASSERT(fldCaptureFade_tag, scale, 24);
-OFFSET_ASSERT(fldCaptureFade_tag, unk1c, 28);
-OFFSET_ASSERT(fldCaptureFade_tag, pUnit, 32);
-OFFSET_ASSERT(fldCaptureFade_tag, unk28, 40);
-OFFSET_ASSERT(fldCaptureFade_tag, posX, 48);
-OFFSET_ASSERT(fldCaptureFade_tag, posY, 52);
-OFFSET_ASSERT(fldCaptureFade_tag, posZ, 56);
-OFFSET_ASSERT(fldCaptureFade_tag, unk3c, 60);
-OFFSET_ASSERT(fldCaptureFade_tag, offX, 64);
-OFFSET_ASSERT(fldCaptureFade_tag, offY, 68);
-OFFSET_ASSERT(fldCaptureFade_tag, offZ, 72);
-OFFSET_ASSERT(fldCaptureFade_tag, unk4c, 76);
-OFFSET_ASSERT(fldCaptureFade_tag, pName, 80);
-OFFSET_ASSERT(fldCaptureFade_tag, pSubName, 88);
+    u8 unk0[2]; ///< 0x0
+    s16 phase; ///< 0x2
+    s16 frames; ///< 0x4
+    s16 mode; ///< 0x6
+    f32 speed; ///< 0x8
+    f32 timer; ///< 0xC
+    f32 elapsed; ///< 0x10
+    u8 alpha; ///< 0x14
+    u8 alphaMin; ///< 0x15
+    u8 alphaMax; ///< 0x16
+    u8 unk17[1]; ///< 0x17
+    f32 scale; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    fldCaptureUnit *pUnit; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    f32 posX; ///< 0x30
+    f32 posY; ///< 0x34
+    f32 posZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    f32 offX; ///< 0x40
+    f32 offY; ///< 0x44
+    f32 offZ; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s64 pName; ///< 0x50
+    s64 pSubName; ///< 0x58
+} fldCaptureFade;
+SIZE_ASSERT(fldCaptureFade, 96);
+OFFSET_ASSERT(fldCaptureFade, unk0, 0);
+OFFSET_ASSERT(fldCaptureFade, phase, 2);
+OFFSET_ASSERT(fldCaptureFade, frames, 4);
+OFFSET_ASSERT(fldCaptureFade, mode, 6);
+OFFSET_ASSERT(fldCaptureFade, speed, 8);
+OFFSET_ASSERT(fldCaptureFade, timer, 12);
+OFFSET_ASSERT(fldCaptureFade, elapsed, 16);
+OFFSET_ASSERT(fldCaptureFade, alpha, 20);
+OFFSET_ASSERT(fldCaptureFade, alphaMin, 21);
+OFFSET_ASSERT(fldCaptureFade, alphaMax, 22);
+OFFSET_ASSERT(fldCaptureFade, unk17, 23);
+OFFSET_ASSERT(fldCaptureFade, scale, 24);
+OFFSET_ASSERT(fldCaptureFade, unk1c, 28);
+OFFSET_ASSERT(fldCaptureFade, pUnit, 32);
+OFFSET_ASSERT(fldCaptureFade, unk28, 40);
+OFFSET_ASSERT(fldCaptureFade, posX, 48);
+OFFSET_ASSERT(fldCaptureFade, posY, 52);
+OFFSET_ASSERT(fldCaptureFade, posZ, 56);
+OFFSET_ASSERT(fldCaptureFade, unk3c, 60);
+OFFSET_ASSERT(fldCaptureFade, offX, 64);
+OFFSET_ASSERT(fldCaptureFade, offY, 68);
+OFFSET_ASSERT(fldCaptureFade, offZ, 72);
+OFFSET_ASSERT(fldCaptureFade, unk4c, 76);
+OFFSET_ASSERT(fldCaptureFade, pName, 80);
+OFFSET_ASSERT(fldCaptureFade, pSubName, 88);
 
-struct fldCaptureState_tag
+/// Size 0x60.
+typedef struct fldCaptureState_tag
 {
-    u8 flags;
-    u8 unk1[31];
-    s64 pList;
-    u8 unk28[40];
-    s64 pColorTexture;
-    s64 pDepthTexture;
-};
-SIZE_ASSERT(fldCaptureState_tag, 96);
-OFFSET_ASSERT(fldCaptureState_tag, flags, 0);
-OFFSET_ASSERT(fldCaptureState_tag, unk1, 1);
-OFFSET_ASSERT(fldCaptureState_tag, pList, 32);
-OFFSET_ASSERT(fldCaptureState_tag, unk28, 40);
-OFFSET_ASSERT(fldCaptureState_tag, pColorTexture, 80);
-OFFSET_ASSERT(fldCaptureState_tag, pDepthTexture, 88);
+    u8 flags; ///< 0x0
+    u8 unk1[31]; ///< 0x1
+    s64 pList; ///< 0x20
+    u8 unk28[40]; ///< 0x28
+    s64 pColorTexture; ///< 0x50
+    s64 pDepthTexture; ///< 0x58
+} fldCaptureState;
+SIZE_ASSERT(fldCaptureState, 96);
+OFFSET_ASSERT(fldCaptureState, flags, 0);
+OFFSET_ASSERT(fldCaptureState, unk1, 1);
+OFFSET_ASSERT(fldCaptureState, pList, 32);
+OFFSET_ASSERT(fldCaptureState, unk28, 40);
+OFFSET_ASSERT(fldCaptureState, pColorTexture, 80);
+OFFSET_ASSERT(fldCaptureState, pDepthTexture, 88);
 
-struct fldCaptureUnit_tag
+/// Size 0x11.
+typedef struct fldCaptureUnit_tag
 {
-    u8 unk0[16];
-    u8 flags;
-};
-SIZE_ASSERT(fldCaptureUnit_tag, 17);
-OFFSET_ASSERT(fldCaptureUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldCaptureUnit_tag, flags, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 flags; ///< 0x10
+} fldCaptureUnit;
+SIZE_ASSERT(fldCaptureUnit, 17);
+OFFSET_ASSERT(fldCaptureUnit, unk0, 0);
+OFFSET_ASSERT(fldCaptureUnit, flags, 16);
 
-struct fldCharPose_tag
+/// Size 0x30.
+typedef struct fldCharPose_tag
 {
-    s64 pUnit;
-    u8 unk8[8];
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    u8 unk1c[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 pad_2c[4];
-};
-SIZE_ASSERT(fldCharPose_tag, 48);
-OFFSET_ASSERT(fldCharPose_tag, pUnit, 0);
-OFFSET_ASSERT(fldCharPose_tag, unk8, 8);
-OFFSET_ASSERT(fldCharPose_tag, posX, 16);
-OFFSET_ASSERT(fldCharPose_tag, posY, 20);
-OFFSET_ASSERT(fldCharPose_tag, posZ, 24);
-OFFSET_ASSERT(fldCharPose_tag, unk1c, 28);
-OFFSET_ASSERT(fldCharPose_tag, offX, 32);
-OFFSET_ASSERT(fldCharPose_tag, offY, 36);
-OFFSET_ASSERT(fldCharPose_tag, offZ, 40);
+    s64 pUnit; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 posX; ///< 0x10
+    s32 posY; ///< 0x14
+    s32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 offX; ///< 0x20
+    f32 offY; ///< 0x24
+    f32 offZ; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+} fldCharPose;
+SIZE_ASSERT(fldCharPose, 48);
+OFFSET_ASSERT(fldCharPose, pUnit, 0);
+OFFSET_ASSERT(fldCharPose, unk8, 8);
+OFFSET_ASSERT(fldCharPose, posX, 16);
+OFFSET_ASSERT(fldCharPose, posY, 20);
+OFFSET_ASSERT(fldCharPose, posZ, 24);
+OFFSET_ASSERT(fldCharPose, unk1c, 28);
+OFFSET_ASSERT(fldCharPose, offX, 32);
+OFFSET_ASSERT(fldCharPose, offY, 36);
+OFFSET_ASSERT(fldCharPose, offZ, 40);
 
-struct fldCounter_tag
+/// Size 0x10.
+typedef struct fldCounter_tag
 {
-    u8 unk0[12];
-    s32 value;
-};
-SIZE_ASSERT(fldCounter_tag, 16);
-OFFSET_ASSERT(fldCounter_tag, unk0, 0);
-OFFSET_ASSERT(fldCounter_tag, value, 12);
+    u8 unk0[12]; ///< 0x0
+    s32 value; ///< 0xC
+} fldCounter;
+SIZE_ASSERT(fldCounter, 16);
+OFFSET_ASSERT(fldCounter, unk0, 0);
+OFFSET_ASSERT(fldCounter, value, 12);
 
-struct fldFlagSet_tag
+/// Size 0x3E.
+typedef struct fldFlagSet_tag
 {
-    u8 unk0[60];
-    s16 flagBits;
-};
-SIZE_ASSERT(fldFlagSet_tag, 62);
-OFFSET_ASSERT(fldFlagSet_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagSet_tag, flagBits, 60);
+    u8 unk0[60]; ///< 0x0
+    s16 flagBits; ///< 0x3C
+} fldFlagSet_t;
+SIZE_ASSERT(fldFlagSet_t, 62);
+OFFSET_ASSERT(fldFlagSet_t, unk0, 0);
+OFFSET_ASSERT(fldFlagSet_t, flagBits, 60);
 
-struct fldOverlayDrawArg_tag
+/// Size 0x78.
+typedef struct fldOverlayDrawArg_tag
 {
-    u8 unk0[6];
-    s16 drawMode;
-    u8 unk8[8];
-    f32 progress;
-    u8 colorR;
-    u8 pad_15[3];
-    f64 index;
-    f64 unk16;
-    u8 unk17[5];
-    u8 pad_2d[1];
-    s16 unk1c;
-    u8 unk1e[50];
-    u8 pad_62[6];
-    s64 unk50;
-    s64 unk58;
-};
-SIZE_ASSERT(fldOverlayDrawArg_tag, 120);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, drawMode, 6);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk8, 8);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, progress, 16);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, colorR, 20);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, index, 24);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk16, 32);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk17, 40);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk1c, 46);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk1e, 48);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk50, 104);
-OFFSET_ASSERT(fldOverlayDrawArg_tag, unk58, 112);
+    u8 unk0[6]; ///< 0x0
+    s16 drawMode; ///< 0x6
+    u8 unk8[8]; ///< 0x8
+    f32 progress; ///< 0x10
+    u8 colorR; ///< 0x14
+    u8 pad_15[3]; ///< 0x15
+    f64 index; ///< 0x18
+    f64 unk16; ///< 0x20
+    u8 unk17[5]; ///< 0x28
+    u8 pad_2d[1]; ///< 0x2D
+    s16 unk1c; ///< 0x2E
+    u8 unk1e[32]; ///< 0x30
+    gfdTexture *pTexture; ///< 0x50
+    gfdTexture *pOverlayTexture; ///< 0x58
+    u8 unk60[2]; ///< 0x60
+    u8 pad_62[6]; ///< 0x62
+    s64 unk50; ///< 0x68
+    s64 unk58; ///< 0x70
+} fldOverlayDrawArg;
+SIZE_ASSERT(fldOverlayDrawArg, 120);
+OFFSET_ASSERT(fldOverlayDrawArg, unk0, 0);
+OFFSET_ASSERT(fldOverlayDrawArg, drawMode, 6);
+OFFSET_ASSERT(fldOverlayDrawArg, unk8, 8);
+OFFSET_ASSERT(fldOverlayDrawArg, progress, 16);
+OFFSET_ASSERT(fldOverlayDrawArg, colorR, 20);
+OFFSET_ASSERT(fldOverlayDrawArg, index, 24);
+OFFSET_ASSERT(fldOverlayDrawArg, unk16, 32);
+OFFSET_ASSERT(fldOverlayDrawArg, unk17, 40);
+OFFSET_ASSERT(fldOverlayDrawArg, unk1c, 46);
+OFFSET_ASSERT(fldOverlayDrawArg, unk1e, 48);
+OFFSET_ASSERT(fldOverlayDrawArg, pTexture, 80);
+OFFSET_ASSERT(fldOverlayDrawArg, pOverlayTexture, 88);
+OFFSET_ASSERT(fldOverlayDrawArg, unk60, 96);
+OFFSET_ASSERT(fldOverlayDrawArg, unk50, 104);
+OFFSET_ASSERT(fldOverlayDrawArg, unk58, 112);
 
-struct fldResrcSet_tag
+/// Size 0x60.
+typedef struct fldResrcSet_tag
 {
-    u8 unk0[32];
-    s64 pUnit;
-    u8 unk28[40];
-    s64 pTexture;
-    s64 pTextureAlt;
-};
-SIZE_ASSERT(fldResrcSet_tag, 96);
-OFFSET_ASSERT(fldResrcSet_tag, unk0, 0);
-OFFSET_ASSERT(fldResrcSet_tag, pUnit, 32);
-OFFSET_ASSERT(fldResrcSet_tag, unk28, 40);
-OFFSET_ASSERT(fldResrcSet_tag, pTexture, 80);
-OFFSET_ASSERT(fldResrcSet_tag, pTextureAlt, 88);
+    u8 unk0[32]; ///< 0x0
+    s64 pUnit; ///< 0x20
+    u8 unk28[40]; ///< 0x28
+    s64 pTexture; ///< 0x50
+    s64 pTextureAlt; ///< 0x58
+} fldResrcSet;
+SIZE_ASSERT(fldResrcSet, 96);
+OFFSET_ASSERT(fldResrcSet, unk0, 0);
+OFFSET_ASSERT(fldResrcSet, pUnit, 32);
+OFFSET_ASSERT(fldResrcSet, unk28, 40);
+OFFSET_ASSERT(fldResrcSet, pTexture, 80);
+OFFSET_ASSERT(fldResrcSet, pTextureAlt, 88);
 
-struct fldResrcView_tag
+/// Size 0x30.
+typedef struct fldResrcView_tag
 {
-    s16 flags;
-    s16 state;
-    u8 unk4[8];
-    u8 pad_c[4];
-    s64 handle;
-    s16 slot;
-    u8 unk16;
-    u8 unk17[1];
-    s32 mode;
-    s16 pUnit;
-    u8 unk1e[2];
-    u8 pad_24[4];
-    s64 unk20;
-};
-SIZE_ASSERT(fldResrcView_tag, 48);
-OFFSET_ASSERT(fldResrcView_tag, flags, 0);
-OFFSET_ASSERT(fldResrcView_tag, state, 2);
-OFFSET_ASSERT(fldResrcView_tag, unk4, 4);
-OFFSET_ASSERT(fldResrcView_tag, handle, 16);
-OFFSET_ASSERT(fldResrcView_tag, slot, 24);
-OFFSET_ASSERT(fldResrcView_tag, unk16, 26);
-OFFSET_ASSERT(fldResrcView_tag, unk17, 27);
-OFFSET_ASSERT(fldResrcView_tag, mode, 28);
-OFFSET_ASSERT(fldResrcView_tag, pUnit, 32);
-OFFSET_ASSERT(fldResrcView_tag, unk1e, 34);
-OFFSET_ASSERT(fldResrcView_tag, unk20, 40);
+    s16 flags; ///< 0x0
+    s16 state; ///< 0x2
+    u8 unk4[8]; ///< 0x4
+    u8 pad_c[4]; ///< 0xC
+    s64 handle; ///< 0x10
+    s16 slot; ///< 0x18
+    u8 unk16; ///< 0x1A
+    u8 unk17[1]; ///< 0x1B
+    s32 mode; ///< 0x1C
+    s16 pUnit; ///< 0x20
+    u8 unk1e[2]; ///< 0x22
+    u8 pad_24[4]; ///< 0x24
+    s64 unk20; ///< 0x28
+} fldResrcView;
+SIZE_ASSERT(fldResrcView, 48);
+OFFSET_ASSERT(fldResrcView, flags, 0);
+OFFSET_ASSERT(fldResrcView, state, 2);
+OFFSET_ASSERT(fldResrcView, unk4, 4);
+OFFSET_ASSERT(fldResrcView, handle, 16);
+OFFSET_ASSERT(fldResrcView, slot, 24);
+OFFSET_ASSERT(fldResrcView, unk16, 26);
+OFFSET_ASSERT(fldResrcView, unk17, 27);
+OFFSET_ASSERT(fldResrcView, mode, 28);
+OFFSET_ASSERT(fldResrcView, pUnit, 32);
+OFFSET_ASSERT(fldResrcView, unk1e, 34);
+OFFSET_ASSERT(fldResrcView, unk20, 40);
 
-struct fldStateBlock_tag
+/// Size 0x85.
+typedef struct fldStateBlock_tag
 {
-    u8 unk0[132];
-    u8 flags;
-};
-SIZE_ASSERT(fldStateBlock_tag, 133);
-OFFSET_ASSERT(fldStateBlock_tag, unk0, 0);
-OFFSET_ASSERT(fldStateBlock_tag, flags, 132);
+    u8 unk0[132]; ///< 0x0
+    u8 flags; ///< 0x84
+} fldStateBlock;
+SIZE_ASSERT(fldStateBlock, 133);
+OFFSET_ASSERT(fldStateBlock, unk0, 0);
+OFFSET_ASSERT(fldStateBlock, flags, 132);
 
-struct fldStep_tag
+/// Size 0x4.
+typedef struct fldStep_tag
 {
-    u8 unk0[2];
-    s16 state;
-};
-SIZE_ASSERT(fldStep_tag, 4);
-OFFSET_ASSERT(fldStep_tag, unk0, 0);
-OFFSET_ASSERT(fldStep_tag, state, 2);
+    u8 unk0[2]; ///< 0x0
+    s16 state; ///< 0x2
+} fldStep;
+SIZE_ASSERT(fldStep, 4);
+OFFSET_ASSERT(fldStep, unk0, 0);
+OFFSET_ASSERT(fldStep, state, 2);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fldGetStateBit4(fldStateBlock_tag *a0);
+s32 fldGetStateBit4(fldStateBlock *a0);
 s64 fldGetRecordSize_0(void);
 void fldNoopStart(s64 a0);
 s64 fldIsSupported(void);
 void fldNoopStop(s64 a0);
 void fldNoopReset(s64 a0);
-appResrcUnit_tag *fldLocalResrcCloneAddMotion(appResrcUnit_tag *pResSrc, u32 packNo);
-s64 fldCaptureUpdate_0(fldCaptureState_tag *a1);
-void fldCharPoseUpdate(fldCharPose_tag *a0, char a1);
-void fldApplyCalTimeState(fldResrcView_tag *a0);
-u16 *fldSetStateBit4(fldPanelStampRange_tag *a0);
+appResrcUnit *fldLocalResrcCloneAddMotion(appResrcUnit *pResSrc, u32 packNo);
+s64 fldCaptureUpdate_0(fldCaptureState *a1);
+void fldCharPoseUpdate(fldCharPose *a0, char a1);
+void fldApplyCalTimeState(fldResrcView *a0);
+u16 *fldSetStateBit4(fldPanelStampRange *a0);
 bool fldIsStateBit4Clear(u8 *a1);
-void fldCaptureFadeUpdate(fldCaptureFade_tag *a0, s16 a1, f32 a2);
-void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg_tag *a1);
-void fldReleaseResrc(fldResrcSet_tag *a1);
-bool fldIsStepAboveOne(fldStep_tag *a0);
-void fldDrawTextureQuad(gfdTexture_tag *a0, char a1);
+void fldCaptureFadeUpdate(fldCaptureFade *a0, s16 a1, f32 a2);
+void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg *a1);
+void fldReleaseResrc(fldResrcSet *a1);
+bool fldIsStepAboveOne(fldStep *a0);
+void fldDrawTextureQuad(gfdTexture *a0, char a1);
 s64 fldGetStateSize(void);
 void fldNoopEnd(s64 a0);
-s64 fldTestAndSetFlag(fldFlagSet_tag *a0);
-fldCounter_tag *fldSetIndex(fldCounter_tag *a0, u32 *a1);
+s64 fldTestAndSetFlag(fldFlagSet_t *a0);
+fldCounter *fldSetIndex(fldCounter *a0, u32 *a1);
 #ifdef __cplusplus
 }
 #endif

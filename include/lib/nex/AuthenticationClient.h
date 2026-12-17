@@ -4,21 +4,26 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct AuthenticationClient
+/// Size 0x38.
+class AuthenticationClient
 {
-    s64 m_unk0;
-    u8 m_unk8[24];
-    s64 m_unk20;
-    s64 m_unk28;
-    s64 m_unk30;
-    ~AuthenticationClient();
-    s64 UpdateProtocolsDefaultCredentials(nn_nex_Credentials*a0);
+public:
+    s64 m_vptr; ///< 0x0
+    s64 m_token; ///< 0x8
+    u8 m_unk10[16]; ///< 0x10
+    s64 m_pDataAdapter; ///< 0x20
+    s64 m_pKerberosEncryption; ///< 0x28
+    s64 m_pKey; ///< 0x30
+
     AuthenticationClient();
+    ~AuthenticationClient();
+    s64 UpdateProtocolsDefaultCredentials(nn::nex::Credentials *a0);
 };
 } }
-SIZE_ASSERT(nn_nex_AuthenticationClient, 56);
-OFFSET_ASSERT(nn_nex_AuthenticationClient, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_AuthenticationClient, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_AuthenticationClient, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_AuthenticationClient, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_AuthenticationClient, m_unk30, 48);
+SIZE_ASSERT(nn::nex::AuthenticationClient, 56);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_vptr, 0);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_token, 8);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_unk10, 16);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_pDataAdapter, 32);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_pKerberosEncryption, 40);
+OFFSET_ASSERT(nn::nex::AuthenticationClient, m_pKey, 48);

@@ -5,18 +5,25 @@
 #include "lib/pia/transport/ReliableSlidingWindow.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NatTraversalTimeList
+/// Size 0x18.
+class NatTraversalTimeList
 {
-    u8 m_unk0[16];
-    s64 m_unk10;
-    ~NatTraversalTimeList();
-    void Add(nn_pia_nex_NatTraversalTime const&a0);
-    u64 Find(nn_pia_transport_StationLocation const&a0);
-    void Remove(nn_pia_transport_StationLocation const&a0);
+public:
+    u8 m_unk0[4]; ///< 0x0
+    s32 m_listOffset; ///< 0x4
+    s64 m_headNode; ///< 0x8
+    s64 m_pList; ///< 0x10
+
+    void Add(nn::pia::nex::NatTraversalTime const&a0);
+    u64 Find(nn::pia::transport::StationLocation const&a0);
+    void Remove(nn::pia::transport::StationLocation const&a0);
     NatTraversalTimeList();
+    ~NatTraversalTimeList();
     static void InitRandom();
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NatTraversalTimeList, 24);
-OFFSET_ASSERT(nn_pia_nex_NatTraversalTimeList, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NatTraversalTimeList, m_unk10, 16);
+SIZE_ASSERT(nn::pia::nex::NatTraversalTimeList, 24);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_listOffset, 4);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_headNode, 8);
+OFFSET_ASSERT(nn::pia::nex::NatTraversalTimeList, m_pList, 16);

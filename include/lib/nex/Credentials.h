@@ -4,18 +4,37 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Credentials
+/// Size 0x90.
+class Credentials
 {
-    u8 m_unk0[120];
-    s64 m_unk78;
-    u8 m_unk80[8];
-    s64 m_unk88;
-    ~Credentials();
+public:
+    s64 m_vptr; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pOwner; ///< 0x10
+    s32 m_status; ///< 0x18
+    u8 m_unk1c[4]; ///< 0x1C
+    s64 m_userName; ///< 0x20
+    u8 m_unk28[32]; ///< 0x28
+    s64 m_password; ///< 0x48
+    u8 m_unk50[40]; ///< 0x50
+    s64 m_pConnection; ///< 0x78
+    s64 m_pEndPointRef; ///< 0x80
+    s64 m_pEndPoint; ///< 0x88
+
     s64 GetConnection(unsigned short a0) const;
+    ~Credentials();
 };
 } }
-SIZE_ASSERT(nn_nex_Credentials, 144);
-OFFSET_ASSERT(nn_nex_Credentials, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_Credentials, m_unk78, 120);
-OFFSET_ASSERT(nn_nex_Credentials, m_unk80, 128);
-OFFSET_ASSERT(nn_nex_Credentials, m_unk88, 136);
+SIZE_ASSERT(nn::nex::Credentials, 144);
+OFFSET_ASSERT(nn::nex::Credentials, m_vptr, 0);
+OFFSET_ASSERT(nn::nex::Credentials, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::Credentials, m_pOwner, 16);
+OFFSET_ASSERT(nn::nex::Credentials, m_status, 24);
+OFFSET_ASSERT(nn::nex::Credentials, m_unk1c, 28);
+OFFSET_ASSERT(nn::nex::Credentials, m_userName, 32);
+OFFSET_ASSERT(nn::nex::Credentials, m_unk28, 40);
+OFFSET_ASSERT(nn::nex::Credentials, m_password, 72);
+OFFSET_ASSERT(nn::nex::Credentials, m_unk50, 80);
+OFFSET_ASSERT(nn::nex::Credentials, m_pConnection, 120);
+OFFSET_ASSERT(nn::nex::Credentials, m_pEndPointRef, 128);
+OFFSET_ASSERT(nn::nex::Credentials, m_pEndPoint, 136);

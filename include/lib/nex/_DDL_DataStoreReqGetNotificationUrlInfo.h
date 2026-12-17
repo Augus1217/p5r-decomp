@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DataStoreReqGetNotificationUrlInfo
+class _DDL_DataStoreReqGetNotificationUrlInfo
 {
+public:
     // layout unknown: no IDB struct
     ~_DDL_DataStoreReqGetNotificationUrlInfo();
 };

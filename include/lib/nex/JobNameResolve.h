@@ -4,37 +4,40 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JobNameResolve
+/// Size 0x120.
+class JobNameResolve
 {
-    s64 m_unk0;
-    u8 m_unk8[60];
-    s32 m_unk44;
-    u8 m_unk48[88];
-    s32 m_unka0;
-    u8 m_unka4[28];
-    s64 m_unkc0;
-    s64 m_unkc8;
-    u8 m_unkd0[64];
-    s32 m_unk110;
-    s32 m_unk114;
-    s64 m_unk118;
-    ~JobNameResolve();
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[60]; ///< 0x8
+    s32 m_retryLimit; ///< 0x44
+    u8 m_unk48[88]; ///< 0x48
+    s32 m_mode; ///< 0xA0
+    u8 m_unka4[28]; ///< 0xA4
+    s64 m_pThreadRoot; ///< 0xC0
+    s64 m_lock; ///< 0xC8
+    u8 m_unkd0[64]; ///< 0xD0
+    s32 m_threadPriority; ///< 0x110
+    s32 m_threadStackSize; ///< 0x114
+    s64 m_pNetwork; ///< 0x118
+
     u64 Initialize(unsigned int a0);
+    ~JobNameResolve();
     s64 CheckThread(int a0);
     s64 StepRunThread();
-    static s64 CompleteWithResult(nn_nex_Job*a1, long*a1_);
+    static s64 CompleteWithResult(nn::nex::Job *a1, long *a1_);
 };
 } }
-SIZE_ASSERT(nn_nex_JobNameResolve, 288);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk44, 68);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk48, 72);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk110, 272);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk114, 276);
-OFFSET_ASSERT(nn_nex_JobNameResolve, m_unk118, 280);
+SIZE_ASSERT(nn::nex::JobNameResolve, 288);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_retryLimit, 68);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_unk48, 72);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_mode, 160);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_pThreadRoot, 192);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_lock, 200);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_unkd0, 208);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_threadPriority, 272);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_threadStackSize, 276);
+OFFSET_ASSERT(nn::nex::JobNameResolve, m_pNetwork, 280);

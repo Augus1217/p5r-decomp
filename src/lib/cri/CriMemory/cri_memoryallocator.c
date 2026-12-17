@@ -6,7 +6,7 @@ INCLUDE_ASM(criMemoryAllocator_SetUserMallocFunction); // void criMemoryAllocato
 INCLUDE_ASM(criMemoryAllocator_SetUserFreeFunction); // void criMemoryAllocator_SetUserFreeFunction(_CriMemoryAllocatorObj *, void *, void *)
 INCLUDE_ASM(criMemoryAllocator_Alloc); // void *criMemoryAllocator_Alloc(_CriMemoryAllocatorObj *, unsigned int)
 INCLUDE_ASM(criMemoryAllocator_Free); // void criMemoryAllocator_Free(_CriMemoryAllocatorObj *, void *)
-INCLUDE_ASM(criMemoryAllocator_IsValid);
+INCLUDE_ASM(criMemoryAllocator_IsValid); // bool criMemoryAllocator_IsValid(void **allocator)
 INCLUDE_ASM(criAtomEx_CreateTaggedObject); // _QWORD *criAtomEx_CreateTaggedObject(void *, int)
 INCLUDE_ASM(criAtomEx_NoOp); // void criAtomEx_NoOp()
 INCLUDE_ASM(criAtomExRng_GetNextValue); // __int64 criAtomExRng_GetNextValue(_DWORD *)

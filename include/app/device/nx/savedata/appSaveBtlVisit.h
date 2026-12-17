@@ -3,85 +3,71 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceSlotWideBtl
+class appDeviceSlotWideBtl
 {
+public:
     // layout unknown: no IDB struct
     bool HasSecondEntry();
     s64 SwapEndian();
 };
 
-struct appListSortLhsKey_tag
+/// Size 0x14.
+typedef struct appListSortLhsKey_tag
 {
-    u8 unk0[16];
-    s32 value;
-};
-SIZE_ASSERT(appListSortLhsKey_tag, 20);
-OFFSET_ASSERT(appListSortLhsKey_tag, unk0, 0);
-OFFSET_ASSERT(appListSortLhsKey_tag, value, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 value; ///< 0x10
+} appListSortLhsKey;
+SIZE_ASSERT(appListSortLhsKey, 20);
+OFFSET_ASSERT(appListSortLhsKey, unk0, 0);
+OFFSET_ASSERT(appListSortLhsKey, value, 16);
 
-struct appListSortLhs_tag
+/// Size 0x8.
+typedef struct appListSortLhs_tag
 {
-    appListSortLhsKey_tag *pEntry;
-};
-SIZE_ASSERT(appListSortLhs_tag, 8);
-OFFSET_ASSERT(appListSortLhs_tag, pEntry, 0);
+    appListSortLhsKey *pEntry; ///< 0x0
+} appListSortLhs;
+SIZE_ASSERT(appListSortLhs, 8);
+OFFSET_ASSERT(appListSortLhs, pEntry, 0);
 
-struct appListSortRhsKey_tag
+/// Size 0x14.
+typedef struct appListSortRhsKey_tag
 {
-    u8 unk0[16];
-    s32 value;
-};
-SIZE_ASSERT(appListSortRhsKey_tag, 20);
-OFFSET_ASSERT(appListSortRhsKey_tag, unk0, 0);
-OFFSET_ASSERT(appListSortRhsKey_tag, value, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 value; ///< 0x10
+} appListSortRhsKey;
+SIZE_ASSERT(appListSortRhsKey, 20);
+OFFSET_ASSERT(appListSortRhsKey, unk0, 0);
+OFFSET_ASSERT(appListSortRhsKey, value, 16);
 
-struct appListSortRhs_tag
+/// Size 0x8.
+typedef struct appListSortRhs_tag
 {
-    appListSortRhsKey_tag *pEntry;
-};
-SIZE_ASSERT(appListSortRhs_tag, 8);
-OFFSET_ASSERT(appListSortRhs_tag, pEntry, 0);
+    appListSortRhsKey *pEntry; ///< 0x0
+} appListSortRhs;
+SIZE_ASSERT(appListSortRhs, 8);
+OFFSET_ASSERT(appListSortRhs, pEntry, 0);
 
-struct appSaveBtlVisit_fields
+/// Size 0x18.
+class appSaveBtlVisit
 {
-    s64 m_pBuffer;
-    s32 m_Id;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveBtlVisit_fields, 16);
-OFFSET_ASSERT(appSaveBtlVisit_fields, m_pBuffer, 0);
-OFFSET_ASSERT(appSaveBtlVisit_fields, m_Id, 8);
-OFFSET_ASSERT(appSaveBtlVisit_fields, m_unk14, 12);
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Id; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveBtlVisit
-{
-    appSaveBtlVisit_fields fields;
-    virtual s64 SetBuffer(void*a0, unsigned long a1);
+    virtual s64 ResetTarget();
+    virtual s64 SetBuffer(void *a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
+    virtual bool HasSecondEntry();
+    virtual s64 SwapEndian();
 };
 SIZE_ASSERT(appSaveBtlVisit, 24);
-OFFSET_ASSERT(appSaveBtlVisit, fields, 8);
-
-struct appSaveBtlVisit_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Save)(void);
-    bool(*HasSecondEntry)(void);
-    s64(*SwapEndian)(void);
-};
-SIZE_ASSERT(appSaveBtlVisit_vtbl, 56);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, Save, 32);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, HasSecondEntry, 40);
-OFFSET_ASSERT(appSaveBtlVisit_vtbl, SwapEndian, 48);
+OFFSET_ASSERT(appSaveBtlVisit, m_pBuffer, 8);
+OFFSET_ASSERT(appSaveBtlVisit, m_Id, 16);
+OFFSET_ASSERT(appSaveBtlVisit, m_unk14, 20);
 
 extern "C" {
-s64 appListSortCompare(appListSortLhs_tag *a0, appListSortRhs_tag *a1);
+s64 appListSortCompare(appListSortLhs *a0, appListSortRhs *a1);
 }

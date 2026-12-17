@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomVoice/criatom_voice.h"
 
-INCLUDE_ASM(criAtomVoice_CalculateNativeWorkSize); // __int64 criAtomVoice_CalculateNativeWorkSize(int *, __int64)
+INCLUDE_ASM(criAtomVoice_CalculateNativeWorkSize); // __int64 criAtomVoice_CalculateNativeWorkSize(int *)
 INCLUDE_ASM(criAtomVoice_Initialize); // __int64 criAtomVoice_Initialize(int *, __int64, int)
 INCLUDE_ASM(criAtomVoice_Finalize); // __int64 criAtomVoice_Finalize()
 INCLUDE_ASM(criAtomVoice_DestroyListItem); // __int64 criAtomVoice_DestroyListItem(__int64, __int64)

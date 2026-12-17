@@ -3,16 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclShopBaseLineupEntry_tag
+/// Size 0x2.
+typedef struct fclShopBaseLineupEntry_tag
 {
-    s16 costumeId;
-};
-SIZE_ASSERT(fclShopBaseLineupEntry_tag, 2);
-OFFSET_ASSERT(fclShopBaseLineupEntry_tag, costumeId, 0);
+    s16 costumeId; ///< 0x0
+} fclShopBaseLineupEntry;
+SIZE_ASSERT(fclShopBaseLineupEntry, 2);
+OFFSET_ASSERT(fclShopBaseLineupEntry, costumeId, 0);
 
+/// Size 0x2.
 struct sub_984A10_ret_t
 {
-    s16 itemId;
+    s16 itemId; ///< 0x0
 };
 SIZE_ASSERT(sub_984A10_ret_t, 2);
 OFFSET_ASSERT(sub_984A10_ret_t, itemId, 0);
@@ -31,7 +33,7 @@ s64 fclCommonCheckHelp(s64 a1);
 void *fclShopBaseGetBookBonusTable(void);
 void *fclShopBaseGetCardTradeTable(void);
 sub_984A10_ret_t *fclGetMaterialTradeTable(void);
-fclShopBaseLineupEntry_tag *fclShopBaseGetCostumeLineupTable(void);
+fclShopBaseLineupEntry *fclShopBaseGetCostumeLineupTable(void);
 s64 fclShopBaseGetMarketTable(s64 a1);
 void *fclShopBaseGetSpecialTable(void);
 u32 fclShopBaseGetDefaultItemId(void);

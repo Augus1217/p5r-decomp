@@ -3,73 +3,77 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlGaugeList_tag
+/// Size 0x50.
+typedef struct btlGaugeList_tag
 {
-    u8 unk0[72];
-    s64 pGauge;
-};
-SIZE_ASSERT(btlGaugeList_tag, 80);
-OFFSET_ASSERT(btlGaugeList_tag, unk0, 0);
-OFFSET_ASSERT(btlGaugeList_tag, pGauge, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pGauge; ///< 0x48
+} btlGaugeList;
+SIZE_ASSERT(btlGaugeList, 80);
+OFFSET_ASSERT(btlGaugeList, unk0, 0);
+OFFSET_ASSERT(btlGaugeList, pGauge, 72);
 
-struct btlGaugeValue_tag
+/// Size 0x28.
+typedef struct btlGaugeValue_tag
 {
-    s32 useSp;
-    s32 value;
-    f32 timer;
-    s32 curValue;
-    s32 maxValue;
-    u8 unk14[4];
-    s64 unit;
-    u8 pending;
-    u8 pad_21[7];
-};
-SIZE_ASSERT(btlGaugeValue_tag, 40);
-OFFSET_ASSERT(btlGaugeValue_tag, useSp, 0);
-OFFSET_ASSERT(btlGaugeValue_tag, value, 4);
-OFFSET_ASSERT(btlGaugeValue_tag, timer, 8);
-OFFSET_ASSERT(btlGaugeValue_tag, curValue, 12);
-OFFSET_ASSERT(btlGaugeValue_tag, maxValue, 16);
-OFFSET_ASSERT(btlGaugeValue_tag, unk14, 20);
-OFFSET_ASSERT(btlGaugeValue_tag, unit, 24);
-OFFSET_ASSERT(btlGaugeValue_tag, pending, 32);
+    s32 useSp; ///< 0x0
+    s32 value; ///< 0x4
+    f32 timer; ///< 0x8
+    s32 curValue; ///< 0xC
+    s32 maxValue; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s64 unit; ///< 0x18
+    u8 pending; ///< 0x20
+    u8 pad_21[7]; ///< 0x21
+} btlGaugeValue;
+SIZE_ASSERT(btlGaugeValue, 40);
+OFFSET_ASSERT(btlGaugeValue, useSp, 0);
+OFFSET_ASSERT(btlGaugeValue, value, 4);
+OFFSET_ASSERT(btlGaugeValue, timer, 8);
+OFFSET_ASSERT(btlGaugeValue, curValue, 12);
+OFFSET_ASSERT(btlGaugeValue, maxValue, 16);
+OFFSET_ASSERT(btlGaugeValue, unk14, 20);
+OFFSET_ASSERT(btlGaugeValue, unit, 24);
+OFFSET_ASSERT(btlGaugeValue, pending, 32);
 
-struct btlGuiInput_tag
+/// Size 0x50.
+typedef struct btlGuiInput_tag
 {
-    u8 unk0[16];
-    u8 inputEnabled;
-    u8 unk11[55];
-    s64 inputHandle;
-};
-SIZE_ASSERT(btlGuiInput_tag, 80);
-OFFSET_ASSERT(btlGuiInput_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiInput_tag, inputEnabled, 16);
-OFFSET_ASSERT(btlGuiInput_tag, unk11, 17);
-OFFSET_ASSERT(btlGuiInput_tag, inputHandle, 72);
+    u8 unk0[16]; ///< 0x0
+    u8 inputEnabled; ///< 0x10
+    u8 unk11[55]; ///< 0x11
+    s64 inputHandle; ///< 0x48
+} btlGuiInput;
+SIZE_ASSERT(btlGuiInput, 80);
+OFFSET_ASSERT(btlGuiInput, unk0, 0);
+OFFSET_ASSERT(btlGuiInput, inputEnabled, 16);
+OFFSET_ASSERT(btlGuiInput, unk11, 17);
+OFFSET_ASSERT(btlGuiInput, inputHandle, 72);
 
-struct btlPartyGauge_tag
+/// Size 0x170.
+typedef struct btlPartyGauge_tag
 {
-    u8 unk0[360];
-    s64 task;
-};
-SIZE_ASSERT(btlPartyGauge_tag, 368);
-OFFSET_ASSERT(btlPartyGauge_tag, unk0, 0);
-OFFSET_ASSERT(btlPartyGauge_tag, task, 360);
+    u8 unk0[360]; ///< 0x0
+    s64 task; ///< 0x168
+} btlPartyGauge;
+SIZE_ASSERT(btlPartyGauge, 368);
+OFFSET_ASSERT(btlPartyGauge, unk0, 0);
+OFFSET_ASSERT(btlPartyGauge, task, 360);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void btlGuiInputDisable(btlGuiInput_tag *a0);
-void btlGuiInputEnable(btlGuiInput_tag *a0);
+void btlGuiInputDisable(btlGuiInput *a0);
+void btlGuiInputEnable(btlGuiInput *a0);
 s64 btlGaugePanelFlush(s64 a1, s64 a1_, s64 a3);
 s64 btlPanelInputDisable(s64 a1, s64 a1_);
 s64 btlPanelInputEnable(s64 a1, s64 a1_);
-s64 btlPartyGaugeStart(gfdTask_tag *a1);
-s64 btlPartyGaugeUpdate(gfdTask_tag *a1, long double a1_);
-s64 btlPartyGaugeTaskEnd(gfdTask_tag *a0);
-s64 btlGetCharaGaugeValue(btlGaugeList_tag *a0, s64 a1);
-s64 btlGetCharaGaugeMax(btlGaugeList_tag *a0, s64 a1);
-s64 btlGaugeStep(btlPartyGauge_tag *a0, btlGaugeValue_tag *a1, datUnit_tag *a2, long double a3);
+s64 btlPartyGaugeStart(gfdTask *a1);
+s64 btlPartyGaugeUpdate(gfdTask *a1, long double a1_);
+s64 btlPartyGaugeTaskEnd(gfdTask *a0);
+s64 btlGetCharaGaugeValue(btlGaugeList *a0, s64 a1);
+s64 btlGetCharaGaugeMax(btlGaugeList *a0, s64 a1);
+s64 btlGaugeStep(btlPartyGauge *a0, btlGaugeValue *a1, datUnit *a2, long double a3);
 #ifdef __cplusplus
 }
 #endif

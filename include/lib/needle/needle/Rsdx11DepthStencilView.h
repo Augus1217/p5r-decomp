@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11DepthStencilView
+class Rsdx11DepthStencilView
 {
+public:
     // layout unknown: no IDB struct
     ~Rsdx11DepthStencilView();
 };

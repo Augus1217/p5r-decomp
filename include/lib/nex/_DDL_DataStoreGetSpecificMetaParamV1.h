@@ -4,20 +4,23 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DataStoreGetSpecificMetaParamV1
+/// Size 0x20.
+class _DDL_DataStoreGetSpecificMetaParamV1
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
-    s64 m_unk18;
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStoreGetSpecificMetaParamV1 const&a1);
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_DataStoreGetSpecificMetaParamV1*a1);
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_type; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_name; ///< 0x10
+    s64 m_key; ///< 0x18
+
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStoreGetSpecificMetaParamV1 const&a1);
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_DataStoreGetSpecificMetaParamV1 *a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, 32);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStoreGetSpecificMetaParamV1, m_unk18, 24);
+SIZE_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, 32);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, m_type, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, m_name, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStoreGetSpecificMetaParamV1, m_key, 24);

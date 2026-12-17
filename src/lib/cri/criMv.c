@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(criAtomPlayer_Update); // void criAtomPlayer_Update()
 INCLUDE_ASM(criAtomPlayer_GetState); // __int64 criAtomPlayer_GetState()
-INCLUDE_ASM(criMv_noop); // void cri_12884A0()
+INCLUDE_ASM(criMv_noop); // void criMv_noop()
 INCLUDE_ASM(criAtomPlayer_GetNumChannels); // __int64 criAtomPlayer_GetNumChannels()
 INCLUDE_ASM(criAtomPlayer_Pause); // void criAtomPlayer_Pause()
 INCLUDE_ASM(criAtomPlayer_Resume); // void criAtomPlayer_Resume()
@@ -13,7 +13,7 @@ INCLUDE_ASM(criAtomPlayer_GetSamplingRate); // __int64 criAtomPlayer_GetSampling
 INCLUDE_ASM(criAtomExPlayer_Stub); // void criAtomExPlayer_Stub()
 INCLUDE_ASM(criAtomExPlayer_GetCount); // __int64 criAtomExPlayer_GetCount()
 INCLUDE_ASM(criAtomVoice_GetNativeInterface); // __int64 criAtomVoice_GetNativeInterface()
-INCLUDE_ASM(criAtomVoice_SetNativeInterface);
+INCLUDE_ASM(criAtomVoice_SetNativeInterface); // __int64 criAtomVoice_SetNativeInterface(__int64 result)
 INCLUDE_ASM(criAtomExPlayer_SetWorkBuffer); // void *criAtomExPlayer_SetWorkBuffer()
 INCLUDE_ASM(criAtomVoice_GetFallbackInterface); // void *criAtomVoice_GetFallbackInterface()
 INCLUDE_ASM(criAtomExPlayer_GetOptions); // __int64 criAtomExPlayer_GetOptions()

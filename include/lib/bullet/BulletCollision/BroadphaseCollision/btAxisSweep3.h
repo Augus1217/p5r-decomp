@@ -3,102 +3,79 @@
 #include "types.h"
 #include "forward.h"
 
-struct bt32BitAxisSweep3
+class bt32BitAxisSweep3
 {
+public:
     // layout unknown: no IDB struct
     ~bt32BitAxisSweep3();
 };
 
-struct bulletConvexInternalShape_fields
+/// Size 0x20.
+class bulletConvexInternalShape
 {
-    u8 m_unk8[16];
-    f32 m_collisionMargin;
-};
-SIZE_ASSERT(bulletConvexInternalShape_fields, 20);
-OFFSET_ASSERT(bulletConvexInternalShape_fields, m_unk8, 0);
-OFFSET_ASSERT(bulletConvexInternalShape_fields, m_collisionMargin, 16);
+public:
+    s32 m_ShapeType; ///< 0x8
+    u8 m_unkc[12]; ///< 0xC
+    f32 m_collisionMargin; ///< 0x18
 
-struct bulletConvexInternalShape
-{
-    bulletConvexInternalShape_fields fields;
-    u8 pad_1c[4];
-    bulletConvexInternalShape();
     virtual ~bulletConvexInternalShape();
+    virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const = 0;
+    virtual f32 getBoundingSphere(s64 a0, f32 *a1);
+    virtual f32 getAngularMotionDisc();
+    virtual f32 getContactBreakingThreshold(f32 a0);
+    virtual f32 setLocalScaling(btVector3 const&a0) = 0;
+    virtual s64 getLocalScaling() const = 0;
+    virtual void calculateLocalInertia(float a0, btVector3 &a1) const = 0;
+    virtual const char *getName() const = 0;
+    virtual f32 setMargin(float a0);
+    virtual f32 getMargin();
+    virtual s32 calculateSerializeBufferSize() const;
+    virtual const char *serialize(void *a0, btSerializer *a1) const;
+    virtual s64 serializeSingleShape(s64 a0);
+    virtual s64 processAllTriangles(btTriangleCallback *a0, btVector3 const&a1, btVector3 const&a2) const = 0;
+    bulletConvexInternalShape();
 };
 SIZE_ASSERT(bulletConvexInternalShape, 32);
-OFFSET_ASSERT(bulletConvexInternalShape, fields, 8);
+OFFSET_ASSERT(bulletConvexInternalShape, m_ShapeType, 8);
+OFFSET_ASSERT(bulletConvexInternalShape, m_unkc, 12);
+OFFSET_ASSERT(bulletConvexInternalShape, m_collisionMargin, 24);
 
-struct bulletConvexInternalShape_vtbl
+/// Size 0x20.
+typedef struct bulletSolverState_tag
 {
-    void(*dtor)(void);
-    void(*dtor_del)(s64, s64, s64, s64);
-    s64(*getAabb)(void);
-    f32(*getBoundingSphere)(s64, f32 *);
-    f32(*getAngularMotionDisc)(void);
-    f32(*getContactBreakingThreshold)(f32);
-    f32(*setLocalScaling)(f32 *);
-    s64(*getLocalScaling)(void);
-    void(*calculateLocalInertia)(u64 *);
-    const char *(*getName)(void);
-    s64(*setMargin)(f32);
-    f32(*getMargin)(void);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64);
-    s64(*serializeSingleShape)(s64);
-    long double(*localGetSupportingVertex)(f32 *);
-};
-SIZE_ASSERT(bulletConvexInternalShape_vtbl, 128);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getAabb, 16);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getBoundingSphere, 24);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getAngularMotionDisc, 32);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getContactBreakingThreshold, 40);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, setLocalScaling, 48);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getLocalScaling, 56);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, calculateLocalInertia, 64);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getName, 72);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, setMargin, 80);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, getMargin, 88);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, calculateSerializeBufferSize, 96);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, serialize, 104);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, serializeSingleShape, 112);
-OFFSET_ASSERT(bulletConvexInternalShape_vtbl, localGetSupportingVertex, 120);
+    s64 pVtable; ///< 0x0
+    s32 typeId; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pNext; ///< 0x10
+    s32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} bulletSolverState;
+SIZE_ASSERT(bulletSolverState, 32);
+OFFSET_ASSERT(bulletSolverState, pVtable, 0);
+OFFSET_ASSERT(bulletSolverState, typeId, 8);
+OFFSET_ASSERT(bulletSolverState, unkc, 12);
+OFFSET_ASSERT(bulletSolverState, pNext, 16);
+OFFSET_ASSERT(bulletSolverState, flags, 24);
+OFFSET_ASSERT(bulletSolverState, unk1c, 28);
 
-struct bulletSolverState_tag
+/// Size 0x68.
+typedef struct bulletSupportVertexCallback_tag
 {
-    s64 pVtable;
-    s32 typeId;
-    u8 unkc[4];
-    s64 pNext;
-    s32 flags;
-    u8 unk1c[4];
-};
-SIZE_ASSERT(bulletSolverState_tag, 32);
-OFFSET_ASSERT(bulletSolverState_tag, pVtable, 0);
-OFFSET_ASSERT(bulletSolverState_tag, typeId, 8);
-OFFSET_ASSERT(bulletSolverState_tag, unkc, 12);
-OFFSET_ASSERT(bulletSolverState_tag, pNext, 16);
-OFFSET_ASSERT(bulletSolverState_tag, flags, 24);
-OFFSET_ASSERT(bulletSolverState_tag, unk1c, 28);
+    u8 unk0[16]; ///< 0x0
+    s64 pBest; ///< 0x10
+    u8 unk18[64]; ///< 0x18
+    f32 bestDot; ///< 0x58
+    f32 dirX; ///< 0x5C
+    f32 dirY; ///< 0x60
+    f32 dirZ; ///< 0x64
+} bulletSupportVertexCallback;
+SIZE_ASSERT(bulletSupportVertexCallback, 104);
+OFFSET_ASSERT(bulletSupportVertexCallback, unk0, 0);
+OFFSET_ASSERT(bulletSupportVertexCallback, pBest, 16);
+OFFSET_ASSERT(bulletSupportVertexCallback, unk18, 24);
+OFFSET_ASSERT(bulletSupportVertexCallback, bestDot, 88);
+OFFSET_ASSERT(bulletSupportVertexCallback, dirX, 92);
+OFFSET_ASSERT(bulletSupportVertexCallback, dirY, 96);
+OFFSET_ASSERT(bulletSupportVertexCallback, dirZ, 100);
 
-struct bulletSupportVertexCallback_tag
-{
-    u8 unk0[16];
-    s64 pBest;
-    u8 unk18[64];
-    f32 bestDot;
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-};
-SIZE_ASSERT(bulletSupportVertexCallback_tag, 104);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, unk0, 0);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, pBest, 16);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, unk18, 24);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, bestDot, 88);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, dirX, 92);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, dirY, 96);
-OFFSET_ASSERT(bulletSupportVertexCallback_tag, dirZ, 100);
-
-namespace SupportVertexCallback { s64 processTriangle(btVector3*a0, int a1, int a2); }
+namespace SupportVertexCallback { s64 processTriangle(btVector3 *a0, int a1, int a2); }

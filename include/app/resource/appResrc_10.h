@@ -19,8 +19,8 @@ s64 appResrcIsNpcModelIdVariant(s64 a1);
 s64 appResrcIsIdInMask(s64 a1);
 s64 appResrcMorganaCarTextureCreate(void);
 s64 appResrcGetFlagStage(void);
-s64 appResrcMorganaCarTextureSetName(gfdTexture_tag **a1);
-void appResrcTextureArrayFree(gfdTexture_tag **pTextures);
+s64 appResrcMorganaCarTextureSetName(gfdTexture **a1);
+void appResrcTextureArrayFree(gfdTexture **pTextures);
 #ifdef __cplusplus
 }
 #endif

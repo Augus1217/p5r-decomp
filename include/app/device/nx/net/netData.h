@@ -3,442 +3,449 @@
 #include "types.h"
 #include "forward.h"
 
-struct appNetStartTimer_tag
+/// Size 0xB8.
+typedef struct appNetStartTimer_tag
 {
-    u8 unk0[164];
-    f32 connectTimer;
-    f32 retryTimer;
-    f32 pingTimer;
-    f32 timeoutTimer;
-    f32 sendTimer;
-};
-SIZE_ASSERT(appNetStartTimer_tag, 184);
-OFFSET_ASSERT(appNetStartTimer_tag, unk0, 0);
-OFFSET_ASSERT(appNetStartTimer_tag, connectTimer, 164);
-OFFSET_ASSERT(appNetStartTimer_tag, retryTimer, 168);
-OFFSET_ASSERT(appNetStartTimer_tag, pingTimer, 172);
-OFFSET_ASSERT(appNetStartTimer_tag, timeoutTimer, 176);
-OFFSET_ASSERT(appNetStartTimer_tag, sendTimer, 180);
+    u8 unk0[164]; ///< 0x0
+    f32 connectTimer; ///< 0xA4
+    f32 retryTimer; ///< 0xA8
+    f32 pingTimer; ///< 0xAC
+    f32 timeoutTimer; ///< 0xB0
+    f32 sendTimer; ///< 0xB4
+} appNetStartTimer;
+SIZE_ASSERT(appNetStartTimer, 184);
+OFFSET_ASSERT(appNetStartTimer, unk0, 0);
+OFFSET_ASSERT(appNetStartTimer, connectTimer, 164);
+OFFSET_ASSERT(appNetStartTimer, retryTimer, 168);
+OFFSET_ASSERT(appNetStartTimer, pingTimer, 172);
+OFFSET_ASSERT(appNetStartTimer, timeoutTimer, 176);
+OFFSET_ASSERT(appNetStartTimer, sendTimer, 180);
 
-struct netDataStoreDeleteClient_tag
+/// Size 0x10.
+typedef struct netDataStoreDeleteClient_tag
 {
-    u8 unk0[8];
-    s64 pProtocol;
-};
-SIZE_ASSERT(netDataStoreDeleteClient_tag, 16);
-OFFSET_ASSERT(netDataStoreDeleteClient_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreDeleteClient_tag, pProtocol, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pProtocol; ///< 0x8
+} netDataStoreDeleteClient;
+SIZE_ASSERT(netDataStoreDeleteClient, 16);
+OFFSET_ASSERT(netDataStoreDeleteClient, unk0, 0);
+OFFSET_ASSERT(netDataStoreDeleteClient, pProtocol, 8);
 
-struct netDataStoreFetchClient_tag
+/// Size 0x10.
+typedef struct netDataStoreFetchClient_tag
 {
-    u8 unk0[8];
-    s64 pProtocol;
-};
-SIZE_ASSERT(netDataStoreFetchClient_tag, 16);
-OFFSET_ASSERT(netDataStoreFetchClient_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreFetchClient_tag, pProtocol, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pProtocol; ///< 0x8
+} netDataStoreFetchClient;
+SIZE_ASSERT(netDataStoreFetchClient, 16);
+OFFSET_ASSERT(netDataStoreFetchClient, unk0, 0);
+OFFSET_ASSERT(netDataStoreFetchClient, pProtocol, 8);
 
-struct netDataStorePostJob_tag
+/// Size 0x8.
+class netDataStorePostJobBase_tag
 {
-    u8 unk0[16];
-    s64 strName;
-    u8 unk18[96];
-    s64 permission;
-    u8 unk80[8];
-    s64 handleVec;
-    s64 handleVecCopy;
-    u8 unk98[8];
-    s64 permissionExt;
-    u8 unka8[8];
-    s64 handleList;
-    s64 handleListCopy;
-    u8 unkc0[24];
-    s64 pListHead;
-    s64 pListTail;
-    u8 unke8[8];
-    s64 pPendHead;
-    s64 pPendTail;
-    u8 unk100[24];
-    s64 pCurNode;
-    s64 pNextNode;
+public:
+    virtual s64 DataStorePostJobDestroy();
+    virtual s64 DataStorePostJobFree();
 };
-SIZE_ASSERT(netDataStorePostJob_tag, 296);
-OFFSET_ASSERT(netDataStorePostJob_tag, unk0, 0);
-OFFSET_ASSERT(netDataStorePostJob_tag, strName, 16);
-OFFSET_ASSERT(netDataStorePostJob_tag, unk18, 24);
-OFFSET_ASSERT(netDataStorePostJob_tag, permission, 120);
-OFFSET_ASSERT(netDataStorePostJob_tag, unk80, 128);
-OFFSET_ASSERT(netDataStorePostJob_tag, handleVec, 136);
-OFFSET_ASSERT(netDataStorePostJob_tag, handleVecCopy, 144);
-OFFSET_ASSERT(netDataStorePostJob_tag, unk98, 152);
-OFFSET_ASSERT(netDataStorePostJob_tag, permissionExt, 160);
-OFFSET_ASSERT(netDataStorePostJob_tag, unka8, 168);
-OFFSET_ASSERT(netDataStorePostJob_tag, handleList, 176);
-OFFSET_ASSERT(netDataStorePostJob_tag, handleListCopy, 184);
-OFFSET_ASSERT(netDataStorePostJob_tag, unkc0, 192);
-OFFSET_ASSERT(netDataStorePostJob_tag, pListHead, 216);
-OFFSET_ASSERT(netDataStorePostJob_tag, pListTail, 224);
-OFFSET_ASSERT(netDataStorePostJob_tag, unke8, 232);
-OFFSET_ASSERT(netDataStorePostJob_tag, pPendHead, 240);
-OFFSET_ASSERT(netDataStorePostJob_tag, pPendTail, 248);
-OFFSET_ASSERT(netDataStorePostJob_tag, unk100, 256);
-OFFSET_ASSERT(netDataStorePostJob_tag, pCurNode, 280);
-OFFSET_ASSERT(netDataStorePostJob_tag, pNextNode, 288);
+SIZE_ASSERT(netDataStorePostJobBase, 8);
 
-struct netDataStorePostParam_tag
+/// Size 0x128.
+typedef struct netDataStorePostJob_tag
 {
-    u8 unk0[12];
-    s32 numRetry;
-    u8 unk10[40];
-    s16 startIndex;
-    u8 unk3a[142];
-    s32 timeout;
-    s16 maxNum;
-    u8 unkce[2];
-    s32 sortKey;
-    u8 unkd4[68];
-    s64 pCurNode;
-    s64 pNextNode;
-};
-SIZE_ASSERT(netDataStorePostParam_tag, 296);
-OFFSET_ASSERT(netDataStorePostParam_tag, unk0, 0);
-OFFSET_ASSERT(netDataStorePostParam_tag, numRetry, 12);
-OFFSET_ASSERT(netDataStorePostParam_tag, unk10, 16);
-OFFSET_ASSERT(netDataStorePostParam_tag, startIndex, 56);
-OFFSET_ASSERT(netDataStorePostParam_tag, unk3a, 58);
-OFFSET_ASSERT(netDataStorePostParam_tag, timeout, 200);
-OFFSET_ASSERT(netDataStorePostParam_tag, maxNum, 204);
-OFFSET_ASSERT(netDataStorePostParam_tag, unkce, 206);
-OFFSET_ASSERT(netDataStorePostParam_tag, sortKey, 208);
-OFFSET_ASSERT(netDataStorePostParam_tag, unkd4, 212);
-OFFSET_ASSERT(netDataStorePostParam_tag, pCurNode, 280);
-OFFSET_ASSERT(netDataStorePostParam_tag, pNextNode, 288);
+    s64 pVtbl; ///< 0x0
+    s8 isActive; ///< 0x8
+    u8 unk9[3]; ///< 0x9
+    s32 num; ///< 0xC
+    s64 strName; ///< 0x10
+    s8 buf; ///< 0x18
+    u8 unk19[15]; ///< 0x19
+    s64 pBuf; ///< 0x28
+    s64 bufSize; ///< 0x30
+    s16 keepNum; ///< 0x38
+    u8 unk3a[62]; ///< 0x3A
+    s64 permission; ///< 0x78
+    s16 permMode; ///< 0x80
+    u8 unk82[6]; ///< 0x82
+    s64 handleVec; ///< 0x88
+    s64 handleVecCopy; ///< 0x90
+    u8 unk98[8]; ///< 0x98
+    s64 permissionExt; ///< 0xA0
+    s16 permExtMode; ///< 0xA8
+    u8 unkaa[6]; ///< 0xAA
+    s64 handleList; ///< 0xB0
+    s64 handleListCopy; ///< 0xB8
+    u8 unkc0[12]; ///< 0xC0
+    s16 listMode; ///< 0xCC
+    u8 unkce[10]; ///< 0xCE
+    s64 pListHead; ///< 0xD8
+    s64 pListTail; ///< 0xE0
+    u8 unke8[8]; ///< 0xE8
+    s64 pPendHead; ///< 0xF0
+    s64 pPendTail; ///< 0xF8
+    u8 unk100[8]; ///< 0x100
+    s64 persistInit; ///< 0x108
+    s8 isPersist; ///< 0x110
+    u8 unk111[1]; ///< 0x111
+    s16 persistId; ///< 0x112
+    s8 persistType; ///< 0x114
+    u8 unk115[3]; ///< 0x115
+    s64 pCurNode; ///< 0x118
+    s64 pNextNode; ///< 0x120
+} netDataStorePostJob;
+SIZE_ASSERT(netDataStorePostJob, 296);
+OFFSET_ASSERT(netDataStorePostJob, pVtbl, 0);
+OFFSET_ASSERT(netDataStorePostJob, isActive, 8);
+OFFSET_ASSERT(netDataStorePostJob, unk9, 9);
+OFFSET_ASSERT(netDataStorePostJob, num, 12);
+OFFSET_ASSERT(netDataStorePostJob, strName, 16);
+OFFSET_ASSERT(netDataStorePostJob, buf, 24);
+OFFSET_ASSERT(netDataStorePostJob, unk19, 25);
+OFFSET_ASSERT(netDataStorePostJob, pBuf, 40);
+OFFSET_ASSERT(netDataStorePostJob, bufSize, 48);
+OFFSET_ASSERT(netDataStorePostJob, keepNum, 56);
+OFFSET_ASSERT(netDataStorePostJob, unk3a, 58);
+OFFSET_ASSERT(netDataStorePostJob, permission, 120);
+OFFSET_ASSERT(netDataStorePostJob, permMode, 128);
+OFFSET_ASSERT(netDataStorePostJob, unk82, 130);
+OFFSET_ASSERT(netDataStorePostJob, handleVec, 136);
+OFFSET_ASSERT(netDataStorePostJob, handleVecCopy, 144);
+OFFSET_ASSERT(netDataStorePostJob, unk98, 152);
+OFFSET_ASSERT(netDataStorePostJob, permissionExt, 160);
+OFFSET_ASSERT(netDataStorePostJob, permExtMode, 168);
+OFFSET_ASSERT(netDataStorePostJob, unkaa, 170);
+OFFSET_ASSERT(netDataStorePostJob, handleList, 176);
+OFFSET_ASSERT(netDataStorePostJob, handleListCopy, 184);
+OFFSET_ASSERT(netDataStorePostJob, unkc0, 192);
+OFFSET_ASSERT(netDataStorePostJob, listMode, 204);
+OFFSET_ASSERT(netDataStorePostJob, unkce, 206);
+OFFSET_ASSERT(netDataStorePostJob, pListHead, 216);
+OFFSET_ASSERT(netDataStorePostJob, pListTail, 224);
+OFFSET_ASSERT(netDataStorePostJob, unke8, 232);
+OFFSET_ASSERT(netDataStorePostJob, pPendHead, 240);
+OFFSET_ASSERT(netDataStorePostJob, pPendTail, 248);
+OFFSET_ASSERT(netDataStorePostJob, unk100, 256);
+OFFSET_ASSERT(netDataStorePostJob, persistInit, 264);
+OFFSET_ASSERT(netDataStorePostJob, isPersist, 272);
+OFFSET_ASSERT(netDataStorePostJob, unk111, 273);
+OFFSET_ASSERT(netDataStorePostJob, persistId, 274);
+OFFSET_ASSERT(netDataStorePostJob, persistType, 276);
+OFFSET_ASSERT(netDataStorePostJob, unk115, 277);
+OFFSET_ASSERT(netDataStorePostJob, pCurNode, 280);
+OFFSET_ASSERT(netDataStorePostJob, pNextNode, 288);
 
-struct netDataStoreRatingList_tag
+/// Size 0x128.
+typedef struct netDataStorePostParam_tag
 {
-    u8 unk0[240];
-    s64 pRatingsBegin;
-    s64 pRatingsEnd;
-};
-SIZE_ASSERT(netDataStoreRatingList_tag, 256);
-OFFSET_ASSERT(netDataStoreRatingList_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreRatingList_tag, pRatingsBegin, 240);
-OFFSET_ASSERT(netDataStoreRatingList_tag, pRatingsEnd, 248);
+    u8 unk0[12]; ///< 0x0
+    s32 numRetry; ///< 0xC
+    u8 unk10[40]; ///< 0x10
+    s16 startIndex; ///< 0x38
+    u8 unk3a[142]; ///< 0x3A
+    s32 timeout; ///< 0xC8
+    s16 maxNum; ///< 0xCC
+    u8 unkce[2]; ///< 0xCE
+    s32 sortKey; ///< 0xD0
+    u8 unkd4[68]; ///< 0xD4
+    s64 pCurNode; ///< 0x118
+    s64 pNextNode; ///< 0x120
+} netDataStorePostParam;
+SIZE_ASSERT(netDataStorePostParam, 296);
+OFFSET_ASSERT(netDataStorePostParam, unk0, 0);
+OFFSET_ASSERT(netDataStorePostParam, numRetry, 12);
+OFFSET_ASSERT(netDataStorePostParam, unk10, 16);
+OFFSET_ASSERT(netDataStorePostParam, startIndex, 56);
+OFFSET_ASSERT(netDataStorePostParam, unk3a, 58);
+OFFSET_ASSERT(netDataStorePostParam, timeout, 200);
+OFFSET_ASSERT(netDataStorePostParam, maxNum, 204);
+OFFSET_ASSERT(netDataStorePostParam, unkce, 206);
+OFFSET_ASSERT(netDataStorePostParam, sortKey, 208);
+OFFSET_ASSERT(netDataStorePostParam, unkd4, 212);
+OFFSET_ASSERT(netDataStorePostParam, pCurNode, 280);
+OFFSET_ASSERT(netDataStorePostParam, pNextNode, 288);
 
-struct netDataStoreSearchClient_tag
+/// Size 0x100.
+typedef struct netDataStoreRatingList_tag
 {
-    u8 unk0[8];
-    s64 pProtocol;
-};
-SIZE_ASSERT(netDataStoreSearchClient_tag, 16);
-OFFSET_ASSERT(netDataStoreSearchClient_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreSearchClient_tag, pProtocol, 8);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[232]; ///< 0x8
+    s64 pRatingsBegin; ///< 0xF0
+    s64 pRatingsEnd; ///< 0xF8
+} netDataStoreRatingList;
+SIZE_ASSERT(netDataStoreRatingList, 256);
+OFFSET_ASSERT(netDataStoreRatingList, pVtbl, 0);
+OFFSET_ASSERT(netDataStoreRatingList, unk8, 8);
+OFFSET_ASSERT(netDataStoreRatingList, pRatingsBegin, 240);
+OFFSET_ASSERT(netDataStoreRatingList, pRatingsEnd, 248);
 
-struct netDataStoreSearchParam_tag
+/// Size 0x10.
+typedef struct netDataStoreSearchClient_tag
 {
-    u8 unk0[9];
-    u8 isDescend;
-    u8 unka[30];
-    u8 hasFilter;
-    u8 unk29[31];
-    s16 lastIndex;
-    u8 unk4a[38];
-    s32 offset;
-    u8 unk74[28];
-    s16 searchFlags;
-    u8 unk92[30];
-    u8 isFiltered;
-    u8 unkb1[3];
-    s32 numMax;
-    s16 sortKey;
-    u8 unkba[6];
-};
-SIZE_ASSERT(netDataStoreSearchParam_tag, 192);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, isDescend, 9);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unka, 10);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, hasFilter, 40);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unk29, 41);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, lastIndex, 72);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unk4a, 74);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, offset, 112);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unk74, 116);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, searchFlags, 144);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unk92, 146);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, isFiltered, 176);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unkb1, 177);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, numMax, 180);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, sortKey, 184);
-OFFSET_ASSERT(netDataStoreSearchParam_tag, unkba, 186);
+    u8 unk0[8]; ///< 0x0
+    s64 pProtocol; ///< 0x8
+} netDataStoreSearchClient;
+SIZE_ASSERT(netDataStoreSearchClient, 16);
+OFFSET_ASSERT(netDataStoreSearchClient, unk0, 0);
+OFFSET_ASSERT(netDataStoreSearchClient, pProtocol, 8);
 
-struct netDataStoreTrimClient_tag
+/// Size 0xC0.
+typedef struct netDataStoreSearchParam_tag
 {
-    u8 unk0[8];
-    s64 pProtocol;
-    u8 unk10[72];
-    s32 keepNum;
-    u8 unk5c[4];
-};
-SIZE_ASSERT(netDataStoreTrimClient_tag, 96);
-OFFSET_ASSERT(netDataStoreTrimClient_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreTrimClient_tag, pProtocol, 8);
-OFFSET_ASSERT(netDataStoreTrimClient_tag, unk10, 16);
-OFFSET_ASSERT(netDataStoreTrimClient_tag, keepNum, 88);
-OFFSET_ASSERT(netDataStoreTrimClient_tag, unk5c, 92);
+    s64 pVtbl; ///< 0x0
+    s8 isSorted; ///< 0x8
+    u8 isDescend; ///< 0x9
+    u8 unka[6]; ///< 0xA
+    void *pHandleBegin; ///< 0x10
+    s64 pHandleEnd; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    u8 hasFilter; ///< 0x28
+    u8 unk29[7]; ///< 0x29
+    void *pU64Begin; ///< 0x30
+    s64 pU64End; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s16 lastIndex; ///< 0x48
+    u8 unk4a[38]; ///< 0x4A
+    s32 offset; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    void *pBegin; ///< 0x78
+    s64 pEnd; ///< 0x80
+    u8 unk88[8]; ///< 0x88
+    s16 searchFlags; ///< 0x90
+    u8 unk92[6]; ///< 0x92
+    s64 resultRange; ///< 0x98
+    s8 isLimited; ///< 0xA0
+    u8 unka1[15]; ///< 0xA1
+    u8 isFiltered; ///< 0xB0
+    u8 unkb1[3]; ///< 0xB1
+    s32 numMax; ///< 0xB4
+    s16 sortKey; ///< 0xB8
+    u8 unkba[6]; ///< 0xBA
+} netDataStoreSearchParam;
+SIZE_ASSERT(netDataStoreSearchParam, 192);
+OFFSET_ASSERT(netDataStoreSearchParam, pVtbl, 0);
+OFFSET_ASSERT(netDataStoreSearchParam, isSorted, 8);
+OFFSET_ASSERT(netDataStoreSearchParam, isDescend, 9);
+OFFSET_ASSERT(netDataStoreSearchParam, unka, 10);
+OFFSET_ASSERT(netDataStoreSearchParam, pHandleBegin, 16);
+OFFSET_ASSERT(netDataStoreSearchParam, pHandleEnd, 24);
+OFFSET_ASSERT(netDataStoreSearchParam, unk20, 32);
+OFFSET_ASSERT(netDataStoreSearchParam, hasFilter, 40);
+OFFSET_ASSERT(netDataStoreSearchParam, unk29, 41);
+OFFSET_ASSERT(netDataStoreSearchParam, pU64Begin, 48);
+OFFSET_ASSERT(netDataStoreSearchParam, pU64End, 56);
+OFFSET_ASSERT(netDataStoreSearchParam, unk40, 64);
+OFFSET_ASSERT(netDataStoreSearchParam, lastIndex, 72);
+OFFSET_ASSERT(netDataStoreSearchParam, unk4a, 74);
+OFFSET_ASSERT(netDataStoreSearchParam, offset, 112);
+OFFSET_ASSERT(netDataStoreSearchParam, unk74, 116);
+OFFSET_ASSERT(netDataStoreSearchParam, pBegin, 120);
+OFFSET_ASSERT(netDataStoreSearchParam, pEnd, 128);
+OFFSET_ASSERT(netDataStoreSearchParam, unk88, 136);
+OFFSET_ASSERT(netDataStoreSearchParam, searchFlags, 144);
+OFFSET_ASSERT(netDataStoreSearchParam, unk92, 146);
+OFFSET_ASSERT(netDataStoreSearchParam, resultRange, 152);
+OFFSET_ASSERT(netDataStoreSearchParam, isLimited, 160);
+OFFSET_ASSERT(netDataStoreSearchParam, unka1, 161);
+OFFSET_ASSERT(netDataStoreSearchParam, isFiltered, 176);
+OFFSET_ASSERT(netDataStoreSearchParam, unkb1, 177);
+OFFSET_ASSERT(netDataStoreSearchParam, numMax, 180);
+OFFSET_ASSERT(netDataStoreSearchParam, sortKey, 184);
+OFFSET_ASSERT(netDataStoreSearchParam, unkba, 186);
 
-struct netDataStoreUploadClient_tag
+/// Size 0x60.
+typedef struct netDataStoreTrimClient_tag
 {
-    u8 unk0[8];
-    s64 pProtocol;
-};
-SIZE_ASSERT(netDataStoreUploadClient_tag, 16);
-OFFSET_ASSERT(netDataStoreUploadClient_tag, unk0, 0);
-OFFSET_ASSERT(netDataStoreUploadClient_tag, pProtocol, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pProtocol; ///< 0x8
+    u8 unk10[72]; ///< 0x10
+    s32 keepNum; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+} netDataStoreTrimClient;
+SIZE_ASSERT(netDataStoreTrimClient, 96);
+OFFSET_ASSERT(netDataStoreTrimClient, unk0, 0);
+OFFSET_ASSERT(netDataStoreTrimClient, pProtocol, 8);
+OFFSET_ASSERT(netDataStoreTrimClient, unk10, 16);
+OFFSET_ASSERT(netDataStoreTrimClient, keepNum, 88);
+OFFSET_ASSERT(netDataStoreTrimClient, unk5c, 92);
 
-struct netNexSessionHolder_tag
+/// Size 0x10.
+typedef struct netDataStoreUploadClient_tag
 {
-    u8 unk0[8];
-    s64 pSession;
-};
-SIZE_ASSERT(netNexSessionHolder_tag, 16);
-OFFSET_ASSERT(netNexSessionHolder_tag, unk0, 0);
-OFFSET_ASSERT(netNexSessionHolder_tag, pSession, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pProtocol; ///< 0x8
+} netDataStoreUploadClient;
+SIZE_ASSERT(netDataStoreUploadClient, 16);
+OFFSET_ASSERT(netDataStoreUploadClient, unk0, 0);
+OFFSET_ASSERT(netDataStoreUploadClient, pProtocol, 8);
 
-struct netNexSessionParam_tag
+/// Size 0x10.
+typedef struct netNexSessionHolder_tag
 {
-    u8 unk0[192];
-    s64 pSession;
-};
-SIZE_ASSERT(netNexSessionParam_tag, 200);
-OFFSET_ASSERT(netNexSessionParam_tag, unk0, 0);
-OFFSET_ASSERT(netNexSessionParam_tag, pSession, 192);
+    u8 unk0[8]; ///< 0x0
+    s64 pSession; ///< 0x8
+} netNexSessionHolder;
+SIZE_ASSERT(netNexSessionHolder, 16);
+OFFSET_ASSERT(netNexSessionHolder, unk0, 0);
+OFFSET_ASSERT(netNexSessionHolder, pSession, 8);
 
-struct netVectorU16_tag
+/// Size 0xC8.
+typedef struct netNexSessionParam_tag
 {
-    s16 pBegin;
-    u8 unk2[6];
-    s64 pEnd;
-    s64 pCapacityEnd;
-};
-SIZE_ASSERT(netVectorU16_tag, 24);
-OFFSET_ASSERT(netVectorU16_tag, pBegin, 0);
-OFFSET_ASSERT(netVectorU16_tag, unk2, 2);
-OFFSET_ASSERT(netVectorU16_tag, pEnd, 8);
-OFFSET_ASSERT(netVectorU16_tag, pCapacityEnd, 16);
+    u8 unk0[192]; ///< 0x0
+    s64 pSession; ///< 0xC0
+} netNexSessionParam;
+SIZE_ASSERT(netNexSessionParam, 200);
+OFFSET_ASSERT(netNexSessionParam, unk0, 0);
+OFFSET_ASSERT(netNexSessionParam, pSession, 192);
 
-struct netWrapperBuffer
+/// Size 0x18.
+typedef struct netVectorU16_tag
 {
+    s16 pBegin; ///< 0x0
+    u8 unk2[6]; ///< 0x2
+    s64 pEnd; ///< 0x8
+    s64 pCapacityEnd; ///< 0x10
+} netVectorU16;
+SIZE_ASSERT(netVectorU16, 24);
+OFFSET_ASSERT(netVectorU16, pBegin, 0);
+OFFSET_ASSERT(netVectorU16, unk2, 2);
+OFFSET_ASSERT(netVectorU16, pEnd, 8);
+OFFSET_ASSERT(netVectorU16, pCapacityEnd, 16);
+
+/// Size 0x8.
+class netWrapperBuffer
+{
+public:
     virtual ~netWrapperBuffer();
-    virtual s64 Destroy(void*a0);
+    s64 Destroy(void *a0);
 };
 SIZE_ASSERT(netWrapperBuffer, 8);
 
-struct netWrapperBuffer_vtbl
+/// Size 0x8.
+class netWrapperItemList
 {
-    u64 *(*dtor)(void *);
-    s64(*dtor_del)(void *);
-};
-SIZE_ASSERT(netWrapperBuffer_vtbl, 16);
-OFFSET_ASSERT(netWrapperBuffer_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperBuffer_vtbl, dtor_del, 8);
-
-struct netWrapperItemList
-{
+public:
     virtual ~netWrapperItemList();
 };
 SIZE_ASSERT(netWrapperItemList, 8);
 
-struct netWrapperItemList_vtbl
+/// Size 0x8.
+class netWrapperItemSet
 {
-    u64 *(*dtor)(void *);
-    s64(*dtor_del)(void *);
-};
-SIZE_ASSERT(netWrapperItemList_vtbl, 16);
-OFFSET_ASSERT(netWrapperItemList_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperItemList_vtbl, dtor_del, 8);
-
-struct netWrapperItemSet
-{
+public:
     virtual ~netWrapperItemSet();
-    virtual s64 Destroy(void*a0);
+    s64 Destroy(void *a0);
 };
 SIZE_ASSERT(netWrapperItemSet, 8);
 
-struct netWrapperItemSet_vtbl
+/// Size 0x8.
+class netWrapperItemTable
 {
-    u64 *(*dtor)(void *);
-    s64(*dtor_del)(void *);
-};
-SIZE_ASSERT(netWrapperItemSet_vtbl, 16);
-OFFSET_ASSERT(netWrapperItemSet_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperItemSet_vtbl, dtor_del, 8);
-
-struct netWrapperItemTable
-{
+public:
     virtual ~netWrapperItemTable();
-    virtual s64 Destroy(void*a0);
+    s64 Destroy(void *a0);
 };
 SIZE_ASSERT(netWrapperItemTable, 8);
 
-struct netWrapperItemTable_tag
+/// Size 0x38.
+typedef struct netWrapperItemTable_tag
 {
-    u8 __vftable[40];
-    s64 m_pBegin;
-    s64 m_pEnd;
-};
-SIZE_ASSERT(netWrapperItemTable_tag, 56);
-OFFSET_ASSERT(netWrapperItemTable_tag, __vftable, 0);
-OFFSET_ASSERT(netWrapperItemTable_tag, m_pBegin, 40);
-OFFSET_ASSERT(netWrapperItemTable_tag, m_pEnd, 48);
+    u8 __vftable[40]; ///< 0x0
+    s64 m_pBegin; ///< 0x28
+    s64 m_pEnd; ///< 0x30
+} netWrapperItemTable_t;
+SIZE_ASSERT(netWrapperItemTable_t, 56);
+OFFSET_ASSERT(netWrapperItemTable_t, __vftable, 0);
+OFFSET_ASSERT(netWrapperItemTable_t, m_pBegin, 40);
+OFFSET_ASSERT(netWrapperItemTable_t, m_pEnd, 48);
 
-struct netWrapperItemTable_vtbl
+/// Size 0x8.
+class netWrapperLeafA
 {
-    u64 *(*dtor)(void *);
-    s64(*dtor_del)(void *);
-};
-SIZE_ASSERT(netWrapperItemTable_vtbl, 16);
-OFFSET_ASSERT(netWrapperItemTable_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperItemTable_vtbl, dtor_del, 8);
-
-struct netWrapperLeafA
-{
+public:
     virtual ~netWrapperLeafA();
 };
 SIZE_ASSERT(netWrapperLeafA, 8);
 
-struct netWrapperLeafA_vtbl
+/// Size 0x8.
+class netWrapperLeafB
 {
-    void *dtor;
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafA_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafA_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperLeafA_vtbl, dtor_del, 8);
-
-struct netWrapperLeafB
-{
+public:
     virtual ~netWrapperLeafB();
 };
 SIZE_ASSERT(netWrapperLeafB, 8);
 
-struct netWrapperLeafB_vtbl
+/// Size 0x8.
+class netWrapperLeafC
 {
-    void *dtor;
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafB_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafB_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperLeafB_vtbl, dtor_del, 8);
-
-struct netWrapperLeafC
-{
-    virtual ~netWrapperLeafC();
+public:
+    virtual void NetStubNop();
+    virtual s64 dtor_del();
+    ~netWrapperLeafC();
 };
 SIZE_ASSERT(netWrapperLeafC, 8);
 
-struct netWrapperLeafC_vtbl
+/// Size 0x8.
+class netWrapperLeafD
 {
-    void(*NetStubNop)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafC_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafC_vtbl, NetStubNop, 0);
-OFFSET_ASSERT(netWrapperLeafC_vtbl, dtor_del, 8);
-
-struct netWrapperLeafD
-{
-    virtual ~netWrapperLeafD();
+public:
+    virtual void NetStubNop();
+    virtual s64 dtor_del();
+    ~netWrapperLeafD();
 };
 SIZE_ASSERT(netWrapperLeafD, 8);
 
-struct netWrapperLeafD_vtbl
+/// Size 0x8.
+class netWrapperLeafE
 {
-    void(*NetStubNop)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafD_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafD_vtbl, NetStubNop, 0);
-OFFSET_ASSERT(netWrapperLeafD_vtbl, dtor_del, 8);
-
-struct netWrapperLeafE
-{
+public:
     virtual ~netWrapperLeafE();
 };
 SIZE_ASSERT(netWrapperLeafE, 8);
 
-struct netWrapperLeafE_vtbl
+/// Size 0x8.
+class netWrapperLeafF
 {
-    void *dtor;
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafE_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafE_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperLeafE_vtbl, dtor_del, 8);
-
-struct netWrapperLeafF
-{
+public:
     virtual ~netWrapperLeafF();
 };
 SIZE_ASSERT(netWrapperLeafF, 8);
 
-struct netWrapperLeafF_vtbl
+/// Size 0x8.
+class netWrapperLeafG
 {
-    void *dtor;
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafF_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafF_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperLeafF_vtbl, dtor_del, 8);
-
-struct netWrapperLeafG
-{
+public:
     virtual ~netWrapperLeafG();
 };
 SIZE_ASSERT(netWrapperLeafG, 8);
 
-struct netWrapperLeafG_vtbl
+/// Size 0x8.
+class netWrapperRecord
 {
-    void *dtor;
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(netWrapperLeafG_vtbl, 16);
-OFFSET_ASSERT(netWrapperLeafG_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperLeafG_vtbl, dtor_del, 8);
-
-struct netWrapperRecord
-{
+public:
     virtual ~netWrapperRecord();
-    virtual s64 Destroy(void*a0);
+    s64 Destroy(void *a0);
 };
 SIZE_ASSERT(netWrapperRecord, 8);
 
-struct netWrapperRecord_vtbl
-{
-    nn_nex_MemoryManager *(*dtor)(void *);
-    s64(*dtor_del)(void *);
-};
-SIZE_ASSERT(netWrapperRecord_vtbl, 16);
-OFFSET_ASSERT(netWrapperRecord_vtbl, dtor, 0);
-OFFSET_ASSERT(netWrapperRecord_vtbl, dtor_del, 8);
-
 extern "C" {
-s64 netDataStoreSearchObjects(netDataStoreSearchClient_tag *a0, s64 a1, s16 a2, u64 *a3);
-s64 netDataStoreUploadObject(netDataStoreUploadClient_tag *a0, s64 a1, s64 a2, s32 a3);
-s64 netDataStoreTrimObjects(netDataStoreTrimClient_tag *a0, s32 a1, s64 a2, s32 a3);
-s64 netDataStoreFindFreeSlot(netDataStoreTrimClient_tag *a0);
-s64 netDataStorePostObject(netDataStoreTrimClient_tag *a0, s16 a1, s64 a2, s32 a3);
-s64 netNexSessionCreate(netNexSessionHolder_tag *a0, netNexSessionParam_tag *a1);
-s64 netDataStoreFetchObject(netDataStoreFetchClient_tag *a0, s64 a1, s64 a2);
-s64 netDataStoreDeleteObject(netDataStoreDeleteClient_tag *a0, s64 a1);
-s64 netDataStorePostJobDestroy(netDataStorePostJob_tag *a0, void *a1);
-s64 netDataStoreSearchParamInit(netDataStoreSearchParam_tag *a0);
-u64 *netVectorU64Assign(hh_needle_HandlePair *a0, char *a1, char *a2);
-u64 *netVectorU16Assign(netVectorU16_tag *a0, char *a1, char *a2);
-s64 netDataStorePostParamInit(netDataStorePostParam_tag *a0);
-s64 netDataStorePostJobDelete(netDataStorePostJob_tag *a1, void *a1_);
-s64 netDataStorePostJobFree(netDataStorePostJob_tag *a1, void *a1_);
+s64 netDataStoreSearchObjects(netDataStoreSearchClient *a0, s64 a1, s16 a2, u64 *a3);
+s64 netDataStoreUploadObject(netDataStoreUploadClient *a0, s64 a1, s64 a2, s32 a3);
+s64 netDataStoreTrimObjects(netDataStoreTrimClient *a0, s32 a1, s64 a2, s32 a3);
+s64 netDataStoreFindFreeSlot(netDataStoreTrimClient *a0);
+s64 netDataStorePostObject(netDataStoreTrimClient *a0, s16 a1, s64 a2, s32 a3);
+s64 netNexSessionCreate(netNexSessionHolder *a0, netNexSessionParam *a1);
+s64 netDataStoreFetchObject(netDataStoreFetchClient *a0, s64 a1, s64 a2);
+s64 netDataStoreDeleteObject(netDataStoreDeleteClient *a0, s64 a1);
+s64 netDataStorePostJobDestroy(netDataStorePostJob *a0, void *a1);
+s64 netDataStoreSearchParamInit(netDataStoreSearchParam *a0);
+u64 *netVectorU64Assign(hh::needle::HandlePair *a0, char *a1, char *a2);
+u64 *netVectorU16Assign(netVectorU16 *a0, char *a1, char *a2);
+s64 netDataStorePostParamInit(netDataStorePostParam *a0);
+s64 netDataStorePostJobDelete(netDataStorePostJob *a1, void *a1_);
+s64 netDataStorePostJobFree(netDataStorePostJob *a1, void *a1_);
 void nxNetStubNop(void);
-u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList_tag *a0, u64 *a1);
-void netMapNodeFree(s64 result, nn_nex_MemoryManager **********a1);
+u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList *a0, u64 *a1);
+void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1);
 char *netRankingEntryTableGet(s32 a1);
 }

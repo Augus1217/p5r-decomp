@@ -3,913 +3,1153 @@
 #include "types.h"
 #include "forward.h"
 
-struct cldCloudScene_tag
+/// Size 0x20.
+typedef struct cldCloudScene_tag
 {
-    s32 state;
-    u8 unk4[20];
-    s64 pSprite;
-};
-SIZE_ASSERT(cldCloudScene_tag, 32);
-OFFSET_ASSERT(cldCloudScene_tag, state, 0);
-OFFSET_ASSERT(cldCloudScene_tag, unk4, 4);
-OFFSET_ASSERT(cldCloudScene_tag, pSprite, 24);
+    s32 state; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    s64 pSprite; ///< 0x18
+} cldCloudScene;
+SIZE_ASSERT(cldCloudScene, 32);
+OFFSET_ASSERT(cldCloudScene, state, 0);
+OFFSET_ASSERT(cldCloudScene, unk4, 4);
+OFFSET_ASSERT(cldCloudScene, pSprite, 24);
 
-struct cldFlashState_tag
+/// Size 0x30.
+typedef struct cldFlashState_tag
 {
-    u8 unk0[40];
-    s64 pAnimState;
-};
-SIZE_ASSERT(cldFlashState_tag, 48);
-OFFSET_ASSERT(cldFlashState_tag, unk0, 0);
-OFFSET_ASSERT(cldFlashState_tag, pAnimState, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pAnimState; ///< 0x28
+} cldFlashState;
+SIZE_ASSERT(cldFlashState, 48);
+OFFSET_ASSERT(cldFlashState, unk0, 0);
+OFFSET_ASSERT(cldFlashState, pAnimState, 40);
 
-struct cldNumberFrame_tag
+/// Size 0x118.
+typedef struct cldNumberFrame_tag
 {
-    s32 value;
-    s32 weekday;
-    s32 colorMode;
-    u8 unkc[16];
-    f32 posX;
-    u8 unk20[8];
-    f32 posY;
-    u8 unk2c[8];
-    f32 posZ;
-    u8 unk38[24];
-    f32 scaleX;
-    u8 unk54[8];
-    f32 scaleY;
-    u8 unk60[8];
-    u8 visible;
-    u8 unk69[15];
-    f32 rotX;
-    u8 unk7c[8];
-    f32 rotY;
-    u8 unk88[8];
-    f32 rotZ;
-    u8 unk94[8];
-    u8 alpha;
-    u8 unk9d[15];
-    f32 uvX;
-    u8 unkb0[8];
-    f32 uvY;
-    u8 unkbc[24];
-    f32 uvW;
-    u8 unkd8[8];
-    f32 uvH;
-    u8 unke4[8];
-    f32 uvScale;
-    u8 unkf0[24];
-    f32 offsetX;
-    u8 unk10c[8];
-    f32 offsetY;
-};
-SIZE_ASSERT(cldNumberFrame_tag, 280);
-OFFSET_ASSERT(cldNumberFrame_tag, value, 0);
-OFFSET_ASSERT(cldNumberFrame_tag, weekday, 4);
-OFFSET_ASSERT(cldNumberFrame_tag, colorMode, 8);
-OFFSET_ASSERT(cldNumberFrame_tag, unkc, 12);
-OFFSET_ASSERT(cldNumberFrame_tag, posX, 28);
-OFFSET_ASSERT(cldNumberFrame_tag, unk20, 32);
-OFFSET_ASSERT(cldNumberFrame_tag, posY, 40);
-OFFSET_ASSERT(cldNumberFrame_tag, unk2c, 44);
-OFFSET_ASSERT(cldNumberFrame_tag, posZ, 52);
-OFFSET_ASSERT(cldNumberFrame_tag, unk38, 56);
-OFFSET_ASSERT(cldNumberFrame_tag, scaleX, 80);
-OFFSET_ASSERT(cldNumberFrame_tag, unk54, 84);
-OFFSET_ASSERT(cldNumberFrame_tag, scaleY, 92);
-OFFSET_ASSERT(cldNumberFrame_tag, unk60, 96);
-OFFSET_ASSERT(cldNumberFrame_tag, visible, 104);
-OFFSET_ASSERT(cldNumberFrame_tag, unk69, 105);
-OFFSET_ASSERT(cldNumberFrame_tag, rotX, 120);
-OFFSET_ASSERT(cldNumberFrame_tag, unk7c, 124);
-OFFSET_ASSERT(cldNumberFrame_tag, rotY, 132);
-OFFSET_ASSERT(cldNumberFrame_tag, unk88, 136);
-OFFSET_ASSERT(cldNumberFrame_tag, rotZ, 144);
-OFFSET_ASSERT(cldNumberFrame_tag, unk94, 148);
-OFFSET_ASSERT(cldNumberFrame_tag, alpha, 156);
-OFFSET_ASSERT(cldNumberFrame_tag, unk9d, 157);
-OFFSET_ASSERT(cldNumberFrame_tag, uvX, 172);
-OFFSET_ASSERT(cldNumberFrame_tag, unkb0, 176);
-OFFSET_ASSERT(cldNumberFrame_tag, uvY, 184);
-OFFSET_ASSERT(cldNumberFrame_tag, unkbc, 188);
-OFFSET_ASSERT(cldNumberFrame_tag, uvW, 212);
-OFFSET_ASSERT(cldNumberFrame_tag, unkd8, 216);
-OFFSET_ASSERT(cldNumberFrame_tag, uvH, 224);
-OFFSET_ASSERT(cldNumberFrame_tag, unke4, 228);
-OFFSET_ASSERT(cldNumberFrame_tag, uvScale, 236);
-OFFSET_ASSERT(cldNumberFrame_tag, unkf0, 240);
-OFFSET_ASSERT(cldNumberFrame_tag, offsetX, 264);
-OFFSET_ASSERT(cldNumberFrame_tag, unk10c, 268);
-OFFSET_ASSERT(cldNumberFrame_tag, offsetY, 276);
+    s32 value; ///< 0x0
+    s32 weekday; ///< 0x4
+    s32 colorMode; ///< 0x8
+    u8 unkc[16]; ///< 0xC
+    f32 posX; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 posY; ///< 0x28
+    u8 unk2c[8]; ///< 0x2C
+    f32 posZ; ///< 0x34
+    u8 unk38[24]; ///< 0x38
+    f32 scaleX; ///< 0x50
+    u8 unk54[8]; ///< 0x54
+    f32 scaleY; ///< 0x5C
+    u8 unk60[8]; ///< 0x60
+    u8 visible; ///< 0x68
+    u8 unk69[15]; ///< 0x69
+    f32 rotX; ///< 0x78
+    u8 unk7c[8]; ///< 0x7C
+    f32 rotY; ///< 0x84
+    u8 unk88[8]; ///< 0x88
+    f32 rotZ; ///< 0x90
+    u8 unk94[8]; ///< 0x94
+    u8 alpha; ///< 0x9C
+    u8 unk9d[15]; ///< 0x9D
+    f32 uvX; ///< 0xAC
+    u8 unkb0[8]; ///< 0xB0
+    f32 uvY; ///< 0xB8
+    u8 unkbc[24]; ///< 0xBC
+    f32 uvW; ///< 0xD4
+    u8 unkd8[8]; ///< 0xD8
+    f32 uvH; ///< 0xE0
+    u8 unke4[8]; ///< 0xE4
+    f32 uvScale; ///< 0xEC
+    u8 unkf0[24]; ///< 0xF0
+    f32 offsetX; ///< 0x108
+    u8 unk10c[8]; ///< 0x10C
+    f32 offsetY; ///< 0x114
+} cldNumberFrame;
+SIZE_ASSERT(cldNumberFrame, 280);
+OFFSET_ASSERT(cldNumberFrame, value, 0);
+OFFSET_ASSERT(cldNumberFrame, weekday, 4);
+OFFSET_ASSERT(cldNumberFrame, colorMode, 8);
+OFFSET_ASSERT(cldNumberFrame, unkc, 12);
+OFFSET_ASSERT(cldNumberFrame, posX, 28);
+OFFSET_ASSERT(cldNumberFrame, unk20, 32);
+OFFSET_ASSERT(cldNumberFrame, posY, 40);
+OFFSET_ASSERT(cldNumberFrame, unk2c, 44);
+OFFSET_ASSERT(cldNumberFrame, posZ, 52);
+OFFSET_ASSERT(cldNumberFrame, unk38, 56);
+OFFSET_ASSERT(cldNumberFrame, scaleX, 80);
+OFFSET_ASSERT(cldNumberFrame, unk54, 84);
+OFFSET_ASSERT(cldNumberFrame, scaleY, 92);
+OFFSET_ASSERT(cldNumberFrame, unk60, 96);
+OFFSET_ASSERT(cldNumberFrame, visible, 104);
+OFFSET_ASSERT(cldNumberFrame, unk69, 105);
+OFFSET_ASSERT(cldNumberFrame, rotX, 120);
+OFFSET_ASSERT(cldNumberFrame, unk7c, 124);
+OFFSET_ASSERT(cldNumberFrame, rotY, 132);
+OFFSET_ASSERT(cldNumberFrame, unk88, 136);
+OFFSET_ASSERT(cldNumberFrame, rotZ, 144);
+OFFSET_ASSERT(cldNumberFrame, unk94, 148);
+OFFSET_ASSERT(cldNumberFrame, alpha, 156);
+OFFSET_ASSERT(cldNumberFrame, unk9d, 157);
+OFFSET_ASSERT(cldNumberFrame, uvX, 172);
+OFFSET_ASSERT(cldNumberFrame, unkb0, 176);
+OFFSET_ASSERT(cldNumberFrame, uvY, 184);
+OFFSET_ASSERT(cldNumberFrame, unkbc, 188);
+OFFSET_ASSERT(cldNumberFrame, uvW, 212);
+OFFSET_ASSERT(cldNumberFrame, unkd8, 216);
+OFFSET_ASSERT(cldNumberFrame, uvH, 224);
+OFFSET_ASSERT(cldNumberFrame, unke4, 228);
+OFFSET_ASSERT(cldNumberFrame, uvScale, 236);
+OFFSET_ASSERT(cldNumberFrame, unkf0, 240);
+OFFSET_ASSERT(cldNumberFrame, offsetX, 264);
+OFFSET_ASSERT(cldNumberFrame, unk10c, 268);
+OFFSET_ASSERT(cldNumberFrame, offsetY, 276);
 
-struct cldNumberSlot_tag
+/// Size 0x54.
+typedef struct cldNumberSlot_tag
 {
-    u8 enabled;
-    u8 unk1[15];
-    f32 posX;
-    u8 unk14[8];
-    f32 posY;
-    u8 unk20[8];
-    f32 angle;
-    u8 unk2c[8];
-    u8 alpha;
-    u8 unk35[15];
-    f32 scale;
-    u8 unk48[8];
-    f32 scaleY;
-};
-SIZE_ASSERT(cldNumberSlot_tag, 84);
-OFFSET_ASSERT(cldNumberSlot_tag, enabled, 0);
-OFFSET_ASSERT(cldNumberSlot_tag, unk1, 1);
-OFFSET_ASSERT(cldNumberSlot_tag, posX, 16);
-OFFSET_ASSERT(cldNumberSlot_tag, unk14, 20);
-OFFSET_ASSERT(cldNumberSlot_tag, posY, 28);
-OFFSET_ASSERT(cldNumberSlot_tag, unk20, 32);
-OFFSET_ASSERT(cldNumberSlot_tag, angle, 40);
-OFFSET_ASSERT(cldNumberSlot_tag, unk2c, 44);
-OFFSET_ASSERT(cldNumberSlot_tag, alpha, 52);
-OFFSET_ASSERT(cldNumberSlot_tag, unk35, 53);
-OFFSET_ASSERT(cldNumberSlot_tag, scale, 68);
-OFFSET_ASSERT(cldNumberSlot_tag, unk48, 72);
-OFFSET_ASSERT(cldNumberSlot_tag, scaleY, 80);
+    u8 enabled; ///< 0x0
+    u8 unk1[15]; ///< 0x1
+    f32 posX; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 posY; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 angle; ///< 0x28
+    u8 unk2c[8]; ///< 0x2C
+    u8 alpha; ///< 0x34
+    u8 unk35[15]; ///< 0x35
+    f32 scale; ///< 0x44
+    u8 unk48[8]; ///< 0x48
+    f32 scaleY; ///< 0x50
+} cldNumberSlot;
+SIZE_ASSERT(cldNumberSlot, 84);
+OFFSET_ASSERT(cldNumberSlot, enabled, 0);
+OFFSET_ASSERT(cldNumberSlot, unk1, 1);
+OFFSET_ASSERT(cldNumberSlot, posX, 16);
+OFFSET_ASSERT(cldNumberSlot, unk14, 20);
+OFFSET_ASSERT(cldNumberSlot, posY, 28);
+OFFSET_ASSERT(cldNumberSlot, unk20, 32);
+OFFSET_ASSERT(cldNumberSlot, angle, 40);
+OFFSET_ASSERT(cldNumberSlot, unk2c, 44);
+OFFSET_ASSERT(cldNumberSlot, alpha, 52);
+OFFSET_ASSERT(cldNumberSlot, unk35, 53);
+OFFSET_ASSERT(cldNumberSlot, scale, 68);
+OFFSET_ASSERT(cldNumberSlot, unk48, 72);
+OFFSET_ASSERT(cldNumberSlot, scaleY, 80);
 
-struct cldSceneDrawTaskParam_tag
+/// Size 0x50.
+typedef struct cldSceneDrawTaskParam_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(cldSceneDrawTaskParam_tag, 80);
-OFFSET_ASSERT(cldSceneDrawTaskParam_tag, unk0, 0);
-OFFSET_ASSERT(cldSceneDrawTaskParam_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} cldSceneDrawTaskParam;
+SIZE_ASSERT(cldSceneDrawTaskParam, 80);
+OFFSET_ASSERT(cldSceneDrawTaskParam, unk0, 0);
+OFFSET_ASSERT(cldSceneDrawTaskParam, pWork, 72);
 
-struct cldSceneWork_tag
+/// Size 0x7E10.
+typedef struct cldSceneWork_tag
 {
-    s32 phase;
-    f32 deltaFrames;
-    u8 unk8[16];
-    s64 pSprite;
-    u8 unk20[8];
-    s64 pDrawSprite;
-    s64 pFlash;
-    s64 pRect;
-    u8 unk40[36];
-    s32 index;
-    f32 posX;
-    f32 posY;
-    u8 visible;
-    u8 unk71[3];
-    f32 timer;
-    f32 timeMin;
-    f32 timeMax;
-    f32 offsetX;
-    u8 unk84[8];
-    f32 offsetY;
-    u8 unk90[20];
-    u8 alpha;
-    u8 unka5[15];
-    f32 scaleX;
-    u8 unkb8[8];
-    f32 scaleY;
-    u8 unkc4[6156];
-    f32 shadowX;
-    u8 unk18d4[8];
-    f32 shadowY;
-    u8 unk18e0[36];
-    f32 sizeX;
-    u8 unk1908[8];
-    f32 sizeY;
-    u8 unk1914[24];
-    f32 subX;
-    u8 unk1930[8];
-    f32 subY;
-    u8 unk193c[7988];
-    f32 fadeTime;
-    f32 fadeStart;
-    f32 fadeEnd;
-    s32 fadeAlpha;
-    f32 slideScale;
-    u8 unk3884[3396];
-    s64 pEntryA;
-    s64 pEntryB;
-    s64 pEntryC;
-    s64 pEntryD;
-    s64 pEntryE;
-    s64 pEntryF;
-    s64 pEntryG;
-    s64 pEntryH;
-    s64 pEntryI;
-    s64 pEntryJ;
-    s64 pEntryK;
-    s64 pEntryL;
-    s64 pAnimEntry;
-    s64 pAnim;
-    s64 pFadeTimer;
-    s64 pFadeTimerAlt;
-    s64 unk4648;
-    u8 unk4650[14248];
-    s64 unk7df8;
-    u8 unk7e00[8];
-    s64 unk7e08;
-};
-SIZE_ASSERT(cldSceneWork_tag, 32272);
-OFFSET_ASSERT(cldSceneWork_tag, phase, 0);
-OFFSET_ASSERT(cldSceneWork_tag, deltaFrames, 4);
-OFFSET_ASSERT(cldSceneWork_tag, unk8, 8);
-OFFSET_ASSERT(cldSceneWork_tag, pSprite, 24);
-OFFSET_ASSERT(cldSceneWork_tag, unk20, 32);
-OFFSET_ASSERT(cldSceneWork_tag, pDrawSprite, 40);
-OFFSET_ASSERT(cldSceneWork_tag, pFlash, 48);
-OFFSET_ASSERT(cldSceneWork_tag, pRect, 56);
-OFFSET_ASSERT(cldSceneWork_tag, unk40, 64);
-OFFSET_ASSERT(cldSceneWork_tag, index, 100);
-OFFSET_ASSERT(cldSceneWork_tag, posX, 104);
-OFFSET_ASSERT(cldSceneWork_tag, posY, 108);
-OFFSET_ASSERT(cldSceneWork_tag, visible, 112);
-OFFSET_ASSERT(cldSceneWork_tag, unk71, 113);
-OFFSET_ASSERT(cldSceneWork_tag, timer, 116);
-OFFSET_ASSERT(cldSceneWork_tag, timeMin, 120);
-OFFSET_ASSERT(cldSceneWork_tag, timeMax, 124);
-OFFSET_ASSERT(cldSceneWork_tag, offsetX, 128);
-OFFSET_ASSERT(cldSceneWork_tag, unk84, 132);
-OFFSET_ASSERT(cldSceneWork_tag, offsetY, 140);
-OFFSET_ASSERT(cldSceneWork_tag, unk90, 144);
-OFFSET_ASSERT(cldSceneWork_tag, alpha, 164);
-OFFSET_ASSERT(cldSceneWork_tag, unka5, 165);
-OFFSET_ASSERT(cldSceneWork_tag, scaleX, 180);
-OFFSET_ASSERT(cldSceneWork_tag, unkb8, 184);
-OFFSET_ASSERT(cldSceneWork_tag, scaleY, 192);
-OFFSET_ASSERT(cldSceneWork_tag, unkc4, 196);
-OFFSET_ASSERT(cldSceneWork_tag, shadowX, 6352);
-OFFSET_ASSERT(cldSceneWork_tag, unk18d4, 6356);
-OFFSET_ASSERT(cldSceneWork_tag, shadowY, 6364);
-OFFSET_ASSERT(cldSceneWork_tag, unk18e0, 6368);
-OFFSET_ASSERT(cldSceneWork_tag, sizeX, 6404);
-OFFSET_ASSERT(cldSceneWork_tag, unk1908, 6408);
-OFFSET_ASSERT(cldSceneWork_tag, sizeY, 6416);
-OFFSET_ASSERT(cldSceneWork_tag, unk1914, 6420);
-OFFSET_ASSERT(cldSceneWork_tag, subX, 6444);
-OFFSET_ASSERT(cldSceneWork_tag, unk1930, 6448);
-OFFSET_ASSERT(cldSceneWork_tag, subY, 6456);
-OFFSET_ASSERT(cldSceneWork_tag, unk193c, 6460);
-OFFSET_ASSERT(cldSceneWork_tag, fadeTime, 14448);
-OFFSET_ASSERT(cldSceneWork_tag, fadeStart, 14452);
-OFFSET_ASSERT(cldSceneWork_tag, fadeEnd, 14456);
-OFFSET_ASSERT(cldSceneWork_tag, fadeAlpha, 14460);
-OFFSET_ASSERT(cldSceneWork_tag, slideScale, 14464);
-OFFSET_ASSERT(cldSceneWork_tag, unk3884, 14468);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryA, 17864);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryB, 17872);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryC, 17880);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryD, 17888);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryE, 17896);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryF, 17904);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryG, 17912);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryH, 17920);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryI, 17928);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryJ, 17936);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryK, 17944);
-OFFSET_ASSERT(cldSceneWork_tag, pEntryL, 17952);
-OFFSET_ASSERT(cldSceneWork_tag, pAnimEntry, 17960);
-OFFSET_ASSERT(cldSceneWork_tag, pAnim, 17968);
-OFFSET_ASSERT(cldSceneWork_tag, pFadeTimer, 17976);
-OFFSET_ASSERT(cldSceneWork_tag, pFadeTimerAlt, 17984);
-OFFSET_ASSERT(cldSceneWork_tag, unk4648, 17992);
-OFFSET_ASSERT(cldSceneWork_tag, unk4650, 18000);
-OFFSET_ASSERT(cldSceneWork_tag, unk7df8, 32248);
-OFFSET_ASSERT(cldSceneWork_tag, unk7e00, 32256);
-OFFSET_ASSERT(cldSceneWork_tag, unk7e08, 32264);
+    s32 phase; ///< 0x0
+    f32 deltaFrames; ///< 0x4
+    u8 unk8[16]; ///< 0x8
+    s64 pSprite; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 pDrawSprite; ///< 0x28
+    s64 pFlash; ///< 0x30
+    s64 pRect; ///< 0x38
+    u8 unk40[36]; ///< 0x40
+    s32 index; ///< 0x64
+    f32 posX; ///< 0x68
+    f32 posY; ///< 0x6C
+    u8 visible; ///< 0x70
+    u8 unk71[3]; ///< 0x71
+    f32 timer; ///< 0x74
+    f32 timeMin; ///< 0x78
+    f32 timeMax; ///< 0x7C
+    f32 offsetX; ///< 0x80
+    u8 unk84[8]; ///< 0x84
+    f32 offsetY; ///< 0x8C
+    u8 unk90[20]; ///< 0x90
+    u8 alpha; ///< 0xA4
+    u8 unka5[15]; ///< 0xA5
+    f32 scaleX; ///< 0xB4
+    u8 unkb8[8]; ///< 0xB8
+    f32 scaleY; ///< 0xC0
+    u8 unkc4[6156]; ///< 0xC4
+    f32 shadowX; ///< 0x18D0
+    u8 unk18d4[8]; ///< 0x18D4
+    f32 shadowY; ///< 0x18DC
+    u8 unk18e0[20]; ///< 0x18E0
+    s8 slotIdx; ///< 0x18F4
+    u8 unk18f5[15]; ///< 0x18F5
+    f32 sizeX; ///< 0x1904
+    u8 unk1908[8]; ///< 0x1908
+    f32 sizeY; ///< 0x1910
+    u8 unk1914[24]; ///< 0x1914
+    f32 subX; ///< 0x192C
+    u8 unk1930[8]; ///< 0x1930
+    f32 subY; ///< 0x1938
+    u8 unk193c[7988]; ///< 0x193C
+    f32 fadeTime; ///< 0x3870
+    f32 fadeStart; ///< 0x3874
+    f32 fadeEnd; ///< 0x3878
+    s32 fadeAlpha; ///< 0x387C
+    f32 slideScale; ///< 0x3880
+    u8 unk3884[3116]; ///< 0x3884
+    f32 angle; ///< 0x44B0
+    u8 unk44b4[24]; ///< 0x44B4
+    f32 rotSpd; ///< 0x44CC
+    u8 unk44d0[20]; ///< 0x44D0
+    s8 drawEnabled; ///< 0x44E4
+    u8 unk44e5[227]; ///< 0x44E5
+    s64 pEntryA; ///< 0x45C8
+    s64 pEntryB; ///< 0x45D0
+    s64 pEntryC; ///< 0x45D8
+    s64 pEntryD; ///< 0x45E0
+    s64 pEntryE; ///< 0x45E8
+    s64 pEntryF; ///< 0x45F0
+    s64 pEntryG; ///< 0x45F8
+    s64 pEntryH; ///< 0x4600
+    s64 pEntryI; ///< 0x4608
+    s64 pEntryJ; ///< 0x4610
+    s64 pEntryK; ///< 0x4618
+    s64 pEntryL; ///< 0x4620
+    s64 pAnimEntry; ///< 0x4628
+    s64 pAnim; ///< 0x4630
+    s64 pFadeTimer; ///< 0x4638
+    s64 pFadeTimerAlt; ///< 0x4640
+    s64 unk4648; ///< 0x4648
+    u8 unk4650[4648]; ///< 0x4650
+    f32 idleTimer; ///< 0x5878
+    u8 unk587c[104]; ///< 0x587C
+    f32 wipeTimer; ///< 0x58E4
+    u8 unk58e8[8]; ///< 0x58E8
+    f32 wipeEnd; ///< 0x58F0
+    f32 wipePos; ///< 0x58F4
+    u8 unk58f8[80]; ///< 0x58F8
+    f32 driftSpd; ///< 0x5948
+    u8 unk594c[4]; ///< 0x594C
+    f32 driftTimer; ///< 0x5950
+    u8 unk5954[4]; ///< 0x5954
+    f32 driftVel; ///< 0x5958
+    f32 driftEnd; ///< 0x595C
+    f32 driftPos; ///< 0x5960
+    u8 unk5964[80]; ///< 0x5964
+    f32 swaySpd; ///< 0x59B4
+    u8 unk59b8[4]; ///< 0x59B8
+    f32 swayTimer; ///< 0x59BC
+    u8 unk59c0[4]; ///< 0x59C0
+    f32 swayVel; ///< 0x59C4
+    f32 swayEnd; ///< 0x59C8
+    f32 swayPos; ///< 0x59CC
+    u8 unk59d0[80]; ///< 0x59D0
+    f32 bobSpd; ///< 0x5A20
+    u8 unk5a24[4]; ///< 0x5A24
+    f32 bobTimer; ///< 0x5A28
+    u8 unk5a2c[4]; ///< 0x5A2C
+    f32 bobVel; ///< 0x5A30
+    f32 bobEnd; ///< 0x5A34
+    f32 bobPos; ///< 0x5A38
+    u8 unk5a3c[80]; ///< 0x5A3C
+    f32 tiltSpd; ///< 0x5A8C
+    u8 unk5a90[4]; ///< 0x5A90
+    f32 tiltTimer; ///< 0x5A94
+    u8 unk5a98[4]; ///< 0x5A98
+    f32 tiltVel; ///< 0x5A9C
+    f32 tiltEnd; ///< 0x5AA0
+    f32 tiltPos; ///< 0x5AA4
+    u8 unk5aa8[80]; ///< 0x5AA8
+    f32 pulseSpd; ///< 0x5AF8
+    u8 unk5afc[4]; ///< 0x5AFC
+    f32 pulseTimer; ///< 0x5B00
+    u8 unk5b04[4]; ///< 0x5B04
+    f32 pulseVel; ///< 0x5B08
+    f32 pulseEnd; ///< 0x5B0C
+    f32 pulsePos; ///< 0x5B10
+    u8 unk5b14[80]; ///< 0x5B14
+    f32 waveSpd; ///< 0x5B64
+    u8 unk5b68[4]; ///< 0x5B68
+    f32 waveTimer; ///< 0x5B6C
+    u8 unk5b70[4]; ///< 0x5B70
+    f32 waveVel; ///< 0x5B74
+    f32 waveEnd; ///< 0x5B78
+    f32 wavePos; ///< 0x5B7C
+    u8 unk5b80[80]; ///< 0x5B80
+    f32 spinSpd; ///< 0x5BD0
+    u8 unk5bd4[4]; ///< 0x5BD4
+    f32 spinTimer; ///< 0x5BD8
+    u8 unk5bdc[4]; ///< 0x5BDC
+    f32 spinVel; ///< 0x5BE0
+    f32 spinEnd; ///< 0x5BE4
+    f32 spinPos; ///< 0x5BE8
+    u8 unk5bec[80]; ///< 0x5BEC
+    f32 liftSpd; ///< 0x5C3C
+    u8 unk5c40[4]; ///< 0x5C40
+    f32 liftTimer; ///< 0x5C44
+    u8 unk5c48[4]; ///< 0x5C48
+    f32 liftVel; ///< 0x5C4C
+    f32 liftEnd; ///< 0x5C50
+    f32 liftPos; ///< 0x5C54
+    u8 unk5c58[80]; ///< 0x5C58
+    f32 shiftSpd; ///< 0x5CA8
+    u8 unk5cac[4]; ///< 0x5CAC
+    f32 shiftTimer; ///< 0x5CB0
+    u8 unk5cb4[4]; ///< 0x5CB4
+    f32 scrollSpeed; ///< 0x5CB8
+    f32 scrollWrap; ///< 0x5CBC
+    f32 scrollPos; ///< 0x5CC0
+    u8 unk5cc4[80]; ///< 0x5CC4
+    f32 baseA; ///< 0x5D14
+    u8 unk5d18[4]; ///< 0x5D18
+    f32 elapsedA; ///< 0x5D1C
+    u8 unk5d20[4]; ///< 0x5D20
+    f32 altSpeed; ///< 0x5D24
+    f32 altWrap; ///< 0x5D28
+    f32 altPos; ///< 0x5D2C
+    u8 unk5d30[80]; ///< 0x5D30
+    f32 baseB; ///< 0x5D80
+    u8 unk5d84[4]; ///< 0x5D84
+    f32 elapsedB; ///< 0x5D88
+    u8 unk5d8c[4]; ///< 0x5D8C
+    f32 tiltSpeed; ///< 0x5D90
+    f32 tiltWrap; ///< 0x5D94
+    f32 tiltOffset; ///< 0x5D98
+    u8 unk5d9c[80]; ///< 0x5D9C
+    f32 baseC; ///< 0x5DEC
+    u8 unk5df0[4]; ///< 0x5DF0
+    f32 elapsedC; ///< 0x5DF4
+    u8 unk5df8[4]; ///< 0x5DF8
+    f32 burstSpeed; ///< 0x5DFC
+    f32 burstWrap; ///< 0x5E00
+    f32 burstPos; ///< 0x5E04
+    u8 unk5e08[8152]; ///< 0x5E08
+    s16 flashState; ///< 0x7DE0
+    u8 unk7de2[22]; ///< 0x7DE2
+    s64 unk7df8; ///< 0x7DF8
+    u8 unk7e00[8]; ///< 0x7E00
+    s64 unk7e08; ///< 0x7E08
+} cldSceneWork;
+SIZE_ASSERT(cldSceneWork, 32272);
+OFFSET_ASSERT(cldSceneWork, phase, 0);
+OFFSET_ASSERT(cldSceneWork, deltaFrames, 4);
+OFFSET_ASSERT(cldSceneWork, unk8, 8);
+OFFSET_ASSERT(cldSceneWork, pSprite, 24);
+OFFSET_ASSERT(cldSceneWork, unk20, 32);
+OFFSET_ASSERT(cldSceneWork, pDrawSprite, 40);
+OFFSET_ASSERT(cldSceneWork, pFlash, 48);
+OFFSET_ASSERT(cldSceneWork, pRect, 56);
+OFFSET_ASSERT(cldSceneWork, unk40, 64);
+OFFSET_ASSERT(cldSceneWork, index, 100);
+OFFSET_ASSERT(cldSceneWork, posX, 104);
+OFFSET_ASSERT(cldSceneWork, posY, 108);
+OFFSET_ASSERT(cldSceneWork, visible, 112);
+OFFSET_ASSERT(cldSceneWork, unk71, 113);
+OFFSET_ASSERT(cldSceneWork, timer, 116);
+OFFSET_ASSERT(cldSceneWork, timeMin, 120);
+OFFSET_ASSERT(cldSceneWork, timeMax, 124);
+OFFSET_ASSERT(cldSceneWork, offsetX, 128);
+OFFSET_ASSERT(cldSceneWork, unk84, 132);
+OFFSET_ASSERT(cldSceneWork, offsetY, 140);
+OFFSET_ASSERT(cldSceneWork, unk90, 144);
+OFFSET_ASSERT(cldSceneWork, alpha, 164);
+OFFSET_ASSERT(cldSceneWork, unka5, 165);
+OFFSET_ASSERT(cldSceneWork, scaleX, 180);
+OFFSET_ASSERT(cldSceneWork, unkb8, 184);
+OFFSET_ASSERT(cldSceneWork, scaleY, 192);
+OFFSET_ASSERT(cldSceneWork, unkc4, 196);
+OFFSET_ASSERT(cldSceneWork, shadowX, 6352);
+OFFSET_ASSERT(cldSceneWork, unk18d4, 6356);
+OFFSET_ASSERT(cldSceneWork, shadowY, 6364);
+OFFSET_ASSERT(cldSceneWork, unk18e0, 6368);
+OFFSET_ASSERT(cldSceneWork, slotIdx, 6388);
+OFFSET_ASSERT(cldSceneWork, unk18f5, 6389);
+OFFSET_ASSERT(cldSceneWork, sizeX, 6404);
+OFFSET_ASSERT(cldSceneWork, unk1908, 6408);
+OFFSET_ASSERT(cldSceneWork, sizeY, 6416);
+OFFSET_ASSERT(cldSceneWork, unk1914, 6420);
+OFFSET_ASSERT(cldSceneWork, subX, 6444);
+OFFSET_ASSERT(cldSceneWork, unk1930, 6448);
+OFFSET_ASSERT(cldSceneWork, subY, 6456);
+OFFSET_ASSERT(cldSceneWork, unk193c, 6460);
+OFFSET_ASSERT(cldSceneWork, fadeTime, 14448);
+OFFSET_ASSERT(cldSceneWork, fadeStart, 14452);
+OFFSET_ASSERT(cldSceneWork, fadeEnd, 14456);
+OFFSET_ASSERT(cldSceneWork, fadeAlpha, 14460);
+OFFSET_ASSERT(cldSceneWork, slideScale, 14464);
+OFFSET_ASSERT(cldSceneWork, unk3884, 14468);
+OFFSET_ASSERT(cldSceneWork, angle, 17584);
+OFFSET_ASSERT(cldSceneWork, unk44b4, 17588);
+OFFSET_ASSERT(cldSceneWork, rotSpd, 17612);
+OFFSET_ASSERT(cldSceneWork, unk44d0, 17616);
+OFFSET_ASSERT(cldSceneWork, drawEnabled, 17636);
+OFFSET_ASSERT(cldSceneWork, unk44e5, 17637);
+OFFSET_ASSERT(cldSceneWork, pEntryA, 17864);
+OFFSET_ASSERT(cldSceneWork, pEntryB, 17872);
+OFFSET_ASSERT(cldSceneWork, pEntryC, 17880);
+OFFSET_ASSERT(cldSceneWork, pEntryD, 17888);
+OFFSET_ASSERT(cldSceneWork, pEntryE, 17896);
+OFFSET_ASSERT(cldSceneWork, pEntryF, 17904);
+OFFSET_ASSERT(cldSceneWork, pEntryG, 17912);
+OFFSET_ASSERT(cldSceneWork, pEntryH, 17920);
+OFFSET_ASSERT(cldSceneWork, pEntryI, 17928);
+OFFSET_ASSERT(cldSceneWork, pEntryJ, 17936);
+OFFSET_ASSERT(cldSceneWork, pEntryK, 17944);
+OFFSET_ASSERT(cldSceneWork, pEntryL, 17952);
+OFFSET_ASSERT(cldSceneWork, pAnimEntry, 17960);
+OFFSET_ASSERT(cldSceneWork, pAnim, 17968);
+OFFSET_ASSERT(cldSceneWork, pFadeTimer, 17976);
+OFFSET_ASSERT(cldSceneWork, pFadeTimerAlt, 17984);
+OFFSET_ASSERT(cldSceneWork, unk4648, 17992);
+OFFSET_ASSERT(cldSceneWork, unk4650, 18000);
+OFFSET_ASSERT(cldSceneWork, idleTimer, 22648);
+OFFSET_ASSERT(cldSceneWork, unk587c, 22652);
+OFFSET_ASSERT(cldSceneWork, wipeTimer, 22756);
+OFFSET_ASSERT(cldSceneWork, unk58e8, 22760);
+OFFSET_ASSERT(cldSceneWork, wipeEnd, 22768);
+OFFSET_ASSERT(cldSceneWork, wipePos, 22772);
+OFFSET_ASSERT(cldSceneWork, unk58f8, 22776);
+OFFSET_ASSERT(cldSceneWork, driftSpd, 22856);
+OFFSET_ASSERT(cldSceneWork, unk594c, 22860);
+OFFSET_ASSERT(cldSceneWork, driftTimer, 22864);
+OFFSET_ASSERT(cldSceneWork, unk5954, 22868);
+OFFSET_ASSERT(cldSceneWork, driftVel, 22872);
+OFFSET_ASSERT(cldSceneWork, driftEnd, 22876);
+OFFSET_ASSERT(cldSceneWork, driftPos, 22880);
+OFFSET_ASSERT(cldSceneWork, unk5964, 22884);
+OFFSET_ASSERT(cldSceneWork, swaySpd, 22964);
+OFFSET_ASSERT(cldSceneWork, unk59b8, 22968);
+OFFSET_ASSERT(cldSceneWork, swayTimer, 22972);
+OFFSET_ASSERT(cldSceneWork, unk59c0, 22976);
+OFFSET_ASSERT(cldSceneWork, swayVel, 22980);
+OFFSET_ASSERT(cldSceneWork, swayEnd, 22984);
+OFFSET_ASSERT(cldSceneWork, swayPos, 22988);
+OFFSET_ASSERT(cldSceneWork, unk59d0, 22992);
+OFFSET_ASSERT(cldSceneWork, bobSpd, 23072);
+OFFSET_ASSERT(cldSceneWork, unk5a24, 23076);
+OFFSET_ASSERT(cldSceneWork, bobTimer, 23080);
+OFFSET_ASSERT(cldSceneWork, unk5a2c, 23084);
+OFFSET_ASSERT(cldSceneWork, bobVel, 23088);
+OFFSET_ASSERT(cldSceneWork, bobEnd, 23092);
+OFFSET_ASSERT(cldSceneWork, bobPos, 23096);
+OFFSET_ASSERT(cldSceneWork, unk5a3c, 23100);
+OFFSET_ASSERT(cldSceneWork, tiltSpd, 23180);
+OFFSET_ASSERT(cldSceneWork, unk5a90, 23184);
+OFFSET_ASSERT(cldSceneWork, tiltTimer, 23188);
+OFFSET_ASSERT(cldSceneWork, unk5a98, 23192);
+OFFSET_ASSERT(cldSceneWork, tiltVel, 23196);
+OFFSET_ASSERT(cldSceneWork, tiltEnd, 23200);
+OFFSET_ASSERT(cldSceneWork, tiltPos, 23204);
+OFFSET_ASSERT(cldSceneWork, unk5aa8, 23208);
+OFFSET_ASSERT(cldSceneWork, pulseSpd, 23288);
+OFFSET_ASSERT(cldSceneWork, unk5afc, 23292);
+OFFSET_ASSERT(cldSceneWork, pulseTimer, 23296);
+OFFSET_ASSERT(cldSceneWork, unk5b04, 23300);
+OFFSET_ASSERT(cldSceneWork, pulseVel, 23304);
+OFFSET_ASSERT(cldSceneWork, pulseEnd, 23308);
+OFFSET_ASSERT(cldSceneWork, pulsePos, 23312);
+OFFSET_ASSERT(cldSceneWork, unk5b14, 23316);
+OFFSET_ASSERT(cldSceneWork, waveSpd, 23396);
+OFFSET_ASSERT(cldSceneWork, unk5b68, 23400);
+OFFSET_ASSERT(cldSceneWork, waveTimer, 23404);
+OFFSET_ASSERT(cldSceneWork, unk5b70, 23408);
+OFFSET_ASSERT(cldSceneWork, waveVel, 23412);
+OFFSET_ASSERT(cldSceneWork, waveEnd, 23416);
+OFFSET_ASSERT(cldSceneWork, wavePos, 23420);
+OFFSET_ASSERT(cldSceneWork, unk5b80, 23424);
+OFFSET_ASSERT(cldSceneWork, spinSpd, 23504);
+OFFSET_ASSERT(cldSceneWork, unk5bd4, 23508);
+OFFSET_ASSERT(cldSceneWork, spinTimer, 23512);
+OFFSET_ASSERT(cldSceneWork, unk5bdc, 23516);
+OFFSET_ASSERT(cldSceneWork, spinVel, 23520);
+OFFSET_ASSERT(cldSceneWork, spinEnd, 23524);
+OFFSET_ASSERT(cldSceneWork, spinPos, 23528);
+OFFSET_ASSERT(cldSceneWork, unk5bec, 23532);
+OFFSET_ASSERT(cldSceneWork, liftSpd, 23612);
+OFFSET_ASSERT(cldSceneWork, unk5c40, 23616);
+OFFSET_ASSERT(cldSceneWork, liftTimer, 23620);
+OFFSET_ASSERT(cldSceneWork, unk5c48, 23624);
+OFFSET_ASSERT(cldSceneWork, liftVel, 23628);
+OFFSET_ASSERT(cldSceneWork, liftEnd, 23632);
+OFFSET_ASSERT(cldSceneWork, liftPos, 23636);
+OFFSET_ASSERT(cldSceneWork, unk5c58, 23640);
+OFFSET_ASSERT(cldSceneWork, shiftSpd, 23720);
+OFFSET_ASSERT(cldSceneWork, unk5cac, 23724);
+OFFSET_ASSERT(cldSceneWork, shiftTimer, 23728);
+OFFSET_ASSERT(cldSceneWork, unk5cb4, 23732);
+OFFSET_ASSERT(cldSceneWork, scrollSpeed, 23736);
+OFFSET_ASSERT(cldSceneWork, scrollWrap, 23740);
+OFFSET_ASSERT(cldSceneWork, scrollPos, 23744);
+OFFSET_ASSERT(cldSceneWork, unk5cc4, 23748);
+OFFSET_ASSERT(cldSceneWork, baseA, 23828);
+OFFSET_ASSERT(cldSceneWork, unk5d18, 23832);
+OFFSET_ASSERT(cldSceneWork, elapsedA, 23836);
+OFFSET_ASSERT(cldSceneWork, unk5d20, 23840);
+OFFSET_ASSERT(cldSceneWork, altSpeed, 23844);
+OFFSET_ASSERT(cldSceneWork, altWrap, 23848);
+OFFSET_ASSERT(cldSceneWork, altPos, 23852);
+OFFSET_ASSERT(cldSceneWork, unk5d30, 23856);
+OFFSET_ASSERT(cldSceneWork, baseB, 23936);
+OFFSET_ASSERT(cldSceneWork, unk5d84, 23940);
+OFFSET_ASSERT(cldSceneWork, elapsedB, 23944);
+OFFSET_ASSERT(cldSceneWork, unk5d8c, 23948);
+OFFSET_ASSERT(cldSceneWork, tiltSpeed, 23952);
+OFFSET_ASSERT(cldSceneWork, tiltWrap, 23956);
+OFFSET_ASSERT(cldSceneWork, tiltOffset, 23960);
+OFFSET_ASSERT(cldSceneWork, unk5d9c, 23964);
+OFFSET_ASSERT(cldSceneWork, baseC, 24044);
+OFFSET_ASSERT(cldSceneWork, unk5df0, 24048);
+OFFSET_ASSERT(cldSceneWork, elapsedC, 24052);
+OFFSET_ASSERT(cldSceneWork, unk5df8, 24056);
+OFFSET_ASSERT(cldSceneWork, burstSpeed, 24060);
+OFFSET_ASSERT(cldSceneWork, burstWrap, 24064);
+OFFSET_ASSERT(cldSceneWork, burstPos, 24068);
+OFFSET_ASSERT(cldSceneWork, unk5e08, 24072);
+OFFSET_ASSERT(cldSceneWork, flashState, 32224);
+OFFSET_ASSERT(cldSceneWork, unk7de2, 32226);
+OFFSET_ASSERT(cldSceneWork, unk7df8, 32248);
+OFFSET_ASSERT(cldSceneWork, unk7e00, 32256);
+OFFSET_ASSERT(cldSceneWork, unk7e08, 32264);
 
-struct cldSparkleDrawState_tag
+/// Size 0x10.
+typedef struct cldSparkleDrawState_tag
 {
-    u8 flags;
-    u8 unk1[1];
-    s16 posX;
-    u8 unk4[4];
-    s64 pAnim;
-};
-SIZE_ASSERT(cldSparkleDrawState_tag, 16);
-OFFSET_ASSERT(cldSparkleDrawState_tag, flags, 0);
-OFFSET_ASSERT(cldSparkleDrawState_tag, unk1, 1);
-OFFSET_ASSERT(cldSparkleDrawState_tag, posX, 2);
-OFFSET_ASSERT(cldSparkleDrawState_tag, unk4, 4);
-OFFSET_ASSERT(cldSparkleDrawState_tag, pAnim, 8);
+    u8 flags; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 posX; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+    s64 pAnim; ///< 0x8
+} cldSparkleDrawState;
+SIZE_ASSERT(cldSparkleDrawState, 16);
+OFFSET_ASSERT(cldSparkleDrawState, flags, 0);
+OFFSET_ASSERT(cldSparkleDrawState, unk1, 1);
+OFFSET_ASSERT(cldSparkleDrawState, posX, 2);
+OFFSET_ASSERT(cldSparkleDrawState, unk4, 4);
+OFFSET_ASSERT(cldSparkleDrawState, pAnim, 8);
 
-struct cldSparkleEntry_tag
+/// Size 0x10.
+typedef struct cldSparkleEntry_tag
 {
-    s16 flags;
-    s16 spawnType;
-    u8 unk4[4];
-    s64 pAnim;
-};
-SIZE_ASSERT(cldSparkleEntry_tag, 16);
-OFFSET_ASSERT(cldSparkleEntry_tag, flags, 0);
-OFFSET_ASSERT(cldSparkleEntry_tag, spawnType, 2);
-OFFSET_ASSERT(cldSparkleEntry_tag, unk4, 4);
-OFFSET_ASSERT(cldSparkleEntry_tag, pAnim, 8);
+    s16 flags; ///< 0x0
+    s16 spawnType; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+    s64 pAnim; ///< 0x8
+} cldSparkleEntry;
+SIZE_ASSERT(cldSparkleEntry, 16);
+OFFSET_ASSERT(cldSparkleEntry, flags, 0);
+OFFSET_ASSERT(cldSparkleEntry, spawnType, 2);
+OFFSET_ASSERT(cldSparkleEntry, unk4, 4);
+OFFSET_ASSERT(cldSparkleEntry, pAnim, 8);
 
-struct cldSpriteSlotListEx_tag
+/// Size 0xE0.
+typedef struct cldSpriteSlotListEx_tag
 {
-    u8 unk0[24];
-    s64 pHandleA;
-    u8 unk20[8];
-    s64 pHandleB;
-    u8 unk30[8];
-    s64 pHandleC;
-    u8 unk40[8];
-    s64 pHandleD;
-    u8 unk50[8];
-    s64 pHandleE;
-    u8 unk60[8];
-    s64 pHandleF;
-    u8 unk70[8];
-    s64 pHandleG;
-    u8 unk80[8];
-    s64 pHandleH;
-    u8 unk90[8];
-    s64 pHandleI;
-    u8 unka0[8];
-    s64 pHandleJ;
-    u8 unkb0[8];
-    s64 pHandleK;
-    u8 unkc0[8];
-    s64 pHandleL;
-    u8 unkd0[8];
-    s64 pHandleM;
-};
-SIZE_ASSERT(cldSpriteSlotListEx_tag, 224);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk0, 0);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleA, 24);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk20, 32);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleB, 40);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk30, 48);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleC, 56);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk40, 64);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleD, 72);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk50, 80);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleE, 88);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk60, 96);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleF, 104);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk70, 112);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleG, 120);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk80, 128);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleH, 136);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unk90, 144);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleI, 152);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unka0, 160);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleJ, 168);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unkb0, 176);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleK, 184);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unkc0, 192);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleL, 200);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, unkd0, 208);
-OFFSET_ASSERT(cldSpriteSlotListEx_tag, pHandleM, 216);
+    u8 unk0[24]; ///< 0x0
+    s64 pHandleA; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 pHandleB; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pHandleC; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s64 pHandleD; ///< 0x48
+    u8 unk50[8]; ///< 0x50
+    s64 pHandleE; ///< 0x58
+    u8 unk60[8]; ///< 0x60
+    s64 pHandleF; ///< 0x68
+    u8 unk70[8]; ///< 0x70
+    s64 pHandleG; ///< 0x78
+    u8 unk80[8]; ///< 0x80
+    s64 pHandleH; ///< 0x88
+    u8 unk90[8]; ///< 0x90
+    s64 pHandleI; ///< 0x98
+    u8 unka0[8]; ///< 0xA0
+    s64 pHandleJ; ///< 0xA8
+    u8 unkb0[8]; ///< 0xB0
+    s64 pHandleK; ///< 0xB8
+    u8 unkc0[8]; ///< 0xC0
+    s64 pHandleL; ///< 0xC8
+    u8 unkd0[8]; ///< 0xD0
+    s64 pHandleM; ///< 0xD8
+} cldSpriteSlotListEx;
+SIZE_ASSERT(cldSpriteSlotListEx, 224);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk0, 0);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleA, 24);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk20, 32);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleB, 40);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk30, 48);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleC, 56);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk40, 64);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleD, 72);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk50, 80);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleE, 88);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk60, 96);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleF, 104);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk70, 112);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleG, 120);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk80, 128);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleH, 136);
+OFFSET_ASSERT(cldSpriteSlotListEx, unk90, 144);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleI, 152);
+OFFSET_ASSERT(cldSpriteSlotListEx, unka0, 160);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleJ, 168);
+OFFSET_ASSERT(cldSpriteSlotListEx, unkb0, 176);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleK, 184);
+OFFSET_ASSERT(cldSpriteSlotListEx, unkc0, 192);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleL, 200);
+OFFSET_ASSERT(cldSpriteSlotListEx, unkd0, 208);
+OFFSET_ASSERT(cldSpriteSlotListEx, pHandleM, 216);
 
-struct cldSpriteSlotList_tag
+/// Size 0xA0.
+typedef struct cldSpriteSlotList_tag
 {
-    u8 unk0[24];
-    s64 pHandleA;
-    s64 pHandleB;
-    s64 pHandleC;
-    s64 pHandleD;
-    s64 pHandleE;
-    s64 pHandleF;
-    s64 pHandleG;
-    s64 pHandleH;
-    s64 pHandleI;
-    s64 pHandleJ;
-    s64 pHandleK;
-    s64 pHandleL;
-    s64 pHandleM;
-    s64 pHandleN;
-    s64 pHandleO;
-    s64 pHandleP;
-    s64 pHandleQ;
-};
-SIZE_ASSERT(cldSpriteSlotList_tag, 160);
-OFFSET_ASSERT(cldSpriteSlotList_tag, unk0, 0);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleA, 24);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleB, 32);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleC, 40);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleD, 48);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleE, 56);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleF, 64);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleG, 72);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleH, 80);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleI, 88);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleJ, 96);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleK, 104);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleL, 112);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleM, 120);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleN, 128);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleO, 136);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleP, 144);
-OFFSET_ASSERT(cldSpriteSlotList_tag, pHandleQ, 152);
+    u8 unk0[24]; ///< 0x0
+    s64 pHandleA; ///< 0x18
+    s64 pHandleB; ///< 0x20
+    s64 pHandleC; ///< 0x28
+    s64 pHandleD; ///< 0x30
+    s64 pHandleE; ///< 0x38
+    s64 pHandleF; ///< 0x40
+    s64 pHandleG; ///< 0x48
+    s64 pHandleH; ///< 0x50
+    s64 pHandleI; ///< 0x58
+    s64 pHandleJ; ///< 0x60
+    s64 pHandleK; ///< 0x68
+    s64 pHandleL; ///< 0x70
+    s64 pHandleM; ///< 0x78
+    s64 pHandleN; ///< 0x80
+    s64 pHandleO; ///< 0x88
+    s64 pHandleP; ///< 0x90
+    s64 pHandleQ; ///< 0x98
+} cldSpriteSlotList;
+SIZE_ASSERT(cldSpriteSlotList, 160);
+OFFSET_ASSERT(cldSpriteSlotList, unk0, 0);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleA, 24);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleB, 32);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleC, 40);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleD, 48);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleE, 56);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleF, 64);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleG, 72);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleH, 80);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleI, 88);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleJ, 96);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleK, 104);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleL, 112);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleM, 120);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleN, 128);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleO, 136);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleP, 144);
+OFFSET_ASSERT(cldSpriteSlotList, pHandleQ, 152);
 
-struct cldSpriteTableB_tag
+/// Size 0x158.
+typedef struct cldSpriteTableB_tag
 {
-    u8 unk0[16];
-    s64 pAnimHandle;
-    u8 unk18[8];
-    s64 pAnimCur;
-    u8 unk28[8];
-    s64 pAnimPrev;
-    u8 unk38[8];
-    s64 pAnimNext;
-    u8 unk48[8];
-    s64 pAnimMain;
-    u8 unk58[8];
-    s64 pAnimSub;
-    u8 unk68[8];
-    s64 pAnimLoop;
-    u8 unk78[8];
-    s64 pAnimIdle;
-    u8 unk88[8];
-    s64 pAnimHit;
-    u8 unk98[8];
-    s64 pAnimWalk;
-    u8 unka8[8];
-    s64 pAnimRun;
-    u8 unkb8[8];
-    s64 pAnimJump;
-    u8 unkc8[8];
-    s64 pAnimFall;
-    u8 unkd8[8];
-    s64 pAnimGuard;
-    u8 unke8[8];
-    s64 pAnimAttack;
-    u8 unkf8[8];
-    s64 pAnimDamage;
-    u8 unk108[8];
-    s64 pAnimEnd;
-    u8 unk118[8];
-    s64 pAnimStart;
-    u8 unk128[8];
-    s64 pAnimBlend;
-    u8 unk138[8];
-    s64 pAnimLast;
-    u8 unk148[8];
-    s64 pAnimTail;
-};
-SIZE_ASSERT(cldSpriteTableB_tag, 344);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk0, 0);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimHandle, 16);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk18, 24);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimCur, 32);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk28, 40);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimPrev, 48);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk38, 56);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimNext, 64);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk48, 72);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimMain, 80);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk58, 88);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimSub, 96);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk68, 104);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimLoop, 112);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk78, 120);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimIdle, 128);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk88, 136);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimHit, 144);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk98, 152);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimWalk, 160);
-OFFSET_ASSERT(cldSpriteTableB_tag, unka8, 168);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimRun, 176);
-OFFSET_ASSERT(cldSpriteTableB_tag, unkb8, 184);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimJump, 192);
-OFFSET_ASSERT(cldSpriteTableB_tag, unkc8, 200);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimFall, 208);
-OFFSET_ASSERT(cldSpriteTableB_tag, unkd8, 216);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimGuard, 224);
-OFFSET_ASSERT(cldSpriteTableB_tag, unke8, 232);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimAttack, 240);
-OFFSET_ASSERT(cldSpriteTableB_tag, unkf8, 248);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimDamage, 256);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk108, 264);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimEnd, 272);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk118, 280);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimStart, 288);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk128, 296);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimBlend, 304);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk138, 312);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimLast, 320);
-OFFSET_ASSERT(cldSpriteTableB_tag, unk148, 328);
-OFFSET_ASSERT(cldSpriteTableB_tag, pAnimTail, 336);
+    u8 unk0[16]; ///< 0x0
+    s64 pAnimHandle; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pAnimCur; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    s64 pAnimPrev; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    s64 pAnimNext; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s64 pAnimMain; ///< 0x50
+    u8 unk58[8]; ///< 0x58
+    s64 pAnimSub; ///< 0x60
+    u8 unk68[8]; ///< 0x68
+    s64 pAnimLoop; ///< 0x70
+    u8 unk78[8]; ///< 0x78
+    s64 pAnimIdle; ///< 0x80
+    u8 unk88[8]; ///< 0x88
+    s64 pAnimHit; ///< 0x90
+    u8 unk98[8]; ///< 0x98
+    s64 pAnimWalk; ///< 0xA0
+    u8 unka8[8]; ///< 0xA8
+    s64 pAnimRun; ///< 0xB0
+    u8 unkb8[8]; ///< 0xB8
+    s64 pAnimJump; ///< 0xC0
+    u8 unkc8[8]; ///< 0xC8
+    s64 pAnimFall; ///< 0xD0
+    u8 unkd8[8]; ///< 0xD8
+    s64 pAnimGuard; ///< 0xE0
+    u8 unke8[8]; ///< 0xE8
+    s64 pAnimAttack; ///< 0xF0
+    u8 unkf8[8]; ///< 0xF8
+    s64 pAnimDamage; ///< 0x100
+    u8 unk108[8]; ///< 0x108
+    s64 pAnimEnd; ///< 0x110
+    u8 unk118[8]; ///< 0x118
+    s64 pAnimStart; ///< 0x120
+    u8 unk128[8]; ///< 0x128
+    s64 pAnimBlend; ///< 0x130
+    u8 unk138[8]; ///< 0x138
+    s64 pAnimLast; ///< 0x140
+    u8 unk148[8]; ///< 0x148
+    s64 pAnimTail; ///< 0x150
+} cldSpriteTableB;
+SIZE_ASSERT(cldSpriteTableB, 344);
+OFFSET_ASSERT(cldSpriteTableB, unk0, 0);
+OFFSET_ASSERT(cldSpriteTableB, pAnimHandle, 16);
+OFFSET_ASSERT(cldSpriteTableB, unk18, 24);
+OFFSET_ASSERT(cldSpriteTableB, pAnimCur, 32);
+OFFSET_ASSERT(cldSpriteTableB, unk28, 40);
+OFFSET_ASSERT(cldSpriteTableB, pAnimPrev, 48);
+OFFSET_ASSERT(cldSpriteTableB, unk38, 56);
+OFFSET_ASSERT(cldSpriteTableB, pAnimNext, 64);
+OFFSET_ASSERT(cldSpriteTableB, unk48, 72);
+OFFSET_ASSERT(cldSpriteTableB, pAnimMain, 80);
+OFFSET_ASSERT(cldSpriteTableB, unk58, 88);
+OFFSET_ASSERT(cldSpriteTableB, pAnimSub, 96);
+OFFSET_ASSERT(cldSpriteTableB, unk68, 104);
+OFFSET_ASSERT(cldSpriteTableB, pAnimLoop, 112);
+OFFSET_ASSERT(cldSpriteTableB, unk78, 120);
+OFFSET_ASSERT(cldSpriteTableB, pAnimIdle, 128);
+OFFSET_ASSERT(cldSpriteTableB, unk88, 136);
+OFFSET_ASSERT(cldSpriteTableB, pAnimHit, 144);
+OFFSET_ASSERT(cldSpriteTableB, unk98, 152);
+OFFSET_ASSERT(cldSpriteTableB, pAnimWalk, 160);
+OFFSET_ASSERT(cldSpriteTableB, unka8, 168);
+OFFSET_ASSERT(cldSpriteTableB, pAnimRun, 176);
+OFFSET_ASSERT(cldSpriteTableB, unkb8, 184);
+OFFSET_ASSERT(cldSpriteTableB, pAnimJump, 192);
+OFFSET_ASSERT(cldSpriteTableB, unkc8, 200);
+OFFSET_ASSERT(cldSpriteTableB, pAnimFall, 208);
+OFFSET_ASSERT(cldSpriteTableB, unkd8, 216);
+OFFSET_ASSERT(cldSpriteTableB, pAnimGuard, 224);
+OFFSET_ASSERT(cldSpriteTableB, unke8, 232);
+OFFSET_ASSERT(cldSpriteTableB, pAnimAttack, 240);
+OFFSET_ASSERT(cldSpriteTableB, unkf8, 248);
+OFFSET_ASSERT(cldSpriteTableB, pAnimDamage, 256);
+OFFSET_ASSERT(cldSpriteTableB, unk108, 264);
+OFFSET_ASSERT(cldSpriteTableB, pAnimEnd, 272);
+OFFSET_ASSERT(cldSpriteTableB, unk118, 280);
+OFFSET_ASSERT(cldSpriteTableB, pAnimStart, 288);
+OFFSET_ASSERT(cldSpriteTableB, unk128, 296);
+OFFSET_ASSERT(cldSpriteTableB, pAnimBlend, 304);
+OFFSET_ASSERT(cldSpriteTableB, unk138, 312);
+OFFSET_ASSERT(cldSpriteTableB, pAnimLast, 320);
+OFFSET_ASSERT(cldSpriteTableB, unk148, 328);
+OFFSET_ASSERT(cldSpriteTableB, pAnimTail, 336);
 
-struct cldSpriteTable_tag
+/// Size 0x7E10.
+typedef struct cldSpriteTable_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-    u8 unk20[8];
-    s64 unk28;
-    s64 unk30;
-    s64 unk38;
-    u8 unk40[8];
-    s64 unk48;
-    u8 unk50[192];
-    s64 pAnimHead;
-    u8 unk118[64];
-    s64 pAnimFront;
-    u8 unk160[64];
-    s64 pAnimBack;
-    u8 unk1a8[64];
-    s64 pAnimLeft;
-    u8 unk1f0[64];
-    s64 pAnimRight;
-    u8 unk238[64];
-    s64 pAnimUp;
-    u8 unk280[64];
-    s64 pAnimDown;
-    u8 unk2c8[64];
-    s64 pAnimOpen;
-    u8 unk310[64];
-    s64 pAnimClose;
-    u8 unk358[64];
-    s64 pAnimShow;
-    u8 unk3a0[64];
-    s64 pAnimHide;
-    u8 unk3e8[64];
-    s64 pAnimFade;
-    u8 unk430[64];
-    s64 pAnimFlash;
-    u8 unk478[64];
-    s64 pAnimShake;
-    u8 unk4c0[64];
-    s64 pAnimSpin;
-    u8 unk508[64];
-    s64 pAnimPulse;
-    u8 unk550[64];
-    s64 pAnimSwap;
-    u8 unk598[64];
-    s64 pAnimMask;
-    u8 unk5e0[64];
-    s64 pAnimLayer;
-    u8 unk628[64];
-    s64 pAnimFrame;
-    u8 unk670[64];
-    s64 pAnimTimeline;
-    u8 unk6b8[64];
-    s64 pAnimEvent;
-    u8 unk700[64];
-    s64 pAnimCue;
-    u8 unk748[64];
-    s64 pAnimTrigger;
-    u8 unk790[64];
-    s64 pAnimPose;
-    u8 unk7d8[64];
-    s64 pAnimEffect;
-    u8 unk820[64];
-    s64 pAnimGlow;
-    u8 unk868[64];
-    s64 pAnimSmoke;
-    u8 unk8b0[64];
-    s64 pAnimDust;
-    u8 unk8f8[64];
-    s64 pAnimSpark;
-    u8 unk940[64];
-    s64 pAnimWave;
-    u8 unk988[64];
-    s64 pAnimRing;
-    u8 unk9d0[64];
-    s64 pAnimBeam;
-    u8 unka18[64];
-    s64 pAnimBolt;
-    u8 unka60[64];
-    s64 pAnimOrb;
-    u8 unkaa8[64];
-    s64 pAnimCore;
-    u8 unkaf0[64];
-    s64 pAnimShell;
-    u8 unkb38[64];
-    s64 pAnimPanel;
-    u8 unkb80[64];
-    s64 pAnimIcon;
-    u8 unkbc8[64];
-    s64 pAnimCursor;
-    u8 unkc10[64];
-    s64 pAnimButton;
-    u8 unkc58[64];
-    s64 pAnimLabel;
-    u8 unkca0[64];
-    s64 pAnimMarker;
-    u8 unkce8[64];
-    s64 pAnimTarget;
-    u8 unkd30[64];
-    s64 pAnimSource;
-    u8 unkd78[64];
-    s64 pAnimOwner;
-    u8 unkdc0[64];
-    s64 pAnimParent;
-    u8 unke08[64];
-    s64 pAnimChild;
-    u8 unke50[64];
-    s64 pAnimSibling;
-    u8 unke98[64];
-    s64 pAnimQueue;
-    u8 unkee0[64];
-    s64 pAnimPending;
-    u8 unkf28[64];
-    s64 pAnimActive;
-    u8 unkf70[64];
-    s64 pAnimIdleAlt;
-    u8 unkfb8[64];
-    s64 pAnimExtra;
-    u8 unk1000[64];
-    s64 pAnimBonus;
-    u8 unk1048[64];
-    s64 pAnimOverlay;
-    u8 unk1090[64];
-    s64 pAnimUnder;
-    u8 unk10d8[64];
-    s64 pAnimCover;
-    u8 unk1120[64];
-    s64 pAnimCaption;
-    u8 unk1168[64];
-    s64 pAnimBadge;
-    u8 unk11b0[64];
-    s64 pAnimTicker;
-    u8 unk11f8[64];
-    s64 pAnimScroll;
-    u8 unk1240[64];
-    s64 pAnimCounter;
-    u8 unk1288[64];
-    s64 pAnimMeter;
-    u8 unk12d0[64];
-    s64 pAnimSlotA;
-    u8 unk1318[64];
-    s64 pAnimSlotB;
-    u8 unk1360[64];
-    s64 pAnimSlotC;
-    u8 unk13a8[64];
-    s64 pAnimSlotD;
-    u8 unk13f0[64];
-    s64 pAnimSlotE;
-    u8 unk1438[64];
-    s64 pAnimSlotF;
-    u8 unk1480[64];
-    s64 pAnimSlotG;
-    u8 unk14c8[64];
-    s64 pAnimSlotH;
-    u8 unk1510[64];
-    s64 pAnimSlotI;
-    u8 unk1558[64];
-    s64 pAnimSlotJ;
-    u8 unk15a0[64];
-    s64 pAnimSlotK;
-    u8 unk15e8[64];
-    s64 pAnimSlotL;
-    u8 unk1630[64];
-    s64 pAnimSlotM;
-    u8 unk1678[64];
-    s64 pAnimSlotN;
-    u8 unk16c0[64];
-    s64 pAnimSlotO;
-    u8 unk1708[64];
-    s64 pAnimSlotP;
-    u8 unk1750[64];
-    s64 pAnimSlotQ;
-    u8 unk1798[64];
-    s64 pAnimSlotR;
-    u8 unk17e0[64];
-    s64 pAnimSlotS;
-    u8 unk1828[64];
-    s64 pAnimSlotT;
-    u8 unk1870[64];
-    s64 pAnimSlotU;
-    u8 unk18b8[25920];
-    s64 unk7df8;
-    u8 unk7e00[8];
-    s64 unk7e08;
-};
-SIZE_ASSERT(cldSpriteTable_tag, 32272);
-OFFSET_ASSERT(cldSpriteTable_tag, unk0, 0);
-OFFSET_ASSERT(cldSpriteTable_tag, unk18, 24);
-OFFSET_ASSERT(cldSpriteTable_tag, unk20, 32);
-OFFSET_ASSERT(cldSpriteTable_tag, unk28, 40);
-OFFSET_ASSERT(cldSpriteTable_tag, unk30, 48);
-OFFSET_ASSERT(cldSpriteTable_tag, unk38, 56);
-OFFSET_ASSERT(cldSpriteTable_tag, unk40, 64);
-OFFSET_ASSERT(cldSpriteTable_tag, unk48, 72);
-OFFSET_ASSERT(cldSpriteTable_tag, unk50, 80);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimHead, 272);
-OFFSET_ASSERT(cldSpriteTable_tag, unk118, 280);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimFront, 344);
-OFFSET_ASSERT(cldSpriteTable_tag, unk160, 352);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimBack, 416);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1a8, 424);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimLeft, 488);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1f0, 496);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimRight, 560);
-OFFSET_ASSERT(cldSpriteTable_tag, unk238, 568);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimUp, 632);
-OFFSET_ASSERT(cldSpriteTable_tag, unk280, 640);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimDown, 704);
-OFFSET_ASSERT(cldSpriteTable_tag, unk2c8, 712);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimOpen, 776);
-OFFSET_ASSERT(cldSpriteTable_tag, unk310, 784);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimClose, 848);
-OFFSET_ASSERT(cldSpriteTable_tag, unk358, 856);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimShow, 920);
-OFFSET_ASSERT(cldSpriteTable_tag, unk3a0, 928);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimHide, 992);
-OFFSET_ASSERT(cldSpriteTable_tag, unk3e8, 1000);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimFade, 1064);
-OFFSET_ASSERT(cldSpriteTable_tag, unk430, 1072);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimFlash, 1136);
-OFFSET_ASSERT(cldSpriteTable_tag, unk478, 1144);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimShake, 1208);
-OFFSET_ASSERT(cldSpriteTable_tag, unk4c0, 1216);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSpin, 1280);
-OFFSET_ASSERT(cldSpriteTable_tag, unk508, 1288);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimPulse, 1352);
-OFFSET_ASSERT(cldSpriteTable_tag, unk550, 1360);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSwap, 1424);
-OFFSET_ASSERT(cldSpriteTable_tag, unk598, 1432);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimMask, 1496);
-OFFSET_ASSERT(cldSpriteTable_tag, unk5e0, 1504);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimLayer, 1568);
-OFFSET_ASSERT(cldSpriteTable_tag, unk628, 1576);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimFrame, 1640);
-OFFSET_ASSERT(cldSpriteTable_tag, unk670, 1648);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimTimeline, 1712);
-OFFSET_ASSERT(cldSpriteTable_tag, unk6b8, 1720);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimEvent, 1784);
-OFFSET_ASSERT(cldSpriteTable_tag, unk700, 1792);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCue, 1856);
-OFFSET_ASSERT(cldSpriteTable_tag, unk748, 1864);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimTrigger, 1928);
-OFFSET_ASSERT(cldSpriteTable_tag, unk790, 1936);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimPose, 2000);
-OFFSET_ASSERT(cldSpriteTable_tag, unk7d8, 2008);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimEffect, 2072);
-OFFSET_ASSERT(cldSpriteTable_tag, unk820, 2080);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimGlow, 2144);
-OFFSET_ASSERT(cldSpriteTable_tag, unk868, 2152);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSmoke, 2216);
-OFFSET_ASSERT(cldSpriteTable_tag, unk8b0, 2224);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimDust, 2288);
-OFFSET_ASSERT(cldSpriteTable_tag, unk8f8, 2296);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSpark, 2360);
-OFFSET_ASSERT(cldSpriteTable_tag, unk940, 2368);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimWave, 2432);
-OFFSET_ASSERT(cldSpriteTable_tag, unk988, 2440);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimRing, 2504);
-OFFSET_ASSERT(cldSpriteTable_tag, unk9d0, 2512);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimBeam, 2576);
-OFFSET_ASSERT(cldSpriteTable_tag, unka18, 2584);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimBolt, 2648);
-OFFSET_ASSERT(cldSpriteTable_tag, unka60, 2656);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimOrb, 2720);
-OFFSET_ASSERT(cldSpriteTable_tag, unkaa8, 2728);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCore, 2792);
-OFFSET_ASSERT(cldSpriteTable_tag, unkaf0, 2800);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimShell, 2864);
-OFFSET_ASSERT(cldSpriteTable_tag, unkb38, 2872);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimPanel, 2936);
-OFFSET_ASSERT(cldSpriteTable_tag, unkb80, 2944);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimIcon, 3008);
-OFFSET_ASSERT(cldSpriteTable_tag, unkbc8, 3016);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCursor, 3080);
-OFFSET_ASSERT(cldSpriteTable_tag, unkc10, 3088);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimButton, 3152);
-OFFSET_ASSERT(cldSpriteTable_tag, unkc58, 3160);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimLabel, 3224);
-OFFSET_ASSERT(cldSpriteTable_tag, unkca0, 3232);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimMarker, 3296);
-OFFSET_ASSERT(cldSpriteTable_tag, unkce8, 3304);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimTarget, 3368);
-OFFSET_ASSERT(cldSpriteTable_tag, unkd30, 3376);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSource, 3440);
-OFFSET_ASSERT(cldSpriteTable_tag, unkd78, 3448);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimOwner, 3512);
-OFFSET_ASSERT(cldSpriteTable_tag, unkdc0, 3520);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimParent, 3584);
-OFFSET_ASSERT(cldSpriteTable_tag, unke08, 3592);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimChild, 3656);
-OFFSET_ASSERT(cldSpriteTable_tag, unke50, 3664);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSibling, 3728);
-OFFSET_ASSERT(cldSpriteTable_tag, unke98, 3736);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimQueue, 3800);
-OFFSET_ASSERT(cldSpriteTable_tag, unkee0, 3808);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimPending, 3872);
-OFFSET_ASSERT(cldSpriteTable_tag, unkf28, 3880);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimActive, 3944);
-OFFSET_ASSERT(cldSpriteTable_tag, unkf70, 3952);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimIdleAlt, 4016);
-OFFSET_ASSERT(cldSpriteTable_tag, unkfb8, 4024);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimExtra, 4088);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1000, 4096);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimBonus, 4160);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1048, 4168);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimOverlay, 4232);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1090, 4240);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimUnder, 4304);
-OFFSET_ASSERT(cldSpriteTable_tag, unk10d8, 4312);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCover, 4376);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1120, 4384);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCaption, 4448);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1168, 4456);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimBadge, 4520);
-OFFSET_ASSERT(cldSpriteTable_tag, unk11b0, 4528);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimTicker, 4592);
-OFFSET_ASSERT(cldSpriteTable_tag, unk11f8, 4600);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimScroll, 4664);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1240, 4672);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimCounter, 4736);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1288, 4744);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimMeter, 4808);
-OFFSET_ASSERT(cldSpriteTable_tag, unk12d0, 4816);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotA, 4880);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1318, 4888);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotB, 4952);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1360, 4960);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotC, 5024);
-OFFSET_ASSERT(cldSpriteTable_tag, unk13a8, 5032);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotD, 5096);
-OFFSET_ASSERT(cldSpriteTable_tag, unk13f0, 5104);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotE, 5168);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1438, 5176);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotF, 5240);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1480, 5248);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotG, 5312);
-OFFSET_ASSERT(cldSpriteTable_tag, unk14c8, 5320);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotH, 5384);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1510, 5392);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotI, 5456);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1558, 5464);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotJ, 5528);
-OFFSET_ASSERT(cldSpriteTable_tag, unk15a0, 5536);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotK, 5600);
-OFFSET_ASSERT(cldSpriteTable_tag, unk15e8, 5608);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotL, 5672);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1630, 5680);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotM, 5744);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1678, 5752);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotN, 5816);
-OFFSET_ASSERT(cldSpriteTable_tag, unk16c0, 5824);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotO, 5888);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1708, 5896);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotP, 5960);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1750, 5968);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotQ, 6032);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1798, 6040);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotR, 6104);
-OFFSET_ASSERT(cldSpriteTable_tag, unk17e0, 6112);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotS, 6176);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1828, 6184);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotT, 6248);
-OFFSET_ASSERT(cldSpriteTable_tag, unk1870, 6256);
-OFFSET_ASSERT(cldSpriteTable_tag, pAnimSlotU, 6320);
-OFFSET_ASSERT(cldSpriteTable_tag, unk18b8, 6328);
-OFFSET_ASSERT(cldSpriteTable_tag, unk7df8, 32248);
-OFFSET_ASSERT(cldSpriteTable_tag, unk7e00, 32256);
-OFFSET_ASSERT(cldSpriteTable_tag, unk7e08, 32264);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s64 unk48; ///< 0x48
+    u8 unk50[192]; ///< 0x50
+    s64 pAnimHead; ///< 0x110
+    u8 unk118[64]; ///< 0x118
+    s64 pAnimFront; ///< 0x158
+    u8 unk160[64]; ///< 0x160
+    s64 pAnimBack; ///< 0x1A0
+    u8 unk1a8[64]; ///< 0x1A8
+    s64 pAnimLeft; ///< 0x1E8
+    u8 unk1f0[64]; ///< 0x1F0
+    s64 pAnimRight; ///< 0x230
+    u8 unk238[64]; ///< 0x238
+    s64 pAnimUp; ///< 0x278
+    u8 unk280[64]; ///< 0x280
+    s64 pAnimDown; ///< 0x2C0
+    u8 unk2c8[64]; ///< 0x2C8
+    s64 pAnimOpen; ///< 0x308
+    u8 unk310[64]; ///< 0x310
+    s64 pAnimClose; ///< 0x350
+    u8 unk358[64]; ///< 0x358
+    s64 pAnimShow; ///< 0x398
+    u8 unk3a0[64]; ///< 0x3A0
+    s64 pAnimHide; ///< 0x3E0
+    u8 unk3e8[64]; ///< 0x3E8
+    s64 pAnimFade; ///< 0x428
+    u8 unk430[64]; ///< 0x430
+    s64 pAnimFlash; ///< 0x470
+    u8 unk478[64]; ///< 0x478
+    s64 pAnimShake; ///< 0x4B8
+    u8 unk4c0[64]; ///< 0x4C0
+    s64 pAnimSpin; ///< 0x500
+    u8 unk508[64]; ///< 0x508
+    s64 pAnimPulse; ///< 0x548
+    u8 unk550[64]; ///< 0x550
+    s64 pAnimSwap; ///< 0x590
+    u8 unk598[64]; ///< 0x598
+    s64 pAnimMask; ///< 0x5D8
+    u8 unk5e0[64]; ///< 0x5E0
+    s64 pAnimLayer; ///< 0x620
+    u8 unk628[64]; ///< 0x628
+    s64 pAnimFrame; ///< 0x668
+    u8 unk670[64]; ///< 0x670
+    s64 pAnimTimeline; ///< 0x6B0
+    u8 unk6b8[64]; ///< 0x6B8
+    s64 pAnimEvent; ///< 0x6F8
+    u8 unk700[64]; ///< 0x700
+    s64 pAnimCue; ///< 0x740
+    u8 unk748[64]; ///< 0x748
+    s64 pAnimTrigger; ///< 0x788
+    u8 unk790[64]; ///< 0x790
+    s64 pAnimPose; ///< 0x7D0
+    u8 unk7d8[64]; ///< 0x7D8
+    s64 pAnimEffect; ///< 0x818
+    u8 unk820[64]; ///< 0x820
+    s64 pAnimGlow; ///< 0x860
+    u8 unk868[64]; ///< 0x868
+    s64 pAnimSmoke; ///< 0x8A8
+    u8 unk8b0[64]; ///< 0x8B0
+    s64 pAnimDust; ///< 0x8F0
+    u8 unk8f8[64]; ///< 0x8F8
+    s64 pAnimSpark; ///< 0x938
+    u8 unk940[64]; ///< 0x940
+    s64 pAnimWave; ///< 0x980
+    u8 unk988[64]; ///< 0x988
+    s64 pAnimRing; ///< 0x9C8
+    u8 unk9d0[64]; ///< 0x9D0
+    s64 pAnimBeam; ///< 0xA10
+    u8 unka18[64]; ///< 0xA18
+    s64 pAnimBolt; ///< 0xA58
+    u8 unka60[64]; ///< 0xA60
+    s64 pAnimOrb; ///< 0xAA0
+    u8 unkaa8[64]; ///< 0xAA8
+    s64 pAnimCore; ///< 0xAE8
+    u8 unkaf0[64]; ///< 0xAF0
+    s64 pAnimShell; ///< 0xB30
+    u8 unkb38[64]; ///< 0xB38
+    s64 pAnimPanel; ///< 0xB78
+    u8 unkb80[64]; ///< 0xB80
+    s64 pAnimIcon; ///< 0xBC0
+    u8 unkbc8[64]; ///< 0xBC8
+    s64 pAnimCursor; ///< 0xC08
+    u8 unkc10[64]; ///< 0xC10
+    s64 pAnimButton; ///< 0xC50
+    u8 unkc58[64]; ///< 0xC58
+    s64 pAnimLabel; ///< 0xC98
+    u8 unkca0[64]; ///< 0xCA0
+    s64 pAnimMarker; ///< 0xCE0
+    u8 unkce8[64]; ///< 0xCE8
+    s64 pAnimTarget; ///< 0xD28
+    u8 unkd30[64]; ///< 0xD30
+    s64 pAnimSource; ///< 0xD70
+    u8 unkd78[64]; ///< 0xD78
+    s64 pAnimOwner; ///< 0xDB8
+    u8 unkdc0[64]; ///< 0xDC0
+    s64 pAnimParent; ///< 0xE00
+    u8 unke08[64]; ///< 0xE08
+    s64 pAnimChild; ///< 0xE48
+    u8 unke50[64]; ///< 0xE50
+    s64 pAnimSibling; ///< 0xE90
+    u8 unke98[64]; ///< 0xE98
+    s64 pAnimQueue; ///< 0xED8
+    u8 unkee0[64]; ///< 0xEE0
+    s64 pAnimPending; ///< 0xF20
+    u8 unkf28[64]; ///< 0xF28
+    s64 pAnimActive; ///< 0xF68
+    u8 unkf70[64]; ///< 0xF70
+    s64 pAnimIdleAlt; ///< 0xFB0
+    u8 unkfb8[64]; ///< 0xFB8
+    s64 pAnimExtra; ///< 0xFF8
+    u8 unk1000[64]; ///< 0x1000
+    s64 pAnimBonus; ///< 0x1040
+    u8 unk1048[64]; ///< 0x1048
+    s64 pAnimOverlay; ///< 0x1088
+    u8 unk1090[64]; ///< 0x1090
+    s64 pAnimUnder; ///< 0x10D0
+    u8 unk10d8[64]; ///< 0x10D8
+    s64 pAnimCover; ///< 0x1118
+    u8 unk1120[64]; ///< 0x1120
+    s64 pAnimCaption; ///< 0x1160
+    u8 unk1168[64]; ///< 0x1168
+    s64 pAnimBadge; ///< 0x11A8
+    u8 unk11b0[64]; ///< 0x11B0
+    s64 pAnimTicker; ///< 0x11F0
+    u8 unk11f8[64]; ///< 0x11F8
+    s64 pAnimScroll; ///< 0x1238
+    u8 unk1240[64]; ///< 0x1240
+    s64 pAnimCounter; ///< 0x1280
+    u8 unk1288[64]; ///< 0x1288
+    s64 pAnimMeter; ///< 0x12C8
+    u8 unk12d0[64]; ///< 0x12D0
+    s64 pAnimSlotA; ///< 0x1310
+    u8 unk1318[64]; ///< 0x1318
+    s64 pAnimSlotB; ///< 0x1358
+    u8 unk1360[64]; ///< 0x1360
+    s64 pAnimSlotC; ///< 0x13A0
+    u8 unk13a8[64]; ///< 0x13A8
+    s64 pAnimSlotD; ///< 0x13E8
+    u8 unk13f0[64]; ///< 0x13F0
+    s64 pAnimSlotE; ///< 0x1430
+    u8 unk1438[64]; ///< 0x1438
+    s64 pAnimSlotF; ///< 0x1478
+    u8 unk1480[64]; ///< 0x1480
+    s64 pAnimSlotG; ///< 0x14C0
+    u8 unk14c8[64]; ///< 0x14C8
+    s64 pAnimSlotH; ///< 0x1508
+    u8 unk1510[64]; ///< 0x1510
+    s64 pAnimSlotI; ///< 0x1550
+    u8 unk1558[64]; ///< 0x1558
+    s64 pAnimSlotJ; ///< 0x1598
+    u8 unk15a0[64]; ///< 0x15A0
+    s64 pAnimSlotK; ///< 0x15E0
+    u8 unk15e8[64]; ///< 0x15E8
+    s64 pAnimSlotL; ///< 0x1628
+    u8 unk1630[64]; ///< 0x1630
+    s64 pAnimSlotM; ///< 0x1670
+    u8 unk1678[64]; ///< 0x1678
+    s64 pAnimSlotN; ///< 0x16B8
+    u8 unk16c0[64]; ///< 0x16C0
+    s64 pAnimSlotO; ///< 0x1700
+    u8 unk1708[64]; ///< 0x1708
+    s64 pAnimSlotP; ///< 0x1748
+    u8 unk1750[64]; ///< 0x1750
+    s64 pAnimSlotQ; ///< 0x1790
+    u8 unk1798[64]; ///< 0x1798
+    s64 pAnimSlotR; ///< 0x17D8
+    u8 unk17e0[64]; ///< 0x17E0
+    s64 pAnimSlotS; ///< 0x1820
+    u8 unk1828[64]; ///< 0x1828
+    s64 pAnimSlotT; ///< 0x1868
+    u8 unk1870[64]; ///< 0x1870
+    s64 pAnimSlotU; ///< 0x18B0
+    u8 unk18b8[25920]; ///< 0x18B8
+    s64 unk7df8; ///< 0x7DF8
+    u8 unk7e00[8]; ///< 0x7E00
+    s64 unk7e08; ///< 0x7E08
+} cldSpriteTable;
+SIZE_ASSERT(cldSpriteTable, 32272);
+OFFSET_ASSERT(cldSpriteTable, unk0, 0);
+OFFSET_ASSERT(cldSpriteTable, unk18, 24);
+OFFSET_ASSERT(cldSpriteTable, unk20, 32);
+OFFSET_ASSERT(cldSpriteTable, unk28, 40);
+OFFSET_ASSERT(cldSpriteTable, unk30, 48);
+OFFSET_ASSERT(cldSpriteTable, unk38, 56);
+OFFSET_ASSERT(cldSpriteTable, unk40, 64);
+OFFSET_ASSERT(cldSpriteTable, unk48, 72);
+OFFSET_ASSERT(cldSpriteTable, unk50, 80);
+OFFSET_ASSERT(cldSpriteTable, pAnimHead, 272);
+OFFSET_ASSERT(cldSpriteTable, unk118, 280);
+OFFSET_ASSERT(cldSpriteTable, pAnimFront, 344);
+OFFSET_ASSERT(cldSpriteTable, unk160, 352);
+OFFSET_ASSERT(cldSpriteTable, pAnimBack, 416);
+OFFSET_ASSERT(cldSpriteTable, unk1a8, 424);
+OFFSET_ASSERT(cldSpriteTable, pAnimLeft, 488);
+OFFSET_ASSERT(cldSpriteTable, unk1f0, 496);
+OFFSET_ASSERT(cldSpriteTable, pAnimRight, 560);
+OFFSET_ASSERT(cldSpriteTable, unk238, 568);
+OFFSET_ASSERT(cldSpriteTable, pAnimUp, 632);
+OFFSET_ASSERT(cldSpriteTable, unk280, 640);
+OFFSET_ASSERT(cldSpriteTable, pAnimDown, 704);
+OFFSET_ASSERT(cldSpriteTable, unk2c8, 712);
+OFFSET_ASSERT(cldSpriteTable, pAnimOpen, 776);
+OFFSET_ASSERT(cldSpriteTable, unk310, 784);
+OFFSET_ASSERT(cldSpriteTable, pAnimClose, 848);
+OFFSET_ASSERT(cldSpriteTable, unk358, 856);
+OFFSET_ASSERT(cldSpriteTable, pAnimShow, 920);
+OFFSET_ASSERT(cldSpriteTable, unk3a0, 928);
+OFFSET_ASSERT(cldSpriteTable, pAnimHide, 992);
+OFFSET_ASSERT(cldSpriteTable, unk3e8, 1000);
+OFFSET_ASSERT(cldSpriteTable, pAnimFade, 1064);
+OFFSET_ASSERT(cldSpriteTable, unk430, 1072);
+OFFSET_ASSERT(cldSpriteTable, pAnimFlash, 1136);
+OFFSET_ASSERT(cldSpriteTable, unk478, 1144);
+OFFSET_ASSERT(cldSpriteTable, pAnimShake, 1208);
+OFFSET_ASSERT(cldSpriteTable, unk4c0, 1216);
+OFFSET_ASSERT(cldSpriteTable, pAnimSpin, 1280);
+OFFSET_ASSERT(cldSpriteTable, unk508, 1288);
+OFFSET_ASSERT(cldSpriteTable, pAnimPulse, 1352);
+OFFSET_ASSERT(cldSpriteTable, unk550, 1360);
+OFFSET_ASSERT(cldSpriteTable, pAnimSwap, 1424);
+OFFSET_ASSERT(cldSpriteTable, unk598, 1432);
+OFFSET_ASSERT(cldSpriteTable, pAnimMask, 1496);
+OFFSET_ASSERT(cldSpriteTable, unk5e0, 1504);
+OFFSET_ASSERT(cldSpriteTable, pAnimLayer, 1568);
+OFFSET_ASSERT(cldSpriteTable, unk628, 1576);
+OFFSET_ASSERT(cldSpriteTable, pAnimFrame, 1640);
+OFFSET_ASSERT(cldSpriteTable, unk670, 1648);
+OFFSET_ASSERT(cldSpriteTable, pAnimTimeline, 1712);
+OFFSET_ASSERT(cldSpriteTable, unk6b8, 1720);
+OFFSET_ASSERT(cldSpriteTable, pAnimEvent, 1784);
+OFFSET_ASSERT(cldSpriteTable, unk700, 1792);
+OFFSET_ASSERT(cldSpriteTable, pAnimCue, 1856);
+OFFSET_ASSERT(cldSpriteTable, unk748, 1864);
+OFFSET_ASSERT(cldSpriteTable, pAnimTrigger, 1928);
+OFFSET_ASSERT(cldSpriteTable, unk790, 1936);
+OFFSET_ASSERT(cldSpriteTable, pAnimPose, 2000);
+OFFSET_ASSERT(cldSpriteTable, unk7d8, 2008);
+OFFSET_ASSERT(cldSpriteTable, pAnimEffect, 2072);
+OFFSET_ASSERT(cldSpriteTable, unk820, 2080);
+OFFSET_ASSERT(cldSpriteTable, pAnimGlow, 2144);
+OFFSET_ASSERT(cldSpriteTable, unk868, 2152);
+OFFSET_ASSERT(cldSpriteTable, pAnimSmoke, 2216);
+OFFSET_ASSERT(cldSpriteTable, unk8b0, 2224);
+OFFSET_ASSERT(cldSpriteTable, pAnimDust, 2288);
+OFFSET_ASSERT(cldSpriteTable, unk8f8, 2296);
+OFFSET_ASSERT(cldSpriteTable, pAnimSpark, 2360);
+OFFSET_ASSERT(cldSpriteTable, unk940, 2368);
+OFFSET_ASSERT(cldSpriteTable, pAnimWave, 2432);
+OFFSET_ASSERT(cldSpriteTable, unk988, 2440);
+OFFSET_ASSERT(cldSpriteTable, pAnimRing, 2504);
+OFFSET_ASSERT(cldSpriteTable, unk9d0, 2512);
+OFFSET_ASSERT(cldSpriteTable, pAnimBeam, 2576);
+OFFSET_ASSERT(cldSpriteTable, unka18, 2584);
+OFFSET_ASSERT(cldSpriteTable, pAnimBolt, 2648);
+OFFSET_ASSERT(cldSpriteTable, unka60, 2656);
+OFFSET_ASSERT(cldSpriteTable, pAnimOrb, 2720);
+OFFSET_ASSERT(cldSpriteTable, unkaa8, 2728);
+OFFSET_ASSERT(cldSpriteTable, pAnimCore, 2792);
+OFFSET_ASSERT(cldSpriteTable, unkaf0, 2800);
+OFFSET_ASSERT(cldSpriteTable, pAnimShell, 2864);
+OFFSET_ASSERT(cldSpriteTable, unkb38, 2872);
+OFFSET_ASSERT(cldSpriteTable, pAnimPanel, 2936);
+OFFSET_ASSERT(cldSpriteTable, unkb80, 2944);
+OFFSET_ASSERT(cldSpriteTable, pAnimIcon, 3008);
+OFFSET_ASSERT(cldSpriteTable, unkbc8, 3016);
+OFFSET_ASSERT(cldSpriteTable, pAnimCursor, 3080);
+OFFSET_ASSERT(cldSpriteTable, unkc10, 3088);
+OFFSET_ASSERT(cldSpriteTable, pAnimButton, 3152);
+OFFSET_ASSERT(cldSpriteTable, unkc58, 3160);
+OFFSET_ASSERT(cldSpriteTable, pAnimLabel, 3224);
+OFFSET_ASSERT(cldSpriteTable, unkca0, 3232);
+OFFSET_ASSERT(cldSpriteTable, pAnimMarker, 3296);
+OFFSET_ASSERT(cldSpriteTable, unkce8, 3304);
+OFFSET_ASSERT(cldSpriteTable, pAnimTarget, 3368);
+OFFSET_ASSERT(cldSpriteTable, unkd30, 3376);
+OFFSET_ASSERT(cldSpriteTable, pAnimSource, 3440);
+OFFSET_ASSERT(cldSpriteTable, unkd78, 3448);
+OFFSET_ASSERT(cldSpriteTable, pAnimOwner, 3512);
+OFFSET_ASSERT(cldSpriteTable, unkdc0, 3520);
+OFFSET_ASSERT(cldSpriteTable, pAnimParent, 3584);
+OFFSET_ASSERT(cldSpriteTable, unke08, 3592);
+OFFSET_ASSERT(cldSpriteTable, pAnimChild, 3656);
+OFFSET_ASSERT(cldSpriteTable, unke50, 3664);
+OFFSET_ASSERT(cldSpriteTable, pAnimSibling, 3728);
+OFFSET_ASSERT(cldSpriteTable, unke98, 3736);
+OFFSET_ASSERT(cldSpriteTable, pAnimQueue, 3800);
+OFFSET_ASSERT(cldSpriteTable, unkee0, 3808);
+OFFSET_ASSERT(cldSpriteTable, pAnimPending, 3872);
+OFFSET_ASSERT(cldSpriteTable, unkf28, 3880);
+OFFSET_ASSERT(cldSpriteTable, pAnimActive, 3944);
+OFFSET_ASSERT(cldSpriteTable, unkf70, 3952);
+OFFSET_ASSERT(cldSpriteTable, pAnimIdleAlt, 4016);
+OFFSET_ASSERT(cldSpriteTable, unkfb8, 4024);
+OFFSET_ASSERT(cldSpriteTable, pAnimExtra, 4088);
+OFFSET_ASSERT(cldSpriteTable, unk1000, 4096);
+OFFSET_ASSERT(cldSpriteTable, pAnimBonus, 4160);
+OFFSET_ASSERT(cldSpriteTable, unk1048, 4168);
+OFFSET_ASSERT(cldSpriteTable, pAnimOverlay, 4232);
+OFFSET_ASSERT(cldSpriteTable, unk1090, 4240);
+OFFSET_ASSERT(cldSpriteTable, pAnimUnder, 4304);
+OFFSET_ASSERT(cldSpriteTable, unk10d8, 4312);
+OFFSET_ASSERT(cldSpriteTable, pAnimCover, 4376);
+OFFSET_ASSERT(cldSpriteTable, unk1120, 4384);
+OFFSET_ASSERT(cldSpriteTable, pAnimCaption, 4448);
+OFFSET_ASSERT(cldSpriteTable, unk1168, 4456);
+OFFSET_ASSERT(cldSpriteTable, pAnimBadge, 4520);
+OFFSET_ASSERT(cldSpriteTable, unk11b0, 4528);
+OFFSET_ASSERT(cldSpriteTable, pAnimTicker, 4592);
+OFFSET_ASSERT(cldSpriteTable, unk11f8, 4600);
+OFFSET_ASSERT(cldSpriteTable, pAnimScroll, 4664);
+OFFSET_ASSERT(cldSpriteTable, unk1240, 4672);
+OFFSET_ASSERT(cldSpriteTable, pAnimCounter, 4736);
+OFFSET_ASSERT(cldSpriteTable, unk1288, 4744);
+OFFSET_ASSERT(cldSpriteTable, pAnimMeter, 4808);
+OFFSET_ASSERT(cldSpriteTable, unk12d0, 4816);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotA, 4880);
+OFFSET_ASSERT(cldSpriteTable, unk1318, 4888);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotB, 4952);
+OFFSET_ASSERT(cldSpriteTable, unk1360, 4960);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotC, 5024);
+OFFSET_ASSERT(cldSpriteTable, unk13a8, 5032);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotD, 5096);
+OFFSET_ASSERT(cldSpriteTable, unk13f0, 5104);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotE, 5168);
+OFFSET_ASSERT(cldSpriteTable, unk1438, 5176);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotF, 5240);
+OFFSET_ASSERT(cldSpriteTable, unk1480, 5248);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotG, 5312);
+OFFSET_ASSERT(cldSpriteTable, unk14c8, 5320);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotH, 5384);
+OFFSET_ASSERT(cldSpriteTable, unk1510, 5392);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotI, 5456);
+OFFSET_ASSERT(cldSpriteTable, unk1558, 5464);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotJ, 5528);
+OFFSET_ASSERT(cldSpriteTable, unk15a0, 5536);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotK, 5600);
+OFFSET_ASSERT(cldSpriteTable, unk15e8, 5608);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotL, 5672);
+OFFSET_ASSERT(cldSpriteTable, unk1630, 5680);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotM, 5744);
+OFFSET_ASSERT(cldSpriteTable, unk1678, 5752);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotN, 5816);
+OFFSET_ASSERT(cldSpriteTable, unk16c0, 5824);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotO, 5888);
+OFFSET_ASSERT(cldSpriteTable, unk1708, 5896);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotP, 5960);
+OFFSET_ASSERT(cldSpriteTable, unk1750, 5968);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotQ, 6032);
+OFFSET_ASSERT(cldSpriteTable, unk1798, 6040);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotR, 6104);
+OFFSET_ASSERT(cldSpriteTable, unk17e0, 6112);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotS, 6176);
+OFFSET_ASSERT(cldSpriteTable, unk1828, 6184);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotT, 6248);
+OFFSET_ASSERT(cldSpriteTable, unk1870, 6256);
+OFFSET_ASSERT(cldSpriteTable, pAnimSlotU, 6320);
+OFFSET_ASSERT(cldSpriteTable, unk18b8, 6328);
+OFFSET_ASSERT(cldSpriteTable, unk7df8, 32248);
+OFFSET_ASSERT(cldSpriteTable, unk7e00, 32256);
+OFFSET_ASSERT(cldSpriteTable, unk7e08, 32264);
 
-struct fldModelInfo_tag
+/// Size 0x8.
+typedef struct fldModelInfo_tag
 {
-    s32 dungeonId;
-    s32 resultId;
-};
-SIZE_ASSERT(fldModelInfo_tag, 8);
-OFFSET_ASSERT(fldModelInfo_tag, dungeonId, 0);
-OFFSET_ASSERT(fldModelInfo_tag, resultId, 4);
+    s32 dungeonId; ///< 0x0
+    s32 resultId; ///< 0x4
+} fldModelInfo;
+SIZE_ASSERT(fldModelInfo, 8);
+OFFSET_ASSERT(fldModelInfo, dungeonId, 0);
+OFFSET_ASSERT(fldModelInfo, resultId, 4);
 
-struct fldPanelAssistResrcHandle_tag
+/// Size 0x50.
+typedef struct fldPanelAssistResrcHandle_tag
 {
-    u8 unk0[72];
-    s64 pUnit;
-};
-SIZE_ASSERT(fldPanelAssistResrcHandle_tag, 80);
-OFFSET_ASSERT(fldPanelAssistResrcHandle_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelAssistResrcHandle_tag, pUnit, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pUnit; ///< 0x48
+} fldPanelAssistResrcHandle;
+SIZE_ASSERT(fldPanelAssistResrcHandle, 80);
+OFFSET_ASSERT(fldPanelAssistResrcHandle, unk0, 0);
+OFFSET_ASSERT(fldPanelAssistResrcHandle, pUnit, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cldSceneUpdate(s64 a1, fldPanelAssistResrcHandle_tag *a1_);
-void cldShootingStarUpdate(cldShootingStarSet_tag *a0, f32 a1, f32 a2, f32 a3);
-void cldSceneEffectProc(cldSceneWork_tag *a0);
-void cldSceneDrawPanels(cldSceneWork_tag *a0);
-void cldCloudUpdateAll(cldSceneWork_tag *a0);
-void cldSceneUpdateScroll(cldSceneWork_tag *a0);
-void cldSceneUpdateFadeColor(cldSceneWork_tag *a0);
+s64 cldSceneUpdate(s64 a1, fldPanelAssistResrcHandle *a1_);
+void cldShootingStarUpdate(cldShootingStarSet *a0, f32 a1, f32 a2, f32 a3);
+void cldSceneEffectProc(cldSceneWork *a0);
+void cldSceneDrawPanels(cldSceneWork *a0);
+void cldCloudUpdateAll(cldSceneWork *a0);
+void cldSceneUpdateScroll(cldSceneWork *a0);
+void cldSceneUpdateFadeColor(cldSceneWork *a0);
 s64 cldSceneDrawNumber(s64 a1);
-void cldSceneDrawSpinner(cldSceneWork_tag *a0);
-void cldSceneDrawNumberFrames(cldSceneWork_tag *a0);
-s64 cldSparkleSpawn(cldSparkleEntry_tag *a0, u16 a1, s16 a2, f32 a3, f32 a4, f32 a5);
+void cldSceneDrawSpinner(cldSceneWork *a0);
+void cldSceneDrawNumberFrames(cldSceneWork *a0);
+s64 cldSparkleSpawn(cldSparkleEntry *a0, u16 a1, s16 a2, f32 a3, f32 a4, f32 a5);
 utlListNodeWork_s *cldPanelAnimFadeIn(utlListNodeWork_s *a0);
-void cldSparkleUpdate(cldSceneWork_tag *a0, f32 *a1, u32 a2);
-void cldFlashDraw(cldFlashState_tag *a0);
-void cldSparkleAnimDraw(cldSparkleDrawState_tag *a0, s32 a1, s64 a2);
-s64 cldCloudPieceUpdate(cldCloudScene_tag *a0, f32 *a1, s32 a2, char a3);
-void cldCloudLargePieceUpdate(cldSceneWork_tag *a0, f32 *a1, s32 a2, s32 a3);
-void cldNumberDraw(cldSceneWork_tag *a0, cldNumberSlot_tag *a1, cldNumberFrame_tag *a2, u8 a3, char a4);
+void cldSparkleUpdate(cldSceneWork *a0, f32 *a1, u32 a2);
+void cldFlashDraw(cldFlashState *a0);
+void cldSparkleAnimDraw(cldSparkleDrawState *a0, s32 a1, s64 a2);
+s64 cldCloudPieceUpdate(cldCloudScene *a0, f32 *a1, s32 a2, char a3);
+void cldCloudLargePieceUpdate(cldSceneWork *a0, f32 *a1, s32 a2, s32 a3);
+void cldNumberDraw(cldSceneWork *a0, cldNumberSlot *a1, cldNumberFrame *a2, u8 a3, char a4);
 s64 cldShootingStarDraw(s64 a0, void *a1, s64 a2);
-void cldSpriteTableFreeAnimHandles(cldSpriteTable_tag *a0);
-void cldFreeSpriteSlotList(cldSpriteSlotList_tag *a0);
-void cldFreeSpriteSlotListEx(cldSpriteSlotListEx_tag *a0);
-void cldSpriteTableBFreeAnimHandles(cldSpriteTableB_tag *a0);
-s64 cldHigawariCalcCellPositions(f32 *pOutX, f32 *pOutY, fldModelInfo_tag *pInfo, f32 scrollX, f32 scrollY);
-void cldHigawariUpdateDayCells(cldHigawariWork_tag *a0);
-void cldSceneDraw(s64 a0, cldSceneDrawTaskParam_tag *a1);
+void cldSpriteTableFreeAnimHandles(cldSpriteTable *a0);
+void cldFreeSpriteSlotList(cldSpriteSlotList *a0);
+void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *a0);
+void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *a0);
+s64 cldHigawariCalcCellPositions(f32 *pOutX, f32 *pOutY, fldModelInfo *pInfo, f32 scrollX, f32 scrollY);
+void cldHigawariUpdateDayCells(cldHigawariWork *a0);
+void cldSceneDraw(s64 a0, cldSceneDrawTaskParam *a1);
 #ifdef __cplusplus
 }
 #endif

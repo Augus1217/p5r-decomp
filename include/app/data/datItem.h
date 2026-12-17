@@ -3,62 +3,51 @@
 #include "types.h"
 #include "forward.h"
 
-struct datItemBag_tag
+/// Size 0x1A78.
+typedef struct datItemBag_tag
 {
-    u8 weapon[1024];
-    u8 armor[1024];
-    u8 accessory[512];
-    u8 consumable[1024];
-    u8 event[256];
-    u8 material[1024];
-    u8 skillcard[1024];
-    u8 costume[512];
-    u8 gun[256];
-    u32 itemSlots[30];
-};
-SIZE_ASSERT(datItemBag_tag, 6776);
-OFFSET_ASSERT(datItemBag_tag, weapon, 0);
-OFFSET_ASSERT(datItemBag_tag, armor, 1024);
-OFFSET_ASSERT(datItemBag_tag, accessory, 2048);
-OFFSET_ASSERT(datItemBag_tag, consumable, 2560);
-OFFSET_ASSERT(datItemBag_tag, event, 3584);
-OFFSET_ASSERT(datItemBag_tag, material, 3840);
-OFFSET_ASSERT(datItemBag_tag, skillcard, 4864);
-OFFSET_ASSERT(datItemBag_tag, costume, 5888);
-OFFSET_ASSERT(datItemBag_tag, gun, 6400);
-OFFSET_ASSERT(datItemBag_tag, itemSlots, 6656);
+    u8 weapon[1024]; ///< 0x0
+    u8 armor[1024]; ///< 0x400
+    u8 accessory[512]; ///< 0x800
+    u8 consumable[1024]; ///< 0xA00
+    u8 event[256]; ///< 0xE00
+    u8 material[1024]; ///< 0xF00
+    u8 skillcard[1024]; ///< 0x1300
+    u8 costume[512]; ///< 0x1700
+    u8 gun[256]; ///< 0x1900
+    u32 itemSlots[30]; ///< 0x1A00
+} datItemBag;
+SIZE_ASSERT(datItemBag, 6776);
+OFFSET_ASSERT(datItemBag, weapon, 0);
+OFFSET_ASSERT(datItemBag, armor, 1024);
+OFFSET_ASSERT(datItemBag, accessory, 2048);
+OFFSET_ASSERT(datItemBag, consumable, 2560);
+OFFSET_ASSERT(datItemBag, event, 3584);
+OFFSET_ASSERT(datItemBag, material, 3840);
+OFFSET_ASSERT(datItemBag, skillcard, 4864);
+OFFSET_ASSERT(datItemBag, costume, 5888);
+OFFSET_ASSERT(datItemBag, gun, 6400);
+OFFSET_ASSERT(datItemBag, itemSlots, 6656);
 
-struct datItemParamFuncs_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class datItemParamRef_tag
 {
-    s64(*vf0)(datItemParamRef_tag *, s64);
-    s64(*vf1)(datItemParamRef_tag *, s64);
-    s64(*vf2)(datItemParamRef_tag *, s64);
+public:
+    virtual ~datItemParamRef_tag();
 };
-SIZE_ASSERT(datItemParamFuncs_tag, 24);
-OFFSET_ASSERT(datItemParamFuncs_tag, vf0, 0);
-OFFSET_ASSERT(datItemParamFuncs_tag, vf1, 8);
-OFFSET_ASSERT(datItemParamFuncs_tag, vf2, 16);
+SIZE_ASSERT(datItemParamRef, 8);
+#endif
 
-struct datItemParamRef_tag
+#ifdef __cplusplus
+/// Size 0x8.
+class datItemWeaponRefA_tag
 {
-    datItemParamFuncs_tag *__vftable;
+public:
+    virtual ~datItemWeaponRefA_tag();
 };
-SIZE_ASSERT(datItemParamRef_tag, 8);
-OFFSET_ASSERT(datItemParamRef_tag, __vftable, 0);
-
-struct datItemWeaponRefA_tag
-{
-    datItemWeaponRefFuncs_tag *__vftable;
-};
-SIZE_ASSERT(datItemWeaponRefA_tag, 8);
-OFFSET_ASSERT(datItemWeaponRefA_tag, __vftable, 0);
-
-struct datItemWeaponRefFuncs_tag
-{
-    s64(*vf0)(datItemWeaponRefA_tag *);
-};
-SIZE_ASSERT(datItemWeaponRefFuncs_tag, 8);
-OFFSET_ASSERT(datItemWeaponRefFuncs_tag, vf0, 0);
+SIZE_ASSERT(datItemWeaponRefA, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -68,21 +57,21 @@ u8 datItemGetSkillcardBagNumber(u16 id);
 u8 datItemGetCostumeBagNumber(u16 id);
 u8 datItemGetGunBagNumber(u16 id);
 s64 datSetItemTableValue(s64 a1, s64 a1_, s64 a3);
-datItemBag_tag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetAccessoryBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetConsumableBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetWeaponBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetArmorBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetAccessoryBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetConsumableBagNumber(u16 id, u8 num, u8 max);
 s64 datItemSetEventBagNumber(s64 a1, s64 a1_, s64 a3);
-datItemBag_tag *datItemSetMaterialBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetSkillcardBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetCostumeBagNumber(u16 id, u8 num, u8 max);
-datItemBag_tag *datItemSetGunBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetMaterialBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetSkillcardBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetCostumeBagNumber(u16 id, u8 num, u8 max);
+datItemBag *datItemSetGunBagNumber(u16 id, u8 num, u8 max);
 u8 datItemGetInvalidID(void);
 void datItemBagMoveToFront(s64 a1);
 u8 datItemGetFlag(u16 id);
 void datItemGetIDList(u16 *ids, u16 *count);
 void datItemClearFlag(u16 id);
-datItemBag_tag *datItemRemoveID(u16 id);
+datItemBag *datItemRemoveID(u16 id);
 s64 datItemMakeID(s64 a1, s64 a1_);
 s64 datItemCallTypeFunc(u16 type);
 u16 datItemGetCategoryFromID(u16 id);
@@ -131,7 +120,11 @@ s64 datItemGetBattleData(u16 id);
 s64 datItemGetConsumableSkill(s64 a1);
 s64 datItemSkillcardGetSkillID(s64 a1);
 s64 datSkillAttrDispatch(s64 a1);
-s64 datItemGetWeaponFirstReserve(datItemWeaponRefA_tag *a1);
+#ifdef __cplusplus
+s64 datItemGetWeaponFirstReserve(datItemWeaponRefA *a1);
+#else
+s64 datItemGetWeaponFirstReserve(void *a1);
+#endif
 s64 datItemGunGetAttr(s64 a1);
 s64 datWeaponBuyCostDispatch(s64 a1);
 s64 datItemGunGetAccuracy(s64 a1);
@@ -152,9 +145,21 @@ s64 datItemArmorGetResistExt(s64 a1);
 s64 datItemCallParamFuncB(s64 a1);
 s64 datItemArmorGetEvade(s64 a1);
 s64 datEquipItemGetBonus(s64 a1);
-s64 datItemGetWeaponParam(datItemParamRef_tag *a1, s64 a1_);
-s64 datItemGetArmorParam(datItemParamRef_tag *a1, s64 a1_);
-s64 datItemGetAccessoryParam(datItemParamRef_tag *a1, s64 a1_);
+#ifdef __cplusplus
+s64 datItemGetWeaponParam(datItemParamRef *a1, s64 a1_);
+#else
+s64 datItemGetWeaponParam(void *a1, s64 a1_);
+#endif
+#ifdef __cplusplus
+s64 datItemGetArmorParam(datItemParamRef *a1, s64 a1_);
+#else
+s64 datItemGetArmorParam(void *a1, s64 a1_);
+#endif
+#ifdef __cplusplus
+s64 datItemGetAccessoryParam(datItemParamRef *a1, s64 a1_);
+#else
+s64 datItemGetAccessoryParam(void *a1, s64 a1_);
+#endif
 s64 datItemGunGetParam(s64 a1, s64 a1_);
 s64 datItemGunGetSkill(s64 a1, s64 a1_);
 #ifdef __cplusplus

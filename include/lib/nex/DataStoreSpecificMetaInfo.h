@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct DataStoreSpecificMetaInfo
+class DataStoreSpecificMetaInfo
 {
+public:
     // layout unknown: no IDB struct
     s64 Delete();
     s64 Destroy();

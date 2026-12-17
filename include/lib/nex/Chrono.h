@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Chrono
+class Chrono
 {
+public:
     // layout unknown: no IDB struct
     Chrono();
     void Reset();

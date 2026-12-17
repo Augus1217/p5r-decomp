@@ -12,4 +12,4 @@ INCLUDE_ASM(_ZN2nn3pia9transport15IsStationOnlineEv); // bool nn::pia::transport
 INCLUDE_ASM(_ZN2nn3pia9transport24IsStationOnlineByAddressEv); // bool nn::pia::transport::IsStationOnlineByAddress(__int64 stationAddress)
 INCLUDE_ASM(_ZN2nn3pia9transport16DataDecompressor10DecompressEli); // nn::pia::Result nn::pia::transport::DataDecompressor::Decompress(__int64, __int64, int)
 INCLUDE_ASM(_ZN2nn3pia9transport8Protocol4NoopEv); // void nn::pia::transport::Protocol::Noop()
-INCLUDE_ASM(_ZN2nn3pia9transport11RttProtocol16SetHeaderAndFlagElc); // __int64 nn::pia::transport::RttProtocol::SetHeaderAndFlag(nn::pia::transport::RttProtocol *this, __int64 a2, char flag)
+INCLUDE_ASM(_ZN2nn3pia9transport11RttProtocol16SetHeaderAndFlagElc); // nn::pia::Result nn::pia::transport::RttProtocol::SetHeaderAndFlag(nn::pia::transport::RttProtocol *this, nn::pia::common::Packet::Header *header, char flag)

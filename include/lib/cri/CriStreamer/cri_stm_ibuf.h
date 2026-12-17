@@ -12,6 +12,7 @@ u32 criStmIbufBlock_GetDataSize(CriStmIbufBlockTag *a0);
 u32 criStmIbufBlock_GetStartDataOffset(CriStmIbufBlockTag *a0);
 s64 criStmIbuf_GetListHead(s64 **a0, s32 a1);
 s64 *criStmIbuf_DequeueBlock(s64 **a0, CriStmIbufBlockType a1);
+s64 *criStmIbuf_DequeueBlockCore(s64 *a0, s32 a1, s32 a2);
 s64 *criStmIbuf_DequeueBlockInternal(s64 a0, s32 a1);
 s64 criStmIbuf_GetNumBlocks(u32 *a0, CriStmIbufBlockType a1);
 s64 criStmIbuf_GetHeadBlockDataSize(s64 *a0, CriStmIbufBlockType a1);

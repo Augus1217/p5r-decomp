@@ -3,70 +3,74 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtParamInputTransformBlock_tag
+/// Size 0x1C.
+typedef struct evtParamInputTransformBlock_tag
 {
-    u8 unk0[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-};
-SIZE_ASSERT(evtParamInputTransformBlock_tag, 28);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, unk0, 0);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, posX, 4);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, posY, 8);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, posZ, 12);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, rotX, 16);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, rotY, 20);
-OFFSET_ASSERT(evtParamInputTransformBlock_tag, rotZ, 24);
+    s32 blockType; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 rotX; ///< 0x10
+    f32 rotY; ///< 0x14
+    f32 rotZ; ///< 0x18
+} evtParamInputTransformBlock;
+SIZE_ASSERT(evtParamInputTransformBlock, 28);
+OFFSET_ASSERT(evtParamInputTransformBlock, blockType, 0);
+OFFSET_ASSERT(evtParamInputTransformBlock, posX, 4);
+OFFSET_ASSERT(evtParamInputTransformBlock, posY, 8);
+OFFSET_ASSERT(evtParamInputTransformBlock, posZ, 12);
+OFFSET_ASSERT(evtParamInputTransformBlock, rotX, 16);
+OFFSET_ASSERT(evtParamInputTransformBlock, rotY, 20);
+OFFSET_ASSERT(evtParamInputTransformBlock, rotZ, 24);
 
-struct evtParamOutputTransformBlock_tag
+/// Size 0x1C.
+typedef struct evtParamOutputTransformBlock_tag
 {
-    s32 mode;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-};
-SIZE_ASSERT(evtParamOutputTransformBlock_tag, 28);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, mode, 0);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, posX, 4);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, posY, 8);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, posZ, 12);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, rotX, 16);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, rotY, 20);
-OFFSET_ASSERT(evtParamOutputTransformBlock_tag, rotZ, 24);
+    s32 mode; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 rotX; ///< 0x10
+    f32 rotY; ///< 0x14
+    f32 rotZ; ///< 0x18
+} evtParamOutputTransformBlock;
+SIZE_ASSERT(evtParamOutputTransformBlock, 28);
+OFFSET_ASSERT(evtParamOutputTransformBlock, mode, 0);
+OFFSET_ASSERT(evtParamOutputTransformBlock, posX, 4);
+OFFSET_ASSERT(evtParamOutputTransformBlock, posY, 8);
+OFFSET_ASSERT(evtParamOutputTransformBlock, posZ, 12);
+OFFSET_ASSERT(evtParamOutputTransformBlock, rotX, 16);
+OFFSET_ASSERT(evtParamOutputTransformBlock, rotY, 20);
+OFFSET_ASSERT(evtParamOutputTransformBlock, rotZ, 24);
 
-struct evtParamTransformWork_tag
+/// Size 0x40.
+typedef struct evtParamTransformWork_tag
 {
-    u8 unk0[56];
-    evtParamInputTransformBlock_tag *pBlock;
-};
-SIZE_ASSERT(evtParamTransformWork_tag, 64);
-OFFSET_ASSERT(evtParamTransformWork_tag, unk0, 0);
-OFFSET_ASSERT(evtParamTransformWork_tag, pBlock, 56);
+    u8 unk0[56]; ///< 0x0
+    evtParamInputTransformBlock *pBlock; ///< 0x38
+} evtParamTransformWork;
+SIZE_ASSERT(evtParamTransformWork, 64);
+OFFSET_ASSERT(evtParamTransformWork, unk0, 0);
+OFFSET_ASSERT(evtParamTransformWork, pBlock, 56);
 
-struct evtTransformOutputParam_tag
+/// Size 0x40.
+typedef struct evtTransformOutputParam_tag
 {
-    u8 unk0[56];
-    evtParamOutputTransformBlock_tag *pBlock;
-};
-SIZE_ASSERT(evtTransformOutputParam_tag, 64);
-OFFSET_ASSERT(evtTransformOutputParam_tag, unk0, 0);
-OFFSET_ASSERT(evtTransformOutputParam_tag, pBlock, 56);
+    u8 unk0[56]; ///< 0x0
+    evtParamOutputTransformBlock *pBlock; ///< 0x38
+} evtTransformOutputParam;
+SIZE_ASSERT(evtTransformOutputParam, 64);
+OFFSET_ASSERT(evtTransformOutputParam, unk0, 0);
+OFFSET_ASSERT(evtTransformOutputParam, pBlock, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 char evtCommandRequest_EFFECT_SET_DIRECT(evtCommandWork_s *work);
 u32 evtCommandUpdate_EFFECT_SET_DIRECT(evtCommandWork_s *work);
-s64 evtFileAssetGetTransform(evtFileWork_s *a1, evtCommandArgModelAlphaInit_tag *a1_);
-void evtParamInputTransform(evtParamTransformWork_tag *a0, void *a1, s64 a2);
-void evtParamOutputTransform(void *a0, evtTransformOutputParam_tag *a1, u8 a2);
+s64 evtFileAssetGetTransform(evtFileWork_s *a1, evtCommandArgModelAlphaInit *a1_);
+void evtParamInputTransform(evtParamTransformWork *a0, void *a1, s64 a2);
+void evtParamOutputTransform(void *a0, evtTransformOutputParam *a1, u8 a2);
 #ifdef __cplusplus
 }
 #endif

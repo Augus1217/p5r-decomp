@@ -4,138 +4,113 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct gfdHidMotionIndex_tag
+/// Size 0x8.
+class gfdHidMotionIndex_tag
 {
+public:
     virtual ~gfdHidMotionIndex_tag();
 };
-#else
-struct gfdHidMotionIndex_tag
-{
-    gfdHidMotionIndex_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(gfdHidMotionIndex, 8);
 #endif
-SIZE_ASSERT(gfdHidMotionIndex_tag, 8);
-
-struct gfdHidMotionIndex_tag_vtbl
-{
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    void *vf3;
-    s64(*vf4)(gfdHidMotionIndex_tag *, u64 *, s64);
-};
-SIZE_ASSERT(gfdHidMotionIndex_tag_vtbl, 40);
-OFFSET_ASSERT(gfdHidMotionIndex_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(gfdHidMotionIndex_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(gfdHidMotionIndex_tag_vtbl, vf2, 16);
-OFFSET_ASSERT(gfdHidMotionIndex_tag_vtbl, vf3, 24);
-OFFSET_ASSERT(gfdHidMotionIndex_tag_vtbl, vf4, 32);
 
 #ifdef __cplusplus
-struct gfdHidMotion_tag
+/// Size 0x8.
+class gfdHidMotion_tag
 {
+public:
     virtual ~gfdHidMotion_tag();
 };
-#else
-struct gfdHidMotion_tag
-{
-    gfdHidMotion_tag_vtbl *__vftable;
-};
+SIZE_ASSERT(gfdHidMotion, 8);
 #endif
-SIZE_ASSERT(gfdHidMotion_tag, 8);
 
-struct gfdHidMotion_tag_vtbl
+/// Size 0x20.
+typedef struct nxHidNpadState_tag
 {
-    void *vf0;
-    void *vf1;
-    void *vf2;
-    void *vf3;
-    s64(*vf4)(gfdHidMotion_tag *, u64 *, s64);
-};
-SIZE_ASSERT(gfdHidMotion_tag_vtbl, 40);
-OFFSET_ASSERT(gfdHidMotion_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(gfdHidMotion_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(gfdHidMotion_tag_vtbl, vf2, 16);
-OFFSET_ASSERT(gfdHidMotion_tag_vtbl, vf3, 24);
-OFFSET_ASSERT(gfdHidMotion_tag_vtbl, vf4, 32);
+    s32 handle; ///< 0x0
+    s32 npadId; ///< 0x4
+    s32 connected; ///< 0x8
+    s32 sampleCount; ///< 0xC
+    s32 flags; ///< 0x10
+    s32 attributes; ///< 0x14
+    s32 prevAttributes; ///< 0x18
+    s32 historyCount; ///< 0x1C
+} nxHidNpadState;
+SIZE_ASSERT(nxHidNpadState, 32);
+OFFSET_ASSERT(nxHidNpadState, handle, 0);
+OFFSET_ASSERT(nxHidNpadState, npadId, 4);
+OFFSET_ASSERT(nxHidNpadState, connected, 8);
+OFFSET_ASSERT(nxHidNpadState, sampleCount, 12);
+OFFSET_ASSERT(nxHidNpadState, flags, 16);
+OFFSET_ASSERT(nxHidNpadState, attributes, 20);
+OFFSET_ASSERT(nxHidNpadState, prevAttributes, 24);
+OFFSET_ASSERT(nxHidNpadState, historyCount, 28);
 
-struct nxHidNpadState_tag
+/// Size 0x10.
+typedef struct nxHidPadReport_tag
 {
-    s32 handle;
-    s32 npadId;
-    s32 connected;
-    s32 sampleCount;
-    s32 flags;
-    s32 attributes;
-    s32 prevAttributes;
-    s32 historyCount;
-};
-SIZE_ASSERT(nxHidNpadState_tag, 32);
-OFFSET_ASSERT(nxHidNpadState_tag, handle, 0);
-OFFSET_ASSERT(nxHidNpadState_tag, npadId, 4);
-OFFSET_ASSERT(nxHidNpadState_tag, connected, 8);
-OFFSET_ASSERT(nxHidNpadState_tag, sampleCount, 12);
-OFFSET_ASSERT(nxHidNpadState_tag, flags, 16);
-OFFSET_ASSERT(nxHidNpadState_tag, attributes, 20);
-OFFSET_ASSERT(nxHidNpadState_tag, prevAttributes, 24);
-OFFSET_ASSERT(nxHidNpadState_tag, historyCount, 28);
+    s16 buttons; ///< 0x0
+    s16 stickLx; ///< 0x2
+    s16 stickLy; ///< 0x4
+    s16 stickRx; ///< 0x6
+    s16 stickRy; ///< 0x8
+    u8 unka[6]; ///< 0xA
+} nxHidPadReport;
+SIZE_ASSERT(nxHidPadReport, 16);
+OFFSET_ASSERT(nxHidPadReport, buttons, 0);
+OFFSET_ASSERT(nxHidPadReport, stickLx, 2);
+OFFSET_ASSERT(nxHidPadReport, stickLy, 4);
+OFFSET_ASSERT(nxHidPadReport, stickRx, 6);
+OFFSET_ASSERT(nxHidPadReport, stickRy, 8);
+OFFSET_ASSERT(nxHidPadReport, unka, 10);
 
-struct nxHidPadReport_tag
+/// Size 0x78.
+typedef struct nxHidVibrationCtx_tag
 {
-    u8 unk0[2];
-    s16 stickLx;
-    s16 stickLy;
-    s16 stickRx;
-    s16 stickRy;
-    u8 unka[6];
-};
-SIZE_ASSERT(nxHidPadReport_tag, 16);
-OFFSET_ASSERT(nxHidPadReport_tag, unk0, 0);
-OFFSET_ASSERT(nxHidPadReport_tag, stickLx, 2);
-OFFSET_ASSERT(nxHidPadReport_tag, stickLy, 4);
-OFFSET_ASSERT(nxHidPadReport_tag, stickRx, 6);
-OFFSET_ASSERT(nxHidPadReport_tag, stickRy, 8);
-OFFSET_ASSERT(nxHidPadReport_tag, unka, 10);
-
-struct nxHidVibrationCtx_tag
-{
-    u8 unk0[4];
-    s32 deviceId;
-    u8 unk8[48];
-    s64 pDevice;
-    s64 pDeviceAlt;
-    s64 pDeviceLast;
-    u8 unk50[16];
-    s64 pVibrationList;
-    s64 pTarget;
-    s32 lastLevel;
-    u8 pad_74[4];
-};
-SIZE_ASSERT(nxHidVibrationCtx_tag, 120);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, unk0, 0);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, deviceId, 4);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, unk8, 8);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, pDevice, 56);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, pDeviceAlt, 64);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, pDeviceLast, 72);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, unk50, 80);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, pVibrationList, 96);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, pTarget, 104);
-OFFSET_ASSERT(nxHidVibrationCtx_tag, lastLevel, 112);
+    u8 unk0[4]; ///< 0x0
+    s32 deviceId; ///< 0x4
+    u8 unk8[48]; ///< 0x8
+    s64 pDevice; ///< 0x38
+    s64 pDeviceAlt; ///< 0x40
+    s64 pDeviceLast; ///< 0x48
+    u8 unk50[16]; ///< 0x50
+    s64 pVibrationList; ///< 0x60
+    s64 pTarget; ///< 0x68
+    s32 lastLevel; ///< 0x70
+    u8 pad_74[4]; ///< 0x74
+} nxHidVibrationCtx;
+SIZE_ASSERT(nxHidVibrationCtx, 120);
+OFFSET_ASSERT(nxHidVibrationCtx, unk0, 0);
+OFFSET_ASSERT(nxHidVibrationCtx, deviceId, 4);
+OFFSET_ASSERT(nxHidVibrationCtx, unk8, 8);
+OFFSET_ASSERT(nxHidVibrationCtx, pDevice, 56);
+OFFSET_ASSERT(nxHidVibrationCtx, pDeviceAlt, 64);
+OFFSET_ASSERT(nxHidVibrationCtx, pDeviceLast, 72);
+OFFSET_ASSERT(nxHidVibrationCtx, unk50, 80);
+OFFSET_ASSERT(nxHidVibrationCtx, pVibrationList, 96);
+OFFSET_ASSERT(nxHidVibrationCtx, pTarget, 104);
+OFFSET_ASSERT(nxHidVibrationCtx, lastLevel, 112);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 nxHidInitialize(void);
-s64 nxHidReadNpad(s32 a0, nxHidNpadState_tag *a1);
-void nxHidSetupVibration(nxHidVibrationCtx_tag *a0, s32 a1, char a2);
+s64 nxHidReadNpad(s32 a0, nxHidNpadState *a1);
+void nxHidSetupVibration(nxHidVibrationCtx *a0, s32 a1, char a2);
 s64 nxHidFinalize(void);
-s64 nxHidReadPads(u32 a0, nxHidPadReport_tag *a1, s32 *a2);
+s64 nxHidReadPads(u32 a0, nxHidPadReport *a1, s32 *a2);
 s64 nxHidWriteVibration(s64 a1, s64 a1_, s64 a3);
-s64 nxHidGetMotionValue0(gfdHidMotion_tag *a0);
-s64 nxHidGetMotionValue1(gfdHidMotionIndex_tag *a0);
+#ifdef __cplusplus
+s64 nxHidGetMotionValue0(gfdHidMotion *a0);
+#else
+s64 nxHidGetMotionValue0(void *a0);
+#endif
+#ifdef __cplusplus
+s64 nxHidGetMotionValue1(gfdHidMotionIndex *a0);
+#else
+s64 nxHidGetMotionValue1(void *a0);
+#endif
 void nxHidGetSixAxisQuaternion(s32 a1);
-s64 nxHidResetMotion(gfdPreviewRef_tag *a0);
+s64 nxHidResetMotion(gfdPreviewRef *a0);
 s64 nxHidGetPadStyle(s64 a1);
 s64 gfdDevReturnZero0(void);
 s64 nxHidUpdate(void);

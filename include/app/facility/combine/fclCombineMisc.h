@@ -4,181 +4,195 @@
 #include "forward.h"
 #include "app/data/datPersona.h"
 
-struct fclCmbHighSpreadList_tag
+/// Size 0x2C0.
+typedef struct fclCmbHighSpreadList_tag
 {
-    u8 unk0[8];
-    s64 pCond;
-    u8 recordPtrs[96];
-    s32 mask;
-    u8 unk74[4];
-    s32 count;
-    u8 records[580];
-};
-SIZE_ASSERT(fclCmbHighSpreadList_tag, 704);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, pCond, 8);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, recordPtrs, 16);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, mask, 112);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, unk74, 116);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, count, 120);
-OFFSET_ASSERT(fclCmbHighSpreadList_tag, records, 124);
+    u8 unk0[8]; ///< 0x0
+    s64 pCond; ///< 0x8
+    u8 recordPtrs[96]; ///< 0x10
+    s32 mask; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s32 count; ///< 0x78
+    u8 records[580]; ///< 0x7C
+} fclCmbHighSpreadList;
+SIZE_ASSERT(fclCmbHighSpreadList, 704);
+OFFSET_ASSERT(fclCmbHighSpreadList, unk0, 0);
+OFFSET_ASSERT(fclCmbHighSpreadList, pCond, 8);
+OFFSET_ASSERT(fclCmbHighSpreadList, recordPtrs, 16);
+OFFSET_ASSERT(fclCmbHighSpreadList, mask, 112);
+OFFSET_ASSERT(fclCmbHighSpreadList, unk74, 116);
+OFFSET_ASSERT(fclCmbHighSpreadList, count, 120);
+OFFSET_ASSERT(fclCmbHighSpreadList, records, 124);
 
-struct fclCmbMiscCombineCond_tag
+/// Size 0x24.
+typedef struct fclCmbMiscCombineCond_tag
 {
-    s16 skillId;
-    s16 checkFlag;
-    s32 flagId;
-    u8 unk8[4];
-    s16 checkMode;
-    s16 checkTarget;
-    s16 matchKind;
-    s16 matchSub;
-    s16 matchRace;
-    s16 matchClass;
-    s16 matchGroup;
-    s16 matchTribe;
-    s16 matchSpecies;
-    s16 matchTheme;
-    s16 matchTag;
-    s16 matchLevel;
-};
-SIZE_ASSERT(fclCmbMiscCombineCond_tag, 36);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, skillId, 0);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, checkFlag, 2);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, flagId, 4);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, unk8, 8);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, checkMode, 12);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, checkTarget, 14);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchKind, 16);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchSub, 18);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchRace, 20);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchClass, 22);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchGroup, 24);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchTribe, 26);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchSpecies, 28);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchTheme, 30);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchTag, 32);
-OFFSET_ASSERT(fclCmbMiscCombineCond_tag, matchLevel, 34);
+    s16 skillId; ///< 0x0
+    s16 checkFlag; ///< 0x2
+    s32 flagId; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    s16 checkMode; ///< 0xC
+    s16 checkTarget; ///< 0xE
+    s16 matchKind; ///< 0x10
+    s16 matchSub; ///< 0x12
+    s16 matchRace; ///< 0x14
+    s16 matchClass; ///< 0x16
+    s16 matchGroup; ///< 0x18
+    s16 matchTribe; ///< 0x1A
+    s16 matchSpecies; ///< 0x1C
+    s16 matchTheme; ///< 0x1E
+    s16 matchTag; ///< 0x20
+    s16 matchLevel; ///< 0x22
+} fclCmbMiscCombineCond;
+SIZE_ASSERT(fclCmbMiscCombineCond, 36);
+OFFSET_ASSERT(fclCmbMiscCombineCond, skillId, 0);
+OFFSET_ASSERT(fclCmbMiscCombineCond, checkFlag, 2);
+OFFSET_ASSERT(fclCmbMiscCombineCond, flagId, 4);
+OFFSET_ASSERT(fclCmbMiscCombineCond, unk8, 8);
+OFFSET_ASSERT(fclCmbMiscCombineCond, checkMode, 12);
+OFFSET_ASSERT(fclCmbMiscCombineCond, checkTarget, 14);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchKind, 16);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchSub, 18);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchRace, 20);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchClass, 22);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchGroup, 24);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchTribe, 26);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchSpecies, 28);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchTheme, 30);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchTag, 32);
+OFFSET_ASSERT(fclCmbMiscCombineCond, matchLevel, 34);
 
-struct fclCmbMiscEntryList_tag
+/// Size 0x48.
+typedef struct fclCmbMiscEntryList_tag
 {
-    u8 unk0[64];
-    s32 entryCount;
-    u8 unk44[4];
-};
-SIZE_ASSERT(fclCmbMiscEntryList_tag, 72);
-OFFSET_ASSERT(fclCmbMiscEntryList_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscEntryList_tag, entryCount, 64);
-OFFSET_ASSERT(fclCmbMiscEntryList_tag, unk44, 68);
+    u8 unk0[64]; ///< 0x0
+    s32 entryCount; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} fclCmbMiscEntryList;
+SIZE_ASSERT(fclCmbMiscEntryList, 72);
+OFFSET_ASSERT(fclCmbMiscEntryList, unk0, 0);
+OFFSET_ASSERT(fclCmbMiscEntryList, entryCount, 64);
+OFFSET_ASSERT(fclCmbMiscEntryList, unk44, 68);
 
-struct fclCmbMiscGrowthAdd_tag
+/// Size 0x8.
+typedef struct fclCmbMiscGrowthAdd_tag
 {
-    u8 unk0[4];
-    u8 flags;
-    u8 unk5[3];
-};
-SIZE_ASSERT(fclCmbMiscGrowthAdd_tag, 8);
-OFFSET_ASSERT(fclCmbMiscGrowthAdd_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscGrowthAdd_tag, flags, 4);
-OFFSET_ASSERT(fclCmbMiscGrowthAdd_tag, unk5, 5);
+    s8 statVal; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u8 flags; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} fclCmbMiscGrowthAdd;
+SIZE_ASSERT(fclCmbMiscGrowthAdd, 8);
+OFFSET_ASSERT(fclCmbMiscGrowthAdd, statVal, 0);
+OFFSET_ASSERT(fclCmbMiscGrowthAdd, unk1, 1);
+OFFSET_ASSERT(fclCmbMiscGrowthAdd, flags, 4);
+OFFSET_ASSERT(fclCmbMiscGrowthAdd, unk5, 5);
 
-struct fclCmbMiscIdSource_tag
+/// Size 0x10.
+typedef struct fclCmbMiscIdSource_tag
 {
-    u8 unk0[8];
-    s64 pIdTable;
-};
-SIZE_ASSERT(fclCmbMiscIdSource_tag, 16);
-OFFSET_ASSERT(fclCmbMiscIdSource_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscIdSource_tag, pIdTable, 8);
+    s8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pIdTable; ///< 0x8
+} fclCmbMiscIdSource;
+SIZE_ASSERT(fclCmbMiscIdSource, 16);
+OFFSET_ASSERT(fclCmbMiscIdSource, flags, 0);
+OFFSET_ASSERT(fclCmbMiscIdSource, unk1, 1);
+OFFSET_ASSERT(fclCmbMiscIdSource, pIdTable, 8);
 
-struct fclCmbMiscPersonaSlot_tag
+/// Size 0x68.
+typedef struct fclCmbMiscPersonaSlot_tag
 {
-    u8 unk0[100];
-    s32 slotIdx;
-};
-SIZE_ASSERT(fclCmbMiscPersonaSlot_tag, 104);
-OFFSET_ASSERT(fclCmbMiscPersonaSlot_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscPersonaSlot_tag, slotIdx, 100);
+    u8 unk0[100]; ///< 0x0
+    s32 slotIdx; ///< 0x64
+} fclCmbMiscPersonaSlot;
+SIZE_ASSERT(fclCmbMiscPersonaSlot, 104);
+OFFSET_ASSERT(fclCmbMiscPersonaSlot, unk0, 0);
+OFFSET_ASSERT(fclCmbMiscPersonaSlot, slotIdx, 100);
 
-struct fclCmbMiscRate_tag
+/// Size 0x4.
+typedef struct fclCmbMiscRate_tag
 {
-    f32 weight;
-};
-SIZE_ASSERT(fclCmbMiscRate_tag, 4);
-OFFSET_ASSERT(fclCmbMiscRate_tag, weight, 0);
+    f32 weight; ///< 0x0
+} fclCmbMiscRate;
+SIZE_ASSERT(fclCmbMiscRate, 4);
+OFFSET_ASSERT(fclCmbMiscRate, weight, 0);
 
-struct fclCmbMiscSpreadRef_tag
+/// Size 0x10.
+typedef struct fclCmbMiscSpreadRef_tag
 {
-    u8 unk0[8];
-    s64 pSpreadId;
-};
-SIZE_ASSERT(fclCmbMiscSpreadRef_tag, 16);
-OFFSET_ASSERT(fclCmbMiscSpreadRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbMiscSpreadRef_tag, pSpreadId, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSpreadId; ///< 0x8
+} fclCmbMiscSpreadRef;
+SIZE_ASSERT(fclCmbMiscSpreadRef, 16);
+OFFSET_ASSERT(fclCmbMiscSpreadRef, unk0, 0);
+OFFSET_ASSERT(fclCmbMiscSpreadRef, pSpreadId, 8);
 
-struct fclCmbPersonaRefTable_tag
+/// Size 0x118.
+typedef struct fclCmbPersonaRefTable_tag
 {
-    u8 unk0[8];
-    s64 pPersonaRef;
-    u8 unk10[16];
-    s64 pRefA;
-    u8 unk28[16];
-    s64 pRefB;
-    u8 unk40[16];
-    s64 pRefC;
-    u8 unk58[16];
-    s64 pRefD;
-    u8 unk70[16];
-    s64 pRefE;
-    u8 unk88[16];
-    s64 pRefF;
-    u8 unka0[16];
-    s64 pRefG;
-    u8 unkb8[16];
-    s64 pRefH;
-    u8 unkd0[16];
-    s64 pRefI;
-    u8 unke8[16];
-    s64 pRefJ;
-    u8 unk100[16];
-    s64 pRefK;
-};
-SIZE_ASSERT(fclCmbPersonaRefTable_tag, 280);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pPersonaRef, 8);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefA, 32);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk28, 40);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefB, 56);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk40, 64);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefC, 80);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk58, 88);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefD, 104);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk70, 112);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefE, 128);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk88, 136);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefF, 152);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unka0, 160);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefG, 176);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unkb8, 184);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefH, 200);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unkd0, 208);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefI, 224);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unke8, 232);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefJ, 248);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, unk100, 256);
-OFFSET_ASSERT(fclCmbPersonaRefTable_tag, pRefK, 272);
+    u8 unk0[8]; ///< 0x0
+    s64 pPersonaRef; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    s64 pRefA; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 pRefB; ///< 0x38
+    u8 unk40[16]; ///< 0x40
+    s64 pRefC; ///< 0x50
+    u8 unk58[16]; ///< 0x58
+    s64 pRefD; ///< 0x68
+    u8 unk70[16]; ///< 0x70
+    s64 pRefE; ///< 0x80
+    u8 unk88[16]; ///< 0x88
+    s64 pRefF; ///< 0x98
+    u8 unka0[16]; ///< 0xA0
+    s64 pRefG; ///< 0xB0
+    u8 unkb8[16]; ///< 0xB8
+    s64 pRefH; ///< 0xC8
+    u8 unkd0[16]; ///< 0xD0
+    s64 pRefI; ///< 0xE0
+    u8 unke8[16]; ///< 0xE8
+    s64 pRefJ; ///< 0xF8
+    u8 unk100[16]; ///< 0x100
+    s64 pRefK; ///< 0x110
+} fclCmbPersonaRefTable;
+SIZE_ASSERT(fclCmbPersonaRefTable, 280);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk0, 0);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pPersonaRef, 8);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk10, 16);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefA, 32);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk28, 40);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefB, 56);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk40, 64);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefC, 80);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk58, 88);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefD, 104);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk70, 112);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefE, 128);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk88, 136);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefF, 152);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unka0, 160);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefG, 176);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unkb8, 184);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefH, 200);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unkd0, 208);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefI, 224);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unke8, 232);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefJ, 248);
+OFFSET_ASSERT(fclCmbPersonaRefTable, unk100, 256);
+OFFSET_ASSERT(fclCmbPersonaRefTable, pRefK, 272);
 
+/// Size 0x80.
 struct fclHighSpread_s
 {
-    s32 flags;
-    u8 unk4[4];
-    s64 pData;
-    u8 unk10[96];
-    s32 activeMask;
-    s32 usedSize;
-    s32 entryNum;
-    u8 unk7c[4];
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pData; ///< 0x8
+    u8 unk10[96]; ///< 0x10
+    s32 activeMask; ///< 0x70
+    s32 usedSize; ///< 0x74
+    s32 entryNum; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
 };
 SIZE_ASSERT(fclHighSpread_s, 128);
 OFFSET_ASSERT(fclHighSpread_s, flags, 0);
@@ -190,26 +204,27 @@ OFFSET_ASSERT(fclHighSpread_s, usedSize, 116);
 OFFSET_ASSERT(fclHighSpread_s, entryNum, 120);
 OFFSET_ASSERT(fclHighSpread_s, unk7c, 124);
 
+/// Size 0x94.
 struct fclPersonaWork_s
 {
-    s32 State;
-    datPersonaWork_tag Work;
-    u8 params[5];
-    u8 unk39[7];
-    s32 skillNum;
-    s32 skillIds;
-    s32 skillRank;
-    s32 skillLv;
-    s32 skillExp;
-    s32 skillBonus;
-    s32 skillMax;
-    s32 skillCost;
-    s32 skillSlot;
-    u8 unk64[2];
-    s16 skill[8];
-    u8 unk76[2];
-    s32 BonusEXP;
-    u8 unk7c[24];
+    s32 State; ///< 0x0
+    datPersonaWork Work; ///< 0x4
+    u8 params[5]; ///< 0x34
+    u8 unk39[7]; ///< 0x39
+    s32 skillNum; ///< 0x40
+    s32 skillIds; ///< 0x44
+    s32 skillRank; ///< 0x48
+    s32 skillLv; ///< 0x4C
+    s32 skillExp; ///< 0x50
+    s32 skillBonus; ///< 0x54
+    s32 skillMax; ///< 0x58
+    s32 skillCost; ///< 0x5C
+    s32 skillSlot; ///< 0x60
+    u8 unk64[2]; ///< 0x64
+    s16 skill[8]; ///< 0x66
+    u8 unk76[2]; ///< 0x76
+    s32 BonusEXP; ///< 0x78
+    u8 unk7c[24]; ///< 0x7C
 };
 SIZE_ASSERT(fclPersonaWork_s, 148);
 OFFSET_ASSERT(fclPersonaWork_s, State, 0);
@@ -234,10 +249,10 @@ OFFSET_ASSERT(fclPersonaWork_s, unk7c, 124);
 #ifdef __cplusplus
 extern "C" {
 #endif
-datPersonaTable_tag *fclCmbMisc_GetFormat(s16 id);
-s32 fclCmbMisc_GetHighSpread(fclHighSpread_s *pHighSpread, s32 type, s32 index, fclCmbPersonaRefTable_tag *a3);
+datPersonaTable *fclCmbMisc_GetFormat(s16 id);
+s32 fclCmbMisc_GetHighSpread(fclHighSpread_s *pHighSpread, s32 type, s32 index, fclCmbPersonaRefTable *a3);
 s32 fclCmbMisc_ChkCombineLift(u16 PersonaID);
-void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList_tag *a0, s64 a1);
+void fclCmbMiscSetHighSpreadArg(fclCmbHighSpreadList *a0, s64 a1);
 s64 cmmCreate(s64 a1, s64 a1_);
 s64 fclCmbMiscGetBonusExp(void);
 s64 fclCmbMiscGetCombineExp(s32 a1, u32 a1_, u32 *a3);
@@ -249,58 +264,58 @@ s32 fclCmbMisc_GetPersonaWork(void *pStock);
 s64 fclCmbMiscGetRaceLevelValue(s64 a1);
 s64 fclCmbMiscSearchUpperRacePersona(s64 a1, s64 a1_, s64 a3);
 s64 fclCmbMiscSearchLowerRacePersona(s64 a1, s64 a1_, s64 a3);
-u8 fclCmbMisc_SpreadCombine(datPersonaWork_tag *pPersonaWork, s32 type, void **pWork);
+u8 fclCmbMisc_SpreadCombine(datPersonaWork *pPersonaWork, s32 type, void **pWork);
 s64 fclCmbMiscGetTableNum(s64 a1);
-s64 fclCmbMisc_NormalSpreadCombine(datPersonaWork_tag *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
-u8 fclCmbMisc_SPSpreadCombine(datPersonaWork_tag *pPersonaWork, s32 type, u16 *pPersonaID, s32 num);
+s64 fclCmbMisc_NormalSpreadCombine(datPersonaWork *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
+u8 fclCmbMisc_SPSpreadCombine(datPersonaWork *pPersonaWork, s32 type, u16 *pPersonaID, s32 num);
 s64 fclCmbMiscGetSkillLimit(s64 a1);
-ilist_s *fclCmbMisc_SkillSuccessionList(datPersonaWork_tag *pPersonaWork, void **pWork, s32 num, s32 *pSCNum);
+ilist_s *fclCmbMisc_SkillSuccessionList(datPersonaWork *pPersonaWork, void **pWork, s32 num, s32 *pSCNum);
 s64 fclCmbMiscFreeSkillList(ilist_s *a0);
-s64 fclCmbMisc_SkillSuccession(datPersonaWork_tag *pPersonaWork, void **pWork, s32 num);
+s64 fclCmbMisc_SkillSuccession(datPersonaWork *pPersonaWork, void **pWork, s32 num);
 s64 fclCmbMiscAddSkillSuccession(ilist_s *a0, u64 a1, u64 a2);
 s64 fclCmbMiscFreeSkillSuccessionList(ilist_s *a0);
 s32 fclCmbMisc_FixSpreadCombine(fclPersonaWork_s *pfclWork, s32 Type, void **pWork);
 s64 fclCmbMiscEmptyEnd(void);
 s64 fclCmbMiscCheckAccident(s64 a1);
 s64 fclCmbMiscCheckLiftFlag(s64 a1, s64 a1_);
-s64 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot_tag *a0, fclCmbMiscPersonaSlot_tag *a1);
+s64 fclCmbMiscSetAccidentPersona(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
 s64 fclCmbMiscListAccidentPersona(s64 a1, s64 a1_, s64 a3, s64 a4);
 s32 fclCmdMisc_SetSpreadCombine_Accident(fclPersonaWork_s *pDstWork, fclPersonaWork_s *pSrcWork);
-s64 fclCmbMiscChkPersonaRate(u64 a0, datPersonaWork_tag *a1, u64 a2, u64 a3);
-s64 fclCmbMiscCheckPersonaFlagTop(datPersonaWork_tag *a0);
+s64 fclCmbMiscChkPersonaRate(u64 a0, datPersonaWork *a1, u64 a2, u64 a3);
+s64 fclCmbMiscCheckPersonaFlagTop(datPersonaWork *a0);
 s64 fclCmbMisc_GetFormat_0(s64 a1);
 bool fclCmbMiscChkSpreadRate(u8 *flags, s16 count);
 bool fclCmbMiscChkTargetRate(u8 *flags);
-s64 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot_tag *a0, fclCmbMiscPersonaSlot_tag *a1);
-fclCmbMiscRate_tag *fclCmbMiscGetRateTable(void);
+s64 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *a0, fclCmbMiscPersonaSlot *a1);
+fclCmbMiscRate *fclCmbMiscGetRateTable(void);
 void fclCmbMiscAddGrowthParams(void *a0, s16 a1);
-bool fclCombineCmbBonusUpdate(datPersonaWork_tag *a1, u16 *a1_);
+bool fclCombineCmbBonusUpdate(datPersonaWork *a1, u16 *a1_);
 s64 fclCmbMiscSlotIsEmpty(s64 a1, s64 a1_);
 s64 fclCmbMiscGetSpreadRate(void);
-s64 fclCmbMiscLowSpreadUpdate(gfdTask_tag *a0, u64 a1);
-s64 fclCmbMiscLowSpreadCheck(gfdTask_tag *a0, u64 a1, long double a2);
+s64 fclCmbMiscLowSpreadUpdate(gfdTask *a0, u64 a1);
+s64 fclCmbMiscLowSpreadCheck(gfdTask *a0, u64 a1);
 s64 fclCmbMiscStartResultMessage(s64 a1, s64 a1_);
 s64 fclCmbMiscAccidentUpdate(s64 a1);
 s64 fclCmbMiscEndTask(s64 a1);
 s64 j_IsFadeEnd(void);
-s64 fclCmbMiscSetSpecialCombine(fclCmbMiscPersonaSlot_tag *a0, u16 *a1, fclCmbMiscPersonaSlot_tag *a2, void *a3, s16 a4);
+s64 fclCmbMiscSetSpecialCombine(fclCmbMiscPersonaSlot *a0, u16 *a1, fclCmbMiscPersonaSlot *a2, void *a3, s16 a4);
 s64 fclCmbMiscListSpreadPersona(s64 a1, s64 a1_, s64 a3, s64 a4);
-void fclCmbMiscSetCount(fclCmbMiscPersonaSlot_tag *a0, s16 a1);
-void fclCmbMiscAddEntry(fclCmbMiscEntryList_tag *a0, s32 a1, s16 a2);
-s64 fclCmbMiscSkillPick(datPersonaWork_tag *a0, u64 a1, u64 a2, u64 a3);
-s64 fclCmbMiscSkillPickByRule(datPersonaWork_tag *a0, u64 a1, u64 a2, u64 a3);
+void fclCmbMiscSetCount(fclCmbMiscPersonaSlot *a0, s16 a1);
+void fclCmbMiscAddEntry(fclCmbMiscEntryList *a0, s32 a1, s16 a2);
+s64 fclCmbMiscSkillPick(datPersonaWork *a0, u64 a1, u64 a2, u64 a3);
+s64 fclCmbMiscSkillPickByRule(datPersonaWork *a0, u64 a1, u64 a2, u64 a3);
 s64 fclCmbMiscGetPersonaFlagState(s64 a1, s64 a1_);
 s32 fclCmbMisc_SpreadExection(fclPersonaWork_s *fclWork, void **pWork, s32 num);
-s64 fclCmbMiscApplyParamsUp(datPersonaWork_tag *a0);
-s64 fclCmbMiscSetFlag(datPersonaWork_tag *a0, u64 a1);
+s64 fclCmbMiscApplyParamsUp(datPersonaWork *a0);
+s64 fclCmbMiscSetFlag(datPersonaWork *a0, u64 a1);
 s32 fclCmbMisc_GetPersonaBookRate(void);
 s32 fclCmbMisc_SpreadTrial(fclPersonaWork_s *fclWork, void **pWork, s32 num);
-s64 fclCmbMiscMatchMask(fclCmbMiscCombineCond_tag *a0, s16 a1, u16 *a2, s32 a3);
+s64 fclCmbMiscMatchMask(fclCmbMiscCombineCond *a0, s16 a1, u16 *a2, s32 a3);
 s64 fclCmbMiscGetHighSpreadValue(s64 a1);
-s64 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef_tag *a0);
-s64 fclCmbMiscCollectIds(fclCmbMiscIdSource_tag *a0, u16 *a1);
+s64 fclCmbMiscGetHighSpreadId(fclCmbMiscSpreadRef *a0);
+s64 fclCmbMiscCollectIds(fclCmbMiscIdSource *a0, u16 *a1);
 s64 fclCmbMiscRollOutcome(void);
-s64 fclCmbMiscAddCombineGrowth(fclCmbMiscGrowthAdd_tag *a0, u8 *a1);
+s64 fclCmbMiscAddCombineGrowth(fclCmbMiscGrowthAdd *a0, u8 *a1);
 s64 fclCmbMiscIncCount(void);
 void fclCmbMiscEmptyCallback(void);
 void fclCmbMiscEmptyHook(void);
@@ -311,7 +326,7 @@ s64 fclCmbMiscGetSuggestNum(void);
 s64 fclCmbMiscGetSuggestId(s64 a1);
 s64 fclCmbMiscGetPersonaIdCount(void);
 s64 fclCmbMiscGetPersonaId(s64 a1);
-datPersonaWork_tag *fclCmbMiscFindReadyPersona(void);
+datPersonaWork *fclCmbMiscFindReadyPersona(void);
 void fclCmbMiscSetCounter(s64 value);
 s64 fclCmbMiscGetCombineGlobal(void);
 s64 fclCmbMiscGetPersonaCreateValue(s64 a1);
@@ -330,11 +345,11 @@ s64 fclCmbMiscGetEntryItemId(s64 a1);
 s64 fclCmbMiscGetEntryAltItemId(s64 a1);
 s64 fclCmbMiscGetEntryWeight(s64 a1);
 s64 fclCmbMiscGetLevelSkills(s32 a1, u32 *a1_);
-s64 fclCmbMiscGetSparePersonaId(datPersonaWork_tag *a0);
-s64 fclCmbMiscEquipNextPersona(datPersonaWork_tag *a0);
+s64 fclCmbMiscGetSparePersonaId(datPersonaWork *a0);
+s64 fclCmbMiscEquipNextPersona(datPersonaWork *a0);
 s64 fclCmbMisc_GetPersonaBook(s64 a1, s64 a1_);
-s64 fclCmbMisc_WritePersonaBook(datPersonaWork_tag *a0);
-s64 fclCmbMisc_ComparePersonaBook(datPersonaWork_tag *a0);
+s64 fclCmbMisc_WritePersonaBook(datPersonaWork *a0);
+s64 fclCmbMisc_ComparePersonaBook(datPersonaWork *a0);
 s64 fclCmbMiscCopyState(s64 a1);
 void fclCmbMiscSetStockFlag(s64 a0, char a1);
 #ifdef __cplusplus

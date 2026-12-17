@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace pead { 
-struct Mutex
+class Mutex
 {
+public:
     // layout unknown: no IDB struct
     Mutex();
     ~Mutex();

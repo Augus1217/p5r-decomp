@@ -3,45 +3,47 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtEnvParamOutputData_tag
+/// Size 0x28.
+typedef struct evtEnvParamOutputData_tag
 {
-    s32 focalMode;
-    s32 nearMode;
-    s32 farMode;
-    s32 gaussType;
-    f32 focalPlane;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 farLimit;
-    f32 blurScale;
-    s32 flags;
-};
-SIZE_ASSERT(evtEnvParamOutputData_tag, 40);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, focalMode, 0);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, nearMode, 4);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, farMode, 8);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, gaussType, 12);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, focalPlane, 16);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, nearPlane, 20);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, farPlane, 24);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, farLimit, 28);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, blurScale, 32);
-OFFSET_ASSERT(evtEnvParamOutputData_tag, flags, 36);
+    s32 focalMode; ///< 0x0
+    s32 nearMode; ///< 0x4
+    s32 farMode; ///< 0x8
+    s32 gaussType; ///< 0xC
+    f32 focalPlane; ///< 0x10
+    f32 nearPlane; ///< 0x14
+    f32 farPlane; ///< 0x18
+    f32 farLimit; ///< 0x1C
+    f32 blurScale; ///< 0x20
+    s32 flags; ///< 0x24
+} evtEnvParamOutputData;
+SIZE_ASSERT(evtEnvParamOutputData, 40);
+OFFSET_ASSERT(evtEnvParamOutputData, focalMode, 0);
+OFFSET_ASSERT(evtEnvParamOutputData, nearMode, 4);
+OFFSET_ASSERT(evtEnvParamOutputData, farMode, 8);
+OFFSET_ASSERT(evtEnvParamOutputData, gaussType, 12);
+OFFSET_ASSERT(evtEnvParamOutputData, focalPlane, 16);
+OFFSET_ASSERT(evtEnvParamOutputData, nearPlane, 20);
+OFFSET_ASSERT(evtEnvParamOutputData, farPlane, 24);
+OFFSET_ASSERT(evtEnvParamOutputData, farLimit, 28);
+OFFSET_ASSERT(evtEnvParamOutputData, blurScale, 32);
+OFFSET_ASSERT(evtEnvParamOutputData, flags, 36);
 
-struct evtEnvParamOutput_tag
+/// Size 0x40.
+typedef struct evtEnvParamOutput_tag
 {
-    u8 unk0[56];
-    evtEnvParamOutputData_tag *pData;
-};
-SIZE_ASSERT(evtEnvParamOutput_tag, 64);
-OFFSET_ASSERT(evtEnvParamOutput_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvParamOutput_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtEnvParamOutputData *pData; ///< 0x38
+} evtEnvParamOutput_t;
+SIZE_ASSERT(evtEnvParamOutput_t, 64);
+OFFSET_ASSERT(evtEnvParamOutput_t, unk0, 0);
+OFFSET_ASSERT(evtEnvParamOutput_t, pData, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void evtFileParamInput_CAMERA_SET_DIRECT_DOF(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_Version);
-void evtEnvParamOutput(void *a0, evtEnvParamOutput_tag *a1, u8 a2);
+void evtEnvParamOutput(void *a0, evtEnvParamOutput_t *a1, u8 a2);
 #ifdef __cplusplus
 }
 #endif

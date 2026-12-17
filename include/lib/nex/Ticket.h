@@ -4,67 +4,82 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Ticket
+/// Size 0xB8.
+class Ticket
 {
-    s32 m_unk0;
-    u8 m_unk4[4];
-    u8 m_unk8;
-    u8 m_unk9[63];
-    s64 m_unk48;
-    u8 m_unk50[56];
-    s32 m_unk88;
-    s32 m_unk8c;
-    u8 m_unk90[8];
-    u8 m_unk98;
-    u8 m_unk99;
-    u8 m_unk9a;
-    u8 m_unk9b;
-    u8 m_unk9c;
-    u8 m_unk9d;
-    u8 m_unk9e;
-    u8 m_unk9f;
-    u8 m_unka0;
-    u8 m_unka1;
-    u8 m_unka2;
-    u8 m_unka3;
-    u8 m_unka4;
-    u8 m_unka5;
-    u8 m_unka6;
-    u8 m_unka7;
-    s64 m_unka8;
-    s64 m_unkb0;
+public:
+    s32 m_pVtable; ///< 0x0
+    u8 m_unk4[4]; ///< 0x4
+    u8 m_isValid; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_listNode; ///< 0x10
+    s64 m_pValid; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    s8 m_isOwned; ///< 0x28
+    u8 m_unk29[31]; ///< 0x29
+    s64 m_principalId; ///< 0x48
+    s64 m_sessionKey; ///< 0x50
+    u8 m_unk58[48]; ///< 0x58
+    s32 m_sequenceId; ///< 0x88
+    s32 m_sessionId; ///< 0x8C
+    s64 m_text; ///< 0x90
+    u8 m_localBuffer; ///< 0x98
+    u8 m_localBufferSecond; ///< 0x99
+    u8 m_localBufferThird; ///< 0x9A
+    u8 m_localBufferFourth; ///< 0x9B
+    u8 m_localBufferFifth; ///< 0x9C
+    u8 m_localBufferSixth; ///< 0x9D
+    u8 m_localBufferSeventh; ///< 0x9E
+    u8 m_localBufferEighth; ///< 0x9F
+    u8 m_localBufferNinth; ///< 0xA0
+    u8 m_localBufferTenth; ///< 0xA1
+    u8 m_localBufferEleventh; ///< 0xA2
+    u8 m_localBufferTwelfth; ///< 0xA3
+    u8 m_localBufferThirteenth; ///< 0xA4
+    u8 m_localBufferFourteenth; ///< 0xA5
+    u8 m_localBufferFifteenth; ///< 0xA6
+    u8 m_localBufferLast; ///< 0xA7
+    s64 m_pBuffer; ///< 0xA8
+    s64 m_bufferSize; ///< 0xB0
+
+    Ticket(nn::nex::Buffer const&a0, unsigned long a1);
+    Ticket(nn::nex::Buffer *a0, long a3, long a4, long a5, nn::nex::DateTime *a6, int a7, int a8, long a9);
     ~Ticket();
-    Ticket(nn_nex_Buffer const&a0, unsigned long a1);
-    Ticket(nn_nex_Buffer*a0, long a3, long a4, long a5, nn_nex_DateTime*a6, int a7, int a8, long a9);
-    s64 Decrypt(nn_nex_KerberosEncryption*a0, nn_nex_Key const&a1);
+    s64 Decrypt(nn::nex::KerberosEncryption *a0, nn::nex::Key const&a1);
     s64 IsValid() const;
 };
 } }
-SIZE_ASSERT(nn_nex_Ticket, 184);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk4, 4);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9, 9);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk48, 72);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk50, 80);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk88, 136);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk8c, 140);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk90, 144);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk98, 152);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk99, 153);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9a, 154);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9b, 155);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9c, 156);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9d, 157);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9e, 158);
-OFFSET_ASSERT(nn_nex_Ticket, m_unk9f, 159);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka1, 161);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka2, 162);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka3, 163);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka5, 165);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka6, 166);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka7, 167);
-OFFSET_ASSERT(nn_nex_Ticket, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_Ticket, m_unkb0, 176);
+SIZE_ASSERT(nn::nex::Ticket, 184);
+OFFSET_ASSERT(nn::nex::Ticket, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk4, 4);
+OFFSET_ASSERT(nn::nex::Ticket, m_isValid, 8);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::Ticket, m_listNode, 16);
+OFFSET_ASSERT(nn::nex::Ticket, m_pValid, 24);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::Ticket, m_isOwned, 40);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk29, 41);
+OFFSET_ASSERT(nn::nex::Ticket, m_principalId, 72);
+OFFSET_ASSERT(nn::nex::Ticket, m_sessionKey, 80);
+OFFSET_ASSERT(nn::nex::Ticket, m_unk58, 88);
+OFFSET_ASSERT(nn::nex::Ticket, m_sequenceId, 136);
+OFFSET_ASSERT(nn::nex::Ticket, m_sessionId, 140);
+OFFSET_ASSERT(nn::nex::Ticket, m_text, 144);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBuffer, 152);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferSecond, 153);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferThird, 154);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferFourth, 155);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferFifth, 156);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferSixth, 157);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferSeventh, 158);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferEighth, 159);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferNinth, 160);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferTenth, 161);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferEleventh, 162);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferTwelfth, 163);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferThirteenth, 164);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferFourteenth, 165);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferFifteenth, 166);
+OFFSET_ASSERT(nn::nex::Ticket, m_localBufferLast, 167);
+OFFSET_ASSERT(nn::nex::Ticket, m_pBuffer, 168);
+OFFSET_ASSERT(nn::nex::Ticket, m_bufferSize, 176);

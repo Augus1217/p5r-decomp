@@ -3,54 +3,61 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLPartsCall_tag
+/// Size 0x10.
+typedef struct gfdEPLPartsCall_tag
 {
-    s32 funcIndex;
-    s32 unk4;
-    s64 pData;
-};
-SIZE_ASSERT(gfdEPLPartsCall_tag, 16);
-OFFSET_ASSERT(gfdEPLPartsCall_tag, funcIndex, 0);
-OFFSET_ASSERT(gfdEPLPartsCall_tag, unk4, 4);
-OFFSET_ASSERT(gfdEPLPartsCall_tag, pData, 8);
+    s32 funcIndex; ///< 0x0
+    s32 unk4; ///< 0x4
+    s64 pData; ///< 0x8
+} gfdEPLPartsCall;
+SIZE_ASSERT(gfdEPLPartsCall, 16);
+OFFSET_ASSERT(gfdEPLPartsCall, funcIndex, 0);
+OFFSET_ASSERT(gfdEPLPartsCall, unk4, 4);
+OFFSET_ASSERT(gfdEPLPartsCall, pData, 8);
 
-struct gfdEPLPartsRef_tag
+/// Size 0x10.
+typedef struct gfdEPLPartsRef_tag
 {
-    u8 unk0[8];
-    s64 pData;
-};
-SIZE_ASSERT(gfdEPLPartsRef_tag, 16);
-OFFSET_ASSERT(gfdEPLPartsRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPartsRef_tag, pData, 8);
+    u32 typeId; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 pData; ///< 0x8
+} gfdEPLPartsRef;
+SIZE_ASSERT(gfdEPLPartsRef, 16);
+OFFSET_ASSERT(gfdEPLPartsRef, typeId, 0);
+OFFSET_ASSERT(gfdEPLPartsRef, unk4, 4);
+OFFSET_ASSERT(gfdEPLPartsRef, pData, 8);
 
-struct gfdEPLPartsStreamRead_tag
+/// Size 0x34.
+typedef struct gfdEPLPartsStreamRead_tag
 {
-    u8 unk0[48];
-    f32 value;
-};
-SIZE_ASSERT(gfdEPLPartsStreamRead_tag, 52);
-OFFSET_ASSERT(gfdEPLPartsStreamRead_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPartsStreamRead_tag, value, 48);
+    u8 unk0[48]; ///< 0x0
+    f32 value; ///< 0x30
+} gfdEPLPartsStreamRead_t;
+SIZE_ASSERT(gfdEPLPartsStreamRead_t, 52);
+OFFSET_ASSERT(gfdEPLPartsStreamRead_t, unk0, 0);
+OFFSET_ASSERT(gfdEPLPartsStreamRead_t, value, 48);
 
-struct gfdEPLPartsStreamWrite_tag
+/// Size 0x34.
+typedef struct gfdEPLPartsStreamWrite_tag
 {
-    u8 unk0[48];
-    f32 value;
-};
-SIZE_ASSERT(gfdEPLPartsStreamWrite_tag, 52);
-OFFSET_ASSERT(gfdEPLPartsStreamWrite_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPartsStreamWrite_tag, value, 48);
+    u8 unk0[48]; ///< 0x0
+    f32 value; ///< 0x30
+} gfdEPLPartsStreamWrite_t;
+SIZE_ASSERT(gfdEPLPartsStreamWrite_t, 52);
+OFFSET_ASSERT(gfdEPLPartsStreamWrite_t, unk0, 0);
+OFFSET_ASSERT(gfdEPLPartsStreamWrite_t, value, 48);
 
-struct gfdEPLParts_tag
+/// Size 0x10.
+typedef struct gfdEPLParts_tag
 {
-    s32 category;
-    s32 type;
-    void *handle;
-};
-SIZE_ASSERT(gfdEPLParts_tag, 16);
-OFFSET_ASSERT(gfdEPLParts_tag, category, 0);
-OFFSET_ASSERT(gfdEPLParts_tag, type, 4);
-OFFSET_ASSERT(gfdEPLParts_tag, handle, 8);
+    s32 category; ///< 0x0
+    s32 type; ///< 0x4
+    void *handle; ///< 0x8
+} gfdEPLParts;
+SIZE_ASSERT(gfdEPLParts, 16);
+OFFSET_ASSERT(gfdEPLParts, category, 0);
+OFFSET_ASSERT(gfdEPLParts, type, 4);
+OFFSET_ASSERT(gfdEPLParts, handle, 8);
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,22 +67,23 @@ s64 gfdEPLPartsNopCreate(void);
 void gfdEPLPartsNopUpdate(s64 a0);
 void gfdEPLPartsNopRender(s64 a0);
 void nop_visible(void *p, char visible);
-void gfdEPLPartsRelease(gfdEPLParts_tag *pParts);
-gfdEPLParts_tag *gfdEPLPartsClone(gfdEPLParts_tag *pSrc);
-void gfdEPLPartsUpdate(gfdEPLParts_tag *pParts, f32 deltaTime);
-s64 gfdEPLPartsRender(s64 a0, gfdEPLPartsRef_tag *a1);
-s64 gfdEPLPartsSetTransform(gfdEPLPartsCall_tag *a1);
-s64 gfdEPLPartsSetScale(gfdEPLPartsCall_tag *a0);
-s64 gfdEPLPartsSetColor(gfdEPLPartsCall_tag *a0);
-s64 gfdEPLPartsReset(gfdEPLPartsRef_tag *a1);
-s64 gfdEPLPartsSetDirty(gfdEPLPartsRef_tag *a0);
-void gfdEPLPartsSetVisible(gfdEPLParts_tag *pParts, char visible);
-void *gfdEPLPartsStreamRead(gfdStream_tag *pStream);
-s32 gfdEPLPartsStreamWrite(gfdStream_tag *pStream, gfdEPLParts_tag *pParts);
+void gfdEPLPartsRelease(gfdEPLParts *pParts);
+gfdEPLParts *gfdEPLPartsClone(gfdEPLParts *pSrc);
+void gfdEPLPartsUpdate(gfdEPLParts *pParts, f32 deltaTime);
+s64 gfdEPLPartsRender(s64 a0, gfdEPLPartsRef *a1);
+s64 gfdEPLPartsSetTransform(gfdEPLPartsCall *a1);
+s64 gfdEPLPartsSetScale(gfdEPLPartsCall *a0);
+s64 gfdEPLPartsSetColor(gfdEPLPartsCall *a0);
+s64 gfdEPLPartsReset(gfdEPLPartsRef *a1);
+s64 gfdEPLPartsSetDirty(gfdEPLPartsRef *a0);
+void gfdEPLPartsSetVisible(gfdEPLParts *pParts, char visible);
+void *gfdEPLPartsStreamRead(gfdStream *pStream);
+s32 gfdEPLPartsStreamWrite(gfdStream *pStream, gfdEPLParts *pParts);
+s64 gfdEPLPartsApplyKey(u32 *a0);
 void gfdEPLPartsNopReset(s64 a0);
 s64 gfdEPLPartsNopGetTypeMax(void);
-void gfdEPLPartsStreamReadFloat(gfdStream_tag *a1, gfdEPLPartsStreamRead_tag *a1_);
-s64 gfdEPLPartsStreamWriteFloat(gfdStream_tag *a1, gfdEPLPartsStreamWrite_tag *a1_);
+void gfdEPLPartsStreamReadFloat(gfdStream *a1, gfdEPLPartsStreamRead_t *a1_);
+s64 gfdEPLPartsStreamWriteFloat(gfdStream *a1, gfdEPLPartsStreamWrite_t *a1_);
 #ifdef __cplusplus
 }
 #endif

@@ -3,98 +3,103 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCacheNode_tag
+/// Size 0x40.
+typedef struct evtCacheNode_tag
 {
-    s64 pPrev;
-    s64 pNext;
-    s64 pWork;
-    evtListLink_tag *pLink;
-    s32 state;
-    u8 unk24[12];
-    s64 unk30;
-    s64 unk38;
-};
-SIZE_ASSERT(evtCacheNode_tag, 64);
-OFFSET_ASSERT(evtCacheNode_tag, pPrev, 0);
-OFFSET_ASSERT(evtCacheNode_tag, pNext, 8);
-OFFSET_ASSERT(evtCacheNode_tag, pWork, 16);
-OFFSET_ASSERT(evtCacheNode_tag, pLink, 24);
-OFFSET_ASSERT(evtCacheNode_tag, state, 32);
-OFFSET_ASSERT(evtCacheNode_tag, unk24, 36);
-OFFSET_ASSERT(evtCacheNode_tag, unk30, 48);
-OFFSET_ASSERT(evtCacheNode_tag, unk38, 56);
+    s64 pPrev; ///< 0x0
+    s64 pNext; ///< 0x8
+    s64 pWork; ///< 0x10
+    evtListLink *pLink; ///< 0x18
+    s32 state; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+} evtCacheNode;
+SIZE_ASSERT(evtCacheNode, 64);
+OFFSET_ASSERT(evtCacheNode, pPrev, 0);
+OFFSET_ASSERT(evtCacheNode, pNext, 8);
+OFFSET_ASSERT(evtCacheNode, pWork, 16);
+OFFSET_ASSERT(evtCacheNode, pLink, 24);
+OFFSET_ASSERT(evtCacheNode, state, 32);
+OFFSET_ASSERT(evtCacheNode, unk24, 36);
+OFFSET_ASSERT(evtCacheNode, unk30, 48);
+OFFSET_ASSERT(evtCacheNode, unk38, 56);
 
-struct evtEntryTable_tag
+/// Size 0x10.
+typedef struct evtEntryTable_tag
 {
-    s64 pEntries;
-    s32 entryNum;
-    u8 unkc[4];
-};
-SIZE_ASSERT(evtEntryTable_tag, 16);
-OFFSET_ASSERT(evtEntryTable_tag, pEntries, 0);
-OFFSET_ASSERT(evtEntryTable_tag, entryNum, 8);
-OFFSET_ASSERT(evtEntryTable_tag, unkc, 12);
+    s64 pEntries; ///< 0x0
+    s32 entryNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} evtEntryTable;
+SIZE_ASSERT(evtEntryTable, 16);
+OFFSET_ASSERT(evtEntryTable, pEntries, 0);
+OFFSET_ASSERT(evtEntryTable, entryNum, 8);
+OFFSET_ASSERT(evtEntryTable, unkc, 12);
 
-struct evtFileCacheManager_tag
+/// Size 0x88.
+typedef struct evtFileCacheManager_tag
 {
-    u8 unk0[8];
-    s32 slotCount;
-    u8 unkc[100];
-    s64 usedSize;
-    s64 sizeLimit;
-    s64 pSource;
-};
-SIZE_ASSERT(evtFileCacheManager_tag, 136);
-OFFSET_ASSERT(evtFileCacheManager_tag, unk0, 0);
-OFFSET_ASSERT(evtFileCacheManager_tag, slotCount, 8);
-OFFSET_ASSERT(evtFileCacheManager_tag, unkc, 12);
-OFFSET_ASSERT(evtFileCacheManager_tag, usedSize, 112);
-OFFSET_ASSERT(evtFileCacheManager_tag, sizeLimit, 120);
-OFFSET_ASSERT(evtFileCacheManager_tag, pSource, 128);
+    void *pBuffer; ///< 0x0
+    s32 slotCount; ///< 0x8
+    u8 unkc[100]; ///< 0xC
+    s64 usedSize; ///< 0x70
+    s64 sizeLimit; ///< 0x78
+    s64 pSource; ///< 0x80
+} evtFileCacheManager;
+SIZE_ASSERT(evtFileCacheManager, 136);
+OFFSET_ASSERT(evtFileCacheManager, pBuffer, 0);
+OFFSET_ASSERT(evtFileCacheManager, slotCount, 8);
+OFFSET_ASSERT(evtFileCacheManager, unkc, 12);
+OFFSET_ASSERT(evtFileCacheManager, usedSize, 112);
+OFFSET_ASSERT(evtFileCacheManager, sizeLimit, 120);
+OFFSET_ASSERT(evtFileCacheManager, pSource, 128);
 
-struct evtFileCache_tag
+/// Size 0x88.
+typedef struct evtFileCache_tag
 {
-    u8 unk0[48];
-    s64 pEntryHead;
-    u8 unk38[24];
-    s64 pSlot;
-    u8 unk58[24];
-    s64 usedSize;
-    s64 sizeLimit;
-    s64 pHeap;
-};
-SIZE_ASSERT(evtFileCache_tag, 136);
-OFFSET_ASSERT(evtFileCache_tag, unk0, 0);
-OFFSET_ASSERT(evtFileCache_tag, pEntryHead, 48);
-OFFSET_ASSERT(evtFileCache_tag, unk38, 56);
-OFFSET_ASSERT(evtFileCache_tag, pSlot, 80);
-OFFSET_ASSERT(evtFileCache_tag, unk58, 88);
-OFFSET_ASSERT(evtFileCache_tag, usedSize, 112);
-OFFSET_ASSERT(evtFileCache_tag, sizeLimit, 120);
-OFFSET_ASSERT(evtFileCache_tag, pHeap, 128);
+    u8 unk0[48]; ///< 0x0
+    s64 pEntryHead; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 pSlot; ///< 0x50
+    u8 unk58[24]; ///< 0x58
+    s64 usedSize; ///< 0x70
+    s64 sizeLimit; ///< 0x78
+    s64 pHeap; ///< 0x80
+} evtFileCache;
+SIZE_ASSERT(evtFileCache, 136);
+OFFSET_ASSERT(evtFileCache, unk0, 0);
+OFFSET_ASSERT(evtFileCache, pEntryHead, 48);
+OFFSET_ASSERT(evtFileCache, unk38, 56);
+OFFSET_ASSERT(evtFileCache, pSlot, 80);
+OFFSET_ASSERT(evtFileCache, unk58, 88);
+OFFSET_ASSERT(evtFileCache, usedSize, 112);
+OFFSET_ASSERT(evtFileCache, sizeLimit, 120);
+OFFSET_ASSERT(evtFileCache, pHeap, 128);
 
-struct evtListLink_tag
+/// Size 0x20.
+typedef struct evtListLink_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-    u8 unk10[8];
-    s32 refCount;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(evtListLink_tag, 32);
-OFFSET_ASSERT(evtListLink_tag, unk0, 0);
-OFFSET_ASSERT(evtListLink_tag, unk8, 8);
-OFFSET_ASSERT(evtListLink_tag, unk10, 16);
-OFFSET_ASSERT(evtListLink_tag, refCount, 24);
+    s64 pWork; ///< 0x0
+    s64 unk8; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s32 refCount; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+} evtListLink;
+SIZE_ASSERT(evtListLink, 32);
+OFFSET_ASSERT(evtListLink, pWork, 0);
+OFFSET_ASSERT(evtListLink, unk8, 8);
+OFFSET_ASSERT(evtListLink, unk10, 16);
+OFFSET_ASSERT(evtListLink, refCount, 24);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-evtFileCacheManager_tag *evtFileCacheCreate(s64 count, s64 limit);
-s64 evtFileCacheAlloc(evtFileCache_tag *a0, void *a1, s64 a3, s64 a4, s64 a5);
-void evtCacheNodeMarkActive(s64 a0, evtCacheNode_tag *a1);
-void evtCacheNodeMarkCached(s64 a0, evtCacheNode_tag *a1);
-s64 evtFileCacheFind(evtEntryTable_tag *a0, void *a1);
+evtFileCacheManager *evtFileCacheCreate(s64 count, s64 limit);
+s64 evtFileCacheAlloc(evtFileCache *a0, void *a1, s64 a3, s64 a4, s64 a5);
+void evtCacheNodeMarkActive(s64 a0, evtCacheNode *a1);
+void evtCacheNodeMarkCached(s64 a0, evtCacheNode *a1);
+s64 evtFileCacheFind(evtEntryTable *a0, void *a1);
 void evtEnableFileCache(void);
 #ifdef __cplusplus
 }

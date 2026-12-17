@@ -3,105 +3,113 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcBgObjAnim_tag
+/// Size 0x16F0.
+typedef struct appResrcBgObjAnim_tag
 {
-    u8 unk0[5864];
-    s64 unk16e8;
-};
-SIZE_ASSERT(appResrcBgObjAnim_tag, 5872);
-OFFSET_ASSERT(appResrcBgObjAnim_tag, unk0, 0);
-OFFSET_ASSERT(appResrcBgObjAnim_tag, unk16e8, 5864);
+    u8 unk0[5864]; ///< 0x0
+    s64 unk16e8; ///< 0x16E8
+} appResrcBgObjAnim;
+SIZE_ASSERT(appResrcBgObjAnim, 5872);
+OFFSET_ASSERT(appResrcBgObjAnim, unk0, 0);
+OFFSET_ASSERT(appResrcBgObjAnim, unk16e8, 5864);
 
-struct appResrcBgObj_tag
+/// Size 0x16F0.
+typedef struct appResrcBgObj_tag
 {
-    u8 unk0[5864];
-    s64 unk16e8;
-};
-SIZE_ASSERT(appResrcBgObj_tag, 5872);
-OFFSET_ASSERT(appResrcBgObj_tag, unk0, 0);
-OFFSET_ASSERT(appResrcBgObj_tag, unk16e8, 5864);
+    u8 unk0[5864]; ///< 0x0
+    s64 unk16e8; ///< 0x16E8
+} appResrcBgObj;
+SIZE_ASSERT(appResrcBgObj, 5872);
+OFFSET_ASSERT(appResrcBgObj, unk0, 0);
+OFFSET_ASSERT(appResrcBgObj, unk16e8, 5864);
 
-struct appResrcRangeGet_tag
+/// Size 0x50.
+typedef struct appResrcRangeGet_tag
 {
-    u8 unk0[72];
-    s64 pData;
-};
-SIZE_ASSERT(appResrcRangeGet_tag, 80);
-OFFSET_ASSERT(appResrcRangeGet_tag, unk0, 0);
-OFFSET_ASSERT(appResrcRangeGet_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pData; ///< 0x48
+} appResrcRangeGet;
+SIZE_ASSERT(appResrcRangeGet, 80);
+OFFSET_ASSERT(appResrcRangeGet, unk0, 0);
+OFFSET_ASSERT(appResrcRangeGet, pData, 72);
 
-struct appResrcRangeSet_tag
+/// Size 0x50.
+typedef struct appResrcRangeSet_tag
 {
-    u8 unk0[72];
-    s64 pData;
-};
-SIZE_ASSERT(appResrcRangeSet_tag, 80);
-OFFSET_ASSERT(appResrcRangeSet_tag, unk0, 0);
-OFFSET_ASSERT(appResrcRangeSet_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pData; ///< 0x48
+} appResrcRangeSet;
+SIZE_ASSERT(appResrcRangeSet, 80);
+OFFSET_ASSERT(appResrcRangeSet, unk0, 0);
+OFFSET_ASSERT(appResrcRangeSet, pData, 72);
 
-struct appResrcStateOver3Arg_tag
+/// Size 0x50.
+typedef struct appResrcStateOver3Arg_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(appResrcStateOver3Arg_tag, 80);
-OFFSET_ASSERT(appResrcStateOver3Arg_tag, unk0, 0);
-OFFSET_ASSERT(appResrcStateOver3Arg_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} appResrcStateOver3Arg;
+SIZE_ASSERT(appResrcStateOver3Arg, 80);
+OFFSET_ASSERT(appResrcStateOver3Arg, unk0, 0);
+OFFSET_ASSERT(appResrcStateOver3Arg, pState, 72);
 
-struct appResrcStateOver7Arg_tag
+/// Size 0x50.
+typedef struct appResrcStateOver7Arg_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(appResrcStateOver7Arg_tag, 80);
-OFFSET_ASSERT(appResrcStateOver7Arg_tag, unk0, 0);
-OFFSET_ASSERT(appResrcStateOver7Arg_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} appResrcStateOver7Arg;
+SIZE_ASSERT(appResrcStateOver7Arg, 80);
+OFFSET_ASSERT(appResrcStateOver7Arg, unk0, 0);
+OFFSET_ASSERT(appResrcStateOver7Arg, pState, 72);
 
-struct fldSndSet_tag
+/// Size 0x50.
+typedef struct fldSndSet_tag
 {
-    u8 unk0[72];
-    s64 pPauseGroup;
-};
-SIZE_ASSERT(fldSndSet_tag, 80);
-OFFSET_ASSERT(fldSndSet_tag, unk0, 0);
-OFFSET_ASSERT(fldSndSet_tag, pPauseGroup, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pPauseGroup; ///< 0x48
+} fldSndSet;
+SIZE_ASSERT(fldSndSet, 80);
+OFFSET_ASSERT(fldSndSet, unk0, 0);
+OFFSET_ASSERT(fldSndSet, pPauseGroup, 72);
 
-struct fldSndWork_tag
+/// Size 0x16F0.
+typedef struct fldSndWork_tag
 {
-    s64 kind;
-    u8 unk8[5856];
-    fldSndSet_tag *pSet;
-};
-SIZE_ASSERT(fldSndWork_tag, 5872);
-OFFSET_ASSERT(fldSndWork_tag, kind, 0);
-OFFSET_ASSERT(fldSndWork_tag, unk8, 8);
-OFFSET_ASSERT(fldSndWork_tag, pSet, 5864);
+    s64 kind; ///< 0x0
+    u8 unk8[5856]; ///< 0x8
+    fldSndSet *pSet; ///< 0x16E8
+} fldSndWork;
+SIZE_ASSERT(fldSndWork, 5872);
+OFFSET_ASSERT(fldSndWork, kind, 0);
+OFFSET_ASSERT(fldSndWork, unk8, 8);
+OFFSET_ASSERT(fldSndWork, pSet, 5864);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void appResrcSetRange(appResrcRangeSet_tag *a0, u32 a1, u32 a2);
-s64 appResrcGetRange(appResrcRangeGet_tag *a0, u32 *a1, u32 *a2);
-bool appResrcCheckStateOver3(appResrcStateOver3Arg_tag *a0);
-bool appResrcCheckStateOver7(appResrcStateOver7Arg_tag *a0);
-s64 appResrcSoundSetPause(gfdTask_tag *a0, char a1);
-appResrcBgObj_tag *appResrcTaskGetBgObj(gfdTask_tag *a0);
-s64 appResrcTaskGetBgObjIndex(gfdTask_tag *a0);
-appResrcBgObjAnim_tag *appResrcTaskGetBgObjAnim(gfdTask_tag *a0);
-u64 *appResrcFieldStopSound(appResrcUnit_tag *a0);
-void fldSoundFadeOutAll(appResrcUnit_tag *a0, s32 a1);
-void fldSndEnvPlayerResume(appResrcUnit_tag *a0, s32 a1);
-s64 fldSndGroupSetPause(fldSndWork_tag *a0, char a1);
-s64 fldSndGroupSetMute(appResrcUnit_tag *a0, char a1);
-s64 fldBgEnvAisacFadeOut(appResrcUnit_tag *a0, f32 a1, s64 a2, s32 a3);
-s64 fldBgEnvAisacFadeIn(appResrcUnit_tag *a0, f32 a1, s64 a2, s32 a3);
-u8 *fldBgEnvAisacFadeSync(appResrcUnit_tag *a0);
-void fldSoundEnvPlayCueId(appResrcUnit_tag *a0, u32 a1);
-void fldNpcSeFadeOutCueAll(appResrcUnit_tag *a0, s32 a1, s32 a2);
-s64 fldNpcSeStopCueAll(appResrcUnit_tag *a0, s32 a1);
-s64 fldResrcTableRecordSetFlag(appResrcUnit_tag *a0, s32 a1, u32 a2, char a3);
-u64 *appResrcFieldSetSoundDisable(appResrcUnit_tag *a0, char a1);
-u64 *appResrcFieldCheckSeCueId(appResrcUnit_tag *a0);
+void appResrcSetRange(appResrcRangeSet *a0, u32 a1, u32 a2);
+s64 appResrcGetRange(appResrcRangeGet *a0, u32 *a1, u32 *a2);
+bool appResrcCheckStateOver3(appResrcStateOver3Arg *a0);
+bool appResrcCheckStateOver7(appResrcStateOver7Arg *a0);
+s64 appResrcSoundSetPause(gfdTask *a0, char a1);
+appResrcBgObj *appResrcTaskGetBgObj(gfdTask *a0);
+s64 appResrcTaskGetBgObjIndex(gfdTask *a0);
+appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *a0);
+u64 *appResrcFieldStopSound(appResrcUnit *a0);
+void fldSoundFadeOutAll(appResrcUnit *a0, s32 a1);
+void fldSndEnvPlayerResume(appResrcUnit *a0, s32 a1);
+s64 fldSndGroupSetPause(fldSndWork *a0, char a1);
+s64 fldSndGroupSetMute(appResrcUnit *a0, char a1);
+s64 fldBgEnvAisacFadeOut(appResrcUnit *a0, f32 a1, s64 a2, s32 a3);
+s64 fldBgEnvAisacFadeIn(appResrcUnit *a0, f32 a1, s64 a2, s32 a3);
+u8 *fldBgEnvAisacFadeSync(appResrcUnit *a0);
+void fldSoundEnvPlayCueId(appResrcUnit *a0, u32 a1);
+void fldNpcSeFadeOutCueAll(appResrcUnit *a0, s32 a1, s32 a2);
+s64 fldNpcSeStopCueAll(appResrcUnit *a0, s32 a1);
+s64 fldResrcTableRecordSetFlag(appResrcUnit *a0, s32 a1, u32 a2, char a3);
+u64 *appResrcFieldSetSoundDisable(appResrcUnit *a0, char a1);
+u64 *appResrcFieldCheckSeCueId(appResrcUnit *a0);
 #ifdef __cplusplus
 }
 #endif

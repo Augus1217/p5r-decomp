@@ -24,7 +24,7 @@ INCLUDE_ASM(criAtomExPlayer_GetParam); // _QWORD *criAtomExPlayer_GetParam(__int
 INCLUDE_ASM(criAtomExPlayer_GetSound); // _QWORD *criAtomExPlayer_GetSound(__int64)
 INCLUDE_ASM(criAtomExPlayer_GetCue); // _QWORD *criAtomExPlayer_GetCue(__int64)
 INCLUDE_ASM(criAtomExPlayer_GetTrack); // _QWORD *criAtomExPlayer_GetTrack(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetResult); // _QWORD *criAtomExPlayer_GetResult(__int64, int, unsigned int)
+INCLUDE_ASM(criAtomExPlayer_GetResult); // _QWORD *criAtomExPlayer_GetResult(__int64, __int64, __int64)
 INCLUDE_ASM(criAtomExPlayer_GetBus); // _QWORD *criAtomExPlayer_GetBus(__int64)
 INCLUDE_ASM(criAtomExPlayer_GetDefaultResult); // _QWORD *criAtomExPlayer_GetDefaultResult(__int64, int)
 INCLUDE_ASM(criAtomExPlayer_GetSend); // _QWORD *criAtomExPlayer_GetSend(__int64)

@@ -11,5 +11,5 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL3RunEPNS0_18CutsceneCmdPackageEf); // 
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL8AfterRunEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_EPL::AfterRun(btl::event::CutsceneCmd_EPL *this, void *a_pPackage)
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL5ResetEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_EPL::Reset(btl::event::CutsceneCmd_EPL *this, btl::event::CutsceneCmdPackage *a_pPackage)
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL9RemoveEPLEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_EPL::RemoveEPL(btl::event::CutsceneCmd_EPL *this, btl::event::CutsceneCmdPackage *a_pPackage)
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL6AddEPLEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_EPL::AddEPL(btl::Package **, btlCutsceneEplHandle_tag *)
+INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL6AddEPLEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_EPL::AddEPL(btl::Package **, btlCutsceneEplHandle *)
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_EPL11EntryEffectEv); // void btl::event::CutsceneCmd_EPL::EntryEffect(btl::event::CutsceneCmd_EPL *this)

@@ -4,7 +4,7 @@
 INCLUDE_ASM(criMvPly_AttachSofdecDecoder); // __int64 criMvPly_AttachSofdecDecoder()
 INCLUDE_ASM(criMvPly_SetPlaybackParams); // __int64 criMvPly_SetPlaybackParams(unsigned __int64, __int64, __int64)
 INCLUDE_ASM(criMvPly_AttachDefaultCodec); // __int64 criMvPly_AttachDefaultCodec()
-INCLUDE_ASM(j_criMana_SetDecodeState); // __int64 j_cri_1276B60(__int64, __int64, __int64)
+INCLUDE_ASM(j_criMana_SetDecodeState); // __int64 j_criMana_SetDecodeState(__int64, __int64, __int64)
 INCLUDE_ASM(criMvPly_InitializeFrameARGB8888); // __int64 criMvPly_InitializeFrameARGB8888()
 INCLUDE_ASM(criMvPly_CopyFrameARGB8888Buffer); // __int64 criMvPly_CopyFrameARGB8888Buffer(__int64, __int64, unsigned int, __int64, __int64 *, _DWORD *, __int64 *)
 INCLUDE_ASM(CFT_Nv12ToArgb8888Init); // __int64 CFT_Nv12ToArgb8888Init()

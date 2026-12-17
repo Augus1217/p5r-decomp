@@ -3,82 +3,87 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdColorBytes_tag
+/// Size 0x8.
+typedef struct gfdColorBytes_tag
 {
-    u8 colorR;
-    u8 colorG;
-    u8 colorB;
-    u8 colorA;
-    u8 unk4[4];
-};
-SIZE_ASSERT(gfdColorBytes_tag, 8);
-OFFSET_ASSERT(gfdColorBytes_tag, colorR, 0);
-OFFSET_ASSERT(gfdColorBytes_tag, colorG, 1);
-OFFSET_ASSERT(gfdColorBytes_tag, colorB, 2);
-OFFSET_ASSERT(gfdColorBytes_tag, colorA, 3);
-OFFSET_ASSERT(gfdColorBytes_tag, unk4, 4);
+    u8 colorR; ///< 0x0
+    u8 colorG; ///< 0x1
+    u8 colorB; ///< 0x2
+    u8 colorA; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+} gfdColorBytes;
+SIZE_ASSERT(gfdColorBytes, 8);
+OFFSET_ASSERT(gfdColorBytes, colorR, 0);
+OFFSET_ASSERT(gfdColorBytes, colorG, 1);
+OFFSET_ASSERT(gfdColorBytes, colorB, 2);
+OFFSET_ASSERT(gfdColorBytes, colorA, 3);
+OFFSET_ASSERT(gfdColorBytes, unk4, 4);
 
-struct gfdHSL_tag
+/// Size 0x6.
+typedef struct gfdHSL_tag
 {
-    s16 h;
-    s16 s;
-    s16 l;
-};
-SIZE_ASSERT(gfdHSL_tag, 6);
-OFFSET_ASSERT(gfdHSL_tag, h, 0);
-OFFSET_ASSERT(gfdHSL_tag, s, 2);
-OFFSET_ASSERT(gfdHSL_tag, l, 4);
+    s16 h; ///< 0x0
+    s16 s; ///< 0x2
+    s16 l; ///< 0x4
+} gfdHSL;
+SIZE_ASSERT(gfdHSL, 6);
+OFFSET_ASSERT(gfdHSL, h, 0);
+OFFSET_ASSERT(gfdHSL, s, 2);
+OFFSET_ASSERT(gfdHSL, l, 4);
 
-struct gfdMiscCopyDst_tag
+/// Size 0x8.
+typedef struct gfdMiscCopyDst_tag
 {
-    u8 unk0[1];
-    u8 colorG;
-    u8 colorB;
-    u8 unk3[5];
-};
-SIZE_ASSERT(gfdMiscCopyDst_tag, 8);
-OFFSET_ASSERT(gfdMiscCopyDst_tag, unk0, 0);
-OFFSET_ASSERT(gfdMiscCopyDst_tag, colorG, 1);
-OFFSET_ASSERT(gfdMiscCopyDst_tag, colorB, 2);
-OFFSET_ASSERT(gfdMiscCopyDst_tag, unk3, 3);
+    s8 colorR; ///< 0x0
+    u8 colorG; ///< 0x1
+    u8 colorB; ///< 0x2
+    u8 unk3[5]; ///< 0x3
+} gfdMiscCopyDst;
+SIZE_ASSERT(gfdMiscCopyDst, 8);
+OFFSET_ASSERT(gfdMiscCopyDst, colorR, 0);
+OFFSET_ASSERT(gfdMiscCopyDst, colorG, 1);
+OFFSET_ASSERT(gfdMiscCopyDst, colorB, 2);
+OFFSET_ASSERT(gfdMiscCopyDst, unk3, 3);
 
-struct gfdMiscCopySrc_tag
+/// Size 0xC.
+typedef struct gfdMiscCopySrc_tag
 {
-    f32 colorR;
-    f32 colorG;
-    f32 colorB;
-};
-SIZE_ASSERT(gfdMiscCopySrc_tag, 12);
-OFFSET_ASSERT(gfdMiscCopySrc_tag, colorR, 0);
-OFFSET_ASSERT(gfdMiscCopySrc_tag, colorG, 4);
-OFFSET_ASSERT(gfdMiscCopySrc_tag, colorB, 8);
+    f32 colorR; ///< 0x0
+    f32 colorG; ///< 0x4
+    f32 colorB; ///< 0x8
+} gfdMiscCopySrc;
+SIZE_ASSERT(gfdMiscCopySrc, 12);
+OFFSET_ASSERT(gfdMiscCopySrc, colorR, 0);
+OFFSET_ASSERT(gfdMiscCopySrc, colorG, 4);
+OFFSET_ASSERT(gfdMiscCopySrc, colorB, 8);
 
-struct gfdRgbColor_tag
+/// Size 0x3.
+typedef struct gfdRgbColor_tag
 {
-    u8 r;
-    u8 g;
-    u8 b;
-};
-SIZE_ASSERT(gfdRgbColor_tag, 3);
-OFFSET_ASSERT(gfdRgbColor_tag, r, 0);
-OFFSET_ASSERT(gfdRgbColor_tag, g, 1);
-OFFSET_ASSERT(gfdRgbColor_tag, b, 2);
+    u8 r; ///< 0x0
+    u8 g; ///< 0x1
+    u8 b; ///< 0x2
+} gfdRgbColor;
+SIZE_ASSERT(gfdRgbColor, 3);
+OFFSET_ASSERT(gfdRgbColor, r, 0);
+OFFSET_ASSERT(gfdRgbColor, g, 1);
+OFFSET_ASSERT(gfdRgbColor, b, 2);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdHSLToRGB(gfdHSL_tag *pHSL, gfdRGB_tag *pRGB);
-void gfdHSLToRGBA(gfdHSL_tag *pHSL, gfdRGBA_tag *pRGBA);
-void gfdRGBToHSL(gfdRgbColor_tag *a0, gfdHSL_tag *pHSL);
-void gfdRGBAToHSL(gfdRGBA_tag *pRGBA, gfdHSL_tag *pHSL);
-void gfdMiscRgbFloatToRgb(gfdMiscCopySrc_tag *src, gfdMiscCopyDst_tag *dst);
-void gfdRGBAFloatToRGBA(gfdRGBAFloat_tag *pRGBAFloat, gfdRGBA_tag *pRGBA);
-void gfdRGBToRGBFloat(gfdMiscCopyDst_tag *rgb, gfdMiscCopySrc_tag *rgbFloat);
-s64 gfdRGBAToRGBAFloat(gfdColorBytes_tag *a0, gfdRGBAFloat_tag *a1);
-void gfdUInt32ToRGBA(u32 rgba, gfdRGBA_tag *pRGBA);
-u32 gfdRGBAToUInt32(gfdRGBA_tag *pRGBA);
-void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat_tag *pRGBAFloat);
-u32 gfdRGBAFloatToUInt32(gfdRGBAFloat_tag *pRGBAFloat);
+void gfdHSLToRGB(gfdHSL *pHSL, gfdRGB *pRGB);
+void gfdHSLToRGBA(gfdHSL *pHSL, gfdRGBA *pRGBA);
+void gfdRGBToHSL(gfdRgbColor *a0, gfdHSL *pHSL);
+void gfdRGBAToHSL(gfdRGBA *pRGBA, gfdHSL *pHSL);
+void gfdMiscRgbFloatToRgb(gfdMiscCopySrc *src, gfdMiscCopyDst *dst);
+void gfdRGBAFloatToRGBA(gfdRGBAFloat *pRGBAFloat, gfdRGBA *pRGBA);
+void gfdRGBToRGBFloat(gfdMiscCopyDst *rgb, gfdMiscCopySrc *rgbFloat);
+s64 gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1);
+void gfdUInt32ToRGBA(u32 rgba, gfdRGBA *pRGBA);
+u32 gfdRGBAToUInt32(gfdRGBA *pRGBA);
+void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat *pRGBAFloat);
+u32 gfdRGBAFloatToUInt32(gfdRGBAFloat *pRGBAFloat);
 #ifdef __cplusplus
 }
 #endif

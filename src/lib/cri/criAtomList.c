@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(criAtomSoundPlayer_InitializeTable); // void criAtomSoundPlayer_InitializeTable()
 INCLUDE_ASM(criAtomSoundPlayer_Finalize); // void criAtomSoundPlayer_Finalize()
-INCLUDE_ASM(j_criAtomSoundVoice_ReleaseByHandle); // __int64 j_criAtomSoundVoice_129A758(unsigned __int64, unsigned int)
+INCLUDE_ASM(j_criAtomSoundVoice_ReleaseByHandle); // __int64 j_criAtomSoundVoice_ReleaseByHandle(unsigned __int64, unsigned int)
 INCLUDE_ASM(criAtomExPlayer_Initialize); // __int64 criAtomExPlayer_Initialize(__int64 *parent, CriAtomExPlayerTag *player)
 INCLUDE_ASM(criAtomList_Clear); // _QWORD *criAtomList_Clear(void *)
 INCLUDE_ASM(criAtomPlayerPool_Insert); // void criAtomPlayerPool_Insert(_QWORD *)

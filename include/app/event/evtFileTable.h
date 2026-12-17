@@ -3,94 +3,101 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtFileInitRangeParam_tag
+/// Size 0x40.
+typedef struct evtFileInitRangeParam_tag
 {
-    u8 unk0[56];
-    s64 pRange;
-};
-SIZE_ASSERT(evtFileInitRangeParam_tag, 64);
-OFFSET_ASSERT(evtFileInitRangeParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileInitRangeParam_tag, pRange, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRange; ///< 0x38
+} evtFileInitRangeParam;
+SIZE_ASSERT(evtFileInitRangeParam, 64);
+OFFSET_ASSERT(evtFileInitRangeParam, unk0, 0);
+OFFSET_ASSERT(evtFileInitRangeParam, pRange, 56);
 
-struct evtFileInt32TableWriteSrc_tag
+/// Size 0x40.
+typedef struct evtFileInt32TableWriteSrc_tag
 {
-    u8 unk0[56];
-    s64 pInt32Table;
-};
-SIZE_ASSERT(evtFileInt32TableWriteSrc_tag, 64);
-OFFSET_ASSERT(evtFileInt32TableWriteSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtFileInt32TableWriteSrc_tag, pInt32Table, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pInt32Table; ///< 0x38
+} evtFileInt32TableWriteSrc;
+SIZE_ASSERT(evtFileInt32TableWriteSrc, 64);
+OFFSET_ASSERT(evtFileInt32TableWriteSrc, unk0, 0);
+OFFSET_ASSERT(evtFileInt32TableWriteSrc, pInt32Table, 56);
 
-struct evtFileParamTableWriteSrc_tag
+/// Size 0x40.
+typedef struct evtFileParamTableWriteSrc_tag
 {
-    u8 unk0[56];
-    evtFileWriteParamTable_tag *pParamTable;
-};
-SIZE_ASSERT(evtFileParamTableWriteSrc_tag, 64);
-OFFSET_ASSERT(evtFileParamTableWriteSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtFileParamTableWriteSrc_tag, pParamTable, 56);
+    u8 unk0[56]; ///< 0x0
+    evtFileWriteParamTable_t *pParamTable; ///< 0x38
+} evtFileParamTableWriteSrc;
+SIZE_ASSERT(evtFileParamTableWriteSrc, 64);
+OFFSET_ASSERT(evtFileParamTableWriteSrc, unk0, 0);
+OFFSET_ASSERT(evtFileParamTableWriteSrc, pParamTable, 56);
 
-struct evtFileReadParamState_tag
+/// Size 0x40.
+typedef struct evtFileReadParamState_tag
 {
-    u8 unk0[56];
-    s64 pHeader;
-};
-SIZE_ASSERT(evtFileReadParamState_tag, 64);
-OFFSET_ASSERT(evtFileReadParamState_tag, unk0, 0);
-OFFSET_ASSERT(evtFileReadParamState_tag, pHeader, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pHeader; ///< 0x38
+} evtFileReadParamState;
+SIZE_ASSERT(evtFileReadParamState, 64);
+OFFSET_ASSERT(evtFileReadParamState, unk0, 0);
+OFFSET_ASSERT(evtFileReadParamState, pHeader, 56);
 
-struct evtFileReleaseParam_tag
+/// Size 0x40.
+typedef struct evtFileReleaseParam_tag
 {
-    u8 unk0[56];
-    s64 pRelease;
-};
-SIZE_ASSERT(evtFileReleaseParam_tag, 64);
-OFFSET_ASSERT(evtFileReleaseParam_tag, unk0, 0);
-OFFSET_ASSERT(evtFileReleaseParam_tag, pRelease, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRelease; ///< 0x38
+} evtFileReleaseParam;
+SIZE_ASSERT(evtFileReleaseParam, 64);
+OFFSET_ASSERT(evtFileReleaseParam, unk0, 0);
+OFFSET_ASSERT(evtFileReleaseParam, pRelease, 56);
 
-struct evtFileWriteParamTable_tag
+/// Size 0x18.
+typedef struct evtFileWriteParamTable_tag
 {
-    s32 first;
-    s32 second;
-    s32 third;
-    s32 fourth;
-    s32 fifth;
-    s32 sixth;
-};
-SIZE_ASSERT(evtFileWriteParamTable_tag, 24);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, first, 0);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, second, 4);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, third, 8);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, fourth, 12);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, fifth, 16);
-OFFSET_ASSERT(evtFileWriteParamTable_tag, sixth, 20);
+    s32 first; ///< 0x0
+    s32 second; ///< 0x4
+    s32 third; ///< 0x8
+    s32 fourth; ///< 0xC
+    s32 fifth; ///< 0x10
+    s32 sixth; ///< 0x14
+} evtFileWriteParamTable_t;
+SIZE_ASSERT(evtFileWriteParamTable_t, 24);
+OFFSET_ASSERT(evtFileWriteParamTable_t, first, 0);
+OFFSET_ASSERT(evtFileWriteParamTable_t, second, 4);
+OFFSET_ASSERT(evtFileWriteParamTable_t, third, 8);
+OFFSET_ASSERT(evtFileWriteParamTable_t, fourth, 12);
+OFFSET_ASSERT(evtFileWriteParamTable_t, fifth, 16);
+OFFSET_ASSERT(evtFileWriteParamTable_t, sixth, 20);
 
-struct evtMoviePlayInitParam_tag
+/// Size 0x40.
+typedef struct evtMoviePlayInitParam_tag
 {
-    u8 unk0[56];
-    s64 pRenderInit;
-};
-SIZE_ASSERT(evtMoviePlayInitParam_tag, 64);
-OFFSET_ASSERT(evtMoviePlayInitParam_tag, unk0, 0);
-OFFSET_ASSERT(evtMoviePlayInitParam_tag, pRenderInit, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRenderInit; ///< 0x38
+} evtMoviePlayInitParam;
+SIZE_ASSERT(evtMoviePlayInitParam, 64);
+OFFSET_ASSERT(evtMoviePlayInitParam, unk0, 0);
+OFFSET_ASSERT(evtMoviePlayInitParam, pRenderInit, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtFileResetParamWork(s64 a0, evtCmdWork_tag *a1);
-s64 evtFileReadParamInt32Table(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtFileWriteInt32Table(void *a0, evtFileInt32TableWriteSrc_tag *a1, u8 a2);
+void evtFileResetParamWork(s64 a0, evtCmdWork *a1);
+s64 evtFileReadParamInt32Table(evtCmdWork *a0, void *a1, s64 a2);
+void evtFileWriteInt32Table(void *a0, evtFileInt32TableWriteSrc *a1, u8 a2);
 s64 evtFileNoopReturnZero(void);
-s64 evtFileCheckAssetReadyWait(evtTask_tag *a0);
-s64 evtFileReleaseHandle(evtFileReleaseParam_tag *a0);
-void evtFileInitRange(s64 a0, evtFileInitRangeParam_tag *a1);
-s64 evtFileReadParamHeader(evtFileReadParamState_tag *a0, void *a1, s64 a2);
-void evtFileWriteParamTable(void *a0, evtFileParamTableWriteSrc_tag *a1, u8 a2);
-s64 evtFileBuildFlags(evtTask_tag *a0);
+s64 evtFileCheckAssetReadyWait(evtTask *a0);
+s64 evtFileReleaseHandle(evtFileReleaseParam *a0);
+void evtFileInitRange(s64 a0, evtFileInitRangeParam *a1);
+s64 evtFileReadParamHeader(evtFileReadParamState *a0, void *a1, s64 a2);
+void evtFileWriteParamTable(void *a0, evtFileParamTableWriteSrc *a1, u8 a2);
+s64 evtFileBuildFlags(evtTask *a0);
 u32 evtCommandUpdate_FREE_MOTION(evtCommandWork_s *work);
 void evtFileStubInit(s64 pWork);
 void evtFileStubDestroy(s64 a0);
-void evtFileInitMoviePlayParam(s64 a0, evtMoviePlayInitParam_tag *a1);
+void evtFileInitMoviePlayParam(s64 a0, evtMoviePlayInitParam *a1);
 #ifdef __cplusplus
 }
 #endif

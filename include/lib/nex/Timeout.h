@@ -4,16 +4,18 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct Timeout
+class Timeout
 {
+public:
     // layout unknown: no IDB struct
     ~Timeout();
 };
 } }
 
 namespace nn { namespace nex { 
-struct UDPTransport
+class UDPTransport
 {
+public:
     // layout unknown: no IDB struct
     ~UDPTransport();
 };

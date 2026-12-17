@@ -4,881 +4,929 @@
 #include "forward.h"
 #include "app/battle/btlAction_2.h"
 
-struct fldDngSlotFlag_tag
+/// Size 0x11.
+typedef struct fldDngSlotFlag_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldDngSlotFlag_tag, 17);
-OFFSET_ASSERT(fldDngSlotFlag_tag, unk0, 0);
-OFFSET_ASSERT(fldDngSlotFlag_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldDngSlotFlag;
+SIZE_ASSERT(fldDngSlotFlag, 17);
+OFFSET_ASSERT(fldDngSlotFlag, unk0, 0);
+OFFSET_ASSERT(fldDngSlotFlag, unk10, 16);
 
-struct fldDngSlotMark_tag
+/// Size 0x11.
+typedef struct fldDngSlotMark_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldDngSlotMark_tag, 17);
-OFFSET_ASSERT(fldDngSlotMark_tag, unk0, 0);
-OFFSET_ASSERT(fldDngSlotMark_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldDngSlotMark;
+SIZE_ASSERT(fldDngSlotMark, 17);
+OFFSET_ASSERT(fldDngSlotMark, unk0, 0);
+OFFSET_ASSERT(fldDngSlotMark, unk10, 16);
 
-struct fldDngSlotState_tag
+/// Size 0x11.
+typedef struct fldDngSlotState_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldDngSlotState_tag, 17);
-OFFSET_ASSERT(fldDngSlotState_tag, unk0, 0);
-OFFSET_ASSERT(fldDngSlotState_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldDngSlotState;
+SIZE_ASSERT(fldDngSlotState, 17);
+OFFSET_ASSERT(fldDngSlotState, unk0, 0);
+OFFSET_ASSERT(fldDngSlotState, unk10, 16);
 
-struct fldDngWorkExtra_tag
+/// Size 0x11.
+typedef struct fldDngWorkExtra_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldDngWorkExtra_tag, 17);
-OFFSET_ASSERT(fldDngWorkExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldDngWorkExtra_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldDngWorkExtra;
+SIZE_ASSERT(fldDngWorkExtra, 17);
+OFFSET_ASSERT(fldDngWorkExtra, unk0, 0);
+OFFSET_ASSERT(fldDngWorkExtra, unk10, 16);
 
-struct fldDngWork_tag
+/// Size 0x58.
+typedef struct fldDngWork_tag
 {
-    u8 unk0[16];
-    s64 pPending;
-    s64 pListHead;
-    s64 pHeld;
-    u8 unk28[16];
-    fldDngWorkExtra_tag *pExtra;
-    fldDngSlotFlag_tag *pSlotFlag;
-    fldDngSlotState_tag *pSlotState;
-    fldDngSlotMark_tag *pSlotMark;
-};
-SIZE_ASSERT(fldDngWork_tag, 88);
-OFFSET_ASSERT(fldDngWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngWork_tag, pPending, 16);
-OFFSET_ASSERT(fldDngWork_tag, pListHead, 24);
-OFFSET_ASSERT(fldDngWork_tag, pHeld, 32);
-OFFSET_ASSERT(fldDngWork_tag, unk28, 40);
-OFFSET_ASSERT(fldDngWork_tag, pExtra, 56);
-OFFSET_ASSERT(fldDngWork_tag, pSlotFlag, 64);
-OFFSET_ASSERT(fldDngWork_tag, pSlotState, 72);
-OFFSET_ASSERT(fldDngWork_tag, pSlotMark, 80);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pPending; ///< 0x10
+    s64 pListHead; ///< 0x18
+    s64 pHeld; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    fldDngWorkExtra *pExtra; ///< 0x38
+    fldDngSlotFlag *pSlotFlag; ///< 0x40
+    fldDngSlotState *pSlotState; ///< 0x48
+    fldDngSlotMark *pSlotMark; ///< 0x50
+} fldDngWork;
+SIZE_ASSERT(fldDngWork, 88);
+OFFSET_ASSERT(fldDngWork, pVtbl, 0);
+OFFSET_ASSERT(fldDngWork, unk8, 8);
+OFFSET_ASSERT(fldDngWork, pPending, 16);
+OFFSET_ASSERT(fldDngWork, pListHead, 24);
+OFFSET_ASSERT(fldDngWork, pHeld, 32);
+OFFSET_ASSERT(fldDngWork, unk28, 40);
+OFFSET_ASSERT(fldDngWork, pExtra, 56);
+OFFSET_ASSERT(fldDngWork, pSlotFlag, 64);
+OFFSET_ASSERT(fldDngWork, pSlotState, 72);
+OFFSET_ASSERT(fldDngWork, pSlotMark, 80);
 
-struct fldInputHandleAccept_tag
+/// Size 0x11.
+typedef struct fldInputHandleAccept_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleAccept_tag, 17);
-OFFSET_ASSERT(fldInputHandleAccept_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleAccept_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleAccept;
+SIZE_ASSERT(fldInputHandleAccept, 17);
+OFFSET_ASSERT(fldInputHandleAccept, unk0, 0);
+OFFSET_ASSERT(fldInputHandleAccept, unk10, 16);
 
-struct fldInputHandleBack_tag
+/// Size 0x11.
+typedef struct fldInputHandleBack_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleBack_tag, 17);
-OFFSET_ASSERT(fldInputHandleBack_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleBack_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleBack;
+SIZE_ASSERT(fldInputHandleBack, 17);
+OFFSET_ASSERT(fldInputHandleBack, unk0, 0);
+OFFSET_ASSERT(fldInputHandleBack, unk10, 16);
 
-struct fldInputHandleBind_tag
+/// Size 0x11.
+typedef struct fldInputHandleBind_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleBind_tag, 17);
-OFFSET_ASSERT(fldInputHandleBind_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleBind_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleBind;
+SIZE_ASSERT(fldInputHandleBind, 17);
+OFFSET_ASSERT(fldInputHandleBind, unk0, 0);
+OFFSET_ASSERT(fldInputHandleBind, unk10, 16);
 
-struct fldInputHandleCancel_tag
+/// Size 0x11.
+typedef struct fldInputHandleCancel_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleCancel_tag, 17);
-OFFSET_ASSERT(fldInputHandleCancel_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleCancel_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleCancel;
+SIZE_ASSERT(fldInputHandleCancel, 17);
+OFFSET_ASSERT(fldInputHandleCancel, unk0, 0);
+OFFSET_ASSERT(fldInputHandleCancel, unk10, 16);
 
-struct fldInputHandleFocus_tag
+/// Size 0x11.
+typedef struct fldInputHandleFocus_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleFocus_tag, 17);
-OFFSET_ASSERT(fldInputHandleFocus_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleFocus_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleFocus;
+SIZE_ASSERT(fldInputHandleFocus, 17);
+OFFSET_ASSERT(fldInputHandleFocus, unk0, 0);
+OFFSET_ASSERT(fldInputHandleFocus, unk10, 16);
 
-struct fldInputHandleHold_tag
+/// Size 0x11.
+typedef struct fldInputHandleHold_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleHold_tag, 17);
-OFFSET_ASSERT(fldInputHandleHold_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleHold_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleHold;
+SIZE_ASSERT(fldInputHandleHold, 17);
+OFFSET_ASSERT(fldInputHandleHold, unk0, 0);
+OFFSET_ASSERT(fldInputHandleHold, unk10, 16);
 
-struct fldInputHandleRelease_tag
+/// Size 0x11.
+typedef struct fldInputHandleRelease_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleRelease_tag, 17);
-OFFSET_ASSERT(fldInputHandleRelease_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleRelease_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleRelease;
+SIZE_ASSERT(fldInputHandleRelease, 17);
+OFFSET_ASSERT(fldInputHandleRelease, unk0, 0);
+OFFSET_ASSERT(fldInputHandleRelease, unk10, 16);
 
-struct fldInputHandleRepeat_tag
+/// Size 0x11.
+typedef struct fldInputHandleRepeat_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleRepeat_tag, 17);
-OFFSET_ASSERT(fldInputHandleRepeat_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleRepeat_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleRepeat;
+SIZE_ASSERT(fldInputHandleRepeat, 17);
+OFFSET_ASSERT(fldInputHandleRepeat, unk0, 0);
+OFFSET_ASSERT(fldInputHandleRepeat, unk10, 16);
 
-struct fldInputHandleScroll_tag
+/// Size 0x11.
+typedef struct fldInputHandleScroll_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleScroll_tag, 17);
-OFFSET_ASSERT(fldInputHandleScroll_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleScroll_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleScroll;
+SIZE_ASSERT(fldInputHandleScroll, 17);
+OFFSET_ASSERT(fldInputHandleScroll, unk0, 0);
+OFFSET_ASSERT(fldInputHandleScroll, unk10, 16);
 
-struct fldInputHandleSelect_tag
+/// Size 0x11.
+typedef struct fldInputHandleSelect_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleSelect_tag, 17);
-OFFSET_ASSERT(fldInputHandleSelect_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleSelect_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleSelect;
+SIZE_ASSERT(fldInputHandleSelect, 17);
+OFFSET_ASSERT(fldInputHandleSelect, unk0, 0);
+OFFSET_ASSERT(fldInputHandleSelect, unk10, 16);
 
-struct fldInputHandleTrigger_tag
+/// Size 0x11.
+typedef struct fldInputHandleTrigger_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldInputHandleTrigger_tag, 17);
-OFFSET_ASSERT(fldInputHandleTrigger_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandleTrigger_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldInputHandleTrigger;
+SIZE_ASSERT(fldInputHandleTrigger, 17);
+OFFSET_ASSERT(fldInputHandleTrigger, unk0, 0);
+OFFSET_ASSERT(fldInputHandleTrigger, unk10, 16);
 
-struct fldInputHandles_tag
+/// Size 0x78.
+typedef struct fldInputHandles_tag
 {
-    u8 unk0[24];
-    fldInputHandleBind_tag *pBind;
-    fldInputHandleRepeat_tag *pRepeat;
-    fldInputHandleFocus_tag *pFocus;
-    fldInputHandleHold_tag *pHold;
-    fldInputHandleTrigger_tag *pTrigger;
-    fldInputHandleRelease_tag *pRelease;
-    fldInputHandleCancel_tag *pCancel;
-    fldInputHandleAccept_tag *pAccept;
-    fldInputHandleScroll_tag *pScroll;
-    fldInputHandleSelect_tag *pSelect;
-    fldInputHandleBack_tag *pBack;
-    s64 pCrowdParts;
-};
-SIZE_ASSERT(fldInputHandles_tag, 120);
-OFFSET_ASSERT(fldInputHandles_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandles_tag, pBind, 24);
-OFFSET_ASSERT(fldInputHandles_tag, pRepeat, 32);
-OFFSET_ASSERT(fldInputHandles_tag, pFocus, 40);
-OFFSET_ASSERT(fldInputHandles_tag, pHold, 48);
-OFFSET_ASSERT(fldInputHandles_tag, pTrigger, 56);
-OFFSET_ASSERT(fldInputHandles_tag, pRelease, 64);
-OFFSET_ASSERT(fldInputHandles_tag, pCancel, 72);
-OFFSET_ASSERT(fldInputHandles_tag, pAccept, 80);
-OFFSET_ASSERT(fldInputHandles_tag, pScroll, 88);
-OFFSET_ASSERT(fldInputHandles_tag, pSelect, 96);
-OFFSET_ASSERT(fldInputHandles_tag, pBack, 104);
-OFFSET_ASSERT(fldInputHandles_tag, pCrowdParts, 112);
+    u8 unk0[24]; ///< 0x0
+    fldInputHandleBind *pBind; ///< 0x18
+    fldInputHandleRepeat *pRepeat; ///< 0x20
+    fldInputHandleFocus *pFocus; ///< 0x28
+    fldInputHandleHold *pHold; ///< 0x30
+    fldInputHandleTrigger *pTrigger; ///< 0x38
+    fldInputHandleRelease *pRelease; ///< 0x40
+    fldInputHandleCancel *pCancel; ///< 0x48
+    fldInputHandleAccept *pAccept; ///< 0x50
+    fldInputHandleScroll *pScroll; ///< 0x58
+    fldInputHandleSelect *pSelect; ///< 0x60
+    fldInputHandleBack *pBack; ///< 0x68
+    s64 pCrowdParts; ///< 0x70
+} fldInputHandles;
+SIZE_ASSERT(fldInputHandles, 120);
+OFFSET_ASSERT(fldInputHandles, unk0, 0);
+OFFSET_ASSERT(fldInputHandles, pBind, 24);
+OFFSET_ASSERT(fldInputHandles, pRepeat, 32);
+OFFSET_ASSERT(fldInputHandles, pFocus, 40);
+OFFSET_ASSERT(fldInputHandles, pHold, 48);
+OFFSET_ASSERT(fldInputHandles, pTrigger, 56);
+OFFSET_ASSERT(fldInputHandles, pRelease, 64);
+OFFSET_ASSERT(fldInputHandles, pCancel, 72);
+OFFSET_ASSERT(fldInputHandles, pAccept, 80);
+OFFSET_ASSERT(fldInputHandles, pScroll, 88);
+OFFSET_ASSERT(fldInputHandles, pSelect, 96);
+OFFSET_ASSERT(fldInputHandles, pBack, 104);
+OFFSET_ASSERT(fldInputHandles, pCrowdParts, 112);
 
-struct fldInputPair_tag
+/// Size 0x90.
+typedef struct fldInputPair_tag
 {
-    u8 unk0[120];
-    s64 pPartList;
-    s64 pSubPartList;
-    u8 hasParts;
-    u8 unk89[7];
-};
-SIZE_ASSERT(fldInputPair_tag, 144);
-OFFSET_ASSERT(fldInputPair_tag, unk0, 0);
-OFFSET_ASSERT(fldInputPair_tag, pPartList, 120);
-OFFSET_ASSERT(fldInputPair_tag, pSubPartList, 128);
-OFFSET_ASSERT(fldInputPair_tag, hasParts, 136);
-OFFSET_ASSERT(fldInputPair_tag, unk89, 137);
+    u8 unk0[120]; ///< 0x0
+    s64 pPartList; ///< 0x78
+    s64 pSubPartList; ///< 0x80
+    u8 hasParts; ///< 0x88
+    u8 unk89[7]; ///< 0x89
+} fldInputPair;
+SIZE_ASSERT(fldInputPair, 144);
+OFFSET_ASSERT(fldInputPair, unk0, 0);
+OFFSET_ASSERT(fldInputPair, pPartList, 120);
+OFFSET_ASSERT(fldInputPair, pSubPartList, 128);
+OFFSET_ASSERT(fldInputPair, hasParts, 136);
+OFFSET_ASSERT(fldInputPair, unk89, 137);
 
-struct fldInputSlotsShort_tag
+/// Size 0x60.
+typedef struct fldInputSlotsShort_tag
 {
-    u8 unk0[56];
-    s64 pPartList;
-    s64 pSubPartList;
-    s64 pExtraPartList;
-    s64 pLastPartList;
-    u8 isEnabled;
-    u8 unk59[7];
-};
-SIZE_ASSERT(fldInputSlotsShort_tag, 96);
-OFFSET_ASSERT(fldInputSlotsShort_tag, unk0, 0);
-OFFSET_ASSERT(fldInputSlotsShort_tag, pPartList, 56);
-OFFSET_ASSERT(fldInputSlotsShort_tag, pSubPartList, 64);
-OFFSET_ASSERT(fldInputSlotsShort_tag, pExtraPartList, 72);
-OFFSET_ASSERT(fldInputSlotsShort_tag, pLastPartList, 80);
-OFFSET_ASSERT(fldInputSlotsShort_tag, isEnabled, 88);
-OFFSET_ASSERT(fldInputSlotsShort_tag, unk59, 89);
+    u8 unk0[56]; ///< 0x0
+    s64 pPartList; ///< 0x38
+    s64 pSubPartList; ///< 0x40
+    s64 pExtraPartList; ///< 0x48
+    s64 pLastPartList; ///< 0x50
+    u8 isEnabled; ///< 0x58
+    u8 unk59[7]; ///< 0x59
+} fldInputSlotsShort;
+SIZE_ASSERT(fldInputSlotsShort, 96);
+OFFSET_ASSERT(fldInputSlotsShort, unk0, 0);
+OFFSET_ASSERT(fldInputSlotsShort, pPartList, 56);
+OFFSET_ASSERT(fldInputSlotsShort, pSubPartList, 64);
+OFFSET_ASSERT(fldInputSlotsShort, pExtraPartList, 72);
+OFFSET_ASSERT(fldInputSlotsShort, pLastPartList, 80);
+OFFSET_ASSERT(fldInputSlotsShort, isEnabled, 88);
+OFFSET_ASSERT(fldInputSlotsShort, unk59, 89);
 
-struct fldLocalTelopAnim_tag
+/// Size 0xF4.
+typedef struct fldLocalTelopAnim_tag
 {
-    u8 unk0[148];
-    u8 isActive;
-    u8 unk95[3];
-    f32 elapsed;
-    f32 duration;
-    s32 waitTime;
-    s32 curIdx;
-    s32 prevIdx;
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    f32 scale;
-    f32 wobbleX;
-    u8 flipX;
-    u8 flipY;
-    u8 unkc2[2];
-    u8 isDone;
-    u8 unkc5[3];
-    f32 timer;
-    f32 limit;
-    s32 delay;
-    s32 pickCur;
-    s32 pickPrev;
-    f32 red;
-    f32 green;
-    f32 blue;
-    f32 alpha;
-    f32 wobbleY;
-    u8 shakeX;
-    u8 shakeY;
-    u8 pad_f2[2];
-};
-SIZE_ASSERT(fldLocalTelopAnim_tag, 244);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, isActive, 148);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, unk95, 149);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, elapsed, 152);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, duration, 156);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, waitTime, 160);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, curIdx, 164);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, prevIdx, 168);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, offsetX, 172);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, offsetY, 176);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, offsetZ, 180);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, scale, 184);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, wobbleX, 188);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, flipX, 192);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, flipY, 193);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, unkc2, 194);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, isDone, 196);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, unkc5, 197);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, timer, 200);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, limit, 204);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, delay, 208);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, pickCur, 212);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, pickPrev, 216);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, red, 220);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, green, 224);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, blue, 228);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, alpha, 232);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, wobbleY, 236);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, shakeX, 240);
-OFFSET_ASSERT(fldLocalTelopAnim_tag, shakeY, 241);
+    u8 unk0[148]; ///< 0x0
+    u8 isActive; ///< 0x94
+    u8 unk95[3]; ///< 0x95
+    f32 elapsed; ///< 0x98
+    f32 duration; ///< 0x9C
+    s32 waitTime; ///< 0xA0
+    s32 curIdx; ///< 0xA4
+    s32 prevIdx; ///< 0xA8
+    f32 offsetX; ///< 0xAC
+    f32 offsetY; ///< 0xB0
+    f32 offsetZ; ///< 0xB4
+    f32 scale; ///< 0xB8
+    f32 wobbleX; ///< 0xBC
+    u8 flipX; ///< 0xC0
+    u8 flipY; ///< 0xC1
+    u8 unkc2[2]; ///< 0xC2
+    u8 isDone; ///< 0xC4
+    u8 unkc5[3]; ///< 0xC5
+    f32 timer; ///< 0xC8
+    f32 limit; ///< 0xCC
+    s32 delay; ///< 0xD0
+    s32 pickCur; ///< 0xD4
+    s32 pickPrev; ///< 0xD8
+    f32 red; ///< 0xDC
+    f32 green; ///< 0xE0
+    f32 blue; ///< 0xE4
+    f32 alpha; ///< 0xE8
+    f32 wobbleY; ///< 0xEC
+    u8 shakeX; ///< 0xF0
+    u8 shakeY; ///< 0xF1
+    u8 pad_f2[2]; ///< 0xF2
+} fldLocalTelopAnim;
+SIZE_ASSERT(fldLocalTelopAnim, 244);
+OFFSET_ASSERT(fldLocalTelopAnim, unk0, 0);
+OFFSET_ASSERT(fldLocalTelopAnim, isActive, 148);
+OFFSET_ASSERT(fldLocalTelopAnim, unk95, 149);
+OFFSET_ASSERT(fldLocalTelopAnim, elapsed, 152);
+OFFSET_ASSERT(fldLocalTelopAnim, duration, 156);
+OFFSET_ASSERT(fldLocalTelopAnim, waitTime, 160);
+OFFSET_ASSERT(fldLocalTelopAnim, curIdx, 164);
+OFFSET_ASSERT(fldLocalTelopAnim, prevIdx, 168);
+OFFSET_ASSERT(fldLocalTelopAnim, offsetX, 172);
+OFFSET_ASSERT(fldLocalTelopAnim, offsetY, 176);
+OFFSET_ASSERT(fldLocalTelopAnim, offsetZ, 180);
+OFFSET_ASSERT(fldLocalTelopAnim, scale, 184);
+OFFSET_ASSERT(fldLocalTelopAnim, wobbleX, 188);
+OFFSET_ASSERT(fldLocalTelopAnim, flipX, 192);
+OFFSET_ASSERT(fldLocalTelopAnim, flipY, 193);
+OFFSET_ASSERT(fldLocalTelopAnim, unkc2, 194);
+OFFSET_ASSERT(fldLocalTelopAnim, isDone, 196);
+OFFSET_ASSERT(fldLocalTelopAnim, unkc5, 197);
+OFFSET_ASSERT(fldLocalTelopAnim, timer, 200);
+OFFSET_ASSERT(fldLocalTelopAnim, limit, 204);
+OFFSET_ASSERT(fldLocalTelopAnim, delay, 208);
+OFFSET_ASSERT(fldLocalTelopAnim, pickCur, 212);
+OFFSET_ASSERT(fldLocalTelopAnim, pickPrev, 216);
+OFFSET_ASSERT(fldLocalTelopAnim, red, 220);
+OFFSET_ASSERT(fldLocalTelopAnim, green, 224);
+OFFSET_ASSERT(fldLocalTelopAnim, blue, 228);
+OFFSET_ASSERT(fldLocalTelopAnim, alpha, 232);
+OFFSET_ASSERT(fldLocalTelopAnim, wobbleY, 236);
+OFFSET_ASSERT(fldLocalTelopAnim, shakeX, 240);
+OFFSET_ASSERT(fldLocalTelopAnim, shakeY, 241);
 
-struct fldPasscodeButton_tag
+/// Size 0x11.
+typedef struct fldPasscodeButton_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeButton_tag, 17);
-OFFSET_ASSERT(fldPasscodeButton_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeButton_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeButton;
+SIZE_ASSERT(fldPasscodeButton, 17);
+OFFSET_ASSERT(fldPasscodeButton, unk0, 0);
+OFFSET_ASSERT(fldPasscodeButton, unk10, 16);
 
-struct fldPasscodeCursor_tag
+/// Size 0x11.
+typedef struct fldPasscodeCursor_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeCursor_tag, 17);
-OFFSET_ASSERT(fldPasscodeCursor_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeCursor_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeCursor;
+SIZE_ASSERT(fldPasscodeCursor, 17);
+OFFSET_ASSERT(fldPasscodeCursor, unk0, 0);
+OFFSET_ASSERT(fldPasscodeCursor, unk10, 16);
 
-struct fldPasscodeDigit_tag
+/// Size 0x11.
+typedef struct fldPasscodeDigit_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeDigit_tag, 17);
-OFFSET_ASSERT(fldPasscodeDigit_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeDigit_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeDigit;
+SIZE_ASSERT(fldPasscodeDigit, 17);
+OFFSET_ASSERT(fldPasscodeDigit, unk0, 0);
+OFFSET_ASSERT(fldPasscodeDigit, unk10, 16);
 
-struct fldPasscodeEffect_tag
+/// Size 0x11.
+typedef struct fldPasscodeEffect_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeEffect_tag, 17);
-OFFSET_ASSERT(fldPasscodeEffect_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeEffect_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeEffect;
+SIZE_ASSERT(fldPasscodeEffect, 17);
+OFFSET_ASSERT(fldPasscodeEffect, unk0, 0);
+OFFSET_ASSERT(fldPasscodeEffect, unk10, 16);
 
-struct fldPasscodeFrame_tag
+/// Size 0x11.
+typedef struct fldPasscodeFrame_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeFrame_tag, 17);
-OFFSET_ASSERT(fldPasscodeFrame_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeFrame_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeFrame;
+SIZE_ASSERT(fldPasscodeFrame, 17);
+OFFSET_ASSERT(fldPasscodeFrame, unk0, 0);
+OFFSET_ASSERT(fldPasscodeFrame, unk10, 16);
 
-struct fldPasscodeIcon_tag
+/// Size 0x11.
+typedef struct fldPasscodeIcon_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeIcon_tag, 17);
-OFFSET_ASSERT(fldPasscodeIcon_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeIcon_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeIcon;
+SIZE_ASSERT(fldPasscodeIcon, 17);
+OFFSET_ASSERT(fldPasscodeIcon, unk0, 0);
+OFFSET_ASSERT(fldPasscodeIcon, unk10, 16);
 
-struct fldPasscodeInputBuffer_tag
+/// Size 0x11.
+typedef struct fldPasscodeInputBuffer_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeInputBuffer_tag, 17);
-OFFSET_ASSERT(fldPasscodeInputBuffer_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeInputBuffer_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeInputBuffer;
+SIZE_ASSERT(fldPasscodeInputBuffer, 17);
+OFFSET_ASSERT(fldPasscodeInputBuffer, unk0, 0);
+OFFSET_ASSERT(fldPasscodeInputBuffer, unk10, 16);
 
-struct fldPasscodeLabel_tag
+/// Size 0x11.
+typedef struct fldPasscodeLabel_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeLabel_tag, 17);
-OFFSET_ASSERT(fldPasscodeLabel_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeLabel_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeLabel;
+SIZE_ASSERT(fldPasscodeLabel, 17);
+OFFSET_ASSERT(fldPasscodeLabel, unk0, 0);
+OFFSET_ASSERT(fldPasscodeLabel, unk10, 16);
 
-struct fldPasscodeMarker_tag
+/// Size 0x11.
+typedef struct fldPasscodeMarker_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeMarker_tag, 17);
-OFFSET_ASSERT(fldPasscodeMarker_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeMarker_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeMarker;
+SIZE_ASSERT(fldPasscodeMarker, 17);
+OFFSET_ASSERT(fldPasscodeMarker, unk0, 0);
+OFFSET_ASSERT(fldPasscodeMarker, unk10, 16);
 
-struct fldPasscodeResult_tag
+/// Size 0x11.
+typedef struct fldPasscodeResult_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeResult_tag, 17);
-OFFSET_ASSERT(fldPasscodeResult_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeResult_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeResult;
+SIZE_ASSERT(fldPasscodeResult, 17);
+OFFSET_ASSERT(fldPasscodeResult, unk0, 0);
+OFFSET_ASSERT(fldPasscodeResult, unk10, 16);
 
-struct fldPasscodeSprite_tag
+/// Size 0x11.
+typedef struct fldPasscodeSprite_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeSprite_tag, 17);
-OFFSET_ASSERT(fldPasscodeSprite_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeSprite_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeSprite;
+SIZE_ASSERT(fldPasscodeSprite, 17);
+OFFSET_ASSERT(fldPasscodeSprite, unk0, 0);
+OFFSET_ASSERT(fldPasscodeSprite, unk10, 16);
 
-struct fldPasscodeState_tag
+/// Size 0x11.
+typedef struct fldPasscodeState_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeState_tag, 17);
-OFFSET_ASSERT(fldPasscodeState_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeState_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeState;
+SIZE_ASSERT(fldPasscodeState, 17);
+OFFSET_ASSERT(fldPasscodeState, unk0, 0);
+OFFSET_ASSERT(fldPasscodeState, unk10, 16);
 
-struct fldPasscodeTimer_tag
+/// Size 0x11.
+typedef struct fldPasscodeTimer_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldPasscodeTimer_tag, 17);
-OFFSET_ASSERT(fldPasscodeTimer_tag, unk0, 0);
-OFFSET_ASSERT(fldPasscodeTimer_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldPasscodeTimer;
+SIZE_ASSERT(fldPasscodeTimer, 17);
+OFFSET_ASSERT(fldPasscodeTimer, unk0, 0);
+OFFSET_ASSERT(fldPasscodeTimer, unk10, 16);
 
-struct fldRefWorkSlotTable_tag
+/// Size 0x88.
+typedef struct fldRefWorkSlotTable_tag
 {
-    u8 unk0[16];
-    s64 pSlotStore;
-    s64 pPartList;
-    fldPasscodeDigit_tag *pDigit;
-    fldPasscodeInputBuffer_tag *pInputBuffer;
-    fldPasscodeCursor_tag *pCursor;
-    fldPasscodeButton_tag *pButton;
-    fldPasscodeLabel_tag *pLabel;
-    fldPasscodeFrame_tag *pFrame;
-    fldPasscodeIcon_tag *pIcon;
-    fldPasscodeSprite_tag *pSprite;
-    fldPasscodeEffect_tag *pEffect;
-    fldPasscodeTimer_tag *pTimer;
-    fldPasscodeState_tag *pState;
-    fldPasscodeResult_tag *pResult;
-    fldPasscodeMarker_tag *pMarker;
-};
-SIZE_ASSERT(fldRefWorkSlotTable_tag, 136);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, unk0, 0);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pSlotStore, 16);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pPartList, 24);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pDigit, 32);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pInputBuffer, 40);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pCursor, 48);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pButton, 56);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pLabel, 64);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pFrame, 72);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pIcon, 80);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pSprite, 88);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pEffect, 96);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pTimer, 104);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pState, 112);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pResult, 120);
-OFFSET_ASSERT(fldRefWorkSlotTable_tag, pMarker, 128);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pSlotStore; ///< 0x10
+    s64 pPartList; ///< 0x18
+    fldPasscodeDigit *pDigit; ///< 0x20
+    fldPasscodeInputBuffer *pInputBuffer; ///< 0x28
+    fldPasscodeCursor *pCursor; ///< 0x30
+    fldPasscodeButton *pButton; ///< 0x38
+    fldPasscodeLabel *pLabel; ///< 0x40
+    fldPasscodeFrame *pFrame; ///< 0x48
+    fldPasscodeIcon *pIcon; ///< 0x50
+    fldPasscodeSprite *pSprite; ///< 0x58
+    fldPasscodeEffect *pEffect; ///< 0x60
+    fldPasscodeTimer *pTimer; ///< 0x68
+    fldPasscodeState *pState; ///< 0x70
+    fldPasscodeResult *pResult; ///< 0x78
+    fldPasscodeMarker *pMarker; ///< 0x80
+} fldRefWorkSlotTable;
+SIZE_ASSERT(fldRefWorkSlotTable, 136);
+OFFSET_ASSERT(fldRefWorkSlotTable, pVtbl, 0);
+OFFSET_ASSERT(fldRefWorkSlotTable, unk8, 8);
+OFFSET_ASSERT(fldRefWorkSlotTable, pSlotStore, 16);
+OFFSET_ASSERT(fldRefWorkSlotTable, pPartList, 24);
+OFFSET_ASSERT(fldRefWorkSlotTable, pDigit, 32);
+OFFSET_ASSERT(fldRefWorkSlotTable, pInputBuffer, 40);
+OFFSET_ASSERT(fldRefWorkSlotTable, pCursor, 48);
+OFFSET_ASSERT(fldRefWorkSlotTable, pButton, 56);
+OFFSET_ASSERT(fldRefWorkSlotTable, pLabel, 64);
+OFFSET_ASSERT(fldRefWorkSlotTable, pFrame, 72);
+OFFSET_ASSERT(fldRefWorkSlotTable, pIcon, 80);
+OFFSET_ASSERT(fldRefWorkSlotTable, pSprite, 88);
+OFFSET_ASSERT(fldRefWorkSlotTable, pEffect, 96);
+OFFSET_ASSERT(fldRefWorkSlotTable, pTimer, 104);
+OFFSET_ASSERT(fldRefWorkSlotTable, pState, 112);
+OFFSET_ASSERT(fldRefWorkSlotTable, pResult, 120);
+OFFSET_ASSERT(fldRefWorkSlotTable, pMarker, 128);
 
-struct fldScrKeyHelpCancel_tag
+/// Size 0x11.
+typedef struct fldScrKeyHelpCancel_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrKeyHelpCancel_tag, 17);
-OFFSET_ASSERT(fldScrKeyHelpCancel_tag, unk0, 0);
-OFFSET_ASSERT(fldScrKeyHelpCancel_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrKeyHelpCancel;
+SIZE_ASSERT(fldScrKeyHelpCancel, 17);
+OFFSET_ASSERT(fldScrKeyHelpCancel, unk0, 0);
+OFFSET_ASSERT(fldScrKeyHelpCancel, enabled, 16);
 
-struct fldScrKeyHelpDecide_tag
+/// Size 0x11.
+typedef struct fldScrKeyHelpDecide_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrKeyHelpDecide_tag, 17);
-OFFSET_ASSERT(fldScrKeyHelpDecide_tag, unk0, 0);
-OFFSET_ASSERT(fldScrKeyHelpDecide_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrKeyHelpDecide;
+SIZE_ASSERT(fldScrKeyHelpDecide, 17);
+OFFSET_ASSERT(fldScrKeyHelpDecide, unk0, 0);
+OFFSET_ASSERT(fldScrKeyHelpDecide, enabled, 16);
 
-struct fldScrKeyHelpLRot_tag
+/// Size 0x11.
+typedef struct fldScrKeyHelpLRot_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrKeyHelpLRot_tag, 17);
-OFFSET_ASSERT(fldScrKeyHelpLRot_tag, unk0, 0);
-OFFSET_ASSERT(fldScrKeyHelpLRot_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrKeyHelpLRot;
+SIZE_ASSERT(fldScrKeyHelpLRot, 17);
+OFFSET_ASSERT(fldScrKeyHelpLRot, unk0, 0);
+OFFSET_ASSERT(fldScrKeyHelpLRot, enabled, 16);
 
-struct fldScrKeyHelpRRot_tag
+/// Size 0x11.
+typedef struct fldScrKeyHelpRRot_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrKeyHelpRRot_tag, 17);
-OFFSET_ASSERT(fldScrKeyHelpRRot_tag, unk0, 0);
-OFFSET_ASSERT(fldScrKeyHelpRRot_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrKeyHelpRRot;
+SIZE_ASSERT(fldScrKeyHelpRRot, 17);
+OFFSET_ASSERT(fldScrKeyHelpRRot, unk0, 0);
+OFFSET_ASSERT(fldScrKeyHelpRRot, enabled, 16);
 
-struct fldScrPasscodeHeap_tag
+/// Size 0x8.
+typedef struct fldScrPasscodeHeap_tag
 {
-    fldScrPasscodeNode_tag *pNode;
-};
-SIZE_ASSERT(fldScrPasscodeHeap_tag, 8);
-OFFSET_ASSERT(fldScrPasscodeHeap_tag, pNode, 0);
+    fldScrPasscodeNode *pNode; ///< 0x0
+} fldScrPasscodeHeap;
+SIZE_ASSERT(fldScrPasscodeHeap, 8);
+OFFSET_ASSERT(fldScrPasscodeHeap, pNode, 0);
 
-struct fldScrPasscodeKeyCancel_tag
+/// Size 0x11.
+typedef struct fldScrPasscodeKeyCancel_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrPasscodeKeyCancel_tag, 17);
-OFFSET_ASSERT(fldScrPasscodeKeyCancel_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPasscodeKeyCancel_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrPasscodeKeyCancel;
+SIZE_ASSERT(fldScrPasscodeKeyCancel, 17);
+OFFSET_ASSERT(fldScrPasscodeKeyCancel, unk0, 0);
+OFFSET_ASSERT(fldScrPasscodeKeyCancel, enabled, 16);
 
-struct fldScrPasscodeKeyDecide_tag
+/// Size 0x11.
+typedef struct fldScrPasscodeKeyDecide_tag
 {
-    u8 unk0[16];
-    u8 enabled;
-};
-SIZE_ASSERT(fldScrPasscodeKeyDecide_tag, 17);
-OFFSET_ASSERT(fldScrPasscodeKeyDecide_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPasscodeKeyDecide_tag, enabled, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 enabled; ///< 0x10
+} fldScrPasscodeKeyDecide;
+SIZE_ASSERT(fldScrPasscodeKeyDecide, 17);
+OFFSET_ASSERT(fldScrPasscodeKeyDecide, unk0, 0);
+OFFSET_ASSERT(fldScrPasscodeKeyDecide, enabled, 16);
 
-struct fldScrPasscodeNode_tag
+/// Size 0x18.
+typedef struct fldScrPasscodeNode_tag
 {
-    u8 unk0[16];
-    s64 pTable;
-};
-SIZE_ASSERT(fldScrPasscodeNode_tag, 24);
-OFFSET_ASSERT(fldScrPasscodeNode_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPasscodeNode_tag, pTable, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pTable; ///< 0x10
+} fldScrPasscodeNode;
+SIZE_ASSERT(fldScrPasscodeNode, 24);
+OFFSET_ASSERT(fldScrPasscodeNode, unk0, 0);
+OFFSET_ASSERT(fldScrPasscodeNode, pTable, 16);
 
 #ifdef __cplusplus
-struct fldScrPasscodeObject
+/// Size 0x8.
+class fldScrPasscodeObject
 {
+public:
     virtual ~fldScrPasscodeObject();
+    virtual s64 RefObjGetTypeKey();
 };
-#else
-struct fldScrPasscodeObject
-{
-    fldScrPasscodeObject_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldScrPasscodeObject, 8);
+#endif
 
-struct fldScrPasscodeObject_vtbl
+/// Size 0x90.
+typedef struct fldScrPasscodeTask_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*RefObjGetTypeKey)(void);
-};
-SIZE_ASSERT(fldScrPasscodeObject_vtbl, 24);
-OFFSET_ASSERT(fldScrPasscodeObject_vtbl, dtor, 0);
-OFFSET_ASSERT(fldScrPasscodeObject_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldScrPasscodeObject_vtbl, RefObjGetTypeKey, 16);
+    u8 unk0[8]; ///< 0x0
+    fldScrPasscodeHeap *pHeap; ///< 0x8
+    s64 pRefObj; ///< 0x10
+    u8 unk18[96]; ///< 0x18
+    fldScrPasscodeKeyCancel *pKeyCancel; ///< 0x78
+    fldScrPasscodeKeyDecide *pKeyDecide; ///< 0x80
+    u8 isDone; ///< 0x88
+    u8 pad_89[7]; ///< 0x89
+} fldScrPasscodeTask;
+SIZE_ASSERT(fldScrPasscodeTask, 144);
+OFFSET_ASSERT(fldScrPasscodeTask, unk0, 0);
+OFFSET_ASSERT(fldScrPasscodeTask, pHeap, 8);
+OFFSET_ASSERT(fldScrPasscodeTask, pRefObj, 16);
+OFFSET_ASSERT(fldScrPasscodeTask, unk18, 24);
+OFFSET_ASSERT(fldScrPasscodeTask, pKeyCancel, 120);
+OFFSET_ASSERT(fldScrPasscodeTask, pKeyDecide, 128);
+OFFSET_ASSERT(fldScrPasscodeTask, isDone, 136);
 
-struct fldScrPasscodeTask_tag
+/// Size 0x20.
+typedef struct fldScrPuzzleAllocExtra_tag
 {
-    u8 unk0[8];
-    fldScrPasscodeHeap_tag *pHeap;
-    s64 pRefObj;
-    u8 unk18[96];
-    fldScrPasscodeKeyCancel_tag *pKeyCancel;
-    fldScrPasscodeKeyDecide_tag *pKeyDecide;
-    u8 isDone;
-    u8 pad_89[7];
-};
-SIZE_ASSERT(fldScrPasscodeTask_tag, 144);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, pHeap, 8);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, pRefObj, 16);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, unk18, 24);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, pKeyCancel, 120);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, pKeyDecide, 128);
-OFFSET_ASSERT(fldScrPasscodeTask_tag, isDone, 136);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+    s64 releaseFn; ///< 0x18
+} fldScrPuzzleAllocExtra;
+SIZE_ASSERT(fldScrPuzzleAllocExtra, 32);
+OFFSET_ASSERT(fldScrPuzzleAllocExtra, unk0, 0);
+OFFSET_ASSERT(fldScrPuzzleAllocExtra, allocFn, 16);
+OFFSET_ASSERT(fldScrPuzzleAllocExtra, releaseFn, 24);
 
-struct fldScrPuzzleAllocExtra_tag
+/// Size 0x8.
+typedef struct fldScrPuzzleAllocator_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-    s64 releaseFn;
-};
-SIZE_ASSERT(fldScrPuzzleAllocExtra_tag, 32);
-OFFSET_ASSERT(fldScrPuzzleAllocExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPuzzleAllocExtra_tag, allocFn, 16);
-OFFSET_ASSERT(fldScrPuzzleAllocExtra_tag, releaseFn, 24);
+    fldScrPuzzleAllocExtra *pExtra; ///< 0x0
+} fldScrPuzzleAllocator;
+SIZE_ASSERT(fldScrPuzzleAllocator, 8);
+OFFSET_ASSERT(fldScrPuzzleAllocator, pExtra, 0);
 
-struct fldScrPuzzleAllocator_tag
+/// Size 0x18.
+typedef struct fldScrPuzzleHeapExtra_tag
 {
-    fldScrPuzzleAllocExtra_tag *pExtra;
-};
-SIZE_ASSERT(fldScrPuzzleAllocator_tag, 8);
-OFFSET_ASSERT(fldScrPuzzleAllocator_tag, pExtra, 0);
+    u8 unk0[16]; ///< 0x0
+    s64 allocFn; ///< 0x10
+} fldScrPuzzleHeapExtra;
+SIZE_ASSERT(fldScrPuzzleHeapExtra, 24);
+OFFSET_ASSERT(fldScrPuzzleHeapExtra, unk0, 0);
+OFFSET_ASSERT(fldScrPuzzleHeapExtra, allocFn, 16);
 
-struct fldScrPuzzleHeapExtra_tag
+/// Size 0x8.
+typedef struct fldScrPuzzleHeap_tag
 {
-    u8 unk0[16];
-    s64 allocFn;
-};
-SIZE_ASSERT(fldScrPuzzleHeapExtra_tag, 24);
-OFFSET_ASSERT(fldScrPuzzleHeapExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPuzzleHeapExtra_tag, allocFn, 16);
+    fldScrPuzzleHeapExtra *pExtra; ///< 0x0
+} fldScrPuzzleHeap;
+SIZE_ASSERT(fldScrPuzzleHeap, 8);
+OFFSET_ASSERT(fldScrPuzzleHeap, pExtra, 0);
 
-struct fldScrPuzzleHeap_tag
+/// Size 0x20.
+typedef struct fldScrPuzzlePanelList_tag
 {
-    fldScrPuzzleHeapExtra_tag *pExtra;
-};
-SIZE_ASSERT(fldScrPuzzleHeap_tag, 8);
-OFFSET_ASSERT(fldScrPuzzleHeap_tag, pExtra, 0);
+    s64 pHead; ///< 0x0
+    s64 pPanelRef; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pTail; ///< 0x18
+} fldScrPuzzlePanelList;
+SIZE_ASSERT(fldScrPuzzlePanelList, 32);
+OFFSET_ASSERT(fldScrPuzzlePanelList, pHead, 0);
+OFFSET_ASSERT(fldScrPuzzlePanelList, pPanelRef, 8);
+OFFSET_ASSERT(fldScrPuzzlePanelList, unk10, 16);
+OFFSET_ASSERT(fldScrPuzzlePanelList, pTail, 24);
 
-struct fldScrPuzzlePanelList_tag
+/// Size 0x60.
+typedef struct fldScrPuzzleTask_tag
 {
-    s64 pHead;
-    s64 pPanelRef;
-    u8 unk10[8];
-    s64 pTail;
-};
-SIZE_ASSERT(fldScrPuzzlePanelList_tag, 32);
-OFFSET_ASSERT(fldScrPuzzlePanelList_tag, pHead, 0);
-OFFSET_ASSERT(fldScrPuzzlePanelList_tag, pPanelRef, 8);
-OFFSET_ASSERT(fldScrPuzzlePanelList_tag, unk10, 16);
-OFFSET_ASSERT(fldScrPuzzlePanelList_tag, pTail, 24);
+    s64 pSlot; ///< 0x0
+    fldScrPuzzleHeap *pHeap; ///< 0x8
+    s64 pRefObj; ///< 0x10
+    fldScrPuzzlePanelList *pPanelList; ///< 0x18
+    s64 flags; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    fldScrPuzzleAllocator *pAllocator; ///< 0x30
+    fldScrKeyHelpLRot *pKeyHelpLRot; ///< 0x38
+    fldScrKeyHelpRRot *pKeyHelpRRot; ///< 0x40
+    fldScrKeyHelpCancel *pKeyHelpCancel; ///< 0x48
+    fldScrKeyHelpDecide *pKeyHelpDecide; ///< 0x50
+    u8 isActive; ///< 0x58
+    u8 unk59[3]; ///< 0x59
+    s32 state; ///< 0x5C
+} fldScrPuzzleTask;
+SIZE_ASSERT(fldScrPuzzleTask, 96);
+OFFSET_ASSERT(fldScrPuzzleTask, pSlot, 0);
+OFFSET_ASSERT(fldScrPuzzleTask, pHeap, 8);
+OFFSET_ASSERT(fldScrPuzzleTask, pRefObj, 16);
+OFFSET_ASSERT(fldScrPuzzleTask, pPanelList, 24);
+OFFSET_ASSERT(fldScrPuzzleTask, flags, 32);
+OFFSET_ASSERT(fldScrPuzzleTask, unk28, 40);
+OFFSET_ASSERT(fldScrPuzzleTask, pAllocator, 48);
+OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpLRot, 56);
+OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpRRot, 64);
+OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpCancel, 72);
+OFFSET_ASSERT(fldScrPuzzleTask, pKeyHelpDecide, 80);
+OFFSET_ASSERT(fldScrPuzzleTask, isActive, 88);
+OFFSET_ASSERT(fldScrPuzzleTask, unk59, 89);
+OFFSET_ASSERT(fldScrPuzzleTask, state, 92);
 
-struct fldScrPuzzleTask_tag
+/// Size 0x128.
+typedef struct fldTelopDraw_tag
 {
-    u8 unk0[8];
-    fldScrPuzzleHeap_tag *pHeap;
-    s64 pRefObj;
-    fldScrPuzzlePanelList_tag *pPanelList;
-    s64 flags;
-    u8 unk28[8];
-    fldScrPuzzleAllocator_tag *pAllocator;
-    fldScrKeyHelpLRot_tag *pKeyHelpLRot;
-    fldScrKeyHelpRRot_tag *pKeyHelpRRot;
-    fldScrKeyHelpCancel_tag *pKeyHelpCancel;
-    fldScrKeyHelpDecide_tag *pKeyHelpDecide;
-    u8 isActive;
-    u8 unk59[3];
-    s32 state;
-};
-SIZE_ASSERT(fldScrPuzzleTask_tag, 96);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, unk0, 0);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pHeap, 8);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pRefObj, 16);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pPanelList, 24);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, flags, 32);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, unk28, 40);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pAllocator, 48);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pKeyHelpLRot, 56);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pKeyHelpRRot, 64);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pKeyHelpCancel, 72);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, pKeyHelpDecide, 80);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, isActive, 88);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, unk59, 89);
-OFFSET_ASSERT(fldScrPuzzleTask_tag, state, 92);
+    u8 unk0[16]; ///< 0x0
+    s32 drawMode; ///< 0x10
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0x14
+    s64 pSprite; ///< 0x18
+    u8 unk20[8]; ///< 0x20
+    f32 alpha; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    f32 brightness; ///< 0x38
+    u8 unk3c[12]; ///< 0x3C
+    s32 messageNo; ///< 0x48
+    s32 telopNo; ///< 0x4C
+    s32 posIndex; ///< 0x50
+    s32 lineIndex; ///< 0x54
+    f32 progress; ///< 0x58
+    f32 offsetX; ///< 0x5C
+    f32 offsetY; ///< 0x60
+    f32 offsetZ; ///< 0x64
+    f32 posX; ///< 0x68
+    f32 posY; ///< 0x6C
+    u8 unk70[8]; ///< 0x70
+    f32 rotate; ///< 0x78
+    f32 colorScale; ///< 0x7C
+    f32 sizeX; ///< 0x80
+    f32 spacing; ///< 0x84
+    u8 unk88[12]; ///< 0x88
+    u8 isVisible; ///< 0x94
+    u8 unk95[15]; ///< 0x95
+    s32 strIndex; ///< 0xA4
+    u8 unka8[4]; ///< 0xA8
+    f32 shiftX; ///< 0xAC
+    f32 shiftY; ///< 0xB0
+    f32 delay; ///< 0xB4
+    f32 colorR; ///< 0xB8
+    f32 colorG; ///< 0xBC
+    u8 strKind; ///< 0xC0
+    u8 strAlign; ///< 0xC1
+    u8 unkc2[2]; ///< 0xC2
+    u8 isEnabled; ///< 0xC4
+    u8 unkc5[15]; ///< 0xC5
+    s32 labelIdx; ///< 0xD4
+    u8 unkd8[4]; ///< 0xD8
+    f32 labelX; ///< 0xDC
+    f32 labelY; ///< 0xE0
+    f32 fadeIn; ///< 0xE4
+    f32 colorB; ///< 0xE8
+    f32 colorA; ///< 0xEC
+    u8 strWeight; ///< 0xF0
+    u8 strMode; ///< 0xF1
+    u8 unkf2[6]; ///< 0xF2
+    s64 pTexture; ///< 0xF8
+    s64 pTextureAlt; ///< 0x100
+    u8 unk108[8]; ///< 0x108
+    f32 scale; ///< 0x110
+    f32 speed; ///< 0x114
+    f32 scaleX; ///< 0x118
+    f32 scaleY; ///< 0x11C
+    f32 sizeY; ///< 0x120
+    f32 duration; ///< 0x124
+} fldTelopDraw_t;
+SIZE_ASSERT(fldTelopDraw_t, 296);
+OFFSET_ASSERT(fldTelopDraw_t, unk0, 0);
+OFFSET_ASSERT(fldTelopDraw_t, drawMode, 16);
+OFFSET_ASSERT(fldTelopDraw_t, flags, 20);
+OFFSET_ASSERT(fldTelopDraw_t, pSprite, 24);
+OFFSET_ASSERT(fldTelopDraw_t, unk20, 32);
+OFFSET_ASSERT(fldTelopDraw_t, alpha, 40);
+OFFSET_ASSERT(fldTelopDraw_t, unk2c, 44);
+OFFSET_ASSERT(fldTelopDraw_t, brightness, 56);
+OFFSET_ASSERT(fldTelopDraw_t, unk3c, 60);
+OFFSET_ASSERT(fldTelopDraw_t, messageNo, 72);
+OFFSET_ASSERT(fldTelopDraw_t, telopNo, 76);
+OFFSET_ASSERT(fldTelopDraw_t, posIndex, 80);
+OFFSET_ASSERT(fldTelopDraw_t, lineIndex, 84);
+OFFSET_ASSERT(fldTelopDraw_t, progress, 88);
+OFFSET_ASSERT(fldTelopDraw_t, offsetX, 92);
+OFFSET_ASSERT(fldTelopDraw_t, offsetY, 96);
+OFFSET_ASSERT(fldTelopDraw_t, offsetZ, 100);
+OFFSET_ASSERT(fldTelopDraw_t, posX, 104);
+OFFSET_ASSERT(fldTelopDraw_t, posY, 108);
+OFFSET_ASSERT(fldTelopDraw_t, unk70, 112);
+OFFSET_ASSERT(fldTelopDraw_t, rotate, 120);
+OFFSET_ASSERT(fldTelopDraw_t, colorScale, 124);
+OFFSET_ASSERT(fldTelopDraw_t, sizeX, 128);
+OFFSET_ASSERT(fldTelopDraw_t, spacing, 132);
+OFFSET_ASSERT(fldTelopDraw_t, unk88, 136);
+OFFSET_ASSERT(fldTelopDraw_t, isVisible, 148);
+OFFSET_ASSERT(fldTelopDraw_t, unk95, 149);
+OFFSET_ASSERT(fldTelopDraw_t, strIndex, 164);
+OFFSET_ASSERT(fldTelopDraw_t, unka8, 168);
+OFFSET_ASSERT(fldTelopDraw_t, shiftX, 172);
+OFFSET_ASSERT(fldTelopDraw_t, shiftY, 176);
+OFFSET_ASSERT(fldTelopDraw_t, delay, 180);
+OFFSET_ASSERT(fldTelopDraw_t, colorR, 184);
+OFFSET_ASSERT(fldTelopDraw_t, colorG, 188);
+OFFSET_ASSERT(fldTelopDraw_t, strKind, 192);
+OFFSET_ASSERT(fldTelopDraw_t, strAlign, 193);
+OFFSET_ASSERT(fldTelopDraw_t, unkc2, 194);
+OFFSET_ASSERT(fldTelopDraw_t, isEnabled, 196);
+OFFSET_ASSERT(fldTelopDraw_t, unkc5, 197);
+OFFSET_ASSERT(fldTelopDraw_t, labelIdx, 212);
+OFFSET_ASSERT(fldTelopDraw_t, unkd8, 216);
+OFFSET_ASSERT(fldTelopDraw_t, labelX, 220);
+OFFSET_ASSERT(fldTelopDraw_t, labelY, 224);
+OFFSET_ASSERT(fldTelopDraw_t, fadeIn, 228);
+OFFSET_ASSERT(fldTelopDraw_t, colorB, 232);
+OFFSET_ASSERT(fldTelopDraw_t, colorA, 236);
+OFFSET_ASSERT(fldTelopDraw_t, strWeight, 240);
+OFFSET_ASSERT(fldTelopDraw_t, strMode, 241);
+OFFSET_ASSERT(fldTelopDraw_t, unkf2, 242);
+OFFSET_ASSERT(fldTelopDraw_t, pTexture, 248);
+OFFSET_ASSERT(fldTelopDraw_t, pTextureAlt, 256);
+OFFSET_ASSERT(fldTelopDraw_t, unk108, 264);
+OFFSET_ASSERT(fldTelopDraw_t, scale, 272);
+OFFSET_ASSERT(fldTelopDraw_t, speed, 276);
+OFFSET_ASSERT(fldTelopDraw_t, scaleX, 280);
+OFFSET_ASSERT(fldTelopDraw_t, scaleY, 284);
+OFFSET_ASSERT(fldTelopDraw_t, sizeY, 288);
+OFFSET_ASSERT(fldTelopDraw_t, duration, 292);
 
-struct fldTelopDraw_tag
+/// Size 0x130.
+typedef struct fldTelop_tag
 {
-    u8 unk0[16];
-    s32 drawMode;
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    s64 pSprite;
-    u8 unk20[8];
-    f32 alpha;
-    u8 unk2c[12];
-    f32 brightness;
-    u8 unk3c[12];
-    s32 messageNo;
-    s32 telopNo;
-    s32 posIndex;
-    s32 lineIndex;
-    f32 progress;
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    f32 posX;
-    f32 posY;
-    u8 unk70[8];
-    f32 rotate;
-    f32 colorScale;
-    f32 sizeX;
-    f32 spacing;
-    u8 unk88[12];
-    u8 isVisible;
-    u8 unk95[15];
-    s32 strIndex;
-    u8 unka8[4];
-    f32 shiftX;
-    f32 shiftY;
-    f32 delay;
-    f32 colorR;
-    f32 colorG;
-    u8 strKind;
-    u8 strAlign;
-    u8 unkc2[2];
-    u8 isEnabled;
-    u8 unkc5[15];
-    s32 labelIdx;
-    u8 unkd8[4];
-    f32 labelX;
-    f32 labelY;
-    f32 fadeIn;
-    f32 colorB;
-    f32 colorA;
-    u8 strWeight;
-    u8 strMode;
-    u8 unkf2[6];
-    s64 pTexture;
-    s64 pTextureAlt;
-    u8 unk108[8];
-    f32 scale;
-    f32 speed;
-    f32 scaleX;
-    f32 scaleY;
-    f32 sizeY;
-    f32 duration;
-};
-SIZE_ASSERT(fldTelopDraw_tag, 296);
-OFFSET_ASSERT(fldTelopDraw_tag, unk0, 0);
-OFFSET_ASSERT(fldTelopDraw_tag, drawMode, 16);
-OFFSET_ASSERT(fldTelopDraw_tag, flags, 20);
-OFFSET_ASSERT(fldTelopDraw_tag, pSprite, 24);
-OFFSET_ASSERT(fldTelopDraw_tag, unk20, 32);
-OFFSET_ASSERT(fldTelopDraw_tag, alpha, 40);
-OFFSET_ASSERT(fldTelopDraw_tag, unk2c, 44);
-OFFSET_ASSERT(fldTelopDraw_tag, brightness, 56);
-OFFSET_ASSERT(fldTelopDraw_tag, unk3c, 60);
-OFFSET_ASSERT(fldTelopDraw_tag, messageNo, 72);
-OFFSET_ASSERT(fldTelopDraw_tag, telopNo, 76);
-OFFSET_ASSERT(fldTelopDraw_tag, posIndex, 80);
-OFFSET_ASSERT(fldTelopDraw_tag, lineIndex, 84);
-OFFSET_ASSERT(fldTelopDraw_tag, progress, 88);
-OFFSET_ASSERT(fldTelopDraw_tag, offsetX, 92);
-OFFSET_ASSERT(fldTelopDraw_tag, offsetY, 96);
-OFFSET_ASSERT(fldTelopDraw_tag, offsetZ, 100);
-OFFSET_ASSERT(fldTelopDraw_tag, posX, 104);
-OFFSET_ASSERT(fldTelopDraw_tag, posY, 108);
-OFFSET_ASSERT(fldTelopDraw_tag, unk70, 112);
-OFFSET_ASSERT(fldTelopDraw_tag, rotate, 120);
-OFFSET_ASSERT(fldTelopDraw_tag, colorScale, 124);
-OFFSET_ASSERT(fldTelopDraw_tag, sizeX, 128);
-OFFSET_ASSERT(fldTelopDraw_tag, spacing, 132);
-OFFSET_ASSERT(fldTelopDraw_tag, unk88, 136);
-OFFSET_ASSERT(fldTelopDraw_tag, isVisible, 148);
-OFFSET_ASSERT(fldTelopDraw_tag, unk95, 149);
-OFFSET_ASSERT(fldTelopDraw_tag, strIndex, 164);
-OFFSET_ASSERT(fldTelopDraw_tag, unka8, 168);
-OFFSET_ASSERT(fldTelopDraw_tag, shiftX, 172);
-OFFSET_ASSERT(fldTelopDraw_tag, shiftY, 176);
-OFFSET_ASSERT(fldTelopDraw_tag, delay, 180);
-OFFSET_ASSERT(fldTelopDraw_tag, colorR, 184);
-OFFSET_ASSERT(fldTelopDraw_tag, colorG, 188);
-OFFSET_ASSERT(fldTelopDraw_tag, strKind, 192);
-OFFSET_ASSERT(fldTelopDraw_tag, strAlign, 193);
-OFFSET_ASSERT(fldTelopDraw_tag, unkc2, 194);
-OFFSET_ASSERT(fldTelopDraw_tag, isEnabled, 196);
-OFFSET_ASSERT(fldTelopDraw_tag, unkc5, 197);
-OFFSET_ASSERT(fldTelopDraw_tag, labelIdx, 212);
-OFFSET_ASSERT(fldTelopDraw_tag, unkd8, 216);
-OFFSET_ASSERT(fldTelopDraw_tag, labelX, 220);
-OFFSET_ASSERT(fldTelopDraw_tag, labelY, 224);
-OFFSET_ASSERT(fldTelopDraw_tag, fadeIn, 228);
-OFFSET_ASSERT(fldTelopDraw_tag, colorB, 232);
-OFFSET_ASSERT(fldTelopDraw_tag, colorA, 236);
-OFFSET_ASSERT(fldTelopDraw_tag, strWeight, 240);
-OFFSET_ASSERT(fldTelopDraw_tag, strMode, 241);
-OFFSET_ASSERT(fldTelopDraw_tag, unkf2, 242);
-OFFSET_ASSERT(fldTelopDraw_tag, pTexture, 248);
-OFFSET_ASSERT(fldTelopDraw_tag, pTextureAlt, 256);
-OFFSET_ASSERT(fldTelopDraw_tag, unk108, 264);
-OFFSET_ASSERT(fldTelopDraw_tag, scale, 272);
-OFFSET_ASSERT(fldTelopDraw_tag, speed, 276);
-OFFSET_ASSERT(fldTelopDraw_tag, scaleX, 280);
-OFFSET_ASSERT(fldTelopDraw_tag, scaleY, 284);
-OFFSET_ASSERT(fldTelopDraw_tag, sizeY, 288);
-OFFSET_ASSERT(fldTelopDraw_tag, duration, 292);
-
-struct fldTelop_tag
-{
-    s64 stateTime;
-    s64 elapsed;
-    s64 pPrev;
-    s64 pNext;
-    s64 posX;
-    s64 posY;
-    s64 posZ;
-    s64 scale;
-    s64 alpha;
-    s64 flagMask;
-    s32 state;
-    u8 unk54[4];
-    s64 mode;
-    s64 counter;
-    s64 pTex;
-    s64 pAnim;
-    s64 pCallback;
-    s64 pUser;
-    s32 loopNum;
-    s32 alphaSpd;
-    s32 alphaMin;
-    u8 isActive;
-    u8 unk95[7];
-    s32 lifeTime;
-    f32 rotZ;
-    u8 pad_a4[4];
-    s64 unka4;
-    u8 unkac[24];
-    u8 unkc4;
-    u8 unkc5[7];
-    s32 velX;
-    f32 velY;
-    s64 unkd4;
-    u8 unkdc[44];
-    u8 pad_10c[4];
-    s64 fadeInTime;
-    s64 size;
-    s32 pivot;
-    s32 unk11c;
-    s64 unk120;
-};
-SIZE_ASSERT(fldTelop_tag, 304);
-OFFSET_ASSERT(fldTelop_tag, stateTime, 0);
-OFFSET_ASSERT(fldTelop_tag, elapsed, 8);
-OFFSET_ASSERT(fldTelop_tag, pPrev, 16);
-OFFSET_ASSERT(fldTelop_tag, pNext, 24);
-OFFSET_ASSERT(fldTelop_tag, posX, 32);
-OFFSET_ASSERT(fldTelop_tag, posY, 40);
-OFFSET_ASSERT(fldTelop_tag, posZ, 48);
-OFFSET_ASSERT(fldTelop_tag, scale, 56);
-OFFSET_ASSERT(fldTelop_tag, alpha, 64);
-OFFSET_ASSERT(fldTelop_tag, flagMask, 72);
-OFFSET_ASSERT(fldTelop_tag, state, 80);
-OFFSET_ASSERT(fldTelop_tag, unk54, 84);
-OFFSET_ASSERT(fldTelop_tag, mode, 88);
-OFFSET_ASSERT(fldTelop_tag, counter, 96);
-OFFSET_ASSERT(fldTelop_tag, pTex, 104);
-OFFSET_ASSERT(fldTelop_tag, pAnim, 112);
-OFFSET_ASSERT(fldTelop_tag, pCallback, 120);
-OFFSET_ASSERT(fldTelop_tag, pUser, 128);
-OFFSET_ASSERT(fldTelop_tag, loopNum, 136);
-OFFSET_ASSERT(fldTelop_tag, alphaSpd, 140);
-OFFSET_ASSERT(fldTelop_tag, alphaMin, 144);
-OFFSET_ASSERT(fldTelop_tag, isActive, 148);
-OFFSET_ASSERT(fldTelop_tag, unk95, 149);
-OFFSET_ASSERT(fldTelop_tag, lifeTime, 156);
-OFFSET_ASSERT(fldTelop_tag, rotZ, 160);
-OFFSET_ASSERT(fldTelop_tag, unka4, 168);
-OFFSET_ASSERT(fldTelop_tag, unkac, 176);
-OFFSET_ASSERT(fldTelop_tag, unkc4, 200);
-OFFSET_ASSERT(fldTelop_tag, unkc5, 201);
-OFFSET_ASSERT(fldTelop_tag, velX, 208);
-OFFSET_ASSERT(fldTelop_tag, velY, 212);
-OFFSET_ASSERT(fldTelop_tag, unkd4, 216);
-OFFSET_ASSERT(fldTelop_tag, unkdc, 224);
-OFFSET_ASSERT(fldTelop_tag, fadeInTime, 272);
-OFFSET_ASSERT(fldTelop_tag, size, 280);
-OFFSET_ASSERT(fldTelop_tag, pivot, 288);
-OFFSET_ASSERT(fldTelop_tag, unk11c, 292);
-OFFSET_ASSERT(fldTelop_tag, unk120, 296);
+    s64 stateTime; ///< 0x0
+    s64 elapsed; ///< 0x8
+    s64 pPrev; ///< 0x10
+    s64 pNext; ///< 0x18
+    s64 posX; ///< 0x20
+    s64 posY; ///< 0x28
+    s64 posZ; ///< 0x30
+    s64 scale; ///< 0x38
+    s64 alpha; ///< 0x40
+    s64 flagMask; ///< 0x48
+    s32 state; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    s64 mode; ///< 0x58
+    s64 counter; ///< 0x60
+    s64 pTex; ///< 0x68
+    s64 pAnim; ///< 0x70
+    s64 pCallback; ///< 0x78
+    s64 pUser; ///< 0x80
+    s32 loopNum; ///< 0x88
+    s32 alphaSpd; ///< 0x8C
+    s32 alphaMin; ///< 0x90
+    u8 isActive; ///< 0x94
+    u8 unk95[7]; ///< 0x95
+    s32 lifeTime; ///< 0x9C
+    f32 rotZ; ///< 0xA0
+    u8 pad_a4[4]; ///< 0xA4
+    s64 unka4; ///< 0xA8
+    u8 unkac[20]; ///< 0xB0
+    s8 isFinished; ///< 0xC4
+    u8 unkc5_[3]; ///< 0xC5
+    u8 unkc4; ///< 0xC8
+    u8 unkc5[3]; ///< 0xC9
+    s32 startScale; ///< 0xCC
+    s32 velX; ///< 0xD0
+    f32 velY; ///< 0xD4
+    s64 unkd4; ///< 0xD8
+    u8 unkdc[44]; ///< 0xE0
+    u8 pad_10c[4]; ///< 0x10C
+    s64 fadeInTime; ///< 0x110
+    s64 size; ///< 0x118
+    s32 pivot; ///< 0x120
+    s32 unk11c; ///< 0x124
+    s64 unk120; ///< 0x128
+} fldTelop;
+SIZE_ASSERT(fldTelop, 304);
+OFFSET_ASSERT(fldTelop, stateTime, 0);
+OFFSET_ASSERT(fldTelop, elapsed, 8);
+OFFSET_ASSERT(fldTelop, pPrev, 16);
+OFFSET_ASSERT(fldTelop, pNext, 24);
+OFFSET_ASSERT(fldTelop, posX, 32);
+OFFSET_ASSERT(fldTelop, posY, 40);
+OFFSET_ASSERT(fldTelop, posZ, 48);
+OFFSET_ASSERT(fldTelop, scale, 56);
+OFFSET_ASSERT(fldTelop, alpha, 64);
+OFFSET_ASSERT(fldTelop, flagMask, 72);
+OFFSET_ASSERT(fldTelop, state, 80);
+OFFSET_ASSERT(fldTelop, unk54, 84);
+OFFSET_ASSERT(fldTelop, mode, 88);
+OFFSET_ASSERT(fldTelop, counter, 96);
+OFFSET_ASSERT(fldTelop, pTex, 104);
+OFFSET_ASSERT(fldTelop, pAnim, 112);
+OFFSET_ASSERT(fldTelop, pCallback, 120);
+OFFSET_ASSERT(fldTelop, pUser, 128);
+OFFSET_ASSERT(fldTelop, loopNum, 136);
+OFFSET_ASSERT(fldTelop, alphaSpd, 140);
+OFFSET_ASSERT(fldTelop, alphaMin, 144);
+OFFSET_ASSERT(fldTelop, isActive, 148);
+OFFSET_ASSERT(fldTelop, unk95, 149);
+OFFSET_ASSERT(fldTelop, lifeTime, 156);
+OFFSET_ASSERT(fldTelop, rotZ, 160);
+OFFSET_ASSERT(fldTelop, unka4, 168);
+OFFSET_ASSERT(fldTelop, unkac, 176);
+OFFSET_ASSERT(fldTelop, isFinished, 196);
+OFFSET_ASSERT(fldTelop, unkc5_, 197);
+OFFSET_ASSERT(fldTelop, unkc4, 200);
+OFFSET_ASSERT(fldTelop, unkc5, 201);
+OFFSET_ASSERT(fldTelop, startScale, 204);
+OFFSET_ASSERT(fldTelop, velX, 208);
+OFFSET_ASSERT(fldTelop, velY, 212);
+OFFSET_ASSERT(fldTelop, unkd4, 216);
+OFFSET_ASSERT(fldTelop, unkdc, 224);
+OFFSET_ASSERT(fldTelop, fadeInTime, 272);
+OFFSET_ASSERT(fldTelop, size, 280);
+OFFSET_ASSERT(fldTelop, pivot, 288);
+OFFSET_ASSERT(fldTelop, unk11c, 292);
+OFFSET_ASSERT(fldTelop, unk120, 296);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 *fldScrPuzzleSetCount(fldScrPuzzleTask_tag *a0, s32 a1);
-u32 *fldDngWorkRelease(fldDngWork_tag *work);
-s64 fldInputUpdateSlotsShort(fldInputSlotsShort_tag *pInput);
+u32 *fldScrPuzzleSetCount(fldScrPuzzleTask *a0, s32 a1);
+u32 *fldDngWorkRelease(fldDngWork *work);
+s64 fldInputUpdateSlotsShort(fldInputSlotsShort *pInput);
 void fldInputSetAllEnable(u32 *a0, char a1);
 s64 fldScrPuzzleTaskStart(s64 a1, s64 a1_);
-s64 fldUpdate(gfdTask_tag *a1, f32 a1_);
-gfdTask_tag *fldScrPuzzleTaskFind(void);
+s64 fldUpdate(gfdTask *a1, f32 a1_);
+gfdTask *fldScrPuzzleTaskFind(void);
 s64 fldScrPuzzleParamCmd(s32 cmd, s32 arg, s32 index, s32 value, s32 *pResult);
 s64 fldObjGetTypeKey(void);
 void fldGameStateCapture(void);
 u32 *fldRefsRelease(u32 **a1);
-u32 *fldScrPasscodeSetLayout(fldScrPasscodeTask_tag *a0, s32 a1);
-u32 *fldRefWorkRelease(fldRefWorkSlotTable_tag *a0);
-s64 fldInputUpdatePair(fldInputPair_tag *pInput);
+u32 *fldScrPasscodeSetLayout(fldScrPasscodeTask *a0, s32 a1);
+u32 *fldRefWorkRelease(fldRefWorkSlotTable *a0);
+s64 fldInputUpdatePair(fldInputPair *pInput);
 void fldInputSetPairEnable(u32 *a0, char a1);
-u32 *fldInputHandlesRelease(fldInputHandles_tag *handles, char enable);
+u32 *fldInputHandlesRelease(fldInputHandles *handles, char enable);
 s64 fldScrPasscodeTaskStart(s64 a1, s64 a1_, s64 a3);
-s64 fldPasscodeUpdate(gfdTask_tag *a1);
-s64 fldPasscodeFree(gfdTask_tag *a0);
+s64 fldPasscodeUpdate(gfdTask *a1);
+s64 fldPasscodeFree(gfdTask *a0);
 s64 fldScrPasscodeGetResult(void);
-gfdTask_tag *fldScrPasscodeSetDone(void);
+gfdTask *fldScrPasscodeSetDone(void);
 s64 fldTenkeyCtrl(s32 mode, s32 op, u32 index);
 s64 fldRefObjGetTypeKey(void);
 void fldGameStateCaptureLite(void);
-void fldFloatMotionUpdate(fldLocalTelopAnim_tag *a0, f32 a1);
-s64 fldTelopInit(fldTelop_tag *a0);
-s64 fldLocalTelopUpdate(gfdTask_tag *result, long double a1);
-s64 fldLoadFreeWork(gfdTask_tag *a0);
+void fldFloatMotionUpdate(fldLocalTelopAnim *a0, f32 a1);
+s64 fldTelopInit(fldTelop *a0);
+s64 fldLocalTelopUpdate(gfdTask *result, long double a1);
+s64 fldLoadFreeWork(gfdTask *a0);
 s64 fldTelopStart(s64 msgNo);
 s64 fldScript_FLD_START_TELOP(void);
-void fldTelopDraw(long double a0, f64 a1, f64 a2, long double a3, s64 a4, fldTelopDraw_tag *a5);
+void fldTelopDraw(long double a0, f64 a1, f64 a2, long double a3, s64 a4, fldTelopDraw_t *a5);
 s64 fldQuadDrawRotated(f32 x, f32 y, f32 angle, f32 alpha);
 #ifdef __cplusplus
 }

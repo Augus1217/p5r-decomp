@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct NATTraversalReportInternalProtocolClient
+class NATTraversalReportInternalProtocolClient
 {
+public:
     // layout unknown: no IDB struct
-    s64 ExtractCallSpecificResults(nn_nex_Message*a0, nn_nex_ProtocolCallContext*a1);
+    s64 ExtractCallSpecificResults(nn::nex::Message *a0, nn::nex::ProtocolCallContext *a1);
     ~NATTraversalReportInternalProtocolClient();
     s64 CreateResponder() const;
 };

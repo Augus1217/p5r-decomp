@@ -3,49 +3,52 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcColorParam_tag
+/// Size 0x30.
+typedef struct appResrcColorParam_tag
 {
-    u8 useColor;
-    u8 useColorB;
-    u8 useSlotColors[4];
-    u8 pad_6[2];
-    f64 rgbA;
-    f64 rgbB;
-    f64 rgbC;
-    u8 rgbD[15];
-    u8 pad_2f[1];
-};
-SIZE_ASSERT(appResrcColorParam_tag, 48);
-OFFSET_ASSERT(appResrcColorParam_tag, useColor, 0);
-OFFSET_ASSERT(appResrcColorParam_tag, useColorB, 1);
-OFFSET_ASSERT(appResrcColorParam_tag, useSlotColors, 2);
-OFFSET_ASSERT(appResrcColorParam_tag, rgbA, 8);
-OFFSET_ASSERT(appResrcColorParam_tag, rgbB, 16);
-OFFSET_ASSERT(appResrcColorParam_tag, rgbC, 24);
-OFFSET_ASSERT(appResrcColorParam_tag, rgbD, 32);
+    u8 useColor; ///< 0x0
+    u8 useColorB; ///< 0x1
+    u8 useSlotColors[4]; ///< 0x2
+    u8 pad_6[2]; ///< 0x6
+    f64 rgbA; ///< 0x8
+    f64 rgbB; ///< 0x10
+    f64 rgbC; ///< 0x18
+    u8 rgbD[15]; ///< 0x20
+    u8 pad_2f[1]; ///< 0x2F
+} appResrcColorParam;
+SIZE_ASSERT(appResrcColorParam, 48);
+OFFSET_ASSERT(appResrcColorParam, useColor, 0);
+OFFSET_ASSERT(appResrcColorParam, useColorB, 1);
+OFFSET_ASSERT(appResrcColorParam, useSlotColors, 2);
+OFFSET_ASSERT(appResrcColorParam, rgbA, 8);
+OFFSET_ASSERT(appResrcColorParam, rgbB, 16);
+OFFSET_ASSERT(appResrcColorParam, rgbC, 24);
+OFFSET_ASSERT(appResrcColorParam, rgbD, 32);
 
-struct appResrcColorSet_tag
+/// Size 0x10.
+typedef struct appResrcColorSet_tag
 {
-    s32 id;
-    s32 entryCount;
-    s64 pEntries;
-};
-SIZE_ASSERT(appResrcColorSet_tag, 16);
-OFFSET_ASSERT(appResrcColorSet_tag, id, 0);
-OFFSET_ASSERT(appResrcColorSet_tag, entryCount, 4);
-OFFSET_ASSERT(appResrcColorSet_tag, pEntries, 8);
+    s32 id; ///< 0x0
+    s32 entryCount; ///< 0x4
+    s64 pEntries; ///< 0x8
+} appResrcColorSet;
+SIZE_ASSERT(appResrcColorSet, 16);
+OFFSET_ASSERT(appResrcColorSet, id, 0);
+OFFSET_ASSERT(appResrcColorSet, entryCount, 4);
+OFFSET_ASSERT(appResrcColorSet, pEntries, 8);
 
-struct appResrcNpcModel2_tag
+/// Size 0x330.
+typedef struct appResrcNpcModel2_tag
 {
-    s64 resourceKey;
-    u8 colorBackup[800];
-    s32 npcModelId;
-    u8 pad_32c[4];
-};
-SIZE_ASSERT(appResrcNpcModel2_tag, 816);
-OFFSET_ASSERT(appResrcNpcModel2_tag, resourceKey, 0);
-OFFSET_ASSERT(appResrcNpcModel2_tag, colorBackup, 8);
-OFFSET_ASSERT(appResrcNpcModel2_tag, npcModelId, 808);
+    s64 resourceKey; ///< 0x0
+    u8 colorBackup[800]; ///< 0x8
+    s32 npcModelId; ///< 0x328
+    u8 pad_32c[4]; ///< 0x32C
+} appResrcNpcModel2;
+SIZE_ASSERT(appResrcNpcModel2, 816);
+OFFSET_ASSERT(appResrcNpcModel2, resourceKey, 0);
+OFFSET_ASSERT(appResrcNpcModel2, colorBackup, 8);
+OFFSET_ASSERT(appResrcNpcModel2, npcModelId, 808);
 
 #ifdef __cplusplus
 extern "C" {
@@ -56,11 +59,11 @@ s64 *appResrcSlotFindOrAlloc(void *a0, u64 a1, s32 a2);
 s64 appResrcSlotGetLast(void *a0, s32 a1);
 s64 appResrcMobColorTableOpen(void);
 s64 appResrcMobColorTableRead(void);
-s64 appResrcColorParamSetup(appResrcUnit_tag *a1);
+s64 appResrcColorParamSetup(appResrcUnit *a1);
 s64 appResrcMobColorTableFind(s64 a1);
-s64 appResrcColorEntryPick(s32 a0, appResrcColorSet_tag *a1, s32 a2, s32 a3, gfdRGB_tag *a4);
-s64 appResrcMaterialColorApply(appResrcUnit_tag *a0, appResrcColorParam_tag *a1);
-s64 appResrcNpcApplyMobColor(appResrcNpcModel2_tag *a0);
+s64 appResrcColorEntryPick(s32 a0, appResrcColorSet *a1, s32 a2, s32 a3, gfdRGB *a4);
+s64 appResrcMaterialColorApply(appResrcUnit *a0, appResrcColorParam *a1);
+s64 appResrcNpcApplyMobColor(appResrcNpcModel2 *a0);
 #ifdef __cplusplus
 }
 #endif

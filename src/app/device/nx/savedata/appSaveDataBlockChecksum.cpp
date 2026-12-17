@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN24appSaveDataBlockChecksum7GetSizeEv); // __int64 appSaveDataBloc
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum7IsValidEv); // bool appSaveDataBlockChecksum::IsValid(appSaveDataBlockChecksum *this)
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum15IsValidChecksumEv); // bool appSaveDataBlockChecksum::IsValidChecksum(appSaveDataBlockChecksum *this)
 INCLUDE_ASM(_ZN24appSaveDataBlockChecksum10SwapEndianEv); // __int64 appSaveDataBlockChecksum::SwapEndian(appSaveDataBlockChecksum *this)
-INCLUDE_ASM(appDeviceCompareNodeKey); // __int64 appDeviceCompareNodeKey(appNodeKeyLeft_tag *, appNodeKeyRight_tag *)
+INCLUDE_ASM(appDeviceCompareNodeKey); // __int64 appDeviceCompareNodeKey(appNodeKeyLeft *, appNodeKeyRight *)

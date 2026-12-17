@@ -3,163 +3,169 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldBeBlockTail_tag
+/// Size 0x44.
+typedef struct fldBeBlockTail_tag
 {
-    u8 unk0[64];
-    s32 checksum;
-};
-SIZE_ASSERT(fldBeBlockTail_tag, 68);
-OFFSET_ASSERT(fldBeBlockTail_tag, unk0, 0);
-OFFSET_ASSERT(fldBeBlockTail_tag, checksum, 64);
+    u8 unk0[64]; ///< 0x0
+    s32 checksum; ///< 0x40
+} fldBeBlockTail;
+SIZE_ASSERT(fldBeBlockTail, 68);
+OFFSET_ASSERT(fldBeBlockTail, unk0, 0);
+OFFSET_ASSERT(fldBeBlockTail, checksum, 64);
 
-struct fldBeIntShortRecord_tag
+/// Size 0x24.
+typedef struct fldBeIntShortRecord_tag
 {
-    s16 flags;
-    s16 subType;
-    s32 posX;
-    s32 posY;
-    s32 posZ;
-    s32 scaleX;
-    s32 scaleY;
-    s16 minVal;
-    s16 maxVal;
-    s16 rangeX;
-    s16 rangeY;
-    s16 mode;
-    u8 pad_22[2];
-};
-SIZE_ASSERT(fldBeIntShortRecord_tag, 36);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, flags, 0);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, subType, 2);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, posX, 4);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, posY, 8);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, posZ, 12);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, scaleX, 16);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, scaleY, 20);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, minVal, 24);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, maxVal, 26);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, rangeX, 28);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, rangeY, 30);
-OFFSET_ASSERT(fldBeIntShortRecord_tag, mode, 32);
+    s16 flags; ///< 0x0
+    s16 subType; ///< 0x2
+    s32 posX; ///< 0x4
+    s32 posY; ///< 0x8
+    s32 posZ; ///< 0xC
+    s32 scaleX; ///< 0x10
+    s32 scaleY; ///< 0x14
+    s16 minVal; ///< 0x18
+    s16 maxVal; ///< 0x1A
+    s16 rangeX; ///< 0x1C
+    s16 rangeY; ///< 0x1E
+    s16 mode; ///< 0x20
+    u8 pad_22[2]; ///< 0x22
+} fldBeIntShortRecord;
+SIZE_ASSERT(fldBeIntShortRecord, 36);
+OFFSET_ASSERT(fldBeIntShortRecord, flags, 0);
+OFFSET_ASSERT(fldBeIntShortRecord, subType, 2);
+OFFSET_ASSERT(fldBeIntShortRecord, posX, 4);
+OFFSET_ASSERT(fldBeIntShortRecord, posY, 8);
+OFFSET_ASSERT(fldBeIntShortRecord, posZ, 12);
+OFFSET_ASSERT(fldBeIntShortRecord, scaleX, 16);
+OFFSET_ASSERT(fldBeIntShortRecord, scaleY, 20);
+OFFSET_ASSERT(fldBeIntShortRecord, minVal, 24);
+OFFSET_ASSERT(fldBeIntShortRecord, maxVal, 26);
+OFFSET_ASSERT(fldBeIntShortRecord, rangeX, 28);
+OFFSET_ASSERT(fldBeIntShortRecord, rangeY, 30);
+OFFSET_ASSERT(fldBeIntShortRecord, mode, 32);
 
-struct fldBeIntTableRecord_tag
+/// Size 0x24.
+typedef struct fldBeIntTableRecord_tag
 {
-    s16 count;
-    u8 unk2[2];
-    s32 id;
-    s32 offset;
-    s32 size;
-    s32 stride;
-    s32 minX;
-    s32 maxX;
-    s32 minY;
-    s32 maxY;
-};
-SIZE_ASSERT(fldBeIntTableRecord_tag, 36);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, count, 0);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, unk2, 2);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, id, 4);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, offset, 8);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, size, 12);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, stride, 16);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, minX, 20);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, maxX, 24);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, minY, 28);
-OFFSET_ASSERT(fldBeIntTableRecord_tag, maxY, 32);
+    s16 count; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 id; ///< 0x4
+    s32 offset; ///< 0x8
+    s32 size; ///< 0xC
+    s32 stride; ///< 0x10
+    s32 minX; ///< 0x14
+    s32 maxX; ///< 0x18
+    s32 minY; ///< 0x1C
+    s32 maxY; ///< 0x20
+} fldBeIntTableRecord;
+SIZE_ASSERT(fldBeIntTableRecord, 36);
+OFFSET_ASSERT(fldBeIntTableRecord, count, 0);
+OFFSET_ASSERT(fldBeIntTableRecord, unk2, 2);
+OFFSET_ASSERT(fldBeIntTableRecord, id, 4);
+OFFSET_ASSERT(fldBeIntTableRecord, offset, 8);
+OFFSET_ASSERT(fldBeIntTableRecord, size, 12);
+OFFSET_ASSERT(fldBeIntTableRecord, stride, 16);
+OFFSET_ASSERT(fldBeIntTableRecord, minX, 20);
+OFFSET_ASSERT(fldBeIntTableRecord, maxX, 24);
+OFFSET_ASSERT(fldBeIntTableRecord, minY, 28);
+OFFSET_ASSERT(fldBeIntTableRecord, maxY, 32);
 
-struct fldBeMixedTable_tag
+/// Size 0x30.
+typedef struct fldBeMixedTable_tag
 {
-    s16 kind;
-    s16 subKind;
-    s16 left;
-    s16 top;
-    s16 right;
-    s16 bottom;
-    s16 originX;
-    s16 originY;
-    s16 layer;
-    u8 unk12[2];
-    s32 tableOffset;
-    s32 tableSize;
-    s16 startFrame;
-    s16 endFrame;
-    s32 dataOffset;
-    s32 dataLen;
-    s16 weight;
-    s16 priority;
-    s16 groupId;
-    u8 pad_2e[2];
-};
-SIZE_ASSERT(fldBeMixedTable_tag, 48);
-OFFSET_ASSERT(fldBeMixedTable_tag, kind, 0);
-OFFSET_ASSERT(fldBeMixedTable_tag, subKind, 2);
-OFFSET_ASSERT(fldBeMixedTable_tag, left, 4);
-OFFSET_ASSERT(fldBeMixedTable_tag, top, 6);
-OFFSET_ASSERT(fldBeMixedTable_tag, right, 8);
-OFFSET_ASSERT(fldBeMixedTable_tag, bottom, 10);
-OFFSET_ASSERT(fldBeMixedTable_tag, originX, 12);
-OFFSET_ASSERT(fldBeMixedTable_tag, originY, 14);
-OFFSET_ASSERT(fldBeMixedTable_tag, layer, 16);
-OFFSET_ASSERT(fldBeMixedTable_tag, unk12, 18);
-OFFSET_ASSERT(fldBeMixedTable_tag, tableOffset, 20);
-OFFSET_ASSERT(fldBeMixedTable_tag, tableSize, 24);
-OFFSET_ASSERT(fldBeMixedTable_tag, startFrame, 28);
-OFFSET_ASSERT(fldBeMixedTable_tag, endFrame, 30);
-OFFSET_ASSERT(fldBeMixedTable_tag, dataOffset, 32);
-OFFSET_ASSERT(fldBeMixedTable_tag, dataLen, 36);
-OFFSET_ASSERT(fldBeMixedTable_tag, weight, 40);
-OFFSET_ASSERT(fldBeMixedTable_tag, priority, 42);
-OFFSET_ASSERT(fldBeMixedTable_tag, groupId, 44);
+    s16 kind; ///< 0x0
+    s16 subKind; ///< 0x2
+    s16 left; ///< 0x4
+    s16 top; ///< 0x6
+    s16 right; ///< 0x8
+    s16 bottom; ///< 0xA
+    s16 originX; ///< 0xC
+    s16 originY; ///< 0xE
+    s16 layer; ///< 0x10
+    u8 unk12[2]; ///< 0x12
+    s32 tableOffset; ///< 0x14
+    s32 tableSize; ///< 0x18
+    s16 startFrame; ///< 0x1C
+    s16 endFrame; ///< 0x1E
+    s32 dataOffset; ///< 0x20
+    s32 dataLen; ///< 0x24
+    s16 weight; ///< 0x28
+    s16 priority; ///< 0x2A
+    s16 groupId; ///< 0x2C
+    u8 pad_2e[2]; ///< 0x2E
+} fldBeMixedTable;
+SIZE_ASSERT(fldBeMixedTable, 48);
+OFFSET_ASSERT(fldBeMixedTable, kind, 0);
+OFFSET_ASSERT(fldBeMixedTable, subKind, 2);
+OFFSET_ASSERT(fldBeMixedTable, left, 4);
+OFFSET_ASSERT(fldBeMixedTable, top, 6);
+OFFSET_ASSERT(fldBeMixedTable, right, 8);
+OFFSET_ASSERT(fldBeMixedTable, bottom, 10);
+OFFSET_ASSERT(fldBeMixedTable, originX, 12);
+OFFSET_ASSERT(fldBeMixedTable, originY, 14);
+OFFSET_ASSERT(fldBeMixedTable, layer, 16);
+OFFSET_ASSERT(fldBeMixedTable, unk12, 18);
+OFFSET_ASSERT(fldBeMixedTable, tableOffset, 20);
+OFFSET_ASSERT(fldBeMixedTable, tableSize, 24);
+OFFSET_ASSERT(fldBeMixedTable, startFrame, 28);
+OFFSET_ASSERT(fldBeMixedTable, endFrame, 30);
+OFFSET_ASSERT(fldBeMixedTable, dataOffset, 32);
+OFFSET_ASSERT(fldBeMixedTable, dataLen, 36);
+OFFSET_ASSERT(fldBeMixedTable, weight, 40);
+OFFSET_ASSERT(fldBeMixedTable, priority, 42);
+OFFSET_ASSERT(fldBeMixedTable, groupId, 44);
 
-struct fldPersonaStatusViewWork_tag
+/// Size 0x38.
+typedef struct fldPersonaStatusViewWork_tag
 {
-    u8 flags;
-    u8 unk1[7];
-    s64 pTask;
-    u8 unk10[2];
-    s16 personaId;
-    u8 unk14[12];
-    s16 listIndex;
-    u8 personaIds[20];
-    s16 listCount;
-};
-SIZE_ASSERT(fldPersonaStatusViewWork_tag, 56);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, flags, 0);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, unk1, 1);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, pTask, 8);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, unk10, 16);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, personaId, 18);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, unk14, 20);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, listIndex, 32);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, personaIds, 34);
-OFFSET_ASSERT(fldPersonaStatusViewWork_tag, listCount, 54);
+    u8 flags; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pTask; ///< 0x8
+    u8 unk10[2]; ///< 0x10
+    s16 personaId; ///< 0x12
+    u8 unk14[12]; ///< 0x14
+    s16 listIndex; ///< 0x20
+    u8 personaIds[20]; ///< 0x22
+    s16 listCount; ///< 0x36
+} fldPersonaStatusViewWork;
+SIZE_ASSERT(fldPersonaStatusViewWork, 56);
+OFFSET_ASSERT(fldPersonaStatusViewWork, flags, 0);
+OFFSET_ASSERT(fldPersonaStatusViewWork, unk1, 1);
+OFFSET_ASSERT(fldPersonaStatusViewWork, pTask, 8);
+OFFSET_ASSERT(fldPersonaStatusViewWork, unk10, 16);
+OFFSET_ASSERT(fldPersonaStatusViewWork, personaId, 18);
+OFFSET_ASSERT(fldPersonaStatusViewWork, unk14, 20);
+OFFSET_ASSERT(fldPersonaStatusViewWork, listIndex, 32);
+OFFSET_ASSERT(fldPersonaStatusViewWork, personaIds, 34);
+OFFSET_ASSERT(fldPersonaStatusViewWork, listCount, 54);
 
-struct fldSwapLeadRecord_tag
+/// Size 0x8.
+typedef struct fldSwapLeadRecord_tag
 {
-    s16 tieBreak;
-    u8 unk2[2];
-    s32 sortKey;
-};
-SIZE_ASSERT(fldSwapLeadRecord_tag, 8);
-OFFSET_ASSERT(fldSwapLeadRecord_tag, tieBreak, 0);
-OFFSET_ASSERT(fldSwapLeadRecord_tag, unk2, 2);
-OFFSET_ASSERT(fldSwapLeadRecord_tag, sortKey, 4);
+    s16 tieBreak; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s32 sortKey; ///< 0x4
+} fldSwapLeadRecord_t;
+SIZE_ASSERT(fldSwapLeadRecord_t, 8);
+OFFSET_ASSERT(fldSwapLeadRecord_t, tieBreak, 0);
+OFFSET_ASSERT(fldSwapLeadRecord_t, unk2, 2);
+OFFSET_ASSERT(fldSwapLeadRecord_t, sortKey, 4);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *fldMapPosByteSwap(fldMapPos_tag *a0);
-u16 *fldMapPosByteSwapEntry(fldMapPos_tag *a0);
-u16 *fldMapPosByteSwapNode(fldMapPos_tag *a0);
-u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord_tag *a0);
-u16 *fldBeMixedTableSwap(fldBeMixedTable_tag *a0);
+u16 *fldMapPosByteSwap(fldMapPos_t *a0);
+u16 *fldMapPosByteSwapEntry(fldMapPos_t *a0);
+u16 *fldMapPosByteSwapNode(fldMapPos_t *a0);
+u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *a0);
+u16 *fldBeMixedTableSwap(fldBeMixedTable *a0);
 u16 *fldBeWordSwap(u16 *result);
-u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord_tag *a0);
-s64 fldBeBlockTailSwap(fldBeBlockTail_tag *a0);
-u16 *fldBe16QuadSwapAlt(fldBe16Quad_tag *a0);
-u16 *fldMapPosByteSwapLink(fldMapPos_tag *a0);
-s64 fldSwapLeadRecordCompare(fldSwapLeadRecord_tag *a0, fldSwapLeadRecord_tag *a1);
-void fldPersonaStatusViewSwitchPersona(fldPersonaStatusViewWork_tag *a0);
+u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0);
+s64 fldBeBlockTailSwap(fldBeBlockTail *a0);
+u16 *fldBe16QuadSwapAlt(fldBe16Quad *a0);
+u16 *fldMapPosByteSwapLink(fldMapPos_t *a0);
+s64 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1);
+void fldPersonaStatusViewSwitchPersona(fldPersonaStatusViewWork *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -4,14 +4,38 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexCreateSessionSetting
+/// Size 0x450.
+class NexCreateSessionSetting
 {
-    u8 m_unk0[564];
-    s32 m_unk234;
-    u8 m_unk238;
-    u8 m_unk239[527];
-    s32 m_unk448;
-    u8 m_unk44c[4];
+public:
+    u8 m_unk0[564]; ///< 0x0
+    s32 m_maxParticipants; ///< 0x234
+    u8 m_isOpen; ///< 0x238
+    s8 m_isPrivate; ///< 0x239
+    u8 m_unk23a[2]; ///< 0x23A
+    u32 m_joinPolicy; ///< 0x23C
+    u32 m_matchFlags; ///< 0x240
+    u32 m_searchFlags; ///< 0x244
+    s8 m_isAnonymous; ///< 0x248
+    u8 m_unk249[95]; ///< 0x249
+    s16 m_gameType; ///< 0x2A8
+    u8 m_unk2aa[2]; ///< 0x2AA
+    u32 m_attributeFlags; ///< 0x2AC
+    u8 m_unk2b0[176]; ///< 0x2B0
+    u32 m_timeout; ///< 0x360
+    u8 m_unk364[4]; ///< 0x364
+    nn::pia::common::String *m_pComment; ///< 0x368
+    s64 m_pAttributes; ///< 0x370
+    s32 m_attributeNum; ///< 0x378
+    u8 m_unk37c[4]; ///< 0x37C
+    nn::pia::common::String *m_pPassword; ///< 0x380
+    s64 m_pTagList; ///< 0x388
+    s32 m_tagNum; ///< 0x390
+    u8 m_unk394[180]; ///< 0x394
+    s32 m_flags; ///< 0x448
+    u8 m_unk44c[3]; ///< 0x44C
+    s8 m_isSecure; ///< 0x44F
+
     NexCreateSessionSetting();
     ~NexCreateSessionSetting();
     s64 Destroy();
@@ -25,8 +49,8 @@ struct NexCreateSessionSetting
     s64 IsSetSessionMatchmakeKeyword() const;
     s64 GetAttribute(unsigned int a0) const;
     s64 IsSetAttribute(unsigned int a0) const;
-    nn_pia_Result SetApplicationData(void const*a0, unsigned int a1);
-    nn_pia_Result GetApplicationData(void*a0, unsigned int a1) const;
+    nn::pia::Result SetApplicationData(void const*a0, unsigned int a1);
+    nn::pia::Result GetApplicationData(void *a0, unsigned int a1) const;
     s64 GetApplicationDataSize() const;
     s64 IsSetApplicationData() const;
     s64 GetSessionUserPassword() const;
@@ -49,7 +73,7 @@ struct NexCreateSessionSetting
     s64 GetOverrideIpAddress() const;
     s64 IsSetOverrideIpAddress() const;
     s64 IsSetScoreBasedParameter() const;
-    s64 CopyApplicationDataToVector(void*a0) const;
+    s64 CopyApplicationDataToVector(void *a0) const;
     s64 GetExtraParticipantNum() const;
     s64 GetCommunityId() const;
     s64 IsSetCommunityId() const;
@@ -58,10 +82,31 @@ struct NexCreateSessionSetting
     s64 IsSetGameMode();
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NexCreateSessionSetting, 1104);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk234, 564);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk238, 568);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk239, 569);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk448, 1096);
-OFFSET_ASSERT(nn_pia_nex_NexCreateSessionSetting, m_unk44c, 1100);
+SIZE_ASSERT(nn::pia::nex::NexCreateSessionSetting, 1104);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk0, 0);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_maxParticipants, 564);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_isOpen, 568);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_isPrivate, 569);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk23a, 570);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_joinPolicy, 572);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_matchFlags, 576);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_searchFlags, 580);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_isAnonymous, 584);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk249, 585);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_gameType, 680);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk2aa, 682);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_attributeFlags, 684);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk2b0, 688);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_timeout, 864);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk364, 868);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_pComment, 872);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_pAttributes, 880);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_attributeNum, 888);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk37c, 892);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_pPassword, 896);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_pTagList, 904);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_tagNum, 912);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk394, 916);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_flags, 1096);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_unk44c, 1100);
+OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, m_isSecure, 1103);

@@ -3,44 +3,48 @@
 #include "types.h"
 #include "forward.h"
 
-struct msnCompleteDrawWork_tag
+/// Size 0x28.
+typedef struct msnCompleteDrawWork_tag
 {
-    u8 unk0[16];
-    s16 stateFlags;
-    s16 step;
-    u8 unk14[4];
-    s64 pTex;
-    s16 drawFlags;
-    s16 subStep;
-    u8 unk24[4];
-};
-SIZE_ASSERT(msnCompleteDrawWork_tag, 40);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, stateFlags, 16);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, step, 18);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, unk14, 20);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, pTex, 24);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, drawFlags, 32);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, subStep, 34);
-OFFSET_ASSERT(msnCompleteDrawWork_tag, unk24, 36);
+    s16 flags; ///< 0x0
+    u8 unk2[14]; ///< 0x2
+    s16 stateFlags; ///< 0x10
+    s16 step; ///< 0x12
+    u8 unk14[4]; ///< 0x14
+    s64 pTex; ///< 0x18
+    s16 drawFlags; ///< 0x20
+    s16 subStep; ///< 0x22
+    u8 unk24[4]; ///< 0x24
+} msnCompleteDrawWork;
+SIZE_ASSERT(msnCompleteDrawWork, 40);
+OFFSET_ASSERT(msnCompleteDrawWork, flags, 0);
+OFFSET_ASSERT(msnCompleteDrawWork, unk2, 2);
+OFFSET_ASSERT(msnCompleteDrawWork, stateFlags, 16);
+OFFSET_ASSERT(msnCompleteDrawWork, step, 18);
+OFFSET_ASSERT(msnCompleteDrawWork, unk14, 20);
+OFFSET_ASSERT(msnCompleteDrawWork, pTex, 24);
+OFFSET_ASSERT(msnCompleteDrawWork, drawFlags, 32);
+OFFSET_ASSERT(msnCompleteDrawWork, subStep, 34);
+OFFSET_ASSERT(msnCompleteDrawWork, unk24, 36);
 
-struct msnCompleteStage_tag
+/// Size 0x50.
+typedef struct msnCompleteStage_tag
 {
-    u8 unk0[72];
-    s64 pTexState;
-};
-SIZE_ASSERT(msnCompleteStage_tag, 80);
-OFFSET_ASSERT(msnCompleteStage_tag, unk0, 0);
-OFFSET_ASSERT(msnCompleteStage_tag, pTexState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pTexState; ///< 0x48
+} msnCompleteStage;
+SIZE_ASSERT(msnCompleteStage, 80);
+OFFSET_ASSERT(msnCompleteStage, unk0, 0);
+OFFSET_ASSERT(msnCompleteStage, pTexState, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *msnCompleteStart(void);
-s64 msnCompleteProc(msnCompleteStage_tag *a0, s64 a1, s64 a3, s64 a4);
-void msnCompleteDell(gfdTask_tag *id);
+gfdTask *msnCompleteStart(void);
+s64 msnCompleteProc(msnCompleteStage *a0, s64 a1, s64 a3, s64 a4);
+void msnCompleteDell(gfdTask *id);
 char checkMsnComplete(void);
-void msnCompleteRenderCallback(s64 a0, msnCompleteDrawWork_tag *a1);
+void msnCompleteRenderCallback(s64 a0, msnCompleteDrawWork *a1);
 #ifdef __cplusplus
 }
 #endif

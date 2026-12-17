@@ -5,39 +5,39 @@
 
 #ifdef __cplusplus
 namespace nn { namespace nex { 
-struct DDLDeclarations
+class DDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     DDLDeclarations(bool a0);
     ~DDLDeclarations();
     s64 Delete();
 };
 } }
-#else
 #endif
 
 #ifdef __cplusplus
 namespace nn { namespace nex { 
-struct OnlineCoreDDLDeclarations
+class OnlineCoreDDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     s64 Init();
     ~OnlineCoreDDLDeclarations();
 };
 } }
-#else
 #endif
 
 #ifdef __cplusplus
 namespace nn { namespace nex { 
-struct STLExtDDLDeclarations
+class STLExtDDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     s64 Init();
     ~STLExtDDLDeclarations();
 };
 } }
-#else
 #endif
 
 #ifdef __cplusplus

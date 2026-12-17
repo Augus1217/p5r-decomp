@@ -4,18 +4,20 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct DataStoreLogicServerClientInterface
+class DataStoreLogicServerClientInterface
 {
+public:
     // layout unknown: no IDB struct
-    bool GetPersistenceInfos(nn_nex_ProtocolCallContext*a0, unsigned long a3, nn_nex_qVector*a4, nn_nex_qVector*a5, nn_nex_qVector*a6);
-    bool UnperpetuateObject(nn_nex_ProtocolCallContext*a0, unsigned short a3, bool a4);
-    bool GetPasswordInfo(nn_nex_ProtocolCallContext*a0, unsigned long a3, nn_nex_DataStorePasswordInfo*a4);
+    bool GetPersistenceInfos(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::qVector<> *a4, nn::nex::qVector<> *a5, nn::nex::qVector<> *a6);
+    bool UnperpetuateObject(nn::nex::ProtocolCallContext *a0, unsigned short a3, bool a4);
+    bool GetPasswordInfo(nn::nex::ProtocolCallContext *a0, unsigned long a3, nn::nex::DataStorePasswordInfo *a4);
 };
 } }
 
 namespace nn { namespace nex { 
-struct DataStorePersistenceInfo
+class DataStorePersistenceInfo
 {
+public:
     // layout unknown: no IDB struct
     ~DataStorePersistenceInfo();
 };

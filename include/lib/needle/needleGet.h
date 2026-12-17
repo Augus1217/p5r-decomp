@@ -4,188 +4,211 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct ResourceFactory
+class ResourceFactory
 {
+public:
     // layout unknown: no IDB struct
-    s64 CreateTexture2D(needleTextureCreateDesc_tag*a0);
-    s64 CreateTexture3D(needleTextureCreateDesc_tag*a0);
-    s64 CreateShaderResourceView(needleViewDesc_tag*a0, needleQueryObjectSrv_tag*a1);
-    s64 CreateRenderTargetView(needleViewDesc_tag*a0, needleQueryObjectRtv_tag*a1);
-    s64 CreateDepthStencilView(needleResource_tag**a0, needleQueryObjectDsv_tag*a1);
-    s64 CreateVertexBuffer(needleBufferCreateDesc_tag*a0);
-    s64 CreateIndexBuffer(needleBufferCreateDesc_tag*a0);
-    s64 CreateConstantBuffer(needleBufferLookupDesc_tag*a0);
-    s64 CreateInputLayout(needleInputLayoutDesc_tag*a0);
-    s64 InitStateDesc(needleStateDescInit_tag*a0);
-    u64 *CreatePipelineState(needleRenderContextView_tag*a0, long*a1, long a2, long a3, int a4, unsigned int a5);
-    s64 *CalcPlacementLayout(long a0, unsigned int a1, needleShaderAllocInfo_tag*a2);
+    s64 CreateTexture2D(needleTextureCreateDesc *a0);
+    s64 CreateTexture3D(needleTextureCreateDesc *a0);
+    s64 CreateShaderResourceView(needleViewDesc *a0, needleQueryObjectSrv *a1);
+    s64 CreateRenderTargetView(needleViewDesc *a0, needleQueryObjectRtv *a1);
+    s64 CreateDepthStencilView(needleResource **a0, needleQueryObjectDsv *a1);
+    s64 CreateVertexBuffer(needleBufferCreateDesc *a0);
+    s64 CreateIndexBuffer(needleBufferCreateDesc *a0);
+    s64 CreateConstantBuffer(needleBufferLookupDesc *a0);
+    s64 CreateInputLayout(needleInputLayoutDesc *a0);
+    s64 InitStateDesc(needleStateDescInit *a0);
+    u64 *CreatePipelineState(needleRenderContextView *a0, long *a1, long a2, long a3, int a4, unsigned int a5);
+    s64 *CalcPlacementLayout(long a0, unsigned int a1, needleShaderAllocInfo *a2);
 };
 } }
 
-struct needleQueryObjectDsv_tag
+/// Size 0x8.
+typedef struct needleQueryObjectDsv_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleQueryObjectDsv_tag, 8);
-OFFSET_ASSERT(needleQueryObjectDsv_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} needleQueryObjectDsv;
+SIZE_ASSERT(needleQueryObjectDsv, 8);
+OFFSET_ASSERT(needleQueryObjectDsv, pVtable, 0);
 
-struct needleQueryObjectRtv_tag
+/// Size 0x8.
+typedef struct needleQueryObjectRtv_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleQueryObjectRtv_tag, 8);
-OFFSET_ASSERT(needleQueryObjectRtv_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} needleQueryObjectRtv;
+SIZE_ASSERT(needleQueryObjectRtv, 8);
+OFFSET_ASSERT(needleQueryObjectRtv, pVtable, 0);
 
-struct needleQueryObjectSrv_tag
+/// Size 0x8.
+typedef struct needleQueryObjectSrv_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleQueryObjectSrv_tag, 8);
-OFFSET_ASSERT(needleQueryObjectSrv_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} needleQueryObjectSrv;
+SIZE_ASSERT(needleQueryObjectSrv, 8);
+OFFSET_ASSERT(needleQueryObjectSrv, pVtable, 0);
 
-struct needleRenderContextTargets_tag
+/// Size 0x1010.
+typedef struct needleRenderContextTargets_tag
 {
-    u8 unk0[4096];
-    u8 rtIdx;
-    u8 dsIdx;
-    u8 unk1002[6];
-    s64 pDevice;
-};
-SIZE_ASSERT(needleRenderContextTargets_tag, 4112);
-OFFSET_ASSERT(needleRenderContextTargets_tag, unk0, 0);
-OFFSET_ASSERT(needleRenderContextTargets_tag, rtIdx, 4096);
-OFFSET_ASSERT(needleRenderContextTargets_tag, dsIdx, 4097);
-OFFSET_ASSERT(needleRenderContextTargets_tag, unk1002, 4098);
-OFFSET_ASSERT(needleRenderContextTargets_tag, pDevice, 4104);
+    u8 unk0[4096]; ///< 0x0
+    u8 rtIdx; ///< 0x1000
+    u8 dsIdx; ///< 0x1001
+    u8 unk1002[6]; ///< 0x1002
+    s64 pDevice; ///< 0x1008
+} needleRenderContextTargets;
+SIZE_ASSERT(needleRenderContextTargets, 4112);
+OFFSET_ASSERT(needleRenderContextTargets, unk0, 0);
+OFFSET_ASSERT(needleRenderContextTargets, rtIdx, 4096);
+OFFSET_ASSERT(needleRenderContextTargets, dsIdx, 4097);
+OFFSET_ASSERT(needleRenderContextTargets, unk1002, 4098);
+OFFSET_ASSERT(needleRenderContextTargets, pDevice, 4104);
 
-struct needleResourceSubmitter1_tag
+/// Size 0x8.
+typedef struct needleResourceSubmitter1_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleResourceSubmitter1_tag, 8);
-OFFSET_ASSERT(needleResourceSubmitter1_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} needleResourceSubmitter1;
+SIZE_ASSERT(needleResourceSubmitter1, 8);
+OFFSET_ASSERT(needleResourceSubmitter1, pVtable, 0);
 
-struct needleResourceSubmitter2_tag
+/// Size 0x8.
+typedef struct needleResourceSubmitter2_tag
 {
-    s64 pVtable;
-};
-SIZE_ASSERT(needleResourceSubmitter2_tag, 8);
-OFFSET_ASSERT(needleResourceSubmitter2_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} needleResourceSubmitter2;
+SIZE_ASSERT(needleResourceSubmitter2, 8);
+OFFSET_ASSERT(needleResourceSubmitter2, pVtable, 0);
 
-struct needleSamplerCreateInfo_tag
+/// Size 0x58.
+typedef struct needleSamplerCreateInfo_tag
 {
-    u8 unk0[56];
-    s32 unk38;
-    u8 unk3c[4];
-    s32 unk40;
-    u8 unk44[4];
-    s32 unk48;
-    u8 unk4c[4];
-    s32 unk50;
-    u8 unk54[4];
-};
-SIZE_ASSERT(needleSamplerCreateInfo_tag, 88);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk0, 0);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk38, 56);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk3c, 60);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk40, 64);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk44, 68);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk48, 72);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk4c, 76);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk50, 80);
-OFFSET_ASSERT(needleSamplerCreateInfo_tag, unk54, 84);
+    u8 unk0[28]; ///< 0x0
+    s32 deviceSetting; ///< 0x1C
+    s32 samplerMode; ///< 0x20
+    s32 samplerFlags; ///< 0x24
+    s32 samplerCount; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    s32 unk38; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    s32 unk40; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+    s32 unk48; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    s32 unk50; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} needleSamplerCreateInfo;
+SIZE_ASSERT(needleSamplerCreateInfo, 88);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk0, 0);
+OFFSET_ASSERT(needleSamplerCreateInfo, deviceSetting, 28);
+OFFSET_ASSERT(needleSamplerCreateInfo, samplerMode, 32);
+OFFSET_ASSERT(needleSamplerCreateInfo, samplerFlags, 36);
+OFFSET_ASSERT(needleSamplerCreateInfo, samplerCount, 40);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk2c, 44);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk38, 56);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk3c, 60);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk40, 64);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk44, 68);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk48, 72);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk4c, 76);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk50, 80);
+OFFSET_ASSERT(needleSamplerCreateInfo, unk54, 84);
 
-struct needleTextureCreateDesc_tag
+/// Size 0x70.
+typedef struct needleTextureCreateDesc_tag
 {
-    u8 unk0[8];
-    s64 width;
-    s64 height;
-    s64 depth;
-    s64 pData;
-    s64 dataSize;
-    s64 mipNum;
-    s64 layerNum;
-    s64 flags;
-    s64 pOwner;
-    s64 pAllocator;
-    s64 pHeap;
-    s64 pCallback;
-    s64 userData;
-};
-SIZE_ASSERT(needleTextureCreateDesc_tag, 112);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, unk0, 0);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, width, 8);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, height, 16);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, depth, 24);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, pData, 32);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, dataSize, 40);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, mipNum, 48);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, layerNum, 56);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, flags, 64);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, pOwner, 72);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, pAllocator, 80);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, pHeap, 88);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, pCallback, 96);
-OFFSET_ASSERT(needleTextureCreateDesc_tag, userData, 104);
+    s64 format; ///< 0x0
+    s64 width; ///< 0x8
+    s64 height; ///< 0x10
+    s64 depth; ///< 0x18
+    s64 pData; ///< 0x20
+    s64 dataSize; ///< 0x28
+    s64 mipNum; ///< 0x30
+    s64 layerNum; ///< 0x38
+    s64 flags; ///< 0x40
+    s64 pOwner; ///< 0x48
+    s64 pAllocator; ///< 0x50
+    s64 pHeap; ///< 0x58
+    s64 pCallback; ///< 0x60
+    s64 userData; ///< 0x68
+} needleTextureCreateDesc;
+SIZE_ASSERT(needleTextureCreateDesc, 112);
+OFFSET_ASSERT(needleTextureCreateDesc, format, 0);
+OFFSET_ASSERT(needleTextureCreateDesc, width, 8);
+OFFSET_ASSERT(needleTextureCreateDesc, height, 16);
+OFFSET_ASSERT(needleTextureCreateDesc, depth, 24);
+OFFSET_ASSERT(needleTextureCreateDesc, pData, 32);
+OFFSET_ASSERT(needleTextureCreateDesc, dataSize, 40);
+OFFSET_ASSERT(needleTextureCreateDesc, mipNum, 48);
+OFFSET_ASSERT(needleTextureCreateDesc, layerNum, 56);
+OFFSET_ASSERT(needleTextureCreateDesc, flags, 64);
+OFFSET_ASSERT(needleTextureCreateDesc, pOwner, 72);
+OFFSET_ASSERT(needleTextureCreateDesc, pAllocator, 80);
+OFFSET_ASSERT(needleTextureCreateDesc, pHeap, 88);
+OFFSET_ASSERT(needleTextureCreateDesc, pCallback, 96);
+OFFSET_ASSERT(needleTextureCreateDesc, userData, 104);
 
-struct needleTextureObject_tag
+/// Size 0x1A0.
+typedef struct needleTextureObject_tag
 {
-    u8 unk0[392];
-    s32 width;
-    s32 height;
-    s32 depth;
-    s32 mipNum;
-    s32 layerNum;
-    s32 flags;
-};
-SIZE_ASSERT(needleTextureObject_tag, 416);
-OFFSET_ASSERT(needleTextureObject_tag, unk0, 0);
-OFFSET_ASSERT(needleTextureObject_tag, width, 392);
-OFFSET_ASSERT(needleTextureObject_tag, height, 396);
-OFFSET_ASSERT(needleTextureObject_tag, depth, 400);
-OFFSET_ASSERT(needleTextureObject_tag, mipNum, 404);
-OFFSET_ASSERT(needleTextureObject_tag, layerNum, 408);
-OFFSET_ASSERT(needleTextureObject_tag, flags, 412);
+    u8 unk0[392]; ///< 0x0
+    s32 width; ///< 0x188
+    s32 height; ///< 0x18C
+    s32 depth; ///< 0x190
+    s32 mipNum; ///< 0x194
+    s32 layerNum; ///< 0x198
+    s32 flags; ///< 0x19C
+} needleTextureObject;
+SIZE_ASSERT(needleTextureObject, 416);
+OFFSET_ASSERT(needleTextureObject, unk0, 0);
+OFFSET_ASSERT(needleTextureObject, width, 392);
+OFFSET_ASSERT(needleTextureObject, height, 396);
+OFFSET_ASSERT(needleTextureObject, depth, 400);
+OFFSET_ASSERT(needleTextureObject, mipNum, 404);
+OFFSET_ASSERT(needleTextureObject, layerNum, 408);
+OFFSET_ASSERT(needleTextureObject, flags, 412);
 
-struct needleViewDesc_tag
+/// Size 0x48.
+typedef struct needleViewDesc_tag
 {
-    u8 enabled;
-    u8 unk1[7];
-    s64 pColorTarget;
-    s64 pDepthTarget;
-    s64 pResource;
-    u8 unk20[16];
-    s32 unk30;
-    u8 unk34[12];
-    s32 unk40;
-    u8 unk44[4];
-};
-SIZE_ASSERT(needleViewDesc_tag, 72);
-OFFSET_ASSERT(needleViewDesc_tag, enabled, 0);
-OFFSET_ASSERT(needleViewDesc_tag, unk1, 1);
-OFFSET_ASSERT(needleViewDesc_tag, pColorTarget, 8);
-OFFSET_ASSERT(needleViewDesc_tag, pDepthTarget, 16);
-OFFSET_ASSERT(needleViewDesc_tag, pResource, 24);
-OFFSET_ASSERT(needleViewDesc_tag, unk20, 32);
-OFFSET_ASSERT(needleViewDesc_tag, unk30, 48);
-OFFSET_ASSERT(needleViewDesc_tag, unk34, 52);
-OFFSET_ASSERT(needleViewDesc_tag, unk40, 64);
-OFFSET_ASSERT(needleViewDesc_tag, unk44, 68);
+    u8 enabled; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 pColorTarget; ///< 0x8
+    s64 pDepthTarget; ///< 0x10
+    s64 pResource; ///< 0x18
+    s32 layer; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s32 unk30; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+    s32 unk40; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} needleViewDesc;
+SIZE_ASSERT(needleViewDesc, 72);
+OFFSET_ASSERT(needleViewDesc, enabled, 0);
+OFFSET_ASSERT(needleViewDesc, unk1, 1);
+OFFSET_ASSERT(needleViewDesc, pColorTarget, 8);
+OFFSET_ASSERT(needleViewDesc, pDepthTarget, 16);
+OFFSET_ASSERT(needleViewDesc, pResource, 24);
+OFFSET_ASSERT(needleViewDesc, layer, 32);
+OFFSET_ASSERT(needleViewDesc, unk24, 36);
+OFFSET_ASSERT(needleViewDesc, unk30, 48);
+OFFSET_ASSERT(needleViewDesc, unk34, 52);
+OFFSET_ASSERT(needleViewDesc, unk40, 64);
+OFFSET_ASSERT(needleViewDesc, unk44, 68);
 
 extern "C" {
 s64 needleGetSurfaceFormatInfo(s64 a0);
 }
 
-namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2_tag*a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 ResourceSubmitIndex1(needleResourceSubmitter1_tag*a0, long a1, long a2); } }
-namespace hh { namespace needle { s64 FindSurfaceFormatIndex(int a1, unsigned char*a1_, unsigned char*a3); } }
+namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2 *a0, long a1, long a2); } }
+namespace hh { namespace needle { s64 ResourceSubmitIndex1(needleResourceSubmitter1 *a0, long a1, long a2); } }
+namespace hh { namespace needle { s64 FindSurfaceFormatIndex(int a1, unsigned char *a1_, unsigned char *a3); } }
 namespace hh { namespace needle { s32 MapVertexFormat(int a0); } }
-namespace hh { namespace needle { s64 CreateRenderTargets(needleRenderContextTargets_tag*a0, long a1, int a2, int a3); } }
-namespace hh { namespace needle { s64 CreateSamplerState(long device, needleSamplerCreateInfo_tag*info, needleResource_tag**outState); } }
-namespace hh { namespace needle { s64 BuildSurfaceFormatInfo(long a0, needleTextureObject_tag*a1, needleTextureExtent_tag*a2); } }
-namespace hh { namespace needle { s64(*(*(*ContextCreateTexture(long a1, long*a1_, needleViewParams_tag*a3))))(u64); } }
-namespace hh { namespace needle { s64(*(*(*CreateDepthStencilTarget(long a1, unsigned int**a1_, unsigned int**a3))))(u64); } }
-namespace hh { namespace needle { s64 ContextCreateBuffer(long a1, long*a1_, unsigned char*a3); } }
-namespace hh { namespace needle { s64 CreateTexture(long a1, long*a1_, unsigned char*a3); } }
-namespace hh { namespace needle { s64 CreateRenderTarget(long a1, needleResource_tag**a1_, needleResource_tag**a3); } }
-namespace hh { namespace needle { s64 CreateShaderResourceViewWrapped(long a1, needleResource_tag**a1_, needleResource_tag**a3); } }
+namespace hh { namespace needle { s64 CreateRenderTargets(needleRenderContextTargets *a0, long a1, int a2, int a3); } }
+namespace hh { namespace needle { s64 CreateSamplerState(long device, needleSamplerCreateInfo *info, needleResource **outState); } }
+namespace hh { namespace needle { s64 BuildSurfaceFormatInfo(long a0, needleTextureObject *a1, needleTextureExtent *a2); } }
+namespace hh { namespace needle { s64(*(*(*ContextCreateTexture(long a1, long *a1_, needleViewParams *a3))))(u64); } }
+namespace hh { namespace needle { s64(*(*(*CreateDepthStencilTarget(long a1, unsigned int **a1_, unsigned int **a3))))(u64); } }
+namespace hh { namespace needle { s64 ContextCreateBuffer(long a1, long *a1_, unsigned char *a3); } }
+namespace hh { namespace needle { s64 CreateTexture(long a1, long *a1_, unsigned char *a3); } }
+namespace hh { namespace needle { s64 CreateRenderTarget(long a1, needleResource **a1_, needleResource **a3); } }
+namespace hh { namespace needle { s64 CreateShaderResourceViewWrapped(long a1, needleResource **a1_, needleResource **a3); } }

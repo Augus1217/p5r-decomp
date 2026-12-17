@@ -3,795 +3,811 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfGaugeLevelsBase_tag
+/// Size 0x42.
+typedef struct itfGaugeLevelsBase_tag
 {
-    u8 unk0[55];
-    u8 levelRank;
-    u8 levelTier;
-    u8 levelStage;
-    u8 levelGrade;
-    u8 levelBand;
-    u8 levelSlot;
-    u8 isUnlocked;
-    u8 isCleared;
-    u8 levelCode;
-    u8 levelMask;
-    u8 levelKind;
-};
-SIZE_ASSERT(itfGaugeLevelsBase_tag, 66);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, unk0, 0);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelRank, 55);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelTier, 56);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelStage, 57);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelGrade, 58);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelBand, 59);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelSlot, 60);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, isUnlocked, 61);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, isCleared, 62);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelCode, 63);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelMask, 64);
-OFFSET_ASSERT(itfGaugeLevelsBase_tag, levelKind, 65);
+    u8 unk0[55]; ///< 0x0
+    u8 levelRank; ///< 0x37
+    u8 levelTier; ///< 0x38
+    u8 levelStage; ///< 0x39
+    u8 levelGrade; ///< 0x3A
+    u8 levelBand; ///< 0x3B
+    u8 levelSlot; ///< 0x3C
+    u8 isUnlocked; ///< 0x3D
+    u8 isCleared; ///< 0x3E
+    u8 levelCode; ///< 0x3F
+    u8 levelMask; ///< 0x40
+    u8 levelKind; ///< 0x41
+} itfGaugeLevelsBase;
+SIZE_ASSERT(itfGaugeLevelsBase, 66);
+OFFSET_ASSERT(itfGaugeLevelsBase, unk0, 0);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelRank, 55);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelTier, 56);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelStage, 57);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelGrade, 58);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelBand, 59);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelSlot, 60);
+OFFSET_ASSERT(itfGaugeLevelsBase, isUnlocked, 61);
+OFFSET_ASSERT(itfGaugeLevelsBase, isCleared, 62);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelCode, 63);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelMask, 64);
+OFFSET_ASSERT(itfGaugeLevelsBase, levelKind, 65);
 
-struct itfGaugeLevelsFull_tag
+/// Size 0x90.
+typedef struct itfGaugeLevelsFull_tag
 {
-    u8 unk0[65];
-    u8 colorR;
-    u8 colorG;
-    u8 colorB;
-    u8 unk44[8];
-    s32 flashMask;
-    u8 unk50[16];
-    u8 levelCur;
-    u8 levelPrev;
-    u8 levelNext;
-    u8 levelMax;
-    u8 unk64[4];
-    u8 state;
-    u8 activeLevel;
-    u8 mode;
-    u8 kind;
-    u8 frame;
-    u8 frameMax;
-    u8 timer;
-    u8 unk6f[5];
-    u8 barCount;
-    u8 barIdx;
-    u8 barMax;
-    u8 segCount;
-    u8 segIdx;
-    u8 unk79[1];
-    u8 flag;
-    u8 unk7b[5];
-    u8 stepIdx;
-    u8 stepCount;
-    u8 stepMode;
-    u8 stepFlag;
-    u8 hitFlag;
-    u8 dimFlag;
-    u8 blinkFlag;
-    u8 unk87[5];
-    u8 subColorR;
-    u8 subColorG;
-    u8 subColorB;
-    u8 subColorA;
-};
-SIZE_ASSERT(itfGaugeLevelsFull_tag, 144);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk0, 0);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, colorR, 65);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, colorG, 66);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, colorB, 67);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk44, 68);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, flashMask, 76);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk50, 80);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, levelCur, 96);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, levelPrev, 97);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, levelNext, 98);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, levelMax, 99);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk64, 100);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, state, 104);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, activeLevel, 105);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, mode, 106);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, kind, 107);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, frame, 108);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, frameMax, 109);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, timer, 110);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk6f, 111);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, barCount, 116);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, barIdx, 117);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, barMax, 118);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, segCount, 119);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, segIdx, 120);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk79, 121);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, flag, 122);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk7b, 123);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, stepIdx, 128);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, stepCount, 129);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, stepMode, 130);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, stepFlag, 131);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, hitFlag, 132);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, dimFlag, 133);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, blinkFlag, 134);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, unk87, 135);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, subColorR, 140);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, subColorG, 141);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, subColorB, 142);
-OFFSET_ASSERT(itfGaugeLevelsFull_tag, subColorA, 143);
+    u8 unk0[65]; ///< 0x0
+    u8 colorR; ///< 0x41
+    u8 colorG; ///< 0x42
+    u8 colorB; ///< 0x43
+    u8 unk44[8]; ///< 0x44
+    s32 flashMask; ///< 0x4C
+    u8 unk50[16]; ///< 0x50
+    u8 levelCur; ///< 0x60
+    u8 levelPrev; ///< 0x61
+    u8 levelNext; ///< 0x62
+    u8 levelMax; ///< 0x63
+    u8 unk64[4]; ///< 0x64
+    u8 state; ///< 0x68
+    u8 activeLevel; ///< 0x69
+    u8 mode; ///< 0x6A
+    u8 kind; ///< 0x6B
+    u8 frame; ///< 0x6C
+    u8 frameMax; ///< 0x6D
+    u8 timer; ///< 0x6E
+    u8 unk6f[5]; ///< 0x6F
+    u8 barCount; ///< 0x74
+    u8 barIdx; ///< 0x75
+    u8 barMax; ///< 0x76
+    u8 segCount; ///< 0x77
+    u8 segIdx; ///< 0x78
+    u8 unk79[1]; ///< 0x79
+    u8 flag; ///< 0x7A
+    u8 unk7b[5]; ///< 0x7B
+    u8 stepIdx; ///< 0x80
+    u8 stepCount; ///< 0x81
+    u8 stepMode; ///< 0x82
+    u8 stepFlag; ///< 0x83
+    u8 hitFlag; ///< 0x84
+    u8 dimFlag; ///< 0x85
+    u8 blinkFlag; ///< 0x86
+    u8 unk87[5]; ///< 0x87
+    u8 subColorR; ///< 0x8C
+    u8 subColorG; ///< 0x8D
+    u8 subColorB; ///< 0x8E
+    u8 subColorA; ///< 0x8F
+} itfGaugeLevelsFull;
+SIZE_ASSERT(itfGaugeLevelsFull, 144);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk0, 0);
+OFFSET_ASSERT(itfGaugeLevelsFull, colorR, 65);
+OFFSET_ASSERT(itfGaugeLevelsFull, colorG, 66);
+OFFSET_ASSERT(itfGaugeLevelsFull, colorB, 67);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk44, 68);
+OFFSET_ASSERT(itfGaugeLevelsFull, flashMask, 76);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk50, 80);
+OFFSET_ASSERT(itfGaugeLevelsFull, levelCur, 96);
+OFFSET_ASSERT(itfGaugeLevelsFull, levelPrev, 97);
+OFFSET_ASSERT(itfGaugeLevelsFull, levelNext, 98);
+OFFSET_ASSERT(itfGaugeLevelsFull, levelMax, 99);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk64, 100);
+OFFSET_ASSERT(itfGaugeLevelsFull, state, 104);
+OFFSET_ASSERT(itfGaugeLevelsFull, activeLevel, 105);
+OFFSET_ASSERT(itfGaugeLevelsFull, mode, 106);
+OFFSET_ASSERT(itfGaugeLevelsFull, kind, 107);
+OFFSET_ASSERT(itfGaugeLevelsFull, frame, 108);
+OFFSET_ASSERT(itfGaugeLevelsFull, frameMax, 109);
+OFFSET_ASSERT(itfGaugeLevelsFull, timer, 110);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk6f, 111);
+OFFSET_ASSERT(itfGaugeLevelsFull, barCount, 116);
+OFFSET_ASSERT(itfGaugeLevelsFull, barIdx, 117);
+OFFSET_ASSERT(itfGaugeLevelsFull, barMax, 118);
+OFFSET_ASSERT(itfGaugeLevelsFull, segCount, 119);
+OFFSET_ASSERT(itfGaugeLevelsFull, segIdx, 120);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk79, 121);
+OFFSET_ASSERT(itfGaugeLevelsFull, flag, 122);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk7b, 123);
+OFFSET_ASSERT(itfGaugeLevelsFull, stepIdx, 128);
+OFFSET_ASSERT(itfGaugeLevelsFull, stepCount, 129);
+OFFSET_ASSERT(itfGaugeLevelsFull, stepMode, 130);
+OFFSET_ASSERT(itfGaugeLevelsFull, stepFlag, 131);
+OFFSET_ASSERT(itfGaugeLevelsFull, hitFlag, 132);
+OFFSET_ASSERT(itfGaugeLevelsFull, dimFlag, 133);
+OFFSET_ASSERT(itfGaugeLevelsFull, blinkFlag, 134);
+OFFSET_ASSERT(itfGaugeLevelsFull, unk87, 135);
+OFFSET_ASSERT(itfGaugeLevelsFull, subColorR, 140);
+OFFSET_ASSERT(itfGaugeLevelsFull, subColorG, 141);
+OFFSET_ASSERT(itfGaugeLevelsFull, subColorB, 142);
+OFFSET_ASSERT(itfGaugeLevelsFull, subColorA, 143);
 
-struct itfGaugeLevelsLong_tag
+/// Size 0x54.
+typedef struct itfGaugeLevelsLong_tag
 {
-    u8 unk0[65];
-    u8 colorR;
-    u8 colorG;
-    u8 colorB;
-    u8 activeLevel;
-    u8 level;
-    u8 levelPrev;
-    u8 stepIdx;
-    u8 stepCount;
-    u8 ticks;
-    u8 fromR;
-    u8 fromG;
-    u8 fromB;
-    u8 fromA;
-    u8 toR;
-    u8 toG;
-    u8 toB;
-    u8 toA;
-    u8 blend;
-    u8 blendMax;
-};
-SIZE_ASSERT(itfGaugeLevelsLong_tag, 84);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, unk0, 0);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, colorR, 65);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, colorG, 66);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, colorB, 67);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, activeLevel, 68);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, level, 69);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, levelPrev, 70);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, stepIdx, 71);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, stepCount, 72);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, ticks, 73);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, fromR, 74);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, fromG, 75);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, fromB, 76);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, fromA, 77);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, toR, 78);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, toG, 79);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, toB, 80);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, toA, 81);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, blend, 82);
-OFFSET_ASSERT(itfGaugeLevelsLong_tag, blendMax, 83);
+    u8 unk0[65]; ///< 0x0
+    u8 colorR; ///< 0x41
+    u8 colorG; ///< 0x42
+    u8 colorB; ///< 0x43
+    u8 activeLevel; ///< 0x44
+    u8 level; ///< 0x45
+    u8 levelPrev; ///< 0x46
+    u8 stepIdx; ///< 0x47
+    u8 stepCount; ///< 0x48
+    u8 ticks; ///< 0x49
+    u8 fromR; ///< 0x4A
+    u8 fromG; ///< 0x4B
+    u8 fromB; ///< 0x4C
+    u8 fromA; ///< 0x4D
+    u8 toR; ///< 0x4E
+    u8 toG; ///< 0x4F
+    u8 toB; ///< 0x50
+    u8 toA; ///< 0x51
+    u8 blend; ///< 0x52
+    u8 blendMax; ///< 0x53
+} itfGaugeLevelsLong;
+SIZE_ASSERT(itfGaugeLevelsLong, 84);
+OFFSET_ASSERT(itfGaugeLevelsLong, unk0, 0);
+OFFSET_ASSERT(itfGaugeLevelsLong, colorR, 65);
+OFFSET_ASSERT(itfGaugeLevelsLong, colorG, 66);
+OFFSET_ASSERT(itfGaugeLevelsLong, colorB, 67);
+OFFSET_ASSERT(itfGaugeLevelsLong, activeLevel, 68);
+OFFSET_ASSERT(itfGaugeLevelsLong, level, 69);
+OFFSET_ASSERT(itfGaugeLevelsLong, levelPrev, 70);
+OFFSET_ASSERT(itfGaugeLevelsLong, stepIdx, 71);
+OFFSET_ASSERT(itfGaugeLevelsLong, stepCount, 72);
+OFFSET_ASSERT(itfGaugeLevelsLong, ticks, 73);
+OFFSET_ASSERT(itfGaugeLevelsLong, fromR, 74);
+OFFSET_ASSERT(itfGaugeLevelsLong, fromG, 75);
+OFFSET_ASSERT(itfGaugeLevelsLong, fromB, 76);
+OFFSET_ASSERT(itfGaugeLevelsLong, fromA, 77);
+OFFSET_ASSERT(itfGaugeLevelsLong, toR, 78);
+OFFSET_ASSERT(itfGaugeLevelsLong, toG, 79);
+OFFSET_ASSERT(itfGaugeLevelsLong, toB, 80);
+OFFSET_ASSERT(itfGaugeLevelsLong, toA, 81);
+OFFSET_ASSERT(itfGaugeLevelsLong, blend, 82);
+OFFSET_ASSERT(itfGaugeLevelsLong, blendMax, 83);
 
-struct itfGaugeSource_tag
+/// Size 0x5F0.
+typedef struct itfGaugeSource_tag
 {
-    u8 unk0[56];
-    s32 stage;
-    u8 unk3c[1244];
-    s32 enabled;
-    s32 prevState;
-    s32 prevLevel;
-    s32 prevIdx;
-    s32 prevCount;
-    s32 prevAlpha;
-    s32 prevX;
-    s32 prevY;
-    s32 prevZ;
-    s32 prevW;
-    s32 prevFrame;
-    s32 prevTimer;
-    s32 prevSpeed;
-    s32 prevMode;
-    s32 prevLink;
-    s32 state;
-    s32 kind;
-    s32 targetId;
-    u8 unk560[24];
-    s64 handle;
-    u8 unk580[4];
-    s32 count;
-    u8 unk588[8];
-    s32 index;
-    u8 unk594[20];
-    s32 modelNum;
-    u8 pad_5ac[4];
-    void *pModelInfo;
-    u8 unk5b4[24];
-    s64 flagBits;
-    s64 flagBytes;
-    s64 elapsed;
-    s32 unk5e4;
-    u8 pad_5ec[4];
-};
-SIZE_ASSERT(itfGaugeSource_tag, 1520);
-OFFSET_ASSERT(itfGaugeSource_tag, unk0, 0);
-OFFSET_ASSERT(itfGaugeSource_tag, stage, 56);
-OFFSET_ASSERT(itfGaugeSource_tag, unk3c, 60);
-OFFSET_ASSERT(itfGaugeSource_tag, enabled, 1304);
-OFFSET_ASSERT(itfGaugeSource_tag, prevState, 1308);
-OFFSET_ASSERT(itfGaugeSource_tag, prevLevel, 1312);
-OFFSET_ASSERT(itfGaugeSource_tag, prevIdx, 1316);
-OFFSET_ASSERT(itfGaugeSource_tag, prevCount, 1320);
-OFFSET_ASSERT(itfGaugeSource_tag, prevAlpha, 1324);
-OFFSET_ASSERT(itfGaugeSource_tag, prevX, 1328);
-OFFSET_ASSERT(itfGaugeSource_tag, prevY, 1332);
-OFFSET_ASSERT(itfGaugeSource_tag, prevZ, 1336);
-OFFSET_ASSERT(itfGaugeSource_tag, prevW, 1340);
-OFFSET_ASSERT(itfGaugeSource_tag, prevFrame, 1344);
-OFFSET_ASSERT(itfGaugeSource_tag, prevTimer, 1348);
-OFFSET_ASSERT(itfGaugeSource_tag, prevSpeed, 1352);
-OFFSET_ASSERT(itfGaugeSource_tag, prevMode, 1356);
-OFFSET_ASSERT(itfGaugeSource_tag, prevLink, 1360);
-OFFSET_ASSERT(itfGaugeSource_tag, state, 1364);
-OFFSET_ASSERT(itfGaugeSource_tag, kind, 1368);
-OFFSET_ASSERT(itfGaugeSource_tag, targetId, 1372);
-OFFSET_ASSERT(itfGaugeSource_tag, unk560, 1376);
-OFFSET_ASSERT(itfGaugeSource_tag, handle, 1400);
-OFFSET_ASSERT(itfGaugeSource_tag, unk580, 1408);
-OFFSET_ASSERT(itfGaugeSource_tag, count, 1412);
-OFFSET_ASSERT(itfGaugeSource_tag, unk588, 1416);
-OFFSET_ASSERT(itfGaugeSource_tag, index, 1424);
-OFFSET_ASSERT(itfGaugeSource_tag, unk594, 1428);
-OFFSET_ASSERT(itfGaugeSource_tag, modelNum, 1448);
-OFFSET_ASSERT(itfGaugeSource_tag, pModelInfo, 1456);
-OFFSET_ASSERT(itfGaugeSource_tag, unk5b4, 1464);
-OFFSET_ASSERT(itfGaugeSource_tag, flagBits, 1488);
-OFFSET_ASSERT(itfGaugeSource_tag, flagBytes, 1496);
-OFFSET_ASSERT(itfGaugeSource_tag, elapsed, 1504);
-OFFSET_ASSERT(itfGaugeSource_tag, unk5e4, 1512);
+    u8 unk0[56]; ///< 0x0
+    s32 stage; ///< 0x38
+    u8 unk3c[1244]; ///< 0x3C
+    s32 enabled; ///< 0x518
+    s32 prevState; ///< 0x51C
+    s32 prevLevel; ///< 0x520
+    s32 prevIdx; ///< 0x524
+    s32 prevCount; ///< 0x528
+    s32 prevAlpha; ///< 0x52C
+    s32 prevX; ///< 0x530
+    s32 prevY; ///< 0x534
+    s32 prevZ; ///< 0x538
+    s32 prevW; ///< 0x53C
+    s32 prevFrame; ///< 0x540
+    s32 prevTimer; ///< 0x544
+    s32 prevSpeed; ///< 0x548
+    s32 prevMode; ///< 0x54C
+    s32 prevLink; ///< 0x550
+    s32 state; ///< 0x554
+    s32 kind; ///< 0x558
+    s32 targetId; ///< 0x55C
+    u8 unk560[24]; ///< 0x560
+    s64 handle; ///< 0x578
+    u8 unk580[4]; ///< 0x580
+    s32 count; ///< 0x584
+    s32 curSlot; ///< 0x588
+    s32 curLevel; ///< 0x58C
+    s32 index; ///< 0x590
+    u8 unk594[20]; ///< 0x594
+    s32 modelNum; ///< 0x5A8
+    u8 pad_5ac[4]; ///< 0x5AC
+    void *pModelInfo; ///< 0x5B0
+    u8 unk5b4[24]; ///< 0x5B8
+    s64 flagBits; ///< 0x5D0
+    s64 flagBytes; ///< 0x5D8
+    s64 elapsed; ///< 0x5E0
+    s32 unk5e4; ///< 0x5E8
+    u8 pad_5ec[4]; ///< 0x5EC
+} itfGaugeSource;
+SIZE_ASSERT(itfGaugeSource, 1520);
+OFFSET_ASSERT(itfGaugeSource, unk0, 0);
+OFFSET_ASSERT(itfGaugeSource, stage, 56);
+OFFSET_ASSERT(itfGaugeSource, unk3c, 60);
+OFFSET_ASSERT(itfGaugeSource, enabled, 1304);
+OFFSET_ASSERT(itfGaugeSource, prevState, 1308);
+OFFSET_ASSERT(itfGaugeSource, prevLevel, 1312);
+OFFSET_ASSERT(itfGaugeSource, prevIdx, 1316);
+OFFSET_ASSERT(itfGaugeSource, prevCount, 1320);
+OFFSET_ASSERT(itfGaugeSource, prevAlpha, 1324);
+OFFSET_ASSERT(itfGaugeSource, prevX, 1328);
+OFFSET_ASSERT(itfGaugeSource, prevY, 1332);
+OFFSET_ASSERT(itfGaugeSource, prevZ, 1336);
+OFFSET_ASSERT(itfGaugeSource, prevW, 1340);
+OFFSET_ASSERT(itfGaugeSource, prevFrame, 1344);
+OFFSET_ASSERT(itfGaugeSource, prevTimer, 1348);
+OFFSET_ASSERT(itfGaugeSource, prevSpeed, 1352);
+OFFSET_ASSERT(itfGaugeSource, prevMode, 1356);
+OFFSET_ASSERT(itfGaugeSource, prevLink, 1360);
+OFFSET_ASSERT(itfGaugeSource, state, 1364);
+OFFSET_ASSERT(itfGaugeSource, kind, 1368);
+OFFSET_ASSERT(itfGaugeSource, targetId, 1372);
+OFFSET_ASSERT(itfGaugeSource, unk560, 1376);
+OFFSET_ASSERT(itfGaugeSource, handle, 1400);
+OFFSET_ASSERT(itfGaugeSource, unk580, 1408);
+OFFSET_ASSERT(itfGaugeSource, count, 1412);
+OFFSET_ASSERT(itfGaugeSource, curSlot, 1416);
+OFFSET_ASSERT(itfGaugeSource, curLevel, 1420);
+OFFSET_ASSERT(itfGaugeSource, index, 1424);
+OFFSET_ASSERT(itfGaugeSource, unk594, 1428);
+OFFSET_ASSERT(itfGaugeSource, modelNum, 1448);
+OFFSET_ASSERT(itfGaugeSource, pModelInfo, 1456);
+OFFSET_ASSERT(itfGaugeSource, unk5b4, 1464);
+OFFSET_ASSERT(itfGaugeSource, flagBits, 1488);
+OFFSET_ASSERT(itfGaugeSource, flagBytes, 1496);
+OFFSET_ASSERT(itfGaugeSource, elapsed, 1504);
+OFFSET_ASSERT(itfGaugeSource, unk5e4, 1512);
 
-struct itfMenuInitParam_tag
+/// Size 0xC.
+typedef struct itfMenuInitParam_tag
 {
-    u8 unk0[8];
-    s32 initArg;
-};
-SIZE_ASSERT(itfMenuInitParam_tag, 12);
-OFFSET_ASSERT(itfMenuInitParam_tag, unk0, 0);
-OFFSET_ASSERT(itfMenuInitParam_tag, initArg, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 initArg; ///< 0x8
+} itfMenuInitParam;
+SIZE_ASSERT(itfMenuInitParam, 12);
+OFFSET_ASSERT(itfMenuInitParam, unk0, 0);
+OFFSET_ASSERT(itfMenuInitParam, initArg, 8);
 
-struct itfMenuInitSlotTable_tag
+/// Size 0x578.
+typedef struct itfMenuInitSlotTable_tag
 {
-    u8 unk0[44];
-    u8 tableFlags;
-    u8 unk2d[99];
-    s32 fileNum;
-    u8 unk94[180];
-    s32 itemNum;
-    u8 unk14c[180];
-    s32 patchNum;
-    u8 unk204[180];
-    s32 entryNum;
-    u8 unk2bc[660];
-    s32 pageIdx;
-    s32 initMode;
-    u8 unk558[8];
-    s64 pHead;
-    s64 pTail;
-    s64 pCursor;
-};
-SIZE_ASSERT(itfMenuInitSlotTable_tag, 1400);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk0, 0);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, tableFlags, 44);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk2d, 45);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, fileNum, 144);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk94, 148);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, itemNum, 328);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk14c, 332);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, patchNum, 512);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk204, 516);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, entryNum, 696);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk2bc, 700);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, pageIdx, 1360);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, initMode, 1364);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, unk558, 1368);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, pHead, 1376);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, pTail, 1384);
-OFFSET_ASSERT(itfMenuInitSlotTable_tag, pCursor, 1392);
+    u8 unk0[44]; ///< 0x0
+    u8 tableFlags; ///< 0x2C
+    u8 unk2d[99]; ///< 0x2D
+    s32 fileNum; ///< 0x90
+    u8 unk94[180]; ///< 0x94
+    s32 itemNum; ///< 0x148
+    u8 unk14c[180]; ///< 0x14C
+    s32 patchNum; ///< 0x200
+    u8 unk204[180]; ///< 0x204
+    s32 entryNum; ///< 0x2B8
+    u8 unk2bc[660]; ///< 0x2BC
+    s32 pageIdx; ///< 0x550
+    s32 initMode; ///< 0x554
+    u8 unk558[4]; ///< 0x558
+    s32 targetId; ///< 0x55C
+    s64 pHead; ///< 0x560
+    s64 pTail; ///< 0x568
+    s64 pCursor; ///< 0x570
+} itfMenuInitSlotTable;
+SIZE_ASSERT(itfMenuInitSlotTable, 1400);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk0, 0);
+OFFSET_ASSERT(itfMenuInitSlotTable, tableFlags, 44);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk2d, 45);
+OFFSET_ASSERT(itfMenuInitSlotTable, fileNum, 144);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk94, 148);
+OFFSET_ASSERT(itfMenuInitSlotTable, itemNum, 328);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk14c, 332);
+OFFSET_ASSERT(itfMenuInitSlotTable, patchNum, 512);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk204, 516);
+OFFSET_ASSERT(itfMenuInitSlotTable, entryNum, 696);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk2bc, 700);
+OFFSET_ASSERT(itfMenuInitSlotTable, pageIdx, 1360);
+OFFSET_ASSERT(itfMenuInitSlotTable, initMode, 1364);
+OFFSET_ASSERT(itfMenuInitSlotTable, unk558, 1368);
+OFFSET_ASSERT(itfMenuInitSlotTable, targetId, 1372);
+OFFSET_ASSERT(itfMenuInitSlotTable, pHead, 1376);
+OFFSET_ASSERT(itfMenuInitSlotTable, pTail, 1384);
+OFFSET_ASSERT(itfMenuInitSlotTable, pCursor, 1392);
 
-struct itfMenuInitWork_tag
+/// Size 0x128.
+typedef struct itfMenuInitWork_tag
 {
-    s32 unk0;
-    s32 initState;
-    s64 pHeader;
-    s32 headerNum;
-    s32 headerOfs;
-    u8 unk18[168];
-    s32 slotNum;
-    u8 unkc4[56];
-    s32 cursorPos;
-    s32 mirrorIdx;
-    s32 initMode;
-    u8 unk108[32];
-};
-SIZE_ASSERT(itfMenuInitWork_tag, 296);
-OFFSET_ASSERT(itfMenuInitWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMenuInitWork_tag, initState, 4);
-OFFSET_ASSERT(itfMenuInitWork_tag, pHeader, 8);
-OFFSET_ASSERT(itfMenuInitWork_tag, headerNum, 16);
-OFFSET_ASSERT(itfMenuInitWork_tag, headerOfs, 20);
-OFFSET_ASSERT(itfMenuInitWork_tag, unk18, 24);
-OFFSET_ASSERT(itfMenuInitWork_tag, slotNum, 192);
-OFFSET_ASSERT(itfMenuInitWork_tag, unkc4, 196);
-OFFSET_ASSERT(itfMenuInitWork_tag, cursorPos, 252);
-OFFSET_ASSERT(itfMenuInitWork_tag, mirrorIdx, 256);
-OFFSET_ASSERT(itfMenuInitWork_tag, initMode, 260);
-OFFSET_ASSERT(itfMenuInitWork_tag, unk108, 264);
+    s32 unk0; ///< 0x0
+    s32 initState; ///< 0x4
+    s64 pHeader; ///< 0x8
+    s32 headerNum; ///< 0x10
+    s32 headerOfs; ///< 0x14
+    u8 unk18[168]; ///< 0x18
+    s32 slotNum; ///< 0xC0
+    u8 unkc4[56]; ///< 0xC4
+    s32 cursorPos; ///< 0xFC
+    s32 mirrorIdx; ///< 0x100
+    s32 initMode; ///< 0x104
+    u8 unk108[32]; ///< 0x108
+} itfMenuInitWork;
+SIZE_ASSERT(itfMenuInitWork, 296);
+OFFSET_ASSERT(itfMenuInitWork, unk0, 0);
+OFFSET_ASSERT(itfMenuInitWork, initState, 4);
+OFFSET_ASSERT(itfMenuInitWork, pHeader, 8);
+OFFSET_ASSERT(itfMenuInitWork, headerNum, 16);
+OFFSET_ASSERT(itfMenuInitWork, headerOfs, 20);
+OFFSET_ASSERT(itfMenuInitWork, unk18, 24);
+OFFSET_ASSERT(itfMenuInitWork, slotNum, 192);
+OFFSET_ASSERT(itfMenuInitWork, unkc4, 196);
+OFFSET_ASSERT(itfMenuInitWork, cursorPos, 252);
+OFFSET_ASSERT(itfMenuInitWork, mirrorIdx, 256);
+OFFSET_ASSERT(itfMenuInitWork, initMode, 260);
+OFFSET_ASSERT(itfMenuInitWork, unk108, 264);
 
-struct itfMenuPageParam_tag
+/// Size 0x520.
+typedef struct itfMenuPageParam_tag
 {
-    u8 unk0[40];
-    s32 flags;
-    u8 unk2c[1260];
-    s32 itemNum;
-    u8 unk51c[4];
-};
-SIZE_ASSERT(itfMenuPageParam_tag, 1312);
-OFFSET_ASSERT(itfMenuPageParam_tag, unk0, 0);
-OFFSET_ASSERT(itfMenuPageParam_tag, flags, 40);
-OFFSET_ASSERT(itfMenuPageParam_tag, unk2c, 44);
-OFFSET_ASSERT(itfMenuPageParam_tag, itemNum, 1304);
-OFFSET_ASSERT(itfMenuPageParam_tag, unk51c, 1308);
+    u8 unk0[40]; ///< 0x0
+    s32 flags; ///< 0x28
+    u8 unk2c[1260]; ///< 0x2C
+    s32 itemNum; ///< 0x518
+    u8 unk51c[4]; ///< 0x51C
+} itfMenuPageParam;
+SIZE_ASSERT(itfMenuPageParam, 1312);
+OFFSET_ASSERT(itfMenuPageParam, unk0, 0);
+OFFSET_ASSERT(itfMenuPageParam, flags, 40);
+OFFSET_ASSERT(itfMenuPageParam, unk2c, 44);
+OFFSET_ASSERT(itfMenuPageParam, itemNum, 1304);
+OFFSET_ASSERT(itfMenuPageParam, unk51c, 1308);
 
-struct itfWeightAddendExt_tag
+/// Size 0xE0.
+typedef struct itfWeightAddendExt_tag
 {
-    u8 unk0[4];
-    f32 extAa;
-    f32 extAb;
-    f32 extAc;
-    f32 extAd;
-    f32 extAe;
-    f32 extAf;
-    f32 extAg;
-    f32 extAh;
-    f32 extAi;
-    f32 extAj;
-    f32 extAk;
-    f32 extAl;
-    f32 extAm;
-    f32 extAn;
-    f32 extAo;
-    f32 extAp;
-    f32 extAq;
-    f32 extAr;
-    f32 extAs;
-    f32 extAt;
-    f32 extAu;
-    f32 extAv;
-    f32 extAw;
-    f32 extAx;
-    f32 extAy;
-    f32 extAz;
-    f32 extBa;
-    f32 extBb;
-    f32 extBc;
-    f32 extBd;
-    f32 extBe;
-    f32 extBf;
-    f32 extBg;
-    f32 extBh;
-    f32 extBi;
-    f32 extBj;
-    f32 extBk;
-    f32 extBl;
-    f32 extBm;
-    f32 extBn;
-    f32 extBo;
-    f32 extBp;
-    f32 extBq;
-    f32 extBr;
-    f32 extBs;
-    f32 extBt;
-    f32 extBu;
-    f32 extBv;
-    f32 extBw;
-    f32 extBx;
-    f32 extBy;
-    f32 extBz;
-    f32 extCa;
-    f32 extCb;
-    u8 unkdc[4];
-};
-SIZE_ASSERT(itfWeightAddendExt_tag, 224);
-OFFSET_ASSERT(itfWeightAddendExt_tag, unk0, 0);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAa, 4);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAb, 8);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAc, 12);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAd, 16);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAe, 20);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAf, 24);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAg, 28);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAh, 32);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAi, 36);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAj, 40);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAk, 44);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAl, 48);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAm, 52);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAn, 56);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAo, 60);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAp, 64);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAq, 68);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAr, 72);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAs, 76);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAt, 80);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAu, 84);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAv, 88);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAw, 92);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAx, 96);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAy, 100);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extAz, 104);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBa, 108);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBb, 112);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBc, 116);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBd, 120);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBe, 124);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBf, 128);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBg, 132);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBh, 136);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBi, 140);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBj, 144);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBk, 148);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBl, 152);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBm, 156);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBn, 160);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBo, 164);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBp, 168);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBq, 172);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBr, 176);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBs, 180);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBt, 184);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBu, 188);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBv, 192);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBw, 196);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBx, 200);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBy, 204);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extBz, 208);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extCa, 212);
-OFFSET_ASSERT(itfWeightAddendExt_tag, extCb, 216);
-OFFSET_ASSERT(itfWeightAddendExt_tag, unkdc, 220);
+    u8 unk0[4]; ///< 0x0
+    f32 extAa; ///< 0x4
+    f32 extAb; ///< 0x8
+    f32 extAc; ///< 0xC
+    f32 extAd; ///< 0x10
+    f32 extAe; ///< 0x14
+    f32 extAf; ///< 0x18
+    f32 extAg; ///< 0x1C
+    f32 extAh; ///< 0x20
+    f32 extAi; ///< 0x24
+    f32 extAj; ///< 0x28
+    f32 extAk; ///< 0x2C
+    f32 extAl; ///< 0x30
+    f32 extAm; ///< 0x34
+    f32 extAn; ///< 0x38
+    f32 extAo; ///< 0x3C
+    f32 extAp; ///< 0x40
+    f32 extAq; ///< 0x44
+    f32 extAr; ///< 0x48
+    f32 extAs; ///< 0x4C
+    f32 extAt; ///< 0x50
+    f32 extAu; ///< 0x54
+    f32 extAv; ///< 0x58
+    f32 extAw; ///< 0x5C
+    f32 extAx; ///< 0x60
+    f32 extAy; ///< 0x64
+    f32 extAz; ///< 0x68
+    f32 extBa; ///< 0x6C
+    f32 extBb; ///< 0x70
+    f32 extBc; ///< 0x74
+    f32 extBd; ///< 0x78
+    f32 extBe; ///< 0x7C
+    f32 extBf; ///< 0x80
+    f32 extBg; ///< 0x84
+    f32 extBh; ///< 0x88
+    f32 extBi; ///< 0x8C
+    f32 extBj; ///< 0x90
+    f32 extBk; ///< 0x94
+    f32 extBl; ///< 0x98
+    f32 extBm; ///< 0x9C
+    f32 extBn; ///< 0xA0
+    f32 extBo; ///< 0xA4
+    f32 extBp; ///< 0xA8
+    f32 extBq; ///< 0xAC
+    f32 extBr; ///< 0xB0
+    f32 extBs; ///< 0xB4
+    f32 extBt; ///< 0xB8
+    f32 extBu; ///< 0xBC
+    f32 extBv; ///< 0xC0
+    f32 extBw; ///< 0xC4
+    f32 extBx; ///< 0xC8
+    f32 extBy; ///< 0xCC
+    f32 extBz; ///< 0xD0
+    f32 extCa; ///< 0xD4
+    f32 extCb; ///< 0xD8
+    u8 unkdc[4]; ///< 0xDC
+} itfWeightAddendExt;
+SIZE_ASSERT(itfWeightAddendExt, 224);
+OFFSET_ASSERT(itfWeightAddendExt, unk0, 0);
+OFFSET_ASSERT(itfWeightAddendExt, extAa, 4);
+OFFSET_ASSERT(itfWeightAddendExt, extAb, 8);
+OFFSET_ASSERT(itfWeightAddendExt, extAc, 12);
+OFFSET_ASSERT(itfWeightAddendExt, extAd, 16);
+OFFSET_ASSERT(itfWeightAddendExt, extAe, 20);
+OFFSET_ASSERT(itfWeightAddendExt, extAf, 24);
+OFFSET_ASSERT(itfWeightAddendExt, extAg, 28);
+OFFSET_ASSERT(itfWeightAddendExt, extAh, 32);
+OFFSET_ASSERT(itfWeightAddendExt, extAi, 36);
+OFFSET_ASSERT(itfWeightAddendExt, extAj, 40);
+OFFSET_ASSERT(itfWeightAddendExt, extAk, 44);
+OFFSET_ASSERT(itfWeightAddendExt, extAl, 48);
+OFFSET_ASSERT(itfWeightAddendExt, extAm, 52);
+OFFSET_ASSERT(itfWeightAddendExt, extAn, 56);
+OFFSET_ASSERT(itfWeightAddendExt, extAo, 60);
+OFFSET_ASSERT(itfWeightAddendExt, extAp, 64);
+OFFSET_ASSERT(itfWeightAddendExt, extAq, 68);
+OFFSET_ASSERT(itfWeightAddendExt, extAr, 72);
+OFFSET_ASSERT(itfWeightAddendExt, extAs, 76);
+OFFSET_ASSERT(itfWeightAddendExt, extAt, 80);
+OFFSET_ASSERT(itfWeightAddendExt, extAu, 84);
+OFFSET_ASSERT(itfWeightAddendExt, extAv, 88);
+OFFSET_ASSERT(itfWeightAddendExt, extAw, 92);
+OFFSET_ASSERT(itfWeightAddendExt, extAx, 96);
+OFFSET_ASSERT(itfWeightAddendExt, extAy, 100);
+OFFSET_ASSERT(itfWeightAddendExt, extAz, 104);
+OFFSET_ASSERT(itfWeightAddendExt, extBa, 108);
+OFFSET_ASSERT(itfWeightAddendExt, extBb, 112);
+OFFSET_ASSERT(itfWeightAddendExt, extBc, 116);
+OFFSET_ASSERT(itfWeightAddendExt, extBd, 120);
+OFFSET_ASSERT(itfWeightAddendExt, extBe, 124);
+OFFSET_ASSERT(itfWeightAddendExt, extBf, 128);
+OFFSET_ASSERT(itfWeightAddendExt, extBg, 132);
+OFFSET_ASSERT(itfWeightAddendExt, extBh, 136);
+OFFSET_ASSERT(itfWeightAddendExt, extBi, 140);
+OFFSET_ASSERT(itfWeightAddendExt, extBj, 144);
+OFFSET_ASSERT(itfWeightAddendExt, extBk, 148);
+OFFSET_ASSERT(itfWeightAddendExt, extBl, 152);
+OFFSET_ASSERT(itfWeightAddendExt, extBm, 156);
+OFFSET_ASSERT(itfWeightAddendExt, extBn, 160);
+OFFSET_ASSERT(itfWeightAddendExt, extBo, 164);
+OFFSET_ASSERT(itfWeightAddendExt, extBp, 168);
+OFFSET_ASSERT(itfWeightAddendExt, extBq, 172);
+OFFSET_ASSERT(itfWeightAddendExt, extBr, 176);
+OFFSET_ASSERT(itfWeightAddendExt, extBs, 180);
+OFFSET_ASSERT(itfWeightAddendExt, extBt, 184);
+OFFSET_ASSERT(itfWeightAddendExt, extBu, 188);
+OFFSET_ASSERT(itfWeightAddendExt, extBv, 192);
+OFFSET_ASSERT(itfWeightAddendExt, extBw, 196);
+OFFSET_ASSERT(itfWeightAddendExt, extBx, 200);
+OFFSET_ASSERT(itfWeightAddendExt, extBy, 204);
+OFFSET_ASSERT(itfWeightAddendExt, extBz, 208);
+OFFSET_ASSERT(itfWeightAddendExt, extCa, 212);
+OFFSET_ASSERT(itfWeightAddendExt, extCb, 216);
+OFFSET_ASSERT(itfWeightAddendExt, unkdc, 220);
 
-struct itfWeightAddend_tag
+/// Size 0xC8.
+typedef struct itfWeightAddend_tag
 {
-    u8 unk0[4];
-    f32 addAa;
-    f32 addAb;
-    f32 addAc;
-    f32 addAd;
-    f32 addAe;
-    f32 addAf;
-    f32 addAg;
-    f32 addAh;
-    f32 addAi;
-    f32 addAj;
-    f32 addAk;
-    f32 addAl;
-    f32 addAm;
-    f32 addAn;
-    f32 addAo;
-    f32 addAp;
-    f32 addAq;
-    f32 addAr;
-    f32 addAs;
-    f32 addAt;
-    f32 addAu;
-    f32 addAv;
-    f32 addAw;
-    f32 addAx;
-    f32 addAy;
-    f32 addAz;
-    f32 addBa;
-    f32 addBb;
-    f32 addBc;
-    f32 addBd;
-    f32 addBe;
-    f32 addBf;
-    f32 addBg;
-    f32 addBh;
-    f32 addBi;
-    f32 addBj;
-    f32 addBk;
-    f32 addBl;
-    f32 addBm;
-    f32 addBn;
-    f32 addBo;
-    f32 addBp;
-    f32 addBq;
-    f32 addBr;
-    f32 addBs;
-    f32 addBt;
-    f32 addBu;
-    f32 addBv;
-    f32 addBw;
-};
-SIZE_ASSERT(itfWeightAddend_tag, 200);
-OFFSET_ASSERT(itfWeightAddend_tag, unk0, 0);
-OFFSET_ASSERT(itfWeightAddend_tag, addAa, 4);
-OFFSET_ASSERT(itfWeightAddend_tag, addAb, 8);
-OFFSET_ASSERT(itfWeightAddend_tag, addAc, 12);
-OFFSET_ASSERT(itfWeightAddend_tag, addAd, 16);
-OFFSET_ASSERT(itfWeightAddend_tag, addAe, 20);
-OFFSET_ASSERT(itfWeightAddend_tag, addAf, 24);
-OFFSET_ASSERT(itfWeightAddend_tag, addAg, 28);
-OFFSET_ASSERT(itfWeightAddend_tag, addAh, 32);
-OFFSET_ASSERT(itfWeightAddend_tag, addAi, 36);
-OFFSET_ASSERT(itfWeightAddend_tag, addAj, 40);
-OFFSET_ASSERT(itfWeightAddend_tag, addAk, 44);
-OFFSET_ASSERT(itfWeightAddend_tag, addAl, 48);
-OFFSET_ASSERT(itfWeightAddend_tag, addAm, 52);
-OFFSET_ASSERT(itfWeightAddend_tag, addAn, 56);
-OFFSET_ASSERT(itfWeightAddend_tag, addAo, 60);
-OFFSET_ASSERT(itfWeightAddend_tag, addAp, 64);
-OFFSET_ASSERT(itfWeightAddend_tag, addAq, 68);
-OFFSET_ASSERT(itfWeightAddend_tag, addAr, 72);
-OFFSET_ASSERT(itfWeightAddend_tag, addAs, 76);
-OFFSET_ASSERT(itfWeightAddend_tag, addAt, 80);
-OFFSET_ASSERT(itfWeightAddend_tag, addAu, 84);
-OFFSET_ASSERT(itfWeightAddend_tag, addAv, 88);
-OFFSET_ASSERT(itfWeightAddend_tag, addAw, 92);
-OFFSET_ASSERT(itfWeightAddend_tag, addAx, 96);
-OFFSET_ASSERT(itfWeightAddend_tag, addAy, 100);
-OFFSET_ASSERT(itfWeightAddend_tag, addAz, 104);
-OFFSET_ASSERT(itfWeightAddend_tag, addBa, 108);
-OFFSET_ASSERT(itfWeightAddend_tag, addBb, 112);
-OFFSET_ASSERT(itfWeightAddend_tag, addBc, 116);
-OFFSET_ASSERT(itfWeightAddend_tag, addBd, 120);
-OFFSET_ASSERT(itfWeightAddend_tag, addBe, 124);
-OFFSET_ASSERT(itfWeightAddend_tag, addBf, 128);
-OFFSET_ASSERT(itfWeightAddend_tag, addBg, 132);
-OFFSET_ASSERT(itfWeightAddend_tag, addBh, 136);
-OFFSET_ASSERT(itfWeightAddend_tag, addBi, 140);
-OFFSET_ASSERT(itfWeightAddend_tag, addBj, 144);
-OFFSET_ASSERT(itfWeightAddend_tag, addBk, 148);
-OFFSET_ASSERT(itfWeightAddend_tag, addBl, 152);
-OFFSET_ASSERT(itfWeightAddend_tag, addBm, 156);
-OFFSET_ASSERT(itfWeightAddend_tag, addBn, 160);
-OFFSET_ASSERT(itfWeightAddend_tag, addBo, 164);
-OFFSET_ASSERT(itfWeightAddend_tag, addBp, 168);
-OFFSET_ASSERT(itfWeightAddend_tag, addBq, 172);
-OFFSET_ASSERT(itfWeightAddend_tag, addBr, 176);
-OFFSET_ASSERT(itfWeightAddend_tag, addBs, 180);
-OFFSET_ASSERT(itfWeightAddend_tag, addBt, 184);
-OFFSET_ASSERT(itfWeightAddend_tag, addBu, 188);
-OFFSET_ASSERT(itfWeightAddend_tag, addBv, 192);
-OFFSET_ASSERT(itfWeightAddend_tag, addBw, 196);
+    u8 unk0[4]; ///< 0x0
+    f32 addAa; ///< 0x4
+    f32 addAb; ///< 0x8
+    f32 addAc; ///< 0xC
+    f32 addAd; ///< 0x10
+    f32 addAe; ///< 0x14
+    f32 addAf; ///< 0x18
+    f32 addAg; ///< 0x1C
+    f32 addAh; ///< 0x20
+    f32 addAi; ///< 0x24
+    f32 addAj; ///< 0x28
+    f32 addAk; ///< 0x2C
+    f32 addAl; ///< 0x30
+    f32 addAm; ///< 0x34
+    f32 addAn; ///< 0x38
+    f32 addAo; ///< 0x3C
+    f32 addAp; ///< 0x40
+    f32 addAq; ///< 0x44
+    f32 addAr; ///< 0x48
+    f32 addAs; ///< 0x4C
+    f32 addAt; ///< 0x50
+    f32 addAu; ///< 0x54
+    f32 addAv; ///< 0x58
+    f32 addAw; ///< 0x5C
+    f32 addAx; ///< 0x60
+    f32 addAy; ///< 0x64
+    f32 addAz; ///< 0x68
+    f32 addBa; ///< 0x6C
+    f32 addBb; ///< 0x70
+    f32 addBc; ///< 0x74
+    f32 addBd; ///< 0x78
+    f32 addBe; ///< 0x7C
+    f32 addBf; ///< 0x80
+    f32 addBg; ///< 0x84
+    f32 addBh; ///< 0x88
+    f32 addBi; ///< 0x8C
+    f32 addBj; ///< 0x90
+    f32 addBk; ///< 0x94
+    f32 addBl; ///< 0x98
+    f32 addBm; ///< 0x9C
+    f32 addBn; ///< 0xA0
+    f32 addBo; ///< 0xA4
+    f32 addBp; ///< 0xA8
+    f32 addBq; ///< 0xAC
+    f32 addBr; ///< 0xB0
+    f32 addBs; ///< 0xB4
+    f32 addBt; ///< 0xB8
+    f32 addBu; ///< 0xBC
+    f32 addBv; ///< 0xC0
+    f32 addBw; ///< 0xC4
+} itfWeightAddend;
+SIZE_ASSERT(itfWeightAddend, 200);
+OFFSET_ASSERT(itfWeightAddend, unk0, 0);
+OFFSET_ASSERT(itfWeightAddend, addAa, 4);
+OFFSET_ASSERT(itfWeightAddend, addAb, 8);
+OFFSET_ASSERT(itfWeightAddend, addAc, 12);
+OFFSET_ASSERT(itfWeightAddend, addAd, 16);
+OFFSET_ASSERT(itfWeightAddend, addAe, 20);
+OFFSET_ASSERT(itfWeightAddend, addAf, 24);
+OFFSET_ASSERT(itfWeightAddend, addAg, 28);
+OFFSET_ASSERT(itfWeightAddend, addAh, 32);
+OFFSET_ASSERT(itfWeightAddend, addAi, 36);
+OFFSET_ASSERT(itfWeightAddend, addAj, 40);
+OFFSET_ASSERT(itfWeightAddend, addAk, 44);
+OFFSET_ASSERT(itfWeightAddend, addAl, 48);
+OFFSET_ASSERT(itfWeightAddend, addAm, 52);
+OFFSET_ASSERT(itfWeightAddend, addAn, 56);
+OFFSET_ASSERT(itfWeightAddend, addAo, 60);
+OFFSET_ASSERT(itfWeightAddend, addAp, 64);
+OFFSET_ASSERT(itfWeightAddend, addAq, 68);
+OFFSET_ASSERT(itfWeightAddend, addAr, 72);
+OFFSET_ASSERT(itfWeightAddend, addAs, 76);
+OFFSET_ASSERT(itfWeightAddend, addAt, 80);
+OFFSET_ASSERT(itfWeightAddend, addAu, 84);
+OFFSET_ASSERT(itfWeightAddend, addAv, 88);
+OFFSET_ASSERT(itfWeightAddend, addAw, 92);
+OFFSET_ASSERT(itfWeightAddend, addAx, 96);
+OFFSET_ASSERT(itfWeightAddend, addAy, 100);
+OFFSET_ASSERT(itfWeightAddend, addAz, 104);
+OFFSET_ASSERT(itfWeightAddend, addBa, 108);
+OFFSET_ASSERT(itfWeightAddend, addBb, 112);
+OFFSET_ASSERT(itfWeightAddend, addBc, 116);
+OFFSET_ASSERT(itfWeightAddend, addBd, 120);
+OFFSET_ASSERT(itfWeightAddend, addBe, 124);
+OFFSET_ASSERT(itfWeightAddend, addBf, 128);
+OFFSET_ASSERT(itfWeightAddend, addBg, 132);
+OFFSET_ASSERT(itfWeightAddend, addBh, 136);
+OFFSET_ASSERT(itfWeightAddend, addBi, 140);
+OFFSET_ASSERT(itfWeightAddend, addBj, 144);
+OFFSET_ASSERT(itfWeightAddend, addBk, 148);
+OFFSET_ASSERT(itfWeightAddend, addBl, 152);
+OFFSET_ASSERT(itfWeightAddend, addBm, 156);
+OFFSET_ASSERT(itfWeightAddend, addBn, 160);
+OFFSET_ASSERT(itfWeightAddend, addBo, 164);
+OFFSET_ASSERT(itfWeightAddend, addBp, 168);
+OFFSET_ASSERT(itfWeightAddend, addBq, 172);
+OFFSET_ASSERT(itfWeightAddend, addBr, 176);
+OFFSET_ASSERT(itfWeightAddend, addBs, 180);
+OFFSET_ASSERT(itfWeightAddend, addBt, 184);
+OFFSET_ASSERT(itfWeightAddend, addBu, 188);
+OFFSET_ASSERT(itfWeightAddend, addBv, 192);
+OFFSET_ASSERT(itfWeightAddend, addBw, 196);
 
-struct itfWeightSumExt_tag
+/// Size 0xDC.
+typedef struct itfWeightSumExt_tag
 {
-    f32 wgtA;
-    f32 wgtB;
-    f32 wgtC;
-    f32 wgtD;
-    f32 wgtE;
-    f32 wgtF;
-    f32 wgtG;
-    f32 wgtH;
-    f32 wgtI;
-    f32 wgtJ;
-    f32 wgtK;
-    f32 wgtL;
-    f32 wgtM;
-    f32 wgtN;
-    f32 wgtO;
-    f32 wgtP;
-    f32 wgtQ;
-    f32 wgtR;
-    f32 wgtS;
-    f32 wgtT;
-    f32 wgtU;
-    f32 wgtV;
-    f32 wgtW;
-    f32 wgtX;
-    f32 wgtY;
-    f32 wgtZ;
-    f32 wgtAA;
-    f32 wgtAB;
-    f32 wgtAC;
-    f32 wgtAD;
-    f32 wgtAE;
-    f32 wgtAF;
-    f32 wgtAG;
-    f32 wgtAH;
-    f32 wgtAI;
-    f32 wgtAJ;
-    f32 wgtAK;
-    f32 wgtAL;
-    f32 wgtAM;
-    f32 wgtAN;
-    f32 wgtAO;
-    f32 wgtAP;
-    f32 wgtAQ;
-    f32 wgtAR;
-    f32 wgtAS;
-    f32 wgtAT;
-    f32 wgtAU;
-    f32 wgtAV;
-    f32 wgtAW;
-    f32 wgtAX;
-    f32 wgtAY;
-    f32 wgtAZ;
-    f32 wgtBA;
-    f32 wgtBB;
-    f32 wgtBC;
-};
-SIZE_ASSERT(itfWeightSumExt_tag, 220);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtA, 0);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtB, 4);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtC, 8);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtD, 12);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtE, 16);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtF, 20);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtG, 24);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtH, 28);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtI, 32);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtJ, 36);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtK, 40);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtL, 44);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtM, 48);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtN, 52);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtO, 56);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtP, 60);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtQ, 64);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtR, 68);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtS, 72);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtT, 76);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtU, 80);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtV, 84);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtW, 88);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtX, 92);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtY, 96);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtZ, 100);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAA, 104);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAB, 108);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAC, 112);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAD, 116);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAE, 120);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAF, 124);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAG, 128);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAH, 132);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAI, 136);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAJ, 140);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAK, 144);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAL, 148);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAM, 152);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAN, 156);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAO, 160);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAP, 164);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAQ, 168);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAR, 172);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAS, 176);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAT, 180);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAU, 184);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAV, 188);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAW, 192);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAX, 196);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAY, 200);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtAZ, 204);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtBA, 208);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtBB, 212);
-OFFSET_ASSERT(itfWeightSumExt_tag, wgtBC, 216);
+    f32 wgtA; ///< 0x0
+    f32 wgtB; ///< 0x4
+    f32 wgtC; ///< 0x8
+    f32 wgtD; ///< 0xC
+    f32 wgtE; ///< 0x10
+    f32 wgtF; ///< 0x14
+    f32 wgtG; ///< 0x18
+    f32 wgtH; ///< 0x1C
+    f32 wgtI; ///< 0x20
+    f32 wgtJ; ///< 0x24
+    f32 wgtK; ///< 0x28
+    f32 wgtL; ///< 0x2C
+    f32 wgtM; ///< 0x30
+    f32 wgtN; ///< 0x34
+    f32 wgtO; ///< 0x38
+    f32 wgtP; ///< 0x3C
+    f32 wgtQ; ///< 0x40
+    f32 wgtR; ///< 0x44
+    f32 wgtS; ///< 0x48
+    f32 wgtT; ///< 0x4C
+    f32 wgtU; ///< 0x50
+    f32 wgtV; ///< 0x54
+    f32 wgtW; ///< 0x58
+    f32 wgtX; ///< 0x5C
+    f32 wgtY; ///< 0x60
+    f32 wgtZ; ///< 0x64
+    f32 wgtAA; ///< 0x68
+    f32 wgtAB; ///< 0x6C
+    f32 wgtAC; ///< 0x70
+    f32 wgtAD; ///< 0x74
+    f32 wgtAE; ///< 0x78
+    f32 wgtAF; ///< 0x7C
+    f32 wgtAG; ///< 0x80
+    f32 wgtAH; ///< 0x84
+    f32 wgtAI; ///< 0x88
+    f32 wgtAJ; ///< 0x8C
+    f32 wgtAK; ///< 0x90
+    f32 wgtAL; ///< 0x94
+    f32 wgtAM; ///< 0x98
+    f32 wgtAN; ///< 0x9C
+    f32 wgtAO; ///< 0xA0
+    f32 wgtAP; ///< 0xA4
+    f32 wgtAQ; ///< 0xA8
+    f32 wgtAR; ///< 0xAC
+    f32 wgtAS; ///< 0xB0
+    f32 wgtAT; ///< 0xB4
+    f32 wgtAU; ///< 0xB8
+    f32 wgtAV; ///< 0xBC
+    f32 wgtAW; ///< 0xC0
+    f32 wgtAX; ///< 0xC4
+    f32 wgtAY; ///< 0xC8
+    f32 wgtAZ; ///< 0xCC
+    f32 wgtBA; ///< 0xD0
+    f32 wgtBB; ///< 0xD4
+    f32 wgtBC; ///< 0xD8
+} itfWeightSumExt;
+SIZE_ASSERT(itfWeightSumExt, 220);
+OFFSET_ASSERT(itfWeightSumExt, wgtA, 0);
+OFFSET_ASSERT(itfWeightSumExt, wgtB, 4);
+OFFSET_ASSERT(itfWeightSumExt, wgtC, 8);
+OFFSET_ASSERT(itfWeightSumExt, wgtD, 12);
+OFFSET_ASSERT(itfWeightSumExt, wgtE, 16);
+OFFSET_ASSERT(itfWeightSumExt, wgtF, 20);
+OFFSET_ASSERT(itfWeightSumExt, wgtG, 24);
+OFFSET_ASSERT(itfWeightSumExt, wgtH, 28);
+OFFSET_ASSERT(itfWeightSumExt, wgtI, 32);
+OFFSET_ASSERT(itfWeightSumExt, wgtJ, 36);
+OFFSET_ASSERT(itfWeightSumExt, wgtK, 40);
+OFFSET_ASSERT(itfWeightSumExt, wgtL, 44);
+OFFSET_ASSERT(itfWeightSumExt, wgtM, 48);
+OFFSET_ASSERT(itfWeightSumExt, wgtN, 52);
+OFFSET_ASSERT(itfWeightSumExt, wgtO, 56);
+OFFSET_ASSERT(itfWeightSumExt, wgtP, 60);
+OFFSET_ASSERT(itfWeightSumExt, wgtQ, 64);
+OFFSET_ASSERT(itfWeightSumExt, wgtR, 68);
+OFFSET_ASSERT(itfWeightSumExt, wgtS, 72);
+OFFSET_ASSERT(itfWeightSumExt, wgtT, 76);
+OFFSET_ASSERT(itfWeightSumExt, wgtU, 80);
+OFFSET_ASSERT(itfWeightSumExt, wgtV, 84);
+OFFSET_ASSERT(itfWeightSumExt, wgtW, 88);
+OFFSET_ASSERT(itfWeightSumExt, wgtX, 92);
+OFFSET_ASSERT(itfWeightSumExt, wgtY, 96);
+OFFSET_ASSERT(itfWeightSumExt, wgtZ, 100);
+OFFSET_ASSERT(itfWeightSumExt, wgtAA, 104);
+OFFSET_ASSERT(itfWeightSumExt, wgtAB, 108);
+OFFSET_ASSERT(itfWeightSumExt, wgtAC, 112);
+OFFSET_ASSERT(itfWeightSumExt, wgtAD, 116);
+OFFSET_ASSERT(itfWeightSumExt, wgtAE, 120);
+OFFSET_ASSERT(itfWeightSumExt, wgtAF, 124);
+OFFSET_ASSERT(itfWeightSumExt, wgtAG, 128);
+OFFSET_ASSERT(itfWeightSumExt, wgtAH, 132);
+OFFSET_ASSERT(itfWeightSumExt, wgtAI, 136);
+OFFSET_ASSERT(itfWeightSumExt, wgtAJ, 140);
+OFFSET_ASSERT(itfWeightSumExt, wgtAK, 144);
+OFFSET_ASSERT(itfWeightSumExt, wgtAL, 148);
+OFFSET_ASSERT(itfWeightSumExt, wgtAM, 152);
+OFFSET_ASSERT(itfWeightSumExt, wgtAN, 156);
+OFFSET_ASSERT(itfWeightSumExt, wgtAO, 160);
+OFFSET_ASSERT(itfWeightSumExt, wgtAP, 164);
+OFFSET_ASSERT(itfWeightSumExt, wgtAQ, 168);
+OFFSET_ASSERT(itfWeightSumExt, wgtAR, 172);
+OFFSET_ASSERT(itfWeightSumExt, wgtAS, 176);
+OFFSET_ASSERT(itfWeightSumExt, wgtAT, 180);
+OFFSET_ASSERT(itfWeightSumExt, wgtAU, 184);
+OFFSET_ASSERT(itfWeightSumExt, wgtAV, 188);
+OFFSET_ASSERT(itfWeightSumExt, wgtAW, 192);
+OFFSET_ASSERT(itfWeightSumExt, wgtAX, 196);
+OFFSET_ASSERT(itfWeightSumExt, wgtAY, 200);
+OFFSET_ASSERT(itfWeightSumExt, wgtAZ, 204);
+OFFSET_ASSERT(itfWeightSumExt, wgtBA, 208);
+OFFSET_ASSERT(itfWeightSumExt, wgtBB, 212);
+OFFSET_ASSERT(itfWeightSumExt, wgtBC, 216);
 
-struct itfWeightSum_tag
+/// Size 0xC8.
+typedef struct itfWeightSum_tag
 {
-    f32 partA;
-    f32 partB;
-    f32 partC;
-    f32 partD;
-    f32 partE;
-    f32 partF;
-    f32 partG;
-    f32 partH;
-    f32 partI;
-    f32 partJ;
-    f32 partK;
-    f32 partL;
-    f32 partM;
-    f32 partN;
-    f32 partO;
-    f32 partP;
-    f32 partQ;
-    f32 partR;
-    f32 partS;
-    f32 partT;
-    f32 partU;
-    f32 partV;
-    f32 partW;
-    f32 partX;
-    f32 partY;
-    f32 partZ;
-    f32 partAA;
-    f32 partAB;
-    f32 partAC;
-    f32 partAD;
-    f32 partAE;
-    f32 partAF;
-    f32 partAG;
-    f32 partAH;
-    f32 partAI;
-    f32 partAJ;
-    f32 partAK;
-    f32 partAL;
-    f32 partAM;
-    f32 partAN;
-    f32 partAO;
-    f32 partAP;
-    f32 partAQ;
-    f32 partAR;
-    f32 partAS;
-    f32 partAT;
-    f32 partAU;
-    f32 partAV;
-    f32 partAW;
-    f32 partAX;
-};
-SIZE_ASSERT(itfWeightSum_tag, 200);
-OFFSET_ASSERT(itfWeightSum_tag, partA, 0);
-OFFSET_ASSERT(itfWeightSum_tag, partB, 4);
-OFFSET_ASSERT(itfWeightSum_tag, partC, 8);
-OFFSET_ASSERT(itfWeightSum_tag, partD, 12);
-OFFSET_ASSERT(itfWeightSum_tag, partE, 16);
-OFFSET_ASSERT(itfWeightSum_tag, partF, 20);
-OFFSET_ASSERT(itfWeightSum_tag, partG, 24);
-OFFSET_ASSERT(itfWeightSum_tag, partH, 28);
-OFFSET_ASSERT(itfWeightSum_tag, partI, 32);
-OFFSET_ASSERT(itfWeightSum_tag, partJ, 36);
-OFFSET_ASSERT(itfWeightSum_tag, partK, 40);
-OFFSET_ASSERT(itfWeightSum_tag, partL, 44);
-OFFSET_ASSERT(itfWeightSum_tag, partM, 48);
-OFFSET_ASSERT(itfWeightSum_tag, partN, 52);
-OFFSET_ASSERT(itfWeightSum_tag, partO, 56);
-OFFSET_ASSERT(itfWeightSum_tag, partP, 60);
-OFFSET_ASSERT(itfWeightSum_tag, partQ, 64);
-OFFSET_ASSERT(itfWeightSum_tag, partR, 68);
-OFFSET_ASSERT(itfWeightSum_tag, partS, 72);
-OFFSET_ASSERT(itfWeightSum_tag, partT, 76);
-OFFSET_ASSERT(itfWeightSum_tag, partU, 80);
-OFFSET_ASSERT(itfWeightSum_tag, partV, 84);
-OFFSET_ASSERT(itfWeightSum_tag, partW, 88);
-OFFSET_ASSERT(itfWeightSum_tag, partX, 92);
-OFFSET_ASSERT(itfWeightSum_tag, partY, 96);
-OFFSET_ASSERT(itfWeightSum_tag, partZ, 100);
-OFFSET_ASSERT(itfWeightSum_tag, partAA, 104);
-OFFSET_ASSERT(itfWeightSum_tag, partAB, 108);
-OFFSET_ASSERT(itfWeightSum_tag, partAC, 112);
-OFFSET_ASSERT(itfWeightSum_tag, partAD, 116);
-OFFSET_ASSERT(itfWeightSum_tag, partAE, 120);
-OFFSET_ASSERT(itfWeightSum_tag, partAF, 124);
-OFFSET_ASSERT(itfWeightSum_tag, partAG, 128);
-OFFSET_ASSERT(itfWeightSum_tag, partAH, 132);
-OFFSET_ASSERT(itfWeightSum_tag, partAI, 136);
-OFFSET_ASSERT(itfWeightSum_tag, partAJ, 140);
-OFFSET_ASSERT(itfWeightSum_tag, partAK, 144);
-OFFSET_ASSERT(itfWeightSum_tag, partAL, 148);
-OFFSET_ASSERT(itfWeightSum_tag, partAM, 152);
-OFFSET_ASSERT(itfWeightSum_tag, partAN, 156);
-OFFSET_ASSERT(itfWeightSum_tag, partAO, 160);
-OFFSET_ASSERT(itfWeightSum_tag, partAP, 164);
-OFFSET_ASSERT(itfWeightSum_tag, partAQ, 168);
-OFFSET_ASSERT(itfWeightSum_tag, partAR, 172);
-OFFSET_ASSERT(itfWeightSum_tag, partAS, 176);
-OFFSET_ASSERT(itfWeightSum_tag, partAT, 180);
-OFFSET_ASSERT(itfWeightSum_tag, partAU, 184);
-OFFSET_ASSERT(itfWeightSum_tag, partAV, 188);
-OFFSET_ASSERT(itfWeightSum_tag, partAW, 192);
-OFFSET_ASSERT(itfWeightSum_tag, partAX, 196);
+    f32 partA; ///< 0x0
+    f32 partB; ///< 0x4
+    f32 partC; ///< 0x8
+    f32 partD; ///< 0xC
+    f32 partE; ///< 0x10
+    f32 partF; ///< 0x14
+    f32 partG; ///< 0x18
+    f32 partH; ///< 0x1C
+    f32 partI; ///< 0x20
+    f32 partJ; ///< 0x24
+    f32 partK; ///< 0x28
+    f32 partL; ///< 0x2C
+    f32 partM; ///< 0x30
+    f32 partN; ///< 0x34
+    f32 partO; ///< 0x38
+    f32 partP; ///< 0x3C
+    f32 partQ; ///< 0x40
+    f32 partR; ///< 0x44
+    f32 partS; ///< 0x48
+    f32 partT; ///< 0x4C
+    f32 partU; ///< 0x50
+    f32 partV; ///< 0x54
+    f32 partW; ///< 0x58
+    f32 partX; ///< 0x5C
+    f32 partY; ///< 0x60
+    f32 partZ; ///< 0x64
+    f32 partAA; ///< 0x68
+    f32 partAB; ///< 0x6C
+    f32 partAC; ///< 0x70
+    f32 partAD; ///< 0x74
+    f32 partAE; ///< 0x78
+    f32 partAF; ///< 0x7C
+    f32 partAG; ///< 0x80
+    f32 partAH; ///< 0x84
+    f32 partAI; ///< 0x88
+    f32 partAJ; ///< 0x8C
+    f32 partAK; ///< 0x90
+    f32 partAL; ///< 0x94
+    f32 partAM; ///< 0x98
+    f32 partAN; ///< 0x9C
+    f32 partAO; ///< 0xA0
+    f32 partAP; ///< 0xA4
+    f32 partAQ; ///< 0xA8
+    f32 partAR; ///< 0xAC
+    f32 partAS; ///< 0xB0
+    f32 partAT; ///< 0xB4
+    f32 partAU; ///< 0xB8
+    f32 partAV; ///< 0xBC
+    f32 partAW; ///< 0xC0
+    f32 partAX; ///< 0xC4
+} itfWeightSum;
+SIZE_ASSERT(itfWeightSum, 200);
+OFFSET_ASSERT(itfWeightSum, partA, 0);
+OFFSET_ASSERT(itfWeightSum, partB, 4);
+OFFSET_ASSERT(itfWeightSum, partC, 8);
+OFFSET_ASSERT(itfWeightSum, partD, 12);
+OFFSET_ASSERT(itfWeightSum, partE, 16);
+OFFSET_ASSERT(itfWeightSum, partF, 20);
+OFFSET_ASSERT(itfWeightSum, partG, 24);
+OFFSET_ASSERT(itfWeightSum, partH, 28);
+OFFSET_ASSERT(itfWeightSum, partI, 32);
+OFFSET_ASSERT(itfWeightSum, partJ, 36);
+OFFSET_ASSERT(itfWeightSum, partK, 40);
+OFFSET_ASSERT(itfWeightSum, partL, 44);
+OFFSET_ASSERT(itfWeightSum, partM, 48);
+OFFSET_ASSERT(itfWeightSum, partN, 52);
+OFFSET_ASSERT(itfWeightSum, partO, 56);
+OFFSET_ASSERT(itfWeightSum, partP, 60);
+OFFSET_ASSERT(itfWeightSum, partQ, 64);
+OFFSET_ASSERT(itfWeightSum, partR, 68);
+OFFSET_ASSERT(itfWeightSum, partS, 72);
+OFFSET_ASSERT(itfWeightSum, partT, 76);
+OFFSET_ASSERT(itfWeightSum, partU, 80);
+OFFSET_ASSERT(itfWeightSum, partV, 84);
+OFFSET_ASSERT(itfWeightSum, partW, 88);
+OFFSET_ASSERT(itfWeightSum, partX, 92);
+OFFSET_ASSERT(itfWeightSum, partY, 96);
+OFFSET_ASSERT(itfWeightSum, partZ, 100);
+OFFSET_ASSERT(itfWeightSum, partAA, 104);
+OFFSET_ASSERT(itfWeightSum, partAB, 108);
+OFFSET_ASSERT(itfWeightSum, partAC, 112);
+OFFSET_ASSERT(itfWeightSum, partAD, 116);
+OFFSET_ASSERT(itfWeightSum, partAE, 120);
+OFFSET_ASSERT(itfWeightSum, partAF, 124);
+OFFSET_ASSERT(itfWeightSum, partAG, 128);
+OFFSET_ASSERT(itfWeightSum, partAH, 132);
+OFFSET_ASSERT(itfWeightSum, partAI, 136);
+OFFSET_ASSERT(itfWeightSum, partAJ, 140);
+OFFSET_ASSERT(itfWeightSum, partAK, 144);
+OFFSET_ASSERT(itfWeightSum, partAL, 148);
+OFFSET_ASSERT(itfWeightSum, partAM, 152);
+OFFSET_ASSERT(itfWeightSum, partAN, 156);
+OFFSET_ASSERT(itfWeightSum, partAO, 160);
+OFFSET_ASSERT(itfWeightSum, partAP, 164);
+OFFSET_ASSERT(itfWeightSum, partAQ, 168);
+OFFSET_ASSERT(itfWeightSum, partAR, 172);
+OFFSET_ASSERT(itfWeightSum, partAS, 176);
+OFFSET_ASSERT(itfWeightSum, partAT, 180);
+OFFSET_ASSERT(itfWeightSum, partAU, 184);
+OFFSET_ASSERT(itfWeightSum, partAV, 188);
+OFFSET_ASSERT(itfWeightSum, partAW, 192);
+OFFSET_ASSERT(itfWeightSum, partAX, 196);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 itfMenuInitTask(u32 *a1, void *a1_, u32 a3);
-s64 itfMenuInitWorkBuild(itfMenuInitWork_tag *a0, itfMenuInitSlotTable_tag *a1, u32 a2);
-s64 itfMenuInitSlotFlagsBuild(u32 *a0, itfMenuInitSlotTable_tag *a1, u32 a2);
-void itfMenuPageUpdate(u32 *a0, itfGaugeSource_tag *a1, u32 a2, char a3);
-s64 itfMenuGaugeCollectSlots(itfGaugeSource_tag *a0, itfMenuInitParam_tag *a1, s32 a2, s32 a3, s32 a4);
-s64 itfGaugeLevelsBuild(itfGaugeSource_tag *a0, u32 a1, s32 *a2);
-s64 itfGaugeLevelsBuildBase(itfGaugeSource_tag *a0, u32 a1, itfGaugeLevelsBase_tag *a2);
-s64 itfGaugeLevelsBuildLong(itfGaugeSource_tag *a0, u32 a1, itfGaugeLevelsLong_tag *a2);
+s64 itfMenuInitWorkBuild(itfMenuInitWork *a0, itfMenuInitSlotTable *a1, u32 a2);
+s64 itfMenuInitSlotFlagsBuild(u32 *a0, itfMenuInitSlotTable *a1, u32 a2);
+void itfMenuPageUpdate(u32 *a0, itfGaugeSource *a1, u32 a2, char a3);
+s64 itfMenuGaugeCollectSlots(itfGaugeSource *a0, itfMenuInitParam *a1, s32 a2, s32 a3, s32 a4);
+s64 itfGaugeLevelsBuild(itfGaugeSource *a0, u32 a1, s32 *a2);
+s64 itfGaugeLevelsBuildBase(itfGaugeSource *a0, u32 a1, itfGaugeLevelsBase *a2);
+s64 itfGaugeLevelsBuildLong(itfGaugeSource *a0, u32 a1, itfGaugeLevelsLong *a2);
 s64 itfGaugeGetActiveLevel(s64 a1);
-s64 itfGaugeLevelsBuildFull(u32 *a0, u32 a1, itfGaugeLevelsFull_tag *a2);
-s64 itfMenuGaugeInfer(u32 *a0, void *a1, itfMenuPageParam_tag *a2, void *a3);
-bool itfMenuGaugeFindSlots(itfGaugeSource_tag *a0, u32 a1, u32 a2, s32 *a3, u64 *a4);
+s64 itfGaugeLevelsBuildFull(u32 *a0, u32 a1, itfGaugeLevelsFull *a2);
+s64 itfMenuGaugeInfer(u32 *a0, void *a1, itfMenuPageParam *a2, void *a3);
+bool itfMenuGaugeFindSlots(itfGaugeSource *a0, u32 a1, u32 a2, s32 *a3, u64 *a4);
 s64 itfRoyalCardLevelCopy(u64 *a0, void *a1, void *a2);
-void itfWeightTableAdd(itfWeightSum_tag *a0, itfWeightSum_tag *a1, itfWeightAddend_tag *a2);
-void itfWeightTableAddExt(itfWeightSumExt_tag *a0, itfWeightSumExt_tag *a1, itfWeightAddendExt_tag *a2);
-void itfWeightTableSoftmax(itfWeightSumExt_tag *a0);
+void itfWeightTableAdd(itfWeightSum *a0, itfWeightSum *a1, itfWeightAddend *a2);
+void itfWeightTableAddExt(itfWeightSumExt *a0, itfWeightSumExt *a1, itfWeightAddendExt *a2);
+void itfWeightTableSoftmax(itfWeightSumExt *a0);
 s64 itfMenuPageDraw(s64 a1, s64 a1_, s64 a3);
 s64 itfMenuMainCheckReady(void);
 s64 itfFormatIdName(s64 a1, s64 a1_);

@@ -4,466 +4,506 @@
 #include "forward.h"
 #include "app/battle/btlAction_2.h"
 
-struct cmmCommunityPanelDrawArg_tag
+/// Size 0x928.
+typedef struct cmmCommunityPanelDrawArg_tag
 {
-    u8 unk0[20];
-    s32 page;
-    u8 unk18[144];
-    s32 slotIdx;
-    u8 unkac[28];
-    s32 flags;
-    u8 unkcc[612];
-    u8 unk330;
-    u8 unk331[207];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 alpha;
-    u8 unk410[80];
-    f32 clipX;
-    f32 clipY;
-    f32 clipW;
-    f32 clipH;
-    u8 unk470[56];
-    s64 unk4a8;
-    u8 unk4b0[304];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-    u8 unk5ec[48];
-    f32 fade;
-    u8 unk620[768];
-    f32 stepT;
-    u8 unk924[4];
-};
-SIZE_ASSERT(cmmCommunityPanelDrawArg_tag, 2344);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk0, 0);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, page, 20);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk18, 24);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, slotIdx, 168);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unkac, 172);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, flags, 200);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unkcc, 204);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk330, 816);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk331, 817);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, posX, 1024);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, posY, 1028);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, posZ, 1032);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, alpha, 1036);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk410, 1040);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, clipX, 1120);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, clipY, 1124);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, clipW, 1128);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, clipH, 1132);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk470, 1136);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk4a8, 1192);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk4b0, 1200);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, offX, 1504);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, offY, 1508);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, offZ, 1512);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk5ec, 1516);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, fade, 1564);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk620, 1568);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, stepT, 2336);
-OFFSET_ASSERT(cmmCommunityPanelDrawArg_tag, unk924, 2340);
+    u32 memberId; ///< 0x0
+    u8 unk4[16]; ///< 0x4
+    s32 page; ///< 0x14
+    u8 unk18[144]; ///< 0x18
+    s32 slotIdx; ///< 0xA8
+    u8 unkac[28]; ///< 0xAC
+    s32 flags; ///< 0xC8
+    s8 arcanaKind; ///< 0xCC
+    u8 unkcd[459]; ///< 0xCD
+    sprWork_s *pSprWork; ///< 0x298
+    u8 unk2a0[144]; ///< 0x2A0
+    u8 unk330; ///< 0x330
+    u8 unk331[207]; ///< 0x331
+    f32 posX; ///< 0x400
+    f32 posY; ///< 0x404
+    f32 posZ; ///< 0x408
+    f32 alpha; ///< 0x40C
+    u8 unk410[80]; ///< 0x410
+    f32 clipX; ///< 0x460
+    f32 clipY; ///< 0x464
+    f32 clipW; ///< 0x468
+    f32 clipH; ///< 0x46C
+    u8 unk470[56]; ///< 0x470
+    s64 unk4a8; ///< 0x4A8
+    u8 unk4b0[304]; ///< 0x4B0
+    f32 offX; ///< 0x5E0
+    f32 offY; ///< 0x5E4
+    f32 offZ; ///< 0x5E8
+    u8 unk5ec[48]; ///< 0x5EC
+    f32 fade; ///< 0x61C
+    u8 unk620[768]; ///< 0x620
+    f32 stepT; ///< 0x920
+    u8 unk924[4]; ///< 0x924
+} cmmCommunityPanelDrawArg;
+SIZE_ASSERT(cmmCommunityPanelDrawArg, 2344);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, memberId, 0);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk4, 4);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, page, 20);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk18, 24);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, slotIdx, 168);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unkac, 172);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, flags, 200);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, arcanaKind, 204);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unkcd, 205);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, pSprWork, 664);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk2a0, 672);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk330, 816);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk331, 817);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, posX, 1024);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, posY, 1028);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, posZ, 1032);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, alpha, 1036);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk410, 1040);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, clipX, 1120);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, clipY, 1124);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, clipW, 1128);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, clipH, 1132);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk470, 1136);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk4a8, 1192);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk4b0, 1200);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, offX, 1504);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, offY, 1508);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, offZ, 1512);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk5ec, 1516);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, fade, 1564);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk620, 1568);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, stepT, 2336);
+OFFSET_ASSERT(cmmCommunityPanelDrawArg, unk924, 2340);
 
-struct cmmCommunityPanelSprites_tag
+/// Size 0x18.
+typedef struct cmmCommunityPanelSprites_tag
 {
-    u8 unk0[8];
-    s64 pRectColor;
-    s64 pSpr;
-};
-SIZE_ASSERT(cmmCommunityPanelSprites_tag, 24);
-OFFSET_ASSERT(cmmCommunityPanelSprites_tag, unk0, 0);
-OFFSET_ASSERT(cmmCommunityPanelSprites_tag, pRectColor, 8);
-OFFSET_ASSERT(cmmCommunityPanelSprites_tag, pSpr, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pRectColor; ///< 0x8
+    s64 pSpr; ///< 0x10
+} cmmCommunityPanelSprites;
+SIZE_ASSERT(cmmCommunityPanelSprites, 24);
+OFFSET_ASSERT(cmmCommunityPanelSprites, unk0, 0);
+OFFSET_ASSERT(cmmCommunityPanelSprites, pRectColor, 8);
+OFFSET_ASSERT(cmmCommunityPanelSprites, pSpr, 16);
 
-struct cmmCommunityPanel_tag
+/// Size 0x970.
+typedef struct cmmCommunityPanel_tag
 {
-    s32 unk0;
-    u8 unk4[8];
-    s32 mode;
-    u8 unk10[4];
-    s32 unk14;
-    u8 unk18[144];
-    s32 unka8;
-    u8 unkac[20];
-    s32 unkc0;
-    u8 unkc4[8];
-    u8 bgKind;
-    u8 unkcd[459];
-    s64 pSprWork;
-    u8 unk2a0[80];
-    s64 pSprIcon;
-    u8 unk2f8[216];
-    f32 rectX;
-    f32 rectY;
-    f32 rectW;
-    f32 rectH;
-    u8 unk3e0[32];
-    f32 orgX;
-    f32 orgY;
-    f32 unk408;
-    f32 unk40c;
-    u8 unk410[32];
-    f32 curX;
-    f32 curY;
-    f32 curRot;
-    f32 curScale;
-    u8 unk440[32];
-    f32 unk460;
-    f32 unk464;
-    f32 unk468;
-    f32 unk46c;
-    u8 unk470[32];
-    f32 blkAX;
-    f32 blkAY;
-    f32 blkAZ;
-    f32 blkAScale;
-    u8 unk4a0[32];
-    f32 blkBX;
-    f32 blkBY;
-    f32 blkBZ;
-    f32 blkBScale;
-    u8 unk4d0[32];
-    f32 blkCX;
-    f32 blkCY;
-    f32 blkCZ;
-    f32 blkCScale;
-    u8 unk500[32];
-    f32 blkDX;
-    f32 blkDY;
-    f32 blkDZ;
-    f32 blkDScale;
-    u8 unk530[32];
-    f32 blkEX;
-    f32 blkEY;
-    f32 blkEZ;
-    f32 blkEScale;
-    u8 unk560[32];
-    f32 blkFX;
-    f32 blkFY;
-    f32 blkFZ;
-    f32 blkFScale;
-    u8 unk590[44];
-    f32 unk5bc;
-    u8 unk5c0[32];
-    f32 offX;
-    f32 offY;
-    f32 rotSpd;
-    u8 unk5ec[48];
-    f32 blendT;
-    u8 unk620[32];
-    f32 unk640;
-    f32 unk644;
-    u8 unk648[40];
-    f32 unk670;
-    f32 unk674;
-    u8 unk678[680];
-    f32 unk920;
-    u8 unk924[8];
-    s32 fadeSpriteIndex;
-    f32 fadeT;
-    s32 loadNum;
-    u8 unk938[4];
-    f32 easeT;
-    s32 activeNum;
-    u8 unk944[12];
-    s64 unk950;
-    u8 unk958[4];
-    s32 unk95c;
-    s32 unk960;
-    u8 unk964[4];
-    s64 unk968;
-};
-SIZE_ASSERT(cmmCommunityPanel_tag, 2416);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk0, 0);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk4, 4);
-OFFSET_ASSERT(cmmCommunityPanel_tag, mode, 12);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk10, 16);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk14, 20);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk18, 24);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unka8, 168);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unkac, 172);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unkc0, 192);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unkc4, 196);
-OFFSET_ASSERT(cmmCommunityPanel_tag, bgKind, 204);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unkcd, 205);
-OFFSET_ASSERT(cmmCommunityPanel_tag, pSprWork, 664);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk2a0, 672);
-OFFSET_ASSERT(cmmCommunityPanel_tag, pSprIcon, 752);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk2f8, 760);
-OFFSET_ASSERT(cmmCommunityPanel_tag, rectX, 976);
-OFFSET_ASSERT(cmmCommunityPanel_tag, rectY, 980);
-OFFSET_ASSERT(cmmCommunityPanel_tag, rectW, 984);
-OFFSET_ASSERT(cmmCommunityPanel_tag, rectH, 988);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk3e0, 992);
-OFFSET_ASSERT(cmmCommunityPanel_tag, orgX, 1024);
-OFFSET_ASSERT(cmmCommunityPanel_tag, orgY, 1028);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk408, 1032);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk40c, 1036);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk410, 1040);
-OFFSET_ASSERT(cmmCommunityPanel_tag, curX, 1072);
-OFFSET_ASSERT(cmmCommunityPanel_tag, curY, 1076);
-OFFSET_ASSERT(cmmCommunityPanel_tag, curRot, 1080);
-OFFSET_ASSERT(cmmCommunityPanel_tag, curScale, 1084);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk440, 1088);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk460, 1120);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk464, 1124);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk468, 1128);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk46c, 1132);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk470, 1136);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkAX, 1168);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkAY, 1172);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkAZ, 1176);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkAScale, 1180);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk4a0, 1184);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkBX, 1216);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkBY, 1220);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkBZ, 1224);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkBScale, 1228);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk4d0, 1232);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkCX, 1264);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkCY, 1268);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkCZ, 1272);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkCScale, 1276);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk500, 1280);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkDX, 1312);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkDY, 1316);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkDZ, 1320);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkDScale, 1324);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk530, 1328);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkEX, 1360);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkEY, 1364);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkEZ, 1368);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkEScale, 1372);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk560, 1376);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkFX, 1408);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkFY, 1412);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkFZ, 1416);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blkFScale, 1420);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk590, 1424);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk5bc, 1468);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk5c0, 1472);
-OFFSET_ASSERT(cmmCommunityPanel_tag, offX, 1504);
-OFFSET_ASSERT(cmmCommunityPanel_tag, offY, 1508);
-OFFSET_ASSERT(cmmCommunityPanel_tag, rotSpd, 1512);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk5ec, 1516);
-OFFSET_ASSERT(cmmCommunityPanel_tag, blendT, 1564);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk620, 1568);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk640, 1600);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk644, 1604);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk648, 1608);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk670, 1648);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk674, 1652);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk678, 1656);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk920, 2336);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk924, 2340);
-OFFSET_ASSERT(cmmCommunityPanel_tag, fadeSpriteIndex, 2348);
-OFFSET_ASSERT(cmmCommunityPanel_tag, fadeT, 2352);
-OFFSET_ASSERT(cmmCommunityPanel_tag, loadNum, 2356);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk938, 2360);
-OFFSET_ASSERT(cmmCommunityPanel_tag, easeT, 2364);
-OFFSET_ASSERT(cmmCommunityPanel_tag, activeNum, 2368);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk944, 2372);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk950, 2384);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk958, 2392);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk95c, 2396);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk960, 2400);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk964, 2404);
-OFFSET_ASSERT(cmmCommunityPanel_tag, unk968, 2408);
+    s32 unk0; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 mode; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    s32 unk14; ///< 0x14
+    u8 unk18[144]; ///< 0x18
+    s32 unka8; ///< 0xA8
+    u8 unkac[20]; ///< 0xAC
+    s32 unkc0; ///< 0xC0
+    u8 unkc4[5]; ///< 0xC4
+    s8 flags; ///< 0xC9
+    u8 unkca[2]; ///< 0xCA
+    u8 bgKind; ///< 0xCC
+    u8 unkcd[459]; ///< 0xCD
+    s64 pSprWork; ///< 0x298
+    u8 unk2a0[80]; ///< 0x2A0
+    s64 pSprIcon; ///< 0x2F0
+    u8 unk2f8[216]; ///< 0x2F8
+    f32 rectX; ///< 0x3D0
+    f32 rectY; ///< 0x3D4
+    f32 rectW; ///< 0x3D8
+    f32 rectH; ///< 0x3DC
+    u8 unk3e0[32]; ///< 0x3E0
+    f32 orgX; ///< 0x400
+    f32 orgY; ///< 0x404
+    f32 unk408; ///< 0x408
+    f32 unk40c; ///< 0x40C
+    u8 unk410[32]; ///< 0x410
+    f32 curX; ///< 0x430
+    f32 curY; ///< 0x434
+    f32 curRot; ///< 0x438
+    f32 curScale; ///< 0x43C
+    u8 unk440[32]; ///< 0x440
+    f32 unk460; ///< 0x460
+    f32 unk464; ///< 0x464
+    f32 unk468; ///< 0x468
+    f32 unk46c; ///< 0x46C
+    u8 unk470[32]; ///< 0x470
+    f32 blkAX; ///< 0x490
+    f32 blkAY; ///< 0x494
+    f32 blkAZ; ///< 0x498
+    f32 blkAScale; ///< 0x49C
+    u8 unk4a0[32]; ///< 0x4A0
+    f32 blkBX; ///< 0x4C0
+    f32 blkBY; ///< 0x4C4
+    f32 blkBZ; ///< 0x4C8
+    f32 blkBScale; ///< 0x4CC
+    u8 unk4d0[32]; ///< 0x4D0
+    f32 blkCX; ///< 0x4F0
+    f32 blkCY; ///< 0x4F4
+    f32 blkCZ; ///< 0x4F8
+    f32 blkCScale; ///< 0x4FC
+    u8 unk500[32]; ///< 0x500
+    f32 blkDX; ///< 0x520
+    f32 blkDY; ///< 0x524
+    f32 blkDZ; ///< 0x528
+    f32 blkDScale; ///< 0x52C
+    u8 unk530[32]; ///< 0x530
+    f32 blkEX; ///< 0x550
+    f32 blkEY; ///< 0x554
+    f32 blkEZ; ///< 0x558
+    f32 blkEScale; ///< 0x55C
+    u8 unk560[32]; ///< 0x560
+    f32 blkFX; ///< 0x580
+    f32 blkFY; ///< 0x584
+    f32 blkFZ; ///< 0x588
+    f32 blkFScale; ///< 0x58C
+    u8 unk590[44]; ///< 0x590
+    f32 unk5bc; ///< 0x5BC
+    u8 unk5c0[32]; ///< 0x5C0
+    f32 offX; ///< 0x5E0
+    f32 offY; ///< 0x5E4
+    f32 rotSpd; ///< 0x5E8
+    u8 unk5ec[48]; ///< 0x5EC
+    f32 blendT; ///< 0x61C
+    u8 unk620[32]; ///< 0x620
+    f32 unk640; ///< 0x640
+    f32 unk644; ///< 0x644
+    u8 unk648[40]; ///< 0x648
+    f32 unk670; ///< 0x670
+    f32 unk674; ///< 0x674
+    u8 unk678[680]; ///< 0x678
+    f32 unk920; ///< 0x920
+    u8 unk924[8]; ///< 0x924
+    s32 fadeSpriteIndex; ///< 0x92C
+    f32 fadeT; ///< 0x930
+    s32 loadNum; ///< 0x934
+    u8 unk938[4]; ///< 0x938
+    f32 easeT; ///< 0x93C
+    s32 activeNum; ///< 0x940
+    u8 unk944[12]; ///< 0x944
+    s64 unk950; ///< 0x950
+    u8 unk958[4]; ///< 0x958
+    s32 unk95c; ///< 0x95C
+    s32 unk960; ///< 0x960
+    u8 unk964[4]; ///< 0x964
+    s64 unk968; ///< 0x968
+} cmmCommunityPanel;
+SIZE_ASSERT(cmmCommunityPanel, 2416);
+OFFSET_ASSERT(cmmCommunityPanel, unk0, 0);
+OFFSET_ASSERT(cmmCommunityPanel, unk4, 4);
+OFFSET_ASSERT(cmmCommunityPanel, mode, 12);
+OFFSET_ASSERT(cmmCommunityPanel, unk10, 16);
+OFFSET_ASSERT(cmmCommunityPanel, unk14, 20);
+OFFSET_ASSERT(cmmCommunityPanel, unk18, 24);
+OFFSET_ASSERT(cmmCommunityPanel, unka8, 168);
+OFFSET_ASSERT(cmmCommunityPanel, unkac, 172);
+OFFSET_ASSERT(cmmCommunityPanel, unkc0, 192);
+OFFSET_ASSERT(cmmCommunityPanel, unkc4, 196);
+OFFSET_ASSERT(cmmCommunityPanel, flags, 201);
+OFFSET_ASSERT(cmmCommunityPanel, unkca, 202);
+OFFSET_ASSERT(cmmCommunityPanel, bgKind, 204);
+OFFSET_ASSERT(cmmCommunityPanel, unkcd, 205);
+OFFSET_ASSERT(cmmCommunityPanel, pSprWork, 664);
+OFFSET_ASSERT(cmmCommunityPanel, unk2a0, 672);
+OFFSET_ASSERT(cmmCommunityPanel, pSprIcon, 752);
+OFFSET_ASSERT(cmmCommunityPanel, unk2f8, 760);
+OFFSET_ASSERT(cmmCommunityPanel, rectX, 976);
+OFFSET_ASSERT(cmmCommunityPanel, rectY, 980);
+OFFSET_ASSERT(cmmCommunityPanel, rectW, 984);
+OFFSET_ASSERT(cmmCommunityPanel, rectH, 988);
+OFFSET_ASSERT(cmmCommunityPanel, unk3e0, 992);
+OFFSET_ASSERT(cmmCommunityPanel, orgX, 1024);
+OFFSET_ASSERT(cmmCommunityPanel, orgY, 1028);
+OFFSET_ASSERT(cmmCommunityPanel, unk408, 1032);
+OFFSET_ASSERT(cmmCommunityPanel, unk40c, 1036);
+OFFSET_ASSERT(cmmCommunityPanel, unk410, 1040);
+OFFSET_ASSERT(cmmCommunityPanel, curX, 1072);
+OFFSET_ASSERT(cmmCommunityPanel, curY, 1076);
+OFFSET_ASSERT(cmmCommunityPanel, curRot, 1080);
+OFFSET_ASSERT(cmmCommunityPanel, curScale, 1084);
+OFFSET_ASSERT(cmmCommunityPanel, unk440, 1088);
+OFFSET_ASSERT(cmmCommunityPanel, unk460, 1120);
+OFFSET_ASSERT(cmmCommunityPanel, unk464, 1124);
+OFFSET_ASSERT(cmmCommunityPanel, unk468, 1128);
+OFFSET_ASSERT(cmmCommunityPanel, unk46c, 1132);
+OFFSET_ASSERT(cmmCommunityPanel, unk470, 1136);
+OFFSET_ASSERT(cmmCommunityPanel, blkAX, 1168);
+OFFSET_ASSERT(cmmCommunityPanel, blkAY, 1172);
+OFFSET_ASSERT(cmmCommunityPanel, blkAZ, 1176);
+OFFSET_ASSERT(cmmCommunityPanel, blkAScale, 1180);
+OFFSET_ASSERT(cmmCommunityPanel, unk4a0, 1184);
+OFFSET_ASSERT(cmmCommunityPanel, blkBX, 1216);
+OFFSET_ASSERT(cmmCommunityPanel, blkBY, 1220);
+OFFSET_ASSERT(cmmCommunityPanel, blkBZ, 1224);
+OFFSET_ASSERT(cmmCommunityPanel, blkBScale, 1228);
+OFFSET_ASSERT(cmmCommunityPanel, unk4d0, 1232);
+OFFSET_ASSERT(cmmCommunityPanel, blkCX, 1264);
+OFFSET_ASSERT(cmmCommunityPanel, blkCY, 1268);
+OFFSET_ASSERT(cmmCommunityPanel, blkCZ, 1272);
+OFFSET_ASSERT(cmmCommunityPanel, blkCScale, 1276);
+OFFSET_ASSERT(cmmCommunityPanel, unk500, 1280);
+OFFSET_ASSERT(cmmCommunityPanel, blkDX, 1312);
+OFFSET_ASSERT(cmmCommunityPanel, blkDY, 1316);
+OFFSET_ASSERT(cmmCommunityPanel, blkDZ, 1320);
+OFFSET_ASSERT(cmmCommunityPanel, blkDScale, 1324);
+OFFSET_ASSERT(cmmCommunityPanel, unk530, 1328);
+OFFSET_ASSERT(cmmCommunityPanel, blkEX, 1360);
+OFFSET_ASSERT(cmmCommunityPanel, blkEY, 1364);
+OFFSET_ASSERT(cmmCommunityPanel, blkEZ, 1368);
+OFFSET_ASSERT(cmmCommunityPanel, blkEScale, 1372);
+OFFSET_ASSERT(cmmCommunityPanel, unk560, 1376);
+OFFSET_ASSERT(cmmCommunityPanel, blkFX, 1408);
+OFFSET_ASSERT(cmmCommunityPanel, blkFY, 1412);
+OFFSET_ASSERT(cmmCommunityPanel, blkFZ, 1416);
+OFFSET_ASSERT(cmmCommunityPanel, blkFScale, 1420);
+OFFSET_ASSERT(cmmCommunityPanel, unk590, 1424);
+OFFSET_ASSERT(cmmCommunityPanel, unk5bc, 1468);
+OFFSET_ASSERT(cmmCommunityPanel, unk5c0, 1472);
+OFFSET_ASSERT(cmmCommunityPanel, offX, 1504);
+OFFSET_ASSERT(cmmCommunityPanel, offY, 1508);
+OFFSET_ASSERT(cmmCommunityPanel, rotSpd, 1512);
+OFFSET_ASSERT(cmmCommunityPanel, unk5ec, 1516);
+OFFSET_ASSERT(cmmCommunityPanel, blendT, 1564);
+OFFSET_ASSERT(cmmCommunityPanel, unk620, 1568);
+OFFSET_ASSERT(cmmCommunityPanel, unk640, 1600);
+OFFSET_ASSERT(cmmCommunityPanel, unk644, 1604);
+OFFSET_ASSERT(cmmCommunityPanel, unk648, 1608);
+OFFSET_ASSERT(cmmCommunityPanel, unk670, 1648);
+OFFSET_ASSERT(cmmCommunityPanel, unk674, 1652);
+OFFSET_ASSERT(cmmCommunityPanel, unk678, 1656);
+OFFSET_ASSERT(cmmCommunityPanel, unk920, 2336);
+OFFSET_ASSERT(cmmCommunityPanel, unk924, 2340);
+OFFSET_ASSERT(cmmCommunityPanel, fadeSpriteIndex, 2348);
+OFFSET_ASSERT(cmmCommunityPanel, fadeT, 2352);
+OFFSET_ASSERT(cmmCommunityPanel, loadNum, 2356);
+OFFSET_ASSERT(cmmCommunityPanel, unk938, 2360);
+OFFSET_ASSERT(cmmCommunityPanel, easeT, 2364);
+OFFSET_ASSERT(cmmCommunityPanel, activeNum, 2368);
+OFFSET_ASSERT(cmmCommunityPanel, unk944, 2372);
+OFFSET_ASSERT(cmmCommunityPanel, unk950, 2384);
+OFFSET_ASSERT(cmmCommunityPanel, unk958, 2392);
+OFFSET_ASSERT(cmmCommunityPanel, unk95c, 2396);
+OFFSET_ASSERT(cmmCommunityPanel, unk960, 2400);
+OFFSET_ASSERT(cmmCommunityPanel, unk964, 2404);
+OFFSET_ASSERT(cmmCommunityPanel, unk968, 2408);
 
-struct cmmHMojiSlot_tag
+/// Size 0x10.
+typedef struct cmmHMojiSlot_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(cmmHMojiSlot_tag, 16);
-OFFSET_ASSERT(cmmHMojiSlot_tag, unk0, 0);
-OFFSET_ASSERT(cmmHMojiSlot_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} cmmHMojiSlot;
+SIZE_ASSERT(cmmHMojiSlot, 16);
+OFFSET_ASSERT(cmmHMojiSlot, unk0, 0);
+OFFSET_ASSERT(cmmHMojiSlot, pTexture, 8);
 
-struct cmmMiscHMojiActor_tag
+/// Size 0x30.
+typedef struct cmmMiscHMojiActor_tag
 {
-    u8 unk0[40];
-    s64 pNode;
-};
-SIZE_ASSERT(cmmMiscHMojiActor_tag, 48);
-OFFSET_ASSERT(cmmMiscHMojiActor_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscHMojiActor_tag, pNode, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pNode; ///< 0x28
+} cmmMiscHMojiActor;
+SIZE_ASSERT(cmmMiscHMojiActor, 48);
+OFFSET_ASSERT(cmmMiscHMojiActor, unk0, 0);
+OFFSET_ASSERT(cmmMiscHMojiActor, pNode, 40);
 
-struct cmmMiscHMojiDraw_tag
+/// Size 0x920.
+typedef struct cmmMiscHMojiDraw_tag
 {
-    u8 unk0[456];
-    cmmMiscHMojiActor_tag *pActor;
-    u8 unk1d0[1864];
-    cmmHMojiSlot_tag *pSlot;
-};
-SIZE_ASSERT(cmmMiscHMojiDraw_tag, 2336);
-OFFSET_ASSERT(cmmMiscHMojiDraw_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscHMojiDraw_tag, pActor, 456);
-OFFSET_ASSERT(cmmMiscHMojiDraw_tag, unk1d0, 464);
-OFFSET_ASSERT(cmmMiscHMojiDraw_tag, pSlot, 2328);
+    u8 unk0[456]; ///< 0x0
+    cmmMiscHMojiActor *pActor; ///< 0x1C8
+    u8 unk1d0[1864]; ///< 0x1D0
+    cmmHMojiSlot *pSlot; ///< 0x918
+} cmmMiscHMojiDraw;
+SIZE_ASSERT(cmmMiscHMojiDraw, 2336);
+OFFSET_ASSERT(cmmMiscHMojiDraw, unk0, 0);
+OFFSET_ASSERT(cmmMiscHMojiDraw, pActor, 456);
+OFFSET_ASSERT(cmmMiscHMojiDraw, unk1d0, 464);
+OFFSET_ASSERT(cmmMiscHMojiDraw, pSlot, 2328);
 
-struct fldCameraUnitSource_tag
+/// Size 0x58.
+typedef struct fldCameraUnitSource_tag
 {
-    u8 unk0[80];
-    s64 pUnitEntryList;
-};
-SIZE_ASSERT(fldCameraUnitSource_tag, 88);
-OFFSET_ASSERT(fldCameraUnitSource_tag, unk0, 0);
-OFFSET_ASSERT(fldCameraUnitSource_tag, pUnitEntryList, 80);
+    u8 unk0[80]; ///< 0x0
+    s64 pUnitEntryList; ///< 0x50
+} fldCameraUnitSource;
+SIZE_ASSERT(fldCameraUnitSource, 88);
+OFFSET_ASSERT(fldCameraUnitSource, unk0, 0);
+OFFSET_ASSERT(fldCameraUnitSource, pUnitEntryList, 80);
 
-struct fldCameraViewState_tag
+/// Size 0x25C.
+typedef struct fldCameraViewState_tag
 {
-    u8 unk0[528];
-    s32 worldMatrix;
-    u8 unk214[16];
-    s32 matYY;
-    u8 unk228[16];
-    s32 matZZ;
-    u8 unk23c[16];
-    s32 matWW;
-    s32 fovy;
-    s32 nearClip;
-    s32 farClip;
-};
-SIZE_ASSERT(fldCameraViewState_tag, 604);
-OFFSET_ASSERT(fldCameraViewState_tag, unk0, 0);
-OFFSET_ASSERT(fldCameraViewState_tag, worldMatrix, 528);
-OFFSET_ASSERT(fldCameraViewState_tag, unk214, 532);
-OFFSET_ASSERT(fldCameraViewState_tag, matYY, 548);
-OFFSET_ASSERT(fldCameraViewState_tag, unk228, 552);
-OFFSET_ASSERT(fldCameraViewState_tag, matZZ, 568);
-OFFSET_ASSERT(fldCameraViewState_tag, unk23c, 572);
-OFFSET_ASSERT(fldCameraViewState_tag, matWW, 588);
-OFFSET_ASSERT(fldCameraViewState_tag, fovy, 592);
-OFFSET_ASSERT(fldCameraViewState_tag, nearClip, 596);
-OFFSET_ASSERT(fldCameraViewState_tag, farClip, 600);
+    u8 unk0[528]; ///< 0x0
+    s32 worldMatrix; ///< 0x210
+    f32 matXY; ///< 0x214
+    f32 matXZ; ///< 0x218
+    u8 unk21c[4]; ///< 0x21C
+    f32 matYX; ///< 0x220
+    s32 matYY; ///< 0x224
+    f32 matYZ; ///< 0x228
+    u8 unk22c[4]; ///< 0x22C
+    f32 matZX; ///< 0x230
+    f32 matZY; ///< 0x234
+    s32 matZZ; ///< 0x238
+    u8 unk23c[4]; ///< 0x23C
+    f32 matWX; ///< 0x240
+    f32 matWY; ///< 0x244
+    f32 matWZ; ///< 0x248
+    s32 matWW; ///< 0x24C
+    s32 fovy; ///< 0x250
+    s32 nearClip; ///< 0x254
+    s32 farClip; ///< 0x258
+} fldCameraViewState;
+SIZE_ASSERT(fldCameraViewState, 604);
+OFFSET_ASSERT(fldCameraViewState, unk0, 0);
+OFFSET_ASSERT(fldCameraViewState, worldMatrix, 528);
+OFFSET_ASSERT(fldCameraViewState, matXY, 532);
+OFFSET_ASSERT(fldCameraViewState, matXZ, 536);
+OFFSET_ASSERT(fldCameraViewState, unk21c, 540);
+OFFSET_ASSERT(fldCameraViewState, matYX, 544);
+OFFSET_ASSERT(fldCameraViewState, matYY, 548);
+OFFSET_ASSERT(fldCameraViewState, matYZ, 552);
+OFFSET_ASSERT(fldCameraViewState, unk22c, 556);
+OFFSET_ASSERT(fldCameraViewState, matZX, 560);
+OFFSET_ASSERT(fldCameraViewState, matZY, 564);
+OFFSET_ASSERT(fldCameraViewState, matZZ, 568);
+OFFSET_ASSERT(fldCameraViewState, unk23c, 572);
+OFFSET_ASSERT(fldCameraViewState, matWX, 576);
+OFFSET_ASSERT(fldCameraViewState, matWY, 580);
+OFFSET_ASSERT(fldCameraViewState, matWZ, 584);
+OFFSET_ASSERT(fldCameraViewState, matWW, 588);
+OFFSET_ASSERT(fldCameraViewState, fovy, 592);
+OFFSET_ASSERT(fldCameraViewState, nearClip, 596);
+OFFSET_ASSERT(fldCameraViewState, farClip, 600);
 
-struct fldFadeTextureWork_tag
+/// Size 0x950.
+typedef struct fldFadeTextureWork_tag
 {
-    u8 unk0[760];
-    s64 pTexture;
-    u8 unk300[1608];
-    f32 alpha;
-    u8 pad_94c[4];
-};
-SIZE_ASSERT(fldFadeTextureWork_tag, 2384);
-OFFSET_ASSERT(fldFadeTextureWork_tag, unk0, 0);
-OFFSET_ASSERT(fldFadeTextureWork_tag, pTexture, 760);
-OFFSET_ASSERT(fldFadeTextureWork_tag, unk300, 768);
-OFFSET_ASSERT(fldFadeTextureWork_tag, alpha, 2376);
+    u8 unk0[760]; ///< 0x0
+    s64 pTexture; ///< 0x2F8
+    u8 unk300[1608]; ///< 0x300
+    f32 alpha; ///< 0x948
+    u8 pad_94c[4]; ///< 0x94C
+} fldFadeTextureWork;
+SIZE_ASSERT(fldFadeTextureWork, 2384);
+OFFSET_ASSERT(fldFadeTextureWork, unk0, 0);
+OFFSET_ASSERT(fldFadeTextureWork, pTexture, 760);
+OFFSET_ASSERT(fldFadeTextureWork, unk300, 768);
+OFFSET_ASSERT(fldFadeTextureWork, alpha, 2376);
 
-struct fldOverlayDrawWork_tag
+/// Size 0x970.
+typedef struct fldOverlayDrawWork_tag
 {
-    u8 unk0[192];
-    s32 drawIndex;
-    u8 unkc4[4];
-    _B6733AC314D88DA0C444A622E59D68DE flags;
-    u8 kind;
-    u8 unkcd[459];
-    s64 pSpr;
-    u8 unk2a0[304];
-    f32 posX;
-    f32 posY;
-    f32 angle;
-    f32 radius;
-    u8 unk3e0[32];
-    f32 curX;
-    f32 curY;
-    f32 curAngle;
-    f32 curRadius;
-    u8 unk410[32];
-    f32 colorR;
-    f32 colorG;
-    f32 colorB;
-    f32 colorA;
-    u8 unk440[380];
-    f32 fade;
-    u8 unk5c0[32];
-    f32 velX;
-    f32 velY;
-    f32 velAngle;
-    u8 unk5ec[48];
-    f32 progress;
-    u8 unk620[32];
-    f32 offsetX;
-    f32 offsetY;
-    u8 unk648[40];
-    f32 subOffsetX;
-    f32 subOffsetY;
-    u8 unk678[728];
-    s64 pPalette;
-    u8 unk958[4];
-    s32 panelId;
-    s32 backId;
-    u8 unk964[4];
-    s64 pBackData;
-};
-SIZE_ASSERT(fldOverlayDrawWork_tag, 2416);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, drawIndex, 192);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unkc4, 196);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, flags, 200);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, kind, 204);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unkcd, 205);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, pSpr, 664);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk2a0, 672);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, posX, 976);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, posY, 980);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, angle, 984);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, radius, 988);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk3e0, 992);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, curX, 1024);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, curY, 1028);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, curAngle, 1032);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, curRadius, 1036);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk410, 1040);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, colorR, 1072);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, colorG, 1076);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, colorB, 1080);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, colorA, 1084);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk440, 1088);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, fade, 1468);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk5c0, 1472);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, velX, 1504);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, velY, 1508);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, velAngle, 1512);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk5ec, 1516);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, progress, 1564);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk620, 1568);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, offsetX, 1600);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, offsetY, 1604);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk648, 1608);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, subOffsetX, 1648);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, subOffsetY, 1652);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk678, 1656);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, pPalette, 2384);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk958, 2392);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, panelId, 2396);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, backId, 2400);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, unk964, 2404);
-OFFSET_ASSERT(fldOverlayDrawWork_tag, pBackData, 2408);
+    u8 unk0[192]; ///< 0x0
+    s32 drawIndex; ///< 0xC0
+    u8 unkc4[4]; ///< 0xC4
+    _B6733AC314D88DA0C444A622E59D68DE flags; ///< 0xC8
+    u8 kind; ///< 0xCC
+    u8 unkcd[459]; ///< 0xCD
+    s64 pSpr; ///< 0x298
+    u8 unk2a0[304]; ///< 0x2A0
+    f32 posX; ///< 0x3D0
+    f32 posY; ///< 0x3D4
+    f32 angle; ///< 0x3D8
+    f32 radius; ///< 0x3DC
+    u8 unk3e0[32]; ///< 0x3E0
+    f32 curX; ///< 0x400
+    f32 curY; ///< 0x404
+    f32 curAngle; ///< 0x408
+    f32 curRadius; ///< 0x40C
+    u8 unk410[32]; ///< 0x410
+    f32 colorR; ///< 0x430
+    f32 colorG; ///< 0x434
+    f32 colorB; ///< 0x438
+    f32 colorA; ///< 0x43C
+    u8 unk440[380]; ///< 0x440
+    f32 fade; ///< 0x5BC
+    u8 unk5c0[32]; ///< 0x5C0
+    f32 velX; ///< 0x5E0
+    f32 velY; ///< 0x5E4
+    f32 velAngle; ///< 0x5E8
+    u8 unk5ec[48]; ///< 0x5EC
+    f32 progress; ///< 0x61C
+    u8 unk620[32]; ///< 0x620
+    f32 offsetX; ///< 0x640
+    f32 offsetY; ///< 0x644
+    u8 unk648[40]; ///< 0x648
+    f32 subOffsetX; ///< 0x670
+    f32 subOffsetY; ///< 0x674
+    u8 unk678[728]; ///< 0x678
+    s64 pPalette; ///< 0x950
+    u8 unk958[4]; ///< 0x958
+    s32 panelId; ///< 0x95C
+    s32 backId; ///< 0x960
+    u8 unk964[4]; ///< 0x964
+    s64 pBackData; ///< 0x968
+} fldOverlayDrawWork;
+SIZE_ASSERT(fldOverlayDrawWork, 2416);
+OFFSET_ASSERT(fldOverlayDrawWork, unk0, 0);
+OFFSET_ASSERT(fldOverlayDrawWork, drawIndex, 192);
+OFFSET_ASSERT(fldOverlayDrawWork, unkc4, 196);
+OFFSET_ASSERT(fldOverlayDrawWork, flags, 200);
+OFFSET_ASSERT(fldOverlayDrawWork, kind, 204);
+OFFSET_ASSERT(fldOverlayDrawWork, unkcd, 205);
+OFFSET_ASSERT(fldOverlayDrawWork, pSpr, 664);
+OFFSET_ASSERT(fldOverlayDrawWork, unk2a0, 672);
+OFFSET_ASSERT(fldOverlayDrawWork, posX, 976);
+OFFSET_ASSERT(fldOverlayDrawWork, posY, 980);
+OFFSET_ASSERT(fldOverlayDrawWork, angle, 984);
+OFFSET_ASSERT(fldOverlayDrawWork, radius, 988);
+OFFSET_ASSERT(fldOverlayDrawWork, unk3e0, 992);
+OFFSET_ASSERT(fldOverlayDrawWork, curX, 1024);
+OFFSET_ASSERT(fldOverlayDrawWork, curY, 1028);
+OFFSET_ASSERT(fldOverlayDrawWork, curAngle, 1032);
+OFFSET_ASSERT(fldOverlayDrawWork, curRadius, 1036);
+OFFSET_ASSERT(fldOverlayDrawWork, unk410, 1040);
+OFFSET_ASSERT(fldOverlayDrawWork, colorR, 1072);
+OFFSET_ASSERT(fldOverlayDrawWork, colorG, 1076);
+OFFSET_ASSERT(fldOverlayDrawWork, colorB, 1080);
+OFFSET_ASSERT(fldOverlayDrawWork, colorA, 1084);
+OFFSET_ASSERT(fldOverlayDrawWork, unk440, 1088);
+OFFSET_ASSERT(fldOverlayDrawWork, fade, 1468);
+OFFSET_ASSERT(fldOverlayDrawWork, unk5c0, 1472);
+OFFSET_ASSERT(fldOverlayDrawWork, velX, 1504);
+OFFSET_ASSERT(fldOverlayDrawWork, velY, 1508);
+OFFSET_ASSERT(fldOverlayDrawWork, velAngle, 1512);
+OFFSET_ASSERT(fldOverlayDrawWork, unk5ec, 1516);
+OFFSET_ASSERT(fldOverlayDrawWork, progress, 1564);
+OFFSET_ASSERT(fldOverlayDrawWork, unk620, 1568);
+OFFSET_ASSERT(fldOverlayDrawWork, offsetX, 1600);
+OFFSET_ASSERT(fldOverlayDrawWork, offsetY, 1604);
+OFFSET_ASSERT(fldOverlayDrawWork, unk648, 1608);
+OFFSET_ASSERT(fldOverlayDrawWork, subOffsetX, 1648);
+OFFSET_ASSERT(fldOverlayDrawWork, subOffsetY, 1652);
+OFFSET_ASSERT(fldOverlayDrawWork, unk678, 1656);
+OFFSET_ASSERT(fldOverlayDrawWork, pPalette, 2384);
+OFFSET_ASSERT(fldOverlayDrawWork, unk958, 2392);
+OFFSET_ASSERT(fldOverlayDrawWork, panelId, 2396);
+OFFSET_ASSERT(fldOverlayDrawWork, backId, 2400);
+OFFSET_ASSERT(fldOverlayDrawWork, unk964, 2404);
+OFFSET_ASSERT(fldOverlayDrawWork, pBackData, 2408);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmmCommunityPanelDraw(s64 a0, cmmCommunityPanel_tag *a1, f64 a2, f64 a3, f64 a4, f64 a5);
-void cmmCommunityPanelDrawFrame(cmmCommunityPanelDrawArg_tag *a0);
-void cmpDrawFadeSprite(cmmCommunityPanel_tag *a0);
-void cmmCommunityPanelDrawBack(cmmCommunityPanel_tag *a0, u32 a1, s32 a2, s64 a3, __n128 a4);
-void cmmCommunityPanelDrawStamps(cmmCommunityPanel_tag *a0, s32 a1, s64 a2);
-void cmmCommunityPanelDrawName(cmmCommunityPanel_tag *a0, u32 a1, char a2);
-void cmmCommunityPanelDrawBackPrim(s64 a0, s32 a1, cmmCommunityPanelSprites_tag *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void cmmCommunityPanelDrawRankStamps(s32 a0, cmmCommunityPanelSprites_tag *a1, fldPanelStampRange_tag *a2, u8 a3, cmmCommunityPanel_tag *a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
+s64 cmmCommunityPanelDraw(s64 a0, cmmCommunityPanel *a1, f64 a2, f64 a3, f64 a4, f64 a5);
+void cmmCommunityPanelDrawFrame(cmmCommunityPanelDrawArg *a0);
+void cmpDrawFadeSprite(cmmCommunityPanel *a0);
+void cmmCommunityPanelDrawBack(cmmCommunityPanel *a0, u32 a1, s32 a2, s64 a3);
+void cmmCommunityPanelDrawStamps(cmmCommunityPanel *a0, s32 a1, s64 a2);
+void cmmCommunityPanelDrawName(cmmCommunityPanel *a0, u32 a1, char a2);
+void cmmCommunityPanelDrawBackPrim(s64 a0, s32 a1, cmmCommunityPanelSprites *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
+void cmmCommunityPanelDrawRankStamps(s32 a0, cmmCommunityPanelSprites *a1, fldPanelStampRange *a2, u8 a3, cmmCommunityPanel *a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void cmmCommunityPanelDrawArcana(u16 a0, u8 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void cmmCommunityPanelDrawNamePlate(s64 a0, u8 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
-void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw_tag *a1);
-void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel_tag *a1, __n128 a2, long double a3, long double a4, long double a5);
-s64 cmmEventCheckKeyframesDone(cmmEventOpenLongWork_tag *a0);
-void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork_tag *a5);
-void fldDrawFadeTexture(s64 a0, fldFadeTextureWork_tag *a1);
-void fldCameraApplyUnitView(fldCameraUnitSource_tag *a0, fldCameraViewState_tag *a1);
+void cmmMiscDrawHMojiSprite(s64 a0, cmmMiscHMojiDraw *a1);
+void cmmCommunityPanelDrawEx(s64 a0, cmmCommunityPanel *a1, __n128 a2, long double a3, long double a4, long double a5);
+s64 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
+void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5);
+void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1);
+void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1);
 #ifdef __cplusplus
 }
 #endif

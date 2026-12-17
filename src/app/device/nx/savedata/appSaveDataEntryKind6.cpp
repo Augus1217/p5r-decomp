@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN21appSaveDataEntryKind67GetSizeEv); // __int64 appSaveDataEntryKi
 INCLUDE_ASM(_ZN21appSaveDataEntryKind64SaveEv); // bool appSaveDataEntryKind6::Save(appSaveDataEntryKind6 *this)
 INCLUDE_ASM(_ZN18gameDeviceLoadTask7ProcessEv); // bool gameDeviceLoadTask::Process(appSaveDataEntryKind6 *this)
 INCLUDE_ASM(_ZN18gameDeviceLoadTask6FinishEv); // __int64 gameDeviceLoadTask::Finish(appSaveDataEntryKind6 *this)
-INCLUDE_ASM(appDeviceCompareSortKey); // __int64 appDeviceCompareSortKey(appSortKeyLeft_tag *, appSortKeyRight_tag *)
+INCLUDE_ASM(appDeviceCompareSortKey); // __int64 appDeviceCompareSortKey(appSortKeyLeft *, appSortKeyRight *)

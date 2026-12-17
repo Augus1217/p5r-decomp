@@ -2,7 +2,7 @@
 #include "target/ps3/src/kernel/gfdSystem.h"
 
 INCLUDE_ASM(gfdSystemGetTime); // float gfdSystemGetTime()
-INCLUDE_ASM(gfdLocalTime); // void gfdLocalTime(gfdTime_tag *pTime)
+INCLUDE_ASM(gfdLocalTime); // void gfdLocalTime(gfdTime *pTime)
 INCLUDE_ASM(nxOsGetAvailableCoreMask); // __int64 nxOsGetAvailableCoreMask()
 INCLUDE_ASM(gfdAtomicIncrement); // int gfdAtomicIncrement(int *ptr)
 INCLUDE_ASM(gfdAtomicDecrement); // int gfdAtomicDecrement(int *ptr)

@@ -3,44 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
-struct appSaveNpcQuestTableExtra_fields
+/// Size 0x18.
+class appSaveNpcQuestTableExtra
 {
-    s64 m_pBuffer;
-    s32 m_Id;
-    u8 m_unk14[4];
-};
-SIZE_ASSERT(appSaveNpcQuestTableExtra_fields, 16);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_fields, m_pBuffer, 0);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_fields, m_Id, 8);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_fields, m_unk14, 12);
+public:
+    s64 m_pBuffer; ///< 0x8
+    s32 m_Id; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
 
-struct appSaveNpcQuestTableExtra
-{
-    appSaveNpcQuestTableExtra_fields fields;
+    virtual s64 ResetTarget();
     virtual s64 SetBuffer(long a0, unsigned long a1);
+    virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
     virtual bool Process();
 };
 SIZE_ASSERT(appSaveNpcQuestTableExtra, 24);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra, fields, 8);
-
-struct appSaveNpcQuestTableExtra_vtbl
-{
-    s64(*ResetTarget)(void);
-    s64(*SetBuffer)(s64, u64);
-    s64(*GetValue)(void);
-    s64(*GetSize)(void);
-    bool(*Store)(void);
-    bool(*Load)(void);
-    bool(*Process)(void);
-};
-SIZE_ASSERT(appSaveNpcQuestTableExtra_vtbl, 56);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, ResetTarget, 0);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, SetBuffer, 8);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, GetValue, 16);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, GetSize, 24);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, Store, 32);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, Load, 40);
-OFFSET_ASSERT(appSaveNpcQuestTableExtra_vtbl, Process, 48);
+OFFSET_ASSERT(appSaveNpcQuestTableExtra, m_pBuffer, 8);
+OFFSET_ASSERT(appSaveNpcQuestTableExtra, m_Id, 16);
+OFFSET_ASSERT(appSaveNpcQuestTableExtra, m_unk14, 20);

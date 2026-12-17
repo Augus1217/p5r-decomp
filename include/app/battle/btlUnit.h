@@ -5,904 +5,899 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 namespace btl { 
+/// Size 0x20.
 union Unit_18_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Unit_18_u, 32);
-OFFSET_ASSERT(btl_Unit_18_u, b, 0);
-OFFSET_ASSERT(btl_Unit_18_u, q, 0);
+SIZE_ASSERT(btl::Unit_18_u, 32);
+OFFSET_ASSERT(btl::Unit_18_u, b, 0);
+OFFSET_ASSERT(btl::Unit_18_u, q, 0);
 
 namespace btl { 
+/// Size 0x20.
 union Unit_38_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Unit_38_u, 32);
-OFFSET_ASSERT(btl_Unit_38_u, b, 0);
-OFFSET_ASSERT(btl_Unit_38_u, q, 0);
+SIZE_ASSERT(btl::Unit_38_u, 32);
+OFFSET_ASSERT(btl::Unit_38_u, b, 0);
+OFFSET_ASSERT(btl::Unit_38_u, q, 0);
 
 namespace btl { 
+/// Size 0x20.
 union Unit_58_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Unit_58_u, 32);
-OFFSET_ASSERT(btl_Unit_58_u, b, 0);
-OFFSET_ASSERT(btl_Unit_58_u, q, 0);
-
-struct btl_Unit_Collision
-{
-    u8 m_unk0[16];
-    gfw_Point3 m_Center;
-    f32 m_Height;
-    f32 m_Radius;
-    u8 m_unk28[8];
-};
-SIZE_ASSERT(btl_Unit_Collision, 48);
-OFFSET_ASSERT(btl_Unit_Collision, m_unk0, 0);
-OFFSET_ASSERT(btl_Unit_Collision, m_Center, 16);
-OFFSET_ASSERT(btl_Unit_Collision, m_Height, 32);
-OFFSET_ASSERT(btl_Unit_Collision, m_Radius, 36);
-OFFSET_ASSERT(btl_Unit_Collision, m_unk28, 40);
+SIZE_ASSERT(btl::Unit_58_u, 32);
+OFFSET_ASSERT(btl::Unit_58_u, b, 0);
+OFFSET_ASSERT(btl::Unit_58_u, q, 0);
 
 namespace btl { 
+/// Size 0x20.
 union Unit_118_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Unit_118_u, 32);
-OFFSET_ASSERT(btl_Unit_118_u, b, 0);
-OFFSET_ASSERT(btl_Unit_118_u, q, 0);
+SIZE_ASSERT(btl::Unit_118_u, 32);
+OFFSET_ASSERT(btl::Unit_118_u, b, 0);
+OFFSET_ASSERT(btl::Unit_118_u, q, 0);
 
 namespace btl { 
-struct Unit_fields
+/// Size 0x260.
+class Unit
 {
-    btl_Unit_8_t *m_pWork;
-    void *m_pFutureWork;
-    btl_Unit_18_u m_spActor;
-    btl_Unit_38_u m_spControl;
-    btl_Unit_58_u m_spVisible;
-    u8 unk78[8];
-    btl_Unit_Collision m_Collision;
-    s32 m_Type;
-    s32 m_State;
-    u8 unkb8[8];
-    gfw_Point3 m_HomePosition;
-    f32 m_OffsetX;
-    f32 m_OffsetY;
-    f32 m_OffsetZ;
-    u8 unkdc[4];
-    s32 m_RotX;
-    s32 m_RotY;
-    s32 m_RotZ;
-    s32 m_RotW;
-    s64 m_VelXY;
-    s32 m_SeqFrom;
-    s32 m_SeqTo;
-    s32 m_FormationType;
-    s32 m_UID;
-    s32 m_ReferenceCounter;
-    s32 m_Flags;
-    void *m_GuiHPGauge;
-    btl_Unit_118_u m_spGunSkill;
-    u8 unk138[8];
-    btl_Unit_140_t *m_pEntryList;
-    btl_Unit_148_t *m_pListItem;
-    s64 m_pNode;
-    s32 m_Depth;
-    u8 unk15c[4];
-    s32 m_Phase;
-    u8 unk164[12];
-    s64 m_pEffectLink;
-    btl_Unit_178_t *m_pLinkHead;
-    btl_Unit_180_t *m_pLinkNode;
-    btl_Unit_188_t *m_pEffect;
-    u8 unk190[8];
-    s32 m_Blend;
-    u8 unk19c[12];
-    s32 m_Hp;
-    s32 m_Count;
-    s64 unk1b0;
-    u8 unk1b8[20];
-    s32 m_Dirty;
-    s32 m_Frame;
-    u8 unk1d4[4];
-    f32 m_Timer;
-    f32 m_SubTimer;
-    u8 unk1e0[4];
-    f32 m_Rate;
-    f32 m_Strength;
-    u8 unk1ec[16];
-    f32 m_ViewX;
-    f32 m_ViewY;
-    u8 unk204[92];
-};
-}
-SIZE_ASSERT(btl_Unit_fields, 600);
-OFFSET_ASSERT(btl_Unit_fields, m_pWork, 0);
-OFFSET_ASSERT(btl_Unit_fields, m_pFutureWork, 8);
-OFFSET_ASSERT(btl_Unit_fields, m_spActor, 16);
-OFFSET_ASSERT(btl_Unit_fields, m_spControl, 48);
-OFFSET_ASSERT(btl_Unit_fields, m_spVisible, 80);
-OFFSET_ASSERT(btl_Unit_fields, unk78, 112);
-OFFSET_ASSERT(btl_Unit_fields, m_Collision, 120);
-OFFSET_ASSERT(btl_Unit_fields, m_Type, 168);
-OFFSET_ASSERT(btl_Unit_fields, m_State, 172);
-OFFSET_ASSERT(btl_Unit_fields, unkb8, 176);
-OFFSET_ASSERT(btl_Unit_fields, m_HomePosition, 184);
-OFFSET_ASSERT(btl_Unit_fields, m_OffsetX, 200);
-OFFSET_ASSERT(btl_Unit_fields, m_OffsetY, 204);
-OFFSET_ASSERT(btl_Unit_fields, m_OffsetZ, 208);
-OFFSET_ASSERT(btl_Unit_fields, unkdc, 212);
-OFFSET_ASSERT(btl_Unit_fields, m_RotX, 216);
-OFFSET_ASSERT(btl_Unit_fields, m_RotY, 220);
-OFFSET_ASSERT(btl_Unit_fields, m_RotZ, 224);
-OFFSET_ASSERT(btl_Unit_fields, m_RotW, 228);
-OFFSET_ASSERT(btl_Unit_fields, m_VelXY, 232);
-OFFSET_ASSERT(btl_Unit_fields, m_SeqFrom, 240);
-OFFSET_ASSERT(btl_Unit_fields, m_SeqTo, 244);
-OFFSET_ASSERT(btl_Unit_fields, m_FormationType, 248);
-OFFSET_ASSERT(btl_Unit_fields, m_UID, 252);
-OFFSET_ASSERT(btl_Unit_fields, m_ReferenceCounter, 256);
-OFFSET_ASSERT(btl_Unit_fields, m_Flags, 260);
-OFFSET_ASSERT(btl_Unit_fields, m_GuiHPGauge, 264);
-OFFSET_ASSERT(btl_Unit_fields, m_spGunSkill, 272);
-OFFSET_ASSERT(btl_Unit_fields, unk138, 304);
-OFFSET_ASSERT(btl_Unit_fields, m_pEntryList, 312);
-OFFSET_ASSERT(btl_Unit_fields, m_pListItem, 320);
-OFFSET_ASSERT(btl_Unit_fields, m_pNode, 328);
-OFFSET_ASSERT(btl_Unit_fields, m_Depth, 336);
-OFFSET_ASSERT(btl_Unit_fields, unk15c, 340);
-OFFSET_ASSERT(btl_Unit_fields, m_Phase, 344);
-OFFSET_ASSERT(btl_Unit_fields, unk164, 348);
-OFFSET_ASSERT(btl_Unit_fields, m_pEffectLink, 360);
-OFFSET_ASSERT(btl_Unit_fields, m_pLinkHead, 368);
-OFFSET_ASSERT(btl_Unit_fields, m_pLinkNode, 376);
-OFFSET_ASSERT(btl_Unit_fields, m_pEffect, 384);
-OFFSET_ASSERT(btl_Unit_fields, unk190, 392);
-OFFSET_ASSERT(btl_Unit_fields, m_Blend, 400);
-OFFSET_ASSERT(btl_Unit_fields, unk19c, 404);
-OFFSET_ASSERT(btl_Unit_fields, m_Hp, 416);
-OFFSET_ASSERT(btl_Unit_fields, m_Count, 420);
-OFFSET_ASSERT(btl_Unit_fields, unk1b0, 424);
-OFFSET_ASSERT(btl_Unit_fields, unk1b8, 432);
-OFFSET_ASSERT(btl_Unit_fields, m_Dirty, 452);
-OFFSET_ASSERT(btl_Unit_fields, m_Frame, 456);
-OFFSET_ASSERT(btl_Unit_fields, unk1d4, 460);
-OFFSET_ASSERT(btl_Unit_fields, m_Timer, 464);
-OFFSET_ASSERT(btl_Unit_fields, m_SubTimer, 468);
-OFFSET_ASSERT(btl_Unit_fields, unk1e0, 472);
-OFFSET_ASSERT(btl_Unit_fields, m_Rate, 476);
-OFFSET_ASSERT(btl_Unit_fields, m_Strength, 480);
-OFFSET_ASSERT(btl_Unit_fields, unk1ec, 484);
-OFFSET_ASSERT(btl_Unit_fields, m_ViewX, 500);
-OFFSET_ASSERT(btl_Unit_fields, m_ViewY, 504);
-OFFSET_ASSERT(btl_Unit_fields, unk204, 508);
-
-namespace btl { 
-struct Unit
-{
-    struct Visible;
-    typedef Visible btl_Unit_Visible;
-    struct Visible
+public:
+    struct Collision;
+    class Visible;
+    /// Size 0x30.
+    struct Collision
     {
-        s32 m_Flags;
-        f32 m_Speed;
-        f32 m_Pos;
-        f32 m_ScaleX;
-        f32 m_ScaleY;
-        f32 m_ScaleZ;
-        f32 m_ScaleW;
-        f32 m_Damping;
-        f32 m_Timer;
-        f32 m_TimerMax;
-        f32 m_Countdown;
-        s32 m_Count;
-        f32 m_Elapsed;
-        f32 m_BaseX;
-        f32 m_BaseY;
-        f32 m_PrevX;
-        f32 m_PrevY;
-        f32 m_PrevZ;
-        f32 m_PrevW;
-        f32 m_CurX;
-        f32 m_CurY;
-        f32 m_CurZ;
-        f32 m_CurW;
-        f32 m_TgtX;
-        f32 m_TgtY;
-        f32 m_TgtZ;
-        f32 m_TgtW;
-        f32 m_DeltaX;
-        f32 m_DeltaY;
-        f32 m_DeltaZ;
-        f32 m_DeltaW;
-        u8 m_unk7c[16];
-        s32 m_State;
-        f32 m_Age;
-        f32 m_BaseZ;
-        f32 m_BaseW;
-        f32 m_ColorR;
-        f32 m_ColorG;
-        f32 m_ColorB;
-        f32 m_ColorA;
-        f32 m_ColorStartR;
-        f32 m_ColorStartG;
-        f32 m_ColorStartB;
-        f32 m_ColorStartA;
-        f32 m_ColorEndR;
-        f32 m_ColorEndG;
-        f32 m_ColorEndB;
-        f32 m_ColorEndA;
-        f32 m_ColorDeltaR;
-        f32 m_ColorDeltaG;
-        f32 m_ColorDeltaB;
-        f32 m_ColorDeltaA;
-        u8 m_unkdc[16];
-        u8 m_Shown;
-        u8 m_unked[19];
-        u8 m_PrevShown;
-        u8 m_unk101[7];
+        u8 m_unk0[16]; ///< 0x0
+        gfw::Point3 m_Center; ///< 0x10
+        f32 m_Height; ///< 0x20
+        f32 m_Radius; ///< 0x24
+        u8 m_unk28[8]; ///< 0x28
+    };
+    /// Size 0x108.
+    class Visible
+    {
+    public:
+        s32 m_Flags; ///< 0x0
+        f32 m_Speed; ///< 0x4
+        f32 m_Pos; ///< 0x8
+        f32 m_ScaleX; ///< 0xC
+        f32 m_ScaleY; ///< 0x10
+        f32 m_ScaleZ; ///< 0x14
+        f32 m_ScaleW; ///< 0x18
+        f32 m_Damping; ///< 0x1C
+        f32 m_Timer; ///< 0x20
+        f32 m_TimerMax; ///< 0x24
+        f32 m_Countdown; ///< 0x28
+        s32 m_Count; ///< 0x2C
+        f32 m_Elapsed; ///< 0x30
+        f32 m_BaseX; ///< 0x34
+        f32 m_BaseY; ///< 0x38
+        f32 m_PrevX; ///< 0x3C
+        f32 m_PrevY; ///< 0x40
+        f32 m_PrevZ; ///< 0x44
+        f32 m_PrevW; ///< 0x48
+        f32 m_CurX; ///< 0x4C
+        f32 m_CurY; ///< 0x50
+        f32 m_CurZ; ///< 0x54
+        f32 m_CurW; ///< 0x58
+        f32 m_TgtX; ///< 0x5C
+        f32 m_TgtY; ///< 0x60
+        f32 m_TgtZ; ///< 0x64
+        f32 m_TgtW; ///< 0x68
+        f32 m_DeltaX; ///< 0x6C
+        f32 m_DeltaY; ///< 0x70
+        f32 m_DeltaZ; ///< 0x74
+        f32 m_DeltaW; ///< 0x78
+        u8 m_unk7c[16]; ///< 0x7C
+        s32 m_State; ///< 0x8C
+        f32 m_Age; ///< 0x90
+        f32 m_BaseZ; ///< 0x94
+        f32 m_BaseW; ///< 0x98
+        f32 m_ColorR; ///< 0x9C
+        f32 m_ColorG; ///< 0xA0
+        f32 m_ColorB; ///< 0xA4
+        f32 m_ColorA; ///< 0xA8
+        f32 m_ColorStartR; ///< 0xAC
+        f32 m_ColorStartG; ///< 0xB0
+        f32 m_ColorStartB; ///< 0xB4
+        f32 m_ColorStartA; ///< 0xB8
+        f32 m_ColorEndR; ///< 0xBC
+        f32 m_ColorEndG; ///< 0xC0
+        f32 m_ColorEndB; ///< 0xC4
+        f32 m_ColorEndA; ///< 0xC8
+        f32 m_ColorDeltaR; ///< 0xCC
+        f32 m_ColorDeltaG; ///< 0xD0
+        f32 m_ColorDeltaB; ///< 0xD4
+        f32 m_ColorDeltaA; ///< 0xD8
+        u8 m_unkdc[16]; ///< 0xDC
+        u8 m_Shown; ///< 0xEC
+        u8 m_unked[3]; ///< 0xED
+        f32 m_MulX; ///< 0xF0
+        f32 m_MulY; ///< 0xF4
+        f32 m_MulZ; ///< 0xF8
+        f32 m_MulW; ///< 0xFC
+        u8 m_PrevShown; ///< 0x100
+        u8 m_unk101[7]; ///< 0x101
+
         void Update(float deltaTime);
     };
-    btl_Unit_fields fields;
+    btl::Unit_8_t *m_pWork; ///< 0x8
+    void *m_pFutureWork; ///< 0x10
+    btl::Unit_18_u m_spActor; ///< 0x18
+    btl::Unit_38_u m_spControl; ///< 0x38
+    btl::Unit_58_u m_spVisible; ///< 0x58
+    u8 unk78[8]; ///< 0x78
+    btl::Unit::Collision m_Collision; ///< 0x80
+    s32 m_Type; ///< 0xB0
+    s32 m_State; ///< 0xB4
+    u8 unkb8[8]; ///< 0xB8
+    gfw::Point3 m_HomePosition; ///< 0xC0
+    f32 m_OffsetX; ///< 0xD0
+    f32 m_OffsetY; ///< 0xD4
+    f32 m_OffsetZ; ///< 0xD8
+    u8 unkdc[4]; ///< 0xDC
+    s32 m_RotX; ///< 0xE0
+    s32 m_RotY; ///< 0xE4
+    s32 m_RotZ; ///< 0xE8
+    s32 m_RotW; ///< 0xEC
+    s64 m_VelXY; ///< 0xF0
+    s32 m_SeqFrom; ///< 0xF8
+    s32 m_SeqTo; ///< 0xFC
+    s32 m_FormationType; ///< 0x100
+    s32 m_UID; ///< 0x104
+    s32 m_ReferenceCounter; ///< 0x108
+    s32 m_Flags; ///< 0x10C
+    void *m_GuiHPGauge; ///< 0x110
+    btl::Unit_118_u m_spGunSkill; ///< 0x118
+    u8 unk138[8]; ///< 0x138
+    btl::Unit_140_t *m_pEntryList; ///< 0x140
+    btl::Unit_148_t *m_pListItem; ///< 0x148
+    s64 m_pNode; ///< 0x150
+    s32 m_Depth; ///< 0x158
+    u8 unk15c[4]; ///< 0x15C
+    s32 m_Phase; ///< 0x160
+    u8 unk164[12]; ///< 0x164
+    s64 m_pEffectLink; ///< 0x170
+    btl::Unit_178_t *m_pLinkHead; ///< 0x178
+    btl::Unit_180_t *m_pLinkNode; ///< 0x180
+    btl::Unit_188_t *m_pEffect; ///< 0x188
+    f32 m_ScaleX; ///< 0x190
+    f32 m_ScaleY; ///< 0x194
+    s32 m_Blend; ///< 0x198
+    u8 unk19c[2]; ///< 0x19C
+    s8 m_IsEnabled; ///< 0x19E
+    u8 unk197[5]; ///< 0x19F
+    s32 m_Mode; ///< 0x1A4
+    s32 m_Hp; ///< 0x1A8
+    s32 m_Count; ///< 0x1AC
+    s64 unk1b0; ///< 0x1B0
+    u8 unk1b8[4]; ///< 0x1B8
+    s32 m_SubState; ///< 0x1BC
+    f32 m_Speed; ///< 0x1C0
+    s32 m_Step; ///< 0x1C4
+    s32 m_Kind; ///< 0x1C8
+    s32 m_Dirty; ///< 0x1CC
+    s32 m_Frame; ///< 0x1D0
+    u8 unk1d4[4]; ///< 0x1D4
+    f32 m_Timer; ///< 0x1D8
+    f32 m_SubTimer; ///< 0x1DC
+    f32 m_Power; ///< 0x1E0
+    f32 m_Rate; ///< 0x1E4
+    f32 m_Strength; ///< 0x1E8
+    u8 unk1ec[16]; ///< 0x1EC
+    f32 m_ViewX; ///< 0x1FC
+    f32 m_ViewY; ///< 0x200
+    u8 unk204[12]; ///< 0x204
+    s16 m_Slot; ///< 0x210
+    u8 unk20a[10]; ///< 0x212
+    f32 m_PrevViewX; ///< 0x21C
+    u8 unk218[8]; ///< 0x220
+    f32 m_PrevViewY; ///< 0x228
+    u8 unk224[16]; ///< 0x22C
+    f32 m_Alpha; ///< 0x23C
+    s32 m_Max; ///< 0x240
+    f32 m_Fade; ///< 0x244
+    f32 m_Glow; ///< 0x248
+    u8 unk244[4]; ///< 0x24C
+    s64 m_GameData; ///< 0x250
+    u8 unk250[8]; ///< 0x258
+
     virtual ~Unit();
-    btl_Unit *Create(datUnit_tag*a0, char a1, char a2);
+    btl::Unit *Create(datUnit *a0, char a1, char a2);
     void SetCollision(int type);
     char IsReady() const;
-    void SetHPGauge(btl_Package*pkg, void*handle);
+    void SetHPGauge(btl::Package *pkg, void *handle);
     long double GetCollisionCenter() const;
     f32 GetCollisionBottomCenter() const;
     long double GetCollisionHeight() const;
     void GetCollisionOffset() const;
     u64 *GetCollisionBottomOffset() const;
     long double GetCollisionRadius() const;
-    char IsCollision(btl_Unit*trgUnit, gfw_Point3 const&trgCenter, float space) const;
-    char IsCollision(gfw_Point3 const&ownCenter, btl_Unit*trgUnit, gfw_Point3 const&trgCenter, float space) const;
-    s64 UpdateEffects(btl_Package*a0, float a1);
-    void UpdateControl(btl_Package*pkg, float deltaTime);
+    char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, float space) const;
+    char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, float space) const;
+    s64 UpdateEffects(btl::Package *a0, float a1);
+    void UpdateControl(btl::Package *pkg, float deltaTime);
     long double GetCenterPosition();
-    s64 AddDamageEffect(btl_Package*a0, int a1);
-    s64 AddDamageMoney(btlPackageMoney_tag*a0, unsigned int a1, int a2);
+    s64 AddDamageEffect(btl::Package *a0, int a1);
+    s64 AddDamageMoney(btlPackageMoney *a0, unsigned int a1, int a2);
     u32 *SetHitFlag(char a0, char a1);
-    s64 UpdateEndTurnGauge(btlPackageEndTurn_tag*a0, char a1);
-    s64 UpdateAttackGauge(btlPackageAttack_tag*a0, int a1, int a2);
-    s64 IsGaugeReady(btlPackageGauge_tag*a0, char a1);
+    s64 UpdateEndTurnGauge(btlPackageEndTurn *a0, char a1);
+    s64 UpdateAttackGauge(btlPackageAttack *a0, int a1, int a2);
+    s64 IsGaugeReady(btlPackageGauge *a0, char a1);
     s64 ResetGauge();
-    s64 UpdateGaugeEffect(btl_Package*a0, btlUnitEffectArg_tag*a1);
+    s64 UpdateGaugeEffect(btl::Package *a0, btlUnitEffectArg *a1);
     u64 *SetActorNodeOwner();
-    u64 *GetBoundingSphere(btl_Package*a0, btl_Package*a1);
-    gfdLight_tag *CreateLight();
+    u64 *GetBoundingSphere(btl::Package *a0, btl::Package *a1);
+    gfdLight *CreateLight();
     void SetLightDirection(float a0, float a1, float a2);
     void SetLightAmbient(float a0, float a1, float a2, float a3);
     void SetLightDiffuse(float a0, float a1, float a2, float a3);
 };
 }
-typedef btl::Unit::Visible btl_Unit_Visible;
-SIZE_ASSERT(btl_Unit, 608);
-OFFSET_ASSERT(btl_Unit, fields, 8);
-SIZE_ASSERT(btl_Unit_Visible, 264);
-OFFSET_ASSERT(btl_Unit_Visible, m_Flags, 0);
-OFFSET_ASSERT(btl_Unit_Visible, m_Speed, 4);
-OFFSET_ASSERT(btl_Unit_Visible, m_Pos, 8);
-OFFSET_ASSERT(btl_Unit_Visible, m_ScaleX, 12);
-OFFSET_ASSERT(btl_Unit_Visible, m_ScaleY, 16);
-OFFSET_ASSERT(btl_Unit_Visible, m_ScaleZ, 20);
-OFFSET_ASSERT(btl_Unit_Visible, m_ScaleW, 24);
-OFFSET_ASSERT(btl_Unit_Visible, m_Damping, 28);
-OFFSET_ASSERT(btl_Unit_Visible, m_Timer, 32);
-OFFSET_ASSERT(btl_Unit_Visible, m_TimerMax, 36);
-OFFSET_ASSERT(btl_Unit_Visible, m_Countdown, 40);
-OFFSET_ASSERT(btl_Unit_Visible, m_Count, 44);
-OFFSET_ASSERT(btl_Unit_Visible, m_Elapsed, 48);
-OFFSET_ASSERT(btl_Unit_Visible, m_BaseX, 52);
-OFFSET_ASSERT(btl_Unit_Visible, m_BaseY, 56);
-OFFSET_ASSERT(btl_Unit_Visible, m_PrevX, 60);
-OFFSET_ASSERT(btl_Unit_Visible, m_PrevY, 64);
-OFFSET_ASSERT(btl_Unit_Visible, m_PrevZ, 68);
-OFFSET_ASSERT(btl_Unit_Visible, m_PrevW, 72);
-OFFSET_ASSERT(btl_Unit_Visible, m_CurX, 76);
-OFFSET_ASSERT(btl_Unit_Visible, m_CurY, 80);
-OFFSET_ASSERT(btl_Unit_Visible, m_CurZ, 84);
-OFFSET_ASSERT(btl_Unit_Visible, m_CurW, 88);
-OFFSET_ASSERT(btl_Unit_Visible, m_TgtX, 92);
-OFFSET_ASSERT(btl_Unit_Visible, m_TgtY, 96);
-OFFSET_ASSERT(btl_Unit_Visible, m_TgtZ, 100);
-OFFSET_ASSERT(btl_Unit_Visible, m_TgtW, 104);
-OFFSET_ASSERT(btl_Unit_Visible, m_DeltaX, 108);
-OFFSET_ASSERT(btl_Unit_Visible, m_DeltaY, 112);
-OFFSET_ASSERT(btl_Unit_Visible, m_DeltaZ, 116);
-OFFSET_ASSERT(btl_Unit_Visible, m_DeltaW, 120);
-OFFSET_ASSERT(btl_Unit_Visible, m_unk7c, 124);
-OFFSET_ASSERT(btl_Unit_Visible, m_State, 140);
-OFFSET_ASSERT(btl_Unit_Visible, m_Age, 144);
-OFFSET_ASSERT(btl_Unit_Visible, m_BaseZ, 148);
-OFFSET_ASSERT(btl_Unit_Visible, m_BaseW, 152);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorR, 156);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorG, 160);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorB, 164);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorA, 168);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartR, 172);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartG, 176);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartB, 180);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartA, 184);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndR, 188);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndG, 192);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndB, 196);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndA, 200);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaR, 204);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaG, 208);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaB, 212);
-OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaA, 216);
-OFFSET_ASSERT(btl_Unit_Visible, m_unkdc, 220);
-OFFSET_ASSERT(btl_Unit_Visible, m_Shown, 236);
-OFFSET_ASSERT(btl_Unit_Visible, m_unked, 237);
-OFFSET_ASSERT(btl_Unit_Visible, m_PrevShown, 256);
-OFFSET_ASSERT(btl_Unit_Visible, m_unk101, 257);
+SIZE_ASSERT(btl::Unit, 608);
+OFFSET_ASSERT(btl::Unit, m_pWork, 8);
+OFFSET_ASSERT(btl::Unit, m_pFutureWork, 16);
+OFFSET_ASSERT(btl::Unit, m_spActor, 24);
+OFFSET_ASSERT(btl::Unit, m_spControl, 56);
+OFFSET_ASSERT(btl::Unit, m_spVisible, 88);
+OFFSET_ASSERT(btl::Unit, unk78, 120);
+OFFSET_ASSERT(btl::Unit, m_Collision, 128);
+OFFSET_ASSERT(btl::Unit, m_Type, 176);
+OFFSET_ASSERT(btl::Unit, m_State, 180);
+OFFSET_ASSERT(btl::Unit, unkb8, 184);
+OFFSET_ASSERT(btl::Unit, m_HomePosition, 192);
+OFFSET_ASSERT(btl::Unit, m_OffsetX, 208);
+OFFSET_ASSERT(btl::Unit, m_OffsetY, 212);
+OFFSET_ASSERT(btl::Unit, m_OffsetZ, 216);
+OFFSET_ASSERT(btl::Unit, unkdc, 220);
+OFFSET_ASSERT(btl::Unit, m_RotX, 224);
+OFFSET_ASSERT(btl::Unit, m_RotY, 228);
+OFFSET_ASSERT(btl::Unit, m_RotZ, 232);
+OFFSET_ASSERT(btl::Unit, m_RotW, 236);
+OFFSET_ASSERT(btl::Unit, m_VelXY, 240);
+OFFSET_ASSERT(btl::Unit, m_SeqFrom, 248);
+OFFSET_ASSERT(btl::Unit, m_SeqTo, 252);
+OFFSET_ASSERT(btl::Unit, m_FormationType, 256);
+OFFSET_ASSERT(btl::Unit, m_UID, 260);
+OFFSET_ASSERT(btl::Unit, m_ReferenceCounter, 264);
+OFFSET_ASSERT(btl::Unit, m_Flags, 268);
+OFFSET_ASSERT(btl::Unit, m_GuiHPGauge, 272);
+OFFSET_ASSERT(btl::Unit, m_spGunSkill, 280);
+OFFSET_ASSERT(btl::Unit, unk138, 312);
+OFFSET_ASSERT(btl::Unit, m_pEntryList, 320);
+OFFSET_ASSERT(btl::Unit, m_pListItem, 328);
+OFFSET_ASSERT(btl::Unit, m_pNode, 336);
+OFFSET_ASSERT(btl::Unit, m_Depth, 344);
+OFFSET_ASSERT(btl::Unit, unk15c, 348);
+OFFSET_ASSERT(btl::Unit, m_Phase, 352);
+OFFSET_ASSERT(btl::Unit, unk164, 356);
+OFFSET_ASSERT(btl::Unit, m_pEffectLink, 368);
+OFFSET_ASSERT(btl::Unit, m_pLinkHead, 376);
+OFFSET_ASSERT(btl::Unit, m_pLinkNode, 384);
+OFFSET_ASSERT(btl::Unit, m_pEffect, 392);
+OFFSET_ASSERT(btl::Unit, m_ScaleX, 400);
+OFFSET_ASSERT(btl::Unit, m_ScaleY, 404);
+OFFSET_ASSERT(btl::Unit, m_Blend, 408);
+OFFSET_ASSERT(btl::Unit, unk19c, 412);
+OFFSET_ASSERT(btl::Unit, m_IsEnabled, 414);
+OFFSET_ASSERT(btl::Unit, unk197, 415);
+OFFSET_ASSERT(btl::Unit, m_Mode, 420);
+OFFSET_ASSERT(btl::Unit, m_Hp, 424);
+OFFSET_ASSERT(btl::Unit, m_Count, 428);
+OFFSET_ASSERT(btl::Unit, unk1b0, 432);
+OFFSET_ASSERT(btl::Unit, unk1b8, 440);
+OFFSET_ASSERT(btl::Unit, m_SubState, 444);
+OFFSET_ASSERT(btl::Unit, m_Speed, 448);
+OFFSET_ASSERT(btl::Unit, m_Step, 452);
+OFFSET_ASSERT(btl::Unit, m_Kind, 456);
+OFFSET_ASSERT(btl::Unit, m_Dirty, 460);
+OFFSET_ASSERT(btl::Unit, m_Frame, 464);
+OFFSET_ASSERT(btl::Unit, unk1d4, 468);
+OFFSET_ASSERT(btl::Unit, m_Timer, 472);
+OFFSET_ASSERT(btl::Unit, m_SubTimer, 476);
+OFFSET_ASSERT(btl::Unit, m_Power, 480);
+OFFSET_ASSERT(btl::Unit, m_Rate, 484);
+OFFSET_ASSERT(btl::Unit, m_Strength, 488);
+OFFSET_ASSERT(btl::Unit, unk1ec, 492);
+OFFSET_ASSERT(btl::Unit, m_ViewX, 508);
+OFFSET_ASSERT(btl::Unit, m_ViewY, 512);
+OFFSET_ASSERT(btl::Unit, unk204, 516);
+OFFSET_ASSERT(btl::Unit, m_Slot, 528);
+OFFSET_ASSERT(btl::Unit, unk20a, 530);
+OFFSET_ASSERT(btl::Unit, m_PrevViewX, 540);
+OFFSET_ASSERT(btl::Unit, unk218, 544);
+OFFSET_ASSERT(btl::Unit, m_PrevViewY, 552);
+OFFSET_ASSERT(btl::Unit, unk224, 556);
+OFFSET_ASSERT(btl::Unit, m_Alpha, 572);
+OFFSET_ASSERT(btl::Unit, m_Max, 576);
+OFFSET_ASSERT(btl::Unit, m_Fade, 580);
+OFFSET_ASSERT(btl::Unit, m_Glow, 584);
+OFFSET_ASSERT(btl::Unit, unk244, 588);
+OFFSET_ASSERT(btl::Unit, m_GameData, 592);
+OFFSET_ASSERT(btl::Unit, unk250, 600);
+SIZE_ASSERT(btl::Unit::Collision, 48);
+OFFSET_ASSERT(btl::Unit::Collision, m_unk0, 0);
+OFFSET_ASSERT(btl::Unit::Collision, m_Center, 16);
+OFFSET_ASSERT(btl::Unit::Collision, m_Height, 32);
+OFFSET_ASSERT(btl::Unit::Collision, m_Radius, 36);
+OFFSET_ASSERT(btl::Unit::Collision, m_unk28, 40);
+SIZE_ASSERT(btl::Unit::Visible, 264);
+OFFSET_ASSERT(btl::Unit::Visible, m_Flags, 0);
+OFFSET_ASSERT(btl::Unit::Visible, m_Speed, 4);
+OFFSET_ASSERT(btl::Unit::Visible, m_Pos, 8);
+OFFSET_ASSERT(btl::Unit::Visible, m_ScaleX, 12);
+OFFSET_ASSERT(btl::Unit::Visible, m_ScaleY, 16);
+OFFSET_ASSERT(btl::Unit::Visible, m_ScaleZ, 20);
+OFFSET_ASSERT(btl::Unit::Visible, m_ScaleW, 24);
+OFFSET_ASSERT(btl::Unit::Visible, m_Damping, 28);
+OFFSET_ASSERT(btl::Unit::Visible, m_Timer, 32);
+OFFSET_ASSERT(btl::Unit::Visible, m_TimerMax, 36);
+OFFSET_ASSERT(btl::Unit::Visible, m_Countdown, 40);
+OFFSET_ASSERT(btl::Unit::Visible, m_Count, 44);
+OFFSET_ASSERT(btl::Unit::Visible, m_Elapsed, 48);
+OFFSET_ASSERT(btl::Unit::Visible, m_BaseX, 52);
+OFFSET_ASSERT(btl::Unit::Visible, m_BaseY, 56);
+OFFSET_ASSERT(btl::Unit::Visible, m_PrevX, 60);
+OFFSET_ASSERT(btl::Unit::Visible, m_PrevY, 64);
+OFFSET_ASSERT(btl::Unit::Visible, m_PrevZ, 68);
+OFFSET_ASSERT(btl::Unit::Visible, m_PrevW, 72);
+OFFSET_ASSERT(btl::Unit::Visible, m_CurX, 76);
+OFFSET_ASSERT(btl::Unit::Visible, m_CurY, 80);
+OFFSET_ASSERT(btl::Unit::Visible, m_CurZ, 84);
+OFFSET_ASSERT(btl::Unit::Visible, m_CurW, 88);
+OFFSET_ASSERT(btl::Unit::Visible, m_TgtX, 92);
+OFFSET_ASSERT(btl::Unit::Visible, m_TgtY, 96);
+OFFSET_ASSERT(btl::Unit::Visible, m_TgtZ, 100);
+OFFSET_ASSERT(btl::Unit::Visible, m_TgtW, 104);
+OFFSET_ASSERT(btl::Unit::Visible, m_DeltaX, 108);
+OFFSET_ASSERT(btl::Unit::Visible, m_DeltaY, 112);
+OFFSET_ASSERT(btl::Unit::Visible, m_DeltaZ, 116);
+OFFSET_ASSERT(btl::Unit::Visible, m_DeltaW, 120);
+OFFSET_ASSERT(btl::Unit::Visible, m_unk7c, 124);
+OFFSET_ASSERT(btl::Unit::Visible, m_State, 140);
+OFFSET_ASSERT(btl::Unit::Visible, m_Age, 144);
+OFFSET_ASSERT(btl::Unit::Visible, m_BaseZ, 148);
+OFFSET_ASSERT(btl::Unit::Visible, m_BaseW, 152);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorR, 156);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorG, 160);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorB, 164);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorA, 168);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartR, 172);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartG, 176);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartB, 180);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartA, 184);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndR, 188);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndG, 192);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndB, 196);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndA, 200);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaR, 204);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaG, 208);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaB, 212);
+OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaA, 216);
+OFFSET_ASSERT(btl::Unit::Visible, m_unkdc, 220);
+OFFSET_ASSERT(btl::Unit::Visible, m_Shown, 236);
+OFFSET_ASSERT(btl::Unit::Visible, m_unked, 237);
+OFFSET_ASSERT(btl::Unit::Visible, m_MulX, 240);
+OFFSET_ASSERT(btl::Unit::Visible, m_MulY, 244);
+OFFSET_ASSERT(btl::Unit::Visible, m_MulZ, 248);
+OFFSET_ASSERT(btl::Unit::Visible, m_MulW, 252);
+OFFSET_ASSERT(btl::Unit::Visible, m_PrevShown, 256);
+OFFSET_ASSERT(btl::Unit::Visible, m_unk101, 257);
 
 namespace btl { 
+/// Size 0x20.
 struct Unit_140_t
 {
-    u8 unk0[16];
-    s64 m_pfnGetEntry;
-    s64 m_pfnUpdate;
+    u8 unk0[16]; ///< 0x0
+    s64 m_pfnGetEntry; ///< 0x10
+    s64 m_pfnUpdate; ///< 0x18
 };
 }
-SIZE_ASSERT(btl_Unit_140_t, 32);
-OFFSET_ASSERT(btl_Unit_140_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_140_t, m_pfnGetEntry, 16);
-OFFSET_ASSERT(btl_Unit_140_t, m_pfnUpdate, 24);
+SIZE_ASSERT(btl::Unit_140_t, 32);
+OFFSET_ASSERT(btl::Unit_140_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_140_t, m_pfnGetEntry, 16);
+OFFSET_ASSERT(btl::Unit_140_t, m_pfnUpdate, 24);
 
 namespace btl { 
+/// Size 0x28.
 struct Unit_148_t
 {
-    u8 unk0[32];
-    btl_Unit_148_t_20_t *m_pEntry;
+    void *m_pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btl::Unit_148_t_20_t *m_pEntry; ///< 0x20
 };
 }
-SIZE_ASSERT(btl_Unit_148_t, 40);
-OFFSET_ASSERT(btl_Unit_148_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_148_t, m_pEntry, 32);
+SIZE_ASSERT(btl::Unit_148_t, 40);
+OFFSET_ASSERT(btl::Unit_148_t, m_pNext, 0);
+OFFSET_ASSERT(btl::Unit_148_t, unk8, 8);
+OFFSET_ASSERT(btl::Unit_148_t, m_pEntry, 32);
 
 namespace btl { 
+/// Size 0x10.
 struct Unit_148_t_20_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_Unit_148_t_20_t, 16);
-OFFSET_ASSERT(btl_Unit_148_t_20_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_148_t_20_t, unk8, 8);
+SIZE_ASSERT(btl::Unit_148_t_20_t, 16);
+OFFSET_ASSERT(btl::Unit_148_t_20_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_148_t_20_t, unk8, 8);
 
 namespace btl { 
+/// Size 0x18.
 struct Unit_178_t
 {
-    u8 unk0[16];
-    s64 m_pTarget;
+    u8 unk0[16]; ///< 0x0
+    s64 m_pTarget; ///< 0x10
 };
 }
-SIZE_ASSERT(btl_Unit_178_t, 24);
-OFFSET_ASSERT(btl_Unit_178_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_178_t, m_pTarget, 16);
+SIZE_ASSERT(btl::Unit_178_t, 24);
+OFFSET_ASSERT(btl::Unit_178_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_178_t, m_pTarget, 16);
 
 namespace btl { 
+/// Size 0x10.
 struct Unit_180_t
 {
-    u8 unk0[8];
-    s64 m_pEffect;
+    u8 unk0[8]; ///< 0x0
+    s64 m_pEffect; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_Unit_180_t, 16);
-OFFSET_ASSERT(btl_Unit_180_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_180_t, m_pEffect, 8);
+SIZE_ASSERT(btl::Unit_180_t, 16);
+OFFSET_ASSERT(btl::Unit_180_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_180_t, m_pEffect, 8);
 
 namespace btl { 
+/// Size 0x8.
 struct Unit_188_t
 {
-    btl_Unit_188_t_0_t *m_pHandler;
+    btl::Unit_188_t_0_t *m_pHandler; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_Unit_188_t, 8);
-OFFSET_ASSERT(btl_Unit_188_t, m_pHandler, 0);
+SIZE_ASSERT(btl::Unit_188_t, 8);
+OFFSET_ASSERT(btl::Unit_188_t, m_pHandler, 0);
 
 namespace btl { 
+/// Size 0x10.
 struct Unit_188_t_0_t
 {
-    u8 unk0[8];
-    s64 m_pfnHandle;
+    u8 unk0[8]; ///< 0x0
+    s64 m_pfnHandle; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_Unit_188_t_0_t, 16);
-OFFSET_ASSERT(btl_Unit_188_t_0_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_188_t_0_t, m_pfnHandle, 8);
+SIZE_ASSERT(btl::Unit_188_t_0_t, 16);
+OFFSET_ASSERT(btl::Unit_188_t_0_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_188_t_0_t, m_pfnHandle, 8);
 
 namespace btl { 
+/// Size 0xC.
 struct Unit_8_t
 {
-    u8 unk0[8];
-    s32 m_VisualTableId;
+    u8 unk0[1]; ///< 0x0
+    s8 m_Flags; ///< 0x1
+    u8 unk2[2]; ///< 0x2
+    s16 m_Index; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    s32 m_VisualTableId; ///< 0x8
 };
 }
-SIZE_ASSERT(btl_Unit_8_t, 12);
-OFFSET_ASSERT(btl_Unit_8_t, unk0, 0);
-OFFSET_ASSERT(btl_Unit_8_t, m_VisualTableId, 8);
+SIZE_ASSERT(btl::Unit_8_t, 12);
+OFFSET_ASSERT(btl::Unit_8_t, unk0, 0);
+OFFSET_ASSERT(btl::Unit_8_t, m_Flags, 1);
+OFFSET_ASSERT(btl::Unit_8_t, unk2, 2);
+OFFSET_ASSERT(btl::Unit_8_t, m_Index, 4);
+OFFSET_ASSERT(btl::Unit_8_t, unk6, 6);
+OFFSET_ASSERT(btl::Unit_8_t, m_VisualTableId, 8);
 
-namespace btl { 
-struct Unit_vtbl
+/// Size 0x150.
+typedef struct btlCutsceneUnitResetView_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*vf2)(void);
-    s64(*vf3)(void);
-    s64(*Usually)(void);
-    s64(*UsuallyDebug)(void);
-    s64(*__cxa_pure_virtual)(void);
-    s64(*vf7)(void);
-    s64(*vf8)(void);
-    s64(*vf9)(void);
-    s64(*vf10)(void);
-    s64(*vf11)(s32);
-    s64(*vf12)(void);
-    s64(*Usually_Update)(void);
-    s64(*vf14)(s32);
-    s64(*vf15)(void);
-    s64(*vf16)(void);
-    s64(*vf17)(void);
-    s64(*vf18)(void);
-    void(*vf19)(const char **, s32, u32);
-    s64(*CameraSequenceAnimation)(void);
-    s64(*vf21)(void);
-    s64(*vf22)(void);
-    s64(*vf23)(void);
-    s64(*vf24)(void);
-    s64(*vf25)(void);
-    s64(*vf26)(void);
-    s64(*vf27)(void);
-    s64(*vf28)(void);
-    s64(*vf29)(void);
-    void(*vf30)(s64, f32);
-    void(*vf31)(s64, f32);
-    s64(*btlGuiTalkList_)(void);
-    s64(*vf33)(void);
-    s64(*vf34)(void);
-    s64(*DeleteList)(void);
-    s64(*vf36)(void);
-    s64(*vf37)(void);
-    s64(*NewItem)(void);
-    s64(*vf39)(void);
-    s64(*vf40)(void);
-    s64(*vf41)(void);
-    s64(*btlCameraInterp_)(void);
-    void(*vf43)(f32);
-    void(*btlCameraInterp_Update)(s32);
-    s64(*GetLerpX)(void);
-    s64(*GetLerpY)(void);
-    s64(*GetLerpZ)(void);
-    s64(*GetLerpW)(void);
-};
-}
-SIZE_ASSERT(btl_Unit_vtbl, 392);
-OFFSET_ASSERT(btl_Unit_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_Unit_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_Unit_vtbl, vf2, 16);
-OFFSET_ASSERT(btl_Unit_vtbl, vf3, 24);
-OFFSET_ASSERT(btl_Unit_vtbl, Usually, 32);
-OFFSET_ASSERT(btl_Unit_vtbl, UsuallyDebug, 40);
-OFFSET_ASSERT(btl_Unit_vtbl, __cxa_pure_virtual, 48);
-OFFSET_ASSERT(btl_Unit_vtbl, vf7, 56);
-OFFSET_ASSERT(btl_Unit_vtbl, vf8, 64);
-OFFSET_ASSERT(btl_Unit_vtbl, vf9, 72);
-OFFSET_ASSERT(btl_Unit_vtbl, vf10, 80);
-OFFSET_ASSERT(btl_Unit_vtbl, vf11, 88);
-OFFSET_ASSERT(btl_Unit_vtbl, vf12, 96);
-OFFSET_ASSERT(btl_Unit_vtbl, Usually_Update, 104);
-OFFSET_ASSERT(btl_Unit_vtbl, vf14, 112);
-OFFSET_ASSERT(btl_Unit_vtbl, vf15, 120);
-OFFSET_ASSERT(btl_Unit_vtbl, vf16, 128);
-OFFSET_ASSERT(btl_Unit_vtbl, vf17, 136);
-OFFSET_ASSERT(btl_Unit_vtbl, vf18, 144);
-OFFSET_ASSERT(btl_Unit_vtbl, vf19, 152);
-OFFSET_ASSERT(btl_Unit_vtbl, CameraSequenceAnimation, 160);
-OFFSET_ASSERT(btl_Unit_vtbl, vf21, 168);
-OFFSET_ASSERT(btl_Unit_vtbl, vf22, 176);
-OFFSET_ASSERT(btl_Unit_vtbl, vf23, 184);
-OFFSET_ASSERT(btl_Unit_vtbl, vf24, 192);
-OFFSET_ASSERT(btl_Unit_vtbl, vf25, 200);
-OFFSET_ASSERT(btl_Unit_vtbl, vf26, 208);
-OFFSET_ASSERT(btl_Unit_vtbl, vf27, 216);
-OFFSET_ASSERT(btl_Unit_vtbl, vf28, 224);
-OFFSET_ASSERT(btl_Unit_vtbl, vf29, 232);
-OFFSET_ASSERT(btl_Unit_vtbl, vf30, 240);
-OFFSET_ASSERT(btl_Unit_vtbl, vf31, 248);
-OFFSET_ASSERT(btl_Unit_vtbl, btlGuiTalkList_, 256);
-OFFSET_ASSERT(btl_Unit_vtbl, vf33, 264);
-OFFSET_ASSERT(btl_Unit_vtbl, vf34, 272);
-OFFSET_ASSERT(btl_Unit_vtbl, DeleteList, 280);
-OFFSET_ASSERT(btl_Unit_vtbl, vf36, 288);
-OFFSET_ASSERT(btl_Unit_vtbl, vf37, 296);
-OFFSET_ASSERT(btl_Unit_vtbl, NewItem, 304);
-OFFSET_ASSERT(btl_Unit_vtbl, vf39, 312);
-OFFSET_ASSERT(btl_Unit_vtbl, vf40, 320);
-OFFSET_ASSERT(btl_Unit_vtbl, vf41, 328);
-OFFSET_ASSERT(btl_Unit_vtbl, btlCameraInterp_, 336);
-OFFSET_ASSERT(btl_Unit_vtbl, vf43, 344);
-OFFSET_ASSERT(btl_Unit_vtbl, btlCameraInterp_Update, 352);
-OFFSET_ASSERT(btl_Unit_vtbl, GetLerpX, 360);
-OFFSET_ASSERT(btl_Unit_vtbl, GetLerpY, 368);
-OFFSET_ASSERT(btl_Unit_vtbl, GetLerpZ, 376);
-OFFSET_ASSERT(btl_Unit_vtbl, GetLerpW, 384);
+    u8 unk0[80]; ///< 0x0
+    s64 pTask; ///< 0x50
+    u8 unk58[240]; ///< 0x58
+    s64 pState; ///< 0x148
+} btlCutsceneUnitResetView;
+SIZE_ASSERT(btlCutsceneUnitResetView, 336);
+OFFSET_ASSERT(btlCutsceneUnitResetView, unk0, 0);
+OFFSET_ASSERT(btlCutsceneUnitResetView, pTask, 80);
+OFFSET_ASSERT(btlCutsceneUnitResetView, unk58, 88);
+OFFSET_ASSERT(btlCutsceneUnitResetView, pState, 328);
 
-struct btlCutsceneUnitResetView_tag
+/// Size 0x150.
+typedef struct btlCutsceneUnitView_tag
 {
-    u8 unk0[80];
-    s64 pTask;
-    u8 unk58[240];
-    s64 pState;
-};
-SIZE_ASSERT(btlCutsceneUnitResetView_tag, 336);
-OFFSET_ASSERT(btlCutsceneUnitResetView_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneUnitResetView_tag, pTask, 80);
-OFFSET_ASSERT(btlCutsceneUnitResetView_tag, unk58, 88);
-OFFSET_ASSERT(btlCutsceneUnitResetView_tag, pState, 328);
+    u8 unk0[40]; ///< 0x0
+    btlUnitScopeSlot *pScopeSlot; ///< 0x28
+    s64 pNode; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    btlUnitRotator *pRotator; ///< 0x50
+    u8 unk58[24]; ///< 0x58
+    s64 unk70; ///< 0x70
+    u8 unk78[145]; ///< 0x78
+    s8 flags; ///< 0x109
+    u8 unk10a[70]; ///< 0x10A
+} btlCutsceneUnitView;
+SIZE_ASSERT(btlCutsceneUnitView, 336);
+OFFSET_ASSERT(btlCutsceneUnitView, unk0, 0);
+OFFSET_ASSERT(btlCutsceneUnitView, pScopeSlot, 40);
+OFFSET_ASSERT(btlCutsceneUnitView, pNode, 48);
+OFFSET_ASSERT(btlCutsceneUnitView, unk38, 56);
+OFFSET_ASSERT(btlCutsceneUnitView, pRotator, 80);
+OFFSET_ASSERT(btlCutsceneUnitView, unk58, 88);
+OFFSET_ASSERT(btlCutsceneUnitView, unk70, 112);
+OFFSET_ASSERT(btlCutsceneUnitView, unk78, 120);
+OFFSET_ASSERT(btlCutsceneUnitView, flags, 265);
+OFFSET_ASSERT(btlCutsceneUnitView, unk10a, 266);
 
-struct btlCutsceneUnitView_tag
+/// Size 0x280.
+typedef struct btlEncountBonusAddSource_tag
 {
-    u8 unk0[40];
-    btlUnitScopeSlot_tag *pScopeSlot;
-    s64 pNode;
-    u8 unk38[24];
-    btlUnitRotator_tag *pRotator;
-    u8 unk58[24];
-    s64 unk70;
-    u8 unk78[216];
-};
-SIZE_ASSERT(btlCutsceneUnitView_tag, 336);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, pScopeSlot, 40);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, pNode, 48);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, unk38, 56);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, pRotator, 80);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, unk58, 88);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, unk70, 112);
-OFFSET_ASSERT(btlCutsceneUnitView_tag, unk78, 120);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlEncountBonusAddSource;
+SIZE_ASSERT(btlEncountBonusAddSource, 640);
+OFFSET_ASSERT(btlEncountBonusAddSource, unk0, 0);
+OFFSET_ASSERT(btlEncountBonusAddSource, encountId, 636);
 
-struct btlEncountBonusAddSource_tag
+/// Size 0x280.
+typedef struct btlEncountBonusSource_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlEncountBonusAddSource_tag, 640);
-OFFSET_ASSERT(btlEncountBonusAddSource_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountBonusAddSource_tag, encountId, 636);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlEncountBonusSource;
+SIZE_ASSERT(btlEncountBonusSource, 640);
+OFFSET_ASSERT(btlEncountBonusSource, unk0, 0);
+OFFSET_ASSERT(btlEncountBonusSource, encountId, 636);
 
-struct btlEncountBonusSource_tag
+/// Size 0x210.
+typedef struct btlEncountBonus_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlEncountBonusSource_tag, 640);
-OFFSET_ASSERT(btlEncountBonusSource_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountBonusSource_tag, encountId, 636);
+    s64 pHandler; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[500]; ///< 0x10
+    s32 bonusId; ///< 0x204
+    s32 bonusRate; ///< 0x208
+    u8 pad_20c[4]; ///< 0x20C
+} btlEncountBonus_t;
+SIZE_ASSERT(btlEncountBonus_t, 528);
+OFFSET_ASSERT(btlEncountBonus_t, pHandler, 0);
+OFFSET_ASSERT(btlEncountBonus_t, pUnit, 8);
+OFFSET_ASSERT(btlEncountBonus_t, unk10, 16);
+OFFSET_ASSERT(btlEncountBonus_t, bonusId, 516);
+OFFSET_ASSERT(btlEncountBonus_t, bonusRate, 520);
 
-struct btlEncountBonus_tag
+/// Size 0x280.
+typedef struct btlEncountSlotSource_tag
 {
-    s64 pHandler;
-    s64 pUnit;
-    u8 unk10[500];
-    s32 bonusId;
-    s32 bonusRate;
-    u8 pad_20c[4];
-};
-SIZE_ASSERT(btlEncountBonus_tag, 528);
-OFFSET_ASSERT(btlEncountBonus_tag, pHandler, 0);
-OFFSET_ASSERT(btlEncountBonus_tag, pUnit, 8);
-OFFSET_ASSERT(btlEncountBonus_tag, unk10, 16);
-OFFSET_ASSERT(btlEncountBonus_tag, bonusId, 516);
-OFFSET_ASSERT(btlEncountBonus_tag, bonusRate, 520);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlEncountSlotSource;
+SIZE_ASSERT(btlEncountSlotSource, 640);
+OFFSET_ASSERT(btlEncountSlotSource, unk0, 0);
+OFFSET_ASSERT(btlEncountSlotSource, encountId, 636);
 
-struct btlEncountSlotSource_tag
+/// Size 0x20C.
+typedef struct btlEncountSlot_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlEncountSlotSource_tag, 640);
-OFFSET_ASSERT(btlEncountSlotSource_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountSlotSource_tag, encountId, 636);
+    u8 unk0[520]; ///< 0x0
+    s32 slotId; ///< 0x208
+} btlEncountSlot_t;
+SIZE_ASSERT(btlEncountSlot_t, 524);
+OFFSET_ASSERT(btlEncountSlot_t, unk0, 0);
+OFFSET_ASSERT(btlEncountSlot_t, slotId, 520);
 
-struct btlEncountSlot_tag
+/// Size 0x10.
+typedef struct btlEnemySetupLink_tag
 {
-    u8 unk0[520];
-    s32 slotId;
-};
-SIZE_ASSERT(btlEncountSlot_tag, 524);
-OFFSET_ASSERT(btlEncountSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountSlot_tag, slotId, 520);
+    u8 unk0[8]; ///< 0x0
+    s64 pData; ///< 0x8
+} btlEnemySetupLink;
+SIZE_ASSERT(btlEnemySetupLink, 16);
+OFFSET_ASSERT(btlEnemySetupLink, unk0, 0);
+OFFSET_ASSERT(btlEnemySetupLink, pData, 8);
 
-struct btlEnemySetupLink_tag
+/// Size 0x300.
+typedef struct btlEnemySetupSource_tag
 {
-    u8 unk0[8];
-    s64 pData;
-};
-SIZE_ASSERT(btlEnemySetupLink_tag, 16);
-OFFSET_ASSERT(btlEnemySetupLink_tag, unk0, 0);
-OFFSET_ASSERT(btlEnemySetupLink_tag, pData, 8);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+    u8 unk280[112]; ///< 0x280
+    btlEnemySetupLink *pLink; ///< 0x2F0
+    s64 pTask; ///< 0x2F8
+} btlEnemySetupSource;
+SIZE_ASSERT(btlEnemySetupSource, 768);
+OFFSET_ASSERT(btlEnemySetupSource, unk0, 0);
+OFFSET_ASSERT(btlEnemySetupSource, encountId, 636);
+OFFSET_ASSERT(btlEnemySetupSource, unk280, 640);
+OFFSET_ASSERT(btlEnemySetupSource, pLink, 752);
+OFFSET_ASSERT(btlEnemySetupSource, pTask, 760);
 
-struct btlEnemySetupSource_tag
+/// Size 0x1D8.
+typedef struct btlEnemyUnit_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-    u8 unk280[112];
-    btlEnemySetupLink_tag *pLink;
-    s64 pTask;
-};
-SIZE_ASSERT(btlEnemySetupSource_tag, 768);
-OFFSET_ASSERT(btlEnemySetupSource_tag, unk0, 0);
-OFFSET_ASSERT(btlEnemySetupSource_tag, encountId, 636);
-OFFSET_ASSERT(btlEnemySetupSource_tag, unk280, 640);
-OFFSET_ASSERT(btlEnemySetupSource_tag, pLink, 752);
-OFFSET_ASSERT(btlEnemySetupSource_tag, pTask, 760);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[344]; ///< 0x10
+    s32 flags; ///< 0x168
+    u8 unk16c[4]; ///< 0x16C
+    s64 effect; ///< 0x170
+    s64 unk178; ///< 0x178
+    s64 unk180; ///< 0x180
+    s64 pOwner; ///< 0x188
+    u8 unk190[20]; ///< 0x190
+    s32 step; ///< 0x1A4
+    u8 unk1a8[28]; ///< 0x1A8
+    s32 state; ///< 0x1C4
+    u8 unk1c8[8]; ///< 0x1C8
+    s32 count; ///< 0x1D0
+    u8 pad_1d4[4]; ///< 0x1D4
+} btlEnemyUnit;
+SIZE_ASSERT(btlEnemyUnit, 472);
+OFFSET_ASSERT(btlEnemyUnit, unk0, 0);
+OFFSET_ASSERT(btlEnemyUnit, pUnit, 8);
+OFFSET_ASSERT(btlEnemyUnit, unk10, 16);
+OFFSET_ASSERT(btlEnemyUnit, flags, 360);
+OFFSET_ASSERT(btlEnemyUnit, unk16c, 364);
+OFFSET_ASSERT(btlEnemyUnit, effect, 368);
+OFFSET_ASSERT(btlEnemyUnit, unk178, 376);
+OFFSET_ASSERT(btlEnemyUnit, unk180, 384);
+OFFSET_ASSERT(btlEnemyUnit, pOwner, 392);
+OFFSET_ASSERT(btlEnemyUnit, unk190, 400);
+OFFSET_ASSERT(btlEnemyUnit, step, 420);
+OFFSET_ASSERT(btlEnemyUnit, unk1a8, 424);
+OFFSET_ASSERT(btlEnemyUnit, state, 452);
+OFFSET_ASSERT(btlEnemyUnit, unk1c8, 456);
+OFFSET_ASSERT(btlEnemyUnit, count, 464);
 
-struct btlEnemyUnit_tag
+/// Size 0x10.
+typedef struct btlPackageAttackLink_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-    u8 unk10[344];
-    s32 flags;
-    u8 unk16c[4];
-    s64 effect;
-    s64 unk178;
-    s64 unk180;
-    s64 pOwner;
-    u8 unk190[52];
-    s32 state;
-    u8 unk1c8[8];
-    s32 count;
-    u8 pad_1d4[4];
-};
-SIZE_ASSERT(btlEnemyUnit_tag, 472);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk0, 0);
-OFFSET_ASSERT(btlEnemyUnit_tag, pUnit, 8);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk10, 16);
-OFFSET_ASSERT(btlEnemyUnit_tag, flags, 360);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk16c, 364);
-OFFSET_ASSERT(btlEnemyUnit_tag, effect, 368);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk178, 376);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk180, 384);
-OFFSET_ASSERT(btlEnemyUnit_tag, pOwner, 392);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk190, 400);
-OFFSET_ASSERT(btlEnemyUnit_tag, state, 452);
-OFFSET_ASSERT(btlEnemyUnit_tag, unk1c8, 456);
-OFFSET_ASSERT(btlEnemyUnit_tag, count, 464);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlPackageAttackLink;
+SIZE_ASSERT(btlPackageAttackLink, 16);
+OFFSET_ASSERT(btlPackageAttackLink, unk0, 0);
+OFFSET_ASSERT(btlPackageAttackLink, pNext, 8);
 
-struct btlPackageAttackLink_tag
+/// Size 0x280.
+typedef struct btlPackageAttack_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlPackageAttackLink_tag, 16);
-OFFSET_ASSERT(btlPackageAttackLink_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageAttackLink_tag, pNext, 8);
+    u8 unk0[152]; ///< 0x0
+    btlPackageAttackLink *pLink; ///< 0x98
+    s64 pBattleWork; ///< 0xA0
+    u8 unka8[468]; ///< 0xA8
+    s32 encountId; ///< 0x27C
+} btlPackageAttack;
+SIZE_ASSERT(btlPackageAttack, 640);
+OFFSET_ASSERT(btlPackageAttack, unk0, 0);
+OFFSET_ASSERT(btlPackageAttack, pLink, 152);
+OFFSET_ASSERT(btlPackageAttack, pBattleWork, 160);
+OFFSET_ASSERT(btlPackageAttack, unka8, 168);
+OFFSET_ASSERT(btlPackageAttack, encountId, 636);
 
-struct btlPackageAttack_tag
+/// Size 0x280.
+typedef struct btlPackageEndTurn_tag
 {
-    u8 unk0[152];
-    btlPackageAttackLink_tag *pLink;
-    s64 pBattleWork;
-    u8 unka8[468];
-    s32 encountId;
-};
-SIZE_ASSERT(btlPackageAttack_tag, 640);
-OFFSET_ASSERT(btlPackageAttack_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageAttack_tag, pLink, 152);
-OFFSET_ASSERT(btlPackageAttack_tag, pBattleWork, 160);
-OFFSET_ASSERT(btlPackageAttack_tag, unka8, 168);
-OFFSET_ASSERT(btlPackageAttack_tag, encountId, 636);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlPackageEndTurn;
+SIZE_ASSERT(btlPackageEndTurn, 640);
+OFFSET_ASSERT(btlPackageEndTurn, unk0, 0);
+OFFSET_ASSERT(btlPackageEndTurn, encountId, 636);
 
-struct btlPackageEndTurn_tag
+/// Size 0x280.
+typedef struct btlPackageGauge_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlPackageEndTurn_tag, 640);
-OFFSET_ASSERT(btlPackageEndTurn_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageEndTurn_tag, encountId, 636);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlPackageGauge;
+SIZE_ASSERT(btlPackageGauge, 640);
+OFFSET_ASSERT(btlPackageGauge, unk0, 0);
+OFFSET_ASSERT(btlPackageGauge, encountId, 636);
 
-struct btlPackageGauge_tag
+/// Size 0x390.
+typedef struct btlPackageMoney_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-};
-SIZE_ASSERT(btlPackageGauge_tag, 640);
-OFFSET_ASSERT(btlPackageGauge_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageGauge_tag, encountId, 636);
+    u8 unk0[904]; ///< 0x0
+    s32 money; ///< 0x388
+    u8 unk38c[4]; ///< 0x38C
+} btlPackageMoney;
+SIZE_ASSERT(btlPackageMoney, 912);
+OFFSET_ASSERT(btlPackageMoney, unk0, 0);
+OFFSET_ASSERT(btlPackageMoney, money, 904);
+OFFSET_ASSERT(btlPackageMoney, unk38c, 908);
 
-struct btlPackageMoney_tag
+/// Size 0x10.
+typedef struct btlUnitEffectLink_tag
 {
-    u8 unk0[904];
-    s32 money;
-    u8 unk38c[4];
-};
-SIZE_ASSERT(btlPackageMoney_tag, 912);
-OFFSET_ASSERT(btlPackageMoney_tag, unk0, 0);
-OFFSET_ASSERT(btlPackageMoney_tag, money, 904);
-OFFSET_ASSERT(btlPackageMoney_tag, unk38c, 908);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlUnitEffectLink;
+SIZE_ASSERT(btlUnitEffectLink, 16);
+OFFSET_ASSERT(btlUnitEffectLink, unk0, 0);
+OFFSET_ASSERT(btlUnitEffectLink, pNext, 8);
 
-struct btlUnitEffectLink_tag
+/// Size 0x30.
+typedef struct btlUnitEffectObject_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlUnitEffectLink_tag, 16);
-OFFSET_ASSERT(btlUnitEffectLink_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitEffectLink_tag, pNext, 8);
+    btlUnitEffectVtbl *pVtbl; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlUnitEffectLink *pLink; ///< 0x28
+} btlUnitEffectObject;
+SIZE_ASSERT(btlUnitEffectObject, 48);
+OFFSET_ASSERT(btlUnitEffectObject, pVtbl, 0);
+OFFSET_ASSERT(btlUnitEffectObject, unk8, 8);
+OFFSET_ASSERT(btlUnitEffectObject, pLink, 40);
 
-struct btlUnitEffectObject_tag
+/// Size 0x80.
+class btlUnitEffectVtbl_tag
 {
-    btlUnitEffectVtbl_tag *pVtbl;
-    u8 unk8[32];
-    btlUnitEffectLink_tag *pLink;
-};
-SIZE_ASSERT(btlUnitEffectObject_tag, 48);
-OFFSET_ASSERT(btlUnitEffectObject_tag, pVtbl, 0);
-OFFSET_ASSERT(btlUnitEffectObject_tag, unk8, 8);
-OFFSET_ASSERT(btlUnitEffectObject_tag, pLink, 40);
+public:
+    void *pfnUpdate; ///< 0x8
+    u8 unk10[104]; ///< 0x10
+    s64 pfnCheck; ///< 0x78
 
-struct btlUnitEffectVtbl_tag
-{
-    u8 unk8[112];
-    s64 pfnCheck;
     virtual ~btlUnitEffectVtbl_tag();
 };
-SIZE_ASSERT(btlUnitEffectVtbl_tag, 128);
-OFFSET_ASSERT(btlUnitEffectVtbl_tag, unk8, 8);
-OFFSET_ASSERT(btlUnitEffectVtbl_tag, pfnCheck, 120);
+SIZE_ASSERT(btlUnitEffectVtbl, 128);
+OFFSET_ASSERT(btlUnitEffectVtbl, pfnUpdate, 8);
+OFFSET_ASSERT(btlUnitEffectVtbl, unk10, 16);
+OFFSET_ASSERT(btlUnitEffectVtbl, pfnCheck, 120);
 
-struct btlUnitEffectVtbl_tag_vtbl
+/// Size 0x20.
+typedef struct btlUnitGaugeEffectHolder_tag
 {
-    void *vf0;
-    void(*vf1)(btlUnitEffectVtbl_tag *);
-};
-SIZE_ASSERT(btlUnitEffectVtbl_tag_vtbl, 16);
-OFFSET_ASSERT(btlUnitEffectVtbl_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlUnitEffectVtbl_tag_vtbl, vf1, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pNode; ///< 0x8
+    btlSlotRef *pSlot; ///< 0x10
+    btlUnitEffectObject *pEffect; ///< 0x18
+} btlUnitGaugeEffectHolder;
+SIZE_ASSERT(btlUnitGaugeEffectHolder, 32);
+OFFSET_ASSERT(btlUnitGaugeEffectHolder, pVtbl, 0);
+OFFSET_ASSERT(btlUnitGaugeEffectHolder, pNode, 8);
+OFFSET_ASSERT(btlUnitGaugeEffectHolder, pSlot, 16);
+OFFSET_ASSERT(btlUnitGaugeEffectHolder, pEffect, 24);
 
-struct btlUnitGaugeEffectHolder_tag
+/// Size 0x18.
+typedef struct btlUnitRefLink_tag
 {
-    u8 unk0[24];
-    btlUnitEffectObject_tag *pEffect;
-};
-SIZE_ASSERT(btlUnitGaugeEffectHolder_tag, 32);
-OFFSET_ASSERT(btlUnitGaugeEffectHolder_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitGaugeEffectHolder_tag, pEffect, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pRef; ///< 0x8
+    s64 unk10; ///< 0x10
+} btlUnitRefLink;
+SIZE_ASSERT(btlUnitRefLink, 24);
+OFFSET_ASSERT(btlUnitRefLink, unk0, 0);
+OFFSET_ASSERT(btlUnitRefLink, pRef, 8);
+OFFSET_ASSERT(btlUnitRefLink, unk10, 16);
 
-struct btlUnitRefLink_tag
+/// Size 0x20.
+typedef struct btlUnitRef_tag
 {
-    u8 unk0[8];
-    s64 pRef;
-    s64 unk10;
-};
-SIZE_ASSERT(btlUnitRefLink_tag, 24);
-OFFSET_ASSERT(btlUnitRefLink_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitRefLink_tag, pRef, 8);
-OFFSET_ASSERT(btlUnitRefLink_tag, unk10, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pScopeNode; ///< 0x8
+    btlUnitRefLink *pLink; ///< 0x10
+    s64 pOwner; ///< 0x18
+} btlUnitRef;
+SIZE_ASSERT(btlUnitRef, 32);
+OFFSET_ASSERT(btlUnitRef, unk0, 0);
+OFFSET_ASSERT(btlUnitRef, pScopeNode, 8);
+OFFSET_ASSERT(btlUnitRef, pLink, 16);
+OFFSET_ASSERT(btlUnitRef, pOwner, 24);
 
-struct btlUnitRef_tag
+/// Size 0x100.
+typedef struct btlUnitRotatorBody_tag
 {
-    u8 unk0[8];
-    s64 pScopeNode;
-    btlUnitRefLink_tag *pLink;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlUnitRef_tag, 32);
-OFFSET_ASSERT(btlUnitRef_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitRef_tag, pScopeNode, 8);
-OFFSET_ASSERT(btlUnitRef_tag, pLink, 16);
-OFFSET_ASSERT(btlUnitRef_tag, pOwner, 24);
+    u8 unk0[248]; ///< 0x0
+    s64 pRotate; ///< 0xF8
+} btlUnitRotatorBody;
+SIZE_ASSERT(btlUnitRotatorBody, 256);
+OFFSET_ASSERT(btlUnitRotatorBody, unk0, 0);
+OFFSET_ASSERT(btlUnitRotatorBody, pRotate, 248);
 
-struct btlUnitRotatorBody_tag
+/// Size 0x8.
+typedef struct btlUnitRotator_tag
 {
-    u8 unk0[248];
-    s64 pRotate;
-};
-SIZE_ASSERT(btlUnitRotatorBody_tag, 256);
-OFFSET_ASSERT(btlUnitRotatorBody_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitRotatorBody_tag, pRotate, 248);
+    btlUnitRotatorBody *pBody; ///< 0x0
+} btlUnitRotator;
+SIZE_ASSERT(btlUnitRotator, 8);
+OFFSET_ASSERT(btlUnitRotator, pBody, 0);
 
-struct btlUnitRotator_tag
+/// Size 0x10.
+typedef struct btlUnitScopeSlot_tag
 {
-    btlUnitRotatorBody_tag *pBody;
-};
-SIZE_ASSERT(btlUnitRotator_tag, 8);
-OFFSET_ASSERT(btlUnitRotator_tag, pBody, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 pScopeNode; ///< 0x8
+} btlUnitScopeSlot;
+SIZE_ASSERT(btlUnitScopeSlot, 16);
+OFFSET_ASSERT(btlUnitScopeSlot, unk0, 0);
+OFFSET_ASSERT(btlUnitScopeSlot, pScopeNode, 8);
 
-struct btlUnitScopeSlot_tag
+/// Size 0x2C.
+typedef struct datEncountTable_tag
 {
-    u8 unk0[8];
-    s64 pScopeNode;
-};
-SIZE_ASSERT(btlUnitScopeSlot_tag, 16);
-OFFSET_ASSERT(btlUnitScopeSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlUnitScopeSlot_tag, pScopeNode, 8);
-
-struct datEncountTable_tag
-{
-    uint32_t flags;
-    uint16_t effectId;
-    uint16_t effectArg;
-    uint16_t units[5];
-    uint16_t majorId;
-    uint16_t roomId;
-    uint16_t musicId;
-    uint16_t extraDataEnemyReplacementDataReplacementEnemyID;
-    uint8_t extraDataEnemyReplacementDataOverallReplacementChance;
-    uint8_t extraDataEnemyReplacementDataSlot1Chance;
-    uint8_t replacementSlot2Chance;
-    uint8_t extraDataEnemyReplacementDataSlot3Chance;
-    uint8_t extraDataEnemyReplacementDataSlot4Chance;
-    uint8_t extraDataEnemyReplacementDataSlot5Chance;
-    uint8_t extraDataDisasterDataOverallDisasterChance;
-    uint8_t disasterSlot1Chance;
-    uint8_t disasterSlot2Chance;
-    uint8_t extraDataDisasterDataSlot3Chance;
-    uint8_t extraDataDisasterDataSlot4Chance;
-    uint8_t extraDataDisasterDataSlot5Chance;
-    uint8_t extraDataDisasterDataMaxDisasterShadows;
-    uint8_t extraData27;
-    uint8_t extraData28;
-    uint8_t extraData29;
-    uint8_t extraData2a;
-    uint8_t extraData2b;
-};
-SIZE_ASSERT(datEncountTable_tag, 44);
-OFFSET_ASSERT(datEncountTable_tag, flags, 0);
-OFFSET_ASSERT(datEncountTable_tag, effectId, 4);
-OFFSET_ASSERT(datEncountTable_tag, effectArg, 6);
-OFFSET_ASSERT(datEncountTable_tag, units, 8);
-OFFSET_ASSERT(datEncountTable_tag, majorId, 18);
-OFFSET_ASSERT(datEncountTable_tag, roomId, 20);
-OFFSET_ASSERT(datEncountTable_tag, musicId, 22);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataReplacementEnemyID, 24);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataOverallReplacementChance, 26);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataSlot1Chance, 27);
-OFFSET_ASSERT(datEncountTable_tag, replacementSlot2Chance, 28);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataSlot3Chance, 29);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataSlot4Chance, 30);
-OFFSET_ASSERT(datEncountTable_tag, extraDataEnemyReplacementDataSlot5Chance, 31);
-OFFSET_ASSERT(datEncountTable_tag, extraDataDisasterDataOverallDisasterChance, 32);
-OFFSET_ASSERT(datEncountTable_tag, disasterSlot1Chance, 33);
-OFFSET_ASSERT(datEncountTable_tag, disasterSlot2Chance, 34);
-OFFSET_ASSERT(datEncountTable_tag, extraDataDisasterDataSlot3Chance, 35);
-OFFSET_ASSERT(datEncountTable_tag, extraDataDisasterDataSlot4Chance, 36);
-OFFSET_ASSERT(datEncountTable_tag, extraDataDisasterDataSlot5Chance, 37);
-OFFSET_ASSERT(datEncountTable_tag, extraDataDisasterDataMaxDisasterShadows, 38);
-OFFSET_ASSERT(datEncountTable_tag, extraData27, 39);
-OFFSET_ASSERT(datEncountTable_tag, extraData28, 40);
-OFFSET_ASSERT(datEncountTable_tag, extraData29, 41);
-OFFSET_ASSERT(datEncountTable_tag, extraData2a, 42);
-OFFSET_ASSERT(datEncountTable_tag, extraData2b, 43);
+    uint32_t flags; ///< 0x0
+    uint16_t effectId; ///< 0x4
+    uint16_t effectArg; ///< 0x6
+    uint16_t units[5]; ///< 0x8
+    uint16_t majorId; ///< 0x12
+    uint16_t roomId; ///< 0x14
+    uint16_t musicId; ///< 0x16
+    uint16_t extraDataEnemyReplacementDataReplacementEnemyID; ///< 0x18
+    uint8_t extraDataEnemyReplacementDataOverallReplacementChance; ///< 0x1A
+    uint8_t extraDataEnemyReplacementDataSlot1Chance; ///< 0x1B
+    uint8_t replacementSlot2Chance; ///< 0x1C
+    uint8_t extraDataEnemyReplacementDataSlot3Chance; ///< 0x1D
+    uint8_t extraDataEnemyReplacementDataSlot4Chance; ///< 0x1E
+    uint8_t extraDataEnemyReplacementDataSlot5Chance; ///< 0x1F
+    uint8_t extraDataDisasterDataOverallDisasterChance; ///< 0x20
+    uint8_t disasterSlot1Chance; ///< 0x21
+    uint8_t disasterSlot2Chance; ///< 0x22
+    uint8_t extraDataDisasterDataSlot3Chance; ///< 0x23
+    uint8_t extraDataDisasterDataSlot4Chance; ///< 0x24
+    uint8_t extraDataDisasterDataSlot5Chance; ///< 0x25
+    uint8_t extraDataDisasterDataMaxDisasterShadows; ///< 0x26
+    uint8_t extraData27; ///< 0x27
+    uint8_t extraData28; ///< 0x28
+    uint8_t extraData29; ///< 0x29
+    uint8_t extraData2a; ///< 0x2A
+    uint8_t extraData2b; ///< 0x2B
+} datEncountTable;
+SIZE_ASSERT(datEncountTable, 44);
+OFFSET_ASSERT(datEncountTable, flags, 0);
+OFFSET_ASSERT(datEncountTable, effectId, 4);
+OFFSET_ASSERT(datEncountTable, effectArg, 6);
+OFFSET_ASSERT(datEncountTable, units, 8);
+OFFSET_ASSERT(datEncountTable, majorId, 18);
+OFFSET_ASSERT(datEncountTable, roomId, 20);
+OFFSET_ASSERT(datEncountTable, musicId, 22);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataReplacementEnemyID, 24);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataOverallReplacementChance, 26);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot1Chance, 27);
+OFFSET_ASSERT(datEncountTable, replacementSlot2Chance, 28);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot3Chance, 29);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot4Chance, 30);
+OFFSET_ASSERT(datEncountTable, extraDataEnemyReplacementDataSlot5Chance, 31);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataOverallDisasterChance, 32);
+OFFSET_ASSERT(datEncountTable, disasterSlot1Chance, 33);
+OFFSET_ASSERT(datEncountTable, disasterSlot2Chance, 34);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot3Chance, 35);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot4Chance, 36);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataSlot5Chance, 37);
+OFFSET_ASSERT(datEncountTable, extraDataDisasterDataMaxDisasterShadows, 38);
+OFFSET_ASSERT(datEncountTable, extraData27, 39);
+OFFSET_ASSERT(datEncountTable, extraData28, 40);
+OFFSET_ASSERT(datEncountTable, extraData29, 41);
+OFFSET_ASSERT(datEncountTable, extraData2a, 42);
+OFFSET_ASSERT(datEncountTable, extraData2b, 43);
 
 extern "C" {
-s64 btlUnitReleaseActor(btl_Unit *a0);
+s64 btlUnitReleaseActor(btl::Unit *a0);
 s64 btlUnitIsNineFlag(s64 a1);
-void btlUnitCopyRef(btlUnitRef_tag *a0, btlUnitRef_tag *a1);
-f32 btlUnitGetHomeX(btl_Unit *a0);
-void btlUnitUpdateRotation(btlCutsceneUnitView_tag *a0, s64 a1, long double a2);
-long double j__ZN3btl4Unit17GetCenterPositionEv(btl_Unit *a0);
-bool btlUnitCanBeHit(datUnit_tag *a0);
-s64 btlUnitGetSkillList(long double a0, btl_Unit *a1);
+void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
+f32 btlUnitGetHomeX(btl::Unit *a0);
+void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);
+long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *a0);
+bool btlUnitCanBeHit(datUnit *a0);
+s64 btlUnitGetSkillList(long double a0, btl::Unit *a1);
 s64 btlEnemySetupEntry(s64 a1, s64 a1_);
-void btlEnemySetup(btlEnemyUnit_tag *a1, btlEnemySetupSource_tag *a1_);
-datEncountTable_tag *btlEncountBonus(btlEncountBonus_tag *a0, btlEncountBonusSource_tag *a1);
-datEncountTable_tag *btlEncountBonusAdd(btlEncountBonus_tag *a0, btlEncountBonusAddSource_tag *a1);
-datEncountTable_tag *btlEncountSlot(btlEncountSlot_tag *a0, btlEncountSlotSource_tag *a1);
+void btlEnemySetup(btlEnemyUnit *a1, btlEnemySetupSource *a1_);
+datEncountTable *btlEncountBonus(btlEncountBonus_t *a0, btlEncountBonusSource *a1);
+datEncountTable *btlEncountBonusAdd(btlEncountBonus_t *a0, btlEncountBonusAddSource *a1);
+datEncountTable *btlEncountSlot(btlEncountSlot_t *a0, btlEncountSlotSource *a1);
 }

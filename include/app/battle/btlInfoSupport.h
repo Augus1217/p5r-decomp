@@ -5,153 +5,155 @@
 #include "app/battle/btlPackage_types.h"
 
 namespace btl { 
-struct InfoSupport
+/// Size 0x70.
+class InfoSupport
 {
+public:
     struct Type;
-    typedef Type btl_InfoSupport_Type;
-    btl_InfoSupport_0_t *_vptr_;
-    gfw_ObjectList m_RequestTaskQueue;
-    gfw_ObjectList m_RequestTurnQueue;
-    s32 m_pcID;
-    u8 unk4c[4];
-    u8 unk50[24];
-    s32 m_AssistIndex;
-    u8 unk6c[4];
-    s64 UpdateTaskList(btlGuiChallengePackage_tag*a0);
+    gfw::ObjectList<>m_RequestTaskQueue; ///< 0x8
+    gfw::ObjectList<>m_RequestTurnQueue; ///< 0x28
+    s32 m_pcID; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    u8 unk50[16]; ///< 0x50
+    appResrcUnit *m_pSoundUnit; ///< 0x60
+    s32 m_AssistIndex; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+
+    virtual ~InfoSupport();
+    s64 UpdateTaskList(btlGuiChallengePackage *a0);
     s64 RequestMessage(unsigned int a0, unsigned int a1, unsigned int a2, float a3, char a4, unsigned short a5);
-    s64 Cancel(btl_InfoSupport_Type a0, unsigned short a1);
+    s64 Cancel(btl::InfoSupport::Type a0, unsigned short a1);
     void StopMessage();
     char IsEmptyTask() const;
     u32 GetCurrentMessageNo() const;
-    void UpdateTask(btl_Package*pkg, float delayTime);
-    void UpdateTurn(btl_Package*pkg);
+    void UpdateTask(btl::Package *pkg, float delayTime);
+    void UpdateTurn(btl::Package *pkg);
     void PushMsg();
     void PushMsgFlagged();
-    void FindMsg(btlSupportMsgCtx_tag*ctx, short a1);
+    void FindMsg(btlSupportMsgCtx *ctx, short a1);
     s64 GetRate();
-    s64 CheckParty(btlSupportCheckCtx_tag*a0);
-    s64 CheckPartyMember(btlSupportCheckCtx_tag*a0);
-    s64 CheckChance(btlSupportCheckCtx_tag*a0, unsigned short a1);
-    s64 SelectTarget(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectEncount(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectRandomFire(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectAllyDead(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectAllyDying(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectAllyDown(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectCommand(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
-    s64 SelectEnemyDead(btlSupportSelectCtx_tag*a0, btl_action_Participate*a3);
+    s64 CheckParty(btlSupportCheckCtx *a0);
+    s64 CheckPartyMember(btlSupportCheckCtx *a0);
+    s64 CheckChance(btlSupportCheckCtx *a0, unsigned short a1);
+    s64 SelectTarget(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectEncount(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectRandomFire(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectAllyDead(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectAllyDying(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectAllyDown(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectCommand(btlSupportSelectCtx *a0, btl::action::Participate *a3);
+    s64 SelectEnemyDead(btlSupportSelectCtx *a0, btl::action::Participate *a3);
     void PushMsgWeak();
     void PushMsgCritical();
 };
 }
-typedef btl::InfoSupport::Type btl_InfoSupport_Type;
-SIZE_ASSERT(btl_InfoSupport, 112);
-OFFSET_ASSERT(btl_InfoSupport, _vptr_, 0);
-OFFSET_ASSERT(btl_InfoSupport, m_RequestTaskQueue, 8);
-OFFSET_ASSERT(btl_InfoSupport, m_RequestTurnQueue, 40);
-OFFSET_ASSERT(btl_InfoSupport, m_pcID, 72);
-OFFSET_ASSERT(btl_InfoSupport, unk4c, 76);
-OFFSET_ASSERT(btl_InfoSupport, unk50, 80);
-OFFSET_ASSERT(btl_InfoSupport, m_AssistIndex, 104);
-OFFSET_ASSERT(btl_InfoSupport, unk6c, 108);
+SIZE_ASSERT(btl::InfoSupport, 112);
+OFFSET_ASSERT(btl::InfoSupport, m_RequestTaskQueue, 8);
+OFFSET_ASSERT(btl::InfoSupport, m_RequestTurnQueue, 40);
+OFFSET_ASSERT(btl::InfoSupport, m_pcID, 72);
+OFFSET_ASSERT(btl::InfoSupport, unk4c, 76);
+OFFSET_ASSERT(btl::InfoSupport, unk50, 80);
+OFFSET_ASSERT(btl::InfoSupport, m_pSoundUnit, 96);
+OFFSET_ASSERT(btl::InfoSupport, m_AssistIndex, 104);
+OFFSET_ASSERT(btl::InfoSupport, unk6c, 108);
 
-namespace btl { 
-struct InfoSupport_0_t
+/// Size 0x280.
+typedef struct btlSupportMsgCtx_tag
 {
-    u8 unk0[208];
-    s64 m_pfnQuery;
-};
-}
-SIZE_ASSERT(btl_InfoSupport_0_t, 216);
-OFFSET_ASSERT(btl_InfoSupport_0_t, unk0, 0);
-OFFSET_ASSERT(btl_InfoSupport_0_t, m_pfnQuery, 208);
+    u8 unk0[636]; ///< 0x0
+    s32 msgId; ///< 0x27C
+} btlSupportMsgCtx;
+SIZE_ASSERT(btlSupportMsgCtx, 640);
+OFFSET_ASSERT(btlSupportMsgCtx, unk0, 0);
+OFFSET_ASSERT(btlSupportMsgCtx, msgId, 636);
 
-struct btlSupportMsgCtx_tag
+/// Size 0x30.
+typedef struct btlSupportSelectCtxSlots_tag
 {
-    u8 unk0[636];
-    s32 msgId;
-};
-SIZE_ASSERT(btlSupportMsgCtx_tag, 640);
-OFFSET_ASSERT(btlSupportMsgCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportMsgCtx_tag, msgId, 636);
+    u8 unk0[32]; ///< 0x0
+    btlSupportSelectSlot *unk20; ///< 0x20
+    btlSupportSelectNode *unk28; ///< 0x28
+} btlSupportSelectCtxSlots;
+SIZE_ASSERT(btlSupportSelectCtxSlots, 48);
+OFFSET_ASSERT(btlSupportSelectCtxSlots, unk0, 0);
+OFFSET_ASSERT(btlSupportSelectCtxSlots, unk20, 32);
+OFFSET_ASSERT(btlSupportSelectCtxSlots, unk28, 40);
 
-struct btlSupportSelectCtxSlots_tag
+/// Size 0xCF8.
+typedef struct btlSupportSelectCtx_tag
 {
-    u8 unk0[32];
-    btlSupportSelectSlot_tag *unk20;
-    btlSupportSelectNode_tag *unk28;
-};
-SIZE_ASSERT(btlSupportSelectCtxSlots_tag, 48);
-OFFSET_ASSERT(btlSupportSelectCtxSlots_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportSelectCtxSlots_tag, unk20, 32);
-OFFSET_ASSERT(btlSupportSelectCtxSlots_tag, unk28, 40);
+    u8 unk0[272]; ///< 0x0
+    btlSupportSelectCtxSlots *pSlots; ///< 0x110
+    u8 unk118[312]; ///< 0x118
+    s64 pPair; ///< 0x250
+    u8 unk258[20]; ///< 0x258
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[4]; ///< 0x278
+    s32 encountId; ///< 0x27C
+    s32 unk27c; ///< 0x280
+    u8 unk280[2668]; ///< 0x284
+    s32 mode; ///< 0xCF0
+    s32 unkcf0; ///< 0xCF4
+} btlSupportSelectCtx;
+SIZE_ASSERT(btlSupportSelectCtx, 3320);
+OFFSET_ASSERT(btlSupportSelectCtx, unk0, 0);
+OFFSET_ASSERT(btlSupportSelectCtx, pSlots, 272);
+OFFSET_ASSERT(btlSupportSelectCtx, unk118, 280);
+OFFSET_ASSERT(btlSupportSelectCtx, pPair, 592);
+OFFSET_ASSERT(btlSupportSelectCtx, unk258, 600);
+OFFSET_ASSERT(btlSupportSelectCtx, unk26c, 624);
+OFFSET_ASSERT(btlSupportSelectCtx, unk274, 632);
+OFFSET_ASSERT(btlSupportSelectCtx, encountId, 636);
+OFFSET_ASSERT(btlSupportSelectCtx, unk27c, 640);
+OFFSET_ASSERT(btlSupportSelectCtx, unk280, 644);
+OFFSET_ASSERT(btlSupportSelectCtx, mode, 3312);
+OFFSET_ASSERT(btlSupportSelectCtx, unkcf0, 3316);
 
-struct btlSupportSelectCtx_tag
+/// Size 0x10.
+typedef struct btlSupportSelectLeaf_tag
 {
-    u8 unk0[272];
-    btlSupportSelectCtxSlots_tag *pSlots;
-    u8 unk118[312];
-    s64 pPair;
-    u8 unk258[20];
-    u8 pad_26c[4];
-    s64 unk26c;
-    u8 unk274[8];
-    s32 unk27c;
-    u8 unk280[2672];
-    s32 unkcf0;
-};
-SIZE_ASSERT(btlSupportSelectCtx_tag, 3320);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, pSlots, 272);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk118, 280);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, pPair, 592);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk258, 600);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk26c, 624);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk274, 632);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk27c, 640);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unk280, 644);
-OFFSET_ASSERT(btlSupportSelectCtx_tag, unkcf0, 3316);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlSupportSelectLeaf;
+SIZE_ASSERT(btlSupportSelectLeaf, 16);
+OFFSET_ASSERT(btlSupportSelectLeaf, unk0, 0);
+OFFSET_ASSERT(btlSupportSelectLeaf, unk8, 8);
 
-struct btlSupportSelectLeaf_tag
+/// Size 0x30.
+typedef struct btlSupportSelectNode_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlSupportSelectLeaf_tag, 16);
-OFFSET_ASSERT(btlSupportSelectLeaf_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportSelectLeaf_tag, unk8, 8);
+    u8 unk0[40]; ///< 0x0
+    btlSupportSelectLeaf *unk28; ///< 0x28
+} btlSupportSelectNode;
+SIZE_ASSERT(btlSupportSelectNode, 48);
+OFFSET_ASSERT(btlSupportSelectNode, unk0, 0);
+OFFSET_ASSERT(btlSupportSelectNode, unk28, 40);
 
-struct btlSupportSelectNode_tag
+/// Size 0x10.
+typedef struct btlSupportSelectSlot_tag
 {
-    u8 unk0[40];
-    btlSupportSelectLeaf_tag *unk28;
-};
-SIZE_ASSERT(btlSupportSelectNode_tag, 48);
-OFFSET_ASSERT(btlSupportSelectNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportSelectNode_tag, unk28, 40);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlSupportSelectSlot;
+SIZE_ASSERT(btlSupportSelectSlot, 16);
+OFFSET_ASSERT(btlSupportSelectSlot, unk0, 0);
+OFFSET_ASSERT(btlSupportSelectSlot, unk8, 8);
 
-struct btlSupportSelectSlot_tag
+/// Size 0x38.
+typedef struct fldProcTaskQueue_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlSupportSelectSlot_tag, 16);
-OFFSET_ASSERT(btlSupportSelectSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlSupportSelectSlot_tag, unk8, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    u8 unk18[24]; ///< 0x18
+    s64 pCurrent; ///< 0x30
+} fldProcTaskQueue;
+SIZE_ASSERT(fldProcTaskQueue, 56);
+OFFSET_ASSERT(fldProcTaskQueue, pVtbl, 0);
+OFFSET_ASSERT(fldProcTaskQueue, pHead, 8);
+OFFSET_ASSERT(fldProcTaskQueue, pTail, 16);
+OFFSET_ASSERT(fldProcTaskQueue, unk18, 24);
+OFFSET_ASSERT(fldProcTaskQueue, pCurrent, 48);
 
-struct fldProcTaskQueue_tag
-{
-    u8 unk0[8];
-    s64 pHead;
-    s64 pTail;
-    u8 unk18[24];
-    s64 pCurrent;
-};
-SIZE_ASSERT(fldProcTaskQueue_tag, 56);
-OFFSET_ASSERT(fldProcTaskQueue_tag, unk0, 0);
-OFFSET_ASSERT(fldProcTaskQueue_tag, pHead, 8);
-OFFSET_ASSERT(fldProcTaskQueue_tag, pTail, 16);
-OFFSET_ASSERT(fldProcTaskQueue_tag, unk18, 24);
-OFFSET_ASSERT(fldProcTaskQueue_tag, pCurrent, 48);
-
-namespace btl { namespace EncountSetup { void SetupEncount(btl_Package*a0, char a1, long double a2); } }
+namespace btl { namespace EncountSetup { void SetupEncount(btl::Package *a0, char a1, long double a2); } }

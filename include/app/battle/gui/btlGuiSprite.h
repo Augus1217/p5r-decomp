@@ -4,69 +4,47 @@
 #include "forward.h"
 
 namespace btl { 
-struct Sprite_fields
+/// Size 0x20.
+class Sprite
 {
-    s32 m_TypeInfo;
-    u8 m_unkc[4];
-    void *m_hSprite;
-    u8 m_IsInit;
-    u8 m_IsEnd;
-    u8 m_IsVisible;
-    u8 m_unk1b[5];
-};
-}
-SIZE_ASSERT(btl_Sprite_fields, 24);
-OFFSET_ASSERT(btl_Sprite_fields, m_TypeInfo, 0);
-OFFSET_ASSERT(btl_Sprite_fields, m_unkc, 4);
-OFFSET_ASSERT(btl_Sprite_fields, m_hSprite, 8);
-OFFSET_ASSERT(btl_Sprite_fields, m_IsInit, 16);
-OFFSET_ASSERT(btl_Sprite_fields, m_IsEnd, 17);
-OFFSET_ASSERT(btl_Sprite_fields, m_IsVisible, 18);
-OFFSET_ASSERT(btl_Sprite_fields, m_unk1b, 19);
+public:
+    s32 m_TypeInfo; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    void *m_hSprite; ///< 0x10
+    u8 m_IsInit; ///< 0x18
+    u8 m_IsEnd; ///< 0x19
+    u8 m_IsVisible; ///< 0x1A
+    u8 m_unk1b[1]; ///< 0x1B
+    s32 m_State; ///< 0x1C
 
-namespace btl { 
-struct Sprite
-{
-    btl_Sprite_fields fields;
     virtual ~Sprite();
     virtual s64 SetVisible(char a0);
     virtual s64 Render(unsigned int a0);
-    virtual void Update(btl_Package*a0, float a1);
+    virtual void Update(btl::Package *a0, float a1);
     virtual void Initialize();
-    Sprite(sprWork_s*a0);
+    Sprite(sprWork_s *a0);
 };
 }
-SIZE_ASSERT(btl_Sprite, 32);
-OFFSET_ASSERT(btl_Sprite, fields, 8);
+SIZE_ASSERT(btl::Sprite, 32);
+OFFSET_ASSERT(btl::Sprite, m_TypeInfo, 8);
+OFFSET_ASSERT(btl::Sprite, m_unkc, 12);
+OFFSET_ASSERT(btl::Sprite, m_hSprite, 16);
+OFFSET_ASSERT(btl::Sprite, m_IsInit, 24);
+OFFSET_ASSERT(btl::Sprite, m_IsEnd, 25);
+OFFSET_ASSERT(btl::Sprite, m_IsVisible, 26);
+OFFSET_ASSERT(btl::Sprite, m_unk1b, 27);
+OFFSET_ASSERT(btl::Sprite, m_State, 28);
 
-namespace btl { 
-struct Sprite_vtbl
+/// Size 0x1B.
+typedef struct btlGuiSpriteState_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*SetFlag)(char);
-    s64(*Render)(u32);
-    s64(*Update)(void);
-    s64(*Initialize)(void);
-};
-}
-SIZE_ASSERT(btl_Sprite_vtbl, 48);
-OFFSET_ASSERT(btl_Sprite_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_Sprite_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_Sprite_vtbl, SetFlag, 16);
-OFFSET_ASSERT(btl_Sprite_vtbl, Render, 24);
-OFFSET_ASSERT(btl_Sprite_vtbl, Update, 32);
-OFFSET_ASSERT(btl_Sprite_vtbl, Initialize, 40);
-
-struct btlGuiSpriteState_tag
-{
-    u8 unk0[26];
-    u8 state;
-};
-SIZE_ASSERT(btlGuiSpriteState_tag, 27);
-OFFSET_ASSERT(btlGuiSpriteState_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiSpriteState_tag, state, 26);
+    u8 unk0[26]; ///< 0x0
+    u8 state; ///< 0x1A
+} btlGuiSpriteState;
+SIZE_ASSERT(btlGuiSpriteState, 27);
+OFFSET_ASSERT(btlGuiSpriteState, unk0, 0);
+OFFSET_ASSERT(btlGuiSpriteState, state, 26);
 
 extern "C" {
-s64 btlGuiSpriteGetField1A(btlGuiSpriteState_tag *a0);
+s64 btlGuiSpriteGetField1A(btlGuiSpriteState *a0);
 }

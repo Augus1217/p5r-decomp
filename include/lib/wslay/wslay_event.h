@@ -3,30 +3,31 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x1E0.
 struct wslay_event_context
 {
-    u8 m_unk0[1];
-    u8 m_unk1;
-    u8 m_unk2[6];
-    s64 m_unk8;
-    s64 m_unk10;
-    u8 m_unk18[408];
-    s64 m_unk1b0;
-    s64 m_unk1b8;
-    u8 m_unk1c0[24];
-    s64 m_unk1d8;
+    s8 write_enabled; ///< 0x0
+    u8 read_enabled; ///< 0x1
+    u8 m_unk2[6]; ///< 0x2
+    s64 buf; ///< 0x8
+    s64 m_flags; ///< 0x10
+    u8 m_unk18[408]; ///< 0x18
+    s64 queue_begin; ///< 0x1B0
+    s64 queue_end; ///< 0x1B8
+    u8 m_unk1c0[24]; ///< 0x1C0
+    s64 mutex; ///< 0x1D8
 };
 SIZE_ASSERT(wslay_event_context, 480);
-OFFSET_ASSERT(wslay_event_context, m_unk0, 0);
-OFFSET_ASSERT(wslay_event_context, m_unk1, 1);
+OFFSET_ASSERT(wslay_event_context, write_enabled, 0);
+OFFSET_ASSERT(wslay_event_context, read_enabled, 1);
 OFFSET_ASSERT(wslay_event_context, m_unk2, 2);
-OFFSET_ASSERT(wslay_event_context, m_unk8, 8);
-OFFSET_ASSERT(wslay_event_context, m_unk10, 16);
+OFFSET_ASSERT(wslay_event_context, buf, 8);
+OFFSET_ASSERT(wslay_event_context, m_flags, 16);
 OFFSET_ASSERT(wslay_event_context, m_unk18, 24);
-OFFSET_ASSERT(wslay_event_context, m_unk1b0, 432);
-OFFSET_ASSERT(wslay_event_context, m_unk1b8, 440);
+OFFSET_ASSERT(wslay_event_context, queue_begin, 432);
+OFFSET_ASSERT(wslay_event_context, queue_end, 440);
 OFFSET_ASSERT(wslay_event_context, m_unk1c0, 448);
-OFFSET_ASSERT(wslay_event_context, m_unk1d8, 472);
+OFFSET_ASSERT(wslay_event_context, mutex, 472);
 
 #ifdef __cplusplus
 extern "C" {

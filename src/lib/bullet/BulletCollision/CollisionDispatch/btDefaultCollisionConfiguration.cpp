@@ -1,11 +1,11 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/CollisionDispatch/btDefaultCollisionConfiguration.h"
 
-INCLUDE_ASM(_ZN31btDefaultCollisionConfigurationC1ERK34btDefaultCollisionConstructionInfo); // __int64 btDefaultCollisionConfiguration::btDefaultCollisionConfiguration(bltDefaultCollisionConfigState_tag *, bltDefaultCollisionConstructionInfo_tag *)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfigurationD1Ev); // __int64 btDefaultCollisionConfiguration::~btDefaultCollisionConfiguration(bltDefaultCollisionConfigState_tag *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfigurationC1ERK34btDefaultCollisionConstructionInfo); // __int64 btDefaultCollisionConfiguration::btDefaultCollisionConfiguration(bltDefaultCollisionConfigState *, bltDefaultCollisionConstructionInfo *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfigurationD1Ev); // __int64 btDefaultCollisionConfiguration::~btDefaultCollisionConfiguration(bltDefaultCollisionConfigState *)
 INCLUDE_ASM(_ZN24btCollisionConfigurationD1Ev); // void btCollisionConfiguration::~btCollisionConfiguration(btCollisionConfiguration *)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration31getCollisionAlgorithmCreateFuncEii); // __int64 btDefaultCollisionConfiguration::getCollisionAlgorithmCreateFunc(bltCollisionCreateFuncs_tag *, int, int)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration25getPersistentManifoldPoolEv); // __int64 btDefaultCollisionConfiguration::getPersistentManifoldPool(bltManifoldPoolHolder_tag *)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration25getCollisionAlgorithmPoolEv); // __int64 btDefaultCollisionConfiguration::getCollisionAlgorithmPool(bltAlgorithmPoolHolder_tag *)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration17getStackAllocatorEv); // __int64 btDefaultCollisionConfiguration::getStackAllocator(bltStackAllocHolder_tag *)
-INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration16getSimplexSolverEv); // __int64 btDefaultCollisionConfiguration::getSimplexSolver(bltDefaultCollisionConfigSimplex_tag *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration31getCollisionAlgorithmCreateFuncEii); // __int64 btDefaultCollisionConfiguration::getCollisionAlgorithmCreateFunc(bltCollisionCreateFuncs *, int, int)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration25getPersistentManifoldPoolEv); // __int64 btDefaultCollisionConfiguration::getPersistentManifoldPool(bltManifoldPoolHolder *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration25getCollisionAlgorithmPoolEv); // __int64 btDefaultCollisionConfiguration::getCollisionAlgorithmPool(bltAlgorithmPoolHolder *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration17getStackAllocatorEv); // __int64 btDefaultCollisionConfiguration::getStackAllocator(bltStackAllocHolder *)
+INCLUDE_ASM(_ZN31btDefaultCollisionConfiguration16getSimplexSolverEv); // __int64 btDefaultCollisionConfiguration::getSimplexSolver(bltDefaultCollisionConfigSimplex *)

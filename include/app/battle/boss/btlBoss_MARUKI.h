@@ -5,1056 +5,1115 @@
 #include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace boss { 
-struct MARUKI_fields
+/// Size 0x418.
+class MARUKI
 {
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    u8 m_unk28[16];
-    s64 m_spLink;
-    s64 m_pSmartNode;
-    btlBossFirstLink_tag *m_pFirstLink;
-    s64 m_pCamera;
-    s32 m_CommandPanelLayer;
-    s32 m_Mode;
-    s64 m_pLinkNode;
-    s64 m_unk68;
-    btlBossEffectSlotLink_tag *m_pSlotLink;
-    btlMarukiStatusParam_tag *m_pStatusEffect;
-    s64 m_pEffectLink;
-    s64 m_unk88;
-    btlBossEffectSlotNext_tag *m_pSlotNext;
-    btlMarukiGuardParam_tag *m_pGuardEffect;
-    s64 m_pEffectLinkB;
-    s64 m_unka8;
-    btlMarukiDestroyFlag_tag *m_pDestroyFlag;
-    btlMarukiChargeParam_tag *m_pChargeEffect;
-    u8 m_unkb8[4];
-    s32 m_State;
-    s64 m_pSmoke;
-    btlMarukiDestroyLink_tag *m_pDestroyLink;
-    btlMarukiDestroyCount_tag *m_pDestroyCount;
-    s64 m_pActor;
-    u8 m_IsActive;
-    u8 m_unke9[27];
-    s32 m_Scale;
-    u8 m_unk108[8];
-    s64 m_pListLink;
-    btlBossEffectListHead_tag *m_pListHead;
-    btlBossEffectListTail_tag *m_pListTail;
-    btlMarukiSkillParam_tag *m_pSkillEffect;
-    s64 m_pSkillLink;
-    btlBossLightListHead_tag *m_pLightHead;
-    btlBossLightListTail_tag *m_pLightTail;
-    btlMarukiSkillSubParam_tag *m_pSkillSubEffect;
-    u8 m_unk148[4];
-    s32 m_Phase;
-    u8 m_unk158[4];
-    s32 m_SlotValue;
-    u8 m_unk160[24];
-    s64 m_unk178;
-    btlBossActorListHead_tag *m_unk180;
-    btlBossActorListTail_tag *m_unk188;
-    s64 m_pActorFirst;
-    s64 m_unk198;
-    btlMarukiDestroyEffect_tag *m_unk1a0;
-    btlMarukiDestroyMotion_tag *m_unk1a8;
-    s64 m_pActorSecond;
-    s16 m_Flags;
-    u8 m_unk1ba[30];
-    s64 m_pActorThird;
-    u8 m_unk1e0[24];
-    s64 m_pActorFourth;
-    u8 m_unk200[24];
-    s64 m_pActorFifth;
-    u8 m_unk220[24];
-    s64 m_pActorSixth;
-    u8 m_unk240[24];
-    s64 m_pActorSeventh;
-    u8 m_unk260[24];
-    s64 m_pActorEighth;
-    u8 m_unk280[24];
-    s64 m_pActorNinth;
-    u8 m_unk2a0[24];
-    s64 m_pActorTenth;
-    u8 m_unk2c0[24];
-    s64 m_pActorEleventh;
-    u8 m_unk2e0[24];
-    s64 m_pActorTwelfth;
-    u8 m_unk300[24];
-    s64 m_pActorThirteenth;
-    u8 m_unk320[24];
-    s64 m_pActorFourteenth;
-    u8 m_unk340[24];
-    s64 m_pActorFifteenth;
-    u8 m_unk360[24];
-    s64 m_pActorSixteenth;
-    u8 m_unk380[76];
-    f32 m_AnimSpeed;
-    s64 m_pCameraLink;
-    btlMarukiDestroyCamera_tag *m_pDestroyCamera;
-    btlMarukiDestroySound_tag *m_pDestroySound;
-    s64 m_pEffectSub;
-    s64 m_pTimerLink;
-    btlMarukiDestroyTimer_tag *m_pDestroyTimer;
-    btlBossFlagListTail_tag *m_pFlagTail;
-    s64 m_pEffectLast;
-    u8 m_IsDone;
-    u8 m_unk411[7];
-};
-} }
-SIZE_ASSERT(btl_boss_MARUKI_fields, 1040);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk10, 8);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk18, 16);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk20, 24);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk28, 32);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_spLink, 48);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSmartNode, 56);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pFirstLink, 64);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pCamera, 72);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_CommandPanelLayer, 80);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_Mode, 84);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pLinkNode, 88);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk68, 96);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSlotLink, 104);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pStatusEffect, 112);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pEffectLink, 120);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk88, 128);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSlotNext, 136);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pGuardEffect, 144);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pEffectLinkB, 152);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unka8, 160);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroyFlag, 168);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pChargeEffect, 176);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unkb8, 184);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_State, 188);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSmoke, 192);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroyLink, 200);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroyCount, 208);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActor, 216);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_IsActive, 224);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unke9, 225);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_Scale, 252);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk108, 256);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pListLink, 264);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pListHead, 272);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pListTail, 280);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSkillEffect, 288);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSkillLink, 296);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pLightHead, 304);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pLightTail, 312);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pSkillSubEffect, 320);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk148, 328);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_Phase, 332);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk158, 336);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_SlotValue, 340);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk160, 344);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk178, 368);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk180, 376);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk188, 384);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorFirst, 392);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk198, 400);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk1a0, 408);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk1a8, 416);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorSecond, 424);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_Flags, 432);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk1ba, 434);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorThird, 464);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk1e0, 472);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorFourth, 496);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk200, 504);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorFifth, 528);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk220, 536);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorSixth, 560);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk240, 568);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorSeventh, 592);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk260, 600);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorEighth, 624);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk280, 632);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorNinth, 656);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk2a0, 664);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorTenth, 688);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk2c0, 696);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorEleventh, 720);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk2e0, 728);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorTwelfth, 752);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk300, 760);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorThirteenth, 784);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk320, 792);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorFourteenth, 816);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk340, 824);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorFifteenth, 848);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk360, 856);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pActorSixteenth, 880);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk380, 888);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_AnimSpeed, 964);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pCameraLink, 968);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroyCamera, 976);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroySound, 984);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pEffectSub, 992);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pTimerLink, 1000);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pDestroyTimer, 1008);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pFlagTail, 1016);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_pEffectLast, 1024);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_IsDone, 1032);
-OFFSET_ASSERT(btl_boss_MARUKI_fields, m_unk411, 1033);
+public:
+    s64 m_unk8; ///< 0x8
+    s64 m_unk10; ///< 0x10
+    s64 m_unk18; ///< 0x18
+    s64 m_unk20; ///< 0x20
+    u8 m_unk28[16]; ///< 0x28
+    s64 m_spLink; ///< 0x38
+    s64 m_pSmartNode; ///< 0x40
+    btlBossFirstLink *m_pFirstLink; ///< 0x48
+    s64 m_pCamera; ///< 0x50
+    s32 m_CommandPanelLayer; ///< 0x58
+    s32 m_Mode; ///< 0x5C
+    s64 m_pLinkNode; ///< 0x60
+    s64 m_unk68; ///< 0x68
+    btlBossEffectSlotLink *m_pSlotLink; ///< 0x70
+    btlMarukiStatusParam *m_pStatusEffect; ///< 0x78
+    s64 m_pEffectLink; ///< 0x80
+    s64 m_unk88; ///< 0x88
+    btlBossEffectSlotNext *m_pSlotNext; ///< 0x90
+    btlMarukiGuardParam *m_pGuardEffect; ///< 0x98
+    s64 m_pEffectLinkB; ///< 0xA0
+    s64 m_unka8; ///< 0xA8
+    btlMarukiDestroyFlag *m_pDestroyFlag; ///< 0xB0
+    btlMarukiChargeParam *m_pChargeEffect; ///< 0xB8
+    s8 m_IsStarted; ///< 0xC0
+    s8 m_IsFlagged; ///< 0xC1
+    u8 m_unkc2[2]; ///< 0xC2
+    s32 m_State; ///< 0xC4
+    s64 m_pSmoke; ///< 0xC8
+    btlMarukiDestroyLink *m_pDestroyLink; ///< 0xD0
+    btlMarukiDestroyCount *m_pDestroyCount; ///< 0xD8
+    s64 m_pActor; ///< 0xE0
+    u8 m_IsActive; ///< 0xE8
+    u8 m_unke9[3]; ///< 0xE9
+    s32 m_SubState; ///< 0xEC
+    s32 m_Counter; ///< 0xF0
+    u8 m_unkf4[2]; ///< 0xF4
+    s8 m_IsLocked; ///< 0xF6
+    u8 m_unkf7[1]; ///< 0xF7
+    f32 m_PosX; ///< 0xF8
+    f32 m_Timer; ///< 0xFC
+    f32 m_PosY; ///< 0x100
+    s32 m_Scale; ///< 0x104
+    u8 m_unk108[4]; ///< 0x108
+    s32 m_Count; ///< 0x10C
+    s64 m_pListLink; ///< 0x110
+    btlBossEffectListHead *m_pListHead; ///< 0x118
+    btlBossEffectListTail *m_pListTail; ///< 0x120
+    btlMarukiSkillParam *m_pSkillEffect; ///< 0x128
+    s64 m_pSkillLink; ///< 0x130
+    btlBossLightListHead *m_pLightHead; ///< 0x138
+    btlBossLightListTail *m_pLightTail; ///< 0x140
+    btlMarukiSkillSubParam *m_pSkillSubEffect; ///< 0x148
+    s8 m_IsShown; ///< 0x150
+    u8 m_unk151[3]; ///< 0x151
+    s32 m_Phase; ///< 0x154
+    s8 m_IsHidden; ///< 0x158
+    u8 m_unk159[3]; ///< 0x159
+    s32 m_SlotValue; ///< 0x15C
+    u8 m_unk160[24]; ///< 0x160
+    s64 m_unk178; ///< 0x178
+    btlBossActorListHead *m_unk180; ///< 0x180
+    btlBossActorListTail *m_unk188; ///< 0x188
+    s64 m_pActorFirst; ///< 0x190
+    s64 m_unk198; ///< 0x198
+    btlMarukiDestroyEffect *m_unk1a0; ///< 0x1A0
+    btlMarukiDestroyMotion *m_unk1a8; ///< 0x1A8
+    s64 m_pActorSecond; ///< 0x1B0
+    s16 m_Flags; ///< 0x1B8
+    u8 m_unk1ba[30]; ///< 0x1BA
+    s64 m_pActorThird; ///< 0x1D8
+    u8 m_unk1e0[24]; ///< 0x1E0
+    s64 m_pActorFourth; ///< 0x1F8
+    u8 m_unk200[24]; ///< 0x200
+    s64 m_pActorFifth; ///< 0x218
+    u8 m_unk220[24]; ///< 0x220
+    s64 m_pActorSixth; ///< 0x238
+    u8 m_unk240[24]; ///< 0x240
+    s64 m_pActorSeventh; ///< 0x258
+    u8 m_unk260[24]; ///< 0x260
+    s64 m_pActorEighth; ///< 0x278
+    u8 m_unk280[24]; ///< 0x280
+    s64 m_pActorNinth; ///< 0x298
+    u8 m_unk2a0[24]; ///< 0x2A0
+    s64 m_pActorTenth; ///< 0x2B8
+    u8 m_unk2c0[24]; ///< 0x2C0
+    s64 m_pActorEleventh; ///< 0x2D8
+    u8 m_unk2e0[24]; ///< 0x2E0
+    s64 m_pActorTwelfth; ///< 0x2F8
+    u8 m_unk300[24]; ///< 0x300
+    s64 m_pActorThirteenth; ///< 0x318
+    u8 m_unk320[24]; ///< 0x320
+    s64 m_pActorFourteenth; ///< 0x338
+    u8 m_unk340[24]; ///< 0x340
+    s64 m_pActorFifteenth; ///< 0x358
+    u8 m_unk360[24]; ///< 0x360
+    s64 m_pActorSixteenth; ///< 0x378
+    u8 m_unk380[16]; ///< 0x380
+    f32 m_RandX; ///< 0x390
+    f32 m_RandY; ///< 0x394
+    f32 m_RandZ; ///< 0x398
+    f32 m_RandRotX; ///< 0x39C
+    f32 m_RandRotY; ///< 0x3A0
+    f32 m_RandRotZ; ///< 0x3A4
+    f32 m_RandScaleX; ///< 0x3A8
+    f32 m_RandScaleY; ///< 0x3AC
+    f32 m_RandScaleZ; ///< 0x3B0
+    f32 m_RandAlpha; ///< 0x3B4
+    f32 m_RandTime; ///< 0x3B8
+    f32 m_RandDelay; ///< 0x3BC
+    f32 m_RandPhase; ///< 0x3C0
+    f32 m_RandAmp; ///< 0x3C4
+    s8 m_IsRandPending; ///< 0x3C8
+    s8 m_IsRandDone; ///< 0x3C9
+    u8 m_unk3ca[2]; ///< 0x3CA
+    f32 m_AnimSpeed; ///< 0x3CC
+    s64 m_pCameraLink; ///< 0x3D0
+    btlMarukiDestroyCamera *m_pDestroyCamera; ///< 0x3D8
+    btlMarukiDestroySound *m_pDestroySound; ///< 0x3E0
+    s64 m_pEffectSub; ///< 0x3E8
+    s64 m_pTimerLink; ///< 0x3F0
+    btlMarukiDestroyTimer *m_pDestroyTimer; ///< 0x3F8
+    btlBossFlagListTail *m_pFlagTail; ///< 0x400
+    s64 m_pEffectLast; ///< 0x408
+    u8 m_IsDone; ///< 0x410
+    u8 m_unk411[7]; ///< 0x411
 
-namespace btl { namespace boss { 
-struct MARUKI
-{
-    btl_boss_MARUKI_fields fields;
     virtual ~MARUKI();
+    virtual void Load();
     virtual bool IsReady();
-    virtual void Initialize(btl_Package*package);
-    virtual s64 SortOrder(long a0, btlBossUnitList_tag*a1);
-    virtual void CreateFormationFilename(char*pBFLFname, btl_Package*package);
-    virtual void PhaseBeginning(btlBossPhaseBeginningPackage_tag*a0);
-    virtual void ShowEffects(btlBossShowEffectPackage_tag*a0);
-    virtual void ResetActors(btlBossResetActorPackage_tag*a0);
+    virtual s64 vf4();
+    virtual void Initialize(btl::Package *package);
+    virtual s64 SortOrder(long a0, btlBossUnitList *a1);
+    virtual void StartCharacterOrder(void *a0);
+    virtual btl::CameraController *ResetCamera();
+    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *package);
+    virtual void PhaseBeginning(btlBossPhaseBeginningPackage *a0);
+    virtual void ShowEffects(btlBossShowEffectPackage *a0);
+    virtual void ResetActors(btlBossResetActorPackage *a0);
+    virtual s64 vf13();
+    virtual s64 PhaseBeginning_14();
     virtual void ActionStandby();
-    virtual s64 ActionAIStart(long a0, btlBossActionData_tag*a1);
+    virtual s64 NopInit();
+    virtual s64 ActionAIStart(long a0, btlBossActionData *a1);
     virtual s64 ActionAIStartDefault();
-    virtual void Update(btlBossUpdatePackage_tag*a0, btlBossActionContext_tag*a1);
+    virtual void Update(btlBossUpdatePackage *a0, btlBossActionContext *a1);
     virtual void UpdateAction();
-    virtual void ActionEndTurn(btlBossEndTurnPackage_tag*a0, btlBossEndTurnActionRef_tag*a1);
+    virtual s64 SetSkillLastAffect();
+    virtual s64 NopResume();
+    virtual void ActionEndTurn(btlBossEndTurnPackage *a0, btlBossEndTurnActionRef *a1);
     virtual s64 ActionEndTurnIfFlagged();
-    virtual void ActionPrepare(long a0, btlBossActionData_tag*a1);
-    static s64 IsPersonaPreparationAppearance(btl_Package*a0, gfw::SmartPointer<btl_Action> a1, unsigned short a2);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlAISelectAnchor_tag*a1, unsigned int a2);
-    virtual s64 IsChangeSkillExtensionAnimation(long a0, btlBossChangeSkillAnimAction_tag*a1);
-    virtual s64 Order(btl_Package*a0);
-    void ChangeSkillExtensionAnimation(btl_Package*a0, btlSkillExtAnimAction_tag*a1, unsigned short a2);
-    long double GetSkillShotTiming(btl_Package*a0, btlShotTimingAction_tag*a1, unsigned short a2);
-    s64 CreateSkillBEDEffectAndSEFilename(char*bedName, char*seName, btl_Package*package, void*action, unsigned short skillId);
+    virtual s64 ActionDispatch();
+    virtual void ActionPrepare(long a0, btlBossActionData *a1);
+    virtual s64 Finalize();
+    virtual s64 ApplyStage();
+    virtual s64 ActionStandby_29();
+    virtual s64 vf30();
+    virtual s64 ActionAIEnd();
+    virtual s64 BossProsecutorCalcEfficacy();
+    virtual s64 SetSkillLastAffect_33();
+    virtual s64 ActionEndTurn_34();
+    virtual s64 ActionEndInterrupt();
+    virtual s64 ActionDispatch_36();
+    virtual s64 vf37();
+    virtual s64 ActionReinforcement();
+    virtual s64 IsExtensionCheckHoldUp();
+    virtual s64 IsOccurrenceHoldUp();
+    virtual s64 IsMiss();
+    virtual s64 IsRecoveryDown();
+    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, unsigned short a2);
+    virtual s64 SkillLookTarget();
+    virtual s64 SkillLookEmploy();
+    virtual s64 vf46();
+    virtual s64 IsLookingTargetOnCommandview();
+    virtual s64 vf48();
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlAISelectAnchor *a1, unsigned int a2);
+    virtual s64 IsChangeSkillExtensionAnimation(long a0, btlBossChangeSkillAnimAction *a1);
+    virtual s64 vf51();
+    virtual s64 IsShowChantEffect();
+    virtual f64 vf53();
+    virtual s64 IsLoadExtension();
+    virtual s64 HoldUpResult();
+    virtual s64 OnEnterNoop();
+    virtual s64 GetFlagOff();
+    virtual s64 EVENT_358_IsEnabled();
+    virtual s64 vf59();
+    virtual s64 GetKindNone();
+    virtual s64 GetCameraCollision();
+    virtual s64 ModifyActionFlags(s64 a0, s64 a1, s64 a2);
+    virtual s64 vf63();
+    virtual s64 vf64();
+    virtual s64 vf65();
+    virtual s64 vf66();
+    virtual s64 GetInvalidCollisionType();
+    virtual s64 vf68();
+    virtual s64 FiberEntry();
+    virtual s64 IsVisible();
+    virtual s64 IsEnabledAlways();
+    virtual s64 vf72();
+    virtual s64 Summon();
+    virtual s64 OnUpdateNoop();
+    virtual s64 GetResultNone();
+    virtual s64 NoopThis();
+    virtual s64 GetCollisionType(s64 a0, s64 a1, s64 a2);
+    virtual s64 ReturnZero();
+    virtual s64 UpdateNode();
+    virtual s64 ReturnZeroC();
+    virtual s64 IsBossUnit();
+    virtual s64 IsAttendantUnit();
+    virtual s64 ReturnZeroF();
+    virtual s64 ReturnZeroG();
+    virtual s64 ReturnZeroH();
+    virtual s64 ReturnZeroI();
+    virtual s64 NoopThisB();
+    virtual s64 ReturnOne();
+    virtual s64 ReturnZeroJ();
+    virtual s64 IsSupported();
+    virtual s64 Gimmick_IsEnabled();
+    virtual s64 ReturnZeroL();
+    virtual s64 ReturnOneC();
+    virtual bool IsUnitEnemyFlagClear(s64 a0, btlBossActionData *a1);
+    virtual s64 ReturnZeroM();
+    virtual s64 Gimmick_IsReady();
+    virtual bool IsFlagUnset();
+    virtual void EmptyStrInitA();
+    virtual void EmptyStrInitB();
+    virtual void EmptyStrInitC();
+    virtual void EmptyStrInitD();
+    virtual void EmptyStrInitE();
+    virtual void EmptyStrInitF();
+    virtual s64 BossProsecutorIsEnemyEncounter(btlBossProsecutorUpdateWork *a0);
+    virtual void CreateCutscene();
+    virtual s64 HoldUpResult_106();
+    virtual s64 Crossfade();
+    virtual s64 CalculateCamera_108();
+    virtual s64 GetCameraCollision_109();
+    virtual s64 ConvertCameraInvisibleFlags();
+    virtual s64 UpdateLocation_111();
+    virtual s64 IsAttackMovable_112();
+    virtual s64 IsFormationFree(s64 a0, s32 a1, s32 a2);
+    virtual s64 GetFormationData_114();
+    virtual s64 GetCollisionType_115();
+    virtual s64 AffectSkillEfficacy_116(s64 a0, s64 a1, s64 a2);
+    virtual f64 IsVictory();
+    virtual s64 vf118();
+    virtual s64 PlayInfoSupport_Command_119();
+    virtual s64 GetEnemyId();
+    virtual s64 StubTrueA();
+    virtual s64 StubTrueB();
+    virtual s64 Arg0SetValue(s32 a0);
+    virtual s64 Arg0GetValue();
+    virtual s64 StubFalseB();
+    virtual s64 CheckSkill();
+    virtual s64 RunEffect();
+    virtual s64 StubFalseD();
+    virtual s64 StubVoidB();
+    virtual s64 StubFalseE();
+    virtual s64 TruncToU16(s64 a0);
+    virtual s64 Summon_132();
+    virtual s64 Order(btl::Package *a0);
+    void ChangeSkillExtensionAnimation(btl::Package *a0, btlSkillExtAnimAction *a1, unsigned short a2);
+    long double GetSkillShotTiming(btl::Package *a0, btlShotTimingAction *a1, unsigned short a2);
+    s64 CreateSkillBEDEffectAndSEFilename(char *bedName, char *seName, btl::Package *package, void *action, unsigned short skillId);
     bool IsEnabled();
-    s64 CalculateCamera(btlBossCameraArg_tag*package, btlBossLast0CameraPackage_tag*camera, int state, float deltaTime);
-    s64 AddActionFlags(long a0, btlActionFlagsAction_tag*a1, unsigned int a2);
-    void UnitUpdateControl(btlPackageUnitUpdateView_tag*package, btlBossLast1DeadAction_tag*unit);
-    void UpdateLocation(long a0, long a1, long a2, btlBossPyramidVf80Args_tag*a3);
-    s64 GetFormationData(btlBossLast1FormationData_tag*formation, long package, short a4, unsigned short a5);
+    s64 CalculateCamera(btlBossCameraArg *package, btlBossLast0CameraPackage *camera, int state, float deltaTime);
+    s64 AddActionFlags(long a0, btlActionFlagsAction *a1, unsigned int a2);
+    void UnitUpdateControl(btlPackageUnitUpdateView *package, btlBossLast1DeadAction *unit);
+    void UpdateLocation(long a0, long a1, long a2, btlBossPyramidVf80Args *a3);
+    s64 GetFormationData(btlBossLast1FormationData *formation, long package, short a4, unsigned short a5);
     s64 GetBgmId();
-    s64 UpdateEnemyCylinder(btlEnemyCylinderUnit_tag*a0);
-    s64 GetEnemyScale(float*scale, btlBossLast0TargetQuery_tag*unit);
-    s64 AffectSkillEfficacy(long a0, btlSkillEfficacyAction_tag*a1, btlSkillEfficacyTarget_tag*a2);
-    s64 PlayInfoSupport_Command(btl_Package*package, void*action);
+    s64 UpdateEnemyCylinder(btlEnemyCylinderUnit *a0);
+    s64 GetEnemyScale(float *scale, btlBossLast0TargetQuery *unit);
+    s64 AffectSkillEfficacy(long a0, btlSkillEfficacyAction *a1, btlSkillEfficacyTarget *a2);
+    s64 PlayInfoSupport_Command(btl::Package *package, void *action);
     bool GetFlag();
-    s64 IsResult(float*a0, btlBossPackageResult_tag*a1, btlResultAction_tag*a2, void*a3);
-    bool IsAttackMovable(btlBossPackageMovable_tag*a0);
+    s64 IsResult(float *a0, btlBossPackageResult *a1, btlResultAction *a2, void *a3);
+    bool IsAttackMovable(btlBossPackageMovable *a0);
 };
 } }
-SIZE_ASSERT(btl_boss_MARUKI, 1048);
-OFFSET_ASSERT(btl_boss_MARUKI, fields, 8);
+SIZE_ASSERT(btl::boss::MARUKI, 1048);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk8, 8);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk10, 16);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk18, 24);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk20, 32);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::MARUKI, m_spLink, 56);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSmartNode, 64);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pFirstLink, 72);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pCamera, 80);
+OFFSET_ASSERT(btl::boss::MARUKI, m_CommandPanelLayer, 88);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Mode, 92);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pLinkNode, 96);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk68, 104);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSlotLink, 112);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pStatusEffect, 120);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pEffectLink, 128);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk88, 136);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSlotNext, 144);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pGuardEffect, 152);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pEffectLinkB, 160);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unka8, 168);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroyFlag, 176);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pChargeEffect, 184);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsStarted, 192);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsFlagged, 193);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unkc2, 194);
+OFFSET_ASSERT(btl::boss::MARUKI, m_State, 196);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSmoke, 200);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroyLink, 208);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroyCount, 216);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActor, 224);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsActive, 232);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unke9, 233);
+OFFSET_ASSERT(btl::boss::MARUKI, m_SubState, 236);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Counter, 240);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unkf4, 244);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsLocked, 246);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unkf7, 247);
+OFFSET_ASSERT(btl::boss::MARUKI, m_PosX, 248);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Timer, 252);
+OFFSET_ASSERT(btl::boss::MARUKI, m_PosY, 256);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Scale, 260);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk108, 264);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Count, 268);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pListLink, 272);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pListHead, 280);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pListTail, 288);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSkillEffect, 296);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSkillLink, 304);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pLightHead, 312);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pLightTail, 320);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pSkillSubEffect, 328);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsShown, 336);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk151, 337);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Phase, 340);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsHidden, 344);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk159, 345);
+OFFSET_ASSERT(btl::boss::MARUKI, m_SlotValue, 348);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk160, 352);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk178, 376);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk180, 384);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk188, 392);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorFirst, 400);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk198, 408);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk1a0, 416);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk1a8, 424);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorSecond, 432);
+OFFSET_ASSERT(btl::boss::MARUKI, m_Flags, 440);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk1ba, 442);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorThird, 472);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk1e0, 480);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorFourth, 504);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk200, 512);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorFifth, 536);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk220, 544);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorSixth, 568);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk240, 576);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorSeventh, 600);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk260, 608);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorEighth, 632);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk280, 640);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorNinth, 664);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk2a0, 672);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorTenth, 696);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk2c0, 704);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorEleventh, 728);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk2e0, 736);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorTwelfth, 760);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk300, 768);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorThirteenth, 792);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk320, 800);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorFourteenth, 824);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk340, 832);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorFifteenth, 856);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk360, 864);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pActorSixteenth, 888);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk380, 896);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandX, 912);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandY, 916);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandZ, 920);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandRotX, 924);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandRotY, 928);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandRotZ, 932);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandScaleX, 936);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandScaleY, 940);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandScaleZ, 944);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandAlpha, 948);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandTime, 952);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandDelay, 956);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandPhase, 960);
+OFFSET_ASSERT(btl::boss::MARUKI, m_RandAmp, 964);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsRandPending, 968);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsRandDone, 969);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk3ca, 970);
+OFFSET_ASSERT(btl::boss::MARUKI, m_AnimSpeed, 972);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pCameraLink, 976);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroyCamera, 984);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroySound, 992);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pEffectSub, 1000);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pTimerLink, 1008);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pDestroyTimer, 1016);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pFlagTail, 1024);
+OFFSET_ASSERT(btl::boss::MARUKI, m_pEffectLast, 1032);
+OFFSET_ASSERT(btl::boss::MARUKI, m_IsDone, 1040);
+OFFSET_ASSERT(btl::boss::MARUKI, m_unk411, 1041);
 
-namespace btl { namespace boss { 
-struct MARUKI_vtbl
+/// Size 0x18.
+typedef struct btlBossActorListHead_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Load)(btlResidentDataBossParam_tag *);
-    s64(*IsReady)(void);
-    s64(*Update)(void);
-    void(*Initialize)(void);
-    s64(*SortOrder)(s64, s64);
-    void(*StartCharacterOrder)(btl_Package *, void *);
-    btl_CameraController *(*ResetCamera)(btl_Package *);
-    void(*CreateFormationFilename)(char *, btl_Package *);
-    s64(*PhaseBeginning)(void);
-    s64(*ShowEffects)(void);
-    s64(*ResetActors)(void);
-    s64(*btlIsEnabled)(void);
-    s64(*PhaseBeginning_14)(void);
-    s64(*ActionStandby)(void);
-    s64(*NopInit)(void);
-    s64(*Load_17)(void);
-    s64(*IsReady_18)(btlBossReadyState_tag *);
-    s64(*Update_19)(void);
-    s64(*UpdateAction)(void);
-    s64(*SetSkillLastAffect)(void);
-    s64(*NopResume)(void);
-    s64(*ActionEndTurn)(void);
-    s64(*ActionEndTurnIfFlagged)(btlActorFlags_tag *);
-    s64(*ActionDispatch)(void);
-    s64(*PhaseBeginning_26)(void);
-    s64(*Finalize)(void);
-    s64(*ApplyStage)(void);
-    s64(*ActionStandby_29)(void);
-    s64(*ActionAIStart)(void);
-    s64(*ActionAIEnd)(void);
-    s64(*BossProsecutorCalcEfficacy)(void);
-    s64(*SetSkillLastAffect_33)(void);
-    s64(*ActionEndTurn_34)(void);
-    s64(*ActionEndInterrupt)(void);
-    s64(*ActionDispatch_36)(void);
-    s64(*ActionPrepare)(void);
-    s64(*ActionReinforcement)(void);
-    s64(*IsExtensionCheckHoldUp)(void);
-    s64(*IsOccurrenceHoldUp)(void);
-    s64(*IsMiss)(void);
-    s64(*IsRecoveryDown)(void);
-    s64(*IsPersonaPreparationAppearance)(void);
-    s64(*SkillLookTarget)(void);
-    s64(*SkillLookEmploy)(void);
-    s64(*CreateSkillBEDEffectAndSEFilename)(void);
-    s64(*IsLookingTargetOnCommandview)(void);
-    s64(*UnitUpdateControl)(void);
-    s64(*IsSwitchToChantSkillExtensionAnimation)(void);
-    s64(*IsChangeSkillExtensionAnimation)(void);
-    s64(*ChangeSkillExtensionAnimation)(void);
-    s64(*IsShowChantEffect)(void);
-    f64(*GetSkillShotTiming)(void);
-    s64(*IsLoadExtension)(void);
-    s64(*HoldUpResult)(void);
-    s64(*OnEnterNoop)(void);
-    s64(*GetFlagOff)(void);
-    s64(*EVENT_358_IsEnabled)(void);
-    s64(*CalculateCamera)(void);
-    s64(*GetKindNone)(void);
-    s64(*GetCameraCollision)(void);
-    s64(*ModifyActionFlags)(s64, s64, s64);
-    s64(*UpdateLocation)(void);
-    s64(*IsAttackMovable)(void);
-    s64(*GetBgmId)(void);
-    s64(*GetFormationData)(void);
-    s64(*GetInvalidCollisionType)(void);
-    s64(*AffectSkillEfficacy)(void);
-    s64(*FiberEntry)(void);
-    s64(*IsVisible)(void);
-    s64(*IsEnabledAlways)(void);
-    s64(*PlayInfoSupport_Command)(void);
-    s64(*Summon)(void);
-    s64(*OnUpdateNoop)(void);
-    s64(*GetResultNone)(void);
-    s64(*NoopThis)(void);
-    s64(*GetCollisionType)(s64, s64, s64);
-    s64(*ReturnZero)(void);
-    s64(*UpdateNode)(void);
-    s64(*ReturnZeroC)(void);
-    s64(*IsBossUnit)(void);
-    s64(*IsAttendantUnit)(void);
-    s64(*ReturnZeroF)(void);
-    s64(*ReturnZeroG)(void);
-    s64(*ReturnZeroH)(void);
-    s64(*ReturnZeroI)(void);
-    s64(*NoopThisB)(void);
-    s64(*ReturnOne)(void);
-    s64(*ReturnZeroJ)(void);
-    s64(*IsSupported)(void);
-    s64(*Gimmick_IsEnabled)(void);
-    s64(*ReturnZeroL)(void);
-    s64(*ReturnOneC)(void);
-    bool(*IsUnitEnemyFlagClear)(s64, btlBossActionData_tag *);
-    s64(*ReturnZeroM)(void);
-    s64(*Gimmick_IsReady)(void);
-    bool(*IsFlagUnset)(btlActor_tag *);
-    void *EmptyStrInitA;
-    void *EmptyStrInitB;
-    void *EmptyStrInitC;
-    void *EmptyStrInitD;
-    void *EmptyStrInitE;
-    void *EmptyStrInitF;
-    s64(*BossProsecutorIsEnemyEncounter)(btlBossProsecutorEncountTable_tag *, btlBossProsecutorUpdateWork_tag *);
-    void(*CreateCutscene)(btlBossProsecutorCutsceneSource_tag *);
-    s64(*HoldUpResult_106)(void);
-    s64(*Crossfade)(void);
-    s64(*CalculateCamera_108)(void);
-    s64(*GetCameraCollision_109)(void);
-    s64(*ConvertCameraInvisibleFlags)(void);
-    s64(*UpdateLocation_111)(void);
-    s64(*IsAttackMovable_112)(void);
-    s64(*IsFormationFree)(s64, s32, s32);
-    s64(*GetFormationData_114)(void);
-    s64(*GetCollisionType_115)(void);
-    s64(*AffectSkillEfficacy_116)(s64, s64, s64);
-    f64(*IsVictory)(void);
-    s64(*IsResult)(void);
-    s64(*PlayInfoSupport_Command_119)(void);
-    s64(*GetEnemyId)(void);
-    s64(*StubTrueA)(void);
-    s64(*StubTrueB)(void);
-    s64(*Arg0SetValue)(s32);
-    s64(*Arg0GetValue)(void);
-    s64(*StubFalseB)(void);
-    s64(*CheckSkill)(void);
-    s64(*RunEffect)(void);
-    s64(*StubFalseD)(void);
-    s64(*StubVoidB)(void);
-    s64(*StubFalseE)(void);
-    s64(*TruncToU16)(s64);
-    s64(*Summon_132)(void);
-    s64(*Order)(btl_Package *);
-};
-} }
-SIZE_ASSERT(btl_boss_MARUKI_vtbl, 1072);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Load, 16);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsReady, 24);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Update, 32);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Initialize, 40);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, SortOrder, 48);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StartCharacterOrder, 56);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ResetCamera, 64);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CreateFormationFilename, 72);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, PhaseBeginning, 80);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ShowEffects, 88);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ResetActors, 96);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, btlIsEnabled, 104);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, PhaseBeginning_14, 112);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionStandby, 120);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, NopInit, 128);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Load_17, 136);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsReady_18, 144);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Update_19, 152);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, UpdateAction, 160);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, SetSkillLastAffect, 168);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, NopResume, 176);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionEndTurn, 184);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionEndTurnIfFlagged, 192);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionDispatch, 200);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, PhaseBeginning_26, 208);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Finalize, 216);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ApplyStage, 224);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionStandby_29, 232);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionAIStart, 240);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionAIEnd, 248);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, BossProsecutorCalcEfficacy, 256);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, SetSkillLastAffect_33, 264);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionEndTurn_34, 272);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionEndInterrupt, 280);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionDispatch_36, 288);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionPrepare, 296);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ActionReinforcement, 304);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsExtensionCheckHoldUp, 312);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsOccurrenceHoldUp, 320);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsMiss, 328);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsRecoveryDown, 336);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsPersonaPreparationAppearance, 344);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, SkillLookTarget, 352);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, SkillLookEmploy, 360);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CreateSkillBEDEffectAndSEFilename, 368);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsLookingTargetOnCommandview, 376);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, UnitUpdateControl, 384);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsSwitchToChantSkillExtensionAnimation, 392);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsChangeSkillExtensionAnimation, 400);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ChangeSkillExtensionAnimation, 408);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsShowChantEffect, 416);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetSkillShotTiming, 424);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsLoadExtension, 432);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, HoldUpResult, 440);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, OnEnterNoop, 448);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetFlagOff, 456);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EVENT_358_IsEnabled, 464);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CalculateCamera, 472);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetKindNone, 480);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetCameraCollision, 488);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ModifyActionFlags, 496);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, UpdateLocation, 504);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsAttackMovable, 512);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetBgmId, 520);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetFormationData, 528);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetInvalidCollisionType, 536);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, AffectSkillEfficacy, 544);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, FiberEntry, 552);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsVisible, 560);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsEnabledAlways, 568);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, PlayInfoSupport_Command, 576);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Summon, 584);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, OnUpdateNoop, 592);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetResultNone, 600);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, NoopThis, 608);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetCollisionType, 616);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZero, 624);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, UpdateNode, 632);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroC, 640);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsBossUnit, 648);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsAttendantUnit, 656);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroF, 664);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroG, 672);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroH, 680);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroI, 688);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, NoopThisB, 696);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnOne, 704);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroJ, 712);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsSupported, 720);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Gimmick_IsEnabled, 728);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroL, 736);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnOneC, 744);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsUnitEnemyFlagClear, 752);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ReturnZeroM, 760);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Gimmick_IsReady, 768);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsFlagUnset, 776);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitA, 784);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitB, 792);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitC, 800);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitD, 808);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitE, 816);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, EmptyStrInitF, 824);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, BossProsecutorIsEnemyEncounter, 832);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CreateCutscene, 840);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, HoldUpResult_106, 848);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Crossfade, 856);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CalculateCamera_108, 864);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetCameraCollision_109, 872);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, ConvertCameraInvisibleFlags, 880);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, UpdateLocation_111, 888);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsAttackMovable_112, 896);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsFormationFree, 904);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetFormationData_114, 912);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetCollisionType_115, 920);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, AffectSkillEfficacy_116, 928);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsVictory, 936);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, IsResult, 944);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, PlayInfoSupport_Command_119, 952);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, GetEnemyId, 960);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubTrueA, 968);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubTrueB, 976);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Arg0SetValue, 984);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Arg0GetValue, 992);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubFalseB, 1000);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, CheckSkill, 1008);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, RunEffect, 1016);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubFalseD, 1024);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubVoidB, 1032);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, StubFalseE, 1040);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, TruncToU16, 1048);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Summon_132, 1056);
-OFFSET_ASSERT(btl_boss_MARUKI_vtbl, Order, 1064);
+    u8 unk0[16]; ///< 0x0
+    s64 pFirst; ///< 0x10
+} btlBossActorListHead;
+SIZE_ASSERT(btlBossActorListHead, 24);
+OFFSET_ASSERT(btlBossActorListHead, unk0, 0);
+OFFSET_ASSERT(btlBossActorListHead, pFirst, 16);
 
-struct btlBossActorListHead_tag
+/// Size 0x10.
+typedef struct btlBossActorListTail_tag
 {
-    u8 unk0[16];
-    s64 pFirst;
-};
-SIZE_ASSERT(btlBossActorListHead_tag, 24);
-OFFSET_ASSERT(btlBossActorListHead_tag, unk0, 0);
-OFFSET_ASSERT(btlBossActorListHead_tag, pFirst, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pLast; ///< 0x8
+} btlBossActorListTail;
+SIZE_ASSERT(btlBossActorListTail, 16);
+OFFSET_ASSERT(btlBossActorListTail, unk0, 0);
+OFFSET_ASSERT(btlBossActorListTail, pLast, 8);
 
-struct btlBossActorListTail_tag
+/// Size 0x20.
+typedef struct btlBossChangeSkillAnimAction_tag
 {
-    u8 unk0[8];
-    s64 pLast;
-};
-SIZE_ASSERT(btlBossActorListTail_tag, 16);
-OFFSET_ASSERT(btlBossActorListTail_tag, unk0, 0);
-OFFSET_ASSERT(btlBossActorListTail_tag, pLast, 8);
+    u8 unk0[24]; ///< 0x0
+    btlBossChangeSkillAnimNode *pNode; ///< 0x18
+} btlBossChangeSkillAnimAction;
+SIZE_ASSERT(btlBossChangeSkillAnimAction, 32);
+OFFSET_ASSERT(btlBossChangeSkillAnimAction, unk0, 0);
+OFFSET_ASSERT(btlBossChangeSkillAnimAction, pNode, 24);
 
-struct btlBossChangeSkillAnimAction_tag
+/// Size 0x10.
+typedef struct btlBossChangeSkillAnimLink_tag
 {
-    u8 unk0[24];
-    btlBossChangeSkillAnimNode_tag *pNode;
-};
-SIZE_ASSERT(btlBossChangeSkillAnimAction_tag, 32);
-OFFSET_ASSERT(btlBossChangeSkillAnimAction_tag, unk0, 0);
-OFFSET_ASSERT(btlBossChangeSkillAnimAction_tag, pNode, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossChangeSkillAnimLink;
+SIZE_ASSERT(btlBossChangeSkillAnimLink, 16);
+OFFSET_ASSERT(btlBossChangeSkillAnimLink, unk0, 0);
+OFFSET_ASSERT(btlBossChangeSkillAnimLink, unk8, 8);
 
-struct btlBossChangeSkillAnimLink_tag
+/// Size 0x30.
+typedef struct btlBossChangeSkillAnimNode_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossChangeSkillAnimLink_tag, 16);
-OFFSET_ASSERT(btlBossChangeSkillAnimLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossChangeSkillAnimLink_tag, unk8, 8);
+    btlSmartPointerNode *pNode; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlBossChangeSkillAnimLink *pLink; ///< 0x28
+} btlBossChangeSkillAnimNode;
+SIZE_ASSERT(btlBossChangeSkillAnimNode, 48);
+OFFSET_ASSERT(btlBossChangeSkillAnimNode, pNode, 0);
+OFFSET_ASSERT(btlBossChangeSkillAnimNode, unk8, 8);
+OFFSET_ASSERT(btlBossChangeSkillAnimNode, pLink, 40);
 
-struct btlBossChangeSkillAnimNode_tag
+/// Size 0x418.
+typedef struct btlBossDestroyView_tag
 {
-    u8 unk0[40];
-    btlBossChangeSkillAnimLink_tag *pLink;
-};
-SIZE_ASSERT(btlBossChangeSkillAnimNode_tag, 48);
-OFFSET_ASSERT(btlBossChangeSkillAnimNode_tag, unk0, 0);
-OFFSET_ASSERT(btlBossChangeSkillAnimNode_tag, pLink, 40);
+    btlBossDestroyVtableView *pVtableView; ///< 0x0
+    s64 refBase; ///< 0x8
+    s64 prevLink; ///< 0x10
+    s64 nextLink; ///< 0x18
+    s64 spTarget; ///< 0x20
+    s64 targetId; ///< 0x28
+    s32 stepIndex; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 refHolder; ///< 0x38
+    s64 refHolderPrev; ///< 0x40
+    btlBossFirstLink *pFirstLink; ///< 0x48
+    s64 spSource; ///< 0x50
+    s32 stateMain; ///< 0x58
+    s32 stateSub; ///< 0x5C
+    s64 refEffect; ///< 0x60
+    s64 prevEffect; ///< 0x68
+    btlBossEffectSlotLink *pEffectSlot; ///< 0x70
+    s64 slotPrev; ///< 0x78
+    s64 refSlot; ///< 0x80
+    s64 slotPrevHead; ///< 0x88
+    btlBossEffectSlotNext *pEffectNext; ///< 0x90
+    s64 slotNext; ///< 0x98
+    s64 refNext; ///< 0xA0
+    s64 nextRef; ///< 0xA8
+    btlMarukiDestroyFlag *pFlag; ///< 0xB0
+    s64 flagRef; ///< 0xB8
+    s16 miscFlags; ///< 0xC0
+    u8 unkc2[2]; ///< 0xC2
+    s32 loopCount; ///< 0xC4
+    s64 refCount; ///< 0xC8
+    btlMarukiDestroyLink *pMarkLink; ///< 0xD0
+    btlMarukiDestroyCount *pCountNode; ///< 0xD8
+    s64 refFlags; ///< 0xE0
+    u8 isActive; ///< 0xE8
+    u8 unke9[15]; ///< 0xE9
+    s64 listIdx; ///< 0xF8
+    u8 unk100[4]; ///< 0x100
+    s32 unk104; ///< 0x104
+    s64 pendingRef; ///< 0x108
+    s64 refList; ///< 0x110
+    btlBossEffectListHead *pListHead; ///< 0x118
+    btlBossEffectListTail *pListTail; ///< 0x120
+    s64 refListMain; ///< 0x128
+    s64 refListTail; ///< 0x130
+    btlBossLightListHead *pLightHead; ///< 0x138
+    btlBossLightListTail *pLightTail; ///< 0x140
+    s64 refLight; ///< 0x148
+    s8 isHeld; ///< 0x150
+    u8 unk151[3]; ///< 0x151
+    s32 lightCount; ///< 0x154
+    s16 mode; ///< 0x158
+    u8 unk15a[2]; ///< 0x15A
+    s32 lightState; ///< 0x15C
+    s64 slotIdx; ///< 0x160
+    s64 keyId; ///< 0x168
+    s64 auxId; ///< 0x170
+    s64 refActor; ///< 0x178
+    btlBossActorListHead *pActorHead; ///< 0x180
+    btlBossActorListTail *pActorTail; ///< 0x188
+    s64 refActorList; ///< 0x190
+    s64 refActorTail; ///< 0x198
+    btlMarukiDestroyEffect *pEffect; ///< 0x1A0
+    btlMarukiDestroyMotion *pMotion; ///< 0x1A8
+    s64 refMotion; ///< 0x1B0
+    s16 flags; ///< 0x1B8
+    u8 unk1ba[6]; ///< 0x1BA
+    s64 pTrack; ///< 0x1C0
+    s64 trackStart; ///< 0x1C8
+    s64 trackEnd; ///< 0x1D0
+    s64 refSound; ///< 0x1D8
+    s64 pCue; ///< 0x1E0
+    s64 cueStart; ///< 0x1E8
+    s64 cueEnd; ///< 0x1F0
+    s64 refTimer; ///< 0x1F8
+    s64 pHook; ///< 0x200
+    s64 hookStart; ///< 0x208
+    s64 hookEnd; ///< 0x210
+    s64 refCamera; ///< 0x218
+    s64 pBand; ///< 0x220
+    s64 bandStart; ///< 0x228
+    s64 bandEnd; ///< 0x230
+    s64 refFx; ///< 0x238
+    s64 pLane; ///< 0x240
+    s64 laneStart; ///< 0x248
+    s64 laneEnd; ///< 0x250
+    s64 refSeq; ///< 0x258
+    s64 pPin; ///< 0x260
+    s64 pinStart; ///< 0x268
+    s64 pinEnd; ///< 0x270
+    s64 refMark; ///< 0x278
+    s64 pCell; ///< 0x280
+    s64 cellStart; ///< 0x288
+    s64 cellEnd; ///< 0x290
+    s64 refTag; ///< 0x298
+    s64 pSeat; ///< 0x2A0
+    s64 seatStart; ///< 0x2A8
+    s64 seatEnd; ///< 0x2B0
+    s64 refPool; ///< 0x2B8
+    s64 pMark; ///< 0x2C0
+    s64 markStart; ///< 0x2C8
+    s64 markEnd; ///< 0x2D0
+    s64 refHub; ///< 0x2D8
+    s64 pRoute; ///< 0x2E0
+    s64 routeStart; ///< 0x2E8
+    s64 routeEnd; ///< 0x2F0
+    s64 refCache; ///< 0x2F8
+    s64 pPlate; ///< 0x300
+    s64 plateStart; ///< 0x308
+    s64 plateEnd; ///< 0x310
+    s64 refKeep; ///< 0x318
+    s64 pFrame; ///< 0x320
+    s64 frameStart; ///< 0x328
+    s64 frameEnd; ///< 0x330
+    s64 refHeld; ///< 0x338
+    s64 pTone; ///< 0x340
+    s64 toneStart; ///< 0x348
+    s64 toneEnd; ///< 0x350
+    s64 refTail; ///< 0x358
+    s64 pSpan; ///< 0x360
+    s64 pendingHead; ///< 0x368
+    s64 pendingTail; ///< 0x370
+    s64 refEnd; ///< 0x378
+    s64 timerState; ///< 0x380
+    u8 unk388[8]; ///< 0x388
+    s64 refBind; ///< 0x390
+    s64 refBindPrev; ///< 0x398
+    s64 refAux; ///< 0x3A0
+    s64 refAuxNext; ///< 0x3A8
+    s64 refWork; ///< 0x3B0
+    s64 refWorkNext; ///< 0x3B8
+    s64 refSpare; ///< 0x3C0
+    s16 stateFlags; ///< 0x3C8
+    u8 unk3ca[2]; ///< 0x3CA
+    f32 scale; ///< 0x3CC
+    s64 refScale; ///< 0x3D0
+    btlMarukiDestroyCamera *pCamera; ///< 0x3D8
+    btlMarukiDestroySound *pSound; ///< 0x3E0
+    s64 refSoundList; ///< 0x3E8
+    s64 refSoundTail; ///< 0x3F0
+    btlMarukiDestroyTimer *pTimer; ///< 0x3F8
+    btlBossFlagListTail *pFlagTail; ///< 0x400
+    s64 refFlagList; ///< 0x408
+    u8 isDone; ///< 0x410
+    u8 unk411[7]; ///< 0x411
+} btlBossDestroyView;
+SIZE_ASSERT(btlBossDestroyView, 1048);
+OFFSET_ASSERT(btlBossDestroyView, pVtableView, 0);
+OFFSET_ASSERT(btlBossDestroyView, refBase, 8);
+OFFSET_ASSERT(btlBossDestroyView, prevLink, 16);
+OFFSET_ASSERT(btlBossDestroyView, nextLink, 24);
+OFFSET_ASSERT(btlBossDestroyView, spTarget, 32);
+OFFSET_ASSERT(btlBossDestroyView, targetId, 40);
+OFFSET_ASSERT(btlBossDestroyView, stepIndex, 48);
+OFFSET_ASSERT(btlBossDestroyView, unk34, 52);
+OFFSET_ASSERT(btlBossDestroyView, refHolder, 56);
+OFFSET_ASSERT(btlBossDestroyView, refHolderPrev, 64);
+OFFSET_ASSERT(btlBossDestroyView, pFirstLink, 72);
+OFFSET_ASSERT(btlBossDestroyView, spSource, 80);
+OFFSET_ASSERT(btlBossDestroyView, stateMain, 88);
+OFFSET_ASSERT(btlBossDestroyView, stateSub, 92);
+OFFSET_ASSERT(btlBossDestroyView, refEffect, 96);
+OFFSET_ASSERT(btlBossDestroyView, prevEffect, 104);
+OFFSET_ASSERT(btlBossDestroyView, pEffectSlot, 112);
+OFFSET_ASSERT(btlBossDestroyView, slotPrev, 120);
+OFFSET_ASSERT(btlBossDestroyView, refSlot, 128);
+OFFSET_ASSERT(btlBossDestroyView, slotPrevHead, 136);
+OFFSET_ASSERT(btlBossDestroyView, pEffectNext, 144);
+OFFSET_ASSERT(btlBossDestroyView, slotNext, 152);
+OFFSET_ASSERT(btlBossDestroyView, refNext, 160);
+OFFSET_ASSERT(btlBossDestroyView, nextRef, 168);
+OFFSET_ASSERT(btlBossDestroyView, pFlag, 176);
+OFFSET_ASSERT(btlBossDestroyView, flagRef, 184);
+OFFSET_ASSERT(btlBossDestroyView, miscFlags, 192);
+OFFSET_ASSERT(btlBossDestroyView, unkc2, 194);
+OFFSET_ASSERT(btlBossDestroyView, loopCount, 196);
+OFFSET_ASSERT(btlBossDestroyView, refCount, 200);
+OFFSET_ASSERT(btlBossDestroyView, pMarkLink, 208);
+OFFSET_ASSERT(btlBossDestroyView, pCountNode, 216);
+OFFSET_ASSERT(btlBossDestroyView, refFlags, 224);
+OFFSET_ASSERT(btlBossDestroyView, isActive, 232);
+OFFSET_ASSERT(btlBossDestroyView, unke9, 233);
+OFFSET_ASSERT(btlBossDestroyView, listIdx, 248);
+OFFSET_ASSERT(btlBossDestroyView, unk100, 256);
+OFFSET_ASSERT(btlBossDestroyView, unk104, 260);
+OFFSET_ASSERT(btlBossDestroyView, pendingRef, 264);
+OFFSET_ASSERT(btlBossDestroyView, refList, 272);
+OFFSET_ASSERT(btlBossDestroyView, pListHead, 280);
+OFFSET_ASSERT(btlBossDestroyView, pListTail, 288);
+OFFSET_ASSERT(btlBossDestroyView, refListMain, 296);
+OFFSET_ASSERT(btlBossDestroyView, refListTail, 304);
+OFFSET_ASSERT(btlBossDestroyView, pLightHead, 312);
+OFFSET_ASSERT(btlBossDestroyView, pLightTail, 320);
+OFFSET_ASSERT(btlBossDestroyView, refLight, 328);
+OFFSET_ASSERT(btlBossDestroyView, isHeld, 336);
+OFFSET_ASSERT(btlBossDestroyView, unk151, 337);
+OFFSET_ASSERT(btlBossDestroyView, lightCount, 340);
+OFFSET_ASSERT(btlBossDestroyView, mode, 344);
+OFFSET_ASSERT(btlBossDestroyView, unk15a, 346);
+OFFSET_ASSERT(btlBossDestroyView, lightState, 348);
+OFFSET_ASSERT(btlBossDestroyView, slotIdx, 352);
+OFFSET_ASSERT(btlBossDestroyView, keyId, 360);
+OFFSET_ASSERT(btlBossDestroyView, auxId, 368);
+OFFSET_ASSERT(btlBossDestroyView, refActor, 376);
+OFFSET_ASSERT(btlBossDestroyView, pActorHead, 384);
+OFFSET_ASSERT(btlBossDestroyView, pActorTail, 392);
+OFFSET_ASSERT(btlBossDestroyView, refActorList, 400);
+OFFSET_ASSERT(btlBossDestroyView, refActorTail, 408);
+OFFSET_ASSERT(btlBossDestroyView, pEffect, 416);
+OFFSET_ASSERT(btlBossDestroyView, pMotion, 424);
+OFFSET_ASSERT(btlBossDestroyView, refMotion, 432);
+OFFSET_ASSERT(btlBossDestroyView, flags, 440);
+OFFSET_ASSERT(btlBossDestroyView, unk1ba, 442);
+OFFSET_ASSERT(btlBossDestroyView, pTrack, 448);
+OFFSET_ASSERT(btlBossDestroyView, trackStart, 456);
+OFFSET_ASSERT(btlBossDestroyView, trackEnd, 464);
+OFFSET_ASSERT(btlBossDestroyView, refSound, 472);
+OFFSET_ASSERT(btlBossDestroyView, pCue, 480);
+OFFSET_ASSERT(btlBossDestroyView, cueStart, 488);
+OFFSET_ASSERT(btlBossDestroyView, cueEnd, 496);
+OFFSET_ASSERT(btlBossDestroyView, refTimer, 504);
+OFFSET_ASSERT(btlBossDestroyView, pHook, 512);
+OFFSET_ASSERT(btlBossDestroyView, hookStart, 520);
+OFFSET_ASSERT(btlBossDestroyView, hookEnd, 528);
+OFFSET_ASSERT(btlBossDestroyView, refCamera, 536);
+OFFSET_ASSERT(btlBossDestroyView, pBand, 544);
+OFFSET_ASSERT(btlBossDestroyView, bandStart, 552);
+OFFSET_ASSERT(btlBossDestroyView, bandEnd, 560);
+OFFSET_ASSERT(btlBossDestroyView, refFx, 568);
+OFFSET_ASSERT(btlBossDestroyView, pLane, 576);
+OFFSET_ASSERT(btlBossDestroyView, laneStart, 584);
+OFFSET_ASSERT(btlBossDestroyView, laneEnd, 592);
+OFFSET_ASSERT(btlBossDestroyView, refSeq, 600);
+OFFSET_ASSERT(btlBossDestroyView, pPin, 608);
+OFFSET_ASSERT(btlBossDestroyView, pinStart, 616);
+OFFSET_ASSERT(btlBossDestroyView, pinEnd, 624);
+OFFSET_ASSERT(btlBossDestroyView, refMark, 632);
+OFFSET_ASSERT(btlBossDestroyView, pCell, 640);
+OFFSET_ASSERT(btlBossDestroyView, cellStart, 648);
+OFFSET_ASSERT(btlBossDestroyView, cellEnd, 656);
+OFFSET_ASSERT(btlBossDestroyView, refTag, 664);
+OFFSET_ASSERT(btlBossDestroyView, pSeat, 672);
+OFFSET_ASSERT(btlBossDestroyView, seatStart, 680);
+OFFSET_ASSERT(btlBossDestroyView, seatEnd, 688);
+OFFSET_ASSERT(btlBossDestroyView, refPool, 696);
+OFFSET_ASSERT(btlBossDestroyView, pMark, 704);
+OFFSET_ASSERT(btlBossDestroyView, markStart, 712);
+OFFSET_ASSERT(btlBossDestroyView, markEnd, 720);
+OFFSET_ASSERT(btlBossDestroyView, refHub, 728);
+OFFSET_ASSERT(btlBossDestroyView, pRoute, 736);
+OFFSET_ASSERT(btlBossDestroyView, routeStart, 744);
+OFFSET_ASSERT(btlBossDestroyView, routeEnd, 752);
+OFFSET_ASSERT(btlBossDestroyView, refCache, 760);
+OFFSET_ASSERT(btlBossDestroyView, pPlate, 768);
+OFFSET_ASSERT(btlBossDestroyView, plateStart, 776);
+OFFSET_ASSERT(btlBossDestroyView, plateEnd, 784);
+OFFSET_ASSERT(btlBossDestroyView, refKeep, 792);
+OFFSET_ASSERT(btlBossDestroyView, pFrame, 800);
+OFFSET_ASSERT(btlBossDestroyView, frameStart, 808);
+OFFSET_ASSERT(btlBossDestroyView, frameEnd, 816);
+OFFSET_ASSERT(btlBossDestroyView, refHeld, 824);
+OFFSET_ASSERT(btlBossDestroyView, pTone, 832);
+OFFSET_ASSERT(btlBossDestroyView, toneStart, 840);
+OFFSET_ASSERT(btlBossDestroyView, toneEnd, 848);
+OFFSET_ASSERT(btlBossDestroyView, refTail, 856);
+OFFSET_ASSERT(btlBossDestroyView, pSpan, 864);
+OFFSET_ASSERT(btlBossDestroyView, pendingHead, 872);
+OFFSET_ASSERT(btlBossDestroyView, pendingTail, 880);
+OFFSET_ASSERT(btlBossDestroyView, refEnd, 888);
+OFFSET_ASSERT(btlBossDestroyView, timerState, 896);
+OFFSET_ASSERT(btlBossDestroyView, unk388, 904);
+OFFSET_ASSERT(btlBossDestroyView, refBind, 912);
+OFFSET_ASSERT(btlBossDestroyView, refBindPrev, 920);
+OFFSET_ASSERT(btlBossDestroyView, refAux, 928);
+OFFSET_ASSERT(btlBossDestroyView, refAuxNext, 936);
+OFFSET_ASSERT(btlBossDestroyView, refWork, 944);
+OFFSET_ASSERT(btlBossDestroyView, refWorkNext, 952);
+OFFSET_ASSERT(btlBossDestroyView, refSpare, 960);
+OFFSET_ASSERT(btlBossDestroyView, stateFlags, 968);
+OFFSET_ASSERT(btlBossDestroyView, unk3ca, 970);
+OFFSET_ASSERT(btlBossDestroyView, scale, 972);
+OFFSET_ASSERT(btlBossDestroyView, refScale, 976);
+OFFSET_ASSERT(btlBossDestroyView, pCamera, 984);
+OFFSET_ASSERT(btlBossDestroyView, pSound, 992);
+OFFSET_ASSERT(btlBossDestroyView, refSoundList, 1000);
+OFFSET_ASSERT(btlBossDestroyView, refSoundTail, 1008);
+OFFSET_ASSERT(btlBossDestroyView, pTimer, 1016);
+OFFSET_ASSERT(btlBossDestroyView, pFlagTail, 1024);
+OFFSET_ASSERT(btlBossDestroyView, refFlagList, 1032);
+OFFSET_ASSERT(btlBossDestroyView, isDone, 1040);
+OFFSET_ASSERT(btlBossDestroyView, unk411, 1041);
 
-struct btlBossDestroyView_tag
+/// Size 0x3E8.
+typedef struct btlBossDestroyVtableView_tag
 {
-    btlBossDestroyVtableView_tag *pVtableView;
-    s64 refBase;
-    s64 prevLink;
-    s64 nextLink;
-    s64 spTarget;
-    u8 unk28[16];
-    s64 refHolder;
-    s64 refHolderPrev;
-    btlBossFirstLink_tag *pFirstLink;
-    s64 spSource;
-    s32 stateMain;
-    s32 stateSub;
-    s64 refEffect;
-    s64 prevEffect;
-    btlBossEffectSlotLink_tag *pEffectSlot;
-    s64 slotPrev;
-    s64 refSlot;
-    s64 slotPrevHead;
-    btlBossEffectSlotNext_tag *pEffectNext;
-    s64 slotNext;
-    s64 refNext;
-    s64 nextRef;
-    btlMarukiDestroyFlag_tag *pFlag;
-    s64 flagRef;
-    u8 unkc0[4];
-    s32 loopCount;
-    s64 refCount;
-    btlMarukiDestroyLink_tag *pMarkLink;
-    btlMarukiDestroyCount_tag *pCountNode;
-    s64 refFlags;
-    u8 isActive;
-    u8 unke9[27];
-    s32 unk104;
-    u8 unk108[8];
-    s64 refList;
-    btlBossEffectListHead_tag *pListHead;
-    btlBossEffectListTail_tag *pListTail;
-    s64 refListMain;
-    s64 refListTail;
-    btlBossLightListHead_tag *pLightHead;
-    btlBossLightListTail_tag *pLightTail;
-    s64 refLight;
-    u8 unk150[4];
-    s32 lightCount;
-    u8 unk158[4];
-    s32 lightState;
-    u8 unk160[24];
-    s64 refActor;
-    btlBossActorListHead_tag *pActorHead;
-    btlBossActorListTail_tag *pActorTail;
-    s64 refActorList;
-    s64 refActorTail;
-    btlMarukiDestroyEffect_tag *pEffect;
-    btlMarukiDestroyMotion_tag *pMotion;
-    s64 refMotion;
-    s16 flags;
-    u8 unk1ba[30];
-    s64 refSound;
-    u8 unk1e0[24];
-    s64 refTimer;
-    u8 unk200[24];
-    s64 refCamera;
-    u8 unk220[24];
-    s64 refFx;
-    u8 unk240[24];
-    s64 refSeq;
-    u8 unk260[24];
-    s64 refMark;
-    u8 unk280[24];
-    s64 refTag;
-    u8 unk2a0[24];
-    s64 refPool;
-    u8 unk2c0[24];
-    s64 refHub;
-    u8 unk2e0[24];
-    s64 refCache;
-    u8 unk300[24];
-    s64 refKeep;
-    u8 unk320[24];
-    s64 refHeld;
-    u8 unk340[24];
-    s64 refTail;
-    u8 unk360[24];
-    s64 refEnd;
-    u8 unk380[76];
-    f32 scale;
-    s64 refScale;
-    btlMarukiDestroyCamera_tag *pCamera;
-    btlMarukiDestroySound_tag *pSound;
-    s64 refSoundList;
-    s64 refSoundTail;
-    btlMarukiDestroyTimer_tag *pTimer;
-    btlBossFlagListTail_tag *pFlagTail;
-    s64 refFlagList;
-    u8 isDone;
-    u8 unk411[7];
-};
-SIZE_ASSERT(btlBossDestroyView_tag, 1048);
-OFFSET_ASSERT(btlBossDestroyView_tag, pVtableView, 0);
-OFFSET_ASSERT(btlBossDestroyView_tag, refBase, 8);
-OFFSET_ASSERT(btlBossDestroyView_tag, prevLink, 16);
-OFFSET_ASSERT(btlBossDestroyView_tag, nextLink, 24);
-OFFSET_ASSERT(btlBossDestroyView_tag, spTarget, 32);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk28, 40);
-OFFSET_ASSERT(btlBossDestroyView_tag, refHolder, 56);
-OFFSET_ASSERT(btlBossDestroyView_tag, refHolderPrev, 64);
-OFFSET_ASSERT(btlBossDestroyView_tag, pFirstLink, 72);
-OFFSET_ASSERT(btlBossDestroyView_tag, spSource, 80);
-OFFSET_ASSERT(btlBossDestroyView_tag, stateMain, 88);
-OFFSET_ASSERT(btlBossDestroyView_tag, stateSub, 92);
-OFFSET_ASSERT(btlBossDestroyView_tag, refEffect, 96);
-OFFSET_ASSERT(btlBossDestroyView_tag, prevEffect, 104);
-OFFSET_ASSERT(btlBossDestroyView_tag, pEffectSlot, 112);
-OFFSET_ASSERT(btlBossDestroyView_tag, slotPrev, 120);
-OFFSET_ASSERT(btlBossDestroyView_tag, refSlot, 128);
-OFFSET_ASSERT(btlBossDestroyView_tag, slotPrevHead, 136);
-OFFSET_ASSERT(btlBossDestroyView_tag, pEffectNext, 144);
-OFFSET_ASSERT(btlBossDestroyView_tag, slotNext, 152);
-OFFSET_ASSERT(btlBossDestroyView_tag, refNext, 160);
-OFFSET_ASSERT(btlBossDestroyView_tag, nextRef, 168);
-OFFSET_ASSERT(btlBossDestroyView_tag, pFlag, 176);
-OFFSET_ASSERT(btlBossDestroyView_tag, flagRef, 184);
-OFFSET_ASSERT(btlBossDestroyView_tag, unkc0, 192);
-OFFSET_ASSERT(btlBossDestroyView_tag, loopCount, 196);
-OFFSET_ASSERT(btlBossDestroyView_tag, refCount, 200);
-OFFSET_ASSERT(btlBossDestroyView_tag, pMarkLink, 208);
-OFFSET_ASSERT(btlBossDestroyView_tag, pCountNode, 216);
-OFFSET_ASSERT(btlBossDestroyView_tag, refFlags, 224);
-OFFSET_ASSERT(btlBossDestroyView_tag, isActive, 232);
-OFFSET_ASSERT(btlBossDestroyView_tag, unke9, 233);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk104, 260);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk108, 264);
-OFFSET_ASSERT(btlBossDestroyView_tag, refList, 272);
-OFFSET_ASSERT(btlBossDestroyView_tag, pListHead, 280);
-OFFSET_ASSERT(btlBossDestroyView_tag, pListTail, 288);
-OFFSET_ASSERT(btlBossDestroyView_tag, refListMain, 296);
-OFFSET_ASSERT(btlBossDestroyView_tag, refListTail, 304);
-OFFSET_ASSERT(btlBossDestroyView_tag, pLightHead, 312);
-OFFSET_ASSERT(btlBossDestroyView_tag, pLightTail, 320);
-OFFSET_ASSERT(btlBossDestroyView_tag, refLight, 328);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk150, 336);
-OFFSET_ASSERT(btlBossDestroyView_tag, lightCount, 340);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk158, 344);
-OFFSET_ASSERT(btlBossDestroyView_tag, lightState, 348);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk160, 352);
-OFFSET_ASSERT(btlBossDestroyView_tag, refActor, 376);
-OFFSET_ASSERT(btlBossDestroyView_tag, pActorHead, 384);
-OFFSET_ASSERT(btlBossDestroyView_tag, pActorTail, 392);
-OFFSET_ASSERT(btlBossDestroyView_tag, refActorList, 400);
-OFFSET_ASSERT(btlBossDestroyView_tag, refActorTail, 408);
-OFFSET_ASSERT(btlBossDestroyView_tag, pEffect, 416);
-OFFSET_ASSERT(btlBossDestroyView_tag, pMotion, 424);
-OFFSET_ASSERT(btlBossDestroyView_tag, refMotion, 432);
-OFFSET_ASSERT(btlBossDestroyView_tag, flags, 440);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk1ba, 442);
-OFFSET_ASSERT(btlBossDestroyView_tag, refSound, 472);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk1e0, 480);
-OFFSET_ASSERT(btlBossDestroyView_tag, refTimer, 504);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk200, 512);
-OFFSET_ASSERT(btlBossDestroyView_tag, refCamera, 536);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk220, 544);
-OFFSET_ASSERT(btlBossDestroyView_tag, refFx, 568);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk240, 576);
-OFFSET_ASSERT(btlBossDestroyView_tag, refSeq, 600);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk260, 608);
-OFFSET_ASSERT(btlBossDestroyView_tag, refMark, 632);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk280, 640);
-OFFSET_ASSERT(btlBossDestroyView_tag, refTag, 664);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk2a0, 672);
-OFFSET_ASSERT(btlBossDestroyView_tag, refPool, 696);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk2c0, 704);
-OFFSET_ASSERT(btlBossDestroyView_tag, refHub, 728);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk2e0, 736);
-OFFSET_ASSERT(btlBossDestroyView_tag, refCache, 760);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk300, 768);
-OFFSET_ASSERT(btlBossDestroyView_tag, refKeep, 792);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk320, 800);
-OFFSET_ASSERT(btlBossDestroyView_tag, refHeld, 824);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk340, 832);
-OFFSET_ASSERT(btlBossDestroyView_tag, refTail, 856);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk360, 864);
-OFFSET_ASSERT(btlBossDestroyView_tag, refEnd, 888);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk380, 896);
-OFFSET_ASSERT(btlBossDestroyView_tag, scale, 972);
-OFFSET_ASSERT(btlBossDestroyView_tag, refScale, 976);
-OFFSET_ASSERT(btlBossDestroyView_tag, pCamera, 984);
-OFFSET_ASSERT(btlBossDestroyView_tag, pSound, 992);
-OFFSET_ASSERT(btlBossDestroyView_tag, refSoundList, 1000);
-OFFSET_ASSERT(btlBossDestroyView_tag, refSoundTail, 1008);
-OFFSET_ASSERT(btlBossDestroyView_tag, pTimer, 1016);
-OFFSET_ASSERT(btlBossDestroyView_tag, pFlagTail, 1024);
-OFFSET_ASSERT(btlBossDestroyView_tag, refFlagList, 1032);
-OFFSET_ASSERT(btlBossDestroyView_tag, isDone, 1040);
-OFFSET_ASSERT(btlBossDestroyView_tag, unk411, 1041);
+    u8 unk0[136]; ///< 0x0
+    s64 unk88; ///< 0x88
+    u8 unk90[40]; ///< 0x90
+    s64 unkb8; ///< 0xB8
+    u8 unkc0[208]; ///< 0xC0
+    s64 unk190; ///< 0x190
+    u8 unk198[584]; ///< 0x198
+    s64 unk3e0; ///< 0x3E0
+} btlBossDestroyVtableView;
+SIZE_ASSERT(btlBossDestroyVtableView, 1000);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk0, 0);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk88, 136);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk90, 144);
+OFFSET_ASSERT(btlBossDestroyVtableView, unkb8, 184);
+OFFSET_ASSERT(btlBossDestroyVtableView, unkc0, 192);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk190, 400);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk198, 408);
+OFFSET_ASSERT(btlBossDestroyVtableView, unk3e0, 992);
 
-struct btlBossDestroyVtableView_tag
+/// Size 0x18.
+typedef struct btlBossEffectListHead_tag
 {
-    u8 unk0[136];
-    s64 unk88;
-    u8 unk90[40];
-    s64 unkb8;
-    u8 unkc0[208];
-    s64 unk190;
-    u8 unk198[584];
-    s64 unk3e0;
-};
-SIZE_ASSERT(btlBossDestroyVtableView_tag, 1000);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk0, 0);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk88, 136);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk90, 144);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unkb8, 184);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unkc0, 192);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk190, 400);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk198, 408);
-OFFSET_ASSERT(btlBossDestroyVtableView_tag, unk3e0, 992);
+    u8 unk0[16]; ///< 0x0
+    s64 pTailLink; ///< 0x10
+} btlBossEffectListHead;
+SIZE_ASSERT(btlBossEffectListHead, 24);
+OFFSET_ASSERT(btlBossEffectListHead, unk0, 0);
+OFFSET_ASSERT(btlBossEffectListHead, pTailLink, 16);
 
-struct btlBossEffectListHead_tag
+/// Size 0x10.
+typedef struct btlBossEffectListTail_tag
 {
-    u8 unk0[16];
-    s64 pTailLink;
-};
-SIZE_ASSERT(btlBossEffectListHead_tag, 24);
-OFFSET_ASSERT(btlBossEffectListHead_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEffectListHead_tag, pTailLink, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pHeadLink; ///< 0x8
+} btlBossEffectListTail;
+SIZE_ASSERT(btlBossEffectListTail, 16);
+OFFSET_ASSERT(btlBossEffectListTail, unk0, 0);
+OFFSET_ASSERT(btlBossEffectListTail, pHeadLink, 8);
 
-struct btlBossEffectListTail_tag
+/// Size 0x10.
+typedef struct btlBossEffectSlotLink_tag
 {
-    u8 unk0[8];
-    s64 pHeadLink;
-};
-SIZE_ASSERT(btlBossEffectListTail_tag, 16);
-OFFSET_ASSERT(btlBossEffectListTail_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEffectListTail_tag, pHeadLink, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 linkNext; ///< 0x8
+} btlBossEffectSlotLink;
+SIZE_ASSERT(btlBossEffectSlotLink, 16);
+OFFSET_ASSERT(btlBossEffectSlotLink, unk0, 0);
+OFFSET_ASSERT(btlBossEffectSlotLink, linkNext, 8);
 
-struct btlBossEffectSlotLink_tag
+/// Size 0x10.
+typedef struct btlBossEffectSlotNext_tag
 {
-    u8 unk0[8];
-    s64 linkNext;
-};
-SIZE_ASSERT(btlBossEffectSlotLink_tag, 16);
-OFFSET_ASSERT(btlBossEffectSlotLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEffectSlotLink_tag, linkNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 linkPrev; ///< 0x8
+} btlBossEffectSlotNext;
+SIZE_ASSERT(btlBossEffectSlotNext, 16);
+OFFSET_ASSERT(btlBossEffectSlotNext, unk0, 0);
+OFFSET_ASSERT(btlBossEffectSlotNext, linkPrev, 8);
 
-struct btlBossEffectSlotNext_tag
+/// Size 0x138.
+typedef struct btlBossEndTurnPackage_tag
 {
-    u8 unk0[8];
-    s64 linkPrev;
-};
-SIZE_ASSERT(btlBossEffectSlotNext_tag, 16);
-OFFSET_ASSERT(btlBossEffectSlotNext_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEffectSlotNext_tag, linkPrev, 8);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[180]; ///< 0x8
+    u32 num; ///< 0xBC
+    u8 unkc0[112]; ///< 0xC0
+    s64 unk130; ///< 0x130
+} btlBossEndTurnPackage;
+SIZE_ASSERT(btlBossEndTurnPackage, 312);
+OFFSET_ASSERT(btlBossEndTurnPackage, pVtbl, 0);
+OFFSET_ASSERT(btlBossEndTurnPackage, unk8, 8);
+OFFSET_ASSERT(btlBossEndTurnPackage, num, 188);
+OFFSET_ASSERT(btlBossEndTurnPackage, unkc0, 192);
+OFFSET_ASSERT(btlBossEndTurnPackage, unk130, 304);
 
-struct btlBossEndTurnPackage_tag
+/// Size 0x10.
+typedef struct btlBossFirstLink_tag
 {
-    u8 unk0[304];
-    s64 unk130;
-};
-SIZE_ASSERT(btlBossEndTurnPackage_tag, 312);
-OFFSET_ASSERT(btlBossEndTurnPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlBossEndTurnPackage_tag, unk130, 304);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossFirstLink;
+SIZE_ASSERT(btlBossFirstLink, 16);
+OFFSET_ASSERT(btlBossFirstLink, unk0, 0);
+OFFSET_ASSERT(btlBossFirstLink, pNext, 8);
 
-struct btlBossFirstLink_tag
+/// Size 0x10.
+typedef struct btlBossFlagListTail_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlBossFirstLink_tag, 16);
-OFFSET_ASSERT(btlBossFirstLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossFirstLink_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossFlagListTail;
+SIZE_ASSERT(btlBossFlagListTail, 16);
+OFFSET_ASSERT(btlBossFlagListTail, unk0, 0);
+OFFSET_ASSERT(btlBossFlagListTail, pNext, 8);
 
-struct btlBossFlagListTail_tag
+/// Size 0x18.
+typedef struct btlBossLightListHead_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlBossFlagListTail_tag, 16);
-OFFSET_ASSERT(btlBossFlagListTail_tag, unk0, 0);
-OFFSET_ASSERT(btlBossFlagListTail_tag, pNext, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlBossLightListHead;
+SIZE_ASSERT(btlBossLightListHead, 24);
+OFFSET_ASSERT(btlBossLightListHead, unk0, 0);
+OFFSET_ASSERT(btlBossLightListHead, pNext, 16);
 
-struct btlBossLightListHead_tag
+/// Size 0x10.
+typedef struct btlBossLightListTail_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlBossLightListHead_tag, 24);
-OFFSET_ASSERT(btlBossLightListHead_tag, unk0, 0);
-OFFSET_ASSERT(btlBossLightListHead_tag, pNext, 16);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossLightListTail;
+SIZE_ASSERT(btlBossLightListTail, 16);
+OFFSET_ASSERT(btlBossLightListTail, unk0, 0);
+OFFSET_ASSERT(btlBossLightListTail, pNext, 8);
 
-struct btlBossLightListTail_tag
+/// Size 0x138.
+typedef struct btlBossPhaseBeginningPackage_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlBossLightListTail_tag, 16);
-OFFSET_ASSERT(btlBossLightListTail_tag, unk0, 0);
-OFFSET_ASSERT(btlBossLightListTail_tag, pNext, 8);
+    u8 unk0[304]; ///< 0x0
+    s64 pUnitPair; ///< 0x130
+} btlBossPhaseBeginningPackage;
+SIZE_ASSERT(btlBossPhaseBeginningPackage, 312);
+OFFSET_ASSERT(btlBossPhaseBeginningPackage, unk0, 0);
+OFFSET_ASSERT(btlBossPhaseBeginningPackage, pUnitPair, 304);
 
-struct btlBossPhaseBeginningPackage_tag
+/// Size 0x10.
+typedef struct btlBossResetActorLink_tag
 {
-    u8 unk0[304];
-    s64 pUnitPair;
-};
-SIZE_ASSERT(btlBossPhaseBeginningPackage_tag, 312);
-OFFSET_ASSERT(btlBossPhaseBeginningPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlBossPhaseBeginningPackage_tag, pUnitPair, 304);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossResetActorLink;
+SIZE_ASSERT(btlBossResetActorLink, 16);
+OFFSET_ASSERT(btlBossResetActorLink, unk0, 0);
+OFFSET_ASSERT(btlBossResetActorLink, unk8, 8);
 
-struct btlBossResetActorLink_tag
+/// Size 0x28.
+typedef struct btlBossResetActorNode_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossResetActorLink_tag, 16);
-OFFSET_ASSERT(btlBossResetActorLink_tag, unk0, 0);
-OFFSET_ASSERT(btlBossResetActorLink_tag, unk8, 8);
+    void *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlBossResetActorLink *pLink; ///< 0x20
+} btlBossResetActorNode;
+SIZE_ASSERT(btlBossResetActorNode, 40);
+OFFSET_ASSERT(btlBossResetActorNode, pNext, 0);
+OFFSET_ASSERT(btlBossResetActorNode, unk8, 8);
+OFFSET_ASSERT(btlBossResetActorNode, pLink, 32);
 
-struct btlBossResetActorNode_tag
+/// Size 0x138.
+typedef struct btlBossResetActorPackage_tag
 {
-    u8 unk0[32];
-    btlBossResetActorLink_tag *pLink;
-};
-SIZE_ASSERT(btlBossResetActorNode_tag, 40);
-OFFSET_ASSERT(btlBossResetActorNode_tag, unk0, 0);
-OFFSET_ASSERT(btlBossResetActorNode_tag, pLink, 32);
+    u8 unk0[304]; ///< 0x0
+    btlBossResetActorNode *pNode; ///< 0x130
+} btlBossResetActorPackage;
+SIZE_ASSERT(btlBossResetActorPackage, 312);
+OFFSET_ASSERT(btlBossResetActorPackage, unk0, 0);
+OFFSET_ASSERT(btlBossResetActorPackage, pNode, 304);
 
-struct btlBossResetActorPackage_tag
+/// Size 0x28.
+typedef struct btlBossShowEffectArgs_tag
 {
-    u8 unk0[304];
-    btlBossResetActorNode_tag *pNode;
-};
-SIZE_ASSERT(btlBossResetActorPackage_tag, 312);
-OFFSET_ASSERT(btlBossResetActorPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlBossResetActorPackage_tag, pNode, 304);
+    u8 unk0[32]; ///< 0x0
+    btlBossShowEffectParams *unk20; ///< 0x20
+} btlBossShowEffectArgs;
+SIZE_ASSERT(btlBossShowEffectArgs, 40);
+OFFSET_ASSERT(btlBossShowEffectArgs, unk0, 0);
+OFFSET_ASSERT(btlBossShowEffectArgs, unk20, 32);
 
-struct btlBossShowEffectArgs_tag
+/// Size 0x138.
+typedef struct btlBossShowEffectPackage_tag
 {
-    u8 unk0[32];
-    btlBossShowEffectParams_tag *unk20;
-};
-SIZE_ASSERT(btlBossShowEffectArgs_tag, 40);
-OFFSET_ASSERT(btlBossShowEffectArgs_tag, unk0, 0);
-OFFSET_ASSERT(btlBossShowEffectArgs_tag, unk20, 32);
+    u8 unk0[304]; ///< 0x0
+    btlBossShowEffectArgs *pArgs; ///< 0x130
+} btlBossShowEffectPackage;
+SIZE_ASSERT(btlBossShowEffectPackage, 312);
+OFFSET_ASSERT(btlBossShowEffectPackage, unk0, 0);
+OFFSET_ASSERT(btlBossShowEffectPackage, pArgs, 304);
 
-struct btlBossShowEffectPackage_tag
+/// Size 0x10.
+typedef struct btlBossShowEffectParams_tag
 {
-    u8 unk0[304];
-    btlBossShowEffectArgs_tag *pArgs;
-};
-SIZE_ASSERT(btlBossShowEffectPackage_tag, 312);
-OFFSET_ASSERT(btlBossShowEffectPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlBossShowEffectPackage_tag, pArgs, 304);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossShowEffectParams;
+SIZE_ASSERT(btlBossShowEffectParams, 16);
+OFFSET_ASSERT(btlBossShowEffectParams, unk0, 0);
+OFFSET_ASSERT(btlBossShowEffectParams, unk8, 8);
 
-struct btlBossShowEffectParams_tag
+/// Size 0x118.
+typedef struct btlBossUpdatePackage_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossShowEffectParams_tag, 16);
-OFFSET_ASSERT(btlBossShowEffectParams_tag, unk0, 0);
-OFFSET_ASSERT(btlBossShowEffectParams_tag, unk8, 8);
+    u8 unk0[24]; ///< 0x0
+    btlBossUpdateSlotPair *pSlot; ///< 0x18
+    u8 unk20[192]; ///< 0x20
+    btlSmartPtrLink *pSmartLink; ///< 0xE0
+    void *pStateBlock; ///< 0xE8
+    u8 unkf0[32]; ///< 0xF0
+    s64 pSlotPair; ///< 0x110
+} btlBossUpdatePackage;
+SIZE_ASSERT(btlBossUpdatePackage, 280);
+OFFSET_ASSERT(btlBossUpdatePackage, unk0, 0);
+OFFSET_ASSERT(btlBossUpdatePackage, pSlot, 24);
+OFFSET_ASSERT(btlBossUpdatePackage, unk20, 32);
+OFFSET_ASSERT(btlBossUpdatePackage, pSmartLink, 224);
+OFFSET_ASSERT(btlBossUpdatePackage, pStateBlock, 232);
+OFFSET_ASSERT(btlBossUpdatePackage, unkf0, 240);
+OFFSET_ASSERT(btlBossUpdatePackage, pSlotPair, 272);
 
-struct btlBossUpdatePackage_tag
+/// Size 0x30.
+typedef struct btlBossUpdateSlotPair_tag
 {
-    u8 unk0[272];
-    s64 pSlotPair;
-};
-SIZE_ASSERT(btlBossUpdatePackage_tag, 280);
-OFFSET_ASSERT(btlBossUpdatePackage_tag, unk0, 0);
-OFFSET_ASSERT(btlBossUpdatePackage_tag, pSlotPair, 272);
+    btlBossUpdateSlotPair *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    s64 pLink; ///< 0x20
+    s64 pCutsceneNode; ///< 0x28
+} btlBossUpdateSlotPair;
+SIZE_ASSERT(btlBossUpdateSlotPair, 48);
+OFFSET_ASSERT(btlBossUpdateSlotPair, pNext, 0);
+OFFSET_ASSERT(btlBossUpdateSlotPair, unk8, 8);
+OFFSET_ASSERT(btlBossUpdateSlotPair, pLink, 32);
+OFFSET_ASSERT(btlBossUpdateSlotPair, pCutsceneNode, 40);
 
-struct btlMarukiChargeParam_tag
+/// Size 0xFC.
+typedef struct btlMarukiChargeParam_tag
 {
-    u8 unk0[250];
-    s16 isEnabled;
-};
-SIZE_ASSERT(btlMarukiChargeParam_tag, 252);
-OFFSET_ASSERT(btlMarukiChargeParam_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiChargeParam_tag, isEnabled, 250);
+    u8 unk0[250]; ///< 0x0
+    s16 isEnabled; ///< 0xFA
+} btlMarukiChargeParam;
+SIZE_ASSERT(btlMarukiChargeParam, 252);
+OFFSET_ASSERT(btlMarukiChargeParam, unk0, 0);
+OFFSET_ASSERT(btlMarukiChargeParam, isEnabled, 250);
 
-struct btlMarukiDestroyCamera_tag
+/// Size 0x18.
+typedef struct btlMarukiDestroyCamera_tag
 {
-    u8 unk0[16];
-    s64 pCamera;
-};
-SIZE_ASSERT(btlMarukiDestroyCamera_tag, 24);
-OFFSET_ASSERT(btlMarukiDestroyCamera_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyCamera_tag, pCamera, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pCamera; ///< 0x10
+} btlMarukiDestroyCamera;
+SIZE_ASSERT(btlMarukiDestroyCamera, 24);
+OFFSET_ASSERT(btlMarukiDestroyCamera, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyCamera, pCamera, 16);
 
-struct btlMarukiDestroyCount_tag
+/// Size 0x10.
+typedef struct btlMarukiDestroyCount_tag
 {
-    u8 unk0[8];
-    s64 pCount;
-};
-SIZE_ASSERT(btlMarukiDestroyCount_tag, 16);
-OFFSET_ASSERT(btlMarukiDestroyCount_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyCount_tag, pCount, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pCount; ///< 0x8
+} btlMarukiDestroyCount;
+SIZE_ASSERT(btlMarukiDestroyCount, 16);
+OFFSET_ASSERT(btlMarukiDestroyCount, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyCount, pCount, 8);
 
-struct btlMarukiDestroyEffect_tag
+/// Size 0x18.
+typedef struct btlMarukiDestroyEffect_tag
 {
-    u8 unk0[16];
-    s64 pEffect;
-};
-SIZE_ASSERT(btlMarukiDestroyEffect_tag, 24);
-OFFSET_ASSERT(btlMarukiDestroyEffect_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyEffect_tag, pEffect, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pEffect; ///< 0x10
+} btlMarukiDestroyEffect;
+SIZE_ASSERT(btlMarukiDestroyEffect, 24);
+OFFSET_ASSERT(btlMarukiDestroyEffect, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyEffect, pEffect, 16);
 
-struct btlMarukiDestroyFlag_tag
+/// Size 0x10.
+typedef struct btlMarukiDestroyFlag_tag
 {
-    u8 unk0[8];
-    s64 pFlag;
-};
-SIZE_ASSERT(btlMarukiDestroyFlag_tag, 16);
-OFFSET_ASSERT(btlMarukiDestroyFlag_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyFlag_tag, pFlag, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pFlag; ///< 0x8
+} btlMarukiDestroyFlag;
+SIZE_ASSERT(btlMarukiDestroyFlag, 16);
+OFFSET_ASSERT(btlMarukiDestroyFlag, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyFlag, pFlag, 8);
 
-struct btlMarukiDestroyLink_tag
+/// Size 0x18.
+typedef struct btlMarukiDestroyLink_tag
 {
-    u8 unk0[16];
-    s64 pLink;
-};
-SIZE_ASSERT(btlMarukiDestroyLink_tag, 24);
-OFFSET_ASSERT(btlMarukiDestroyLink_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyLink_tag, pLink, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pLink; ///< 0x10
+} btlMarukiDestroyLink;
+SIZE_ASSERT(btlMarukiDestroyLink, 24);
+OFFSET_ASSERT(btlMarukiDestroyLink, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyLink, pLink, 16);
 
-struct btlMarukiDestroyMotion_tag
+/// Size 0x10.
+typedef struct btlMarukiDestroyMotion_tag
 {
-    u8 unk0[8];
-    s64 pMotion;
-};
-SIZE_ASSERT(btlMarukiDestroyMotion_tag, 16);
-OFFSET_ASSERT(btlMarukiDestroyMotion_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyMotion_tag, pMotion, 8);
+    s64 pAllocator; ///< 0x0
+    s64 pMotion; ///< 0x8
+} btlMarukiDestroyMotion;
+SIZE_ASSERT(btlMarukiDestroyMotion, 16);
+OFFSET_ASSERT(btlMarukiDestroyMotion, pAllocator, 0);
+OFFSET_ASSERT(btlMarukiDestroyMotion, pMotion, 8);
 
-struct btlMarukiDestroySound_tag
+/// Size 0x10.
+typedef struct btlMarukiDestroySound_tag
 {
-    u8 unk0[8];
-    s64 pSound;
-};
-SIZE_ASSERT(btlMarukiDestroySound_tag, 16);
-OFFSET_ASSERT(btlMarukiDestroySound_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroySound_tag, pSound, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSound; ///< 0x8
+} btlMarukiDestroySound;
+SIZE_ASSERT(btlMarukiDestroySound, 16);
+OFFSET_ASSERT(btlMarukiDestroySound, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroySound, pSound, 8);
 
-struct btlMarukiDestroyTimer_tag
+/// Size 0x18.
+typedef struct btlMarukiDestroyTimer_tag
 {
-    u8 unk0[16];
-    s64 pTimer;
-};
-SIZE_ASSERT(btlMarukiDestroyTimer_tag, 24);
-OFFSET_ASSERT(btlMarukiDestroyTimer_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiDestroyTimer_tag, pTimer, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pTimer; ///< 0x10
+} btlMarukiDestroyTimer;
+SIZE_ASSERT(btlMarukiDestroyTimer, 24);
+OFFSET_ASSERT(btlMarukiDestroyTimer, unk0, 0);
+OFFSET_ASSERT(btlMarukiDestroyTimer, pTimer, 16);
 
-struct btlMarukiGuardParam_tag
+/// Size 0xFC.
+typedef struct btlMarukiGuardParam_tag
 {
-    u8 unk0[250];
-    s16 isEnabled;
-};
-SIZE_ASSERT(btlMarukiGuardParam_tag, 252);
-OFFSET_ASSERT(btlMarukiGuardParam_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiGuardParam_tag, isEnabled, 250);
+    u8 unk0[250]; ///< 0x0
+    s16 isEnabled; ///< 0xFA
+} btlMarukiGuardParam;
+SIZE_ASSERT(btlMarukiGuardParam, 252);
+OFFSET_ASSERT(btlMarukiGuardParam, unk0, 0);
+OFFSET_ASSERT(btlMarukiGuardParam, isEnabled, 250);
 
-struct btlMarukiSkillParam_tag
+/// Size 0xFC.
+typedef struct btlMarukiSkillParam_tag
 {
-    u8 unk0[250];
-    s16 isEnabled;
-};
-SIZE_ASSERT(btlMarukiSkillParam_tag, 252);
-OFFSET_ASSERT(btlMarukiSkillParam_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiSkillParam_tag, isEnabled, 250);
+    u8 unk0[250]; ///< 0x0
+    s16 isEnabled; ///< 0xFA
+} btlMarukiSkillParam;
+SIZE_ASSERT(btlMarukiSkillParam, 252);
+OFFSET_ASSERT(btlMarukiSkillParam, unk0, 0);
+OFFSET_ASSERT(btlMarukiSkillParam, isEnabled, 250);
 
-struct btlMarukiSkillSubParam_tag
+/// Size 0xFC.
+typedef struct btlMarukiSkillSubParam_tag
 {
-    u8 unk0[250];
-    s16 isEnabled;
-};
-SIZE_ASSERT(btlMarukiSkillSubParam_tag, 252);
-OFFSET_ASSERT(btlMarukiSkillSubParam_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiSkillSubParam_tag, isEnabled, 250);
+    u8 unk0[250]; ///< 0x0
+    s16 isEnabled; ///< 0xFA
+} btlMarukiSkillSubParam;
+SIZE_ASSERT(btlMarukiSkillSubParam, 252);
+OFFSET_ASSERT(btlMarukiSkillSubParam, unk0, 0);
+OFFSET_ASSERT(btlMarukiSkillSubParam, isEnabled, 250);
 
-struct btlMarukiStatusParam_tag
+/// Size 0xFC.
+typedef struct btlMarukiStatusParam_tag
 {
-    u8 unk0[250];
-    s16 isEnabled;
-};
-SIZE_ASSERT(btlMarukiStatusParam_tag, 252);
-OFFSET_ASSERT(btlMarukiStatusParam_tag, unk0, 0);
-OFFSET_ASSERT(btlMarukiStatusParam_tag, isEnabled, 250);
+    u8 unk0[250]; ///< 0x0
+    s16 isEnabled; ///< 0xFA
+} btlMarukiStatusParam;
+SIZE_ASSERT(btlMarukiStatusParam, 252);
+OFFSET_ASSERT(btlMarukiStatusParam, unk0, 0);
+OFFSET_ASSERT(btlMarukiStatusParam, isEnabled, 250);
 
 extern "C" {
-s64 btlAICommandSetSlotValue(s64 a0, btlAISelectAnchor_tag *a1, s32 a2);
+s64 btlAICommandSetSlotValue(s64 a0, btlAISelectAnchor *a1, s32 a2);
 }

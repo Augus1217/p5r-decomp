@@ -2,124 +2,106 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/resource/resrcApp.h"
+#include "app/battle/event/cutscene/command/btlCutsceneCmd_Fld_anim.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Fld_objRot_fields
+/// Size 0x70.
+class CutsceneCmd_Fld_objRot
 {
-    u32 m_unk8;
-    u8 m_unkc[4];
-    u64 m_Id;
-    u8 m_unk18[10];
-    u8 m_unk22;
-    u8 m_unk23[1];
-    s32 m_Flags;
-    Resrc_s_28_u m_unk28;
-    ResrcAnim_t m_unk30;
-    s32 m_unk44;
-    u8 m_unk48[8];
-    f32 m_unk50;
-    s32 m_unk54;
-    u8 m_unk58[24];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unkc, 4);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_Id, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk18, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk22, 26);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk23, 27);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_Flags, 28);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk28, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk30, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk44, 60);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk48, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk50, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk54, 76);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_fields, m_unk58, 80);
+public:
+    u32 m_unk8; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    u64 m_Id; ///< 0x10
+    f32 m_fTime; ///< 0x18
+    u8 m_unk1c[6]; ///< 0x1C
+    u8 m_unk22; ///< 0x22
+    u8 m_unk23[1]; ///< 0x23
+    s32 m_Flags; ///< 0x24
+    Resrc_s_28_u m_unk28; ///< 0x28
+    ResrcAnim_t m_unk30; ///< 0x30
+    s32 m_unk44; ///< 0x44
+    u8 m_unk48[8]; ///< 0x48
+    f32 m_unk50; ///< 0x50
+    s32 m_unk54; ///< 0x54
+    s32 m_Index; ///< 0x58
+    f32 m_Angle; ///< 0x5C
+    u8 m_unk60[4]; ///< 0x60
+    f32 m_AxisX; ///< 0x64
+    f32 m_AxisY; ///< 0x68
+    f32 m_AxisZ; ///< 0x6C
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Fld_objRot
-{
-    btl_event_CutsceneCmd_Fld_objRot_fields fields;
     virtual ~CutsceneCmd_Fld_objRot();
-    virtual void Read(void**a0, btl_event_CutsceneDataHeader const*a1);
-    virtual appResrcUnit_tag *Run(btl_event_CutsceneCmdPackage*a0, float a1);
-    virtual appResrcUnit_tag *Reset(btl_event_CutsceneCmdPackage*a0);
+    virtual void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual appResrcUnit *Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual appResrcUnit *Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Fld_objRot();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Fld_objRot, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Fld_objRot, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unkc, 12);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Id, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_fTime, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk1c, 28);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk22, 34);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk23, 35);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk28, 40);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk30, 48);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk44, 68);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk48, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk54, 84);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Index, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_Angle, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_unk60, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisX, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisY, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_objRot, m_AxisZ, 108);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Fld_objRot_vtbl
+/// Size 0x8.
+typedef struct btlCutsceneUnitColorResetParam_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Fld_objRot_vtbl, ReadBaseData, 120);
+    btlCutsceneUnitColorResetResource *pResource; ///< 0x0
+} btlCutsceneUnitColorResetParam;
+SIZE_ASSERT(btlCutsceneUnitColorResetParam, 8);
+OFFSET_ASSERT(btlCutsceneUnitColorResetParam, pResource, 0);
 
-struct btlCutsceneUnitColorResetParam_tag
+/// Size 0x286.
+typedef struct btlCutsceneUnitColorResetResource_tag
 {
-    btlCutsceneUnitColorResetResource_tag *pResource;
-};
-SIZE_ASSERT(btlCutsceneUnitColorResetParam_tag, 8);
-OFFSET_ASSERT(btlCutsceneUnitColorResetParam_tag, pResource, 0);
+    u8 unk0[644]; ///< 0x0
+    s16 resourceId; ///< 0x284
+} btlCutsceneUnitColorResetResource;
+SIZE_ASSERT(btlCutsceneUnitColorResetResource, 646);
+OFFSET_ASSERT(btlCutsceneUnitColorResetResource, unk0, 0);
+OFFSET_ASSERT(btlCutsceneUnitColorResetResource, resourceId, 644);
 
-struct btlCutsceneUnitColorResetResource_tag
+/// Size 0x8.
+typedef struct btlCutsceneUnitColorRunParam_tag
 {
-    u8 unk0[644];
-    s16 resourceId;
-};
-SIZE_ASSERT(btlCutsceneUnitColorResetResource_tag, 646);
-OFFSET_ASSERT(btlCutsceneUnitColorResetResource_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneUnitColorResetResource_tag, resourceId, 644);
+    btlCutsceneUnitColorRunResource *pResource; ///< 0x0
+} btlCutsceneUnitColorRunParam;
+SIZE_ASSERT(btlCutsceneUnitColorRunParam, 8);
+OFFSET_ASSERT(btlCutsceneUnitColorRunParam, pResource, 0);
 
-struct btlCutsceneUnitColorRunParam_tag
+/// Size 0x286.
+typedef struct btlCutsceneUnitColorRunResource_tag
 {
-    btlCutsceneUnitColorRunResource_tag *pResource;
-};
-SIZE_ASSERT(btlCutsceneUnitColorRunParam_tag, 8);
-OFFSET_ASSERT(btlCutsceneUnitColorRunParam_tag, pResource, 0);
-
-struct btlCutsceneUnitColorRunResource_tag
-{
-    u8 unk0[644];
-    s16 resourceId;
-};
-SIZE_ASSERT(btlCutsceneUnitColorRunResource_tag, 646);
-OFFSET_ASSERT(btlCutsceneUnitColorRunResource_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneUnitColorRunResource_tag, resourceId, 644);
+    u8 unk0[644]; ///< 0x0
+    s16 resourceId; ///< 0x284
+} btlCutsceneUnitColorRunResource;
+SIZE_ASSERT(btlCutsceneUnitColorRunResource, 646);
+OFFSET_ASSERT(btlCutsceneUnitColorRunResource, unk0, 0);
+OFFSET_ASSERT(btlCutsceneUnitColorRunResource, resourceId, 644);

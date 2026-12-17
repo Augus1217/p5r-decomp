@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
 struct MD5_context
 {
-    u64 bitCount;
-    u64 state;
+    u64 bitCount; ///< 0x0
+    u64 state; ///< 0x8
 };
 SIZE_ASSERT(MD5_context, 16);
 OFFSET_ASSERT(MD5_context, bitCount, 0);

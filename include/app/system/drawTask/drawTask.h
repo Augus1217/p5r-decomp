@@ -8,14 +8,14 @@ extern "C" {
 #endif
 void drawTaskCreate(void);
 s64 drawTaskUpdate(void);
-void *drawTaskCalc(gfdTask_tag *id);
+void *drawTaskCalc(gfdTask *id);
 s64 drawTaskRelease(void);
 u32 drawTaskCurrentPrio(void);
-shdOt_tag *drawTaskOT(u32 index);
+shdOt_t *drawTaskOT(u32 index);
 void drawTaskClearCreate(void);
 s64 drawTaskClearUpdate(void);
-void *drawTaskClearCalc(gfdTask_tag *id);
-void drawTaskClearRelease(gfdTask_tag *id);
+void *drawTaskClearCalc(gfdTask *id);
+void drawTaskClearRelease(gfdTask *id);
 #ifdef __cplusplus
 }
 #endif

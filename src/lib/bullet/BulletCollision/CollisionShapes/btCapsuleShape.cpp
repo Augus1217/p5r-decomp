@@ -6,7 +6,7 @@ INCLUDE_ASM(_ZNK14btCapsuleShape37localGetSupportingVertexWithoutMarginERK9btVec
 INCLUDE_ASM(_ZNK14btCapsuleShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i); // void btCapsuleShape::batchedUnitVectorGetSupportingVertexWithoutMargin(btCapsuleShape *a1, __int64 a2, __int64 a3, int a4)
 INCLUDE_ASM(_ZNK14btCapsuleShape21calculateLocalInertiaEfR9btVector3); // float btCapsuleShape::calculateLocalInertia(btCapsuleShape *a1, float *a2, float a3)
 INCLUDE_ASM(_ZN14btCapsuleShapeD0Ev); // void btCapsuleShape::~btCapsuleShape(btCapsuleShape *this)
-INCLUDE_ASM(_ZNK14btCapsuleShape7getAabbERK11btTransformR9btVector3S4_); // float btCapsuleShape::getAabb(btCapsuleShape *a1, float *a2, bltVector3_tag *, bltVector3_tag *)
+INCLUDE_ASM(_ZNK14btCapsuleShape7getAabbERK11btTransformR9btVector3S4_); // float btCapsuleShape::getAabb(btCapsuleShape *a1, float *a2, bltVector3 *, bltVector3 *)
 INCLUDE_ASM(_ZN14btCapsuleShape15setLocalScalingERK9btVector3); // float btCapsuleShape::setLocalScaling(btCapsuleShape *a1, const btVector3 *a2)
 INCLUDE_ASM(_ZN14btCapsuleShape7getNameE2a2); // const char *btCapsuleShape::getName(btCapsuleShape *this)
 INCLUDE_ASM(_ZN14btCapsuleShape9setMarginEf); // float btCapsuleShape::setMargin(btCapsuleShape *a1, float a2)

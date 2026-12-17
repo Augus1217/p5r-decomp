@@ -4,38 +4,28 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct DeviceObject
+/// Size 0x8.
+class DeviceObject
 {
+public:
+    virtual s64 CallWithRefHeld();
+    virtual s64 DevReturnZero4();
     virtual ~DeviceObject();
     DeviceObject();
 };
 } }
-SIZE_ASSERT(hh_needle_DeviceObject, 8);
+SIZE_ASSERT(hh::needle::DeviceObject, 8);
 
-namespace hh { namespace needle { 
-struct DeviceObject_vtbl
+/// Size 0x8.
+typedef struct needleVtableHolder_tag
 {
-    s64(*CallWithRefHeld)(void);
-    s64(*DevReturnZero4)(void);
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_DeviceObject_vtbl, 32);
-OFFSET_ASSERT(hh_needle_DeviceObject_vtbl, CallWithRefHeld, 0);
-OFFSET_ASSERT(hh_needle_DeviceObject_vtbl, DevReturnZero4, 8);
-OFFSET_ASSERT(hh_needle_DeviceObject_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_DeviceObject_vtbl, dtor_del, 24);
-
-struct needleVtableHolder_tag
-{
-    s64 pVtbl;
-};
-SIZE_ASSERT(needleVtableHolder_tag, 8);
-OFFSET_ASSERT(needleVtableHolder_tag, pVtbl, 0);
+    s64 pVtbl; ///< 0x0
+} needleVtableHolder;
+SIZE_ASSERT(needleVtableHolder, 8);
+OFFSET_ASSERT(needleVtableHolder, pVtbl, 0);
 
 extern "C" {
-s64 needleCallWithRefHeld(needleVtableHolder_tag *a0);
+s64 needleCallWithRefHeld(needleVtableHolder *a0);
 void cellGcmAddressToOffset(s64 a0);
 s64(*(*(*needleReleaseRef(s64(*(*(*result)))(u64)))))(u64);
 s64 needleInitMutexArray(s64 a1);

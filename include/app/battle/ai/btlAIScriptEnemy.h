@@ -5,131 +5,119 @@
 
 #ifdef __cplusplus
 namespace btl { namespace support { 
+/// Size 0x78.
 struct SupportBase
 {
-    u8 __vftable[104];
-    s64 m_Kind;
-    s64 m_State;
+    u8 __vftable[104]; ///< 0x0
+    s64 m_Kind; ///< 0x68
+    s64 m_State; ///< 0x70
 };
 } }
-#else
-struct btl_support_SupportBase
-{
-    u8 __vftable[104];
-    s64 m_Kind;
-    s64 m_State;
-};
+SIZE_ASSERT(btl::support::SupportBase, 120);
+OFFSET_ASSERT(btl::support::SupportBase, __vftable, 0);
+OFFSET_ASSERT(btl::support::SupportBase, m_Kind, 104);
+OFFSET_ASSERT(btl::support::SupportBase, m_State, 112);
 #endif
-SIZE_ASSERT(btl_support_SupportBase, 120);
-OFFSET_ASSERT(btl_support_SupportBase, __vftable, 0);
-OFFSET_ASSERT(btl_support_SupportBase, m_Kind, 104);
-OFFSET_ASSERT(btl_support_SupportBase, m_State, 112);
 
-struct btlEncountCheckEntry_tag
+/// Size 0x80.
+typedef struct btlEncountCheckEntry_tag
 {
-    u8 unk0[120];
-    s64 unk78;
-};
-SIZE_ASSERT(btlEncountCheckEntry_tag, 128);
-OFFSET_ASSERT(btlEncountCheckEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountCheckEntry_tag, unk78, 120);
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+} btlEncountCheckEntry;
+SIZE_ASSERT(btlEncountCheckEntry, 128);
+OFFSET_ASSERT(btlEncountCheckEntry, unk0, 0);
+OFFSET_ASSERT(btlEncountCheckEntry, unk78, 120);
 
-struct btlEncountCheckList_tag
+/// Size 0x8.
+typedef struct btlEncountCheckList_tag
 {
-    btlEncountCheckEntry_tag *unk0;
-};
-SIZE_ASSERT(btlEncountCheckList_tag, 8);
-OFFSET_ASSERT(btlEncountCheckList_tag, unk0, 0);
+    btlEncountCheckEntry *unk0; ///< 0x0
+} btlEncountCheckList;
+SIZE_ASSERT(btlEncountCheckList, 8);
+OFFSET_ASSERT(btlEncountCheckList, unk0, 0);
 
-struct btlEncountCheckRule_tag
+/// Size 0x10.
+typedef struct btlEncountCheckRule_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlEncountCheckRule_tag, 16);
-OFFSET_ASSERT(btlEncountCheckRule_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountCheckRule_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlEncountCheckRule;
+SIZE_ASSERT(btlEncountCheckRule, 16);
+OFFSET_ASSERT(btlEncountCheckRule, unk0, 0);
+OFFSET_ASSERT(btlEncountCheckRule, unk8, 8);
 
-struct btlEncountCheckState_tag
+/// Size 0x30.
+typedef struct btlEncountCheckState_tag
 {
-    u8 unk0[32];
-    btlEncountCheckRule_tag *unk20;
-    btlEncountCheckList_tag *unk28;
-};
-SIZE_ASSERT(btlEncountCheckState_tag, 48);
-OFFSET_ASSERT(btlEncountCheckState_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountCheckState_tag, unk20, 32);
-OFFSET_ASSERT(btlEncountCheckState_tag, unk28, 40);
+    u8 unk0[32]; ///< 0x0
+    btlEncountCheckRule *unk20; ///< 0x20
+    btlEncountCheckList *unk28; ///< 0x28
+} btlEncountCheckState;
+SIZE_ASSERT(btlEncountCheckState, 48);
+OFFSET_ASSERT(btlEncountCheckState, unk0, 0);
+OFFSET_ASSERT(btlEncountCheckState, unk20, 32);
+OFFSET_ASSERT(btlEncountCheckState, unk28, 40);
 
-struct btlEncountChecker_tag
+/// Size 0x138.
+typedef struct btlEncountChecker_tag
 {
-    u8 unk0[304];
-    btlEncountCheckState_tag *pCheckState;
-};
-SIZE_ASSERT(btlEncountChecker_tag, 312);
-OFFSET_ASSERT(btlEncountChecker_tag, unk0, 0);
-OFFSET_ASSERT(btlEncountChecker_tag, pCheckState, 304);
+    u8 unk0[304]; ///< 0x0
+    btlEncountCheckState *pCheckState; ///< 0x130
+} btlEncountChecker;
+SIZE_ASSERT(btlEncountChecker, 312);
+OFFSET_ASSERT(btlEncountChecker, unk0, 0);
+OFFSET_ASSERT(btlEncountChecker, pCheckState, 304);
 
-struct btlLinkListFuncs_tag
+/// Size 0x990.
+typedef struct btlNaviTalkPackageCheck_tag
 {
-    u8 unk0[24];
-    s64 pAddItem;
-};
-SIZE_ASSERT(btlLinkListFuncs_tag, 32);
-OFFSET_ASSERT(btlLinkListFuncs_tag, unk0, 0);
-OFFSET_ASSERT(btlLinkListFuncs_tag, pAddItem, 24);
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+    u8 unk280[1792]; ///< 0x280
+    s64 pTrapList; ///< 0x980
+    s64 pTrap; ///< 0x988
+} btlNaviTalkPackageCheck;
+SIZE_ASSERT(btlNaviTalkPackageCheck, 2448);
+OFFSET_ASSERT(btlNaviTalkPackageCheck, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkPackageCheck, encountId, 636);
+OFFSET_ASSERT(btlNaviTalkPackageCheck, unk280, 640);
+OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrapList, 2432);
+OFFSET_ASSERT(btlNaviTalkPackageCheck, pTrap, 2440);
 
-struct btlNaviTalkPackageCheck_tag
+#ifdef __cplusplus
+/// Size 0x20.
+class btlSupportLinkList_tag
 {
-    u8 unk0[636];
-    s32 encountId;
-    u8 unk280[1792];
-    s64 pTrapList;
-    s64 pTrap;
-};
-SIZE_ASSERT(btlNaviTalkPackageCheck_tag, 2448);
-OFFSET_ASSERT(btlNaviTalkPackageCheck_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkPackageCheck_tag, encountId, 636);
-OFFSET_ASSERT(btlNaviTalkPackageCheck_tag, unk280, 640);
-OFFSET_ASSERT(btlNaviTalkPackageCheck_tag, pTrapList, 2432);
-OFFSET_ASSERT(btlNaviTalkPackageCheck_tag, pTrap, 2440);
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlSupportLinkList_tag
-{
-    btlLinkListFuncs_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
+    virtual ~btlSupportLinkList_tag();
 };
-SIZE_ASSERT(btlSupportLinkList_tag, 32);
-OFFSET_ASSERT(btlSupportLinkList_tag, __vftable, 0);
-OFFSET_ASSERT(btlSupportLinkList_tag, pHead, 8);
-OFFSET_ASSERT(btlSupportLinkList_tag, unk10, 16);
-OFFSET_ASSERT(btlSupportLinkList_tag, unk18, 24);
+SIZE_ASSERT(btlSupportLinkList, 32);
+OFFSET_ASSERT(btlSupportLinkList, pHead, 8);
+OFFSET_ASSERT(btlSupportLinkList, unk10, 16);
+OFFSET_ASSERT(btlSupportLinkList, unk18, 24);
+#endif
 
-struct btlSupportWideNodeList_tag
+#ifdef __cplusplus
+/// Size 0x20.
+class btlSupportWideNodeList_tag
 {
-    btlWideNodeListFuncs_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlSupportWideNodeList_tag, 32);
-OFFSET_ASSERT(btlSupportWideNodeList_tag, __vftable, 0);
-OFFSET_ASSERT(btlSupportWideNodeList_tag, pHead, 8);
-OFFSET_ASSERT(btlSupportWideNodeList_tag, unk10, 16);
-OFFSET_ASSERT(btlSupportWideNodeList_tag, unk18, 24);
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlWideNodeListFuncs_tag
-{
-    u8 unk0[24];
-    s64 pFunc;
+    virtual ~btlSupportWideNodeList_tag();
 };
-SIZE_ASSERT(btlWideNodeListFuncs_tag, 32);
-OFFSET_ASSERT(btlWideNodeListFuncs_tag, unk0, 0);
-OFFSET_ASSERT(btlWideNodeListFuncs_tag, pFunc, 24);
+SIZE_ASSERT(btlSupportWideNodeList, 32);
+OFFSET_ASSERT(btlSupportWideNodeList, pHead, 8);
+OFFSET_ASSERT(btlSupportWideNodeList, unk10, 16);
+OFFSET_ASSERT(btlSupportWideNodeList, unk18, 24);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -157,18 +145,54 @@ s64 btlAIScript_BTL_ITEM_STORAGE_LOAD(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CLEAR(void);
 s64 btlAIScript_BTL_ITEM_STORAGE_CHECK(void);
 f32 btlMulMatrix4(f32 *a1, _VmathMatrix4 *a1_, f32 *a3);
-btl_support_SupportBase *btlSupportCreateKind3(void);
+#ifdef __cplusplus
+btl::support::SupportBase *btlSupportCreateKind3(void);
+#else
+void *btlSupportCreateKind3(void);
+#endif
 s64 btlSupportCreateKind8(void);
-btl_support_SupportBase *btlSupportCreateKind9(void);
-btl_support_SupportBase *btlSupportCreateKind0(s64 a1, s64 a1_, s64 a3, s64 a4);
-bool btlCheckEncountTrap(btl_Package *pPkg, btlNaviTalkPackageCheck_tag *a1);
-bool btlCheckEnemySpecial(btl_Package *pPkg, btl_Package *a1);
-s64 btlCheckEnemyListFlag1(s64 a0, btl_Package *a1);
-s64 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView_tag *a1);
-s64 btlEncountGetLevelRank(long double a1, s64 a1_, btl_Package *a3);
-s64 btlUnitCompareLevel(u64 a0, datUnit_tag *a1);
-s64 btlCountEnemyDead(s64 a0, btl_Package *a1);
-u32 btlCountEnemyAboveLevel(btl_Package *pPkg, btlEncountChecker_tag *a1);
+#ifdef __cplusplus
+btl::support::SupportBase *btlSupportCreateKind9(void);
+#else
+void *btlSupportCreateKind9(void);
+#endif
+#ifdef __cplusplus
+btl::support::SupportBase *btlSupportCreateKind0(s64 a1);
+#else
+void *btlSupportCreateKind0(s64 a1);
+#endif
+#ifdef __cplusplus
+bool btlCheckEncountTrap(btl::Package *pPkg, btlNaviTalkPackageCheck *a1);
+#else
+bool btlCheckEncountTrap(void *pPkg, btlNaviTalkPackageCheck *a1);
+#endif
+#ifdef __cplusplus
+bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *a1);
+#else
+bool btlCheckEnemySpecial(void *pPkg, void *a1);
+#endif
+#ifdef __cplusplus
+s64 btlCheckEnemyListFlag1(s64 a0, btl::Package *a1);
+#else
+s64 btlCheckEnemyListFlag1(s64 a0, void *a1);
+#endif
+s64 btlCheckPlayerActionable(s64 a0, gameSupportMsgPackageView *a1);
+#ifdef __cplusplus
+s64 btlEncountGetLevelRank(long double a1, s64 a1_, btl::Package *a3);
+#else
+s64 btlEncountGetLevelRank(long double a1, s64 a1_, void *a3);
+#endif
+s64 btlUnitCompareLevel(u64 a0, datUnit *a1);
+#ifdef __cplusplus
+s64 btlCountEnemyDead(s64 a0, btl::Package *a1);
+#else
+s64 btlCountEnemyDead(s64 a0, void *a1);
+#endif
+#ifdef __cplusplus
+u32 btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *a1);
+#else
+u32 btlCountEnemyAboveLevel(void *pPkg, btlEncountChecker *a1);
+#endif
 #ifdef __cplusplus
 }
 #endif

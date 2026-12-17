@@ -3,344 +3,359 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDrawCapturedPacket_tag
+/// Size 0x18.
+typedef struct fldDrawCapturedPacket_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(fldDrawCapturedPacket_tag, 24);
-OFFSET_ASSERT(fldDrawCapturedPacket_tag, unk0, 0);
-OFFSET_ASSERT(fldDrawCapturedPacket_tag, pNext, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} fldDrawCapturedPacket;
+SIZE_ASSERT(fldDrawCapturedPacket, 24);
+OFFSET_ASSERT(fldDrawCapturedPacket, unk0, 0);
+OFFSET_ASSERT(fldDrawCapturedPacket, pNext, 16);
 
-struct fldDrawPacketTask_tag
+/// Size 0xD4.
+typedef struct fldDrawPacketTask_tag
 {
-    u8 unk0[208];
-    f32 time;
-};
-SIZE_ASSERT(fldDrawPacketTask_tag, 212);
-OFFSET_ASSERT(fldDrawPacketTask_tag, unk0, 0);
-OFFSET_ASSERT(fldDrawPacketTask_tag, time, 208);
+    u8 unk0[208]; ///< 0x0
+    f32 time; ///< 0xD0
+} fldDrawPacketTask;
+SIZE_ASSERT(fldDrawPacketTask, 212);
+OFFSET_ASSERT(fldDrawPacketTask, unk0, 0);
+OFFSET_ASSERT(fldDrawPacketTask, time, 208);
 
-struct fldFadeScreen_tag
+/// Size 0x8D.
+typedef struct fldFadeScreen_tag
 {
-    u8 unk0[140];
-    u8 state;
-};
-SIZE_ASSERT(fldFadeScreen_tag, 141);
-OFFSET_ASSERT(fldFadeScreen_tag, unk0, 0);
-OFFSET_ASSERT(fldFadeScreen_tag, state, 140);
+    u8 unk0[140]; ///< 0x0
+    u8 state; ///< 0x8C
+} fldFadeScreen;
+SIZE_ASSERT(fldFadeScreen, 141);
+OFFSET_ASSERT(fldFadeScreen, unk0, 0);
+OFFSET_ASSERT(fldFadeScreen, state, 140);
 
-struct fldIntroUiState_tag
+/// Size 0xD0.
+typedef struct fldIntroUiState_tag
 {
-    u8 unk0[112];
-    s64 pAnimState;
-    s64 pSubAnimState;
-    s64 pLogoAnimState;
-    s64 pFadeAnimState;
-    u8 unk90[48];
-    s16 flags;
-    u8 unkc2[2];
-    u8 state;
-    u8 unkc5[3];
-    s32 frame;
-    u8 pad_cc[4];
-};
-SIZE_ASSERT(fldIntroUiState_tag, 208);
-OFFSET_ASSERT(fldIntroUiState_tag, unk0, 0);
-OFFSET_ASSERT(fldIntroUiState_tag, pAnimState, 112);
-OFFSET_ASSERT(fldIntroUiState_tag, pSubAnimState, 120);
-OFFSET_ASSERT(fldIntroUiState_tag, pLogoAnimState, 128);
-OFFSET_ASSERT(fldIntroUiState_tag, pFadeAnimState, 136);
-OFFSET_ASSERT(fldIntroUiState_tag, unk90, 144);
-OFFSET_ASSERT(fldIntroUiState_tag, flags, 192);
-OFFSET_ASSERT(fldIntroUiState_tag, unkc2, 194);
-OFFSET_ASSERT(fldIntroUiState_tag, state, 196);
-OFFSET_ASSERT(fldIntroUiState_tag, unkc5, 197);
-OFFSET_ASSERT(fldIntroUiState_tag, frame, 200);
+    u8 unk0[112]; ///< 0x0
+    s64 pAnimState; ///< 0x70
+    s64 pSubAnimState; ///< 0x78
+    s64 pLogoAnimState; ///< 0x80
+    s64 pFadeAnimState; ///< 0x88
+    u8 unk90[48]; ///< 0x90
+    s16 flags; ///< 0xC0
+    u8 unkc2[2]; ///< 0xC2
+    u8 state; ///< 0xC4
+    u8 unkc5[3]; ///< 0xC5
+    s32 frame; ///< 0xC8
+    u8 pad_cc[4]; ///< 0xCC
+} fldIntroUiState;
+SIZE_ASSERT(fldIntroUiState, 208);
+OFFSET_ASSERT(fldIntroUiState, unk0, 0);
+OFFSET_ASSERT(fldIntroUiState, pAnimState, 112);
+OFFSET_ASSERT(fldIntroUiState, pSubAnimState, 120);
+OFFSET_ASSERT(fldIntroUiState, pLogoAnimState, 128);
+OFFSET_ASSERT(fldIntroUiState, pFadeAnimState, 136);
+OFFSET_ASSERT(fldIntroUiState, unk90, 144);
+OFFSET_ASSERT(fldIntroUiState, flags, 192);
+OFFSET_ASSERT(fldIntroUiState, unkc2, 194);
+OFFSET_ASSERT(fldIntroUiState, state, 196);
+OFFSET_ASSERT(fldIntroUiState, unkc5, 197);
+OFFSET_ASSERT(fldIntroUiState, frame, 200);
 
-struct fldMarukiWipeRes_tag
+/// Size 0xC0.
+typedef struct fldMarukiWipeRes_tag
 {
-    s64 pPak;
-    s64 pPakAux;
-    s64 pName;
-    s64 pNameAux;
-    s64 pMesh;
-    s64 pNode;
-    u8 unk30[8];
-    s64 pTex;
-    u8 unk40[32];
-    s64 pAnim;
-    s64 pAnimNext;
-    s64 pAnimPrev;
-    s64 pAnimCur;
-    s64 pAnimTail;
-    s64 pAnimHead;
-    s64 pAnimMid;
-    s64 pAnimOld;
-    s64 pAnimNew;
-    s64 pAnimSub;
-    s64 pAnimEx;
-    s64 pAnimAlt;
-};
-SIZE_ASSERT(fldMarukiWipeRes_tag, 192);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pPak, 0);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pPakAux, 8);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pName, 16);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pNameAux, 24);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pMesh, 32);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pNode, 40);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, unk30, 48);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pTex, 56);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, unk40, 64);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnim, 96);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimNext, 104);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimPrev, 112);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimCur, 120);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimTail, 128);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimHead, 136);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimMid, 144);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimOld, 152);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimNew, 160);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimSub, 168);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimEx, 176);
-OFFSET_ASSERT(fldMarukiWipeRes_tag, pAnimAlt, 184);
+    s64 pPak; ///< 0x0
+    s64 pPakAux; ///< 0x8
+    s64 pName; ///< 0x10
+    s64 pNameAux; ///< 0x18
+    s64 pMesh; ///< 0x20
+    s64 pNode; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pTex; ///< 0x38
+    u8 unk40[32]; ///< 0x40
+    s64 pAnim; ///< 0x60
+    s64 pAnimNext; ///< 0x68
+    s64 pAnimPrev; ///< 0x70
+    s64 pAnimCur; ///< 0x78
+    s64 pAnimTail; ///< 0x80
+    s64 pAnimHead; ///< 0x88
+    s64 pAnimMid; ///< 0x90
+    s64 pAnimOld; ///< 0x98
+    s64 pAnimNew; ///< 0xA0
+    s64 pAnimSub; ///< 0xA8
+    s64 pAnimEx; ///< 0xB0
+    s64 pAnimAlt; ///< 0xB8
+} fldMarukiWipeRes;
+SIZE_ASSERT(fldMarukiWipeRes, 192);
+OFFSET_ASSERT(fldMarukiWipeRes, pPak, 0);
+OFFSET_ASSERT(fldMarukiWipeRes, pPakAux, 8);
+OFFSET_ASSERT(fldMarukiWipeRes, pName, 16);
+OFFSET_ASSERT(fldMarukiWipeRes, pNameAux, 24);
+OFFSET_ASSERT(fldMarukiWipeRes, pMesh, 32);
+OFFSET_ASSERT(fldMarukiWipeRes, pNode, 40);
+OFFSET_ASSERT(fldMarukiWipeRes, unk30, 48);
+OFFSET_ASSERT(fldMarukiWipeRes, pTex, 56);
+OFFSET_ASSERT(fldMarukiWipeRes, unk40, 64);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnim, 96);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimNext, 104);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimPrev, 112);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimCur, 120);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimTail, 128);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimHead, 136);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimMid, 144);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimOld, 152);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimNew, 160);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimSub, 168);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimEx, 176);
+OFFSET_ASSERT(fldMarukiWipeRes, pAnimAlt, 184);
 
-struct fldMarukiWipeRun_tag
+/// Size 0xD0.
+typedef struct fldMarukiWipeRun_tag
 {
-    s64 pPak;
-    s64 pPakAux;
-    u8 unk10[8];
-    s64 pRenderTex;
-    s64 pMesh;
-    s64 pNode;
-    u8 unk30[8];
-    s64 pTex;
-    u8 dofOn;
-    u8 unk41[3];
-    s32 dofParams;
-    s32 unk48;
-    s32 unk4c;
-    s32 unk50;
-    f32 unk54;
-    s32 unk58;
-    u8 unk5c[100];
-    s16 flags;
-    u8 unkc2[6];
-    f32 timer;
-    u8 pad_cc[4];
-};
-SIZE_ASSERT(fldMarukiWipeRun_tag, 208);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pPak, 0);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pPakAux, 8);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk10, 16);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pRenderTex, 24);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pMesh, 32);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pNode, 40);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk30, 48);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, pTex, 56);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, dofOn, 64);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk41, 65);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, dofParams, 68);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk48, 72);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk4c, 76);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk50, 80);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk54, 84);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk58, 88);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unk5c, 92);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, flags, 192);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, unkc2, 194);
-OFFSET_ASSERT(fldMarukiWipeRun_tag, timer, 200);
+    s64 pPak; ///< 0x0
+    s64 pPakAux; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pRenderTex; ///< 0x18
+    s64 pMesh; ///< 0x20
+    s64 pNode; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pTex; ///< 0x38
+    u8 dofOn; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 dofParams; ///< 0x44
+    s32 unk48; ///< 0x48
+    s32 unk4c; ///< 0x4C
+    s32 unk50; ///< 0x50
+    f32 unk54; ///< 0x54
+    s32 unk58; ///< 0x58
+    u8 unk5c[100]; ///< 0x5C
+    s16 flags; ///< 0xC0
+    u8 unkc2[6]; ///< 0xC2
+    f32 timer; ///< 0xC8
+    u8 pad_cc[4]; ///< 0xCC
+} fldMarukiWipeRun;
+SIZE_ASSERT(fldMarukiWipeRun, 208);
+OFFSET_ASSERT(fldMarukiWipeRun, pPak, 0);
+OFFSET_ASSERT(fldMarukiWipeRun, pPakAux, 8);
+OFFSET_ASSERT(fldMarukiWipeRun, unk10, 16);
+OFFSET_ASSERT(fldMarukiWipeRun, pRenderTex, 24);
+OFFSET_ASSERT(fldMarukiWipeRun, pMesh, 32);
+OFFSET_ASSERT(fldMarukiWipeRun, pNode, 40);
+OFFSET_ASSERT(fldMarukiWipeRun, unk30, 48);
+OFFSET_ASSERT(fldMarukiWipeRun, pTex, 56);
+OFFSET_ASSERT(fldMarukiWipeRun, dofOn, 64);
+OFFSET_ASSERT(fldMarukiWipeRun, unk41, 65);
+OFFSET_ASSERT(fldMarukiWipeRun, dofParams, 68);
+OFFSET_ASSERT(fldMarukiWipeRun, unk48, 72);
+OFFSET_ASSERT(fldMarukiWipeRun, unk4c, 76);
+OFFSET_ASSERT(fldMarukiWipeRun, unk50, 80);
+OFFSET_ASSERT(fldMarukiWipeRun, unk54, 84);
+OFFSET_ASSERT(fldMarukiWipeRun, unk58, 88);
+OFFSET_ASSERT(fldMarukiWipeRun, unk5c, 92);
+OFFSET_ASSERT(fldMarukiWipeRun, flags, 192);
+OFFSET_ASSERT(fldMarukiWipeRun, unkc2, 194);
+OFFSET_ASSERT(fldMarukiWipeRun, timer, 200);
 
-struct fldMarukiWipe_tag
+/// Size 0xD0.
+typedef struct fldMarukiWipe_tag
 {
-    s64 pWipeFile;
-    s64 pColorFile;
-    s64 pBlankRes;
-    s64 pBlankTex;
-    u8 unk20[32];
-    u8 bloomOn;
-    u8 unk41[3];
-    s32 dofParams;
-    s32 unk48;
-    s32 unk4c;
-    s32 unk50;
-    f32 unk54;
-    s32 unk58;
-    u8 unk5c[4];
-    s64 pListGroupMain;
-    s64 pListGroupSub;
-    s64 pListGroupFront;
-    s64 pListGroupBack;
-    s64 pListGroupFade;
-    s64 pListGroupTop;
-    s64 pListGroupBottom;
-    s64 pListGroupLeft;
-    s64 pListGroupRight;
-    s64 pListGroupMask;
-    s64 pListGroupOverlay;
-    s64 pListGroupEffect;
-    s16 wipeFlags;
-    u8 unkc2[6];
-    s32 step;
-    u8 pad_cc[4];
-};
-SIZE_ASSERT(fldMarukiWipe_tag, 208);
-OFFSET_ASSERT(fldMarukiWipe_tag, pWipeFile, 0);
-OFFSET_ASSERT(fldMarukiWipe_tag, pColorFile, 8);
-OFFSET_ASSERT(fldMarukiWipe_tag, pBlankRes, 16);
-OFFSET_ASSERT(fldMarukiWipe_tag, pBlankTex, 24);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk20, 32);
-OFFSET_ASSERT(fldMarukiWipe_tag, bloomOn, 64);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk41, 65);
-OFFSET_ASSERT(fldMarukiWipe_tag, dofParams, 68);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk48, 72);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk4c, 76);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk50, 80);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk54, 84);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk58, 88);
-OFFSET_ASSERT(fldMarukiWipe_tag, unk5c, 92);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupMain, 96);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupSub, 104);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupFront, 112);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupBack, 120);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupFade, 128);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupTop, 136);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupBottom, 144);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupLeft, 152);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupRight, 160);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupMask, 168);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupOverlay, 176);
-OFFSET_ASSERT(fldMarukiWipe_tag, pListGroupEffect, 184);
-OFFSET_ASSERT(fldMarukiWipe_tag, wipeFlags, 192);
-OFFSET_ASSERT(fldMarukiWipe_tag, unkc2, 194);
-OFFSET_ASSERT(fldMarukiWipe_tag, step, 200);
+    s64 pWipeFile; ///< 0x0
+    s64 pColorFile; ///< 0x8
+    s64 pBlankRes; ///< 0x10
+    s64 pBlankTex; ///< 0x18
+    u8 unk20[32]; ///< 0x20
+    u8 bloomOn; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 dofParams; ///< 0x44
+    s32 unk48; ///< 0x48
+    s32 unk4c; ///< 0x4C
+    s32 unk50; ///< 0x50
+    f32 unk54; ///< 0x54
+    s32 unk58; ///< 0x58
+    u8 unk5c[4]; ///< 0x5C
+    s64 pListGroupMain; ///< 0x60
+    s64 pListGroupSub; ///< 0x68
+    s64 pListGroupFront; ///< 0x70
+    s64 pListGroupBack; ///< 0x78
+    s64 pListGroupFade; ///< 0x80
+    s64 pListGroupTop; ///< 0x88
+    s64 pListGroupBottom; ///< 0x90
+    s64 pListGroupLeft; ///< 0x98
+    s64 pListGroupRight; ///< 0xA0
+    s64 pListGroupMask; ///< 0xA8
+    s64 pListGroupOverlay; ///< 0xB0
+    s64 pListGroupEffect; ///< 0xB8
+    s16 wipeFlags; ///< 0xC0
+    u8 unkc2[6]; ///< 0xC2
+    s32 step; ///< 0xC8
+    u8 pad_cc[4]; ///< 0xCC
+} fldMarukiWipe;
+SIZE_ASSERT(fldMarukiWipe, 208);
+OFFSET_ASSERT(fldMarukiWipe, pWipeFile, 0);
+OFFSET_ASSERT(fldMarukiWipe, pColorFile, 8);
+OFFSET_ASSERT(fldMarukiWipe, pBlankRes, 16);
+OFFSET_ASSERT(fldMarukiWipe, pBlankTex, 24);
+OFFSET_ASSERT(fldMarukiWipe, unk20, 32);
+OFFSET_ASSERT(fldMarukiWipe, bloomOn, 64);
+OFFSET_ASSERT(fldMarukiWipe, unk41, 65);
+OFFSET_ASSERT(fldMarukiWipe, dofParams, 68);
+OFFSET_ASSERT(fldMarukiWipe, unk48, 72);
+OFFSET_ASSERT(fldMarukiWipe, unk4c, 76);
+OFFSET_ASSERT(fldMarukiWipe, unk50, 80);
+OFFSET_ASSERT(fldMarukiWipe, unk54, 84);
+OFFSET_ASSERT(fldMarukiWipe, unk58, 88);
+OFFSET_ASSERT(fldMarukiWipe, unk5c, 92);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupMain, 96);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupSub, 104);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupFront, 112);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupBack, 120);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupFade, 128);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupTop, 136);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupBottom, 144);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupLeft, 152);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupRight, 160);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupMask, 168);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupOverlay, 176);
+OFFSET_ASSERT(fldMarukiWipe, pListGroupEffect, 184);
+OFFSET_ASSERT(fldMarukiWipe, wipeFlags, 192);
+OFFSET_ASSERT(fldMarukiWipe, unkc2, 194);
+OFFSET_ASSERT(fldMarukiWipe, step, 200);
 
-struct fldPanelTwinSceneWork_tag
+/// Size 0xD0.
+typedef struct fldPanelTwinSceneWork_tag
 {
-    u8 unk0[32];
-    s64 pMesh;
-    s64 pNode;
-    u8 unk30[48];
-    s64 pAnimState;
-    s64 pAnimTarget;
-    s64 pAnimIn;
-    s64 pAnimOut;
-    s64 pAnimHold;
-    s64 pAnimEnd;
-    u8 unk90[48];
-    s16 drawFlags;
-    u8 unkc2[2];
-    u8 isVisible;
-    u8 unkc5[3];
-    s32 stage;
-    u8 pad_cc[4];
-};
-SIZE_ASSERT(fldPanelTwinSceneWork_tag, 208);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, unk0, 0);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pMesh, 32);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pNode, 40);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, unk30, 48);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimState, 96);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimTarget, 104);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimIn, 112);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimOut, 120);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimHold, 128);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, pAnimEnd, 136);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, unk90, 144);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, drawFlags, 192);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, unkc2, 194);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, isVisible, 196);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, unkc5, 197);
-OFFSET_ASSERT(fldPanelTwinSceneWork_tag, stage, 200);
+    u8 unk0[32]; ///< 0x0
+    s64 pMesh; ///< 0x20
+    s64 pNode; ///< 0x28
+    u8 unk30[48]; ///< 0x30
+    s64 pAnimState; ///< 0x60
+    s64 pAnimTarget; ///< 0x68
+    s64 pAnimIn; ///< 0x70
+    s64 pAnimOut; ///< 0x78
+    s64 pAnimHold; ///< 0x80
+    s64 pAnimEnd; ///< 0x88
+    u8 unk90[48]; ///< 0x90
+    s16 drawFlags; ///< 0xC0
+    u8 unkc2[2]; ///< 0xC2
+    u8 isVisible; ///< 0xC4
+    u8 unkc5[3]; ///< 0xC5
+    s32 stage; ///< 0xC8
+    u8 pad_cc[4]; ///< 0xCC
+} fldPanelTwinSceneWork;
+SIZE_ASSERT(fldPanelTwinSceneWork, 208);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unk0, 0);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pMesh, 32);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pNode, 40);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unk30, 48);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimState, 96);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimTarget, 104);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimIn, 112);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimOut, 120);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimHold, 128);
+OFFSET_ASSERT(fldPanelTwinSceneWork, pAnimEnd, 136);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unk90, 144);
+OFFSET_ASSERT(fldPanelTwinSceneWork, drawFlags, 192);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unkc2, 194);
+OFFSET_ASSERT(fldPanelTwinSceneWork, isVisible, 196);
+OFFSET_ASSERT(fldPanelTwinSceneWork, unkc5, 197);
+OFFSET_ASSERT(fldPanelTwinSceneWork, stage, 200);
 
-struct fldScreenCapture_tag
+/// Size 0xC8.
+typedef struct fldScreenCapture_tag
 {
-    u8 unk0[16];
-    s64 pTexture;
-    s64 pTextureAux;
-    u8 unk20[162];
-    u8 pad_c2[6];
-};
-SIZE_ASSERT(fldScreenCapture_tag, 200);
-OFFSET_ASSERT(fldScreenCapture_tag, unk0, 0);
-OFFSET_ASSERT(fldScreenCapture_tag, pTexture, 16);
-OFFSET_ASSERT(fldScreenCapture_tag, pTextureAux, 24);
-OFFSET_ASSERT(fldScreenCapture_tag, unk20, 32);
+    u8 unk0[16]; ///< 0x0
+    s64 pTexture; ///< 0x10
+    s64 pTextureAux; ///< 0x18
+    u8 unk20[162]; ///< 0x20
+    u8 pad_c2[6]; ///< 0xC2
+} fldScreenCapture;
+SIZE_ASSERT(fldScreenCapture, 200);
+OFFSET_ASSERT(fldScreenCapture, unk0, 0);
+OFFSET_ASSERT(fldScreenCapture, pTexture, 16);
+OFFSET_ASSERT(fldScreenCapture, pTextureAux, 24);
+OFFSET_ASSERT(fldScreenCapture, unk20, 32);
 
-struct fldSoundHolderOwner_tag
+/// Size 0x50.
+typedef struct fldSoundHolderOwner_tag
 {
-    u8 unk0[72];
-    fldSoundPlayerRef_tag *player;
-};
-SIZE_ASSERT(fldSoundHolderOwner_tag, 80);
-OFFSET_ASSERT(fldSoundHolderOwner_tag, unk0, 0);
-OFFSET_ASSERT(fldSoundHolderOwner_tag, player, 72);
+    u8 unk0[72]; ///< 0x0
+    fldSoundPlayerRef *player; ///< 0x48
+} fldSoundHolderOwner;
+SIZE_ASSERT(fldSoundHolderOwner, 80);
+OFFSET_ASSERT(fldSoundHolderOwner, unk0, 0);
+OFFSET_ASSERT(fldSoundHolderOwner, player, 72);
 
-struct fldSoundHolder_tag
+/// Size 0x50.
+typedef struct fldSoundHolder_tag
 {
-    u8 unk0[72];
-    fldSoundPlayer_tag *player;
-};
-SIZE_ASSERT(fldSoundHolder_tag, 80);
-OFFSET_ASSERT(fldSoundHolder_tag, unk0, 0);
-OFFSET_ASSERT(fldSoundHolder_tag, player, 72);
+    u8 unk0[72]; ///< 0x0
+    fldSoundPlayer_t *player; ///< 0x48
+} fldSoundHolder;
+SIZE_ASSERT(fldSoundHolder, 80);
+OFFSET_ASSERT(fldSoundHolder, unk0, 0);
+OFFSET_ASSERT(fldSoundHolder, player, 72);
 
-struct fldSoundPlayerRef_tag
+/// Size 0x10.
+typedef struct fldSoundPlayerRef_tag
 {
-    u8 unk0[8];
-    s64 pPlayer;
-};
-SIZE_ASSERT(fldSoundPlayerRef_tag, 16);
-OFFSET_ASSERT(fldSoundPlayerRef_tag, unk0, 0);
-OFFSET_ASSERT(fldSoundPlayerRef_tag, pPlayer, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pPlayer; ///< 0x8
+} fldSoundPlayerRef;
+SIZE_ASSERT(fldSoundPlayerRef, 16);
+OFFSET_ASSERT(fldSoundPlayerRef, unk0, 0);
+OFFSET_ASSERT(fldSoundPlayerRef, pPlayer, 8);
 
-struct fldSoundPlayer_tag
+/// Size 0x10.
+typedef struct fldSoundPlayer_tag
 {
-    u8 unk0[8];
-    s64 pPlayer;
-};
-SIZE_ASSERT(fldSoundPlayer_tag, 16);
-OFFSET_ASSERT(fldSoundPlayer_tag, unk0, 0);
-OFFSET_ASSERT(fldSoundPlayer_tag, pPlayer, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pPlayer; ///< 0x8
+} fldSoundPlayer_t;
+SIZE_ASSERT(fldSoundPlayer_t, 16);
+OFFSET_ASSERT(fldSoundPlayer_t, unk0, 0);
+OFFSET_ASSERT(fldSoundPlayer_t, pPlayer, 8);
 
-struct fldTaskActiveState_tag
+/// Size 0xC1.
+typedef struct fldTaskActiveState_tag
 {
-    u8 unk0[192];
-    u8 activeFlags;
-};
-SIZE_ASSERT(fldTaskActiveState_tag, 193);
-OFFSET_ASSERT(fldTaskActiveState_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskActiveState_tag, activeFlags, 192);
+    u8 unk0[192]; ///< 0x0
+    u8 activeFlags; ///< 0xC0
+} fldTaskActiveState;
+SIZE_ASSERT(fldTaskActiveState, 193);
+OFFSET_ASSERT(fldTaskActiveState, unk0, 0);
+OFFSET_ASSERT(fldTaskActiveState, activeFlags, 192);
 
-struct fldTaskPhase_tag
+/// Size 0xC5.
+typedef struct fldTaskPhase_tag
 {
-    u8 unk0[196];
-    u8 phase;
-};
-SIZE_ASSERT(fldTaskPhase_tag, 197);
-OFFSET_ASSERT(fldTaskPhase_tag, unk0, 0);
-OFFSET_ASSERT(fldTaskPhase_tag, phase, 196);
+    u8 unk0[196]; ///< 0x0
+    u8 phase; ///< 0xC4
+} fldTaskPhase;
+SIZE_ASSERT(fldTaskPhase, 197);
+OFFSET_ASSERT(fldTaskPhase, unk0, 0);
+OFFSET_ASSERT(fldTaskPhase, phase, 196);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSoundPoll(fldSoundHolder_tag *a0);
-void fldSoundHolderFree(fldSoundHolderOwner_tag *a0);
-s64 fldDrawScreenRect(s64 a0, fldFadeScreen_tag *a1);
+s64 fldSoundPoll(fldSoundHolder *a0);
+void fldSoundHolderFree(fldSoundHolderOwner *a0);
+s64 fldDrawScreenRect(s64 a0, fldFadeScreen *a1);
 s64 fldGetTaskSize(void);
-void fldCaptureScreenTexture(fldScreenCapture_tag *a0, long double a1);
-u64 *fldAddDrawPacket(fldDrawPacketTask_tag *a0, f32 a1, u32 a2, char *a3, u32 a4);
-s64 fldDrawCapturedScreen(s64 a0, fldDrawCapturedPacket_tag *a1);
-u32 *fldMarukiWipeLoad(fldMarukiWipe_tag *a0, long double a1);
-s64 fldMarukiWipeUpdate(fldMarukiWipeRun_tag *a0);
+void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1);
+u64 *fldAddDrawPacket(fldDrawPacketTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
+s64 fldDrawCapturedScreen(s64 a0, fldDrawCapturedPacket *a1);
+u32 *fldMarukiWipeLoad(fldMarukiWipe *a0, long double a1);
+s64 fldMarukiWipeUpdate(fldMarukiWipeRun *a0);
 void fldNoop_3(void);
-bool fldIsTaskActive(fldTaskActiveState_tag *a0);
-void fldMarukiWipeFree(fldMarukiWipeRes_tag *a0);
-bool fldIsPhaseAdvanced(fldTaskPhase_tag *a0);
-void fldPanelTwinSceneInit(fldPanelTwinSceneWork_tag *a0);
-utlListNodeWork_s *fldIntroUiInit(fldIntroUiState_tag *a0);
-s64 fldSoundPlayerUpdate(gfdTask_tag *a1);
-s64 fldSoundPlayerDestroy(gfdTask_tag *a0);
+bool fldIsTaskActive(fldTaskActiveState *a0);
+void fldMarukiWipeFree(fldMarukiWipeRes *a0);
+bool fldIsPhaseAdvanced(fldTaskPhase *a0);
+void fldPanelTwinSceneInit(fldPanelTwinSceneWork *a0);
+utlListNodeWork_s *fldIntroUiInit(fldIntroUiState *a0);
+s64 fldSoundPlayerUpdate(gfdTask *a1);
+s64 fldSoundPlayerDestroy(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

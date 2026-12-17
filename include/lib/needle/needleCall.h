@@ -3,52 +3,56 @@
 #include "types.h"
 #include "forward.h"
 
-struct needleBufferRegistry_tag
+/// Size 0x20.
+typedef struct needleBufferRegistry_tag
 {
-    u8 unk0[24];
-    s64 pDevice;
-};
-SIZE_ASSERT(needleBufferRegistry_tag, 32);
-OFFSET_ASSERT(needleBufferRegistry_tag, unk0, 0);
-OFFSET_ASSERT(needleBufferRegistry_tag, pDevice, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pDevice; ///< 0x18
+} needleBufferRegistry;
+SIZE_ASSERT(needleBufferRegistry, 32);
+OFFSET_ASSERT(needleBufferRegistry, unk0, 0);
+OFFSET_ASSERT(needleBufferRegistry, pDevice, 24);
 
-struct needleCacheEntryRef_tag
+/// Size 0x28.
+typedef struct needleCacheEntryRef_tag
 {
-    u8 header[8];
-    s32 refCount;
-    u8 unkc[4];
-    s64 pNode;
-    u8 unk18[8];
-    s32 hash;
-    u8 unk24[4];
-};
-SIZE_ASSERT(needleCacheEntryRef_tag, 40);
-OFFSET_ASSERT(needleCacheEntryRef_tag, header, 0);
-OFFSET_ASSERT(needleCacheEntryRef_tag, refCount, 8);
-OFFSET_ASSERT(needleCacheEntryRef_tag, unkc, 12);
-OFFSET_ASSERT(needleCacheEntryRef_tag, pNode, 16);
-OFFSET_ASSERT(needleCacheEntryRef_tag, unk18, 24);
-OFFSET_ASSERT(needleCacheEntryRef_tag, hash, 32);
-OFFSET_ASSERT(needleCacheEntryRef_tag, unk24, 36);
+    u8 header[8]; ///< 0x0
+    s32 refCount; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pNode; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s32 hash; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} needleCacheEntryRef;
+SIZE_ASSERT(needleCacheEntryRef, 40);
+OFFSET_ASSERT(needleCacheEntryRef, header, 0);
+OFFSET_ASSERT(needleCacheEntryRef, refCount, 8);
+OFFSET_ASSERT(needleCacheEntryRef, unkc, 12);
+OFFSET_ASSERT(needleCacheEntryRef, pNode, 16);
+OFFSET_ASSERT(needleCacheEntryRef, unk18, 24);
+OFFSET_ASSERT(needleCacheEntryRef, hash, 32);
+OFFSET_ASSERT(needleCacheEntryRef, unk24, 36);
 
-struct needleCacheHolder_tag
+/// Size 0x20.
+typedef struct needleCacheHolder_tag
 {
-    u8 header[24];
-    s64 pCache;
-};
-SIZE_ASSERT(needleCacheHolder_tag, 32);
-OFFSET_ASSERT(needleCacheHolder_tag, header, 0);
-OFFSET_ASSERT(needleCacheHolder_tag, pCache, 24);
+    u8 header[24]; ///< 0x0
+    s64 pCache; ///< 0x18
+} needleCacheHolder;
+SIZE_ASSERT(needleCacheHolder, 32);
+OFFSET_ASSERT(needleCacheHolder, header, 0);
+OFFSET_ASSERT(needleCacheHolder, pCache, 24);
 
-struct needleResourceLookup_tag
+/// Size 0x20.
+typedef struct needleResourceLookup_tag
 {
-    u8 unk0[24];
-    s64 pEntry;
-};
-SIZE_ASSERT(needleResourceLookup_tag, 32);
-OFFSET_ASSERT(needleResourceLookup_tag, unk0, 0);
-OFFSET_ASSERT(needleResourceLookup_tag, pEntry, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pEntry; ///< 0x18
+} needleResourceLookup;
+SIZE_ASSERT(needleResourceLookup, 32);
+OFFSET_ASSERT(needleResourceLookup, unk0, 0);
+OFFSET_ASSERT(needleResourceLookup, pEntry, 24);
 
-namespace hh { namespace needle { s64 GetHandleArray(needleResourceLookup_tag*a0, long a1, int a2, long*a3, long a4); } }
-namespace hh { namespace needle { s64 GetInputLayout(needleCacheHolder_tag*a0, long a1, long a2, long*a3, long a4); } }
-namespace hh { namespace needle { s64 FindResourceEntry(needleBufferRegistry_tag*owner, unsigned long*key, long*outEntry, long id); } }
+namespace hh { namespace needle { s64 GetHandleArray(needleResourceLookup *a0, long a1, int a2, long *a3, long a4); } }
+namespace hh { namespace needle { s64 GetInputLayout(needleCacheHolder *a0, long a1, long a2, long *a3, long a4); } }
+namespace hh { namespace needle { s64 FindResourceEntry(needleBufferRegistry *owner, unsigned long *key, long *outEntry, long id); } }

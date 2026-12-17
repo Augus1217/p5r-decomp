@@ -4,13 +4,16 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct TimeSpan
+/// Size 0x8.
+class TimeSpan
 {
-    s64 m_unk0;
+public:
+    s64 m_ticks; ///< 0x0
+
     static s64 *GetTicksPerMicroSecond();
     u64 GetTicksPerMilliSecond();
     u64 GetTicksPerSecond();
 };
 } } }
-SIZE_ASSERT(nn_pia_common_TimeSpan, 8);
-OFFSET_ASSERT(nn_pia_common_TimeSpan, m_unk0, 0);
+SIZE_ASSERT(nn::pia::common::TimeSpan, 8);
+OFFSET_ASSERT(nn::pia::common::TimeSpan, m_ticks, 0);

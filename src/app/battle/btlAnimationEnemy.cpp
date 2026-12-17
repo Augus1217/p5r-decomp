@@ -21,7 +21,7 @@ INCLUDE_ASM(_ZN3btl9animation5Enemy6AttackEeeelcc); // __int64 btl::animation::E
 INCLUDE_ASM(_ZN3btl9animation5Enemy8IsAttackEv); // bool btl::animation::Enemy::IsAttack(btl::animation::Enemy *this)
 INCLUDE_ASM(_ZN3btl9animation5Enemy13GetAttackTimeEv); // __int64 btl::animation::Enemy::GetAttackTime(btl::animation::Enemy *this)
 INCLUDE_ASM(_ZN3btl9animation5Enemy14GetAttackSpeedEv); // float btl::animation::Enemy::GetAttackSpeed(btl::animation::Enemy *this)
-INCLUDE_ASM(_ZN3btl9animation5Enemy4MoveEcPN3gfw4Vec3Eee); // __int64 btl::animation::Enemy::Move(btlActionAnimation_tag *, char a2, gfw::Vec3 *a3, long double a4, long double a5)
+INCLUDE_ASM(_ZN3btl9animation5Enemy4MoveEcPN3gfw4Vec3Eee); // __int64 btl::animation::Enemy::Move(btlActionAnimation *, char a2, gfw::Vec3 *a3, long double a4, long double a5)
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsMoveEv); // bool btl::animation::Enemy::IsMove(btl::animation::Enemy *this)
 INCLUDE_ASM(_ZN3btl9animation5Enemy4FireEv); // void btl::animation::Enemy::Fire(btl::animation::Enemy *this)
 INCLUDE_ASM(_ZN3btl9animation5Enemy11GetFireTimeEv); // float btl::animation::Enemy::GetFireTime(btl::animation::Enemy *this)

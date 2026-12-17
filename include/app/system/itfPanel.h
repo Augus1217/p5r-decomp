@@ -3,293 +3,278 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfInputBinding_tag
+/// Size 0x11.
+typedef struct itfInputBinding_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(itfInputBinding_tag, 17);
-OFFSET_ASSERT(itfInputBinding_tag, unk0, 0);
-OFFSET_ASSERT(itfInputBinding_tag, unk10, 16);
-
-struct itfItemSelect_fields
-{
-    itfItemSelectParent_tag *m_pParent;
-    s64 m_pRefHolder;
-    s64 m_pTask;
-    u8 m_unk20[8];
-    itfItemSelectSlot_tag *m_pSlot;
-    u8 m_unk30[40];
-    s64 m_pEntry;
-    s64 m_pRefCounted;
-    s64 m_pRefOwner;
-    s64 m_pHandle;
-    u8 m_unk78[8];
-    itfItemSelectOwner_tag *m_pOwner;
-};
-SIZE_ASSERT(itfItemSelect_fields, 128);
-OFFSET_ASSERT(itfItemSelect_fields, m_pParent, 0);
-OFFSET_ASSERT(itfItemSelect_fields, m_pRefHolder, 8);
-OFFSET_ASSERT(itfItemSelect_fields, m_pTask, 16);
-OFFSET_ASSERT(itfItemSelect_fields, m_unk20, 24);
-OFFSET_ASSERT(itfItemSelect_fields, m_pSlot, 32);
-OFFSET_ASSERT(itfItemSelect_fields, m_unk30, 40);
-OFFSET_ASSERT(itfItemSelect_fields, m_pEntry, 80);
-OFFSET_ASSERT(itfItemSelect_fields, m_pRefCounted, 88);
-OFFSET_ASSERT(itfItemSelect_fields, m_pRefOwner, 96);
-OFFSET_ASSERT(itfItemSelect_fields, m_pHandle, 104);
-OFFSET_ASSERT(itfItemSelect_fields, m_unk78, 112);
-OFFSET_ASSERT(itfItemSelect_fields, m_pOwner, 120);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} itfInputBinding;
+SIZE_ASSERT(itfInputBinding, 17);
+OFFSET_ASSERT(itfInputBinding, unk0, 0);
+OFFSET_ASSERT(itfInputBinding, unk10, 16);
 
 #ifdef __cplusplus
-struct itfItemSelect
+/// Size 0x88.
+class itfItemSelect
 {
-    itfItemSelect_fields fields;
-    virtual ~itfItemSelect();
+public:
+    itfItemSelectParent *m_pParent; ///< 0x8
+    s64 m_pRefHolder; ///< 0x10
+    s64 m_pTask; ///< 0x18
+    s32 m_Cursor; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    itfItemSelectSlot *m_pSlot; ///< 0x28
+    u8 m_unk30[40]; ///< 0x30
+    s64 m_pEntry; ///< 0x58
+    s64 m_pRefCounted; ///< 0x60
+    s64 m_pRefOwner; ///< 0x68
+    s64 m_pHandle; ///< 0x70
+    s32 m_Focus; ///< 0x78
+    u8 m_unk7c[4]; ///< 0x7C
+    itfItemSelectOwner *m_pOwner; ///< 0x80
+
+    virtual u32 *dtor();
     virtual u32 *Delete();
     virtual s64 GetTypeInfo();
+    ~itfItemSelect();
 };
-#else
-struct itfItemSelect
-{
-    itfItemSelect_vtbl *__vftable;
-    itfItemSelect_fields fields;
-};
-#endif
 SIZE_ASSERT(itfItemSelect, 136);
-OFFSET_ASSERT(itfItemSelect, fields, 8);
+OFFSET_ASSERT(itfItemSelect, m_pParent, 8);
+OFFSET_ASSERT(itfItemSelect, m_pRefHolder, 16);
+OFFSET_ASSERT(itfItemSelect, m_pTask, 24);
+OFFSET_ASSERT(itfItemSelect, m_Cursor, 32);
+OFFSET_ASSERT(itfItemSelect, m_unk24, 36);
+OFFSET_ASSERT(itfItemSelect, m_pSlot, 40);
+OFFSET_ASSERT(itfItemSelect, m_unk30, 48);
+OFFSET_ASSERT(itfItemSelect, m_pEntry, 88);
+OFFSET_ASSERT(itfItemSelect, m_pRefCounted, 96);
+OFFSET_ASSERT(itfItemSelect, m_pRefOwner, 104);
+OFFSET_ASSERT(itfItemSelect, m_pHandle, 112);
+OFFSET_ASSERT(itfItemSelect, m_Focus, 120);
+OFFSET_ASSERT(itfItemSelect, m_unk7c, 124);
+OFFSET_ASSERT(itfItemSelect, m_pOwner, 128);
+#endif
 
-struct itfItemSelectOwnerEntry_tag
+/// Size 0x20.
+typedef struct itfItemSelectOwnerEntry_tag
 {
-    u8 unk0[24];
-    s64 pFunc;
-};
-SIZE_ASSERT(itfItemSelectOwnerEntry_tag, 32);
-OFFSET_ASSERT(itfItemSelectOwnerEntry_tag, unk0, 0);
-OFFSET_ASSERT(itfItemSelectOwnerEntry_tag, pFunc, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pFunc; ///< 0x18
+} itfItemSelectOwnerEntry;
+SIZE_ASSERT(itfItemSelectOwnerEntry, 32);
+OFFSET_ASSERT(itfItemSelectOwnerEntry, unk0, 0);
+OFFSET_ASSERT(itfItemSelectOwnerEntry, pFunc, 24);
 
-struct itfItemSelectOwner_tag
+/// Size 0x8.
+typedef struct itfItemSelectOwner_tag
 {
-    itfItemSelectOwnerEntry_tag *pEntry;
-};
-SIZE_ASSERT(itfItemSelectOwner_tag, 8);
-OFFSET_ASSERT(itfItemSelectOwner_tag, pEntry, 0);
+    itfItemSelectOwnerEntry *pEntry; ///< 0x0
+} itfItemSelectOwner;
+SIZE_ASSERT(itfItemSelectOwner, 8);
+OFFSET_ASSERT(itfItemSelectOwner, pEntry, 0);
 
-struct itfItemSelectParentEntry_tag
+/// Size 0x20.
+typedef struct itfItemSelectParentEntry_tag
 {
-    u8 unk0[24];
-    s64 pFunc;
-};
-SIZE_ASSERT(itfItemSelectParentEntry_tag, 32);
-OFFSET_ASSERT(itfItemSelectParentEntry_tag, unk0, 0);
-OFFSET_ASSERT(itfItemSelectParentEntry_tag, pFunc, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pFunc; ///< 0x18
+} itfItemSelectParentEntry;
+SIZE_ASSERT(itfItemSelectParentEntry, 32);
+OFFSET_ASSERT(itfItemSelectParentEntry, unk0, 0);
+OFFSET_ASSERT(itfItemSelectParentEntry, pFunc, 24);
 
-struct itfItemSelectParent_tag
+/// Size 0x8.
+typedef struct itfItemSelectParent_tag
 {
-    itfItemSelectParentEntry_tag *pEntry;
-};
-SIZE_ASSERT(itfItemSelectParent_tag, 8);
-OFFSET_ASSERT(itfItemSelectParent_tag, pEntry, 0);
+    itfItemSelectParentEntry *pEntry; ///< 0x0
+} itfItemSelectParent;
+SIZE_ASSERT(itfItemSelectParent, 8);
+OFFSET_ASSERT(itfItemSelectParent, pEntry, 0);
 
-struct itfItemSelectSlotData_tag
+/// Size 0x20.
+typedef struct itfItemSelectSlotData_tag
 {
-    u8 unk0[24];
-    s64 unk18;
-};
-SIZE_ASSERT(itfItemSelectSlotData_tag, 32);
-OFFSET_ASSERT(itfItemSelectSlotData_tag, unk0, 0);
-OFFSET_ASSERT(itfItemSelectSlotData_tag, unk18, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+} itfItemSelectSlotData;
+SIZE_ASSERT(itfItemSelectSlotData, 32);
+OFFSET_ASSERT(itfItemSelectSlotData, unk0, 0);
+OFFSET_ASSERT(itfItemSelectSlotData, unk18, 24);
 
-struct itfItemSelectSlot_tag
+/// Size 0x8.
+typedef struct itfItemSelectSlot_tag
 {
-    itfItemSelectSlotData_tag *unk0;
-};
-SIZE_ASSERT(itfItemSelectSlot_tag, 8);
-OFFSET_ASSERT(itfItemSelectSlot_tag, unk0, 0);
+    itfItemSelectSlotData *unk0; ///< 0x0
+} itfItemSelectSlot;
+SIZE_ASSERT(itfItemSelectSlot, 8);
+OFFSET_ASSERT(itfItemSelectSlot, unk0, 0);
 
-struct itfItemSelect_vtbl
+/// Size 0x18.
+typedef struct itfPanelMapObjectSlotData_tag
 {
-    u32 *(*dtor)(void);
-    u32 *(*Delete)(void);
-    s64(*GetTypeInfo)(void);
-};
-SIZE_ASSERT(itfItemSelect_vtbl, 24);
-OFFSET_ASSERT(itfItemSelect_vtbl, dtor, 0);
-OFFSET_ASSERT(itfItemSelect_vtbl, Delete, 8);
-OFFSET_ASSERT(itfItemSelect_vtbl, GetTypeInfo, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} itfPanelMapObjectSlotData;
+SIZE_ASSERT(itfPanelMapObjectSlotData, 24);
+OFFSET_ASSERT(itfPanelMapObjectSlotData, unk0, 0);
+OFFSET_ASSERT(itfPanelMapObjectSlotData, unk10, 16);
 
-struct itfPanelMapObjectSlotData_tag
+/// Size 0x8.
+typedef struct itfPanelMapObjectSlot_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(itfPanelMapObjectSlotData_tag, 24);
-OFFSET_ASSERT(itfPanelMapObjectSlotData_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapObjectSlotData_tag, unk10, 16);
-
-struct itfPanelMapObjectSlot_tag
-{
-    itfPanelMapObjectSlotData_tag *unk0;
-};
-SIZE_ASSERT(itfPanelMapObjectSlot_tag, 8);
-OFFSET_ASSERT(itfPanelMapObjectSlot_tag, unk0, 0);
+    itfPanelMapObjectSlotData *unk0; ///< 0x0
+} itfPanelMapObjectSlot;
+SIZE_ASSERT(itfPanelMapObjectSlot, 8);
+OFFSET_ASSERT(itfPanelMapObjectSlot, unk0, 0);
 
 #ifdef __cplusplus
-struct itfPanelMapObject_tag
+/// Size 0x78.
+class itfPanelMapObject_tag
 {
-    itfPanelMapObjectSlot_tag *pSlot;
-    u8 unk10[72];
-    s64 pRefObject;
-    itfInputBinding_tag *pBinding;
-    void *pBindingList;
-    s64 handle;
+public:
+    itfPanelMapObjectSlot *pSlot; ///< 0x8
+    u8 unk10[72]; ///< 0x10
+    s64 pRefObject; ///< 0x58
+    itfInputBinding *pBinding; ///< 0x60
+    void *pBindingList; ///< 0x68
+    s64 handle; ///< 0x70
+
     virtual ~itfPanelMapObject_tag();
 };
-#else
-struct itfPanelMapObject_tag
-{
-    itfPanelMapObject_tag_vtbl *__vftable;
-    itfPanelMapObjectSlot_tag *pSlot;
-    u8 unk10[72];
-    s64 pRefObject;
-    itfInputBinding_tag *pBinding;
-    void *pBindingList;
-    s64 handle;
-};
+SIZE_ASSERT(itfPanelMapObject, 120);
+OFFSET_ASSERT(itfPanelMapObject, pSlot, 8);
+OFFSET_ASSERT(itfPanelMapObject, unk10, 16);
+OFFSET_ASSERT(itfPanelMapObject, pRefObject, 88);
+OFFSET_ASSERT(itfPanelMapObject, pBinding, 96);
+OFFSET_ASSERT(itfPanelMapObject, pBindingList, 104);
+OFFSET_ASSERT(itfPanelMapObject, handle, 112);
 #endif
-SIZE_ASSERT(itfPanelMapObject_tag, 120);
-OFFSET_ASSERT(itfPanelMapObject_tag, pSlot, 8);
-OFFSET_ASSERT(itfPanelMapObject_tag, unk10, 16);
-OFFSET_ASSERT(itfPanelMapObject_tag, pRefObject, 88);
-OFFSET_ASSERT(itfPanelMapObject_tag, pBinding, 96);
-OFFSET_ASSERT(itfPanelMapObject_tag, pBindingList, 104);
-OFFSET_ASSERT(itfPanelMapObject_tag, handle, 112);
 
-struct itfPanelMapObject_tag_vtbl
+/// Size 0x40.
+typedef struct itfPanelMapRefData_tag
 {
-    void *vf0;
-    void *vf1;
-    s64(*vf2)(itfPanelMapObject_tag *);
-};
-SIZE_ASSERT(itfPanelMapObject_tag_vtbl, 24);
-OFFSET_ASSERT(itfPanelMapObject_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(itfPanelMapObject_tag_vtbl, vf1, 8);
-OFFSET_ASSERT(itfPanelMapObject_tag_vtbl, vf2, 16);
+    u8 unk0[2]; ///< 0x0
+    s16 state; ///< 0x2
+    u8 unk4[52]; ///< 0x4
+    s64 pSlotMsg; ///< 0x38
+} itfPanelMapRefData;
+SIZE_ASSERT(itfPanelMapRefData, 64);
+OFFSET_ASSERT(itfPanelMapRefData, unk0, 0);
+OFFSET_ASSERT(itfPanelMapRefData, state, 2);
+OFFSET_ASSERT(itfPanelMapRefData, unk4, 4);
+OFFSET_ASSERT(itfPanelMapRefData, pSlotMsg, 56);
 
-struct itfPanelMapRefData_tag
+/// Size 0x58.
+typedef struct itfPanelMapRef_tag
 {
-    u8 unk0[2];
-    s16 state;
-    u8 unk4[52];
-    s64 pSlotMsg;
-};
-SIZE_ASSERT(itfPanelMapRefData_tag, 64);
-OFFSET_ASSERT(itfPanelMapRefData_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapRefData_tag, state, 2);
-OFFSET_ASSERT(itfPanelMapRefData_tag, unk4, 4);
-OFFSET_ASSERT(itfPanelMapRefData_tag, pSlotMsg, 56);
+    u8 unk0[72]; ///< 0x0
+    itfPanelMapRefData *pRefData; ///< 0x48
+    s64 unk50; ///< 0x50
+} itfPanelMapRef;
+SIZE_ASSERT(itfPanelMapRef, 88);
+OFFSET_ASSERT(itfPanelMapRef, unk0, 0);
+OFFSET_ASSERT(itfPanelMapRef, pRefData, 72);
+OFFSET_ASSERT(itfPanelMapRef, unk50, 80);
 
-struct itfPanelMapRef_tag
+/// Size 0x10.
+typedef struct itfPanelMapViewEntry_tag
 {
-    u8 unk0[72];
-    itfPanelMapRefData_tag *pRefData;
-    s64 unk50;
-};
-SIZE_ASSERT(itfPanelMapRef_tag, 88);
-OFFSET_ASSERT(itfPanelMapRef_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapRef_tag, pRefData, 72);
-OFFSET_ASSERT(itfPanelMapRef_tag, unk50, 80);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputHandle; ///< 0x8
+} itfPanelMapViewEntry;
+SIZE_ASSERT(itfPanelMapViewEntry, 16);
+OFFSET_ASSERT(itfPanelMapViewEntry, unk0, 0);
+OFFSET_ASSERT(itfPanelMapViewEntry, pInputHandle, 8);
 
-struct itfPanelMapViewEntry_tag
+/// Size 0x70.
+typedef struct itfPanelMapView_tag
 {
-    u8 unk0[8];
-    s64 pInputHandle;
-};
-SIZE_ASSERT(itfPanelMapViewEntry_tag, 16);
-OFFSET_ASSERT(itfPanelMapViewEntry_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapViewEntry_tag, pInputHandle, 8);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pButtons; ///< 0x10
+    s64 buttonCount; ///< 0x18
+    u8 unk20[72]; ///< 0x20
+    itfPanelMapViewEntry *pEntries; ///< 0x68
+} itfPanelMapView;
+SIZE_ASSERT(itfPanelMapView, 112);
+OFFSET_ASSERT(itfPanelMapView, pVtbl, 0);
+OFFSET_ASSERT(itfPanelMapView, unk8, 8);
+OFFSET_ASSERT(itfPanelMapView, pButtons, 16);
+OFFSET_ASSERT(itfPanelMapView, buttonCount, 24);
+OFFSET_ASSERT(itfPanelMapView, unk20, 32);
+OFFSET_ASSERT(itfPanelMapView, pEntries, 104);
 
-struct itfPanelMapView_tag
+/// Size 0x3608.
+typedef struct itfPanelMapWork_tag
 {
-    u8 unk0[16];
-    s64 pButtons;
-    s64 buttonCount;
-    u8 unk20[72];
-    itfPanelMapViewEntry_tag *pEntries;
-};
-SIZE_ASSERT(itfPanelMapView_tag, 112);
-OFFSET_ASSERT(itfPanelMapView_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapView_tag, pButtons, 16);
-OFFSET_ASSERT(itfPanelMapView_tag, buttonCount, 24);
-OFFSET_ASSERT(itfPanelMapView_tag, unk20, 32);
-OFFSET_ASSERT(itfPanelMapView_tag, pEntries, 104);
+    s8 flags; ///< 0x0
+    u8 unk1[1]; ///< 0x1
+    s16 unk2; ///< 0x2
+    s32 unk4; ///< 0x4
+    s32 unk8; ///< 0x8
+    s32 poseCol; ///< 0xC
+    s32 poseRow; ///< 0x10
+    s32 unk14; ///< 0x14
+    s32 cursorIndex; ///< 0x18
+    f32 originX; ///< 0x1C
+    f32 originY; ///< 0x20
+    f32 unk24; ///< 0x24
+    f32 unk28; ///< 0x28
+    f32 unk2c; ///< 0x2C
+    f32 unk30; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 unk38; ///< 0x38
+    u8 unk40[13568]; ///< 0x40
+    s32 moveStep; ///< 0x3540
+    f32 animValue; ///< 0x3544
+    f32 animTarget; ///< 0x3548
+    u8 unk354c[4]; ///< 0x354C
+    s32 maxIndex; ///< 0x3550
+    u8 unk3554[164]; ///< 0x3554
+    s64 pCallback; ///< 0x35F8
+    s64 callbackArg; ///< 0x3600
+} itfPanelMapWork;
+SIZE_ASSERT(itfPanelMapWork, 13832);
+OFFSET_ASSERT(itfPanelMapWork, flags, 0);
+OFFSET_ASSERT(itfPanelMapWork, unk1, 1);
+OFFSET_ASSERT(itfPanelMapWork, unk2, 2);
+OFFSET_ASSERT(itfPanelMapWork, unk4, 4);
+OFFSET_ASSERT(itfPanelMapWork, unk8, 8);
+OFFSET_ASSERT(itfPanelMapWork, poseCol, 12);
+OFFSET_ASSERT(itfPanelMapWork, poseRow, 16);
+OFFSET_ASSERT(itfPanelMapWork, unk14, 20);
+OFFSET_ASSERT(itfPanelMapWork, cursorIndex, 24);
+OFFSET_ASSERT(itfPanelMapWork, originX, 28);
+OFFSET_ASSERT(itfPanelMapWork, originY, 32);
+OFFSET_ASSERT(itfPanelMapWork, unk24, 36);
+OFFSET_ASSERT(itfPanelMapWork, unk28, 40);
+OFFSET_ASSERT(itfPanelMapWork, unk2c, 44);
+OFFSET_ASSERT(itfPanelMapWork, unk30, 48);
+OFFSET_ASSERT(itfPanelMapWork, unk34, 52);
+OFFSET_ASSERT(itfPanelMapWork, unk38, 56);
+OFFSET_ASSERT(itfPanelMapWork, unk40, 64);
+OFFSET_ASSERT(itfPanelMapWork, moveStep, 13632);
+OFFSET_ASSERT(itfPanelMapWork, animValue, 13636);
+OFFSET_ASSERT(itfPanelMapWork, animTarget, 13640);
+OFFSET_ASSERT(itfPanelMapWork, unk354c, 13644);
+OFFSET_ASSERT(itfPanelMapWork, maxIndex, 13648);
+OFFSET_ASSERT(itfPanelMapWork, unk3554, 13652);
+OFFSET_ASSERT(itfPanelMapWork, pCallback, 13816);
+OFFSET_ASSERT(itfPanelMapWork, callbackArg, 13824);
 
-struct itfPanelMapWork_tag
-{
-    u8 unk0[2];
-    s16 unk2;
-    s32 unk4;
-    s32 unk8;
-    s32 poseCol;
-    s32 poseRow;
-    s32 unk14;
-    s32 cursorIndex;
-    f32 originX;
-    f32 originY;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2c;
-    f32 unk30;
-    u8 unk34[4];
-    s64 unk38;
-    u8 unk40[13568];
-    s32 moveStep;
-    f32 animValue;
-    f32 animTarget;
-    u8 unk354c[4];
-    s32 maxIndex;
-    u8 unk3554[164];
-    s64 pCallback;
-    s64 callbackArg;
-};
-SIZE_ASSERT(itfPanelMapWork_tag, 13832);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk0, 0);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk2, 2);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk4, 4);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk8, 8);
-OFFSET_ASSERT(itfPanelMapWork_tag, poseCol, 12);
-OFFSET_ASSERT(itfPanelMapWork_tag, poseRow, 16);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk14, 20);
-OFFSET_ASSERT(itfPanelMapWork_tag, cursorIndex, 24);
-OFFSET_ASSERT(itfPanelMapWork_tag, originX, 28);
-OFFSET_ASSERT(itfPanelMapWork_tag, originY, 32);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk24, 36);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk28, 40);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk2c, 44);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk30, 48);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk34, 52);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk38, 56);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk40, 64);
-OFFSET_ASSERT(itfPanelMapWork_tag, moveStep, 13632);
-OFFSET_ASSERT(itfPanelMapWork_tag, animValue, 13636);
-OFFSET_ASSERT(itfPanelMapWork_tag, animTarget, 13640);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk354c, 13644);
-OFFSET_ASSERT(itfPanelMapWork_tag, maxIndex, 13648);
-OFFSET_ASSERT(itfPanelMapWork_tag, unk3554, 13652);
-OFFSET_ASSERT(itfPanelMapWork_tag, pCallback, 13816);
-OFFSET_ASSERT(itfPanelMapWork_tag, callbackArg, 13824);
-
+/// Size 0x8.
 struct sub_F00610_ret_t
 {
-    sub_F00610_ret_t_0_t *pTaskCtx;
+    sub_F00610_ret_t_0_t *pTaskCtx; ///< 0x0
 };
 SIZE_ASSERT(sub_F00610_ret_t, 8);
 OFFSET_ASSERT(sub_F00610_ret_t, pTaskCtx, 0);
 
+/// Size 0x11.
 struct sub_F00610_ret_t_0_t
 {
-    u8 unk0[16];
-    u8 unk10;
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_F00610_ret_t_0_t, 17);
 OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk0, 0);
@@ -298,24 +283,32 @@ OFFSET_ASSERT(sub_F00610_ret_t_0_t, unk10, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void itfPanelMapItemPose(itfPanelMapWork_tag *a0, s32 a1, s32 a2, s32 a3, f32 *a4);
+void itfPanelMapItemPose(itfPanelMapWork *a0, s32 a1, s32 a2, s32 a3, f32 *a4);
 s64 itfSelectParticleTaskStart(s64 a1, s64 a1_);
-s64 itfSelectParticleTaskUpdate(gfdTask_tag *a0);
-void **itfTaskFinish(gfdTask_tag *a0);
+s64 itfSelectParticleTaskUpdate(gfdTask *a0);
+void **itfTaskFinish(gfdTask *a0);
 s64 itfPanelMapGetEnabled(void);
-void itfPanelMapRequestOpen(itfPanelMapRef_tag *a0);
-bool itfPanelMapRefCheckOverflow(itfPanelMapRef_tag *a0);
-void itfPanelMapSetSelectIndex(itfPanelMapRef_tag *a0, s32 a1, s32 a2);
-s64 itfPanelMapRefSetFrame(itfPanelMapRef_tag *a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 itfPanelMapRefSetSelect(itfPanelMapRef_tag *a0, s32 a1, s32 a2);
-void itfPanelMapRequestClose(itfPanelMapRef_tag *a0);
+void itfPanelMapRequestOpen(itfPanelMapRef *a0);
+bool itfPanelMapRefCheckOverflow(itfPanelMapRef *a0);
+void itfPanelMapSetSelectIndex(itfPanelMapRef *a0, s32 a1, s32 a2);
+s64 itfPanelMapRefSetFrame(itfPanelMapRef *a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
+s64 itfPanelMapRefSetSelect(itfPanelMapRef *a0, s32 a1, s32 a2);
+void itfPanelMapRequestClose(itfPanelMapRef *a0);
 s64 itfPanelMapSelectTaskAbsent(void);
-s64 itfPanelMapSetSelectNo(itfPanelMapRef_tag *a0, s32 a1);
-s64 itfMsgProgWindowCreate(itfPanelMapObject_tag *a0);
+s64 itfPanelMapSetSelectNo(itfPanelMapRef *a0, s32 a1);
+#ifdef __cplusplus
+s64 itfMsgProgWindowCreate(itfPanelMapObject *a0);
+#else
+s64 itfMsgProgWindowCreate(void *a0);
+#endif
 s64 itfPanelMapGetPersonaStatusSlot(s64 a1);
 sub_F00610_ret_t *itfPanelMapGetTaskContextSlot(s64 a1);
-u32 *itfPanelMapObjectSetupInput(itfPanelMapObject_tag *a0, s32 a1);
-void itfPanelMapViewUpdateButtons(itfPanelMapView_tag *a0, itfPanelMapWork_tag *a1);
+#ifdef __cplusplus
+u32 *itfPanelMapObjectSetupInput(itfPanelMapObject *a0, s32 a1);
+#else
+u32 *itfPanelMapObjectSetupInput(void *a0, s32 a1);
+#endif
+void itfPanelMapViewUpdateButtons(itfPanelMapView *a0, itfPanelMapWork *a1);
 #ifdef __cplusplus
 }
 #endif

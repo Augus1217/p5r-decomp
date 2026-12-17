@@ -3,156 +3,165 @@
 #include "types.h"
 #include "forward.h"
 
-struct scrMessageTable_tag
+/// Size 0x18.
+typedef struct scrMessageTable_tag
 {
-    u8 unk0[8];
-    s32 messageNum;
-    u8 unkc[4];
-    s32 firstId;
-    u8 unk14[4];
-};
-SIZE_ASSERT(scrMessageTable_tag, 24);
-OFFSET_ASSERT(scrMessageTable_tag, unk0, 0);
-OFFSET_ASSERT(scrMessageTable_tag, messageNum, 8);
-OFFSET_ASSERT(scrMessageTable_tag, unkc, 12);
-OFFSET_ASSERT(scrMessageTable_tag, firstId, 16);
-OFFSET_ASSERT(scrMessageTable_tag, unk14, 20);
+    u8 unk0[8]; ///< 0x0
+    s32 messageNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s32 firstId; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} scrMessageTable;
+SIZE_ASSERT(scrMessageTable, 24);
+OFFSET_ASSERT(scrMessageTable, unk0, 0);
+OFFSET_ASSERT(scrMessageTable, messageNum, 8);
+OFFSET_ASSERT(scrMessageTable, unkc, 12);
+OFFSET_ASSERT(scrMessageTable, firstId, 16);
+OFFSET_ASSERT(scrMessageTable, unk14, 20);
 
-struct scrProcessSearchData_tag
+/// Size 0x18.
+typedef struct scrProcessSearchData_tag
 {
-    u8 unk0[16];
-    s32 searchIndex;
-    u8 unk14[4];
-};
-SIZE_ASSERT(scrProcessSearchData_tag, 24);
-OFFSET_ASSERT(scrProcessSearchData_tag, unk0, 0);
-OFFSET_ASSERT(scrProcessSearchData_tag, searchIndex, 16);
-OFFSET_ASSERT(scrProcessSearchData_tag, unk14, 20);
+    u8 unk0[16]; ///< 0x0
+    s32 searchIndex; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} scrProcessSearchData;
+SIZE_ASSERT(scrProcessSearchData, 24);
+OFFSET_ASSERT(scrProcessSearchData, unk0, 0);
+OFFSET_ASSERT(scrProcessSearchData, searchIndex, 16);
+OFFSET_ASSERT(scrProcessSearchData, unk14, 20);
 
-struct scrProcessStartData_tag
+/// Size 0x8.
+typedef struct scrProcessStartData_tag
 {
-    u8 unk0[4];
-    s32 startId;
-};
-SIZE_ASSERT(scrProcessStartData_tag, 8);
-OFFSET_ASSERT(scrProcessStartData_tag, unk0, 0);
-OFFSET_ASSERT(scrProcessStartData_tag, startId, 4);
+    s32 procId; ///< 0x0
+    s32 startId; ///< 0x4
+} scrProcessStartData;
+SIZE_ASSERT(scrProcessStartData, 8);
+OFFSET_ASSERT(scrProcessStartData, procId, 0);
+OFFSET_ASSERT(scrProcessStartData, startId, 4);
 
-struct scrScriptProcessBinaryHeader_tag
+/// Size 0x20.
+typedef struct scrScriptProcessBinaryHeader_tag
 {
-    u8 unk0[2];
-    s16 version;
-    s32 fileSize;
-    s32 magic;
-    s32 dataSize;
-    s32 sectionCount;
-    s16 procCount;
-    s16 labelCount;
-    s16 typeCount;
-    s16 stringCount;
-    s32 codeSize;
-};
-SIZE_ASSERT(scrScriptProcessBinaryHeader_tag, 32);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, version, 2);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, fileSize, 4);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, magic, 8);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, dataSize, 12);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, sectionCount, 16);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, procCount, 20);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, labelCount, 22);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, typeCount, 24);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, stringCount, 26);
-OFFSET_ASSERT(scrScriptProcessBinaryHeader_tag, codeSize, 28);
+    u8 unk0[2]; ///< 0x0
+    s16 version; ///< 0x2
+    s32 fileSize; ///< 0x4
+    s32 magic; ///< 0x8
+    s32 dataSize; ///< 0xC
+    s32 sectionCount; ///< 0x10
+    s16 procCount; ///< 0x14
+    s16 labelCount; ///< 0x16
+    s16 typeCount; ///< 0x18
+    s16 stringCount; ///< 0x1A
+    s32 codeSize; ///< 0x1C
+} scrScriptProcessBinaryHeader;
+SIZE_ASSERT(scrScriptProcessBinaryHeader, 32);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, unk0, 0);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, version, 2);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, fileSize, 4);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, magic, 8);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, dataSize, 12);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, sectionCount, 16);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, procCount, 20);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, labelCount, 22);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, typeCount, 24);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, stringCount, 26);
+OFFSET_ASSERT(scrScriptProcessBinaryHeader, codeSize, 28);
 
-struct scrScriptProcessHeaderCreate_tag
+/// Size 0x18.
+typedef struct scrScriptProcessHeaderCreate_tag
 {
-    u8 unk0[20];
-    s16 procCount;
-    s16 labelCount;
-};
-SIZE_ASSERT(scrScriptProcessHeaderCreate_tag, 24);
-OFFSET_ASSERT(scrScriptProcessHeaderCreate_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptProcessHeaderCreate_tag, procCount, 20);
-OFFSET_ASSERT(scrScriptProcessHeaderCreate_tag, labelCount, 22);
+    u8 unk0[20]; ///< 0x0
+    s16 procCount; ///< 0x14
+    s16 labelCount; ///< 0x16
+} scrScriptProcessHeaderCreate;
+SIZE_ASSERT(scrScriptProcessHeaderCreate, 24);
+OFFSET_ASSERT(scrScriptProcessHeaderCreate, unk0, 0);
+OFFSET_ASSERT(scrScriptProcessHeaderCreate, procCount, 20);
+OFFSET_ASSERT(scrScriptProcessHeaderCreate, labelCount, 22);
 
-struct scrScriptProcessHeader_tag
+/// Size 0x20.
+typedef struct scrScriptProcessHeader_tag
 {
-    u8 unk0[2];
-    s16 unk2;
-    s32 unk4;
-    s32 magic;
-    s32 dataSize;
-    s32 sectionCount;
-    s16 unk14;
-    s16 unk16;
-    s16 unk18;
-    s16 unk1a;
-    s32 unk1c;
-};
-SIZE_ASSERT(scrScriptProcessHeader_tag, 32);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk2, 2);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk4, 4);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, magic, 8);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, dataSize, 12);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, sectionCount, 16);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk14, 20);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk16, 22);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk18, 24);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk1a, 26);
-OFFSET_ASSERT(scrScriptProcessHeader_tag, unk1c, 28);
+    u8 unk0[2]; ///< 0x0
+    s16 unk2; ///< 0x2
+    s32 unk4; ///< 0x4
+    s32 magic; ///< 0x8
+    s32 dataSize; ///< 0xC
+    s32 sectionCount; ///< 0x10
+    s16 unk14; ///< 0x14
+    s16 unk16; ///< 0x16
+    s16 unk18; ///< 0x18
+    s16 unk1a; ///< 0x1A
+    s32 unk1c; ///< 0x1C
+} scrScriptProcessHeader;
+SIZE_ASSERT(scrScriptProcessHeader, 32);
+OFFSET_ASSERT(scrScriptProcessHeader, unk0, 0);
+OFFSET_ASSERT(scrScriptProcessHeader, unk2, 2);
+OFFSET_ASSERT(scrScriptProcessHeader, unk4, 4);
+OFFSET_ASSERT(scrScriptProcessHeader, magic, 8);
+OFFSET_ASSERT(scrScriptProcessHeader, dataSize, 12);
+OFFSET_ASSERT(scrScriptProcessHeader, sectionCount, 16);
+OFFSET_ASSERT(scrScriptProcessHeader, unk14, 20);
+OFFSET_ASSERT(scrScriptProcessHeader, unk16, 22);
+OFFSET_ASSERT(scrScriptProcessHeader, unk18, 24);
+OFFSET_ASSERT(scrScriptProcessHeader, unk1a, 26);
+OFFSET_ASSERT(scrScriptProcessHeader, unk1c, 28);
 
-struct scrScriptProcessObject_tag
+/// Size 0x50.
+typedef struct scrScriptProcessObject_tag
 {
-    u8 unk0[72];
-    s64 pHandles;
-};
-SIZE_ASSERT(scrScriptProcessObject_tag, 80);
-OFFSET_ASSERT(scrScriptProcessObject_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptProcessObject_tag, pHandles, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pHandles; ///< 0x48
+} scrScriptProcessObject;
+SIZE_ASSERT(scrScriptProcessObject, 80);
+OFFSET_ASSERT(scrScriptProcessObject, unk0, 0);
+OFFSET_ASSERT(scrScriptProcessObject, pHandles, 72);
 
-struct scrScriptProcessWork_tag
+/// Size 0x21C.
+typedef struct scrScriptProcessWork_tag
 {
-    u8 unk0[536];
-    s32 status;
-};
-SIZE_ASSERT(scrScriptProcessWork_tag, 540);
-OFFSET_ASSERT(scrScriptProcessWork_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptProcessWork_tag, status, 536);
+    u8 unk0[536]; ///< 0x0
+    s32 status; ///< 0x218
+} scrScriptProcessWork;
+SIZE_ASSERT(scrScriptProcessWork, 540);
+OFFSET_ASSERT(scrScriptProcessWork, unk0, 0);
+OFFSET_ASSERT(scrScriptProcessWork, status, 536);
 
-struct scrScriptSectionInfo_tag
+/// Size 0xC.
+typedef struct scrScriptSectionInfo_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(scrScriptSectionInfo_tag, 12);
-OFFSET_ASSERT(scrScriptSectionInfo_tag, unk0, 0);
-OFFSET_ASSERT(scrScriptSectionInfo_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} scrScriptSectionInfo;
+SIZE_ASSERT(scrScriptSectionInfo, 12);
+OFFSET_ASSERT(scrScriptSectionInfo, unk0, 0);
+OFFSET_ASSERT(scrScriptSectionInfo, count, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void scrScriptProcessInitializeNop(void);
-s64 scrCreateHandle(scrScriptProcessHeaderCreate_tag *a0, scrScriptSectionInfo_tag *a1, s64 a2, s64 a3, s64 a4, void *a5, s64 a6, u32 a7);
-gfdTask_tag *scrStartScriptFromData(s32 priority, void *scrdata, s32 startproc);
-scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData_tag *a0, s32 startproc);
-gfdTask_tag *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc);
+s64 scrCreateHandle(scrScriptProcessHeaderCreate *a0, scrScriptSectionInfo *a1, s64 a2, s64 a3, s64 a4, void *a5, s64 a6, u32 a7);
+gfdTask *scrStartScriptFromData(s32 priority, void *scrdata, s32 startproc);
+scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData *a0, s32 startproc);
+gfdTask *scrStartScriptFromDataClone(s32 priority, void *scrdata, s32 scrsize, s32 startproc);
 scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, s32 index);
 s64 scrReleaseScript(scrTaskWork_s *a0);
 s64 scrScriptProcessSearchHandleByName(const char *name);
-s64 scrScriptProcessGetStartProc(scrScriptProcessWork_tag *a0);
-s32 scrSearchProcedureName(scrProcessSearchData_tag *a0, char *procname);
-bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader_tag *a0);
-s64 scrGetProcedureNums(scrScriptProcessHeader_tag *a0);
-s64 scrGetProcedureName(scrScriptProcessHeader_tag *a0, s32 a1);
-void *scrGetMessageDataFromData(scrMessageTable_tag *a0);
-s64 scrScriptProcessGetTaskMessageId(gfdTask_tag *a1);
-void scrSetUserData(gfdTask_tag *id, void *p);
-void scrScriptProcessSetUserDataEx(scrScriptProcessObject_tag *a0, s32 a1, s64 a2);
-void scrScriptShutdown(gfdTask_tag *id);
+s64 scrScriptProcessGetStartProc(scrScriptProcessWork *a0);
+s32 scrSearchProcedureName(scrProcessSearchData *a0, char *procname);
+bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader *a0);
+s64 scrGetProcedureNums(scrScriptProcessHeader *a0);
+s64 scrGetProcedureName(scrScriptProcessHeader *a0, s32 a1);
+void *scrGetMessageDataFromData(scrMessageTable *a0);
+s64 scrScriptProcessGetTaskMessageId(gfdTask *a1);
+void scrSetUserData(gfdTask *id, void *p);
+void scrScriptProcessSetUserDataEx(scrScriptProcessObject *a0, s32 a1, s64 a2);
+void scrScriptShutdown(gfdTask *id);
 s32 scrRunScript(scrTaskWork_s *h);
-s64 scrScriptUpdate(gfdTask_tag *id, f32 deltaTime);
+s64 scrScriptUpdate(gfdTask *id, f32 deltaTime);
 #ifdef __cplusplus
 }
 #endif

@@ -5,178 +5,80 @@
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btAxisSweep3.h"
 
-struct bulletCollisionShape_fields
+/// Size 0x20.
+class bulletCollisionShape : public bulletConvexInternalShape
 {
-    bulletConvexInternalShape_fields base;
-};
-SIZE_ASSERT(bulletCollisionShape_fields, 20);
-OFFSET_ASSERT(bulletCollisionShape_fields, base, 0);
-
-struct bltConvexConcaveAlgorithm_fields
-{
-    bulletCollisionShape_fields base;
-    u8 m_unk1c[12];
-    btVector3 m_implicitShapeDimensions;
-    f32 m_collisionMargin;
-    f32 m_padding;
-};
-SIZE_ASSERT(bltConvexConcaveAlgorithm_fields, 56);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_fields, base, 0);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_fields, m_unk1c, 20);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_fields, m_implicitShapeDimensions, 32);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_fields, m_collisionMargin, 48);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_fields, m_padding, 52);
-
-struct bltConvexConcaveAlgorithm
-{
-    bltConvexConcaveAlgorithm_fields fields;
-    virtual ~bltConvexConcaveAlgorithm();
-};
-SIZE_ASSERT(bltConvexConcaveAlgorithm, 64);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm, fields, 8);
-
-struct bltConvexConcaveAlgorithm_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(s64, s64, s64, s64);
-    s64(*getAabb)(void);
-    f32(*getBoundingSphere)(s64, f32 *);
-    f32(*getAngularMotionDisc)(void);
-    f32(*getContactBreakingThreshold)(f32);
-    f32(*setLocalScaling)(f32 *);
-    s64(*getLocalScaling)(void);
-    void(*calculateLocalInertia)(u64 *);
-    const char *(*getName)(void);
-    s64(*setMargin)(f32);
-    f32(*getMargin)(void);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64);
-    s64(*serializeSingleShape)(s64);
-    long double(*localGetSupportingVertex)(f32 *);
-    f32(*localGetSupportingVertexWithoutMargin)(btVector3 *);
-    f32 *(*batchedUnitVectorGetSupportingVertexWithoutMargin)(s64, u64 *, s32);
-    void(*getAabbSlow)(f32 *, s64, s64);
-    s64(*getNumPreferredPenetrationDirections)(void);
-    void(*getPreferredPenetrationDirection)(s32, btVector3 *);
-};
-SIZE_ASSERT(bltConvexConcaveAlgorithm_vtbl, 168);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, dtor, 0);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getAabb, 16);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getBoundingSphere, 24);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getAngularMotionDisc, 32);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getContactBreakingThreshold, 40);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, setLocalScaling, 48);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getLocalScaling, 56);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, calculateLocalInertia, 64);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getName, 72);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, setMargin, 80);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getMargin, 88);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, calculateSerializeBufferSize, 96);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, serialize, 104);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, serializeSingleShape, 112);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, localGetSupportingVertex, 120);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, localGetSupportingVertexWithoutMargin, 128);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, batchedUnitVectorGetSupportingVertexWithoutMargin, 136);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getAabbSlow, 144);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getNumPreferredPenetrationDirections, 152);
-OFFSET_ASSERT(bltConvexConcaveAlgorithm_vtbl, getPreferredPenetrationDirection, 160);
-
-struct bltConvexInternalShapeVtableRef_tag
-{
-    s64 pVtable;
-};
-SIZE_ASSERT(bltConvexInternalShapeVtableRef_tag, 8);
-OFFSET_ASSERT(bltConvexInternalShapeVtableRef_tag, pVtable, 0);
-
-struct bulletCollisionShape
-{
-    bulletCollisionShape_fields fields;
-    u8 pad_1c[4];
+public:
+    virtual void localGetSupportingVertexWithoutMargin(btVector3 const&a1) const = 0;
+    virtual void batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, int a2) const = 0;
+    virtual void vf18(s64 a0, s64 a1) = 0;
+    virtual s64 getNumPreferredPenetrationDirections() = 0;
+    virtual void getPreferredPenetrationDirection(s32 a0, btVector3 *a1) = 0;
     bulletCollisionShape();
-    virtual ~bulletCollisionShape();
 };
 SIZE_ASSERT(bulletCollisionShape, 32);
-OFFSET_ASSERT(bulletCollisionShape, fields, 8);
 
-struct bulletCollisionShape_vtbl
+/// Size 0x40.
+class bltConvexConcaveAlgorithm : public bulletCollisionShape
 {
-    void(*dtor)(void);
-    void(*dtor_del)(s64, s64, s64, s64);
-    s64(*getAabb)(void);
-    f32(*getBoundingSphere)(s64, f32 *);
-    f32(*getAngularMotionDisc)(void);
-    f32(*getContactBreakingThreshold)(f32);
-    f32(*setLocalScaling)(f32 *);
-    s64(*getLocalScaling)(void);
-    void(*calculateLocalInertia)(u64 *);
-    const char *(*getName)(void);
-    s64(*setMargin)(f32);
-    f32(*getMargin)(void);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64);
-    s64(*serializeSingleShape)(s64);
-    long double(*localGetSupportingVertex)(f32 *);
-    f32(*localGetSupportingVertexWithoutMargin)(btVector3 *);
-    f32 *(*batchedUnitVectorGetSupportingVertexWithoutMargin)(s64, u64 *, s32);
-    void(*__cxa_pure_virtual)(f32 *, s64, s64);
-    s64(*getNumPreferredPenetrationDirections)(void);
-    void(*getPreferredPenetrationDirection)(s32, btVector3 *);
+public:
+    f32 m_ScaleX; ///< 0x1C
+    f32 m_ScaleY; ///< 0x20
+    s32 m_ShapeType; ///< 0x24
+    btVector3 m_implicitShapeDimensions; ///< 0x28
+    f32 m_collisionMargin; ///< 0x38
+    f32 m_padding; ///< 0x3C
 };
-SIZE_ASSERT(bulletCollisionShape_vtbl, 168);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getAabb, 16);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getBoundingSphere, 24);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getAngularMotionDisc, 32);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getContactBreakingThreshold, 40);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, setLocalScaling, 48);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getLocalScaling, 56);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, calculateLocalInertia, 64);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getName, 72);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, setMargin, 80);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getMargin, 88);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, calculateSerializeBufferSize, 96);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, serialize, 104);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, serializeSingleShape, 112);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, localGetSupportingVertex, 120);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, localGetSupportingVertexWithoutMargin, 128);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, batchedUnitVectorGetSupportingVertexWithoutMargin, 136);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, __cxa_pure_virtual, 144);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getNumPreferredPenetrationDirections, 152);
-OFFSET_ASSERT(bulletCollisionShape_vtbl, getPreferredPenetrationDirection, 160);
+SIZE_ASSERT(bltConvexConcaveAlgorithm, 64);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_ScaleX, 28);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_ScaleY, 32);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_ShapeType, 36);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_implicitShapeDimensions, 40);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_collisionMargin, 56);
+OFFSET_ASSERT(bltConvexConcaveAlgorithm, m_padding, 60);
 
-struct bulletConvexAabbSource_tag
+/// Size 0x8.
+typedef struct bltConvexInternalShapeVtableRef_tag
 {
-    s64 pVtbl;
-};
-SIZE_ASSERT(bulletConvexAabbSource_tag, 8);
-OFFSET_ASSERT(bulletConvexAabbSource_tag, pVtbl, 0);
+    s64 pVtable; ///< 0x0
+} bltConvexInternalShapeVtableRef;
+SIZE_ASSERT(bltConvexInternalShapeVtableRef, 8);
+OFFSET_ASSERT(bltConvexInternalShapeVtableRef, pVtable, 0);
 
-struct bulletConvexScalingCache_tag
+/// Size 0x8.
+typedef struct bulletConvexAabbSource_tag
 {
-    u8 unk0[24];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    s32 dirty;
-};
-SIZE_ASSERT(bulletConvexScalingCache_tag, 40);
-OFFSET_ASSERT(bulletConvexScalingCache_tag, unk0, 0);
-OFFSET_ASSERT(bulletConvexScalingCache_tag, scaleX, 24);
-OFFSET_ASSERT(bulletConvexScalingCache_tag, scaleY, 28);
-OFFSET_ASSERT(bulletConvexScalingCache_tag, scaleZ, 32);
-OFFSET_ASSERT(bulletConvexScalingCache_tag, dirty, 36);
+    s64 pVtbl; ///< 0x0
+} bulletConvexAabbSource;
+SIZE_ASSERT(bulletConvexAabbSource, 8);
+OFFSET_ASSERT(bulletConvexAabbSource, pVtbl, 0);
 
-struct bulletTypedRecord_tag
+/// Size 0x28.
+typedef struct bulletConvexScalingCache_tag
 {
-    s64 pVtable;
-    s32 typeId;
-    u8 unkc[4];
-    s64 pNext;
-};
-SIZE_ASSERT(bulletTypedRecord_tag, 24);
-OFFSET_ASSERT(bulletTypedRecord_tag, pVtable, 0);
-OFFSET_ASSERT(bulletTypedRecord_tag, typeId, 8);
-OFFSET_ASSERT(bulletTypedRecord_tag, unkc, 12);
-OFFSET_ASSERT(bulletTypedRecord_tag, pNext, 16);
+    u8 unk0[24]; ///< 0x0
+    f32 scaleX; ///< 0x18
+    f32 scaleY; ///< 0x1C
+    f32 scaleZ; ///< 0x20
+    s32 dirty; ///< 0x24
+} bulletConvexScalingCache;
+SIZE_ASSERT(bulletConvexScalingCache, 40);
+OFFSET_ASSERT(bulletConvexScalingCache, unk0, 0);
+OFFSET_ASSERT(bulletConvexScalingCache, scaleX, 24);
+OFFSET_ASSERT(bulletConvexScalingCache, scaleY, 28);
+OFFSET_ASSERT(bulletConvexScalingCache, scaleZ, 32);
+OFFSET_ASSERT(bulletConvexScalingCache, dirty, 36);
+
+/// Size 0x18.
+typedef struct bulletTypedRecord_tag
+{
+    s64 pVtable; ///< 0x0
+    s32 typeId; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pNext; ///< 0x10
+} bulletTypedRecord;
+SIZE_ASSERT(bulletTypedRecord, 24);
+OFFSET_ASSERT(bulletTypedRecord, pVtable, 0);
+OFFSET_ASSERT(bulletTypedRecord, typeId, 8);
+OFFSET_ASSERT(bulletTypedRecord, unkc, 12);
+OFFSET_ASSERT(bulletTypedRecord, pNext, 16);

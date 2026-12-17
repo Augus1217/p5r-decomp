@@ -3,481 +3,531 @@
 #include "types.h"
 #include "forward.h"
 
-struct appResrcFieldObj3_tag
+/// Size 0x2F0.
+typedef struct appResrcFieldObj3_tag
 {
-    s64 resId;
-    u8 body[736];
-    s32 objFlags;
-    u8 pad_2ec[4];
-};
-SIZE_ASSERT(appResrcFieldObj3_tag, 752);
-OFFSET_ASSERT(appResrcFieldObj3_tag, resId, 0);
-OFFSET_ASSERT(appResrcFieldObj3_tag, body, 8);
-OFFSET_ASSERT(appResrcFieldObj3_tag, objFlags, 744);
+    s64 resId; ///< 0x0
+    u8 body[736]; ///< 0x8
+    s32 objFlags; ///< 0x2E8
+    u8 pad_2ec[4]; ///< 0x2EC
+} appResrcFieldObj3;
+SIZE_ASSERT(appResrcFieldObj3, 752);
+OFFSET_ASSERT(appResrcFieldObj3, resId, 0);
+OFFSET_ASSERT(appResrcFieldObj3, body, 8);
+OFFSET_ASSERT(appResrcFieldObj3, objFlags, 744);
 
-struct fldBGObjAnimTask_tag
+/// Size 0x8.
+typedef struct fldBGObjAnimTask_tag
 {
-    s64 pList;
-};
-SIZE_ASSERT(fldBGObjAnimTask_tag, 8);
-OFFSET_ASSERT(fldBGObjAnimTask_tag, pList, 0);
+    s64 pList; ///< 0x0
+} fldBGObjAnimTask;
+SIZE_ASSERT(fldBGObjAnimTask, 8);
+OFFSET_ASSERT(fldBGObjAnimTask, pList, 0);
 
-struct fldBGObjBase_tag
+/// Size 0x50.
+typedef struct fldBGObjBase_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldBGObjBase_tag, 80);
-OFFSET_ASSERT(fldBGObjBase_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjBase_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldBGObjBase;
+SIZE_ASSERT(fldBGObjBase, 80);
+OFFSET_ASSERT(fldBGObjBase, unk0, 0);
+OFFSET_ASSERT(fldBGObjBase, pWork, 72);
 
-struct fldBGObjCtx_tag
+/// Size 0x50.
+typedef struct fldBGObjCtx_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldBGObjCtx_tag, 80);
-OFFSET_ASSERT(fldBGObjCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjCtx_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldBGObjCtx;
+SIZE_ASSERT(fldBGObjCtx, 80);
+OFFSET_ASSERT(fldBGObjCtx, unk0, 0);
+OFFSET_ASSERT(fldBGObjCtx, pWork, 72);
 
-struct fldBGObjDoorInfo_tag
+/// Size 0x6B2.
+typedef struct fldBGObjDoorInfo_tag
 {
-    u8 unk0[1713];
-    u8 flags;
-};
-SIZE_ASSERT(fldBGObjDoorInfo_tag, 1714);
-OFFSET_ASSERT(fldBGObjDoorInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjDoorInfo_tag, flags, 1713);
+    u8 unk0[1713]; ///< 0x0
+    u8 flags; ///< 0x6B1
+} fldBGObjDoorInfo;
+SIZE_ASSERT(fldBGObjDoorInfo, 1714);
+OFFSET_ASSERT(fldBGObjDoorInfo, unk0, 0);
+OFFSET_ASSERT(fldBGObjDoorInfo, flags, 1713);
 
+/// Size 0xC0.
 struct fldBGObjDoorNotOpenStart_ret_t
 {
-    u8 unk0[184];
-    s64 taskUid;
+    u8 unk0[184]; ///< 0x0
+    s64 taskUid; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObjDoorNotOpenStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjDoorNotOpenStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjDoorNotOpenStart_ret_t, taskUid, 184);
 
+/// Size 0xC0.
 struct fldBGObjDoorOpenFadeStart_ret_t
 {
-    u8 unk0[184];
-    s64 taskUid;
+    u8 unk0[184]; ///< 0x0
+    s64 taskUid; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjDoorOpenFadeStart_ret_t, taskUid, 184);
 
+/// Size 0xC0.
 struct fldBGObjDoorOpenStart_ret_t
 {
-    u8 unk0[184];
-    s64 taskUid;
+    u8 unk0[184]; ///< 0x0
+    s64 taskUid; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObjDoorOpenStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjDoorOpenStart_ret_t, taskUid, 184);
 
-struct fldBGObjDoorWork_tag
+/// Size 0x50.
+typedef struct fldBGObjDoorWork_tag
 {
-    u8 unk0[72];
-    fldBGObjDoorInfo_tag *pDoorInfo;
-};
-SIZE_ASSERT(fldBGObjDoorWork_tag, 80);
-OFFSET_ASSERT(fldBGObjDoorWork_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjDoorWork_tag, pDoorInfo, 72);
+    u8 unk0[72]; ///< 0x0
+    fldBGObjDoorInfo *pDoorInfo; ///< 0x48
+} fldBGObjDoorWork;
+SIZE_ASSERT(fldBGObjDoorWork, 80);
+OFFSET_ASSERT(fldBGObjDoorWork, unk0, 0);
+OFFSET_ASSERT(fldBGObjDoorWork, pDoorInfo, 72);
 
-struct fldBGObjFixItem_tag
+/// Size 0xC.
+typedef struct fldBGObjFixItem_tag
 {
-    s32 state;
-    u8 unk4[4];
-    s16 itemId;
-    u8 count;
-    u8 itemKind;
-};
-SIZE_ASSERT(fldBGObjFixItem_tag, 12);
-OFFSET_ASSERT(fldBGObjFixItem_tag, state, 0);
-OFFSET_ASSERT(fldBGObjFixItem_tag, unk4, 4);
-OFFSET_ASSERT(fldBGObjFixItem_tag, itemId, 8);
-OFFSET_ASSERT(fldBGObjFixItem_tag, count, 10);
-OFFSET_ASSERT(fldBGObjFixItem_tag, itemKind, 11);
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s16 itemId; ///< 0x8
+    u8 count; ///< 0xA
+    u8 itemKind; ///< 0xB
+} fldBGObjFixItem;
+SIZE_ASSERT(fldBGObjFixItem, 12);
+OFFSET_ASSERT(fldBGObjFixItem, state, 0);
+OFFSET_ASSERT(fldBGObjFixItem, unk4, 4);
+OFFSET_ASSERT(fldBGObjFixItem, itemId, 8);
+OFFSET_ASSERT(fldBGObjFixItem, count, 10);
+OFFSET_ASSERT(fldBGObjFixItem, itemKind, 11);
 
-struct fldBGObjInitArg_tag
+/// Size 0x8.
+typedef struct fldBGObjInitArg_tag
 {
-    u8 unk0[2];
-    s16 flags;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fldBGObjInitArg_tag, 8);
-OFFSET_ASSERT(fldBGObjInitArg_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjInitArg_tag, flags, 2);
-OFFSET_ASSERT(fldBGObjInitArg_tag, unk4, 4);
+    s16 num; ///< 0x0
+    s16 flags; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+} fldBGObjInitArg;
+SIZE_ASSERT(fldBGObjInitArg, 8);
+OFFSET_ASSERT(fldBGObjInitArg, num, 0);
+OFFSET_ASSERT(fldBGObjInitArg, flags, 2);
+OFFSET_ASSERT(fldBGObjInitArg, unk4, 4);
 
-struct fldBGObjIntVec3_tag
+/// Size 0xC.
+typedef struct fldBGObjIntVec3_tag
 {
-    s32 x;
-    s32 y;
-    s32 z;
-};
-SIZE_ASSERT(fldBGObjIntVec3_tag, 12);
-OFFSET_ASSERT(fldBGObjIntVec3_tag, x, 0);
-OFFSET_ASSERT(fldBGObjIntVec3_tag, y, 4);
-OFFSET_ASSERT(fldBGObjIntVec3_tag, z, 8);
+    s32 x; ///< 0x0
+    s32 y; ///< 0x4
+    s32 z; ///< 0x8
+} fldBGObjIntVec3;
+SIZE_ASSERT(fldBGObjIntVec3, 12);
+OFFSET_ASSERT(fldBGObjIntVec3, x, 0);
+OFFSET_ASSERT(fldBGObjIntVec3, y, 4);
+OFFSET_ASSERT(fldBGObjIntVec3, z, 8);
 
-struct fldBGObjMainWorkView_tag
+/// Size 0x2A8.
+typedef struct fldBGObjMainWorkView_tag
 {
-    u8 unk0[496];
-    s16 tboxType;
-    s16 tboxSub;
-    u8 unk1f4[172];
-    s64 pScene;
-};
-SIZE_ASSERT(fldBGObjMainWorkView_tag, 680);
-OFFSET_ASSERT(fldBGObjMainWorkView_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjMainWorkView_tag, tboxType, 496);
-OFFSET_ASSERT(fldBGObjMainWorkView_tag, tboxSub, 498);
-OFFSET_ASSERT(fldBGObjMainWorkView_tag, unk1f4, 500);
-OFFSET_ASSERT(fldBGObjMainWorkView_tag, pScene, 672);
+    u8 unk0[496]; ///< 0x0
+    s16 tboxType; ///< 0x1F0
+    s16 tboxSub; ///< 0x1F2
+    u8 unk1f4[172]; ///< 0x1F4
+    s64 pScene; ///< 0x2A0
+} fldBGObjMainWorkView;
+SIZE_ASSERT(fldBGObjMainWorkView, 680);
+OFFSET_ASSERT(fldBGObjMainWorkView, unk0, 0);
+OFFSET_ASSERT(fldBGObjMainWorkView, tboxType, 496);
+OFFSET_ASSERT(fldBGObjMainWorkView, tboxSub, 498);
+OFFSET_ASSERT(fldBGObjMainWorkView, unk1f4, 500);
+OFFSET_ASSERT(fldBGObjMainWorkView, pScene, 672);
 
-struct fldBGObjMeshColorParam_tag
+/// Size 0x18.
+typedef struct fldBGObjMeshColorParam_tag
 {
-    u8 unk0[16];
-    gfdRGBAFloat_tag *pColor;
-};
-SIZE_ASSERT(fldBGObjMeshColorParam_tag, 24);
-OFFSET_ASSERT(fldBGObjMeshColorParam_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjMeshColorParam_tag, pColor, 16);
+    u8 unk0[16]; ///< 0x0
+    gfdRGBAFloat *pColor; ///< 0x10
+} fldBGObjMeshColorParam;
+SIZE_ASSERT(fldBGObjMeshColorParam, 24);
+OFFSET_ASSERT(fldBGObjMeshColorParam, unk0, 0);
+OFFSET_ASSERT(fldBGObjMeshColorParam, pColor, 16);
 
+/// Size 0xC0.
 struct fldBGObjOrdDoorOpenStart_ret_t
 {
-    u8 unk0[184];
-    s64 taskUid;
+    u8 unk0[184]; ///< 0x0
+    s64 taskUid; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObjOrdDoorOpenStart_ret_t, 192);
 OFFSET_ASSERT(fldBGObjOrdDoorOpenStart_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObjOrdDoorOpenStart_ret_t, taskUid, 184);
 
-struct fldBGObjRef_tag
+/// Size 0x50.
+typedef struct fldBGObjRef_tag
 {
-    u8 unk0[72];
-    s64 pFlagBlock;
-};
-SIZE_ASSERT(fldBGObjRef_tag, 80);
-OFFSET_ASSERT(fldBGObjRef_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjRef_tag, pFlagBlock, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pFlagBlock; ///< 0x48
+} fldBGObjRef;
+SIZE_ASSERT(fldBGObjRef, 80);
+OFFSET_ASSERT(fldBGObjRef, unk0, 0);
+OFFSET_ASSERT(fldBGObjRef, pFlagBlock, 72);
 
-struct fldBGObjResHolder_tag
+/// Size 0x2100.
+typedef struct fldBGObjResHolder_tag
 {
-    u8 unk0[3328];
-    s32 refNum;
-    u8 unkd04[5060];
-    s64 pPlayerA;
-    u8 unk20d0[8];
-    s64 pPlayerB;
-    u8 unk20e0[8];
-    s64 pPlayerC;
-    u8 unk20f0[8];
-    s64 pPlayerD;
-};
-SIZE_ASSERT(fldBGObjResHolder_tag, 8448);
-OFFSET_ASSERT(fldBGObjResHolder_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjResHolder_tag, refNum, 3328);
-OFFSET_ASSERT(fldBGObjResHolder_tag, unkd04, 3332);
-OFFSET_ASSERT(fldBGObjResHolder_tag, pPlayerA, 8392);
-OFFSET_ASSERT(fldBGObjResHolder_tag, unk20d0, 8400);
-OFFSET_ASSERT(fldBGObjResHolder_tag, pPlayerB, 8408);
-OFFSET_ASSERT(fldBGObjResHolder_tag, unk20e0, 8416);
-OFFSET_ASSERT(fldBGObjResHolder_tag, pPlayerC, 8424);
-OFFSET_ASSERT(fldBGObjResHolder_tag, unk20f0, 8432);
-OFFSET_ASSERT(fldBGObjResHolder_tag, pPlayerD, 8440);
+    u8 unk0[3328]; ///< 0x0
+    s32 refNum; ///< 0xD00
+    u8 unkd04[5060]; ///< 0xD04
+    s64 pPlayerA; ///< 0x20C8
+    u8 unk20d0[8]; ///< 0x20D0
+    s64 pPlayerB; ///< 0x20D8
+    u8 unk20e0[8]; ///< 0x20E0
+    s64 pPlayerC; ///< 0x20E8
+    u8 unk20f0[8]; ///< 0x20F0
+    s64 pPlayerD; ///< 0x20F8
+} fldBGObjResHolder;
+SIZE_ASSERT(fldBGObjResHolder, 8448);
+OFFSET_ASSERT(fldBGObjResHolder, unk0, 0);
+OFFSET_ASSERT(fldBGObjResHolder, refNum, 3328);
+OFFSET_ASSERT(fldBGObjResHolder, unkd04, 3332);
+OFFSET_ASSERT(fldBGObjResHolder, pPlayerA, 8392);
+OFFSET_ASSERT(fldBGObjResHolder, unk20d0, 8400);
+OFFSET_ASSERT(fldBGObjResHolder, pPlayerB, 8408);
+OFFSET_ASSERT(fldBGObjResHolder, unk20e0, 8416);
+OFFSET_ASSERT(fldBGObjResHolder, pPlayerC, 8424);
+OFFSET_ASSERT(fldBGObjResHolder, unk20f0, 8432);
+OFFSET_ASSERT(fldBGObjResHolder, pPlayerD, 8440);
 
-struct fldBGObjSchCtx_tag
+/// Size 0x6A0.
+typedef struct fldBGObjSchCtx_tag
 {
-    u8 unk0[1688];
-    s64 pParam;
-};
-SIZE_ASSERT(fldBGObjSchCtx_tag, 1696);
-OFFSET_ASSERT(fldBGObjSchCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjSchCtx_tag, pParam, 1688);
+    u8 unk0[1688]; ///< 0x0
+    s64 pParam; ///< 0x698
+} fldBGObjSchCtx;
+SIZE_ASSERT(fldBGObjSchCtx, 1696);
+OFFSET_ASSERT(fldBGObjSchCtx, unk0, 0);
+OFFSET_ASSERT(fldBGObjSchCtx, pParam, 1688);
 
-struct fldBGObjSchResult_tag
+/// Size 0x10.
+typedef struct fldBGObjSchResult_tag
 {
-    s32 state;
-    u8 unk4[12];
-};
-SIZE_ASSERT(fldBGObjSchResult_tag, 16);
-OFFSET_ASSERT(fldBGObjSchResult_tag, state, 0);
-OFFSET_ASSERT(fldBGObjSchResult_tag, unk4, 4);
+    s32 state; ///< 0x0
+    u8 unk4[6]; ///< 0x4
+    s8 subIdA; ///< 0xA
+    s8 subIdB; ///< 0xB
+    u8 unkc[4]; ///< 0xC
+} fldBGObjSchResult;
+SIZE_ASSERT(fldBGObjSchResult, 16);
+OFFSET_ASSERT(fldBGObjSchResult, state, 0);
+OFFSET_ASSERT(fldBGObjSchResult, unk4, 4);
+OFFSET_ASSERT(fldBGObjSchResult, subIdA, 10);
+OFFSET_ASSERT(fldBGObjSchResult, subIdB, 11);
+OFFSET_ASSERT(fldBGObjSchResult, unkc, 12);
 
-struct fldBGObjSchSetupArg_tag
+/// Size 0x10.
+typedef struct fldBGObjSchSetupArg_tag
 {
-    s32 kind;
-    u8 unk4[4];
-    fldBGObjSchCtx_tag *pCtx;
-};
-SIZE_ASSERT(fldBGObjSchSetupArg_tag, 16);
-OFFSET_ASSERT(fldBGObjSchSetupArg_tag, kind, 0);
-OFFSET_ASSERT(fldBGObjSchSetupArg_tag, unk4, 4);
-OFFSET_ASSERT(fldBGObjSchSetupArg_tag, pCtx, 8);
+    s32 kind; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    fldBGObjSchCtx *pCtx; ///< 0x8
+} fldBGObjSchSetupArg;
+SIZE_ASSERT(fldBGObjSchSetupArg, 16);
+OFFSET_ASSERT(fldBGObjSchSetupArg, kind, 0);
+OFFSET_ASSERT(fldBGObjSchSetupArg, unk4, 4);
+OFFSET_ASSERT(fldBGObjSchSetupArg, pCtx, 8);
 
-struct fldBGObjSearchArea_tag
+/// Size 0x94.
+typedef struct fldBGObjSearchArea_tag
 {
-    f32 centerXA;
-    f32 centerYA;
-    f32 powerA;
-    u8 unkc[4];
-    f32 extentA;
-    u8 unk14[12];
-    f32 centerXB;
-    f32 centerYB;
-    f32 powerB;
-    u8 unk2c[4];
-    f32 extentB;
-    u8 unk34[12];
-    f32 centerXC;
-    f32 centerYC;
-    f32 powerC;
-    u8 unk4c[4];
-    f32 extentC;
-    u8 unk54[12];
-    f32 centerXD;
-    f32 centerYD;
-    f32 powerD;
-    u8 unk6c[4];
-    f32 extentD;
-    u8 unk74[12];
-    f32 centerXE;
-    f32 centerYE;
-    f32 powerE;
-    u8 unk8c[4];
-    f32 extentE;
-};
-SIZE_ASSERT(fldBGObjSearchArea_tag, 148);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerXA, 0);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerYA, 4);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, powerA, 8);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unkc, 12);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, extentA, 16);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk14, 20);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerXB, 32);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerYB, 36);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, powerB, 40);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk2c, 44);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, extentB, 48);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk34, 52);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerXC, 64);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerYC, 68);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, powerC, 72);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk4c, 76);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, extentC, 80);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk54, 84);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerXD, 96);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerYD, 100);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, powerD, 104);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk6c, 108);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, extentD, 112);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk74, 116);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerXE, 128);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, centerYE, 132);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, powerE, 136);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, unk8c, 140);
-OFFSET_ASSERT(fldBGObjSearchArea_tag, extentE, 144);
+    f32 centerXA; ///< 0x0
+    f32 centerYA; ///< 0x4
+    f32 powerA; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 extentA; ///< 0x10
+    u8 unk14[12]; ///< 0x14
+    f32 centerXB; ///< 0x20
+    f32 centerYB; ///< 0x24
+    f32 powerB; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 extentB; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+    f32 centerXC; ///< 0x40
+    f32 centerYC; ///< 0x44
+    f32 powerC; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+    f32 extentC; ///< 0x50
+    u8 unk54[12]; ///< 0x54
+    f32 centerXD; ///< 0x60
+    f32 centerYD; ///< 0x64
+    f32 powerD; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 extentD; ///< 0x70
+    u8 unk74[12]; ///< 0x74
+    f32 centerXE; ///< 0x80
+    f32 centerYE; ///< 0x84
+    f32 powerE; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    f32 extentE; ///< 0x90
+} fldBGObjSearchArea;
+SIZE_ASSERT(fldBGObjSearchArea, 148);
+OFFSET_ASSERT(fldBGObjSearchArea, centerXA, 0);
+OFFSET_ASSERT(fldBGObjSearchArea, centerYA, 4);
+OFFSET_ASSERT(fldBGObjSearchArea, powerA, 8);
+OFFSET_ASSERT(fldBGObjSearchArea, unkc, 12);
+OFFSET_ASSERT(fldBGObjSearchArea, extentA, 16);
+OFFSET_ASSERT(fldBGObjSearchArea, unk14, 20);
+OFFSET_ASSERT(fldBGObjSearchArea, centerXB, 32);
+OFFSET_ASSERT(fldBGObjSearchArea, centerYB, 36);
+OFFSET_ASSERT(fldBGObjSearchArea, powerB, 40);
+OFFSET_ASSERT(fldBGObjSearchArea, unk2c, 44);
+OFFSET_ASSERT(fldBGObjSearchArea, extentB, 48);
+OFFSET_ASSERT(fldBGObjSearchArea, unk34, 52);
+OFFSET_ASSERT(fldBGObjSearchArea, centerXC, 64);
+OFFSET_ASSERT(fldBGObjSearchArea, centerYC, 68);
+OFFSET_ASSERT(fldBGObjSearchArea, powerC, 72);
+OFFSET_ASSERT(fldBGObjSearchArea, unk4c, 76);
+OFFSET_ASSERT(fldBGObjSearchArea, extentC, 80);
+OFFSET_ASSERT(fldBGObjSearchArea, unk54, 84);
+OFFSET_ASSERT(fldBGObjSearchArea, centerXD, 96);
+OFFSET_ASSERT(fldBGObjSearchArea, centerYD, 100);
+OFFSET_ASSERT(fldBGObjSearchArea, powerD, 104);
+OFFSET_ASSERT(fldBGObjSearchArea, unk6c, 108);
+OFFSET_ASSERT(fldBGObjSearchArea, extentD, 112);
+OFFSET_ASSERT(fldBGObjSearchArea, unk74, 116);
+OFFSET_ASSERT(fldBGObjSearchArea, centerXE, 128);
+OFFSET_ASSERT(fldBGObjSearchArea, centerYE, 132);
+OFFSET_ASSERT(fldBGObjSearchArea, powerE, 136);
+OFFSET_ASSERT(fldBGObjSearchArea, unk8c, 140);
+OFFSET_ASSERT(fldBGObjSearchArea, extentE, 144);
 
-struct fldBGObjSearchPathList_tag
+/// Size 0x8.
+typedef struct fldBGObjSearchPathList_tag
 {
-    u8 unk0[2];
-    s16 maxCount;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fldBGObjSearchPathList_tag, 8);
-OFFSET_ASSERT(fldBGObjSearchPathList_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjSearchPathList_tag, maxCount, 2);
-OFFSET_ASSERT(fldBGObjSearchPathList_tag, unk4, 4);
+    s16 num; ///< 0x0
+    s16 maxCount; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+} fldBGObjSearchPathList;
+SIZE_ASSERT(fldBGObjSearchPathList, 8);
+OFFSET_ASSERT(fldBGObjSearchPathList, num, 0);
+OFFSET_ASSERT(fldBGObjSearchPathList, maxCount, 2);
+OFFSET_ASSERT(fldBGObjSearchPathList, unk4, 4);
 
-struct fldBGObjSoundCtx_tag
+/// Size 0x123B0.
+typedef struct fldBGObjSoundCtx_tag
 {
-    u8 unk0[672];
-    s64 pHitCtx;
-    u8 unk2a8[73984];
-    s32 soundNum;
-    u8 unk123ac[4];
-};
-SIZE_ASSERT(fldBGObjSoundCtx_tag, 74672);
-OFFSET_ASSERT(fldBGObjSoundCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjSoundCtx_tag, pHitCtx, 672);
-OFFSET_ASSERT(fldBGObjSoundCtx_tag, unk2a8, 680);
-OFFSET_ASSERT(fldBGObjSoundCtx_tag, soundNum, 74664);
-OFFSET_ASSERT(fldBGObjSoundCtx_tag, unk123ac, 74668);
+    u8 unk0[672]; ///< 0x0
+    s64 pHitCtx; ///< 0x2A0
+    u8 unk2a8[73984]; ///< 0x2A8
+    s32 soundNum; ///< 0x123A8
+    u8 unk123ac[4]; ///< 0x123AC
+} fldBGObjSoundCtx;
+SIZE_ASSERT(fldBGObjSoundCtx, 74672);
+OFFSET_ASSERT(fldBGObjSoundCtx, unk0, 0);
+OFFSET_ASSERT(fldBGObjSoundCtx, pHitCtx, 672);
+OFFSET_ASSERT(fldBGObjSoundCtx, unk2a8, 680);
+OFFSET_ASSERT(fldBGObjSoundCtx, soundNum, 74664);
+OFFSET_ASSERT(fldBGObjSoundCtx, unk123ac, 74668);
 
-struct fldBGObjSound_tag
+/// Size 0x10.
+typedef struct fldBGObjSound_tag
 {
-    s64 pPlayer;
-    s16 resType;
-    s16 soundId;
-    s16 slot;
-    u8 unke[2];
-};
-SIZE_ASSERT(fldBGObjSound_tag, 16);
-OFFSET_ASSERT(fldBGObjSound_tag, pPlayer, 0);
-OFFSET_ASSERT(fldBGObjSound_tag, resType, 8);
-OFFSET_ASSERT(fldBGObjSound_tag, soundId, 10);
-OFFSET_ASSERT(fldBGObjSound_tag, slot, 12);
-OFFSET_ASSERT(fldBGObjSound_tag, unke, 14);
+    s64 pPlayer; ///< 0x0
+    s16 resType; ///< 0x8
+    s16 soundId; ///< 0xA
+    s16 slot; ///< 0xC
+    u8 unke[2]; ///< 0xE
+} fldBGObjSound;
+SIZE_ASSERT(fldBGObjSound, 16);
+OFFSET_ASSERT(fldBGObjSound, pPlayer, 0);
+OFFSET_ASSERT(fldBGObjSound, resType, 8);
+OFFSET_ASSERT(fldBGObjSound, soundId, 10);
+OFFSET_ASSERT(fldBGObjSound, slot, 12);
+OFFSET_ASSERT(fldBGObjSound, unke, 14);
 
-struct fldBGObjTBoxInfo_tag
+/// Size 0x40.
+typedef struct fldBGObjTBoxInfo_tag
 {
-    s32 kinds;
-    u8 unk4[6];
-    u8 randLo;
-    u8 randHi;
-    u8 unkc[52];
-};
-SIZE_ASSERT(fldBGObjTBoxInfo_tag, 64);
-OFFSET_ASSERT(fldBGObjTBoxInfo_tag, kinds, 0);
-OFFSET_ASSERT(fldBGObjTBoxInfo_tag, unk4, 4);
-OFFSET_ASSERT(fldBGObjTBoxInfo_tag, randLo, 10);
-OFFSET_ASSERT(fldBGObjTBoxInfo_tag, randHi, 11);
-OFFSET_ASSERT(fldBGObjTBoxInfo_tag, unkc, 12);
+    s32 kinds; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s16 choiceId; ///< 0x8
+    u8 randLo; ///< 0xA
+    u8 randHi; ///< 0xB
+    u8 unkc[52]; ///< 0xC
+} fldBGObjTBoxInfo;
+SIZE_ASSERT(fldBGObjTBoxInfo, 64);
+OFFSET_ASSERT(fldBGObjTBoxInfo, kinds, 0);
+OFFSET_ASSERT(fldBGObjTBoxInfo, unk4, 4);
+OFFSET_ASSERT(fldBGObjTBoxInfo, choiceId, 8);
+OFFSET_ASSERT(fldBGObjTBoxInfo, randLo, 10);
+OFFSET_ASSERT(fldBGObjTBoxInfo, randHi, 11);
+OFFSET_ASSERT(fldBGObjTBoxInfo, unkc, 12);
 
-struct fldBGObjTBoxOpenDetail_tag
+/// Size 0x638.
+typedef struct fldBGObjTBoxOpenDetail_tag
 {
-    u8 unk0[1584];
-    s64 unk630;
-};
-SIZE_ASSERT(fldBGObjTBoxOpenDetail_tag, 1592);
-OFFSET_ASSERT(fldBGObjTBoxOpenDetail_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjTBoxOpenDetail_tag, unk630, 1584);
+    u8 unk0[1584]; ///< 0x0
+    s64 unk630; ///< 0x630
+} fldBGObjTBoxOpenDetail;
+SIZE_ASSERT(fldBGObjTBoxOpenDetail, 1592);
+OFFSET_ASSERT(fldBGObjTBoxOpenDetail, unk0, 0);
+OFFSET_ASSERT(fldBGObjTBoxOpenDetail, unk630, 1584);
 
-struct fldBGObjTBoxOpenParam_tag
+/// Size 0x50.
+typedef struct fldBGObjTBoxOpenParam_tag
 {
-    u8 unk0[72];
-    fldBGObjTBoxOpenDetail_tag *pDetail;
-};
-SIZE_ASSERT(fldBGObjTBoxOpenParam_tag, 80);
-OFFSET_ASSERT(fldBGObjTBoxOpenParam_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjTBoxOpenParam_tag, pDetail, 72);
+    u8 unk0[72]; ///< 0x0
+    fldBGObjTBoxOpenDetail *pDetail; ///< 0x48
+} fldBGObjTBoxOpenParam;
+SIZE_ASSERT(fldBGObjTBoxOpenParam, 80);
+OFFSET_ASSERT(fldBGObjTBoxOpenParam, unk0, 0);
+OFFSET_ASSERT(fldBGObjTBoxOpenParam, pDetail, 72);
 
-struct fldBGObjTBoxOpenWork_tag
+/// Size 0xC10.
+typedef struct fldBGObjTBoxOpenWork_tag
 {
-    fldBGObjTBoxOpenParam_tag *pParam;
-    u8 unk8[3064];
-    s16 firstItemId;
-    s16 secondItemId;
-    s16 rewardItemId;
-    s16 rewardNum;
-    s16 rewardKind;
-    u8 pad_c0a[6];
-};
-SIZE_ASSERT(fldBGObjTBoxOpenWork_tag, 3088);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, pParam, 0);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, unk8, 8);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, firstItemId, 3072);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, secondItemId, 3074);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, rewardItemId, 3076);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, rewardNum, 3078);
-OFFSET_ASSERT(fldBGObjTBoxOpenWork_tag, rewardKind, 3080);
+    fldBGObjTBoxOpenParam *pParam; ///< 0x0
+    u8 unk8[3064]; ///< 0x8
+    s16 firstItemId; ///< 0xC00
+    s16 secondItemId; ///< 0xC02
+    s16 rewardItemId; ///< 0xC04
+    s16 rewardNum; ///< 0xC06
+    s16 rewardKind; ///< 0xC08
+    u8 pad_c0a[6]; ///< 0xC0A
+} fldBGObjTBoxOpenWork;
+SIZE_ASSERT(fldBGObjTBoxOpenWork, 3088);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, pParam, 0);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, unk8, 8);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, firstItemId, 3072);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, secondItemId, 3074);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, rewardItemId, 3076);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, rewardNum, 3078);
+OFFSET_ASSERT(fldBGObjTBoxOpenWork, rewardKind, 3080);
 
-struct fldBGObjTBoxWork_tag
+/// Size 0x1F4.
+typedef struct fldBGObjTBoxWork_tag
 {
-    u8 unk0[496];
-    s16 dngX;
-    s16 dngY;
-};
-SIZE_ASSERT(fldBGObjTBoxWork_tag, 500);
-OFFSET_ASSERT(fldBGObjTBoxWork_tag, unk0, 0);
-OFFSET_ASSERT(fldBGObjTBoxWork_tag, dngX, 496);
-OFFSET_ASSERT(fldBGObjTBoxWork_tag, dngY, 498);
+    u8 unk0[496]; ///< 0x0
+    s16 dngX; ///< 0x1F0
+    s16 dngY; ///< 0x1F2
+} fldBGObjTBoxWork;
+SIZE_ASSERT(fldBGObjTBoxWork, 500);
+OFFSET_ASSERT(fldBGObjTBoxWork, unk0, 0);
+OFFSET_ASSERT(fldBGObjTBoxWork, dngX, 496);
+OFFSET_ASSERT(fldBGObjTBoxWork, dngY, 498);
 
+/// Size 0xC0.
 struct fldBGObj_A6F310_ret_t
 {
-    u8 unk0[184];
-    s64 uid;
+    u8 unk0[184]; ///< 0x0
+    s64 uid; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObj_A6F310_ret_t, 192);
 OFFSET_ASSERT(fldBGObj_A6F310_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObj_A6F310_ret_t, uid, 184);
 
+/// Size 0xC0.
 struct fldBGObj_A6F420_ret_t
 {
-    u8 unk0[184];
-    s64 unkb8;
+    u8 unk0[184]; ///< 0x0
+    s64 unkb8; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObj_A6F420_ret_t, 192);
 OFFSET_ASSERT(fldBGObj_A6F420_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObj_A6F420_ret_t, unkb8, 184);
 
+/// Size 0xC0.
 struct fldBGObj_A6F500_ret_t
 {
-    u8 unk0[184];
-    s64 unkb8;
+    u8 unk0[184]; ///< 0x0
+    s64 unkb8; ///< 0xB8
 };
 SIZE_ASSERT(fldBGObj_A6F500_ret_t, 192);
 OFFSET_ASSERT(fldBGObj_A6F500_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObj_A6F500_ret_t, unkb8, 184);
 
+/// Size 0xC.
 struct fldBGObj_A71F80_ret_t
 {
-    u8 unk0[8];
-    s32 cloneNum;
+    u8 unk0[8]; ///< 0x0
+    s32 cloneNum; ///< 0x8
 };
 SIZE_ASSERT(fldBGObj_A71F80_ret_t, 12);
 OFFSET_ASSERT(fldBGObj_A71F80_ret_t, unk0, 0);
 OFFSET_ASSERT(fldBGObj_A71F80_ret_t, cloneNum, 8);
 
-struct fldBgObj_tag
+/// Size 0xC0.
+typedef struct fldBgObj_tag
 {
-    u8 unk0[184];
-    s64 pOwner;
-};
-SIZE_ASSERT(fldBgObj_tag, 192);
-OFFSET_ASSERT(fldBgObj_tag, unk0, 0);
-OFFSET_ASSERT(fldBgObj_tag, pOwner, 184);
+    u8 unk0[184]; ///< 0x0
+    s64 pOwner; ///< 0xB8
+} fldBgObj;
+SIZE_ASSERT(fldBgObj, 192);
+OFFSET_ASSERT(fldBgObj, unk0, 0);
+OFFSET_ASSERT(fldBgObj, pOwner, 184);
 
-struct fldCollisHitPoint_tag
+/// Size 0xC.
+typedef struct fldCollisHitPoint_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(fldCollisHitPoint_tag, 12);
-OFFSET_ASSERT(fldCollisHitPoint_tag, x, 0);
-OFFSET_ASSERT(fldCollisHitPoint_tag, y, 4);
-OFFSET_ASSERT(fldCollisHitPoint_tag, z, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} fldCollisHitPoint;
+SIZE_ASSERT(fldCollisHitPoint, 12);
+OFFSET_ASSERT(fldCollisHitPoint, x, 0);
+OFFSET_ASSERT(fldCollisHitPoint, y, 4);
+OFFSET_ASSERT(fldCollisHitPoint, z, 8);
 
-struct fldLocalMapEntry_tag
+/// Size 0x50.
+typedef struct fldLocalMapEntry_tag
 {
-    u8 unk0[72];
-    s64 pTaskWork;
-};
-SIZE_ASSERT(fldLocalMapEntry_tag, 80);
-OFFSET_ASSERT(fldLocalMapEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalMapEntry_tag, pTaskWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pTaskWork; ///< 0x48
+} fldLocalMapEntry;
+SIZE_ASSERT(fldLocalMapEntry, 80);
+OFFSET_ASSERT(fldLocalMapEntry, unk0, 0);
+OFFSET_ASSERT(fldLocalMapEntry, pTaskWork, 72);
 
-struct fldLocalMapWork_tag
+/// Size 0x638.
+typedef struct fldLocalMapWork_tag
 {
-    u8 unk0[248];
-    fldLocalMapEntry_tag *pEntry;
-    u8 unk100[240];
-    s16 mapId;
-    s16 subId;
-    u8 unk1f4[10];
-    s16 itemId;
-    u8 unk200[1072];
-    s64 extra;
-};
-SIZE_ASSERT(fldLocalMapWork_tag, 1592);
-OFFSET_ASSERT(fldLocalMapWork_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalMapWork_tag, pEntry, 248);
-OFFSET_ASSERT(fldLocalMapWork_tag, unk100, 256);
-OFFSET_ASSERT(fldLocalMapWork_tag, mapId, 496);
-OFFSET_ASSERT(fldLocalMapWork_tag, subId, 498);
-OFFSET_ASSERT(fldLocalMapWork_tag, unk1f4, 500);
-OFFSET_ASSERT(fldLocalMapWork_tag, itemId, 510);
-OFFSET_ASSERT(fldLocalMapWork_tag, unk200, 512);
-OFFSET_ASSERT(fldLocalMapWork_tag, extra, 1584);
+    u8 unk0[248]; ///< 0x0
+    fldLocalMapEntry *pEntry; ///< 0xF8
+    u8 unk100[240]; ///< 0x100
+    s16 mapId; ///< 0x1F0
+    s16 subId; ///< 0x1F2
+    u8 unk1f4[10]; ///< 0x1F4
+    s16 itemId; ///< 0x1FE
+    u8 unk200[16]; ///< 0x200
+    appResrcUnit *pResUnit; ///< 0x210
+    u8 unk218[1048]; ///< 0x218
+    s64 extra; ///< 0x630
+} fldLocalMapWork;
+SIZE_ASSERT(fldLocalMapWork, 1592);
+OFFSET_ASSERT(fldLocalMapWork, unk0, 0);
+OFFSET_ASSERT(fldLocalMapWork, pEntry, 248);
+OFFSET_ASSERT(fldLocalMapWork, unk100, 256);
+OFFSET_ASSERT(fldLocalMapWork, mapId, 496);
+OFFSET_ASSERT(fldLocalMapWork, subId, 498);
+OFFSET_ASSERT(fldLocalMapWork, unk1f4, 500);
+OFFSET_ASSERT(fldLocalMapWork, itemId, 510);
+OFFSET_ASSERT(fldLocalMapWork, unk200, 512);
+OFFSET_ASSERT(fldLocalMapWork, pResUnit, 528);
+OFFSET_ASSERT(fldLocalMapWork, unk218, 536);
+OFFSET_ASSERT(fldLocalMapWork, extra, 1584);
 
+/// Size 0x50.
 struct sub_FB7E00_ret_t_8_t
 {
-    u8 unk0[72];
-    s64 unk48;
+    u8 unk0[72]; ///< 0x0
+    s64 unk48; ///< 0x48
 };
 SIZE_ASSERT(sub_FB7E00_ret_t_8_t, 80);
 OFFSET_ASSERT(sub_FB7E00_ret_t_8_t, unk0, 0);
@@ -486,118 +536,119 @@ OFFSET_ASSERT(sub_FB7E00_ret_t_8_t, unk48, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldBGObjCtrlInit(fldBGObjInitArg_tag *a0);
-void fldBGObjReleaseRes(fldBGObjResHolder_tag *a0);
-s64 fldBGObjCtrlRelease(fldBGObjCtrl_tag *ctrl);
-s64 fldBGObjCtrlTaskUpdate(gfdTask_tag *a0, f32 a1);
+void fldBGObjCtrlInit(fldBGObjInitArg *a0);
+void fldBGObjReleaseRes(fldBGObjResHolder *a0);
+s64 fldBGObjCtrlRelease(fldBGObjCtrl_t *ctrl);
+s64 fldBGObjCtrlTaskUpdate(gfdTask *a0, f32 a1);
 void fldBGObjCtrlUpdate(void *a1, f32 a1_);
-s64 fldBGObjUpdateMain(gfdTask_tag *a0, long double a1);
+s64 fldBGObjUpdateMain(gfdTask *a0, long double a1);
 void fldBGObjUpdateSlide(s64 a1, s64 a1_, f32 a3);
-s64 searchLightUpdate(fldBGObjBase_tag *a0, long double a1);
-void fldBGObjCtrlPostUpdate(gfdTask_tag *id, f32 deltaTime);
-fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask_tag *a1, appResrcUnit_tag *a1_);
-fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask_tag *a1, appResrcUnit_tag *a1_);
-fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask_tag *a1, appResrcUnit_tag *a1_);
-s64 fldBGObjGetDoorFlag(fldBGObjDoorWork_tag *a0);
-void fldBGObjSetDoorOpened(gfdTask_tag *id, u32 uid);
-void fldBGObjSetDoorClose(gfdTask_tag *id, u32 uid);
-s64 fldBGObjSearchUpdate(gfdTask_tag *a0);
-s64 fldBGObjSetHitFlag(gfdTask_tag *result, s32 a1, char a3);
-bool fldBGObjCheckHitEnable(gfdTask_tag *a1, s32 a1_);
-s64 fldBGObjCheckDoorSelect(appResrcUnit_tag *a0, appResrcUnit_tag *a1, u64 a2);
-fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask_tag *a1, appResrcUnit_tag *a1_);
-fldBGObj_A6F310_ret_t *fldBGObjStartDoorOpenArg(gfdTask_tag *a1, s64 a1_, s16 a3, s16 a4);
-fldBGObj_A6F420_ret_t *fldBGObjStartDoorOpen(gfdTask_tag *a1, s64 a1_);
-fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask_tag *a1);
+s64 searchLightUpdate(fldBGObjBase *a0, long double a1);
+void fldBGObjCtrlPostUpdate(gfdTask *id, f32 deltaTime);
+fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a1_);
+fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a1_);
+fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *a1, appResrcUnit *a1_);
+s64 fldBGObjGetDoorFlag(fldBGObjDoorWork *a0);
+void fldBGObjSetDoorOpened(gfdTask *id, u32 uid);
+void fldBGObjSetDoorClose(gfdTask *id, u32 uid);
+s64 fldBGObjSearchUpdate(gfdTask *a0);
+s64 fldBGObjSetHitFlag(gfdTask *result, s32 a1, char a3);
+bool fldBGObjCheckHitEnable(gfdTask *a1, s32 a1_);
+s64 fldBGObjCheckDoorSelect(appResrcUnit *a0, appResrcUnit *a1, u64 a2);
+fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a1_);
+fldBGObj_A6F310_ret_t *fldBGObjStartDoorOpenArg(gfdTask *a1, s64 a1_, s16 a3, s16 a4);
+fldBGObj_A6F420_ret_t *fldBGObjStartDoorOpen(gfdTask *a1, s64 a1_);
+fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *a1);
 bool fldBGObjIsFixedKind(u64 *id);
-s64 fldBGObjSelectTBoxItem(fldBGObjTBoxInfo_tag *a0);
-gfdTask_tag *fldBGObjTBoxOpenStart(gfdTask_tag *id, appResrcUnit_tag *pRes);
-gfdTask_tag *fldBGObjStartTBoxOpen(gfdTask_tag *a1, s64 a1_);
-gfdTask_tag *fldBGObjStartTBoxOpenSub(gfdTask_tag *a1, s64 a1_);
-gfdTask_tag *fldBGObjStartTBoxOpenAlt(gfdTask_tag *a1, s64 a1_);
-s64 fldBGObjTBoxUpdateResult(gfdTask_tag *a1);
-s64 fldBGObjTBoxGet(fldBGObjTBoxWork_tag *a0, fldBGObjTBoxInfo_tag *a1);
-__n128 fldBGObjSchItemGet(gfdTask_tag *a1, s64 a1_, s64 a3, s64 a4);
-void fldBGObjSetTBoxItem(fldLocalMapWork_tag *a0, fldBGObjTBoxInfo_tag *a1, u32 a2, u16 a3, char a4);
-s64 fldBGObjSchRollItems(gfdTask_tag *a1, s64 a1_, u32 a3, u32 a4, u32 a5);
-s64 fldBGObjGetSchObjEnemy(gfdTask_tag *a1, fldBGObjSchResult_tag *a1_);
-void fldBGObjSetSchParam(s64 a0, fldBGObjSchSetupArg_tag *a1, s16 a2, s32 a3, u32 *a4);
-s64 fldBGObjGetSchObjCoin(gfdTask_tag *a1, u32 *a1_);
-u16 *fldBGObjGetSchFixItem(fldBGObjFixItem_tag *a0, u32 a1);
-void fldBGObjSetFixItem(fldBGObjFixItem_tag *a0, u16 a1, s32 a2, char a3);
+s64 fldBGObjSelectTBoxItem(fldBGObjTBoxInfo *a0);
+gfdTask *fldBGObjTBoxOpenStart(gfdTask *id, appResrcUnit *pRes);
+gfdTask *fldBGObjStartTBoxOpen(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjStartTBoxOpenSub(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjStartTBoxOpenAlt(gfdTask *a1, s64 a1_);
+s64 fldBGObjTBoxUpdateResult(gfdTask *a1);
+s64 fldBGObjTBoxGet(fldBGObjTBoxWork *a0, fldBGObjTBoxInfo *a1);
+__n128 fldBGObjSchItemGet(gfdTask *a1, s64 a1_, s64 a3, s64 a4);
+void fldBGObjSetTBoxItem(fldLocalMapWork *a0, fldBGObjTBoxInfo *a1, u32 a2, u16 a3, char a4);
+s64 fldBGObjSchRollItems(gfdTask *a1, s64 a1_, u32 a3, u32 a4, u32 a5);
+s64 fldBGObjGetSchObjEnemy(gfdTask *a1, fldBGObjSchResult *a1_);
+void fldBGObjSetSchParam(s64 a0, fldBGObjSchSetupArg *a1, s16 a2, s32 a3, u32 *a4);
+s64 fldBGObjGetSchObjCoin(gfdTask *a1, u32 *a1_);
+u16 *fldBGObjGetSchFixItem(fldBGObjFixItem *a0, u32 a1);
+void fldBGObjSetFixItem(fldBGObjFixItem *a0, u16 a1, s32 a2, char a3);
 bool fldBGObjIsTBox(u64 *obj);
-s64 fldBGObjCalcDoorPose(gfdTask_tag *a0, appResrcUnit_tag *a1, _VmathVector3 *a2, f32 *a3, char a4);
-void fldBGObjFridgeOpenStart(gfdTask_tag *id, appResrcUnit_tag *pRes);
-s64 fldBGObjFridgeUpdate(gfdTask_tag *id, long double deltaTime);
-void fldBGObjFridgeShutdown(gfdTask_tag *id);
-s64 fldBGObjFridgeCheckOpenEnd(gfdTask_tag *a1);
-s64 fldBGObjFridgeCloseStart(gfdTask_tag *a1, char a1_);
-s64 fldBGObjFridgeCheckCloseEnd(gfdTask_tag *a1);
-fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask_tag *a1);
-gfdTask_tag *fldBGObjButtonPushStart(gfdTask_tag *a0, appResrcUnit_tag *a1);
-gfdTask_tag *fldBGObjSwitchOffStart(gfdTask_tag *a1, s64 a1_);
-gfdTask_tag *fldBGObjSwitchFailureStart(gfdTask_tag *a1, s64 a1_);
-gfdTask_tag *fldBGObjElevatorStart(gfdTask_tag *a1, s64 a1_, s32 a3);
-gfdTask_tag *fldBGObjOverturnTagStart(gfdTask_tag *a1, s64 a1_);
-gfdTask_tag *fldBGObjBreakWallStart(gfdTask_tag *a1, s64 a1_);
-s64 fldBGObjStateUpdate(gfdTask_tag *a1);
-s64 fldBGObjCtrlRelease_0(gfdTask_tag *a0);
-s64 fldBGObjCheckHit(gfdTask_tag *a0);
-s64 fldBGObjPitfallStart(gfdTask_tag *a0, sub_FB7E00_ret_t_8_t *arg);
-s64 fldBGObjPitfallUpdate(gfdTask_tag *a1, long double a1_);
-s64 fldBGObjFreeWorkData(gfdTask_tag *a0);
-fldBgObj_tag *fldBGObjSirenEnvAnimStart(gfdTask_tag *a0, appResrcUnit_tag *a1);
-s64 fldBGObjSirenEnvAnimUpdate(gfdTask_tag *a1);
-s64 fldBGObjSirenEnvAnimRelease(gfdTask_tag *a0);
-s64 fldBGObjSetEnvReq(gfdTask_tag *a0);
-s64 fldBGObjCollectFlagged(gfdTask_tag *a0);
-s64 fldBGObjUpdateSound(fldBGObjSoundCtx_tag *a0, _VmathVector3 *a1);
-u64 fldBGObjAnimApplyList(fldBGObjAnimTask_tag *a0);
+s64 fldBGObjCalcDoorPose(gfdTask *a0, appResrcUnit *a1, _VmathVector3 *a2, f32 *a3, char a4);
+void fldBGObjFridgeOpenStart(gfdTask *id, appResrcUnit *pRes);
+s64 fldBGObjFridgeUpdate(gfdTask *id, long double deltaTime);
+void fldBGObjFridgeShutdown(gfdTask *id);
+s64 fldBGObjFridgeCheckOpenEnd(gfdTask *a1);
+s64 fldBGObjFridgeCloseStart(gfdTask *a1, char a1_);
+s64 fldBGObjFridgeCheckCloseEnd(gfdTask *a1);
+fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *a1);
+gfdTask *fldBGObjButtonPushStart(gfdTask *a0, appResrcUnit *a1);
+gfdTask *fldBGObjSwitchOffStart(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjSwitchFailureStart(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjElevatorStart(gfdTask *a1, s64 a1_, s32 a3);
+gfdTask *fldBGObjOverturnTagStart(gfdTask *a1, s64 a1_);
+gfdTask *fldBGObjBreakWallStart(gfdTask *a1, s64 a1_);
+s64 fldBGObjStateUpdate(gfdTask *a1);
+s64 fldBGObjCtrlRelease_0(gfdTask *a0);
+s64 fldBGObjCheckHit(gfdTask *a0);
+s64 fldBGObjPitfallStart(gfdTask *a0, sub_FB7E00_ret_t_8_t *arg);
+s64 fldBGObjPitfallUpdate(gfdTask *a1, long double a1_);
+s64 fldBGObjFreeWorkData(gfdTask *a0);
+fldBgObj *fldBGObjSirenEnvAnimStart(gfdTask *a0, appResrcUnit *a1);
+s64 fldBGObjSirenEnvAnimUpdate(gfdTask *a1);
+s64 fldBGObjSirenEnvAnimRelease(gfdTask *a0);
+void fldMainSetResrcFlagBit(gfdTask *task, bool flag);
+s64 fldBGObjSetEnvReq(gfdTask *a0);
+s64 fldBGObjCollectFlagged(gfdTask *a0);
+s64 fldBGObjUpdateSound(fldBGObjSoundCtx *a0, _VmathVector3 *a1);
+u64 fldBGObjAnimApplyList(fldBGObjAnimTask *a0);
 s64 fldBGObjAnimSetFirst(void);
-void fldBGObjSetFlagBit(fldBGObjRef_tag *a0, char a1);
-s64 fldBGObjGetFlagBit(fldBGObjRef_tag *a0, char a1);
-s64 fldBGObjRareSmnCtrl(gfdTask_tag *a1, s32 *a1_, long double a3);
-s64 fldBGObjPanelSE(gfdTask_tag *a1, s64 a1_, s64 a3, long double a4);
-s64 fldBGObjNoticeCheck(gfdTask_tag *a1, u32 *a1_);
-s64 fldBGObjReqSearchObject(gfdTask_tag *result, char a1);
-s64 fldBGObjIsActive(fldBGObjCtx_tag *a0);
-void fldBGObjReqSearchObjectUID(gfdTask_tag *id, u16 uid, char flag);
-f32 fldBGObjGetSearchRatio(gfdTask_tag *a1);
-s64 clearCPosIcon(fldBGObjBase_tag *a0);
-s64 fldBGObjUpdate(gfdTask_tag *a1);
-s64 fldBGObjSetWireTarget(gfdTask_tag *result, char a1);
-s64 fldBGObjGetMaxSlotValue(gfdTask_tag *a1);
+void fldBGObjSetFlagBit(fldBGObjRef *a0, char a1);
+s64 fldBGObjGetFlagBit(fldBGObjRef *a0, char a1);
+s64 fldBGObjRareSmnCtrl(gfdTask *a1, s32 *a1_);
+s64 fldBGObjPanelSE(gfdTask *a1, s64 a1_, s64 a3);
+s64 fldBGObjNoticeCheck(gfdTask *a1, u32 *a1_);
+s64 fldBGObjReqSearchObject(gfdTask *result, char a1);
+s64 fldBGObjIsActive(fldBGObjCtx *a0);
+void fldBGObjReqSearchObjectUID(gfdTask *id, u16 uid, char flag);
+f32 fldBGObjGetSearchRatio(gfdTask *a1);
+s64 clearCPosIcon(fldBGObjBase *a0);
+s64 fldBGObjUpdate(gfdTask *a1);
+s64 fldBGObjSetWireTarget(gfdTask *result, char a1);
+s64 fldBGObjGetMaxSlotValue(gfdTask *a1);
 s64 fldBGObjCheckGimmickCameraEnable(s64 obj);
-void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3_tag *pObj, bool enable);
-s64 fldBGObjAddHitIcon(gfdTask_tag *result, s16 a1, s16 a3, s16 a4);
-s64 fldBGObjSetCPosIcon(gfdTask_tag *result, u16 a1, char a3, f32 a4);
-s64 fldBGObjSetDoorHitType(gfdTask_tag *result, u16 a1, u16 a3, u16 a4, u16 a5, u16 a6);
-s64 fldBGObjGetDoorInfo(gfdTask_tag *a0, u16 a1, _VmathVector3 *a2, u16 *a3, u16 *a4);
-char fldBGObjCheckBackSide(appResrcUnit_tag *pRes, _VmathVector3 *pPos);
-s64 fldBGObjAddGmkCameraUid(gfdTask_tag *result, s16 a1);
-s64 fldBGObjHasGmkCameraUid(gfdTask_tag *a1, u16 a1_);
-s64 fldBGObjCheckSetFlag(gfdTask_tag *a0);
+void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable);
+s64 fldBGObjAddHitIcon(gfdTask *result, s16 a1, s16 a3, s16 a4);
+s64 fldBGObjSetCPosIcon(gfdTask *result, u16 a1, char a3, f32 a4);
+s64 fldBGObjSetDoorHitType(gfdTask *result, u16 a1, u16 a3, u16 a4, u16 a5, u16 a6);
+s64 fldBGObjGetDoorInfo(gfdTask *a0, u16 a1, _VmathVector3 *a2, u16 *a3, u16 *a4);
+char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos);
+s64 fldBGObjAddGmkCameraUid(gfdTask *result, s16 a1);
+s64 fldBGObjHasGmkCameraUid(gfdTask *a1, u16 a1_);
+s64 fldBGObjCheckSetFlag(gfdTask *a0);
 void *fldBGObjRecordFind(u32 group, u16 kind, u32 id, u32 *pCount);
-s64 fldBGObjSetSoundPause(gfdTask_tag *a1, char a1_);
-void fldBGObjSetupSound(fldBGObjSound_tag *sound, appResrcUnit_tag *unit, s32 bank, s16 soundId, s32 slot);
-s64 fldBGObjMeshUpdateColor(gfdMesh_tag *a0, fldBGObjMeshColorParam_tag *a1);
-gfdTask_tag *fldBGObjUpdate_0(fldMainWork_tag *a1, long double a1_, long double a3);
-long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView_tag *a0, appResrcUnit_tag *a1);
+s64 fldBGObjSetSoundPause(gfdTask *a1, char a1_);
+void fldBGObjSetupSound(fldBGObjSound *sound, appResrcUnit *unit, s32 bank, s16 soundId, s32 slot);
+s64 fldBGObjMeshUpdateColor(gfdMesh *a0, fldBGObjMeshColorParam *a1);
+gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a1_, long double a3);
+long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *a0, appResrcUnit *a1);
 void fldBGObjCalcCameraView(s64 a1, s64 a1_);
 s64 gfdMatrix4Inverse_0(_VmathMatrix4 *a0, _VmathMatrix4 *a1);
-void fldBGObjInsertSearchPath(fldMainWork_tag *a0, fldBGObjSearchPathList_tag *a1, fldBGObjIntVec3_tag *a2, fldBGObjIntVec3_tag *a3, s32 a4, f32 a5);
-appResrcUnit_tag *fldBGObjUpdateSoundPos(appResrcUnit_tag *sound);
-void fldBGObjUpdateSearchColor(gfdNode_tag *a0, fldCollisHitPoint_tag *a1, fldBGObjSearchArea_tag *a2, u32 a3, long double a4);
-s64 fldBGObjDoorOpenUpdate(gfdTask_tag *id, long double deltaTime);
-void fldBGObjDoorOpenShutdown(gfdTask_tag *id);
-s64 fldBGObjTBoxOpenUpdate(gfdTask_tag *a1, long double q0_0);
-void fldBGObjTBoxOpenShutdown(gfdTask_tag *id);
-void fldBGObjTBoxGiveItems(fldBGObjTBoxOpenWork_tag *a0);
-s64 setTBoxCutCamera(appResrcUnit_tag *a0, u64 a1, long double a2);
-s64 fldBGObjButtonPushUpdate(gfdTask_tag *id, long double deltaTime);
-s64 fldUnitRestoreUpdate(gfdTask_tag *a0);
-s64 fldMainSummonTask(gfdTask_tag *a1, long double a1_);
-s64 fldUnitRestoreFree(gfdTask_tag *a0);
+void fldBGObjInsertSearchPath(fldMainWork_t *a0, fldBGObjSearchPathList *a1, fldBGObjIntVec3 *a2, fldBGObjIntVec3 *a3, s32 a4, f32 a5);
+appResrcUnit *fldBGObjUpdateSoundPos(appResrcUnit *sound);
+void fldBGObjUpdateSearchColor(gfdNode *a0, fldCollisHitPoint *a1, fldBGObjSearchArea *a2, u32 a3, long double a4);
+s64 fldBGObjDoorOpenUpdate(gfdTask *id, long double deltaTime);
+void fldBGObjDoorOpenShutdown(gfdTask *id);
+s64 fldBGObjTBoxOpenUpdate(gfdTask *a1, long double q0_0);
+void fldBGObjTBoxOpenShutdown(gfdTask *id);
+void fldBGObjTBoxGiveItems(fldBGObjTBoxOpenWork *a0);
+s64 setTBoxCutCamera(appResrcUnit *a0, u64 a1, long double a2);
+s64 fldBGObjButtonPushUpdate(gfdTask *id, long double deltaTime);
+s64 fldUnitRestoreUpdate(gfdTask *a0);
+s64 fldMainSummonTask(gfdTask *a1, long double a1_);
+s64 fldUnitRestoreFree(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

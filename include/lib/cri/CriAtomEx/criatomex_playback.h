@@ -20,7 +20,7 @@ void criAtomExPlaybackInfo_Stop(s64 a0, u32 a1, u32 a2);
 void criAtomExPlaybackInfo_SetGroingToStopFlag(CriAtomExPlaybackInfoTag *a0);
 void criAtomExPlaybackInfo_StopWithoutReleaseTime(s64 a0, u32 a1);
 void criAtomExPlaybackInfo_Mute(CriAtomExPlaybackInfoTag *a0, void *a1, s32 a2);
-u32 *criAtomExPlaybackInfo_UpdateBeatSync(s64 a0, u32 *a1, s32 a2, long double a3, long double a4, long double a5);
+u32 *criAtomExPlaybackInfo_UpdateBeatSync(s64 a0, u32 *a1, s32 a2);
 s32 criAtomExPlaybackInfo_UpdateInfo(CriAtomExPlaybackInfoTag *a0);
 s64 criAtomExPlaybackInfo_ApplyPlayerParameters(u64 a0, s64 a1);
 void criAtomExPlaybackInfo_Pause(CriAtomExPlaybackInfoTag *a0, s32 a1);

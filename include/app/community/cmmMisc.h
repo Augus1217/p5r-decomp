@@ -3,27 +3,29 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlEffectSpriteLink_tag
+/// Size 0x10.
+typedef struct btlEffectSpriteLink_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(btlEffectSpriteLink_tag, 16);
-OFFSET_ASSERT(btlEffectSpriteLink_tag, unk0, 0);
-OFFSET_ASSERT(btlEffectSpriteLink_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} btlEffectSpriteLink;
+SIZE_ASSERT(btlEffectSpriteLink, 16);
+OFFSET_ASSERT(btlEffectSpriteLink, unk0, 0);
+OFFSET_ASSERT(btlEffectSpriteLink, pTexture, 8);
 
+/// Size 0xC0.
 struct cmmFormat_s
 {
-    s32 Index;
-    s32 State;
-    u8 Race;
-    u8 LoverLv;
-    s16 ReverseLimit;
-    s16 InviteBit;
-    s16 Category;
-    s16 Point[10];
-    u8 pad_24[4];
-    s64 Member[19];
+    s32 Index; ///< 0x0
+    s32 State; ///< 0x4
+    u8 Race; ///< 0x8
+    u8 LoverLv; ///< 0x9
+    s16 ReverseLimit; ///< 0xA
+    s16 InviteBit; ///< 0xC
+    s16 Category; ///< 0xE
+    s16 Point[10]; ///< 0x10
+    u8 pad_24[4]; ///< 0x24
+    s64 Member[19]; ///< 0x28
 };
 SIZE_ASSERT(cmmFormat_s, 192);
 OFFSET_ASSERT(cmmFormat_s, Index, 0);
@@ -36,102 +38,98 @@ OFFSET_ASSERT(cmmFormat_s, Category, 14);
 OFFSET_ASSERT(cmmFormat_s, Point, 16);
 OFFSET_ASSERT(cmmFormat_s, Member, 40);
 
-struct cmmMiscCameraCopyParam_tag
+/// Size 0x58.
+typedef struct cmmMiscCameraCopyParam_tag
 {
-    u8 unk0[80];
-    s64 pCopyList;
-};
-SIZE_ASSERT(cmmMiscCameraCopyParam_tag, 88);
-OFFSET_ASSERT(cmmMiscCameraCopyParam_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscCameraCopyParam_tag, pCopyList, 80);
+    u8 unk0[80]; ///< 0x0
+    s64 pCopyList; ///< 0x50
+} cmmMiscCameraCopyParam;
+SIZE_ASSERT(cmmMiscCameraCopyParam, 88);
+OFFSET_ASSERT(cmmMiscCameraCopyParam, unk0, 0);
+OFFSET_ASSERT(cmmMiscCameraCopyParam, pCopyList, 80);
 
-struct cmmMiscCameraSetArg_tag
+/// Size 0x58.
+typedef struct cmmMiscCameraSetArg_tag
 {
-    u8 unk0[80];
-    s64 pList;
-};
-SIZE_ASSERT(cmmMiscCameraSetArg_tag, 88);
-OFFSET_ASSERT(cmmMiscCameraSetArg_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscCameraSetArg_tag, pList, 80);
+    u8 unk0[80]; ///< 0x0
+    s64 pList; ///< 0x50
+} cmmMiscCameraSetArg;
+SIZE_ASSERT(cmmMiscCameraSetArg, 88);
+OFFSET_ASSERT(cmmMiscCameraSetArg, unk0, 0);
+OFFSET_ASSERT(cmmMiscCameraSetArg, pList, 80);
 
-struct cmmMiscEffectSprite_tag
+/// Size 0x328.
+typedef struct cmmMiscEffectSprite_tag
 {
-    u8 unk0[768];
-    btlEffectSpriteLink_tag *pSpriteLink;
-    u8 unk308[16];
-    s32 activeSlot;
-    u8 unk31c[8];
-    f32 alpha;
-};
-SIZE_ASSERT(cmmMiscEffectSprite_tag, 808);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, pSpriteLink, 768);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, unk308, 776);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, activeSlot, 792);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, unk31c, 796);
-OFFSET_ASSERT(cmmMiscEffectSprite_tag, alpha, 804);
+    u8 unk0[768]; ///< 0x0
+    btlEffectSpriteLink *pSpriteLink; ///< 0x300
+    u8 unk308[16]; ///< 0x308
+    s32 activeSlot; ///< 0x318
+    u8 unk31c[8]; ///< 0x31C
+    f32 alpha; ///< 0x324
+} cmmMiscEffectSprite;
+SIZE_ASSERT(cmmMiscEffectSprite, 808);
+OFFSET_ASSERT(cmmMiscEffectSprite, unk0, 0);
+OFFSET_ASSERT(cmmMiscEffectSprite, pSpriteLink, 768);
+OFFSET_ASSERT(cmmMiscEffectSprite, unk308, 776);
+OFFSET_ASSERT(cmmMiscEffectSprite, activeSlot, 792);
+OFFSET_ASSERT(cmmMiscEffectSprite, unk31c, 796);
+OFFSET_ASSERT(cmmMiscEffectSprite, alpha, 804);
 
+/// Size 0x6.
 struct cmmMisc_8696D0_ret_t
 {
-    u8 unk0[4];
-    s16 unk4;
+    u8 unk0[4]; ///< 0x0
+    s16 unk4; ///< 0x4
 };
 SIZE_ASSERT(cmmMisc_8696D0_ret_t, 6);
 OFFSET_ASSERT(cmmMisc_8696D0_ret_t, unk0, 0);
 OFFSET_ASSERT(cmmMisc_8696D0_ret_t, unk4, 4);
 
-struct cmmPairEntry_tag
+/// Size 0x8.
+typedef struct cmmPairEntry_tag
 {
-    u8 unk0[2];
-    s16 pairCode;
-    s32 pairId;
-};
-SIZE_ASSERT(cmmPairEntry_tag, 8);
-OFFSET_ASSERT(cmmPairEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmmPairEntry_tag, pairCode, 2);
-OFFSET_ASSERT(cmmPairEntry_tag, pairId, 4);
+    u8 unk0[2]; ///< 0x0
+    s16 pairCode; ///< 0x2
+    s32 pairId; ///< 0x4
+} cmmPairEntry;
+SIZE_ASSERT(cmmPairEntry, 8);
+OFFSET_ASSERT(cmmPairEntry, unk0, 0);
+OFFSET_ASSERT(cmmPairEntry, pairCode, 2);
+OFFSET_ASSERT(cmmPairEntry, pairId, 4);
 
 #ifdef __cplusplus
-struct cmmRefHolder
+/// Size 0x8.
+class cmmRefHolder
 {
+public:
     virtual ~cmmRefHolder();
 };
-#else
-struct cmmRefHolder
-{
-    cmmRefHolder_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(cmmRefHolder, 8);
+#endif
 
-struct cmmRefHolder_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(cmmRefHolder_vtbl, 16);
-OFFSET_ASSERT(cmmRefHolder_vtbl, dtor, 0);
-OFFSET_ASSERT(cmmRefHolder_vtbl, dtor_del, 8);
-
+/// Size 0x10.
 struct cmmSearchExecEventNo_ret_t
 {
-    s64 eventNo;
-    s64 execNo;
+    s64 eventNo; ///< 0x0
+    s64 execNo; ///< 0x8
 };
 SIZE_ASSERT(cmmSearchExecEventNo_ret_t, 16);
 OFFSET_ASSERT(cmmSearchExecEventNo_ret_t, eventNo, 0);
 OFFSET_ASSERT(cmmSearchExecEventNo_ret_t, execNo, 8);
 
+/// Size 0x2.
 struct sub_86B2B0_ret_t
 {
-    s16 key;
+    s16 key; ///< 0x0
 };
 SIZE_ASSERT(sub_86B2B0_ret_t, 2);
 OFFSET_ASSERT(sub_86B2B0_ret_t, key, 0);
 
+/// Size 0x4.
 struct sub_86B330_ret_t
 {
-    s32 entryId;
+    s32 entryId; ///< 0x0
 };
 SIZE_ASSERT(sub_86B330_ret_t, 4);
 OFFSET_ASSERT(sub_86B330_ret_t, entryId, 0);
@@ -139,14 +137,14 @@ OFFSET_ASSERT(sub_86B330_ret_t, entryId, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite_tag *a1);
-void cmmMiscDrawEffectSprite(cmmMiscEffectSprite_tag *a0, u32 a1, s32 a2, u8 a3, f32 a4, f32 a5);
-void cmmMiscSetCamera(cmmMiscCameraSetArg_tag *a0);
-void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam_tag *a0);
+void cmmMiscDrawEffectSprites(s64 a0, cmmMiscEffectSprite *a1);
+void cmmMiscDrawEffectSprite(cmmMiscEffectSprite *a0, u32 a1, s32 a2, u8 a3, f32 a4, f32 a5);
+void cmmMiscSetCamera(cmmMiscCameraSetArg *a0);
+void cmmMiscSetCameraCopy(cmmMiscCameraCopyParam *a0);
 s64 cmmMiscLoadCommonData(void);
-gfdTask_tag *cmmLoadCommonDataStart(gfdTask_tag *id);
-s64 cmmLoadCommonDataProc(gfdTask_tag *id, f32 deltaTime);
-s64 cmmMiscFreeWorkData(gfdTask_tag *a0);
+gfdTask *cmmLoadCommonDataStart(gfdTask *id);
+s64 cmmLoadCommonDataProc(gfdTask *id, f32 deltaTime);
+s64 cmmMiscFreeWorkData(gfdTask *a0);
 cmmFormat_s *cmmGetFormat(u16 id);
 char *cmmGetName(u16 id);
 char *cmmGetMemberName(u16 id);
@@ -165,7 +163,7 @@ char *cmmGetAcranaSPHelp(u16 id);
 void *cmmGetCommunityStatus(void);
 cmmArbeit_s *cmmGetArbeit(u16 id);
 char *cmmGetMailOrder_Text(u32 index);
-cmmMiscCountText_tag *cmmGetCountMailOrder_Text(s64 a0);
+cmmMiscCountText *cmmGetCountMailOrder_Text(s64 a0);
 char *cmmGetMailOrder_Name(u32 index);
 void *cmmMiscGetIndexEntry(u32 index);
 u16 cmmGetInviteID(void);
@@ -201,7 +199,7 @@ s64 cmmMiscReadBook(s64 bookId, s64 delta);
 s64 cmmMiscSearchBook(s32 a1, u32 a1_, s32 a3, s64 a4);
 void *cmmGetDataEntry(u16 index);
 u32 cmmGetDataCount(void);
-cmmPairEntry_tag *cmmGetPairEntry(s64 a1);
+cmmPairEntry *cmmGetPairEntry(s64 a1);
 char *cmmGetNameEx(s16 id);
 s64 cmmMiscGetFunctionHelpBmd(void);
 s64 cmmFlagTableGetCount(void);

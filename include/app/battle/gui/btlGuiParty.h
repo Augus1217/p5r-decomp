@@ -5,524 +5,536 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
 
-struct btlGuiPartyMemberPanel_tag
+/// Size 0xD30.
+typedef struct btlGuiPartyMemberPanel_tag
 {
-    u8 unk0[24];
-    f32 offsetX;
-    f32 offsetY;
-    u8 unk20[24];
-    u8 isVisible;
-    u8 unk39[11];
-    f32 baseX;
-    f32 baseY;
-    u8 unk4c[60];
-    s64 pSprite;
-    u8 unk90[49];
-    u8 isSlotA;
-    u8 isSlotB;
-    u8 unkc3[782];
-    u8 isSlotC;
-    u8 isSlotD;
-    u8 unk3d3[782];
-    u8 isSlotE;
-    u8 isSlotF;
-    u8 unk6e3[782];
-    u8 isSlotG;
-    u8 isSlotH;
-    u8 unk9f3[821];
-    s64 pGaugeList;
-};
-SIZE_ASSERT(btlGuiPartyMemberPanel_tag, 3376);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, offsetX, 24);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, offsetY, 28);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk20, 32);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isVisible, 56);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk39, 57);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, baseX, 68);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, baseY, 72);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk4c, 76);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, pSprite, 136);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk90, 144);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotA, 193);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotB, 194);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unkc3, 195);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotC, 977);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotD, 978);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk3d3, 979);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotE, 1761);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotF, 1762);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk6e3, 1763);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotG, 2545);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, isSlotH, 2546);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, unk9f3, 2547);
-OFFSET_ASSERT(btlGuiPartyMemberPanel_tag, pGaugeList, 3368);
+    u8 unk0[9]; ///< 0x0
+    s8 isEnabled; ///< 0x9
+    u8 unka[14]; ///< 0xA
+    f32 offsetX; ///< 0x18
+    f32 offsetY; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 scale; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    u8 isVisible; ///< 0x38
+    u8 unk39[11]; ///< 0x39
+    f32 baseX; ///< 0x44
+    f32 baseY; ///< 0x48
+    u8 unk4c[60]; ///< 0x4C
+    s64 pSprite; ///< 0x88
+    u8 unk90[49]; ///< 0x90
+    u8 isSlotA; ///< 0xC1
+    u8 isSlotB; ///< 0xC2
+    u8 unkc3[782]; ///< 0xC3
+    u8 isSlotC; ///< 0x3D1
+    u8 isSlotD; ///< 0x3D2
+    u8 unk3d3[782]; ///< 0x3D3
+    u8 isSlotE; ///< 0x6E1
+    u8 isSlotF; ///< 0x6E2
+    u8 unk6e3[782]; ///< 0x6E3
+    u8 isSlotG; ///< 0x9F1
+    u8 isSlotH; ///< 0x9F2
+    u8 unk9f3[821]; ///< 0x9F3
+    s64 pGaugeList; ///< 0xD28
+} btlGuiPartyMemberPanel;
+SIZE_ASSERT(btlGuiPartyMemberPanel, 3376);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk0, 0);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isEnabled, 9);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unka, 10);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, offsetX, 24);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, offsetY, 28);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk20, 32);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, scale, 40);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk2c, 44);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isVisible, 56);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk39, 57);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, baseX, 68);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, baseY, 72);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk4c, 76);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, pSprite, 136);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk90, 144);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotA, 193);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotB, 194);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unkc3, 195);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotC, 977);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotD, 978);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk3d3, 979);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotE, 1761);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotF, 1762);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk6e3, 1763);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotG, 2545);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, isSlotH, 2546);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, unk9f3, 2547);
+OFFSET_ASSERT(btlGuiPartyMemberPanel, pGaugeList, 3368);
 
-struct btlGuiPartyPanelState_tag
+/// Size 0xDB8.
+typedef struct btlGuiPartyPanelState_tag
 {
-    s32 timerOffset;
-    u8 unk4[4];
-    u8 unk8;
-    u8 isActive;
-    u8 unka[2];
-    s32 slotIndex;
-    f32 unk10;
-    f32 unk14;
-    f32 posX;
-    f32 posY;
-    f32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 alpha;
-    f32 unk30;
-    f32 unk34;
-    u8 unk38;
-    u8 unk39;
-    u8 unk3a[1];
-    u8 unk3b;
-    u8 isVisible;
-    u8 unk3d[3];
-    s32 partyIndex;
-    f32 baseX;
-    f32 baseY;
-    u8 unk4c[32];
-    f32 moveX;
-    f32 moveY;
-    u8 unk74[20];
-    s64 pSprite;
-    u8 unk90[8];
-    s64 unk98;
-    s64 unka0;
-    u8 unka8[13];
-    u8 unkb5;
-    u8 unkb6;
-    u8 unkb7[10];
-    u8 isSlotA;
-    u8 isSlotB;
-    u8 unkc3[749];
-    s64 unk3b0;
-    u8 unk3b8[13];
-    u8 unk3c5;
-    u8 unk3c6;
-    u8 unk3c7[10];
-    u8 isSlotC;
-    u8 isSlotD;
-    u8 unk3d3[749];
-    s64 unk6c0;
-    u8 unk6c8[13];
-    u8 unk6d5;
-    u8 unk6d6;
-    u8 unk6d7[10];
-    u8 isSlotE;
-    u8 isSlotF;
-    u8 unk6e3[749];
-    s64 unk9d0;
-    u8 unk9d8[13];
-    u8 unk9e5;
-    u8 unk9e6;
-    u8 unk9e7[10];
-    u8 isSlotG;
-    u8 isSlotH;
-    u8 unk9f3[761];
-    s32 unkcec;
-    u8 unkcf0[12];
-    s32 unkcfc;
-    u8 unkd00[12];
-    s32 unkd0c;
-    u8 unkd10[12];
-    s32 unkd1c;
-    s32 unkd20;
-    u8 unkd24[4];
-    s64 unkd28;
-    f32 unkd30;
-    f32 unkd34;
-    u8 unkd38[4];
-    f32 unkd3c;
-    s32 unkd40;
-    u8 unkd44;
-    u8 unkd45[3];
-    f32 unkd48;
-    f32 unkd4c;
-    f32 unkd50;
-    f32 unkd54;
-    f32 unkd58;
-    f32 unkd5c;
-    f32 unkd60;
-    f32 unkd64;
-    f32 unkd68;
-    f32 unkd6c;
-    f32 unkd70;
-    f32 unkd74;
-    f32 unkd78;
-    f32 unkd7c;
-    f32 unkd80;
-    f32 unkd84;
-    f32 unkd88;
-    f32 unkd8c;
-    f32 unkd90;
-    f32 unkd94;
-    f32 unkd98;
-    f32 unkd9c;
-    f32 unkda0;
-    f32 unkda4;
-    f32 unkda8;
-    u8 unkdac;
-    u8 isEmpty;
-    u8 unkdae;
-    u8 unkdaf;
-    u8 unkdb0;
-    u8 pad_db1[7];
-};
-SIZE_ASSERT(btlGuiPartyPanelState_tag, 3512);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, timerOffset, 0);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk4, 4);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk8, 8);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isActive, 9);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unka, 10);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, slotIndex, 12);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk10, 16);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk14, 20);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, posX, 24);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, posY, 28);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk20, 32);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk24, 36);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk28, 40);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, alpha, 44);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk30, 48);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk34, 52);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk38, 56);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk39, 57);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3a, 58);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3b, 59);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isVisible, 60);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3d, 61);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, partyIndex, 64);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, baseX, 68);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, baseY, 72);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk4c, 76);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, moveX, 108);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, moveY, 112);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk74, 116);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, pSprite, 136);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk90, 144);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk98, 152);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unka0, 160);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unka8, 168);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkb5, 181);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkb6, 182);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkb7, 183);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotA, 193);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotB, 194);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkc3, 195);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3b0, 944);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3b8, 952);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3c5, 965);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3c6, 966);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3c7, 967);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotC, 977);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotD, 978);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk3d3, 979);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6c0, 1728);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6c8, 1736);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6d5, 1749);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6d6, 1750);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6d7, 1751);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotE, 1761);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotF, 1762);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk6e3, 1763);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9d0, 2512);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9d8, 2520);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9e5, 2533);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9e6, 2534);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9e7, 2535);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotG, 2545);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isSlotH, 2546);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unk9f3, 2547);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkcec, 3308);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkcf0, 3312);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkcfc, 3324);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd00, 3328);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd0c, 3340);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd10, 3344);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd1c, 3356);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd20, 3360);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd24, 3364);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd28, 3368);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd30, 3376);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd34, 3380);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd38, 3384);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd3c, 3388);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd40, 3392);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd44, 3396);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd45, 3397);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd48, 3400);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd4c, 3404);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd50, 3408);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd54, 3412);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd58, 3416);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd5c, 3420);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd60, 3424);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd64, 3428);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd68, 3432);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd6c, 3436);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd70, 3440);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd74, 3444);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd78, 3448);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd7c, 3452);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd80, 3456);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd84, 3460);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd88, 3464);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd8c, 3468);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd90, 3472);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd94, 3476);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd98, 3480);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkd9c, 3484);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkda0, 3488);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkda4, 3492);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkda8, 3496);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkdac, 3500);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, isEmpty, 3501);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkdae, 3502);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkdaf, 3503);
-OFFSET_ASSERT(btlGuiPartyPanelState_tag, unkdb0, 3504);
+    s32 timerOffset; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    u8 unk8; ///< 0x8
+    u8 isActive; ///< 0x9
+    u8 unka[2]; ///< 0xA
+    s32 slotIndex; ///< 0xC
+    f32 unk10; ///< 0x10
+    f32 unk14; ///< 0x14
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 unk20; ///< 0x20
+    f32 unk24; ///< 0x24
+    f32 unk28; ///< 0x28
+    f32 alpha; ///< 0x2C
+    f32 unk30; ///< 0x30
+    f32 unk34; ///< 0x34
+    u8 unk38; ///< 0x38
+    u8 unk39; ///< 0x39
+    u8 unk3a[1]; ///< 0x3A
+    u8 unk3b; ///< 0x3B
+    u8 isVisible; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+    s32 partyIndex; ///< 0x40
+    f32 baseX; ///< 0x44
+    f32 baseY; ///< 0x48
+    u8 unk4c[32]; ///< 0x4C
+    f32 moveX; ///< 0x6C
+    f32 moveY; ///< 0x70
+    u8 unk74[20]; ///< 0x74
+    s64 pSprite; ///< 0x88
+    u8 unk90[8]; ///< 0x90
+    s64 unk98; ///< 0x98
+    s64 unka0; ///< 0xA0
+    u8 unka8[13]; ///< 0xA8
+    u8 unkb5; ///< 0xB5
+    u8 unkb6; ///< 0xB6
+    u8 unkb7[10]; ///< 0xB7
+    u8 isSlotA; ///< 0xC1
+    u8 isSlotB; ///< 0xC2
+    u8 unkc3[749]; ///< 0xC3
+    s64 unk3b0; ///< 0x3B0
+    u8 unk3b8[13]; ///< 0x3B8
+    u8 unk3c5; ///< 0x3C5
+    u8 unk3c6; ///< 0x3C6
+    u8 unk3c7[10]; ///< 0x3C7
+    u8 isSlotC; ///< 0x3D1
+    u8 isSlotD; ///< 0x3D2
+    u8 unk3d3[749]; ///< 0x3D3
+    s64 unk6c0; ///< 0x6C0
+    u8 unk6c8[13]; ///< 0x6C8
+    u8 unk6d5; ///< 0x6D5
+    u8 unk6d6; ///< 0x6D6
+    u8 unk6d7[10]; ///< 0x6D7
+    u8 isSlotE; ///< 0x6E1
+    u8 isSlotF; ///< 0x6E2
+    u8 unk6e3[749]; ///< 0x6E3
+    s64 unk9d0; ///< 0x9D0
+    u8 unk9d8[13]; ///< 0x9D8
+    u8 unk9e5; ///< 0x9E5
+    u8 unk9e6; ///< 0x9E6
+    u8 unk9e7[10]; ///< 0x9E7
+    u8 isSlotG; ///< 0x9F1
+    u8 isSlotH; ///< 0x9F2
+    u8 unk9f3[761]; ///< 0x9F3
+    s32 unkcec; ///< 0xCEC
+    u8 unkcf0[12]; ///< 0xCF0
+    s32 unkcfc; ///< 0xCFC
+    u8 unkd00[12]; ///< 0xD00
+    s32 unkd0c; ///< 0xD0C
+    u8 unkd10[12]; ///< 0xD10
+    s32 unkd1c; ///< 0xD1C
+    s32 unkd20; ///< 0xD20
+    u8 unkd24[4]; ///< 0xD24
+    s64 unkd28; ///< 0xD28
+    f32 unkd30; ///< 0xD30
+    f32 unkd34; ///< 0xD34
+    u8 unkd38[4]; ///< 0xD38
+    f32 unkd3c; ///< 0xD3C
+    s32 unkd40; ///< 0xD40
+    u8 unkd44; ///< 0xD44
+    u8 unkd45[3]; ///< 0xD45
+    f32 unkd48; ///< 0xD48
+    f32 unkd4c; ///< 0xD4C
+    f32 unkd50; ///< 0xD50
+    f32 unkd54; ///< 0xD54
+    f32 unkd58; ///< 0xD58
+    f32 unkd5c; ///< 0xD5C
+    f32 unkd60; ///< 0xD60
+    f32 unkd64; ///< 0xD64
+    f32 unkd68; ///< 0xD68
+    f32 unkd6c; ///< 0xD6C
+    f32 unkd70; ///< 0xD70
+    f32 unkd74; ///< 0xD74
+    f32 unkd78; ///< 0xD78
+    f32 unkd7c; ///< 0xD7C
+    f32 unkd80; ///< 0xD80
+    f32 unkd84; ///< 0xD84
+    f32 unkd88; ///< 0xD88
+    f32 unkd8c; ///< 0xD8C
+    f32 unkd90; ///< 0xD90
+    f32 unkd94; ///< 0xD94
+    f32 unkd98; ///< 0xD98
+    f32 unkd9c; ///< 0xD9C
+    f32 unkda0; ///< 0xDA0
+    f32 unkda4; ///< 0xDA4
+    f32 unkda8; ///< 0xDA8
+    u8 unkdac; ///< 0xDAC
+    u8 isEmpty; ///< 0xDAD
+    u8 unkdae; ///< 0xDAE
+    u8 unkdaf; ///< 0xDAF
+    u8 unkdb0; ///< 0xDB0
+    u8 pad_db1[7]; ///< 0xDB1
+} btlGuiPartyPanelState;
+SIZE_ASSERT(btlGuiPartyPanelState, 3512);
+OFFSET_ASSERT(btlGuiPartyPanelState, timerOffset, 0);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk4, 4);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk8, 8);
+OFFSET_ASSERT(btlGuiPartyPanelState, isActive, 9);
+OFFSET_ASSERT(btlGuiPartyPanelState, unka, 10);
+OFFSET_ASSERT(btlGuiPartyPanelState, slotIndex, 12);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk10, 16);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk14, 20);
+OFFSET_ASSERT(btlGuiPartyPanelState, posX, 24);
+OFFSET_ASSERT(btlGuiPartyPanelState, posY, 28);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk20, 32);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk24, 36);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk28, 40);
+OFFSET_ASSERT(btlGuiPartyPanelState, alpha, 44);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk30, 48);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk34, 52);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk38, 56);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk39, 57);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3a, 58);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3b, 59);
+OFFSET_ASSERT(btlGuiPartyPanelState, isVisible, 60);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3d, 61);
+OFFSET_ASSERT(btlGuiPartyPanelState, partyIndex, 64);
+OFFSET_ASSERT(btlGuiPartyPanelState, baseX, 68);
+OFFSET_ASSERT(btlGuiPartyPanelState, baseY, 72);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk4c, 76);
+OFFSET_ASSERT(btlGuiPartyPanelState, moveX, 108);
+OFFSET_ASSERT(btlGuiPartyPanelState, moveY, 112);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk74, 116);
+OFFSET_ASSERT(btlGuiPartyPanelState, pSprite, 136);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk90, 144);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk98, 152);
+OFFSET_ASSERT(btlGuiPartyPanelState, unka0, 160);
+OFFSET_ASSERT(btlGuiPartyPanelState, unka8, 168);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkb5, 181);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkb6, 182);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkb7, 183);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotA, 193);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotB, 194);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkc3, 195);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3b0, 944);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3b8, 952);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3c5, 965);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3c6, 966);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3c7, 967);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotC, 977);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotD, 978);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk3d3, 979);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6c0, 1728);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6c8, 1736);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6d5, 1749);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6d6, 1750);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6d7, 1751);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotE, 1761);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotF, 1762);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk6e3, 1763);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9d0, 2512);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9d8, 2520);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9e5, 2533);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9e6, 2534);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9e7, 2535);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotG, 2545);
+OFFSET_ASSERT(btlGuiPartyPanelState, isSlotH, 2546);
+OFFSET_ASSERT(btlGuiPartyPanelState, unk9f3, 2547);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkcec, 3308);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkcf0, 3312);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkcfc, 3324);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd00, 3328);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd0c, 3340);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd10, 3344);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd1c, 3356);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd20, 3360);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd24, 3364);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd28, 3368);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd30, 3376);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd34, 3380);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd38, 3384);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd3c, 3388);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd40, 3392);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd44, 3396);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd45, 3397);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd48, 3400);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd4c, 3404);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd50, 3408);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd54, 3412);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd58, 3416);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd5c, 3420);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd60, 3424);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd64, 3428);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd68, 3432);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd6c, 3436);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd70, 3440);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd74, 3444);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd78, 3448);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd7c, 3452);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd80, 3456);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd84, 3460);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd88, 3464);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd8c, 3468);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd90, 3472);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd94, 3476);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd98, 3480);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkd9c, 3484);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkda0, 3488);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkda4, 3492);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkda8, 3496);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkdac, 3500);
+OFFSET_ASSERT(btlGuiPartyPanelState, isEmpty, 3501);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkdae, 3502);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkdaf, 3503);
+OFFSET_ASSERT(btlGuiPartyPanelState, unkdb0, 3504);
 
-struct btlGuiPartyPanel_tag
+/// Size 0xDB8.
+typedef struct btlGuiPartyPanel_tag
 {
-    s32 state;
-    u8 unk4[4];
-    u8 isEnabled;
-    u8 isBusy;
-    u8 unka[2];
-    s32 index;
-    f32 posX;
-    f32 posY;
-    f32 offsetX;
-    f32 offsetY;
-    f32 frameTime;
-    f32 distance;
-    f32 timer;
-    f32 elapsed;
-    f32 waitTime;
-    f32 moveSpd;
-    u8 unk38[1];
-    u8 isShown;
-    u8 unk3a[1];
-    u8 isDone;
-    u8 isFocused;
-    u8 unk3d[3];
-    s32 step;
-    f32 baseX;
-    f32 baseY;
-    u8 unk4c[60];
-    s64 pSprite;
-    u8 unk90[8];
-    s64 pRect;
-    s64 pUnit;
-    u8 unka8[13];
-    u8 isPaused;
-    u8 isStopped;
-    u8 unkb7[10];
-    u8 isFront;
-    u8 isBack;
-    u8 unkc3[749];
-    s64 pTarget;
-    u8 unk3b8[13];
-    u8 isAct;
-    u8 isMove;
-    u8 unk3c7[10];
-    u8 isSkip;
-    u8 isFast;
-    u8 unk3d3[749];
-    s64 pActor;
-    u8 unk6c8[13];
-    u8 isCut;
-    u8 isFade;
-    u8 unk6d7[10];
-    u8 isMark;
-    u8 isTrap;
-    u8 unk6e3[749];
-    s64 pPartner;
-    u8 unk9d8[13];
-    u8 isHit;
-    u8 isMiss;
-    u8 unk9e7[10];
-    u8 isSpin;
-    u8 isBlink;
-    u8 unk9f3[761];
-    s32 slotVal;
-    u8 unkcf0[12];
-    s32 slotLast;
-    u8 unkd00[12];
-    s32 slotNext;
-    u8 unkd10[12];
-    s32 slotCur;
-    u8 unkd20[16];
-    _C3AD596546F8B2B617B3DDAC6587CCD2 blendVal;
-    _C3AD596546F8B2B617B3DDAC6587CCD2 easeVal;
-    _4E71D63C2E7C212AB9418F9925A6CB5A posPair;
-    s32 phase;
-    u8 isVisible;
-    u8 unkd45[3];
-    f32 scroll;
-    f32 curX;
-    f32 curY;
-    f32 curZ;
-    f32 curW;
-    f32 curR;
-    f32 curG;
-    f32 curB;
-    f32 curA;
-    f32 startX;
-    f32 startY;
-    f32 startZ;
-    f32 startW;
-    f32 startR;
-    f32 startG;
-    f32 startB;
-    f32 startA;
-    f32 endX;
-    f32 endY;
-    f32 endZ;
-    f32 endW;
-    f32 endR;
-    f32 endG;
-    f32 endB;
-    f32 endA;
-    u8 isOpen;
-    u8 isSet;
-    u8 isLit;
-    u8 isGlow;
-    u8 isFading;
-    u8 unkdb1[7];
-};
-SIZE_ASSERT(btlGuiPartyPanel_tag, 3512);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, state, 0);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk4, 4);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isEnabled, 8);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isBusy, 9);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unka, 10);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, index, 12);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, posX, 16);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, posY, 20);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, offsetX, 24);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, offsetY, 28);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, frameTime, 32);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, distance, 36);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, timer, 40);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, elapsed, 44);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, waitTime, 48);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, moveSpd, 52);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk38, 56);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isShown, 57);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk3a, 58);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isDone, 59);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isFocused, 60);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk3d, 61);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, step, 64);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, baseX, 68);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, baseY, 72);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk4c, 76);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pSprite, 136);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk90, 144);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pRect, 152);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pUnit, 160);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unka8, 168);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isPaused, 181);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isStopped, 182);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkb7, 183);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isFront, 193);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isBack, 194);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkc3, 195);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pTarget, 944);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk3b8, 952);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isAct, 965);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isMove, 966);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk3c7, 967);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isSkip, 977);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isFast, 978);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk3d3, 979);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pActor, 1728);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk6c8, 1736);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isCut, 1749);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isFade, 1750);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk6d7, 1751);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isMark, 1761);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isTrap, 1762);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk6e3, 1763);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, pPartner, 2512);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk9d8, 2520);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isHit, 2533);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isMiss, 2534);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk9e7, 2535);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isSpin, 2545);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isBlink, 2546);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unk9f3, 2547);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, slotVal, 3308);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkcf0, 3312);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, slotLast, 3324);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkd00, 3328);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, slotNext, 3340);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkd10, 3344);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, slotCur, 3356);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkd20, 3360);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, blendVal, 3376);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, easeVal, 3380);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, posPair, 3384);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, phase, 3392);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isVisible, 3396);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkd45, 3397);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, scroll, 3400);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curX, 3404);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curY, 3408);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curZ, 3412);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curW, 3416);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curR, 3420);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curG, 3424);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curB, 3428);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, curA, 3432);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startX, 3436);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startY, 3440);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startZ, 3444);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startW, 3448);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startR, 3452);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startG, 3456);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startB, 3460);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, startA, 3464);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endX, 3468);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endY, 3472);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endZ, 3476);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endW, 3480);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endR, 3484);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endG, 3488);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endB, 3492);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, endA, 3496);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isOpen, 3500);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isSet, 3501);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isLit, 3502);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isGlow, 3503);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, isFading, 3504);
-OFFSET_ASSERT(btlGuiPartyPanel_tag, unkdb1, 3505);
+    s32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    u8 isEnabled; ///< 0x8
+    u8 isBusy; ///< 0x9
+    u8 unka[2]; ///< 0xA
+    s32 index; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 offsetX; ///< 0x18
+    f32 offsetY; ///< 0x1C
+    f32 frameTime; ///< 0x20
+    f32 distance; ///< 0x24
+    f32 timer; ///< 0x28
+    f32 elapsed; ///< 0x2C
+    f32 waitTime; ///< 0x30
+    f32 moveSpd; ///< 0x34
+    u8 unk38[1]; ///< 0x38
+    u8 isShown; ///< 0x39
+    u8 unk3a[1]; ///< 0x3A
+    u8 isDone; ///< 0x3B
+    u8 isFocused; ///< 0x3C
+    u8 unk3d[3]; ///< 0x3D
+    s32 step; ///< 0x40
+    f32 baseX; ///< 0x44
+    f32 baseY; ///< 0x48
+    u8 unk4c[60]; ///< 0x4C
+    s64 pSprite; ///< 0x88
+    u8 unk90[8]; ///< 0x90
+    s64 pRect; ///< 0x98
+    s64 pUnit; ///< 0xA0
+    u8 unka8[13]; ///< 0xA8
+    u8 isPaused; ///< 0xB5
+    u8 isStopped; ///< 0xB6
+    u8 unkb7[10]; ///< 0xB7
+    u8 isFront; ///< 0xC1
+    u8 isBack; ///< 0xC2
+    u8 unkc3[749]; ///< 0xC3
+    s64 pTarget; ///< 0x3B0
+    u8 unk3b8[13]; ///< 0x3B8
+    u8 isAct; ///< 0x3C5
+    u8 isMove; ///< 0x3C6
+    u8 unk3c7[10]; ///< 0x3C7
+    u8 isSkip; ///< 0x3D1
+    u8 isFast; ///< 0x3D2
+    u8 unk3d3[749]; ///< 0x3D3
+    s64 pActor; ///< 0x6C0
+    u8 unk6c8[13]; ///< 0x6C8
+    u8 isCut; ///< 0x6D5
+    u8 isFade; ///< 0x6D6
+    u8 unk6d7[10]; ///< 0x6D7
+    u8 isMark; ///< 0x6E1
+    u8 isTrap; ///< 0x6E2
+    u8 unk6e3[749]; ///< 0x6E3
+    s64 pPartner; ///< 0x9D0
+    u8 unk9d8[13]; ///< 0x9D8
+    u8 isHit; ///< 0x9E5
+    u8 isMiss; ///< 0x9E6
+    u8 unk9e7[10]; ///< 0x9E7
+    u8 isSpin; ///< 0x9F1
+    u8 isBlink; ///< 0x9F2
+    u8 unk9f3[761]; ///< 0x9F3
+    s32 slotVal; ///< 0xCEC
+    u8 unkcf0[12]; ///< 0xCF0
+    s32 slotLast; ///< 0xCFC
+    u8 unkd00[12]; ///< 0xD00
+    s32 slotNext; ///< 0xD0C
+    u8 unkd10[12]; ///< 0xD10
+    s32 slotCur; ///< 0xD1C
+    u8 unkd20[16]; ///< 0xD20
+    _C3AD596546F8B2B617B3DDAC6587CCD2 blendVal; ///< 0xD30
+    _C3AD596546F8B2B617B3DDAC6587CCD2 easeVal; ///< 0xD34
+    _4E71D63C2E7C212AB9418F9925A6CB5A posPair; ///< 0xD38
+    s32 phase; ///< 0xD40
+    u8 isVisible; ///< 0xD44
+    u8 unkd45[3]; ///< 0xD45
+    f32 scroll; ///< 0xD48
+    f32 curX; ///< 0xD4C
+    f32 curY; ///< 0xD50
+    f32 curZ; ///< 0xD54
+    f32 curW; ///< 0xD58
+    f32 curR; ///< 0xD5C
+    f32 curG; ///< 0xD60
+    f32 curB; ///< 0xD64
+    f32 curA; ///< 0xD68
+    f32 startX; ///< 0xD6C
+    f32 startY; ///< 0xD70
+    f32 startZ; ///< 0xD74
+    f32 startW; ///< 0xD78
+    f32 startR; ///< 0xD7C
+    f32 startG; ///< 0xD80
+    f32 startB; ///< 0xD84
+    f32 startA; ///< 0xD88
+    f32 endX; ///< 0xD8C
+    f32 endY; ///< 0xD90
+    f32 endZ; ///< 0xD94
+    f32 endW; ///< 0xD98
+    f32 endR; ///< 0xD9C
+    f32 endG; ///< 0xDA0
+    f32 endB; ///< 0xDA4
+    f32 endA; ///< 0xDA8
+    u8 isOpen; ///< 0xDAC
+    u8 isSet; ///< 0xDAD
+    u8 isLit; ///< 0xDAE
+    u8 isGlow; ///< 0xDAF
+    u8 isFading; ///< 0xDB0
+    u8 unkdb1[7]; ///< 0xDB1
+} btlGuiPartyPanel;
+SIZE_ASSERT(btlGuiPartyPanel, 3512);
+OFFSET_ASSERT(btlGuiPartyPanel, state, 0);
+OFFSET_ASSERT(btlGuiPartyPanel, unk4, 4);
+OFFSET_ASSERT(btlGuiPartyPanel, isEnabled, 8);
+OFFSET_ASSERT(btlGuiPartyPanel, isBusy, 9);
+OFFSET_ASSERT(btlGuiPartyPanel, unka, 10);
+OFFSET_ASSERT(btlGuiPartyPanel, index, 12);
+OFFSET_ASSERT(btlGuiPartyPanel, posX, 16);
+OFFSET_ASSERT(btlGuiPartyPanel, posY, 20);
+OFFSET_ASSERT(btlGuiPartyPanel, offsetX, 24);
+OFFSET_ASSERT(btlGuiPartyPanel, offsetY, 28);
+OFFSET_ASSERT(btlGuiPartyPanel, frameTime, 32);
+OFFSET_ASSERT(btlGuiPartyPanel, distance, 36);
+OFFSET_ASSERT(btlGuiPartyPanel, timer, 40);
+OFFSET_ASSERT(btlGuiPartyPanel, elapsed, 44);
+OFFSET_ASSERT(btlGuiPartyPanel, waitTime, 48);
+OFFSET_ASSERT(btlGuiPartyPanel, moveSpd, 52);
+OFFSET_ASSERT(btlGuiPartyPanel, unk38, 56);
+OFFSET_ASSERT(btlGuiPartyPanel, isShown, 57);
+OFFSET_ASSERT(btlGuiPartyPanel, unk3a, 58);
+OFFSET_ASSERT(btlGuiPartyPanel, isDone, 59);
+OFFSET_ASSERT(btlGuiPartyPanel, isFocused, 60);
+OFFSET_ASSERT(btlGuiPartyPanel, unk3d, 61);
+OFFSET_ASSERT(btlGuiPartyPanel, step, 64);
+OFFSET_ASSERT(btlGuiPartyPanel, baseX, 68);
+OFFSET_ASSERT(btlGuiPartyPanel, baseY, 72);
+OFFSET_ASSERT(btlGuiPartyPanel, unk4c, 76);
+OFFSET_ASSERT(btlGuiPartyPanel, pSprite, 136);
+OFFSET_ASSERT(btlGuiPartyPanel, unk90, 144);
+OFFSET_ASSERT(btlGuiPartyPanel, pRect, 152);
+OFFSET_ASSERT(btlGuiPartyPanel, pUnit, 160);
+OFFSET_ASSERT(btlGuiPartyPanel, unka8, 168);
+OFFSET_ASSERT(btlGuiPartyPanel, isPaused, 181);
+OFFSET_ASSERT(btlGuiPartyPanel, isStopped, 182);
+OFFSET_ASSERT(btlGuiPartyPanel, unkb7, 183);
+OFFSET_ASSERT(btlGuiPartyPanel, isFront, 193);
+OFFSET_ASSERT(btlGuiPartyPanel, isBack, 194);
+OFFSET_ASSERT(btlGuiPartyPanel, unkc3, 195);
+OFFSET_ASSERT(btlGuiPartyPanel, pTarget, 944);
+OFFSET_ASSERT(btlGuiPartyPanel, unk3b8, 952);
+OFFSET_ASSERT(btlGuiPartyPanel, isAct, 965);
+OFFSET_ASSERT(btlGuiPartyPanel, isMove, 966);
+OFFSET_ASSERT(btlGuiPartyPanel, unk3c7, 967);
+OFFSET_ASSERT(btlGuiPartyPanel, isSkip, 977);
+OFFSET_ASSERT(btlGuiPartyPanel, isFast, 978);
+OFFSET_ASSERT(btlGuiPartyPanel, unk3d3, 979);
+OFFSET_ASSERT(btlGuiPartyPanel, pActor, 1728);
+OFFSET_ASSERT(btlGuiPartyPanel, unk6c8, 1736);
+OFFSET_ASSERT(btlGuiPartyPanel, isCut, 1749);
+OFFSET_ASSERT(btlGuiPartyPanel, isFade, 1750);
+OFFSET_ASSERT(btlGuiPartyPanel, unk6d7, 1751);
+OFFSET_ASSERT(btlGuiPartyPanel, isMark, 1761);
+OFFSET_ASSERT(btlGuiPartyPanel, isTrap, 1762);
+OFFSET_ASSERT(btlGuiPartyPanel, unk6e3, 1763);
+OFFSET_ASSERT(btlGuiPartyPanel, pPartner, 2512);
+OFFSET_ASSERT(btlGuiPartyPanel, unk9d8, 2520);
+OFFSET_ASSERT(btlGuiPartyPanel, isHit, 2533);
+OFFSET_ASSERT(btlGuiPartyPanel, isMiss, 2534);
+OFFSET_ASSERT(btlGuiPartyPanel, unk9e7, 2535);
+OFFSET_ASSERT(btlGuiPartyPanel, isSpin, 2545);
+OFFSET_ASSERT(btlGuiPartyPanel, isBlink, 2546);
+OFFSET_ASSERT(btlGuiPartyPanel, unk9f3, 2547);
+OFFSET_ASSERT(btlGuiPartyPanel, slotVal, 3308);
+OFFSET_ASSERT(btlGuiPartyPanel, unkcf0, 3312);
+OFFSET_ASSERT(btlGuiPartyPanel, slotLast, 3324);
+OFFSET_ASSERT(btlGuiPartyPanel, unkd00, 3328);
+OFFSET_ASSERT(btlGuiPartyPanel, slotNext, 3340);
+OFFSET_ASSERT(btlGuiPartyPanel, unkd10, 3344);
+OFFSET_ASSERT(btlGuiPartyPanel, slotCur, 3356);
+OFFSET_ASSERT(btlGuiPartyPanel, unkd20, 3360);
+OFFSET_ASSERT(btlGuiPartyPanel, blendVal, 3376);
+OFFSET_ASSERT(btlGuiPartyPanel, easeVal, 3380);
+OFFSET_ASSERT(btlGuiPartyPanel, posPair, 3384);
+OFFSET_ASSERT(btlGuiPartyPanel, phase, 3392);
+OFFSET_ASSERT(btlGuiPartyPanel, isVisible, 3396);
+OFFSET_ASSERT(btlGuiPartyPanel, unkd45, 3397);
+OFFSET_ASSERT(btlGuiPartyPanel, scroll, 3400);
+OFFSET_ASSERT(btlGuiPartyPanel, curX, 3404);
+OFFSET_ASSERT(btlGuiPartyPanel, curY, 3408);
+OFFSET_ASSERT(btlGuiPartyPanel, curZ, 3412);
+OFFSET_ASSERT(btlGuiPartyPanel, curW, 3416);
+OFFSET_ASSERT(btlGuiPartyPanel, curR, 3420);
+OFFSET_ASSERT(btlGuiPartyPanel, curG, 3424);
+OFFSET_ASSERT(btlGuiPartyPanel, curB, 3428);
+OFFSET_ASSERT(btlGuiPartyPanel, curA, 3432);
+OFFSET_ASSERT(btlGuiPartyPanel, startX, 3436);
+OFFSET_ASSERT(btlGuiPartyPanel, startY, 3440);
+OFFSET_ASSERT(btlGuiPartyPanel, startZ, 3444);
+OFFSET_ASSERT(btlGuiPartyPanel, startW, 3448);
+OFFSET_ASSERT(btlGuiPartyPanel, startR, 3452);
+OFFSET_ASSERT(btlGuiPartyPanel, startG, 3456);
+OFFSET_ASSERT(btlGuiPartyPanel, startB, 3460);
+OFFSET_ASSERT(btlGuiPartyPanel, startA, 3464);
+OFFSET_ASSERT(btlGuiPartyPanel, endX, 3468);
+OFFSET_ASSERT(btlGuiPartyPanel, endY, 3472);
+OFFSET_ASSERT(btlGuiPartyPanel, endZ, 3476);
+OFFSET_ASSERT(btlGuiPartyPanel, endW, 3480);
+OFFSET_ASSERT(btlGuiPartyPanel, endR, 3484);
+OFFSET_ASSERT(btlGuiPartyPanel, endG, 3488);
+OFFSET_ASSERT(btlGuiPartyPanel, endB, 3492);
+OFFSET_ASSERT(btlGuiPartyPanel, endA, 3496);
+OFFSET_ASSERT(btlGuiPartyPanel, isOpen, 3500);
+OFFSET_ASSERT(btlGuiPartyPanel, isSet, 3501);
+OFFSET_ASSERT(btlGuiPartyPanel, isLit, 3502);
+OFFSET_ASSERT(btlGuiPartyPanel, isGlow, 3503);
+OFFSET_ASSERT(btlGuiPartyPanel, isFading, 3504);
+OFFSET_ASSERT(btlGuiPartyPanel, unkdb1, 3505);
 
-struct datCharaGaugeState_tag
+/// Size 0x10.
+typedef struct datCharaGaugeState_tag
 {
-    u8 unk0[9];
-    u8 enabled;
-    u8 unka[6];
-};
-SIZE_ASSERT(datCharaGaugeState_tag, 16);
-OFFSET_ASSERT(datCharaGaugeState_tag, unk0, 0);
-OFFSET_ASSERT(datCharaGaugeState_tag, enabled, 9);
-OFFSET_ASSERT(datCharaGaugeState_tag, unka, 10);
+    u8 unk0[9]; ///< 0x0
+    u8 enabled; ///< 0x9
+    u8 unka[6]; ///< 0xA
+} datCharaGaugeState;
+SIZE_ASSERT(datCharaGaugeState, 16);
+OFFSET_ASSERT(datCharaGaugeState, unk0, 0);
+OFFSET_ASSERT(datCharaGaugeState, enabled, 9);
+OFFSET_ASSERT(datCharaGaugeState, unka, 10);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlGuiPartyPanelDraw(s64 a0, btlGuiPartyPanel_tag *a1);
-void btlGuiPartyPanelFrameDraw(btlGuiPartyPanelState_tag *a0, s32 a1, u8 a2);
+s64 btlGuiPartyPanelDraw(s64 a0, btlGuiPartyPanel *a1);
+void btlGuiPartyPanelFrameDraw(btlGuiPartyPanelState *a0, s32 a1, u8 a2);
 void btlBadStatusGetColor(s64 a0, s32 *a1);
-f32 datGetCharaGaugeRatio(datCharaGaugeState_tag *state, s64 slot);
-btlGuiPartyMemberPanel_tag *btlGuiPartyMemberDraw(btlGuiPartyMemberPanel_tag *result, u32 a1);
-void btlGuiPartySlotGetPos(btlGuiPartyPanelState_tag *a0, u16 a1, u32 a2, f32 *a3, f32 *a4);
+f32 datGetCharaGaugeRatio(datCharaGaugeState *state, s64 slot);
+btlGuiPartyMemberPanel *btlGuiPartyMemberDraw(btlGuiPartyMemberPanel *result, u32 a1);
+void btlGuiPartySlotGetPos(btlGuiPartyPanelState *a0, u16 a1, u32 a2, f32 *a3, f32 *a4);
 #ifdef __cplusplus
 }
 #endif

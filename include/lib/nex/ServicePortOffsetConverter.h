@@ -4,9 +4,10 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct ServicePortOffsetConverter
+class ServicePortOffsetConverter
 {
+public:
     // layout unknown: no IDB struct
-    s64 ServicePortTypeToOffset(nn_nex_ServicePortType a0, nn_nex_TransportProtocol_Type a1);
+    s64 ServicePortTypeToOffset(nn::nex::ServicePortType a0, nn::nex::TransportProtocol::Type a1);
 };
 } }

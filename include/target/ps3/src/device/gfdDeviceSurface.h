@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdDeviceSurfaceRelease(gfdTexture_tag **a1);
+void gfdDeviceSurfaceRelease(gfdTexture **a1);
 #ifdef __cplusplus
 }
 #endif

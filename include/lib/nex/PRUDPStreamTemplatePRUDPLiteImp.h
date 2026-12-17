@@ -4,18 +4,25 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct PRUDPStreamTemplatePRUDPLiteImp
+/// Size 0x18.
+class PRUDPStreamTemplatePRUDPLiteImp
 {
-    u8 m_unk0[16];
-    s64 m_unk10;
+public:
+    u8 m_unk0[8]; ///< 0x0
+    s32 m_streamType; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
+    s64 m_pSigner; ///< 0x10
+
     ~PRUDPStreamTemplatePRUDPLiteImp();
     s64 GetVersion();
-    s64 VersionNegotiation(nn_nex_Packet*a0, nn_nex_Packet*a1);
-    s64 CalcSendConnectionSignature(nn_nex_Packet*a0, nn_nex_TransportSignatureGenerator*a1, unsigned char a2, nn_nex_SignatureBytes*a3);
-    s64 CheckSignature(nn_nex_InetAddress*a0, unsigned short a1, unsigned char a2, nn_nex_Packet*a3, nn_nex_Key*a4, nn_nex_TransportSignatureGenerator*a5, nn_nex_SignatureBytes*a6, nn_nex_PRUDPMessageInterface_SignatureMethod a7);
-    s64 GetSendConnectionSignature(nn_nex_Packet*a0, nn_nex_TransportSignatureGenerator*a1, unsigned char a2, nn_nex_SignatureBytes*a3);
+    s64 VersionNegotiation(nn::nex::Packet *a0, nn::nex::Packet *a1);
+    s64 CalcSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
+    s64 GetSendConnectionSignature(nn::nex::Packet *a0, nn::nex::TransportSignatureGenerator *a1, unsigned char a2, nn::nex::SignatureBytes *a3);
+    s64 CheckSignature(nn::nex::InetAddress *a0, unsigned short a1, unsigned char a2, nn::nex::Packet *a3, nn::nex::Key *a4, nn::nex::TransportSignatureGenerator *a5, nn::nex::SignatureBytes *a6, nn::nex::PRUDPMessageInterface::SignatureMethod a7);
 };
 } }
-SIZE_ASSERT(nn_nex_PRUDPStreamTemplatePRUDPLiteImp, 24);
-OFFSET_ASSERT(nn_nex_PRUDPStreamTemplatePRUDPLiteImp, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_PRUDPStreamTemplatePRUDPLiteImp, m_unk10, 16);
+SIZE_ASSERT(nn::nex::PRUDPStreamTemplatePRUDPLiteImp, 24);
+OFFSET_ASSERT(nn::nex::PRUDPStreamTemplatePRUDPLiteImp, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::PRUDPStreamTemplatePRUDPLiteImp, m_streamType, 8);
+OFFSET_ASSERT(nn::nex::PRUDPStreamTemplatePRUDPLiteImp, m_unkc, 12);
+OFFSET_ASSERT(nn::nex::PRUDPStreamTemplatePRUDPLiteImp, m_pSigner, 16);

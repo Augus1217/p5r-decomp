@@ -4,46 +4,25 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11UnorderedAccessView_fields
+/// Size 0xD0.
+class Rsdx11UnorderedAccessView
 {
-    u8 m_Resource[8];
-    s64 m_pResource;
-    u8 m_Reserved[64];
-    u8 m_State;
-    u8 m_Reserved2[119];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, 200);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, m_Resource, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, m_pResource, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, m_Reserved, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, m_State, 80);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_fields, m_Reserved2, 81);
+public:
+    u8 m_Resource[8]; ///< 0x8
+    s64 m_pResource; ///< 0x10
+    u8 m_Reserved[64]; ///< 0x18
+    u8 m_State; ///< 0x58
+    u8 m_Reserved2[119]; ///< 0x59
 
-namespace hh { namespace needle { 
-struct Rsdx11UnorderedAccessView
-{
-    hh_needle_Rsdx11UnorderedAccessView_fields fields;
     virtual void Reset();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11UnorderedAccessView();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11UnorderedAccessView, 208);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView, fields, 8);
-
-namespace hh { namespace needle { 
-struct Rsdx11UnorderedAccessView_vtbl
-{
-    void(*Reset)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, Reset, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11UnorderedAccessView_vtbl, DeviceBegin, 32);
+SIZE_ASSERT(hh::needle::Rsdx11UnorderedAccessView, 208);
+OFFSET_ASSERT(hh::needle::Rsdx11UnorderedAccessView, m_Resource, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11UnorderedAccessView, m_pResource, 16);
+OFFSET_ASSERT(hh::needle::Rsdx11UnorderedAccessView, m_Reserved, 24);
+OFFSET_ASSERT(hh::needle::Rsdx11UnorderedAccessView, m_State, 88);
+OFFSET_ASSERT(hh::needle::Rsdx11UnorderedAccessView, m_Reserved2, 89);

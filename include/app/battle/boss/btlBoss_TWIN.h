@@ -2,966 +2,753 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/boss/btlBoss.h"
 
 namespace btl { namespace boss { 
-struct TWIN_fields
+/// Size 0x60.
+class TWIN : public btl::Boss
 {
-    u8 m_Work[88];
-};
-} }
-SIZE_ASSERT(btl_boss_TWIN_fields, 88);
-OFFSET_ASSERT(btl_boss_TWIN_fields, m_Work, 0);
+public:
+    u8 m_Work[88]; ///< 0x8
 
-namespace btl { namespace boss { 
-struct TWIN
-{
-    btl_boss_TWIN_fields fields;
     virtual ~TWIN();
-    virtual void Initialize(btl_Package*package);
-    virtual void PhaseBeginning(btlBossTWINPhaseBeginningPackage_tag*a0);
-    virtual void ActionFinish(btl_Package*pkg, btlBossTWINUpdateOrder_tag*order);
-    virtual void ActionPrepare(long a0, btlBossTWINActionPrepareAction_tag*a1);
-    virtual s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlBoss_TWINChantCheckAction_tag*a1);
-    virtual s64 IsChangeSkillExtensionAnimation(btlBoss_TWINChangeCheckPackage_tag*a0, btlBoss_TWINChangeCheckAction_tag*a1, short a2);
-    virtual s64 ChangeSkillExtensionAnimation(long a0, btlBoss_TWINChangeSkillAction_tag*a1, short a2);
-    virtual long double GetSkillShotTiming(long a0, btlBoss_TWINShotTimingAction_tag*a1, short a2);
+    virtual void Initialize(btl::Package *a0);
     virtual s64 GetBossFlag();
-    virtual s64 CalculateCamera(btl_Package*package, btl_CameraController*camera, float time);
-    virtual s64 Setup(long a0, btlBossTWINActionFlagsAction_tag*a1, unsigned int a2);
-    virtual void Update(long a0, long a1, btlBossTWINEfficacyAction_tag*a2, btlBossTWINEfficacyList_tag*a3, int a4);
-    virtual s64 PlayInfoSupportCommand(btlBossTWINInfoSupportPackage_tag*a0, btlBossTWINInfoSupportAction_tag*a1);
-    virtual s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction_tag*a0);
-    virtual s64 GetSkillCameraId(long a0, btlBossTWINSkillCameraAction_tag*a1);
+    virtual s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction *a0);
+    virtual s64 GetSkillCameraId(long a0, btlBossTWINSkillCameraAction *a1);
     virtual s64 GetTotalDamage();
     virtual s64 ResetCompletionFlag();
-    virtual void CreateCutscene(btlBossTWINCutscenePackage_tag*a0);
-    virtual s64 ConvertCameraInvisibleFlags(btlBattlePhaseArg_tag*a0);
+    void PhaseBeginning(btlBossTWINPhaseBeginningPackage *a0);
+    void ActionPrepare(long a0, btlBossTWINActionPrepareAction *a1);
+    s64 IsSwitchToChantSkillExtensionAnimation(long a0, btlBoss_TWINChantCheckAction *a1);
+    s64 IsChangeSkillExtensionAnimation(btlBoss_TWINChangeCheckPackage *a0, btlBoss_TWINChangeCheckAction *a1, short a2);
+    s64 ChangeSkillExtensionAnimation(long a0, btlBoss_TWINChangeSkillAction *a1, short a2);
+    long double GetSkillShotTiming(long a0, btlBoss_TWINShotTimingAction *a1, short a2);
+    void ActionFinish(btl::Package *pkg, btlBossTWINUpdateOrder *order);
+    s64 Setup(long a0, btlBossTWINActionFlagsAction *a1, unsigned int a2);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, float a2);
+    void Update(long a0, long a1, btlBossTWINEfficacyAction *a2, btlBossTWINEfficacyList *a3, int a4);
+    s64 PlayInfoSupportCommand(btlBossTWINInfoSupportPackage *a0, btlBossTWINInfoSupportAction *a1);
+    void CreateCutscene(btlBossTWINCutscenePackage *a0);
+    s64 ConvertCameraInvisibleFlags(btlBattlePhaseArg *a0);
 };
 } }
-SIZE_ASSERT(btl_boss_TWIN, 96);
-OFFSET_ASSERT(btl_boss_TWIN, fields, 8);
-
-namespace btl { namespace boss { 
-struct TWIN_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Load)(btlResidentDataBossParam_tag *);
-    s64(*IsReady)(void);
-    s64(*Update)(void);
-    void(*Initialize)(void);
-    s64(*SortOrder)(s64, s64);
-    void(*StartCharacterOrder)(btl_Package *, void *);
-    btl_CameraController *(*ResetCamera)(btl_Package *);
-    void(*CreateFormationFilename)(char *, btl_Package *);
-    s64(*PhaseBeginning)(void);
-    s64(*NopUpdate)(void);
-    s64(*NopDraw)(void);
-    s64(*btlIsEnabled)(void);
-    s64(*PhaseBeginning_14)(void);
-    s64(*ActionStandby)(void);
-    s64(*NopInit)(void);
-    s64(*Load_17)(void);
-    s64(*IsReady_18)(btlBossReadyState_tag *);
-    s64(*Update_19)(void);
-    s64(*NopFinish)(void);
-    s64(*SetSkillLastAffect)(void);
-    s64(*UpdateAction)(void);
-    s64(*ActionEndTurn)(void);
-    s64(*ObjectCallIfFlag)(btlActorFlags_tag *);
-    s64(*ActionDispatch)(void);
-    s64(*PhaseBeginning_26)(void);
-    s64(*Finalize)(void);
-    s64(*ApplyStage)(void);
-    s64(*ActionStandby_29)(void);
-    s64(*ActionAIStart)(void);
-    s64(*ActionAIEnd)(void);
-    s64(*BossProsecutorCalcEfficacy)(void);
-    s64(*SetSkillLastAffect_33)(void);
-    s64(*ActionEndTurn_34)(void);
-    s64(*ActionEndInterrupt)(void);
-    s64(*ActionDispatch_36)(void);
-    s64(*ActionPrepare)(void);
-    s64(*ActionReinforcement)(void);
-    s64(*IsExtensionCheckHoldUp)(void);
-    s64(*IsOccurrenceHoldUp)(void);
-    s64(*IsMiss)(void);
-    s64(*IsRecoveryDown)(void);
-    s64(*IsPersonaPreparationAppearance)(void);
-    s64(*SkillLookTarget)(void);
-    s64(*SkillLookEmploy)(void);
-    s64(*CreateSkillBEDEffectAndSEFilename)(void);
-    s64(*IsLookingTargetOnCommandview)(void);
-    s64(*UnitUpdateControl)(void);
-    s64(*IsSwitchToChantSkillExtensionAnimation)(void);
-    s64(*IsChangeSkillExtensionAnimation)(void);
-    s64(*ChangeSkillExtensionAnimation)(void);
-    s64(*IsShowChantEffect)(void);
-    f64(*GetSkillShotTiming)(void);
-    s64(*IsLoadExtension)(void);
-    s64(*HoldUpResult)(void);
-    s64(*OnEnterNoop)(void);
-    s64(*GetFlagOff)(void);
-    s64(*IsEnabled)(void);
-    s64(*CalculateCamera)(void);
-    s64(*GetKindNone)(void);
-    s64(*GetCameraCollision)(void);
-    s64(*AdjustActionFlags)(s64, s64, s64);
-    s64(*UpdateLocation)(void);
-    s64(*IsAttackMovable)(void);
-    s64(*GetInvalidId)(void);
-    s64(*GetFormationData)(void);
-    s64(*GetInvalidCollisionType)(void);
-    s64(*AffectSkillEfficacy)(void);
-    s64(*GetModeNone)(void);
-    s64(*IsVisible)(void);
-    s64(*IsEnabledAlways)(void);
-    s64(*PlayInfoSupport_Command)(void);
-    s64(*Summon)(void);
-    s64(*OnUpdateNoop)(void);
-    s64(*GetResultNone)(void);
-    s64(*NoopThis)(void);
-    s64(*GetCollisionType)(s64, s64, s64);
-    s64(*ReturnZero)(void);
-    s64(*ReturnZeroB)(void);
-    s64(*ReturnZeroC)(void);
-    s64(*IsTargetEnemy)(void);
-    s64(*ReturnZeroE)(void);
-    s64(*ReturnZeroF)(void);
-    s64(*ReturnZeroG)(void);
-    s64(*GetSkillCameraId)(void);
-    s64(*GetTotalDamage)(void);
-    s64(*ResetTotalDamage)(void);
-    s64(*ReturnOne)(void);
-    s64(*ReturnZeroJ)(void);
-    s64(*ReturnZeroK)(void);
-    s64(*ReturnOneB)(void);
-    s64(*ReturnZeroL)(void);
-    s64(*ReturnOneC)(void);
-    bool(*IsUnitEnemyFlagClear)(s64, btlBossActionData_tag *);
-    s64(*ReturnZeroM)(void);
-    s64(*ReturnOneD)(void);
-    bool(*IsFlagUnset)(btlActor_tag *);
-    void *EmptyStrInitA;
-    void *EmptyStrInitB;
-    void *EmptyStrInitC;
-    void *EmptyStrInitD;
-    void *EmptyStrInitE;
-    void *EmptyStrInitF;
-    s64(*BossProsecutorIsEnemyEncounter)(btlBossProsecutorEncountTable_tag *, btlBossProsecutorUpdateWork_tag *);
-    void(*CreateCutscene)(btlBossProsecutorCutsceneSource_tag *);
-    s64(*HoldUpResult_106)(void);
-    s64(*Crossfade)(void);
-    s64(*CalculateCamera_108)(void);
-    s64(*GetCameraCollision_109)(void);
-    s64(*ConvertCameraInvisibleFlags)(void);
-    s64(*UpdateLocation_111)(void);
-    s64(*IsAttackMovable_112)(void);
-    s64(*IsFormationFree)(s64, s32, s32);
-    s64(*GetFormationData_114)(void);
-    s64(*GetCollisionType_115)(void);
-    s64(*AffectSkillEfficacy_116)(s64, s64, s64);
-    f64(*IsVictory)(void);
-    s64(*IsResult)(void);
-    s64(*PlayInfoSupport_Command_119)(void);
-    s64(*StubFalseA)(void);
-    s64(*StubTrueA)(void);
-    s64(*StubTrueB)(void);
-    s64(*Arg0SetValue)(s32);
-    s64(*Arg0GetValue)(void);
-    s64(*StubFalseB)(void);
-    s64(*StubFalseC)(void);
-    s64(*StubVoidA)(void);
-    s64(*StubFalseD)(void);
-    s64(*StubVoidB)(void);
-    s64(*StubFalseE)(void);
-    s64(*TruncToU16)(s64);
-    s64(*Summon_132)(void);
-};
-} }
-SIZE_ASSERT(btl_boss_TWIN_vtbl, 1064);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Load, 16);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsReady, 24);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Update, 32);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Initialize, 40);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, SortOrder, 48);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StartCharacterOrder, 56);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ResetCamera, 64);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, CreateFormationFilename, 72);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, PhaseBeginning, 80);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, NopUpdate, 88);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, NopDraw, 96);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, btlIsEnabled, 104);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, PhaseBeginning_14, 112);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionStandby, 120);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, NopInit, 128);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Load_17, 136);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsReady_18, 144);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Update_19, 152);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, NopFinish, 160);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, SetSkillLastAffect, 168);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, UpdateAction, 176);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionEndTurn, 184);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ObjectCallIfFlag, 192);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionDispatch, 200);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, PhaseBeginning_26, 208);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Finalize, 216);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ApplyStage, 224);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionStandby_29, 232);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionAIStart, 240);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionAIEnd, 248);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, BossProsecutorCalcEfficacy, 256);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, SetSkillLastAffect_33, 264);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionEndTurn_34, 272);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionEndInterrupt, 280);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionDispatch_36, 288);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionPrepare, 296);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ActionReinforcement, 304);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsExtensionCheckHoldUp, 312);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsOccurrenceHoldUp, 320);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsMiss, 328);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsRecoveryDown, 336);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsPersonaPreparationAppearance, 344);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, SkillLookTarget, 352);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, SkillLookEmploy, 360);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, CreateSkillBEDEffectAndSEFilename, 368);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsLookingTargetOnCommandview, 376);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, UnitUpdateControl, 384);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsSwitchToChantSkillExtensionAnimation, 392);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsChangeSkillExtensionAnimation, 400);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ChangeSkillExtensionAnimation, 408);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsShowChantEffect, 416);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetSkillShotTiming, 424);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsLoadExtension, 432);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, HoldUpResult, 440);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, OnEnterNoop, 448);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetFlagOff, 456);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsEnabled, 464);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, CalculateCamera, 472);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetKindNone, 480);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetCameraCollision, 488);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, AdjustActionFlags, 496);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, UpdateLocation, 504);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsAttackMovable, 512);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetInvalidId, 520);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetFormationData, 528);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetInvalidCollisionType, 536);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, AffectSkillEfficacy, 544);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetModeNone, 552);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsVisible, 560);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsEnabledAlways, 568);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, PlayInfoSupport_Command, 576);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Summon, 584);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, OnUpdateNoop, 592);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetResultNone, 600);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, NoopThis, 608);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetCollisionType, 616);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZero, 624);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroB, 632);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroC, 640);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsTargetEnemy, 648);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroE, 656);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroF, 664);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroG, 672);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetSkillCameraId, 680);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetTotalDamage, 688);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ResetTotalDamage, 696);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnOne, 704);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroJ, 712);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroK, 720);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnOneB, 728);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroL, 736);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnOneC, 744);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsUnitEnemyFlagClear, 752);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnZeroM, 760);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ReturnOneD, 768);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsFlagUnset, 776);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitA, 784);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitB, 792);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitC, 800);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitD, 808);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitE, 816);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, EmptyStrInitF, 824);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, BossProsecutorIsEnemyEncounter, 832);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, CreateCutscene, 840);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, HoldUpResult_106, 848);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Crossfade, 856);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, CalculateCamera_108, 864);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetCameraCollision_109, 872);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, ConvertCameraInvisibleFlags, 880);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, UpdateLocation_111, 888);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsAttackMovable_112, 896);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsFormationFree, 904);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetFormationData_114, 912);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, GetCollisionType_115, 920);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, AffectSkillEfficacy_116, 928);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsVictory, 936);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, IsResult, 944);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, PlayInfoSupport_Command_119, 952);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubFalseA, 960);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubTrueA, 968);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubTrueB, 976);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Arg0SetValue, 984);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Arg0GetValue, 992);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubFalseB, 1000);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubFalseC, 1008);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubVoidA, 1016);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubFalseD, 1024);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubVoidB, 1032);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, StubFalseE, 1040);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, TruncToU16, 1048);
-OFFSET_ASSERT(btl_boss_TWIN_vtbl, Summon_132, 1056);
-
-struct btlBattlePhaseArgComplexEntry_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBattlePhaseArgComplexEntry_tag, 16);
-OFFSET_ASSERT(btlBattlePhaseArgComplexEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlBattlePhaseArgComplexEntry_tag, unk8, 8);
-
-struct btlBattlePhaseArgComplex_tag
-{
-    btlBattlePhaseCutsceneCmd_tag *pCmd;
-    u8 unk8[48];
-    btlBattlePhaseArgComplexEntry_tag *pEntry;
-};
-SIZE_ASSERT(btlBattlePhaseArgComplex_tag, 64);
-OFFSET_ASSERT(btlBattlePhaseArgComplex_tag, pCmd, 0);
-OFFSET_ASSERT(btlBattlePhaseArgComplex_tag, unk8, 8);
-OFFSET_ASSERT(btlBattlePhaseArgComplex_tag, pEntry, 56);
-
-struct btlBattlePhaseCutsceneCmd_tag
-{
-    u8 unk0[24];
-    s64 unk18;
-    s64 unk20;
-};
-SIZE_ASSERT(btlBattlePhaseCutsceneCmd_tag, 40);
-OFFSET_ASSERT(btlBattlePhaseCutsceneCmd_tag, unk0, 0);
-OFFSET_ASSERT(btlBattlePhaseCutsceneCmd_tag, unk18, 24);
-OFFSET_ASSERT(btlBattlePhaseCutsceneCmd_tag, unk20, 32);
-
-struct btlBossTWINActionFlagsAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINActionFlagsData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINActionFlagsAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINActionFlagsAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionFlagsAction_tag, pData, 24);
-
-struct btlBossTWINActionFlagsData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINActionFlagsLink_tag *pLinkHead;
-};
-SIZE_ASSERT(btlBossTWINActionFlagsData_tag, 48);
-OFFSET_ASSERT(btlBossTWINActionFlagsData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionFlagsData_tag, pLinkHead, 40);
-
-struct btlBossTWINActionFlagsLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINActionFlagsLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINActionFlagsLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionFlagsLink_tag, pPrev, 8);
-
-struct btlBossTWINActionPrepareAction_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINActionPrepareLink_tag *pLinkHead;
-    btlBossTWINActionPrepareTarget_tag *pTarget;
-};
-SIZE_ASSERT(btlBossTWINActionPrepareAction_tag, 56);
-OFFSET_ASSERT(btlBossTWINActionPrepareAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionPrepareAction_tag, pLinkHead, 40);
-OFFSET_ASSERT(btlBossTWINActionPrepareAction_tag, pTarget, 48);
-
-struct btlBossTWINActionPrepareLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINActionPrepareLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINActionPrepareLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionPrepareLink_tag, pPrev, 8);
-
-struct btlBossTWINActionPrepareTarget_tag
-{
-    u8 pVtbl[8];
-    s64 pUnit;
-    u8 pNext[248];
-    s32 flags;
-    u8 pad_10c[4];
-};
-SIZE_ASSERT(btlBossTWINActionPrepareTarget_tag, 272);
-OFFSET_ASSERT(btlBossTWINActionPrepareTarget_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINActionPrepareTarget_tag, pUnit, 8);
-OFFSET_ASSERT(btlBossTWINActionPrepareTarget_tag, pNext, 16);
-OFFSET_ASSERT(btlBossTWINActionPrepareTarget_tag, flags, 264);
-
-struct btlBossTWINBeginningUnitData_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINBeginningUnitData_tag, 16);
-OFFSET_ASSERT(btlBossTWINBeginningUnitData_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINBeginningUnitData_tag, unk8, 8);
-
-struct btlBossTWINBeginningUnitTargetData_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINBeginningUnitTargetData_tag, 16);
-OFFSET_ASSERT(btlBossTWINBeginningUnitTargetData_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINBeginningUnitTargetData_tag, unk8, 8);
-
-struct btlBossTWINBeginningUnitTarget_tag
-{
-    u8 unk0[40];
-    btlBossTWINBeginningUnitTargetData_tag *unk28;
-};
-SIZE_ASSERT(btlBossTWINBeginningUnitTarget_tag, 48);
-OFFSET_ASSERT(btlBossTWINBeginningUnitTarget_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINBeginningUnitTarget_tag, unk28, 40);
-
-struct btlBossTWINChangeCheckAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINChangeCheckData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINChangeCheckAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckAction_tag, pData, 24);
-
-struct btlBossTWINChangeCheckData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINChangeCheckLink_tag *pLinkHead;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckData_tag, 48);
-OFFSET_ASSERT(btlBossTWINChangeCheckData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckData_tag, pLinkHead, 40);
-
-struct btlBossTWINChangeCheckEntryData_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckEntryData_tag, 16);
-OFFSET_ASSERT(btlBossTWINChangeCheckEntryData_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckEntryData_tag, unk8, 8);
-
-struct btlBossTWINChangeCheckEntry_tag
-{
-    u8 unk0[32];
-    btlBossTWINChangeCheckEntryData_tag *unk20;
-    btlBossTwinChangeLinkHead_tag *unk28;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckEntry_tag, 48);
-OFFSET_ASSERT(btlBossTWINChangeCheckEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckEntry_tag, unk20, 32);
-OFFSET_ASSERT(btlBossTWINChangeCheckEntry_tag, unk28, 40);
-
-struct btlBossTWINChangeCheckLinkData_tag
-{
-    u8 unk0[120];
-    s64 unk78;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckLinkData_tag, 128);
-OFFSET_ASSERT(btlBossTWINChangeCheckLinkData_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckLinkData_tag, unk78, 120);
-
-struct btlBossTWINChangeCheckLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINChangeCheckLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckLink_tag, pPrev, 8);
-
-struct btlBossTWINChangeCheckPackage_tag
-{
-    u8 pVtbl[304];
-    btlBossTWINChangeCheckEntry_tag *pUnitList;
-};
-SIZE_ASSERT(btlBossTWINChangeCheckPackage_tag, 312);
-OFFSET_ASSERT(btlBossTWINChangeCheckPackage_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeCheckPackage_tag, pUnitList, 304);
-
-struct btlBossTWINChangeSkillAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINChangeSkillData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINChangeSkillAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINChangeSkillAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeSkillAction_tag, pData, 24);
-
-struct btlBossTWINChangeSkillData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINChangeSkillLink_tag *pLinkHead;
-    u8 pTarget[64];
-    btlBossTWINChangeSkillParam_tag *pSkillNode;
-};
-SIZE_ASSERT(btlBossTWINChangeSkillData_tag, 120);
-OFFSET_ASSERT(btlBossTWINChangeSkillData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeSkillData_tag, pLinkHead, 40);
-OFFSET_ASSERT(btlBossTWINChangeSkillData_tag, pTarget, 48);
-OFFSET_ASSERT(btlBossTWINChangeSkillData_tag, pSkillNode, 112);
-
-struct btlBossTWINChangeSkillLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINChangeSkillLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINChangeSkillLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChangeSkillLink_tag, pPrev, 8);
-
-struct btlBossTWINChangeSkillParam_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINChangeSkillParam_tag, 16);
-OFFSET_ASSERT(btlBossTWINChangeSkillParam_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINChangeSkillParam_tag, unk8, 8);
-
-struct btlBossTWINChantCheckAction_tag
-{
-    u8 pVtbl[16];
-    btlBossTWINChantCheckData_tag *pSkillData;
-    s64 pData;
-};
-SIZE_ASSERT(btlBossTWINChantCheckAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINChantCheckAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChantCheckAction_tag, pSkillData, 16);
-OFFSET_ASSERT(btlBossTWINChantCheckAction_tag, pData, 24);
-
-struct btlBossTWINChantCheckData_tag
-{
-    u8 pVtbl[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlBossTWINChantCheckData_tag, 16);
-OFFSET_ASSERT(btlBossTWINChantCheckData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINChantCheckData_tag, pUnit, 8);
-
-struct btlBossTWINCutscenePackageData_tag
-{
-    u8 pVtbl[32];
-    btlBossTWINCutscenePackageList_tag *pList;
-};
-SIZE_ASSERT(btlBossTWINCutscenePackageData_tag, 40);
-OFFSET_ASSERT(btlBossTWINCutscenePackageData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINCutscenePackageData_tag, pList, 32);
-
-struct btlBossTWINCutscenePackageList_tag
-{
-    u8 pVtbl[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlBossTWINCutscenePackageList_tag, 16);
-OFFSET_ASSERT(btlBossTWINCutscenePackageList_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINCutscenePackageList_tag, pNext, 8);
-
-struct btlBossTWINCutscenePackage_tag
-{
-    u8 pVtbl[304];
-    btlBossTWINCutscenePackageData_tag *pUnitList;
-};
-SIZE_ASSERT(btlBossTWINCutscenePackage_tag, 312);
-OFFSET_ASSERT(btlBossTWINCutscenePackage_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINCutscenePackage_tag, pUnitList, 304);
-
-struct btlBossTWINEfficacyAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINEfficacyData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINEfficacyAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINEfficacyAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINEfficacyAction_tag, pData, 24);
-
-struct btlBossTWINEfficacyData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINEfficacyLink_tag *pLinkHead;
-};
-SIZE_ASSERT(btlBossTWINEfficacyData_tag, 48);
-OFFSET_ASSERT(btlBossTWINEfficacyData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINEfficacyData_tag, pLinkHead, 40);
-
-struct btlBossTWINEfficacyLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINEfficacyLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINEfficacyLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINEfficacyLink_tag, pPrev, 8);
-
-struct btlBossTWINEfficacyList_tag
-{
-    u8 pEntries[680];
-    s16 entryCount;
-};
-SIZE_ASSERT(btlBossTWINEfficacyList_tag, 682);
-OFFSET_ASSERT(btlBossTWINEfficacyList_tag, pEntries, 0);
-OFFSET_ASSERT(btlBossTWINEfficacyList_tag, entryCount, 680);
-
-struct btlBossTWINInfoSupportAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINInfoSupportData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINInfoSupportAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINInfoSupportAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINInfoSupportAction_tag, pData, 24);
-
-struct btlBossTWINInfoSupportData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINInfoSupportLink_tag *pLinkHead;
-};
-SIZE_ASSERT(btlBossTWINInfoSupportData_tag, 48);
-OFFSET_ASSERT(btlBossTWINInfoSupportData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINInfoSupportData_tag, pLinkHead, 40);
-
-struct btlBossTWINInfoSupportLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINInfoSupportLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINInfoSupportLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINInfoSupportLink_tag, pPrev, 8);
-
-struct btlBossTWINInfoSupportPackageData_tag
-{
-    u8 pVtbl[8];
-    s64 pInfoSupport;
-};
-SIZE_ASSERT(btlBossTWINInfoSupportPackageData_tag, 16);
-OFFSET_ASSERT(btlBossTWINInfoSupportPackageData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINInfoSupportPackageData_tag, pInfoSupport, 8);
-
-struct btlBossTWINInfoSupportPackage_tag
-{
-    u8 pVtbl[848];
-    btlBossTWINInfoSupportPackageData_tag *pPackageData;
-    btlBossTWINSupportArg_tag *pInfoSupport;
-};
-SIZE_ASSERT(btlBossTWINInfoSupportPackage_tag, 864);
-OFFSET_ASSERT(btlBossTWINInfoSupportPackage_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINInfoSupportPackage_tag, pPackageData, 848);
-OFFSET_ASSERT(btlBossTWINInfoSupportPackage_tag, pInfoSupport, 856);
-
-struct btlBossTWINIsEnemyTargetAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINIsEnemyTargetData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINIsEnemyTargetAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetAction_tag, pData, 24);
-
-struct btlBossTWINIsEnemyTargetData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINIsEnemyTargetLink_tag *pLinkHead;
-};
-SIZE_ASSERT(btlBossTWINIsEnemyTargetData_tag, 48);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetData_tag, pLinkHead, 40);
-
-struct btlBossTWINIsEnemyTargetLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINIsEnemyTargetLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINIsEnemyTargetLink_tag, pPrev, 8);
-
-struct btlBossTWINPhaseBeginningPackage_tag
-{
-    u8 pVtbl[304];
-    btlBossTWINPhaseBeginningUnitNode_tag *pUnitList;
-};
-SIZE_ASSERT(btlBossTWINPhaseBeginningPackage_tag, 312);
-OFFSET_ASSERT(btlBossTWINPhaseBeginningPackage_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINPhaseBeginningPackage_tag, pUnitList, 304);
-
-struct btlBossTWINPhaseBeginningUnitNode_tag
-{
-    u8 pVtbl[32];
-    btlBossTWINBeginningUnitData_tag *pUnitRef;
-    btlBossTWINBeginningUnitTarget_tag *pNext;
-};
-SIZE_ASSERT(btlBossTWINPhaseBeginningUnitNode_tag, 48);
-OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode_tag, pUnitRef, 32);
-OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode_tag, pNext, 40);
-
-struct btlBossTWINShotTimingAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINShotTimingData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINShotTimingAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINShotTimingAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINShotTimingAction_tag, pData, 24);
-
-struct btlBossTWINShotTimingData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINShotTimingLink_tag *pLinkHead;
-    u8 pTarget[64];
-    btlBossTWINShotTimingParam_tag *pSkillNode;
-};
-SIZE_ASSERT(btlBossTWINShotTimingData_tag, 120);
-OFFSET_ASSERT(btlBossTWINShotTimingData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINShotTimingData_tag, pLinkHead, 40);
-OFFSET_ASSERT(btlBossTWINShotTimingData_tag, pTarget, 48);
-OFFSET_ASSERT(btlBossTWINShotTimingData_tag, pSkillNode, 112);
-
-struct btlBossTWINShotTimingLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINShotTimingLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINShotTimingLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINShotTimingLink_tag, pPrev, 8);
-
-struct btlBossTWINShotTimingParam_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINShotTimingParam_tag, 16);
-OFFSET_ASSERT(btlBossTWINShotTimingParam_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINShotTimingParam_tag, unk8, 8);
-
-struct btlBossTWINSkillCameraAction_tag
-{
-    u8 pVtbl[24];
-    btlBossTWINSkillCameraData_tag *pData;
-};
-SIZE_ASSERT(btlBossTWINSkillCameraAction_tag, 32);
-OFFSET_ASSERT(btlBossTWINSkillCameraAction_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINSkillCameraAction_tag, pData, 24);
-
-struct btlBossTWINSkillCameraData_tag
-{
-    u8 pVtbl[40];
-    btlBossTWINSkillCameraLink_tag *pLinkHead;
-    u8 pTarget[32];
-    btlBossTWINSkillCameraParam_tag *pCameraNode;
-    btlBossTWINSkillCameraSetup_tag *pSkillNode;
-};
-SIZE_ASSERT(btlBossTWINSkillCameraData_tag, 96);
-OFFSET_ASSERT(btlBossTWINSkillCameraData_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINSkillCameraData_tag, pLinkHead, 40);
-OFFSET_ASSERT(btlBossTWINSkillCameraData_tag, pTarget, 48);
-OFFSET_ASSERT(btlBossTWINSkillCameraData_tag, pCameraNode, 80);
-OFFSET_ASSERT(btlBossTWINSkillCameraData_tag, pSkillNode, 88);
-
-struct btlBossTWINSkillCameraLink_tag
-{
-    u8 pVtbl[8];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlBossTWINSkillCameraLink_tag, 16);
-OFFSET_ASSERT(btlBossTWINSkillCameraLink_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINSkillCameraLink_tag, pPrev, 8);
-
-struct btlBossTWINSkillCameraParam_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINSkillCameraParam_tag, 16);
-OFFSET_ASSERT(btlBossTWINSkillCameraParam_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINSkillCameraParam_tag, unk8, 8);
-
-struct btlBossTWINSkillCameraSetup_tag
-{
-    u8 unk0[48];
-    s32 unk30;
-};
-SIZE_ASSERT(btlBossTWINSkillCameraSetup_tag, 52);
-OFFSET_ASSERT(btlBossTWINSkillCameraSetup_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINSkillCameraSetup_tag, unk30, 48);
-
-struct btlBossTWINSupportArgData_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlBossTWINSupportArgData_tag, 16);
-OFFSET_ASSERT(btlBossTWINSupportArgData_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTWINSupportArgData_tag, unk8, 8);
-
-struct btlBossTWINSupportArg_tag
-{
-    btlBossTWINSupportArgData_tag *unk0;
-};
-SIZE_ASSERT(btlBossTWINSupportArg_tag, 8);
-OFFSET_ASSERT(btlBossTWINSupportArg_tag, unk0, 0);
-
-struct btlBossTWINUpdateOrder_tag
-{
-    s64 pVtbl;
-    u8 pOwner[32];
-    s64 pActionList;
-    s64 pTargetList;
-    u8 pEffectList[24];
-    s64 pCameraData;
-    s64 pCameraParam;
-    u8 pFiberData[16];
-    s64 pLinkHead;
-    s64 pTargetNode;
-};
-SIZE_ASSERT(btlBossTWINUpdateOrder_tag, 128);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pVtbl, 0);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pOwner, 8);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pActionList, 40);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pTargetList, 48);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pEffectList, 56);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pCameraData, 80);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pCameraParam, 88);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pFiberData, 96);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pLinkHead, 112);
-OFFSET_ASSERT(btlBossTWINUpdateOrder_tag, pTargetNode, 120);
-
-struct btlBossTwinChangeLinkHead_tag
-{
-    btlBossTWINChangeCheckLinkData_tag *unk0;
-};
-SIZE_ASSERT(btlBossTwinChangeLinkHead_tag, 8);
-OFFSET_ASSERT(btlBossTwinChangeLinkHead_tag, unk0, 0);
-
-struct btlBossTwinInfoUnitOwner_tag
-{
-    u8 unk0[8];
-    s64 pUnitRef;
-    s64 pLinkNode;
-    s64 pInfoUnitRef;
-    s64 pNext;
-    u8 unk28[16];
-    s64 pOwnerRef;
-    s64 pLinkTail;
-    s64 pInfoTail;
-    s64 pOwnerNext;
-};
-SIZE_ASSERT(btlBossTwinInfoUnitOwner_tag, 88);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, unk0, 0);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pUnitRef, 8);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pLinkNode, 16);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pInfoUnitRef, 24);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pNext, 32);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, unk28, 40);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pOwnerRef, 56);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pLinkTail, 64);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pInfoTail, 72);
-OFFSET_ASSERT(btlBossTwinInfoUnitOwner_tag, pOwnerNext, 80);
-
-struct btlPhaseCameraInvisibleCtx_tag
-{
-    u8 unk0[272];
-    btlPhaseInvisibleBuffer_tag *pBuffer;
-    u8 unk118[56];
-    btlPhaseInvisibleQueue_tag *pQueue;
-    u8 unk158[276];
-    u8 pad_26c[4];
-    s64 unk26c;
-    u8 funcId[72];
-    s32 unk2bc;
-    u8 unk2c0[144];
-    u8 pad_354[4];
-    btlPhaseInvisibleTable_tag *pTable;
-    s64 unk358;
-    u8 unk360[1600];
-    btlBattlePhaseArgComplex_tag *pArg;
-    s64 unk9a8;
-};
-SIZE_ASSERT(btlPhaseCameraInvisibleCtx_tag, 2488);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, pBuffer, 272);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk118, 280);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, pQueue, 336);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk158, 344);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk26c, 624);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, funcId, 632);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk2bc, 704);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk2c0, 708);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, pTable, 856);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk358, 864);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk360, 872);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, pArg, 2472);
-OFFSET_ASSERT(btlPhaseCameraInvisibleCtx_tag, unk9a8, 2480);
-
-struct btlPhaseInvisibleBufferSlot_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlPhaseInvisibleBufferSlot_tag, 16);
-OFFSET_ASSERT(btlPhaseInvisibleBufferSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseInvisibleBufferSlot_tag, unk8, 8);
-
-struct btlPhaseInvisibleBuffer_tag
-{
-    u8 unk0[32];
-    btlPhaseInvisibleBufferSlot_tag *unk20;
-};
-SIZE_ASSERT(btlPhaseInvisibleBuffer_tag, 40);
-OFFSET_ASSERT(btlPhaseInvisibleBuffer_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseInvisibleBuffer_tag, unk20, 32);
-
-struct btlPhaseInvisibleQueueSlot_tag
-{
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlPhaseInvisibleQueueSlot_tag, 16);
-OFFSET_ASSERT(btlPhaseInvisibleQueueSlot_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseInvisibleQueueSlot_tag, unk8, 8);
-
-struct btlPhaseInvisibleQueue_tag
-{
-    u8 unk0[32];
-    btlPhaseInvisibleQueueSlot_tag *unk20;
-};
-SIZE_ASSERT(btlPhaseInvisibleQueue_tag, 40);
-OFFSET_ASSERT(btlPhaseInvisibleQueue_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseInvisibleQueue_tag, unk20, 32);
-
-struct btlPhaseInvisibleTableEntry_tag
-{
-    u8 unk0[32];
-    s64 unk20;
-};
-SIZE_ASSERT(btlPhaseInvisibleTableEntry_tag, 40);
-OFFSET_ASSERT(btlPhaseInvisibleTableEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseInvisibleTableEntry_tag, unk20, 32);
-
-struct btlPhaseInvisibleTable_tag
-{
-    btlPhaseInvisibleTableEntry_tag *unk0;
-};
-SIZE_ASSERT(btlPhaseInvisibleTable_tag, 8);
-OFFSET_ASSERT(btlPhaseInvisibleTable_tag, unk0, 0);
+SIZE_ASSERT(btl::boss::TWIN, 96);
+OFFSET_ASSERT(btl::boss::TWIN, m_Work, 8);
+
+/// Size 0x10.
+typedef struct btlBattlePhaseArgComplexEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBattlePhaseArgComplexEntry;
+SIZE_ASSERT(btlBattlePhaseArgComplexEntry, 16);
+OFFSET_ASSERT(btlBattlePhaseArgComplexEntry, unk0, 0);
+OFFSET_ASSERT(btlBattlePhaseArgComplexEntry, unk8, 8);
+
+/// Size 0x40.
+typedef struct btlBattlePhaseArgComplex_tag
+{
+    btlBattlePhaseCutsceneCmd *pCmd; ///< 0x0
+    u8 unk8[48]; ///< 0x8
+    btlBattlePhaseArgComplexEntry *pEntry; ///< 0x38
+} btlBattlePhaseArgComplex;
+SIZE_ASSERT(btlBattlePhaseArgComplex, 64);
+OFFSET_ASSERT(btlBattlePhaseArgComplex, pCmd, 0);
+OFFSET_ASSERT(btlBattlePhaseArgComplex, unk8, 8);
+OFFSET_ASSERT(btlBattlePhaseArgComplex, pEntry, 56);
+
+/// Size 0x28.
+typedef struct btlBattlePhaseCutsceneCmd_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 unk18; ///< 0x18
+    s64 unk20; ///< 0x20
+} btlBattlePhaseCutsceneCmd;
+SIZE_ASSERT(btlBattlePhaseCutsceneCmd, 40);
+OFFSET_ASSERT(btlBattlePhaseCutsceneCmd, unk0, 0);
+OFFSET_ASSERT(btlBattlePhaseCutsceneCmd, unk18, 24);
+OFFSET_ASSERT(btlBattlePhaseCutsceneCmd, unk20, 32);
+
+/// Size 0x20.
+typedef struct btlBossTWINActionFlagsAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINActionFlagsData *pData; ///< 0x18
+} btlBossTWINActionFlagsAction;
+SIZE_ASSERT(btlBossTWINActionFlagsAction, 32);
+OFFSET_ASSERT(btlBossTWINActionFlagsAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionFlagsAction, pData, 24);
+
+/// Size 0x30.
+typedef struct btlBossTWINActionFlagsData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINActionFlagsLink *pLinkHead; ///< 0x28
+} btlBossTWINActionFlagsData;
+SIZE_ASSERT(btlBossTWINActionFlagsData, 48);
+OFFSET_ASSERT(btlBossTWINActionFlagsData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionFlagsData, pLinkHead, 40);
+
+/// Size 0x10.
+typedef struct btlBossTWINActionFlagsLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINActionFlagsLink;
+SIZE_ASSERT(btlBossTWINActionFlagsLink, 16);
+OFFSET_ASSERT(btlBossTWINActionFlagsLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionFlagsLink, pPrev, 8);
+
+/// Size 0x38.
+typedef struct btlBossTWINActionPrepareAction_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINActionPrepareLink *pLinkHead; ///< 0x28
+    btlBossTWINActionPrepareTarget *pTarget; ///< 0x30
+} btlBossTWINActionPrepareAction;
+SIZE_ASSERT(btlBossTWINActionPrepareAction, 56);
+OFFSET_ASSERT(btlBossTWINActionPrepareAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionPrepareAction, pLinkHead, 40);
+OFFSET_ASSERT(btlBossTWINActionPrepareAction, pTarget, 48);
+
+/// Size 0x10.
+typedef struct btlBossTWINActionPrepareLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINActionPrepareLink;
+SIZE_ASSERT(btlBossTWINActionPrepareLink, 16);
+OFFSET_ASSERT(btlBossTWINActionPrepareLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionPrepareLink, pPrev, 8);
+
+/// Size 0x110.
+typedef struct btlBossTWINActionPrepareTarget_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 pNext[248]; ///< 0x10
+    s32 flags; ///< 0x108
+    u8 pad_10c[4]; ///< 0x10C
+} btlBossTWINActionPrepareTarget;
+SIZE_ASSERT(btlBossTWINActionPrepareTarget, 272);
+OFFSET_ASSERT(btlBossTWINActionPrepareTarget, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINActionPrepareTarget, pUnit, 8);
+OFFSET_ASSERT(btlBossTWINActionPrepareTarget, pNext, 16);
+OFFSET_ASSERT(btlBossTWINActionPrepareTarget, flags, 264);
+
+/// Size 0x10.
+typedef struct btlBossTWINBeginningUnitData_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINBeginningUnitData;
+SIZE_ASSERT(btlBossTWINBeginningUnitData, 16);
+OFFSET_ASSERT(btlBossTWINBeginningUnitData, unk0, 0);
+OFFSET_ASSERT(btlBossTWINBeginningUnitData, unk8, 8);
+
+/// Size 0x10.
+typedef struct btlBossTWINBeginningUnitTargetData_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINBeginningUnitTargetData;
+SIZE_ASSERT(btlBossTWINBeginningUnitTargetData, 16);
+OFFSET_ASSERT(btlBossTWINBeginningUnitTargetData, unk0, 0);
+OFFSET_ASSERT(btlBossTWINBeginningUnitTargetData, unk8, 8);
+
+/// Size 0x30.
+typedef struct btlBossTWINBeginningUnitTarget_tag
+{
+    u8 unk0[40]; ///< 0x0
+    btlBossTWINBeginningUnitTargetData *unk28; ///< 0x28
+} btlBossTWINBeginningUnitTarget;
+SIZE_ASSERT(btlBossTWINBeginningUnitTarget, 48);
+OFFSET_ASSERT(btlBossTWINBeginningUnitTarget, unk0, 0);
+OFFSET_ASSERT(btlBossTWINBeginningUnitTarget, unk28, 40);
+
+/// Size 0x20.
+typedef struct btlBossTWINChangeCheckAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINChangeCheckData *pData; ///< 0x18
+} btlBossTWINChangeCheckAction;
+SIZE_ASSERT(btlBossTWINChangeCheckAction, 32);
+OFFSET_ASSERT(btlBossTWINChangeCheckAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckAction, pData, 24);
+
+/// Size 0x30.
+typedef struct btlBossTWINChangeCheckData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINChangeCheckLink *pLinkHead; ///< 0x28
+} btlBossTWINChangeCheckData;
+SIZE_ASSERT(btlBossTWINChangeCheckData, 48);
+OFFSET_ASSERT(btlBossTWINChangeCheckData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckData, pLinkHead, 40);
+
+/// Size 0x10.
+typedef struct btlBossTWINChangeCheckEntryData_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINChangeCheckEntryData;
+SIZE_ASSERT(btlBossTWINChangeCheckEntryData, 16);
+OFFSET_ASSERT(btlBossTWINChangeCheckEntryData, unk0, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckEntryData, unk8, 8);
+
+/// Size 0x30.
+typedef struct btlBossTWINChangeCheckEntry_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlBossTWINChangeCheckEntryData *unk20; ///< 0x20
+    btlBossTwinChangeLinkHead *unk28; ///< 0x28
+} btlBossTWINChangeCheckEntry;
+SIZE_ASSERT(btlBossTWINChangeCheckEntry, 48);
+OFFSET_ASSERT(btlBossTWINChangeCheckEntry, unk0, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckEntry, unk20, 32);
+OFFSET_ASSERT(btlBossTWINChangeCheckEntry, unk28, 40);
+
+/// Size 0x80.
+typedef struct btlBossTWINChangeCheckLinkData_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+} btlBossTWINChangeCheckLinkData;
+SIZE_ASSERT(btlBossTWINChangeCheckLinkData, 128);
+OFFSET_ASSERT(btlBossTWINChangeCheckLinkData, unk0, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckLinkData, unk78, 120);
+
+/// Size 0x10.
+typedef struct btlBossTWINChangeCheckLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINChangeCheckLink;
+SIZE_ASSERT(btlBossTWINChangeCheckLink, 16);
+OFFSET_ASSERT(btlBossTWINChangeCheckLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckLink, pPrev, 8);
+
+/// Size 0x138.
+typedef struct btlBossTWINChangeCheckPackage_tag
+{
+    u8 pVtbl[304]; ///< 0x0
+    btlBossTWINChangeCheckEntry *pUnitList; ///< 0x130
+} btlBossTWINChangeCheckPackage;
+SIZE_ASSERT(btlBossTWINChangeCheckPackage, 312);
+OFFSET_ASSERT(btlBossTWINChangeCheckPackage, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeCheckPackage, pUnitList, 304);
+
+/// Size 0x20.
+typedef struct btlBossTWINChangeSkillAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINChangeSkillData *pData; ///< 0x18
+} btlBossTWINChangeSkillAction;
+SIZE_ASSERT(btlBossTWINChangeSkillAction, 32);
+OFFSET_ASSERT(btlBossTWINChangeSkillAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeSkillAction, pData, 24);
+
+/// Size 0x78.
+typedef struct btlBossTWINChangeSkillData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINChangeSkillLink *pLinkHead; ///< 0x28
+    u8 pTarget[64]; ///< 0x30
+    btlBossTWINChangeSkillParam *pSkillNode; ///< 0x70
+} btlBossTWINChangeSkillData;
+SIZE_ASSERT(btlBossTWINChangeSkillData, 120);
+OFFSET_ASSERT(btlBossTWINChangeSkillData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeSkillData, pLinkHead, 40);
+OFFSET_ASSERT(btlBossTWINChangeSkillData, pTarget, 48);
+OFFSET_ASSERT(btlBossTWINChangeSkillData, pSkillNode, 112);
+
+/// Size 0x10.
+typedef struct btlBossTWINChangeSkillLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINChangeSkillLink;
+SIZE_ASSERT(btlBossTWINChangeSkillLink, 16);
+OFFSET_ASSERT(btlBossTWINChangeSkillLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChangeSkillLink, pPrev, 8);
+
+/// Size 0x10.
+typedef struct btlBossTWINChangeSkillParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINChangeSkillParam;
+SIZE_ASSERT(btlBossTWINChangeSkillParam, 16);
+OFFSET_ASSERT(btlBossTWINChangeSkillParam, unk0, 0);
+OFFSET_ASSERT(btlBossTWINChangeSkillParam, unk8, 8);
+
+/// Size 0x20.
+typedef struct btlBossTWINChantCheckAction_tag
+{
+    u8 pVtbl[16]; ///< 0x0
+    btlBossTWINChantCheckData *pSkillData; ///< 0x10
+    s64 pData; ///< 0x18
+} btlBossTWINChantCheckAction;
+SIZE_ASSERT(btlBossTWINChantCheckAction, 32);
+OFFSET_ASSERT(btlBossTWINChantCheckAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChantCheckAction, pSkillData, 16);
+OFFSET_ASSERT(btlBossTWINChantCheckAction, pData, 24);
+
+/// Size 0x10.
+typedef struct btlBossTWINChantCheckData_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlBossTWINChantCheckData;
+SIZE_ASSERT(btlBossTWINChantCheckData, 16);
+OFFSET_ASSERT(btlBossTWINChantCheckData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINChantCheckData, pUnit, 8);
+
+/// Size 0x28.
+typedef struct btlBossTWINCutscenePackageData_tag
+{
+    u8 pVtbl[32]; ///< 0x0
+    btlBossTWINCutscenePackageList *pList; ///< 0x20
+} btlBossTWINCutscenePackageData;
+SIZE_ASSERT(btlBossTWINCutscenePackageData, 40);
+OFFSET_ASSERT(btlBossTWINCutscenePackageData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINCutscenePackageData, pList, 32);
+
+/// Size 0x10.
+typedef struct btlBossTWINCutscenePackageList_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossTWINCutscenePackageList;
+SIZE_ASSERT(btlBossTWINCutscenePackageList, 16);
+OFFSET_ASSERT(btlBossTWINCutscenePackageList, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINCutscenePackageList, pNext, 8);
+
+/// Size 0x138.
+typedef struct btlBossTWINCutscenePackage_tag
+{
+    u8 pVtbl[304]; ///< 0x0
+    btlBossTWINCutscenePackageData *pUnitList; ///< 0x130
+} btlBossTWINCutscenePackage;
+SIZE_ASSERT(btlBossTWINCutscenePackage, 312);
+OFFSET_ASSERT(btlBossTWINCutscenePackage, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINCutscenePackage, pUnitList, 304);
+
+/// Size 0x20.
+typedef struct btlBossTWINEfficacyAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINEfficacyData *pData; ///< 0x18
+} btlBossTWINEfficacyAction;
+SIZE_ASSERT(btlBossTWINEfficacyAction, 32);
+OFFSET_ASSERT(btlBossTWINEfficacyAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINEfficacyAction, pData, 24);
+
+/// Size 0x30.
+typedef struct btlBossTWINEfficacyData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINEfficacyLink *pLinkHead; ///< 0x28
+} btlBossTWINEfficacyData;
+SIZE_ASSERT(btlBossTWINEfficacyData, 48);
+OFFSET_ASSERT(btlBossTWINEfficacyData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINEfficacyData, pLinkHead, 40);
+
+/// Size 0x10.
+typedef struct btlBossTWINEfficacyLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINEfficacyLink;
+SIZE_ASSERT(btlBossTWINEfficacyLink, 16);
+OFFSET_ASSERT(btlBossTWINEfficacyLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINEfficacyLink, pPrev, 8);
+
+/// Size 0x2AA.
+typedef struct btlBossTWINEfficacyList_tag
+{
+    u8 pEntries[680]; ///< 0x0
+    s16 entryCount; ///< 0x2A8
+} btlBossTWINEfficacyList;
+SIZE_ASSERT(btlBossTWINEfficacyList, 682);
+OFFSET_ASSERT(btlBossTWINEfficacyList, pEntries, 0);
+OFFSET_ASSERT(btlBossTWINEfficacyList, entryCount, 680);
+
+/// Size 0x20.
+typedef struct btlBossTWINInfoSupportAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINInfoSupportData *pData; ///< 0x18
+} btlBossTWINInfoSupportAction;
+SIZE_ASSERT(btlBossTWINInfoSupportAction, 32);
+OFFSET_ASSERT(btlBossTWINInfoSupportAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINInfoSupportAction, pData, 24);
+
+/// Size 0x30.
+typedef struct btlBossTWINInfoSupportData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINInfoSupportLink *pLinkHead; ///< 0x28
+} btlBossTWINInfoSupportData;
+SIZE_ASSERT(btlBossTWINInfoSupportData, 48);
+OFFSET_ASSERT(btlBossTWINInfoSupportData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINInfoSupportData, pLinkHead, 40);
+
+/// Size 0x10.
+typedef struct btlBossTWINInfoSupportLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINInfoSupportLink;
+SIZE_ASSERT(btlBossTWINInfoSupportLink, 16);
+OFFSET_ASSERT(btlBossTWINInfoSupportLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINInfoSupportLink, pPrev, 8);
+
+/// Size 0x10.
+typedef struct btlBossTWINInfoSupportPackageData_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pInfoSupport; ///< 0x8
+} btlBossTWINInfoSupportPackageData;
+SIZE_ASSERT(btlBossTWINInfoSupportPackageData, 16);
+OFFSET_ASSERT(btlBossTWINInfoSupportPackageData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINInfoSupportPackageData, pInfoSupport, 8);
+
+/// Size 0x360.
+typedef struct btlBossTWINInfoSupportPackage_tag
+{
+    u8 pVtbl[848]; ///< 0x0
+    btlBossTWINInfoSupportPackageData *pPackageData; ///< 0x350
+    btlBossTWINSupportArg *pInfoSupport; ///< 0x358
+} btlBossTWINInfoSupportPackage;
+SIZE_ASSERT(btlBossTWINInfoSupportPackage, 864);
+OFFSET_ASSERT(btlBossTWINInfoSupportPackage, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINInfoSupportPackage, pPackageData, 848);
+OFFSET_ASSERT(btlBossTWINInfoSupportPackage, pInfoSupport, 856);
+
+/// Size 0x20.
+typedef struct btlBossTWINIsEnemyTargetAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINIsEnemyTargetData *pData; ///< 0x18
+} btlBossTWINIsEnemyTargetAction;
+SIZE_ASSERT(btlBossTWINIsEnemyTargetAction, 32);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetAction, pData, 24);
+
+/// Size 0x30.
+typedef struct btlBossTWINIsEnemyTargetData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINIsEnemyTargetLink *pLinkHead; ///< 0x28
+} btlBossTWINIsEnemyTargetData;
+SIZE_ASSERT(btlBossTWINIsEnemyTargetData, 48);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetData, pLinkHead, 40);
+
+/// Size 0x10.
+typedef struct btlBossTWINIsEnemyTargetLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINIsEnemyTargetLink;
+SIZE_ASSERT(btlBossTWINIsEnemyTargetLink, 16);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINIsEnemyTargetLink, pPrev, 8);
+
+/// Size 0x138.
+typedef struct btlBossTWINPhaseBeginningPackage_tag
+{
+    u8 pVtbl[304]; ///< 0x0
+    btlBossTWINPhaseBeginningUnitNode *pUnitList; ///< 0x130
+} btlBossTWINPhaseBeginningPackage;
+SIZE_ASSERT(btlBossTWINPhaseBeginningPackage, 312);
+OFFSET_ASSERT(btlBossTWINPhaseBeginningPackage, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINPhaseBeginningPackage, pUnitList, 304);
+
+/// Size 0x30.
+typedef struct btlBossTWINPhaseBeginningUnitNode_tag
+{
+    u8 pVtbl[32]; ///< 0x0
+    btlBossTWINBeginningUnitData *pUnitRef; ///< 0x20
+    btlBossTWINBeginningUnitTarget *pNext; ///< 0x28
+} btlBossTWINPhaseBeginningUnitNode;
+SIZE_ASSERT(btlBossTWINPhaseBeginningUnitNode, 48);
+OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode, pUnitRef, 32);
+OFFSET_ASSERT(btlBossTWINPhaseBeginningUnitNode, pNext, 40);
+
+/// Size 0x20.
+typedef struct btlBossTWINShotTimingAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINShotTimingData *pData; ///< 0x18
+} btlBossTWINShotTimingAction;
+SIZE_ASSERT(btlBossTWINShotTimingAction, 32);
+OFFSET_ASSERT(btlBossTWINShotTimingAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINShotTimingAction, pData, 24);
+
+/// Size 0x78.
+typedef struct btlBossTWINShotTimingData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINShotTimingLink *pLinkHead; ///< 0x28
+    u8 pTarget[64]; ///< 0x30
+    btlBossTWINShotTimingParam *pSkillNode; ///< 0x70
+} btlBossTWINShotTimingData;
+SIZE_ASSERT(btlBossTWINShotTimingData, 120);
+OFFSET_ASSERT(btlBossTWINShotTimingData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINShotTimingData, pLinkHead, 40);
+OFFSET_ASSERT(btlBossTWINShotTimingData, pTarget, 48);
+OFFSET_ASSERT(btlBossTWINShotTimingData, pSkillNode, 112);
+
+/// Size 0x10.
+typedef struct btlBossTWINShotTimingLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINShotTimingLink;
+SIZE_ASSERT(btlBossTWINShotTimingLink, 16);
+OFFSET_ASSERT(btlBossTWINShotTimingLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINShotTimingLink, pPrev, 8);
+
+/// Size 0x10.
+typedef struct btlBossTWINShotTimingParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINShotTimingParam;
+SIZE_ASSERT(btlBossTWINShotTimingParam, 16);
+OFFSET_ASSERT(btlBossTWINShotTimingParam, unk0, 0);
+OFFSET_ASSERT(btlBossTWINShotTimingParam, unk8, 8);
+
+/// Size 0x20.
+typedef struct btlBossTWINSkillCameraAction_tag
+{
+    u8 pVtbl[24]; ///< 0x0
+    btlBossTWINSkillCameraData *pData; ///< 0x18
+} btlBossTWINSkillCameraAction;
+SIZE_ASSERT(btlBossTWINSkillCameraAction, 32);
+OFFSET_ASSERT(btlBossTWINSkillCameraAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINSkillCameraAction, pData, 24);
+
+/// Size 0x60.
+typedef struct btlBossTWINSkillCameraData_tag
+{
+    u8 pVtbl[40]; ///< 0x0
+    btlBossTWINSkillCameraLink *pLinkHead; ///< 0x28
+    u8 pTarget[32]; ///< 0x30
+    btlBossTWINSkillCameraParam *pCameraNode; ///< 0x50
+    btlBossTWINSkillCameraSetup *pSkillNode; ///< 0x58
+} btlBossTWINSkillCameraData;
+SIZE_ASSERT(btlBossTWINSkillCameraData, 96);
+OFFSET_ASSERT(btlBossTWINSkillCameraData, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINSkillCameraData, pLinkHead, 40);
+OFFSET_ASSERT(btlBossTWINSkillCameraData, pTarget, 48);
+OFFSET_ASSERT(btlBossTWINSkillCameraData, pCameraNode, 80);
+OFFSET_ASSERT(btlBossTWINSkillCameraData, pSkillNode, 88);
+
+/// Size 0x10.
+typedef struct btlBossTWINSkillCameraLink_tag
+{
+    u8 pVtbl[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossTWINSkillCameraLink;
+SIZE_ASSERT(btlBossTWINSkillCameraLink, 16);
+OFFSET_ASSERT(btlBossTWINSkillCameraLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINSkillCameraLink, pPrev, 8);
+
+/// Size 0x10.
+typedef struct btlBossTWINSkillCameraParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINSkillCameraParam;
+SIZE_ASSERT(btlBossTWINSkillCameraParam, 16);
+OFFSET_ASSERT(btlBossTWINSkillCameraParam, unk0, 0);
+OFFSET_ASSERT(btlBossTWINSkillCameraParam, unk8, 8);
+
+/// Size 0x34.
+typedef struct btlBossTWINSkillCameraSetup_tag
+{
+    u8 unk0[48]; ///< 0x0
+    s32 unk30; ///< 0x30
+} btlBossTWINSkillCameraSetup;
+SIZE_ASSERT(btlBossTWINSkillCameraSetup, 52);
+OFFSET_ASSERT(btlBossTWINSkillCameraSetup, unk0, 0);
+OFFSET_ASSERT(btlBossTWINSkillCameraSetup, unk30, 48);
+
+/// Size 0x10.
+typedef struct btlBossTWINSupportArgData_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossTWINSupportArgData;
+SIZE_ASSERT(btlBossTWINSupportArgData, 16);
+OFFSET_ASSERT(btlBossTWINSupportArgData, unk0, 0);
+OFFSET_ASSERT(btlBossTWINSupportArgData, unk8, 8);
+
+/// Size 0x8.
+typedef struct btlBossTWINSupportArg_tag
+{
+    btlBossTWINSupportArgData *unk0; ///< 0x0
+} btlBossTWINSupportArg;
+SIZE_ASSERT(btlBossTWINSupportArg, 8);
+OFFSET_ASSERT(btlBossTWINSupportArg, unk0, 0);
+
+/// Size 0x80.
+typedef struct btlBossTWINUpdateOrder_tag
+{
+    s64 pVtbl; ///< 0x0
+    u8 pOwner[32]; ///< 0x8
+    s64 pActionList; ///< 0x28
+    s64 pTargetList; ///< 0x30
+    u8 pEffectList[24]; ///< 0x38
+    s64 pCameraData; ///< 0x50
+    s64 pCameraParam; ///< 0x58
+    u8 pFiberData[16]; ///< 0x60
+    s64 pLinkHead; ///< 0x70
+    s64 pTargetNode; ///< 0x78
+} btlBossTWINUpdateOrder;
+SIZE_ASSERT(btlBossTWINUpdateOrder, 128);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pVtbl, 0);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pOwner, 8);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pActionList, 40);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pTargetList, 48);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pEffectList, 56);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pCameraData, 80);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pCameraParam, 88);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pFiberData, 96);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pLinkHead, 112);
+OFFSET_ASSERT(btlBossTWINUpdateOrder, pTargetNode, 120);
+
+/// Size 0x8.
+typedef struct btlBossTwinChangeLinkHead_tag
+{
+    btlBossTWINChangeCheckLinkData *unk0; ///< 0x0
+} btlBossTwinChangeLinkHead;
+SIZE_ASSERT(btlBossTwinChangeLinkHead, 8);
+OFFSET_ASSERT(btlBossTwinChangeLinkHead, unk0, 0);
+
+/// Size 0x58.
+typedef struct btlBossTwinInfoUnitOwner_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pUnitRef; ///< 0x8
+    s64 pLinkNode; ///< 0x10
+    s64 pInfoUnitRef; ///< 0x18
+    s64 pNext; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 pOwnerRef; ///< 0x38
+    s64 pLinkTail; ///< 0x40
+    s64 pInfoTail; ///< 0x48
+    s64 pOwnerNext; ///< 0x50
+} btlBossTwinInfoUnitOwner;
+SIZE_ASSERT(btlBossTwinInfoUnitOwner, 88);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pVtbl, 0);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pUnitRef, 8);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pLinkNode, 16);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pInfoUnitRef, 24);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pNext, 32);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, unk28, 40);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pOwnerRef, 56);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pLinkTail, 64);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pInfoTail, 72);
+OFFSET_ASSERT(btlBossTwinInfoUnitOwner, pOwnerNext, 80);
+
+/// Size 0x9B8.
+typedef struct btlPhaseCameraInvisibleCtx_tag
+{
+    u8 unk0[272]; ///< 0x0
+    btlPhaseInvisibleBuffer *pBuffer; ///< 0x110
+    u8 unk118[56]; ///< 0x118
+    btlPhaseInvisibleQueue *pQueue; ///< 0x150
+    u8 unk158[276]; ///< 0x158
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 funcId[72]; ///< 0x278
+    s32 unk2bc; ///< 0x2C0
+    u8 unk2c0[144]; ///< 0x2C4
+    u8 pad_354[4]; ///< 0x354
+    btlPhaseInvisibleTable *pTable; ///< 0x358
+    s64 unk358; ///< 0x360
+    u8 unk360[1592]; ///< 0x368
+    btlPhaseListNode *pNode; ///< 0x9A0
+    btlBattlePhaseArgComplex *pArg; ///< 0x9A8
+    s64 unk9a8; ///< 0x9B0
+} btlPhaseCameraInvisibleCtx;
+SIZE_ASSERT(btlPhaseCameraInvisibleCtx, 2488);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk0, 0);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, pBuffer, 272);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk118, 280);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, pQueue, 336);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk158, 344);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk26c, 624);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, funcId, 632);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk2bc, 704);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk2c0, 708);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, pTable, 856);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk358, 864);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk360, 872);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, pNode, 2464);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, pArg, 2472);
+OFFSET_ASSERT(btlPhaseCameraInvisibleCtx, unk9a8, 2480);
+
+/// Size 0x10.
+typedef struct btlPhaseInvisibleBufferSlot_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlPhaseInvisibleBufferSlot;
+SIZE_ASSERT(btlPhaseInvisibleBufferSlot, 16);
+OFFSET_ASSERT(btlPhaseInvisibleBufferSlot, unk0, 0);
+OFFSET_ASSERT(btlPhaseInvisibleBufferSlot, unk8, 8);
+
+/// Size 0x28.
+typedef struct btlPhaseInvisibleBuffer_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlPhaseInvisibleBufferSlot *unk20; ///< 0x20
+} btlPhaseInvisibleBuffer;
+SIZE_ASSERT(btlPhaseInvisibleBuffer, 40);
+OFFSET_ASSERT(btlPhaseInvisibleBuffer, unk0, 0);
+OFFSET_ASSERT(btlPhaseInvisibleBuffer, unk20, 32);
+
+/// Size 0x10.
+typedef struct btlPhaseInvisibleQueueSlot_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlPhaseInvisibleQueueSlot;
+SIZE_ASSERT(btlPhaseInvisibleQueueSlot, 16);
+OFFSET_ASSERT(btlPhaseInvisibleQueueSlot, unk0, 0);
+OFFSET_ASSERT(btlPhaseInvisibleQueueSlot, unk8, 8);
+
+/// Size 0x28.
+typedef struct btlPhaseInvisibleQueue_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlPhaseInvisibleQueueSlot *unk20; ///< 0x20
+} btlPhaseInvisibleQueue;
+SIZE_ASSERT(btlPhaseInvisibleQueue, 40);
+OFFSET_ASSERT(btlPhaseInvisibleQueue, unk0, 0);
+OFFSET_ASSERT(btlPhaseInvisibleQueue, unk20, 32);
+
+/// Size 0x28.
+typedef struct btlPhaseInvisibleTableEntry_tag
+{
+    u8 unk0[32]; ///< 0x0
+    s64 unk20; ///< 0x20
+} btlPhaseInvisibleTableEntry;
+SIZE_ASSERT(btlPhaseInvisibleTableEntry, 40);
+OFFSET_ASSERT(btlPhaseInvisibleTableEntry, unk0, 0);
+OFFSET_ASSERT(btlPhaseInvisibleTableEntry, unk20, 32);
+
+/// Size 0x8.
+typedef struct btlPhaseInvisibleTable_tag
+{
+    btlPhaseInvisibleTableEntry *unk0; ///< 0x0
+} btlPhaseInvisibleTable;
+SIZE_ASSERT(btlPhaseInvisibleTable, 8);
+OFFSET_ASSERT(btlPhaseInvisibleTable, unk0, 0);

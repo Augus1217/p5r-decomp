@@ -9,7 +9,7 @@ extern "C" {
 s64 criMvPly_AttachSofdecDecoder(void);
 s64 criMvPly_SetPlaybackParams(u64 a0, s64 a1, s64 a2);
 s64 criMvPly_AttachDefaultCodec(void);
-s64 j_cri_1276B60(s64 a0, s64 a1, s64 a2);
+s64 j_criMana_SetDecodeState(s64 a0, s64 a1, s64 a2);
 s64 criMvPly_InitializeFrameARGB8888(void);
 s64 criMvPly_CopyFrameARGB8888Buffer(s64 a0, s64 a1, u32 a2, s64 a3, s64 *a4, u32 *a5, s64 *a6);
 s64 CFT_Nv12ToArgb8888Init(void);

@@ -3,268 +3,287 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldFadeDrawFlipParam_tag
+/// Size 0x78.
+typedef struct fldFadeDrawFlipParam_tag
 {
-    u8 unk0[80];
-    f32 x;
-    u8 unk54[12];
-    s32 flipX;
-    f32 y;
-    u8 unk68[12];
-    s32 flipY;
-};
-SIZE_ASSERT(fldFadeDrawFlipParam_tag, 120);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, unk0, 0);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, x, 80);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, unk54, 84);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, flipX, 96);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, y, 100);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, unk68, 104);
-OFFSET_ASSERT(fldFadeDrawFlipParam_tag, flipY, 116);
+    u8 unk0[80]; ///< 0x0
+    f32 x; ///< 0x50
+    u8 unk54[12]; ///< 0x54
+    s32 flipX; ///< 0x60
+    f32 y; ///< 0x64
+    u8 unk68[12]; ///< 0x68
+    s32 flipY; ///< 0x74
+} fldFadeDrawFlipParam;
+SIZE_ASSERT(fldFadeDrawFlipParam, 120);
+OFFSET_ASSERT(fldFadeDrawFlipParam, unk0, 0);
+OFFSET_ASSERT(fldFadeDrawFlipParam, x, 80);
+OFFSET_ASSERT(fldFadeDrawFlipParam, unk54, 84);
+OFFSET_ASSERT(fldFadeDrawFlipParam, flipX, 96);
+OFFSET_ASSERT(fldFadeDrawFlipParam, y, 100);
+OFFSET_ASSERT(fldFadeDrawFlipParam, unk68, 104);
+OFFSET_ASSERT(fldFadeDrawFlipParam, flipY, 116);
 
-struct fldMeshNode_tag
+/// Size 0x18.
+typedef struct fldMeshNode_tag
 {
-    s64 pMesh;
-    s64 pNode;
-    u8 unk10[4];
-    u8 pad_14[4];
-};
-SIZE_ASSERT(fldMeshNode_tag, 24);
-OFFSET_ASSERT(fldMeshNode_tag, pMesh, 0);
-OFFSET_ASSERT(fldMeshNode_tag, pNode, 8);
-OFFSET_ASSERT(fldMeshNode_tag, unk10, 16);
+    s64 pMesh; ///< 0x0
+    s64 pNode; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} fldMeshNode;
+SIZE_ASSERT(fldMeshNode, 24);
+OFFSET_ASSERT(fldMeshNode, pMesh, 0);
+OFFSET_ASSERT(fldMeshNode, pNode, 8);
+OFFSET_ASSERT(fldMeshNode, unk10, 16);
 
-struct fldStageDone_tag
+/// Size 0x93.
+typedef struct fldStageDone_tag
 {
-    u8 unk0[146];
-    u8 flags;
-};
-SIZE_ASSERT(fldStageDone_tag, 147);
-OFFSET_ASSERT(fldStageDone_tag, unk0, 0);
-OFFSET_ASSERT(fldStageDone_tag, flags, 146);
+    u8 unk0[146]; ///< 0x0
+    u8 flags; ///< 0x92
+} fldStageDone;
+SIZE_ASSERT(fldStageDone, 147);
+OFFSET_ASSERT(fldStageDone, unk0, 0);
+OFFSET_ASSERT(fldStageDone, flags, 146);
 
-struct fldStagePlay_tag
+/// Size 0x94.
+typedef struct fldStagePlay_tag
 {
-    u8 unk0[144];
-    s16 state;
-    u8 unk92[1];
-    u8 flags;
-};
-SIZE_ASSERT(fldStagePlay_tag, 148);
-OFFSET_ASSERT(fldStagePlay_tag, unk0, 0);
-OFFSET_ASSERT(fldStagePlay_tag, state, 144);
-OFFSET_ASSERT(fldStagePlay_tag, unk92, 146);
-OFFSET_ASSERT(fldStagePlay_tag, flags, 147);
+    u8 unk0[144]; ///< 0x0
+    s16 state; ///< 0x90
+    u8 unk92[1]; ///< 0x92
+    u8 flags; ///< 0x93
+} fldStagePlay;
+SIZE_ASSERT(fldStagePlay, 148);
+OFFSET_ASSERT(fldStagePlay, unk0, 0);
+OFFSET_ASSERT(fldStagePlay, state, 144);
+OFFSET_ASSERT(fldStagePlay, unk92, 146);
+OFFSET_ASSERT(fldStagePlay, flags, 147);
 
-struct fldStagePrep_tag
+/// Size 0x98.
+typedef struct fldStagePrep_tag
 {
-    u8 unk0[8];
-    s64 pMesh;
-    s64 pNode;
-    u8 unk18[8];
-    s64 pSubMesh;
-    s64 pSubNode;
-    u8 unk30[8];
-    s64 pEpl;
-    s64 pEplNode;
-    u8 unk48[76];
-    u8 pad_94[4];
-};
-SIZE_ASSERT(fldStagePrep_tag, 152);
-OFFSET_ASSERT(fldStagePrep_tag, unk0, 0);
-OFFSET_ASSERT(fldStagePrep_tag, pMesh, 8);
-OFFSET_ASSERT(fldStagePrep_tag, pNode, 16);
-OFFSET_ASSERT(fldStagePrep_tag, unk18, 24);
-OFFSET_ASSERT(fldStagePrep_tag, pSubMesh, 32);
-OFFSET_ASSERT(fldStagePrep_tag, pSubNode, 40);
-OFFSET_ASSERT(fldStagePrep_tag, unk30, 48);
-OFFSET_ASSERT(fldStagePrep_tag, pEpl, 56);
-OFFSET_ASSERT(fldStagePrep_tag, pEplNode, 64);
-OFFSET_ASSERT(fldStagePrep_tag, unk48, 72);
+    u8 unk0[8]; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 pNode; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pSubMesh; ///< 0x20
+    s64 pSubNode; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pEpl; ///< 0x38
+    s64 pEplNode; ///< 0x40
+    u8 unk48[76]; ///< 0x48
+    u8 pad_94[4]; ///< 0x94
+} fldStagePrep;
+SIZE_ASSERT(fldStagePrep, 152);
+OFFSET_ASSERT(fldStagePrep, unk0, 0);
+OFFSET_ASSERT(fldStagePrep, pMesh, 8);
+OFFSET_ASSERT(fldStagePrep, pNode, 16);
+OFFSET_ASSERT(fldStagePrep, unk18, 24);
+OFFSET_ASSERT(fldStagePrep, pSubMesh, 32);
+OFFSET_ASSERT(fldStagePrep, pSubNode, 40);
+OFFSET_ASSERT(fldStagePrep, unk30, 48);
+OFFSET_ASSERT(fldStagePrep, pEpl, 56);
+OFFSET_ASSERT(fldStagePrep, pEplNode, 64);
+OFFSET_ASSERT(fldStagePrep, unk48, 72);
 
-struct fldStageRes_tag
+/// Size 0x98.
+typedef struct fldStageRes_tag
 {
-    s64 pName;
-    u8 unk8[48];
-    s64 pEpl;
-    s64 pNode;
-    u8 unk48[74];
-    s16 flags;
-    u8 pad_94[4];
-};
-SIZE_ASSERT(fldStageRes_tag, 152);
-OFFSET_ASSERT(fldStageRes_tag, pName, 0);
-OFFSET_ASSERT(fldStageRes_tag, unk8, 8);
-OFFSET_ASSERT(fldStageRes_tag, pEpl, 56);
-OFFSET_ASSERT(fldStageRes_tag, pNode, 64);
-OFFSET_ASSERT(fldStageRes_tag, unk48, 72);
-OFFSET_ASSERT(fldStageRes_tag, flags, 146);
+    s64 pName; ///< 0x0
+    u8 unk8[48]; ///< 0x8
+    s64 pEpl; ///< 0x38
+    s64 pNode; ///< 0x40
+    u8 unk48[74]; ///< 0x48
+    s16 flags; ///< 0x92
+    u8 pad_94[4]; ///< 0x94
+} fldStageRes;
+SIZE_ASSERT(fldStageRes, 152);
+OFFSET_ASSERT(fldStageRes, pName, 0);
+OFFSET_ASSERT(fldStageRes, unk8, 8);
+OFFSET_ASSERT(fldStageRes, pEpl, 56);
+OFFSET_ASSERT(fldStageRes, pNode, 64);
+OFFSET_ASSERT(fldStageRes, unk48, 72);
+OFFSET_ASSERT(fldStageRes, flags, 146);
 
-struct fldStageRun_tag
+/// Size 0x98.
+typedef struct fldStageRun_tag
 {
-    s64 pTexture;
-    s64 pMesh;
-    s64 pNode;
-    u8 unk18[8];
-    s64 pSubMesh;
-    s64 pSubNode;
-    u8 unk30[8];
-    s64 pEpl;
-    s64 pRootNode;
-    u8 unk48[8];
-    s32 loopPhase;
-    u8 unk54[8];
-    f32 elapsed;
-    s32 flags;
-    s32 fadePhase;
-    u8 unk68[8];
-    f32 playTime;
-    s32 runFlags;
-    f32 delayTime;
-    f32 curTime;
-    f32 remainTime;
-    u8 unk84[12];
-    s16 state;
-    s16 stateFlags;
-    u8 mode;
-    u8 pad_95[3];
-};
-SIZE_ASSERT(fldStageRun_tag, 152);
-OFFSET_ASSERT(fldStageRun_tag, pTexture, 0);
-OFFSET_ASSERT(fldStageRun_tag, pMesh, 8);
-OFFSET_ASSERT(fldStageRun_tag, pNode, 16);
-OFFSET_ASSERT(fldStageRun_tag, unk18, 24);
-OFFSET_ASSERT(fldStageRun_tag, pSubMesh, 32);
-OFFSET_ASSERT(fldStageRun_tag, pSubNode, 40);
-OFFSET_ASSERT(fldStageRun_tag, unk30, 48);
-OFFSET_ASSERT(fldStageRun_tag, pEpl, 56);
-OFFSET_ASSERT(fldStageRun_tag, pRootNode, 64);
-OFFSET_ASSERT(fldStageRun_tag, unk48, 72);
-OFFSET_ASSERT(fldStageRun_tag, loopPhase, 80);
-OFFSET_ASSERT(fldStageRun_tag, unk54, 84);
-OFFSET_ASSERT(fldStageRun_tag, elapsed, 92);
-OFFSET_ASSERT(fldStageRun_tag, flags, 96);
-OFFSET_ASSERT(fldStageRun_tag, fadePhase, 100);
-OFFSET_ASSERT(fldStageRun_tag, unk68, 104);
-OFFSET_ASSERT(fldStageRun_tag, playTime, 112);
-OFFSET_ASSERT(fldStageRun_tag, runFlags, 116);
-OFFSET_ASSERT(fldStageRun_tag, delayTime, 120);
-OFFSET_ASSERT(fldStageRun_tag, curTime, 124);
-OFFSET_ASSERT(fldStageRun_tag, remainTime, 128);
-OFFSET_ASSERT(fldStageRun_tag, unk84, 132);
-OFFSET_ASSERT(fldStageRun_tag, state, 144);
-OFFSET_ASSERT(fldStageRun_tag, stateFlags, 146);
-OFFSET_ASSERT(fldStageRun_tag, mode, 148);
+    s64 pTexture; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 pNode; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 pSubMesh; ///< 0x20
+    s64 pSubNode; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pEpl; ///< 0x38
+    s64 pRootNode; ///< 0x40
+    u8 unk48[8]; ///< 0x48
+    s32 loopPhase; ///< 0x50
+    f32 loopLen; ///< 0x54
+    f32 loopDelay; ///< 0x58
+    f32 elapsed; ///< 0x5C
+    s32 flags; ///< 0x60
+    s32 fadePhase; ///< 0x64
+    f32 fadeTime; ///< 0x68
+    f32 fadeDelay; ///< 0x6C
+    f32 playTime; ///< 0x70
+    s32 runFlags; ///< 0x74
+    f32 delayTime; ///< 0x78
+    f32 curTime; ///< 0x7C
+    f32 remainTime; ///< 0x80
+    f32 endTime; ///< 0x84
+    f32 delayTimer; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    s16 state; ///< 0x90
+    s16 stateFlags; ///< 0x92
+    u8 mode; ///< 0x94
+    u8 pad_95[3]; ///< 0x95
+} fldStageRun;
+SIZE_ASSERT(fldStageRun, 152);
+OFFSET_ASSERT(fldStageRun, pTexture, 0);
+OFFSET_ASSERT(fldStageRun, pMesh, 8);
+OFFSET_ASSERT(fldStageRun, pNode, 16);
+OFFSET_ASSERT(fldStageRun, unk18, 24);
+OFFSET_ASSERT(fldStageRun, pSubMesh, 32);
+OFFSET_ASSERT(fldStageRun, pSubNode, 40);
+OFFSET_ASSERT(fldStageRun, unk30, 48);
+OFFSET_ASSERT(fldStageRun, pEpl, 56);
+OFFSET_ASSERT(fldStageRun, pRootNode, 64);
+OFFSET_ASSERT(fldStageRun, unk48, 72);
+OFFSET_ASSERT(fldStageRun, loopPhase, 80);
+OFFSET_ASSERT(fldStageRun, loopLen, 84);
+OFFSET_ASSERT(fldStageRun, loopDelay, 88);
+OFFSET_ASSERT(fldStageRun, elapsed, 92);
+OFFSET_ASSERT(fldStageRun, flags, 96);
+OFFSET_ASSERT(fldStageRun, fadePhase, 100);
+OFFSET_ASSERT(fldStageRun, fadeTime, 104);
+OFFSET_ASSERT(fldStageRun, fadeDelay, 108);
+OFFSET_ASSERT(fldStageRun, playTime, 112);
+OFFSET_ASSERT(fldStageRun, runFlags, 116);
+OFFSET_ASSERT(fldStageRun, delayTime, 120);
+OFFSET_ASSERT(fldStageRun, curTime, 124);
+OFFSET_ASSERT(fldStageRun, remainTime, 128);
+OFFSET_ASSERT(fldStageRun, endTime, 132);
+OFFSET_ASSERT(fldStageRun, delayTimer, 136);
+OFFSET_ASSERT(fldStageRun, unk8c, 140);
+OFFSET_ASSERT(fldStageRun, state, 144);
+OFFSET_ASSERT(fldStageRun, stateFlags, 146);
+OFFSET_ASSERT(fldStageRun, mode, 148);
 
-struct fldStageSetup_tag
+/// Size 0x98.
+typedef struct fldStageSetup_tag
 {
-    u8 unk0[8];
-    s64 pMeshObj;
-    s64 pNode;
-    s32 flags;
-    u8 unk1c[4];
-    s64 pSubMeshObj;
-    s64 pSubNode;
-    s32 subFlags;
-    u8 unk34[4];
-    s64 pEpl;
-    s64 pEplNode;
-    s32 nodeFlags;
-    u8 unk4c[52];
-    f32 speed;
-    u8 unk84[12];
-    s16 state;
-    s16 stateFlags;
-    u8 pad_94[4];
-};
-SIZE_ASSERT(fldStageSetup_tag, 152);
-OFFSET_ASSERT(fldStageSetup_tag, unk0, 0);
-OFFSET_ASSERT(fldStageSetup_tag, pMeshObj, 8);
-OFFSET_ASSERT(fldStageSetup_tag, pNode, 16);
-OFFSET_ASSERT(fldStageSetup_tag, flags, 24);
-OFFSET_ASSERT(fldStageSetup_tag, unk1c, 28);
-OFFSET_ASSERT(fldStageSetup_tag, pSubMeshObj, 32);
-OFFSET_ASSERT(fldStageSetup_tag, pSubNode, 40);
-OFFSET_ASSERT(fldStageSetup_tag, subFlags, 48);
-OFFSET_ASSERT(fldStageSetup_tag, unk34, 52);
-OFFSET_ASSERT(fldStageSetup_tag, pEpl, 56);
-OFFSET_ASSERT(fldStageSetup_tag, pEplNode, 64);
-OFFSET_ASSERT(fldStageSetup_tag, nodeFlags, 72);
-OFFSET_ASSERT(fldStageSetup_tag, unk4c, 76);
-OFFSET_ASSERT(fldStageSetup_tag, speed, 128);
-OFFSET_ASSERT(fldStageSetup_tag, unk84, 132);
-OFFSET_ASSERT(fldStageSetup_tag, state, 144);
-OFFSET_ASSERT(fldStageSetup_tag, stateFlags, 146);
+    u8 unk0[8]; ///< 0x0
+    s64 pMeshObj; ///< 0x8
+    s64 pNode; ///< 0x10
+    s32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s64 pSubMeshObj; ///< 0x20
+    s64 pSubNode; ///< 0x28
+    s32 subFlags; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pEpl; ///< 0x38
+    s64 pEplNode; ///< 0x40
+    s32 nodeFlags; ///< 0x48
+    u8 unk4c[52]; ///< 0x4C
+    f32 speed; ///< 0x80
+    u8 unk84[12]; ///< 0x84
+    s16 state; ///< 0x90
+    s16 stateFlags; ///< 0x92
+    u8 pad_94[4]; ///< 0x94
+} fldStageSetup_t;
+SIZE_ASSERT(fldStageSetup_t, 152);
+OFFSET_ASSERT(fldStageSetup_t, unk0, 0);
+OFFSET_ASSERT(fldStageSetup_t, pMeshObj, 8);
+OFFSET_ASSERT(fldStageSetup_t, pNode, 16);
+OFFSET_ASSERT(fldStageSetup_t, flags, 24);
+OFFSET_ASSERT(fldStageSetup_t, unk1c, 28);
+OFFSET_ASSERT(fldStageSetup_t, pSubMeshObj, 32);
+OFFSET_ASSERT(fldStageSetup_t, pSubNode, 40);
+OFFSET_ASSERT(fldStageSetup_t, subFlags, 48);
+OFFSET_ASSERT(fldStageSetup_t, unk34, 52);
+OFFSET_ASSERT(fldStageSetup_t, pEpl, 56);
+OFFSET_ASSERT(fldStageSetup_t, pEplNode, 64);
+OFFSET_ASSERT(fldStageSetup_t, nodeFlags, 72);
+OFFSET_ASSERT(fldStageSetup_t, unk4c, 76);
+OFFSET_ASSERT(fldStageSetup_t, speed, 128);
+OFFSET_ASSERT(fldStageSetup_t, unk84, 132);
+OFFSET_ASSERT(fldStageSetup_t, state, 144);
+OFFSET_ASSERT(fldStageSetup_t, stateFlags, 146);
 
-struct fldStageStart_tag
+/// Size 0x94.
+typedef struct fldStageStart_tag
 {
-    u8 unk0[128];
-    f32 speed;
-    u8 unk84[12];
-    s16 state;
-    s16 flags;
-};
-SIZE_ASSERT(fldStageStart_tag, 148);
-OFFSET_ASSERT(fldStageStart_tag, unk0, 0);
-OFFSET_ASSERT(fldStageStart_tag, speed, 128);
-OFFSET_ASSERT(fldStageStart_tag, unk84, 132);
-OFFSET_ASSERT(fldStageStart_tag, state, 144);
-OFFSET_ASSERT(fldStageStart_tag, flags, 146);
+    u8 unk0[128]; ///< 0x0
+    f32 speed; ///< 0x80
+    u8 unk84[12]; ///< 0x84
+    s16 state; ///< 0x90
+    s16 flags; ///< 0x92
+} fldStageStart_t;
+SIZE_ASSERT(fldStageStart_t, 148);
+OFFSET_ASSERT(fldStageStart_t, unk0, 0);
+OFFSET_ASSERT(fldStageStart_t, speed, 128);
+OFFSET_ASSERT(fldStageStart_t, unk84, 132);
+OFFSET_ASSERT(fldStageStart_t, state, 144);
+OFFSET_ASSERT(fldStageStart_t, flags, 146);
 
-struct fldStage_tag
+/// Size 0x90.
+typedef struct fldStage_tag
 {
-    u8 unk0[140];
-    s32 color;
-};
-SIZE_ASSERT(fldStage_tag, 144);
-OFFSET_ASSERT(fldStage_tag, unk0, 0);
-OFFSET_ASSERT(fldStage_tag, color, 140);
+    u8 unk0[140]; ///< 0x0
+    s32 color; ///< 0x8C
+} fldStage;
+SIZE_ASSERT(fldStage, 144);
+OFFSET_ASSERT(fldStage, unk0, 0);
+OFFSET_ASSERT(fldStage, color, 140);
 
-struct fldWipeTimewarp_tag
+/// Size 0x50.
+typedef struct fldWipeTimewarp_tag
 {
-    s64 pTexture;
-    s64 pMesh;
-    s64 pNode;
-    s32 meshBits;
-    u8 unk1c[4];
-    s64 pSilhouetteMesh;
-    s64 pSilhouetteNode;
-    s32 silhouetteBits;
-    u8 unk34[4];
-    s64 pEffect;
-    s64 pEffectNode;
-    s32 effectBits;
-    u8 pad_4c[4];
-};
-SIZE_ASSERT(fldWipeTimewarp_tag, 80);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pTexture, 0);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pMesh, 8);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pNode, 16);
-OFFSET_ASSERT(fldWipeTimewarp_tag, meshBits, 24);
-OFFSET_ASSERT(fldWipeTimewarp_tag, unk1c, 28);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pSilhouetteMesh, 32);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pSilhouetteNode, 40);
-OFFSET_ASSERT(fldWipeTimewarp_tag, silhouetteBits, 48);
-OFFSET_ASSERT(fldWipeTimewarp_tag, unk34, 52);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pEffect, 56);
-OFFSET_ASSERT(fldWipeTimewarp_tag, pEffectNode, 64);
-OFFSET_ASSERT(fldWipeTimewarp_tag, effectBits, 72);
+    s64 pTexture; ///< 0x0
+    s64 pMesh; ///< 0x8
+    s64 pNode; ///< 0x10
+    s32 meshBits; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s64 pSilhouetteMesh; ///< 0x20
+    s64 pSilhouetteNode; ///< 0x28
+    s32 silhouetteBits; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    s64 pEffect; ///< 0x38
+    s64 pEffectNode; ///< 0x40
+    s32 effectBits; ///< 0x48
+    u8 pad_4c[4]; ///< 0x4C
+} fldWipeTimewarp;
+SIZE_ASSERT(fldWipeTimewarp, 80);
+OFFSET_ASSERT(fldWipeTimewarp, pTexture, 0);
+OFFSET_ASSERT(fldWipeTimewarp, pMesh, 8);
+OFFSET_ASSERT(fldWipeTimewarp, pNode, 16);
+OFFSET_ASSERT(fldWipeTimewarp, meshBits, 24);
+OFFSET_ASSERT(fldWipeTimewarp, unk1c, 28);
+OFFSET_ASSERT(fldWipeTimewarp, pSilhouetteMesh, 32);
+OFFSET_ASSERT(fldWipeTimewarp, pSilhouetteNode, 40);
+OFFSET_ASSERT(fldWipeTimewarp, silhouetteBits, 48);
+OFFSET_ASSERT(fldWipeTimewarp, unk34, 52);
+OFFSET_ASSERT(fldWipeTimewarp, pEffect, 56);
+OFFSET_ASSERT(fldWipeTimewarp, pEffectNode, 64);
+OFFSET_ASSERT(fldWipeTimewarp, effectBits, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldStageGetWorkSize(void);
-gfdNode_tag *fldWipeTimewarpLoad(fldWipeTimewarp_tag *a0, long double a1);
-s64 fldStageIsPrepared(fldStagePrep_tag *a0);
-s64 fldStageInit(fldStage_tag *a0);
-void fldStageSetup(fldStageSetup_tag *a0, f32 a1);
-s64 fldStageStart(fldStageStart_tag *a0, f32 a1);
-bool fldStageIsDone(fldStageDone_tag *a0);
-u64 *fldStageUpdate(fldStageRun_tag *a0, char a1, f32 a2);
-void fldFadeDraw_0(s64 a0, fldFadeDrawFlipParam_tag *a1, long double a2);
-gfdNode_tag *fldStageRelease(fldStageRes_tag *a0);
-gfdNode_tag *fldMeshNodeRelease(fldMeshNode_tag *a0);
-bool fldStageIsPlaying(fldStagePlay_tag *a0);
+gfdNode *fldWipeTimewarpLoad(fldWipeTimewarp *a0, long double a1);
+s64 fldStageIsPrepared(fldStagePrep *a0);
+s64 fldStageInit(fldStage *a0);
+void fldStageSetup(fldStageSetup_t *a0, f32 a1);
+s64 fldStageStart(fldStageStart_t *a0, f32 a1);
+bool fldStageIsDone(fldStageDone *a0);
+u64 *fldStageUpdate(fldStageRun *a0, char a1, f32 a2);
+void fldFadeDraw_0(s64 a0, fldFadeDrawFlipParam *a1, long double a2);
+gfdNode *fldStageRelease(fldStageRes *a0);
+gfdNode *fldMeshNodeRelease(fldMeshNode *a0);
+bool fldStageIsPlaying(fldStagePlay *a0);
 #ifdef __cplusplus
 }
 #endif

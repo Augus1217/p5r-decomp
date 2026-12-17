@@ -368,7 +368,7 @@ s64 btlAIScript_AI_ACT_GUARDORDER(void);
 s64 btlAIScript_AI_SET_GUARDORDER(void);
 s64 btlAIScript_AI_CANCEL_GUARDORDER(void);
 s64 btlAIScript_AI_GET_UNI_ATTACK(void);
-s64 btlAIScript_BTL_CHK_DUNGEONMATCH(gfdTask_tag *a1);
+s64 btlAIScript_BTL_CHK_DUNGEONMATCH(gfdTask *a1);
 s64 btlAIScript_BTL_SET_STARTDUNGEONMATCH(void);
 s64 btlAIScript_BTL_WAIT_DUNGEONMATCH(void);
 s64 btlAIScript_AI_FRID_SUSPEND(void);

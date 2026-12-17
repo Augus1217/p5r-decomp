@@ -4,11 +4,14 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct MutexPrimitive
+/// Size 0x8.
+class MutexPrimitive
 {
-    s64 m_unk0;
+public:
+    s64 m_pVtable; ///< 0x0
+
     ~MutexPrimitive();
 };
 } }
-SIZE_ASSERT(nn_nex_MutexPrimitive, 8);
-OFFSET_ASSERT(nn_nex_MutexPrimitive, m_unk0, 0);
+SIZE_ASSERT(nn::nex::MutexPrimitive, 8);
+OFFSET_ASSERT(nn::nex::MutexPrimitive, m_pVtable, 0);

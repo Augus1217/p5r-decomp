@@ -3,489 +3,434 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlActionListItem_tag
+/// Size 0x30.
+typedef struct btlActionListItem_tag
 {
-    s64 pNext;
-    u8 unk8[8];
-    s64 pPrev;
-    s64 pGuiTalk;
-    btlAICommandListNode_tag *pCommandNode;
-    s64 pAction;
-};
-SIZE_ASSERT(btlActionListItem_tag, 48);
-OFFSET_ASSERT(btlActionListItem_tag, pNext, 0);
-OFFSET_ASSERT(btlActionListItem_tag, unk8, 8);
-OFFSET_ASSERT(btlActionListItem_tag, pPrev, 16);
-OFFSET_ASSERT(btlActionListItem_tag, pGuiTalk, 24);
-OFFSET_ASSERT(btlActionListItem_tag, pCommandNode, 32);
-OFFSET_ASSERT(btlActionListItem_tag, pAction, 40);
+    s64 pNext; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pPrev; ///< 0x10
+    s64 pGuiTalk; ///< 0x18
+    btlAICommandListNode *pCommandNode; ///< 0x20
+    s64 pAction; ///< 0x28
+} btlActionListItem;
+SIZE_ASSERT(btlActionListItem, 48);
+OFFSET_ASSERT(btlActionListItem, pNext, 0);
+OFFSET_ASSERT(btlActionListItem, unk8, 8);
+OFFSET_ASSERT(btlActionListItem, pPrev, 16);
+OFFSET_ASSERT(btlActionListItem, pGuiTalk, 24);
+OFFSET_ASSERT(btlActionListItem, pCommandNode, 32);
+OFFSET_ASSERT(btlActionListItem, pAction, 40);
 
-struct btlBossListNode_tag
+/// Size 0x30.
+typedef struct btlBossListNode_tag
 {
-    u8 pNext[16];
-    s64 pPrev;
-    s64 pItem;
-    s64 pOwner;
-    s64 pExtra;
-};
-SIZE_ASSERT(btlBossListNode_tag, 48);
-OFFSET_ASSERT(btlBossListNode_tag, pNext, 0);
-OFFSET_ASSERT(btlBossListNode_tag, pPrev, 16);
-OFFSET_ASSERT(btlBossListNode_tag, pItem, 24);
-OFFSET_ASSERT(btlBossListNode_tag, pOwner, 32);
-OFFSET_ASSERT(btlBossListNode_tag, pExtra, 40);
+    u8 pNext[16]; ///< 0x0
+    s64 pPrev; ///< 0x10
+    s64 pItem; ///< 0x18
+    s64 pOwner; ///< 0x20
+    s64 pExtra; ///< 0x28
+} btlBossListNode;
+SIZE_ASSERT(btlBossListNode, 48);
+OFFSET_ASSERT(btlBossListNode, pNext, 0);
+OFFSET_ASSERT(btlBossListNode, pPrev, 16);
+OFFSET_ASSERT(btlBossListNode, pItem, 24);
+OFFSET_ASSERT(btlBossListNode, pOwner, 32);
+OFFSET_ASSERT(btlBossListNode, pExtra, 40);
 
-struct btlBossNodeList
+/// Size 0x8.
+class btlBossNodeList
 {
+public:
     virtual ~btlBossNodeList();
     virtual s64 CreateNode(long a0, long a3, long a4);
-    virtual void DestroyNode(void*a0);
+    virtual void DestroyNode(void *a0);
 };
 SIZE_ASSERT(btlBossNodeList, 8);
 
-struct btlBossNodeListData_tag
+/// Size 0x20.
+class btlBossNodeListData_tag
 {
-    btlBossNodeListVtbl_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlBossNodeListData_tag, 32);
-OFFSET_ASSERT(btlBossNodeListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlBossNodeListData_tag, pHead, 8);
-OFFSET_ASSERT(btlBossNodeListData_tag, unk10, 16);
-OFFSET_ASSERT(btlBossNodeListData_tag, unk18, 24);
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlBossNodeListVtbl_tag
-{
-    u8 pDtor[24];
-    s64 pDestroyNode;
+    virtual ~btlBossNodeListData_tag();
 };
-SIZE_ASSERT(btlBossNodeListVtbl_tag, 32);
-OFFSET_ASSERT(btlBossNodeListVtbl_tag, pDtor, 0);
-OFFSET_ASSERT(btlBossNodeListVtbl_tag, pDestroyNode, 24);
+SIZE_ASSERT(btlBossNodeListData, 32);
+OFFSET_ASSERT(btlBossNodeListData, pHead, 8);
+OFFSET_ASSERT(btlBossNodeListData, unk10, 16);
+OFFSET_ASSERT(btlBossNodeListData, unk18, 24);
 
-struct btlBossNodeList_vtbl
+/// Size 0x98.
+class btlBossTimelineLists
 {
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*CreateNode)(s64, s64, s64);
-    void(*DestroyNode)(s64);
-};
-SIZE_ASSERT(btlBossNodeList_vtbl, 32);
-OFFSET_ASSERT(btlBossNodeList_vtbl, dtor, 0);
-OFFSET_ASSERT(btlBossNodeList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlBossNodeList_vtbl, CreateNode, 16);
-OFFSET_ASSERT(btlBossNodeList_vtbl, DestroyNode, 24);
+public:
+    u8 m_unk8[144]; ///< 0x8
 
-struct btlBossTimelineLists_fields
-{
-    u8 m_unk8[144];
-};
-SIZE_ASSERT(btlBossTimelineLists_fields, 144);
-OFFSET_ASSERT(btlBossTimelineLists_fields, m_unk8, 0);
-
-struct btlBossTimelineLists
-{
-    btlBossTimelineLists_fields fields;
     virtual ~btlBossTimelineLists();
 };
 SIZE_ASSERT(btlBossTimelineLists, 152);
-OFFSET_ASSERT(btlBossTimelineLists, fields, 8);
+OFFSET_ASSERT(btlBossTimelineLists, m_unk8, 8);
 
-struct btlBossTimelineLists_tag
+/// Size 0x88.
+typedef struct btlBossTimelineLists_tag
 {
-    u8 m_pVftable[8];
-    s64 m_refVftable;
-    s64 m_pRefHead;
-    s64 m_pRefTail;
-    s64 m_pRefOwner;
-    u8 m_refData[16];
-    s64 m_refVftable2;
-    s64 m_pRef2Head;
-    s64 m_pRef2Tail;
-    s64 m_pRef2Owner;
-    s64 m_timelineListAVftable;
-    s64 m_pTimelineListAHead;
-    s64 m_pTimelineListATail;
-    s32 m_timelineListACount;
-    u8 m_timelineListAFlags[4];
-    s64 m_timelineListBVftable;
-    s64 m_pTimelineListBHead;
-};
-SIZE_ASSERT(btlBossTimelineLists_tag, 136);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pVftable, 0);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_refVftable, 8);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRefHead, 16);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRefTail, 24);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRefOwner, 32);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_refData, 40);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_refVftable2, 56);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRef2Head, 64);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRef2Tail, 72);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pRef2Owner, 80);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_timelineListAVftable, 88);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pTimelineListAHead, 96);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pTimelineListATail, 104);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_timelineListACount, 112);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_timelineListAFlags, 116);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_timelineListBVftable, 120);
-OFFSET_ASSERT(btlBossTimelineLists_tag, m_pTimelineListBHead, 128);
+    u8 m_pVftable[8]; ///< 0x0
+    s64 m_refVftable; ///< 0x8
+    s64 m_pRefHead; ///< 0x10
+    s64 m_pRefTail; ///< 0x18
+    s64 m_pRefOwner; ///< 0x20
+    u8 m_refData[16]; ///< 0x28
+    s64 m_refVftable2; ///< 0x38
+    s64 m_pRef2Head; ///< 0x40
+    s64 m_pRef2Tail; ///< 0x48
+    s64 m_pRef2Owner; ///< 0x50
+    s64 m_timelineListAVftable; ///< 0x58
+    s64 m_pTimelineListAHead; ///< 0x60
+    s64 m_pTimelineListATail; ///< 0x68
+    s32 m_timelineListACount; ///< 0x70
+    u8 m_timelineListAFlags[4]; ///< 0x74
+    s64 m_timelineListBVftable; ///< 0x78
+    s64 m_pTimelineListBHead; ///< 0x80
+} btlBossTimelineLists_t;
+SIZE_ASSERT(btlBossTimelineLists_t, 136);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pVftable, 0);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_refVftable, 8);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRefHead, 16);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRefTail, 24);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRefOwner, 32);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_refData, 40);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_refVftable2, 56);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRef2Head, 64);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRef2Tail, 72);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pRef2Owner, 80);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_timelineListAVftable, 88);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pTimelineListAHead, 96);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pTimelineListATail, 104);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_timelineListACount, 112);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_timelineListAFlags, 116);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_timelineListBVftable, 120);
+OFFSET_ASSERT(btlBossTimelineLists_t, m_pTimelineListBHead, 128);
 
-struct btlBossTimelineLists_vtbl
+/// Size 0x18.
+typedef struct btlCutsceneHandleNode_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(btlBossTimelineLists_vtbl, 16);
-OFFSET_ASSERT(btlBossTimelineLists_vtbl, dtor, 0);
-OFFSET_ASSERT(btlBossTimelineLists_vtbl, dtor_del, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlCutsceneHandleNode;
+SIZE_ASSERT(btlCutsceneHandleNode, 24);
+OFFSET_ASSERT(btlCutsceneHandleNode, unk0, 0);
+OFFSET_ASSERT(btlCutsceneHandleNode, pNext, 16);
 
-struct btlCutsceneHandleNode_tag
+/// Size 0x20.
+typedef struct btlCutsceneHandle_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(btlCutsceneHandleNode_tag, 24);
-OFFSET_ASSERT(btlCutsceneHandleNode_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneHandleNode_tag, pNext, 16);
+    s64 vtbl; ///< 0x0
+    btlCutsceneHandleNode *pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    s64 num; ///< 0x18
+} btlCutsceneHandle;
+SIZE_ASSERT(btlCutsceneHandle, 32);
+OFFSET_ASSERT(btlCutsceneHandle, vtbl, 0);
+OFFSET_ASSERT(btlCutsceneHandle, pHead, 8);
+OFFSET_ASSERT(btlCutsceneHandle, pTail, 16);
+OFFSET_ASSERT(btlCutsceneHandle, num, 24);
 
-struct btlCutsceneHandle_tag
+/// Size 0x10.
+typedef struct btlCutscenePlayerSmartPointerBlock_tag
 {
-    u8 unk0[8];
-    btlCutsceneHandleNode_tag *pHead;
-    s64 pTail;
-    s64 num;
-};
-SIZE_ASSERT(btlCutsceneHandle_tag, 32);
-OFFSET_ASSERT(btlCutsceneHandle_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneHandle_tag, pHead, 8);
-OFFSET_ASSERT(btlCutsceneHandle_tag, pTail, 16);
-OFFSET_ASSERT(btlCutsceneHandle_tag, num, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlCutscenePlayerSmartPointerBlock;
+SIZE_ASSERT(btlCutscenePlayerSmartPointerBlock, 16);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointerBlock, unk0, 0);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointerBlock, pOwner, 8);
 
-struct btlCutscenePlayerSmartPointerBlock_tag
+/// Size 0x20.
+typedef struct btlCutscenePlayerSmartPointer_tag
 {
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlCutscenePlayerSmartPointerBlock_tag, 16);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointerBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointerBlock_tag, pOwner, 8);
+    s64 vtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlCutscenePlayerSmartPointerBlock *pBlock; ///< 0x10
+    s64 pOwned; ///< 0x18
+} btlCutscenePlayerSmartPointer;
+SIZE_ASSERT(btlCutscenePlayerSmartPointer, 32);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointer, vtbl, 0);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointer, pAllocator, 8);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointer, pBlock, 16);
+OFFSET_ASSERT(btlCutscenePlayerSmartPointer, pOwned, 24);
 
-struct btlCutscenePlayerSmartPointer_tag
+/// Size 0x10.
+typedef struct btlJyokyoHelpSmartPointerBlock_tag
 {
-    s64 vtbl;
-    s64 pAllocator;
-    btlCutscenePlayerSmartPointerBlock_tag *pBlock;
-    s64 pOwned;
-};
-SIZE_ASSERT(btlCutscenePlayerSmartPointer_tag, 32);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointer_tag, vtbl, 0);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointer_tag, pAllocator, 8);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointer_tag, pBlock, 16);
-OFFSET_ASSERT(btlCutscenePlayerSmartPointer_tag, pOwned, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} btlJyokyoHelpSmartPointerBlock;
+SIZE_ASSERT(btlJyokyoHelpSmartPointerBlock, 16);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointerBlock, unk0, 0);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointerBlock, pTarget, 8);
 
-struct btlJyokyoHelpSmartPointerBlock_tag
+/// Size 0x20.
+typedef struct btlJyokyoHelpSmartPointer_tag
 {
-    u8 unk0[8];
-    s64 pTarget;
-};
-SIZE_ASSERT(btlJyokyoHelpSmartPointerBlock_tag, 16);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointerBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointerBlock_tag, pTarget, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlJyokyoHelpSmartPointerBlock *pBlock; ///< 0x10
+    s64 pOwned; ///< 0x18
+} btlJyokyoHelpSmartPointer;
+SIZE_ASSERT(btlJyokyoHelpSmartPointer, 32);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pVtbl, 0);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pAllocator, 8);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pBlock, 16);
+OFFSET_ASSERT(btlJyokyoHelpSmartPointer, pOwned, 24);
 
-struct btlJyokyoHelpSmartPointer_tag
+/// Size 0x8.
+class btlNodeList
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlJyokyoHelpSmartPointerBlock_tag *pBlock;
-    s64 pOwned;
-};
-SIZE_ASSERT(btlJyokyoHelpSmartPointer_tag, 32);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointer_tag, pVtbl, 0);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointer_tag, pAllocator, 8);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointer_tag, pBlock, 16);
-OFFSET_ASSERT(btlJyokyoHelpSmartPointer_tag, pOwned, 24);
-
-struct btlNodeList
-{
+public:
     virtual ~btlNodeList();
     virtual s64 AllocNode(long a0, long a3, long a4);
-    virtual void FreeNode(void*a0);
+    virtual void FreeNode(void *a0);
 };
 SIZE_ASSERT(btlNodeList, 8);
 
-struct btlNodeListData_tag
+/// Size 0x20.
+class btlNodeListData_tag
 {
-    btlNodeListVtbl_tag *__vftable;
-    s64 pHead;
-    s64 unk10;
-    s32 unk18;
-    u8 pad_1c[4];
-};
-SIZE_ASSERT(btlNodeListData_tag, 32);
-OFFSET_ASSERT(btlNodeListData_tag, __vftable, 0);
-OFFSET_ASSERT(btlNodeListData_tag, pHead, 8);
-OFFSET_ASSERT(btlNodeListData_tag, unk10, 16);
-OFFSET_ASSERT(btlNodeListData_tag, unk18, 24);
+public:
+    s64 pHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
 
-struct btlNodeListGroup
+    virtual ~btlNodeListData_tag();
+};
+SIZE_ASSERT(btlNodeListData, 32);
+OFFSET_ASSERT(btlNodeListData, pHead, 8);
+OFFSET_ASSERT(btlNodeListData, unk10, 16);
+OFFSET_ASSERT(btlNodeListData, unk18, 24);
+
+/// Size 0x8.
+class btlNodeListGroup
 {
+public:
     virtual ~btlNodeListGroup();
 };
 SIZE_ASSERT(btlNodeListGroup, 8);
 
-struct btlNodeListGroup_vtbl
+/// Size 0x10.
+typedef struct btlOrderSmartPointerBlock_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(btlNodeListGroup_vtbl, 16);
-OFFSET_ASSERT(btlNodeListGroup_vtbl, dtor, 0);
-OFFSET_ASSERT(btlNodeListGroup_vtbl, dtor_del, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlOrderSmartPointerBlock;
+SIZE_ASSERT(btlOrderSmartPointerBlock, 16);
+OFFSET_ASSERT(btlOrderSmartPointerBlock, unk0, 0);
+OFFSET_ASSERT(btlOrderSmartPointerBlock, pOwner, 8);
 
-struct btlNodeListVtbl_tag
+/// Size 0x20.
+typedef struct btlOrderSmartPointer_tag
 {
-    u8 unk0[24];
-    s64 pAdd;
-};
-SIZE_ASSERT(btlNodeListVtbl_tag, 32);
-OFFSET_ASSERT(btlNodeListVtbl_tag, unk0, 0);
-OFFSET_ASSERT(btlNodeListVtbl_tag, pAdd, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlOrderSmartPointerBlock *pBlock; ///< 0x10
+    s64 pOwned; ///< 0x18
+} btlOrderSmartPointer;
+SIZE_ASSERT(btlOrderSmartPointer, 32);
+OFFSET_ASSERT(btlOrderSmartPointer, pVtbl, 0);
+OFFSET_ASSERT(btlOrderSmartPointer, pAllocator, 8);
+OFFSET_ASSERT(btlOrderSmartPointer, pBlock, 16);
+OFFSET_ASSERT(btlOrderSmartPointer, pOwned, 24);
 
-struct btlNodeList_vtbl
+/// Size 0x10.
+typedef struct btlScreenFadeSmartPointerBlock_tag
 {
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*AllocNode)(s64, s64, s64);
-    void(*FreeNode)(s64);
-};
-SIZE_ASSERT(btlNodeList_vtbl, 32);
-OFFSET_ASSERT(btlNodeList_vtbl, dtor, 0);
-OFFSET_ASSERT(btlNodeList_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlNodeList_vtbl, AllocNode, 16);
-OFFSET_ASSERT(btlNodeList_vtbl, FreeNode, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlScreenFadeSmartPointerBlock;
+SIZE_ASSERT(btlScreenFadeSmartPointerBlock, 16);
+OFFSET_ASSERT(btlScreenFadeSmartPointerBlock, unk0, 0);
+OFFSET_ASSERT(btlScreenFadeSmartPointerBlock, pOwner, 8);
 
-struct btlOrderSmartPointerBlock_tag
+/// Size 0x20.
+typedef struct btlScreenFadeSmartPointer_tag
 {
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlOrderSmartPointerBlock_tag, 16);
-OFFSET_ASSERT(btlOrderSmartPointerBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlOrderSmartPointerBlock_tag, pOwner, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlScreenFadeSmartPointerBlock *pBlock; ///< 0x10
+    s64 pOwned; ///< 0x18
+} btlScreenFadeSmartPointer;
+SIZE_ASSERT(btlScreenFadeSmartPointer, 32);
+OFFSET_ASSERT(btlScreenFadeSmartPointer, pVtbl, 0);
+OFFSET_ASSERT(btlScreenFadeSmartPointer, pAllocator, 8);
+OFFSET_ASSERT(btlScreenFadeSmartPointer, pBlock, 16);
+OFFSET_ASSERT(btlScreenFadeSmartPointer, pOwned, 24);
 
-struct btlOrderSmartPointer_tag
+/// Size 0x10.
+typedef struct btlSmartPointerAiNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlOrderSmartPointerBlock_tag *pBlock;
-    s64 pOwned;
-};
-SIZE_ASSERT(btlOrderSmartPointer_tag, 32);
-OFFSET_ASSERT(btlOrderSmartPointer_tag, pVtbl, 0);
-OFFSET_ASSERT(btlOrderSmartPointer_tag, pAllocator, 8);
-OFFSET_ASSERT(btlOrderSmartPointer_tag, pBlock, 16);
-OFFSET_ASSERT(btlOrderSmartPointer_tag, pOwned, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerAiNode;
+SIZE_ASSERT(btlSmartPointerAiNode, 16);
+OFFSET_ASSERT(btlSmartPointerAiNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerAiNode, pNext, 8);
 
-struct btlScreenFadeSmartPointerBlock_tag
+/// Size 0x20.
+typedef struct btlSmartPointerAiRef_tag
 {
-    u8 unk0[8];
-    s64 pOwner;
-};
-SIZE_ASSERT(btlScreenFadeSmartPointerBlock_tag, 16);
-OFFSET_ASSERT(btlScreenFadeSmartPointerBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlScreenFadeSmartPointerBlock_tag, pOwner, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerAiNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerAiRef_t;
+SIZE_ASSERT(btlSmartPointerAiRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerAiRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerAiRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerAiRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerAiRef_t, pNext, 24);
 
-struct btlScreenFadeSmartPointer_tag
+/// Size 0x10.
+typedef struct btlSmartPointerCameraControllerNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlScreenFadeSmartPointerBlock_tag *pBlock;
-    s64 pOwned;
-};
-SIZE_ASSERT(btlScreenFadeSmartPointer_tag, 32);
-OFFSET_ASSERT(btlScreenFadeSmartPointer_tag, pVtbl, 0);
-OFFSET_ASSERT(btlScreenFadeSmartPointer_tag, pAllocator, 8);
-OFFSET_ASSERT(btlScreenFadeSmartPointer_tag, pBlock, 16);
-OFFSET_ASSERT(btlScreenFadeSmartPointer_tag, pOwned, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerCameraControllerNode;
+SIZE_ASSERT(btlSmartPointerCameraControllerNode, 16);
+OFFSET_ASSERT(btlSmartPointerCameraControllerNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerCameraControllerNode, pNext, 8);
 
-struct btlSmartPointerAiNode_tag
+/// Size 0x20.
+typedef struct btlSmartPointerCameraControllerRef_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerAiNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerAiNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerAiNode_tag, pNext, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerCameraControllerNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerCameraControllerRef_t;
+SIZE_ASSERT(btlSmartPointerCameraControllerRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerCameraControllerRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerCameraControllerRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerCameraControllerRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerCameraControllerRef_t, pNext, 24);
 
-struct btlSmartPointerAiRef_tag
+/// Size 0x10.
+typedef struct btlSmartPointerControlNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerAiNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerAiRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerAiRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerAiRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerAiRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerAiRef_tag, pNext, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerControlNode;
+SIZE_ASSERT(btlSmartPointerControlNode, 16);
+OFFSET_ASSERT(btlSmartPointerControlNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerControlNode, pNext, 8);
 
-struct btlSmartPointerCameraControllerNode_tag
+/// Size 0x20.
+typedef struct btlSmartPointerControlRef_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerCameraControllerNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerCameraControllerNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerCameraControllerNode_tag, pNext, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerControlNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerControlRef_t;
+SIZE_ASSERT(btlSmartPointerControlRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerControlRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerControlRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerControlRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerControlRef_t, pNext, 24);
 
-struct btlSmartPointerCameraControllerRef_tag
+/// Size 0x10.
+typedef struct btlSmartPointerFormationNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerCameraControllerNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerCameraControllerRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerCameraControllerRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerCameraControllerRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerCameraControllerRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerCameraControllerRef_tag, pNext, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerFormationNode;
+SIZE_ASSERT(btlSmartPointerFormationNode, 16);
+OFFSET_ASSERT(btlSmartPointerFormationNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerFormationNode, pNext, 8);
 
-struct btlSmartPointerControlNode_tag
+/// Size 0x20.
+typedef struct btlSmartPointerFormationRef_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerControlNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerControlNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerControlNode_tag, pNext, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerFormationNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerFormationRef_t;
+SIZE_ASSERT(btlSmartPointerFormationRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerFormationRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerFormationRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerFormationRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerFormationRef_t, pNext, 24);
 
-struct btlSmartPointerControlRef_tag
+/// Size 0x10.
+typedef struct btlSmartPointerGuiNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerControlNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerControlRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerControlRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerControlRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerControlRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerControlRef_tag, pNext, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerGuiNode;
+SIZE_ASSERT(btlSmartPointerGuiNode, 16);
+OFFSET_ASSERT(btlSmartPointerGuiNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerGuiNode, pNext, 8);
 
-struct btlSmartPointerFormationNode_tag
+/// Size 0x20.
+typedef struct btlSmartPointerGuiRef_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerFormationNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerFormationNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerFormationNode_tag, pNext, 8);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerGuiNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerGuiRef_t;
+SIZE_ASSERT(btlSmartPointerGuiRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerGuiRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerGuiRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerGuiRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerGuiRef_t, pNext, 24);
 
-struct btlSmartPointerFormationRef_tag
+/// Size 0x10.
+typedef struct btlSmartPointerStageNode_tag
 {
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerFormationNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerFormationRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerFormationRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerFormationRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerFormationRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerFormationRef_tag, pNext, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlSmartPointerStageNode;
+SIZE_ASSERT(btlSmartPointerStageNode, 16);
+OFFSET_ASSERT(btlSmartPointerStageNode, unk0, 0);
+OFFSET_ASSERT(btlSmartPointerStageNode, pNext, 8);
 
-struct btlSmartPointerGuiNode_tag
+/// Size 0x20.
+typedef struct btlSmartPointerStageRef_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerGuiNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerGuiNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerGuiNode_tag, pNext, 8);
-
-struct btlSmartPointerGuiRef_tag
-{
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerGuiNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerGuiRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerGuiRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerGuiRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerGuiRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerGuiRef_tag, pNext, 24);
-
-struct btlSmartPointerStageNode_tag
-{
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerStageNode_tag, 16);
-OFFSET_ASSERT(btlSmartPointerStageNode_tag, unk0, 0);
-OFFSET_ASSERT(btlSmartPointerStageNode_tag, pNext, 8);
-
-struct btlSmartPointerStageRef_tag
-{
-    s64 pVtbl;
-    s64 pAllocator;
-    btlSmartPointerStageNode_tag *pNode;
-    s64 pNext;
-};
-SIZE_ASSERT(btlSmartPointerStageRef_tag, 32);
-OFFSET_ASSERT(btlSmartPointerStageRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlSmartPointerStageRef_tag, pAllocator, 8);
-OFFSET_ASSERT(btlSmartPointerStageRef_tag, pNode, 16);
-OFFSET_ASSERT(btlSmartPointerStageRef_tag, pNext, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    btlSmartPointerStageNode *pNode; ///< 0x10
+    s64 pNext; ///< 0x18
+} btlSmartPointerStageRef_t;
+SIZE_ASSERT(btlSmartPointerStageRef_t, 32);
+OFFSET_ASSERT(btlSmartPointerStageRef_t, pVtbl, 0);
+OFFSET_ASSERT(btlSmartPointerStageRef_t, pAllocator, 8);
+OFFSET_ASSERT(btlSmartPointerStageRef_t, pNode, 16);
+OFFSET_ASSERT(btlSmartPointerStageRef_t, pNext, 24);
 
 namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { 
-struct Action___
+/// Size 0x8.
+class Action___
 {
-    s64 NewItem(long a0, long a3, long a4);
+public:
     virtual ~Action___();
+    s64 NewItem(long a0, long a3, long a4);
 };
 } } }
-SIZE_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action___, 8);
-
-namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { 
-struct Action____vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-    s64(*NewItem)(s64, s64, s64);
-    void(*dtor_3)(btlActionListItem_tag *);
-};
-} } }
-SIZE_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action____vtbl, 32);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action____vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action____vtbl, dtor_del, 8);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action____vtbl, NewItem, 16);
-OFFSET_ASSERT(gfw_PointerList_gfw_SmartPointer_btl_Action____vtbl, dtor_3, 24);
+SIZE_ASSERT(gfw::PointerList_gfw::SmartPointer_btl::Action___, 8);
 
 namespace gfw { namespace SmartPointer_btl { 
-struct GuiTalk_
+/// Size 0x8.
+class GuiTalk_
 {
+public:
     virtual ~GuiTalk_();
 };
 } }
-SIZE_ASSERT(gfw_SmartPointer_btl_GuiTalk_, 8);
-
-namespace gfw { namespace SmartPointer_btl { 
-struct GuiTalk__vtbl
-{
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-} }
-SIZE_ASSERT(gfw_SmartPointer_btl_GuiTalk__vtbl, 16);
-OFFSET_ASSERT(gfw_SmartPointer_btl_GuiTalk__vtbl, dtor, 0);
-OFFSET_ASSERT(gfw_SmartPointer_btl_GuiTalk__vtbl, dtor_del, 8);
+SIZE_ASSERT(gfw::SmartPointer_btl::GuiTalk_, 8);
 
 extern "C" {
-void btlSmartPointerAssignCutscene(gfw_SmartPointer_btl_GuiTalk_ *a0, btlCutsceneHandle_tag *a1);
+void btlSmartPointerAssignCutscene(gfw::SmartPointer_btl::GuiTalk_ *a0, btlCutsceneHandle *a1);
 }

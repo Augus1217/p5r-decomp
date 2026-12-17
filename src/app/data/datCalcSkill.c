@@ -2,7 +2,7 @@
 #include "app/data/datCalcSkill.h"
 
 INCLUDE_ASM(datCalcChallengeAward); // __int64 datCalcChallengeAward(unsigned int id, int index)
-INCLUDE_ASM(datRunCalculation); // int datRunCalculation(unsigned int calc, datUnit_tag *pAtk, datUnit_tag *pDef, unsigned __int16 skillID, unsigned int type)
+INCLUDE_ASM(datRunCalculation); // int datRunCalculation(unsigned int calc, datUnit *pAtk, datUnit *pDef, unsigned __int16 skillID, unsigned int type)
 INCLUDE_ASM(datCalcSkillDamage); // void datCalcSkillDamage()
 INCLUDE_ASM(datCalcSkillDamageCrit); // void datCalcSkillDamageCrit()
 INCLUDE_ASM(datCalcSkillEfficacy); // float datCalcSkillEfficacy()

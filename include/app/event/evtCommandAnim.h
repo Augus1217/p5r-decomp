@@ -3,166 +3,176 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCommandArgEplAlpha_tag
+/// Size 0x28.
+typedef struct evtCommandArgEplAlpha_tag
 {
-    u8 unk0[32];
-    evtEplAlphaArg_tag *pArg;
-};
-SIZE_ASSERT(evtCommandArgEplAlpha_tag, 40);
-OFFSET_ASSERT(evtCommandArgEplAlpha_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandArgEplAlpha_tag, pArg, 32);
+    u8 unk0[32]; ///< 0x0
+    evtEplAlphaArg *pArg; ///< 0x20
+} evtCommandArgEplAlpha;
+SIZE_ASSERT(evtCommandArgEplAlpha, 40);
+OFFSET_ASSERT(evtCommandArgEplAlpha, unk0, 0);
+OFFSET_ASSERT(evtCommandArgEplAlpha, pArg, 32);
 
-struct evtEplAlphaArg_tag
+/// Size 0x40.
+typedef struct evtEplAlphaArg_tag
 {
-    u8 unk0[56];
-    s64 pParam;
-};
-SIZE_ASSERT(evtEplAlphaArg_tag, 64);
-OFFSET_ASSERT(evtEplAlphaArg_tag, unk0, 0);
-OFFSET_ASSERT(evtEplAlphaArg_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParam; ///< 0x38
+} evtEplAlphaArg;
+SIZE_ASSERT(evtEplAlphaArg, 64);
+OFFSET_ASSERT(evtEplAlphaArg, unk0, 0);
+OFFSET_ASSERT(evtEplAlphaArg, pParam, 56);
 
-struct evtMiscEventRecordParam_tag
+/// Size 0x40.
+typedef struct evtMiscEventRecordParam_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscEventRecordParam_tag, 64);
-OFFSET_ASSERT(evtMiscEventRecordParam_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscEventRecordParam_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscEventRecordParam;
+SIZE_ASSERT(evtMiscEventRecordParam, 64);
+OFFSET_ASSERT(evtMiscEventRecordParam, unk0, 0);
+OFFSET_ASSERT(evtMiscEventRecordParam, pRecord, 56);
 
-struct evtMiscMoveRecordParam_tag
+/// Size 0x40.
+typedef struct evtMiscMoveRecordParam_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscMoveRecordParam_tag, 64);
-OFFSET_ASSERT(evtMiscMoveRecordParam_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscMoveRecordParam_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscMoveRecordParam;
+SIZE_ASSERT(evtMiscMoveRecordParam, 64);
+OFFSET_ASSERT(evtMiscMoveRecordParam, unk0, 0);
+OFFSET_ASSERT(evtMiscMoveRecordParam, pRecord, 56);
 
-struct evtMoverCmd_tag
+/// Size 0x40.
+typedef struct evtMoverCmd_tag
 {
-    u8 unk0[56];
-    s64 moverHandle;
-};
-SIZE_ASSERT(evtMoverCmd_tag, 64);
-OFFSET_ASSERT(evtMoverCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverCmd_tag, moverHandle, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 moverHandle; ///< 0x38
+} evtMoverCmd;
+SIZE_ASSERT(evtMoverCmd, 64);
+OFFSET_ASSERT(evtMoverCmd, unk0, 0);
+OFFSET_ASSERT(evtMoverCmd, moverHandle, 56);
 
-struct evtSaveExtCmd_tag
+/// Size 0x40.
+typedef struct evtSaveExtCmd_tag
 {
-    u8 unk0[56];
-    s64 pParam;
-};
-SIZE_ASSERT(evtSaveExtCmd_tag, 64);
-OFFSET_ASSERT(evtSaveExtCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveExtCmd_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParam; ///< 0x38
+} evtSaveExtCmd;
+SIZE_ASSERT(evtSaveExtCmd, 64);
+OFFSET_ASSERT(evtSaveExtCmd, unk0, 0);
+OFFSET_ASSERT(evtSaveExtCmd, pParam, 56);
 
-struct evtSaveIdCmd_tag
+/// Size 0x40.
+typedef struct evtSaveIdCmd_tag
 {
-    u8 unk0[56];
-    evtSaveIdParam_tag *pParam;
-};
-SIZE_ASSERT(evtSaveIdCmd_tag, 64);
-OFFSET_ASSERT(evtSaveIdCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveIdCmd_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    evtSaveIdParam *pParam; ///< 0x38
+} evtSaveIdCmd;
+SIZE_ASSERT(evtSaveIdCmd, 64);
+OFFSET_ASSERT(evtSaveIdCmd, unk0, 0);
+OFFSET_ASSERT(evtSaveIdCmd, pParam, 56);
 
-struct evtSaveIdParam_tag
+/// Size 0x10.
+typedef struct evtSaveIdParam_tag
 {
-    s32 id;
-    s32 subId;
-    s32 groupId;
-    s32 tableId;
-};
-SIZE_ASSERT(evtSaveIdParam_tag, 16);
-OFFSET_ASSERT(evtSaveIdParam_tag, id, 0);
-OFFSET_ASSERT(evtSaveIdParam_tag, subId, 4);
-OFFSET_ASSERT(evtSaveIdParam_tag, groupId, 8);
-OFFSET_ASSERT(evtSaveIdParam_tag, tableId, 12);
+    s32 id; ///< 0x0
+    s32 subId; ///< 0x4
+    s32 groupId; ///< 0x8
+    s32 tableId; ///< 0xC
+} evtSaveIdParam;
+SIZE_ASSERT(evtSaveIdParam, 16);
+OFFSET_ASSERT(evtSaveIdParam, id, 0);
+OFFSET_ASSERT(evtSaveIdParam, subId, 4);
+OFFSET_ASSERT(evtSaveIdParam, groupId, 8);
+OFFSET_ASSERT(evtSaveIdParam, tableId, 12);
 
-struct evtSaveStateCmd_tag
+/// Size 0x40.
+typedef struct evtSaveStateCmd_tag
 {
-    u8 unk0[56];
-    evtSaveStateParam_tag *pParam;
-};
-SIZE_ASSERT(evtSaveStateCmd_tag, 64);
-OFFSET_ASSERT(evtSaveStateCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveStateCmd_tag, pParam, 56);
+    u8 unk0[56]; ///< 0x0
+    evtSaveStateParam_t *pParam; ///< 0x38
+} evtSaveStateCmd;
+SIZE_ASSERT(evtSaveStateCmd, 64);
+OFFSET_ASSERT(evtSaveStateCmd, unk0, 0);
+OFFSET_ASSERT(evtSaveStateCmd, pParam, 56);
 
-struct evtSaveStateParam_tag
+/// Size 0x50.
+typedef struct evtSaveStateParam_tag
 {
-    s32 id;
-    s32 lvl;
-    s32 mode;
-    s32 kind;
-    s32 flags;
-    s32 param;
-    s32 count;
-    s32 index;
-    s32 mask;
-    f32 scale;
-    s32 speed;
-    s32 timer;
-    s32 rate;
-    s32 phase;
-    s32 frame;
-    s32 total;
-    s32 prio;
-    f32 weight;
-    s32 stage;
-    s32 step;
-};
-SIZE_ASSERT(evtSaveStateParam_tag, 80);
-OFFSET_ASSERT(evtSaveStateParam_tag, id, 0);
-OFFSET_ASSERT(evtSaveStateParam_tag, lvl, 4);
-OFFSET_ASSERT(evtSaveStateParam_tag, mode, 8);
-OFFSET_ASSERT(evtSaveStateParam_tag, kind, 12);
-OFFSET_ASSERT(evtSaveStateParam_tag, flags, 16);
-OFFSET_ASSERT(evtSaveStateParam_tag, param, 20);
-OFFSET_ASSERT(evtSaveStateParam_tag, count, 24);
-OFFSET_ASSERT(evtSaveStateParam_tag, index, 28);
-OFFSET_ASSERT(evtSaveStateParam_tag, mask, 32);
-OFFSET_ASSERT(evtSaveStateParam_tag, scale, 36);
-OFFSET_ASSERT(evtSaveStateParam_tag, speed, 40);
-OFFSET_ASSERT(evtSaveStateParam_tag, timer, 44);
-OFFSET_ASSERT(evtSaveStateParam_tag, rate, 48);
-OFFSET_ASSERT(evtSaveStateParam_tag, phase, 52);
-OFFSET_ASSERT(evtSaveStateParam_tag, frame, 56);
-OFFSET_ASSERT(evtSaveStateParam_tag, total, 60);
-OFFSET_ASSERT(evtSaveStateParam_tag, prio, 64);
-OFFSET_ASSERT(evtSaveStateParam_tag, weight, 68);
-OFFSET_ASSERT(evtSaveStateParam_tag, stage, 72);
-OFFSET_ASSERT(evtSaveStateParam_tag, step, 76);
+    s32 id; ///< 0x0
+    s32 lvl; ///< 0x4
+    s32 mode; ///< 0x8
+    s32 kind; ///< 0xC
+    s32 flags; ///< 0x10
+    s32 param; ///< 0x14
+    s32 count; ///< 0x18
+    s32 index; ///< 0x1C
+    s32 mask; ///< 0x20
+    f32 scale; ///< 0x24
+    s32 speed; ///< 0x28
+    s32 timer; ///< 0x2C
+    s32 rate; ///< 0x30
+    s32 phase; ///< 0x34
+    s32 frame; ///< 0x38
+    s32 total; ///< 0x3C
+    s32 prio; ///< 0x40
+    f32 weight; ///< 0x44
+    s32 stage; ///< 0x48
+    s32 step; ///< 0x4C
+} evtSaveStateParam_t;
+SIZE_ASSERT(evtSaveStateParam_t, 80);
+OFFSET_ASSERT(evtSaveStateParam_t, id, 0);
+OFFSET_ASSERT(evtSaveStateParam_t, lvl, 4);
+OFFSET_ASSERT(evtSaveStateParam_t, mode, 8);
+OFFSET_ASSERT(evtSaveStateParam_t, kind, 12);
+OFFSET_ASSERT(evtSaveStateParam_t, flags, 16);
+OFFSET_ASSERT(evtSaveStateParam_t, param, 20);
+OFFSET_ASSERT(evtSaveStateParam_t, count, 24);
+OFFSET_ASSERT(evtSaveStateParam_t, index, 28);
+OFFSET_ASSERT(evtSaveStateParam_t, mask, 32);
+OFFSET_ASSERT(evtSaveStateParam_t, scale, 36);
+OFFSET_ASSERT(evtSaveStateParam_t, speed, 40);
+OFFSET_ASSERT(evtSaveStateParam_t, timer, 44);
+OFFSET_ASSERT(evtSaveStateParam_t, rate, 48);
+OFFSET_ASSERT(evtSaveStateParam_t, phase, 52);
+OFFSET_ASSERT(evtSaveStateParam_t, frame, 56);
+OFFSET_ASSERT(evtSaveStateParam_t, total, 60);
+OFFSET_ASSERT(evtSaveStateParam_t, prio, 64);
+OFFSET_ASSERT(evtSaveStateParam_t, weight, 68);
+OFFSET_ASSERT(evtSaveStateParam_t, stage, 72);
+OFFSET_ASSERT(evtSaveStateParam_t, step, 76);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 char evtCommandRequest_FIELD_OBJ_DISP(evtCommandWork_s *work);
-void evtInitIdState(s64 a0, evtCmdWork_tag *a1);
-s64 evtLoadIdState(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtSaveIdState(void *a0, evtSaveIdCmd_tag *a1, u8 a2);
-s64 evtCommandRequestEplAlpha(evtCommandArgEplAlpha_tag *a0);
-void evtInitHandleState(s64 a0, evtCmdWork_tag *a1);
-s64 evtLoadHandleState(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteEventRecord(void *a0, evtMiscEventRecordParam_tag *a1, u8 a2);
-s64 evtCommandRequestFieldAnim(evtCommandRunContext_tag *a0, long double a1, long double a2);
-s64 evtCommandUpdateFieldAnim(evtCommandRunContext_tag *a0);
+void evtInitIdState(s64 a0, evtCmdWork *a1);
+s64 evtLoadIdState(evtCmdWork *a0, void *a1, s64 a2);
+void evtSaveIdState(void *a0, evtSaveIdCmd *a1, u8 a2);
+s64 evtCommandRequestEplAlpha(evtCommandArgEplAlpha *a0);
+void evtInitHandleState(s64 a0, evtCmdWork *a1);
+s64 evtLoadHandleState(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteEventRecord(void *a0, evtMiscEventRecordParam *a1, u8 a2);
+s64 evtCommandRequestFieldAnim(evtCommandRunContext *a0, long double a1, long double a2);
+s64 evtCommandUpdateFieldAnim(evtCommandRunContext *a0);
 void evtNoopCmd(s64 a0);
-void evtInitTransformState(s64 a0, evtCmdWork_tag *a1);
-s64 evtLoadStateParam(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtSaveStateParam(void *a0, evtSaveStateCmd_tag *a1, u8 a2);
-gfdAnimController_tag *evtCommandRequestFieldAnimTrack(evtCommandRunContext_tag *a0);
-s64 evtCommandUpdateFieldAnimTrack(evtCommandRunContext_tag *a0);
-void evtInitStateParam(s64 a0, evtCmdWork_tag *a1);
-s64 evtLoadExtParam(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtSaveExtParam(void *a0, evtSaveExtCmd_tag *a1, u8 a2);
+void evtInitTransformState(s64 a0, evtCmdWork *a1);
+s64 evtLoadStateParam(evtCmdWork *a0, void *a1, s64 a2);
+void evtSaveStateParam(void *a0, evtSaveStateCmd *a1, u8 a2);
+gfdAnimController *evtCommandRequestFieldAnimTrack(evtCommandRunContext *a0);
+s64 evtCommandUpdateFieldAnimTrack(evtCommandRunContext *a0);
+void evtInitStateParam(s64 a0, evtCmdWork *a1);
+s64 evtLoadExtParam(evtCmdWork *a0, void *a1, s64 a2);
+void evtSaveExtParam(void *a0, evtSaveExtCmd *a1, u8 a2);
 s64 evtReturnZero(void);
 s64 evtReturnOne(void);
-void evtDestroyMoverHandle(evtMoverCmd_tag *a0);
-void evtInitGameDataState(s64 a0, evtCmdWork_tag *a1);
-s64 evtLoadByteState(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteMoveRecord(void *a0, evtMiscMoveRecordParam_tag *a1, u8 a2);
-s64 evtSetAssetVisible(evtModelCommand_tag *a0);
-void evtClearCmdWork(s64 a0, evtCmdWork_tag *a1);
+void evtDestroyMoverHandle(evtMoverCmd *a0);
+void evtInitGameDataState(s64 a0, evtCmdWork *a1);
+s64 evtLoadByteState(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteMoveRecord(void *a0, evtMiscMoveRecordParam *a1, u8 a2);
+s64 evtSetAssetVisible(evtModelCommand *a0);
+void evtClearCmdWork(s64 a0, evtCmdWork *a1);
 #ifdef __cplusplus
 }
 #endif

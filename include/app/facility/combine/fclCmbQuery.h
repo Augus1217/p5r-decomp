@@ -3,36 +3,38 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclCombineQueryWork_tag
+/// Size 0x8.
+typedef struct fclCombineQueryWork_tag
 {
-    u8 unk0[3];
-    u8 flags;
-    u8 unk4[4];
-};
-SIZE_ASSERT(fclCombineQueryWork_tag, 8);
-OFFSET_ASSERT(fclCombineQueryWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCombineQueryWork_tag, flags, 3);
-OFFSET_ASSERT(fclCombineQueryWork_tag, unk4, 4);
+    u8 unk0[3]; ///< 0x0
+    u8 flags; ///< 0x3
+    u8 unk4[4]; ///< 0x4
+} fclCombineQueryWork;
+SIZE_ASSERT(fclCombineQueryWork, 8);
+OFFSET_ASSERT(fclCombineQueryWork, unk0, 0);
+OFFSET_ASSERT(fclCombineQueryWork, flags, 3);
+OFFSET_ASSERT(fclCombineQueryWork, unk4, 4);
 
-struct fclCombineSearchSync_tag
+/// Size 0x50.
+typedef struct fclCombineSearchSync_tag
 {
-    u8 unk0[72];
-    s64 pSearchWork;
-};
-SIZE_ASSERT(fclCombineSearchSync_tag, 80);
-OFFSET_ASSERT(fclCombineSearchSync_tag, unk0, 0);
-OFFSET_ASSERT(fclCombineSearchSync_tag, pSearchWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSearchWork; ///< 0x48
+} fclCombineSearchSync;
+SIZE_ASSERT(fclCombineSearchSync, 80);
+OFFSET_ASSERT(fclCombineSearchSync, unk0, 0);
+OFFSET_ASSERT(fclCombineSearchSync, pSearchWork, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fclCombineQueryInit(fclCombineQueryWork_tag *a0);
+void fclCombineQueryInit(fclCombineQueryWork *a0);
 s64 j_fclCmbMisc_SyncSearch(void);
-s64 fclCmbMisc_ReqSuggest(gfdTask_tag *a1, s64 a1_, s64 a3);
-void fclCombineSearchSyncUpdate(fclCombineSearchSync_tag *a0);
-void **fclCmbMainTaskDestroy(gfdTask_tag *a0);
+s64 fclCmbMisc_ReqSuggest(gfdTask *a1, s64 a1_, s64 a3);
+void fclCombineSearchSyncUpdate(fclCombineSearchSync *a0);
+void **fclCmbMainTaskDestroy(gfdTask *a0);
 s64 fclCmbSearchCheckEnd(void);
-void fclCombineSearchListSort(datPersonaWork_tag *result);
+void fclCombineSearchListSort(datPersonaWork *result);
 #ifdef __cplusplus
 }
 #endif

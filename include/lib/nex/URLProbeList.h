@@ -4,18 +4,21 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct URLProbeList
+/// Size 0x20.
+class URLProbeList
 {
-    u8 m_unk0[8];
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
+public:
+    s64 m_pNext; ///< 0x0
+    s64 m_pHead; ///< 0x8
+    s64 m_pTail; ///< 0x10
+    s64 m_pCurrent; ///< 0x18
+
+    s64 FindProbe(nn::nex::StationURL const&a0);
     ~URLProbeList();
-    s64 FindProbe(nn_nex_StationURL const&a0);
 };
 } }
-SIZE_ASSERT(nn_nex_URLProbeList, 32);
-OFFSET_ASSERT(nn_nex_URLProbeList, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_URLProbeList, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_URLProbeList, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_URLProbeList, m_unk18, 24);
+SIZE_ASSERT(nn::nex::URLProbeList, 32);
+OFFSET_ASSERT(nn::nex::URLProbeList, m_pNext, 0);
+OFFSET_ASSERT(nn::nex::URLProbeList, m_pHead, 8);
+OFFSET_ASSERT(nn::nex::URLProbeList, m_pTail, 16);
+OFFSET_ASSERT(nn::nex::URLProbeList, m_pCurrent, 24);

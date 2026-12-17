@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
 struct timeval
 {
-    __time_t tv_sec;
-    __suseconds_t tv_usec;
+    __time_t tv_sec; ///< 0x0
+    __suseconds_t tv_usec; ///< 0x8
 };
 SIZE_ASSERT(timeval, 16);
 OFFSET_ASSERT(timeval, tv_sec, 0);

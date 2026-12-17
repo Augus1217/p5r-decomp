@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexSessionSearchCriteriaOwner
+class NexSessionSearchCriteriaOwner
 {
+public:
     // layout unknown: no IDB struct
     s64 GetOwnerPrincipalId() const;
     s64 GetOwner();

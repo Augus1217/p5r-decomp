@@ -3,27 +3,29 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdDisplayMode_tag
+/// Size 0x18.
+typedef struct gfdDisplayMode_tag
 {
-    u8 unk0[8];
-    s64 value;
-    s64 mode;
-};
-SIZE_ASSERT(gfdDisplayMode_tag, 24);
-OFFSET_ASSERT(gfdDisplayMode_tag, unk0, 0);
-OFFSET_ASSERT(gfdDisplayMode_tag, value, 8);
-OFFSET_ASSERT(gfdDisplayMode_tag, mode, 16);
+    s64 format; ///< 0x0
+    s64 value; ///< 0x8
+    s64 mode; ///< 0x10
+} gfdDisplayMode;
+SIZE_ASSERT(gfdDisplayMode, 24);
+OFFSET_ASSERT(gfdDisplayMode, format, 0);
+OFFSET_ASSERT(gfdDisplayMode, value, 8);
+OFFSET_ASSERT(gfdDisplayMode, mode, 16);
 
-struct gfdIdTriple_tag
+/// Size 0x18.
+typedef struct gfdIdTriple_tag
 {
-    u8 unk0[8];
-    s64 pDesc;
-    s64 pState;
-};
-SIZE_ASSERT(gfdIdTriple_tag, 24);
-OFFSET_ASSERT(gfdIdTriple_tag, unk0, 0);
-OFFSET_ASSERT(gfdIdTriple_tag, pDesc, 8);
-OFFSET_ASSERT(gfdIdTriple_tag, pState, 16);
+    s64 id; ///< 0x0
+    s64 pDesc; ///< 0x8
+    s64 pState; ///< 0x10
+} gfdIdTriple;
+SIZE_ASSERT(gfdIdTriple, 24);
+OFFSET_ASSERT(gfdIdTriple, id, 0);
+OFFSET_ASSERT(gfdIdTriple, pDesc, 8);
+OFFSET_ASSERT(gfdIdTriple, pState, 16);
 
 #ifdef __cplusplus
 extern "C" {
@@ -32,8 +34,8 @@ s64 gfdDevReturnZero2(void);
 s64 gfdDevReturnZero3(void);
 void gfdDevNop4(void);
 void gfdDevNop5(void);
-void gfdDevInitIdTriple(gfdIdTriple_tag *a1);
-void gfdDeviceDisplaySetMode(gfdDisplayMode_tag *a0);
+void gfdDevInitIdTriple(gfdIdTriple *a1);
+void gfdDeviceDisplaySetMode(gfdDisplayMode *a0);
 s64 gfdDevReturnZero4(void);
 void gfdDevNop6(s64 a0);
 s64 gfdDevReturnZero5(void);

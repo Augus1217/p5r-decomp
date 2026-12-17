@@ -3,498 +3,440 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceExporter_fields
-{
-    u8 m_unk8[16];
-};
-SIZE_ASSERT(appDeviceExporter_fields, 16);
-OFFSET_ASSERT(appDeviceExporter_fields, m_unk8, 0);
-
 #ifdef __cplusplus
-struct appDeviceExporter
+/// Size 0x18.
+class appDeviceExporter
 {
-    appDeviceExporter_fields fields;
-    virtual ~appDeviceExporter();
+public:
+    void *m_pFunc; ///< 0x8
+    s64 m_Arg; ///< 0x10
+
+    virtual s64 DeviceNoop();
+    virtual s64 dtor_del();
     virtual u64 *Clone();
-    virtual s64 Export(appDeviceParam_tag*a0);
+    virtual s64 Export(appDeviceParam *a0);
     virtual void OnReset();
     virtual s64 Destroy();
-    virtual s64 Dispatch(long*a0);
+    virtual s64 Dispatch(long *a0);
+    ~appDeviceExporter();
 };
-#else
-struct appDeviceExporter
-{
-    appDeviceExporter_vtbl *__vftable;
-    appDeviceExporter_fields fields;
-};
-#endif
 SIZE_ASSERT(appDeviceExporter, 24);
-OFFSET_ASSERT(appDeviceExporter, fields, 8);
-
-struct appDeviceExporter_vtbl
-{
-    s64(*DeviceNoop)(void);
-    s64(*dtor_del)(void);
-    u64 *(*Clone)(void);
-    s64(*Export)(u64 *);
-    s64(*OnReset)(void);
-    s64(*Destroy)(void);
-    s64(*Dispatch)(u64 *);
-};
-SIZE_ASSERT(appDeviceExporter_vtbl, 56);
-OFFSET_ASSERT(appDeviceExporter_vtbl, DeviceNoop, 0);
-OFFSET_ASSERT(appDeviceExporter_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceExporter_vtbl, Clone, 16);
-OFFSET_ASSERT(appDeviceExporter_vtbl, Export, 24);
-OFFSET_ASSERT(appDeviceExporter_vtbl, OnReset, 32);
-OFFSET_ASSERT(appDeviceExporter_vtbl, Destroy, 40);
-OFFSET_ASSERT(appDeviceExporter_vtbl, Dispatch, 48);
+OFFSET_ASSERT(appDeviceExporter, m_pFunc, 8);
+OFFSET_ASSERT(appDeviceExporter, m_Arg, 16);
+#endif
 
 #ifdef __cplusplus
-struct appDeviceSlotA
+/// Size 0x8.
+class appDeviceSlotA
 {
+public:
     virtual ~appDeviceSlotA();
+    virtual bool SaveCheckHeaderMagic(s64 a0, u64 a1);
+    virtual s64 SaveDataPackGetSize();
+    virtual s64 SaveLoadFromBuffer();
+    virtual s64 SaveDataPackWriteDefault();
+    virtual s64 SaveDataPackIsItemsReady();
+    virtual s64 SaveDataPackCheckRead();
+    virtual s64 SaveDataPackCheckWritten();
+    virtual s64 ObjectReset();
     appDeviceSlotA(long a0);
 };
-#else
-struct appDeviceSlotA
-{
-    appDeviceSlotA_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(appDeviceSlotA, 8);
+#endif
 
-struct appDeviceSlotA_vtbl
+/// Size 0x10.
+typedef struct appGlobalRecordNameReader_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*SaveCheckHeaderMagic)(s64, u64);
-    s64(*SaveDataPackGetSize)(void);
-    s64(*SaveLoadFromBuffer)(appSaveBuffer_tag *);
-    s64(*SaveDataPackWriteDefault)(void);
-    s64(*SaveDataPackIsItemsReady)(void);
-    s64(*SaveDataPackCheckRead)(void);
-    s64(*SaveDataPackCheckWritten)(void);
-    s64(*ObjectReset)(void);
-};
-SIZE_ASSERT(appDeviceSlotA_vtbl, 80);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, dtor, 0);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveCheckHeaderMagic, 16);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveDataPackGetSize, 24);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveLoadFromBuffer, 32);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveDataPackWriteDefault, 40);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveDataPackIsItemsReady, 48);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveDataPackCheckRead, 56);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, SaveDataPackCheckWritten, 64);
-OFFSET_ASSERT(appDeviceSlotA_vtbl, ObjectReset, 72);
+    u8 unk0[8]; ///< 0x0
+    s64 pStore; ///< 0x8
+} appGlobalRecordNameReader;
+SIZE_ASSERT(appGlobalRecordNameReader, 16);
+OFFSET_ASSERT(appGlobalRecordNameReader, unk0, 0);
+OFFSET_ASSERT(appGlobalRecordNameReader, pStore, 8);
 
-struct appGlobalRecordNameReader_tag
+/// Size 0x10.
+typedef struct appGlobalRecordReader_tag
 {
-    u8 unk0[8];
-    s64 pStore;
-};
-SIZE_ASSERT(appGlobalRecordNameReader_tag, 16);
-OFFSET_ASSERT(appGlobalRecordNameReader_tag, unk0, 0);
-OFFSET_ASSERT(appGlobalRecordNameReader_tag, pStore, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pStore; ///< 0x8
+} appGlobalRecordReader;
+SIZE_ASSERT(appGlobalRecordReader, 16);
+OFFSET_ASSERT(appGlobalRecordReader, unk0, 0);
+OFFSET_ASSERT(appGlobalRecordReader, pStore, 8);
 
-struct appGlobalRecordReader_tag
+/// Size 0x28.
+typedef struct appSaveArchiveItemRecord_tag
 {
-    u8 unk0[8];
-    s64 pStore;
-};
-SIZE_ASSERT(appGlobalRecordReader_tag, 16);
-OFFSET_ASSERT(appGlobalRecordReader_tag, unk0, 0);
-OFFSET_ASSERT(appGlobalRecordReader_tag, pStore, 8);
+    u8 unk0[24]; ///< 0x0
+    s64 pGetCount; ///< 0x18
+    s64 pGetItem; ///< 0x20
+} appSaveArchiveItemRecord;
+SIZE_ASSERT(appSaveArchiveItemRecord, 40);
+OFFSET_ASSERT(appSaveArchiveItemRecord, unk0, 0);
+OFFSET_ASSERT(appSaveArchiveItemRecord, pGetCount, 24);
+OFFSET_ASSERT(appSaveArchiveItemRecord, pGetItem, 32);
 
-struct appSaveArchiveItemRecord_tag
+/// Size 0x8.
+typedef struct appSaveArchive_tag
 {
-    u8 unk0[24];
-    s64 pGetCount;
-    s64 pGetItem;
-};
-SIZE_ASSERT(appSaveArchiveItemRecord_tag, 40);
-OFFSET_ASSERT(appSaveArchiveItemRecord_tag, unk0, 0);
-OFFSET_ASSERT(appSaveArchiveItemRecord_tag, pGetCount, 24);
-OFFSET_ASSERT(appSaveArchiveItemRecord_tag, pGetItem, 32);
-
-struct appSaveArchive_tag
-{
-    appSaveArchiveItemRecord_tag *pRecord;
-};
-SIZE_ASSERT(appSaveArchive_tag, 8);
-OFFSET_ASSERT(appSaveArchive_tag, pRecord, 0);
-
-struct appSaveCopy_fields
-{
-    u8 m_unk8[16];
-};
-SIZE_ASSERT(appSaveCopy_fields, 16);
-OFFSET_ASSERT(appSaveCopy_fields, m_unk8, 0);
+    appSaveArchiveItemRecord *pRecord; ///< 0x0
+} appSaveArchive;
+SIZE_ASSERT(appSaveArchive, 8);
+OFFSET_ASSERT(appSaveArchive, pRecord, 0);
 
 #ifdef __cplusplus
-struct appSaveCopy
+/// Size 0x18.
+class appSaveCopy
 {
-    appSaveCopy_fields fields;
+public:
+    u8 m_unk8[16]; ///< 0x8
+
+    virtual s64 DeviceNoop();
+    virtual void Reset();
     virtual u64 *Clone();
-    virtual s64 CopyTo(nxSaveCopyArg_tag*a0);
+    virtual s64 CopyTo(nxSaveCopyArg *a0);
     virtual ~appSaveCopy();
+    virtual s64 Invoke();
 };
-#else
-struct appSaveCopy
-{
-    appSaveCopy_vtbl *__vftable;
-    appSaveCopy_fields fields;
-};
-#endif
 SIZE_ASSERT(appSaveCopy, 24);
-OFFSET_ASSERT(appSaveCopy, fields, 8);
-
-struct appSaveCopyDest_tag
-{
-    u8 unk0[8];
-    s64 copyKey;
-    s64 copyData;
-};
-SIZE_ASSERT(appSaveCopyDest_tag, 24);
-OFFSET_ASSERT(appSaveCopyDest_tag, unk0, 0);
-OFFSET_ASSERT(appSaveCopyDest_tag, copyKey, 8);
-OFFSET_ASSERT(appSaveCopyDest_tag, copyData, 16);
-
-struct appSaveCopy_vtbl
-{
-    s64(*DeviceNoop)(void);
-    void *vf1;
-    u64 *(*Clone)(void);
-    s64(*CopyTo)(u64 *);
-    s64(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Invoke)(u64 *);
-};
-SIZE_ASSERT(appSaveCopy_vtbl, 56);
-OFFSET_ASSERT(appSaveCopy_vtbl, DeviceNoop, 0);
-OFFSET_ASSERT(appSaveCopy_vtbl, vf1, 8);
-OFFSET_ASSERT(appSaveCopy_vtbl, Clone, 16);
-OFFSET_ASSERT(appSaveCopy_vtbl, CopyTo, 24);
-OFFSET_ASSERT(appSaveCopy_vtbl, dtor, 32);
-OFFSET_ASSERT(appSaveCopy_vtbl, dtor_del, 40);
-OFFSET_ASSERT(appSaveCopy_vtbl, Invoke, 48);
-
-struct appSaveDataConvertSource_tag
-{
-    u8 unk0[8];
-    s64 pSource;
-};
-SIZE_ASSERT(appSaveDataConvertSource_tag, 16);
-OFFSET_ASSERT(appSaveDataConvertSource_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataConvertSource_tag, pSource, 8);
-
-struct appSaveDataCopySource_tag
-{
-    u8 unk0[8];
-    s64 pSource;
-};
-SIZE_ASSERT(appSaveDataCopySource_tag, 16);
-OFFSET_ASSERT(appSaveDataCopySource_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataCopySource_tag, pSource, 8);
-
-struct appSaveDataItemList_tag
-{
-    appSaveDataItem_tag *pVtbl;
-};
-SIZE_ASSERT(appSaveDataItemList_tag, 8);
-OFFSET_ASSERT(appSaveDataItemList_tag, pVtbl, 0);
-
-struct appSaveDataItem_tag
-{
-    u8 unk0[24];
-    s64 itemNum;
-    s64 pItemEntry;
-};
-SIZE_ASSERT(appSaveDataItem_tag, 40);
-OFFSET_ASSERT(appSaveDataItem_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataItem_tag, itemNum, 24);
-OFFSET_ASSERT(appSaveDataItem_tag, pItemEntry, 32);
-
-#ifdef __cplusplus
-struct appSaveDataManager
-{
-    appSaveDataManager(long a0);
-    virtual ~appSaveDataManager();
-};
-#else
-struct appSaveDataManager
-{
-    appSaveDataManager_vtbl *__vftable;
-};
+OFFSET_ASSERT(appSaveCopy, m_unk8, 8);
 #endif
-SIZE_ASSERT(appSaveDataManager, 8);
 
-struct appSaveDataManager_vtbl
+/// Size 0x18.
+typedef struct appSaveCopyDest_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*SaveCheckHeaderMagic)(s64, u64);
-    s64(*SaveDataPackGetSize)(void);
-    s64(*SaveLoadFromBuffer)(appSaveBuffer_tag *);
-    s64(*SaveDataPackWriteDefault)(void);
-    s64(*SaveDataPackIsItemsReady)(void);
-    s64(*SaveDataPackCheckRead)(void);
-    s64(*SaveDataPackCheckWritten)(void);
-    s64(*ObjectReset)(void);
-};
-SIZE_ASSERT(appSaveDataManager_vtbl, 80);
-OFFSET_ASSERT(appSaveDataManager_vtbl, dtor, 0);
-OFFSET_ASSERT(appSaveDataManager_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveCheckHeaderMagic, 16);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveDataPackGetSize, 24);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveLoadFromBuffer, 32);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveDataPackWriteDefault, 40);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveDataPackIsItemsReady, 48);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveDataPackCheckRead, 56);
-OFFSET_ASSERT(appSaveDataManager_vtbl, SaveDataPackCheckWritten, 64);
-OFFSET_ASSERT(appSaveDataManager_vtbl, ObjectReset, 72);
+    u8 unk0[8]; ///< 0x0
+    s64 copyKey; ///< 0x8
+    s64 copyData; ///< 0x10
+} appSaveCopyDest;
+SIZE_ASSERT(appSaveCopyDest, 24);
+OFFSET_ASSERT(appSaveCopyDest, unk0, 0);
+OFFSET_ASSERT(appSaveCopyDest, copyKey, 8);
+OFFSET_ASSERT(appSaveCopyDest, copyData, 16);
 
-struct appSaveDataPackSizeQuery_tag
+/// Size 0x10.
+typedef struct appSaveDataConvertSource_tag
 {
-    u8 unk0[8];
-    appSaveDataSizeItemList_tag *pItemList;
-};
-SIZE_ASSERT(appSaveDataPackSizeQuery_tag, 16);
-OFFSET_ASSERT(appSaveDataPackSizeQuery_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataPackSizeQuery_tag, pItemList, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+} appSaveDataConvertSource;
+SIZE_ASSERT(appSaveDataConvertSource, 16);
+OFFSET_ASSERT(appSaveDataConvertSource, unk0, 0);
+OFFSET_ASSERT(appSaveDataConvertSource, pSource, 8);
 
-struct appSaveDataPackWriteState_tag
+/// Size 0x10.
+typedef struct appSaveDataCopySource_tag
 {
-    u8 unk0[32];
-    u8 hasHeader;
-    u8 hasBody;
-    u8 unk22[2];
-    s32 state;
-};
-SIZE_ASSERT(appSaveDataPackWriteState_tag, 40);
-OFFSET_ASSERT(appSaveDataPackWriteState_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataPackWriteState_tag, hasHeader, 32);
-OFFSET_ASSERT(appSaveDataPackWriteState_tag, hasBody, 33);
-OFFSET_ASSERT(appSaveDataPackWriteState_tag, unk22, 34);
-OFFSET_ASSERT(appSaveDataPackWriteState_tag, state, 36);
+    u8 unk0[8]; ///< 0x0
+    s64 pSource; ///< 0x8
+} appSaveDataCopySource;
+SIZE_ASSERT(appSaveDataCopySource, 16);
+OFFSET_ASSERT(appSaveDataCopySource, unk0, 0);
+OFFSET_ASSERT(appSaveDataCopySource, pSource, 8);
 
-struct appSaveDataReadyItemList_tag
+/// Size 0x8.
+typedef struct appSaveDataItemList_tag
 {
-    gameSaveReadyEntry_tag *pVtbl;
-};
-SIZE_ASSERT(appSaveDataReadyItemList_tag, 8);
-OFFSET_ASSERT(appSaveDataReadyItemList_tag, pVtbl, 0);
+    appSaveDataItem *pVtbl; ///< 0x0
+} appSaveDataItemList;
+SIZE_ASSERT(appSaveDataItemList, 8);
+OFFSET_ASSERT(appSaveDataItemList, pVtbl, 0);
 
-struct appSaveDataSizeItemList_tag
+/// Size 0x28.
+typedef struct appSaveDataItem_tag
 {
-    appSaveDataSizeItem_tag *pVtbl;
-};
-SIZE_ASSERT(appSaveDataSizeItemList_tag, 8);
-OFFSET_ASSERT(appSaveDataSizeItemList_tag, pVtbl, 0);
-
-struct appSaveDataSizeItem_tag
-{
-    u8 unk0[24];
-    s64 itemNum;
-    s64 pQueryItem;
-};
-SIZE_ASSERT(appSaveDataSizeItem_tag, 40);
-OFFSET_ASSERT(appSaveDataSizeItem_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataSizeItem_tag, itemNum, 24);
-OFFSET_ASSERT(appSaveDataSizeItem_tag, pQueryItem, 32);
-
-struct appSaveDataStreamInfo_tag
-{
-    u8 unk0[16];
-    s64 streamPos;
-    u8 unk18[8];
-    s64 streamLen;
-};
-SIZE_ASSERT(appSaveDataStreamInfo_tag, 40);
-OFFSET_ASSERT(appSaveDataStreamInfo_tag, unk0, 0);
-OFFSET_ASSERT(appSaveDataStreamInfo_tag, streamPos, 16);
-OFFSET_ASSERT(appSaveDataStreamInfo_tag, unk18, 24);
-OFFSET_ASSERT(appSaveDataStreamInfo_tag, streamLen, 32);
-
-struct appSaveDataStream_tag
-{
-    appSaveDataStreamInfo_tag *pVtbl;
-};
-SIZE_ASSERT(appSaveDataStream_tag, 8);
-OFFSET_ASSERT(appSaveDataStream_tag, pVtbl, 0);
-
-struct appSaveHeaderCheck_tag
-{
-    u8 unk0[8];
-    s64 pBody;
-};
-SIZE_ASSERT(appSaveHeaderCheck_tag, 16);
-OFFSET_ASSERT(appSaveHeaderCheck_tag, unk0, 0);
-OFFSET_ASSERT(appSaveHeaderCheck_tag, pBody, 8);
-
-struct appSaveReaderCheck_tag
-{
-    u8 unk0[8];
-    appSaveDataReadyItemList_tag *pArchive;
-    u8 unk10[16];
-    u8 isInit;
-    u8 isChecked;
-    u8 unk22[2];
-    s32 state;
-};
-SIZE_ASSERT(appSaveReaderCheck_tag, 40);
-OFFSET_ASSERT(appSaveReaderCheck_tag, unk0, 0);
-OFFSET_ASSERT(appSaveReaderCheck_tag, pArchive, 8);
-OFFSET_ASSERT(appSaveReaderCheck_tag, unk10, 16);
-OFFSET_ASSERT(appSaveReaderCheck_tag, isInit, 32);
-OFFSET_ASSERT(appSaveReaderCheck_tag, isChecked, 33);
-OFFSET_ASSERT(appSaveReaderCheck_tag, unk22, 34);
-OFFSET_ASSERT(appSaveReaderCheck_tag, state, 36);
-
-struct appSaveReaderItem_tag
-{
-    u8 unk0[72];
-    s64 readFn;
-};
-SIZE_ASSERT(appSaveReaderItem_tag, 80);
-OFFSET_ASSERT(appSaveReaderItem_tag, unk0, 0);
-OFFSET_ASSERT(appSaveReaderItem_tag, readFn, 72);
-
-struct appSaveReader_tag
-{
-    appSaveReaderItem_tag *pItem;
-    appSaveSectionTable_tag *pArchive;
-    s64 pData;
-    s64 dataSize;
-    u8 isLoaded;
-    u8 unk21[3];
-    s32 state;
-};
-SIZE_ASSERT(appSaveReader_tag, 40);
-OFFSET_ASSERT(appSaveReader_tag, pItem, 0);
-OFFSET_ASSERT(appSaveReader_tag, pArchive, 8);
-OFFSET_ASSERT(appSaveReader_tag, pData, 16);
-OFFSET_ASSERT(appSaveReader_tag, dataSize, 24);
-OFFSET_ASSERT(appSaveReader_tag, isLoaded, 32);
-OFFSET_ASSERT(appSaveReader_tag, unk21, 33);
-OFFSET_ASSERT(appSaveReader_tag, state, 36);
-
-struct appSaveSectionEntry_tag
-{
-    u8 unk0[24];
-    s64 pGetCount;
-    s64 pGetItem;
-    s64 pGetDataPack;
-};
-SIZE_ASSERT(appSaveSectionEntry_tag, 48);
-OFFSET_ASSERT(appSaveSectionEntry_tag, unk0, 0);
-OFFSET_ASSERT(appSaveSectionEntry_tag, pGetCount, 24);
-OFFSET_ASSERT(appSaveSectionEntry_tag, pGetItem, 32);
-OFFSET_ASSERT(appSaveSectionEntry_tag, pGetDataPack, 40);
-
-struct appSaveSectionTable_tag
-{
-    appSaveSectionEntry_tag *pEntries;
-    s32 signature;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(appSaveSectionTable_tag, 16);
-OFFSET_ASSERT(appSaveSectionTable_tag, pEntries, 0);
-OFFSET_ASSERT(appSaveSectionTable_tag, signature, 8);
-
-struct appSerialCallbackFunctorBase_tag
-{
-    gameCallbackArgBlob_tag *pArgBlob;
-};
-SIZE_ASSERT(appSerialCallbackFunctorBase_tag, 8);
-OFFSET_ASSERT(appSerialCallbackFunctorBase_tag, pArgBlob, 0);
-
-struct appSerialCallbackFunctor_tag
-{
-    u8 unk0[32];
-    appSerialCallbackFunctorBase_tag *pSelf;
-};
-SIZE_ASSERT(appSerialCallbackFunctor_tag, 40);
-OFFSET_ASSERT(appSerialCallbackFunctor_tag, unk0, 0);
-OFFSET_ASSERT(appSerialCallbackFunctor_tag, pSelf, 32);
-
-struct appSerialStream_tag
-{
-    u8 unk0[8];
-    appSaveDataItemList_tag *pItemList;
-    s64 pBuffer;
-    u8 unk18[8];
-    u8 isActive;
-    u8 isReady;
-    u8 unk22[2];
-    s32 state;
-};
-SIZE_ASSERT(appSerialStream_tag, 40);
-OFFSET_ASSERT(appSerialStream_tag, unk0, 0);
-OFFSET_ASSERT(appSerialStream_tag, pItemList, 8);
-OFFSET_ASSERT(appSerialStream_tag, pBuffer, 16);
-OFFSET_ASSERT(appSerialStream_tag, unk18, 24);
-OFFSET_ASSERT(appSerialStream_tag, isActive, 32);
-OFFSET_ASSERT(appSerialStream_tag, isReady, 33);
-OFFSET_ASSERT(appSerialStream_tag, unk22, 34);
-OFFSET_ASSERT(appSerialStream_tag, state, 36);
-
-struct gameCallbackArgBlob_tag
-{
-    u8 unk0[48];
-    s64 pArg;
-};
-SIZE_ASSERT(gameCallbackArgBlob_tag, 56);
-OFFSET_ASSERT(gameCallbackArgBlob_tag, unk0, 0);
-OFFSET_ASSERT(gameCallbackArgBlob_tag, pArg, 48);
+    u8 unk0[24]; ///< 0x0
+    s64 itemNum; ///< 0x18
+    s64 pItemEntry; ///< 0x20
+} appSaveDataItem;
+SIZE_ASSERT(appSaveDataItem, 40);
+OFFSET_ASSERT(appSaveDataItem, unk0, 0);
+OFFSET_ASSERT(appSaveDataItem, itemNum, 24);
+OFFSET_ASSERT(appSaveDataItem, pItemEntry, 32);
 
 #ifdef __cplusplus
-struct gameDeviceProxy
+/// Size 0x8.
+class appSaveDataManager
 {
+public:
+    virtual ~appSaveDataManager();
+    virtual bool SaveCheckHeaderMagic(s64 a0, u64 a1);
+    virtual s64 SaveDataPackGetSize();
+    virtual s64 SaveLoadFromBuffer();
+    virtual s64 SaveDataPackWriteDefault();
+    virtual s64 SaveDataPackIsItemsReady();
+    virtual s64 SaveDataPackCheckRead();
+    virtual s64 SaveDataPackCheckWritten();
+    virtual s64 ObjectReset();
+    appSaveDataManager(long a0);
+};
+SIZE_ASSERT(appSaveDataManager, 8);
+#endif
+
+/// Size 0x10.
+typedef struct appSaveDataPackSizeQuery_tag
+{
+    u8 unk0[8]; ///< 0x0
+    appSaveDataSizeItemList *pItemList; ///< 0x8
+} appSaveDataPackSizeQuery;
+SIZE_ASSERT(appSaveDataPackSizeQuery, 16);
+OFFSET_ASSERT(appSaveDataPackSizeQuery, unk0, 0);
+OFFSET_ASSERT(appSaveDataPackSizeQuery, pItemList, 8);
+
+/// Size 0x28.
+typedef struct appSaveDataPackWriteState_tag
+{
+    u8 unk0[32]; ///< 0x0
+    u8 hasHeader; ///< 0x20
+    u8 hasBody; ///< 0x21
+    u8 unk22[2]; ///< 0x22
+    s32 state; ///< 0x24
+} appSaveDataPackWriteState;
+SIZE_ASSERT(appSaveDataPackWriteState, 40);
+OFFSET_ASSERT(appSaveDataPackWriteState, unk0, 0);
+OFFSET_ASSERT(appSaveDataPackWriteState, hasHeader, 32);
+OFFSET_ASSERT(appSaveDataPackWriteState, hasBody, 33);
+OFFSET_ASSERT(appSaveDataPackWriteState, unk22, 34);
+OFFSET_ASSERT(appSaveDataPackWriteState, state, 36);
+
+/// Size 0x8.
+typedef struct appSaveDataReadyItemList_tag
+{
+    gameSaveReadyEntry *pVtbl; ///< 0x0
+} appSaveDataReadyItemList;
+SIZE_ASSERT(appSaveDataReadyItemList, 8);
+OFFSET_ASSERT(appSaveDataReadyItemList, pVtbl, 0);
+
+/// Size 0x8.
+typedef struct appSaveDataSizeItemList_tag
+{
+    appSaveDataSizeItem *pVtbl; ///< 0x0
+} appSaveDataSizeItemList;
+SIZE_ASSERT(appSaveDataSizeItemList, 8);
+OFFSET_ASSERT(appSaveDataSizeItemList, pVtbl, 0);
+
+/// Size 0x28.
+typedef struct appSaveDataSizeItem_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 itemNum; ///< 0x18
+    s64 pQueryItem; ///< 0x20
+} appSaveDataSizeItem;
+SIZE_ASSERT(appSaveDataSizeItem, 40);
+OFFSET_ASSERT(appSaveDataSizeItem, unk0, 0);
+OFFSET_ASSERT(appSaveDataSizeItem, itemNum, 24);
+OFFSET_ASSERT(appSaveDataSizeItem, pQueryItem, 32);
+
+/// Size 0x28.
+typedef struct appSaveDataStreamInfo_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 streamPos; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 streamLen; ///< 0x20
+} appSaveDataStreamInfo;
+SIZE_ASSERT(appSaveDataStreamInfo, 40);
+OFFSET_ASSERT(appSaveDataStreamInfo, unk0, 0);
+OFFSET_ASSERT(appSaveDataStreamInfo, streamPos, 16);
+OFFSET_ASSERT(appSaveDataStreamInfo, unk18, 24);
+OFFSET_ASSERT(appSaveDataStreamInfo, streamLen, 32);
+
+/// Size 0x8.
+typedef struct appSaveDataStream_tag
+{
+    appSaveDataStreamInfo *pVtbl; ///< 0x0
+} appSaveDataStream;
+SIZE_ASSERT(appSaveDataStream, 8);
+OFFSET_ASSERT(appSaveDataStream, pVtbl, 0);
+
+/// Size 0x10.
+typedef struct appSaveHeaderCheck_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pBody; ///< 0x8
+} appSaveHeaderCheck;
+SIZE_ASSERT(appSaveHeaderCheck, 16);
+OFFSET_ASSERT(appSaveHeaderCheck, unk0, 0);
+OFFSET_ASSERT(appSaveHeaderCheck, pBody, 8);
+
+/// Size 0x28.
+typedef struct appSaveReaderCheck_tag
+{
+    u8 unk0[8]; ///< 0x0
+    appSaveDataReadyItemList *pArchive; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    u8 isInit; ///< 0x20
+    u8 isChecked; ///< 0x21
+    u8 unk22[2]; ///< 0x22
+    s32 state; ///< 0x24
+} appSaveReaderCheck;
+SIZE_ASSERT(appSaveReaderCheck, 40);
+OFFSET_ASSERT(appSaveReaderCheck, unk0, 0);
+OFFSET_ASSERT(appSaveReaderCheck, pArchive, 8);
+OFFSET_ASSERT(appSaveReaderCheck, unk10, 16);
+OFFSET_ASSERT(appSaveReaderCheck, isInit, 32);
+OFFSET_ASSERT(appSaveReaderCheck, isChecked, 33);
+OFFSET_ASSERT(appSaveReaderCheck, unk22, 34);
+OFFSET_ASSERT(appSaveReaderCheck, state, 36);
+
+/// Size 0x50.
+typedef struct appSaveReaderItem_tag
+{
+    u8 unk0[72]; ///< 0x0
+    s64 readFn; ///< 0x48
+} appSaveReaderItem;
+SIZE_ASSERT(appSaveReaderItem, 80);
+OFFSET_ASSERT(appSaveReaderItem, unk0, 0);
+OFFSET_ASSERT(appSaveReaderItem, readFn, 72);
+
+/// Size 0x28.
+typedef struct appSaveReader_tag
+{
+    appSaveReaderItem *pItem; ///< 0x0
+    appSaveSectionTable *pArchive; ///< 0x8
+    s64 pData; ///< 0x10
+    s64 dataSize; ///< 0x18
+    u8 isLoaded; ///< 0x20
+    u8 unk21[3]; ///< 0x21
+    s32 state; ///< 0x24
+} appSaveReader;
+SIZE_ASSERT(appSaveReader, 40);
+OFFSET_ASSERT(appSaveReader, pItem, 0);
+OFFSET_ASSERT(appSaveReader, pArchive, 8);
+OFFSET_ASSERT(appSaveReader, pData, 16);
+OFFSET_ASSERT(appSaveReader, dataSize, 24);
+OFFSET_ASSERT(appSaveReader, isLoaded, 32);
+OFFSET_ASSERT(appSaveReader, unk21, 33);
+OFFSET_ASSERT(appSaveReader, state, 36);
+
+/// Size 0x30.
+typedef struct appSaveSectionEntry_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pGetCount; ///< 0x18
+    s64 pGetItem; ///< 0x20
+    s64 pGetDataPack; ///< 0x28
+} appSaveSectionEntry;
+SIZE_ASSERT(appSaveSectionEntry, 48);
+OFFSET_ASSERT(appSaveSectionEntry, unk0, 0);
+OFFSET_ASSERT(appSaveSectionEntry, pGetCount, 24);
+OFFSET_ASSERT(appSaveSectionEntry, pGetItem, 32);
+OFFSET_ASSERT(appSaveSectionEntry, pGetDataPack, 40);
+
+/// Size 0x10.
+typedef struct appSaveSectionTable_tag
+{
+    appSaveSectionEntry *pEntries; ///< 0x0
+    s32 signature; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} appSaveSectionTable;
+SIZE_ASSERT(appSaveSectionTable, 16);
+OFFSET_ASSERT(appSaveSectionTable, pEntries, 0);
+OFFSET_ASSERT(appSaveSectionTable, signature, 8);
+
+/// Size 0x8.
+typedef struct appSerialCallbackFunctorBase_tag
+{
+    gameCallbackArgBlob *pArgBlob; ///< 0x0
+} appSerialCallbackFunctorBase;
+SIZE_ASSERT(appSerialCallbackFunctorBase, 8);
+OFFSET_ASSERT(appSerialCallbackFunctorBase, pArgBlob, 0);
+
+/// Size 0x28.
+typedef struct appSerialCallbackFunctor_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 saveFunc; ///< 0x8
+    s64 pContext; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    appSerialCallbackFunctorBase *pSelf; ///< 0x20
+} appSerialCallbackFunctor;
+SIZE_ASSERT(appSerialCallbackFunctor, 40);
+OFFSET_ASSERT(appSerialCallbackFunctor, pVtbl, 0);
+OFFSET_ASSERT(appSerialCallbackFunctor, saveFunc, 8);
+OFFSET_ASSERT(appSerialCallbackFunctor, pContext, 16);
+OFFSET_ASSERT(appSerialCallbackFunctor, unk18, 24);
+OFFSET_ASSERT(appSerialCallbackFunctor, pSelf, 32);
+
+/// Size 0x28.
+typedef struct appSerialStream_tag
+{
+    u8 unk0[8]; ///< 0x0
+    appSaveDataItemList *pItemList; ///< 0x8
+    s64 pBuffer; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    u8 isActive; ///< 0x20
+    u8 isReady; ///< 0x21
+    u8 unk22[2]; ///< 0x22
+    s32 state; ///< 0x24
+} appSerialStream;
+SIZE_ASSERT(appSerialStream, 40);
+OFFSET_ASSERT(appSerialStream, unk0, 0);
+OFFSET_ASSERT(appSerialStream, pItemList, 8);
+OFFSET_ASSERT(appSerialStream, pBuffer, 16);
+OFFSET_ASSERT(appSerialStream, unk18, 24);
+OFFSET_ASSERT(appSerialStream, isActive, 32);
+OFFSET_ASSERT(appSerialStream, isReady, 33);
+OFFSET_ASSERT(appSerialStream, unk22, 34);
+OFFSET_ASSERT(appSerialStream, state, 36);
+
+/// Size 0x38.
+typedef struct gameCallbackArgBlob_tag
+{
+    u8 unk0[48]; ///< 0x0
+    s64 pArg; ///< 0x30
+} gameCallbackArgBlob;
+SIZE_ASSERT(gameCallbackArgBlob, 56);
+OFFSET_ASSERT(gameCallbackArgBlob, unk0, 0);
+OFFSET_ASSERT(gameCallbackArgBlob, pArg, 48);
+
+#ifdef __cplusplus
+class gameDeviceProxy
+{
+public:
     // layout unknown: no IDB struct
     ~gameDeviceProxy();
-    s64 Invoke(unsigned long*a0);
+    s64 Invoke(unsigned long *a0);
 };
-#else
 #endif
 
-struct gameSaveReadyEntry_tag
+/// Size 0x28.
+typedef struct gameSaveReadyEntry_tag
 {
-    u8 unk0[24];
-    s64 itemIndex;
-    s64 itemCount;
-};
-SIZE_ASSERT(gameSaveReadyEntry_tag, 40);
-OFFSET_ASSERT(gameSaveReadyEntry_tag, unk0, 0);
-OFFSET_ASSERT(gameSaveReadyEntry_tag, itemIndex, 24);
-OFFSET_ASSERT(gameSaveReadyEntry_tag, itemCount, 32);
+    u8 unk0[24]; ///< 0x0
+    s64 itemIndex; ///< 0x18
+    s64 itemCount; ///< 0x20
+} gameSaveReadyEntry;
+SIZE_ASSERT(gameSaveReadyEntry, 40);
+OFFSET_ASSERT(gameSaveReadyEntry, unk0, 0);
+OFFSET_ASSERT(gameSaveReadyEntry, itemIndex, 24);
+OFFSET_ASSERT(gameSaveReadyEntry, itemCount, 32);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 j_appSaveDataNop(void);
 s64 appSaveDataCheckMagic(s64 a1, s64 a1_, s64 a3);
-s64 appSaveArchiveCalcSize(appSaveArchive_tag *a0);
-s64 appSaveLoadFromBuffer(appSaveReader_tag *a0, appSaveBuffer_tag *a1);
-bool appSaveCheckHeaderMagic(appSaveHeaderCheck_tag *a0, s64 a1, u64 a2);
-s64 appSaveDataPackGetSize(appSaveDataPackSizeQuery_tag *a0);
+s64 appSaveArchiveCalcSize(appSaveArchive *a0);
+s64 appSaveLoadFromBuffer(appSaveReader *a0, appSaveBuffer *a1);
+bool appSaveCheckHeaderMagic(appSaveHeaderCheck *a0, s64 a1, u64 a2);
+s64 appSaveDataPackGetSize(appSaveDataPackSizeQuery *a0);
 s64 appSaveDataPackWriteDefault(s64 a1);
-s64 appSaveDataStreamFlush(appSaveDataStream_tag *a0);
-s64 appSaveDataPackWrite(appSerialStream_tag *a0, appSerialCallbackFunctor_tag *a1);
-s64 appSaveDataPackIsItemsReady(appSaveReaderCheck_tag *a0);
-s64 appSaveDataPackCheckRead(appSaveReaderCheck_tag *a0);
-s64 appSaveDataPackCheckWritten(appSerialStream_tag *a0);
-s64 appSaveDataPackWriteWithState(s64 a0, appSaveDataPackWriteState_tag *a1);
-s64 appSaveDataConvertRecord(appSaveDataConvertSource_tag *a0, u32 *a1);
-s64 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState_tag *a1);
-u32 *appSaveDataCopyRecord(appSaveDataCopySource_tag *a0, u32 *a1);
+s64 appSaveDataStreamFlush(appSaveDataStream *a0);
+s64 appSaveDataPackWrite(appSerialStream *a0, appSerialCallbackFunctor *a1);
+s64 appSaveDataPackIsItemsReady(appSaveReaderCheck *a0);
+s64 appSaveDataPackCheckRead(appSaveReaderCheck *a0);
+s64 appSaveDataPackCheckWritten(appSerialStream *a0);
+s64 appSaveDataPackWriteWithState(s64 a0, appSaveDataPackWriteState *a1);
+s64 appSaveDataConvertRecord(appSaveDataConvertSource *a0, u32 *a1);
+s64 appSaveDataPackWriteWithStateAlt(s64 a0, appSaveDataPackWriteState *a1);
+u32 *appSaveDataCopyRecord(appSaveDataCopySource *a0, u32 *a1);
 s64 appSaveDataPackAbort(s64 a1);
 void appDeviceNoop(s64 a0);
-s64 appSaveDataReadV46(s64 a0, appSaveReadState_tag *a1);
-u32 *appDeviceReadGlobalRecord(appGlobalRecordReader_tag *a0, u32 *a1);
-s64 appSaveDataReadV47(s64 a0, appSaveReadState_tag *a1);
-u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader_tag *a0, u32 *a1);
+s64 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
+u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);
+s64 appSaveDataReadV47(s64 a0, appSaveReadState *a1);
+u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *a0, u32 *a1);
 #ifdef __cplusplus
 }
 #endif

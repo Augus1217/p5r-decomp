@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0xE.
 struct sub_985830_ret_t
 {
-    u8 unk0[12];
-    s16 shopItemId;
+    u8 unk0[12]; ///< 0x0
+    s16 shopItemId; ///< 0xC
 };
 SIZE_ASSERT(sub_985830_ret_t, 14);
 OFFSET_ASSERT(sub_985830_ret_t, unk0, 0);

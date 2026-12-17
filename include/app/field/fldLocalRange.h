@@ -3,39 +3,42 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldLocalRangeList_tag
+/// Size 0xC.
+typedef struct fldLocalRangeList_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(fldLocalRangeList_tag, 12);
-OFFSET_ASSERT(fldLocalRangeList_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalRangeList_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} fldLocalRangeList;
+SIZE_ASSERT(fldLocalRangeList, 12);
+OFFSET_ASSERT(fldLocalRangeList, unk0, 0);
+OFFSET_ASSERT(fldLocalRangeList, count, 8);
 
-struct fldLocalRangeTable_tag
+/// Size 0xC.
+typedef struct fldLocalRangeTable_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(fldLocalRangeTable_tag, 12);
-OFFSET_ASSERT(fldLocalRangeTable_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalRangeTable_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} fldLocalRangeTable;
+SIZE_ASSERT(fldLocalRangeTable, 12);
+OFFSET_ASSERT(fldLocalRangeTable, unk0, 0);
+OFFSET_ASSERT(fldLocalRangeTable, count, 8);
 
-struct fldLocalRecordTable_tag
+/// Size 0xC.
+typedef struct fldLocalRecordTable_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(fldLocalRecordTable_tag, 12);
-OFFSET_ASSERT(fldLocalRecordTable_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalRecordTable_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} fldLocalRecordTable;
+SIZE_ASSERT(fldLocalRecordTable, 12);
+OFFSET_ASSERT(fldLocalRecordTable, unk0, 0);
+OFFSET_ASSERT(fldLocalRecordTable, count, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-fldLocalRecordTable_tag *fldLocalGetRecordTable(void);
-fldLocalRangeTable_tag *fldLocalGetRangeTable(void);
-fldLocalRangeList_tag *fldLocalGetRangeList(s64 index);
+fldLocalRecordTable *fldLocalGetRecordTable(void);
+fldLocalRangeTable *fldLocalGetRangeTable(void);
+fldLocalRangeList *fldLocalGetRangeList(s64 index);
 #ifdef __cplusplus
 }
 #endif

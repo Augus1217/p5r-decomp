@@ -3,206 +3,206 @@
 #include "types.h"
 #include "forward.h"
 
-struct btTriangleMesh
+/// Size 0xF0.
+class btTriangleMesh
 {
-    // layout unknown: no IDB struct
+public:
+    u8 m_unk8[232]; ///< 0x8
+
+    virtual ~btTriangleMesh();
     btTriangleMesh(bool a0, bool a1);
-    s64 addTriangle(float*a0, float*a1, float*a2, char a3);
-    ~btTriangleMesh();
+    s64 addTriangle(float *a0, float *a1, float *a2, char a3);
     void preallocateVertices(int a0);
     void preallocateIndices(int a0);
 };
+SIZE_ASSERT(btTriangleMesh, 240);
+OFFSET_ASSERT(btTriangleMesh, m_unk8, 8);
 
-struct bulletContactTracker_tag
+/// Size 0xF0.
+typedef struct bulletContactTracker_tag
 {
-    u8 unk0[40];
-    s64 pBuffer;
-    u8 unk30[60];
-    s32 count;
-    s32 lastCount;
-    u8 unk74[4];
-    s64 pEntries;
-    u8 initialized;
-    u8 unk81[11];
-    s32 index;
-    s32 lastIndex;
-    u8 unk94[4];
-    s64 pIndices;
-    u8 hasLast;
-    u8 unka1[72];
-    u8 enabled;
-    u8 unkea[2];
-    f32 threshold;
-};
-SIZE_ASSERT(bulletContactTracker_tag, 240);
-OFFSET_ASSERT(bulletContactTracker_tag, unk0, 0);
-OFFSET_ASSERT(bulletContactTracker_tag, pBuffer, 40);
-OFFSET_ASSERT(bulletContactTracker_tag, unk30, 48);
-OFFSET_ASSERT(bulletContactTracker_tag, count, 108);
-OFFSET_ASSERT(bulletContactTracker_tag, lastCount, 112);
-OFFSET_ASSERT(bulletContactTracker_tag, unk74, 116);
-OFFSET_ASSERT(bulletContactTracker_tag, pEntries, 120);
-OFFSET_ASSERT(bulletContactTracker_tag, initialized, 128);
-OFFSET_ASSERT(bulletContactTracker_tag, unk81, 129);
-OFFSET_ASSERT(bulletContactTracker_tag, index, 140);
-OFFSET_ASSERT(bulletContactTracker_tag, lastIndex, 144);
-OFFSET_ASSERT(bulletContactTracker_tag, unk94, 148);
-OFFSET_ASSERT(bulletContactTracker_tag, pIndices, 152);
-OFFSET_ASSERT(bulletContactTracker_tag, hasLast, 160);
-OFFSET_ASSERT(bulletContactTracker_tag, unka1, 161);
-OFFSET_ASSERT(bulletContactTracker_tag, enabled, 233);
-OFFSET_ASSERT(bulletContactTracker_tag, unkea, 234);
-OFFSET_ASSERT(bulletContactTracker_tag, threshold, 236);
+    u8 unk0[40]; ///< 0x0
+    s64 pBuffer; ///< 0x28
+    u8 unk30[60]; ///< 0x30
+    s32 count; ///< 0x6C
+    s32 lastCount; ///< 0x70
+    u8 unk74[4]; ///< 0x74
+    s64 pEntries; ///< 0x78
+    u8 initialized; ///< 0x80
+    u8 unk81[11]; ///< 0x81
+    s32 index; ///< 0x8C
+    s32 lastIndex; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+    s64 pIndices; ///< 0x98
+    u8 hasLast; ///< 0xA0
+    u8 unka1[72]; ///< 0xA1
+    u8 enabled; ///< 0xE9
+    u8 unkea[2]; ///< 0xEA
+    f32 threshold; ///< 0xEC
+} bulletContactTracker;
+SIZE_ASSERT(bulletContactTracker, 240);
+OFFSET_ASSERT(bulletContactTracker, unk0, 0);
+OFFSET_ASSERT(bulletContactTracker, pBuffer, 40);
+OFFSET_ASSERT(bulletContactTracker, unk30, 48);
+OFFSET_ASSERT(bulletContactTracker, count, 108);
+OFFSET_ASSERT(bulletContactTracker, lastCount, 112);
+OFFSET_ASSERT(bulletContactTracker, unk74, 116);
+OFFSET_ASSERT(bulletContactTracker, pEntries, 120);
+OFFSET_ASSERT(bulletContactTracker, initialized, 128);
+OFFSET_ASSERT(bulletContactTracker, unk81, 129);
+OFFSET_ASSERT(bulletContactTracker, index, 140);
+OFFSET_ASSERT(bulletContactTracker, lastIndex, 144);
+OFFSET_ASSERT(bulletContactTracker, unk94, 148);
+OFFSET_ASSERT(bulletContactTracker, pIndices, 152);
+OFFSET_ASSERT(bulletContactTracker, hasLast, 160);
+OFFSET_ASSERT(bulletContactTracker, unka1, 161);
+OFFSET_ASSERT(bulletContactTracker, enabled, 233);
+OFFSET_ASSERT(bulletContactTracker, unkea, 234);
+OFFSET_ASSERT(bulletContactTracker, threshold, 236);
 
-struct bulletCountedOwner_tag
+/// Size 0x30.
+typedef struct bulletCountedOwner_tag
 {
-    u8 unk0[40];
-    s64 pRefCount;
-};
-SIZE_ASSERT(bulletCountedOwner_tag, 48);
-OFFSET_ASSERT(bulletCountedOwner_tag, unk0, 0);
-OFFSET_ASSERT(bulletCountedOwner_tag, pRefCount, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pRefCount; ///< 0x28
+} bulletCountedOwner;
+SIZE_ASSERT(bulletCountedOwner, 48);
+OFFSET_ASSERT(bulletCountedOwner, unk0, 0);
+OFFSET_ASSERT(bulletCountedOwner, pRefCount, 40);
 
-struct bulletIndexStore_tag
+/// Size 0xF0.
+typedef struct bulletIndexStore_tag
 {
-    u8 unk0[172];
-    s32 count;
-    s32 lastCount;
-    u8 unkb4[24];
-    s32 size;
-    s32 capacity;
-    u8 unkd4[20];
-    u8 enabled;
-    u8 unke9[7];
-};
-SIZE_ASSERT(bulletIndexStore_tag, 240);
-OFFSET_ASSERT(bulletIndexStore_tag, unk0, 0);
-OFFSET_ASSERT(bulletIndexStore_tag, count, 172);
-OFFSET_ASSERT(bulletIndexStore_tag, lastCount, 176);
-OFFSET_ASSERT(bulletIndexStore_tag, unkb4, 180);
-OFFSET_ASSERT(bulletIndexStore_tag, size, 204);
-OFFSET_ASSERT(bulletIndexStore_tag, capacity, 208);
-OFFSET_ASSERT(bulletIndexStore_tag, unkd4, 212);
-OFFSET_ASSERT(bulletIndexStore_tag, enabled, 232);
-OFFSET_ASSERT(bulletIndexStore_tag, unke9, 233);
+    u8 unk0[40]; ///< 0x0
+    s64 pList; ///< 0x28
+    u8 unk30[124]; ///< 0x30
+    s32 count; ///< 0xAC
+    s32 lastCount; ///< 0xB0
+    u8 unkb4[4]; ///< 0xB4
+    bulletIndexStore *pPrimary; ///< 0xB8
+    s8 isRebuilt; ///< 0xC0
+    u8 unkc1[11]; ///< 0xC1
+    s32 size; ///< 0xCC
+    s32 capacity; ///< 0xD0
+    u8 unkd4[4]; ///< 0xD4
+    bulletIndexStore *pSecondary; ///< 0xD8
+    s8 isSwapped; ///< 0xE0
+    u8 unke1[7]; ///< 0xE1
+    u8 enabled; ///< 0xE8
+    u8 unke9[7]; ///< 0xE9
+} bulletIndexStore;
+SIZE_ASSERT(bulletIndexStore, 240);
+OFFSET_ASSERT(bulletIndexStore, unk0, 0);
+OFFSET_ASSERT(bulletIndexStore, pList, 40);
+OFFSET_ASSERT(bulletIndexStore, unk30, 48);
+OFFSET_ASSERT(bulletIndexStore, count, 172);
+OFFSET_ASSERT(bulletIndexStore, lastCount, 176);
+OFFSET_ASSERT(bulletIndexStore, unkb4, 180);
+OFFSET_ASSERT(bulletIndexStore, pPrimary, 184);
+OFFSET_ASSERT(bulletIndexStore, isRebuilt, 192);
+OFFSET_ASSERT(bulletIndexStore, unkc1, 193);
+OFFSET_ASSERT(bulletIndexStore, size, 204);
+OFFSET_ASSERT(bulletIndexStore, capacity, 208);
+OFFSET_ASSERT(bulletIndexStore, unkd4, 212);
+OFFSET_ASSERT(bulletIndexStore, pSecondary, 216);
+OFFSET_ASSERT(bulletIndexStore, isSwapped, 224);
+OFFSET_ASSERT(bulletIndexStore, unke1, 225);
+OFFSET_ASSERT(bulletIndexStore, enabled, 232);
+OFFSET_ASSERT(bulletIndexStore, unke9, 233);
 
-struct bulletIndexVertexArrayHeader_tag
+/// Size 0x20.
+typedef struct bulletIndexVertexArrayHeader_tag
 {
-    u8 unk0[28];
-    s32 numIndices;
-};
-SIZE_ASSERT(bulletIndexVertexArrayHeader_tag, 32);
-OFFSET_ASSERT(bulletIndexVertexArrayHeader_tag, unk0, 0);
-OFFSET_ASSERT(bulletIndexVertexArrayHeader_tag, numIndices, 28);
+    u8 unk0[28]; ///< 0x0
+    s32 numIndices; ///< 0x1C
+} bulletIndexVertexArrayHeader;
+SIZE_ASSERT(bulletIndexVertexArrayHeader, 32);
+OFFSET_ASSERT(bulletIndexVertexArrayHeader, unk0, 0);
+OFFSET_ASSERT(bulletIndexVertexArrayHeader, numIndices, 28);
 
-struct bulletTriangleIndexVertexArray_fields
+/// Size 0xF0.
+class bulletTriangleIndexVertexArray
 {
-    u8 m_unk8[112];
-    s64 m_unk78;
-    u8 m_unk80;
-    u8 m_unk81[23];
-    s64 m_unk98;
-    u8 m_unka0;
-    u8 m_unka1[23];
-    s64 m_unkb8;
-    u8 m_unkc0;
-    u8 m_unkc1[23];
-    s64 m_unkd8;
-    u8 m_unke0;
-    u8 m_unke1[15];
-};
-SIZE_ASSERT(bulletTriangleIndexVertexArray_fields, 232);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unk8, 0);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unk78, 112);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unk80, 120);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unk81, 121);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unk98, 144);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unka0, 152);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unka1, 153);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unkb8, 176);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unkc0, 184);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unkc1, 185);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unkd8, 208);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unke0, 216);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_fields, m_unke1, 217);
+public:
+    u8 m_unk8[112]; ///< 0x8
+    s64 m_unk78; ///< 0x78
+    u8 m_unk80; ///< 0x80
+    u8 m_unk81[23]; ///< 0x81
+    s64 m_unk98; ///< 0x98
+    u8 m_unka0; ///< 0xA0
+    u8 m_unka1[23]; ///< 0xA1
+    s64 m_unkb8; ///< 0xB8
+    u8 m_unkc0; ///< 0xC0
+    u8 m_unkc1[23]; ///< 0xC1
+    s64 m_unkd8; ///< 0xD8
+    u8 m_unke0; ///< 0xE0
+    u8 m_unke1[15]; ///< 0xE1
 
-struct bulletTriangleIndexVertexArray
-{
-    bulletTriangleIndexVertexArray_fields fields;
     virtual ~bulletTriangleIndexVertexArray();
+    virtual s64 InternalProcessAllTriangles(s64 a0);
+    virtual s64 getLockedVertexIndexBase(u32 *a0, u32 *a1, u32 *a2, u64 *a3, u32 *a4, u32 *a5, u32 *a6, s32 a7);
+    virtual s64 getLockedReadOnlyVertexIndexBase(u32 *a0, u32 *a1, u32 *a2, u64 *a3, u32 *a4, u32 *a5, u32 *a6, s32 a7);
+    virtual void unLockVertexBase();
+    virtual void unLockReadOnlyVertexBase();
+    virtual s64 getNumSubParts();
+    virtual void preallocateVertices();
+    virtual void preallocateIndices();
+    virtual bool hasPremadeAabb();
+    virtual s64 setPremadeAabb(u64 *a0);
+    virtual s64 getPremadeAabb(u64 *a0);
+    virtual s64 calculateSerializeBufferSize();
+    virtual const char *serialize(s64 a0, s64 *a1);
 };
 SIZE_ASSERT(bulletTriangleIndexVertexArray, 240);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray, fields, 8);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unk8, 8);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unk78, 120);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unk80, 128);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unk81, 129);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unk98, 152);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unka0, 160);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unka1, 161);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unkb8, 184);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unkc0, 192);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unkc1, 193);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unkd8, 216);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unke0, 224);
+OFFSET_ASSERT(bulletTriangleIndexVertexArray, m_unke1, 225);
 
-struct bulletTriangleIndexVertexArray_vtbl
+/// Size 0xE8.
+typedef struct bulletTriangleMeshData_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*InternalProcessAllTriangles)(s64);
-    s64(*vf3)(u64 *, u32 *, u32 *, u32 *, u64 *, u32 *, u32 *, u32 *, s32);
-    s64(*vf4)(u64 *, u32 *, u32 *, u32 *, u64 *, u32 *, u32 *, u32 *, s32);
-    void(*vf5)(void);
-    void(*unLockReadOnlyVertexBase)(void);
-    s64(*getNumSubParts)(void);
-    void(*vf8)(void);
-    void(*preallocateIndices)(void);
-    bool(*vf10)(void);
-    s64(*vf11)(s64 *, u64 *);
-    s64(*vf12)(u64 *, u64 *);
-    s64(*calculateSerializeBufferSize)(void);
-    const char *(*serialize)(s64, s64 *);
-};
-SIZE_ASSERT(bulletTriangleIndexVertexArray_vtbl, 120);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, InternalProcessAllTriangles, 16);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf5, 40);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, unLockReadOnlyVertexBase, 48);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, getNumSubParts, 56);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf8, 64);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, preallocateIndices, 72);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf10, 80);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf11, 88);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, vf12, 96);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, calculateSerializeBufferSize, 104);
-OFFSET_ASSERT(bulletTriangleIndexVertexArray_vtbl, serialize, 112);
-
-struct bulletTriangleMeshData_tag
-{
-    s64 pVtable;
-    u8 unk8[112];
-    s64 pVerts;
-    u8 ownsVerts;
-    u8 unk81[23];
-    s64 pIndices;
-    u8 ownsIndices;
-    u8 unka1[23];
-    s64 pNormals;
-    u8 ownsNormals;
-    u8 unkc1[23];
-    s64 pWeights;
-    u8 ownsWeights;
-    u8 unke1[7];
-};
-SIZE_ASSERT(bulletTriangleMeshData_tag, 232);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, pVtable, 0);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, unk8, 8);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, pVerts, 120);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, ownsVerts, 128);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, unk81, 129);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, pIndices, 152);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, ownsIndices, 160);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, unka1, 161);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, pNormals, 184);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, ownsNormals, 192);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, unkc1, 193);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, pWeights, 216);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, ownsWeights, 224);
-OFFSET_ASSERT(bulletTriangleMeshData_tag, unke1, 225);
+    s64 pVtable; ///< 0x0
+    u8 unk8[112]; ///< 0x8
+    s64 pVerts; ///< 0x78
+    u8 ownsVerts; ///< 0x80
+    u8 unk81[23]; ///< 0x81
+    s64 pIndices; ///< 0x98
+    u8 ownsIndices; ///< 0xA0
+    u8 unka1[23]; ///< 0xA1
+    s64 pNormals; ///< 0xB8
+    u8 ownsNormals; ///< 0xC0
+    u8 unkc1[23]; ///< 0xC1
+    s64 pWeights; ///< 0xD8
+    u8 ownsWeights; ///< 0xE0
+    u8 unke1[7]; ///< 0xE1
+} bulletTriangleMeshData;
+SIZE_ASSERT(bulletTriangleMeshData, 232);
+OFFSET_ASSERT(bulletTriangleMeshData, pVtable, 0);
+OFFSET_ASSERT(bulletTriangleMeshData, unk8, 8);
+OFFSET_ASSERT(bulletTriangleMeshData, pVerts, 120);
+OFFSET_ASSERT(bulletTriangleMeshData, ownsVerts, 128);
+OFFSET_ASSERT(bulletTriangleMeshData, unk81, 129);
+OFFSET_ASSERT(bulletTriangleMeshData, pIndices, 152);
+OFFSET_ASSERT(bulletTriangleMeshData, ownsIndices, 160);
+OFFSET_ASSERT(bulletTriangleMeshData, unka1, 161);
+OFFSET_ASSERT(bulletTriangleMeshData, pNormals, 184);
+OFFSET_ASSERT(bulletTriangleMeshData, ownsNormals, 192);
+OFFSET_ASSERT(bulletTriangleMeshData, unkc1, 193);
+OFFSET_ASSERT(bulletTriangleMeshData, pWeights, 216);
+OFFSET_ASSERT(bulletTriangleMeshData, ownsWeights, 224);
+OFFSET_ASSERT(bulletTriangleMeshData, unke1, 225);
 
 extern "C" {
-s64 bulletIndexStoreAppend(bulletIndexStore_tag *store, s32 index);
-s64 bulletVertexFindOrAdd(bulletContactTracker_tag *tracker, f32 *point, char dedupe);
+s64 bulletIndexStoreAppend(bulletIndexStore *store, s32 index);
+s64 bulletVertexFindOrAdd(bulletContactTracker *tracker, f32 *point, char dedupe);
 }

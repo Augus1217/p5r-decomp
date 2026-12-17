@@ -4,90 +4,61 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Gui_damagePanel_fields
+/// Size 0x68.
+class CutsceneCmd_Gui_damagePanel
 {
-    u8 m_unk8[8];
-    s32 m_Id;
-    u8 m_unk14[44];
-    btlCutsceneCmdLink_tag *m_pLinkTail;
-    s64 m_pArea;
-    u8 m_unk50[8];
-    s32 m_Mode;
-    u8 m_HpRate[4];
-    f32 m_DamageValue;
-    u8 m_unk64[4];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_unk8, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_Id, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_unk14, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_pLinkTail, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_pArea, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_unk50, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_Mode, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_HpRate, 84);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_DamageValue, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_fields, m_unk64, 92);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Id; ///< 0x10
+    u8 m_unk14[28]; ///< 0x14
+    s64 m_spNode; ///< 0x30
+    void *m_pLink; ///< 0x38
+    btlCutsceneCmdLink *m_pLinkTail; ///< 0x40
+    s64 m_pArea; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    s32 m_Mode; ///< 0x58
+    u8 m_HpRate[4]; ///< 0x5C
+    f32 m_DamageValue; ///< 0x60
+    u8 m_unk64[4]; ///< 0x64
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Gui_damagePanel
-{
-    btl_event_CutsceneCmd_Gui_damagePanel_fields fields;
     virtual ~CutsceneCmd_Gui_damagePanel();
-    virtual void Read(void**a0, btl_event_CutsceneDataHeader*a1);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
-    virtual void Reset(btl_event_CutsceneCmdPackage*a0);
+    virtual void Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Gui_damagePanel();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_Id, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_spNode, 48);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_pLink, 56);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_pLinkTail, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_pArea, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_Mode, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_HpRate, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_DamageValue, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_unk64, 100);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Gui_damagePanel_vtbl
+/// Size 0x10.
+typedef struct btlCutsceneCmdLink_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Gui_damagePanel_vtbl, ReadBaseData, 120);
-
-struct btlCutsceneCmdLink_tag
-{
-    u8 pPrev[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlCutsceneCmdLink_tag, 16);
-OFFSET_ASSERT(btlCutsceneCmdLink_tag, pPrev, 0);
-OFFSET_ASSERT(btlCutsceneCmdLink_tag, pNext, 8);
+    u8 pPrev[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlCutsceneCmdLink;
+SIZE_ASSERT(btlCutsceneCmdLink, 16);
+OFFSET_ASSERT(btlCutsceneCmdLink, pPrev, 0);
+OFFSET_ASSERT(btlCutsceneCmdLink, pNext, 8);

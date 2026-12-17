@@ -2,8 +2,8 @@
 #include "lib/bullet/BulletCollision/CollisionShapes/btCylinderShape.h"
 
 INCLUDE_ASM(_ZN15btCylinderShapeC1ERK9btVector3); // float btCylinderShape::btCylinderShape(btCylinderShape *a1, float *a2)
-INCLUDE_ASM(_ZNK15btCylinderShape7getAabbERK11btTransformR9btVector3S4_); // float btCylinderShape::getAabb(btCylinderShape *a1, float *a2, bltVector3_tag *, bltVector3_tag *)
-INCLUDE_ASM(_ZNK15btCylinderShape21calculateLocalInertiaEfR9btVector3); // float btCylinderShape::calculateLocalInertia(btCylinderShape *a1, bltVector3_tag *, float a3)
+INCLUDE_ASM(_ZNK15btCylinderShape7getAabbERK11btTransformR9btVector3S4_); // float btCylinderShape::getAabb(btCylinderShape *a1, float *a2, bltVector3 *, bltVector3 *)
+INCLUDE_ASM(_ZNK15btCylinderShape21calculateLocalInertiaEfR9btVector3); // float btCylinderShape::calculateLocalInertia(btCylinderShape *a1, bltVector3 *, float a3)
 INCLUDE_ASM(_ZNK15btCylinderShape37localGetSupportingVertexWithoutMarginERK9btVector3); // float btCylinderShape::localGetSupportingVertexWithoutMargin(btCylinderShape *a1, float *a2)
 INCLUDE_ASM(_ZNK15btCylinderShape49batchedUnitVectorGetSupportingVertexWithoutMarginEPK9btVector3PS0_i); // __int64 btCylinderShape::batchedUnitVectorGetSupportingVertexWithoutMargin(btCylinderShape *this, __int64, __int64, int)
 INCLUDE_ASM(_ZN15btCylinderShapeD0Ev); // __int64 btCylinderShape::~btCylinderShape(btCylinderShape *this)

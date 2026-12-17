@@ -3,194 +3,197 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclMenuPanel_fields
-{
-    fclMenuPanelOwner_tag *m_pOwner;
-    u8 m_unk10[24];
-    s64 m_pRoot;
-    s64 m_pRefA;
-    s64 m_pRefB;
-    s64 m_pRefC;
-    s64 m_pItemCList;
-    s64 m_pItemCOwner;
-    u8 m_unk58[8];
-    fclMenuPanelItemC_tag *m_pItemC;
-    u8 m_unk68[64];
-    s64 m_pFieldCList;
-    s64 m_pFieldCOwner;
-    u8 m_unkb8[8];
-    fclMenuPanelFieldCSlot_tag *m_pFieldC;
-    u8 m_unkc8[88];
-    s64 m_pItemAList;
-    s64 m_pItemAOwner;
-    u8 m_unk130[8];
-    fclMenuPanelItemA_tag *m_pItemA;
-    u8 m_unk140[64];
-    s64 m_pItemBList;
-    s64 m_pItemBOwner;
-    u8 m_unk190[8];
-    fclMenuPanelItemB_tag *m_pItemB;
-    u8 m_unk1a0[24];
-    s64 m_pFieldList;
-    s64 m_pFieldOwner;
-    u8 m_unk1c8[8];
-    fclMenuPanelFieldSlot_tag *m_pField;
-};
-SIZE_ASSERT(fclMenuPanel_fields, 464);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pOwner, 0);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk10, 8);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pRoot, 32);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pRefA, 40);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pRefB, 48);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pRefC, 56);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemCList, 64);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemCOwner, 72);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk58, 80);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemC, 88);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk68, 96);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pFieldCList, 160);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pFieldCOwner, 168);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unkb8, 176);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pFieldC, 184);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unkc8, 192);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemAList, 280);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemAOwner, 288);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk130, 296);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemA, 304);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk140, 312);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemBList, 376);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemBOwner, 384);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk190, 392);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pItemB, 400);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk1a0, 408);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pFieldList, 432);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pFieldOwner, 440);
-OFFSET_ASSERT(fclMenuPanel_fields, m_unk1c8, 448);
-OFFSET_ASSERT(fclMenuPanel_fields, m_pField, 456);
-
 #ifdef __cplusplus
-struct fclMenuPanel
+/// Size 0x1D8.
+class fclMenuPanel
 {
-    fclMenuPanel_fields fields;
-    virtual ~fclMenuPanel();
+public:
+    fclMenuPanelOwner *m_pOwner; ///< 0x8
+    u8 m_unk10[24]; ///< 0x10
+    s64 m_pRoot; ///< 0x28
+    s64 m_pRefA; ///< 0x30
+    s64 m_pRefB; ///< 0x38
+    s64 m_pRefC; ///< 0x40
+    s64 m_pItemCList; ///< 0x48
+    s64 m_pItemCOwner; ///< 0x50
+    s32 m_ItemCIndex; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
+    fclMenuPanelItemC *m_pItemC; ///< 0x60
+    u8 m_unk68[64]; ///< 0x68
+    s64 m_pFieldCList; ///< 0xA8
+    s64 m_pFieldCOwner; ///< 0xB0
+    s32 m_FieldCIndex; ///< 0xB8
+    u8 m_unkbc[4]; ///< 0xBC
+    fclMenuPanelFieldCSlot *m_pFieldC; ///< 0xC0
+    u8 m_unkc8[88]; ///< 0xC8
+    s64 m_pItemAList; ///< 0x120
+    s64 m_pItemAOwner; ///< 0x128
+    s32 m_ItemAIndex; ///< 0x130
+    u8 m_unk134[4]; ///< 0x134
+    fclMenuPanelItemA *m_pItemA; ///< 0x138
+    u8 m_unk140[64]; ///< 0x140
+    s64 m_pItemBList; ///< 0x180
+    s64 m_pItemBOwner; ///< 0x188
+    s32 m_ItemBIndex; ///< 0x190
+    u8 m_unk194[4]; ///< 0x194
+    fclMenuPanelItemB *m_pItemB; ///< 0x198
+    u8 m_unk1a0[24]; ///< 0x1A0
+    s64 m_pFieldList; ///< 0x1B8
+    s64 m_pFieldOwner; ///< 0x1C0
+    s32 m_FieldIndex; ///< 0x1C8
+    u8 m_unk1cc[4]; ///< 0x1CC
+    fclMenuPanelFieldSlot *m_pField; ///< 0x1D0
+
+    virtual u32 *dtor();
     virtual u32 *Release();
+    virtual s64 ShopBaseGetGameData();
+    ~fclMenuPanel();
 };
-#else
-struct fclMenuPanel
-{
-    fclMenuPanel_vtbl *__vftable;
-    fclMenuPanel_fields fields;
-};
-#endif
 SIZE_ASSERT(fclMenuPanel, 472);
-OFFSET_ASSERT(fclMenuPanel, fields, 8);
+OFFSET_ASSERT(fclMenuPanel, m_pOwner, 8);
+OFFSET_ASSERT(fclMenuPanel, m_unk10, 16);
+OFFSET_ASSERT(fclMenuPanel, m_pRoot, 40);
+OFFSET_ASSERT(fclMenuPanel, m_pRefA, 48);
+OFFSET_ASSERT(fclMenuPanel, m_pRefB, 56);
+OFFSET_ASSERT(fclMenuPanel, m_pRefC, 64);
+OFFSET_ASSERT(fclMenuPanel, m_pItemCList, 72);
+OFFSET_ASSERT(fclMenuPanel, m_pItemCOwner, 80);
+OFFSET_ASSERT(fclMenuPanel, m_ItemCIndex, 88);
+OFFSET_ASSERT(fclMenuPanel, m_unk5c, 92);
+OFFSET_ASSERT(fclMenuPanel, m_pItemC, 96);
+OFFSET_ASSERT(fclMenuPanel, m_unk68, 104);
+OFFSET_ASSERT(fclMenuPanel, m_pFieldCList, 168);
+OFFSET_ASSERT(fclMenuPanel, m_pFieldCOwner, 176);
+OFFSET_ASSERT(fclMenuPanel, m_FieldCIndex, 184);
+OFFSET_ASSERT(fclMenuPanel, m_unkbc, 188);
+OFFSET_ASSERT(fclMenuPanel, m_pFieldC, 192);
+OFFSET_ASSERT(fclMenuPanel, m_unkc8, 200);
+OFFSET_ASSERT(fclMenuPanel, m_pItemAList, 288);
+OFFSET_ASSERT(fclMenuPanel, m_pItemAOwner, 296);
+OFFSET_ASSERT(fclMenuPanel, m_ItemAIndex, 304);
+OFFSET_ASSERT(fclMenuPanel, m_unk134, 308);
+OFFSET_ASSERT(fclMenuPanel, m_pItemA, 312);
+OFFSET_ASSERT(fclMenuPanel, m_unk140, 320);
+OFFSET_ASSERT(fclMenuPanel, m_pItemBList, 384);
+OFFSET_ASSERT(fclMenuPanel, m_pItemBOwner, 392);
+OFFSET_ASSERT(fclMenuPanel, m_ItemBIndex, 400);
+OFFSET_ASSERT(fclMenuPanel, m_unk194, 404);
+OFFSET_ASSERT(fclMenuPanel, m_pItemB, 408);
+OFFSET_ASSERT(fclMenuPanel, m_unk1a0, 416);
+OFFSET_ASSERT(fclMenuPanel, m_pFieldList, 440);
+OFFSET_ASSERT(fclMenuPanel, m_pFieldOwner, 448);
+OFFSET_ASSERT(fclMenuPanel, m_FieldIndex, 456);
+OFFSET_ASSERT(fclMenuPanel, m_unk1cc, 460);
+OFFSET_ASSERT(fclMenuPanel, m_pField, 464);
+#endif
 
-struct fclMenuPanelFieldCLink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelFieldCLink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelFieldCLink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelFieldCLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelFieldCLink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelFieldCLink;
+SIZE_ASSERT(fclMenuPanelFieldCLink, 32);
+OFFSET_ASSERT(fclMenuPanelFieldCLink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelFieldCLink, pCallback, 24);
 
-struct fclMenuPanelFieldCSlot_tag
+/// Size 0x8.
+typedef struct fclMenuPanelFieldCSlot_tag
 {
-    fclMenuPanelFieldCLink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelFieldCSlot_tag, 8);
-OFFSET_ASSERT(fclMenuPanelFieldCSlot_tag, pLink, 0);
+    fclMenuPanelFieldCLink *pLink; ///< 0x0
+} fclMenuPanelFieldCSlot;
+SIZE_ASSERT(fclMenuPanelFieldCSlot, 8);
+OFFSET_ASSERT(fclMenuPanelFieldCSlot, pLink, 0);
 
-struct fclMenuPanelFieldLink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelFieldLink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelFieldLink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelFieldLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelFieldLink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelFieldLink;
+SIZE_ASSERT(fclMenuPanelFieldLink, 32);
+OFFSET_ASSERT(fclMenuPanelFieldLink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelFieldLink, pCallback, 24);
 
-struct fclMenuPanelFieldSlot_tag
+/// Size 0x8.
+typedef struct fclMenuPanelFieldSlot_tag
 {
-    fclMenuPanelFieldLink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelFieldSlot_tag, 8);
-OFFSET_ASSERT(fclMenuPanelFieldSlot_tag, pLink, 0);
+    fclMenuPanelFieldLink *pLink; ///< 0x0
+} fclMenuPanelFieldSlot;
+SIZE_ASSERT(fclMenuPanelFieldSlot, 8);
+OFFSET_ASSERT(fclMenuPanelFieldSlot, pLink, 0);
 
-struct fclMenuPanelItemALink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelItemALink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelItemALink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelItemALink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelItemALink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelItemALink;
+SIZE_ASSERT(fclMenuPanelItemALink, 32);
+OFFSET_ASSERT(fclMenuPanelItemALink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelItemALink, pCallback, 24);
 
-struct fclMenuPanelItemA_tag
+/// Size 0x8.
+typedef struct fclMenuPanelItemA_tag
 {
-    fclMenuPanelItemALink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelItemA_tag, 8);
-OFFSET_ASSERT(fclMenuPanelItemA_tag, pLink, 0);
+    fclMenuPanelItemALink *pLink; ///< 0x0
+} fclMenuPanelItemA;
+SIZE_ASSERT(fclMenuPanelItemA, 8);
+OFFSET_ASSERT(fclMenuPanelItemA, pLink, 0);
 
-struct fclMenuPanelItemBLink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelItemBLink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelItemBLink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelItemBLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelItemBLink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelItemBLink;
+SIZE_ASSERT(fclMenuPanelItemBLink, 32);
+OFFSET_ASSERT(fclMenuPanelItemBLink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelItemBLink, pCallback, 24);
 
-struct fclMenuPanelItemB_tag
+/// Size 0x8.
+typedef struct fclMenuPanelItemB_tag
 {
-    fclMenuPanelItemBLink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelItemB_tag, 8);
-OFFSET_ASSERT(fclMenuPanelItemB_tag, pLink, 0);
+    fclMenuPanelItemBLink *pLink; ///< 0x0
+} fclMenuPanelItemB;
+SIZE_ASSERT(fclMenuPanelItemB, 8);
+OFFSET_ASSERT(fclMenuPanelItemB, pLink, 0);
 
-struct fclMenuPanelItemCLink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelItemCLink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelItemCLink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelItemCLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelItemCLink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelItemCLink;
+SIZE_ASSERT(fclMenuPanelItemCLink, 32);
+OFFSET_ASSERT(fclMenuPanelItemCLink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelItemCLink, pCallback, 24);
 
-struct fclMenuPanelItemC_tag
+/// Size 0x8.
+typedef struct fclMenuPanelItemC_tag
 {
-    fclMenuPanelItemCLink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelItemC_tag, 8);
-OFFSET_ASSERT(fclMenuPanelItemC_tag, pLink, 0);
+    fclMenuPanelItemCLink *pLink; ///< 0x0
+} fclMenuPanelItemC;
+SIZE_ASSERT(fclMenuPanelItemC, 8);
+OFFSET_ASSERT(fclMenuPanelItemC, pLink, 0);
 
-struct fclMenuPanelOwnerLink_tag
+/// Size 0x20.
+typedef struct fclMenuPanelOwnerLink_tag
 {
-    u8 unk0[24];
-    s64 pCallback;
-};
-SIZE_ASSERT(fclMenuPanelOwnerLink_tag, 32);
-OFFSET_ASSERT(fclMenuPanelOwnerLink_tag, unk0, 0);
-OFFSET_ASSERT(fclMenuPanelOwnerLink_tag, pCallback, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pCallback; ///< 0x18
+} fclMenuPanelOwnerLink;
+SIZE_ASSERT(fclMenuPanelOwnerLink, 32);
+OFFSET_ASSERT(fclMenuPanelOwnerLink, unk0, 0);
+OFFSET_ASSERT(fclMenuPanelOwnerLink, pCallback, 24);
 
-struct fclMenuPanelOwner_tag
+/// Size 0x8.
+typedef struct fclMenuPanelOwner_tag
 {
-    fclMenuPanelOwnerLink_tag *pLink;
-};
-SIZE_ASSERT(fclMenuPanelOwner_tag, 8);
-OFFSET_ASSERT(fclMenuPanelOwner_tag, pLink, 0);
-
-struct fclMenuPanel_vtbl
-{
-    u32 *(*dtor)(void);
-    u32 *(*Release)(void);
-    s64(*ShopBaseGetGameData)(void);
-};
-SIZE_ASSERT(fclMenuPanel_vtbl, 24);
-OFFSET_ASSERT(fclMenuPanel_vtbl, dtor, 0);
-OFFSET_ASSERT(fclMenuPanel_vtbl, Release, 8);
-OFFSET_ASSERT(fclMenuPanel_vtbl, ShopBaseGetGameData, 16);
+    fclMenuPanelOwnerLink *pLink; ///< 0x0
+} fclMenuPanelOwner;
+SIZE_ASSERT(fclMenuPanelOwner, 8);
+OFFSET_ASSERT(fclMenuPanelOwner, pLink, 0);
 
 #ifdef __cplusplus
 extern "C" {

@@ -3,64 +3,49 @@
 #include "types.h"
 #include "forward.h"
 
-struct btDbvtTreeCollider
+class btDbvtTreeCollider
 {
+public:
     // layout unknown: no IDB struct
     ~btDbvtTreeCollider();
     s64 Process(btDbvtNode const*a0, btDbvtNode const*a1);
     s64 Process(btDbvtNode const*a0);
 };
 
-struct bulletShapeQuery_fields
+/// Size 0x18.
+class bulletShapeQuery
 {
-    s64 m_pOwner;
-    s64 m_pShapeData;
-};
-SIZE_ASSERT(bulletShapeQuery_fields, 16);
-OFFSET_ASSERT(bulletShapeQuery_fields, m_pOwner, 0);
-OFFSET_ASSERT(bulletShapeQuery_fields, m_pShapeData, 8);
+public:
+    s64 m_pOwner; ///< 0x8
+    s64 m_pShapeData; ///< 0x10
 
-struct bulletShapeQuery
-{
-    bulletShapeQuery_fields fields;
     virtual ~bulletShapeQuery();
+    virtual s64 Process(s64 a0, s64 a1);
+    virtual s64 processLeaf(s64 a0);
+    virtual s64 processNode();
+    virtual s64 Descent();
+    virtual s64 AllLeaves();
 };
 SIZE_ASSERT(bulletShapeQuery, 24);
-OFFSET_ASSERT(bulletShapeQuery, fields, 8);
+OFFSET_ASSERT(bulletShapeQuery, m_pOwner, 8);
+OFFSET_ASSERT(bulletShapeQuery, m_pShapeData, 16);
 
-struct bulletShapeQuery_vtbl
+/// Size 0x30.
+typedef struct gameNodeLink_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*Process)(s64, s64);
-    s64(*vf3)(s64);
-    s64(*vf4)(void);
-    s64(*Descent)(void);
-    s64(*AllLeaves)(void);
-};
-SIZE_ASSERT(bulletShapeQuery_vtbl, 56);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, Process, 16);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, Descent, 40);
-OFFSET_ASSERT(bulletShapeQuery_vtbl, AllLeaves, 48);
+    u8 unk0[40]; ///< 0x0
+    s64 nodeId; ///< 0x28
+} gameNodeLink;
+SIZE_ASSERT(gameNodeLink, 48);
+OFFSET_ASSERT(gameNodeLink, unk0, 0);
+OFFSET_ASSERT(gameNodeLink, nodeId, 40);
 
-struct gameNodeLink_tag
+/// Size 0x30.
+typedef struct gameNodeTarget_tag
 {
-    u8 unk0[40];
-    s64 nodeId;
-};
-SIZE_ASSERT(gameNodeLink_tag, 48);
-OFFSET_ASSERT(gameNodeLink_tag, unk0, 0);
-OFFSET_ASSERT(gameNodeLink_tag, nodeId, 40);
-
-struct gameNodeTarget_tag
-{
-    u8 unk0[40];
-    s64 nodeId;
-};
-SIZE_ASSERT(gameNodeTarget_tag, 48);
-OFFSET_ASSERT(gameNodeTarget_tag, unk0, 0);
-OFFSET_ASSERT(gameNodeTarget_tag, nodeId, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 nodeId; ///< 0x28
+} gameNodeTarget;
+SIZE_ASSERT(gameNodeTarget, 48);
+OFFSET_ASSERT(gameNodeTarget, unk0, 0);
+OFFSET_ASSERT(gameNodeTarget, nodeId, 40);

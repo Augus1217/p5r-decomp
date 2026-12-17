@@ -4,137 +4,143 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct JobConnectSecureEndPoint
+/// Size 0x3F8.
+class JobConnectSecureEndPoint
 {
-    s64 m_unk0;
-    u8 m_unk8[12];
-    s32 m_unk14;
-    u8 m_unk18[40];
-    s32 m_unk40;
-    u8 m_unk44[32];
-    s32 m_unk64;
-    u8 m_unk68[192];
-    s64 m_unk128;
-    s64 m_unk130;
-    s64 m_unk138;
-    s64 m_unk140;
-    u8 m_unk148[200];
-    s64 m_unk210;
-    u8 m_unk218[4];
-    u8 m_unk21c;
-    u8 m_unk21d[3];
-    s64 m_unk220;
-    s32 m_unk228;
-    u8 m_unk22c[4];
-    s64 m_unk230;
-    s64 m_unk238;
-    s64 m_unk240;
-    s64 m_unk248;
-    s64 m_unk250;
-    s64 m_unk258;
-    s64 m_unk260;
-    u8 m_unk268[24];
-    s64 m_unk280;
-    s32 m_unk288;
-    u8 m_unk28c[4];
-    s64 m_unk290;
-    s64 m_unk298;
-    s64 m_unk2a0;
-    s64 m_unk2a8;
-    s64 m_unk2b0;
-    s64 m_unk2b8;
-    s64 m_unk2c0;
-    u8 m_unk2c8[112];
-    s64 m_unk338;
-    s64 m_unk340;
-    s64 m_unk348;
-    u8 m_unk350[112];
-    s64 m_unk3c0;
-    s64 m_unk3c8;
-    s64 m_unk3d0;
-    s64 m_unk3d8;
-    s64 m_unk3e0;
-    s32 m_unk3e8;
-    u8 m_unk3ec[4];
-    s64 m_unk3f0;
+public:
+    s64 m_vtable; ///< 0x0
+    u8 m_unk8[12]; ///< 0x8
+    s32 m_connectStep; ///< 0x14
+    u8 m_unk18[40]; ///< 0x18
+    s32 m_phase; ///< 0x40
+    u8 m_unk44[32]; ///< 0x44
+    s32 m_state; ///< 0x64
+    u8 m_unk68[192]; ///< 0x68
+    s64 m_pTicketManager; ///< 0x128
+    s64 m_pTransport; ///< 0x130
+    s64 m_pSendBuffer; ///< 0x138
+    s64 m_pBitStream; ///< 0x140
+    u8 m_unk148[200]; ///< 0x148
+    s64 m_pendingCallContext; ///< 0x210
+    u8 m_unk218[4]; ///< 0x218
+    u8 m_isEncrypted; ///< 0x21C
+    u8 m_unk21d[3]; ///< 0x21D
+    s64 m_pKeyData; ///< 0x220
+    s32 m_keyLength; ///< 0x228
+    u8 m_unk22c[4]; ///< 0x22C
+    s64 m_timerListHead; ///< 0x230
+    s64 m_timerListTail; ///< 0x238
+    s64 m_pAuthToken; ///< 0x240
+    s64 m_pSessionId; ///< 0x248
+    s64 m_pNonce; ///< 0x250
+    s64 m_pServerCert; ///< 0x258
+    s64 m_pClientCert; ///< 0x260
+    u8 m_unk268[24]; ///< 0x268
+    s64 m_pSecureSession; ///< 0x280
+    s32 m_sessionFlags; ///< 0x288
+    u8 m_unk28c[4]; ///< 0x28C
+    s64 m_pCipher; ///< 0x290
+    s64 m_pMac; ///< 0x298
+    s64 m_pContext; ///< 0x2A0
+    s64 m_pDelegate; ///< 0x2A8
+    s64 m_pendingHead; ///< 0x2B0
+    s64 m_pendingTail; ///< 0x2B8
+    s64 m_pRetryTimer; ///< 0x2C0
+    u8 m_unk2c8[112]; ///< 0x2C8
+    s64 m_result; ///< 0x338
+    s64 m_resultDetail; ///< 0x340
+    s64 m_pErrorInfo; ///< 0x348
+    u8 m_unk350[112]; ///< 0x350
+    s64 m_pCallbackArg; ///< 0x3C0
+    s64 m_callback; ///< 0x3C8
+    s64 m_callbackResult; ///< 0x3D0
+    s64 m_pCallbackData; ///< 0x3D8
+    s64 m_principalId; ///< 0x3E0
+    s32 m_callStatus; ///< 0x3E8
+    u8 m_unk3ec[4]; ///< 0x3EC
+    s64 m_pStream; ///< 0x3F0
+
+    JobConnectSecureEndPoint(nn::nex::SecureEndPoint *a0, nn::nex::StationURL const*a1, nn::nex::Buffer *a2, nn::nex::Buffer *a3, void (*a4)(nn::nex::EndPoint *, nn::nex::qResult, nn::nex::UserContext const*), nn::nex::UserContext const&a5, unsigned int a6);
     ~JobConnectSecureEndPoint();
-    s64 Execute();
     s64 CancelJob();
-    JobConnectSecureEndPoint(nn_nex_SecureEndPoint*a0, nn_nex_StationURL const*a1, nn_nex_Buffer*a2, nn_nex_Buffer*a3, void (*a4)(nn_nex_EndPoint*, nn_nex_qResult, nn_nex_UserContext const*), nn_nex_UserContext const&a5, unsigned int a6);
+    s64 Execute();
     void Step();
-    s64 SetCallContextState(long*a0);
-    s64 ConnectCompletion(nn_nex_CallContext*a0);
+    s64 SetCallContextState(long *a0);
+    s64 ConnectCompletion(nn::nex::CallContext *a0);
 };
 } }
-SIZE_ASSERT(nn_nex_JobConnectSecureEndPoint, 1016);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk14, 20);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk40, 64);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk44, 68);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk64, 100);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk68, 104);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk128, 296);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk130, 304);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk138, 312);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk140, 320);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk148, 328);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk210, 528);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk218, 536);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk21c, 540);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk21d, 541);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk220, 544);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk228, 552);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk22c, 556);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk230, 560);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk238, 568);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk240, 576);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk248, 584);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk250, 592);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk258, 600);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk260, 608);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk268, 616);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk280, 640);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk288, 648);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk28c, 652);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk290, 656);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk298, 664);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2a0, 672);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2a8, 680);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2b0, 688);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2b8, 696);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2c0, 704);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk2c8, 712);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk338, 824);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk340, 832);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk348, 840);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk350, 848);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3c0, 960);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3c8, 968);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3d0, 976);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3d8, 984);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3e0, 992);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3e8, 1000);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3ec, 1004);
-OFFSET_ASSERT(nn_nex_JobConnectSecureEndPoint, m_unk3f0, 1008);
+SIZE_ASSERT(nn::nex::JobConnectSecureEndPoint, 1016);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_vtable, 0);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_connectStep, 20);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_phase, 64);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk44, 68);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_state, 100);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk68, 104);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pTicketManager, 296);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pTransport, 304);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pSendBuffer, 312);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pBitStream, 320);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk148, 328);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pendingCallContext, 528);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk218, 536);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_isEncrypted, 540);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk21d, 541);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pKeyData, 544);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_keyLength, 552);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk22c, 556);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_timerListHead, 560);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_timerListTail, 568);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pAuthToken, 576);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pSessionId, 584);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pNonce, 592);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pServerCert, 600);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pClientCert, 608);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk268, 616);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pSecureSession, 640);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_sessionFlags, 648);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk28c, 652);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pCipher, 656);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pMac, 664);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pContext, 672);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pDelegate, 680);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pendingHead, 688);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pendingTail, 696);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pRetryTimer, 704);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk2c8, 712);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_result, 824);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_resultDetail, 832);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pErrorInfo, 840);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk350, 848);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pCallbackArg, 960);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_callback, 968);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_callbackResult, 976);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pCallbackData, 984);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_principalId, 992);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_callStatus, 1000);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_unk3ec, 1004);
+OFFSET_ASSERT(nn::nex::JobConnectSecureEndPoint, m_pStream, 1008);
 
 namespace nn { namespace nex { 
-struct _DDL_ConnectionData
+/// Size 0x88.
+class _DDL_ConnectionData
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[119];
-    s32 m_unk80;
-    u8 m_unk84[4];
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_isInitialized; ///< 0x8
+    u8 m_unk9[119]; ///< 0x9
+    s32 m_connectionId; ///< 0x80
+    u8 m_unk84[4]; ///< 0x84
+
     ~_DDL_ConnectionData();
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_ConnectionData*a1);
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_ConnectionData *a1);
     void Extract(long a0);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_ConnectionData, 136);
-OFFSET_ASSERT(nn_nex__DDL_ConnectionData, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_ConnectionData, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_ConnectionData, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_ConnectionData, m_unk80, 128);
-OFFSET_ASSERT(nn_nex__DDL_ConnectionData, m_unk84, 132);
+SIZE_ASSERT(nn::nex::_DDL_ConnectionData, 136);
+OFFSET_ASSERT(nn::nex::_DDL_ConnectionData, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_ConnectionData, m_isInitialized, 8);
+OFFSET_ASSERT(nn::nex::_DDL_ConnectionData, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_ConnectionData, m_connectionId, 128);
+OFFSET_ASSERT(nn::nex::_DDL_ConnectionData, m_unk84, 132);

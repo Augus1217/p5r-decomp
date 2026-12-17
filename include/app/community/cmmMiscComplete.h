@@ -3,23 +3,24 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmmMiscCountText_tag
+/// Size 0x10.
+typedef struct cmmMiscCountText_tag
 {
-    u8 unk0[4];
-    s32 itemId;
-    u8 unk8[4];
-    s32 total;
-};
-SIZE_ASSERT(cmmMiscCountText_tag, 16);
-OFFSET_ASSERT(cmmMiscCountText_tag, unk0, 0);
-OFFSET_ASSERT(cmmMiscCountText_tag, itemId, 4);
-OFFSET_ASSERT(cmmMiscCountText_tag, unk8, 8);
-OFFSET_ASSERT(cmmMiscCountText_tag, total, 12);
+    s32 textHash; ///< 0x0
+    s32 itemId; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    s32 total; ///< 0xC
+} cmmMiscCountText;
+SIZE_ASSERT(cmmMiscCountText, 16);
+OFFSET_ASSERT(cmmMiscCountText, textHash, 0);
+OFFSET_ASSERT(cmmMiscCountText, itemId, 4);
+OFFSET_ASSERT(cmmMiscCountText, unk8, 8);
+OFFSET_ASSERT(cmmMiscCountText, total, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-cmmMiscCountText_tag *cmmMiscAddCount(s64 a1, s32 a1_);
+cmmMiscCountText *cmmMiscAddCount(s64 a1, s32 a1_);
 u32 cmmMiscGetCount(s64 id);
 void cmmMiscSetComplete(u32 a0);
 u8 cmmMiscGetComplete(s64 id);

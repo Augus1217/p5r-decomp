@@ -3,70 +3,75 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
 struct _scene_start_panel_doubt_type
 {
-    s32 doubtNum;
-    s32 doubt[3];
+    s32 doubtNum; ///< 0x0
+    s32 doubt[3]; ///< 0x4
 };
 SIZE_ASSERT(_scene_start_panel_doubt_type, 16);
 OFFSET_ASSERT(_scene_start_panel_doubt_type, doubtNum, 0);
 OFFSET_ASSERT(_scene_start_panel_doubt_type, doubt, 4);
 
+/// Size 0x2C.
 struct _scene_start_panel_fcl_open_type
 {
-    s32 fclNum;
-    s32 fcl[10];
+    s32 fclNum; ///< 0x0
+    s32 fcl[10]; ///< 0x4
 };
 SIZE_ASSERT(_scene_start_panel_fcl_open_type, 44);
 OFFSET_ASSERT(_scene_start_panel_fcl_open_type, fclNum, 0);
 OFFSET_ASSERT(_scene_start_panel_fcl_open_type, fcl, 4);
 
+/// Size 0x1C.
 struct _scene_start_panel_giwaku_type
 {
-    s32 giwakuNum;
-    s32 giwaku[3];
-    s32 giwakuCount[3];
+    s32 giwakuNum; ///< 0x0
+    s32 giwaku[3]; ///< 0x4
+    s32 giwakuCount[3]; ///< 0x10
 };
 SIZE_ASSERT(_scene_start_panel_giwaku_type, 28);
 OFFSET_ASSERT(_scene_start_panel_giwaku_type, giwakuNum, 0);
 OFFSET_ASSERT(_scene_start_panel_giwaku_type, giwaku, 4);
 OFFSET_ASSERT(_scene_start_panel_giwaku_type, giwakuCount, 16);
 
+/// Size 0x2C.
 struct _scene_start_panel_quest_type
 {
-    s32 questNum;
-    s32 quest[10];
+    s32 questNum; ///< 0x0
+    s32 quest[10]; ///< 0x4
 };
 SIZE_ASSERT(_scene_start_panel_quest_type, 44);
 OFFSET_ASSERT(_scene_start_panel_quest_type, questNum, 0);
 OFFSET_ASSERT(_scene_start_panel_quest_type, quest, 4);
 
+/// Size 0x104.
 struct _scene_start_panel_type
 {
-    s32 mode;
-    s32 type;
-    s32 timeLimit;
-    f32 x;
-    f32 y;
-    s32 alpha;
-    u8 exit;
-    u8 unk19[3];
-    s32 cur;
-    s32 max;
-    s32 result[10];
-    u8 ninchi;
-    u8 gotoHome;
-    u8 sleep;
-    u8 partTimeJob;
-    u8 benkyou;
-    u8 TV;
-    u8 outside;
-    u8 dungeon;
-    _scene_start_panel_quest_type quest;
-    _scene_start_panel_fcl_open_type fcl;
-    _scene_start_panel_fcl_open_type selectFcl;
-    _scene_start_panel_doubt_type doubt;
-    _scene_start_panel_giwaku_type giwaku;
+    s32 mode; ///< 0x0
+    s32 type; ///< 0x4
+    s32 timeLimit; ///< 0x8
+    f32 x; ///< 0xC
+    f32 y; ///< 0x10
+    s32 alpha; ///< 0x14
+    u8 exit; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    s32 cur; ///< 0x1C
+    s32 max; ///< 0x20
+    s32 result[10]; ///< 0x24
+    u8 ninchi; ///< 0x4C
+    u8 gotoHome; ///< 0x4D
+    u8 sleep; ///< 0x4E
+    u8 partTimeJob; ///< 0x4F
+    u8 benkyou; ///< 0x50
+    u8 TV; ///< 0x51
+    u8 outside; ///< 0x52
+    u8 dungeon; ///< 0x53
+    _scene_start_panel_quest_type quest; ///< 0x54
+    _scene_start_panel_fcl_open_type fcl; ///< 0x80
+    _scene_start_panel_fcl_open_type selectFcl; ///< 0xAC
+    _scene_start_panel_doubt_type doubt; ///< 0xD8
+    _scene_start_panel_giwaku_type giwaku; ///< 0xE8
 };
 SIZE_ASSERT(_scene_start_panel_type, 260);
 OFFSET_ASSERT(_scene_start_panel_type, mode, 0);
@@ -94,64 +99,65 @@ OFFSET_ASSERT(_scene_start_panel_type, selectFcl, 172);
 OFFSET_ASSERT(_scene_start_panel_type, doubt, 216);
 OFFSET_ASSERT(_scene_start_panel_type, giwaku, 232);
 
-struct scnStartPanelDispData_tag
+/// Size 0xB0.
+typedef struct scnStartPanelDispData_tag
 {
-    u8 unk0[4];
-    s32 mode;
-    s32 meetingNum;
-    f32 posX;
-    f32 posY;
-    s32 dispNo;
-    u8 unk18[4];
-    f32 scale;
-    u8 unk20[44];
-    u8 isShown;
-    u8 isSelected;
-    u8 isFocus;
-    u8 isBlink;
-    u8 isLocked;
-    u8 isNew;
-    u8 isDone;
-    u8 unk53[1];
-    s32 dispNum;
-    u8 unk58[40];
-    s32 itemCount;
-    u8 unk84[40];
-    s32 rowNum;
-};
-SIZE_ASSERT(scnStartPanelDispData_tag, 176);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk0, 0);
-OFFSET_ASSERT(scnStartPanelDispData_tag, mode, 4);
-OFFSET_ASSERT(scnStartPanelDispData_tag, meetingNum, 8);
-OFFSET_ASSERT(scnStartPanelDispData_tag, posX, 12);
-OFFSET_ASSERT(scnStartPanelDispData_tag, posY, 16);
-OFFSET_ASSERT(scnStartPanelDispData_tag, dispNo, 20);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk18, 24);
-OFFSET_ASSERT(scnStartPanelDispData_tag, scale, 28);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk20, 32);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isShown, 76);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isSelected, 77);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isFocus, 78);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isBlink, 79);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isLocked, 80);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isNew, 81);
-OFFSET_ASSERT(scnStartPanelDispData_tag, isDone, 82);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk53, 83);
-OFFSET_ASSERT(scnStartPanelDispData_tag, dispNum, 84);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk58, 88);
-OFFSET_ASSERT(scnStartPanelDispData_tag, itemCount, 128);
-OFFSET_ASSERT(scnStartPanelDispData_tag, unk84, 132);
-OFFSET_ASSERT(scnStartPanelDispData_tag, rowNum, 172);
+    u8 unk0[4]; ///< 0x0
+    s32 mode; ///< 0x4
+    s32 meetingNum; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    s32 dispNo; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    f32 scale; ///< 0x1C
+    u8 unk20[44]; ///< 0x20
+    u8 isShown; ///< 0x4C
+    u8 isSelected; ///< 0x4D
+    u8 isFocus; ///< 0x4E
+    u8 isBlink; ///< 0x4F
+    u8 isLocked; ///< 0x50
+    u8 isNew; ///< 0x51
+    u8 isDone; ///< 0x52
+    u8 unk53[1]; ///< 0x53
+    s32 dispNum; ///< 0x54
+    u8 unk58[40]; ///< 0x58
+    s32 itemCount; ///< 0x80
+    u8 unk84[40]; ///< 0x84
+    s32 rowNum; ///< 0xAC
+} scnStartPanelDispData;
+SIZE_ASSERT(scnStartPanelDispData, 176);
+OFFSET_ASSERT(scnStartPanelDispData, unk0, 0);
+OFFSET_ASSERT(scnStartPanelDispData, mode, 4);
+OFFSET_ASSERT(scnStartPanelDispData, meetingNum, 8);
+OFFSET_ASSERT(scnStartPanelDispData, posX, 12);
+OFFSET_ASSERT(scnStartPanelDispData, posY, 16);
+OFFSET_ASSERT(scnStartPanelDispData, dispNo, 20);
+OFFSET_ASSERT(scnStartPanelDispData, unk18, 24);
+OFFSET_ASSERT(scnStartPanelDispData, scale, 28);
+OFFSET_ASSERT(scnStartPanelDispData, unk20, 32);
+OFFSET_ASSERT(scnStartPanelDispData, isShown, 76);
+OFFSET_ASSERT(scnStartPanelDispData, isSelected, 77);
+OFFSET_ASSERT(scnStartPanelDispData, isFocus, 78);
+OFFSET_ASSERT(scnStartPanelDispData, isBlink, 79);
+OFFSET_ASSERT(scnStartPanelDispData, isLocked, 80);
+OFFSET_ASSERT(scnStartPanelDispData, isNew, 81);
+OFFSET_ASSERT(scnStartPanelDispData, isDone, 82);
+OFFSET_ASSERT(scnStartPanelDispData, unk53, 83);
+OFFSET_ASSERT(scnStartPanelDispData, dispNum, 84);
+OFFSET_ASSERT(scnStartPanelDispData, unk58, 88);
+OFFSET_ASSERT(scnStartPanelDispData, itemCount, 128);
+OFFSET_ASSERT(scnStartPanelDispData, unk84, 132);
+OFFSET_ASSERT(scnStartPanelDispData, rowNum, 172);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *sceneStartPanelProc(gfdTask_tag *id, f32 dltTime);
-void sceneStartPanelDell(gfdTask_tag *id);
-gfdTask_tag *startSceneStartPanel2(void);
+void *sceneStartPanelProc(gfdTask *id, f32 dltTime);
+void sceneStartPanelDell(gfdTask *id);
+gfdTask *startSceneStartPanel2(void);
 s64 syncSceneStartPanel(void);
 void todoSelectHoukago(_scene_start_panel_type *work);
-void sceneStartPanelDispCB(void *data, scnStartPanelDispData_tag *a1);
+void sceneStartPanelDispCB(void *data, scnStartPanelDispData *a1);
 void cmmSuddenDeathUpdateEveryDay(void);
 void setFlagSuddenDeath(s32 cmmSdnDthID);
 void cmmSuddenDeathResetFlag(void);
@@ -166,9 +172,9 @@ void scrLifesimSetImageNop(void);
 void scrLifesimShowBustupNop(void);
 void scrLifesimHideBustupNop(void);
 void scrLifesimMouseAnimEnableNop(void);
-s64 itfStartTutorialLoad(gfdTask_tag *a0);
-s64 itfMesManagerLoadTable(gfdTask_tag *a0);
-s64 fldTaskWorkFree(gfdTask_tag *a0);
+s64 itfStartTutorialLoad(gfdTask *a0);
+s64 itfMesManagerLoadTable(gfdTask *a0);
+s64 fldTaskWorkFree(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -3,13 +3,14 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
 struct evtCmd_SKY_FILTER_GB_t
 {
-    u8 Visible;
-    u8 unk1[3];
-    s32 BlendMode;
-    f32 Alpha;
-    s32 ID;
+    u8 Visible; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 BlendMode; ///< 0x4
+    f32 Alpha; ///< 0x8
+    s32 ID; ///< 0xC
 };
 SIZE_ASSERT(evtCmd_SKY_FILTER_GB_t, 16);
 OFFSET_ASSERT(evtCmd_SKY_FILTER_GB_t, Visible, 0);
@@ -18,12 +19,13 @@ OFFSET_ASSERT(evtCmd_SKY_FILTER_GB_t, BlendMode, 4);
 OFFSET_ASSERT(evtCmd_SKY_FILTER_GB_t, Alpha, 8);
 OFFSET_ASSERT(evtCmd_SKY_FILTER_GB_t, ID, 12);
 
+/// Size 0x20.
 struct evtCommandInfo_t
 {
-    evtFileCommandCode_t *pCommandCode;
-    evtCommandData_t *pCommandData;
-    void *pFileParamControl;
-    void *pEditorCommandData;
+    evtFileCommandCode_t *pCommandCode; ///< 0x0
+    evtCommandData_t *pCommandData; ///< 0x8
+    void *pFileParamControl; ///< 0x10
+    void *pEditorCommandData; ///< 0x18
 };
 SIZE_ASSERT(evtCommandInfo_t, 32);
 OFFSET_ASSERT(evtCommandInfo_t, pCommandCode, 0);
@@ -31,20 +33,21 @@ OFFSET_ASSERT(evtCommandInfo_t, pCommandData, 8);
 OFFSET_ASSERT(evtCommandInfo_t, pFileParamControl, 16);
 OFFSET_ASSERT(evtCommandInfo_t, pEditorCommandData, 24);
 
-struct evtCommandSkyFilterState_tag
+/// Size 0x10.
+typedef struct evtCommandSkyFilterState_tag
 {
-    u8 visible;
-    u8 unk1[3];
-    s32 skyIndex;
-    f32 alpha;
-    s32 blendType;
-};
-SIZE_ASSERT(evtCommandSkyFilterState_tag, 16);
-OFFSET_ASSERT(evtCommandSkyFilterState_tag, visible, 0);
-OFFSET_ASSERT(evtCommandSkyFilterState_tag, unk1, 1);
-OFFSET_ASSERT(evtCommandSkyFilterState_tag, skyIndex, 4);
-OFFSET_ASSERT(evtCommandSkyFilterState_tag, alpha, 8);
-OFFSET_ASSERT(evtCommandSkyFilterState_tag, blendType, 12);
+    u8 visible; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 skyIndex; ///< 0x4
+    f32 alpha; ///< 0x8
+    s32 blendType; ///< 0xC
+} evtCommandSkyFilterState;
+SIZE_ASSERT(evtCommandSkyFilterState, 16);
+OFFSET_ASSERT(evtCommandSkyFilterState, visible, 0);
+OFFSET_ASSERT(evtCommandSkyFilterState, unk1, 1);
+OFFSET_ASSERT(evtCommandSkyFilterState, skyIndex, 4);
+OFFSET_ASSERT(evtCommandSkyFilterState, alpha, 8);
+OFFSET_ASSERT(evtCommandSkyFilterState, blendType, 12);
 
 #ifdef __cplusplus
 extern "C" {
@@ -53,7 +56,7 @@ evtCommandInfo_t *evtGetCommandInfo_TEX_REGISTER(void);
 evtCommandInfo_t *evtGetCommandInfo_TEX_COLOR(void);
 evtCommandInfo_t *evtGetCommandInfo_TEX_SCALE(void);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_SET(void);
-bool evtCommandIsActive(evtRequest_tag *a0);
+bool evtCommandIsActive(evtRequest *a0);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_DISP(void);
 evtCommandInfo_t *evtGetCommandInfo_FIELD_OBJ_ANIM_BASE(void);
 evtCommandInfo_t *evtGetCommandInfo_CHAPTER(void);
@@ -81,7 +84,7 @@ evtCommandInfo_t *evtGetCommandInfo_ENV_OUTLINE(void);
 evtCommandInfo_t *evtGetCommandInfo_ENV_BGCOLOR(void);
 evtCommandInfo_t *evtGetCommandInfo_ENV_PHYSICS(void);
 evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_RADIAL(void);
-s64 evtCommandGetSkyFilterState(evtCommandSkyFilterState_tag *a0);
+s64 evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0);
 s64 evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *a0);
 evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_NOISE(void);
 evtCommandInfo_t *evtGetCommandInfo_PFX_BLUR_DISTORT(void);

@@ -3,4 +3,4 @@
 
 INCLUDE_ASM(evtCommandRequest_MODEL_ROTATE); // char evtCommandRequest_MODEL_ROTATE(evtCommandWork_s *work)
 INCLUDE_ASM(evtCommandUpdate_MODEL_ROTATE); // unsigned int evtCommandUpdate_MODEL_ROTATE(evtCommandWork_s *work)
-INCLUDE_ASM(evtCommandDestroy_MODEL_ROTATE); // void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate_tag *)
+INCLUDE_ASM(evtCommandDestroy_MODEL_ROTATE); // void evtCommandDestroy_MODEL_ROTATE(evtCommandArgDestroyRotate *)

@@ -3,38 +3,41 @@
 #include "types.h"
 #include "forward.h"
 
-struct utlMoverHandleState_tag
+/// Size 0x10.
+typedef struct utlMoverHandleState_tag
 {
-    s64 pSelf;
-    s32 flags;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(utlMoverHandleState_tag, 16);
-OFFSET_ASSERT(utlMoverHandleState_tag, pSelf, 0);
-OFFSET_ASSERT(utlMoverHandleState_tag, flags, 8);
+    s64 pSelf; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} utlMoverHandleState;
+SIZE_ASSERT(utlMoverHandleState, 16);
+OFFSET_ASSERT(utlMoverHandleState, pSelf, 0);
+OFFSET_ASSERT(utlMoverHandleState, flags, 8);
 
-struct utlMoverHandle_tag
+/// Size 0x10.
+typedef struct utlMoverHandle_tag
 {
-    s64 pSelf;
-    u8 flags;
-    u8 pad_9[7];
-};
-SIZE_ASSERT(utlMoverHandle_tag, 16);
-OFFSET_ASSERT(utlMoverHandle_tag, pSelf, 0);
-OFFSET_ASSERT(utlMoverHandle_tag, flags, 8);
+    s64 pSelf; ///< 0x0
+    u8 flags; ///< 0x8
+    u8 pad_9[7]; ///< 0x9
+} utlMoverHandle;
+SIZE_ASSERT(utlMoverHandle, 16);
+OFFSET_ASSERT(utlMoverHandle, pSelf, 0);
+OFFSET_ASSERT(utlMoverHandle, flags, 8);
 
+/// Size 0x30.
 struct utlMoverWork_s
 {
-    void *Addr;
-    s32 Flags;
-    f32 Ratio;
-    s32 InterpParam;
-    f32 TimeCount;
-    f32 TimeMax;
-    f32 TimeAdd;
-    f32 FrameRate;
-    s32 UserType;
-    void *hCalcList;
+    void *Addr; ///< 0x0
+    s32 Flags; ///< 0x8
+    f32 Ratio; ///< 0xC
+    s32 InterpParam; ///< 0x10
+    f32 TimeCount; ///< 0x14
+    f32 TimeMax; ///< 0x18
+    f32 TimeAdd; ///< 0x1C
+    f32 FrameRate; ///< 0x20
+    s32 UserType; ///< 0x24
+    void *hCalcList; ///< 0x28
 };
 SIZE_ASSERT(utlMoverWork_s, 48);
 OFFSET_ASSERT(utlMoverWork_s, Addr, 0);
@@ -61,15 +64,15 @@ s64 utlMoverSetParamHermite(utlMoverWork_s *a1, char a1_, char a3, s32 a4, f32 a
 s64 utlMoverSetParamEase(utlMoverWork_s *a1, s32 a1_, f32 a3);
 s32 utlMoverSetParamStoF(utlMoverWork_s *a_hMover, f32 a_TimeMax, s32 a_UserType);
 s64 utlMoverUpdate(utlMoverWork_s *a0, f32 a1);
-s64 utlMoverIsRunning(utlMoverHandle_tag *a0);
-s64 utlMoverIsFinished(utlMoverHandleState_tag *a0);
+s64 utlMoverIsRunning(utlMoverHandle *a0);
+s64 utlMoverIsFinished(utlMoverHandleState *a0);
 f32 utlMoverGetRatio(utlMoverWork_s *a0);
 f32 utlMoverGetCalcRatio(utlMoverWork_s *a0, f32 a1, f32 a2);
 s32 utlMoverGetUserType(utlMoverWork_s *a_hMover);
 f32 utlMoverGetTimeMax(utlMoverWork_s *a_hMover);
 f32 utlMoverGetTimeCount(utlMoverWork_s *a_hMover);
 void utlMoverSetTimeAdd(utlMoverWork_s *a_hMover, f32 a_TimeAdd);
-void utlMoverSetTimeStep(utlMoverHandle_tag *a0, f32 a1);
+void utlMoverSetTimeStep(utlMoverHandle *a0, f32 a1);
 void utlMoverSetLoop(utlMoverWork_s *a_hMover, char a_bLoop);
 char utlMoverAddItem(utlMoverWork_s *a_hMover, u32 a_ItemID, f32 a_StartNum, f32 a_EndNum);
 f32 utlMoverGetItemResult(utlMoverWork_s *a_hMover, u32 a_ItemID);

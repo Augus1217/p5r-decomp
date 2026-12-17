@@ -6,10 +6,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *startDayChange(s32 from, s32 to);
-s64 cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam_tag *arg);
+gfdTask *startDayChange(s32 from, s32 to);
+s64 cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg);
 s64 cldAnotherWorldCheck(void);
-gfdTask_tag *startTimeChange(s32 from, s32 to);
+gfdTask *startTimeChange(s32 from, s32 to);
 s32 cldAnotherWorldStartSync(void);
 #ifdef __cplusplus
 }

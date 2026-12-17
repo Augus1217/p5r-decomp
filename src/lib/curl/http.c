@@ -29,4 +29,4 @@ INCLUDE_ASM(Curl_add_timecondition); // int Curl_add_timecondition(struct Curl_e
 INCLUDE_ASM(expect100); // __int64 expect100(struct connectdata *conn, __int64 data, __int64 req)
 INCLUDE_ASM(Curl_http_readwrite_headers); // int Curl_http_readwrite_headers(struct Curl_easy *, struct connectdata *, __int64 *, bool *)
 INCLUDE_ASM(header_append); // __int64 header_append(struct Curl_easy *data, struct SingleRequest *k, size_t length)
-INCLUDE_ASM(checkprotoprefix); // __int64 checkprotoprefix(struct Curl_easy *data, struct connectdata *conn, const char *s, unsigned __int64 len)
+INCLUDE_ASM(checkprotoprefix); // __int64 checkprotoprefix(struct Curl_easy *data, struct connectdata *conn, const char *s)

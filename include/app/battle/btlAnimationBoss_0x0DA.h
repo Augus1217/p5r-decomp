@@ -6,20 +6,14 @@
 #include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace animation { 
-struct Boss_0x0DA_fields
+/// Size 0x228.
+class Boss_0x0DA : public Enemy
 {
-    btl_animation_Enemy_fields base;
-};
-} }
-SIZE_ASSERT(btl_animation_Boss_0x0DA_fields, 544);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_fields, base, 0);
-
-namespace btl { namespace animation { 
-struct Boss_0x0DA
-{
-    btl_animation_Boss_0x0DA_fields fields;
-    Boss_0x0DA(gfw::SmartPointer<btl_Unit> a0);
-    virtual ~Boss_0x0DA();
+public:
+    virtual s64 ExistsProvoke() = 0;
+    virtual gfdAnimController *GetAnimController() = 0;
+    Boss_0x0DA(gfw::SmartPointer<btl::Unit> a0);
+    ~Boss_0x0DA();
     s64 IsActionState();
     s64 AllowsBlend();
     s64 PlayActionAnim(char a0, char a1, long double a2, long double a3, long double a4);
@@ -37,566 +31,105 @@ struct Boss_0x0DA
     bool IsVictoryState();
     void PlayTurnAnim();
     f64 GetTurnAnimLength();
-    s64 ExistsProvoke();
     s64 Death(char a0, char a1, long double a2, long double a3, double a4, long double a5);
     bool IsDeathState();
     u32 *DownWait(char a0, char a1);
     s64 PlayDownAnim(char a0, long a1, long double a2, long double a3);
     s64 IsDownState();
-    s64 PlayIndexedAnim(int a0, char a1, char a2, gfw_Vec3*scale, char a4, char a5);
+    s64 PlayIndexedAnim(int a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
     void UpdateAnimBlend();
-    void GetAnimController();
 };
 } }
-SIZE_ASSERT(btl_animation_Boss_0x0DA, 552);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA, fields, 8);
+SIZE_ASSERT(btl::animation::Boss_0x0DA, 552);
 
-namespace btl { namespace animation { 
-struct Boss_0x0DAC_vtbl
+/// Size 0x10.
+typedef struct btlActionHolderEntry_tag
 {
-    u8 unk0[40];
-    s64 unk28;
-    u8 unk30[504];
-    s64 unk228;
-    u8 unk230[936];
-    s64 unk5d8;
-    u8 unk5e0[32];
-    s64 unk600;
-    s64 unk608;
-};
-} }
-SIZE_ASSERT(btl_animation_Boss_0x0DAC_vtbl, 1552);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk0, 0);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk28, 40);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk30, 48);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk228, 552);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk230, 560);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk5d8, 1496);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk5e0, 1504);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk600, 1536);
-OFFSET_ASSERT(btl_animation_Boss_0x0DAC_vtbl, unk608, 1544);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionHolderEntry;
+SIZE_ASSERT(btlActionHolderEntry, 16);
+OFFSET_ASSERT(btlActionHolderEntry, unk0, 0);
+OFFSET_ASSERT(btlActionHolderEntry, unk8, 8);
 
-namespace btl { namespace animation { 
-struct Boss_0x0DA_vtbl
+/// Size 0x10.
+typedef struct btlActionHolderListNode_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(s64, s64, long double, long double);
-    void(*Wait)(long double, char, long double, char);
-    bool(*IsActionState)(void);
-    s64(*AllowsBlend)(void);
-    s64(*PlayActionAnim)(char, char, long double, long double, long double);
-    s64(*IsIdle)(void);
-    s64(*PlayActionAnimDefault)(char, char);
-    s64(*IsDeathAnimEnd)(void);
-    s64(*IsDeathAnimPlaying)(void);
-    s64(*PlayActionAnimBlend)(char, char, long double, long double, long double);
-    s64(*btlAnimationUnit_IsDown)(void);
-    s64(*GetStepDistance)(void);
-    bool(*IsGuardState)(void);
-    s64(*Dodge)(char, char);
-    bool(*IsDodge)(void);
-    s64(*SetIdle)(char, char, long double, long double, long double);
-    s64(*IsReactionPlaying)(void);
-    s64(*PlayIdleAnim)(char);
-    bool(*IsMoveState)(void);
-    s64(*Dizzy)(char);
-    bool(*IsDizzy)(void);
-    s64(*Escape)(void);
-    s64(*Charge)(char, long double, long double, long double);
-    bool(*IsCharge)(void);
-    s64(*Counter)(char, long double, long double, long double);
-    bool(*IsCounter)(void);
-    s64(*Defend)(char, long double, long double, long double);
-    s64(*Attack)(s32, char, char, long double, long double, long double);
-    bool(*IsAttackState)(s32);
-    s64(*GetAttackTime)(s32);
-    s64(*GetAttackSpeed)(void *);
-    s64(*PlayMoveAnim)(char, gfw_Vec3 *, long double, long double);
-    s64(*IsSkillState)(void);
-    s64(*Fire)(char, long double);
-    f32(*GetFireTime)(f32);
-    s64(*Jump)(char, long double, long double);
-    s64(*GetJumpTime)(void);
-    s64(*CanJump)(void);
-    s64(*PlayIdleAnimDefault)(char, long double, long double);
-    s64(*IsVictoryState)(void);
-    s64(*Stun)(void);
-    s64(*Down)(char, long double, long double);
-    s64(*DownEnd)(char, long double, long double);
-    bool(*Enemy_IsDown)(void);
-    s64(*PlayTurnAnim)(s64, char);
-    s64(*GetTurnAnimLength)(void);
-    s64(*GetBackStepDistance)(void);
-    bool(*IsBackStep)(void);
-    s64(*Enemy_SkillBegin)(char);
-    bool(*Enemy_IsSkillBegin)(void);
-    s64(*Enemy_SkillChant)(char);
-    bool(*Enemy_IsSkillChant)(void);
-    s64(*Enemy_SkillChantReturn)(char);
-    s64(*Enemy_SkillShot)(char);
-    bool(*Enemy_IsSkillShot)(void);
-    s64(*Enemy_SkillWait)(char);
-    bool(*Enemy_IsSkillWait)(void);
-    s64(*Enemy_SkillEnd)(char);
-    s64(*Item)(char);
-    bool(*IsItem)(void);
-    s64(*Persona)(char, long double, long double);
-    bool(*IsPersona)(void);
-    s64(*Provoke)(char, char, long double, long double);
-    bool(*IsProvoke)(void);
-    s64(*ExistsProvoke)(void);
-    s64(*Guard)(char, char, long double, long double);
-    s64(*IsGuard)(void);
-    void(*Death)(long double, char, long double, char);
-    bool(*IsDeathState)(void);
-    s64(*Revival)(char, long double, long double);
-    s64(*Victory)(char, long double, long double);
-    s64(*VictoryAlone)(char, long double, long double);
-    s64(*VictoryWait)(char, char, long double, long double);
-    s64(*DownLarge)(s64, char, long double, long double);
-    s64(*GetDownLargeDistance)(void);
-    s64(*DownWait)(char, char, long double, f64, long double);
-    s64(*DownSmall)(char, long double, long double);
-    bool(*IsDownSmall)(void);
-    s64(*PlayDownAnim)(char, gfw_Vec3 *, long double, long double);
-    bool(*IsDownState)(void);
-    s64(*Avoid)(char, long double, long double);
-    s64(*AvoidEnd)(char, long double, long double);
-    s64(*Damage)(char, long double, long double);
-    s64(*DamageLarge)(char, long double, long double);
-    s64(*PlayGuardAnim)(char, long double, long double);
-    s64(*GuardDamage)(char, long double, long double);
-    u64 *(*Recover)(char);
-    u64 *(*RecoverLarge)(char, char, long double, long double);
-    s64(*RecoverEnd)(long double, long double);
-    s64(*IsRecovered)(void);
-    s64(*SkillBegin)(char);
-    bool(*btlAnimationUnit_IsSkillBegin)(void);
-    s64(*SkillChant)(char);
-    bool(*btlAnimationUnit_IsSkillChant)(void);
-    s64(*SkillShot)(char);
-    bool(*btlAnimationUnit_IsSkillShot)(void);
-    s64(*SkillWait)(char);
-    bool(*btlAnimationUnit_IsSkillWait)(void);
-    s64(*SkillEnd)(char);
-    bool(*IsSkillEnd)(void);
-    s64(*GuardExtension)(char);
-    bool(*IsGuardExtension)(void);
-    s64(*IsSkillAnim)(void);
-    s64(*PersonaCall)(char);
-    s64(*SkillChantReturn)(char, long double, long double, long double);
-    s64(*PlayDeathAnim)(char, long double, long double);
-    s64(*Resurrect)(char);
-    s64(*VictoryPose)(char);
-    s64(*VictoryLoop)(char, long double, long double, long double);
-    bool(*IsDeath)(void);
-    s64(*IsDownWait)(void);
-    bool(*IsRevival)(void);
-    bool(*IsPersonaCall)(void);
-    bool(*IsVictory)(void);
-    s64(*PlayFaceAnimHold)(char, long double, long double, long double);
-    s64(*PlayFaceAnimHoldBlend)(char, long double, long double);
-    s64(*PlayFaceAnimDefault)(char);
-    s64(*PlayFaceAnimLoop)(char);
-    s64(*PlayFaceAnimRepeat)(char);
-    s64(*PlayFaceAnimShort)(char);
-    bool(*IsFaceAnimShort)(void);
-    s64(*GetFaceAnimValue)(void);
-    s64(*PlayFaceAnimHero)(char, long double, long double);
-    s64(*PlayFaceAnimMid)(char);
-    s64(*PlayFaceAnimEnd)(char);
-    bool(*IsFaceAnimMid)(void);
-    s64(*PlayFaceAnimLast)(char);
-    s64(*PlayFaceAnimSelectA)(s32);
-    s64(*PlayFaceAnimSelectB)(s32);
-    s64(*PlayFaceAnimSelectC)(s32);
-    bool(*IsFaceAnimMidCheck)(void);
-    s64(*PlayFaceAnimSimpleB)(char);
-    s64(*PlayFaceAnimSimpleC)(char);
-    s64(*PlayFaceAnimSimpleD)(char);
-    s64(*PlayFaceAnimSimpleE)(char);
-    s64(*PlayFaceAnimArg)(char, s64);
-    bool(*IsFaceAnimArg)(void);
-    s64(*PlayIndexedAnim)(s32, char, char, s64, char, char);
-    s64(*PlayFaceAnimSimpleF)(char);
-    bool(*IsFaceAnimSimpleF)(void);
-    s64(*PlayFaceAnimSimpleG)(char);
-    bool(*IsFaceAnimSimpleG)(void);
-    s64(*PlayFaceAnimId12)(char);
-    s64(*PlayFaceAnimId80)(char);
-    void(*FaceReset)(long double, char);
-    s64(*ResetFaceFlagA)(void);
-    s64(*ResetFaceFlagB)(void);
-    s64(*PlayFaceParamA)(char, long double, long double, long double, long double);
-    s64(*PlayFaceParamB)(char, long double, long double, long double, long double);
-    s64(*PlayFaceParamC)(char, long double, long double, long double, long double);
-    s64(*PlayFaceParamD)(char, long double, long double, long double, long double);
-    bool(*IsFaceIdle)(void);
-    s64(*PlayFaceParamE)(char, long double, long double, long double, long double);
-    s64(*PlayFaceParamF)(char, long double, long double, long double, long double);
-    s64(*PlayFaceParamG)(char);
-    s64(*PlayExtraMotionA)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionB)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionC)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionD)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionE)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionF)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionG)(void);
-    s64(*PlayExtraMotionH)(void);
-    s64(*PlayExtraMotionI)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionJ)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionK)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionL)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionM)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionN)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionO)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionP)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionQ)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionR)(char, long double, long double, long double, long double);
-    s64(*PlayExtraMotionS)(char, long double, long double, long double, long double);
-    s64(*UpdateAnimBlend)(void);
-    s64(*GetAnimController)(void);
-    s64(*AnimationGetFlag)(s64);
-    s64(*AnimationSetFlag)(s64, s64);
-    f32(*AnimationGetScaledValue)(u32, u8);
-    s64(*AnimationSetValue)(s64, s64, f32);
-    f64(*AnimationGetTime)(s64);
-    s64(*AnimationSetTime)(s64, f32);
-    f32(*AnimationGetScaledTime)(u32);
-    s64(*AnimationSetScaledTime)(s64, f32);
-    s64(*AnimationDisableEntries)(void);
-    s64(*AnimationDisableExtraEntries)(void);
-    s64(*Set)(s32, char, char, char, gfw_Vec3 *, char, char, f32, f32, f32, char, char);
-    void(*Additional)(u16, u32, f32, f32, char, char, f32, f32);
-    s64(*AnimationAddEntry)(char, f32);
-    f32(*GetDistance)(u32);
-    long double(*AnimationUpdateActor)(u32);
-    s64(*AnimationGetFirstValue)(void);
-    s64(*AnimationGetNo)(void);
-    s64(*GetAdditionalNo)(u16);
-    f32(*GetCurrentTime)(void);
-    f32(*GetDuration)(void);
-    long double(*GetAdditionalAnimationCurrentTime)(void);
-    long double(*AnimationGetAdditionalDuration)(u16);
-    long double(*AnimationGetAdditionalSpeed)(u16);
-    char(*IsBlending)(void);
-    char(*IsEnd)(void);
-    char(*IsLoop)(void);
-    void(*SetLoop)(char);
-    void(*SetSpeed)(f32);
-    f32(*AnimationGetSpeed)(void);
-    char(*ExistsAnimation)(u32);
-    s64(*AnimationGetCount)(void);
-    s64(*AnimationHasEntry)(s64);
-    void(*Update)(btl_Package *, long double);
-    s64(*IsValid)(void);
-    s64(*SetValid)(char);
-    s64(*SwitchExtensionWait)(void);
-    s64(*IsSwitchExtensionWait)(void);
-    s64(*SwitchExtensionDownWait)(void);
-    s64(*IsSwitchExtensionDownWait)(void);
-    s64(*IsStandby)(void);
-};
-} }
-SIZE_ASSERT(btl_animation_Boss_0x0DA_vtbl, 1736);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Wait, 16);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsActionState, 24);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AllowsBlend, 32);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayActionAnim, 40);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsIdle, 48);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayActionAnimDefault, 56);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDeathAnimEnd, 64);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDeathAnimPlaying, 72);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayActionAnimBlend, 80);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, btlAnimationUnit_IsDown, 88);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetStepDistance, 96);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsGuardState, 104);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Dodge, 112);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDodge, 120);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SetIdle, 128);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsReactionPlaying, 136);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayIdleAnim, 144);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsMoveState, 152);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Dizzy, 160);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDizzy, 168);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Escape, 176);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Charge, 184);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsCharge, 192);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Counter, 200);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsCounter, 208);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Defend, 216);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Attack, 224);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsAttackState, 232);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetAttackTime, 240);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetAttackSpeed, 248);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayMoveAnim, 256);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsSkillState, 264);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Fire, 272);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetFireTime, 280);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Jump, 288);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetJumpTime, 296);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, CanJump, 304);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayIdleAnimDefault, 312);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsVictoryState, 320);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Stun, 328);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Down, 336);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, DownEnd, 344);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_IsDown, 352);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayTurnAnim, 360);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetTurnAnimLength, 368);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetBackStepDistance, 376);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsBackStep, 384);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillBegin, 392);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_IsSkillBegin, 400);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillChant, 408);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_IsSkillChant, 416);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillChantReturn, 424);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillShot, 432);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_IsSkillShot, 440);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillWait, 448);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_IsSkillWait, 456);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Enemy_SkillEnd, 464);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Item, 472);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsItem, 480);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Persona, 488);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsPersona, 496);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Provoke, 504);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsProvoke, 512);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, ExistsProvoke, 520);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Guard, 528);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsGuard, 536);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Death, 544);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDeathState, 552);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Revival, 560);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Victory, 568);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, VictoryAlone, 576);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, VictoryWait, 584);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, DownLarge, 592);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetDownLargeDistance, 600);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, DownWait, 608);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, DownSmall, 616);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDownSmall, 624);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayDownAnim, 632);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDownState, 640);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Avoid, 648);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AvoidEnd, 656);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Damage, 664);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, DamageLarge, 672);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayGuardAnim, 680);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GuardDamage, 688);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Recover, 696);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, RecoverLarge, 704);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, RecoverEnd, 712);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsRecovered, 720);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillBegin, 728);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, btlAnimationUnit_IsSkillBegin, 736);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillChant, 744);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, btlAnimationUnit_IsSkillChant, 752);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillShot, 760);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, btlAnimationUnit_IsSkillShot, 768);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillWait, 776);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, btlAnimationUnit_IsSkillWait, 784);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillEnd, 792);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsSkillEnd, 800);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GuardExtension, 808);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsGuardExtension, 816);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsSkillAnim, 824);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PersonaCall, 832);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SkillChantReturn, 840);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayDeathAnim, 848);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Resurrect, 856);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, VictoryPose, 864);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, VictoryLoop, 872);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDeath, 880);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsDownWait, 888);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsRevival, 896);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsPersonaCall, 904);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsVictory, 912);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimHold, 920);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimHoldBlend, 928);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimDefault, 936);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimLoop, 944);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimRepeat, 952);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimShort, 960);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimShort, 968);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetFaceAnimValue, 976);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimHero, 984);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimMid, 992);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimEnd, 1000);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimMid, 1008);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimLast, 1016);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSelectA, 1024);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSelectB, 1032);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSelectC, 1040);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimMidCheck, 1048);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleB, 1056);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleC, 1064);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleD, 1072);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleE, 1080);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimArg, 1088);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimArg, 1096);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayIndexedAnim, 1104);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleF, 1112);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimSimpleF, 1120);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimSimpleG, 1128);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceAnimSimpleG, 1136);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimId12, 1144);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceAnimId80, 1152);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, FaceReset, 1160);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, ResetFaceFlagA, 1168);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, ResetFaceFlagB, 1176);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamA, 1184);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamB, 1192);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamC, 1200);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamD, 1208);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsFaceIdle, 1216);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamE, 1224);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamF, 1232);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayFaceParamG, 1240);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionA, 1248);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionB, 1256);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionC, 1264);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionD, 1272);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionE, 1280);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionF, 1288);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionG, 1296);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionH, 1304);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionI, 1312);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionJ, 1320);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionK, 1328);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionL, 1336);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionM, 1344);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionN, 1352);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionO, 1360);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionP, 1368);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionQ, 1376);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionR, 1384);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, PlayExtraMotionS, 1392);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, UpdateAnimBlend, 1400);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetAnimController, 1408);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetFlag, 1416);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationSetFlag, 1424);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetScaledValue, 1432);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationSetValue, 1440);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetTime, 1448);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationSetTime, 1456);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetScaledTime, 1464);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationSetScaledTime, 1472);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationDisableEntries, 1480);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationDisableExtraEntries, 1488);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Set, 1496);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Additional, 1504);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationAddEntry, 1512);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetDistance, 1520);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationUpdateActor, 1528);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetFirstValue, 1536);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetNo, 1544);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetAdditionalNo, 1552);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetCurrentTime, 1560);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetDuration, 1568);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, GetAdditionalAnimationCurrentTime, 1576);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetAdditionalDuration, 1584);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetAdditionalSpeed, 1592);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsBlending, 1600);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsEnd, 1608);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsLoop, 1616);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SetLoop, 1624);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SetSpeed, 1632);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetSpeed, 1640);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, ExistsAnimation, 1648);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationGetCount, 1656);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, AnimationHasEntry, 1664);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, Update, 1672);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsValid, 1680);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SetValid, 1688);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SwitchExtensionWait, 1696);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsSwitchExtensionWait, 1704);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, SwitchExtensionDownWait, 1712);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsSwitchExtensionDownWait, 1720);
-OFFSET_ASSERT(btl_animation_Boss_0x0DA_vtbl, IsStandby, 1728);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionHolderListNode;
+SIZE_ASSERT(btlActionHolderListNode, 16);
+OFFSET_ASSERT(btlActionHolderListNode, unk0, 0);
+OFFSET_ASSERT(btlActionHolderListNode, unk8, 8);
 
-struct btlActionHolderEntry_tag
+/// Size 0x8.
+typedef struct btlActionHolderList_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionHolderEntry_tag, 16);
-OFFSET_ASSERT(btlActionHolderEntry_tag, unk0, 0);
-OFFSET_ASSERT(btlActionHolderEntry_tag, unk8, 8);
+    btlActionHolderListNode *unk0; ///< 0x0
+} btlActionHolderList;
+SIZE_ASSERT(btlActionHolderList, 8);
+OFFSET_ASSERT(btlActionHolderList, unk0, 0);
 
-struct btlActionHolderListNode_tag
+/// Size 0x10.
+typedef struct btlActionHolderParam_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionHolderListNode_tag, 16);
-OFFSET_ASSERT(btlActionHolderListNode_tag, unk0, 0);
-OFFSET_ASSERT(btlActionHolderListNode_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionHolderParam;
+SIZE_ASSERT(btlActionHolderParam, 16);
+OFFSET_ASSERT(btlActionHolderParam, unk0, 0);
+OFFSET_ASSERT(btlActionHolderParam, unk8, 8);
 
-struct btlActionHolderList_tag
+/// Size 0x38.
+typedef struct btlActionHolderTableRow_tag
 {
-    btlActionHolderListNode_tag *unk0;
-};
-SIZE_ASSERT(btlActionHolderList_tag, 8);
-OFFSET_ASSERT(btlActionHolderList_tag, unk0, 0);
+    u8 unk0[48]; ///< 0x0
+    s64 unk30; ///< 0x30
+} btlActionHolderTableRow;
+SIZE_ASSERT(btlActionHolderTableRow, 56);
+OFFSET_ASSERT(btlActionHolderTableRow, unk0, 0);
+OFFSET_ASSERT(btlActionHolderTableRow, unk30, 48);
 
-struct btlActionHolderParam_tag
+/// Size 0x8.
+typedef struct btlActionHolderTable_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionHolderParam_tag, 16);
-OFFSET_ASSERT(btlActionHolderParam_tag, unk0, 0);
-OFFSET_ASSERT(btlActionHolderParam_tag, unk8, 8);
+    btlActionHolderTableRow *unk0; ///< 0x0
+} btlActionHolderTable;
+SIZE_ASSERT(btlActionHolderTable, 8);
+OFFSET_ASSERT(btlActionHolderTable, unk0, 0);
 
-struct btlActionHolderTableRow_tag
+/// Size 0x58.
+typedef struct btlActionHolder_tag
 {
-    u8 unk0[48];
-    s64 unk30;
-};
-SIZE_ASSERT(btlActionHolderTableRow_tag, 56);
-OFFSET_ASSERT(btlActionHolderTableRow_tag, unk0, 0);
-OFFSET_ASSERT(btlActionHolderTableRow_tag, unk30, 48);
+    u8 unk0[40]; ///< 0x0
+    btlActionHolderEntry *unk28; ///< 0x28
+    btlActionHolderList *unk30; ///< 0x30
+    u8 unk38[16]; ///< 0x38
+    btlActionHolderParam *unk48; ///< 0x48
+    btlActionHolderTable *unk50; ///< 0x50
+} btlActionHolder;
+SIZE_ASSERT(btlActionHolder, 88);
+OFFSET_ASSERT(btlActionHolder, unk0, 0);
+OFFSET_ASSERT(btlActionHolder, unk28, 40);
+OFFSET_ASSERT(btlActionHolder, unk30, 48);
+OFFSET_ASSERT(btlActionHolder, unk38, 56);
+OFFSET_ASSERT(btlActionHolder, unk48, 72);
+OFFSET_ASSERT(btlActionHolder, unk50, 80);
 
-struct btlActionHolderTable_tag
+/// Size 0x228.
+typedef struct btlAnimationUnitHolder_tag
 {
-    btlActionHolderTableRow_tag *unk0;
-};
-SIZE_ASSERT(btlActionHolderTable_tag, 8);
-OFFSET_ASSERT(btlActionHolderTable_tag, unk0, 0);
-
-struct btlActionHolder_tag
-{
-    u8 unk0[40];
-    btlActionHolderEntry_tag *unk28;
-    btlActionHolderList_tag *unk30;
-    u8 unk38[16];
-    btlActionHolderParam_tag *unk48;
-    btlActionHolderTable_tag *unk50;
-};
-SIZE_ASSERT(btlActionHolder_tag, 88);
-OFFSET_ASSERT(btlActionHolder_tag, unk0, 0);
-OFFSET_ASSERT(btlActionHolder_tag, unk28, 40);
-OFFSET_ASSERT(btlActionHolder_tag, unk30, 48);
-OFFSET_ASSERT(btlActionHolder_tag, unk38, 56);
-OFFSET_ASSERT(btlActionHolder_tag, unk48, 72);
-OFFSET_ASSERT(btlActionHolder_tag, unk50, 80);
-
-struct btlAnimationUnitHolder_tag
-{
-    btl_animation_Boss_0x0DAC_vtbl *pVtbl;
-    u8 unk8[24];
-    btlActionHolder_tag *unk20;
-    u8 unk28[512];
-};
-SIZE_ASSERT(btlAnimationUnitHolder_tag, 552);
-OFFSET_ASSERT(btlAnimationUnitHolder_tag, pVtbl, 0);
-OFFSET_ASSERT(btlAnimationUnitHolder_tag, unk8, 8);
-OFFSET_ASSERT(btlAnimationUnitHolder_tag, unk20, 32);
-OFFSET_ASSERT(btlAnimationUnitHolder_tag, unk28, 40);
+    u8 pVtbl[8]; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlActionHolder *unk20; ///< 0x20
+    u8 unk28[512]; ///< 0x28
+} btlAnimationUnitHolder;
+SIZE_ASSERT(btlAnimationUnitHolder, 552);
+OFFSET_ASSERT(btlAnimationUnitHolder, pVtbl, 0);
+OFFSET_ASSERT(btlAnimationUnitHolder, unk8, 8);
+OFFSET_ASSERT(btlAnimationUnitHolder, unk20, 32);
+OFFSET_ASSERT(btlAnimationUnitHolder, unk28, 40);
 
 extern "C" {
-bool btlWorkCheckState(btlAnimationUnitHolder_tag *a0);
+bool btlWorkCheckState(btlAnimationUnitHolder *a0);
 }

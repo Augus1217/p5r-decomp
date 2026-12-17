@@ -3,204 +3,196 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclDrawMatrixPair_tag
+/// Size 0x80.
+typedef struct fclDrawMatrixPair_tag
 {
-    f32 mAAx;
-    f32 mAAy;
-    f32 mAAz;
-    f32 mAAw;
-    f32 mABx;
-    f32 mABy;
-    f32 mABz;
-    f32 mABw;
-    f32 mACx;
-    f32 mACy;
-    f32 mACz;
-    f32 mACw;
-    f32 mADx;
-    f32 mADy;
-    f32 mADz;
-    f32 mADw;
-    f32 mBAx;
-    f32 mBAy;
-    f32 mBAz;
-    f32 mBAw;
-    f32 mBBx;
-    f32 mBBy;
-    f32 mBBz;
-    f32 mBBw;
-    f32 mBCx;
-    f32 mBCy;
-    f32 mBCz;
-    f32 mBCw;
-    f32 mBDx;
-    f32 mBDy;
-    f32 mBDz;
-    f32 mBDw;
-};
-SIZE_ASSERT(fclDrawMatrixPair_tag, 128);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mAAx, 0);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mAAy, 4);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mAAz, 8);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mAAw, 12);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mABx, 16);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mABy, 20);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mABz, 24);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mABw, 28);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mACx, 32);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mACy, 36);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mACz, 40);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mACw, 44);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mADx, 48);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mADy, 52);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mADz, 56);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mADw, 60);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBAx, 64);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBAy, 68);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBAz, 72);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBAw, 76);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBBx, 80);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBBy, 84);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBBz, 88);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBBw, 92);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBCx, 96);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBCy, 100);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBCz, 104);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBCw, 108);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBDx, 112);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBDy, 116);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBDz, 120);
-OFFSET_ASSERT(fclDrawMatrixPair_tag, mBDw, 124);
+    f32 mAAx; ///< 0x0
+    f32 mAAy; ///< 0x4
+    f32 mAAz; ///< 0x8
+    f32 mAAw; ///< 0xC
+    f32 mABx; ///< 0x10
+    f32 mABy; ///< 0x14
+    f32 mABz; ///< 0x18
+    f32 mABw; ///< 0x1C
+    f32 mACx; ///< 0x20
+    f32 mACy; ///< 0x24
+    f32 mACz; ///< 0x28
+    f32 mACw; ///< 0x2C
+    f32 mADx; ///< 0x30
+    f32 mADy; ///< 0x34
+    f32 mADz; ///< 0x38
+    f32 mADw; ///< 0x3C
+    f32 mBAx; ///< 0x40
+    f32 mBAy; ///< 0x44
+    f32 mBAz; ///< 0x48
+    f32 mBAw; ///< 0x4C
+    f32 mBBx; ///< 0x50
+    f32 mBBy; ///< 0x54
+    f32 mBBz; ///< 0x58
+    f32 mBBw; ///< 0x5C
+    f32 mBCx; ///< 0x60
+    f32 mBCy; ///< 0x64
+    f32 mBCz; ///< 0x68
+    f32 mBCw; ///< 0x6C
+    f32 mBDx; ///< 0x70
+    f32 mBDy; ///< 0x74
+    f32 mBDz; ///< 0x78
+    f32 mBDw; ///< 0x7C
+} fclDrawMatrixPair;
+SIZE_ASSERT(fclDrawMatrixPair, 128);
+OFFSET_ASSERT(fclDrawMatrixPair, mAAx, 0);
+OFFSET_ASSERT(fclDrawMatrixPair, mAAy, 4);
+OFFSET_ASSERT(fclDrawMatrixPair, mAAz, 8);
+OFFSET_ASSERT(fclDrawMatrixPair, mAAw, 12);
+OFFSET_ASSERT(fclDrawMatrixPair, mABx, 16);
+OFFSET_ASSERT(fclDrawMatrixPair, mABy, 20);
+OFFSET_ASSERT(fclDrawMatrixPair, mABz, 24);
+OFFSET_ASSERT(fclDrawMatrixPair, mABw, 28);
+OFFSET_ASSERT(fclDrawMatrixPair, mACx, 32);
+OFFSET_ASSERT(fclDrawMatrixPair, mACy, 36);
+OFFSET_ASSERT(fclDrawMatrixPair, mACz, 40);
+OFFSET_ASSERT(fclDrawMatrixPair, mACw, 44);
+OFFSET_ASSERT(fclDrawMatrixPair, mADx, 48);
+OFFSET_ASSERT(fclDrawMatrixPair, mADy, 52);
+OFFSET_ASSERT(fclDrawMatrixPair, mADz, 56);
+OFFSET_ASSERT(fclDrawMatrixPair, mADw, 60);
+OFFSET_ASSERT(fclDrawMatrixPair, mBAx, 64);
+OFFSET_ASSERT(fclDrawMatrixPair, mBAy, 68);
+OFFSET_ASSERT(fclDrawMatrixPair, mBAz, 72);
+OFFSET_ASSERT(fclDrawMatrixPair, mBAw, 76);
+OFFSET_ASSERT(fclDrawMatrixPair, mBBx, 80);
+OFFSET_ASSERT(fclDrawMatrixPair, mBBy, 84);
+OFFSET_ASSERT(fclDrawMatrixPair, mBBz, 88);
+OFFSET_ASSERT(fclDrawMatrixPair, mBBw, 92);
+OFFSET_ASSERT(fclDrawMatrixPair, mBCx, 96);
+OFFSET_ASSERT(fclDrawMatrixPair, mBCy, 100);
+OFFSET_ASSERT(fclDrawMatrixPair, mBCz, 104);
+OFFSET_ASSERT(fclDrawMatrixPair, mBCw, 108);
+OFFSET_ASSERT(fclDrawMatrixPair, mBDx, 112);
+OFFSET_ASSERT(fclDrawMatrixPair, mBDy, 116);
+OFFSET_ASSERT(fclDrawMatrixPair, mBDz, 120);
+OFFSET_ASSERT(fclDrawMatrixPair, mBDw, 124);
 
-struct fclDrawShopArg_tag
+/// Size 0x60.
+typedef struct fclDrawShopArg_tag
 {
-    fclDrawShopParam_tag *pParam;
-    u8 unk8[56];
-    s32 itemIndex;
-    u8 unk44[20];
-    s64 pMenuInput;
-};
-SIZE_ASSERT(fclDrawShopArg_tag, 96);
-OFFSET_ASSERT(fclDrawShopArg_tag, pParam, 0);
-OFFSET_ASSERT(fclDrawShopArg_tag, unk8, 8);
-OFFSET_ASSERT(fclDrawShopArg_tag, itemIndex, 64);
-OFFSET_ASSERT(fclDrawShopArg_tag, unk44, 68);
-OFFSET_ASSERT(fclDrawShopArg_tag, pMenuInput, 88);
+    fclDrawShopParam *pParam; ///< 0x0
+    u8 unk8[56]; ///< 0x8
+    s32 itemIndex; ///< 0x40
+    u8 unk44[20]; ///< 0x44
+    s64 pMenuInput; ///< 0x58
+} fclDrawShopArg;
+SIZE_ASSERT(fclDrawShopArg, 96);
+OFFSET_ASSERT(fclDrawShopArg, pParam, 0);
+OFFSET_ASSERT(fclDrawShopArg, unk8, 8);
+OFFSET_ASSERT(fclDrawShopArg, itemIndex, 64);
+OFFSET_ASSERT(fclDrawShopArg, unk44, 68);
+OFFSET_ASSERT(fclDrawShopArg, pMenuInput, 88);
 
-struct fclDrawShopParam_tag
+/// Size 0x58.
+typedef struct fclDrawShopParam_tag
 {
-    u8 unk0[72];
-    s64 pMessage;
-    fclDrawShopTable_tag *pTable;
-};
-SIZE_ASSERT(fclDrawShopParam_tag, 88);
-OFFSET_ASSERT(fclDrawShopParam_tag, unk0, 0);
-OFFSET_ASSERT(fclDrawShopParam_tag, pMessage, 72);
-OFFSET_ASSERT(fclDrawShopParam_tag, pTable, 80);
+    u8 unk0[72]; ///< 0x0
+    s64 pMessage; ///< 0x48
+    fclDrawShopTable *pTable; ///< 0x50
+} fclDrawShopParam;
+SIZE_ASSERT(fclDrawShopParam, 88);
+OFFSET_ASSERT(fclDrawShopParam, unk0, 0);
+OFFSET_ASSERT(fclDrawShopParam, pMessage, 72);
+OFFSET_ASSERT(fclDrawShopParam, pTable, 80);
 
-struct fclDrawShopTableEntry_tag
+/// Size 0x18.
+typedef struct fclDrawShopTableEntry_tag
 {
-    u8 unk0[16];
-    s64 callback;
-};
-SIZE_ASSERT(fclDrawShopTableEntry_tag, 24);
-OFFSET_ASSERT(fclDrawShopTableEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclDrawShopTableEntry_tag, callback, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 callback; ///< 0x10
+} fclDrawShopTableEntry;
+SIZE_ASSERT(fclDrawShopTableEntry, 24);
+OFFSET_ASSERT(fclDrawShopTableEntry, unk0, 0);
+OFFSET_ASSERT(fclDrawShopTableEntry, callback, 16);
 
-struct fclDrawShopTable_tag
+/// Size 0x8.
+typedef struct fclDrawShopTable_tag
 {
-    fclDrawShopTableEntry_tag *pEntry;
-};
-SIZE_ASSERT(fclDrawShopTable_tag, 8);
-OFFSET_ASSERT(fclDrawShopTable_tag, pEntry, 0);
+    fclDrawShopTableEntry *pEntry; ///< 0x0
+} fclDrawShopTable;
+SIZE_ASSERT(fclDrawShopTable, 8);
+OFFSET_ASSERT(fclDrawShopTable, pEntry, 0);
 
-struct fclEffectParam_tag
+/// Size 0x4C.
+typedef struct fclEffectParam_tag
 {
-    u8 unk0[16];
-    s32 flags;
-    u8 unk14[12];
-    f32 rate;
-    s32 attr;
-    u8 unk28[12];
-    f32 ratio;
-    s32 opt;
-    u8 unk3c[12];
-    f32 scale;
-};
-SIZE_ASSERT(fclEffectParam_tag, 76);
-OFFSET_ASSERT(fclEffectParam_tag, unk0, 0);
-OFFSET_ASSERT(fclEffectParam_tag, flags, 16);
-OFFSET_ASSERT(fclEffectParam_tag, unk14, 20);
-OFFSET_ASSERT(fclEffectParam_tag, rate, 32);
-OFFSET_ASSERT(fclEffectParam_tag, attr, 36);
-OFFSET_ASSERT(fclEffectParam_tag, unk28, 40);
-OFFSET_ASSERT(fclEffectParam_tag, ratio, 52);
-OFFSET_ASSERT(fclEffectParam_tag, opt, 56);
-OFFSET_ASSERT(fclEffectParam_tag, unk3c, 60);
-OFFSET_ASSERT(fclEffectParam_tag, scale, 72);
+    u8 unk0[16]; ///< 0x0
+    s32 flags; ///< 0x10
+    u8 unk14[12]; ///< 0x14
+    f32 rate; ///< 0x20
+    s32 attr; ///< 0x24
+    u8 unk28[12]; ///< 0x28
+    f32 ratio; ///< 0x34
+    s32 opt; ///< 0x38
+    u8 unk3c[12]; ///< 0x3C
+    f32 scale; ///< 0x48
+} fclEffectParam;
+SIZE_ASSERT(fclEffectParam, 76);
+OFFSET_ASSERT(fclEffectParam, unk0, 0);
+OFFSET_ASSERT(fclEffectParam, flags, 16);
+OFFSET_ASSERT(fclEffectParam, unk14, 20);
+OFFSET_ASSERT(fclEffectParam, rate, 32);
+OFFSET_ASSERT(fclEffectParam, attr, 36);
+OFFSET_ASSERT(fclEffectParam, unk28, 40);
+OFFSET_ASSERT(fclEffectParam, ratio, 52);
+OFFSET_ASSERT(fclEffectParam, opt, 56);
+OFFSET_ASSERT(fclEffectParam, unk3c, 60);
+OFFSET_ASSERT(fclEffectParam, scale, 72);
 
 #ifdef __cplusplus
-struct fclRootSentinel
+/// Size 0x20.
+class fclRootSentinel
 {
-    fclRootSentinelTarget_tag *m_pTarget;
-    s64 pRefA;
-    s64 pRefB;
+public:
+    fclRootSentinelTarget *m_pTarget; ///< 0x8
+    s64 pRefA; ///< 0x10
+    s64 pRefB; ///< 0x18
+
     virtual ~fclRootSentinel();
     virtual s64 GetInfo();
     fclRootSentinel(long a0);
 };
-#else
-struct fclRootSentinel
-{
-    fclRootSentinel_vtbl *__vftable;
-    fclRootSentinelTarget_tag *m_pTarget;
-    s64 pRefA;
-    s64 pRefB;
-};
-#endif
 SIZE_ASSERT(fclRootSentinel, 32);
 OFFSET_ASSERT(fclRootSentinel, m_pTarget, 8);
 OFFSET_ASSERT(fclRootSentinel, pRefA, 16);
 OFFSET_ASSERT(fclRootSentinel, pRefB, 24);
+#endif
 
-struct fclRootSentinelLink_tag
+/// Size 0x20.
+typedef struct fclRootSentinelLink_tag
 {
-    u8 unk0[24];
-    s64 pNext;
-};
-SIZE_ASSERT(fclRootSentinelLink_tag, 32);
-OFFSET_ASSERT(fclRootSentinelLink_tag, unk0, 0);
-OFFSET_ASSERT(fclRootSentinelLink_tag, pNext, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pNext; ///< 0x18
+} fclRootSentinelLink;
+SIZE_ASSERT(fclRootSentinelLink, 32);
+OFFSET_ASSERT(fclRootSentinelLink, unk0, 0);
+OFFSET_ASSERT(fclRootSentinelLink, pNext, 24);
 
-struct fclRootSentinelTarget_tag
+/// Size 0x8.
+typedef struct fclRootSentinelTarget_tag
 {
-    fclRootSentinelLink_tag *pLink;
-};
-SIZE_ASSERT(fclRootSentinelTarget_tag, 8);
-OFFSET_ASSERT(fclRootSentinelTarget_tag, pLink, 0);
-
-struct fclRootSentinel_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-};
-SIZE_ASSERT(fclRootSentinel_vtbl, 24);
-OFFSET_ASSERT(fclRootSentinel_vtbl, dtor, 0);
-OFFSET_ASSERT(fclRootSentinel_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fclRootSentinel_vtbl, GetInfo, 16);
+    fclRootSentinelLink *pLink; ///< 0x0
+} fclRootSentinelTarget;
+SIZE_ASSERT(fclRootSentinelTarget, 8);
+OFFSET_ASSERT(fclRootSentinelTarget, pLink, 0);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclDrawSetRenderState(s64 a0, fclDrawShopArg_tag *a1);
-void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam_tag *a2);
-void fclDrawEasedSprite(s64 a0, fclEffectParam_tag *a1);
-void fclDrawSpriteMesh(sprWork_s *a0, s64 a1, u8 a2, fclDrawMatrixPair_tag *a3, f32 a4);
-u32 *fclRootSetWork(fclListPanel_tag *a0, s64 a1);
-s64 fclCmbRootGetStatusPanel(gfdTask_tag *a1);
-s64 fclCombinePersonaStatusSetFlagHi(gfdTask_tag *a1);
-s64 fclCmbPersonaStatusSetDisp(datPersonaWork_tag *a0, u64 a1, gfdTask_tag *a2, gfdTask_tag *a3);
+s64 fclDrawSetRenderState(s64 a0, fclDrawShopArg *a1);
+void fclCmbFadeDraw(long double a0, s64 a1, fclCmbFadeParam *a2);
+void fclDrawEasedSprite(s64 a0, fclEffectParam *a1);
+void fclDrawSpriteMesh(sprWork_s *a0, s64 a1, u8 a2, fclDrawMatrixPair *a3, f32 a4);
+u32 *fclRootSetWork(fclListPanel *a0, s64 a1);
+s64 fclCmbRootGetStatusPanel(gfdTask *a1);
+s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1);
+s64 fclCmbPersonaStatusSetDisp(datPersonaWork *a0, u64 a1, gfdTask *a2, gfdTask *a3);
 #ifdef __cplusplus
 }
 #endif

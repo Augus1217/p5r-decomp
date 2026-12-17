@@ -4,63 +4,51 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_Unit_scale_fields
+/// Size 0x60.
+class CutsceneCmd_Unit_scale
 {
-    u8 m_unk8[88];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_scale_fields, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_fields, m_unk8, 0);
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Type; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
+    f32 m_Scale; ///< 0x18
+    u8 m_unk1c[8]; ///< 0x1C
+    s8 m_Flags; ///< 0x24
+    u8 m_unk25[27]; ///< 0x25
+    btlSmartPointerNode *m_pNode; ///< 0x40
+    s64 m_pBuffer; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    f32 m_Factor; ///< 0x58
+    u8 m_unk5c[4]; ///< 0x5C
 
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_scale
-{
-    btl_event_CutsceneCmd_Unit_scale_fields fields;
     virtual ~CutsceneCmd_Unit_scale();
-    virtual void Read(void**a0);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
-    virtual void Reset(btl_event_CutsceneCmdPackage*a0);
+    virtual void Read(void **a0);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual void Reset(btl::event::CutsceneCmdPackage *a0);
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
     CutsceneCmd_Unit_scale();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_scale, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale, fields, 8);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_Unit_scale_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_Unit_scale_vtbl, ReadBaseData, 120);
+SIZE_ASSERT(btl::event::CutsceneCmd_Unit_scale, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_Type, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_Scale, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk1c, 28);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_pNode, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_pBuffer, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_Factor, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk5c, 92);

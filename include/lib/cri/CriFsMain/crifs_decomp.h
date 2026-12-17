@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+void criFsDecompLayla_SetCreateFunc(void *createFunc);
 CriFsDecompObjTag *criFsDecompLayla_Create(u8 *a0, s32 a1);
 CriFsDecompObjTag *criFsDecompLzma_Create(u8 *a0, s32 a1);
 CriFsDecompObjTag *criFsDecompRelc_Create(u8 *a0, s32 a1);

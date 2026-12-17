@@ -7,7 +7,7 @@ INCLUDE_ASM(criStmIbufBlock_GetDataSize); // unsigned int criStmIbufBlock_GetDat
 INCLUDE_ASM(criStmIbufBlock_GetStartDataOffset); // unsigned int criStmIbufBlock_GetStartDataOffset(CriStmIbufBlockTag *)
 INCLUDE_ASM(criStmIbuf_GetListHead); // __int64 criStmIbuf_GetListHead(__int64 **, int)
 INCLUDE_ASM(criStmIbuf_DequeueBlock); // __int64 *criStmIbuf_DequeueBlock(__int64 **, CriStmIbufBlockType)
-INCLUDE_ASM(criStmIbuf_DequeueBlockCore);
+INCLUDE_ASM(criStmIbuf_DequeueBlockCore); // __int64 *criStmIbuf_DequeueBlockCore(__int64 *, int, int)
 INCLUDE_ASM(criStmIbuf_DequeueBlockInternal); // __int64 *criStmIbuf_DequeueBlockInternal(__int64, int)
 INCLUDE_ASM(criStmIbuf_GetNumBlocks); // __int64 criStmIbuf_GetNumBlocks(unsigned int *, CriStmIbufBlockType)
 INCLUDE_ASM(criStmIbuf_GetHeadBlockDataSize); // __int64 criStmIbuf_GetHeadBlockDataSize(__int64 *, CriStmIbufBlockType)

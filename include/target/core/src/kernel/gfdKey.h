@@ -3,86 +3,89 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdFloatVec_tag
+/// Size 0x20.
+typedef struct gfdFloatVec_tag
 {
-    u8 unk0[4];
-    f32 minX;
-    f32 minY;
-    f32 minZ;
-    f32 maxX;
-    f32 maxY;
-    f32 maxZ;
-    u8 unk1c[4];
-};
-SIZE_ASSERT(gfdFloatVec_tag, 32);
-OFFSET_ASSERT(gfdFloatVec_tag, unk0, 0);
-OFFSET_ASSERT(gfdFloatVec_tag, minX, 4);
-OFFSET_ASSERT(gfdFloatVec_tag, minY, 8);
-OFFSET_ASSERT(gfdFloatVec_tag, minZ, 12);
-OFFSET_ASSERT(gfdFloatVec_tag, maxX, 16);
-OFFSET_ASSERT(gfdFloatVec_tag, maxY, 20);
-OFFSET_ASSERT(gfdFloatVec_tag, maxZ, 24);
-OFFSET_ASSERT(gfdFloatVec_tag, unk1c, 28);
+    s32 flags; ///< 0x0
+    f32 minX; ///< 0x4
+    f32 minY; ///< 0x8
+    f32 minZ; ///< 0xC
+    f32 maxX; ///< 0x10
+    f32 maxY; ///< 0x14
+    f32 maxZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} gfdFloatVec;
+SIZE_ASSERT(gfdFloatVec, 32);
+OFFSET_ASSERT(gfdFloatVec, flags, 0);
+OFFSET_ASSERT(gfdFloatVec, minX, 4);
+OFFSET_ASSERT(gfdFloatVec, minY, 8);
+OFFSET_ASSERT(gfdFloatVec, minZ, 12);
+OFFSET_ASSERT(gfdFloatVec, maxX, 16);
+OFFSET_ASSERT(gfdFloatVec, maxY, 20);
+OFFSET_ASSERT(gfdFloatVec, maxZ, 24);
+OFFSET_ASSERT(gfdFloatVec, unk1c, 28);
 
-struct gfdHalfVec_tag
+/// Size 0x10.
+typedef struct gfdHalfVec_tag
 {
-    u8 unk0[2];
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
-    s16 u;
-    s16 v;
-    u8 unke[2];
-};
-SIZE_ASSERT(gfdHalfVec_tag, 16);
-OFFSET_ASSERT(gfdHalfVec_tag, unk0, 0);
-OFFSET_ASSERT(gfdHalfVec_tag, x, 2);
-OFFSET_ASSERT(gfdHalfVec_tag, y, 4);
-OFFSET_ASSERT(gfdHalfVec_tag, z, 6);
-OFFSET_ASSERT(gfdHalfVec_tag, w, 8);
-OFFSET_ASSERT(gfdHalfVec_tag, u, 10);
-OFFSET_ASSERT(gfdHalfVec_tag, v, 12);
-OFFSET_ASSERT(gfdHalfVec_tag, unke, 14);
+    s16 type; ///< 0x0
+    s16 x; ///< 0x2
+    s16 y; ///< 0x4
+    s16 z; ///< 0x6
+    s16 w; ///< 0x8
+    s16 u; ///< 0xA
+    s16 v; ///< 0xC
+    u8 unke[2]; ///< 0xE
+} gfdHalfVec;
+SIZE_ASSERT(gfdHalfVec, 16);
+OFFSET_ASSERT(gfdHalfVec, type, 0);
+OFFSET_ASSERT(gfdHalfVec, x, 2);
+OFFSET_ASSERT(gfdHalfVec, y, 4);
+OFFSET_ASSERT(gfdHalfVec, z, 6);
+OFFSET_ASSERT(gfdHalfVec, w, 8);
+OFFSET_ASSERT(gfdHalfVec, u, 10);
+OFFSET_ASSERT(gfdHalfVec, v, 12);
+OFFSET_ASSERT(gfdHalfVec, unke, 14);
 
-struct gfdKeyMotionEntry_tag
+/// Size 0x30.
+typedef struct gfdKeyMotionEntry_tag
 {
-    s32 mode;
-    s32 frame;
-    s32 time;
-    s32 flags;
-    f32 valueX;
-    f32 valueY;
-    f32 valueZ;
-    s32 count;
-    s32 interp;
-    f32 tangentX;
-    f32 tangentY;
-    f32 tangentZ;
-};
-SIZE_ASSERT(gfdKeyMotionEntry_tag, 48);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, mode, 0);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, frame, 4);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, time, 8);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, flags, 12);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, valueX, 16);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, valueY, 20);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, valueZ, 24);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, count, 28);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, interp, 32);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, tangentX, 36);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, tangentY, 40);
-OFFSET_ASSERT(gfdKeyMotionEntry_tag, tangentZ, 44);
+    s32 mode; ///< 0x0
+    s32 frame; ///< 0x4
+    s32 time; ///< 0x8
+    s32 flags; ///< 0xC
+    f32 valueX; ///< 0x10
+    f32 valueY; ///< 0x14
+    f32 valueZ; ///< 0x18
+    s32 count; ///< 0x1C
+    s32 interp; ///< 0x20
+    f32 tangentX; ///< 0x24
+    f32 tangentY; ///< 0x28
+    f32 tangentZ; ///< 0x2C
+} gfdKeyMotionEntry;
+SIZE_ASSERT(gfdKeyMotionEntry, 48);
+OFFSET_ASSERT(gfdKeyMotionEntry, mode, 0);
+OFFSET_ASSERT(gfdKeyMotionEntry, frame, 4);
+OFFSET_ASSERT(gfdKeyMotionEntry, time, 8);
+OFFSET_ASSERT(gfdKeyMotionEntry, flags, 12);
+OFFSET_ASSERT(gfdKeyMotionEntry, valueX, 16);
+OFFSET_ASSERT(gfdKeyMotionEntry, valueY, 20);
+OFFSET_ASSERT(gfdKeyMotionEntry, valueZ, 24);
+OFFSET_ASSERT(gfdKeyMotionEntry, count, 28);
+OFFSET_ASSERT(gfdKeyMotionEntry, interp, 32);
+OFFSET_ASSERT(gfdKeyMotionEntry, tangentX, 36);
+OFFSET_ASSERT(gfdKeyMotionEntry, tangentY, 40);
+OFFSET_ASSERT(gfdKeyMotionEntry, tangentZ, 44);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdKeyMOTIONStreamRead(gfdStream_tag *pStream, gfdKeyMotionEntry_tag *a1);
-s32 gfdKeyMOTIONStreamWrite(gfdStream_tag *pStream, gfdKeyMotionEntry_tag *a1);
+void gfdKeyMOTIONStreamRead(gfdStream *pStream, gfdKeyMotionEntry *a1);
+s32 gfdKeyMOTIONStreamWrite(gfdStream *pStream, gfdKeyMotionEntry *a1);
 f64 gfdGetFloatMaxAlt(void);
-void gfdHalfQuatSlerp(gfdHalfVec_tag *a0, gfdPoseHalf_tag *a1, gfdPoseHalf_tag *a2, f32 a3);
-f32 gfdHalfPosRotSlerp(f32 *a1, gfdHalfTransform_tag *a1_, gfdHalfTransform_tag *a3, f32 a4);
-u32 *gfdHalfVecExpand(gfdFloatVec_tag *a0, gfdPoseHalf_tag *a1);
+void gfdHalfQuatSlerp(gfdHalfVec *a0, gfdPoseHalf *a1, gfdPoseHalf *a2, f32 a3);
+f32 gfdHalfPosRotSlerp(f32 *a1, gfdHalfTransform *a1_, gfdHalfTransform *a3, f32 a4);
+u32 *gfdHalfVecExpand(gfdFloatVec *a0, gfdPoseHalf *a1);
 #ifdef __cplusplus
 }
 #endif

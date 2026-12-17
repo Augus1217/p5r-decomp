@@ -4,14 +4,19 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct StreamTable
+/// Size 0x18.
+class StreamTable
 {
-    u8 m_unk0[16];
-    s64 m_unk10;
+public:
+    s64 m_pVtable; ///< 0x0
+    nn::nex::StreamTable *m_pNext; ///< 0x8
+    s64 m_pTable; ///< 0x10
+
     ~StreamTable();
     s64 FindStream(char const*a0);
 };
 } }
-SIZE_ASSERT(nn_nex_StreamTable, 24);
-OFFSET_ASSERT(nn_nex_StreamTable, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_StreamTable, m_unk10, 16);
+SIZE_ASSERT(nn::nex::StreamTable, 24);
+OFFSET_ASSERT(nn::nex::StreamTable, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::StreamTable, m_pNext, 8);
+OFFSET_ASSERT(nn::nex::StreamTable, m_pTable, 16);

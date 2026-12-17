@@ -3,169 +3,176 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLBoardAnimEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLBoardAnimEmitter_tag
 {
-    u8 unk0[100];
-    s32 randSeed;
-    u8 unk68[48];
-    s64 userData;
-};
-SIZE_ASSERT(gfdEPLBoardAnimEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLBoardAnimEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBoardAnimEmitter_tag, randSeed, 100);
-OFFSET_ASSERT(gfdEPLBoardAnimEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLBoardAnimEmitter_tag, userData, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 randSeed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 userData; ///< 0x98
+} gfdEPLBoardAnimEmitter;
+SIZE_ASSERT(gfdEPLBoardAnimEmitter, 160);
+OFFSET_ASSERT(gfdEPLBoardAnimEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLBoardAnimEmitter, randSeed, 100);
+OFFSET_ASSERT(gfdEPLBoardAnimEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLBoardAnimEmitter, userData, 152);
 
-struct gfdEPLBoardAnimParam_tag
+/// Size 0x1D4.
+typedef struct gfdEPLBoardAnimParam_tag
 {
-    u8 unk0[344];
-    f32 posBaseX;
-    f32 posRandX;
-    f32 posBaseY;
-    f32 posRandY;
-    u8 unk168[64];
-    f32 spawnBaseA;
-    f32 spawnRandA;
-    f32 spawnBaseB;
-    f32 spawnRandB;
-    f32 spawnBaseC;
-    f32 spawnRandC;
-    u8 unk1c0[4];
-    f32 fadeBase;
-    f32 fadeRand;
-    f32 fadeSpeed;
-    s32 loopNum;
-};
-SIZE_ASSERT(gfdEPLBoardAnimParam_tag, 468);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, posBaseX, 344);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, posRandX, 348);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, posBaseY, 352);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, posRandY, 356);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, unk168, 360);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnBaseA, 424);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnRandA, 428);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnBaseB, 432);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnRandB, 436);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnBaseC, 440);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, spawnRandC, 444);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, unk1c0, 448);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, fadeBase, 452);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, fadeRand, 456);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, fadeSpeed, 460);
-OFFSET_ASSERT(gfdEPLBoardAnimParam_tag, loopNum, 464);
+    u8 unk0[344]; ///< 0x0
+    f32 posBaseX; ///< 0x158
+    f32 posRandX; ///< 0x15C
+    f32 posBaseY; ///< 0x160
+    f32 posRandY; ///< 0x164
+    u8 unk168[64]; ///< 0x168
+    f32 spawnBaseA; ///< 0x1A8
+    f32 spawnRandA; ///< 0x1AC
+    f32 spawnBaseB; ///< 0x1B0
+    f32 spawnRandB; ///< 0x1B4
+    f32 spawnBaseC; ///< 0x1B8
+    f32 spawnRandC; ///< 0x1BC
+    u8 unk1c0[4]; ///< 0x1C0
+    f32 fadeBase; ///< 0x1C4
+    f32 fadeRand; ///< 0x1C8
+    f32 fadeSpeed; ///< 0x1CC
+    s32 loopNum; ///< 0x1D0
+} gfdEPLBoardAnimParam;
+SIZE_ASSERT(gfdEPLBoardAnimParam, 468);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, posBaseX, 344);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, posRandX, 348);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, posBaseY, 352);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, posRandY, 356);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, unk168, 360);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnBaseA, 424);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnRandA, 428);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnBaseB, 432);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnRandB, 436);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnBaseC, 440);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, spawnRandC, 444);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, unk1c0, 448);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, fadeBase, 452);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, fadeRand, 456);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, fadeSpeed, 460);
+OFFSET_ASSERT(gfdEPLBoardAnimParam, loopNum, 464);
 
-struct gfdEPLPolygonWindSparkData_tag
+/// Size 0x218.
+typedef struct gfdEPLPolygonWindSparkData_tag
 {
-    u8 unk0[532];
-    f32 scale;
-};
-SIZE_ASSERT(gfdEPLPolygonWindSparkData_tag, 536);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkData_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkData_tag, scale, 532);
+    u8 unk0[532]; ///< 0x0
+    f32 scale; ///< 0x214
+} gfdEPLPolygonWindSparkData;
+SIZE_ASSERT(gfdEPLPolygonWindSparkData, 536);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkData, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkData, scale, 532);
 
-struct gfdEPLPolygonWindSparkEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLPolygonWindSparkEmitter_tag
 {
-    u8 unk0[100];
-    s32 randSeed;
-    u8 unk68[48];
-    s64 pParticle;
-};
-SIZE_ASSERT(gfdEPLPolygonWindSparkEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter_tag, randSeed, 100);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter_tag, pParticle, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 randSeed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 pParticle; ///< 0x98
+} gfdEPLPolygonWindSparkEmitter;
+SIZE_ASSERT(gfdEPLPolygonWindSparkEmitter, 160);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter, randSeed, 100);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLPolygonWindSparkEmitter, pParticle, 152);
 
-struct gfdEPLPolygonWindSpark_tag
+/// Size 0x218.
+typedef struct gfdEPLPolygonWindSpark_tag
 {
-    u8 unk0[424];
-    s16 curveType;
-    u8 unk1aa[6];
-    s32 numPart;
-    u8 unk1b4[4];
-    s32 numTrail;
-    u8 unk1bc[88];
-    f32 scale;
-};
-SIZE_ASSERT(gfdEPLPolygonWindSpark_tag, 536);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, curveType, 424);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, unk1aa, 426);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, numPart, 432);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, numTrail, 440);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, unk1bc, 444);
-OFFSET_ASSERT(gfdEPLPolygonWindSpark_tag, scale, 532);
+    u8 unk0[424]; ///< 0x0
+    s16 curveType; ///< 0x1A8
+    u8 unk1aa[6]; ///< 0x1AA
+    s32 numPart; ///< 0x1B0
+    u8 unk1b4[4]; ///< 0x1B4
+    s32 numTrail; ///< 0x1B8
+    u8 unk1bc[88]; ///< 0x1BC
+    f32 scale; ///< 0x214
+} gfdEPLPolygonWindSpark;
+SIZE_ASSERT(gfdEPLPolygonWindSpark, 536);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, curveType, 424);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, unk1aa, 426);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, numPart, 432);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, unk1b4, 436);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, numTrail, 440);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, unk1bc, 444);
+OFFSET_ASSERT(gfdEPLPolygonWindSpark, scale, 532);
 
-struct gfdEPLPolygonWindSphere_tag
+/// Size 0x1D4.
+typedef struct gfdEPLPolygonWindSphere_tag
 {
-    u8 unk0[340];
-    s16 curveX;
-    u8 unk156[2];
-    f32 unk158;
-    f32 unk15c;
-    f32 unk160;
-    f32 unk164;
-    u8 unk168[64];
-    f32 radiusMin;
-    f32 unk1ac;
-    f32 radiusMax;
-    f32 unk1b4;
-    f32 heightMin;
-    f32 unk1bc;
-    f32 heightMax;
-    f32 speedMin;
-    f32 unk1c8;
-    f32 speedMax;
-    s32 numSeg;
-};
-SIZE_ASSERT(gfdEPLPolygonWindSphere_tag, 468);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, curveX, 340);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk156, 342);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk158, 344);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk15c, 348);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk160, 352);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk164, 356);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk168, 360);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, radiusMin, 424);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk1ac, 428);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, radiusMax, 432);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, heightMin, 440);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk1bc, 444);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, heightMax, 448);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, speedMin, 452);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, unk1c8, 456);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, speedMax, 460);
-OFFSET_ASSERT(gfdEPLPolygonWindSphere_tag, numSeg, 464);
+    u8 unk0[340]; ///< 0x0
+    s16 curveX; ///< 0x154
+    u8 unk156[2]; ///< 0x156
+    f32 unk158; ///< 0x158
+    f32 unk15c; ///< 0x15C
+    f32 unk160; ///< 0x160
+    f32 unk164; ///< 0x164
+    u8 unk168[64]; ///< 0x168
+    f32 radiusMin; ///< 0x1A8
+    f32 unk1ac; ///< 0x1AC
+    f32 radiusMax; ///< 0x1B0
+    f32 unk1b4; ///< 0x1B4
+    f32 heightMin; ///< 0x1B8
+    f32 unk1bc; ///< 0x1BC
+    f32 heightMax; ///< 0x1C0
+    f32 speedMin; ///< 0x1C4
+    f32 unk1c8; ///< 0x1C8
+    f32 speedMax; ///< 0x1CC
+    s32 numSeg; ///< 0x1D0
+} gfdEPLPolygonWindSphere;
+SIZE_ASSERT(gfdEPLPolygonWindSphere, 468);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, curveX, 340);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk156, 342);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk158, 344);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk15c, 348);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk160, 352);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk164, 356);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk168, 360);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, radiusMin, 424);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk1ac, 428);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, radiusMax, 432);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk1b4, 436);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, heightMin, 440);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk1bc, 444);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, heightMax, 448);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, speedMin, 452);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, unk1c8, 456);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, speedMax, 460);
+OFFSET_ASSERT(gfdEPLPolygonWindSphere, numSeg, 464);
 
-struct gfdEPLPolygonWindSpiralEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLPolygonWindSpiralEmitter_tag
 {
-    u8 unk0[100];
-    s32 randSeed;
-    u8 unk68[48];
-    s64 pParticle;
-};
-SIZE_ASSERT(gfdEPLPolygonWindSpiralEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter_tag, randSeed, 100);
-OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter_tag, pParticle, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 randSeed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 pParticle; ///< 0x98
+} gfdEPLPolygonWindSpiralEmitter;
+SIZE_ASSERT(gfdEPLPolygonWindSpiralEmitter, 160);
+OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter, randSeed, 100);
+OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLPolygonWindSpiralEmitter, pParticle, 152);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 gfdEPLPolygonWindSparkEmit(gfdEPLPolygonWindSparkEmitter_tag *a0, f32 *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindSparkStreamRead(gfdStream_tag *a0, gfdEPLPolygonWindSpark_tag *a1);
-s64 gfdEPLPolygonWindSparkStreamWrite(gfdStream_tag *stream, gfdEPLPolygonWindSparkData_tag *obj);
-void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter_tag *a0, gfdEPLBoardAnimParam_tag *a1, u32 a2, f32 a3);
-s64 gfdEPLPolygonWindSphereStreamRead(gfdStream_tag *a0, gfdEPLPolygonWindSphere_tag *a1);
-s64 gfdEPLPolygonWindSphereStreamWrite(gfdStream_tag *a0, gfdEPLPolygonWindSphere_tag *a1);
-f32 gfdEPLPolygonWindSpiralEmit(gfdEPLPolygonWindSpiralEmitter_tag *a0, f32 *a1, u32 a2, f32 a3);
-void gfdEPLPolygonWindTailStreamRead(gfdStream_tag *stream, gfdRange_tag *obj);
-s64 gfdEPLPolygonWindTailStreamWrite(gfdStream_tag *stream, gfdRange_tag *obj);
+f32 gfdEPLPolygonWindSparkEmit(gfdEPLPolygonWindSparkEmitter *a0, f32 *a1, u32 a2, f32 a3);
+void gfdEPLPolygonWindSparkStreamRead(gfdStream *a0, gfdEPLPolygonWindSpark *a1);
+s64 gfdEPLPolygonWindSparkStreamWrite(gfdStream *stream, gfdEPLPolygonWindSparkData *obj);
+void gfdEPLBoardAnimInit(gfdEPLBoardAnimEmitter *a0, gfdEPLBoardAnimParam *a1, u32 a2, f32 a3);
+s64 gfdEPLPolygonWindSphereStreamRead(gfdStream *a0, gfdEPLPolygonWindSphere *a1);
+s64 gfdEPLPolygonWindSphereStreamWrite(gfdStream *a0, gfdEPLPolygonWindSphere *a1);
+f32 gfdEPLPolygonWindSpiralEmit(gfdEPLPolygonWindSpiralEmitter *a0, f32 *a1, u32 a2, f32 a3);
+void gfdEPLPolygonWindTailStreamRead(gfdStream *stream, gfdRange *obj);
+s64 gfdEPLPolygonWindTailStreamWrite(gfdStream *stream, gfdRange *obj);
 #ifdef __cplusplus
 }
 #endif

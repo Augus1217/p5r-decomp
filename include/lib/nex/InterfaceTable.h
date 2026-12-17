@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct InterfaceTable
+class InterfaceTable
 {
+public:
     // layout unknown: no IDB struct
     InterfaceTable();
     ~InterfaceTable();

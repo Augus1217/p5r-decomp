@@ -4,302 +4,343 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePermission
+/// Size 0x20.
+class _DDL_DataStorePermission
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9;
-    u8 m_unka[6];
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 operator=(nn_nex__DDL_DataStorePermission const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePermission const&a1);
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_DataStorePermission*a1);
+public:
+    u8 m_unk0[8]; ///< 0x0
+    u8 m_accessMode; ///< 0x8
+    u8 m_isPublic; ///< 0x9
+    u8 m_unka[6]; ///< 0xA
+    s64 m_ids; ///< 0x10
+    s64 m_idsEnd; ///< 0x18
+
+    s64 operator=(nn::nex::_DDL_DataStorePermission const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePermission const&a1);
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_DataStorePermission *a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePermission, 32);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unka, 10);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePermission, m_unk18, 24);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePermission, 32);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_accessMode, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_isPublic, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_unka, 10);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_ids, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePermission, m_idsEnd, 24);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePersistenceInfo
+/// Size 0x28.
+class _DDL_DataStorePersistenceInfo
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
-    u16 m_unk18;
-    u8 m_unk1a[6];
-    s64 m_unk20;
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_DataStorePersistenceInfo*a1);
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_ownerId; ///< 0x10
+    u16 m_persistenceSlot; ///< 0x18
+    u8 m_unk1a[6]; ///< 0x1A
+    s64 m_timestamp; ///< 0x20
+
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_DataStorePersistenceInfo *a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, 40);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk1a, 26);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInfo, m_unk20, 32);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, 40);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_ownerId, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_persistenceSlot, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_unk1a, 26);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInfo, m_timestamp, 32);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePersistenceInitParam
+/// Size 0x10.
+class _DDL_DataStorePersistenceInitParam
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[1];
-    u16 m_unka;
-    u8 m_unkc;
-    u8 m_unkd[3];
-    s64 operator=(nn_nex__DDL_DataStorePersistenceInitParam const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePersistenceInitParam const&a1);
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[1]; ///< 0x9
+    u16 m_persistenceSlot; ///< 0xA
+    u8 m_isEnabled; ///< 0xC
+    u8 m_unkd[3]; ///< 0xD
+
+    s64 operator=(nn::nex::_DDL_DataStorePersistenceInitParam const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePersistenceInitParam const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unka, 10);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unkc, 12);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceInitParam, m_unkd, 13);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_persistenceSlot, 10);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_isEnabled, 12);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceInitParam, m_unkd, 13);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePersistenceTarget
+/// Size 0x20.
+class _DDL_DataStorePersistenceTarget
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
-    u16 m_unk18;
-    u8 m_unk1a[6];
-    s64 operator=(nn_nex__DDL_DataStorePersistenceTarget const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePersistenceTarget const&a1);
+public:
+    u8 m_unk0[8]; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_ownerId; ///< 0x10
+    u16 m_persistenceSlot; ///< 0x18
+    u8 m_unk1a[6]; ///< 0x1A
+
+    s64 operator=(nn::nex::_DDL_DataStorePersistenceTarget const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePersistenceTarget const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, 32);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePersistenceTarget, m_unk1a, 26);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, 32);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_ownerId, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_persistenceSlot, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePersistenceTarget, m_unk1a, 26);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePrepareGetParam
+/// Size 0x58.
+class _DDL_DataStorePrepareGetParam
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[63];
-    s64 m_unk48;
-    s64 m_unk50;
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePrepareGetParam const&a1);
+public:
+    u8 m_unk0[8]; ///< 0x0
+    u8 m_kind; ///< 0x8
+    u8 m_unk9[63]; ///< 0x9
+    s64 m_stringsBegin; ///< 0x48
+    s64 m_stringsEnd; ///< 0x50
+
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePrepareGetParam const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, 88);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, m_unk48, 72);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParam, m_unk50, 80);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, 88);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_kind, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_stringsBegin, 72);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParam, m_stringsEnd, 80);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePrepareGetParamV1
+/// Size 0x10.
+class _DDL_DataStorePrepareGetParamV1
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePrepareGetParamV1 const&a1);
+public:
+    u8 m_unk0[8]; ///< 0x0
+    u8 m_kind; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePrepareGetParamV1 const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePrepareGetParamV1, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParamV1, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParamV1, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareGetParamV1, m_unk9, 9);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePrepareGetParamV1, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParamV1, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParamV1, m_kind, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareGetParamV1, m_unk9, 9);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePreparePostParam
+/// Size 0x128.
+class _DDL_DataStorePreparePostParam
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[3];
-    s32 m_unkc;
-    u8 m_unk10[40];
-    u16 m_unk38;
-    u8 m_unk3a[70];
-    u8 m_unk80;
-    u8 m_unk81;
-    u8 m_unk82[6];
-    s64 m_unk88;
-    s64 m_unk90;
-    u8 m_unk98[16];
-    u8 m_unka8;
-    u8 m_unka9;
-    u8 m_unkaa[6];
-    s64 m_unkb0;
-    s64 m_unkb8;
-    u8 m_unkc0[8];
-    s32 m_unkc8;
-    u16 m_unkcc;
-    u8 m_unkce[2];
-    s32 m_unkd0;
-    u8 m_unkd4[4];
-    s64 m_unkd8;
-    s64 m_unke0;
-    u8 m_unke8[8];
-    s64 m_unkf0;
-    s64 m_unkf8;
-    u8 m_unk100[16];
-    u8 m_unk110;
-    u8 m_unk111[1];
-    u16 m_unk112;
-    u8 m_unk114;
-    u8 m_unk115[3];
-    s64 m_unk118;
-    s64 m_unk120;
-    s64 operator=(nn_nex__DDL_DataStorePreparePostParam const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePreparePostParam const&a1);
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    s32 m_bufferSize; ///< 0xC
+    s64 m_name; ///< 0x10
+    s8 m_strBuf; ///< 0x18
+    u8 m_unk19[15]; ///< 0x19
+    char *m_pStr; ///< 0x28
+    s64 m_strCap; ///< 0x30
+    u16 m_slot; ///< 0x38
+    u8 m_unk3a[62]; ///< 0x3A
+    s64 m_permissions; ///< 0x78
+    u8 m_isPublic; ///< 0x80
+    u8 m_isLocked; ///< 0x81
+    u8 m_unk82[6]; ///< 0x82
+    s64 m_ids; ///< 0x88
+    s64 m_idsEnd; ///< 0x90
+    s64 m_pQBuffer; ///< 0x98
+    s64 m_pPermissionsEnd; ///< 0xA0
+    u8 m_isRated; ///< 0xA8
+    u8 m_isShared; ///< 0xA9
+    u8 m_unkaa[6]; ///< 0xAA
+    s64 m_ratings; ///< 0xB0
+    s64 m_ratingsEnd; ///< 0xB8
+    s64 m_pExtraBuffer; ///< 0xC0
+    s32 m_category; ///< 0xC8
+    u16 m_limit; ///< 0xCC
+    u8 m_unkce[2]; ///< 0xCE
+    s32 m_size; ///< 0xD0
+    u8 m_unkd4[4]; ///< 0xD4
+    s64 m_items; ///< 0xD8
+    s64 m_itemsEnd; ///< 0xE0
+    s64 m_pRatingBuf; ///< 0xE8
+    s64 m_ratingSlots; ///< 0xF0
+    s64 m_ratingSlotsEnd; ///< 0xF8
+    u8 m_unk100[8]; ///< 0x100
+    s64 m_persistenceInit; ///< 0x108
+    u8 m_isRequired; ///< 0x110
+    u8 m_unk111[1]; ///< 0x111
+    u16 m_flags; ///< 0x112
+    u8 m_isPublished; ///< 0x114
+    u8 m_unk115[3]; ///< 0x115
+    s64 m_keys; ///< 0x118
+    s64 m_keysEnd; ///< 0x120
+
+    s64 operator=(nn::nex::_DDL_DataStorePreparePostParam const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePreparePostParam const&a1);
     void CopyEntries(long a0, long a1);
-    _DDL_DataStorePreparePostParam(nn_nex__DDL_DataStorePreparePostParam const&a0);
+    _DDL_DataStorePreparePostParam(nn::nex::_DDL_DataStorePreparePostParam const&a0);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePreparePostParam, 296);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkc, 12);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk3a, 58);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk80, 128);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk81, 129);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk82, 130);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk88, 136);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk90, 144);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk98, 152);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unka8, 168);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unka9, 169);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkaa, 170);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkcc, 204);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkce, 206);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkd4, 212);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unke0, 224);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unke8, 232);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk100, 256);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk110, 272);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk111, 273);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk112, 274);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk114, 276);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk115, 277);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk118, 280);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParam, m_unk120, 288);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, 296);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_bufferSize, 12);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_name, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_strBuf, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk19, 25);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pStr, 40);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_strCap, 48);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_slot, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk3a, 58);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_permissions, 120);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isPublic, 128);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isLocked, 129);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk82, 130);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_ids, 136);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_idsEnd, 144);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pQBuffer, 152);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pPermissionsEnd, 160);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isRated, 168);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isShared, 169);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unkaa, 170);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_ratings, 176);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_ratingsEnd, 184);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pExtraBuffer, 192);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_category, 200);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_limit, 204);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unkce, 206);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_size, 208);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unkd4, 212);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_items, 216);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_itemsEnd, 224);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_pRatingBuf, 232);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_ratingSlots, 240);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_ratingSlotsEnd, 248);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk100, 256);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_persistenceInit, 264);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isRequired, 272);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk111, 273);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_flags, 274);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_isPublished, 276);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_unk115, 277);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_keys, 280);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParam, m_keysEnd, 288);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePreparePostParamV1
+/// Size 0x100.
+class _DDL_DataStorePreparePostParamV1
 {
-    s64 m_unk0;
-    u8 m_unk8;
-    u8 m_unk9[3];
-    s32 m_unkc;
-    s64 m_unk10;
-    u8 m_unk18[32];
-    u16 m_unk38;
-    u8 m_unk3a[47];
-    u8 m_unk69;
-    u8 m_unk6a[14];
-    s64 m_unk78;
-    u8 m_unk80;
-    u8 m_unk81;
-    u8 m_unk82[6];
-    s64 m_unk88;
-    s64 m_unk90;
-    u8 m_unk98[8];
-    s64 m_unka0;
-    u8 m_unka8;
-    u8 m_unka9;
-    u8 m_unkaa[6];
-    s64 m_unkb0;
-    s64 m_unkb8;
-    u8 m_unkc0[8];
-    s32 m_unkc8;
-    u16 m_unkcc;
-    u8 m_unkce[2];
-    s32 m_unkd0;
-    u8 m_unkd4[4];
-    s64 m_unkd8;
-    s64 m_unke0;
-    u8 m_unke8[8];
-    s64 m_unkf0;
-    s64 m_unkf8;
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    s32 m_bufferSize; ///< 0xC
+    s64 m_name; ///< 0x10
+    u8 m_unk18[32]; ///< 0x18
+    u16 m_slot; ///< 0x38
+    u8 m_unk3a[47]; ///< 0x3A
+    u8 m_isEnabled; ///< 0x69
+    u8 m_unk6a[14]; ///< 0x6A
+    s64 m_pDataBuffer; ///< 0x78
+    u8 m_isPublic; ///< 0x80
+    u8 m_isLocked; ///< 0x81
+    u8 m_unk82[6]; ///< 0x82
+    s64 m_ids; ///< 0x88
+    s64 m_idsEnd; ///< 0x90
+    u8 m_unk98[8]; ///< 0x98
+    s64 m_pExtraBuffer; ///< 0xA0
+    u8 m_isRated; ///< 0xA8
+    u8 m_isShared; ///< 0xA9
+    u8 m_unkaa[6]; ///< 0xAA
+    s64 m_ratings; ///< 0xB0
+    s64 m_ratingsEnd; ///< 0xB8
+    u8 m_unkc0[8]; ///< 0xC0
+    s32 m_category; ///< 0xC8
+    u16 m_limit; ///< 0xCC
+    u8 m_unkce[2]; ///< 0xCE
+    s32 m_size; ///< 0xD0
+    u8 m_unkd4[4]; ///< 0xD4
+    s64 m_items; ///< 0xD8
+    s64 m_itemsEnd; ///< 0xE0
+    u8 m_unke8[8]; ///< 0xE8
+    s64 m_ratingSlots; ///< 0xF0
+    s64 m_ratingSlotsEnd; ///< 0xF8
+
+    s64 operator=(nn::nex::_DDL_DataStorePreparePostParamV1 const&a0);
+    s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePreparePostParamV1 const&a1);
+    s64 Delete();
     ~_DDL_DataStorePreparePostParamV1();
     s64 Destroy();
-    s64 operator=(nn_nex__DDL_DataStorePreparePostParamV1 const&a0);
-    s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePreparePostParamV1 const&a1);
-    s64 Delete();
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, 256);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkc, 12);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk18, 24);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk38, 56);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk3a, 58);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk69, 105);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk6a, 106);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk78, 120);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk80, 128);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk81, 129);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk82, 130);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk88, 136);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk90, 144);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unk98, 152);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unka0, 160);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unka8, 168);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unka9, 169);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkaa, 170);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkcc, 204);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkce, 206);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkd4, 212);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unke0, 224);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unke8, 232);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePreparePostParamV1, m_unkf8, 248);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, 256);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_bufferSize, 12);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_name, 16);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk18, 24);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_slot, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk3a, 58);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_isEnabled, 105);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk6a, 106);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_pDataBuffer, 120);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_isPublic, 128);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_isLocked, 129);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk82, 130);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_ids, 136);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_idsEnd, 144);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unk98, 152);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_pExtraBuffer, 160);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_isRated, 168);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_isShared, 169);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unkaa, 170);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_ratings, 176);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_ratingsEnd, 184);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unkc0, 192);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_category, 200);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_limit, 204);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unkce, 206);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_size, 208);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unkd4, 212);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_items, 216);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_itemsEnd, 224);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_unke8, 232);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_ratingSlots, 240);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePreparePostParamV1, m_ratingSlotsEnd, 248);
 
 namespace nn { namespace nex { 
-struct _DDL_DataStorePrepareUpdateParam
+/// Size 0x38.
+class _DDL_DataStorePrepareUpdateParam
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[31];
-    s64 m_unk28;
-    s64 m_unk30;
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_DataStorePrepareUpdateParam const&a1);
+public:
+    u8 m_unk0[8]; ///< 0x0
+    u8 m_persistenceType; ///< 0x8
+    u8 m_unk9[31]; ///< 0x9
+    s64 m_items; ///< 0x28
+    s64 m_itemsEnd; ///< 0x30
+
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_DataStorePrepareUpdateParam const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, 56);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, m_unk28, 40);
-OFFSET_ASSERT(nn_nex__DDL_DataStorePrepareUpdateParam, m_unk30, 48);
+SIZE_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, 56);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, m_persistenceType, 8);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, m_items, 40);
+OFFSET_ASSERT(nn::nex::_DDL_DataStorePrepareUpdateParam, m_itemsEnd, 48);

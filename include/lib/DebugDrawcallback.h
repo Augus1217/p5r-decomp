@@ -3,94 +3,102 @@
 #include "types.h"
 #include "forward.h"
 
-struct DebugDrawcallback
+/// Size 0x8.
+class DebugDrawcallback
 {
+public:
     virtual ~DebugDrawcallback();
-    static s64 processTriangle(btVector3*a0, int a1, int a2);
-    static s64 internalProcessTriangleIndex(btVector3*a0, int a1, int a2);
+    virtual s64 processTriangle(btVector3 *a0, int a1, int a2);
+    virtual s64 internalProcessTriangleIndex(btVector3 *a0, int a1, int a2);
 };
 SIZE_ASSERT(DebugDrawcallback, 8);
 
-struct DebugDrawcallback_vtbl
+/// Size 0x68.
+typedef struct bulletDebugTriangle_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*processTriangle)(f32 *);
-    s64(*internalProcessTriangleIndex)(void);
-};
-SIZE_ASSERT(DebugDrawcallback_vtbl, 32);
-OFFSET_ASSERT(DebugDrawcallback_vtbl, dtor, 0);
-OFFSET_ASSERT(DebugDrawcallback_vtbl, dtor_del, 8);
-OFFSET_ASSERT(DebugDrawcallback_vtbl, processTriangle, 16);
-OFFSET_ASSERT(DebugDrawcallback_vtbl, internalProcessTriangleIndex, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 pDrawer; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    f32 pointAX; ///< 0x28
+    f32 pointAY; ///< 0x2C
+    f32 pointAZ; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 pointBX; ///< 0x38
+    f32 pointBY; ///< 0x3C
+    f32 pointBZ; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+    f32 pointCX; ///< 0x48
+    f32 pointCY; ///< 0x4C
+    f32 pointCZ; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+    f32 normalX; ///< 0x58
+    f32 normalY; ///< 0x5C
+    f32 normalZ; ///< 0x60
+    u8 unk64[4]; ///< 0x64
+} bulletDebugTriangle;
+SIZE_ASSERT(bulletDebugTriangle, 104);
+OFFSET_ASSERT(bulletDebugTriangle, unk0, 0);
+OFFSET_ASSERT(bulletDebugTriangle, pDrawer, 16);
+OFFSET_ASSERT(bulletDebugTriangle, unk18, 24);
+OFFSET_ASSERT(bulletDebugTriangle, pointAX, 40);
+OFFSET_ASSERT(bulletDebugTriangle, pointAY, 44);
+OFFSET_ASSERT(bulletDebugTriangle, pointAZ, 48);
+OFFSET_ASSERT(bulletDebugTriangle, unk34, 52);
+OFFSET_ASSERT(bulletDebugTriangle, pointBX, 56);
+OFFSET_ASSERT(bulletDebugTriangle, pointBY, 60);
+OFFSET_ASSERT(bulletDebugTriangle, pointBZ, 64);
+OFFSET_ASSERT(bulletDebugTriangle, unk44, 68);
+OFFSET_ASSERT(bulletDebugTriangle, pointCX, 72);
+OFFSET_ASSERT(bulletDebugTriangle, pointCY, 76);
+OFFSET_ASSERT(bulletDebugTriangle, pointCZ, 80);
+OFFSET_ASSERT(bulletDebugTriangle, unk54, 84);
+OFFSET_ASSERT(bulletDebugTriangle, normalX, 88);
+OFFSET_ASSERT(bulletDebugTriangle, normalY, 92);
+OFFSET_ASSERT(bulletDebugTriangle, normalZ, 96);
+OFFSET_ASSERT(bulletDebugTriangle, unk64, 100);
 
-struct bulletDebugTriangle_tag
+/// Size 0x50.
+typedef struct bulletIndexBuffer_tag
 {
-    u8 unk0[16];
-    s64 pDrawer;
-    u8 unk18[16];
-    f32 pointAX;
-    f32 pointAY;
-    f32 pointAZ;
-    u8 unk34[4];
-    f32 pointBX;
-    f32 pointBY;
-    f32 pointBZ;
-    u8 unk44[4];
-    f32 pointCX;
-    f32 pointCY;
-    f32 pointCZ;
-    u8 unk54[4];
-    f32 normalX;
-    f32 normalY;
-    f32 normalZ;
-    u8 unk64[4];
-};
-SIZE_ASSERT(bulletDebugTriangle_tag, 104);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk0, 0);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pDrawer, 16);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk18, 24);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointAX, 40);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointAY, 44);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointAZ, 48);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk34, 52);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointBX, 56);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointBY, 60);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointBZ, 64);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk44, 68);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointCX, 72);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointCY, 76);
-OFFSET_ASSERT(bulletDebugTriangle_tag, pointCZ, 80);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk54, 84);
-OFFSET_ASSERT(bulletDebugTriangle_tag, normalX, 88);
-OFFSET_ASSERT(bulletDebugTriangle_tag, normalY, 92);
-OFFSET_ASSERT(bulletDebugTriangle_tag, normalZ, 96);
-OFFSET_ASSERT(bulletDebugTriangle_tag, unk64, 100);
+    u8 unk0[4]; ///< 0x0
+    s32 count; ///< 0x4
+    s32 size; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    bulletIndexBuffer *pPrimary; ///< 0x10
+    s8 isGrown; ///< 0x18
+    u8 unk19[15]; ///< 0x19
+    s32 hashMax; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    bulletIndexBuffer *pSecondary; ///< 0x30
+    s8 isPrimed; ///< 0x38
+    u8 unk39[15]; ///< 0x39
+    s32 hashSize; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+} bulletIndexBuffer;
+SIZE_ASSERT(bulletIndexBuffer, 80);
+OFFSET_ASSERT(bulletIndexBuffer, unk0, 0);
+OFFSET_ASSERT(bulletIndexBuffer, count, 4);
+OFFSET_ASSERT(bulletIndexBuffer, size, 8);
+OFFSET_ASSERT(bulletIndexBuffer, unkc, 12);
+OFFSET_ASSERT(bulletIndexBuffer, pPrimary, 16);
+OFFSET_ASSERT(bulletIndexBuffer, isGrown, 24);
+OFFSET_ASSERT(bulletIndexBuffer, unk19, 25);
+OFFSET_ASSERT(bulletIndexBuffer, hashMax, 40);
+OFFSET_ASSERT(bulletIndexBuffer, unk2c, 44);
+OFFSET_ASSERT(bulletIndexBuffer, pSecondary, 48);
+OFFSET_ASSERT(bulletIndexBuffer, isPrimed, 56);
+OFFSET_ASSERT(bulletIndexBuffer, unk39, 57);
+OFFSET_ASSERT(bulletIndexBuffer, hashSize, 72);
+OFFSET_ASSERT(bulletIndexBuffer, unk4c, 76);
 
-struct bulletIndexBuffer_tag
+/// Size 0x8.
+typedef struct bulletTriangleIndexCallback_tag
 {
-    u8 unk0[4];
-    s32 count;
-    s32 size;
-    u8 unkc[60];
-    s32 hashSize;
-    u8 unk4c[4];
-};
-SIZE_ASSERT(bulletIndexBuffer_tag, 80);
-OFFSET_ASSERT(bulletIndexBuffer_tag, unk0, 0);
-OFFSET_ASSERT(bulletIndexBuffer_tag, count, 4);
-OFFSET_ASSERT(bulletIndexBuffer_tag, size, 8);
-OFFSET_ASSERT(bulletIndexBuffer_tag, unkc, 12);
-OFFSET_ASSERT(bulletIndexBuffer_tag, hashSize, 72);
-OFFSET_ASSERT(bulletIndexBuffer_tag, unk4c, 76);
-
-struct bulletTriangleIndexCallback_tag
-{
-    s64 pVtable;
-};
-SIZE_ASSERT(bulletTriangleIndexCallback_tag, 8);
-OFFSET_ASSERT(bulletTriangleIndexCallback_tag, pVtable, 0);
+    s64 pVtable; ///< 0x0
+} bulletTriangleIndexCallback;
+SIZE_ASSERT(bulletTriangleIndexCallback, 8);
+OFFSET_ASSERT(bulletTriangleIndexCallback, pVtable, 0);
 
 extern "C" {
-u32 *bulletPairIndexRehash(bulletIndexBuffer_tag *buffer);
+u32 *bulletPairIndexRehash(bulletIndexBuffer *buffer);
 }

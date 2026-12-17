@@ -3,31 +3,33 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlPhaseLoadResource_tag
+/// Size 0x30.
+typedef struct btlPhaseLoadResource_tag
 {
-    u8 unk0[40];
-    s64 pResNode;
-};
-SIZE_ASSERT(btlPhaseLoadResource_tag, 48);
-OFFSET_ASSERT(btlPhaseLoadResource_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseLoadResource_tag, pResNode, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pResNode; ///< 0x28
+} btlPhaseLoadResource;
+SIZE_ASSERT(btlPhaseLoadResource, 48);
+OFFSET_ASSERT(btlPhaseLoadResource, unk0, 0);
+OFFSET_ASSERT(btlPhaseLoadResource, pResNode, 40);
 
-struct btlPhaseLoadResrcUnit_tag
+/// Size 0x50.
+typedef struct btlPhaseLoadResrcUnit_tag
 {
-    u8 unk0[72];
-    s64 pNode;
-};
-SIZE_ASSERT(btlPhaseLoadResrcUnit_tag, 80);
-OFFSET_ASSERT(btlPhaseLoadResrcUnit_tag, unk0, 0);
-OFFSET_ASSERT(btlPhaseLoadResrcUnit_tag, pNode, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pNode; ///< 0x48
+} btlPhaseLoadResrcUnit;
+SIZE_ASSERT(btlPhaseLoadResrcUnit, 80);
+OFFSET_ASSERT(btlPhaseLoadResrcUnit, unk0, 0);
+OFFSET_ASSERT(btlPhaseLoadResrcUnit, pNode, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool btlPhaseLoadIsResourceReady(btlPhaseLoadResource_tag *a0);
+bool btlPhaseLoadIsResourceReady(btlPhaseLoadResource *a0);
 void btlPhaseLoadAddResource(void *a0, s32 a1, s32 a3, s32 a4);
-void btlResrcListInsert(btlSmartPointerNode_tag *a0, btlSmartPointerNode_tag *a1);
-bool btlPhaseLoadIsResrcUnitReady(btlPhaseLoadResrcUnit_tag *a0);
+void btlResrcListInsert(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
+bool btlPhaseLoadIsResrcUnitReady(btlPhaseLoadResrcUnit *a0);
 #ifdef __cplusplus
 }
 #endif

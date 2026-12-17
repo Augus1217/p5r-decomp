@@ -2,8 +2,8 @@
 #include "app/event/command/evtCmd.h"
 
 INCLUDE_ASM(evtCmdTypeInfoGetFirst); // __int64 evtCmdTypeInfoGetFirst()
-INCLUDE_ASM(evtStructIsFlag128Bit1Off); // bool evtStructIsFlag128Bit1Off(evtRequest_tag *)
-INCLUDE_ASM(evtStructIsFlag128Bit2Off); // bool evtStructIsFlag128Bit2Off(evtRequest_tag *)
+INCLUDE_ASM(evtStructIsFlag128Bit1Off); // bool evtStructIsFlag128Bit1Off(evtRequest *)
+INCLUDE_ASM(evtStructIsFlag128Bit2Off); // bool evtStructIsFlag128Bit2Off(evtRequest *)
 INCLUDE_ASM(evtCmdTypeInfoGetSecond); // __int64 evtCmdTypeInfoGetSecond()
 INCLUDE_ASM(evtCmdTypeInfoGetThird); // __int64 evtCmdTypeInfoGetThird()
 INCLUDE_ASM(evtCmdTypeInfoGetFourth); // __int64 evtCmdTypeInfoGetFourth()

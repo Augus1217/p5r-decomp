@@ -1,9 +1,9 @@
 #include "include_asm.h"
 #include "app/mission/fldOption.h"
 
-INCLUDE_ASM(fldOptionInitDefaults); // __int64 fldOptionInitDefaults(fldOptionDefaults_tag *)
-INCLUDE_ASM(fldOptionInitLanguage); // __int64 fldOptionInitLanguage(fldOptionLanguage_tag *)
-INCLUDE_ASM(fldOptionSwapEndian); // void fldOptionSwapEndian(gameDeviceBuffer_tag *)
+INCLUDE_ASM(fldOptionInitDefaults); // __int64 fldOptionInitDefaults(fldOptionDefaults *)
+INCLUDE_ASM(fldOptionInitLanguage); // __int64 fldOptionInitLanguage(fldOptionLanguage *)
+INCLUDE_ASM(fldOptionSwapEndian); // void fldOptionSwapEndian(gameDeviceBuffer *)
 INCLUDE_ASM(fldOptionReset); // __int64 fldOptionReset()
 INCLUDE_ASM(fldOptionSetDefaultFlags); // void fldOptionSetDefaultFlags()
 INCLUDE_ASM(fldProcOptionSetGameWordFlag); // void fldProcOptionSetGameWordFlag(int)

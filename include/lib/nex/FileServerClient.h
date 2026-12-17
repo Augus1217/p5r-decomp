@@ -5,13 +5,15 @@
 #include "lib/nex/HttpConnection.h"
 
 namespace nn { namespace nex { 
-struct FileServerClient
+/// Size 0x8.
+class FileServerClient
 {
-    // layout unknown: no IDB struct
+public:
+    virtual ~FileServerClient();
     FileServerClient();
-    ~FileServerClient();
-    nn_nex_qResult ApiImpl(nn_nex_CallContext*a0, nn_nex_String const&a1, nn_nex_HttpEventListener*a2, nn_nex_HttpConnection_Method a3, unsigned long a4);
-    s64 GetObject(nn_nex_CallContext*a0, nn_nex_String const&a1, nn_nex_HttpEventListener*a2, unsigned long a3);
-    s64 PostObject(nn_nex_CallContext*a0, nn_nex_String const&a1, nn_nex_HttpEventListener*a2, unsigned long a3);
+    nn::nex::qResult ApiImpl(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, nn::nex::HttpConnection::Method a3, unsigned long a4);
+    s64 GetObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, unsigned long a3);
+    s64 PostObject(nn::nex::CallContext *a0, nn::nex::String const&a1, nn::nex::HttpEventListener *a2, unsigned long a3);
 };
 } }
+SIZE_ASSERT(nn::nex::FileServerClient, 8);

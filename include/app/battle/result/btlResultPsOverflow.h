@@ -3,47 +3,50 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlResultPsOverflowData_tag
+/// Size 0x31.
+typedef struct btlResultPsOverflowData_tag
 {
-    u8 unk0[48];
-    u8 flags;
-};
-SIZE_ASSERT(btlResultPsOverflowData_tag, 49);
-OFFSET_ASSERT(btlResultPsOverflowData_tag, unk0, 0);
-OFFSET_ASSERT(btlResultPsOverflowData_tag, flags, 48);
+    u8 unk0[48]; ///< 0x0
+    u8 flags; ///< 0x30
+} btlResultPsOverflowData;
+SIZE_ASSERT(btlResultPsOverflowData, 49);
+OFFSET_ASSERT(btlResultPsOverflowData, unk0, 0);
+OFFSET_ASSERT(btlResultPsOverflowData, flags, 48);
 
-struct btlResultPsOverflowRenderArg_tag
+/// Size 0x38.
+typedef struct btlResultPsOverflowRenderArg_tag
 {
-    u8 unk0[16];
-    s64 pExtra;
-    u8 unk18[24];
-    s32 renderMode;
-    u8 pad_34[4];
-};
-SIZE_ASSERT(btlResultPsOverflowRenderArg_tag, 56);
-OFFSET_ASSERT(btlResultPsOverflowRenderArg_tag, unk0, 0);
-OFFSET_ASSERT(btlResultPsOverflowRenderArg_tag, pExtra, 16);
-OFFSET_ASSERT(btlResultPsOverflowRenderArg_tag, unk18, 24);
-OFFSET_ASSERT(btlResultPsOverflowRenderArg_tag, renderMode, 48);
+    u8 unk0[16]; ///< 0x0
+    s64 pExtra; ///< 0x10
+    u8 unk18[24]; ///< 0x18
+    s32 renderMode; ///< 0x30
+    u8 pad_34[4]; ///< 0x34
+} btlResultPsOverflowRenderArg;
+SIZE_ASSERT(btlResultPsOverflowRenderArg, 56);
+OFFSET_ASSERT(btlResultPsOverflowRenderArg, unk0, 0);
+OFFSET_ASSERT(btlResultPsOverflowRenderArg, pExtra, 16);
+OFFSET_ASSERT(btlResultPsOverflowRenderArg, unk18, 24);
+OFFSET_ASSERT(btlResultPsOverflowRenderArg, renderMode, 48);
 
-struct btlResultPsOverflowTask_tag
+/// Size 0x50.
+typedef struct btlResultPsOverflowTask_tag
 {
-    u8 unk0[72];
-    btlResultPsOverflowData_tag *pScene;
-};
-SIZE_ASSERT(btlResultPsOverflowTask_tag, 80);
-OFFSET_ASSERT(btlResultPsOverflowTask_tag, unk0, 0);
-OFFSET_ASSERT(btlResultPsOverflowTask_tag, pScene, 72);
+    u8 unk0[72]; ///< 0x0
+    btlResultPsOverflowData *pScene; ///< 0x48
+} btlResultPsOverflowTask;
+SIZE_ASSERT(btlResultPsOverflowTask, 80);
+OFFSET_ASSERT(btlResultPsOverflowTask, unk0, 0);
+OFFSET_ASSERT(btlResultPsOverflowTask, pScene, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlResultPsOverflowStart(gfdTask_tag *a0);
-s64 OverflowMessageUpdate(btlResultReleasedQuery_tag *a0, f32 a1, s64 a3, char *a4, s64 a5);
-void btlResultPsOverflowShutdown(gfdTask_tag *a0);
-s64 btlResultPsOverflowIsRunning(btlResultPsOverflowTask_tag *a0);
-void btlResultPSRender(s64 a0, btlResultPsOverflowRenderArg_tag *a1);
-void DrawAPersona(btlResultPSWork_tag *a_pWork, datPersonaWork_tag *a_psWork, gfdCommonVec2_tag *a_pvPos);
+s64 btlResultPsOverflowStart(gfdTask *a0);
+s64 OverflowMessageUpdate(btlResultReleasedQuery *a0, f32 a1, s64 a3, char *a4, s64 a5);
+void btlResultPsOverflowShutdown(gfdTask *a0);
+s64 btlResultPsOverflowIsRunning(btlResultPsOverflowTask *a0);
+void btlResultPSRender(s64 a0, btlResultPsOverflowRenderArg *a1);
+void DrawAPersona(btlResultPSWork_t *a_pWork, datPersonaWork *a_psWork, gfdCommonVec2 *a_pvPos);
 f32 btlResultEaseValue(s64 mode, f32 t, f32 start, f32 end);
 #ifdef __cplusplus
 }

@@ -3,768 +3,888 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLBehaviorResource_tag
+/// Size 0x218.
+typedef struct gfdEPLBehaviorResource_tag
 {
-    u8 unk0[4];
-    f32 duration;
-    u8 unk8[4];
-    f32 unkc;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1c;
-    u8 unk20[208];
-    f32 unkf0;
-    f32 unkf4;
-    f32 unkf8;
-    f32 unkfc;
-    u8 unk100[64];
-    f32 unk140;
-    f32 unk144;
-    u8 unk148[12];
-    f32 curveBase;
-    f32 unk158;
-    f32 unk15c;
-    f32 unk160;
-    f32 unk164;
-    f32 unk168;
-    f32 unk16c;
-    f32 unk170;
-    f32 accel;
-    u8 unk178[48];
-    f32 unk1a8;
-    f32 unk1ac;
-    f32 unk1b0;
-    f32 unk1b4;
-    f32 unk1b8;
-    f32 unk1bc;
-    f32 jerk;
-    f32 unk1c4;
-    f32 unk1c8;
-    s32 unk1cc;
-    s32 unk1d0;
-    u8 unk1d4[40];
-    f32 unk1fc;
-    f32 unk200;
-    f32 unk204;
-    f32 unk208;
-    f32 unk20c;
-    f32 unk210;
-    f32 unk214;
-};
-SIZE_ASSERT(gfdEPLBehaviorResource_tag, 536);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, duration, 4);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk8, 8);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk10, 16);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk14, 20);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk18, 24);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1c, 28);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk20, 32);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unkf0, 240);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unkf4, 244);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unkf8, 248);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unkfc, 252);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk100, 256);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk140, 320);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk144, 324);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk148, 328);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, curveBase, 340);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk158, 344);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk15c, 348);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk160, 352);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk164, 356);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk168, 360);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk16c, 364);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk170, 368);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, accel, 372);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk178, 376);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1a8, 424);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1ac, 428);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1b0, 432);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1b4, 436);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1b8, 440);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1bc, 444);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, jerk, 448);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1c4, 452);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1c8, 456);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1cc, 460);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1d0, 464);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1d4, 468);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk1fc, 508);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk200, 512);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk204, 516);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk208, 520);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk20c, 524);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk210, 528);
-OFFSET_ASSERT(gfdEPLBehaviorResource_tag, unk214, 532);
+    u8 unk0[4]; ///< 0x0
+    f32 duration; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 unk10; ///< 0x10
+    f32 unk14; ///< 0x14
+    f32 unk18; ///< 0x18
+    f32 unk1c; ///< 0x1C
+    u8 unk20[208]; ///< 0x20
+    f32 unkf0; ///< 0xF0
+    f32 unkf4; ///< 0xF4
+    f32 unkf8; ///< 0xF8
+    f32 unkfc; ///< 0xFC
+    u8 unk100[64]; ///< 0x100
+    f32 unk140; ///< 0x140
+    f32 unk144; ///< 0x144
+    u8 unk148[12]; ///< 0x148
+    f32 curveBase; ///< 0x154
+    f32 unk158; ///< 0x158
+    f32 unk15c; ///< 0x15C
+    f32 unk160; ///< 0x160
+    f32 unk164; ///< 0x164
+    f32 unk168; ///< 0x168
+    f32 unk16c; ///< 0x16C
+    f32 unk170; ///< 0x170
+    f32 accel; ///< 0x174
+    u8 unk178[48]; ///< 0x178
+    f32 unk1a8; ///< 0x1A8
+    f32 unk1ac; ///< 0x1AC
+    f32 unk1b0; ///< 0x1B0
+    f32 unk1b4; ///< 0x1B4
+    f32 unk1b8; ///< 0x1B8
+    f32 unk1bc; ///< 0x1BC
+    f32 jerk; ///< 0x1C0
+    f32 unk1c4; ///< 0x1C4
+    f32 unk1c8; ///< 0x1C8
+    s32 unk1cc; ///< 0x1CC
+    s32 unk1d0; ///< 0x1D0
+    u8 unk1d4[40]; ///< 0x1D4
+    f32 unk1fc; ///< 0x1FC
+    f32 unk200; ///< 0x200
+    f32 unk204; ///< 0x204
+    f32 unk208; ///< 0x208
+    f32 unk20c; ///< 0x20C
+    f32 unk210; ///< 0x210
+    f32 unk214; ///< 0x214
+} gfdEPLBehaviorResource;
+SIZE_ASSERT(gfdEPLBehaviorResource, 536);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorResource, duration, 4);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk8, 8);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkc, 12);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk10, 16);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk14, 20);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk18, 24);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1c, 28);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk20, 32);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkf0, 240);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkf4, 244);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkf8, 248);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unkfc, 252);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk100, 256);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk140, 320);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk144, 324);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk148, 328);
+OFFSET_ASSERT(gfdEPLBehaviorResource, curveBase, 340);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk158, 344);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk15c, 348);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk160, 352);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk164, 356);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk168, 360);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk16c, 364);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk170, 368);
+OFFSET_ASSERT(gfdEPLBehaviorResource, accel, 372);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk178, 376);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1a8, 424);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1ac, 428);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1b0, 432);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1b4, 436);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1b8, 440);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1bc, 444);
+OFFSET_ASSERT(gfdEPLBehaviorResource, jerk, 448);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1c4, 452);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1c8, 456);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1cc, 460);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1d0, 464);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1d4, 468);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk1fc, 508);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk200, 512);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk204, 516);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk208, 520);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk20c, 524);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk210, 528);
+OFFSET_ASSERT(gfdEPLBehaviorResource, unk214, 532);
 
-struct gfdEPLBehaviorStateA_tag
+/// Size 0x30.
+typedef struct gfdEPLBehaviorStateA_tag
 {
-    u8 unk0[4];
-    s32 frameIndex;
-    s32 frameCount;
-    u8 unkc[8];
-    f32 velocity;
-    u8 unk18[4];
-    f32 rangeStart;
-    f32 rangeFrom;
-    f32 rangeTo;
-    f32 rangeValue;
-    f32 valueOut;
-};
-SIZE_ASSERT(gfdEPLBehaviorStateA_tag, 48);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, frameIndex, 4);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, frameCount, 8);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, velocity, 20);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, unk18, 24);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, rangeStart, 28);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, rangeFrom, 32);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, rangeTo, 36);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, rangeValue, 40);
-OFFSET_ASSERT(gfdEPLBehaviorStateA_tag, valueOut, 44);
+    u8 unk0[4]; ///< 0x0
+    s32 frameIndex; ///< 0x4
+    s32 frameCount; ///< 0x8
+    u8 unkc[8]; ///< 0xC
+    f32 velocity; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    f32 rangeStart; ///< 0x1C
+    f32 rangeFrom; ///< 0x20
+    f32 rangeTo; ///< 0x24
+    f32 rangeValue; ///< 0x28
+    f32 valueOut; ///< 0x2C
+} gfdEPLBehaviorStateA;
+SIZE_ASSERT(gfdEPLBehaviorStateA, 48);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, frameIndex, 4);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, frameCount, 8);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, unkc, 12);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, velocity, 20);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, unk18, 24);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, rangeStart, 28);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, rangeFrom, 32);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, rangeTo, 36);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, rangeValue, 40);
+OFFSET_ASSERT(gfdEPLBehaviorStateA, valueOut, 44);
 
-struct gfdEPLBehaviorStateB_tag
+/// Size 0x38.
+typedef struct gfdEPLBehaviorStateB_tag
 {
-    u8 unk0[4];
-    s32 frameIndex;
-    s32 frameCount;
-    u8 unkc[8];
-    f32 velocity;
-    f32 startValue;
-    f32 accel;
-    f32 jerk;
-    f32 rangeValue;
-    f32 rangeFrom;
-    f32 rangeTo;
-    f32 valueOut;
-    f32 velocityOut;
-};
-SIZE_ASSERT(gfdEPLBehaviorStateB_tag, 56);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, frameIndex, 4);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, frameCount, 8);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, velocity, 20);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, startValue, 24);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, accel, 28);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, jerk, 32);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, rangeValue, 36);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, rangeFrom, 40);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, rangeTo, 44);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, valueOut, 48);
-OFFSET_ASSERT(gfdEPLBehaviorStateB_tag, velocityOut, 52);
+    u8 unk0[4]; ///< 0x0
+    s32 frameIndex; ///< 0x4
+    s32 frameCount; ///< 0x8
+    u8 unkc[8]; ///< 0xC
+    f32 velocity; ///< 0x14
+    f32 startValue; ///< 0x18
+    f32 accel; ///< 0x1C
+    f32 jerk; ///< 0x20
+    f32 rangeValue; ///< 0x24
+    f32 rangeFrom; ///< 0x28
+    f32 rangeTo; ///< 0x2C
+    f32 valueOut; ///< 0x30
+    f32 velocityOut; ///< 0x34
+} gfdEPLBehaviorStateB;
+SIZE_ASSERT(gfdEPLBehaviorStateB, 56);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, frameIndex, 4);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, frameCount, 8);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, unkc, 12);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, velocity, 20);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, startValue, 24);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, accel, 28);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, jerk, 32);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, rangeValue, 36);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, rangeFrom, 40);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, rangeTo, 44);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, valueOut, 48);
+OFFSET_ASSERT(gfdEPLBehaviorStateB, velocityOut, 52);
 
-struct gfdEPLBehaviorStateC_tag
+/// Size 0x28.
+typedef struct gfdEPLBehaviorStateC_tag
 {
-    u8 unk0[4];
-    s32 frameIndex;
-    s32 frameCount;
-    u8 unkc[8];
-    f32 velocity;
-    f32 valueOut;
-    f32 rangeFrom;
-    f32 rangeTo;
-    f32 velocityOut;
-};
-SIZE_ASSERT(gfdEPLBehaviorStateC_tag, 40);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, frameIndex, 4);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, frameCount, 8);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, velocity, 20);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, valueOut, 24);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, rangeFrom, 28);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, rangeTo, 32);
-OFFSET_ASSERT(gfdEPLBehaviorStateC_tag, velocityOut, 36);
+    u8 unk0[4]; ///< 0x0
+    s32 frameIndex; ///< 0x4
+    s32 frameCount; ///< 0x8
+    u8 unkc[8]; ///< 0xC
+    f32 velocity; ///< 0x14
+    f32 valueOut; ///< 0x18
+    f32 rangeFrom; ///< 0x1C
+    f32 rangeTo; ///< 0x20
+    f32 velocityOut; ///< 0x24
+} gfdEPLBehaviorStateC;
+SIZE_ASSERT(gfdEPLBehaviorStateC, 40);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, unk0, 0);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, frameIndex, 4);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, frameCount, 8);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, unkc, 12);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, velocity, 20);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, valueOut, 24);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, rangeFrom, 28);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, rangeTo, 32);
+OFFSET_ASSERT(gfdEPLBehaviorStateC, velocityOut, 36);
 
-struct gfdEPLKeyframeOut_tag
+/// Size 0x24.
+typedef struct gfdEPLKeyframeOut_tag
 {
-    u8 unk0[4];
-    s32 alpha;
-    s32 color;
-    f32 value;
-    u8 unk10[8];
-    f32 speed;
-    u8 unk1c[4];
-    f32 pos;
-};
-SIZE_ASSERT(gfdEPLKeyframeOut_tag, 36);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, alpha, 4);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, color, 8);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, value, 12);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, unk10, 16);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, speed, 24);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, unk1c, 28);
-OFFSET_ASSERT(gfdEPLKeyframeOut_tag, pos, 32);
+    u8 unk0[4]; ///< 0x0
+    s32 alpha; ///< 0x4
+    s32 color; ///< 0x8
+    f32 value; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    f32 speed; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 pos; ///< 0x20
+} gfdEPLKeyframeOut;
+SIZE_ASSERT(gfdEPLKeyframeOut, 36);
+OFFSET_ASSERT(gfdEPLKeyframeOut, unk0, 0);
+OFFSET_ASSERT(gfdEPLKeyframeOut, alpha, 4);
+OFFSET_ASSERT(gfdEPLKeyframeOut, color, 8);
+OFFSET_ASSERT(gfdEPLKeyframeOut, value, 12);
+OFFSET_ASSERT(gfdEPLKeyframeOut, unk10, 16);
+OFFSET_ASSERT(gfdEPLKeyframeOut, speed, 24);
+OFFSET_ASSERT(gfdEPLKeyframeOut, unk1c, 28);
+OFFSET_ASSERT(gfdEPLKeyframeOut, pos, 32);
 
-struct gfdEPLPolygonJob_tag
+/// Size 0x18.
+typedef struct gfdEPLPolygonJob_tag
 {
-    s64 pFunc;
-    s64 pParams;
-    s64 resId;
-};
-SIZE_ASSERT(gfdEPLPolygonJob_tag, 24);
-OFFSET_ASSERT(gfdEPLPolygonJob_tag, pFunc, 0);
-OFFSET_ASSERT(gfdEPLPolygonJob_tag, pParams, 8);
-OFFSET_ASSERT(gfdEPLPolygonJob_tag, resId, 16);
+    s64 pFunc; ///< 0x0
+    s64 pParams; ///< 0x8
+    s64 resId; ///< 0x10
+} gfdEPLPolygonJob;
+SIZE_ASSERT(gfdEPLPolygonJob, 24);
+OFFSET_ASSERT(gfdEPLPolygonJob, pFunc, 0);
+OFFSET_ASSERT(gfdEPLPolygonJob, pParams, 8);
+OFFSET_ASSERT(gfdEPLPolygonJob, resId, 16);
 
-struct gfdEPLPolygon_tag
+/// Size 0x58.
+typedef struct gfdEPLPolygon_tag
 {
-    u8 unk0[80];
-    s32 resIndex;
-    u8 unk54[4];
-};
-SIZE_ASSERT(gfdEPLPolygon_tag, 88);
-OFFSET_ASSERT(gfdEPLPolygon_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygon_tag, resIndex, 80);
-OFFSET_ASSERT(gfdEPLPolygon_tag, unk54, 84);
+    u8 unk0[80]; ///< 0x0
+    s32 resIndex; ///< 0x50
+    u8 unk54[4]; ///< 0x54
+} gfdEPLPolygon;
+SIZE_ASSERT(gfdEPLPolygon, 88);
+OFFSET_ASSERT(gfdEPLPolygon, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygon, resIndex, 80);
+OFFSET_ASSERT(gfdEPLPolygon, unk54, 84);
 
-struct gfdEPLTrackBasis_tag
+/// Size 0x3C.
+typedef struct gfdEPLTrackBasis_tag
 {
-    f32 aX;
-    f32 aY;
-    f32 aZ;
-    u8 unkc[4];
-    f32 bX;
-    f32 bY;
-    f32 bZ;
-    u8 unk1c[4];
-    f32 cX;
-    f32 cY;
-    f32 cZ;
-    u8 unk2c[4];
-    f32 offX;
-    f32 offY;
-    f32 offZ;
-};
-SIZE_ASSERT(gfdEPLTrackBasis_tag, 60);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, aX, 0);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, aY, 4);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, aZ, 8);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, bX, 16);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, bY, 20);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, bZ, 24);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, unk1c, 28);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, cX, 32);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, cY, 36);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, cZ, 40);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, unk2c, 44);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, offX, 48);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, offY, 52);
-OFFSET_ASSERT(gfdEPLTrackBasis_tag, offZ, 56);
+    f32 aX; ///< 0x0
+    f32 aY; ///< 0x4
+    f32 aZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 bX; ///< 0x10
+    f32 bY; ///< 0x14
+    f32 bZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 cX; ///< 0x20
+    f32 cY; ///< 0x24
+    f32 cZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 offX; ///< 0x30
+    f32 offY; ///< 0x34
+    f32 offZ; ///< 0x38
+} gfdEPLTrackBasis;
+SIZE_ASSERT(gfdEPLTrackBasis, 60);
+OFFSET_ASSERT(gfdEPLTrackBasis, aX, 0);
+OFFSET_ASSERT(gfdEPLTrackBasis, aY, 4);
+OFFSET_ASSERT(gfdEPLTrackBasis, aZ, 8);
+OFFSET_ASSERT(gfdEPLTrackBasis, unkc, 12);
+OFFSET_ASSERT(gfdEPLTrackBasis, bX, 16);
+OFFSET_ASSERT(gfdEPLTrackBasis, bY, 20);
+OFFSET_ASSERT(gfdEPLTrackBasis, bZ, 24);
+OFFSET_ASSERT(gfdEPLTrackBasis, unk1c, 28);
+OFFSET_ASSERT(gfdEPLTrackBasis, cX, 32);
+OFFSET_ASSERT(gfdEPLTrackBasis, cY, 36);
+OFFSET_ASSERT(gfdEPLTrackBasis, cZ, 40);
+OFFSET_ASSERT(gfdEPLTrackBasis, unk2c, 44);
+OFFSET_ASSERT(gfdEPLTrackBasis, offX, 48);
+OFFSET_ASSERT(gfdEPLTrackBasis, offY, 52);
+OFFSET_ASSERT(gfdEPLTrackBasis, offZ, 56);
 
-struct gfdEPLTrackOblongParam_tag
+/// Size 0x40.
+typedef struct gfdEPLTrackOblongParam_tag
 {
-    u8 unk0[4];
-    f32 width;
-    f32 height;
-    u8 unkc[4];
-    f32 startX;
-    f32 startY;
-    f32 startZ;
-    u8 unk1c[4];
-    f32 endX;
-    f32 endY;
-    f32 endZ;
-    u8 unk2c[4];
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(gfdEPLTrackOblongParam_tag, 64);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, width, 4);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, height, 8);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, startX, 16);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, startY, 20);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, startZ, 24);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, unk1c, 28);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, endX, 32);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, endY, 36);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, endZ, 40);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, unk2c, 44);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, offsetX, 48);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, offsetY, 52);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, offsetZ, 56);
-OFFSET_ASSERT(gfdEPLTrackOblongParam_tag, unk3c, 60);
+    f32 posX; ///< 0x0
+    f32 width; ///< 0x4
+    f32 height; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 startX; ///< 0x10
+    f32 startY; ///< 0x14
+    f32 startZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 endX; ///< 0x20
+    f32 endY; ///< 0x24
+    f32 endZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 offsetX; ///< 0x30
+    f32 offsetY; ///< 0x34
+    f32 offsetZ; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} gfdEPLTrackOblongParam;
+SIZE_ASSERT(gfdEPLTrackOblongParam, 64);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, posX, 0);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, width, 4);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, height, 8);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, unkc, 12);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, startX, 16);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, startY, 20);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, startZ, 24);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, unk1c, 28);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, endX, 32);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, endY, 36);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, endZ, 40);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, unk2c, 44);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, offsetX, 48);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, offsetY, 52);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, offsetZ, 56);
+OFFSET_ASSERT(gfdEPLTrackOblongParam, unk3c, 60);
 
-struct gfdEPLTrackSquareParam_tag
+/// Size 0x48.
+typedef struct gfdEPLTrackSquareParam_tag
 {
-    u8 unk0[4];
-    f32 width;
-    f32 height;
-    u8 unkc[8];
-    f32 startX;
-    f32 startY;
-    f32 startZ;
-    u8 unk20[8];
-    f32 endX;
-    f32 endY;
-    f32 endZ;
-    u8 unk34[8];
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-};
-SIZE_ASSERT(gfdEPLTrackSquareParam_tag, 72);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, width, 4);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, height, 8);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, startX, 20);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, startY, 24);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, startZ, 28);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, unk20, 32);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, endX, 40);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, endY, 44);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, endZ, 48);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, unk34, 52);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, offsetX, 60);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, offsetY, 64);
-OFFSET_ASSERT(gfdEPLTrackSquareParam_tag, offsetZ, 68);
+    f32 posX; ///< 0x0
+    f32 width; ///< 0x4
+    f32 height; ///< 0x8
+    u8 unkc[8]; ///< 0xC
+    f32 startX; ///< 0x14
+    f32 startY; ///< 0x18
+    f32 startZ; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 endX; ///< 0x28
+    f32 endY; ///< 0x2C
+    f32 endZ; ///< 0x30
+    u8 unk34[8]; ///< 0x34
+    f32 offsetX; ///< 0x3C
+    f32 offsetY; ///< 0x40
+    f32 offsetZ; ///< 0x44
+} gfdEPLTrackSquareParam;
+SIZE_ASSERT(gfdEPLTrackSquareParam, 72);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, posX, 0);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, width, 4);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, height, 8);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, unkc, 12);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, startX, 20);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, startY, 24);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, startZ, 28);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, unk20, 32);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, endX, 40);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, endY, 44);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, endZ, 48);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, unk34, 52);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, offsetX, 60);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, offsetY, 64);
+OFFSET_ASSERT(gfdEPLTrackSquareParam, offsetZ, 68);
 
-struct gfdEffectLightUpdateRef_tag
+/// Size 0x8.
+typedef struct gfdEffectLightUpdateRef_tag
 {
-    gfdEffectState_tag *pEffect;
-};
-SIZE_ASSERT(gfdEffectLightUpdateRef_tag, 8);
-OFFSET_ASSERT(gfdEffectLightUpdateRef_tag, pEffect, 0);
+    gfdEffectState *pEffect; ///< 0x0
+} gfdEffectLightUpdateRef;
+SIZE_ASSERT(gfdEffectLightUpdateRef, 8);
+OFFSET_ASSERT(gfdEffectLightUpdateRef, pEffect, 0);
 
-struct gfdEffectRenderJob_tag
+/// Size 0x38.
+typedef struct gfdEffectRenderJob_tag
 {
-    s64 pInstance;
-    u8 unk8[40];
-    s64 pQueue;
-};
-SIZE_ASSERT(gfdEffectRenderJob_tag, 56);
-OFFSET_ASSERT(gfdEffectRenderJob_tag, pInstance, 0);
-OFFSET_ASSERT(gfdEffectRenderJob_tag, unk8, 8);
-OFFSET_ASSERT(gfdEffectRenderJob_tag, pQueue, 48);
+    s64 pInstance; ///< 0x0
+    s64 index; ///< 0x8
+    u32 kind; ///< 0x10
+    u8 unk14[28]; ///< 0x14
+    s64 pQueue; ///< 0x30
+} gfdEffectRenderJob;
+SIZE_ASSERT(gfdEffectRenderJob, 56);
+OFFSET_ASSERT(gfdEffectRenderJob, pInstance, 0);
+OFFSET_ASSERT(gfdEffectRenderJob, index, 8);
+OFFSET_ASSERT(gfdEffectRenderJob, kind, 16);
+OFFSET_ASSERT(gfdEffectRenderJob, unk14, 20);
+OFFSET_ASSERT(gfdEffectRenderJob, pQueue, 48);
 
-struct gfdEffectState_tag
+/// Size 0x150.
+typedef struct gfdEffectState_tag
 {
-    u8 unk0[88];
-    s64 pMeshColorList;
-    u8 unk60[236];
-    u8 flags;
-    u8 pad_14d[3];
-};
-SIZE_ASSERT(gfdEffectState_tag, 336);
-OFFSET_ASSERT(gfdEffectState_tag, unk0, 0);
-OFFSET_ASSERT(gfdEffectState_tag, pMeshColorList, 88);
-OFFSET_ASSERT(gfdEffectState_tag, unk60, 96);
-OFFSET_ASSERT(gfdEffectState_tag, flags, 332);
+    u8 unk0[88]; ///< 0x0
+    s64 pMeshColorList; ///< 0x58
+    u8 unk60[236]; ///< 0x60
+    u8 flags; ///< 0x14C
+    u8 pad_14d[3]; ///< 0x14D
+} gfdEffectState;
+SIZE_ASSERT(gfdEffectState, 336);
+OFFSET_ASSERT(gfdEffectState, unk0, 0);
+OFFSET_ASSERT(gfdEffectState, pMeshColorList, 88);
+OFFSET_ASSERT(gfdEffectState, unk60, 96);
+OFFSET_ASSERT(gfdEffectState, flags, 332);
 
-struct gfdEplThunderBehaviorTask_tag
+/// Size 0x10.
+typedef struct gfdEplThunderBehaviorTask_tag
 {
-    gfdEplThunderState_tag *pEmitter;
-    u8 pDeltaTime[8];
-};
-SIZE_ASSERT(gfdEplThunderBehaviorTask_tag, 16);
-OFFSET_ASSERT(gfdEplThunderBehaviorTask_tag, pEmitter, 0);
-OFFSET_ASSERT(gfdEplThunderBehaviorTask_tag, pDeltaTime, 8);
+    gfdEplThunderState *pEmitter; ///< 0x0
+    u8 pDeltaTime[8]; ///< 0x8
+} gfdEplThunderBehaviorTask;
+SIZE_ASSERT(gfdEplThunderBehaviorTask, 16);
+OFFSET_ASSERT(gfdEplThunderBehaviorTask, pEmitter, 0);
+OFFSET_ASSERT(gfdEplThunderBehaviorTask, pDeltaTime, 8);
 
-struct gfdEplThunderParams_tag
+/// Size 0x34.
+typedef struct gfdEplThunderParams_tag
 {
-    u8 unk0[4];
-    f32 unk4;
-    f32 unk8;
-    f32 unkc;
-    f32 unk10;
-    s32 unk14;
-    u8 unk18[8];
-    f32 unk20;
-    f32 unk24;
-    f32 particle;
-    f32 unk2c;
-    f32 unk30;
-};
-SIZE_ASSERT(gfdEplThunderParams_tag, 52);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk4, 4);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk8, 8);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unkc, 12);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk10, 16);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk14, 20);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk18, 24);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk20, 32);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk24, 36);
-OFFSET_ASSERT(gfdEplThunderParams_tag, particle, 40);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk2c, 44);
-OFFSET_ASSERT(gfdEplThunderParams_tag, unk30, 48);
+    u8 unk0[4]; ///< 0x0
+    f32 unk4; ///< 0x4
+    f32 unk8; ///< 0x8
+    f32 unkc; ///< 0xC
+    f32 unk10; ///< 0x10
+    s32 unk14; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    f32 unk20; ///< 0x20
+    f32 unk24; ///< 0x24
+    f32 particle; ///< 0x28
+    f32 unk2c; ///< 0x2C
+    f32 unk30; ///< 0x30
+} gfdEplThunderParams;
+SIZE_ASSERT(gfdEplThunderParams, 52);
+OFFSET_ASSERT(gfdEplThunderParams, unk0, 0);
+OFFSET_ASSERT(gfdEplThunderParams, unk4, 4);
+OFFSET_ASSERT(gfdEplThunderParams, unk8, 8);
+OFFSET_ASSERT(gfdEplThunderParams, unkc, 12);
+OFFSET_ASSERT(gfdEplThunderParams, unk10, 16);
+OFFSET_ASSERT(gfdEplThunderParams, unk14, 20);
+OFFSET_ASSERT(gfdEplThunderParams, unk18, 24);
+OFFSET_ASSERT(gfdEplThunderParams, unk20, 32);
+OFFSET_ASSERT(gfdEplThunderParams, unk24, 36);
+OFFSET_ASSERT(gfdEplThunderParams, particle, 40);
+OFFSET_ASSERT(gfdEplThunderParams, unk2c, 44);
+OFFSET_ASSERT(gfdEplThunderParams, unk30, 48);
 
-struct gfdEplThunderState_tag
+/// Size 0xA8.
+typedef struct gfdEplThunderState_tag
 {
-    u8 unk0[92];
-    f32 seed;
-    u8 unk60[8];
-    s32 unk68;
-    u8 unk6c[44];
-    gfdEplThunderParams_tag *pParams;
-    s64 pResource;
-};
-SIZE_ASSERT(gfdEplThunderState_tag, 168);
-OFFSET_ASSERT(gfdEplThunderState_tag, unk0, 0);
-OFFSET_ASSERT(gfdEplThunderState_tag, seed, 92);
-OFFSET_ASSERT(gfdEplThunderState_tag, unk60, 96);
-OFFSET_ASSERT(gfdEplThunderState_tag, unk68, 104);
-OFFSET_ASSERT(gfdEplThunderState_tag, unk6c, 108);
-OFFSET_ASSERT(gfdEplThunderState_tag, pParams, 152);
-OFFSET_ASSERT(gfdEplThunderState_tag, pResource, 160);
+    u8 unk0[92]; ///< 0x0
+    f32 seed; ///< 0x5C
+    u8 unk60[8]; ///< 0x60
+    s32 unk68; ///< 0x68
+    u8 unk6c[44]; ///< 0x6C
+    gfdEplThunderParams *pParams; ///< 0x98
+    s64 pResource; ///< 0xA0
+} gfdEplThunderState;
+SIZE_ASSERT(gfdEplThunderState, 168);
+OFFSET_ASSERT(gfdEplThunderState, unk0, 0);
+OFFSET_ASSERT(gfdEplThunderState, seed, 92);
+OFFSET_ASSERT(gfdEplThunderState, unk60, 96);
+OFFSET_ASSERT(gfdEplThunderState, unk68, 104);
+OFFSET_ASSERT(gfdEplThunderState, unk6c, 108);
+OFFSET_ASSERT(gfdEplThunderState, pParams, 152);
+OFFSET_ASSERT(gfdEplThunderState, pResource, 160);
 
-struct gfdEplWindBehaviorTask_tag
+/// Size 0x10.
+typedef struct gfdEplWindBehaviorTask_tag
 {
-    gfdEplPolygonFlashState_tag *pEmitter;
-    u8 pDeltaTime[8];
-};
-SIZE_ASSERT(gfdEplWindBehaviorTask_tag, 16);
-OFFSET_ASSERT(gfdEplWindBehaviorTask_tag, pEmitter, 0);
-OFFSET_ASSERT(gfdEplWindBehaviorTask_tag, pDeltaTime, 8);
+    gfdEplPolygonFlashState *pEmitter; ///< 0x0
+    u8 pDeltaTime[8]; ///< 0x8
+} gfdEplWindBehaviorTask;
+SIZE_ASSERT(gfdEplWindBehaviorTask, 16);
+OFFSET_ASSERT(gfdEplWindBehaviorTask, pEmitter, 0);
+OFFSET_ASSERT(gfdEplWindBehaviorTask, pDeltaTime, 8);
 
-struct gfdGameCallback_tag
+/// Size 0x10.
+typedef struct gfdGameCallback_tag
 {
-    s64 callback;
-    s64 pFlags;
-};
-SIZE_ASSERT(gfdGameCallback_tag, 16);
-OFFSET_ASSERT(gfdGameCallback_tag, callback, 0);
-OFFSET_ASSERT(gfdGameCallback_tag, pFlags, 8);
+    s64 callback; ///< 0x0
+    s64 pFlags; ///< 0x8
+} gfdGameCallback;
+SIZE_ASSERT(gfdGameCallback, 16);
+OFFSET_ASSERT(gfdGameCallback, callback, 0);
+OFFSET_ASSERT(gfdGameCallback, pFlags, 8);
 
-struct gfdJobWork_tag
+/// Size 0x38.
+typedef struct gfdJobWork_tag
 {
-    s64 userData[5];
-    s64 workerData[2];
-};
-SIZE_ASSERT(gfdJobWork_tag, 56);
-OFFSET_ASSERT(gfdJobWork_tag, userData, 0);
-OFFSET_ASSERT(gfdJobWork_tag, workerData, 40);
+    s64 userData[5]; ///< 0x0
+    s64 workerData[2]; ///< 0x28
+} gfdJobWork;
+SIZE_ASSERT(gfdJobWork, 56);
+OFFSET_ASSERT(gfdJobWork, userData, 0);
+OFFSET_ASSERT(gfdJobWork, workerData, 40);
 
-struct gfdMeshLightBuffers_tag
+/// Size 0x40.
+typedef struct gfdMeshLightBuffers_tag
 {
-    u8 unk0[8];
-    s64 pDirect;
-    s64 pPoint;
-    s32 lightNum;
-    u8 unk1c[4];
-    s64 pSpot;
-    s64 pAmbient;
-    s64 pShadow;
-    s32 flags;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(gfdMeshLightBuffers_tag, 64);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, unk0, 0);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, pDirect, 8);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, pPoint, 16);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, lightNum, 24);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, unk1c, 28);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, pSpot, 32);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, pAmbient, 40);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, pShadow, 48);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, flags, 56);
-OFFSET_ASSERT(gfdMeshLightBuffers_tag, unk3c, 60);
+    s64 pNext; ///< 0x0
+    s64 pDirect; ///< 0x8
+    s64 pPoint; ///< 0x10
+    s32 lightNum; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s64 pSpot; ///< 0x20
+    s64 pAmbient; ///< 0x28
+    s64 pShadow; ///< 0x30
+    s32 flags; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} gfdMeshLightBuffers;
+SIZE_ASSERT(gfdMeshLightBuffers, 64);
+OFFSET_ASSERT(gfdMeshLightBuffers, pNext, 0);
+OFFSET_ASSERT(gfdMeshLightBuffers, pDirect, 8);
+OFFSET_ASSERT(gfdMeshLightBuffers, pPoint, 16);
+OFFSET_ASSERT(gfdMeshLightBuffers, lightNum, 24);
+OFFSET_ASSERT(gfdMeshLightBuffers, unk1c, 28);
+OFFSET_ASSERT(gfdMeshLightBuffers, pSpot, 32);
+OFFSET_ASSERT(gfdMeshLightBuffers, pAmbient, 40);
+OFFSET_ASSERT(gfdMeshLightBuffers, pShadow, 48);
+OFFSET_ASSERT(gfdMeshLightBuffers, flags, 56);
+OFFSET_ASSERT(gfdMeshLightBuffers, unk3c, 60);
 
-struct gfdMeshLightSet_tag
+/// Size 0x30.
+typedef struct gfdMeshLightSet_tag
 {
-    s64 pResource;
-    s64 pBuffer;
-    u8 unk10[16];
-    s64 pUpload;
-    s64 pStorage;
-};
-SIZE_ASSERT(gfdMeshLightSet_tag, 48);
-OFFSET_ASSERT(gfdMeshLightSet_tag, pResource, 0);
-OFFSET_ASSERT(gfdMeshLightSet_tag, pBuffer, 8);
-OFFSET_ASSERT(gfdMeshLightSet_tag, unk10, 16);
-OFFSET_ASSERT(gfdMeshLightSet_tag, pUpload, 32);
-OFFSET_ASSERT(gfdMeshLightSet_tag, pStorage, 40);
+    s64 pResource; ///< 0x0
+    s64 pBuffer; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    s64 pUpload; ///< 0x20
+    s64 pStorage; ///< 0x28
+} gfdMeshLightSet;
+SIZE_ASSERT(gfdMeshLightSet, 48);
+OFFSET_ASSERT(gfdMeshLightSet, pResource, 0);
+OFFSET_ASSERT(gfdMeshLightSet, pBuffer, 8);
+OFFSET_ASSERT(gfdMeshLightSet, unk10, 16);
+OFFSET_ASSERT(gfdMeshLightSet, pUpload, 32);
+OFFSET_ASSERT(gfdMeshLightSet, pStorage, 40);
 
-struct gfdMeshRenderCallbackTarget_tag
+/// Size 0x8.
+typedef struct gfdMeshRenderCallbackTarget_tag
 {
-    gfdRenderCallbackState_tag *pEffect;
-};
-SIZE_ASSERT(gfdMeshRenderCallbackTarget_tag, 8);
-OFFSET_ASSERT(gfdMeshRenderCallbackTarget_tag, pEffect, 0);
+    gfdRenderCallbackState *pEffect; ///< 0x0
+} gfdMeshRenderCallbackTarget;
+SIZE_ASSERT(gfdMeshRenderCallbackTarget, 8);
+OFFSET_ASSERT(gfdMeshRenderCallbackTarget, pEffect, 0);
 
-struct gfdRenderCallbackState_tag
+/// Size 0x150.
+typedef struct gfdRenderCallbackState_tag
 {
-    u8 unk0[332];
-    s32 flags;
-};
-SIZE_ASSERT(gfdRenderCallbackState_tag, 336);
-OFFSET_ASSERT(gfdRenderCallbackState_tag, unk0, 0);
-OFFSET_ASSERT(gfdRenderCallbackState_tag, flags, 332);
+    u8 unk0[332]; ///< 0x0
+    s32 flags; ///< 0x14C
+} gfdRenderCallbackState;
+SIZE_ASSERT(gfdRenderCallbackState, 336);
+OFFSET_ASSERT(gfdRenderCallbackState, unk0, 0);
+OFFSET_ASSERT(gfdRenderCallbackState, flags, 332);
 
-struct gfdRenderUpdateJob_tag
+/// Size 0x30.
+typedef struct gfdRenderUpdateJob_tag
 {
-    s32 flags;
-    u8 unk4[36];
-    s64 pSortNode;
-};
-SIZE_ASSERT(gfdRenderUpdateJob_tag, 48);
-OFFSET_ASSERT(gfdRenderUpdateJob_tag, flags, 0);
-OFFSET_ASSERT(gfdRenderUpdateJob_tag, unk4, 4);
-OFFSET_ASSERT(gfdRenderUpdateJob_tag, pSortNode, 40);
+    s32 flags; ///< 0x0
+    u8 unk4[36]; ///< 0x4
+    s64 pSortNode; ///< 0x28
+} gfdRenderUpdateJob;
+SIZE_ASSERT(gfdRenderUpdateJob, 48);
+OFFSET_ASSERT(gfdRenderUpdateJob, flags, 0);
+OFFSET_ASSERT(gfdRenderUpdateJob, unk4, 4);
+OFFSET_ASSERT(gfdRenderUpdateJob, pSortNode, 40);
 
-struct gfdThJobDesc_tag
+/// Size 0x28.
+typedef struct gfdThJobDesc_tag
 {
-    s64 pRunFunc;
-    s64 pData;
-    s64 param;
-    s64 state;
-    s64 mode;
-};
-SIZE_ASSERT(gfdThJobDesc_tag, 40);
-OFFSET_ASSERT(gfdThJobDesc_tag, pRunFunc, 0);
-OFFSET_ASSERT(gfdThJobDesc_tag, pData, 8);
-OFFSET_ASSERT(gfdThJobDesc_tag, param, 16);
-OFFSET_ASSERT(gfdThJobDesc_tag, state, 24);
-OFFSET_ASSERT(gfdThJobDesc_tag, mode, 32);
+    s64 pRunFunc; ///< 0x0
+    s64 pData; ///< 0x8
+    s64 param; ///< 0x10
+    s64 state; ///< 0x18
+    s64 mode; ///< 0x20
+} gfdThJobDesc;
+SIZE_ASSERT(gfdThJobDesc, 40);
+OFFSET_ASSERT(gfdThJobDesc, pRunFunc, 0);
+OFFSET_ASSERT(gfdThJobDesc, pData, 8);
+OFFSET_ASSERT(gfdThJobDesc, param, 16);
+OFFSET_ASSERT(gfdThJobDesc, state, 24);
+OFFSET_ASSERT(gfdThJobDesc, mode, 32);
 
-struct gfdThJobEPLBoardParam_tag
+/// Size 0x78.
+typedef struct gfdThJobEPLBoardParam_tag
 {
-    u8 unk0[108];
-    s32 flags;
-    gfdThJobEplBoardArg_tag *pArg;
-};
-SIZE_ASSERT(gfdThJobEPLBoardParam_tag, 120);
-OFFSET_ASSERT(gfdThJobEPLBoardParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobEPLBoardParam_tag, flags, 108);
-OFFSET_ASSERT(gfdThJobEPLBoardParam_tag, pArg, 112);
+    u8 unk0[108]; ///< 0x0
+    s32 flags; ///< 0x6C
+    gfdThJobEplBoardArg *pArg; ///< 0x70
+} gfdThJobEPLBoardParam;
+SIZE_ASSERT(gfdThJobEPLBoardParam, 120);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, unk0, 0);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, flags, 108);
+OFFSET_ASSERT(gfdThJobEPLBoardParam, pArg, 112);
 
-struct gfdThJobEPLPolygonWind_tag
+/// Size 0x18.
+typedef struct gfdThJobEPLPolygonWind_tag
 {
-    s64 windData;
-    s64 pPolyWind;
-    s64 windSize;
-};
-SIZE_ASSERT(gfdThJobEPLPolygonWind_tag, 24);
-OFFSET_ASSERT(gfdThJobEPLPolygonWind_tag, windData, 0);
-OFFSET_ASSERT(gfdThJobEPLPolygonWind_tag, pPolyWind, 8);
-OFFSET_ASSERT(gfdThJobEPLPolygonWind_tag, windSize, 16);
+    s64 windData; ///< 0x0
+    s64 pPolyWind; ///< 0x8
+    s64 windSize; ///< 0x10
+} gfdThJobEPLPolygonWind;
+SIZE_ASSERT(gfdThJobEPLPolygonWind, 24);
+OFFSET_ASSERT(gfdThJobEPLPolygonWind, windData, 0);
+OFFSET_ASSERT(gfdThJobEPLPolygonWind, pPolyWind, 8);
+OFFSET_ASSERT(gfdThJobEPLPolygonWind, windSize, 16);
 
-struct gfdThJobEmitterTick_tag
+/// Size 0x10.
+typedef struct gfdThJobEmitterTick_tag
 {
-    gfdThJobUpdateData_tag *pUpdateData;
-    f32 deltaTime;
-    u8 pad_c[4];
-};
-SIZE_ASSERT(gfdThJobEmitterTick_tag, 16);
-OFFSET_ASSERT(gfdThJobEmitterTick_tag, pUpdateData, 0);
-OFFSET_ASSERT(gfdThJobEmitterTick_tag, deltaTime, 8);
+    gfdThJobUpdateData *pUpdateData; ///< 0x0
+    f32 deltaTime; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} gfdThJobEmitterTick;
+SIZE_ASSERT(gfdThJobEmitterTick, 16);
+OFFSET_ASSERT(gfdThJobEmitterTick, pUpdateData, 0);
+OFFSET_ASSERT(gfdThJobEmitterTick, deltaTime, 8);
 
-struct gfdThJobEplBoardArg_tag
+/// Size 0x10.
+typedef struct gfdThJobEplBoardArg_tag
 {
-    u8 unk0[8];
-    s64 pBoardKey;
-};
-SIZE_ASSERT(gfdThJobEplBoardArg_tag, 16);
-OFFSET_ASSERT(gfdThJobEplBoardArg_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobEplBoardArg_tag, pBoardKey, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pBoardKey; ///< 0x8
+} gfdThJobEplBoardArg;
+SIZE_ASSERT(gfdThJobEplBoardArg, 16);
+OFFSET_ASSERT(gfdThJobEplBoardArg, unk0, 0);
+OFFSET_ASSERT(gfdThJobEplBoardArg, pBoardKey, 8);
 
-struct gfdThJobEplBoardGeometryRef_tag
+/// Size 0x10.
+typedef struct gfdThJobEplBoardGeometryRef_tag
 {
-    gfdThJobEPLBoardParam_tag *pParam;
-    s64 materialPacket;
-};
-SIZE_ASSERT(gfdThJobEplBoardGeometryRef_tag, 16);
-OFFSET_ASSERT(gfdThJobEplBoardGeometryRef_tag, pParam, 0);
-OFFSET_ASSERT(gfdThJobEplBoardGeometryRef_tag, materialPacket, 8);
+    gfdThJobEPLBoardParam *pParam; ///< 0x0
+    s64 materialPacket; ///< 0x8
+} gfdThJobEplBoardGeometryRef;
+SIZE_ASSERT(gfdThJobEplBoardGeometryRef, 16);
+OFFSET_ASSERT(gfdThJobEplBoardGeometryRef, pParam, 0);
+OFFSET_ASSERT(gfdThJobEplBoardGeometryRef, materialPacket, 8);
 
-struct gfdThJobEplParticleVelocityState_tag
+/// Size 0x88.
+typedef struct gfdThJobEplParticleVelocityState_tag
 {
-    u8 unk0[120];
-    f32 alpha;
-    f32 velMin;
-    f32 velMax;
-    f32 speed;
-};
-SIZE_ASSERT(gfdThJobEplParticleVelocityState_tag, 136);
-OFFSET_ASSERT(gfdThJobEplParticleVelocityState_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobEplParticleVelocityState_tag, alpha, 120);
-OFFSET_ASSERT(gfdThJobEplParticleVelocityState_tag, velMin, 124);
-OFFSET_ASSERT(gfdThJobEplParticleVelocityState_tag, velMax, 128);
-OFFSET_ASSERT(gfdThJobEplParticleVelocityState_tag, speed, 132);
+    u8 unk0[120]; ///< 0x0
+    f32 alpha; ///< 0x78
+    f32 velMin; ///< 0x7C
+    f32 velMax; ///< 0x80
+    f32 speed; ///< 0x84
+} gfdThJobEplParticleVelocityState;
+SIZE_ASSERT(gfdThJobEplParticleVelocityState, 136);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, unk0, 0);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, alpha, 120);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMin, 124);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, velMax, 128);
+OFFSET_ASSERT(gfdThJobEplParticleVelocityState, speed, 132);
 
-struct gfdThJobListLink_tag
+/// Size 0x38.
+typedef struct gfdThJobListLink_tag
 {
-    u8 unk0[48];
-    s64 pNext;
-};
-SIZE_ASSERT(gfdThJobListLink_tag, 56);
-OFFSET_ASSERT(gfdThJobListLink_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobListLink_tag, pNext, 48);
+    u8 unk0[48]; ///< 0x0
+    s64 pNext; ///< 0x30
+} gfdThJobListLink;
+SIZE_ASSERT(gfdThJobListLink, 56);
+OFFSET_ASSERT(gfdThJobListLink, unk0, 0);
+OFFSET_ASSERT(gfdThJobListLink, pNext, 48);
 
-struct gfdThJobMeshSkin_tag
+/// Size 0xC0.
+typedef struct gfdThJobMeshNode_tag
 {
-    u8 unk0[688];
-    s64 pJob;
-};
-SIZE_ASSERT(gfdThJobMeshSkin_tag, 696);
-OFFSET_ASSERT(gfdThJobMeshSkin_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobMeshSkin_tag, pJob, 688);
+    u8 unk0[164]; ///< 0x0
+    f32 offsetY; ///< 0xA4
+    s32 offsetZ; ///< 0xA8
+    u8 unkac[4]; ///< 0xAC
+    f32 posX; ///< 0xB0
+    f32 posY; ///< 0xB4
+    f32 posZ; ///< 0xB8
+    f32 posW; ///< 0xBC
+} gfdThJobMeshNode;
+SIZE_ASSERT(gfdThJobMeshNode, 192);
+OFFSET_ASSERT(gfdThJobMeshNode, unk0, 0);
+OFFSET_ASSERT(gfdThJobMeshNode, offsetY, 164);
+OFFSET_ASSERT(gfdThJobMeshNode, offsetZ, 168);
+OFFSET_ASSERT(gfdThJobMeshNode, unkac, 172);
+OFFSET_ASSERT(gfdThJobMeshNode, posX, 176);
+OFFSET_ASSERT(gfdThJobMeshNode, posY, 180);
+OFFSET_ASSERT(gfdThJobMeshNode, posZ, 184);
+OFFSET_ASSERT(gfdThJobMeshNode, posW, 188);
 
-struct gfdThJobMeshState_tag
+/// Size 0x2B8.
+typedef struct gfdThJobMeshSkin_tag
 {
-    u8 unk0[8];
-    s64 pDirtyNode;
-    u8 unk10[8];
-    s64 pCallback;
-};
-SIZE_ASSERT(gfdThJobMeshState_tag, 32);
-OFFSET_ASSERT(gfdThJobMeshState_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobMeshState_tag, pDirtyNode, 8);
-OFFSET_ASSERT(gfdThJobMeshState_tag, unk10, 16);
-OFFSET_ASSERT(gfdThJobMeshState_tag, pCallback, 24);
+    u8 unk0[688]; ///< 0x0
+    s64 pJob; ///< 0x2B0
+} gfdThJobMeshSkin;
+SIZE_ASSERT(gfdThJobMeshSkin, 696);
+OFFSET_ASSERT(gfdThJobMeshSkin, unk0, 0);
+OFFSET_ASSERT(gfdThJobMeshSkin, pJob, 688);
 
-struct gfdThJobMesh_tag
+/// Size 0x20.
+typedef struct gfdThJobMeshState_tag
 {
-    u8 unk0[112];
-    gfdThJobMeshSkin_tag *pSkin;
-    u8 unk78[184];
-    gfdThJobMeshState_tag *pState;
-};
-SIZE_ASSERT(gfdThJobMesh_tag, 312);
-OFFSET_ASSERT(gfdThJobMesh_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobMesh_tag, pSkin, 112);
-OFFSET_ASSERT(gfdThJobMesh_tag, unk78, 120);
-OFFSET_ASSERT(gfdThJobMesh_tag, pState, 304);
+    u8 unk0[8]; ///< 0x0
+    s64 pDirtyNode; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pCallback; ///< 0x18
+} gfdThJobMeshState;
+SIZE_ASSERT(gfdThJobMeshState, 32);
+OFFSET_ASSERT(gfdThJobMeshState, unk0, 0);
+OFFSET_ASSERT(gfdThJobMeshState, pDirtyNode, 8);
+OFFSET_ASSERT(gfdThJobMeshState, unk10, 16);
+OFFSET_ASSERT(gfdThJobMeshState, pCallback, 24);
 
-struct gfdThJobPruneHead_tag
+/// Size 0x138.
+typedef struct gfdThJobMesh_tag
 {
-    s32 state;
-    u8 unk4[20];
-    s64 pNode;
-};
-SIZE_ASSERT(gfdThJobPruneHead_tag, 32);
-OFFSET_ASSERT(gfdThJobPruneHead_tag, state, 0);
-OFFSET_ASSERT(gfdThJobPruneHead_tag, unk4, 4);
-OFFSET_ASSERT(gfdThJobPruneHead_tag, pNode, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 pSlots; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    s32 flags; ///< 0x14
+    u8 unk18[16]; ///< 0x18
+    gfdThJobMeshNode *pNode; ///< 0x28
+    u8 unk30[64]; ///< 0x30
+    gfdThJobMeshSkin *pSkin; ///< 0x70
+    u8 unk78[24]; ///< 0x78
+    gfdPhysicsSector *pSector; ///< 0x90
+    u8 unk98[112]; ///< 0x98
+    gfdThJobSkinSrc *pSkinSrc; ///< 0x108
+    u8 unk110[32]; ///< 0x110
+    gfdThJobMeshState *pState; ///< 0x130
+} gfdThJobMesh;
+SIZE_ASSERT(gfdThJobMesh, 312);
+OFFSET_ASSERT(gfdThJobMesh, unk0, 0);
+OFFSET_ASSERT(gfdThJobMesh, pSlots, 8);
+OFFSET_ASSERT(gfdThJobMesh, unk10, 16);
+OFFSET_ASSERT(gfdThJobMesh, flags, 20);
+OFFSET_ASSERT(gfdThJobMesh, unk18, 24);
+OFFSET_ASSERT(gfdThJobMesh, pNode, 40);
+OFFSET_ASSERT(gfdThJobMesh, unk30, 48);
+OFFSET_ASSERT(gfdThJobMesh, pSkin, 112);
+OFFSET_ASSERT(gfdThJobMesh, unk78, 120);
+OFFSET_ASSERT(gfdThJobMesh, pSector, 144);
+OFFSET_ASSERT(gfdThJobMesh, unk98, 152);
+OFFSET_ASSERT(gfdThJobMesh, pSkinSrc, 264);
+OFFSET_ASSERT(gfdThJobMesh, unk110, 272);
+OFFSET_ASSERT(gfdThJobMesh, pState, 304);
 
-struct gfdThJobReleaseBuf_tag
+/// Size 0x20.
+typedef struct gfdThJobPruneHead_tag
 {
-    u8 unk0[8];
-    s64 pBuffer;
-};
-SIZE_ASSERT(gfdThJobReleaseBuf_tag, 16);
-OFFSET_ASSERT(gfdThJobReleaseBuf_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobReleaseBuf_tag, pBuffer, 8);
+    s32 state; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    s64 pNode; ///< 0x18
+} gfdThJobPruneHead;
+SIZE_ASSERT(gfdThJobPruneHead, 32);
+OFFSET_ASSERT(gfdThJobPruneHead, state, 0);
+OFFSET_ASSERT(gfdThJobPruneHead, unk4, 4);
+OFFSET_ASSERT(gfdThJobPruneHead, pNode, 24);
 
-struct gfdThJobReleaseCache_tag
+/// Size 0x10.
+typedef struct gfdThJobReleaseBuf_tag
 {
-    u8 unk0[152];
-    s64 pData;
-};
-SIZE_ASSERT(gfdThJobReleaseCache_tag, 160);
-OFFSET_ASSERT(gfdThJobReleaseCache_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobReleaseCache_tag, pData, 152);
+    u8 unk0[8]; ///< 0x0
+    s64 pBuffer; ///< 0x8
+} gfdThJobReleaseBuf;
+SIZE_ASSERT(gfdThJobReleaseBuf, 16);
+OFFSET_ASSERT(gfdThJobReleaseBuf, unk0, 0);
+OFFSET_ASSERT(gfdThJobReleaseBuf, pBuffer, 8);
 
-struct gfdThJobReleaseDesc_tag
+/// Size 0xA0.
+typedef struct gfdThJobReleaseCache_tag
 {
-    u8 unk0[128];
-    gfdThJobReleaseBuf_tag *pBuf;
-    gfdThJobReleaseVb_tag *pVb;
-    gfdThJobReleaseCache_tag *pCache;
-    gfdThJobReleaseTemp_tag *pTemp;
-};
-SIZE_ASSERT(gfdThJobReleaseDesc_tag, 160);
-OFFSET_ASSERT(gfdThJobReleaseDesc_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobReleaseDesc_tag, pBuf, 128);
-OFFSET_ASSERT(gfdThJobReleaseDesc_tag, pVb, 136);
-OFFSET_ASSERT(gfdThJobReleaseDesc_tag, pCache, 144);
-OFFSET_ASSERT(gfdThJobReleaseDesc_tag, pTemp, 152);
+    gfdGpuBufferRef *pBuffer; ///< 0x0
+    u8 unk8[144]; ///< 0x8
+    s64 pData; ///< 0x98
+} gfdThJobReleaseCache;
+SIZE_ASSERT(gfdThJobReleaseCache, 160);
+OFFSET_ASSERT(gfdThJobReleaseCache, pBuffer, 0);
+OFFSET_ASSERT(gfdThJobReleaseCache, unk8, 8);
+OFFSET_ASSERT(gfdThJobReleaseCache, pData, 152);
 
-struct gfdThJobReleaseTemp_tag
+/// Size 0xA0.
+typedef struct gfdThJobReleaseDesc_tag
 {
-    u8 unk0[152];
-    s64 pData;
-};
-SIZE_ASSERT(gfdThJobReleaseTemp_tag, 160);
-OFFSET_ASSERT(gfdThJobReleaseTemp_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobReleaseTemp_tag, pData, 152);
+    u8 unk0[128]; ///< 0x0
+    gfdThJobReleaseBuf *pBuf; ///< 0x80
+    gfdThJobReleaseVb *pVb; ///< 0x88
+    gfdThJobReleaseCache *pCache; ///< 0x90
+    gfdThJobReleaseTemp *pTemp; ///< 0x98
+} gfdThJobReleaseDesc;
+SIZE_ASSERT(gfdThJobReleaseDesc, 160);
+OFFSET_ASSERT(gfdThJobReleaseDesc, unk0, 0);
+OFFSET_ASSERT(gfdThJobReleaseDesc, pBuf, 128);
+OFFSET_ASSERT(gfdThJobReleaseDesc, pVb, 136);
+OFFSET_ASSERT(gfdThJobReleaseDesc, pCache, 144);
+OFFSET_ASSERT(gfdThJobReleaseDesc, pTemp, 152);
 
-struct gfdThJobReleaseVb_tag
+/// Size 0xA0.
+typedef struct gfdThJobReleaseTemp_tag
 {
-    u8 unk0[8];
-    s64 pBuffer;
-};
-SIZE_ASSERT(gfdThJobReleaseVb_tag, 16);
-OFFSET_ASSERT(gfdThJobReleaseVb_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobReleaseVb_tag, pBuffer, 8);
+    gfdGpuBufferRef *pBuffer; ///< 0x0
+    u8 unk8[144]; ///< 0x8
+    s64 pData; ///< 0x98
+} gfdThJobReleaseTemp;
+SIZE_ASSERT(gfdThJobReleaseTemp, 160);
+OFFSET_ASSERT(gfdThJobReleaseTemp, pBuffer, 0);
+OFFSET_ASSERT(gfdThJobReleaseTemp, unk8, 8);
+OFFSET_ASSERT(gfdThJobReleaseTemp, pData, 152);
 
-struct gfdThJobSourceExt_tag
+/// Size 0x10.
+typedef struct gfdThJobReleaseVb_tag
 {
-    u8 unk0[85];
-    u8 flags;
-};
-SIZE_ASSERT(gfdThJobSourceExt_tag, 86);
-OFFSET_ASSERT(gfdThJobSourceExt_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobSourceExt_tag, flags, 85);
+    u8 unk0[8]; ///< 0x0
+    s64 pBuffer; ///< 0x8
+} gfdThJobReleaseVb;
+SIZE_ASSERT(gfdThJobReleaseVb, 16);
+OFFSET_ASSERT(gfdThJobReleaseVb, unk0, 0);
+OFFSET_ASSERT(gfdThJobReleaseVb, pBuffer, 8);
 
-struct gfdThJobSource_tag
+/// Size 0x18.
+typedef struct gfdThJobSkinSrc_tag
 {
-    u8 unk0[32];
-    u8 flags;
-    u8 unk21[3];
-    s32 kind;
-    u8 unk28[56];
-    gfdThJobSourceExt_tag *pExt;
-};
-SIZE_ASSERT(gfdThJobSource_tag, 104);
-OFFSET_ASSERT(gfdThJobSource_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobSource_tag, flags, 32);
-OFFSET_ASSERT(gfdThJobSource_tag, unk21, 33);
-OFFSET_ASSERT(gfdThJobSource_tag, kind, 36);
-OFFSET_ASSERT(gfdThJobSource_tag, unk28, 40);
-OFFSET_ASSERT(gfdThJobSource_tag, pExt, 96);
+    u8 unk0[8]; ///< 0x0
+    s32 vertexNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pVertex; ///< 0x10
+} gfdThJobSkinSrc;
+SIZE_ASSERT(gfdThJobSkinSrc, 24);
+OFFSET_ASSERT(gfdThJobSkinSrc, unk0, 0);
+OFFSET_ASSERT(gfdThJobSkinSrc, vertexNum, 8);
+OFFSET_ASSERT(gfdThJobSkinSrc, unkc, 12);
+OFFSET_ASSERT(gfdThJobSkinSrc, pVertex, 16);
 
-struct gfdThJobUpdateData_tag
+/// Size 0x56.
+typedef struct gfdThJobSourceExt_tag
 {
-    u8 unk0[92];
-    f32 seed;
-    u8 unk60[56];
-    s64 pOutput;
-    s64 pParams;
-};
-SIZE_ASSERT(gfdThJobUpdateData_tag, 168);
-OFFSET_ASSERT(gfdThJobUpdateData_tag, unk0, 0);
-OFFSET_ASSERT(gfdThJobUpdateData_tag, seed, 92);
-OFFSET_ASSERT(gfdThJobUpdateData_tag, unk60, 96);
-OFFSET_ASSERT(gfdThJobUpdateData_tag, pOutput, 152);
-OFFSET_ASSERT(gfdThJobUpdateData_tag, pParams, 160);
+    u8 unk0[85]; ///< 0x0
+    u8 flags; ///< 0x55
+} gfdThJobSourceExt;
+SIZE_ASSERT(gfdThJobSourceExt, 86);
+OFFSET_ASSERT(gfdThJobSourceExt, unk0, 0);
+OFFSET_ASSERT(gfdThJobSourceExt, flags, 85);
 
-struct gfdThJob_tag
+/// Size 0x68.
+typedef struct gfdThJobSource_tag
 {
-    gfdThJobMesh_tag *pMesh;
-    f32 scale;
-    u8 unkc[12];
-    s32 flags;
-    u8 unk1c[4];
-    s32 num;
-    u8 pad_24[4];
-};
-SIZE_ASSERT(gfdThJob_tag, 40);
-OFFSET_ASSERT(gfdThJob_tag, pMesh, 0);
-OFFSET_ASSERT(gfdThJob_tag, scale, 8);
-OFFSET_ASSERT(gfdThJob_tag, unkc, 12);
-OFFSET_ASSERT(gfdThJob_tag, flags, 24);
-OFFSET_ASSERT(gfdThJob_tag, unk1c, 28);
-OFFSET_ASSERT(gfdThJob_tag, num, 32);
+    u8 unk0[32]; ///< 0x0
+    u8 flags; ///< 0x20
+    u8 unk21[3]; ///< 0x21
+    s32 kind; ///< 0x24
+    u8 unk28[56]; ///< 0x28
+    gfdThJobSourceExt *pExt; ///< 0x60
+} gfdThJobSource;
+SIZE_ASSERT(gfdThJobSource, 104);
+OFFSET_ASSERT(gfdThJobSource, unk0, 0);
+OFFSET_ASSERT(gfdThJobSource, flags, 32);
+OFFSET_ASSERT(gfdThJobSource, unk21, 33);
+OFFSET_ASSERT(gfdThJobSource, kind, 36);
+OFFSET_ASSERT(gfdThJobSource, unk28, 40);
+OFFSET_ASSERT(gfdThJobSource, pExt, 96);
 
+/// Size 0xA8.
+typedef struct gfdThJobUpdateData_tag
+{
+    u8 unk0[84]; ///< 0x0
+    s32 num; ///< 0x54
+    u8 unk58[4]; ///< 0x58
+    f32 seed; ///< 0x5C
+    f32 timer; ///< 0x60
+    u8 unk64[8]; ///< 0x64
+    s32 flags; ///< 0x6C
+    u8 unk70[40]; ///< 0x70
+    s64 pOutput; ///< 0x98
+    s64 pParams; ///< 0xA0
+} gfdThJobUpdateData;
+SIZE_ASSERT(gfdThJobUpdateData, 168);
+OFFSET_ASSERT(gfdThJobUpdateData, unk0, 0);
+OFFSET_ASSERT(gfdThJobUpdateData, num, 84);
+OFFSET_ASSERT(gfdThJobUpdateData, unk58, 88);
+OFFSET_ASSERT(gfdThJobUpdateData, seed, 92);
+OFFSET_ASSERT(gfdThJobUpdateData, timer, 96);
+OFFSET_ASSERT(gfdThJobUpdateData, unk64, 100);
+OFFSET_ASSERT(gfdThJobUpdateData, flags, 108);
+OFFSET_ASSERT(gfdThJobUpdateData, unk70, 112);
+OFFSET_ASSERT(gfdThJobUpdateData, pOutput, 152);
+OFFSET_ASSERT(gfdThJobUpdateData, pParams, 160);
+
+/// Size 0x28.
+typedef struct gfdThJob_tag
+{
+    gfdThJobMesh *pMesh; ///< 0x0
+    f32 scale; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+    s32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    s32 num; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+} gfdThJob;
+SIZE_ASSERT(gfdThJob, 40);
+OFFSET_ASSERT(gfdThJob, pMesh, 0);
+OFFSET_ASSERT(gfdThJob, scale, 8);
+OFFSET_ASSERT(gfdThJob, unkc, 12);
+OFFSET_ASSERT(gfdThJob, flags, 24);
+OFFSET_ASSERT(gfdThJob, unk1c, 28);
+OFFSET_ASSERT(gfdThJob, num, 32);
+
+/// Size 0x48.
 struct sub_1003A60_ret_t
 {
-    u8 unk0[48];
-    s64 unk30;
-    u8 unk38[8];
-    sub_1003A60_ret_t_40_t *unk40;
+    u8 unk0[48]; ///< 0x0
+    s64 unk30; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    sub_1003A60_ret_t_40_t *unk40; ///< 0x40
 };
 SIZE_ASSERT(sub_1003A60_ret_t, 72);
 OFFSET_ASSERT(sub_1003A60_ret_t, unk0, 0);
@@ -772,21 +892,23 @@ OFFSET_ASSERT(sub_1003A60_ret_t, unk30, 48);
 OFFSET_ASSERT(sub_1003A60_ret_t, unk38, 56);
 OFFSET_ASSERT(sub_1003A60_ret_t, unk40, 64);
 
+/// Size 0x1C.
 struct sub_1003A60_ret_t_40_t
 {
-    u8 unk0[24];
-    f32 unk18;
+    u8 unk0[24]; ///< 0x0
+    f32 unk18; ///< 0x18
 };
 SIZE_ASSERT(sub_1003A60_ret_t_40_t, 28);
 OFFSET_ASSERT(sub_1003A60_ret_t_40_t, unk0, 0);
 OFFSET_ASSERT(sub_1003A60_ret_t_40_t, unk18, 24);
 
+/// Size 0x48.
 struct sub_1003B50_ret_t
 {
-    u8 unk0[48];
-    s64 unk30;
-    u8 unk38[8];
-    sub_1003B50_ret_t_40_t *unk40;
+    u8 unk0[48]; ///< 0x0
+    s64 unk30; ///< 0x30
+    u8 unk38[8]; ///< 0x38
+    sub_1003B50_ret_t_40_t *unk40; ///< 0x40
 };
 SIZE_ASSERT(sub_1003B50_ret_t, 72);
 OFFSET_ASSERT(sub_1003B50_ret_t, unk0, 0);
@@ -794,10 +916,11 @@ OFFSET_ASSERT(sub_1003B50_ret_t, unk30, 48);
 OFFSET_ASSERT(sub_1003B50_ret_t, unk38, 56);
 OFFSET_ASSERT(sub_1003B50_ret_t, unk40, 64);
 
+/// Size 0x1C.
 struct sub_1003B50_ret_t_40_t
 {
-    u8 unk0[24];
-    f32 unk18;
+    u8 unk0[24]; ///< 0x0
+    f32 unk18; ///< 0x18
 };
 SIZE_ASSERT(sub_1003B50_ret_t_40_t, 28);
 OFFSET_ASSERT(sub_1003B50_ret_t_40_t, unk0, 0);
@@ -806,80 +929,80 @@ OFFSET_ASSERT(sub_1003B50_ret_t_40_t, unk18, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygon_tag *a1, f32 a2);
-void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygon_tag *a1);
+void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
+void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdThJobEPLPolygonGlitterCreateJobData(void);
 void gfdThJobEPLPolygonGlitterReleaseJobData(void);
-s64 gfdThJobEPLPolygonWindBehaviorUpdate(gfdEplWindBehaviorTask_tag *a0);
-void gfdThJobEPLPolygonWindQuadGeometryUpdate(gfdEffectRenderJob_tag *a1);
-s64 gfdThJobEPLPolygonWindSparkBehaviorUpdate(gfdEplWindBehaviorTask_tag *a0);
-void gfdThJobEPLPolygonWindSparkGeometryUpdate(gfdEffectRenderJob_tag *a1);
-s64 gfdThJobEPLPolygonGlitterBehaviorUpdate(gfdEplWindBehaviorTask_tag *a0);
-void gfdThJobEPLPolygonGlitterSinCosGeometryUpdate(gfdEffectRenderJob_tag *a1);
-s64 gfdThJobEPLPolygonWindSpiralBehaviorUpdate(gfdEplWindBehaviorTask_tag *a0);
-void gfdThJobEPLPolygonWindSpiralGeometryUpdate(gfdEffectRenderJob_tag *a1);
-void gfdEPLKeyframeEvaluate(gfdEPLKeyframeOut_tag *a1, gfdEPLBehaviorResource_tag *a1_, f32 a3, f32 a4);
-void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA_tag *a0, f32 *a1, f32 a2, f32 a3);
-void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB_tag *a0, gfdEPLBehaviorResource_tag *a1, f32 a2, f32 a3);
-void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC_tag *a0, gfdEPLBehaviorResource_tag *a1, f32 a2, f32 a3);
-void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygon_tag *a1, f32 a2);
-void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygon_tag *a1);
+s64 gfdThJobEPLPolygonWindBehaviorUpdate(gfdEplWindBehaviorTask *a0);
+void gfdThJobEPLPolygonWindQuadGeometryUpdate(gfdEffectRenderJob *a1);
+s64 gfdThJobEPLPolygonWindSparkBehaviorUpdate(gfdEplWindBehaviorTask *a0);
+void gfdThJobEPLPolygonWindSparkGeometryUpdate(gfdEffectRenderJob *a1);
+s64 gfdThJobEPLPolygonGlitterBehaviorUpdate(gfdEplWindBehaviorTask *a0);
+void gfdThJobEPLPolygonGlitterSinCosGeometryUpdate(gfdEffectRenderJob *a1);
+s64 gfdThJobEPLPolygonWindSpiralBehaviorUpdate(gfdEplWindBehaviorTask *a0);
+void gfdThJobEPLPolygonWindSpiralGeometryUpdate(gfdEffectRenderJob *a1);
+void gfdEPLKeyframeEvaluate(gfdEPLKeyframeOut *a1, gfdEPLBehaviorResource *a1_, f32 a3, f32 a4);
+void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *a0, f32 *a1, f32 a2, f32 a3);
+void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
+void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *a0, gfdEPLBehaviorResource *a1, f32 a2, f32 a3);
+void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
+void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdThJobEPLPolygonThunderCreateJobData(void);
 void gfdThJobEPLPolygonThunderReleaseJobData(void);
-s64 gfdThJobEPLPolygonThunderBehaviorUpdate(gfdEplThunderBehaviorTask_tag *a0);
-s64 gfdThJobEPLPolygonThunderSegmentGeometryUpdate(gfdEffectRenderJob_tag *a1);
-s64 gfdThJobEPLPolygonThunderLightningBehaviorUpdate(gfdEplThunderBehaviorTask_tag *a0);
-s64 gfdThJobEPLPolygonThunderLightningGeometryUpdate(gfdEffectRenderJob_tag *a1);
-gfdEffectRenderJob_tag *(*(*gfdThJobEPLPolygonTrackBehaviorUpdateSetup(gfdEffectRenderJob_tag *(*(*result))(gfdEffectRenderJob_tag *), gfdEffectRenderJob_tag *(*a1)(gfdEffectRenderJob_tag *), f32 a3)))(gfdEffectRenderJob_tag *);
-gfdEffectRenderJob_tag *gfdThJobEPLPolygonTrackBehaviorUpdate(gfdEffectRenderJob_tag *result);
-void(*(*gfdThJobEPLPolygonTrackGeometryUpdateSetup(void(*(*result))(gfdEffectRenderJob_tag *), void(*a1)(gfdEffectRenderJob_tag *))))(gfdEffectRenderJob_tag *);
-void gfdThJobEPLPolygonTrackGeometryUpdate(gfdEffectRenderJob_tag *x0_0);
+s64 gfdThJobEPLPolygonThunderBehaviorUpdate(gfdEplThunderBehaviorTask *a0);
+s64 gfdThJobEPLPolygonThunderSegmentGeometryUpdate(gfdEffectRenderJob *a1);
+s64 gfdThJobEPLPolygonThunderLightningBehaviorUpdate(gfdEplThunderBehaviorTask *a0);
+s64 gfdThJobEPLPolygonThunderLightningGeometryUpdate(gfdEffectRenderJob *a1);
+gfdEffectRenderJob *(*(*gfdThJobEPLPolygonTrackBehaviorUpdateSetup(gfdEffectRenderJob *(*(*result))(gfdEffectRenderJob *), gfdEffectRenderJob *(*a1)(gfdEffectRenderJob *), f32 a3)))(gfdEffectRenderJob *);
+gfdEffectRenderJob *gfdThJobEPLPolygonTrackBehaviorUpdate(gfdEffectRenderJob *result);
+void(*(*gfdThJobEPLPolygonTrackGeometryUpdateSetup(void(*(*result))(gfdEffectRenderJob *), void(*a1)(gfdEffectRenderJob *))))(gfdEffectRenderJob *);
+void gfdThJobEPLPolygonTrackGeometryUpdate(gfdEffectRenderJob *x0_0);
 s64 gfdThJobEPLPolygonTrackCreateJobData(void);
 void gfdThJobEPLPolygonTrackReleaseJobData(void);
-void gfdEPLTrackCalcVerticesSquare(gfdEplMatrixIn_tag *a0, gfdEPLTrackBasis_tag *a1, gfdEPLTrackSquareParam_tag *a2, gfdEPLVector3_tag *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-void gfdEPLTrackCalcVerticesOblong(gfdEplMatrixIn_tag *a0, gfdEPLTrackBasis_tag *a1, gfdEPLTrackOblongParam_tag *a2, gfdEPLVector3_tag *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
-s64 gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob_tag *a0, gfdEPLPolygonWind_tag *a1, long double a2);
-void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind_tag *a0, gfdEPLPolygonWind_tag *pPolyWind);
+void gfdEPLTrackCalcVerticesSquare(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackSquareParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+void gfdEPLTrackCalcVerticesOblong(gfdEplMatrixIn *a0, gfdEPLTrackBasis *a1, gfdEPLTrackOblongParam *a2, gfdEPLVector3 *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+s64 gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob *a0, gfdEPLPolygonWind *a1, long double a2);
+void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *a0, gfdEPLPolygonWind *pPolyWind);
 s64 gfdThJobEPLPolygonWindCreateJobData(void);
 void gfdThJobEPLPolygonWindReleaseJobData(void);
-void gfdThJobEPLPolygonBoardSquareBehaviorUpdate(gfdThJobEmitterTick_tag *a1);
-s64 gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-s64 gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-void gfdThJobEPLPolygonBoardOblongBehaviorUpdate(gfdThJobEmitterTick_tag *a1);
-s64 gfdThJobEPLPolygonBoardSquareGeometryEPDUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-s64 gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-void gfdThJobEmitterUpdate(gfdThJobEmitterTick_tag *desc);
-s64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-s64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef_tag *a0);
-s64 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState_tag *a0, s32 a1, s32 a2, f32 a3, f32 a4);
-void gfdThJobMaterialUpdate(gfdJobWork_tag *pWork, gfdGeometry_tag *pGeometry);
-void gfdThJobInit_0(gfdThJobDesc_tag *a0, gfdThJobSource_tag *a1);
-void *gfdThJobGeometryCreateJobData(gfdGeometry_tag *pGeometry);
-void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc_tag *desc);
+void gfdThJobEPLPolygonBoardSquareBehaviorUpdate(gfdThJobEmitterTick *a1);
+s64 gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate(gfdThJobEplBoardGeometryRef *a0);
+s64 gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate(gfdThJobEplBoardGeometryRef *a0);
+void gfdThJobEPLPolygonBoardOblongBehaviorUpdate(gfdThJobEmitterTick *a1);
+s64 gfdThJobEPLPolygonBoardSquareGeometryEPDUpdate(gfdThJobEplBoardGeometryRef *a0);
+s64 gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate(gfdThJobEplBoardGeometryRef *a0);
+void gfdThJobEmitterUpdate(gfdThJobEmitterTick *desc);
+s64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0);
+s64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *a0);
+s64 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
+void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry);
+void gfdThJobInit_0(gfdThJobDesc *a0, gfdThJobSource *a1);
+void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry);
+void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc);
 s64 *gfdThJobMaterialPacketMake(s64 *a0);
-void gfdThJobSetMaterial(gfdThJobEplBoardGeometryRef_tag *a0, s64 a1);
-void *gfdThJobMaterialCreateJobData(gfdMaterial_tag *pMaterial);
+void gfdThJobSetMaterial(gfdThJobEplBoardGeometryRef *a0, s64 a1);
+void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial);
 s64 j_gfdMemFree_27(s64 a1);
-s64(*(*gfdThJobInit(s64(*(*result))(gfdThJob_tag *), s64(*a1)(gfdThJob_tag *), f32 a3)))(gfdThJob_tag *);
-s64 gfdThJobMeshNodeUpdate(gfdThJob_tag *a0);
-void(*(*gfdMeshRenderJobInit(void(*(*result))(gfdJobWork_tag *), gfdMesh_tag *mesh)))(gfdJobWork_tag *);
-void gfdThJobMeshGeometryUpdate(gfdJobWork_tag *a0);
-u64 *gfdMeshRenderInit(gfdCallbackNode_tag *a0, gfdMesh_tag *a1);
-s64 gfdEffectUpdateLights(gfdEffectLightUpdateRef_tag *a0);
-s64(*(*gfdMeshRenderCallbackInit(s64(*(*result))(gfdMeshRenderCallbackTarget_tag *), s64(*callback)(gfdMeshRenderCallbackTarget_tag *))))(gfdMeshRenderCallbackTarget_tag *);
-s64 gfdThJobClearFlags(gfdMeshRenderCallbackTarget_tag *a0);
-gfdMeshLightBuffers_tag *gfdMeshLightBuffersCreate(gfdMesh_tag *a0);
-void gfdMeshLightBuffersDestroy(gfdMeshLightSet_tag *set);
-void(*(*gfdRenderFrameJobInit(void(*(*result))(gfdRenderFrameData_tag *))))(gfdRenderFrameData_tag *);
-void gfdDeviceRenderFrame(gfdRenderFrameData_tag *a0);
-void gfdRenderUpdateJobInit(gfdGameCallback_tag *a0, f64 a1, f64 a3);
-gfdRenderUpdateJob_tag **gfdRenderUpdateJobRun(gfdRenderUpdateJob_tag **result, long double a1, long double a3);
-void gfdArg0SetGame(gfdGameCallback_tag *a1);
-gfdRenderUpdateJob_tag **gfdThJobListUpdate(gfdRenderUpdateJob_tag **list);
-void gfdArg0SetGameOther(gfdGameCallback_tag *a1);
-gfdThJobPruneHead_tag **gfdThJobListPrune(gfdThJobPruneHead_tag **head);
-sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink_tag *a0);
-sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink_tag *a0);
+s64(*(*gfdThJobInit(s64(*(*result))(gfdThJob *), s64(*a1)(gfdThJob *), f32 a3)))(gfdThJob *);
+s64 gfdThJobMeshNodeUpdate(gfdThJob *a0);
+void(*(*gfdMeshRenderJobInit(void(*(*result))(gfdJobWork *), gfdMesh *mesh)))(gfdJobWork *);
+void gfdThJobMeshGeometryUpdate(gfdJobWork *a0);
+u64 *gfdMeshRenderInit(gfdCallbackNode *a0, gfdMesh *a1);
+s64 gfdEffectUpdateLights(gfdEffectLightUpdateRef *a0);
+s64(*(*gfdMeshRenderCallbackInit(s64(*(*result))(gfdMeshRenderCallbackTarget *), s64(*callback)(gfdMeshRenderCallbackTarget *))))(gfdMeshRenderCallbackTarget *);
+s64 gfdThJobClearFlags(gfdMeshRenderCallbackTarget *a0);
+gfdMeshLightBuffers *gfdMeshLightBuffersCreate(gfdMesh *a0);
+void gfdMeshLightBuffersDestroy(gfdMeshLightSet *set);
+void(*(*gfdRenderFrameJobInit(void(*(*result))(gfdRenderFrameData *))))(gfdRenderFrameData *);
+void gfdDeviceRenderFrame(gfdRenderFrameData *a0);
+void gfdRenderUpdateJobInit(gfdGameCallback *a0);
+gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long double a1, long double a3);
+void gfdArg0SetGame(gfdGameCallback *a1);
+gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list);
+void gfdArg0SetGameOther(gfdGameCallback *a1);
+gfdThJobPruneHead **gfdThJobListPrune(gfdThJobPruneHead **head);
+sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0);
+sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0);
 #ifdef __cplusplus
 }
 #endif

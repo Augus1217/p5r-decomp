@@ -3,33 +3,35 @@
 #include "types.h"
 #include "forward.h"
 
-struct sndPersonaLevelUpDrawWork_tag
+/// Size 0x80.
+typedef struct sndPersonaLevelUpDrawWork_tag
 {
-    u8 flags;
-    u8 unk1[107];
-    f32 timer;
-    s64 pTexture;
-    s64 pIcon;
-};
-SIZE_ASSERT(sndPersonaLevelUpDrawWork_tag, 128);
-OFFSET_ASSERT(sndPersonaLevelUpDrawWork_tag, flags, 0);
-OFFSET_ASSERT(sndPersonaLevelUpDrawWork_tag, unk1, 1);
-OFFSET_ASSERT(sndPersonaLevelUpDrawWork_tag, timer, 108);
-OFFSET_ASSERT(sndPersonaLevelUpDrawWork_tag, pTexture, 112);
-OFFSET_ASSERT(sndPersonaLevelUpDrawWork_tag, pIcon, 120);
+    u8 flags; ///< 0x0
+    u8 unk1[107]; ///< 0x1
+    f32 timer; ///< 0x6C
+    s64 pTexture; ///< 0x70
+    s64 pIcon; ///< 0x78
+} sndPersonaLevelUpDrawWork;
+SIZE_ASSERT(sndPersonaLevelUpDrawWork, 128);
+OFFSET_ASSERT(sndPersonaLevelUpDrawWork, flags, 0);
+OFFSET_ASSERT(sndPersonaLevelUpDrawWork, unk1, 1);
+OFFSET_ASSERT(sndPersonaLevelUpDrawWork, timer, 108);
+OFFSET_ASSERT(sndPersonaLevelUpDrawWork, pTexture, 112);
+OFFSET_ASSERT(sndPersonaLevelUpDrawWork, pIcon, 120);
 
-struct sndPersonaLevelUpWork_tag
+/// Size 0xA0.
+typedef struct sndPersonaLevelUpWork_tag
 {
-    u8 flags[144];
-    s16 playerIndex;
-    u8 unk92[6];
-    s64 pPersonaWork;
-};
-SIZE_ASSERT(sndPersonaLevelUpWork_tag, 160);
-OFFSET_ASSERT(sndPersonaLevelUpWork_tag, flags, 0);
-OFFSET_ASSERT(sndPersonaLevelUpWork_tag, playerIndex, 144);
-OFFSET_ASSERT(sndPersonaLevelUpWork_tag, unk92, 146);
-OFFSET_ASSERT(sndPersonaLevelUpWork_tag, pPersonaWork, 152);
+    u8 flags[144]; ///< 0x0
+    s16 playerIndex; ///< 0x90
+    u8 unk92[6]; ///< 0x92
+    s64 pPersonaWork; ///< 0x98
+} sndPersonaLevelUpWork;
+SIZE_ASSERT(sndPersonaLevelUpWork, 160);
+OFFSET_ASSERT(sndPersonaLevelUpWork, flags, 0);
+OFFSET_ASSERT(sndPersonaLevelUpWork, playerIndex, 144);
+OFFSET_ASSERT(sndPersonaLevelUpWork, unk92, 146);
+OFFSET_ASSERT(sndPersonaLevelUpWork, pPersonaWork, 152);
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,8 +40,8 @@ s64 fclScript_CALL_WANTED_EXP_PANEL(void);
 s64 fclScript_CALL_WANTED_EXP_NO_WAIT(void);
 s64 fclScript_CALL_WANTED_EXP_BATTLE(void);
 s64 fclScript_CALL_WANTED_EXP_LEVELUP(void);
-s64 sndPersonaLevelUpSelect(sndPersonaLevelUpWork_tag *a0);
-void sndPersonaLevelUpDraw(s64 a0, sndPersonaLevelUpDrawWork_tag *a1);
+s64 sndPersonaLevelUpSelect(sndPersonaLevelUpWork *a0);
+void sndPersonaLevelUpDraw(s64 a0, sndPersonaLevelUpDrawWork *a1);
 #ifdef __cplusplus
 }
 #endif

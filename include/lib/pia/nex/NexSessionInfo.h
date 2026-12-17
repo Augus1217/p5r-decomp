@@ -4,42 +4,46 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexSessionInfo
+/// Size 0x270.
+class NexSessionInfo
 {
-    u8 m_unk0[8];
-    s32 m_unk8;
-    s32 m_unkc;
-    u16 m_unk10;
-    u16 m_unk12;
-    u16 m_unk14;
-    u8 m_unk16;
-    u8 m_unk17[537];
-    s32 m_unk230;
-    u8 m_unk234;
-    u8 m_unk235;
-    u8 m_unk236[2];
-    s32 m_unk238;
-    u8 m_unk23c;
-    u8 m_unk23d[3];
-    s64 m_unk240;
-    s64 m_unk248;
-    u8 m_unk250;
-    u8 m_unk251[15];
-    u16 m_unk260;
-    u8 m_unk262;
-    u8 m_unk263;
-    u8 m_unk264;
-    u8 m_unk265;
-    u8 m_unk266;
-    u8 m_unk267;
-    s32 m_unk268;
-    u8 m_unk26c[4];
+public:
+    s64 m_pVtbl; ///< 0x0
+    s32 m_sessionId; ///< 0x8
+    s32 m_gatheringFlags; ///< 0xC
+    u16 m_maxParticipants; ///< 0x10
+    u16 m_minParticipants; ///< 0x12
+    u16 m_participantCount; ///< 0x14
+    u8 m_isOpen; ///< 0x16
+    u8 m_unk17[537]; ///< 0x17
+    s32 m_sequenceId; ///< 0x230
+    u8 m_isPublic; ///< 0x234
+    u8 m_isJoinable; ///< 0x235
+    u8 m_unk236[2]; ///< 0x236
+    s32 m_capacity; ///< 0x238
+    u8 m_hasPassword; ///< 0x23C
+    u8 m_unk23d[3]; ///< 0x23D
+    s64 m_pOwner; ///< 0x240
+    s64 m_pAttributes; ///< 0x248
+    u8 m_isRanked; ///< 0x250
+    u8 m_unk251[7]; ///< 0x251
+    s64 m_dateTime; ///< 0x258
+    u16 m_gameMode; ///< 0x260
+    u8 m_isNatTraversal; ///< 0x262
+    u8 m_isPeerToPeer; ///< 0x263
+    u8 m_isRelayed; ///< 0x264
+    u8 m_isMigratable; ///< 0x265
+    u8 m_isLocked; ///< 0x266
+    u8 m_isSearchable; ///< 0x267
+    s32 m_timeout; ///< 0x268
+    u8 m_unk26c[4]; ///< 0x26C
+
     void Destroy();
     static s64 Clear(unsigned long a0);
     NexSessionInfo();
     ~NexSessionInfo();
     void Clear();
-    s64 operator=(nn_pia_nex_NexSessionInfo const&a0);
+    s64 operator=(nn::pia::nex::NexSessionInfo const&a0);
     s64 GetGameMode() const;
     s64 GetSessionId() const;
     s64 GetCurrentParticipantNum() const;
@@ -55,43 +59,44 @@ struct NexSessionInfo
     void SetOpen(bool a0);
     void SetAttribute(unsigned char a0, unsigned int a1);
     s64 SetApplicationData(void const*a0, unsigned int a1);
-    nn_pia_Result GetApplicationData(void*a0, unsigned int a1) const;
+    nn::pia::Result GetApplicationData(void *a0, unsigned int a1) const;
     s64 GetApplicationDataSize() const;
     void SetUserPasswordEnabled(bool a0);
     void SetSystemPasswordEnabled(bool a0);
-    s64 SetSessionType(nn_pia_nex_SessionType a0, bool a1);
+    s64 SetSessionType(nn::pia::nex::SessionType a0, bool a1);
     void SetHostPrincipalId(unsigned long a0);
     static s64 SetOwnerContext(unsigned long a0, long a1);
     void SetSelectionPriority(unsigned char a0);
-    void SetStartedTime(nn_pia_common_DateTime const&a0);
+    void SetStartedTime(nn::pia::common::DateTime const&a0);
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NexSessionInfo, 624);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unkc, 12);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk10, 16);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk12, 18);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk14, 20);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk16, 22);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk17, 23);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk230, 560);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk234, 564);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk235, 565);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk236, 566);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk238, 568);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk23c, 572);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk23d, 573);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk240, 576);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk248, 584);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk250, 592);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk251, 593);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk260, 608);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk262, 610);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk263, 611);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk264, 612);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk265, 613);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk266, 614);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk267, 615);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk268, 616);
-OFFSET_ASSERT(nn_pia_nex_NexSessionInfo, m_unk26c, 620);
+SIZE_ASSERT(nn::pia::nex::NexSessionInfo, 624);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_sessionId, 8);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_gatheringFlags, 12);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_maxParticipants, 16);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_minParticipants, 18);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_participantCount, 20);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isOpen, 22);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk17, 23);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_sequenceId, 560);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isPublic, 564);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isJoinable, 565);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk236, 566);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_capacity, 568);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_hasPassword, 572);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk23d, 573);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_pOwner, 576);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_pAttributes, 584);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isRanked, 592);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk251, 593);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_dateTime, 600);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_gameMode, 608);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isNatTraversal, 610);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isPeerToPeer, 611);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isRelayed, 612);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isMigratable, 613);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isLocked, 614);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_isSearchable, 615);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_timeout, 616);
+OFFSET_ASSERT(nn::pia::nex::NexSessionInfo, m_unk26c, 620);

@@ -9,7 +9,7 @@ extern "C" {
 s64 appResrcEvaIsRequestPending(void);
 s64 appResrcEvaIsRequestDone(void);
 s64 appResrcEvaIsUpdateReady(void);
-void fldEvaFree(fldEvaData_tag *pEva);
+void fldEvaFree(fldEvaData_t *pEva);
 s64 appResrcEvaHasNoError(void);
 #ifdef __cplusplus
 }

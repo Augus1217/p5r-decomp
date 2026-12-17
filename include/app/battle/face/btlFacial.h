@@ -3,91 +3,75 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlFacialBuffer_tag
+/// Size 0x28.
+typedef struct btlFacialBuffer_tag
 {
-    u8 unk0[16];
-    s64 pBuffer;
-    u8 unk18[8];
-    s32 entryCount;
-    u8 unk24[4];
-};
-SIZE_ASSERT(btlFacialBuffer_tag, 40);
-OFFSET_ASSERT(btlFacialBuffer_tag, unk0, 0);
-OFFSET_ASSERT(btlFacialBuffer_tag, pBuffer, 16);
-OFFSET_ASSERT(btlFacialBuffer_tag, unk18, 24);
-OFFSET_ASSERT(btlFacialBuffer_tag, entryCount, 32);
-OFFSET_ASSERT(btlFacialBuffer_tag, unk24, 36);
+    u8 unk0[16]; ///< 0x0
+    s64 pBuffer; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s32 entryCount; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} btlFacialBuffer;
+SIZE_ASSERT(btlFacialBuffer, 40);
+OFFSET_ASSERT(btlFacialBuffer, unk0, 0);
+OFFSET_ASSERT(btlFacialBuffer, pBuffer, 16);
+OFFSET_ASSERT(btlFacialBuffer, unk18, 24);
+OFFSET_ASSERT(btlFacialBuffer, entryCount, 32);
+OFFSET_ASSERT(btlFacialBuffer, unk24, 36);
 
-struct btlFacialHandle_tag
+/// Size 0x20.
+typedef struct btlFacialHandle_tag
 {
-    u8 unk0[24];
-    s64 pResource;
-};
-SIZE_ASSERT(btlFacialHandle_tag, 32);
-OFFSET_ASSERT(btlFacialHandle_tag, unk0, 0);
-OFFSET_ASSERT(btlFacialHandle_tag, pResource, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pResource; ///< 0x18
+} btlFacialHandle;
+SIZE_ASSERT(btlFacialHandle, 32);
+OFFSET_ASSERT(btlFacialHandle, unk0, 0);
+OFFSET_ASSERT(btlFacialHandle, pResource, 24);
 
-struct btlFacialState_tag
+/// Size 0x30.
+typedef struct btlFacialState_tag
 {
-    u8 unk0[8];
-    s64 pFrames;
-    s64 pBuffer;
-    s64 unk18;
-    s32 entryCount;
-    s32 lastIndex;
-    s32 lastTime;
-    u8 pad_2c[4];
-};
-SIZE_ASSERT(btlFacialState_tag, 48);
-OFFSET_ASSERT(btlFacialState_tag, unk0, 0);
-OFFSET_ASSERT(btlFacialState_tag, pFrames, 8);
-OFFSET_ASSERT(btlFacialState_tag, pBuffer, 16);
-OFFSET_ASSERT(btlFacialState_tag, unk18, 24);
-OFFSET_ASSERT(btlFacialState_tag, entryCount, 32);
-OFFSET_ASSERT(btlFacialState_tag, lastIndex, 36);
-OFFSET_ASSERT(btlFacialState_tag, lastTime, 40);
-
-struct btlMeshActor_fields
-{
-    u8 m_unk8[584];
-};
-SIZE_ASSERT(btlMeshActor_fields, 584);
-OFFSET_ASSERT(btlMeshActor_fields, m_unk8, 0);
+    u8 unk0[8]; ///< 0x0
+    s64 pFrames; ///< 0x8
+    s64 pBuffer; ///< 0x10
+    s64 unk18; ///< 0x18
+    s32 entryCount; ///< 0x20
+    s32 lastIndex; ///< 0x24
+    s32 lastTime; ///< 0x28
+    u8 pad_2c[4]; ///< 0x2C
+} btlFacialState;
+SIZE_ASSERT(btlFacialState, 48);
+OFFSET_ASSERT(btlFacialState, unk0, 0);
+OFFSET_ASSERT(btlFacialState, pFrames, 8);
+OFFSET_ASSERT(btlFacialState, pBuffer, 16);
+OFFSET_ASSERT(btlFacialState, unk18, 24);
+OFFSET_ASSERT(btlFacialState, entryCount, 32);
+OFFSET_ASSERT(btlFacialState, lastIndex, 36);
+OFFSET_ASSERT(btlFacialState, lastTime, 40);
 
 #ifdef __cplusplus
-struct btlMeshActor
+/// Size 0x250.
+class btlMeshActor
 {
-    btlMeshActor_fields fields;
+public:
+    u8 m_unk8[584]; ///< 0x8
+
     virtual ~btlMeshActor();
 };
-#else
-struct btlMeshActor
-{
-    btlMeshActor_vtbl *__vftable;
-    btlMeshActor_fields fields;
-};
-#endif
 SIZE_ASSERT(btlMeshActor, 592);
-OFFSET_ASSERT(btlMeshActor, fields, 8);
-
-struct btlMeshActor_vtbl
-{
-    void(*dtor)(void);
-    void(*dtor_del)(void);
-};
-SIZE_ASSERT(btlMeshActor_vtbl, 16);
-OFFSET_ASSERT(btlMeshActor_vtbl, dtor, 0);
-OFFSET_ASSERT(btlMeshActor_vtbl, dtor_del, 8);
+OFFSET_ASSERT(btlMeshActor, m_unk8, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *btlFacialCreateFromID(u16 id);
-char btlFacialFileLoadCompleted(btlFacialHandle_tag *a0);
+char btlFacialFileLoadCompleted(btlFacialHandle *a0);
 void btlFacialSetData(void *pFace);
-void btlFacialStart(btlFacialBuffer_tag *a0, gfdAnimController_tag *pAnimCtrl);
-void btlFacialReset(void *pFace, gfdAnimController_tag *pAnimCtrl);
-s64 btlFacialUpdate(btlFacialState_tag *a0, s64 a1, s64 a2);
+void btlFacialStart(btlFacialBuffer *a0, gfdAnimController *pAnimCtrl);
+void btlFacialReset(void *pFace, gfdAnimController *pAnimCtrl);
+s64 btlFacialUpdate(btlFacialState *a0, s64 a1, s64 a2);
 void btlActionReleaseBuffers(void **a1);
 #ifdef __cplusplus
 }

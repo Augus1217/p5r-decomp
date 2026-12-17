@@ -4,26 +4,29 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace session { 
-struct SessionStatusCheckJob
+/// Size 0x48.
+class SessionStatusCheckJob
 {
-    s64 m_unk0;
-    u8 m_unk8[40];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[40]; ///< 0x8
+    s64 m_pTarget; ///< 0x30
+    s64 m_pSubJob; ///< 0x38
+    s64 m_pOwner; ///< 0x40
+
+    SessionStatusCheckJob();
     ~SessionStatusCheckJob();
     void Destroy();
-    void Trace(unsigned long a0) const;
-    SessionStatusCheckJob();
-    nn_pia_Result Startup();
+    nn::pia::Result Startup();
     s64 CheckSessionStatus4JointSession();
     s64 CheckSessionStatus();
     s64 Cleanup();
+    void Trace(unsigned long a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_session_SessionStatusCheckJob, 72);
-OFFSET_ASSERT(nn_pia_session_SessionStatusCheckJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_session_SessionStatusCheckJob, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_session_SessionStatusCheckJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_session_SessionStatusCheckJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_session_SessionStatusCheckJob, m_unk40, 64);
+SIZE_ASSERT(nn::pia::session::SessionStatusCheckJob, 72);
+OFFSET_ASSERT(nn::pia::session::SessionStatusCheckJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::session::SessionStatusCheckJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::session::SessionStatusCheckJob, m_pTarget, 48);
+OFFSET_ASSERT(nn::pia::session::SessionStatusCheckJob, m_pSubJob, 56);
+OFFSET_ASSERT(nn::pia::session::SessionStatusCheckJob, m_pOwner, 64);

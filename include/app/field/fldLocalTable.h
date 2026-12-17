@@ -3,229 +3,253 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x4.
 struct fldCmnGetBFldPack_ret_t
 {
-    u8 unk0[2];
-    s16 packNum;
+    u8 unk0[2]; ///< 0x0
+    s16 packNum; ///< 0x2
 };
 SIZE_ASSERT(fldCmnGetBFldPack_ret_t, 4);
 OFFSET_ASSERT(fldCmnGetBFldPack_ret_t, unk0, 0);
 OFFSET_ASSERT(fldCmnGetBFldPack_ret_t, packNum, 2);
 
-struct fldEnemyRecord_tag
+/// Size 0x8.
+typedef struct fldEnemyRecord_tag
 {
-    u8 unk0[1];
-    u8 kind;
-    u8 subKind;
-    u8 unk3;
-    u8 summonNum;
-    u8 unk5[3];
-};
-SIZE_ASSERT(fldEnemyRecord_tag, 8);
-OFFSET_ASSERT(fldEnemyRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyRecord_tag, kind, 1);
-OFFSET_ASSERT(fldEnemyRecord_tag, subKind, 2);
-OFFSET_ASSERT(fldEnemyRecord_tag, unk3, 3);
-OFFSET_ASSERT(fldEnemyRecord_tag, summonNum, 4);
-OFFSET_ASSERT(fldEnemyRecord_tag, unk5, 5);
+    s8 state; ///< 0x0
+    u8 kind; ///< 0x1
+    u8 subKind; ///< 0x2
+    u8 unk3; ///< 0x3
+    u8 summonNum; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} fldEnemyRecord;
+SIZE_ASSERT(fldEnemyRecord, 8);
+OFFSET_ASSERT(fldEnemyRecord, state, 0);
+OFFSET_ASSERT(fldEnemyRecord, kind, 1);
+OFFSET_ASSERT(fldEnemyRecord, subKind, 2);
+OFFSET_ASSERT(fldEnemyRecord, unk3, 3);
+OFFSET_ASSERT(fldEnemyRecord, summonNum, 4);
+OFFSET_ASSERT(fldEnemyRecord, unk5, 5);
 
-struct fldLocalAllowList_tag
+/// Size 0xC.
+typedef struct fldLocalAllowList_tag
 {
-    u8 unk0[8];
-    s32 num;
-};
-SIZE_ASSERT(fldLocalAllowList_tag, 12);
-OFFSET_ASSERT(fldLocalAllowList_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalAllowList_tag, num, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 num; ///< 0x8
+} fldLocalAllowList;
+SIZE_ASSERT(fldLocalAllowList, 12);
+OFFSET_ASSERT(fldLocalAllowList, unk0, 0);
+OFFSET_ASSERT(fldLocalAllowList, num, 8);
 
-struct fldLocalAstFacilTable_tag
+/// Size 0x18.
+typedef struct fldLocalAstFacilTable_tag
 {
-    u8 unk0[8];
-    s32 count;
-    u8 unkc[4];
-    s16 id;
-    u8 unk12[6];
-};
-SIZE_ASSERT(fldLocalAstFacilTable_tag, 24);
-OFFSET_ASSERT(fldLocalAstFacilTable_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalAstFacilTable_tag, count, 8);
-OFFSET_ASSERT(fldLocalAstFacilTable_tag, unkc, 12);
-OFFSET_ASSERT(fldLocalAstFacilTable_tag, id, 16);
-OFFSET_ASSERT(fldLocalAstFacilTable_tag, unk12, 18);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s16 id; ///< 0x10
+    u8 unk12[6]; ///< 0x12
+} fldLocalAstFacilTable;
+SIZE_ASSERT(fldLocalAstFacilTable, 24);
+OFFSET_ASSERT(fldLocalAstFacilTable, unk0, 0);
+OFFSET_ASSERT(fldLocalAstFacilTable, count, 8);
+OFFSET_ASSERT(fldLocalAstFacilTable, unkc, 12);
+OFFSET_ASSERT(fldLocalAstFacilTable, id, 16);
+OFFSET_ASSERT(fldLocalAstFacilTable, unk12, 18);
 
-struct fldLocalDenyList_tag
+/// Size 0xC.
+typedef struct fldLocalDenyList_tag
 {
-    u8 unk0[8];
-    s32 num;
-};
-SIZE_ASSERT(fldLocalDenyList_tag, 12);
-OFFSET_ASSERT(fldLocalDenyList_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalDenyList_tag, num, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 num; ///< 0x8
+} fldLocalDenyList;
+SIZE_ASSERT(fldLocalDenyList, 12);
+OFFSET_ASSERT(fldLocalDenyList, unk0, 0);
+OFFSET_ASSERT(fldLocalDenyList, num, 8);
 
-struct fldLocalKeyList_tag
+/// Size 0xC.
+typedef struct fldLocalKeyList_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(fldLocalKeyList_tag, 12);
-OFFSET_ASSERT(fldLocalKeyList_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalKeyList_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} fldLocalKeyList;
+SIZE_ASSERT(fldLocalKeyList, 12);
+OFFSET_ASSERT(fldLocalKeyList, unk0, 0);
+OFFSET_ASSERT(fldLocalKeyList, count, 8);
 
-struct fldLocalSubTable20_tag
+/// Size 0xC.
+typedef struct fldLocalSubTable20_tag
 {
-    u8 unk0[8];
-    s32 count;
-};
-SIZE_ASSERT(fldLocalSubTable20_tag, 12);
-OFFSET_ASSERT(fldLocalSubTable20_tag, unk0, 0);
-OFFSET_ASSERT(fldLocalSubTable20_tag, count, 8);
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+} fldLocalSubTable20;
+SIZE_ASSERT(fldLocalSubTable20, 12);
+OFFSET_ASSERT(fldLocalSubTable20, unk0, 0);
+OFFSET_ASSERT(fldLocalSubTable20, count, 8);
 
+/// Size 0x7.
 struct sub_A98E10_ret_t
 {
-    u8 unk0[6];
-    u8 chance;
+    u8 unk0[6]; ///< 0x0
+    u8 chance; ///< 0x6
 };
 SIZE_ASSERT(sub_A98E10_ret_t, 7);
 OFFSET_ASSERT(sub_A98E10_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A98E10_ret_t, chance, 6);
 
+/// Size 0x1.
 struct sub_A98E50_ret_t
 {
-    u8 floorState;
+    u8 floorState; ///< 0x0
 };
 SIZE_ASSERT(sub_A98E50_ret_t, 1);
 OFFSET_ASSERT(sub_A98E50_ret_t, floorState, 0);
 
+/// Size 0xC.
 struct sub_A98EB0_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A98EB0_ret_t, 12);
 OFFSET_ASSERT(sub_A98EB0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A98EB0_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A98FF0_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A98FF0_ret_t, 12);
 OFFSET_ASSERT(sub_A98FF0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A98FF0_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A99150_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A99150_ret_t, 12);
 OFFSET_ASSERT(sub_A99150_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99150_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A991A0_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A991A0_ret_t, 12);
 OFFSET_ASSERT(sub_A991A0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A991A0_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A99220_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A99220_ret_t, 12);
 OFFSET_ASSERT(sub_A99220_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99220_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A99240_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A99240_ret_t, 12);
 OFFSET_ASSERT(sub_A99240_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99240_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A99260_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A99260_ret_t, 12);
 OFFSET_ASSERT(sub_A99260_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99260_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A99280_ret_t
 {
-    u8 unk0[8];
-    s32 count;
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
 };
 SIZE_ASSERT(sub_A99280_ret_t, 12);
 OFFSET_ASSERT(sub_A99280_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99280_ret_t, count, 8);
 
+/// Size 0xC.
 struct sub_A992A0_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A992A0_ret_t, 12);
 OFFSET_ASSERT(sub_A992A0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A992A0_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A992E0_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A992E0_ret_t, 12);
 OFFSET_ASSERT(sub_A992E0_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A992E0_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A99300_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A99300_ret_t, 12);
 OFFSET_ASSERT(sub_A99300_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99300_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A99320_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A99320_ret_t, 12);
 OFFSET_ASSERT(sub_A99320_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99320_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A99340_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A99340_ret_t, 12);
 OFFSET_ASSERT(sub_A99340_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99340_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A99360_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A99360_ret_t, 12);
 OFFSET_ASSERT(sub_A99360_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_A99360_ret_t, lastIdx, 8);
 
+/// Size 0xC.
 struct sub_A993A0_ret_t
 {
-    u8 unk0[8];
-    s32 lastIdx;
+    u8 unk0[8]; ///< 0x0
+    s32 lastIdx; ///< 0x8
 };
 SIZE_ASSERT(sub_A993A0_ret_t, 12);
 OFFSET_ASSERT(sub_A993A0_ret_t, unk0, 0);
@@ -242,26 +266,26 @@ sub_A98E10_ret_t *fldLocalGetATDngBuf(void);
 s64 fldLocalGetDataEnd(void);
 sub_A98E50_ret_t *fldLocalGetDataEntry(void);
 s64 fldLocalGetMenuDataEnd(void);
-fldLocalAstFacilTable_tag *fldLocalGetAstFacilTable(void);
+fldLocalAstFacilTable *fldLocalGetAstFacilTable(void);
 sub_A98EB0_ret_t *fldLocalGetSubTable(void);
 fldCmnGetBFldPack_ret_t *fldCmnGetBFldPack(u16 major, u16 minor);
 s64 fldLocalGetEnemyFevNo(s64 enemyId);
 sub_A98FF0_ret_t *fldLocalGetScaleTable(void);
 u16 fldCmnGetSymModelNo(u16 major, u16 minor);
-fldEnemyRecord_tag *fldEnemyFindRecord(s64 a0);
+fldEnemyRecord *fldEnemyFindRecord(s64 a0);
 s64 fldSchObjFlagGetGroupCount(s64 a1);
 sub_A99150_ret_t *fldSchObjFlagGetGroup(s64 a1, s64 a1_);
-fldLocalKeyList_tag *fldLocalGetPosFlagTable(void);
+fldLocalKeyList *fldLocalGetPosFlagTable(void);
 sub_A991A0_ret_t *fldLocalGetCrouchTable(void);
-fldLocalAllowList_tag *fldLocalGetOutdoorTable(void);
+fldLocalAllowList *fldLocalGetOutdoorTable(void);
 s64 fldMainGetFieldTable(void);
-fldLocalDenyList_tag *fldLocalGetAreaTable(void);
+fldLocalDenyList *fldLocalGetAreaTable(void);
 sub_A99220_ret_t *fldLocalGetAtDngPosTable(void);
 sub_A99240_ret_t *fldLocalGetFieldTable(void);
 sub_A99260_ret_t *fldLocalGetSpawnTable(void);
 sub_A99280_ret_t *fldLocalGetEnemyTable(void);
 sub_A992A0_ret_t *fldDngRouteTableGet(void);
-fldLocalSubTable20_tag *fldLocalGetSubTable20(void);
+fldLocalSubTable20 *fldLocalGetSubTable20(void);
 sub_A992E0_ret_t *fldLocalGetSubTable13(void);
 sub_A99300_ret_t *fldLocalGetSubTable14(void);
 sub_A99320_ret_t *fldLocalGetSubTable15(void);

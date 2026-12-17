@@ -4,189 +4,174 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct gameAudienceDraw
+/// Size 0x8.
+class gameAudienceDraw
 {
+public:
     virtual ~gameAudienceDraw();
+    virtual s64 AudienceGetRoleObject();
 };
-#else
-struct gameAudienceDraw
-{
-    gameAudienceDraw_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameAudienceDraw, 8);
-
-struct gameAudienceDraw_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*AudienceGetRoleObject)(void);
-};
-SIZE_ASSERT(gameAudienceDraw_vtbl, 24);
-OFFSET_ASSERT(gameAudienceDraw_vtbl, dtor, 0);
-OFFSET_ASSERT(gameAudienceDraw_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameAudienceDraw_vtbl, AudienceGetRoleObject, 16);
+#endif
 
 #ifdef __cplusplus
-struct gameAudienceReception
+/// Size 0x8.
+class gameAudienceReception
 {
+public:
     virtual ~gameAudienceReception();
+    virtual s64 AudienceGetListHead();
 };
-#else
-struct gameAudienceReception
-{
-    gameAudienceReception_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameAudienceReception, 8);
+#endif
 
-struct gameAudienceReception_vtbl
+/// Size 0x8.
+typedef struct gfdAudienceAllocator_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*AudienceGetListHead)(void);
-};
-SIZE_ASSERT(gameAudienceReception_vtbl, 24);
-OFFSET_ASSERT(gameAudienceReception_vtbl, dtor, 0);
-OFFSET_ASSERT(gameAudienceReception_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameAudienceReception_vtbl, AudienceGetListHead, 16);
+    gfdAudienceBlock *pBlock; ///< 0x0
+} gfdAudienceAllocator;
+SIZE_ASSERT(gfdAudienceAllocator, 8);
+OFFSET_ASSERT(gfdAudienceAllocator, pBlock, 0);
 
-struct gfdAudienceAllocator_tag
+/// Size 0x18.
+typedef struct gfdAudienceBlock_tag
 {
-    gfdAudienceBlock_tag *pBlock;
-};
-SIZE_ASSERT(gfdAudienceAllocator_tag, 8);
-OFFSET_ASSERT(gfdAudienceAllocator_tag, pBlock, 0);
+    u8 unk0[16]; ///< 0x0
+    s64 pVtable; ///< 0x10
+} gfdAudienceBlock;
+SIZE_ASSERT(gfdAudienceBlock, 24);
+OFFSET_ASSERT(gfdAudienceBlock, unk0, 0);
+OFFSET_ASSERT(gfdAudienceBlock, pVtable, 16);
 
-struct gfdAudienceBlock_tag
+/// Size 0x10B8.
+typedef struct gfdAudienceCtx_tag
 {
-    u8 unk0[16];
-    s64 pVtable;
-};
-SIZE_ASSERT(gfdAudienceBlock_tag, 24);
-OFFSET_ASSERT(gfdAudienceBlock_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceBlock_tag, pVtable, 16);
+    u8 unk0[4272]; ///< 0x0
+    s64 pOwner; ///< 0x10B0
+} gfdAudienceCtx;
+SIZE_ASSERT(gfdAudienceCtx, 4280);
+OFFSET_ASSERT(gfdAudienceCtx, unk0, 0);
+OFFSET_ASSERT(gfdAudienceCtx, pOwner, 4272);
 
-struct gfdAudienceCtx_tag
+/// Size 0x18.
+typedef struct gfdAudienceNetworkState_tag
 {
-    u8 unk0[4272];
-    s64 pOwner;
-};
-SIZE_ASSERT(gfdAudienceCtx_tag, 4280);
-OFFSET_ASSERT(gfdAudienceCtx_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceCtx_tag, pOwner, 4272);
+    s64 pVtable; ///< 0x0
+    gfdAudienceAllocator *pAllocator; ///< 0x8
+    s64 pRefObject; ///< 0x10
+} gfdAudienceNetworkState;
+SIZE_ASSERT(gfdAudienceNetworkState, 24);
+OFFSET_ASSERT(gfdAudienceNetworkState, pVtable, 0);
+OFFSET_ASSERT(gfdAudienceNetworkState, pAllocator, 8);
+OFFSET_ASSERT(gfdAudienceNetworkState, pRefObject, 16);
 
-struct gfdAudienceNetworkState_tag
+/// Size 0x12.
+typedef struct gfdAudienceSourceState_tag
 {
-    u8 unk0[8];
-    gfdAudienceAllocator_tag *pAllocator;
-    s64 pRefObject;
-};
-SIZE_ASSERT(gfdAudienceNetworkState_tag, 24);
-OFFSET_ASSERT(gfdAudienceNetworkState_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceNetworkState_tag, pAllocator, 8);
-OFFSET_ASSERT(gfdAudienceNetworkState_tag, pRefObject, 16);
+    u8 unk0[17]; ///< 0x0
+    u8 state; ///< 0x11
+} gfdAudienceSourceState;
+SIZE_ASSERT(gfdAudienceSourceState, 18);
+OFFSET_ASSERT(gfdAudienceSourceState, unk0, 0);
+OFFSET_ASSERT(gfdAudienceSourceState, state, 17);
 
-struct gfdAudienceSourceState_tag
+/// Size 0x1A8.
+typedef struct gfdAudienceSource_tag
 {
-    u8 unk0[17];
-    u8 state;
-};
-SIZE_ASSERT(gfdAudienceSourceState_tag, 18);
-OFFSET_ASSERT(gfdAudienceSourceState_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceSourceState_tag, state, 17);
+    u8 unk0[416]; ///< 0x0
+    gfdAudienceSourceState *pState; ///< 0x1A0
+} gfdAudienceSource;
+SIZE_ASSERT(gfdAudienceSource, 424);
+OFFSET_ASSERT(gfdAudienceSource, unk0, 0);
+OFFSET_ASSERT(gfdAudienceSource, pState, 416);
 
-struct gfdAudienceSource_tag
+/// Size 0x18.
+typedef struct gfdDebugInfo_tag
 {
-    u8 unk0[416];
-    gfdAudienceSourceState_tag *pState;
-};
-SIZE_ASSERT(gfdAudienceSource_tag, 424);
-OFFSET_ASSERT(gfdAudienceSource_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceSource_tag, pState, 416);
+    u8 unk0[4]; ///< 0x0
+    s32 valX; ///< 0x4
+    s32 valY; ///< 0x8
+    s32 valZ; ///< 0xC
+    s32 valW; ///< 0x10
+    u8 showFirst; ///< 0x14
+    u8 showSecond; ///< 0x15
+    u8 pad_16[2]; ///< 0x16
+} gfdDebugInfo;
+SIZE_ASSERT(gfdDebugInfo, 24);
+OFFSET_ASSERT(gfdDebugInfo, unk0, 0);
+OFFSET_ASSERT(gfdDebugInfo, valX, 4);
+OFFSET_ASSERT(gfdDebugInfo, valY, 8);
+OFFSET_ASSERT(gfdDebugInfo, valZ, 12);
+OFFSET_ASSERT(gfdDebugInfo, valW, 16);
+OFFSET_ASSERT(gfdDebugInfo, showFirst, 20);
+OFFSET_ASSERT(gfdDebugInfo, showSecond, 21);
 
-struct gfdDebugInfo_tag
+/// Size 0x50.
+typedef struct gfdNewsPaperTask_tag
 {
-    u8 unk0[4];
-    s32 valX;
-    s32 valY;
-    s32 valZ;
-    s32 valW;
-    u8 showFirst;
-    u8 showSecond;
-    u8 pad_16[2];
-};
-SIZE_ASSERT(gfdDebugInfo_tag, 24);
-OFFSET_ASSERT(gfdDebugInfo_tag, unk0, 0);
-OFFSET_ASSERT(gfdDebugInfo_tag, valX, 4);
-OFFSET_ASSERT(gfdDebugInfo_tag, valY, 8);
-OFFSET_ASSERT(gfdDebugInfo_tag, valZ, 12);
-OFFSET_ASSERT(gfdDebugInfo_tag, valW, 16);
-OFFSET_ASSERT(gfdDebugInfo_tag, showFirst, 20);
-OFFSET_ASSERT(gfdDebugInfo_tag, showSecond, 21);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} gfdNewsPaperTask;
+SIZE_ASSERT(gfdNewsPaperTask, 80);
+OFFSET_ASSERT(gfdNewsPaperTask, unk0, 0);
+OFFSET_ASSERT(gfdNewsPaperTask, pState, 72);
 
-struct gfdNewsPaperTask_tag
+/// Size 0x18.
+typedef struct itfAllocatorRefBlock_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(gfdNewsPaperTask_tag, 80);
-OFFSET_ASSERT(gfdNewsPaperTask_tag, unk0, 0);
-OFFSET_ASSERT(gfdNewsPaperTask_tag, pState, 72);
+    u8 unk0[16]; ///< 0x0
+    s64 fnAlloc; ///< 0x10
+} itfAllocatorRefBlock;
+SIZE_ASSERT(itfAllocatorRefBlock, 24);
+OFFSET_ASSERT(itfAllocatorRefBlock, unk0, 0);
+OFFSET_ASSERT(itfAllocatorRefBlock, fnAlloc, 16);
 
-struct itfAllocatorRefBlock_tag
+/// Size 0x8.
+typedef struct itfAllocatorRef_tag
 {
-    u8 unk0[16];
-    s64 fnAlloc;
-};
-SIZE_ASSERT(itfAllocatorRefBlock_tag, 24);
-OFFSET_ASSERT(itfAllocatorRefBlock_tag, unk0, 0);
-OFFSET_ASSERT(itfAllocatorRefBlock_tag, fnAlloc, 16);
+    itfAllocatorRefBlock *pBlock; ///< 0x0
+} itfAllocatorRef;
+SIZE_ASSERT(itfAllocatorRef, 8);
+OFFSET_ASSERT(itfAllocatorRef, pBlock, 0);
 
-struct itfAllocatorRef_tag
+/// Size 0x18.
+typedef struct itfBackMenu_tag
 {
-    itfAllocatorRefBlock_tag *pBlock;
-};
-SIZE_ASSERT(itfAllocatorRef_tag, 8);
-OFFSET_ASSERT(itfAllocatorRef_tag, pBlock, 0);
-
-struct itfBackMenu_tag
-{
-    u8 unk0[8];
-    itfAllocatorRef_tag *pAllocRef;
-    s64 pRefObject;
-};
-SIZE_ASSERT(itfBackMenu_tag, 24);
-OFFSET_ASSERT(itfBackMenu_tag, unk0, 0);
-OFFSET_ASSERT(itfBackMenu_tag, pAllocRef, 8);
-OFFSET_ASSERT(itfBackMenu_tag, pRefObject, 16);
+    s64 pVtbl; ///< 0x0
+    itfAllocatorRef *pAllocRef; ///< 0x8
+    s64 pRefObject; ///< 0x10
+} itfBackMenu;
+SIZE_ASSERT(itfBackMenu, 24);
+OFFSET_ASSERT(itfBackMenu, pVtbl, 0);
+OFFSET_ASSERT(itfBackMenu, pAllocRef, 8);
+OFFSET_ASSERT(itfBackMenu, pRefObject, 16);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 void gfdAudienceMarkReady(void);
-u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState_tag *a0);
-u32 *gfdAudienceReceptionStart(gfdTask_tag *a0);
-s64 gfdAudienceDrawProc(gfdTask_tag *a0);
-s64 gfdAudienceTaskDestroy(gfdTask_tag *a0);
+u32 *gfdAudienceNetworkEnsure(gfdAudienceNetworkState *a0);
+u32 *gfdAudienceReceptionStart(gfdTask *a0);
+s64 gfdAudienceDrawProc(gfdTask *a0);
+s64 gfdAudienceTaskDestroy(gfdTask *a0);
 s64 gfdAudienceIsActive(void);
 void gfdAudienceRequestStop(void);
 s64 gfdAudienceIsReceptionStarted(void);
 void gfdAudienceSetDrawFlag(s64 a0);
-u32 *subBackMenuCreate(itfBackMenu_tag *a0);
-s64 subAudienceUpdate(gfdTask_tag *a0, long double a1);
+u32 *subBackMenuCreate(itfBackMenu *a0);
+s64 subAudienceUpdate(gfdTask *a0, long double a1);
 s64 itfAudienceUiIsActive(void);
 s64 itfAudienceUiIsBusyState(void);
 s64 gfdAudienceRefreshState(void);
 s64 itfAudienceUiSetText(s64 a1, s64 a1_);
-gfdTask_tag *gfdAudienceSetParam(s32 a0);
+gfdTask *gfdAudienceSetParam(s32 a0);
 s64 gfdAudienceCopySlot(s32 slot, void *src, u32 size);
 s64 gfdAudienceGetListHead(void);
 s64 gfdAudienceGetRoleObject(void);
-s64 gfdNewsPaperUpdate(gfdNewsPaperTask_tag *a0, u32 a1, char *a2, u32 a3);
-s64 gfdSocialFree(gfdTask_tag *a0);
-void gfdDebugInfoDraw(s64 a0, gfdDebugInfo_tag *a1);
-s64 gfdAudienceSourceSet(gfdAudienceCtx_tag *a0, gfdAudienceSource_tag *a1);
+s64 gfdNewsPaperUpdate(gfdNewsPaperTask *a0, u32 a1, char *a2, u32 a3);
+s64 gfdSocialFree(gfdTask *a0);
+void gfdDebugInfoDraw(s64 a0, gfdDebugInfo *a1);
+s64 gfdAudienceSourceSet(gfdAudienceCtx *a0, gfdAudienceSource *a1);
 #ifdef __cplusplus
 }
 #endif

@@ -4,7 +4,7 @@
 INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22UpdateStationAddressesEv); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::UpdateStationAddresses(__int64)
 INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor6UpdateEv); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::Update(__int64)
 INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl); // nn::pia::Result nn::pia::nex::NexNatRelay::PackRelayHeaderWithStation(__int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl); // nn::pia::Result j_nn_pia_118716C(__int64, __int64, unsigned int, __int64)
+INCLUDE_ASM(j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl); // nn::pia::Result j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl(__int64, __int64, unsigned int, __int64)
 INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob15GetDefaultPortsElPtS3_); // void nn::pia::nex::NexJoinMeshJob::GetDefaultPorts(__int64, __int64, _WORD *, _WORD *)
 INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo15GetDefaultPortsElPtS3_); // void nn::pia::nex::NexCommunityInfo::GetDefaultPorts(__int64, __int64, _WORD *, _WORD *)
 INCLUDE_ASM(_ZN2nn3pia6common14IsNotSupportedEv); // __int64 nn::pia::common::IsNotSupported()

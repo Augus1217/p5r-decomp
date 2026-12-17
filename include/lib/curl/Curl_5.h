@@ -3,16 +3,17 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x28.
 struct Curl_async
 {
-    s64 m_unk0;
-    u8 m_unk8[24];
-    s64 m_unk20;
+    s64 hostname; ///< 0x0
+    u8 m_unk8[24]; ///< 0x8
+    s64 os_specific; ///< 0x20
 };
 SIZE_ASSERT(Curl_async, 40);
-OFFSET_ASSERT(Curl_async, m_unk0, 0);
+OFFSET_ASSERT(Curl_async, hostname, 0);
 OFFSET_ASSERT(Curl_async, m_unk8, 8);
-OFFSET_ASSERT(Curl_async, m_unk20, 32);
+OFFSET_ASSERT(Curl_async, os_specific, 32);
 
 #ifdef __cplusplus
 extern "C" {

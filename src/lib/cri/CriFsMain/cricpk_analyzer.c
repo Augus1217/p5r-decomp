@@ -51,7 +51,7 @@ INCLUDE_ASM(criCpkHeaderInfo_LoadTocInfo); // CriUtfRtvObjTag *criCpkHeaderInfo_
 INCLUDE_ASM(criCpkHeaderInfo_GetItocInfo); // int criCpkHeaderInfo_GetItocInfo(CriCpkHeaderInfoTag *, CriCpkItocInfoTag *, void *, void *)
 INCLUDE_ASM(criCpkHeaderInfo_GetGtocInfo); // int criCpkHeaderInfo_GetGtocInfo(CriCpkHeaderInfoTag *, CriCpkGtocInfoTag *, void *, void *, CriCpkTocInfoTag *)
 INCLUDE_ASM(criCpkHeaderInfo_IsSorted); // int criCpkHeaderInfo_IsSorted(CriCpkHeaderInfoTag *)
-INCLUDE_ASM(criCpkHeaderInfo_GetCpkFlag);
+INCLUDE_ASM(criCpkHeaderInfo_GetCpkFlag); // __int64 criCpkHeaderInfo_GetCpkFlag(__int64)
 INCLUDE_ASM(criCpkAnalyzer_Initialize); // void criCpkAnalyzer_Initialize(CriCpkAnalyzerTag *)
 INCLUDE_ASM(criCpkAnalyzer_GetHeaderInfoRtE); // __int64 criCpkAnalyzer_GetHeaderInfoRtE(__int64, __int64, _BYTE *, void *)
 INCLUDE_ASM(criCpkAnalyzer_GetHeaderInfo); // int criCpkAnalyzer_GetHeaderInfo(CriCpkAnalyzerTag *, CriCpkHeaderInfoTag *, void *, void *)

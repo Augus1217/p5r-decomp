@@ -3,10 +3,11 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
 struct evtFileCommandCode_t
 {
-    u8 Code[4];
-    s32 Flag;
+    u8 Code[4]; ///< 0x0
+    s32 Flag; ///< 0x4
 };
 SIZE_ASSERT(evtFileCommandCode_t, 8);
 OFFSET_ASSERT(evtFileCommandCode_t, Code, 0);

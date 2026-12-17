@@ -10,6 +10,7 @@ void criAtomExPlayerParameter_ApplyToParameter2(CriAtomParameter2ObjTag *a0, s64
 void *criAtomExPlayerParameter_RemoveInvalid(void *pParam);
 void *criAtomExPlayerParameter_Reset(void *pParam);
 s64 criAtomExPlayerParameter_FindParameterWithAllocateIfNotFound(void *a0, s32 a1, s32 a2);
+s64 criAtomExPlayerParameter_SetParameterFloat32(void *a0, s32 a1, f32 a2);
 s64 criAtomExPlayerParameter_GetVoicePoolParameter(void *a0, s32 a1, s32 a2);
 s64 criAtomExPlayerParameter_GetSoundRendererParameter(void *a0, s32 a1, s32 a2);
 s64 criAtomExPlayerParameter_GetValueById(s64 a0, u16 a1);

@@ -3,52 +3,36 @@
 #include "types.h"
 #include "forward.h"
 
-struct BroadphaseRayTester
+class BroadphaseRayTester
 {
+public:
     // layout unknown: no IDB struct
     ~BroadphaseRayTester();
     s64 Process(btDbvtNode const*a0);
 };
 
-struct bulletJointSolver_fields
+/// Size 0x10.
+class bulletJointSolver
 {
-    s64 m_pObject;
-};
-SIZE_ASSERT(bulletJointSolver_fields, 8);
-OFFSET_ASSERT(bulletJointSolver_fields, m_pObject, 0);
+public:
+    s64 m_pObject; ///< 0x8
 
-struct bulletJointSolver
-{
-    bulletJointSolver_fields fields;
     virtual ~bulletJointSolver();
+    virtual void Process();
+    virtual s64 processPair(s64 a0);
+    virtual s64 processLeaf();
+    virtual s64 Descent();
+    virtual s64 AllLeaves();
 };
 SIZE_ASSERT(bulletJointSolver, 16);
-OFFSET_ASSERT(bulletJointSolver, fields, 8);
+OFFSET_ASSERT(bulletJointSolver, m_pObject, 8);
 
-struct bulletJointSolver_vtbl
+/// Size 0x30.
+typedef struct gameNodeHandle_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Process)(void);
-    s64(*vf3)(s64);
-    s64(*vf4)(void);
-    s64(*Descent)(void);
-    s64(*AllLeaves)(void);
-};
-SIZE_ASSERT(bulletJointSolver_vtbl, 56);
-OFFSET_ASSERT(bulletJointSolver_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletJointSolver_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletJointSolver_vtbl, Process, 16);
-OFFSET_ASSERT(bulletJointSolver_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletJointSolver_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletJointSolver_vtbl, Descent, 40);
-OFFSET_ASSERT(bulletJointSolver_vtbl, AllLeaves, 48);
-
-struct gameNodeHandle_tag
-{
-    u8 unk0[40];
-    s64 nodeId;
-};
-SIZE_ASSERT(gameNodeHandle_tag, 48);
-OFFSET_ASSERT(gameNodeHandle_tag, unk0, 0);
-OFFSET_ASSERT(gameNodeHandle_tag, nodeId, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 nodeId; ///< 0x28
+} gameNodeHandle;
+SIZE_ASSERT(gameNodeHandle, 48);
+OFFSET_ASSERT(gameNodeHandle, unk0, 0);
+OFFSET_ASSERT(gameNodeHandle, nodeId, 40);

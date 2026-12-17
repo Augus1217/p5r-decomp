@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct AccountManagementServiceDDLDeclarations
+class AccountManagementServiceDDLDeclarations
 {
+public:
     // layout unknown: no IDB struct
     s64 Init();
     ~AccountManagementServiceDDLDeclarations();

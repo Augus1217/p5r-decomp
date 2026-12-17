@@ -69,7 +69,7 @@ void criAtom_ProcessTrackEvent(s64 a0, s64 a1, u16 a2, s64 a3, s32 a4, s32 a5);
 void criAtom_SetPlaybackInfoListField(s64 a0, s64 a1, u16 a2, s64 a3, s32 a4);
 void criAtom_StopPlaybackItem(s64 a0, u32 a1);
 void criAtom_StopPlayListItem(s64 a0, u32 a1);
-void criAtom_SetControlChange(s64 a0, s32 a1, u64 *a2, f32 a3, f64 a4, f32 a5);
+void criAtom_SetControlChange(s64 a0, s32 a1, u64 *a2);
 void criAtom_FreePlayListItems(s64 a0, u32 a1);
 s64 criAtom_PrepareBlockItem(u64 a0, s64 a1, s64 a2, s32 a3, s64 a4, u8 *a5, s64 a6);
 void criAtom_StopMatchingPlayListItems(s64 a0, u32 a1);

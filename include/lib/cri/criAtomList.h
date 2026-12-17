@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void criAtomSoundPlayer_InitializeTable(void);
 void criAtomSoundPlayer_Finalize(void);
-s64 j_criAtomSoundVoice_129A758(u64 a0, u32 a1);
+s64 j_criAtomSoundVoice_ReleaseByHandle(u64 a0, u32 a1);
 s64 criAtomExPlayer_Initialize(s64 *parent, CriAtomExPlayerTag *player);
 u64 *criAtomList_Clear(void *a0);
 void criAtomPlayerPool_Insert(u64 *a0);

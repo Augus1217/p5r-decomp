@@ -11,7 +11,7 @@ void criAtomExCategory_Finalize(void);
 void criAtomExCategory_RemoveItemList(s32 a0);
 s32 criAtomExCategory_GetInitializeParams(s32 *a0, s32 *a1, s32 *a2);
 void criAtomExCategory_IncrementNumPlaybackCues(s16 a0, s32 a1, s32 a2, CriAtomExPlaybackInfoTag *a3);
-s64 criAtomExCategory_IncrementNumPlaybackCuesForReact(u64 a0, s32 a1, s32 a2, long double a3, long double a4);
+s64 criAtomExCategory_IncrementNumPlaybackCuesForReact(u64 a0, s32 a1, s32 a2);
 void criAtomExCategory_DecrementNumPlaybackCues(s16 a0, s32 a1, s32 a2, CriAtomExPlaybackInfoTag *a3);
 s64 criAtomExCategory_DecrementNumPlaybackCuesForReact(u64 a0, s32 a1, s32 a2);
 void criAtomExCategory_ExecuteReact(s16 a0);

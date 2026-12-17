@@ -3,464 +3,485 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDrawCtx_tag
+/// Size 0xB88.
+typedef struct fldDrawCtx_tag
 {
-    u8 unk0[56];
-    s64 pSpriteList;
-    u8 unk40[272];
-    s64 pRectColor;
-    u8 unk158[40];
-    s64 pObjArray;
-    u8 unk188[2424];
-    s32 drawFlags;
-    u8 unkb04[116];
-    s64 pDrawFunc;
-    s64 drawArg;
-};
-SIZE_ASSERT(fldDrawCtx_tag, 2952);
-OFFSET_ASSERT(fldDrawCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldDrawCtx_tag, pSpriteList, 56);
-OFFSET_ASSERT(fldDrawCtx_tag, unk40, 64);
-OFFSET_ASSERT(fldDrawCtx_tag, pRectColor, 336);
-OFFSET_ASSERT(fldDrawCtx_tag, unk158, 344);
-OFFSET_ASSERT(fldDrawCtx_tag, pObjArray, 384);
-OFFSET_ASSERT(fldDrawCtx_tag, unk188, 392);
-OFFSET_ASSERT(fldDrawCtx_tag, drawFlags, 2816);
-OFFSET_ASSERT(fldDrawCtx_tag, unkb04, 2820);
-OFFSET_ASSERT(fldDrawCtx_tag, pDrawFunc, 2936);
-OFFSET_ASSERT(fldDrawCtx_tag, drawArg, 2944);
+    u8 unk0[56]; ///< 0x0
+    s64 pSpriteList; ///< 0x38
+    u8 unk40[272]; ///< 0x40
+    s64 pRectColor; ///< 0x150
+    u8 unk158[40]; ///< 0x158
+    s64 pObjArray; ///< 0x180
+    u8 unk188[2424]; ///< 0x188
+    s32 drawFlags; ///< 0xB00
+    u8 unkb04[116]; ///< 0xB04
+    s64 pDrawFunc; ///< 0xB78
+    s64 drawArg; ///< 0xB80
+} fldDrawCtx;
+SIZE_ASSERT(fldDrawCtx, 2952);
+OFFSET_ASSERT(fldDrawCtx, unk0, 0);
+OFFSET_ASSERT(fldDrawCtx, pSpriteList, 56);
+OFFSET_ASSERT(fldDrawCtx, unk40, 64);
+OFFSET_ASSERT(fldDrawCtx, pRectColor, 336);
+OFFSET_ASSERT(fldDrawCtx, unk158, 344);
+OFFSET_ASSERT(fldDrawCtx, pObjArray, 384);
+OFFSET_ASSERT(fldDrawCtx, unk188, 392);
+OFFSET_ASSERT(fldDrawCtx, drawFlags, 2816);
+OFFSET_ASSERT(fldDrawCtx, unkb04, 2820);
+OFFSET_ASSERT(fldDrawCtx, pDrawFunc, 2936);
+OFFSET_ASSERT(fldDrawCtx, drawArg, 2944);
 
-struct fldGlowCtx_tag
+/// Size 0x28.
+typedef struct fldGlowCtx_tag
 {
-    s64 pTex;
-    f32 offsetX;
-    f32 offsetY;
-    f32 depth;
-    u8 flags;
-    u8 unk15[15];
-    f32 alpha;
-};
-SIZE_ASSERT(fldGlowCtx_tag, 40);
-OFFSET_ASSERT(fldGlowCtx_tag, pTex, 0);
-OFFSET_ASSERT(fldGlowCtx_tag, offsetX, 8);
-OFFSET_ASSERT(fldGlowCtx_tag, offsetY, 12);
-OFFSET_ASSERT(fldGlowCtx_tag, depth, 16);
-OFFSET_ASSERT(fldGlowCtx_tag, flags, 20);
-OFFSET_ASSERT(fldGlowCtx_tag, unk15, 21);
-OFFSET_ASSERT(fldGlowCtx_tag, alpha, 36);
+    s64 pTex; ///< 0x0
+    f32 offsetX; ///< 0x8
+    f32 offsetY; ///< 0xC
+    f32 depth; ///< 0x10
+    u8 flags; ///< 0x14
+    u8 unk15[15]; ///< 0x15
+    f32 alpha; ///< 0x24
+} fldGlowCtx;
+SIZE_ASSERT(fldGlowCtx, 40);
+OFFSET_ASSERT(fldGlowCtx, pTex, 0);
+OFFSET_ASSERT(fldGlowCtx, offsetX, 8);
+OFFSET_ASSERT(fldGlowCtx, offsetY, 12);
+OFFSET_ASSERT(fldGlowCtx, depth, 16);
+OFFSET_ASSERT(fldGlowCtx, flags, 20);
+OFFSET_ASSERT(fldGlowCtx, unk15, 21);
+OFFSET_ASSERT(fldGlowCtx, alpha, 36);
 
-struct fldNetCaptureAnim_tag
+/// Size 0x28.
+typedef struct fldNetCaptureAnim_tag
 {
-    u8 unk0[16];
-    f32 height;
-    u8 unk14[4];
-    s32 step;
-    f32 timer;
-    s32 frameCount;
-    f32 alpha;
-};
-SIZE_ASSERT(fldNetCaptureAnim_tag, 40);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, unk0, 0);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, height, 16);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, unk14, 20);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, step, 24);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, timer, 28);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, frameCount, 32);
-OFFSET_ASSERT(fldNetCaptureAnim_tag, alpha, 36);
+    u8 unk0[8]; ///< 0x0
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 height; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s32 step; ///< 0x18
+    f32 timer; ///< 0x1C
+    s32 frameCount; ///< 0x20
+    f32 alpha; ///< 0x24
+} fldNetCaptureAnim;
+SIZE_ASSERT(fldNetCaptureAnim, 40);
+OFFSET_ASSERT(fldNetCaptureAnim, unk0, 0);
+OFFSET_ASSERT(fldNetCaptureAnim, posX, 8);
+OFFSET_ASSERT(fldNetCaptureAnim, posY, 12);
+OFFSET_ASSERT(fldNetCaptureAnim, height, 16);
+OFFSET_ASSERT(fldNetCaptureAnim, unk14, 20);
+OFFSET_ASSERT(fldNetCaptureAnim, step, 24);
+OFFSET_ASSERT(fldNetCaptureAnim, timer, 28);
+OFFSET_ASSERT(fldNetCaptureAnim, frameCount, 32);
+OFFSET_ASSERT(fldNetCaptureAnim, alpha, 36);
 
-struct fldNetCaptureCheck_tag
+/// Size 0x1C.
+typedef struct fldNetCaptureCheck_tag
 {
-    u8 unk0[24];
-    s32 captureCount;
-};
-SIZE_ASSERT(fldNetCaptureCheck_tag, 28);
-OFFSET_ASSERT(fldNetCaptureCheck_tag, unk0, 0);
-OFFSET_ASSERT(fldNetCaptureCheck_tag, captureCount, 24);
+    u8 unk0[24]; ///< 0x0
+    s32 captureCount; ///< 0x18
+} fldNetCaptureCheck;
+SIZE_ASSERT(fldNetCaptureCheck, 28);
+OFFSET_ASSERT(fldNetCaptureCheck, unk0, 0);
+OFFSET_ASSERT(fldNetCaptureCheck, captureCount, 24);
 
-struct fldNetCaptureOut_tag
+/// Size 0x20.
+typedef struct fldNetCaptureOut_tag
 {
-    u8 unk0[8];
-    s64 offset;
-    u8 unk10[4];
-    s32 flags;
-    s64 state;
-};
-SIZE_ASSERT(fldNetCaptureOut_tag, 32);
-OFFSET_ASSERT(fldNetCaptureOut_tag, unk0, 0);
-OFFSET_ASSERT(fldNetCaptureOut_tag, offset, 8);
-OFFSET_ASSERT(fldNetCaptureOut_tag, unk10, 16);
-OFFSET_ASSERT(fldNetCaptureOut_tag, flags, 20);
-OFFSET_ASSERT(fldNetCaptureOut_tag, state, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 offset; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    s32 flags; ///< 0x14
+    s64 state; ///< 0x18
+} fldNetCaptureOut;
+SIZE_ASSERT(fldNetCaptureOut, 32);
+OFFSET_ASSERT(fldNetCaptureOut, unk0, 0);
+OFFSET_ASSERT(fldNetCaptureOut, offset, 8);
+OFFSET_ASSERT(fldNetCaptureOut, unk10, 16);
+OFFSET_ASSERT(fldNetCaptureOut, flags, 20);
+OFFSET_ASSERT(fldNetCaptureOut, state, 24);
 
-struct fldNetCapture_tag
+/// Size 0x28.
+typedef struct fldNetCapture_tag
 {
-    s64 pTexture;
-    u8 unk8[12];
-    s32 mode;
-    u8 unk18[12];
-    s32 scale;
-};
-SIZE_ASSERT(fldNetCapture_tag, 40);
-OFFSET_ASSERT(fldNetCapture_tag, pTexture, 0);
-OFFSET_ASSERT(fldNetCapture_tag, unk8, 8);
-OFFSET_ASSERT(fldNetCapture_tag, mode, 20);
-OFFSET_ASSERT(fldNetCapture_tag, unk18, 24);
-OFFSET_ASSERT(fldNetCapture_tag, scale, 36);
+    s64 pTexture; ///< 0x0
+    u8 unk8[12]; ///< 0x8
+    s32 mode; ///< 0x14
+    u8 unk18[12]; ///< 0x18
+    s32 scale; ///< 0x24
+} fldNetCapture;
+SIZE_ASSERT(fldNetCapture, 40);
+OFFSET_ASSERT(fldNetCapture, pTexture, 0);
+OFFSET_ASSERT(fldNetCapture, unk8, 8);
+OFFSET_ASSERT(fldNetCapture, mode, 20);
+OFFSET_ASSERT(fldNetCapture, unk18, 24);
+OFFSET_ASSERT(fldNetCapture, scale, 36);
 
-struct fldObjInst_tag
+/// Size 0x2E8.
+typedef struct fldObjInst_tag
 {
-    u8 unk0[4];
-    s32 startIdx;
-    u8 unk8[4];
-    f32 posX;
-    f32 posY;
-    u8 unk14[8];
-    f32 rotZ;
-    u8 unk20[4];
-    f32 offsetX;
-    f32 offsetY;
-    u8 tintR;
-    u8 tintG;
-    u8 tintB;
-    u8 tintA;
-    u8 unk30[36];
-    f32 localX;
-    f32 localY;
-    f32 outX;
-    f32 outY;
-    f32 scrollX;
-    f32 scrollY;
-    f32 rotOffset;
-    f32 sizeX;
-    f32 sizeY;
-    f32 rotBias;
-    u8 unk7c[24];
-    s32 parentIdx;
-    s32 shadeIdx;
-    u8 unk9c[260];
-    s64 pLayout;
-    s64 pParentKeys;
-    s32 drawFlags;
-    u8 unk1b4[4];
-    s64 pVertShade;
-    u8 unk1c0[8];
-    s64 pAux;
-    s64 pSprite;
-    s64 pSpriteSub;
-    s64 pSpriteAux;
-    u8 unk1e8[192];
-    s64 pChild;
-    u8 unk2b0[48];
-    s64 pParent;
-};
-SIZE_ASSERT(fldObjInst_tag, 744);
-OFFSET_ASSERT(fldObjInst_tag, unk0, 0);
-OFFSET_ASSERT(fldObjInst_tag, startIdx, 4);
-OFFSET_ASSERT(fldObjInst_tag, unk8, 8);
-OFFSET_ASSERT(fldObjInst_tag, posX, 12);
-OFFSET_ASSERT(fldObjInst_tag, posY, 16);
-OFFSET_ASSERT(fldObjInst_tag, unk14, 20);
-OFFSET_ASSERT(fldObjInst_tag, rotZ, 28);
-OFFSET_ASSERT(fldObjInst_tag, unk20, 32);
-OFFSET_ASSERT(fldObjInst_tag, offsetX, 36);
-OFFSET_ASSERT(fldObjInst_tag, offsetY, 40);
-OFFSET_ASSERT(fldObjInst_tag, tintR, 44);
-OFFSET_ASSERT(fldObjInst_tag, tintG, 45);
-OFFSET_ASSERT(fldObjInst_tag, tintB, 46);
-OFFSET_ASSERT(fldObjInst_tag, tintA, 47);
-OFFSET_ASSERT(fldObjInst_tag, unk30, 48);
-OFFSET_ASSERT(fldObjInst_tag, localX, 84);
-OFFSET_ASSERT(fldObjInst_tag, localY, 88);
-OFFSET_ASSERT(fldObjInst_tag, outX, 92);
-OFFSET_ASSERT(fldObjInst_tag, outY, 96);
-OFFSET_ASSERT(fldObjInst_tag, scrollX, 100);
-OFFSET_ASSERT(fldObjInst_tag, scrollY, 104);
-OFFSET_ASSERT(fldObjInst_tag, rotOffset, 108);
-OFFSET_ASSERT(fldObjInst_tag, sizeX, 112);
-OFFSET_ASSERT(fldObjInst_tag, sizeY, 116);
-OFFSET_ASSERT(fldObjInst_tag, rotBias, 120);
-OFFSET_ASSERT(fldObjInst_tag, unk7c, 124);
-OFFSET_ASSERT(fldObjInst_tag, parentIdx, 148);
-OFFSET_ASSERT(fldObjInst_tag, shadeIdx, 152);
-OFFSET_ASSERT(fldObjInst_tag, unk9c, 156);
-OFFSET_ASSERT(fldObjInst_tag, pLayout, 416);
-OFFSET_ASSERT(fldObjInst_tag, pParentKeys, 424);
-OFFSET_ASSERT(fldObjInst_tag, drawFlags, 432);
-OFFSET_ASSERT(fldObjInst_tag, unk1b4, 436);
-OFFSET_ASSERT(fldObjInst_tag, pVertShade, 440);
-OFFSET_ASSERT(fldObjInst_tag, unk1c0, 448);
-OFFSET_ASSERT(fldObjInst_tag, pAux, 456);
-OFFSET_ASSERT(fldObjInst_tag, pSprite, 464);
-OFFSET_ASSERT(fldObjInst_tag, pSpriteSub, 472);
-OFFSET_ASSERT(fldObjInst_tag, pSpriteAux, 480);
-OFFSET_ASSERT(fldObjInst_tag, unk1e8, 488);
-OFFSET_ASSERT(fldObjInst_tag, pChild, 680);
-OFFSET_ASSERT(fldObjInst_tag, unk2b0, 688);
-OFFSET_ASSERT(fldObjInst_tag, pParent, 736);
+    u8 unk0[4]; ///< 0x0
+    s32 startIdx; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 rotZ; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    f32 offsetX; ///< 0x24
+    f32 offsetY; ///< 0x28
+    u8 tintR; ///< 0x2C
+    u8 tintG; ///< 0x2D
+    u8 tintB; ///< 0x2E
+    u8 tintA; ///< 0x2F
+    u8 unk30[36]; ///< 0x30
+    f32 localX; ///< 0x54
+    f32 localY; ///< 0x58
+    f32 outX; ///< 0x5C
+    f32 outY; ///< 0x60
+    f32 scrollX; ///< 0x64
+    f32 scrollY; ///< 0x68
+    f32 rotOffset; ///< 0x6C
+    f32 sizeX; ///< 0x70
+    f32 sizeY; ///< 0x74
+    f32 rotBias; ///< 0x78
+    u8 unk7c[24]; ///< 0x7C
+    s32 parentIdx; ///< 0x94
+    s32 shadeIdx; ///< 0x98
+    u8 unk9c[260]; ///< 0x9C
+    s64 pLayout; ///< 0x1A0
+    s64 pParentKeys; ///< 0x1A8
+    s32 drawFlags; ///< 0x1B0
+    u8 unk1b4[4]; ///< 0x1B4
+    s64 pVertShade; ///< 0x1B8
+    u8 unk1c0[8]; ///< 0x1C0
+    s64 pAux; ///< 0x1C8
+    s64 pSprite; ///< 0x1D0
+    s64 pSpriteSub; ///< 0x1D8
+    s64 pSpriteAux; ///< 0x1E0
+    u8 unk1e8[192]; ///< 0x1E8
+    s64 pChild; ///< 0x2A8
+    u8 unk2b0[48]; ///< 0x2B0
+    s64 pParent; ///< 0x2E0
+} fldObjInst;
+SIZE_ASSERT(fldObjInst, 744);
+OFFSET_ASSERT(fldObjInst, unk0, 0);
+OFFSET_ASSERT(fldObjInst, startIdx, 4);
+OFFSET_ASSERT(fldObjInst, unk8, 8);
+OFFSET_ASSERT(fldObjInst, posX, 12);
+OFFSET_ASSERT(fldObjInst, posY, 16);
+OFFSET_ASSERT(fldObjInst, unk14, 20);
+OFFSET_ASSERT(fldObjInst, rotZ, 28);
+OFFSET_ASSERT(fldObjInst, unk20, 32);
+OFFSET_ASSERT(fldObjInst, offsetX, 36);
+OFFSET_ASSERT(fldObjInst, offsetY, 40);
+OFFSET_ASSERT(fldObjInst, tintR, 44);
+OFFSET_ASSERT(fldObjInst, tintG, 45);
+OFFSET_ASSERT(fldObjInst, tintB, 46);
+OFFSET_ASSERT(fldObjInst, tintA, 47);
+OFFSET_ASSERT(fldObjInst, unk30, 48);
+OFFSET_ASSERT(fldObjInst, localX, 84);
+OFFSET_ASSERT(fldObjInst, localY, 88);
+OFFSET_ASSERT(fldObjInst, outX, 92);
+OFFSET_ASSERT(fldObjInst, outY, 96);
+OFFSET_ASSERT(fldObjInst, scrollX, 100);
+OFFSET_ASSERT(fldObjInst, scrollY, 104);
+OFFSET_ASSERT(fldObjInst, rotOffset, 108);
+OFFSET_ASSERT(fldObjInst, sizeX, 112);
+OFFSET_ASSERT(fldObjInst, sizeY, 116);
+OFFSET_ASSERT(fldObjInst, rotBias, 120);
+OFFSET_ASSERT(fldObjInst, unk7c, 124);
+OFFSET_ASSERT(fldObjInst, parentIdx, 148);
+OFFSET_ASSERT(fldObjInst, shadeIdx, 152);
+OFFSET_ASSERT(fldObjInst, unk9c, 156);
+OFFSET_ASSERT(fldObjInst, pLayout, 416);
+OFFSET_ASSERT(fldObjInst, pParentKeys, 424);
+OFFSET_ASSERT(fldObjInst, drawFlags, 432);
+OFFSET_ASSERT(fldObjInst, unk1b4, 436);
+OFFSET_ASSERT(fldObjInst, pVertShade, 440);
+OFFSET_ASSERT(fldObjInst, unk1c0, 448);
+OFFSET_ASSERT(fldObjInst, pAux, 456);
+OFFSET_ASSERT(fldObjInst, pSprite, 464);
+OFFSET_ASSERT(fldObjInst, pSpriteSub, 472);
+OFFSET_ASSERT(fldObjInst, pSpriteAux, 480);
+OFFSET_ASSERT(fldObjInst, unk1e8, 488);
+OFFSET_ASSERT(fldObjInst, pChild, 680);
+OFFSET_ASSERT(fldObjInst, unk2b0, 688);
+OFFSET_ASSERT(fldObjInst, pParent, 736);
 
-struct fldSpdAnimState_tag
+/// Size 0x54.
+typedef struct fldSpdAnimState_tag
 {
-    u8 unk0[12];
-    s32 startTime;
-    f32 velX;
-    f32 velY;
-    u8 unk18[4];
-    s32 keyFlags;
-    f32 posX;
-    f32 posY;
-    s32 randX;
-    s32 randY;
-    u8 unk30[4];
-    f32 offsetX;
-    f32 posZ;
-    s32 randZ;
-    s32 offsetZ;
-    s32 scaleX;
-    s32 scaleY;
-    u8 colorR;
-    u8 colorG;
-    u8 colorB;
-    u8 colorA;
-    s32 unk50;
-};
-SIZE_ASSERT(fldSpdAnimState_tag, 84);
-OFFSET_ASSERT(fldSpdAnimState_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdAnimState_tag, startTime, 12);
-OFFSET_ASSERT(fldSpdAnimState_tag, velX, 16);
-OFFSET_ASSERT(fldSpdAnimState_tag, velY, 20);
-OFFSET_ASSERT(fldSpdAnimState_tag, unk18, 24);
-OFFSET_ASSERT(fldSpdAnimState_tag, keyFlags, 28);
-OFFSET_ASSERT(fldSpdAnimState_tag, posX, 32);
-OFFSET_ASSERT(fldSpdAnimState_tag, posY, 36);
-OFFSET_ASSERT(fldSpdAnimState_tag, randX, 40);
-OFFSET_ASSERT(fldSpdAnimState_tag, randY, 44);
-OFFSET_ASSERT(fldSpdAnimState_tag, unk30, 48);
-OFFSET_ASSERT(fldSpdAnimState_tag, offsetX, 52);
-OFFSET_ASSERT(fldSpdAnimState_tag, posZ, 56);
-OFFSET_ASSERT(fldSpdAnimState_tag, randZ, 60);
-OFFSET_ASSERT(fldSpdAnimState_tag, offsetZ, 64);
-OFFSET_ASSERT(fldSpdAnimState_tag, scaleX, 68);
-OFFSET_ASSERT(fldSpdAnimState_tag, scaleY, 72);
-OFFSET_ASSERT(fldSpdAnimState_tag, colorR, 76);
-OFFSET_ASSERT(fldSpdAnimState_tag, colorG, 77);
-OFFSET_ASSERT(fldSpdAnimState_tag, colorB, 78);
-OFFSET_ASSERT(fldSpdAnimState_tag, colorA, 79);
-OFFSET_ASSERT(fldSpdAnimState_tag, unk50, 80);
+    u8 unk0[12]; ///< 0x0
+    s32 startTime; ///< 0xC
+    f32 velX; ///< 0x10
+    f32 velY; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    s32 keyFlags; ///< 0x1C
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    s32 randX; ///< 0x28
+    s32 randY; ///< 0x2C
+    f32 randOffsetX; ///< 0x30
+    f32 offsetX; ///< 0x34
+    f32 posZ; ///< 0x38
+    s32 randZ; ///< 0x3C
+    s32 offsetZ; ///< 0x40
+    s32 scaleX; ///< 0x44
+    s32 scaleY; ///< 0x48
+    u8 colorR; ///< 0x4C
+    u8 colorG; ///< 0x4D
+    u8 colorB; ///< 0x4E
+    u8 colorA; ///< 0x4F
+    s32 unk50; ///< 0x50
+} fldSpdAnimState;
+SIZE_ASSERT(fldSpdAnimState, 84);
+OFFSET_ASSERT(fldSpdAnimState, unk0, 0);
+OFFSET_ASSERT(fldSpdAnimState, startTime, 12);
+OFFSET_ASSERT(fldSpdAnimState, velX, 16);
+OFFSET_ASSERT(fldSpdAnimState, velY, 20);
+OFFSET_ASSERT(fldSpdAnimState, unk18, 24);
+OFFSET_ASSERT(fldSpdAnimState, keyFlags, 28);
+OFFSET_ASSERT(fldSpdAnimState, posX, 32);
+OFFSET_ASSERT(fldSpdAnimState, posY, 36);
+OFFSET_ASSERT(fldSpdAnimState, randX, 40);
+OFFSET_ASSERT(fldSpdAnimState, randY, 44);
+OFFSET_ASSERT(fldSpdAnimState, randOffsetX, 48);
+OFFSET_ASSERT(fldSpdAnimState, offsetX, 52);
+OFFSET_ASSERT(fldSpdAnimState, posZ, 56);
+OFFSET_ASSERT(fldSpdAnimState, randZ, 60);
+OFFSET_ASSERT(fldSpdAnimState, offsetZ, 64);
+OFFSET_ASSERT(fldSpdAnimState, scaleX, 68);
+OFFSET_ASSERT(fldSpdAnimState, scaleY, 72);
+OFFSET_ASSERT(fldSpdAnimState, colorR, 76);
+OFFSET_ASSERT(fldSpdAnimState, colorG, 77);
+OFFSET_ASSERT(fldSpdAnimState, colorB, 78);
+OFFSET_ASSERT(fldSpdAnimState, colorA, 79);
+OFFSET_ASSERT(fldSpdAnimState, unk50, 80);
 
-struct fldSpdParentObject_tag
+/// Size 0x1B0.
+typedef struct fldSpdParentObject_tag
 {
-    u8 flags;
-    u8 unk1[11];
-    f32 posX;
-    f32 posY;
-    u8 unk14[8];
-    f32 posZ;
-    u8 unk20[116];
-    s32 keyIndex;
-    u8 unk98[264];
-    s64 pDef;
-    s64 pKeys;
-};
-SIZE_ASSERT(fldSpdParentObject_tag, 432);
-OFFSET_ASSERT(fldSpdParentObject_tag, flags, 0);
-OFFSET_ASSERT(fldSpdParentObject_tag, unk1, 1);
-OFFSET_ASSERT(fldSpdParentObject_tag, posX, 12);
-OFFSET_ASSERT(fldSpdParentObject_tag, posY, 16);
-OFFSET_ASSERT(fldSpdParentObject_tag, unk14, 20);
-OFFSET_ASSERT(fldSpdParentObject_tag, posZ, 28);
-OFFSET_ASSERT(fldSpdParentObject_tag, unk20, 32);
-OFFSET_ASSERT(fldSpdParentObject_tag, keyIndex, 148);
-OFFSET_ASSERT(fldSpdParentObject_tag, unk98, 152);
-OFFSET_ASSERT(fldSpdParentObject_tag, pDef, 416);
-OFFSET_ASSERT(fldSpdParentObject_tag, pKeys, 424);
+    u8 flags; ///< 0x0
+    u8 unk1[11]; ///< 0x1
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 posZ; ///< 0x1C
+    u8 unk20[116]; ///< 0x20
+    s32 keyIndex; ///< 0x94
+    u8 unk98[264]; ///< 0x98
+    s64 pDef; ///< 0x1A0
+    s64 pKeys; ///< 0x1A8
+} fldSpdParentObject;
+SIZE_ASSERT(fldSpdParentObject, 432);
+OFFSET_ASSERT(fldSpdParentObject, flags, 0);
+OFFSET_ASSERT(fldSpdParentObject, unk1, 1);
+OFFSET_ASSERT(fldSpdParentObject, posX, 12);
+OFFSET_ASSERT(fldSpdParentObject, posY, 16);
+OFFSET_ASSERT(fldSpdParentObject, unk14, 20);
+OFFSET_ASSERT(fldSpdParentObject, posZ, 28);
+OFFSET_ASSERT(fldSpdParentObject, unk20, 32);
+OFFSET_ASSERT(fldSpdParentObject, keyIndex, 148);
+OFFSET_ASSERT(fldSpdParentObject, unk98, 152);
+OFFSET_ASSERT(fldSpdParentObject, pDef, 416);
+OFFSET_ASSERT(fldSpdParentObject, pKeys, 424);
 
-struct fldSpdParentTransform_tag
+/// Size 0x58.
+typedef struct fldSpdParentTransform_tag
 {
-    u8 unk0[32];
-    f32 offsetX;
-    f32 offsetY;
-    u8 unk28[16];
-    f32 offsetZ;
-    u8 unk3c[8];
-    s32 scaleX;
-    s32 scaleY;
-    u8 axisFlagX;
-    u8 axisFlagY;
-    u8 axisFlagZ;
-    u8 pad_4f[1];
-    f64 unk4f;
-};
-SIZE_ASSERT(fldSpdParentTransform_tag, 88);
-OFFSET_ASSERT(fldSpdParentTransform_tag, unk0, 0);
-OFFSET_ASSERT(fldSpdParentTransform_tag, offsetX, 32);
-OFFSET_ASSERT(fldSpdParentTransform_tag, offsetY, 36);
-OFFSET_ASSERT(fldSpdParentTransform_tag, unk28, 40);
-OFFSET_ASSERT(fldSpdParentTransform_tag, offsetZ, 56);
-OFFSET_ASSERT(fldSpdParentTransform_tag, unk3c, 60);
-OFFSET_ASSERT(fldSpdParentTransform_tag, scaleX, 68);
-OFFSET_ASSERT(fldSpdParentTransform_tag, scaleY, 72);
-OFFSET_ASSERT(fldSpdParentTransform_tag, axisFlagX, 76);
-OFFSET_ASSERT(fldSpdParentTransform_tag, axisFlagY, 77);
-OFFSET_ASSERT(fldSpdParentTransform_tag, axisFlagZ, 78);
-OFFSET_ASSERT(fldSpdParentTransform_tag, unk4f, 80);
+    u8 unk0[32]; ///< 0x0
+    f32 offsetX; ///< 0x20
+    f32 offsetY; ///< 0x24
+    u8 unk28[16]; ///< 0x28
+    f32 offsetZ; ///< 0x38
+    u8 unk3c[8]; ///< 0x3C
+    s32 scaleX; ///< 0x44
+    s32 scaleY; ///< 0x48
+    u8 axisFlagX; ///< 0x4C
+    u8 axisFlagY; ///< 0x4D
+    u8 axisFlagZ; ///< 0x4E
+    u8 pad_4f[1]; ///< 0x4F
+    f64 unk4f; ///< 0x50
+} fldSpdParentTransform;
+SIZE_ASSERT(fldSpdParentTransform, 88);
+OFFSET_ASSERT(fldSpdParentTransform, unk0, 0);
+OFFSET_ASSERT(fldSpdParentTransform, offsetX, 32);
+OFFSET_ASSERT(fldSpdParentTransform, offsetY, 36);
+OFFSET_ASSERT(fldSpdParentTransform, unk28, 40);
+OFFSET_ASSERT(fldSpdParentTransform, offsetZ, 56);
+OFFSET_ASSERT(fldSpdParentTransform, unk3c, 60);
+OFFSET_ASSERT(fldSpdParentTransform, scaleX, 68);
+OFFSET_ASSERT(fldSpdParentTransform, scaleY, 72);
+OFFSET_ASSERT(fldSpdParentTransform, axisFlagX, 76);
+OFFSET_ASSERT(fldSpdParentTransform, axisFlagY, 77);
+OFFSET_ASSERT(fldSpdParentTransform, axisFlagZ, 78);
+OFFSET_ASSERT(fldSpdParentTransform, unk4f, 80);
 
-struct fldSpriteEntry_tag
+/// Size 0x28.
+typedef struct fldSpriteEntry_tag
 {
-    s64 pSprite;
-    s32 spriteId;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 sizeW;
-    f32 sizeH;
-    f32 scaleRatioH;
-    s32 layer;
-};
-SIZE_ASSERT(fldSpriteEntry_tag, 40);
-OFFSET_ASSERT(fldSpriteEntry_tag, pSprite, 0);
-OFFSET_ASSERT(fldSpriteEntry_tag, spriteId, 8);
-OFFSET_ASSERT(fldSpriteEntry_tag, posX, 12);
-OFFSET_ASSERT(fldSpriteEntry_tag, posY, 16);
-OFFSET_ASSERT(fldSpriteEntry_tag, posZ, 20);
-OFFSET_ASSERT(fldSpriteEntry_tag, sizeW, 24);
-OFFSET_ASSERT(fldSpriteEntry_tag, sizeH, 28);
-OFFSET_ASSERT(fldSpriteEntry_tag, scaleRatioH, 32);
-OFFSET_ASSERT(fldSpriteEntry_tag, layer, 36);
+    s64 pSprite; ///< 0x0
+    s32 spriteId; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    f32 posZ; ///< 0x14
+    f32 sizeW; ///< 0x18
+    f32 sizeH; ///< 0x1C
+    f32 scaleRatioH; ///< 0x20
+    s32 layer; ///< 0x24
+} fldSpriteEntry;
+SIZE_ASSERT(fldSpriteEntry, 40);
+OFFSET_ASSERT(fldSpriteEntry, pSprite, 0);
+OFFSET_ASSERT(fldSpriteEntry, spriteId, 8);
+OFFSET_ASSERT(fldSpriteEntry, posX, 12);
+OFFSET_ASSERT(fldSpriteEntry, posY, 16);
+OFFSET_ASSERT(fldSpriteEntry, posZ, 20);
+OFFSET_ASSERT(fldSpriteEntry, sizeW, 24);
+OFFSET_ASSERT(fldSpriteEntry, sizeH, 28);
+OFFSET_ASSERT(fldSpriteEntry, scaleRatioH, 32);
+OFFSET_ASSERT(fldSpriteEntry, layer, 36);
 
-struct fldTint_tag
+/// Size 0x47.
+typedef struct fldTint_tag
 {
-    u8 unk0[68];
-    u8 addR;
-    u8 addG;
-    u8 addB;
-};
-SIZE_ASSERT(fldTint_tag, 71);
-OFFSET_ASSERT(fldTint_tag, unk0, 0);
-OFFSET_ASSERT(fldTint_tag, addR, 68);
-OFFSET_ASSERT(fldTint_tag, addG, 69);
-OFFSET_ASSERT(fldTint_tag, addB, 70);
+    u8 unk0[68]; ///< 0x0
+    u8 addR; ///< 0x44
+    u8 addG; ///< 0x45
+    u8 addB; ///< 0x46
+} fldTint;
+SIZE_ASSERT(fldTint, 71);
+OFFSET_ASSERT(fldTint, unk0, 0);
+OFFSET_ASSERT(fldTint, addR, 68);
+OFFSET_ASSERT(fldTint, addG, 69);
+OFFSET_ASSERT(fldTint, addB, 70);
 
-struct shdParticleUpdateParam0_tag
+/// Size 0xBC.
+typedef struct shdParticleUpdateParam0_tag
 {
-    s32 isActive;
-    f32 elapsed;
-    u8 unk8[156];
-    f32 duration;
-    s32 frameStart;
-    s32 frameCur;
-    f32 rangeMin;
-    f32 rangeMax;
-    f32 baseVal;
-};
-SIZE_ASSERT(shdParticleUpdateParam0_tag, 188);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, isActive, 0);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, elapsed, 4);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, unk8, 8);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, duration, 164);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, frameStart, 168);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, frameCur, 172);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, rangeMin, 176);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, rangeMax, 180);
-OFFSET_ASSERT(shdParticleUpdateParam0_tag, baseVal, 184);
+    s32 isActive; ///< 0x0
+    f32 elapsed; ///< 0x4
+    u8 unk8[156]; ///< 0x8
+    f32 duration; ///< 0xA4
+    s32 frameStart; ///< 0xA8
+    s32 frameCur; ///< 0xAC
+    f32 rangeMin; ///< 0xB0
+    f32 rangeMax; ///< 0xB4
+    f32 baseVal; ///< 0xB8
+} shdParticleUpdateParam0;
+SIZE_ASSERT(shdParticleUpdateParam0, 188);
+OFFSET_ASSERT(shdParticleUpdateParam0, isActive, 0);
+OFFSET_ASSERT(shdParticleUpdateParam0, elapsed, 4);
+OFFSET_ASSERT(shdParticleUpdateParam0, unk8, 8);
+OFFSET_ASSERT(shdParticleUpdateParam0, duration, 164);
+OFFSET_ASSERT(shdParticleUpdateParam0, frameStart, 168);
+OFFSET_ASSERT(shdParticleUpdateParam0, frameCur, 172);
+OFFSET_ASSERT(shdParticleUpdateParam0, rangeMin, 176);
+OFFSET_ASSERT(shdParticleUpdateParam0, rangeMax, 180);
+OFFSET_ASSERT(shdParticleUpdateParam0, baseVal, 184);
 
-struct shdPersonaEffect_tag
+/// Size 0xBC.
+typedef struct shdPersonaEffect_tag
 {
-    u8 unk0[168];
-    s32 frameStart;
-    s32 frameEnd;
-    f32 valueStart;
-    f32 valueEnd;
-    f32 scale;
-};
-SIZE_ASSERT(shdPersonaEffect_tag, 188);
-OFFSET_ASSERT(shdPersonaEffect_tag, unk0, 0);
-OFFSET_ASSERT(shdPersonaEffect_tag, frameStart, 168);
-OFFSET_ASSERT(shdPersonaEffect_tag, frameEnd, 172);
-OFFSET_ASSERT(shdPersonaEffect_tag, valueStart, 176);
-OFFSET_ASSERT(shdPersonaEffect_tag, valueEnd, 180);
-OFFSET_ASSERT(shdPersonaEffect_tag, scale, 184);
+    u8 unk0[168]; ///< 0x0
+    s32 frameStart; ///< 0xA8
+    s32 frameEnd; ///< 0xAC
+    f32 valueStart; ///< 0xB0
+    f32 valueEnd; ///< 0xB4
+    f32 scale; ///< 0xB8
+} shdPersonaEffect;
+SIZE_ASSERT(shdPersonaEffect, 188);
+OFFSET_ASSERT(shdPersonaEffect, unk0, 0);
+OFFSET_ASSERT(shdPersonaEffect, frameStart, 168);
+OFFSET_ASSERT(shdPersonaEffect, frameEnd, 172);
+OFFSET_ASSERT(shdPersonaEffect, valueStart, 176);
+OFFSET_ASSERT(shdPersonaEffect, valueEnd, 180);
+OFFSET_ASSERT(shdPersonaEffect, scale, 184);
 
-struct shdSpriteEntryGetParam2_tag
+/// Size 0x8.
+typedef struct shdSpriteEntryGetParam2_tag
 {
-    u8 unk0[4];
-    s32 baseY;
-};
-SIZE_ASSERT(shdSpriteEntryGetParam2_tag, 8);
-OFFSET_ASSERT(shdSpriteEntryGetParam2_tag, unk0, 0);
-OFFSET_ASSERT(shdSpriteEntryGetParam2_tag, baseY, 4);
+    f32 baseX; ///< 0x0
+    s32 baseY; ///< 0x4
+} shdSpriteEntryGetParam2;
+SIZE_ASSERT(shdSpriteEntryGetParam2, 8);
+OFFSET_ASSERT(shdSpriteEntryGetParam2, baseX, 0);
+OFFSET_ASSERT(shdSpriteEntryGetParam2, baseY, 4);
 
-struct shdSpriteQuadDrawParam0_tag
+/// Size 0x94.
+typedef struct shdSpriteQuadDrawParam0_tag
 {
-    u8 unk0[44];
-    f32 posX;
-    f32 posY;
-    u8 unk34[24];
-    f32 sizeX;
-    f32 sizeY;
-    u8 unk54[24];
-    f32 uvX;
-    f32 uvY;
-    u8 unk74[24];
-    f32 clipX;
-    f32 clipY;
-};
-SIZE_ASSERT(shdSpriteQuadDrawParam0_tag, 148);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, unk0, 0);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, posX, 44);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, posY, 48);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, unk34, 52);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, sizeX, 76);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, sizeY, 80);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, unk54, 84);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, uvX, 108);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, uvY, 112);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, unk74, 116);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, clipX, 140);
-OFFSET_ASSERT(shdSpriteQuadDrawParam0_tag, clipY, 144);
+    u8 unk0[44]; ///< 0x0
+    f32 posX; ///< 0x2C
+    f32 posY; ///< 0x30
+    u8 unk34[24]; ///< 0x34
+    f32 sizeX; ///< 0x4C
+    f32 sizeY; ///< 0x50
+    u8 unk54[24]; ///< 0x54
+    f32 uvX; ///< 0x6C
+    f32 uvY; ///< 0x70
+    u8 unk74[24]; ///< 0x74
+    f32 clipX; ///< 0x8C
+    f32 clipY; ///< 0x90
+} shdSpriteQuadDrawParam0;
+SIZE_ASSERT(shdSpriteQuadDrawParam0, 148);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, unk0, 0);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, posX, 44);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, posY, 48);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, unk34, 52);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, sizeX, 76);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, sizeY, 80);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, unk54, 84);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, uvX, 108);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, uvY, 112);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, unk74, 116);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, clipX, 140);
+OFFSET_ASSERT(shdSpriteQuadDrawParam0, clipY, 144);
 
-struct shdSpriteQuadDrawParam1_tag
+/// Size 0x20.
+typedef struct shdSpriteQuadDrawParam1_tag
 {
-    f32 posX;
-    f32 posY;
-    f32 width;
-    f32 height;
-    f32 scaleX;
-    f32 scaleY;
-    f32 offsetX;
-    f32 offsetY;
-};
-SIZE_ASSERT(shdSpriteQuadDrawParam1_tag, 32);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, posX, 0);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, posY, 4);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, width, 8);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, height, 12);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, scaleX, 16);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, scaleY, 20);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, offsetX, 24);
-OFFSET_ASSERT(shdSpriteQuadDrawParam1_tag, offsetY, 28);
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 width; ///< 0x8
+    f32 height; ///< 0xC
+    f32 scaleX; ///< 0x10
+    f32 scaleY; ///< 0x14
+    f32 offsetX; ///< 0x18
+    f32 offsetY; ///< 0x1C
+} shdSpriteQuadDrawParam1;
+SIZE_ASSERT(shdSpriteQuadDrawParam1, 32);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, posX, 0);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, posY, 4);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, width, 8);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, height, 12);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, scaleX, 16);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, scaleY, 20);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, offsetX, 24);
+OFFSET_ASSERT(shdSpriteQuadDrawParam1, offsetY, 28);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldPrimDrawQuad(s64 a0, gfdTexture_tag *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, f32 a16);
-void fldPrimDrawTexQuad(s64 a0, gfdTexture_tag *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s32 a16, s32 a17, s32 a18, s32 a19);
-void fldNetCaptureStart(fldNetCapture_tag *a0, f32 a1, f32 a2);
-void fldTextureRelease(gfdName_tag **ppTexture);
-void fldNetCaptureUpdate(fldNetCaptureAnim_tag *a0, f32 a1);
-void fldNetCaptureStartOut(fldNetCaptureOut_tag *a0);
-bool fldNetCaptureCheckEnd(fldNetCaptureCheck_tag *a0);
-void fldPrimDrawGlow(fldGlowCtx_tag *a0, long double a1);
-void fldSpdUpdateObject(fldSpdPlayerBody_tag *a0, fldSpdObject_tag *a1, fldSpdParentTransform_tag *a2, fldSpdParentObject_tag *a3);
-void fldSpdInitKeyFrame(fldSpdAnimState_tag *a0, fldSpdKeyFrames_tag *a1, s32 a2, char a3);
-void fldSpdSetObjectAnim(fldSpdPlayerBody_tag *a0, fldSpdObject_tag *a1, s32 a2, s32 a3);
-void fldObjDrawByType(fldDrawCtx_tag *a0, fldObjInst_tag *a1, void *a2, long double a3, long double a4);
-s64 *fldSpriteSetup(f32 *a0, fldSpriteEntry_tag *a1, s64 *a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
-void fldPrimDrawMesh(fldPair_tag *a0, s64 a1, s32 a2, fldTint_tag *a3, s64 a4, u32 a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, char a14);
+void fldPrimDrawQuad(s64 a0, gfdTexture *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, f32 a16);
+void fldPrimDrawTexQuad(s64 a0, gfdTexture *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s64 a10, s64 a11, s64 a12, s64 a13, s64 a14, s64 a15, s32 a16, s32 a17, s32 a18, s32 a19);
+void fldNetCaptureStart(fldNetCapture *a0, f32 a1, f32 a2);
+void fldTextureRelease(gfdName **ppTexture);
+void fldNetCaptureUpdate(fldNetCaptureAnim *a0, f32 a1);
+void fldNetCaptureStartOut(fldNetCaptureOut *a0);
+bool fldNetCaptureCheckEnd(fldNetCaptureCheck *a0);
+void fldPrimDrawGlow(fldGlowCtx *a0);
+void fldSpdUpdateObject(fldSpdPlayerBody *a0, fldSpdObject *a1, fldSpdParentTransform *a2, fldSpdParentObject *a3);
+void fldSpdInitKeyFrame(fldSpdAnimState *a0, fldSpdKeyFrames *a1, s32 a2, char a3);
+void fldSpdSetObjectAnim(fldSpdPlayerBody *a0, fldSpdObject *a1, s32 a2, s32 a3);
+void fldObjDrawByType(fldDrawCtx *a0, fldObjInst *a1, void *a2, long double a3, long double a4);
+s64 *fldSpriteSetup(f32 *a0, fldSpriteEntry *a1, s64 *a2, s32 a3, u32 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+void fldPrimDrawMesh(fldPair *a0, s64 a1, s32 a2, fldTint *a3, s64 a4, u32 a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, char a14);
 s64 shdConvertItemId(s64 a1);
-void shdPersonaEffectInit(shdPersonaEffect_tag *a0, s64 a1);
-s64 shdParticleUpdate(shdParticleUpdateParam0_tag *a0, f32 *a1, char a2);
-void shdSpriteEntryGet(s64 a0, u16 a1, shdSpriteEntryGetParam2_tag *a2);
-void shdSpriteQuadDraw(shdSpriteQuadDrawParam0_tag *a0, shdSpriteQuadDrawParam1_tag *a1, u8 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+void shdPersonaEffectInit(shdPersonaEffect *a0, s64 a1);
+s64 shdParticleUpdate(shdParticleUpdateParam0 *a0, f32 *a1, char a2);
+void shdSpriteEntryGet(s64 a0, u16 a1, shdSpriteEntryGetParam2 *a2);
+void shdSpriteQuadDraw(shdSpriteQuadDrawParam0 *a0, shdSpriteQuadDrawParam1 *a1, u8 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
 #ifdef __cplusplus
 }
 #endif

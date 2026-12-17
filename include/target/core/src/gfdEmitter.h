@@ -3,339 +3,355 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEmitterBatch_tag
+/// Size 0x20.
+typedef struct gfdEmitterBatch_tag
 {
-    u8 unk0[24];
-    s64 pParams;
-};
-SIZE_ASSERT(gfdEmitterBatch_tag, 32);
-OFFSET_ASSERT(gfdEmitterBatch_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterBatch_tag, pParams, 24);
+    u8 unk0[8]; ///< 0x0
+    s64 baseIndex; ///< 0x8
+    s64 pParticles; ///< 0x10
+    s64 pParams; ///< 0x18
+} gfdEmitterBatch;
+SIZE_ASSERT(gfdEmitterBatch, 32);
+OFFSET_ASSERT(gfdEmitterBatch, unk0, 0);
+OFFSET_ASSERT(gfdEmitterBatch, baseIndex, 8);
+OFFSET_ASSERT(gfdEmitterBatch, pParticles, 16);
+OFFSET_ASSERT(gfdEmitterBatch, pParams, 24);
 
-struct gfdEmitterBounds_tag
+/// Size 0x20.
+typedef struct gfdEmitterBounds_tag
 {
-    u8 unk0[12];
-    f32 unkc;
-    u8 unk10[12];
-    f32 unk1c;
-};
-SIZE_ASSERT(gfdEmitterBounds_tag, 32);
-OFFSET_ASSERT(gfdEmitterBounds_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterBounds_tag, unkc, 12);
-OFFSET_ASSERT(gfdEmitterBounds_tag, unk10, 16);
-OFFSET_ASSERT(gfdEmitterBounds_tag, unk1c, 28);
+    u8 unk0[12]; ///< 0x0
+    f32 unkc; ///< 0xC
+    u8 unk10[12]; ///< 0x10
+    f32 unk1c; ///< 0x1C
+} gfdEmitterBounds;
+SIZE_ASSERT(gfdEmitterBounds, 32);
+OFFSET_ASSERT(gfdEmitterBounds, unk0, 0);
+OFFSET_ASSERT(gfdEmitterBounds, unkc, 12);
+OFFSET_ASSERT(gfdEmitterBounds, unk10, 16);
+OFFSET_ASSERT(gfdEmitterBounds, unk1c, 28);
 
-struct gfdEmitterDataExt_tag
+/// Size 0x1A0.
+typedef struct gfdEmitterDataExt_tag
 {
-    u8 unk0[376];
-    void *posRange;
-    void *velRange;
-    u8 unk188[8];
-    f32 rotBase;
-    s32 mode;
-    f32 rotSpeed;
-    u8 pad_19c[4];
-};
-SIZE_ASSERT(gfdEmitterDataExt_tag, 416);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, posRange, 376);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, velRange, 384);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, unk188, 392);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, rotBase, 400);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, mode, 404);
-OFFSET_ASSERT(gfdEmitterDataExt_tag, rotSpeed, 408);
+    u8 unk0[376]; ///< 0x0
+    void *posRange; ///< 0x178
+    void *velRange; ///< 0x180
+    u8 unk188[8]; ///< 0x188
+    f32 rotBase; ///< 0x190
+    s32 mode; ///< 0x194
+    f32 rotSpeed; ///< 0x198
+    u8 pad_19c[4]; ///< 0x19C
+} gfdEmitterDataExt;
+SIZE_ASSERT(gfdEmitterDataExt, 416);
+OFFSET_ASSERT(gfdEmitterDataExt, unk0, 0);
+OFFSET_ASSERT(gfdEmitterDataExt, posRange, 376);
+OFFSET_ASSERT(gfdEmitterDataExt, velRange, 384);
+OFFSET_ASSERT(gfdEmitterDataExt, unk188, 392);
+OFFSET_ASSERT(gfdEmitterDataExt, rotBase, 400);
+OFFSET_ASSERT(gfdEmitterDataExt, mode, 404);
+OFFSET_ASSERT(gfdEmitterDataExt, rotSpeed, 408);
 
-struct gfdEmitterDataFullSave_tag
+/// Size 0x190.
+typedef struct gfdEmitterDataFullSave_tag
 {
-    u8 unk0[368];
-    f32 startTime;
-    u8 unk174[24];
-    f32 endTime;
-};
-SIZE_ASSERT(gfdEmitterDataFullSave_tag, 400);
-OFFSET_ASSERT(gfdEmitterDataFullSave_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterDataFullSave_tag, startTime, 368);
-OFFSET_ASSERT(gfdEmitterDataFullSave_tag, unk174, 372);
-OFFSET_ASSERT(gfdEmitterDataFullSave_tag, endTime, 396);
+    u8 unk0[368]; ///< 0x0
+    f32 startTime; ///< 0x170
+    u8 unk174[24]; ///< 0x174
+    f32 endTime; ///< 0x18C
+} gfdEmitterDataFullSave;
+SIZE_ASSERT(gfdEmitterDataFullSave, 400);
+OFFSET_ASSERT(gfdEmitterDataFullSave, unk0, 0);
+OFFSET_ASSERT(gfdEmitterDataFullSave, startTime, 368);
+OFFSET_ASSERT(gfdEmitterDataFullSave, unk174, 372);
+OFFSET_ASSERT(gfdEmitterDataFullSave, endTime, 396);
 
-struct gfdEmitterDataFull_tag
+/// Size 0x1A0.
+typedef struct gfdEmitterDataFull_tag
 {
-    u8 unk0[368];
-    f32 startTime;
-    u8 unk174[24];
-    f32 endTime;
-    u8 unk190[8];
-    f32 lifeRange;
-    s32 lifeMode;
-};
-SIZE_ASSERT(gfdEmitterDataFull_tag, 416);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, startTime, 368);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, unk174, 372);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, endTime, 396);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, unk190, 400);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, lifeRange, 408);
-OFFSET_ASSERT(gfdEmitterDataFull_tag, lifeMode, 412);
+    u8 unk0[368]; ///< 0x0
+    f32 startTime; ///< 0x170
+    u8 unk174[24]; ///< 0x174
+    f32 endTime; ///< 0x18C
+    u8 unk190[8]; ///< 0x190
+    f32 lifeRange; ///< 0x198
+    s32 lifeMode; ///< 0x19C
+} gfdEmitterDataFull;
+SIZE_ASSERT(gfdEmitterDataFull, 416);
+OFFSET_ASSERT(gfdEmitterDataFull, unk0, 0);
+OFFSET_ASSERT(gfdEmitterDataFull, startTime, 368);
+OFFSET_ASSERT(gfdEmitterDataFull, unk174, 372);
+OFFSET_ASSERT(gfdEmitterDataFull, endTime, 396);
+OFFSET_ASSERT(gfdEmitterDataFull, unk190, 400);
+OFFSET_ASSERT(gfdEmitterDataFull, lifeRange, 408);
+OFFSET_ASSERT(gfdEmitterDataFull, lifeMode, 412);
 
-struct gfdEmitterDataSave_tag
+/// Size 0x174.
+typedef struct gfdEmitterDataSave_tag
 {
-    u8 unk0[368];
-    f32 startTime;
-};
-SIZE_ASSERT(gfdEmitterDataSave_tag, 372);
-OFFSET_ASSERT(gfdEmitterDataSave_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterDataSave_tag, startTime, 368);
+    u8 unk0[368]; ///< 0x0
+    f32 startTime; ///< 0x170
+} gfdEmitterDataSave;
+SIZE_ASSERT(gfdEmitterDataSave, 372);
+OFFSET_ASSERT(gfdEmitterDataSave, unk0, 0);
+OFFSET_ASSERT(gfdEmitterDataSave, startTime, 368);
 
-struct gfdEmitterData_tag
+/// Size 0x184.
+typedef struct gfdEmitterData_tag
 {
-    u8 unk0[368];
-    f32 startTime;
-    u8 unk174[8];
-    f32 rateBase;
-    s32 rateMode;
-};
-SIZE_ASSERT(gfdEmitterData_tag, 388);
-OFFSET_ASSERT(gfdEmitterData_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterData_tag, startTime, 368);
-OFFSET_ASSERT(gfdEmitterData_tag, unk174, 372);
-OFFSET_ASSERT(gfdEmitterData_tag, rateBase, 380);
-OFFSET_ASSERT(gfdEmitterData_tag, rateMode, 384);
+    u8 unk0[368]; ///< 0x0
+    f32 startTime; ///< 0x170
+    u8 unk174[8]; ///< 0x174
+    f32 rateBase; ///< 0x17C
+    s32 rateMode; ///< 0x180
+} gfdEmitterData;
+SIZE_ASSERT(gfdEmitterData, 388);
+OFFSET_ASSERT(gfdEmitterData, unk0, 0);
+OFFSET_ASSERT(gfdEmitterData, startTime, 368);
+OFFSET_ASSERT(gfdEmitterData, unk174, 372);
+OFFSET_ASSERT(gfdEmitterData, rateBase, 380);
+OFFSET_ASSERT(gfdEmitterData, rateMode, 384);
 
-struct gfdEmitterParams_tag
+/// Size 0x1A0.
+typedef struct gfdEmitterParams_tag
 {
-    f32 axisXx;
-    f32 axisXy;
-    f32 axisXz;
-    f32 axisXw;
-    f32 axisYx;
-    f32 axisYy;
-    f32 axisYz;
-    f32 axisYw;
-    f32 axisZx;
-    f32 axisZy;
-    f32 axisZz;
-    f32 axisZw;
-    f32 originX;
-    f32 originY;
-    f32 originZ;
-    f32 originW;
-    f32 lifeTime;
-    f32 spawnBase;
-    f32 spawnRate;
-    u8 unk4c[276];
-    f32 timeScale;
-    u8 unk164[12];
-    f32 initSpeed;
-    f32 speedMin;
-    f32 speedRand;
-    f32 targetMin;
-    f32 targetRand;
-    f32 angleMin;
-    f32 angleRand;
-    f32 dampCoef;
-    f32 scaleMin;
-    f32 scaleRand;
-    f32 alphaMin;
-    f32 alphaRand;
-};
-SIZE_ASSERT(gfdEmitterParams_tag, 416);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisXx, 0);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisXy, 4);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisXz, 8);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisXw, 12);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisYx, 16);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisYy, 20);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisYz, 24);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisYw, 28);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisZx, 32);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisZy, 36);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisZz, 40);
-OFFSET_ASSERT(gfdEmitterParams_tag, axisZw, 44);
-OFFSET_ASSERT(gfdEmitterParams_tag, originX, 48);
-OFFSET_ASSERT(gfdEmitterParams_tag, originY, 52);
-OFFSET_ASSERT(gfdEmitterParams_tag, originZ, 56);
-OFFSET_ASSERT(gfdEmitterParams_tag, originW, 60);
-OFFSET_ASSERT(gfdEmitterParams_tag, lifeTime, 64);
-OFFSET_ASSERT(gfdEmitterParams_tag, spawnBase, 68);
-OFFSET_ASSERT(gfdEmitterParams_tag, spawnRate, 72);
-OFFSET_ASSERT(gfdEmitterParams_tag, unk4c, 76);
-OFFSET_ASSERT(gfdEmitterParams_tag, timeScale, 352);
-OFFSET_ASSERT(gfdEmitterParams_tag, unk164, 356);
-OFFSET_ASSERT(gfdEmitterParams_tag, initSpeed, 368);
-OFFSET_ASSERT(gfdEmitterParams_tag, speedMin, 372);
-OFFSET_ASSERT(gfdEmitterParams_tag, speedRand, 376);
-OFFSET_ASSERT(gfdEmitterParams_tag, targetMin, 380);
-OFFSET_ASSERT(gfdEmitterParams_tag, targetRand, 384);
-OFFSET_ASSERT(gfdEmitterParams_tag, angleMin, 388);
-OFFSET_ASSERT(gfdEmitterParams_tag, angleRand, 392);
-OFFSET_ASSERT(gfdEmitterParams_tag, dampCoef, 396);
-OFFSET_ASSERT(gfdEmitterParams_tag, scaleMin, 400);
-OFFSET_ASSERT(gfdEmitterParams_tag, scaleRand, 404);
-OFFSET_ASSERT(gfdEmitterParams_tag, alphaMin, 408);
-OFFSET_ASSERT(gfdEmitterParams_tag, alphaRand, 412);
+    f32 axisXx; ///< 0x0
+    f32 axisXy; ///< 0x4
+    f32 axisXz; ///< 0x8
+    f32 axisXw; ///< 0xC
+    f32 axisYx; ///< 0x10
+    f32 axisYy; ///< 0x14
+    f32 axisYz; ///< 0x18
+    f32 axisYw; ///< 0x1C
+    f32 axisZx; ///< 0x20
+    f32 axisZy; ///< 0x24
+    f32 axisZz; ///< 0x28
+    f32 axisZw; ///< 0x2C
+    f32 originX; ///< 0x30
+    f32 originY; ///< 0x34
+    f32 originZ; ///< 0x38
+    f32 originW; ///< 0x3C
+    f32 lifeTime; ///< 0x40
+    f32 spawnBase; ///< 0x44
+    f32 spawnRate; ///< 0x48
+    u8 unk4c[276]; ///< 0x4C
+    f32 timeScale; ///< 0x160
+    u8 unk164[12]; ///< 0x164
+    f32 initSpeed; ///< 0x170
+    f32 speedMin; ///< 0x174
+    f32 speedRand; ///< 0x178
+    f32 targetMin; ///< 0x17C
+    f32 targetRand; ///< 0x180
+    f32 angleMin; ///< 0x184
+    f32 angleRand; ///< 0x188
+    f32 dampCoef; ///< 0x18C
+    f32 scaleMin; ///< 0x190
+    f32 scaleRand; ///< 0x194
+    f32 alphaMin; ///< 0x198
+    f32 alphaRand; ///< 0x19C
+} gfdEmitterParams;
+SIZE_ASSERT(gfdEmitterParams, 416);
+OFFSET_ASSERT(gfdEmitterParams, axisXx, 0);
+OFFSET_ASSERT(gfdEmitterParams, axisXy, 4);
+OFFSET_ASSERT(gfdEmitterParams, axisXz, 8);
+OFFSET_ASSERT(gfdEmitterParams, axisXw, 12);
+OFFSET_ASSERT(gfdEmitterParams, axisYx, 16);
+OFFSET_ASSERT(gfdEmitterParams, axisYy, 20);
+OFFSET_ASSERT(gfdEmitterParams, axisYz, 24);
+OFFSET_ASSERT(gfdEmitterParams, axisYw, 28);
+OFFSET_ASSERT(gfdEmitterParams, axisZx, 32);
+OFFSET_ASSERT(gfdEmitterParams, axisZy, 36);
+OFFSET_ASSERT(gfdEmitterParams, axisZz, 40);
+OFFSET_ASSERT(gfdEmitterParams, axisZw, 44);
+OFFSET_ASSERT(gfdEmitterParams, originX, 48);
+OFFSET_ASSERT(gfdEmitterParams, originY, 52);
+OFFSET_ASSERT(gfdEmitterParams, originZ, 56);
+OFFSET_ASSERT(gfdEmitterParams, originW, 60);
+OFFSET_ASSERT(gfdEmitterParams, lifeTime, 64);
+OFFSET_ASSERT(gfdEmitterParams, spawnBase, 68);
+OFFSET_ASSERT(gfdEmitterParams, spawnRate, 72);
+OFFSET_ASSERT(gfdEmitterParams, unk4c, 76);
+OFFSET_ASSERT(gfdEmitterParams, timeScale, 352);
+OFFSET_ASSERT(gfdEmitterParams, unk164, 356);
+OFFSET_ASSERT(gfdEmitterParams, initSpeed, 368);
+OFFSET_ASSERT(gfdEmitterParams, speedMin, 372);
+OFFSET_ASSERT(gfdEmitterParams, speedRand, 376);
+OFFSET_ASSERT(gfdEmitterParams, targetMin, 380);
+OFFSET_ASSERT(gfdEmitterParams, targetRand, 384);
+OFFSET_ASSERT(gfdEmitterParams, angleMin, 388);
+OFFSET_ASSERT(gfdEmitterParams, angleRand, 392);
+OFFSET_ASSERT(gfdEmitterParams, dampCoef, 396);
+OFFSET_ASSERT(gfdEmitterParams, scaleMin, 400);
+OFFSET_ASSERT(gfdEmitterParams, scaleRand, 404);
+OFFSET_ASSERT(gfdEmitterParams, alphaMin, 408);
+OFFSET_ASSERT(gfdEmitterParams, alphaRand, 412);
 
-struct gfdEmitterSpawnState_tag
+/// Size 0x40.
+typedef struct gfdEmitterSpawnState_tag
 {
-    u8 unk0[40];
-    s64 pItemArray;
-    s64 pParticles;
-    s64 pSpawners;
-};
-SIZE_ASSERT(gfdEmitterSpawnState_tag, 64);
-OFFSET_ASSERT(gfdEmitterSpawnState_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterSpawnState_tag, pItemArray, 40);
-OFFSET_ASSERT(gfdEmitterSpawnState_tag, pParticles, 48);
-OFFSET_ASSERT(gfdEmitterSpawnState_tag, pSpawners, 56);
+    u8 unk0[40]; ///< 0x0
+    s64 pItemArray; ///< 0x28
+    s64 pParticles; ///< 0x30
+    s64 pSpawners; ///< 0x38
+} gfdEmitterSpawnState;
+SIZE_ASSERT(gfdEmitterSpawnState, 64);
+OFFSET_ASSERT(gfdEmitterSpawnState, unk0, 0);
+OFFSET_ASSERT(gfdEmitterSpawnState, pItemArray, 40);
+OFFSET_ASSERT(gfdEmitterSpawnState, pParticles, 48);
+OFFSET_ASSERT(gfdEmitterSpawnState, pSpawners, 56);
 
-struct gfdEmitterState_tag
+/// Size 0x40.
+typedef struct gfdEmitterState_tag
 {
-    u8 unk0[4];
-    s32 particleCount;
-    u8 unk8[4];
-    s32 spawnCount;
-    f32 seed;
-    f32 spawnAccum;
-    u8 unk18[4];
-    s32 nextParticle;
-    u8 unk20[4];
-    s32 flags;
-    gfdEmitterBounds_tag *pSlot;
-    s64 pParticle;
-    s64 pParams;
-};
-SIZE_ASSERT(gfdEmitterState_tag, 64);
-OFFSET_ASSERT(gfdEmitterState_tag, unk0, 0);
-OFFSET_ASSERT(gfdEmitterState_tag, particleCount, 4);
-OFFSET_ASSERT(gfdEmitterState_tag, unk8, 8);
-OFFSET_ASSERT(gfdEmitterState_tag, spawnCount, 12);
-OFFSET_ASSERT(gfdEmitterState_tag, seed, 16);
-OFFSET_ASSERT(gfdEmitterState_tag, spawnAccum, 20);
-OFFSET_ASSERT(gfdEmitterState_tag, unk18, 24);
-OFFSET_ASSERT(gfdEmitterState_tag, nextParticle, 28);
-OFFSET_ASSERT(gfdEmitterState_tag, unk20, 32);
-OFFSET_ASSERT(gfdEmitterState_tag, flags, 36);
-OFFSET_ASSERT(gfdEmitterState_tag, pSlot, 40);
-OFFSET_ASSERT(gfdEmitterState_tag, pParticle, 48);
-OFFSET_ASSERT(gfdEmitterState_tag, pParams, 56);
+    u8 unk0[4]; ///< 0x0
+    s32 particleCount; ///< 0x4
+    u8 unk8[4]; ///< 0x8
+    s32 spawnCount; ///< 0xC
+    f32 seed; ///< 0x10
+    f32 spawnAccum; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    s32 nextParticle; ///< 0x1C
+    u8 unk20[4]; ///< 0x20
+    s32 flags; ///< 0x24
+    gfdEmitterBounds *pSlot; ///< 0x28
+    s64 pParticle; ///< 0x30
+    s64 pParams; ///< 0x38
+} gfdEmitterState;
+SIZE_ASSERT(gfdEmitterState, 64);
+OFFSET_ASSERT(gfdEmitterState, unk0, 0);
+OFFSET_ASSERT(gfdEmitterState, particleCount, 4);
+OFFSET_ASSERT(gfdEmitterState, unk8, 8);
+OFFSET_ASSERT(gfdEmitterState, spawnCount, 12);
+OFFSET_ASSERT(gfdEmitterState, seed, 16);
+OFFSET_ASSERT(gfdEmitterState, spawnAccum, 20);
+OFFSET_ASSERT(gfdEmitterState, unk18, 24);
+OFFSET_ASSERT(gfdEmitterState, nextParticle, 28);
+OFFSET_ASSERT(gfdEmitterState, unk20, 32);
+OFFSET_ASSERT(gfdEmitterState, flags, 36);
+OFFSET_ASSERT(gfdEmitterState, pSlot, 40);
+OFFSET_ASSERT(gfdEmitterState, pParticle, 48);
+OFFSET_ASSERT(gfdEmitterState, pParams, 56);
 
-struct gfdEmitterTransform_tag
+/// Size 0x19C.
+typedef struct gfdEmitterTransform_tag
 {
-    f32 axisXx;
-    f32 axisXy;
-    f32 axisXz;
-    f32 axisXw;
-    f32 axisYx;
-    f32 axisYy;
-    f32 axisYz;
-    f32 axisYw;
-    f32 axisZx;
-    f32 axisZy;
-    f32 axisZz;
-    f32 axisZw;
-    f32 originX;
-    f32 originY;
-    f32 originZ;
-    u8 unk3c[288];
-    s32 flags;
-    u8 unk160[16];
-    f32 scaleMin;
-    f32 scaleRand;
-    f32 angleMin;
-    f32 angleRand;
-    f32 rotMin;
-    f32 rotRand;
-    f32 jitterMin;
-    f32 jitterRand;
-    f32 heightMin;
-    f32 heightRand;
-    u8 unk198[4];
-};
-SIZE_ASSERT(gfdEmitterTransform_tag, 412);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisXx, 0);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisXy, 4);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisXz, 8);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisXw, 12);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisYx, 16);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisYy, 20);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisYz, 24);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisYw, 28);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisZx, 32);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisZy, 36);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisZz, 40);
-OFFSET_ASSERT(gfdEmitterTransform_tag, axisZw, 44);
-OFFSET_ASSERT(gfdEmitterTransform_tag, originX, 48);
-OFFSET_ASSERT(gfdEmitterTransform_tag, originY, 52);
-OFFSET_ASSERT(gfdEmitterTransform_tag, originZ, 56);
-OFFSET_ASSERT(gfdEmitterTransform_tag, unk3c, 60);
-OFFSET_ASSERT(gfdEmitterTransform_tag, flags, 348);
-OFFSET_ASSERT(gfdEmitterTransform_tag, unk160, 352);
-OFFSET_ASSERT(gfdEmitterTransform_tag, scaleMin, 368);
-OFFSET_ASSERT(gfdEmitterTransform_tag, scaleRand, 372);
-OFFSET_ASSERT(gfdEmitterTransform_tag, angleMin, 376);
-OFFSET_ASSERT(gfdEmitterTransform_tag, angleRand, 380);
-OFFSET_ASSERT(gfdEmitterTransform_tag, rotMin, 384);
-OFFSET_ASSERT(gfdEmitterTransform_tag, rotRand, 388);
-OFFSET_ASSERT(gfdEmitterTransform_tag, jitterMin, 392);
-OFFSET_ASSERT(gfdEmitterTransform_tag, jitterRand, 396);
-OFFSET_ASSERT(gfdEmitterTransform_tag, heightMin, 400);
-OFFSET_ASSERT(gfdEmitterTransform_tag, heightRand, 404);
-OFFSET_ASSERT(gfdEmitterTransform_tag, unk198, 408);
+    f32 axisXx; ///< 0x0
+    f32 axisXy; ///< 0x4
+    f32 axisXz; ///< 0x8
+    f32 axisXw; ///< 0xC
+    f32 axisYx; ///< 0x10
+    f32 axisYy; ///< 0x14
+    f32 axisYz; ///< 0x18
+    f32 axisYw; ///< 0x1C
+    f32 axisZx; ///< 0x20
+    f32 axisZy; ///< 0x24
+    f32 axisZz; ///< 0x28
+    f32 axisZw; ///< 0x2C
+    f32 originX; ///< 0x30
+    f32 originY; ///< 0x34
+    f32 originZ; ///< 0x38
+    u8 unk3c[288]; ///< 0x3C
+    s32 flags; ///< 0x15C
+    u8 unk160[16]; ///< 0x160
+    f32 scaleMin; ///< 0x170
+    f32 scaleRand; ///< 0x174
+    f32 angleMin; ///< 0x178
+    f32 angleRand; ///< 0x17C
+    f32 rotMin; ///< 0x180
+    f32 rotRand; ///< 0x184
+    f32 jitterMin; ///< 0x188
+    f32 jitterRand; ///< 0x18C
+    f32 heightMin; ///< 0x190
+    f32 heightRand; ///< 0x194
+    u8 unk198[4]; ///< 0x198
+} gfdEmitterTransform;
+SIZE_ASSERT(gfdEmitterTransform, 412);
+OFFSET_ASSERT(gfdEmitterTransform, axisXx, 0);
+OFFSET_ASSERT(gfdEmitterTransform, axisXy, 4);
+OFFSET_ASSERT(gfdEmitterTransform, axisXz, 8);
+OFFSET_ASSERT(gfdEmitterTransform, axisXw, 12);
+OFFSET_ASSERT(gfdEmitterTransform, axisYx, 16);
+OFFSET_ASSERT(gfdEmitterTransform, axisYy, 20);
+OFFSET_ASSERT(gfdEmitterTransform, axisYz, 24);
+OFFSET_ASSERT(gfdEmitterTransform, axisYw, 28);
+OFFSET_ASSERT(gfdEmitterTransform, axisZx, 32);
+OFFSET_ASSERT(gfdEmitterTransform, axisZy, 36);
+OFFSET_ASSERT(gfdEmitterTransform, axisZz, 40);
+OFFSET_ASSERT(gfdEmitterTransform, axisZw, 44);
+OFFSET_ASSERT(gfdEmitterTransform, originX, 48);
+OFFSET_ASSERT(gfdEmitterTransform, originY, 52);
+OFFSET_ASSERT(gfdEmitterTransform, originZ, 56);
+OFFSET_ASSERT(gfdEmitterTransform, unk3c, 60);
+OFFSET_ASSERT(gfdEmitterTransform, flags, 348);
+OFFSET_ASSERT(gfdEmitterTransform, unk160, 352);
+OFFSET_ASSERT(gfdEmitterTransform, scaleMin, 368);
+OFFSET_ASSERT(gfdEmitterTransform, scaleRand, 372);
+OFFSET_ASSERT(gfdEmitterTransform, angleMin, 376);
+OFFSET_ASSERT(gfdEmitterTransform, angleRand, 380);
+OFFSET_ASSERT(gfdEmitterTransform, rotMin, 384);
+OFFSET_ASSERT(gfdEmitterTransform, rotRand, 388);
+OFFSET_ASSERT(gfdEmitterTransform, jitterMin, 392);
+OFFSET_ASSERT(gfdEmitterTransform, jitterRand, 396);
+OFFSET_ASSERT(gfdEmitterTransform, heightMin, 400);
+OFFSET_ASSERT(gfdEmitterTransform, heightRand, 404);
+OFFSET_ASSERT(gfdEmitterTransform, unk198, 408);
 
-struct gfdParticle_tag
+/// Size 0x40.
+typedef struct gfdParticle_tag
 {
-    s32 posX;
-    f32 posY;
-    s32 posZ;
-    f32 scale;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 rotW;
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    f32 offsetW;
-    f32 life;
-    f32 angle;
-    f32 rangeA;
-    f32 rangeB;
-};
-SIZE_ASSERT(gfdParticle_tag, 64);
-OFFSET_ASSERT(gfdParticle_tag, posX, 0);
-OFFSET_ASSERT(gfdParticle_tag, posY, 4);
-OFFSET_ASSERT(gfdParticle_tag, posZ, 8);
-OFFSET_ASSERT(gfdParticle_tag, scale, 12);
-OFFSET_ASSERT(gfdParticle_tag, rotX, 16);
-OFFSET_ASSERT(gfdParticle_tag, rotY, 20);
-OFFSET_ASSERT(gfdParticle_tag, rotZ, 24);
-OFFSET_ASSERT(gfdParticle_tag, rotW, 28);
-OFFSET_ASSERT(gfdParticle_tag, offsetX, 32);
-OFFSET_ASSERT(gfdParticle_tag, offsetY, 36);
-OFFSET_ASSERT(gfdParticle_tag, offsetZ, 40);
-OFFSET_ASSERT(gfdParticle_tag, offsetW, 44);
-OFFSET_ASSERT(gfdParticle_tag, life, 48);
-OFFSET_ASSERT(gfdParticle_tag, angle, 52);
-OFFSET_ASSERT(gfdParticle_tag, rangeA, 56);
-OFFSET_ASSERT(gfdParticle_tag, rangeB, 60);
+    s32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    s32 posZ; ///< 0x8
+    f32 scale; ///< 0xC
+    f32 rotX; ///< 0x10
+    f32 rotY; ///< 0x14
+    f32 rotZ; ///< 0x18
+    f32 rotW; ///< 0x1C
+    f32 offsetX; ///< 0x20
+    f32 offsetY; ///< 0x24
+    f32 offsetZ; ///< 0x28
+    f32 offsetW; ///< 0x2C
+    f32 life; ///< 0x30
+    f32 angle; ///< 0x34
+    f32 rangeA; ///< 0x38
+    f32 rangeB; ///< 0x3C
+} gfdParticle;
+SIZE_ASSERT(gfdParticle, 64);
+OFFSET_ASSERT(gfdParticle, posX, 0);
+OFFSET_ASSERT(gfdParticle, posY, 4);
+OFFSET_ASSERT(gfdParticle, posZ, 8);
+OFFSET_ASSERT(gfdParticle, scale, 12);
+OFFSET_ASSERT(gfdParticle, rotX, 16);
+OFFSET_ASSERT(gfdParticle, rotY, 20);
+OFFSET_ASSERT(gfdParticle, rotZ, 24);
+OFFSET_ASSERT(gfdParticle, rotW, 28);
+OFFSET_ASSERT(gfdParticle, offsetX, 32);
+OFFSET_ASSERT(gfdParticle, offsetY, 36);
+OFFSET_ASSERT(gfdParticle, offsetZ, 40);
+OFFSET_ASSERT(gfdParticle, offsetW, 44);
+OFFSET_ASSERT(gfdParticle, life, 48);
+OFFSET_ASSERT(gfdParticle, angle, 52);
+OFFSET_ASSERT(gfdParticle, rangeA, 56);
+OFFSET_ASSERT(gfdParticle, rangeB, 60);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdEmitterDataRead(gfdStream_tag *a0, gfdEmitterData_tag *a1);
-s64 gfdEmitterDataWrite(gfdStream_tag *a1, gfdEmitterDataSave_tag *a1_);
-void gfdEmitterSpawnUpdate(gfdEmitterState_tag *a0, f32 a1);
-f32 gfdEmitterSizeScaleParams(gfdEmitterScale_tag *a0, f32 a1);
-void gfdEmitterSpawnSet(gfdEmitterSpawnState_tag *a1, u32 index, f32 a3);
-void gfdParticleInitPose(f32 *a0, gfdEmitterTransform_tag *a1, u32 *a2);
-void gfdEmitterDataExtRead(gfdStream_tag *a0, gfdEmitterDataExt_tag *a1);
-s64 gfdEmitterDataExtWrite(gfdStream_tag *a1, gfdRange_tag *a1_);
-void gfdEmitterParticlesUpdate(gfdEmitterState_tag *a0, f32 a1);
-f32 gfdEmitterColorScaleParams(gfdEmitterScale_tag *a0, f32 a1);
-void gfdEmitterBatchSpawn(gfdEmitterBatch_tag *a1, u32 a1_, f32 a3);
-void gfdParticleInit(gfdParticle_tag *a0, gfdEmitterParams_tag *a1, u32 *a2, f32 a3);
-void gfdEmitterDataFullRead(gfdStream_tag *a0, gfdEmitterDataFull_tag *a1);
-s64 gfdEmitterDataFullWrite(gfdStream_tag *a1, gfdEmitterDataFullSave_tag *a1_);
-void gfdEmitterRotParticlesUpdate(gfdEmitterState_tag *a0, f32 a1);
+void gfdEmitterDataRead(gfdStream *a0, gfdEmitterData *a1);
+s64 gfdEmitterDataWrite(gfdStream *a1, gfdEmitterDataSave *a1_);
+void gfdEmitterSpawnUpdate(gfdEmitterState *a0, f32 a1);
+f32 gfdEmitterSizeScaleParams(gfdEmitterScale *a0, f32 a1);
+void gfdEmitterSpawnSet(gfdEmitterSpawnState *a1, u32 index, f32 a3);
+void gfdParticleInitPose(f32 *a0, gfdEmitterTransform *a1, u32 *a2);
+void gfdEmitterDataExtRead(gfdStream *a0, gfdEmitterDataExt *a1);
+s64 gfdEmitterDataExtWrite(gfdStream *a1, gfdRange *a1_);
+void gfdEmitterParticlesUpdate(gfdEmitterState *a0, f32 a1);
+f32 gfdEmitterColorScaleParams(gfdEmitterScale *a0, f32 a1);
+void gfdEmitterBatchSpawn(gfdEmitterBatch *a1, u32 a1_, f32 a3);
+void gfdParticleInit(gfdParticle *a0, gfdEmitterParams *a1, u32 *a2, f32 a3);
+void gfdEmitterDataFullRead(gfdStream *a0, gfdEmitterDataFull *a1);
+s64 gfdEmitterDataFullWrite(gfdStream *a1, gfdEmitterDataFullSave *a1_);
+void gfdEmitterRotParticlesUpdate(gfdEmitterState *a0, f32 a1);
 #ifdef __cplusplus
 }
 #endif

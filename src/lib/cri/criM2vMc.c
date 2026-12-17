@@ -10,7 +10,7 @@ INCLUDE_ASM(criM2vMc_BiAvgHorzChroma); // __int64 criM2vMc_BiAvgHorzChroma(unsig
 INCLUDE_ASM(criM2vMc_BiAvgVertChroma); // __int64 criM2vMc_BiAvgVertChroma(unsigned __int8 *src, unsigned __int8 *dst, int srcStride, int stride, int rows)
 INCLUDE_ASM(criMpvMc_BiAvgEdge8); // __int64 criMpvMc_BiAvgEdge8(unsigned __int8 *src, unsigned __int8 *dst, __int64 unused, int stride, int rows)
 INCLUDE_ASM(criM2vMc_BiAvgDiagChroma); // __int64 criM2vMc_BiAvgDiagChroma(unsigned __int8 *src, unsigned __int8 *dst, int srcStride, int stride, int rows)
-INCLUDE_ASM(criMv_averageRows); // __int64 cri_1282F00(unsigned __int8 *src, unsigned __int8 *dst, __int64 unused, int stride, int rows)
+INCLUDE_ASM(criMv_averageRows); // __int64 criMv_averageRows(unsigned __int8 *src, unsigned __int8 *dst, __int64 unused, int stride, int rows)
 INCLUDE_ASM(criM2vMc_BiAvgVert); // __int64 criM2vMc_BiAvgVert(unsigned __int8 *src, unsigned __int8 *dst, int srcStride, int stride, int rows)
 INCLUDE_ASM(criM2vMc_BiAvgHorz); // __int64 criM2vMc_BiAvgHorz(unsigned __int8 *src, unsigned __int8 *dst, __int64 unused, int stride, int rows)
 INCLUDE_ASM(criM2vMc_BiAvgDiag); // __int64 criM2vMc_BiAvgDiag(unsigned __int8 *src, unsigned __int8 *dst, int srcStride, int stride, int rows)

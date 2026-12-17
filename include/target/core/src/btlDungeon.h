@@ -3,42 +3,43 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdAudienceSlot_tag
+/// Size 0x2A8.
+typedef struct gfdAudienceSlot_tag
 {
-    u8 unk0[672];
-    s32 frameCount;
-    f32 duration;
-};
-SIZE_ASSERT(gfdAudienceSlot_tag, 680);
-OFFSET_ASSERT(gfdAudienceSlot_tag, unk0, 0);
-OFFSET_ASSERT(gfdAudienceSlot_tag, frameCount, 672);
-OFFSET_ASSERT(gfdAudienceSlot_tag, duration, 676);
+    u8 unk0[672]; ///< 0x0
+    s32 frameCount; ///< 0x2A0
+    f32 duration; ///< 0x2A4
+} gfdAudienceSlot;
+SIZE_ASSERT(gfdAudienceSlot, 680);
+OFFSET_ASSERT(gfdAudienceSlot, unk0, 0);
+OFFSET_ASSERT(gfdAudienceSlot, frameCount, 672);
+OFFSET_ASSERT(gfdAudienceSlot, duration, 676);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask_tag *gfdAudienceSlotGet(s64 a0, gfdAudienceSlot_tag *a1, s32 a2, s32 a3);
+gfdTask *gfdAudienceSlotGet(s64 a0, gfdAudienceSlot *a1, s32 a2, s32 a3);
 s64 gfdNoop(void);
-void gfdReceptionAudienceDraw(s64 a0, fldCtx_tag *a1);
-s64 gfdCheckChunkStart(gfdTask_tag *a0);
-s64 royalNetworkPlayGOMessageBmd(gfdTask_tag *a0);
-s64 gfdCheckChunkFree(gfdTask_tag *a0);
+void gfdReceptionAudienceDraw(s64 a0, fldCtx *a1);
+s64 gfdCheckChunkStart(gfdTask *a0);
+s64 royalNetworkPlayGOMessageBmd(gfdTask *a0);
+s64 gfdCheckChunkFree(gfdTask *a0);
 s64 gfdPlayGOResultGet(u32 *a1);
-gfdTaskHandle_tag *gfdDungeonMatchStart(void);
-s64 gfdDungeonMatchProc(gfdTask_tag *a0);
-s64 gfdDungeonMatchFree(gfdTask_tag *a0);
+gfdTaskHandle *gfdDungeonMatchStart(void);
+s64 gfdDungeonMatchProc(gfdTask *a0);
+s64 gfdDungeonMatchFree(gfdTask *a0);
 s64 gfdGameTryEnter(void);
 s64 gfdGameIsRunning(void);
 s64 gfdGameTryPause(void);
 s64 gfdGameIsPlaying(void);
-bool gameIsSaveEnabled(gfdTask_tag *a0);
+bool gameIsSaveEnabled(gfdTask *a0);
 s64 btlDungeonMatchCheckReady(void);
 s64 btlDungeonMatchStartRequest(s64 a1, s64 a1_, s64 a3);
 s64 btlDungeonMatchUpdate(void);
 s64 btlDungeonMatchAdvance(void);
 s64 btlPackageGetCapacity(void);
 void btlNetLoginProcStart(s64 a0, char a1);
-s64 appSoftKeyboardTask(gfdTask_tag *a0);
+s64 appSoftKeyboardTask(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

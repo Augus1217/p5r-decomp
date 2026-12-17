@@ -3,110 +3,119 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtCldDoneQueryContext_tag
+/// Size 0x28.
+typedef struct evtCldDoneQueryContext_tag
 {
-    u8 unk0[32];
-    evtCldQueryTarget_tag *pTarget;
-};
-SIZE_ASSERT(evtCldDoneQueryContext_tag, 40);
-OFFSET_ASSERT(evtCldDoneQueryContext_tag, unk0, 0);
-OFFSET_ASSERT(evtCldDoneQueryContext_tag, pTarget, 32);
+    u8 unk0[32]; ///< 0x0
+    evtCldQueryTarget *pTarget; ///< 0x20
+} evtCldDoneQueryContext;
+SIZE_ASSERT(evtCldDoneQueryContext, 40);
+OFFSET_ASSERT(evtCldDoneQueryContext, unk0, 0);
+OFFSET_ASSERT(evtCldDoneQueryContext, pTarget, 32);
 
-struct evtCldQueryTarget_tag
+/// Size 0x40.
+typedef struct evtCldQueryTarget_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtCldQueryTarget_tag, 64);
-OFFSET_ASSERT(evtCldQueryTarget_tag, unk0, 0);
-OFFSET_ASSERT(evtCldQueryTarget_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtCldQueryTarget;
+SIZE_ASSERT(evtCldQueryTarget, 64);
+OFFSET_ASSERT(evtCldQueryTarget, unk0, 0);
+OFFSET_ASSERT(evtCldQueryTarget, pData, 56);
 
-struct evtCldRunLink_tag
+/// Size 0x40.
+typedef struct evtCldRunLink_tag
 {
-    u8 unk0[56];
-    s64 pState;
-};
-SIZE_ASSERT(evtCldRunLink_tag, 64);
-OFFSET_ASSERT(evtCldRunLink_tag, unk0, 0);
-OFFSET_ASSERT(evtCldRunLink_tag, pState, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pState; ///< 0x38
+} evtCldRunLink;
+SIZE_ASSERT(evtCldRunLink, 64);
+OFFSET_ASSERT(evtCldRunLink, unk0, 0);
+OFFSET_ASSERT(evtCldRunLink, pState, 56);
 
-struct evtCldRunParam_tag
+/// Size 0x28.
+typedef struct evtCldRunParam_tag
 {
-    u8 unk0[32];
-    evtCldRunLink_tag *pLink;
-};
-SIZE_ASSERT(evtCldRunParam_tag, 40);
-OFFSET_ASSERT(evtCldRunParam_tag, unk0, 0);
-OFFSET_ASSERT(evtCldRunParam_tag, pLink, 32);
+    u8 unk0[32]; ///< 0x0
+    evtCldRunLink *pLink; ///< 0x20
+} evtCldRunParam;
+SIZE_ASSERT(evtCldRunParam, 40);
+OFFSET_ASSERT(evtCldRunParam, unk0, 0);
+OFFSET_ASSERT(evtCldRunParam, pLink, 32);
 
-struct evtGameSettingLink_tag
+/// Size 0x40.
+typedef struct evtGameSettingLink_tag
 {
-    u8 unk0[56];
-    s64 pData;
-};
-SIZE_ASSERT(evtGameSettingLink_tag, 64);
-OFFSET_ASSERT(evtGameSettingLink_tag, unk0, 0);
-OFFSET_ASSERT(evtGameSettingLink_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pData; ///< 0x38
+} evtGameSettingLink;
+SIZE_ASSERT(evtGameSettingLink, 64);
+OFFSET_ASSERT(evtGameSettingLink, unk0, 0);
+OFFSET_ASSERT(evtGameSettingLink, pData, 56);
 
-struct evtGameSettingParam_tag
+/// Size 0x28.
+typedef struct evtGameSettingParam_tag
 {
-    u8 unk0[32];
-    evtGameSettingLink_tag *pLink;
-};
-SIZE_ASSERT(evtGameSettingParam_tag, 40);
-OFFSET_ASSERT(evtGameSettingParam_tag, unk0, 0);
-OFFSET_ASSERT(evtGameSettingParam_tag, pLink, 32);
+    u8 unk0[32]; ///< 0x0
+    evtGameSettingLink *pLink; ///< 0x20
+} evtGameSettingParam;
+SIZE_ASSERT(evtGameSettingParam, 40);
+OFFSET_ASSERT(evtGameSettingParam, unk0, 0);
+OFFSET_ASSERT(evtGameSettingParam, pLink, 32);
 
-struct evtSaveArgCopy_tag
+/// Size 0x40.
+typedef struct evtSaveArgCopy_tag
 {
-    u8 unk0[56];
-    s64 pArgs;
-};
-SIZE_ASSERT(evtSaveArgCopy_tag, 64);
-OFFSET_ASSERT(evtSaveArgCopy_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveArgCopy_tag, pArgs, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgs; ///< 0x38
+} evtSaveArgCopy;
+SIZE_ASSERT(evtSaveArgCopy, 64);
+OFFSET_ASSERT(evtSaveArgCopy, unk0, 0);
+OFFSET_ASSERT(evtSaveArgCopy, pArgs, 56);
 
-struct evtSaveArgSync_tag
+/// Size 0x40.
+typedef struct evtSaveArgSync_tag
 {
-    u8 unk0[56];
-    s64 pArgs;
-};
-SIZE_ASSERT(evtSaveArgSync_tag, 64);
-OFFSET_ASSERT(evtSaveArgSync_tag, unk0, 0);
-OFFSET_ASSERT(evtSaveArgSync_tag, pArgs, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgs; ///< 0x38
+} evtSaveArgSync;
+SIZE_ASSERT(evtSaveArgSync, 64);
+OFFSET_ASSERT(evtSaveArgSync, unk0, 0);
+OFFSET_ASSERT(evtSaveArgSync, pArgs, 56);
 
-struct evtWorkSaveCmd_tag
+/// Size 0x40.
+typedef struct evtWorkSaveCmd_tag
 {
-    u8 unk0[56];
-    s64 pArgValues;
-};
-SIZE_ASSERT(evtWorkSaveCmd_tag, 64);
-OFFSET_ASSERT(evtWorkSaveCmd_tag, unk0, 0);
-OFFSET_ASSERT(evtWorkSaveCmd_tag, pArgValues, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pArgValues; ///< 0x38
+} evtWorkSaveCmd;
+SIZE_ASSERT(evtWorkSaveCmd, 64);
+OFFSET_ASSERT(evtWorkSaveCmd, unk0, 0);
+OFFSET_ASSERT(evtWorkSaveCmd, pArgValues, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void evtWorkReset(s64 a0, evtCmdWork_tag *a1);
-s64 evtWorkLoadArgs(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtWorkSaveArgs(void *a0, evtWorkSaveCmd_tag *a1, u8 a2);
-s64 evtGameSettingApply(evtGameSettingParam_tag *a0);
+void evtWorkReset(s64 a0, evtCmdWork *a1);
+s64 evtWorkLoadArgs(evtCmdWork *a0, void *a1, s64 a2);
+void evtWorkSaveArgs(void *a0, evtWorkSaveCmd *a1, u8 a2);
+s64 evtGameSettingApply(evtGameSettingParam *a0);
 s64 evtInterfaceIsReady(void);
 void evtCommandEmptyB(s64 a0);
-void evtWorkResetHead(s64 a0, evtCmdWork_tag *a1);
-s64 evtWorkLoadArgsCopy(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtWorkSaveArgsCopy(void *a0, evtSaveArgCopy_tag *a1, u8 a2);
-s64 evtBattleStart(evtFileTaskContext_tag *a0);
+void evtWorkResetHead(s64 a0, evtCmdWork *a1);
+s64 evtWorkLoadArgsCopy(evtCmdWork *a0, void *a1, s64 a2);
+void evtWorkSaveArgsCopy(void *a0, evtSaveArgCopy *a1, u8 a2);
+s64 evtBattleStart(evtFileTaskContext *a0);
 s64 evtBattleIsIdle(void);
 s64 j_cmmEventPoemRequestFadeOut(void);
-void evtWorkResetInit(s64 a0, evtCmdWork_tag *a1);
-s64 evtWorkLoadArgsSync(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtWorkSaveArgsSync(void *a0, evtSaveArgSync_tag *a1, u8 a2);
-s64 evtCldRun(evtCldRunParam_tag *a0);
-bool evtCldIsDone(evtCldDoneQueryContext_tag *a0);
+void evtWorkResetInit(s64 a0, evtCmdWork *a1);
+s64 evtWorkLoadArgsSync(evtCmdWork *a0, void *a1, s64 a2);
+void evtWorkSaveArgsSync(void *a0, evtSaveArgSync *a1, u8 a2);
+s64 evtCldRun(evtCldRunParam *a0);
+bool evtCldIsDone(evtCldDoneQueryContext *a0);
 void evtNoopCopy(s64 a0);
-void evtWorkResetAll(s64 a0, evtCmdWork_tag *a1);
-s64 evtWorkLoadArgsTyped(evtCmdWork_tag *a0, void *a1, s64 a2);
+void evtWorkResetAll(s64 a0, evtCmdWork *a1);
+s64 evtWorkLoadArgsTyped(evtCmdWork *a0, void *a1, s64 a2);
 #ifdef __cplusplus
 }
 #endif

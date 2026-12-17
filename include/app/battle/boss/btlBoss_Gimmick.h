@@ -5,104 +5,130 @@
 #include "app/battle/btlSoundBoss.h"
 
 namespace btl { namespace boss { 
-struct Gimmick
+class Gimmick
 {
+public:
     // layout unknown: no IDB struct
-    s64 CheckSkill(long a0, btlGimmickCheckArg_tag*a1);
-    s64 RunEffect(btl_Package*a0, btlGimmickEffectArg_tag*a1);
-    static s64 IsLookingTargetOnCommandview(btl_Package*a0, gfw::SmartPointer<btl_Action> a1);
-    static s64 IsAttackMovable(btl_Package*a0, gfw::SmartPointer<btl_Action> a1);
+    s64 CheckSkill(long a0, btlGimmickCheckArg *a1);
+    s64 RunEffect(btl::Package *a0, btlGimmickEffectArg *a1);
+    static s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    static s64 IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     static s64 IsEnabled();
     static s64 IsReady();
 };
 } }
 
-struct btlGimmickCheckNode_tag
+/// Size 0x10.
+typedef struct btlGimmickCheckNode_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlGimmickCheckNode_tag, 16);
-OFFSET_ASSERT(btlGimmickCheckNode_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickCheckNode_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlGimmickCheckNode;
+SIZE_ASSERT(btlGimmickCheckNode, 16);
+OFFSET_ASSERT(btlGimmickCheckNode, unk0, 0);
+OFFSET_ASSERT(btlGimmickCheckNode, unk8, 8);
 
-struct btlGimmickCheckSkillCtx_tag
+/// Size 0x20.
+typedef struct btlGimmickCheckSkillCtx_tag
 {
-    u8 unk0[24];
-    btlGimmickCheckState_tag *pCheckState;
-};
-SIZE_ASSERT(btlGimmickCheckSkillCtx_tag, 32);
-OFFSET_ASSERT(btlGimmickCheckSkillCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickCheckSkillCtx_tag, pCheckState, 24);
+    u8 unk0[24]; ///< 0x0
+    btlGimmickCheckState *pCheckState; ///< 0x18
+} btlGimmickCheckSkillCtx;
+SIZE_ASSERT(btlGimmickCheckSkillCtx, 32);
+OFFSET_ASSERT(btlGimmickCheckSkillCtx, unk0, 0);
+OFFSET_ASSERT(btlGimmickCheckSkillCtx, pCheckState, 24);
 
-struct btlGimmickCheckStateParam_tag
+/// Size 0x10.
+typedef struct btlGimmickCheckStateParam_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlGimmickCheckStateParam_tag, 16);
-OFFSET_ASSERT(btlGimmickCheckStateParam_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickCheckStateParam_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlGimmickCheckStateParam;
+SIZE_ASSERT(btlGimmickCheckStateParam, 16);
+OFFSET_ASSERT(btlGimmickCheckStateParam, unk0, 0);
+OFFSET_ASSERT(btlGimmickCheckStateParam, unk8, 8);
 
-struct btlGimmickCheckState_tag
+/// Size 0x58.
+typedef struct btlGimmickCheckState_tag
 {
-    u8 unk0[40];
-    btlGimmickCheckNode_tag *pNode;
-    u8 unk30[32];
-    btlGimmickCheckStateParam_tag *unk50;
-};
-SIZE_ASSERT(btlGimmickCheckState_tag, 88);
-OFFSET_ASSERT(btlGimmickCheckState_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickCheckState_tag, pNode, 40);
-OFFSET_ASSERT(btlGimmickCheckState_tag, unk30, 48);
-OFFSET_ASSERT(btlGimmickCheckState_tag, unk50, 80);
+    u8 unk0[40]; ///< 0x0
+    btlGimmickCheckNode *pNode; ///< 0x28
+    btlGimmickCheckTarget *pTarget; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    btlGimmickCheckStateParam *unk50; ///< 0x50
+} btlGimmickCheckState;
+SIZE_ASSERT(btlGimmickCheckState, 88);
+OFFSET_ASSERT(btlGimmickCheckState, unk0, 0);
+OFFSET_ASSERT(btlGimmickCheckState, pNode, 40);
+OFFSET_ASSERT(btlGimmickCheckState, pTarget, 48);
+OFFSET_ASSERT(btlGimmickCheckState, unk38, 56);
+OFFSET_ASSERT(btlGimmickCheckState, unk50, 80);
 
-struct btlGimmickEffectCtx_tag
+/// Size 0x38.
+typedef struct btlGimmickCheckTarget_tag
 {
-    u8 unk0[24];
-    btlGimmickEffectState_tag *pEffectData;
-};
-SIZE_ASSERT(btlGimmickEffectCtx_tag, 32);
-OFFSET_ASSERT(btlGimmickEffectCtx_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickEffectCtx_tag, pEffectData, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[36]; ///< 0x10
+    s32 state; ///< 0x34
+} btlGimmickCheckTarget;
+SIZE_ASSERT(btlGimmickCheckTarget, 56);
+OFFSET_ASSERT(btlGimmickCheckTarget, pVtbl, 0);
+OFFSET_ASSERT(btlGimmickCheckTarget, pUnit, 8);
+OFFSET_ASSERT(btlGimmickCheckTarget, unk10, 16);
+OFFSET_ASSERT(btlGimmickCheckTarget, state, 52);
 
-struct btlGimmickEffectState_tag
+/// Size 0x20.
+typedef struct btlGimmickEffectCtx_tag
 {
-    u8 unk0[16];
-    s16 flags;
-};
-SIZE_ASSERT(btlGimmickEffectState_tag, 18);
-OFFSET_ASSERT(btlGimmickEffectState_tag, unk0, 0);
-OFFSET_ASSERT(btlGimmickEffectState_tag, flags, 16);
+    u8 unk0[24]; ///< 0x0
+    btlGimmickEffectState *pEffectData; ///< 0x18
+} btlGimmickEffectCtx;
+SIZE_ASSERT(btlGimmickEffectCtx, 32);
+OFFSET_ASSERT(btlGimmickEffectCtx, unk0, 0);
+OFFSET_ASSERT(btlGimmickEffectCtx, pEffectData, 24);
 
-struct btlNodeKeyA_tag
+/// Size 0x12.
+typedef struct btlGimmickEffectState_tag
 {
-    u8 vtable[24];
-    s64 key;
-};
-SIZE_ASSERT(btlNodeKeyA_tag, 32);
-OFFSET_ASSERT(btlNodeKeyA_tag, vtable, 0);
-OFFSET_ASSERT(btlNodeKeyA_tag, key, 24);
+    u8 unk0[16]; ///< 0x0
+    s16 flags; ///< 0x10
+} btlGimmickEffectState;
+SIZE_ASSERT(btlGimmickEffectState, 18);
+OFFSET_ASSERT(btlGimmickEffectState, unk0, 0);
+OFFSET_ASSERT(btlGimmickEffectState, flags, 16);
 
-struct btlNodeKeyB_tag
+/// Size 0x20.
+typedef struct btlNodeKeyA_tag
 {
-    u8 vtable[24];
-    s64 key;
-};
-SIZE_ASSERT(btlNodeKeyB_tag, 32);
-OFFSET_ASSERT(btlNodeKeyB_tag, vtable, 0);
-OFFSET_ASSERT(btlNodeKeyB_tag, key, 24);
+    u8 vtable[24]; ///< 0x0
+    s64 key; ///< 0x18
+} btlNodeKeyA;
+SIZE_ASSERT(btlNodeKeyA, 32);
+OFFSET_ASSERT(btlNodeKeyA, vtable, 0);
+OFFSET_ASSERT(btlNodeKeyA, key, 24);
 
-struct btlNodeList_tag
+/// Size 0x20.
+typedef struct btlNodeKeyB_tag
 {
-    u8 pTail[8];
-    s64 pHead;
-};
-SIZE_ASSERT(btlNodeList_tag, 16);
-OFFSET_ASSERT(btlNodeList_tag, pTail, 0);
-OFFSET_ASSERT(btlNodeList_tag, pHead, 8);
+    u8 vtable[24]; ///< 0x0
+    s64 key; ///< 0x18
+} btlNodeKeyB;
+SIZE_ASSERT(btlNodeKeyB, 32);
+OFFSET_ASSERT(btlNodeKeyB, vtable, 0);
+OFFSET_ASSERT(btlNodeKeyB, key, 24);
+
+/// Size 0x10.
+typedef struct btlNodeList_tag
+{
+    u8 pTail[8]; ///< 0x0
+    s64 pHead; ///< 0x8
+} btlNodeList_t;
+SIZE_ASSERT(btlNodeList_t, 16);
+OFFSET_ASSERT(btlNodeList_t, pTail, 0);
+OFFSET_ASSERT(btlNodeList_t, pHead, 8);
 
 extern "C" {
-void btlListSwapNode(btlNodeList_tag *a0, btlNodeKeyA_tag *a1, btlNodeKeyB_tag *a2);
+void btlListSwapNode(btlNodeList_t *a0, btlNodeKeyA *a1, btlNodeKeyB *a2);
 void btlResidentDataLoadEnemy0497Effects(void *a1, void *a1_);
 }

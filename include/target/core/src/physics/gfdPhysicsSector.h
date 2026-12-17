@@ -4,80 +4,83 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct gfdPhysicsSectorMatrix_tag
+/// Size 0x40.
+typedef struct gfdPhysicsSectorMatrix_tag
 {
-    f32 xx;
-    f32 xy;
-    f32 xz;
-    f32 xw;
-    f32 yx;
-    f32 yy;
-    f32 yz;
-    f32 yw;
-    f32 zx;
-    f32 zy;
-    f32 zz;
-    f32 zw;
-    f32 tx;
-    f32 ty;
-    f32 tz;
-    f32 tw;
-};
-SIZE_ASSERT(gfdPhysicsSectorMatrix_tag, 64);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, xx, 0);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, xy, 4);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, xz, 8);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, xw, 12);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, yx, 16);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, yy, 20);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, yz, 24);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, yw, 28);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, zx, 32);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, zy, 36);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, zz, 40);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, zw, 44);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, tx, 48);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, ty, 52);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, tz, 56);
-OFFSET_ASSERT(gfdPhysicsSectorMatrix_tag, tw, 60);
+    f32 xx; ///< 0x0
+    f32 xy; ///< 0x4
+    f32 xz; ///< 0x8
+    f32 xw; ///< 0xC
+    f32 yx; ///< 0x10
+    f32 yy; ///< 0x14
+    f32 yz; ///< 0x18
+    f32 yw; ///< 0x1C
+    f32 zx; ///< 0x20
+    f32 zy; ///< 0x24
+    f32 zz; ///< 0x28
+    f32 zw; ///< 0x2C
+    f32 tx; ///< 0x30
+    f32 ty; ///< 0x34
+    f32 tz; ///< 0x38
+    f32 tw; ///< 0x3C
+} gfdPhysicsSectorMatrix;
+SIZE_ASSERT(gfdPhysicsSectorMatrix, 64);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, xx, 0);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, xy, 4);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, xz, 8);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, xw, 12);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, yx, 16);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, yy, 20);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, yz, 24);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, yw, 28);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, zx, 32);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, zy, 36);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, zz, 40);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, zw, 44);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, tx, 48);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, ty, 52);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, tz, 56);
+OFFSET_ASSERT(gfdPhysicsSectorMatrix, tw, 60);
 
-struct gfdPhysicsSector_tag
+/// Size 0xD0.
+typedef struct gfdPhysicsSector_tag
 {
-    _VmathVector3 gravity;
-    s32 numIteration;
-    f32 deceleration;
-    f32 maxSteps;
-    f32 tolTransfers;
-    f32 tolVelocity;
-    u8 unk24[4];
-    gfdPhysicsSector_tag_28_t *particleArray;
-    gfdPhysicsSector_tag_30_t *particleConstraintArray;
-    gfdPhysicsSector_tag_38_t *collisionArray;
-    s32 issuanceMap[33];
-    s32 resetIteration;
-    u8 unkc8[8];
-};
-SIZE_ASSERT(gfdPhysicsSector_tag, 208);
-OFFSET_ASSERT(gfdPhysicsSector_tag, gravity, 0);
-OFFSET_ASSERT(gfdPhysicsSector_tag, numIteration, 16);
-OFFSET_ASSERT(gfdPhysicsSector_tag, deceleration, 20);
-OFFSET_ASSERT(gfdPhysicsSector_tag, maxSteps, 24);
-OFFSET_ASSERT(gfdPhysicsSector_tag, tolTransfers, 28);
-OFFSET_ASSERT(gfdPhysicsSector_tag, tolVelocity, 32);
-OFFSET_ASSERT(gfdPhysicsSector_tag, unk24, 36);
-OFFSET_ASSERT(gfdPhysicsSector_tag, particleArray, 40);
-OFFSET_ASSERT(gfdPhysicsSector_tag, particleConstraintArray, 48);
-OFFSET_ASSERT(gfdPhysicsSector_tag, collisionArray, 56);
-OFFSET_ASSERT(gfdPhysicsSector_tag, issuanceMap, 64);
-OFFSET_ASSERT(gfdPhysicsSector_tag, resetIteration, 196);
-OFFSET_ASSERT(gfdPhysicsSector_tag, unkc8, 200);
+    _VmathVector3 gravity; ///< 0x0
+    s32 numIteration; ///< 0x10
+    f32 deceleration; ///< 0x14
+    f32 maxSteps; ///< 0x18
+    f32 tolTransfers; ///< 0x1C
+    f32 tolVelocity; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    gfdPhysicsSector_tag_28_t *particleArray; ///< 0x28
+    gfdPhysicsSector_tag_30_t *particleConstraintArray; ///< 0x30
+    gfdPhysicsSector_tag_38_t *collisionArray; ///< 0x38
+    s32 issuanceMap[33]; ///< 0x40
+    s32 resetIteration; ///< 0xC4
+    u8 unkc8[8]; ///< 0xC8
+} gfdPhysicsSector;
+SIZE_ASSERT(gfdPhysicsSector, 208);
+OFFSET_ASSERT(gfdPhysicsSector, gravity, 0);
+OFFSET_ASSERT(gfdPhysicsSector, numIteration, 16);
+OFFSET_ASSERT(gfdPhysicsSector, deceleration, 20);
+OFFSET_ASSERT(gfdPhysicsSector, maxSteps, 24);
+OFFSET_ASSERT(gfdPhysicsSector, tolTransfers, 28);
+OFFSET_ASSERT(gfdPhysicsSector, tolVelocity, 32);
+OFFSET_ASSERT(gfdPhysicsSector, unk24, 36);
+OFFSET_ASSERT(gfdPhysicsSector, particleArray, 40);
+OFFSET_ASSERT(gfdPhysicsSector, particleConstraintArray, 48);
+OFFSET_ASSERT(gfdPhysicsSector, collisionArray, 56);
+OFFSET_ASSERT(gfdPhysicsSector, issuanceMap, 64);
+OFFSET_ASSERT(gfdPhysicsSector, resetIteration, 196);
+OFFSET_ASSERT(gfdPhysicsSector, unkc8, 200);
 
+/// Size 0x18.
 struct gfdPhysicsSector_tag_28_t
 {
-    u8 unk0[8];
-    s32 particleNum;
-    u8 unkc[4];
-    s64 pParticles;
+    u8 unk0[8]; ///< 0x0
+    s32 particleNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pParticles; ///< 0x10
 };
 SIZE_ASSERT(gfdPhysicsSector_tag_28_t, 24);
 OFFSET_ASSERT(gfdPhysicsSector_tag_28_t, unk0, 0);
@@ -85,12 +88,13 @@ OFFSET_ASSERT(gfdPhysicsSector_tag_28_t, particleNum, 8);
 OFFSET_ASSERT(gfdPhysicsSector_tag_28_t, unkc, 12);
 OFFSET_ASSERT(gfdPhysicsSector_tag_28_t, pParticles, 16);
 
+/// Size 0x18.
 struct gfdPhysicsSector_tag_30_t
 {
-    u8 unk0[8];
-    s32 constraintNum;
-    u8 unkc[4];
-    s64 pConstraints;
+    u8 unk0[8]; ///< 0x0
+    s32 constraintNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pConstraints; ///< 0x10
 };
 SIZE_ASSERT(gfdPhysicsSector_tag_30_t, 24);
 OFFSET_ASSERT(gfdPhysicsSector_tag_30_t, unk0, 0);
@@ -98,12 +102,13 @@ OFFSET_ASSERT(gfdPhysicsSector_tag_30_t, constraintNum, 8);
 OFFSET_ASSERT(gfdPhysicsSector_tag_30_t, unkc, 12);
 OFFSET_ASSERT(gfdPhysicsSector_tag_30_t, pConstraints, 16);
 
+/// Size 0x18.
 struct gfdPhysicsSector_tag_38_t
 {
-    u8 unk0[8];
-    s32 collisionNum;
-    u8 unkc[4];
-    s64 pCollisions;
+    u8 unk0[8]; ///< 0x0
+    s32 collisionNum; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pCollisions; ///< 0x10
 };
 SIZE_ASSERT(gfdPhysicsSector_tag_38_t, 24);
 OFFSET_ASSERT(gfdPhysicsSector_tag_38_t, unk0, 0);
@@ -114,17 +119,17 @@ OFFSET_ASSERT(gfdPhysicsSector_tag_38_t, pCollisions, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void gfdPhysicsSectorRelease(gfdPhysicsSector_tag *pSector);
-gfdPhysicsSector_tag *gfdPhysicsSectorClone(gfdPhysicsSector_tag *a0, gfdNode_tag *a1);
-s64 gfdPhysicsSectorReset(gfdPhysicsSector_tag *a0);
-gfdPhysicsSectorMatrix_tag *gfdPhysicsSectorMulMatrix(gfdPhysicsSectorMatrix_tag *a0, _VmathMatrix4 *a1, gfdPhysicsSectorMatrix_tag *a2);
-gfdPhysicsSector_tag *gfdPhysicsSectorUpdate(gfdPhysicsSector_tag *a0, u64 a1);
-s64 gfdPhysicsSectorStep(gfdPhysicsSector_tag *a1);
-s64 gfdPhysicsSectorResetStep(gfdPhysicsSector_tag *a1);
-gfdPhysicsSector_tag *gfdPhysicsSectorStreamRead(gfdStream_tag *pStream, gfdNode_tag *pRootNode);
-s64 gfdPhysicsSectorStreamWrite(gfdStream_tag *a0, gfdPhysicsSector_tag *a1);
-s64 gfdDelayedProcFreeEntry(gfdEmitterSpawnState_tag *a0);
-s64 gfdPhysicsSectorIssueId(gfdPhysicsSector_tag *sector);
+void gfdPhysicsSectorRelease(gfdPhysicsSector *pSector);
+gfdPhysicsSector *gfdPhysicsSectorClone(gfdPhysicsSector *a0, gfdNode *a1);
+s64 gfdPhysicsSectorReset(gfdPhysicsSector *a0);
+gfdPhysicsSectorMatrix *gfdPhysicsSectorMulMatrix(gfdPhysicsSectorMatrix *a0, _VmathMatrix4 *a1, gfdPhysicsSectorMatrix *a2);
+gfdPhysicsSector *gfdPhysicsSectorUpdate(gfdPhysicsSector *a0, u64 a1);
+s64 gfdPhysicsSectorStep(gfdPhysicsSector *a1);
+s64 gfdPhysicsSectorResetStep(gfdPhysicsSector *a1);
+gfdPhysicsSector *gfdPhysicsSectorStreamRead(gfdStream *pStream, gfdNode *pRootNode);
+s64 gfdPhysicsSectorStreamWrite(gfdStream *a0, gfdPhysicsSector *a1);
+s64 gfdDelayedProcFreeEntry(gfdEmitterSpawnState *a0);
+s64 gfdPhysicsSectorIssueId(gfdPhysicsSector *sector);
 #ifdef __cplusplus
 }
 #endif

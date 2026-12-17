@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct ProtocolRequestBrokerInterface
+class ProtocolRequestBrokerInterface
 {
+public:
     // layout unknown: no IDB struct
     ProtocolRequestBrokerInterface();
     ~ProtocolRequestBrokerInterface();
@@ -13,22 +14,25 @@ struct ProtocolRequestBrokerInterface
 } }
 
 namespace nn { namespace nex { 
-struct _DDL_ResultRange
+/// Size 0x18.
+class _DDL_ResultRange
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[3];
-    s32 m_unkc;
-    s32 m_unk10;
-    u8 m_unk14[4];
-    s64 operator=(nn_nex__DDL_ResultRange const&a0);
-    static s64 Add(nn_nex_Message*a0, nn_nex__DDL_ResultRange const&a1);
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_isInclusive; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    s32 m_offset; ///< 0xC
+    s32 m_limit; ///< 0x10
+    u8 m_unk14[4]; ///< 0x14
+
+    s64 operator=(nn::nex::_DDL_ResultRange const&a0);
+    static s64 Add(nn::nex::Message *a0, nn::nex::_DDL_ResultRange const&a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_ResultRange, 24);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unkc, 12);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unk10, 16);
-OFFSET_ASSERT(nn_nex__DDL_ResultRange, m_unk14, 20);
+SIZE_ASSERT(nn::nex::_DDL_ResultRange, 24);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_isInclusive, 8);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_offset, 12);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_limit, 16);
+OFFSET_ASSERT(nn::nex::_DDL_ResultRange, m_unk14, 20);

@@ -3,223 +3,232 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLPolygonTrackAssetSlot_tag
+/// Size 0x20.
+typedef struct gfdEPLPolygonTrackAssetSlot_tag
 {
-    u8 unk0[24];
-    s64 pMaterial;
-};
-SIZE_ASSERT(gfdEPLPolygonTrackAssetSlot_tag, 32);
-OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot_tag, pMaterial, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pMaterial; ///< 0x18
+} gfdEPLPolygonTrackAssetSlot;
+SIZE_ASSERT(gfdEPLPolygonTrackAssetSlot, 32);
+OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot, pMaterial, 24);
 
-struct gfdEPLPolygonTrackScaleTarget_tag
+/// Size 0x18.
+typedef struct gfdEPLPolygonTrackScaleTarget_tag
 {
-    u8 unk0[8];
-    f32 wholeScale;
-    u8 unkc[4];
-    s64 pBehavior;
-};
-SIZE_ASSERT(gfdEPLPolygonTrackScaleTarget_tag, 24);
-OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget_tag, wholeScale, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget_tag, unkc, 12);
-OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget_tag, pBehavior, 16);
+    u8 unk0[8]; ///< 0x0
+    f32 wholeScale; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pBehavior; ///< 0x10
+} gfdEPLPolygonTrackScaleTarget;
+SIZE_ASSERT(gfdEPLPolygonTrackScaleTarget, 24);
+OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, unk0, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, wholeScale, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, unkc, 12);
+OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, pBehavior, 16);
 
-struct gfdEPLPolygonTrackSetup_tag
+/// Size 0x130.
+typedef struct gfdEPLPolygonTrackSetup_tag
 {
-    s32 flags;
-    s32 count;
-    u8 unk8[292];
-    s32 numPoint;
-};
-SIZE_ASSERT(gfdEPLPolygonTrackSetup_tag, 304);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup_tag, flags, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup_tag, count, 4);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup_tag, unk8, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrackSetup_tag, numPoint, 300);
+    s32 flags; ///< 0x0
+    s32 count; ///< 0x4
+    u8 unk8[292]; ///< 0x8
+    s32 numPoint; ///< 0x12C
+} gfdEPLPolygonTrackSetup;
+SIZE_ASSERT(gfdEPLPolygonTrackSetup, 304);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, flags, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, count, 4);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, unk8, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrackSetup, numPoint, 300);
 
-struct gfdEPLPolygonTrackState_tag
+/// Size 0x438.
+typedef struct gfdEPLPolygonTrackState_tag
 {
-    s32 mode;
-    s32 count;
-    s64 initVal;
-    s64 pBehavior;
-    s64 pHead;
-    u8 unk20[1000];
-    s64 pVbTail;
-    s64 pVbHead;
-    s64 pResTail;
-    s64 pResHead;
-    s64 pJobData;
-    s64 pParts;
-};
-SIZE_ASSERT(gfdEPLPolygonTrackState_tag, 1080);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, mode, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, count, 4);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, initVal, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pBehavior, 16);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pHead, 24);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, unk20, 32);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pVbTail, 1032);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pVbHead, 1040);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pResTail, 1048);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pResHead, 1056);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pJobData, 1064);
-OFFSET_ASSERT(gfdEPLPolygonTrackState_tag, pParts, 1072);
+    s32 mode; ///< 0x0
+    s32 count; ///< 0x4
+    s64 initVal; ///< 0x8
+    s64 pBehavior; ///< 0x10
+    s64 pHead; ///< 0x18
+    u8 unk20[1000]; ///< 0x20
+    s64 pVbTail; ///< 0x408
+    s64 pVbHead; ///< 0x410
+    s64 pResTail; ///< 0x418
+    s64 pResHead; ///< 0x420
+    s64 pJobData; ///< 0x428
+    s64 pParts; ///< 0x430
+} gfdEPLPolygonTrackState;
+SIZE_ASSERT(gfdEPLPolygonTrackState, 1080);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, mode, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, count, 4);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, initVal, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pBehavior, 16);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pHead, 24);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, unk20, 32);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pVbTail, 1032);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pVbHead, 1040);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pResTail, 1048);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pResHead, 1056);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pJobData, 1064);
+OFFSET_ASSERT(gfdEPLPolygonTrackState, pParts, 1072);
 
-struct gfdEPLPolygonTrack_tag
+/// Size 0x448.
+typedef struct gfdEPLPolygonTrack_tag
 {
-    s32 type;
-    s32 number;
-    f32 scale;
-    s32 rgba;
-    void *behavior;
-    gfdEPLPolygonTrack_tag_18_t *material;
-    s32 rgbCoreTable[125];
-    s32 rgbOutsideTable[125];
-    void *vertexTailBuffer;
-    void *vertexHeadBuffer;
-    void *command[2];
-    void *jobData;
-    void *parts;
-    gfdEPLPolygonTrack_tag_438_t *params;
-    s32 dirty;
-    u8 unk444[4];
-};
-SIZE_ASSERT(gfdEPLPolygonTrack_tag, 1096);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, type, 0);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, number, 4);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, scale, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, rgba, 12);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, behavior, 16);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, material, 24);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, rgbCoreTable, 32);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, rgbOutsideTable, 532);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, vertexTailBuffer, 1032);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, vertexHeadBuffer, 1040);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, command, 1048);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, jobData, 1064);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, parts, 1072);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, params, 1080);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, dirty, 1088);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag, unk444, 1092);
+    s32 type; ///< 0x0
+    s32 number; ///< 0x4
+    f32 scale; ///< 0x8
+    s32 rgba; ///< 0xC
+    void *behavior; ///< 0x10
+    gfdEPLPolygonTrack_tag_18_t *material; ///< 0x18
+    s32 rgbCoreTable[125]; ///< 0x20
+    s32 rgbOutsideTable[125]; ///< 0x214
+    void *vertexTailBuffer; ///< 0x408
+    void *vertexHeadBuffer; ///< 0x410
+    void *command[2]; ///< 0x418
+    void *jobData; ///< 0x428
+    void *parts; ///< 0x430
+    gfdEPLPolygonTrack_tag_438_t *params; ///< 0x438
+    s32 dirty; ///< 0x440
+    u8 unk444[4]; ///< 0x444
+} gfdEPLPolygonTrack;
+SIZE_ASSERT(gfdEPLPolygonTrack, 1096);
+OFFSET_ASSERT(gfdEPLPolygonTrack, type, 0);
+OFFSET_ASSERT(gfdEPLPolygonTrack, number, 4);
+OFFSET_ASSERT(gfdEPLPolygonTrack, scale, 8);
+OFFSET_ASSERT(gfdEPLPolygonTrack, rgba, 12);
+OFFSET_ASSERT(gfdEPLPolygonTrack, behavior, 16);
+OFFSET_ASSERT(gfdEPLPolygonTrack, material, 24);
+OFFSET_ASSERT(gfdEPLPolygonTrack, rgbCoreTable, 32);
+OFFSET_ASSERT(gfdEPLPolygonTrack, rgbOutsideTable, 532);
+OFFSET_ASSERT(gfdEPLPolygonTrack, vertexTailBuffer, 1032);
+OFFSET_ASSERT(gfdEPLPolygonTrack, vertexHeadBuffer, 1040);
+OFFSET_ASSERT(gfdEPLPolygonTrack, command, 1048);
+OFFSET_ASSERT(gfdEPLPolygonTrack, jobData, 1064);
+OFFSET_ASSERT(gfdEPLPolygonTrack, parts, 1072);
+OFFSET_ASSERT(gfdEPLPolygonTrack, params, 1080);
+OFFSET_ASSERT(gfdEPLPolygonTrack, dirty, 1088);
+OFFSET_ASSERT(gfdEPLPolygonTrack, unk444, 1092);
 
+/// Size 0x10.
 struct gfdEPLPolygonTrack_tag_18_t
 {
-    s64 pAsset;
-    s64 pTexture;
+    s64 pAsset; ///< 0x0
+    s64 pTexture; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLPolygonTrack_tag_18_t, 16);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_18_t, pAsset, 0);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_18_t, pTexture, 8);
 
+/// Size 0x8.
 struct gfdEPLPolygonTrack_tag_438_t
 {
-    s64 pParams;
+    s64 pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLPolygonTrack_tag_438_t, 8);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_438_t, pParams, 0);
 
-struct gfdEPLRibbonEmitter_tag
+/// Size 0xA0.
+typedef struct gfdEPLRibbonEmitter_tag
 {
-    u8 unk0[100];
-    s32 seed;
-    u8 unk68[48];
-    s64 pPrev;
-};
-SIZE_ASSERT(gfdEPLRibbonEmitter_tag, 160);
-OFFSET_ASSERT(gfdEPLRibbonEmitter_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLRibbonEmitter_tag, seed, 100);
-OFFSET_ASSERT(gfdEPLRibbonEmitter_tag, unk68, 104);
-OFFSET_ASSERT(gfdEPLRibbonEmitter_tag, pPrev, 152);
+    u8 unk0[100]; ///< 0x0
+    s32 seed; ///< 0x64
+    u8 unk68[48]; ///< 0x68
+    s64 pPrev; ///< 0x98
+} gfdEPLRibbonEmitter;
+SIZE_ASSERT(gfdEPLRibbonEmitter, 160);
+OFFSET_ASSERT(gfdEPLRibbonEmitter, unk0, 0);
+OFFSET_ASSERT(gfdEPLRibbonEmitter, seed, 100);
+OFFSET_ASSERT(gfdEPLRibbonEmitter, unk68, 104);
+OFFSET_ASSERT(gfdEPLRibbonEmitter, pPrev, 152);
 
-struct gfdEPLRibbonParam_tag
+/// Size 0x1C8.
+typedef struct gfdEPLRibbonParam_tag
 {
-    u8 unk0[144];
-    f32 startMin;
-    f32 startRand;
-    f32 sizeMin;
-    f32 sizeRand;
-    u8 unka0[16];
-    f32 widthMin;
-    f32 widthRand;
-    f32 alphaMin;
-    f32 alphaRand;
-    u8 unkc0[68];
-    f32 speedMin;
-    f32 speedRand;
-    f32 lifeMin;
-    f32 lifeRand;
-    u8 unk114[68];
-    f32 scaleMin;
-    f32 scaleRand;
-    f32 rotMin;
-    f32 rotRand;
-    u8 unk168[64];
-    f32 offsetMin;
-    f32 offsetRand;
-    f32 angleMin;
-    f32 angleRand;
-    f32 fadeMin;
-    f32 fadeRand;
-    f32 fadeStep;
-    s32 mode;
-};
-SIZE_ASSERT(gfdEPLRibbonParam_tag, 456);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, startMin, 144);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, startRand, 148);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, sizeMin, 152);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, sizeRand, 156);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, unka0, 160);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, widthMin, 176);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, widthRand, 180);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, alphaMin, 184);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, alphaRand, 188);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, unkc0, 192);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, speedMin, 260);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, speedRand, 264);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, lifeMin, 268);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, lifeRand, 272);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, unk114, 276);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, scaleMin, 344);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, scaleRand, 348);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, rotMin, 352);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, rotRand, 356);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, unk168, 360);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, offsetMin, 424);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, offsetRand, 428);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, angleMin, 432);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, angleRand, 436);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, fadeMin, 440);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, fadeRand, 444);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, fadeStep, 448);
-OFFSET_ASSERT(gfdEPLRibbonParam_tag, mode, 452);
+    u8 unk0[144]; ///< 0x0
+    f32 startMin; ///< 0x90
+    f32 startRand; ///< 0x94
+    f32 sizeMin; ///< 0x98
+    f32 sizeRand; ///< 0x9C
+    u8 unka0[16]; ///< 0xA0
+    f32 widthMin; ///< 0xB0
+    f32 widthRand; ///< 0xB4
+    f32 alphaMin; ///< 0xB8
+    f32 alphaRand; ///< 0xBC
+    u8 unkc0[68]; ///< 0xC0
+    f32 speedMin; ///< 0x104
+    f32 speedRand; ///< 0x108
+    f32 lifeMin; ///< 0x10C
+    f32 lifeRand; ///< 0x110
+    u8 unk114[68]; ///< 0x114
+    f32 scaleMin; ///< 0x158
+    f32 scaleRand; ///< 0x15C
+    f32 rotMin; ///< 0x160
+    f32 rotRand; ///< 0x164
+    u8 unk168[64]; ///< 0x168
+    f32 offsetMin; ///< 0x1A8
+    f32 offsetRand; ///< 0x1AC
+    f32 angleMin; ///< 0x1B0
+    f32 angleRand; ///< 0x1B4
+    f32 fadeMin; ///< 0x1B8
+    f32 fadeRand; ///< 0x1BC
+    f32 fadeStep; ///< 0x1C0
+    s32 mode; ///< 0x1C4
+} gfdEPLRibbonParam;
+SIZE_ASSERT(gfdEPLRibbonParam, 456);
+OFFSET_ASSERT(gfdEPLRibbonParam, unk0, 0);
+OFFSET_ASSERT(gfdEPLRibbonParam, startMin, 144);
+OFFSET_ASSERT(gfdEPLRibbonParam, startRand, 148);
+OFFSET_ASSERT(gfdEPLRibbonParam, sizeMin, 152);
+OFFSET_ASSERT(gfdEPLRibbonParam, sizeRand, 156);
+OFFSET_ASSERT(gfdEPLRibbonParam, unka0, 160);
+OFFSET_ASSERT(gfdEPLRibbonParam, widthMin, 176);
+OFFSET_ASSERT(gfdEPLRibbonParam, widthRand, 180);
+OFFSET_ASSERT(gfdEPLRibbonParam, alphaMin, 184);
+OFFSET_ASSERT(gfdEPLRibbonParam, alphaRand, 188);
+OFFSET_ASSERT(gfdEPLRibbonParam, unkc0, 192);
+OFFSET_ASSERT(gfdEPLRibbonParam, speedMin, 260);
+OFFSET_ASSERT(gfdEPLRibbonParam, speedRand, 264);
+OFFSET_ASSERT(gfdEPLRibbonParam, lifeMin, 268);
+OFFSET_ASSERT(gfdEPLRibbonParam, lifeRand, 272);
+OFFSET_ASSERT(gfdEPLRibbonParam, unk114, 276);
+OFFSET_ASSERT(gfdEPLRibbonParam, scaleMin, 344);
+OFFSET_ASSERT(gfdEPLRibbonParam, scaleRand, 348);
+OFFSET_ASSERT(gfdEPLRibbonParam, rotMin, 352);
+OFFSET_ASSERT(gfdEPLRibbonParam, rotRand, 356);
+OFFSET_ASSERT(gfdEPLRibbonParam, unk168, 360);
+OFFSET_ASSERT(gfdEPLRibbonParam, offsetMin, 424);
+OFFSET_ASSERT(gfdEPLRibbonParam, offsetRand, 428);
+OFFSET_ASSERT(gfdEPLRibbonParam, angleMin, 432);
+OFFSET_ASSERT(gfdEPLRibbonParam, angleRand, 436);
+OFFSET_ASSERT(gfdEPLRibbonParam, fadeMin, 440);
+OFFSET_ASSERT(gfdEPLRibbonParam, fadeRand, 444);
+OFFSET_ASSERT(gfdEPLRibbonParam, fadeStep, 448);
+OFFSET_ASSERT(gfdEPLRibbonParam, mode, 452);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLPolygonTrack_tag *gfdEPLPolygonTrackCreate(u32 type, void *pParams);
-gfdEPLPolygonTrackState_tag *gfdEPLPolygonTrackAlloc(u32 a1, gfdEPLPolygonTrackSetup_tag *a1_);
-void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack_tag *pPolyTrack);
-gfdEPLPolygonTrack_tag *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack_tag *pSrc);
-void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack_tag *pPolyTrack, f32 deltaTime);
-void gfdEPLPolygonTrackRender(u32 prioGrp, gfdEPLPolygonTrack_tag *pPolyTrack);
-void gfdEPLPolygonTrackSetTransform(gfdEPLPolygonTrack_tag *pPolyTrack, _VmathMatrix4 *pMat);
-void gfdEPLPolygonTrackSetScale(gfdEPLPolygonTrackScaleTarget_tag *a0, _VmathVector3 *pScl);
-void gfdEPLPolygonTrackSetColor(gfdEPLPolygonTrack_tag *pPolyTrack, u32 color);
-void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack_tag *pPolyTrack);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams);
+gfdEPLPolygonTrackState *gfdEPLPolygonTrackAlloc(u32 a1, gfdEPLPolygonTrackSetup *a1_);
+void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackClone(gfdEPLPolygonTrack *pSrc);
+void gfdEPLPolygonTrackUpdate(gfdEPLPolygonTrack *pPolyTrack, f32 deltaTime);
+void gfdEPLPolygonTrackRender(u32 prioGrp, gfdEPLPolygonTrack *pPolyTrack);
+void gfdEPLPolygonTrackSetTransform(gfdEPLPolygonTrack *pPolyTrack, _VmathMatrix4 *pMat);
+void gfdEPLPolygonTrackSetScale(gfdEPLPolygonTrackScaleTarget *a0, _VmathVector3 *pScl);
+void gfdEPLPolygonTrackSetColor(gfdEPLPolygonTrack *pPolyTrack, u32 color);
+void gfdEPLPolygonTrackReset(gfdEPLPolygonTrack *pPolyTrack);
 u32 gfdEPLPolygonTrackGetTypeMax(void);
 char *gfdEPLPolygonTrackGetName(u32 type);
-void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot_tag *a0, gfdAsset_tag *pAsset, u32 slot);
-gfdAsset_tag *gfdEPLPolygonTrackGetAsset(gfdEPLPolygonTrack_tag *pPolyTrack, u32 slot);
-gfdEPLPolygonTrack_tag *gfdEPLPolygonTrackStreamRead(gfdStream_tag *pStream);
-s32 gfdEPLPolygonTrackStreamWrite(gfdStream_tag *pStream, gfdEPLPolygonTrack_tag *pPolyTrack);
-void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack_tag *pPolyTrack, void *pParams);
-void *gfdEPLPolygonTrackGetParameter(gfdEPLPolygonTrack_tag *pPolyTrack);
-void gfdEPLPolygonTrackApplyKey(gfdEPLPolygonTrack_tag *pPolyTrack, gfdKeyTrack_tag *pKey);
-void gfdEPLPolygonTrackSetDirty(gfdEPLPolygonTrack_tag *pPolyTrack);
-void gfdEPLRibbonInit(gfdEPLRibbonEmitter_tag *a0, gfdEPLRibbonParam_tag *a1, u32 a2, f32 a3);
+void gfdEPLPolygonTrackSetAsset(gfdEPLPolygonTrackAssetSlot *a0, gfdAsset *pAsset, u32 slot);
+gfdAsset *gfdEPLPolygonTrackGetAsset(gfdEPLPolygonTrack *pPolyTrack, u32 slot);
+gfdEPLPolygonTrack *gfdEPLPolygonTrackStreamRead(gfdStream *pStream);
+s32 gfdEPLPolygonTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonTrack *pPolyTrack);
+void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack *pPolyTrack, void *pParams);
+void *gfdEPLPolygonTrackGetParameter(gfdEPLPolygonTrack *pPolyTrack);
+void gfdEPLPolygonTrackApplyKey(gfdEPLPolygonTrack *pPolyTrack, gfdKeyTrack *pKey);
+void gfdEPLPolygonTrackSetDirty(gfdEPLPolygonTrack *pPolyTrack);
+void gfdEPLRibbonInit(gfdEPLRibbonEmitter *a0, gfdEPLRibbonParam *a1, u32 a2, f32 a3);
 #ifdef __cplusplus
 }
 #endif

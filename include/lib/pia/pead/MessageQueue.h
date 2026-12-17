@@ -4,24 +4,25 @@
 #include "forward.h"
 
 namespace pead { 
-struct MessageQueue
+/// Size 0x50.
+class MessageQueue
 {
+public:
     enum BlockType : u32
     {
     };
-    typedef BlockType pead_MessageQueue_BlockType;
-    u8 m_unk0[72];
-    s64 m_unk48;
+    u8 m_unk0[72]; ///< 0x0
+    s64 m_pBuffer; ///< 0x48
+
     MessageQueue();
     ~MessageQueue();
-    void allocate(int a0, pead_Heap*a1);
+    void allocate(int a0, pead::Heap *a1);
     u64 free();
-    static void Send(nn_os_MessageQueueType*a0, unsigned long a1, int a2);
-    s64 pop(pead_MessageQueue_BlockType a0);
-    static void Jam(nn_os_MessageQueueType*a0, unsigned long a1, int a2);
+    static void Send(nn::os::MessageQueueType *a0, unsigned long a1, int a2);
+    s64 pop(pead::MessageQueue::BlockType a0);
+    static void Jam(nn::os::MessageQueueType *a0, unsigned long a1, int a2);
 };
 }
-typedef pead::MessageQueue::BlockType pead_MessageQueue_BlockType;
-SIZE_ASSERT(pead_MessageQueue, 80);
-OFFSET_ASSERT(pead_MessageQueue, m_unk0, 0);
-OFFSET_ASSERT(pead_MessageQueue, m_unk48, 72);
+SIZE_ASSERT(pead::MessageQueue, 80);
+OFFSET_ASSERT(pead::MessageQueue, m_unk0, 0);
+OFFSET_ASSERT(pead::MessageQueue, m_pBuffer, 72);

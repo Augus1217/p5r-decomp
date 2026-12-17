@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace common { 
-struct MonitoringDataSender
+class MonitoringDataSender
 {
+public:
     // layout unknown: no IDB struct
-    static s64 CreateOnHeap(nn_pia_common_HeapManager*a1);
+    static s64 CreateOnHeap(nn::pia::common::HeapManager *a1);
     s64 DestroyObject();
 };
 } } }

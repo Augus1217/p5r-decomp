@@ -3,454 +3,463 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldBurst_tag
+/// Size 0xC0.
+typedef struct fldBurst_tag
 {
-    s16 flags;
-    s16 type;
-    u8 pad_4[4];
-    s64 maxLife;
-    s32 initParams;
-    u8 unk10[96];
-    u8 pad_74[4];
-    s64 spawnPos;
-    f32 posX;
-    f32 posY;
-    f32 angle;
-    f32 baseX;
-    f32 offsetX;
-    f32 offsetY;
-    f32 scaleX;
-    f32 scaleY;
-    f32 alpha;
-    f32 fade;
-    f32 radius;
-    f32 elapsed;
-    f32 unka8;
-    u8 pad_b4[4];
-    s64 unkac;
-};
-SIZE_ASSERT(fldBurst_tag, 192);
-OFFSET_ASSERT(fldBurst_tag, flags, 0);
-OFFSET_ASSERT(fldBurst_tag, type, 2);
-OFFSET_ASSERT(fldBurst_tag, maxLife, 8);
-OFFSET_ASSERT(fldBurst_tag, initParams, 16);
-OFFSET_ASSERT(fldBurst_tag, unk10, 20);
-OFFSET_ASSERT(fldBurst_tag, spawnPos, 120);
-OFFSET_ASSERT(fldBurst_tag, posX, 128);
-OFFSET_ASSERT(fldBurst_tag, posY, 132);
-OFFSET_ASSERT(fldBurst_tag, angle, 136);
-OFFSET_ASSERT(fldBurst_tag, baseX, 140);
-OFFSET_ASSERT(fldBurst_tag, offsetX, 144);
-OFFSET_ASSERT(fldBurst_tag, offsetY, 148);
-OFFSET_ASSERT(fldBurst_tag, scaleX, 152);
-OFFSET_ASSERT(fldBurst_tag, scaleY, 156);
-OFFSET_ASSERT(fldBurst_tag, alpha, 160);
-OFFSET_ASSERT(fldBurst_tag, fade, 164);
-OFFSET_ASSERT(fldBurst_tag, radius, 168);
-OFFSET_ASSERT(fldBurst_tag, elapsed, 172);
-OFFSET_ASSERT(fldBurst_tag, unka8, 176);
-OFFSET_ASSERT(fldBurst_tag, unkac, 184);
+    s16 flags; ///< 0x0
+    s16 type; ///< 0x2
+    u8 pad_4[4]; ///< 0x4
+    s64 maxLife; ///< 0x8
+    s32 initParams; ///< 0x10
+    u8 unk10[96]; ///< 0x14
+    u8 pad_74[4]; ///< 0x74
+    s64 spawnPos; ///< 0x78
+    f32 posX; ///< 0x80
+    f32 posY; ///< 0x84
+    f32 angle; ///< 0x88
+    f32 baseX; ///< 0x8C
+    f32 offsetX; ///< 0x90
+    f32 offsetY; ///< 0x94
+    f32 scaleX; ///< 0x98
+    f32 scaleY; ///< 0x9C
+    f32 alpha; ///< 0xA0
+    f32 fade; ///< 0xA4
+    f32 radius; ///< 0xA8
+    f32 elapsed; ///< 0xAC
+    f32 unka8; ///< 0xB0
+    u8 pad_b4[4]; ///< 0xB4
+    s64 unkac; ///< 0xB8
+} fldBurst;
+SIZE_ASSERT(fldBurst, 192);
+OFFSET_ASSERT(fldBurst, flags, 0);
+OFFSET_ASSERT(fldBurst, type, 2);
+OFFSET_ASSERT(fldBurst, maxLife, 8);
+OFFSET_ASSERT(fldBurst, initParams, 16);
+OFFSET_ASSERT(fldBurst, unk10, 20);
+OFFSET_ASSERT(fldBurst, spawnPos, 120);
+OFFSET_ASSERT(fldBurst, posX, 128);
+OFFSET_ASSERT(fldBurst, posY, 132);
+OFFSET_ASSERT(fldBurst, angle, 136);
+OFFSET_ASSERT(fldBurst, baseX, 140);
+OFFSET_ASSERT(fldBurst, offsetX, 144);
+OFFSET_ASSERT(fldBurst, offsetY, 148);
+OFFSET_ASSERT(fldBurst, scaleX, 152);
+OFFSET_ASSERT(fldBurst, scaleY, 156);
+OFFSET_ASSERT(fldBurst, alpha, 160);
+OFFSET_ASSERT(fldBurst, fade, 164);
+OFFSET_ASSERT(fldBurst, radius, 168);
+OFFSET_ASSERT(fldBurst, elapsed, 172);
+OFFSET_ASSERT(fldBurst, unka8, 176);
+OFFSET_ASSERT(fldBurst, unkac, 184);
 
-struct fldClearDataCheckQuery_tag
+/// Size 0x50.
+typedef struct fldClearDataCheckQuery_tag
 {
-    u8 unk0[72];
-    s64 pData;
-};
-SIZE_ASSERT(fldClearDataCheckQuery_tag, 80);
-OFFSET_ASSERT(fldClearDataCheckQuery_tag, unk0, 0);
-OFFSET_ASSERT(fldClearDataCheckQuery_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pData; ///< 0x48
+} fldClearDataCheckQuery;
+SIZE_ASSERT(fldClearDataCheckQuery, 80);
+OFFSET_ASSERT(fldClearDataCheckQuery, unk0, 0);
+OFFSET_ASSERT(fldClearDataCheckQuery, pData, 72);
 
-struct fldClearDataCheck_tag
+/// Size 0x50.
+typedef struct fldClearDataCheck_tag
 {
-    u8 unk0[72];
-    s64 pData;
-};
-SIZE_ASSERT(fldClearDataCheck_tag, 80);
-OFFSET_ASSERT(fldClearDataCheck_tag, unk0, 0);
-OFFSET_ASSERT(fldClearDataCheck_tag, pData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pData; ///< 0x48
+} fldClearDataCheck;
+SIZE_ASSERT(fldClearDataCheck, 80);
+OFFSET_ASSERT(fldClearDataCheck, unk0, 0);
+OFFSET_ASSERT(fldClearDataCheck, pData, 72);
 
-struct fldEffectColorWork_tag
+/// Size 0xE8.
+typedef struct fldEffectColorWork_tag
 {
-    u8 unk0[2];
-    s16 voiceIndex;
-    f32 timer;
-    f32 startValue;
-    f32 endValue;
-    f32 colorR;
-    f32 colorG;
-    f32 colorB;
-    f32 colorA;
-    s32 packedColor;
-    f32 tintR;
-    f32 tintG;
-    f32 tintB;
-    f32 fromR;
-    f32 fromG;
-    f32 fromB;
-    f32 fromA;
-    u8 unk40[1];
-    u8 pad_41[7];
-    f64 tintRG;
-    f64 toRG;
-    f64 toBA;
-    f32 rgbaBytes;
-    f32 alphaScale;
-    f32 tintToR;
-    f32 tintToG;
-    f32 weight;
-    f32 scale;
-    f32 holdTimer;
-    u8 unk60[1];
-    u8 pad_7d[3];
-    f64 vecA;
-    f64 vecB;
-    f64 vecC;
-    f32 rotTimer;
-    f32 rotAngle;
-    f32 rotBlend;
-    u8 unk70[8];
-    f32 pos;
-    f32 unk7c;
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    f32 unk8c;
-    f32 unk90;
-    f32 unk94;
-    f32 unk98;
-    f32 unk9c;
-    f32 unka0;
-    f32 unka4;
-    f32 unka8;
-    f32 unkac;
-    f32 unkb0;
-};
-SIZE_ASSERT(fldEffectColorWork_tag, 232);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk0, 0);
-OFFSET_ASSERT(fldEffectColorWork_tag, voiceIndex, 2);
-OFFSET_ASSERT(fldEffectColorWork_tag, timer, 4);
-OFFSET_ASSERT(fldEffectColorWork_tag, startValue, 8);
-OFFSET_ASSERT(fldEffectColorWork_tag, endValue, 12);
-OFFSET_ASSERT(fldEffectColorWork_tag, colorR, 16);
-OFFSET_ASSERT(fldEffectColorWork_tag, colorG, 20);
-OFFSET_ASSERT(fldEffectColorWork_tag, colorB, 24);
-OFFSET_ASSERT(fldEffectColorWork_tag, colorA, 28);
-OFFSET_ASSERT(fldEffectColorWork_tag, packedColor, 32);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintR, 36);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintG, 40);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintB, 44);
-OFFSET_ASSERT(fldEffectColorWork_tag, fromR, 48);
-OFFSET_ASSERT(fldEffectColorWork_tag, fromG, 52);
-OFFSET_ASSERT(fldEffectColorWork_tag, fromB, 56);
-OFFSET_ASSERT(fldEffectColorWork_tag, fromA, 60);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk40, 64);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintRG, 72);
-OFFSET_ASSERT(fldEffectColorWork_tag, toRG, 80);
-OFFSET_ASSERT(fldEffectColorWork_tag, toBA, 88);
-OFFSET_ASSERT(fldEffectColorWork_tag, rgbaBytes, 96);
-OFFSET_ASSERT(fldEffectColorWork_tag, alphaScale, 100);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintToR, 104);
-OFFSET_ASSERT(fldEffectColorWork_tag, tintToG, 108);
-OFFSET_ASSERT(fldEffectColorWork_tag, weight, 112);
-OFFSET_ASSERT(fldEffectColorWork_tag, scale, 116);
-OFFSET_ASSERT(fldEffectColorWork_tag, holdTimer, 120);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk60, 124);
-OFFSET_ASSERT(fldEffectColorWork_tag, vecA, 128);
-OFFSET_ASSERT(fldEffectColorWork_tag, vecB, 136);
-OFFSET_ASSERT(fldEffectColorWork_tag, vecC, 144);
-OFFSET_ASSERT(fldEffectColorWork_tag, rotTimer, 152);
-OFFSET_ASSERT(fldEffectColorWork_tag, rotAngle, 156);
-OFFSET_ASSERT(fldEffectColorWork_tag, rotBlend, 160);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk70, 164);
-OFFSET_ASSERT(fldEffectColorWork_tag, pos, 172);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk7c, 176);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk80, 180);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk84, 184);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk88, 188);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk8c, 192);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk90, 196);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk94, 200);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk98, 204);
-OFFSET_ASSERT(fldEffectColorWork_tag, unk9c, 208);
-OFFSET_ASSERT(fldEffectColorWork_tag, unka0, 212);
-OFFSET_ASSERT(fldEffectColorWork_tag, unka4, 216);
-OFFSET_ASSERT(fldEffectColorWork_tag, unka8, 220);
-OFFSET_ASSERT(fldEffectColorWork_tag, unkac, 224);
-OFFSET_ASSERT(fldEffectColorWork_tag, unkb0, 228);
+    u8 unk0[2]; ///< 0x0
+    s16 voiceIndex; ///< 0x2
+    f32 timer; ///< 0x4
+    f32 startValue; ///< 0x8
+    f32 endValue; ///< 0xC
+    f32 colorR; ///< 0x10
+    f32 colorG; ///< 0x14
+    f32 colorB; ///< 0x18
+    f32 colorA; ///< 0x1C
+    s32 packedColor; ///< 0x20
+    f32 tintR; ///< 0x24
+    f32 tintG; ///< 0x28
+    f32 tintB; ///< 0x2C
+    f32 fromR; ///< 0x30
+    f32 fromG; ///< 0x34
+    f32 fromB; ///< 0x38
+    f32 fromA; ///< 0x3C
+    u8 unk40[1]; ///< 0x40
+    u8 pad_41[7]; ///< 0x41
+    f64 tintRG; ///< 0x48
+    f64 toRG; ///< 0x50
+    f64 toBA; ///< 0x58
+    f32 rgbaBytes; ///< 0x60
+    f32 alphaScale; ///< 0x64
+    f32 tintToR; ///< 0x68
+    f32 tintToG; ///< 0x6C
+    f32 weight; ///< 0x70
+    f32 scale; ///< 0x74
+    f32 holdTimer; ///< 0x78
+    u8 unk60[1]; ///< 0x7C
+    u8 pad_7d[3]; ///< 0x7D
+    f64 vecA; ///< 0x80
+    f64 vecB; ///< 0x88
+    f64 vecC; ///< 0x90
+    f32 rotTimer; ///< 0x98
+    f32 rotAngle; ///< 0x9C
+    f32 rotBlend; ///< 0xA0
+    f32 rotFrom; ///< 0xA4
+    f32 rotTo; ///< 0xA8
+    f32 pos; ///< 0xAC
+    f32 unk7c; ///< 0xB0
+    f32 unk80; ///< 0xB4
+    f32 unk84; ///< 0xB8
+    f32 unk88; ///< 0xBC
+    f32 unk8c; ///< 0xC0
+    f32 unk90; ///< 0xC4
+    f32 unk94; ///< 0xC8
+    f32 unk98; ///< 0xCC
+    f32 unk9c; ///< 0xD0
+    f32 unka0; ///< 0xD4
+    f32 unka4; ///< 0xD8
+    f32 unka8; ///< 0xDC
+    f32 unkac; ///< 0xE0
+    f32 unkb0; ///< 0xE4
+} fldEffectColorWork;
+SIZE_ASSERT(fldEffectColorWork, 232);
+OFFSET_ASSERT(fldEffectColorWork, unk0, 0);
+OFFSET_ASSERT(fldEffectColorWork, voiceIndex, 2);
+OFFSET_ASSERT(fldEffectColorWork, timer, 4);
+OFFSET_ASSERT(fldEffectColorWork, startValue, 8);
+OFFSET_ASSERT(fldEffectColorWork, endValue, 12);
+OFFSET_ASSERT(fldEffectColorWork, colorR, 16);
+OFFSET_ASSERT(fldEffectColorWork, colorG, 20);
+OFFSET_ASSERT(fldEffectColorWork, colorB, 24);
+OFFSET_ASSERT(fldEffectColorWork, colorA, 28);
+OFFSET_ASSERT(fldEffectColorWork, packedColor, 32);
+OFFSET_ASSERT(fldEffectColorWork, tintR, 36);
+OFFSET_ASSERT(fldEffectColorWork, tintG, 40);
+OFFSET_ASSERT(fldEffectColorWork, tintB, 44);
+OFFSET_ASSERT(fldEffectColorWork, fromR, 48);
+OFFSET_ASSERT(fldEffectColorWork, fromG, 52);
+OFFSET_ASSERT(fldEffectColorWork, fromB, 56);
+OFFSET_ASSERT(fldEffectColorWork, fromA, 60);
+OFFSET_ASSERT(fldEffectColorWork, unk40, 64);
+OFFSET_ASSERT(fldEffectColorWork, tintRG, 72);
+OFFSET_ASSERT(fldEffectColorWork, toRG, 80);
+OFFSET_ASSERT(fldEffectColorWork, toBA, 88);
+OFFSET_ASSERT(fldEffectColorWork, rgbaBytes, 96);
+OFFSET_ASSERT(fldEffectColorWork, alphaScale, 100);
+OFFSET_ASSERT(fldEffectColorWork, tintToR, 104);
+OFFSET_ASSERT(fldEffectColorWork, tintToG, 108);
+OFFSET_ASSERT(fldEffectColorWork, weight, 112);
+OFFSET_ASSERT(fldEffectColorWork, scale, 116);
+OFFSET_ASSERT(fldEffectColorWork, holdTimer, 120);
+OFFSET_ASSERT(fldEffectColorWork, unk60, 124);
+OFFSET_ASSERT(fldEffectColorWork, vecA, 128);
+OFFSET_ASSERT(fldEffectColorWork, vecB, 136);
+OFFSET_ASSERT(fldEffectColorWork, vecC, 144);
+OFFSET_ASSERT(fldEffectColorWork, rotTimer, 152);
+OFFSET_ASSERT(fldEffectColorWork, rotAngle, 156);
+OFFSET_ASSERT(fldEffectColorWork, rotBlend, 160);
+OFFSET_ASSERT(fldEffectColorWork, rotFrom, 164);
+OFFSET_ASSERT(fldEffectColorWork, rotTo, 168);
+OFFSET_ASSERT(fldEffectColorWork, pos, 172);
+OFFSET_ASSERT(fldEffectColorWork, unk7c, 176);
+OFFSET_ASSERT(fldEffectColorWork, unk80, 180);
+OFFSET_ASSERT(fldEffectColorWork, unk84, 184);
+OFFSET_ASSERT(fldEffectColorWork, unk88, 188);
+OFFSET_ASSERT(fldEffectColorWork, unk8c, 192);
+OFFSET_ASSERT(fldEffectColorWork, unk90, 196);
+OFFSET_ASSERT(fldEffectColorWork, unk94, 200);
+OFFSET_ASSERT(fldEffectColorWork, unk98, 204);
+OFFSET_ASSERT(fldEffectColorWork, unk9c, 208);
+OFFSET_ASSERT(fldEffectColorWork, unka0, 212);
+OFFSET_ASSERT(fldEffectColorWork, unka4, 216);
+OFFSET_ASSERT(fldEffectColorWork, unka8, 220);
+OFFSET_ASSERT(fldEffectColorWork, unkac, 224);
+OFFSET_ASSERT(fldEffectColorWork, unkb0, 228);
 
 #ifdef __cplusplus
-struct fldGameMode
+/// Size 0x8.
+class fldGameMode
 {
+public:
     virtual ~fldGameMode();
 };
-#else
-struct fldGameMode
-{
-    fldGameMode_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldGameMode, 8);
+#endif
 
-struct fldGameMode_vtbl
+/// Size 0x4C0.
+typedef struct fldHud_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-};
-SIZE_ASSERT(fldGameMode_vtbl, 16);
-OFFSET_ASSERT(fldGameMode_vtbl, dtor, 0);
-OFFSET_ASSERT(fldGameMode_vtbl, dtor_del, 8);
+    u8 flags; ///< 0x0
+    u8 unk1[27]; ///< 0x1
+    s16 layoutId; ///< 0x1C
+    u8 unk1e[12]; ///< 0x1E
+    s16 iconIdx; ///< 0x2A
+    u8 unk2c[12]; ///< 0x2C
+    f32 posX; ///< 0x38
+    f32 posY; ///< 0x3C
+    u8 unk40[780]; ///< 0x40
+    f32 alpha; ///< 0x34C
+    s32 drawParam; ///< 0x350
+    f32 unk354; ///< 0x354
+    u8 unk358[160]; ///< 0x358
+    s32 unk3f8; ///< 0x3F8
+    s32 unk3fc; ///< 0x3FC
+    f32 unk400; ///< 0x400
+    f32 unk404; ///< 0x404
+    f32 unk408; ///< 0x408
+    f32 left; ///< 0x40C
+    f32 top; ///< 0x410
+    f32 right; ///< 0x414
+    f32 bottom; ///< 0x418
+    f32 width; ///< 0x41C
+    f32 height; ///< 0x420
+    f32 scaleX; ///< 0x424
+    f32 scaleY; ///< 0x428
+    u8 visible; ///< 0x42C
+    u8 unk42d[11]; ///< 0x42D
+    f32 gaugeVal; ///< 0x438
+    u8 unk43c[12]; ///< 0x43C
+    f32 gaugeMax; ///< 0x448
+    u8 gaugeShow; ///< 0x44C
+    u8 unk44d[11]; ///< 0x44D
+    f32 hpVal; ///< 0x458
+    u8 unk45c[12]; ///< 0x45C
+    f32 hpMax; ///< 0x468
+    u8 hpShow; ///< 0x46C
+    u8 unk46d[11]; ///< 0x46D
+    f32 mpVal; ///< 0x478
+    u8 unk47c[12]; ///< 0x47C
+    f32 mpMax; ///< 0x488
+    u8 mpShow; ///< 0x48C
+    u8 unk48d[11]; ///< 0x48D
+    f32 expVal; ///< 0x498
+    u8 unk49c[12]; ///< 0x49C
+    f32 expMax; ///< 0x4A8
+    u8 unk4ac[12]; ///< 0x4AC
+    s64 pSprite; ///< 0x4B8
+} fldHud;
+SIZE_ASSERT(fldHud, 1216);
+OFFSET_ASSERT(fldHud, flags, 0);
+OFFSET_ASSERT(fldHud, unk1, 1);
+OFFSET_ASSERT(fldHud, layoutId, 28);
+OFFSET_ASSERT(fldHud, unk1e, 30);
+OFFSET_ASSERT(fldHud, iconIdx, 42);
+OFFSET_ASSERT(fldHud, unk2c, 44);
+OFFSET_ASSERT(fldHud, posX, 56);
+OFFSET_ASSERT(fldHud, posY, 60);
+OFFSET_ASSERT(fldHud, unk40, 64);
+OFFSET_ASSERT(fldHud, alpha, 844);
+OFFSET_ASSERT(fldHud, drawParam, 848);
+OFFSET_ASSERT(fldHud, unk354, 852);
+OFFSET_ASSERT(fldHud, unk358, 856);
+OFFSET_ASSERT(fldHud, unk3f8, 1016);
+OFFSET_ASSERT(fldHud, unk3fc, 1020);
+OFFSET_ASSERT(fldHud, unk400, 1024);
+OFFSET_ASSERT(fldHud, unk404, 1028);
+OFFSET_ASSERT(fldHud, unk408, 1032);
+OFFSET_ASSERT(fldHud, left, 1036);
+OFFSET_ASSERT(fldHud, top, 1040);
+OFFSET_ASSERT(fldHud, right, 1044);
+OFFSET_ASSERT(fldHud, bottom, 1048);
+OFFSET_ASSERT(fldHud, width, 1052);
+OFFSET_ASSERT(fldHud, height, 1056);
+OFFSET_ASSERT(fldHud, scaleX, 1060);
+OFFSET_ASSERT(fldHud, scaleY, 1064);
+OFFSET_ASSERT(fldHud, visible, 1068);
+OFFSET_ASSERT(fldHud, unk42d, 1069);
+OFFSET_ASSERT(fldHud, gaugeVal, 1080);
+OFFSET_ASSERT(fldHud, unk43c, 1084);
+OFFSET_ASSERT(fldHud, gaugeMax, 1096);
+OFFSET_ASSERT(fldHud, gaugeShow, 1100);
+OFFSET_ASSERT(fldHud, unk44d, 1101);
+OFFSET_ASSERT(fldHud, hpVal, 1112);
+OFFSET_ASSERT(fldHud, unk45c, 1116);
+OFFSET_ASSERT(fldHud, hpMax, 1128);
+OFFSET_ASSERT(fldHud, hpShow, 1132);
+OFFSET_ASSERT(fldHud, unk46d, 1133);
+OFFSET_ASSERT(fldHud, mpVal, 1144);
+OFFSET_ASSERT(fldHud, unk47c, 1148);
+OFFSET_ASSERT(fldHud, mpMax, 1160);
+OFFSET_ASSERT(fldHud, mpShow, 1164);
+OFFSET_ASSERT(fldHud, unk48d, 1165);
+OFFSET_ASSERT(fldHud, expVal, 1176);
+OFFSET_ASSERT(fldHud, unk49c, 1180);
+OFFSET_ASSERT(fldHud, expMax, 1192);
+OFFSET_ASSERT(fldHud, unk4ac, 1196);
+OFFSET_ASSERT(fldHud, pSprite, 1208);
 
-struct fldHud_tag
+/// Size 0x44.
+typedef struct fldIcon_tag
 {
-    u8 flags;
-    u8 unk1[27];
-    s16 layoutId;
-    u8 unk1e[12];
-    s16 iconIdx;
-    u8 unk2c[12];
-    f32 posX;
-    f32 posY;
-    u8 unk40[780];
-    f32 alpha;
-    s32 drawParam;
-    f32 unk354;
-    u8 unk358[160];
-    s32 unk3f8;
-    s32 unk3fc;
-    f32 unk400;
-    f32 unk404;
-    f32 unk408;
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    f32 width;
-    f32 height;
-    f32 scaleX;
-    f32 scaleY;
-    u8 visible;
-    u8 unk42d[11];
-    f32 gaugeVal;
-    u8 unk43c[12];
-    f32 gaugeMax;
-    u8 gaugeShow;
-    u8 unk44d[11];
-    f32 hpVal;
-    u8 unk45c[12];
-    f32 hpMax;
-    u8 hpShow;
-    u8 unk46d[11];
-    f32 mpVal;
-    u8 unk47c[12];
-    f32 mpMax;
-    u8 mpShow;
-    u8 unk48d[11];
-    f32 expVal;
-    u8 unk49c[12];
-    f32 expMax;
-    u8 unk4ac[12];
-    s64 pSprite;
-};
-SIZE_ASSERT(fldHud_tag, 1216);
-OFFSET_ASSERT(fldHud_tag, flags, 0);
-OFFSET_ASSERT(fldHud_tag, unk1, 1);
-OFFSET_ASSERT(fldHud_tag, layoutId, 28);
-OFFSET_ASSERT(fldHud_tag, unk1e, 30);
-OFFSET_ASSERT(fldHud_tag, iconIdx, 42);
-OFFSET_ASSERT(fldHud_tag, unk2c, 44);
-OFFSET_ASSERT(fldHud_tag, posX, 56);
-OFFSET_ASSERT(fldHud_tag, posY, 60);
-OFFSET_ASSERT(fldHud_tag, unk40, 64);
-OFFSET_ASSERT(fldHud_tag, alpha, 844);
-OFFSET_ASSERT(fldHud_tag, drawParam, 848);
-OFFSET_ASSERT(fldHud_tag, unk354, 852);
-OFFSET_ASSERT(fldHud_tag, unk358, 856);
-OFFSET_ASSERT(fldHud_tag, unk3f8, 1016);
-OFFSET_ASSERT(fldHud_tag, unk3fc, 1020);
-OFFSET_ASSERT(fldHud_tag, unk400, 1024);
-OFFSET_ASSERT(fldHud_tag, unk404, 1028);
-OFFSET_ASSERT(fldHud_tag, unk408, 1032);
-OFFSET_ASSERT(fldHud_tag, left, 1036);
-OFFSET_ASSERT(fldHud_tag, top, 1040);
-OFFSET_ASSERT(fldHud_tag, right, 1044);
-OFFSET_ASSERT(fldHud_tag, bottom, 1048);
-OFFSET_ASSERT(fldHud_tag, width, 1052);
-OFFSET_ASSERT(fldHud_tag, height, 1056);
-OFFSET_ASSERT(fldHud_tag, scaleX, 1060);
-OFFSET_ASSERT(fldHud_tag, scaleY, 1064);
-OFFSET_ASSERT(fldHud_tag, visible, 1068);
-OFFSET_ASSERT(fldHud_tag, unk42d, 1069);
-OFFSET_ASSERT(fldHud_tag, gaugeVal, 1080);
-OFFSET_ASSERT(fldHud_tag, unk43c, 1084);
-OFFSET_ASSERT(fldHud_tag, gaugeMax, 1096);
-OFFSET_ASSERT(fldHud_tag, gaugeShow, 1100);
-OFFSET_ASSERT(fldHud_tag, unk44d, 1101);
-OFFSET_ASSERT(fldHud_tag, hpVal, 1112);
-OFFSET_ASSERT(fldHud_tag, unk45c, 1116);
-OFFSET_ASSERT(fldHud_tag, hpMax, 1128);
-OFFSET_ASSERT(fldHud_tag, hpShow, 1132);
-OFFSET_ASSERT(fldHud_tag, unk46d, 1133);
-OFFSET_ASSERT(fldHud_tag, mpVal, 1144);
-OFFSET_ASSERT(fldHud_tag, unk47c, 1148);
-OFFSET_ASSERT(fldHud_tag, mpMax, 1160);
-OFFSET_ASSERT(fldHud_tag, mpShow, 1164);
-OFFSET_ASSERT(fldHud_tag, unk48d, 1165);
-OFFSET_ASSERT(fldHud_tag, expVal, 1176);
-OFFSET_ASSERT(fldHud_tag, unk49c, 1180);
-OFFSET_ASSERT(fldHud_tag, expMax, 1192);
-OFFSET_ASSERT(fldHud_tag, unk4ac, 1196);
-OFFSET_ASSERT(fldHud_tag, pSprite, 1208);
+    u8 flags; ///< 0x0
+    u8 unk1[19]; ///< 0x1
+    f32 posX; ///< 0x14
+    f32 posY; ///< 0x18
+    u8 unk1c[16]; ///< 0x1C
+    f32 scaleX; ///< 0x2C
+    f32 scaleY; ///< 0x30
+    f32 offsetX; ///< 0x34
+    f32 offsetY; ///< 0x38
+    f32 clipX; ///< 0x3C
+    f32 clipY; ///< 0x40
+} fldIcon;
+SIZE_ASSERT(fldIcon, 68);
+OFFSET_ASSERT(fldIcon, flags, 0);
+OFFSET_ASSERT(fldIcon, unk1, 1);
+OFFSET_ASSERT(fldIcon, posX, 20);
+OFFSET_ASSERT(fldIcon, posY, 24);
+OFFSET_ASSERT(fldIcon, unk1c, 28);
+OFFSET_ASSERT(fldIcon, scaleX, 44);
+OFFSET_ASSERT(fldIcon, scaleY, 48);
+OFFSET_ASSERT(fldIcon, offsetX, 52);
+OFFSET_ASSERT(fldIcon, offsetY, 56);
+OFFSET_ASSERT(fldIcon, clipX, 60);
+OFFSET_ASSERT(fldIcon, clipY, 64);
 
-struct fldIcon_tag
+/// Size 0x18.
+typedef struct fldOkMenuFactoryParam_tag
 {
-    u8 flags;
-    u8 unk1[19];
-    f32 posX;
-    f32 posY;
-    u8 unk1c[16];
-    f32 scaleX;
-    f32 scaleY;
-    f32 offsetX;
-    f32 offsetY;
-    f32 clipX;
-    f32 clipY;
-};
-SIZE_ASSERT(fldIcon_tag, 68);
-OFFSET_ASSERT(fldIcon_tag, flags, 0);
-OFFSET_ASSERT(fldIcon_tag, unk1, 1);
-OFFSET_ASSERT(fldIcon_tag, posX, 20);
-OFFSET_ASSERT(fldIcon_tag, posY, 24);
-OFFSET_ASSERT(fldIcon_tag, unk1c, 28);
-OFFSET_ASSERT(fldIcon_tag, scaleX, 44);
-OFFSET_ASSERT(fldIcon_tag, scaleY, 48);
-OFFSET_ASSERT(fldIcon_tag, offsetX, 52);
-OFFSET_ASSERT(fldIcon_tag, offsetY, 56);
-OFFSET_ASSERT(fldIcon_tag, clipX, 60);
-OFFSET_ASSERT(fldIcon_tag, clipY, 64);
+    u8 unk0[16]; ///< 0x0
+    s64 pCreateMenu; ///< 0x10
+} fldOkMenuFactoryParam;
+SIZE_ASSERT(fldOkMenuFactoryParam, 24);
+OFFSET_ASSERT(fldOkMenuFactoryParam, unk0, 0);
+OFFSET_ASSERT(fldOkMenuFactoryParam, pCreateMenu, 16);
 
-struct fldOkMenuFactoryParam_tag
+/// Size 0x8.
+typedef struct fldProcOkMenuFactory_tag
 {
-    u8 unk0[16];
-    s64 pCreateMenu;
-};
-SIZE_ASSERT(fldOkMenuFactoryParam_tag, 24);
-OFFSET_ASSERT(fldOkMenuFactoryParam_tag, unk0, 0);
-OFFSET_ASSERT(fldOkMenuFactoryParam_tag, pCreateMenu, 16);
+    fldOkMenuFactoryParam *pParam; ///< 0x0
+} fldProcOkMenuFactory;
+SIZE_ASSERT(fldProcOkMenuFactory, 8);
+OFFSET_ASSERT(fldProcOkMenuFactory, pParam, 0);
 
-struct fldProcOkMenuFactory_tag
+/// Size 0xB4.
+typedef struct fldRotSpriteDrawParam_tag
 {
-    fldOkMenuFactoryParam_tag *pParam;
-};
-SIZE_ASSERT(fldProcOkMenuFactory_tag, 8);
-OFFSET_ASSERT(fldProcOkMenuFactory_tag, pParam, 0);
+    u8 unk0[2]; ///< 0x0
+    s16 index; ///< 0x2
+    u8 unk4[12]; ///< 0x4
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    f32 baseX; ///< 0x1C
+    s32 color; ///< 0x20
+    f32 velY; ///< 0x24
+    f32 velX; ///< 0x28
+    f32 colorG; ///< 0x2C
+    u8 unk30[64]; ///< 0x30
+    f32 colorR; ///< 0x70
+    f32 colorA; ///< 0x74
+    u8 unk78[8]; ///< 0x78
+    f32 pivotX; ///< 0x80
+    f32 timeY; ///< 0x84
+    u8 unk88[24]; ///< 0x88
+    f32 timeX; ///< 0xA0
+    u8 unka4[12]; ///< 0xA4
+    f32 colorB; ///< 0xB0
+} fldRotSpriteDrawParam;
+SIZE_ASSERT(fldRotSpriteDrawParam, 180);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk0, 0);
+OFFSET_ASSERT(fldRotSpriteDrawParam, index, 2);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk4, 4);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posX, 16);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posY, 20);
+OFFSET_ASSERT(fldRotSpriteDrawParam, posZ, 24);
+OFFSET_ASSERT(fldRotSpriteDrawParam, baseX, 28);
+OFFSET_ASSERT(fldRotSpriteDrawParam, color, 32);
+OFFSET_ASSERT(fldRotSpriteDrawParam, velY, 36);
+OFFSET_ASSERT(fldRotSpriteDrawParam, velX, 40);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorG, 44);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk30, 48);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorR, 112);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorA, 116);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk78, 120);
+OFFSET_ASSERT(fldRotSpriteDrawParam, pivotX, 128);
+OFFSET_ASSERT(fldRotSpriteDrawParam, timeY, 132);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unk88, 136);
+OFFSET_ASSERT(fldRotSpriteDrawParam, timeX, 160);
+OFFSET_ASSERT(fldRotSpriteDrawParam, unka4, 164);
+OFFSET_ASSERT(fldRotSpriteDrawParam, colorB, 176);
 
-struct fldRotSpriteDrawParam_tag
+/// Size 0x18.
+typedef struct fldSelectHolder_tag
 {
-    u8 unk0[2];
-    s16 index;
-    u8 unk4[12];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 baseX;
-    s32 color;
-    f32 velY;
-    f32 velX;
-    f32 colorG;
-    u8 unk30[64];
-    f32 colorR;
-    f32 colorA;
-    u8 unk78[8];
-    f32 pivotX;
-    f32 timeY;
-    u8 unk88[24];
-    f32 timeX;
-    u8 unka4[12];
-    f32 colorB;
-};
-SIZE_ASSERT(fldRotSpriteDrawParam_tag, 180);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unk0, 0);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, index, 2);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unk4, 4);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, posX, 16);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, posY, 20);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, posZ, 24);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, baseX, 28);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, color, 32);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, velY, 36);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, velX, 40);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, colorG, 44);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unk30, 48);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, colorR, 112);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, colorA, 116);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unk78, 120);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, pivotX, 128);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, timeY, 132);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unk88, 136);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, timeX, 160);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, unka4, 164);
-OFFSET_ASSERT(fldRotSpriteDrawParam_tag, colorB, 176);
+    s64 pVtable; ///< 0x0
+    fldProcOkMenuFactory *pFactory; ///< 0x8
+    s64 pRef; ///< 0x10
+} fldSelectHolder;
+SIZE_ASSERT(fldSelectHolder, 24);
+OFFSET_ASSERT(fldSelectHolder, pVtable, 0);
+OFFSET_ASSERT(fldSelectHolder, pFactory, 8);
+OFFSET_ASSERT(fldSelectHolder, pRef, 16);
 
-struct fldSelectHolder_tag
+/// Size 0x34.
+typedef struct fldSpark_tag
 {
-    u8 unk0[8];
-    fldProcOkMenuFactory_tag *pFactory;
-    s64 pRef;
-};
-SIZE_ASSERT(fldSelectHolder_tag, 24);
-OFFSET_ASSERT(fldSelectHolder_tag, unk0, 0);
-OFFSET_ASSERT(fldSelectHolder_tag, pFactory, 8);
-OFFSET_ASSERT(fldSelectHolder_tag, pRef, 16);
+    u8 unk0[12]; ///< 0x0
+    s32 frame; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    f32 velX; ///< 0x1C
+    f32 velY; ///< 0x20
+    f32 prevX; ///< 0x24
+    f32 prevY; ///< 0x28
+    f32 prevZ; ///< 0x2C
+    s32 alpha; ///< 0x30
+} fldSpark;
+SIZE_ASSERT(fldSpark, 52);
+OFFSET_ASSERT(fldSpark, unk0, 0);
+OFFSET_ASSERT(fldSpark, frame, 12);
+OFFSET_ASSERT(fldSpark, posX, 16);
+OFFSET_ASSERT(fldSpark, posY, 20);
+OFFSET_ASSERT(fldSpark, posZ, 24);
+OFFSET_ASSERT(fldSpark, velX, 28);
+OFFSET_ASSERT(fldSpark, velY, 32);
+OFFSET_ASSERT(fldSpark, prevX, 36);
+OFFSET_ASSERT(fldSpark, prevY, 40);
+OFFSET_ASSERT(fldSpark, prevZ, 44);
+OFFSET_ASSERT(fldSpark, alpha, 48);
 
-struct fldSpark_tag
+/// Size 0x28.
+typedef struct resrcSoundEnvParam_tag
 {
-    u8 unk0[12];
-    s32 frame;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 velX;
-    f32 velY;
-    f32 prevX;
-    f32 prevY;
-    f32 prevZ;
-    s32 alpha;
-};
-SIZE_ASSERT(fldSpark_tag, 52);
-OFFSET_ASSERT(fldSpark_tag, unk0, 0);
-OFFSET_ASSERT(fldSpark_tag, frame, 12);
-OFFSET_ASSERT(fldSpark_tag, posX, 16);
-OFFSET_ASSERT(fldSpark_tag, posY, 20);
-OFFSET_ASSERT(fldSpark_tag, posZ, 24);
-OFFSET_ASSERT(fldSpark_tag, velX, 28);
-OFFSET_ASSERT(fldSpark_tag, velY, 32);
-OFFSET_ASSERT(fldSpark_tag, prevX, 36);
-OFFSET_ASSERT(fldSpark_tag, prevY, 40);
-OFFSET_ASSERT(fldSpark_tag, prevZ, 44);
-OFFSET_ASSERT(fldSpark_tag, alpha, 48);
+    u8 unk0[4]; ///< 0x0
+    f32 distMin; ///< 0x4
+    f32 distMax; ///< 0x8
+    u8 unkc[20]; ///< 0xC
+    s32 cueId; ///< 0x20
+    s32 envId; ///< 0x24
+} resrcSoundEnvParam;
+SIZE_ASSERT(resrcSoundEnvParam, 40);
+OFFSET_ASSERT(resrcSoundEnvParam, unk0, 0);
+OFFSET_ASSERT(resrcSoundEnvParam, distMin, 4);
+OFFSET_ASSERT(resrcSoundEnvParam, distMax, 8);
+OFFSET_ASSERT(resrcSoundEnvParam, unkc, 12);
+OFFSET_ASSERT(resrcSoundEnvParam, cueId, 32);
+OFFSET_ASSERT(resrcSoundEnvParam, envId, 36);
 
-struct resrcSoundEnvParam_tag
-{
-    u8 unk0[32];
-    s32 cueId;
-    s32 envId;
-};
-SIZE_ASSERT(resrcSoundEnvParam_tag, 40);
-OFFSET_ASSERT(resrcSoundEnvParam_tag, unk0, 0);
-OFFSET_ASSERT(resrcSoundEnvParam_tag, cueId, 32);
-OFFSET_ASSERT(resrcSoundEnvParam_tag, envId, 36);
-
+/// Size 0x48.
 struct sub_CACF00_ret_t
 {
-    u8 unk0[40];
-    s32 itemId;
-    u8 unk2c[4];
-    s32 envValue;
-    u8 unk34[4];
-    sub_CACF00_ret_t_38_t *pPlayer;
-    u8 unk40[4];
-    u8 playing;
-    u8 pad_45[3];
+    u8 unk0[40]; ///< 0x0
+    s32 itemId; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    s32 envValue; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    sub_CACF00_ret_t_38_t *pPlayer; ///< 0x38
+    u8 unk40[4]; ///< 0x40
+    u8 playing; ///< 0x44
+    u8 pad_45[3]; ///< 0x45
 };
 SIZE_ASSERT(sub_CACF00_ret_t, 72);
 OFFSET_ASSERT(sub_CACF00_ret_t, unk0, 0);
@@ -462,10 +471,11 @@ OFFSET_ASSERT(sub_CACF00_ret_t, pPlayer, 56);
 OFFSET_ASSERT(sub_CACF00_ret_t, unk40, 64);
 OFFSET_ASSERT(sub_CACF00_ret_t, playing, 68);
 
+/// Size 0x20.
 struct sub_CACF00_ret_t_38_t
 {
-    u8 unk0[28];
-    s32 unk1c;
+    u8 unk0[28]; ///< 0x0
+    s32 unk1c; ///< 0x1C
 };
 SIZE_ASSERT(sub_CACF00_ret_t_38_t, 32);
 OFFSET_ASSERT(sub_CACF00_ret_t_38_t, unk0, 0);
@@ -480,28 +490,28 @@ sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a1_);
 u32 *gameTableFindByKey(u32 *table, s32 key);
 u32 *gameTableFindRecord(u32 *table, s32 key);
 u32 *gameRefGetTarget(u32 *ref);
-resrcSoundEnvParam_tag *gameArrayGetElement(s64 base, s64 index);
+resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index);
 u32 *gameTableFindEntry(u32 *table, s32 key);
 s64 fldLocalCheckEnvSoundMask(s64 a1);
 bool resrcSoundBgEnvCheckFlag(s32 *pFlags);
 bool gameCondCheckMask(s32 *cond);
 bool gameCondCheckMaskAlt(s32 *cond);
 s64 fldClearDataCheckStart(void);
-s64 fldSaveMessageTaskUpdate(gfdTask_tag *a1);
-s64 fldSaveMessageTaskDestroy(gfdTask_tag *a0);
-s64 fldClearDataCheckFinish(fldClearDataCheck_tag *a0);
-s64 fldClearDataCheckIsReady(fldClearDataCheckQuery_tag *a0);
-void fldSwitchKeysSetup(fldSelectHolder_tag *a0);
-u32 *fldFictionSelectCreate(fldSelectHolder_tag *a0);
-s64 fldTitleFictionTaskUpdate(gfdTask_tag *a1, long double a1_);
-s64 fldEventSpriteTaskDestroy(gfdTask_tag *a0);
+s64 fldSaveMessageTaskUpdate(gfdTask *a1);
+s64 fldSaveMessageTaskDestroy(gfdTask *a0);
+s64 fldClearDataCheckFinish(fldClearDataCheck *a0);
+s64 fldClearDataCheckIsReady(fldClearDataCheckQuery *a0);
+void fldSwitchKeysSetup(fldSelectHolder *a0);
+u32 *fldFictionSelectCreate(fldSelectHolder *a0);
+s64 fldTitleFictionTaskUpdate(gfdTask *a1, long double a1_);
+s64 fldEventSpriteTaskDestroy(gfdTask *a0);
 s64 fclScript_CALL_FICTION_DRAW(void);
-void fldHudDraw(s64 a0, fldHud_tag *a1);
-void fldSparkInit(fldSpark_tag *a0);
-void fldBurstInit(fldBurst_tag *a0, s16 a1);
-s64 fldEffectUpdate_2(fldEffectColorWork_tag *a0);
-void fldRotSpriteDraw(fldRotSpriteDrawParam_tag *a0, s64 a1);
-void fldIconDraw(fldIcon_tag *a0, s64 a1, __n128 a2, f32 a3, f32 a4, long double a5, f64 a6, f64 a7, long double a8, long double a9);
+void fldHudDraw(s64 a0, fldHud *a1);
+void fldSparkInit(fldSpark *a0);
+void fldBurstInit(fldBurst *a0, s16 a1);
+s64 fldEffectUpdate_2(fldEffectColorWork *a0);
+void fldRotSpriteDraw(fldRotSpriteDrawParam *a0, s64 a1);
+void fldIconDraw(fldIcon *a0, s64 a1, __n128 a2, f32 a3);
 s64 fldSaveDataCheckNone(void);
 s64 fldSaveMessageReset(void);
 s64 fldSaveMessageIsReady(void);

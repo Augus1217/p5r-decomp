@@ -2,7 +2,7 @@
 #include "app/device/nx/savedata/appSaveBlockSub.h"
 
 INCLUDE_ASM(_ZN15appSaveBlockSub9SetBufferEPvm); // __int64 appSaveBlockSub::SetBuffer(appSaveBlockSub *this, __int64, unsigned __int64)
-INCLUDE_ASM(appGetValue); // __int64 appGetValue(appValueHolder_tag *)
+INCLUDE_ASM(appGetValue); // __int64 appGetValue(appValueHolder *)
 INCLUDE_ASM(_ZN15appSaveBlockSub7GetSizeEv); // unsigned __int64 appSaveBlockSub::GetSize(appSaveBlockSub *this)
 INCLUDE_ASM(_ZN15appSaveBlockSub5StoreEv); // bool appSaveBlockSub::Store(appSaveBlockSub *this)
 INCLUDE_ASM(_ZN15appSaveBlockSub4LoadEv); // bool appSaveBlockSub::Load(appSaveBlockSub *this)

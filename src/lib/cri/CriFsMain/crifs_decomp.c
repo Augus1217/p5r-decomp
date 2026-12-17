@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_decomp.h"
 
-INCLUDE_ASM(criFsDecompLayla_SetCreateFunc);
+INCLUDE_ASM(criFsDecompLayla_SetCreateFunc); // void criFsDecompLayla_SetCreateFunc(void *createFunc)
 INCLUDE_ASM(criFsDecompLayla_Create); // CriFsDecompObjTag *criFsDecompLayla_Create(unsigned __int8 *, int)
 INCLUDE_ASM(criFsDecompLzma_Create); // CriFsDecompObjTag *criFsDecompLzma_Create(unsigned __int8 *, int)
 INCLUDE_ASM(criFsDecompRelc_Create); // CriFsDecompObjTag *criFsDecompRelc_Create(unsigned __int8 *, int)

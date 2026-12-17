@@ -3,73 +3,37 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDeviceTicket_fields
+/// Size 0x18.
+class appDeviceTicket
 {
-    u8 m_unk8[16];
-};
-SIZE_ASSERT(appDeviceTicket_fields, 16);
-OFFSET_ASSERT(appDeviceTicket_fields, m_unk8, 0);
+public:
+    void *m_pHandler; ///< 0x8
+    s64 m_Context; ///< 0x10
 
-struct appDeviceTicket
-{
-    appDeviceTicket_fields fields;
     virtual ~appDeviceTicket();
-    u64 *Clone();
-    s64 CopyTo(appDeviceParam_tag*a0);
-    void Reset();
-    s64 Free();
-    s64 Invoke(unsigned long*a0);
+    virtual u64 *Clone();
+    virtual s64 CopyTo(appDeviceParam *a0);
+    virtual void Reset();
+    virtual s64 Free();
+    virtual s64 Invoke(unsigned long *a0);
 };
 SIZE_ASSERT(appDeviceTicket, 24);
-OFFSET_ASSERT(appDeviceTicket, fields, 8);
+OFFSET_ASSERT(appDeviceTicket, m_pHandler, 8);
+OFFSET_ASSERT(appDeviceTicket, m_Context, 16);
 
-struct appDeviceTicket_vtbl
+/// Size 0x8.
+class appDeviceUnit
 {
-    void *vf0;
-    s64(*dtor_del)(void);
-    u64 *(*Clone)(void);
-    s64(*CopyTo)(u64 *);
-    s64(*Reset)(void);
-    s64(*Free)(void);
-    s64(*Invoke)(u64 *);
-};
-SIZE_ASSERT(appDeviceTicket_vtbl, 56);
-OFFSET_ASSERT(appDeviceTicket_vtbl, vf0, 0);
-OFFSET_ASSERT(appDeviceTicket_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceTicket_vtbl, Clone, 16);
-OFFSET_ASSERT(appDeviceTicket_vtbl, CopyTo, 24);
-OFFSET_ASSERT(appDeviceTicket_vtbl, Reset, 32);
-OFFSET_ASSERT(appDeviceTicket_vtbl, Free, 40);
-OFFSET_ASSERT(appDeviceTicket_vtbl, Invoke, 48);
-
-struct appDeviceUnit
-{
+public:
     virtual ~appDeviceUnit();
+    virtual bool SaveCheckHeaderMagic(s64 a0, u64 a1);
+    virtual s64 SaveDataPackGetSize();
+    virtual s64 SaveLoadFromBuffer();
+    virtual s64 SaveDataPackWriteDefault();
+    virtual s64 SaveDataPackIsItemsReady();
+    virtual s64 SaveDataPackCheckRead();
+    virtual s64 SaveDataPackCheckWritten();
+    virtual s64 ObjectReset();
     appDeviceUnit(long a0);
 };
 SIZE_ASSERT(appDeviceUnit, 8);
-
-struct appDeviceUnit_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    bool(*SaveCheckHeaderMagic)(s64, u64);
-    s64(*SaveDataPackGetSize)(void);
-    s64(*SaveLoadFromBuffer)(appSaveBuffer_tag *);
-    s64(*SaveDataPackWriteDefault)(void);
-    s64(*SaveDataPackIsItemsReady)(void);
-    s64(*SaveDataPackCheckRead)(void);
-    s64(*SaveDataPackCheckWritten)(void);
-    s64(*ObjectReset)(void);
-};
-SIZE_ASSERT(appDeviceUnit_vtbl, 80);
-OFFSET_ASSERT(appDeviceUnit_vtbl, dtor, 0);
-OFFSET_ASSERT(appDeviceUnit_vtbl, dtor_del, 8);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveCheckHeaderMagic, 16);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveDataPackGetSize, 24);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveLoadFromBuffer, 32);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveDataPackWriteDefault, 40);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveDataPackIsItemsReady, 48);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveDataPackCheckRead, 56);
-OFFSET_ASSERT(appDeviceUnit_vtbl, SaveDataPackCheckWritten, 64);
-OFFSET_ASSERT(appDeviceUnit_vtbl, ObjectReset, 72);

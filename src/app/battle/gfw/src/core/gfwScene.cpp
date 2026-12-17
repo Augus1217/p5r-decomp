@@ -12,5 +12,5 @@ INCLUDE_ASM(_ZN3gfw5Scene6RemoveERKNS_6EffectE); // void gfw::Scene::Remove(gfw:
 INCLUDE_ASM(_ZN3gfw5Scene13SetSyncObjectERKNS_6EffectERKNS_5ActorE); // void gfw::Scene::SetSyncObject(gfw::Scene *this, gfw::Effect *effect, gfw::Actor *actor)
 INCLUDE_ASM(_ZNK3gfw5Scene7IsAddedERKNS_5ActorE); // char gfw::Scene::IsAdded(gfw::Scene *this, gfw::Actor *actor)
 INCLUDE_ASM(_ZN3gfw5Scene9LoadStageEtt); // void gfw::Scene::LoadStage(gfw::Scene *this, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(gfwSceneSpliceTask); // void gfwSceneSpliceTask(gfwSceneTask_tag *, gfwSceneTask_tag *)
+INCLUDE_ASM(gfwSceneSpliceTask); // void gfwSceneSpliceTask(gfwSceneTask *, gfwSceneTask *)
 INCLUDE_ASM(_ZN3gfw5Scene10ApplyStageEv); // void gfw::Scene::ApplyStage(gfw::Scene *this)

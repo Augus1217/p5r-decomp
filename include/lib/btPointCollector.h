@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btPointCollector
+class btPointCollector
 {
+public:
     // layout unknown: no IDB struct
     ~btPointCollector();
     void setShapeIdentifiersA(int a0, int a1);
@@ -12,62 +13,48 @@ struct btPointCollector
     s64 addContactPoint(btVector3 const&a0, btVector3 const&a1, float a2);
 };
 
-struct bulletContactManifold_fields
+/// Size 0x30.
+class bulletContactManifold
 {
-    s64 m_Key;
-    s64 m_pShapeA;
-    s64 m_pShapeB;
-    s64 m_pObject;
-    f32 m_MinDist;
-    u8 m_Valid;
-    u8 m_unk2d[3];
-};
-SIZE_ASSERT(bulletContactManifold_fields, 40);
-OFFSET_ASSERT(bulletContactManifold_fields, m_Key, 0);
-OFFSET_ASSERT(bulletContactManifold_fields, m_pShapeA, 8);
-OFFSET_ASSERT(bulletContactManifold_fields, m_pShapeB, 16);
-OFFSET_ASSERT(bulletContactManifold_fields, m_pObject, 24);
-OFFSET_ASSERT(bulletContactManifold_fields, m_MinDist, 32);
-OFFSET_ASSERT(bulletContactManifold_fields, m_Valid, 36);
-OFFSET_ASSERT(bulletContactManifold_fields, m_unk2d, 37);
+public:
+    s64 m_Key; ///< 0x8
+    s64 m_pShapeA; ///< 0x10
+    s64 m_pShapeB; ///< 0x18
+    s64 m_pObject; ///< 0x20
+    f32 m_MinDist; ///< 0x28
+    u8 m_Valid; ///< 0x2C
+    u8 m_unk2d[3]; ///< 0x2D
 
-struct bulletContactManifold
-{
-    bulletContactManifold_fields fields;
     virtual ~bulletContactManifold();
+    virtual void setShapeIdentifiersA();
+    virtual void setShapeIdentifiersB();
+    virtual s64 addContactPoint(s64 *a0, f32 a1);
 };
 SIZE_ASSERT(bulletContactManifold, 48);
-OFFSET_ASSERT(bulletContactManifold, fields, 8);
+OFFSET_ASSERT(bulletContactManifold, m_Key, 8);
+OFFSET_ASSERT(bulletContactManifold, m_pShapeA, 16);
+OFFSET_ASSERT(bulletContactManifold, m_pShapeB, 24);
+OFFSET_ASSERT(bulletContactManifold, m_pObject, 32);
+OFFSET_ASSERT(bulletContactManifold, m_MinDist, 40);
+OFFSET_ASSERT(bulletContactManifold, m_Valid, 44);
+OFFSET_ASSERT(bulletContactManifold, m_unk2d, 45);
 
-struct bulletContactManifold_vtbl
+/// Size 0x10.
+typedef struct bulletFieldsIn_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*vf2)(void);
-    void(*vf3)(void);
-    s64(*vf4)(u64 *, s64 *, f32);
-};
-SIZE_ASSERT(bulletContactManifold_vtbl, 40);
-OFFSET_ASSERT(bulletContactManifold_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletContactManifold_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletContactManifold_vtbl, vf2, 16);
-OFFSET_ASSERT(bulletContactManifold_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletContactManifold_vtbl, vf4, 32);
+    s64 index; ///< 0x0
+    s64 pData; ///< 0x8
+} bulletFieldsIn;
+SIZE_ASSERT(bulletFieldsIn, 16);
+OFFSET_ASSERT(bulletFieldsIn, index, 0);
+OFFSET_ASSERT(bulletFieldsIn, pData, 8);
 
-struct bulletFieldsIn_tag
+/// Size 0x10.
+typedef struct bulletFieldsOut_tag
 {
-    u8 unk0[8];
-    s64 pData;
-};
-SIZE_ASSERT(bulletFieldsIn_tag, 16);
-OFFSET_ASSERT(bulletFieldsIn_tag, unk0, 0);
-OFFSET_ASSERT(bulletFieldsIn_tag, pData, 8);
-
-struct bulletFieldsOut_tag
-{
-    u8 unk0[8];
-    s64 pData;
-};
-SIZE_ASSERT(bulletFieldsOut_tag, 16);
-OFFSET_ASSERT(bulletFieldsOut_tag, unk0, 0);
-OFFSET_ASSERT(bulletFieldsOut_tag, pData, 8);
+    s64 key; ///< 0x0
+    s64 pData; ///< 0x8
+} bulletFieldsOut;
+SIZE_ASSERT(bulletFieldsOut, 16);
+OFFSET_ASSERT(bulletFieldsOut, key, 0);
+OFFSET_ASSERT(bulletFieldsOut, pData, 8);

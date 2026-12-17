@@ -3,95 +3,101 @@
 #include "types.h"
 #include "forward.h"
 
-struct appPakSlotRank_tag
+/// Size 0x8.
+typedef struct appPakSlotRank_tag
 {
-    u8 unk0[4];
-    s32 value;
-};
-SIZE_ASSERT(appPakSlotRank_tag, 8);
-OFFSET_ASSERT(appPakSlotRank_tag, unk0, 0);
-OFFSET_ASSERT(appPakSlotRank_tag, value, 4);
+    u8 unk0[4]; ///< 0x0
+    s32 value; ///< 0x4
+} appPakSlotRank;
+SIZE_ASSERT(appPakSlotRank, 8);
+OFFSET_ASSERT(appPakSlotRank, unk0, 0);
+OFFSET_ASSERT(appPakSlotRank, value, 4);
 
-struct resrcSoundMotionSeData_tag
+/// Size 0x38.
+typedef struct resrcSoundMotionSeData_tag
 {
-    u8 sndMotionSeBody[32];
-    s64 sndRefCount;
-    s64 sndData;
-    s64 sndAllocData;
-};
-SIZE_ASSERT(resrcSoundMotionSeData_tag, 56);
-OFFSET_ASSERT(resrcSoundMotionSeData_tag, sndMotionSeBody, 0);
-OFFSET_ASSERT(resrcSoundMotionSeData_tag, sndRefCount, 32);
-OFFSET_ASSERT(resrcSoundMotionSeData_tag, sndData, 40);
-OFFSET_ASSERT(resrcSoundMotionSeData_tag, sndAllocData, 48);
+    u8 sndMotionSeBody[32]; ///< 0x0
+    s64 sndRefCount; ///< 0x20
+    s64 sndData; ///< 0x28
+    s64 sndAllocData; ///< 0x30
+} resrcSoundMotionSeData;
+SIZE_ASSERT(resrcSoundMotionSeData, 56);
+OFFSET_ASSERT(resrcSoundMotionSeData, sndMotionSeBody, 0);
+OFFSET_ASSERT(resrcSoundMotionSeData, sndRefCount, 32);
+OFFSET_ASSERT(resrcSoundMotionSeData, sndData, 40);
+OFFSET_ASSERT(resrcSoundMotionSeData, sndAllocData, 48);
 
-struct sndMotionSeObject_tag
+/// Size 0x40.
+typedef struct sndMotionSeObject_tag
 {
-    u8 sndMotionSeBody[56];
-    s64 sndFile;
-};
-SIZE_ASSERT(sndMotionSeObject_tag, 64);
-OFFSET_ASSERT(sndMotionSeObject_tag, sndMotionSeBody, 0);
-OFFSET_ASSERT(sndMotionSeObject_tag, sndFile, 56);
+    u8 sndMotionSeBody[56]; ///< 0x0
+    s64 sndFile; ///< 0x38
+} sndMotionSeObject;
+SIZE_ASSERT(sndMotionSeObject, 64);
+OFFSET_ASSERT(sndMotionSeObject, sndMotionSeBody, 0);
+OFFSET_ASSERT(sndMotionSeObject, sndFile, 56);
 
-struct soundManagerResrcUpdateParam_tag
+/// Size 0x10.
+typedef struct soundManagerResrcUpdateParam_tag
 {
-    u8 unk0[8];
-    s32 value;
-    u8 unkc[4];
-};
-SIZE_ASSERT(soundManagerResrcUpdateParam_tag, 16);
-OFFSET_ASSERT(soundManagerResrcUpdateParam_tag, unk0, 0);
-OFFSET_ASSERT(soundManagerResrcUpdateParam_tag, value, 8);
-OFFSET_ASSERT(soundManagerResrcUpdateParam_tag, unkc, 12);
+    u8 unk0[8]; ///< 0x0
+    s32 value; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} soundManagerResrcUpdateParam;
+SIZE_ASSERT(soundManagerResrcUpdateParam, 16);
+OFFSET_ASSERT(soundManagerResrcUpdateParam, unk0, 0);
+OFFSET_ASSERT(soundManagerResrcUpdateParam, value, 8);
+OFFSET_ASSERT(soundManagerResrcUpdateParam, unkc, 12);
 
-struct soundResrcPlayerParam_tag
+/// Size 0x38.
+typedef struct soundResrcPlayerParam_tag
 {
-    u8 soundAppPlayerIds[4];
-    s32 soundAppPlayerId2;
-    s32 soundAppGroupId;
-    s32 soundAppGroupId2;
-    s32 animCount;
-    s32 lastAnimId;
-    s32 lastTime;
-    u8 unk1c[12];
-    s64 animTimings;
-    s64 playedFlags;
-};
-SIZE_ASSERT(soundResrcPlayerParam_tag, 56);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, soundAppPlayerIds, 0);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, soundAppPlayerId2, 4);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, soundAppGroupId, 8);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, soundAppGroupId2, 12);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, animCount, 16);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, lastAnimId, 20);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, lastTime, 24);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, unk1c, 28);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, animTimings, 40);
-OFFSET_ASSERT(soundResrcPlayerParam_tag, playedFlags, 48);
+    u8 soundAppPlayerIds[4]; ///< 0x0
+    s32 soundAppPlayerId2; ///< 0x4
+    s32 soundAppGroupId; ///< 0x8
+    s32 soundAppGroupId2; ///< 0xC
+    s32 animCount; ///< 0x10
+    s32 lastAnimId; ///< 0x14
+    s32 lastTime; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    s64 animTimings; ///< 0x28
+    s64 playedFlags; ///< 0x30
+} soundResrcPlayerParam;
+SIZE_ASSERT(soundResrcPlayerParam, 56);
+OFFSET_ASSERT(soundResrcPlayerParam, soundAppPlayerIds, 0);
+OFFSET_ASSERT(soundResrcPlayerParam, soundAppPlayerId2, 4);
+OFFSET_ASSERT(soundResrcPlayerParam, soundAppGroupId, 8);
+OFFSET_ASSERT(soundResrcPlayerParam, soundAppGroupId2, 12);
+OFFSET_ASSERT(soundResrcPlayerParam, animCount, 16);
+OFFSET_ASSERT(soundResrcPlayerParam, lastAnimId, 20);
+OFFSET_ASSERT(soundResrcPlayerParam, lastTime, 24);
+OFFSET_ASSERT(soundResrcPlayerParam, unk1c, 28);
+OFFSET_ASSERT(soundResrcPlayerParam, animTimings, 40);
+OFFSET_ASSERT(soundResrcPlayerParam, playedFlags, 48);
 
-struct soundResrcUpdateParam_tag
+/// Size 0x10.
+typedef struct soundResrcUpdateParam_tag
 {
-    u8 unk0[12];
-    s32 value;
-};
-SIZE_ASSERT(soundResrcUpdateParam_tag, 16);
-OFFSET_ASSERT(soundResrcUpdateParam_tag, unk0, 0);
-OFFSET_ASSERT(soundResrcUpdateParam_tag, value, 12);
+    u8 unk0[12]; ///< 0x0
+    s32 value; ///< 0xC
+} soundResrcUpdateParam;
+SIZE_ASSERT(soundResrcUpdateParam, 16);
+OFFSET_ASSERT(soundResrcUpdateParam, unk0, 0);
+OFFSET_ASSERT(soundResrcUpdateParam, value, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-sndMotionSeObject_tag *sndMotionSeCreate(char *pFilename);
-char sndMotionSeFileLoadCompleted(sndMotionSeObject_tag *a0);
-void sndMotionSeLoad(sndMotionSeObject_tag *pSe);
-sndMotionSeObject_tag *sndMotionSeClone(sndMotionSeObject_tag *pSrc);
-void sndMotionSeUpdate(soundResrcPlayerParam_tag *a0, gfdAnimController_tag *a1, u32 a2);
-void sndMotionSeRelease(resrcSoundMotionSeData_tag *a0);
-void soundEABD70(soundManagerResrcUpdateParam_tag *a0, s32 a1);
-void soundEABD80(soundResrcUpdateParam_tag *a0, s32 a1);
+sndMotionSeObject *sndMotionSeCreate(char *pFilename);
+char sndMotionSeFileLoadCompleted(sndMotionSeObject *a0);
+void sndMotionSeLoad(sndMotionSeObject *pSe);
+sndMotionSeObject *sndMotionSeClone(sndMotionSeObject *pSrc);
+void sndMotionSeUpdate(soundResrcPlayerParam *a0, gfdAnimController *a1, u32 a2);
+void sndMotionSeRelease(resrcSoundMotionSeData *a0);
+void soundEABD70(soundManagerResrcUpdateParam *a0, s32 a1);
+void soundEABD80(soundResrcUpdateParam *a0, s32 a1);
 void soundEABD90(u32 *a0, s32 a1);
-void appResrcArgSetValue(appPakSlotRank_tag *a0, s32 a1);
+void appResrcArgSetValue(appPakSlotRank *a0, s32 a1);
 #ifdef __cplusplus
 }
 #endif

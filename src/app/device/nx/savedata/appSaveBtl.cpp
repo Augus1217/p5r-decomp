@@ -6,4 +6,4 @@ INCLUDE_ASM(_ZN10appSaveBtl7GetSizeEv); // unsigned __int64 appSaveBtl::GetSize(
 INCLUDE_ASM(_ZN10appSaveBtl4SaveEv); // bool appSaveBtl::Save(appSaveBtl *this)
 INCLUDE_ASM(_ZN15gameDeviceEntry11ValidateAltEv); // bool gameDeviceEntry::ValidateAlt(appSaveBtl *this)
 INCLUDE_ASM(_ZN15gameDeviceEntry10SwapEndianEv); // __int64 gameDeviceEntry::SwapEndian(appSaveBtl *this)
-INCLUDE_ASM(appItemSortCompare); // __int64 appItemSortCompare(appItemSortLhs_tag *, appItemSortRhs_tag *)
+INCLUDE_ASM(appItemSortCompare); // __int64 appItemSortCompare(appItemSortLhs *, appItemSortRhs *)

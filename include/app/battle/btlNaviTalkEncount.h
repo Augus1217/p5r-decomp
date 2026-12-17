@@ -6,533 +6,349 @@
 #include "app/battle/btlUnitList.h"
 #include "app/field/fldUnitEnemy.h"
 
-struct btlNaviTalkCueActionPackage_tag
+/// Size 0x2C0.
+typedef struct btlNaviTalkCueActionPackage_tag
 {
-    u8 unk0[120];
-    s64 unk78;
-    s64 unk80;
-    u8 unk88[136];
-    s64 unk110;
-    u8 unk118[24];
-    s64 unk130;
-    u8 unk138[324];
-    s32 unk27c;
-    u8 unk280[16];
-    s32 unk290;
-    u8 unk294[36];
-    s32 unk2b8;
-    u8 unk2bc[4];
-};
-SIZE_ASSERT(btlNaviTalkCueActionPackage_tag, 704);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk78, 120);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk80, 128);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk88, 136);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk110, 272);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk118, 280);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk130, 304);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk138, 312);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk27c, 636);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk280, 640);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk290, 656);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk294, 660);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk2b8, 696);
-OFFSET_ASSERT(btlNaviTalkCueActionPackage_tag, unk2bc, 700);
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+    s64 unk80; ///< 0x80
+    u8 unk88[136]; ///< 0x88
+    s64 unk110; ///< 0x110
+    u8 unk118[24]; ///< 0x118
+    s64 unk130; ///< 0x130
+    u8 unk138[324]; ///< 0x138
+    s32 unk27c; ///< 0x27C
+    u8 unk280[16]; ///< 0x280
+    s32 unk290; ///< 0x290
+    u8 unk294[36]; ///< 0x294
+    s32 unk2b8; ///< 0x2B8
+    u8 unk2bc[4]; ///< 0x2BC
+} btlNaviTalkCueActionPackage;
+SIZE_ASSERT(btlNaviTalkCueActionPackage, 704);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk78, 120);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk80, 128);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk88, 136);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk110, 272);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk118, 280);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk130, 304);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk138, 312);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk27c, 636);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk280, 640);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk290, 656);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk294, 660);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk2b8, 696);
+OFFSET_ASSERT(btlNaviTalkCueActionPackage, unk2bc, 700);
 
-struct btlNaviTalkCueActionParam_tag
+/// Size 0x38.
+typedef struct btlNaviTalkCueActionParam_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-    s32 unk10;
-    u8 unk14[20];
-    s64 unk28;
-    s64 unk30;
-};
-SIZE_ASSERT(btlNaviTalkCueActionParam_tag, 56);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk8, 8);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk10, 16);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk14, 20);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk28, 40);
-OFFSET_ASSERT(btlNaviTalkCueActionParam_tag, unk30, 48);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[20]; ///< 0x14
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+} btlNaviTalkCueActionParam;
+SIZE_ASSERT(btlNaviTalkCueActionParam, 56);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk8, 8);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk10, 16);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk14, 20);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk28, 40);
+OFFSET_ASSERT(btlNaviTalkCueActionParam, unk30, 48);
 
-struct btlNaviTalkCueAilmentPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueAilmentPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueAilmentPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueAilmentPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueAilmentPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueAilmentPackage;
+SIZE_ASSERT(btlNaviTalkCueAilmentPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueAilmentPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueAilmentPackage, unk26c, 624);
 
-struct btlNaviTalkCueBuffPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueBuffPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueBuffPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueBuffPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueBuffPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueBuffPackage;
+SIZE_ASSERT(btlNaviTalkCueBuffPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueBuffPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueBuffPackage, unk26c, 624);
 
-struct btlNaviTalkCueBuffParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueBuffParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueBuffParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueBuffParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueBuffParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueBuffParam;
+SIZE_ASSERT(btlNaviTalkCueBuffParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueBuffParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueBuffParam, pUnit, 8);
 
-struct btlNaviTalkCueByFlagPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueByFlagPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueByFlagPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueByFlagPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueByFlagPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueByFlagPackage;
+SIZE_ASSERT(btlNaviTalkCueByFlagPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueByFlagPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueByFlagPackage, unk26c, 624);
 
-struct btlNaviTalkCueByFlagParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueByFlagParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueByFlagParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueByFlagParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueByFlagParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueByFlagParam;
+SIZE_ASSERT(btlNaviTalkCueByFlagParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueByFlagParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueByFlagParam, pUnit, 8);
 
-struct btlNaviTalkCueByUnitPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueByUnitPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueByUnitPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueByUnitPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueByUnitPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueByUnitPackage;
+SIZE_ASSERT(btlNaviTalkCueByUnitPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueByUnitPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueByUnitPackage, unk26c, 624);
 
-struct btlNaviTalkCueByUnitParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueByUnitParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueByUnitParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueByUnitParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueByUnitParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueByUnitParam;
+SIZE_ASSERT(btlNaviTalkCueByUnitParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueByUnitParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueByUnitParam, pUnit, 8);
 
-struct btlNaviTalkCueDamagePackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueDamagePackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueDamagePackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueDamagePackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueDamagePackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueDamagePackage;
+SIZE_ASSERT(btlNaviTalkCueDamagePackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueDamagePackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueDamagePackage, unk26c, 624);
 
-struct btlNaviTalkCueDamageParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueDamageParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueDamageParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueDamageParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueDamageParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueDamageParam;
+SIZE_ASSERT(btlNaviTalkCueDamageParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueDamageParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueDamageParam, pUnit, 8);
 
-struct btlNaviTalkCueFieldParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueFieldParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueFieldParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueFieldParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueFieldParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueFieldParam;
+SIZE_ASSERT(btlNaviTalkCueFieldParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueFieldParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueFieldParam, pUnit, 8);
 
-struct btlNaviTalkCueFinishPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueFinishPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueFinishPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueFinishPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueFinishPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueFinishPackage;
+SIZE_ASSERT(btlNaviTalkCueFinishPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueFinishPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueFinishPackage, unk26c, 624);
 
-struct btlNaviTalkCueHealPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueHealPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueHealPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueHealPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueHealPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueHealPackage;
+SIZE_ASSERT(btlNaviTalkCueHealPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueHealPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueHealPackage, unk26c, 624);
 
-struct btlNaviTalkCueHealParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueHealParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueHealParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueHealParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueHealParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueHealParam;
+SIZE_ASSERT(btlNaviTalkCueHealParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueHealParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueHealParam, pUnit, 8);
 
-struct btlNaviTalkCueMemberParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueMemberParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueMemberParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueMemberParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueMemberParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueMemberParam;
+SIZE_ASSERT(btlNaviTalkCueMemberParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueMemberParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueMemberParam, pUnit, 8);
 
-struct btlNaviTalkCueResultParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueResultParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueResultParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueResultParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueResultParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueResultParam;
+SIZE_ASSERT(btlNaviTalkCueResultParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueResultParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueResultParam, pUnit, 8);
 
-struct btlNaviTalkCueSimplePackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueSimplePackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueSimplePackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueSimplePackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueSimplePackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueSimplePackage;
+SIZE_ASSERT(btlNaviTalkCueSimplePackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueSimplePackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueSimplePackage, unk26c, 624);
 
-struct btlNaviTalkCueSkillParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueSkillParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueSkillParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueSkillParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueSkillParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueSkillParam;
+SIZE_ASSERT(btlNaviTalkCueSkillParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueSkillParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueSkillParam, pUnit, 8);
 
-struct btlNaviTalkCueTargetPackage_tag
+/// Size 0x278.
+typedef struct btlNaviTalkCueTargetPackage_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkCueTargetPackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkCueTargetPackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueTargetPackage_tag, unk26c, 624);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkCueTargetPackage;
+SIZE_ASSERT(btlNaviTalkCueTargetPackage, 632);
+OFFSET_ASSERT(btlNaviTalkCueTargetPackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueTargetPackage, unk26c, 624);
 
-struct btlNaviTalkCueTargetParam_tag
+/// Size 0x10.
+typedef struct btlNaviTalkCueTargetParam_tag
 {
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkCueTargetParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkCueTargetParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkCueTargetParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkCueTargetParam;
+SIZE_ASSERT(btlNaviTalkCueTargetParam, 16);
+OFFSET_ASSERT(btlNaviTalkCueTargetParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkCueTargetParam, pUnit, 8);
 
-struct btlNaviTalkEncount_fields
+/// Size 0x78.
+class btlNaviTalkEncount : public btlUnitList
 {
-    btlUnitList_fields base;
-};
-SIZE_ASSERT(btlNaviTalkEncount_fields, 112);
-OFFSET_ASSERT(btlNaviTalkEncount_fields, base, 0);
-
-struct btlNaviTalkEncount
-{
-    btlNaviTalkEncount_fields fields;
-    virtual ~btlNaviTalkEncount();
-    virtual void RequestBattleStart(btl_Package*a0, char a1, long double a2);
-    virtual s64 RequestRandomCue(btlNaviTalkRandomCuePackage_tag*a0);
-    virtual s64 RequestCueByMode(btlNaviTalkCueByModePackage_tag*a0);
-    virtual void RequestCueByFlag(btlNaviTalkCueByFlagPackage_tag*a0, btlNaviTalkCueByFlagParam_tag*a1, short a2, __n128 a3);
-    virtual void RequestUnitJoin(fldFieldState_tag*a0, btlNaviTalkUnitJoinParam_tag*a1, short a2);
-    virtual void RequestCueByUnit(btlNaviTalkCueByUnitPackage_tag*a0, btlNaviTalkCueByUnitParam_tag*a1, short a2, __n128 a3);
-    virtual s64 RequestCueSimple(btlNaviTalkCueSimplePackage_tag*a0);
-    virtual void RequestCueTarget(btlNaviTalkCueTargetPackage_tag*a0, btlNaviTalkCueTargetParam_tag*a1);
-    virtual void RequestCueSkill(long a0, btlNaviTalkCueSkillParam_tag*a1);
-    virtual s64 RequestCueAction(long a0, long a1);
-    virtual void OnReset();
-    virtual void RequestCueResult(btl_Package*a0, long a1, short a2, long double a3);
-    virtual void RequestCueMember(btl_Package*a0, btlNaviTalkCueMemberParam_tag*a1, unsigned short a2);
-    virtual s64 RequestCueAilment(btlNaviTalkCueAilmentPackage_tag*a0);
-    virtual void RequestCueDamage(btlNaviTalkCueDamagePackage_tag*a0, btlNaviTalkCueDamageParam_tag*a1);
-    virtual void RequestCueHeal(btlNaviTalkCueHealPackage_tag*a0, btlNaviTalkCueHealParam_tag*a1);
-    virtual void RequestCueBuff(btlNaviTalkCueBuffPackage_tag*a0, btlNaviTalkCueBuffParam_tag*a1);
-    virtual s64 RequestCueEnd(btl_Package*a0);
-    virtual void RequestCueField(fldFieldState_tag*a0, btlNaviTalkCueFieldParam_tag*a1);
-    virtual s64 RequestCueFinish(btlNaviTalkCueFinishPackage_tag*a0);
+public:
+    virtual s64 TryInfoSupport(u16 a0);
+    ~btlNaviTalkEncount();
+    void RequestBattleStart(btl::Package *a0, char a1, long double a2);
+    s64 RequestRandomCue(btlNaviTalkRandomCuePackage *a0);
+    s64 RequestCueByMode(btlNaviTalkCueByModePackage *a0);
+    void RequestCueByFlag(btlNaviTalkCueByFlagPackage *a0, btlNaviTalkCueByFlagParam *a1, short a2, __n128 a3);
+    void RequestUnitJoin(fldFieldState *a0, btlNaviTalkUnitJoinParam *a1, short a2);
+    void RequestCueByUnit(btlNaviTalkCueByUnitPackage *a0, btlNaviTalkCueByUnitParam *a1, short a2, __n128 a3);
+    s64 RequestCueSimple(btlNaviTalkCueSimplePackage *a0);
+    void RequestCueTarget(btlNaviTalkCueTargetPackage *a0, btlNaviTalkCueTargetParam *a1);
+    void RequestCueSkill(long a0, btlNaviTalkCueSkillParam *a1);
+    s64 RequestCueAction(long a0, long a1);
+    void OnReset();
+    void RequestCueResult(btl::Package *a0, long a1, short a2, long double a3);
+    void RequestCueMember(btl::Package *a0, btlNaviTalkCueMemberParam *a1, unsigned short a2);
+    s64 RequestCueAilment(btlNaviTalkCueAilmentPackage *a0);
+    void RequestCueDamage(btlNaviTalkCueDamagePackage *a0, btlNaviTalkCueDamageParam *a1);
+    void RequestCueHeal(btlNaviTalkCueHealPackage *a0, btlNaviTalkCueHealParam *a1);
+    void RequestCueBuff(btlNaviTalkCueBuffPackage *a0, btlNaviTalkCueBuffParam *a1);
+    s64 RequestCueEnd(btl::Package *a0);
+    void RequestCueField(fldFieldState *a0, btlNaviTalkCueFieldParam *a1);
+    s64 RequestCueFinish(btlNaviTalkCueFinishPackage *a0);
 };
 SIZE_ASSERT(btlNaviTalkEncount, 120);
-OFFSET_ASSERT(btlNaviTalkEncount, fields, 8);
 
-struct btlNaviTalkEncount_vtbl
+/// Size 0x38.
+typedef struct btlNaviTalkQueueBlock_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*RequestBattleStart)(void);
-    s64(*RequestRandomCue)(void);
-    s64(*RequestCueByMode)(void);
-    s64(*RequestCueByFlag)(void);
-    s64(*RequestUnitJoin)(void);
-    s64(*RequestCueByUnit)(void);
-    s64(*RequestCueSimple)(void);
-    s64(*RequestCueTarget)(void);
-    s64(*RequestCueSkill)(void);
-    s64(*RequestCueAction)(void);
-    s64(*OnReset)(void);
-    s64(*RequestCueResult)(void);
-    s64(*RequestCueMember)(void);
-    s64(*RequestCueAilment)(void);
-    s64(*RequestCueDamage)(void);
-    s64(*RequestCueHeal)(void);
-    s64(*RequestCueBuff)(void);
-    s64(*RequestCueEnd)(void);
-    s64(*RequestCueField)(void);
-    s64(*RequestCueFinish)(void);
-    s64(*UnitClear)(void);
-    s64(*UnitRebuild)(void);
-    s64(*UnitResetMarkedA)(void);
-    s64(*UnitResetMarkedB)(void);
-    s64(*UnitCreateLinked)(void);
-    s64(*UnitCreateMarked)(void);
-    s64(*UnitNoopFirst)(void);
-    s64(*UnitNoopSecond)(void);
-    s64(*UnitSpawnRandomA)(void);
-    s64(*UnitSpawnRandomB)(void);
-    s64(*UnitEnsureSlotA)(void);
-    s64(*UnitEnsureSlotB)(void);
-    s64(*UnitEnsureSlotC)(void);
-    s64(*UnitEnsureSlotD)(void);
-    s64(*UnitEnsureSlotE)(void);
-    s64(*UnitEnsureSlotF)(void);
-    s64(*UnitEnsureSlotG)(void);
-    s64(*UnitEnsureSlotH)(void);
-    s64(*UnitSpawnFlagged)(void);
-    s64(*ApplyPackage)(void);
-    s64(*CreateMarkedAlt)(void);
-    s64(*Nop)(void);
-    s64(*AddEnemyNode)(void);
-    s64(*AddRandNode)(void);
-    s64(*AddUniqueNode)(void);
-    s64(*AddModeNode)(void);
-    s64(*Idle)(void);
-    s64(*Pause)(void);
-    s64(*Resume)(void);
-    s64(*Cancel)(void);
-    s64(*Finish)(void);
-    s64(*Skip)(void);
-    s64(*Commit)(void);
-    s64(*Clear)(void);
-    s64(*AddPairNode)(void);
-    s64(*AddDuoNode)(void);
-    s64(*AddOnceNode)(void);
-    s64(*AddTripleNode)(void);
-    s64(*NewNode)(void);
-    s64(*SelectFormation)(void);
-    s64(*AddCoinNode)(void);
-    s64(*RunActions)(void);
-    s64(*AddChoiceNode)(void);
-    s64(*AddPickNode)(void);
-    s64(*AddStepNode)(void);
-    s64(*ResetAddNode)(void);
-    s64(*Hold)(void);
-    s64(*Wait)(void);
-    s64(*Flush)(void);
-    s64(*ResetAddTripleNode)(void);
-    s64(*ResetAddNodeSet)(void);
-    s64(*ResetAddNodeKind)(void);
-    s64(*PushSupportMsg833)(void);
-    s64(*PushSupportMsg836)(void);
-    s64(*PushSupportMsg839)(void);
-    s64(*PushSupportMsg844)(void);
-    s64(*PushSupportMsg846)(void);
-    s64(*PushSupportMsg848)(void);
-    s64(*PushSupportMsg)(void);
-    s64(*GetRate)(void);
-    s64(*CheckPartySupport908)(void);
-    s64(*CheckPartySupport909)(void);
-    s64(*CheckPartySupport918)(void);
-    s64(*ExecuteAction)(btlActionWork_tag *, btl_action_Participate *);
-    s64(*SelectParticipateSupport86)(void);
-    s64(*SelectParticipateSupport87)(void);
-    s64(*SelectParticipateSupport88)(void);
-    s64(*SelectParticipateSupport89)(void);
-    s64(*SelectParticipateSupport90)(void);
-    s64(*SelectParticipateSupport91)(void);
-    s64(*SelectParticipateSupport92)(void);
-    s64(*CheckSupport)(btlActionWorkHeader_tag *, u64 *);
-    s64(*SelectParticipateSupport94)(void);
-    bool(*CheckActionUnit)(fldFieldState_tag *, u16, u16);
-    s64(*PushMsg)(void);
-    s64(*PushMsgRand)(void);
-    s64(*TryInfoSupport)(btlSupportCheckCtx_tag *, u16);
-};
-SIZE_ASSERT(btlNaviTalkEncount_vtbl, 792);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, dtor, 0);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestBattleStart, 16);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestRandomCue, 24);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueByMode, 32);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueByFlag, 40);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestUnitJoin, 48);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueByUnit, 56);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueSimple, 64);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueTarget, 72);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueSkill, 80);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueAction, 88);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, OnReset, 96);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueResult, 104);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueMember, 112);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueAilment, 120);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueDamage, 128);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueHeal, 136);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueBuff, 144);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueEnd, 152);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueField, 160);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RequestCueFinish, 168);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitClear, 176);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitRebuild, 184);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitResetMarkedA, 192);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitResetMarkedB, 200);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitCreateLinked, 208);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitCreateMarked, 216);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitNoopFirst, 224);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitNoopSecond, 232);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitSpawnRandomA, 240);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitSpawnRandomB, 248);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotA, 256);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotB, 264);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotC, 272);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotD, 280);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotE, 288);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotF, 296);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotG, 304);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitEnsureSlotH, 312);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, UnitSpawnFlagged, 320);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ApplyPackage, 328);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CreateMarkedAlt, 336);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Nop, 344);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddEnemyNode, 352);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddRandNode, 360);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddUniqueNode, 368);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddModeNode, 376);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Idle, 384);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Pause, 392);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Resume, 400);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Cancel, 408);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Finish, 416);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Skip, 424);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Commit, 432);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Clear, 440);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddPairNode, 448);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddDuoNode, 456);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddOnceNode, 464);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddTripleNode, 472);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, NewNode, 480);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectFormation, 488);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddCoinNode, 496);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, RunActions, 504);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddChoiceNode, 512);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddPickNode, 520);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, AddStepNode, 528);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ResetAddNode, 536);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Hold, 544);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Wait, 552);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, Flush, 560);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ResetAddTripleNode, 568);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ResetAddNodeSet, 576);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ResetAddNodeKind, 584);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg833, 592);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg836, 600);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg839, 608);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg844, 616);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg846, 624);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg848, 632);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushSupportMsg, 640);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, GetRate, 648);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CheckPartySupport908, 656);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CheckPartySupport909, 664);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CheckPartySupport918, 672);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, ExecuteAction, 680);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport86, 688);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport87, 696);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport88, 704);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport89, 712);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport90, 720);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport91, 728);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport92, 736);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CheckSupport, 744);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, SelectParticipateSupport94, 752);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, CheckActionUnit, 760);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushMsg, 768);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, PushMsgRand, 776);
-OFFSET_ASSERT(btlNaviTalkEncount_vtbl, TryInfoSupport, 784);
+    s64 pVtbl; ///< 0x0
+    s64 pAllocator; ///< 0x8
+    s64 pNode; ///< 0x10
+    u8 unk18[24]; ///< 0x18
+    s64 pTail; ///< 0x30
+} btlNaviTalkQueueBlock;
+SIZE_ASSERT(btlNaviTalkQueueBlock, 56);
+OFFSET_ASSERT(btlNaviTalkQueueBlock, pVtbl, 0);
+OFFSET_ASSERT(btlNaviTalkQueueBlock, pAllocator, 8);
+OFFSET_ASSERT(btlNaviTalkQueueBlock, pNode, 16);
+OFFSET_ASSERT(btlNaviTalkQueueBlock, unk18, 24);
+OFFSET_ASSERT(btlNaviTalkQueueBlock, pTail, 48);
 
-struct btlNaviTalkQueueBlock_tag
+/// Size 0x278.
+typedef struct btlNaviTalkRandomCuePackage_tag
 {
-    u8 unk0[8];
-    s64 pAllocator;
-    s64 pNode;
-    u8 unk18[24];
-    s64 pTail;
-};
-SIZE_ASSERT(btlNaviTalkQueueBlock_tag, 56);
-OFFSET_ASSERT(btlNaviTalkQueueBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkQueueBlock_tag, pAllocator, 8);
-OFFSET_ASSERT(btlNaviTalkQueueBlock_tag, pNode, 16);
-OFFSET_ASSERT(btlNaviTalkQueueBlock_tag, unk18, 24);
-OFFSET_ASSERT(btlNaviTalkQueueBlock_tag, pTail, 48);
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlNaviTalkRandomCuePackage;
+SIZE_ASSERT(btlNaviTalkRandomCuePackage, 632);
+OFFSET_ASSERT(btlNaviTalkRandomCuePackage, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkRandomCuePackage, unk26c, 624);
 
-struct btlNaviTalkRandomCuePackage_tag
+/// Size 0x38.
+typedef struct btlNaviTalkStateBlock_tag
 {
-    u8 unk0[620];
-    u8 pad_26c[4];
-    s64 unk26c;
-};
-SIZE_ASSERT(btlNaviTalkRandomCuePackage_tag, 632);
-OFFSET_ASSERT(btlNaviTalkRandomCuePackage_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkRandomCuePackage_tag, unk26c, 624);
+    _A100CA3BDB1E4B3DA18370AC920F8D8E unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    _055B979D277805594691668546E814ED unk10; ///< 0x10
+    s32 unk18; ///< 0x18
+    s32 unk1c; ///< 0x1C
+    s32 unk20; ///< 0x20
+    s16 unk24; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    s64 unk28; ///< 0x28
+    s16 unk30; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    s32 unk34; ///< 0x34
+} btlNaviTalkStateBlock;
+SIZE_ASSERT(btlNaviTalkStateBlock, 56);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk8, 8);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk10, 16);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk18, 24);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk1c, 28);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk20, 32);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk24, 36);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk26, 38);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk28, 40);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk30, 48);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk32, 50);
+OFFSET_ASSERT(btlNaviTalkStateBlock, unk34, 52);
 
-struct btlNaviTalkStateBlock_tag
+/// Size 0x10.
+typedef struct btlNaviTalkUnitJoinParam_tag
 {
-    _A100CA3BDB1E4B3DA18370AC920F8D8E unk0;
-    s64 unk8;
-    _055B979D277805594691668546E814ED unk10;
-    s32 unk18;
-    s32 unk1c;
-    s32 unk20;
-    s16 unk24;
-    u8 unk26[2];
-    s64 unk28;
-    s16 unk30;
-    u8 unk32[2];
-    s32 unk34;
-};
-SIZE_ASSERT(btlNaviTalkStateBlock_tag, 56);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk8, 8);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk10, 16);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk18, 24);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk1c, 28);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk20, 32);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk24, 36);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk26, 38);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk28, 40);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk30, 48);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk32, 50);
-OFFSET_ASSERT(btlNaviTalkStateBlock_tag, unk34, 52);
-
-struct btlNaviTalkUnitJoinParam_tag
-{
-    u8 unk0[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlNaviTalkUnitJoinParam_tag, 16);
-OFFSET_ASSERT(btlNaviTalkUnitJoinParam_tag, unk0, 0);
-OFFSET_ASSERT(btlNaviTalkUnitJoinParam_tag, pUnit, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlNaviTalkUnitJoinParam;
+SIZE_ASSERT(btlNaviTalkUnitJoinParam, 16);
+OFFSET_ASSERT(btlNaviTalkUnitJoinParam, unk0, 0);
+OFFSET_ASSERT(btlNaviTalkUnitJoinParam, pUnit, 8);

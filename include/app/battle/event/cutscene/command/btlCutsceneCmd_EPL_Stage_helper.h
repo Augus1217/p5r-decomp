@@ -4,203 +4,176 @@
 #include "forward.h"
 
 namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Ex_comb_fields
+/// Size 0xD0.
+class CutsceneCmd_EPL_Ex_comb
 {
-    s64 m_pPackage;
-    s32 m_Type;
-    u8 m_unk14[16];
-    s32 m_Flags;
-    u8 m_unk28[24];
-    btlCutsceneCombEplHandle_tag *m_pHandle;
-    s64 m_pBuffer;
-    s64 m_Data;
-    s64 m_pEplPath;
-    s64 m_pNode;
-    s64 m_Index;
-    s64 m_Count;
-    s64 m_Timer;
-    s16 m_Id;
-    u8 m_bActive;
-    u8 m_unk83[5];
-    s64 m_pTarget;
-    s64 m_pPrev;
-    s64 m_pNext;
-    s64 m_Value;
-    u8 m_bLoop;
-    u8 m_unka9[23];
-    s64 m_Scale;
-    s32 m_UnitId;
-    u8 m_unkcc[4];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, 200);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pPackage, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Type, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_unk14, 12);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Flags, 28);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_unk28, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pHandle, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pBuffer, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Data, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pEplPath, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pNode, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Index, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Count, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Timer, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Id, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_bActive, 122);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_unk83, 123);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pTarget, 128);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pPrev, 136);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_pNext, 144);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Value, 152);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_bLoop, 160);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_unka9, 161);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_Scale, 184);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_UnitId, 192);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_fields, m_unkcc, 196);
+public:
+    s64 m_pPackage; ///< 0x8
+    s32 m_Type; ///< 0x10
+    u8 m_unk14[16]; ///< 0x14
+    s32 m_Flags; ///< 0x24
+    u8 m_unk28[24]; ///< 0x28
+    btlCutsceneCombEplHandle *m_pHandle; ///< 0x40
+    s64 m_pBuffer; ///< 0x48
+    s64 m_Data; ///< 0x50
+    s64 m_pEplPath; ///< 0x58
+    s64 m_pNode; ///< 0x60
+    s64 m_Index; ///< 0x68
+    s64 m_Count; ///< 0x70
+    s64 m_Timer; ///< 0x78
+    s16 m_Id; ///< 0x80
+    u8 m_bActive; ///< 0x82
+    u8 m_unk83[5]; ///< 0x83
+    s64 m_pTarget; ///< 0x88
+    s64 m_pPrev; ///< 0x90
+    s64 m_pNext; ///< 0x98
+    s64 m_Value; ///< 0xA0
+    u8 m_bLoop; ///< 0xA8
+    u8 m_unka9[23]; ///< 0xA9
+    s64 m_Scale; ///< 0xC0
+    s32 m_UnitId; ///< 0xC8
+    u8 m_unkcc[4]; ///< 0xCC
 
-namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Ex_comb
-{
-    btl_event_CutsceneCmd_EPL_Ex_comb_fields fields;
     virtual ~CutsceneCmd_EPL_Ex_comb();
+    virtual void Read(btl::event::CutsceneDataHeader *a0);
     virtual void Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(f32 a0);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
+    virtual void EntryEffect();
     CutsceneCmd_EPL_Ex_comb();
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb, 208);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pPackage, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Type, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_unk28, 40);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pHandle, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pBuffer, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Data, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pEplPath, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pNode, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Index, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Count, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Timer, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Id, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_bActive, 130);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_unk83, 131);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pTarget, 136);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pPrev, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_pNext, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Value, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_bLoop, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_unka9, 169);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_Scale, 192);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_UnitId, 200);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Ex_comb, m_unkcc, 204);
 
 namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Ex_comb_vtbl
+/// Size 0xD0.
+class CutsceneCmd_EPL_Stage_helper
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-    void(*EntryEffect)(void);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, 136);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, ReadBaseData, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Ex_comb_vtbl, EntryEffect, 128);
+public:
+    u8 m_unk8[28]; ///< 0x8
+    s8 m_Flags; ///< 0x24
+    u8 m_unk25[1]; ///< 0x25
+    s8 m_bVisible; ///< 0x26
+    u8 m_unk27[91]; ///< 0x27
+    s8 m_bDone; ///< 0x82
+    u8 m_unk83[21]; ///< 0x83
+    btlSmartPointerNode *m_pNode; ///< 0x98
+    gfw::Effect *m_pEffect; ///< 0xA0
+    s8 m_bInited; ///< 0xA8
+    u8 m_unka9[7]; ///< 0xA9
+    f32 m_posX; ///< 0xB0
+    f32 m_posY; ///< 0xB4
+    f32 m_posZ; ///< 0xB8
+    u8 m_unkbc[4]; ///< 0xBC
+    s32 m_Type; ///< 0xC0
+    f32 m_Angle; ///< 0xC4
+    s32 m_HelperId; ///< 0xC8
+    s8 m_bHasMatrix; ///< 0xCC
+    u8 m_unkcd[3]; ///< 0xCD
 
-namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Stage_helper_fields
-{
-    u8 m_unk8[200];
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_fields, 200);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_fields, m_unk8, 0);
-
-namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Stage_helper
-{
-    btl_event_CutsceneCmd_EPL_Stage_helper_fields fields;
     virtual ~CutsceneCmd_EPL_Stage_helper();
-    virtual void Read(void*&a_pData, btl_event_CutsceneDataHeader const*a_pHeader);
-    virtual void Run(btl_event_CutsceneCmdPackage*a0, float a1);
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual void Run(btl::event::CutsceneCmdPackage *a0, float a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
+    virtual void EntryEffect();
     CutsceneCmd_EPL_Stage_helper();
-    static s64 GetMatrixByHelperID(btl_Package const*a0, gfw_Matrix4&a1, unsigned int a2);
+    static s64 GetMatrixByHelperID(btl::Package const*a0, gfw::Matrix4 &a1, unsigned int a2);
 };
 } }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper, 208);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper, fields, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_bVisible, 38);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unk27, 39);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_bDone, 130);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unk83, 131);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_pNode, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_pEffect, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_bInited, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unka9, 169);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_posX, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_posY, 180);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_posZ, 184);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unkbc, 188);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_Type, 192);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_Angle, 196);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_HelperId, 200);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_bHasMatrix, 204);
+OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Stage_helper, m_unkcd, 205);
 
-namespace btl { namespace event { 
-struct CutsceneCmd_EPL_Stage_helper_vtbl
+/// Size 0x10.
+typedef struct btlCutsceneCombEplHandle_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Read)(void **, btl_event_CutsceneDataHeader *);
-    s64(*Load)(void);
-    s64(*IsReady)(void);
-    s64(*IsCallAlready)(void);
-    void(*Run)(btl_event_CutsceneCmdPackage *, f32);
-    s64(*AfterRun)(void);
-    s64(*CutsceneCmd_Base_Run)(void);
-    s64(*Reset)(void);
-    s64(*AfterCall)(void);
-    bool(*IsFinished)(f32);
-    s64(*ExitFromExternal)(void);
-    char(*IsEnd)(f32);
-    s64(*AfterCall_14)(void);
-    void(*ReadBaseData)(void **);
-    void(*EntryEffect)(void);
-};
-} }
-SIZE_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, 136);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, Read, 16);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, Load, 24);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, IsReady, 32);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, IsCallAlready, 40);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, Run, 48);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, AfterRun, 56);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, CutsceneCmd_Base_Run, 64);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, Reset, 72);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, AfterCall, 80);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, IsFinished, 88);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, ExitFromExternal, 96);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, IsEnd, 104);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, AfterCall_14, 112);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, ReadBaseData, 120);
-OFFSET_ASSERT(btl_event_CutsceneCmd_EPL_Stage_helper_vtbl, EntryEffect, 128);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlCutsceneCombEplHandle;
+SIZE_ASSERT(btlCutsceneCombEplHandle, 16);
+OFFSET_ASSERT(btlCutsceneCombEplHandle, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCombEplHandle, unk8, 8);
 
-struct btlCutsceneCombEplHandle_tag
+/// Size 0x2C.
+typedef struct btlEplTransform_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlCutsceneCombEplHandle_tag, 16);
-OFFSET_ASSERT(btlCutsceneCombEplHandle_tag, unk0, 0);
-OFFSET_ASSERT(btlCutsceneCombEplHandle_tag, unk8, 8);
-
-struct btlEplTransform_tag
-{
-    f32 posX;
-    u8 unk4[16];
-    f32 posY;
-    u8 unk18[16];
-    f32 posZ;
-};
-SIZE_ASSERT(btlEplTransform_tag, 44);
-OFFSET_ASSERT(btlEplTransform_tag, posX, 0);
-OFFSET_ASSERT(btlEplTransform_tag, unk4, 4);
-OFFSET_ASSERT(btlEplTransform_tag, posY, 20);
-OFFSET_ASSERT(btlEplTransform_tag, unk18, 24);
-OFFSET_ASSERT(btlEplTransform_tag, posZ, 40);
+    f32 posX; ///< 0x0
+    u8 unk4[16]; ///< 0x4
+    f32 posY; ///< 0x14
+    u8 unk18[16]; ///< 0x18
+    f32 posZ; ///< 0x28
+} btlEplTransform;
+SIZE_ASSERT(btlEplTransform, 44);
+OFFSET_ASSERT(btlEplTransform, posX, 0);
+OFFSET_ASSERT(btlEplTransform, unk4, 4);
+OFFSET_ASSERT(btlEplTransform, posY, 20);
+OFFSET_ASSERT(btlEplTransform, unk18, 24);
+OFFSET_ASSERT(btlEplTransform, posZ, 40);
 
 extern "C" {
-void btlMatrixToQuat(btlEplTransform_tag *a0);
+void btlMatrixToQuat(btlEplTransform *a0);
 }

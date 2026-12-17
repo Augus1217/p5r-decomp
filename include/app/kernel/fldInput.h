@@ -3,79 +3,113 @@
 #include "types.h"
 #include "forward.h"
 
-struct appInputHandle_tag
+/// Size 0x44.
+typedef struct appInputHandle_tag
 {
-    u8 unk0[64];
-    s32 flags;
-};
-SIZE_ASSERT(appInputHandle_tag, 68);
-OFFSET_ASSERT(appInputHandle_tag, unk0, 0);
-OFFSET_ASSERT(appInputHandle_tag, flags, 64);
+    u8 unk0[64]; ///< 0x0
+    s32 flags; ///< 0x40
+} appInputHandle;
+SIZE_ASSERT(appInputHandle, 68);
+OFFSET_ASSERT(appInputHandle, unk0, 0);
+OFFSET_ASSERT(appInputHandle, flags, 64);
 
-struct appInputState_tag
+/// Size 0x3C.
+typedef struct appInputState_tag
 {
-    u8 unk0[56];
-    s32 flags;
-};
-SIZE_ASSERT(appInputState_tag, 60);
-OFFSET_ASSERT(appInputState_tag, unk0, 0);
-OFFSET_ASSERT(appInputState_tag, flags, 56);
+    u8 unk0[56]; ///< 0x0
+    s32 flags; ///< 0x38
+} appInputState;
+SIZE_ASSERT(appInputState, 60);
+OFFSET_ASSERT(appInputState, unk0, 0);
+OFFSET_ASSERT(appInputState, flags, 56);
 
-struct appInputSwitch_tag
+/// Size 0x48.
+typedef struct appInputSwitch_tag
 {
-    u8 unk0[64];
-    s32 bits;
-    u8 unk44[4];
-};
-SIZE_ASSERT(appInputSwitch_tag, 72);
-OFFSET_ASSERT(appInputSwitch_tag, unk0, 0);
-OFFSET_ASSERT(appInputSwitch_tag, bits, 64);
-OFFSET_ASSERT(appInputSwitch_tag, unk44, 68);
+    s64 pVtable; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s8 wrapFn; ///< 0x10
+    u8 unk11[7]; ///< 0x11
+    const char *pName; ///< 0x18
+    s32 isActive; ///< 0x20
+    u8 unk24[16]; ///< 0x24
+    s8 index; ///< 0x34
+    u8 unk35[11]; ///< 0x35
+    s32 bits; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} appInputSwitch;
+SIZE_ASSERT(appInputSwitch, 72);
+OFFSET_ASSERT(appInputSwitch, pVtable, 0);
+OFFSET_ASSERT(appInputSwitch, unk8, 8);
+OFFSET_ASSERT(appInputSwitch, wrapFn, 16);
+OFFSET_ASSERT(appInputSwitch, unk11, 17);
+OFFSET_ASSERT(appInputSwitch, pName, 24);
+OFFSET_ASSERT(appInputSwitch, isActive, 32);
+OFFSET_ASSERT(appInputSwitch, unk24, 36);
+OFFSET_ASSERT(appInputSwitch, index, 52);
+OFFSET_ASSERT(appInputSwitch, unk35, 53);
+OFFSET_ASSERT(appInputSwitch, bits, 64);
+OFFSET_ASSERT(appInputSwitch, unk44, 68);
 
-struct cmpButtonBinding_tag
+/// Size 0x38.
+typedef struct cmpButtonBinding_tag
 {
-    u8 unk0[52];
-    s32 bindingId;
-};
-SIZE_ASSERT(cmpButtonBinding_tag, 56);
-OFFSET_ASSERT(cmpButtonBinding_tag, unk0, 0);
-OFFSET_ASSERT(cmpButtonBinding_tag, bindingId, 52);
+    u8 unk0[16]; ///< 0x0
+    s8 isValid; ///< 0x10
+    u8 unk11[35]; ///< 0x11
+    s32 bindingId; ///< 0x34
+} cmpButtonBinding;
+SIZE_ASSERT(cmpButtonBinding, 56);
+OFFSET_ASSERT(cmpButtonBinding, unk0, 0);
+OFFSET_ASSERT(cmpButtonBinding, isValid, 16);
+OFFSET_ASSERT(cmpButtonBinding, unk11, 17);
+OFFSET_ASSERT(cmpButtonBinding, bindingId, 52);
 
-struct fldInputEntry_tag
+/// Size 0x44.
+typedef struct fldInputEntry_tag
 {
-    u8 unk0[64];
-    s32 enableMask;
-};
-SIZE_ASSERT(fldInputEntry_tag, 68);
-OFFSET_ASSERT(fldInputEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldInputEntry_tag, enableMask, 64);
+    u8 unk0[64]; ///< 0x0
+    s32 enableMask; ///< 0x40
+} fldInputEntry;
+SIZE_ASSERT(fldInputEntry, 68);
+OFFSET_ASSERT(fldInputEntry, unk0, 0);
+OFFSET_ASSERT(fldInputEntry, enableMask, 64);
 
-struct fldInputHandle_tag
+/// Size 0x48.
+typedef struct fldInputHandle_tag
 {
-    u8 unk0[64];
-    s32 flags;
-    u8 unk44[4];
-};
-SIZE_ASSERT(fldInputHandle_tag, 72);
-OFFSET_ASSERT(fldInputHandle_tag, unk0, 0);
-OFFSET_ASSERT(fldInputHandle_tag, flags, 64);
-OFFSET_ASSERT(fldInputHandle_tag, unk44, 68);
+    u8 unk0[16]; ///< 0x0
+    s8 isBound; ///< 0x10
+    u8 unk11[47]; ///< 0x11
+    s32 flags; ///< 0x40
+    u8 unk44[4]; ///< 0x44
+} fldInputHandle;
+SIZE_ASSERT(fldInputHandle, 72);
+OFFSET_ASSERT(fldInputHandle, unk0, 0);
+OFFSET_ASSERT(fldInputHandle, isBound, 16);
+OFFSET_ASSERT(fldInputHandle, unk11, 17);
+OFFSET_ASSERT(fldInputHandle, flags, 64);
+OFFSET_ASSERT(fldInputHandle, unk44, 68);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void utlStringAssign(fldSwitchKeyList_tag *a0, s64 *a1);
-void fldButtonBindingSetSlot(cmpButtonBinding_tag *a0, s32 a1);
-void fldInputHandleEnable(fldInputHandle_tag *a0);
-void fldInputEntryClearFlagBit(fldInputEntry_tag *a0, char a1);
-void fldInputHandleDisable(fldInputHandle_tag *a0);
-void fldInputHandleSetEnable(fldInputHandle_tag *a0, char a1);
-bool appInputStateTestButton(appInputState_tag *a0, s32 a1);
-s64 appInputSwitchGetBit(appInputSwitch_tag *a0, char a1);
-void appInputHandleSetBit(appInputHandle_tag *a0, char a1, char a2);
+void utlStringAssign(fldSwitchKeyList *a0, s64 *a1);
+void fldButtonBindingSetSlot(cmpButtonBinding *a0, s32 a1);
+void fldInputHandleEnable(fldInputHandle *a0);
+void fldInputEntryClearFlagBit(fldInputEntry *a0, char a1);
+void fldInputHandleDisable(fldInputHandle *a0);
+void fldInputHandleSetEnable(fldInputHandle *a0, char a1);
+bool appInputStateTestButton(appInputState *a0, s32 a1);
+s64 appInputSwitchGetBit(appInputSwitch *a0, char a1);
+void appInputHandleSetBit(appInputHandle *a0, char a1, char a2);
 void appEmptyFuncA(s64 a0);
 void appEmptyFuncB(s64 a0);
-f32 *fldSelectRectCalcBounds(f32 *a0, gameRainTexture_tag *a1);
+#ifdef __cplusplus
+f32 *fldSelectRectCalcBounds(f32 *a0, gameRainTexture_t *a1);
+#else
+f32 *fldSelectRectCalcBounds(f32 *a0, void *a1);
+#endif
 #ifdef __cplusplus
 }
 #endif

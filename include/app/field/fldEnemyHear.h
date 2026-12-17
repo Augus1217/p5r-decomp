@@ -3,524 +3,560 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldCounterResetCtx_tag
+/// Size 0x670.
+typedef struct fldCounterResetCtx_tag
 {
-    u8 unk0[1640];
-    s64 pLocal;
-};
-SIZE_ASSERT(fldCounterResetCtx_tag, 1648);
-OFFSET_ASSERT(fldCounterResetCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldCounterResetCtx_tag, pLocal, 1640);
+    u8 unk0[1640]; ///< 0x0
+    s64 pLocal; ///< 0x668
+} fldCounterResetCtx;
+SIZE_ASSERT(fldCounterResetCtx, 1648);
+OFFSET_ASSERT(fldCounterResetCtx, unk0, 0);
+OFFSET_ASSERT(fldCounterResetCtx, pLocal, 1640);
 
-struct fldEmyMiscUnit_tag
+/// Size 0x6A8.
+typedef struct fldEmyMiscUnit_tag
 {
-    u8 unk0[1496];
-    s64 pTask;
-    u8 unk5e0[136];
-    s64 pWork;
-    u8 unk670[52];
-    f32 range;
-};
-SIZE_ASSERT(fldEmyMiscUnit_tag, 1704);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, pTask, 1496);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, unk5e0, 1504);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, pWork, 1640);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, unk670, 1648);
-OFFSET_ASSERT(fldEmyMiscUnit_tag, range, 1700);
+    u8 unk0[1496]; ///< 0x0
+    s64 pTask; ///< 0x5D8
+    u8 unk5e0[136]; ///< 0x5E0
+    s64 pWork; ///< 0x668
+    u8 unk670[52]; ///< 0x670
+    f32 range; ///< 0x6A4
+} fldEmyMiscUnit;
+SIZE_ASSERT(fldEmyMiscUnit, 1704);
+OFFSET_ASSERT(fldEmyMiscUnit, unk0, 0);
+OFFSET_ASSERT(fldEmyMiscUnit, pTask, 1496);
+OFFSET_ASSERT(fldEmyMiscUnit, unk5e0, 1504);
+OFFSET_ASSERT(fldEmyMiscUnit, pWork, 1640);
+OFFSET_ASSERT(fldEmyMiscUnit, unk670, 1648);
+OFFSET_ASSERT(fldEmyMiscUnit, range, 1700);
 
-struct fldEnemyActor_tag
+/// Size 0x670.
+typedef struct fldEnemyActor_tag
 {
-    s64 unk0;
-    s64 unk8;
-    s64 unk10;
-    u8 unk18[8];
-    s64 unk20;
-    s64 unk28;
-    s64 unk30;
-    s64 unk38;
-    s64 unk40;
-    s64 unk48;
-    s64 unk50;
-    s64 unk58;
-    s64 unk60;
-    u8 unk68[156];
-    f32 unk104;
-    f32 unk108;
-    f32 unk10c;
-    f32 unk110;
-    f32 unk114;
-    f32 unk118;
-    f32 unk11c;
-    u8 unk120[4];
-    f32 unk124;
-    u8 unk128[8];
-    s64 unk130;
-    s16 unk138;
-    s16 unk13a;
-    s32 unk13c;
-    u8 unk140[4];
-    s32 unk144;
-    f32 unk148;
-    u8 unk14c;
-    u8 unk14d[1];
-    s16 unk14e;
-    u8 unk150[4];
-    f32 unk154;
-    u8 unk158;
-    u8 unk159;
-    u8 unk15a[10];
-    s32 unk164;
-    u8 unk168[4];
-    f32 unk16c;
-    f32 unk170;
-    u8 unk174[4];
-    s64 unk178;
-    s32 unk180;
-    s32 unk184;
-    u8 unk188[8];
-    s32 unk190;
-    s32 unk194;
-    s32 unk198;
-    u8 unk19c[4];
-    s32 unk1a0;
-    s32 unk1a4;
-    s32 unk1a8;
-    u8 unk1ac[8];
-    s32 unk1b4;
-    u8 unk1b8[4];
-    s32 unk1bc;
-    u8 unk1c0[36];
-    f32 unk1e4;
-    u8 unk1e8[12];
-    f32 unk1f4;
-    u8 unk1f8[12];
-    s32 unk204;
-    u8 unk208[18];
-    s16 unk21a;
-    u8 unk21c[4];
-    s64 unk220;
-    s64 unk228;
-    s64 unk230;
-    s64 unk238;
-    u8 unk240[76];
-    s16 unk28c;
-    u8 unk28e[5];
-    u8 unk293;
-    u8 unk294[16];
-    f32 unk2a4;
-    f32 unk2a8;
-    u8 unk2ac[8];
-    f32 unk2b4;
-    f32 unk2b8;
-    u8 unk2bc[4];
-    s32 unk2c0;
-    f32 unk2c4;
-    s32 unk2c8;
-    s32 unk2cc;
-    u8 unk2d0[4];
-    s32 unk2d4;
-    u8 unk2d8[12];
-    s16 unk2e4;
-    u8 unk2e6[10];
-    s32 unk2f0;
-    u8 unk2f4[8];
-    s32 unk2fc;
-    s32 unk300;
-    u8 unk304[12];
-    s32 unk310;
-    u8 unk314[52];
-    f32 unk348;
-    u8 unk34c[68];
-    s32 unk390;
-    u8 unk394[48];
-    s32 unk3c4;
-    s32 unk3c8;
-    u8 unk3cc[16];
-    s32 unk3dc;
-    u8 unk3e0[8];
-    s32 unk3e8;
-    u8 unk3ec[4];
-    s64 unk3f0;
-    u8 unk3f8[16];
-    s64 unk408;
-    s64 unk410;
-    s64 unk418;
-    s64 unk420;
-    s64 unk428;
-    s64 unk430;
-    s64 unk438;
-    s64 unk440;
-    f32 unk448;
-    u8 unk44c[4];
-    s16 unk450;
-    u8 unk452[14];
-    f32 unk460;
-    u8 unk464[8];
-    f32 unk46c;
-    f32 unk470;
-    f32 unk474;
-    u8 unk478[8];
-    s32 unk480;
-    f32 unk484;
-    f32 unk488;
-    f32 unk48c;
-    u8 unk490[12];
-    f32 unk49c;
-    u8 unk4a0[16];
-    s32 unk4b0;
-    u8 unk4b4[156];
-    f32 unk550;
-    u8 unk554[2];
-    u8 unk556;
-    u8 unk557;
-    f32 unk558;
-    s32 unk55c;
-    u8 unk560[68];
-    s16 unk5a4;
-    s16 unk5a6;
-    u8 unk5a8[16];
-    s64 unk5b8;
-    u8 unk5c0[24];
-    fldEnemySightWork_tag *pSight;
-    u8 unk5e0[20];
-    f32 unk5f4;
-    s32 unk5f8;
-    u8 unk5fc[4];
-    f32 unk600;
-    u8 unk604[12];
-    f32 unk610;
-    f32 unk614;
-    u8 unk618[12];
-    s32 unk624;
-    s32 unk628;
-    u8 unk62c[14];
-    s16 unk63a;
-    u8 unk63c[12];
-    s64 unk648;
-    s64 unk650;
-    u8 unk658[16];
-    fldEnemyLocal_tag *pLocal;
-};
-SIZE_ASSERT(fldEnemyActor_tag, 1648);
-OFFSET_ASSERT(fldEnemyActor_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyActor_tag, unk8, 8);
-OFFSET_ASSERT(fldEnemyActor_tag, unk10, 16);
-OFFSET_ASSERT(fldEnemyActor_tag, unk18, 24);
-OFFSET_ASSERT(fldEnemyActor_tag, unk20, 32);
-OFFSET_ASSERT(fldEnemyActor_tag, unk28, 40);
-OFFSET_ASSERT(fldEnemyActor_tag, unk30, 48);
-OFFSET_ASSERT(fldEnemyActor_tag, unk38, 56);
-OFFSET_ASSERT(fldEnemyActor_tag, unk40, 64);
-OFFSET_ASSERT(fldEnemyActor_tag, unk48, 72);
-OFFSET_ASSERT(fldEnemyActor_tag, unk50, 80);
-OFFSET_ASSERT(fldEnemyActor_tag, unk58, 88);
-OFFSET_ASSERT(fldEnemyActor_tag, unk60, 96);
-OFFSET_ASSERT(fldEnemyActor_tag, unk68, 104);
-OFFSET_ASSERT(fldEnemyActor_tag, unk104, 260);
-OFFSET_ASSERT(fldEnemyActor_tag, unk108, 264);
-OFFSET_ASSERT(fldEnemyActor_tag, unk10c, 268);
-OFFSET_ASSERT(fldEnemyActor_tag, unk110, 272);
-OFFSET_ASSERT(fldEnemyActor_tag, unk114, 276);
-OFFSET_ASSERT(fldEnemyActor_tag, unk118, 280);
-OFFSET_ASSERT(fldEnemyActor_tag, unk11c, 284);
-OFFSET_ASSERT(fldEnemyActor_tag, unk120, 288);
-OFFSET_ASSERT(fldEnemyActor_tag, unk124, 292);
-OFFSET_ASSERT(fldEnemyActor_tag, unk128, 296);
-OFFSET_ASSERT(fldEnemyActor_tag, unk130, 304);
-OFFSET_ASSERT(fldEnemyActor_tag, unk138, 312);
-OFFSET_ASSERT(fldEnemyActor_tag, unk13a, 314);
-OFFSET_ASSERT(fldEnemyActor_tag, unk13c, 316);
-OFFSET_ASSERT(fldEnemyActor_tag, unk140, 320);
-OFFSET_ASSERT(fldEnemyActor_tag, unk144, 324);
-OFFSET_ASSERT(fldEnemyActor_tag, unk148, 328);
-OFFSET_ASSERT(fldEnemyActor_tag, unk14c, 332);
-OFFSET_ASSERT(fldEnemyActor_tag, unk14d, 333);
-OFFSET_ASSERT(fldEnemyActor_tag, unk14e, 334);
-OFFSET_ASSERT(fldEnemyActor_tag, unk150, 336);
-OFFSET_ASSERT(fldEnemyActor_tag, unk154, 340);
-OFFSET_ASSERT(fldEnemyActor_tag, unk158, 344);
-OFFSET_ASSERT(fldEnemyActor_tag, unk159, 345);
-OFFSET_ASSERT(fldEnemyActor_tag, unk15a, 346);
-OFFSET_ASSERT(fldEnemyActor_tag, unk164, 356);
-OFFSET_ASSERT(fldEnemyActor_tag, unk168, 360);
-OFFSET_ASSERT(fldEnemyActor_tag, unk16c, 364);
-OFFSET_ASSERT(fldEnemyActor_tag, unk170, 368);
-OFFSET_ASSERT(fldEnemyActor_tag, unk174, 372);
-OFFSET_ASSERT(fldEnemyActor_tag, unk178, 376);
-OFFSET_ASSERT(fldEnemyActor_tag, unk180, 384);
-OFFSET_ASSERT(fldEnemyActor_tag, unk184, 388);
-OFFSET_ASSERT(fldEnemyActor_tag, unk188, 392);
-OFFSET_ASSERT(fldEnemyActor_tag, unk190, 400);
-OFFSET_ASSERT(fldEnemyActor_tag, unk194, 404);
-OFFSET_ASSERT(fldEnemyActor_tag, unk198, 408);
-OFFSET_ASSERT(fldEnemyActor_tag, unk19c, 412);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1a0, 416);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1a4, 420);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1a8, 424);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1ac, 428);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1b4, 436);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1b8, 440);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1bc, 444);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1c0, 448);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1e4, 484);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1e8, 488);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1f4, 500);
-OFFSET_ASSERT(fldEnemyActor_tag, unk1f8, 504);
-OFFSET_ASSERT(fldEnemyActor_tag, unk204, 516);
-OFFSET_ASSERT(fldEnemyActor_tag, unk208, 520);
-OFFSET_ASSERT(fldEnemyActor_tag, unk21a, 538);
-OFFSET_ASSERT(fldEnemyActor_tag, unk21c, 540);
-OFFSET_ASSERT(fldEnemyActor_tag, unk220, 544);
-OFFSET_ASSERT(fldEnemyActor_tag, unk228, 552);
-OFFSET_ASSERT(fldEnemyActor_tag, unk230, 560);
-OFFSET_ASSERT(fldEnemyActor_tag, unk238, 568);
-OFFSET_ASSERT(fldEnemyActor_tag, unk240, 576);
-OFFSET_ASSERT(fldEnemyActor_tag, unk28c, 652);
-OFFSET_ASSERT(fldEnemyActor_tag, unk28e, 654);
-OFFSET_ASSERT(fldEnemyActor_tag, unk293, 659);
-OFFSET_ASSERT(fldEnemyActor_tag, unk294, 660);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2a4, 676);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2a8, 680);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2ac, 684);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2b4, 692);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2b8, 696);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2bc, 700);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2c0, 704);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2c4, 708);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2c8, 712);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2cc, 716);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2d0, 720);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2d4, 724);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2d8, 728);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2e4, 740);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2e6, 742);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2f0, 752);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2f4, 756);
-OFFSET_ASSERT(fldEnemyActor_tag, unk2fc, 764);
-OFFSET_ASSERT(fldEnemyActor_tag, unk300, 768);
-OFFSET_ASSERT(fldEnemyActor_tag, unk304, 772);
-OFFSET_ASSERT(fldEnemyActor_tag, unk310, 784);
-OFFSET_ASSERT(fldEnemyActor_tag, unk314, 788);
-OFFSET_ASSERT(fldEnemyActor_tag, unk348, 840);
-OFFSET_ASSERT(fldEnemyActor_tag, unk34c, 844);
-OFFSET_ASSERT(fldEnemyActor_tag, unk390, 912);
-OFFSET_ASSERT(fldEnemyActor_tag, unk394, 916);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3c4, 964);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3c8, 968);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3cc, 972);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3dc, 988);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3e0, 992);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3e8, 1000);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3ec, 1004);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3f0, 1008);
-OFFSET_ASSERT(fldEnemyActor_tag, unk3f8, 1016);
-OFFSET_ASSERT(fldEnemyActor_tag, unk408, 1032);
-OFFSET_ASSERT(fldEnemyActor_tag, unk410, 1040);
-OFFSET_ASSERT(fldEnemyActor_tag, unk418, 1048);
-OFFSET_ASSERT(fldEnemyActor_tag, unk420, 1056);
-OFFSET_ASSERT(fldEnemyActor_tag, unk428, 1064);
-OFFSET_ASSERT(fldEnemyActor_tag, unk430, 1072);
-OFFSET_ASSERT(fldEnemyActor_tag, unk438, 1080);
-OFFSET_ASSERT(fldEnemyActor_tag, unk440, 1088);
-OFFSET_ASSERT(fldEnemyActor_tag, unk448, 1096);
-OFFSET_ASSERT(fldEnemyActor_tag, unk44c, 1100);
-OFFSET_ASSERT(fldEnemyActor_tag, unk450, 1104);
-OFFSET_ASSERT(fldEnemyActor_tag, unk452, 1106);
-OFFSET_ASSERT(fldEnemyActor_tag, unk460, 1120);
-OFFSET_ASSERT(fldEnemyActor_tag, unk464, 1124);
-OFFSET_ASSERT(fldEnemyActor_tag, unk46c, 1132);
-OFFSET_ASSERT(fldEnemyActor_tag, unk470, 1136);
-OFFSET_ASSERT(fldEnemyActor_tag, unk474, 1140);
-OFFSET_ASSERT(fldEnemyActor_tag, unk478, 1144);
-OFFSET_ASSERT(fldEnemyActor_tag, unk480, 1152);
-OFFSET_ASSERT(fldEnemyActor_tag, unk484, 1156);
-OFFSET_ASSERT(fldEnemyActor_tag, unk488, 1160);
-OFFSET_ASSERT(fldEnemyActor_tag, unk48c, 1164);
-OFFSET_ASSERT(fldEnemyActor_tag, unk490, 1168);
-OFFSET_ASSERT(fldEnemyActor_tag, unk49c, 1180);
-OFFSET_ASSERT(fldEnemyActor_tag, unk4a0, 1184);
-OFFSET_ASSERT(fldEnemyActor_tag, unk4b0, 1200);
-OFFSET_ASSERT(fldEnemyActor_tag, unk4b4, 1204);
-OFFSET_ASSERT(fldEnemyActor_tag, unk550, 1360);
-OFFSET_ASSERT(fldEnemyActor_tag, unk554, 1364);
-OFFSET_ASSERT(fldEnemyActor_tag, unk556, 1366);
-OFFSET_ASSERT(fldEnemyActor_tag, unk557, 1367);
-OFFSET_ASSERT(fldEnemyActor_tag, unk558, 1368);
-OFFSET_ASSERT(fldEnemyActor_tag, unk55c, 1372);
-OFFSET_ASSERT(fldEnemyActor_tag, unk560, 1376);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5a4, 1444);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5a6, 1446);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5a8, 1448);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5b8, 1464);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5c0, 1472);
-OFFSET_ASSERT(fldEnemyActor_tag, pSight, 1496);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5e0, 1504);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5f4, 1524);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5f8, 1528);
-OFFSET_ASSERT(fldEnemyActor_tag, unk5fc, 1532);
-OFFSET_ASSERT(fldEnemyActor_tag, unk600, 1536);
-OFFSET_ASSERT(fldEnemyActor_tag, unk604, 1540);
-OFFSET_ASSERT(fldEnemyActor_tag, unk610, 1552);
-OFFSET_ASSERT(fldEnemyActor_tag, unk614, 1556);
-OFFSET_ASSERT(fldEnemyActor_tag, unk618, 1560);
-OFFSET_ASSERT(fldEnemyActor_tag, unk624, 1572);
-OFFSET_ASSERT(fldEnemyActor_tag, unk628, 1576);
-OFFSET_ASSERT(fldEnemyActor_tag, unk62c, 1580);
-OFFSET_ASSERT(fldEnemyActor_tag, unk63a, 1594);
-OFFSET_ASSERT(fldEnemyActor_tag, unk63c, 1596);
-OFFSET_ASSERT(fldEnemyActor_tag, unk648, 1608);
-OFFSET_ASSERT(fldEnemyActor_tag, unk650, 1616);
-OFFSET_ASSERT(fldEnemyActor_tag, unk658, 1624);
-OFFSET_ASSERT(fldEnemyActor_tag, pLocal, 1640);
+    s64 unk0; ///< 0x0
+    s64 unk8; ///< 0x8
+    s64 unk10; ///< 0x10
+    u8 unk18[8]; ///< 0x18
+    s64 unk20; ///< 0x20
+    s64 unk28; ///< 0x28
+    s64 unk30; ///< 0x30
+    s64 unk38; ///< 0x38
+    s64 unk40; ///< 0x40
+    s64 unk48; ///< 0x48
+    s64 unk50; ///< 0x50
+    s64 unk58; ///< 0x58
+    s64 unk60; ///< 0x60
+    u8 unk68[156]; ///< 0x68
+    f32 unk104; ///< 0x104
+    f32 unk108; ///< 0x108
+    f32 unk10c; ///< 0x10C
+    f32 unk110; ///< 0x110
+    f32 unk114; ///< 0x114
+    f32 unk118; ///< 0x118
+    f32 unk11c; ///< 0x11C
+    u8 unk120[4]; ///< 0x120
+    f32 unk124; ///< 0x124
+    u8 unk128[8]; ///< 0x128
+    s64 unk130; ///< 0x130
+    s16 unk138; ///< 0x138
+    s16 unk13a; ///< 0x13A
+    s32 unk13c; ///< 0x13C
+    u8 unk140[4]; ///< 0x140
+    s32 unk144; ///< 0x144
+    f32 unk148; ///< 0x148
+    u8 unk14c; ///< 0x14C
+    u8 unk14d[1]; ///< 0x14D
+    s16 unk14e; ///< 0x14E
+    u8 unk150[4]; ///< 0x150
+    f32 unk154; ///< 0x154
+    u8 unk158; ///< 0x158
+    u8 unk159; ///< 0x159
+    u8 unk15a[10]; ///< 0x15A
+    s32 unk164; ///< 0x164
+    u8 unk168[4]; ///< 0x168
+    f32 unk16c; ///< 0x16C
+    f32 unk170; ///< 0x170
+    u8 unk174[4]; ///< 0x174
+    s64 unk178; ///< 0x178
+    s32 unk180; ///< 0x180
+    s32 unk184; ///< 0x184
+    u8 unk188[8]; ///< 0x188
+    s32 unk190; ///< 0x190
+    s32 unk194; ///< 0x194
+    s32 unk198; ///< 0x198
+    u8 unk19c[4]; ///< 0x19C
+    s32 unk1a0; ///< 0x1A0
+    s32 unk1a4; ///< 0x1A4
+    s32 unk1a8; ///< 0x1A8
+    u8 unk1ac[8]; ///< 0x1AC
+    s32 unk1b4; ///< 0x1B4
+    u8 unk1b8[4]; ///< 0x1B8
+    s32 unk1bc; ///< 0x1BC
+    u8 unk1c0[36]; ///< 0x1C0
+    f32 unk1e4; ///< 0x1E4
+    u8 unk1e8[12]; ///< 0x1E8
+    f32 unk1f4; ///< 0x1F4
+    u8 unk1f8[12]; ///< 0x1F8
+    s32 unk204; ///< 0x204
+    u8 unk208[18]; ///< 0x208
+    s16 unk21a; ///< 0x21A
+    u8 unk21c[4]; ///< 0x21C
+    s64 unk220; ///< 0x220
+    s64 unk228; ///< 0x228
+    s64 unk230; ///< 0x230
+    s64 unk238; ///< 0x238
+    u8 unk240[76]; ///< 0x240
+    s16 unk28c; ///< 0x28C
+    u8 unk28e[5]; ///< 0x28E
+    u8 unk293; ///< 0x293
+    u8 unk294[16]; ///< 0x294
+    f32 unk2a4; ///< 0x2A4
+    f32 unk2a8; ///< 0x2A8
+    u8 unk2ac[8]; ///< 0x2AC
+    f32 unk2b4; ///< 0x2B4
+    f32 unk2b8; ///< 0x2B8
+    u8 unk2bc[4]; ///< 0x2BC
+    s32 unk2c0; ///< 0x2C0
+    f32 unk2c4; ///< 0x2C4
+    s32 unk2c8; ///< 0x2C8
+    s32 unk2cc; ///< 0x2CC
+    u8 unk2d0[4]; ///< 0x2D0
+    s32 unk2d4; ///< 0x2D4
+    u8 unk2d8[12]; ///< 0x2D8
+    s16 unk2e4; ///< 0x2E4
+    u8 unk2e6[10]; ///< 0x2E6
+    s32 unk2f0; ///< 0x2F0
+    u8 unk2f4[8]; ///< 0x2F4
+    s32 unk2fc; ///< 0x2FC
+    s32 unk300; ///< 0x300
+    u8 unk304[12]; ///< 0x304
+    s32 unk310; ///< 0x310
+    u8 unk314[52]; ///< 0x314
+    f32 unk348; ///< 0x348
+    u8 unk34c[68]; ///< 0x34C
+    s32 unk390; ///< 0x390
+    u8 unk394[48]; ///< 0x394
+    s32 unk3c4; ///< 0x3C4
+    s32 unk3c8; ///< 0x3C8
+    u8 unk3cc[16]; ///< 0x3CC
+    s32 unk3dc; ///< 0x3DC
+    u8 unk3e0[8]; ///< 0x3E0
+    s32 unk3e8; ///< 0x3E8
+    u8 unk3ec[4]; ///< 0x3EC
+    s64 unk3f0; ///< 0x3F0
+    u8 unk3f8[16]; ///< 0x3F8
+    s64 unk408; ///< 0x408
+    s64 unk410; ///< 0x410
+    s64 unk418; ///< 0x418
+    s64 unk420; ///< 0x420
+    s64 unk428; ///< 0x428
+    s64 unk430; ///< 0x430
+    s64 unk438; ///< 0x438
+    s64 unk440; ///< 0x440
+    f32 unk448; ///< 0x448
+    u8 unk44c[4]; ///< 0x44C
+    s16 unk450; ///< 0x450
+    u8 unk452[14]; ///< 0x452
+    f32 unk460; ///< 0x460
+    u8 unk464[8]; ///< 0x464
+    f32 unk46c; ///< 0x46C
+    f32 unk470; ///< 0x470
+    f32 unk474; ///< 0x474
+    u8 unk478[8]; ///< 0x478
+    s32 unk480; ///< 0x480
+    f32 unk484; ///< 0x484
+    f32 unk488; ///< 0x488
+    f32 unk48c; ///< 0x48C
+    u8 unk490[12]; ///< 0x490
+    f32 unk49c; ///< 0x49C
+    u8 unk4a0[16]; ///< 0x4A0
+    s32 unk4b0; ///< 0x4B0
+    u8 unk4b4[156]; ///< 0x4B4
+    f32 unk550; ///< 0x550
+    u8 unk554[2]; ///< 0x554
+    u8 unk556; ///< 0x556
+    u8 unk557; ///< 0x557
+    f32 unk558; ///< 0x558
+    s32 unk55c; ///< 0x55C
+    u8 unk560[68]; ///< 0x560
+    s16 unk5a4; ///< 0x5A4
+    s16 unk5a6; ///< 0x5A6
+    u8 unk5a8[16]; ///< 0x5A8
+    s64 unk5b8; ///< 0x5B8
+    u8 unk5c0[24]; ///< 0x5C0
+    fldEnemySightWork *pSight; ///< 0x5D8
+    u8 unk5e0[20]; ///< 0x5E0
+    f32 unk5f4; ///< 0x5F4
+    s32 unk5f8; ///< 0x5F8
+    u8 unk5fc[4]; ///< 0x5FC
+    f32 unk600; ///< 0x600
+    u8 unk604[12]; ///< 0x604
+    f32 unk610; ///< 0x610
+    f32 unk614; ///< 0x614
+    u8 unk618[12]; ///< 0x618
+    s32 unk624; ///< 0x624
+    s32 unk628; ///< 0x628
+    u8 unk62c[14]; ///< 0x62C
+    s16 unk63a; ///< 0x63A
+    u8 unk63c[12]; ///< 0x63C
+    s64 unk648; ///< 0x648
+    s64 unk650; ///< 0x650
+    u8 unk658[16]; ///< 0x658
+    fldEnemyLocal *pLocal; ///< 0x668
+} fldEnemyActor;
+SIZE_ASSERT(fldEnemyActor, 1648);
+OFFSET_ASSERT(fldEnemyActor, unk0, 0);
+OFFSET_ASSERT(fldEnemyActor, unk8, 8);
+OFFSET_ASSERT(fldEnemyActor, unk10, 16);
+OFFSET_ASSERT(fldEnemyActor, unk18, 24);
+OFFSET_ASSERT(fldEnemyActor, unk20, 32);
+OFFSET_ASSERT(fldEnemyActor, unk28, 40);
+OFFSET_ASSERT(fldEnemyActor, unk30, 48);
+OFFSET_ASSERT(fldEnemyActor, unk38, 56);
+OFFSET_ASSERT(fldEnemyActor, unk40, 64);
+OFFSET_ASSERT(fldEnemyActor, unk48, 72);
+OFFSET_ASSERT(fldEnemyActor, unk50, 80);
+OFFSET_ASSERT(fldEnemyActor, unk58, 88);
+OFFSET_ASSERT(fldEnemyActor, unk60, 96);
+OFFSET_ASSERT(fldEnemyActor, unk68, 104);
+OFFSET_ASSERT(fldEnemyActor, unk104, 260);
+OFFSET_ASSERT(fldEnemyActor, unk108, 264);
+OFFSET_ASSERT(fldEnemyActor, unk10c, 268);
+OFFSET_ASSERT(fldEnemyActor, unk110, 272);
+OFFSET_ASSERT(fldEnemyActor, unk114, 276);
+OFFSET_ASSERT(fldEnemyActor, unk118, 280);
+OFFSET_ASSERT(fldEnemyActor, unk11c, 284);
+OFFSET_ASSERT(fldEnemyActor, unk120, 288);
+OFFSET_ASSERT(fldEnemyActor, unk124, 292);
+OFFSET_ASSERT(fldEnemyActor, unk128, 296);
+OFFSET_ASSERT(fldEnemyActor, unk130, 304);
+OFFSET_ASSERT(fldEnemyActor, unk138, 312);
+OFFSET_ASSERT(fldEnemyActor, unk13a, 314);
+OFFSET_ASSERT(fldEnemyActor, unk13c, 316);
+OFFSET_ASSERT(fldEnemyActor, unk140, 320);
+OFFSET_ASSERT(fldEnemyActor, unk144, 324);
+OFFSET_ASSERT(fldEnemyActor, unk148, 328);
+OFFSET_ASSERT(fldEnemyActor, unk14c, 332);
+OFFSET_ASSERT(fldEnemyActor, unk14d, 333);
+OFFSET_ASSERT(fldEnemyActor, unk14e, 334);
+OFFSET_ASSERT(fldEnemyActor, unk150, 336);
+OFFSET_ASSERT(fldEnemyActor, unk154, 340);
+OFFSET_ASSERT(fldEnemyActor, unk158, 344);
+OFFSET_ASSERT(fldEnemyActor, unk159, 345);
+OFFSET_ASSERT(fldEnemyActor, unk15a, 346);
+OFFSET_ASSERT(fldEnemyActor, unk164, 356);
+OFFSET_ASSERT(fldEnemyActor, unk168, 360);
+OFFSET_ASSERT(fldEnemyActor, unk16c, 364);
+OFFSET_ASSERT(fldEnemyActor, unk170, 368);
+OFFSET_ASSERT(fldEnemyActor, unk174, 372);
+OFFSET_ASSERT(fldEnemyActor, unk178, 376);
+OFFSET_ASSERT(fldEnemyActor, unk180, 384);
+OFFSET_ASSERT(fldEnemyActor, unk184, 388);
+OFFSET_ASSERT(fldEnemyActor, unk188, 392);
+OFFSET_ASSERT(fldEnemyActor, unk190, 400);
+OFFSET_ASSERT(fldEnemyActor, unk194, 404);
+OFFSET_ASSERT(fldEnemyActor, unk198, 408);
+OFFSET_ASSERT(fldEnemyActor, unk19c, 412);
+OFFSET_ASSERT(fldEnemyActor, unk1a0, 416);
+OFFSET_ASSERT(fldEnemyActor, unk1a4, 420);
+OFFSET_ASSERT(fldEnemyActor, unk1a8, 424);
+OFFSET_ASSERT(fldEnemyActor, unk1ac, 428);
+OFFSET_ASSERT(fldEnemyActor, unk1b4, 436);
+OFFSET_ASSERT(fldEnemyActor, unk1b8, 440);
+OFFSET_ASSERT(fldEnemyActor, unk1bc, 444);
+OFFSET_ASSERT(fldEnemyActor, unk1c0, 448);
+OFFSET_ASSERT(fldEnemyActor, unk1e4, 484);
+OFFSET_ASSERT(fldEnemyActor, unk1e8, 488);
+OFFSET_ASSERT(fldEnemyActor, unk1f4, 500);
+OFFSET_ASSERT(fldEnemyActor, unk1f8, 504);
+OFFSET_ASSERT(fldEnemyActor, unk204, 516);
+OFFSET_ASSERT(fldEnemyActor, unk208, 520);
+OFFSET_ASSERT(fldEnemyActor, unk21a, 538);
+OFFSET_ASSERT(fldEnemyActor, unk21c, 540);
+OFFSET_ASSERT(fldEnemyActor, unk220, 544);
+OFFSET_ASSERT(fldEnemyActor, unk228, 552);
+OFFSET_ASSERT(fldEnemyActor, unk230, 560);
+OFFSET_ASSERT(fldEnemyActor, unk238, 568);
+OFFSET_ASSERT(fldEnemyActor, unk240, 576);
+OFFSET_ASSERT(fldEnemyActor, unk28c, 652);
+OFFSET_ASSERT(fldEnemyActor, unk28e, 654);
+OFFSET_ASSERT(fldEnemyActor, unk293, 659);
+OFFSET_ASSERT(fldEnemyActor, unk294, 660);
+OFFSET_ASSERT(fldEnemyActor, unk2a4, 676);
+OFFSET_ASSERT(fldEnemyActor, unk2a8, 680);
+OFFSET_ASSERT(fldEnemyActor, unk2ac, 684);
+OFFSET_ASSERT(fldEnemyActor, unk2b4, 692);
+OFFSET_ASSERT(fldEnemyActor, unk2b8, 696);
+OFFSET_ASSERT(fldEnemyActor, unk2bc, 700);
+OFFSET_ASSERT(fldEnemyActor, unk2c0, 704);
+OFFSET_ASSERT(fldEnemyActor, unk2c4, 708);
+OFFSET_ASSERT(fldEnemyActor, unk2c8, 712);
+OFFSET_ASSERT(fldEnemyActor, unk2cc, 716);
+OFFSET_ASSERT(fldEnemyActor, unk2d0, 720);
+OFFSET_ASSERT(fldEnemyActor, unk2d4, 724);
+OFFSET_ASSERT(fldEnemyActor, unk2d8, 728);
+OFFSET_ASSERT(fldEnemyActor, unk2e4, 740);
+OFFSET_ASSERT(fldEnemyActor, unk2e6, 742);
+OFFSET_ASSERT(fldEnemyActor, unk2f0, 752);
+OFFSET_ASSERT(fldEnemyActor, unk2f4, 756);
+OFFSET_ASSERT(fldEnemyActor, unk2fc, 764);
+OFFSET_ASSERT(fldEnemyActor, unk300, 768);
+OFFSET_ASSERT(fldEnemyActor, unk304, 772);
+OFFSET_ASSERT(fldEnemyActor, unk310, 784);
+OFFSET_ASSERT(fldEnemyActor, unk314, 788);
+OFFSET_ASSERT(fldEnemyActor, unk348, 840);
+OFFSET_ASSERT(fldEnemyActor, unk34c, 844);
+OFFSET_ASSERT(fldEnemyActor, unk390, 912);
+OFFSET_ASSERT(fldEnemyActor, unk394, 916);
+OFFSET_ASSERT(fldEnemyActor, unk3c4, 964);
+OFFSET_ASSERT(fldEnemyActor, unk3c8, 968);
+OFFSET_ASSERT(fldEnemyActor, unk3cc, 972);
+OFFSET_ASSERT(fldEnemyActor, unk3dc, 988);
+OFFSET_ASSERT(fldEnemyActor, unk3e0, 992);
+OFFSET_ASSERT(fldEnemyActor, unk3e8, 1000);
+OFFSET_ASSERT(fldEnemyActor, unk3ec, 1004);
+OFFSET_ASSERT(fldEnemyActor, unk3f0, 1008);
+OFFSET_ASSERT(fldEnemyActor, unk3f8, 1016);
+OFFSET_ASSERT(fldEnemyActor, unk408, 1032);
+OFFSET_ASSERT(fldEnemyActor, unk410, 1040);
+OFFSET_ASSERT(fldEnemyActor, unk418, 1048);
+OFFSET_ASSERT(fldEnemyActor, unk420, 1056);
+OFFSET_ASSERT(fldEnemyActor, unk428, 1064);
+OFFSET_ASSERT(fldEnemyActor, unk430, 1072);
+OFFSET_ASSERT(fldEnemyActor, unk438, 1080);
+OFFSET_ASSERT(fldEnemyActor, unk440, 1088);
+OFFSET_ASSERT(fldEnemyActor, unk448, 1096);
+OFFSET_ASSERT(fldEnemyActor, unk44c, 1100);
+OFFSET_ASSERT(fldEnemyActor, unk450, 1104);
+OFFSET_ASSERT(fldEnemyActor, unk452, 1106);
+OFFSET_ASSERT(fldEnemyActor, unk460, 1120);
+OFFSET_ASSERT(fldEnemyActor, unk464, 1124);
+OFFSET_ASSERT(fldEnemyActor, unk46c, 1132);
+OFFSET_ASSERT(fldEnemyActor, unk470, 1136);
+OFFSET_ASSERT(fldEnemyActor, unk474, 1140);
+OFFSET_ASSERT(fldEnemyActor, unk478, 1144);
+OFFSET_ASSERT(fldEnemyActor, unk480, 1152);
+OFFSET_ASSERT(fldEnemyActor, unk484, 1156);
+OFFSET_ASSERT(fldEnemyActor, unk488, 1160);
+OFFSET_ASSERT(fldEnemyActor, unk48c, 1164);
+OFFSET_ASSERT(fldEnemyActor, unk490, 1168);
+OFFSET_ASSERT(fldEnemyActor, unk49c, 1180);
+OFFSET_ASSERT(fldEnemyActor, unk4a0, 1184);
+OFFSET_ASSERT(fldEnemyActor, unk4b0, 1200);
+OFFSET_ASSERT(fldEnemyActor, unk4b4, 1204);
+OFFSET_ASSERT(fldEnemyActor, unk550, 1360);
+OFFSET_ASSERT(fldEnemyActor, unk554, 1364);
+OFFSET_ASSERT(fldEnemyActor, unk556, 1366);
+OFFSET_ASSERT(fldEnemyActor, unk557, 1367);
+OFFSET_ASSERT(fldEnemyActor, unk558, 1368);
+OFFSET_ASSERT(fldEnemyActor, unk55c, 1372);
+OFFSET_ASSERT(fldEnemyActor, unk560, 1376);
+OFFSET_ASSERT(fldEnemyActor, unk5a4, 1444);
+OFFSET_ASSERT(fldEnemyActor, unk5a6, 1446);
+OFFSET_ASSERT(fldEnemyActor, unk5a8, 1448);
+OFFSET_ASSERT(fldEnemyActor, unk5b8, 1464);
+OFFSET_ASSERT(fldEnemyActor, unk5c0, 1472);
+OFFSET_ASSERT(fldEnemyActor, pSight, 1496);
+OFFSET_ASSERT(fldEnemyActor, unk5e0, 1504);
+OFFSET_ASSERT(fldEnemyActor, unk5f4, 1524);
+OFFSET_ASSERT(fldEnemyActor, unk5f8, 1528);
+OFFSET_ASSERT(fldEnemyActor, unk5fc, 1532);
+OFFSET_ASSERT(fldEnemyActor, unk600, 1536);
+OFFSET_ASSERT(fldEnemyActor, unk604, 1540);
+OFFSET_ASSERT(fldEnemyActor, unk610, 1552);
+OFFSET_ASSERT(fldEnemyActor, unk614, 1556);
+OFFSET_ASSERT(fldEnemyActor, unk618, 1560);
+OFFSET_ASSERT(fldEnemyActor, unk624, 1572);
+OFFSET_ASSERT(fldEnemyActor, unk628, 1576);
+OFFSET_ASSERT(fldEnemyActor, unk62c, 1580);
+OFFSET_ASSERT(fldEnemyActor, unk63a, 1594);
+OFFSET_ASSERT(fldEnemyActor, unk63c, 1596);
+OFFSET_ASSERT(fldEnemyActor, unk648, 1608);
+OFFSET_ASSERT(fldEnemyActor, unk650, 1616);
+OFFSET_ASSERT(fldEnemyActor, unk658, 1624);
+OFFSET_ASSERT(fldEnemyActor, pLocal, 1640);
 
-struct fldEnemyEncountUnit_tag
+/// Size 0x670.
+typedef struct fldEnemyEncountUnit_tag
 {
-    u8 unk0[1496];
-    s64 pTransWork;
-    u8 unk5e0[136];
-    s64 pWork;
-};
-SIZE_ASSERT(fldEnemyEncountUnit_tag, 1648);
-OFFSET_ASSERT(fldEnemyEncountUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyEncountUnit_tag, pTransWork, 1496);
-OFFSET_ASSERT(fldEnemyEncountUnit_tag, unk5e0, 1504);
-OFFSET_ASSERT(fldEnemyEncountUnit_tag, pWork, 1640);
+    u8 unk0[1496]; ///< 0x0
+    s64 pTransWork; ///< 0x5D8
+    u8 unk5e0[136]; ///< 0x5E0
+    s64 pWork; ///< 0x668
+} fldEnemyEncountUnit;
+SIZE_ASSERT(fldEnemyEncountUnit, 1648);
+OFFSET_ASSERT(fldEnemyEncountUnit, unk0, 0);
+OFFSET_ASSERT(fldEnemyEncountUnit, pTransWork, 1496);
+OFFSET_ASSERT(fldEnemyEncountUnit, unk5e0, 1504);
+OFFSET_ASSERT(fldEnemyEncountUnit, pWork, 1640);
 
-struct fldEnemyLocal_tag
+/// Size 0x104.
+typedef struct fldEnemyLocal_tag
 {
-    u8 unk0[256];
-    f32 searchTime;
-};
-SIZE_ASSERT(fldEnemyLocal_tag, 260);
-OFFSET_ASSERT(fldEnemyLocal_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyLocal_tag, searchTime, 256);
+    u8 unk0[12]; ///< 0x0
+    f32 timer; ///< 0xC
+    u8 unk10[4]; ///< 0x10
+    f32 randOffset; ///< 0x14
+    s16 mode; ///< 0x18
+    u8 unk1a[214]; ///< 0x1A
+    s32 flags; ///< 0xF0
+    s32 prevState; ///< 0xF4
+    u8 unkf8[4]; ///< 0xF8
+    s32 ctrlFlags; ///< 0xFC
+    f32 searchTime; ///< 0x100
+} fldEnemyLocal;
+SIZE_ASSERT(fldEnemyLocal, 260);
+OFFSET_ASSERT(fldEnemyLocal, unk0, 0);
+OFFSET_ASSERT(fldEnemyLocal, timer, 12);
+OFFSET_ASSERT(fldEnemyLocal, unk10, 16);
+OFFSET_ASSERT(fldEnemyLocal, randOffset, 20);
+OFFSET_ASSERT(fldEnemyLocal, mode, 24);
+OFFSET_ASSERT(fldEnemyLocal, unk1a, 26);
+OFFSET_ASSERT(fldEnemyLocal, flags, 240);
+OFFSET_ASSERT(fldEnemyLocal, prevState, 244);
+OFFSET_ASSERT(fldEnemyLocal, unkf8, 248);
+OFFSET_ASSERT(fldEnemyLocal, ctrlFlags, 252);
+OFFSET_ASSERT(fldEnemyLocal, searchTime, 256);
 
-struct fldEnemySightWork_tag
+/// Size 0x100.
+typedef struct fldEnemySightWork_tag
 {
-    u8 unk0[248];
-    s64 pTask;
-};
-SIZE_ASSERT(fldEnemySightWork_tag, 256);
-OFFSET_ASSERT(fldEnemySightWork_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemySightWork_tag, pTask, 248);
+    u8 unk0[248]; ///< 0x0
+    s64 pTask; ///< 0xF8
+} fldEnemySightWork;
+SIZE_ASSERT(fldEnemySightWork, 256);
+OFFSET_ASSERT(fldEnemySightWork, unk0, 0);
+OFFSET_ASSERT(fldEnemySightWork, pTask, 248);
 
-struct fldEnemySummonRotate_tag
+/// Size 0x670.
+typedef struct fldEnemySummonRotate_tag
 {
-    u8 unk0[280];
-    f32 rotateFrames;
-    u8 unk11c[1212];
-    s64 pEnemy;
-    u8 unk5e0[136];
-    s64 pCtrl;
-};
-SIZE_ASSERT(fldEnemySummonRotate_tag, 1648);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, rotateFrames, 280);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, unk11c, 284);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, pEnemy, 1496);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, unk5e0, 1504);
-OFFSET_ASSERT(fldEnemySummonRotate_tag, pCtrl, 1640);
+    u8 unk0[280]; ///< 0x0
+    f32 rotateFrames; ///< 0x118
+    u8 unk11c[1212]; ///< 0x11C
+    s64 pEnemy; ///< 0x5D8
+    u8 unk5e0[136]; ///< 0x5E0
+    s64 pCtrl; ///< 0x668
+} fldEnemySummonRotate;
+SIZE_ASSERT(fldEnemySummonRotate, 1648);
+OFFSET_ASSERT(fldEnemySummonRotate, unk0, 0);
+OFFSET_ASSERT(fldEnemySummonRotate, rotateFrames, 280);
+OFFSET_ASSERT(fldEnemySummonRotate, unk11c, 284);
+OFFSET_ASSERT(fldEnemySummonRotate, pEnemy, 1496);
+OFFSET_ASSERT(fldEnemySummonRotate, unk5e0, 1504);
+OFFSET_ASSERT(fldEnemySummonRotate, pCtrl, 1640);
 
-struct fldFlagClearCtx_tag
+/// Size 0x670.
+typedef struct fldFlagClearCtx_tag
 {
-    u8 unk0[1640];
-    fldFlagClearState_tag *pState;
-};
-SIZE_ASSERT(fldFlagClearCtx_tag, 1648);
-OFFSET_ASSERT(fldFlagClearCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagClearCtx_tag, pState, 1640);
+    u8 unk0[1640]; ///< 0x0
+    fldFlagClearState *pState; ///< 0x668
+} fldFlagClearCtx;
+SIZE_ASSERT(fldFlagClearCtx, 1648);
+OFFSET_ASSERT(fldFlagClearCtx, unk0, 0);
+OFFSET_ASSERT(fldFlagClearCtx, pState, 1640);
 
-struct fldFlagClearState_tag
+/// Size 0x100.
+typedef struct fldFlagClearState_tag
 {
-    u8 unk0[252];
-    s32 flags;
-};
-SIZE_ASSERT(fldFlagClearState_tag, 256);
-OFFSET_ASSERT(fldFlagClearState_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagClearState_tag, flags, 252);
+    u8 unk0[252]; ///< 0x0
+    s32 flags; ///< 0xFC
+} fldFlagClearState;
+SIZE_ASSERT(fldFlagClearState, 256);
+OFFSET_ASSERT(fldFlagClearState, unk0, 0);
+OFFSET_ASSERT(fldFlagClearState, flags, 252);
 
-struct fldFlagModeCtx_tag
+/// Size 0x670.
+typedef struct fldFlagModeCtx_tag
 {
-    u8 unk0[1640];
-    fldFlagModeState_tag *pState;
-};
-SIZE_ASSERT(fldFlagModeCtx_tag, 1648);
-OFFSET_ASSERT(fldFlagModeCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagModeCtx_tag, pState, 1640);
+    u8 unk0[1640]; ///< 0x0
+    fldFlagModeState *pState; ///< 0x668
+} fldFlagModeCtx;
+SIZE_ASSERT(fldFlagModeCtx, 1648);
+OFFSET_ASSERT(fldFlagModeCtx, unk0, 0);
+OFFSET_ASSERT(fldFlagModeCtx, pState, 1640);
 
-struct fldFlagModeState_tag
+/// Size 0x100.
+typedef struct fldFlagModeState_tag
 {
-    u8 unk0[252];
-    s32 flags;
-};
-SIZE_ASSERT(fldFlagModeState_tag, 256);
-OFFSET_ASSERT(fldFlagModeState_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagModeState_tag, flags, 252);
+    u8 unk0[252]; ///< 0x0
+    s32 flags; ///< 0xFC
+} fldFlagModeState;
+SIZE_ASSERT(fldFlagModeState, 256);
+OFFSET_ASSERT(fldFlagModeState, unk0, 0);
+OFFSET_ASSERT(fldFlagModeState, flags, 252);
 
-struct fldFlagSetCtx_tag
+/// Size 0x670.
+typedef struct fldFlagSetCtx_tag
 {
-    u8 unk0[1640];
-    fldFlagSetState_tag *pState;
-};
-SIZE_ASSERT(fldFlagSetCtx_tag, 1648);
-OFFSET_ASSERT(fldFlagSetCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagSetCtx_tag, pState, 1640);
+    u8 unk0[1640]; ///< 0x0
+    fldFlagSetState *pState; ///< 0x668
+} fldFlagSetCtx;
+SIZE_ASSERT(fldFlagSetCtx, 1648);
+OFFSET_ASSERT(fldFlagSetCtx, unk0, 0);
+OFFSET_ASSERT(fldFlagSetCtx, pState, 1640);
 
-struct fldFlagSetState_tag
+/// Size 0x100.
+typedef struct fldFlagSetState_tag
 {
-    u8 unk0[252];
-    s32 flags;
-};
-SIZE_ASSERT(fldFlagSetState_tag, 256);
-OFFSET_ASSERT(fldFlagSetState_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagSetState_tag, flags, 252);
+    u8 unk0[252]; ///< 0x0
+    s32 flags; ///< 0xFC
+} fldFlagSetState;
+SIZE_ASSERT(fldFlagSetState, 256);
+OFFSET_ASSERT(fldFlagSetState, unk0, 0);
+OFFSET_ASSERT(fldFlagSetState, flags, 252);
 
-struct fldWordFlagCtx_tag
+/// Size 0x670.
+typedef struct fldWordFlagCtx_tag
 {
-    u8 unk0[1640];
-    fldWordFlagState_tag *pState;
-};
-SIZE_ASSERT(fldWordFlagCtx_tag, 1648);
-OFFSET_ASSERT(fldWordFlagCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldWordFlagCtx_tag, pState, 1640);
+    u8 unk0[1640]; ///< 0x0
+    fldWordFlagState *pState; ///< 0x668
+} fldWordFlagCtx;
+SIZE_ASSERT(fldWordFlagCtx, 1648);
+OFFSET_ASSERT(fldWordFlagCtx, unk0, 0);
+OFFSET_ASSERT(fldWordFlagCtx, pState, 1640);
 
-struct fldWordFlagState_tag
+typedef struct fldWordFlagState_tag
 {
-};
+} fldWordFlagState;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEnemyTaskRelease(fldEmyBaseStateUnit_tag *a1, char a1_);
-s64 findTrans_0(fldEnemyTransUnit_tag *a0);
-s64 fldEnemyCheckPcRange(fldEnemyTransUnit_tag *a0);
-s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit_tag *a0);
+#ifdef __cplusplus
+s64 fldEnemyTaskRelease(fldEmyBaseStateUnit *a1, char a1_);
+#else
+s64 fldEnemyTaskRelease(void *a1, char a1_);
+#endif
+s64 findTrans_0(fldEnemyTransUnit *a0);
+s64 fldEnemyCheckPcRange(fldEnemyTransUnit *a0);
+s64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *a0);
 s64 apprTrans_0(s64 a1);
-s64 fldFlagSet(fldFlagSetCtx_tag *a0);
-s64 fldFlagClear(fldFlagClearCtx_tag *a0);
-s64 noticeEntry_0(fldEmyBaseNoticeOwner_tag *a0);
-s64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner_tag *a0);
-s64 fldEnemyStateAlertEnter(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyUpdateHearDng(fldEnemyActor_tag *actor, f32 dt);
-s64 fldEnemyEndHear(fldEnemyActor_tag *a0);
-s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit_tag *a0);
-s64 approachEntry(fldEmyMiscUnit_tag *a0);
-s64 approachRun(fldEnemyTrackWork_tag *a0, f32 a1);
-s64 fldUnitStop(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyStateUpdateChaseSearch(fldEnemyEncountUnit_tag *a0);
-s64 fldEmyMiscInitAlert(fldEmyMiscUnit_tag *a0);
-s64 fldEnemyUpdateHear(fldEnemyActor_tag *a0, f32 a1);
-s64 fldEnemyEndHearIcon(fldEnemyActor_tag *a0);
-s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit_tag *a0);
-s64 fldEnemyUpdateLeave_0(fldEnemyActor_tag *a0);
-s64 fldEnemyUpdateSummonRotate(fldEnemySummonRotate_tag *a0, f32 a1);
-s64 fldFlagModeSet(fldFlagModeCtx_tag *a0);
-s64 fldEnemyStateUpdateLockCheck(fldEnemyEncountUnit_tag *a0);
+s64 fldFlagSet(fldFlagSetCtx *a0);
+s64 fldFlagClear(fldFlagClearCtx *a0);
+s64 noticeEntry_0(fldEmyBaseNoticeOwner *a0);
+s64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *a0);
+s64 fldEnemyStateAlertEnter(fldEmyBaseOwner *a0);
+s64 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt);
+s64 fldEnemyEndHear(fldEnemyActor *a0);
+s64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *a0);
+s64 approachEntry(fldEmyMiscUnit *a0);
+s64 approachRun(fldEnemyTrackWork *a0, f32 a1);
+s64 fldUnitStop(fldEmyBaseOwner *a0);
+s64 fldEnemyStateUpdateChaseSearch(fldEnemyEncountUnit *a0);
+s64 fldEmyMiscInitAlert(fldEmyMiscUnit *a0);
+s64 fldEnemyUpdateHear(fldEnemyActor *a0, f32 a1);
+s64 fldEnemyEndHearIcon(fldEnemyActor *a0);
+s64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *a0);
+s64 fldEnemyUpdateLeave_0(fldEnemyActor *a0);
+s64 fldEnemyUpdateSummonRotate(fldEnemySummonRotate *a0, f32 a1);
+s64 fldFlagModeSet(fldFlagModeCtx *a0);
+s64 fldEnemyStateUpdateLockCheck(fldEnemyEncountUnit *a0);
 s64 fldEmyBaseApproachRestart(u64 **unit);
-s64 fldWordFlagSet(fldWordFlagCtx_tag *a0, f32 a1);
-s64 fldCounterReset(fldCounterResetCtx_tag *a0);
-s64 fldEnemyStateCheckReturnFlag(fldEnemyEncountUnit_tag *a0);
+s64 fldWordFlagSet(fldWordFlagCtx *a0, f32 a1);
+s64 fldCounterReset(fldCounterResetCtx *a0);
+s64 fldEnemyStateCheckReturnFlag(fldEnemyEncountUnit *a0);
 #ifdef __cplusplus
 }
 #endif

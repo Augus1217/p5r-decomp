@@ -3,299 +3,316 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldDngCellRangeWork_tag
+/// Size 0x5950.
+typedef struct fldDngCellRangeWork_tag
 {
-    u8 unk0[22852];
-    s16 cellMin;
-    u8 unk5946[2];
-    s16 cellMax;
-    u8 unk594a[6];
-};
-SIZE_ASSERT(fldDngCellRangeWork_tag, 22864);
-OFFSET_ASSERT(fldDngCellRangeWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCellRangeWork_tag, cellMin, 22852);
-OFFSET_ASSERT(fldDngCellRangeWork_tag, unk5946, 22854);
-OFFSET_ASSERT(fldDngCellRangeWork_tag, cellMax, 22856);
-OFFSET_ASSERT(fldDngCellRangeWork_tag, unk594a, 22858);
+    u8 unk0[22852]; ///< 0x0
+    s16 cellMin; ///< 0x5944
+    u8 unk5946[2]; ///< 0x5946
+    s16 cellMax; ///< 0x5948
+    u8 unk594a[6]; ///< 0x594A
+} fldDngCellRangeWork;
+SIZE_ASSERT(fldDngCellRangeWork, 22864);
+OFFSET_ASSERT(fldDngCellRangeWork, unk0, 0);
+OFFSET_ASSERT(fldDngCellRangeWork, cellMin, 22852);
+OFFSET_ASSERT(fldDngCellRangeWork, unk5946, 22854);
+OFFSET_ASSERT(fldDngCellRangeWork, cellMax, 22856);
+OFFSET_ASSERT(fldDngCellRangeWork, unk594a, 22858);
 
-struct fldDngCellRec_tag
+/// Size 0x20.
+typedef struct fldDngCellRec_tag
 {
-    u8 unk0[2];
-    s16 cellId;
-    u8 tileX;
-    u8 tileY;
-    u8 rotMode;
-    u8 attr;
-    u8 unk8[24];
-};
-SIZE_ASSERT(fldDngCellRec_tag, 32);
-OFFSET_ASSERT(fldDngCellRec_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCellRec_tag, cellId, 2);
-OFFSET_ASSERT(fldDngCellRec_tag, tileX, 4);
-OFFSET_ASSERT(fldDngCellRec_tag, tileY, 5);
-OFFSET_ASSERT(fldDngCellRec_tag, rotMode, 6);
-OFFSET_ASSERT(fldDngCellRec_tag, attr, 7);
-OFFSET_ASSERT(fldDngCellRec_tag, unk8, 8);
+    u8 unk0[2]; ///< 0x0
+    s16 cellId; ///< 0x2
+    u8 tileX; ///< 0x4
+    u8 tileY; ///< 0x5
+    u8 rotMode; ///< 0x6
+    u8 attr; ///< 0x7
+    u8 unk8[24]; ///< 0x8
+} fldDngCellRec;
+SIZE_ASSERT(fldDngCellRec, 32);
+OFFSET_ASSERT(fldDngCellRec, unk0, 0);
+OFFSET_ASSERT(fldDngCellRec, cellId, 2);
+OFFSET_ASSERT(fldDngCellRec, tileX, 4);
+OFFSET_ASSERT(fldDngCellRec, tileY, 5);
+OFFSET_ASSERT(fldDngCellRec, rotMode, 6);
+OFFSET_ASSERT(fldDngCellRec, attr, 7);
+OFFSET_ASSERT(fldDngCellRec, unk8, 8);
 
-struct fldDngCellSetWork_tag
+/// Size 0x5948.
+typedef struct fldDngCellSetWork_tag
 {
-    u8 unk0[2];
-    s16 cellId;
-    u8 tileX;
-    u8 tileY;
-    u8 unk6[6154];
-    s64 pFlagTable;
-    u8 unk1818[16684];
-    s16 setNum;
-    u8 unk5946[2];
-};
-SIZE_ASSERT(fldDngCellSetWork_tag, 22856);
-OFFSET_ASSERT(fldDngCellSetWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCellSetWork_tag, cellId, 2);
-OFFSET_ASSERT(fldDngCellSetWork_tag, tileX, 4);
-OFFSET_ASSERT(fldDngCellSetWork_tag, tileY, 5);
-OFFSET_ASSERT(fldDngCellSetWork_tag, unk6, 6);
-OFFSET_ASSERT(fldDngCellSetWork_tag, pFlagTable, 6160);
-OFFSET_ASSERT(fldDngCellSetWork_tag, unk1818, 6168);
-OFFSET_ASSERT(fldDngCellSetWork_tag, setNum, 22852);
-OFFSET_ASSERT(fldDngCellSetWork_tag, unk5946, 22854);
+    u8 unk0[2]; ///< 0x0
+    s16 cellId; ///< 0x2
+    u8 tileX; ///< 0x4
+    u8 tileY; ///< 0x5
+    u8 unk6[6154]; ///< 0x6
+    s64 pFlagTable; ///< 0x1810
+    u8 unk1818[16684]; ///< 0x1818
+    s16 setNum; ///< 0x5944
+    u8 unk5946[2]; ///< 0x5946
+} fldDngCellSetWork;
+SIZE_ASSERT(fldDngCellSetWork, 22856);
+OFFSET_ASSERT(fldDngCellSetWork, unk0, 0);
+OFFSET_ASSERT(fldDngCellSetWork, cellId, 2);
+OFFSET_ASSERT(fldDngCellSetWork, tileX, 4);
+OFFSET_ASSERT(fldDngCellSetWork, tileY, 5);
+OFFSET_ASSERT(fldDngCellSetWork, unk6, 6);
+OFFSET_ASSERT(fldDngCellSetWork, pFlagTable, 6160);
+OFFSET_ASSERT(fldDngCellSetWork, unk1818, 6168);
+OFFSET_ASSERT(fldDngCellSetWork, setNum, 22852);
+OFFSET_ASSERT(fldDngCellSetWork, unk5946, 22854);
 
-struct fldDngCellStepInfo_tag
+/// Size 0x8.
+typedef struct fldDngCellStepInfo_tag
 {
-    u8 unk0[2];
-    s16 cellId;
-    u8 tileX;
-    u8 tileY;
-    u8 rotMode;
-    u8 attr;
-};
-SIZE_ASSERT(fldDngCellStepInfo_tag, 8);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, cellId, 2);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, tileX, 4);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, tileY, 5);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, rotMode, 6);
-OFFSET_ASSERT(fldDngCellStepInfo_tag, attr, 7);
+    u8 unk0[2]; ///< 0x0
+    s16 cellId; ///< 0x2
+    u8 tileX; ///< 0x4
+    u8 tileY; ///< 0x5
+    u8 rotMode; ///< 0x6
+    u8 attr; ///< 0x7
+} fldDngCellStepInfo;
+SIZE_ASSERT(fldDngCellStepInfo, 8);
+OFFSET_ASSERT(fldDngCellStepInfo, unk0, 0);
+OFFSET_ASSERT(fldDngCellStepInfo, cellId, 2);
+OFFSET_ASSERT(fldDngCellStepInfo, tileX, 4);
+OFFSET_ASSERT(fldDngCellStepInfo, tileY, 5);
+OFFSET_ASSERT(fldDngCellStepInfo, rotMode, 6);
+OFFSET_ASSERT(fldDngCellStepInfo, attr, 7);
 
-struct fldDngCellStepWork_tag
+/// Size 0x5948.
+typedef struct fldDngCellStepWork_tag
 {
-    u8 unk0[22852];
-    s16 setNum;
-    u8 unk5946[2];
-};
-SIZE_ASSERT(fldDngCellStepWork_tag, 22856);
-OFFSET_ASSERT(fldDngCellStepWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngCellStepWork_tag, setNum, 22852);
-OFFSET_ASSERT(fldDngCellStepWork_tag, unk5946, 22854);
+    u8 unk0[22852]; ///< 0x0
+    s16 setNum; ///< 0x5944
+    u8 unk5946[2]; ///< 0x5946
+} fldDngCellStepWork;
+SIZE_ASSERT(fldDngCellStepWork, 22856);
+OFFSET_ASSERT(fldDngCellStepWork, unk0, 0);
+OFFSET_ASSERT(fldDngCellStepWork, setNum, 22852);
+OFFSET_ASSERT(fldDngCellStepWork, unk5946, 22854);
 
-struct fldDngLinkWork_tag
+/// Size 0x5950.
+typedef struct fldDngLinkWork_tag
 {
-    u8 unk0[6736];
-    s64 pFloor;
-    u8 unk1a58[4];
-    s16 candCount;
-    s16 candIdx;
-    u8 unk1a60[4];
-    s16 linkMode;
-    u8 unk1a66[16092];
-    s16 maxX;
-    s16 maxY;
-    s16 minX;
-    s16 minY;
-    u8 unk594a[6];
-};
-SIZE_ASSERT(fldDngLinkWork_tag, 22864);
-OFFSET_ASSERT(fldDngLinkWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngLinkWork_tag, pFloor, 6736);
-OFFSET_ASSERT(fldDngLinkWork_tag, unk1a58, 6744);
-OFFSET_ASSERT(fldDngLinkWork_tag, candCount, 6748);
-OFFSET_ASSERT(fldDngLinkWork_tag, candIdx, 6750);
-OFFSET_ASSERT(fldDngLinkWork_tag, unk1a60, 6752);
-OFFSET_ASSERT(fldDngLinkWork_tag, linkMode, 6756);
-OFFSET_ASSERT(fldDngLinkWork_tag, unk1a66, 6758);
-OFFSET_ASSERT(fldDngLinkWork_tag, maxX, 22850);
-OFFSET_ASSERT(fldDngLinkWork_tag, maxY, 22852);
-OFFSET_ASSERT(fldDngLinkWork_tag, minX, 22854);
-OFFSET_ASSERT(fldDngLinkWork_tag, minY, 22856);
-OFFSET_ASSERT(fldDngLinkWork_tag, unk594a, 22858);
+    u8 unk0[6736]; ///< 0x0
+    s64 pFloor; ///< 0x1A50
+    u8 unk1a58[4]; ///< 0x1A58
+    s16 candCount; ///< 0x1A5C
+    s16 candIdx; ///< 0x1A5E
+    u8 unk1a60[4]; ///< 0x1A60
+    s16 linkMode; ///< 0x1A64
+    u8 unk1a66[16092]; ///< 0x1A66
+    s16 maxX; ///< 0x5942
+    s16 maxY; ///< 0x5944
+    s16 minX; ///< 0x5946
+    s16 minY; ///< 0x5948
+    u8 unk594a[6]; ///< 0x594A
+} fldDngLinkWork;
+SIZE_ASSERT(fldDngLinkWork, 22864);
+OFFSET_ASSERT(fldDngLinkWork, unk0, 0);
+OFFSET_ASSERT(fldDngLinkWork, pFloor, 6736);
+OFFSET_ASSERT(fldDngLinkWork, unk1a58, 6744);
+OFFSET_ASSERT(fldDngLinkWork, candCount, 6748);
+OFFSET_ASSERT(fldDngLinkWork, candIdx, 6750);
+OFFSET_ASSERT(fldDngLinkWork, unk1a60, 6752);
+OFFSET_ASSERT(fldDngLinkWork, linkMode, 6756);
+OFFSET_ASSERT(fldDngLinkWork, unk1a66, 6758);
+OFFSET_ASSERT(fldDngLinkWork, maxX, 22850);
+OFFSET_ASSERT(fldDngLinkWork, maxY, 22852);
+OFFSET_ASSERT(fldDngLinkWork, minX, 22854);
+OFFSET_ASSERT(fldDngLinkWork, minY, 22856);
+OFFSET_ASSERT(fldDngLinkWork, unk594a, 22858);
 
-struct fldDngPostWork_tag
+/// Size 0x5940.
+typedef struct fldDngPostWork_tag
 {
-    u8 unk0[1884];
-    s32 unk75c;
-    u8 unk760[20940];
-    u8 capNum;
-    u8 unk592d[1];
-    u8 needNum;
-    u8 unk592f[9];
-    u8 wallNum;
-    u8 doorNum;
-    u8 edgeNum;
-    u8 unk593b[5];
-};
-SIZE_ASSERT(fldDngPostWork_tag, 22848);
-OFFSET_ASSERT(fldDngPostWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngPostWork_tag, unk75c, 1884);
-OFFSET_ASSERT(fldDngPostWork_tag, unk760, 1888);
-OFFSET_ASSERT(fldDngPostWork_tag, capNum, 22828);
-OFFSET_ASSERT(fldDngPostWork_tag, unk592d, 22829);
-OFFSET_ASSERT(fldDngPostWork_tag, needNum, 22830);
-OFFSET_ASSERT(fldDngPostWork_tag, unk592f, 22831);
-OFFSET_ASSERT(fldDngPostWork_tag, wallNum, 22840);
-OFFSET_ASSERT(fldDngPostWork_tag, doorNum, 22841);
-OFFSET_ASSERT(fldDngPostWork_tag, edgeNum, 22842);
-OFFSET_ASSERT(fldDngPostWork_tag, unk593b, 22843);
+    u8 unk0[1884]; ///< 0x0
+    s32 unk75c; ///< 0x75C
+    u8 unk760[20940]; ///< 0x760
+    u8 capNum; ///< 0x592C
+    u8 unk592d[1]; ///< 0x592D
+    u8 needNum; ///< 0x592E
+    u8 unk592f[9]; ///< 0x592F
+    u8 wallNum; ///< 0x5938
+    u8 doorNum; ///< 0x5939
+    u8 edgeNum; ///< 0x593A
+    u8 unk593b[5]; ///< 0x593B
+} fldDngPostWork;
+SIZE_ASSERT(fldDngPostWork, 22848);
+OFFSET_ASSERT(fldDngPostWork, unk0, 0);
+OFFSET_ASSERT(fldDngPostWork, unk75c, 1884);
+OFFSET_ASSERT(fldDngPostWork, unk760, 1888);
+OFFSET_ASSERT(fldDngPostWork, capNum, 22828);
+OFFSET_ASSERT(fldDngPostWork, unk592d, 22829);
+OFFSET_ASSERT(fldDngPostWork, needNum, 22830);
+OFFSET_ASSERT(fldDngPostWork, unk592f, 22831);
+OFFSET_ASSERT(fldDngPostWork, wallNum, 22840);
+OFFSET_ASSERT(fldDngPostWork, doorNum, 22841);
+OFFSET_ASSERT(fldDngPostWork, edgeNum, 22842);
+OFFSET_ASSERT(fldDngPostWork, unk593b, 22843);
 
-struct fldDngRoomLinkWork_tag
+/// Size 0x1D78.
+typedef struct fldDngRoomLinkWork_tag
 {
-    u8 unk0[6682];
-    s16 flags;
-    u8 unk1a1c[852];
-    s32 linkTotal;
-    u8 unk1d74[4];
-};
-SIZE_ASSERT(fldDngRoomLinkWork_tag, 7544);
-OFFSET_ASSERT(fldDngRoomLinkWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngRoomLinkWork_tag, flags, 6682);
-OFFSET_ASSERT(fldDngRoomLinkWork_tag, unk1a1c, 6684);
-OFFSET_ASSERT(fldDngRoomLinkWork_tag, linkTotal, 7536);
-OFFSET_ASSERT(fldDngRoomLinkWork_tag, unk1d74, 7540);
+    u8 unk0[6682]; ///< 0x0
+    s16 flags; ///< 0x1A1A
+    u8 unk1a1c[852]; ///< 0x1A1C
+    s32 linkTotal; ///< 0x1D70
+    u8 unk1d74[4]; ///< 0x1D74
+} fldDngRoomLinkWork;
+SIZE_ASSERT(fldDngRoomLinkWork, 7544);
+OFFSET_ASSERT(fldDngRoomLinkWork, unk0, 0);
+OFFSET_ASSERT(fldDngRoomLinkWork, flags, 6682);
+OFFSET_ASSERT(fldDngRoomLinkWork, unk1a1c, 6684);
+OFFSET_ASSERT(fldDngRoomLinkWork, linkTotal, 7536);
+OFFSET_ASSERT(fldDngRoomLinkWork, unk1d74, 7540);
 
-struct fldDngTileBoundsWork_tag
+/// Size 0x5948.
+typedef struct fldDngTileBoundsWork_tag
 {
-    u8 unk0[22850];
-    s16 minCellX;
-    u8 unk5944[2];
-    s16 maxCellX;
-};
-SIZE_ASSERT(fldDngTileBoundsWork_tag, 22856);
-OFFSET_ASSERT(fldDngTileBoundsWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileBoundsWork_tag, minCellX, 22850);
-OFFSET_ASSERT(fldDngTileBoundsWork_tag, unk5944, 22852);
-OFFSET_ASSERT(fldDngTileBoundsWork_tag, maxCellX, 22854);
+    u8 unk0[22850]; ///< 0x0
+    s16 minCellX; ///< 0x5942
+    u8 unk5944[2]; ///< 0x5944
+    s16 maxCellX; ///< 0x5946
+} fldDngTileBoundsWork;
+SIZE_ASSERT(fldDngTileBoundsWork, 22856);
+OFFSET_ASSERT(fldDngTileBoundsWork, unk0, 0);
+OFFSET_ASSERT(fldDngTileBoundsWork, minCellX, 22850);
+OFFSET_ASSERT(fldDngTileBoundsWork, unk5944, 22852);
+OFFSET_ASSERT(fldDngTileBoundsWork, maxCellX, 22854);
 
-struct fldDngTileEdgeLeft_tag
+/// Size 0x8.
+typedef struct fldDngTileEdgeLeft_tag
 {
-    u8 unk0[2];
-    s16 edgeId;
-    u8 edge;
-    u8 unk5[1];
-    u8 shift;
-    u8 edgeKind;
-};
-SIZE_ASSERT(fldDngTileEdgeLeft_tag, 8);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, edgeId, 2);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, edge, 4);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, unk5, 5);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, shift, 6);
-OFFSET_ASSERT(fldDngTileEdgeLeft_tag, edgeKind, 7);
+    u8 unk0[2]; ///< 0x0
+    s16 edgeId; ///< 0x2
+    u8 edge; ///< 0x4
+    s8 cellY; ///< 0x5
+    u8 shift; ///< 0x6
+    u8 edgeKind; ///< 0x7
+} fldDngTileEdgeLeft;
+SIZE_ASSERT(fldDngTileEdgeLeft, 8);
+OFFSET_ASSERT(fldDngTileEdgeLeft, unk0, 0);
+OFFSET_ASSERT(fldDngTileEdgeLeft, edgeId, 2);
+OFFSET_ASSERT(fldDngTileEdgeLeft, edge, 4);
+OFFSET_ASSERT(fldDngTileEdgeLeft, cellY, 5);
+OFFSET_ASSERT(fldDngTileEdgeLeft, shift, 6);
+OFFSET_ASSERT(fldDngTileEdgeLeft, edgeKind, 7);
 
-struct fldDngTileEdgeRight_tag
+/// Size 0x8.
+typedef struct fldDngTileEdgeRight_tag
 {
-    u8 unk0[2];
-    s16 edgeId;
-    u8 unk4[1];
-    u8 edge;
-    u8 shift;
-    u8 edgeKind;
-};
-SIZE_ASSERT(fldDngTileEdgeRight_tag, 8);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, edgeId, 2);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, unk4, 4);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, edge, 5);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, shift, 6);
-OFFSET_ASSERT(fldDngTileEdgeRight_tag, edgeKind, 7);
+    u8 unk0[2]; ///< 0x0
+    s16 edgeId; ///< 0x2
+    s8 cellX; ///< 0x4
+    u8 edge; ///< 0x5
+    u8 shift; ///< 0x6
+    u8 edgeKind; ///< 0x7
+} fldDngTileEdgeRight;
+SIZE_ASSERT(fldDngTileEdgeRight, 8);
+OFFSET_ASSERT(fldDngTileEdgeRight, unk0, 0);
+OFFSET_ASSERT(fldDngTileEdgeRight, edgeId, 2);
+OFFSET_ASSERT(fldDngTileEdgeRight, cellX, 4);
+OFFSET_ASSERT(fldDngTileEdgeRight, edge, 5);
+OFFSET_ASSERT(fldDngTileEdgeRight, shift, 6);
+OFFSET_ASSERT(fldDngTileEdgeRight, edgeKind, 7);
 
-struct fldDngTileFlagWork_tag
+/// Size 0x5948.
+typedef struct fldDngTileFlagWork_tag
 {
-    u8 unk0[6147];
-    u8 bitsA;
-    u8 bitsB;
-    u8 unk1805[2];
-    u8 tileRot;
-    u8 unk1808[16696];
-    u8 viewBits;
-    u8 unk5941[7];
-};
-SIZE_ASSERT(fldDngTileFlagWork_tag, 22856);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, bitsA, 6147);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, bitsB, 6148);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, unk1805, 6149);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, tileRot, 6151);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, unk1808, 6152);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, viewBits, 22848);
-OFFSET_ASSERT(fldDngTileFlagWork_tag, unk5941, 22849);
+    u8 unk0[6147]; ///< 0x0
+    u8 bitsA; ///< 0x1803
+    u8 bitsB; ///< 0x1804
+    u8 unk1805[2]; ///< 0x1805
+    u8 tileRot; ///< 0x1807
+    u8 unk1808[16696]; ///< 0x1808
+    u8 viewBits; ///< 0x5940
+    u8 unk5941[7]; ///< 0x5941
+} fldDngTileFlagWork;
+SIZE_ASSERT(fldDngTileFlagWork, 22856);
+OFFSET_ASSERT(fldDngTileFlagWork, unk0, 0);
+OFFSET_ASSERT(fldDngTileFlagWork, bitsA, 6147);
+OFFSET_ASSERT(fldDngTileFlagWork, bitsB, 6148);
+OFFSET_ASSERT(fldDngTileFlagWork, unk1805, 6149);
+OFFSET_ASSERT(fldDngTileFlagWork, tileRot, 6151);
+OFFSET_ASSERT(fldDngTileFlagWork, unk1808, 6152);
+OFFSET_ASSERT(fldDngTileFlagWork, viewBits, 22848);
+OFFSET_ASSERT(fldDngTileFlagWork, unk5941, 22849);
 
-struct fldDngTileLinkWork_tag
+/// Size 0x5950.
+typedef struct fldDngTileLinkWork_tag
 {
-    u8 unk0[22850];
-    s16 minX;
-    s16 minY;
-    s16 maxX;
-    s16 maxY;
-    u8 unk594a[6];
-};
-SIZE_ASSERT(fldDngTileLinkWork_tag, 22864);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, minX, 22850);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, minY, 22852);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, maxX, 22854);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, maxY, 22856);
-OFFSET_ASSERT(fldDngTileLinkWork_tag, unk594a, 22858);
+    u8 unk0[22850]; ///< 0x0
+    s16 minX; ///< 0x5942
+    s16 minY; ///< 0x5944
+    s16 maxX; ///< 0x5946
+    s16 maxY; ///< 0x5948
+    u8 unk594a[6]; ///< 0x594A
+} fldDngTileLinkWork;
+SIZE_ASSERT(fldDngTileLinkWork, 22864);
+OFFSET_ASSERT(fldDngTileLinkWork, unk0, 0);
+OFFSET_ASSERT(fldDngTileLinkWork, minX, 22850);
+OFFSET_ASSERT(fldDngTileLinkWork, minY, 22852);
+OFFSET_ASSERT(fldDngTileLinkWork, maxX, 22854);
+OFFSET_ASSERT(fldDngTileLinkWork, maxY, 22856);
+OFFSET_ASSERT(fldDngTileLinkWork, unk594a, 22858);
 
-struct fldDngTileMaskParam_tag
+/// Size 0x21.
+typedef struct fldDngTileMaskParam_tag
 {
-    u8 unk0[32];
-    u8 maskNum;
-};
-SIZE_ASSERT(fldDngTileMaskParam_tag, 33);
-OFFSET_ASSERT(fldDngTileMaskParam_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileMaskParam_tag, maskNum, 32);
+    s8 maskFlag; ///< 0x0
+    u8 unk1[31]; ///< 0x1
+    u8 maskNum; ///< 0x20
+} fldDngTileMaskParam;
+SIZE_ASSERT(fldDngTileMaskParam, 33);
+OFFSET_ASSERT(fldDngTileMaskParam, maskFlag, 0);
+OFFSET_ASSERT(fldDngTileMaskParam, unk1, 1);
+OFFSET_ASSERT(fldDngTileMaskParam, maskNum, 32);
 
-struct fldDngTileMaskWork_tag
+/// Size 0x1A58.
+typedef struct fldDngTileMaskWork_tag
 {
-    u8 unk0[6736];
-    fldDngTileMaskParam_tag *pParam;
-};
-SIZE_ASSERT(fldDngTileMaskWork_tag, 6744);
-OFFSET_ASSERT(fldDngTileMaskWork_tag, unk0, 0);
-OFFSET_ASSERT(fldDngTileMaskWork_tag, pParam, 6736);
+    u8 unk0[6736]; ///< 0x0
+    fldDngTileMaskParam *pParam; ///< 0x1A50
+} fldDngTileMaskWork;
+SIZE_ASSERT(fldDngTileMaskWork, 6744);
+OFFSET_ASSERT(fldDngTileMaskWork, unk0, 0);
+OFFSET_ASSERT(fldDngTileMaskWork, pParam, 6736);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fldDngTileDecode(s64 a0, void *a1);
-s64 fldDngFloorPostProcess(fldDngPostWork_tag *a0);
-s64 fldDngLinkFindCandidates(fldDngLinkWork_tag *a0, u16 a1, u16 a2, u32 a3, s32 a4);
-void fldDngTileMaskApply(fldDngTileMaskWork_tag *a0, u16 *a1, void *a2);
-s64 fldDngRoomLink(fldDngRoomLinkWork_tag *a0);
-void fldDngCellUpdate(fldDngCellGrid_tag *a0, fldDngCellRec_tag *a1);
+s64 fldDngFloorPostProcess(fldDngPostWork *a0);
+s64 fldDngLinkFindCandidates(fldDngLinkWork *a0, u16 a1, u16 a2, u32 a3, s32 a4);
+void fldDngTileMaskApply(fldDngTileMaskWork *a0, u16 *a1, void *a2);
+s64 fldDngRoomLink(fldDngRoomLinkWork *a0);
+void fldDngCellUpdate(fldDngCellGrid *a0, fldDngCellRec *a1);
 s64 fldDngCellScan(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
-s64 fldDngCellSet(fldDngCellSetWork_tag *a0, u32 a1, u32 a2, s32 a3);
-bool fldDngTileMatchLeft(fldDngTileEdgeLeft_tag *a0, u8 a1, u16 *a2);
+s64 fldDngCellSet(fldDngCellSetWork *a0, u32 a1, u32 a2, s32 a3);
+bool fldDngTileMatchLeft(fldDngTileEdgeLeft *a0, u8 a1, u16 *a2);
 s64 fldLocalCheckNibbleMatch(s64 value, s64 mask);
-bool fldDngTileMatchRight(fldDngTileEdgeRight_tag *a0, u8 a1, u16 *a2);
+bool fldDngTileMatchRight(fldDngTileEdgeRight *a0, u8 a1, u16 *a2);
 s64 fldDngLinkMatchTopEdge(s64 a1, s64 a1_);
 s64 fldDngLinkMatchRightEdge(s64 a1, s64 a1_);
 s64 fldDngLinkMatchLeftEdge(s64 a1, s64 a1_);
-s64 fldDngTileCheckFree(fldDngTileLinkWork_tag *a0, s64 a1, s64 a3);
-s64 fldDngTileCheckDoorBlocked(fldDngTileLinkWork_tag *a0, s64 a1, s64 a3);
-s64 fldDngTileCheckFit(fldDngTileFlagWork_tag *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6);
+s64 fldDngTileCheckFree(fldDngTileLinkWork *a0, s64 a1, s64 a3);
+s64 fldDngTileCheckDoorBlocked(fldDngTileLinkWork *a0, s64 a1, s64 a3);
+s64 fldDngTileCheckFit(fldDngTileFlagWork *a0, s64 a1, s64 a3, s64 a4, s64 a5, s64 a6);
 s64 fldDngGetLowNibble(s64 a1);
-s64 fldDngTileStepCoord(fldDngTileBoundsWork_tag *a0, u8 *a1, s64 a3, s16 a4);
+s64 fldDngTileStepCoord(fldDngTileBoundsWork *a0, u8 *a1, s64 a3, s16 a4);
 s64 fldDngCellCheckSameLineBelow(s64 a1, s64 a1_, s64 a3, s64 a4);
 s64 fldDngTileGetHighNibble(s64 a1);
-s64 fldDngCellAddStepInRange(fldDngCellRangeWork_tag *a0, s64 a1, u8 *a3, s16 a4);
+s64 fldDngCellAddStepInRange(fldDngCellRangeWork *a0, s64 a1, u8 *a3, s16 a4);
 s64 fldDngCellCheckSameLineAbove(s64 a1, s64 a1_, s64 a3, s64 a4);
 s64 fldDngTileGetSecondNibble(s64 a1);
 s64 fldDngCellCheckSameLineAfter(s64 a1, s64 a1_, s64 a3, s64 a4);
 s64 fldDngTileGetTopNibble(s64 a1);
 s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a1_, s64 a3, s64 a4);
-s64 fldDngCellCalcOpenEdges(fldDngCellStepWork_tag *a0, fldDngCellStepInfo_tag *a1);
-s64 fldDngTileCheckLinkAdjacent(fldDngTileLinkWork_tag *a0, s64 a1, s64 a3, s64 a4);
+s64 fldDngCellCalcOpenEdges(fldDngCellStepWork *a0, fldDngCellStepInfo *a1);
+s64 fldDngTileCheckLinkAdjacent(fldDngTileLinkWork *a0, s64 a1, s64 a3, s64 a4);
 s64 appResrcSelectTboxItemSlot(s64 a1, s64 a1_);
 #ifdef __cplusplus
 }

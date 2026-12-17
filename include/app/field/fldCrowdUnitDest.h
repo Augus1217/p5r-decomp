@@ -3,244 +3,287 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldCrowdUnitCtrl_tag
+/// Size 0x50.
+typedef struct fldCrowdUnitCtrl_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldCrowdUnitCtrl_tag, 80);
-OFFSET_ASSERT(fldCrowdUnitCtrl_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitCtrl_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldCrowdUnitCtrl;
+SIZE_ASSERT(fldCrowdUnitCtrl, 80);
+OFFSET_ASSERT(fldCrowdUnitCtrl, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitCtrl, pWork, 72);
 
-struct fldCrowdUnitDestCtrl_tag
+/// Size 0x50.
+typedef struct fldCrowdUnitDestCtrl_tag
 {
-    u8 unk0[72];
-    s64 pWork;
-};
-SIZE_ASSERT(fldCrowdUnitDestCtrl_tag, 80);
-OFFSET_ASSERT(fldCrowdUnitDestCtrl_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitDestCtrl_tag, pWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pWork; ///< 0x48
+} fldCrowdUnitDestCtrl;
+SIZE_ASSERT(fldCrowdUnitDestCtrl, 80);
+OFFSET_ASSERT(fldCrowdUnitDestCtrl, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitDestCtrl, pWork, 72);
 
-struct fldCrowdUnitElemSetArg_tag
+/// Size 0x50.
+typedef struct fldCrowdUnitElemSetArg_tag
 {
-    u8 unk0[72];
-    fldCrowdUnitGroupState_tag *pGroupState;
-};
-SIZE_ASSERT(fldCrowdUnitElemSetArg_tag, 80);
-OFFSET_ASSERT(fldCrowdUnitElemSetArg_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitElemSetArg_tag, pGroupState, 72);
+    u8 unk0[72]; ///< 0x0
+    fldCrowdUnitGroupState *pGroupState; ///< 0x48
+} fldCrowdUnitElemSetArg;
+SIZE_ASSERT(fldCrowdUnitElemSetArg, 80);
+OFFSET_ASSERT(fldCrowdUnitElemSetArg, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitElemSetArg, pGroupState, 72);
 
-struct fldCrowdUnitGroupIndexList_tag
+/// Size 0xA.
+typedef struct fldCrowdUnitGroupIndexList_tag
 {
-    u8 unk0[9];
-    u8 groupNum;
-};
-SIZE_ASSERT(fldCrowdUnitGroupIndexList_tag, 10);
-OFFSET_ASSERT(fldCrowdUnitGroupIndexList_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitGroupIndexList_tag, groupNum, 9);
+    u8 unk0[9]; ///< 0x0
+    u8 groupNum; ///< 0x9
+} fldCrowdUnitGroupIndexList;
+SIZE_ASSERT(fldCrowdUnitGroupIndexList, 10);
+OFFSET_ASSERT(fldCrowdUnitGroupIndexList, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitGroupIndexList, groupNum, 9);
 
-struct fldCrowdUnitGroupState_tag
+/// Size 0x70.
+typedef struct fldCrowdUnitGroupState_tag
 {
-    u8 unk0[104];
-    fldCrowdUnitGroupIndexList_tag *pIndexList;
-};
-SIZE_ASSERT(fldCrowdUnitGroupState_tag, 112);
-OFFSET_ASSERT(fldCrowdUnitGroupState_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitGroupState_tag, pIndexList, 104);
+    u8 unk0[72]; ///< 0x0
+    s64 pNodeHead; ///< 0x48
+    u8 unk50[12]; ///< 0x50
+    s32 num; ///< 0x5C
+    s64 pOwner; ///< 0x60
+    fldCrowdUnitGroupIndexList *pIndexList; ///< 0x68
+} fldCrowdUnitGroupState;
+SIZE_ASSERT(fldCrowdUnitGroupState, 112);
+OFFSET_ASSERT(fldCrowdUnitGroupState, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitGroupState, pNodeHead, 72);
+OFFSET_ASSERT(fldCrowdUnitGroupState, unk50, 80);
+OFFSET_ASSERT(fldCrowdUnitGroupState, num, 92);
+OFFSET_ASSERT(fldCrowdUnitGroupState, pOwner, 96);
+OFFSET_ASSERT(fldCrowdUnitGroupState, pIndexList, 104);
 
-struct fldCrowdUnitNpcExtra_tag
+/// Size 0x4A4.
+typedef struct fldCrowdUnitNpcExtra_tag
 {
-    u8 unk0[1184];
-    f32 npcScale;
-};
-SIZE_ASSERT(fldCrowdUnitNpcExtra_tag, 1188);
-OFFSET_ASSERT(fldCrowdUnitNpcExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitNpcExtra_tag, npcScale, 1184);
+    u8 unk0[1184]; ///< 0x0
+    f32 npcScale; ///< 0x4A0
+} fldCrowdUnitNpcExtra;
+SIZE_ASSERT(fldCrowdUnitNpcExtra, 1188);
+OFFSET_ASSERT(fldCrowdUnitNpcExtra, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitNpcExtra, npcScale, 1184);
 
-struct fldCrowdUnitNpc_tag
+/// Size 0x50.
+typedef struct fldCrowdUnitNpc_tag
 {
-    u8 unk0[72];
-    fldCrowdUnitNpcExtra_tag *pExtra;
-};
-SIZE_ASSERT(fldCrowdUnitNpc_tag, 80);
-OFFSET_ASSERT(fldCrowdUnitNpc_tag, unk0, 0);
-OFFSET_ASSERT(fldCrowdUnitNpc_tag, pExtra, 72);
+    u8 unk0[72]; ///< 0x0
+    fldCrowdUnitNpcExtra *pExtra; ///< 0x48
+} fldCrowdUnitNpc;
+SIZE_ASSERT(fldCrowdUnitNpc, 80);
+OFFSET_ASSERT(fldCrowdUnitNpc, unk0, 0);
+OFFSET_ASSERT(fldCrowdUnitNpc, pExtra, 72);
 
-struct fldCrowdUnitVisible_tag
+/// Size 0x68.
+typedef struct fldCrowdUnitVisible_tag
 {
-    u8 flags;
-    u8 unk1[95];
-    s64 pUnits;
-};
-SIZE_ASSERT(fldCrowdUnitVisible_tag, 104);
-OFFSET_ASSERT(fldCrowdUnitVisible_tag, flags, 0);
-OFFSET_ASSERT(fldCrowdUnitVisible_tag, unk1, 1);
-OFFSET_ASSERT(fldCrowdUnitVisible_tag, pUnits, 96);
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 stride; ///< 0x4
+    u32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    u32 *pIdx; ///< 0x10
+    u8 unk18[48]; ///< 0x18
+    void *pWork; ///< 0x48
+    u8 unk50[16]; ///< 0x50
+    s64 pUnits; ///< 0x60
+} fldCrowdUnitVisible;
+SIZE_ASSERT(fldCrowdUnitVisible, 104);
+OFFSET_ASSERT(fldCrowdUnitVisible, flags, 0);
+OFFSET_ASSERT(fldCrowdUnitVisible, unk1, 1);
+OFFSET_ASSERT(fldCrowdUnitVisible, stride, 4);
+OFFSET_ASSERT(fldCrowdUnitVisible, count, 8);
+OFFSET_ASSERT(fldCrowdUnitVisible, unkc, 12);
+OFFSET_ASSERT(fldCrowdUnitVisible, pIdx, 16);
+OFFSET_ASSERT(fldCrowdUnitVisible, unk18, 24);
+OFFSET_ASSERT(fldCrowdUnitVisible, pWork, 72);
+OFFSET_ASSERT(fldCrowdUnitVisible, unk50, 80);
+OFFSET_ASSERT(fldCrowdUnitVisible, pUnits, 96);
 
-struct fldDivNoRecordExtra_tag
+/// Size 0x3C.
+typedef struct fldDivNoRecordExtra_tag
 {
-    u8 unk0[56];
-    s32 value;
-};
-SIZE_ASSERT(fldDivNoRecordExtra_tag, 60);
-OFFSET_ASSERT(fldDivNoRecordExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldDivNoRecordExtra_tag, value, 56);
+    u8 unk0[56]; ///< 0x0
+    s32 value; ///< 0x38
+} fldDivNoRecordExtra;
+SIZE_ASSERT(fldDivNoRecordExtra, 60);
+OFFSET_ASSERT(fldDivNoRecordExtra, unk0, 0);
+OFFSET_ASSERT(fldDivNoRecordExtra, value, 56);
 
-struct fldDivNoRecord_tag
+/// Size 0x50.
+typedef struct fldDivNoRecord_tag
 {
-    u8 unk0[72];
-    fldDivNoRecordExtra_tag *pExtra;
-};
-SIZE_ASSERT(fldDivNoRecord_tag, 80);
-OFFSET_ASSERT(fldDivNoRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldDivNoRecord_tag, pExtra, 72);
+    u8 unk0[72]; ///< 0x0
+    fldDivNoRecordExtra *pExtra; ///< 0x48
+} fldDivNoRecord;
+SIZE_ASSERT(fldDivNoRecord, 80);
+OFFSET_ASSERT(fldDivNoRecord, unk0, 0);
+OFFSET_ASSERT(fldDivNoRecord, pExtra, 72);
 
-struct fldDngFilterEntry_tag
+/// Size 0x14.
+typedef struct fldDngFilterEntry_tag
 {
-    u8 unk0[16];
-    s32 flags;
-};
-SIZE_ASSERT(fldDngFilterEntry_tag, 20);
-OFFSET_ASSERT(fldDngFilterEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldDngFilterEntry_tag, flags, 16);
+    u8 unk0[16]; ///< 0x0
+    s32 flags; ///< 0x10
+} fldDngFilterEntry;
+SIZE_ASSERT(fldDngFilterEntry, 20);
+OFFSET_ASSERT(fldDngFilterEntry, unk0, 0);
+OFFSET_ASSERT(fldDngFilterEntry, flags, 16);
 
-struct fldDngFilter_tag
+/// Size 0x50.
+typedef struct fldDngFilter_tag
 {
-    u8 unk0[72];
-    fldDngFilterEntry_tag *pEntry;
-};
-SIZE_ASSERT(fldDngFilter_tag, 80);
-OFFSET_ASSERT(fldDngFilter_tag, unk0, 0);
-OFFSET_ASSERT(fldDngFilter_tag, pEntry, 72);
+    u8 unk0[72]; ///< 0x0
+    fldDngFilterEntry *pEntry; ///< 0x48
+} fldDngFilter;
+SIZE_ASSERT(fldDngFilter, 80);
+OFFSET_ASSERT(fldDngFilter, unk0, 0);
+OFFSET_ASSERT(fldDngFilter, pEntry, 72);
 
-struct fldHitFrame_tag
+/// Size 0x50.
+typedef struct fldHitFrame_tag
 {
-    u8 unk0[72];
-    s64 pParent;
-};
-SIZE_ASSERT(fldHitFrame_tag, 80);
-OFFSET_ASSERT(fldHitFrame_tag, unk0, 0);
-OFFSET_ASSERT(fldHitFrame_tag, pParent, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pParent; ///< 0x48
+} fldHitFrame;
+SIZE_ASSERT(fldHitFrame, 80);
+OFFSET_ASSERT(fldHitFrame, unk0, 0);
+OFFSET_ASSERT(fldHitFrame, pParent, 72);
 
-struct fldHitObjectExtra_tag
+/// Size 0x4A0.
+typedef struct fldHitObjectExtra_tag
 {
-    u8 unk0[1176];
-    s32 savedVal;
-    s32 curVal;
-};
-SIZE_ASSERT(fldHitObjectExtra_tag, 1184);
-OFFSET_ASSERT(fldHitObjectExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldHitObjectExtra_tag, savedVal, 1176);
-OFFSET_ASSERT(fldHitObjectExtra_tag, curVal, 1180);
+    u8 unk0[1176]; ///< 0x0
+    s32 savedVal; ///< 0x498
+    s32 curVal; ///< 0x49C
+} fldHitObjectExtra;
+SIZE_ASSERT(fldHitObjectExtra, 1184);
+OFFSET_ASSERT(fldHitObjectExtra, unk0, 0);
+OFFSET_ASSERT(fldHitObjectExtra, savedVal, 1176);
+OFFSET_ASSERT(fldHitObjectExtra, curVal, 1180);
 
-struct fldHitObjectWork_tag
+/// Size 0x50.
+typedef struct fldHitObjectWork_tag
 {
-    u8 unk0[72];
-    fldHitObjectExtra_tag *pParam;
-};
-SIZE_ASSERT(fldHitObjectWork_tag, 80);
-OFFSET_ASSERT(fldHitObjectWork_tag, unk0, 0);
-OFFSET_ASSERT(fldHitObjectWork_tag, pParam, 72);
+    u8 unk0[72]; ///< 0x0
+    fldHitObjectExtra *pParam; ///< 0x48
+} fldHitObjectWork;
+SIZE_ASSERT(fldHitObjectWork, 80);
+OFFSET_ASSERT(fldHitObjectWork, unk0, 0);
+OFFSET_ASSERT(fldHitObjectWork, pParam, 72);
 
-struct fldResrcEntryDetail_tag
+/// Size 0xA8.
+typedef struct fldResrcEntryDetail_tag
 {
-    u8 unk0[4];
-    s16 unk4;
-    u8 unk6[158];
-    s32 unka4;
-};
-SIZE_ASSERT(fldResrcEntryDetail_tag, 168);
-OFFSET_ASSERT(fldResrcEntryDetail_tag, unk0, 0);
-OFFSET_ASSERT(fldResrcEntryDetail_tag, unk4, 4);
-OFFSET_ASSERT(fldResrcEntryDetail_tag, unk6, 6);
-OFFSET_ASSERT(fldResrcEntryDetail_tag, unka4, 164);
+    u8 unk0[4]; ///< 0x0
+    s16 unk4; ///< 0x4
+    u8 unk6[158]; ///< 0x6
+    s32 unka4; ///< 0xA4
+} fldResrcEntryDetail;
+SIZE_ASSERT(fldResrcEntryDetail, 168);
+OFFSET_ASSERT(fldResrcEntryDetail, unk0, 0);
+OFFSET_ASSERT(fldResrcEntryDetail, unk4, 4);
+OFFSET_ASSERT(fldResrcEntryDetail, unk6, 6);
+OFFSET_ASSERT(fldResrcEntryDetail, unka4, 164);
 
-struct fldResrcEntry_tag
+/// Size 0x68.
+typedef struct fldResrcEntry_tag
 {
-    u8 unk0[12];
-    s32 partNum;
-    s32 flags;
-    u8 unk14[76];
-    fldResrcEntryDetail_tag *unk60;
-};
-SIZE_ASSERT(fldResrcEntry_tag, 104);
-OFFSET_ASSERT(fldResrcEntry_tag, unk0, 0);
-OFFSET_ASSERT(fldResrcEntry_tag, partNum, 12);
-OFFSET_ASSERT(fldResrcEntry_tag, flags, 16);
-OFFSET_ASSERT(fldResrcEntry_tag, unk14, 20);
-OFFSET_ASSERT(fldResrcEntry_tag, unk60, 96);
+    u8 unk0[12]; ///< 0x0
+    s32 partNum; ///< 0xC
+    s32 flags; ///< 0x10
+    u8 unk14[76]; ///< 0x14
+    fldResrcEntryDetail *unk60; ///< 0x60
+} fldResrcEntry;
+SIZE_ASSERT(fldResrcEntry, 104);
+OFFSET_ASSERT(fldResrcEntry, unk0, 0);
+OFFSET_ASSERT(fldResrcEntry, partNum, 12);
+OFFSET_ASSERT(fldResrcEntry, flags, 16);
+OFFSET_ASSERT(fldResrcEntry, unk14, 20);
+OFFSET_ASSERT(fldResrcEntry, unk60, 96);
 
-struct fldResrcRecordExtra_tag
+/// Size 0x3C.
+typedef struct fldResrcRecordExtra_tag
 {
-    u8 unk0[56];
-    s32 value;
-};
-SIZE_ASSERT(fldResrcRecordExtra_tag, 60);
-OFFSET_ASSERT(fldResrcRecordExtra_tag, unk0, 0);
-OFFSET_ASSERT(fldResrcRecordExtra_tag, value, 56);
+    u8 unk0[56]; ///< 0x0
+    s32 value; ///< 0x38
+} fldResrcRecordExtra;
+SIZE_ASSERT(fldResrcRecordExtra, 60);
+OFFSET_ASSERT(fldResrcRecordExtra, unk0, 0);
+OFFSET_ASSERT(fldResrcRecordExtra, value, 56);
 
+/// Size 0x50.
 struct fldResrcRecord_t
 {
-    u8 unk0[72];
-    fldResrcEntry_tag *pEntry;
+    u8 unk0[72]; ///< 0x0
+    fldResrcEntry *pEntry; ///< 0x48
 };
 SIZE_ASSERT(fldResrcRecord_t, 80);
 OFFSET_ASSERT(fldResrcRecord_t, unk0, 0);
 OFFSET_ASSERT(fldResrcRecord_t, pEntry, 72);
 
-struct fldResrcRecord_tag
+/// Size 0x50.
+typedef struct fldResrcRecord_tag
 {
-    u8 unk0[72];
-    fldResrcRecordExtra_tag *pExtra;
-};
-SIZE_ASSERT(fldResrcRecord_tag, 80);
-OFFSET_ASSERT(fldResrcRecord_tag, unk0, 0);
-OFFSET_ASSERT(fldResrcRecord_tag, pExtra, 72);
+    u8 unk0[72]; ///< 0x0
+    fldResrcRecordExtra *pExtra; ///< 0x48
+} fldResrcRecord;
+SIZE_ASSERT(fldResrcRecord, 80);
+OFFSET_ASSERT(fldResrcRecord, unk0, 0);
+OFFSET_ASSERT(fldResrcRecord, pExtra, 72);
 
-struct fldUnitCameraRotation_tag
+/// Size 0x10.
+typedef struct fldUnitCameraRotation_tag
 {
-    u8 unk0[4];
-    s32 rotY;
-    s32 rotZ;
-    u8 unkc[4];
-};
-SIZE_ASSERT(fldUnitCameraRotation_tag, 16);
-OFFSET_ASSERT(fldUnitCameraRotation_tag, unk0, 0);
-OFFSET_ASSERT(fldUnitCameraRotation_tag, rotY, 4);
-OFFSET_ASSERT(fldUnitCameraRotation_tag, rotZ, 8);
-OFFSET_ASSERT(fldUnitCameraRotation_tag, unkc, 12);
+    f32 rotX; ///< 0x0
+    s32 rotY; ///< 0x4
+    s32 rotZ; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} fldUnitCameraRotation;
+SIZE_ASSERT(fldUnitCameraRotation, 16);
+OFFSET_ASSERT(fldUnitCameraRotation, rotX, 0);
+OFFSET_ASSERT(fldUnitCameraRotation, rotY, 4);
+OFFSET_ASSERT(fldUnitCameraRotation, rotZ, 8);
+OFFSET_ASSERT(fldUnitCameraRotation, unkc, 12);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldCrowdUnitEffectUpdate(fldCrossFadeTask_tag *a0);
-s64 fldCrowdCtrlTaskFree(gfdTask_tag *a0);
+s64 fldCrowdUnitEffectUpdate(fldCrossFadeTask *a0);
+s64 fldCrowdCtrlTaskFree(gfdTask *a0);
 void fldCrowdUnitSetEnable(fldResrcRecord_t *a0, char a1);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *a0);
-s64 fldHitGetFrame(fldHitFrame_tag *a0);
+s64 fldHitGetFrame(fldHitFrame *a0);
 void fldCrowdUnitSetAttached(fldResrcRecord_t *record, s64 attach);
-void fldCrowdCtrlRemoveDest(gfdItemArray_tag *result);
+void fldCrowdCtrlRemoveDest(gfdItemArray *result);
 void fldCrowdUnitResetPlayState(fldResrcRecord_t *a0);
-void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc_tag *a0, f32 a1);
-void fldCrowdUnitSetElemValue(fldCrowdUnitElemSetArg_tag *a0, s64 a1);
-s64 fldCrowdUnitCheckCollision(fldCrowdUnitCtrl_tag *a0, f32 *a1, f32 *a2, u32 *a3);
-s64 fldCrowdUnitUpdateGroup(fldResrcRecord_t *a0, appResrcUnit_tag **a1, s32 a2);
-s64 fldCrowdUnitQueueEntry(gfdTask_tag *a0, u64 a1, _VmathVector3 *a2, fldUnitCameraRotation_tag *a3);
+void fldCrowdUnitSetMoveSpd(fldCrowdUnitNpc *a0, f32 a1);
+void fldCrowdUnitSetElemValue(fldCrowdUnitElemSetArg *a0, s64 a1);
+s64 fldCrowdUnitCheckCollision(fldCrowdUnitCtrl *a0, f32 *a1, f32 *a2, u32 *a3);
+s64 fldCrowdUnitUpdateGroup(fldResrcRecord_t *a0, appResrcUnit **a1, s32 a2);
+s64 fldCrowdUnitQueueEntry(gfdTask *a0, u64 a1, _VmathVector3 *a2, fldUnitCameraRotation *a3);
 void fldCrowdUnitUpdateDest(fldResrcRecord_t *a0, s32 a1, char a2);
-void fldCrowdUnitUpdateAllDest(fldResrcRecord_t *a0, fldMapDest_tag *a1, s32 a2);
-void fldCrowdUnitUpdateDestList(fldCrowdUnitDestCtrl_tag *a0, fldMapDest_tag *a1, s32 a2);
-fldCrowdUnitVisible_tag *fldCrowdUnitSetPathVisible(fldCrowdUnitVisible_tag *result, s32 a1, char a3);
-fldCrowdUnitVisible_tag *fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible_tag *result, char a1);
+void fldCrowdUnitUpdateAllDest(fldResrcRecord_t *a0, fldMapDest_t *a1, s32 a2);
+void fldCrowdUnitUpdateDestList(fldCrowdUnitDestCtrl *a0, fldMapDest_t *a1, s32 a2);
+fldCrowdUnitVisible *fldCrowdUnitSetPathVisible(fldCrowdUnitVisible *result, s32 a1, char a3);
+fldCrowdUnitVisible *fldCrowdUnitSetPathVisibleAll(fldCrowdUnitVisible *result, char a1);
 bool fldCrowdUnitIsMoveReady(fldResrcRecord_t *a0);
 void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *a0, char a1);
-void fldSetFilterEnable(fldDngFilter_tag *a0, char a1);
+void fldSetFilterEnable(fldDngFilter *a0, char a1);
 void fldCrowdUnitSetPathWait(u32 *a0, s32 a1, char a2);
 bool fldCrowdUnitHasPending(fldResrcRecord_t *a0, s32 a1);
 s64 fldLocalCheckCrowdPath(fldResrcRecord_t *a0, s32 a1);
 void fldCrowdUnitRepop(fldResrcRecord_t *a0, s32 a1);
-void fldHitObjectResetParam(fldHitObjectWork_tag *a0);
-void fldCrowdUnitSetDivNo(fldResrcRecord_tag *a0, s32 a1);
-s32 fldCrowdUnitGetDivNo(fldDivNoRecord_tag *a0);
+void fldHitObjectResetParam(fldHitObjectWork *a0);
+void fldCrowdUnitSetDivNo(fldResrcRecord *a0, s32 a1);
+s32 fldCrowdUnitGetDivNo(fldDivNoRecord *a0);
 void fldCrowdUnitSetMessage(void);
 #ifdef __cplusplus
 }

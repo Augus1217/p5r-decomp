@@ -5,28 +5,33 @@
 #include "lib/pia/session/Session.h"
 
 namespace nn { namespace pia { namespace session { 
-struct UpdateSessionSettingJob
+/// Size 0x98.
+class UpdateSessionSettingJob
 {
-    u8 m_unk0[88];
-    s64 m_unk58;
-    s32 m_unk60;
-    u8 m_unk64[44];
-    s32 m_unk90;
-    u8 m_unk94[4];
-    ~UpdateSessionSettingJob();
-    void Trace(unsigned long a0) const;
-    s64 Cleanup();
-    s64 SetCurrentSessionOpenStatus(nn_pia_session_Session_SessionOpenStatus a0);
-    s64 SetBufferSessionOpenStatus(nn_pia_session_Session_SessionOpenStatus a0);
+public:
+    s64 m_vptr; ///< 0x0
+    u8 m_unk8[80]; ///< 0x8
+    s64 m_pAsyncContext; ///< 0x58
+    s32 m_asyncContext; ///< 0x60
+    u8 m_unk64[44]; ///< 0x64
+    s32 m_errorCode; ///< 0x90
+    u8 m_unk94[4]; ///< 0x94
+
     void Destroy();
     void Construct();
+    ~UpdateSessionSettingJob();
     s64 SignalSuccess();
+    s64 Cleanup();
+    s64 SetCurrentSessionOpenStatus(nn::pia::session::Session::SessionOpenStatus a0);
+    s64 SetBufferSessionOpenStatus(nn::pia::session::Session::SessionOpenStatus a0);
+    void Trace(unsigned long a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_session_UpdateSessionSettingJob, 152);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk64, 100);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk90, 144);
-OFFSET_ASSERT(nn_pia_session_UpdateSessionSettingJob, m_unk94, 148);
+SIZE_ASSERT(nn::pia::session::UpdateSessionSettingJob, 152);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_vptr, 0);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_unk8, 8);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_pAsyncContext, 88);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_asyncContext, 96);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_unk64, 100);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_errorCode, 144);
+OFFSET_ASSERT(nn::pia::session::UpdateSessionSettingJob, m_unk94, 148);

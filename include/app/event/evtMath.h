@@ -4,90 +4,95 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct VmathMatrix3_tag
+/// Size 0x30.
+typedef struct VmathMatrix3_tag
 {
-    _VmathVector3 col0;
-    _VmathVector3 col1;
-    _VmathVector3 col2;
-};
-SIZE_ASSERT(VmathMatrix3_tag, 48);
-OFFSET_ASSERT(VmathMatrix3_tag, col0, 0);
-OFFSET_ASSERT(VmathMatrix3_tag, col1, 16);
-OFFSET_ASSERT(VmathMatrix3_tag, col2, 32);
+    _VmathVector3 col0; ///< 0x0
+    _VmathVector3 col1; ///< 0x10
+    _VmathVector3 col2; ///< 0x20
+} VmathMatrix3;
+SIZE_ASSERT(VmathMatrix3, 48);
+OFFSET_ASSERT(VmathMatrix3, col0, 0);
+OFFSET_ASSERT(VmathMatrix3, col1, 16);
+OFFSET_ASSERT(VmathMatrix3, col2, 32);
 
-struct evtMathRelayPath_tag
+/// Size 0x10.
+typedef struct evtMathRelayPath_tag
 {
-    s32 dist;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-};
-SIZE_ASSERT(evtMathRelayPath_tag, 16);
-OFFSET_ASSERT(evtMathRelayPath_tag, dist, 0);
-OFFSET_ASSERT(evtMathRelayPath_tag, posX, 4);
-OFFSET_ASSERT(evtMathRelayPath_tag, posY, 8);
-OFFSET_ASSERT(evtMathRelayPath_tag, posZ, 12);
+    s32 dist; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+} evtMathRelayPath;
+SIZE_ASSERT(evtMathRelayPath, 16);
+OFFSET_ASSERT(evtMathRelayPath, dist, 0);
+OFFSET_ASSERT(evtMathRelayPath, posX, 4);
+OFFSET_ASSERT(evtMathRelayPath, posY, 8);
+OFFSET_ASSERT(evtMathRelayPath, posZ, 12);
 
-struct evtMathVec3_tag
+/// Size 0xC.
+typedef struct evtMathVec3_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(evtMathVec3_tag, 12);
-OFFSET_ASSERT(evtMathVec3_tag, x, 0);
-OFFSET_ASSERT(evtMathVec3_tag, y, 4);
-OFFSET_ASSERT(evtMathVec3_tag, z, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} evtMathVec3;
+SIZE_ASSERT(evtMathVec3, 12);
+OFFSET_ASSERT(evtMathVec3, x, 0);
+OFFSET_ASSERT(evtMathVec3, y, 4);
+OFFSET_ASSERT(evtMathVec3, z, 8);
 
-struct evtMathYawPitchSource_tag
+/// Size 0x30.
+typedef struct evtMathYawPitchSource_tag
 {
-    u8 unk0[4];
-    f32 baseYaw;
-    f32 basePitch;
-    u8 unkc[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk1c[4];
-    f32 targetX;
-    f32 targetY;
-    f32 targetZ;
-    u8 unk2c[4];
-};
-SIZE_ASSERT(evtMathYawPitchSource_tag, 48);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, unk0, 0);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, baseYaw, 4);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, basePitch, 8);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, unkc, 12);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, posX, 16);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, posY, 20);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, posZ, 24);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, unk1c, 28);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, targetX, 32);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, targetY, 36);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, targetZ, 40);
-OFFSET_ASSERT(evtMathYawPitchSource_tag, unk2c, 44);
+    f32 dirX; ///< 0x0
+    f32 baseYaw; ///< 0x4
+    f32 basePitch; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 targetX; ///< 0x20
+    f32 targetY; ///< 0x24
+    f32 targetZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+} evtMathYawPitchSource;
+SIZE_ASSERT(evtMathYawPitchSource, 48);
+OFFSET_ASSERT(evtMathYawPitchSource, dirX, 0);
+OFFSET_ASSERT(evtMathYawPitchSource, baseYaw, 4);
+OFFSET_ASSERT(evtMathYawPitchSource, basePitch, 8);
+OFFSET_ASSERT(evtMathYawPitchSource, unkc, 12);
+OFFSET_ASSERT(evtMathYawPitchSource, posX, 16);
+OFFSET_ASSERT(evtMathYawPitchSource, posY, 20);
+OFFSET_ASSERT(evtMathYawPitchSource, posZ, 24);
+OFFSET_ASSERT(evtMathYawPitchSource, unk1c, 28);
+OFFSET_ASSERT(evtMathYawPitchSource, targetX, 32);
+OFFSET_ASSERT(evtMathYawPitchSource, targetY, 36);
+OFFSET_ASSERT(evtMathYawPitchSource, targetZ, 40);
+OFFSET_ASSERT(evtMathYawPitchSource, unk2c, 44);
 
-struct gfdCommonVec3_tag
+/// Size 0xC.
+typedef struct gfdCommonVec3_tag
 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-SIZE_ASSERT(gfdCommonVec3_tag, 12);
-OFFSET_ASSERT(gfdCommonVec3_tag, x, 0);
-OFFSET_ASSERT(gfdCommonVec3_tag, y, 4);
-OFFSET_ASSERT(gfdCommonVec3_tag, z, 8);
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} gfdCommonVec3;
+SIZE_ASSERT(gfdCommonVec3, 12);
+OFFSET_ASSERT(gfdCommonVec3, x, 0);
+OFFSET_ASSERT(gfdCommonVec3, y, 4);
+OFFSET_ASSERT(gfdCommonVec3, z, 8);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-f32 evtMathGetCublicBezierCurveLength(gfdCommonVec3_tag *a_pS, gfdCommonVec3_tag *a_p1, gfdCommonVec3_tag *a_p2, gfdCommonVec3_tag *a_pE, u32 a_DivideNum);
-s64 evtMathBuildRelayPath(evtMathRelayPath_tag *a0, s32 a1, f32 *a2, f32 *a3, f32 *a4, f32 *a5);
-s64 evtMathGetRelayPointPos(evtMathVec3_tag *a0, void *a1, s32 a2, f32 a3);
+f32 evtMathGetCublicBezierCurveLength(gfdCommonVec3 *a_pS, gfdCommonVec3 *a_p1, gfdCommonVec3 *a_p2, gfdCommonVec3 *a_pE, u32 a_DivideNum);
+s64 evtMathBuildRelayPath(evtMathRelayPath *a0, s32 a1, f32 *a2, f32 *a3, f32 *a4, f32 *a5);
+s64 evtMathGetRelayPointPos(evtMathVec3 *a0, void *a1, s32 a2, f32 a3);
 char evtMathGetRotateYawDeg(f32 *a_pRotYawDeg, _VmathVector3 *a_pPos0, _VmathVector3 *a_pPos1);
-void evtMathMatrix3GetEulerZYX(f32 *a_pX, f32 *a_pY, f32 *a_pZ, VmathMatrix3_tag *a_pRotationMatrix);
-void evtMathGetYawPitch(f32 *a0, f32 *a1, evtMathYawPitchSource_tag *a2);
+void evtMathMatrix3GetEulerZYX(f32 *a_pX, f32 *a_pY, f32 *a_pZ, VmathMatrix3 *a_pRotationMatrix);
+void evtMathGetYawPitch(f32 *a0, f32 *a1, evtMathYawPitchSource *a2);
 f32 evtMathNormalizeAngleDeg(f32 a1);
 #ifdef __cplusplus
 }

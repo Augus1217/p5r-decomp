@@ -4,20 +4,25 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct BandwidthCounter
+/// Size 0x38.
+class BandwidthCounter
 {
-    s64 m_unk0;
-    u8 m_unk8[16];
-    s64 m_unk18;
-    u8 m_unk20[16];
-    s64 m_unk30;
+public:
+    s64 m_vptr; ///< 0x0
+    nn::nex::BandwidthCounter *m_pPrev; ///< 0x8
+    s64 m_bytes; ///< 0x10
+    s64 m_name; ///< 0x18
+    u8 m_unk20[16]; ///< 0x20
+    s64 m_pNext; ///< 0x30
+
     ~BandwidthCounter();
     void operator+=(unsigned long a0);
 };
 } }
-SIZE_ASSERT(nn_nex_BandwidthCounter, 56);
-OFFSET_ASSERT(nn_nex_BandwidthCounter, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_BandwidthCounter, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_BandwidthCounter, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_BandwidthCounter, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_BandwidthCounter, m_unk30, 48);
+SIZE_ASSERT(nn::nex::BandwidthCounter, 56);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_vptr, 0);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_pPrev, 8);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_bytes, 16);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_name, 24);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::BandwidthCounter, m_pNext, 48);

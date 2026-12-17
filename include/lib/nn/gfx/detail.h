@@ -3,17 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x30.
 struct addrinfo
 {
-    s32 ai_flags;
-    s32 ai_family;
-    s32 ai_socktype;
-    s32 ai_protocol;
-    socklen_t ai_addrlen;
-    u8 pad_14[4];
-    sockaddr *ai_addr;
-    char *ai_canonname;
-    addrinfo *ai_next;
+    s32 ai_flags; ///< 0x0
+    s32 ai_family; ///< 0x4
+    s32 ai_socktype; ///< 0x8
+    s32 ai_protocol; ///< 0xC
+    socklen_t ai_addrlen; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+    sockaddr *ai_addr; ///< 0x18
+    char *ai_canonname; ///< 0x20
+    addrinfo *ai_next; ///< 0x28
 };
 SIZE_ASSERT(addrinfo, 48);
 OFFSET_ASSERT(addrinfo, ai_flags, 0);
@@ -25,18 +26,20 @@ OFFSET_ASSERT(addrinfo, ai_addr, 24);
 OFFSET_ASSERT(addrinfo, ai_canonname, 32);
 OFFSET_ASSERT(addrinfo, ai_next, 40);
 
+/// Size 0x4.
 struct in_addr
 {
-    in_addr_t s_addr;
+    in_addr_t s_addr; ///< 0x0
 };
 SIZE_ASSERT(in_addr, 4);
 OFFSET_ASSERT(in_addr, s_addr, 0);
 
 namespace movie { 
-struct Buffer
+class Buffer
 {
+public:
     // layout unknown: no IDB struct
-    u64 SetDataAndCapacity(void*a0, unsigned long a1);
+    u64 SetDataAndCapacity(void *a0, unsigned long a1);
     u64 SetRange(int a0, int a1);
     Buffer();
     ~Buffer();
@@ -46,112 +49,123 @@ struct Buffer
 }
 
 namespace movie { 
-struct Decoder
+class Decoder
 {
+public:
     // layout unknown: no IDB struct
-    Decoder(movie_DecoderType a0, movie_DecoderOutputFormat a1, movie_DecoderMode a2, int a3);
+    Decoder(movie::DecoderType a0, movie::DecoderOutputFormat a1, movie::DecoderMode a2, int a3);
 };
 }
 
 namespace movie { 
-struct MediaData
+class MediaData
 {
+public:
     // layout unknown: no IDB struct
     s64 Clear();
     MediaData();
     ~MediaData();
-    s64 FindRect(char const*a0, int*a1, int*a2, int*a3, int*a4) const;
-    s64 FindInt32(char const*a0, int*a1) const;
+    s64 FindRect(char const*a0, int *a1, int *a2, int *a3, int *a4) const;
+    s64 FindInt32(char const*a0, int *a1) const;
 };
 }
 
 namespace nn { namespace account { 
-struct AsyncContext
+class AsyncContext
 {
+public:
     // layout unknown: no IDB struct
-    s64 GetSystemEvent(nn_os_SystemEvent*a0);
+    s64 GetSystemEvent(nn::os::SystemEvent *a0);
     s64 GetResult();
     AsyncContext();
     ~AsyncContext();
     s64 Cancel();
-    u64 HasDone(bool*a0);
+    u64 HasDone(bool *a0);
 };
 } }
 
 namespace nn { namespace crypto { namespace detail { 
-struct Md5Impl
+class Md5Impl
 {
+public:
     // layout unknown: no IDB struct
     u64 Initialize();
     u64 Update(void const*a0, unsigned long a1);
-    u64 GetHash(void*a0, unsigned long a1);
+    u64 GetHash(void *a0, unsigned long a1);
     ~Md5Impl();
 };
 } } }
 
 namespace nn { namespace err { 
-struct ErrorResultVariant
+class ErrorResultVariant
 {
+public:
     // layout unknown: no IDB struct
-    ErrorResultVariant(nn_Result const&a0);
+    ErrorResultVariant(nn::Result const&a0);
     ErrorResultVariant();
-    s64 operator=(nn_err_ErrorCode const&a0);
-    s64 operator=(nn_Result const&a0);
+    s64 operator=(nn::err::ErrorCode const&a0);
+    s64 operator=(nn::Result const&a0);
     s64 GetState() const;
-    ErrorResultVariant(nn_err_ErrorCode const&a0);
+    ErrorResultVariant(nn::err::ErrorCode const&a0);
 };
 } }
 
 namespace nn { namespace hid { 
-struct ControllerSupportArg
+class ControllerSupportArg
 {
+public:
     // layout unknown: no IDB struct
     u64 SetDefault();
 };
 } }
 
 namespace nn { namespace hid { 
-struct SixAxisSensorState
+class SixAxisSensorState
 {
+public:
     // layout unknown: no IDB struct
-    s64 GetQuaternion(nn_util_neon_Vector4fType*a0) const;
+    s64 GetQuaternion(nn::util::neon::Vector4fType *a0) const;
 };
 } }
 
 namespace nn { namespace hid { 
-struct VibrationMixer
+class VibrationMixer
 {
+public:
     // layout unknown: no IDB struct
-    s64 SetMixMode(nn_hid_VibrationMixMode const&a0);
+    s64 SetMixMode(nn::hid::VibrationMixMode const&a0);
     VibrationMixer();
     ~VibrationMixer();
 };
 } }
 
 namespace nn { namespace hid { 
-struct VibrationNode
+class VibrationNode
 {
+public:
     // layout unknown: no IDB struct
     u64 Update();
 };
 } }
 
 namespace nn { namespace hid { 
-struct VibrationNodeConnection
+class VibrationNodeConnection
 {
+public:
     // layout unknown: no IDB struct
-    s64 SetModulation(nn_hid_VibrationModulation const&a0);
-    u64 Connect(nn_hid_VibrationNode*a0, nn_hid_VibrationNode*a1);
+    s64 SetModulation(nn::hid::VibrationModulation const&a0);
+    u64 Connect(nn::hid::VibrationNode *a0, nn::hid::VibrationNode *a1);
     VibrationNodeConnection();
     ~VibrationNodeConnection();
 };
 } }
 
 namespace nn { namespace hid { 
-struct VibrationTarget
+class VibrationTarget
 {
+public:
     // layout unknown: no IDB struct
-    s64 SetVibrationDeviceHandle(nn_hid_VibrationDeviceHandle const&a0);
+    s64 SetVibrationDeviceHandle(nn::hid::VibrationDeviceHandle const&a0);
     u64 UnsetVibrationDeviceHandle();
     VibrationTarget();
     ~VibrationTarget();
@@ -160,36 +174,39 @@ struct VibrationTarget
 } }
 
 namespace nn { namespace hid { 
-struct VibrationWriter
+class VibrationWriter
 {
+public:
     // layout unknown: no IDB struct
-    s64 Write(nn_hid_VibrationValue const&a0);
+    s64 Write(nn::hid::VibrationValue const&a0);
     VibrationWriter();
     ~VibrationWriter();
 };
 } }
 
 namespace nn { namespace mem { 
-struct StandardAllocator
+class StandardAllocator
 {
+public:
     // layout unknown: no IDB struct
-    u64 Initialize(void*a0, unsigned long a1);
-    u64 Free(void*a0);
+    u64 Initialize(void *a0, unsigned long a1);
+    u64 Free(void *a0);
     u64 Allocate(unsigned long a0);
     u64 Finalize();
     StandardAllocator();
-    u64 Reallocate(void*a0, unsigned long a1);
-    u64 Initialize(void*a0, unsigned long a1, bool a2);
+    u64 Reallocate(void *a0, unsigned long a1);
+    u64 Initialize(void *a0, unsigned long a1, bool a2);
     u64 Allocate(unsigned long a0, unsigned long a1);
 };
 } }
 
 namespace nn { namespace ngc { 
-struct ProfanityFilter
+class ProfanityFilter
 {
+public:
     // layout unknown: no IDB struct
-    u64 Initialize(void*a0, unsigned long a1);
-    u64 MaskProfanityWordsInText(int*a0, char16_t*a1, unsigned int a2);
+    u64 Initialize(void *a0, unsigned long a1);
+    u64 MaskProfanityWordsInText(int *a0, char16_t *a1, unsigned int a2);
     u64 Finalize();
     ProfanityFilter();
     ~ProfanityFilter();
@@ -197,106 +214,114 @@ struct ProfanityFilter
 } }
 
 namespace nn { namespace settings { 
-struct LanguageCode
+class LanguageCode
 {
+public:
     // layout unknown: no IDB struct
-    s64 Make(nn_settings_Language a0);
+    s64 Make(nn::settings::Language a0);
 };
 } }
 
 namespace nn { namespace ssl { 
-struct Context
+class Context
 {
+public:
     // layout unknown: no IDB struct
     enum SslVersion : u32
     {
     };
-    typedef SslVersion nn_ssl_Context_SslVersion;
-    s64 ImportServerPki(unsigned long*a0, char const*a1, unsigned int a2, nn_ssl_CertificateFormat a3);
-    s64 Create(nn_ssl_Context_SslVersion a0);
+    s64 ImportServerPki(unsigned long *a0, char const*a1, unsigned int a2, nn::ssl::CertificateFormat a3);
+    s64 Create(nn::ssl::Context::SslVersion a0);
 };
 } }
-typedef nn::ssl::Context::SslVersion nn_ssl_Context_SslVersion;
 
 namespace nn { namespace util { 
-struct RelocationTable
+class RelocationTable
 {
+public:
     // layout unknown: no IDB struct
     u64 Relocate();
 };
 } }
 
 namespace nn { namespace vi { 
+/// Size 0x8.
 struct Display
 {
-    u8 unk0[8];
+    u8 unk0[8]; ///< 0x0
 };
 } }
-SIZE_ASSERT(nn_vi_Display, 8);
-OFFSET_ASSERT(nn_vi_Display, unk0, 0);
+SIZE_ASSERT(nn::vi::Display, 8);
+OFFSET_ASSERT(nn::vi::Display, unk0, 0);
 
+/// Size 0x8.
 struct pollfd
 {
-    s32 fd;
-    s16 events;
-    s16 revents;
+    s32 fd; ///< 0x0
+    s16 events; ///< 0x4
+    s16 revents; ///< 0x6
 };
 SIZE_ASSERT(pollfd, 8);
 OFFSET_ASSERT(pollfd, fd, 0);
 OFFSET_ASSERT(pollfd, events, 4);
 OFFSET_ASSERT(pollfd, revents, 6);
 
+/// Size 0x10.
 struct sockaddr
 {
-    sa_family_t sa_family;
-    char sa_data[14];
+    sa_family_t sa_family; ///< 0x0
+    char sa_data[14]; ///< 0x2
 };
 SIZE_ASSERT(sockaddr, 16);
 OFFSET_ASSERT(sockaddr, sa_family, 0);
 OFFSET_ASSERT(sockaddr, sa_data, 2);
 
 namespace std { namespace __1 { 
-struct ios_base
+class ios_base
 {
+public:
     // layout unknown: no IDB struct
     u64 getloc() const;
     static u64 clear(unsigned int a0);
 };
 } }
 
+/// Size 0x60.
 struct sub_1316D10_ret_t
 {
-    sub_1316D10_ret_t_0_t *pFieldMesh;
-    s64 fnMeshCopy;
-    u8 unk10[8];
-    sub_1316D10_ret_t_18_t *unk18;
-    u8 unk20[56];
-    s32 unk58;
-    u8 pad_5c[4];
+    sub_1316D10_ret_t_0_t *pFieldMesh; ///< 0x0
+    s64 fnMeshCopy; ///< 0x8
+    s64 flags; ///< 0x10
+    sub_1316D10_ret_t_18_t *unk18; ///< 0x18
+    u8 unk20[56]; ///< 0x20
+    s32 unk58; ///< 0x58
+    u8 pad_5c[4]; ///< 0x5C
 };
 SIZE_ASSERT(sub_1316D10_ret_t, 96);
 OFFSET_ASSERT(sub_1316D10_ret_t, pFieldMesh, 0);
 OFFSET_ASSERT(sub_1316D10_ret_t, fnMeshCopy, 8);
-OFFSET_ASSERT(sub_1316D10_ret_t, unk10, 16);
+OFFSET_ASSERT(sub_1316D10_ret_t, flags, 16);
 OFFSET_ASSERT(sub_1316D10_ret_t, unk18, 24);
 OFFSET_ASSERT(sub_1316D10_ret_t, unk20, 32);
 OFFSET_ASSERT(sub_1316D10_ret_t, unk58, 88);
 
+/// Size 0x18.
 struct sub_1316D10_ret_t_0_t
 {
-    u8 unk0[16];
-    s64 unk10;
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
 };
 SIZE_ASSERT(sub_1316D10_ret_t_0_t, 24);
 OFFSET_ASSERT(sub_1316D10_ret_t_0_t, unk0, 0);
 OFFSET_ASSERT(sub_1316D10_ret_t_0_t, unk10, 16);
 
+/// Size 0x108.
 struct sub_1316D10_ret_t_18_t
 {
-    u8 unk0[248];
-    s32 unkf8;
-    u8 unkfc[4];
-    s64 unk100;
+    u8 unk0[248]; ///< 0x0
+    s32 unkf8; ///< 0xF8
+    u8 unkfc[4]; ///< 0xFC
+    s64 unk100; ///< 0x100
 };
 SIZE_ASSERT(sub_1316D10_ret_t_18_t, 264);
 OFFSET_ASSERT(sub_1316D10_ret_t_18_t, unk0, 0);
@@ -304,12 +329,13 @@ OFFSET_ASSERT(sub_1316D10_ret_t_18_t, unkf8, 248);
 OFFSET_ASSERT(sub_1316D10_ret_t_18_t, unkfc, 252);
 OFFSET_ASSERT(sub_1316D10_ret_t_18_t, unk100, 256);
 
+/// Size 0x8.
 struct sub_1316D30_ret_t
 {
-    s16 value;
-    s16 unk2;
-    u8 unk4[2];
-    s16 unk6;
+    s16 value; ///< 0x0
+    s16 unk2; ///< 0x2
+    u8 unk4[2]; ///< 0x4
+    s16 unk6; ///< 0x6
 };
 SIZE_ASSERT(sub_1316D30_ret_t, 8);
 OFFSET_ASSERT(sub_1316D30_ret_t, value, 0);
@@ -338,7 +364,7 @@ sub_1316C70_ret_t *j_strncpy_got(u64 a0, u64 a1, u64 a2);
 char *j_strcat_got(char *a0, const char *a1);
 void *j_memset_got(void *a0, s32 a1, size_t a2);
 f32 j_log10f_got(f32 a0);
-s64 j__ZnwmRKSt9nothrow_t_got(u64 a0, std_nothrow_t *a1);
+s64 j__ZnwmRKSt9nothrow_t_got(u64 a0, std::nothrow_t *a1);
 s64 j__ZdlPv_got(void *a0);
 f32 j_asinf_got(f32 a0);
 void *j_memmove_got(void *a0, const void *a1, size_t a2);
@@ -356,115 +382,115 @@ s32 j_sscanf_got(const char *a0, const char *a1, ...);
 s32 j_strncmp_got(const char *a0, const char *a1, size_t a2);
 char *j_strstr_got(const char *a0, const char *a1);
 s32 j_puts_got(const char *a0);
-void j__ZN2nn5swkbd10MakePresetEPNS0_14KeyboardConfigENS0_6PresetE_got(nn_swkbd_KeyboardConfig *a0, nn_swkbd_Preset *a1);
-void j__ZN2nn5swkbd16SetGuideTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn_swkbd_KeyboardConfig *a0, char *a1);
-void j__ZN2nn5swkbd17SetHeaderTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn_swkbd_KeyboardConfig *a0, char *a1);
+void j__ZN2nn5swkbd10MakePresetEPNS0_14KeyboardConfigENS0_6PresetE_got(nn::swkbd::KeyboardConfig *a0, nn::swkbd::Preset *a1);
+void j__ZN2nn5swkbd16SetGuideTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn::swkbd::KeyboardConfig *a0, char *a1);
+void j__ZN2nn5swkbd17SetHeaderTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn::swkbd::KeyboardConfig *a0, char *a1);
 s64 j__ZN2nn5swkbd25GetRequiredWorkBufferSizeEb_got(bool a0);
 s64 j__ZN2nn5swkbd27GetRequiredStringBufferSizeEv_got(void);
-void j__ZN2nn5swkbd14SetInitialTextEPNS0_15ShowKeyboardArgEPKDs_got(nn_swkbd_ShowKeyboardArg *a0, u16 *a1);
-s64 j__ZN2nn5swkbd12ShowKeyboardEPNS0_6StringERKNS0_15ShowKeyboardArgE_got(nn_swkbd_String *a0, nn_swkbd_ShowKeyboardArg *a1);
-void j__ZN2nn3ngc15ProfanityFilterC1Ev_got(nn_ngc_ProfanityFilter *a0);
-void j__ZN2nn3ngc15ProfanityFilter10InitializeEPvm_got(nn_ngc_ProfanityFilter *a0, void *a1, u64 a2);
-void j__ZN2nn3ngc15ProfanityFilter24MaskProfanityWordsInTextEPiPDsj_got(nn_ngc_ProfanityFilter *a0, s32 *a1, u16 *a2, u32 a3);
-void j__ZN2nn3ngc15ProfanityFilter8FinalizeEv_got(nn_ngc_ProfanityFilter *a0);
-void j__ZN2nn3ngc15ProfanityFilterD1Ev_got(nn_ngc_ProfanityFilter *a0);
+void j__ZN2nn5swkbd14SetInitialTextEPNS0_15ShowKeyboardArgEPKDs_got(nn::swkbd::ShowKeyboardArg *a0, u16 *a1);
+s64 j__ZN2nn5swkbd12ShowKeyboardEPNS0_6StringERKNS0_15ShowKeyboardArgE_got(nn::swkbd::String *a0, nn::swkbd::ShowKeyboardArg *a1);
+void j__ZN2nn3ngc15ProfanityFilterC1Ev_got(nn::ngc::ProfanityFilter *a0);
+void j__ZN2nn3ngc15ProfanityFilter10InitializeEPvm_got(nn::ngc::ProfanityFilter *a0, void *a1, u64 a2);
+void j__ZN2nn3ngc15ProfanityFilter24MaskProfanityWordsInTextEPiPDsj_got(nn::ngc::ProfanityFilter *a0, s32 *a1, u16 *a2, u32 a3);
+void j__ZN2nn3ngc15ProfanityFilter8FinalizeEv_got(nn::ngc::ProfanityFilter *a0);
+void j__ZN2nn3ngc15ProfanityFilterD1Ev_got(nn::ngc::ProfanityFilter *a0);
 s32 j_strcasecmp_got(const char *a0, const char *a1);
 s32 j_atoi_got(const char *a0);
 char *j_strchr_got(const char *a0, s32 a1);
 f32 j_modff_got(f32 a0, f32 *a1);
 s64 j__ZN2nn2oe16GetOperationModeEv_got(void);
 s64 j__ZN2nn2os13GetSystemTickEv_got(void);
-s64 j__ZN2nn2os13ConvertToTickENS_8TimeSpanE_got(nn_TimeSpan *a0);
-void j__ZN2nn3hid20ControllerSupportArg10SetDefaultEv_got(nn_hid_ControllerSupportArg *a0);
-s64 j__ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE_got(nn_hid_ControllerSupportResultInfo *a0, nn_hid_ControllerSupportArg *a1);
+s64 j__ZN2nn2os13ConvertToTickENS_8TimeSpanE_got(nn::TimeSpan *a0);
+void j__ZN2nn3hid20ControllerSupportArg10SetDefaultEv_got(nn::hid::ControllerSupportArg *a0);
+s64 j__ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE_got(nn::hid::ControllerSupportResultInfo *a0, nn::hid::ControllerSupportArg *a1);
 s32 *j___errno_location_got(void);
 void j_abort_got(void);
 s64 j__ZN2nn2oe18GetPerformanceModeEv_got(void);
 s64 j__ZN2nn2os11GetHostArgcEv_got(void);
 s64 j__ZN2nn2os11GetHostArgvEv_got(void);
-s64 j__ZN2nn3hid18SetNpadJoyHoldTypeENS0_15NpadJoyHoldTypeE_got(nn_hid_NpadJoyHoldType *a0);
+s64 j__ZN2nn3hid18SetNpadJoyHoldTypeENS0_15NpadJoyHoldTypeE_got(nn::hid::NpadJoyHoldType *a0);
 s64 j__ZN2nn3hid28SetNpadJoyAssignmentModeDualERKj_got(u32 *a0);
 f32 j_expf_got(f32 a0);
 f32 j_sinhf_got(f32 a0);
 void j_vsprintf_got(void);
-s64 j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(nn_os_MutexType *a0);
-s64 j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(nn_os_MutexType *a0);
-s64 j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(nn_os_MutexType *a0, bool a1, s32 a2);
+s64 j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *a0);
+s64 j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *a0);
+s64 j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(nn::os::MutexType *a0, bool a1, s32 a2);
 char *j_strtok_got(char *a0, const char *a1);
 s32 j_printf_got(const char *a0, ...);
 s64 j__ZN2nn2fs22QueryMountRomCacheSizeEPm_got(u64 *a0);
 s64 j__ZN2nn2fs8MountRomEPKcPvm_got(char *a0, void *a1, u64 a2);
-s64 j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got(nn_os_EventType *a0, bool a1, nn_os_EventClearMode *a2);
-void j__ZN2nn2os13FinalizeEventEPNS0_9EventTypeE_got(nn_os_EventType *a0);
+s64 j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got(nn::os::EventType *a0, bool a1, nn::os::EventClearMode *a2);
+void j__ZN2nn2os13FinalizeEventEPNS0_9EventTypeE_got(nn::os::EventType *a0);
 s32 j_memcmp_got(const void *a0, const void *a1, size_t a2);
 void j__ZN2nn3hid14InitializeNpadEv_got(void);
 s64 j__ZN2nn3hid21InitializeTouchScreenEv_got(void);
 s64 j__ZN2nn3hid22SetSupportedNpadIdTypeEPKjm_got(u32 *a0, u64 a1);
-s64 j__ZN2nn3hid24SetSupportedNpadStyleSetENS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn_util_BitFlagSet *a0);
-void j__ZN2nn3hid23VibrationNodeConnectionC1Ev_got(nn_hid_VibrationNodeConnection *a0);
-void j__ZN2nn3hid15VibrationWriterC1Ev_got(nn_hid_VibrationWriter *a0);
-void j__ZN2nn3hid14VibrationMixerC1Ev_got(nn_hid_VibrationMixer *a0);
-void j__ZN2nn3hid15VibrationTargetC1Ev_got(nn_hid_VibrationTarget *a0);
-s64 j__ZN2nn3hid14VibrationMixer10SetMixModeERKNS0_16VibrationMixModeE_got(nn_hid_VibrationMixer *a0, nn_hid_VibrationMixMode *a1);
-s64 j__ZN2nn3hid23VibrationNodeConnection7ConnectEPNS0_13VibrationNodeES3__got(nn_hid_VibrationNodeConnection *a0, nn_hid_VibrationNode *a1, nn_hid_VibrationNode *a2);
-s64 j__ZN2nn3hid23VibrationNodeConnection13SetModulationERKNS0_19VibrationModulationE_got(nn_hid_VibrationNodeConnection *a0, nn_hid_VibrationModulation *a1);
+s64 j__ZN2nn3hid24SetSupportedNpadStyleSetENS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::util::BitFlagSet<> *a0);
+void j__ZN2nn3hid23VibrationNodeConnectionC1Ev_got(nn::hid::VibrationNodeConnection *a0);
+void j__ZN2nn3hid15VibrationWriterC1Ev_got(nn::hid::VibrationWriter *a0);
+void j__ZN2nn3hid14VibrationMixerC1Ev_got(nn::hid::VibrationMixer *a0);
+void j__ZN2nn3hid15VibrationTargetC1Ev_got(nn::hid::VibrationTarget *a0);
+s64 j__ZN2nn3hid14VibrationMixer10SetMixModeERKNS0_16VibrationMixModeE_got(nn::hid::VibrationMixer *a0, nn::hid::VibrationMixMode *a1);
+s64 j__ZN2nn3hid23VibrationNodeConnection7ConnectEPNS0_13VibrationNodeES3__got(nn::hid::VibrationNodeConnection *a0, nn::hid::VibrationNode *a1, nn::hid::VibrationNode *a2);
+s64 j__ZN2nn3hid23VibrationNodeConnection13SetModulationERKNS0_19VibrationModulationE_got(nn::hid::VibrationNodeConnection *a0, nn::hid::VibrationModulation *a1);
 s64 j__ZN2nn3hid15GetNpadStyleSetERKj_got(u32 *a0);
-s64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadFullKeyStateERKj_got(nn_hid_NpadFullKeyState *a0, u32 *a1);
-s64 j__ZN2nn3hid12GetNpadStateEPNS0_17NpadHandheldStateERKj_got(nn_hid_NpadHandheldState *a0, u32 *a1);
-s64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadJoyDualStateERKj_got(nn_hid_NpadJoyDualState *a0, u32 *a1);
-s64 j__ZNK2nn3hid15VibrationTarget26IsVibrationDeviceHandleSetEv_got(nn_hid_VibrationTarget *a0);
-void j__ZN2nn3hid15VibrationTarget26UnsetVibrationDeviceHandleEv_got(nn_hid_VibrationTarget *a0);
-void j__ZN2nn3hid15VibrationTarget24SetVibrationDeviceHandleERKNS0_21VibrationDeviceHandleE_got(nn_hid_VibrationTarget *a0, nn_hid_VibrationDeviceHandle *a1);
-s64 j__ZN2nn2os11SignalEventEPNS0_9EventTypeE_got(nn_os_EventType *a0);
-void j__ZN2nn3hid19GetTouchScreenStateILm16EEEvPNS0_16TouchScreenStateIXT_EEE_got(nn_hid_TouchScreenState *a0);
-void j__ZN2nn3hid15VibrationWriter5WriteERKNS0_14VibrationValueE_got(nn_hid_VibrationWriter *a0, nn_hid_VibrationValue *a1);
-void j__ZNK2nn3hid18SixAxisSensorState13GetQuaternionEPNS_4util4neon12Vector4fTypeE_got(nn_hid_SixAxisSensorState *a0, nn_util_neon_Vector4fType *a1);
-void j__ZN2nn3hid13VibrationNode6UpdateEv_got(nn_hid_VibrationNode *a0);
-void j__ZN2nn3hid15VibrationTargetD1Ev_got(nn_hid_VibrationTarget *a0);
-void j__ZN2nn3hid14VibrationMixerD1Ev_got(nn_hid_VibrationMixer *a0);
-void j__ZN2nn3hid15VibrationWriterD1Ev_got(nn_hid_VibrationWriter *a0);
-void j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got(nn_hid_VibrationNodeConnection *a0);
-s64 j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got(nn_os_EventType *a0);
-void j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn_hid_SixAxisSensorHandle *a0, s32 a1, u32 *a2, nn_util_BitFlagSet *a3);
-void j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn_hid_SixAxisSensorHandle *a0);
-void j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn_hid_SixAxisSensorHandle *a0);
-void j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(nn_hid_SixAxisSensorState *a0, nn_hid_SixAxisSensorHandle *a1);
-void j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(nn_hid_SixAxisSensorHandle *a0);
-void j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn_hid_VibrationDeviceHandle *a0, s32 a1, u32 *a2, nn_util_BitFlagSet *a3);
-void j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(nn_hid_VibrationDeviceHandle *a0);
-void j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got(nn_hid_VibrationDeviceInfo *a0, nn_hid_VibrationDeviceHandle *a1);
+s64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadFullKeyStateERKj_got(nn::hid::NpadFullKeyState *a0, u32 *a1);
+s64 j__ZN2nn3hid12GetNpadStateEPNS0_17NpadHandheldStateERKj_got(nn::hid::NpadHandheldState *a0, u32 *a1);
+s64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadJoyDualStateERKj_got(nn::hid::NpadJoyDualState *a0, u32 *a1);
+s64 j__ZNK2nn3hid15VibrationTarget26IsVibrationDeviceHandleSetEv_got(nn::hid::VibrationTarget *a0);
+void j__ZN2nn3hid15VibrationTarget26UnsetVibrationDeviceHandleEv_got(nn::hid::VibrationTarget *a0);
+void j__ZN2nn3hid15VibrationTarget24SetVibrationDeviceHandleERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationTarget *a0, nn::hid::VibrationDeviceHandle *a1);
+s64 j__ZN2nn2os11SignalEventEPNS0_9EventTypeE_got(nn::os::EventType *a0);
+void j__ZN2nn3hid19GetTouchScreenStateILm16EEEvPNS0_16TouchScreenStateIXT_EEE_got(nn::hid::TouchScreenState<> *a0);
+void j__ZN2nn3hid15VibrationWriter5WriteERKNS0_14VibrationValueE_got(nn::hid::VibrationWriter *a0, nn::hid::VibrationValue *a1);
+void j__ZNK2nn3hid18SixAxisSensorState13GetQuaternionEPNS_4util4neon12Vector4fTypeE_got(nn::hid::SixAxisSensorState *a0, nn::util::neon::Vector4fType *a1);
+void j__ZN2nn3hid13VibrationNode6UpdateEv_got(nn::hid::VibrationNode *a0);
+void j__ZN2nn3hid15VibrationTargetD1Ev_got(nn::hid::VibrationTarget *a0);
+void j__ZN2nn3hid14VibrationMixerD1Ev_got(nn::hid::VibrationMixer *a0);
+void j__ZN2nn3hid15VibrationWriterD1Ev_got(nn::hid::VibrationWriter *a0);
+void j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got(nn::hid::VibrationNodeConnection *a0);
+s64 j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got(nn::os::EventType *a0);
+void j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::SixAxisSensorHandle *a0, s32 a1, u32 *a2, nn::util::BitFlagSet<> *a3);
+void j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
+void j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
+void j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorState *a0, nn::hid::SixAxisSensorHandle *a1);
+void j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *a0);
+void j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::VibrationDeviceHandle *a0, s32 a1, u32 *a2, nn::util::BitFlagSet<> *a3);
+void j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceHandle *a0);
+void j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceInfo *a0, nn::hid::VibrationDeviceHandle *a1);
 s64 j__ZN2nn2os14FlushDataCacheEPKvm_got(void *a0, u64 a1);
 void j__ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv_got(void);
 s64 j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc_got(char *a0);
 void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5__got(void *a0, void *a1);
-void j__ZN2nn2fs12GetEntryTypeEPNS0_18DirectoryEntryTypeEPKc_got(nn_fs_DirectoryEntryType *a0, char *a1);
+void j__ZN2nn2fs12GetEntryTypeEPNS0_18DirectoryEntryTypeEPKc_got(nn::fs::DirectoryEntryType *a0, char *a1);
 s64 j__ZN2nn2fs10CreateFileEPKcl_got(char *a0, s64 a1);
 void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm_got(char *a0, u64 a1);
 void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc_got(char *a0);
 s64 j__ZN2nn2fs15CreateDirectoryEPKc_got(char *a0);
-s64 j__ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci_got(nn_fs_FileHandle *a0, char *a1, s32 a2);
-void j__ZN2nn2fs11SetFileSizeENS0_10FileHandleEl_got(nn_fs_FileHandle *a0, s64 a1);
-s64 j__ZN2nn2fs9WriteFileENS0_10FileHandleElPKvmRKNS0_11WriteOptionE_got(nn_fs_FileHandle *a0, s64 a1, void *a2, u64 a3, nn_fs_WriteOption *a4);
-s64 j__ZN2nn2fs11GetFileSizeEPlNS0_10FileHandleE_got(s64 *a0, nn_fs_FileHandle *a1);
-s64 j__ZN2nn2fs9CloseFileENS0_10FileHandleE_got(nn_fs_FileHandle *a0);
+s64 j__ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci_got(nn::fs::FileHandle *a0, char *a1, s32 a2);
+void j__ZN2nn2fs11SetFileSizeENS0_10FileHandleEl_got(nn::fs::FileHandle *a0, s64 a1);
+s64 j__ZN2nn2fs9WriteFileENS0_10FileHandleElPKvmRKNS0_11WriteOptionE_got(nn::fs::FileHandle *a0, s64 a1, void *a2, u64 a3, nn::fs::WriteOption *a4);
+s64 j__ZN2nn2fs11GetFileSizeEPlNS0_10FileHandleE_got(s64 *a0, nn::fs::FileHandle *a1);
+s64 j__ZN2nn2fs9CloseFileENS0_10FileHandleE_got(nn::fs::FileHandle *a0);
 s64 j__ZN2nn2fs6CommitEPKc_got(char *a0);
 s64 j__ZN2nn2fs7UnmountEPKc_got(char *a0);
 void j__ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv_got(void);
-s64 j__ZN2nn2fs8ReadFileEPmNS0_10FileHandleElPvm_got(u64 *a0, nn_fs_FileHandle *a1, s64 a2, void *a3, u64 a4);
-s64 j__ZN2nn2fs14EnsureSaveDataERKNS_7account3UidE_got(nn_account_Uid *a0);
-s64 j__ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE_got(char *a0, nn_account_Uid *a1);
-void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5__got(std___1_basic_string *a0);
+s64 j__ZN2nn2fs8ReadFileEPmNS0_10FileHandleElPvm_got(u64 *a0, nn::fs::FileHandle *a1, s64 a2, void *a3, u64 a4);
+s64 j__ZN2nn2fs14EnsureSaveDataERKNS_7account3UidE_got(nn::account::Uid *a0);
+s64 j__ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE_got(char *a0, nn::account::Uid *a1);
+void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5__got(std::__1::basic_string<> *a0);
 f32 j_log2f_got(f32 a0);
-void j__ZN2nn7account9CloseUserERKNS0_10UserHandleE_got(nn_account_UserHandle *a0);
+void j__ZN2nn7account9CloseUserERKNS0_10UserHandleE_got(nn::account::UserHandle *a0);
 s64 j__ZN2nn7account10InitializeEv_got(void);
-s64 j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got(nn_account_UserHandle *a0);
-s64 j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got(nn_account_Uid *a0, nn_account_UserHandle *a1);
-s64 j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got(nn_account_Nickname *a0, nn_account_Uid *a1);
+s64 j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got(nn::account::UserHandle *a0);
+s64 j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got(nn::account::Uid *a0, nn::account::UserHandle *a1);
+s64 j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got(nn::account::Nickname *a0, nn::account::Uid *a1);
 void j_fprintf_got(void);
 s64 j__ZN2nn4time10InitializeEv_got(void);
 s64 j__ZN2nn2oe10InitializeEv_got(void);
-s64 j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got(nn_oe_PerformanceMode *a0, s32 a1);
-s64 j__ZN2nn2oe20SetFocusHandlingModeENS0_17FocusHandlingModeE_got(nn_oe_FocusHandlingMode *a0);
+s64 j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got(nn::oe::PerformanceMode *a0, s32 a1);
+s64 j__ZN2nn2oe20SetFocusHandlingModeENS0_17FocusHandlingModeE_got(nn::oe::FocusHandlingMode *a0);
 s64 j__ZN2nn2oe28SetResumeNotificationEnabledEb_got(bool a0);
 s64 j__ZN2nn2oe31EnterExitRequestHandlingSectionEv_got(void);
 s64 j__ZN2nn2oe42SetOperationModeChangedNotificationEnabledEb_got(bool a0);
@@ -475,91 +501,91 @@ s64 j__ZN2nn2oe25TryPopNotificationMessageEPj_got(u32 *a0);
 s64 j__ZN2nn2oe31LeaveExitRequestHandlingSectionEv_got(void);
 s64 j__ZN2nn2oe20GetCurrentFocusStateEv_got(void);
 s64 j__ZN2nn2os22GetSystemTickFrequencyEv_got(void);
-s64 j__ZN2nn2os15InitializeFiberEPNS0_9FiberTypeEPFS2_PvES3_S3_mi_got(nn_os_FiberType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5);
-s64 j__ZN2nn2os13SwitchToFiberEPNS0_9FiberTypeE_got(nn_os_FiberType *a0);
-void j__ZN2nn2os13FinalizeFiberEPNS0_9FiberTypeE_got(nn_os_FiberType *a0);
+s64 j__ZN2nn2os15InitializeFiberEPNS0_9FiberTypeEPFS2_PvES3_S3_mi_got(nn::os::FiberType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5);
+s64 j__ZN2nn2os13SwitchToFiberEPNS0_9FiberTypeE_got(nn::os::FiberType *a0);
+void j__ZN2nn2os13FinalizeFiberEPNS0_9FiberTypeE_got(nn::os::FiberType *a0);
 s64 j__ZN2nn2os15GetCurrentFiberEv_got(void);
-s64 j__ZN2nn2fs15GetFileOpenModeENS0_10FileHandleE_got(nn_fs_FileHandle *a0);
-s64 j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got(nn_fs_FileHandle *a0);
+s64 j__ZN2nn2fs15GetFileOpenModeENS0_10FileHandleE_got(nn::fs::FileHandle *a0);
+s64 j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got(nn::fs::FileHandle *a0);
 void j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got(void);
-s64 j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got(nn_time_CalendarTime *a0, nn_time_CalendarAdditionalInfo *a1, nn_time_PosixTime *a2);
+s64 j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got(nn::time::CalendarTime *a0, nn::time::CalendarAdditionalInfo *a1, nn::time::PosixTime *a2);
 s64 j__ZN2nn2os26GetThreadAvailableCoreMaskEv_got(void);
 s32 j_sem_init_got(sem_t *a0, s32 a1, u32 a2);
 s32 j_sem_getvalue_got(sem_t *a0, s32 *a1);
 s32 j_sem_trywait_got(sem_t *a0);
 s32 j_sem_wait_got(sem_t *a0);
 s32 j_sem_post_got(sem_t *a0);
-s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mi_got(nn_os_ThreadType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5);
-s64 j__ZN2nn2os13SetThreadNameEPNS0_10ThreadTypeEPKc_got(nn_os_ThreadType *a0, char *a1);
-s64 j__ZN2nn2os11StartThreadEPNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
-s64 j__ZN2nn2os13DestroyThreadEPNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
-s64 j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
-s64 j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got(nn_os_ThreadType *a0, s32 a1, u64 a2);
-s64 j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(nn_TimeSpan *a0);
+s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mi_got(nn::os::ThreadType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5);
+s64 j__ZN2nn2os13SetThreadNameEPNS0_10ThreadTypeEPKc_got(nn::os::ThreadType *a0, char *a1);
+s64 j__ZN2nn2os11StartThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
+s64 j__ZN2nn2os13DestroyThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
+s64 j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
+s64 j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got(nn::os::ThreadType *a0, s32 a1, u64 a2);
+s64 j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(nn::TimeSpan *a0);
 s64 j__ZN2nn2os16GetCurrentThreadEv_got(void);
 s32 j_isalpha_got(s32 a0);
 s32 j_isspace_got(s32 a0);
 char *j_strrchr_got(const char *a0, s32 a1);
-s64 j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn_os_TlsSlot *a0, void *a1);
-s64 j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(nn_os_TlsSlot *a0);
-s64 j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got(nn_os_TlsSlot *a0);
+s64 j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn::os::TlsSlot *a0, void *a1);
+s64 j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(nn::os::TlsSlot *a0);
+s64 j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got(nn::os::TlsSlot *a0);
 void j__ZN2nn2os11SetTlsValueENS0_7TlsSlotEm_got(u32 a0, u64 a1);
-s64 j__ZN2nn2os15QueryMemoryInfoEPNS0_10MemoryInfoE_got(nn_os_MemoryInfo *a0);
+s64 j__ZN2nn2os15QueryMemoryInfoEPNS0_10MemoryInfoE_got(nn::os::MemoryInfo *a0);
 s64 j__ZN2nn2os17SetMemoryHeapSizeEm_got(u64 a0);
 s64 j__ZN2nn2os19AllocateMemoryBlockEPmm_got(u64 *a0, u64 a1);
 s64 j__ZN2nn2os32SetMemoryAllocatorForThreadLocalEPFPvmmEPFvS1_mE_got(void *a0, void *a1);
 void j__ZN2nn2os15FreeMemoryBlockEmm_got(u64 a0, u64 a1);
 void j__ZN2nn6detail21UnexpectedDefaultImplEPKcS2_i_got(char *a0, char *a1, s32 a2);
-s64 j__ZN2nn4util16BinaryFileHeader13GetFirstBlockEv_got(nn_util_BinaryFileHeader *a0);
+s64 j__ZN2nn4util16BinaryFileHeader13GetFirstBlockEv_got(nn::util::BinaryFileHeader *a0);
 s64 j__ZN2nv18InitializeGraphicsEPvm_got(void *a0, u64 a1);
 s64 j__ZN2nv20SetGraphicsAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got(void *a0, void *a1, void *a2, void *a3);
 void j__ZN2nn2vi10InitializeEv_got(void);
-void j__ZN2nn2vi18OpenDefaultDisplayEPPNS0_7DisplayE_got(nn_vi_Display **a0);
-void j__ZN2nn2vi11CreateLayerEPPNS0_5LayerEPNS0_7DisplayE_got(nn_vi_Layer **a0, nn_vi_Display *a1);
-void j__ZN2nn2vi12DestroyLayerEPNS0_5LayerE_got(nn_vi_Layer *a0);
-void j__ZN2nn2vi12CloseDisplayEPNS0_7DisplayE_got(nn_vi_Display *a0);
+void j__ZN2nn2vi18OpenDefaultDisplayEPPNS0_7DisplayE_got(nn::vi::Display **a0);
+void j__ZN2nn2vi11CreateLayerEPPNS0_5LayerEPNS0_7DisplayE_got(nn::vi::Layer **a0, nn::vi::Display *a1);
+void j__ZN2nn2vi12DestroyLayerEPNS0_5LayerE_got(nn::vi::Layer *a0);
+void j__ZN2nn2vi12CloseDisplayEPNS0_7DisplayE_got(nn::vi::Display *a0);
 void j__ZN2nn2vi8FinalizeEv_got(void);
 s64 j__ZN2nn2os20GetCurrentCoreNumberEv_got(void);
-s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got(nn_os_ThreadType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5, s32 a6);
+s64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got(nn::os::ThreadType *a0, void *a1, void *a2, void *a3, u64 a4, s32 a5, s32 a6);
 void j_fputs_got(void);
 void j_fflush_got(void);
-s64 j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got(nn_os_EventType *a0, nn_TimeSpan *a1);
+s64 j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got(nn::os::EventType *a0, nn::TimeSpan *a1);
 f64 j_log2_got(f64 a0);
-s64 j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_iPKNS_6ResultES3_z_got(char *a0, char *a1, char *a2, s32 a3, nn_Result *a4, char *a5, ...);
-s64 j__ZN2nn3mem17StandardAllocator8FinalizeEv_got(nn_mem_StandardAllocator *a0);
-void j__ZN2nn3err18ErrorResultVariantC1Ev_got(nn_err_ErrorResultVariant *a0);
-void j__ZN2nn3err18ErrorResultVariantC1ERKNS_6ResultE_got(nn_err_ErrorResultVariant *a0, nn_Result *a1);
-s64 j__ZN2nn3err9ShowErrorERKNS0_18ErrorResultVariantE_got(nn_err_ErrorResultVariant *a0);
+s64 j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_iPKNS_6ResultES3_z_got(char *a0, char *a1, char *a2, s32 a3, nn::Result *a4, char *a5, ...);
+s64 j__ZN2nn3mem17StandardAllocator8FinalizeEv_got(nn::mem::StandardAllocator *a0);
+void j__ZN2nn3err18ErrorResultVariantC1Ev_got(nn::err::ErrorResultVariant *a0);
+void j__ZN2nn3err18ErrorResultVariantC1ERKNS_6ResultE_got(nn::err::ErrorResultVariant *a0, nn::Result *a1);
+s64 j__ZN2nn3err9ShowErrorERKNS0_18ErrorResultVariantE_got(nn::err::ErrorResultVariant *a0);
 s64 j__ZN2nn6socket10InitializeEPvmmi_got(void *a0, u64 a1, u64 a2, s32 a3);
-void j__ZN2nn3mem17StandardAllocator10InitializeEPvm_got(nn_mem_StandardAllocator *a0, void *a1, u64 a2);
-s64 j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got(nn_err_ErrorResultVariant *a0);
+void j__ZN2nn3mem17StandardAllocator10InitializeEPvm_got(nn::mem::StandardAllocator *a0, void *a1, u64 a2);
+s64 j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got(nn::err::ErrorResultVariant *a0);
 s64 j__ZN2nn4nifm10InitializeEv_got(void);
 s64 j__ZN2nn4nifm27SubmitNetworkRequestAndWaitEv_got(void);
 s64 j__ZN2nn4nifm18IsNetworkAvailableEv_got(void);
 s64 j__ZN2nn4nifm31HandleNetworkRequestErrorResultEv_got(void);
-s64 j__ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE_got(nn_account_UserHandle *a0);
-void j__ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE_got(nn_err_ErrorResultVariant *a0, nn_Result *a1);
-void j__ZN2nn7account12AsyncContextD1Ev_got(nn_account_AsyncContext *a0);
-s64 j__ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE_got(nn_account_NetworkServiceAccountId *a0, nn_account_UserHandle *a1);
-void j__ZN2nn7account12AsyncContextC1Ev_got(nn_account_AsyncContext *a0);
-s64 j__ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE_got(nn_account_AsyncContext *a0, nn_account_UserHandle *a1);
-s64 j__ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE_got(nn_account_AsyncContext *a0, nn_os_SystemEvent *a1);
-void j__ZN2nn2os15WaitSystemEventEPNS0_15SystemEventTypeE_got(nn_os_SystemEventType *a0);
-void j__ZN2nn2os17ConvertToTimeSpanENS0_4TickE_got(nn_os_Tick *a0);
-void j__ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE_got(nn_os_SystemEventType *a0);
-s64 j__ZN2nn7account12AsyncContext9GetResultEv_got(nn_account_AsyncContext *a0);
-s64 j__ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE_got(u64 *a0, char *a1, u64 a2, nn_account_UserHandle *a3);
-void j__ZN2nn3err18ErrorResultVariantaSERKNS0_9ErrorCodeE_got(nn_err_ErrorResultVariant *a0, nn_err_ErrorCode *a1);
-void j__ZN2nn3mem17StandardAllocatorC1Ev_got(nn_mem_StandardAllocator *a0);
-s64 j__ZN2nn8settings25GetAvailableLanguageCodesEPNS0_12LanguageCodeEi_got(nn_settings_LanguageCode *a0, s32 a1);
-s64 j__ZN2nn8settingseqERKNS0_12LanguageCodeERKNS0_8LanguageE_got(nn_settings_LanguageCode *a0, nn_settings_Language *a1);
+s64 j__ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE_got(nn::account::UserHandle *a0);
+void j__ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE_got(nn::err::ErrorResultVariant *a0, nn::Result *a1);
+void j__ZN2nn7account12AsyncContextD1Ev_got(nn::account::AsyncContext *a0);
+s64 j__ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE_got(nn::account::NetworkServiceAccountId *a0, nn::account::UserHandle *a1);
+void j__ZN2nn7account12AsyncContextC1Ev_got(nn::account::AsyncContext *a0);
+s64 j__ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE_got(nn::account::AsyncContext *a0, nn::account::UserHandle *a1);
+s64 j__ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE_got(nn::account::AsyncContext *a0, nn::os::SystemEvent *a1);
+void j__ZN2nn2os15WaitSystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *a0);
+void j__ZN2nn2os17ConvertToTimeSpanENS0_4TickE_got(nn::os::Tick *a0);
+void j__ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *a0);
+s64 j__ZN2nn7account12AsyncContext9GetResultEv_got(nn::account::AsyncContext *a0);
+s64 j__ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE_got(u64 *a0, char *a1, u64 a2, nn::account::UserHandle *a3);
+void j__ZN2nn3err18ErrorResultVariantaSERKNS0_9ErrorCodeE_got(nn::err::ErrorResultVariant *a0, nn::err::ErrorCode *a1);
+void j__ZN2nn3mem17StandardAllocatorC1Ev_got(nn::mem::StandardAllocator *a0);
+s64 j__ZN2nn8settings25GetAvailableLanguageCodesEPNS0_12LanguageCodeEi_got(nn::settings::LanguageCode *a0, s32 a1);
+s64 j__ZN2nn8settingseqERKNS0_12LanguageCodeERKNS0_8LanguageE_got(nn::settings::LanguageCode *a0, nn::settings::Language *a1);
 void j__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE_got(void *a0, void *a1);
 s64 j__ZNSt3__113random_deviceclEv_got(void *a0);
 void j__ZNSt3__113random_deviceD1Ev_got(void *a0);
 s32 j_isalnum_got(s32 a0);
 void j__ZN5movie12SetAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got(void *a0, void *a1, void *a2, void *a3);
 s64 j__ZN2nn2oe18GetDesiredLanguageEv_got(void);
-s64 j__ZN2nn8settingseqERKNS0_8LanguageERKNS0_12LanguageCodeE_got(nn_settings_Language *a0, nn_settings_LanguageCode *a1);
+s64 j__ZN2nn8settingseqERKNS0_8LanguageERKNS0_12LanguageCodeE_got(nn::settings::Language *a0, nn::settings::LanguageCode *a1);
 void j_fopen_got(void);
 void j_fseek_got(void);
 void j_fclose_got(void);
@@ -571,32 +597,32 @@ void j__ZN2nn2oe15EnableRecordingEv_got(void);
 void j__ZN2nn2oe16DisableRecordingEv_got(void);
 s32 j_toupper_got(s32 a0);
 void j__ZN2nn2os11YieldThreadEv_got(void);
-void j__ZN2nn3mem17StandardAllocator8AllocateEm_got(nn_mem_StandardAllocator *a0, u64 a1);
-void j__ZN2nn3mem17StandardAllocator4FreeEPv_got(nn_mem_StandardAllocator *a0, void *a1);
-s64 j__ZN2nn2os11GetThreadIdEPKNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
-void j__ZN2nn2os20ChangeThreadPriorityEPNS0_10ThreadTypeEi_got(nn_os_ThreadType *a0, s32 a1);
+void j__ZN2nn3mem17StandardAllocator8AllocateEm_got(nn::mem::StandardAllocator *a0, u64 a1);
+void j__ZN2nn3mem17StandardAllocator4FreeEPv_got(nn::mem::StandardAllocator *a0, void *a1);
+s64 j__ZN2nn2os11GetThreadIdEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
+void j__ZN2nn2os20ChangeThreadPriorityEPNS0_10ThreadTypeEi_got(nn::os::ThreadType *a0, s32 a1);
 void j__ZN2nn2os19GenerateRandomBytesEPvm_got(void *a0, u64 a1);
-void j__ZN2nn2os26TimedWaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeENS_8TimeSpanE_got(nn_os_ConditionVariableType *a0, nn_os_MutexType *a1, nn_TimeSpan *a2);
-void j__ZN2nn2os21WaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeE_got(nn_os_ConditionVariableType *a0, nn_os_MutexType *a1);
-void j__ZN2nn2os26BroadcastConditionVariableEPNS0_21ConditionVariableTypeE_got(nn_os_ConditionVariableType *a0);
-void j__ZN2nn2os23SignalConditionVariableEPNS0_21ConditionVariableTypeE_got(nn_os_ConditionVariableType *a0);
+void j__ZN2nn2os26TimedWaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeENS_8TimeSpanE_got(nn::os::ConditionVariableType *a0, nn::os::MutexType *a1, nn::TimeSpan *a2);
+void j__ZN2nn2os21WaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeE_got(nn::os::ConditionVariableType *a0, nn::os::MutexType *a1);
+void j__ZN2nn2os26BroadcastConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *a0);
+void j__ZN2nn2os23SignalConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *a0);
 u64 j_strtoull_got(const char *a0, char **a1, s32 a2);
 void j__ZN2nn4util11ReferSymbolEPKv_got(void *a0);
-void j__ZN2nn2os27InitializeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn_os_ConditionVariableType *a0);
-void j__ZN2nn2os25FinalizeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn_os_ConditionVariableType *a0);
-s64 j__ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE_got(nn_os_MutexType *a0);
-void j__ZN2nn6crypto6detail7Md5Impl10InitializeEv_got(nn_crypto_detail_Md5Impl *a0);
-void j__ZN2nn6crypto6detail7Md5Impl6UpdateEPKvm_got(nn_crypto_detail_Md5Impl *a0, void *a1, u64 a2);
-void j__ZN2nn6crypto6detail7Md5Impl7GetHashEPvm_got(nn_crypto_detail_Md5Impl *a0, void *a1, u64 a2);
-void j__ZN2nn6crypto6detail7Md5ImplD1Ev_got(nn_crypto_detail_Md5Impl *a0);
+void j__ZN2nn2os27InitializeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *a0);
+void j__ZN2nn2os25FinalizeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *a0);
+s64 j__ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *a0);
+void j__ZN2nn6crypto6detail7Md5Impl10InitializeEv_got(nn::crypto::detail::Md5Impl *a0);
+void j__ZN2nn6crypto6detail7Md5Impl6UpdateEPKvm_got(nn::crypto::detail::Md5Impl *a0, void *a1, u64 a2);
+void j__ZN2nn6crypto6detail7Md5Impl7GetHashEPvm_got(nn::crypto::detail::Md5Impl *a0, void *a1, u64 a2);
+void j__ZN2nn6crypto6detail7Md5ImplD1Ev_got(nn::crypto::detail::Md5Impl *a0);
 void j__ZN2nn6crypto16GenerateSha1HashEPvmPKvm_got(void *a0, u64 a1, void *a2, u64 a3);
 void j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_i_got(char *a0, char *a1, char *a2, s32 a3);
 s32 j_tolower_got(s32 a0);
 size_t j_strcspn_got(const char *a0, const char *a1);
-void j__ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv_got(std___1___vector_base_common *a0);
-void j__ZN2nn3ssl7Context6CreateENS1_10SslVersionE_got(nn_ssl_Context *a0, nn_ssl_Context_SslVersion *a1);
+void j__ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv_got(std::__1::__vector_base_common *a0);
+void j__ZN2nn3ssl7Context6CreateENS1_10SslVersionE_got(nn::ssl::Context *a0, nn::ssl::Context::SslVersion *a1);
 s64 j__ZN2nn6socket10SetSockOptEiiiPKvj_got(s32 a0, s32 a1, s32 a2, void *a3, u32 a4);
-void j__ZN2nn3ssl7Context15ImportServerPkiEPmPKcjNS0_17CertificateFormatE_got(nn_ssl_Context *a0, u64 *a1, char *a2, u32 a3, nn_ssl_CertificateFormat *a4);
+void j__ZN2nn3ssl7Context15ImportServerPkiEPmPKcjNS0_17CertificateFormatE_got(nn::ssl::Context *a0, u64 *a1, char *a2, u32 a3, nn::ssl::CertificateFormat *a4);
 s64 j__ZN2nn6socket9InetNtohlEj_got(u32 a0);
 s64 j__ZN2nn6socket9InetHtonlEj_got(u32 a0);
 s64 j__ZN2nn6socket9InetNtohsEt_got(u16 a0);
@@ -627,7 +653,7 @@ void j_nndetailDiagAbortFormatImpl_got(void);
 void j_nnosLockMutex_got(void);
 void j_nnosUnlockMutex_got(void);
 s64 j_nnosGetCurrentThread_got(void);
-s64 j_nnosGetThreadPriority_got(nn_os_ThreadType *a0);
+s64 j_nnosGetThreadPriority_got(nn::os::ThreadType *a0);
 void j_nnosCreateThread_got(void);
 void j_nnResultIsFailure_got(void);
 void j_nnosGetThreadCoreMask_got(void);
@@ -696,114 +722,114 @@ void j_nnsocketGetHostByNameWithOptions_got(void);
 char *j_strerror_got(s32 a0);
 char *j_getenv_got(const char *a0);
 size_t j_strspn_got(const char *a0, const char *a1);
-s64 j__ZN2nn3nsd9ResolveExEPNS0_4FqdnERKS1__got(nn_nsd_Fqdn *a0, nn_nsd_Fqdn *a1);
+s64 j__ZN2nn3nsd9ResolveExEPNS0_4FqdnERKS1__got(nn::nsd::Fqdn *a0, nn::nsd::Fqdn *a1);
 s64 j_nnsocketInetHtonl_got(u32 a0);
 s64 j_nnsocketInetNtohl_got(u32 a0);
-s64 j__ZN2nn4nifm22GetCurrentProxySettingEPNS0_12ProxySettingE_got(nn_nifm_ProxySetting *a0);
-void j__ZN2nn7account12AsyncContext7HasDoneEPb_got(nn_account_AsyncContext *a0, bool *a1);
-s64 j__ZN2nn7account12AsyncContext6CancelEv_got(nn_account_AsyncContext *a0);
-void j__ZN2nn2os20TimedWaitSystemEventEPNS0_15SystemEventTypeENS_8TimeSpanE_got(nn_os_SystemEventType *a0, nn_TimeSpan *a1);
-void j__ZN2nn3err18ErrorResultVariantC1ERKNS0_9ErrorCodeE_got(nn_err_ErrorResultVariant *a0, nn_err_ErrorCode *a1);
-s64 j__ZN2nn6socket8InetAtonEPKcPNS0_6InAddrE_got(char *a0, nn_socket_InAddr *a1);
+s64 j__ZN2nn4nifm22GetCurrentProxySettingEPNS0_12ProxySettingE_got(nn::nifm::ProxySetting *a0);
+void j__ZN2nn7account12AsyncContext7HasDoneEPb_got(nn::account::AsyncContext *a0, bool *a1);
+s64 j__ZN2nn7account12AsyncContext6CancelEv_got(nn::account::AsyncContext *a0);
+void j__ZN2nn2os20TimedWaitSystemEventEPNS0_15SystemEventTypeENS_8TimeSpanE_got(nn::os::SystemEventType *a0, nn::TimeSpan *a1);
+void j__ZN2nn3err18ErrorResultVariantC1ERKNS0_9ErrorCodeE_got(nn::err::ErrorResultVariant *a0, nn::err::ErrorCode *a1);
+s64 j__ZN2nn6socket8InetAtonEPKcPNS0_6InAddrE_got(char *a0, nn::socket::InAddr *a1);
 s64 j__ZN2nn4util8SNPrintfEPcmPKcz_got(char *a0, u64 a1, char *a2, ...);
 s64 j__ZNK2nn3err18ErrorResultVariantcvNS0_9ErrorCodeEEv_got(void *a0);
 s64 j__ZNK2nn3err18ErrorResultVariantcvNS_6ResultEEv_got(void *a0);
 void j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3__got(void *a0, void *a1);
-void j__ZNKSt3__18ios_base6getlocEv_got(std___1_ios_base *a0);
+void j__ZNKSt3__18ios_base6getlocEv_got(std::__1::ios_base *a0);
 s64 j__ZNKSt3__16locale9use_facetERNS0_2idE_got(void *a0, void *a1);
 void j__ZNSt3__16localeD1Ev_got(void *a0);
 void j__ZNSt3__18ios_base5clearEj_got(u32 a0);
 void j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev_got(void *a0);
-void j__ZN2nn4util9VSNPrintfEPcmPKcSt9__va_list_got(char *a0, u64 a1, char *a2, std___va_list *a3);
-void j__ZN2nn6socket6SocketENS0_6FamilyENS0_4TypeENS0_8ProtocolE_got(nn_socket_Family *a0, nn_socket_Type *a1, nn_socket_Protocol *a2);
+void j__ZN2nn4util9VSNPrintfEPcmPKcSt9__va_list_got(char *a0, u64 a1, char *a2, std::__va_list *a3);
+void j__ZN2nn6socket6SocketENS0_6FamilyENS0_4TypeENS0_8ProtocolE_got(nn::socket::Family *a0, nn::socket::Type *a1, nn::socket::Protocol *a2);
 s64 j__ZN2nn6socket12GetLastErrorEv_got(void);
-s64 j__ZN2nn6socket4BindEiPKNS0_8SockAddrEj_got(s32 a0, nn_socket_SockAddr *a1, u32 a2);
-void j__ZN2nn6socket10SetSockOptEiNS0_5LevelENS0_6OptionEPKvj_got(s32 a0, nn_socket_Level *a1, nn_socket_Option *a2, void *a3, u32 a4);
-void j__ZN2nn6socket8RecvFromEiPvmNS0_7MsgFlagEPNS0_8SockAddrEPj_got(s32 a0, void *a1, u64 a2, nn_socket_MsgFlag *a3, nn_socket_SockAddr *a4, u32 *a5);
-void j__ZN2nn6socket6SendToEiPKvmNS0_7MsgFlagEPKNS0_8SockAddrEj_got(s32 a0, void *a1, u64 a2, nn_socket_MsgFlag *a3, nn_socket_SockAddr *a4, u32 a5);
-s64 j__ZN2nn6socket11GetAddrInfoEPKcS2_PKNS0_8AddrInfoEPPS3__got(char *a0, char *a1, nn_socket_AddrInfo *a2, nn_socket_AddrInfo **a3);
-void j__ZN2nn6socket11GAIStrErrorENS0_7AiErrnoE_got(nn_socket_AiErrno *a0);
-void j__ZN2nn6socket12FreeAddrInfoEPNS0_8AddrInfoE_got(nn_socket_AddrInfo *a0);
+s64 j__ZN2nn6socket4BindEiPKNS0_8SockAddrEj_got(s32 a0, nn::socket::SockAddr *a1, u32 a2);
+void j__ZN2nn6socket10SetSockOptEiNS0_5LevelENS0_6OptionEPKvj_got(s32 a0, nn::socket::Level *a1, nn::socket::Option *a2, void *a3, u32 a4);
+void j__ZN2nn6socket8RecvFromEiPvmNS0_7MsgFlagEPNS0_8SockAddrEPj_got(s32 a0, void *a1, u64 a2, nn::socket::MsgFlag *a3, nn::socket::SockAddr *a4, u32 *a5);
+void j__ZN2nn6socket6SendToEiPKvmNS0_7MsgFlagEPKNS0_8SockAddrEj_got(s32 a0, void *a1, u64 a2, nn::socket::MsgFlag *a3, nn::socket::SockAddr *a4, u32 a5);
+s64 j__ZN2nn6socket11GetAddrInfoEPKcS2_PKNS0_8AddrInfoEPPS3__got(char *a0, char *a1, nn::socket::AddrInfo *a2, nn::socket::AddrInfo **a3);
+void j__ZN2nn6socket11GAIStrErrorENS0_7AiErrnoE_got(nn::socket::AiErrno *a0);
+void j__ZN2nn6socket12FreeAddrInfoEPNS0_8AddrInfoE_got(nn::socket::AddrInfo *a0);
 void j_memset_s_got(void);
-s64 j__ZN2nn2os17GetThreadPriorityEPKNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
+s64 j__ZN2nn2os17GetThreadPriorityEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
 void j__ZN2nn2os19GetCurrentStackInfoEPmS1__got(u64 *a0, u64 *a1);
-void j__ZN2nn2os22InitializeMessageQueueEPNS0_16MessageQueueTypeEPmm_got(nn_os_MessageQueueType *a0, u64 *a1, u64 a2);
-void j__ZN2nn2os20FinalizeMessageQueueEPNS0_16MessageQueueTypeE_got(nn_os_MessageQueueType *a0);
-void j__ZN2nn2os19TrySendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn_os_MessageQueueType *a0, u64 a1);
-void j__ZN2nn2os16SendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn_os_MessageQueueType *a0, u64 a1);
-s64 j__ZN2nn2os22TryReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(u64 *a0, nn_os_MessageQueueType *a1);
-void j__ZN2nn2os19ReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(u64 *a0, nn_os_MessageQueueType *a1);
-void j__ZN2nn2os18TryJamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn_os_MessageQueueType *a0, u64 a1);
-void j__ZN2nn2os15JamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn_os_MessageQueueType *a0, u64 a1);
-s64 j__ZN2nn2os18SdkAllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn_os_TlsSlot *a0, void *a1);
-void j__ZN2nn2os10ClearEventEPNS0_9EventTypeE_got(nn_os_EventType *a0);
-s64 j__ZN2nn7friends29GetPlayHistoryRegistrationKeyEPNS0_26PlayHistoryRegistrationKeyERKNS_7account3UidEb_got(nn_friends_PlayHistoryRegistrationKey *a0, nn_account_Uid *a1, bool a2);
-s64 j__ZN2nn7account16GetUserExistenceEPbRKNS0_3UidE_got(bool *a0, nn_account_Uid *a1);
-void j__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T__got(s32 *a0, s32 *a1, std___1___less *a2);
-void j__ZN2nn8settings12LanguageCode4MakeENS0_8LanguageE_got(nn_settings_LanguageCode *a0, nn_settings_Language *a1);
-s64 j__ZN2nn7friends14AddPlayHistoryERKNS_7account3UidERKNS0_26PlayHistoryRegistrationKeyERKNS0_15InAppScreenNameESA__got(nn_account_Uid *a0, nn_friends_PlayHistoryRegistrationKey *a1, nn_friends_InAppScreenName *a2, nn_friends_InAppScreenName *a3);
+void j__ZN2nn2os22InitializeMessageQueueEPNS0_16MessageQueueTypeEPmm_got(nn::os::MessageQueueType *a0, u64 *a1, u64 a2);
+void j__ZN2nn2os20FinalizeMessageQueueEPNS0_16MessageQueueTypeE_got(nn::os::MessageQueueType *a0);
+void j__ZN2nn2os19TrySendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *a0, u64 a1);
+void j__ZN2nn2os16SendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *a0, u64 a1);
+s64 j__ZN2nn2os22TryReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(u64 *a0, nn::os::MessageQueueType *a1);
+void j__ZN2nn2os19ReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(u64 *a0, nn::os::MessageQueueType *a1);
+void j__ZN2nn2os18TryJamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *a0, u64 a1);
+void j__ZN2nn2os15JamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *a0, u64 a1);
+s64 j__ZN2nn2os18SdkAllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn::os::TlsSlot *a0, void *a1);
+void j__ZN2nn2os10ClearEventEPNS0_9EventTypeE_got(nn::os::EventType *a0);
+s64 j__ZN2nn7friends29GetPlayHistoryRegistrationKeyEPNS0_26PlayHistoryRegistrationKeyERKNS_7account3UidEb_got(nn::friends::PlayHistoryRegistrationKey *a0, nn::account::Uid *a1, bool a2);
+s64 j__ZN2nn7account16GetUserExistenceEPbRKNS0_3UidE_got(bool *a0, nn::account::Uid *a1);
+void j__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T__got(s32 *a0, s32 *a1, std::__1::__less<> *a2);
+void j__ZN2nn8settings12LanguageCode4MakeENS0_8LanguageE_got(nn::settings::LanguageCode *a0, nn::settings::Language *a1);
+s64 j__ZN2nn7friends14AddPlayHistoryERKNS_7account3UidERKNS0_26PlayHistoryRegistrationKeyERKNS0_15InAppScreenNameESA__got(nn::account::Uid *a0, nn::friends::PlayHistoryRegistrationKey *a1, nn::friends::InAppScreenName *a2, nn::friends::InAppScreenName *a3);
 f32 j_logf_got(f32 a0);
 void j__ZN2nn2oe25GetProgramTotalActiveTimeEv_got(void);
 char *j_strncat_got(char *a0, const char *a1, size_t a2);
-void j__ZN5movie6BufferC1Ev_got(movie_Buffer *a0);
-void j__ZN2nn2os23FinalizeMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn_os_MultiWaitHolderType *a0);
-void j__ZN2nn2os17FinalizeMultiWaitEPNS0_13MultiWaitTypeE_got(nn_os_MultiWaitType *a0);
-void j__ZN2nn4diag6detail18OnAssertionFailureENS0_13AssertionTypeEPKcS4_S4_i_got(nn_diag_AssertionType *a0, char *a1, char *a2, char *a3, s32 a4);
-void j__ZN5movie6BufferD1Ev_got(movie_Buffer *a0);
-s64 j__ZNK5movie6Buffer4BaseEv_got(movie_Buffer *a0);
-void j__ZN5movie6Buffer18SetDataAndCapacityEPvm_got(movie_Buffer *a0, void *a1, u64 a2);
-void j__ZN5movie6Buffer8SetRangeEii_got(movie_Buffer *a0, s32 a1, s32 a2);
-void j__ZN5movie9MediaDataC1Ev_got(movie_MediaData *a0);
-s64 j__ZNK5movie9MediaData9FindInt32EPKcPi_got(movie_MediaData *a0, char *a1, s32 *a2);
-void j__ZN5movie9MediaDataD1Ev_got(movie_MediaData *a0);
+void j__ZN5movie6BufferC1Ev_got(movie::Buffer *a0);
+void j__ZN2nn2os23FinalizeMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitHolderType *a0);
+void j__ZN2nn2os17FinalizeMultiWaitEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *a0);
+void j__ZN2nn4diag6detail18OnAssertionFailureENS0_13AssertionTypeEPKcS4_S4_i_got(nn::diag::AssertionType *a0, char *a1, char *a2, char *a3, s32 a4);
+void j__ZN5movie6BufferD1Ev_got(movie::Buffer *a0);
+s64 j__ZNK5movie6Buffer4BaseEv_got(movie::Buffer *a0);
+void j__ZN5movie6Buffer18SetDataAndCapacityEPvm_got(movie::Buffer *a0, void *a1, u64 a2);
+void j__ZN5movie6Buffer8SetRangeEii_got(movie::Buffer *a0, s32 a1, s32 a2);
+void j__ZN5movie9MediaDataC1Ev_got(movie::MediaData *a0);
+s64 j__ZNK5movie9MediaData9FindInt32EPKcPi_got(movie::MediaData *a0, char *a1, s32 *a2);
+void j__ZN5movie9MediaDataD1Ev_got(movie::MediaData *a0);
 s64 j__ZN5movie11SetCoreMaskEm_got(u64 a0);
 s64 j__ZN5movie17SetThreadPriorityEi_got(s32 a0);
 s64 j__ZN5movie17GetThreadPriorityEv_got(void);
-void j__ZN5movie7DecoderC1ENS_11DecoderTypeENS_19DecoderOutputFormatENS_11DecoderModeEi_got(movie_Decoder *a0, movie_DecoderType *a1, movie_DecoderOutputFormat *a2, movie_DecoderMode *a3, s32 a4);
-void j__ZN2nn2os19InitializeMultiWaitEPNS0_13MultiWaitTypeE_got(nn_os_MultiWaitType *a0);
-void j__ZN2nn2os25InitializeMultiWaitHolderEPNS0_19MultiWaitHolderTypeEPNS0_9EventTypeE_got(nn_os_MultiWaitHolderType *a0, nn_os_EventType *a1);
-s64 j__ZN2nn2os19LinkMultiWaitHolderEPNS0_13MultiWaitTypeEPNS0_19MultiWaitHolderTypeE_got(nn_os_MultiWaitType *a0, nn_os_MultiWaitHolderType *a1);
-s64 j__ZNK5movie9MediaData8FindRectEPKcPiS3_S3_S3__got(movie_MediaData *a0, char *a1, s32 *a2, s32 *a3, s32 *a4, s32 *a5);
-s64 j__ZN5movie9MediaData5ClearEv_got(movie_MediaData *a0);
-s64 j__ZN2nn2os7WaitAnyEPNS0_13MultiWaitTypeE_got(nn_os_MultiWaitType *a0);
-void j__ZN2nn2os21UnlinkMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn_os_MultiWaitHolderType *a0);
-s64 j__ZNK5movie6Buffer8CapacityEv_got(movie_Buffer *a0);
-s64 j__ZN5movie33CreateVp9DecoderConfigurationDataEiiiPNS_9MediaDataE_got(s32 a0, s32 a1, s32 a2, movie_MediaData *a3);
+void j__ZN5movie7DecoderC1ENS_11DecoderTypeENS_19DecoderOutputFormatENS_11DecoderModeEi_got(movie::Decoder *a0, movie::DecoderType *a1, movie::DecoderOutputFormat *a2, movie::DecoderMode *a3, s32 a4);
+void j__ZN2nn2os19InitializeMultiWaitEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *a0);
+void j__ZN2nn2os25InitializeMultiWaitHolderEPNS0_19MultiWaitHolderTypeEPNS0_9EventTypeE_got(nn::os::MultiWaitHolderType *a0, nn::os::EventType *a1);
+s64 j__ZN2nn2os19LinkMultiWaitHolderEPNS0_13MultiWaitTypeEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitType *a0, nn::os::MultiWaitHolderType *a1);
+s64 j__ZNK5movie9MediaData8FindRectEPKcPiS3_S3_S3__got(movie::MediaData *a0, char *a1, s32 *a2, s32 *a3, s32 *a4, s32 *a5);
+s64 j__ZN5movie9MediaData5ClearEv_got(movie::MediaData *a0);
+s64 j__ZN2nn2os7WaitAnyEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *a0);
+void j__ZN2nn2os21UnlinkMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitHolderType *a0);
+s64 j__ZNK5movie6Buffer8CapacityEv_got(movie::Buffer *a0);
+s64 j__ZN5movie33CreateVp9DecoderConfigurationDataEiiiPNS_9MediaDataE_got(s32 a0, s32 a1, s32 a2, movie::MediaData *a3);
 f64 j_cos_got(f64 a0);
-s64 j__ZN2nn5audio39AcquireAudioDeviceNotificationForOutputEPNS_2os11SystemEventE_got(nn_os_SystemEvent *a0);
-void j__ZN2nn5audio27InitializeAudioOutParameterEPNS0_17AudioOutParameterE_got(nn_audio_AudioOutParameter *a0);
-s64 j__ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE_got(nn_audio_AudioOut *a0, nn_os_SystemEvent *a1, nn_audio_AudioOutParameter *a2);
-s64 j__ZN2nn5audio23GetAudioOutChannelCountEPKNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-s64 j__ZN2nn5audio21GetAudioOutSampleRateEPKNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-s64 j__ZN2nn5audio23GetAudioOutSampleFormatEPKNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-s64 j__ZN2nn5audio15GetAudioOutNameEPKNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-void j__ZN2nn5audio21SetAudioOutBufferInfoEPNS0_14AudioOutBufferEPvmm_got(nn_audio_AudioOutBuffer *a0, void *a1, u64 a2, u64 a3);
-s64 j__ZN2nn5audio20AppendAudioOutBufferEPNS0_8AudioOutEPNS0_14AudioOutBufferE_got(nn_audio_AudioOut *a0, nn_audio_AudioOutBuffer *a1);
-s64 j__ZN2nn5audio13StartAudioOutEPNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-void j__ZN2nn5audio12StopAudioOutEPNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-void j__ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-s64 j__ZN2nn5audio25GetReleasedAudioOutBufferEPNS0_8AudioOutE_got(nn_audio_AudioOut *a0);
-s64 j__ZN2nn5audio28GetAudioOutBufferDataPointerEPKNS0_14AudioOutBufferE_got(nn_audio_AudioOutBuffer *a0);
-s64 j__ZN2nn5audio25GetAudioOutBufferDataSizeEPKNS0_14AudioOutBufferE_got(nn_audio_AudioOutBuffer *a0);
-s64 j__ZN2nn2os18TryWaitSystemEventEPNS0_15SystemEventTypeE_got(nn_os_SystemEventType *a0);
+s64 j__ZN2nn5audio39AcquireAudioDeviceNotificationForOutputEPNS_2os11SystemEventE_got(nn::os::SystemEvent *a0);
+void j__ZN2nn5audio27InitializeAudioOutParameterEPNS0_17AudioOutParameterE_got(nn::audio::AudioOutParameter *a0);
+s64 j__ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE_got(nn::audio::AudioOut *a0, nn::os::SystemEvent *a1, nn::audio::AudioOutParameter *a2);
+s64 j__ZN2nn5audio23GetAudioOutChannelCountEPKNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+s64 j__ZN2nn5audio21GetAudioOutSampleRateEPKNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+s64 j__ZN2nn5audio23GetAudioOutSampleFormatEPKNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+s64 j__ZN2nn5audio15GetAudioOutNameEPKNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+void j__ZN2nn5audio21SetAudioOutBufferInfoEPNS0_14AudioOutBufferEPvmm_got(nn::audio::AudioOutBuffer *a0, void *a1, u64 a2, u64 a3);
+s64 j__ZN2nn5audio20AppendAudioOutBufferEPNS0_8AudioOutEPNS0_14AudioOutBufferE_got(nn::audio::AudioOut *a0, nn::audio::AudioOutBuffer *a1);
+s64 j__ZN2nn5audio13StartAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+void j__ZN2nn5audio12StopAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+void j__ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+s64 j__ZN2nn5audio25GetReleasedAudioOutBufferEPNS0_8AudioOutE_got(nn::audio::AudioOut *a0);
+s64 j__ZN2nn5audio28GetAudioOutBufferDataPointerEPKNS0_14AudioOutBufferE_got(nn::audio::AudioOutBuffer *a0);
+s64 j__ZN2nn5audio25GetAudioOutBufferDataSizeEPKNS0_14AudioOutBufferE_got(nn::audio::AudioOutBuffer *a0);
+s64 j__ZN2nn2os18TryWaitSystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *a0);
 f32 j_exp2f_got(f32 a0);
 f64 j_pow_got(f64 a0, f64 a1);
 f64 j_modf_got(f64 a0, f64 *a1);
 void j___assert_fail_got(void);
 f64 j_sqrt_got(f64 a0);
 f64 j_tan_got(f64 a0);
-s64 j__ZN2nn2os20GetThreadNamePointerEPKNS0_10ThreadTypeE_got(nn_os_ThreadType *a0);
+s64 j__ZN2nn2os20GetThreadNamePointerEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *a0);
 s64 j__ZN2nn2fs10DeleteFileEPKc_got(char *a0);
 s64 j__ZN2nn2fs10RenameFileEPKcS2__got(char *a0, char *a1);
-void j__ZN2nn2fs8ReadFileENS0_10FileHandleElPvm_got(nn_fs_FileHandle *a0, s64 a1, void *a2, u64 a3);
-void j__ZN2nn3mem17StandardAllocator10InitializeEPvmb_got(nn_mem_StandardAllocator *a0, void *a1, u64 a2, bool a3);
-void j__ZN2nn3mem17StandardAllocator10ReallocateEPvm_got(nn_mem_StandardAllocator *a0, void *a1, u64 a2);
-void j__ZN2nn3mem17StandardAllocator8AllocateEmm_got(nn_mem_StandardAllocator *a0, u64 a1, u64 a2);
-s64 j__ZNK2nn4util16BinaryFileHeader11IsRelocatedEv_got(nn_util_BinaryFileHeader *a0);
-s64 j__ZN2nn4util16BinaryFileHeader18GetRelocationTableEv_got(nn_util_BinaryFileHeader *a0);
-void j__ZN2nn4util15RelocationTable8RelocateEv_got(nn_util_RelocationTable *a0);
+void j__ZN2nn2fs8ReadFileENS0_10FileHandleElPvm_got(nn::fs::FileHandle *a0, s64 a1, void *a2, u64 a3);
+void j__ZN2nn3mem17StandardAllocator10InitializeEPvmb_got(nn::mem::StandardAllocator *a0, void *a1, u64 a2, bool a3);
+void j__ZN2nn3mem17StandardAllocator10ReallocateEPvm_got(nn::mem::StandardAllocator *a0, void *a1, u64 a2);
+void j__ZN2nn3mem17StandardAllocator8AllocateEmm_got(nn::mem::StandardAllocator *a0, u64 a1, u64 a2);
+s64 j__ZNK2nn4util16BinaryFileHeader11IsRelocatedEv_got(nn::util::BinaryFileHeader *a0);
+s64 j__ZN2nn4util16BinaryFileHeader18GetRelocationTableEv_got(nn::util::BinaryFileHeader *a0);
+void j__ZN2nn4util15RelocationTable8RelocateEv_got(nn::util::RelocationTable *a0);
 void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm_got(char *a0, u64 a1);
-s64 j__ZN2nn2vi15GetNativeWindowEPPvPNS0_5LayerE_got(void **a0, nn_vi_Layer *a1);
+s64 j__ZN2nn2vi15GetNativeWindowEPPvPNS0_5LayerE_got(void **a0, nn::vi::Layer *a1);
 void j_nvnBootstrapLoader_got(void);
 }
 

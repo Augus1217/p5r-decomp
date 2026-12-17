@@ -3,144 +3,155 @@
 #include "types.h"
 #include "forward.h"
 
-struct soundManagerBankSlot_tag
+/// Size 0x10.
+typedef struct soundManagerBankSlot_tag
 {
-    s32 entryCount;
-    u8 unk4[8];
-    s32 acbTypeId;
-};
-SIZE_ASSERT(soundManagerBankSlot_tag, 16);
-OFFSET_ASSERT(soundManagerBankSlot_tag, entryCount, 0);
-OFFSET_ASSERT(soundManagerBankSlot_tag, unk4, 4);
-OFFSET_ASSERT(soundManagerBankSlot_tag, acbTypeId, 12);
+    s32 entryCount; ///< 0x0
+    u8 unk4[8]; ///< 0x4
+    s32 acbTypeId; ///< 0xC
+} soundManagerBankSlot;
+SIZE_ASSERT(soundManagerBankSlot, 16);
+OFFSET_ASSERT(soundManagerBankSlot, entryCount, 0);
+OFFSET_ASSERT(soundManagerBankSlot, unk4, 4);
+OFFSET_ASSERT(soundManagerBankSlot, acbTypeId, 12);
 
-struct soundManagerBank_tag
+/// Size 0x220.
+typedef struct soundManagerBank_tag
 {
-    s32 type;
-    s32 bankId;
-    u8 acbFile[256];
-    u8 awbFile[256];
-    void *acbMemPtr;
-    s32 acbMemSize;
-    u8 unk214[4];
-    void *func;
-};
-SIZE_ASSERT(soundManagerBank_tag, 544);
-OFFSET_ASSERT(soundManagerBank_tag, type, 0);
-OFFSET_ASSERT(soundManagerBank_tag, bankId, 4);
-OFFSET_ASSERT(soundManagerBank_tag, acbFile, 8);
-OFFSET_ASSERT(soundManagerBank_tag, awbFile, 264);
-OFFSET_ASSERT(soundManagerBank_tag, acbMemPtr, 520);
-OFFSET_ASSERT(soundManagerBank_tag, acbMemSize, 528);
-OFFSET_ASSERT(soundManagerBank_tag, unk214, 532);
-OFFSET_ASSERT(soundManagerBank_tag, func, 536);
+    s32 type; ///< 0x0
+    s32 bankId; ///< 0x4
+    u8 acbFile[256]; ///< 0x8
+    u8 awbFile[256]; ///< 0x108
+    void *acbMemPtr; ///< 0x208
+    s32 acbMemSize; ///< 0x210
+    u8 unk214[4]; ///< 0x214
+    void *func; ///< 0x218
+} soundManagerBank;
+SIZE_ASSERT(soundManagerBank, 544);
+OFFSET_ASSERT(soundManagerBank, type, 0);
+OFFSET_ASSERT(soundManagerBank, bankId, 4);
+OFFSET_ASSERT(soundManagerBank, acbFile, 8);
+OFFSET_ASSERT(soundManagerBank, awbFile, 264);
+OFFSET_ASSERT(soundManagerBank, acbMemPtr, 520);
+OFFSET_ASSERT(soundManagerBank, acbMemSize, 528);
+OFFSET_ASSERT(soundManagerBank, unk214, 532);
+OFFSET_ASSERT(soundManagerBank, func, 536);
 
-struct soundManagerLoadRequest_tag
+/// Size 0x230.
+typedef struct soundManagerLoadRequest_tag
 {
-    s32 type;
-    s32 bankId;
-    u8 acbPath;
-    u8 acbPathRest[255];
-    u8 awbPath;
-    u8 awbPathRest[255];
-    s64 acbMemPtr;
-    s32 acbMemSize;
-    u8 acbMemAttr[4];
-    s64 callback;
-    s32 loadMode;
-    s32 loadFlags;
-    u8 unk22c[4];
-    u8 pad_22c[4];
-};
-SIZE_ASSERT(soundManagerLoadRequest_tag, 560);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, type, 0);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, bankId, 4);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, acbPath, 8);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, acbPathRest, 9);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, awbPath, 264);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, awbPathRest, 265);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, acbMemPtr, 520);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, acbMemSize, 528);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, acbMemAttr, 532);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, callback, 536);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, loadMode, 544);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, loadFlags, 548);
-OFFSET_ASSERT(soundManagerLoadRequest_tag, unk22c, 552);
+    s32 type; ///< 0x0
+    s32 bankId; ///< 0x4
+    u8 acbPath; ///< 0x8
+    u8 acbPathRest[255]; ///< 0x9
+    u8 awbPath; ///< 0x108
+    u8 awbPathRest[255]; ///< 0x109
+    s64 acbMemPtr; ///< 0x208
+    s32 acbMemSize; ///< 0x210
+    u8 acbMemAttr[4]; ///< 0x214
+    s64 callback; ///< 0x218
+    s32 loadMode; ///< 0x220
+    s32 loadFlags; ///< 0x224
+    s32 loadId; ///< 0x228
+    u8 pad_22c[4]; ///< 0x22C
+} soundManagerLoadRequest;
+SIZE_ASSERT(soundManagerLoadRequest, 560);
+OFFSET_ASSERT(soundManagerLoadRequest, type, 0);
+OFFSET_ASSERT(soundManagerLoadRequest, bankId, 4);
+OFFSET_ASSERT(soundManagerLoadRequest, acbPath, 8);
+OFFSET_ASSERT(soundManagerLoadRequest, acbPathRest, 9);
+OFFSET_ASSERT(soundManagerLoadRequest, awbPath, 264);
+OFFSET_ASSERT(soundManagerLoadRequest, awbPathRest, 265);
+OFFSET_ASSERT(soundManagerLoadRequest, acbMemPtr, 520);
+OFFSET_ASSERT(soundManagerLoadRequest, acbMemSize, 528);
+OFFSET_ASSERT(soundManagerLoadRequest, acbMemAttr, 532);
+OFFSET_ASSERT(soundManagerLoadRequest, callback, 536);
+OFFSET_ASSERT(soundManagerLoadRequest, loadMode, 544);
+OFFSET_ASSERT(soundManagerLoadRequest, loadFlags, 548);
+OFFSET_ASSERT(soundManagerLoadRequest, loadId, 552);
 
-struct soundManagerPlayRequestView_tag
+/// Size 0x48.
+typedef struct soundManagerPlayRequestView_tag
 {
-    u8 unk0[24];
-    s64 startTime;
-    u8 unk20[12];
-    s32 fadeFrame;
-    u8 unk30[12];
-    s32 lastStartTime;
-    s32 requestStartTime;
-    u8 pad_44[4];
-};
-SIZE_ASSERT(soundManagerPlayRequestView_tag, 72);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, unk0, 0);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, startTime, 24);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, unk20, 32);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, fadeFrame, 44);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, unk30, 48);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, lastStartTime, 60);
-OFFSET_ASSERT(soundManagerPlayRequestView_tag, requestStartTime, 64);
+    u8 unk0[24]; ///< 0x0
+    s64 startTime; ///< 0x18
+    u8 unk20[4]; ///< 0x20
+    s32 state; ///< 0x24
+    s32 waitFrame; ///< 0x28
+    s32 fadeFrame; ///< 0x2C
+    u8 unk30[12]; ///< 0x30
+    s32 lastStartTime; ///< 0x3C
+    s32 requestStartTime; ///< 0x40
+    u8 pad_44[4]; ///< 0x44
+} soundManagerPlayRequestView;
+SIZE_ASSERT(soundManagerPlayRequestView, 72);
+OFFSET_ASSERT(soundManagerPlayRequestView, unk0, 0);
+OFFSET_ASSERT(soundManagerPlayRequestView, startTime, 24);
+OFFSET_ASSERT(soundManagerPlayRequestView, unk20, 32);
+OFFSET_ASSERT(soundManagerPlayRequestView, state, 36);
+OFFSET_ASSERT(soundManagerPlayRequestView, waitFrame, 40);
+OFFSET_ASSERT(soundManagerPlayRequestView, fadeFrame, 44);
+OFFSET_ASSERT(soundManagerPlayRequestView, unk30, 48);
+OFFSET_ASSERT(soundManagerPlayRequestView, lastStartTime, 60);
+OFFSET_ASSERT(soundManagerPlayRequestView, requestStartTime, 64);
 
-struct soundManagerPlaySimpleView2_tag
+/// Size 0x20.
+typedef struct soundManagerPlaySimpleView2_tag
 {
-    u8 unk0[24];
-    s64 startTime;
-};
-SIZE_ASSERT(soundManagerPlaySimpleView2_tag, 32);
-OFFSET_ASSERT(soundManagerPlaySimpleView2_tag, unk0, 0);
-OFFSET_ASSERT(soundManagerPlaySimpleView2_tag, startTime, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 startTime; ///< 0x18
+} soundManagerPlaySimpleView2;
+SIZE_ASSERT(soundManagerPlaySimpleView2, 32);
+OFFSET_ASSERT(soundManagerPlaySimpleView2, unk0, 0);
+OFFSET_ASSERT(soundManagerPlaySimpleView2, startTime, 24);
 
-struct soundManagerPlaySimpleView_tag
+/// Size 0x20.
+typedef struct soundManagerPlaySimpleView_tag
 {
-    u8 unk0[24];
-    s64 startTime;
-};
-SIZE_ASSERT(soundManagerPlaySimpleView_tag, 32);
-OFFSET_ASSERT(soundManagerPlaySimpleView_tag, unk0, 0);
-OFFSET_ASSERT(soundManagerPlaySimpleView_tag, startTime, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 startTime; ///< 0x18
+} soundManagerPlaySimpleView;
+SIZE_ASSERT(soundManagerPlaySimpleView, 32);
+OFFSET_ASSERT(soundManagerPlaySimpleView, unk0, 0);
+OFFSET_ASSERT(soundManagerPlaySimpleView, startTime, 24);
 
-struct soundManagerStartRequestView_tag
+/// Size 0x58.
+typedef struct soundManagerStartRequestView_tag
 {
-    u8 unk0[8];
-    s32 playerGrp;
-    s32 playerNum;
-    u8 unk10[8];
-    s64 startTime;
-    u8 unk20[44];
-    u8 restartFlag;
-    u8 unk4d[3];
-    s32 pendingStartTime;
-    u8 startFlag;
-    u8 pad_55[3];
-};
-SIZE_ASSERT(soundManagerStartRequestView_tag, 88);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, unk0, 0);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, playerGrp, 8);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, playerNum, 12);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, unk10, 16);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, startTime, 24);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, unk20, 32);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, restartFlag, 76);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, unk4d, 77);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, pendingStartTime, 80);
-OFFSET_ASSERT(soundManagerStartRequestView_tag, startFlag, 84);
+    u8 unk0[8]; ///< 0x0
+    s32 playerGrp; ///< 0x8
+    s32 playerNum; ///< 0xC
+    u8 unk10[8]; ///< 0x10
+    s64 startTime; ///< 0x18
+    u8 unk20[44]; ///< 0x20
+    u8 restartFlag; ///< 0x4C
+    u8 unk4d[3]; ///< 0x4D
+    s32 pendingStartTime; ///< 0x50
+    u8 startFlag; ///< 0x54
+    u8 pad_55[3]; ///< 0x55
+} soundManagerStartRequestView;
+SIZE_ASSERT(soundManagerStartRequestView, 88);
+OFFSET_ASSERT(soundManagerStartRequestView, unk0, 0);
+OFFSET_ASSERT(soundManagerStartRequestView, playerGrp, 8);
+OFFSET_ASSERT(soundManagerStartRequestView, playerNum, 12);
+OFFSET_ASSERT(soundManagerStartRequestView, unk10, 16);
+OFFSET_ASSERT(soundManagerStartRequestView, startTime, 24);
+OFFSET_ASSERT(soundManagerStartRequestView, unk20, 32);
+OFFSET_ASSERT(soundManagerStartRequestView, restartFlag, 76);
+OFFSET_ASSERT(soundManagerStartRequestView, unk4d, 77);
+OFFSET_ASSERT(soundManagerStartRequestView, pendingStartTime, 80);
+OFFSET_ASSERT(soundManagerStartRequestView, startFlag, 84);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 soundManagerInitialize(void);
 s64 seqSndMng(long double a0, long double a1, s64 a2, u8 *a3);
-void reqSndMngReadFile(soundManagerBank_tag *read_type);
-soundManagerBankSlot_tag *soundManagerGetBank(s32 acbTypeId, s32 *pSlotIndex);
+void reqSndMngReadFile(soundManagerBank *read_type);
+soundManagerBankSlot *soundManagerGetBank(s32 acbTypeId, s32 *pSlotIndex);
 char freeSndMngReadFile(s32 bankId);
-void setParamReadTypeAcb(s32 a1, soundManagerLoadRequest_tag *a1_, s64 a3, s32 a4, s64 a5, long double a6);
-void setParamReadTypeAcbAwb(s32 sndId, soundManagerLoadRequest_tag *pSnd, const char *acbName, const char *awbName, s32 cueId, s64 a6);
+void setParamReadTypeAcb(s32 a1, soundManagerLoadRequest *a1_, s64 a3, s32 a4, s64 a5);
+void setParamReadTypeAcbAwb(s32 sndId, soundManagerLoadRequest *pSnd, const char *acbName, const char *awbName, s32 cueId, s64 a6);
 char chkSndMngReadFile(s32 bankId);
 s64 soundManagerCheckBankLoaded(s32 acbTypeId);
 char chkPlayingSndMng(s32 playerGrp, s32 playerNum, s32 reqId);
@@ -149,18 +160,21 @@ s32 releasePlayerSndMng(s32 playerGrpNum, s32 playerNum);
 s32 setPlayerBankDataSndMng(s32 fileBankId, s32 playerGrpNum, s32 playerNum);
 s32 setPlayerTypeSndMng(s32 playerGrpNum, s32 playerNum, s32 playerType);
 s64 soundManagerSetAsrRack(s64 playerId, s64 deviceId, s64 outputDevice);
+bool soundAppPlayerIsPlayingCore(s32 groupId, s32 playerId);
+s32 soundAppPlayerResumeCore(s32 groupId, s32 playerId);
 s64 soundManagerSetPlayerPause(u32 groupId, u32 playerId, u32 pause);
 s64 soundManagerSetPlayerIgnoreGroupControl(u32 groupId, u32 playerId, u32 ignore);
 s64 __playWithStartTimeSndMng(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5, s64 a6);
-s64 soundManagerPlayHandler1(u32 a0, soundManagerPlayRequestView_tag *a1, u32 a2, s64 a3, char a4);
-s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView_tag *a1, u32 a2);
-s64 soundManagerStartRequest(u32 a0, soundManagerStartRequestView_tag *a1, u32 a2, s64 a3, char a4);
-s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView_tag *a1, u32 a2, s64 a3, char a4);
-s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView_tag *a1, u32 a2);
-s64 soundManagerStartRequestEx(s32 playerIdx, soundManagerStartRequestView_tag *pPlayer, u32 startTime, s64 a4, s32 startFlag);
-s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2_tag *a1, u32 a2, s64 a3, char a4);
-s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView_tag *a1, u32 a2);
+s64 soundManagerPlayHandler1(u32 a0, soundManagerPlayRequestView *a1, u32 a2, s64 a3, char a4);
+s64 soundManagerPlayHandler2(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2);
+s64 soundManagerStartRequest(u32 a0, soundManagerStartRequestView *a1, u32 a2, s64 a3, char a4);
+s64 soundManagerPlayHandlerA(s32 playerIdx, soundManagerPlaySimpleView *a1, u32 a2, s64 a3, char a4);
+s64 soundManagerPlayHandler3(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2);
+s64 soundManagerStartRequestEx(s32 playerIdx, soundManagerStartRequestView *pPlayer, u32 startTime, s64 a4, s32 startFlag);
+s64 soundManagerPlayHandlerB(s32 playerIdx, soundManagerPlaySimpleView2 *a1, u32 a2, s64 a3, char a4);
+s64 soundManagerPlayHandler4(s32 playerIdx, soundManagerPlayRequestView *a1, u32 a2);
 s32 startPrepareSndMng(s32 playerGrp, s32 playerNum);
+void soundAppPlayerPauseCore(s32 groupId, s32 playerId, s32 fadeTime);
 void fadeOutSndMng(s32 group, s32 player, s32 fadeoutTime);
 void stopSndMng(s64 a1, s64 a1_);
 s64 setVolumeSndMng(u32 systemId, u32 appId, f32 volume);
@@ -169,12 +183,15 @@ s64 set3DHandlerSndMng(s32 groupID, s32 sourceId, s32 playerID);
 s32 create3DSourceSndMng(s32 sourceId);
 s64 release3DSourceSndMng(u32 sourceId);
 s64 create3DListenerSndMng(s32 systemId);
+s32 update3DSorceSndMng(s32 sourceId);
+s32 setPos3DSorceSndMng(s32 sourceId, f32 x, f32 y, f32 z);
 s64 setMinMax3DSorceSndMng(u32 sourceId, f32 minDist, f32 maxDist);
 s64 update3DListenerSndMng(s32 systemId);
 s64 setPos3DListenerSndMng(u32 systemId, f32 posX, f32 posY, f32 posZ);
 s64 setOrientation3DListenerSndMng(u32 systemId, f32 orientX, f32 orientY, f32 orientZ, f32 upX, f32 upY, f32 upZ);
 s64 setDistanceFactor3DListenerSndMng(s32 systemId, f32 distanceFactor);
 char chkCueIDSndMng(s32 playerGrp, s32 playerNum, s32 Num);
+void soundAppPlayerGetAcbInfoCueIdCore(s32 groupId, s32 playerId, u32 cueId, void *pInfo);
 f32 soundManagerGetCueLength(s32 groupId, s32 cueId, u32 index);
 void soundEAB840(void);
 s64 soundChkCueLengthUnknown(s64 a1, s64 a1_);

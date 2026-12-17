@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct SharedCounterBase
+class SharedCounterBase
 {
+public:
     // layout unknown: no IDB struct
     ~SharedCounterBase();
 };

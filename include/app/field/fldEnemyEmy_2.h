@@ -3,64 +3,67 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldEnemyTransUnit_tag
+/// Size 0x5E0.
+typedef struct fldEnemyTransUnit_tag
 {
-    u8 unk0[1496];
-    s64 pTransWork;
-};
-SIZE_ASSERT(fldEnemyTransUnit_tag, 1504);
-OFFSET_ASSERT(fldEnemyTransUnit_tag, unk0, 0);
-OFFSET_ASSERT(fldEnemyTransUnit_tag, pTransWork, 1496);
+    u8 unk0[1496]; ///< 0x0
+    s64 pTransWork; ///< 0x5D8
+} fldEnemyTransUnit;
+SIZE_ASSERT(fldEnemyTransUnit, 1504);
+OFFSET_ASSERT(fldEnemyTransUnit, unk0, 0);
+OFFSET_ASSERT(fldEnemyTransUnit, pTransWork, 1496);
 
-struct fldFlagResetCtx_tag
+/// Size 0x670.
+typedef struct fldFlagResetCtx_tag
 {
-    u8 unk0[1640];
-    fldFlagResetState_tag *pState;
-};
-SIZE_ASSERT(fldFlagResetCtx_tag, 1648);
-OFFSET_ASSERT(fldFlagResetCtx_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagResetCtx_tag, pState, 1640);
+    u8 unk0[1640]; ///< 0x0
+    fldFlagResetState *pState; ///< 0x668
+} fldFlagResetCtx;
+SIZE_ASSERT(fldFlagResetCtx, 1648);
+OFFSET_ASSERT(fldFlagResetCtx, unk0, 0);
+OFFSET_ASSERT(fldFlagResetCtx, pState, 1640);
 
-struct fldFlagResetState_tag
+/// Size 0xF4.
+typedef struct fldFlagResetState_tag
 {
-    u8 unk0[240];
-    s32 flags;
-};
-SIZE_ASSERT(fldFlagResetState_tag, 244);
-OFFSET_ASSERT(fldFlagResetState_tag, unk0, 0);
-OFFSET_ASSERT(fldFlagResetState_tag, flags, 240);
+    u8 unk0[240]; ///< 0x0
+    s32 flags; ///< 0xF0
+} fldFlagResetState;
+SIZE_ASSERT(fldFlagResetState, 244);
+OFFSET_ASSERT(fldFlagResetState, unk0, 0);
+OFFSET_ASSERT(fldFlagResetState, flags, 240);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 findTrans_1(fldEnemyTransUnit_tag *a0);
-s64 fldEmyBaseExitCheck(fldEnemyTransUnit_tag *a0);
-s64 fldEmyAltExitCheck(fldEnemyTransUnit_tag *a0);
+s64 findTrans_1(fldEnemyTransUnit *a0);
+s64 fldEmyBaseExitCheck(fldEnemyTransUnit *a0);
+s64 fldEmyAltExitCheck(fldEnemyTransUnit *a0);
 s64 apprTrans_1(s64 a1);
 s64 fldNoticeEntry(s64 a1);
 s64 fldNoticeExit(s64 a1);
-s64 noticeEntry_1(fldEmyBaseNoticeOwner_tag *a0);
-s64 fldEmyBaseClearHideFlagB(fldEmyBaseLayoutOwner_tag *a0);
-s64 fldEnemyStateNoticeEnter(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyUpdateSight(fldEnemyActor_tag *a0, f32 a1);
-s64 fldEnemyEndSightSub(fldEnemyActor_tag *a0);
-s64 fldEnemyStateCheckWaitTimerMid(fldEnemyEncountUnit_tag *a0);
-s64 fldEmyMiscStartChaseSearch(fldEmyMiscUnit_tag *a0);
-s64 fldEnemyDirectRun(fldEnemyTrackWork_tag *a0, f32 a1);
-s64 fldApproachExit(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit_tag *a0);
-s64 fldUnitInitState(fldEnemyEncountUnit_tag *a0);
+s64 noticeEntry_1(fldEmyBaseNoticeOwner *a0);
+s64 fldEmyBaseClearHideFlagB(fldEmyBaseLayoutOwner *a0);
+s64 fldEnemyStateNoticeEnter(fldEmyBaseOwner *a0);
+s64 fldEnemyUpdateSight(fldEnemyActor *a0, f32 a1);
+s64 fldEnemyEndSightSub(fldEnemyActor *a0);
+s64 fldEnemyStateCheckWaitTimerMid(fldEnemyEncountUnit *a0);
+s64 fldEmyMiscStartChaseSearch(fldEmyMiscUnit *a0);
+s64 fldEnemyDirectRun(fldEnemyTrackWork *a0, f32 a1);
+s64 fldApproachExit(fldEmyBaseOwner *a0);
+s64 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit *a0);
+s64 fldUnitInitState(fldEnemyEncountUnit *a0);
 s64 fldStubZero(void);
-s64 fldFlagResetPending(fldFlagResetCtx_tag *a0);
-s64 fldEnemyGetTransStateWait(fldEnemyTransUnit_tag *a0);
-s64 fldEmyBaseApproachInitClear(fldUnit_tag *unit);
-s64 fldEnemyStateUpdateApproachPlayer(fldEmyChaseUnit_tag *a0, f32 a1);
-s64 fldLocalClearWaitFlag(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyStateUpdateCheckPlayerSubject(fldEnemyEncountUnit_tag *a0);
-s64 fldEnemyEncountInitMoveDirAlt(fldEnemyActor_tag *a0);
-s64 fldEnemyWanderRunAlt(fldEnemyMoveUnit_tag *a0, f32 a1);
-s64 fldLocalReleaseIcn(fldEmyBaseOwner_tag *a0);
-s64 fldEnemyStateUpdateAreaCheck(fldEnemyTransUnit_tag *a0);
+s64 fldFlagResetPending(fldFlagResetCtx *a0);
+s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0);
+s64 fldEmyBaseApproachInitClear(fldUnit_t *unit);
+s64 fldEnemyStateUpdateApproachPlayer(fldEmyChaseUnit *a0, f32 a1);
+s64 fldLocalClearWaitFlag(fldEmyBaseOwner *a0);
+s64 fldEnemyStateUpdateCheckPlayerSubject(fldEnemyEncountUnit *a0);
+s64 fldEnemyEncountInitMoveDirAlt(fldEnemyActor *a0);
+s64 fldEnemyWanderRunAlt(fldEnemyMoveUnit *a0, f32 a1);
+s64 fldLocalReleaseIcn(fldEmyBaseOwner *a0);
+s64 fldEnemyStateUpdateAreaCheck(fldEnemyTransUnit *a0);
 #ifdef __cplusplus
 }
 #endif

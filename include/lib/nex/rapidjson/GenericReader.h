@@ -4,113 +4,131 @@
 #include "forward.h"
 
 namespace nn { namespace nex { namespace rapidjson { 
+/// Size 0x68.
 template <class T0, class T1, class T2>
 struct GenericDocument
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    u8 m_unk20[8];
-    s64 m_unk28;
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    s64 m_unk48;
-    s64 m_unk50;
-    s64 m_unk58;
-    s64 m_unk60;
+    s64 m_parseErrorCode; ///< 0x0
+    s64 m_parseErrorOffset; ///< 0x8
+    s64 m_value; ///< 0x10
+    s64 m_pAllocator; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    s64 m_pStackAllocator; ///< 0x28
+    s64 m_pOwnStackAllocator; ///< 0x30
+    s64 m_pStackBegin; ///< 0x38
+    s64 m_pStackTop; ///< 0x40
+    s64 m_pStackEnd; ///< 0x48
+    s64 m_stackInitialCapacity; ///< 0x50
+    s64 m_readState; ///< 0x58
+    s64 m_pStackSaved; ///< 0x60
 };
 } } }
-SIZE_ASSERT(nn_nex_rapidjson_GenericDocument, 104);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk20, 32);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk38, 56);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk40, 64);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk48, 72);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk50, 80);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk58, 88);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericDocument, m_unk60, 96);
+SIZE_ASSERT(nn::nex::rapidjson::GenericDocument<>, 104);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_parseErrorCode, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_parseErrorOffset, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_value, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pAllocator, 24);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pStackAllocator, 40);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pOwnStackAllocator, 48);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pStackBegin, 56);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pStackTop, 64);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pStackEnd, 72);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_stackInitialCapacity, 80);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_readState, 88);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericDocument<>, m_pStackSaved, 96);
 
 namespace nn { namespace nex { namespace rapidjson { 
-struct GenericReader
+/// Size 0x40.
+class GenericReader
 {
+public:
     struct StackStream;
-    typedef StackStream nn_nex_rapidjson_GenericReader_StackStream;
-    u8 m_unk0[48];
-    s32 m_unk30;
-    u8 m_unk34[4];
-    s64 m_unk38;
-    void ParseValue(nn_nex_rapidjson_GenericStringStream*a0, long a3, long double a4, long double a5);
+    s64 m_pStackAllocator; ///< 0x0
+    s64 m_pStackBuf; ///< 0x8
+    s64 m_pStackEnd; ///< 0x10
+    s64 m_pStackTop; ///< 0x18
+    u8 m_unk20[8]; ///< 0x20
+    s64 m_initialCapacity; ///< 0x28
+    s32 m_state; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    s64 m_offset; ///< 0x38
+
+    void ParseValue(nn::nex::rapidjson::GenericStringStream<> *a0, long a3, long double a4, long double a5);
 };
 } } }
-typedef nn::nex::rapidjson::GenericReader::StackStream nn_nex_rapidjson_GenericReader_StackStream;
-SIZE_ASSERT(nn_nex_rapidjson_GenericReader, 64);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericReader, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericReader, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericReader, m_unk34, 52);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericReader, m_unk38, 56);
+SIZE_ASSERT(nn::nex::rapidjson::GenericReader, 64);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_pStackAllocator, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_pStackBuf, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_pStackEnd, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_pStackTop, 24);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_unk20, 32);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_initialCapacity, 40);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_state, 48);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_unk34, 52);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericReader, m_offset, 56);
 
 namespace nn { namespace nex { namespace rapidjson { 
+/// Size 0x10.
 template <class T0>
 struct GenericStringStream
 {
-    s64 m_unk0;
-    s64 m_unk8;
+    s64 m_pCur; ///< 0x0
+    s64 m_pBegin; ///< 0x8
 };
 } } }
-SIZE_ASSERT(nn_nex_rapidjson_GenericStringStream, 16);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericStringStream, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_GenericStringStream, m_unk8, 8);
+SIZE_ASSERT(nn::nex::rapidjson::GenericStringStream<>, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericStringStream<>, m_pCur, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::GenericStringStream<>, m_pBegin, 8);
 
 namespace nn { namespace nex { namespace rapidjson { 
+/// Size 0x28.
 template <class T0>
 struct MemoryPoolAllocator
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    u8 m_unk10[8];
-    s64 m_unk18;
-    s64 m_unk20;
+    s64 m_pChunkHead; ///< 0x0
+    s64 m_chunkCapacity; ///< 0x8
+    u8 m_unk10[8]; ///< 0x10
+    s64 m_pBaseAllocator; ///< 0x18
+    s64 m_pOwnBaseAllocator; ///< 0x20
 };
 } } }
-SIZE_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, 40);
-OFFSET_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_rapidjson_MemoryPoolAllocator, m_unk20, 32);
+SIZE_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, 40);
+OFFSET_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, m_pChunkHead, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, m_chunkCapacity, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, m_unk10, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, m_pBaseAllocator, 24);
+OFFSET_ASSERT(nn::nex::rapidjson::MemoryPoolAllocator<>, m_pOwnBaseAllocator, 32);
 
 namespace nn { namespace nex { namespace rapidjson { 
+/// Size 0x10.
 template <class T0>
 struct UTF8
 {
-    s64 m_unk0;
-    s32 m_unk8;
-    u8 m_unkc[4];
+    s64 m_pStream; ///< 0x0
+    s32 m_count; ///< 0x8
+    u8 m_unkc[4]; ///< 0xC
 };
 } } }
-SIZE_ASSERT(nn_nex_rapidjson_UTF8, 16);
-OFFSET_ASSERT(nn_nex_rapidjson_UTF8, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_UTF8, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_rapidjson_UTF8, m_unkc, 12);
+SIZE_ASSERT(nn::nex::rapidjson::UTF8<>, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::UTF8<>, m_pStream, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::UTF8<>, m_count, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::UTF8<>, m_unkc, 12);
 
 namespace nn { namespace nex { namespace rapidjson { namespace internal { 
+/// Size 0x28.
 struct Stack
 {
-    u8 m_unk0[16];
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
+    s64 m_pAllocator; ///< 0x0
+    u8 m_unk8[8]; ///< 0x8
+    s64 m_pBegin; ///< 0x10
+    s64 m_pTop; ///< 0x18
+    s64 m_pEnd; ///< 0x20
 };
 } } } }
-SIZE_ASSERT(nn_nex_rapidjson_internal_Stack, 40);
-OFFSET_ASSERT(nn_nex_rapidjson_internal_Stack, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_rapidjson_internal_Stack, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_rapidjson_internal_Stack, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_rapidjson_internal_Stack, m_unk20, 32);
+SIZE_ASSERT(nn::nex::rapidjson::internal::Stack, 40);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pAllocator, 0);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pBegin, 16);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pTop, 24);
+OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pEnd, 32);

@@ -4,104 +4,87 @@
 #include "forward.h"
 
 namespace btl { 
+/// Size 0x14.
 union guiHPGauge_2C_u
 {
-    u8 b[20];
-    s32 w[5];
-    f32 f[5];
+    u8 b[20]; ///< 0x0
+    s32 w[5]; ///< 0x0
+    f32 f[5]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_guiHPGauge_2C_u, 20);
-OFFSET_ASSERT(btl_guiHPGauge_2C_u, b, 0);
-OFFSET_ASSERT(btl_guiHPGauge_2C_u, w, 0);
-OFFSET_ASSERT(btl_guiHPGauge_2C_u, f, 0);
+SIZE_ASSERT(btl::guiHPGauge_2C_u, 20);
+OFFSET_ASSERT(btl::guiHPGauge_2C_u, b, 0);
+OFFSET_ASSERT(btl::guiHPGauge_2C_u, w, 0);
+OFFSET_ASSERT(btl::guiHPGauge_2C_u, f, 0);
 
 namespace btl { 
-struct guiHPGauge_fields
+/// Size 0x48.
+class guiHPGauge
 {
-    void *m_pUnit;
-    u8 unk10[4];
-    s32 m_MaxHP;
-    u8 unk18[4];
-    s32 m_MaxSP;
-    f32 m_Saverate;
-    f32 m_Delay;
-    f32 m_CurrentRate;
-    btl_guiHPGauge_2C_u m_Anim;
-    u8 m_Active;
-    u8 unk41[7];
-};
-}
-SIZE_ASSERT(btl_guiHPGauge_fields, 64);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_pUnit, 0);
-OFFSET_ASSERT(btl_guiHPGauge_fields, unk10, 8);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_MaxHP, 12);
-OFFSET_ASSERT(btl_guiHPGauge_fields, unk18, 16);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_MaxSP, 20);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_Saverate, 24);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_Delay, 28);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_CurrentRate, 32);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_Anim, 36);
-OFFSET_ASSERT(btl_guiHPGauge_fields, m_Active, 56);
-OFFSET_ASSERT(btl_guiHPGauge_fields, unk41, 57);
+public:
+    void *m_pUnit; ///< 0x8
+    s32 m_HP; ///< 0x10
+    s32 m_MaxHP; ///< 0x14
+    s32 m_SP; ///< 0x18
+    s32 m_MaxSP; ///< 0x1C
+    f32 m_Saverate; ///< 0x20
+    f32 m_Delay; ///< 0x24
+    f32 m_CurrentRate; ///< 0x28
+    btl::guiHPGauge_2C_u m_Anim; ///< 0x2C
+    u8 m_Active; ///< 0x40
+    s8 m_IsShown; ///< 0x41
+    u8 unk3a[6]; ///< 0x42
 
-namespace btl { 
-struct guiHPGauge
-{
-    btl_guiHPGauge_fields fields;
     virtual ~guiHPGauge();
-    virtual void Update(btl_Package*pkg, float deltaTime);
-    virtual void Render(btl_Package*pkg);
-    guiHPGauge(datUnit_tag*pUnit);
+    virtual void Update(btl::Package *pkg, float deltaTime);
+    virtual void Render(btl::Package *pkg);
+    guiHPGauge(datUnit *pUnit);
 };
 }
-SIZE_ASSERT(btl_guiHPGauge, 72);
-OFFSET_ASSERT(btl_guiHPGauge, fields, 8);
+SIZE_ASSERT(btl::guiHPGauge, 72);
+OFFSET_ASSERT(btl::guiHPGauge, m_pUnit, 8);
+OFFSET_ASSERT(btl::guiHPGauge, m_HP, 16);
+OFFSET_ASSERT(btl::guiHPGauge, m_MaxHP, 20);
+OFFSET_ASSERT(btl::guiHPGauge, m_SP, 24);
+OFFSET_ASSERT(btl::guiHPGauge, m_MaxSP, 28);
+OFFSET_ASSERT(btl::guiHPGauge, m_Saverate, 32);
+OFFSET_ASSERT(btl::guiHPGauge, m_Delay, 36);
+OFFSET_ASSERT(btl::guiHPGauge, m_CurrentRate, 40);
+OFFSET_ASSERT(btl::guiHPGauge, m_Anim, 44);
+OFFSET_ASSERT(btl::guiHPGauge, m_Active, 64);
+OFFSET_ASSERT(btl::guiHPGauge, m_IsShown, 65);
+OFFSET_ASSERT(btl::guiHPGauge, unk3a, 66);
 
-namespace btl { 
-struct guiHPGauge_vtbl
+/// Size 0x40.
+typedef struct btlGuiHpGauge_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Update)(btl_Package *, f32);
-    void(*Render)(btl_Package *);
-};
-}
-SIZE_ASSERT(btl_guiHPGauge_vtbl, 32);
-OFFSET_ASSERT(btl_guiHPGauge_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_guiHPGauge_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_guiHPGauge_vtbl, Update, 16);
-OFFSET_ASSERT(btl_guiHPGauge_vtbl, Render, 24);
-
-struct btlGuiHpGauge_tag
-{
-    u8 unk0[8];
-    datUnit_tag *pUnit;
-    u8 unk10[16];
-    f32 rate20;
-    u8 unk24[4];
-    f32 rate28;
-    u8 unk2c[4];
-    f32 rate30;
-    u8 unk34[4];
-    f32 rate38;
-    u8 pad_3c[4];
-};
-SIZE_ASSERT(btlGuiHpGauge_tag, 64);
-OFFSET_ASSERT(btlGuiHpGauge_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiHpGauge_tag, pUnit, 8);
-OFFSET_ASSERT(btlGuiHpGauge_tag, unk10, 16);
-OFFSET_ASSERT(btlGuiHpGauge_tag, rate20, 32);
-OFFSET_ASSERT(btlGuiHpGauge_tag, unk24, 36);
-OFFSET_ASSERT(btlGuiHpGauge_tag, rate28, 40);
-OFFSET_ASSERT(btlGuiHpGauge_tag, unk2c, 44);
-OFFSET_ASSERT(btlGuiHpGauge_tag, rate30, 48);
-OFFSET_ASSERT(btlGuiHpGauge_tag, unk34, 52);
-OFFSET_ASSERT(btlGuiHpGauge_tag, rate38, 56);
+    u8 unk0[8]; ///< 0x0
+    datUnit *pUnit; ///< 0x8
+    u8 unk10[16]; ///< 0x10
+    f32 rate20; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    f32 rate28; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    f32 rate30; ///< 0x30
+    u8 unk34[4]; ///< 0x34
+    f32 rate38; ///< 0x38
+    u8 pad_3c[4]; ///< 0x3C
+} btlGuiHpGauge;
+SIZE_ASSERT(btlGuiHpGauge, 64);
+OFFSET_ASSERT(btlGuiHpGauge, unk0, 0);
+OFFSET_ASSERT(btlGuiHpGauge, pUnit, 8);
+OFFSET_ASSERT(btlGuiHpGauge, unk10, 16);
+OFFSET_ASSERT(btlGuiHpGauge, rate20, 32);
+OFFSET_ASSERT(btlGuiHpGauge, unk24, 36);
+OFFSET_ASSERT(btlGuiHpGauge, rate28, 40);
+OFFSET_ASSERT(btlGuiHpGauge, unk2c, 44);
+OFFSET_ASSERT(btlGuiHpGauge, rate30, 48);
+OFFSET_ASSERT(btlGuiHpGauge, unk34, 52);
+OFFSET_ASSERT(btlGuiHpGauge, rate38, 56);
 
 extern "C" {
-f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge_tag *a0);
-f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge_tag *a0);
-f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge_tag *a0);
-f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge_tag *a0);
+f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *a0);
+f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *a0);
+f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge *a0);
+f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge *a0);
 }

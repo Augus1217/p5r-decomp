@@ -4,51 +4,31 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11SamplerState_fields
+/// Size 0xF8.
+class Rsdx11SamplerState
 {
-    u8 m_Resource[240];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11SamplerState_fields, 240);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_fields, m_Resource, 0);
+public:
+    u8 m_Resource[240]; ///< 0x8
 
-namespace hh { namespace needle { 
-struct Rsdx11SamplerState
-{
-    hh_needle_Rsdx11SamplerState_fields fields;
     virtual void Reset();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11SamplerState();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11SamplerState, 248);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState, fields, 8);
+SIZE_ASSERT(hh::needle::Rsdx11SamplerState, 248);
+OFFSET_ASSERT(hh::needle::Rsdx11SamplerState, m_Resource, 8);
 
-namespace hh { namespace needle { 
-struct Rsdx11SamplerState_vtbl
+/// Size 0x88.
+typedef struct nxSamplerObject_tag
 {
-    void(*Reset)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, Reset, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11SamplerState_vtbl, DeviceBegin, 32);
-
-struct nxSamplerObject_tag
-{
-    s64 pVtbl;
-    u8 unk8[120];
-    u8 initState;
-    u8 unk81[7];
-};
-SIZE_ASSERT(nxSamplerObject_tag, 136);
-OFFSET_ASSERT(nxSamplerObject_tag, pVtbl, 0);
-OFFSET_ASSERT(nxSamplerObject_tag, unk8, 8);
-OFFSET_ASSERT(nxSamplerObject_tag, initState, 128);
-OFFSET_ASSERT(nxSamplerObject_tag, unk81, 129);
+    s64 pVtbl; ///< 0x0
+    u8 unk8[120]; ///< 0x8
+    u8 initState; ///< 0x80
+    u8 unk81[7]; ///< 0x81
+} nxSamplerObject;
+SIZE_ASSERT(nxSamplerObject, 136);
+OFFSET_ASSERT(nxSamplerObject, pVtbl, 0);
+OFFSET_ASSERT(nxSamplerObject, unk8, 8);
+OFFSET_ASSERT(nxSamplerObject, initState, 128);
+OFFSET_ASSERT(nxSamplerObject, unk81, 129);

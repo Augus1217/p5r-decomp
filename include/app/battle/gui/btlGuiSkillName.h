@@ -7,146 +7,93 @@
 #include "app/battle/gui/btlGuiSprite.h"
 
 namespace btl { 
-struct MessageUI_fields
+/// Size 0x38.
+class MessageUI : public Sprite
 {
-    btl_Sprite_fields base;
-    void *m_pMessage;
-    f32 m_EndTime;
-    f32 m_ElapsedTime;
-    s64 m_hPlg;
-};
-}
-SIZE_ASSERT(btl_MessageUI_fields, 48);
-OFFSET_ASSERT(btl_MessageUI_fields, base, 0);
-OFFSET_ASSERT(btl_MessageUI_fields, m_pMessage, 24);
-OFFSET_ASSERT(btl_MessageUI_fields, m_EndTime, 32);
-OFFSET_ASSERT(btl_MessageUI_fields, m_ElapsedTime, 36);
-OFFSET_ASSERT(btl_MessageUI_fields, m_hPlg, 40);
+public:
+    void *m_pMessage; ///< 0x20
+    f32 m_EndTime; ///< 0x28
+    f32 m_ElapsedTime; ///< 0x2C
+    s64 m_hPlg; ///< 0x30
 
-namespace btl { 
-struct MessageUI
-{
-    btl_MessageUI_fields fields;
     virtual ~MessageUI();
-    virtual void Render(btl_Package*pkg);
-    virtual s64 Update(float a0);
-    virtual s64 Initialize();
-    MessageUI(sprWork_s*a0, char const*a1, float a2);
+    virtual void Initialize();
+    MessageUI(sprWork_s *a0, char const*a1, float a2);
+    s64 Update(float a0);
+    void Render(btl::Package *pkg);
 };
 }
-SIZE_ASSERT(btl_MessageUI, 56);
-OFFSET_ASSERT(btl_MessageUI, fields, 8);
+SIZE_ASSERT(btl::MessageUI, 56);
+OFFSET_ASSERT(btl::MessageUI, m_pMessage, 32);
+OFFSET_ASSERT(btl::MessageUI, m_EndTime, 40);
+OFFSET_ASSERT(btl::MessageUI, m_ElapsedTime, 44);
+OFFSET_ASSERT(btl::MessageUI, m_hPlg, 48);
 
 namespace btl { 
-struct MessageUI_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*SetVisible)(char);
-    s64(*Render)(u32);
-    s64(*Update)(void);
-    s64(*Initialize)(void);
-};
-}
-SIZE_ASSERT(btl_MessageUI_vtbl, 48);
-OFFSET_ASSERT(btl_MessageUI_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_MessageUI_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_MessageUI_vtbl, SetVisible, 16);
-OFFSET_ASSERT(btl_MessageUI_vtbl, Render, 24);
-OFFSET_ASSERT(btl_MessageUI_vtbl, Update, 32);
-OFFSET_ASSERT(btl_MessageUI_vtbl, Initialize, 40);
-
-namespace btl { 
+/// Size 0x20.
 union SkillName_38_u
 {
-    u8 b[32];
-    s64 q[4];
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
 };
 }
-SIZE_ASSERT(btl_SkillName_38_u, 32);
-OFFSET_ASSERT(btl_SkillName_38_u, b, 0);
-OFFSET_ASSERT(btl_SkillName_38_u, q, 0);
+SIZE_ASSERT(btl::SkillName_38_u, 32);
+OFFSET_ASSERT(btl::SkillName_38_u, b, 0);
+OFFSET_ASSERT(btl::SkillName_38_u, q, 0);
 
 namespace btl { 
-struct SkillName_fields
+/// Size 0xF0.
+class SkillName : public Sprite
 {
-    btl_Sprite_fields base;
-    s64 m_pState;
-    s32 m_Mode;
-    s32 m_Command;
-    s32 m_ID;
-    s32 m_ChaseID;
-    btl_SkillName_38_u m_spUnit;
-    f32 m_Alpha;
-    f32 m_ElapsedTime;
-    f32 m_EndTime;
-    f32 m_Rot[10];
-    f32 m_Type[10];
-    s32 m_PageCount;
-    f32 m_PosRand[2];
-    _VmathPoint3 m_PanelPos;
-    f32 m_FixWidth;
-    u8 m_Fix;
-    u8 unkd5[3];
-    f32 m_DisappearTime;
-    u8 unkdc[4];
-    s64 m_pPlgHandle;
-    u8 unke8[8];
-};
-}
-SIZE_ASSERT(btl_SkillName_fields, 232);
-OFFSET_ASSERT(btl_SkillName_fields, base, 0);
-OFFSET_ASSERT(btl_SkillName_fields, m_pState, 24);
-OFFSET_ASSERT(btl_SkillName_fields, m_Mode, 32);
-OFFSET_ASSERT(btl_SkillName_fields, m_Command, 36);
-OFFSET_ASSERT(btl_SkillName_fields, m_ID, 40);
-OFFSET_ASSERT(btl_SkillName_fields, m_ChaseID, 44);
-OFFSET_ASSERT(btl_SkillName_fields, m_spUnit, 48);
-OFFSET_ASSERT(btl_SkillName_fields, m_Alpha, 80);
-OFFSET_ASSERT(btl_SkillName_fields, m_ElapsedTime, 84);
-OFFSET_ASSERT(btl_SkillName_fields, m_EndTime, 88);
-OFFSET_ASSERT(btl_SkillName_fields, m_Rot, 92);
-OFFSET_ASSERT(btl_SkillName_fields, m_Type, 132);
-OFFSET_ASSERT(btl_SkillName_fields, m_PageCount, 172);
-OFFSET_ASSERT(btl_SkillName_fields, m_PosRand, 176);
-OFFSET_ASSERT(btl_SkillName_fields, m_PanelPos, 184);
-OFFSET_ASSERT(btl_SkillName_fields, m_FixWidth, 200);
-OFFSET_ASSERT(btl_SkillName_fields, m_Fix, 204);
-OFFSET_ASSERT(btl_SkillName_fields, unkd5, 205);
-OFFSET_ASSERT(btl_SkillName_fields, m_DisappearTime, 208);
-OFFSET_ASSERT(btl_SkillName_fields, unkdc, 212);
-OFFSET_ASSERT(btl_SkillName_fields, m_pPlgHandle, 216);
-OFFSET_ASSERT(btl_SkillName_fields, unke8, 224);
+public:
+    s64 m_pState; ///< 0x20
+    s32 m_Mode; ///< 0x28
+    s32 m_Command; ///< 0x2C
+    s32 m_ID; ///< 0x30
+    s32 m_ChaseID; ///< 0x34
+    btl::SkillName_38_u m_spUnit; ///< 0x38
+    f32 m_Alpha; ///< 0x58
+    f32 m_ElapsedTime; ///< 0x5C
+    f32 m_EndTime; ///< 0x60
+    f32 m_Rot[10]; ///< 0x64
+    f32 m_Type[10]; ///< 0x8C
+    s32 m_PageCount; ///< 0xB4
+    f32 m_PosRand[2]; ///< 0xB8
+    _VmathPoint3 m_PanelPos; ///< 0xC0
+    f32 m_FixWidth; ///< 0xD0
+    u8 m_Fix; ///< 0xD4
+    u8 unkd5[3]; ///< 0xD5
+    f32 m_DisappearTime; ///< 0xD8
+    s32 m_Index; ///< 0xDC
+    s64 m_pPlgHandle; ///< 0xE0
+    u8 unke8[8]; ///< 0xE8
 
-namespace btl { 
-struct SkillName
-{
-    btl_SkillName_fields fields;
     virtual ~SkillName();
-    static void Render(btl_Package*a1);
-    virtual void Update(btl_Package*pkg, float deltaTime);
+    virtual void Update(btl::Package *a0, float a1);
     virtual void Initialize();
-    SkillName(sprWork_s*a0, btl_AI_Command a1, unsigned int a2, unsigned int a3, float a4);
+    SkillName(sprWork_s *a0, btl::AI::Command a1, unsigned int a2, unsigned int a3, float a4);
+    static void Render(btl::Package *a1);
 };
 }
-SIZE_ASSERT(btl_SkillName, 240);
-OFFSET_ASSERT(btl_SkillName, fields, 8);
-
-namespace btl { 
-struct SkillName_vtbl
-{
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*SetVisible)(char);
-    s64(*Render)(u32);
-    s64(*Update)(void);
-    s64(*Initialize)(void);
-};
-}
-SIZE_ASSERT(btl_SkillName_vtbl, 48);
-OFFSET_ASSERT(btl_SkillName_vtbl, dtor, 0);
-OFFSET_ASSERT(btl_SkillName_vtbl, dtor_del, 8);
-OFFSET_ASSERT(btl_SkillName_vtbl, SetVisible, 16);
-OFFSET_ASSERT(btl_SkillName_vtbl, Render, 24);
-OFFSET_ASSERT(btl_SkillName_vtbl, Update, 32);
-OFFSET_ASSERT(btl_SkillName_vtbl, Initialize, 40);
+SIZE_ASSERT(btl::SkillName, 240);
+OFFSET_ASSERT(btl::SkillName, m_pState, 32);
+OFFSET_ASSERT(btl::SkillName, m_Mode, 40);
+OFFSET_ASSERT(btl::SkillName, m_Command, 44);
+OFFSET_ASSERT(btl::SkillName, m_ID, 48);
+OFFSET_ASSERT(btl::SkillName, m_ChaseID, 52);
+OFFSET_ASSERT(btl::SkillName, m_spUnit, 56);
+OFFSET_ASSERT(btl::SkillName, m_Alpha, 88);
+OFFSET_ASSERT(btl::SkillName, m_ElapsedTime, 92);
+OFFSET_ASSERT(btl::SkillName, m_EndTime, 96);
+OFFSET_ASSERT(btl::SkillName, m_Rot, 100);
+OFFSET_ASSERT(btl::SkillName, m_Type, 140);
+OFFSET_ASSERT(btl::SkillName, m_PageCount, 180);
+OFFSET_ASSERT(btl::SkillName, m_PosRand, 184);
+OFFSET_ASSERT(btl::SkillName, m_PanelPos, 192);
+OFFSET_ASSERT(btl::SkillName, m_FixWidth, 208);
+OFFSET_ASSERT(btl::SkillName, m_Fix, 212);
+OFFSET_ASSERT(btl::SkillName, unkd5, 213);
+OFFSET_ASSERT(btl::SkillName, m_DisappearTime, 216);
+OFFSET_ASSERT(btl::SkillName, m_Index, 220);
+OFFSET_ASSERT(btl::SkillName, m_pPlgHandle, 224);
+OFFSET_ASSERT(btl::SkillName, unke8, 232);

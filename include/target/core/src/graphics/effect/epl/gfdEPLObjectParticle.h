@@ -3,65 +3,69 @@
 #include "types.h"
 #include "forward.h"
 
-struct gfdEPLObjectParticleCreateArgs_tag
+/// Size 0x18.
+typedef struct gfdEPLObjectParticleCreateArgs_tag
 {
-    u8 flags;
-    u8 unk1[3];
-    s32 maxCount;
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    u8 unk14[4];
-};
-SIZE_ASSERT(gfdEPLObjectParticleCreateArgs_tag, 24);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, flags, 0);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, unk1, 1);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, maxCount, 4);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, rotX, 8);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, rotY, 12);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, rotZ, 16);
-OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs_tag, unk14, 20);
+    u8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    s32 maxCount; ///< 0x4
+    f32 rotX; ///< 0x8
+    f32 rotY; ///< 0xC
+    f32 rotZ; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} gfdEPLObjectParticleCreateArgs;
+SIZE_ASSERT(gfdEPLObjectParticleCreateArgs, 24);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, flags, 0);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, unk1, 1);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, maxCount, 4);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, rotX, 8);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, rotY, 12);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, rotZ, 16);
+OFFSET_ASSERT(gfdEPLObjectParticleCreateArgs, unk14, 20);
 
-struct gfdEPLObjectParticleRef_tag
+/// Size 0x30.
+typedef struct gfdEPLObjectParticleRef_tag
 {
-    u8 unk0[40];
-    s64 pObject;
-};
-SIZE_ASSERT(gfdEPLObjectParticleRef_tag, 48);
-OFFSET_ASSERT(gfdEPLObjectParticleRef_tag, unk0, 0);
-OFFSET_ASSERT(gfdEPLObjectParticleRef_tag, pObject, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pObject; ///< 0x28
+} gfdEPLObjectParticleRef;
+SIZE_ASSERT(gfdEPLObjectParticleRef, 48);
+OFFSET_ASSERT(gfdEPLObjectParticleRef, unk0, 0);
+OFFSET_ASSERT(gfdEPLObjectParticleRef, pObject, 40);
 
-struct gfdEPLObjectParticle_tag
+/// Size 0x40.
+typedef struct gfdEPLObjectParticle_tag
 {
-    s32 type;
-    s32 number;
-    f32 scale;
-    s32 rgba;
-    gfdEPLObjectParticle_tag_10_t *behavior;
-    gfdEPLObjectParticle_tag_18_t *material;
-    gfdEPLObjectParticle_tag_20_t *parts;
-    gfdEPLObjectParticle_tag_28_t *params;
-    s32 dirty;
-    u8 unk34[12];
-};
-SIZE_ASSERT(gfdEPLObjectParticle_tag, 64);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, type, 0);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, number, 4);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, scale, 8);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, rgba, 12);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, behavior, 16);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, material, 24);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, parts, 32);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, params, 40);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, dirty, 48);
-OFFSET_ASSERT(gfdEPLObjectParticle_tag, unk34, 52);
+    s32 type; ///< 0x0
+    s32 number; ///< 0x4
+    f32 scale; ///< 0x8
+    s32 rgba; ///< 0xC
+    gfdEPLObjectParticle_tag_10_t *behavior; ///< 0x10
+    gfdEPLObjectParticle_tag_18_t *material; ///< 0x18
+    gfdEPLObjectParticle_tag_20_t *parts; ///< 0x20
+    gfdEPLObjectParticle_tag_28_t *params; ///< 0x28
+    s32 dirty; ///< 0x30
+    u8 unk34[12]; ///< 0x34
+} gfdEPLObjectParticle;
+SIZE_ASSERT(gfdEPLObjectParticle, 64);
+OFFSET_ASSERT(gfdEPLObjectParticle, type, 0);
+OFFSET_ASSERT(gfdEPLObjectParticle, number, 4);
+OFFSET_ASSERT(gfdEPLObjectParticle, scale, 8);
+OFFSET_ASSERT(gfdEPLObjectParticle, rgba, 12);
+OFFSET_ASSERT(gfdEPLObjectParticle, behavior, 16);
+OFFSET_ASSERT(gfdEPLObjectParticle, material, 24);
+OFFSET_ASSERT(gfdEPLObjectParticle, parts, 32);
+OFFSET_ASSERT(gfdEPLObjectParticle, params, 40);
+OFFSET_ASSERT(gfdEPLObjectParticle, dirty, 48);
+OFFSET_ASSERT(gfdEPLObjectParticle, unk34, 52);
 
+/// Size 0x30.
 struct gfdEPLObjectParticle_tag_10_t
 {
-    u8 unk0[8];
-    s32 type;
-    u8 unkc[28];
-    s64 pData;
+    u8 unk0[8]; ///< 0x0
+    s32 type; ///< 0x8
+    u8 unkc[28]; ///< 0xC
+    s64 pData; ///< 0x28
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_10_t, 48);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, unk0, 0);
@@ -69,34 +73,36 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, type, 8);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, unkc, 12);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_10_t, pData, 40);
 
+/// Size 0x10.
 struct gfdEPLObjectParticle_tag_18_t
 {
-    s64 pAsset;
-    s64 pSource;
+    s64 pAsset; ///< 0x0
+    s64 pSource; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_18_t, 16);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_18_t, pAsset, 0);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_18_t, pSource, 8);
 
+/// Size 0x88.
 struct gfdEPLObjectParticle_tag_20_t
 {
-    u8 unk0[32];
-    s64 pNode;
-    u8 unk28[8];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3c;
-    f32 unk40;
-    f32 unk44;
-    f32 unk48;
-    u8 unk4c[12];
-    s64 unk58;
-    u8 unk60[16];
-    f32 unk70;
-    f32 unk74;
-    u8 unk78[8];
-    s64 unk80;
+    u8 unk0[32]; ///< 0x0
+    s64 pNode; ///< 0x20
+    u8 unk28[8]; ///< 0x28
+    s32 unk30; ///< 0x30
+    s32 unk34; ///< 0x34
+    s32 unk38; ///< 0x38
+    s32 unk3c; ///< 0x3C
+    f32 unk40; ///< 0x40
+    f32 unk44; ///< 0x44
+    f32 unk48; ///< 0x48
+    u8 unk4c[12]; ///< 0x4C
+    s64 unk58; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    f32 unk70; ///< 0x70
+    f32 unk74; ///< 0x74
+    u8 unk78[8]; ///< 0x78
+    s64 unk80; ///< 0x80
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_20_t, 136);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk0, 0);
@@ -117,9 +123,10 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk74, 116);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk78, 120);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_20_t, unk80, 128);
 
+/// Size 0x8.
 struct gfdEPLObjectParticle_tag_28_t
 {
-    s64 pParams;
+    s64 pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLObjectParticle_tag_28_t, 8);
 OFFSET_ASSERT(gfdEPLObjectParticle_tag_28_t, pParams, 0);
@@ -128,28 +135,28 @@ OFFSET_ASSERT(gfdEPLObjectParticle_tag_28_t, pParams, 0);
 extern "C" {
 #endif
 s64 gfdEPLObjectParticleCreate(s64 a1, s64 a1_);
-gfdEPLObjectParticle_tag *gfdEPLObjectParticleAlloc(u32 type, gfdEPLObjectParticleCreateArgs_tag *a1);
-void gfdEPLObjectParticleRelease(gfdEPLObjectParticle_tag *pObjParticle);
-void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle_tag *pObjParticle);
-gfdEPLObjectParticle_tag *gfdEPLObjectParticleClone(gfdEPLObjectParticle_tag *pSrc);
-s64 gfdEPLObjectParticleCreatePartsHandle(gfdEPLObjectParticle_tag *a0);
-s64 gfdEPLObjectParticleUpdate(gfdEPLObjectParticle_tag *a1, long double a1_);
-u32 gfdEPLObjectParticleCalcColor(gfdCurve4_tag *curve, s32 seed, s32 index, f32 time, f32 life);
-void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle_tag *pObjParticle);
-void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle_tag *pObjParticle, _VmathMatrix4 *pMat);
-void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle_tag *pObjParticle, _VmathVector3 *pScl);
-void gfdEPLObjectParticleSetColor(gfdEPLObjectParticle_tag *pObjParticle, u32 color);
-void gfdEPLObjectParticleReset(gfdEPLObjectParticle_tag *pObjParticle);
+gfdEPLObjectParticle *gfdEPLObjectParticleAlloc(u32 type, gfdEPLObjectParticleCreateArgs *a1);
+void gfdEPLObjectParticleRelease(gfdEPLObjectParticle *pObjParticle);
+void gfdEPLObjectParticleReleasePartsHandle(gfdEPLObjectParticle *pObjParticle);
+gfdEPLObjectParticle *gfdEPLObjectParticleClone(gfdEPLObjectParticle *pSrc);
+s64 gfdEPLObjectParticleCreatePartsHandle(gfdEPLObjectParticle *a0);
+s64 gfdEPLObjectParticleUpdate(gfdEPLObjectParticle *a1, long double a1_);
+u32 gfdEPLObjectParticleCalcColor(gfdCurve4 *curve, s32 seed, s32 index, f32 time, f32 life);
+void gfdEPLObjectParticleRender(u32 prioGrp, gfdEPLObjectParticle *pObjParticle);
+void gfdEPLObjectParticleSetTransform(gfdEPLObjectParticle *pObjParticle, _VmathMatrix4 *pMat);
+void gfdEPLObjectParticleSetScale(gfdEPLObjectParticle *pObjParticle, _VmathVector3 *pScl);
+void gfdEPLObjectParticleSetColor(gfdEPLObjectParticle *pObjParticle, u32 color);
+void gfdEPLObjectParticleReset(gfdEPLObjectParticle *pObjParticle);
 u32 gfdEPLObjectParticleGetTypeMax(void);
 char *gfdEPLObjectParticleGetName(u32 type);
-void gfdEPLObjectParticleSetAsset(gfdEPLObjectParticle_tag *pObjParticle, gfdAsset_tag *pAsset, u32 slot);
-gfdAsset_tag *gfdEPLObjectParticleGetAsset(gfdEPLObjectParticle_tag *pObjParticle, u32 slot);
-gfdEPLObjectParticle_tag *gfdEPLObjectParticleStreamRead(gfdStream_tag *a0);
-s64 gfdEPLObjectParticleStreamWrite(gfdStream_tag *a0, gfdEPLObjectParticle_tag *a1);
-void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle_tag *pObjParticle, void *pParams);
-s64 gfdEPLObjectParticleGetParamWord(gfdEPLObjectParticleRef_tag *a0);
-void gfdEPLObjectParticleApplyKey(gfdEPLObjectParticle_tag *pObjParticle, gfdKeyTrack_tag *pKey);
-void gfdEPLObjectParticleSetDirty(gfdEPLObjectParticle_tag *pObjParticle);
+void gfdEPLObjectParticleSetAsset(gfdEPLObjectParticle *pObjParticle, gfdAsset *pAsset, u32 slot);
+gfdAsset *gfdEPLObjectParticleGetAsset(gfdEPLObjectParticle *pObjParticle, u32 slot);
+gfdEPLObjectParticle *gfdEPLObjectParticleStreamRead(gfdStream *a0);
+s64 gfdEPLObjectParticleStreamWrite(gfdStream *a0, gfdEPLObjectParticle *a1);
+void gfdEPLObjectParticleSetParameter(gfdEPLObjectParticle *pObjParticle, void *pParams);
+s64 gfdEPLObjectParticleGetParamWord(gfdEPLObjectParticleRef *a0);
+void gfdEPLObjectParticleApplyKey(gfdEPLObjectParticle *pObjParticle, gfdKeyTrack *pKey);
+void gfdEPLObjectParticleSetDirty(gfdEPLObjectParticle *pObjParticle);
 #ifdef __cplusplus
 }
 #endif

@@ -3,122 +3,136 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtEnvShadowParamInputData_tag
+/// Size 0x28.
+typedef struct evtEnvShadowParamInputData_tag
 {
-    u8 unk0[4];
-    s32 mapSize;
-    s32 cascadeNum;
-    s32 filterType;
-    s32 flags;
-    f32 depthBias;
-    f32 normalBias;
-    f32 splitMin;
-    f32 splitMax;
-    f32 strength;
-};
-SIZE_ASSERT(evtEnvShadowParamInputData_tag, 40);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, mapSize, 4);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, cascadeNum, 8);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, filterType, 12);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, flags, 16);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, depthBias, 20);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, normalBias, 24);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, splitMin, 28);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, splitMax, 32);
-OFFSET_ASSERT(evtEnvShadowParamInputData_tag, strength, 36);
+    s32 paramId; ///< 0x0
+    s32 mapSize; ///< 0x4
+    s32 cascadeNum; ///< 0x8
+    s32 filterType; ///< 0xC
+    s32 flags; ///< 0x10
+    f32 depthBias; ///< 0x14
+    f32 normalBias; ///< 0x18
+    f32 splitMin; ///< 0x1C
+    f32 splitMax; ///< 0x20
+    f32 strength; ///< 0x24
+} evtEnvShadowParamInputData;
+SIZE_ASSERT(evtEnvShadowParamInputData, 40);
+OFFSET_ASSERT(evtEnvShadowParamInputData, paramId, 0);
+OFFSET_ASSERT(evtEnvShadowParamInputData, mapSize, 4);
+OFFSET_ASSERT(evtEnvShadowParamInputData, cascadeNum, 8);
+OFFSET_ASSERT(evtEnvShadowParamInputData, filterType, 12);
+OFFSET_ASSERT(evtEnvShadowParamInputData, flags, 16);
+OFFSET_ASSERT(evtEnvShadowParamInputData, depthBias, 20);
+OFFSET_ASSERT(evtEnvShadowParamInputData, normalBias, 24);
+OFFSET_ASSERT(evtEnvShadowParamInputData, splitMin, 28);
+OFFSET_ASSERT(evtEnvShadowParamInputData, splitMax, 32);
+OFFSET_ASSERT(evtEnvShadowParamInputData, strength, 36);
 
-struct evtEnvShadowParamInput_tag
+/// Size 0x40.
+typedef struct evtEnvShadowParamInput_tag
 {
-    u8 unk0[56];
-    evtEnvShadowParamInputData_tag *pData;
-};
-SIZE_ASSERT(evtEnvShadowParamInput_tag, 64);
-OFFSET_ASSERT(evtEnvShadowParamInput_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvShadowParamInput_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtEnvShadowParamInputData *pData; ///< 0x38
+} evtEnvShadowParamInput_t;
+SIZE_ASSERT(evtEnvShadowParamInput_t, 64);
+OFFSET_ASSERT(evtEnvShadowParamInput_t, unk0, 0);
+OFFSET_ASSERT(evtEnvShadowParamInput_t, pData, 56);
 
-struct evtEnvShadowParamsData_tag
+/// Size 0x14.
+typedef struct evtEnvShadowParamsData_tag
 {
-    u8 unk0[16];
-    s32 shadowMode;
-};
-SIZE_ASSERT(evtEnvShadowParamsData_tag, 20);
-OFFSET_ASSERT(evtEnvShadowParamsData_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvShadowParamsData_tag, shadowMode, 16);
+    f32 depthRange; ///< 0x0
+    f32 bias; ///< 0x4
+    f32 dimmerAmb; ///< 0x8
+    f32 dimmerDif; ///< 0xC
+    s32 shadowMode; ///< 0x10
+} evtEnvShadowParamsData;
+SIZE_ASSERT(evtEnvShadowParamsData, 20);
+OFFSET_ASSERT(evtEnvShadowParamsData, depthRange, 0);
+OFFSET_ASSERT(evtEnvShadowParamsData, bias, 4);
+OFFSET_ASSERT(evtEnvShadowParamsData, dimmerAmb, 8);
+OFFSET_ASSERT(evtEnvShadowParamsData, dimmerDif, 12);
+OFFSET_ASSERT(evtEnvShadowParamsData, shadowMode, 16);
 
-struct evtEnvShadowParamsGet_tag
+/// Size 0x40.
+typedef struct evtEnvShadowParamsGet_tag
 {
-    u8 unk0[56];
-    evtEnvShadowParamsData_tag *pData;
-};
-SIZE_ASSERT(evtEnvShadowParamsGet_tag, 64);
-OFFSET_ASSERT(evtEnvShadowParamsGet_tag, unk0, 0);
-OFFSET_ASSERT(evtEnvShadowParamsGet_tag, pData, 56);
+    u8 unk0[56]; ///< 0x0
+    evtEnvShadowParamsData *pData; ///< 0x38
+} evtEnvShadowParamsGet_t;
+SIZE_ASSERT(evtEnvShadowParamsGet_t, 64);
+OFFSET_ASSERT(evtEnvShadowParamsGet_t, unk0, 0);
+OFFSET_ASSERT(evtEnvShadowParamsGet_t, pData, 56);
 
-struct evtMoverReleaseOwner_tag
+/// Size 0x40.
+typedef struct evtMoverReleaseOwner_tag
 {
-    u8 unk0[56];
-    s64 pMoverWork;
-};
-SIZE_ASSERT(evtMoverReleaseOwner_tag, 64);
-OFFSET_ASSERT(evtMoverReleaseOwner_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverReleaseOwner_tag, pMoverWork, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMoverWork; ///< 0x38
+} evtMoverReleaseOwner;
+SIZE_ASSERT(evtMoverReleaseOwner, 64);
+OFFSET_ASSERT(evtMoverReleaseOwner, unk0, 0);
+OFFSET_ASSERT(evtMoverReleaseOwner, pMoverWork, 56);
 
-struct evtOutlineHandleDestroy_tag
+/// Size 0x40.
+typedef struct evtOutlineHandleDestroy_tag
 {
-    u8 unk0[56];
-    s64 pMover;
-};
-SIZE_ASSERT(evtOutlineHandleDestroy_tag, 64);
-OFFSET_ASSERT(evtOutlineHandleDestroy_tag, unk0, 0);
-OFFSET_ASSERT(evtOutlineHandleDestroy_tag, pMover, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pMover; ///< 0x38
+} evtOutlineHandleDestroy_t;
+SIZE_ASSERT(evtOutlineHandleDestroy_t, 64);
+OFFSET_ASSERT(evtOutlineHandleDestroy_t, unk0, 0);
+OFFSET_ASSERT(evtOutlineHandleDestroy_t, pMover, 56);
 
-struct evtParamWriteFields_tag
+/// Size 0x28.
+typedef struct evtParamWriteFields_tag
 {
-    s32 kind;
-    s32 mode;
-    s32 count;
-    s32 index;
-    s32 flags;
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    f32 scale;
-    f32 speed;
-};
-SIZE_ASSERT(evtParamWriteFields_tag, 40);
-OFFSET_ASSERT(evtParamWriteFields_tag, kind, 0);
-OFFSET_ASSERT(evtParamWriteFields_tag, mode, 4);
-OFFSET_ASSERT(evtParamWriteFields_tag, count, 8);
-OFFSET_ASSERT(evtParamWriteFields_tag, index, 12);
-OFFSET_ASSERT(evtParamWriteFields_tag, flags, 16);
-OFFSET_ASSERT(evtParamWriteFields_tag, posX, 20);
-OFFSET_ASSERT(evtParamWriteFields_tag, posY, 24);
-OFFSET_ASSERT(evtParamWriteFields_tag, posZ, 28);
-OFFSET_ASSERT(evtParamWriteFields_tag, scale, 32);
-OFFSET_ASSERT(evtParamWriteFields_tag, speed, 36);
+    s32 kind; ///< 0x0
+    s32 mode; ///< 0x4
+    s32 count; ///< 0x8
+    s32 index; ///< 0xC
+    s32 flags; ///< 0x10
+    f32 posX; ///< 0x14
+    f32 posY; ///< 0x18
+    f32 posZ; ///< 0x1C
+    f32 scale; ///< 0x20
+    f32 speed; ///< 0x24
+} evtParamWriteFields;
+SIZE_ASSERT(evtParamWriteFields, 40);
+OFFSET_ASSERT(evtParamWriteFields, kind, 0);
+OFFSET_ASSERT(evtParamWriteFields, mode, 4);
+OFFSET_ASSERT(evtParamWriteFields, count, 8);
+OFFSET_ASSERT(evtParamWriteFields, index, 12);
+OFFSET_ASSERT(evtParamWriteFields, flags, 16);
+OFFSET_ASSERT(evtParamWriteFields, posX, 20);
+OFFSET_ASSERT(evtParamWriteFields, posY, 24);
+OFFSET_ASSERT(evtParamWriteFields, posZ, 28);
+OFFSET_ASSERT(evtParamWriteFields, scale, 32);
+OFFSET_ASSERT(evtParamWriteFields, speed, 36);
 
-struct evtParamWriteParam_tag
+/// Size 0x40.
+typedef struct evtParamWriteParam_tag
 {
-    u8 unk0[56];
-    evtParamWriteFields_tag *pFields;
-};
-SIZE_ASSERT(evtParamWriteParam_tag, 64);
-OFFSET_ASSERT(evtParamWriteParam_tag, unk0, 0);
-OFFSET_ASSERT(evtParamWriteParam_tag, pFields, 56);
+    u8 unk0[56]; ///< 0x0
+    evtParamWriteFields *pFields; ///< 0x38
+} evtParamWriteParam;
+SIZE_ASSERT(evtParamWriteParam, 64);
+OFFSET_ASSERT(evtParamWriteParam, unk0, 0);
+OFFSET_ASSERT(evtParamWriteParam, pFields, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtCommandRequestEnvFilter(evtCommandArgEnv_tag *a0);
-s64 evtCommandUpdateEnvFilter(evtMoverTaskContext_tag *a0);
-void evtOutlineHandleDestroy(evtOutlineHandleDestroy_tag *a0);
-s64 evtEnvShadowParamsGet(s64 a0, evtEnvShadowParamsGet_tag *a1);
-void evtEnvShadowParamInput(evtEnvShadowParamInput_tag *a0, void *a1, s64 a2);
-void evtParamWriteBlock(void *a0, evtParamWriteParam_tag *a1, u8 a2);
-s64 evtCommandRequestEnvHdr(evtCommandArgEnv_tag *a0);
-s64 evtCommandUpdateEnvHdr(evtMoverTaskContext_tag *a0);
-void evtMoverReleaseHandle(evtMoverReleaseOwner_tag *a0);
+s64 evtCommandRequestEnvFilter(evtCommandArgEnv *a0);
+s64 evtCommandUpdateEnvFilter(evtMoverTaskContext *a0);
+void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0);
+s64 evtEnvShadowParamsGet(s64 a0, evtEnvShadowParamsGet_t *a1);
+void evtEnvShadowParamInput(evtEnvShadowParamInput_t *a0, void *a1, s64 a2);
+void evtParamWriteBlock(void *a0, evtParamWriteParam *a1, u8 a2);
+s64 evtCommandRequestEnvHdr(evtCommandArgEnv *a0);
+s64 evtCommandUpdateEnvHdr(evtMoverTaskContext *a0);
+void evtMoverReleaseHandle(evtMoverReleaseOwner *a0);
 #ifdef __cplusplus
 }
 #endif

@@ -4,50 +4,29 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct Rsdx11ShaderResourceView_fields
+/// Size 0x1A0.
+class Rsdx11ShaderResourceView
 {
-    u8 m_Resource[8];
-    s64 m_pResource;
-    u8 m_Reserved[64];
-    u8 m_State;
-    u8 m_Reserved2[71];
-    u8 m_Flags;
-    u8 m_Reserved3[255];
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, 408);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_Resource, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_pResource, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_Reserved, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_State, 80);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_Reserved2, 81);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_Flags, 152);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_fields, m_Reserved3, 153);
+public:
+    u8 m_Resource[8]; ///< 0x8
+    s64 m_pResource; ///< 0x10
+    u8 m_Reserved[64]; ///< 0x18
+    u8 m_State; ///< 0x58
+    u8 m_Reserved2[71]; ///< 0x59
+    u8 m_Flags; ///< 0xA0
+    u8 m_Reserved3[255]; ///< 0xA1
 
-namespace hh { namespace needle { 
-struct Rsdx11ShaderResourceView
-{
-    hh_needle_Rsdx11ShaderResourceView_fields fields;
     virtual void Reset();
+    virtual s64 DeviceIsEnabled();
     virtual ~Rsdx11ShaderResourceView();
+    virtual void DeviceBegin();
 };
 } }
-SIZE_ASSERT(hh_needle_Rsdx11ShaderResourceView, 416);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView, fields, 8);
-
-namespace hh { namespace needle { 
-struct Rsdx11ShaderResourceView_vtbl
-{
-    void(*Reset)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*DeviceBegin)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, 40);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, Reset, 0);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_Rsdx11ShaderResourceView_vtbl, DeviceBegin, 32);
+SIZE_ASSERT(hh::needle::Rsdx11ShaderResourceView, 416);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_Resource, 8);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_pResource, 16);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_Reserved, 24);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_State, 88);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_Reserved2, 89);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_Flags, 160);
+OFFSET_ASSERT(hh::needle::Rsdx11ShaderResourceView, m_Reserved3, 161);

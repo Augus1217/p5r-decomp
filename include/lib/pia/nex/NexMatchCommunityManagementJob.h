@@ -4,28 +4,28 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace nex { 
-struct NexMatchCommunityManagementJob
+/// Size 0x98.
+class NexMatchCommunityManagementJob
 {
-    u8 m_unk0[48];
-    s64 m_unk30;
-    s64 m_unk38;
-    s64 m_unk40;
-    u8 m_unk48[16];
-    s64 m_unk58;
-    u8 m_unk60[48];
-    s64 m_unk90;
-    ~NexMatchCommunityManagementJob();
-    static void Trace();
-    s64 Cleanup();
-    nn_pia_Result BrowseCommunityStartupImpl(nn_pia_session_CommunitySearchCriteria const*a0);
-    nn_pia_Result CreateCommunityStartupImpl(nn_pia_session_CreateCommunitySetting const*a0);
-    nn_pia_Result JoinCommunityStartupImpl(nn_pia_session_JoinCommunitySetting const*a0);
-    nn_pia_Result UpdateCommunityStartupImpl(nn_pia_session_UpdateCommunitySetting const*a0);
-    nn_pia_Result DestroyCommunityStartupImpl(unsigned int a0);
-    nn_pia_Result LeaveCommunityStartupImpl(unsigned int a0);
-    static nn_pia_nex_NexMatchCommunityManagementJob *Create(nn_pia_common_HeapManager*heapManager);
-    void *Destroy(void*a0);
+public:
+    s64 m_pVtable; ///< 0x0
+    s64 m_pCallbackData; ///< 0x8
+    s64 m_pSession; ///< 0x10
+    s8 m_isInitialized; ///< 0x18
+    u8 m_unk19[23]; ///< 0x19
+    s64 m_pStep; ///< 0x30
+    s64 m_pCallContext; ///< 0x38
+    s64 m_pStepName; ///< 0x40
+    u8 m_unk48[16]; ///< 0x48
+    s64 m_pAsyncContext; ///< 0x58
+    u8 m_unk60[48]; ///< 0x60
+    s64 m_pMatchmakeSession; ///< 0x90
+
+    static nn::pia::nex::NexMatchCommunityManagementJob *Create(nn::pia::common::HeapManager *heapManager);
+    void *Destroy(void *a0);
     NexMatchCommunityManagementJob();
+    ~NexMatchCommunityManagementJob();
+    nn::pia::Result BrowseCommunityStartupImpl(nn::pia::session::CommunitySearchCriteria const*a0);
     s64 FindCommunityByCommunityId();
     s64 FindCommunityByOwner();
     s64 FindCommunityByParticipant();
@@ -34,24 +34,35 @@ struct NexMatchCommunityManagementJob
     s64 WaitFindCommunityByParticipant();
     s64 WaitFindOfficialCommunity();
     s64 WaitFindCommunityByOwner();
+    nn::pia::Result CreateCommunityStartupImpl(nn::pia::session::CreateCommunitySetting const*a0);
     s64 CreateCommunity();
     s64 WaitCreateCommunity();
+    nn::pia::Result JoinCommunityStartupImpl(nn::pia::session::JoinCommunitySetting const*a0);
     s64 JoinCommunity();
     s64 WaitJoinCommunity();
+    nn::pia::Result UpdateCommunityStartupImpl(nn::pia::session::UpdateCommunitySetting const*a0);
     s64 UpdateCommunity();
     s64 WaitUpdateCommunity();
+    nn::pia::Result DestroyCommunityStartupImpl(unsigned int a0);
     s64 DestroyCommunity();
     s64 WaitSessionReady();
+    nn::pia::Result LeaveCommunityStartupImpl(unsigned int a0);
     s64 LeaveCommunity();
     s64 WaitSessionIdle();
+    s64 Cleanup();
+    static void Trace();
 };
 } } }
-SIZE_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, 152);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk30, 48);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk38, 56);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk40, 64);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk48, 72);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk58, 88);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk60, 96);
-OFFSET_ASSERT(nn_pia_nex_NexMatchCommunityManagementJob, m_unk90, 144);
+SIZE_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, 152);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pVtable, 0);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pCallbackData, 8);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pSession, 16);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_isInitialized, 24);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk19, 25);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pStep, 48);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pCallContext, 56);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pStepName, 64);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk48, 72);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pAsyncContext, 88);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_unk60, 96);
+OFFSET_ASSERT(nn::pia::nex::NexMatchCommunityManagementJob, m_pMatchmakeSession, 144);

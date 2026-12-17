@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct LogToClientController
+class LogToClientController
 {
+public:
     // layout unknown: no IDB struct
     s64 Accumulate();
-    s64 Flush(nn_nex_EndPoint*a0);
+    s64 Flush(nn::nex::EndPoint *a0);
 };
 } }

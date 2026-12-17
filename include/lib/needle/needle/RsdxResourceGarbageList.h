@@ -4,73 +4,55 @@
 #include "forward.h"
 
 namespace hh { namespace needle { 
-struct RsdxResourceGarbageList_fields
+/// Size 0x80.
+class RsdxResourceGarbageList
 {
-    u8 m_unk8[24];
-    s64 m_pFrame;
-    s64 m_pFrameWait;
-    s64 m_pPrev;
-    s64 m_pPrevWait;
-    s64 m_pOld;
-    s64 m_pOldWait;
-    u8 m_unk50[48];
-};
-} }
-SIZE_ASSERT(hh_needle_RsdxResourceGarbageList_fields, 120);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_unk8, 0);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pFrame, 24);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pFrameWait, 32);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pPrev, 40);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pPrevWait, 48);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pOld, 56);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_pOldWait, 64);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_fields, m_unk50, 72);
+public:
+    u8 m_unk8[24]; ///< 0x8
+    s64 m_pFrame; ///< 0x20
+    s64 m_pFrameWait; ///< 0x28
+    s64 m_pPrev; ///< 0x30
+    s64 m_pPrevWait; ///< 0x38
+    s64 m_pOld; ///< 0x40
+    s64 m_pOldWait; ///< 0x48
+    u8 m_unk50[48]; ///< 0x50
 
-namespace hh { namespace needle { 
-struct RsdxResourceGarbageList
-{
-    hh_needle_RsdxResourceGarbageList_fields fields;
+    virtual void DeviceEnd();
+    virtual s64 DeviceIsEnabled();
     virtual ~RsdxResourceGarbageList();
+    virtual s64 ReturnZero();
 };
 } }
-SIZE_ASSERT(hh_needle_RsdxResourceGarbageList, 128);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList, fields, 8);
+SIZE_ASSERT(hh::needle::RsdxResourceGarbageList, 128);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_unk8, 8);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pFrame, 32);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pFrameWait, 40);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pPrev, 48);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pPrevWait, 56);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pOld, 64);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_pOldWait, 72);
+OFFSET_ASSERT(hh::needle::RsdxResourceGarbageList, m_unk50, 80);
 
-namespace hh { namespace needle { 
-struct RsdxResourceGarbageList_vtbl
+/// Size 0x18.
+typedef struct needleFrameQueueHandle_tag
 {
-    void(*DeviceEnd)(void);
-    s64(*DeviceIsEnabled)(void);
-    u64 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*ReturnZero)(void);
-};
-} }
-SIZE_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, 40);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, DeviceEnd, 0);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, DeviceIsEnabled, 8);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, dtor, 16);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, dtor_del, 24);
-OFFSET_ASSERT(hh_needle_RsdxResourceGarbageList_vtbl, ReturnZero, 32);
+    u8 unk0[16]; ///< 0x0
+    s64 pQueue; ///< 0x10
+} needleFrameQueueHandle;
+SIZE_ASSERT(needleFrameQueueHandle, 24);
+OFFSET_ASSERT(needleFrameQueueHandle, unk0, 0);
+OFFSET_ASSERT(needleFrameQueueHandle, pQueue, 16);
 
-struct needleFrameQueueHandle_tag
+/// Size 0x18.
+typedef struct needleFrameQueuePopHandle_tag
 {
-    u8 unk0[16];
-    s64 pQueue;
-};
-SIZE_ASSERT(needleFrameQueueHandle_tag, 24);
-OFFSET_ASSERT(needleFrameQueueHandle_tag, unk0, 0);
-OFFSET_ASSERT(needleFrameQueueHandle_tag, pQueue, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pQueue; ///< 0x10
+} needleFrameQueuePopHandle;
+SIZE_ASSERT(needleFrameQueuePopHandle, 24);
+OFFSET_ASSERT(needleFrameQueuePopHandle, unk0, 0);
+OFFSET_ASSERT(needleFrameQueuePopHandle, pQueue, 16);
 
-struct needleFrameQueuePopHandle_tag
-{
-    u8 unk0[16];
-    s64 pQueue;
-};
-SIZE_ASSERT(needleFrameQueuePopHandle_tag, 24);
-OFFSET_ASSERT(needleFrameQueuePopHandle_tag, unk0, 0);
-OFFSET_ASSERT(needleFrameQueuePopHandle_tag, pQueue, 16);
-
-namespace hh { namespace needle { s64 FrameQueuePush(needleFrameQueueHandle_tag*a0); } }
-namespace hh { namespace needle { s64 FrameQueuePop(needleFrameQueuePopHandle_tag*a0, char a1); } }
-namespace hh { namespace needle { void ResourceGarbageDeleteList(long a0, void*a1, int a2); } }
+namespace hh { namespace needle { s64 FrameQueuePush(needleFrameQueueHandle *a0); } }
+namespace hh { namespace needle { s64 FrameQueuePop(needleFrameQueuePopHandle *a0, char a1); } }
+namespace hh { namespace needle { void ResourceGarbageDeleteList(long a0, void *a1, int a2); } }

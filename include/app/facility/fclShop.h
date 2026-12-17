@@ -3,250 +3,283 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclShopListCursor_tag
+/// Size 0x50.
+typedef struct fclShopListCursor_tag
 {
-    u8 unk0[72];
-    s32 cursor;
-    u8 unk4c[4];
-};
-SIZE_ASSERT(fclShopListCursor_tag, 80);
-OFFSET_ASSERT(fclShopListCursor_tag, unk0, 0);
-OFFSET_ASSERT(fclShopListCursor_tag, cursor, 72);
-OFFSET_ASSERT(fclShopListCursor_tag, unk4c, 76);
+    u8 unk0[72]; ///< 0x0
+    s32 cursor; ///< 0x48
+    u8 unk4c[4]; ///< 0x4C
+} fclShopListCursor;
+SIZE_ASSERT(fclShopListCursor, 80);
+OFFSET_ASSERT(fclShopListCursor, unk0, 0);
+OFFSET_ASSERT(fclShopListCursor, cursor, 72);
+OFFSET_ASSERT(fclShopListCursor, unk4c, 76);
 
-struct fclShopSelectArrayAllocator_tag
+/// Size 0x8.
+typedef struct fclShopSelectArrayAllocator_tag
 {
-    fclShopSelectNode_tag *pNode;
-};
-SIZE_ASSERT(fclShopSelectArrayAllocator_tag, 8);
-OFFSET_ASSERT(fclShopSelectArrayAllocator_tag, pNode, 0);
+    fclShopSelectNode *pNode; ///< 0x0
+} fclShopSelectArrayAllocator;
+SIZE_ASSERT(fclShopSelectArrayAllocator, 8);
+OFFSET_ASSERT(fclShopSelectArrayAllocator, pNode, 0);
 
-struct fclShopSelectBindingList_tag
+/// Size 0x11.
+typedef struct fclShopSelectBindingList_tag
 {
-    u8 unk0[16];
-    u8 isActive;
-};
-SIZE_ASSERT(fclShopSelectBindingList_tag, 17);
-OFFSET_ASSERT(fclShopSelectBindingList_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectBindingList_tag, isActive, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 isActive; ///< 0x10
+} fclShopSelectBindingList;
+SIZE_ASSERT(fclShopSelectBindingList, 17);
+OFFSET_ASSERT(fclShopSelectBindingList, unk0, 0);
+OFFSET_ASSERT(fclShopSelectBindingList, isActive, 16);
 
-struct fclShopSelectBindingSlot_tag
+/// Size 0x18.
+typedef struct fclShopSelectBindingSlot_tag
 {
-    u8 unk0;
-    u8 unk1[7];
-    s64 unk8;
-    u8 unk10;
-    u8 pad_11[7];
-};
-SIZE_ASSERT(fclShopSelectBindingSlot_tag, 24);
-OFFSET_ASSERT(fclShopSelectBindingSlot_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectBindingSlot_tag, unk1, 1);
-OFFSET_ASSERT(fclShopSelectBindingSlot_tag, unk8, 8);
-OFFSET_ASSERT(fclShopSelectBindingSlot_tag, unk10, 16);
+    u8 unk0; ///< 0x0
+    u8 unk1[7]; ///< 0x1
+    s64 unk8; ///< 0x8
+    u8 unk10; ///< 0x10
+    u8 pad_11[7]; ///< 0x11
+} fclShopSelectBindingSlot;
+SIZE_ASSERT(fclShopSelectBindingSlot, 24);
+OFFSET_ASSERT(fclShopSelectBindingSlot, unk0, 0);
+OFFSET_ASSERT(fclShopSelectBindingSlot, unk1, 1);
+OFFSET_ASSERT(fclShopSelectBindingSlot, unk8, 8);
+OFFSET_ASSERT(fclShopSelectBindingSlot, unk10, 16);
 
-struct fclShopSelectBuyWork_tag
+/// Size 0x58.
+typedef struct fclShopSelectBuyWork_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    s32 itemId;
-    s32 itemNum;
-    u8 unk18[16];
-    s64 pViewItems;
-    u8 unk30[8];
-    s64 pBindingList;
-    u8 unk40[8];
-    s64 bindCount;
-    s64 pExtra;
-};
-SIZE_ASSERT(fclShopSelectBuyWork_tag, 88);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, itemId, 16);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, itemNum, 20);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, unk18, 24);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, pViewItems, 40);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, unk30, 48);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, pBindingList, 56);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, unk40, 64);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, bindCount, 72);
-OFFSET_ASSERT(fclShopSelectBuyWork_tag, pExtra, 80);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    s32 itemId; ///< 0x10
+    s32 itemNum; ///< 0x14
+    u8 unk18[16]; ///< 0x18
+    s64 pViewItems; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pBindingList; ///< 0x38
+    u8 unk40[8]; ///< 0x40
+    s64 bindCount; ///< 0x48
+    s64 pExtra; ///< 0x50
+} fclShopSelectBuyWork;
+SIZE_ASSERT(fclShopSelectBuyWork, 88);
+OFFSET_ASSERT(fclShopSelectBuyWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectBuyWork, pInputSource, 8);
+OFFSET_ASSERT(fclShopSelectBuyWork, itemId, 16);
+OFFSET_ASSERT(fclShopSelectBuyWork, itemNum, 20);
+OFFSET_ASSERT(fclShopSelectBuyWork, unk18, 24);
+OFFSET_ASSERT(fclShopSelectBuyWork, pViewItems, 40);
+OFFSET_ASSERT(fclShopSelectBuyWork, unk30, 48);
+OFFSET_ASSERT(fclShopSelectBuyWork, pBindingList, 56);
+OFFSET_ASSERT(fclShopSelectBuyWork, unk40, 64);
+OFFSET_ASSERT(fclShopSelectBuyWork, bindCount, 72);
+OFFSET_ASSERT(fclShopSelectBuyWork, pExtra, 80);
 
-struct fclShopSelectConfirmWork_tag
+/// Size 0x40.
+typedef struct fclShopSelectConfirmWork_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    s32 result;
-    s32 selected;
-    u8 unk18[4];
-    f32 timer;
-    u8 unk20[8];
-    s64 pViewItems;
-    u8 unk30[8];
-    fclShopSelectBindingList_tag *pBindingList;
-};
-SIZE_ASSERT(fclShopSelectConfirmWork_tag, 64);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, result, 16);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, selected, 20);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, unk18, 24);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, timer, 28);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, unk20, 32);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, pViewItems, 40);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, unk30, 48);
-OFFSET_ASSERT(fclShopSelectConfirmWork_tag, pBindingList, 56);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    s32 result; ///< 0x10
+    s32 selected; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    f32 timer; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    s64 pViewItems; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    fclShopSelectBindingList *pBindingList; ///< 0x38
+} fclShopSelectConfirmWork;
+SIZE_ASSERT(fclShopSelectConfirmWork, 64);
+OFFSET_ASSERT(fclShopSelectConfirmWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectConfirmWork, pInputSource, 8);
+OFFSET_ASSERT(fclShopSelectConfirmWork, result, 16);
+OFFSET_ASSERT(fclShopSelectConfirmWork, selected, 20);
+OFFSET_ASSERT(fclShopSelectConfirmWork, unk18, 24);
+OFFSET_ASSERT(fclShopSelectConfirmWork, timer, 28);
+OFFSET_ASSERT(fclShopSelectConfirmWork, unk20, 32);
+OFFSET_ASSERT(fclShopSelectConfirmWork, pViewItems, 40);
+OFFSET_ASSERT(fclShopSelectConfirmWork, unk30, 48);
+OFFSET_ASSERT(fclShopSelectConfirmWork, pBindingList, 56);
 
-struct fclShopSelectLayoutBinding_tag
+/// Size 0x11.
+typedef struct fclShopSelectLayoutBinding_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fclShopSelectLayoutBinding_tag, 17);
-OFFSET_ASSERT(fclShopSelectLayoutBinding_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectLayoutBinding_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fclShopSelectLayoutBinding;
+SIZE_ASSERT(fclShopSelectLayoutBinding, 17);
+OFFSET_ASSERT(fclShopSelectLayoutBinding, unk0, 0);
+OFFSET_ASSERT(fclShopSelectLayoutBinding, unk10, 16);
 
-struct fclShopSelectLayoutView_tag
+/// Size 0x11.
+typedef struct fclShopSelectLayoutView_tag
 {
-    u8 unk0[16];
-    u8 isActive;
-};
-SIZE_ASSERT(fclShopSelectLayoutView_tag, 17);
-OFFSET_ASSERT(fclShopSelectLayoutView_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectLayoutView_tag, isActive, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 isActive; ///< 0x10
+} fclShopSelectLayoutView;
+SIZE_ASSERT(fclShopSelectLayoutView, 17);
+OFFSET_ASSERT(fclShopSelectLayoutView, unk0, 0);
+OFFSET_ASSERT(fclShopSelectLayoutView, isActive, 16);
 
-struct fclShopSelectLayoutWork_tag
+/// Size 0x1D8.
+typedef struct fclShopSelectLayoutWork_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    s32 subdiv;
-    s32 count;
-    s32 page;
-    u8 unk1c[5];
-    u8 unk21;
-    u8 unk22[6];
-    s64 pViewItems;
-    fclShopSelectLayoutView_tag *pView;
-    fclShopSelectLayoutBinding_tag *pBinding;
-    s64 unk40;
-    u8 unk48[368];
-    s64 unk1b8;
-    s64 unk1c0;
-    u8 unk1c8[8];
-    s64 unk1d0;
-};
-SIZE_ASSERT(fclShopSelectLayoutWork_tag, 472);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, subdiv, 16);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, count, 20);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, page, 24);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk1c, 28);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk21, 33);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk22, 34);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, pViewItems, 40);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, pView, 48);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, pBinding, 56);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk40, 64);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk48, 72);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk1b8, 440);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk1c0, 448);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk1c8, 456);
-OFFSET_ASSERT(fclShopSelectLayoutWork_tag, unk1d0, 464);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    s32 subdiv; ///< 0x10
+    s32 count; ///< 0x14
+    s32 page; ///< 0x18
+    u8 unk1c[5]; ///< 0x1C
+    u8 unk21; ///< 0x21
+    u8 unk22[6]; ///< 0x22
+    s64 pViewItems; ///< 0x28
+    fclShopSelectLayoutView *pView; ///< 0x30
+    fclShopSelectLayoutBinding *pBinding; ///< 0x38
+    s64 unk40; ///< 0x40
+    u8 unk48[368]; ///< 0x48
+    s64 unk1b8; ///< 0x1B8
+    s64 unk1c0; ///< 0x1C0
+    u8 unk1c8[8]; ///< 0x1C8
+    s64 unk1d0; ///< 0x1D0
+} fclShopSelectLayoutWork;
+SIZE_ASSERT(fclShopSelectLayoutWork, 472);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectLayoutWork, pInputSource, 8);
+OFFSET_ASSERT(fclShopSelectLayoutWork, subdiv, 16);
+OFFSET_ASSERT(fclShopSelectLayoutWork, count, 20);
+OFFSET_ASSERT(fclShopSelectLayoutWork, page, 24);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk1c, 28);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk21, 33);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk22, 34);
+OFFSET_ASSERT(fclShopSelectLayoutWork, pViewItems, 40);
+OFFSET_ASSERT(fclShopSelectLayoutWork, pView, 48);
+OFFSET_ASSERT(fclShopSelectLayoutWork, pBinding, 56);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk40, 64);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk48, 72);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk1b8, 440);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk1c0, 448);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk1c8, 456);
+OFFSET_ASSERT(fclShopSelectLayoutWork, unk1d0, 464);
 
-struct fclShopSelectNode_tag
+/// Size 0x20.
+typedef struct fclShopSelectNode_tag
 {
-    u8 unk0[16];
-    s64 fnAlloc;
-    s64 fnFree;
-};
-SIZE_ASSERT(fclShopSelectNode_tag, 32);
-OFFSET_ASSERT(fclShopSelectNode_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectNode_tag, fnAlloc, 16);
-OFFSET_ASSERT(fclShopSelectNode_tag, fnFree, 24);
+    u8 unk0[16]; ///< 0x0
+    s64 fnAlloc; ///< 0x10
+    s64 fnFree; ///< 0x18
+} fclShopSelectNode;
+SIZE_ASSERT(fclShopSelectNode, 32);
+OFFSET_ASSERT(fclShopSelectNode, unk0, 0);
+OFFSET_ASSERT(fclShopSelectNode, fnAlloc, 16);
+OFFSET_ASSERT(fclShopSelectNode, fnFree, 24);
 
-struct fclShopSelectNumWork_tag
+/// Size 0x1C8.
+typedef struct fclShopSelectNumWork_tag
 {
-    u8 unk0[440];
-    s64 pStack;
-    s64 index;
-};
-SIZE_ASSERT(fclShopSelectNumWork_tag, 456);
-OFFSET_ASSERT(fclShopSelectNumWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectNumWork_tag, pStack, 440);
-OFFSET_ASSERT(fclShopSelectNumWork_tag, index, 448);
+    u8 unk0[8]; ///< 0x0
+    void *pBinding; ///< 0x8
+    u8 unk10[17]; ///< 0x10
+    s8 isActive; ///< 0x21
+    u8 unk22[6]; ///< 0x22
+    utlRefCounted *pRefCounted; ///< 0x28
+    u8 unk30[392]; ///< 0x30
+    s64 pStack; ///< 0x1B8
+    s64 index; ///< 0x1C0
+} fclShopSelectNumWork;
+SIZE_ASSERT(fclShopSelectNumWork, 456);
+OFFSET_ASSERT(fclShopSelectNumWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectNumWork, pBinding, 8);
+OFFSET_ASSERT(fclShopSelectNumWork, unk10, 16);
+OFFSET_ASSERT(fclShopSelectNumWork, isActive, 33);
+OFFSET_ASSERT(fclShopSelectNumWork, unk22, 34);
+OFFSET_ASSERT(fclShopSelectNumWork, pRefCounted, 40);
+OFFSET_ASSERT(fclShopSelectNumWork, unk30, 48);
+OFFSET_ASSERT(fclShopSelectNumWork, pStack, 440);
+OFFSET_ASSERT(fclShopSelectNumWork, index, 448);
 
-struct fclShopSelectSellWork_tag
+/// Size 0xB8.
+typedef struct fclShopSelectSellWork_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    s32 result;
-    s32 selected;
-    u8 unk18[16];
-    s64 pViewItems;
-    u8 unk30[8];
-    s64 pBindingList;
-    u8 unk40[104];
-    s64 switchList;
-    s64 pSaved;
-};
-SIZE_ASSERT(fclShopSelectSellWork_tag, 184);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, result, 16);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, selected, 20);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, unk18, 24);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, pViewItems, 40);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, unk30, 48);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, pBindingList, 56);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, unk40, 64);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, switchList, 168);
-OFFSET_ASSERT(fclShopSelectSellWork_tag, pSaved, 176);
+    u8 unk0[8]; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    s32 result; ///< 0x10
+    s32 selected; ///< 0x14
+    u8 unk18[16]; ///< 0x18
+    s64 pViewItems; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pBindingList; ///< 0x38
+    u8 unk40[104]; ///< 0x40
+    s64 switchList; ///< 0xA8
+    s64 pSaved; ///< 0xB0
+} fclShopSelectSellWork;
+SIZE_ASSERT(fclShopSelectSellWork, 184);
+OFFSET_ASSERT(fclShopSelectSellWork, unk0, 0);
+OFFSET_ASSERT(fclShopSelectSellWork, pInputSource, 8);
+OFFSET_ASSERT(fclShopSelectSellWork, result, 16);
+OFFSET_ASSERT(fclShopSelectSellWork, selected, 20);
+OFFSET_ASSERT(fclShopSelectSellWork, unk18, 24);
+OFFSET_ASSERT(fclShopSelectSellWork, pViewItems, 40);
+OFFSET_ASSERT(fclShopSelectSellWork, unk30, 48);
+OFFSET_ASSERT(fclShopSelectSellWork, pBindingList, 56);
+OFFSET_ASSERT(fclShopSelectSellWork, unk40, 64);
+OFFSET_ASSERT(fclShopSelectSellWork, switchList, 168);
+OFFSET_ASSERT(fclShopSelectSellWork, pSaved, 176);
 
-struct fclShopSelectTaskWork_tag
+/// Size 0x220.
+typedef struct fclShopSelectTaskWork_tag
 {
-    u8 unk0[8];
-    s64 pInputSource;
-    u8 unk10[24];
-    s64 pRefs;
-    u8 unk30[240];
-    fclShopSelectBindingSlot_tag *pSlots;
-    s64 slotNum;
-    u8 unk130[8];
-    fclShopSelectArrayAllocator_tag *pAllocator;
-    u8 unk140[216];
-    s32 state;
-    u8 pad_21c[4];
-};
-SIZE_ASSERT(fclShopSelectTaskWork_tag, 544);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, unk0, 0);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, pInputSource, 8);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, unk10, 16);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, pRefs, 40);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, unk30, 48);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, pSlots, 288);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, slotNum, 296);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, unk130, 304);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, pAllocator, 312);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, unk140, 320);
-OFFSET_ASSERT(fclShopSelectTaskWork_tag, state, 536);
+    s64 pVtbl; ///< 0x0
+    s64 pInputSource; ///< 0x8
+    s32 phase; ///< 0x10
+    s32 phaseNext; ///< 0x14
+    u8 unk18[8]; ///< 0x18
+    s8 isBusy; ///< 0x20
+    u8 unk21[7]; ///< 0x21
+    s64 pRefs; ///< 0x28
+    u8 unk30[240]; ///< 0x30
+    fclShopSelectBindingSlot *pSlots; ///< 0x120
+    s64 slotNum; ///< 0x128
+    u8 unk130[8]; ///< 0x130
+    fclShopSelectArrayAllocator *pAllocator; ///< 0x138
+    u8 unk140[216]; ///< 0x140
+    s32 state; ///< 0x218
+    u8 pad_21c[4]; ///< 0x21C
+} fclShopSelectTaskWork;
+SIZE_ASSERT(fclShopSelectTaskWork, 544);
+OFFSET_ASSERT(fclShopSelectTaskWork, pVtbl, 0);
+OFFSET_ASSERT(fclShopSelectTaskWork, pInputSource, 8);
+OFFSET_ASSERT(fclShopSelectTaskWork, phase, 16);
+OFFSET_ASSERT(fclShopSelectTaskWork, phaseNext, 20);
+OFFSET_ASSERT(fclShopSelectTaskWork, unk18, 24);
+OFFSET_ASSERT(fclShopSelectTaskWork, isBusy, 32);
+OFFSET_ASSERT(fclShopSelectTaskWork, unk21, 33);
+OFFSET_ASSERT(fclShopSelectTaskWork, pRefs, 40);
+OFFSET_ASSERT(fclShopSelectTaskWork, unk30, 48);
+OFFSET_ASSERT(fclShopSelectTaskWork, pSlots, 288);
+OFFSET_ASSERT(fclShopSelectTaskWork, slotNum, 296);
+OFFSET_ASSERT(fclShopSelectTaskWork, unk130, 304);
+OFFSET_ASSERT(fclShopSelectTaskWork, pAllocator, 312);
+OFFSET_ASSERT(fclShopSelectTaskWork, unk140, 320);
+OFFSET_ASSERT(fclShopSelectTaskWork, state, 536);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclShopSelectTaskBindKeyHelp(fclShopSelectTaskWork_tag *a0);
-u32 *fclShopSelectLayoutCreateView(fclShopSelectLayoutWork_tag *a0, s64 a1);
-u32 *fclShopSelectLayoutBindTable(fclShopSelectLayoutWork_tag *a0, f32 *a1);
-void fclShopSelectLayoutBindSwitches(fclShopSelectLayoutWork_tag *a0);
-u32 *fclWeaponTopTagAddSwitch(fclWeaponTopTag_tag *a0, s32 a1, s64 a2, s32 a3);
-s64 fclWeaponTopTagReleaseSwitches(fclWeaponTopTag_tag *a0);
-s64 fclWeaponTopTagSetScale(fclWeaponTopTag_tag *a0, f32 a1);
-u32 *fclShopSelectBuyInit(fclShopSelectBuyWork_tag *a0, _fclShopBaseWork_t *a1);
-u32 *fclShopSelectSellInit(fclShopSelectSellWork_tag *a0, _fclShopBaseWork_t *a1);
+s64 fclShopSelectTaskBindKeyHelp(fclShopSelectTaskWork *a0);
+u32 *fclShopSelectLayoutCreateView(fclShopSelectLayoutWork *a0, s64 a1);
+u32 *fclShopSelectLayoutBindTable(fclShopSelectLayoutWork *a0, f32 *a1);
+void fclShopSelectLayoutBindSwitches(fclShopSelectLayoutWork *a0);
+u32 *fclWeaponTopTagAddSwitch(fclWeaponTopTag *a0, s32 a1, s64 a2, s32 a3);
+s64 fclWeaponTopTagReleaseSwitches(fclWeaponTopTag *a0);
+s64 fclWeaponTopTagSetScale(fclWeaponTopTag *a0, f32 a1);
+u32 *fclShopSelectBuyInit(fclShopSelectBuyWork *a0, _fclShopBaseWork_t *a1);
+u32 *fclShopSelectSellInit(fclShopSelectSellWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectLayoutInit(u32 *a0, _fclShopBaseWork_t *a1);
-s64 fclShopListCursorUpdate(fclShopListCursor_tag *a0);
+s64 fclShopListCursorUpdate(fclShopListCursor *a0);
 u32 *fclShopSelectListInit(u32 *a0, _fclShopBaseWork_t *a1);
-s64 fclShopSelectNumCursorGuideInit(fclShopSelectNumWork_tag *a0, _fclShopBaseWork_t *a1);
-u32 *fclShopSelectConfirmInit(fclShopSelectConfirmWork_tag *a0);
+s64 fclShopSelectNumCursorGuideInit(fclShopSelectNumWork *a0, _fclShopBaseWork_t *a1);
+u32 *fclShopSelectConfirmInit(fclShopSelectConfirmWork *a0);
 #ifdef __cplusplus
 }
 #endif

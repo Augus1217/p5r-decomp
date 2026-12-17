@@ -4,27 +4,30 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-struct bltCollision
+/// Size 0x50.
+class bltCollision
 {
-    void *ObjectList;
-    void *FieldObjectList;
-    void *PhysicsObjectList;
-    u8 wallhitFlag;
-    u8 m_unk19[7];
-    _VmathVector3 adjustMeshHitVec;
-    u8 adjustMeshHitFlag;
-    u8 adjustYEnable;
-    u8 m_unk32[2];
-    f32 adjustYDot;
-    f32 weight;
-    u8 attachState;
-    u8 m_unk3d[3];
-    u8 hitAttribute[16];
+public:
+    void *ObjectList; ///< 0x0
+    void *FieldObjectList; ///< 0x8
+    void *PhysicsObjectList; ///< 0x10
+    u8 wallhitFlag; ///< 0x18
+    u8 m_unk19[7]; ///< 0x19
+    _VmathVector3 adjustMeshHitVec; ///< 0x20
+    u8 adjustMeshHitFlag; ///< 0x30
+    u8 adjustYEnable; ///< 0x31
+    u8 m_unk32[2]; ///< 0x32
+    f32 adjustYDot; ///< 0x34
+    f32 weight; ///< 0x38
+    u8 attachState; ///< 0x3C
+    u8 m_unk3d[3]; ///< 0x3D
+    u8 hitAttribute[16]; ///< 0x40
+
     bltCollision();
     ~bltCollision();
-    utlListNodeWork_s *AddObjectPhysicsList(bltObject*pObject);
-    void SetAllTranslate(_VmathVector3*pVec);
-    void SetForcePosition(_VmathVector3*pVec);
+    utlListNodeWork_s *AddObjectPhysicsList(bltObject *pObject);
+    void SetAllTranslate(_VmathVector3 *pVec);
+    void SetForcePosition(_VmathVector3 *pVec);
     void SetPhysicsActive();
 };
 SIZE_ASSERT(bltCollision, 80);
@@ -43,56 +46,60 @@ OFFSET_ASSERT(bltCollision, attachState, 60);
 OFFSET_ASSERT(bltCollision, m_unk3d, 61);
 OFFSET_ASSERT(bltCollision, hitAttribute, 64);
 
-struct bltCollisionAttachList_tag
+/// Size 0x40.
+typedef struct bltCollisionAttachList_tag
 {
-    s64 pListA;
-    s64 pListB;
-    s64 pListC;
-    u8 unk18[36];
-    u8 isActive;
-    u8 pad_3d[3];
-};
-SIZE_ASSERT(bltCollisionAttachList_tag, 64);
-OFFSET_ASSERT(bltCollisionAttachList_tag, pListA, 0);
-OFFSET_ASSERT(bltCollisionAttachList_tag, pListB, 8);
-OFFSET_ASSERT(bltCollisionAttachList_tag, pListC, 16);
-OFFSET_ASSERT(bltCollisionAttachList_tag, unk18, 24);
-OFFSET_ASSERT(bltCollisionAttachList_tag, isActive, 60);
+    s64 pListA; ///< 0x0
+    s64 pListB; ///< 0x8
+    s64 pListC; ///< 0x10
+    u8 unk18[36]; ///< 0x18
+    u8 isActive; ///< 0x3C
+    u8 pad_3d[3]; ///< 0x3D
+} bltCollisionAttachList;
+SIZE_ASSERT(bltCollisionAttachList, 64);
+OFFSET_ASSERT(bltCollisionAttachList, pListA, 0);
+OFFSET_ASSERT(bltCollisionAttachList, pListB, 8);
+OFFSET_ASSERT(bltCollisionAttachList, pListC, 16);
+OFFSET_ASSERT(bltCollisionAttachList, unk18, 24);
+OFFSET_ASSERT(bltCollisionAttachList, isActive, 60);
 
-struct bltCollisionFieldObjectSetup_tag
+/// Size 0x84.
+typedef struct bltCollisionFieldObjectSetup_tag
 {
-    u8 unk0[128];
-    s32 state;
-};
-SIZE_ASSERT(bltCollisionFieldObjectSetup_tag, 132);
-OFFSET_ASSERT(bltCollisionFieldObjectSetup_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionFieldObjectSetup_tag, state, 128);
+    u8 unk0[128]; ///< 0x0
+    s32 state; ///< 0x80
+} bltCollisionFieldObjectSetup;
+SIZE_ASSERT(bltCollisionFieldObjectSetup, 132);
+OFFSET_ASSERT(bltCollisionFieldObjectSetup, unk0, 0);
+OFFSET_ASSERT(bltCollisionFieldObjectSetup, state, 128);
 
-struct bltCollisionNodeList_tag
+/// Size 0x18.
+typedef struct bltCollisionNodeList_tag
 {
-    s64 pListA;
-    s64 pListB;
-    s64 pListC;
-};
-SIZE_ASSERT(bltCollisionNodeList_tag, 24);
-OFFSET_ASSERT(bltCollisionNodeList_tag, pListA, 0);
-OFFSET_ASSERT(bltCollisionNodeList_tag, pListB, 8);
-OFFSET_ASSERT(bltCollisionNodeList_tag, pListC, 16);
+    s64 pListA; ///< 0x0
+    s64 pListB; ///< 0x8
+    s64 pListC; ///< 0x10
+} bltCollisionNodeList;
+SIZE_ASSERT(bltCollisionNodeList, 24);
+OFFSET_ASSERT(bltCollisionNodeList, pListA, 0);
+OFFSET_ASSERT(bltCollisionNodeList, pListB, 8);
+OFFSET_ASSERT(bltCollisionNodeList, pListC, 16);
 
-struct bltCollisionObjectSetup_tag
+/// Size 0x84.
+typedef struct bltCollisionObjectSetup_tag
 {
-    u8 unk0[128];
-    s32 ready;
-};
-SIZE_ASSERT(bltCollisionObjectSetup_tag, 132);
-OFFSET_ASSERT(bltCollisionObjectSetup_tag, unk0, 0);
-OFFSET_ASSERT(bltCollisionObjectSetup_tag, ready, 128);
+    u8 unk0[128]; ///< 0x0
+    s32 ready; ///< 0x80
+} bltCollisionObjectSetup;
+SIZE_ASSERT(bltCollisionObjectSetup, 132);
+OFFSET_ASSERT(bltCollisionObjectSetup, unk0, 0);
+OFFSET_ASSERT(bltCollisionObjectSetup, ready, 128);
 
 extern "C" {
-utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *a1, bltCollisionObjectSetup_tag *a1_);
-utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *a1, bltCollisionFieldObjectSetup_tag *a1_);
-s64 bltCollisionNodeSetOffset(bltCollisionNodeList_tag *a0, _VmathVector3 *a1);
-s64 bltCollisionObjectAttachAll(bltCollisionAttachList_tag *a0);
-s64 bltCollisionObjectDetachAll(bltCollisionAttachList_tag *a0);
+utlListNodeWork_s *bltCollisionObjectAdd(bltCollision *a1, bltCollisionObjectSetup *a1_);
+utlListNodeWork_s *bltCollisionFieldObjectAdd(bltCollision *a1, bltCollisionFieldObjectSetup *a1_);
+s64 bltCollisionNodeSetOffset(bltCollisionNodeList *a0, _VmathVector3 *a1);
+s64 bltCollisionObjectAttachAll(bltCollisionAttachList *a0);
+s64 bltCollisionObjectDetachAll(bltCollisionAttachList *a0);
 utlListNodeWork_s *bltCollisionNodeSetOwner(utlListWork_s **a1, s64 a1_);
 }

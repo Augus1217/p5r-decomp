@@ -3,22 +3,23 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x30.
 struct Curl_tree
 {
-    s64 m_unk0;
-    s64 m_unk8;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
+    s64 smaller; ///< 0x0
+    s64 larger; ///< 0x8
+    s64 samen; ///< 0x10
+    s64 samep; ///< 0x18
+    s64 key; ///< 0x20
+    s64 tv_usec; ///< 0x28
 };
 SIZE_ASSERT(Curl_tree, 48);
-OFFSET_ASSERT(Curl_tree, m_unk0, 0);
-OFFSET_ASSERT(Curl_tree, m_unk8, 8);
-OFFSET_ASSERT(Curl_tree, m_unk10, 16);
-OFFSET_ASSERT(Curl_tree, m_unk18, 24);
-OFFSET_ASSERT(Curl_tree, m_unk20, 32);
-OFFSET_ASSERT(Curl_tree, m_unk28, 40);
+OFFSET_ASSERT(Curl_tree, smaller, 0);
+OFFSET_ASSERT(Curl_tree, larger, 8);
+OFFSET_ASSERT(Curl_tree, samen, 16);
+OFFSET_ASSERT(Curl_tree, samep, 24);
+OFFSET_ASSERT(Curl_tree, key, 32);
+OFFSET_ASSERT(Curl_tree, tv_usec, 40);
 
 #ifdef __cplusplus
 extern "C" {

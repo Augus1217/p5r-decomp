@@ -3,86 +3,70 @@
 #include "types.h"
 #include "forward.h"
 
-struct appDataProxy_fields
-{
-    s64 m_pTarget;
-};
-SIZE_ASSERT(appDataProxy_fields, 8);
-OFFSET_ASSERT(appDataProxy_fields, m_pTarget, 0);
-
 #ifdef __cplusplus
-struct appDataProxy
+/// Size 0x10.
+class appDataProxy
 {
-    appDataProxy_fields fields;
+public:
+    s64 m_pTarget; ///< 0x8
+
+    virtual s64 MiscNop();
     virtual s64 Delete();
 };
-#else
-struct appDataProxy
-{
-    appDataProxy_vtbl *__vftable;
-    appDataProxy_fields fields;
-};
-#endif
 SIZE_ASSERT(appDataProxy, 16);
-OFFSET_ASSERT(appDataProxy, fields, 8);
+OFFSET_ASSERT(appDataProxy, m_pTarget, 8);
+#endif
 
-struct appDataProxy_vtbl
+/// Size 0x40.
+typedef struct gfdButtonGuide_tag
 {
-    s64(*MiscNop)(void);
-    s64(*Delete)(void);
-};
-SIZE_ASSERT(appDataProxy_vtbl, 16);
-OFFSET_ASSERT(appDataProxy_vtbl, MiscNop, 0);
-OFFSET_ASSERT(appDataProxy_vtbl, Delete, 8);
+    u8 unk0[32]; ///< 0x0
+    s32 buttonType; ///< 0x20
+    s32 state; ///< 0x24
+    s64 pContext; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s32 iconId; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} gfdButtonGuide;
+SIZE_ASSERT(gfdButtonGuide, 64);
+OFFSET_ASSERT(gfdButtonGuide, unk0, 0);
+OFFSET_ASSERT(gfdButtonGuide, buttonType, 32);
+OFFSET_ASSERT(gfdButtonGuide, state, 36);
+OFFSET_ASSERT(gfdButtonGuide, pContext, 40);
+OFFSET_ASSERT(gfdButtonGuide, unk30, 48);
+OFFSET_ASSERT(gfdButtonGuide, iconId, 56);
+OFFSET_ASSERT(gfdButtonGuide, unk3c, 60);
 
-struct gfdButtonGuide_tag
+/// Size 0x40.
+typedef struct itfButtonGuideState_tag
 {
-    u8 unk0[32];
-    s32 buttonType;
-    s32 state;
-    s64 pContext;
-    u8 unk30[8];
-    s32 iconId;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(gfdButtonGuide_tag, 64);
-OFFSET_ASSERT(gfdButtonGuide_tag, unk0, 0);
-OFFSET_ASSERT(gfdButtonGuide_tag, buttonType, 32);
-OFFSET_ASSERT(gfdButtonGuide_tag, state, 36);
-OFFSET_ASSERT(gfdButtonGuide_tag, pContext, 40);
-OFFSET_ASSERT(gfdButtonGuide_tag, unk30, 48);
-OFFSET_ASSERT(gfdButtonGuide_tag, iconId, 56);
-OFFSET_ASSERT(gfdButtonGuide_tag, unk3c, 60);
-
-struct itfButtonGuideState_tag
-{
-    u8 unk0[24];
-    u8 isActive;
-    u8 unk19[7];
-    s32 mode;
-    u8 unk24[4];
-    s64 pIconTable;
-    u8 unk30[8];
-    s32 iconId;
-    u8 unk3c[4];
-};
-SIZE_ASSERT(itfButtonGuideState_tag, 64);
-OFFSET_ASSERT(itfButtonGuideState_tag, unk0, 0);
-OFFSET_ASSERT(itfButtonGuideState_tag, isActive, 24);
-OFFSET_ASSERT(itfButtonGuideState_tag, unk19, 25);
-OFFSET_ASSERT(itfButtonGuideState_tag, mode, 32);
-OFFSET_ASSERT(itfButtonGuideState_tag, unk24, 36);
-OFFSET_ASSERT(itfButtonGuideState_tag, pIconTable, 40);
-OFFSET_ASSERT(itfButtonGuideState_tag, unk30, 48);
-OFFSET_ASSERT(itfButtonGuideState_tag, iconId, 56);
-OFFSET_ASSERT(itfButtonGuideState_tag, unk3c, 60);
+    u8 unk0[24]; ///< 0x0
+    u8 isActive; ///< 0x18
+    u8 unk19[7]; ///< 0x19
+    s32 mode; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+    s64 pIconTable; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s32 iconId; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} itfButtonGuideState;
+SIZE_ASSERT(itfButtonGuideState, 64);
+OFFSET_ASSERT(itfButtonGuideState, unk0, 0);
+OFFSET_ASSERT(itfButtonGuideState, isActive, 24);
+OFFSET_ASSERT(itfButtonGuideState, unk19, 25);
+OFFSET_ASSERT(itfButtonGuideState, mode, 32);
+OFFSET_ASSERT(itfButtonGuideState, unk24, 36);
+OFFSET_ASSERT(itfButtonGuideState, pIconTable, 40);
+OFFSET_ASSERT(itfButtonGuideState, unk30, 48);
+OFFSET_ASSERT(itfButtonGuideState, iconId, 56);
+OFFSET_ASSERT(itfButtonGuideState, unk3c, 60);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 itfButtonGuideGetPadType(void);
-void itfButtonGuideUpdate(itfButtonGuideState_tag *a0);
-void gameUpdateButtonGuide(gfdButtonGuide_tag *a0);
+void itfButtonGuideUpdate(itfButtonGuideState *a0);
+void gameUpdateButtonGuide(gfdButtonGuide *a0);
 s64 appGetLanguage(void);
 void appUserArgSet(s64 a0);
 #ifdef __cplusplus

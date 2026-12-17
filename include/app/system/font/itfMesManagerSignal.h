@@ -3,355 +3,371 @@
 #include "types.h"
 #include "forward.h"
 
-struct itfGreetingSpriteDrawParam_tag
+/// Size 0x18.
+typedef struct itfGreetingSpriteDrawParam_tag
 {
-    s64 pSprite;
-    s32 state;
-    f32 posX;
-    f32 posY;
-    u8 pad_14[4];
-};
-SIZE_ASSERT(itfGreetingSpriteDrawParam_tag, 24);
-OFFSET_ASSERT(itfGreetingSpriteDrawParam_tag, pSprite, 0);
-OFFSET_ASSERT(itfGreetingSpriteDrawParam_tag, state, 8);
-OFFSET_ASSERT(itfGreetingSpriteDrawParam_tag, posX, 12);
-OFFSET_ASSERT(itfGreetingSpriteDrawParam_tag, posY, 16);
+    s64 pSprite; ///< 0x0
+    s32 state; ///< 0x8
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} itfGreetingSpriteDrawParam;
+SIZE_ASSERT(itfGreetingSpriteDrawParam, 24);
+OFFSET_ASSERT(itfGreetingSpriteDrawParam, pSprite, 0);
+OFFSET_ASSERT(itfGreetingSpriteDrawParam, state, 8);
+OFFSET_ASSERT(itfGreetingSpriteDrawParam, posX, 12);
+OFFSET_ASSERT(itfGreetingSpriteDrawParam, posY, 16);
 
-struct itfMesManagerCursor_tag
+/// Size 0x30.
+typedef struct itfMesManagerCursor_tag
 {
-    s32 kind;
-    f32 posX;
-    f32 posY;
-    u8 unkc[16];
-    f32 rotZ;
-    f32 sizeX;
-    f32 sizeY;
-    f32 subRotZ;
-    f32 scale;
-};
-SIZE_ASSERT(itfMesManagerCursor_tag, 48);
-OFFSET_ASSERT(itfMesManagerCursor_tag, kind, 0);
-OFFSET_ASSERT(itfMesManagerCursor_tag, posX, 4);
-OFFSET_ASSERT(itfMesManagerCursor_tag, posY, 8);
-OFFSET_ASSERT(itfMesManagerCursor_tag, unkc, 12);
-OFFSET_ASSERT(itfMesManagerCursor_tag, rotZ, 28);
-OFFSET_ASSERT(itfMesManagerCursor_tag, sizeX, 32);
-OFFSET_ASSERT(itfMesManagerCursor_tag, sizeY, 36);
-OFFSET_ASSERT(itfMesManagerCursor_tag, subRotZ, 40);
-OFFSET_ASSERT(itfMesManagerCursor_tag, scale, 44);
+    s32 kind; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    u8 unkc[16]; ///< 0xC
+    f32 rotZ; ///< 0x1C
+    f32 sizeX; ///< 0x20
+    f32 sizeY; ///< 0x24
+    f32 subRotZ; ///< 0x28
+    f32 scale; ///< 0x2C
+} itfMesManagerCursor_t;
+SIZE_ASSERT(itfMesManagerCursor_t, 48);
+OFFSET_ASSERT(itfMesManagerCursor_t, kind, 0);
+OFFSET_ASSERT(itfMesManagerCursor_t, posX, 4);
+OFFSET_ASSERT(itfMesManagerCursor_t, posY, 8);
+OFFSET_ASSERT(itfMesManagerCursor_t, unkc, 12);
+OFFSET_ASSERT(itfMesManagerCursor_t, rotZ, 28);
+OFFSET_ASSERT(itfMesManagerCursor_t, sizeX, 32);
+OFFSET_ASSERT(itfMesManagerCursor_t, sizeY, 36);
+OFFSET_ASSERT(itfMesManagerCursor_t, subRotZ, 40);
+OFFSET_ASSERT(itfMesManagerCursor_t, scale, 44);
 
-struct itfMesManagerPanel_tag
+/// Size 0xE0.
+typedef struct itfMesManagerPanel_tag
 {
-    s32 kind;
-    f32 posX;
-    f32 posY;
-    u8 unkc[16];
-    f32 angle;
-    u8 unk20[8];
-    u8 isVisible;
-    u8 unk29[103];
-    f32 offsetX;
-    f32 offsetY;
-    f32 offsetZ;
-    f32 offsetW;
-    u8 unka0[16];
-    f32 sizeX;
-    f32 sizeY;
-    f32 anchorX;
-    f32 anchorY;
-    u8 unkc0[24];
-    f32 clipX;
-    f32 clipY;
-};
-SIZE_ASSERT(itfMesManagerPanel_tag, 224);
-OFFSET_ASSERT(itfMesManagerPanel_tag, kind, 0);
-OFFSET_ASSERT(itfMesManagerPanel_tag, posX, 4);
-OFFSET_ASSERT(itfMesManagerPanel_tag, posY, 8);
-OFFSET_ASSERT(itfMesManagerPanel_tag, unkc, 12);
-OFFSET_ASSERT(itfMesManagerPanel_tag, angle, 28);
-OFFSET_ASSERT(itfMesManagerPanel_tag, unk20, 32);
-OFFSET_ASSERT(itfMesManagerPanel_tag, isVisible, 40);
-OFFSET_ASSERT(itfMesManagerPanel_tag, unk29, 41);
-OFFSET_ASSERT(itfMesManagerPanel_tag, offsetX, 144);
-OFFSET_ASSERT(itfMesManagerPanel_tag, offsetY, 148);
-OFFSET_ASSERT(itfMesManagerPanel_tag, offsetZ, 152);
-OFFSET_ASSERT(itfMesManagerPanel_tag, offsetW, 156);
-OFFSET_ASSERT(itfMesManagerPanel_tag, unka0, 160);
-OFFSET_ASSERT(itfMesManagerPanel_tag, sizeX, 176);
-OFFSET_ASSERT(itfMesManagerPanel_tag, sizeY, 180);
-OFFSET_ASSERT(itfMesManagerPanel_tag, anchorX, 184);
-OFFSET_ASSERT(itfMesManagerPanel_tag, anchorY, 188);
-OFFSET_ASSERT(itfMesManagerPanel_tag, unkc0, 192);
-OFFSET_ASSERT(itfMesManagerPanel_tag, clipX, 216);
-OFFSET_ASSERT(itfMesManagerPanel_tag, clipY, 220);
+    s32 kind; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    u8 unkc[16]; ///< 0xC
+    f32 angle; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    u8 isVisible; ///< 0x28
+    u8 unk29[103]; ///< 0x29
+    f32 offsetX; ///< 0x90
+    f32 offsetY; ///< 0x94
+    f32 offsetZ; ///< 0x98
+    f32 offsetW; ///< 0x9C
+    u8 unka0[16]; ///< 0xA0
+    f32 sizeX; ///< 0xB0
+    f32 sizeY; ///< 0xB4
+    f32 anchorX; ///< 0xB8
+    f32 anchorY; ///< 0xBC
+    u8 unkc0[24]; ///< 0xC0
+    f32 clipX; ///< 0xD8
+    f32 clipY; ///< 0xDC
+} itfMesManagerPanel;
+SIZE_ASSERT(itfMesManagerPanel, 224);
+OFFSET_ASSERT(itfMesManagerPanel, kind, 0);
+OFFSET_ASSERT(itfMesManagerPanel, posX, 4);
+OFFSET_ASSERT(itfMesManagerPanel, posY, 8);
+OFFSET_ASSERT(itfMesManagerPanel, unkc, 12);
+OFFSET_ASSERT(itfMesManagerPanel, angle, 28);
+OFFSET_ASSERT(itfMesManagerPanel, unk20, 32);
+OFFSET_ASSERT(itfMesManagerPanel, isVisible, 40);
+OFFSET_ASSERT(itfMesManagerPanel, unk29, 41);
+OFFSET_ASSERT(itfMesManagerPanel, offsetX, 144);
+OFFSET_ASSERT(itfMesManagerPanel, offsetY, 148);
+OFFSET_ASSERT(itfMesManagerPanel, offsetZ, 152);
+OFFSET_ASSERT(itfMesManagerPanel, offsetW, 156);
+OFFSET_ASSERT(itfMesManagerPanel, unka0, 160);
+OFFSET_ASSERT(itfMesManagerPanel, sizeX, 176);
+OFFSET_ASSERT(itfMesManagerPanel, sizeY, 180);
+OFFSET_ASSERT(itfMesManagerPanel, anchorX, 184);
+OFFSET_ASSERT(itfMesManagerPanel, anchorY, 188);
+OFFSET_ASSERT(itfMesManagerPanel, unkc0, 192);
+OFFSET_ASSERT(itfMesManagerPanel, clipX, 216);
+OFFSET_ASSERT(itfMesManagerPanel, clipY, 220);
 
-struct itfMesManagerSelectLayout_tag
+/// Size 0x870.
+typedef struct itfMesManagerSelectLayout_tag
 {
-    u8 unk0[2152];
-    f32 offsetX;
-    f32 offsetY;
-};
-SIZE_ASSERT(itfMesManagerSelectLayout_tag, 2160);
-OFFSET_ASSERT(itfMesManagerSelectLayout_tag, unk0, 0);
-OFFSET_ASSERT(itfMesManagerSelectLayout_tag, offsetX, 2152);
-OFFSET_ASSERT(itfMesManagerSelectLayout_tag, offsetY, 2156);
+    u8 unk0[2152]; ///< 0x0
+    f32 offsetX; ///< 0x868
+    f32 offsetY; ///< 0x86C
+} itfMesManagerSelectLayout;
+SIZE_ASSERT(itfMesManagerSelectLayout, 2160);
+OFFSET_ASSERT(itfMesManagerSelectLayout, unk0, 0);
+OFFSET_ASSERT(itfMesManagerSelectLayout, offsetX, 2152);
+OFFSET_ASSERT(itfMesManagerSelectLayout, offsetY, 2156);
 
-struct itfMesManagerSelectState_tag
+/// Size 0x960.
+typedef struct itfMesManagerSelectState_tag
 {
-    u8 unk0[104];
-    s32 selectedIndex;
-    u8 unk6c[132];
-    s32 itemCount;
-    u8 unkf4[1856];
-    f32 scrollX;
-    u8 unk838[8];
-    f32 scrollY;
-    u8 unk844[8];
-    f32 zoom;
-    u8 unk850[16];
-    f32 curX;
-    u8 unk864[8];
-    f32 curY;
-    u8 unk870[16];
-    f32 curScale;
-    u8 unk884[8];
-    f32 curAlpha;
-    u8 unk890[16];
-    f32 curRot;
-    u8 unk8a4[8];
-    f32 curWidth;
-    u8 unk8b0[16];
-    f32 curHeight;
-    u8 unk8c4[8];
-    f32 curDepth;
-    u8 unk8d0[16];
-    f32 baseX;
-    u8 unk8e4[8];
-    f32 baseY;
-    u8 unk8f0[16];
-    f32 baseScale;
-    u8 unk904[8];
-    f32 baseAlpha;
-    u8 unk910[16];
-    f32 baseRot;
-    u8 unk924[8];
-    f32 baseWidth;
-    u8 unk930[16];
-    f32 baseHeight;
-    u8 unk944[8];
-    f32 baseDepth;
-    u8 unk950[8];
-    f32 scrollDX;
-    f32 scrollDY;
-};
-SIZE_ASSERT(itfMesManagerSelectState_tag, 2400);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk0, 0);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, selectedIndex, 104);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk6c, 108);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, itemCount, 240);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unkf4, 244);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, scrollX, 2100);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk838, 2104);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, scrollY, 2112);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk844, 2116);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, zoom, 2124);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk850, 2128);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curX, 2144);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk864, 2148);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curY, 2156);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk870, 2160);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curScale, 2176);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk884, 2180);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curAlpha, 2188);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk890, 2192);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curRot, 2208);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8a4, 2212);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curWidth, 2220);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8b0, 2224);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curHeight, 2240);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8c4, 2244);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, curDepth, 2252);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8d0, 2256);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseX, 2272);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8e4, 2276);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseY, 2284);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk8f0, 2288);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseScale, 2304);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk904, 2308);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseAlpha, 2316);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk910, 2320);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseRot, 2336);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk924, 2340);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseWidth, 2348);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk930, 2352);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseHeight, 2368);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk944, 2372);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, baseDepth, 2380);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, unk950, 2384);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, scrollDX, 2392);
-OFFSET_ASSERT(itfMesManagerSelectState_tag, scrollDY, 2396);
+    u8 unk0[104]; ///< 0x0
+    s32 selectedIndex; ///< 0x68
+    u8 unk6c[132]; ///< 0x6C
+    s32 itemCount; ///< 0xF0
+    u8 unkf4[1856]; ///< 0xF4
+    f32 scrollX; ///< 0x834
+    u8 unk838[8]; ///< 0x838
+    f32 scrollY; ///< 0x840
+    u8 unk844[8]; ///< 0x844
+    f32 zoom; ///< 0x84C
+    u8 unk850[16]; ///< 0x850
+    f32 curX; ///< 0x860
+    u8 unk864[8]; ///< 0x864
+    f32 curY; ///< 0x86C
+    u8 unk870[16]; ///< 0x870
+    f32 curScale; ///< 0x880
+    u8 unk884[8]; ///< 0x884
+    f32 curAlpha; ///< 0x88C
+    u8 unk890[16]; ///< 0x890
+    f32 curRot; ///< 0x8A0
+    u8 unk8a4[8]; ///< 0x8A4
+    f32 curWidth; ///< 0x8AC
+    u8 unk8b0[16]; ///< 0x8B0
+    f32 curHeight; ///< 0x8C0
+    u8 unk8c4[8]; ///< 0x8C4
+    f32 curDepth; ///< 0x8CC
+    u8 unk8d0[16]; ///< 0x8D0
+    f32 baseX; ///< 0x8E0
+    u8 unk8e4[8]; ///< 0x8E4
+    f32 baseY; ///< 0x8EC
+    u8 unk8f0[16]; ///< 0x8F0
+    f32 baseScale; ///< 0x900
+    u8 unk904[8]; ///< 0x904
+    f32 baseAlpha; ///< 0x90C
+    u8 unk910[16]; ///< 0x910
+    f32 baseRot; ///< 0x920
+    u8 unk924[8]; ///< 0x924
+    f32 baseWidth; ///< 0x92C
+    u8 unk930[16]; ///< 0x930
+    f32 baseHeight; ///< 0x940
+    u8 unk944[8]; ///< 0x944
+    f32 baseDepth; ///< 0x94C
+    u8 unk950[8]; ///< 0x950
+    f32 scrollDX; ///< 0x958
+    f32 scrollDY; ///< 0x95C
+} itfMesManagerSelectState;
+SIZE_ASSERT(itfMesManagerSelectState, 2400);
+OFFSET_ASSERT(itfMesManagerSelectState, unk0, 0);
+OFFSET_ASSERT(itfMesManagerSelectState, selectedIndex, 104);
+OFFSET_ASSERT(itfMesManagerSelectState, unk6c, 108);
+OFFSET_ASSERT(itfMesManagerSelectState, itemCount, 240);
+OFFSET_ASSERT(itfMesManagerSelectState, unkf4, 244);
+OFFSET_ASSERT(itfMesManagerSelectState, scrollX, 2100);
+OFFSET_ASSERT(itfMesManagerSelectState, unk838, 2104);
+OFFSET_ASSERT(itfMesManagerSelectState, scrollY, 2112);
+OFFSET_ASSERT(itfMesManagerSelectState, unk844, 2116);
+OFFSET_ASSERT(itfMesManagerSelectState, zoom, 2124);
+OFFSET_ASSERT(itfMesManagerSelectState, unk850, 2128);
+OFFSET_ASSERT(itfMesManagerSelectState, curX, 2144);
+OFFSET_ASSERT(itfMesManagerSelectState, unk864, 2148);
+OFFSET_ASSERT(itfMesManagerSelectState, curY, 2156);
+OFFSET_ASSERT(itfMesManagerSelectState, unk870, 2160);
+OFFSET_ASSERT(itfMesManagerSelectState, curScale, 2176);
+OFFSET_ASSERT(itfMesManagerSelectState, unk884, 2180);
+OFFSET_ASSERT(itfMesManagerSelectState, curAlpha, 2188);
+OFFSET_ASSERT(itfMesManagerSelectState, unk890, 2192);
+OFFSET_ASSERT(itfMesManagerSelectState, curRot, 2208);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8a4, 2212);
+OFFSET_ASSERT(itfMesManagerSelectState, curWidth, 2220);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8b0, 2224);
+OFFSET_ASSERT(itfMesManagerSelectState, curHeight, 2240);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8c4, 2244);
+OFFSET_ASSERT(itfMesManagerSelectState, curDepth, 2252);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8d0, 2256);
+OFFSET_ASSERT(itfMesManagerSelectState, baseX, 2272);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8e4, 2276);
+OFFSET_ASSERT(itfMesManagerSelectState, baseY, 2284);
+OFFSET_ASSERT(itfMesManagerSelectState, unk8f0, 2288);
+OFFSET_ASSERT(itfMesManagerSelectState, baseScale, 2304);
+OFFSET_ASSERT(itfMesManagerSelectState, unk904, 2308);
+OFFSET_ASSERT(itfMesManagerSelectState, baseAlpha, 2316);
+OFFSET_ASSERT(itfMesManagerSelectState, unk910, 2320);
+OFFSET_ASSERT(itfMesManagerSelectState, baseRot, 2336);
+OFFSET_ASSERT(itfMesManagerSelectState, unk924, 2340);
+OFFSET_ASSERT(itfMesManagerSelectState, baseWidth, 2348);
+OFFSET_ASSERT(itfMesManagerSelectState, unk930, 2352);
+OFFSET_ASSERT(itfMesManagerSelectState, baseHeight, 2368);
+OFFSET_ASSERT(itfMesManagerSelectState, unk944, 2372);
+OFFSET_ASSERT(itfMesManagerSelectState, baseDepth, 2380);
+OFFSET_ASSERT(itfMesManagerSelectState, unk950, 2384);
+OFFSET_ASSERT(itfMesManagerSelectState, scrollDX, 2392);
+OFFSET_ASSERT(itfMesManagerSelectState, scrollDY, 2396);
 
-struct itfMesManagerTutorial_tag
+/// Size 0x190.
+typedef struct itfMesManagerTutorial_tag
 {
-    u8 unk0[4];
-    s32 iconIndex;
-    s16 enabled;
-    u8 visible;
-    u8 unkb[1];
-    f32 posX;
-    f32 posY;
-    u8 unk14[16];
-    f32 angle;
-    u8 unk28[124];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    u8 unkb0[16];
-    f32 angleOfs;
-    u8 unkc4[196];
-    f32 timer;
-    f32 duration;
-};
-SIZE_ASSERT(itfMesManagerTutorial_tag, 400);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unk0, 0);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, iconIndex, 4);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, enabled, 8);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, visible, 10);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unkb, 11);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, posX, 12);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, posY, 16);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unk14, 20);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, angle, 36);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unk28, 40);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, dirX, 164);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, dirY, 168);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, dirZ, 172);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unkb0, 176);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, angleOfs, 192);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, unkc4, 196);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, timer, 392);
-OFFSET_ASSERT(itfMesManagerTutorial_tag, duration, 396);
+    u8 unk0[4]; ///< 0x0
+    s32 iconIndex; ///< 0x4
+    s16 enabled; ///< 0x8
+    u8 visible; ///< 0xA
+    u8 unkb[1]; ///< 0xB
+    f32 posX; ///< 0xC
+    f32 posY; ///< 0x10
+    u8 unk14[16]; ///< 0x14
+    f32 angle; ///< 0x24
+    u8 unk28[124]; ///< 0x28
+    f32 dirX; ///< 0xA4
+    f32 dirY; ///< 0xA8
+    f32 dirZ; ///< 0xAC
+    u8 unkb0[16]; ///< 0xB0
+    f32 angleOfs; ///< 0xC0
+    u8 unkc4[196]; ///< 0xC4
+    f32 timer; ///< 0x188
+    f32 duration; ///< 0x18C
+} itfMesManagerTutorial;
+SIZE_ASSERT(itfMesManagerTutorial, 400);
+OFFSET_ASSERT(itfMesManagerTutorial, unk0, 0);
+OFFSET_ASSERT(itfMesManagerTutorial, iconIndex, 4);
+OFFSET_ASSERT(itfMesManagerTutorial, enabled, 8);
+OFFSET_ASSERT(itfMesManagerTutorial, visible, 10);
+OFFSET_ASSERT(itfMesManagerTutorial, unkb, 11);
+OFFSET_ASSERT(itfMesManagerTutorial, posX, 12);
+OFFSET_ASSERT(itfMesManagerTutorial, posY, 16);
+OFFSET_ASSERT(itfMesManagerTutorial, unk14, 20);
+OFFSET_ASSERT(itfMesManagerTutorial, angle, 36);
+OFFSET_ASSERT(itfMesManagerTutorial, unk28, 40);
+OFFSET_ASSERT(itfMesManagerTutorial, dirX, 164);
+OFFSET_ASSERT(itfMesManagerTutorial, dirY, 168);
+OFFSET_ASSERT(itfMesManagerTutorial, dirZ, 172);
+OFFSET_ASSERT(itfMesManagerTutorial, unkb0, 176);
+OFFSET_ASSERT(itfMesManagerTutorial, angleOfs, 192);
+OFFSET_ASSERT(itfMesManagerTutorial, unkc4, 196);
+OFFSET_ASSERT(itfMesManagerTutorial, timer, 392);
+OFFSET_ASSERT(itfMesManagerTutorial, duration, 396);
 
-struct itfMesSignalCountWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalCountWork_tag
 {
-    u8 unk0[72];
-    s64 pSignal;
-};
-SIZE_ASSERT(itfMesSignalCountWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalCountWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalCountWork_tag, pSignal, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSignal; ///< 0x48
+} itfMesSignalCountWork;
+SIZE_ASSERT(itfMesSignalCountWork, 80);
+OFFSET_ASSERT(itfMesSignalCountWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalCountWork, pSignal, 72);
 
-struct itfMesSignalFlagState_tag
+/// Size 0x4.
+typedef struct itfMesSignalFlagState_tag
 {
-    u8 unk0[2];
-    s16 level;
-};
-SIZE_ASSERT(itfMesSignalFlagState_tag, 4);
-OFFSET_ASSERT(itfMesSignalFlagState_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalFlagState_tag, level, 2);
+    u8 unk0[2]; ///< 0x0
+    s16 level; ///< 0x2
+} itfMesSignalFlagState;
+SIZE_ASSERT(itfMesSignalFlagState, 4);
+OFFSET_ASSERT(itfMesSignalFlagState, unk0, 0);
+OFFSET_ASSERT(itfMesSignalFlagState, level, 2);
 
-struct itfMesSignalFlagWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalFlagWork_tag
 {
-    u8 unk0[72];
-    itfMesSignalFlagState_tag *pState;
-};
-SIZE_ASSERT(itfMesSignalFlagWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalFlagWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalFlagWork_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    itfMesSignalFlagState *pState; ///< 0x48
+} itfMesSignalFlagWork;
+SIZE_ASSERT(itfMesSignalFlagWork, 80);
+OFFSET_ASSERT(itfMesSignalFlagWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalFlagWork, pState, 72);
 
-struct itfMesSignalIdWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalIdWork_tag
 {
-    u8 unk0[72];
-    s64 pSignal;
-};
-SIZE_ASSERT(itfMesSignalIdWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalIdWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalIdWork_tag, pSignal, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pSignal; ///< 0x48
+} itfMesSignalIdWork;
+SIZE_ASSERT(itfMesSignalIdWork, 80);
+OFFSET_ASSERT(itfMesSignalIdWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalIdWork, pSignal, 72);
 
-struct itfMesSignalPosState_tag
+/// Size 0x4.
+typedef struct itfMesSignalPosState_tag
 {
-    u8 unk0[2];
-    s16 level;
-};
-SIZE_ASSERT(itfMesSignalPosState_tag, 4);
-OFFSET_ASSERT(itfMesSignalPosState_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalPosState_tag, level, 2);
+    u8 unk0[2]; ///< 0x0
+    s16 level; ///< 0x2
+} itfMesSignalPosState;
+SIZE_ASSERT(itfMesSignalPosState, 4);
+OFFSET_ASSERT(itfMesSignalPosState, unk0, 0);
+OFFSET_ASSERT(itfMesSignalPosState, level, 2);
 
-struct itfMesSignalPosWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalPosWork_tag
 {
-    u8 unk0[72];
-    itfMesSignalPosState_tag *pState;
-};
-SIZE_ASSERT(itfMesSignalPosWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalPosWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalPosWork_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    itfMesSignalPosState *pState; ///< 0x48
+} itfMesSignalPosWork;
+SIZE_ASSERT(itfMesSignalPosWork, 80);
+OFFSET_ASSERT(itfMesSignalPosWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalPosWork, pState, 72);
 
-struct itfMesSignalTypeWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalTypeWork_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(itfMesSignalTypeWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalTypeWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalTypeWork_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} itfMesSignalTypeWork;
+SIZE_ASSERT(itfMesSignalTypeWork, 80);
+OFFSET_ASSERT(itfMesSignalTypeWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalTypeWork, pState, 72);
 
-struct itfMesSignalValueWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalValueWork_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(itfMesSignalValueWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalValueWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalValueWork_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} itfMesSignalValueWork;
+SIZE_ASSERT(itfMesSignalValueWork, 80);
+OFFSET_ASSERT(itfMesSignalValueWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalValueWork, pState, 72);
 
-struct itfMesSignalWork_tag
+/// Size 0x50.
+typedef struct itfMesSignalWork_tag
 {
-    u8 unk0[72];
-    s64 pFlags;
-};
-SIZE_ASSERT(itfMesSignalWork_tag, 80);
-OFFSET_ASSERT(itfMesSignalWork_tag, unk0, 0);
-OFFSET_ASSERT(itfMesSignalWork_tag, pFlags, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pFlags; ///< 0x48
+} itfMesSignalWork;
+SIZE_ASSERT(itfMesSignalWork, 80);
+OFFSET_ASSERT(itfMesSignalWork, unk0, 0);
+OFFSET_ASSERT(itfMesSignalWork, pFlags, 72);
 
-struct itfTimeLimitDraw_tag
+/// Size 0x20.
+typedef struct itfTimeLimitDraw_tag
 {
-    u8 unk0[4];
-    f32 count;
-    f32 limit;
-    u8 unkc[12];
-    s64 pPolygon;
-};
-SIZE_ASSERT(itfTimeLimitDraw_tag, 32);
-OFFSET_ASSERT(itfTimeLimitDraw_tag, unk0, 0);
-OFFSET_ASSERT(itfTimeLimitDraw_tag, count, 4);
-OFFSET_ASSERT(itfTimeLimitDraw_tag, limit, 8);
-OFFSET_ASSERT(itfTimeLimitDraw_tag, unkc, 12);
-OFFSET_ASSERT(itfTimeLimitDraw_tag, pPolygon, 24);
+    u8 unk0[4]; ///< 0x0
+    f32 count; ///< 0x4
+    f32 limit; ///< 0x8
+    u8 unkc[12]; ///< 0xC
+    s64 pPolygon; ///< 0x18
+} itfTimeLimitDraw_t;
+SIZE_ASSERT(itfTimeLimitDraw_t, 32);
+OFFSET_ASSERT(itfTimeLimitDraw_t, unk0, 0);
+OFFSET_ASSERT(itfTimeLimitDraw_t, count, 4);
+OFFSET_ASSERT(itfTimeLimitDraw_t, limit, 8);
+OFFSET_ASSERT(itfTimeLimitDraw_t, unkc, 12);
+OFFSET_ASSERT(itfTimeLimitDraw_t, pPolygon, 24);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void itfMesManagerDrawPanel(s64 a0, itfMesManagerPanel_tag *a1);
-void itfMesManagerDrawStrip(u32 a0, s32 a1, char a2, s64 a3, s32 a4, s64 a5, s32 a6, __n128 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+void itfMesManagerDrawPanel(s64 a0, itfMesManagerPanel *a1);
+void itfMesManagerDrawStrip(u32 a0, s32 a1, char a2, s64 a3, s32 a4, s64 a5, s32 a6, __n128 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void itfMesManagerDrawSpriteMode(s64 a0, char a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
-void itfMesManagerDrawCursor(itfMesManagerCursor_tag *a0, u32 a1);
-void itfMesManagerDrawTutorial(s64 a0, itfMesManagerTutorial_tag *a1);
+void itfMesManagerDrawCursor(itfMesManagerCursor_t *a0, u32 a1);
+void itfMesManagerDrawTutorial(s64 a0, itfMesManagerTutorial *a1);
 s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, char centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY);
-void itfMesManagerDrawSelect(s64 a0, itfMesManagerSelectState_tag *a1);
+void itfMesManagerDrawSelect(s64 a0, itfMesManagerSelectState *a1);
 s64 itfSetRenderState(void);
-void itfMesManagerDrawSelectItem(itfMesManagerSelectLayout_tag *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, f32 a6);
-void itfGreetingSpriteRender(s64 a0, itfGreetingSpriteDrawParam_tag *a1);
+void itfMesManagerDrawSelectItem(itfMesManagerSelectLayout *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, f32 a6);
+void itfGreetingSpriteRender(s64 a0, itfGreetingSpriteDrawParam *a1);
 s64 itfTimeLimitStart(s32 limit, s16 interval);
-s64 itfTimeLimitUpdate(gfdTask_tag *a0);
-void itfTimeLimitDestroy(gfdTask_tag *a0);
-void itfMesSignalSetPending(itfMesSignalWork_tag *a0);
-bool itfMesSignalCheckFlag(itfMesSignalFlagWork_tag *a0);
-s64 itfMesSignalGetValue(itfMesSignalValueWork_tag *a0, u16 *a1);
-void itfMesSignalSetType(itfMesSignalTypeWork_tag *a0, s16 a1);
-void itfMesSignalSetId(itfMesSignalIdWork_tag *a0);
-bool itfMesSignalCheckPos(itfMesSignalPosWork_tag *a0);
-void itfMesSignalSetCount(itfMesSignalCountWork_tag *a0);
-void itfTimeLimitDraw(s64 a0, itfTimeLimitDraw_tag *a1);
+s64 itfTimeLimitUpdate(gfdTask *a0);
+void itfTimeLimitDestroy(gfdTask *a0);
+void itfMesSignalSetPending(itfMesSignalWork *a0);
+bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0);
+s64 itfMesSignalGetValue(itfMesSignalValueWork *a0, u16 *a1);
+void itfMesSignalSetType(itfMesSignalTypeWork *a0, s16 a1);
+void itfMesSignalSetId(itfMesSignalIdWork *a0);
+bool itfMesSignalCheckPos(itfMesSignalPosWork *a0);
+void itfMesSignalSetCount(itfMesSignalCountWork *a0);
+void itfTimeLimitDraw(s64 a0, itfTimeLimitDraw_t *a1);
 #ifdef __cplusplus
 }
 #endif

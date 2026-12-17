@@ -3,263 +3,267 @@
 #include "types.h"
 #include "forward.h"
 
-struct fclCardTypeList_fields
-{
-    fclCardTypeListTarget_tag *m_pTarget;
-    s64 m_unk10;
-    s64 m_unk18;
-    s64 m_unk20;
-    s64 m_unk28;
-    s64 m_unk30;
-    u8 m_unk38[8];
-    fclCardTypeListOwner_tag *m_unk40;
-};
-SIZE_ASSERT(fclCardTypeList_fields, 64);
-OFFSET_ASSERT(fclCardTypeList_fields, m_pTarget, 0);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk10, 8);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk18, 16);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk20, 24);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk28, 32);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk30, 40);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk38, 48);
-OFFSET_ASSERT(fclCardTypeList_fields, m_unk40, 56);
-
 #ifdef __cplusplus
-struct fclCardTypeList
+/// Size 0x48.
+class fclCardTypeList
 {
-    fclCardTypeList_fields fields;
-    virtual ~fclCardTypeList();
+public:
+    fclCardTypeListTarget *m_pTarget; ///< 0x8
+    s64 m_unk10; ///< 0x10
+    s64 m_unk18; ///< 0x18
+    s64 m_unk20; ///< 0x20
+    s64 m_unk28; ///< 0x28
+    s64 m_unk30; ///< 0x30
+    u8 m_unk38[8]; ///< 0x38
+    fclCardTypeListOwner *m_unk40; ///< 0x40
+
+    virtual u32 *dtor();
     virtual u32 *Destroy();
     virtual s64 GetInfo();
+    ~fclCardTypeList();
 };
-#else
-struct fclCardTypeList
-{
-    fclCardTypeList_vtbl *__vftable;
-    fclCardTypeList_fields fields;
-};
-#endif
 SIZE_ASSERT(fclCardTypeList, 72);
-OFFSET_ASSERT(fclCardTypeList, fields, 8);
+OFFSET_ASSERT(fclCardTypeList, m_pTarget, 8);
+OFFSET_ASSERT(fclCardTypeList, m_unk10, 16);
+OFFSET_ASSERT(fclCardTypeList, m_unk18, 24);
+OFFSET_ASSERT(fclCardTypeList, m_unk20, 32);
+OFFSET_ASSERT(fclCardTypeList, m_unk28, 40);
+OFFSET_ASSERT(fclCardTypeList, m_unk30, 48);
+OFFSET_ASSERT(fclCardTypeList, m_unk38, 56);
+OFFSET_ASSERT(fclCardTypeList, m_unk40, 64);
+#endif
 
-struct fclCardTypeListLink_tag
+/// Size 0x20.
+typedef struct fclCardTypeListLink_tag
 {
-    u8 unk0[24];
-    s64 pNext;
-};
-SIZE_ASSERT(fclCardTypeListLink_tag, 32);
-OFFSET_ASSERT(fclCardTypeListLink_tag, unk0, 0);
-OFFSET_ASSERT(fclCardTypeListLink_tag, pNext, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pNext; ///< 0x18
+} fclCardTypeListLink;
+SIZE_ASSERT(fclCardTypeListLink, 32);
+OFFSET_ASSERT(fclCardTypeListLink, unk0, 0);
+OFFSET_ASSERT(fclCardTypeListLink, pNext, 24);
 
-struct fclCardTypeListOwnerLink_tag
+/// Size 0x20.
+typedef struct fclCardTypeListOwnerLink_tag
 {
-    u8 unk0[24];
-    s64 pNext;
-};
-SIZE_ASSERT(fclCardTypeListOwnerLink_tag, 32);
-OFFSET_ASSERT(fclCardTypeListOwnerLink_tag, unk0, 0);
-OFFSET_ASSERT(fclCardTypeListOwnerLink_tag, pNext, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pNext; ///< 0x18
+} fclCardTypeListOwnerLink;
+SIZE_ASSERT(fclCardTypeListOwnerLink, 32);
+OFFSET_ASSERT(fclCardTypeListOwnerLink, unk0, 0);
+OFFSET_ASSERT(fclCardTypeListOwnerLink, pNext, 24);
 
-struct fclCardTypeListOwner_tag
+/// Size 0x8.
+typedef struct fclCardTypeListOwner_tag
 {
-    fclCardTypeListOwnerLink_tag *pLink;
-};
-SIZE_ASSERT(fclCardTypeListOwner_tag, 8);
-OFFSET_ASSERT(fclCardTypeListOwner_tag, pLink, 0);
+    fclCardTypeListOwnerLink *pLink; ///< 0x0
+} fclCardTypeListOwner;
+SIZE_ASSERT(fclCardTypeListOwner, 8);
+OFFSET_ASSERT(fclCardTypeListOwner, pLink, 0);
 
-struct fclCardTypeListTarget_tag
+/// Size 0x8.
+typedef struct fclCardTypeListTarget_tag
 {
-    fclCardTypeListLink_tag *pLink;
-};
-SIZE_ASSERT(fclCardTypeListTarget_tag, 8);
-OFFSET_ASSERT(fclCardTypeListTarget_tag, pLink, 0);
+    fclCardTypeListLink *pLink; ///< 0x0
+} fclCardTypeListTarget;
+SIZE_ASSERT(fclCardTypeListTarget, 8);
+OFFSET_ASSERT(fclCardTypeListTarget, pLink, 0);
 
-struct fclCardTypeList_tag
+#ifdef __cplusplus
+/// Size 0x48.
+class fclCardTypeList_tag
 {
-    s64 __vftable;
-    fclCardTypeListTarget_tag *m_pTarget;
-    s64 pRes;
-    s64 pRefFirst;
-    s64 pRefSecond;
-    s64 pPending;
-    s64 pCache;
-    u8 unk38[8];
-    fclCardTypeListOwner_tag *pOwner;
-};
-SIZE_ASSERT(fclCardTypeList_tag, 72);
-OFFSET_ASSERT(fclCardTypeList_tag, __vftable, 0);
-OFFSET_ASSERT(fclCardTypeList_tag, m_pTarget, 8);
-OFFSET_ASSERT(fclCardTypeList_tag, pRes, 16);
-OFFSET_ASSERT(fclCardTypeList_tag, pRefFirst, 24);
-OFFSET_ASSERT(fclCardTypeList_tag, pRefSecond, 32);
-OFFSET_ASSERT(fclCardTypeList_tag, pPending, 40);
-OFFSET_ASSERT(fclCardTypeList_tag, pCache, 48);
-OFFSET_ASSERT(fclCardTypeList_tag, unk38, 56);
-OFFSET_ASSERT(fclCardTypeList_tag, pOwner, 64);
+public:
+    fclCardTypeListTarget *m_pTarget; ///< 0x8
+    s64 pRes; ///< 0x10
+    s64 pRefFirst; ///< 0x18
+    s64 pRefSecond; ///< 0x20
+    s64 pPending; ///< 0x28
+    s64 pCache; ///< 0x30
+    s32 typeIndex; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    fclCardTypeListOwner *pOwner; ///< 0x40
 
-struct fclCardTypeList_vtbl
-{
-    u32 *(*dtor)(void);
-    u32 *(*Destroy)(void);
-    s64(*GetInfo)(void);
+    virtual ~fclCardTypeList_tag();
 };
-SIZE_ASSERT(fclCardTypeList_vtbl, 24);
-OFFSET_ASSERT(fclCardTypeList_vtbl, dtor, 0);
-OFFSET_ASSERT(fclCardTypeList_vtbl, Destroy, 8);
-OFFSET_ASSERT(fclCardTypeList_vtbl, GetInfo, 16);
+SIZE_ASSERT(fclCardTypeList_t, 72);
+OFFSET_ASSERT(fclCardTypeList_t, m_pTarget, 8);
+OFFSET_ASSERT(fclCardTypeList_t, pRes, 16);
+OFFSET_ASSERT(fclCardTypeList_t, pRefFirst, 24);
+OFFSET_ASSERT(fclCardTypeList_t, pRefSecond, 32);
+OFFSET_ASSERT(fclCardTypeList_t, pPending, 40);
+OFFSET_ASSERT(fclCardTypeList_t, pCache, 48);
+OFFSET_ASSERT(fclCardTypeList_t, typeIndex, 56);
+OFFSET_ASSERT(fclCardTypeList_t, unk3c, 60);
+OFFSET_ASSERT(fclCardTypeList_t, pOwner, 64);
+#endif
 
-struct fclCmbCardListInputBlock_tag
+/// Size 0x58.
+typedef struct fclCmbCardListInputBlock_tag
 {
-    u8 unk0[80];
-    fclCmbCardListTaskRef_tag *pTaskRef;
-};
-SIZE_ASSERT(fclCmbCardListInputBlock_tag, 88);
-OFFSET_ASSERT(fclCmbCardListInputBlock_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbCardListInputBlock_tag, pTaskRef, 80);
+    u8 unk0[80]; ///< 0x0
+    fclCmbCardListTaskRef *pTaskRef; ///< 0x50
+} fclCmbCardListInputBlock;
+SIZE_ASSERT(fclCmbCardListInputBlock, 88);
+OFFSET_ASSERT(fclCmbCardListInputBlock, unk0, 0);
+OFFSET_ASSERT(fclCmbCardListInputBlock, pTaskRef, 80);
 
-struct fclCmbCardListInputEntry_tag
+/// Size 0x24.
+typedef struct fclCmbCardListInputEntry_tag
 {
-    u8 unk0[32];
-    s32 listIndex;
-};
-SIZE_ASSERT(fclCmbCardListInputEntry_tag, 36);
-OFFSET_ASSERT(fclCmbCardListInputEntry_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbCardListInputEntry_tag, listIndex, 32);
+    u8 unk0[32]; ///< 0x0
+    s32 listIndex; ///< 0x20
+} fclCmbCardListInputEntry;
+SIZE_ASSERT(fclCmbCardListInputEntry, 36);
+OFFSET_ASSERT(fclCmbCardListInputEntry, unk0, 0);
+OFFSET_ASSERT(fclCmbCardListInputEntry, listIndex, 32);
 
-struct fclCmbCardListInputWork_tag
+/// Size 0x670.
+typedef struct fclCmbCardListInputWork_tag
 {
-    fclCmbCardListInputBlock_tag *pBlock;
-    s64 pTask;
-    u8 unk10[1216];
-    s16 soundIndex;
-    u8 unk4d2[406];
-    fclCmbCardListInputEntry_tag *pEntry;
-};
-SIZE_ASSERT(fclCmbCardListInputWork_tag, 1648);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, pBlock, 0);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, pTask, 8);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, unk10, 16);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, soundIndex, 1232);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, unk4d2, 1234);
-OFFSET_ASSERT(fclCmbCardListInputWork_tag, pEntry, 1640);
+    fclCmbCardListInputBlock *pBlock; ///< 0x0
+    s64 pTask; ///< 0x8
+    u8 unk10[1216]; ///< 0x10
+    s16 soundIndex; ///< 0x4D0
+    u8 unk4d2[406]; ///< 0x4D2
+    fclCmbCardListInputEntry *pEntry; ///< 0x668
+} fclCmbCardListInputWork;
+SIZE_ASSERT(fclCmbCardListInputWork, 1648);
+OFFSET_ASSERT(fclCmbCardListInputWork, pBlock, 0);
+OFFSET_ASSERT(fclCmbCardListInputWork, pTask, 8);
+OFFSET_ASSERT(fclCmbCardListInputWork, unk10, 16);
+OFFSET_ASSERT(fclCmbCardListInputWork, soundIndex, 1232);
+OFFSET_ASSERT(fclCmbCardListInputWork, unk4d2, 1234);
+OFFSET_ASSERT(fclCmbCardListInputWork, pEntry, 1640);
 
-struct fclCmbCardListTaskItem_tag
+/// Size 0x18.
+typedef struct fclCmbCardListTaskItem_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(fclCmbCardListTaskItem_tag, 24);
-OFFSET_ASSERT(fclCmbCardListTaskItem_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbCardListTaskItem_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} fclCmbCardListTaskItem;
+SIZE_ASSERT(fclCmbCardListTaskItem, 24);
+OFFSET_ASSERT(fclCmbCardListTaskItem, unk0, 0);
+OFFSET_ASSERT(fclCmbCardListTaskItem, unk10, 16);
 
-struct fclCmbCardListTaskRef_tag
+/// Size 0x8.
+typedef struct fclCmbCardListTaskRef_tag
 {
-    fclCmbCardListTaskItem_tag *unk0;
-};
-SIZE_ASSERT(fclCmbCardListTaskRef_tag, 8);
-OFFSET_ASSERT(fclCmbCardListTaskRef_tag, unk0, 0);
+    fclCmbCardListTaskItem *unk0; ///< 0x0
+} fclCmbCardListTaskRef;
+SIZE_ASSERT(fclCmbCardListTaskRef, 8);
+OFFSET_ASSERT(fclCmbCardListTaskRef, unk0, 0);
 
-struct fclCmbFlagsWork_tag
+/// Size 0x50.
+typedef struct fclCmbFlagsWork_tag
 {
-    u8 unk0[72];
-    u32 *pFlags;
-};
-SIZE_ASSERT(fclCmbFlagsWork_tag, 80);
-OFFSET_ASSERT(fclCmbFlagsWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbFlagsWork_tag, pFlags, 72);
+    u8 unk0[72]; ///< 0x0
+    u32 *pFlags; ///< 0x48
+} fclCmbFlagsWork;
+SIZE_ASSERT(fclCmbFlagsWork, 80);
+OFFSET_ASSERT(fclCmbFlagsWork, unk0, 0);
+OFFSET_ASSERT(fclCmbFlagsWork, pFlags, 72);
 
-struct fclCmbModelTaskRef_tag
+/// Size 0x50.
+typedef struct fclCmbModelTaskRef_tag
 {
-    u8 unk0[72];
-    s64 pAttachWork;
-};
-SIZE_ASSERT(fclCmbModelTaskRef_tag, 80);
-OFFSET_ASSERT(fclCmbModelTaskRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbModelTaskRef_tag, pAttachWork, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pAttachWork; ///< 0x48
+} fclCmbModelTaskRef;
+SIZE_ASSERT(fclCmbModelTaskRef, 80);
+OFFSET_ASSERT(fclCmbModelTaskRef, unk0, 0);
+OFFSET_ASSERT(fclCmbModelTaskRef, pAttachWork, 72);
 
-struct fclCmbPersonaList_tag
+/// Size 0x1994.
+typedef struct fclCmbPersonaList_tag
 {
-    u8 unk0[6544];
-    s32 personaCount;
-};
-SIZE_ASSERT(fclCmbPersonaList_tag, 6548);
-OFFSET_ASSERT(fclCmbPersonaList_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbPersonaList_tag, personaCount, 6544);
+    u8 unk0[6544]; ///< 0x0
+    s32 personaCount; ///< 0x1990
+} fclCmbPersonaList;
+SIZE_ASSERT(fclCmbPersonaList, 6548);
+OFFSET_ASSERT(fclCmbPersonaList, unk0, 0);
+OFFSET_ASSERT(fclCmbPersonaList, personaCount, 6544);
 
-struct fclMeshRef_tag
+/// Size 0x50.
+typedef struct fclMeshRef_tag
 {
-    u8 unk0[72];
-    s64 pFlagResult;
-};
-SIZE_ASSERT(fclMeshRef_tag, 80);
-OFFSET_ASSERT(fclMeshRef_tag, unk0, 0);
-OFFSET_ASSERT(fclMeshRef_tag, pFlagResult, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pFlagResult; ///< 0x48
+} fclMeshRef;
+SIZE_ASSERT(fclMeshRef, 80);
+OFFSET_ASSERT(fclMeshRef, unk0, 0);
+OFFSET_ASSERT(fclMeshRef, pFlagResult, 72);
 
-struct fclModelPair_tag
+/// Size 0x10.
+typedef struct fclModelPair_tag
 {
-    fclRefObject_tag *pRefObject;
-    s64 pOwner;
-};
-SIZE_ASSERT(fclModelPair_tag, 16);
-OFFSET_ASSERT(fclModelPair_tag, pRefObject, 0);
-OFFSET_ASSERT(fclModelPair_tag, pOwner, 8);
+    fclRefObject *pRefObject; ///< 0x0
+    s64 pOwner; ///< 0x8
+} fclModelPair;
+SIZE_ASSERT(fclModelPair, 16);
+OFFSET_ASSERT(fclModelPair, pRefObject, 0);
+OFFSET_ASSERT(fclModelPair, pOwner, 8);
 
-struct fclPersonaRefBlock_tag
+/// Size 0x13C.
+typedef struct fclPersonaRefBlock_tag
 {
-    u8 unk0[312];
-    s32 refCount;
-};
-SIZE_ASSERT(fclPersonaRefBlock_tag, 316);
-OFFSET_ASSERT(fclPersonaRefBlock_tag, unk0, 0);
-OFFSET_ASSERT(fclPersonaRefBlock_tag, refCount, 312);
+    u8 unk0[312]; ///< 0x0
+    s32 refCount; ///< 0x138
+} fclPersonaRefBlock;
+SIZE_ASSERT(fclPersonaRefBlock, 316);
+OFFSET_ASSERT(fclPersonaRefBlock, unk0, 0);
+OFFSET_ASSERT(fclPersonaRefBlock, refCount, 312);
 
-struct fclPersonaRef_tag
+/// Size 0x50.
+typedef struct fclPersonaRef_tag
 {
-    u8 unk0[72];
-    fclPersonaRefBlock_tag *pBlock;
-};
-SIZE_ASSERT(fclPersonaRef_tag, 80);
-OFFSET_ASSERT(fclPersonaRef_tag, unk0, 0);
-OFFSET_ASSERT(fclPersonaRef_tag, pBlock, 72);
+    u8 unk0[72]; ///< 0x0
+    fclPersonaRefBlock *pBlock; ///< 0x48
+} fclPersonaRef;
+SIZE_ASSERT(fclPersonaRef, 80);
+OFFSET_ASSERT(fclPersonaRef, unk0, 0);
+OFFSET_ASSERT(fclPersonaRef, pBlock, 72);
 
-struct fclRefObject_tag
+/// Size 0x11.
+typedef struct fclRefObject_tag
 {
-    u8 unk0[16];
-    u8 flags;
-};
-SIZE_ASSERT(fclRefObject_tag, 17);
-OFFSET_ASSERT(fclRefObject_tag, unk0, 0);
-OFFSET_ASSERT(fclRefObject_tag, flags, 16);
+    u8 unk0[16]; ///< 0x0
+    u8 flags; ///< 0x10
+} fclRefObject;
+SIZE_ASSERT(fclRefObject, 17);
+OFFSET_ASSERT(fclRefObject, unk0, 0);
+OFFSET_ASSERT(fclRefObject, flags, 16);
 
-struct fclStateRef_tag
+/// Size 0x50.
+typedef struct fclStateRef_tag
 {
-    u8 unk0[72];
-    s64 pState;
-};
-SIZE_ASSERT(fclStateRef_tag, 80);
-OFFSET_ASSERT(fclStateRef_tag, unk0, 0);
-OFFSET_ASSERT(fclStateRef_tag, pState, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pState; ///< 0x48
+} fclStateRef;
+SIZE_ASSERT(fclStateRef, 80);
+OFFSET_ASSERT(fclStateRef, unk0, 0);
+OFFSET_ASSERT(fclStateRef, pState, 72);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 s64 fclCmbModelCreate(s64 a1, s64 a1_, s64 a3);
-void fclCmbFlagsSet(fclCmbFlagsWork_tag *a0);
-s64 fclCmbModelCheckReady(fclStateRef_tag *a0);
-s64 fclCmbFlagResultGet(fclMeshRef_tag *a0);
-s64 fclCmbModelGetParam(fclPersonaRef_tag *a0);
-s64 fclCmbModelPlay(fclTargetRef_tag *a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathQuat *a4);
-void fclCmbModelAttach(fclCmbModelTaskRef_tag *a0, u32 a1);
-s64 fclCmbModelDetach(gfdTask_tag *a0);
-s64 fclCmbModelUpdate(gfdTask_tag *a1, f32 a1_);
-s64 fclCmbModelDestroy(gfdTask_tag *a0);
-u32 *fclCmbPublicViewCreate(fclModelPair_tag *a0, u32 **a1, s32 a2, s32 a3);
+void fclCmbFlagsSet(fclCmbFlagsWork *a0);
+s64 fclCmbModelCheckReady(fclStateRef *a0);
+s64 fclCmbFlagResultGet(fclMeshRef *a0);
+s64 fclCmbModelGetParam(fclPersonaRef *a0);
+s64 fclCmbModelPlay(fclTargetRef *a0, u64 a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathQuat *a4);
+void fclCmbModelAttach(fclCmbModelTaskRef *a0, u32 a1);
+s64 fclCmbModelDetach(gfdTask *a0);
+s64 fclCmbModelUpdate(gfdTask *a1, f32 a1_);
+s64 fclCmbModelDestroy(gfdTask *a0);
+u32 *fclCmbPublicViewCreate(fclModelPair *a0, u32 **a1, s32 a2, s32 a3);
 s64 fclCmbPublicStart(s64 a1, s64 a1_);
-s64 fclCmbPersonaListDrawMain(gfdTask_tag *a1);
+s64 fclCmbPersonaListDrawMain(gfdTask *a1);
 s64 fclCmbPublicCheckEnd(void);
 void fclCmbResetState(void);
-s64 fclCmbCardListCheckInput(fclCmbCardListInputWork_tag *a0, s32 a1);
-void fclCmbPersonaListLoad(fclCmbPersonaList_tag *a0);
+s64 fclCmbCardListCheckInput(fclCmbCardListInputWork *a0, s32 a1);
+void fclCmbPersonaListLoad(fclCmbPersonaList *a0);
 #ifdef __cplusplus
 }
 #endif

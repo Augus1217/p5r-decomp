@@ -3,97 +3,82 @@
 #include "types.h"
 #include "forward.h"
 
-struct cmpMiscFullscreenTexture_tag
+/// Size 0x10.
+typedef struct cmpMiscFullscreenTexture_tag
 {
-    u8 unk0[8];
-    s64 pTexture;
-};
-SIZE_ASSERT(cmpMiscFullscreenTexture_tag, 16);
-OFFSET_ASSERT(cmpMiscFullscreenTexture_tag, unk0, 0);
-OFFSET_ASSERT(cmpMiscFullscreenTexture_tag, pTexture, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pTexture; ///< 0x8
+} cmpMiscFullscreenTexture;
+SIZE_ASSERT(cmpMiscFullscreenTexture, 16);
+OFFSET_ASSERT(cmpMiscFullscreenTexture, unk0, 0);
+OFFSET_ASSERT(cmpMiscFullscreenTexture, pTexture, 8);
 
-struct cmpMiscSkillAddExEntry_tag
+/// Size 0x20.
+typedef struct cmpMiscSkillAddExEntry_tag
 {
-    u8 unk0[24];
-    s64 fnHandle;
-};
-SIZE_ASSERT(cmpMiscSkillAddExEntry_tag, 32);
-OFFSET_ASSERT(cmpMiscSkillAddExEntry_tag, unk0, 0);
-OFFSET_ASSERT(cmpMiscSkillAddExEntry_tag, fnHandle, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 fnHandle; ///< 0x18
+} cmpMiscSkillAddExEntry;
+SIZE_ASSERT(cmpMiscSkillAddExEntry, 32);
+OFFSET_ASSERT(cmpMiscSkillAddExEntry, unk0, 0);
+OFFSET_ASSERT(cmpMiscSkillAddExEntry, fnHandle, 24);
 
-struct cmpMiscSkillAddExHandleWork_tag
+/// Size 0x18.
+typedef struct cmpMiscSkillAddExHandleWork_tag
 {
-    s64 pMouseType;
-    cmpMiscSkillAddExOwner_tag *pOwner;
-    s64 pChild;
-};
-SIZE_ASSERT(cmpMiscSkillAddExHandleWork_tag, 24);
-OFFSET_ASSERT(cmpMiscSkillAddExHandleWork_tag, pMouseType, 0);
-OFFSET_ASSERT(cmpMiscSkillAddExHandleWork_tag, pOwner, 8);
-OFFSET_ASSERT(cmpMiscSkillAddExHandleWork_tag, pChild, 16);
+    s64 pMouseType; ///< 0x0
+    cmpMiscSkillAddExOwner *pOwner; ///< 0x8
+    s64 pChild; ///< 0x10
+} cmpMiscSkillAddExHandleWork;
+SIZE_ASSERT(cmpMiscSkillAddExHandleWork, 24);
+OFFSET_ASSERT(cmpMiscSkillAddExHandleWork, pMouseType, 0);
+OFFSET_ASSERT(cmpMiscSkillAddExHandleWork, pOwner, 8);
+OFFSET_ASSERT(cmpMiscSkillAddExHandleWork, pChild, 16);
 
-struct cmpMiscSkillAddExOwner_tag
+/// Size 0x8.
+typedef struct cmpMiscSkillAddExOwner_tag
 {
-    cmpMiscSkillAddExEntry_tag *pEntry;
-};
-SIZE_ASSERT(cmpMiscSkillAddExOwner_tag, 8);
-OFFSET_ASSERT(cmpMiscSkillAddExOwner_tag, pEntry, 0);
+    cmpMiscSkillAddExEntry *pEntry; ///< 0x0
+} cmpMiscSkillAddExOwner;
+SIZE_ASSERT(cmpMiscSkillAddExOwner, 8);
+OFFSET_ASSERT(cmpMiscSkillAddExOwner, pEntry, 0);
 
-struct cmpMiscU16Pair_tag
+/// Size 0x4.
+typedef struct cmpMiscU16Pair_tag
 {
-    s16 first;
-    s16 second;
-};
-SIZE_ASSERT(cmpMiscU16Pair_tag, 4);
-OFFSET_ASSERT(cmpMiscU16Pair_tag, first, 0);
-OFFSET_ASSERT(cmpMiscU16Pair_tag, second, 2);
-
-struct gameSkillSelect_fields
-{
-    s64 m_pDelegate;
-};
-SIZE_ASSERT(gameSkillSelect_fields, 8);
-OFFSET_ASSERT(gameSkillSelect_fields, m_pDelegate, 0);
+    s16 first; ///< 0x0
+    s16 second; ///< 0x2
+} cmpMiscU16Pair;
+SIZE_ASSERT(cmpMiscU16Pair, 4);
+OFFSET_ASSERT(cmpMiscU16Pair, first, 0);
+OFFSET_ASSERT(cmpMiscU16Pair, second, 2);
 
 #ifdef __cplusplus
-struct gameSkillSelect
+/// Size 0x10.
+class gameSkillSelect
 {
-    gameSkillSelect_fields fields;
+public:
+    s64 m_pDelegate; ///< 0x8
+
+    virtual s64 MiscNop();
     virtual s64 Forward();
     virtual s64 GetTexHandle();
 };
-#else
-struct gameSkillSelect
-{
-    gameSkillSelect_vtbl *__vftable;
-    gameSkillSelect_fields fields;
-};
-#endif
 SIZE_ASSERT(gameSkillSelect, 16);
-OFFSET_ASSERT(gameSkillSelect, fields, 8);
-
-struct gameSkillSelect_vtbl
-{
-    s64(*MiscNop)(void);
-    s64(*Forward)(void);
-    s64(*GetTexHandle)(void);
-};
-SIZE_ASSERT(gameSkillSelect_vtbl, 24);
-OFFSET_ASSERT(gameSkillSelect_vtbl, MiscNop, 0);
-OFFSET_ASSERT(gameSkillSelect_vtbl, Forward, 8);
-OFFSET_ASSERT(gameSkillSelect_vtbl, GetTexHandle, 16);
+OFFSET_ASSERT(gameSkillSelect, m_pDelegate, 8);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpMiscTextureDelete(gfdTask_tag *a0);
-void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture_tag *a1);
+s64 cmpMiscTextureDelete(gfdTask *a0);
+void cmpMiscDrawFullscreenTexture(s64 a0, cmpMiscFullscreenTexture *a1);
 void cmpMiscNop(s64 a1);
-s64 cmpMiscSkillAddExHandleRelease(cmpMiscSkillAddExHandleWork_tag *a0);
-s64 cmpMiscSkillAddExHandleDestroy(cmpMiscSkillAddExHandleWork_tag *a0);
+s64 cmpMiscSkillAddExHandleRelease(cmpMiscSkillAddExHandleWork *a0);
+s64 cmpMiscSkillAddExHandleDestroy(cmpMiscSkillAddExHandleWork *a0);
 s64 cmpMiscGetSkillAddExTaskType(void);
-u16 *cmpMiscStableSortU16(u16 *result, u16 *a1, s64 a3, u64 a4, cmpMiscU16Pair_tag *a5, s64 a6);
-u16 *cmpMiscSortU16ToBuffer(u16 *a0, u16 *a1, s64 a2, u64 a3, cmpMiscU16Pair_tag *a4);
+u16 *cmpMiscStableSortU16(u16 *result, u16 *a1, s64 a3, u64 a4, cmpMiscU16Pair *a5, s64 a6);
+u16 *cmpMiscSortU16ToBuffer(u16 *a0, u16 *a1, s64 a2, u64 a3, cmpMiscU16Pair *a4);
 u16 *cmpMiscMergeU16InPlace(u16 *result, u16 *a1, char *a3, s64 a4, s64 a5, s64 a6, u16 *a7, s64 a8);
 #ifdef __cplusplus
 }

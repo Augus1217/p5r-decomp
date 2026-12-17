@@ -3,90 +3,81 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtFileLoadTask_tag
+/// Size 0x50.
+typedef struct evtFileLoadTask_tag
 {
-    u8 unk0[72];
-    s64 pLoadData;
-};
-SIZE_ASSERT(evtFileLoadTask_tag, 80);
-OFFSET_ASSERT(evtFileLoadTask_tag, unk0, 0);
-OFFSET_ASSERT(evtFileLoadTask_tag, pLoadData, 72);
+    u8 unk0[72]; ///< 0x0
+    s64 pLoadData; ///< 0x48
+} evtFileLoadTask;
+SIZE_ASSERT(evtFileLoadTask, 80);
+OFFSET_ASSERT(evtFileLoadTask, unk0, 0);
+OFFSET_ASSERT(evtFileLoadTask, pLoadData, 72);
 
-struct evtTaskCombineList_tag
+/// Size 0x4C.
+typedef struct evtTaskCombineList_tag
 {
-    u8 unk0[8];
-    s32 readyCount;
-    u8 entries[60];
-    s32 entryCount;
-};
-SIZE_ASSERT(evtTaskCombineList_tag, 76);
-OFFSET_ASSERT(evtTaskCombineList_tag, unk0, 0);
-OFFSET_ASSERT(evtTaskCombineList_tag, readyCount, 8);
-OFFSET_ASSERT(evtTaskCombineList_tag, entries, 12);
-OFFSET_ASSERT(evtTaskCombineList_tag, entryCount, 72);
+    u8 unk0[8]; ///< 0x0
+    s32 readyCount; ///< 0x8
+    u8 entries[60]; ///< 0xC
+    s32 entryCount; ///< 0x48
+} evtTaskCombineList;
+SIZE_ASSERT(evtTaskCombineList, 76);
+OFFSET_ASSERT(evtTaskCombineList, unk0, 0);
+OFFSET_ASSERT(evtTaskCombineList, readyCount, 8);
+OFFSET_ASSERT(evtTaskCombineList, entries, 12);
+OFFSET_ASSERT(evtTaskCombineList, entryCount, 72);
 
-struct evtTaskCombine_tag
+/// Size 0x50.
+typedef struct evtTaskCombine_tag
 {
-    u8 unk0[72];
-    evtTaskCombineList_tag *pList;
-};
-SIZE_ASSERT(evtTaskCombine_tag, 80);
-OFFSET_ASSERT(evtTaskCombine_tag, unk0, 0);
-OFFSET_ASSERT(evtTaskCombine_tag, pList, 72);
+    u8 unk0[72]; ///< 0x0
+    evtTaskCombineList *pList; ///< 0x48
+} evtTaskCombine;
+SIZE_ASSERT(evtTaskCombine, 80);
+OFFSET_ASSERT(evtTaskCombine, unk0, 0);
+OFFSET_ASSERT(evtTaskCombine, pList, 72);
 
-struct fclCmbTaskRef_tag
+/// Size 0x50.
+typedef struct fclCmbTaskRef_tag
 {
-    u8 unk0[72];
-    u32 *pIndex;
-};
-SIZE_ASSERT(fclCmbTaskRef_tag, 80);
-OFFSET_ASSERT(fclCmbTaskRef_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTaskRef_tag, pIndex, 72);
+    u8 unk0[72]; ///< 0x0
+    u32 *pIndex; ///< 0x48
+} fclCmbTaskRef;
+SIZE_ASSERT(fclCmbTaskRef, 80);
+OFFSET_ASSERT(fclCmbTaskRef, unk0, 0);
+OFFSET_ASSERT(fclCmbTaskRef, pIndex, 72);
 
 #ifdef __cplusplus
-struct gameDataSet
+/// Size 0x8.
+class gameDataSet
 {
+public:
     virtual ~gameDataSet();
+    virtual s64 GetName();
 };
-#else
-struct gameDataSet
-{
-    gameDataSet_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(gameDataSet, 8);
-
-struct gameDataSet_vtbl
-{
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetName)(void);
-};
-SIZE_ASSERT(gameDataSet_vtbl, 24);
-OFFSET_ASSERT(gameDataSet_vtbl, dtor, 0);
-OFFSET_ASSERT(gameDataSet_vtbl, dtor_del, 8);
-OFFSET_ASSERT(gameDataSet_vtbl, GetName, 16);
+#endif
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtTaskPushEntry(evtTaskCombine_tag *a0, s32 a1, u16 a2);
-bool evtTaskIsEntryFull(evtTaskCombine_tag *a0);
-bool evtTaskIsDone(gfdTask_tag *task);
-s64 evtTaskStartCombineAct(gfdTask_tag *a1, s32 a1_, s32 a3);
-s64(*evtTaskUpdateCombine(gfdTask_tag *a1))(void);
-s64 fclCmbTaskFree(gfdTask_tag *a0);
+s64 evtTaskPushEntry(evtTaskCombine *a0, s32 a1, u16 a2);
+bool evtTaskIsEntryFull(evtTaskCombine *a0);
+bool evtTaskIsDone(gfdTask *task);
+s64 evtTaskStartCombineAct(gfdTask *a1, s32 a1_, s32 a3);
+s64(*evtTaskUpdateCombine(gfdTask *a1))(void);
+s64 fclCmbTaskFree(gfdTask *a0);
 s64 fclCmbPrepareStart(s64 id);
-s64 fclCmbPrepareUpdate(gfdTask_tag *a1);
-s64 fclCmbPrepareFree(gfdTask_tag *a0);
-s64 fclCmbTaskGetIndex(fclCmbTaskRef_tag *a0);
-gfdTask_tag *fclCmbTaskGetState(gfdTask_tag *task);
-gfdTask_tag *fclCombineTaskSetReadyFlag(gfdTask_tag *result);
+s64 fclCmbPrepareUpdate(gfdTask *a1);
+s64 fclCmbPrepareFree(gfdTask *a0);
+s64 fclCmbTaskGetIndex(fclCmbTaskRef *a0);
+gfdTask *fclCmbTaskGetState(gfdTask *task);
+gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result);
 s64 fclCmbPrepareTaskFind(void);
-gfdTask_tag *fclCmbTaskSetDone(gfdTask_tag *task);
-s64 evtFileCmbActUpdate(evtFileLoadTask_tag *a0);
-void evtViewerShutdownTask(gfdTask_tag *a_TaskID);
-u32 *fclCmbItemMenuCreate(fclCmbMenuInput_tag *a0);
+gfdTask *fclCmbTaskSetDone(gfdTask *task);
+s64 evtFileCmbActUpdate(evtFileLoadTask *a0);
+void evtViewerShutdownTask(gfdTask *a_TaskID);
+u32 *fclCmbItemMenuCreate(fclCmbMenuInput *a0);
 #ifdef __cplusplus
 }
 #endif

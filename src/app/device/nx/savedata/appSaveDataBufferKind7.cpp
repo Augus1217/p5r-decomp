@@ -6,6 +6,6 @@ INCLUDE_ASM(_ZN22appSaveDataBufferKind77GetSizeEv); // unsigned __int64 appSaveD
 INCLUDE_ASM(_ZN22appSaveDataBufferKind77IsValidEv); // bool appSaveDataBufferKind7::IsValid(appSaveDataBufferKind7 *this)
 INCLUDE_ASM(_ZN22appSaveDataBufferKind710IsValidAltEv); // bool appSaveDataBufferKind7::IsValidAlt(appSaveDataBufferKind7 *this)
 INCLUDE_ASM(_ZN22appSaveDataBufferKind76FinishEv); // __int64 appSaveDataBufferKind7::Finish(appSaveDataBufferKind7 *this)
-INCLUDE_ASM(appDeviceCompareTitleKey); // __int64 appDeviceCompareTitleKey(appTitleKeyLeft_tag *, appTitleKeyRight_tag *)
+INCLUDE_ASM(appDeviceCompareTitleKey); // __int64 appDeviceCompareTitleKey(appTitleKeyLeft *, appTitleKeyRight *)
 INCLUDE_ASM(appSaveDataGetSystemVersion); // __int64 appSaveDataGetSystemVersion(__int64 a1, __int64 a2)
 INCLUDE_ASM(appSaveDataGetSystemSizeByVersion); // __int64 appSaveDataGetSystemSizeByVersion(__int64 a1)

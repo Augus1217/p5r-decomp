@@ -4,23 +4,26 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct PseudoSingleton
+/// Size 0x20.
+class PseudoSingleton
 {
-    s64 m_unk0;
-    s32 m_unk8;
-    s32 m_unkc;
-    s64 m_unk10;
-    u8 m_unk18;
-    u8 m_unk19[7];
+public:
+    s64 m_vptr; ///< 0x0
+    s32 m_id; ///< 0x8
+    s32 m_mode; ///< 0xC
+    s64 m_pInstance; ///< 0x10
+    u8 m_isInitialized; ///< 0x18
+    u8 m_unk19[7]; ///< 0x19
+
     ~PseudoSingleton();
     PseudoSingleton(unsigned int a0);
     s64 SetContextIfRequired(unsigned int a0);
 };
 } }
-SIZE_ASSERT(nn_nex_PseudoSingleton, 32);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_PseudoSingleton, m_unk19, 25);
+SIZE_ASSERT(nn::nex::PseudoSingleton, 32);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_vptr, 0);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_id, 8);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_mode, 12);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_pInstance, 16);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_isInitialized, 24);
+OFFSET_ASSERT(nn::nex::PseudoSingleton, m_unk19, 25);

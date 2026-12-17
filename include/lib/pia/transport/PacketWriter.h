@@ -3,4 +3,4 @@
 #include "types.h"
 #include "forward.h"
 
-namespace nn { namespace pia { namespace common { nn_pia_Result MakeErrorResult(); } } }
+namespace nn { namespace pia { namespace common { nn::pia::Result MakeErrorResult(); } } }

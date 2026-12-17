@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlFieldBuilder
+class btlFieldBuilder
 {
+public:
     // layout unknown: no IDB struct
     void EnsureSlot();
     void EnsureSlotAlt();

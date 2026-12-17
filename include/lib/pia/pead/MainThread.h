@@ -4,8 +4,9 @@
 #include "forward.h"
 
 namespace pead { 
-struct MainThread
+class MainThread
 {
+public:
     // layout unknown: no IDB struct
     ~MainThread();
     s64 destroy();

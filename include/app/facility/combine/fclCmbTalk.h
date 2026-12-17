@@ -4,86 +4,72 @@
 #include "forward.h"
 
 #ifdef __cplusplus
-struct fclCmbTalkObject
+/// Size 0x28.
+class fclCmbTalkObject
 {
-    fclCmbTalkObjectOwner_tag *pOwner;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
+public:
+    fclCmbTalkObjectOwner *pOwner; ///< 0x8
+    s64 pRefA; ///< 0x10
+    s64 pRefB; ///< 0x18
+    s64 pRefC; ///< 0x20
+
     virtual ~fclCmbTalkObject();
     virtual s64 GetInfo();
 };
-#else
-struct fclCmbTalkObject
-{
-    fclCmbTalkObject_vtbl *__vftable;
-    fclCmbTalkObjectOwner_tag *pOwner;
-    s64 pRefA;
-    s64 pRefB;
-    s64 pRefC;
-};
-#endif
 SIZE_ASSERT(fclCmbTalkObject, 40);
 OFFSET_ASSERT(fclCmbTalkObject, pOwner, 8);
 OFFSET_ASSERT(fclCmbTalkObject, pRefA, 16);
 OFFSET_ASSERT(fclCmbTalkObject, pRefB, 24);
 OFFSET_ASSERT(fclCmbTalkObject, pRefC, 32);
+#endif
 
-struct fclCmbTalkObjectLink_tag
+/// Size 0x20.
+typedef struct fclCmbTalkObjectLink_tag
 {
-    u8 unk0[24];
-    s64 pNext;
-};
-SIZE_ASSERT(fclCmbTalkObjectLink_tag, 32);
-OFFSET_ASSERT(fclCmbTalkObjectLink_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTalkObjectLink_tag, pNext, 24);
+    u8 unk0[24]; ///< 0x0
+    s64 pNext; ///< 0x18
+} fclCmbTalkObjectLink;
+SIZE_ASSERT(fclCmbTalkObjectLink, 32);
+OFFSET_ASSERT(fclCmbTalkObjectLink, unk0, 0);
+OFFSET_ASSERT(fclCmbTalkObjectLink, pNext, 24);
 
-struct fclCmbTalkObjectOwner_tag
+/// Size 0x8.
+typedef struct fclCmbTalkObjectOwner_tag
 {
-    fclCmbTalkObjectLink_tag *pLink;
-};
-SIZE_ASSERT(fclCmbTalkObjectOwner_tag, 8);
-OFFSET_ASSERT(fclCmbTalkObjectOwner_tag, pLink, 0);
+    fclCmbTalkObjectLink *pLink; ///< 0x0
+} fclCmbTalkObjectOwner;
+SIZE_ASSERT(fclCmbTalkObjectOwner, 8);
+OFFSET_ASSERT(fclCmbTalkObjectOwner, pLink, 0);
 
-struct fclCmbTalkObject_vtbl
+/// Size 0x28.
+typedef struct fclCmbTalkWork_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetInfo)(void);
-};
-SIZE_ASSERT(fclCmbTalkObject_vtbl, 24);
-OFFSET_ASSERT(fclCmbTalkObject_vtbl, dtor, 0);
-OFFSET_ASSERT(fclCmbTalkObject_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fclCmbTalkObject_vtbl, GetInfo, 16);
-
-struct fclCmbTalkWork_tag
-{
-    u8 unk0[8];
-    s64 pViewRef;
-    s64 pSelectItems;
-    s64 pMenuRef;
-    s64 pInputList;
-};
-SIZE_ASSERT(fclCmbTalkWork_tag, 40);
-OFFSET_ASSERT(fclCmbTalkWork_tag, unk0, 0);
-OFFSET_ASSERT(fclCmbTalkWork_tag, pViewRef, 8);
-OFFSET_ASSERT(fclCmbTalkWork_tag, pSelectItems, 16);
-OFFSET_ASSERT(fclCmbTalkWork_tag, pMenuRef, 24);
-OFFSET_ASSERT(fclCmbTalkWork_tag, pInputList, 32);
+    u8 unk0[8]; ///< 0x0
+    s64 pViewRef; ///< 0x8
+    s64 pSelectItems; ///< 0x10
+    s64 pMenuRef; ///< 0x18
+    s64 pInputList; ///< 0x20
+} fclCmbTalkWork;
+SIZE_ASSERT(fclCmbTalkWork, 40);
+OFFSET_ASSERT(fclCmbTalkWork, unk0, 0);
+OFFSET_ASSERT(fclCmbTalkWork, pViewRef, 8);
+OFFSET_ASSERT(fclCmbTalkWork, pSelectItems, 16);
+OFFSET_ASSERT(fclCmbTalkWork, pMenuRef, 24);
+OFFSET_ASSERT(fclCmbTalkWork, pInputList, 32);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclCmbTalkInit(fclCmbTalkWork_tag *a0, s64 a1);
-s64 fclCmbTalkStart(gfdTask_tag *a0);
-s64 fclCmbTalkMain(gfdTask_tag *proc, f32 deltaTime);
-void fclCmbTalkDell(gfdTask_tag *proc);
-void *fclCmbTalkDrawMain(gfdTask_tag *proc, f32 deltaTime);
+s64 fclCmbTalkInit(fclCmbTalkWork *a0, s64 a1);
+s64 fclCmbTalkStart(gfdTask *a0);
+s64 fclCmbTalkMain(gfdTask *proc, f32 deltaTime);
+void fclCmbTalkDell(gfdTask *proc);
+void *fclCmbTalkDrawMain(gfdTask *proc, f32 deltaTime);
 char fclCmbTalkCheckEnd(void);
-void fclCmbTalkSetCursor(fclTargetRef_tag *a0, s32 a1);
-void fclCmbTalkSetPos(fclTargetRef_tag *a0, f32 a1, f32 a2);
-s64 fclCmbTaskGetStatusHandle(gfdTask_tag *a0);
-gfdTask_tag *fclCmbTalkIsFlagSet(void);
+void fclCmbTalkSetCursor(fclTargetRef *a0, s32 a1);
+void fclCmbTalkSetPos(fclTargetRef *a0, f32 a1, f32 a2);
+s64 fclCmbTaskGetStatusHandle(gfdTask *a0);
+gfdTask *fclCmbTalkIsFlagSet(void);
 #ifdef __cplusplus
 }
 #endif

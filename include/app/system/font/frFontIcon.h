@@ -17,9 +17,9 @@ f32 frFontIconGetWidth(s64 a1);
 f32 frFontIconGetHeight(s64 a1);
 s64 frFontIconSlot(s64 a1);
 s64 frFontIconAltSlot(s64 a1);
-gfdTask_tag *frFontIconReadTaskStart(gfdTask_tag *a_ParentTaskID);
-void *frFontIconReadTaskUpdate(gfdTask_tag *a_TaskID, f32 a_DeltaTime);
-void frFontIconReadTaskShutdown(gfdTask_tag *a_TaskID);
+gfdTask *frFontIconReadTaskStart(gfdTask *a_ParentTaskID);
+void *frFontIconReadTaskUpdate(gfdTask *a_TaskID, f32 a_DeltaTime);
+void frFontIconReadTaskShutdown(gfdTask *a_TaskID);
 #ifdef __cplusplus
 }
 #endif

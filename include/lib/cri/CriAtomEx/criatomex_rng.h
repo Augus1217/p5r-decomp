@@ -16,7 +16,7 @@ s64 criAtomExRng_GetWorkSize(void);
 void *criAtomExRng_CreateWithTimeSeed(void *work, s32 workSize);
 s64 criAtomEx_NoOpForward(void);
 s64 criAtomExRng_GetIntInRange(s64 a0, s32 a1, s32 a2);
-s64 j_cri_12F2A70(void);
+s64 j_criAtomExRng_InitState(void);
 s64 criAtomEx_CalculateRawPcmPlayerPoolWorkSize(u64 *a0);
 CriAtomPlayerPoolTag *criAtomExVoicePool_AllocateRawPcmVoicePool(u64 *a0, void *a1, s32 a2);
 s64 criAtomPlayerPool_CalculateWorkSizeForRawPcmPlayerPool(s64 a0);

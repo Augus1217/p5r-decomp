@@ -3,424 +3,590 @@
 #include "types.h"
 #include "forward.h"
 
-struct fldAllocatorListNode_tag
+/// Size 0x18.
+typedef struct fldAllocatorListNode_tag
 {
-    u8 unk0[16];
-    s64 pNext;
-};
-SIZE_ASSERT(fldAllocatorListNode_tag, 24);
-OFFSET_ASSERT(fldAllocatorListNode_tag, unk0, 0);
-OFFSET_ASSERT(fldAllocatorListNode_tag, pNext, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} fldAllocatorListNode;
+SIZE_ASSERT(fldAllocatorListNode, 24);
+OFFSET_ASSERT(fldAllocatorListNode, unk0, 0);
+OFFSET_ASSERT(fldAllocatorListNode, pNext, 16);
 
-struct fldAllocatorList_tag
+/// Size 0x8.
+typedef struct fldAllocatorList_tag
 {
-    fldAllocatorListNode_tag *pHead;
-};
-SIZE_ASSERT(fldAllocatorList_tag, 8);
-OFFSET_ASSERT(fldAllocatorList_tag, pHead, 0);
+    fldAllocatorListNode *pHead; ///< 0x0
+} fldAllocatorList;
+SIZE_ASSERT(fldAllocatorList, 8);
+OFFSET_ASSERT(fldAllocatorList, pHead, 0);
 
-struct fldCameraView_tag
+/// Size 0x438.
+typedef struct fldCameraView_tag
 {
-    u8 unk0[144];
-    f32 posX;
-    f32 posY;
-    u8 unk98[72];
-    s32 curIdx;
-    u8 unke4[668];
-    s32 targetId;
-    s32 altTargetId;
-    u8 unk388[172];
-    u8 active;
-    u8 pad_435[3];
-};
-SIZE_ASSERT(fldCameraView_tag, 1080);
-OFFSET_ASSERT(fldCameraView_tag, unk0, 0);
-OFFSET_ASSERT(fldCameraView_tag, posX, 144);
-OFFSET_ASSERT(fldCameraView_tag, posY, 148);
-OFFSET_ASSERT(fldCameraView_tag, unk98, 152);
-OFFSET_ASSERT(fldCameraView_tag, curIdx, 224);
-OFFSET_ASSERT(fldCameraView_tag, unke4, 228);
-OFFSET_ASSERT(fldCameraView_tag, targetId, 896);
-OFFSET_ASSERT(fldCameraView_tag, altTargetId, 900);
-OFFSET_ASSERT(fldCameraView_tag, unk388, 904);
-OFFSET_ASSERT(fldCameraView_tag, active, 1076);
+    u8 unk0[144]; ///< 0x0
+    f32 posX; ///< 0x90
+    f32 posY; ///< 0x94
+    u8 unk98[72]; ///< 0x98
+    s32 curIdx; ///< 0xE0
+    u8 unke4[668]; ///< 0xE4
+    s32 targetId; ///< 0x380
+    s32 altTargetId; ///< 0x384
+    u8 unk388[172]; ///< 0x388
+    u8 active; ///< 0x434
+    u8 pad_435[3]; ///< 0x435
+} fldCameraView;
+SIZE_ASSERT(fldCameraView, 1080);
+OFFSET_ASSERT(fldCameraView, unk0, 0);
+OFFSET_ASSERT(fldCameraView, posX, 144);
+OFFSET_ASSERT(fldCameraView, posY, 148);
+OFFSET_ASSERT(fldCameraView, unk98, 152);
+OFFSET_ASSERT(fldCameraView, curIdx, 224);
+OFFSET_ASSERT(fldCameraView, unke4, 228);
+OFFSET_ASSERT(fldCameraView, targetId, 896);
+OFFSET_ASSERT(fldCameraView, altTargetId, 900);
+OFFSET_ASSERT(fldCameraView, unk388, 904);
+OFFSET_ASSERT(fldCameraView, active, 1076);
 
-struct fldFishingFishLink_tag
+/// Size 0x48.
+typedef struct fldFishingFishLink_tag
 {
-    u8 unk0[40];
-    s64 unk28;
-    u8 unk30[16];
-    s64 unk40;
-};
-SIZE_ASSERT(fldFishingFishLink_tag, 72);
-OFFSET_ASSERT(fldFishingFishLink_tag, unk0, 0);
-OFFSET_ASSERT(fldFishingFishLink_tag, unk28, 40);
-OFFSET_ASSERT(fldFishingFishLink_tag, unk30, 48);
-OFFSET_ASSERT(fldFishingFishLink_tag, unk40, 64);
+    u8 unk0[40]; ///< 0x0
+    s64 unk28; ///< 0x28
+    u8 unk30[16]; ///< 0x30
+    s64 unk40; ///< 0x40
+} fldFishingFishLink;
+SIZE_ASSERT(fldFishingFishLink, 72);
+OFFSET_ASSERT(fldFishingFishLink, unk0, 0);
+OFFSET_ASSERT(fldFishingFishLink, unk28, 40);
+OFFSET_ASSERT(fldFishingFishLink, unk30, 48);
+OFFSET_ASSERT(fldFishingFishLink, unk40, 64);
 
-struct fldFishingSceneMesh_tag
+/// Size 0xC0.
+typedef struct fldFishingSceneMesh_tag
 {
-    fldFishingFishLink_tag *pFishLink;
-    s64 handle;
-    s32 index;
-    s16 kind;
-    u8 unk16[2];
-    f32 speed;
-    s32 waitFrames;
-    s32 typeId;
-    u8 pad_24[4];
-    s64 unk24;
-    f32 unk2c;
-    f32 unk30;
-    u8 unk34[28];
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
-    u8 unk5c[4];
-    u8 pad_64[4];
-    s64 unk60;
-    u8 unk68[8];
-    s64 frameData;
-    s32 frameNum;
-    s32 flags;
-    s32 unk80;
-    u8 unk84;
-    u8 unk85;
-    u8 unk86;
-    u8 unk87[25];
-    s32 unka0;
-    s32 unka4;
-    s32 pAuraData;
-    s32 unkac;
-    s64 unkb0;
-};
-SIZE_ASSERT(fldFishingSceneMesh_tag, 192);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, pFishLink, 0);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, handle, 8);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, index, 16);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, kind, 20);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk16, 22);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, speed, 24);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, waitFrames, 28);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, typeId, 32);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk24, 40);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk2c, 48);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk30, 52);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk34, 56);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk50, 84);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk54, 88);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk58, 92);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk5c, 96);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk60, 104);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk68, 112);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, frameData, 120);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, frameNum, 128);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, flags, 132);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk80, 136);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk84, 140);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk85, 141);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk86, 142);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unk87, 143);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unka0, 168);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unka4, 172);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, pAuraData, 176);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unkac, 180);
-OFFSET_ASSERT(fldFishingSceneMesh_tag, unkb0, 184);
+    fldFishingFishLink *pFishLink; ///< 0x0
+    s64 handle; ///< 0x8
+    s32 index; ///< 0x10
+    s16 kind; ///< 0x14
+    u8 unk16[2]; ///< 0x16
+    f32 speed; ///< 0x18
+    s32 waitFrames; ///< 0x1C
+    s32 typeId; ///< 0x20
+    u8 pad_24[4]; ///< 0x24
+    s64 unk24; ///< 0x28
+    f32 unk2c; ///< 0x30
+    f32 unk30; ///< 0x34
+    u8 unk34[28]; ///< 0x38
+    s32 unk50; ///< 0x54
+    s32 unk54; ///< 0x58
+    s32 unk58; ///< 0x5C
+    u8 unk5c[4]; ///< 0x60
+    u8 pad_64[4]; ///< 0x64
+    s64 unk60; ///< 0x68
+    s64 pEplMesh; ///< 0x70
+    s64 frameData; ///< 0x78
+    s32 frameNum; ///< 0x80
+    s32 flags; ///< 0x84
+    s32 unk80; ///< 0x88
+    u8 unk84; ///< 0x8C
+    u8 unk85; ///< 0x8D
+    u8 unk86; ///< 0x8E
+    u8 unk87[25]; ///< 0x8F
+    s32 unka0; ///< 0xA8
+    s32 unka4; ///< 0xAC
+    s32 pAuraData; ///< 0xB0
+    s32 unkac; ///< 0xB4
+    s64 unkb0; ///< 0xB8
+} fldFishingSceneMesh;
+SIZE_ASSERT(fldFishingSceneMesh, 192);
+OFFSET_ASSERT(fldFishingSceneMesh, pFishLink, 0);
+OFFSET_ASSERT(fldFishingSceneMesh, handle, 8);
+OFFSET_ASSERT(fldFishingSceneMesh, index, 16);
+OFFSET_ASSERT(fldFishingSceneMesh, kind, 20);
+OFFSET_ASSERT(fldFishingSceneMesh, unk16, 22);
+OFFSET_ASSERT(fldFishingSceneMesh, speed, 24);
+OFFSET_ASSERT(fldFishingSceneMesh, waitFrames, 28);
+OFFSET_ASSERT(fldFishingSceneMesh, typeId, 32);
+OFFSET_ASSERT(fldFishingSceneMesh, unk24, 40);
+OFFSET_ASSERT(fldFishingSceneMesh, unk2c, 48);
+OFFSET_ASSERT(fldFishingSceneMesh, unk30, 52);
+OFFSET_ASSERT(fldFishingSceneMesh, unk34, 56);
+OFFSET_ASSERT(fldFishingSceneMesh, unk50, 84);
+OFFSET_ASSERT(fldFishingSceneMesh, unk54, 88);
+OFFSET_ASSERT(fldFishingSceneMesh, unk58, 92);
+OFFSET_ASSERT(fldFishingSceneMesh, unk5c, 96);
+OFFSET_ASSERT(fldFishingSceneMesh, unk60, 104);
+OFFSET_ASSERT(fldFishingSceneMesh, pEplMesh, 112);
+OFFSET_ASSERT(fldFishingSceneMesh, frameData, 120);
+OFFSET_ASSERT(fldFishingSceneMesh, frameNum, 128);
+OFFSET_ASSERT(fldFishingSceneMesh, flags, 132);
+OFFSET_ASSERT(fldFishingSceneMesh, unk80, 136);
+OFFSET_ASSERT(fldFishingSceneMesh, unk84, 140);
+OFFSET_ASSERT(fldFishingSceneMesh, unk85, 141);
+OFFSET_ASSERT(fldFishingSceneMesh, unk86, 142);
+OFFSET_ASSERT(fldFishingSceneMesh, unk87, 143);
+OFFSET_ASSERT(fldFishingSceneMesh, unka0, 168);
+OFFSET_ASSERT(fldFishingSceneMesh, unka4, 172);
+OFFSET_ASSERT(fldFishingSceneMesh, pAuraData, 176);
+OFFSET_ASSERT(fldFishingSceneMesh, unkac, 180);
+OFFSET_ASSERT(fldFishingSceneMesh, unkb0, 184);
 
-struct fldFishingSceneNode_tag
+/// Size 0x1C20.
+typedef struct fldFishingSceneNode_tag
 {
-    u8 unk0[80];
-    s64 pObject;
-    u8 unk58[256];
-    s64 pMesh;
-    u8 unk160[32];
-    s64 pSubObject;
-    u8 unk188[2024];
-    s64 pSceneMesh;
-    u8 unk978[8];
-    s32 mode;
-    s32 phase;
-    s32 flags;
-    s32 status;
-    s32 event;
-    s32 step;
-    s32 subStep;
-    s32 result;
-    s32 pendingEvent;
-    s32 pendingResult;
-    u8 unk9a8[152];
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    f32 rotW;
-    f32 prevRotX;
-    f32 prevRotY;
-    f32 prevRotZ;
-    f32 prevRotW;
-    f32 posX;
-    u8 unka64[4];
-    f32 posY;
-    u8 unka6c[4524];
-    s32 stage;
-    u8 pad_1c1c[4];
-};
-SIZE_ASSERT(fldFishingSceneNode_tag, 7200);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk0, 0);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pObject, 80);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk58, 88);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pMesh, 344);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk160, 352);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pSubObject, 384);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk188, 392);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pSceneMesh, 2416);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk978, 2424);
-OFFSET_ASSERT(fldFishingSceneNode_tag, mode, 2432);
-OFFSET_ASSERT(fldFishingSceneNode_tag, phase, 2436);
-OFFSET_ASSERT(fldFishingSceneNode_tag, flags, 2440);
-OFFSET_ASSERT(fldFishingSceneNode_tag, status, 2444);
-OFFSET_ASSERT(fldFishingSceneNode_tag, event, 2448);
-OFFSET_ASSERT(fldFishingSceneNode_tag, step, 2452);
-OFFSET_ASSERT(fldFishingSceneNode_tag, subStep, 2456);
-OFFSET_ASSERT(fldFishingSceneNode_tag, result, 2460);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pendingEvent, 2464);
-OFFSET_ASSERT(fldFishingSceneNode_tag, pendingResult, 2468);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unk9a8, 2472);
-OFFSET_ASSERT(fldFishingSceneNode_tag, rotX, 2624);
-OFFSET_ASSERT(fldFishingSceneNode_tag, rotY, 2628);
-OFFSET_ASSERT(fldFishingSceneNode_tag, rotZ, 2632);
-OFFSET_ASSERT(fldFishingSceneNode_tag, rotW, 2636);
-OFFSET_ASSERT(fldFishingSceneNode_tag, prevRotX, 2640);
-OFFSET_ASSERT(fldFishingSceneNode_tag, prevRotY, 2644);
-OFFSET_ASSERT(fldFishingSceneNode_tag, prevRotZ, 2648);
-OFFSET_ASSERT(fldFishingSceneNode_tag, prevRotW, 2652);
-OFFSET_ASSERT(fldFishingSceneNode_tag, posX, 2656);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unka64, 2660);
-OFFSET_ASSERT(fldFishingSceneNode_tag, posY, 2664);
-OFFSET_ASSERT(fldFishingSceneNode_tag, unka6c, 2668);
-OFFSET_ASSERT(fldFishingSceneNode_tag, stage, 7192);
+    u8 unk0[80]; ///< 0x0
+    s64 pObject; ///< 0x50
+    u8 unk58[70]; ///< 0x58
+    s8 isInit; ///< 0x9E
+    u8 unk9f[185]; ///< 0x9F
+    s64 pMesh; ///< 0x158
+    u8 unk160[32]; ///< 0x160
+    s64 pSubObject; ///< 0x180
+    u8 unk188[2024]; ///< 0x188
+    s64 pSceneMesh; ///< 0x970
+    u8 unk978[8]; ///< 0x978
+    s32 mode; ///< 0x980
+    s32 phase; ///< 0x984
+    s32 flags; ///< 0x988
+    s32 status; ///< 0x98C
+    s32 event; ///< 0x990
+    s32 step; ///< 0x994
+    s32 subStep; ///< 0x998
+    s32 result; ///< 0x99C
+    s32 pendingEvent; ///< 0x9A0
+    s32 pendingResult; ///< 0x9A4
+    u8 unk9a8[152]; ///< 0x9A8
+    f32 rotX; ///< 0xA40
+    f32 rotY; ///< 0xA44
+    f32 rotZ; ///< 0xA48
+    f32 rotW; ///< 0xA4C
+    f32 prevRotX; ///< 0xA50
+    f32 prevRotY; ///< 0xA54
+    f32 prevRotZ; ///< 0xA58
+    f32 prevRotW; ///< 0xA5C
+    f32 posX; ///< 0xA60
+    u8 unka64[4]; ///< 0xA64
+    f32 posY; ///< 0xA68
+    u8 unka6c[4524]; ///< 0xA6C
+    s32 stage; ///< 0x1C18
+    u8 pad_1c1c[4]; ///< 0x1C1C
+} fldFishingSceneNode;
+SIZE_ASSERT(fldFishingSceneNode, 7200);
+OFFSET_ASSERT(fldFishingSceneNode, unk0, 0);
+OFFSET_ASSERT(fldFishingSceneNode, pObject, 80);
+OFFSET_ASSERT(fldFishingSceneNode, unk58, 88);
+OFFSET_ASSERT(fldFishingSceneNode, isInit, 158);
+OFFSET_ASSERT(fldFishingSceneNode, unk9f, 159);
+OFFSET_ASSERT(fldFishingSceneNode, pMesh, 344);
+OFFSET_ASSERT(fldFishingSceneNode, unk160, 352);
+OFFSET_ASSERT(fldFishingSceneNode, pSubObject, 384);
+OFFSET_ASSERT(fldFishingSceneNode, unk188, 392);
+OFFSET_ASSERT(fldFishingSceneNode, pSceneMesh, 2416);
+OFFSET_ASSERT(fldFishingSceneNode, unk978, 2424);
+OFFSET_ASSERT(fldFishingSceneNode, mode, 2432);
+OFFSET_ASSERT(fldFishingSceneNode, phase, 2436);
+OFFSET_ASSERT(fldFishingSceneNode, flags, 2440);
+OFFSET_ASSERT(fldFishingSceneNode, status, 2444);
+OFFSET_ASSERT(fldFishingSceneNode, event, 2448);
+OFFSET_ASSERT(fldFishingSceneNode, step, 2452);
+OFFSET_ASSERT(fldFishingSceneNode, subStep, 2456);
+OFFSET_ASSERT(fldFishingSceneNode, result, 2460);
+OFFSET_ASSERT(fldFishingSceneNode, pendingEvent, 2464);
+OFFSET_ASSERT(fldFishingSceneNode, pendingResult, 2468);
+OFFSET_ASSERT(fldFishingSceneNode, unk9a8, 2472);
+OFFSET_ASSERT(fldFishingSceneNode, rotX, 2624);
+OFFSET_ASSERT(fldFishingSceneNode, rotY, 2628);
+OFFSET_ASSERT(fldFishingSceneNode, rotZ, 2632);
+OFFSET_ASSERT(fldFishingSceneNode, rotW, 2636);
+OFFSET_ASSERT(fldFishingSceneNode, prevRotX, 2640);
+OFFSET_ASSERT(fldFishingSceneNode, prevRotY, 2644);
+OFFSET_ASSERT(fldFishingSceneNode, prevRotZ, 2648);
+OFFSET_ASSERT(fldFishingSceneNode, prevRotW, 2652);
+OFFSET_ASSERT(fldFishingSceneNode, posX, 2656);
+OFFSET_ASSERT(fldFishingSceneNode, unka64, 2660);
+OFFSET_ASSERT(fldFishingSceneNode, posY, 2664);
+OFFSET_ASSERT(fldFishingSceneNode, unka6c, 2668);
+OFFSET_ASSERT(fldFishingSceneNode, stage, 7192);
 
-struct fldFishingSceneState_tag
+/// Size 0x9A8.
+typedef struct fldFishingSceneState_tag
 {
-    u8 unk0[2432];
-    s32 mode;
-    s32 phase;
-    s32 flags;
-    s32 status;
-    s32 event;
-    s32 step;
-    s32 subStep;
-    s32 result;
-    s32 pendingEvent;
-    s32 pendingResult;
-};
-SIZE_ASSERT(fldFishingSceneState_tag, 2472);
-OFFSET_ASSERT(fldFishingSceneState_tag, unk0, 0);
-OFFSET_ASSERT(fldFishingSceneState_tag, mode, 2432);
-OFFSET_ASSERT(fldFishingSceneState_tag, phase, 2436);
-OFFSET_ASSERT(fldFishingSceneState_tag, flags, 2440);
-OFFSET_ASSERT(fldFishingSceneState_tag, status, 2444);
-OFFSET_ASSERT(fldFishingSceneState_tag, event, 2448);
-OFFSET_ASSERT(fldFishingSceneState_tag, step, 2452);
-OFFSET_ASSERT(fldFishingSceneState_tag, subStep, 2456);
-OFFSET_ASSERT(fldFishingSceneState_tag, result, 2460);
-OFFSET_ASSERT(fldFishingSceneState_tag, pendingEvent, 2464);
-OFFSET_ASSERT(fldFishingSceneState_tag, pendingResult, 2468);
+    u8 unk0[2414]; ///< 0x0
+    s8 isBusy; ///< 0x96E
+    u8 unk96f[17]; ///< 0x96F
+    s32 mode; ///< 0x980
+    s32 phase; ///< 0x984
+    s32 flags; ///< 0x988
+    s32 status; ///< 0x98C
+    s32 event; ///< 0x990
+    s32 step; ///< 0x994
+    s32 subStep; ///< 0x998
+    s32 result; ///< 0x99C
+    s32 pendingEvent; ///< 0x9A0
+    s32 pendingResult; ///< 0x9A4
+} fldFishingSceneState;
+SIZE_ASSERT(fldFishingSceneState, 2472);
+OFFSET_ASSERT(fldFishingSceneState, unk0, 0);
+OFFSET_ASSERT(fldFishingSceneState, isBusy, 2414);
+OFFSET_ASSERT(fldFishingSceneState, unk96f, 2415);
+OFFSET_ASSERT(fldFishingSceneState, mode, 2432);
+OFFSET_ASSERT(fldFishingSceneState, phase, 2436);
+OFFSET_ASSERT(fldFishingSceneState, flags, 2440);
+OFFSET_ASSERT(fldFishingSceneState, status, 2444);
+OFFSET_ASSERT(fldFishingSceneState, event, 2448);
+OFFSET_ASSERT(fldFishingSceneState, step, 2452);
+OFFSET_ASSERT(fldFishingSceneState, subStep, 2456);
+OFFSET_ASSERT(fldFishingSceneState, result, 2460);
+OFFSET_ASSERT(fldFishingSceneState, pendingEvent, 2464);
+OFFSET_ASSERT(fldFishingSceneState, pendingResult, 2468);
 
 #ifdef __cplusplus
-struct fldFlagObject
+/// Size 0x8.
+class fldFlagObject
 {
+public:
     virtual ~fldFlagObject();
+    virtual s64 GetDataTable();
 };
-#else
-struct fldFlagObject
-{
-    fldFlagObject_vtbl *__vftable;
-};
-#endif
 SIZE_ASSERT(fldFlagObject, 8);
+#endif
 
-struct fldFlagObject_vtbl
+/// Size 0x30.
+typedef struct fldHandOwner_tag
 {
-    u32 *(*dtor)(void);
-    s64(*dtor_del)(void);
-    s64(*GetDataTable)(void);
-};
-SIZE_ASSERT(fldFlagObject_vtbl, 24);
-OFFSET_ASSERT(fldFlagObject_vtbl, dtor, 0);
-OFFSET_ASSERT(fldFlagObject_vtbl, dtor_del, 8);
-OFFSET_ASSERT(fldFlagObject_vtbl, GetDataTable, 16);
+    u8 unk0[40]; ///< 0x0
+    s64 pNode; ///< 0x28
+} fldHandOwner;
+SIZE_ASSERT(fldHandOwner, 48);
+OFFSET_ASSERT(fldHandOwner, unk0, 0);
+OFFSET_ASSERT(fldHandOwner, pNode, 40);
 
-struct fldHandOwner_tag
+/// Size 0x30.
+typedef struct fldHandPoseSlot_tag
 {
-    u8 unk0[40];
-    s64 pNode;
-};
-SIZE_ASSERT(fldHandOwner_tag, 48);
-OFFSET_ASSERT(fldHandOwner_tag, unk0, 0);
-OFFSET_ASSERT(fldHandOwner_tag, pNode, 40);
+    u8 unk0[40]; ///< 0x0
+    s64 pNode; ///< 0x28
+} fldHandPoseSlot;
+SIZE_ASSERT(fldHandPoseSlot, 48);
+OFFSET_ASSERT(fldHandPoseSlot, unk0, 0);
+OFFSET_ASSERT(fldHandPoseSlot, pNode, 40);
 
-struct fldHandPoseSlot_tag
+/// Size 0x3D8.
+typedef struct fldHandPose_tag
 {
-    u8 unk0[40];
-    s64 pNode;
-};
-SIZE_ASSERT(fldHandPoseSlot_tag, 48);
-OFFSET_ASSERT(fldHandPoseSlot_tag, unk0, 0);
-OFFSET_ASSERT(fldHandPoseSlot_tag, pNode, 40);
+    u8 unk0[100]; ///< 0x0
+    f32 weight; ///< 0x64
+    u8 unk68[56]; ///< 0x68
+    fldHandPoseSlot *pSlot; ///< 0xA0
+    s64 pNode; ///< 0xA8
+    u8 unkb0[800]; ///< 0xB0
+    u8 active; ///< 0x3D0
+    u8 pad_3d1[7]; ///< 0x3D1
+} fldHandPose;
+SIZE_ASSERT(fldHandPose, 984);
+OFFSET_ASSERT(fldHandPose, unk0, 0);
+OFFSET_ASSERT(fldHandPose, weight, 100);
+OFFSET_ASSERT(fldHandPose, unk68, 104);
+OFFSET_ASSERT(fldHandPose, pSlot, 160);
+OFFSET_ASSERT(fldHandPose, pNode, 168);
+OFFSET_ASSERT(fldHandPose, unkb0, 176);
+OFFSET_ASSERT(fldHandPose, active, 976);
 
-struct fldHandPose_tag
+/// Size 0x11.
+typedef struct fldListItem_tag
 {
-    u8 unk0[100];
-    f32 weight;
-    u8 unk68[56];
-    fldHandPoseSlot_tag *pSlot;
-    s64 pNode;
-    u8 unkb0[800];
-    u8 active;
-    u8 pad_3d1[7];
-};
-SIZE_ASSERT(fldHandPose_tag, 984);
-OFFSET_ASSERT(fldHandPose_tag, unk0, 0);
-OFFSET_ASSERT(fldHandPose_tag, weight, 100);
-OFFSET_ASSERT(fldHandPose_tag, unk68, 104);
-OFFSET_ASSERT(fldHandPose_tag, pSlot, 160);
-OFFSET_ASSERT(fldHandPose_tag, pNode, 168);
-OFFSET_ASSERT(fldHandPose_tag, unkb0, 176);
-OFFSET_ASSERT(fldHandPose_tag, active, 976);
+    u8 unk0[16]; ///< 0x0
+    u8 unk10; ///< 0x10
+} fldListItem;
+SIZE_ASSERT(fldListItem, 17);
+OFFSET_ASSERT(fldListItem, unk0, 0);
+OFFSET_ASSERT(fldListItem, unk10, 16);
 
-struct fldListItem_tag
+/// Size 0x12C0.
+typedef struct fldListSource_tag
 {
-    u8 unk0[16];
-    u8 unk10;
-};
-SIZE_ASSERT(fldListItem_tag, 17);
-OFFSET_ASSERT(fldListItem_tag, unk0, 0);
-OFFSET_ASSERT(fldListItem_tag, unk10, 16);
+    u8 unk0[4796]; ///< 0x0
+    s32 count; ///< 0x12BC
+} fldListSource;
+SIZE_ASSERT(fldListSource, 4800);
+OFFSET_ASSERT(fldListSource, unk0, 0);
+OFFSET_ASSERT(fldListSource, count, 4796);
 
-struct fldListSource_tag
+/// Size 0x28.
+typedef struct fldListState_tag
 {
-    u8 unk0[4796];
-    s32 count;
-};
-SIZE_ASSERT(fldListSource_tag, 4800);
-OFFSET_ASSERT(fldListSource_tag, unk0, 0);
-OFFSET_ASSERT(fldListSource_tag, count, 4796);
+    u8 unk0[8]; ///< 0x0
+    fldAllocatorList *pAllocList; ///< 0x8
+    u8 unk10[8]; ///< 0x10
+    s64 pObject; ///< 0x18
+    fldListItem *pListItem; ///< 0x20
+} fldListState;
+SIZE_ASSERT(fldListState, 40);
+OFFSET_ASSERT(fldListState, unk0, 0);
+OFFSET_ASSERT(fldListState, pAllocList, 8);
+OFFSET_ASSERT(fldListState, unk10, 16);
+OFFSET_ASSERT(fldListState, pObject, 24);
+OFFSET_ASSERT(fldListState, pListItem, 32);
 
-struct fldListState_tag
+/// Size 0x520.
+typedef struct fldOverlayState_tag
 {
-    u8 unk0[8];
-    fldAllocatorList_tag *pAllocList;
-    u8 unk10[8];
-    s64 pObject;
-    fldListItem_tag *pListItem;
-};
-SIZE_ASSERT(fldListState_tag, 40);
-OFFSET_ASSERT(fldListState_tag, unk0, 0);
-OFFSET_ASSERT(fldListState_tag, pAllocList, 8);
-OFFSET_ASSERT(fldListState_tag, unk10, 16);
-OFFSET_ASSERT(fldListState_tag, pObject, 24);
-OFFSET_ASSERT(fldListState_tag, pListItem, 32);
+    u8 unk0[64]; ///< 0x0
+    u8 isActive; ///< 0x40
+    s8 isReset; ///< 0x41
+    u8 unk42[2]; ///< 0x42
+    f32 timerCur; ///< 0x44
+    u8 unk48[2]; ///< 0x48
+    s8 isDone; ///< 0x4A
+    u8 unk4b[1]; ///< 0x4B
+    f32 rateCur; ///< 0x4C
+    u8 unk50[4]; ///< 0x50
+    s8 isVisible; ///< 0x54
+    u8 unk55[3]; ///< 0x55
+    s32 state; ///< 0x58
+    s32 subState; ///< 0x5C
+    s32 mode; ///< 0x60
+    f32 rotRad; ///< 0x64
+    f32 rotDeg; ///< 0x68
+    f32 speed; ///< 0x6C
+    f32 rangeMin; ///< 0x70
+    f32 rangeMax; ///< 0x74
+    f32 tgtX; ///< 0x78
+    f32 tgtY; ///< 0x7C
+    s32 animId; ///< 0x80
+    s32 frameCount; ///< 0x84
+    u8 unk88[4]; ///< 0x88
+    f32 prevRotRad; ///< 0x8C
+    s64 stateKey; ///< 0x90
+    u8 unk98[632]; ///< 0x98
+    s32 calState; ///< 0x310
+    s32 hasCal; ///< 0x314
+    u32 calFlags; ///< 0x318
+    s32 calCount; ///< 0x31C
+    u8 unk320[16]; ///< 0x320
+    f32 scaleX; ///< 0x330
+    f32 scaleY; ///< 0x334
+    f32 scaleZ; ///< 0x338
+    u8 unk33c[4]; ///< 0x33C
+    s8 isMoving; ///< 0x340
+    u8 unk341[2]; ///< 0x341
+    s8 isInit; ///< 0x343
+    u8 unk344[44]; ///< 0x344
+    s32 mask; ///< 0x370
+    s32 counter; ///< 0x374
+    u8 unk378[8]; ///< 0x378
+    s32 dirIdx; ///< 0x380
+    f32 posLimit; ///< 0x384
+    s32 stepNum; ///< 0x388
+    u8 unk38c[8]; ///< 0x38C
+    f32 vecY; ///< 0x394
+    s32 sinY; ///< 0x398
+    u8 unk39c[8]; ///< 0x39C
+    f32 vecZ; ///< 0x3A4
+    s32 dirX; ///< 0x3A8
+    u8 unk3ac[4]; ///< 0x3AC
+    s64 vecXy; ///< 0x3B0
+    s32 dirY; ///< 0x3B8
+    u8 unk3bc[4]; ///< 0x3BC
+    f32 posX; ///< 0x3C0
+    f32 posY; ///< 0x3C4
+    f32 posZ; ///< 0x3C8
+    u8 unk3cc[20]; ///< 0x3CC
+    s8 isAuto; ///< 0x3E0
+    u8 unk3e1[1]; ///< 0x3E1
+    s8 isLoop; ///< 0x3E2
+    u8 unk3e3[13]; ///< 0x3E3
+    f32 dstX; ///< 0x3F0
+    f32 dstY; ///< 0x3F4
+    f32 dstZ; ///< 0x3F8
+    u8 unk3fc[4]; ///< 0x3FC
+    f32 velX; ///< 0x400
+    f32 velY; ///< 0x404
+    f32 velZ; ///< 0x408
+    u8 unk40c[116]; ///< 0x40C
+    gfdEPL *pEpl; ///< 0x480
+    gfdNode *pNode; ///< 0x488
+    u8 unk490[16]; ///< 0x490
+    sndAppPlayer *pSndPlayer; ///< 0x4A0
+    u8 unk4a8[8]; ///< 0x4A8
+    f32 targetX; ///< 0x4B0
+    f32 targetY; ///< 0x4B4
+    f32 targetZ; ///< 0x4B8
+    u8 unk4bc[4]; ///< 0x4BC
+    s64 pSprWork; ///< 0x4C0
+    u8 stickActive; ///< 0x4C8
+    s8 isRun; ///< 0x4C9
+    s8 isPaused; ///< 0x4CA
+    s8 isShown; ///< 0x4CB
+    f32 animTime; ///< 0x4CC
+    f32 pulseTime; ///< 0x4D0
+    f32 timeTotal; ///< 0x4D4
+    f32 elapsed; ///< 0x4D8
+    s8 isWaiting; ///< 0x4DC
+    s8 isStop; ///< 0x4DD
+    u8 unk4de[14]; ///< 0x4DE
+    s32 slotA; ///< 0x4EC
+    s32 slotB; ///< 0x4F0
+    s32 slotC; ///< 0x4F4
+    s32 slotD; ///< 0x4F8
+    u8 unk4fc[6]; ///< 0x4FC
+    s8 hitCount; ///< 0x502
+    u8 unk503[13]; ///< 0x503
+    f32 moveX; ///< 0x510
+    f32 moveY; ///< 0x514
+    f32 moveZ; ///< 0x518
+    f32 moveSpd; ///< 0x51C
+} fldOverlayState;
+SIZE_ASSERT(fldOverlayState, 1312);
+OFFSET_ASSERT(fldOverlayState, unk0, 0);
+OFFSET_ASSERT(fldOverlayState, isActive, 64);
+OFFSET_ASSERT(fldOverlayState, isReset, 65);
+OFFSET_ASSERT(fldOverlayState, unk42, 66);
+OFFSET_ASSERT(fldOverlayState, timerCur, 68);
+OFFSET_ASSERT(fldOverlayState, unk48, 72);
+OFFSET_ASSERT(fldOverlayState, isDone, 74);
+OFFSET_ASSERT(fldOverlayState, unk4b, 75);
+OFFSET_ASSERT(fldOverlayState, rateCur, 76);
+OFFSET_ASSERT(fldOverlayState, unk50, 80);
+OFFSET_ASSERT(fldOverlayState, isVisible, 84);
+OFFSET_ASSERT(fldOverlayState, unk55, 85);
+OFFSET_ASSERT(fldOverlayState, state, 88);
+OFFSET_ASSERT(fldOverlayState, subState, 92);
+OFFSET_ASSERT(fldOverlayState, mode, 96);
+OFFSET_ASSERT(fldOverlayState, rotRad, 100);
+OFFSET_ASSERT(fldOverlayState, rotDeg, 104);
+OFFSET_ASSERT(fldOverlayState, speed, 108);
+OFFSET_ASSERT(fldOverlayState, rangeMin, 112);
+OFFSET_ASSERT(fldOverlayState, rangeMax, 116);
+OFFSET_ASSERT(fldOverlayState, tgtX, 120);
+OFFSET_ASSERT(fldOverlayState, tgtY, 124);
+OFFSET_ASSERT(fldOverlayState, animId, 128);
+OFFSET_ASSERT(fldOverlayState, frameCount, 132);
+OFFSET_ASSERT(fldOverlayState, unk88, 136);
+OFFSET_ASSERT(fldOverlayState, prevRotRad, 140);
+OFFSET_ASSERT(fldOverlayState, stateKey, 144);
+OFFSET_ASSERT(fldOverlayState, unk98, 152);
+OFFSET_ASSERT(fldOverlayState, calState, 784);
+OFFSET_ASSERT(fldOverlayState, hasCal, 788);
+OFFSET_ASSERT(fldOverlayState, calFlags, 792);
+OFFSET_ASSERT(fldOverlayState, calCount, 796);
+OFFSET_ASSERT(fldOverlayState, unk320, 800);
+OFFSET_ASSERT(fldOverlayState, scaleX, 816);
+OFFSET_ASSERT(fldOverlayState, scaleY, 820);
+OFFSET_ASSERT(fldOverlayState, scaleZ, 824);
+OFFSET_ASSERT(fldOverlayState, unk33c, 828);
+OFFSET_ASSERT(fldOverlayState, isMoving, 832);
+OFFSET_ASSERT(fldOverlayState, unk341, 833);
+OFFSET_ASSERT(fldOverlayState, isInit, 835);
+OFFSET_ASSERT(fldOverlayState, unk344, 836);
+OFFSET_ASSERT(fldOverlayState, mask, 880);
+OFFSET_ASSERT(fldOverlayState, counter, 884);
+OFFSET_ASSERT(fldOverlayState, unk378, 888);
+OFFSET_ASSERT(fldOverlayState, dirIdx, 896);
+OFFSET_ASSERT(fldOverlayState, posLimit, 900);
+OFFSET_ASSERT(fldOverlayState, stepNum, 904);
+OFFSET_ASSERT(fldOverlayState, unk38c, 908);
+OFFSET_ASSERT(fldOverlayState, vecY, 916);
+OFFSET_ASSERT(fldOverlayState, sinY, 920);
+OFFSET_ASSERT(fldOverlayState, unk39c, 924);
+OFFSET_ASSERT(fldOverlayState, vecZ, 932);
+OFFSET_ASSERT(fldOverlayState, dirX, 936);
+OFFSET_ASSERT(fldOverlayState, unk3ac, 940);
+OFFSET_ASSERT(fldOverlayState, vecXy, 944);
+OFFSET_ASSERT(fldOverlayState, dirY, 952);
+OFFSET_ASSERT(fldOverlayState, unk3bc, 956);
+OFFSET_ASSERT(fldOverlayState, posX, 960);
+OFFSET_ASSERT(fldOverlayState, posY, 964);
+OFFSET_ASSERT(fldOverlayState, posZ, 968);
+OFFSET_ASSERT(fldOverlayState, unk3cc, 972);
+OFFSET_ASSERT(fldOverlayState, isAuto, 992);
+OFFSET_ASSERT(fldOverlayState, unk3e1, 993);
+OFFSET_ASSERT(fldOverlayState, isLoop, 994);
+OFFSET_ASSERT(fldOverlayState, unk3e3, 995);
+OFFSET_ASSERT(fldOverlayState, dstX, 1008);
+OFFSET_ASSERT(fldOverlayState, dstY, 1012);
+OFFSET_ASSERT(fldOverlayState, dstZ, 1016);
+OFFSET_ASSERT(fldOverlayState, unk3fc, 1020);
+OFFSET_ASSERT(fldOverlayState, velX, 1024);
+OFFSET_ASSERT(fldOverlayState, velY, 1028);
+OFFSET_ASSERT(fldOverlayState, velZ, 1032);
+OFFSET_ASSERT(fldOverlayState, unk40c, 1036);
+OFFSET_ASSERT(fldOverlayState, pEpl, 1152);
+OFFSET_ASSERT(fldOverlayState, pNode, 1160);
+OFFSET_ASSERT(fldOverlayState, unk490, 1168);
+OFFSET_ASSERT(fldOverlayState, pSndPlayer, 1184);
+OFFSET_ASSERT(fldOverlayState, unk4a8, 1192);
+OFFSET_ASSERT(fldOverlayState, targetX, 1200);
+OFFSET_ASSERT(fldOverlayState, targetY, 1204);
+OFFSET_ASSERT(fldOverlayState, targetZ, 1208);
+OFFSET_ASSERT(fldOverlayState, unk4bc, 1212);
+OFFSET_ASSERT(fldOverlayState, pSprWork, 1216);
+OFFSET_ASSERT(fldOverlayState, stickActive, 1224);
+OFFSET_ASSERT(fldOverlayState, isRun, 1225);
+OFFSET_ASSERT(fldOverlayState, isPaused, 1226);
+OFFSET_ASSERT(fldOverlayState, isShown, 1227);
+OFFSET_ASSERT(fldOverlayState, animTime, 1228);
+OFFSET_ASSERT(fldOverlayState, pulseTime, 1232);
+OFFSET_ASSERT(fldOverlayState, timeTotal, 1236);
+OFFSET_ASSERT(fldOverlayState, elapsed, 1240);
+OFFSET_ASSERT(fldOverlayState, isWaiting, 1244);
+OFFSET_ASSERT(fldOverlayState, isStop, 1245);
+OFFSET_ASSERT(fldOverlayState, unk4de, 1246);
+OFFSET_ASSERT(fldOverlayState, slotA, 1260);
+OFFSET_ASSERT(fldOverlayState, slotB, 1264);
+OFFSET_ASSERT(fldOverlayState, slotC, 1268);
+OFFSET_ASSERT(fldOverlayState, slotD, 1272);
+OFFSET_ASSERT(fldOverlayState, unk4fc, 1276);
+OFFSET_ASSERT(fldOverlayState, hitCount, 1282);
+OFFSET_ASSERT(fldOverlayState, unk503, 1283);
+OFFSET_ASSERT(fldOverlayState, moveX, 1296);
+OFFSET_ASSERT(fldOverlayState, moveY, 1300);
+OFFSET_ASSERT(fldOverlayState, moveZ, 1304);
+OFFSET_ASSERT(fldOverlayState, moveSpd, 1308);
 
-struct fldOverlayState_tag
+/// Size 0x330.
+typedef struct fldTriangleSet_tag
 {
-    u8 unk0[64];
-    u8 isActive;
-    u8 unk41[35];
-    f32 rotRad;
-    u8 unk68[40];
-    s64 stateKey;
-    u8 unk98[632];
-    s32 calState;
-    u8 unk314[132];
-    s32 sinY;
-    u8 unk39c[12];
-    s32 dirX;
-    u8 unk3ac[4];
-    s64 vecXy;
-    s32 dirY;
-    u8 unk3bc[4];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    u8 unk3cc[244];
-    s64 pSprWork;
-    u8 stickActive;
-    u8 unk4c9[71];
-    f32 moveX;
-    f32 moveY;
-    f32 moveZ;
-    f32 moveSpd;
-};
-SIZE_ASSERT(fldOverlayState_tag, 1312);
-OFFSET_ASSERT(fldOverlayState_tag, unk0, 0);
-OFFSET_ASSERT(fldOverlayState_tag, isActive, 64);
-OFFSET_ASSERT(fldOverlayState_tag, unk41, 65);
-OFFSET_ASSERT(fldOverlayState_tag, rotRad, 100);
-OFFSET_ASSERT(fldOverlayState_tag, unk68, 104);
-OFFSET_ASSERT(fldOverlayState_tag, stateKey, 144);
-OFFSET_ASSERT(fldOverlayState_tag, unk98, 152);
-OFFSET_ASSERT(fldOverlayState_tag, calState, 784);
-OFFSET_ASSERT(fldOverlayState_tag, unk314, 788);
-OFFSET_ASSERT(fldOverlayState_tag, sinY, 920);
-OFFSET_ASSERT(fldOverlayState_tag, unk39c, 924);
-OFFSET_ASSERT(fldOverlayState_tag, dirX, 936);
-OFFSET_ASSERT(fldOverlayState_tag, unk3ac, 940);
-OFFSET_ASSERT(fldOverlayState_tag, vecXy, 944);
-OFFSET_ASSERT(fldOverlayState_tag, dirY, 952);
-OFFSET_ASSERT(fldOverlayState_tag, unk3bc, 956);
-OFFSET_ASSERT(fldOverlayState_tag, posX, 960);
-OFFSET_ASSERT(fldOverlayState_tag, posY, 964);
-OFFSET_ASSERT(fldOverlayState_tag, posZ, 968);
-OFFSET_ASSERT(fldOverlayState_tag, unk3cc, 972);
-OFFSET_ASSERT(fldOverlayState_tag, pSprWork, 1216);
-OFFSET_ASSERT(fldOverlayState_tag, stickActive, 1224);
-OFFSET_ASSERT(fldOverlayState_tag, unk4c9, 1225);
-OFFSET_ASSERT(fldOverlayState_tag, moveX, 1296);
-OFFSET_ASSERT(fldOverlayState_tag, moveY, 1300);
-OFFSET_ASSERT(fldOverlayState_tag, moveZ, 1304);
-OFFSET_ASSERT(fldOverlayState_tag, moveSpd, 1308);
-
-struct fldTriangleSet_tag
-{
-    u8 unk0[800];
-    s64 pTriangles;
-    s32 triNum;
-    u8 pad_32c[4];
-};
-SIZE_ASSERT(fldTriangleSet_tag, 816);
-OFFSET_ASSERT(fldTriangleSet_tag, unk0, 0);
-OFFSET_ASSERT(fldTriangleSet_tag, pTriangles, 800);
-OFFSET_ASSERT(fldTriangleSet_tag, triNum, 808);
+    u8 unk0[800]; ///< 0x0
+    s64 pTriangles; ///< 0x320
+    s32 triNum; ///< 0x328
+    u8 pad_32c[4]; ///< 0x32C
+} fldTriangleSet;
+SIZE_ASSERT(fldTriangleSet, 816);
+OFFSET_ASSERT(fldTriangleSet, unk0, 0);
+OFFSET_ASSERT(fldTriangleSet, pTriangles, 800);
+OFFSET_ASSERT(fldTriangleSet, triNum, 808);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldFishingSceneRelease(gfdTask_tag *a0);
-gfdTask_tag *fldBattingSceneCreate(gfdTask_tag *a0, fldListNode_tag *a1);
+s64 fldFishingSceneRelease(gfdTask *a0);
+gfdTask *fldBattingSceneCreate(gfdTask *a0, fldListNode *a1);
 void subParticleSpawn(s64 a0, s32 a1);
-void fldCameraUpdateSceneView(fldCameraView_tag *a0);
-s64 subHandNodeUpdate(fldHandOwner_tag *a0, fldHandPose_tag *a1);
-void subOverlaySpriteUpdate(fldOverlayState_tag *a0);
-s64 subTriangleLineHit(fldTriangleSet_tag *a0, f32 *a1, f32 *a2, f32 *a3, f32 *a4, bool *a5);
+void fldCameraUpdateSceneView(fldCameraView *a0);
+s64 subHandNodeUpdate(fldHandOwner *a0, fldHandPose *a1);
+void subOverlaySpriteUpdate(fldOverlayState *a0);
+s64 subTriangleLineHit(fldTriangleSet *a0, f32 *a1, f32 *a2, f32 *a3, f32 *a4, bool *a5);
 s64 subSpriteInitAt(sprWork_s *a0, s32 a1, f32 a2, f32 a3);
 void subSpriteInitQuad(sprWork_s *a0, s64 a1, s64 a2, f32 *a3, f32 *a4, f32 *a5, f32 *a6, u32 a7, f32 a8);
 void fldFishingSpriteInitQuadColor(sprWork_s *a0, s64 a1, f32 *a2, u32 a3);
-s64 sprMainInitSpriteQuad(sprWork_s *a0, s32 a1, u32 a2, sprVec2_tag *a3, sprVec2_tag *a4, sprVec2_tag *a5, sprVec2_tag *a6, sprVec2_tag *a7, f32 a8, u32 a9, char a10, char a11, char a12);
+s64 sprMainInitSpriteQuad(sprWork_s *a0, s32 a1, u32 a2, sprVec2 *a3, sprVec2 *a4, sprVec2 *a5, sprVec2 *a6, sprVec2 *a7, f32 a8, u32 a9, char a10, char a11, char a12);
 void fldFishingSpriteInitQuadScaled(sprWork_s *a0, s32 a1, f32 *a2, f32 a3);
 void fldFishingSpriteInitQuadPair(sprWork_s *a0, s32 a1, u32 a2, f32 *a3, f32 *a4, u32 a5, f32 a6);
 void subSpriteInitQuadEx(sprWork_s *a0, s32 a1, u32 a2, f32 *a3, f32 *a4, f32 *a5, f32 *a6, f32 *a7, f32 a8, u32 a9, char a10, char a11);
 s64 subRenderG4Scaled(s64 a1, s64 a1_, s64 a3, s64 a4, s64 a5);
 f64 fldFishingQuadWipeRender(s64 a1);
-void subFishingInit(fldSelectHolder_tag *a0);
-u32 *subListViewInit(fldListState_tag *a0, fldListSource_tag *a1);
-s64 fldFishingTaskUpdate(gfdTask_tag *a0);
-gfdTask_tag *fldFishingSceneCreate(gfdTask_tag *a0, fldListNode_tag *a1);
+void subFishingInit(fldSelectHolder *a0);
+u32 *subListViewInit(fldListState *a0, fldListSource *a1);
+s64 fldFishingTaskUpdate(gfdTask *a0);
+gfdTask *fldFishingSceneCreate(gfdTask *a0, fldListNode *a1);
 s64 subGetTableField(s32 field, u32 id);
 s64 subGetDataTable(void);
 s64 subGetWeatherIndex(s64 a1);
-bool fldFishingCheckEntryTypes(fldFishingSceneState_tag *a0);
-void fldFishingFishInit(fldFishingSceneNode_tag *a0, fldFishingSceneMesh_tag *a1, s32 a2);
-s64 fldFishingFishSlotUpdate(fldFishingSceneNode_tag *a0);
+bool fldFishingCheckEntryTypes(fldFishingSceneState *a0);
+void fldFishingFishInit(fldFishingSceneNode *a0, fldFishingSceneMesh *a1, s32 a2);
+s64 fldFishingFishSlotUpdate(fldFishingSceneNode *a0);
 #ifdef __cplusplus
 }
 #endif

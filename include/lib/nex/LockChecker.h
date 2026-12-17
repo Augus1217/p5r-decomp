@@ -4,10 +4,11 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct LockChecker
+class LockChecker
 {
+public:
     // layout unknown: no IDB struct
-    void operator=(nn_nex_LockChecker const&a0);
+    void operator=(nn::nex::LockChecker const&a0);
     ~LockChecker();
 };
 } }

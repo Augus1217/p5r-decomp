@@ -4,29 +4,36 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace session { 
-struct CreateSessionSetting
+/// Size 0x10.
+class CreateSessionSetting
 {
-    s64 m_unk0;
-    u8 m_unk8[4];
-    u16 m_unkc;
-    u8 m_unke;
-    u8 m_unkf[1];
+public:
+    s64 m_pVtbl; ///< 0x0
+    s16 m_gameMode; ///< 0x8
+    s8 m_isVisible; ///< 0xA
+    u8 m_unkb[1]; ///< 0xB
+    u16 m_participantLimit; ///< 0xC
+    u8 m_isEnabled; ///< 0xE
+    u8 m_unkf[1]; ///< 0xF
+
+    CreateSessionSetting();
     ~CreateSessionSetting();
     void SetMinParticipantNum(unsigned short a0);
-    u64 SetMaxParticipantNum(unsigned short a0);
-    void Reset();
-    void Trace(unsigned long a0) const;
-    CreateSessionSetting();
     s64 GetMinParticipantNum() const;
     s64 IsSetMinParticipantNum() const;
+    u64 SetMaxParticipantNum(unsigned short a0);
     s64 GetMaxParticipantNum() const;
     s64 IsSetMaxParticipantNum() const;
-    void Copy(nn_pia_session_CreateSessionSetting const&a0);
+    void Copy(nn::pia::session::CreateSessionSetting const&a0);
+    void Reset();
+    void Trace(unsigned long a0) const;
 };
 } } }
-SIZE_ASSERT(nn_pia_session_CreateSessionSetting, 16);
-OFFSET_ASSERT(nn_pia_session_CreateSessionSetting, m_unk0, 0);
-OFFSET_ASSERT(nn_pia_session_CreateSessionSetting, m_unk8, 8);
-OFFSET_ASSERT(nn_pia_session_CreateSessionSetting, m_unkc, 12);
-OFFSET_ASSERT(nn_pia_session_CreateSessionSetting, m_unke, 14);
-OFFSET_ASSERT(nn_pia_session_CreateSessionSetting, m_unkf, 15);
+SIZE_ASSERT(nn::pia::session::CreateSessionSetting, 16);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_pVtbl, 0);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_gameMode, 8);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_isVisible, 10);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_unkb, 11);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_participantLimit, 12);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_isEnabled, 14);
+OFFSET_ASSERT(nn::pia::session::CreateSessionSetting, m_unkf, 15);

@@ -3,8 +3,9 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlVoicePlayer
+class btlVoicePlayer
 {
+public:
     // layout unknown: no IDB struct
     ~btlVoicePlayer();
     void PlayStart();
@@ -42,7 +43,7 @@ struct btlVoicePlayer
     void PlayCounter();
     void PlayReflect();
     void PlayAbsorb();
-    static s64 PlayBadStatus(btl_Package*a0);
+    static s64 PlayBadStatus(btl::Package *a0);
     void PlayCutIn();
     void PlayIdle();
     void PlayExtra();

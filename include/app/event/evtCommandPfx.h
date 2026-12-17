@@ -3,183 +3,199 @@
 #include "types.h"
 #include "forward.h"
 
-struct evtBlendReadState_tag
+/// Size 0x40.
+typedef struct evtBlendReadState_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtBlendReadState_tag, 64);
-OFFSET_ASSERT(evtBlendReadState_tag, unk0, 0);
-OFFSET_ASSERT(evtBlendReadState_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtBlendReadState;
+SIZE_ASSERT(evtBlendReadState, 64);
+OFFSET_ASSERT(evtBlendReadState, unk0, 0);
+OFFSET_ASSERT(evtBlendReadState, pRecord, 56);
 
-struct evtCommandArgPfx_tag
+/// Size 0x40.
+typedef struct evtCommandArgPfx_tag
 {
-    u8 unk0[16];
-    s64 pFileWork;
-    u8 unk18[4];
-    s32 pfxIndex;
-    evtCommandDataPfx_tag *pData;
-    evtPfxArg_tag *pCommonWork;
-    u8 unk30[8];
-    s64 pWork;
-};
-SIZE_ASSERT(evtCommandArgPfx_tag, 64);
-OFFSET_ASSERT(evtCommandArgPfx_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandArgPfx_tag, pFileWork, 16);
-OFFSET_ASSERT(evtCommandArgPfx_tag, unk18, 24);
-OFFSET_ASSERT(evtCommandArgPfx_tag, pfxIndex, 28);
-OFFSET_ASSERT(evtCommandArgPfx_tag, pData, 32);
-OFFSET_ASSERT(evtCommandArgPfx_tag, pCommonWork, 40);
-OFFSET_ASSERT(evtCommandArgPfx_tag, unk30, 48);
-OFFSET_ASSERT(evtCommandArgPfx_tag, pWork, 56);
+    u8 unk0[16]; ///< 0x0
+    s64 pFileWork; ///< 0x10
+    u8 unk18[4]; ///< 0x18
+    s32 pfxIndex; ///< 0x1C
+    evtCommandDataPfx *pData; ///< 0x20
+    evtPfxArg *pCommonWork; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    s64 pWork; ///< 0x38
+} evtCommandArgPfx;
+SIZE_ASSERT(evtCommandArgPfx, 64);
+OFFSET_ASSERT(evtCommandArgPfx, unk0, 0);
+OFFSET_ASSERT(evtCommandArgPfx, pFileWork, 16);
+OFFSET_ASSERT(evtCommandArgPfx, unk18, 24);
+OFFSET_ASSERT(evtCommandArgPfx, pfxIndex, 28);
+OFFSET_ASSERT(evtCommandArgPfx, pData, 32);
+OFFSET_ASSERT(evtCommandArgPfx, pCommonWork, 40);
+OFFSET_ASSERT(evtCommandArgPfx, unk30, 48);
+OFFSET_ASSERT(evtCommandArgPfx, pWork, 56);
 
-struct evtCommandDataPfx_tag
+/// Size 0x40.
+typedef struct evtCommandDataPfx_tag
 {
-    u8 unk0[20];
-    s32 startFrame;
-    s32 duration;
-    u8 unk1c[28];
-    s64 pParam;
-};
-SIZE_ASSERT(evtCommandDataPfx_tag, 64);
-OFFSET_ASSERT(evtCommandDataPfx_tag, unk0, 0);
-OFFSET_ASSERT(evtCommandDataPfx_tag, startFrame, 20);
-OFFSET_ASSERT(evtCommandDataPfx_tag, duration, 24);
-OFFSET_ASSERT(evtCommandDataPfx_tag, unk1c, 28);
-OFFSET_ASSERT(evtCommandDataPfx_tag, pParam, 56);
+    s32 pfxId; ///< 0x0
+    u8 unk4[16]; ///< 0x4
+    s32 startFrame; ///< 0x14
+    s32 duration; ///< 0x18
+    u8 unk1c[28]; ///< 0x1C
+    s64 pParam; ///< 0x38
+} evtCommandDataPfx;
+SIZE_ASSERT(evtCommandDataPfx, 64);
+OFFSET_ASSERT(evtCommandDataPfx, pfxId, 0);
+OFFSET_ASSERT(evtCommandDataPfx, unk4, 4);
+OFFSET_ASSERT(evtCommandDataPfx, startFrame, 20);
+OFFSET_ASSERT(evtCommandDataPfx, duration, 24);
+OFFSET_ASSERT(evtCommandDataPfx, unk1c, 28);
+OFFSET_ASSERT(evtCommandDataPfx, pParam, 56);
 
-struct evtLetterBoxParseState_tag
+/// Size 0x40.
+typedef struct evtLetterBoxParseState_tag
 {
-    u8 unk0[56];
-    s64 pParams;
-};
-SIZE_ASSERT(evtLetterBoxParseState_tag, 64);
-OFFSET_ASSERT(evtLetterBoxParseState_tag, unk0, 0);
-OFFSET_ASSERT(evtLetterBoxParseState_tag, pParams, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pParams; ///< 0x38
+} evtLetterBoxParseState;
+SIZE_ASSERT(evtLetterBoxParseState, 64);
+OFFSET_ASSERT(evtLetterBoxParseState, unk0, 0);
+OFFSET_ASSERT(evtLetterBoxParseState, pParams, 56);
 
-struct evtMiscBlendRecordParam_tag
+/// Size 0x40.
+typedef struct evtMiscBlendRecordParam_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscBlendRecordParam_tag, 64);
-OFFSET_ASSERT(evtMiscBlendRecordParam_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscBlendRecordParam_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscBlendRecordParam;
+SIZE_ASSERT(evtMiscBlendRecordParam, 64);
+OFFSET_ASSERT(evtMiscBlendRecordParam, unk0, 0);
+OFFSET_ASSERT(evtMiscBlendRecordParam, pRecord, 56);
 
-struct evtMiscEffectRecordParam_tag
+/// Size 0x40.
+typedef struct evtMiscEffectRecordParam_tag
 {
-    u8 unk0[56];
-    s64 pRecord;
-};
-SIZE_ASSERT(evtMiscEffectRecordParam_tag, 64);
-OFFSET_ASSERT(evtMiscEffectRecordParam_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscEffectRecordParam_tag, pRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pRecord; ///< 0x38
+} evtMiscEffectRecordParam;
+SIZE_ASSERT(evtMiscEffectRecordParam, 64);
+OFFSET_ASSERT(evtMiscEffectRecordParam, unk0, 0);
+OFFSET_ASSERT(evtMiscEffectRecordParam, pRecord, 56);
 
-struct evtMiscTextureWriteSrc_tag
+/// Size 0x40.
+typedef struct evtMiscTextureWriteSrc_tag
 {
-    u8 unk0[56];
-    s64 pTextureRecord;
-};
-SIZE_ASSERT(evtMiscTextureWriteSrc_tag, 64);
-OFFSET_ASSERT(evtMiscTextureWriteSrc_tag, unk0, 0);
-OFFSET_ASSERT(evtMiscTextureWriteSrc_tag, pTextureRecord, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pTextureRecord; ///< 0x38
+} evtMiscTextureWriteSrc;
+SIZE_ASSERT(evtMiscTextureWriteSrc, 64);
+OFFSET_ASSERT(evtMiscTextureWriteSrc, unk0, 0);
+OFFSET_ASSERT(evtMiscTextureWriteSrc, pTextureRecord, 56);
 
-struct evtMoverPfxCursor_tag
+/// Size 0x11C.
+typedef struct evtMoverPfxCursor_tag
 {
-    u8 unk0[280];
-    s32 curFrame;
-};
-SIZE_ASSERT(evtMoverPfxCursor_tag, 284);
-OFFSET_ASSERT(evtMoverPfxCursor_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverPfxCursor_tag, curFrame, 280);
+    u8 unk0[280]; ///< 0x0
+    s32 curFrame; ///< 0x118
+} evtMoverPfxCursor;
+SIZE_ASSERT(evtMoverPfxCursor, 284);
+OFFSET_ASSERT(evtMoverPfxCursor, unk0, 0);
+OFFSET_ASSERT(evtMoverPfxCursor, curFrame, 280);
 
-struct evtMoverPfxFields_tag
+/// Size 0x10.
+typedef struct evtMoverPfxFields_tag
 {
-    u8 unk0[8];
-    s64 pMover;
-};
-SIZE_ASSERT(evtMoverPfxFields_tag, 16);
-OFFSET_ASSERT(evtMoverPfxFields_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverPfxFields_tag, pMover, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pMover; ///< 0x8
+} evtMoverPfxFields;
+SIZE_ASSERT(evtMoverPfxFields, 16);
+OFFSET_ASSERT(evtMoverPfxFields, unk0, 0);
+OFFSET_ASSERT(evtMoverPfxFields, pMover, 8);
 
-struct evtMoverPfxRange_tag
+/// Size 0x1C.
+typedef struct evtMoverPfxRange_tag
 {
-    u8 unk0[20];
-    s32 startFrame;
-    s32 frameCount;
-};
-SIZE_ASSERT(evtMoverPfxRange_tag, 28);
-OFFSET_ASSERT(evtMoverPfxRange_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverPfxRange_tag, startFrame, 20);
-OFFSET_ASSERT(evtMoverPfxRange_tag, frameCount, 24);
+    u8 unk0[20]; ///< 0x0
+    s32 startFrame; ///< 0x14
+    s32 frameCount; ///< 0x18
+} evtMoverPfxRange;
+SIZE_ASSERT(evtMoverPfxRange, 28);
+OFFSET_ASSERT(evtMoverPfxRange, unk0, 0);
+OFFSET_ASSERT(evtMoverPfxRange, startFrame, 20);
+OFFSET_ASSERT(evtMoverPfxRange, frameCount, 24);
 
-struct evtMoverPfx_tag
+/// Size 0x40.
+typedef struct evtMoverPfx_tag
 {
-    u8 unk0[28];
-    s32 pfxIndex;
-    evtMoverPfxRange_tag *pRange;
-    evtMoverPfxCursor_tag *pCursor;
-    u8 unk30[8];
-    evtMoverPfxFields_tag *pFields;
-};
-SIZE_ASSERT(evtMoverPfx_tag, 64);
-OFFSET_ASSERT(evtMoverPfx_tag, unk0, 0);
-OFFSET_ASSERT(evtMoverPfx_tag, pfxIndex, 28);
-OFFSET_ASSERT(evtMoverPfx_tag, pRange, 32);
-OFFSET_ASSERT(evtMoverPfx_tag, pCursor, 40);
-OFFSET_ASSERT(evtMoverPfx_tag, unk30, 48);
-OFFSET_ASSERT(evtMoverPfx_tag, pFields, 56);
+    u8 unk0[28]; ///< 0x0
+    s32 pfxIndex; ///< 0x1C
+    evtMoverPfxRange *pRange; ///< 0x20
+    evtMoverPfxCursor *pCursor; ///< 0x28
+    u8 unk30[8]; ///< 0x30
+    evtMoverPfxFields *pFields; ///< 0x38
+} evtMoverPfx;
+SIZE_ASSERT(evtMoverPfx, 64);
+OFFSET_ASSERT(evtMoverPfx, unk0, 0);
+OFFSET_ASSERT(evtMoverPfx, pfxIndex, 28);
+OFFSET_ASSERT(evtMoverPfx, pRange, 32);
+OFFSET_ASSERT(evtMoverPfx, pCursor, 40);
+OFFSET_ASSERT(evtMoverPfx, unk30, 48);
+OFFSET_ASSERT(evtMoverPfx, pFields, 56);
 
-struct evtPfxArg_tag
+/// Size 0x11C.
+typedef struct evtPfxArg_tag
 {
-    u8 unk0[280];
-    s32 frame;
-};
-SIZE_ASSERT(evtPfxArg_tag, 284);
-OFFSET_ASSERT(evtPfxArg_tag, unk0, 0);
-OFFSET_ASSERT(evtPfxArg_tag, frame, 280);
+    u8 unk0[280]; ///< 0x0
+    s32 frame; ///< 0x118
+} evtPfxArg;
+SIZE_ASSERT(evtPfxArg, 284);
+OFFSET_ASSERT(evtPfxArg, unk0, 0);
+OFFSET_ASSERT(evtPfxArg, frame, 280);
 
-struct evtPfxInitTarget_tag
+/// Size 0x40.
+typedef struct evtPfxInitTarget_tag
 {
-    u8 unk0[56];
-    s64 pFields;
-};
-SIZE_ASSERT(evtPfxInitTarget_tag, 64);
-OFFSET_ASSERT(evtPfxInitTarget_tag, unk0, 0);
-OFFSET_ASSERT(evtPfxInitTarget_tag, pFields, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pFields; ///< 0x38
+} evtPfxInitTarget;
+SIZE_ASSERT(evtPfxInitTarget, 64);
+OFFSET_ASSERT(evtPfxInitTarget, unk0, 0);
+OFFSET_ASSERT(evtPfxInitTarget, pFields, 56);
 
-struct evtRenderInitTarget_tag
+/// Size 0x40.
+typedef struct evtRenderInitTarget_tag
 {
-    u8 unk0[56];
-    s64 pFields;
-};
-SIZE_ASSERT(evtRenderInitTarget_tag, 64);
-OFFSET_ASSERT(evtRenderInitTarget_tag, unk0, 0);
-OFFSET_ASSERT(evtRenderInitTarget_tag, pFields, 56);
+    u8 unk0[56]; ///< 0x0
+    s64 pFields; ///< 0x38
+} evtRenderInitTarget;
+SIZE_ASSERT(evtRenderInitTarget, 64);
+OFFSET_ASSERT(evtRenderInitTarget, unk0, 0);
+OFFSET_ASSERT(evtRenderInitTarget, pFields, 56);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtCommandRequestPfxShape(evtCommandArgPfx_tag *a0);
-bool evtMoverPfxUpdate(evtMoverPfx_tag *a0);
-void evtMoverPfxDestroy(evtMoverPfx_tag *a0);
-void evtEnvInitDefaults(s64 a0, evtCmdWork_tag *a1);
-s64 evtParamReadRecord(evtCmdWork_tag *a0, void *a1, s64 a2);
-void evtMiscWriteEffectRecord(void *a0, evtMiscEffectRecordParam_tag *a1, char a2);
-s64 evtCommandRequestPfxFilter(evtCommandArgPfx_tag *a0);
-bool evtMoverPfxUpdateSmooth(evtMoverPfx_tag *a0);
-void evtMoverPfxReset(evtMoverPfx_tag *a0);
-void evtRenderInitDefaults(s64 a0, evtRenderInitTarget_tag *a1);
-s64 evtParamReadBlendRecord(evtBlendReadState_tag *a0, void *a1, s64 a2);
-void evtMiscWriteBlendRecord(void *a0, evtMiscBlendRecordParam_tag *a1, char a2);
-s64 evtCommandRequestPfxFlash(evtCommandArgPfx_tag *a0);
-bool evtCommandUpdatePfxFlash(evtCommandArgPfx_tag *a0);
-void evtMoverPfxDestroyAll(evtMoverPfx_tag *a0);
-void evtPfxInitDefaults(s64 a0, evtPfxInitTarget_tag *a1);
-s64 evtLetterBoxParseParams(evtLetterBoxParseState_tag *a0, void *a1, s64 a2);
-void evtMiscWriteTextureRecord(void *a0, evtMiscTextureWriteSrc_tag *a1, char a2);
+s64 evtCommandRequestPfxShape(evtCommandArgPfx *a0);
+bool evtMoverPfxUpdate(evtMoverPfx *a0);
+void evtMoverPfxDestroy(evtMoverPfx *a0);
+void evtEnvInitDefaults(s64 a0, evtCmdWork *a1);
+s64 evtParamReadRecord(evtCmdWork *a0, void *a1, s64 a2);
+void evtMiscWriteEffectRecord(void *a0, evtMiscEffectRecordParam *a1, char a2);
+s64 evtCommandRequestPfxFilter(evtCommandArgPfx *a0);
+bool evtMoverPfxUpdateSmooth(evtMoverPfx *a0);
+void evtMoverPfxReset(evtMoverPfx *a0);
+void evtRenderInitDefaults(s64 a0, evtRenderInitTarget *a1);
+s64 evtParamReadBlendRecord(evtBlendReadState *a0, void *a1, s64 a2);
+void evtMiscWriteBlendRecord(void *a0, evtMiscBlendRecordParam *a1, char a2);
+s64 evtCommandRequestPfxFlash(evtCommandArgPfx *a0);
+bool evtCommandUpdatePfxFlash(evtCommandArgPfx *a0);
+void evtMoverPfxDestroyAll(evtMoverPfx *a0);
+void evtPfxInitDefaults(s64 a0, evtPfxInitTarget *a1);
+s64 evtLetterBoxParseParams(evtLetterBoxParseState *a0, void *a1, s64 a2);
+void evtMiscWriteTextureRecord(void *a0, evtMiscTextureWriteSrc *a1, char a2);
 char evtCommandRequest_PFX_BLUR_DISTORT(evtCommandWork_s *work);
-bool evtCommandUpdatePfxWater(evtCommandArgPfx_tag *a0);
+bool evtCommandUpdatePfxWater(evtCommandArgPfx *a0);
 #ifdef __cplusplus
 }
 #endif

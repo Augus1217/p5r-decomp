@@ -4,15 +4,25 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct LeaveMeshJob
+/// Size 0x80.
+class LeaveMeshJob
 {
-    // layout unknown: no IDB struct
-    s64 RegisterExtraCallback(nn_pia_common_AsyncContext*context);
+public:
+    u8 m_unk8[120]; ///< 0x8
+
+    virtual void vf0();
+    virtual void vf1();
+    virtual void ResetState();
+    virtual void ExecuteCore();
+    virtual void CancelCleanup();
+    virtual void Trace(nn::pia::common::TraceFlag const&a0) const;
+    s64 RegisterExtraCallback(nn::pia::common::AsyncContext *context);
     LeaveMeshJob();
     ~LeaveMeshJob();
     s64 CheckDisconnectDone();
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
     s64 Destroy();
-    static s64 Create(nn_pia_common_HeapManager*a0);
+    static s64 Create(nn::pia::common::HeapManager *a0);
 };
 } } }
+SIZE_ASSERT(nn::pia::mesh::LeaveMeshJob, 128);
+OFFSET_ASSERT(nn::pia::mesh::LeaveMeshJob, m_unk8, 8);

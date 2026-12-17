@@ -3,43 +3,48 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlEventAllocInfo_tag
+/// Size 0x10.
+typedef struct btlEventAllocInfo_tag
 {
-    u8 unk0[8];
-    s64 pBuf;
-};
-SIZE_ASSERT(btlEventAllocInfo_tag, 16);
-OFFSET_ASSERT(btlEventAllocInfo_tag, unk0, 0);
-OFFSET_ASSERT(btlEventAllocInfo_tag, pBuf, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pBuf; ///< 0x8
+} btlEventAllocInfo;
+SIZE_ASSERT(btlEventAllocInfo, 16);
+OFFSET_ASSERT(btlEventAllocInfo, unk0, 0);
+OFFSET_ASSERT(btlEventAllocInfo, pBuf, 8);
 
-struct btlEventPointer_tag
+/// Size 0x20.
+typedef struct btlEventPointer_tag
 {
-    s64 pVtbl;
-    s64 pList;
-    btlEventAllocInfo_tag *pAllocInfo;
-    s64 pOwner;
-};
-SIZE_ASSERT(btlEventPointer_tag, 32);
-OFFSET_ASSERT(btlEventPointer_tag, pVtbl, 0);
-OFFSET_ASSERT(btlEventPointer_tag, pList, 8);
-OFFSET_ASSERT(btlEventPointer_tag, pAllocInfo, 16);
-OFFSET_ASSERT(btlEventPointer_tag, pOwner, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pList; ///< 0x8
+    btlEventAllocInfo *pAllocInfo; ///< 0x10
+    s64 pOwner; ///< 0x18
+} btlEventPointer;
+SIZE_ASSERT(btlEventPointer, 32);
+OFFSET_ASSERT(btlEventPointer, pVtbl, 0);
+OFFSET_ASSERT(btlEventPointer, pList, 8);
+OFFSET_ASSERT(btlEventPointer, pAllocInfo, 16);
+OFFSET_ASSERT(btlEventPointer, pOwner, 24);
 
-struct btlGuiListBase_tag
+/// Size 0x30.
+typedef struct btlGuiListBase_tag
 {
-    u8 unk0[16];
-    s64 pVtbl;
-    s64 pHead;
-    s64 pTail;
-    s64 pNext;
-};
-SIZE_ASSERT(btlGuiListBase_tag, 48);
-OFFSET_ASSERT(btlGuiListBase_tag, unk0, 0);
-OFFSET_ASSERT(btlGuiListBase_tag, pVtbl, 16);
-OFFSET_ASSERT(btlGuiListBase_tag, pHead, 24);
-OFFSET_ASSERT(btlGuiListBase_tag, pTail, 32);
-OFFSET_ASSERT(btlGuiListBase_tag, pNext, 40);
+    u64 *pLink; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pVtbl; ///< 0x10
+    s64 pHead; ///< 0x18
+    s64 pTail; ///< 0x20
+    s64 pNext; ///< 0x28
+} btlGuiListBase;
+SIZE_ASSERT(btlGuiListBase, 48);
+OFFSET_ASSERT(btlGuiListBase, pLink, 0);
+OFFSET_ASSERT(btlGuiListBase, unk8, 8);
+OFFSET_ASSERT(btlGuiListBase, pVtbl, 16);
+OFFSET_ASSERT(btlGuiListBase, pHead, 24);
+OFFSET_ASSERT(btlGuiListBase, pTail, 32);
+OFFSET_ASSERT(btlGuiListBase, pNext, 40);
 
 extern "C" {
-btlGuiListBase_tag *btlEventRefDestroy(btlGuiListBase_tag *result);
+btlGuiListBase *btlEventRefDestroy(btlGuiListBase *result);
 }

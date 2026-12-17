@@ -27,7 +27,7 @@ INCLUDE_ASM(Curl_multi_closed); // void Curl_multi_closed(struct Curl_easy *, in
 INCLUDE_ASM(curl_multi_setopt); // int curl_multi_setopt(struct Curl_multi *, int, ...)
 INCLUDE_ASM(curl_multi_timeout); // int curl_multi_timeout(struct Curl_multi *, __int64 *)
 INCLUDE_ASM(Curl_expire_remove_id); // curl_llist *Curl_expire_remove_id(curl_llist *multi, int id)
-INCLUDE_ASM(j_Curl_expire_remove_id); // curl_llist *j_curl_1136688(curl_llist *multi, int id)
+INCLUDE_ASM(j_Curl_expire_remove_id); // curl_llist *j_Curl_expire_remove_id(curl_llist *multi, int id)
 INCLUDE_ASM(Curl_multi_max_host_connections); // unsigned __int64 Curl_multi_max_host_connections(struct Curl_multi *)
 INCLUDE_ASM(Curl_connGetEasy); // __int64 Curl_connGetEasy(__int64 conn)
 INCLUDE_ASM(Curl_multi_content_length_penalty_size); // __int64 Curl_multi_content_length_penalty_size(struct Curl_multi *)

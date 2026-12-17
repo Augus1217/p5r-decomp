@@ -4,12 +4,21 @@
 #include "forward.h"
 
 namespace nn { namespace pia { namespace mesh { 
-struct ProcessJoinRequestJob
+/// Size 0xC0.
+class ProcessJoinRequestJob
 {
-    // layout unknown: no IDB struct
+public:
+    u8 m_unk8[184]; ///< 0x8
+
+    virtual void vf0();
+    virtual s64 Destroy();
+    virtual void ResetState();
+    virtual void ExecuteCore();
+    virtual void CancelCleanup();
+    virtual void Trace(nn::pia::common::TraceFlag const&a0) const;
     ProcessJoinRequestJob();
     ~ProcessJoinRequestJob();
-    s64 Destroy();
-    void Trace(nn_pia_common_TraceFlag const&a0) const;
 };
 } } }
+SIZE_ASSERT(nn::pia::mesh::ProcessJoinRequestJob, 192);
+OFFSET_ASSERT(nn::pia::mesh::ProcessJoinRequestJob, m_unk8, 8);

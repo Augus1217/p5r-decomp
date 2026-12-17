@@ -5,197 +5,204 @@
 #include "lib/nex/CallContext.h"
 
 namespace nn { namespace nex { 
+/// Size 0x10.
 template <class T0, class T1>
 struct AnyObjectHolder
 {
-    u8 m_unk0[8];
-    s64 m_unk8;
+    u8 m_unk0[8]; ///< 0x0
+    s64 m_pObject; ///< 0x8
 };
 } }
-SIZE_ASSERT(nn_nex_AnyObjectHolder, 16);
-OFFSET_ASSERT(nn_nex_AnyObjectHolder, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_AnyObjectHolder, m_unk8, 8);
+SIZE_ASSERT(nn::nex::AnyObjectHolder<>, 16);
+OFFSET_ASSERT(nn::nex::AnyObjectHolder<>, m_unk0, 0);
+OFFSET_ASSERT(nn::nex::AnyObjectHolder<>, m_pObject, 8);
 
 namespace nn { namespace nex { 
-struct JobTicketManagerLogin
+/// Size 0x400.
+class JobTicketManagerLogin
 {
-    s64 m_unk0;
-    u8 m_unk8[152];
-    s32 m_unka0;
-    u8 m_unka4[4];
-    s64 m_unka8;
-    s64 m_unkb0;
-    u8 m_unkb8[4];
-    u8 m_unkbc;
-    u8 m_unkbd[3];
-    s64 m_unkc0;
-    s32 m_unkc8;
-    u8 m_unkcc[4];
-    s64 m_unkd0;
-    s64 m_unkd8;
-    s64 m_unke0;
-    s64 m_unke8;
-    s64 m_unkf0;
-    s64 m_unkf8;
-    s64 m_unk100;
-    s64 m_unk108;
-    s64 m_unk110;
-    s64 m_unk118;
-    s64 m_unk120;
-    s32 m_unk128;
-    u8 m_unk12c[4];
-    s64 m_unk130;
-    s64 m_unk138;
-    u8 m_unk140[40];
-    s64 m_unk168;
-    s64 m_unk170;
-    s64 m_unk178;
-    s64 m_unk180;
-    u8 m_unk188[20];
-    s32 m_unk19c;
-    u8 m_unk1a0[112];
-    s64 m_unk210;
-    u8 m_unk218[48];
-    s64 m_unk248;
-    u8 m_unk250[4];
-    u8 m_unk254;
-    u8 m_unk255[43];
-    s64 m_unk280;
-    s64 m_unk288;
-    s64 m_unk290;
-    u8 m_unk298;
-    u8 m_unk299[3];
-    s32 m_unk29c;
-    s64 m_unk2a0;
-    u8 m_unk2a8;
-    u8 m_unk2a9[15];
-    s64 m_unk2b8;
-    s64 m_unk2c0;
-    s64 m_unk2c8;
-    s64 m_unk2d0;
-    u8 m_unk2d8;
-    u8 m_unk2d9[3];
-    s32 m_unk2dc;
-    s32 m_unk2e0;
-    u8 m_unk2e4[4];
-    s64 m_unk2e8;
-    u8 m_unk2f0;
-    u8 m_unk2f1[7];
-    s64 m_unk2f8;
-    s64 m_unk300;
-    u8 m_unk308[4];
-    u8 m_unk30c;
-    u8 m_unk30d[163];
-    s64 m_unk3b0;
-    u8 m_unk3b8;
-    u8 m_unk3b9[15];
-    s64 m_unk3c8;
-    s64 m_unk3d0;
-    s64 m_unk3d8;
-    u8 m_unk3e0;
-    u8 m_unk3e1[15];
-    s64 m_unk3f0;
-    s64 m_unk3f8;
-    ~JobTicketManagerLogin();
-    JobTicketManagerLogin(unsigned int a0, nn_nex_TicketManager*a1, nn_nex_qResult*a2, nn_nex_String const&a3, char const*a4, unsigned long*a5, nn_nex_RVConnectionData*a6, nn_nex_String*a7, nn::nex::AnyObjectHolder<nn_nex_Data, nn_nex_String> const*a8, unsigned int a9, unsigned int a10, bool a11);
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[152]; ///< 0x8
+    s32 m_taskId; ///< 0xA0
+    u8 m_unka4[4]; ///< 0xA4
+    s64 m_pTicketManager; ///< 0xA8
+    s64 m_callContext; ///< 0xB0
+    u8 m_unkb8[4]; ///< 0xB8
+    u8 m_isValid; ///< 0xBC
+    u8 m_unkbd[3]; ///< 0xBD
+    s64 m_state; ///< 0xC0
+    s32 m_sequenceId; ///< 0xC8
+    u8 m_unkcc[4]; ///< 0xCC
+    s64 m_pListHead; ///< 0xD0
+    s64 m_pListTail; ///< 0xD8
+    s64 m_stationId; ///< 0xE0
+    s64 m_accountId; ///< 0xE8
+    s64 m_ticketSize; ///< 0xF0
+    s64 m_ticketCount; ///< 0xF8
+    s64 m_expireTime; ///< 0x100
+    s64 m_result; ///< 0x108
+    s64 m_ticketParam; ///< 0x110
+    s64 m_errorInfo; ///< 0x118
+    s64 m_startTime; ///< 0x120
+    s32 m_retryNum; ///< 0x128
+    u8 m_unk12c[4]; ///< 0x12C
+    s64 m_requestId; ///< 0x130
+    s64 m_pAccountInfo; ///< 0x138
+    u8 m_unk140[40]; ///< 0x140
+    s64 m_keyName; ///< 0x168
+    s64 m_pOutKerberos; ///< 0x170
+    s64 m_pOutString; ///< 0x178
+    s64 m_pOutStationInfo; ///< 0x180
+    u8 m_unk188[20]; ///< 0x188
+    s32 m_step; ///< 0x19C
+    u8 m_unk1a0[112]; ///< 0x1A0
+    s64 m_pLoginInfo; ///< 0x210
+    u8 m_unk218[48]; ///< 0x218
+    s64 m_buffer; ///< 0x248
+    u8 m_unk250[4]; ///< 0x250
+    u8 m_isAuthenticated; ///< 0x254
+    u8 m_unk255[43]; ///< 0x255
+    s64 m_pOutResult; ///< 0x280
+    s64 m_pKeyCache; ///< 0x288
+    s64 m_validateParam; ///< 0x290
+    u8 m_hasTicket; ///< 0x298
+    u8 m_unk299[3]; ///< 0x299
+    s32 m_errorCode; ///< 0x29C
+    s64 m_errorMessage; ///< 0x2A0
+    u8 m_isDone; ///< 0x2A8
+    u8 m_unk2a9[15]; ///< 0x2A9
+    s64 m_pIsDone; ///< 0x2B8
+    s64 m_capacity; ///< 0x2C0
+    s64 m_pTicketHandler; ///< 0x2C8
+    s64 m_pOwner; ///< 0x2D0
+    u8 m_isForceLogin; ///< 0x2D8
+    u8 m_unk2d9[3]; ///< 0x2D9
+    s32 m_timeoutMs; ///< 0x2DC
+    s32 m_retryMax; ///< 0x2E0
+    u8 m_unk2e4[4]; ///< 0x2E4
+    s64 m_validateResult; ///< 0x2E8
+    u8 m_isSecure; ///< 0x2F0
+    u8 m_unk2f1[7]; ///< 0x2F1
+    s64 m_pKerberos; ///< 0x2F8
+    s64 m_requestBuffer; ///< 0x300
+    u8 m_unk308[4]; ///< 0x308
+    u8 m_isVerified; ///< 0x30C
+    u8 m_unk30d[163]; ///< 0x30D
+    s64 m_accountName; ///< 0x3B0
+    u8 m_isEnabled; ///< 0x3B8
+    u8 m_unk3b9[15]; ///< 0x3B9
+    s64 m_pIsEnabled; ///< 0x3C8
+    s64 m_bufferSize; ///< 0x3D0
+    s64 m_ticket; ///< 0x3D8
+    u8 m_isOnline; ///< 0x3E0
+    u8 m_unk3e1[15]; ///< 0x3E1
+    s64 m_pIsOnline; ///< 0x3F0
+    s64 m_maxSize; ///< 0x3F8
+
+    JobTicketManagerLogin(unsigned int a0, nn::nex::TicketManager *a1, nn::nex::qResult *a2, nn::nex::String const&a3, char const*a4, unsigned long *a5, nn::nex::RVConnectionData *a6, nn::nex::String *a7, nn::nex::AnyObjectHolder<nn::nex::Data, nn::nex::String> const*a8, unsigned int a9, unsigned int a10, bool a11);
     s64 InitiateLogin();
-    s64 CompleteJob(nn_nex_CallContext_State a0, nn_nex_qResult a1);
+    ~JobTicketManagerLogin();
+    s64 CompleteJob(nn::nex::CallContext::State a0, nn::nex::qResult a1);
     s64 DeriveKey();
     s64 ValidateKey();
 };
 } }
-SIZE_ASSERT(nn_nex_JobTicketManagerLogin, 1024);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unka0, 160);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unka4, 164);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unka8, 168);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkb0, 176);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkb8, 184);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkbc, 188);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkbd, 189);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkc0, 192);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkc8, 200);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkcc, 204);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkd0, 208);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkd8, 216);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unke0, 224);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unke8, 232);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkf0, 240);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unkf8, 248);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk100, 256);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk108, 264);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk110, 272);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk118, 280);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk120, 288);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk128, 296);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk12c, 300);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk130, 304);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk138, 312);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk140, 320);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk168, 360);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk170, 368);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk178, 376);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk180, 384);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk188, 392);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk19c, 412);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk1a0, 416);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk210, 528);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk218, 536);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk248, 584);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk250, 592);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk254, 596);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk255, 597);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk280, 640);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk288, 648);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk290, 656);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk298, 664);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk299, 665);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk29c, 668);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2a0, 672);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2a8, 680);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2a9, 681);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2b8, 696);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2c0, 704);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2c8, 712);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2d0, 720);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2d8, 728);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2d9, 729);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2dc, 732);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2e0, 736);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2e4, 740);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2e8, 744);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2f0, 752);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2f1, 753);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk2f8, 760);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk300, 768);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk308, 776);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk30c, 780);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk30d, 781);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3b0, 944);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3b8, 952);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3b9, 953);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3c8, 968);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3d0, 976);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3d8, 984);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3e0, 992);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3e1, 993);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3f0, 1008);
-OFFSET_ASSERT(nn_nex_JobTicketManagerLogin, m_unk3f8, 1016);
+SIZE_ASSERT(nn::nex::JobTicketManagerLogin, 1024);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_taskId, 160);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unka4, 164);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pTicketManager, 168);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_callContext, 176);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unkb8, 184);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isValid, 188);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unkbd, 189);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_state, 192);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_sequenceId, 200);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unkcc, 204);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pListHead, 208);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pListTail, 216);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_stationId, 224);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_accountId, 232);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_ticketSize, 240);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_ticketCount, 248);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_expireTime, 256);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_result, 264);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_ticketParam, 272);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_errorInfo, 280);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_startTime, 288);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_retryNum, 296);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk12c, 300);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_requestId, 304);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pAccountInfo, 312);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk140, 320);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_keyName, 360);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pOutKerberos, 368);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pOutString, 376);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pOutStationInfo, 384);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk188, 392);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_step, 412);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk1a0, 416);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pLoginInfo, 528);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk218, 536);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_buffer, 584);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk250, 592);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isAuthenticated, 596);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk255, 597);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pOutResult, 640);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pKeyCache, 648);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_validateParam, 656);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_hasTicket, 664);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk299, 665);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_errorCode, 668);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_errorMessage, 672);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isDone, 680);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk2a9, 681);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pIsDone, 696);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_capacity, 704);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pTicketHandler, 712);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pOwner, 720);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isForceLogin, 728);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk2d9, 729);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_timeoutMs, 732);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_retryMax, 736);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk2e4, 740);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_validateResult, 744);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isSecure, 752);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk2f1, 753);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pKerberos, 760);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_requestBuffer, 768);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk308, 776);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isVerified, 780);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk30d, 781);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_accountName, 944);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isEnabled, 952);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk3b9, 953);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pIsEnabled, 968);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_bufferSize, 976);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_ticket, 984);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_isOnline, 992);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_unk3e1, 993);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_pIsOnline, 1008);
+OFFSET_ASSERT(nn::nex::JobTicketManagerLogin, m_maxSize, 1016);
 
 namespace nn { namespace nex { 
-struct _DDL_ValidateAndRequestTicketResult
+/// Size 0x18.
+class _DDL_ValidateAndRequestTicketResult
 {
-    u8 m_unk0[8];
-    u8 m_unk8;
-    u8 m_unk9[7];
-    s64 m_unk10;
+public:
+    s64 m_pVtbl; ///< 0x0
+    u8 m_resultCode; ///< 0x8
+    u8 m_unk9[7]; ///< 0x9
+    s64 m_timestamp; ///< 0x10
+
     ~_DDL_ValidateAndRequestTicketResult();
-    static s64 Extract(nn_nex_Message*a0, nn_nex__DDL_ValidateAndRequestTicketResult*a1);
+    static s64 Extract(nn::nex::Message *a0, nn::nex::_DDL_ValidateAndRequestTicketResult *a1);
 };
 } }
-SIZE_ASSERT(nn_nex__DDL_ValidateAndRequestTicketResult, 24);
-OFFSET_ASSERT(nn_nex__DDL_ValidateAndRequestTicketResult, m_unk0, 0);
-OFFSET_ASSERT(nn_nex__DDL_ValidateAndRequestTicketResult, m_unk8, 8);
-OFFSET_ASSERT(nn_nex__DDL_ValidateAndRequestTicketResult, m_unk9, 9);
-OFFSET_ASSERT(nn_nex__DDL_ValidateAndRequestTicketResult, m_unk10, 16);
+SIZE_ASSERT(nn::nex::_DDL_ValidateAndRequestTicketResult, 24);
+OFFSET_ASSERT(nn::nex::_DDL_ValidateAndRequestTicketResult, m_pVtbl, 0);
+OFFSET_ASSERT(nn::nex::_DDL_ValidateAndRequestTicketResult, m_resultCode, 8);
+OFFSET_ASSERT(nn::nex::_DDL_ValidateAndRequestTicketResult, m_unk9, 9);
+OFFSET_ASSERT(nn::nex::_DDL_ValidateAndRequestTicketResult, m_timestamp, 16);

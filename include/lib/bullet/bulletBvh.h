@@ -3,138 +3,157 @@
 #include "types.h"
 #include "forward.h"
 
-struct bulletHitRecord_tag
+/// Size 0x48.
+typedef struct bulletHitRecord_tag
 {
-    u8 unk0[8];
-    f32 posX;
-    f32 posY;
-    f32 posZ;
-    s32 countA;
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    s32 countB;
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    s32 countC;
-    u8 unk38[8];
-    u8 hit;
-    u8 unk41[7];
-};
-SIZE_ASSERT(bulletHitRecord_tag, 72);
-OFFSET_ASSERT(bulletHitRecord_tag, unk0, 0);
-OFFSET_ASSERT(bulletHitRecord_tag, posX, 8);
-OFFSET_ASSERT(bulletHitRecord_tag, posY, 12);
-OFFSET_ASSERT(bulletHitRecord_tag, posZ, 16);
-OFFSET_ASSERT(bulletHitRecord_tag, countA, 20);
-OFFSET_ASSERT(bulletHitRecord_tag, dirX, 24);
-OFFSET_ASSERT(bulletHitRecord_tag, dirY, 28);
-OFFSET_ASSERT(bulletHitRecord_tag, dirZ, 32);
-OFFSET_ASSERT(bulletHitRecord_tag, countB, 36);
-OFFSET_ASSERT(bulletHitRecord_tag, scaleX, 40);
-OFFSET_ASSERT(bulletHitRecord_tag, scaleY, 44);
-OFFSET_ASSERT(bulletHitRecord_tag, scaleZ, 48);
-OFFSET_ASSERT(bulletHitRecord_tag, countC, 52);
-OFFSET_ASSERT(bulletHitRecord_tag, unk38, 56);
-OFFSET_ASSERT(bulletHitRecord_tag, hit, 64);
-OFFSET_ASSERT(bulletHitRecord_tag, unk41, 65);
+    u8 unk0[8]; ///< 0x0
+    f32 posX; ///< 0x8
+    f32 posY; ///< 0xC
+    f32 posZ; ///< 0x10
+    s32 countA; ///< 0x14
+    f32 dirX; ///< 0x18
+    f32 dirY; ///< 0x1C
+    f32 dirZ; ///< 0x20
+    s32 countB; ///< 0x24
+    f32 scaleX; ///< 0x28
+    f32 scaleY; ///< 0x2C
+    f32 scaleZ; ///< 0x30
+    s32 countC; ///< 0x34
+    u8 unk38[8]; ///< 0x38
+    u8 hit; ///< 0x40
+    u8 unk41[7]; ///< 0x41
+} bulletHitRecord;
+SIZE_ASSERT(bulletHitRecord, 72);
+OFFSET_ASSERT(bulletHitRecord, unk0, 0);
+OFFSET_ASSERT(bulletHitRecord, posX, 8);
+OFFSET_ASSERT(bulletHitRecord, posY, 12);
+OFFSET_ASSERT(bulletHitRecord, posZ, 16);
+OFFSET_ASSERT(bulletHitRecord, countA, 20);
+OFFSET_ASSERT(bulletHitRecord, dirX, 24);
+OFFSET_ASSERT(bulletHitRecord, dirY, 28);
+OFFSET_ASSERT(bulletHitRecord, dirZ, 32);
+OFFSET_ASSERT(bulletHitRecord, countB, 36);
+OFFSET_ASSERT(bulletHitRecord, scaleX, 40);
+OFFSET_ASSERT(bulletHitRecord, scaleY, 44);
+OFFSET_ASSERT(bulletHitRecord, scaleZ, 48);
+OFFSET_ASSERT(bulletHitRecord, countC, 52);
+OFFSET_ASSERT(bulletHitRecord, unk38, 56);
+OFFSET_ASSERT(bulletHitRecord, hit, 64);
+OFFSET_ASSERT(bulletHitRecord, unk41, 65);
 
-struct bulletNodePool_tag
+/// Size 0xC0.
+typedef struct bulletNodePool_tag
 {
-    u8 unk0[60];
-    s32 nodeCount;
-    u8 isDirty;
-    u8 unk41[23];
-    s64 pNodes;
-    u8 unk60[24];
-    s64 pNodeInfo;
-    u8 unk80[24];
-    s64 pNodeIndex;
-    u8 unka0[24];
-    s64 pNodeAabb;
-};
-SIZE_ASSERT(bulletNodePool_tag, 192);
-OFFSET_ASSERT(bulletNodePool_tag, unk0, 0);
-OFFSET_ASSERT(bulletNodePool_tag, nodeCount, 60);
-OFFSET_ASSERT(bulletNodePool_tag, isDirty, 64);
-OFFSET_ASSERT(bulletNodePool_tag, unk41, 65);
-OFFSET_ASSERT(bulletNodePool_tag, pNodes, 88);
-OFFSET_ASSERT(bulletNodePool_tag, unk60, 96);
-OFFSET_ASSERT(bulletNodePool_tag, pNodeInfo, 120);
-OFFSET_ASSERT(bulletNodePool_tag, unk80, 128);
-OFFSET_ASSERT(bulletNodePool_tag, pNodeIndex, 152);
-OFFSET_ASSERT(bulletNodePool_tag, unka0, 160);
-OFFSET_ASSERT(bulletNodePool_tag, pNodeAabb, 184);
+    u8 unk0[12]; ///< 0x0
+    f32 minX; ///< 0xC
+    u8 unk10[12]; ///< 0x10
+    f32 maxX; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 cellScaleX; ///< 0x28
+    f32 cellScaleY; ///< 0x2C
+    f32 cellScaleZ; ///< 0x30
+    u8 unk34[8]; ///< 0x34
+    s32 nodeCount; ///< 0x3C
+    u8 isDirty; ///< 0x40
+    u8 unk41[23]; ///< 0x41
+    s64 pNodes; ///< 0x58
+    u8 unk60[24]; ///< 0x60
+    s64 pNodeInfo; ///< 0x78
+    u8 unk80[24]; ///< 0x80
+    s64 pNodeIndex; ///< 0x98
+    u8 unka0[24]; ///< 0xA0
+    s64 pNodeAabb; ///< 0xB8
+} bulletNodePool;
+SIZE_ASSERT(bulletNodePool, 192);
+OFFSET_ASSERT(bulletNodePool, unk0, 0);
+OFFSET_ASSERT(bulletNodePool, minX, 12);
+OFFSET_ASSERT(bulletNodePool, unk10, 16);
+OFFSET_ASSERT(bulletNodePool, maxX, 28);
+OFFSET_ASSERT(bulletNodePool, unk20, 32);
+OFFSET_ASSERT(bulletNodePool, cellScaleX, 40);
+OFFSET_ASSERT(bulletNodePool, cellScaleY, 44);
+OFFSET_ASSERT(bulletNodePool, cellScaleZ, 48);
+OFFSET_ASSERT(bulletNodePool, unk34, 52);
+OFFSET_ASSERT(bulletNodePool, nodeCount, 60);
+OFFSET_ASSERT(bulletNodePool, isDirty, 64);
+OFFSET_ASSERT(bulletNodePool, unk41, 65);
+OFFSET_ASSERT(bulletNodePool, pNodes, 88);
+OFFSET_ASSERT(bulletNodePool, unk60, 96);
+OFFSET_ASSERT(bulletNodePool, pNodeInfo, 120);
+OFFSET_ASSERT(bulletNodePool, unk80, 128);
+OFFSET_ASSERT(bulletNodePool, pNodeIndex, 152);
+OFFSET_ASSERT(bulletNodePool, unka0, 160);
+OFFSET_ASSERT(bulletNodePool, pNodeAabb, 184);
 
-struct bulletOptimizedBvhData_tag
+/// Size 0xF8.
+typedef struct bulletOptimizedBvhData_tag
 {
-    s64 vptr;
-    s64 aabbMinXY;
-    s64 aabbMinZ;
-    s64 aabbMaxXY;
-    s64 aabbMaxZ;
-    u8 unk28[16];
-    s32 maxNodes;
-    u8 unk3c[4];
-    u8 useQuantization;
-    u8 unk41[23];
-    s64 pContiguousNodes;
-    u8 ownsContiguousNodes;
-    u8 unk61[23];
-    s64 pQuantizedContiguousNodes;
-    u8 ownsQuantizedContiguousNodes;
-    u8 unk81[23];
-    s64 pSubtreeHeaders;
-    u8 ownsSubtreeHeaders;
-    u8 unka1[23];
-    s64 pLeafNodes;
-    u8 ownsLeafNodes;
-    u8 unkc1[7];
-    s32 numLeafNodes;
-    u8 unkcc[20];
-    s64 pNodes;
-    u8 ownsNodes;
-    u8 unke9[7];
-    s32 numNodes;
-    u8 unkf4[4];
-};
-SIZE_ASSERT(bulletOptimizedBvhData_tag, 248);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, vptr, 0);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, aabbMinXY, 8);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, aabbMinZ, 16);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, aabbMaxXY, 24);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, aabbMaxZ, 32);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unk28, 40);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, maxNodes, 56);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unk3c, 60);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, useQuantization, 64);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unk41, 65);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, pContiguousNodes, 88);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, ownsContiguousNodes, 96);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unk61, 97);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, pQuantizedContiguousNodes, 120);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, ownsQuantizedContiguousNodes, 128);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unk81, 129);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, pSubtreeHeaders, 152);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, ownsSubtreeHeaders, 160);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unka1, 161);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, pLeafNodes, 184);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, ownsLeafNodes, 192);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unkc1, 193);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, numLeafNodes, 200);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unkcc, 204);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, pNodes, 224);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, ownsNodes, 232);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unke9, 233);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, numNodes, 240);
-OFFSET_ASSERT(bulletOptimizedBvhData_tag, unkf4, 244);
+    s64 vptr; ///< 0x0
+    s64 aabbMinXY; ///< 0x8
+    s64 aabbMinZ; ///< 0x10
+    s64 aabbMaxXY; ///< 0x18
+    s64 aabbMaxZ; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s32 maxNodes; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+    u8 useQuantization; ///< 0x40
+    u8 unk41[23]; ///< 0x41
+    s64 pContiguousNodes; ///< 0x58
+    u8 ownsContiguousNodes; ///< 0x60
+    u8 unk61[23]; ///< 0x61
+    s64 pQuantizedContiguousNodes; ///< 0x78
+    u8 ownsQuantizedContiguousNodes; ///< 0x80
+    u8 unk81[23]; ///< 0x81
+    s64 pSubtreeHeaders; ///< 0x98
+    u8 ownsSubtreeHeaders; ///< 0xA0
+    u8 unka1[23]; ///< 0xA1
+    s64 pLeafNodes; ///< 0xB8
+    u8 ownsLeafNodes; ///< 0xC0
+    u8 unkc1[7]; ///< 0xC1
+    s32 numLeafNodes; ///< 0xC8
+    u8 unkcc[20]; ///< 0xCC
+    s64 pNodes; ///< 0xE0
+    u8 ownsNodes; ///< 0xE8
+    u8 unke9[7]; ///< 0xE9
+    s32 numNodes; ///< 0xF0
+    u8 unkf4[4]; ///< 0xF4
+} bulletOptimizedBvhData;
+SIZE_ASSERT(bulletOptimizedBvhData, 248);
+OFFSET_ASSERT(bulletOptimizedBvhData, vptr, 0);
+OFFSET_ASSERT(bulletOptimizedBvhData, aabbMinXY, 8);
+OFFSET_ASSERT(bulletOptimizedBvhData, aabbMinZ, 16);
+OFFSET_ASSERT(bulletOptimizedBvhData, aabbMaxXY, 24);
+OFFSET_ASSERT(bulletOptimizedBvhData, aabbMaxZ, 32);
+OFFSET_ASSERT(bulletOptimizedBvhData, unk28, 40);
+OFFSET_ASSERT(bulletOptimizedBvhData, maxNodes, 56);
+OFFSET_ASSERT(bulletOptimizedBvhData, unk3c, 60);
+OFFSET_ASSERT(bulletOptimizedBvhData, useQuantization, 64);
+OFFSET_ASSERT(bulletOptimizedBvhData, unk41, 65);
+OFFSET_ASSERT(bulletOptimizedBvhData, pContiguousNodes, 88);
+OFFSET_ASSERT(bulletOptimizedBvhData, ownsContiguousNodes, 96);
+OFFSET_ASSERT(bulletOptimizedBvhData, unk61, 97);
+OFFSET_ASSERT(bulletOptimizedBvhData, pQuantizedContiguousNodes, 120);
+OFFSET_ASSERT(bulletOptimizedBvhData, ownsQuantizedContiguousNodes, 128);
+OFFSET_ASSERT(bulletOptimizedBvhData, unk81, 129);
+OFFSET_ASSERT(bulletOptimizedBvhData, pSubtreeHeaders, 152);
+OFFSET_ASSERT(bulletOptimizedBvhData, ownsSubtreeHeaders, 160);
+OFFSET_ASSERT(bulletOptimizedBvhData, unka1, 161);
+OFFSET_ASSERT(bulletOptimizedBvhData, pLeafNodes, 184);
+OFFSET_ASSERT(bulletOptimizedBvhData, ownsLeafNodes, 192);
+OFFSET_ASSERT(bulletOptimizedBvhData, unkc1, 193);
+OFFSET_ASSERT(bulletOptimizedBvhData, numLeafNodes, 200);
+OFFSET_ASSERT(bulletOptimizedBvhData, unkcc, 204);
+OFFSET_ASSERT(bulletOptimizedBvhData, pNodes, 224);
+OFFSET_ASSERT(bulletOptimizedBvhData, ownsNodes, 232);
+OFFSET_ASSERT(bulletOptimizedBvhData, unke9, 233);
+OFFSET_ASSERT(bulletOptimizedBvhData, numNodes, 240);
+OFFSET_ASSERT(bulletOptimizedBvhData, unkf4, 244);
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 bulletBvhBuildNode(bulletNodePool_tag *a0, s32 a1, s32 a2);
-f32 bulletHitRecordSetBounds(bulletHitRecord_tag *a0, gameVec3Ref_tag *min, gameVec3Ref_tag *max, f32 margin);
+s64 bulletBvhBuildNode(bulletNodePool *a0, s32 a1, s32 a2);
+f32 bulletHitRecordSetBounds(bulletHitRecord *a0, gameVec3Ref *min, gameVec3Ref *max, f32 margin);
 #ifdef __cplusplus
 }
 #endif

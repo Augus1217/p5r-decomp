@@ -3,74 +3,78 @@
 #include "types.h"
 #include "forward.h"
 
-struct btlAICheckTargetRandomParam_tag
+/// Size 0x20.
+typedef struct btlAICheckTargetRandomParam_tag
 {
-    u8 unk0[24];
-    btlAIUnit_tag *pUnit;
-};
-SIZE_ASSERT(btlAICheckTargetRandomParam_tag, 32);
-OFFSET_ASSERT(btlAICheckTargetRandomParam_tag, unk0, 0);
-OFFSET_ASSERT(btlAICheckTargetRandomParam_tag, pUnit, 24);
+    u8 unk0[16]; ///< 0x0
+    btlSmartPointerNode *pNode; ///< 0x10
+#ifdef __cplusplus
+    btlAIUnit *pUnit; ///< 0x18
+#else
+    void *pUnit; ///< 0x18
+#endif
+} btlAICheckTargetRandomParam;
+SIZE_ASSERT(btlAICheckTargetRandomParam, 32);
+OFFSET_ASSERT(btlAICheckTargetRandomParam, unk0, 0);
+OFFSET_ASSERT(btlAICheckTargetRandomParam, pNode, 16);
+OFFSET_ASSERT(btlAICheckTargetRandomParam, pUnit, 24);
 
-struct btlAICheckTargetRandomVariantParam_tag
+/// Size 0x20.
+typedef struct btlAICheckTargetRandomVariantParam_tag
 {
-    u8 unk0[24];
-    btlAIUnitVariant_tag *pUnitVariant;
-};
-SIZE_ASSERT(btlAICheckTargetRandomVariantParam_tag, 32);
-OFFSET_ASSERT(btlAICheckTargetRandomVariantParam_tag, unk0, 0);
-OFFSET_ASSERT(btlAICheckTargetRandomVariantParam_tag, pUnitVariant, 24);
+    u8 unk0[16]; ///< 0x0
+    btlSmartPointerNode *pNode; ///< 0x10
+#ifdef __cplusplus
+    btlAIUnitVariant *pUnitVariant; ///< 0x18
+#else
+    void *pUnitVariant; ///< 0x18
+#endif
+} btlAICheckTargetRandomVariantParam;
+SIZE_ASSERT(btlAICheckTargetRandomVariantParam, 32);
+OFFSET_ASSERT(btlAICheckTargetRandomVariantParam, unk0, 0);
+OFFSET_ASSERT(btlAICheckTargetRandomVariantParam, pNode, 16);
+OFFSET_ASSERT(btlAICheckTargetRandomVariantParam, pUnitVariant, 24);
 
-struct btlAICheckTargetRandomWithBadParam_tag
+/// Size 0x20.
+typedef struct btlAICheckTargetRandomWithBadParam_tag
 {
-    u8 unk0[24];
-    btlAIUnitWithBad_tag *pUnitWithBad;
-};
-SIZE_ASSERT(btlAICheckTargetRandomWithBadParam_tag, 32);
-OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam_tag, unk0, 0);
-OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam_tag, pUnitWithBad, 24);
+    u8 unk0[16]; ///< 0x0
+    btlSmartPointerNode *pNode; ///< 0x10
+#ifdef __cplusplus
+    btlAIUnitWithBad *pUnitWithBad; ///< 0x18
+#else
+    void *pUnitWithBad; ///< 0x18
+#endif
+} btlAICheckTargetRandomWithBadParam;
+SIZE_ASSERT(btlAICheckTargetRandomWithBadParam, 32);
+OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, unk0, 0);
+OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, pNode, 16);
+OFFSET_ASSERT(btlAICheckTargetRandomWithBadParam, pUnitWithBad, 24);
 
-struct btlAICommandUnitRef_tag
-{
-    u8 pVtbl[8];
-    s64 pUnit;
-};
-SIZE_ASSERT(btlAICommandUnitRef_tag, 16);
-OFFSET_ASSERT(btlAICommandUnitRef_tag, pVtbl, 0);
-OFFSET_ASSERT(btlAICommandUnitRef_tag, pUnit, 8);
-
+/// Size 0x10.
 struct btlAIContextTargetList_t
 {
-    u8 unk0[8];
-    s64 unk8;
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
 };
 SIZE_ASSERT(btlAIContextTargetList_t, 16);
 OFFSET_ASSERT(btlAIContextTargetList_t, unk0, 0);
 OFFSET_ASSERT(btlAIContextTargetList_t, unk8, 8);
 
 #ifdef __cplusplus
-struct btlAIContext_t
+/// Size 0x60.
+class btlAIContext_t
 {
-    u8 unk8[32];
-    btlUnitRef_t *pUnit;
-    btlActionRef_t *pActor;
-    u8 unk38[24];
-    btlAIContextTargetList_t *pTargetList;
-    btlActionList_t *pActionList;
+public:
+    u8 unk8[32]; ///< 0x8
+    btlUnitRef_t *pUnit; ///< 0x28
+    btlActionRef_t *pActor; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    btlAIContextTargetList_t *pTargetList; ///< 0x50
+    btlActionList_t *pActionList; ///< 0x58
+
     virtual ~btlAIContext_t();
 };
-#else
-struct btlAIContext_t
-{
-    btlAIContext_t_vtbl *__vftable;
-    u8 unk8[32];
-    btlUnitRef_t *pUnit;
-    btlActionRef_t *pActor;
-    u8 unk38[24];
-    btlAIContextTargetList_t *pTargetList;
-    btlActionList_t *pActionList;
-};
-#endif
 SIZE_ASSERT(btlAIContext_t, 96);
 OFFSET_ASSERT(btlAIContext_t, unk8, 8);
 OFFSET_ASSERT(btlAIContext_t, pUnit, 40);
@@ -78,424 +82,397 @@ OFFSET_ASSERT(btlAIContext_t, pActor, 48);
 OFFSET_ASSERT(btlAIContext_t, unk38, 56);
 OFFSET_ASSERT(btlAIContext_t, pTargetList, 80);
 OFFSET_ASSERT(btlAIContext_t, pActionList, 88);
+#endif
 
-struct btlAIContext_t_vtbl
+/// Size 0x20.
+typedef struct btlAISelectAnchor_tag
 {
-    void *vf0;
-    void(*vf1)(btlAIContext_t *);
-};
-SIZE_ASSERT(btlAIContext_t_vtbl, 16);
-OFFSET_ASSERT(btlAIContext_t_vtbl, vf0, 0);
-OFFSET_ASSERT(btlAIContext_t_vtbl, vf1, 8);
+    u8 unk0[8]; ///< 0x0
+    btlSoundPlayParamPrev *pPrev; ///< 0x8
+    btlAISelectNodeBase_t *pHead; ///< 0x10
+    btlSoundPlayTarget *pTarget; ///< 0x18
+} btlAISelectAnchor;
+SIZE_ASSERT(btlAISelectAnchor, 32);
+OFFSET_ASSERT(btlAISelectAnchor, unk0, 0);
+OFFSET_ASSERT(btlAISelectAnchor, pPrev, 8);
+OFFSET_ASSERT(btlAISelectAnchor, pHead, 16);
+OFFSET_ASSERT(btlAISelectAnchor, pTarget, 24);
 
-struct btlAISelectAnchor_tag
-{
-    u8 unk0[8];
-    btlSoundPlayParamPrev_tag *pPrev;
-    btlAISelectNodeBase_t *pHead;
-    btlSoundPlayTarget_tag *pTarget;
-};
-SIZE_ASSERT(btlAISelectAnchor_tag, 32);
-OFFSET_ASSERT(btlAISelectAnchor_tag, unk0, 0);
-OFFSET_ASSERT(btlAISelectAnchor_tag, pPrev, 8);
-OFFSET_ASSERT(btlAISelectAnchor_tag, pHead, 16);
-OFFSET_ASSERT(btlAISelectAnchor_tag, pTarget, 24);
-
+/// Size 0x10.
 struct btlAISelectNodeBase_t
 {
-    u8 unk0[8];
-    s64 pNode;
+    u8 unk0[8]; ///< 0x0
+    s64 pNode; ///< 0x8
 };
 SIZE_ASSERT(btlAISelectNodeBase_t, 16);
 OFFSET_ASSERT(btlAISelectNodeBase_t, unk0, 0);
 OFFSET_ASSERT(btlAISelectNodeBase_t, pNode, 8);
 
-struct btlAITargetGunKillArgs_tag
+/// Size 0x20.
+typedef struct btlAITargetGunKillArgs_tag
 {
-    u8 unk0[24];
-    btlAIContext_t *pContext;
-};
-SIZE_ASSERT(btlAITargetGunKillArgs_tag, 32);
-OFFSET_ASSERT(btlAITargetGunKillArgs_tag, unk0, 0);
-OFFSET_ASSERT(btlAITargetGunKillArgs_tag, pContext, 24);
+    s64 pVtbl; ///< 0x0
+    s64 pPrev; ///< 0x8
+    void *pNode; ///< 0x10
+#ifdef __cplusplus
+    btlAIContext_t *pContext; ///< 0x18
+#else
+    void *pContext; ///< 0x18
+#endif
+} btlAITargetGunKillArgs;
+SIZE_ASSERT(btlAITargetGunKillArgs, 32);
+OFFSET_ASSERT(btlAITargetGunKillArgs, pVtbl, 0);
+OFFSET_ASSERT(btlAITargetGunKillArgs, pPrev, 8);
+OFFSET_ASSERT(btlAITargetGunKillArgs, pNode, 16);
+OFFSET_ASSERT(btlAITargetGunKillArgs, pContext, 24);
 
-struct btlAIUnitCommandVariant_tag
+/// Size 0x10.
+typedef struct btlAIUnitCommandVariant_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAIUnitCommandVariant_tag, 16);
-OFFSET_ASSERT(btlAIUnitCommandVariant_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitCommandVariant_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAIUnitCommandVariant;
+SIZE_ASSERT(btlAIUnitCommandVariant, 16);
+OFFSET_ASSERT(btlAIUnitCommandVariant, unk0, 0);
+OFFSET_ASSERT(btlAIUnitCommandVariant, unk8, 8);
 
-struct btlAIUnitCommandWithBad_tag
+/// Size 0x10.
+typedef struct btlAIUnitCommandWithBad_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlAIUnitCommandWithBad_tag, 16);
-OFFSET_ASSERT(btlAIUnitCommandWithBad_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitCommandWithBad_tag, pNext, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlAIUnitCommandWithBad;
+SIZE_ASSERT(btlAIUnitCommandWithBad, 16);
+OFFSET_ASSERT(btlAIUnitCommandWithBad, unk0, 0);
+OFFSET_ASSERT(btlAIUnitCommandWithBad, pNext, 8);
 
-struct btlAIUnitCommand_tag
+/// Size 0x10.
+typedef struct btlAIUnitCommand_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAIUnitCommand_tag, 16);
-OFFSET_ASSERT(btlAIUnitCommand_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitCommand_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAIUnitCommand;
+SIZE_ASSERT(btlAIUnitCommand, 16);
+OFFSET_ASSERT(btlAIUnitCommand, unk0, 0);
+OFFSET_ASSERT(btlAIUnitCommand, unk8, 8);
 
-struct btlAIUnitPlanHead_tag
+/// Size 0x10.
+typedef struct btlAIUnitPlanHead_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAIUnitPlanHead_tag, 16);
-OFFSET_ASSERT(btlAIUnitPlanHead_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitPlanHead_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAIUnitPlanHead;
+SIZE_ASSERT(btlAIUnitPlanHead, 16);
+OFFSET_ASSERT(btlAIUnitPlanHead, unk0, 0);
+OFFSET_ASSERT(btlAIUnitPlanHead, unk8, 8);
 
-struct btlAIUnitPlanTail_tag
+/// Size 0x18.
+typedef struct btlAIUnitPlanTail_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(btlAIUnitPlanTail_tag, 24);
-OFFSET_ASSERT(btlAIUnitPlanTail_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitPlanTail_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} btlAIUnitPlanTail;
+SIZE_ASSERT(btlAIUnitPlanTail, 24);
+OFFSET_ASSERT(btlAIUnitPlanTail, unk0, 0);
+OFFSET_ASSERT(btlAIUnitPlanTail, unk10, 16);
 
-struct btlAIUnitPlan_tag
+/// Size 0x40.
+typedef struct btlAIUnitPlan_tag
 {
-    u8 unk0[24];
-    btlAIUnitPlanHead_tag *unk18;
-    u8 unk20[24];
-    btlAIUnitPlanTail_tag *unk38;
-};
-SIZE_ASSERT(btlAIUnitPlan_tag, 64);
-OFFSET_ASSERT(btlAIUnitPlan_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitPlan_tag, unk18, 24);
-OFFSET_ASSERT(btlAIUnitPlan_tag, unk20, 32);
-OFFSET_ASSERT(btlAIUnitPlan_tag, unk38, 56);
+    u8 unk0[24]; ///< 0x0
+    btlAIUnitPlanHead *unk18; ///< 0x18
+    u8 unk20[24]; ///< 0x20
+    btlAIUnitPlanTail *unk38; ///< 0x38
+} btlAIUnitPlan;
+SIZE_ASSERT(btlAIUnitPlan, 64);
+OFFSET_ASSERT(btlAIUnitPlan, unk0, 0);
+OFFSET_ASSERT(btlAIUnitPlan, unk18, 24);
+OFFSET_ASSERT(btlAIUnitPlan, unk20, 32);
+OFFSET_ASSERT(btlAIUnitPlan, unk38, 56);
 
-struct btlAIUnitVariantPlanHead_tag
+/// Size 0x10.
+typedef struct btlAIUnitVariantPlanHead_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAIUnitVariantPlanHead_tag, 16);
-OFFSET_ASSERT(btlAIUnitVariantPlanHead_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitVariantPlanHead_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAIUnitVariantPlanHead;
+SIZE_ASSERT(btlAIUnitVariantPlanHead, 16);
+OFFSET_ASSERT(btlAIUnitVariantPlanHead, unk0, 0);
+OFFSET_ASSERT(btlAIUnitVariantPlanHead, unk8, 8);
 
-struct btlAIUnitVariantPlanTail_tag
+/// Size 0x18.
+typedef struct btlAIUnitVariantPlanTail_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(btlAIUnitVariantPlanTail_tag, 24);
-OFFSET_ASSERT(btlAIUnitVariantPlanTail_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitVariantPlanTail_tag, unk10, 16);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} btlAIUnitVariantPlanTail;
+SIZE_ASSERT(btlAIUnitVariantPlanTail, 24);
+OFFSET_ASSERT(btlAIUnitVariantPlanTail, unk0, 0);
+OFFSET_ASSERT(btlAIUnitVariantPlanTail, unk10, 16);
 
-struct btlAIUnitVariantPlan_tag
+/// Size 0x40.
+typedef struct btlAIUnitVariantPlan_tag
 {
-    u8 unk0[24];
-    btlAIUnitVariantPlanHead_tag *unk18;
-    u8 unk20[24];
-    btlAIUnitVariantPlanTail_tag *unk38;
-};
-SIZE_ASSERT(btlAIUnitVariantPlan_tag, 64);
-OFFSET_ASSERT(btlAIUnitVariantPlan_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitVariantPlan_tag, unk18, 24);
-OFFSET_ASSERT(btlAIUnitVariantPlan_tag, unk20, 32);
-OFFSET_ASSERT(btlAIUnitVariantPlan_tag, unk38, 56);
+    u8 unk0[24]; ///< 0x0
+    btlAIUnitVariantPlanHead *unk18; ///< 0x18
+    u8 unk20[24]; ///< 0x20
+    btlAIUnitVariantPlanTail *unk38; ///< 0x38
+} btlAIUnitVariantPlan;
+SIZE_ASSERT(btlAIUnitVariantPlan, 64);
+OFFSET_ASSERT(btlAIUnitVariantPlan, unk0, 0);
+OFFSET_ASSERT(btlAIUnitVariantPlan, unk18, 24);
+OFFSET_ASSERT(btlAIUnitVariantPlan, unk20, 32);
+OFFSET_ASSERT(btlAIUnitVariantPlan, unk38, 56);
 
 #ifdef __cplusplus
-struct btlAIUnitVariant_tag
+/// Size 0x60.
+class btlAIUnitVariant_tag
 {
-    u8 unk8[72];
-    btlAIUnitCommandVariant_tag *pCommand;
-    btlAIUnitVariantPlan_tag *pPlan;
+public:
+    u8 unk8[72]; ///< 0x8
+    btlAIUnitCommandVariant *pCommand; ///< 0x50
+    btlAIUnitVariantPlan *pPlan; ///< 0x58
+
     virtual ~btlAIUnitVariant_tag();
 };
-#else
-struct btlAIUnitVariant_tag
-{
-    btlAIUnitVariant_tag_vtbl *__vftable;
-    u8 unk8[72];
-    btlAIUnitCommandVariant_tag *pCommand;
-    btlAIUnitVariantPlan_tag *pPlan;
-};
+SIZE_ASSERT(btlAIUnitVariant, 96);
+OFFSET_ASSERT(btlAIUnitVariant, unk8, 8);
+OFFSET_ASSERT(btlAIUnitVariant, pCommand, 80);
+OFFSET_ASSERT(btlAIUnitVariant, pPlan, 88);
 #endif
-SIZE_ASSERT(btlAIUnitVariant_tag, 96);
-OFFSET_ASSERT(btlAIUnitVariant_tag, unk8, 8);
-OFFSET_ASSERT(btlAIUnitVariant_tag, pCommand, 80);
-OFFSET_ASSERT(btlAIUnitVariant_tag, pPlan, 88);
 
-struct btlAIUnitVariant_tag_vtbl
+/// Size 0x10.
+typedef struct btlAIUnitWithBadPlanHead_tag
 {
-    void *vf0;
-    void(*vf1)(btlAIUnitVariant_tag *);
-};
-SIZE_ASSERT(btlAIUnitVariant_tag_vtbl, 16);
-OFFSET_ASSERT(btlAIUnitVariant_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlAIUnitVariant_tag_vtbl, vf1, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlAIUnitWithBadPlanHead;
+SIZE_ASSERT(btlAIUnitWithBadPlanHead, 16);
+OFFSET_ASSERT(btlAIUnitWithBadPlanHead, unk0, 0);
+OFFSET_ASSERT(btlAIUnitWithBadPlanHead, unk8, 8);
 
-struct btlAIUnitWithBadPlanHead_tag
+/// Size 0x18.
+typedef struct btlAIUnitWithBadPlanTail_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlAIUnitWithBadPlanHead_tag, 16);
-OFFSET_ASSERT(btlAIUnitWithBadPlanHead_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitWithBadPlanHead_tag, unk8, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} btlAIUnitWithBadPlanTail;
+SIZE_ASSERT(btlAIUnitWithBadPlanTail, 24);
+OFFSET_ASSERT(btlAIUnitWithBadPlanTail, unk0, 0);
+OFFSET_ASSERT(btlAIUnitWithBadPlanTail, unk10, 16);
 
-struct btlAIUnitWithBadPlanTail_tag
+/// Size 0x40.
+typedef struct btlAIUnitWithBadPlan_tag
 {
-    u8 unk0[16];
-    s64 unk10;
-};
-SIZE_ASSERT(btlAIUnitWithBadPlanTail_tag, 24);
-OFFSET_ASSERT(btlAIUnitWithBadPlanTail_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitWithBadPlanTail_tag, unk10, 16);
-
-struct btlAIUnitWithBadPlan_tag
-{
-    u8 unk0[24];
-    btlAIUnitWithBadPlanHead_tag *unk18;
-    u8 unk20[24];
-    btlAIUnitWithBadPlanTail_tag *unk38;
-};
-SIZE_ASSERT(btlAIUnitWithBadPlan_tag, 64);
-OFFSET_ASSERT(btlAIUnitWithBadPlan_tag, unk0, 0);
-OFFSET_ASSERT(btlAIUnitWithBadPlan_tag, unk18, 24);
-OFFSET_ASSERT(btlAIUnitWithBadPlan_tag, unk20, 32);
-OFFSET_ASSERT(btlAIUnitWithBadPlan_tag, unk38, 56);
+    u8 unk0[24]; ///< 0x0
+    btlAIUnitWithBadPlanHead *unk18; ///< 0x18
+    u8 unk20[24]; ///< 0x20
+    btlAIUnitWithBadPlanTail *unk38; ///< 0x38
+} btlAIUnitWithBadPlan;
+SIZE_ASSERT(btlAIUnitWithBadPlan, 64);
+OFFSET_ASSERT(btlAIUnitWithBadPlan, unk0, 0);
+OFFSET_ASSERT(btlAIUnitWithBadPlan, unk18, 24);
+OFFSET_ASSERT(btlAIUnitWithBadPlan, unk20, 32);
+OFFSET_ASSERT(btlAIUnitWithBadPlan, unk38, 56);
 
 #ifdef __cplusplus
-struct btlAIUnitWithBad_tag
+/// Size 0x60.
+class btlAIUnitWithBad_tag
 {
-    u8 unk8[72];
-    btlAIUnitCommandWithBad_tag *pCommand;
-    btlAIUnitWithBadPlan_tag *pPlan;
+public:
+    u8 unk8[72]; ///< 0x8
+    btlAIUnitCommandWithBad *pCommand; ///< 0x50
+    btlAIUnitWithBadPlan *pPlan; ///< 0x58
+
     virtual ~btlAIUnitWithBad_tag();
 };
-#else
-struct btlAIUnitWithBad_tag
-{
-    btlAIUnitWithBad_tag_vtbl *__vftable;
-    u8 unk8[72];
-    btlAIUnitCommandWithBad_tag *pCommand;
-    btlAIUnitWithBadPlan_tag *pPlan;
-};
+SIZE_ASSERT(btlAIUnitWithBad, 96);
+OFFSET_ASSERT(btlAIUnitWithBad, unk8, 8);
+OFFSET_ASSERT(btlAIUnitWithBad, pCommand, 80);
+OFFSET_ASSERT(btlAIUnitWithBad, pPlan, 88);
 #endif
-SIZE_ASSERT(btlAIUnitWithBad_tag, 96);
-OFFSET_ASSERT(btlAIUnitWithBad_tag, unk8, 8);
-OFFSET_ASSERT(btlAIUnitWithBad_tag, pCommand, 80);
-OFFSET_ASSERT(btlAIUnitWithBad_tag, pPlan, 88);
-
-struct btlAIUnitWithBad_tag_vtbl
-{
-    void *vf0;
-    void(*vf1)(btlAIUnitWithBad_tag *);
-};
-SIZE_ASSERT(btlAIUnitWithBad_tag_vtbl, 16);
-OFFSET_ASSERT(btlAIUnitWithBad_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlAIUnitWithBad_tag_vtbl, vf1, 8);
 
 #ifdef __cplusplus
-struct btlAIUnit_tag
+/// Size 0x60.
+class btlAIUnit_tag
 {
-    u8 unk8[72];
-    btlAIUnitCommand_tag *pCommand;
-    btlAIUnitPlan_tag *pPlan;
+public:
+    u8 unk8[72]; ///< 0x8
+    btlAIUnitCommand *pCommand; ///< 0x50
+    btlAIUnitPlan *pPlan; ///< 0x58
+
     virtual ~btlAIUnit_tag();
 };
-#else
-struct btlAIUnit_tag
-{
-    btlAIUnit_tag_vtbl *__vftable;
-    u8 unk8[72];
-    btlAIUnitCommand_tag *pCommand;
-    btlAIUnitPlan_tag *pPlan;
-};
+SIZE_ASSERT(btlAIUnit, 96);
+OFFSET_ASSERT(btlAIUnit, unk8, 8);
+OFFSET_ASSERT(btlAIUnit, pCommand, 80);
+OFFSET_ASSERT(btlAIUnit, pPlan, 88);
 #endif
-SIZE_ASSERT(btlAIUnit_tag, 96);
-OFFSET_ASSERT(btlAIUnit_tag, unk8, 8);
-OFFSET_ASSERT(btlAIUnit_tag, pCommand, 80);
-OFFSET_ASSERT(btlAIUnit_tag, pPlan, 88);
 
-struct btlAIUnit_tag_vtbl
+/// Size 0x10.
+typedef struct btlActionListItemExtraBodyHead_tag
 {
-    void *vf0;
-    void(*vf1)(btlAIUnit_tag *);
-};
-SIZE_ASSERT(btlAIUnit_tag_vtbl, 16);
-OFFSET_ASSERT(btlAIUnit_tag_vtbl, vf0, 0);
-OFFSET_ASSERT(btlAIUnit_tag_vtbl, vf1, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionListItemExtraBodyHead;
+SIZE_ASSERT(btlActionListItemExtraBodyHead, 16);
+OFFSET_ASSERT(btlActionListItemExtraBodyHead, unk0, 0);
+OFFSET_ASSERT(btlActionListItemExtraBodyHead, unk8, 8);
 
-struct btlActionListItemExtraBodyHead_tag
+/// Size 0x10.
+typedef struct btlActionListItemExtraBodyTail_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionListItemExtraBodyHead_tag, 16);
-OFFSET_ASSERT(btlActionListItemExtraBodyHead_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListItemExtraBodyHead_tag, unk8, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionListItemExtraBodyTail;
+SIZE_ASSERT(btlActionListItemExtraBodyTail, 16);
+OFFSET_ASSERT(btlActionListItemExtraBodyTail, unk0, 0);
+OFFSET_ASSERT(btlActionListItemExtraBodyTail, unk8, 8);
 
-struct btlActionListItemExtraBodyTail_tag
+/// Size 0x38.
+typedef struct btlActionListItemExtraBody_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionListItemExtraBodyTail_tag, 16);
-OFFSET_ASSERT(btlActionListItemExtraBodyTail_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListItemExtraBodyTail_tag, unk8, 8);
+    u8 unk0[40]; ///< 0x0
+    btlActionListItemExtraBodyHead *unk28; ///< 0x28
+    btlActionListItemExtraBodyTail *unk30; ///< 0x30
+} btlActionListItemExtraBody;
+SIZE_ASSERT(btlActionListItemExtraBody, 56);
+OFFSET_ASSERT(btlActionListItemExtraBody, unk0, 0);
+OFFSET_ASSERT(btlActionListItemExtraBody, unk28, 40);
+OFFSET_ASSERT(btlActionListItemExtraBody, unk30, 48);
 
-struct btlActionListItemExtraBody_tag
+/// Size 0x10.
+typedef struct btlActionListItemExtraHead_tag
 {
-    u8 unk0[40];
-    btlActionListItemExtraBodyHead_tag *unk28;
-    btlActionListItemExtraBodyTail_tag *unk30;
-};
-SIZE_ASSERT(btlActionListItemExtraBody_tag, 56);
-OFFSET_ASSERT(btlActionListItemExtraBody_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListItemExtraBody_tag, unk28, 40);
-OFFSET_ASSERT(btlActionListItemExtraBody_tag, unk30, 48);
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlActionListItemExtraHead;
+SIZE_ASSERT(btlActionListItemExtraHead, 16);
+OFFSET_ASSERT(btlActionListItemExtraHead, unk0, 0);
+OFFSET_ASSERT(btlActionListItemExtraHead, unk8, 8);
 
-struct btlActionListItemExtraHead_tag
+/// Size 0x30.
+typedef struct btlActionListItemExtra_tag
 {
-    u8 unk0[8];
-    s64 unk8;
-};
-SIZE_ASSERT(btlActionListItemExtraHead_tag, 16);
-OFFSET_ASSERT(btlActionListItemExtraHead_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListItemExtraHead_tag, unk8, 8);
+    u8 unk0[32]; ///< 0x0
+    btlActionListItemExtraHead *unk20; ///< 0x20
+    btlActionListItemExtraBody *unk28; ///< 0x28
+} btlActionListItemExtra;
+SIZE_ASSERT(btlActionListItemExtra, 48);
+OFFSET_ASSERT(btlActionListItemExtra, unk0, 0);
+OFFSET_ASSERT(btlActionListItemExtra, unk20, 32);
+OFFSET_ASSERT(btlActionListItemExtra, unk28, 40);
 
-struct btlActionListItemExtra_tag
-{
-    u8 unk0[32];
-    btlActionListItemExtraHead_tag *unk20;
-    btlActionListItemExtraBody_tag *unk28;
-};
-SIZE_ASSERT(btlActionListItemExtra_tag, 48);
-OFFSET_ASSERT(btlActionListItemExtra_tag, unk0, 0);
-OFFSET_ASSERT(btlActionListItemExtra_tag, unk20, 32);
-OFFSET_ASSERT(btlActionListItemExtra_tag, unk28, 40);
-
+/// Size 0x138.
 struct btlActionListItem_t
 {
-    u8 unk0[304];
-    btlActionListItemExtra_tag *pExtra;
+    u8 unk0[304]; ///< 0x0
+    btlActionListItemExtra *pExtra; ///< 0x130
 };
 SIZE_ASSERT(btlActionListItem_t, 312);
 OFFSET_ASSERT(btlActionListItem_t, unk0, 0);
 OFFSET_ASSERT(btlActionListItem_t, pExtra, 304);
 
 #ifdef __cplusplus
-struct btlActionList_t
+/// Size 0x70.
+class btlActionList_t
 {
-    u8 unk8[96];
-    btlActionListItem_t *pItem;
+public:
+    u8 unk8[48]; ///< 0x8
+    s64 pVtbl; ///< 0x38
+    u64 *pListHead; ///< 0x40
+    s64 pListTail; ///< 0x48
+    s32 entryNum; ///< 0x50
+    u8 unk54[20]; ///< 0x54
+    btlActionListItem_t *pItem; ///< 0x68
+
     virtual ~btlActionList_t();
 };
-#else
-struct btlActionList_t
-{
-    btlActionList_t_vtbl *__vftable;
-    u8 unk8[96];
-    btlActionListItem_t *pItem;
-};
-#endif
 SIZE_ASSERT(btlActionList_t, 112);
 OFFSET_ASSERT(btlActionList_t, unk8, 8);
+OFFSET_ASSERT(btlActionList_t, pVtbl, 56);
+OFFSET_ASSERT(btlActionList_t, pListHead, 64);
+OFFSET_ASSERT(btlActionList_t, pListTail, 72);
+OFFSET_ASSERT(btlActionList_t, entryNum, 80);
+OFFSET_ASSERT(btlActionList_t, unk54, 84);
 OFFSET_ASSERT(btlActionList_t, pItem, 104);
-
-struct btlActionList_t_vtbl
-{
-    void *vf0;
-    void(*vf1)(btlActionList_t *);
-};
-SIZE_ASSERT(btlActionList_t_vtbl, 16);
-OFFSET_ASSERT(btlActionList_t_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionList_t_vtbl, vf1, 8);
+#endif
 
 #ifdef __cplusplus
-struct btlActionRef_t
+/// Size 0x10.
+class btlActionRef_t
 {
-    s64 pUnit;
+public:
+    s64 pUnit; ///< 0x8
+
     virtual ~btlActionRef_t();
 };
-#else
-struct btlActionRef_t
-{
-    btlActionRef_t_vtbl *__vftable;
-    s64 pUnit;
-};
-#endif
 SIZE_ASSERT(btlActionRef_t, 16);
 OFFSET_ASSERT(btlActionRef_t, pUnit, 8);
+#endif
 
-struct btlActionRef_t_vtbl
+/// Size 0x10.
+typedef struct btlParticipateArgLinkNode_tag
 {
-    void *vf0;
-    void(*vf1)(btlActionRef_t *);
-};
-SIZE_ASSERT(btlActionRef_t_vtbl, 16);
-OFFSET_ASSERT(btlActionRef_t_vtbl, vf0, 0);
-OFFSET_ASSERT(btlActionRef_t_vtbl, vf1, 8);
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlParticipateArgLinkNode;
+SIZE_ASSERT(btlParticipateArgLinkNode, 16);
+OFFSET_ASSERT(btlParticipateArgLinkNode, unk0, 0);
+OFFSET_ASSERT(btlParticipateArgLinkNode, pNext, 8);
 
-struct btlParticipateArgLinkNode_tag
+/// Size 0x18.
+typedef struct btlSoundPlayParamPrev_tag
 {
-    u8 unk0[8];
-    s64 pNext;
-};
-SIZE_ASSERT(btlParticipateArgLinkNode_tag, 16);
-OFFSET_ASSERT(btlParticipateArgLinkNode_tag, unk0, 0);
-OFFSET_ASSERT(btlParticipateArgLinkNode_tag, pNext, 8);
+    u8 unk0[16]; ///< 0x0
+    s64 pPrev; ///< 0x10
+} btlSoundPlayParamPrev;
+SIZE_ASSERT(btlSoundPlayParamPrev, 24);
+OFFSET_ASSERT(btlSoundPlayParamPrev, unk0, 0);
+OFFSET_ASSERT(btlSoundPlayParamPrev, pPrev, 16);
 
-struct btlSoundPlayParamPrev_tag
+/// Size 0xE0.
+typedef struct btlSoundPlayTargetBody_tag
 {
-    u8 unk0[16];
-    s64 pPrev;
-};
-SIZE_ASSERT(btlSoundPlayParamPrev_tag, 24);
-OFFSET_ASSERT(btlSoundPlayParamPrev_tag, unk0, 0);
-OFFSET_ASSERT(btlSoundPlayParamPrev_tag, pPrev, 16);
+    u8 unk0[216]; ///< 0x0
+    s64 pfnRun; ///< 0xD8
+} btlSoundPlayTargetBody;
+SIZE_ASSERT(btlSoundPlayTargetBody, 224);
+OFFSET_ASSERT(btlSoundPlayTargetBody, unk0, 0);
+OFFSET_ASSERT(btlSoundPlayTargetBody, pfnRun, 216);
 
-struct btlSoundPlayTargetBody_tag
+/// Size 0x110.
+typedef struct btlSoundPlayTarget_tag
 {
-    u8 unk0[216];
-    s64 pfnRun;
-};
-SIZE_ASSERT(btlSoundPlayTargetBody_tag, 224);
-OFFSET_ASSERT(btlSoundPlayTargetBody_tag, unk0, 0);
-OFFSET_ASSERT(btlSoundPlayTargetBody_tag, pfnRun, 216);
+    btlSoundPlayTargetBody *pBody; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlParticipateArgLinkNode *pArgLink; ///< 0x28
+    btlAICommandUnitRef *pCommandRef; ///< 0x30
+    u8 unk38[172]; ///< 0x38
+    f32 timer; ///< 0xE4
+    u8 unke8[28]; ///< 0xE8
+    s32 refCount; ///< 0x104
+    s32 flags; ///< 0x108
+    u8 pad_10c[4]; ///< 0x10C
+} btlSoundPlayTarget;
+SIZE_ASSERT(btlSoundPlayTarget, 272);
+OFFSET_ASSERT(btlSoundPlayTarget, pBody, 0);
+OFFSET_ASSERT(btlSoundPlayTarget, pUnit, 8);
+OFFSET_ASSERT(btlSoundPlayTarget, unk10, 16);
+OFFSET_ASSERT(btlSoundPlayTarget, pArgLink, 40);
+OFFSET_ASSERT(btlSoundPlayTarget, pCommandRef, 48);
+OFFSET_ASSERT(btlSoundPlayTarget, unk38, 56);
+OFFSET_ASSERT(btlSoundPlayTarget, timer, 228);
+OFFSET_ASSERT(btlSoundPlayTarget, unke8, 232);
+OFFSET_ASSERT(btlSoundPlayTarget, refCount, 260);
+OFFSET_ASSERT(btlSoundPlayTarget, flags, 264);
 
-struct btlSoundPlayTarget_tag
-{
-    btlSoundPlayTargetBody_tag *pBody;
-    s64 pUnit;
-    u8 unk10[24];
-    btlParticipateArgLinkNode_tag *pArgLink;
-    btlAICommandUnitRef_tag *pCommandRef;
-    u8 unk38[204];
-    s32 refCount;
-    s32 flags;
-    u8 pad_10c[4];
-};
-SIZE_ASSERT(btlSoundPlayTarget_tag, 272);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, pBody, 0);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, pUnit, 8);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, unk10, 16);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, pArgLink, 40);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, pCommandRef, 48);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, unk38, 56);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, refCount, 260);
-OFFSET_ASSERT(btlSoundPlayTarget_tag, flags, 264);
-
+/// Size 0x10.
 struct btlUnitRef_t
 {
-    u8 unk0[8];
-    s64 pUnit;
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
 };
 SIZE_ASSERT(btlUnitRef_t, 16);
 OFFSET_ASSERT(btlUnitRef_t, unk0, 0);
@@ -504,21 +481,33 @@ OFFSET_ASSERT(btlUnitRef_t, pUnit, 8);
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool btlAICheckTargetRandom(btlAICheckTargetRandomParam_tag *a0, s32 a1);
-bool btlAICheckTargetRandomVariant(btlAICheckTargetRandomVariantParam_tag *a0, s32 a1);
-bool btlAICheckTargetRandomWithBad(btlAICheckTargetRandomWithBadParam_tag *a0, s32 a1);
-bool btlAICheckTargetFlag(gfw_SmartPointer *a0, s32 a1);
-bool btlAITargetSelectDefaultN(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetSelectDefault(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetIsFlagSet(gfw_SmartPointer *a0, s32 a1);
-bool btlAITargetSelectUnstable(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetSelectUnstableN(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetSelectUnstableBad(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetSelectUnstableBadN(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetEnemyFlagBit3(gfw_SmartPointer *a0, s32 a1);
-bool btlAITargetSelectHouma(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-bool btlAITargetSelectHoumaN(btlAISelectAnchor_tag *a0, s64 a1, s64 a2, s64 a3);
-s32 btlAITargetGunKillEnemy(btlAITargetGunKillArgs_tag *a0);
+bool btlAICheckTargetRandom(btlAICheckTargetRandomParam *a0, s32 a1);
+bool btlAICheckTargetRandomVariant(btlAICheckTargetRandomVariantParam *a0, s32 a1);
+bool btlAICheckTargetRandomWithBad(btlAICheckTargetRandomWithBadParam *a0, s32 a1);
+#ifdef __cplusplus
+bool btlAICheckTargetFlag(gfw::SmartPointer<> *a0, s32 a1);
+#else
+bool btlAICheckTargetFlag(void *a0, s32 a1);
+#endif
+bool btlAITargetSelectDefaultN(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+bool btlAITargetSelectDefault(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+#ifdef __cplusplus
+bool btlAITargetIsFlagSet(gfw::SmartPointer<> *a0, s32 a1);
+#else
+bool btlAITargetIsFlagSet(void *a0, s32 a1);
+#endif
+bool btlAITargetSelectUnstable(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+bool btlAITargetSelectUnstableN(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+bool btlAITargetSelectUnstableBad(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+bool btlAITargetSelectUnstableBadN(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+#ifdef __cplusplus
+bool btlAITargetEnemyFlagBit3(gfw::SmartPointer<> *a0, s32 a1);
+#else
+bool btlAITargetEnemyFlagBit3(void *a0, s32 a1);
+#endif
+bool btlAITargetSelectHouma(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+bool btlAITargetSelectHoumaN(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
+s32 btlAITargetGunKillEnemy(btlAITargetGunKillArgs *a0);
 #ifdef __cplusplus
 }
 #endif

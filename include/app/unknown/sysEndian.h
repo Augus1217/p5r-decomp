@@ -3,39 +3,41 @@
 #include "types.h"
 #include "forward.h"
 
-struct sysEndianRecordLarge_tag
+/// Size 0x14.
+typedef struct sysEndianRecordLarge_tag
 {
-    s16 type;
-    s16 num;
-    s16 flags;
-    u8 unk6[4];
-    s16 subType;
-    s32 dataSize;
-    s32 offset;
-};
-SIZE_ASSERT(sysEndianRecordLarge_tag, 20);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, type, 0);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, num, 2);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, flags, 4);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, unk6, 6);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, subType, 10);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, dataSize, 12);
-OFFSET_ASSERT(sysEndianRecordLarge_tag, offset, 16);
+    s16 type; ///< 0x0
+    s16 num; ///< 0x2
+    s16 flags; ///< 0x4
+    u8 unk6[4]; ///< 0x6
+    s16 subType; ///< 0xA
+    s32 dataSize; ///< 0xC
+    s32 offset; ///< 0x10
+} sysEndianRecordLarge;
+SIZE_ASSERT(sysEndianRecordLarge, 20);
+OFFSET_ASSERT(sysEndianRecordLarge, type, 0);
+OFFSET_ASSERT(sysEndianRecordLarge, num, 2);
+OFFSET_ASSERT(sysEndianRecordLarge, flags, 4);
+OFFSET_ASSERT(sysEndianRecordLarge, unk6, 6);
+OFFSET_ASSERT(sysEndianRecordLarge, subType, 10);
+OFFSET_ASSERT(sysEndianRecordLarge, dataSize, 12);
+OFFSET_ASSERT(sysEndianRecordLarge, offset, 16);
 
-struct sysEndianRecordSmall_tag
+/// Size 0x10.
+typedef struct sysEndianRecordSmall_tag
 {
-    s16 id;
-    u8 unk2[4];
-    s16 flags;
-    s32 size;
-    s32 offset;
-};
-SIZE_ASSERT(sysEndianRecordSmall_tag, 16);
-OFFSET_ASSERT(sysEndianRecordSmall_tag, id, 0);
-OFFSET_ASSERT(sysEndianRecordSmall_tag, unk2, 2);
-OFFSET_ASSERT(sysEndianRecordSmall_tag, flags, 6);
-OFFSET_ASSERT(sysEndianRecordSmall_tag, size, 8);
-OFFSET_ASSERT(sysEndianRecordSmall_tag, offset, 12);
+    s16 id; ///< 0x0
+    u8 unk2[4]; ///< 0x2
+    s16 flags; ///< 0x6
+    s32 size; ///< 0x8
+    s32 offset; ///< 0xC
+} sysEndianRecordSmall;
+SIZE_ASSERT(sysEndianRecordSmall, 16);
+OFFSET_ASSERT(sysEndianRecordSmall, id, 0);
+OFFSET_ASSERT(sysEndianRecordSmall, unk2, 2);
+OFFSET_ASSERT(sysEndianRecordSmall, flags, 6);
+OFFSET_ASSERT(sysEndianRecordSmall, size, 8);
+OFFSET_ASSERT(sysEndianRecordSmall, offset, 12);
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,12 +47,12 @@ u16 *sysEndianSwapU16B(u16 *result);
 u16 *sysEndianSwapU16C(u16 *result);
 u16 *sysEndianSwapU16D(u16 *result);
 u16 *sysEndianSwapU16E(u16 *result);
-u16 *sysEndianSwapRecordSmall(sysEndianRecordSmall_tag *a0);
+u16 *sysEndianSwapRecordSmall(sysEndianRecordSmall *a0);
 u16 *sysEndianSwapU16F(u16 *result);
 u16 *sysEndianSwapU16G(u16 *result);
 u16 *sysEndianSwapU16H(u16 *result);
 u16 *sysEndianSwapU16I(u16 *result);
-u16 *sysEndianSwapRecordLarge(sysEndianRecordLarge_tag *a0);
+u16 *sysEndianSwapRecordLarge(sysEndianRecordLarge *a0);
 u16 *sysEndianSwapU16J(u16 *result);
 u16 *sysEndianSwapU16K(u16 *result);
 u16 *sysEndianSwapU16L(u16 *result);

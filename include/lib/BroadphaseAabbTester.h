@@ -4,19 +4,22 @@
 #include "forward.h"
 #include "app/bullet/bltConvexConcaveCollisionAlgorithm.h"
 
-struct BroadphaseAabbTester
+class BroadphaseAabbTester
 {
+public:
     // layout unknown: no IDB struct
     ~BroadphaseAabbTester();
     s64 Process(btDbvtNode const*a0);
 };
 
-struct PACKED btDbvt
+/// Size 0x40.
+class PACKED btDbvt
 {
-    struct ICollide;
-    typedef ICollide btDbvt_ICollide;
-    struct ICollide
+public:
+    class ICollide;
+    class ICollide
     {
+    public:
         // layout unknown: no IDB struct
         ~ICollide();
         static s64 Process(btDbvtNode const*a0, float a1);
@@ -24,23 +27,23 @@ struct PACKED btDbvt
         static s64 AllLeaves(btDbvtNode const*a0);
         static void Process(btDbvtNode const*a0, btDbvtNode const*a1);
     };
-    btDbvtNode *m_root;
-    btDbvtNode *m_free;
-    s32 m_lkhd;
-    s32 m_leaves;
-    u32 m_opath;
-    btAlignedObjectArray_ m_stkStack;
-    u8 pad_3c[4];
+    btDbvtNode *m_root; ///< 0x0
+    btDbvtNode *m_free; ///< 0x8
+    s32 m_lkhd; ///< 0x10
+    s32 m_leaves; ///< 0x14
+    u32 m_opath; ///< 0x18
+    btAlignedObjectArray<>m_stkStack; ///< 0x1C
+    u8 pad_3c[4]; ///< 0x3C
+
     btDbvt();
-    s64 remove(btDbvtNode*a0);
+    s64 remove(btDbvtNode *a0);
     s64 clear();
     s64 optimizeIncremental(int passes);
-    u64 *insert(needleGpuBufferSlice_tag*a0, long a1);
-    s64 update(needleLoadRequest_tag *a0, needleGpuBufferSlice_tag *a1, needleGpuBufferSlice_tag *a2);
-    s64 update(long leaf, float*volume, float*velocity, float margin);
+    u64 *insert(needleGpuBufferSlice *a0, long a1);
+    s64 update(needleLoadRequest *a0, needleGpuBufferSlice *a1, needleGpuBufferSlice *a2);
+    s64 update(long leaf, float *volume, float *velocity, float margin);
     s64 remove(long leaf);
 };
-typedef btDbvt::ICollide btDbvt_ICollide;
 SIZE_ASSERT(btDbvt, 64);
 OFFSET_ASSERT(btDbvt, m_root, 0);
 OFFSET_ASSERT(btDbvt, m_free, 8);
@@ -49,117 +52,105 @@ OFFSET_ASSERT(btDbvt, m_leaves, 20);
 OFFSET_ASSERT(btDbvt, m_opath, 24);
 OFFSET_ASSERT(btDbvt, m_stkStack, 28);
 
+/// Size 0x20.
 struct btDbvtAabbMm
 {
-    btVector3 mi;
-    btVector3 mx;
+    btVector3 mi; ///< 0x0
+    btVector3 mx; ///< 0x10
 };
 SIZE_ASSERT(btDbvtAabbMm, 32);
 OFFSET_ASSERT(btDbvtAabbMm, mi, 0);
 OFFSET_ASSERT(btDbvtAabbMm, mx, 16);
 
+/// Size 0x38.
 struct btDbvtNode
 {
-    btDbvtAabbMm volume;
-    btDbvtNode *parent;
-    btDbvtNode *childs[2];
+    btDbvtAabbMm volume; ///< 0x0
+    btDbvtNode *parent; ///< 0x20
+    btDbvtNode *childs[2]; ///< 0x28
 };
 SIZE_ASSERT(btDbvtNode, 56);
 OFFSET_ASSERT(btDbvtNode, volume, 0);
 OFFSET_ASSERT(btDbvtNode, parent, 32);
 OFFSET_ASSERT(btDbvtNode, childs, 40);
 
-struct bulletBodyFilter_fields
+/// Size 0x10.
+class bulletBodyFilter
 {
-    s64 m_pCallback;
-};
-SIZE_ASSERT(bulletBodyFilter_fields, 8);
-OFFSET_ASSERT(bulletBodyFilter_fields, m_pCallback, 0);
+public:
+    s64 m_pCallback; ///< 0x8
 
-struct bulletBodyFilter
-{
-    bulletBodyFilter_fields fields;
     virtual ~bulletBodyFilter();
+    virtual void Process();
+    virtual s64 processPair(s64 a0);
+    virtual s64 processLeaf();
+    virtual s64 Descent();
+    virtual s64 AllLeaves();
 };
 SIZE_ASSERT(bulletBodyFilter, 16);
-OFFSET_ASSERT(bulletBodyFilter, fields, 8);
+OFFSET_ASSERT(bulletBodyFilter, m_pCallback, 8);
 
-struct bulletBodyFilter_vtbl
+/// Size 0x18.
+typedef struct gameBatchCursor_tag
 {
-    void(*dtor)(void);
-    s64(*dtor_del)(void);
-    void(*Process)(void);
-    s64(*vf3)(s64);
-    s64(*vf4)(void);
-    s64(*Descent)(void);
-    s64(*AllLeaves)(void);
-};
-SIZE_ASSERT(bulletBodyFilter_vtbl, 56);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, dtor, 0);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, dtor_del, 8);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, Process, 16);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, vf3, 24);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, vf4, 32);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, Descent, 40);
-OFFSET_ASSERT(bulletBodyFilter_vtbl, AllLeaves, 48);
+    s64 pRoot; ///< 0x0
+    s64 pNode; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    s32 num; ///< 0x14
+} gameBatchCursor;
+SIZE_ASSERT(gameBatchCursor, 24);
+OFFSET_ASSERT(gameBatchCursor, pRoot, 0);
+OFFSET_ASSERT(gameBatchCursor, pNode, 8);
+OFFSET_ASSERT(gameBatchCursor, unk10, 16);
+OFFSET_ASSERT(gameBatchCursor, num, 20);
 
-struct gameBatchCursor_tag
+/// Size 0x40.
+typedef struct gameDynamicTree_tag
 {
-    s64 pRoot;
-    s64 pNode;
-    u8 unk10[4];
-    s32 num;
-};
-SIZE_ASSERT(gameBatchCursor_tag, 24);
-OFFSET_ASSERT(gameBatchCursor_tag, pRoot, 0);
-OFFSET_ASSERT(gameBatchCursor_tag, pNode, 8);
-OFFSET_ASSERT(gameBatchCursor_tag, unk10, 16);
-OFFSET_ASSERT(gameBatchCursor_tag, num, 20);
+    s64 pRoot; ///< 0x0
+    s64 pNodes; ///< 0x8
+    s32 freeNodeIndex; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s32 numNodes; ///< 0x18
+    u8 unk1c[20]; ///< 0x1C
+    s64 pFreeList; ///< 0x30
+    u8 isDirty; ///< 0x38
+    u8 unk39[7]; ///< 0x39
+} gameDynamicTree;
+SIZE_ASSERT(gameDynamicTree, 64);
+OFFSET_ASSERT(gameDynamicTree, pRoot, 0);
+OFFSET_ASSERT(gameDynamicTree, pNodes, 8);
+OFFSET_ASSERT(gameDynamicTree, freeNodeIndex, 16);
+OFFSET_ASSERT(gameDynamicTree, unk14, 20);
+OFFSET_ASSERT(gameDynamicTree, numNodes, 24);
+OFFSET_ASSERT(gameDynamicTree, unk1c, 28);
+OFFSET_ASSERT(gameDynamicTree, pFreeList, 48);
+OFFSET_ASSERT(gameDynamicTree, isDirty, 56);
+OFFSET_ASSERT(gameDynamicTree, unk39, 57);
 
-struct gameDynamicTree_tag
+/// Size 0x30.
+typedef struct gameNodeSlot_tag
 {
-    s64 pRoot;
-    s64 pNodes;
-    s32 freeNodeIndex;
-    u8 unk14[4];
-    s32 numNodes;
-    u8 unk1c[20];
-    s64 pFreeList;
-    u8 isDirty;
-    u8 unk39[7];
-};
-SIZE_ASSERT(gameDynamicTree_tag, 64);
-OFFSET_ASSERT(gameDynamicTree_tag, pRoot, 0);
-OFFSET_ASSERT(gameDynamicTree_tag, pNodes, 8);
-OFFSET_ASSERT(gameDynamicTree_tag, freeNodeIndex, 16);
-OFFSET_ASSERT(gameDynamicTree_tag, unk14, 20);
-OFFSET_ASSERT(gameDynamicTree_tag, numNodes, 24);
-OFFSET_ASSERT(gameDynamicTree_tag, unk1c, 28);
-OFFSET_ASSERT(gameDynamicTree_tag, pFreeList, 48);
-OFFSET_ASSERT(gameDynamicTree_tag, isDirty, 56);
-OFFSET_ASSERT(gameDynamicTree_tag, unk39, 57);
+    u8 unk0[40]; ///< 0x0
+    s64 nodeId; ///< 0x28
+} gameNodeSlot;
+SIZE_ASSERT(gameNodeSlot, 48);
+OFFSET_ASSERT(gameNodeSlot, unk0, 0);
+OFFSET_ASSERT(gameNodeSlot, nodeId, 40);
 
-struct gameNodeSlot_tag
+/// Size 0x18.
+typedef struct needleLoadRequest_tag
 {
-    u8 unk0[40];
-    s64 nodeId;
-};
-SIZE_ASSERT(gameNodeSlot_tag, 48);
-OFFSET_ASSERT(gameNodeSlot_tag, unk0, 0);
-OFFSET_ASSERT(gameNodeSlot_tag, nodeId, 40);
-
-struct needleLoadRequest_tag
-{
-    s64 vtable;
-    u8 unk8[8];
-    s32 slot;
-    u8 unk14[4];
-};
-SIZE_ASSERT(needleLoadRequest_tag, 24);
-OFFSET_ASSERT(needleLoadRequest_tag, vtable, 0);
-OFFSET_ASSERT(needleLoadRequest_tag, unk8, 8);
-OFFSET_ASSERT(needleLoadRequest_tag, slot, 16);
-OFFSET_ASSERT(needleLoadRequest_tag, unk14, 20);
+    s64 vtable; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 slot; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} needleLoadRequest;
+SIZE_ASSERT(needleLoadRequest, 24);
+OFFSET_ASSERT(needleLoadRequest, vtable, 0);
+OFFSET_ASSERT(needleLoadRequest, unk8, 8);
+OFFSET_ASSERT(needleLoadRequest, slot, 16);
+OFFSET_ASSERT(needleLoadRequest, unk14, 20);
 
 extern "C" {
 s64 recursedeletenode(btDbvt *pdbvt, btDbvtNode *node);

@@ -4,39 +4,42 @@
 #include "forward.h"
 
 namespace nn { namespace nex { 
-struct GlobalVariables
+/// Size 0x228.
+class GlobalVariables
 {
-    s64 m_unk0;
-    u8 m_unk8[4];
-    u8 m_unkc;
-    u8 m_unkd[3];
-    s64 m_unk10;
-    u8 m_unk18;
-    u8 m_unk19[15];
-    s64 m_unk28;
-    s64 m_unk30;
-    u8 m_unk38[416];
-    u8 m_unk1d8;
-    u8 m_unk1d9[71];
-    s64 m_unk220;
-    ~GlobalVariables();
+public:
+    s64 m_pVtable; ///< 0x0
+    u8 m_unk8[4]; ///< 0x8
+    u8 m_isInitialized; ///< 0xC
+    u8 m_unkd[3]; ///< 0xD
+    s64 m_string; ///< 0x10
+    u8 m_isLinked; ///< 0x18
+    u8 m_unk19[15]; ///< 0x19
+    s64 m_pNext; ///< 0x28
+    s64 m_capacity; ///< 0x30
+    u8 m_unk38[416]; ///< 0x38
+    u8 m_allocator; ///< 0x1D8
+    u8 m_unk1d9[71]; ///< 0x1D9
+    s64 m_pInstance; ///< 0x220
+
     GlobalVariables();
+    ~GlobalVariables();
     s64 AcquireInstance();
     s64 ReleaseInstance();
     s64 ClearCache();
 };
 } }
-SIZE_ASSERT(nn_nex_GlobalVariables, 552);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk0, 0);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk8, 8);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unkc, 12);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unkd, 13);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk10, 16);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk18, 24);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk19, 25);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk28, 40);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk30, 48);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk38, 56);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk1d8, 472);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk1d9, 473);
-OFFSET_ASSERT(nn_nex_GlobalVariables, m_unk220, 544);
+SIZE_ASSERT(nn::nex::GlobalVariables, 552);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_pVtable, 0);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_unk8, 8);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_isInitialized, 12);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_unkd, 13);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_string, 16);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_isLinked, 24);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_unk19, 25);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_pNext, 40);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_capacity, 48);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_unk38, 56);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_allocator, 472);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_unk1d9, 473);
+OFFSET_ASSERT(nn::nex::GlobalVariables, m_pInstance, 544);
