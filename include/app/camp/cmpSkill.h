@@ -1,0 +1,488 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct _cmp_skill_draw_type
+{
+    u8 unk0[28];
+    s32 mode;
+    s32 phase;
+    u8 unk24[2];
+    s16 skillIdx;
+    s16 seqIdx;
+    s16 seqSub;
+    u8 unk2c[4];
+    s16 prevSeqIdx;
+    s16 prevSeqSub;
+    u8 unk34[552];
+    s16 entryNum;
+    u8 unk25e[2];
+    s16 stockSkillId;
+    s16 skillId;
+    u8 unk264[1148];
+    s16 cursorIdx;
+    u8 unk6e2[34];
+    s32 pending;
+    u8 unk708[496];
+    s64 pSkillSeq;
+    u8 unk900[140];
+    f32 alpha;
+    u8 unk990[11792];
+    s64 unk37a0;
+    u8 unk37a8[56];
+    s64 unk37e0;
+};
+SIZE_ASSERT(_cmp_skill_draw_type, 14312);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk0, 0);
+OFFSET_ASSERT(_cmp_skill_draw_type, mode, 28);
+OFFSET_ASSERT(_cmp_skill_draw_type, phase, 32);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk24, 36);
+OFFSET_ASSERT(_cmp_skill_draw_type, skillIdx, 38);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqIdx, 40);
+OFFSET_ASSERT(_cmp_skill_draw_type, seqSub, 42);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk2c, 44);
+OFFSET_ASSERT(_cmp_skill_draw_type, prevSeqIdx, 48);
+OFFSET_ASSERT(_cmp_skill_draw_type, prevSeqSub, 50);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk34, 52);
+OFFSET_ASSERT(_cmp_skill_draw_type, entryNum, 604);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk25e, 606);
+OFFSET_ASSERT(_cmp_skill_draw_type, stockSkillId, 608);
+OFFSET_ASSERT(_cmp_skill_draw_type, skillId, 610);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk264, 612);
+OFFSET_ASSERT(_cmp_skill_draw_type, cursorIdx, 1760);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk6e2, 1762);
+OFFSET_ASSERT(_cmp_skill_draw_type, pending, 1796);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk708, 1800);
+OFFSET_ASSERT(_cmp_skill_draw_type, pSkillSeq, 2296);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk900, 2304);
+OFFSET_ASSERT(_cmp_skill_draw_type, alpha, 2444);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk990, 2448);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk37a0, 14240);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk37a8, 14248);
+OFFSET_ASSERT(_cmp_skill_draw_type, unk37e0, 14304);
+
+struct cmpForceCampSkillWork_tag
+{
+    u8 unk0[60];
+    f32 zoomStart;
+    f32 zoomEnd;
+    u8 unk44[24];
+    f32 panStart;
+    f32 panEnd;
+    u8 unk64[24];
+    f32 tiltStart;
+    f32 tiltEnd;
+    u8 unk84[24];
+    f32 rollStart;
+    f32 rollEnd;
+    u8 unka4[24];
+    f32 slideStart;
+    f32 slideEnd;
+    u8 unkc4[24];
+    f32 spinStart;
+    f32 spinEnd;
+    u8 unke4[24];
+    f32 driftStart;
+    f32 driftEnd;
+    u8 unk104[24];
+    f32 liftStart;
+    f32 liftEnd;
+    u8 unk124[24];
+    f32 swayStart;
+    f32 swayEnd;
+    u8 unk144[20];
+    f32 brightCur;
+    f32 brightGoal;
+    u8 unk160[16];
+    f32 contrastCur;
+    f32 contrastGoal;
+    u8 unk178[16];
+    f32 saturateCur;
+    f32 saturateGoal;
+    u8 unk190[16];
+    f32 glossCur;
+    f32 glossGoal;
+    u8 unk1a8[16];
+    f32 hazeCur;
+    f32 hazeGoal;
+    u8 unk1c0[16];
+    f32 bloomCur;
+    f32 bloomGoal;
+    u8 unk1d8[16];
+    f32 grainCur;
+    f32 grainGoal;
+    u8 unk1f0[16];
+    f32 vignetteCur;
+    f32 vignetteGoal;
+    u8 unk208[16];
+    f32 sharpCur;
+    f32 sharpGoal;
+    u8 unk220[16];
+    f32 toneCur;
+    f32 toneGoal;
+};
+SIZE_ASSERT(cmpForceCampSkillWork_tag, 568);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, zoomStart, 60);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, zoomEnd, 64);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk44, 68);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, panStart, 92);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, panEnd, 96);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk64, 100);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, tiltStart, 124);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, tiltEnd, 128);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk84, 132);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, rollStart, 156);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, rollEnd, 160);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unka4, 164);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, slideStart, 188);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, slideEnd, 192);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unkc4, 196);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, spinStart, 220);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, spinEnd, 224);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unke4, 228);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, driftStart, 252);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, driftEnd, 256);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk104, 260);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, liftStart, 284);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, liftEnd, 288);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk124, 292);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, swayStart, 316);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, swayEnd, 320);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk144, 324);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, brightCur, 344);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, brightGoal, 348);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk160, 352);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, contrastCur, 368);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, contrastGoal, 372);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk178, 376);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, saturateCur, 392);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, saturateGoal, 396);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk190, 400);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, glossCur, 416);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, glossGoal, 420);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk1a8, 424);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, hazeCur, 440);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, hazeGoal, 444);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk1c0, 448);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, bloomCur, 464);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, bloomGoal, 468);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk1d8, 472);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, grainCur, 488);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, grainGoal, 492);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk1f0, 496);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, vignetteCur, 512);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, vignetteGoal, 516);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk208, 520);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, sharpCur, 536);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, sharpGoal, 540);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, unk220, 544);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, toneCur, 560);
+OFFSET_ASSERT(cmpForceCampSkillWork_tag, toneGoal, 564);
+
+struct cmpSkillCampWork_tag
+{
+    u8 unk0[32];
+    s32 campState;
+    u8 unk24[2260];
+    s64 pPending;
+};
+SIZE_ASSERT(cmpSkillCampWork_tag, 2304);
+OFFSET_ASSERT(cmpSkillCampWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillCampWork_tag, campState, 32);
+OFFSET_ASSERT(cmpSkillCampWork_tag, unk24, 36);
+OFFSET_ASSERT(cmpSkillCampWork_tag, pPending, 2296);
+
+struct cmpSkillCursor_tag
+{
+    u8 unk0[40];
+    s16 scrollPos;
+    u8 unk2a[6];
+    s16 cursorPos;
+};
+SIZE_ASSERT(cmpSkillCursor_tag, 50);
+OFFSET_ASSERT(cmpSkillCursor_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillCursor_tag, scrollPos, 40);
+OFFSET_ASSERT(cmpSkillCursor_tag, unk2a, 42);
+OFFSET_ASSERT(cmpSkillCursor_tag, cursorPos, 48);
+
+struct cmpSkillEffectWork_tag
+{
+    u8 unk0[2296];
+    s64 pEffect;
+};
+SIZE_ASSERT(cmpSkillEffectWork_tag, 2304);
+OFFSET_ASSERT(cmpSkillEffectWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillEffectWork_tag, pEffect, 2296);
+
+struct cmpSkillListDraw_tag
+{
+    u8 unk0[32];
+    s64 pCursor;
+};
+SIZE_ASSERT(cmpSkillListDraw_tag, 40);
+OFFSET_ASSERT(cmpSkillListDraw_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillListDraw_tag, pCursor, 32);
+
+struct cmpSkillOnce_tag
+{
+    u8 unk0[24];
+    s32 isDone;
+};
+SIZE_ASSERT(cmpSkillOnce_tag, 28);
+OFFSET_ASSERT(cmpSkillOnce_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillOnce_tag, isDone, 24);
+
+struct cmpSkillPanelWork_tag
+{
+    u8 unk0[2296];
+    s64 pEffect;
+};
+SIZE_ASSERT(cmpSkillPanelWork_tag, 2304);
+OFFSET_ASSERT(cmpSkillPanelWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillPanelWork_tag, pEffect, 2296);
+
+struct cmpSkillSequenceRef_tag
+{
+    u8 unk0[32];
+    s64 pSeqState;
+};
+SIZE_ASSERT(cmpSkillSequenceRef_tag, 40);
+OFFSET_ASSERT(cmpSkillSequenceRef_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillSequenceRef_tag, pSeqState, 32);
+
+struct cmpSkillUseState_tag
+{
+    u8 unk0[42];
+    s16 useSlot;
+    u8 unk2c[6];
+    s16 useTarget;
+};
+SIZE_ASSERT(cmpSkillUseState_tag, 52);
+OFFSET_ASSERT(cmpSkillUseState_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillUseState_tag, useSlot, 42);
+OFFSET_ASSERT(cmpSkillUseState_tag, unk2c, 44);
+OFFSET_ASSERT(cmpSkillUseState_tag, useTarget, 50);
+
+struct cmpSkillWork_tag
+{
+    u8 unk0[28];
+    s32 activeIdx;
+    u8 unk20[572];
+    s16 memberListId;
+    u8 unk25e[1190];
+    s32 phase;
+    u8 unk708[496];
+    s64 pCampChar;
+    u8 unk900[140];
+    f32 fadeAlpha;
+    u8 unk990[11792];
+    s64 unk37a0;
+    u8 unk37a8[56];
+    s64 unk37e0;
+};
+SIZE_ASSERT(cmpSkillWork_tag, 14312);
+OFFSET_ASSERT(cmpSkillWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpSkillWork_tag, activeIdx, 28);
+OFFSET_ASSERT(cmpSkillWork_tag, unk20, 32);
+OFFSET_ASSERT(cmpSkillWork_tag, memberListId, 604);
+OFFSET_ASSERT(cmpSkillWork_tag, unk25e, 606);
+OFFSET_ASSERT(cmpSkillWork_tag, phase, 1796);
+OFFSET_ASSERT(cmpSkillWork_tag, unk708, 1800);
+OFFSET_ASSERT(cmpSkillWork_tag, pCampChar, 2296);
+OFFSET_ASSERT(cmpSkillWork_tag, unk900, 2304);
+OFFSET_ASSERT(cmpSkillWork_tag, fadeAlpha, 2444);
+OFFSET_ASSERT(cmpSkillWork_tag, unk990, 2448);
+OFFSET_ASSERT(cmpSkillWork_tag, unk37a0, 14240);
+OFFSET_ASSERT(cmpSkillWork_tag, unk37a8, 14248);
+OFFSET_ASSERT(cmpSkillWork_tag, unk37e0, 14304);
+
+struct cmpSkill_tag
+{
+    f64 flags;
+    u8 unk1[31];
+    u8 pad_27[1];
+    s32 skillType;
+    u8 unk24[4];
+    f64 subType;
+    u8 unk2a[6];
+    u8 pad_3e[2];
+    f64 unk30;
+    u8 unk32[6];
+    u8 unk38;
+    u8 unk39[3];
+    u8 pad_52[2];
+    f32 unk3c;
+    f32 unk40;
+    f32 unk44;
+    s32 unk48;
+    u8 unk4c[76];
+    u8 unk98;
+    u8 unk99[3];
+    f32 unk9c;
+    f32 unka0;
+    f32 unka4;
+    s32 unka8;
+    u8 unkac[44];
+    u8 unkd8;
+    u8 unkd9[3];
+    f32 unkdc;
+    f32 seq;
+    f32 unke4;
+    s32 unke8;
+    u8 unkec[12];
+    u8 unkf8;
+    u8 unkf9[3];
+    f32 unkfc;
+    f32 unk100;
+    f32 unk104;
+    s32 unk108;
+    u8 unk10c[80];
+    f32 unk15c;
+    s32 unk160;
+    s32 unk164;
+    u8 unk168[32];
+    f32 unk188;
+    s32 unk18c;
+    s32 unk190;
+    s32 unk194;
+    u8 unk198[64];
+    s32 unk1d8;
+    u8 unk1dc[40];
+    f32 unk204;
+    s32 unk208;
+    s32 unk20c;
+    s32 unk210;
+    u8 unk214[1240];
+    s32 speed;
+    u8 pulseTimer;
+    u8 unk6f1[3];
+    f32 pulseOffset;
+    f32 offset;
+    f32 level;
+    u8 unk700[16];
+    f32 gaugeVal;
+    u8 angle;
+    u8 unk715[83];
+    f32 unk768;
+    f32 unk76c;
+    u8 unk770;
+    u8 unk771[3];
+    f32 unk774;
+    f32 unk778;
+    s32 unk77c;
+    f32 unk780;
+    u8 unk784[160];
+    s32 particleId;
+    s32 unk828;
+    f32 unk82c;
+    f32 unk830;
+    f32 unk834;
+    u8 unk838[2];
+    u8 pad_852[6];
+};
+SIZE_ASSERT(cmpSkill_tag, 2136);
+OFFSET_ASSERT(cmpSkill_tag, flags, 0);
+OFFSET_ASSERT(cmpSkill_tag, unk1, 8);
+OFFSET_ASSERT(cmpSkill_tag, skillType, 40);
+OFFSET_ASSERT(cmpSkill_tag, unk24, 44);
+OFFSET_ASSERT(cmpSkill_tag, subType, 48);
+OFFSET_ASSERT(cmpSkill_tag, unk2a, 56);
+OFFSET_ASSERT(cmpSkill_tag, unk30, 64);
+OFFSET_ASSERT(cmpSkill_tag, unk32, 72);
+OFFSET_ASSERT(cmpSkill_tag, unk38, 78);
+OFFSET_ASSERT(cmpSkill_tag, unk39, 79);
+OFFSET_ASSERT(cmpSkill_tag, unk3c, 84);
+OFFSET_ASSERT(cmpSkill_tag, unk40, 88);
+OFFSET_ASSERT(cmpSkill_tag, unk44, 92);
+OFFSET_ASSERT(cmpSkill_tag, unk48, 96);
+OFFSET_ASSERT(cmpSkill_tag, unk4c, 100);
+OFFSET_ASSERT(cmpSkill_tag, unk98, 176);
+OFFSET_ASSERT(cmpSkill_tag, unk99, 177);
+OFFSET_ASSERT(cmpSkill_tag, unk9c, 180);
+OFFSET_ASSERT(cmpSkill_tag, unka0, 184);
+OFFSET_ASSERT(cmpSkill_tag, unka4, 188);
+OFFSET_ASSERT(cmpSkill_tag, unka8, 192);
+OFFSET_ASSERT(cmpSkill_tag, unkac, 196);
+OFFSET_ASSERT(cmpSkill_tag, unkd8, 240);
+OFFSET_ASSERT(cmpSkill_tag, unkd9, 241);
+OFFSET_ASSERT(cmpSkill_tag, unkdc, 244);
+OFFSET_ASSERT(cmpSkill_tag, seq, 248);
+OFFSET_ASSERT(cmpSkill_tag, unke4, 252);
+OFFSET_ASSERT(cmpSkill_tag, unke8, 256);
+OFFSET_ASSERT(cmpSkill_tag, unkec, 260);
+OFFSET_ASSERT(cmpSkill_tag, unkf8, 272);
+OFFSET_ASSERT(cmpSkill_tag, unkf9, 273);
+OFFSET_ASSERT(cmpSkill_tag, unkfc, 276);
+OFFSET_ASSERT(cmpSkill_tag, unk100, 280);
+OFFSET_ASSERT(cmpSkill_tag, unk104, 284);
+OFFSET_ASSERT(cmpSkill_tag, unk108, 288);
+OFFSET_ASSERT(cmpSkill_tag, unk10c, 292);
+OFFSET_ASSERT(cmpSkill_tag, unk15c, 372);
+OFFSET_ASSERT(cmpSkill_tag, unk160, 376);
+OFFSET_ASSERT(cmpSkill_tag, unk164, 380);
+OFFSET_ASSERT(cmpSkill_tag, unk168, 384);
+OFFSET_ASSERT(cmpSkill_tag, unk188, 416);
+OFFSET_ASSERT(cmpSkill_tag, unk18c, 420);
+OFFSET_ASSERT(cmpSkill_tag, unk190, 424);
+OFFSET_ASSERT(cmpSkill_tag, unk194, 428);
+OFFSET_ASSERT(cmpSkill_tag, unk198, 432);
+OFFSET_ASSERT(cmpSkill_tag, unk1d8, 496);
+OFFSET_ASSERT(cmpSkill_tag, unk1dc, 500);
+OFFSET_ASSERT(cmpSkill_tag, unk204, 540);
+OFFSET_ASSERT(cmpSkill_tag, unk208, 544);
+OFFSET_ASSERT(cmpSkill_tag, unk20c, 548);
+OFFSET_ASSERT(cmpSkill_tag, unk210, 552);
+OFFSET_ASSERT(cmpSkill_tag, unk214, 556);
+OFFSET_ASSERT(cmpSkill_tag, speed, 1796);
+OFFSET_ASSERT(cmpSkill_tag, pulseTimer, 1800);
+OFFSET_ASSERT(cmpSkill_tag, unk6f1, 1801);
+OFFSET_ASSERT(cmpSkill_tag, pulseOffset, 1804);
+OFFSET_ASSERT(cmpSkill_tag, offset, 1808);
+OFFSET_ASSERT(cmpSkill_tag, level, 1812);
+OFFSET_ASSERT(cmpSkill_tag, unk700, 1816);
+OFFSET_ASSERT(cmpSkill_tag, gaugeVal, 1832);
+OFFSET_ASSERT(cmpSkill_tag, angle, 1836);
+OFFSET_ASSERT(cmpSkill_tag, unk715, 1837);
+OFFSET_ASSERT(cmpSkill_tag, unk768, 1920);
+OFFSET_ASSERT(cmpSkill_tag, unk76c, 1924);
+OFFSET_ASSERT(cmpSkill_tag, unk770, 1928);
+OFFSET_ASSERT(cmpSkill_tag, unk771, 1929);
+OFFSET_ASSERT(cmpSkill_tag, unk774, 1932);
+OFFSET_ASSERT(cmpSkill_tag, unk778, 1936);
+OFFSET_ASSERT(cmpSkill_tag, unk77c, 1940);
+OFFSET_ASSERT(cmpSkill_tag, unk780, 1944);
+OFFSET_ASSERT(cmpSkill_tag, unk784, 1948);
+OFFSET_ASSERT(cmpSkill_tag, particleId, 2108);
+OFFSET_ASSERT(cmpSkill_tag, unk828, 2112);
+OFFSET_ASSERT(cmpSkill_tag, unk82c, 2116);
+OFFSET_ASSERT(cmpSkill_tag, unk830, 2120);
+OFFSET_ASSERT(cmpSkill_tag, unk834, 2124);
+OFFSET_ASSERT(cmpSkill_tag, unk838, 2128);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+u32 *cmpInitCampSkill(cmpSkillWork_tag *a0, s64 a1);
+void cmpSkillCreateSkillList(_cmp_skill_draw_type *cmpSkillDraw);
+char cmpChgActionCampSkill(_cmp_skill_draw_type *cmpSkillDraw, char Action);
+char cmpChgCursorCampSkill(_cmp_skill_draw_type *cmpSkillDraw, s32 type, s32 num);
+s64 cmpSkillTryLock(cmpSkillOnce_tag *a0);
+void cmpSkillUpdate(cmpSkill_tag *a0);
+void cmpSkillPageDrawItems(cmpPersonaMouseWork_tag *a1, __n128 a1_);
+s64 cmpSkillPageDrawHelp(cmpPersonaMouseWork_tag *a1);
+void cmpSkillListPageDraw(cmpPersonaMouseWork_tag *a1, cmpSkillListDraw_tag *a1_);
+void cmpSkillResetUseState(cmpSkillUseState_tag *a0);
+void cmpSkillResetCursor(cmpSkillCursor_tag *a0);
+void cmpSkillSetEffectLevel(cmpSkillEffectWork_tag *a0, s32 a1);
+bool cmpSkillEffectDone(cmpSkillPanelWork_tag *a0);
+void cmpUpdateForceCampSkill(cmpForceCampSkillWork_tag *a0);
+char cmpAnimSyncCampSkill(_cmp_skill_draw_type *cmpSkillDraw);
+void cmpDestroyCampSkill(cmpSkillCampWork_tag *a0, cmpSkillSequenceRef_tag *a1);
+s64 cmpSkillListTaskUpdate(gfdTask_tag *a1);
+s64 cmmCommunityTaskRelease(gfdTask_tag *a0);
+s64 cmmCommunityCheckSkillCard(s64 a1);
+#ifdef __cplusplus
+}
+#endif

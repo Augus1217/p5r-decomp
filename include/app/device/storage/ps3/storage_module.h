@@ -1,0 +1,36 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct appStorageDevice_s
+{
+    s64 pUserData;
+    s32 unk8;
+    u8 unkc[4];
+    s64 unk10;
+    u8 unk18[128];
+    s64 pSprParam;
+};
+SIZE_ASSERT(appStorageDevice_s, 160);
+OFFSET_ASSERT(appStorageDevice_s, pUserData, 0);
+OFFSET_ASSERT(appStorageDevice_s, unk8, 8);
+OFFSET_ASSERT(appStorageDevice_s, unkc, 12);
+OFFSET_ASSERT(appStorageDevice_s, unk10, 16);
+OFFSET_ASSERT(appStorageDevice_s, unk18, 24);
+OFFSET_ASSERT(appStorageDevice_s, pSprParam, 152);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+appStorageDevice_s *storage_device_create(s32 type, void *pUserData);
+s32 storage_device_get_type(appStorageDevice_s *pDevice);
+s32 storage_device_exist(appStorageDevice_s *pDevice, s32 slotNo, char *name);
+s32 storage_device_exist_sync(appStorageDevice_s *pDevice);
+s32 storage_device_write(appStorageDevice_s *pDevice, s32 slotNo, char *name, void *pData, s32 size);
+s32 storage_device_write_sync(appStorageDevice_s *pDevice);
+s32 storage_device_read(appStorageDevice_s *pDevice, s32 slotNo, char *name, void *pBuffer, u32 BufferSize, u32 size);
+s32 storage_device_read_sync(appStorageDevice_s *pDevice);
+#ifdef __cplusplus
+}
+#endif

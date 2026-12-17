@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/pia/mesh/IdentificationInfo.h"
+
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh15InitLocalParamsEv); // __int64 nn::pia::session::Mesh::InitLocalParams(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh13CleanupStatusEv); // _QWORD nn::pia::session::Mesh::CleanupStatus(nn::pia::session::Mesh *this)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh15IsStationActiveEh); // bool nn::pia::session::Mesh::IsStationActive(__int64, unsigned __int8)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh13RemoveStationEj); // void nn::pia::session::Mesh::RemoveStation(nn::pia::session::Mesh *this, unsigned int stationIndex)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh18ClearJoinEventMaskEv); // nn::pia::session::Mesh *nn::pia::session::Mesh::ClearJoinEventMask(nn::pia::session::Mesh *this)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh18SetStatusAndNotifyEi); // __int64 nn::pia::session::Mesh::SetStatusAndNotify(nn::pia::session::Mesh *this, int status)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh15NoticeMeshEventEjh); // __int64 nn::pia::session::Mesh::NoticeMeshEvent(nn::pia::session::Mesh *this, unsigned int eventType, unsigned __int8 stationIndex)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh11CleanupJobsEv); // void nn::pia::mesh::Mesh::CleanupJobs(_QWORD *)
+INCLUDE_ASM(_ZN2nn3pia9transport18CleanupStationJobsEv); // __int64 nn::pia::transport::CleanupStationJobs()
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh10InitializeEPi); // nn::pia::Result nn::pia::session::Mesh::Initialize(nn::pia::session::Mesh *this, int *a3)
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController15ValidateStringsElh); // nn::pia::Result nn::pia::session::MeshLayerController::ValidateStrings(_QWORD *, __int64, unsigned __int8)
+INCLUDE_ASM(_ZN2nn3pia4mesh18IdentificationInfoC2Ev); // void nn::pia::mesh::IdentificationInfo::IdentificationInfo(nn::pia::mesh::IdentificationInfo *)
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh11ClearStatusEv); // nn::pia::session::Mesh *nn::pia::session::Mesh::ClearStatus(nn::pia::session::Mesh *this)
+INCLUDE_ASM(_ZN2nn3pia6common14ValidateStringEl); // nn::pia::Result nn::pia::common::ValidateString(__int64, __int64)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh10CreateMeshEPNS0_6common12AsyncContextE); // nn::pia::Result nn::pia::mesh::Mesh::CreateMesh(nn::pia::mesh::Mesh *this, nn::pia::common::AsyncContext *)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh15CreateMeshAsyncEv); // void __usercall nn::pia::mesh::Mesh::CreateMeshAsync(void *, nn::pia::mesh::Mesh *)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh21IsCreateMeshCompletedEv); // __int64 nn::pia::mesh::Mesh::IsCreateMeshCompleted(nn::pia::mesh::Mesh *)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh19GetCreateMeshResultEv); // void __usercall nn::pia::mesh::Mesh::GetCreateMeshResult(void *, nn::pia::mesh::Mesh *)
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh11DestroyMeshEPNS0_6common12AsyncContextENS0_7session4Mesh16DisconnectReasonE); // nn::pia::Result nn::pia::mesh::Mesh::DestroyMesh(nn::pia::mesh::Mesh *this, nn::pia::common::AsyncContext *a2, nn::pia::session::Mesh::DisconnectReason a3)

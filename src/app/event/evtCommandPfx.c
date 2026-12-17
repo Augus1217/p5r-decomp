@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/event/evtCommandPfx.h"
+
+INCLUDE_ASM(evtCommandRequestPfxShape); // __int64 evtCommandRequestPfxShape(evtCommandArgPfx_tag *)
+INCLUDE_ASM(evtMoverPfxUpdate); // bool evtMoverPfxUpdate(evtMoverPfx_tag *)
+INCLUDE_ASM(evtMoverPfxDestroy); // void evtMoverPfxDestroy(evtMoverPfx_tag *)
+INCLUDE_ASM(evtEnvInitDefaults); // void evtEnvInitDefaults(__int64, evtCmdWork_tag *)
+INCLUDE_ASM(evtParamReadRecord); // __int64 evtParamReadRecord(evtCmdWork_tag *, void *, __int64)
+INCLUDE_ASM(evtMiscWriteEffectRecord); // void evtMiscWriteEffectRecord(void *, evtMiscEffectRecordParam_tag *, char)
+INCLUDE_ASM(evtCommandRequestPfxFilter); // __int64 evtCommandRequestPfxFilter(evtCommandArgPfx_tag *)
+INCLUDE_ASM(evtMoverPfxUpdateSmooth); // bool evtMoverPfxUpdateSmooth(evtMoverPfx_tag *)
+INCLUDE_ASM(evtMoverPfxReset); // void evtMoverPfxReset(evtMoverPfx_tag *)
+INCLUDE_ASM(evtRenderInitDefaults); // void evtRenderInitDefaults(__int64, evtRenderInitTarget_tag *)
+INCLUDE_ASM(evtParamReadBlendRecord); // __int64 evtParamReadBlendRecord(evtBlendReadState_tag *, void *, __int64)
+INCLUDE_ASM(evtMiscWriteBlendRecord); // void evtMiscWriteBlendRecord(void *, evtMiscBlendRecordParam_tag *, char)
+INCLUDE_ASM(evtCommandRequestPfxFlash); // __int64 evtCommandRequestPfxFlash(evtCommandArgPfx_tag *)
+INCLUDE_ASM(evtCommandUpdatePfxFlash); // bool evtCommandUpdatePfxFlash(evtCommandArgPfx_tag *)
+INCLUDE_ASM(evtMoverPfxDestroyAll); // void evtMoverPfxDestroyAll(evtMoverPfx_tag *)
+INCLUDE_ASM(evtPfxInitDefaults); // void evtPfxInitDefaults(__int64, evtPfxInitTarget_tag *)
+INCLUDE_ASM(evtLetterBoxParseParams); // __int64 evtLetterBoxParseParams(evtLetterBoxParseState_tag *, void *, __int64)
+INCLUDE_ASM(evtMiscWriteTextureRecord); // void evtMiscWriteTextureRecord(void *, evtMiscTextureWriteSrc_tag *, char)
+INCLUDE_ASM(evtCommandRequest_PFX_BLUR_DISTORT); // char evtCommandRequest_PFX_BLUR_DISTORT(evtCommandWork_s *work)
+INCLUDE_ASM(evtCommandUpdatePfxWater); // bool evtCommandUpdatePfxWater(evtCommandArgPfx_tag *)

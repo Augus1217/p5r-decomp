@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/nex/WorkerThreads.h"
+
+INCLUDE_ASM(_ZN2nn3nex13WorkerThreadsD1Ev); // void nn::nex::WorkerThreads::~WorkerThreads(nn::nex::WorkerThreads *this)
+INCLUDE_ASM(_ZN2nn3nex13WorkerThreads3RunEi); // __int64 nn::nex::WorkerThreads::Run(nn::nex::WorkerThreads *this, int)
+INCLUDE_ASM(_ZN2nn3nex17ChecksumAlgorithm7IsReadyEv); // __int64 nn::nex::ChecksumAlgorithm::IsReady()
+INCLUDE_ASM(_ZN2nn3nex17ChecksumAlgorithm27ComputeChecksumForTransportEPKhm); // __int64 nn::nex::ChecksumAlgorithm::ComputeChecksumForTransport(nn::nex::ChecksumAlgorithm *this, unsigned __int8 *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex11CallContext15BeginTransitionENS1_5StateENS0_7qResultEb); // __int64 nn::nex::CallContext::BeginTransition(nn::nex::CallContext *this, nn::nex::CallContext::State, nn::nex::qResult *, bool)
+INCLUDE_ASM(_ZN2nn3nex11CallContext21ProcessCallCompletionEv); // __int64 nn::nex::CallContext::ProcessCallCompletion(nn::nex::CallContext *this)
+INCLUDE_ASM(_ZN2nn3nex3Job16DecoratedExecuteEv); // __int64 nn::nex::Job::DecoratedExecute(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex3Job21TestSuspendedJobStateEv); // __int64 nn::nex::Job::TestSuspendedJobState(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex3Job28SetDefaultPostExecutionStateEv); // __int64 nn::nex::Job::SetDefaultPostExecutionState(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex3Job26SkipWaitDelayAtTerminationEv); // __int64 nn::nex::Job::SkipWaitDelayAtTermination(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex3Job20ProcessInTerminationEv); // __int64 nn::nex::Job::ProcessInTermination(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex3Job14ForceTerminateEv); // __int64 nn::nex::Job::ForceTerminate(nn::nex::Job *this)
+INCLUDE_ASM(_ZN2nn3nex22KeyedChecksumAlgorithm13KeyHasChangedEv); // __int64 nn::nex::KeyedChecksumAlgorithm::KeyHasChanged(nn::nex::KeyedChecksumAlgorithm *this)
+INCLUDE_ASM(_ZN2nn3nex22KeyedChecksumAlgorithm12IsKeyChangedEv); // __int64 nn::nex::KeyedChecksumAlgorithm::IsKeyChanged()
+INCLUDE_ASM(_ZN2nn3nex19EncryptionAlgorithm10GetKeySizeEv); // __int64 nn::nex::EncryptionAlgorithm::GetKeySize()
+INCLUDE_ASM(_ZN2nn3nex19EncryptionAlgorithm13KeyHasChangedEv); // __int64 nn::nex::EncryptionAlgorithm::KeyHasChanged(nn::nex::EncryptionAlgorithm *this)
+INCLUDE_ASM(_ZN2nn3nex3JobD1Ev); // nn::nex::Job *nn::nex::Job::~Job(nn::nex::Job *this)
+INCLUDE_ASM(_ZNK2nn3nex19CallContextRegister7GetTypeEv); // __int64 nn::nex::CallContextRegister::GetType(nn::nex::CallContextRegister *)
+INCLUDE_ASM(_ZNK2nn3nex19CallContextRegister9IsAKindOfEPKc); // __int64 nn::nex::CallContextRegister::IsAKindOf(nn::nex::CallContextRegister *, char *)
+INCLUDE_ASM(_ZN2nn3nex19CallContextRegister31EnforceDeclareSysComponentMacroEv); // __int64 nn::nex::CallContextRegister::EnforceDeclareSysComponentMacro(nn::nex::CallContextRegister *this)

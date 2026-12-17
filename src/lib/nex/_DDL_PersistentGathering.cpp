@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/nex/_DDL_PersistentGathering.h"
+
+INCLUDE_ASM(_ZN2nn3nex24_DDL_PersistentGathering3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_PersistentGathering::Add(nn::nex::Message *, nn::nex::_DDL_PersistentGathering *)
+INCLUDE_ASM(_ZN2nn3nex24_DDL_PersistentGathering7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_PersistentGathering::Extract(nn::nex::Message *, nn::nex::_DDL_PersistentGathering *)
+INCLUDE_ASM(_ZNK2nn3nex24_DDL_PersistentGathering5CloneEv); // __int64 nn::nex::_DDL_PersistentGathering::Clone(nn::nex::_DDL_PersistentGathering *this)
+INCLUDE_ASM(_ZNK2nn3nex24_DDL_PersistentGathering16GetGatheringTypeEv); // nn::nex::String nn::nex::_DDL_PersistentGathering::GetGatheringType(nn::nex::_DDL_PersistentGathering *this)
+INCLUDE_ASM(_ZNK2nn3nex24_DDL_PersistentGathering3IsAERKNS0_6StringE); // __int64 nn::nex::_DDL_PersistentGathering::IsA(nn::nex::_DDL_PersistentGathering *this, nn::nex::String *)
+INCLUDE_ASM(_ZNK2nn3nex24_DDL_PersistentGathering9IsAKindOfERKNS0_6StringE); // __int64 nn::nex::_DDL_PersistentGathering::IsAKindOf(nn::nex::_DDL_PersistentGathering *, nn::nex::String *)
+INCLUDE_ASM(_ZNK2nn3nex24_DDL_PersistentGathering8StreamInEPNS0_7MessageE); // __int64 nn::nex::_DDL_PersistentGathering::StreamIn(nn::nex::_DDL_PersistentGathering *this, nn::nex::Message *)
+INCLUDE_ASM(_ZN2nn3nex24_DDL_PersistentGathering9StreamOutEPNS0_7MessageE); // __int64 nn::nex::_DDL_PersistentGathering::StreamOut(nn::nex::_DDL_PersistentGathering *this, nn::nex::Message *)
+INCLUDE_ASM(_ZN2nn3nex32_DDL_UpdateMatchmakeSessionParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_UpdateMatchmakeSessionParam::Add(nn::nex::Message *, nn::nex::_DDL_UpdateMatchmakeSessionParam *)
+INCLUDE_ASM(_ZN2nn3nex21_DDL_MatchmakeSessionD0Ev); // void nn::nex::_DDL_MatchmakeSession::~_DDL_MatchmakeSession(nn::nex::_DDL_MatchmakeSession *)
+INCLUDE_ASM(_ZN2nn3nex24_DDL_PersistentGatheringD0Ev); // void nn::nex::_DDL_PersistentGathering::~_DDL_PersistentGathering(nn::nex::_DDL_PersistentGathering *)
+INCLUDE_ASM(_ZN2nn3nex32MatchmakeExtensionProtocolClientD0Ev); // void nn::nex::MatchmakeExtensionProtocolClient::~MatchmakeExtensionProtocolClient(nn::nex::MatchmakeExtensionProtocolClient *)
+INCLUDE_ASM(_ZNK2nn3nex32MatchmakeExtensionProtocolClient15CreateResponderEv); // __int64 nn::nex::MatchmakeExtensionProtocolClient::CreateResponder(nn::nex::MatchmakeExtensionProtocolClient *this)
+INCLUDE_ASM(_ZN2nn3nex33MatchmakeExtensionDDLDeclarationsD0Ev); // void nn::nex::MatchmakeExtensionDDLDeclarations::~MatchmakeExtensionDDLDeclarations(nn::nex::MatchmakeExtensionDDLDeclarations *)
+INCLUDE_ASM(_ZN2nn3nex21_DDL_MatchmakeSession7DestroyEv); // __int64 nn::nex::_DDL_MatchmakeSession::Destroy(nn::nex::_DDL_MatchmakeSession *a1)
+INCLUDE_ASM(_ZN2nn3nex35_DDL_MatchmakeSessionSearchCriteriaD2Ev); // void nn::nex::_DDL_MatchmakeSessionSearchCriteria::~_DDL_MatchmakeSessionSearchCriteria(nn::nex::_DDL_MatchmakeSessionSearchCriteria *this)
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteriaD0Ev); // void nn::nex::MatchmakeSessionSearchCriteria::~MatchmakeSessionSearchCriteria(nn::nex::MatchmakeSessionSearchCriteria *)
+INCLUDE_ASM(_ZN2nn3nex24_DDL_PersistentGatheringD2Ev); // void nn::nex::_DDL_PersistentGathering::~_DDL_PersistentGathering(nn::nex::_DDL_PersistentGathering *)
+INCLUDE_ASM(_ZN2nn3nex19PersistentGatheringD0Ev); // void nn::nex::PersistentGathering::~PersistentGathering(nn::nex::PersistentGathering *)

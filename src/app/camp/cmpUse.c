@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/camp/cmpUse.h"
+
+INCLUDE_ASM(cmpUseGetSkillType); // __int16 cmpUseGetSkillType(unsigned __int16 skillID)
+INCLUDE_ASM(cmpUseCheckUseCampSkill); // char cmpUseCheckUseCampSkill(unsigned __int16 skillID)
+INCLUDE_ASM(cmpUseGetSkillCostType); // __int64 cmpUseGetSkillCostType(__int64 a1, __int64 a2)
+INCLUDE_ASM(cmpUseGetSkillCost); // __int64 cmpUseGetSkillCost(__int64 a1, __int64 a2)
+INCLUDE_ASM(cmpUseGetStockSkillCost); // __int64 cmpUseGetStockSkillCost(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(cmpUseCheckSkillCost); // __int64 cmpUseCheckSkillCost(__int64 a1, __int64 a2)
+INCLUDE_ASM(cmpUseExecSkill); // __int64 cmpUseExecSkill(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(cmpUseGetSkillTargetType); // unsigned __int16 cmpUseGetSkillTargetType(unsigned __int16 skillID)
+INCLUDE_ASM(cmpUseCheckSkillEfficacy); // __int64 cmpUseCheckSkillEfficacy(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(cmpUseGetSkillEfficacy); // __int64 cmpUseGetSkillEfficacy(unsigned __int16 a1, unsigned __int16 a2, unsigned __int16 a3, unsigned int a4, int *a5, int *a6, unsigned int *a7)
+INCLUDE_ASM(cmpGetSkillHealKind); // __int64 cmpGetSkillHealKind(__int64 a1)
+INCLUDE_ASM(cmpClearArbeit); // __int64 cmpClearArbeit()
+INCLUDE_ASM(cmpSetArbeitFlag); // void cmpSetArbeitFlag(__int64 a1, __int64 a2)
+INCLUDE_ASM(datArbeitCheckFlag); // __int64 datArbeitCheckFlag(__int64 a1, __int64 a2)
+INCLUDE_ASM(datArbeitSetValue); // void datArbeitSetValue(__int64 a1, __int64 a2)
+INCLUDE_ASM(datGetArbeitValue); // __int64 datGetArbeitValue(unsigned __int16 id)
+INCLUDE_ASM(datArbeitSetStep); // void datArbeitSetStep(__int64 a1, __int64 a2)
+INCLUDE_ASM(datArbeitGetStep); // __int64 datArbeitGetStep(__int64 a1)
+INCLUDE_ASM(datClearChatEntries); // void datClearChatEntries()

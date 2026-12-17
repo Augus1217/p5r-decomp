@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/facility/combine/fclCmbRootColor.h"
+
+INCLUDE_ASM(fclCmbRootCheckSubTaskEnd); // __int64 fclCmbRootCheckSubTaskEnd(gfdTask_tag *)
+INCLUDE_ASM(fclCmbRootStart); // __int64 fclCmbRootStart(gfdTask_tag *)
+INCLUDE_ASM(fclCmbRootMain); // __int64 fclCmbRootMain(gfdTask_tag *a1, float a2)
+INCLUDE_ASM(fclCmbRootDell); // _UNKNOWN **fclCmbRootDell(gfdTask_tag *)
+INCLUDE_ASM(fclCmbRootGetBlinkColor); // __int64 fclCmbRootGetBlinkColor(gfdTask_tag *)
+INCLUDE_ASM(fclCmbRootCheckEnd); // char fclCmbRootCheckEnd()
+INCLUDE_ASM(fclCmbRootGetDrawTarget); // __int64 fclCmbRootGetDrawTarget()
+INCLUDE_ASM(fclCmbGetTaskChild); // gfdTask_tag *fclCmbGetTaskChild(gfdTask_tag *a1, int a2)
+INCLUDE_ASM(fclCmbTaskGetHandle); // __int64 fclCmbTaskGetHandle(gfdTask_tag *a1, int a2)
+INCLUDE_ASM(fclCmbRootGetCombineData); // fclCmbRootCombineData_tag *fclCmbRootGetCombineData(gfdTask_tag *a1)
+INCLUDE_ASM(fclWorkSetFlag); // void fclWorkSetFlag(fclFlagSetHost_tag *)
+INCLUDE_ASM(fclWorkClearFlag); // __int64 fclWorkClearFlag(fclFlagClearHost_tag *)
+INCLUDE_ASM(fclTaskGetBlendColor); // __int64 fclTaskGetBlendColor(gfdTask_tag *result)
+INCLUDE_ASM(fclMenuHideResrc); // __int64 fclMenuHideResrc(gfdTask_tag *)
+INCLUDE_ASM(fclMenuShowResrc); // __int64 fclMenuShowResrc(gfdTask_tag *result)
+INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack); // void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw_tag *, void *pUserData)
+INCLUDE_ASM(fclCmbRootUpdateSoundLoad); // __int64 fclCmbRootUpdateSoundLoad()

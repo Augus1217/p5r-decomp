@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/camp/cmpDrawHelp.h"
+
+INCLUDE_ASM(cmpDrawStateReset); // __int64 cmpDrawStateReset()
+INCLUDE_ASM(cmpDrawWorkReset); // __int64 cmpDrawWorkReset()
+INCLUDE_ASM(cmpGameDataInit); // void cmpGameDataInit(__int64 id)
+INCLUDE_ASM(cmpMainGetMenuIndex); // __int64 cmpMainGetMenuIndex()
+INCLUDE_ASM(cmpDrawStateSetMenu); // void cmpDrawStateSetMenu(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+INCLUDE_ASM(cmpDrawWorkSetSelect); // void cmpDrawWorkSetSelect(__int64)
+INCLUDE_ASM(cmpDrawStateSetSkillMask); // void cmpDrawStateSetSkillMask(int)
+INCLUDE_ASM(cmpKeyHelpUpdate); // __int64 cmpKeyHelpUpdate(__int64 a1)
+INCLUDE_ASM(cmpSetKeyHelp); // void cmpSetKeyHelp(__int16, cmpKeyHelpLayout_tag *, cmpKeyHelpOffset_tag *, __int64)
+INCLUDE_ASM(cmpIsKeyHelpAllowed); // __int64 cmpIsKeyHelpAllowed()
+INCLUDE_ASM(cmpKeyHelpInit); // void cmpKeyHelpInit(cmpKeyHelpObject_tag *, __int64)
+INCLUDE_ASM(cmpCopySlotRefs); // unsigned int *cmpCopySlotRefs(unsigned int **dst, __int64 *src)
+INCLUDE_ASM(cmpListTaskReleaseRefs); // unsigned int *cmpListTaskReleaseRefs(cmpKeyHelpObject_tag *)
+INCLUDE_ASM(cmpListTaskDestroy); // unsigned int *cmpListTaskDestroy(cmpListTask_tag *a1)
+INCLUDE_ASM(cmpBuildKeyHelp); // unsigned int *cmpBuildKeyHelp(cmpKeyHelpWork_tag *)
+INCLUDE_ASM(cmpUpdateKeyHelpSlots); // float *cmpUpdateKeyHelpSlots(cmpKeyHelpSlots_tag *)
+INCLUDE_ASM(cmpKeyHelpTaskProc); // __int64 cmpKeyHelpTaskProc(gfdTask_tag *a1)

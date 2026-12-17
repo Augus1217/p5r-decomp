@@ -1,0 +1,81 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct gameManifoldResultState_tag
+{
+    u8 unk0[8];
+    s64 pQuery;
+    f32 ptAx;
+    f32 ptAy;
+    f32 ptAz;
+    u8 unk1c[4];
+    f32 ptBx;
+    f32 ptBy;
+    f32 ptBz;
+    u8 unk2c[4];
+    f32 ptCx;
+    f32 ptCy;
+    f32 ptCz;
+    u8 unk3c[4];
+    f32 ptDx;
+    f32 ptDy;
+    f32 ptDz;
+    u8 unk4c[4];
+    f32 ptEx;
+    f32 ptEy;
+    f32 ptEz;
+    u8 unk5c[4];
+    f32 ptFx;
+    f32 ptFy;
+    f32 ptFz;
+    u8 unk6c[4];
+    f32 ptGx;
+    f32 ptGy;
+    f32 ptGz;
+    u8 unk7c[4];
+    f32 ptHx;
+    f32 ptHy;
+    f32 ptHz;
+    u8 unk8c[4];
+    s64 pBodyA;
+    s64 pBodyB;
+};
+SIZE_ASSERT(gameManifoldResultState_tag, 160);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk0, 0);
+OFFSET_ASSERT(gameManifoldResultState_tag, pQuery, 8);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptAx, 16);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptAy, 20);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptAz, 24);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk1c, 28);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptBx, 32);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptBy, 36);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptBz, 40);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk2c, 44);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptCx, 48);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptCy, 52);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptCz, 56);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk3c, 60);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptDx, 64);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptDy, 68);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptDz, 72);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk4c, 76);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptEx, 80);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptEy, 84);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptEz, 88);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk5c, 92);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptFx, 96);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptFy, 100);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptFz, 104);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk6c, 108);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptGx, 112);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptGy, 116);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptGz, 120);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk7c, 124);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptHx, 128);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptHy, 132);
+OFFSET_ASSERT(gameManifoldResultState_tag, ptHz, 136);
+OFFSET_ASSERT(gameManifoldResultState_tag, unk8c, 140);
+OFFSET_ASSERT(gameManifoldResultState_tag, pBodyA, 144);
+OFFSET_ASSERT(gameManifoldResultState_tag, pBodyB, 152);

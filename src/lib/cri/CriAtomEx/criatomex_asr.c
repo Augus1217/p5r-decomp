@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/cri/CriAtomEx/criatomex_asr.h"
+
+INCLUDE_ASM(criAtomExAsr_CalculateWorkSizeInternal); // int criAtomExAsr_CalculateWorkSizeInternal(void *, void *)
+INCLUDE_ASM(criAtomExAsr_Initialize); // void criAtomExAsr_Initialize(CriAtomExAsrConfigTag *, void *, int)
+INCLUDE_ASM(criAtomExAsr_Finalize); // void criAtomExAsr_Finalize()
+INCLUDE_ASM(criAtomExAsrRack_DetachDspBusSetting); // void criAtomExAsrRack_DetachDspBusSetting(int)
+INCLUDE_ASM(criAtomExAsrRack_CalculateWorkSizeForDspBusSettingInternal); // __int64 criAtomExAsrRack_CalculateWorkSizeForDspBusSettingInternal(int, int, CriAtomConfigObjTag *)
+INCLUDE_ASM(criAtomExAsrRack_SetBusVolume); // void criAtomExAsrRack_SetBusVolume(int, int, long double)
+INCLUDE_ASM(criAtomExAsrRack_SetBusPan3dValues); // __int64 criAtomExAsrRack_SetBusPan3dValues(__int64, __int64, float, float, float)
+INCLUDE_ASM(criAtomExAsrRack_GetBusPan3dValues); // void criAtomExAsrRack_GetBusPan3dValues(int, int, float *, float *, float *)
+INCLUDE_ASM(criAtomExAsrRack_SetBusSendLevel); // void criAtomExAsrRack_SetBusSendLevel(int, int, int, long double)
+INCLUDE_ASM(criAtomExAsr_CalculateWorkSizeForDspBusSetting); // __int64 criAtomExAsr_CalculateWorkSizeForDspBusSetting(int asrId, CriAtomConfigObjTag *config)
+INCLUDE_ASM(criAtomExAsr_SetBusConfigFromBusInfo); // void criAtomExAsr_SetBusConfigFromBusInfo(int, int, CriAtomExAcfDspBusInfoTag *, CriAsrBusDspConfig *)
+INCLUDE_ASM(criAtomExAsrRack_AttachDspBusSettingInternal); // void criAtomExAsrRack_AttachDspBusSettingInternal(int, CriAtomConfigObjTag *, CriAtomExAcfDspSettingInfoTag *, int)
+INCLUDE_ASM(criAtomExAsrRack_DetachDspBusSettingInternal); // CriAsrTag *criAtomExAsrRack_DetachDspBusSettingInternal(int)
+INCLUDE_ASM(criAtomExAsrRack_SetBusPan3d); // __int64 criAtomExAsrRack_SetBusPan3d(int, unsigned int, __int64 *, int)
+INCLUDE_ASM(criAtomExAsrRack_ClearBusPan3d); // __int64 criAtomExAsrRack_ClearBusPan3d(int, unsigned int, __int64 *)
+INCLUDE_ASM(j_criAtomExAsrRack_GetBusPan3d); // void j_criAtomExAsrRack_GetBusPan3d(int rackId, int busId, float *x, float *y, float *z)
+INCLUDE_ASM(criAtomExAsrRack_GetBusPan3d); // void criAtomExAsrRack_GetBusPan3d(int, int, float *, float *, float *)
+INCLUDE_ASM(j_j_criNcVoiceAsr_GetAmbisonicRackId); // __int64 j_j_criNcVoiceAsr_GetAmbisonicRackId()
+INCLUDE_ASM(criAtomExAsrRack_CalcPan3dLevels); // void criAtomExAsrRack_CalcPan3dLevels(float *pos, int channelCount, int *levels)
+INCLUDE_ASM(criNcVoiceAsr_GetDescriptor); // void *criNcVoiceAsr_GetDescriptor()

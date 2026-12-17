@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/kernel/appResrc.h"
+
+INCLUDE_ASM(appResrcSysGetWork); // __int64 appResrcSysGetWork()
+INCLUDE_ASM(appKeyHelpWorkInit); // void appKeyHelpWorkInit(appKeyHelpWork_tag *)
+INCLUDE_ASM(appStubNopArg); // void appStubNopArg(__int64)
+INCLUDE_ASM(appBoolSet); // void appBoolSet(_BYTE *, char)
+INCLUDE_ASM(appBoolGet); // __int64 appBoolGet(unsigned __int8 *a1)
+INCLUDE_ASM(appKeyHelpSetEnable); // void appKeyHelpSetEnable(appKeyHelpWork_tag *, char)
+INCLUDE_ASM(appResrcSysGetBindFlag); // __int64 appResrcSysGetBindFlag()
+INCLUDE_ASM(appResrcSysGetCheckFlag); // __int64 appResrcSysGetCheckFlag()
+INCLUDE_ASM(appResrcSysGetMovieFlag); // __int64 appResrcSysGetMovieFlag()
+INCLUDE_ASM(appResrcSysGetVoiceLanguage); // __int64 appResrcSysGetVoiceLanguage()
+INCLUDE_ASM(appResrcSysGetBlockValue); // __int64 appResrcSysGetBlockValue()
+INCLUDE_ASM(appKeyHelpSetActive); // void appKeyHelpSetActive(appKeyHelpWork_tag *, char)
+INCLUDE_ASM(fldResrcGetUnk10); // __int64 fldResrcGetUnk10(fldCrowdUnitPartList_tag *)
+INCLUDE_ASM(appParamSet); // void appParamSet(appKeyHelpWork_tag *, int, float, float)
+INCLUDE_ASM(fldResrcGetCoord); // void fldResrcGetCoord(fldCrowdUnitPartPos_tag *, _DWORD *, _DWORD *, _DWORD *)
+INCLUDE_ASM(appResrcIsLoading); // __int64 appResrcIsLoading()
+INCLUDE_ASM(evtArg0SetWaitFlag); // void evtArg0SetWaitFlag(evtSaveTaskWaitFlag_tag *, char)
+INCLUDE_ASM(appResrcIsFlagAOn); // __int64 appResrcIsFlagAOn()
+INCLUDE_ASM(evtArg0SetDoneFlag); // void evtArg0SetDoneFlag(evtSaveTaskDoneFlag_tag *, char)
+INCLUDE_ASM(appResrcIsFlagBOn); // __int64 appResrcIsFlagBOn()

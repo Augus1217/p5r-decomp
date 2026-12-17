@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/event/evtGetCommandInfo.h"
+
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ALPHA); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ALPHA()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_SET_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_MODEL_SET_DIRECT()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_MOVE_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_MODEL_MOVE_DIRECT()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ROTATE); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ROTATE()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_TURN); // evtCommandInfo_t *evtGetCommandInfo_MODEL_TURN()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_SCALE); // evtCommandInfo_t *evtGetCommandInfo_MODEL_SCALE()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ANIM_BASE); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ANIM_BASE()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ANIM_ADD); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ANIM_ADD()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ANIM_IDLE); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ANIM_IDLE()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ICON); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ICON()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_LIGHT); // evtCommandInfo_t *evtGetCommandInfo_MODEL_LIGHT()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_LOOKAT); // evtCommandInfo_t *evtGetCommandInfo_MODEL_LOOKAT()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_LOOKAWAY); // evtCommandInfo_t *evtGetCommandInfo_MODEL_LOOKAWAY()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_DETACH); // evtCommandInfo_t *evtGetCommandInfo_MODEL_DETACH()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH_OFFSET); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH_OFFSET()
+INCLUDE_ASM(evtGetCommandInfo_MODEL_ATTACH_ANIM_BASE); // evtCommandInfo_t *evtGetCommandInfo_MODEL_ATTACH_ANIM_BASE()
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_SET_HELPER); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_SET_HELPER()
+INCLUDE_ASM(evtGetCommandInfo_EFFECT_MOVE_DIRECT); // evtCommandInfo_t *evtGetCommandInfo_EFFECT_MOVE_DIRECT()

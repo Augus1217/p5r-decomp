@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonThunder.h"
+
+INCLUDE_ASM(gfdEPLPolygonThunderCreate); // __int64 gfdEPLPolygonThunderCreate(__int64 a1, __int64 a2)
+INCLUDE_ASM(gfdEPLPolygonThunderAlloc); // gfdEPLPolygonThunder_tag *gfdEPLPolygonThunderAlloc(unsigned int type, gfdEPLPolygonThunderSetup_tag *)
+INCLUDE_ASM(gfdEPLPolygonThunderRelease); // void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder_tag *pPolyThunder)
+INCLUDE_ASM(gfdEPLPolygonThunderClone); // gfdEPLPolygonThunder_tag *gfdEPLPolygonThunderClone(gfdEPLPolygonThunder_tag *pSrc)
+INCLUDE_ASM(gfdEPLPolygonThunderUpdate); // void gfdEPLPolygonThunderUpdate(gfdEPLPolygonThunder_tag *pPolyThunder, float deltaTime)
+INCLUDE_ASM(gfdEPLPolygonThunderRender); // void gfdEPLPolygonThunderRender(unsigned int prioGrp, gfdEPLPolygonThunder_tag *pPolyThunder)
+INCLUDE_ASM(gfdEPLPolygonThunderSetTransform); // void gfdEPLPolygonThunderSetTransform(gfdEPLPolygonThunder_tag *pPolyThunder, _VmathMatrix4 *pMat)
+INCLUDE_ASM(gfdEPLPolygonThunderSetScale); // void gfdEPLPolygonThunderSetScale(gfdEPLPolygonThunder_tag *pPolyThunder, _VmathVector3 *pScl)
+INCLUDE_ASM(gfdEPLPolygonThunderSetColor); // void gfdEPLPolygonThunderSetColor(gfdEPLPolygonThunder_tag *pPolyThunder, unsigned int color)
+INCLUDE_ASM(gfdEPLPolygonThunderReset); // void gfdEPLPolygonThunderReset(gfdEPLPolygonThunder_tag *pPolyThunder)
+INCLUDE_ASM(gfdEPLPolygonThunderGetTypeMax); // unsigned int gfdEPLPolygonThunderGetTypeMax()
+INCLUDE_ASM(gfdEPLPolygonThunderGetName); // char *gfdEPLPolygonThunderGetName(unsigned int type)
+INCLUDE_ASM(gfdEPLPolygonThunderSetAsset); // void gfdEPLPolygonThunderSetAsset(gfdEPLPolygonThunder_tag *pPolyThunder, gfdAsset_tag *pAsset, unsigned int slot)
+INCLUDE_ASM(gfdEPLPolygonThunderGetAsset); // gfdAsset_tag *gfdEPLPolygonThunderGetAsset(gfdEPLPolygonThunder_tag *pPolyThunder, unsigned int slot)
+INCLUDE_ASM(gfdEPLPolygonThunderStreamRead); // gfdEPLPolygonThunder_tag *gfdEPLPolygonThunderStreamRead(gfdStream_tag *)
+INCLUDE_ASM(gfdEPLPolygonThunderStreamWrite); // int gfdEPLPolygonThunderStreamWrite(gfdStream_tag *pStream, gfdEPLPolygonThunder_tag *pPolyThunder)
+INCLUDE_ASM(gfdEPLPolygonThunderSetParameter); // void gfdEPLPolygonThunderSetParameter(gfdEPLPolygonThunder_tag *pPolyThunder, void *pParams)
+INCLUDE_ASM(gfdEPLPolygonThunderGetParameter); // void *gfdEPLPolygonThunderGetParameter(gfdEPLPolygonThunder_tag *pPolyThunder)
+INCLUDE_ASM(gfdEPLPolygonThunderApplyKey); // void gfdEPLPolygonThunderApplyKey(gfdEPLPolygonThunder_tag *pPolyThunder, gfdKeyTrack_tag *pKey)
+INCLUDE_ASM(gfdEPLPolygonThunderSetDirty); // void gfdEPLPolygonThunderSetDirty(gfdEPLPolygonThunder_tag *pPolyThunder)

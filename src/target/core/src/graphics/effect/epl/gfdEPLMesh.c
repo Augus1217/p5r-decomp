@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLMesh.h"
+
+INCLUDE_ASM(gfdEPLMeshCreate); // gfdEPLMesh_tag *gfdEPLMeshCreate(unsigned int type, void *pParams)
+INCLUDE_ASM(gfdEPLMeshRelease); // void gfdEPLMeshRelease(gfdEPLMesh_tag *pMesh)
+INCLUDE_ASM(gfdEPLMeshClone); // gfdEPLMesh_tag *gfdEPLMeshClone(gfdEPLMesh_tag *pSrc)
+INCLUDE_ASM(gfdEPLMeshUpdate); // void gfdEPLMeshUpdate(gfdEPLMesh_tag *pMesh, long double deltaTime)
+INCLUDE_ASM(gfdEPLMeshRender); // void gfdEPLMeshRender(unsigned int prioGrp, gfdEPLMesh_tag *pMesh)
+INCLUDE_ASM(gfdEPLMeshSetTransform); // void gfdEPLMeshSetTransform(gfdEPLTransformRows_tag *, _VmathMatrix4 *pMat)
+INCLUDE_ASM(gfdEPLMeshSetScale); // void gfdEPLMeshSetScale(gfdEPLScaleBlock_tag *, _VmathVector3 *pScl)
+INCLUDE_ASM(gfdEPLMeshSetColor); // void gfdEPLMeshSetColor(gfdEPLMesh_tag *pMesh, unsigned int color)
+INCLUDE_ASM(gfdEPLMeshReset); // void gfdEPLMeshReset(gfdEPLMesh_tag *pMesh)
+INCLUDE_ASM(gfdEPLMeshGetTypeMax); // unsigned int gfdEPLMeshGetTypeMax()
+INCLUDE_ASM(gfdEPLMeshGetName); // char *gfdEPLMeshGetName(unsigned int type)
+INCLUDE_ASM(gfdEPLMeshSetAsset); // void gfdEPLMeshSetAsset(gfdEPLMesh_tag *pMesh, gfdAsset_tag *pAsset, unsigned int slot)
+INCLUDE_ASM(gfdEPLMeshGetAsset); // gfdAsset_tag *gfdEPLMeshGetAsset(gfdEPLMesh_tag *pMesh, unsigned int slot)
+INCLUDE_ASM(gfdEPLMeshStreamRead); // void *gfdEPLMeshStreamRead(gfdStream_tag *pStream)
+INCLUDE_ASM(gfdEPLMeshStreamWrite); // int gfdEPLMeshStreamWrite(gfdStream_tag *pStream, gfdEPLLightWriteSource_tag *)
+INCLUDE_ASM(gfdEPLMeshSetParameter); // void gfdEPLMeshSetParameter(gfdEPLMesh_tag *pMesh, void *pParams)
+INCLUDE_ASM(gfdEPLMeshGetParameter); // __int64 gfdEPLMeshGetParameter(gfdEPLMeshInstance_tag *)
+INCLUDE_ASM(gfdEPLMeshApplyKey); // void gfdEPLMeshApplyKey(gfdEPLMesh_tag *pMesh, gfdKeyTrack_tag *pKey)
+INCLUDE_ASM(gfdEPLMeshSetDirty); // void gfdEPLMeshSetDirty(gfdEPLMesh_tag *pMesh)

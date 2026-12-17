@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "lib/pia/mesh/DestroyMeshJob.h"
+
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7GetSizeEv); // __int64 nn::pia::mesh::DestroyMeshJob::GetSize()
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7GetTypeEv); // __int64 nn::pia::mesh::DestroyMeshJob::GetType()
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddress6AssignEPKS2_); // __int64 nn::pia::common::StationAddress::Assign(nn::pia::common::StationAddress *this, const nn::pia::common::StationAddress *src)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJobC1Ev_0); // void _ZN2nn3pia4mesh14DestroyMeshJobC1Ev_0(nn::pia::mesh::DestroyMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJobD1Ev); // void nn::pia::mesh::DestroyMeshJob::~DestroyMeshJob(nn::pia::mesh::DestroyMeshJob *)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7DestroyEv_0); // __int64 _ZN2nn3pia4mesh14DestroyMeshJob7DestroyEv_0(nn::pia::mesh::DestroyMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7StartupEPNS0_6common12AsyncContextENS0_7session4Mesh16DisconnectReasonE); // bool nn::pia::mesh::DestroyMeshJob::Startup(nn::pia::mesh::DestroyMeshJob *this, nn::pia::common::AsyncContext *a2, nn::pia::session::Mesh::DisconnectReason a3)
+INCLUDE_ASM(_ZN2nn3pia7session14DestroyMeshJob15SendDestroyMeshEv); // __int64 nn::pia::session::DestroyMeshJob::SendDestroyMesh(nn::pia::session::DestroyMeshJob *)
+INCLUDE_ASM(_ZN2nn3pia7session14DestroyMeshJob6FinishEv); // __int64 nn::pia::session::DestroyMeshJob::Finish(__int64)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob19WaitDestroyResponseEv); // __int64 nn::pia::mesh::DestroyMeshJob::WaitDestroyResponse(nn::pia::mesh::DestroyMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob7CleanupEv); // __int64 nn::pia::mesh::DestroyMeshJob::Cleanup(nn::pia::mesh::DestroyMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJob15SendDestroyMeshEPNS0_6common12AsyncContextE); // bool nn::pia::mesh::DestroyMeshJob::SendDestroyMesh(nn::pia::mesh::DestroyMeshJob *this, nn::pia::common::AsyncContext *a2)
+INCLUDE_ASM(_ZNK2nn3pia4mesh14DestroyMeshJob5TraceERKNS0_6common9TraceFlagE); // void nn::pia::mesh::DestroyMeshJob::Trace(nn::pia::mesh::DestroyMeshJob *, nn::pia::common::TraceFlag *)
+INCLUDE_ASM(_ZN2nn3pia4mesh14DestroyMeshJobC1Ev); // void nn::pia::mesh::DestroyMeshJob::DestroyMeshJob(nn::pia::mesh::DestroyMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJobD1Ev); // void nn::pia::mesh::KickoutManageJob::~KickoutManageJob(nn::pia::mesh::KickoutManageJob *)
+INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJobD0Ev); // void nn::pia::mesh::KickoutManageJob::~KickoutManageJob(nn::pia::mesh::KickoutManageJob *)
+INCLUDE_ASM(_ZN2nn3pia4mesh16KickoutManageJob10InitializeEv); // __int64 nn::pia::mesh::KickoutManageJob::Initialize(nn::pia::mesh::KickoutManageJob *this)

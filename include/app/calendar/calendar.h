@@ -1,0 +1,102 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct _calendar_data_type
+{
+    u8 isHoliday;
+    u8 unk1[7];
+};
+SIZE_ASSERT(_calendar_data_type, 8);
+OFFSET_ASSERT(_calendar_data_type, isHoliday, 0);
+OFFSET_ASSERT(_calendar_data_type, unk1, 1);
+
+struct calendar_work_s
+{
+    s16 Day;
+    u8 Time;
+    u8 NextTimeFlag;
+    u16 NextDay;
+    u8 NextTime;
+    u8 pad7;
+};
+SIZE_ASSERT(calendar_work_s, 8);
+OFFSET_ASSERT(calendar_work_s, Day, 0);
+OFFSET_ASSERT(calendar_work_s, Time, 2);
+OFFSET_ASSERT(calendar_work_s, NextTimeFlag, 3);
+OFFSET_ASSERT(calendar_work_s, NextDay, 4);
+OFFSET_ASSERT(calendar_work_s, NextTime, 6);
+OFFSET_ASSERT(calendar_work_s, pad7, 7);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+gfdTask_tag *startCalendar(void);
+char calendarCheckMenu(void);
+void calendarExitMenu(void);
+void calendarInputCallMenu(void *data);
+s64 cldSetInstance(calendar_work_s *a0);
+s64 cldGetWork(void);
+s16 cldGetCalDay(void);
+u8 cldGetCalTime(void);
+s64 cldSetCalTime_0(s64 a1);
+s32 cldCnvTotalToYoubi(s32 totalDay);
+char cldGetYasumi(s32 totalDay);
+void cldSetCalDay(s16 Day);
+s64 cldGetDayWeather(s64 a1, s64 a1_);
+char cldGetTenki(s32 totalDay, s32 Time);
+void cldSetNextDay(s64 a0);
+void cldSetNextTime(s64 a0);
+void cldSetNextTimeFlag(s64 a0);
+s64 cldGetMoonAge(s64 a1);
+void cldCnvTotalToDayMon(s32 totalDay, s32 *mon, s32 *day);
+s32 cldGetDayMaxMon(s32 mon);
+s64 cldDateGetDigitStep(s64 a1);
+s32 cldCnvDayMonToTotal(s32 mon, s32 day);
+_calendar_data_type *cldCalcDateOffset(_calendar_data_type *result, s32 a1, s32 a3, s32 *a4, s32 *a5);
+s64 cldChkDay(s64 a1, s64 a1_, s64 a3);
+char cldChkDayStartToEnd(s32 now, s32 StartMon, s32 StartDay, s32 EndMon, s32 EndDay);
+s64 cldGetSeason(s64 a1);
+s64 cldGetNowSeason(void);
+s64 cldGetSeasonID(s64 a1);
+s64 cldGetTodayTotal(s64 a1);
+s64 cldChkEventIdRange(s64 a1);
+s64 cldChkCurEventId(void);
+s64 cldGetMonthLength(s64 a1);
+s64 cldChkCurIdRange(void);
+s64 cldChkSpecialIdRange(s64 a1);
+s64 cldChkDayFlag(s64 a1);
+s64 cldChkCurDayFlag(void);
+s64 cldGetYear(s64 a1);
+s64 cldGetMonth(s64 a1);
+s64 cldGetDay(s64 a1);
+s64 cldGetWeekday(s64 a1);
+s64 cldChkEventKind(s64 a1);
+s64 cldIsDayAvailable(s64 a1);
+s64 cldGetMonthDayState(s64 a1, s64 a1_);
+s64 cldGetDateState(s64 a1);
+s64 cldIsCurDayAvailable(void);
+s64 cldGetCurDayState(void);
+s32 cldGetClothType(s32 calDay, s32 mode);
+s32 cldCheckClothStack(s32 mode);
+s32 cldGetNowClothType(s32 mode);
+void cldClearStackWeather(void);
+void cldPushWeather(s32 weather);
+void cldPopWeather(void);
+void cldClearUniform(void);
+void cldPushUniform(s64 a0, s32 a1);
+void cldPopUniform(s64 a0);
+s64 cldGetWeather(s64 a1, s64 a1_);
+char _cldGetMonDayTimeTenki(s32 totalDay, s32 Time);
+s64 cldGetKindGroup(s64 a1);
+s64 cldGetFieldWeather(s64 a1);
+char cldGetFclTime(s32 mon, s32 day);
+s64 cldIsPublicHoliday(s64 a1);
+s64 cldGetDayFlags(s64 a1);
+s32 cldSchedulerTaskUpdate(gfdTask_tag *a0, f32 a1);
+s32 cldTaskDestroy(gfdTask_tag *a0);
+s32 cldTaskNoop(void);
+#ifdef __cplusplus
+}
+#endif

@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/field/fldUmbrella.h"
+
+INCLUDE_ASM(fldEffectCheckPrepared); // __int64 fldEffectCheckPrepared(fldEffectPrepare_tag *)
+INCLUDE_ASM(fldEffectColorInit); // __int64 fldEffectColorInit(fldEffectColor_tag *)
+INCLUDE_ASM(fldUmbrellaSceneUpdate); // void fldUmbrellaSceneUpdate(fldUmbrellaScene_tag *)
+INCLUDE_ASM(fldUmbrellaSceneSetup); // void fldUmbrellaSceneSetup(fldUmbrellaScene_tag *)
+INCLUDE_ASM(fldUmbrellaSceneRearrange); // void fldUmbrellaSceneRearrange(fldUmbrellaScene_tag *)
+INCLUDE_ASM(fldUmbrellaShuffle); // void fldUmbrellaShuffle(fldUmbrellaScene_tag *)
+INCLUDE_ASM(fldEffectCheckNotDone); // bool fldEffectCheckNotDone(fldEffectNotState_tag *)
+INCLUDE_ASM(fldDrawOverlayMode); // void fldDrawOverlayMode(__int64, fldOverlay_tag *)
+INCLUDE_ASM(fldUmbrellaSceneDraw); // void fldUmbrellaSceneDraw(fldUmbrellaScene_tag *, __int16, float, char *, unsigned int)
+INCLUDE_ASM(fldEffectRelease); // void fldEffectRelease(fldEffectResource_tag *)
+INCLUDE_ASM(fldEffectCheckLoop); // __int64 fldEffectCheckLoop(fldEffectLoop_tag *)
+INCLUDE_ASM(fldDrawOverlayQuad); // void fldDrawOverlayQuad(fldOverlay_tag *)
+INCLUDE_ASM(fldUmbrellaRespawn); // void fldUmbrellaRespawn(fldUmbrellaScene_tag *, float *, char)
+INCLUDE_ASM(fldUmbrellaTryLayout); // __int64 fldUmbrellaTryLayout(fldUmbrellaScene_tag *, unsigned __int8)
+INCLUDE_ASM(fldDrawOverlayTint); // void fldDrawOverlayTint(fldOverlay_tag *)
+INCLUDE_ASM(fldDrawOverlaySprites); // void fldDrawOverlaySprites(fldOverlay_tag *)
+INCLUDE_ASM(fldDrawOverlayStrip); // float fldDrawOverlayStrip(fldOverlayView_tag *)
+INCLUDE_ASM(takeuchiSceneTestUpdateTask); // void takeuchiSceneTestUpdateTask(fldUmbrellaScene_tag *, long double)
+INCLUDE_ASM(fldEffectMeshRelease); // gfdNode_tag *fldEffectMeshRelease(fldMeshNode_tag *)

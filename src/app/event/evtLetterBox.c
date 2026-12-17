@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/event/evtLetterBox.h"
+
+INCLUDE_ASM(evtLetterBoxStartTask); // __int64 evtLetterBoxStartTask(gfdTask_tag *)
+INCLUDE_ASM(evtLetterBoxUpdateTask); // __int64 evtLetterBoxUpdateTask(gfdTask_tag *a_TaskID, float a_DeltaTime)
+INCLUDE_ASM(evtLetterBoxShutdownTask); // void evtLetterBoxShutdownTask(gfdTask_tag *a_TaskID)
+INCLUDE_ASM(evtLetterBoxIsShown); // int evtLetterBoxIsShown()
+INCLUDE_ASM(evtLetterBoxRequestReset); // void evtLetterBoxRequestReset()
+INCLUDE_ASM(evtLetterBoxRequestIn); // void evtLetterBoxRequestIn(char a_bValidAnim)
+INCLUDE_ASM(evtLetterBoxSetUpdateUser); // gfdTask_tag *evtLetterBoxSetUpdateUser(_QWORD, _QWORD)
+INCLUDE_ASM(evtLetterBoxRequestExit); // gfdTask_tag *evtLetterBoxRequestExit(char a1)
+INCLUDE_ASM(evtLetterBoxRequestEnter); // gfdTask_tag *evtLetterBoxRequestEnter(char a1)
+INCLUDE_ASM(evtLetterBoxCheckIn); // char evtLetterBoxCheckIn()
+INCLUDE_ASM(evtLetterBoxRequestOut); // void evtLetterBoxRequestOut(char a_bValidAnim)
+INCLUDE_ASM(evtLetterBoxCheckOut); // char evtLetterBoxCheckOut()
+INCLUDE_ASM(evtLetterBoxGetState); // __int64 evtLetterBoxGetState()
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_START); // int evtLetterBoxScript_LETTER_BOX_IN_START()
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_SYNC); // int evtLetterBoxScript_LETTER_BOX_IN_SYNC()
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_START); // int evtLetterBoxScript_LETTER_BOX_OUT_START()
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_SYNC); // int evtLetterBoxScript_LETTER_BOX_OUT_SYNC()
+INCLUDE_ASM(evtLetterBoxInitReadStartTask); // gfdTask_tag *evtLetterBoxInitReadStartTask(gfdTask_tag *a_ParentTaskID)
+INCLUDE_ASM(evtLetterBoxInitReadUpdateTask); // void *evtLetterBoxInitReadUpdateTask(gfdTask_tag *a_TaskID, float a_DeltaTime)
+INCLUDE_ASM(evtLetterBoxRender); // void evtLetterBoxRender(__int64, evtLetterBoxRenderEntry_tag *)

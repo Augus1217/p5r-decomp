@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/field/fldUnitEnemy.h"
+
+INCLUDE_ASM(fldUnitCreateRand); // __int64 fldUnitCreateRand(btlFieldObjectGame *this, fldFieldObjCreate_tag *)
+INCLUDE_ASM(fldUnitCreateByMode); // __int64 fldUnitCreateByMode(btlFieldObjectGame *this, fldProcStateVf16_tag *)
+INCLUDE_ASM(fldUnitAddByFlag); // void fldUnitAddByFlag(btlFieldObjectGame *this, fldFieldObjAdd_tag *, fldUnitRefAdd_tag *, __int16)
+INCLUDE_ASM(fldUnitAddBattle); // void fldUnitAddBattle(btlFieldObjectGame *this, fldFieldState_tag *, fldUnitRefCheck_tag *, __int16)
+INCLUDE_ASM(fldUnitAddStatus); // void fldUnitAddStatus(btlFieldObjectGame *this, fldFieldObjStatus_tag *, fldUnitRefStatus_tag *, __int16)
+INCLUDE_ASM(fldUnitCreatePlaced); // __int64 fldUnitCreatePlaced(btlFieldObjectGame *this, fldFieldObjPlace_tag *)
+INCLUDE_ASM(fldUnitAddFlagged); // __int64 fldUnitAddFlagged(btlFieldObjectGame *this, fldFieldObjFlag_tag *, fldUnitRefFlag_tag *)
+INCLUDE_ASM(fldUnitAddById); // __int64 fldUnitAddById(btlFieldObjectGame *this, __int64, fldUnitRefId_tag *)
+INCLUDE_ASM(fldUnitUpdateTurn); // __int64 fldUnitUpdateTurn(fldUnitUpdateCtx_tag *, fldFieldObjTurn_tag *, fldUnitRefTurn_tag *)
+INCLUDE_ASM(fldUnitReset); // void fldUnitReset(btlFieldObjectGame *this)
+INCLUDE_ASM(fldUnitUpdatePkg); // void fldUnitUpdatePkg(btlFieldProcOwner_tag *, btl::Package *a2, fldUnitRefPkg_tag *, __int16 a4, long double a5)
+INCLUDE_ASM(fldUnitUpdatePkgEnemy); // void fldUnitUpdatePkgEnemy(btlFieldObjectGame *this, btl::Package *, fldUnitRefPkgEnemy_tag *, unsigned __int16)
+INCLUDE_ASM(fldUnitCreateRandB); // __int64 fldUnitCreateRandB(btlFieldObjectGame *this, fldFieldObjRand_tag *)
+INCLUDE_ASM(fldUnitSetEnemy); // void fldUnitSetEnemy(btlFieldObjectGame *this, fldFieldObjEnemy_tag *, fldUnitRefEnemy_tag *)
+INCLUDE_ASM(fldUnitSetEnemyAct); // __int64 fldUnitSetEnemyAct(btlFieldObjectGame *this, fldFieldObjEnemyAct_tag *, fldUnitRefEnemyAct_tag *)
+INCLUDE_ASM(fldUnitSetEnemyBuf); // __int64 fldUnitSetEnemyBuf(btlFieldObjectGame *this, fldFieldObjEnemyBuf_tag *, fldUnitRefEnemyBuf_tag *)
+INCLUDE_ASM(fldUnitTurnStep); // __int64 fldUnitTurnStep(btlFieldObjectGame *this, btl::Package *)
+INCLUDE_ASM(fldUnitSetStatusBad); // void fldUnitSetStatusBad(btlFieldObjectGame *this, fldFieldState_tag *, fldUnitRefStatusBad_tag *)
+INCLUDE_ASM(fldUnitCreateRandC); // __int64 fldUnitCreateRandC(btlFieldObjectGame *this, fldFieldObjRandB_tag *)
+INCLUDE_ASM(fldUnitClear); // __int64 fldUnitClear(btlFieldObjectGame *this, fldFieldObjClear_tag *)

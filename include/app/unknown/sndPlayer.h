@@ -1,0 +1,59 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 stopNoReleaseSoundAdx2(s32 a1);
+s32 sndPlayerGetActive(s32 slot);
+s64 sndPlayerGetPlayTime(s32 a1);
+f32 sndPlayerGetVolume(s32 a1);
+s64 setVolumeSoundAdx2(s64 a1, f32 a1_);
+s32 setAisacSoundAdx2(s32 a0, s64 a1, f32 a2);
+s32 set3DHandlerSoundAdx2(s32 a1, s32 a1_, s32 a3);
+s32 init3DSoundAdx2(void);
+s32 setDefaultSorce3DSoundAdx2(s32 a1);
+s32 setDefaultListener3DSoundAdx2(s32 a1);
+s32 updateSorce3DSoundAdx2(s32 a1);
+s32 setPosSorce3DSoundAdx2(s32 a1, f32 a1_, f32 a3, f32 a4);
+s32 setConeDirSorce3DSoundAdx2(s32 a1, f32 a1_, f32 a3, f32 a4);
+s32 setMinMaxSorce3DSoundAdx2(s32 a1);
+s32 updateListener3DSoundAdx2(s32 a1);
+s32 setPosListener3DSoundAdx2(s32 a1, f32 a1_, f32 a3, f32 a4);
+s32 setOrientationListener3DSoundAdx2(s32 a1, f32 a1_, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+s32 setDistanceFactorListener3DSoundAdx2(s32 a1);
+f32 getAcbInfoCueIdSoundAdx2(s32 a1, u32 a1_, s64 a3);
+bool soundIsCueLengthUnknown(s64 a1, u32 a1_);
+s32 setSelectorLabelSoundAdx2(s32 a1);
+s64 sndPlayerInit(u32 a1);
+s32 initSoundAdx2Cpk(void);
+s64 sndAdx2PrintError(s64 a1, s64 a1_, s64 a3);
+void *sndAdx2HeapAlloc(s64 heap, u32 size);
+void sndAdx2HeapFree(s64 a1, void *a1_);
+void *sndAdx2HeapAllocUntracked(s64 heap, u32 size);
+void sndAdx2HeapFreeUntracked(s64 a1, void *a1_);
+s32 initSoundAdx2(void);
+s32 seqSoundAdx2(void);
+u32 reqReadAcbAwbAdx2(u32 a1, s64 a1_, s64 a3);
+s64 freeAcbAwbAdx2(s32 a1);
+u32 reqMemoryReadAcbAwbAdx2(u32 a1, s32 a1_, s64 a3, s64 a4);
+u32 reqReadAwbOnlyAdx2(u32 a1, s64 a1_);
+bool sndBankIsReady(s32 bank);
+s64 sndPlayerSetBank(s32 a1, s32 a1_);
+s64 __reqSoundAdx2withStartTime(s32 a1, s32 a1_, s64 a3, char a4, char a5);
+bool sndPlaybackIsPlaying(s32 a1);
+s64 sndPlaybackResume(s32 a1);
+s64 sndPlaybackSetPause(s32 a1, char a1_);
+void sndPlayerSetPause(s32 slot, bool pause);
+bool sndPlayerHasCue(s32 slot, s64 cueId);
+f32 sndPlayerGetCueLength(s32 a1, s32 a1_);
+s64 sndPlayerSetAsrRack(s32 a1, s32 a1_);
+void appPauseSoundOnIdle(void);
+s64 appResumeSoundOnIdle(void);
+void sndBankLoadThread(void);
+u8 *sndStrNCopyUpper(u8 *a1, s64 a1_, u8 *a3);
+#ifdef __cplusplus
+}
+#endif

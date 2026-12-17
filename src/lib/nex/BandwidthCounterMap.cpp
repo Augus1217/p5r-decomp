@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/nex/BandwidthCounterMap.h"
+
+INCLUDE_ASM(_ZN2nn3nex19BandwidthCounterMapC2ERKNS0_6StringE); // void nn::nex::BandwidthCounterMap::BandwidthCounterMap(nn::nex::BandwidthCounterMap *, nn::nex::String *)
+INCLUDE_ASM(_ZN2nn3nex19BandwidthCounterMapD1Ev); // void nn::nex::BandwidthCounterMap::~BandwidthCounterMap(nn::nex::BandwidthCounterMap *this)
+INCLUDE_ASM(_ZN2nn3nex19BandwidthCounterMapD0Ev); // void nn::nex::BandwidthCounterMap::~BandwidthCounterMap(nn::nex::BandwidthCounterMap *this)
+INCLUDE_ASM(_ZN2nn3nex19BandwidthCounterMapixEj); // __int64 nn::nex::BandwidthCounterMap::operator[](nn::nex::BandwidthCounterMap *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex6String6FormatEPKcz); // _QWORD nn::nex::String::Format(nn::nex::String *this, char *, ...)
+INCLUDE_ASM(_ZN2nn3nex19BandwidthCounterMap18IOBandwidthCounterC1ERKNS0_6StringE); // void nn::nex::BandwidthCounterMap::IOBandwidthCounter::IOBandwidthCounter(nn::nex::BandwidthCounterMap::IOBandwidthCounter *this, nn::nex::String *)
+INCLUDE_ASM(_ZN2nn3nexplERKNS0_6StringEPKc); // nn::nex::String nn::nex::operator+(nn::nex::String *, char *)
+INCLUDE_ASM(_ZN2nn3nex11SystemError7GetLastEv); // _QWORD nn::nex::SystemError::GetLast(nn::nex::SystemError *this)
+INCLUDE_ASM(_ZN2nn3nex15CriticalSectionC1Ejb); // void nn::nex::CriticalSection::CriticalSection(nn::nex::CriticalSection *, unsigned int, bool)
+INCLUDE_ASM(_ZN2nn3nex15CriticalSectionC2ERKS1_); // void nn::nex::CriticalSection::CriticalSection(nn::nex::CriticalSection *this, nn::nex::CriticalSection *)
+INCLUDE_ASM(_ZN2nn3nex11LockCheckeraSERKS1_); // void nn::nex::LockChecker::operator=(nn::nex::LockChecker *, nn::nex::LockChecker *)
+INCLUDE_ASM(_ZN2nn3nex15CriticalSectionD0Ev); // void nn::nex::CriticalSection::~CriticalSection(nn::nex::CriticalSection *this)
+INCLUDE_ASM(_ZN2nn3nex8DateTimeC1Ev); // void nn::nex::DateTime::DateTime(nn::nex::DateTime *this)
+INCLUDE_ASM(_ZN2nn3nex8DateTimeC2ERKS1_); // void nn::nex::DateTime::DateTime(nn::nex::DateTime *, nn::nex::DateTime *)
+INCLUDE_ASM(_ZN2nn3nex8DateTimeC2Ethhhhh); // void nn::nex::DateTime::DateTime(nn::nex::DateTime *, unsigned __int16, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8)
+INCLUDE_ASM(_ZN2nn3nex8DateTimeaSERKS1_); // __int64 nn::nex::DateTime::operator=(nn::nex::DateTime *this, nn::nex::DateTime *)
+INCLUDE_ASM(_ZN2nn3nex8DateTimecvmEv); // __int64 nn::nex::DateTime::operator unsigned long(nn::nex::DateTime *)
+INCLUDE_ASM(_ZNK2nn3nex8DateTimecvmEv); // __int64 nn::nex::DateTime::operator unsigned long(nn::nex::DateTime *)
+INCLUDE_ASM(_ZNK2nn3nex8DateTimemiERKS1_); // __int64 nn::nex::DateTime::operator-(nn::nex::DateTime *this, nn::nex::DateTime *)

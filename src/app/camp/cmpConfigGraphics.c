@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/camp/cmpConfigGraphics.h"
+
+INCLUDE_ASM(cmpConfigGetSoundVolumeC); // __int64 cmpConfigGetSoundVolumeC()
+INCLUDE_ASM(cmpAutoSaveSetValue2); // void cmpAutoSaveSetValue2(__int64)
+INCLUDE_ASM(cmpConfigGetSoundVolumeD); // __int64 cmpConfigGetSoundVolumeD()
+INCLUDE_ASM(cmpAutoSaveSetValue3); // void cmpAutoSaveSetValue3(__int64)
+INCLUDE_ASM(cmpConfigGetSoundVolumeE); // __int64 cmpConfigGetSoundVolumeE()
+INCLUDE_ASM(cmpAutoSaveSetValue4); // void cmpAutoSaveSetValue4(__int64)
+INCLUDE_ASM(cmpConfigGetGraphicsOptionLow); // __int64 cmpConfigGetGraphicsOptionLow()
+INCLUDE_ASM(cmpSetCurrentMode); // void cmpSetCurrentMode(_DWORD)
+INCLUDE_ASM(cmpConfigGetGraphicsOptionHigh); // __int64 cmpConfigGetGraphicsOptionHigh()
+INCLUDE_ASM(cmpConfigGraphicsSetOptionByte1); // void cmpConfigGraphicsSetOptionByte1(_DWORD)
+INCLUDE_ASM(fldProcOptionGraphicsQualityGet); // __int64 fldProcOptionGraphicsQualityGet()
+INCLUDE_ASM(cmpConfigGraphicsSetOptionByte2); // void cmpConfigGraphicsSetOptionByte2(_DWORD)
+INCLUDE_ASM(fldProcOptionGraphicsFrameRateGet); // __int64 fldProcOptionGraphicsFrameRateGet()
+INCLUDE_ASM(cmpConfigGraphicsSetOptionByte3); // void cmpConfigGraphicsSetOptionByte3(_DWORD)
+INCLUDE_ASM(fldProcOptionGraphicsWidthGet); // __int64 fldProcOptionGraphicsWidthGet()
+INCLUDE_ASM(cmpConfigSetLightValue); // void cmpConfigSetLightValue(_DWORD)
+INCLUDE_ASM(fldProcOptionGraphicsHeightGet); // __int64 fldProcOptionGraphicsHeightGet()

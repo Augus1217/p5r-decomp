@@ -1,0 +1,8 @@
+#include "include_asm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btSphereSphereCollisionAlgorithm.h"
+
+INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithmD1Ev); // void btSphereSphereCollisionAlgorithm::~btSphereSphereCollisionAlgorithm(bulletPairAlgoBase_tag *)
+INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithmD0Ev); // __int64 btSphereSphereCollisionAlgorithm::~btSphereSphereCollisionAlgorithm(bulletPairAlgoBase_tag *)
+INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // void btSphereSphereCollisionAlgorithm::processCollision(bulletCompoundShape *this, gameSweepBodyState_tag *, gameSweepBodyState_tag *, long double, __int64, gameManifoldResultRef_tag *)
+INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // float btSphereSphereCollisionAlgorithm::calculateTimeOfImpact(bulletCompoundShape *this)
+INCLUDE_ASM(_ZN32btSphereSphereCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE); // __int64 btSphereSphereCollisionAlgorithm::getAllContactManifolds(bulletCompoundShape *this, gameManifoldArray_tag *)

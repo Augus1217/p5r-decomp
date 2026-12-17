@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/battle/boss/btlBoss_MARUKI_2.h"
+
+INCLUDE_ASM(_ZN3btl4boss6MARUKI29ChangeSkillExtensionAnimationEPNS_7PackageEP25btlSkillExtAnimAction_tagt); // void btl::boss::MARUKI::ChangeSkillExtensionAnimation(btl::boss::EVENT_359 *this, __int64, btlSkillExtAnimAction_tag *, void *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI18GetSkillShotTimingEPNS_7PackageEP23btlShotTimingAction_tagt); // long double btl::boss::MARUKI::GetSkillShotTiming(btl::boss::EVENT_359 *this, __int64, btlShotTimingAction_tag *, unsigned __int16)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt); // __int64 btl::boss::MARUKI::CreateSkillBEDEffectAndSEFilename(btl::boss::MARUKI *this, char *bedName, char *seName, btl::Package *package, void *action, unsigned __int16 skillId)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI9IsEnabledEv); // bool btl::boss::MARUKI::IsEnabled(btl::boss::MARUKI *this)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI15CalculateCameraEP20btlBossCameraArg_tagP29btlBossLast0CameraPackage_tagif); // __int64 btl::boss::MARUKI::CalculateCamera(btl::boss::MARUKI *this, btlBossCameraUnit_tag *package, btlBossLast0CameraPackage_tag *camera, int state, float deltaTime)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI14AddActionFlagsElP24btlActionFlagsAction_tagj); // __int64 btl::boss::MARUKI::AddActionFlags(btl::boss::EVENT_359 *this, __int64, btlActionFlagsAction_tag *, unsigned int)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI17UnitUpdateControlEP28btlPackageUnitUpdateView_tagP26btlBossLast1DeadAction_tag); // void btl::boss::MARUKI::UnitUpdateControl(btl::boss::MARUKI *this, btlPackageUnitUpdateView_tag *package, btlBossLast1DeadAction_tag *unit)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI14UpdateLocationElllP26btlBossPyramidVf80Args_tag); // void btl::boss::MARUKI::UpdateLocation(btl::boss::EVENT_359 *this, __int64, __int64, __int64, btlBossPyramidVf80Args_tag *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI16GetFormationDataEP29btlBossLast1FormationData_taglst); // __int64 btl::boss::MARUKI::GetFormationData(btl::boss::MARUKI *this, btlBossLast1FormationData_tag *formation, __int64 package, __int16 a4, unsigned __int16 a5)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI8GetBgmIdEv); // __int64 btl::boss::MARUKI::GetBgmId(btl::boss::MARUKI *this)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI19UpdateEnemyCylinderEP24btlEnemyCylinderUnit_tag); // __int64 btl::boss::MARUKI::UpdateEnemyCylinder(btl::boss::EVENT_359 *this, btlEnemyCylinderUnit_tag *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI13GetEnemyScaleEPfP27btlBossLast0TargetQuery_tag); // __int64 btl::boss::MARUKI::GetEnemyScale(btl::boss::MARUKI *this, float *scale, btlBossLast0TargetQuery_tag *unit)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI19AffectSkillEfficacyElP26btlSkillEfficacyAction_tagP26btlSkillEfficacyTarget_tag); // __int64 btl::boss::MARUKI::AffectSkillEfficacy(btl::boss::EVENT_359 *this, __int64, btlSkillEfficacyAction_tag *, btlSkillEfficacyTarget_tag *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI23PlayInfoSupport_CommandEPNS_7PackageEPv); // __int64 btl::boss::MARUKI::PlayInfoSupport_Command(btl::boss::MARUKI *this, btl::Package *package, void *action)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI7GetFlagEv); // bool btl::boss::MARUKI::GetFlag(btl::boss::MARUKI *this)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI8IsResultEPfP24btlBossPackageResult_tagP19btlResultAction_tagPv); // __int64 btl::boss::MARUKI::IsResult(btl::boss::EVENT_359 *this, float *, btlBossPackageResult_tag *, btlResultAction_tag *, void *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI15IsAttackMovableEP25btlBossPackageMovable_tag); // bool btl::boss::MARUKI::IsAttackMovable(btl::boss::EVENT_359 *this, btlBossPackageMovable_tag *)

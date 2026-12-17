@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/pia/common/HeapManager.h"
+
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager21CreateStepSequenceJobEv); // __int64 nn::pia::common::HeapManager::CreateStepSequenceJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager22DestroyStepSequenceJobEPv); // void *nn::pia::common::HeapManager::DestroyStepSequenceJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager30CreateNexMatchCreateSessionJobEv); // nn::pia::nex::NexMatchCreateSessionJob *nn::pia::common::HeapManager::CreateNexMatchCreateSessionJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager31DestroyNexMatchCreateSessionJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchCreateSessionJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager32CreateNexMatchRandomMatchmakeJobEv); // nn::pia::nex::NexMatchRandomMatchmakeJob *nn::pia::common::HeapManager::CreateNexMatchRandomMatchmakeJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager33DestroyNexMatchRandomMatchmakeJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchRandomMatchmakeJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager32CreateNexMatchBrowseMatchmakeJobEv); // nn::pia::nex::NexMatchBrowseMatchmakeJob *nn::pia::common::HeapManager::CreateNexMatchBrowseMatchmakeJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager33DestroyNexMatchBrowseMatchmakeJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchBrowseMatchmakeJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager28CreateNexMatchJoinSessionJobEv); // nn::pia::nex::NexMatchJoinSessionJob *nn::pia::common::HeapManager::CreateNexMatchJoinSessionJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager29DestroyNexMatchJoinSessionJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchJoinSessionJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager29CreateNexMatchLeaveSessionJobEv); // __int64 nn::pia::common::HeapManager::CreateNexMatchLeaveSessionJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager30DestroyNexMatchLeaveSessionJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchLeaveSessionJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager31CreateNexMatchDestroySessionJobEv); // __int64 nn::pia::common::HeapManager::CreateNexMatchDestroySessionJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager32DestroyNexMatchDestroySessionJobEPv); // void *nn::pia::common::HeapManager::DestroyNexMatchDestroySessionJob(nn::pia::common::HeapManager *this, void *job)
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager37CreateNexMatchUpdateSessionSettingJobEv); // __int64 nn::pia::common::HeapManager::CreateNexMatchUpdateSessionSettingJob(nn::pia::common::HeapManager *this)
+INCLUDE_ASM(_ZN2nn3pia3nex11NexMatchJob7DestroyEPv); // void *nn::pia::nex::NexMatchJob::Destroy(__int64, void *)
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchJointSessionJob6CreateEPNS0_6common11HeapManagerE); // nn::pia::nex::NexMatchJointSessionJob *nn::pia::nex::NexMatchJointSessionJob::Create(nn::pia::common::HeapManager *heapManager)
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchJointSessionJob7DestroyEPv); // void *nn::pia::nex::NexMatchJointSessionJob::Destroy(__int64, void *)

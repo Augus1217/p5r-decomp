@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/battle/btlReturn.h"
+
+INCLUDE_ASM(btlReturnArg); // __int64 btlReturnArg(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(btlReturnZero); // __int64 btlReturnZero()
+INCLUDE_ASM(btlReturnZeroB); // __int64 btlReturnZeroB()
+INCLUDE_ASM(btlReturnZeroC); // __int64 btlReturnZeroC()
+INCLUDE_ASM(btlReturnZeroD); // __int64 btlReturnZeroD()
+INCLUDE_ASM(btlReturnZeroE); // __int64 btlReturnZeroE()
+INCLUDE_ASM(btlReturnZeroF); // __int64 btlReturnZeroF()
+INCLUDE_ASM(btlReturnZeroG); // __int64 btlReturnZeroG()
+INCLUDE_ASM(btlReturnZeroH); // __int64 btlReturnZeroH()
+INCLUDE_ASM(btlReturnZeroI); // __int64 btlReturnZeroI()
+INCLUDE_ASM(btlNoopThisB); // void btlNoopThisB(__int64)
+INCLUDE_ASM(btlReturnOne); // __int64 btlReturnOne()
+INCLUDE_ASM(btlReturnZeroJ); // __int64 btlReturnZeroJ()
+INCLUDE_ASM(btlReturnZeroK); // __int64 btlReturnZeroK()
+INCLUDE_ASM(btlReturnOneB); // __int64 btlReturnOneB()
+INCLUDE_ASM(btlReturnZeroL); // __int64 btlReturnZeroL()
+INCLUDE_ASM(btlReturnOneC); // __int64 btlReturnOneC()
+INCLUDE_ASM(btlReturnZeroM); // __int64 btlReturnZeroM()
+INCLUDE_ASM(btlReturnOneD); // __int64 btlReturnOneD()

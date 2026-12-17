@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/graphics/gameTaskOwner.h"
+
+INCLUDE_ASM(fldIconTextureSetRequestEnd); // void fldIconTextureSetRequestEnd(fldIconTextureSetEnd_tag *)
+INCLUDE_ASM(gameIconPreviewCtxFlushIfValid); // __int64 gameIconPreviewCtxFlushIfValid(__int64 a1, __int64 a2)
+INCLUDE_ASM(gameIconTextureSetReleaseUnused); // __int64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx_tag *)
+INCLUDE_ASM(gameIconPreviewCtxFlushQueue); // __int64 gameIconPreviewCtxFlushQueue(void *a1)
+INCLUDE_ASM(itfPreviewDraw); // void itfPreviewDraw(gamePreviewCtx_tag *, int *)
+INCLUDE_ASM(gfdRenderSlotPreview); // void gfdRenderSlotPreview(gamePreviewCtx_tag *, itfPreviewRequest_tag *)
+INCLUDE_ASM(itfGetKeyName); // __int64 itfGetKeyName(__int64 code)
+INCLUDE_ASM(gfdCollectModelSlots); // void gfdCollectModelSlots(gfdCollectCtx_tag *, __int64 *, int mode, int row)
+INCLUDE_ASM(gameIconTextureContextInit); // __int64 gameIconTextureContextInit()
+INCLUDE_ASM(gfdKeyHelpSlotsInit); // __int64 gfdKeyHelpSlotsInit()
+INCLUDE_ASM(subButtonInfoLoadTaskGet); // __int64 subButtonInfoLoadTaskGet()
+INCLUDE_ASM(_ZN17gameSubButtonTaskD1Ev); // gfdTask_tag *gameSubButtonTask::~gameSubButtonTask(appTaskOwner_tag *)
+INCLUDE_ASM(_ZN13gameTaskOwner7DestroyEv); // gfdTask_tag *gameTaskOwner::Destroy(gameTaskOwner *this)
+INCLUDE_ASM(subButtonInfoCreate); // void subButtonInfoCreate()
+INCLUDE_ASM(subButtonInfoDestroy); // __int64 subButtonInfoDestroy()
+INCLUDE_ASM(subButtonInfoLoadUpdate); // void subButtonInfoLoadUpdate(sprMainSpriteSet_tag *, long double)
+INCLUDE_ASM(subButtonInfoParse); // __int64 subButtonInfoParse(sprMainSpriteSet_tag *)

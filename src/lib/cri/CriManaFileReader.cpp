@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/cri/CriManaFileReader.h"
+
+INCLUDE_ASM(_ZN17CriManaFileReader6CreateEP15_criheap_struct); // __int64 CriManaFileReader::Create(CriManaFileReader *this, _criheap_struct *)
+INCLUDE_ASM(_ZN17CriManaFileReader7DestroyEv); // __int64 CriManaFileReader::Destroy(CriManaFileReader *this)
+INCLUDE_ASM(_ZN17CriManaFileReader4OpenEPc); // __int64 CriManaFileReader::Open(CriManaFileReader *this, char *)
+INCLUDE_ASM(_ZN17CriManaFileReader4ReadEPhl); // __int64 CriManaFileReader::Read(CriManaFileReader *this, unsigned __int8 *, __int64)
+INCLUDE_ASM(_ZN17CriManaFileReader5CloseEv); // __int64 CriManaFileReader::Close(CriManaFileReader *this)
+INCLUDE_ASM(_ZN17CriManaFileReader13GetOpenStatusEv); // __int64 CriManaFileReader::GetOpenStatus(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReader15UpdateReadStateEv); // __int64 CriManaFileReader::UpdateReadState(CriManaFileReader *this)
+INCLUDE_ASM(_ZN17CriManaFileReader15UpdateOpenStateEv); // __int64 CriManaFileReader::UpdateOpenState(CriManaFileReader *this)
+INCLUDE_ASM(_ZN17CriManaFileReader11GetReadSizeEv); // __int64 CriManaFileReader::GetReadSize(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReader4SeekElN24CriMvFileReaderInterface10SeekOriginE); // __int64 CriManaFileReader::Seek(CriManaFileReader *this, __int64, CriMvFileReaderInterface::SeekOrigin)
+INCLUDE_ASM(_ZN17CriManaFileReader11GetFileSizeEv); // __int64 CriManaFileReader::GetFileSize(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReader14ExecuteAsyncIOEi); // __int64 CriManaFileReader::ExecuteAsyncIO(CriManaFileReader *this, int)
+INCLUDE_ASM(_ZN17CriManaFileReader11DoOpenAsyncEPc); // __int64 CriManaFileReader::DoOpenAsync(CriManaFileReader *this, char *)
+INCLUDE_ASM(_ZN17CriManaFileReader17IsIoRequestQueuedEv); // __int64 CriManaFileReader::IsIoRequestQueued(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReader9GetStatusEv); // __int64 CriManaFileReader::GetStatus(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReader28SetDataSrcToUserBinderByPathEPv); // void CriManaFileReader::SetDataSrcToUserBinderByPath(CriManaFileReader *, void *)
+INCLUDE_ASM(_ZN17CriManaFileReaderD2Ev); // void CriManaFileReader::~CriManaFileReader(CriManaFileReader *)
+INCLUDE_ASM(_ZN17CriManaFileReaderD0Ev); // void CriManaFileReader::~CriManaFileReader(CriManaFileReader *this)
+INCLUDE_ASM(_ZThn8_N17CriManaFileReaderD1Ev); // void non-virtual thunk to CriManaFileReader::~CriManaFileReader(void *)
+INCLUDE_ASM(_ZThn8_N17CriManaFileReaderD0Ev); // void non-virtual thunk to CriManaFileReader::~CriManaFileReader(CriManaFileReader *this)

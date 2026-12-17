@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/curl/cookie.h"
+
+INCLUDE_ASM(Curl_cookie_loadfiles); // void Curl_cookie_loadfiles(struct Curl_easy *)
+INCLUDE_ASM(Curl_cookie_init); // struct CookieInfo *Curl_cookie_init(struct Curl_easy *, const char *, struct CookieInfo *, bool)
+INCLUDE_ASM(Curl_cookie_add); // struct Cookie *Curl_cookie_add(struct Curl_easy *, struct CookieInfo *, bool, bool, char *, const char *, const char *, bool)
+INCLUDE_ASM(freecookie); // void freecookie(void **a1)
+INCLUDE_ASM(sanitize_cookie_path); // char *sanitize_cookie_path(char *a1)
+INCLUDE_ASM(tailmatch); // bool tailmatch(char *a1, const char *a2)
+INCLUDE_ASM(remove_expired); // void **remove_expired(__int64 a1)
+INCLUDE_ASM(cookiehash); // char *cookiehash(char *result)
+INCLUDE_ASM(Curl_get_line); // char *Curl_get_line(char *, int, struct FILE *)
+INCLUDE_ASM(Curl_cookie_cleanup); // void Curl_cookie_cleanup(struct CookieInfo *)
+INCLUDE_ASM(Curl_cookie_getlist); // Cookie *Curl_cookie_getlist(CookieInfo *, char *, char *, bool)
+INCLUDE_ASM(cookie_sort); // __int64 cookie_sort(__int64 *a1, __int64 *a2)
+INCLUDE_ASM(Curl_cookie_freelist); // void Curl_cookie_freelist(Cookie *, bool)
+INCLUDE_ASM(Curl_cookie_clearall); // void Curl_cookie_clearall(struct CookieInfo *)
+INCLUDE_ASM(Curl_cookie_clearsess); // void Curl_cookie_clearsess(struct CookieInfo *)
+INCLUDE_ASM(Curl_flush_cookies); // void Curl_flush_cookies(struct Curl_easy *, int)
+INCLUDE_ASM(get_netscape_format); // char *get_netscape_format(__int64 a1)
+INCLUDE_ASM(cookie_sort_ct); // __int64 cookie_sort_ct(__int64 a1, __int64 a2)

@@ -1,0 +1,12 @@
+#include "include_asm.h"
+#include "lib/nex/JobSignalCallContext.h"
+
+INCLUDE_ASM(_ZN2nn3nex20JobSignalCallContextD2Ev); // void nn::nex::JobSignalCallContext::~JobSignalCallContext(nn::nex::JobSignalCallContext *)
+INCLUDE_ASM(_ZN2nn3nex20JobSignalCallContextD0Ev); // void nn::nex::JobSignalCallContext::~JobSignalCallContext(nn::nex::JobSignalCallContext *)
+INCLUDE_ASM(_ZN2nn3nex20JobSignalCallContext7ExecuteEv); // __int64 nn::nex::JobSignalCallContext::Execute(nn::nex::JobSignalCallContext *this)
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIjjEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEEN2nn3nex12MemAllocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE); // void std::__1::__tree<std::__1::__value_type<unsigned int, unsigned int>, std::__1::__map_value_compare<unsigned int, std::__1::__value_type<unsigned int, unsigned int>, std::__1::less<unsigned int>, true>, nn::nex::MemAllocator<std::__1::__value_type<unsigned int, unsigned int>>>::destroy(void *, void *)
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIjPN2nn3nex11CallContextEEENS_19__map_value_compareIjS6_NS_4lessIjEELb1EEENS3_12MemAllocatorIS6_EEE7destroyEPNS_11__tree_nodeIS6_PvEE); // void std::__1::__tree<std::__1::__value_type<unsigned int, nn::nex::CallContext*>, std::__1::__map_value_compare<unsigned int, std::__1::__value_type<unsigned int, nn::nex::CallContext*>, std::__1::less<unsigned int>, true>, nn::nex::MemAllocator<std::__1::__value_type<unsigned int, nn::nex::CallContext*>>>::destroy(void *, void *)
+INCLUDE_ASM(_ZN2nn3nex15StepSequenceJob4StepD0Ev); // void nn::nex::StepSequenceJob::Step::~Step(nn::nex::StepSequenceJob::Step *)
+INCLUDE_ASM(_ZNSt3__16vectorIhN2nn3nex12MemAllocatorIhEEE6assignIPhEENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_); // std::__1::enable_if::type *std::__1::enable_if<__is_forward_iterator<unsigned char*>::value && is_constructible<unsigned char, std::__1::iterator_traits<unsigned char*>::reference>::value, void>::type std::__1::vector<unsigned char, nn::nex::MemAllocator<unsigned char>>::assign<unsigned char*>(std::__1::vector *this, unsigned __int8 *, unsigned __int8 *)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler14ReleaseMembersEv); // void nn::nex::Scheduler::ReleaseMembers(nn::nex::Scheduler *this)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler7DestroyEv); // void nn::nex::Scheduler::Destroy(nn::nex::Scheduler *this)

@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/community/cmmSwap.h"
+
+INCLUDE_ASM(cmmSwapBlockHeader); // __int64 cmmSwapBlockHeader(cmmBlockHeader_tag *)
+INCLUDE_ASM(cmmSwapShortPairEndian); // unsigned __int16 *cmmSwapShortPairEndian(cmmShortPair_tag *)
+INCLUDE_ASM(cmmSwapShortIntShortIntEndian); // unsigned __int16 *cmmSwapShortIntShortIntEndian(cmmShortIntPair_tag *)
+INCLUDE_ASM(cmmSwapThreeShortEndian); // __int64 cmmSwapThreeShortEndian(void *a1)
+INCLUDE_ASM(cmmSwapTwelveShortEndianA); // unsigned __int16 *cmmSwapTwelveShortEndianA(cmmShortTwelve_tag *)
+INCLUDE_ASM(cmmSwapTwelveShortEndianB); // unsigned __int16 *cmmSwapTwelveShortEndianB(cmmShortTwelve_tag *)
+INCLUDE_ASM(cmmSwapTenShortEndian); // unsigned __int16 *cmmSwapTenShortEndian(cmmShortTen_tag *)
+INCLUDE_ASM(cmmSwapFourShortEndian); // unsigned __int16 *cmmSwapFourShortEndian(cmmShortFour_tag *)
+INCLUDE_ASM(cmmSwapEntry); // unsigned __int16 *cmmSwapEntry(cmmEntry_tag *)
+INCLUDE_ASM(cmmSwapNineIntEndian); // unsigned int *cmmSwapNineIntEndian(unsigned int *result)
+INCLUDE_ASM(cmmSwapEntryWide); // unsigned __int16 *cmmSwapEntryWide(cmmEntryWide_tag *)
+INCLUDE_ASM(cmmSwapIntShortIntEndian); // __int64 cmmSwapIntShortIntEndian(cmmIntShortInt_tag *)
+INCLUDE_ASM(cmmSwapRecordLarge); // __int64 cmmSwapRecordLarge(cmmRecordLarge_tag *)
+INCLUDE_ASM(cmmSwapFourIntEndian); // unsigned int *cmmSwapFourIntEndian(unsigned int *result)
+INCLUDE_ASM(cmmSwapBlockLarge); // __int64 cmmSwapBlockLarge(cmmBlockLarge_tag *)
+INCLUDE_ASM(cmmSwapRecordWide); // __int64 cmmSwapRecordWide(cmmRecordWide_tag *)
+INCLUDE_ASM(cmmNop); // void cmmNop(__int64)
+INCLUDE_ASM(cmmSwapIntEndian); // unsigned int *cmmSwapIntEndian(unsigned int *result)

@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/nex/Scheduler.h"
+
+INCLUDE_ASM(_ZN2nn3nex9Scheduler23PreventRegularBlockCallEbjPFbPNS0_10RootObjectEjES3_PNS0_7qResultE); // __int64 nn::nex::Scheduler::PreventRegularBlockCall(nn::nex::Scheduler *this, unsigned __int64, unsigned __int64, void *, nn::nex::RootObject *, nn::nex::qResult *)
+INCLUDE_ASM(_ZN2nn3nex9SchedulerC2EPKcjPNS1_21SchedulerWorkerThreadE); // void nn::nex::Scheduler::Scheduler(nn::nex::Scheduler *, char *, unsigned int, nn::nex::Scheduler::SchedulerWorkerThread *)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler21SchedulerWorkerThreadC2Ev); // void nn::nex::Scheduler::SchedulerWorkerThread::SchedulerWorkerThread(nn::nex::Scheduler::SchedulerWorkerThread *this)
+INCLUDE_ASM(_ZN2nn3nex9SchedulerD1Ev); // void nn::nex::Scheduler::~Scheduler(nn::nex::Scheduler *this)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler28UnregisterSpecialDispatchJobEPNS0_3JobE); // __int64 nn::nex::Scheduler::UnregisterSpecialDispatchJob(nn::nex::Scheduler *this, nn::nex::Job *)
+INCLUDE_ASM(_ZN2nn3nex6qChainIPNS0_3JobENS0_18DefaultChainPolicyIS3_EEED2Ev); // void nn::nex::qChain<nn::nex::Job*, nn::nex::DefaultChainPolicy<nn::nex::Job*>>::~qChain(void *)
+INCLUDE_ASM(_ZN2nn3nex9SchedulerD0Ev); // void nn::nex::Scheduler::~Scheduler(nn::nex::Scheduler *)
+INCLUDE_ASM(_ZN2nn3nex13WorkerThreads5StartEj); // __int64 nn::nex::WorkerThreads::Start(nn::nex::WorkerThreads *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler19QueueNewlyReadyJobsENS0_4TimeE); // __int64 nn::nex::Scheduler::QueueNewlyReadyJobs(nn::nex::Scheduler *this, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler19WaitForJobToExecuteEj); // __int64 nn::nex::Scheduler::WaitForJobToExecute(nn::nex::Scheduler *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler8DispatchEjj); // _QWORD nn::nex::Scheduler::Dispatch(nn::nex::Scheduler *this, unsigned int, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler16DispatchInternalEjj); // __int64 nn::nex::Scheduler::DispatchInternal(nn::nex::Scheduler *this, unsigned int, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler12DispatchImplENS0_4TimeES2_); // __int64 nn::nex::Scheduler::DispatchImpl(nn::nex::Scheduler *this, unsigned __int64, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler10ProcessJobEPNS0_3JobERKNS0_4TimeES4_); // __int64 nn::nex::Scheduler::ProcessJob(nn::nex::Scheduler *this, nn::nex::Job *, nn::nex::Time *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler20SingleThreadDispatchEj); // __int64 nn::nex::Scheduler::SingleThreadDispatch(nn::nex::Scheduler *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler27SingleThreadSpecialDispatchEv); // __int64 nn::nex::Scheduler::SingleThreadSpecialDispatch(nn::nex::Scheduler *this)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler33GlobalSingleThreadSpecialDispatchEv); // __int64 nn::nex::Scheduler::GlobalSingleThreadSpecialDispatch(nn::nex::Scheduler *this)
+INCLUDE_ASM(_ZN2nn3nex9Scheduler26RegisterSpecialDispatchJobEPNS0_3JobEb); // __int64 nn::nex::Scheduler::RegisterSpecialDispatchJob(nn::nex::Scheduler *this, nn::nex::Job *, bool)
+INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEEC2ERKS4_); // void nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>>::ThreadVariable(void *, void *)

@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/community/cmmCommand_3.h"
+
+INCLUDE_ASM(cmmCommand_KFEVT_EPL_READ); // __int64 cmmCommand_KFEVT_EPL_READ()
+INCLUDE_ASM(cmmCommand_KFEVT_EPL_READ_SYNC); // __int64 cmmCommand_KFEVT_EPL_READ_SYNC()
+INCLUDE_ASM(cmmCommand_KFEVT_EPL_FREE); // __int64 cmmCommand_KFEVT_EPL_FREE()
+INCLUDE_ASM(cmmCommand_KFEVT_EPL_PLAY); // __int64 cmmCommand_KFEVT_EPL_PLAY()
+INCLUDE_ASM(cmmCommand_CMM_RANKUP); // int cmmCommand_CMM_RANKUP()
+INCLUDE_ASM(cmmCommand_INVITE_WORK_INIT); // __int64 cmmCommand_INVITE_WORK_INIT()
+INCLUDE_ASM(cmmCommand_SET_INVITE_WORK); // __int64 cmmCommand_SET_INVITE_WORK()
+INCLUDE_ASM(cmmCommand_GET_INVITE_WORK); // __int64 cmmCommand_GET_INVITE_WORK()
+INCLUDE_ASM(cmmCommand_GET_INVITE_CORP_MAX); // __int64 cmmCommand_GET_INVITE_CORP_MAX()
+INCLUDE_ASM(cmmCommand_GET_CONQUEST_DUNGEON); // __int64 cmmCommand_GET_CONQUEST_DUNGEON()
+INCLUDE_ASM(setRiskMeshLevel); // __int64 setRiskMeshLevel(int *a1, int *a2, int a3)
+INCLUDE_ASM(cmmCommand_GET_DUNGEON_INVITE_CHAT); // __int64 cmmCommand_GET_DUNGEON_INVITE_CHAT()
+INCLUDE_ASM(cmmChatInviteStart); // __int64 cmmChatInviteStart()
+INCLUDE_ASM(cmmChatInviteLoad); // __int64 cmmChatInviteLoad()
+INCLUDE_ASM(fldLocalNop_1); // void fldLocalNop_1()
+INCLUDE_ASM(cmmCommand_GET_PM_CHAT_INVITE_TYPE); // __int64 cmmCommand_GET_PM_CHAT_INVITE_TYPE()
+INCLUDE_ASM(cmmCommand_CHECK_PUBLIC_HOLIDAY_NEXTDAY); // __int64 cmmCommand_CHECK_PUBLIC_HOLIDAY_NEXTDAY()
+INCLUDE_ASM(cmmCommand_SET_STR_PUBLIC_HOLIDAY_NEXTDAY); // __int64 cmmCommand_SET_STR_PUBLIC_HOLIDAY_NEXTDAY()

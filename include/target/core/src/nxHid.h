@@ -1,0 +1,26 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+s64 j_nxHidWriteVibration(s64 a1, s64 a1_, s64 a3);
+long double gameHidGetMotionValue0(s64 a1);
+f32 gameHidGetMotionValue1(s32 a0);
+s64 j_nxHidGetSixAxisQuaternion(s64 a1);
+s64 gameHidResetMotion(s64 a1);
+s64 gameHidGetTouchCount(s64 a1);
+s64 gameHidGetTouchValue(s64 a1, s64 a1_);
+f32 gameHidGetTouchScreenWidth(s64 a1);
+f32 gameHidGetTouchScreenHeight(s64 a1);
+bool gfdPadIsInput(s32 a0);
+s64 gameHidGetPadStyle(s64 a1);
+s64 j_gfdDevReturnZero0(void);
+void gfdSetRootData(s64 a0);
+s64 gfdGetCameraState(void);
+s64 gfdIsSkipOverride(void);
+#ifdef __cplusplus
+}
+#endif

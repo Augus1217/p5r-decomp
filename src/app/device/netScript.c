@@ -1,0 +1,11 @@
+#include "include_asm.h"
+#include "app/device/netScript.h"
+
+INCLUDE_ASM(netScript_NET_SET_AFTER_SCHOOL_ACTION); // __int64 netScript_NET_SET_AFTER_SCHOOL_ACTION()
+INCLUDE_ASM(netScript_NET_SET_NIGHT_ACTION); // __int64 netScript_NET_SET_NIGHT_ACTION()
+INCLUDE_ASM(netScript_NET_SET_ANSER_SELECT_NUM); // __int64 netScript_NET_SET_ANSER_SELECT_NUM()
+INCLUDE_ASM(netScript_NET_SET_ANSER_SUCCESS); // __int64 netScript_NET_SET_ANSER_SUCCESS()
+INCLUDE_ASM(netScript_NET_SET_STRATEGY); // __int64 netScript_NET_SET_STRATEGY()
+INCLUDE_ASM(netScript_NET_SET_STRATEGY_SUCCESS); // __int64 netScript_NET_SET_STRATEGY_SUCCESS()
+INCLUDE_ASM(netScript_NET_START_AUDIENCE); // __int64 netScript_NET_START_AUDIENCE()
+INCLUDE_ASM(netScript_NET_STOP_AUDIENCE); // __int64 netScript_NET_STOP_AUDIENCE()

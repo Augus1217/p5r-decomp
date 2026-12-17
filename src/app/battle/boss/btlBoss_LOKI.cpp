@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/battle/boss/btlBoss_LOKI.h"
+
+INCLUDE_ASM(_ZN3btl4boss4LOKI4LoadEPNS_7PackageE); // void btl::boss::LOKI::Load(btl::boss::LOKI *this, btlResidentDataBossParam_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv); // bool btl::boss::LOKI::IsReady(btl::boss::LOKI *this)
+INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEv); // void btl::boss::LOKI::Initialize(btl::boss::LOKI *this)
+INCLUDE_ASM(_ZN3btl4boss4LOKI23CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::LOKI::CreateFormationFilename(btl::boss::LOKI *this, char *pBFLFname, btl::Package *package)
+INCLUDE_ASM(_ZN3btl4boss4LOKI9SortOrderEPNS_7PackageEP19btlBossUnitList_tag); // __int64 btl::boss::LOKI::SortOrder(btl::boss::LOKI *this, btlBossSortOrderPackage_tag *, btlBossUnitList_tag *)
+INCLUDE_ASM(_ZN19btlBossBankNodeListD1Ev); // void btlBossBankNodeList::~btlBossBankNodeList(btlBossBANKActionList *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI14PhaseBeginningEv); // void btl::boss::LOKI::PhaseBeginning(btl::boss::LOKI *this)
+INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionPrepareElP21btlBossActionData_tag); // void btl::boss::LOKI::ActionPrepare(btl::boss::LOKI *this, __int64, btlBossActionData_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionAIStartEPNS_7PackageEP21btlBossActionData_tag); // __int64 btl::boss::LOKI::ActionAIStart(btl::boss::LOKI *this, btl::Package *, btlBossActionData_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI13ActionEndTurnEPNS_7PackageE); // void btl::boss::LOKI::ActionEndTurn(btl::boss::LOKI *this, btl::Package *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI16TryActionEndTurnEv); // __int64 btl::boss::LOKI::TryActionEndTurn(btl::boss::LOKI *this)
+INCLUDE_ASM(_ZN3btl4boss4LOKI31IsChangeSkillExtensionAnimationEv); // __int64 btl::boss::LOKI::IsChangeSkillExtensionAnimation(btl::boss::LOKI *this)
+INCLUDE_ASM(_ZN3btl4boss4LOKI10IsMainUnitEP24btlBossMainUnitQuery_tag); // __int64 btl::boss::LOKI::IsMainUnit(btl::boss::LOKI *this, btlBossMainUnitQuery_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI19ConsumeMainUnitFlagEP28btlBossMainUnitFlagQuery_tag); // __int64 btl::boss::LOKI::ConsumeMainUnitFlag(btl::boss::LOKI *this, btlBossMainUnitFlagQuery_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI16GetUnitReplaceIdElP25btlBossReplaceIdQuery_tag); // __int64 btl::boss::LOKI::GetUnitReplaceId(btl::boss::LOKI *this, __int64, btlBossReplaceIdQuery_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI16GetFormationDataEPvlst); // __int64 btl::boss::LOKI::GetFormationData(btl::boss::LOKI *this, btlBossLast1FormationData_tag *, __int64, __int16, unsigned __int16)
+INCLUDE_ASM(_ZN3btl4boss4LOKI22PlayInfoSupportCommandEPNS_7PackageEP27btlBossInfoSupportQuery_tag); // __int64 btl::boss::LOKI::PlayInfoSupportCommand(btl::boss::LOKI *this, btlPackageInfoSupport_tag *, btlBossInfoSupportQuery_tag *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI17GetLoopEffectListEP21btlBossActionData_tagPm); // void btl::boss::LOKI::GetLoopEffectList(btl::boss::LOKI *this, btlBossActionData_tag *, _QWORD *)
+INCLUDE_ASM(_ZN3btl4boss4LOKI18GetLoopEffectListBEP21btlBossActionData_tagPm); // void btl::boss::LOKI::GetLoopEffectListB(btl::boss::LOKI *this, btlBossActionData_tag *, _QWORD *)

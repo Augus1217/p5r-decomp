@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/wslay/wslay_event.h"
+
+INCLUDE_ASM(wslay_event_queue_close); // int wslay_event_queue_close(struct wslay_event_context *, unsigned __int16, const unsigned __int8 *, unsigned __int64)
+INCLUDE_ASM(wslay_event_queue_msg); // __int64 wslay_event_queue_msg(__int64 a1, char *a2, long double a3)
+INCLUDE_ASM(wslay_event_config_set_callbacks); // _QWORD *wslay_event_config_set_callbacks(_QWORD *result, __int64 *a2)
+INCLUDE_ASM(wslay_event_context_init); // __int64 wslay_event_context_init(__int64 *a1, __int64 *a2, __int64 a3)
+INCLUDE_ASM(wslay_event_context_client_init); // int wslay_event_context_client_init(struct wslay_event_context **, const struct wslay_event_callbacks *, void *)
+INCLUDE_ASM(wslay_event_context_free); // void wslay_event_context_free(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_recv); // int wslay_event_recv(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_imsg_reset); // void wslay_event_imsg_reset(struct wslay_event_imsg *)
+INCLUDE_ASM(wslay_event_send); // int wslay_event_send(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_send_ctrl_queue_pop); // struct wslay_event_omsg *wslay_event_send_ctrl_queue_pop(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_set_error); // void wslay_event_set_error(struct wslay_event_context *, int)
+INCLUDE_ASM(wslay_event_want_read); // int wslay_event_want_read(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_want_write); // int wslay_event_want_write(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_get_write_enabled); // int wslay_event_get_write_enabled(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_get_close_received); // int wslay_event_get_close_received(struct wslay_event_context *)
+INCLUDE_ASM(wslay_event_get_close_sent); // int wslay_event_get_close_sent(struct wslay_event_context *)
+INCLUDE_ASM(_ZN2nn3nex8Callable6InvokeEll); // __int64 nn::nex::Callable::Invoke(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(wslay_extra_byteswap16); // __int64 wslay_extra_byteswap16(unsigned int a1)
+INCLUDE_ASM(wslay_extra_byteswap32); // __int64 wslay_extra_byteswap32(unsigned int a1)

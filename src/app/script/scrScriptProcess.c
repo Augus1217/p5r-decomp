@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/script/scrScriptProcess.h"
+
+INCLUDE_ASM(scrScriptProcessInitializeNop); // void scrScriptProcessInitializeNop()
+INCLUDE_ASM(scrCreateHandle); // __int64 scrCreateHandle(scrScriptProcessHeaderCreate_tag *, scrScriptSectionInfo_tag *, __int64, __int64, __int64, void *, __int64, unsigned int)
+INCLUDE_ASM(scrStartScriptFromData); // gfdTask_tag *scrStartScriptFromData(int priority, void *scrdata, int startproc)
+INCLUDE_ASM(scrCreateHandleFromData); // scrTaskWork_s *scrCreateHandleFromData(scrProcessStartData_tag *, int startproc)
+INCLUDE_ASM(scrStartScriptFromDataClone); // gfdTask_tag *scrStartScriptFromDataClone(int priority, void *scrdata, int scrsize, int startproc)
+INCLUDE_ASM(scrRegistScriptFromDataIndex); // scrTaskWork_s *scrRegistScriptFromDataIndex(void *scrdata, int index)
+INCLUDE_ASM(scrReleaseScript); // __int64 scrReleaseScript(scrTaskWork_s *)
+INCLUDE_ASM(scrScriptProcessSearchHandleByName); // __int64 scrScriptProcessSearchHandleByName(const char *name)
+INCLUDE_ASM(scrScriptProcessGetStartProc); // __int64 scrScriptProcessGetStartProc(scrScriptProcessWork_tag *)
+INCLUDE_ASM(scrSearchProcedureName); // int scrSearchProcedureName(scrProcessSearchData_tag *, char *procname)
+INCLUDE_ASM(scrCheckBinarySwapEndian); // bool scrCheckBinarySwapEndian(scrScriptProcessBinaryHeader_tag *)
+INCLUDE_ASM(scrGetProcedureNums); // __int64 scrGetProcedureNums(scrScriptProcessHeader_tag *)
+INCLUDE_ASM(scrGetProcedureName); // __int64 scrGetProcedureName(scrScriptProcessHeader_tag *, int)
+INCLUDE_ASM(scrGetMessageDataFromData); // void *scrGetMessageDataFromData(scrMessageTable_tag *)
+INCLUDE_ASM(scrScriptProcessGetTaskMessageId); // __int64 scrScriptProcessGetTaskMessageId(gfdTask_tag *a1)
+INCLUDE_ASM(scrSetUserData); // void scrSetUserData(gfdTask_tag *id, void *p)
+INCLUDE_ASM(scrScriptProcessSetUserDataEx); // void scrScriptProcessSetUserDataEx(scrScriptProcessObject_tag *, int, __int64)
+INCLUDE_ASM(scrScriptShutdown); // void scrScriptShutdown(gfdTask_tag *id)
+INCLUDE_ASM(scrRunScript); // int scrRunScript(scrTaskWork_s *h)
+INCLUDE_ASM(scrScriptUpdate); // __int64 scrScriptUpdate(gfdTask_tag *id, float deltaTime)

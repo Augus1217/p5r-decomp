@@ -1,0 +1,10 @@
+#include "include_asm.h"
+#include "lib/nex/_Proto_NATTraversalProtocolServer.h"
+
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer23DispatchProtocolMessageEPNS0_7MessageES3_PbPNS0_8EndPointE); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::DispatchProtocolMessage(nn::nex::Message *, nn::nex::Message *, bool *, nn::nex::EndPoint *)
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer35ProtoStub_RequestProbeInitiationExtEPNS0_7MessageES3_PS1_); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::ProtoStub_RequestProbeInitiationExt(nn::nex::Message *, nn::nex::Message *, nn::nex::_Proto_NATTraversalProtocolServer *)
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer34ProtoStub_ReportNATTraversalResultEPNS0_7MessageES3_PS1_); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::ProtoStub_ReportNATTraversalResult(nn::nex::Message *, nn::nex::Message *, nn::nex::_Proto_NATTraversalProtocolServer *)
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer29ProtoStub_ReportNATPropertiesEPNS0_7MessageES3_PS1_); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::ProtoStub_ReportNATProperties(nn::nex::Message *, nn::nex::Message *, nn::nex::_Proto_NATTraversalProtocolServer *)
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer30ProtoStub_GetRelaySignatureKeyEPNS0_7MessageES3_PS1_); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::ProtoStub_GetRelaySignatureKey(nn::nex::Message *, nn::nex::Message *, nn::nex::_Proto_NATTraversalProtocolServer *)
+INCLUDE_ASM(_ZN2nn3nex33_Proto_NATTraversalProtocolServer40ProtoStub_ReportNATTraversalResultDetailEPNS0_7MessageES3_PS1_); // __int64 nn::nex::_Proto_NATTraversalProtocolServer::ProtoStub_ReportNATTraversalResultDetail(nn::nex::Message *, nn::nex::Message *, nn::nex::_Proto_NATTraversalProtocolServer *)
+INCLUDE_ASM(_ZN2nn3nex26NATTraversalProtocolClient26ExtractCallSpecificResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::NATTraversalProtocolClient::ExtractCallSpecificResults(nn::nex::NATTraversalProtocolClient *this, nn::nex::Message *, nn::nex::ProtocolCallContext *)

@@ -1,0 +1,5 @@
+#include "include_asm.h"
+#include "lib/btConvexConcaveCollisionAlgorithm/SwappedCreateFunc.h"
+
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm17SwappedCreateFuncD0Ev); // void btConvexConcaveCollisionAlgorithm::SwappedCreateFunc::~SwappedCreateFunc(bulletAlgorithmCreator *this)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm17SwappedCreateFunc24CreateCollisionAlgorithmER36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_); // __int64 btConvexConcaveCollisionAlgorithm::SwappedCreateFunc::CreateCollisionAlgorithm(btConvexConcaveCollisionAlgorithm::SwappedCreateFunc *this, btCollisionAlgorithmConstructionInfo *, btCollisionObject *, btCollisionObject *)

@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/field/fldObj_3.h"
+
+INCLUDE_ASM(fldObjReleaseAll); // void fldObjReleaseAll(fldObjGroup_tag *)
+INCLUDE_ASM(fldPresentIsReady); // bool fldPresentIsReady(fldPresentStatus_tag *)
+INCLUDE_ASM(fldPresentInit); // void fldPresentInit(fldPresentInit_tag *)
+INCLUDE_ASM(fldPresentUpdate); // void fldPresentUpdate(fldPresent_tag *, __int16, float)
+INCLUDE_ASM(fldObjGetSize); // __int64 fldObjGetSize()
+INCLUDE_ASM(fldTextureCapture); // void fldTextureCapture(fldTextureCapture_tag *, long double)
+INCLUDE_ASM(fldFadeDraw_2); // _QWORD *fldFadeDraw_2(fldFadeDrawTaskWork_tag *, float, unsigned int, char *, unsigned int)
+INCLUDE_ASM(fldWipeParallelShortLoad); // gfdName_tag *fldWipeParallelShortLoad(gfdName_tag **ppWork, long double arg)
+INCLUDE_ASM(fldObjSetPrepare); // __int64 fldObjSetPrepare(fldObjSet_tag *)
+INCLUDE_ASM(fldObjSetParam); // __int64 fldObjSetParam(fldObjParam_tag *, _DWORD *)
+INCLUDE_ASM(fldLoadingIconIsIdle); // bool fldLoadingIconIsIdle(fldLoadingIconState_tag *)
+INCLUDE_ASM(fldObjSetRelease); // void fldObjSetRelease(fldObjSetRelease_tag *)
+INCLUDE_ASM(fldCaptureIsBusy); // bool fldCaptureIsBusy(fldCaptureBusyState_tag *)
+INCLUDE_ASM(fldCaptureStart); // __int64 fldCaptureStart(fldCaptureSequence_tag *)
+INCLUDE_ASM(fldLoadingIconHide); // __int64 fldLoadingIconHide(fldLoadingIcon_tag *, float)
+INCLUDE_ASM(fldLoadingIconUpdate); // void fldLoadingIconUpdate(fldLoadingIconMesh_tag *, __int16, float)
+INCLUDE_ASM(fldLoadingIconShow); // void fldLoadingIconShow(fldLoadingIcon_tag *, float)
+INCLUDE_ASM(fldCaptureEnd); // void fldCaptureEnd(fldCaptureSequence_tag *)

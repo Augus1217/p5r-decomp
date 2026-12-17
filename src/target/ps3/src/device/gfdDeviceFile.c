@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "target/ps3/src/device/gfdDeviceFile.h"
+
+INCLUDE_ASM(gfdDevFileDefaultReleaseAll); // void gfdDevFileDefaultReleaseAll(char sync)
+INCLUDE_ASM(gfdDevFileNop); // void gfdDevFileNop(__int64)
+INCLUDE_ASM(gfdDevFileSetFunc); // void gfdDevFileSetFunc(void *pfnReadAsync, void *pfnRelease, void *pfnCheckEnd, void *pfnGetData, void *pfnSync, void *pfnCancel, void *pfnExist)
+INCLUDE_ASM(gfdDevFileReadAsyncCore); // void *gfdDevFileReadAsyncCore(char *pFilename, void *pBuff, int size, unsigned int hint)
+INCLUDE_ASM(gfdDevFileCheckEnd); // char gfdDevFileCheckEnd(void *pFile)
+INCLUDE_ASM(gfdDevFileRelease); // void gfdDevFileRelease(void *pFile)
+INCLUDE_ASM(gfdDevFileGetData); // void *gfdDevFileGetData(void *pFile, int *pSize)
+INCLUDE_ASM(gfdDevFileSync); // void gfdDevFileSync(void *pFile)
+INCLUDE_ASM(gfdDevFileCancel); // void gfdDevFileCancel(void *pFile)
+INCLUDE_ASM(gfdDevFileExist); // __int64 gfdDevFileExist()
+INCLUDE_ASM(gfdDevFileUpdate); // void gfdDevFileUpdate()
+INCLUDE_ASM(gfdFiberSchedulerInitialize); // void gfdFiberSchedulerInitialize()
+INCLUDE_ASM(gfdDevFileSystemRelease); // __int64 gfdDevFileSystemRelease()
+INCLUDE_ASM(gfdDevFileDefaultRelease); // gfdDevFileEntry_tag *gfdDevFileDefaultRelease(unsigned __int8 *a1, __int64 a2, int a3, int a4)
+INCLUDE_ASM(gfdDevFileReleaseDefault); // void gfdDevFileReleaseDefault(gfdDevFileReleaseReq_tag *)
+INCLUDE_ASM(gfdDevFileGetDataDefault); // __int64 gfdDevFileGetDataDefault(gfdOptionalRef_tag *, _DWORD *)
+INCLUDE_ASM(gfdDevFileDefaultSync); // void gfdDevFileDefaultSync(gfdDevFileDef_tag *pFile)

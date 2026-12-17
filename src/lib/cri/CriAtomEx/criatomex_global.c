@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/cri/CriAtomEx/criatomex_global.h"
+
+INCLUDE_ASM(criAtomEx_CalculateWorkSizeInternal); // __int64 criAtomEx_CalculateWorkSizeInternal(const void *, _QWORD *)
+INCLUDE_ASM(criAtomEx_FinalizeFileSystem); // void criAtomEx_FinalizeFileSystem()
+INCLUDE_ASM(criAtomEx_BuildInitParams); // __int64 criAtomEx_BuildInitParams(__int64, __int64, __int64)
+INCLUDE_ASM(criAtomEx_InitializeInternal); // int criAtomEx_InitializeInternal(CriAtomExConfigTag *, void *, int)
+INCLUDE_ASM(criAtomEx_ExecuteMain); // void criAtomEx_ExecuteMain()
+INCLUDE_ASM(criAtomEx_FinalizeInternal); // void criAtomEx_FinalizeInternal()
+INCLUDE_ASM(criAtomEx_GetAcfInfo4Initialize); // __int64 criAtomEx_GetAcfInfo4Initialize()
+INCLUDE_ASM(criAtomEx_GetRegistrationOptions4Initialize); // __int64 criAtomEx_GetRegistrationOptions4Initialize()
+INCLUDE_ASM(criAtomEx_IsInitialized); // int criAtomEx_IsInitialized()
+INCLUDE_ASM(criAtomEx_GetServerFrequency); // float criAtomEx_GetServerFrequency()
+INCLUDE_ASM(j_criSvm_Execute_0); // void j_criSvm_Execute_0()
+INCLUDE_ASM(criAtomEx_Lock); // void criAtomEx_Lock()
+INCLUDE_ASM(criAtomEx_Unlock); // void criAtomEx_Unlock()
+INCLUDE_ASM(criAtomEx_GetThreadSlot); // __int64 criAtomEx_GetThreadSlot()
+INCLUDE_ASM(criAtomEx_GetMaxPlaybackCount); // __int64 criAtomEx_GetMaxPlaybackCount()
+INCLUDE_ASM(criAtomEx_GetMaxCategoriesPerPlayback); // unsigned int criAtomEx_GetMaxCategoriesPerPlayback()
+INCLUDE_ASM(criAtomEx_SetAcfRegistrationId); // __int64 criAtomEx_SetAcfRegistrationId(unsigned __int64)
+INCLUDE_ASM(criAtomEx_CallInit); // __int64 criAtomEx_CallInit()

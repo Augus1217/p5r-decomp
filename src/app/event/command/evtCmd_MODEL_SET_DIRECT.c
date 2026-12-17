@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/event/command/evtCmd_MODEL_SET_DIRECT.h"
+
+INCLUDE_ASM(evtCommandNoop); // __int64 evtCommandNoop()
+INCLUDE_ASM(evtCommandCheckAssetReadyA); // __int64 evtCommandCheckAssetReadyA(evtModelCommand_tag *)
+INCLUDE_ASM(evtCmdDummyDestroy); // void evtCmdDummyDestroy(__int64)
+INCLUDE_ASM(evtArgBufferClear); // void evtArgBufferClear(__int64, evtArgBuffer_tag *)
+INCLUDE_ASM(evtLocalLoadArgs); // __int64 evtLocalLoadArgs(evtLoadCtx_tag *, void *, __int64)
+INCLUDE_ASM(evtLocalStoreArgs); // void evtLocalStoreArgs(void *, evtStoreCtx_tag *, unsigned __int8)
+INCLUDE_ASM(evtCommandRequestModelAlpha); // __int64 evtCommandRequestModelAlpha(evtCommandRunContext_tag *)
+INCLUDE_ASM(evtCommandUpdateModelAlpha); // bool evtCommandUpdateModelAlpha(evtCommandRunContext_tag *)
+INCLUDE_ASM(evtMiscDestroyMoverHandle); // void evtMiscDestroyMoverHandle(evtMiscMoverOwner_tag *)
+INCLUDE_ASM(evtFileParamInit_MODEL_ALPHA); // __int64 evtFileParamInit_MODEL_ALPHA(evtFileWork_s *a1, evtCommandArgModelAlphaInit_tag *)
+INCLUDE_ASM(evtMiscReadModelAlphaParam); // __int64 evtMiscReadModelAlphaParam(evtMiscModelAlphaCmdWork_tag *, void *, __int64)
+INCLUDE_ASM(evtMiscWriteModelAlphaParam); // __int64 evtMiscWriteModelAlphaParam(void *, evtMiscModelAlphaSource_tag *, unsigned __int8)
+INCLUDE_ASM(evtCommandRequest_MODEL_SET_DIRECT); // char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
+INCLUDE_ASM(evtCommandUpdate_MODEL_SET_DIRECT); // unsigned int evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
+INCLUDE_ASM(evtCommandDestroyEmpty); // void evtCommandDestroyEmpty(__int64)
+INCLUDE_ASM(evtCommandRequestAssetTransform); // __int64 evtCommandRequestAssetTransform(evtFileWork_s *, evtAssetQuery_tag *)
+INCLUDE_ASM(evtCommandInputMoveParam); // __int64 evtCommandInputMoveParam(evtCmdWork_tag *, void *, unsigned __int8)
+INCLUDE_ASM(evtCommandOutputMoveParam); // void evtCommandOutputMoveParam(void *, evtCommandArgOutputMove_tag *, unsigned __int8)

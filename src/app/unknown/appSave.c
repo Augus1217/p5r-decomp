@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/unknown/appSave.h"
+
+INCLUDE_ASM(appSaveDataDataHeaderReadInit); // void appSaveDataDataHeaderReadInit(struct nxSavedata *this, __int64 a2, int a3, __int64 a4, char *threadName)
+INCLUDE_ASM(appSaveDataRainDelete); // void appSaveDataRainDelete(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataCallMember); // __int64 appSaveDataCallMember(__int64 a1, char **a2, __int64 a3)
+INCLUDE_ASM(appSaveDataTaskResult); // utlTaskResult_tag appSaveDataTaskResult(__int64, _DWORD *)
+INCLUDE_ASM(appSaveDataHeaderDestroy); // void appSaveDataHeaderDestroy(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataHeaderDelete); // void appSaveDataHeaderDelete(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataTaskStart); // __int64 appSaveDataTaskStart(struct nxSavedata *this, int a2, __int64 a3)
+INCLUDE_ASM(appSaveDataTaskUpdate); // ReturnBuffer24 *appSaveDataTaskUpdate(ReturnBuffer24 *retstr, struct gameMenuTaskBase_tag *this, int *state)
+INCLUDE_ASM(appSaveDataHeaderReadRun); // void appSaveDataHeaderReadRun(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataTaskIsDone); // __int64 appSaveDataTaskIsDone(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataReadRoyalDataBegin); // __int64 appSaveDataReadRoyalDataBegin(struct nxSavedata *this)
+INCLUDE_ASM(appSaveDataHeaderReadInit); // void appSaveDataHeaderReadInit(struct nxSavedata *this, __int64 a2, int a3, __int64 a4, char *threadName)
+INCLUDE_ASM(appSaveDataTaskDestroy); // void appSaveDataTaskDestroy(__int64 a1)
+INCLUDE_ASM(appSaveDataMsgDispatch); // __int64 appSaveDataMsgDispatch(__int64 a1, char **a2, __int64 a3)
+INCLUDE_ASM(appAllocZeroed); // sub_FB7E00_ret_t *appAllocZeroed(__int64 a1)
+INCLUDE_ASM(appFreeIfSet); // void appFreeIfSet(void *a1)
+INCLUDE_ASM(appVerifyResultInit); // __int64 appVerifyResultInit(__int64 result)

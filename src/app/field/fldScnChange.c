@@ -1,0 +1,28 @@
+#include "include_asm.h"
+#include "app/field/fldScnChange.h"
+
+INCLUDE_ASM(fldScnChangeCreate); // gfdTask_tag *fldScnChangeCreate(gfdTask_tag *parent, unsigned __int16 type)
+INCLUDE_ASM(fldScnChangeUpdate); // __int64 fldScnChangeUpdate(gfdTask_tag *a1, long double a2)
+INCLUDE_ASM(fldScnChangeShutdown); // __int64 fldScnChangeShutdown(gfdTask_tag *)
+INCLUDE_ASM(fldScnChangeCheckReady); // __int64 fldScnChangeCheckReady(gfdTask_tag *, _QWORD)
+INCLUDE_ASM(fldScnChangeSetColor); // __int64 fldScnChangeSetColor(gfdTask_tag *, fldScnChangeColor_tag *)
+INCLUDE_ASM(fldScnChangeFadeOut); // __int64 fldScnChangeFadeOut(gfdTask_tag *, float)
+INCLUDE_ASM(fldScnChangeFadeStep); // void fldScnChangeFadeStep(fldScnChangeState_tag *, long double)
+INCLUDE_ASM(fldScnChangeFadeInStep); // __int64 fldScnChangeFadeInStep(gfdTask_tag *, float)
+INCLUDE_ASM(fldScnChangeSyncFade); // __int64 fldScnChangeSyncFade(gfdTask_tag *)
+INCLUDE_ASM(fldScnChangeCheckEnd); // __int64 fldScnChangeCheckEnd(gfdTask_tag *a1)
+INCLUDE_ASM(fldScnChangeEnd); // __int64 fldScnChangeEnd(gfdTask_tag *)
+INCLUDE_ASM(fldLocalGetScnChangeTask); // gfdTask_tag *fldLocalGetScnChangeTask(void)
+INCLUDE_ASM(fldLocalCheckScnChangeEnd); // __int64 fldLocalCheckScnChangeEnd()
+INCLUDE_ASM(fldLocalGetScnChangeFadeType); // __int64 fldLocalGetScnChangeFadeType()
+INCLUDE_ASM(fldScnChangeCallSync); // __int64 fldScnChangeCallSync(__int64 a1, __int64 a2)
+INCLUDE_ASM(fldScnChangeQueryReady); // __int64 fldScnChangeQueryReady()
+INCLUDE_ASM(j_fldLocalClearNop);
+INCLUDE_ASM(fldCheckAlwaysTrue); // __int64 fldCheckAlwaysTrue()
+INCLUDE_ASM(fldScnChangePlaySound); // __int64 fldScnChangePlaySound(__int64 a1)
+INCLUDE_ASM(fldScnChangeSoundFadeOut); // void fldScnChangeSoundFadeOut(__int64 a1)
+INCLUDE_ASM(fldScnChangeReqInitLoad); // __int64 fldScnChangeReqInitLoad(gfdTask_tag *a1)
+INCLUDE_ASM(fldDataAllReady); // __int64 fldDataAllReady()
+INCLUDE_ASM(fldFreeWorkDataD); // __int64 fldFreeWorkDataD(gfdTask_tag *)
+INCLUDE_ASM(fldScnChangeDrawFade); // void fldScnChangeDrawFade(long double, __int64, fldScnChangeFade_tag *)
+INCLUDE_ASM(fldLocalBGSetupStart); // __int64 fldLocalBGSetupStart(appResrcUnit_tag *, int)

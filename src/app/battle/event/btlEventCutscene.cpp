@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/battle/event/btlEventCutscene.h"
+
+INCLUDE_ASM(_ZN3btl5event8Cutscene6CreateEPKvPKN3gfw11PointerListINS4_12SmartPointerINS_6ActionEEEEESB_PKNS0_17CutsceneParameterEPKc); // btl::event::Cutscene *btl::event::Cutscene::Create(void *a_pCutsceneData, gfw::PointerList *a_listInvoke, gfw::PointerList *a_listTarget, btl::event::CutsceneParameter *a_pParamater, char *a_sFileName)
+INCLUDE_ASM(_ZN3btl5event8Cutscene22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_); // void btl::event::Cutscene::SetInvokeAndTargetList(btl::event::Cutscene *this, gfw::PointerList *a_listInvoke, gfw::PointerList *a_listTarget)
+INCLUDE_ASM(_ZN3btl5event8Cutscene6CreateEPKcPKN3gfw11PointerListINS4_12SmartPointerINS_6ActionEEEEESB_PKNS0_17CutsceneParameterE); // btl::event::Cutscene *btl::event::Cutscene::Create(char *a_sFileName, gfw::PointerList *a_listInvoke, gfw::PointerList *a_listTarget, btl::event::CutsceneParameter *a_pParamater)
+INCLUDE_ASM(_ZN3btl5event8CutsceneD1Ev); // void btl::event::Cutscene::~Cutscene(btl::event::Cutscene *this)
+INCLUDE_ASM(_ZN3btl5event8CutsceneD0Ev); // void btl::event::Cutscene::~Cutscene(btlEventCutsceneOwner_tag *)
+INCLUDE_ASM(_ZNK3btl5event8Cutscene5StartEv); // void btl::event::Cutscene::Start(btl::event::Cutscene *this)
+INCLUDE_ASM(_ZNK3btl5event8Cutscene5IsEndEv); // char btl::event::Cutscene::IsEnd(btl::event::Cutscene *this)
+INCLUDE_ASM(_ZNK3btl5event8Cutscene7IsReadyEv); // char btl::event::Cutscene::IsReady(btl::event::Cutscene *this)
+INCLUDE_ASM(_ZN3btl5event8Cutscene6UpdateEPNS_7PackageEf); // __int64 btl::event::Cutscene::Update(btlEventCutsceneUpdateState_tag *, btl::Package *a2, float a3)
+INCLUDE_ASM(_ZN3btl5event8Cutscene16UpdateStandstillEPNS_7PackageEf); // __int64 btl::event::Cutscene::UpdateStandstill(btl::event::Cutscene *this, btl::Package *pkg, float deltaTime)
+INCLUDE_ASM(_ZN3btl5event8Cutscene5ResetEPNS_7PackageE); // void btl::event::Cutscene::Reset(btl::event::Cutscene *this, btl::Package *pkg)
+INCLUDE_ASM(_ZN3btl5event8Cutscene14HasElapsedTimeEv); // __int64 btl::event::Cutscene::HasElapsedTime(btl::event::Cutscene *)
+INCLUDE_ASM(btlEventCutsceneForwardExecute); // void btlEventCutsceneForwardExecute(btlEventCutsceneRef_tag *)
+INCLUDE_ASM(_ZN3btl5event8Cutscene13EntryCSPlayerEv); // void btl::event::Cutscene::EntryCSPlayer(btl::event::Cutscene *this)
+INCLUDE_ASM(_ZN3btl5event8Cutscene18UpdateFromCSPlayerEPNS_7PackageEf); // __int64 btl::event::Cutscene::UpdateFromCSPlayer(btl::event::Cutscene *this, btl::Package *pkg, float deltaTime)
+INCLUDE_ASM(_ZNK3btl5event8Cutscene14GetElapsedTimeEv); // float btl::event::Cutscene::GetElapsedTime(btl::event::Cutscene *this)
+INCLUDE_ASM(btlEventCmdDataSetupEntry); // void btlEventCmdDataSetupEntry(btlEventCmdDataRef_tag *, __int64)

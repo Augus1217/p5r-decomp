@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/event/command/evtCmd.h"
+
+INCLUDE_ASM(evtCmdTypeInfoGetFirst); // __int64 evtCmdTypeInfoGetFirst()
+INCLUDE_ASM(evtStructIsFlag128Bit1Off); // bool evtStructIsFlag128Bit1Off(evtRequest_tag *)
+INCLUDE_ASM(evtStructIsFlag128Bit2Off); // bool evtStructIsFlag128Bit2Off(evtRequest_tag *)
+INCLUDE_ASM(evtCmdTypeInfoGetSecond); // __int64 evtCmdTypeInfoGetSecond()
+INCLUDE_ASM(evtCmdTypeInfoGetThird); // __int64 evtCmdTypeInfoGetThird()
+INCLUDE_ASM(evtCmdTypeInfoGetFourth); // __int64 evtCmdTypeInfoGetFourth()
+INCLUDE_ASM(evtCmdTypeInfoGetFifth); // __int64 evtCmdTypeInfoGetFifth()
+INCLUDE_ASM(evtReadU32Ptr); // __int64 evtReadU32Ptr(unsigned int *p)
+INCLUDE_ASM(evtCmdTypeInfoGetSixth); // __int64 evtCmdTypeInfoGetSixth()
+INCLUDE_ASM(evtCmdTypeInfoGetSeventh); // __int64 evtCmdTypeInfoGetSeventh()
+INCLUDE_ASM(evtCmdTypeInfoGetEighth); // __int64 evtCmdTypeInfoGetEighth()
+INCLUDE_ASM(evtCmdTypeInfoGetNinth); // __int64 evtCmdTypeInfoGetNinth()
+INCLUDE_ASM(evtCmdTypeInfoGetTenth); // __int64 evtCmdTypeInfoGetTenth()
+INCLUDE_ASM(evtCmdTypeInfoGetEleventh); // __int64 evtCmdTypeInfoGetEleventh()
+INCLUDE_ASM(evtCmdTypeInfoGetTwelfth); // __int64 evtCmdTypeInfoGetTwelfth()
+INCLUDE_ASM(evtCmdTypeInfoGetThirteenth); // __int64 evtCmdTypeInfoGetThirteenth()
+INCLUDE_ASM(evtCmdTypeInfoGetFourteenth); // __int64 evtCmdTypeInfoGetFourteenth()
+INCLUDE_ASM(evtCmdTypeInfoGetFifteenth); // __int64 evtCmdTypeInfoGetFifteenth()

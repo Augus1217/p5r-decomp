@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "lib/nex/InetAddress.h"
+
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress6GetKeyEv); // __int64 nn::nex::InetAddress::GetKey(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress13GetPortNumberEv); // __int64 nn::nex::InetAddress::GetPortNumber(nn::nex::InetAddress *this)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressC1Ev); // void nn::nex::InetAddress::InetAddress(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddress4InitEv); // void nn::nex::InetAddress::Init(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressC1ERKS1_); // void nn::nex::InetAddress::InetAddress(nn::nex::InetAddress *this, nn::nex::InetAddress *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressaSERKS1_); // __int64 nn::nex::InetAddress::operator=(nn::nex::InetAddress *this, nn::nex::InetAddress *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressC1EPKct); // void nn::nex::InetAddress::InetAddress(nn::nex::InetAddress *, char *, unsigned __int16)
+INCLUDE_ASM(_ZN2nn3nex11InetAddress10SetAddressEPKc); // __int64 nn::nex::InetAddress::SetAddress(nn::nex::InetAddress *, char *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddress13SetPortNumberEt); // void nn::nex::InetAddress::SetPortNumber(nn::nex::InetAddress *, unsigned __int16)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressC2Ejt); // void nn::nex::InetAddress::InetAddress(nn::nex::InetAddress *, unsigned int, unsigned __int16)
+INCLUDE_ASM(_ZN2nn3nex11InetAddress10SetAddressEj); // void nn::nex::InetAddress::SetAddress(nn::nex::InetAddress *, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressD1Ev); // void nn::nex::InetAddress::~InetAddress(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZN2nn3nex11InetAddressD0Ev); // void nn::nex::InetAddress::~InetAddress(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress10GetAddressEv); // __int64 nn::nex::InetAddress::GetAddress(nn::nex::InetAddress *)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress10GetAddressEPcm); // __int64 nn::nex::InetAddress::GetAddress(nn::nex::InetAddress *, char *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex11InetAddress17SetNetworkAddressEj); // void nn::nex::InetAddress::SetNetworkAddress(nn::nex::InetAddress *, unsigned int)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress13GetAddressStrEv); // void __usercall nn::nex::InetAddress::GetAddressStr(void *, nn::nex::InetAddress *)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress5TraceEm); // void nn::nex::InetAddress::Trace(nn::nex::InetAddress *, unsigned __int64)
+INCLUDE_ASM(_ZNK2nn3nex11InetAddress5ToStrEPc); // __int64 nn::nex::InetAddress::ToStr(nn::nex::InetAddress *this, char *)

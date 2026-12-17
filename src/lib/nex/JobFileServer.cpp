@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/nex/JobFileServer.h"
+
+INCLUDE_ASM(_ZN2nn3nex13JobFileServerD1Ev); // void nn::nex::JobFileServer::~JobFileServer(nn::nex::JobFileServer *)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServerD1Ev); // void non-virtual thunk to nn::nex::JobFileServer::~JobFileServer(void *)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServerD0Ev); // void nn::nex::JobFileServer::~JobFileServer(nn::nex::JobFileServer *)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServerD0Ev); // void non-virtual thunk to nn::nex::JobFileServer::~JobFileServer(void *)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer14PrepareRequestEPNS0_14HttpConnectionE); // __int64 nn::nex::JobFileServer::PrepareRequest(nn::nex::JobFileServer *this, nn::nex::HttpConnection *)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer11CompleteJobERKNS0_7qResultE); // void nn::nex::JobFileServer::CompleteJob(nn::nex::JobFileServer *, nn::nex::qResult *)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServer14PrepareRequestEPNS0_14HttpConnectionE); // void *non-virtual thunk to nn::nex::JobFileServer::PrepareRequest(nn::nex::HttpConnection *)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer17PostChunkedBufferEPNS0_14HttpConnectionEPhmPb); // __int64 nn::nex::JobFileServer::PostChunkedBuffer(nn::nex::JobFileServer *this, nn::nex::HttpConnection *, unsigned __int8 *, unsigned __int64, bool *)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServer17PostChunkedBufferEPNS0_14HttpConnectionEPhmPb); // void *non-virtual thunk to nn::nex::JobFileServer::PostChunkedBuffer(nn::nex::JobFileServer *this, nn::nex::HttpConnection *, unsigned __int8 *, unsigned __int64, bool *)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer21ProcessResponseHeaderEPNS0_14HttpConnectionEi); // __int64 nn::nex::JobFileServer::ProcessResponseHeader(nn::nex::JobFileServer *this, nn::nex::HttpConnection *, int)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServer21ProcessResponseHeaderEPNS0_14HttpConnectionEi); // void *non-virtual thunk to nn::nex::JobFileServer::ProcessResponseHeader(nn::nex::JobFileServer *this, nn::nex::HttpConnection *, int)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer15ProcessResponseEPKhm); // __int64 nn::nex::JobFileServer::ProcessResponse(nn::nex::JobFileServer *this, unsigned __int8 *, unsigned __int64)
+INCLUDE_ASM(_ZNSt3__16vectorIhN2nn3nex12MemAllocatorIhEEE6insertIPKhEENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsISA_E9referenceEEE5valueENS_11__wrap_i_78102990); // std::__1::enable_if::type *std::__1::enable_if<__is_forward_iterator<unsigned char const*>::value && is_constructible<unsigned char, std::__1::iterator_traits<unsigned char const*>::reference>::value, std::__1::__wrap_iter<unsigned char*>>::type std::__1::vector<unsigned char, nn::nex::MemAllocator<unsigned char>>::insert<unsigned char const*>(std::__1::vector *this, std::__1::__wrap_iter *, unsigned __int8 *, unsigned __int8 *)
+INCLUDE_ASM(_ZThn160_N2nn3nex13JobFileServer15ProcessResponseEPKhm); // void *non-virtual thunk to nn::nex::JobFileServer::ProcessResponse(nn::nex::JobFileServer *this, unsigned __int8 *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer10InitializeEjRKNS0_6StringENS0_14HttpConnection6MethodEPNS0_17HttpEventListenerEm); // nn::nex::qResult nn::nex::JobFileServer::Initialize(nn::nex::JobFileServer *this, unsigned int, nn::nex::String *, nn::nex::HttpConnection::Method, nn::nex::HttpEventListener *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer16StepStartRequestEv); // void nn::nex::JobFileServer::StepStartRequest(__int64 a1)
+INCLUDE_ASM(_ZN2nn3nex13JobFileServer7DestroyEv); // __int64 nn::nex::JobFileServer::Destroy(void *a1)
+INCLUDE_ASM(_ZN2nn3nex15ProtocolManager16RegisterProtocolEtPNS0_8ProtocolE); // __int64 nn::nex::ProtocolManager::RegisterProtocol(__int64 a1, unsigned __int16 a2, __int64 a3)

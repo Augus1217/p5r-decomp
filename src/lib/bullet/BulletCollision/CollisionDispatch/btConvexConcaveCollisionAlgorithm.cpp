@@ -1,0 +1,15 @@
+#include "include_asm.h"
+#include "lib/bullet/BulletCollision/CollisionDispatch/btConvexConcaveCollisionAlgorithm.h"
+
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmC1ERK36btCollisionAlgorithmConstructionInfoP17btCollisionObjectS4_b); // __int64 btConvexConcaveCollisionAlgorithm::btConvexConcaveCollisionAlgorithm(gameConvexConcaveAlgoCtor_tag *, __int64 *, __int64, __int64, char)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmD1Ev); // void btConvexConcaveCollisionAlgorithm::~btConvexConcaveCollisionAlgorithm(bltBulletConvexConcaveAlgo_tag *)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithmD0Ev); // __int64 btConvexConcaveCollisionAlgorithm::~btConvexConcaveCollisionAlgorithm(bltBulletConvexConcaveAlgo_tag *)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm22getAllContactManifoldsER20btAlignedObjectArrayIP20btPersistentManifoldE); // __int64 btConvexConcaveCollisionAlgorithm::getAllContactManifolds(gameConvexConcaveAlgo_tag *, gameManifoldArray_tag *)
+INCLUDE_ASM(_ZN24btConvexTriangleCallbackD1Ev); // void btConvexTriangleCallback::~btConvexTriangleCallback(gameConvexTriangleCallback_tag *)
+INCLUDE_ASM(_ZN24btConvexTriangleCallbackD0Ev); // __int64 btConvexTriangleCallback::~btConvexTriangleCallback(gameConvexTriangleCallback_tag *)
+INCLUDE_ASM(_ZN24btConvexTriangleCallback15processTriangleEP9btVector3ii); // void btConvexTriangleCallback::processTriangle(gameConvexTriangleState_tag *, float *)
+INCLUDE_ASM(bulletConvexSetTimeStep); // float bulletConvexSetTimeStep(gameTimedMotion_tag *, __int64, __int64, float)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm16processCollisionEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // void btConvexConcaveCollisionAlgorithm::processCollision(bltConvexConcaveCollisionGameState_tag *, __int64, __int64, __int64, gameContactPointBuffer_tag *)
+INCLUDE_ASM(_ZN33btConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResult); // long double btConvexConcaveCollisionAlgorithm::calculateTimeOfImpact(bltConvexConcaveTimeOfImpactBase_tag *, float *, float *)
+INCLUDE_ASM(_ZZN33btConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResultEN31LocalTriangleSphereCastCallbackD0Ev); // void btConvexConcaveCollisionAlgorithm::calculateTimeOfImpact(btCollisionObject*, btCollisionObject*, btDispatcherInfo const&, btManifoldResult*)::LocalTriangleSphereCastCallback::~LocalTriangleSphereCastCallback(void *this)
+INCLUDE_ASM(_ZZN33btConvexConcaveCollisionAlgorithm21calculateTimeOfImpactEP17btCollisionObjectS1_RK16btDispatcherInfoP16btManifoldResultEN31LocalTriangleSphereCastCallback15processTriangleEP9btVector3ii); // void btConvexConcaveCollisionAlgorithm::calculateTimeOfImpact(btCollisionObject*, btCollisionObject*, btDispatcherInfo const&, btManifoldResult*)::LocalTriangleSphereCastCallback::processTriangle(bltLocalTriangleSphereCastState_tag *, needleViewParams_tag *)

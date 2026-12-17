@@ -1,0 +1,39 @@
+#ifndef TYPES_H
+#define TYPES_H
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef long s64;
+typedef unsigned long u64;
+typedef float f32;
+typedef double f64;
+
+#ifndef __cplusplus
+typedef _Bool bool;
+#define true 1
+#define false 0
+#endif
+
+/// A struct whose IDB layout has members off their natural alignment.
+#define PACKED __attribute__((packed))
+
+/// Layout checks for the structs in the unit headers.
+#ifdef __cplusplus
+#define SIZE_ASSERT(type, size) static_assert(sizeof(type) == (size), #type)
+#define OFFSET_ASSERT(type, member, offset) static_assert(__builtin_offsetof(type, member) == (offset), #type "::" #member)
+#else
+#define SIZE_ASSERT(type, size) _Static_assert(sizeof(type) == (size), #type)
+#define OFFSET_ASSERT(type, member, offset) _Static_assert(__builtin_offsetof(type, member) == (offset), #type "::" #member)
+#endif
+
+#ifdef __cplusplus
+#define NULL nullptr
+#else
+#define NULL ((void *)0)
+#endif
+
+#endif

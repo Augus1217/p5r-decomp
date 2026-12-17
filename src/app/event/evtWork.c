@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/event/evtWork.h"
+
+INCLUDE_ASM(evtWorkReset); // void evtWorkReset(__int64, evtCmdWork_tag *)
+INCLUDE_ASM(evtWorkLoadArgs); // __int64 evtWorkLoadArgs(evtCmdWork_tag *, void *, __int64)
+INCLUDE_ASM(evtWorkSaveArgs); // void evtWorkSaveArgs(void *, evtWorkSaveCmd_tag *, unsigned __int8)
+INCLUDE_ASM(evtGameSettingApply); // __int64 evtGameSettingApply(evtGameSettingParam_tag *)
+INCLUDE_ASM(evtInterfaceIsReady); // __int64 evtInterfaceIsReady()
+INCLUDE_ASM(evtCommandEmptyB); // void evtCommandEmptyB(__int64)
+INCLUDE_ASM(evtWorkResetHead); // void evtWorkResetHead(__int64, evtCmdWork_tag *)
+INCLUDE_ASM(evtWorkLoadArgsCopy); // __int64 evtWorkLoadArgsCopy(evtCmdWork_tag *, void *, __int64)
+INCLUDE_ASM(evtWorkSaveArgsCopy); // void evtWorkSaveArgsCopy(void *, evtSaveArgCopy_tag *, unsigned __int8)
+INCLUDE_ASM(evtBattleStart); // __int64 evtBattleStart(evtFileTaskContext_tag *)
+INCLUDE_ASM(evtBattleIsIdle); // __int64 evtBattleIsIdle()
+INCLUDE_ASM(j_cmmEventPoemRequestFadeOut); // __int64 j_cmmEventPoemRequestFadeOut()
+INCLUDE_ASM(evtWorkResetInit); // void evtWorkResetInit(__int64, evtCmdWork_tag *)
+INCLUDE_ASM(evtWorkLoadArgsSync); // __int64 evtWorkLoadArgsSync(evtCmdWork_tag *, void *, __int64)
+INCLUDE_ASM(evtWorkSaveArgsSync); // void evtWorkSaveArgsSync(void *, evtSaveArgSync_tag *, unsigned __int8)
+INCLUDE_ASM(evtCldRun); // __int64 evtCldRun(evtCldRunParam_tag *)
+INCLUDE_ASM(evtCldIsDone); // bool evtCldIsDone(evtCldDoneQueryContext_tag *)
+INCLUDE_ASM(evtNoopCopy); // void evtNoopCopy(__int64)
+INCLUDE_ASM(evtWorkResetAll); // void evtWorkResetAll(__int64, evtCmdWork_tag *)
+INCLUDE_ASM(evtWorkLoadArgsTyped); // __int64 evtWorkLoadArgsTyped(evtCmdWork_tag *, void *, __int64)

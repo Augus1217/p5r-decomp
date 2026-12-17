@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/needle/needle/ImplDX11/RenderingDeviceDX11.h"
+
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114LookupResourceEliPl); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::LookupResource(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64, int, __int64 *)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1117CreateObjectArrayEj); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::CreateObjectArray(hh::needle::ImplDX11::RenderingDeviceDX11 *this, unsigned int)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1122CreateObjectArrayRangeEmm); // void hh::needle::ImplDX11::RenderingDeviceDX11::CreateObjectArrayRange(hh::needle::ImplDX11::RenderingDeviceDX11 *this, unsigned __int64, unsigned __int64)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1118CreateVertexShaderEll); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::CreateVertexShader(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64, __int64)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1117CreatePixelShaderEll); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::CreatePixelShader(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64, __int64)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1110BeginFrameEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::BeginFrame(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX118EndFrameEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::EndFrame(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1119CreateComputeShaderEll); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::CreateComputeShader(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64, __int64)
+INCLUDE_ASM(_ZN2hh6needle15ResourceFactory17CreateInputLayoutEP25needleInputLayoutDesc_tag); // __int64 hh::needle::ResourceFactory::CreateInputLayout(hh::needle::ImplDX11::RenderingDeviceDX11 *this, needleInputLayoutDesc_tag *)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1123CreateInputLayoutHandleEPmPl); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::CreateInputLayoutHandle(hh::needle::ImplDX11::RenderingDeviceDX11 *this, _QWORD *, __int64 *)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1118CreateHandleObjectEc); // sub_1068590_ret_t *hh::needle::ImplDX11::RenderingDeviceDX11::CreateHandleObject(hh::needle::ImplDX11::RenderingDeviceDX11 *this, char)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114ReserveHandlesEj); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::ReserveHandles(hh::needle::ImplDX11::RenderingDeviceDX11 *this, unsigned int)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115GetNativeDeviceEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::GetNativeDevice(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle15ResourceFactory13InitStateDescEP23needleStateDescInit_tag); // __int64 hh::needle::ResourceFactory::InitStateDesc(hh::needle::ImplDX11::RenderingDeviceDX11 *this, needleStateDescInit_tag *)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1112GetStateDescEPPl); // __int64 *hh::needle::ImplDX11::RenderingDeviceDX11::GetStateDesc(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64 **)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115CreateStateDescEPl); // _QWORD *hh::needle::ImplDX11::RenderingDeviceDX11::CreateStateDesc(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64 *)
+INCLUDE_ASM(_ZN2hh6needle15ResourceFactory19CreatePipelineStateEP27needleRenderContextView_tagPlllij); // _QWORD *hh::needle::ResourceFactory::CreatePipelineState(hh::needle::ImplDX11::RenderingDeviceDX11 *this, needleRenderContextView_tag *, __int64 *, __int64, __int64, int, unsigned int)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1116GetCommandBufferEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::GetCommandBuffer(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1117GetDefaultLodBiasEv); // float hh::needle::ImplDX11::RenderingDeviceDX11::GetDefaultLodBias(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle15ResourceFactory19CalcPlacementLayoutEljP25needleShaderAllocInfo_tag); // __int64 *hh::needle::ResourceFactory::CalcPlacementLayout(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64, unsigned int, needleShaderAllocInfo_tag *)

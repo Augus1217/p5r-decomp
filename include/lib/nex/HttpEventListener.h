@@ -1,0 +1,14 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+namespace nn { namespace nex { 
+struct HttpEventListener
+{
+    // layout unknown: no IDB struct
+    s64 ProcessResponseHeader(nn_nex_HttpConnection*a0, int a1);
+    static s64 IsReady();
+    s64 PostChunkedBuffer(nn_nex_HttpConnection*a0, unsigned char*a1, unsigned long a2, bool*a3);
+};
+} }

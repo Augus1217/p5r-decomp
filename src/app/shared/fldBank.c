@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/shared/fldBank.h"
+
+INCLUDE_ASM(shdParticleStep); // void shdParticleStep(shdParticleState_tag *)
+INCLUDE_ASM(shdParticleBlendUpdate); // __int64 shdParticleBlendUpdate(shdParticleBlendState_tag *)
+INCLUDE_ASM(shdCampEntryGetLayout); // void shdCampEntryGetLayout(shdSelectDrawState_tag *, int, char, shdSelectWork_tag *)
+INCLUDE_ASM(shdCampEntryDrawAll); // void shdCampEntryDrawAll(shdSelectDrawState_tag *, float, float)
+INCLUDE_ASM(fldSelectGenericTaskUpdate); // __int64 fldSelectGenericTaskUpdate(gfdTask_tag *)
+INCLUDE_ASM(fldSelectGenericTaskShutdown); // _UNKNOWN **fldSelectGenericTaskShutdown(gfdTask_tag *)
+INCLUDE_ASM(fldBankMaskGetNthClearBit); // __int64 fldBankMaskGetNthClearBit(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(fldBankLabelDraw); // void fldBankLabelDraw(fldBankLabelDrawParam_tag *, int, int, unsigned __int8, float, float, long double)
+INCLUDE_ASM(fclBankManagerDrawLabel); // void fclBankManagerDrawLabel(itfBankManagerLabel_tag *, int, unsigned int, unsigned __int8, float, float, long double)
+INCLUDE_ASM(fldBankMessageDraw); // void fldBankMessageDraw(fldBankMessageDrawParam_tag *, unsigned int, unsigned __int8, float, float, double, long double)
+INCLUDE_ASM(gameSelectGenericUpdate); // __int64 gameSelectGenericUpdate(gfdTask_tag *)
+INCLUDE_ASM(fldTaskFreeWorkAndBuffer); // __int64 fldTaskFreeWorkAndBuffer(gfdTask_tag *)
+INCLUDE_ASM(cmpItemSelectProc); // __int64 cmpItemSelectProc(gfdTask_tag *)
+INCLUDE_ASM(fldTaskFreeWorkAndKillChild); // __int64 fldTaskFreeWorkAndKillChild(gfdTask_tag *)
+INCLUDE_ASM(fldBankItemDrawRotated); // __int64 fldBankItemDrawRotated(fldBankItemDrawParam_tag *, int, unsigned int, unsigned __int8, float, float, long double, float)
+INCLUDE_ASM(fldScreenDrawDimFill); // __int64 fldScreenDrawDimFill(__int64 a1)
+INCLUDE_ASM(cmpButtonPromptDraw); // __int64 cmpButtonPromptDraw(__int64, cmpButtonPromptWork_tag *)
+INCLUDE_ASM(shdTimerClear); // void shdTimerClear(shdTimerClearParam0_tag *)

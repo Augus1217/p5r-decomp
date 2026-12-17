@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/bullet/BulletCollision/BroadphaseCollision/btQuantizedBvh.h"
+
+INCLUDE_ASM(_ZN14btQuantizedBvhD2Ev); // __int64 btQuantizedBvh::~btQuantizedBvh(bulletOptimizedBvh_tag *)
+INCLUDE_ASM(_ZN14btQuantizedBvhD0Ev); // void btQuantizedBvh::~btQuantizedBvh(btOptimizedBvh *)
+INCLUDE_ASM(bulletBvhSplitAxis); // __int64 bulletBvhSplitAxis(bulletQuantizedBvhData_tag *this, int begin, int end)
+INCLUDE_ASM(bulletBvhPartition); // __int64 bulletBvhPartition(bulletQuantizedBvhData_tag *, int, int, int, double, double, double, double, double, double, float)
+INCLUDE_ASM(bulletBvhNodeMergeAabb); // __int64 bulletBvhNodeMergeAabb(bulletQuantizedBvhCursor_tag *this, int nodeIndex, needleBlendColor_tag *min, needleBlendColor_tag *max)
+INCLUDE_ASM(bulletIndexArrayAppendNode); // __int64 bulletIndexArrayAppendNode(bulletIndexArray_tag *this, int nodeIndex, int childIndex)
+INCLUDE_ASM(_ZNK14btQuantizedBvh26reportAabbOverlappingNodexEP21btNodeOverlapCallbackRK9btVector3S4_); // __int64 btQuantizedBvh::reportAabbOverlappingNodex(bulletBvhNodeQuery_tag *, bulletOverlapCallback_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *)
+INCLUDE_ASM(bulletOverlapPairsReport); // __int64 bulletOverlapPairsReport(bulletOverlapPairs_tag *this, bulletPairCallback_tag *callback, bulletQuantizedAabb_tag *aabbMin, bulletQuantizedAabb_tag *aabbMax)
+INCLUDE_ASM(bulletTraverseAabbOverlap); // __int64 bulletTraverseAabbOverlap(__int64 a1, bulletQuantizedNode_tag *node, bulletTraverseCallback_tag *callback, bulletQuantizedAabb_tag *aabbMin, bulletQuantizedAabb_tag *aabbMax)
+INCLUDE_ASM(bulletChildListCastRay); // __int64 bulletChildListCastRay(bulletChildList_tag *, bulletChildCallback_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *)
+INCLUDE_ASM(bulletRaycastStateTraverse); // unsigned __int64 bulletRaycastStateTraverse(bulletRaycastState_tag *, bulletRayCallback_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *, gameVec3Ref_tag *, int, int)
+INCLUDE_ASM(bulletRayReportOverlap); // unsigned __int64 bulletRayReportOverlap(bulletUpdateState_tag *this, __int64 callback, float *rayFrom, float *rayTo)
+INCLUDE_ASM(bulletConvexReportOverlap); // unsigned __int64 bulletConvexReportOverlap(bulletUpdateState_tag *this, __int64 callback, float *from, float *to, float *aabbMin, float *aabbMax)
+INCLUDE_ASM(_ZNK14btQuantizedBvh9serializeEPvjb); // bool btQuantizedBvh::serialize(btQuantizedBvh *, void *, unsigned int, bool)
+INCLUDE_ASM(_ZN14btQuantizedBvh17deSerializeDoubleER24btQuantizedBvhDoubleData); // __int64 btQuantizedBvh::deSerializeDouble(bulletQuantizedBvhCore_tag *, bulletQuantizedBvhDoubleData_tag *)
+INCLUDE_ASM(_ZN14btOptimizedBvh14loadDoubleDataEP32bulletOptimizedBvhDoubleData_tag); // __int64 btOptimizedBvh::loadDoubleData(btOptimizedBvh *this, bulletOptimizedBvhDoubleData_tag *)
+INCLUDE_ASM(_ZNK14btQuantizedBvh9serializeEPvP12btSerializer); // const char *btQuantizedBvh::serialize(bulletQuantizedBvhSerializeWork_tag *, bulletQuantizedBvhDoubleData_tag *, bulletSerializer_tag *)
+INCLUDE_ASM(_ZNK14btQuantizedBvh31calculateSerializeBufferSizeNewEv); // int btQuantizedBvh::calculateSerializeBufferSizeNew(btQuantizedBvh *)

@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/event/evtDraw.h"
+
+INCLUDE_ASM(evtReadIconStart); // __int64 evtReadIconStart()
+INCLUDE_ASM(evtReadIconUpdate); // __int64 evtReadIconUpdate(gfdTask_tag *)
+INCLUDE_ASM(gameFreeWorkDataA); // __int64 gameFreeWorkDataA(gfdTask_tag *)
+INCLUDE_ASM(evtDrawDialUpdate); // __int64 evtDrawDialUpdate(gfdTask_tag *a1, float a2)
+INCLUDE_ASM(evtFreeWorkDataA); // __int64 evtFreeWorkDataA(gfdTask_tag *)
+INCLUDE_ASM(evtDialArgRandomize); // void evtDialArgRandomize(evtDialRandomLayout_tag *)
+INCLUDE_ASM(evtDrawDialRefresh); // gfdTask_tag *evtDrawDialRefresh(void)
+INCLUDE_ASM(evtCreateSysSaveTaskStart); // __int64 evtCreateSysSaveTaskStart(gfdTask_tag *)
+INCLUDE_ASM(evtSaveMenuUpdate); // __int64 evtSaveMenuUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(evtDestroyPanelSearchWork); // __int64 evtDestroyPanelSearchWork(gfdTask_tag *)
+INCLUDE_ASM(evtMenuSetState); // utlListNodeWork_s *evtMenuSetState(utlListNodeWork_s *node, unsigned __int16 state)
+INCLUDE_ASM(evtPanelWaitDone); // bool evtPanelWaitDone(evtPanelWaitAnimList_tag *)
+INCLUDE_ASM(evtDrawPanelSearch); // __int64 evtDrawPanelSearch(__int64, evtSearchPanelDraw_tag *)
+INCLUDE_ASM(evtPanelAnimRandomize); // utlListWork_s **evtPanelAnimRandomize(utlListWork_s **, float, float)
+INCLUDE_ASM(evtEndDrawDial); // __int64 evtEndDrawDial(gfdTask_tag *)
+INCLUDE_ASM(appStorageTaskPoll); // __int64 appStorageTaskPoll(appStorageTaskPollTask_tag *)
+INCLUDE_ASM(evtFreeBuffer48); // void evtFreeBuffer48(evtBufferOwner_tag *)
+INCLUDE_ASM(evtDrawDial); // void evtDrawDial(__int64, evtDialDraw_tag *)
+INCLUDE_ASM(evtRandRange); // int evtRandRange(int min, int max)

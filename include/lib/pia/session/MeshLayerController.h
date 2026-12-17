@@ -1,0 +1,112 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+#include "lib/pia/session/Session.h"
+
+namespace nn { namespace pia { namespace session { 
+struct MeshLayerController
+{
+    u8 m_unk0[136];
+    u8 m_unk88;
+    u8 m_unk89[7];
+    s64 m_unk90;
+    s64 m_unk98;
+    u8 m_unka0[128];
+    u8 m_unk120;
+    u8 m_unk121[7];
+    s64 m_unk128;
+    s64 m_unk130;
+    u8 m_unk138[128];
+    u8 m_unk1b8;
+    u8 m_unk1b9[7];
+    s64 m_unk1c0;
+    s64 m_unk1c8;
+    u8 m_unk1d0[128];
+    u8 m_unk250;
+    u8 m_unk251[7];
+    s64 m_unk258;
+    s64 m_unk260;
+    u16 m_unk268;
+    u8 m_unk26a;
+    u8 m_unk26b[1];
+    u8 pad_26c[4];
+    s64 m_unk26c;
+    s32 m_unk274;
+    u8 m_unk278;
+    u8 m_unk279[3];
+    s32 m_unk27c;
+    u8 m_unk280[16];
+    s32 m_unk290;
+    u8 m_unk294[32];
+    u16 m_unk2b4;
+    u8 m_unk2b6[2];
+    u8 pad_2bc[4];
+    s64 m_unk2b8;
+    s64 m_unk2c0;
+    s64 m_unk2c8;
+    s64 m_unk2d0;
+    ~MeshLayerController();
+    nn_pia_Result Startup(nn_pia_session_Session_StartupSetting const&a0);
+    s64 Cleanup();
+    nn_pia_Result MeshSetup();
+    s64 MeshCleanup();
+    void Trace(unsigned long a0) const;
+    s64 SetBufferSessionId(unsigned int a0);
+    s64 SetCurrentSessionId(unsigned int a0);
+    s64 GetMatchmakeSessionTotalStations() const;
+    s64 GetMatchmakeSessionTotalParticipants() const;
+    static s64 GetProtocolVersion();
+    s64 GetJointSessionJobPtr();
+    s64 IsJoinedUnknownSession(unsigned int a0, unsigned int a1);
+    s64 GetPlayerInfo(unsigned char a0) const;
+    s64 GetPlayerInfoSize() const;
+    s64 IsPlayersCountedAsParticipants() const;
+    s64 IsRegisteredPlayerInfo() const;
+    s64 SetLeaveFlag();
+    s64 IsAllStationJoined(unsigned int a0);
+    s64 IsHostMigrationEnabled() const;
+    s64 IsStartedUp() const;
+    nn_pia_Result ValidateStrings(long a0, unsigned char a1);
+    s32 GetStringEncoding(nn_pia_common_String*a0);
+    MeshLayerController();
+};
+} } }
+SIZE_ASSERT(nn_pia_session_MeshLayerController, 736);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk0, 0);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk88, 136);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk89, 137);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk90, 144);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk98, 152);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unka0, 160);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk120, 288);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk121, 289);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk128, 296);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk130, 304);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk138, 312);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk1b8, 440);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk1b9, 441);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk1c0, 448);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk1c8, 456);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk1d0, 464);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk250, 592);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk251, 593);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk258, 600);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk260, 608);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk268, 616);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk26a, 618);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk26b, 619);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk26c, 624);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk274, 632);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk278, 636);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk279, 637);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk27c, 640);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk280, 644);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk290, 660);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk294, 664);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2b4, 696);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2b6, 698);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2b8, 704);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2c0, 712);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2c8, 720);
+OFFSET_ASSERT(nn_pia_session_MeshLayerController, m_unk2d0, 728);

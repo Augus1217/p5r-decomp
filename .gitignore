@@ -1,0 +1,15 @@
+# Local work data, not part of the repo
+/.agents
+/.claude/
+# Copyrighted inputs
+/orig/
+# Generated
+/asm/
+/build/
+/build.ninja
+/.ninja_*
+/objdiff.json
+/tools/bin/
+/tools/llvm-11.1.0/
+bin/
+obj/

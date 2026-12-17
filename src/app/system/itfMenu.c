@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/system/itfMenu.h"
+
+INCLUDE_ASM(itfMenuInitTask); // __int64 itfMenuInitTask(_DWORD *a1, void *a2, unsigned int a3)
+INCLUDE_ASM(itfMenuInitWorkBuild); // __int64 itfMenuInitWorkBuild(itfMenuInitWork_tag *, itfMenuInitSlotTable_tag *, unsigned int)
+INCLUDE_ASM(itfMenuInitSlotFlagsBuild); // __int64 itfMenuInitSlotFlagsBuild(_DWORD *, itfMenuInitSlotTable_tag *, unsigned int)
+INCLUDE_ASM(itfMenuPageUpdate); // void itfMenuPageUpdate(_DWORD *, itfGaugeSource_tag *, unsigned int, char)
+INCLUDE_ASM(itfMenuGaugeCollectSlots); // __int64 itfMenuGaugeCollectSlots(itfGaugeSource_tag *, itfMenuInitParam_tag *, int, int, int)
+INCLUDE_ASM(itfGaugeLevelsBuild); // __int64 itfGaugeLevelsBuild(itfGaugeSource_tag *, unsigned int, int *)
+INCLUDE_ASM(itfGaugeLevelsBuildBase); // __int64 itfGaugeLevelsBuildBase(itfGaugeSource_tag *, unsigned int, itfGaugeLevelsBase_tag *)
+INCLUDE_ASM(itfGaugeLevelsBuildLong); // __int64 itfGaugeLevelsBuildLong(itfGaugeSource_tag *, unsigned int, itfGaugeLevelsLong_tag *)
+INCLUDE_ASM(itfGaugeGetActiveLevel); // __int64 itfGaugeGetActiveLevel(__int64 a1)
+INCLUDE_ASM(itfGaugeLevelsBuildFull); // __int64 itfGaugeLevelsBuildFull(_DWORD *, unsigned int, itfGaugeLevelsFull_tag *)
+INCLUDE_ASM(itfMenuGaugeInfer); // __int64 itfMenuGaugeInfer(_DWORD *, void *, itfMenuPageParam_tag *, void *)
+INCLUDE_ASM(itfMenuGaugeFindSlots); // bool itfMenuGaugeFindSlots(itfGaugeSource_tag *, unsigned int, unsigned int, int *, _QWORD *)
+INCLUDE_ASM(itfRoyalCardLevelCopy); // __int64 itfRoyalCardLevelCopy(_QWORD *, void *, void *)
+INCLUDE_ASM(itfWeightTableAdd); // void itfWeightTableAdd(itfWeightSum_tag *, itfWeightSum_tag *, itfWeightAddend_tag *)
+INCLUDE_ASM(itfWeightTableAddExt); // void itfWeightTableAddExt(itfWeightSumExt_tag *, itfWeightSumExt_tag *, itfWeightAddendExt_tag *)
+INCLUDE_ASM(itfWeightTableSoftmax); // void itfWeightTableSoftmax(itfWeightSumExt_tag *)
+INCLUDE_ASM(itfMenuPageDraw); // __int64 itfMenuPageDraw(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(itfMenuMainCheckReady); // __int64 itfMenuMainCheckReady()
+INCLUDE_ASM(itfFormatIdName); // __int64 itfFormatIdName(__int64 a1, __int64 a2)
+INCLUDE_ASM(itfRoyalCardGetTableOffset); // __int64 itfRoyalCardGetTableOffset(__int64 a1)

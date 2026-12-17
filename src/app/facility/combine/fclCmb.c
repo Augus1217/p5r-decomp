@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/facility/combine/fclCmb.h"
+
+INCLUDE_ASM(evtTaskPushEntry); // __int64 evtTaskPushEntry(evtTaskCombine_tag *, int, unsigned __int16)
+INCLUDE_ASM(evtTaskIsEntryFull); // bool evtTaskIsEntryFull(evtTaskCombine_tag *)
+INCLUDE_ASM(evtTaskIsDone); // bool evtTaskIsDone(gfdTask_tag *task)
+INCLUDE_ASM(evtTaskStartCombineAct); // __int64 evtTaskStartCombineAct(gfdTask_tag *a1, int a2, int a3)
+INCLUDE_ASM(evtTaskUpdateCombine); // __int64 (*evtTaskUpdateCombine(gfdTask_tag *a1))()
+INCLUDE_ASM(fclCmbTaskFree); // __int64 fclCmbTaskFree(gfdTask_tag *)
+INCLUDE_ASM(fclCmbPrepareStart); // __int64 fclCmbPrepareStart(__int64 id)
+INCLUDE_ASM(fclCmbPrepareUpdate); // __int64 fclCmbPrepareUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(fclCmbPrepareFree); // __int64 fclCmbPrepareFree(gfdTask_tag *)
+INCLUDE_ASM(fclCmbTaskGetIndex); // __int64 fclCmbTaskGetIndex(fclCmbTaskRef_tag *)
+INCLUDE_ASM(fclCmbTaskGetState); // gfdTask_tag *fclCmbTaskGetState(gfdTask_tag *task)
+INCLUDE_ASM(fclCombineTaskSetReadyFlag); // gfdTask_tag *fclCombineTaskSetReadyFlag(gfdTask_tag *result)
+INCLUDE_ASM(fclCmbPrepareTaskFind); // __int64 fclCmbPrepareTaskFind()
+INCLUDE_ASM(fclCmbTaskSetDone); // gfdTask_tag *fclCmbTaskSetDone(gfdTask_tag *task)
+INCLUDE_ASM(evtFileCmbActUpdate); // __int64 evtFileCmbActUpdate(evtFileLoadTask_tag *)
+INCLUDE_ASM(evtViewerShutdownTask); // void evtViewerShutdownTask(gfdTask_tag *a_TaskID)
+INCLUDE_ASM(fclCmbItemMenuCreate); // unsigned int *fclCmbItemMenuCreate(fclCmbMenuInput_tag *)
+INCLUDE_ASM(_ZN11gameDataSetD1Ev); // unsigned int *gameDataSet::~gameDataSet(gameDataSet *)
+INCLUDE_ASM(_ZN11gameDataSetD0Ev); // __int64 gameDataSet::~gameDataSet(gameDataSet *)

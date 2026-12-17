@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/battle/gfw/src/core/gfwNode.h"
+
+INCLUDE_ASM(_ZN3gfw4Node22EvaluateWorldTransformEv_0); // void _ZN3gfw4Node22EvaluateWorldTransformEv_0(gfwEffectNode_tag *)
+INCLUDE_ASM(_ZN3gfw4Node8FinalizeEv); // void gfw::Node::Finalize(gfw::Node *this)
+INCLUDE_ASM(_ZN3gfw4Node11AttachChildERS0_); // void gfw::Node::AttachChild(gfw::Node *this, gfw::Node *node)
+INCLUDE_ASM(_ZN3gfw4Node11DetachChildERS0_); // void gfw::Node::DetachChild(gfw::Node *node)
+INCLUDE_ASM(_ZNK3gfw4Node9GetParentEv); // gfw::Node *gfw::Node::GetParent(gfw::Node *this)
+INCLUDE_ASM(_ZNK3gfw4Node7GetRootEv); // __int64 gfw::Node::GetRoot(__int64 a1)
+INCLUDE_ASM(_ZN3gfw4Node12SetTranslateERKNS_4Vec3E); // void gfw::Node::SetTranslate(gfw::Node *this, gfw::Vec3 *translate)
+INCLUDE_ASM(_ZNK3gfw4Node12GetTranslateEv); // void gfw::Node::GetTranslate(gfw::Vec3 *this, gfw::Node *a2)
+INCLUDE_ASM(_ZN3gfw4Node9SetRotateERKNS_4QuatE); // void gfw::Node::SetRotate(gfw::Node *this, gfw::Quat *rotate)
+INCLUDE_ASM(_ZNK3gfw4Node9GetRotateEv); // gfw::Quat gfw::Node::GetRotate(gfw::Node *this)
+INCLUDE_ASM(_ZN3gfw4Node8SetScaleERKNS_4Vec3E); // void gfw::Node::SetScale(gfw::Node *this, gfw::Vec3 *scale)
+INCLUDE_ASM(_ZNK3gfw4Node8GetScaleEv); // void gfw::Node::GetScale(gfw::Vec3 *this, gfw::Node *a2)
+INCLUDE_ASM(_ZNK3gfw4Node15GetAverageScaleEv); // float gfw::Node::GetAverageScale(gfw::Node *this)
+INCLUDE_ASM(_ZNK3gfw4Node17GetLocalTransformEv); // void gfw::Node::GetLocalTransform(gfw::Matrix4 *this, gfw::Node *a2)
+INCLUDE_ASM(_ZN3gfw4Node22EvaluateLocalTransformEv); // void gfw::Node::EvaluateLocalTransform(gfw::Node *this)
+INCLUDE_ASM(_ZN3gfw10CameraNodeD1Ev); // void gfw::CameraNode::~CameraNode(gfw::CameraNode *this)
+INCLUDE_ASM(_ZN3gfw10CameraNodeD0Ev); // __int64 gfw::CameraNode::~CameraNode(gfw::CameraNode *this)

@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/battle/boss/btlBoss_EVENT_358.h"
+
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35829ChangeSkillExtensionAnimationEPNS_7PackageEPvt); // void btl::boss::EVENT_358::ChangeSkillExtensionAnimation(btl::boss::MARUKI *this, __int64, btlActionRefSkillAnim_tag *, unsigned __int16)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35818GetSkillShotTimingEPNS_7PackageEPvt); // long double btl::boss::EVENT_358::GetSkillShotTiming(btl::boss::MARUKI *this, __int64, btlActionRefSkillShot_tag *, unsigned __int16)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35833CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEPvt); // __int64 btl::boss::EVENT_358::CreateSkillBEDEffectAndSEFilename()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3589IsEnabledEv); // __int64 btl::boss::EVENT_358::IsEnabled()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35815CalculateCameraEPNS_7PackageEPvf); // __int64 btl::boss::EVENT_358::CalculateCamera(btl::boss::MARUKI *this, btlPackageGfwCameraView_tag *, btlBossLast0CameraPackage_tag *, float)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35817ModifyActionFlagsEPNS_7PackageEPvj); // __int64 btl::boss::EVENT_358::ModifyActionFlags(btl::boss::MARUKI *this, __int64, btlActionRefActionFlags_tag *, unsigned int)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35817UnitUpdateControlEPNS_7PackageEPvf); // void btl::boss::EVENT_358::UnitUpdateControl(_DWORD *, btlPackageUnitUpdateView_tag *, void *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35816GetFormationDataEPvPNS_7PackageEst); // __int64 btl::boss::EVENT_358::GetFormationData()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35810UpdateNodeEPfPv); // __int64 btl::boss::EVENT_358::UpdateNode()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35819AffectSkillEfficacyEPNS_7PackageEPvS4_S4_i); // void btl::boss::EVENT_358::AffectSkillEfficacy(btl::boss::MARUKI *this, btlPackageEfficacyView_tag *, btlActionRefSkillEfficacy_tag *, btlAISelectAnchor_tag *, btlSkillTargetView_tag *, int)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35823PlayInfoSupport_CommandEPNS_7PackageEPv); // __int64 btl::boss::EVENT_358::PlayInfoSupport_Command()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35811IsSupportedEv); // __int64 btl::boss::EVENT_358::IsSupported()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35810FiberEntryEPv); // __int64 btl::boss::EVENT_358::FiberEntry()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3588GetBgmIdEv); // __int64 btl::boss::EVENT_358::GetBgmId()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3586UpdateEPNS_7PackageEf); // void btl::boss::EVENT_358::Update(btl::boss::MARUKI *this, btl::Package *, long double)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35810IsBossUnitEPv); // bool btl::boss::EVENT_358::IsBossUnit(btl::boss::MARUKI *this, btlActionRefBossUnit_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35815IsAttendantUnitEPv); // datUnit_tag **btl::boss::EVENT_358::IsAttendantUnit(btl::boss::MARUKI *this, btlActionRefAttendantUnit_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35814CreateCutsceneEPNS_7PackageE); // void btl::boss::EVENT_358::CreateCutscene(btl::boss::MARUKI *this, btlPackageCutsceneView_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35810GetEnemyIdEPv); // __int64 btl::boss::EVENT_358::GetEnemyId()

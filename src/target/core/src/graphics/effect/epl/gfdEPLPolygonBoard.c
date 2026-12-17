@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonBoard.h"
+
+INCLUDE_ASM(gfdEPLPolygonBoardCreate); // gfdEPLPolygonBoard_tag *gfdEPLPolygonBoardCreate(unsigned int type, gfdEPLPolygonBoardCreateArgs_tag *)
+INCLUDE_ASM(gfdEPLPolygonBoardRelease); // void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard_tag *pPolyBoard)
+INCLUDE_ASM(gfdEPLPolygonBoardClone); // gfdEPLPolygonBoard_tag *gfdEPLPolygonBoardClone(gfdEPLPolygonBoard_tag *pSrc)
+INCLUDE_ASM(gfdEPLPolygonBoardCreateResource); // __int64 gfdEPLPolygonBoardCreateResource(gfdEPLPolygonBoard_tag *)
+INCLUDE_ASM(gfdEPLPolygonBoardUpdate); // void gfdEPLPolygonBoardUpdate(gfdEPLPolygonBoard_tag *pPolyBoard, float deltaTime)
+INCLUDE_ASM(gfdEPLPolygonBoardRender); // void gfdEPLPolygonBoardRender(unsigned int prioGrp, gfdEPLPolygonBoard_tag *pPolyBoard)
+INCLUDE_ASM(gfdEPLPolygonBoardSetTransform); // void gfdEPLPolygonBoardSetTransform(gfdEPLPolygonBoard_tag *pPolyBoard, _VmathMatrix4 *pMat)
+INCLUDE_ASM(gfdEPLPolygonBoardSetScale); // void gfdEPLPolygonBoardSetScale(gfdEPLPolygonBoard_tag *pPolyBoard, _VmathVector3 *pScl)
+INCLUDE_ASM(gfdEPLPolygonBoardSetColor); // void gfdEPLPolygonBoardSetColor(gfdEPLPolygonBoard_tag *pPolyBoard, unsigned int color)
+INCLUDE_ASM(gfdEPLPolygonBoardReset); // void gfdEPLPolygonBoardReset(gfdEPLPolygonBoard_tag *pPolyBoard)
+INCLUDE_ASM(gfdEPLPolygonBoardGetTypeMax); // unsigned int gfdEPLPolygonBoardGetTypeMax()
+INCLUDE_ASM(gfdEPLPolygonBoardGetName); // char *gfdEPLPolygonBoardGetName(unsigned int type)
+INCLUDE_ASM(gfdEPLPolygonBoardSetAsset); // void gfdEPLPolygonBoardSetAsset(gfdEPLPolygonBoard_tag *pPolyBoard, gfdAsset_tag *pAsset, unsigned int slot)
+INCLUDE_ASM(gfdEPLPolygonBoardGetAsset); // gfdAsset_tag *gfdEPLPolygonBoardGetAsset(gfdEPLPolygonBoard_tag *pPolyBoard, unsigned int slot)
+INCLUDE_ASM(gfdEPLPolygonBoardStreamRead); // gfdEPLPolygonBoard_tag *gfdEPLPolygonBoardStreamRead(gfdStream_tag *)
+INCLUDE_ASM(gfdEPLPolygonBoardStreamWrite); // __int64 gfdEPLPolygonBoardStreamWrite(gfdStream_tag *, gfdEPLPolygonBoard_tag *)
+INCLUDE_ASM(gfdEPLPolygonBoardSetParameter); // void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard_tag *pPolyBoard, void *pParams)
+INCLUDE_ASM(gfdEPLPolygonBoardGetParamWord); // __int64 gfdEPLPolygonBoardGetParamWord(gfdEPLPolygonBoardRef_tag *)
+INCLUDE_ASM(gfdEPLPolygonBoardApplyKey); // void gfdEPLPolygonBoardApplyKey(gfdEPLPolygonBoard_tag *pPolyBoard, gfdKeyTrack_tag *pKey)
+INCLUDE_ASM(gfdEPLPolygonBoardSetDirty); // void gfdEPLPolygonBoardSetDirty(gfdEPLPolygonBoard_tag *pPolyBoard)

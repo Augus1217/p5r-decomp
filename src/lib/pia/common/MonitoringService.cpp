@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "lib/pia/common/MonitoringService.h"
+
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringServiceC1Ev); // __int64 nn::pia::common::MonitoringService::MonitoringService(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService7CleanupEv_0); // __int64 _ZN2nn3pia6common17MonitoringService7CleanupEv_0(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService14CreateInstanceEv); // nn::pia::Result nn::pia::common::MonitoringService::CreateInstance()
+INCLUDE_ASM(_ZN2nn3pia6common9Watermark7CleanupEv); // __int64 nn::pia::common::Watermark::Cleanup()
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService11GetInstanceEv); // __int64 nn::pia::common::MonitoringService::GetInstance(nn::pia::common::MonitoringService *this)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService7StartupEPKc); // void __usercall nn::pia::common::MonitoringService::Startup(void *, nn::pia::common::MonitoringService *, char *)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService7CleanupEv); // __int64 nn::pia::common::MonitoringService::Cleanup(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService12StartSendJobEj); // __int64 nn::pia::common::MonitoringService::StartSendJob(nn::pia::common::MonitoringService *this, unsigned int mode)
+INCLUDE_ASM(_ZNK2nn3pia6common17MonitoringService16GetServerAddressEv); // __int64 nn::pia::common::MonitoringService::GetServerAddress(nn::pia::common::MonitoringService *)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService14MakeReportDataENS2_8DataTypeEb); // __int64 nn::pia::common::MonitoringService::MakeReportData(nn::pia::common::MonitoringService *this, nn::pia::common::MonitoringService::DataType, bool)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService18CheckServerAddressEv); // nn::pia::Result nn::pia::common::MonitoringService::CheckServerAddress(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService16IsStopSendReportEv); // __int64 nn::pia::common::MonitoringService::IsStopSendReport(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService17IsAddressResolvedEv); // __int64 nn::pia::common::MonitoringService::IsAddressResolved(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService15SetSendCallbackEml); // __int64 nn::pia::common::MonitoringService::SetSendCallback(unsigned __int64, __int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService15ResetReportDataEv); // nn::pia::common::MonitoringService *nn::pia::common::MonitoringService::ResetReportData(nn::pia::common::MonitoringService *this)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService16IsStopSendReportEv_0); // __int64 _ZN2nn3pia6common17MonitoringService16IsStopSendReportEv_0(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService17SetStopSendReportEb); // void nn::pia::common::MonitoringService::SetStopSendReport(nn::pia::common::MonitoringService *, bool)

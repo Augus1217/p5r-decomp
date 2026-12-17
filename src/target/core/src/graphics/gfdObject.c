@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "target/core/src/graphics/gfdObject.h"
+
+INCLUDE_ASM(gfdObjectInitialize); // void gfdObjectInitialize(gfdObject_tag *pObject, unsigned int id)
+INCLUDE_ASM(gfdObjectSetNode); // void gfdObjectSetNode(gfdObject_tag *pObject, gfdNode_tag *pNode)
+INCLUDE_ASM(gfdObjectClone); // __int64 gfdObjectClone(unsigned int *a1)
+INCLUDE_ASM(gfdObjectReleaseDelayed); // void gfdObjectReleaseDelayed(gfdObject_tag *pObject)
+INCLUDE_ASM(gfdObjectRelease); // __int64 gfdObjectRelease(gfdMesh_tag *)
+INCLUDE_ASM(gfdObjectApplyKey); // void gfdObjectApplyKey(gfdObject_tag *pObject, gfdKeyTrack_tag *pKey)
+INCLUDE_ASM(gfdObjectSetVisible); // void gfdObjectSetVisible(gfdObject_tag *pObject, char visible)
+INCLUDE_ASM(gfdObjectSetCulled); // void gfdObjectSetCulled(gfdObject_tag *pObject, char cull)
+INCLUDE_ASM(gfdObjectStreamRead); // gfdObject_tag *gfdObjectStreamRead(gfdStream_tag *pStream)
+INCLUDE_ASM(gfdObjectStreamWrite); // int gfdObjectStreamWrite(gfdStream_tag *pStream, gfdObject_tag *pObject)
+INCLUDE_ASM(gfdObjectGetIdName); // char *gfdObjectGetIdName(gfdObject_tag *pObject)
+INCLUDE_ASM(gfdObjectAddRef); // __int64 gfdObjectAddRef(unsigned int *a1)
+INCLUDE_ASM(gfdObjectIsCloneable); // __int64 gfdObjectIsCloneable(unsigned int *object)
+INCLUDE_ASM(gfdObjectCheckDirtied); // char gfdObjectCheckDirtied(gfdObject_tag *pObject, unsigned int mask)
+INCLUDE_ASM(gfdObjectEntrySyncCallback); // unsigned __int64 gfdObjectEntrySyncCallback(int a1, __int64 a2, gfdMesh_tag *a3, __int64 a4, __int64 a5, gfdMesh_tag *a6, gfdMesh_tag *a7, int a8)
+INCLUDE_ASM(gfdJobIsQueued); // bool gfdJobIsQueued(gfdJobHeader_tag *)
+INCLUDE_ASM(gfdJobQueueDrain); // void gfdJobQueueDrain(unsigned int id)
+INCLUDE_ASM(gfdFadeRectDraw); // void gfdFadeRectDraw(unsigned int layer, unsigned int *color, gfdFadeRect_tag *rect, int flags, float z)

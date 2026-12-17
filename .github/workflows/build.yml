@@ -1,0 +1,92 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      # ninja, objdiff-cli and LLVM 11.1.0 are pinned URLs and hashes in
+      # configure.cs. The tools/*.cs binaries in tools/bin are older than the
+      # fresh checkout, so configure publishes them again.
+      - name: Cache downloaded tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/bin
+            tools/llvm-11.1.0
+          key: tools-${{ hashFiles('configure.cs') }}
+
+      # The ILCompiler packages native AOT publishing fetches.
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('tools/Directory.Build.props') }}
+
+      # Runs without the retail executable: fetches the tools and publishes
+      # every tools/*.cs, so a tool that no longer compiles fails here.
+      - name: Fetch and publish tools
+        run: dotnet configure.cs -- --tools-only
+
+      # The retail executable is copyrighted and never committed here. Without
+      # it the split, build and check are skipped. To run them, provide a
+      # private repository holding orig/main through the ORIG_REPO and
+      # ORIG_DEPLOY_KEY secrets.
+      - name: Check for the retail executable
+        id: orig
+        env:
+          REPO: ${{ secrets.ORIG_REPO }}
+          KEY: ${{ secrets.ORIG_DEPLOY_KEY }}
+        run: |
+          if [ -n "$REPO" ] && [ -n "$KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No retail executable available: the tools were published, the build and check were skipped."
+          fi
+
+      - name: Fetch the retail executable
+        if: steps.orig.outputs.available == 'true'
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ secrets.ORIG_REPO }}
+          ssh-key: ${{ secrets.ORIG_DEPLOY_KEY }}
+          path: .orig-src
+          persist-credentials: false
+
+      # configure checks the file's SHA-1.
+      - name: Place the retail executable
+        if: steps.orig.outputs.available == 'true'
+        run: |
+          mkdir -p orig
+          cp .orig-src/orig/main orig/
+          rm -rf .orig-src
+
+      - name: Configure
+        if: steps.orig.outputs.available == 'true'
+        run: dotnet configure.cs
+
+      # Fails unless the linked code equals the original (nso check).
+      - name: Build and check
+        if: steps.orig.outputs.available == 'true'
+        run: tools/bin/ninja

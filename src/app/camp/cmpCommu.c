@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/camp/cmpCommu.h"
+
+INCLUDE_ASM(cmpCampCommuDrawLineup); // void cmpCampCommuDrawLineup(void *pData)
+INCLUDE_ASM(cmpCommuWorkInit); // __int64 cmpCommuWorkInit(cmpCommuDrawWork_tag *)
+INCLUDE_ASM(cmpCommuInitSpark); // void cmpCommuInitSpark(cmpCommuSpark_tag *)
+INCLUDE_ASM(cmpChgActionCampCommu); // char cmpChgActionCampCommu(_cmp_commu_draw_type *cmpCommuDraw, int Action)
+INCLUDE_ASM(cmpCommuSetCursorIndex); // __int64 cmpCommuSetCursorIndex(cmpCommuCursorWork_tag *, int, unsigned int)
+INCLUDE_ASM(cmpCommuQuestWorkSetEffect); // void cmpCommuQuestWorkSetEffect(cmpCommuQuestWork_tag *, char)
+INCLUDE_ASM(cmpCommuResetEntryA); // __int64 cmpCommuResetEntryA(cmpCommuEntry_tag *)
+INCLUDE_ASM(cmpCommuResetEntryB); // __int64 cmpCommuResetEntryB(cmpCommuEntry_tag *)
+INCLUDE_ASM(cmpCommuUpdateQuestSlot); // __int64 cmpCommuUpdateQuestSlot(cmpCommuQuestSel_tag *)
+INCLUDE_ASM(cmpCommuTryLatch); // __int64 cmpCommuTryLatch(cmpCommuLatch_tag *)
+INCLUDE_ASM(cmpUpdateForceCampCommu); // void cmpUpdateForceCampCommu(cmpForceCampCommuWork_tag *)
+INCLUDE_ASM(cmpAnimSyncCampCommu); // char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw)
+INCLUDE_ASM(cmpDestroyCampCommu); // void cmpDestroyCampCommu(cmpCommuWork_tag *)
+INCLUDE_ASM(cmpMiscClearMarkedQuests); // void cmpMiscClearMarkedQuests(cmpMiscQuestClear_tag *)
+INCLUDE_ASM(cmpCommuOpenQuestList); // void cmpCommuOpenQuestList(__int64 a1)
+INCLUDE_ASM(cmpQuestListTaskUpdate); // __int64 cmpQuestListTaskUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(cmpMiscTaskDestroy); // void **cmpMiscTaskDestroy(gfdTask_tag *)

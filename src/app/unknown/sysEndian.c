@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/unknown/sysEndian.h"
+
+INCLUDE_ASM(sysEndianSwapU16A); // _WORD *sysEndianSwapU16A(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16B); // _WORD *sysEndianSwapU16B(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16C); // _WORD *sysEndianSwapU16C(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16D); // _WORD *sysEndianSwapU16D(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16E); // _WORD *sysEndianSwapU16E(_WORD *result)
+INCLUDE_ASM(sysEndianSwapRecordSmall); // unsigned __int16 *sysEndianSwapRecordSmall(sysEndianRecordSmall_tag *)
+INCLUDE_ASM(sysEndianSwapU16F); // _WORD *sysEndianSwapU16F(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16G); // _WORD *sysEndianSwapU16G(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16H); // _WORD *sysEndianSwapU16H(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16I); // _WORD *sysEndianSwapU16I(_WORD *result)
+INCLUDE_ASM(sysEndianSwapRecordLarge); // unsigned __int16 *sysEndianSwapRecordLarge(sysEndianRecordLarge_tag *)
+INCLUDE_ASM(sysEndianSwapU16J); // _WORD *sysEndianSwapU16J(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16K); // _WORD *sysEndianSwapU16K(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16L); // _WORD *sysEndianSwapU16L(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16M); // _WORD *sysEndianSwapU16M(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16N); // _WORD *sysEndianSwapU16N(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16O); // _WORD *sysEndianSwapU16O(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16P); // _WORD *sysEndianSwapU16P(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16Q); // _WORD *sysEndianSwapU16Q(_WORD *result)
+INCLUDE_ASM(sysEndianSwapU16R); // _WORD *sysEndianSwapU16R(_WORD *result)

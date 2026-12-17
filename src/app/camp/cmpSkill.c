@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/camp/cmpSkill.h"
+
+INCLUDE_ASM(cmpInitCampSkill); // unsigned int *cmpInitCampSkill(cmpSkillWork_tag *, __int64)
+INCLUDE_ASM(cmpSkillCreateSkillList); // void cmpSkillCreateSkillList(_cmp_skill_draw_type *cmpSkillDraw)
+INCLUDE_ASM(cmpChgActionCampSkill); // char cmpChgActionCampSkill(_cmp_skill_draw_type *cmpSkillDraw, char Action)
+INCLUDE_ASM(cmpChgCursorCampSkill); // char cmpChgCursorCampSkill(_cmp_skill_draw_type *cmpSkillDraw, int type, int num)
+INCLUDE_ASM(cmpSkillTryLock); // __int64 cmpSkillTryLock(cmpSkillOnce_tag *)
+INCLUDE_ASM(cmpSkillUpdate); // void cmpSkillUpdate(cmpSkill_tag *)
+INCLUDE_ASM(cmpSkillPageDrawItems); // void cmpSkillPageDrawItems(cmpPersonaMouseWork_tag *a1, __n128)
+INCLUDE_ASM(cmpSkillPageDrawHelp); // __int64 cmpSkillPageDrawHelp(cmpPersonaMouseWork_tag *a1)
+INCLUDE_ASM(cmpSkillListPageDraw); // void cmpSkillListPageDraw(cmpPersonaMouseWork_tag *a1, cmpSkillListDraw_tag *)
+INCLUDE_ASM(cmpSkillResetUseState); // void cmpSkillResetUseState(cmpSkillUseState_tag *)
+INCLUDE_ASM(cmpSkillResetCursor); // void cmpSkillResetCursor(cmpSkillCursor_tag *)
+INCLUDE_ASM(cmpSkillSetEffectLevel); // void cmpSkillSetEffectLevel(cmpSkillEffectWork_tag *, int)
+INCLUDE_ASM(cmpSkillEffectDone); // bool cmpSkillEffectDone(cmpSkillPanelWork_tag *)
+INCLUDE_ASM(cmpUpdateForceCampSkill); // void cmpUpdateForceCampSkill(cmpForceCampSkillWork_tag *)
+INCLUDE_ASM(cmpAnimSyncCampSkill); // char cmpAnimSyncCampSkill(_cmp_skill_draw_type *cmpSkillDraw)
+INCLUDE_ASM(cmpDestroyCampSkill); // void cmpDestroyCampSkill(cmpSkillCampWork_tag *, cmpSkillSequenceRef_tag *)
+INCLUDE_ASM(cmpSkillListTaskUpdate); // __int64 cmpSkillListTaskUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(cmmCommunityTaskRelease); // __int64 cmmCommunityTaskRelease(gfdTask_tag *)
+INCLUDE_ASM(cmmCommunityCheckSkillCard); // __int64 cmmCommunityCheckSkillCard(__int64 a1)

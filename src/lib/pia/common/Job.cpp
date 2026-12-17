@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/pia/common/Job.h"
+
+INCLUDE_ASM(j__ZN2nn3pia6common3JobD1Ev); // void j__ZN2nn3pia6common3JobD1Ev(nn::pia::common::Job *this)
+INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob4StepD2Ev); // void nn::pia::common::StepSequenceJob::Step::~Step(nn::pia::common::StepSequenceJob::Step *)
+INCLUDE_ASM(_ZN2nn3pia6common3Job7DestroyEv_1); // __int64 _ZN2nn3pia6common3Job7DestroyEv_1(nn::pia::common::Job *a1)
+INCLUDE_ASM(_ZN2nn3pia6common3Job10ResetStateEc); // __int64 nn::pia::common::Job::ResetState(__int64, char)
+INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob11ExecuteCoreEv); // __int64 nn::pia::common::StepSequenceJob::ExecuteCore(nn::pia::common::StepSequenceJob *this)
+INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob17WaitForCompletionEj); // __int64 nn::pia::common::StepSequenceJob::WaitForCompletion(nn::pia::common::StepSequenceJob *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3pia6common3Job4NoopEv); // void nn::pia::common::Job::Noop()
+INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob4StepD0Ev); // void nn::pia::common::StepSequenceJob::Step::~Step(nn::pia::common::StepSequenceJob::Step *)
+INCLUDE_ASM(_ZNK2nn3pia6common15StepSequenceJob4Step5TraceEm); // void nn::pia::common::StepSequenceJob::Step::Trace(nn::pia::common::StepSequenceJob::Step *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia6common3JobC2Ev); // void nn::pia::common::Job::Job(nn::pia::common::Job *)
+INCLUDE_ASM(_ZN2nn3pia6common3JobD1Ev); // void nn::pia::common::Job::~Job(nn::pia::common::Job *)
+INCLUDE_ASM(_ZN2nn3pia6common3JobD0Ev); // void nn::pia::common::Job::~Job(nn::pia::common::Job *this)
+INCLUDE_ASM(_ZN2nn3pia6common3Job5ResetEb); // __int64 nn::pia::common::Job::Reset(nn::pia::common::Job *this, bool)
+INCLUDE_ASM(_ZN2nn3pia6common3Job5ReadyEb); // _QWORD nn::pia::common::Job::Ready(nn::pia::common::Job *this, bool)
+INCLUDE_ASM(_ZN2nn3pia6common3Job6ResumeEb); // __int64 nn::pia::common::Job::Resume(nn::pia::common::Job *this, bool)
+INCLUDE_ASM(_ZN2nn3pia6common3Job11GetJobStateEv); // __int64 nn::pia::common::Job::GetJobState(__int64)
+INCLUDE_ASM(_ZN2nn3pia6common3Job8IsActiveEv); // bool nn::pia::common::Job::IsActive(nn::pia::common::Job *this)
+INCLUDE_ASM(_ZN2nn3pia6common3Job9IsRunningEv_0); // __int64 _ZN2nn3pia6common3Job9IsRunningEv_0(nn::pia::common::Job *this)
+INCLUDE_ASM(_ZN2nn3pia6common3Job9IsRunningEv); // bool nn::pia::common::Job::IsRunning(nn::pia::common::Job *this)
+INCLUDE_ASM(_ZN2nn3pia6common3Job7ExecuteEb); // __int64 nn::pia::common::Job::Execute(nn::pia::common::Job *this, bool)

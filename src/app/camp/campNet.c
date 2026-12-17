@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/camp/campNet.h"
+
+INCLUDE_ASM(campNetMatchStart); // __int64 campNetMatchStart()
+INCLUDE_ASM(gfdWaitTaskUpdate); // __int64 gfdWaitTaskUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(campNetMatchTaskFree); // __int64 campNetMatchTaskFree(gfdTask_tag *)
+INCLUDE_ASM(campNetMatchUpdateState); // gfdTask_tag *campNetMatchUpdateState()
+INCLUDE_ASM(campNetMatchSetWait); // gfdTask_tag *campNetMatchSetWait()
+INCLUDE_ASM(campNetMatchPoll); // __int64 campNetMatchPoll()
+INCLUDE_ASM(cmpMainSyncToTop); // gfdTask_tag *cmpMainSyncToTop()
+INCLUDE_ASM(campNetMatchIsReady); // __int64 campNetMatchIsReady()
+INCLUDE_ASM(gameSequenceUpdate); // __int64 gameSequenceUpdate(gfdTask_tag *started)
+INCLUDE_ASM(campFadeTaskFree); // __int64 campFadeTaskFree(gfdTask_tag *)
+INCLUDE_ASM(titleSequenceStart); // __int64 titleSequenceStart()
+INCLUDE_ASM(titleSequenceCheck); // __int64 titleSequenceCheck()
+INCLUDE_ASM(campSequenceKill); // __int64 campSequenceKill()
+INCLUDE_ASM(cmpCheckAnyInputHold); // __int64 cmpCheckAnyInputHold()
+INCLUDE_ASM(campNetSequenceStart); // __int64 campNetSequenceStart(gfdTask_tag *, _QWORD)
+INCLUDE_ASM(cmpRootStateUpdate); // __int64 cmpRootStateUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(campNetSequenceFree); // __int64 campNetSequenceFree(gfdTask_tag *)
+INCLUDE_ASM(campNetSequenceIsFinished); // __int64 campNetSequenceIsFinished()
+INCLUDE_ASM(campNetSequenceSetPos); // gfdTask_tag *campNetSequenceSetPos(int posX, int posY)

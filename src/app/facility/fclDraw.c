@@ -1,0 +1,25 @@
+#include "include_asm.h"
+#include "app/facility/fclDraw.h"
+
+INCLUDE_ASM(fclDrawSprRenderBlend); // void fclDrawSprRenderBlend(void *a1, int a2, int a3, char a4, char a5, unsigned __int8 a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14)
+INCLUDE_ASM(cmpDrawBlendedSprite); // void cmpDrawBlendedSprite(sprWork_s *a1, int a2, int a3, char a4, char a5, unsigned __int8 a6, float a7, float a8, float a9, float a10, float a11, float a12)
+INCLUDE_ASM(fclDrawSprRenderColored); // void fclDrawSprRenderColored(__int64, int, fclDrawSprColor_tag *, unsigned __int8, float, float, float, float, float, float)
+INCLUDE_ASM(fclDrawSprRenderColoredFlip); // void fclDrawSprRenderColoredFlip(__int64, int, fclDrawSprColor_tag *, unsigned __int8, float, float, float, float, float, float)
+INCLUDE_ASM(fclDrawFileDelete); // void fclDrawFileDelete(void *pFile)
+INCLUDE_ASM(fclDrawFileDeleteTask); // __int64 fclDrawFileDeleteTask(gfdTask_tag *a1)
+INCLUDE_ASM(itfMsgFontSetPos); // __int64 itfMsgFontSetPos(float, float, __int64)
+INCLUDE_ASM(itfMsgFontSetPosCenter); // __int64 itfMsgFontSetPosCenter(_FRQ *, float, float)
+INCLUDE_ASM(itfMessageGetBacklogCount); // __int64 itfMessageGetBacklogCount(itfMesRect_tag *, void *)
+INCLUDE_ASM(itfMsgFontGetLineOffset); // float itfMsgFontGetLineOffset(itfMsgFontQueue_tag *)
+INCLUDE_ASM(itfMsgFontSetSize); // __int64 itfMsgFontSetSize(__int64 a1, __int64 a2)
+INCLUDE_ASM(itfMsgFontGetStrWidth); // float itfMsgFontGetStrWidth(_FRQ *a1)
+INCLUDE_ASM(itfMsgFontGetCharWidth); // float itfMsgFontGetCharWidth(itfMsgFontHandle_tag *)
+INCLUDE_ASM(fclBankManagerGetFontWidth); // float fclBankManagerGetFontWidth(_FRQ *, __int64, int)
+INCLUDE_ASM(cmpMeasureText); // unsigned int cmpMeasureText(void *text)
+INCLUDE_ASM(fclDrawFontDraw); // int fclDrawFontDraw(float x, float y, float depth, unsigned int col, char no, char style, char *pStr, int flag, unsigned int data)
+INCLUDE_ASM(fclDrawFontDrawEx); // void fclDrawFontDrawEx(float x, float y, float depth, unsigned int col, float rotate, char no, char style, char *pStr, int flag, unsigned int data)
+INCLUDE_ASM(fclDrawTextSetJitter); // void fclDrawTextSetJitter(__int64, fclDrawTextJitter_tag *, long double)
+INCLUDE_ASM(fclDrawFontRotated); // __int64 fclDrawFontRotated(int, char, unsigned __int8, __int64, unsigned int, void *, float, float, long double, float)
+INCLUDE_ASM(fclDrawFontDraw_UTF8); // void fclDrawFontDraw_UTF8(long double x, long double y, long double depth, unsigned int col, char no, char style, char *pStr, int flag, unsigned int data)
+INCLUDE_ASM(fclDrawFontDrawWidth); // __int64 fclDrawFontDrawWidth(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, double a11, double a12)
+INCLUDE_ASM(itfFontDrawScaled);

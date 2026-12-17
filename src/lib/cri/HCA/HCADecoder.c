@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/cri/HCA/HCADecoder.h"
+
+INCLUDE_ASM(HCADecoder_Initialize); // int HCADecoder_Initialize()
+INCLUDE_ASM(HCADecoder_Finalize); // int HCADecoder_Finalize()
+INCLUDE_ASM(HCADecoder_Create); // int HCADecoder_Create(int, int, void *, size_t, void **)
+INCLUDE_ASM(HCADecoder_Destroy); // int HCADecoder_Destroy(HCADecoderTag *)
+INCLUDE_ASM(HCADecoder_Reset); // int HCADecoder_Reset(HCADecoderTag *)
+INCLUDE_ASM(HCADecoder_SetDecryptionTable); // int HCADecoder_SetDecryptionTable(HCADecoderTag *, unsigned __int8 *, size_t)
+INCLUDE_ASM(HCADecoder_DecodeHeader); // __int64 HCADecoder_DecodeHeader(__int64, unsigned __int8 *, size_t, void *, size_t, size_t *)
+INCLUDE_ASM(HCADecoder_GetNumChannels); // int HCADecoder_GetNumChannels(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_GetSamplingRate); // int HCADecoder_GetSamplingRate(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_GetFrameSize); // int HCADecoder_GetFrameSize(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_GetFrameSequenceInfo); // int HCADecoder_GetFrameSequenceInfo(HCADecoderTag *, int *, int *, int *)
+INCLUDE_ASM(HCADecoder_GetLoopInfo); // int HCADecoder_GetLoopInfo(HCADecoderTag *, int *, int *, int *, int *)
+INCLUDE_ASM(HCADecoder_SetDecodeRegion); // int HCADecoder_SetDecodeRegion(HCADecoderTag *, __int64, __int64)
+INCLUDE_ASM(HCADecoder_IsEndOfDecodeRegion); // int HCADecoder_IsEndOfDecodeRegion(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_SetFrameData); // __int64 HCADecoder_SetFrameData(__int64, unsigned __int8 *, size_t, unsigned __int8 *, size_t, unsigned __int64 *)
+INCLUDE_ASM(HCADecoder_IsDataEmpty); // int HCADecoder_IsDataEmpty(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_DecodeBlockFloat32); // int HCADecoder_DecodeBlockFloat32(HCADecoderTag *, void **, int, int, int *)
+INCLUDE_ASM(HCADecoder_AdvanceBlock); // __int64 HCADecoder_AdvanceBlock(__int64, __int64, int *)
+INCLUDE_ASM(HCADecoder_SkipBlock); // int HCADecoder_SkipBlock(HCADecoderTag *, int *)
+INCLUDE_ASM(HCADecoder_GetSpectra); // int HCADecoder_GetSpectra(HCADecoderTag *, void **, int, int *, int *)

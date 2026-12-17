@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/field/fldSoundMaruki.h"
+
+INCLUDE_ASM(fldSoundPoll); // __int64 fldSoundPoll(fldSoundHolder_tag *)
+INCLUDE_ASM(fldSoundHolderFree); // void fldSoundHolderFree(fldSoundHolderOwner_tag *)
+INCLUDE_ASM(fldDrawScreenRect); // __int64 fldDrawScreenRect(__int64, fldFadeScreen_tag *)
+INCLUDE_ASM(fldGetTaskSize); // __int64 fldGetTaskSize()
+INCLUDE_ASM(fldCaptureScreenTexture); // void fldCaptureScreenTexture(fldScreenCapture_tag *, long double)
+INCLUDE_ASM(fldAddDrawPacket); // _QWORD *fldAddDrawPacket(fldDrawPacketTask_tag *, float, unsigned int, char *, unsigned int)
+INCLUDE_ASM(fldDrawCapturedScreen); // __int64 fldDrawCapturedScreen(__int64, fldDrawCapturedPacket_tag *)
+INCLUDE_ASM(fldMarukiWipeLoad); // _DWORD *fldMarukiWipeLoad(fldMarukiWipe_tag *, long double)
+INCLUDE_ASM(fldMarukiWipeUpdate); // __int64 fldMarukiWipeUpdate(fldMarukiWipeRun_tag *)
+INCLUDE_ASM(fldNoop_3); // void fldNoop_3()
+INCLUDE_ASM(fldIsTaskActive); // bool fldIsTaskActive(fldTaskActiveState_tag *)
+INCLUDE_ASM(fldMarukiWipeFree); // void fldMarukiWipeFree(fldMarukiWipeRes_tag *)
+INCLUDE_ASM(fldIsPhaseAdvanced); // bool fldIsPhaseAdvanced(fldTaskPhase_tag *)
+INCLUDE_ASM(fldPanelTwinSceneInit); // void fldPanelTwinSceneInit(fldPanelTwinSceneWork_tag *)
+INCLUDE_ASM(fldIntroUiInit); // utlListNodeWork_s *fldIntroUiInit(fldIntroUiState_tag *)
+INCLUDE_ASM(fldSoundPlayerUpdate); // __int64 fldSoundPlayerUpdate(gfdTask_tag *a1)
+INCLUDE_ASM(fldSoundPlayerDestroy); // __int64 fldSoundPlayerDestroy(gfdTask_tag *)

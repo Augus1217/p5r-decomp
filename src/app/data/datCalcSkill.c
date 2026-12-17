@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/data/datCalcSkill.h"
+
+INCLUDE_ASM(datCalcChallengeAward); // __int64 datCalcChallengeAward(unsigned int id, int index)
+INCLUDE_ASM(datRunCalculation); // int datRunCalculation(unsigned int calc, datUnit_tag *pAtk, datUnit_tag *pDef, unsigned __int16 skillID, unsigned int type)
+INCLUDE_ASM(datCalcSkillDamage); // void datCalcSkillDamage()
+INCLUDE_ASM(datCalcSkillDamageCrit); // void datCalcSkillDamageCrit()
+INCLUDE_ASM(datCalcSkillEfficacy); // float datCalcSkillEfficacy()
+INCLUDE_ASM(datCalcSkillRate); // float datCalcSkillRate()
+INCLUDE_ASM(datCalcSkillRecoveryPower); // __int64 datCalcSkillRecoveryPower()
+INCLUDE_ASM(datCalcResetResult); // void datCalcResetResult()
+INCLUDE_ASM(datCalcParamRatio); // float datCalcParamRatio()
+INCLUDE_ASM(datCalcBadStatusRate); // __int64 datCalcBadStatusRate()
+INCLUDE_ASM(datCalcSkillHitRate); // float datCalcSkillHitRate()
+INCLUDE_ASM(datCalcBadStatusDamage); // float datCalcBadStatusDamage()
+INCLUDE_ASM(datCalcSkillDamageSub); // void datCalcSkillDamageSub()
+INCLUDE_ASM(j_datCalcSkillDamage); // __int64 j_datCalcSkillDamage()
+INCLUDE_ASM(datCalcSkillRateSub); // float datCalcSkillRateSub()
+INCLUDE_ASM(datCalcSkillRecoveryRate); // __int64 datCalcSkillRecoveryRate()
+INCLUDE_ASM(datCalcSkillBadRate); // float datCalcSkillBadRate()
+INCLUDE_ASM(datCalcSkillSpRate); // __int64 datCalcSkillSpRate()

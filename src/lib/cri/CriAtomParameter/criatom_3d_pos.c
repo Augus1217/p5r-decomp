@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/cri/CriAtomParameter/criatom_3d_pos.h"
+
+INCLUDE_ASM(criAtom3dPos_SetCoordinateSystem); // __int64 criAtom3dPos_SetCoordinateSystem(unsigned __int64)
+INCLUDE_ASM(criAtom3dPos_ConvertConeAngleToHalfRadianFromFullDegree); // void criAtom3dPos_ConvertConeAngleToHalfRadianFromFullDegree(float *, float *, float, float)
+INCLUDE_ASM(criAtom3dPos_ConvertConeAngleToFullDegreeFromHalfRadian); // void criAtom3dPos_ConvertConeAngleToFullDegreeFromHalfRadian(float *, float *, float, float)
+INCLUDE_ASM(criAtom3dPos_CalculateParameters); // __int64 criAtom3dPos_CalculateParameters(__int64, __int64, float *, __int64)
+INCLUDE_ASM(criAtom3dPos_CalculateConeVolume); // void criAtom3dPos_CalculateConeVolume(__int64 *, float *)
+INCLUDE_ASM(criAtom3dPos_CalculateDistanceVolume); // void criAtom3dPos_CalculateDistanceVolume(float *, float *, float *)
+INCLUDE_ASM(criAtom3dPos_CalculateAzimuthElevation); // void criAtom3dPos_CalculateAzimuthElevation(float **, __int64)
+INCLUDE_ASM(criAtom3dPos_CalculateAngleBetweenVectors); // float criAtom3dPos_CalculateAngleBetweenVectors(float **, __int64)
+INCLUDE_ASM(criAtom3dPos_CalculateInteriorRatio); // float *criAtom3dPos_CalculateInteriorRatio(void *, float *)
+INCLUDE_ASM(criAtom3dPos_CalculateDopplerRatio); // void criAtom3dPos_CalculateDopplerRatio(float *, float *)
+INCLUDE_ASM(criAtom3dPos_CalculateParametersFromListener); // void criAtom3dPos_CalculateParametersFromListener(float *param, void *listener, float *source, void *output)
+INCLUDE_ASM(criAtom3dPos_CalcInterpDistance); // float criAtom3dPos_CalcInterpDistance(float *, float *, float)
+INCLUDE_ASM(criAtom3dPos_CalcDistance); // float criAtom3dPos_CalcDistance(float *, float *, float)
+INCLUDE_ASM(criAtom3dPosListener_SetDefault); // void criAtom3dPosListener_SetDefault(CriAtom3dPosListenerTag *)
+INCLUDE_ASM(criAtom3dPos_GetDefaultValues); // void *criAtom3dPos_GetDefaultValues(void *out)
+INCLUDE_ASM(criAtom3dPosSourceParameter_CopyDefaultValues); // void *criAtom3dPosSourceParameter_CopyDefaultValues(void *)
+INCLUDE_ASM(criAtom3dPosSourceParameter_CopyInitialValues); // void *criAtom3dPosSourceParameter_CopyInitialValues(void *)
+INCLUDE_ASM(criAtom3dPos_Init); // __int64 criAtom3dPos_Init(unsigned __int64)
+INCLUDE_ASM(criAtom3dPos_GetDefaultPosition); // __int64 criAtom3dPos_GetDefaultPosition(unsigned __int64 out)
+INCLUDE_ASM(criAtom3dPosSourceParameter_GetDefaultValues); // CriAtom3dPosSourceParameterTag *criAtom3dPosSourceParameter_GetDefaultValues()

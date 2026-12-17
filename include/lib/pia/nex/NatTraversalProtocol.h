@@ -1,0 +1,138 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+#include "lib/pia/transport/ReliableSlidingWindow.h"
+
+namespace nn { namespace pia { namespace nex { 
+struct NatTraversalProtocol
+{
+    enum ProbeType : u32
+    {
+    };
+    typedef ProbeType nn_pia_nex_NatTraversalProtocol_ProbeType;
+    s64 m_unk0;
+    u8 m_unk8[276];
+    u8 m_unk11c;
+    u8 m_unk11d[259];
+    s32 m_unk220;
+    u8 m_unk224[52];
+    s64 m_unk258;
+    s64 m_unk260;
+    s32 m_unk268;
+    u8 m_unk26c[24];
+    s32 m_unk284;
+    u8 m_unk288[32];
+    s64 m_unk2a8;
+    s64 m_unk2b0;
+    s32 m_unk2b8;
+    u8 m_unk2bc[20];
+    s32 m_unk2d0;
+    s32 m_unk2d4;
+    u8 m_unk2d8[32];
+    s64 m_unk2f8;
+    s64 m_unk300;
+    s32 m_unk308;
+    u8 m_unk30c[20];
+    s32 m_unk320;
+    s32 m_unk324;
+    u8 m_unk328[24];
+    s64 m_unk340;
+    s64 m_unk348;
+    s64 m_unk350;
+    s32 m_unk358;
+    u8 m_unk35c[24];
+    s32 m_unk374;
+    u8 m_unk378[5392];
+    s64 m_unk1888;
+    s64 m_unk1890;
+    s32 m_unk1898;
+    u8 m_unk189c;
+    u8 m_unk189d[3];
+    s32 m_unk18a0;
+    u8 m_unk18a4[132];
+    u8 m_unk1928;
+    u8 m_unk1929[7];
+    s64 m_unk1930;
+    s64 m_unk1938;
+    ~NatTraversalProtocol();
+    s64 Destroy();
+    s64 Trace(nn_pia_common_TraceFlag const&a0) const;
+    s64 GetProtocolType() const;
+    s64 GetProtocolVersionNo() const;
+    s64 Dispatch();
+    NatTraversalProtocol();
+    s64 CleanupNatTraversal();
+    nn_pia_Result AddProbeRequest(nn_pia_nex_NatProbeRequest const&a0);
+    s64 ClearNatTraversal(nn_pia_transport_StationLocation const&a0, bool a1);
+    u64 EraseProbeRequestByServiceConnectionId(unsigned int a0);
+    s64 AddProbe(nn_pia_transport_StationLocation const&a0, bool a1);
+    s64 AddProbeRequest(nn_pia_transport_StationLocation const&a0);
+    s64 ProcessProbeRequestReply(nn_pia_transport_StationLocation const&a0);
+    void ReceiveMessage(nn_pia_transport_ProtocolMessageReader const&a0);
+    s64 SendDummyPacket(nn_pia_transport_StationLocation const&a0, unsigned char a1, unsigned char a2);
+    nn_pia_Result dispatchProbe(nn_pia_common_Time&a0);
+    s64 GetPeer2PeerPort(nn_pia_transport_StationLocation const&a0);
+    s64 SendProbeRequests();
+    s64 SendProbes();
+    s64 SendProbe(nn_pia_nex_NatTraversalProtocol_ProbeType a0, nn_pia_transport_StationLocation const&a1, nn_pia_common_Time a2, unsigned char a3);
+    s64 SendProbeRequest(nn_pia_transport_StationLocation a0, nn_pia_nex_NatProbeRequest const&a1);
+    s64 ScheduleProbeRequest(nn_pia_nex_NatProbeRequest const&a0);
+    s64 RelayProbeRequest(nn_pia_transport_StationLocation const&a0, nn_pia_transport_StationLocation const&a1);
+    nn_pia_Result SendMessage(nn_pia_common_StationAddress const&a0, void const*a1, unsigned int a2, bool a3, unsigned char a4);
+    s64 GetLatestStationLocation(nn_pia_transport_StationLocation const&a0, nn_pia_transport_StationLocation*a1);
+    static s64 ReportNatPortDetection(nn_pia_Result*a0, nn_pia_nex_NatTraversalProtocol*a1);
+    s64 CompletedNatPortDetection(nn_pia_Result a0);
+    u64 StartServerKeepAlive();
+    void StopServerKeepAlive();
+    s64 FindProbe(nn_pia_transport_StationLocation*location);
+    void ResetNextProbeTime();
+    nn_pia_Result GetTargetLocation(unsigned long a0, nn_pia_transport_StationLocation*a1);
+};
+} } }
+typedef nn::pia::nex::NatTraversalProtocol::ProbeType nn_pia_nex_NatTraversalProtocol_ProbeType;
+SIZE_ASSERT(nn_pia_nex_NatTraversalProtocol, 6464);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk0, 0);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk8, 8);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk11c, 284);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk11d, 285);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk220, 544);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk224, 548);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk258, 600);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk260, 608);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk268, 616);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk26c, 620);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk284, 644);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk288, 648);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2a8, 680);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2b0, 688);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2b8, 696);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2bc, 700);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2d0, 720);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2d4, 724);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2d8, 728);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk2f8, 760);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk300, 768);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk308, 776);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk30c, 780);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk320, 800);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk324, 804);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk328, 808);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk340, 832);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk348, 840);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk350, 848);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk358, 856);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk35c, 860);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk374, 884);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk378, 888);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1888, 6280);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1890, 6288);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1898, 6296);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk189c, 6300);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk189d, 6301);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk18a0, 6304);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk18a4, 6308);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1928, 6440);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1929, 6441);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1930, 6448);
+OFFSET_ASSERT(nn_pia_nex_NatTraversalProtocol, m_unk1938, 6456);

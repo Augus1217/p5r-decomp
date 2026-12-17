@@ -1,0 +1,217 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct cmpDisplayResolution_tag
+{
+    u8 unk0[8];
+    s64 unk8;
+    s64 unk10;
+};
+SIZE_ASSERT(cmpDisplayResolution_tag, 24);
+OFFSET_ASSERT(cmpDisplayResolution_tag, unk0, 0);
+OFFSET_ASSERT(cmpDisplayResolution_tag, unk8, 8);
+OFFSET_ASSERT(cmpDisplayResolution_tag, unk10, 16);
+
+struct cmpGaugeWork_tag
+{
+    u8 unk0[468];
+    f32 posX;
+    f32 posY;
+    f32 offsetX;
+    f32 offsetY;
+    f32 size;
+    f32 scaleX;
+    f32 scaleY;
+    s32 mode;
+    u8 unk1f4[184];
+    f32 curVal;
+    f32 rate;
+    f32 addX;
+    f32 addY;
+    f32 addSize;
+    f32 savedVal;
+    u8 unk2c4[4];
+};
+SIZE_ASSERT(cmpGaugeWork_tag, 712);
+OFFSET_ASSERT(cmpGaugeWork_tag, unk0, 0);
+OFFSET_ASSERT(cmpGaugeWork_tag, posX, 468);
+OFFSET_ASSERT(cmpGaugeWork_tag, posY, 472);
+OFFSET_ASSERT(cmpGaugeWork_tag, offsetX, 476);
+OFFSET_ASSERT(cmpGaugeWork_tag, offsetY, 480);
+OFFSET_ASSERT(cmpGaugeWork_tag, size, 484);
+OFFSET_ASSERT(cmpGaugeWork_tag, scaleX, 488);
+OFFSET_ASSERT(cmpGaugeWork_tag, scaleY, 492);
+OFFSET_ASSERT(cmpGaugeWork_tag, mode, 496);
+OFFSET_ASSERT(cmpGaugeWork_tag, unk1f4, 500);
+OFFSET_ASSERT(cmpGaugeWork_tag, curVal, 684);
+OFFSET_ASSERT(cmpGaugeWork_tag, rate, 688);
+OFFSET_ASSERT(cmpGaugeWork_tag, addX, 692);
+OFFSET_ASSERT(cmpGaugeWork_tag, addY, 696);
+OFFSET_ASSERT(cmpGaugeWork_tag, addSize, 700);
+OFFSET_ASSERT(cmpGaugeWork_tag, savedVal, 704);
+OFFSET_ASSERT(cmpGaugeWork_tag, unk2c4, 708);
+
+struct cmpInfoWork_tag
+{
+    s16 flags;
+    u8 unk2[4];
+    s16 stepIndex;
+    s16 altIndex;
+    u8 unka[10];
+    s16 stepCount;
+    u8 unk16[2];
+    s64 spriteHandle;
+    u8 unk20[108];
+    u8 paused;
+    u8 unk8d[3];
+    f32 rateCur;
+    f32 rateFrom;
+    f32 rateTo;
+    u8 unk9c[32];
+    u8 isBlend;
+    u8 unkbd[3];
+    f32 alphaCur;
+    f32 alphaFrom;
+    f32 alphaTo;
+    u8 unkcc[32];
+    u8 isFade;
+    u8 unked[3];
+    f32 scaleCur;
+    f32 scaleFrom;
+    f32 scaleTo;
+    u8 unkfc[32];
+    u8 isMove;
+    u8 unk11d[3];
+    f32 posCur;
+    f32 posFrom;
+    f32 posTo;
+    u8 anim;
+    u8 unk12d[3];
+    s16 drawFlags;
+    u8 unk132[2];
+    s32 rowIndex;
+    u8 unk138[140];
+    u8 isScroll;
+    u8 unk1c5[3];
+    f32 fadeCur;
+    f32 fadeFrom;
+    f32 fadeTo;
+    f32 blendX;
+    f32 blendY;
+    u8 unk1dc[4];
+    f32 blendZ;
+    f32 blendW;
+    f32 labelX;
+    f32 labelY;
+    s32 particleId;
+    u8 unk1f4[184];
+    s32 timer;
+    f32 duration;
+    f32 unk2b4;
+    f32 unk2b8;
+    f32 unk2bc;
+    f32 unk2c0;
+    u8 isFlash;
+    u8 unk2c5[3];
+    f32 offsetCur;
+    f32 offsetFrom;
+    f32 offsetTo;
+    u8 unk2d4[8];
+    u8 lockIndex;
+    u8 unk2dd[5];
+    u8 isWipe;
+    u8 unk2e3[1];
+    f32 wipeCur;
+    f32 wipeFrom;
+    f32 wipeTo;
+    u8 unk2f0[8];
+    u8 focusIndex;
+    u8 pad_2f9[7];
+};
+SIZE_ASSERT(cmpInfoWork_tag, 768);
+OFFSET_ASSERT(cmpInfoWork_tag, flags, 0);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2, 2);
+OFFSET_ASSERT(cmpInfoWork_tag, stepIndex, 6);
+OFFSET_ASSERT(cmpInfoWork_tag, altIndex, 8);
+OFFSET_ASSERT(cmpInfoWork_tag, unka, 10);
+OFFSET_ASSERT(cmpInfoWork_tag, stepCount, 20);
+OFFSET_ASSERT(cmpInfoWork_tag, unk16, 22);
+OFFSET_ASSERT(cmpInfoWork_tag, spriteHandle, 24);
+OFFSET_ASSERT(cmpInfoWork_tag, unk20, 32);
+OFFSET_ASSERT(cmpInfoWork_tag, paused, 140);
+OFFSET_ASSERT(cmpInfoWork_tag, unk8d, 141);
+OFFSET_ASSERT(cmpInfoWork_tag, rateCur, 144);
+OFFSET_ASSERT(cmpInfoWork_tag, rateFrom, 148);
+OFFSET_ASSERT(cmpInfoWork_tag, rateTo, 152);
+OFFSET_ASSERT(cmpInfoWork_tag, unk9c, 156);
+OFFSET_ASSERT(cmpInfoWork_tag, isBlend, 188);
+OFFSET_ASSERT(cmpInfoWork_tag, unkbd, 189);
+OFFSET_ASSERT(cmpInfoWork_tag, alphaCur, 192);
+OFFSET_ASSERT(cmpInfoWork_tag, alphaFrom, 196);
+OFFSET_ASSERT(cmpInfoWork_tag, alphaTo, 200);
+OFFSET_ASSERT(cmpInfoWork_tag, unkcc, 204);
+OFFSET_ASSERT(cmpInfoWork_tag, isFade, 236);
+OFFSET_ASSERT(cmpInfoWork_tag, unked, 237);
+OFFSET_ASSERT(cmpInfoWork_tag, scaleCur, 240);
+OFFSET_ASSERT(cmpInfoWork_tag, scaleFrom, 244);
+OFFSET_ASSERT(cmpInfoWork_tag, scaleTo, 248);
+OFFSET_ASSERT(cmpInfoWork_tag, unkfc, 252);
+OFFSET_ASSERT(cmpInfoWork_tag, isMove, 284);
+OFFSET_ASSERT(cmpInfoWork_tag, unk11d, 285);
+OFFSET_ASSERT(cmpInfoWork_tag, posCur, 288);
+OFFSET_ASSERT(cmpInfoWork_tag, posFrom, 292);
+OFFSET_ASSERT(cmpInfoWork_tag, posTo, 296);
+OFFSET_ASSERT(cmpInfoWork_tag, anim, 300);
+OFFSET_ASSERT(cmpInfoWork_tag, unk12d, 301);
+OFFSET_ASSERT(cmpInfoWork_tag, drawFlags, 304);
+OFFSET_ASSERT(cmpInfoWork_tag, unk132, 306);
+OFFSET_ASSERT(cmpInfoWork_tag, rowIndex, 308);
+OFFSET_ASSERT(cmpInfoWork_tag, unk138, 312);
+OFFSET_ASSERT(cmpInfoWork_tag, isScroll, 452);
+OFFSET_ASSERT(cmpInfoWork_tag, unk1c5, 453);
+OFFSET_ASSERT(cmpInfoWork_tag, fadeCur, 456);
+OFFSET_ASSERT(cmpInfoWork_tag, fadeFrom, 460);
+OFFSET_ASSERT(cmpInfoWork_tag, fadeTo, 464);
+OFFSET_ASSERT(cmpInfoWork_tag, blendX, 468);
+OFFSET_ASSERT(cmpInfoWork_tag, blendY, 472);
+OFFSET_ASSERT(cmpInfoWork_tag, unk1dc, 476);
+OFFSET_ASSERT(cmpInfoWork_tag, blendZ, 480);
+OFFSET_ASSERT(cmpInfoWork_tag, blendW, 484);
+OFFSET_ASSERT(cmpInfoWork_tag, labelX, 488);
+OFFSET_ASSERT(cmpInfoWork_tag, labelY, 492);
+OFFSET_ASSERT(cmpInfoWork_tag, particleId, 496);
+OFFSET_ASSERT(cmpInfoWork_tag, unk1f4, 500);
+OFFSET_ASSERT(cmpInfoWork_tag, timer, 684);
+OFFSET_ASSERT(cmpInfoWork_tag, duration, 688);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2b4, 692);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2b8, 696);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2bc, 700);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2c0, 704);
+OFFSET_ASSERT(cmpInfoWork_tag, isFlash, 708);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2c5, 709);
+OFFSET_ASSERT(cmpInfoWork_tag, offsetCur, 712);
+OFFSET_ASSERT(cmpInfoWork_tag, offsetFrom, 716);
+OFFSET_ASSERT(cmpInfoWork_tag, offsetTo, 720);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2d4, 724);
+OFFSET_ASSERT(cmpInfoWork_tag, lockIndex, 732);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2dd, 733);
+OFFSET_ASSERT(cmpInfoWork_tag, isWipe, 738);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2e3, 739);
+OFFSET_ASSERT(cmpInfoWork_tag, wipeCur, 740);
+OFFSET_ASSERT(cmpInfoWork_tag, wipeFrom, 744);
+OFFSET_ASSERT(cmpInfoWork_tag, wipeTo, 748);
+OFFSET_ASSERT(cmpInfoWork_tag, unk2f0, 752);
+OFFSET_ASSERT(cmpInfoWork_tag, focusIndex, 760);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void cmpInfoDraw(s64 a0, cmpInfoWork_tag *a1);
+s64 cmpMenuClose(s64 a1);
+void cmpGaugeDrawBack(cmpGaugeWork_tag *a0, u32 a1, u8 a2, f32 a3, f32 a4, long double a5);
+s64 cmpDisplaySetResolution(cmpDisplayResolution_tag *a0);
+#ifdef __cplusplus
+}
+#endif

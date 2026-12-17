@@ -1,0 +1,38 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+s64 appKeyHelpStart(void);
+s64 appSharePlayEnable(void);
+s64 appSharePlayDisable(void);
+s64 appHelpTextStart(void);
+s64 appEnableRecording(void);
+s64 appDisableRecording(void);
+s64 appKeyGuideStart(void);
+s64 appCaptureLockInit(s64 result);
+void appCaptureLockDone(void);
+s64 j_j__ZdlPv_got_1(void *a0);
+s64 appCaptureLockSetActive(s64 result);
+s64 appFlagSet(s64 result);
+s64 appFlagClear(s64 result);
+s64 appGetFlag(s64 a1);
+void appRenderInitSurface(s64 pSurface, s64 pConfig, s64 pCtx);
+s64 appScreenShotInit(void);
+f32 appRenderUpdateSize(void);
+f32 appUpdateRenderSize(void);
+void appKernelNop(void);
+s64 j_j__ZdlPv_got_2(void *a0);
+void appKeyHelpOnConnect(void);
+void appKeyHelpOnDisconnect(void);
+void appKeyHelpOnError(void);
+void appKeyHelpOnData(void);
+void *appKeyHelpCreate(void *pThis);
+void appKeyHelpOnRequest(void);
+s64 j_j__ZdlPv_got_3(void *a0);
+#ifdef __cplusplus
+}
+#endif

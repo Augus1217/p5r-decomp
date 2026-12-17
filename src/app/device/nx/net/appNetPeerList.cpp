@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/device/nx/net/appNetPeerList.h"
+
+INCLUDE_ASM(_ZN14appNetPeerList7IsEmptyEv); // __int64 appNetPeerList::IsEmpty(appNetPeerList *this)
+INCLUDE_ASM(netPiaDummyJoinStart); // __int64 netPiaDummyJoinStart(netPiaDummyJoinWork_tag *, __int64, int, __int64)
+INCLUDE_ASM(_ZN14appNetPeerList5CloseEv); // __int64 appNetPeerList::Close(appNetPeerList *this)
+INCLUDE_ASM(_ZN14appNetPeerList6IsBusyEv); // __int64 appNetPeerList::IsBusy(appNetPeerList *this)
+INCLUDE_ASM(netPiaIsProtocolReady); // __int64 netPiaIsProtocolReady()
+INCLUDE_ASM(netPiaDummyJoinPoll); // __int64 netPiaDummyJoinPoll(netPiaDummyJoinWork_tag *, netPiaPlayerInfo_tag *, _DWORD *, __int64, void *, _DWORD *)
+INCLUDE_ASM(nxNetFindSlotIndex); // __int64 nxNetFindSlotIndex(netPiaMemberListSource_tag *, __int64)
+INCLUDE_ASM(_ZN14appNetPeerList10SetPendingEv); // __int64 appNetPeerList::SetPending(appNetPeerList *this)
+INCLUDE_ASM(_ZN14appNetPeerList4PollEv); // __int64 appNetPeerList::Poll(appNetPeerList *this)
+INCLUDE_ASM(_ZN14appNetPeerList7IsReadyEv); // __int64 appNetPeerList::IsReady(appNetPeerList *this)
+INCLUDE_ASM(_ZN14appNetPeerList13GetRandomPeerEPm); // __int64 appNetPeerList::GetRandomPeer(appNetPeerList *this, _QWORD *)
+INCLUDE_ASM(_ZN14appNetPeerList16GetStationNumberEv); // __int64 appNetPeerList::GetStationNumber(appNetPeerList *this)
+INCLUDE_ASM(netPiaDebugPrintMemberIds); // long double netPiaDebugPrintMemberIds(netPiaMemberListWork_tag *)
+INCLUDE_ASM(nxNetSlotUpdate); // __int64 nxNetSlotUpdate(int a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(_ZN14appNetPeerList11IsConnectedEv); // __int64 appNetPeerList::IsConnected(appNetPeerList *this)
+INCLUDE_ASM(_ZN14appNetPeerList5ResetEv); // void appNetPeerList::Reset(appNetPeerList *this)
+INCLUDE_ASM(nxNetPiaObjectDelete); // __int64 nxNetPiaObjectDelete(void *a1)
+INCLUDE_ASM(netPiaObjectDelete); // __int64 netPiaObjectDelete(void *a1)

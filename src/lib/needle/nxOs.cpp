@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "lib/needle/nxOs.h"
+
+INCLUDE_ASM(_ZN2hh6needle8HeapNoopEv); // void hh::needle::HeapNoop()
+INCLUDE_ASM(_ZN2hh6needle13HeapFreeThunkEPv); // __int64 hh::needle::HeapFreeThunk(void *p)
+INCLUDE_ASM(_ZN2hh6needle21ObjectReleaseChildrenEP25needleShaderAllocInfo_tagl); // __int64 hh::needle::ObjectReleaseChildren(needleShaderAllocInfo_tag *, __int64)
+INCLUDE_ASM(_ZN2hh6needle7StrncpyEPhS1_l); // __int64 hh::needle::Strncpy(_BYTE *a1, _BYTE *a2, __int64 a3)
+INCLUDE_ASM(_ZN2hh6needle7StrncatEPcPKcl); // __int64 hh::needle::Strncat(char *dst, const char *src, __int64)
+INCLUDE_ASM(_ZN2hh6needle14ListHeaderInitEP14errMsgWire_tag); // __int64 hh::needle::ListHeaderInit(errMsgWire_tag *)
+INCLUDE_ASM(nxOsAllocateTlsSlot); // __int64 nxOsAllocateTlsSlot()
+INCLUDE_ASM(nxOsGetTlsValue); // __int64 nxOsGetTlsValue(__int64 a1)
+INCLUDE_ASM(nxOsSetTlsValue); // int nxOsSetTlsValue(__int64 a1)
+INCLUDE_ASM(_ZN2hh6needle11SysInitNoopEv); // void hh::needle::SysInitNoop()
+INCLUDE_ASM(nxOsGetSystemTick); // __int64 __usercall nxOsGetSystemTick(__int64 *a1)
+INCLUDE_ASM(_ZN2hh6needle11TlsfAddPoolEP21needleTlsfControl_tagPNS0_10HandlePairEl); // unsigned __int64 *hh::needle::TlsfAddPool(needleTlsfControl_tag *, hh::needle::HandlePair *, __int64)
+INCLUDE_ASM(_ZN2hh6needle10TlsfCreateEP14needleTlsf_tag); // _QWORD *hh::needle::TlsfCreate(needleTlsf_tag *)
+INCLUDE_ASM(_ZN2hh6needle21TlsfBlockFindSuitableEP24needleTlsfAllocState_tagm); // __int64 hh::needle::TlsfBlockFindSuitable(needleTlsfAllocState_tag *, unsigned __int64)
+INCLUDE_ASM(_ZN2hh6needle20TlsfBlockSplitInsertEP24needleTlsfSplitState_tagP19needleTlsfBlock_tagl); // __int64 hh::needle::TlsfBlockSplitInsert(needleTlsfSplitState_tag *, needleTlsfBlock_tag *, __int64)
+INCLUDE_ASM(_ZN2hh6needle24TlsfBlockFreeMergeInsertEP23needleTlsfFreeState_tagl); // __int64 hh::needle::TlsfBlockFreeMergeInsert(needleTlsfFreeState_tag *, __int64)
+INCLUDE_ASM(_ZN2hh6needle15TlsfBlockInsertEP25needleTlsfInsertState_tagP23needleTlsfFreeBlock_tag); // __int64 hh::needle::TlsfBlockInsert(needleTlsfInsertState_tag *, needleTlsfFreeBlock_tag *)

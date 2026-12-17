@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "lib/pia/session/CommonMatchmakeSession.h"
+
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession13GetMinPlayersEv); // __int64 nn::pia::session::CommonMatchmakeSession::GetMinPlayers(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession13GetMaxPlayersEv); // __int64 nn::pia::session::CommonMatchmakeSession::GetMaxPlayers(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession14GetPlayerCountEv); // __int64 nn::pia::session::CommonMatchmakeSession::GetPlayerCount(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSessionC2Ev); // void nn::pia::session::CommonMatchmakeSession::CommonMatchmakeSession(nn::pia::session::CommonMatchmakeSession *)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession7CleanupEv); // __int64 nn::pia::session::CommonMatchmakeSession::Cleanup(nn::pia::session::CommonMatchmakeSession *this)
+INCLUDE_ASM(_ZNK2nn3pia7session22CommonMatchmakeSession25GetMatchmakeOwnerUniqueIdEv); // __int64 nn::pia::session::CommonMatchmakeSession::GetMatchmakeOwnerUniqueId(nn::pia::session::CommonMatchmakeSession *)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession25SetMatchmakeOwnerUniqueIdEm); // void nn::pia::session::CommonMatchmakeSession::SetMatchmakeOwnerUniqueId(nn::pia::session::CommonMatchmakeSession *, unsigned __int64)
+INCLUDE_ASM(_ZNK2nn3pia7session22CommonMatchmakeSession16IsMatchmakeOwnerEv); // __int64 nn::pia::session::CommonMatchmakeSession::IsMatchmakeOwner(nn::pia::session::CommonMatchmakeSession *)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession17SetMatchmakeOwnerEb); // void nn::pia::session::CommonMatchmakeSession::SetMatchmakeOwner(nn::pia::session::CommonMatchmakeSession *, bool)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession43ConvertGatheringIdToPersistentGatheringCodeEj); // __int64 nn::pia::session::CommonMatchmakeSession::ConvertGatheringIdToPersistentGatheringCode(nn::pia::session::CommonMatchmakeSession *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession43ConvertPersistentGatheringCodeToGatheringIdEm); // __int64 nn::pia::session::CommonMatchmakeSession::ConvertPersistentGatheringCodeToGatheringId(nn::pia::session::CommonMatchmakeSession *this, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession25GetBrowsedCommunityResultEv); // __int64 nn::pia::session::CommonMatchmakeSession::GetBrowsedCommunityResult(nn::pia::session::CommonMatchmakeSession *this)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession23UpdateSelectionPriorityEjh); // nn::pia::Result nn::pia::session::CommonMatchmakeSession::UpdateSelectionPriority(nn::pia::session::CommonMatchmakeSession *this, unsigned int, unsigned __int8)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession28IsUpdatableSelectionPriorityEh); // __int64 nn::pia::session::CommonMatchmakeSession::IsUpdatableSelectionPriority(nn::pia::session::CommonMatchmakeSession *this, unsigned __int8)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSession21UpdateStationInfoListEv); // __int64 nn::pia::session::CommonMatchmakeSession::UpdateStationInfoList(nn::pia::session::CommonMatchmakeSession *this)
+INCLUDE_ASM(_ZN2nn3pia7session22CommonMatchmakeSessionD0Ev); // void nn::pia::session::CommonMatchmakeSession::~CommonMatchmakeSession(nn::pia::session::CommonMatchmakeSession *this)
+INCLUDE_ASM(_ZNK2nn3pia7session20JoinCommunitySetting14GetCommunityIdEv); // __int64 nn::pia::session::JoinCommunitySetting::GetCommunityId(nn::pia::session::JoinCommunitySetting *)

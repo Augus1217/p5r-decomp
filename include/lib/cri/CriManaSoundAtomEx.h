@@ -1,0 +1,116 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+struct CriManaSoundAtomEx
+{
+    struct SharedResource;
+    typedef SharedResource CriManaSoundAtomEx_SharedResource;
+    s64 m_unk0;
+    u8 m_unk8[16];
+    s64 m_unk18;
+    u8 m_unk20[12];
+    s32 m_unk2c;
+    s32 m_unk30;
+    u8 m_unk34[4];
+    s32 m_unk38;
+    u8 m_unk3c[4];
+    s32 m_unk40;
+    s32 m_unk44;
+    s32 m_unk48;
+    u8 m_unk4c;
+    u8 m_unk4d[3];
+    s64 m_unk50;
+    s64 m_unk58;
+    s32 m_unk60;
+    s32 m_unk64;
+    s32 m_unk68;
+    u8 m_unk6c[4];
+    s32 m_unk70;
+    u8 m_unk74[4];
+    s64 m_unk78;
+    s32 m_unk80;
+    u8 m_unk84[4];
+    s64 m_unk88;
+    s64 m_unk90;
+    s32 m_unk98;
+    s32 m_unk9c;
+    s64 m_unka0;
+    s64 m_unka8;
+    s64 m_unkb0;
+    u8 m_unkb8[8];
+    s32 m_unkc0;
+    s32 m_unkc4;
+    s64 SetDataToAtomExPlayer(CriAtomExPlayerTag*a0);
+    s64 SetDataToAtomPlayer(CriAtomPlayerTag*a0);
+    s64 Initialize();
+    s64 Create(_criheap_struct*a0, CriManaSoundAtomEx_SharedResource*a1);
+    s64 CreateOutput(_criheap_struct*a0, unsigned int a1, unsigned int a2);
+    s64 DestroyOutput();
+    s64 Start();
+    s64 GetTime(unsigned long&a0, unsigned long&a1);
+    s64 GetPcmFormat();
+    void SetCallbackGetFloat32PcmData(unsigned int (*a0)(void*, unsigned int, float**, unsigned int), void*a1);
+    s64 SetCallbackGetSint16PcmData(unsigned int (*a0)(void*, unsigned int, short**, unsigned int), void*a1);
+    static void SetPan(int a0, float a1);
+    s64 GetPan(int a0);
+    s64 SetAsrRackId(int a0);
+    s64 SetSendLevel(int a0, CriAtomSpeakerIdTag a1, float a2);
+    s64 SetBusSendLevel(char const*a0, float a1);
+};
+typedef CriManaSoundAtomEx::SharedResource CriManaSoundAtomEx_SharedResource;
+SIZE_ASSERT(CriManaSoundAtomEx, 200);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk0, 0);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk8, 8);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk18, 24);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk20, 32);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk2c, 44);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk30, 48);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk34, 52);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk38, 56);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk3c, 60);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk40, 64);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk44, 68);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk48, 72);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk4c, 76);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk4d, 77);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk50, 80);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk58, 88);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk60, 96);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk64, 100);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk68, 104);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk6c, 108);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk70, 112);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk74, 116);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk78, 120);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk80, 128);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk84, 132);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk88, 136);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk90, 144);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk98, 152);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unk9c, 156);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unka0, 160);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unka8, 168);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unkb0, 176);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unkb8, 184);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unkc0, 192);
+OFFSET_ASSERT(CriManaSoundAtomEx, m_unkc4, 196);
+
+extern "C" {
+s64 criManaSoundAtomEx_SetDataToAtomPlayer(CriManaSoundAtomEx *a0, s64 a1, CriAtomPlayerTag *a2);
+s64 criManaSoundAtomEx_ReleaseResources(s64 a0);
+s64 criManaSoundAtomEx_GetAtomExPlayer(s64 a0);
+s64 criManaSoundAtomEx_GetPlaybackId(s64 a0);
+s64 criManaSoundAtomEx_SetupBuffers(u32 *a0, s32 a1, s32 a2);
+void criManaSoundAtomEx_Stop(s64 a0);
+void criManaSoundAtomEx_Pause(s64 a0, s32 a1);
+s64 criManaSoundAtomEx_GetStatus(s64 a1);
+void criManaSoundAtomEx_SetVolume(s64 a1, f32 volume);
+f32 criManaSoundAtomEx_GetVolume(s64 a1);
+void criManaSoundAtomEx_SetPitch(s64 a1, s32 numerator, s32 denominator);
+void criManaSoundAtomEx_SetSoundRendererType(s64 a1, s32 type);
+s64 criManaSoundAtomEx_ResetSendLevels(u64 a0);
+void criManaSoundAtomEx_SetBusSendLevel(s64 a1, s32 busId, long double level);
+void criNop(void);
+}

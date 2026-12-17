@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "app/field/panel/fldPanelAssist.h"
+
+INCLUDE_ASM(fldPanelAssistStartScatter); // void fldPanelAssistStartScatter(fldMoveSet_tag *)
+INCLUDE_ASM(fldPanelAssistStartScatterDir); // void fldPanelAssistStartScatterDir(int *, unsigned int)
+INCLUDE_ASM(fldMoveSetSyncAssistMesh); // void fldMoveSetSyncAssistMesh(fldMoveSet_tag *)
+INCLUDE_ASM(fldMoveSetSyncAssistNode); // void fldMoveSetSyncAssistNode(fldMoveSet_tag *)
+INCLUDE_ASM(fldQuatMakeCameraRelative); // __int64 fldQuatMakeCameraRelative(_VmathQuat *, _QWORD, _VmathQuat *)
+INCLUDE_ASM(fldMatrix4MultiplyInto); // void fldMatrix4MultiplyInto(fldCameraMatrix_tag *, fldCameraMatrix_tag *, fldHitResult_tag *)
+INCLUDE_ASM(fldAssistGetScreenBlend); // float fldAssistGetScreenBlend(appResrcUnit_tag *)
+INCLUDE_ASM(fldPanelStampElemInit); // void fldPanelStampElemInit(int *, __int16, fldPanelStampSource_tag *, __int64, unsigned int, unsigned int, unsigned int, __int16, float, float, float, float, float, float, float, float, int, unsigned int, unsigned int, __int16, int, int, int, int, int, int, unsigned int, unsigned int, unsigned int, __int16, int, int, int, int, int, int, unsigned int, unsigned int, __int16, int, int, int, int, char)
+INCLUDE_ASM(fldPanelStampDrawMain); // __int64 fldPanelStampDrawMain(__int64, fldPanelStampTaskWork_tag *)
+INCLUDE_ASM(fldPanelStampDrawLayers); // __int64 fldPanelStampDrawLayers(__int64, fldPanelStampTaskWork_tag *)
+INCLUDE_ASM(fldPanelStampNop); // __int64 fldPanelStampNop()
+INCLUDE_ASM(fldSceneStateReleaseResrc); // appResrcUnit_tag *fldSceneStateReleaseResrc(fldSceneState_tag *)
+INCLUDE_ASM(fldPanelAssistEffectUpdate); // void fldPanelAssistEffectUpdate(fldPanelAssistEffect_tag *)
+INCLUDE_ASM(fldPanelAssistDraw); // void fldPanelAssistDraw(fldPanelStampTaskWork_tag *, unsigned int, float, float, long double)
+INCLUDE_ASM(royalAssistUpdate); // gfdTexture_tag *royalAssistUpdate(__int64, royalAssistSlotRef_tag *)
+INCLUDE_ASM(fldPanelAssistResrcShow); // __int64 fldPanelAssistResrcShow(appResrcUnit_tag *, _QWORD)
+INCLUDE_ASM(fldCameraPosCalc); // void fldCameraPosCalc(fldPanelAssistPos2D_tag *)
+INCLUDE_ASM(fldSwitchTableInit); // void fldSwitchTableInit()

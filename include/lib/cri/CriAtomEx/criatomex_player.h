@@ -1,0 +1,120 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void criAtomExPlayer_Destroy(CriAtomExPlayerTag *a0);
+s64 criAtomExPlayer_ResetAll(void);
+s64 criAtomExPlayer_ResetParameters(void *pPlayer);
+s64 criAtomExPlayer_StopAll(u32 mode);
+void criAtomExPlayer_StopInternal(void *pPlayer, u32 mode);
+void criAtomExPlayer_StopPlaybacks(s64 a0);
+s64 criAtomExPlayer_CalculateWorkSize(s64 a0);
+CriAtomExPlayerTag *criAtomExPlayer_Create(CriAtomExPlayerConfigTag *a0, void *a1, s32 a2);
+s32 criAtomExPlayer_GetStatus(CriAtomExPlayerTag *a0);
+s64 criAtomExPlayer_StopWithoutReleaseTime_WithoutLogging_Safe(s64 a0, u32 a1);
+s64 criAtomExPlayer_Release(u64 *a0);
+s64 criAtomExPlayer_ApplyPendingUpdates(void);
+void criAtomExPlayer_UpdateAll(CriAtomExPlayerTag *a0);
+void criatomexplayer_ExecuteHandle(CriAtomExPlayerTag *a0);
+s64 criAtomExBeatSync_Update(void);
+CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_Update(void *a0);
+void criAtomExPlayer_SetCueId(CriAtomExPlayerTag *a0, CriAtomExAcbTag *a1, s32 a2);
+s64 criAtomExPlayer_LockIfPlaying(s64 a0);
+void criAtomExPlayer_SetData(CriAtomExPlayerTag *a0, void *a1, s32 a2);
+void criAtomExPlayer_SetWaveId(CriAtomExPlayerTag *a0, CriAtomAwbTag *a1, s32 a2);
+s64 criAtomExPlayer_Start(s64 a0);
+s64 criAtomExPlayer_StartInternal(s64 a0, s32 a1);
+s64 criAtomExPlayer_Prepare(s64 a0);
+void criAtomExPlayer_StartFromActionTrack(s64 a0, s64 a1, s64 a2, s64 a3);
+CriAtomExPlaybackInfoTag *criAtomExPlayer_GetPlaybackInfoUsingBeatSync(CriAtomExPlayerTag *a0);
+s64 criAtomExPlaybackInfo_RegisterCategories(s64 a0);
+void criAtomExPlayer_ApplyFade(s64 a0, s64 a1, u32 a2, s32 a3);
+void criAtomExPlayer_Stop(CriAtomExPlayerTag *a0);
+void criAtomExPlayer_StopWithoutReleaseTime(CriAtomExPlayerTag *a0);
+void criAtomExPlayer_StopByCategoryId(u16 a0, char a1, s32 a2);
+s64 criAtomExPlayer_AttachSoundObject(u64 a0);
+void criAtomExPlayer_AddPlaybackInfoListEvent(s64 a0, s64 a1);
+void criAtomExPlayer_EnumerateSoundObjectPlayers(s64 a0, void *a1);
+void j_criAtomExPlayer_12AA04C(s64 a0, s64 a1);
+CriDsSNode *criAtomExPlayer_DetachSoundObject(CriAtomExPlayerTag *a0, CriAtomExSoundObjectTag *a1);
+s64 criAtomExPlayer_GetSoundObject(s64 a0);
+s64 criAtomExPlayer_StopAcbPlayback(s64 a0, s32 a1, u32 a2);
+s32 criAtomExPlayer_IsAwbPlaying(CriAtomAwbTag *a0, s32 a1);
+s64 criAtomExPlayer_IsDataPlaying(s64 a0, s32 a1, u32 a2);
+CriAtomExPlaybackInfoTag *criAtomEx_StopPlaybackById(u32 a0, u32 a1);
+s64 criAtomExPlayback_Stop_WithoutLogging_Safe(u32 a0, u32 a1);
+void criAtomExPlayback_StopWithoutReleaseTime(u32 a0);
+void criAtomExPlayer_Pause(CriAtomExPlayerTag *a0, s32 a1);
+s32 criAtomExPlayer_IsPaused(CriAtomExPlayerTag *a0);
+s64 criAtomExPlayback_Pause(s64 a1, u32 a1_);
+CriAtomExPlaybackInfoTag *criAtomExPlayback_SetPauseFlag(u32 a0, s32 a1);
+void criAtomExPlayback_UpdateFlags(CriAtomExPlaybackInfoTag *a0, u32 mask, u32 set);
+void criAtomExPlayback_ResumeInternal(u32 a0, s32 a1);
+s64 criAtomExPlayback_Resume(u32 a0, s32 a1);
+u32 criAtomExPlayback_GetStatus(s64 a1);
+s64 criAtomExPlayback_GetStatusById(u32 a0);
+s32 criAtomExPlayback_GetTimeByInfo(CriAtomExPlaybackInfoTag *a0);
+CriAtomSoundPlayerTag *criAtomExPlayer_GetSoundPlayer(CriAtomExPlayerTag *a0);
+s64 criAtomExPlayback_GetTimeSyncedWithAudioByInfoMicro(s64 a0);
+s64 criAtomExPlayback_GetTimeSyncedWithAudio(void);
+s64 criAtomExPlayback_GetTimeSyncedWithAudioMicro(u32 a0);
+CriAtomExPlaybackInfoTag *criAtomExPlayback_GetPlayer(u32 a0);
+s64 criAtomExPlayback_GetFirstPlayer(s64 a0);
+u32 criAtomExPlayback_GetNumPlayedSamples(s64 a1, void *a1_, void *a3);
+s64 criAtomExPlayback_GetPlayerNumPlayedSamples(u32 a0, s64 *a1, s32 *a2);
+s64 criAtomEx_GetPlaybackPosition(u32 a0, char *a1, char *a2);
+s64 criAtomExPlayback_GetPlayerPosition(u32 a0, s64 *a1, char *a2);
+void criAtomExPlayer_SetFormat(CriAtomExPlayerTag *a0, u32 a1);
+void criAtomExPlayer_SetNumChannels(CriAtomExPlayerTag *a0, s32 a1);
+void criAtomExPlayer_SetSamplingRate(CriAtomExPlayerTag *a0, s32 a1);
+s32 criAtomExPlayer_GetCuePriority(CriAtomExPlayerTag *a0);
+void *criAtomExPlayer_GetRngHn(CriAtomExPlayerTag *a0);
+void criAtomExPlayer_SetSoundRendererType(CriAtomExPlayerTag *a0, s32 a1);
+void criAtomExPlayer_SetVoicePoolIdentifier(CriAtomExPlayerTag *a0, u32 a1);
+void criAtomExPlayer_SetAsrRackId(CriAtomExPlayerTag *a0, s32 a1);
+void criAtomExPlayer_SetStartTime(CriAtomExPlayerTag *a0, s64 a1);
+void criAtomExPlayer_SetSyncPlaybackId(CriAtomExPlayerTag *a0, u32 a1);
+f32 criAtomExPlayer_GetParameterFloat32(CriAtomExPlayerTag *a0, s32 a1);
+s64 criAtomExPlayer_GetParameterValue(s64 a0, CriAtomExParameterId a1);
+s32 criAtomExPlayer_IsPlayed(void *a0);
+void criAtomExPlayer_SetVolume(CriAtomExPlayerTag *a0, f32 a1);
+s64 criAtomExPlayer_SetPanAdx1Compatible(s64 a0, s32 a1, f32 a2);
+void criAtomExPlayer_SetPitch(CriAtomExPlayerTag *a0, f32 a1);
+s64 criAtomExPlayer_SetSendLevel(s64 a0, s32 a1, CriAtomExSpeakerId a2);
+void criAtomExPlayer_SetBusSendLevel(CriAtomExPlayerTag *a0, s32 a1, long double a2);
+void criAtomExPlayer_SetAisacById(CriAtomExPlayerTag *a0, u32 a1, f32 a2);
+void criAtomExPlayer_SetCategoryById(CriAtomExPlayerTag *a0, u32 a1);
+s32 criAtomExPlayer_GetNumCategories(CriAtomExPlayerTag *a0);
+s32 criAtomExPlayer_GetCategoryInfo(CriAtomExPlayerTag *a0, u16 a1, CriAtomExCategoryInfoTag *a2);
+void criAtomExPlayer_SetStartCallback(CriAtomExPlayerTag *a0, void *a1, void *a2);
+void criAtomExPlayer_SetStopCallback(CriAtomExPlayerTag *a0, void *a1, void *a2);
+void criAtomExPlayer_SetFaderHandle(CriAtomExPlayerTag *a0, CriAtomExFaderTag *a1);
+CriAtomExFaderTag *criAtomExPlayer_GetFaderHandle(CriAtomExPlayerTag *a0);
+void criAtomExPlayer_Set3dSourceHn(CriAtomExPlayerTag *a0, CriAtomEx3dSourceObjTag *a1);
+void criAtomExPlayer_Set3dListenerHn(CriAtomExPlayerTag *a0, CriAtomEx3dListenerObjTag *a1);
+void criAtomExPlayback_OverwriteParameterFloat32(u32 a0, u16 a1, long double a2);
+void criAtomExPlayer_SetDataRequestCallback(CriAtomExPlayerTag *a0, void *a1, void *a2);
+void criAtomExPlayer_DoBlockTransitionCallback(CriAtomExPlayerTag *a0, u32 a1, s32 a2);
+s64 criAtomExPlayer_GetPlaybackCount(s64 a0);
+void criAtomExPlayer_SetSelectorLabel(CriAtomExPlayerTag *a0, char *a1, char *a2);
+CriAtomExPlaybackInfoTag *criAtomExPlayback_SetFadeOutFlag(u32 a0);
+s64 criAtomExPlayer_DoPlaybackTrackInfoNotificationCallback(u64 a0);
+s64 criAtomExPlayer_GetPlaybackStatus(u64 *a0);
+s64 criAtomExPlayer_UpdatePlaybackState(u64 a0);
+s64 criAtomExPlayer_DecrementCategoryPlaybackCues(s64 a0, u32 a1, u32 a2);
+s64 criAtomExPlayer_IncrementCategoryPlaybackCues(u64 a0, u32 a1, u32 a2);
+CriAtomExPlaybackInfoTag *criAtomExPlayer_DispatchPlaybackInfo(u32 a0, s64 a1);
+CriAtomExPlaybackInfoTag *criAtomExPlayer_DispatchPlaybackInfoEx(u32 a0, u32 a1, u32 a2, u32 a3, s64 a4);
+s64 criAtomExPlayer_StartPlayback(s32 a0, u8 *a1, s64 a2);
+CriAtomPlayerTag *criAtomExPlayer_GetAtomPlayer(s64 a0);
+s64 criAtomExPlayer_CalculateParameterWorkSize(s32 *a0);
+s64 criAtomExPlayer_Initialize_0(s32 *pMaxCount, s64 pPlayer);
+u32 *criAtomExPlayer_Reset_1(void *pPlayer);
+u32 *criAtomExPlayer_ClearParameterIndexes(void *pPlayer);
+#ifdef __cplusplus
+}
+#endif

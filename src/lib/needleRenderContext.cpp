@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/needleRenderContext.h"
+
+INCLUDE_ASM(_ZN2hh6needle16CompareDepthLessEP16needleSize16_tagP17needleSize16B_tag); // bool hh::needle::CompareDepthLess(needleSize16_tag *, needleSize16B_tag *)
+INCLUDE_ASM(_ZN2hh6needle8Renderer13BuildDrawDataEPPvjP16needleDrawList_t); // __int64 hh::needle::Renderer::BuildDrawData(hh::needle::ImplDX11::RenderingDeviceDX11 *this, _QWORD *, unsigned int, needleDrawList_t *)
+INCLUDE_ASM(_ZN2hh6needle18ComparePointerLessEP20needlePointerKey_tagP21needlePointerKeyB_tag); // bool hh::needle::ComparePointerLess(needlePointerKey_tag *, needlePointerKeyB_tag *)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX115ResetEv); // void hh::needle::ImplDX11::RenderingDeviceDX11::Reset(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j); // __int64 hh::needle::CreateDisplay(__int64 *, sub_1068590_ret_t **, gameDeviceRenderDisplayParams_tag *, __int64 *, unsigned int)
+INCLUDE_ASM(_ZN19needleRenderContextC1EPj); // void needleRenderContext::needleRenderContext(needleRenderContext_tag *, unsigned int *)
+INCLUDE_ASM(_ZN2hh6needle25SetupRenderContextTargetsEPP18needleResource_tagS2_); // __int64 hh::needle::SetupRenderContextTargets(needleResource_tag **a1, needleResource_tag *a2)
+INCLUDE_ASM(_ZN2hh6needle25SetupRenderContextBuffersEPll); // __int64 hh::needle::SetupRenderContextBuffers(__int64 *a1, __int64 a2)
+INCLUDE_ASM(_ZN19needleRenderContextD1Ev); // void needleRenderContext::~needleRenderContext(needleRenderContextImpl_tag *)
+INCLUDE_ASM(_ZN2hh6needle20ReleaseRenderContextEPj); // __int64 (***hh::needle::ReleaseRenderContext(unsigned int *a1))(_QWORD)
+INCLUDE_ASM(_ZN2hh6needle21ReleaseAllocatorSlotsEP25needleBucketAllocator_tag); // __int64 hh::needle::ReleaseAllocatorSlots(needleBucketAllocator_tag *)
+INCLUDE_ASM(_ZN19needleRenderContext14DestroyAndFreeEv); // __int64 needleRenderContext::DestroyAndFree(needleRenderContext *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1110SetEnabledEb); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::SetEnabled(hh::needle::ImplDX11::RenderingDeviceDX11 *this, char)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119GetDeviceEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::GetDevice(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114SetDeviceIndexEi); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::SetDeviceIndex(hh::needle::ImplDX11::RenderingDeviceDX11 *this, int)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119SetTargetEl); // void hh::needle::ImplDX11::RenderingDeviceDX11::SetTarget(hh::needle::ImplDX11::RenderingDeviceDX11 *this, __int64)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX114DrawEilcc); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::Draw(hh::needle::ImplDX11::RenderingDeviceDX11 *this, int, __int64, char, char)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX118GetValueEv); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::GetValue(hh::needle::ImplDX11::RenderingDeviceDX11 *this)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115SetRenderTargetEP22needleRenderTarget_tagP26gameDeviceRenderHandle_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceDX11::SetRenderTarget(hh::needle::ImplDX11::RenderingDeviceDX11 *this, needleRenderTarget_tag *, gameDeviceRenderHandle_tag *)
+INCLUDE_ASM(j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j); // __int64 j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j(__int64 *a1, sub_1068590_ret_t **a2, gameDeviceRenderDisplayParams_tag *a3, __int64 *a4, unsigned int a5)

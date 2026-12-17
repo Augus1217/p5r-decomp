@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "app/event/evtSoundFast.h"
+
+INCLUDE_ASM(evtSoundTaskStep); // __int64 evtSoundTaskStep(gfdTask_tag *a1)
+INCLUDE_ASM(evtSoundSkipFastEnd); // __int64 evtSoundSkipFastEnd(gfdTask_tag *)
+INCLUDE_ASM(evtSkipFastStartCmd); // __int64 evtSkipFastStartCmd(gfdTask_tag *a1)
+INCLUDE_ASM(fldMainSetEvtSkipFastProc); // gfdTask_tag *fldMainSetEvtSkipFastProc(_QWORD)
+INCLUDE_ASM(evtSoundSkipFastCancel); // gfdTask_tag *evtSoundSkipFastCancel()
+INCLUDE_ASM(fldGetSceneFrequency); // int fldGetSceneFrequency()
+INCLUDE_ASM(fldScriptResetGameData); // void fldScriptResetGameData()
+INCLUDE_ASM(fldCheckSkipFastProc); // bool fldCheckSkipFastProc()
+INCLUDE_ASM(evtSoundIsSkipFastRunning); // __int64 evtSoundIsSkipFastRunning()
+INCLUDE_ASM(evtSoundSkipFastSync); // __int64 evtSoundSkipFastSync()
+INCLUDE_ASM(evtSoundCanStartSkipFast); // __int64 evtSoundCanStartSkipFast()
+INCLUDE_ASM(fldScriptSetEplState); // void fldScriptSetEplState(char isSlow, char useScene)
+INCLUDE_ASM(fldLocalSetMessageSkip); // void fldLocalSetMessageSkip(char enable, char playSound)
+INCLUDE_ASM(fldLocalCheckFastProcStart); // __int64 fldLocalCheckFastProcStart()
+INCLUDE_ASM(evtSoundGetEplFlag); // __int64 evtSoundGetEplFlag()
+INCLUDE_ASM(fldScriptSetSkipFastProc); // void fldScriptSetSkipFastProc(__int64 enable, __int64 flagValue)
+INCLUDE_ASM(fldScriptCheckFastProcEnable); // __int64 fldScriptCheckFastProcEnable()
+INCLUDE_ASM(evtSkipInputUpdate); // __int64 evtSkipInputUpdate()
+INCLUDE_ASM(evtSoundGetEplTask); // gfdTask_tag *evtSoundGetEplTask()
+INCLUDE_ASM(evtSoundEplSetHold); // gfdTask_tag *evtSoundEplSetHold()

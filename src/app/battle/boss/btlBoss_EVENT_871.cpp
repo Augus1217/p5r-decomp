@@ -1,0 +1,22 @@
+#include "include_asm.h"
+#include "app/battle/boss/btlBoss_EVENT_871.h"
+
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87118ActionEndInterruptEv); // __int64 btl::boss::EVENT_871::ActionEndInterrupt()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87113ActionPrepareEv); // __int64 btl::boss::EVENT_871::ActionPrepare()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87114PhaseBeginningEv); // __int64 btl::boss::EVENT_871::PhaseBeginning(btl::boss::EVENT_359 *this)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_8716UpdateEPNS_7PackageEf); // void btl::boss::EVENT_871::Update(btl::boss::EVENT_359 *this, btl::Package *, long double)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87117IsSpecialAttackerEP22btlBossAttackerArg_tag); // bool btl::boss::EVENT_871::IsSpecialAttacker(btl::boss::EVENT_359 *this, btlBossAttackerHolder_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87115IsSpecialTargetEP20btlBossTargetArg_tag); // bool btl::boss::EVENT_871::IsSpecialTarget(btl::boss::EVENT_359 *this, btlBossTargetHolder_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87114CreateCutsceneEP26btlBossCutsceneRequest_tag); // void btl::boss::EVENT_871::CreateCutscene(btl::boss::EVENT_359 *this, btlBossCutsceneRequest_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87110GetEnemyIdEv); // __int64 btl::boss::EVENT_871::GetEnemyId()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87112IsFinalStageEP19btlBossStageArg_tag); // bool btl::boss::EVENT_871::IsFinalStage(btl::boss::EVENT_359 *this, btlBossStageUnit_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87114IsRecoveryDownEP28btlBossRecoveryEventInfo_tagP32btlBossRecoveryActionRequest_tag); // __int64 btl::boss::EVENT_871::IsRecoveryDown(btl::boss::EVENT_359 *this, btlBossRecoveryEventInfo_tag *, btlBossRecoveryActionRequest_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87115IsActionAllowedElP30btlBossSkillCheckActionCtx_tag); // __int64 btl::boss::EVENT_871::IsActionAllowed(btl::boss::EVENT_359 *this, __int64, btlBossSkillCheckActionCtx_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87116PlayScriptEffectEPNS_7PackageEP29btlBossScriptEffectParams_tag); // __int64 btl::boss::EVENT_871::PlayScriptEffect(btl::boss::EVENT_359 *this, btl::Package *, btlBossScriptEffectParams_tag *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87112IsBossBattleEv); // __int64 btl::boss::EVENT_871::IsBossBattle()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87119ActionReinforcementEv); // __int64 btl::boss::EVENT_871::ActionReinforcement(btl::boss::EVENT_359 *this)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87122IsExtensionCheckHoldUpEv); // __int64 btl::boss::EVENT_871::IsExtensionCheckHoldUp(btl::boss::EVENT_359 *this)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87128IsLookingTargetOnCommandviewEv); // __int64 btl::boss::EVENT_871::IsLookingTargetOnCommandview()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87121IsPlayerAssistAllowedEv); // __int64 btl::boss::EVENT_871::IsPlayerAssistAllowed()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87119IsAutoTargetAllowedEv); // __int64 btl::boss::EVENT_871::IsAutoTargetAllowed()
+INCLUDE_ASM(_ZN3btl4boss9EVENT_87114IsCutinAllowedEv); // __int64 btl::boss::EVENT_871::IsCutinAllowed()

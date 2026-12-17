@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "lib/nex/ConnectionOrientedSocketManager.h"
+
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager22RemoveSocketCompletelyENS0_9SharedPtrINS0_12SocketDriver6SocketEEE); // __int64 nn::nex::ConnectionOrientedSocketManager::RemoveSocketCompletely(nn::nex::ConnectionOrientedSocketManager *this, nn::nex::SharedPtr *)
+INCLUDE_ASM(_ZN2nn3nex11SendingInfoaSEOS1_); // __int64 nn::nex::SendingInfo::operator=(nn::nex::SendingInfo *this, nn::nex::SendingInfo *)
+INCLUDE_ASM(_ZN2nn3nex13ReceivingInfoC2ERKNS0_11InetAddressEb); // void nn::nex::ReceivingInfo::ReceivingInfo(nn::nex::ReceivingInfo *this, nn::nex::InetAddress *, bool)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager23UpdateReceivableSocketsEj); // __int64 nn::nex::ConnectionOrientedSocketManager::UpdateReceivableSockets(nn::nex::ConnectionOrientedSocketManager *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager28ReceiveDatagramFromOneSocketERKNS0_9SharedPtrINS0_12SocketDriver6SocketEEEPhmPmPNS0_11InetAddressENS3_11_SocketFlagE); // __int64 nn::nex::ConnectionOrientedSocketManager::ReceiveDatagramFromOneSocket(nn::nex::ConnectionOrientedSocketManager *this, nn::nex::SharedPtr *, unsigned __int8 *, unsigned __int64, unsigned __int64 *, nn::nex::InetAddress *, nn::nex::SocketDriver::_SocketFlag)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager17FindReceivingInfoERKNS0_9SharedPtrINS0_12SocketDriver6SocketEEE); // ReturnBuffer24 nn::nex::ConnectionOrientedSocketManager::FindReceivingInfo(nn::nex::ConnectionOrientedSocketManager *this, nn::nex::SharedPtr *)
+INCLUDE_ASM(_ZN2nn3nex14qReservedQueueINS0_9SharedPtrINS0_12SocketDriver6SocketEEEE4pushERKS5_); // __int64 nn::nex::qReservedQueue<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket>>::push(nn::nex::qReservedQueue *this, nn::nex::SharedPtr *)
+INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex9SharedPtrINS2_12SocketDriver6SocketEEENS2_12MemAllocatorIS6_EEE21__push_back_slow_pathIRKS6_EEvOT_); // void void std::__1::vector<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket>, nn::nex::MemAllocator<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket>>>::__push_back_slow_path<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket> const&>(std::__1::vector *this, nn::nex::SharedPtr *)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager20ProcessRemovedSocketEv); // __int64 nn::nex::ConnectionOrientedSocketManager::ProcessRemovedSocket(nn::nex::ConnectionOrientedSocketManager *this)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager18MoveToClosedSocketERKNS0_11SendingInfoERKNS0_13ReceivingInfoE); // __int64 nn::nex::ConnectionOrientedSocketManager::MoveToClosedSocket(nn::nex::ConnectionOrientedSocketManager *this, nn::nex::SendingInfo *, nn::nex::ReceivingInfo *)
+INCLUDE_ASM(_ZNSt3__14listIN2nn3nex16ClosedSocketInfoENS2_12MemAllocatorIS3_EEE9push_backERKS3_); // __int64 std::__1::list<nn::nex::ClosedSocketInfo, nn::nex::MemAllocator<nn::nex::ClosedSocketInfo>>::push_back(std::__1::list *this, nn::nex::ClosedSocketInfo *)
+INCLUDE_ASM(_ZN2nn3nex16ClosedSocketInfoD2Ev); // void nn::nex::ClosedSocketInfo::~ClosedSocketInfo(nn::nex::ClosedSocketInfo *this)
+INCLUDE_ASM(_ZN2nn3nex31ConnectionOrientedSocketManager17PurgeClosedSocketEv); // __int64 nn::nex::ConnectionOrientedSocketManager::PurgeClosedSocket(nn::nex::ConnectionOrientedSocketManager *this)
+INCLUDE_ASM(_ZN2nn3nex9SharedPtrINS0_14qReservedQueueINS1_INS0_12SocketDriver6SocketEEEEEED2Ev); // void nn::nex::SharedPtr<nn::nex::qReservedQueue<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket>>>::~SharedPtr(nn::nex::SharedPtr *this)
+INCLUDE_ASM(_ZN2nn3nex9SharedPtrINS0_7qVectorINS0_12SocketDriver8PollInfoEEEED2Ev); // void nn::nex::SharedPtr<nn::nex::qVector<nn::nex::SocketDriver::PollInfo>>::~SharedPtr(nn::nex::SharedPtr *this)
+INCLUDE_ASM(_ZN2nn3nex9SharedPtrINS0_7qVectorINS1_INS0_12SocketDriver6SocketEEEEEED2Ev); // void nn::nex::SharedPtr<nn::nex::qVector<nn::nex::SharedPtr<nn::nex::SocketDriver::Socket>>>::~SharedPtr(nn::nex::SharedPtr *this)
+INCLUDE_ASM(_ZN2nn3nex20BerkeleySocketDriverD0Ev); // void nn::nex::BerkeleySocketDriver::~BerkeleySocketDriver(nn::nex::BerkeleySocketDriver *)

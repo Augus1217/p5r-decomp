@@ -1,0 +1,23 @@
+#include "include_asm.h"
+#include "lib/nex/_DDL_DataStoreRatingLog.h"
+
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractMetaInfoListEPv); // void nn::nex::DataStoreProtocolClient::ExtractMetaInfoList(__int64, void *)
+INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_0); // __int64 j__ZN2nn3nex10RootObjectdlEPv_0(void *)
+INCLUDE_ASM(_ZN2nn3nex23JobDataStoreGetObjectV014PrepareRequestEPv); // void nn::nex::JobDataStoreGetObjectV0::PrepareRequest(__int64, void *)
+INCLUDE_ASM(_ZN2nn3nex23JobDataStoreGetObjectV120PrepareRequestHelperEPPPvm); // void nn::nex::JobDataStoreGetObjectV1::PrepareRequestHelper(void ***a1, unsigned __int64 a2)
+INCLUDE_ASM(_ZN2nn3nex13_Type_qvectorINS0_16DDLClassMetaTypeINS0_23DataStoreNotificationV1EEEE7ExtractEPNS0_7MessageEPNS0_7qVectorIS3_EE); // __int64 nn::nex::_Type_qvector<nn::nex::DDLClassMetaType<nn::nex::DataStoreNotificationV1>>::Extract(nn::nex::Message *, nn::nex::qVector *)
+INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex27DataStoreSpecificMetaInfoV1ENS2_12MemAllocatorIS3_EEE7reserveEm); // __int64 std::__1::vector<nn::nex::DataStoreSpecificMetaInfoV1, nn::nex::MemAllocator<nn::nex::DataStoreSpecificMetaInfoV1>>::reserve(std::__1::vector *this, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex18DataStoreRatingLogD0Ev); // void nn::nex::DataStoreRatingLog::~DataStoreRatingLog(nn::nex::DataStoreRatingLog *)
+INCLUDE_ASM(_ZN2nn3nex23_DDL_DataStoreRatingLogD2Ev); // void nn::nex::_DDL_DataStoreRatingLog::~_DDL_DataStoreRatingLog(nn::nex::_DDL_DataStoreRatingLog *)
+INCLUDE_ASM(_ZN2nn3nex23_DDL_DataStoreRatingLogD0Ev); // void nn::nex::_DDL_DataStoreRatingLog::~_DDL_DataStoreRatingLog(nn::nex::_DDL_DataStoreRatingLog *)
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient20ExtractRatingLogListEPv); // void nn::nex::DataStoreProtocolClient::ExtractRatingLogList(__int64, void *)
+INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_1); // __int64 j__ZN2nn3nex10RootObjectdlEPv_1(void *)
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient27ExtractSpecificMetaInfoListEPv); // void nn::nex::DataStoreProtocolClient::ExtractSpecificMetaInfoList(__int64, void *)
+INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex25DataStoreSpecificMetaInfoENS2_12MemAllocatorIS3_EEE7reserveEm); // __int64 std::__1::vector<nn::nex::DataStoreSpecificMetaInfo, nn::nex::MemAllocator<nn::nex::DataStoreSpecificMetaInfo>>::reserve(std::__1::vector *this, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex24DataStorePersistenceInfoD0Ev); // void nn::nex::DataStorePersistenceInfo::~DataStorePersistenceInfo(nn::nex::DataStorePersistenceInfo *)
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient26ExtractPersistenceInfoListEPv); // void nn::nex::DataStoreProtocolClient::ExtractPersistenceInfoList(__int64, void *)
+INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_2); // __int64 j__ZN2nn3nex10RootObjectdlEPv_2(void *)
+INCLUDE_ASM(_ZN2nn3nex10ByteStream23ExtractDataStoreKeyListEPv); // void nn::nex::ByteStream::ExtractDataStoreKeyList(nn::nex::ByteStream *this, void *a2)
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient21ExtractRatingInfoListEPv); // void nn::nex::DataStoreProtocolClient::ExtractRatingInfoList(__int64, void *)
+INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreReqGetInfoC2ERKS1_); // void nn::nex::_DDL_DataStoreReqGetInfo::_DDL_DataStoreReqGetInfo(nn::nex::_DDL_DataStoreReqGetInfo *, nn::nex::_DDL_DataStoreReqGetInfo *)
+INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex17DataStoreKeyValueENS2_12MemAllocatorIS3_EEEC2ERKS6_); // void std::__1::vector<nn::nex::DataStoreKeyValue, nn::nex::MemAllocator<nn::nex::DataStoreKeyValue>>::vector(void *, void *)

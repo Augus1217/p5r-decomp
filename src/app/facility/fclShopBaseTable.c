@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/facility/fclShopBaseTable.h"
+
+INCLUDE_ASM(fclShopBaseGetItemRecord); // __int64 fclShopBaseGetItemRecord(__int64 a1)
+INCLUDE_ASM(fclShopBaseGetSlotRecord); // __int64 fclShopBaseGetSlotRecord(__int64 a1)
+INCLUDE_ASM(fclShopBaseGetTradeRecord); // __int64 fclShopBaseGetTradeRecord(__int64 a1)
+INCLUDE_ASM(fclCmbGetCommonDataEntry); // __int64 fclCmbGetCommonDataEntry(__int64 a1)
+INCLUDE_ASM(fclShopBaseCreateHelpList); // ilist_s *fclShopBaseCreateHelpList(_QWORD)
+INCLUDE_ASM(fclShopBaseCheckItemListed); // __int64 fclShopBaseCheckItemListed(__int64 a1)
+INCLUDE_ASM(fclCheckHiddenItem); // __int64 fclCheckHiddenItem(__int64 a1)
+INCLUDE_ASM(fclCommonCheckHelp); // __int64 fclCommonCheckHelp(__int64 a1)
+INCLUDE_ASM(fclShopBaseGetBookBonusTable); // void *fclShopBaseGetBookBonusTable()
+INCLUDE_ASM(fclShopBaseGetCardTradeTable); // void *fclShopBaseGetCardTradeTable()
+INCLUDE_ASM(fclGetMaterialTradeTable); // sub_984A10_ret_t *fclGetMaterialTradeTable()
+INCLUDE_ASM(fclShopBaseGetCostumeLineupTable); // fclShopBaseLineupEntry_tag *fclShopBaseGetCostumeLineupTable()
+INCLUDE_ASM(fclShopBaseGetMarketTable); // __int64 fclShopBaseGetMarketTable(__int64 a1)
+INCLUDE_ASM(fclShopBaseGetSpecialTable); // void *fclShopBaseGetSpecialTable()
+INCLUDE_ASM(fclShopBaseGetDefaultItemId); // u32 fclShopBaseGetDefaultItemId()
+INCLUDE_ASM(fclShopBaseGetTableEntry); // __int64 fclShopBaseGetTableEntry(__int64 a1)
+INCLUDE_ASM(fclShopBaseGetTableFlag); // __int64 fclShopBaseGetTableFlag(__int64 a1)

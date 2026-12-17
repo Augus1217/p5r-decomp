@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/field/fldSmoke.h"
+
+INCLUDE_ASM(fldSmokeBallTaskUpdate); // __int64 fldSmokeBallTaskUpdate(gfdTask_tag *a1, float a2)
+INCLUDE_ASM(fldSmokeBallTaskRelease); // __int64 fldSmokeBallTaskRelease(gfdTask_tag *)
+INCLUDE_ASM(fldUnqActionSetParam); // __n128 fldUnqActionSetParam(gfdTask_tag *a1, __int64 a2)
+INCLUDE_ASM(fldUnqActionIsDone); // __int64 fldUnqActionIsDone(gfdTask_tag *a1)
+INCLUDE_ASM(fldUnqActionSetAbort); // __int64 fldUnqActionSetAbort(gfdTask_tag *result)
+INCLUDE_ASM(fldUnqActionIsPaused); // __int64 fldUnqActionIsPaused(gfdTask_tag *a1)
+INCLUDE_ASM(fldUnqActionSetPaused); // __int64 fldUnqActionSetPaused(gfdTask_tag *, _QWORD)
+INCLUDE_ASM(fldLocalCheckSmkBallEnd); // bool fldLocalCheckSmkBallEnd(gfdTask_tag *a1)
+INCLUDE_ASM(fldLocalCheckSmkBall); // bool fldLocalCheckSmkBall(gfdTask_tag *a1)
+INCLUDE_ASM(fldSmokeBallLoad); // gfdTask_tag *fldSmokeBallLoad(fldSmokeBallInitWork_tag *)
+INCLUDE_ASM(fldSmokeBallIsReady); // bool fldSmokeBallIsReady(fldSmokeBallReadyWork_tag *)
+INCLUDE_ASM(fldSmokeBallSetDone); // void fldSmokeBallSetDone(fldSmokeBallWork_tag *)
+INCLUDE_ASM(fldSmokeBallUpdateState); // __int64 fldSmokeBallUpdateState(fldSmokeBallUpdateWork_tag *, float)
+INCLUDE_ASM(fldSmokeBallRestoreUnit); // appResrcUnit_tag *fldSmokeBallRestoreUnit(fldSmokeBallEndWork_tag *)
+INCLUDE_ASM(fldWeatherStart); // gfdTask_tag *fldWeatherStart(gfdTask_tag *a1, __int64 a2)
+INCLUDE_ASM(fldNoop_1); // __int64 fldNoop_1()
+INCLUDE_ASM(fldWeatherEnd); // __int64 fldWeatherEnd(gfdTask_tag *)

@@ -1,0 +1,20 @@
+#include "include_asm.h"
+#include "app/device/storage/appStorageReturn.h"
+
+INCLUDE_ASM(appStorageSlotSaveStart); // __int64 appStorageSlotSaveStart(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(appStorageSlotSavePoll); // __int64 appStorageSlotSavePoll(__int64 a1)
+INCLUDE_ASM(appStorageSlotEraseStart); // __int64 appStorageSlotEraseStart(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(appStorageSlotErasePoll); // __int64 appStorageSlotErasePoll(__int64 a1)
+INCLUDE_ASM(appStorageSlotEraseGetResult); // __int64 appStorageSlotEraseGetResult(__int64 a1, __int64 a2)
+INCLUDE_ASM(appStorageMountBegin); // __int64 appStorageMountBegin()
+INCLUDE_ASM(appStorageMountPoll); // __int64 appStorageMountPoll()
+INCLUDE_ASM(appStorageStartupBegin); // __int64 appStorageStartupBegin()
+INCLUDE_ASM(appStorageStartupPoll); // __int64 appStorageStartupPoll()
+INCLUDE_ASM(appStubReturnFalse); // __int64 appStubReturnFalse()
+INCLUDE_ASM(appStubReturnTrue); // __int64 appStubReturnTrue()
+INCLUDE_ASM(gameStubReturnZero); // __int64 gameStubReturnZero()
+INCLUDE_ASM(gameStubReturnNull); // __int64 gameStubReturnNull()
+INCLUDE_ASM(gameStubReturnOne); // __int64 gameStubReturnOne()
+INCLUDE_ASM(gameStubReturnNone); // __int64 gameStubReturnNone()
+INCLUDE_ASM(appClearDeviceFlag); // void appClearDeviceFlag()
+INCLUDE_ASM(_ZN16appDeviceKeyMenuD1Ev); // unsigned int *appDeviceKeyMenu::~appDeviceKeyMenu(appDeviceKeyMenu *)

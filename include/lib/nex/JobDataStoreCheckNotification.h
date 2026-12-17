@@ -1,0 +1,101 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+namespace nn { namespace nex { 
+struct JobDataStoreCheckNotification
+{
+    s64 m_unk0;
+    u8 m_unk8[152];
+    s64 m_unka0;
+    s32 m_unka8;
+    u8 m_unkac[12];
+    s64 m_unkb8;
+    u8 m_unkc0[8];
+    s64 m_unkc8;
+    u8 m_unkd0[32];
+    s32 m_unkf0;
+    u8 m_unkf4[24];
+    s32 m_unk10c;
+    u8 m_unk110[64];
+    s64 m_unk150;
+    s64 m_unk158;
+    s64 m_unk160;
+    u8 m_unk168[88];
+    s64 m_unk1c0;
+    u8 m_unk1c8[8];
+    s32 m_unk1d0;
+    u8 m_unk1d4[4];
+    s64 m_unk1d8;
+    s64 m_unk1e0;
+    u8 m_unk1e8[8];
+    s64 m_unk1f0;
+    u8 m_unk1f8[32];
+    s64 m_unk218;
+    u8 m_unk220[32];
+    s64 m_unk240;
+    u8 m_unk248[32];
+    s64 m_unk268;
+    s64 m_unk270;
+    u8 m_unk278[8];
+    s64 m_unk280;
+    s64 m_unk288;
+    s64 m_unk290;
+    u8 m_unk298[4];
+    u8 m_unk29c;
+    u8 m_unk29d[11];
+    u8 m_unk2a8;
+    u8 m_unk2a9[7];
+    ~JobDataStoreCheckNotification();
+    s64 Destroy();
+    nn_nex_qResult Initialize(long a0, long a1, long a2, long a3, nn_nex_String*a4, long a5, long a6, long a7, unsigned long a8, long a9, long a10, unsigned char*a11, long a12);
+    s64 PrepareRequest(nn_nex_HttpConnection*a0);
+    void ProcessResponseHeader(nn_nex_HttpConnection*a0, int a1);
+    s64 ProcessResponse(unsigned char const*a0, unsigned long a1);
+    s64 Complete(long*a0);
+    s64 StepWaitingFileServerCheckNotificationFile();
+};
+} }
+SIZE_ASSERT(nn_nex_JobDataStoreCheckNotification, 688);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk0, 0);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk8, 8);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unka0, 160);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unka8, 168);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkac, 172);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkb8, 184);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkc0, 192);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkc8, 200);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkd0, 208);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkf0, 240);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unkf4, 244);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk10c, 268);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk110, 272);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk150, 336);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk158, 344);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk160, 352);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk168, 360);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1c0, 448);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1c8, 456);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1d0, 464);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1d4, 468);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1d8, 472);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1e0, 480);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1e8, 488);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1f0, 496);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk1f8, 504);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk218, 536);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk220, 544);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk240, 576);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk248, 584);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk268, 616);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk270, 624);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk278, 632);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk280, 640);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk288, 648);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk290, 656);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk298, 664);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk29c, 668);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk29d, 669);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk2a8, 680);
+OFFSET_ASSERT(nn_nex_JobDataStoreCheckNotification, m_unk2a9, 681);

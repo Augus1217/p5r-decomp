@@ -1,0 +1,18 @@
+#pragma once
+
+#include "types.h"
+#include "forward.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void msnManagerCreateTask(gfdTask_tag *a_ParentTaskID);
+void *msnManagerUpdateTask(gfdTask_tag *a_TaskID, f32 a_DeltaTime);
+void msnManagerShutdownTask(gfdTask_tag *a_TaskID);
+s32 msnScript_MISSION_START(void);
+s32 msnScript_MISSION_START_SYNC(void);
+s32 msnScript_MISSION_END(void);
+s32 msnScript_MISSION_SCRIPT_EXEC(void);
+#ifdef __cplusplus
+}
+#endif

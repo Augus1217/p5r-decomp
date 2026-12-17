@@ -1,0 +1,25 @@
+#include "include_asm.h"
+#include "lib/cri/CriStreamer/cri_stm_ibuf.h"
+
+INCLUDE_ASM(criStmIbuf_Create); // void criStmIbuf_Create(CriStmIbufTag *)
+INCLUDE_ASM(criStmIbuf_EnqueueBlock); // __int64 criStmIbuf_EnqueueBlock(__int64 result, __int64, CriStmIbufBlockType)
+INCLUDE_ASM(criStmIbufBlock_GetDataSize); // unsigned int criStmIbufBlock_GetDataSize(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbufBlock_GetStartDataOffset); // unsigned int criStmIbufBlock_GetStartDataOffset(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbuf_GetListHead); // __int64 criStmIbuf_GetListHead(__int64 **, int)
+INCLUDE_ASM(criStmIbuf_DequeueBlock); // __int64 *criStmIbuf_DequeueBlock(__int64 **, CriStmIbufBlockType)
+INCLUDE_ASM(criStmIbuf_DequeueBlockCore);
+INCLUDE_ASM(criStmIbuf_DequeueBlockInternal); // __int64 *criStmIbuf_DequeueBlockInternal(__int64, int)
+INCLUDE_ASM(criStmIbuf_GetNumBlocks); // __int64 criStmIbuf_GetNumBlocks(unsigned int *, CriStmIbufBlockType)
+INCLUDE_ASM(criStmIbuf_GetHeadBlockDataSize); // __int64 criStmIbuf_GetHeadBlockDataSize(__int64 *, CriStmIbufBlockType)
+INCLUDE_ASM(criStmIbuf_GetAllBlockDataSize); // __int64 criStmIbuf_GetAllBlockDataSize(unsigned int *, CriStmIbufBlockType)
+INCLUDE_ASM(criStmIbuf_GetBufferedDataSize); // unsigned int criStmIbuf_GetBufferedDataSize(CriStmIbufTag *)
+INCLUDE_ASM(criStmIbuf_Reset); // void criStmIbuf_Reset(CriStmIbufTag *)
+INCLUDE_ASM(criStmIbufBlock_Create); // void criStmIbufBlock_Create(CriStmIbufBlockTag *, void *, unsigned int)
+INCLUDE_ASM(criStmIbufBlock_Destroy); // void criStmIbufBlock_Destroy(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbufBlock_GetDataAddress); // void *criStmIbufBlock_GetDataAddress(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbufBlock_GetBlockSize); // unsigned int criStmIbufBlock_GetBlockSize(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbufBlock_SetDataSize); // void criStmIbufBlock_SetDataSize(CriStmIbufBlockTag *, unsigned int)
+INCLUDE_ASM(criStmIbufBlock_SetStartDataOffset); // void criStmIbufBlock_SetStartDataOffset(CriStmIbufBlockTag *, unsigned int)
+INCLUDE_ASM(criStmIbufBlock_GetDsDNode); // CriDsDNode *criStmIbufBlock_GetDsDNode(CriStmIbufBlockTag *)
+INCLUDE_ASM(criStmIbufBlock_SetUserMetaData); // void criStmIbufBlock_SetUserMetaData(CriStmIbufBlockTag *, void *)
+INCLUDE_ASM(criStmIbufBlock_GetUserMetaData); // void *criStmIbufBlock_GetUserMetaData(CriStmIbufBlockTag *)

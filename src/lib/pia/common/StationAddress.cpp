@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/pia/common/StationAddress.h"
+
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddressC1Ev); // void nn::pia::common::StationAddress::StationAddress(nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddressC2ERKS2_); // void nn::pia::common::StationAddress::StationAddress(nn::pia::common::StationAddress *, nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddress5ClearEv); // __int64 nn::pia::common::StationAddress::Clear(nn::pia::common::StationAddress *this)
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress9SerializeEPhPjj); // nn::pia::Result nn::pia::common::StationAddress::Serialize(nn::pia::common::StationAddress *this, unsigned __int8 *, unsigned int *, unsigned int)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddress11DeserializeEPKhj); // nn::pia::Result nn::pia::common::StationAddress::Deserialize(nn::pia::common::StationAddress *this, unsigned __int8 *, unsigned int)
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress17GetSerializedSizeEv); // __int64 nn::pia::common::StationAddress::GetSerializedSize(nn::pia::common::StationAddress *this)
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress7IsValidEv); // __int64 nn::pia::common::StationAddress::IsValid(nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddresseqERKS2_); // __int64 nn::pia::common::StationAddress::operator==(nn::pia::common::StationAddress *, nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddressaSERKS2_); // void nn::pia::common::StationAddress::operator=(nn::pia::common::StationAddress *, nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddress14SetInetAddressERKNS1_11InetAddressE); // nn::pia::Result nn::pia::common::StationAddress::SetInetAddress(nn::pia::common::StationAddress *this, nn::pia::common::InetAddress *)
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress16GetAddressStringEPNS1_6StringE); // __int64 nn::pia::common::StationAddress::GetAddressString(nn::pia::common::StationAddress *this, nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_2); // void _ZN2nn3pia6common4NoOpEv_2()
+INCLUDE_ASM(_ZNK2nn3pia6common14StationAddress5TraceEm); // void nn::pia::common::StationAddress::Trace(nn::pia::common::StationAddress *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddressD2Ev); // void nn::pia::common::StationAddress::~StationAddress(nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common14StationAddressD0Ev); // void nn::pia::common::StationAddress::~StationAddress(nn::pia::common::StationAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj48EE5ClearEv); // void nn::pia::common::FixedString<48u>::Clear(void *)
+INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj48EED0Ev); // void nn::pia::common::FixedString<48u>::~FixedString(void *)
+INCLUDE_ASM(_ZN2nn3pia6common13FixedString489SetStringEPjPcji); // nn::pia::Result nn::pia::common::FixedString48::SetString(_DWORD *, char *, unsigned int, int)

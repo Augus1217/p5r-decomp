@@ -1,0 +1,21 @@
+#include "include_asm.h"
+#include "lib/pia/common/String.h"
+
+INCLUDE_ASM(_ZN2nn3pia6common6String11GetCapacityEv); // __int64 nn::pia::common::String::GetCapacity(nn::pia::common::String *this)
+INCLUDE_ASM(_ZN2nn3pia6common6StringC1EPKc); // void nn::pia::common::String::String(nn::pia::common::String *this, char *)
+INCLUDE_ASM(_ZN2nn3pia6common6String9SetStringEPKvjNS2_12EncodingTypeE); // nn::pia::Result nn::pia::common::String::SetString(nn::pia::common::String *this, void *, unsigned int, nn::pia::common::String::EncodingType)
+INCLUDE_ASM(_ZN2nn3pia6common6StringC1EPt); // void nn::pia::common::String::String(nn::pia::common::String *this, unsigned __int16 *str)
+INCLUDE_ASM(_ZNK2nn3pia6common6String9GetBufferEv); // __int64 nn::pia::common::String::GetBuffer(nn::pia::common::String *)
+INCLUDE_ASM(_ZNK2nn3pia6common6String8GetBytesEv); // __int64 nn::pia::common::String::GetBytes(nn::pia::common::String *this)
+INCLUDE_ASM(_ZNK2nn3pia6common6String12GetCharArrayEv); // __int64 nn::pia::common::String::GetCharArray(nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common6String4CopyERKS2_); // nn::pia::Result nn::pia::common::String::Copy(nn::pia::common::String *this, nn::pia::common::String *)
+INCLUDE_ASM(_ZNK2nn3pia6common6String15GetStringLengthEv); // __int64 nn::pia::common::String::GetStringLength(nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common6String5ClearEv); // void nn::pia::common::String::Clear(nn::pia::common::String *)
+INCLUDE_ASM(_ZNK2nn3pia6common6String15GetEncodingTypeEv); // __int64 nn::pia::common::String::GetEncodingType(nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common14CountUtf8CharsEj); // __int64 nn::pia::common::CountUtf8Chars(char *, unsigned int)
+INCLUDE_ASM(_ZN2nn3pia6common6String7FormatVEPKcSt9__va_list); // __int64 nn::pia::common::String::FormatV(nn::pia::common::String *this, char *, std::__va_list *)
+INCLUDE_ASM(_ZN2nn3pia6common6String6FormatEPKcz); // __int64 nn::pia::common::String::Format(nn::pia::common::String *this, char *, ...)
+INCLUDE_ASM(_ZNK2nn3pia6common6String5TraceEm); // void nn::pia::common::String::Trace(nn::pia::common::String *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia6common6StringD2Ev); // void nn::pia::common::String::~String(nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common6StringD0Ev); // void nn::pia::common::String::~String(nn::pia::common::String *)
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress16RandomizeAddressEv); // __int64 nn::pia::common::InetAddress::RandomizeAddress(nn::pia::common::InetAddress *this)
