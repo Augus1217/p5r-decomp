@@ -673,6 +673,11 @@ sealed partial class Model
                        : (m.Base || IsUnflaggedBase(m) && raw.Size % 8 == 0) && m.Offset == 0 && !raw.Union ? MemberKind.Base
                        : MemberKind.Data;
             long size = kind == MemberKind.Base ? DataSize(m.Type.words[1].GetString()!) : ElementSize(m.Type);
+            if (size == 0 && m.Type.Kind == "arr")
+            {
+                Skipped.Add($"member {raw.Name}::{m.Name}: size 0");
+                continue;
+            }
             if (size <= 0)
             {
                 Skipped.Add($"member {raw.Name}::{m.Name}: opaque type");
