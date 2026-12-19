@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/shared/shdSelect.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(shdSelectRelease);
 INCLUDE_ASM(shdSelectInit);
@@ -23,4 +24,19 @@ INCLUDE_ASM(shdSelectMenuSetEnable);
 INCLUDE_ASM(shdSelectMenuRequestClose);
 INCLUDE_ASM(shdSelectMenuRequestCancel);
 INCLUDE_ASM(scrSelectGenericIsEnd);
+#ifdef NON_MATCHING
+// 6/7 words differ
+void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1)
+{
+    u16 *flags = (u16 *)a0->pFlags;
+    u16 value = 0;
+
+    if (a1 & 1)
+    {
+        value = 128;
+    }
+    *flags = (*flags & 0xFF7F) | value;
+}
+#else
 INCLUDE_ASM(fclBankManagerSetNoRelease);
+#endif

@@ -1,11 +1,26 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfig.h"
+#include "app/utility/utlCallback.h"
+#include "app/graphics/polygon/polygon.h"
 
 INCLUDE_ASM(cmpConfigApplySettings);
 INCLUDE_ASM(j_cmpConfigApplySettings);
 INCLUDE_ASM(cmpConfigDisplayMenuPrimCreate);
 INCLUDE_ASM(cmpConfigDisplayGetPlgId);
-INCLUDE_ASM(cmpArgFreeBuffers);
+void cmpArgFreeBuffers(cmpBufferSet *a0)
+{
+    if (a0->pFree)
+    {
+        j_gfdMemFree_19(a0->pFree);
+        a0->pFree = 0;
+    }
+    if (a0->pUsed)
+    {
+        j_gfdMemFree_19(a0->pUsed);
+        a0->pUsed = 0;
+    }
+}
+
 INCLUDE_ASM(cmpConfigMenuClearCursor);
 INCLUDE_ASM(cmpInitStateOnce);
 INCLUDE_ASM(cmpWidgetPanelFadeUpdate);
@@ -48,7 +63,18 @@ INCLUDE_ASM(cmpConfigRowInput);
 INCLUDE_ASM(cmpConfigReset);
 INCLUDE_ASM(cmpConfigSyncFlag);
 INCLUDE_ASM(cmpCampMenuGetBusyFlag);
+#ifdef NON_MATCHING
+// 1/4 words differ
+s64 cmpTaskWorkIsFinished(cmpTaskWork *a0)
+{
+    u32 finished = (a0->state->flags >> 2) & 1;
+
+    return finished;
+}
+#else
 INCLUDE_ASM(cmpTaskWorkIsFinished);
+#endif
+
 INCLUDE_ASM(cmpConfigSettingsStateInit);
 INCLUDE_ASM(cmpDisplayMenuSetState);
 INCLUDE_ASM(cmpConfigScrollBarUpdate);
@@ -109,7 +135,11 @@ INCLUDE_ASM(cmpConfigDisplayMenuTaskEvent);
 INCLUDE_ASM(cmpMenuMainRemoveCallbacks);
 INCLUDE_ASM(cmpMainMenuDrawSubmit);
 INCLUDE_ASM(cmpMainMenuIsDrawHidden);
-INCLUDE_ASM(cmpMainMenuIsClosed);
+bool cmpMainMenuIsClosed(cmpMainMenuWork *a0)
+{
+    return (~a0->flags[0] & 6) == 0;
+}
+
 INCLUDE_ASM(cmpDetailPageListDraw);
 INCLUDE_ASM(cmpConfigDisplayMenuCreateSelectView);
 INCLUDE_ASM(cmpConfigDisplayMenuApplyResolution);
@@ -150,7 +180,11 @@ INCLUDE_ASM(cmpConfigTitleLightUpdate);
 INCLUDE_ASM(cmpSelectMenuUpdate);
 INCLUDE_ASM(cmpSelectMenuDrawSubmit);
 INCLUDE_ASM(cmpSelectMenuIsDrawHidden);
-INCLUDE_ASM(cmpSelectMenuIsClosed);
+bool cmpSelectMenuIsClosed(cmpSelectMenuWork *a0)
+{
+    return (~a0->flags & 6) == 0;
+}
+
 INCLUDE_ASM(cmpSelectDraw);
 INCLUDE_ASM(cmpCampInputUpdate);
 INCLUDE_ASM(cmpConfigGraphicsSettingsIsChanged);
@@ -181,5 +215,9 @@ INCLUDE_ASM(royalInitConfig);
 INCLUDE_ASM(cmpOverlayMenuUpdate);
 INCLUDE_ASM(cmpOverlayMenuDrawSubmit);
 INCLUDE_ASM(cmpOverlayMenuIsDrawHidden);
-INCLUDE_ASM(cmpOverlayMenuIsClosed);
+bool cmpOverlayMenuIsClosed(cmpOverlayMenuWork *a0)
+{
+    return (~a0->flags & 6) == 0;
+}
+
 INCLUDE_ASM(cmpCalendarFlagListDraw);

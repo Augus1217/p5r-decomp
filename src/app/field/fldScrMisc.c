@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/field/fldScrMisc.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/device/pakFile.h"
+#include "app/shared/shdPersona.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldScrUnitSyncTransform);
 INCLUDE_ASM(fldScrReturnZero);
@@ -36,7 +41,11 @@ INCLUDE_ASM(fldScrTaskCancel);
 INCLUDE_ASM(fldScrUnitTranslateStart);
 INCLUDE_ASM(fldScrUnitTranslateUpdate);
 INCLUDE_ASM(fldScrUnitTranslateShutdown);
-INCLUDE_ASM(fldScrModelUnitTranslate);
+gfdTask *fldScrModelUnitTranslate(u64 *a0, _VmathVector3 *a1, s16 a2)
+{
+    return (gfdTask *)fldScrUnitTranslateStart((fldUnit_t *)a0, a1, NULL, a2, 0, 0.0f, 0.0f);
+}
+
 INCLUDE_ASM(fldScrModelDirTranslate);
 INCLUDE_ASM(fldScrModelDstTranslate);
 INCLUDE_ASM(fldScrModelTranslateSetFlag);
@@ -55,10 +64,25 @@ INCLUDE_ASM(fldScrModelTalkAnim);
 INCLUDE_ASM(fldScrModelCloneAddMotionStart);
 INCLUDE_ASM(fldScrModelCloneAddMotionUpdate);
 INCLUDE_ASM(fldScrModelAddMotionShutdown);
-INCLUDE_ASM(fldScrMotionIdGet);
+u32 fldScrMotionIdGet(u32 index)
+{
+    return FLD_SCR_MOTION_ID_TABLE[index];
+}
+
 INCLUDE_ASM(fldScrModelCloneAddMotionGetResrc);
 INCLUDE_ASM(fldScrModelLoadSync);
+#ifdef NON_MATCHING
+// 2/8 words differ
+bool fldScrModelAnimBlendDone(appResrcUnit *model)
+{
+    u32 blending = appResrcAnimationCheckBlend(model, 0);
+
+    return (~blending & 1) != 0;
+}
+#else
 INCLUDE_ASM(fldScrModelAnimBlendDone);
+#endif
+
 INCLUDE_ASM(fldScrModelEndAnimStart);
 INCLUDE_ASM(fldScrResAnimTaskUpdate);
 INCLUDE_ASM(fldScrModelEndAnimShutdown);
@@ -68,12 +92,35 @@ INCLUDE_ASM(fldScrCameraZoomShutdown);
 INCLUDE_ASM(fldScrLoadPathStart);
 INCLUDE_ASM(fldScrLoadPathUpdate);
 INCLUDE_ASM(fldScrLoadPathShutdown);
-INCLUDE_ASM(fldScrLoadPathGetSpline);
-INCLUDE_ASM(fldScrLoadPathSync);
-INCLUDE_ASM(fldScrLoadPathDestroy);
+fldCurve_t *fldScrLoadPathGetSpline(fldScrLoadPathArg *a0)
+{
+    return (fldCurve_t *)a0->pPathRef->pCurve;
+}
+
+bool fldScrLoadPathSync(fldScrPathSyncOwner *a0)
+{
+    return a0->pFlag->pending != 0;
+}
+
+void fldScrLoadPathDestroy(fldScrPathDestroyOwner *a0)
+{
+    a0->pFlag->flags |= 1;
+}
+
 INCLUDE_ASM(fldScrBossScriptStart);
 INCLUDE_ASM(fldScrBossScriptUpdate);
-INCLUDE_ASM(fldScrBossScriptShutdown);
+void fldScrBossScriptShutdown(gfdTask *id)
+{
+    gfdTask_tag_48_t *work = id->workData;
+    PAK_FILE *pak = (PAK_FILE *)work->pRes;
+
+    if (pak)
+    {
+        freePakFile(pak);
+    }
+    gfdMemFree(work);
+}
+
 INCLUDE_ASM(fldScrSchObjBeginStart);
 INCLUDE_ASM(fldScrSchObjBeginUpdate);
 INCLUDE_ASM(fldScrSchObjBeginShutdown);

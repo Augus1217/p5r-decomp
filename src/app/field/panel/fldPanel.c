@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanel.h"
+#include "app/shared/shdPersona.h"
+#include "app/field/fldMission_2.h"
+#include "app/field/panel/fldPanelWire.h"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 INCLUDE_ASM(fldPanelCreate);
@@ -51,9 +54,40 @@ INCLUDE_ASM(fldPanelSetVisibleFlag);
 INCLUDE_ASM(fldPanelCheckVisibleFlag);
 INCLUDE_ASM(fldPanelCheckCoinVisible);
 INCLUDE_ASM(fldPanelCoinSetVisible);
-INCLUDE_ASM(fldPanelSetCoinVisible);
+void fldPanelSetCoinVisible(gfdTask *result, char a1)
+{
+    fldPanelCoin *pLink;
+
+    if (result)
+    {
+        pLink = (fldPanelCoin *)result->workData->pLink;
+        if (pLink)
+        {
+            fldPanelApplyVisible(pLink, a1 & 1);
+        }
+    }
+}
+
 INCLUDE_ASM(fldPanelCheckCoinEnable);
+#ifdef NON_MATCHING
+// 1/7 words differ
+void fldPanelSetCoinEnable(gfdTask *result, char a1)
+{
+    gfdTask_tag_48_t_80_t *pLink;
+
+    if (result)
+    {
+        pLink = result->workData->pLink;
+        if (pLink)
+        {
+            fldPanelSetReadyFlag((s64)pLink, a1 & 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldPanelSetCoinEnable);
+#endif
+
 INCLUDE_ASM(fldPanelSetCoinType);
 INCLUDE_ASM(fldPanelCheckLockOnEnable);
 INCLUDE_ASM(fldPanelSetLockOnEnable);
@@ -70,7 +104,18 @@ INCLUDE_ASM(fldPanelHideAllMissionList);
 INCLUDE_ASM(fldPanelGetMissionFlag);
 INCLUDE_ASM(fldPanelSetMissionFlag);
 INCLUDE_ASM(fldPanelClearWantedPnt);
+#ifdef NON_MATCHING
+// 7/7 words differ
+s32 fldPanelSwapMissionListTbl(gfdTask *a1)
+{
+    fldPanelMissionListToggle *toggle = (fldPanelMissionListToggle *)a1->workData->pBuffer;
+
+    return (s32)fldToggleMode(toggle);
+}
+#else
 INCLUDE_ASM(fldPanelSwapMissionListTbl);
+#endif
+
 INCLUDE_ASM(fldPanelMissionListGetItem);
 INCLUDE_ASM(fldPanelMissionListGetVisible);
 INCLUDE_ASM(fldPanelMissionListGetInvisible);
@@ -81,7 +126,11 @@ INCLUDE_ASM(j_fldPanelSearchObjectTaskExist);
 INCLUDE_ASM(fldPanelSetMessage);
 INCLUDE_ASM(fldPanelSetMessageSe);
 INCLUDE_ASM(fldPanelSearchObjectClear);
-INCLUDE_ASM(fldPanelGetState);
+s32 fldPanelGetState(fldPanelHandle *a0)
+{
+    return a0->pStateData->curState;
+}
+
 INCLUDE_ASM(fldPanelSetWirePos);
 INCLUDE_ASM(fldPanelReleaseWire);
 INCLUDE_ASM(fldPanelLocalTaskStart);
@@ -116,5 +165,12 @@ INCLUDE_ASM(fldPanelAssistLoadSwitches);
 INCLUDE_ASM(fldPanelAssistTaskStart);
 INCLUDE_ASM(fldPanelAssistUpdate);
 INCLUDE_ASM(fldTaskDestroy);
-INCLUDE_ASM(fldObjSetFlag);
+void fldObjSetFlag(fldObjFlag_t *a0)
+{
+    if (a0)
+    {
+        a0->pExtra->flags |= 4;
+    }
+}
+
 INCLUDE_ASM(fldPanelAssistApplyState);
