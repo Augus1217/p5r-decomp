@@ -175,6 +175,19 @@ void scrLifesimMouseAnimEnableNop(s32 a, bool b);
 s64 itfStartTutorialLoad(gfdTask *a0);
 s64 itfMesManagerLoadTable(gfdTask *a0);
 s64 fldTaskWorkFree(gfdTask *a0);
+extern u8 scnStartPnlTextGoHome[13] HIDDEN;
+extern u8 scnStartPnlTextInfo[7] HIDDEN;
+extern u8 scnStartPnlTextHomeRack[16] HIDDEN;
+extern char scnStartPnlFmtStaffMeeting[30] HIDDEN;
+extern u8 scnStartPnlTextGoCognition[22] HIDDEN;
+extern u8 scnStartPnlTextHomeKitchen[19] HIDDEN;
+extern const char scnStartPnlFmtStr[0] HIDDEN;
+extern u8 scnStartPnlTextGuide[19] HIDDEN;
+extern u8 scnStartPnlTextSleep[7] HIDDEN;
+extern u8 scnStartPnlTextFullwidthLabel[13] HIDDEN;
+extern u8 scnStartPnlTextHomeVeranda[19] HIDDEN;
+extern u8 scnStartPnlTextGoOut[13] HIDDEN;
+extern gfdTask *sTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

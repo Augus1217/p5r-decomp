@@ -264,6 +264,9 @@ s32 CodeFunc_PopLIX(scrTaskWork_s *pwork);
 s32 CodeFunc_PopLFX(scrTaskWork_s *pwork);
 s64 CodeFunc_PushSTR(scrTaskWork_s *a0);
 s64 CodeFunc_2Operation(scrTaskWork_s *a0, u32 a1);
+extern void(*scrTraceCodeFuncTable[35])(void) HIDDEN;
+extern f32 *scrFloatVarTable HIDDEN;
+extern scrTaskWork_s *nowpwork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

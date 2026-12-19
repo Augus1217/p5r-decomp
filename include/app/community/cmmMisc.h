@@ -215,6 +215,23 @@ s64 itfCharPickGetRecord(s64 a1);
 s32 cmmChkIndexValid(u32 index);
 sub_86B330_ret_t *cmmGetEntry(s64 a1);
 s64 cmmTableGetEntry(s64 a1);
+extern cmmMiscDraw cmmMiscDrawData HIDDEN;
+extern f32 cmmMiscEffectSpritePosY[3] HIDDEN;
+extern const char *cmmMiscTableNames[13] HIDDEN;
+extern void *pCommuTblData HIDDEN;
+extern void *cmmMiscHelpBmd HIDDEN;
+extern void *cmmMiscFunctionHelpBmd HIDDEN;
+extern void *cmmNameTable HIDDEN;
+extern void *itfCharPickRecords HIDDEN;
+extern u8 *cmmMiscRecords HIDDEN;
+extern u8 *cmmMiscTable HIDDEN;
+extern cmmMailOrderRecord cmmMiscBooks HIDDEN;
+extern u8 *cmmInfoTable HIDDEN;
+extern void *cmmPairRecords HIDDEN;
+extern u8 *cmmFlagTableData HIDDEN;
+extern void *cmmCountTable HIDDEN;
+extern void *cmmTable HIDDEN;
+extern u8 cmmNameBuffer[256] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

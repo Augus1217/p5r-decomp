@@ -18,6 +18,9 @@ s64 crifsdecomplayla_GetObjDecompressedSize(s64 a0, s64 a1, u32 a2, s32 *a3);
 s64 criFs_NopReturnZero(void);
 bool crifsdecomplayla_IsSupportedData(s64 a0, u64 *a1, s32 a2);
 void crifsdecomplayla_Destroy(s64 a0);
+extern CriFsDecompObjTag *(*criFsDecompLayla_createFunc)(u64, u64) HIDDEN;
+extern CriFsDecompObjTag *(*criFsDecompLzma_createFunc)(u64, u64) HIDDEN;
+extern CriFsDecompObjTag *(*criFsDecompRelc_createFunc)(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

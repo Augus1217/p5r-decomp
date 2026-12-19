@@ -402,6 +402,17 @@ void cmpCommuSetChildArg(cmpQuestMenu *a0, s64 a1);
 bool cmpCommuIsRefFlagSet(cmpQuestMenu *a0);
 void cmpCommuInitBurst(cmpCommuBurst *a0);
 void cmpCommuSetMoveState(cmpCommuMotion *a0, s16 a1, s16 a2);
+extern f32 cmpQuestMenuValues[8] HIDDEN;
+extern f32 cmpQuestDirMenuValues[8] HIDDEN;
+extern s64 cmpCommuQuestListDefault[2];
+extern void *s_CmpQuestR1Name HIDDEN;
+extern void *s_CmpQuestR1Items HIDDEN;
+extern void *s_CmpQuestL1Name HIDDEN;
+extern void *s_CmpQuestL1Items HIDDEN;
+extern void *s_CmpQuestUpName HIDDEN;
+extern void *s_CmpQuestUpItems HIDDEN;
+extern void *s_CmpQuestDownName HIDDEN;
+extern void *s_CmpQuestDownItems HIDDEN;
 #ifdef __cplusplus
 }
 #endif

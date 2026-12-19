@@ -27,6 +27,11 @@ evtFileDDDecoEntry *evtFindCondEntry(u16 key, u16 index);
 s64 evtStartInitRead(gfdTask *a1);
 s32 evtLeadingTaskUpdate(gfdTask *task, f32 dt);
 s64 evtFreeWorkDataC(gfdTask *a0);
+extern void *evtSkipWipeSpr HIDDEN;
+extern void *evtSkipWipeMesh HIDDEN;
+extern void *evtSkipWipeEpl HIDDEN;
+extern void *evtLeadingDataLoad HIDDEN;
+extern evtCondTable *evtLeadingDataTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

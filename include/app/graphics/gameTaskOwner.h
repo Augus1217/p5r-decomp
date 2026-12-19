@@ -363,6 +363,21 @@ void subButtonInfoCreate(void);
 s64 subButtonInfoDestroy(void);
 void subButtonInfoLoadUpdate(sprMainSpriteSet *a0, long double a1);
 s64 subButtonInfoParse(sprMainSpriteSet *a0);
+extern u32 itfKeyIconIds[7] HIDDEN;
+extern u8 itfPreviewDrawJumpTable0 HIDDEN;
+extern u8 itfPreviewDrawJumpTable1 HIDDEN;
+extern u8 itfGetKeyNameJumpTable HIDDEN;
+extern f32 itfKeyIconScales[7] HIDDEN;
+extern const char *itfKeyNames[256] HIDDEN;
+extern const char *itfButtonNames[15] HIDDEN;
+extern s64(*gfdKeyHelpRegistry)(void *) HIDDEN;
+extern void *gfdSlotIdsMode1 HIDDEN;
+extern void *gfdSlotIdsMode2 HIDDEN;
+extern void *gfdSlotIdsMode3 HIDDEN;
+extern void *gfdSlotIdsMode9 HIDDEN;
+extern void *gfdSlotIdsMode0 HIDDEN;
+extern void *gfdSlotIdsMode4 HIDDEN;
+extern void *gfdSlotIdsMode5 HIDDEN;
 #ifdef __cplusplus
 }
 #endif

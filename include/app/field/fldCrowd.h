@@ -600,6 +600,10 @@ void fldCrowdObjFadeOut(fldCrowdObjFade *a0, s32 a1, s32 a2);
 s64 fldModelGetNodeInfo(fldUnitAnimalBuffer *a0);
 void fldCrowdObjSetAnim(fldCrowdObjAnim *a0, u32 a1, u32 a2, f32 a3, f32 a4);
 void fldCrowdObjSetColor(fldCrowdObjAnim *a0, s32 a1, s32 a2);
+extern u32 fldCrowdAnimIds[4] HIDDEN;
+extern u32 fldCrowdModelIds[6] HIDDEN;
+extern u32 fldCrowdMoveParams[3] HIDDEN;
+extern f32 fldCrowdMoveTuningTable[28] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

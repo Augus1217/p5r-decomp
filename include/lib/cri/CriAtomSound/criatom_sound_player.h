@@ -41,6 +41,7 @@ CriAtomPlayerTag *criAtomSoundPlayer_GetAtomPlayer(CriAtomSoundPlayerTag *a0, u3
 CriAtomSoundComplexTag *criAtomSoundPlayer_IsComplexActive(s64 a0, u32 a1, s32 a2);
 CriAtomSoundComplexTag *criAtomSoundPlayer_StopSound(s64 a0, u32 a1, s32 a2, u32 a3);
 CriAtomSoundComplexTag *criAtomSound_FindComplexItem(s64 a0, u32 a1, s32 a2);
+extern u32 criAtomSoundPlayer_statusTable[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

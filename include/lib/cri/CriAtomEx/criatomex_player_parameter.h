@@ -26,6 +26,7 @@ s64 criAtomExPlayer_Assign3dSource(void *pPlayer, s64 pSource);
 s64 criAtomExPlayer_Assign3dListener(void *pPlayer, s64 pListener);
 s32 criAtomEx_CalculatePlayerWorkSize(void *pConfig);
 void criAtom_CreateObjects(u32 *config, void *work);
+extern f64 CRI_MICRO_SECONDS_PER_SECOND HIDDEN;
 #ifdef __cplusplus
 }
 #endif

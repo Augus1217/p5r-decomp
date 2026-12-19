@@ -18,6 +18,7 @@ u64 nxNetFinalizeAllocator(nn::mem::StandardAllocator *pAllocator);
 #else
 u64 nxNetFinalizeAllocator(void *pAllocator);
 #endif
+extern void(*nxNetGlobalStateDtor)(u64 *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

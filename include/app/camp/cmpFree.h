@@ -95,6 +95,8 @@ void cmpDrawTitleSprites(s64 a0, cmpTitleDraw *a1);
 void scrTrophyRequest(s64 a1);
 s64 scrCommand_TROPHY_REQUEST(void);
 void cmpStartLogo(void);
+extern const u64 scrTrophyRequestBits[53] HIDDEN;
+extern f32 CMP_QUAD_UV[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

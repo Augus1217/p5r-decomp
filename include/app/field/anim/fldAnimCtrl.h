@@ -414,6 +414,7 @@ char fldAnimCtrlCheckLock(fldAnimCtrl_t *pAnimCtrl);
 char fldAnimCtrlCheckAnimationEnd(fldAnimCtrl_t *pAnimCtrl);
 s32 fldAnimCtrlGetTrackSlotCount(fldAnimCtrl_t *a0);
 char fldAnimCtrlCalcTranslation(fldAnimCtrl_t *pAnimCtrl, f32 deltaTime);
+extern s64(*fldAnimCtrlSetFunc)(appResrcUnit *, u32, u32, u32, f32, f32) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

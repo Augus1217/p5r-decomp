@@ -1124,4 +1124,6 @@ OFFSET_ASSERT(btlMarukiStatusParam, isEnabled, 250);
 
 extern "C" {
 s64 btlAICommandSetSlotValue(s64 a0, btlAISelectAnchor *a1, s32 a2);
+extern char btlBossEventTable[43] HIDDEN;
+extern const char *btlBossListNodeVtable HIDDEN;
 }

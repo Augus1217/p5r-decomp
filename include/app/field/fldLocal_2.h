@@ -226,6 +226,7 @@ void fldLocalIterInit(fldLocalIter *iter, s64 root);
 fldLocalEntry *fldLocalIterGetEntry(fldLocalIter *iter);
 bool fldLocalIterIsEnd(fldObjIterCursor *a0);
 void fldLocalIterNext(fldLocalIter *a0);
+extern char FLD_LOCAL_SEARCH_OFFSET[14] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

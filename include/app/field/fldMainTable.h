@@ -47,6 +47,10 @@ fldMainLookupTable *fldMainGetLookupTable(void);
 void *fldMainGetEncountTable(void);
 fldMainFlagTable *fldMainGetFlagTable(void);
 fldMainFadeTable *fldMainGetFadeTable(void);
+extern void *fldEncountData HIDDEN;
+extern void *fldMainFlagData HIDDEN;
+extern void *fldMainFadeData HIDDEN;
+extern void *fldMainLookupData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

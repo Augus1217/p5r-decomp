@@ -2902,6 +2902,8 @@ s32 shdPersonaSkillEffectUpdate(shdPersonaEffectList *a0);
 void shdSkillPanelFrameDraw(u8 a0, shdSkillPanelFrameDrawParam1 *a1, f32 a2, f32 a3, f32 a4);
 void shdSkillListDrawCursorGlow(u8 a0, u8 *a1, s64 a2, shdSkillPanelFrameParam3 *a3, f32 a4, f32 a5);
 void shdSkillListDrawNumber(u32 a0, u32 a1, s64 a2, char a3, f32 a4, f32 a5);
+extern u32 shdSkillOffsetTable[4] HIDDEN;
+extern u32 shdSkillColorTable[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

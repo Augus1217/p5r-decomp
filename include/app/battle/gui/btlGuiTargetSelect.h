@@ -359,4 +359,7 @@ void btlGuiTargetSelectStart(btlGuiTargetSelectWork *a0, btl::Package *a1, gfw::
 void btlVoiceSetVolume(btlVoiceWork *a0, f32 a1);
 void criAtomVoice_SetInsertionDsp(btlActionSkillData *a0, s64 a1);
 f64 btlGetGuiTextScale(void);
+extern s32 BTL_GUI_TARGET_CURSOR_ID_TABLE HIDDEN;
+extern const char *btlGuiTargetSelectVtblRef HIDDEN;
+extern const char *btlGuiTargetCursorVtblRef HIDDEN;
 }

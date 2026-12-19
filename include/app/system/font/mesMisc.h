@@ -116,6 +116,8 @@ s64 mesMiscProcGreeting(s64 slot);
 s64 j_itfMsgGetTask(void);
 s64 itfMsgSetFlagArg(s64 a1);
 void itfSetWorkState(void);
+extern char mesMiscSlots[0] HIDDEN;
+extern mesMiscStatus_t mesMiscStatus HIDDEN;
 #ifdef __cplusplus
 }
 #endif

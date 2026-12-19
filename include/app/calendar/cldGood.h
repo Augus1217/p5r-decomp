@@ -615,6 +615,8 @@ void cldItemIconDraw(cldItemIconDraw_t *a0, s32 a1);
 s64 cldItemDraw(cldItemDraw_t *a0, u32 a1, f32 a2, f32 a3);
 void cldSpriteQuadDraw(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 s64 cldSpriteTaskEnd(gfdTask *a1);
+extern u32 cldGoodGaugeSlotTable[20] HIDDEN;
+extern u8 cldItemDrawTable[240] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

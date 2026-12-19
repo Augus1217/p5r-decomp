@@ -772,6 +772,9 @@ s64 nxNetSessionInfoInit(netSessionCreateParam *a0);
 s64 nxNetSessionInfoDestroy(u64 *a1);
 s64 nxNetPiaObjectDestroyThunk(s64 a1);
 bool netIsProtocolRegistered(appNetProtocolQuery *a0);
+extern u8 *(*nxNetStandardAllocatorTypeSlot)(u8 *) HIDDEN;
+extern s64(*nxNetSessionManagerTypeSlot)(u64 *) HIDDEN;
+extern s64(*nxNetSessionEventCallback)(s32, s64, s64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

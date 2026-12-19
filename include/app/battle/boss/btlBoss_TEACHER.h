@@ -504,6 +504,8 @@ OFFSET_ASSERT(btlBossTeacherUpdateCtx, pSetupAction, 24);
 extern "C" {
 #endif
 void btlResidentDataLoadEnemy0497Actors(void *a1, void *a2);
+extern u32 btlBossTeacherParams[2] HIDDEN;
+extern const char *btlBossTeacherVtblRef HIDDEN;
 #ifdef __cplusplus
 }
 #endif

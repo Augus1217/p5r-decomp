@@ -37,6 +37,9 @@ s32 criAtomEx_GetState(s64 a0);
 u64 *criAtomAllocator_IsValid(void *a0);
 void criAtom_CalcAttenuation(f32 *a0, f32 *a1, f32 *a2, s64 a3);
 s64 criAtomPlayer_GetOutputSize(s64 a0, s32 a1, s32 a2);
+extern void *criAtomEx3d_lock HIDDEN;
+extern s32 criAtomEx3d_sourceCount HIDDEN;
+extern s32 criAtomEx3d_listenerCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

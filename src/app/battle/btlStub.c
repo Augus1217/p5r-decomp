@@ -3,7 +3,7 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlStubFalseA(void)
+s32 btlStubFalseA(void)
 {
     return 0;
 }
@@ -34,7 +34,7 @@ s64 btlArg0GetValue(btlArg0Value *a0)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlStubFalseB(void)
+s32 btlStubFalseB(void)
 {
     return 0;
 }
@@ -44,7 +44,7 @@ INCLUDE_ASM(btlStubFalseB);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlStubFalseC(void)
+s32 btlStubFalseC(void)
 {
     return 0;
 }
@@ -58,7 +58,7 @@ void btlStubVoidA(s64 arg)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlStubFalseD(void)
+s32 btlStubFalseD(void)
 {
     return 0;
 }
@@ -72,7 +72,7 @@ void btlStubVoidB(s64 arg)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlStubFalseE(void)
+s32 btlStubFalseE(void)
 {
     return 0;
 }
@@ -82,7 +82,7 @@ INCLUDE_ASM(btlStubFalseE);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-u16 btlTruncToU16(s32 a1, u16 a2)
+u32 btlTruncToU16(s32 a1, u16 a2)
 {
     u32 value = a2;
 
@@ -92,7 +92,7 @@ u16 btlTruncToU16(s32 a1, u16 a2)
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-u16 btlTruncToU16(s32 a1, u16 value)
+u32 btlTruncToU16(s32 a1, u16 value)
 {
     return value;
 }

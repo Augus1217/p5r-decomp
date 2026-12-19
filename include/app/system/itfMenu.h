@@ -857,6 +857,7 @@ s64 itfMenuPageDraw(s64 a1, s64 a2, s64 a3);
 s64 itfMenuMainCheckReady(void);
 s64 itfFormatIdName(s64 a1, s64 a2);
 s32 itfRoyalCardGetTableOffset(s64 a1);
+extern u8 itfMenuGaugeInferJumpTable0[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

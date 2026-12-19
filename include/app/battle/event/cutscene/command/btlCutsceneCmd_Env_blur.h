@@ -204,3 +204,12 @@ struct CutsceneDataHeader
 } }
 SIZE_ASSERT(btl::event::CutsceneDataHeader, 4);
 OFFSET_ASSERT(btl::event::CutsceneDataHeader, version, 0);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvRadialBlurData HIDDEN;
+extern const char *btlCutsceneCmdEnvStraightBlurData HIDDEN;
+extern const char *btlCutsceneCmdEnvNoiseBlurData HIDDEN;
+extern const char *btlCutsceneCmdEnvDistortBlurData HIDDEN;
+extern const char *btlCutsceneCmdEnvMonotoneData HIDDEN;
+extern const char *btlCutsceneCmdCamHelperData HIDDEN;
+}

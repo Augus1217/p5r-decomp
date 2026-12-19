@@ -397,6 +397,17 @@ s64 appBinderBindDirectories(s64 a1);
 s64 royalMountAllCpk(void);
 void *getBinderHnPakFile(void);
 s32 appBindCpkAndWait(s64 a1, s64 a2);
+extern pakFileEntryTailLink pakFileQueueAnchor HIDDEN;
+extern pakFileEntry pakFileEntryRoot;
+extern u8 pakFileInitFlag HIDDEN;
+extern u8 pakFileReadyFlag HIDDEN;
+extern u8 pakFileBattleLoadFlag HIDDEN;
+extern void *pakFileListPtr HIDDEN;
+extern void *pakFileSemaphore HIDDEN;
+extern void *pakFileIoSemaphore HIDDEN;
+extern void *pakFileSyncThread HIDDEN;
+extern appBinderConfig_t appBinderConfig HIDDEN;
+extern void *pakFileLoadThread HIDDEN;
 #ifdef __cplusplus
 }
 #endif

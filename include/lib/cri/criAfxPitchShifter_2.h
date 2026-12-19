@@ -19,6 +19,12 @@ s64 criAfx_GetSampleRate(u64 a0, u32 *a1, u32 *a2);
 void *criAfxPitchShifter_ResampleSpectrum(u32 a0, s64 a1, s64 a2, void *a3, void *a4, f32 a5);
 s64 criAfxPitchShifter_AccumulateOverlap(u64 a0, float32x4_t *a1, float32x4_t *a2, float32x4_t *a3, int32x2_t a4);
 f32 criAfxPitchShifter_CalcMeanSquare(u32 a0, float32x4_t *a1);
+extern f32 criAfxPitchShifter_interpolation_index_table[4] HIDDEN;
+extern f32 criAfxPitchShifter_oversample_ratio HIDDEN;
+extern f32 criAfxPitchShifter_phase_ratio HIDDEN;
+extern f32 criAfxPitchShifter_window_length HIDDEN;
+extern f32 criAfxPitchShifter_window_scale HIDDEN;
+extern f32 criAfxPitchShifter_pitch_ratio HIDDEN;
 #ifdef __cplusplus
 }
 #endif

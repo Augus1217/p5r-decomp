@@ -51,6 +51,7 @@ void evtWipeSetAlpha(f32 alpha);
 void evtWipeSetPrimaryId(s64 a0);
 void evtWipeSetSecondaryId(s64 a0);
 void WipeDraw(f32 X, f32 Y, s32 W, s32 H, gfdTexture *pTex, gfdRect *pUV, s32 Filter, char FlipX, char FlipY, u32 Color);
+extern gfdTask *gWipeTaskID[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

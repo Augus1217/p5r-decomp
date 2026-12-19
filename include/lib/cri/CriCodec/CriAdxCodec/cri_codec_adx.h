@@ -18,6 +18,12 @@ s32 criadxcodec_SetSeekOffset(void *a0, s32 a1);
 s32 criadxcodec_Reset(void *a0);
 s32 criadxcodec_DisableLoop(void *a0);
 s64 criadxcodec_SetDecryptionParams(u16 *a0, u16 *a1);
+extern s16 criAdxCodec_channels HIDDEN;
+extern s16 criAdxCodec_sampling_rate HIDDEN;
+extern s16 criAdxCodec_frame_size HIDDEN;
+extern s16 criAdxCodec_block_count HIDDEN;
+extern s16 criAdxCodec_mode HIDDEN;
+extern s16 criAdxCodec_flags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

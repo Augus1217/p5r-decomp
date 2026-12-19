@@ -59,6 +59,12 @@ u16 *gameByteSwapU16E(u16 *result);
 u16 *gameByteSwapU16F(u16 *result);
 u16 *gameByteSwapU16G(u16 *result);
 u16 *gameByteSwapU16H(u16 *result);
+extern void *subAreaNameTable HIDDEN;
+extern void *subAwardNameData HIDDEN;
+extern void *gameWeaponOrnamentData HIDDEN;
+extern u8 *khFontTestItemTable HIDDEN;
+extern u8 *awardMissionTable HIDDEN;
+extern u8 *msnOrnamentTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

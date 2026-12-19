@@ -37,6 +37,7 @@ void criNcvHcaMx_UpdateDsp(void *a0, u32 a1);
 CriNcVoiceTag *criNcvHcaMx_GetOutputNcVoice(void *a0);
 s32 criNcvHcaMx_Execute(CriNcvHcaMxTag *a0);
 void *criNcvHcaMx_GetDecoder(CriNcvHcaMxTag *a0);
+extern u64 criNcvHcaMx_Mixers[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

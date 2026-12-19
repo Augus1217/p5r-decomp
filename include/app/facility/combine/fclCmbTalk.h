@@ -70,6 +70,10 @@ void fclCmbTalkSetCursor(fclTargetRef *a0, s32 a1);
 void fclCmbTalkSetPos(fclTargetRef *a0, f32 a1, f32 a2);
 s64 fclCmbTaskGetStatusHandle(gfdTask *a0);
 gfdTask *fclCmbTalkIsFlagSet(void);
+extern f32 fclCmbTalkScrollParams[8] HIDDEN;
+extern const char *fclCmbTalkArgs[2] HIDDEN;
+extern const char *fclCmbTalkLabel HIDDEN;
+extern void(*fclCmbTalkHandlers[1])(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

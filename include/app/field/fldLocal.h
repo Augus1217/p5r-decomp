@@ -1779,6 +1779,23 @@ s64 fldLocalEplTransShutdown(gfdTask *a0);
 appResrcUnit *fldLocalSwapResrcUnit(fldLocalResrcSwapTask *a0, fldLocalResrcHandle *a1);
 void fldLocalCptCrossFadeStart(fldMainWork_t *pWork, f32 wait, f32 duration);
 s64 fldRequestFadeOut(s64 a1);
+extern u32 fldLocalDngIds[20] HIDDEN;
+extern u32 fldLocalFlagIds[12] HIDDEN;
+extern u64 fldLocalWeatherTable[11] HIDDEN;
+extern s64(*fldLocalBGObjCullingCallbackPtr)(appResrcUnit *) HIDDEN;
+extern u8 fldLocalSndFileLoaded HIDDEN;
+extern fldSaveCallParam_t fldSaveCallParam HIDDEN;
+extern fldSaveCallParam_t fldSaveCallParamTemp HIDDEN;
+extern gfdTask *fldLocalTask HIDDEN;
+extern s64 fldLocalBgmPlayTime HIDDEN;
+extern u16 fldLocalActiveSlot HIDDEN;
+extern u8 fldLocalBattleResult HIDDEN;
+extern u8 fldLocalEncountDefault HIDDEN;
+extern fldLocalBtlEndFadeState fldLocalStatus HIDDEN;
+extern u8 fldLocalStartMode HIDDEN;
+extern void *fldLocalBGSetupArg HIDDEN;
+extern u32 fldLocalDngSubRouteCount HIDDEN;
+extern fldLocalPartySave_t fldLocalPartySave HIDDEN;
 #ifdef __cplusplus
 }
 #endif

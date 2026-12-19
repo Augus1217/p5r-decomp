@@ -24,6 +24,8 @@ s64 appResrcFindHoldItem(appResrcUnit *a0);
 void fldNpcHoldItemRequest(appResrcHoldItem *a0);
 gfdItemArray *appResrcRemoveGameData(appResrcUnit *a0);
 void fldNpcHoldItemApply(appResrcUnit *unit);
+extern appCalendarResrc appResrcCalendar HIDDEN;
+extern gfdItemArray *appResrcHoldArray HIDDEN;
 #ifdef __cplusplus
 }
 #endif

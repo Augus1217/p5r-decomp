@@ -1100,6 +1100,7 @@ s32 itfMsgWindowAnimUpdate(itfMsgWindowAnimState *a0);
 void itfSelectWindowDraw(s64 a0, itfSelectWindowDraw_t *a1);
 void itfSelectPieceNextPattern(itfSelectPieceTable *a0, f32 a1);
 void itfSelectPieceUpdate(itfSelectPiece *a0, f32 a1, f32 a2);
+extern u32 ITF_MSG_PANEL_KEY_TABLE[132] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

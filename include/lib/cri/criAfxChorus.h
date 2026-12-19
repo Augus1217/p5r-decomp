@@ -46,6 +46,7 @@ s64 criAfxChorus_GetNumProcessChannels(u64 a0, u32 *a1, u32 *a2);
 void *criAfxLimiter_GetDescriptor(void);
 void *criAfxFlanger_GetDescriptor(void);
 void *criAfxGain_GetDescriptor(void);
+extern f64 CRI_DSP_TWO_PI HIDDEN;
 #ifdef __cplusplus
 }
 #endif

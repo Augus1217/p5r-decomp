@@ -27,3 +27,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_fovy, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamFovyVtblPtr HIDDEN;
+}

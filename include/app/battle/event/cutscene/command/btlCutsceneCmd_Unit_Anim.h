@@ -232,3 +232,9 @@ SIZE_ASSERT(btlCutsceneObjectListData, 32);
 OFFSET_ASSERT(btlCutsceneObjectListData, pHead, 8);
 OFFSET_ASSERT(btlCutsceneObjectListData, unk10, 16);
 OFFSET_ASSERT(btlCutsceneObjectListData, unk18, 24);
+
+extern "C" {
+extern const char *btlCutsceneCmdBCDPlayRandomData HIDDEN;
+extern const char *btlCutsceneCmdUnitPathActionListVtbl HIDDEN;
+extern const char *btlCutsceneAreaUnitListVtblRef HIDDEN;
+}

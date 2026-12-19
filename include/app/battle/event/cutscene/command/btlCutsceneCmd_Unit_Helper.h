@@ -106,3 +106,7 @@ struct CutsceneCmd_Unit_plane_40_t
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_plane_40_t, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane_40_t, unk0, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_plane_40_t, m_pArea, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitPlaneData HIDDEN;
+}

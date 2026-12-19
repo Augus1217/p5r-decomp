@@ -35,3 +35,8 @@ OFFSET_ASSERT(hh::needle::RsdxMemoryBlock, m_Size, 24);
 OFFSET_ASSERT(hh::needle::RsdxMemoryBlock, m_unk1c, 28);
 OFFSET_ASSERT(hh::needle::RsdxMemoryBlock, m_pBuffer, 32);
 OFFSET_ASSERT(hh::needle::RsdxMemoryBlock, m_pNext, 40);
+
+extern "C" {
+extern u32 s_HeapIds[4] HIDDEN;
+extern void *needleRsdxMemoryBlockVtable HIDDEN;
+}

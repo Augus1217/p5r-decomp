@@ -14,6 +14,7 @@ void gfdEPLPolygonCircleBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f
 void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdEPLPolygonCircleAllocNull(void);
 void gfdEPLPolygonCircleReleaseNull(void *pJob);
+extern s64 gfdEPLPolygonCircleResTable[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -17,6 +17,7 @@ utlListNodeWork_s *sprImageManagerGetTailNode(u32 a1);
 s64 fclImageSetPlayParams(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 fclImageCheckAnimEnd(s64 a1);
 s32 fclImageGetPlayCount(s64 a1);
+extern u64 sprImageManagerUid HIDDEN;
 #ifdef __cplusplus
 }
 #endif

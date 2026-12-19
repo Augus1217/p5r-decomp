@@ -688,6 +688,8 @@ void fldCaptureUpdate_2(fldCaptureTexture *a0, long double a1);
 u64 *fldDrawTaskSubmit(fldDrawTaskWork *a0, f32 a1, u32 a2, char *a3, u32 a4);
 s64 fldDrawStateSet(void);
 gfdName *fldWipeParallelLoad(gfdName **ppWork, long double arg);
+extern void(*fldWipeMorganaDrawFn)(s64, s16 *) HIDDEN;
+extern void *fldWipeRes HIDDEN;
 #ifdef __cplusplus
 }
 #endif

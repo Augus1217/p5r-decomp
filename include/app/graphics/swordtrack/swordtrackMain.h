@@ -109,6 +109,8 @@ void swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *pOut);
 void swordtrackMainGetTableValue(swordtrackMainIndex *a0, void *pOut);
 s64 ListDestructor(s64 a1);
 sprState *sprStateInit(sprState *a0);
+extern s64(*swordtrackMainStateInit)(void *) HIDDEN;
+extern void(*swordtrackMainListFree)(void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

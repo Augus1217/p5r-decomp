@@ -322,6 +322,7 @@ u64 *fldResultUpdate(fldResultSession *a0, s16 a1, f32 a2);
 void fldResultDraw_0(s64 pRender, fldResultDrawParams *pResult);
 void fldWipeFlightSprDestroy(sprWork_s **ppSpr);
 bool fldResultIsShown(fldResultHeader *a0);
+extern u32 FLD_RESULT_COLORS[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

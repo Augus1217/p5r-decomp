@@ -47,6 +47,7 @@ s32 sprFileAddFromData(s64 path, s64 data, u32 size);
 char sprFileCheckAddFile(u32 a_HandleID);
 s32 sprFileReference(u32 a_HandleID);
 s32 sprFileDelete(u32 a_HandleID);
+extern u64 s_ManagerUID__sprFile HIDDEN;
 #ifdef __cplusplus
 }
 #endif

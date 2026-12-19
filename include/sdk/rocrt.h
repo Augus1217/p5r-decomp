@@ -14,6 +14,7 @@ void game_2F0(s64 a0, u64 a1, u64 a2);
 s64 nndetailRoGetRoDataStart(void);
 s64 nndetailRoGetRoDataEnd(void);
 void __nnDetailNintendoSdkRuntimeObjectFile(s64 a0);
+extern const char *gameKeyHelpTypeTablePtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

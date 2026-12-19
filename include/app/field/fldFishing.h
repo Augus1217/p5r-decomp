@@ -744,6 +744,36 @@ s32 subGetWeatherIndex(s64 a1);
 bool fldFishingCheckEntryTypes(fldFishingSceneState *a0);
 void fldFishingFishInit(fldFishingSceneNode *a0, fldFishingSceneMesh *a1, s32 a2);
 s32 fldFishingFishSlotUpdate(fldFishingSceneNode *a0);
+extern fldMinigameFishBaitRecord royalMinigameFishEplBaitData HIDDEN;
+extern fldMinigameCastRecord royalMinigameFishEplCastData HIDDEN;
+extern fldMinigameFishHookRecord royalMinigameFishEplHookData HIDDEN;
+extern fldMinigameFishBiteRecord royalMinigameFishEplBiteData HIDDEN;
+extern fldMinigameFishReelRecord royalMinigameFishEplReelData HIDDEN;
+extern fldFishEplSplash royalMinigameFishEplSplashData HIDDEN;
+extern fldFishEplRipple royalMinigameFishEplRippleData HIDDEN;
+extern fldFishEplWave royalMinigameFishEplWaveData HIDDEN;
+extern fldFishEplCatch royalMinigameFishEplCatchData HIDDEN;
+extern fldFishEplMiss royalMinigameFishEplMissData HIDDEN;
+extern fldFishEplGlow royalMinigameFishEplGlowData HIDDEN;
+extern fldFishEplSpark royalMinigameFishEplSparkData HIDDEN;
+extern fldFishEplBubble royalMinigameFishEplBubbleData HIDDEN;
+extern fldFishEplStream royalMinigameFishEplStreamData HIDDEN;
+extern fldFishEplFlash royalMinigameFishEplFlashData HIDDEN;
+extern fldFishEplShine royalMinigameFishEplShineData HIDDEN;
+extern fldFishEplSmall royalMinigameFishEplSmallData HIDDEN;
+extern fldFishEplMedium royalMinigameFishEplMediumData HIDDEN;
+extern char royalMinigameFishEplLargeData[42] HIDDEN;
+extern fldFishEplRare royalMinigameFishEplRareData HIDDEN;
+extern fldFishEplBoss royalMinigameFishEplBossData HIDDEN;
+extern fldFishEplResult royalMinigameFishEplResultData HIDDEN;
+extern f32 SUB_PARTICLE_RANGE_MAX[3] HIDDEN;
+extern f32 SUB_PARTICLE_RANGE_MIN[3] HIDDEN;
+extern f32 subDefaultFloats[8] HIDDEN;
+extern u32 subWeatherIconIds[6] HIDDEN;
+extern const char *subNameString;
+extern fldSubState subState;
+extern void *gameCounterData HIDDEN;
+extern void *subFullscreenKey HIDDEN;
 #ifdef __cplusplus
 }
 #endif

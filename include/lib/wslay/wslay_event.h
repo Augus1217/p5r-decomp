@@ -98,6 +98,7 @@ s32 wslay_event_get_close_received(wslay_event_context *a0);
 s32 wslay_event_get_close_sent(wslay_event_context *a0);
 s32 wslay_extra_byteswap16(u32 a1);
 s32 wslay_extra_byteswap32(u32 a1);
+extern u8 nnwebsocket_utf8_dfa[364] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -17,6 +17,7 @@ void criAtomCueParameterPool_Finalize(void);
 CriAtomCueParameterTag *criAtomCueParameterPool_GetCueParameter(void);
 void criAtomCueParameterPool_SetFreeCueParameter(CriAtomCueParameterTag *a0);
 s64 criAtomCueParameterPool_SetWorkArea(u64 work);
+extern f32 CRIATOM_CUE_PARAM_LIMIT HIDDEN;
 #ifdef __cplusplus
 }
 #endif

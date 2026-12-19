@@ -429,3 +429,10 @@ typedef struct btlSmartPointerLinkNode_tag
 SIZE_ASSERT(btlSmartPointerLinkNode, 16);
 OFFSET_ASSERT(btlSmartPointerLinkNode, unk0, 0);
 OFFSET_ASSERT(btlSmartPointerLinkNode, pNext, 8);
+
+extern "C" {
+extern const char *btlBossVtableBase HIDDEN;
+extern void *btlBossEffectSlotA;
+extern void *btlBossEffectSlotB HIDDEN;
+extern gfw::Effect *btlBossUiEnemyEffect HIDDEN;
+}

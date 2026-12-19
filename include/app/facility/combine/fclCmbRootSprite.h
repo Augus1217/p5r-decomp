@@ -978,6 +978,22 @@ void fclCmbDrawSprite(u32 a0, char a1, long double a2, long double a3, long doub
 void fclSpriteDrawBlendArgs(u32 a0, char a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, f32 a8, f32 a9, f32 *a10, sprWork_s *a11, s32 a12, s32 a13, u32 a14);
 s64 fclSpriteDrawBlendThunk(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, long double a8, long double a9, long double a10, long double a11, long double a12, long double a13, long double a14, long double a15, long double a16, long double a17);
 s64 fclSpriteDrawStencilMasked(u32 a1, sprWork_s *a2, s32 a3, s32 a4, s32 a5, u32 a6, long double a7, long double a8, long double a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, f32 a15, f32 a16);
+extern fclMsPanelAnimTarget fclCmbRootModelParamTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelAnimTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelPosTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelScaleTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelColorTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelBoneTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelMotionTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelFrameTable HIDDEN;
+extern fclMsPanelAnimTarget fclCmbRootModelTimingTable HIDDEN;
+extern s32 fclCmbRootListCounts[3] HIDDEN;
+extern f32 fclCmbRootListDelays[15] HIDDEN;
+extern f32 fclCmbRootAnimScales[35] HIDDEN;
+extern u32 fclCmbRootRenderStateIds[8] HIDDEN;
+extern u64 fclCmbRootLayerParams[7] HIDDEN;
+extern const char *fclCmbStencilMeshNames[3] HIDDEN;
+extern fclCmbMuiLoadList *fclCmbRootLoadList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

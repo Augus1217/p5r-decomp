@@ -9,6 +9,7 @@ extern "C" {
 void ResrcBltInitialize(void);
 appResrcBltHold *ResrcBltObjectCreate(s32 a0, u16 a1);
 void ResrcBltObjectDestroy(appResrcBltHold *pObject);
+extern u32 resrcBltMutex[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

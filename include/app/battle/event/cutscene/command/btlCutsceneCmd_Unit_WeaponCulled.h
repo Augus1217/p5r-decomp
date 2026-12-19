@@ -40,3 +40,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, m_List1Head, 128);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, m_List1Tail, 136);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, m_List1Count, 144);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_WeaponCulled, m_FlagsC, 148);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitWeaponCulledData HIDDEN;
+}

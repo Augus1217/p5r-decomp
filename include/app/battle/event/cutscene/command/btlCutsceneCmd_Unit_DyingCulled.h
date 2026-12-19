@@ -84,3 +84,7 @@ typedef struct btlCutsceneUnitDyingSmartLink_tag
 SIZE_ASSERT(btlCutsceneUnitDyingSmartLink, 16);
 OFFSET_ASSERT(btlCutsceneUnitDyingSmartLink, unk0, 0);
 OFFSET_ASSERT(btlCutsceneUnitDyingSmartLink, pNode, 8);
+
+extern "C" {
+extern const char *gameCutsceneCmdUnitLabel HIDDEN;
+}

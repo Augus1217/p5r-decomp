@@ -47,4 +47,5 @@ OFFSET_ASSERT(btlGuiSpriteState, state, 26);
 
 extern "C" {
 s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0);
+extern const char *btlGuiSpriteVtblRef HIDDEN;
 }

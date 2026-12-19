@@ -112,6 +112,8 @@ u32 *cmpSkillObjTaskFree(void *a1);
 s64 cmpSkillObjGetTypeInfo(void);
 f32 cmpCurveSample(s64 a0, cmpCurve *a1);
 void cmpFitNodeToCamera(cmpFitNode *a0);
+extern const char *cmpSkillObjTypeName;
+extern void *cmpSkillObjTypeInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

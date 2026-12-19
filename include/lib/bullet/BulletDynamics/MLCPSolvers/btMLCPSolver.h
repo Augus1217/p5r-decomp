@@ -838,4 +838,6 @@ void bulletContactSolveRow(s64 world, s64 row, bulletContactState *stateA, bulle
 void bulletSlotApplyImpulse(bulletSlotTable *table, bulletSlotSet *set, bulletSlotBody *bodyA, bulletSlotBody *bodyB, bulletSlotScale *scale, bulletSlotFlags *flags);
 void bulletWorldStep(s64 world, bulletWorldState *state, bulletRigidFlags *flags);
 f32 bulletSolverIterate(bulletRandomState *solver, char flags, s64 a3, s64 a4, s64 a5, s64 a6, u64 **a7, s32 iterations, s64 info);
+extern void(*bulletRigidBodyDtor)(s64) HIDDEN;
+extern bulletStaticRigidBody_t bulletStaticRigidBody HIDDEN;
 }

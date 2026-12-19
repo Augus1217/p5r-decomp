@@ -13,6 +13,7 @@ s64 appDisconnectDispTaskStart(void);
 s64 cmpConfigTaskUpdate(gfdTask *a0);
 s64 khFontTestFreeTaskWork(gfdTask *a0);
 void khFontTestResetNewsPaperState(void);
+extern btlNetLoginRecord btlNetLoginState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

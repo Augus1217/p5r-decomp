@@ -723,6 +723,10 @@ s64 itfBustupRequestHide(s64 a1);
 s64 itfBustupStop(s64 a1);
 s64 itfBustupIsHideDone(s64 a1);
 void itfBustupSetEnable(s64 a1);
+extern u64 itfBustupFileIds[50] HIDDEN;
+extern u32 ITF_MSG_BUSTUP_TEXTURE_FLAGS[7] HIDDEN;
+extern u64 ITF_MSG_BUSTUP_ENTRY_INDICES[9] HIDDEN;
+extern void(*itfMsgBustupDrawCallback)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

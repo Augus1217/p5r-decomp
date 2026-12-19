@@ -198,6 +198,21 @@ s64 msnMypGetEntryData(s64 a1);
 s32 khDataGetEntryCount(void);
 s64 testMenuDraw(s64 a1);
 s32 khDataGetEntryKind(s64 a1);
+extern s16 subMypListIndexTable[4] HIDDEN;
+extern s16 cmpStampPanelLayoutIndices[4] HIDDEN;
+extern s16 cmpStampPanelAreaSpriteIds[6] HIDDEN;
+extern f32 cmpStampPanelLayoutStart[9] HIDDEN;
+extern f32 cmpStampPanelLayoutEnd[8] HIDDEN;
+extern s16 subVideoListIndexTable[13] HIDDEN;
+extern s16 msnMypIndexTable[19] HIDDEN;
+extern s16 cmpStampPanelBounds[50] HIDDEN;
+extern s32 fldSelectColorOriginAX[0] HIDDEN;
+extern s64 subMypTableData[0] HIDDEN;
+extern void *gameVideoInfoData HIDDEN;
+extern void *msnItemTablePtr HIDDEN;
+extern msnRoyalMypalaceTableHeader royalMypalaceMsnData HIDDEN;
+extern subMypListTableHeader subMypListData HIDDEN;
+extern msnRecordTableHeader msnRecordTableData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

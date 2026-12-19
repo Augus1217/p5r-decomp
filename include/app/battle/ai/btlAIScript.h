@@ -34,3 +34,7 @@ OFFSET_ASSERT(btl::ai::Script, m_pScriptData, 392);
 OFFSET_ASSERT(btl::ai::Script, m_pFilename, 400);
 OFFSET_ASSERT(btl::ai::Script, m_scrState, 408);
 OFFSET_ASSERT(btl::ai::Script, m_loadSet, 412);
+
+extern "C" {
+extern const char *btlAIScriptVtable HIDDEN;
+}

@@ -128,6 +128,8 @@ u32 *cmpObjectGroupDelete(cmpObjectGroup *a1);
 #else
 u32 *cmpObjectGroupDelete(void *a1);
 #endif
+extern s64 cmpSystemMenuVtblInfo[2];
+extern s64 *cmpSystemMenuObjectVtbl[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

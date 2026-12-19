@@ -29,6 +29,11 @@ CriAtomPlayerTag *criAtomPlayer_CreateRawPcmPlayer(u32 *a0, char *a1, s32 a2);
 s64 criAtomPlayer_SetRawPcmFormatUnsafe(s64 a0, s32 a1, s32 a2, s32 a3);
 void criAtom_Initialize_0(void);
 void criAtom_Finalize(void);
+extern s32(*criAtomExRng_calcWorkSizeFunc)(void) HIDDEN;
+extern void *(*criAtomExRng_createFunc)(u64, u64) HIDDEN;
+extern s64(*criAtomExRng_destroyFunc)(u64) HIDDEN;
+extern s32(*criAtomExRng_generateFunc)(u64, u64, u64) HIDDEN;
+extern s64(*criAtomExRng_setSeedFunc)(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

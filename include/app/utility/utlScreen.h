@@ -41,6 +41,7 @@ void utlScreenDrawQuadOutline(s32 a0, s32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f3
 s64 utlScreenDrawPolyline(s64 a1, void *a2, s64 a3, s64 a4, s64 a5, f32 a6);
 void utlRectDrawFullScreen(s64 a0, long double a1);
 void utlScreenDrawPrimRect(s64 a1, u32 a2, u32 a3, u32 a4, s32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+extern utlColorTableEntry needleObjectPoolDesc HIDDEN;
 #ifdef __cplusplus
 }
 #endif

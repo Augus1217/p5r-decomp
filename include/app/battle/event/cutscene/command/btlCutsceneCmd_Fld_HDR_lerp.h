@@ -64,3 +64,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_End, 120);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_unk7c, 124);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_Enable, 128);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Fld_HDR_lerp, m_unk81, 129);
+
+extern "C" {
+extern const char *btlCutsceneCmdFldHdrIData HIDDEN;
+}

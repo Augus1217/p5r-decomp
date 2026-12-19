@@ -33,6 +33,19 @@ void appShutdownStub(void);
 void appOnIdleStub(void);
 void gameSequenceUpdateNop(void);
 void gameSequenceKeysUpdateNop(void);
+extern const char *DAT_FIRST_NAMES[11] HIDDEN;
+extern const char *DAT_SECOND_NAMES[11] HIDDEN;
+extern const char *datGlobalLangStrings[11] HIDDEN;
+extern appNameEntry appNameEntryTable;
+extern char datFirstNameBuf[20] HIDDEN;
+extern char datSecondNameBuf[20] HIDDEN;
+extern char gameHeroNameDic[25] HIDDEN;
+extern char datFullNameBuf[40] HIDDEN;
+extern char datFormatNameBuf[103] HIDDEN;
+extern appDbgLoudness appDbgLoudnessTask HIDDEN;
+extern appDbgLoudnessPos_t appDbgLoudnessPos HIDDEN;
+extern appDbgLoudness gameMenuRectState HIDDEN;
+extern appDbgSpeakerPos gameMenuRectPos HIDDEN;
 #ifdef __cplusplus
 }
 #endif

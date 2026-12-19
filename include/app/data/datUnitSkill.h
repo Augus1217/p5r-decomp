@@ -27,6 +27,10 @@ s64 datUnitGetMaterialValue(s64 a1);
 s64 datUnitGetSkillcardValue(s64 a1);
 s64 datUnitGetGunValue(s64 a1);
 s64 datTimeFuncCall(u16 a1);
+extern void(*datUnitCallSkillFuncTable[9])(void) HIDDEN;
+extern s64(*datUnitCallEquipFuncTable[9])(u16) HIDDEN;
+extern s64(*datUnitCallResultFuncTable[9])(u16) HIDDEN;
+extern s64(*datTimeFuncTable[9])(u16) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

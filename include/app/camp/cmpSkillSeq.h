@@ -52,6 +52,7 @@ extern "C" {
 s64 cmpSkillSequence(s32 *a0, u8 *a1, cmpSkillSeqWork *a2, cmpSkillSeqStateRef *a3);
 s64 cmpSkillSeqUseSkill(s32 *result, u16 playerId, _cmp_skill_draw_type *draw);
 char cmpExecSkill(s16 userIdx, s16 tgtIdx, s32 listNum, _cmp_skill_draw_type *skill_menu);
+extern u32 CMP_SKILL_SEQ_SOUND_TABLE[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

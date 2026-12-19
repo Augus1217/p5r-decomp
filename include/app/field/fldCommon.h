@@ -264,6 +264,30 @@ void *fldTBoxItemSlotGetEntry(u32 index);
 s64 fldNpcRefGetRandomEntry(void);
 s64 fldTBoxItemDefGetEntry(s64 a1);
 void *fldGetEnemyLayoutTable(void);
+extern s64 FLD_RISK_METER_CMN_INDEX_TABLE[0] HIDDEN;
+extern fldCmnDngFilterPair_t fldCmnDngFilterPair HIDDEN;
+extern fldBGObjResetPair FLD_RISK_METER_CMN_BLOCK HIDDEN;
+extern s64 fldDngFilterParam HIDDEN;
+extern s64 fldDngFilterScale HIDDEN;
+extern s64 fldDngFilterOffset HIDDEN;
+extern void *fldLocalGameDataBase HIDDEN;
+extern void *fldFieldInfoData HIDDEN;
+extern u8 *fldSchObjData HIDDEN;
+extern u8 *fldEnemyLayoutData HIDDEN;
+extern u8 *fldCmnTable HIDDEN;
+extern u8 *fldCmnInfoBlock HIDDEN;
+extern u8 *fldCmnDataHeader HIDDEN;
+extern u8 *fldCmnParamBlob HIDDEN;
+extern u8 *fldCmnFlagBlock HIDDEN;
+extern u8 *fldCmnData HIDDEN;
+extern u8 *fldCmnEntryBlock HIDDEN;
+extern fldCmnDataEntry fldCmnDataMajorTableA HIDDEN;
+extern u8 *fldTBoxItemSlotTable HIDDEN;
+extern u8 *fldCmnEntryData HIDDEN;
+extern void *fldNpcRefTable HIDDEN;
+extern void *fldTBoxItemDefTable HIDDEN;
+extern u8 *fldCmnRestItemTable HIDDEN;
+extern fldLocalRangeBounds fldCmnDataMajorTableB HIDDEN;
 #ifdef __cplusplus
 }
 #endif

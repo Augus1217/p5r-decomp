@@ -269,6 +269,8 @@ u32 datUnitAddRef(datUnit *pUnit);
 datUnit *datUnitClone(datUnit *pSrc);
 s32 datUnitIsBoss(datUnit *a1);
 s32 datUnitGetFusionResult(s64 a1, s64 a2, s64 a3);
+extern datUnitSupportTableRecord datUnitSupportTable HIDDEN;
+extern datAffectSupport_t DAT_AFFECT_SUPPORT_ID_TABLE HIDDEN;
 #ifdef __cplusplus
 }
 #endif

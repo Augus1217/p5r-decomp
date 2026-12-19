@@ -287,4 +287,6 @@ OFFSET_ASSERT(btlInfoSupportUpdateTask, m_pTaskNode, 24);
 extern "C" {
 void btlShuffleSlotTable(btlGuiChallengeLayout *a0, s32 a1);
 void btlSetCounterDigits(btlGuiChallengeLayout *a0, s32 a1, char a2, char a3);
+extern const char *btlGuiChallengeListAVtblRef HIDDEN;
+extern const char *btlGuiChallengeListBVtblRef HIDDEN;
 }

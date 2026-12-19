@@ -109,4 +109,5 @@ OFFSET_ASSERT(btlGuiDamageMatrix, col3W, 60);
 
 extern "C" {
 void btlCutsceneMultiplyMatrix4(btlGuiDamageMatrix *a0, btlGuiDamageMatrix *a1, f32 *pResult);
+extern const char *btlCutsceneCmdCamOrbitVtblRef HIDDEN;
 }

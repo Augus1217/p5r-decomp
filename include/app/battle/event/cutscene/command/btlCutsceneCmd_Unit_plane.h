@@ -69,3 +69,7 @@ typedef struct btlCutsceneCmdEnvBrightStandstillArg_tag
 SIZE_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, 196);
 OFFSET_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, unk0, 0);
 OFFSET_ASSERT(btlCutsceneCmdEnvBrightStandstillArg, brightOffset, 192);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvBrightImmediateData HIDDEN;
+}

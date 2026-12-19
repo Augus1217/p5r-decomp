@@ -209,4 +209,8 @@ void gfdDeviceSaveVectorGrow(gfdHizSurfaceSet *a0);
 s64 nxFsSaveDataRequestDestroy(s64 a1);
 s32 nxFsMountSaveData(gfdSaveDataHandle *a0, nxFsMountSave *a1);
 void nxFsJoinSavePath(u8 *a1, u8 *a2, s64 a3);
+extern u32 NXFS_SAVE_ORDER_TABLE[8] HIDDEN;
+extern void(*gfdRainTextureResourceVtable[3])(void) HIDDEN;
+extern s64(*gfdRainTextureStreamVtable[2])(void *) HIDDEN;
+extern s64(*gameMenuBufferVtable[2])(void *) HIDDEN;
 }

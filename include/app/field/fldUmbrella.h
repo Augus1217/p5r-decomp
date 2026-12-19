@@ -450,6 +450,9 @@ void fldDrawOverlaySprites(fldOverlay *a0);
 f32 fldDrawOverlayStrip(fldOverlayView *a0);
 void takeuchiSceneTestUpdateTask(fldUmbrellaScene *a0, long double a1);
 gfdNode *fldEffectMeshRelease(fldMeshNode *a0);
+extern f32 FLD_UMBRELLA_SCALES[3] HIDDEN;
+extern u32 fldOverlayColorTable[12] HIDDEN;
+extern void(*fldUmbrellaDrawCallback)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -61,3 +61,7 @@ OFFSET_ASSERT(btlCutscenePackageObject, unk0, 0);
 OFFSET_ASSERT(btlCutscenePackageObject, pResrcUnit, 232);
 OFFSET_ASSERT(btlCutscenePackageObject, unkf0, 240);
 OFFSET_ASSERT(btlCutscenePackageObject, bResrcAttached, 256);
+
+extern "C" {
+extern const char *btlCutsceneFldObjAnimVtableBase HIDDEN;
+}

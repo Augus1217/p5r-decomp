@@ -740,6 +740,19 @@ s64 fldPanelAssistTaskStart(gfdTask *a1);
 s64 fldPanelAssistUpdate(gfdTask *a1);
 void fldObjSetFlag(fldObjFlag_t *a0);
 s64 fldPanelAssistApplyState(fldMoveSet *a0, s64 a1);
+extern f32 fldPanelLockOnRingScales[2] HIDDEN;
+extern f32 fldPanelRoadmapYOffsets[8] HIDDEN;
+extern f32 fldPanelRandWeightTbl[11] HIDDEN;
+extern f32 FLD_RISK_METER_GAUGE_OFFSETS[9] HIDDEN;
+extern u16 fldPartyPcIds[6] HIDDEN;
+extern u64 fldPanelAssistFuncTable[13] HIDDEN;
+extern u16 fldRiskMeterStripIndices[33] HIDDEN;
+extern const char *fldPanelAssistName;
+extern void *fldPanelSelectButtonData HIDDEN;
+extern void *fldOkButtonEntry HIDDEN;
+extern void *fldCancelButtonEntry HIDDEN;
+extern void *fldOkNameEntry HIDDEN;
+extern void *fldCancelNameEntry HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -132,6 +132,15 @@ OFFSET_ASSERT(needleGfxDevice, flags, 728);
 OFFSET_ASSERT(needleGfxDevice, unk2dc, 732);
 OFFSET_ASSERT(needleGfxDevice, memorySize, 736);
 
+extern "C" {
+extern void *needleDrawSlot0;
+extern void *nxNvnCommandBufferInitialize;
+extern void *needleDrawSlot1;
+extern void *nxNvnCommandBufferAddCommandMemory;
+extern void *nxNvnCommandBufferAddControlMemory;
+extern void *needleDrawSlot2;
+}
+
 namespace hh { namespace needle { s32 nxGfxBufferResourceCreate(s64 a0, needleBufferDesc *a1, u64 *a2, needleResource **a3); } }
 namespace hh { namespace needle { u64 *ProcessDrawCommand(needleDrawCommand *a0, s64 a1, char a2); } }
 namespace hh { namespace needle { void SetupGfxDeviceState(needleGfxDevice *a0, needleGfxSetupInfo *a1, char a2); } }

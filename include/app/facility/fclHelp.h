@@ -79,6 +79,10 @@ s32 fclHelpDrawRotate_SetStep(f32 x, f32 y, f32 z, u32 rgba, f32 rot, s32 style,
 s64 fclHelpDrawItemFontEx(u32 a0, s32 a1, s32 a2, s32 a3, u32 a4, fclHelpItemFontPos *a5, f32 a6, f32 a7, long double a8);
 s64 fclHelpQueueItemFontTask(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f32 a8, f32 a9, f32 a10);
 void fclHelpDrawItemFontTask(s64 a0, fclHelpItemFontTask *a1, f64 a2, f64 a3, long double a4);
+extern u32 fclHelpCategoryStatus[8] HIDDEN;
+extern u32 fclHelpIndexStatus[15] HIDDEN;
+extern u32 fclWeaponIndexStatus[15] HIDDEN;
+extern s32 gMsgStatusID[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

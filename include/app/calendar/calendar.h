@@ -99,6 +99,15 @@ s32 cldGetDayFlags(s64 a1);
 s32 cldSchedulerTaskUpdate(gfdTask *a0, f32 a1);
 s32 cldTaskDestroy(gfdTask *a0);
 s32 cldTaskNoop(void);
+extern u8 lunarAge_MonthValue[12] HIDDEN;
+extern s32 dayMaxTbl[12] HIDDEN;
+extern u32 CLD_WEEK_BIT_TABLE[7] HIDDEN;
+extern u32 CLD_DAY_BIT_TABLE[7] HIDDEN;
+extern u64 cldWeatherSlots[5] HIDDEN;
+extern char cldStackWork[0] HIDDEN;
+extern u8 cldWeatherStackCount HIDDEN;
+extern void *__cldWork HIDDEN;
+extern cldUniformState_t cldUniformState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

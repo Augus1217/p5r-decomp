@@ -16,6 +16,8 @@ s32 criAtomExDspRack_GetBusNoFromId(u32 a0, u32 a1);
 s64 criAtomEx_GetAisacControlValue(s32 player, u16 control, u32 *value);
 s32 criAtomEx_GetBusNameOfCurrentDspBusSetting(u32 a0, u64 *a1);
 f32 criAtomEx_GetInterpolatedDspBusVolume(u32 dspBusSetting, u16 busIndex, f32 *volumes, s64 workBuf, f32 ratio);
+extern f32 CRIATOMEX_DSP_BUS_EPSILON HIDDEN;
+extern s64 g_cri_atom_ex_dsp_bus_settings[128] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

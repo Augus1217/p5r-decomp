@@ -39,6 +39,20 @@ void *fclShopBaseGetSpecialTable(void);
 u32 fclShopBaseGetDefaultItemId(void);
 s64 fclShopBaseGetTableEntry(s64 a1);
 s32 fclShopBaseGetTableFlag(s64 a1);
+extern u32 fclCmbCommonDataIndices[9] HIDDEN;
+extern s64 fclShopBaseTableList[0] HIDDEN;
+extern void *fclShopBaseItemRecords HIDDEN;
+extern void *fclShopBaseSlotRecords HIDDEN;
+extern u8 fclItemIdListTable[8] HIDDEN;
+extern u8 fclHiddenItemRangeTable[8] HIDDEN;
+extern u8 fclHelpFlagTable[8] HIDDEN;
+extern void *fclShopBaseBookBonusTable HIDDEN;
+extern void *fclShopBaseCardTradeTable HIDDEN;
+extern void *fclMaterialTradeTable HIDDEN;
+extern void *fclShopBaseCostumeLineupTable HIDDEN;
+extern void *fclShopBaseSpecialTable HIDDEN;
+extern void *fclShopBaseDefaultTable HIDDEN;
+extern void *fclShopBaseTradeRecords HIDDEN;
 #ifdef __cplusplus
 }
 #endif

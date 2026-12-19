@@ -396,6 +396,11 @@ s64 appKeysGetResultCode(s64 a1);
 gfdTaskHandle *j_appSystemSaveDataReadStart(void);
 s64 appKeysGetResultCodeAlt(s64 a1);
 void appStorageClearData(void);
+extern u32 appKeysResultCodes[3] HIDDEN;
+extern s64(*memcardProcPoll)(s64) HIDDEN;
+extern s64(*memcardProcResult)(s64) HIDDEN;
+extern s64(*memcardProcResultAlt)(s64) HIDDEN;
+extern void *appStorage HIDDEN;
 #ifdef __cplusplus
 }
 #endif

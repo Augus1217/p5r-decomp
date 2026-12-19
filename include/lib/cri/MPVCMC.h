@@ -12,6 +12,7 @@ u32 *MPVCMC_SetCcnt(void *a0);
 s64 MPVDEC_SaveState(u64 *a0, u64 *a1);
 void MPVHDEC_dummy_func(void);
 void MPVHDEC_Init(void);
+extern s64 criMpv_picFuncTable[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

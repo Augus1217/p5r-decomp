@@ -40,6 +40,9 @@ s32 criFsLoader_SetPrioritySint32(CriFsLoaderObjTag *a0, s32 a1);
 s32 criFsLoader_SetReadUnitSize(CriFsLoaderObjTag *a0, s64 a1);
 s64 criFsLoader_InvokeIoCallback(u64 a0, s64 a1, s32 a2, s64 a3, s64 a4, s32 a5);
 s32 crifsloader_task_func(void *a0);
+extern s64(*criFsLoader_allocFunc)(u64, u64) HIDDEN;
+extern s64(*criFsLoader_freeFunc)(u64) HIDDEN;
+extern s64(*criFsLoader_readFunc)(u64, u64, u64, u64, u64, u64, u64, u64, u64, u64, u32) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

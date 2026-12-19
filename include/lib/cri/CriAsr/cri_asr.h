@@ -31,6 +31,8 @@ void *criAsr_GetDescriptor(void);
 const char *criAfxMultiBandsEqualizer_GetName(void);
 const char *criAfx32BandsEqualizer_GetName(void);
 s32 criAfxMultiBandsEqualizer_CalculateWorkSize(f32 **a0);
+extern u64 criAsr_interfaces[278] HIDDEN;
+extern s32 criAsr_interface_count HIDDEN;
 #ifdef __cplusplus
 }
 #endif

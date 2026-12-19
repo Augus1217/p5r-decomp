@@ -80,6 +80,7 @@ s64 cmpMiscGetSkillAddExTaskType(void);
 u16 *cmpMiscStableSortU16(u16 *result, u16 *a1, s64 a3, u64 a4, cmpMiscU16Pair *a5, s64 a6);
 u16 *cmpMiscSortU16ToBuffer(u16 *a0, u16 *a1, s64 a2, u64 a3, cmpMiscU16Pair *a4);
 u16 *cmpMiscMergeU16InPlace(u16 *result, u16 *a1, char *a3, s64 a4, s64 a5, s64 a6, u16 *a7, s64 a8);
+extern s64 cmpMiscSkillAddExHandleVtbl[2];
 #ifdef __cplusplus
 }
 #endif

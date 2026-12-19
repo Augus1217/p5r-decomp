@@ -39,7 +39,7 @@ void gfdDeviceDisplaySetMode(gfdDisplayMode *a0);
 s64 gfdDevReturnZero4(void);
 void gfdDevNop6(s64 a0);
 s64 gfdDevReturnZero5(void);
-s64 gfdDevReturnZero6(void);
+s32 gfdDevReturnZero6(void);
 #ifdef __cplusplus
 }
 #endif

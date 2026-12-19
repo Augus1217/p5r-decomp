@@ -118,3 +118,7 @@ OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, field_8, 8);
 OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, unk10, 16);
 OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, pNode, 64);
 OFFSET_ASSERT(btlCutsceneCmdCamUpshotTarget, value, 72);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamUpshotData HIDDEN;
+}

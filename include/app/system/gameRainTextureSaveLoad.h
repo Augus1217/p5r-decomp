@@ -192,6 +192,12 @@ void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask *a0, fldSaveMessageMode
 void fldStringFormat(char *pBuf, const char *pFmt, ...);
 s64 fldCallMemberFunc(s64 a0, char **a1, void *a2);
 void fldSaveTaskDefaultUpdate(u32 *x1_0, s64 a1);
+extern s64(*gameRainTextureSaveLoadHandler)(s64, char **, void *) HIDDEN;
+extern void(*gameRainTextureSaveLoadFinish)(void) HIDDEN;
+extern void(*gameRainTextureStartHandler)(void) HIDDEN;
+extern void(*appDeviceSaveLoadCallbackMode1)(void) HIDDEN;
+extern void(*appDeviceSaveLoadCallbackMode0)(void) HIDDEN;
+extern void(*appDeviceSaveLoadCallbackMode2)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

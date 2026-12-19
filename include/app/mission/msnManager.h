@@ -13,6 +13,7 @@ s32 msnScript_MISSION_START(void);
 s32 msnScript_MISSION_START_SYNC(void);
 s32 msnScript_MISSION_END(void);
 s32 msnScript_MISSION_SCRIPT_EXEC(void);
+extern u64 s_TaskUID__msnManager HIDDEN;
 #ifdef __cplusplus
 }
 #endif

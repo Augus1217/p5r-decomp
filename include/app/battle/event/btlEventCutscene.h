@@ -119,4 +119,5 @@ OFFSET_ASSERT(btlEventCutsceneUpdateState, unk27, 39);
 extern "C" {
 void btlEventCutsceneForwardExecute(btlEventCutsceneRef *a0);
 void btlEventCmdDataSetupEntry(btlEventCmdDataRef *a0, s64 a1);
+extern const char *btlEventCutsceneClassPtr HIDDEN;
 }

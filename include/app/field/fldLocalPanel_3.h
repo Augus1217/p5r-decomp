@@ -200,6 +200,7 @@ void fldPanelRequestExit(fldPanelMsgWindow *a0);
 void fldPanelRequestExitRapid(fldLocalPanelView *a0);
 u32 fldHitValueGet(u8 index);
 void fldEffectInit(fldEffectInitParticle *a0);
+extern u32 fldHitValueTable[14] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

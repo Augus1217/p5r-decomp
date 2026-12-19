@@ -1052,6 +1052,15 @@ s64 itfMsgDrawEffect(f32 a1);
 void itfOverlayPosSet(itfPosition *a0);
 s64 frFontItfNoop(void);
 itfMsgRequest *itfMsgProcedureClose(s64 msgId);
+extern u8 ITF_MSG_WINDOW_ANIM_PARAMS[160] HIDDEN;
+extern itfMesManagerBaseYValue itfMesManagerBaseY HIDDEN;
+extern itfMesManagerBaseXValue itfMesManagerBaseX HIDDEN;
+extern itfMesManagerOffsetYValue itfMesManagerOffsetY HIDDEN;
+extern itfMesScaleX itfMesManagerScaleX HIDDEN;
+extern itfMesScaleY itfMesManagerScaleY HIDDEN;
+extern itfMesCursorPos itfMesManagerCursor HIDDEN;
+extern itfMesBaseOffset itfMesManagerScaleFactor HIDDEN;
+extern char itfMesManagerEntries[7052] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

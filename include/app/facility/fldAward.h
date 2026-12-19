@@ -1298,6 +1298,15 @@ void subMypCmnWindowClose(void);
 s64 khFontTestSetSwitchCursor(s64 a1);
 void subMypCmnWindowSetScrollDir(s16 scrollDir);
 s64 subMypCmnWindowGetPanelState(fldPair *a0, f32 *a1, f32 *a2);
+extern u32 subAwardViewerTable[4] HIDDEN;
+extern s32 subAwardLayoutIndexTable[4] HIDDEN;
+extern s32 subAwardSpriteIndexTable[17] HIDDEN;
+extern f32 subAwardScaleTable[7] HIDDEN;
+extern const char *subAwardViewerTaskName;
+extern s32 subAwardSpriteIdTable[6] HIDDEN;
+extern s32 subAwardEffectIndexTable[3] HIDDEN;
+extern void *subAwardResTask HIDDEN;
+extern void *subAwardSwitchTableEnd HIDDEN;
 #ifdef __cplusplus
 }
 #endif

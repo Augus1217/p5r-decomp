@@ -171,3 +171,7 @@ typedef struct btlBossStartCutscene_tag
 SIZE_ASSERT(btlBossStartCutscene, 312);
 OFFSET_ASSERT(btlBossStartCutscene, unk0, 0);
 OFFSET_ASSERT(btlBossStartCutscene, pEntryList, 304);
+
+extern "C" {
+extern void(*btlBossPointerListFreeNode)(s64, u64 *) HIDDEN;
+}

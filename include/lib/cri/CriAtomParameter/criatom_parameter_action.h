@@ -12,6 +12,7 @@ void criAtomParameter2_AddOrSetParameterChange(s64 a0, void **a1, u16 a2, s32 a3
 u64 *criAtomParameter2Heap_FreeList(u64 **head);
 void criAtomParameter2_UpdateActionList(u8 **head, s64 target, s32 time, s32 delta);
 s64 criAtomParameter2_CopyParameterChanges(u64 a0, s64 **a1);
+extern s32 criAtomParameter2_activeCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

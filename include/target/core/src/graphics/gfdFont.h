@@ -32,6 +32,7 @@ void gfdFontSystemInitialize(void);
 void gfdTextureDefaultRelease(void);
 gfdFont *gfdFontCreateSystemFont(u32 type, gfdFontParams *pParams);
 s64 gfdResourceRelease(gfdResourceObject *a0);
+extern gfdTexture *gfdDefaultTexture HIDDEN;
 #ifdef __cplusplus
 }
 #endif

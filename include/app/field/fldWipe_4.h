@@ -400,6 +400,7 @@ bool fldWipeIsDone(fldWipeIdle *a0);
 void fldWipeUpdate(fldWipeUpdateState *a0, u32 a1, f32 a2, char *a3, u32 a4);
 void fldWipeFadeRender(s64 a0, fldWipeFadeParam *a1);
 void fldWipeRelease_0(fldWipeResources *a0);
+extern const char *fldWipeMeshPaths[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

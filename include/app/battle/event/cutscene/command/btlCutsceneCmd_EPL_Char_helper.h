@@ -201,3 +201,7 @@ OFFSET_ASSERT(btlCutsceneEplCharUnitObjectHead, unk0, 0);
 OFFSET_ASSERT(btlCutsceneEplCharUnitObjectHead, unk30, 48);
 OFFSET_ASSERT(btlCutsceneEplCharUnitObjectHead, unk38, 56);
 OFFSET_ASSERT(btlCutsceneEplCharUnitObjectHead, unk48, 72);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvNoiseBlurVtblRef HIDDEN;
+}

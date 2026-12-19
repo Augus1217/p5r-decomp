@@ -15,6 +15,7 @@ void appNoOp(void);
 s32 appReturnZero(void);
 s64 appLicenseListGetTask(void);
 s64 appLicenseListRelease(void);
+extern gfdTask *sequenceObserver HIDDEN;
 #ifdef __cplusplus
 }
 #endif

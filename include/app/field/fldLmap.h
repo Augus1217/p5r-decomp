@@ -2102,6 +2102,40 @@ void fldLmapScrollTargetSet(fldLmapScroll *a0, s32 a1, char a2, s64 a3, char a4)
 void fldPanelRoadmapTweenUpdate(fldPanelRoadmapStep *a0, fldPanelRoadmapTween *a1);
 gfdTexture *fldPanelMapTextureSet(gfdTexture *result, s32 index);
 void fldLmapSpotSetMode(fldLmapSpot *a0, s32 a1, s32 a2);
+extern u32 fldLmapSpotSpriteIds[4] HIDDEN;
+extern f32 fldLmapPosScaleTimes[4] HIDDEN;
+extern u8 fldPanelLmapMarkerFlagTable[36] HIDDEN;
+extern s64 fldLmapAreaTable00Ptr[0] HIDDEN;
+extern u16 fldLmapAreaNodeIndexTable[432] HIDDEN;
+extern u32 fldLmapLineParamA[22] HIDDEN;
+extern u32 fldLmapLineParamB[22] HIDDEN;
+extern fldCollisPoint fldLmapCollisRect0 HIDDEN;
+extern fldCollisPoint fldLmapCollisRect1 HIDDEN;
+extern fldCollisPoint fldLmapCollisRect2 HIDDEN;
+extern fldCollisPoint fldLmapCollisRect3 HIDDEN;
+extern u32 fldLmapSpriteNos[6] HIDDEN;
+extern f32 fldLmapDirWeightsX[3] HIDDEN;
+extern f32 fldLmapDirWeightsY[3] HIDDEN;
+extern u32 fldCountTable[3] HIDDEN;
+extern u32 fldLmapOffsetTable[14] HIDDEN;
+extern const char *fldLmapPlgPath;
+extern const char *fldLmapNodeNameFormats[84] HIDDEN;
+extern void *fldLmapDragAreaSwitchName HIDDEN;
+extern void *fldLmapStationSwitchName HIDDEN;
+extern void *evtTaskInfoName HIDDEN;
+extern void *evtTaskInfoData HIDDEN;
+extern void *evtTaskCancelName HIDDEN;
+extern void *evtTaskCancelData HIDDEN;
+extern void *evtTaskDecideName HIDDEN;
+extern void *evtTaskDecideData HIDDEN;
+extern void *fldLmapUpArrowSwitchName HIDDEN;
+extern void *fldLmapUpArrowSwitchKeys HIDDEN;
+extern void *fldLmapRightArrowSwitchName HIDDEN;
+extern void *fldLmapRightArrowSwitchKeys HIDDEN;
+extern void *fldLmapDownArrowSwitchName HIDDEN;
+extern void *fldLmapDownArrowSwitchKeys HIDDEN;
+extern void *fldLmapLeftArrowSwitchName HIDDEN;
+extern void *fldLmapLeftArrowSwitchKeys HIDDEN;
 #ifdef __cplusplus
 }
 #endif

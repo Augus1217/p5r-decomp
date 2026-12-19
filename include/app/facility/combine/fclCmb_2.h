@@ -250,6 +250,28 @@ s64 fclCmbCpdRegistInputInitSwitch(fclCmbCpdRegistInput *a0, s64 a1);
 u32 *fclCmbCpdAllInputCreate(fclCmbCpdAllInput *a0);
 u32 *fclCmbCellCreateMenu(fclCmbMenuInput *a0);
 s32 fclCmbMiscCheckPersona(s64 a1);
+extern f32 fclCmbCpdViewKeyTable[8] HIDDEN;
+extern f32 fclCmbCpdLrKeyTable[8] HIDDEN;
+extern f32 fclCmbCpdRegistKeyTable[8] HIDDEN;
+extern fclMoneyPanelDrawData_t fclCmbCellMenuView HIDDEN;
+extern fclMoneyPanelDrawData_t fclCmbCellMenuRegist HIDDEN;
+extern fclMoneyPanelDrawData_t fclCmbCellMenuHelp HIDDEN;
+extern void *fclCmbCpdToggleSwitchName HIDDEN;
+extern void *fclCmbCpdToggleSwitchKeys HIDDEN;
+extern void *fclCmbCpdAllSwitchName HIDDEN;
+extern void *fclCmbCpdAllSwitchKeys HIDDEN;
+extern void *fclCmbCpdUpSwitchName HIDDEN;
+extern void *fclCmbCpdUpSwitchKeys HIDDEN;
+extern void *fclCmbCpdDownSwitchName HIDDEN;
+extern void *fclCmbCpdDownSwitchKeys HIDDEN;
+extern void *fclCmbCpdL1SwitchName HIDDEN;
+extern void *fclCmbCpdL1SwitchKeys HIDDEN;
+extern void *fclCmbCpdR1SwitchName HIDDEN;
+extern void *fclCmbCpdR1SwitchKeys HIDDEN;
+extern void *fclCmbCpdSwitchUpName HIDDEN;
+extern void *fclCmbCpdSwitchUpKeys HIDDEN;
+extern void *fclCmbCpdSwitchDownName HIDDEN;
+extern void *fclCmbCpdSwitchDownKeys HIDDEN;
 #ifdef __cplusplus
 }
 #endif

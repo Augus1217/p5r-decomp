@@ -1106,6 +1106,10 @@ s32 sprCrossWordPickRandomTile(s64 a0, sprCrossWordTileSet *a1);
 f32 sprCrossWordInitTileLayout(sprCrossWordLayout *a0);
 void subCrossWordCellDraw(fldCrossWordState *a0, s16 a1, char a2, s16 a3, s32 a4, s32 a5, f32 a6, f32 a7);
 void subCrossWordDrawCell(fldCrossWordState *a0, u16 a1, char a2, s16 a3, s32 a4, s32 a5, f32 a6, f32 a7);
+extern sprStringRecord sprCrossWordHandleParam HIDDEN;
+extern char sprCrossWordTileSlotIds[18] HIDDEN;
+extern char sprCrossWordTileAnimIds[18] HIDDEN;
+extern const char *subCrossWordTaskName;
 #ifdef __cplusplus
 }
 #endif

@@ -55,6 +55,9 @@ s64 icnMainSetTaskSpeed(u32 id, f32 speed);
 void icnJobRequestEndAll(void);
 void icnJobSyncObjectCallback(gfdMesh *a_pMesh, icnJobSyncObjectParam *a1);
 void icnJobListDestructor(icnJobHandle *a0);
+extern f32 ICN_MAIN_SPEED_SCALE[4] HIDDEN;
+extern u16 ICN_MAIN_RESRC_IDS[52] HIDDEN;
+extern u64 s_ManagerUID__icnMain HIDDEN;
 #ifdef __cplusplus
 }
 #endif

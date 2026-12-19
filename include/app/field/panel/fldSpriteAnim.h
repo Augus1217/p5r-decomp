@@ -503,6 +503,12 @@ void fldEffectRelease_0(fldSceneTask *a0, sprWork_s *a1, s32 a2, fldPair *a3, fl
 f32 fldTaskFree_0(fldSceneTask *a0, f32 *a1, f32 *a2, char a3, f32 a4, f32 a5, f32 a6);
 f32 fldTaskRun(fldSceneTask *a0);
 void fldTaskInit(fldSceneTask *a0, char a1);
+extern f32 fldDefaultScale[3] HIDDEN;
+extern f32 fldDefaultTable[36] HIDDEN;
+extern u32 fldFadeColorTable[9] HIDDEN;
+extern f32 fldDefaultEye[3] HIDDEN;
+extern void(*fldFuncTable[6])(void) HIDDEN;
+extern void(*fldSpriteDrawFunc)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

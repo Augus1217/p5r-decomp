@@ -24,6 +24,9 @@ f32 datCalcSkillRateSub(void);
 s64 datCalcSkillRecoveryRate(void);
 f32 datCalcSkillBadRate(void);
 s64 datCalcSkillSpRate(void);
+extern void(*datCommandFuncTable[1])(void) HIDDEN;
+extern datUnit *datCalcAttacker HIDDEN;
+extern datUnit *datCalcTarget HIDDEN;
 #ifdef __cplusplus
 }
 #endif

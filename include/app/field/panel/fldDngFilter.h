@@ -125,6 +125,8 @@ s64 fldTaskReqFlashback(gfdTask *result);
 gfdTask *fldFlashbackReset(gfdTask *a0);
 gfdTask *fldFlashbackSetEnable(gfdTask *result, char a1);
 s64 fldTaskSetWaitTime(gfdTask *result, f32 a1);
+extern u16 fldDngFilterFlags HIDDEN;
+extern void *fldDngFilterGamePtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

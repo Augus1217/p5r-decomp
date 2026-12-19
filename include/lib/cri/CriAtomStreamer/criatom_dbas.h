@@ -28,6 +28,7 @@ s64 criAtomStreamer_ProcessBlocks(void *streamer);
 void criDbas_SortStreamers(s64 dbas, s64 *streamerList, f32 bpsScale);
 void *criDbas_UnlinkStreamer(void *pDbas, void *pStreamer, void *pStreamerList);
 void *criDbas_ReleaseStreamer(void *pDbas, void *pStreamerList);
+extern u64 criAtomDbas_Table[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

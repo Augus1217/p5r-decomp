@@ -126,6 +126,9 @@ s32 evtLetterBoxScript_LETTER_BOX_OUT_SYNC(void);
 gfdTask *evtLetterBoxInitReadStartTask(gfdTask *a_ParentTaskID);
 void *evtLetterBoxInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
 void evtLetterBoxRender(s64 a0, evtLetterBoxRenderEntry *a1);
+extern f32 evtLetterBoxStripeScale[4] HIDDEN;
+extern f32 evtLetterBoxFillAlpha[3] HIDDEN;
+extern f32 evtLetterBoxLogoAlpha[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

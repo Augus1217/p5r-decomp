@@ -45,6 +45,9 @@ extern "C" {
 resrcNpcModelTbl_t *resrcNpcModelTableGet(s32 index);
 void resrcNpcModelTableFree(void);
 s32 resrcNpcModelTableRead(void);
+extern resrcNpcModelTableFile resrcNpcModelTableFileName HIDDEN;
+extern s32 resrcNpcModelTableCount[0] HIDDEN;
+extern resrcNpcModelTbl_t *resrcNpcModelTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

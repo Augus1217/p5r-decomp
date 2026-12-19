@@ -831,6 +831,15 @@ s64 cmpDifficultySelectTaskUpdate(gfdTask *a1);
 void **cmpMesTaskFree(gfdTask *a0);
 s64 fclScript_CALL_DIFFICULT_SET(void);
 void cmpConfigKeyMenuUpdate(cmpDifficultyWork *a0, u8 a1);
+extern u32 cmpPanelTextIdTable[10] HIDDEN;
+extern s64 cmpItemVtblInfo[2];
+extern f32 cmpQuadVertexUv[8] HIDDEN;
+extern f32 cmpMiscQuadUvB[8] HIDDEN;
+extern const char *cmpDifficultySpriteName;
+extern s64(*cmpConfigSoundEventHandler)(s64, char **, void *) HIDDEN;
+extern void(*cmpConfigSoundCancelCallback)(void) HIDDEN;
+extern void(*cmpConfigCallback)(void) HIDDEN;
+extern void(*cmpAutoSaveCallback)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

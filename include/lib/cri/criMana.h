@@ -31,6 +31,8 @@ s32 criMana_GetPauseMode(void);
 void criMana_Lock(void);
 void criMana_Unlock(void);
 s32 criMana_GetExecuteMode(void);
+extern f32 g_cri_mana_skip_tolerance HIDDEN;
+extern f32 g_cri_mana_default_float HIDDEN;
 #ifdef __cplusplus
 }
 #endif

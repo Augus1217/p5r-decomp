@@ -93,6 +93,11 @@ s64 criMvPly_ParseVideoHeader(s64 a0, s64 a1, u32 *a2, s64 a3, u32 a4);
 s64 criMvPly_ParseAlphaHeader(s64 a0, s64 a1, u32 *a2, s64 a3, u32 a4);
 void criMvPly_RewindDemux(s64 a0);
 s64 criMvPly_ParseMovieInfo(u64 *a0, u32 *a1, s64 a2, u32 a3);
+extern u16 g_cri_cft_nv12_to_argb8888_green_idx[65537] HIDDEN;
+extern u32 g_cri_cft_nv12_to_argb8888_blue_tbl[65536] HIDDEN;
+extern u8 g_cri_cft_nv12_to_argb8888_red_tbl[65536] HIDDEN;
+extern u16 g_cri_cft_nv12_to_argb8888_green_uv_tbl[131072] HIDDEN;
+extern s16 criMvPly_audioDecoderCount[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -465,6 +465,16 @@ s32 cmpMenuEffectUpdate(cmpMenuEffectParams *a0);
 void cmpBookGetItemParam(cmpBookState *a0, s32 a1, char a2, cmpParamBlock *a3);
 void cmpBookItemsDraw(cmpBookState *a0, f32 a1);
 s64 cmpStatusMenuInit(cmpStatusMenuObject *a0, s64 a1);
+extern u32 CMP_BOOK_KIND_TABLE[8] HIDDEN;
+extern f32 cmpPosPairTable[8] HIDDEN;
+extern f32 cmpOffsetPairTable[8] HIDDEN;
+extern f32 cmpBookItemRects[8] HIDDEN;
+extern f32 cmpIconOffsetTable[10] HIDDEN;
+extern f32 cmpIconScaleTable[6] HIDDEN;
+extern u32 cmpColorTable[28] HIDDEN;
+extern const char *cmpBookNameTable;
+extern s64 s_cmpBookTaskHandlers[2];
+extern f32 cmpBookFloatTable[33] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

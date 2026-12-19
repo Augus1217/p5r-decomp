@@ -786,6 +786,7 @@ appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *a0);
 gfdTask *fldWeatherStart(gfdTask *a1, s64 a2);
 s64 fldNoop_1(void);
 void fldWeatherEnd(gfdTask *a0);
+extern const char *FLD_SMOKE_BALL_EPL_PATHS[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

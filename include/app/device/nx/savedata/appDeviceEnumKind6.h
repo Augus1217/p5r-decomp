@@ -638,4 +638,9 @@ s64 appSaveDataConvertSystem(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 appSaveDataGetConvertedSystemSize(s64 a1, s64 a2, s64 a3);
 s64 appDeviceByteSwapSmallBlock(s64 a1, u32 *a2);
 s64 appDeviceByteSwapLargeBlock(s64 a1, u32 *a2);
+extern s64(*appDeviceEnumKind6CompareEntry)(void *, void *) HIDDEN;
+extern s64(*appDeviceEnumKind5CompareEntry)(void *, void *) HIDDEN;
+extern s64(*appDeviceEnumKind4CompareEntry)(void *, void *) HIDDEN;
+extern s64(*appDeviceTableCompare)(void *, void *) HIDDEN;
+extern s64(*appDeviceLookupTableCompare)(void *, void *) HIDDEN;
 }

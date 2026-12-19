@@ -99,6 +99,7 @@ s64 fldRainDraw(fldLightContext *a0);
 void fldRainShutdown(gfdTask *id);
 void fldProcRainSetSyncSlot(gfdTask *a0, s32 a1, fldRainSyncData *a2);
 bool fldRainCheckSkip(fldRainCheckTask *a0);
+extern u32 fldRainRenderStates[12] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

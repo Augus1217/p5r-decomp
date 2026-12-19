@@ -18,6 +18,10 @@ s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback);
 void gfwActorSetConcertedPursuitGunFlag(s64 a0);
 void gfwActorSetConcertedPursuitFlag(s64 a0);
 void gfwActorSetMeshVisible(gfwActorEffectView *a0, char a1);
+extern u8 gfwActorShadowGradationUpdateCount;
+extern const char *btlActorVtbl HIDDEN;
+extern s64(*gfwActorSyncCallback)(s64, void *) HIDDEN;
+extern u8 gfwActorConcertedPursuitState;
 }
 
 void _MeshSetNodeJob(gfdJobWork *pWork);

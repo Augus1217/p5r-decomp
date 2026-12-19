@@ -60,8 +60,8 @@ typedef struct fldMaskData_tag
     s32 shapeNum; ///< 0x8
     u8 unkc[4]; ///< 0xC
     void *pVertex; ///< 0x10
-    void *pShape; ///< 0x18
-    void *pOrder; ///< 0x20
+    fldMaskShapeEntry *pShape; ///< 0x18
+    fldMaskOrderEntry *pOrder; ///< 0x20
     s32 shapeVertMax; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     void *pVertBuf; ///< 0x30
@@ -79,6 +79,26 @@ OFFSET_ASSERT(fldMaskData_t, shapeVertMax, 40);
 OFFSET_ASSERT(fldMaskData_t, unk2c, 44);
 OFFSET_ASSERT(fldMaskData_t, pVertBuf, 48);
 OFFSET_ASSERT(fldMaskData_t, frameCount, 56);
+
+/// Size 0x8.
+typedef struct fldMaskOrderEntry_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 order; ///< 0x4
+} fldMaskOrderEntry;
+SIZE_ASSERT(fldMaskOrderEntry, 8);
+OFFSET_ASSERT(fldMaskOrderEntry, unk0, 0);
+OFFSET_ASSERT(fldMaskOrderEntry, order, 4);
+
+/// Size 0x20.
+typedef struct fldMaskShapeEntry_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pShape; ///< 0x18
+} fldMaskShapeEntry;
+SIZE_ASSERT(fldMaskShapeEntry, 32);
+OFFSET_ASSERT(fldMaskShapeEntry, unk0, 0);
+OFFSET_ASSERT(fldMaskShapeEntry, pShape, 24);
 
 /// Size 0x8.
 typedef struct itfBustupTaskTail_tag

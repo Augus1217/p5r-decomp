@@ -64,3 +64,7 @@ OFFSET_ASSERT(btlCutsceneCmdEPLCoordinateTarget, m_TranslateX, 176);
 OFFSET_ASSERT(btlCutsceneCmdEPLCoordinateTarget, m_TranslateY, 180);
 OFFSET_ASSERT(btlCutsceneCmdEPLCoordinateTarget, m_TranslateZ, 184);
 OFFSET_ASSERT(btlCutsceneCmdEPLCoordinateTarget, unkbc, 188);
+
+extern "C" {
+extern const char *btlCutsceneCmdEplCoordinateData HIDDEN;
+}

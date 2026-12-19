@@ -458,6 +458,21 @@ s32 fclVintageShopUpdateSlide(fclVintageShopSlideWork *a0);
 void fclVintageShopUpdateSlideLoop(fclVintageShopSlideLoopWork *a0);
 void fclVintageShopUpdateParticles(fclVintageShopParticleWork *a0);
 void fclVintageShopInitKeyHelp(void);
+extern f32 fclVintageShopFloatTable[8] HIDDEN;
+extern fclMsPanelAnimTarget fclVintageShopPosTable HIDDEN;
+extern fclMsPanelAnimTarget fclVintageShopSizeTable HIDDEN;
+extern fclVintageShopSelectDesc fclVintageShopSelectDescDefault HIDDEN;
+extern const char *fclVintageShopLabelNames[11] HIDDEN;
+extern char fclVintageShopQuadData[0] HIDDEN;
+extern fclVintageShopCursorState_t fclVintageShopCursorState HIDDEN;
+extern fclVintageShopScrollState_t fclVintageShopScrollState HIDDEN;
+extern fclVintageShopListCursor_t fclVintageShopListCursor HIDDEN;
+extern fclVintageShopListScroll_t fclVintageShopListScroll HIDDEN;
+extern fclVintageShopListSelect_t fclVintageShopListSelect HIDDEN;
+extern void *fclVintageShopSwitchPrimary HIDDEN;
+extern void *fclKeyHelpOkIconPtr HIDDEN;
+extern void *fclVintageShopSwitchSecondary HIDDEN;
+extern void *fclKeyHelpCancelIconPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -160,6 +160,13 @@ s64 evtSoundFadeOutPlayers(s64 a1);
 void evtSoundStopVoice(u32 a0);
 s64 evtCtrlSetSoundPause(char isPause);
 s64 evtSetVolumeClamped(f32 a0);
+extern u8 fldIconIds[4] HIDDEN;
+extern fldLayoutEntry fldBorderData HIDDEN;
+extern u32 fldPanelRows[12] HIDDEN;
+extern char evtSoundState[0] HIDDEN;
+extern u8 evtSoundFlags[4] HIDDEN;
+extern sndAppPlayer *evtSoundSePlayer HIDDEN;
+extern lpsLipsSoundInfo evtSoundLipsInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

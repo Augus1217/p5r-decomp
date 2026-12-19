@@ -720,6 +720,12 @@ s64 fldPanelInstKillStart(gfdTask *a0, s64 a1);
 s64 fldPanelInstKillResultUpdate(gfdTask *a0, long double a1);
 s64 fldPanelInstKillMeshDelete(gfdTask *a0);
 void fldFlagPanelSetFlag(fldFlagPanel *a0);
+extern u32 fldPanelSparkleParamTable[7] HIDDEN;
+extern u32 fldPanelSparkleTypeTable[6] HIDDEN;
+extern u32 fldPanelShineTypeTable[6] HIDDEN;
+extern u32 fldPanelInstKillStartTable[3] HIDDEN;
+extern u32 fldPanelInstKillResultTable[3] HIDDEN;
+extern u32 fldPanelInstKillParamTable[22] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

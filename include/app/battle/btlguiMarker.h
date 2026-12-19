@@ -23,3 +23,7 @@ SIZE_ASSERT(btl::guiMarker, 32);
 OFFSET_ASSERT(btl::guiMarker, m_PosX, 16);
 OFFSET_ASSERT(btl::guiMarker, m_PosY, 20);
 OFFSET_ASSERT(btl::guiMarker, m_Offset, 24);
+
+extern "C" {
+extern const char *btlGuiMarkerVtblRef HIDDEN;
+}

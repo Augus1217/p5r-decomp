@@ -167,6 +167,8 @@ void cmpPartyCursorDraw(cmpPartyCursorWork *a0, f32 a1, long double a3, long dou
 void cmpQuestDrawHelp(cmpCalendarFlagWork *a0, s64 a1, f32 a3, f32 a4);
 void cmpQuestRowDraw(cmpPartyStatusWork *a0, u32 a1, f32 a2, f32 a3);
 f64 cmpQuestListDraw(cmpPartyEquipWork *a0, s64 a1, f32 a3, f32 a4);
+extern const char *cmpQuestStateNames[11] HIDDEN;
+extern f32 cmpSkillFloatTable[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

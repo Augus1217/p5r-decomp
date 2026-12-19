@@ -604,6 +604,8 @@ s32 fldResourceCheckMapPairExist(s64 a1, s64 a2, s64 a3);
 s32 fldCheckResUnitReady(fldResState *a0, appResrcUnit *a1);
 appResrcUnit *fldGetResUnit(s64 a0, fldMapPos_t *a1);
 sub_B45FC0_ret_t *fldResourceGetPeriodList(s64 a1);
+extern u16 fldResourceStatMaskTable[11] HIDDEN;
+extern s64(*fldResourceCallback)(s64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

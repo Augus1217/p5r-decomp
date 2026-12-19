@@ -37,6 +37,9 @@ void fclBankManagerSetIconPos(itfBankManagerObj *a0, s32 a1, s32 a2);
 bool fclBankManagerIsObjDone(itfBankManagerObj *a0);
 void fclBankManagerSetObjDone(itfBankManagerObj *a0);
 void fclBankManagerGetIconOffset(s64 a0, s16 *a1, s16 *a2);
+extern fldBankManagerConfig fclBankManagerConfig HIDDEN;
+extern void *fclBankManagerIconPosTable HIDDEN;
+extern void *fclBankManagerOffsetTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

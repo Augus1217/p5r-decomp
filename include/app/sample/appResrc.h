@@ -104,6 +104,9 @@ void appResrcTexDispShakeUpdate(appResrcTexDispShake *a0);
 void appResrcTexDispRender(s64 a0, appResrcTexDispRender_t *a1);
 s64 appResrcTexDispFreeTaskUpdate(gfdTask *a1);
 s64 scrScriptProcessFreeWorkData(gfdTask *a0);
+extern u32 appResrcTexDispAngleTable[2] HIDDEN;
+extern u32 fclBankManagerDefaultOffset[2] HIDDEN;
+extern u64 appResrcTexDispTasks[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

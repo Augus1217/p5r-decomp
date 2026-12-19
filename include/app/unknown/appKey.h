@@ -33,6 +33,9 @@ void appKeyHelpOnData(void);
 void *appKeyHelpCreate(void *pThis);
 void appKeyHelpOnRequest(void);
 s64 j_j__ZdlPv_got_3(void *a0);
+extern appMainEntryFloatParam appRenderScalePtr HIDDEN;
+extern u64 appSharePlayEnabledFlag HIDDEN;
+extern u32 appRenderWidth HIDDEN;
 #ifdef __cplusplus
 }
 #endif

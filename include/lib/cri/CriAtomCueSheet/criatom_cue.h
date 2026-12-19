@@ -34,6 +34,7 @@ s32 criAtomCueLimit_AddResumeCue(s64 a0);
 s32 criAtomCueLimit_EnqueueCue(s64 a0, s64 a1, s64 a2);
 char *criAtomExCue_ReportUnknownLink(s64 a0);
 void criAtomExCue_PlaySynth(s64 *a0);
+extern s64(*criAtomExCue_event_callback)(u64, u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

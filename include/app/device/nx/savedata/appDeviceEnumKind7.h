@@ -348,4 +348,5 @@ OFFSET_ASSERT(appDeviceEnumKind7Layout, typeM, 528);
 
 extern "C" {
 s64 appSaveDataParseSystem(s64 a1, s64 a2);
+extern s64(*appDeviceEnumKind7CompareEntry)(void *, void *) HIDDEN;
 }

@@ -356,6 +356,13 @@ s64 fclCmbMisc_WritePersonaBook(datPersonaWork *a0);
 s32 fclCmbMisc_ComparePersonaBook(datPersonaWork *a0);
 s64 fclCmbMiscCopyState(s64 a1);
 void fclCmbMiscSetStockFlag(s64 a0, char a1);
+extern s32 num_Table[7] HIDDEN;
+extern u32 fclCmbMiscParamGlobals[5] HIDDEN;
+extern u32 fclCmbMiscAffinityTable[63] HIDDEN;
+extern fclCmbMiscPersonaFlagEntry *fclCmbMiscPersonaFlagTable HIDDEN;
+extern s32 fclCmbMiscPersonaFlagTableNum HIDDEN;
+extern fclCmbMiscSkillLimit fclCmbMiscSkillLimitTable HIDDEN;
+extern fclCmbMiscRange fclCmbMiscRangeTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

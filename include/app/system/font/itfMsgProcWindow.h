@@ -64,6 +64,35 @@ gfdTask *itfMsgProcWinGetCenterPos(u32 *a1, u32 *a2);
 void evtMiscMsgRootSetPos(void);
 void itfMsgProcWinSetRootPosDirectON_Ex(f32 x, f32 y, f32 rot);
 void itfMsgProcWinSetRootPosDirectOFF(void);
+extern s32 itfMsgRootPosMode HIDDEN;
+extern void(*itfMsgProcedureWindowSetFuncTable1[13])(void) HIDDEN;
+extern void(*itfMsgProcedureWindowSetFuncTable2[13])(void) HIDDEN;
+extern u32 itfMsgProcWinFlag HIDDEN;
+extern char itfMsgFlags[0] HIDDEN;
+extern appStorageDevice_s *itfMsgAssistBustupPak HIDDEN;
+extern sub_EE9A90_ret_t *itfMsgAssistBustupData HIDDEN;
+extern s64 itfMsgGreetingTexture HIDDEN;
+extern SHDFILE *itfMesManagerFileMsg HIDDEN;
+extern SHDFILE *itfMesManagerFileSub HIDDEN;
+extern plgHandle_t *itfMesWindowPlgHandle HIDDEN;
+extern plgHandle_t *itfMesManagerHandleMsg HIDDEN;
+extern plgHandle_t *itfMsgFontSelPlg HIDDEN;
+extern void *itfMsgFontSelPrimsMain HIDDEN;
+extern void *itfMsgFontSelPrimsSub HIDDEN;
+extern appStorageDevice_s *itfMsgFontAssistPak HIDDEN;
+extern plgHandle_t *itfMsgFontAssistPlg HIDDEN;
+extern void *itfMsgFontAssistPrimsMain HIDDEN;
+extern void *itfMsgFontAssistPrimsSub HIDDEN;
+extern appStorageDevice_s *itfMsgFontChatSpdPak HIDDEN;
+extern appStorageDevice_s *itfMsgFontChatPlgPak HIDDEN;
+extern appStorageDevice_s *itfMsgFontChatHandPak HIDDEN;
+extern appStorageDevice_s *itfMsgFontChatStampSpdPak HIDDEN;
+extern s64 itfMsgFontChatSpd HIDDEN;
+extern s64 itfMsgFontChatPlg HIDDEN;
+extern plgHandle_t *itfMesManagerHandleTemp HIDDEN;
+extern plgPrim_t *itfMesManagerPrimDefault HIDDEN;
+extern plgPrim_t *itfMesManagerPrimSecond HIDDEN;
+extern s64 itfMsgFontChatStampSpd HIDDEN;
 #ifdef __cplusplus
 }
 #endif

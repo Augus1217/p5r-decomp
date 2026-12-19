@@ -69,3 +69,10 @@ struct CutsceneCmd_Unit_grayscale_90_t
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_grayscale_90_t, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale_90_t, unk0, 0);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale_90_t, m_pNext, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitGrayscaleData HIDDEN;
+extern const char *btlCutsceneCmdUnitGrayscaleVtblRef HIDDEN;
+extern const char *btlGuiTalkVtblField HIDDEN;
+extern const char *gfwObjectListRgbaByteData HIDDEN;
+}

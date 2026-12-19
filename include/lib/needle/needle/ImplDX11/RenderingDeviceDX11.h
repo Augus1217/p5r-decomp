@@ -120,3 +120,7 @@ SIZE_ASSERT(needleStateDescInit, 32);
 OFFSET_ASSERT(needleStateDescInit, pState, 0);
 OFFSET_ASSERT(needleStateDescInit, unk8, 8);
 OFFSET_ASSERT(needleStateDescInit, parentId, 24);
+
+extern "C" {
+extern const char *needleShaderChunkTag HIDDEN;
+}

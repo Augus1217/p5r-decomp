@@ -128,6 +128,7 @@ void gfdPostEffectEntryColorCorrect(gfdPostEffectColorCorrectParams *pParams);
 s64 gfdPostEffectEntryMonotone(gfdPostEffectMonotoneParams *a0);
 void gfdDeviceRenderDrawLists(s32 a0);
 void gfdDeviceRenderDrawListsRun(s32 a0, s32 a1);
+extern void(*gfdDevDrawCmdExecTable[10])(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

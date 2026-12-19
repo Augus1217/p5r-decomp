@@ -70,3 +70,7 @@ typedef struct btlCutsceneCmdEnvHueRunRef_tag
 } btlCutsceneCmdEnvHueRunRef;
 SIZE_ASSERT(btlCutsceneCmdEnvHueRunRef, 8);
 OFFSET_ASSERT(btlCutsceneCmdEnvHueRunRef, pPackage, 0);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvHueData HIDDEN;
+}

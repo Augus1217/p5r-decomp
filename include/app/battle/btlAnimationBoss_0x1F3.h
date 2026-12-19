@@ -26,3 +26,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::animation::Boss_0x1F3, 552);
+
+extern "C" {
+extern f32 btlAnimationStepFrames[3] HIDDEN;
+}

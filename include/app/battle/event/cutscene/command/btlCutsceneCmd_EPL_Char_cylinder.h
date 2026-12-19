@@ -27,3 +27,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Radius, 176);
 OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Height, 180);
 OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_Length, 184);
 OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_cylinder, m_unkbc, 188);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamChantData HIDDEN;
+}

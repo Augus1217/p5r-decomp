@@ -1172,6 +1172,8 @@ s64 fldEnemySoundUpdate(gfdTask *a1, f32 a2);
 s64 fldEmyFootStepShutdown(gfdTask *a0);
 s64 fldLocalSetUnitSnd(gfdTask *result, char a1);
 s64 fldEnemyGetSoundId(u64 **unit);
+extern void(*fldEmyEncountUpdateFuncTable[36])(void) HIDDEN;
+extern s64(*fldUnitCullingFunc)(appResrcUnit *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

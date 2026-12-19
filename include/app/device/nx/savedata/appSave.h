@@ -1361,6 +1361,10 @@ s64 appSaveDataSwapEndian(s64 a0, void *a1);
 s64 appSaveWordsSwapEndian(s64 a1, u32 *a2);
 s64 appSaveRecordSwapEndian(s64 a0, appSaveAppRecord *a1);
 s64 appSaveTableSwapEndian(s64 a0, appSaveFldStampRecord *a1);
+extern s64(*appSaveBlockTableMainCompare)(void *, void *) HIDDEN;
+extern s64(*appSaveBlockTableSubCompare)(void *, void *) HIDDEN;
+extern s64(*appSaveBlockTableExtraCompare)(void *, void *) HIDDEN;
+extern s64(*appSaveBlockTableExtraSubCompare)(void *, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

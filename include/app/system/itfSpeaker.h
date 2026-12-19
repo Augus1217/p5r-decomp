@@ -35,6 +35,7 @@ s64 itfSpeakerSetList(void *pData, s32 count);
 s64 itfSpeakerSetAltList(void *pData, s32 count);
 void itfFontSetPtrs(u32 *a0, itfFontPtrs *a1);
 s64 itfFontDecodeGlyphs(void *a0, s32 a1, s64 a2, itfFontDecodeState *a3);
+extern s32 itfMesDecodeCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

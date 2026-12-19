@@ -126,6 +126,9 @@ s64 mesAssistListResetSprite_NOTACTIVE(ilist_s **a1);
 void mesStopMessageAssist(void);
 s32 itfMsgFindAssistIndex(s64 a1, s64 a2);
 s32 itfMsgGetAssistId(s64 a1);
+extern u32 MES_ASSIST_SLOT_VALUE_TABLE[3] HIDDEN;
+extern u32 MES_ASSIST_ALT_VALUE_TABLE[3] HIDDEN;
+extern mesAssistList_s *mesAssistList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

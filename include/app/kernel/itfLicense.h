@@ -178,6 +178,17 @@ s64 fldCrossFadeTaskDraw(fldCrossFadeTask *a0);
 s64 fldTaskCallWorkMethod(gfdTask *a0);
 f32 lpsQuadOutlineDraw(u32 a0, s32 a1, lpsQuadVertices *a2, lpsQuadUvIndices *a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void lpsLicenseInputSetup(void);
+extern fldHitTarget fldCrossFadeLayoutA HIDDEN;
+extern fldHitTarget fldCrossFadeLayoutB HIDDEN;
+extern fldHitTarget fldCrossFadeLayoutC HIDDEN;
+extern fldLicenseSprite fldLicenseSpritePositions HIDDEN;
+extern u8 fldLicenseSpriteAlphas[12] HIDDEN;
+extern void(*appTaskListVtbl[2])(void) HIDDEN;
+extern void(*appLicenseViewVtbl[2])(void) HIDDEN;
+extern void *itfLicenseList HIDDEN;
+extern void *itfLicenseInputKeys HIDDEN;
+extern void *itfLicenseScrollSource HIDDEN;
+extern void *lpsLicenseInputTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

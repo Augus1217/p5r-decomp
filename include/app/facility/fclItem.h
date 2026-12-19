@@ -1312,6 +1312,36 @@ s64 fclMementosShopResLoadMain(gfdTask *a1);
 s64 fclMementosShopResEnd(gfdTask *a0);
 void fclMementosShopResSetData(s64 a0);
 void fclShopWorkRelease(void);
+extern fclMsPanelAnimTarget fclArcanaCardLayout HIDDEN;
+extern fclMsPanelAnimTarget fclArcanaCardColor HIDDEN;
+extern s16 fclItemUpperSpriteIds[2] HIDDEN;
+extern f32 fclTopCursorAnimTable[10] HIDDEN;
+extern gfdCommonVec2 cursorPosTable1[5] HIDDEN;
+extern f32 BGWordActRotate[18] HIDDEN;
+extern f32 BGWordActScale[18] HIDDEN;
+extern s16 ListCursolSPRNum[12] HIDDEN;
+extern f32 listCursorRotateTable[12] HIDDEN;
+extern gfdCommonVec2 itemListBgCirclePosTable[31] HIDDEN;
+extern f32 buyBaseUnderSclTable[7] HIDDEN;
+extern s16 buyBaseUnderSPRNum[7] HIDDEN;
+extern f32 buyBaseUnderRotateTable[6] HIDDEN;
+extern u32 fclItemBgRingStartTable[5] HIDDEN;
+extern f32 fclItemBgRingScaleTable[5] HIDDEN;
+extern u32 fclItemBgRingSpeedTable[5] HIDDEN;
+extern f32 itemListBgCircleRadTable[31] HIDDEN;
+extern f32 cursorSclTable1[5] HIDDEN;
+extern f32 fclTopCursorOffsetTable[5] HIDDEN;
+extern f32 cursorSclTable4[5] HIDDEN;
+extern f32 cursorSclTable3[5] HIDDEN;
+extern f32 listCursorSclTable[12] HIDDEN;
+extern const char *fclWeaponBonusPrefix[11] HIDDEN;
+extern const char *fclWeaponBonusLabel[11] HIDDEN;
+extern const char *fclWeaponBonusPlus[11] HIDDEN;
+extern const char *fclWeaponBonusMinus[11] HIDDEN;
+extern void(*fclItemFuncTable[12])(void) HIDDEN;
+extern char fclItemFadeDoneFlag[0] HIDDEN;
+extern u16 fclItemBgRingAngleTable[14] HIDDEN;
+extern fclItemSmokeColorTable fclItemSmokeColors HIDDEN;
 #ifdef __cplusplus
 }
 #endif

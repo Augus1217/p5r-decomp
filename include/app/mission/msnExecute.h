@@ -30,6 +30,7 @@ void msnExecuteDell(gfdTask *id);
 void endMsnExecute(void);
 char checkMsnExecute(void);
 void msnExecuteRenderCallback(void *pData, msnExecuteDrawWork *a1);
+extern char *msnExecuteTaskName[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -26,7 +26,7 @@ public:
     s64 IsChangeSkillExtensionAnimation(btlBoss_TWINChangeCheckPackage *a0, btlBoss_TWINChangeCheckAction *a1, s16 a2);
     s64 ChangeSkillExtensionAnimation(s64 a0, btlBoss_TWINChangeSkillAction *a1, s16 a2);
     long double GetSkillShotTiming(s64 a0, btlBoss_TWINShotTimingAction *a1, s16 a2);
-    void ActionFinish(btl::Package *pkg, btlBossTWINUpdateOrder *order);
+    void ActionFinish(btl::Package *pkg, btlBossTWINUpdateOrder *a1);
     s64 Setup(s64 a0, btlBossTWINActionFlagsAction *a1, u32 a2);
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     void Update(s64 a0, s64 a1, btlBossTWINEfficacyAction *a2, btlBossTWINEfficacyList *a3, s32 a4);
@@ -757,3 +757,8 @@ typedef struct btlPhaseInvisibleTable_tag
 } btlPhaseInvisibleTable;
 SIZE_ASSERT(btlPhaseInvisibleTable, 8);
 OFFSET_ASSERT(btlPhaseInvisibleTable, unk0, 0);
+
+extern "C" {
+extern u32 tblBossCamera__btlBoss_TWIN[10] HIDDEN;
+extern const char *btlBossTwinVtblRef HIDDEN;
+}

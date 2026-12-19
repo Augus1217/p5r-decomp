@@ -273,6 +273,9 @@ void cmpDrawFadeOverlay(s64 a0, cmpFadeOverlayWork *a1);
 void cmpCampFrameDraw(s64 a0, cmpCampFrameWork *a1);
 s64 subChatEnd(s64 a1);
 void lineDraw(f32 a1, f32 a2);
+extern s16 cmpFramePrimIndices[4] HIDDEN;
+extern f32 s_btlPersonaDeleteColors7[8] HIDDEN;
+extern const char *cmpTaskNameTable;
 #ifdef __cplusplus
 }
 #endif

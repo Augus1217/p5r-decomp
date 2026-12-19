@@ -153,6 +153,7 @@ void fldMsgUpdate(fldMsgUpdateCtx *ctx, char end, char closeMenu);
 s64 fldMsgGetString(fldMsgStrCtx *a0, u8 *a1, s64 a2);
 sub_E505C0_ret_t *fldSpdGetData(fldSpdPlayerData *a0);
 s32 fldSpdGetDataSize(fldSpdPlayerDataSize *a0);
+extern s32 fldSpdMessageTypeTable[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

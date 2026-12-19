@@ -285,6 +285,7 @@ void fldHitObjectResetParam(fldHitObjectWork *a0);
 void fldCrowdUnitSetDivNo(fldResrcRecord *a0, s32 a1);
 s32 fldCrowdUnitGetDivNo(fldDivNoRecord *a0);
 void fldCrowdUnitSetMessage(void);
+extern fldCrowdUnitCollis fldCrowdUnitCollisData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

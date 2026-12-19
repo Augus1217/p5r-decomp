@@ -84,6 +84,8 @@ f32 utlMoverCalcLerpClamped(f32 a1, f32 a2, f32 a3);
 void utlMoverUpdate_LINEAR(utlMoverWork_s *a_hMover);
 void utlMoverUpdate_STEP(utlMoverWork_s *a_hMover);
 void utlMoverUpdate_HERMITE(utlMoverWork_s *a_hMover);
+extern f32 s_TiltArray[3] HIDDEN;
+extern void(*utlMoverUpdateFuncTable[3])(utlMoverWork_s *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

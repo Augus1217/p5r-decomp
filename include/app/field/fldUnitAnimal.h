@@ -196,6 +196,8 @@ bool fldCarObjectIsActive(fldCarObjectBase *a0);
 void fldUnitAnimalSetEnable(fldCarObjectBase *a0, char a1);
 void fldCrowdUnitPlayReset(fldCarObjectBase *a0);
 s64 appResrcNpcLocalSetTimeScale(s64 result, f32 a1);
+extern u32 fldUnitAnimalData[7] HIDDEN;
+extern s32 fldUnitAnimalNextID HIDDEN;
 #ifdef __cplusplus
 }
 #endif

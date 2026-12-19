@@ -61,6 +61,8 @@ void fldLocalNop_0(void);
 appResrcItemA *fldATDngTBoxCreate(ResrcFieldMng_t *pResFldMng);
 s64 j_gfdMemFree_5(s64 a1);
 s32 appResrcGetTboxModelId(u16 id, u16 count);
+extern u16 appResrcTboxModelIdTable[6] HIDDEN;
+extern s32 checkFuncTable[10] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

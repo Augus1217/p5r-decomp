@@ -18,6 +18,9 @@ void cldSchedulerKillProcess(void);
 s16 cldSchedulerUpdateDay(void);
 s64 sceneChangeProc(gfdTask *id, f32 deltaTime);
 u32 cldBitIsSet(u32 value);
+extern sdlSchedulerTimeTable SDL_SCHEDULER_TIME_TABLE HIDDEN;
+extern s32 cldSchedulerDay HIDDEN;
+extern sdlSchedulerSceneWork_t sdlSchedulerSceneWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

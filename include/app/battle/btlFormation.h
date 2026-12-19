@@ -510,6 +510,10 @@ void btlWorkBuildTable(btlFormationSetup *a0, gfw::PointerList<> *a1);
 s32 btlWorkSwitchSelect(s64 a1, s64 a2);
 void btlCameraShakeStart(btlCameraShake *a0, f32 a1, f32 a2);
 f32 btlWorkSelectEntry(btlCameraShake *a0, btl::Package *a1);
+extern u8 BTL_FORMATION_SLOT_KIND_TABLE[3] HIDDEN;
+extern u8 BTL_FORMATION_SLOT_PRIORITY_TABLE[4] HIDDEN;
+extern const char *btlFormationVtable HIDDEN;
+extern const char *btlFormationUnitListClass HIDDEN;
 }
 
 void _FormationLoadFileJob(gfdJobWork *pWork);

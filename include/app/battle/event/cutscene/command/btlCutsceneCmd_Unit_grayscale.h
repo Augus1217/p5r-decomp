@@ -48,3 +48,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, m_spNode, 16);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, m_pLink, 24);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, m_pItem, 32);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_grayscale::ListItem, m_pDeleter, 40);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvSaturationData HIDDEN;
+}

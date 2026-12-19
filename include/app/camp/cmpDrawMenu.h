@@ -297,6 +297,20 @@ void cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, u64 *a2);
 void cmpDrawMenuGetListView(cmpDrawMenu *a1, u64 *a2);
 u8 *cmpMiscGetSubBlock(u8 *base);
 s64 j_cmpDrawMenuBuildList(s64 a1, s64 a2);
+extern void *cmpBackSwitchName HIDDEN;
+extern void *cmpBackSwitchKeyTable HIDDEN;
+extern void *cmpDrawUpBinding HIDDEN;
+extern void *cmpDrawUpBindingTable HIDDEN;
+extern void *cmpDrawDownBinding HIDDEN;
+extern void *cmpDrawDownBindingTable HIDDEN;
+extern void *cmpDrawNavUpBinding HIDDEN;
+extern void *cmpDrawNavUpBindingTable HIDDEN;
+extern void *cmpDrawNavDownBinding HIDDEN;
+extern void *cmpDrawNavDownBindingTable HIDDEN;
+extern void *cmpMenuOkSwitchName HIDDEN;
+extern void *cmpMenuOkSwitchKeyTable HIDDEN;
+extern void *cmpMenuBackSwitchName HIDDEN;
+extern void *cmpMenuBackSwitchKeyTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

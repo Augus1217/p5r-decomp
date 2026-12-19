@@ -62,6 +62,7 @@ void evtCaptureDestroy(evtMoverTaskContext *a0);
 void evtHandleClear(s64 a0, evtHandleClear_t *a1);
 s64 evtHandleParamInput(evtHandleInput *a0, void *a1, s64 a2);
 void evtHandleParamOutput(void *a0, evtHandleParamOutput_t *a1, u8 a2);
+extern u8 s_ScreenshotEplSet HIDDEN;
 #ifdef __cplusplus
 }
 #endif

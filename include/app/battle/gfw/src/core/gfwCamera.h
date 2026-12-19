@@ -9,7 +9,7 @@ namespace gfw {
 class Camera : public CameraNode
 {
 public:
-    gfw::Camera_140_t *m_pCamera; ///< 0x140
+    gfdCamera *m_pCamera; ///< 0x140
     u8 m_unk140[8]; ///< 0x148
 
     virtual ~Camera();
@@ -37,24 +37,6 @@ SIZE_ASSERT(gfw::Camera, 336);
 OFFSET_ASSERT(gfw::Camera, m_pCamera, 320);
 OFFSET_ASSERT(gfw::Camera, m_unk140, 328);
 
-namespace gfw { 
-/// Size 0x1B0.
-struct Camera_140_t
-{
-    u8 unk0[416]; ///< 0x0
-    f32 m_NearClip; ///< 0x1A0
-    f32 m_FarClip; ///< 0x1A4
-    f32 m_Fovy; ///< 0x1A8
-    f32 m_Aspect; ///< 0x1AC
-};
-}
-SIZE_ASSERT(gfw::Camera_140_t, 432);
-OFFSET_ASSERT(gfw::Camera_140_t, unk0, 0);
-OFFSET_ASSERT(gfw::Camera_140_t, m_NearClip, 416);
-OFFSET_ASSERT(gfw::Camera_140_t, m_FarClip, 420);
-OFFSET_ASSERT(gfw::Camera_140_t, m_Fovy, 424);
-OFFSET_ASSERT(gfw::Camera_140_t, m_Aspect, 428);
-
 /// Size 0x148.
 typedef struct gfwCameraParam_tag
 {
@@ -74,3 +56,7 @@ typedef struct gfwCameraView_tag
 SIZE_ASSERT(gfwCameraView, 328);
 OFFSET_ASSERT(gfwCameraView, unk0, 0);
 OFFSET_ASSERT(gfwCameraView, pTransform, 320);
+
+extern "C" {
+extern const char *gfwCameraData HIDDEN;
+}

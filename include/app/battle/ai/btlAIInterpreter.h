@@ -35,3 +35,8 @@ OFFSET_ASSERT(btl::ai::Interpreter, m_pScriptData, 392);
 OFFSET_ASSERT(btl::ai::Interpreter, unk190, 400);
 OFFSET_ASSERT(btl::ai::Interpreter, m_Active, 408);
 OFFSET_ASSERT(btl::ai::Interpreter, unk199, 409);
+
+extern "C" {
+extern const char *btlAIInterpreterVtable HIDDEN;
+extern void *btlResidentPlayerAiScript;
+}

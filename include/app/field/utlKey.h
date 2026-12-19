@@ -153,6 +153,7 @@ f32 *fldSelectRectSetFromList(s64 *a0, void *a1);
 #endif
 f32 *sprMainSetCornerPositions(void **a1, void **a2);
 s64 utlListCtrlUpdateInput(void **a1, utlListCtrlWork_s *a2);
+extern f32 utlKeyHelpSlotRect[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

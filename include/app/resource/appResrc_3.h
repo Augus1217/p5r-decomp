@@ -19,6 +19,9 @@ f64 fldEmyBaseTimerUpdateInput(void);
 f64 fldEmyBaseTimerTickIdle(void);
 f64 fldEmyBaseTimerUpdateIdle(void);
 f64 fldEmyBaseTimerUpdate(void);
+extern u32 s_appResrcIdleLastLoop HIDDEN;
+extern u32 fldEmyBaseLastLoop HIDDEN;
+extern appWaitState s_appResrcWaitState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -727,6 +727,37 @@ s64 subMypalaceAwardInfoUpdateTask(gfdTask *a0, f32 a1);
 void subAwardGetTaskDestroy(gfdTask *pTask);
 void subAwardGetDraw(s64 a0, subAwardGetView *a1);
 u32 *subAwardViewerMouseWorkInit(fclAwardViewerMouseWork *a0);
+extern fclMsPanelAnimTarget subAwardSwitchLayoutData HIDDEN;
+extern fclMsPanelAnimTarget subAwardSwitchParamData HIDDEN;
+extern f32 msnWindowFloatTableA[10] HIDDEN;
+extern f32 msnWindowFloatTableB[10] HIDDEN;
+extern const char *gameProcOptionName;
+extern void(*mypAwardFuncTable[40])(void) HIDDEN;
+extern const char *subAwardAnnounceTitleByLang[11] HIDDEN;
+extern const char *subAwardGetTitleByLang[11] HIDDEN;
+extern gfdTask *subFieldTask HIDDEN;
+extern void *subAwardSwitchTopSchoollifeName HIDDEN;
+extern void *subAwardSwitchTopSchoollifeBinding HIDDEN;
+extern void *subAwardSwitchTopCoopName HIDDEN;
+extern void *subAwardSwitchTopCoopBinding HIDDEN;
+extern void *subAwardSwitchTopBattleName HIDDEN;
+extern void *subAwardSwitchTopBattleBinding HIDDEN;
+extern void *subAwardSwitchTopPhantomName HIDDEN;
+extern void *subAwardSwitchTopPhantomBinding HIDDEN;
+extern void *subAwardSwitchSubDragName HIDDEN;
+extern void *subAwardSwitchSubDragBinding HIDDEN;
+extern void *subAwardSwitchSubSchoollifeName HIDDEN;
+extern void *subAwardSwitchSubSchoollifeBinding HIDDEN;
+extern void *subAwardSwitchSubCoopName HIDDEN;
+extern void *subAwardSwitchSubCoopBinding HIDDEN;
+extern void *subAwardSwitchSubBattleName HIDDEN;
+extern void *subAwardSwitchSubBattleBinding HIDDEN;
+extern void *subAwardSwitchSubPhantomName HIDDEN;
+extern void *subAwardSwitchSubPhantomBinding HIDDEN;
+extern void *subAwardSwitchSubR1Name HIDDEN;
+extern void *subAwardSwitchSubR1Binding HIDDEN;
+extern void *subAwardSwitchSubL1Name HIDDEN;
+extern void *subAwardSwitchSubL1Binding HIDDEN;
 #ifdef __cplusplus
 }
 #endif

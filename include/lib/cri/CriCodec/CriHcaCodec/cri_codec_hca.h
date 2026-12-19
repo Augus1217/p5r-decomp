@@ -28,6 +28,9 @@ s64 criHcaCodec_Unimplemented(s64 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s6
 s64 criHcaCodec_Reset_0(void);
 s64 criHcaCodec_Flush(void);
 s64 criHcaCodec_Stop(void);
+extern void *criHcaCodec_interface HIDDEN;
+extern u8 *criHcaCodec_decryption_table HIDDEN;
+extern size_t criHcaCodec_decryption_table_size HIDDEN;
 #ifdef __cplusplus
 }
 #endif

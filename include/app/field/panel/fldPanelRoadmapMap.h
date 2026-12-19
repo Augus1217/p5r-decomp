@@ -349,6 +349,18 @@ void fldNoop_2(void);
 gfdTask *fldMmtMapCreate(u64 a0);
 s64 fldMmtMapUpdate(gfdTask *a1, f32 a2);
 s64 fldMmtMapStart(gfdTask *a0);
+extern fldHitTarget fldPanelRoadmapTable HIDDEN;
+extern u32 fldPanelRoadmapDigitColorTable[3] HIDDEN;
+extern f32 fldPanelRoadmapDigitOffsets[40] HIDDEN;
+extern f32 fldPanelRoadmapScaleStart[7] HIDDEN;
+extern f32 fldPanelRoadmapScaleEnd[7] HIDDEN;
+extern u32 fldKeyhelpSlotRectTable[24] HIDDEN;
+extern s32 fldKeyhelpSlotCountTable[3] HIDDEN;
+extern u32 fldKeyhelpScrollRect[8] HIDDEN;
+extern u32 fldATDngMarkLayout[5] HIDDEN;
+extern void *campHelpOkLabel HIDDEN;
+extern void *campHelpCancelLabel HIDDEN;
+extern void *campHelpZoomLabel HIDDEN;
 #ifdef __cplusplus
 }
 #endif

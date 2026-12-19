@@ -23,6 +23,7 @@ void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle);
 void gfdEPLDirectionalParticleRender(u32 prioGrp, gfdEPLParticle *pParticle);
 void gfdEPLDirectionalParticleSetAsset(gfdEPLParticle *pParticle, gfdAsset *pAsset, u32 slot);
 gfdEPLParticle *gfdEPLDirectionalParticleStreamRead(gfdStream *a0);
+extern void(*gfdEPLDirectionalParticleJobRelease)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

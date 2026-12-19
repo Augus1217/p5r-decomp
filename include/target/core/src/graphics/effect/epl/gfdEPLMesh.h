@@ -170,6 +170,7 @@ void gfdEPLMeshSetParameter(gfdEPLMesh *pMesh, void *pParams);
 s64 gfdEPLMeshGetParameter(gfdEPLMeshInstance *a0);
 void gfdEPLMeshApplyKey(gfdEPLMesh *pMesh, gfdKeyTrack *pKey);
 void gfdEPLMeshSetDirty(gfdEPLMesh *pMesh);
+extern void(*gfdEPLMeshTypeTable[4])(s64, s64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

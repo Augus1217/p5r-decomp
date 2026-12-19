@@ -1077,6 +1077,33 @@ s64 fclChallengeSelSetScatterAnim(s64 a1, s64 a2);
 void fclChallengeSelShowCursorEntry(fclChallengeSelDrawWork *a0, f32 a1, f32 a3);
 void fclChallengeSelDrawRecordRow(fclChallengeSelDrawWork *a0, u32 *a1, long double a2);
 void cmpPanelSearchObjDrawBlend(void *a0, f32 a1, f32 a2, f32 a3, f32 a4);
+extern u16 fclChallengeSelTabParamsA[8] HIDDEN;
+extern u16 fclChallengeSelTabHelpIds[8] HIDDEN;
+extern u32 fclChallengeSelTabDrawParams[8] HIDDEN;
+extern u32 fclChallengeSelTabFlagNos[8] HIDDEN;
+extern u32 fclChallengeSelTabNameIds[8] HIDDEN;
+extern f32 fclChallengeSelTabAlphas[8] HIDDEN;
+extern u32 fclChallengeSelTabDrawOffsets[8] HIDDEN;
+extern u32 NEEDLE_COMPARE_FUNC_TABLE[8] HIDDEN;
+extern f32 fldHelpSelectViewParams[8] HIDDEN;
+extern u16 fclChallengeSelTabIconSizes[64] HIDDEN;
+extern u16 fclChallengeSelRankSpriteIds[40] HIDDEN;
+extern u32 fclChallengeSelDrawColors[3] HIDDEN;
+extern f32 fclChallengeSelDrawScales[16] HIDDEN;
+extern khChallengeSelLayoutEntry fclChallengeSelLayout HIDDEN;
+extern u32 fclChallengeSelEntryFlagNos[14] HIDDEN;
+extern const char *gameImageViewerListenerName;
+extern const char *fclChallengeSelNames[7] HIDDEN;
+extern cmpDrawEntry fclChallengeSelEntries HIDDEN;
+extern cmpDrawEntry fclChallengeSelEntryTail HIDDEN;
+extern s32 fclChallengeSelTabCounts[4] HIDDEN;
+extern char fclChallengeSelMeshName[32] HIDDEN;
+extern f32 fclChallengeSelEffectPosX[8] HIDDEN;
+extern f32 fclChallengeSelEffectPosY[8] HIDDEN;
+extern f32 fclChallengeSelEffectScales[8] HIDDEN;
+extern char fclChallengeSelMeshAnimTable[175] HIDDEN;
+extern void *fclChallengeSelBattleTask HIDDEN;
+extern void *fclChallengeSelTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

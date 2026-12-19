@@ -53,3 +53,7 @@ OFFSET_ASSERT(needleNamedParamBody, unk8, 8);
 OFFSET_ASSERT(needleNamedParamBody, refBody, 16);
 OFFSET_ASSERT(needleNamedParamBody, unk20, 32);
 OFFSET_ASSERT(needleNamedParamBody, pObject, 56);
+
+extern "C" {
+extern s64 *needleDeviceObjectVtable HIDDEN;
+}

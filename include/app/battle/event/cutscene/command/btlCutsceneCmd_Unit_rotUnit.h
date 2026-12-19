@@ -70,3 +70,7 @@ OFFSET_ASSERT(btlCutsceneAreaStateDtorView, pNodeList, 104);
 OFFSET_ASSERT(btlCutsceneAreaStateDtorView, pTempBuf, 112);
 OFFSET_ASSERT(btlCutsceneAreaStateDtorView, unitList, 120);
 OFFSET_ASSERT(btlCutsceneAreaStateDtorView, listHead, 128);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitAreaStateVtblRef HIDDEN;
+}

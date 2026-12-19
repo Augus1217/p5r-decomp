@@ -99,6 +99,8 @@ fldNpcCom_t *fldNpcCorpFindEntry(u32 a0, u16 a1, u16 a2, u16 a3, fldLocalCorpNpc
 s32 fldLocalFindCorpNpcEntry(s32 a1);
 s32 fldLocalFindCorpNpcEntryEx(s64 a1, s64 a2);
 void *fldNpcAllocCopy(const void *pSrc, u32 size);
+extern u32 fldCorpNpcIdTable[50] HIDDEN;
+extern u16 *fldLocalCorpNpcTables[27] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

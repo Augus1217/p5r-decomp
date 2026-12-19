@@ -26,6 +26,7 @@ u32 *criAfxParagraphicEqualizer_ProcessStages(void *a0, const void **a1, void **
 s64 criAfxParagraphicEqualizer_SetBandGain(u64 a0, u32 a1, f32 a2);
 f32 criAfxParagraphicEqualizer_GetBandGain(s64 a0, u32 a1);
 s64 criAfxParagraphicEqualizer_GetNumChannels(u64 a0, u32 *a1, u32 *a2);
+extern u32 criAfx_equalizer_band_count_table[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

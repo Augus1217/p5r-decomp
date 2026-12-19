@@ -46,6 +46,12 @@ s64 subCheckMessageUpdate(gfdTask *a0);
 s64 gameFreeWorkDataAndClear(gfdTask *a0);
 s32 subAudienceIsActive(void);
 s32 subAudienceIsReady(void);
+extern u32 datCollectionTable[285] HIDDEN;
+extern u32 subFlagIdTable[153] HIDDEN;
+extern u64 datCollectionNameTable[1] HIDDEN;
+extern itfMesNotifyState subAudienceState HIDDEN;
+extern itfMesNotifyItems subMesNotifyItems HIDDEN;
+extern itfMesNotifySingle subMesNotifySingle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

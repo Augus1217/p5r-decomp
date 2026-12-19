@@ -87,4 +87,5 @@ f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *pGauge);
 f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *a0);
 f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge *a0);
 f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge *a0);
+extern const char *btlGuiHPGaugeVtbl HIDDEN;
 }

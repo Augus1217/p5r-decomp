@@ -291,6 +291,7 @@ void btlFlagsClear(btlState *a0);
 void btlPanelSetStyle(btlState *a0, char a1);
 void btlResetBlockInit(btlResetInitArg *a0);
 void btlStateReset(btlState *a0);
+extern gfdTask *btlPartyPanelTaskHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

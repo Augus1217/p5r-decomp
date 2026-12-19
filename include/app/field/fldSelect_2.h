@@ -129,6 +129,8 @@ void fldSelectIndexSet(bool on, s32 index);
 gfdTask *fldSelectPosSet(s32 x, s32 y);
 gfdTask *fldSelectVisibleSet(bool visible);
 gfdTask *fldSelectSlotPendingCheck(void);
+extern const char *fldPanelMsgSelPath;
+extern const char **fldPanelMsgSelTaskName HIDDEN;
 #ifdef __cplusplus
 }
 #endif

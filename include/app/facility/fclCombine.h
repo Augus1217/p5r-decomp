@@ -388,6 +388,18 @@ gfdTask *fclCmbRootFadeDraw(s64 a0, fclCmbRootFadeTask *a1);
 void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *a1);
 void fclCombineRenderCallbackHigh(void *pData, fclCombineRenderArg *a1);
 gfdTask *fclCmbRootHelpTaskDraw(s64 a0, fclCmbRootHelpTask *a1);
+extern fclMsPanelAnimTarget fclCombineNetworkLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineSetumeiLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineResultLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineMenuLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineResultItemLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineItemLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineItemListLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineKousyukeiLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCombineResultCombineLayout HIDDEN;
+extern u64 fclCombineStateMap[6] HIDDEN;
+extern s64(*fclCombineEndFunc)(gfdTask *) HIDDEN;
+extern gfdTask *fclCombineMenuTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -16,11 +16,11 @@ void gfdStubVoidFifth(s64 a0);
 void gfdStubVoidSixth(s64 a0);
 void gfdStubVoidSeventh(s64 a0);
 s64 gfdStubReturnTwo(void);
-s64 gfdStubReturnDataPtr(void);
+const void *gfdStubReturnDataPtr(void);
 void gfdStubVoidEighth(s64 a0);
 s64 gfdStubReturnZeroThird(void);
 s64 gfdStubReturnZeroFourth(void);
-s64 gfdStubReturnZeroFifth(void);
+s32 gfdStubReturnZeroFifth(void);
 #ifdef __cplusplus
 }
 #endif

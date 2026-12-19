@@ -1255,6 +1255,15 @@ s64 cmmEventOpenLongUpdate(cmmEventOpenLongWork *a0, f32 a1, u32 a2, char *a3, u
 s64 cmmEventUpdateEffectEnd(cmmEventOpenWork *a0, void *a1, f32 a2, char *a3, u32 a4);
 s32 cmmEventUpdateEffectFlags(cmmEventOpenWork *a0);
 void cmmEventUpdateKeyframe(cmmEventKeyframe *a0, f32 a1);
+extern u32 cmmEventPoemEventIdRanges[6] HIDDEN;
+extern s32 cmmEventSeIds[5] HIDDEN;
+extern f32 cmmEventPoemParticleFadeSpeeds[3] HIDDEN;
+extern const char *royalCampCardTexNames[8] HIDDEN;
+extern const char *royalCampCardTexNamesAlt[8] HIDDEN;
+extern void **cmmRefHolderVtblTable HIDDEN;
+extern sndAppPlayer *evtFileSoundPlayer HIDDEN;
+extern s64 cmmEventTaskUid HIDDEN;
+extern void *s_CmmEventPoemInputName HIDDEN;
 #ifdef __cplusplus
 }
 #endif

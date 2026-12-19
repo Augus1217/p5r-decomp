@@ -6,10 +6,6 @@
 #include "app/unknown/gfdRsdx.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
-extern u8 fldEnemyListTaskStartCallback[] __attribute__((visibility("hidden")));
-extern u8 fldEnemyListTaskCallbackTarget[] __attribute__((visibility("hidden")));
-extern u8 fldEnemyListTaskEventCallback[] __attribute__((visibility("hidden")));
-
 #ifdef NON_MATCHING
 // 13/28 words differ
 void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entryCount)
@@ -21,9 +17,9 @@ void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entr
     }
     task->pEntries = pEntries;
     task->entryCount = entryCount;
-    rec.callback = (s64)(void *)fldEnemyListTaskCallbackTarget;
+    rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
     rec.isEnabled = 1;
-    rec.pFunc = (s64)(void *)fldEnemyListTaskStartCallback;
+    rec.pFunc = (s64)&fldEnemyListTaskStartCallback;
     rec.uvOffset = 0;
     utlCallbackSetAssign((fldMenuCallbackSet *)&task->callbacks, task, &rec);
     task->flags |= 1;
@@ -63,9 +59,9 @@ s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *task, fldTaskEvent *evt, s6
         busy = appSaveTaskGetBusy((s64)task);
         if ((busy & 1) != 0)
         {
-            rec.callback = (s64)(void *)fldEnemyListTaskCallbackTarget;
+            rec.callback = (s64)&fldEnemyListTaskCallbackTarget;
             rec.isEnabled = 1;
-            rec.pFunc = (s64)(void *)fldEnemyListTaskEventCallback;
+            rec.pFunc = (s64)&fldEnemyListTaskEventCallback;
             rec.uvOffset = 0;
             utlCallbackSetAssign(&task->callbackSet, task, &rec);
             utlTaskResultInitFinish(result);

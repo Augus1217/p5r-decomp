@@ -411,4 +411,6 @@ long double bulletHullSupportValue(gameBulletStepState *state, gameVec3Ref *dir)
 s32 bulletIndexStackTraverse(gameBulletIndexStack *stack);
 s64 bulletNodePoolActivate(gameBulletNodePool *pool, gameBulletPoint *p0, gameBulletPoint *p1, gameBulletPoint *p2, char keepNegative);
 s32 bulletPairPoolCollide(gameBulletPairPool *pool, s64 pairId, gameBulletPoint *a, gameBulletNode *node, u32 index, needleInputLayoutParams *out);
+extern f32(*bulletSupportVertexFunc)(s64, f32 *) HIDDEN;
+extern f32(*bulletSupportVertexNonVirtualFunc)(s64, u64 *) HIDDEN;
 }

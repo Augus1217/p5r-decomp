@@ -383,6 +383,12 @@ bool fldIconTextureSetIsReady(fldIconTextureSet *a0);
 s64 gameIconTextureSetGetTextures(gameIconTextureSet *a0, u32 a1, s32 a2);
 s64 gameIconTextureSetGetTexturesShortId(gameIconTextureTable *a0, u16 a1, s32 a2);
 s64 gfdTextureSlotGetEntry(gfdTextureSlotTable *a0, s32 a1, s32 a2);
+extern s64(*itfAssetStreamFunc)(s64) HIDDEN;
+extern s64(*itfConfigTaskFunc)(void) HIDDEN;
+extern s64(*gameKeyboardButtonTaskProc)(s64, u32, char *, u32) HIDDEN;
+extern s64(*gameKeyboardDummyTaskProc)(void) HIDDEN;
+extern void(*gameIconTextureSetDrawFunc)(s64, u64 *) HIDDEN;
+extern void *gameIconTextureContext;
 #ifdef __cplusplus
 }
 #endif

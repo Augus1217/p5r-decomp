@@ -73,3 +73,7 @@ typedef struct gameFieldSourceRef_tag
 SIZE_ASSERT(gameFieldSourceRef, 16);
 OFFSET_ASSERT(gameFieldSourceRef, pObject, 0);
 OFFSET_ASSERT(gameFieldSourceRef, ref, 8);
+
+extern "C" {
+extern char s_BulletSupportDirs[0] HIDDEN;
+}

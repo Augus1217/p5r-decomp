@@ -18,6 +18,7 @@ void criAtomSoundComplex_Stop(void *a0, s32 a1);
 void criAtomSoundComplex_Pause(void *a0, s32 a1, s32 a2);
 CriAtomPlayerTag *criAtomSoundComplex_GetAtomPlayer(CriAtomSoundComplexTag *a0);
 s64 criAtomSound_SetFlag(u64 a0, char a1);
+extern s32 criatomsoundcomplex_status_to_request_table[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

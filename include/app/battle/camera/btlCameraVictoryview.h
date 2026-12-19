@@ -138,3 +138,8 @@ OFFSET_ASSERT(btlDebugPanelObject, lifeTime, 176);
 OFFSET_ASSERT(btlDebugPanelObject, unka8, 184);
 OFFSET_ASSERT(btlDebugPanelObject, unkb0, 192);
 OFFSET_ASSERT(btlDebugPanelObject, unkb8, 200);
+
+extern "C" {
+extern void(*btlDebugCameraFuncTable[2])(void) HIDDEN;
+extern const char *btlDebugPanelVtbl HIDDEN;
+}

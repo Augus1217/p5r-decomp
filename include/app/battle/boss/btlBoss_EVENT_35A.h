@@ -244,3 +244,7 @@ typedef struct btlBossPhaseUnitNode_tag
 SIZE_ASSERT(btlBossPhaseUnitNode, 16);
 OFFSET_ASSERT(btlBossPhaseUnitNode, unk0, 0);
 OFFSET_ASSERT(btlBossPhaseUnitNode, unk8, 8);
+
+extern "C" {
+extern const char *btlBossVtablePtr HIDDEN;
+}

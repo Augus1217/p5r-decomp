@@ -102,6 +102,12 @@ void gameMovieArgFree(gameMovieArg_t *a0);
 s32 fadeLoadTextures(sprTexLoad *a0);
 sub_CCB3B0_ret_t *fadeGetTextureSlot(s64 a1, s64 a2);
 void fadeDrawTexture(s32 a0, gameMovieArg_t *a1, s32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
+extern s32 camShakeStateStack[0] HIDDEN;
+extern f32 camShakeSmoothX HIDDEN;
+extern f32 camShakeSmoothY HIDDEN;
+extern f32 camShakeSmoothZ HIDDEN;
+extern camShakeParam *camShakeAnimCtrl HIDDEN;
+extern gfdNode *camShakeNode HIDDEN;
 #ifdef __cplusplus
 }
 #endif

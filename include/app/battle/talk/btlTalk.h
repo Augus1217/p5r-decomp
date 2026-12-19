@@ -1561,6 +1561,14 @@ s64 btlTalkUpdate(btl::Talk *a0);
 void btlTalkListDestroy(btlTalkList *a1);
 btlTalkLocalTask *btlTalkAllocLocalTask(void);
 void btlTalkDeleteListNode(s64 a1, void *a2);
+extern btlTalkFileRecord btlTalkFileTalk0302 HIDDEN;
+extern btlTalkScriptRecord btlTalkFileTalk033E HIDDEN;
+extern btlTalkTutorialRecord btlTalkFileTutorial HIDDEN;
+extern char btlTalkFileYoungWomen[33] HIDDEN;
+extern btlTalkHoumaRecord btlTalkFileHouma HIDDEN;
+extern const char *btlTalkEmptyListHead HIDDEN;
+extern const char *btlTalkSmartPtrVtbl HIDDEN;
+extern void(*btlTalkUpdateFunc)(btl::Talk *, btl::Package *, f32) HIDDEN;
 }
 
 s64 TaskUpdate(gfdTask *id, f32 deltaTime);

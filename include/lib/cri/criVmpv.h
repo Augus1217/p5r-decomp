@@ -105,6 +105,12 @@ s64 MPVBDEC_StartFrame(u64 a0);
 s64 criVmpv_DecodeCoeff(s64 a0, s64 a1);
 s64 criVmpv_DecodeSignedCoeff(s64 a0, s64 a1);
 s64 criVmpv_ResetContext(u32 *a0, s64 a1);
+extern u8 mpv_delim_table[256] HIDDEN;
+extern u8 criVmpv_ResetContextIndexTable[64] HIDDEN;
+extern char zigzag2seq[64] HIDDEN;
+extern u8 org_iqm[65] HIDDEN;
+extern s32 mpvbdec_bitmsk[8] HIDDEN;
+extern u8 g_cri_mpvbdec_quant_matrix[64] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -156,4 +156,10 @@ OFFSET_ASSERT(fldProcTaskQueue, pTail, 16);
 OFFSET_ASSERT(fldProcTaskQueue, unk18, 24);
 OFFSET_ASSERT(fldProcTaskQueue, pCurrent, 48);
 
+extern "C" {
+extern u32 btlEncountResultStageTable[3] HIDDEN;
+extern u32 btlEncountFlagStageTable[3] HIDDEN;
+extern u32 btlEncountKindTable[5] HIDDEN;
+}
+
 namespace btl { namespace EncountSetup { void SetupEncount(btl::Package *a0, char a1, long double a2); } }

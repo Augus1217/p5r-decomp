@@ -43,3 +43,7 @@ OFFSET_ASSERT(btlPointerListHead, pHead, 0);
 OFFSET_ASSERT(btlPointerListHead, pTail, 8);
 OFFSET_ASSERT(btlPointerListHead, count, 16);
 OFFSET_ASSERT(btlPointerListHead, unk14, 20);
+
+extern "C" {
+extern const char *gameCutsceneCmdCamTargetLabel HIDDEN;
+}

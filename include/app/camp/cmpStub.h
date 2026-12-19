@@ -22,6 +22,7 @@ void cmpPrimAcquire(void);
 s64 cmpBufferPoolRelease(void);
 s64 cmpBufferPoolGetPrim(s64 a1);
 f32 j_cmpSpriteScreenX(s64 a1, s64 a2);
+extern cmpBufferPool_t *cmpBufferPool HIDDEN;
 #ifdef __cplusplus
 }
 #endif

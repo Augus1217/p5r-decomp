@@ -466,6 +466,16 @@ void gfdMaterialPushArray(gfdItemArray *pItemArray);
 void gfdMaterialPopArray(void);
 s64 gfdMaterialGetArray(void);
 gfdMaterial *gfdMaterialFindArray(char *pStr);
+extern u32 gfdMaterialLightFlags[3] HIDDEN;
+extern u32 gfdMaterialSceneLightFlags[3] HIDDEN;
+extern void *gfdMaterialArray HIDDEN;
+extern void *gfdMaterialStackSlotA HIDDEN;
+extern void *gfdMaterialStackSlotB HIDDEN;
+extern void *gfdMaterialStackSlotC HIDDEN;
+extern void *gfdMaterialStackSlotD HIDDEN;
+extern void *gfdMaterialStackSlotE HIDDEN;
+extern void *gfdMaterialStackSlotF HIDDEN;
+extern void *gfdMaterialStackSlotG HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -213,4 +213,5 @@ f32 criManaSoundAtomVoice_GetVolume(CriManaSoundAtomVoice *a0);
 void criManaSoundAtomVoice_SetPitch(CriManaSoundAtomVoice *a0, s32 numerator, s32 denominator);
 void criManaSoundAtomVoice_SetSendLevel(CriManaSoundAtomVoice *a0, s32 index, s32 speakerId, f32 level);
 f32 criManaSoundAtomVoice_GetChannelVolume(CriManaSoundAtomVoice *a0, u32 index);
+extern u32 CRI_MANA_VOICE_STATUS_MAP[5] HIDDEN;
 }

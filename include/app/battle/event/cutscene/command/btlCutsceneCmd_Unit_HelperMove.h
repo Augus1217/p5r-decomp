@@ -16,3 +16,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_HelperMove, 176);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitPlaneExVtblRef HIDDEN;
+}

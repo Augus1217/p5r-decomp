@@ -412,6 +412,7 @@ s64 fldPakFileTaskUpdate(gfdTask *a1);
 s64 fldDrawListMenu(fldListMenuDraw *a0, s32 a1, s32 a2, u8 a3, long double a4, long double a5, long double a6, long double a7);
 s32 fldLocalGetCalendarEventId(fldLocalCalendarQuery *a0);
 s32 fldLocalGetAstFacilKind(fldLocalAstFacilQuery *a0);
+extern fldPanelTableEntry fldListMenuTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

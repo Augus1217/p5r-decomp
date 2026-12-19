@@ -64,3 +64,7 @@ typedef struct btlCutsceneUnitFlagRunResource_tag
 SIZE_ASSERT(btlCutsceneUnitFlagRunResource, 646);
 OFFSET_ASSERT(btlCutsceneUnitFlagRunResource, unk0, 0);
 OFFSET_ASSERT(btlCutsceneUnitFlagRunResource, resourceId, 644);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitFlagVtblRef HIDDEN;
+}

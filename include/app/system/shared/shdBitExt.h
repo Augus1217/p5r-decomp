@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 char shdBitCHK(u32 bit);
-s64 fldResrcSysGetField(void);
+void *fldResrcSysGetField(void);
 #ifdef __cplusplus
 }
 #endif

@@ -1713,6 +1713,26 @@ void fldInputTaskHandlerState4(fldInputTaskPauseWork *a0, fldTaskEventPause *a1,
 void fldInputTaskDispatchResult(fldInputTaskWork *a0, fldInputTaskResult *a1, s64 a2);
 void fldInputTaskHandlerState6(fldPersonaStatusPanelState *a0, fldTaskEventPanel *a1, s64 a2);
 void fldInputTaskHandlerState5(fldInputTaskSelectWork *a0, fldTaskEventSelect *a1, s64 a2);
+extern u8 cmpListTaskButtonInputJumpTable HIDDEN;
+extern u8 cmpListTaskUpdateInputJumpTable HIDDEN;
+extern const char *gameInputKeyNames[3] HIDDEN;
+extern void(*gameInputHoldVtbl[5])(void) HIDDEN;
+extern const char *utlDebugOverlayLabels[3] HIDDEN;
+extern const char *fldInputTypeNames[9] HIDDEN;
+extern u8 *fldStateFlags HIDDEN;
+extern s64(*gfdTaskCallbackTable)(s64, char **, void *) HIDDEN;
+extern void(*gfdTaskCallbackIdle)(void) HIDDEN;
+extern void(*utlTaskCallbackDefault)(void) HIDDEN;
+extern void(*gfdTaskCallbackRelease)(void) HIDDEN;
+extern void(*gfdTaskCallbackActive)(void) HIDDEN;
+extern void(*gfdTaskCallbackReleaseHeld)(void) HIDDEN;
+extern void(*gfdTaskCallbackInput)(void) HIDDEN;
+extern void(*gfdTaskCallbackLoop)(void) HIDDEN;
+extern void(*gfdTaskCallbackOnce)(void) HIDDEN;
+extern void(*gfdTaskCallbackPaused)(void) HIDDEN;
+extern void(*gfdTaskCallbackStopped)(void) HIDDEN;
+extern void(*gfdTaskCallbackStopIdle)(void) HIDDEN;
+extern void *gfdGlobalState;
 #ifdef __cplusplus
 }
 #endif

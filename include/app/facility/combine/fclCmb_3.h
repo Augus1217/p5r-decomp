@@ -264,6 +264,14 @@ s32 fclCmbPublicCheckEnd(void);
 void fclCmbResetState(void);
 s32 fclCmbCardListCheckInput(fclCmbCardListInputWork *a0, s32 a1);
 void fclCmbPersonaListLoad(fclCmbPersonaList *a0);
+extern f32 fclCmbCpdListOffsets[8] HIDDEN;
+extern fclCmbListPosLayout fclCmbListSlotPos HIDDEN;
+extern fclCmbListPosLayout fclCmbListEffectPos HIDDEN;
+extern const char *fclCmbCardTypeName;
+extern void *fclCmbPublicPrevLabel HIDDEN;
+extern void *fclCmbPublicPrevBindings HIDDEN;
+extern void *fclCmbPublicNextLabel HIDDEN;
+extern void *fclCmbPublicNextBindings HIDDEN;
 #ifdef __cplusplus
 }
 #endif

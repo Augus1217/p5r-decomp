@@ -572,3 +572,9 @@ OFFSET_ASSERT(btlGuiOrder, unk1b8, 440);
 OFFSET_ASSERT(btlGuiOrder, pCharDraw, 456);
 OFFSET_ASSERT(btlGuiOrder, updateTime, 464);
 OFFSET_ASSERT(btlGuiOrder, unk1d4, 468);
+
+extern "C" {
+extern s32 BTL_GUI_ORDER_MESSAGE_ID_TABLE[12] HIDDEN;
+extern u32 BTL_GUI_ORDER_SLOT_ID_TABLE[3] HIDDEN;
+extern const char *btlGuiOrderVtblRef HIDDEN;
+}

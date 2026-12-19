@@ -81,3 +81,7 @@ typedef struct btlCutsceneCmdEPLCharhelperAreaQuery_tag
 SIZE_ASSERT(btlCutsceneCmdEPLCharhelperAreaQuery, 16);
 OFFSET_ASSERT(btlCutsceneCmdEPLCharhelperAreaQuery, pPrev, 0);
 OFFSET_ASSERT(btlCutsceneCmdEPLCharhelperAreaQuery, pLink, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdEplCharHelperVtblBase HIDDEN;
+}

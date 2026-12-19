@@ -23,6 +23,15 @@ void j_criCond_Wait(void *a0);
 void j_criCond_Signal(void *a0);
 f32 criSvm_WaitFrame(s64 a0);
 void criSvm_NoOp(void);
+extern s64(*criSvm_serverFunctions)(void) HIDDEN;
+extern s64(*criSvm_funcFirst)(u64) HIDDEN;
+extern s64(*criSvm_funcSecond)(u64) HIDDEN;
+extern s64(*criSvm_funcThird)(u64) HIDDEN;
+extern s64(*criSvm_funcFourth)(u64) HIDDEN;
+extern s64(*criSvm_funcFifth)(u64) HIDDEN;
+extern s64(*criSvm_funcSixth)(u64) HIDDEN;
+extern s64(*criSvm_funcSeventh)(u64) HIDDEN;
+extern s64(*criSvm_funcEighth)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

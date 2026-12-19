@@ -140,4 +140,5 @@ OFFSET_ASSERT(gfwSceneTask, pInterface, 24);
 
 extern "C" {
 void gfwSceneSpliceTask(gfwSceneTask *a0, gfwSceneTask *a1);
+extern const char *gfwSceneData HIDDEN;
 }

@@ -25,6 +25,7 @@ s64 criDspButterworthFilter_BuildSections(s64 a0, u32 a1, s64 a2, u32 a3, u64 *a
 f64 *criDspButterworthFilter_CalculatePoles(void *a0, f64 *a1, u32 *a2, u64 *a3, u32 *a4, f64 a5, f64 a6);
 bool criDspButterworthFilter_DesignBilinear(s64 a0, f64 a1, f64 a2, f64 a3);
 s64 criDspButterworthFilter_CalculateCoefficients(u64 a0, s64 a1, f32 a2, f32 a3, f32 a4);
+extern f64 CRI_PI HIDDEN;
 #ifdef __cplusplus
 }
 #endif

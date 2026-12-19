@@ -30,3 +30,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Outline, m_pNext, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Outline, m_pPrev, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Outline, m_RefCount, 112);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_Outline, m_unk74, 116);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitAreaFlagVtblRef HIDDEN;
+}

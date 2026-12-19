@@ -228,6 +228,15 @@ u32 *cmpListTaskDestroy(void *a1);
 u32 *cmpBuildKeyHelp(cmpKeyHelpWork *a0);
 f32 *cmpUpdateKeyHelpSlots(cmpKeyHelpSlots *a0);
 s64 cmpKeyHelpTaskProc(gfdTask *a1);
+extern s64 cmpKeyHelpVtblInfo[2];
+extern f32 s_CmpKeyHelpRef0[8] HIDDEN;
+extern f32 s_CmpKeyHelpRef1[8] HIDDEN;
+extern f32 s_CmpKeyHelpRef2[8] HIDDEN;
+extern f32 s_CmpKeyHelpRef3[8] HIDDEN;
+extern f32 s_CmpKeyHelpRef4[8] HIDDEN;
+extern cmpDrawState cmpDrawStateMain HIDDEN;
+extern f32 cmpKeyHelpMainFadeTime HIDDEN;
+extern cmpDrawState cmpDrawStateSub HIDDEN;
 #ifdef __cplusplus
 }
 #endif

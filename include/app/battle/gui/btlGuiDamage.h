@@ -868,4 +868,9 @@ void btlGuiDamageSetReady(btlGuiDamageCondition *a0);
 void btlGuiDamageSetFlagCD(btlGuiDamageFlags *a0);
 void btlGuiDamageSetFlagCE(btlGuiDamageFlags *a0);
 void btlGuiDamageSetFlag105(btlGuiDamageWork *a0);
+extern const char *gameDebugPackageVtbl HIDDEN;
+extern const char *btlDamageVtable HIDDEN;
+extern const char *btlNodeHandleVtbl HIDDEN;
+extern const char *btlNodeListVtbl HIDDEN;
+extern void *btlDamageSharedState;
 }

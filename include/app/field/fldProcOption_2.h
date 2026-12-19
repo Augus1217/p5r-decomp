@@ -37,6 +37,9 @@ s32 fldProcOptionSoundBgmGet(void);
 void cmpAutoSaveSetValue0(s64 a0);
 s32 fldProcOptionSoundSeGet(void);
 void cmpAutoSaveSetValue1(s64 a0);
+extern s32 fldProcOptionPoint HIDDEN;
+extern s32 fldProcOptionKeyType HIDDEN;
+extern s8 cmpAutoSaveValues[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

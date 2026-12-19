@@ -72,6 +72,8 @@ evtFileSource *evtFileSourceCreate(s64 handle, s64 size);
 s64 fldHeapAlignedAlloc(fldHeap *a0, u64 a1, u64 a2);
 s64 fldHeapFree(fldHeap *a0);
 s64 j_gfdMemAllocCore_1(s64 a1);
+extern fldHudFrame fldHeapMagic HIDDEN;
+extern fldHeapParams_t fldHeapParams HIDDEN;
 #ifdef __cplusplus
 }
 #endif

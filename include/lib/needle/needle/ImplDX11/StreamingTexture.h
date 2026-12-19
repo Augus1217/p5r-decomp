@@ -138,4 +138,8 @@ OFFSET_ASSERT(needleStreamingTextureBody, pResource, 1128);
 OFFSET_ASSERT(needleStreamingTextureBody, unk470, 1136);
 OFFSET_ASSERT(needleStreamingTextureBody, pOwner, 15088);
 
+extern "C" {
+extern s64 *needleTextureStreamingSecondaryVtable HIDDEN;
+}
+
 namespace hh { namespace needle { u32 *RenderQueueClear(needleStreamingTextureBody *a1); } }

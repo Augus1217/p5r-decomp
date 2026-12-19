@@ -118,6 +118,28 @@ s64 nxHidGetTouchCount(s64 a1);
 s64 nxHidGetTouchValue(s64 a1, s64 a2);
 f32 nxHidGetTouchScreenWidth(s64 a1);
 f32 nxHidGetTouchScreenHeight(s64 a1);
+extern s32 NXHID_NPAD_ID_TABLE[0] HIDDEN;
+extern u32 NX_HID_PAD_STYLE_TABLE[3] HIDDEN;
+extern u32 nxHidSupportedNpadIds[3] HIDDEN;
+extern void(*nxHidControllerSupportThreadEntry)(void *, s64) HIDDEN;
+extern gfdDeviceRenderContext *nxHidState HIDDEN;
+extern gfdInputFlagPair nxHidInputFlags HIDDEN;
+extern void *nxHidPadHandle HIDDEN;
+extern void *nxHidDeviceB HIDDEN;
+extern void *nxHidMotionHandle HIDDEN;
+extern void *nxHidKeyboardHandle HIDDEN;
+extern void *nxHidMouseHandle HIDDEN;
+extern void *nxHidSensorHandle HIDDEN;
+extern void *nxHidEventHandle HIDDEN;
+extern void *nxHidThreadHandle HIDDEN;
+extern void *nxHidRumbleHandle HIDDEN;
+extern void *nxHidAccelHandle HIDDEN;
+extern void *nxHidGyroHandle HIDDEN;
+extern void *nxHidVibrationHandle HIDDEN;
+extern void *nxHidCameraHandle HIDDEN;
+extern void *nxHidNfcHandle HIDDEN;
+extern void *nxHidAudioHandle HIDDEN;
+extern void *nxHidLedHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

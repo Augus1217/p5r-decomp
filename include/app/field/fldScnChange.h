@@ -85,6 +85,9 @@ s64 fldDataAllReady(void);
 s64 fldFreeWorkDataD(gfdTask *a0);
 void fldScnChangeDrawFade(long double a0, s64 a1, fldScnChangeFade *a2);
 s64 fldLocalBGSetupStart(appResrcUnit *a0, s32 a1);
+extern void(*fldScnChangeInitLoadFunc)(void) HIDDEN;
+extern const char *fldLocalEventLockFlag HIDDEN;
+extern gfdTask *fldScnChangeTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -851,6 +851,10 @@ void cmpParticleDraw(s64 a0, cmpParticleEffectParams *a1);
 f32 cmpDrawRotatedDigits3(u32 a0, u32 a1, u8 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 void cmpDrawSprGauge(u32 a0, u32 a1, u8 a2, u16 a3, u16 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void cmpDrawSprGaugeScaled(sprWork_s *a0, u32 a1, u32 a2, u8 a3, u16 a4, u16 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
+extern u32 cmpPartyPanelSprTable[55] HIDDEN;
+extern f32 cmpPartyPanelPortraitPose[33] HIDDEN;
+extern u32 cmpSlotEffectIds[11] HIDDEN;
+extern cmpSpriteLayout cmpSpriteLayoutTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -738,6 +738,14 @@ void btlEventCmdCamSlideMakeCylinder(void *a0, void *a1, f32 a2);
 void btlEventCmdListMerge(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
 void btlTimedTaskStep(s64 a0, btlTimedTask *a1);
 void btlEventCmdListInsertUnique(btlEventCmdList *a0, btlAISelectAnchor *a1);
+extern const char *gameCutsceneCmdAreaListVtbl HIDDEN;
+extern const char *btlCutsceneCmdUnitHomePosStubVtblRef HIDDEN;
+extern const char *btlCutsceneCmdUnitHomeMoveData HIDDEN;
+extern const char *btlCutsceneCmdUnitDamageListVtable HIDDEN;
+extern const char *btlCamCharaBlendVtableBase HIDDEN;
+extern const char *btlCamCharaLerpVtableBase HIDDEN;
+extern const char *btlCamCharaLerpAimVtableBase HIDDEN;
+extern const char *btlCamCharaSlideVtableBase HIDDEN;
 #ifdef __cplusplus
 }
 #endif

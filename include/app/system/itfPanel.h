@@ -314,6 +314,14 @@ u32 *itfPanelMapObjectSetupInput(itfPanelMapObject *a0, s32 a1);
 u32 *itfPanelMapObjectSetupInput(void *a0, s32 a1);
 #endif
 void itfPanelMapViewUpdateButtons(itfPanelMapView *a0, itfPanelMapWork *a1);
+extern s32 ITF_PANEL_MAP_ROW_OFFSET[4] HIDDEN;
+extern u32 itfSelectButtonTable[8] HIDDEN;
+extern const char *cmpItemSelectText;
+extern void *itfSelectButtonName HIDDEN;
+extern void *itfSwitchUpName HIDDEN;
+extern void *itfSwitchUpBinding HIDDEN;
+extern void *itfSwitchDownName HIDDEN;
+extern void *itfSwitchDownBinding HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -421,4 +421,14 @@ s64 btlAIScript_AI_GET_BULLET(void);
 s64 btlAIScript_AI_CHK_GUN_KILL_EN(void);
 s64 btlAIScript_AI_CHK_SP_ATTACK(void);
 s64 btlAIScript_AI_ACT_SP_ATTACK(void);
+extern u16 btlFixedAttributeIds[8] HIDDEN;
+extern u16 btlFixedSkillIds[8] HIDDEN;
+extern u16 btlAIScriptDebuffSkillIds[8] HIDDEN;
+extern u16 btlFixedRowSkillIds[8] HIDDEN;
+extern u16 btlAIScriptDebuffSkillIdsAlt[8] HIDDEN;
+extern u32 btlAIScriptDebuffSupportTypes[7] HIDDEN;
+extern u32 btlAIScriptSupportTypes[8] HIDDEN;
+extern const char *btlSmartPointerBaseVtable HIDDEN;
+extern const char *btlSmartPointerActionVtbl HIDDEN;
+extern bool(*btlAICommandCheckMyBadOff)(s64, u32) HIDDEN;
 }

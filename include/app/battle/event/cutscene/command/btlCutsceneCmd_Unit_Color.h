@@ -146,3 +146,8 @@ SIZE_ASSERT(btlCutsceneCmdCharaListData, 32);
 OFFSET_ASSERT(btlCutsceneCmdCharaListData, pTail, 8);
 OFFSET_ASSERT(btlCutsceneCmdCharaListData, unk10, 16);
 OFFSET_ASSERT(btlCutsceneCmdCharaListData, unk18, 24);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamCharaData HIDDEN;
+extern const char *btlCutsceneUnitListVtblRef HIDDEN;
+}

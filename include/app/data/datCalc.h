@@ -60,6 +60,7 @@ s16 datCalcEndure(datUnit *pUnit, u16 skillID);
 u8 datCalcSkillSeries(datUnit *pUnit, u16 skillID, u16 damage);
 f32 datCalcFixedRatio(void);
 s32 datCalcSkillCostByType(datUnit *a1, datPersonaWork *a2, u32 a3);
+extern f32 DAT_CALC_SCALE_TABLE[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

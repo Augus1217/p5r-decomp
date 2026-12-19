@@ -544,4 +544,13 @@ extern "C" {
 void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *a0);
 void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *a0);
 void btlCutsceneCmdOnFinish(void *cmd);
+extern const char *gameCutsceneCmdBaseVtbl HIDDEN;
+extern const char *btlCutsceneCmdFldHdrData HIDDEN;
+extern const char *btlCutsceneCmdUnitMotionVtblRef HIDDEN;
+extern const char *btlCutsceneCmdCamGotoData HIDDEN;
+extern const char *btlCutsceneCmdPersonaLoadVtblRef HIDDEN;
+extern const char *btlCutsceneCmdPersonaShowVtblRef HIDDEN;
+extern const char *btlCutsceneCmdPersonaHideVtblRef HIDDEN;
+extern const char *btlCutsceneCmdSndPlayVtblRef HIDDEN;
+extern const char *btlCutsceneCmdUnitOutlineData HIDDEN;
 }

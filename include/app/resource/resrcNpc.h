@@ -22,6 +22,14 @@ s32 resrcAutoNpcTextureCheckPrepared(void);
 gfdTexture *fldAutoNpcTextureGet(void);
 gfdTexture *fldAutoNpcKoudouTextureGet(void);
 u16 fldMobObjItemGet(s32 group, s32 kind, s32 index);
+extern appNpcQuestFile resrcNpcQuestFileName HIDDEN;
+extern fldCrowdUnitTable *pCrowdUnitTbl HIDDEN;
+extern appStorageDevice_s *resrcNpcQuestPakFile HIDDEN;
+extern void *resrcNpcQuestTable HIDDEN;
+extern appStorageDevice_s *resrcMobObjItemPakFile HIDDEN;
+extern void *resrcMobObjItemTable HIDDEN;
+extern gfdTexture *resrcAutoNpcTexture HIDDEN;
+extern gfdTexture *resrcAutoNpcKoudouTexture HIDDEN;
 #ifdef __cplusplus
 }
 #endif

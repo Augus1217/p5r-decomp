@@ -24,6 +24,13 @@ s64 *MPVVLC_Init(s64 a0);
 void SJCRS_Init(void);
 void SJCRS_Finish(void);
 s64 SJCRS_Lock(void);
+extern s32 mpvvlt_run_level_0c[8] HIDDEN;
+extern s32 mpvvlt_run_level_0b[8] HIDDEN;
+extern s32 mpvvlt_run_level_0a[8] HIDDEN;
+extern s32 mpvvlt_run_level_1[8] HIDDEN;
+extern s32 mpvvlt_run_level_2[8] HIDDEN;
+extern s32 mpvvlt_run_level_4[4] HIDDEN;
+extern s64(*criSjCrs_errFunc)(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

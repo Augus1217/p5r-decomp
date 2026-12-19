@@ -22,6 +22,7 @@ CriAtomAwbTag *criAtomAwb_LoadTocFromMemory(void *a0, s32 a1, CriFsBinderHnObjTa
 CriAtomAwbTag *criAtomAfs2Toc_Create(s32 a0, void *a1, s32 a2);
 s64 criAtomAwb_SetBinder(s64 a0, s64 a1, s64 a2);
 s64 criAtomAwb_BindCpk(s64 a0, s64 a1, u8 *a2);
+extern s32 awb_status__criatom_awb_loader_afs2[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

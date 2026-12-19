@@ -8206,6 +8206,7 @@ typedef struct evtLoadState_tag evtLoadState;
 typedef struct evtLoadTableCtx_tag evtLoadTableCtx;
 typedef struct evtLocalStoreCmd_tag evtLocalStoreCmd;
 typedef struct evtLocalStoreMixedCmd_tag evtLocalStoreMixedCmd;
+typedef struct evtLookAtParam_tag evtLookAtParam;
 typedef struct evtMathRelayPath_tag evtMathRelayPath;
 typedef struct evtMathVec3_tag evtMathVec3;
 typedef struct evtMathYawPitchSource_tag evtMathYawPitchSource;
@@ -10507,6 +10508,8 @@ typedef struct fldMarukiWipeRun_tag fldMarukiWipeRun;
 typedef struct fldMarukiWipe_tag fldMarukiWipe;
 typedef struct fldMaskData_tag fldMaskData_t;
 typedef struct fldMaskObject_tag fldMaskObject_t;
+typedef struct fldMaskOrderEntry_tag fldMaskOrderEntry;
+typedef struct fldMaskShapeEntry_tag fldMaskShapeEntry;
 typedef struct fldMenuAllocator_tag fldMenuAllocator;
 typedef struct fldMenuBufferHolder_tag fldMenuBufferHolder;
 typedef struct fldMenuButton_tag fldMenuButton;
@@ -15735,7 +15738,6 @@ typedef struct sub_CD58B0_ret_t sub_CD58B0_ret_t;
 typedef struct sub_CDE5CC_ret_t sub_CDE5CC_ret_t;
 typedef struct sub_CDEAB8_ret_t sub_CDEAB8_ret_t;
 typedef struct sub_CE159C_ret_t sub_CE159C_ret_t;
-typedef struct sub_CE4880_ret_t sub_CE4880_ret_t;
 typedef struct sub_CE4880_ret_t_0_t sub_CE4880_ret_t_0_t;
 typedef struct sub_D860D0_ret_t sub_D860D0_ret_t;
 typedef struct sub_E20580_ret_t sub_E20580_ret_t;
@@ -17545,7 +17547,6 @@ namespace gfw { class Camera; }
 namespace gfw { class CameraNode; }
 namespace gfw { struct Camera_0_t_38_t; }
 namespace gfw { struct Camera_0_t_D8_t; }
-namespace gfw { struct Camera_140_t; }
 namespace gfw { class Effect; }
 namespace gfw { class Environment; }
 namespace gfw { class Fiber; }

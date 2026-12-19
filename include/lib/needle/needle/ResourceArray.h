@@ -1169,6 +1169,22 @@ s64 needleRegisterRenderingPassHintParams(void);
 s64 needleRegisterRenderPassParam(void);
 sub_1068590_ret_t *needleAlloc16(s64 a0);
 s64 needleFree(s64 a1);
+extern const char *gameKeyHelpTypeName HIDDEN;
+extern void(*needleParamRegisterFunc)(u64 *) HIDDEN;
+extern s64 *needleResourceTableVtable HIDDEN;
+extern s64 *needleResourceVtable HIDDEN;
+extern s64(*needleLookupTableRemoveFunc)(u32 *) HIDDEN;
+extern s64 *needleResourceArrayVtable HIDDEN;
+extern gamePostPassParam needleGatherRenderingPassHintParam HIDDEN;
+extern gamePostPassParam needlePriorityParam HIDDEN;
+extern gamePostPassParam needleUseGlobalPriorityParam HIDDEN;
+extern gamePostPassParam needleUseExtendAabbParam HIDDEN;
+extern gamePostPassParam needleOtherAttributeParam HIDDEN;
+extern gamePostPassParam needleRenderPassParam HIDDEN;
+extern needleFreeList needleSmallFreeList HIDDEN;
+extern needleFreeList needleLargeFreeList HIDDEN;
+extern u64 needleBlobBuckets[64] HIDDEN;
+extern u64 needleNameBuckets[64] HIDDEN;
 }
 
 namespace hh { namespace needle { void PipelineStateBuild(needleDeviceTable *a0, needleSlotRef *a1); } }

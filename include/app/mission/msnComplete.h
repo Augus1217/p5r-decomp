@@ -45,6 +45,7 @@ s64 msnCompleteProc(msnCompleteStage *a0, s64 a1, s64 a3, s64 a4);
 void msnCompleteDell(gfdTask *id);
 char checkMsnComplete(void);
 void msnCompleteRenderCallback(s64 a0, msnCompleteDrawWork *a1);
+extern char *msnCompleteTaskName[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

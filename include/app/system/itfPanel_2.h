@@ -91,6 +91,8 @@ void itfPanelMapBoxDraw(s64 result, s32 a1, u32 a3, u8 a4, u8 a5, char a6, f32 a
 void itfPanelMapItemText(itfPanelMapItems *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void itfPanelMapItemDraw(itfPanelMapWork *a0, s32 a1, u32 a2, f32 a3, f32 a4);
 void itfMsgSelectButtonSetup(void);
+extern char itfLabelFontName[13] HIDDEN;
+extern void *itfSelectButtonTableRef HIDDEN;
 #ifdef __cplusplus
 }
 #endif

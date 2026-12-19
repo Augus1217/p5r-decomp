@@ -40,6 +40,8 @@ void netSessionFinish(void);
 s64 nxNetNotifyDisconnect(void);
 void netSessionCancel(void);
 s64 netSessionInit(void);
+extern s64(*netSessionRegisterFunc)(u64 *) HIDDEN;
+extern f32 netSessionObj[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

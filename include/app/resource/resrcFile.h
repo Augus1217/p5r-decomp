@@ -12,6 +12,8 @@ s32 appResrcIsIdInTable(u32 id);
 s32 appResrcIsIdInRangeSetA(s32 id);
 s64 appResrcIsIdInRangeSetB(s64 a1);
 char appResrcCheckExistenceFile(char *pFileName);
+extern u16 appResrcFileTypeTable[12] HIDDEN;
+extern u16 appResrcIdTable[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

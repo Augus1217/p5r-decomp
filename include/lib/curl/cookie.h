@@ -40,6 +40,7 @@ void Curl_cookie_clearsess(CookieInfo *a0);
 void Curl_flush_cookies(Curl_easy *a0, s32 a1);
 char *get_netscape_format(s64 a1);
 s64 cookie_sort_ct(s64 a1, s64 a2);
+extern const char curl_dash_str[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

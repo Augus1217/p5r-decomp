@@ -27,3 +27,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_shake, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamShakeVtblRef HIDDEN;
+}

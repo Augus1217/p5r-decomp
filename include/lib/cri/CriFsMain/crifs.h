@@ -26,6 +26,8 @@ s32 criFs_PathToAddress(char *a0, s32 a1, void **a2, s64 *a3);
 void criFs_IncrementReferenceCounter(void);
 void criFs_DecrementReferenceCounter(void);
 s32 criFs_GetFileIoMode(void);
+extern s32 criFs_ExecuteMainLock HIDDEN;
+extern s32 criFs_ExecuteSubLock HIDDEN;
 #ifdef __cplusplus
 }
 #endif

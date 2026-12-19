@@ -108,6 +108,9 @@ void itfMsgOutlineDraw(u32 a0, s32 a1, itfOutline *a2, __n128 a3, f32 a4, f32 a5
 void itfSpriteSetPlace(s64 a0, char a1, u32 a2, f32 a3, f32 a4, f32 a5);
 s64 itfMsgProcedureDispatch(s32 msgId, s32 command);
 f32 itfMenuItemLayout(s32 *a0, s32 a1, s32 a2, itfMenuItemPose *a3);
+extern sprWork_s *itfSystemFontSprite HIDDEN;
+extern appStorageDevice_s *itfSystemFontPakFile HIDDEN;
+extern plgHandle_t *itfSystemFontPlg HIDDEN;
 #ifdef __cplusplus
 }
 #endif

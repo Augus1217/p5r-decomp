@@ -239,6 +239,7 @@ void gfdEplPolygonFlashAxisRandRender(gfdEffectRenderJob *a1);
 s64 gfdEplPolygonFlashRotUpdate(gfdEplPolygonFlashUpdateTask *a0);
 void gfdEplPolygonFlashRotRender(gfdEffectRenderJob *a1);
 void gfdEPLParticleUpdateColorPos(gfdEPLParticleState *a0, gfdEPLParticleResource *a1, long double a2, long double a3);
+extern s64 gfdEPLPolygonFlashResTable[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

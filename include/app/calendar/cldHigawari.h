@@ -1031,6 +1031,16 @@ s32 cldFadeItemUpdate(cldFadeItem *a0, u32 a1, u32 a2);
 s32 cldHigawariFadeUpdate(cldHigawariWorkTail *a0);
 void cldHigawariResetLayout(cldHigawariWork *a0, char a1);
 utlListNodeWork_s *cldHigawariStartHeaderAnim(utlListNodeWork_s *result);
+extern u32 cldFadeCurveTypes[4] HIDDEN;
+extern u32 cldCloudSideTable[2] HIDDEN;
+extern s32 cldSparkleOriginTable[0] HIDDEN;
+extern f32 cldRainChanceTable[6] HIDDEN;
+extern u8 cldCloudKindTable[2] HIDDEN;
+extern u32 cldCloudColorTable[3] HIDDEN;
+extern f32 cldHigawariBounceTable[7] HIDDEN;
+extern u64 cldCursorPathTable[10] HIDDEN;
+extern f32 cldHigawariScaleTable[5] HIDDEN;
+extern const char *cldNightSpdPathTable[11] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

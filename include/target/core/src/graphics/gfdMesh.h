@@ -709,6 +709,12 @@ char gfdMeshRegistSyncCallback(gfdMesh *pMesh, void *func, void *userdata, u32 m
 s64 gfdMeshEntrySyncObjectCallback(gfdMesh *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
 void gfdMeshEntrySyncNeckCallback(gfdMesh *pMesh, void *func, void *userdata);
 s64 gfdMeshLoadAsyncSubmit(gfdMesh *a0, s64 a1, s32 a2);
+extern void(*gfdMeshMaterialDestructor)(gfdMaterial *) HIDDEN;
+extern void(*gfdMeshTextureDestructor)(gfdTexture *) HIDDEN;
+extern s64(*gfdMeshAttachEplUpdate)(s64, gfdMesh *, long double) HIDDEN;
+extern void(*gfdMeshAttachEplRender)(u32, gfdEPL *) HIDDEN;
+extern void(*gfdMeshAttachMeshUpdate)(gfdMesh *, gfdObject *, long double) HIDDEN;
+extern void(*gfdMeshAttachMeshRender)(u32, gfdMesh *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

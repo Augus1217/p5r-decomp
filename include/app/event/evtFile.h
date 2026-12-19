@@ -164,6 +164,9 @@ void evtFileUpdateCommandWorkFromResource(evtFileCommandListData_t *a_pListData,
 void evtFileAssetAttachListDestructer(void *a_pNodeData);
 s64 evtFileAssetListDestroy(evtFileAssetListData_s *a0);
 void evtFileCommandListDestructor(evtFileCommandList *a0);
+extern u32 EVT_FILE_RENDER_PRIO_TABLE[4] HIDDEN;
+extern u32 EVT_FILE_SORT_KEY_TABLE[4] HIDDEN;
+extern evtFileWork_s *s_hCurrentFile HIDDEN;
 #ifdef __cplusplus
 }
 #endif

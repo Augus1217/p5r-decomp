@@ -58,4 +58,8 @@ OFFSET_ASSERT(needleRsdxCoreCommonUtilBody, allocCount, 64);
 OFFSET_ASSERT(needleRsdxCoreCommonUtilBody, pMemoryInfo, 72);
 OFFSET_ASSERT(needleRsdxCoreCommonUtilBody, memoryOffset, 80);
 
+extern "C" {
+extern s64 needleRsdxDevice11CoreCommonUtilVtbl HIDDEN;
+}
+
 namespace hh { namespace needle { void GetGfxMemoryInfo(s64 a0, needleGfxMemoryInfo *a1); } }

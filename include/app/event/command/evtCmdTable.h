@@ -20,6 +20,7 @@ char evtCmdTableFileParamConvert(evtFileCommandData_s *a_pCommandData, u32 param
 evtFileCommandCode_t *evtGetCommandCode(s32 CmdType);
 evtCommandData_t *evtGetCommandData(s32 CmdType);
 void evtFileAbberrationTaskStart(void);
+extern void(*EVT_FILE_COMMAND_FUNC_TABLE[121])(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -816,6 +816,7 @@ void gfdParticleUpdatePose(f32 *a0, f32 *a1, gfdEmitterParams *a2, f32 a3, f32 a
 void gfdParticleRotUpdatePose(f32 *a0, f32 *a1, gfdEmitterParamsRot *a2, f32 a3, f32 a4);
 void gfdEPLBehaviorCalcPosition(f32 *a0, f32 *a1, gfdEPLBehaviorSpawner *a2, f32 a3, f32 a4);
 void gfdEPLBehaviorCalcSubPosition(f32 *a0, f32 *a1, gfdEPLBehaviorSubSpawner *a2, f32 a3, f32 a4);
+extern void(*gfdEPLBehaviorTypeTable[7])(gfdEPLBehavior *, f32) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

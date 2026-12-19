@@ -867,6 +867,7 @@ void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *a0, s32 a1);
 void gfdDevVertexFormatSetSemantic(gfdDeviceTextureHeader *a0, char a1, char a2, char a3);
 s64 gfdDevVertexFormatAddElement(gfdDeviceTextureHeaderEx *a0, s64 a1, u8 a2, u32 a3);
 void gfdDevVertexFormatApply(gfdDeviceTextureBody *a0);
+extern u64 GFD_VERTEX_ELEMENT_SIZE_TABLE[27] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

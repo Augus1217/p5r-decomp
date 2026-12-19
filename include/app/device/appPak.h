@@ -56,6 +56,7 @@ s32 appPakIsInstalled(void);
 void appPakUpdateNoop(void);
 s32 appPakIsDownloading(void);
 void appPakTermNoop(void);
+extern u8 pakFileSlotTable[86016] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -938,4 +938,7 @@ OFFSET_ASSERT(datEnemyCylinder, frameDataEnemyUnkAttackBlend, 198);
 
 extern "C" {
 bool btlCheckEnemyDown(s64 a0, btl::Package *a1);
+extern u32 BTL_BOSS_LAST1_CYLINDER_CENTER_Y[4] HIDDEN;
+extern datCameraAnimationTable btlBossLast1CameraAnimTable HIDDEN;
+extern const char *btlBossLast1VtblRef HIDDEN;
 }

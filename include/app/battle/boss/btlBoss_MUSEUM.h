@@ -467,4 +467,6 @@ OFFSET_ASSERT(btlBossMuseumPhaseUpdateCtx, pUpdateWork, 304);
 
 extern "C" {
 s64 btlBossMUSEUMFormationLoad(btlBossMUSEUMUnitState *a0);
+extern btlBossMuseumFormation btlBossMUSEUMFormation HIDDEN;
+extern const char *btlBossMuseumVtblRef HIDDEN;
 }

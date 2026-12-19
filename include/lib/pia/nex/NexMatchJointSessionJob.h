@@ -307,3 +307,7 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk2ff, 778);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk300, 784);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk308, 792);
 OFFSET_ASSERT(nn::pia::nex::NexMatchJointSessionJob, m_unk309, 793);
+
+extern "C" {
+extern void *appNetLocalPeer;
+}

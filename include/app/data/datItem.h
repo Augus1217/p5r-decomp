@@ -162,6 +162,25 @@ s64 datItemGetAccessoryParam(void *a1, s64 a2);
 #endif
 s64 datItemGunGetParam(s64 a1, s64 a2);
 s32 datItemGunGetSkill(s64 a1, s64 a2);
+extern s64(*datItemGetFuncTable[9])(u16) HIDDEN;
+extern void(*datItemSetFuncTable[9])(void) HIDDEN;
+extern void(*datItemTypeFuncTable[9])(void) HIDDEN;
+extern s64(*datItemIdFuncTable[9])(u16) HIDDEN;
+extern s64(*datItemFuncTable[9])(u16) HIDDEN;
+extern s64(*datEquipFuncTable[9])(u16) HIDDEN;
+extern s64(*datItemQueryTable[9])(u16) HIDDEN;
+extern s64(*datItemKindTable[3])(u64) HIDDEN;
+extern s64(*datItemBattleTable[3])(u64) HIDDEN;
+extern s64(*datSkillAttrFuncTable[9])(u16) HIDDEN;
+extern s64(*datWeaponBuyCostFuncTable[9])(u16) HIDDEN;
+extern void(*datItemGetAttackTable[9])(void) HIDDEN;
+extern s64(*datWeaponBuyStockFuncTable[9])(u16) HIDDEN;
+extern void(*datItemGetDefenseTable[9])(void) HIDDEN;
+extern s64(*datWeaponBuyUseFuncTable[9])(u16) HIDDEN;
+extern s64(*datItemGetBulletMaxTable[9])(s16) HIDDEN;
+extern s64(*datItemParamFuncTableA[9])(u16) HIDDEN;
+extern s64(*datItemParamFuncTableB[7])(u16) HIDDEN;
+extern s64(*datEquipBonusFuncTable[9])(u16, u16) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

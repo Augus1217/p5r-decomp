@@ -869,4 +869,7 @@ OFFSET_ASSERT(btlBossFormationTable, pFormation, 136);
 extern "C" {
 void btlBossCouncil0LoadFormation(btlBossFormationTable *a0, btlBossCOUNCIL0Package *a1);
 s64 btlBossCouncil0AssignFormationPointer(gfw::SmartPointer<> *a0, gfw::SmartPointer<> *a1);
+extern u32 btlBossCouncil0ParamTable[3] HIDDEN;
+extern const char *btlBossCouncil0VtblRef HIDDEN;
+extern gfdMesh *btlBossCouncil0Mesh;
 }

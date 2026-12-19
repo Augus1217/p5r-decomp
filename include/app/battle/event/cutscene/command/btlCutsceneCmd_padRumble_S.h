@@ -54,3 +54,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S, m_RepeatNum, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S, m_unk68, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S, m_IsActive, 105);
 OFFSET_ASSERT(btl::event::CutsceneCmd_padRumble_S, m_unk6a, 106);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvClearColorData HIDDEN;
+}

@@ -601,6 +601,7 @@ s64 j_gfdChipFree_5(s64 a1);
 void gfdAnimHolderApply(gfdAnimHolder *a0, f32 *a1);
 s64 gfdChipStreamRead(gfdStream *a1);
 s64 gfdChipStreamWrite(gfdStream *a1, f32 *a2);
+extern s64(*gfdSceneTypeHandlerTable[10])(s64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

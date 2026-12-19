@@ -201,6 +201,12 @@ void cldWantedSetAlertValue(s64 a0);
 f32 cldDangerSetup(s32 index);
 bool cldWantedIsActive(void);
 void cldHitSpreadInit(s32 target, s32 frames);
+extern cldHitSpreadData_t cldHitSpreadData HIDDEN;
+extern f32 CLD_WANTED_TIME_TABLE[8] HIDDEN;
+extern u32 CLD_ALERT_DURATION[15] HIDDEN;
+extern u32 CLD_DANGER_CHARA_IDS[12] HIDDEN;
+extern u32 CLD_SPREAD_SLOT_IDS[12] HIDDEN;
+extern gfdTask *hWanted HIDDEN;
 #ifdef __cplusplus
 }
 #endif

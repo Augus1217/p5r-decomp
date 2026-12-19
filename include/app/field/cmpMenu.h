@@ -256,6 +256,10 @@ void cmpMenuPushQuadVertices(f32 a0, f32 a1, f32 a2, s64 a3, cmpMenuVertexList *
 s64 cmpMenuParticleInitCategory(cmpMenuParticleCategoryWork *a0);
 s64 cmpMenuParticleInitItem(cmpMenuParticleItemWork *a0);
 u32 *fldProcKeyConfigMenuInit(fldProcKeyConfigMenuParam *a0);
+extern u8 cmpMenuCursorTweenUpdateJumpTable0 HIDDEN;
+extern u8 cmpMenuCursorTweenUpdateJumpTable1 HIDDEN;
+extern u8 cmpMenuListTweenUpdateJumpTable HIDDEN;
+extern u8 cmpMenuSlideOffsetUpdateJumpTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

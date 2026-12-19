@@ -606,6 +606,10 @@ gfdTexture *fldCaptureTargetCreate(fldCaptureTargetTexture *a0, long double a1);
 bool fldLockSlotTestAndSet(fldLockSlot *a0);
 fldClearColor *fldClearColorInit(fldClearColor *a0);
 void fldCaptureRun(fldCaptureRunWork *a0);
+extern u32 fldTintColor[2] HIDDEN;
+extern u32 fldLayerColor[9] HIDDEN;
+extern fldEnemyEncountCmdWork fldPanelTransitionParams HIDDEN;
+extern void(*fldPanelTransitionDrawFn)(s64, u32 *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

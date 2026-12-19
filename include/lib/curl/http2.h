@@ -41,6 +41,8 @@ s64 h2_stream_close(s64 a1, s64 a2, s64 a3, s32 *a4);
 void h2_pri_spec(connectdata *conn, nghttp2_priority_spec *spec);
 s64 data_source_read_callback(nghttp2_session *session, s32 stream_id, void *buf, size_t len, s32 *eof);
 s64 Curl_http2_setup_stream(connectdata *conn);
+extern char crlf[3] HIDDEN;
+extern const char http2_header_ws[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

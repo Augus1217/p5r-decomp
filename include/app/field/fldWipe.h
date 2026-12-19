@@ -616,6 +616,9 @@ void fldWipeLoad(void);
 s64 fldWipeLoadCheck(void);
 void fldWipeDrawInit(fldWipeDraw_t *a0);
 s64 fldIsReady(void);
+extern void(*fldWipeDrawCallback)(void) HIDDEN;
+extern void(*fldDrawCallback)(void *, u64 *) HIDDEN;
+extern void *fldWipeData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

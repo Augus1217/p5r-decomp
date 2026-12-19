@@ -115,6 +115,8 @@ void itfSelectButtonTaskRequestClose(itfSelectButtonTask *a0);
 void itfSelectButtonSetFrame(itfSelectButtonTask *a0, f32 a1, f32 a2, f32 a3, f32 a4);
 void itfSelectButtonSetSelect(itfSelectButtonTask *a0, s32 a1);
 void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1);
+extern s32 frFontItfData HIDDEN;
+extern u32 itfValues[64] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

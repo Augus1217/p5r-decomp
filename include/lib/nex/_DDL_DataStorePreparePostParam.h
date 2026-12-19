@@ -368,3 +368,7 @@ OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pReply, 160);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pRaw, 168);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pNext, 176);
 OFFSET_ASSERT(nn::nex::ProtocolCallContext, m_pCredentials, 184);
+
+extern "C" {
+extern void *netNexSingleton HIDDEN;
+}

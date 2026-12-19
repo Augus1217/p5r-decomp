@@ -565,6 +565,7 @@ gfdGeometry *gfdGeometryStreamRead(gfdStream *a0);
 s32 gfdGeometryStreamWrite(gfdStream *pStream, gfdGeometry *pGeometry);
 u32 gfdGeometryAddRef(gfdGeometry *pGeometry);
 void gfdGeometryDestroy(gfdGeometry *pGeometry);
+extern f32 *gfdGeometryDistanceLimit HIDDEN;
 #ifdef __cplusplus
 }
 #endif

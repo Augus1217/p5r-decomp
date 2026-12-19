@@ -155,6 +155,8 @@ bool utlMenuStateIsDone(u32 *a1);
 s32 utlMenuListUpdateCursorEx(void *a0, s32 *a1, s32 *a2, char a3, char a4, s16 a5, s16 a6, f32 a7);
 s32 utlMenuListIsAllDone(u32 *a1, u32 a2);
 void utlMenuStateUpdate(s64 a0, utlMenuState *a1, f32 a2);
+extern f32 utlEaseTable4[4] HIDDEN;
+extern f32 utlEaseTable6[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

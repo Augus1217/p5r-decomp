@@ -689,6 +689,7 @@ void cmpMiscClearMarkedQuests(cmpMiscQuestClear *a0);
 void cmpCommuOpenQuestList(s64 a1);
 s64 cmpQuestListTaskUpdate(gfdTask *a1);
 void **cmpMiscTaskDestroy(gfdTask *a0);
+extern void *cmpMiscListEnd HIDDEN;
 #ifdef __cplusplus
 }
 #endif

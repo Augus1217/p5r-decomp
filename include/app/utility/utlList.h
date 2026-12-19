@@ -465,6 +465,7 @@ utlList_F2D140_ret_t *utlListGetNodeDataFromValue(utlListWork_s *a0, u64 a1);
 utlListNodeWork_s *utlListGetNodeFromData(utlListWork_s *a1, s64 a2);
 s64 utlListMoveNode(utlListWork_s *a0, utlListNodeWork_s *a1, s32 a2);
 s64 utlListSortNodeAllByInsertionSort(utlListWork_s *a0, u64 a1);
+extern void(*utlListBoxItemDestructor)(void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

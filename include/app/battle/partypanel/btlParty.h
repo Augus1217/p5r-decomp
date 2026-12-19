@@ -74,6 +74,7 @@ s64 btlPartyGaugeTaskEnd(gfdTask *a0);
 s32 btlGetCharaGaugeValue(btlGaugeList *a0, s64 a1);
 s64 btlGetCharaGaugeMax(btlGaugeList *a0, s64 a1);
 s64 btlGaugeStep(btlPartyGauge *a0, btlGaugeValue *a1, datUnit *a2, long double a3);
+extern gfdTask *btlPartyGaugeTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

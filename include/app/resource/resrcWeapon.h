@@ -47,6 +47,12 @@ void resrcWeaponTableRead(void);
 char resrcWeaponTableReadSync(void);
 void resrcWeaponGunTableRead(void);
 s32 resrcWeaponGunTableReadSync(void);
+extern u16 weapon_model_tbl[592] HIDDEN;
+extern u16 gun_model_tbl[256] HIDDEN;
+extern u8 resrcWeaponHandTable[44] HIDDEN;
+extern u8 resrcWeaponGunTable[200] HIDDEN;
+extern void *file_gun[9] HIDDEN;
+extern appStorageDevice_s *resrcWeaponGunPak HIDDEN;
 #ifdef __cplusplus
 }
 #endif

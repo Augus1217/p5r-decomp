@@ -14,6 +14,9 @@ s64 gfdDeferredJobRun(gfdEPLPolygonRender *a0);
 s32 gfdDelayedProcGetDelayFrame(void);
 s32 gfdDelayedProcGetDelayForceFrame(void);
 u32 gfdDeferredJobPending(void);
+extern gfdFreeList *gfdDelayedProcFreeList HIDDEN;
+extern void *gfdDelayedProcHead HIDDEN;
+extern void *gfdDelayedProcTail HIDDEN;
 #ifdef __cplusplus
 }
 #endif

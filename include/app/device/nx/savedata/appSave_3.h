@@ -693,6 +693,31 @@ s64 appSaveDataParseStampSkipping(appSaveDataSlotInfo *a0, char *a1);
 s32 utlUtf8CopyNameAlt(u8 *a0, s32 a1, void *a2, s64 a3);
 s64 appSaveDataParseStampText(appSaveDataSlotInfo *a0, char *a1);
 s32 appSaveTextUnescapeCopy(u8 *a0, s32 a1, void *a2, s64 a3, char *a4);
+extern char nxSaveDataDelimWeek[2] HIDDEN;
+extern char appSaveDataDelimMonth[5] HIDDEN;
+extern char appSaveDataDelimHour[7] HIDDEN;
+extern char appSaveDataDelimMinute[4] HIDDEN;
+extern char appSaveDataDelimTime[3] HIDDEN;
+extern char s_starMarkUtf8[4] HIDDEN;
+extern u32 saveDataLangFontIds[11] HIDDEN;
+extern const char *appSaveDataReadName;
+extern const char *saveDataTitleNames[11] HIDDEN;
+extern const char *saveDataSlotNameFormats[11] HIDDEN;
+extern s64(*appSavedataStreamDeflateVtable[2])(void *) HIDDEN;
+extern void(*appSavedataStreamVtable[2])(void) HIDDEN;
+extern s64(*appSavedataStreamInflateVtable[2])(void *) HIDDEN;
+extern const char *appSaveDataWriteName;
+extern const char *appSaveDataDataHeaderReadThreadClassName;
+extern s64(*nxSaveTaskThreadFunc)(u8 *) HIDDEN;
+extern s64(*appSaveDataReadCallback)(s64, char **, void *) HIDDEN;
+extern void(*appSaveDataReadThreadCallback)(void) HIDDEN;
+extern void(*appSaveTaskNextCallbackDefault)(void) HIDDEN;
+extern void(*appSaveTaskNextCallbackAlt)(void) HIDDEN;
+extern void(*appSavedataReadThreadProc)(void) HIDDEN;
+extern void *appSaveDataReadThreadGuard;
+extern void *appSaveDataWriteThreadGuard;
+extern void *appSaveDataDataHeaderReadThreadGuard;
+extern void *appSaveDataHeaderReadThreadGuard;
 #ifdef __cplusplus
 }
 #endif

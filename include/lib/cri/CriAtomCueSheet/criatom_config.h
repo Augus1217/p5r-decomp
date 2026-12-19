@@ -97,6 +97,9 @@ s32 criAtom_GetDspBusEnabled(void);
 s32 criAtomExAcf_GetBusActiveMapSize(void);
 f32 criAtomParameter2Utility_ConvertCentToRatio(f32 cents);
 f32 criAtomParameter2Utility_ConvertDbToAmplitude(f32 db);
+extern f32 criAtomExAcf_dspfx_scale_table[4] HIDDEN;
+extern f32 criAtomExAcf_dspfx_size_table[5] HIDDEN;
+extern u16 *criAtomConfig_bus_ids HIDDEN;
 #ifdef __cplusplus
 }
 #endif

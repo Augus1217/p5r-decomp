@@ -13,6 +13,8 @@ s32 fclCmbPrepareIsReleasable(void);
 void fclCmbRootStateRelease(void);
 s64 fclScript_CMB_PREPARE_START(s64 a1);
 s64 fclScript_CMB_PREPARE_END(void);
+extern char *fclCmbPrepareTaskName HIDDEN;
+extern soundManagerBank fclCmbRootSoundBank HIDDEN;
 #ifdef __cplusplus
 }
 #endif

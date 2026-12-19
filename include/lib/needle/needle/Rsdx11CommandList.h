@@ -125,6 +125,14 @@ OFFSET_ASSERT(nxGfxCommandList, unk8, 8);
 OFFSET_ASSERT(nxGfxCommandList, state, 16);
 OFFSET_ASSERT(nxGfxCommandList, unk11, 17);
 
+extern "C" {
+extern void *needleAsyncCmdDispatchSlot;
+extern void *nxGfxSetCommandPoolFnRef;
+extern void *nxGfxSetCommandStateFnRef;
+extern void *nxGfxSetShaderMaskFnRef;
+extern void *needleAsyncCmdFlushSlot;
+}
+
 namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, u64 *pArgs); } }
 namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *a0, u64 *a1); } }
 namespace hh { namespace needle { s64 nxGfxCommandListBegin(needleCommandListHeader *a0); } }

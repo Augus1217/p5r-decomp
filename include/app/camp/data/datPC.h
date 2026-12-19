@@ -21,6 +21,7 @@ char datPCCheckEquipItem(s16 ItemID, s16 PcIdx);
 u16 datPCGetEquipItem(u32 pcId, u32 equipType);
 void datPCSetEquipItem(u32 pcId, u32 equipType, s32 itemId);
 u16 datPCChegeItemTypeToEquipType(u16 ofs);
+extern u16 datPCEquipTypeToDatItemType[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

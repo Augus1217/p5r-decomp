@@ -181,6 +181,8 @@ s64 fldWipeCrowdLoadUpdate(void);
 void fldCaptureScreen(fldCapture *a0, long double a1);
 void fldCaptureDraw(s64 a0, fldCaptureDraw_t *a1);
 u64 *fldDrawTaskAdd(fldDrawTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
+extern void(*fldDrawTaskCallback)(s64, void *) HIDDEN;
+extern fldWipeLoad_t *fldWipeLoadState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

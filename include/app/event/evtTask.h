@@ -48,6 +48,10 @@ gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex);
 gfdTask *evtTaskCheckHeaderType(void);
 s64 evtTaskResetEventState(void);
 void evtCtrlSetPause(evtCtrlPauseTargetContext *a0, char a1, char a2);
+extern const char *evtTaskName HIDDEN;
+extern u8 evtCtrlPauseFlag HIDDEN;
+extern u64 s_TaskID HIDDEN;
+extern u64 evtTaskUid HIDDEN;
 #ifdef __cplusplus
 }
 #endif

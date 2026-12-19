@@ -21,3 +21,7 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Texture, 8);
+
+extern "C" {
+extern void *hhNeedleResourceHandleGarbageList;
+}

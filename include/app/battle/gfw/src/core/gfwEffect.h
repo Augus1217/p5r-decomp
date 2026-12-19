@@ -204,4 +204,8 @@ bool gfwEffectIsReady(gfw::Effect *a1);
 s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);
 void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);
 void btlBattleStatusSave(btlEnvParam *pParam, btlEnvParamValue *pOut);
+extern gfwEffectNameListEntry *s_EffectPathListHead;
+extern const char *gfwEffectNodeData HIDDEN;
+extern gfwEffectNameListEntry *s_EffectNameListHead HIDDEN;
+extern const char *btlResrcVtbl HIDDEN;
 }

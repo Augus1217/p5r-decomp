@@ -431,6 +431,7 @@ void fldUpdateSlideFade(fldSlideState *a0, f32 a1);
 void fldMissionListPanelUpdateAnim(fldMissionListWork *a0, f32 a1);
 s64 fldUpdateEntryAnims(fldAnimWork *a0, f32 a1);
 void fldMissionListEntryUpdateAnim(void **a1, f32 a2);
+extern void *fldMissionSeenFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

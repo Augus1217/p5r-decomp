@@ -939,6 +939,15 @@ void cmpSetEntryPos(s64 a0, u16 a1, f32 a2, f32 a3);
 void btlSetSlotField(s64 a0, u16 a1, s16 a2);
 void cmpPartyPanelSetSlotFlag(s64 a0, u16 a1, char a2);
 void cmpSetTabIndex(cmpTabState *a0, u16 a1);
+extern u32 fldYesNoMenuStyleColors[15] HIDDEN;
+extern f32 fldYesNoMenuTextBounds[30] HIDDEN;
+extern f32 cmpSkillListLayout[8] HIDDEN;
+extern void *fldProcOkMenuEntry HIDDEN;
+extern void *fldProcOkMenuEntryHandler HIDDEN;
+extern void *fldYesNoMenuYesEntryName HIDDEN;
+extern void *fldYesNoMenuYesEntryKeyTable HIDDEN;
+extern void *fldYesNoMenuNoEntryName HIDDEN;
+extern void *fldYesNoMenuNoEntryKeyTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

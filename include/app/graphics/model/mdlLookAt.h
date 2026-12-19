@@ -791,6 +791,8 @@ gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot);
 s64 mdlLookAtUpdateMotion(mdlLookAtMotionParam *a0, gfdMesh *a1, f32 *a2, char a3);
 void sprCalcLookAngle(f32 *a0, f32 *a1, sprLookAngleMatrix *a2);
 f32 sprGetAspectRatio(void);
+extern f32 s_MotionSpeedRate[20] HIDDEN;
+extern char *s_NodeName[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

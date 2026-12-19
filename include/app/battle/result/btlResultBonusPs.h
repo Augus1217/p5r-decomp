@@ -69,6 +69,7 @@ void btlResultBonusSetPhase(btlResultExitContext *a0);
 s32 btlResultBonusIsHidden(btlResultBonusStateArg *a0);
 void btlResultBonusPsRender(void *a_pData, btlResultBonusPsRenderArg *a1);
 u32 *btlResultAddEvent(btlResultData_t *a0, s32 a1);
+extern btlResultRenderRect_t btlResultRenderRect HIDDEN;
 #ifdef __cplusplus
 }
 #endif

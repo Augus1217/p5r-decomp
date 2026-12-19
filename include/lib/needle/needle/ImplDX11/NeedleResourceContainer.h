@@ -2125,6 +2125,10 @@ OFFSET_ASSERT(needleViewFactoryContext, pDevice, 16);
 extern "C" {
 #endif
 s64 needleRegisterDeviceParams(void);
+extern u32 needleTextureTypeFlagTable[6] HIDDEN;
+extern void *needleDeviceBlendParamValue HIDDEN;
+extern gamePostPassParam needleDeviceBlendParam HIDDEN;
+extern gamePostPassParam needleDeviceTarget0Rgba32fParam HIDDEN;
 #ifdef __cplusplus
 }
 #endif

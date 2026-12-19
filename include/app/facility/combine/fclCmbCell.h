@@ -696,6 +696,16 @@ f32 fclCmbCellDrawItemIcon(s16 a0, u32 a1, u32 a2, u32 a3, f32 a4, f32 a5, long 
 s64 Callback(s64 a0, fclCmbTalkArg *a1, s32 a2, s32 a3, s32 a4, u32 a5);
 void fclCmbCellConsumeItems(fclCmbCellState *a0, u32 a1);
 void fclCmbCellInitPositions(s64 a0);
+extern fclCmbCellAnimEntry fclCmbCellAnimData HIDDEN;
+extern fclCmbCellLayoutEntry fclCmbCellLayoutData HIDDEN;
+extern fclMsPanelAnimTarget fclCmbCellSlotData HIDDEN;
+extern f32 fclCmbCellListWeights[8] HIDDEN;
+extern f32 fclCmbPersonaListWeights[9] HIDDEN;
+extern fclCmbCellPosTable fclCmbCellPosData HIDDEN;
+extern u32 fclCmbCellAnimTable[12] HIDDEN;
+extern const char *fclCmbCellNameStr;
+extern f32 fclCmbCellFadeParams[8] HIDDEN;
+extern void *fclCmbCellPersonaDataPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

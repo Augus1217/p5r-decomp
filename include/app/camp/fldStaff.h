@@ -28,6 +28,8 @@ s64 cmpTitleResTaskUpdate(gfdTask *a1);
 s64 cmpFreeWorkDataC(gfdTask *a0);
 s64 cmpTitleResCheckReady(void);
 void cmpReleaseSlotB(void);
+extern u32 fldStaffRollJumpTable[11] HIDDEN;
+extern void *cmpTitleResTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

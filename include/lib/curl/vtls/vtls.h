@@ -43,6 +43,7 @@ s32 Curl_none_set_engine_default(Curl_easy *a0);
 curl_slist *Curl_none_engines_list(Curl_easy *a0);
 bool Curl_none_false_start(void);
 s32 Curl_none_md5sum(u8 *a0, u64 a1, u8 *a2, u64 a3);
+extern u64 Curl_ssl_backends[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

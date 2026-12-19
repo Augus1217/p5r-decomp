@@ -363,3 +363,8 @@ OFFSET_ASSERT(btlTaskQueue_t, pBase, 8);
 OFFSET_ASSERT(btlTaskQueue_t, pAlloc, 16);
 OFFSET_ASSERT(btlTaskQueue_t, pNode, 24);
 OFFSET_ASSERT(btlTaskQueue_t, pItem, 32);
+
+extern "C" {
+extern const char *btlBossNodeListTypeInfo HIDDEN;
+extern const char *btlTypeTaskQueue HIDDEN;
+}

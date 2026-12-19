@@ -31,6 +31,9 @@ s64 criAtomSoundVoice_ApplyParameters(s64 a0, CriAtomParameter2ObjTag *a1, s64 a
 s32 criAtomSoundVoice_UpdatePlayerParameters(s64 a0, CriAtomParameter2ObjTag *a1, s64 a2, char a3, s32 a4);
 s32 criAtomSoundVoice_CheckVirtualize(s64 a0, f32 a1);
 s64 criAtom_SetAllocator(u64 a0);
+extern f32 CRI_FLOAT_LN_2 HIDDEN;
+extern f32 criAtomSoundVoice_maxFrequencyRatio HIDDEN;
+extern char *criAtom_cueName HIDDEN;
 #ifdef __cplusplus
 }
 #endif

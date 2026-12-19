@@ -179,6 +179,7 @@ s64 btlGetSupportAssistType(btl::Package *pPkg, btl::Package *a1, s32 a2, s32 a3
 #else
 s64 btlGetSupportAssistType(void *pPkg, void *a1, s32 a2, s32 a3, char a4);
 #endif
+extern s32 s_btlSupportAssistTable[17] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

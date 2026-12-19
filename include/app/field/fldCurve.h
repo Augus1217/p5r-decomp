@@ -112,6 +112,8 @@ s32 sortNodePoint(fldCurvePathNode *a0, fldCurvePathNode *a1);
 void fldCurveClosestPointPathIterative(fldCurve_t *a0, _VmathVector3 *a1, _VmathVector3 *a2, f32 a3);
 void fldLocalCurveSplineMatrixMul(fldCameraMatrix *dst, fldCameraMatrix *geom, fldHitResult *basis);
 gfdTask *fldEPLCreateTask(gfdTask *a0, u64 a1, u64 a2, _VmathVector3 *a3, f32 a4);
+extern f32 fldCurveBasisMatrixA[16] HIDDEN;
+extern f32 fldCurveBasisMatrixB[16] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

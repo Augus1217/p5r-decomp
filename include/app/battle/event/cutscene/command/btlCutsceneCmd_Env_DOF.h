@@ -58,3 +58,11 @@ typedef struct btlCutsceneHeaderColorFade_tag
 SIZE_ASSERT(btlCutsceneHeaderColorFade, 8);
 OFFSET_ASSERT(btlCutsceneHeaderColorFade, version, 0);
 OFFSET_ASSERT(btlCutsceneHeaderColorFade, unk4, 4);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern const char *btlCutsceneCmdEnvColorFadeVtblRef HIDDEN;
+#ifdef __cplusplus
+}
+#endif

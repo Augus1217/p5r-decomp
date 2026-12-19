@@ -302,6 +302,9 @@ void fclSkillEntrySortCopy(fclSkillSuccessionList *a0, void *a1, s64 a2, s64 a3,
 s16 *fclSkillEntryMergeInplace(s16 *a0, fclSkillEntryRunHead *a1, s16 *a2, s64 a3, s64 a4, s64 a5, fclSkillEntryBuffer *a6, s64 a7);
 s64 fclCmbMiscTableLoad(void *a1, s64 a2);
 s64 fclGetTypeEntry(s64 a1);
+extern void *fclCmbMiscGblWork HIDDEN;
+extern _fclSkcBookWork_t *fclCmbMiscSkcBook HIDDEN;
+extern void *fclTypeEntryTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

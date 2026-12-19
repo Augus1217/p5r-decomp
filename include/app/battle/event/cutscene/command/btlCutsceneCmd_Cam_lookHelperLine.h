@@ -76,4 +76,5 @@ OFFSET_ASSERT(btlCutsceneStage, resrcId, 644);
 
 extern "C" {
 gfdNode *btlCutsceneGetCameraHelperMatrix(btlCutsceneStage *a0, gfw::Matrix4 *a1, u32 a2, s64 a3);
+extern const char *btlCutsceneCmdCamObjTrackVtblRef HIDDEN;
 }

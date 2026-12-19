@@ -15,6 +15,7 @@ void criErr_NotifyPrmArray(s32 a0, s64 a1, s64 a2, s64 a3, s64 a4);
 void criErr_Notify1(s32 a0, const char *a1, s64 a2);
 void criErr_Notify2(s32 a0, s64 a1, s64 a2, s64 a3);
 s32 criError_IsSetFunction(void);
+extern char criErr_notifyBuffer[256] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

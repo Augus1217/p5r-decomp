@@ -376,6 +376,9 @@ void cmpDrawTextureRegion(s64 a0, gfdTexture *a1, cmpDrawRect *a2, f32 a3, f32 a
 void cmpTextureDrawRotatedQuad(s32 a1, gfdTexture *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void fclDrawTextureRenderRotated(s32 rgba, gfdTexture *pTexture, f32 x, f32 y, f32 z, f32 width, f32 height, f32 scaleX, f32 scaleY, f32 angle);
 void cmpDrawTextureFillBlend(s32 a1, gfdTexture *a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
+extern cmpDrawTriangleVertex CMP_DRAW_TRIANGLE_VERTEX_MAP HIDDEN;
+extern cmpDrawQuadDesc_t cmpDrawQuadDesc HIDDEN;
+extern s32 shdScreenScaleMode HIDDEN;
 #ifdef __cplusplus
 }
 #endif

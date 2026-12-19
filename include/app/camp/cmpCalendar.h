@@ -84,6 +84,7 @@ s64 cmpCalendarDrawWeekMarkers(cmpCalendarGridWork *a0, u32 a1, u32 a2, s32 a3, 
 s64 cmpCalendarDrawDayNumber(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, f64 a8, f64 a9);
 f64 cmpCalendarDrawCursorSprites(s64 a1, s64 a2, f32 a3, f32 a4);
 s64 cmpCalendarDrawNumberSprite(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8);
+extern cmpRowVector cmpQuestRowTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

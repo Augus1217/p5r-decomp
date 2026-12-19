@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/data/datPersonaPlayer.h"
 
 /// Size 0x140.
 typedef struct datAIXls_Sub_tag
@@ -1351,6 +1352,82 @@ void datVisualTableLoad(s64 a1);
 void datExistTableLoad(s64 a1);
 s64 datNameTableLoad(s64 a1, s64 a2);
 void datNameTableLoadPair(s64 *pOffsets, u16 *pCount, s64 **pText, s64 *pCursor, datNameLoadSize *pSize);
+extern f32 tblCalcMagicRecovery[20];
+extern datPlayerStat datPlayerStatTable;
+extern datTableSlotDefault datTableSlotDefaults;
+extern datTableCodeDefault datTableCodeDefaults;
+extern datPersonaTable tblPersona[464];
+extern datPersonaGrowthTable tblPersonaGrowth[464];
+extern datPersonaAllyGrowthTable tblPersonaAllyGrowth[49];
+extern datPersonaAllyExpTable tblPersonaAllyExp[9];
+extern u16 tblPersonaAffinity[464][20];
+extern datEncountEnemy tblEnemy[783];
+extern datTalkTable tblEnemyTalk[783];
+extern datSkillTable tblSkill[1056];
+extern datNormalSkillTable tblSkillNormal[800];
+extern datTechnicalTable tblSkillTechnical[17];
+extern datPersonaTraitTable tblSkillTrait[299];
+extern datTechnicalTable *datSkillTechnicalTableData HIDDEN;
+extern void *datTableEntries HIDDEN;
+extern s64(*datTableGroupCompare)(u16 *, u16 *) HIDDEN;
+extern s64(*datTableFlagGroupCompare)(u16 *, u16 *) HIDDEN;
+extern fldGameSaveTable gameSaveTableHead HIDDEN;
+extern fldGameSaveSlot gameSaveSlotHead HIDDEN;
+extern u32 gameSaveSlotWords[68] HIDDEN;
+extern datEnemyAi datEnemyAIEls[783] HIDDEN;
+extern u16 datTableTitleKey HIDDEN;
+extern u16 datItemArmorTableCount HIDDEN;
+extern u16 datItemAccessoryTableCount HIDDEN;
+extern u16 datItemConsumableTableCount HIDDEN;
+extern u16 datItemEventTableCount HIDDEN;
+extern u16 datItemMaterialTableCount HIDDEN;
+extern u16 datItemCostumeTableCount HIDDEN;
+extern u16 datItemSkillcardTableCount HIDDEN;
+extern u16 datTableTitleCount HIDDEN;
+extern u16 datNameCountA HIDDEN;
+extern u16 datNameCountB HIDDEN;
+extern u16 datNameCountC HIDDEN;
+extern u16 datNameCountD HIDDEN;
+extern u16 datNameCountE HIDDEN;
+extern u16 datNameCountF HIDDEN;
+extern u16 datNameCountG HIDDEN;
+extern u16 datNameCountH HIDDEN;
+extern u16 datNameCountI HIDDEN;
+extern u16 datNameCountJ HIDDEN;
+extern u16 datNameCountK HIDDEN;
+extern u16 datNameCountL HIDDEN;
+extern u16 datNameCountM HIDDEN;
+extern u16 datNameCountN HIDDEN;
+extern u16 datNameCountO HIDDEN;
+extern u16 datNameCountP HIDDEN;
+extern u16 datNameCountQ HIDDEN;
+extern u16 datNameCountR HIDDEN;
+extern u16 datNameCountS[3] HIDDEN;
+extern datPlayerVisualTable *tblPlayerVisual HIDDEN;
+extern datPlayerCameraTable *tblPlayerCamera HIDDEN;
+extern datPersonaModel *tblPersonaVisual HIDDEN;
+extern datPersonaCamera *tblPersonaCamera HIDDEN;
+extern datEnemyCylinder *tblEnemyVisual HIDDEN;
+extern datEnemyCameraTable *tblEnemyCamera HIDDEN;
+extern datItemTable *tblItemWeapon HIDDEN;
+extern datEquipItem *tblItemArmor HIDDEN;
+extern datItemAccessoryTable *tblItemAccessory HIDDEN;
+extern datItemConsumableTable *tblItemConsumable HIDDEN;
+extern datItemEventTable *tblItemEvent HIDDEN;
+extern datItemMaterialTable *tblItemMaterial HIDDEN;
+extern datItemCostumeTable *tblItemCostume HIDDEN;
+extern datItemSkillcardTable *tblItemSkillcard HIDDEN;
+extern datGunTable *tblItemGun HIDDEN;
+extern datEncountTable *tblEncount HIDDEN;
+extern datEncountForcedPartyTable *tblEncountForcedParty HIDDEN;
+extern datChallenge *tblEncountChallenge HIDDEN;
+extern datNameOffsetE datNameOffsetsE HIDDEN;
+extern datNameTextEntry datNameTextP HIDDEN;
+extern void *datNameOffsetsP HIDDEN;
+extern void *datNameTextR HIDDEN;
+extern datNameOffsetQ datNameOffsetsQ HIDDEN;
+extern datTableDataPair datTableData HIDDEN;
+extern datAIXls_Sub_t *tblAIXlsSub HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -388,6 +388,11 @@ s64 royalCampPointupSpdUpdate(gfdTask *a1, __n128 a2);
 s64 cmpPanelSearchTaskExit(gfdTask *a0);
 void cmpEquipListDraw(s64 a0, cmpEquipListWork *a1);
 void cmpDrawIconRender(s64 a0, cmpDrawIconParam *a1);
+extern u32 cmpStatusPentagonColors[2] HIDDEN;
+extern cmpItemSprLayoutEntry CMP_SLOT_GLOW_PARAMS HIDDEN;
+extern u8 cmpRootFlagBytes[8] HIDDEN;
+extern u32 cmpRootSpriteIds[10] HIDDEN;
+extern f32 cmpFrameOverlayQuadUv[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

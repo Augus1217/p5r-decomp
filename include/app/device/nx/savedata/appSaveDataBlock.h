@@ -12,7 +12,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(s64 a0, u64 a1);
+    virtual appSaveDataBlock *SetBuffer(s64 pBuffer, u64 size);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool CheckRead();

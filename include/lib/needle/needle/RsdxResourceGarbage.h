@@ -33,3 +33,9 @@ SIZE_ASSERT(rsdxObjectGarbageLink, 16);
 OFFSET_ASSERT(rsdxObjectGarbageLink, unk0, 0);
 OFFSET_ASSERT(rsdxObjectGarbageLink, listIdx, 8);
 OFFSET_ASSERT(rsdxObjectGarbageLink, unkc, 12);
+
+extern "C" {
+extern void *s_DeleteHintDevice HIDDEN;
+extern void *needleRsdxResourceGarbageVtable HIDDEN;
+extern void *s_pRsdxDevice;
+}

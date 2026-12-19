@@ -16,6 +16,7 @@ s64 criAtomAwbCpkToc_GetHashCode(void);
 s32 criAtomAwb_CalculateWorkSizeForLoadToc(s32 a0);
 s32 criAtomAwb_CalculateWorkSizeForBindAwb(s32 a0);
 CriAtomAwbTag *criAtomAwb_LoadToc(CriFsBinderHnObjTag *a0, char *a1, void *a2, s32 a3);
+extern u32 CRIATOM_AWB_TOC_STATUS_TABLE[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -105,6 +105,7 @@ u64 gfdObjectEntrySyncCallback(s32 a1, s64 a2, gfdMesh *a3, s64 a4, s64 a5, gfdM
 bool gfdJobIsQueued(gfdJobHeader *a0);
 void gfdJobQueueDrain(u32 id);
 void gfdFadeRectDraw(u32 layer, u32 *color, gfdFadeRect *rect, s32 flags, f32 z);
+extern s64(*gfdObjectFunctionTable[14])(u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

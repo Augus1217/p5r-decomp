@@ -946,6 +946,18 @@ s64 fldTelopStart(s64 msgNo);
 s64 fldScript_FLD_START_TELOP(void);
 void fldTelopDraw(long double a0, f64 a1, f64 a2, long double a3, s64 a4, fldTelopDraw_t *a5);
 s64 fldQuadDrawRotated(f32 x, f32 y, f32 angle, f32 alpha);
+extern u64 FLDSCR_PUZZLE_PANEL_COUNTS[3] HIDDEN;
+extern u64 FLDSCR_PUZZLE_INPUT_ARGS[3] HIDDEN;
+extern u32 fldUpdateInitVec[3] HIDDEN;
+extern f32 fldTelopCharOffsets[16] HIDDEN;
+extern const char *fldObjVtbl;
+extern const char *fldScrPuzzleLabel;
+extern const char *fldRefObjVtbl;
+extern void *fldRefObjTypeKey HIDDEN;
+extern fldScrKeyHelpCode fldScrKeyHelpCodes HIDDEN;
+extern fldPasscodeKeyPair fldScrPasscodeKeyCodes HIDDEN;
+extern fldTelopSavedVis_t fldTelopSavedVis HIDDEN;
+extern void *fldTelopTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -21,6 +21,7 @@ s64 j_gfdDevReturnZero0(void);
 void gfdSetRootData(s64 a0);
 s32 gfdGetCameraState(void);
 s32 gfdIsSkipOverride(void);
+extern s32 gfdCameraState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

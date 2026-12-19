@@ -1912,6 +1912,32 @@ void fclNameEntryDrawResult(fclNameEntryResultWork *a0, s32 a1, u8 a2, u8 a3);
 void fclNameEntryUpdateResult(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, s64 a12, s64 a13, s64 a14, s64 a15, fclNameEntryBlendValue *a16);
 _ctbHandle_t *ctbHandleCreate(void *pData, u32 size);
 void ctbHandleDestroy(_ctbHandle_t *handle);
+extern khNameEntryFullName nameEntryFullNameTable HIDDEN;
+extern fclNameEntryLayout_t fclNameEntryLayout HIDDEN;
+extern u8 itfCharPickSeedText[4] HIDDEN;
+extern u32 fclNameEntryRowStartTable[4] HIDDEN;
+extern f32 fclNameEntryScaleTable[4] HIDDEN;
+extern u32 fclNameEntryRowEndTable[4] HIDDEN;
+extern f32 fclNameEntryRateTable[4] HIDDEN;
+extern u32 fclNameEntryTableK[4] HIDDEN;
+extern u64 fclNameEntryMaxLengths[4] HIDDEN;
+extern u64 fclNameEntryTableM[4] HIDDEN;
+extern u16 fclNameEntryGlyphCodes[95] HIDDEN;
+extern khNameEntryCharClass fclNameEntryCharClassTable HIDDEN;
+extern char fclNameEntryCharLengthTable[30] HIDDEN;
+extern u8 fclNameEntryCharWidthTable[31] HIDDEN;
+extern char fclNameEntryKeyCharTable[60] HIDDEN;
+extern s32 fclNameEntryTableN[3] HIDDEN;
+extern const char *fclNameEntryTypeName;
+extern const char *fclNameEntryRowTexts[65] HIDDEN;
+extern char fclNameEntryMode[0] HIDDEN;
+extern char fclNameEntryInputGuard[16] HIDDEN;
+extern appStorageDevice_s *fclNameEntryPakFile HIDDEN;
+extern fclNameEntryInputBuffer fclNameEntryResult HIDDEN;
+extern void *fclNameEntryThread HIDDEN;
+extern void *fclNameEntryThreadArg HIDDEN;
+extern void *fclNameEntryThreadResult HIDDEN;
+extern void *fclNameEntryInputName HIDDEN;
 #ifdef __cplusplus
 }
 #endif

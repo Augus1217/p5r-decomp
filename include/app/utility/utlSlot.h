@@ -204,6 +204,7 @@ void utlSlotInit(utlSlotInit_t *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, char
 void utlSlotAnimInit(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
 void utlSlotPoseInit(utlSlotPose *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
 void utlSlotAnimInitEx(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);
+extern s32 utlSlotTypeIndex[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

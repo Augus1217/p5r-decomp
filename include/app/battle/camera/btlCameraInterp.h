@@ -126,4 +126,5 @@ OFFSET_ASSERT(btlCameraRecord, endIndex, 132);
 
 extern "C" {
 f32 btlCameraSave(btlCameraRecord *pRecord, btlCameraInterp *pInterp);
+extern const char *btlTypeCameraInterp HIDDEN;
 }

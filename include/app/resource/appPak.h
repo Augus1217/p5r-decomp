@@ -78,6 +78,8 @@ s64 appResrcItemArrayRelease(appResrcUnit *a0);
 s64 appResrcCopyMeshPartFlags(appResrcUnit *a0, appResrcModel2 *a1);
 void appResrcApplyMeshPartVisibleA(appResrcUnit *result);
 void appResrcApplyMeshPartVisibleB(appResrcUnit *result);
+extern const char *appResrcMeshRule0Names[4] HIDDEN;
+extern const char *appResrcMeshRule1Names[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

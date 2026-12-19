@@ -18,6 +18,10 @@ s32 fldIsEntityFlagged(s64 slot);
 s32 gameIsBaseFlagSet(s64 a1);
 s32 gameIsOverrideFlagSet(s64 a1);
 void gfdMouseSetEnable(bool enable);
+extern u8 fldSkipCheckFlag HIDDEN;
+extern u8 gfdDataFlag HIDDEN;
+extern s32 gfdDataMode HIDDEN;
+extern u8 fldExtraFlagEnabled HIDDEN;
 #ifdef __cplusplus
 }
 #endif

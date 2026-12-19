@@ -60,6 +60,8 @@ void cmpRootDrawPages(void);
 void cmpPersonaPageDraw(void);
 void cmpMainDrawKeyHelpFlag(void);
 s32 cmpRootUpdateFade(u32 *a1);
+extern s64 cmpKeyHelpMouseVtblInfo[2];
+extern u8 cmpMainPaused HIDDEN;
 #ifdef __cplusplus
 }
 #endif

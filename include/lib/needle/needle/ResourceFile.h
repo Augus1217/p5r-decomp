@@ -10,7 +10,7 @@ class ResourceFile
 public:
     s64 m_Data; ///< 0x8
 
-    virtual s64 IsReady();
+    virtual bool IsReady();
     virtual s64 IsOpen();
     virtual s64 CallVirtualThenDestroy();
     virtual void Clear();

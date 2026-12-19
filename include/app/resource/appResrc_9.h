@@ -64,6 +64,9 @@ s64 appResrcMobColorTableFind(s64 a1);
 s32 appResrcColorEntryPick(s32 a0, appResrcColorSet *a1, s32 a2, s32 a3, gfdRGB *a4);
 s32 appResrcMaterialColorApply(appResrcUnit *a0, appResrcColorParam *a1);
 s64 appResrcNpcApplyMobColor(appResrcNpcModel2 *a0);
+extern appMobColorFile appResrcMobColorFileName HIDDEN;
+extern appStorageDevice_s *appResrcMobColorPak HIDDEN;
+extern appResrcMobColorTable_t *appResrcMobColorTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

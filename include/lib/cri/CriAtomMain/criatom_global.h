@@ -33,6 +33,13 @@ f32 criAtom_GetServerFrequency(void);
 u32 criAtom_GetChannelMapping(s32 a0);
 s64 criAtom_StopVibration(void);
 void criAtom_NoOperation(void);
+extern f32 criAtom_serverFrequency HIDDEN;
+extern s64(*criAtom_preProcessFunc)(u64) HIDDEN;
+extern s64(*criAtom_frameStartFunc)(u64) HIDDEN;
+extern s64(*criAtom_frameCallbackFunc)(u64) HIDDEN;
+extern s64(*criAtom_pendingCallbackFunc)(u64) HIDDEN;
+extern u32 criAtom_channelMapping[8] HIDDEN;
+extern s64(*criAtom_stopVibrationFunc)(u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

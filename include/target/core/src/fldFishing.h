@@ -187,6 +187,8 @@ s32 subCutInCheckPrepared(void);
 s32 subCutInCheckActive(void);
 void subCutInTaskRequestClose(void);
 void cmmCutInTaskSetEnable(s64 a0);
+extern fldPanelTableEntry fldFishingHudData HIDDEN;
+extern void *subCutInTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -197,6 +197,9 @@ OFFSET_ASSERT(needleViewDesc, unk44, 68);
 
 extern "C" {
 s64 needleGetSurfaceFormatInfo(s64 a0);
+extern u32 needleRenderTargetFormatTable[8] HIDDEN;
+extern u32 needleVertexFormatMap[14] HIDDEN;
+extern needleBorderColor_t needleBorderColor;
 }
 
 namespace hh { namespace needle { s64 ResourceSubmitIndex2(needleResourceSubmitter2 *a0, s64 a1, s64 a2); } }

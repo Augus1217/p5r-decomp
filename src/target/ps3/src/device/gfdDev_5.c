@@ -40,7 +40,7 @@ s64 gfdDevReturnZero5()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 gfdDevReturnZero6(void)
+s32 gfdDevReturnZero6(void)
 {
     return 0;
 }

@@ -114,4 +114,7 @@ OFFSET_ASSERT(btlCutsceneHeaderParamBlend, version, 2);
 
 extern "C" {
 s64 btlCutsceneResetSlotPairWide(void *a0, s64 *a1);
+extern const char *btlCutsceneCmdEnvParamBlendVtblRef HIDDEN;
+extern const char *btlCutsceneCmdUnitDyingCulledData HIDDEN;
+extern const char *btlCutsceneCmdUnitHomePosData HIDDEN;
 }

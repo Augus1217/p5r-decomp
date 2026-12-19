@@ -63,4 +63,6 @@ s32 appSaveDataReadV48(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalName(appGlobalNameReader *a0, u32 *a1);
 s32 appSaveDataReadV49(s64 a0, appSaveReadState *a1);
 s64 appDeviceReadRecordById(appRecordIdReader *a0, u32 *a1);
+extern u32 *(*appSaveDataReadFuncV48)(void *, u32 *) HIDDEN;
+extern s64(*appSaveDataReadFuncV49)(void *, u32 *) HIDDEN;
 }

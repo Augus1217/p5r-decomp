@@ -33,6 +33,7 @@ void Curl_hostcache_clean(Curl_easy *a0, curl_hash *a1);
 s32 Curl_loadhostpairs(Curl_easy *a0);
 s32 Curl_once_resolved(connectdata *a0, bool *a1);
 s64 Curl_always_true(void);
+extern curl_hash hostname_cache HIDDEN;
 #ifdef __cplusplus
 }
 #endif

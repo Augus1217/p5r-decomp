@@ -376,6 +376,9 @@ void itfMesSignalSetId(itfMesSignalIdWork *a0);
 bool itfMesSignalCheckPos(itfMesSignalPosWork *a0);
 void itfMesSignalSetCount(itfMesSignalCountWork *a0);
 void itfTimeLimitDraw(s64 a0, itfTimeLimitDraw_t *a1);
+extern itfLayoutEntry itfMesManagerTutorialLayout HIDDEN;
+extern itfLayoutEntry itfMesManagerPanelLayout HIDDEN;
+extern u32 ITF_MES_TUTORIAL_ICON[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

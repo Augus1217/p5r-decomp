@@ -222,6 +222,14 @@ void fldPCSlideOnWall(fldEnemyClipPos *a0, fldPCFallInfo *a1);
 s32 checkGoalSpace(fldNearEnemyHolder *a0, _VmathVector3 *a1, f32 *a2, s32 *a3);
 s32 fldPCCheckGoalRay(fldMainWork_t *a1, _VmathVector3 *a2, _VmathVector3 *a3, _VmathVector3 *a4, _VmathVector3 *a5);
 s32 checkGoalSpaceCenter(fldNearEnemyHolder *a0, _VmathVector3 *a1, f32 *a2, s32 *a3);
+extern fldPCMoveParams_t fldPCMoveParams HIDDEN;
+extern u8 fldPCSubVoiceIds[5] HIDDEN;
+extern void(*fldPCActionFuncTable[16])(void) HIDDEN;
+extern void(*fldPCStateUpdateTable[12])(void) HIDDEN;
+extern _VmathVector3 *fldDefaultPcPoint HIDDEN;
+extern const char *fldPCEncountLockFlagPtr HIDDEN;
+extern const char *fldPCCoverLockFlagPtr HIDDEN;
+extern gfwActorDefaults fldDefaultActor;
 #ifdef __cplusplus
 }
 #endif

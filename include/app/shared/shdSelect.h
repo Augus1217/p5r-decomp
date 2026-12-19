@@ -263,6 +263,15 @@ s64 shdSelectMenuRequestClose(gfdTask *result);
 s64 shdSelectMenuRequestCancel(gfdTask *result);
 s64 scrSelectGenericIsEnd(void);
 void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1);
+extern f32 shdSelectPosTable[16] HIDDEN;
+extern s64 shdSelectBaseVtable[2];
+extern shdSelectRectGuard s_SelectRectGuard HIDDEN;
+extern char s_HelpButtonGuard[8] HIDDEN;
+extern shdRectCorners s_SelectRectCorners HIDDEN;
+extern void *s_HelpOkName HIDDEN;
+extern void *s_HelpOkTable HIDDEN;
+extern void *s_HelpCloseName HIDDEN;
+extern void *s_HelpCloseTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

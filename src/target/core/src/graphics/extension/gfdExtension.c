@@ -8,8 +8,6 @@
 
 #ifdef NON_MATCHING
 // 9/39 words differ
-extern void (*gfdExtensionFuncTable[])(void *);
-
 void gfdExtensionRelease(gfdExtension *pExtension)
 {
     s32 delayFrame;
@@ -26,7 +24,7 @@ void gfdExtensionRelease(gfdExtension *pExtension)
         while (tail)
         {
             gfdExtension_tag_8_t *pNext = tail->pNext;
-            gfdExtensionFuncTable[4 * tail->typeId](tail);
+            ((void (*)(void *))gfdExtensionFuncTable[4 * tail->typeId])(tail);
             tail = pNext;
         }
     }
@@ -48,8 +46,6 @@ INCLUDE_ASM(gfdExtensionCreate);
 INCLUDE_ASM(gfdExtensionStreamRead);
 #ifdef NON_MATCHING
 // 20/40 words differ
-extern void (*gfdExtensionFuncTable[])(void *);
-
 s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension)
 {
     gfdExtension_tag_8_t *tail;
@@ -81,8 +77,6 @@ INCLUDE_ASM(gfdExtensionStreamWrite);
 
 #ifdef NON_MATCHING
 // 3/21 words differ
-extern void (*gfdExtensionFuncTable[])(void *);
-
 void gfdExtensionDestroy(gfdExtensionHead *a1)
 {
     gfdExtension_tag_8_t *pCallback;
@@ -90,7 +84,7 @@ void gfdExtensionDestroy(gfdExtensionHead *a1)
     while (pCallback)
     {
         gfdExtension_tag_8_t *pNext = pCallback->pNext;
-        gfdExtensionFuncTable[4 * pCallback->typeId](pCallback);
+        ((void (*)(void *))gfdExtensionFuncTable[4 * pCallback->typeId])(pCallback);
         pCallback = pNext;
     }
     gfdChipFree(a1);

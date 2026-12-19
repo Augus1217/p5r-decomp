@@ -110,4 +110,6 @@ OFFSET_ASSERT(btlCutsceneResetFlags, unk5e, 94);
 
 extern "C" {
 btlCutsceneResetFlags *btlCutsceneResetSlotPairLarge(btlCutsceneResetFlags *result, btlCutscenePackageLists **a1);
+extern const char *btlCutsceneCmdUnitScaleVtblRef HIDDEN;
+extern const char *btlCutsceneCmdUnitCulledData HIDDEN;
 }

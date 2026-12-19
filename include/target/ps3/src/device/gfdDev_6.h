@@ -22,6 +22,7 @@ s64 gfdShaderCreateDeviceObject(s64 a1, s64 a2, s64 a3);
 s64 j_needleReleaseRef_0(s64 a1);
 s64 gfdDevSetCurrentGeometryBuffer(gfdGeometryBuffer *a0);
 s32 gfdDevIsPostEffectSizeChanged(void);
+extern void *gfdGeometryBufferCurrent HIDDEN;
 #ifdef __cplusplus
 }
 #endif

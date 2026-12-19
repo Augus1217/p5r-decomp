@@ -424,6 +424,7 @@ void evtFileEnvironmentStatusFlagsSet(s64 a1, shdPersonaStatusFlagSet *pFlags);
 s64 evtRenderPacketLink(u8 *pFlag, evtCopyTarget *pTarget);
 void evtFileEnvironmentPhysicsApply(s64 a1, gfdEnvironmentPhysics *pPhysics);
 void evtFileCommandParamInput(evtFileCommand *a0, s64 a1, u32 a2, u32 a3);
+extern u8 fldNpcDataTable[44] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

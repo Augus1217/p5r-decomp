@@ -35,6 +35,8 @@ s32 cmmDaiceButtonEventGetState(void);
 s64 cmmDaiceButtonGetResult(s64 a1);
 void cmmDaiceButtonEventDraw(s64 a0, cmmDaiceButtonDrawWork *a1);
 void cmmDaiceButtonDrawDiceFaces(cmmDaiceButtonDrawWork *a0, s32 a1, f32 a2, f32 a3);
+extern const char *cmmDaiceButtonSpriteTable[5] HIDDEN;
+extern cmmDaiceButtonResult_t cmmDaiceButtonResult HIDDEN;
 #ifdef __cplusplus
 }
 #endif

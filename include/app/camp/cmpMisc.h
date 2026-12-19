@@ -710,6 +710,28 @@ s64 fclMoneyPanelGetValue(void);
 gfdTask *cmpStartCheckPersonTask(gfdTask *result, u16 *a1, s16 a2, s16 a3, s16 a4);
 s64 cmpPersonaStatusProc(gfdTask *a0);
 s64 fclMenuTaskDestroy(gfdTask *a0);
+extern u32 CMP_STATUS_SPR_IDS[34] HIDDEN;
+extern s16 cmpMiscWantedTexTable[28] HIDDEN;
+extern f32 cmpMiscFloatTable[18] HIDDEN;
+extern u32 cmpMiscSpriteIds[104] HIDDEN;
+extern s16 cmpMiscOffsetTable[22] HIDDEN;
+extern u32 CMP_MISC_COMMU_FLAG_IDS[9] HIDDEN;
+extern s16 CMP_MISC_COMMU_GLOBAL_IDS[9] HIDDEN;
+extern s32 cmpMiscItemCategories[0] HIDDEN;
+extern s32 cmpMiscCategories[0] HIDDEN;
+extern const char *shdPersonaSkillSelectTexName;
+extern s64 cmpMiscCreateTables[0] HIDDEN;
+extern void *cmpCampData HIDDEN;
+extern void *cmpMiscFlagTable HIDDEN;
+extern void *cmpMiscQuestTable HIDDEN;
+extern void *cmpNameTableData HIDDEN;
+extern void *cmpShortTable HIDDEN;
+extern void *cmpRecordTable HIDDEN;
+extern void *cmpMiscSlotTable HIDDEN;
+extern void *cmpMiscSubSlotTable HIDDEN;
+extern void *cmpNameData HIDDEN;
+extern void *cmpBlockTable HIDDEN;
+extern void *fclMoneyPanelObj HIDDEN;
 #ifdef __cplusplus
 }
 #endif

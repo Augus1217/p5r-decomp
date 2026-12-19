@@ -233,6 +233,9 @@ void evtCAberrationSetQuadGridRgb(s32 a0, s64 a1);
 void evtCAberrationSetQuadGridAlpha(s64 a0);
 void evtCAberrationSetBandGridRgb(f32 *a0, s32 a1, evtCAberrationCornerOffset *a2, f32 a3, f32 a4);
 void evtCAberrationSetBandGridAlpha(evtCAberrationBandMesh *a0, f32 a1, f32 a2, f32 a3);
+extern f32 evtCAberrationMaxOffsets[2] HIDDEN;
+extern u32 evtCAberrationBandTypes[9] HIDDEN;
+extern f32 evtCAberrationBandScales[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -20,6 +20,7 @@ void mesGreetingListReset(void);
 void mesStopMessageGreeting(void);
 void itfMesAssistEnd(void);
 s64 j_itfGreetingGetValue(void);
+extern mesAssistList_s *mesGreetingAssistList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

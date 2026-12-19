@@ -83,6 +83,7 @@ plgPrim_t *plgPrimCreate(plgHandle_t *handle, u32 no);
 char *polygonResolveOffset(u32 *offset);
 s64 j_gfdMemFree_19(s64 a1);
 void plgPrimDataDraw(plgPrim_t *pPrim, f32 x, f32 y, f32 z, u32 col, f32 sclX, f32 sclY, f32 mX, f32 mY, f32 rot, u32 prio);
+extern s32 primTypeCnvTable[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

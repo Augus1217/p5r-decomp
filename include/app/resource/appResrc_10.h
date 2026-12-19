@@ -21,6 +21,8 @@ s64 appResrcMorganaCarTextureCreate(void);
 s32 appResrcGetFlagStage(void);
 s64 appResrcMorganaCarTextureSetName(gfdTexture **a1);
 void appResrcTextureArrayFree(gfdTexture **pTextures);
+extern u16 appResrcPcItemIdTable[120] HIDDEN;
+extern s16 appResrcModelIdTable[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

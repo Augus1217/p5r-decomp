@@ -51,6 +51,12 @@ s64 cslibReturnZero(void);
 s64 cslibArrayFree(cslibArray *a0);
 void cslibVectorGrow(needleGpuBufferSlice *a0, u64 a1);
 s64 cslibKeyHelpInit(void);
+extern s64(*cslibKeyHelpPrimaryListRelease)(s64) HIDDEN;
+extern s64(*cslibKeyHelpTertiaryListRelease)(s64) HIDDEN;
+extern s32 cslibKeyHelpTable[0] HIDDEN;
+extern appButtonGuideIdList cslibKeyHelpDefaultTertiaryList HIDDEN;
+extern cslibKeyHelpArrayBHeader_t cslibKeyHelpArrayBHeader HIDDEN;
+extern void *cslibKeyHelpArrayCAllocator HIDDEN;
 #ifdef __cplusplus
 }
 #endif

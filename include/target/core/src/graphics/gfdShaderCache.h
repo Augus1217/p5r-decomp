@@ -63,6 +63,12 @@ void gfdShaderCacheLoad(void);
 void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp);
 void gfdShaderFragmentPrefetch(gfdShaderRequest *request);
 s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *entry);
+extern const char *gfdShaderCacheGscName;
+extern const char *gfdShaderCachePresetDName;
+extern const char *gfdShaderCachePresetGName;
+extern s64(*gfdShaderCacheThreadFunc)(void) HIDDEN;
+extern void *gfdShaderCacheHead HIDDEN;
+extern void *gfdShaderCacheThread HIDDEN;
 #ifdef __cplusplus
 }
 #endif

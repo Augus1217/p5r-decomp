@@ -34,7 +34,7 @@ public:
     void PlayVoiceItem();
     void PlayVoiceGunShot();
     void PlayVoiceMeleeHit();
-    void PlayVoiceCounter();
+    bool PlayVoiceCounter();
     void PlayVoiceEnd();
 };
 SIZE_ASSERT(gameBtlVoiceNone, 56);

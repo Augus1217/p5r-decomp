@@ -12,6 +12,12 @@ u16 *evtFileFindDecoEntry(u16 a1, u16 a2);
 s64 evtFileStartInitRead(gfdTask *a1);
 s64 evtFileInitReadTask(gfdTask *a0);
 s64 evtFreeWorkDataB(gfdTask *a0);
+extern s32 evtFileSelMaskCount HIDDEN;
+extern s32 evtFileDateOffCount HIDDEN;
+extern s32 evtFileDDDecoCount HIDDEN;
+extern void *evtFileSelMaskTable HIDDEN;
+extern void *evtFileDateOffTable HIDDEN;
+extern void *evtFileDDDecoTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

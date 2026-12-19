@@ -10,7 +10,7 @@ class Document : public Scanner
 {
 public:
     virtual s64 CreateChild(void *a0) = 0;
-    virtual s64 Matches(void *a0) = 0;
+    virtual bool Matches(void *a0) = 0;
     virtual s64 Accept(hh::needle::VisitorDoc *a0) = 0;
     virtual ~Document();
     Document(bool a0, s32 a1);

@@ -47,3 +47,8 @@ struct btlCurve_8_t
 SIZE_ASSERT(btl::btlCurve_8_t, 8);
 OFFSET_ASSERT(btl::btlCurve_8_t, unk0, 0);
 OFFSET_ASSERT(btl::btlCurve_8_t, m_Flags, 4);
+
+extern "C" {
+extern const char *btlEffectHolderVtable HIDDEN;
+extern const char *btlCurveVtable HIDDEN;
+}

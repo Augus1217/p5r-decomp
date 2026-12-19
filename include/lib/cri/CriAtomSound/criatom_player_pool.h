@@ -29,6 +29,7 @@ s64 criAtomPlayerPool_ReleasePlayer(s64 a0, u32 a1);
 s64 *criAtomPlayerPool_AllocateInstrumentPlayer(u32 a0, s32 a1, s32 a2, s64 a3, s64 a4, s64 a5);
 CriAtomParameter2ObjTag *criAtomParameter2_CreatePool(s32 *a0, s64 a1, s32 a2);
 void criAtomParameter2_Terminate(void);
+extern s64(*criAtomPlayerPool_allocFunc)(u64, u64, u64, u64, u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

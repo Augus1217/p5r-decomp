@@ -1043,6 +1043,26 @@ s32 fldPanelLmapGetNpcIconId(s64 a1, s64 a2);
 s32 fldPanelLmapIsAreaFlagSet(s64 a1);
 s32 fldPanelLmapIsAreaEventAvailable(s64 a1, s64 a2);
 s64 fldPanelLmapDrawSpriteOffset(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5, f32 a6);
+extern f32 fldPanelLmapMarkerPosTable[36] HIDDEN;
+extern u32 fldPanelLmapColorTableA[6] HIDDEN;
+extern u32 fldPanelLmapColorTableB[6] HIDDEN;
+extern fldOutlineEntry fldPanelLmapCameraEdgeTable HIDDEN;
+extern u32 fldPanelLmapIdTable[5] HIDDEN;
+extern f32 fldPanelLmapMaskOffsetTable[3] HIDDEN;
+extern f32 fldPanelLmapFrameTableA[9] HIDDEN;
+extern f32 fldPanelLmapFrameTableB[9] HIDDEN;
+extern f32 fldPanelLmapFrameTableC[9] HIDDEN;
+extern f32 fldPanelLmapFrameTableD[9] HIDDEN;
+extern fldLmapFrameOutline fldPanelLmapFrameOutlinePoints HIDDEN;
+extern fldPanelTableEntry fldPanelLmapNpcFlagTable HIDDEN;
+extern f32 fldPanelLmapTileQuads[40] HIDDEN;
+extern f32 fldPanelLmapDialQuadA[8] HIDDEN;
+extern f32 fldPanelLmapDialQuadB[8] HIDDEN;
+extern f32 fldPanelLmapDialQuadC[8] HIDDEN;
+extern f32 fldPanelLmapDialQuadD[8] HIDDEN;
+extern f32 fldPanelLmapDialQuadE[8] HIDDEN;
+extern f32 fldPanelLmapDialQuadF[8] HIDDEN;
+extern u32 fldPanelLmapNpcIdRemapTable[15] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

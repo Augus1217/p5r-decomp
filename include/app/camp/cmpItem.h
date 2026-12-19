@@ -1047,6 +1047,17 @@ bool cmpItemPanelIsDone(cmpItemPanelWait *a0);
 s32 cmpItemClassifyResult(s64 a1);
 void cmpItemRandomizeDirs(s64 a0, u16 a1, s32 a2);
 s32 cmpItemGetPanelMode(s64 a1, s64 a2);
+extern cmpItemSprLayoutEntry cmpItemSprLayoutTable HIDDEN;
+extern f32 cmpItemOffsets[8] HIDDEN;
+extern u8 cmpItemFlagBytes[12] HIDDEN;
+extern u32 cmpItemParamTable[6] HIDDEN;
+extern f32 cmpItemSlideOffsetTable[5] HIDDEN;
+extern f32 cmpItemSlideAlphaTable[5] HIDDEN;
+extern cmpItemPanelLayoutEntry cmpItemPanelLayoutTable HIDDEN;
+extern f32 cmpItemBlendTable[50] HIDDEN;
+extern f32 cmpStatusLayoutData[6] HIDDEN;
+extern cmpRowVector cmpMiscRowTableA HIDDEN;
+extern cmpRowVector cmpMiscRowTableB HIDDEN;
 #ifdef __cplusplus
 }
 #endif

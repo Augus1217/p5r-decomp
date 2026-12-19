@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x80.
 typedef struct gfdLensFlareCreateWork_tag
@@ -193,6 +194,7 @@ void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit1(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit2(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, char a2);
+extern gfdCommonVec2 _assetAdjustment[27];
 #ifdef __cplusplus
 }
 #endif

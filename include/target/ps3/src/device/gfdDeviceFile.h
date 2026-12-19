@@ -75,6 +75,16 @@ gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4);
 void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0);
 s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue);
 void gfdDevFileDefaultSync(gfdDevFileDef *pFile);
+extern s64 *(*gfdDevFileOpenAsyncFunc)(u8 *, s64, s32, s32) HIDDEN;
+extern s64(*gfdDevFileCloseFunc)(s64) HIDDEN;
+extern char(*gfdDevFileCheckEndCallback)(u64) HIDDEN;
+extern s64(*gfdDevFileGetDataFunc)(void *, u32 *) HIDDEN;
+extern void(*gfdDevFileWaitFunc)(gfdDevFileDef *) HIDDEN;
+extern void(*gfdDevFileCancelCallback)(void *) HIDDEN;
+extern void(*gfdDevFileUnusedCallback)(void) HIDDEN;
+extern s64(*gfdDevFileExistCallback)(void) HIDDEN;
+extern void *gfdDevFileListHead HIDDEN;
+extern void *gfdDevFileRomCache HIDDEN;
 #ifdef __cplusplus
 }
 #endif

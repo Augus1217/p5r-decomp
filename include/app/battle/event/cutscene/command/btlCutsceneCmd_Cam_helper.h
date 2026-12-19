@@ -71,4 +71,5 @@ OFFSET_ASSERT(btlCutscenePackageResource, resrcId, 644);
 extern "C" {
 s64 btlCutsceneGetHelperMatrixThunk(void);
 appResrcUnit *btlCutsceneGetResrcHelperMatrix(btlCutscenePackageResource *a0, gfw::Matrix4 *a1, u32 a2, s32 a3);
+extern const char *btlCutsceneCmdFldHdrVtblRef HIDDEN;
 }

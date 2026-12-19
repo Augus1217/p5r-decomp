@@ -779,6 +779,32 @@ void *RsdxHeapAlloc(rsdxHeapAllocOwner *pHeap, size_t size);
 s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
 s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
 size_t RsdxHeapSize(rsdxHeapSizeOwner *pHeap, void *pMem);
+extern u32 needleCrc32Table[256] HIDDEN;
+extern s64(*needleHeapTinyAllocFn)(s64, s64, u32) HIDDEN;
+extern s64(*needleHeapTinyFreeFn)(s64, u64) HIDDEN;
+extern s64(*needleHeapTinyGetSizeFn)(s64, s64) HIDDEN;
+extern s64(*needleHeapTinyReallocFn)(s64, u64, u64, u32) HIDDEN;
+extern s64(*needleHeapTinyControlFn)(s64, s32, s64) HIDDEN;
+extern u64(*needleHeapNoIntrusiveAllocFn)(s64, s64, u32) HIDDEN;
+extern s64(*needleHeapNoIntrusiveFreeFn)(s64, u64) HIDDEN;
+extern s64(*needleHeapNoIntrusiveGetSizeFn)(s64, u64) HIDDEN;
+extern u64(*needleHeapNoIntrusiveReallocFn)(u64 *, u64, u64, u32) HIDDEN;
+extern s64(*needleHeapNoIntrusiveControlFn)(s64, s32, s64) HIDDEN;
+extern u64 *(*needleHeapFixPoolAllocFn)(s64, u64, u32) HIDDEN;
+extern u64 *(*needleHeapFixPoolFreeFn)(u64 *, u64 *) HIDDEN;
+extern s64(*needleHeapFixPoolGetSizeFn)(u64 *, u64) HIDDEN;
+extern s64(*needleHeapFixPoolReallocFn)(void) HIDDEN;
+extern s64(*needleHeapFixPoolControlFn)(void) HIDDEN;
+extern s64(*needleHeapUserAllocFn)(s64, s64, u32) HIDDEN;
+extern void(*needleHeapUserFreeFn)(u64, u64) HIDDEN;
+extern s64(*needleHeapUserGetSizeFn)(s64, s64) HIDDEN;
+extern s64(*needleHeapUserReallocFn)(u64, u64, u64, u32) HIDDEN;
+extern s64(*needleHeapUserControlFn)(s64, s32, s64) HIDDEN;
+extern void *needleHeapMainAllocator HIDDEN;
+extern void *needleHeapMainForGpuAllocator HIDDEN;
+extern void *needleHeapVirtualAllocator HIDDEN;
+extern void *needleHeapGpuAllocator HIDDEN;
+extern void *needleHeapProxyTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

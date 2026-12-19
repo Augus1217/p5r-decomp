@@ -1050,6 +1050,22 @@ s64 evtCommandRequestEnvToneColor(evtCommandArgEnv *a0);
 s64 evtCommandUpdateClearColor(evtTask *a0);
 void evtCommandReleaseMoverPair(evtReleaseMoverPairCmdWork *a0);
 void evtCommandRenderClearColor(s64 a1, u32 *a2);
+extern evtCommandInfo_t s_CommandInfo_TRIGGER_MOTION HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_EFFECT_REGISTER HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_EFFECT_ALPHA HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_EFFECT_SET_DIRECT HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_EFFECT_SCALE HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_TEXTURE HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_TEX_MOVE HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_SET_EVTCMR HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_MOVE_DIRECT HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_MOVE_CHARA HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_MOVE_ASSET HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_SHAKE HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_CAMERA_ADD_RESET HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_FRAME_MARKER HIDDEN;
+extern evtCommandInfo_t s_CommandInfo_MESSAGE_REF HIDDEN;
+extern void *s_pCommonWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

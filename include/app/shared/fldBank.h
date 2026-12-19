@@ -687,6 +687,8 @@ s64 fldBankItemDrawRotated(fldBankItemDrawParam *a0, s32 a1, u32 a2, u8 a3, f32 
 s64 fldScreenDrawDimFill(s64 a1);
 s64 cmpButtonPromptDraw(s64 a0, cmpButtonPromptWork *a1);
 void shdTimerClear(shdTimerClearParam0 *a0);
+extern const char *shdSelectCursorName;
+extern scrBankDisabledMask fldBankDisabledMask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -280,6 +280,7 @@ f32 resrcCamInfoGetCullNear(void);
 f32 resrcCamInfoGetCullFar(void);
 void *resrcCamInfoGetExtra(void);
 void resrcCamInfoMatrixMul(resrcCamInfoMatrixOut *a0, resrcCamInfoMatrix *a1, resrcCamInfoMatrixOut *a2);
+extern resrcCamInfo *resrcCamInfoData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

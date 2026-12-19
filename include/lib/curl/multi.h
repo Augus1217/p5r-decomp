@@ -60,6 +60,7 @@ bool sh_compare(s32 *k1, s64 k1_len, s32 *k2);
 void j_Curl_SigloFree(void *a1);
 void Curl_detach_connection(Curl_easy *data);
 void move_pending_to_connect(curl_llist *a1);
+extern s64(*Curl_multi_state_ops[2])(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

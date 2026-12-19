@@ -2,7 +2,7 @@
 #include "app/device/nx/savedata/appSaveDataBlock.h"
 #include "app/data/datTable.h"
 
-s64 appSaveDataBlock::SetBuffer(s64 a0, u64 a1)
+appSaveDataBlock *appSaveDataBlock::SetBuffer(s64 a0, u64 a1)
 {
     u32 *buffer = (u32 *)a0;
     if (a1 < 320 || buffer == nullptr)
@@ -10,7 +10,7 @@ s64 appSaveDataBlock::SetBuffer(s64 a0, u64 a1)
         buffer = nullptr;
     }
     m_pBuffer = buffer;
-    return (s64)this;
+    return this;
 }
 
 s64 appSaveDataBlock::GetSize()

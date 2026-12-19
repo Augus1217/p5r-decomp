@@ -307,6 +307,21 @@ s64 fclBankManagerDrawQuiet(f32 a1);
 char *itfBustupReleaseTaskStart(s64 a0, void *a1, u64 *a2, s32 a3);
 s64 itfBustupReleaseUpdate(gfdTask *a0);
 s64 itfBustupReleaseFree(gfdTask *a0);
+extern u64 itfBustupTexTable[4] HIDDEN;
+extern s16 FCL_BANK_MANAGER_FRAME_TABLE[24] HIDDEN;
+extern u32 itfBustupMainPartIndexTable[3] HIDDEN;
+extern u32 itfBustupSubPartIndexTable[3] HIDDEN;
+extern itfBustupEffectParam_t itfBustupEffectParam HIDDEN;
+extern const char *itfBustupPartEntryTable[7] HIDDEN;
+extern u16 fclBankManagerSlots[6000] HIDDEN;
+extern f32 fclBankManagerDrawScale HIDDEN;
+extern s32 fclBankManagerLayoutCount HIDDEN;
+extern s32 fclBankManagerInitCount HIDDEN;
+extern u64 fclBankManagerQueue HIDDEN;
+extern void *fclBankManagerLayoutTable HIDDEN;
+extern void *fclBankManagerInitBuffer HIDDEN;
+extern void *itfBustupResolveFunc HIDDEN;
+extern fldBustupParamData *fldBustupParams HIDDEN;
 #ifdef __cplusplus
 }
 #endif

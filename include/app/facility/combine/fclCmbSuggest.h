@@ -195,6 +195,16 @@ void fclCmbSuggestSelectRandom(fclCmbSuggestParam *a0);
 s32 fclCombineSuggestUpdate(fclCombineSuggestEntry *a0, fclCombineSuggestSlot *a1, fclCombineSuggestContext *a2);
 void fclCmbListViewCreate(fclCmbListView *a0, s16 a1);
 void fclCmbTabViewCreate(fclCmbTabView *a0);
+extern f32 fclCmbListLayout[8] HIDDEN;
+extern f32 fclCmbTabLayout[8] HIDDEN;
+extern void *fclCmbListUpLabel HIDDEN;
+extern void *fclCmbListUpBindings HIDDEN;
+extern void *fclCmbListDownLabel HIDDEN;
+extern void *fclCmbListDownBindings HIDDEN;
+extern void *fclCmbTabL1Label HIDDEN;
+extern void *fclCmbTabL1Bindings HIDDEN;
+extern void *fclCmbTabR1Label HIDDEN;
+extern void *fclCmbTabR1Bindings HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -702,6 +702,15 @@ s64 fldEnemySummonAtPos(gfdTask *a0, fldEnemySpawnPos *a1);
 s64 fldEnemyReleaseSummonByState(gfdTask *a1);
 s32 fldMainCheckEndState(fldMainCheckWaitTask *a0);
 s32 fldEmyBaseSummonUpdateFsm(s64 a1, long double a2);
+extern void(*fldEnemyInfoInitFuncTable[7])(void) HIDDEN;
+extern void(*fldEnemyInfoReleaseFuncTable[7])(void) HIDDEN;
+extern void(*fldEnemyMoveUpdateFuncTable[7])(void) HIDDEN;
+extern void(*fldEnemyCheckFuncTable[7])(void) HIDDEN;
+extern s64(*fldEnemyStateFuncTable[4])(void) HIDDEN;
+extern s64(*fldEnemyCheckTable[7])(fldEmyInfo_t *) HIDDEN;
+extern void(*fldEnemyCheckFuncTableB[7])(void) HIDDEN;
+extern s64(*fldEnemyFuncTable[7])(void *, char) HIDDEN;
+extern s64(*fldEnemyDataTable[4])(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

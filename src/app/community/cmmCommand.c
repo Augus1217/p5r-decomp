@@ -6,8 +6,6 @@
 #include "app/system/font/itfChatFrame.h"
 #include "app/system/font/itfMesManager.h"
 
-extern s32 itfChatEventId __attribute__((visibility("hidden")));
-
 #ifdef NON_MATCHING
 // 23/40 words differ
 s64 cmmCommand_CHAT_SET_SEL(void)

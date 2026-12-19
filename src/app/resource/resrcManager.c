@@ -1,8 +1,6 @@
 #include "include_asm.h"
 #include "app/resource/resrcManager.h"
 
-extern u32 ResrcUIDTable[] __attribute__((visibility("hidden")));
-
 #ifdef NON_MATCHING
 // 16/18 words differ
 // PS3 SW.ELF: ResrcGetUID (high)

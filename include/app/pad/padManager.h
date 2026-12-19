@@ -19,6 +19,8 @@ bool padCheckTrigger(u32 button);
 s32 padCheckTriggerPad(u32 pad, u32 button);
 bool padCheckPress(u32 button);
 s32 padCheckPressPad(u32 pad, u32 button);
+extern u8 gfdFeatureFlagA HIDDEN;
+extern u8 gfdFeatureFlagB HIDDEN;
 #ifdef __cplusplus
 }
 #endif

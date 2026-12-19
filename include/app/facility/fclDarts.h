@@ -165,6 +165,17 @@ s64 fclDartsBatonTouchUpdate(gfdTask *a0, long double a1);
 s64 fclScript_START_DARTS_BATONTOUCH(void);
 s64 fclDartsBatonTouchUpdateTweens(s64 a1, f64 a2);
 s64 fclDartsRankDraw(s64 a0, fclDartsRankDrawState *a1);
+extern u32 fclDartsRankColors[11] HIDDEN;
+extern f32 fclDartsRankLayoutA[22] HIDDEN;
+extern f32 fclDartsRankLayoutB[18] HIDDEN;
+extern u32 fclDartsRankLayoutC[9] HIDDEN;
+extern f32 fclDartsRankLayoutD[6] HIDDEN;
+extern const char *fclDartsRankTextName;
+extern const char *fclDartsRankLabelsLeft[11] HIDDEN;
+extern const char *fclDartsRankLabelsRight[11] HIDDEN;
+extern u32 fclDartsRankTweenTo[2] HIDDEN;
+extern u32 fclDartsRankTweenFrom[2] HIDDEN;
+extern void *fclDartsBatonTouchTaskHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -327,3 +327,7 @@ public:
     virtual void run();
 };
 SIZE_ASSERT(bulletStepTask, 8);
+
+extern "C" {
+extern void(*bltNearCallbackTable)(s64 **, s64, s64) HIDDEN;
+}

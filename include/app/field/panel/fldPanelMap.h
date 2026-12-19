@@ -50,6 +50,23 @@ s64 fldPanelMapFindUnitInMask(fldMainWorkPanelMask *a0, f32 *a1);
 s32 fldPanelMapCheckUnitInMask(fldMainWorkPanelMask *a0, f32 *a1);
 void fldPanelMapDrawMarker(fldPanelMapQuadOwner *a0, f32 *a1, u32 a2);
 void mapAnim_update(fldPanelMapAnim *a0, void *a1);
+extern u32 fldPanelMapVecTableA[3] HIDDEN;
+extern u32 fldPanelMapVecTableB[3] HIDDEN;
+extern u32 fldPanelMapColorTable[6] HIDDEN;
+extern char fldPanelRoadmapDragInit[0] HIDDEN;
+extern void *fldPanelRoadmapDragName HIDDEN;
+extern void *fldPanelRoadmapStampLabel HIDDEN;
+extern void *fldPanelRoadmapStampIcon HIDDEN;
+extern void *fldPanelRoadmapScaleLabel HIDDEN;
+extern void *fldPanelRoadmapScaleIcon HIDDEN;
+extern void *fldPanelRoadmapCloseLabel HIDDEN;
+extern void *fldPanelRoadmapCloseIcon HIDDEN;
+extern void *fldPanelRoadmapOkLabel HIDDEN;
+extern void *fldPanelRoadmapOkIcon HIDDEN;
+extern void *fldPanelRoadmapRosenLabel HIDDEN;
+extern void *fldPanelRoadmapRosenIcon HIDDEN;
+extern void *fldPanelRoadmapScrollLabel HIDDEN;
+extern void *fldPanelRoadmapScrollIcon HIDDEN;
 #ifdef __cplusplus
 }
 #endif

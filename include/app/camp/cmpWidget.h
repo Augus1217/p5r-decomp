@@ -33,6 +33,17 @@ void cmpWidgetDraw(s64 a0, cmpWidgetWork *a1);
 s64 cmpPersonaMouseMenuUpdate(s32 *a0, u8 *a1, cmpPersonaMouseMenuWork *a2, cmpCommuMenuTaskWork *a3);
 s32 cmpMiscGetPersonaStatusMode(s64 defaultMode, s64 state, s64 owner);
 u32 *cmpCommuMenuInputUpdate(cmpPersonaMouseInput *a0, s64 a1);
+extern f32 cmpWidgetTextOfsByLanguage[4] HIDDEN;
+extern cmpDrawWidgetQuad cmpWidgetQuadUvData HIDDEN;
+extern u64 cmpCursorGlowTypeTable[7] HIDDEN;
+extern u64 cmpTitleBannerTypeTable[8] HIDDEN;
+extern u32 cmpPersonaMouseSlotTable[3] HIDDEN;
+extern const char *cmpWidgetCaptionTexts[11] HIDDEN;
+extern const char *cmpWidgetCaptionTitles[11] HIDDEN;
+extern const char *cmpWidgetCaptionDetails[11] HIDDEN;
+extern f32 cmpWidgetFrameRectColor[8] HIDDEN;
+extern f32 cmpWidgetMaskRectColor[8] HIDDEN;
+extern f32 cmpWidgetBaseRectColor[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

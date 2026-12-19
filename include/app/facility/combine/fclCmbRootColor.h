@@ -108,6 +108,8 @@ s64 fclMenuHideResrc(gfdTask *a0);
 s64 fclMenuShowResrc(gfdTask *result);
 void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *a0, void *pUserData);
 s64 fclCmbRootUpdateSoundLoad(void);
+extern s64(*fclCmbRootOwnerFuncs)(gfdTask *) HIDDEN;
+extern fclTargetRef *fclCmbRootTarget HIDDEN;
 #ifdef __cplusplus
 }
 #endif

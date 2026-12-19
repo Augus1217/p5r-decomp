@@ -1040,6 +1040,20 @@ void cmpPersonaListDraw(void *a1);
 s32 cmpMiscSetSlotValue(s64 base, s64 slot, s64 value);
 f64 cmpMiscRandomizeSlots(cmpCommuMenuWork *a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void cmpMiscResetState(cmpCommuMenuWork *a0);
+extern cmpItemSprLayoutEntry cmpLayoutTable HIDDEN;
+extern u32 CMP_CARD_ANIM_TABLE[64] HIDDEN;
+extern s16 cmpPageOffsetTable[6] HIDDEN;
+extern u8 cmpPageFlags[2] HIDDEN;
+extern cmpBGLayoutEntry cmpPageLayoutData HIDDEN;
+extern u32 cmpPersonaListColorsA[7] HIDDEN;
+extern u32 cmpPersonaListColorsB[17] HIDDEN;
+extern cmpQuestTabEntry cmpQuestTabEntryA HIDDEN;
+extern cmpQuestTabEntry cmpQuestTabEntryB HIDDEN;
+extern cmpQuestTabEntry cmpQuestTabEntryC HIDDEN;
+extern cmpQuestTabEntry cmpQuestTabEntryD HIDDEN;
+extern f32 cmpQuestFloatTableA[8] HIDDEN;
+extern f32 cmpQuestFloatTableB[8] HIDDEN;
+extern f32 cmpQuestFloatTableC[616] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

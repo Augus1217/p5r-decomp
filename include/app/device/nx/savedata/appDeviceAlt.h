@@ -53,4 +53,6 @@ s32 appSaveDataReadV49Ex(s64 a0, appSaveReadState *a1);
 s64 appDeviceReadCheckedRecord(appCheckedRecordReader *a0, u32 *a1);
 s32 appDeviceFixRangeWords(void *a0);
 s64 appSaveDataSerializeSystem(s64 *a1);
+extern s32 appDeviceRangeMax[10] HIDDEN;
+extern s64(*appSaveDataReadFuncV49Ex)(void *, u32 *) HIDDEN;
 }

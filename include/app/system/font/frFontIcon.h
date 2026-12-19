@@ -20,6 +20,14 @@ s32 frFontIconAltSlot(s64 a1);
 gfdTask *frFontIconReadTaskStart(gfdTask *a_ParentTaskID);
 void *frFontIconReadTaskUpdate(gfdTask *a_TaskID, f32 a_DeltaTime);
 void frFontIconReadTaskShutdown(gfdTask *a_TaskID);
+extern u32 frFontIconSpriteIds[79] HIDDEN;
+extern u32 FR_FONT_SKILL_ICON_TABLE[21] HIDDEN;
+extern u32 frFontIconCodeMap[56] HIDDEN;
+extern u32 frFontIconSlotTable[81] HIDDEN;
+extern u32 frFontIconAltSlotTable[84] HIDDEN;
+extern cmpTitleMenuBindTargetRef sprMainFieldIconTablePtr HIDDEN;
+extern void *sprMainSpriteSetPtr HIDDEN;
+extern void *s_pTexture HIDDEN;
 #ifdef __cplusplus
 }
 #endif

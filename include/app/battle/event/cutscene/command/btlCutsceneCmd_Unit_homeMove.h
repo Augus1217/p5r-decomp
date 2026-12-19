@@ -51,3 +51,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_homeMove, m_Mode, 156);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_homeMove, m_fScale, 160);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_homeMove, m_Enable, 164);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_homeMove, unka5, 165);
+
+extern "C" {
+extern const char *btlCutsceneCmdEnvBrightData HIDDEN;
+}

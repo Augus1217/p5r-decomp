@@ -54,6 +54,8 @@ void appPauseSoundOnIdle(void);
 s64 appResumeSoundOnIdle(void);
 void sndBankLoadThread(void);
 u8 *sndStrNCopyUpper(u8 *a1, s64 a2, u8 *a3);
+extern void *sndAdx2HeapMemory HIDDEN;
+extern void *sndAdx2HeapHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

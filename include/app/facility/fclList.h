@@ -211,6 +211,7 @@ utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, s32 a1);
 void fclStateSlotSetId(fclStateSlot *a0, s32 a1);
 void fclCmbFadeSetTarget(char a0, fclCmbRootEffectWork *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void fclFadeSetDefault(char a0, fclCmbRootEffectWork *a1, f64 a3, f64 a4, f64 a5);
+extern f32 fclCmbParticleParams[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

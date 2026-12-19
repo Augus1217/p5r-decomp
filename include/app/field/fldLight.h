@@ -317,6 +317,14 @@ fldMainWork_t *fldLightAddSource(u16 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6,
 fldMainWork_t *fldLightSetParams(s32 a1, s32 a2, s32 a3);
 s64 fldLightGetTaskHead(void);
 void fldLightCameraInterp(fldMenuIcon *a0, char a1, char a2);
+extern u32 fldMenuIdTable[4] HIDDEN;
+extern const char *fldMenuScriptName;
+extern const char *fldLightInputNames[6] HIDDEN;
+extern s64 fldMenuListEnd HIDDEN;
+extern void *fldLightBindFirst HIDDEN;
+extern void *fldLightBindSecond HIDDEN;
+extern void *fldLightBindThird HIDDEN;
+extern void *fldLightBindFourth HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -339,6 +339,8 @@ void fldRiskMeterDrawGlyph(fldRiskMeterWork *a0, fldRiskMeterGlyph *a1, char a2,
 s64 fldRiskMeterDrawFade(fldRiskMeterWork *a0, u8 a1, long double a2);
 void fldRiskMeterDrawIcon(fldRiskMeterWork *a0, fldRiskMeterIcon *a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void fldRiskMeterDrawFullScreen(void);
+extern u64 FLD_RISK_METER_SPRITE_SETS[13] HIDDEN;
+extern u32 FLD_RISK_METER_KIND_TABLE[13] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

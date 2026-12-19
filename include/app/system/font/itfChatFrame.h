@@ -372,6 +372,17 @@ itfEventFlags *itfChatGetFlag(void);
 void itfChatClearExpiredFlags(void);
 s64 itfChatEventTaskUpdate(gfdTask *a1);
 s64 fclTaskWorkFree(gfdTask *a0);
+extern f32 cmpChatListItemRects[8] HIDDEN;
+extern fldChatListDrawParam itfChatListDrawParamA HIDDEN;
+extern fldChatListDrawParam itfChatListDrawParamB HIDDEN;
+extern cmpChatListRecord cmpChatListData HIDDEN;
+extern const char *itfChatListEmptyMessages[11] HIDDEN;
+extern void(*cmpChatDrawCallbackA)(s64, s16 *) HIDDEN;
+extern void(*cmpChatDrawCallbackB)(s64, void *) HIDDEN;
+extern void *fldProcCloseMenuEntry HIDDEN;
+extern void *fldProcCloseMenuEntryHandler HIDDEN;
+extern void *fldProcCloseMenuEntryNext HIDDEN;
+extern void *fldProcCloseMenuEntryData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

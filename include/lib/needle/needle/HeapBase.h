@@ -144,6 +144,15 @@ OFFSET_ASSERT(needleNameTable_t, entrySize, 8);
 OFFSET_ASSERT(needleNameTable_t, unkc, 12);
 OFFSET_ASSERT(needleNameTable_t, listHead, 16);
 
+extern "C" {
+extern const char *needleFreelistHeapName;
+extern const char *needleHeapBaseName HIDDEN;
+extern u64 *(*needleNameMap)(u64 *) HIDDEN;
+extern u8 needleNameTableGuard HIDDEN;
+extern needleNameTable_t needleNameTable HIDDEN;
+extern void *needleNameTableListHead HIDDEN;
+}
+
 namespace hh { namespace needle { s64 *TlsfSizeClassCount(); } }
 namespace hh { namespace needle { s64 *FreelistBlockCount(); } }
 namespace hh { namespace needle { u64 *ListClear(needleListHeader *list); } }

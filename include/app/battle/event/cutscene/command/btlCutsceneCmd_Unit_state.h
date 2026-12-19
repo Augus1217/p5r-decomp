@@ -25,3 +25,7 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Unit_state, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_state, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_state, m_bFadeStarted, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_state, m_unk59, 89);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitStateVtblRef HIDDEN;
+}

@@ -18,6 +18,8 @@ f32 criAfxIrReverb_MultiplySpectrum(float32x4_t *a0, float32x4_t *a1, float32x4_
 void *criAfxProcessInfo_Set(void *a0, const void *a1);
 ReturnBuffer24 criAfxProcessInfo_Get(u32 a0);
 void *criAfxImplementationUtililty_GetDescriptor(void);
+extern f32 CRIAFX_ONE_OVER_TWO_PI HIDDEN;
+extern f32 CRIAFX_NEG_TWO_PI HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -81,3 +81,8 @@ SIZE_ASSERT(btlItemNodeListData, 32);
 OFFSET_ASSERT(btlItemNodeListData, listHead, 8);
 OFFSET_ASSERT(btlItemNodeListData, unk10, 16);
 OFFSET_ASSERT(btlItemNodeListData, unk18, 24);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitAnimExRandomVtblRef HIDDEN;
+extern const char *btlCutsceneCmdUnitCulledVtblRef HIDDEN;
+}

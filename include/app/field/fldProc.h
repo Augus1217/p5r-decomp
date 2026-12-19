@@ -1079,6 +1079,11 @@ s64 fldProcBattleSideCheck(fldProcBattle_t *a0, fldEncountInfo *a1, u16 a2);
 #else
 s64 fldProcBattleSideCheck(void *a0, fldEncountInfo *a1, u16 a2);
 #endif
+extern u32 fldProcStartTypeTable[3] HIDDEN;
+extern u32 fldProcEncountKindTable[5] HIDDEN;
+extern u32 fldProcActionKindTable[5] HIDDEN;
+extern u32 FLD_RUN_SLOT_IDS[3] HIDDEN;
+extern u32 fldProcSideIdTable[9] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

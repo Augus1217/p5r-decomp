@@ -22,6 +22,7 @@ s64 criAtomExPlayer_GetMappedVolume(void);
 s64 criAtomExPlayer_GetEffectiveLimit(void);
 s64 criAtomExPlayer_GetVoiceCount(void);
 u64 *criAtomExPlayer_Init(void *a0, s32 a1);
+extern u32 criAtomExPlayer_mappedVolumeTable[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

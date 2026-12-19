@@ -63,4 +63,6 @@ s32 appSerialReadBindEta(s64 a0, appSaveReadState *a1);
 s64 appDeviceLoadBlockCopyField(appDeviceLoadTargetRef *a0, u32 *a1);
 s32 appDeviceLoadHandlerRunA(s64 a0, appSaveReadState *a1);
 s64 appDeviceLoadBlockCopyById(appDeviceLoadTargetTable *a0, u32 *a1);
+extern s64(*appSerialWriteHandlerDelta)(void *, u32 *) HIDDEN;
+extern s64(*appDeviceLoadHandlerA)(void *, u32 *) HIDDEN;
 }

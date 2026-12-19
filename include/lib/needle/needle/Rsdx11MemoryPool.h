@@ -924,6 +924,27 @@ OFFSET_ASSERT(nxSyncMemory, pCoreCommon, 4472);
 extern "C" {
 s64 needleCallDeviceHook(needleDeviceHook *a0);
 s64 j__ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag(needleSyncMemoryNode *a1);
+extern u32 needleMeshListEntries[120] HIDDEN;
+extern u32 needleImageBlockSizeTable[33] HIDDEN;
+extern u32 needleImagePitchTable[20] HIDDEN;
+extern u32 needleImageTallTable[21] HIDDEN;
+extern u64 nxGfxFormatBlockBytes[33] HIDDEN;
+extern void *needleRsdxResourceHandleVtable HIDDEN;
+extern s64(*nxNvnAllocateFnPtr)(s64, u32) HIDDEN;
+extern s64(*nxNvnFreeFnPtr)(s64) HIDDEN;
+extern s64(*nxNvnReallocateFnPtr)(s64, s64) HIDDEN;
+extern void *needleRsdxResourceTableVtable HIDDEN;
+extern s64(*nxOsThreadEntryFunc)(s64) HIDDEN;
+extern void *nxNvnDeviceSetWindowOriginModeSlot;
+extern void *nxNvnDeviceSetDepthModeSlot;
+extern void *nxNvnDeviceGetInfoSlot;
+extern void *nxNvnDeviceSetFloatParamSlot;
+extern void *nxNvnQueueBuilderSetFlagsSlot;
+extern void *nxNvnQueueBuilderSetCommandMemorySizeSlot;
+extern void *needleAsyncCmdSubmitSlot;
+extern void *nxGfxVertexFormatTable;
+extern void *nxGfxVertexTypeTable;
+extern void *nxGfxVertexSemanticTable;
 }
 
 namespace hh { namespace needle { void nxGfxDeviceAcquire(); } }

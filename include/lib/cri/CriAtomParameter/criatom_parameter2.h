@@ -156,6 +156,13 @@ s64 criAtomParameter2_SetParameterValueWithRotationLimit(s64 a0, u16 a1, f32 a2,
 u32 *criAtom3dPos_Merge(void *a0, u32 *a1);
 void criAtomParameter2_ResetDefaults(void);
 f32 criAtomPan3d_GetMinLevel(void);
+extern f32 CRIATOM_VELOCITY_THRESHOLD HIDDEN;
+extern f32 CRIATOM_BIQUAD_COEF_A HIDDEN;
+extern f32 CRIATOM_MAX_FREQUENCY HIDDEN;
+extern f32 CRIATOM_BIQUAD_COEF_B HIDDEN;
+extern f32 CRIATOM_ALMOST_ONE HIDDEN;
+extern u32 CRIATOM_PARAMETER_ID_TABLE[41] HIDDEN;
+extern s64(*criAtomEx3d_panCallback)(u64, u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

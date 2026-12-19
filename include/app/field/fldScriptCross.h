@@ -48,6 +48,7 @@ s64 subGetListEnd(void);
 void subCrossWordDraw(s64 a0, fldCrossWordState *a1);
 void subSpriteDraw(s64 a0, fldSpriteCell *a1);
 void sprCrossWordSaveDataReset(void);
+extern fldSubSpriteCode SUB_SPRITE_CODES HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -588,3 +588,7 @@ typedef struct btlBossTrackNodeAlt_tag
 SIZE_ASSERT(btlBossTrackNodeAlt, 16);
 OFFSET_ASSERT(btlBossTrackNodeAlt, pNext, 0);
 OFFSET_ASSERT(btlBossTrackNodeAlt, pLink, 8);
+
+extern "C" {
+extern const char *btlBossUnitListVtable HIDDEN;
+}

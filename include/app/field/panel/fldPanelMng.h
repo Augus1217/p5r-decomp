@@ -93,6 +93,7 @@ s64 fldGetPanelIndex(s64 index);
 void fldCaptureUpdate(fldCaptureWork *a0);
 void fldPanelWindowUpdateParticles(s64 a0, f32 a1, f64 a2);
 void fldAnimUpdate(fldAnim *anim, f32 dt);
+extern u32 fldPanelIndexTable[19] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

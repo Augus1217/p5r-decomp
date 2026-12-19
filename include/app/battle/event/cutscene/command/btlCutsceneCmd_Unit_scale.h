@@ -24,3 +24,7 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Unit_scale, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_Factor, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_scale, m_unk5c, 92);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamLookHelperData HIDDEN;
+}

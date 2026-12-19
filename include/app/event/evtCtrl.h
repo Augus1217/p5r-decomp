@@ -260,6 +260,8 @@ void evtCtrlSetMoviePause(evtCtrlCommand *a0, char a1, char a2);
 void evtCtrlUpdateMessageCommand(evtCtrlMessage *a0, char a1);
 s64 evtCtrlGetMovieMov308PlayerId(evtCtrlMovieAssetArg *a0);
 u16 *evtMiscSearchFadeInfo(u16 a1, u16 a2);
+extern evtFadeInfoRate evtCtrlTimeData HIDDEN;
+extern void *evtFadeInfoTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

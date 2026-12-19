@@ -108,6 +108,9 @@ s64 fldScript_FLD_GET_QR_ID(void);
 s64 fldScript_FLD_DISP_QR(void);
 void fldMatrix4Multiply(fldCameraMatrix *a0, fldCameraMatrix *a1, fldHitResult *a2);
 void setBattleResult(void);
+extern s64(*fldMemberRecoverUse)(void *, u16) HIDDEN;
+extern s64(*fldMemberRecoverAuto)(void *, u16) HIDDEN;
+extern s64(*fldMemberRecoverRest)(void *, u16) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -259,6 +259,12 @@ void evtLeadingFreeQueue(s32 a0);
 s64 evtLeadingFreeRemove(appResrcUnit *a0, u64 a1);
 s64 evtLeadingFreeUpdate(gfdTask *a1);
 s64 evtLeadingFreeDelete(gfdTask *a0);
+extern u32 evtGlobalFlagTypeBaseNums[12] HIDDEN;
+extern u32 s_MsgRootPosType HIDDEN;
+extern f32 evtMiscMsgRootPos[2] HIDDEN;
+extern evtLeadingHistory_t evtLeadingHistory HIDDEN;
+extern evtFileLeadingEntry evtFileLeadingGroup HIDDEN;
+extern evtFileLeadingEntry evtFileLeadingSub HIDDEN;
 #ifdef __cplusplus
 }
 #endif

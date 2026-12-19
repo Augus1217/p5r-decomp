@@ -1293,6 +1293,24 @@ void itfGreetingDrawQuad(itfGreetingAnim *a0, s32 a1, char a2, s16 a3, char a4, 
 void itfWaveUpdate(itfMesManagerQuad *a0);
 void itfSelectDrawAll(s64 a0, itfSelectView *a1);
 void itfSelectDrawOne(s64 a0, itfSelectOneItem *a1);
+extern u32 itfSbmCutinVoiceIds[4] HIDDEN;
+extern f32 ITF_MSG_ALPHA_SCALES[2] HIDDEN;
+extern f32 itfSbmCutinVoiceIntervals[3] HIDDEN;
+extern u32 itfMesWindowGaugeTargetTable[3] HIDDEN;
+extern u16 itfLayoutTable[176] HIDDEN;
+extern f32 itfMesWindowCursorRects[25] HIDDEN;
+extern f32 itfMesWindowCursorRect[4] HIDDEN;
+extern f32(*itfEffectDrawFunc)(s64, void *) HIDDEN;
+extern void(*itfMsgDrawCallback)(s64, s64) HIDDEN;
+extern s64(*itfMsgStepCallback)(s64, s64) HIDDEN;
+extern fldMsgFadeState itfMsgFadeState HIDDEN;
+extern s16 itfGreetingId HIDDEN;
+extern itfMsgSpeakerState_t itfMsgSpeakerState HIDDEN;
+extern itfMesManagerOffsetXValue itfMesManagerOffsetX HIDDEN;
+extern itfMesManagerAngleValue itfMesManagerAngle HIDDEN;
+extern f32 itfGreetingWidth HIDDEN;
+extern f32 itfGreetingHeight HIDDEN;
+extern u8 itfGreetingFlags HIDDEN;
 #ifdef __cplusplus
 }
 #endif

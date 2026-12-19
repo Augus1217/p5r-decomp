@@ -45,6 +45,8 @@ scrMoviePlayData *scrMoviePlayStartRoot(s32 *mode);
 s32 sprMoviePlayIsAlive(void);
 s32 sprMoviePlayRequestEnd(void);
 void sprMoviePlayStartFlag(s32 unused, sprMovieViewer *pViewer);
+extern u8 scrMoviePlayAlive HIDDEN;
+extern scrMoviePlayData *s_ScrMoviePlayData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -35,6 +35,7 @@ s32 criAtomAwb_GenerateKeyTable(s64 a0, u8 *a1);
 s64 criAtomExAcb_RemoveFromList(u64 a0);
 s64 criAtomEx_CalculateDelayBufferSize(void);
 void *criAtom_Initialize(void *heap, s32 heapSize);
+extern void *criAtomExAcb_lock HIDDEN;
 #ifdef __cplusplus
 }
 #endif

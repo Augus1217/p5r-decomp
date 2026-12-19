@@ -785,6 +785,9 @@ void cmpPersonaDrawFrame(cmpPersonaDraw *a0);
 void cmpPartyDraw(cmpPartyWork *a0, u32 a1, u8 a2, long double a3);
 s64 cmpPersonaSequence(s32 *a0, u8 *a1, cmpPersonaSeqState *a2, cmpPersonaSeqPanelRef *a3);
 s32 cmpPersonaRefresh(cmpPersonaCursorState *a0);
+extern f32 cmpPersonaLayoutOffsets[8] HIDDEN;
+extern u8 cmpPersonaFlagBytes[4] HIDDEN;
+extern f32 cmpPersonaPanelOffsets[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -12,6 +12,7 @@ void fldExtraPanelQueueLoop(s64 a0, s32 a1, char a2);
 void fldExtraPanelEndReq(s32 rapid);
 void fldExtraPanelClear(void);
 s64 fldListNodeRemove(utlListNodeWork_s *pNode);
+extern gfdTask *fldExtraPanelWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

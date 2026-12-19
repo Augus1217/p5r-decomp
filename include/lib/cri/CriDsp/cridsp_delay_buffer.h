@@ -26,6 +26,8 @@ s64 criDspAllpassFilter_Process(u64 a0, u32 a1, s64 a2, s64 a3);
 f32 criAfxDelayFilter_SetParameter(s64 a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5);
 void *criAfxReverbChannel_Reset(s64 channel);
 s64 criDspCombFilter_Process(u64 a0, u32 a1, s64 a2, s64 a3);
+extern f32 criDsp_allpass_gain HIDDEN;
+extern f32 criDsp_allpass_gain_negated HIDDEN;
 #ifdef __cplusplus
 }
 #endif

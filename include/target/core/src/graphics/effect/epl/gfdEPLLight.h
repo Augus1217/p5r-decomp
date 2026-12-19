@@ -151,6 +151,7 @@ s64 gfdEPLLightGetParameter(gfdEPLLightInstance *a0);
 void gfdEPLLightApplyKey(gfdEPLLight *pLight, gfdKeyTrack *pKey);
 void gfdEPLLightSetDirty(gfdEPLLight *pLight);
 void gfdEPLLightSetVisible(gfdEPLLight *pLight, char visible);
+extern s64(*gfdEPLLightTypeTable[5])(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

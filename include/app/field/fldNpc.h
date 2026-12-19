@@ -1452,6 +1452,15 @@ s64 fldFieldTaskFreeWorkData(gfdTask *a0);
 s64 fldNpcCtrlScriptUpdate(gfdTask *id, long double deltaTime);
 s64 fldFreeWorkDataE(gfdTask *a0);
 s32 fldNpcUpdateRotation(fldNpcRotator *a0, f32 a1);
+extern u32 FLD_NPC_TYPE_TABLE[9] HIDDEN;
+extern u32 fldNpcDefMotionRemap[5] HIDDEN;
+extern gfdRGBA rgba__fldNpc HIDDEN;
+extern collisLCylinder_t pcCylinder__fldNpc HIDDEN;
+extern s64(*syncBillBoardCharaFlagPtr)(appResrcUnit *) HIDDEN;
+extern void *fldNpcPackDstPtr HIDDEN;
+extern void *fldNpcReqHandle HIDDEN;
+extern fldNpcAxisXValue fldNpcAxisX HIDDEN;
+extern fldNpcScale_t fldNpcScale HIDDEN;
 #ifdef __cplusplus
 }
 #endif

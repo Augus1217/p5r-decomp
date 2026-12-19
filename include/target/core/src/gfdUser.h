@@ -54,6 +54,9 @@ s64 gfdUserInitialize(gfdDeviceUserConfig *a0);
 s64 gfdUserRelease(void);
 s64 gfdUserUpdate(void);
 s64 gfdEntryGetRow(s32 index);
+extern void *gfdUserHookContext HIDDEN;
+extern s64 gfdEntryTable[0] HIDDEN;
+extern fldScrCameraZoomArg gfdUserInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

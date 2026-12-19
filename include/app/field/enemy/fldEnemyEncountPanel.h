@@ -160,6 +160,8 @@ s32 fldEnemyEncountCheckNoPanel(void);
 gfdNode *fldCameraParamRelease(fldCameraParam *a0);
 s64 fldMeshTaskUpdateRelease(gfdTask *a1);
 s64 fldLmapRender(s64 a0, fldLmapDrawWork *a1);
+extern s16 shdMeshIdTable[200] HIDDEN;
+extern u32 fldLmapSpotSpriteNos[11] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

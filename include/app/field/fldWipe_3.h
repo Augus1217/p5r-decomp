@@ -59,6 +59,26 @@ void fldCaptureDraw_0(s64 a0, fldCaptureDrawArg *a1);
 gfdMesh *fldMeshCreate(fldMeshObj *a0);
 bool fldMeshIsReady(fldMeshProbe *a0);
 s32 *fldSceneSetup(fldSceneObj *a0);
+extern u32 FLD_WIPE_PALETTE_BASE[4] HIDDEN;
+extern u32 FLD_WIPE_PALETTE_ALT[4] HIDDEN;
+extern u32 FLD_WIPE_FILL_COLORS[4] HIDDEN;
+extern u32 FLD_WIPE_PARAMS_A[2] HIDDEN;
+extern u32 fldAnimDurations[2] HIDDEN;
+extern s16 FLD_WIPE_PARAMS_B[4] HIDDEN;
+extern u32 FLD_WIPE_PARAMS_C[8] HIDDEN;
+extern s32 FLD_WIPE_BLINK_TABLE[0] HIDDEN;
+extern u16 FLD_WIPE_KIND_TABLE[63] HIDDEN;
+extern u16 FLD_WIPE_KIND_TABLE_EXT[21] HIDDEN;
+extern u32 FLD_WIPE_BLEND_COLORS[12] HIDDEN;
+extern u8 FLD_WIPE_FLAGS[6] HIDDEN;
+extern u32 FLD_WIPE_RGBA_TABLE[12] HIDDEN;
+extern u32 FLD_WIPE_TRIPLE_A[3] HIDDEN;
+extern u32 FLD_WIPE_TRIPLE_B[3] HIDDEN;
+extern u64 FLD_WIPE_KIND_MAP[12] HIDDEN;
+extern u32 FLD_WIPE_SIX_VALUES[6] HIDDEN;
+extern void(*fldWipeDrawFunc)(void) HIDDEN;
+extern fldWipeTrainData_t *fldWipeTrainData HIDDEN;
+extern gfdMesh *fldWipeMesh HIDDEN;
 #ifdef __cplusplus
 }
 #endif

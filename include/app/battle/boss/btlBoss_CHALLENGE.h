@@ -20,7 +20,7 @@ public:
     virtual s64 IsReady();
     virtual s64 Update();
     virtual void Initialize(btl::Package *a1);
-    virtual s64 SortOrder(btlPackageEncountTable *pkg, btlUnitList_t *order);
+    virtual s64 SortOrder(btlPackageEncountTable *pkg, btlUnitList_t *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
     virtual void CreateFormationFilename(char *a0, btl::Package *a1);
@@ -359,3 +359,8 @@ OFFSET_ASSERT(btlParticipateListNode, pNext, 0);
 OFFSET_ASSERT(btlParticipateListNode, unk8, 8);
 OFFSET_ASSERT(btlParticipateListNode, num, 16);
 OFFSET_ASSERT(btlParticipateListNode, unk14, 20);
+
+extern "C" {
+extern const char *gameBossChallengeBeginVtbl HIDDEN;
+extern const char *btlBossNodeListVtbl HIDDEN;
+}

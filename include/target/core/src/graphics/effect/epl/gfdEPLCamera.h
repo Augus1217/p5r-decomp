@@ -161,6 +161,7 @@ void gfdEPLCameraSetParameter(gfdEPLCamera *pCamera, void *pParams);
 s64 gfdEPLCameraGetParameter(gfdEPLCameraInstance *a0);
 void gfdEPLCameraApplyKey(gfdEPLCamera *pCamera, void *pKey);
 void gfdEPLCameraSetDirty(gfdEPLCamera *pCamera);
+extern s64(*gfdEPLCameraTypeTable[5])(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

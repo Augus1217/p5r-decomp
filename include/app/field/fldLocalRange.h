@@ -39,6 +39,9 @@ extern "C" {
 fldLocalRecordTable *fldLocalGetRecordTable(void);
 fldLocalRangeTable *fldLocalGetRangeTable(void);
 fldLocalRangeList *fldLocalGetRangeList(s64 index);
+extern fldLocalRecordTable *fldLocalRecordData HIDDEN;
+extern void *fldLocalRangeData HIDDEN;
+extern void *fldLocalRangeIndex HIDDEN;
 #ifdef __cplusplus
 }
 #endif

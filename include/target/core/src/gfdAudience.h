@@ -174,6 +174,16 @@ s64 gfdNewsPaperUpdate(gfdNewsPaperTask *a0, u32 a1, char *a2, u32 a3);
 s64 gfdSocialFree(gfdTask *a0);
 void gfdDebugInfoDraw(s64 a0, gfdDebugInfo *a1);
 s64 gfdAudienceSourceSet(gfdAudienceCtx *a0, gfdAudienceSource *a1);
+extern const char *gfdAudienceClassName;
+extern const char *gfdAudienceRoleName;
+extern const char *GFD_DEBUG_INFO_LABELS[11] HIDDEN;
+extern const char *GFD_DEBUG_INFO_TITLES[11] HIDDEN;
+extern void *gfdAudienceState HIDDEN;
+extern void *gfdAudienceDrawState HIDDEN;
+extern void *gfdAudienceNetworkEntry HIDDEN;
+extern void *gfdAudienceNetworkEntryHandler HIDDEN;
+extern void *subBackSwitchName HIDDEN;
+extern void *subBackSwitchEntries HIDDEN;
 #ifdef __cplusplus
 }
 #endif

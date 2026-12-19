@@ -886,6 +886,23 @@ void cmpStatusDetailUpdate(cmpPersonaMouseWork *a1, cmpStatusDetailState *a2);
 #else
 void cmpStatusDetailUpdate(void *a1, cmpStatusDetailState *a2);
 #endif
+extern f32 cmpListMenuParamTable[8] HIDDEN;
+extern u32 CMP_LINEUP_POSES[96] HIDDEN;
+extern u16 cmpSeqSetupTable[136] HIDDEN;
+extern u8 CMP_MESH_SLOT_MAP[8] HIDDEN;
+extern s16 cmpStatusShortTableA[6] HIDDEN;
+extern s16 cmpStatusShortTableB[6] HIDDEN;
+extern const char *cmpSystemSeqStoryTypeName;
+extern s64 cmpSystemSeqStoryDesc[2];
+extern const char *cmpEquipNameTable[11] HIDDEN;
+extern const char *cmpStoryTitleTable[11] HIDDEN;
+extern f32 cmpEquipDetailQuadUv[8] HIDDEN;
+extern f32 cmpEquipDetailRectColorA[8] HIDDEN;
+extern f32 cmpEquipDetailRectColorB[8] HIDDEN;
+extern s64 cmpSkillObjectVtblInfo[2];
+extern f32 cmpSystemCurveKeys[40] HIDDEN;
+extern f32 cmpCurvePoints[20] HIDDEN;
+extern void *cmpSystemSeqStoryTypeInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

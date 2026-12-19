@@ -751,6 +751,15 @@ gfdIm2DVertex *cmpFrameOutlineVertexSet(gfdIm2DVertex *a1, s32 *a2, s64 a3, u32 
 f32 cmpDrawPersonaEntry(u32 a0, u8 a1, u32 a2, u8 a3, char a4, char a5, char a6, char a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void cmpCardDrawSprite(cmpPersonaCard *a0, u32 a1, u8 a2, char a3, f32 a4, f32 a5, long double a6, f32 a7, f32 a8);
 void cmpPersonaListDrawFrame(fldCameraTarget *a0, u32 a1, s32 a2, s32 a3, u32 a4, u8 a5, f32 a6, f32 a7, f32 a8);
+extern f32 cmpPersonaViewPos[8] HIDDEN;
+extern f32 cmpLayoutOffsets[12] HIDDEN;
+extern s32 cmpFrameStyleIndexTable[31] HIDDEN;
+extern s32 cmpRankStyleIndexTable[11] HIDDEN;
+extern cmpQuadBaseRectPair cmpQuadBaseRect HIDDEN;
+extern cmpQuadCornerX2Pair cmpQuadCornerX2 HIDDEN;
+extern cmpQuadCornerX3Pair cmpQuadCornerX3 HIDDEN;
+extern cmpQuadCornerX4Pair cmpQuadCornerX4 HIDDEN;
+extern cmpQuadCornerY4Pair cmpQuadCornerY4 HIDDEN;
 #ifdef __cplusplus
 }
 #endif

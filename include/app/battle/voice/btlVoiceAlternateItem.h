@@ -38,3 +38,7 @@ public:
     virtual void OnBattleEnd();
 };
 SIZE_ASSERT(btlVoiceAlternateItem, 56);
+
+extern "C" {
+extern u32 GAME_BTL_VOICE_CHARA_Z_IDLE_IDS[4] HIDDEN;
+}

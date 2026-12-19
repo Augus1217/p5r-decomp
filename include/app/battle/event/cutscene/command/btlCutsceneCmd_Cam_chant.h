@@ -81,3 +81,7 @@ typedef struct btlScopeNode_tag
 SIZE_ASSERT(btlScopeNode, 16);
 OFFSET_ASSERT(btlScopeNode, vftable, 0);
 OFFSET_ASSERT(btlScopeNode, pPrev, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitRotData HIDDEN;
+}

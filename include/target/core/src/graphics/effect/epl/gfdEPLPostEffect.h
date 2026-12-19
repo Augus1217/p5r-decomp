@@ -803,6 +803,7 @@ s64 gfdEPLPostEffectGetValue(gfdEPLPostEffectRef *a0);
 void gfdEPLPostEffectApplyKey(gfdEPLPostEffect *pPostEffect, gfdKeyTrack *pKey);
 void gfdEPLPostEffectSetDirty(gfdEPLPostEffect *pPostEffect);
 u32 gfdEPLRandStep(u32 *seed);
+extern void(*gfdEPLPostEffectTypeTable[10])(u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

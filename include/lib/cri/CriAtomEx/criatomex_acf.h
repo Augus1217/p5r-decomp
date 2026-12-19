@@ -14,6 +14,9 @@ s64 criAtomEx_RegisterAcfData(s64 a0, s64 a1, s64 a2, u32 a3);
 s32 criAtomEx_LoadAcf(s64 a0, s64 *a1, u32 *a2);
 s32 criAtomEx_LoadAcfData(CriFsBinderHnObjTag *a0, char *a1, void *a2, s32 a3, u64 *a4, s32 *a5, u64 *a6, u32 *a7);
 s32 criAtomEx_RegisterAcf(void);
+extern s32 criAtomEx_numBuses HIDDEN;
+extern s32 criAtomEx_acfState HIDDEN;
+extern u8 *criAtomEx_acfData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

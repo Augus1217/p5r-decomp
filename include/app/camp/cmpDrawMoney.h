@@ -407,6 +407,12 @@ s32 fclCmpMoneyDrawIsEnded(void);
 void fclMoneyPanelDraw(s64 a0, fclMoneyPanelState *a1);
 s64 fclMoneyPanelUpdate(gfdTask *a1);
 s64 fclMoneyPanelDestroy(gfdTask *a0);
+extern fclMoneyPanelDrawData_t fclMoneyPanelDrawData HIDDEN;
+extern u32 CMP_ITEM_SPRITE_IDS[3] HIDDEN;
+extern u32 CMP_ITEM_SPRITE_IDS_B[3] HIDDEN;
+extern u32 CMP_ITEM_SPRITE_IDS_A[3] HIDDEN;
+extern void(*cmpDrawOtCallback)(s64, void *) HIDDEN;
+extern void(*fclMoneyPanelDrawFunc)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

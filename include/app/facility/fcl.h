@@ -13,6 +13,7 @@ void fclBGModelStart(gfdTask *parent, u16 major, u16 minor);
 s32 fclBGModelProc(gfdTask *id, f32 deltaTime);
 void fclBGModelDel(gfdTask *id);
 s32 fclCheckBgModelReady(void);
+extern _ctbHandle_t *fclDrawColorTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

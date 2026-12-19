@@ -70,3 +70,7 @@ typedef struct btlCutsceneUnitColorRunResource_tag
 SIZE_ASSERT(btlCutsceneUnitColorRunResource, 646);
 OFFSET_ASSERT(btlCutsceneUnitColorRunResource, unk0, 0);
 OFFSET_ASSERT(btlCutsceneUnitColorRunResource, resourceId, 644);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitColorVtblRef HIDDEN;
+}

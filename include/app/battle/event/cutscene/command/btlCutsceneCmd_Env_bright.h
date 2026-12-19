@@ -88,4 +88,6 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Env_brightImmediate, m_unk61, 97);
 
 extern "C" {
 s64 btlCutsceneResetSlotPair(void *a0, s64 *a1);
+extern const char *btlCutsceneCmdUnitFaceData HIDDEN;
+extern const char *btlUnitFlagVtableBase HIDDEN;
 }

@@ -16,7 +16,7 @@ public:
     virtual void PhaseBeginning(btl::Package *a0);
     void ActionPrepare(s64 a0, btlBossActionPrepare *a1);
     s64 ActionAIStart(btlBossPackageCamera *a0, btl::CameraController *a1);
-    s64 ActionFinish(btl::Package *pkg, btlBossOrder *order);
+    s64 ActionFinish(btl::Package *pkg, btlBossOrder *a1);
     bool ActionReinforcement(s64 a0, btlBossActionData *a1);
     void ActionEndTurn(btl::Package *a0);
     bool IsOwnEnemy(btl::Package *pkg);
@@ -232,3 +232,7 @@ OFFSET_ASSERT(btlBossUnitLink, pTargetLink, 176);
 OFFSET_ASSERT(btlBossUnitLink, pCamera, 184);
 OFFSET_ASSERT(btlBossUnitLink, unkc0, 192);
 OFFSET_ASSERT(btlBossUnitLink, timer, 544);
+
+extern "C" {
+extern const char *btlBossEvent317VtableRef HIDDEN;
+}

@@ -37,6 +37,7 @@ void fldSkySetBlendType(s32 type);
 gfdTask *fldSkyFilterInitRead(gfdTask *parent);
 s64 fldSkyCheckReady(void);
 void filterDrawOT_callback(void *data, fldSkyGrid *a1);
+extern gfdTask *fldSkyData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

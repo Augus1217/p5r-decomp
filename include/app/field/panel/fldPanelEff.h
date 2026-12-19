@@ -401,6 +401,12 @@ void fldPanelResetVisibleState(gfdTask *task);
 gfdTask *fldPanelTaskMarkEnd(gfdTask *result);
 void fldFreeBufferAndSelfB(fldPanelBuffer *a0);
 void fldObjAnimSetMeshVisible(fldLocalListLeft *a0);
+extern s32 fldDataMmtEffTableA[0] HIDDEN;
+extern s32 fldDataMmtEffTableC[0] HIDDEN;
+extern f32 fldDataMmtEffColor[4] HIDDEN;
+extern u8 fldDataMmtEffParam[88] HIDDEN;
+extern void(*fldPanelMmtEffDrawFunc)(void) HIDDEN;
+extern void *fldPanelStampBTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -65,4 +65,5 @@ OFFSET_ASSERT(btlCutscenePosUnitNode, pLink, 32);
 
 extern "C" {
 void btlCutsceneCmdDestructUnitList(btl::event::CutsceneCmd_Unit_state *a0);
+extern const char *btlCutsceneCmdCamCharaGotoVtblRef HIDDEN;
 }

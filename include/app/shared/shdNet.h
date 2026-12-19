@@ -173,6 +173,8 @@ s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1);
 s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1);
 s64 shdSprHandleCreate(s64 a1);
 s64 btlPersonaStatusFill(datPersonaWork *a0, u64 a1, btlPersonaStatusParam *a2, u64 a3);
+extern void *shdNetScrTask HIDDEN;
+extern shdNetworkHandleSlot shdSprHandleSlot HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -213,6 +213,7 @@ s32 fldScrGmcTenkeySync(void);
 s64 fldTenkeyCtrlEntry(s64 a1, s64 a2, s64 a3);
 void fldTenkeyEnd(void);
 gfdTask *fldSmpEventTaskStart(void);
+extern u32 FLD_SCR_MOTION_ID_TABLE[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

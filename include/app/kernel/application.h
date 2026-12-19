@@ -29,6 +29,7 @@ s64 appOnIdle(s64 a1, s64 a2, long double a3, long double a4);
 void appShutdown(void *arg);
 s64 appCaptureLockUpdate(void);
 s64 appCaptureLockClear(void);
+extern f32 appFrameTimeAccum HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -458,6 +458,12 @@ OFFSET_ASSERT(nxCoreCommon, freeSize, 2976);
 OFFSET_ASSERT(nxCoreCommon, unkba8, 2984);
 OFFSET_ASSERT(nxCoreCommon, pSyncNode, 3000);
 
+extern "C" {
+extern needleDeviceCoreConfig needleDeviceCore;
+extern needleFramePoolState_t needleFramePoolState;
+extern void *nxNvnQueueFinishSlot;
+}
+
 namespace hh { namespace needle { s32 AllocDynamicBuffer(needleBufferPool *a0, s32 a1, needleBufferRange *a2, u64 *a3); } }
 namespace hh { namespace needle { s32 nxGfxRenderDeviceInit(needleDeviceInit *a0, s64 a1, needleDeviceParams *a2); } }
 namespace hh { namespace needle { s64 DeviceCollectFreedMemory(needleDeviceMemory *a0); } }

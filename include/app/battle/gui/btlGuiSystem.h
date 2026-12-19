@@ -53,4 +53,5 @@ OFFSET_ASSERT(btlGuiSystemEntry, enabled, 13);
 extern "C" {
 void btlSetFlagD(btlGuiSystemEntry *entry);
 void btlSetFlagC(btlGuiResultPanel *panel);
+extern const char *btlGuiSystemVtblRef HIDDEN;
 }

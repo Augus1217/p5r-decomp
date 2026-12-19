@@ -234,6 +234,12 @@ s32 subSaveDataLoadIsDone(fldSaveDataLoadRef *a0);
 s32 appTitleSaveLoadSequenceUpdate(appTitleSaveLoadSeq *a0, gfdTask *a1, f32 a2);
 s64 itfBuildStaffRollTable(void *a1);
 s64 j_gfdMemFree_18(s64 a1);
+extern u32 fldStaffRollMenuSprIds[4] HIDDEN;
+extern fldQuadFrameIndex fldQuadFrameIndices HIDDEN;
+extern const char *fldStaffRollMenuTitleTexts[11] HIDDEN;
+extern const char *fldStaffRollMenuSubTexts[11] HIDDEN;
+extern const char *fldStaffRollMenuTitleTextsAlt[7] HIDDEN;
+extern const char *fldStaffRollMenuSubTextsAlt[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

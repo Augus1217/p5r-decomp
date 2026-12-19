@@ -121,6 +121,9 @@ s64 gameSaveSystemExtWrite(s64 a1, s64 a2, s64 a3);
 void gameSaveSystemExtSwap(u32 *a0);
 s64 gameSaveSystemExtRead(s64 a1, s64 a2, s64 a3);
 s64 gameSaveTableWrite(s64 a1, s64 a2, s64 a3);
+extern fldGameSaveHeader gameSaveHeader HIDDEN;
+extern fldGameSaveSystem gameSaveSystem HIDDEN;
+extern u16 fldProcOptionTable[318] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

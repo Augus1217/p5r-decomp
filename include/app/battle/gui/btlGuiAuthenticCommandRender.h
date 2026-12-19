@@ -261,6 +261,10 @@ s64 btlGuiAuthenticCommandRenderList(btlAuthenticCommandListWork *a0, s64 a1);
 void btlGuiAuthenticCommandRenderEffectList(btlAuthenticCommandDraw *a0, s64 a1);
 void btlGuiAuthenticCommandRenderGauge(btlAuthenticCommandDraw *a0, btlAuthenticCommandDrawState *a1);
 f32 btlGuiAuthenticCommandGetSpriteWidth(s64 a0, btlAuthenticCommandDrawState *a1, s32 a2);
+extern u32 btlAuthenticCommandSpriteIds[3] HIDDEN;
+extern u32 btlAuthenticCommandGaugeColors[3] HIDDEN;
+extern btlGuiAuthenticCommandPanelEntry btlAuthenticCommandLayout HIDDEN;
+extern u32 btlAuthenticCommandEffectColors[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

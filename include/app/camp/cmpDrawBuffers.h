@@ -315,6 +315,8 @@ void cmpQuadBufferFlush(cmpQuadRenderBatch *a0, u32 a1);
 s64 wpeSplineCreate(s64 a1, s64 a2);
 void wpeFreeBuffers(void **a1);
 s64 wpeSplineGetPoint(wpeSplinePoint *a0, fldVec2Dir *a1, wpeSplineData *a2, f32 a3);
+extern cmpBuffers *cmpBuffersHead HIDDEN;
+extern void *cmpBuffersTail HIDDEN;
 #ifdef __cplusplus
 }
 #endif

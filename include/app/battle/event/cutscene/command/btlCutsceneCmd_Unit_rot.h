@@ -34,3 +34,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rot, m_EntryNum, 112);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rot, m_unk74, 116);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rot, m_RotDeg, 120);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rot, m_unk7c, 124);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitAreaYawVtblRef HIDDEN;
+}

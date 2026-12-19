@@ -11,6 +11,11 @@ s64 j_nxHidFinalize(void);
 s64 gfdPadSnapshotSave(void);
 s64 gfdPadSnapshotRestore(void);
 void gfdPadUpdate(void);
+extern gameCallbackSlotValue gfdPadDigitalTrigger_ptr HIDDEN;
+extern fclNameEntryGlyphCode gfdPadDigitalPress_ptr HIDDEN;
+extern void *gfdPadSnapshotPtr HIDDEN;
+extern u16 gfdPadDigitalPress[2] HIDDEN;
+extern scrPadPressSnapshot gfdPadPressSnapshot;
 #ifdef __cplusplus
 }
 #endif

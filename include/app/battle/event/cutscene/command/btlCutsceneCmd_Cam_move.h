@@ -135,4 +135,6 @@ OFFSET_ASSERT(btlCutsceneCmdUnitRotPosWork, vecZ, 248);
 
 extern "C" {
 void btlCutsceneSetCameraView(s64 a0, btlCutsceneCmdUnitRotPosWork *a1, btlCameraTargetPosition *a2, btlCameraTargetPosition *a3);
+extern f32 *gameCutsceneOffsetScale HIDDEN;
+extern const char *btlCutsceneCmdUnitCommandName HIDDEN;
 }

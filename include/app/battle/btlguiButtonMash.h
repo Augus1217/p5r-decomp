@@ -188,4 +188,5 @@ OFFSET_ASSERT(btlGuiButtonMashLayout, unk8c, 140);
 
 extern "C" {
 gfw::Actor *btlCommandPanelDraw2D(f32 a1, f32 a2, f32 a3, long double a4, s64 a5, btlGuiButtonMashDrawContext *a6, char a7, char a8);
+extern const char *btlGuiButtonMashVtblRef HIDDEN;
 }

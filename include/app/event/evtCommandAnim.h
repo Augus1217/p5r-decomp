@@ -173,6 +173,7 @@ s64 evtLoadByteState(evtCmdWork *a0, void *a1, s64 a2);
 void evtMiscWriteMoveRecord(void *a0, evtMiscMoveRecordParam *a1, u8 a2);
 s64 evtSetAssetVisible(evtModelCommand *a0);
 void evtClearCmdWork(s64 a0, evtCmdWork *a1);
+extern u32 g_EvtCmd_InterpParam[4];
 #ifdef __cplusplus
 }
 #endif

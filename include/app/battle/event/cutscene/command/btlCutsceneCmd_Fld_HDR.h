@@ -164,4 +164,6 @@ OFFSET_ASSERT(btlCutsceneSlotFState, unk83c, 2108);
 
 extern "C" {
 btlCutsceneSlotFState *btlCutsceneResetSlotSingle(s64 a1, btlCutscenePackageLists **a2);
+extern const char *btlCutsceneCmdUnitTargetName HIDDEN;
+extern const char *btlCutsceneCmdUnitHelperData HIDDEN;
 }

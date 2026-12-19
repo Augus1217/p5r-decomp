@@ -175,3 +175,7 @@ typedef struct needleTlsfSplitBlock_tag
 } needleTlsfSplitBlock;
 SIZE_ASSERT(needleTlsfSplitBlock, 8);
 OFFSET_ASSERT(needleTlsfSplitBlock, sizeFlags, 0);
+
+extern "C" {
+extern const char *needleTlsfHeapName;
+}

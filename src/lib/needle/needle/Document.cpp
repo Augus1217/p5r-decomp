@@ -16,9 +16,9 @@ s64 hh::needle::Document::CreateChild(void*)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 hh::needle::Document::Matches(void *a0)
+bool hh::needle::Document::Matches(void *a0)
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle8Document7MatchesEPv);

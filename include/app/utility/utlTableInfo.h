@@ -224,6 +224,11 @@ sub_F35064_ret_t *utlGetAllocatorRoot(void);
 void utlUserWorkSet(s64 a0);
 cmpTlsAllocator *utlGetTlsContext(void);
 s64 utlTlsSlotInit(void);
+extern void(*utlHeapScopeVtbl[4])(void) HIDDEN;
+extern utlSlotFadeHandle gameHeapHolderPtr HIDDEN;
+extern s64(*utlTlsRegisterFunc)(s64 *) HIDDEN;
+extern void *nxOsHeapHolderPtr HIDDEN;
+extern void *utlAllocatorRoot HIDDEN;
 #ifdef __cplusplus
 }
 #endif

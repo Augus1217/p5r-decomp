@@ -418,6 +418,11 @@ OFFSET_ASSERT(sub_1068590_ret_t, unk218, 536);
 
 extern "C" {
 s64 j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j(s64 *a1, sub_1068590_ret_t **a2, gameDeviceRenderDisplayParams *a3, s64 *a4, u32 a5);
+extern u8 needleDisplayFlags[8] HIDDEN;
+extern const char *needleTextureFormatTable HIDDEN;
+extern const char *needleTextureSizeTable HIDDEN;
+extern s64 *s_pCurrentTarget HIDDEN;
+extern void *s_pLastTarget;
 }
 
 namespace hh { namespace needle { bool CompareDepthLess(needleSize16 *a0, needleSize16B *a1); } }

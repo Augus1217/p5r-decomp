@@ -263,6 +263,7 @@ char btlResultExitFadeCheckEnd(void);
 f32 btlResultGetStringScale(void);
 void btlResultRenderFade(__n128 a0, void *a1, btlResultDetailDrawParam *a2);
 void btlResultExitFadeDrawCallback(void *pData, void *pUserdata);
+extern btlResultPakRef btlResultPakPath HIDDEN;
 #ifdef __cplusplus
 }
 #endif

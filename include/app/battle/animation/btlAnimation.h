@@ -909,6 +909,8 @@ u64 *btlAnimationClampMove(u64 *a0, u64 a1, void *a2, void *a3);
 #endif
 u32 *btlAnimationPlayRandom(btlAnimationTarget *a0, btlAnimPlayback *a1, long double a2);
 u32 *btlAnimationPlayPathMove(btlAnimRequest *a0, btlAnimPlayback *a1, long double a2);
+extern const char *btlAnimationVtblRef HIDDEN;
+extern const char *btlAnimationNodeListVtblRef HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -104,6 +104,10 @@ s32 fclBankManagerGetCurrentUnitId(void);
 s64 fclBankManagerUpdateIconPos(itfBankManagerIcon *a0);
 s64 fclBankManagerAddChild(void *a1, s64 a2);
 s32 fclBankManagerPruneChildren(itfBankManagerIconChildren *a1);
+extern u16 FCL_BANK_MANAGER_RECORD_TABLE[4] HIDDEN;
+extern u32 itfBustupFlagTable[3] HIDDEN;
+extern void *(*fclBankManagerTaskProc)(gfdTask *, f32) HIDDEN;
+extern ilist_s *fclBankManager HIDDEN;
 #ifdef __cplusplus
 }
 #endif

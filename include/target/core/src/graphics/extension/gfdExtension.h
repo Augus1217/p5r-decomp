@@ -120,6 +120,7 @@ s64 j_gfdChipFree_1(s64 a1);
 u32 *gfdExtensionPairCreate(gfdExtensionPair *a0, u32 a1, char *a2, u32 a3);
 s64 gfdExtensionValueRead(gfdStream *a1);
 s64 gfdExtensionValueWrite(gfdStream *a1, gfdExtensionValue *a2);
+extern void(*gfdExtensionFuncTable[36])(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

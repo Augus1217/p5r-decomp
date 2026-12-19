@@ -2090,6 +2090,17 @@ void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *a0);
 s32 cldHigawariCalcCellPositions(f32 *pOutX, f32 *pOutY, fldModelInfo *pInfo, f32 scrollX, f32 scrollY);
 void cldHigawariUpdateDayCells(cldHigawariWork *a0);
 void cldSceneDraw(s64 a0, cldSceneDrawTaskParam *a1);
+extern u32 cldStarColorTable[4] HIDDEN;
+extern u32 cldSparkleSpawnTable[72] HIDDEN;
+extern f32 cldOffsetTable[84] HIDDEN;
+extern f32 cldSceneParamTable[22] HIDDEN;
+extern f32 cldNumberScaleTable[7] HIDDEN;
+extern u32 cldNumberKindTable[17] HIDDEN;
+extern f32 cldHigawariCellXTable[10] HIDDEN;
+extern f32 cldHigawariCellYTable[11] HIDDEN;
+extern u64 cldSparklePositionTable[10] HIDDEN;
+extern cldDayChangeData_t cldDayChangeData HIDDEN;
+extern cldCursorPos cldScreenOffset HIDDEN;
 #ifdef __cplusplus
 }
 #endif

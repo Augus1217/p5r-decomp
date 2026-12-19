@@ -154,6 +154,14 @@ void fldResultViewDrawLabel(fldResultView *a0, u8 a1, long double a2, f32 a3);
 s64 fldDrawEntryIcon(fldResultView *a0, fldEntryView *a1, s32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
 s64 fldDrawLabelText(fldResultView *a0, fldLabelItem *a1, u8 a2, s64 a3, s64 a4, f32 a5, f32 a6);
 s64 fldPanelMypShortCutStart(gfdTask *a0);
+extern f32 fldSlotOffsets[14] HIDDEN;
+extern f32 fldEntryAnimTable[588] HIDDEN;
+extern const char *fldRankSpriteNames[3] HIDDEN;
+extern s64(*fldLabelDrawFnMode7)(u32, u32, char, char, f32, f32, f32, f32, f32, s64, u8, char *, s64, s64, f32 *, f32 *) HIDDEN;
+extern s64(*fldLabelDrawFnAlt)(u32, f32, f32, long double, f32, s64, char, char, s64, s64, char *, s64, s64, f32 *, f32 *) HIDDEN;
+extern s64(*fldLabelDrawFnMode8)(u32, u32, char, u8, f32, f32, long double, f32, f32, s64, u8, char *, s64, s64, f32 *, f32 *) HIDDEN;
+extern s64(*fldLabelDrawFnDefault)(u32, u32, char, u8, f32, f32, long double, f32, f32, s64, u8, char *, s64, s64, f32 *, f32 *) HIDDEN;
+extern s64(*fldLabelDrawFnMode9)(u32, u32, char, u8, f32, f32, long double, f32, f32, s64, u8, char *, s64, s64, f32 *, f32 *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

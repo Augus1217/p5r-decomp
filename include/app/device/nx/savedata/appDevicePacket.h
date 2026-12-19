@@ -114,4 +114,5 @@ s64 appDeviceUpdateIfReady(appDeviceObject *a0);
 s32 appDevicePackBuffer(appDevicePacket *a0, appDeviceCallWriter *a1);
 s32 appSaveDataReadV45(s64 a0, appSaveReadState *a1);
 s64 appDeviceExportRecord(appExportRecordWriter *a0, u32 *a1);
+extern s64(*appSaveDataReadFuncV45)(void *, u32 *) HIDDEN;
 }

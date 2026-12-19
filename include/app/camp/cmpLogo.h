@@ -54,6 +54,8 @@ void gfdSceneSyncExportCamera(gfdSceneSyncExportCameraContext *a0);
 void gameMovieCreate(gameMovieArg_t *a0);
 s64 gameMovieTaskStart(gfdTask *a0, s32 a1, s16 a2);
 s64 gameMovieTaskUpdate(gfdTask *a0);
+extern const char *gameMovieDrawNameRef;
+extern void *s_CmpLogoTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

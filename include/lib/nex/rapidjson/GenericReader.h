@@ -132,3 +132,8 @@ OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pOwnAllocator, 8);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pBegin, 16);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pTop, 24);
 OFFSET_ASSERT(nn::nex::rapidjson::internal::Stack, m_pEnd, 32);
+
+extern "C" {
+extern s64(*netShutdownCallbackA)(s64);
+extern s64(*netShutdownCallbackB)(s64);
+}

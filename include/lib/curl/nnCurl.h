@@ -12,6 +12,8 @@ s32 nnCurlShim_fputs(char *a0, FILE *a1);
 s32 nnCurlShim_fflush(FILE *a0);
 s32 nnCurlShim_vfprintf(FILE *a0, char *a1, void *a2);
 s32 nnCurlShim_fclose(FILE *a0);
+extern void *gfdDebugStderr HIDDEN;
+extern void *needleDebugPrintStream HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -537,6 +537,13 @@ u32 *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *a0);
 void cmpUiAnimSetFade(gfdUiAnimDrawWork *a0, u16 a1, u8 a2, f32 a3, f32 a4);
 u32 j_gfdDeviceGetWidthA(void);
 s64 j_gfdDeviceGetHeight(void);
+extern u32 cmpTitleMenuBindCodesA[3] HIDDEN;
+extern u32 cmpTitleMenuBindCodesB[3] HIDDEN;
+extern const char *cmpTitleMenuBindNames[3];
+extern const char *cmpPressAnySkipBindNames[3] HIDDEN;
+extern f32 gfdUiAnimQuadTableA[8] HIDDEN;
+extern f32 gfdUiAnimQuadTableB[8] HIDDEN;
+extern char cmpPressAnyOptionLabel0[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

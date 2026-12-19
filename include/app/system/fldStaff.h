@@ -54,6 +54,11 @@ void itfDlcNoticeInitInputBinding(itfDlcNoticeBase *a0);
 s64 fldNotifyWindowCreate(void);
 s64 itfDlcNoticeTaskUpdate(gfdTask *a0);
 s64 fldStaffRollMenuTaskDestroy(gfdTask *a0);
+extern void *itfFullscreenBindingName HIDDEN;
+extern void *itfConfirmBindingName HIDDEN;
+extern void *itfConfirmBindingKeys HIDDEN;
+extern void *itfCancelBindingName HIDDEN;
+extern void *itfCancelBindingKeys HIDDEN;
 #ifdef __cplusplus
 }
 #endif

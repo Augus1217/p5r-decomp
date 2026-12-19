@@ -532,6 +532,7 @@ s64 fldMapFindFarthestCell(u64 a0, _VmathVector3 *a1, u64 a2);
 s64 fldMapFindRoute(s64 a0, _VmathVector3 *a1);
 fldMapCellEntry *fldMapGetCellNode(void *a0, u8 a1, u8 a2, u8 a3);
 void fldMapFloodFill(u8 *walls, u16 *dist, fldMapCell *cell, s32 step);
+extern f32 fldMapPartsSizeTable[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

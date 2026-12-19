@@ -474,4 +474,5 @@ void nxNetStubNop(void);
 u64 *netDataStoreRatingParamListAssign(netDataStoreRatingList *a0, u64 *a1);
 void netMapNodeFree(s64 result, nn::nex::MemoryManager **********a1);
 char *netRankingEntryTableGet(s32 a1);
+extern s32 NET_DATASTORE_WCHAR_GAMEDATA[9] HIDDEN;
 }

@@ -34,3 +34,7 @@ OFFSET_ASSERT(btl::event::CutsceneData, m_fWaitTime, 1040);
 OFFSET_ASSERT(btl::event::CutsceneData, m_fEndTime, 1044);
 OFFSET_ASSERT(btl::event::CutsceneData, m_sFilename, 1048);
 OFFSET_ASSERT(btl::event::CutsceneData, m_sFilePath, 1056);
+
+extern "C" {
+extern const char *btlCutsceneDataClassPtr HIDDEN;
+}

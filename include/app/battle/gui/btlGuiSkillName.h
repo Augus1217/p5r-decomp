@@ -97,3 +97,8 @@ OFFSET_ASSERT(btl::SkillName, m_DisappearTime, 216);
 OFFSET_ASSERT(btl::SkillName, m_Index, 220);
 OFFSET_ASSERT(btl::SkillName, m_pPlgHandle, 224);
 OFFSET_ASSERT(btl::SkillName, unke8, 232);
+
+extern "C" {
+extern const char *btlGuiSkillNameVtblRef HIDDEN;
+extern const char *btlGuiMessageUIVtblRef HIDDEN;
+}

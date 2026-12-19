@@ -77,6 +77,19 @@ s32 cmmMemoryGameGetState(void);
 void fldDrawHudOverlay(s64 a0, fldHudDrawWork *a1);
 long double cmmMemoryKeyframeEvaluate(char *a0, s64 a1, u16 a2, f32 a3);
 s64 fldBattingTaskUpdate(s64 a0, f32 a1);
+extern char fldMinigameStringTable[34] HIDDEN;
+extern fldMinigameParamRecord fldMinigameParamTable HIDDEN;
+extern fldMinigameLayoutRecord fldMinigameLayoutTable HIDDEN;
+extern fldMinigameMessageEntry fldMinigameMessageTable HIDDEN;
+extern fldMinigameResource fldMinigameResourceTable HIDDEN;
+extern u32 fldMinigameFileTable[4] HIDDEN;
+extern u32 fldHudSpriteIds[7] HIDDEN;
+extern u32 fldHudDigitSpritesLarge[10] HIDDEN;
+extern u32 fldHudDigitSpritesSmall[10] HIDDEN;
+extern f32 fldBattingParamTable[3] HIDDEN;
+extern f32 fldBattingStringTable[3] HIDDEN;
+extern u64 fldFishingParamTable[5] HIDDEN;
+extern void *cmmMemoryGameTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

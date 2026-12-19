@@ -39,3 +39,7 @@ public:
 SIZE_ASSERT(btlGuiRushInstance, 32);
 OFFSET_ASSERT(btlGuiRushInstance, m_unk10, 16);
 OFFSET_ASSERT(btlGuiRushInstance, m_pRes, 24);
+
+extern "C" {
+extern const char *btlGuiSystemVtable HIDDEN;
+}

@@ -30,18 +30,18 @@ OFFSET_ASSERT(btlArg0Value, value, 48);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 btlStubFalseA(void);
+s32 btlStubFalseA(void);
 s64 btlStubTrueA(void);
 s64 btlStubTrueB(void);
 s64 btlArg0SetValue(btlActionSkillData *a0, s32 a1);
 s64 btlArg0GetValue(btlArg0Value *a0);
-s64 btlStubFalseB(void);
-s64 btlStubFalseC(void);
+s32 btlStubFalseB(void);
+s32 btlStubFalseC(void);
 void btlStubVoidA(s64 a0);
-s64 btlStubFalseD(void);
+s32 btlStubFalseD(void);
 void btlStubVoidB(s64 a0);
-s64 btlStubFalseE(void);
-u16 btlTruncToU16(s32 a1, u16 value);
+s32 btlStubFalseE(void);
+u32 btlTruncToU16(s32 a1, u16 value);
 #ifdef __cplusplus
 }
 #endif

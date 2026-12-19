@@ -199,6 +199,7 @@ s64 gfdDevAbortStub(s64 a1);
 s64 gfdDeviceUserListIntrosort(void *a0, char *a1);
 s64 gfdDeviceUserListSort4(gfdDeviceUserSortList *a0, gfdDeviceUserSortValue *a1, gfdDeviceUserSortValue *a2, gfdDeviceUserSortValue *a3);
 bool gfdDeviceUserListInsertionSortIncomplete(gfdDeviceUserSortList *a0, s64 *a1);
+extern gfdDeviceUserList *gfdDeviceUserState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

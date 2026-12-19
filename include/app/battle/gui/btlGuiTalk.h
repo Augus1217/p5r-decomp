@@ -444,3 +444,8 @@ OFFSET_ASSERT(btlGuiTalkTargetParam, pVtbl, 0);
 OFFSET_ASSERT(btlGuiTalkTargetParam, pNode, 8);
 OFFSET_ASSERT(btlGuiTalkTargetParam, pNext, 16);
 OFFSET_ASSERT(btlGuiTalkTargetParam, pTargetList, 24);
+
+extern "C" {
+extern s32 btlGuiTalkMajorIdTable[10] HIDDEN;
+extern const char *btlGuiTalkVtblRef HIDDEN;
+}

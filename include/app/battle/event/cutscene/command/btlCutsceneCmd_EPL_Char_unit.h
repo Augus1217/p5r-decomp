@@ -23,3 +23,7 @@ public:
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_EPL_Char_unit, 232);
 OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_Char_unit, m_unkb0, 176);
+
+extern "C" {
+extern const char *btlCutsceneEplCharHelperVtbl HIDDEN;
+}

@@ -480,6 +480,7 @@ s64 fldDngCellCheckSameColumnAfter(s64 a1, s64 a2, s64 a3, s64 a4);
 s32 fldDngCellCalcOpenEdges(fldDngCellStepWork *a0, fldDngCellStepInfo *a1);
 s32 fldDngTileCheckLinkAdjacent(fldDngTileLinkWork *a0, s64 a1, s64 a3, s64 a4);
 s32 appResrcSelectTboxItemSlot(s64 a1, s64 a2);
+extern fldDngFloor fldDngFloorData;
 #ifdef __cplusplus
 }
 #endif

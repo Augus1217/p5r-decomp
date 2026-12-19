@@ -27,6 +27,8 @@ gfdDeviceShaderFragment *gfdDeviceShaderFragmentCreate(gfdShaderID *id, void *pS
 void *gfdDeviceShaderFragmentCreate(gfdShaderID *id, void *pSource, s32 flags);
 #endif
 s64 j_needleReleaseRef(s64 a1);
+extern void *gfdShaderStateVertex HIDDEN;
+extern void *gfdShaderStateFragment HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -10,6 +10,7 @@ void datGlobalChallengeInit(void);
 void datGlobalSetChallengeMax(u32 id, u32 value);
 u32 datGlobalGetChallengeValue(u32 id);
 void datGlobalSetChallengeFlag(u32 id, u16 flag);
+extern u32 datGlobalChallengeCount[9] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

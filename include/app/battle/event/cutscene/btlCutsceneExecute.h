@@ -223,4 +223,9 @@ OFFSET_ASSERT(btlToolCameraEditorHelpList, pDeleter, 40);
 extern "C" {
 void btlEventCmdDataSetup(btlEventCmdData *a0, s64 a1);
 void btlEventCmdListClear(gfw::SmartPointer_btl::GuiTalk_ *a0);
+extern const char *btlToolCameraEditorNil HIDDEN;
+extern const char *btlCutsceneCmdListClassPtr HIDDEN;
+extern const char *s_btlCutsceneExecuteClassDesc HIDDEN;
+extern const char *s_btlCutsceneExecuteListType HIDDEN;
+extern const char *btlEventCmdListVtbl HIDDEN;
 }

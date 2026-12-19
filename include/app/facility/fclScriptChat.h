@@ -251,6 +251,11 @@ s64 cmpNameDrawCenter(s64 a1, s32 a2, s32 a3, u8 a4, f32 a5, f32 a6, long double
 void cmpListDrawFlagIcon(cmpItemList *a0, s32 a1, f32 a2, f32 a3, long double a4, s64 a5, u8 a6, s64 a7);
 _FRQ *cmpListDrawText(cmpItemListText *a0, s32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 f32 cmpTextDrawRotated(f32 a1, f32 a2, long double a3, f32 a4, s64 a5, s32 a6, u8 a7);
+extern s32 itfChatEventId HIDDEN;
+extern const char *cmpFontNameTable[11] HIDDEN;
+extern const char *shdSelectMenuName;
+extern void(*itfChatTaskDrawCallback)(s64, f32 *) HIDDEN;
+extern s64 **fclSelectMenuInputRefs HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -29,4 +29,5 @@ s64 btlBossProsecutorCalcEfficacy(void);
 void btlNopClear(s64 a0);
 void btlNopTick(s64 a0);
 void btlOnEnterNoop(s64 a0);
+extern const char *btlBossBaseVtable HIDDEN;
 }

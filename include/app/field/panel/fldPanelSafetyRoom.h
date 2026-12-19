@@ -1220,6 +1220,28 @@ void fldPanelSafetyRoomUpdateSlots(fldPanelSafetyRoomSlots *a0);
 void fldPanelSafetyRoomAimSlot(fldPanelSafetyRoomSlotMove *a0, s32 a1);
 u32 *fldPanelSafetyRoomReleaseRefs(u32 **refs);
 s64 fldPanelSearchObjectCreateFromList(s64 a1, s32 argCount, long double a3);
+extern u32 **fldPanelSafetyRoomVtblPtr HIDDEN;
+#ifdef __cplusplus
+extern fldPanelSafetyRoomPanel *fldPanelSafetyRoomDataObject HIDDEN;
+#else
+extern void *fldPanelSafetyRoomDataObject HIDDEN;
+#endif
+extern void(*fldPanelSafetyRoomDrawCallback)(void) HIDDEN;
+extern gfdTask *pMenuTask HIDDEN;
+extern s64 fldPanelSafetyRoomTexture[0] HIDDEN;
+extern fldPanelSafetyRoomIconPosValue fldPanelSafetyRoomIconPos HIDDEN;
+extern fldPanelSafetyRoomCenterValue fldPanelSafetyRoomCenter HIDDEN;
+extern gamePanelSafetyRoomLayout fldPanelSafetyRoomLayoutData HIDDEN;
+extern s64 fldPanelSafetyRoomSaveFlags[0] HIDDEN;
+extern fldPanelSafetyRoomMenuState fldPanelSafetyRoomButtonPos HIDDEN;
+extern void *fldPanelSafetyRoomMenuEntry HIDDEN;
+extern void *fldPanelSafetyRoomMenuEntryTexture HIDDEN;
+extern void *fldPanelSafetyRoomOkEntry HIDDEN;
+extern void *fldPanelSafetyRoomOkEntryTexture HIDDEN;
+extern void *fldPanelSafetyRoomNetworkEntry HIDDEN;
+extern void *fldPanelSafetyRoomNetworkEntryTexture HIDDEN;
+extern void *fldPanelSafetyRoomSaveEntry HIDDEN;
+extern void *fldPanelSafetyRoomSaveEntryTexture HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -43,7 +43,7 @@ public:
     void PlayCounter();
     void PlayReflect();
     void PlayAbsorb();
-    static s64 PlayBadStatus(btl::Package *a0);
+    static s32 PlayBadStatus(btl::Package *a0);
     void PlayCutIn();
     void PlayIdle();
     void PlayExtra();

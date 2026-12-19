@@ -71,6 +71,8 @@ void criAtomStdStreamer_StartRead(s64 a0);
 void criAtomStdStreamer_ReadEnd(s64 a0);
 s32 criAtom_CalculateWorkSize_0(void);
 void criAtom_InitializeStreamerManager(void *a0, s32 a1);
+extern u32 CRIATOM_STD_STREAMER_STATUS_TABLE[11] HIDDEN;
+extern u32 CRIATOM_STD_STREAMER_STATUS_VALUE_TABLE[9] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

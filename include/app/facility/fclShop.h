@@ -280,6 +280,17 @@ s32 fclShopListCursorUpdate(fclShopListCursor *a0);
 u32 *fclShopSelectListInit(u32 *a0, _fclShopBaseWork_t *a1);
 s64 fclShopSelectNumCursorGuideInit(fclShopSelectNumWork *a0, _fclShopBaseWork_t *a1);
 u32 *fclShopSelectConfirmInit(fclShopSelectConfirmWork *a0);
+extern f32 fclShopBaseSelectLayoutTable[8] HIDDEN;
+extern f32 fclShopBaseSelectLayoutTableAlt[8] HIDDEN;
+extern void *fclShopSwitchNext HIDDEN;
+extern void *fclShopSwitchPrev HIDDEN;
+extern void *fclShopConfirmNumUpName HIDDEN;
+extern void *fclShopConfirmNumUpUv HIDDEN;
+extern void *fclShopConfirmNumDownName HIDDEN;
+extern void *fclShopConfirmNumDownUv HIDDEN;
+extern void *fclShopSwitchItem HIDDEN;
+extern void *fclShopSwitchListPrev HIDDEN;
+extern void *fclShopSwitchListNext HIDDEN;
 #ifdef __cplusplus
 }
 #endif

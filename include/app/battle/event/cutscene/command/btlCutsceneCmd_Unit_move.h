@@ -71,3 +71,7 @@ OFFSET_ASSERT(btlCutscenePointItem, pNext, 8);
 OFFSET_ASSERT(btlCutscenePointItem, pUnit, 16);
 OFFSET_ASSERT(btlCutscenePointItem, index, 24);
 OFFSET_ASSERT(btlCutscenePointItem, unk1c, 28);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitPathVtbl HIDDEN;
+}

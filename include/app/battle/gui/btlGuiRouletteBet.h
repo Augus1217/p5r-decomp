@@ -302,3 +302,9 @@ SIZE_ASSERT(btlGuiRouletteBetScene, 2480);
 OFFSET_ASSERT(btlGuiRouletteBetScene, unk0, 0);
 OFFSET_ASSERT(btlGuiRouletteBetScene, pLink, 2464);
 OFFSET_ASSERT(btlGuiRouletteBetScene, pList, 2472);
+
+extern "C" {
+extern u32 btlGuiRouletteBetCursorValues[3] HIDDEN;
+extern u32 BTL_GUI_ROULETTE_BET_MESSAGE_ID_TABLE[12] HIDDEN;
+extern const char *btlGuiRouletteBetVtblRef HIDDEN;
+}

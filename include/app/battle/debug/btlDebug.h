@@ -303,4 +303,6 @@ OFFSET_ASSERT(btlDebugTimerEntry, pTimer, 16);
 
 extern "C" {
 void btlNodeAssign(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
+extern const char *btlDebugClassPtr HIDDEN;
+extern const char *btlGuiTalkVtblMenu HIDDEN;
 }

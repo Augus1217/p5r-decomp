@@ -1605,6 +1605,25 @@ void fldMenuRenderStateSet(void);
 void fldPanelDrawQuad(gfdTexture *a0);
 u64 *fldDrawSubmit(fldDrawSubmitTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
 bool fldPanelWipeInit(fldPanelWipe *a0, s64 *a1);
+extern u32 FLD_WIPE_MASK_TINT[4] HIDDEN;
+extern u32 fldSlideBandColors[4] HIDDEN;
+extern u32 fldSccNeonColors[4] HIDDEN;
+extern u32 fldWipeOffsetTable[4] HIDDEN;
+extern s32 fldWipeTexSlotIndexes[2] HIDDEN;
+extern s32 fldWipeColorOffsets[4] HIDDEN;
+extern s32 fldWipeBandColorIds[4] HIDDEN;
+extern u16 fldSccNeonRangeTable[18] HIDDEN;
+extern s16 fldSccNeonSceneTable[63] HIDDEN;
+extern u8 fldSlideBandEnableTable[10] HIDDEN;
+extern f32 FLD_SLIDE_BAND_TABLE[12] HIDDEN;
+extern u8 fldSlideBandSideTable[12] HIDDEN;
+extern s32 fldWipeColorTable[7] HIDDEN;
+extern u32 fldPanelModeTable[19] HIDDEN;
+extern const char *fldPakPathTable[36] HIDDEN;
+extern const char *FLD_WIPE_CROWD_PATHS[36] HIDDEN;
+extern const char *FLD_WIPE_CROWD_SUB_PATHS[3] HIDDEN;
+extern void(*fldDrawTaskFunc)(s64, void *) HIDDEN;
+extern gfdMesh *fldPanelWipeMesh HIDDEN;
 #ifdef __cplusplus
 }
 #endif

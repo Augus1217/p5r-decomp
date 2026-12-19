@@ -50,3 +50,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage, m_nEfficacy, 156);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage, m_spInvoke, 160);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage, m_areaInvoke, 192);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage, m_Reserved, 193);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitDamageData HIDDEN;
+}

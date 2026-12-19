@@ -261,6 +261,12 @@ s64 scrCommand_NPC_QUEST_START(void);
 s64 scrCommand_NPC_QUEST_END(void);
 s64 scrCommand_NPC_QUEST_CLEAR(void);
 s64 scrCommand_GET_DBG_NUM(void);
+extern const char *scrSoundFacilityAcbEn[3] HIDDEN;
+extern const char *scrSoundFacilityAwbEn[3] HIDDEN;
+extern const char *scrSoundFacilityAcbJa[3] HIDDEN;
+extern const char *scrSoundFacilityAwbJa[3] HIDDEN;
+extern u32 scrAnalogStickAxis[4] HIDDEN;
+extern u8 gfdPadAnalogAxisL[4];
 #ifdef __cplusplus
 }
 #endif

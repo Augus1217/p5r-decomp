@@ -251,6 +251,25 @@ u32 *cmpBuildOkView(cmpEquipState *a0);
 s64 cmpRebuildItemHelpView(cmpEquipState *a0, s64 a1);
 void cmpSetChangeListIndex(cmpEquipState *a0, cmpChangeListInputState *a1);
 u32 *cmpBuildListView(cmpEquipState *a0, cmpListViewState *a1);
+extern f32 cmpQuadUv[8] HIDDEN;
+extern void *cmpItemHelpUpName HIDDEN;
+extern void *cmpItemHelpUpEntries HIDDEN;
+extern void *cmpItemHelpDownName HIDDEN;
+extern void *cmpItemHelpDownEntries HIDDEN;
+extern void *cmpLbrbLeftName HIDDEN;
+extern void *cmpLbrbLeftEntries HIDDEN;
+extern void *cmpLbrbRightName HIDDEN;
+extern void *cmpLbrbRightEntries HIDDEN;
+extern void *cmpEquipWeaponName HIDDEN;
+extern void *cmpEquipWeaponEntries HIDDEN;
+extern void *cmpEquipSubName HIDDEN;
+extern void *cmpEquipSubEntries HIDDEN;
+extern void *cmpEquipProtectorName HIDDEN;
+extern void *cmpEquipProtectorEntries HIDDEN;
+extern void *cmpEquipAccessoryName HIDDEN;
+extern void *cmpEquipAccessoryEntries HIDDEN;
+extern void *cmpEquipClothesName HIDDEN;
+extern void *cmpEquipClothesEntries HIDDEN;
 #ifdef __cplusplus
 }
 #endif

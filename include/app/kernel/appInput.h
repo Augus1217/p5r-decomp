@@ -210,6 +210,8 @@ s32 appInputGetSlotFirstLink(s64 a1, s64 a2);
 sub_CDE5CC_ret_t *appInputGetSlot(s64 a1, s64 a2);
 s64 appInputAddSlotLink(s64 a1, s64 a2, s64 a3);
 sub_CDEAB8_ret_t *appGetEntryByIndex(s64 a1, s64 a2);
+extern u32 appPersistentWordTable[1024] HIDDEN;
+extern void *gameScaleNull;
 #ifdef __cplusplus
 }
 #endif

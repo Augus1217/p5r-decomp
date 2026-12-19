@@ -506,6 +506,8 @@ s32 cmmEventCheckKeyframesDone(cmmEventOpenLongWork *a0);
 void fldDrawFieldOverlay(__n128 a0, long double a1, long double a2, long double a3, void *a4, fldOverlayDrawWork *a5);
 void fldDrawFadeTexture(s64 a0, fldFadeTextureWork *a1);
 void fldCameraApplyUnitView(fldCameraUnitSource *a0, fldCameraViewState *a1);
+extern u32 cmpFadeSpriteIds[2] HIDDEN;
+extern f32 cmpFadeSpriteXByLanguage[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

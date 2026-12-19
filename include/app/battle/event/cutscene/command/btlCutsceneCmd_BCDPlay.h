@@ -38,3 +38,8 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay, m_hFile, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay, m_nFileSize, 112);
 OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay, m_unk74, 116);
 OFFSET_ASSERT(btl::event::CutsceneCmd_BCDPlay, m_sFileName, 120);
+
+extern "C" {
+extern const char *btlCutsceneCmdBCDPlayClassPtr HIDDEN;
+extern s32 btlCutsceneCmdBCDPlayCount;
+}

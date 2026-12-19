@@ -441,4 +441,8 @@ SIZE_ASSERT(gfw::SmartPointer_btl::GuiTalk_, 8);
 
 extern "C" {
 void btlSmartPointerAssignCutscene(gfw::SmartPointer_btl::GuiTalk_ *a0, btlCutsceneHandle *a1);
+extern const char *btlNodeListVtableRef HIDDEN;
+extern const char *btlBossNodeListVtblRef HIDDEN;
+extern const char *btlSmartPointerPackageVtable HIDDEN;
+extern const char *btlGuiTalkVtblObject HIDDEN;
 }

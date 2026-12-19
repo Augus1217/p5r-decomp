@@ -655,6 +655,9 @@ s64 fldBGObjButtonPushUpdate(gfdTask *id, long double deltaTime);
 s64 fldUnitRestoreUpdate(gfdTask *a0);
 s64 fldMainSummonTask(gfdTask *a1, long double a2);
 s64 fldUnitRestoreFree(gfdTask *a0);
+extern u16 fldBGObjDoorValueTable[4] HIDDEN;
+extern u64 fldBGObjDoorSoundLabelsA[1] HIDDEN;
+extern u64 fldBGObjDoorSoundLabelsB[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

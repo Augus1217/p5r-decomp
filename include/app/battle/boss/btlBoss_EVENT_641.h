@@ -280,3 +280,7 @@ OFFSET_ASSERT(btlPackageInfoSupport, state, 636);
 OFFSET_ASSERT(btlPackageInfoSupport, unk280, 640);
 OFFSET_ASSERT(btlPackageInfoSupport, pInfoLink, 848);
 OFFSET_ASSERT(btlPackageInfoSupport, pInfoSupport, 856);
+
+extern "C" {
+extern const char *btlBossEvent641VtblRef HIDDEN;
+}

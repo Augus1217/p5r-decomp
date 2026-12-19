@@ -481,6 +481,13 @@ void cldDrawPageRight(cldPageRightWork *a0);
 gfdTask *cldGoodGaugeInit(cldGoodGaugeTaskParam *a0);
 s64 cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam);
 s64 cldSetDayWeather(s64 a1, s64 a2);
+extern f32 cldDayCellOffsets[4] HIDDEN;
+extern u32 cldDayCellColors[4] HIDDEN;
+extern f32 cldDateScaleTable[4] HIDDEN;
+extern f32 cldMonthOffsetTable[20] HIDDEN;
+extern u8 cldNeedleVertexTable[240] HIDDEN;
+extern u8 cldMonthDaysTable[12] HIDDEN;
+extern void *pCldDateTexture HIDDEN;
 #ifdef __cplusplus
 }
 #endif

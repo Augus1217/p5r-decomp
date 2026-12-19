@@ -38,6 +38,8 @@ void criAtomVoice_SetDspActiveLocked(s64 a0);
 void criAtomVoice_ApplyDspParameters(s64 a0, u32 a1);
 void criAtomVoice_SetBusSendLevel(s64 a0, u32 a1, u32 a2, long double a3);
 void criAtomVoice_ResetBusSendLevel(s64 a0);
+extern f32 CRI_PAN_QUARTER_PI HIDDEN;
+extern u32 CRIATOMVOICE_STATUS_TABLE[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

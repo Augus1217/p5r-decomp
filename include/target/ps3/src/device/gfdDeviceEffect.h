@@ -29,6 +29,15 @@ u32 gfdDeviceEPLPolygonTrackGetHeadVertexSize(u32 number, u32 fvf);
 u32 gfdDeviceEPLPolygonWindGetVertexSize(u32 number, u32 split, u32 fvf);
 u32 gfdDeviceEPLPolygonBoardGetVertexSize(u32 type, u32 fvf);
 u32 gfdDeviceEPLPolygonGlitterGetVertexSize(u32 number, u32 fvf);
+extern gfdEffectTriIndexSet gfdDeviceEffectTriIndexTemplate HIDDEN;
+extern gfdEffectPentaIndexSet gfdDeviceEffectPentaIndexTemplate HIDDEN;
+extern gfdEffectHeptaIndexSet gfdDeviceEffectHeptaIndexTemplate HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer0 HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer1 HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer2 HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer3 HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer4 HIDDEN;
+extern void *gfdDeviceEffectIndexBuffer5 HIDDEN;
 #ifdef __cplusplus
 }
 #endif

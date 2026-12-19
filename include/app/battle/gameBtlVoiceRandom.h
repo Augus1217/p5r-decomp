@@ -38,3 +38,8 @@ public:
     void OnClear();
 };
 SIZE_ASSERT(gameBtlVoiceRandom, 56);
+
+extern "C" {
+extern const s32 btlVoiceStartIds[2] HIDDEN;
+extern const s32 btlVoiceDamageIds[3] HIDDEN;
+}

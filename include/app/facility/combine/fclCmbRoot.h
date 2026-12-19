@@ -720,6 +720,25 @@ s32 fclKeyHelpBuildIconList(fclKeyHelpIconList *a0, s32 a1);
 s64 fclCmbRootWorkCreate(void);
 void fclCmbRootListsDestroy(utlListWork_s ***lists);
 void fclCmbRootDrawViewWipeStart(fclCmbRootDrawView *a0);
+extern fldRootEquipSlotLayout fclCmbRootEquipSlotLayout HIDDEN;
+extern f32 fclCmbRootRaceIconOffsets[4] HIDDEN;
+extern u32 fclCmbRootSlotCursorColors[4] HIDDEN;
+extern fldMinigameCastRecord fclScrollBarParam HIDDEN;
+extern char fclCmbRootDigitSpriteIds[10] HIDDEN;
+extern s16 fclCmbDigitSpriteIds[24] HIDDEN;
+extern u16 fclCmbEquipPlayerIds[10] HIDDEN;
+extern f32 fclSlotIconPosTable[30] HIDDEN;
+extern char fclSlotIconSpriteIds[8] HIDDEN;
+extern fldQuadTableEntry fclCmbRootEquipFrontLayout HIDDEN;
+extern fldQuadTableEntry fclCmbRootEquipBackLayout HIDDEN;
+extern u32 fclShopItemEntryParams[25] HIDDEN;
+extern u32 fclCmbEquipPlayerFlagNos[9] HIDDEN;
+extern u32 fclSlotKindTable[10] HIDDEN;
+extern u32 fclCmbRootEquipMarkSpriteIds[10] HIDDEN;
+extern u32 fclSlotKindIconIndexTable[9] HIDDEN;
+extern void(*fclCmbWipeFuncTable[11])(void) HIDDEN;
+extern utlListWork_s *fclCmbRootMaskListFront HIDDEN;
+extern utlListWork_s *fclCmbRootMaskListBack HIDDEN;
 #ifdef __cplusplus
 }
 #endif

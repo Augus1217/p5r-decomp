@@ -15,6 +15,7 @@ s64 criAtomTimer_GetCount(void);
 u64 criAtomTimer_GetTimeMicro(void);
 u64 criAtomTimer_GetElapsedTimeMicro(void);
 s64 criAtomExVoicePool_CalculateStandardWorkSize(CriAtomStandardPlayerPoolConfigTag *config);
+extern s64(*criAtomTimer_timeFunc)(u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -20,6 +20,13 @@ void criAtomExBeatSync_AttachJob(s64 a0, s32 *a1);
 void criAtomExBeatSync_DetachTrackTransitionBySelectorJob(void *a0);
 void criAtomExBeatSync_DetachStartJob(void *a0);
 s64 criAtomExBeatSync_SetTimeCaluclationSoueceWaveformLoopInfo(u64 a0, u32 *a1);
+extern void *criAtomExBeatSync_playerPool HIDDEN;
+extern void *criAtomExBeatSync_workPool HIDDEN;
+extern void *criAtomExBeatSync_syncPool HIDDEN;
+extern void *criAtomExBeatSync_callbackList HIDDEN;
+extern s32 criAtomExBeatSync_infoCount HIDDEN;
+extern s32 criAtomExBeatSync_transitionCount HIDDEN;
+extern s32 criAtomExBeatSync_jobCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

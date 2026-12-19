@@ -140,6 +140,9 @@ gfdTask *effPcStatusUpStart(u64 a0, effPcStatusUpParam *a1);
 s64 effPcStuUpProcUpdate(gfdTask *a0);
 s64 effPcStuUpProcDestroy(gfdTask *a0);
 s64 effPcStuUpResetParam(void);
+extern gfdRect texdispFullUvRect HIDDEN;
+extern gfdTask *pTexDispTask__kosakaScrCommand[2] HIDDEN;
+extern khEffPcStuUpParam effPcStuUpParam HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -116,6 +116,7 @@ void evtArg0SetWaitFlag(evtSaveTaskWaitFlag *a0, char a1);
 s32 appResrcIsFlagAOn(void);
 void evtArg0SetDoneFlag(evtSaveTaskDoneFlag *a0, char a1);
 s32 appResrcIsFlagBOn(void);
+extern void *appResrcSysPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

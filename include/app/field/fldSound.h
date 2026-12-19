@@ -28,6 +28,8 @@ void fldSoundPlayVoiceIfIdle(u32 a0);
 void fldSoundPlaySubVoiceIfIdle(u32 a0);
 s64 fldIdGetLookupValue(s64 id);
 void fldSoundNoop(void);
+extern u8 fldSndFlag HIDDEN;
+extern sndAppPlayer *fldSoundPlayer HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -761,6 +761,38 @@ gfdTexture *royalAssistUpdate(s64 a0, royalAssistSlotRef *a1);
 s64 fldPanelAssistResrcShow(appResrcUnit *a0, u64 a1);
 void fldCameraPosCalc(fldPanelAssistPos2D *a0);
 void fldSwitchTableInit(void);
+extern gameRoyalAssistPanel royalAssistPanelData HIDDEN;
+extern u16 fldPanelStampFacilLevelTable[7] HIDDEN;
+extern s16 fldPanelAssistSpriteIds[17] HIDDEN;
+extern u64 fldPanelStampFacilIconTable[11] HIDDEN;
+extern void *fldOkButtonDefault HIDDEN;
+extern void *fldCancelButtonDefault HIDDEN;
+extern void *fldOkNameDefault HIDDEN;
+extern void *fldCancelNameDefault HIDDEN;
+extern void *fldCorpButtonEntry HIDDEN;
+extern void *fldCorpButtonDefault HIDDEN;
+extern void *fldPanelStatusButtonEntry HIDDEN;
+extern void *fldPanelStatusButtonDefault HIDDEN;
+extern void *fldPanelHideoutButtonEntry HIDDEN;
+extern void *fldPanelHideoutButtonDefault HIDDEN;
+extern void *fldPanelCancelButtonEntry HIDDEN;
+extern void *fldPanelCancelButtonDefault HIDDEN;
+extern void *fldPanelNetworkButtonEntry HIDDEN;
+extern void *fldPanelNetworkButtonDefault HIDDEN;
+extern void *fldPanelCenterButtonEntry HIDDEN;
+extern void *fldPanelCenterButtonDefault HIDDEN;
+extern void *fldPanelCorpNameEntry HIDDEN;
+extern void *fldPanelCorpNameDefault HIDDEN;
+extern void *fldPanelStatusNameEntry HIDDEN;
+extern void *fldPanelStatusNameDefault HIDDEN;
+extern void *fldPanelHideoutNameEntry HIDDEN;
+extern void *fldPanelHideoutNameDefault HIDDEN;
+extern void *fldPanelCancelNameEntry HIDDEN;
+extern void *fldPanelCancelNameDefault HIDDEN;
+extern void *fldPanelNetworkNameEntry HIDDEN;
+extern void *fldPanelNetworkNameDefault HIDDEN;
+extern void *fldPanelCenterNameEntry HIDDEN;
+extern void *fldPanelCenterNameDefault HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -68,6 +68,7 @@ needleResource *nxOsCreateEvent(s32 a1, s32 a2);
 s64 nxOsDestroyEvent(s64 a1);
 s32 nxOsSignalEvent(s64 a1);
 s32 nxOsWaitEvent(s64 a0, s32 a1);
+extern void *needleRsdxObjectVtable HIDDEN;
 }
 
 namespace hh { namespace needle { u64 AtomicPushNode(u64 *head, u64 *node); } }

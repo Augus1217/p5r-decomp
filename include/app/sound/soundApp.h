@@ -345,6 +345,17 @@ s32 soundAppCheckListenerRequest(sndAppPlayer *a0);
 s64 soundAppSetListenerRequest(appResrcUnit *a0);
 soundApp_EA8180_ret_t *soundAppGetListenerRequest(void);
 void sndapp_listener_update(gfdTask *id, f32 deltaTime);
+extern f32 s_soundWidgetDrawArgs[6] HIDDEN;
+extern s32 soundAppPlayerSelectorLabel[0] HIDDEN;
+extern s32 soundAppPlayerGroupPlayerNum2 HIDDEN;
+extern s32 soundAppPlayerGroupPlayerNum3 HIDDEN;
+extern u32 soundAppPlayerVoiceRequestId[3] HIDDEN;
+extern soundAppTaskWork s_soundAppTaskState HIDDEN;
+extern char s_royalCardPakPath[260] HIDDEN;
+extern appStorageDevice_s *s_royalCardPakFile HIDDEN;
+extern s32 playComSeId HIDDEN;
+extern gfdTask *pListenerTask HIDDEN;
+extern s32 s_soundAppBgmId[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -444,4 +444,17 @@ void royalShowtimeStartCutscene(royalShowtimeWork *a0, btl::Package *a1);
 gfdTask *j__ZN3btl16AuthenticCommand19RenderState_CtrlTopEPNS_7PackageE(s64 x0_0, btl::Package *x1_0);
 void btlNullHandlerExit(s64 a0);
 void btlAuthenticCommandRotateNode(gfdNode *a0, gfdCamera *a1, f32 *a2, u32 *a3, f64 a4, f32 a5, f32 a6, f32 a7);
+extern btlAuthenticYesNoLayout btlAuthenticCommandYesNoLayout HIDDEN;
+extern fldTextBlock btlTextBlock15C77E7 HIDDEN;
+extern u32 royalShowtimeParams[4] HIDDEN;
+extern f32 btlPanelSlotRadius[4] HIDDEN;
+extern u32 btlAuthenticCommandEffectParams[3] HIDDEN;
+extern u32 BTL_AUTHENTIC_COMMAND_PANEL_POS_TABLE[3] HIDDEN;
+extern void(*btlAuthenticCommandRenderFunc)(btl::AuthenticCommand *, btl::Package *, f32) HIDDEN;
+extern void(*btlAuthenticCommandNullFunc)(void) HIDDEN;
+extern s64(*btlAuthenticCommandCheckFunc)(s64, btl::Package *) HIDDEN;
+extern void(*btlAuthenticCommandCutsceneFunc)(btl::event::CutscenePlayer *, btl::Package *) HIDDEN;
+extern s64(*btlAuthenticCommandPanelSingleCallback)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlAuthenticCommandPanelMultiCallback)(gfdMesh *, f32 *) HIDDEN;
+extern const char *btlAuthenticCommandPanelName HIDDEN;
 }

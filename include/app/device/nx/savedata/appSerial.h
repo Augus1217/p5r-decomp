@@ -279,4 +279,11 @@ s32 appSerialReadBindEpsilon(s64 a0, appSaveReadState *a1);
 s64 appSerialFieldCopyOrClear(appSerialFieldCopyOrClearCtx *a0, u32 *a1);
 s32 appSerialReadBindZeta(s64 a0, appSaveReadState *a1);
 s64 appSerialFieldCopyByTypeC(appSerialFieldCopyByTypeCCtx *a0, u32 *a1);
+extern s64(*appSerialWriteHandlerAlpha)(void *, u32 *) HIDDEN;
+extern s64(*appSerialReadHandlerAlpha)(void *, u32 *) HIDDEN;
+extern s64(*appSerialReadHandlerBeta)(void *, u32 *) HIDDEN;
+extern s64(*appSerialWriteHandlerBeta)(void *, u32 *) HIDDEN;
+extern s64(*appSerialReadHandlerGamma)(void *, u32 *) HIDDEN;
+extern s64(*appSerialWriteHandlerGamma)(void *, u32 *) HIDDEN;
+extern s64(*appSerialReadHandlerDelta)(void *, u32 *) HIDDEN;
 }

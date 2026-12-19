@@ -366,6 +366,39 @@ s32 resrcSoundSePlayById(resrcSoundHoldPlay *a0, s32 a1, s32 a2, char *a3, char 
 s64 resrcSndBgenvTaskCreate(gfdTask *a0, resrcSoundPlayerRef *a1);
 s64 bgenvUpdate(gfdTask *a0, f32 a1);
 void bgenvShutdown(gfdTask *id);
+extern s32 resrcSoundMotionSeBankTable[0] HIDDEN;
+extern s32 resrcSoundSlot0Count HIDDEN;
+extern s32 resrcSoundSlot0Id HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot1 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot2 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot3 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot4 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot5 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot6 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot7 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot8 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot9 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot10 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot11 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot12 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot13 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot14 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot15 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot16 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot17 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot18 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot19 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot20 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot21 HIDDEN;
+extern resrcSoundEnemySlot resrcSoundSlot22 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot23 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot24 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot25 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot26 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot27 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot28 HIDDEN;
+extern resrcSoundSlotEntry resrcSoundSlot29 HIDDEN;
+extern char resrcSoundPlayerCounts[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

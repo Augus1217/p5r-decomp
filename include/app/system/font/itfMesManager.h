@@ -951,6 +951,28 @@ s32 itfMesManagerUpdateSelectInput(itfMesManagerTextWork *a0, u32 a1);
 s32 itfMesManagerSetAnimation(u64 a0, itfMesManagerRectParam *a1);
 s32 itfMesManagerGetNthClearBitIndex(s64 a1, s64 a2);
 void itfMsgLinkPoolInit(itfSelectMenu *a0, void *a1, s32 a2, s64 a3);
+extern itfLayoutEntry itfMsgWindowParams HIDDEN;
+extern f32 itfMesManagerBalloonScale[6] HIDDEN;
+extern u16 itfMesManagerGlyphWidthTable[260] HIDDEN;
+extern u32 itfMesManagerRequestTable[12] HIDDEN;
+extern itfMesManagerBalloonStyle_t itfMesManagerBalloonStyle HIDDEN;
+extern f32 itfMesManagerPosBottom[8] HIDDEN;
+extern f32 itfMesManagerPosLeft[8] HIDDEN;
+extern f32 itfMesManagerPosRight[8] HIDDEN;
+extern const char *itfMesManagerFontName;
+extern s32 itfMsgNetWaitAnimState HIDDEN;
+extern s32 itfMsgNetWaitMode HIDDEN;
+extern char itfMesManagerVarBuffer[128] HIDDEN;
+extern s64 itfMesManagerSlots[0] HIDDEN;
+extern itfMesManagerStat itfMesManagerNodeList HIDDEN;
+extern void *itfGameData HIDDEN;
+extern void *itfMesManagerRootPtr HIDDEN;
+extern char itfMsgSkipState[0] HIDDEN;
+extern itfMesManagerPending_t itfMesManagerPending HIDDEN;
+extern s32 msg_wait_count HIDDEN;
+extern u32 g_padmode HIDDEN;
+extern void *itfMesManagerFullScreenName HIDDEN;
+extern s16 itfMesManagerSelectIndex[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

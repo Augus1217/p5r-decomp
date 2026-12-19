@@ -127,4 +127,5 @@ OFFSET_ASSERT(gfwStageSettings, unk376, 886);
 
 extern "C" {
 void gfwStageHelperAttachChild(gfwStageEntry *a0, char a1);
+extern const char *gfwStageData HIDDEN;
 }

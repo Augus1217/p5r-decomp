@@ -182,3 +182,7 @@ OFFSET_ASSERT(nn::gfx::detail::DescriptorPoolImpl<>, m_allocIndex, 32);
 OFFSET_ASSERT(nn::gfx::detail::DescriptorPoolImpl<>, m_freeCount, 40);
 OFFSET_ASSERT(nn::gfx::detail::DescriptorPoolImpl<>, m_pDevice, 48);
 OFFSET_ASSERT(nn::gfx::detail::DescriptorPoolImpl<>, m_pMemory, 56);
+
+extern "C" {
+extern void *pfnc_nvnDeviceGetTextureHandle_got HIDDEN;
+}

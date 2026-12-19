@@ -43,6 +43,8 @@ s64 criNcvPcmOutput_SetOutputMode(u64 a0, char a1);
 s64 criNcvPcmOutput_IsStarted(s64 a0);
 s64 criNcvPcmOutput_GetPosition(u64 a0, u64 *a1, u32 *a2);
 s64 criNcvPcmOutput_SetPosition(s64 a0, s32 a1);
+extern s64(*criNcDevice_OutputCallback)(u64, u64, u64, u64) HIDDEN;
+extern s64(*criNcvPcmOutput_outputFunc)(u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

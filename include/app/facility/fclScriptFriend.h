@@ -15,6 +15,9 @@ s64 fclPsParamUpStart(gfdTask *result, s16 a1, u16 *a3, s32 a4);
 s64 fclPsParamUpUpdate(gfdTask *a1);
 s64 fclMenuTaskDestroyWithFlag(gfdTask *a0);
 s64 fclScript_COMFIRM_PS_PARAM_UP(void);
+extern void *cmpCheckPersonTask HIDDEN;
+extern void *fclFriendSelectTask HIDDEN;
+extern void *fclPsParamUpTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

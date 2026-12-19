@@ -18,3 +18,7 @@ public:
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_view, 224);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitCylinderData HIDDEN;
+}

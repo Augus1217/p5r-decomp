@@ -241,6 +241,9 @@ OFFSET_ASSERT(utlFreelistHeapRange, pEnd, 144);
 
 extern "C" {
 s64 needleAssertFail(s64 result, u32 a1, s64 a3, const char *a4, ...);
+extern nxAssertHandlerState_t nxAssertHandlerState HIDDEN;
+extern void *needleParserAllocator HIDDEN;
+extern void *needleAssertCallback;
 }
 
 namespace hh { namespace needle { void HeapSetDefault(s64 a0); } }

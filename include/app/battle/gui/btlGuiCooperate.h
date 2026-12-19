@@ -105,3 +105,8 @@ typedef struct btlGuiCooperateUpdateState_tag
 SIZE_ASSERT(btlGuiCooperateUpdateState, 88);
 OFFSET_ASSERT(btlGuiCooperateUpdateState, unk0, 0);
 OFFSET_ASSERT(btlGuiCooperateUpdateState, pTarget, 80);
+
+extern "C" {
+extern char btlCooperateDataPath[32] HIDDEN;
+extern const char *btlCooperateVtable HIDDEN;
+}

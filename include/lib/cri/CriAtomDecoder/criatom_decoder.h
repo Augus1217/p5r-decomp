@@ -26,6 +26,7 @@ s64 criAtomDecoder_SetBlockCallback(u64 a0, s64 a1, s64 a2);
 s64 criAtomPlayer_GetOutputBufferSize(s64 a0, s32 a1);
 void criAtomDecoder_DecodePackets(s64 a0, s64 a1);
 _CriCbnRtv *criAtomCueSheet_SetupHeader(s64 a0, u8 *a1, u32 a2);
+extern s32 criAtomDecoder_refCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

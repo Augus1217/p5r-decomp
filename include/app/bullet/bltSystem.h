@@ -317,6 +317,7 @@ s64 bltObjectSetHitAttribute(bltObject *a1, s64 attr);
 s64 bltSystemInitThunk(s64 a1, s64 a2);
 utlListNodeWork_s *bltSystemCreateNodeThunk(void *a1, f32 a2);
 utlListNodeWork_s *bltSystemAddNodeThunk(void *a1, f32 a2);
+extern void(*bltSystemCollisionDestructor)(bltCollision *) HIDDEN;
 }
 
 void bltSystemCollisionListDestructor(void *pData);

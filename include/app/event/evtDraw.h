@@ -215,6 +215,7 @@ s64 appStorageTaskPoll(appStorageTaskPollTask *a0);
 void evtFreeBuffer48(evtBufferOwner *a0);
 void evtDrawDial(s64 a0, evtDialDraw *a1);
 s32 evtRandRange(s32 min, s32 max);
+extern sprWork_s *evtSaveLoadSprHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

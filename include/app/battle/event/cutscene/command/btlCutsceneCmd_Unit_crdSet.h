@@ -154,3 +154,7 @@ typedef struct btlCutsceneCmdCamUnitBasePointList_tag
 SIZE_ASSERT(btlCutsceneCmdCamUnitBasePointList, 32);
 OFFSET_ASSERT(btlCutsceneCmdCamUnitBasePointList, unk0, 0);
 OFFSET_ASSERT(btlCutsceneCmdCamUnitBasePointList, fnDestroy, 24);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamUnitBaseVtblRef HIDDEN;
+}

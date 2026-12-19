@@ -26,6 +26,7 @@ void criAtomExAsrRack_GetBusPan3d(s32 a0, s32 a1, f32 *a2, f32 *a3, f32 *a4);
 s64 j_j_criNcVoiceAsr_GetAmbisonicRackId(void);
 void criAtomExAsrRack_CalcPan3dLevels(f32 *pos, s32 channelCount, s32 *levels);
 void *criNcVoiceAsr_GetDescriptor(void);
+extern u32 CRIATOMEX_DSP_BUS_LINK_TYPE_TABLE[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

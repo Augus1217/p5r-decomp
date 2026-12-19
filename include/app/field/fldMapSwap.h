@@ -48,6 +48,12 @@ u32 *fldSwapWordPairG(u32 *result);
 u16 *fldMapPosByteSwapInPlace(fldMapPos_t *a0);
 s64 subButtonTaskStub(void);
 s64 subApplyButtonsTaskStart(gfdTask *a1);
+extern s32 fldMapIndexTable[7] HIDDEN;
+extern u32 fldMapNpcIndexTable[7] HIDDEN;
+extern u32 fldMapRecordIndexTable[7] HIDDEN;
+extern const char *itfMesManagerFileFormats[7] HIDDEN;
+extern s64(*subApplyButtonsTaskFunc)(void) HIDDEN;
+extern s16 fldMapEntries[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -60,3 +60,7 @@ typedef struct btlCutsceneCmdPathMovePlayback_tag
 } btlCutsceneCmdPathMovePlayback;
 SIZE_ASSERT(btlCutsceneCmdPathMovePlayback, 8);
 OFFSET_ASSERT(btlCutsceneCmdPathMovePlayback, pPlayback, 0);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitPathMoveData HIDDEN;
+}

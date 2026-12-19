@@ -44,3 +44,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Path, m_typeCurve, 120);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path, m_unk7c, 124);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path, m_Type, 128);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path, m_unk84, 132);
+
+extern "C" {
+extern const char *btlCutsceneCmdPathData HIDDEN;
+}

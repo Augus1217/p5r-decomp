@@ -989,6 +989,21 @@ void subVideoViewerDraw(s64 a0, fclVideoViewerDrawState *a1);
 sprWork_s *fldDrawWipeSprite(s64 a0, fldWipeSpriteWork *a1);
 void fldDrawWipeEffect(s64 a0, fldWipeEffectWork *a1);
 s64 fldVideoViewerImageStart(fldVideoViewerImageWork *a0, fldVideoViewerImageEntry *a1);
+extern f32 royalMypalaceMoviePosTable[8] HIDDEN;
+extern f32 royalMypalaceMovieSizeTable[8] HIDDEN;
+extern u32 SUB_VIDEO_VIEWER_TAB_SPR_IDS[3] HIDDEN;
+extern u32 SUB_VIDEO_VIEWER_KEY_ICON_COLORS[3] HIDDEN;
+extern const char *fldMypalaceVideoTaskName;
+extern _VmathPoint3 fldMypalaceMoviePos HIDDEN;
+extern _VmathPoint3 fldMypalaceMovieScale HIDDEN;
+extern void *gameViewerPtrData HIDDEN;
+extern gfdTask *gameViewerStateData HIDDEN;
+extern void *fldVideoViewerDetailName HIDDEN;
+extern void *fldVideoViewerNextData HIDDEN;
+extern void *fldVideoViewerNextName HIDDEN;
+extern void *fldVideoViewerPrevData HIDDEN;
+extern void *fldVideoViewerPrevName HIDDEN;
+extern void *fldVideoViewerDetailData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

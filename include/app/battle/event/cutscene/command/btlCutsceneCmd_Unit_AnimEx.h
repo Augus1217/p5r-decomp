@@ -23,3 +23,7 @@ public:
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_AnimEx, 176);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_AnimEx, m_Index, 168);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_AnimEx, m_unkac, 172);
+
+extern "C" {
+extern const char *btlCutsceneCmdFldHdrLerpVtblRef HIDDEN;
+}

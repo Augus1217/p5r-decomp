@@ -159,6 +159,7 @@ void fldCarCtrlRemove(fldCarCtrlWork *a0);
 void fldCarCtrlSetTimeScale(fldCarCtrlOwner *a0, f32 a1);
 void freePathCarResrc(fldCarCtrlResrcUnit *a0, fldCarCtrlRequest *a1, fldCarCtrlSlotList *a2);
 f32 fldPlaneSetFromPoints(fldPCDPosQuery *pPlane, fldPCDPosQuery *p0, fldPCDPosQuery *p1, fldPCDPosQuery *p2);
+extern f32 fldCarCtrlParamTable[56] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

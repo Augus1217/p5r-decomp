@@ -544,6 +544,18 @@ s64 campGetLoadStatus(void);
 s32 cldGetGameLoadFlag(void);
 void cldSetGameLoadFlag(bool flag);
 void gameDataLoadSetup(void);
+extern u32 fldSoundWeatherMap[8] HIDDEN;
+extern fldHudFrame fldHudFrameTable HIDDEN;
+extern f32 FLD_HUD_QUAD_VERTICES[9] HIDDEN;
+extern s16 datInheritDefault0[0] HIDDEN;
+extern cmpInheritCmpEntry datInheritCmpTable HIDDEN;
+extern void *fldSwitchKeyFullscreen HIDDEN;
+extern void *fldFictionSwitchYesLabel HIDDEN;
+extern void *fldFictionSwitchYesIcons HIDDEN;
+extern void *fldFictionSwitchNoLabel HIDDEN;
+extern void *fldFictionSwitchNoIcons HIDDEN;
+extern cmpFlagSnapshot_t cmpFlagSnapshot HIDDEN;
+extern u8 cldGameLoadFlag HIDDEN;
 #ifdef __cplusplus
 }
 #endif

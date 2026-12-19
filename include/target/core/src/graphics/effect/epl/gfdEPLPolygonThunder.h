@@ -103,6 +103,7 @@ void gfdEPLPolygonThunderSetParameter(gfdEPLPolygonThunder *pPolyThunder, void *
 void *gfdEPLPolygonThunderGetParameter(gfdEPLPolygonThunder *pPolyThunder);
 void gfdEPLPolygonThunderApplyKey(gfdEPLPolygonThunder *pPolyThunder, gfdKeyTrack *pKey);
 void gfdEPLPolygonThunderSetDirty(gfdEPLPolygonThunder *pPolyThunder);
+extern u32(*gfdEPLPolygonThunderTypeTable[5])(gfdStream *, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

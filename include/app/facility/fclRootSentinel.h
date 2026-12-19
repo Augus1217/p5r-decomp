@@ -193,6 +193,7 @@ u32 *fclRootSetWork(fclListPanel *a0, s64 a1);
 s64 fclCmbRootGetStatusPanel(gfdTask *a1);
 s64 fclCombinePersonaStatusSetFlagHi(gfdTask *a1);
 s64 fclCmbPersonaStatusSetDisp(datPersonaWork *a0, u64 a1, gfdTask *a2, gfdTask *a3);
+extern const char *fclCmbRootLabel;
 #ifdef __cplusplus
 }
 #endif

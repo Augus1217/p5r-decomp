@@ -32,6 +32,7 @@ s64 MPV_Destroy(s64 a0);
 s32 MPVLIB_CheckHn(s64 a0);
 s64 MPVLIB_SetSlotParam(s64 a0, u32 a1, s32 a2);
 void *MEM_Copy(void *a0, const void *a1, size_t a2);
+extern s32 criMpv_initBuf[96] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

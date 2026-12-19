@@ -1815,6 +1815,12 @@ char normalRotateUpdate(fldCamera_t *pWork, f32 deltaTime, f32 speed);
 f32 fldCameraCalcOrbitPos(s64 a0, f32 *a1, _VmathVector3 *a2, f32 *a3, fldCameraOrbitParam *a4);
 void fldAlertEffRender(s64 a0, fldAlertEffWork_t *a1);
 void fldEffectGlitchDraw(s64 a0, fldEffectGlitchParam *a1);
+extern f32 fldEffectGlitchAlphaRates[4] HIDDEN;
+extern f32 fldEffectGlitchHeightRates[4] HIDDEN;
+extern u32 FLD_CAMERA_ZOOM_LEVELS[3] HIDDEN;
+extern f32 FLD_CAMERA_TABLE[60] HIDDEN;
+extern f32 fldCameraShakePresetTable[6] HIDDEN;
+extern s32 FLD_CAMERA_PRESET_INDEX[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

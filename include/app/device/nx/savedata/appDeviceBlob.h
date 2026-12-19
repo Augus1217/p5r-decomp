@@ -69,4 +69,5 @@ s32 appDeviceCheckMagic(s64 a1, s64 a2, s64 a3);
 s64 appSerialListGetSize(appSaveArchiveSystem *a0);
 s64 appSerialNodeCommitIfReady(appSerialNodeRef *a0);
 s32 appSerialListWrite(appDeviceBlob *a0, appBlobCallback *a1);
+extern s64(*appBlobVisitFn)(void *) HIDDEN;
 }

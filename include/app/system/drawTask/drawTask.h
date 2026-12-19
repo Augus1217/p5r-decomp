@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/system/shared/shdOt.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,6 +17,8 @@ void drawTaskClearCreate(void);
 s64 drawTaskClearUpdate(void);
 void *drawTaskClearCalc(gfdTask *id);
 void drawTaskClearRelease(gfdTask *id);
+extern s32 sCurrentOT HIDDEN;
+extern itfCallbackNode drawTaskCallbackNodes[97] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

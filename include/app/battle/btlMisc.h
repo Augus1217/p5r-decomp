@@ -175,4 +175,5 @@ s64 btlMiscUnitAlignPositions(btlMiscUnitList *a0, btl::Package *a1, btlMiscAlig
 void btlMiscFadeReset(btlFadeState *a0, f32 a1);
 void btlMiscSetFadeColor(btlFadeColorState *a0, u8 *a1, f32 a2);
 s64 btlWorkUpdateTransform(btlTransformWork *a0, gfw::SmartPointer<> *a1, f32 a3);
+extern const char *btlScreenFadeVtable HIDDEN;
 }

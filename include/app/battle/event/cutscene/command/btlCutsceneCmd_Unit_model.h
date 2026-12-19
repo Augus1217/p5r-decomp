@@ -271,4 +271,5 @@ OFFSET_ASSERT(btlCutsceneSceneParam, unk24, 36);
 extern "C" {
 void btlCutsceneCmdPadRumbleRead(void **cmd, void **stream);
 bool btlCutsceneCmdIsUnitReady(btlCutsceneCmdUnitParam *a0);
+extern const char *btlCutsceneCmdPadRumbleSData HIDDEN;
 }

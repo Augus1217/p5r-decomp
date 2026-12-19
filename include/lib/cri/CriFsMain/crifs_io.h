@@ -22,6 +22,7 @@ s32 criFsIo_GetReadSize(CriFsIoInterfaceTag *a0, void *a1, s64 *a2);
 s64 criFsIo_SetPriority(void);
 u64 *criFs_InitListHead(void *a0);
 u64 *criFs_ResetListHead(void *a0);
+extern s64(*criFsIo_selectIoFunc)(u64, u64, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -2466,6 +2466,15 @@ s64 cmpMemberDetailBustupDraw(cmpMemberDetailWork *a0, f32 a1, f32 a2, f32 a3);
 void cmpMemberDetailAltBlendUpdate(cmpMemberDetailAltWork *a0);
 void cmpListHighlightDrawG4(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, f32 a6, f32 a7);
 void cmpListRowDrawG4(cmpWidgetState *a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5);
+extern cmpBrokenCardPath cmpBrokenCardDefaultPath HIDDEN;
+extern cmpBrokenCardPathLinks cmpBrokenCardPathTail HIDDEN;
+extern s32 cmpPersonaScrollParamA[0] HIDDEN;
+extern u16 cmpCursorFrameRange[2] HIDDEN;
+extern u32 cmpCommuRaceFlagNos[64] HIDDEN;
+extern u32 cmpCommuVoiceIds[38] HIDDEN;
+extern const char *cmpCommuBustupFileName;
+extern s64 cmpCommuBustupData[2];
+extern f32 cmpBGLayoutOffsets[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

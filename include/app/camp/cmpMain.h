@@ -67,6 +67,18 @@ s64 j_cmpBGGetModelMesh(void);
 char cmpSetHeroModelDrawGeometry(gfdMesh *pMesh, s32 type);
 s64 cmpSetHeroModelVisibleMegane(gfdMesh *a0, char a1);
 s64 cmpSetHeroModelVisibleKamen(gfdMesh *a0, char a1);
+extern cmpFileListRecord cmpMainInitFileList;
+extern cmpResourcePath cmpMainResourcePaths;
+extern cmpFileListRecord cmpMiscCrossFadeFileList;
+extern void(*cmpMainFuncTable[54])(void) HIDDEN;
+extern u8 s_CmpMainActive HIDDEN;
+extern s64 s_CmpMlrValues[1] HIDDEN;
+extern void *g_CmpMlrPtr HIDDEN;
+extern appStorageDevice_s *cmpMiscCrossFadeAnimPak HIDDEN;
+extern appStorageDevice_s *cmpMiscCrossFadeCampPak HIDDEN;
+extern appStorageDevice_s *cmpMiscCrossFadeButterflyPak HIDDEN;
+extern appStorageDevice_s *cmpMiscCrossFadeCard01Pak HIDDEN;
+extern appStorageDevice_s *cmpMiscCrossFadeCard02Pak HIDDEN;
 #ifdef __cplusplus
 }
 #endif

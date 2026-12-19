@@ -1003,6 +1003,25 @@ void cldGlowDraw(cldGlowWork *a0, cldGlowState *a1, u32 a2, f32 a3, f32 a4, f32 
 void cldKeyframeSample(f32 *valueA, f32 *valueB, f32 a2);
 f32 cldSparkInit(cldSpark *a0, f32 a1);
 s64 cldPathStep(cldPath *a0, void *a1, s16 a2, f32 a3);
+extern u16 cldDateCharTable[16] HIDDEN;
+extern s32 sprCalendarSlotInfo[80] HIDDEN;
+extern u32 cldColorTable[12] HIDDEN;
+extern u32 cldPulseSpriteIds[9] HIDDEN;
+extern f32 cldKeyframeTable[24] HIDDEN;
+extern fldDrawRect cldDrawRect HIDDEN;
+extern u32 sprCalendarEventTable[664] HIDDEN;
+extern u64 cldDateInfoTable[4] HIDDEN;
+extern cldDatePos cldDateMoveToMain HIDDEN;
+extern cldDatePos cldDateMoveFromWeek HIDDEN;
+extern cldDatePos cldDateMoveToWeek HIDDEN;
+extern cldDatePos cldDateMoveFromDate HIDDEN;
+extern cldDatePos cldDateMoveToDate HIDDEN;
+extern cldDatePos cldDateMoveFromDay HIDDEN;
+extern cldDatePos cldDateMoveToDay HIDDEN;
+extern cldDatePos cldDateMoveFromTime HIDDEN;
+extern cldDatePos cldDateMoveToTime HIDDEN;
+extern gfdTask *pDateDrawTask HIDDEN;
+extern void *cldDateChangeDispTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

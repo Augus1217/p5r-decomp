@@ -141,6 +141,8 @@ void free(void *a0);
 void *calloc(u64 a0, u64 a1);
 void *realloc(void *a0, u64 a1);
 void *aligned_alloc(u64 a0, u64 a1);
+extern void *g_cri_alloc_base HIDDEN;
+extern u64 g_cri_alloc_size HIDDEN;
 #ifdef __cplusplus
 }
 #endif

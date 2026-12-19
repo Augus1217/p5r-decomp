@@ -20,6 +20,8 @@ fldPanel_Check_CreateTask_ret_t *fldPanel_Check_CreateTask(gfdTask *a0);
 s64 fldPanelCheckUpdate(gfdTask *a1, long double a2);
 s64 drawShutdown(gfdTask *a0);
 s32 fldPanelIsActive(fldPanel *a0);
+extern fldPanelCheckSpriteRecord fldPanelCheckSpriteData HIDDEN;
+extern fldPanelCheckPlgRecord fldPanelCheckPlgData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

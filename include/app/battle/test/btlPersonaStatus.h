@@ -59,6 +59,7 @@ s64 btlPersonaDeleteNoop(void);
 void btlDrawBackdrop(s64 a0, btlBackdrop *a1);
 void btlSetMenuCmdEnable(s64 a0, btlMenuCmdState *a1);
 s64 btlCreateRandomDelay(s64 a1);
+extern btlEnemyAnalyzeRow datEnemyAnalyzeTable;
 #ifdef __cplusplus
 }
 #endif

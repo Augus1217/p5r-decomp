@@ -37,6 +37,9 @@ s32 evtCharaCameraCommand_CHARA_CAMERA(void);
 void evtCharaCameraSyncCallback(gfdMesh *a_pMesh, void *a_pUserData);
 void evtMatrix4Mul(evtMatrix *a0, evtMatrix *a1, evtMatrixOperand *a2);
 s64 evtMoverDestroy(evtMoverWork *a0);
+extern u32 s_HelperIDOffset[4] HIDDEN;
+extern f32 s_DOFParam[4][6][4] HIDDEN;
+extern u64 s_TaskUID__evtCharaCamera HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -36,6 +36,8 @@ void cmpPartyPanelDraw(fldPanelStampSlot *a0, u64 a1, fldPanelStampCursor *a2, l
 void cmpPartyPanelDrawSlotFrame(fldPanelStampSlot *a0, s64 a1, s64 a2, u8 a3, u8 a4, u8 a5, u8 a6, char a7, f32 a8, f32 a9, f32 a10);
 void cmpPartyPanelGetSlotPos(f32 *a0, u32 a1, s32 a2, cmpPartyPanelSlot *a3, char a4);
 s32 cmpPartyPanelGetEffectColor(s64 a1, s64 a2);
+extern f32 cmpPartyPanelEquipIconOffset[33] HIDDEN;
+extern u32 cmpPartyPanelEffectColors[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

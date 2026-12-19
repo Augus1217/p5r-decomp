@@ -16,3 +16,7 @@ public:
 };
 } }
 SIZE_ASSERT(hh::needle::Rsdx11Shader, 8);
+
+extern "C" {
+extern void *hhNeedleResourceShaderGarbageList;
+}

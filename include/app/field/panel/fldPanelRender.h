@@ -167,6 +167,8 @@ u32 *fldPanelObjectDelete(void *a0);
 s64 fldPanelGetDefaultValue(void);
 void fldPanelRenderGauge(s64 a0, fldPanelGauge *a1);
 void fldPanelRenderIcon(s64 a0, fldPanelRenderIcon_t *a1);
+extern s16 FLD_PANEL_SPRITE_IDS[30] HIDDEN;
+extern u32 FLD_PANEL_PULSE_PERIODS[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

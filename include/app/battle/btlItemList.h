@@ -232,6 +232,9 @@ u32 *btlParticipateSoundPlayerRelease(btlAISelectAnchor *a0);
 void btlResrcSoundPlay(s64 a0, btlAISelectAnchor *a1, s32 a2);
 s64 btlParticipateSoundStopIfPlaying(s64 a0, btlParticipateSoundHolder *a1);
 void btlParticipateSoundPrepare(s64 a0, btlParticipateSoundPrepareRecord *a1, s32 a2);
+extern s32 gameDartsCameraParam[3] HIDDEN;
+extern const char *btlTypeItemList HIDDEN;
+extern const char *btlTypePendingList HIDDEN;
 }
 
 f32 gfdQuatMakeFromM32(_VmathQuat *a0, _VmathMatrix3 const*a1);

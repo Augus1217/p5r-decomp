@@ -8,6 +8,7 @@ extern "C" {
 #endif
 s64 itfMesManagerGetWindowFrame(s32 index);
 s64 *itfMesManagerSetWindowFrame(s64 *result);
+extern s64 *ITF_MES_WINDOW_FRAME HIDDEN;
 #ifdef __cplusplus
 }
 #endif

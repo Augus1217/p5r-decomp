@@ -37,6 +37,8 @@ extern "C" {
 #endif
 s64 curl_getdate(char *a0, s64 *a1);
 s32 Curl_gmtime(s64 a0, tm *a1);
+extern u8 tz[828] HIDDEN;
+extern s32 curl_month_day_offsets[12] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

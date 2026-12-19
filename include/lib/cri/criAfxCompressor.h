@@ -23,6 +23,8 @@ s64 criAfxCompressor_ProcessSelectLevel(u64 a0, s64 a1, s64 a2, u32 a3, s32 a4, 
 s64 criAfxCompressor_SetParameter(u64 a0, u32 a1, f32 a2);
 f32 criAfxCompressor_GetParameter(s64 a0, u32 a1);
 s64 criAfxCompressor_GetNumProcessChannels(u64 a0, u32 *a1, u32 *a2);
+extern f32 CRIAFX_COMPRESSOR_PARAM_MAX HIDDEN;
+extern f32 CRIAFX_COMPRESSOR_LEVEL_MAX HIDDEN;
 #ifdef __cplusplus
 }
 #endif

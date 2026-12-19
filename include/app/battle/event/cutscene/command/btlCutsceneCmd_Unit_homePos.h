@@ -78,3 +78,7 @@ typedef struct btlCutsceneCmdEplCharunitAreaLink_tag
 SIZE_ASSERT(btlCutsceneCmdEplCharunitAreaLink, 16);
 OFFSET_ASSERT(btlCutsceneCmdEplCharunitAreaLink, pVtbl, 0);
 OFFSET_ASSERT(btlCutsceneCmdEplCharunitAreaLink, pNext, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdEplCharUnitData HIDDEN;
+}

@@ -48,3 +48,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Snd_playUnit, m_pBuffer, 72);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Snd_playUnit, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Snd_playUnit, m_SoundId, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Snd_playUnit, m_unk5c, 92);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamOverviewVtblRef HIDDEN;
+}

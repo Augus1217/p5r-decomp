@@ -481,6 +481,12 @@ void setLoadStart(fldMainWork_t *pWork);
 appResrcUnit *fldMainGetDngBGResrc(fldMainBGQuery *a0);
 char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit);
 s64 j_gfdMemFree_12(s64 a1);
+extern u32 FLD_MAIN_CATEGORY_VALUES[4] HIDDEN;
+extern u32 FLD_MAIN_SLOT_VALUES[3] HIDDEN;
+extern const char *fldMainDataName HIDDEN;
+extern const char *fldMainEmptyStrPtr HIDDEN;
+extern s64(*fldMainBGMngCullingCallbackPtr)(appResrcUnit *) HIDDEN;
+extern fldVisitWork_t fldVisitWork HIDDEN;
 #ifdef __cplusplus
 }
 #endif

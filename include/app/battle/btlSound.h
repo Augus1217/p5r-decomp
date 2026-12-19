@@ -231,6 +231,7 @@ s32 btlSoundIsLoaded(void);
 s32 btlSoundLoad(void);
 void btlSoundPlayCue(s64 a0);
 s64 btlSoundRelease(void);
+extern btlSkillSeSlot btlSkillSeSlotBusyLast HIDDEN;
 }
 
 namespace btl { namespace SkillSE { char Prepared(u32 handle); } }

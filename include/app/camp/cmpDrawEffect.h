@@ -43,6 +43,8 @@ s64 j_cmpDrawResetStateCurrentPrio(s64 a0);
 void cmpDrawStateUpdate(void *pState);
 void cmpEffectSpawn(f32 *a0, s64 a1, char a2);
 void cmpEffectSpawnMisc(f32 *pParts, s32 flags);
+extern s64 cmpRefHolderVtbl[2];
+extern u8 cmpCycleIndex HIDDEN;
 #ifdef __cplusplus
 }
 #endif

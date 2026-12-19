@@ -699,6 +699,14 @@ OFFSET_ASSERT(needleTextureStreamDesc, unk19, 25);
 OFFSET_ASSERT(needleTextureStreamDesc, remainNum, 72);
 OFFSET_ASSERT(needleTextureStreamDesc, unk4c, 76);
 
+extern "C" {
+extern void *needleStateImportInit;
+extern void *needleStateImportSetArg;
+extern void *needleStateImportSetFlag;
+extern void *needleStateImportSetValue;
+extern void *needleStateImportSetMask;
+}
+
 namespace hh { namespace needle { s32 nxGfxTextureResourceCreate1d(s64 a0, needleGpuBufferSlice *a1, u64 *a2, s64 *a3); } }
 namespace hh { namespace needle { s32 nxGfxTextureResourceCreate2d(s64 a0, needleTextureGfxDesc *a1, u64 *a2, s64 *a3); } }
 namespace hh { namespace needle { s32 nxGfxTextureResourceCreate3d(s64 a0, needleRenderArea *a1, u64 *a2, s64 *a3); } }

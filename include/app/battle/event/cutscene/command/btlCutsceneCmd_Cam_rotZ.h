@@ -33,3 +33,7 @@ SIZE_ASSERT(btlCutsceneCmdCamrotZList, 72);
 OFFSET_ASSERT(btlCutsceneCmdCamrotZList, unk0, 0);
 OFFSET_ASSERT(btlCutsceneCmdCamrotZList, pHead, 56);
 OFFSET_ASSERT(btlCutsceneCmdCamrotZList, pSaved, 64);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamRotZData HIDDEN;
+}

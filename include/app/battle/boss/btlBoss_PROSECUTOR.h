@@ -595,3 +595,9 @@ SIZE_ASSERT(btlBossProsecutorUpdateWork, 56);
 OFFSET_ASSERT(btlBossProsecutorUpdateWork, unk0, 0);
 OFFSET_ASSERT(btlBossProsecutorUpdateWork, pList, 40);
 OFFSET_ASSERT(btlBossProsecutorUpdateWork, pNode, 48);
+
+extern "C" {
+extern s32 btlBossProsecutorEfficacyTable[11] HIDDEN;
+extern u32 btlBossProsecutorTable[9] HIDDEN;
+extern const char *btlBossProsecutorVtblRef HIDDEN;
+}

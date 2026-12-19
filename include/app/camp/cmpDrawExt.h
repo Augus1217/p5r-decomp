@@ -9,6 +9,9 @@ extern "C" {
 u32 *cmpDrawSceneReleaseAll(u32 **a1);
 s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *a0);
 s64 cmpDrawGetClassInfo(void);
+extern const char *cmpDrawClassName;
+extern s64 cmpDrawClassTable[2];
+extern s64 *cmpDrawVtablePtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

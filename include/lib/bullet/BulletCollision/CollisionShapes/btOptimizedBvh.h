@@ -188,4 +188,6 @@ OFFSET_ASSERT(bulletRangeCheck, m_pRangeValues, 16);
 
 extern "C" {
 s64 bulletCollisionPoolBuild(bulletCollisionPool *a0, bulletCallbackSink *a1, char a2, f32 *a3, f32 *a4);
+extern void(*bulletDispatchTableOwned[3])(void) HIDDEN;
+extern void(*bulletDispatchTableUnowned[3])(void) HIDDEN;
 }

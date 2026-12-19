@@ -458,6 +458,25 @@ s64 fldTaskSetUpdateFlag(gfdTask *result, char a1);
 void fldStateInit(fldStateInitParam *a0);
 s64 fldPCInfoMarkRelease(gfdTask *result);
 void fldFadeDraw(s64 a0, fldFadeDrawRates *a1);
+extern s16 fldLocalCounterIds[4] HIDDEN;
+extern u16 fldLocalTBoxCounterIds[4] HIDDEN;
+extern u8 fldLocalIdPairs[25] HIDDEN;
+extern u32 fldLocalParamWords[12] HIDDEN;
+extern u16 FLD_ENEMY_KIND_TABLE[8] HIDDEN;
+extern u32 fldLocalDataTable[7] HIDDEN;
+extern u32 fldLocalPartyFlagIds[12] HIDDEN;
+extern u64 fldEncountRateOffsets[11] HIDDEN;
+extern u32 FLD_LOCAL_DUNGEON_FLAG_TABLE[11] HIDDEN;
+extern u16 fldLocalTransformMaskTable[11] HIDDEN;
+extern s16 fldLocalMoveEnableTable[110] HIDDEN;
+extern s64(*fldLocalUnitCheckTable[1])(void) HIDDEN;
+extern s64(*fldLocalPeriodListGetFunc)(u32) HIDDEN;
+extern s64(*fldLocalListGetFunc)(u32) HIDDEN;
+extern void *fldATDngData HIDDEN;
+extern s16 fldLocalSymbolModelCache[10] HIDDEN;
+extern u16 fldLocalMainPhase HIDDEN;
+extern u16 fldLocalSubPhase HIDDEN;
+extern u16 fldLastCall[26] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

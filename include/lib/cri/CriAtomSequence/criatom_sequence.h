@@ -81,6 +81,12 @@ void criAtomSequencePlayListItem_Tick(s64 a0, s32 a1);
 s32 criAtomSequenceBlock_CountActivePlayers(s64 a0);
 s64 criAtom_UseInstrument(s64 a0, s64 a1);
 s32 criAtomPlayer_CanUseInstrument(s64 a0);
+extern u32 criAtom_blockItemTypeTable[6] HIDDEN;
+extern f32 criAtomSequence_globalVolumeMax HIDDEN;
+extern void *criAtomSequence_parameterChangeList HIDDEN;
+extern void *criAtomSequence_parameterChangeFreeList HIDDEN;
+extern void *criAtomSequence_parameterChangeUsedList HIDDEN;
+extern u16 criAtomSequence_commandCount HIDDEN;
 #ifdef __cplusplus
 }
 #endif

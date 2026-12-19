@@ -104,6 +104,7 @@ void btlResultGrowthHeroPersona(s64 a0);
 s64 btlResultGrowthFriendPersona(u64 a0, btlResultData_t *a1);
 void btlResultGrowthBonusPersona(btlResultGrowth_t *a_pGrowth, btlResultData_t *a_pData);
 s32 btlResultGetExpFromLevel(u16 a_nLevel, btlResultData_t *a_pData, u16 a_pc);
+extern f32 BTL_RESULT_EXP_SCALE_TABLE[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -3,9 +3,9 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlReturnArg(s64 a1, s64 a2, s64 a3, s64 a4)
+s32 btlReturnArg(s32 a1, s32 a2, s32 a3, s32 a4)
 {
-    return (u32)a4;
+    return a4;
 }
 #else
 INCLUDE_ASM(btlReturnArg);
@@ -82,7 +82,7 @@ s64 btlReturnOneB()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlReturnZeroL(void)
+s32 btlReturnZeroL(void)
 {
     return 0;
 }
@@ -97,7 +97,7 @@ s64 btlReturnOneC()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlReturnZeroM(void)
+s32 btlReturnZeroM(void)
 {
     return 0;
 }

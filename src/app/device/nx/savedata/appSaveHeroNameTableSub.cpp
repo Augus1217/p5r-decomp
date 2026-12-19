@@ -2,15 +2,15 @@
 #include "app/device/nx/savedata/appSaveHeroNameTableSub.h"
 #include "app/data/datGlobal.h"
 
-s64 appSaveHeroNameTableSub::SetBuffer(void *a0, u64 a1)
+appSaveHeroNameTableSub *appSaveHeroNameTableSub::SetBuffer(void *a0, u64 a1)
 {
     void *buffer = a0;
     if (a1 < 208 || buffer == nullptr)
     {
         buffer = nullptr;
     }
-    m_pBuffer = (s64)buffer;
-    return (s64)this;
+    m_pBuffer = buffer;
+    return this;
 }
 
 u64 appSaveHeroNameTableSub::GetDataSize()
@@ -20,7 +20,7 @@ u64 appSaveHeroNameTableSub::GetDataSize()
 
 bool appSaveHeroNameTableSub::Store()
 {
-    s64 buf = m_pBuffer;
+    s64 buf = (s64)m_pBuffer;
     if (buf != 0)
     {
         s32 index = m_Index;
@@ -41,7 +41,7 @@ bool appSaveHeroNameTableSub::Store()
 
 bool appSaveHeroNameTableSub::Load()
 {
-    s64 buf = m_pBuffer;
+    s64 buf = (s64)m_pBuffer;
     if (buf != 0)
     {
         u32 index = m_Index;
@@ -62,5 +62,5 @@ bool appSaveHeroNameTableSub::Load()
 
 bool appSaveHeroNameTableSub::HasBuffer()
 {
-    return m_pBuffer != 0;
+    return m_pBuffer != nullptr;
 }

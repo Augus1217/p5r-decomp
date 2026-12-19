@@ -34,6 +34,8 @@ f32 criAfxDelay_GetParameter(s64 a0, u32 a1);
 f32 criAfxMultiTapDelay_GetParameter(s64 a0, u32 a1);
 s64 criAfxDelay_GetNumProcessChannels(u64 a0, u32 *a1, u32 *a2);
 s64 criAfxMultiTapDelay_GetNumProcessChannels(u64 a0, u32 *a1, u32 *a2);
+extern f32 criDsp_delay_modulation_offset HIDDEN;
+extern f32 criAfxMultiTapDelay_feedback_ratio HIDDEN;
 #ifdef __cplusplus
 }
 #endif

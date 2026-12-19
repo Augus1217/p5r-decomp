@@ -297,6 +297,19 @@ sub_A99340_ret_t *fldLocalGetSubTable16(void);
 sub_A99360_ret_t *fldLocalGetSubTable17(void);
 s64 fldLocalGetSubTable18Base(void);
 sub_A993A0_ret_t *fldLocalGetCrouchTable_0(void);
+extern void *fldLocalPosData HIDDEN;
+extern void *fldLocalATDngData HIDDEN;
+extern void *fldDngResBlockA HIDDEN;
+extern void *fldLocalMenuData HIDDEN;
+extern void *fldATDngPackTable HIDDEN;
+extern void *fldLocalScaleData HIDDEN;
+extern void *fldEnemyRecordTable HIDDEN;
+extern void *fldDngResBlockB HIDDEN;
+extern void *fldLocalCrouchTable HIDDEN;
+extern void *fldLocalTailData HIDDEN;
+extern void *fldLocalEntryData HIDDEN;
+extern void *fldLocalAstFacilData HIDDEN;
+extern void *fldLocalSubData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -109,3 +109,7 @@ OFFSET_ASSERT(btlCutsceneCamUnitMoveState, actionNum, 168);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unkac, 172);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, angleDeg, 176);
 OFFSET_ASSERT(btlCutsceneCamUnitMoveState, unkb4, 180);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamFovyData HIDDEN;
+}

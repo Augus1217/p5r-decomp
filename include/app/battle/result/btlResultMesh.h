@@ -41,6 +41,27 @@ gfdMesh *btlResultSyncMeshCallbacks(btlResultCommonWork *a0);
 void btlResultCameraProjectPoint(gfdCamera *a0, f32 *a1, f32 *a2, char a3);
 void btlResultMat4Multiply(btlMatrix44 *a1, resrcCamInfoMatrix *a2, btlMatrix44 *a3);
 void btlResultItemIconDraw(btlResultCommonWork *a0, f32 *a1, s32 a2, s16 a3, u32 a4, u32 a5, f32 a6);
+extern f32 btlResultItemRotDeg[4] HIDDEN;
+extern u32 btlResultNumberSpriteTable[8] HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam0 HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam1 HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam2 HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam3 HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam4 HIDDEN;
+extern btlActionCutsceneEntry btlResultLevelUpParam5 HIDDEN;
+extern btlResultLevelUpLayout btlResultLevelUpLayout0 HIDDEN;
+extern btlResultLevelUpLayout btlResultLevelUpLayout1 HIDDEN;
+extern btlResultLevelUpLayout btlResultLevelUpLayout2 HIDDEN;
+extern const char *btlRefHolderVtbl HIDDEN;
+extern s64(*btlResultCallbackReward)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackExp)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackMoney)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackItem)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackBonus)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackFrame)(gfdMesh *) HIDDEN;
+extern gfdNode *(*btlResultCallbackLevelUp)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackPlayer)(gfdMesh *, s64) HIDDEN;
+extern s64(*btlResultCallbackBanner)(gfdMesh *, s64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

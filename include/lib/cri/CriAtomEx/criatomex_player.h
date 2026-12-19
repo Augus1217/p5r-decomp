@@ -115,6 +115,9 @@ s32 criAtomExPlayer_CalculateParameterWorkSize(s32 *a0);
 s64 criAtomExPlayer_Initialize_0(s32 *pMaxCount, s64 pPlayer);
 u32 *criAtomExPlayer_Reset_1(void *pPlayer);
 u32 *criAtomExPlayer_ClearParameterIndexes(void *pPlayer);
+extern u32 criAtomExPlayback_resumeTable[4] HIDDEN;
+extern u32 criAtomExPlayer_startPlaybackTable[25] HIDDEN;
+extern s64 criAtomExPlayer_listHeads[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -54,3 +54,7 @@ typedef struct btlCutsceneAreaLink_tag
 SIZE_ASSERT(btlCutsceneAreaLink, 16);
 OFFSET_ASSERT(btlCutsceneAreaLink, unk0, 0);
 OFFSET_ASSERT(btlCutsceneAreaLink, pNext, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitAnimData HIDDEN;
+}

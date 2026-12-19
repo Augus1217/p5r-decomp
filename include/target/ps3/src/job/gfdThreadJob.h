@@ -1024,6 +1024,13 @@ void gfdArg0SetGameOther(gfdGameCallback *a1);
 gfdThJobPruneHead **gfdThJobListPrune(gfdThJobPruneHead **head);
 sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *a0);
 sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *a0);
+extern _VmathVector3 gfdEPLVec3AxisY;
+extern gfdParamsVec3 gfdDefaultParams;
+extern s64 gfdThJobGlitterFuncTable[2] HIDDEN;
+extern s64 gfdThJobThunderFuncTable[2] HIDDEN;
+extern u64 gfdThJobWindFuncTable[3] HIDDEN;
+extern void(*gfdThJobRunFunc)(gfdJobWork *, gfdGeometry *) HIDDEN;
+extern s64 *(*gfdThJobMaterialUpdateFn)(s64 *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

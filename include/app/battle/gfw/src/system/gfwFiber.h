@@ -41,6 +41,7 @@ SIZE_ASSERT(gfw::FiberProcedure, 8);
 extern "C" {
 #endif
 void gfwFiberWait(s32 delayMs);
+extern const char *gfwFiberData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

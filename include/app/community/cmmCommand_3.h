@@ -24,6 +24,9 @@ void fldLocalNop_1(void);
 s64 cmmCommand_GET_PM_CHAT_INVITE_TYPE(void);
 s64 cmmCommand_CHECK_PUBLIC_HOLIDAY_NEXTDAY(void);
 s64 cmmCommand_SET_STR_PUBLIC_HOLIDAY_NEXTDAY(void);
+extern gfdMesh *cmmKfevtEpl HIDDEN;
+extern cmmKfevtWorkRef cmmInviteWork HIDDEN;
+extern void *cmmChatInviteData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

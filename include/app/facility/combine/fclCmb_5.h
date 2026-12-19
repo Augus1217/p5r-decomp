@@ -98,6 +98,7 @@ s64 fclCmbRootTargetAdvance(fclTargetRef *a0);
 s32 fclCmbInputCheckButton(s64 a1, s64 a2, s64 a3);
 s32 fclMenuGetInputEnable(s64 a1);
 void fclMenuInputEnableTableClear(void);
+extern fclMenuInputEnableTable_t fclMenuInputEnableTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

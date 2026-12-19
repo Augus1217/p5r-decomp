@@ -115,6 +115,28 @@ s64 itfRenderStateSetDefault(void);
 void itfMesManagerDrawPoly(s32 *pEntries, s32 index, s32 variant, u8 r, u8 g, u8 b, u8 a, f32 x, f32 y);
 s64 itfMsgProcedure_SYSTEM(s64 x0_0, s64 a1, s64 a3, s64 a4);
 s64 itfRenderStateSetDrawTask(void);
+extern f32 itfSparkTable[8] HIDDEN;
+extern u32 itfSelectCoordTable[24] HIDDEN;
+extern f32 ITF_MES_WINDOW_OFFSET[27] HIDDEN;
+extern f32 itfMsgLineOffsetTable[5] HIDDEN;
+extern u32 itfMesManagerSelectOffsetTable[18] HIDDEN;
+extern f32 itfMsgRepeatScale HIDDEN;
+extern itfMsgTimerPair itfMsgTimer HIDDEN;
+extern f32 itfMsgEaseRemain HIDDEN;
+extern f32 itfMsgCurPos[2] HIDDEN;
+extern f32 itfMsgStartX HIDDEN;
+extern f32 itfMsgStartY HIDDEN;
+extern f32 itfMsgLineTargetPos[2] HIDDEN;
+extern f32 itfMsgOffset HIDDEN;
+extern f32 itfMsgOffsetStart HIDDEN;
+extern f32 itfMsgOffsetEnd HIDDEN;
+extern cmpParticleParam itfMsgParticleParam HIDDEN;
+extern f32 itfMsgAnimTimer[2] HIDDEN;
+extern itfSelectEffect itfMsgSelectEffect HIDDEN;
+extern itfMsgSelectInfo_t itfMsgSelectInfo HIDDEN;
+extern itfMsgSelectRect_t itfMsgSelectRect HIDDEN;
+extern s64 itfMsgSelectRows[0] HIDDEN;
+extern itfMsgCursorState_t itfMsgCursorState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

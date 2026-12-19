@@ -53,6 +53,7 @@ void itfObjectsRelease(itfSceneObjects *a0);
 s64 itfSelectTaskSetFlag(s32 index);
 s32 itfSelectTaskIsReady(s32 index);
 s32 itfSelectTaskGetResult(s32 index);
+extern void *spTaskWork__mdlSelectTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

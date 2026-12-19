@@ -113,6 +113,9 @@ gfdTask *fldVltFilterSetLocked(char a1);
 void fldVltFilterRemove(void);
 s64 utlDngResultMenuInit(utlDngResultMenuArg *a0, s32 a1, s32 a2);
 s32 utlSliderStepUpdate(utlSliderStepArg *a0, s32 *a1, s32 *a2, s32 *a3);
+extern void *utlDngResultRegistryKey HIDDEN;
+extern void *utlDngResultSwitchEntryA HIDDEN;
+extern void *utlDngResultSwitchEntryB HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -182,4 +182,5 @@ OFFSET_ASSERT(btlTalkLoaderState, pPakFileNext, 1720);
 extern "C" {
 s64 btlTalkDataEntriesRelease(btlTalkDataTable *table);
 s64 btlTalkDataPushTextSource(s64 result, btlTalkDataSourceList *pList, u32 index);
+extern btlTalkPakEntry btlTalkFileHoldupPak HIDDEN;
 }

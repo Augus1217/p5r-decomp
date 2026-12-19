@@ -391,6 +391,7 @@ s64 fldSupportMsgPushFlagged97(btlFieldObjectGame *a0);
 #else
 s64 fldSupportMsgPushFlagged97(void *a0);
 #endif
+extern u32 fldSupportMsgIdTable[20] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

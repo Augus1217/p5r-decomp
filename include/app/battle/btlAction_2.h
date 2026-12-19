@@ -33,4 +33,18 @@ s32 btlActionCheckHitArea(btl::action::Participate *a0, btl::Package *a1, u64 a2
 s64 btlParticipateWaitTimelineReady(btlTimelineWaitOwner *a0, btl::Package *a1);
 s32 btlActionCalcAiScore(btl::action::Participate *a0, s32 *a1, s32 *a2, btl::Package *a3);
 s64 btlActionApplyDamage(btl::action::Participate *a0, btl::Package *a1);
+extern u32 btlGunSelectParams[9] HIDDEN;
+extern void(*btlActionDeleteItemProc)(s64, s64 *) HIDDEN;
+extern const char *gameStageRefVtable HIDDEN;
+extern s64(*btlWorkFuncPtr)(u64 *, s64) HIDDEN;
+extern s64(*btlActionEventProcRef)(s64, btl::Package *) HIDDEN;
+extern s64(*btlActionPackageFuncPtr)(btl::Action *, btl::Package *) HIDDEN;
+extern s64(*btlPairFuncPtr)(void *, void *) HIDDEN;
+extern s64(*btlWorkPackageFuncPtr)(u64 *, btl::Package *) HIDDEN;
+extern const char *btlSmartPointerSceneVtable HIDDEN;
+extern const char *btlSmartPointerResidentDataVtable HIDDEN;
+extern s64(*btlActionReinforcementProc)(s64, btl::Package *) HIDDEN;
+extern void *gameAttackCameraWork;
+extern void *gameAttackCameraWorkEnd HIDDEN;
+extern gfw::Effect *gameAttackEffect HIDDEN;
 }

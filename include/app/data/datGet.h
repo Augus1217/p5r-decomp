@@ -18,6 +18,7 @@ s32 datCounterDec(s32 a1);
 s64 datSaveProcOptionFlags(s64 a1, s64 a2, s64 a3);
 s64 datLoadProcOptionFlags(s64 a1, s64 a2, s64 a3);
 s32 datGetVoiceLanguage(void);
+extern s32 DAT_COUNTER_OPTION_INDEX[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

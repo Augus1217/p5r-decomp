@@ -5780,7 +5780,7 @@ public:
     s64 SetAmmoTarget(btlGuiUnitHandle *a0);
     s64 UpdateAmmo();
     s64 SetAmmoRate(f32 a0);
-    char CreateCharaOrder(gfw::SmartPointer<btl::Action> a0, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*list);
+    char CreateCharaOrder(gfw::SmartPointer<btl::Action> a0, gfw::PointerList<gfw::SmartPointer<btl::Action> > const*a1);
     void DeleteCharaOrder();
     char CheckCharaOrderIsEnd();
     void GetCharaOrderAction();
@@ -17409,17 +17409,19 @@ OFFSET_ASSERT(gfdCameraMatrix, col3Y, 52);
 OFFSET_ASSERT(gfdCameraMatrix, col3Z, 56);
 OFFSET_ASSERT(gfdCameraMatrix, col3W, 60);
 
-/// Size 0xE0.
+/// Size 0xF0.
 typedef struct gfdCullInfo_tag
 {
     _VmathVector4 planeFrustum[6]; ///< 0x0
     _VmathVector3 vecFrustum[8]; ///< 0x60
+    _VmathVector4 rowW; ///< 0xE0
 } gfdCullInfo;
-SIZE_ASSERT(gfdCullInfo, 224);
+SIZE_ASSERT(gfdCullInfo, 240);
 OFFSET_ASSERT(gfdCullInfo, planeFrustum, 0);
 OFFSET_ASSERT(gfdCullInfo, vecFrustum, 96);
+OFFSET_ASSERT(gfdCullInfo, rowW, 224);
 
-/// Size 0x1C0.
+/// Size 0x1D0.
 typedef struct gfdCamera_tag
 {
     gfdObject object; ///< 0x0
@@ -17428,34 +17430,34 @@ typedef struct gfdCamera_tag
     s32 flags; ///< 0xA0
     u8 unka4[12]; ///< 0xA4
     gfdCullInfo cull; ///< 0xB0
-    f32 nearClip; ///< 0x190
-    f32 farClip; ///< 0x194
-    f32 fovy; ///< 0x198
-    f32 aspect; ///< 0x19C
-    f32 roll; ///< 0x1A0
-    s32 dirty; ///< 0x1A4
-    void *sync; ///< 0x1A8
-    gfdReference ref; ///< 0x1B0
-    s32 dirtyFlags; ///< 0x1B4
-    s64 pDirtyObj; ///< 0x1B8
+    f32 nearClip; ///< 0x1A0
+    f32 farClip; ///< 0x1A4
+    f32 fovy; ///< 0x1A8
+    f32 aspect; ///< 0x1AC
+    f32 roll; ///< 0x1B0
+    s32 dirty; ///< 0x1B4
+    void *sync; ///< 0x1B8
+    gfdReference ref; ///< 0x1C0
+    s32 dirtyFlags; ///< 0x1C4
+    s64 pDirtyObj; ///< 0x1C8
 } gfdCamera;
-SIZE_ASSERT(gfdCamera, 448);
+SIZE_ASSERT(gfdCamera, 464);
 OFFSET_ASSERT(gfdCamera, object, 0);
 OFFSET_ASSERT(gfdCamera, view, 32);
 OFFSET_ASSERT(gfdCamera, projection, 96);
 OFFSET_ASSERT(gfdCamera, flags, 160);
 OFFSET_ASSERT(gfdCamera, unka4, 164);
 OFFSET_ASSERT(gfdCamera, cull, 176);
-OFFSET_ASSERT(gfdCamera, nearClip, 400);
-OFFSET_ASSERT(gfdCamera, farClip, 404);
-OFFSET_ASSERT(gfdCamera, fovy, 408);
-OFFSET_ASSERT(gfdCamera, aspect, 412);
-OFFSET_ASSERT(gfdCamera, roll, 416);
-OFFSET_ASSERT(gfdCamera, dirty, 420);
-OFFSET_ASSERT(gfdCamera, sync, 424);
-OFFSET_ASSERT(gfdCamera, ref, 432);
-OFFSET_ASSERT(gfdCamera, dirtyFlags, 436);
-OFFSET_ASSERT(gfdCamera, pDirtyObj, 440);
+OFFSET_ASSERT(gfdCamera, nearClip, 416);
+OFFSET_ASSERT(gfdCamera, farClip, 420);
+OFFSET_ASSERT(gfdCamera, fovy, 424);
+OFFSET_ASSERT(gfdCamera, aspect, 428);
+OFFSET_ASSERT(gfdCamera, roll, 432);
+OFFSET_ASSERT(gfdCamera, dirty, 436);
+OFFSET_ASSERT(gfdCamera, sync, 440);
+OFFSET_ASSERT(gfdCamera, ref, 448);
+OFFSET_ASSERT(gfdCamera, dirtyFlags, 452);
+OFFSET_ASSERT(gfdCamera, pDirtyObj, 456);
 
 /// Size 0x80.
 typedef struct gfdCullCorners_tag

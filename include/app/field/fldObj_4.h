@@ -148,6 +148,11 @@ gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0);
 s32 fldSpritePrepare(fldSprite *a0);
 fldTaskObj *fldObjInit(fldTaskObj *a0);
+extern u32 fldRightBarEntry[4] HIDDEN;
+extern u32 fldBandEntry[4] HIDDEN;
+extern u32 fldRingEntries[16] HIDDEN;
+extern const char *FLD_WIPE_SPR_PATHS[3] HIDDEN;
+extern const char *FLD_WIPE_TEXTURE_PATHS[3] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

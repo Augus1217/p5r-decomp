@@ -123,6 +123,8 @@ void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParam
 s64 gfdEPLPolygonBoardGetParamWord(gfdEPLPolygonBoardRef *a0);
 void gfdEPLPolygonBoardApplyKey(gfdEPLPolygonBoard *pPolyBoard, gfdKeyTrack *pKey);
 void gfdEPLPolygonBoardSetDirty(gfdEPLPolygonBoard *pPolyBoard);
+extern s64(*gfdEPLPolygonBoardTypeTable[5])(gfdStream *, u64) HIDDEN;
+extern void(*gfdEPLPolygonBoardJobRelease)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

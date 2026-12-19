@@ -266,4 +266,6 @@ s64 nxNetHeapAlloc(s64 a1);
 s64 nxNetHeapFree(s64 a1);
 s32 nxNetLoginNgs(nxNetSessionNgsLogin *a0);
 void nxNetButtonGuideUpdate(void);
+extern u64 *(*appNetWorkerFunc)(u64 *) HIDDEN;
+extern u64 nxNetPiaHandle HIDDEN;
 }

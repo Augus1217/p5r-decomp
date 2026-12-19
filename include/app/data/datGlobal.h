@@ -1020,6 +1020,23 @@ s64 datGlobalArmorGet(u16 index);
 s64 datGlobalAccessoryGet(u16 index);
 s64 datGlobalConsumableGet(u16 index);
 s64 datGlobalEventGet(u16 index);
+extern s64(*datGlobalValueFuncTable[9])(u16) HIDDEN;
+extern s64(*datGlobalLookupFuncTable[9])(u16) HIDDEN;
+extern void(*datGlobalCallFuncTable[9])(void) HIDDEN;
+extern const char *datCustomTypeTextA[11] HIDDEN;
+extern const char *datCustomTypeTextB[11] HIDDEN;
+extern const char *datCustomTypeTextC[11] HIDDEN;
+extern const char *datCustomTypeTextD[11] HIDDEN;
+extern const char *datCustomTypeTextE[11] HIDDEN;
+extern const char *datCustomTypeTextF[11] HIDDEN;
+extern const char *datCustomTypeTextG[11] HIDDEN;
+extern const char *datCustomTypeTextH[11] HIDDEN;
+extern datSaveData datGlb HIDDEN;
+extern datSaveData datGlobalTemporary HIDDEN;
+extern s64 pDatBackupSlot[0] HIDDEN;
+extern void *datGlobalBackup_0 HIDDEN;
+extern void *datGlobalGameState;
+extern u8 datCustomTypeText[2048] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

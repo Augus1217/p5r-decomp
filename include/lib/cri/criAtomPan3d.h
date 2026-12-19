@@ -22,6 +22,21 @@ void criAtomPan3d_Initialize(void);
 void criAtomPan3d_Finalize(void);
 s32 criAtomPan3d_GetDefaultPanSpeakerType(void);
 s32 criAtomParameter2_GetNumActive(void);
+extern f64 criAtomEx3d_randomPositionOneThird HIDDEN;
+extern CriAtomParameter2PanningChannelInfoTag criatomparameter_panning_channel_info_4ch_in_6ch_mapping_1 HIDDEN;
+extern CriAtomParameter2PanningChannelInfoTag criatomparameter_panning_channel_info_4ch_in_6ch HIDDEN;
+extern CriAtomParameter2PanningChannelInfoTag criatomparameter_panning_channel_info_6ch_in_8ch HIDDEN;
+extern f32 criatomparameter_speaker_angles6[8] HIDDEN;
+extern CriAtomParameter2PanningChannelInfoTag criatomparameter_panning_channel_info_4ch HIDDEN;
+extern CriAtomParameter2PanningChannelInfoTag criatomparameter_panning_channel_info_4ch_in_5ch HIDDEN;
+extern f32 criatomparameter_speaker_angles[8] HIDDEN;
+extern f32 CRIATOM_PI HIDDEN;
+extern f32 criAtomPan3d_channelMappingGain HIDDEN;
+extern f32 CRIATOM_HALF_PI HIDDEN;
+extern f32 CRIATOM_EPSILON HIDDEN;
+extern s64(*criAtomEx3d_distanceCallback)(u64, u64) HIDDEN;
+extern s32 criAtomPan3d_ringMode HIDDEN;
+extern s32 criAtomPan3d_defaultSpeakerType HIDDEN;
 #ifdef __cplusplus
 }
 #endif

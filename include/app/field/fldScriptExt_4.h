@@ -30,6 +30,8 @@ s64 fldScript_FLD_AST_DISPLAY(void);
 s64 fldScript_FLD_AST_CHK_SEL_HIDEOUT(void);
 s64 fldUiObjGetShared(void);
 s64 fldMoveSetInit(fldMoveSet *a0);
+extern s16 fldPanelAssistShortTable[2] HIDDEN;
+extern s16 fldSlotFrame[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

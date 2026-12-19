@@ -133,6 +133,21 @@ s64 appResrcSlotBuildPakHashes(appResrcSlot *a0);
 s32 appPakFindFileDevice(char *a1, appPakFileInfo **a2, char *a3);
 void appPakDeviceRelease(s64 a1);
 s64 appResrcSafeRemoveTask(gfdTask *a1);
+extern const char *appResrcCacheNamesA[12] HIDDEN;
+extern const char *appResrcCacheNamesB[47] HIDDEN;
+extern const char *appResrcCacheNamesC[61] HIDDEN;
+extern appStorageDevice_s *appResrcTypeTable HIDDEN;
+extern void *appResrcCacheBuffer HIDDEN;
+extern fldFbnMaskHeader appResrcCacheState HIDDEN;
+extern appStorageDevice_s *appPakDevice0 HIDDEN;
+extern appStorageDevice_s *appPakDevice1 HIDDEN;
+extern appStorageDevice_s *appPakDevice2 HIDDEN;
+extern appStorageDevice_s *appPakDevice3 HIDDEN;
+extern appStorageDevice_s *appPakDevice4 HIDDEN;
+extern appStorageDevice_s *appPakDevice5 HIDDEN;
+extern appStorageDevice_s *appPakDevice6 HIDDEN;
+extern appStorageDevice_s *appPakDevice7 HIDDEN;
+extern u32 evtPakRequestSlotIndex HIDDEN;
 #ifdef __cplusplus
 }
 #endif

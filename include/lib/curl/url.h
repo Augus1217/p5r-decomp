@@ -36,6 +36,8 @@ s64 find_dead_conn(s64 a1, u64 *a2);
 s32 call_disconnect_if_dead(s64 a1, Curl_easy *a2);
 s64 Curl_bitmask_filter(s64 result);
 bool Curl_conn_key_equal(s64 a1, s64 a2);
+extern u8 CURL_ASTERISK_STRING[2] HIDDEN;
+extern u32 curl_uc_to_curlcode_table[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -981,6 +981,17 @@ OFFSET_ASSERT(needleViewDescEntry, flags, 36);
 OFFSET_ASSERT(needleViewDescEntry, typeId, 96);
 OFFSET_ASSERT(needleViewDescEntry, usageId, 97);
 
+extern "C" {
+extern const char *NEEDLE_STENCIL_OP_TABLE HIDDEN;
+extern const char *NEEDLE_STENCIL_COMPARE_TABLE HIDDEN;
+extern const char *needleDefaultBlendColor HIDDEN;
+extern const char *NEEDLE_BLEND_OP_TABLE HIDDEN;
+extern const char *NEEDLE_BLEND_FACTOR_INDEX_TABLE HIDDEN;
+extern const char *NEEDLE_COMPARISON_FILTER_TABLE HIDDEN;
+extern const char *NEEDLE_ADDRESS_MODE_TABLE HIDDEN;
+extern const char *NEEDLE_SAMPLER_COMPARE_FUNC_TABLE HIDDEN;
+}
+
 namespace hh { namespace needle { sub_1068590_ret_t *CreateContextState(s64 a1, needleHandle *a2, char a3); } }
 namespace hh { namespace needle { s64 SubmitRenderHandle(needleRenderTarget *a0, hh::needle::RsdxObject *a1); } }
 namespace hh { namespace needle { s64 ViewInfoInit(needleItemRef *info, needleItemHandle *object, u32 mipCount); } }

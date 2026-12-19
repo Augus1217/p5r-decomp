@@ -255,6 +255,7 @@ bool fldPanelIsDone(fldPanelFlags *a0);
 void fldPanelPlace(fldPanelCardWork *a0);
 void fldCardAnimUpdate(fldPanelCardWork *a0, fldCardAnim *a1);
 gfdNode *fldMeshNodeRelease_0(fldMeshNode *a0);
+extern void(*fldPanelDrawFn)(s64, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

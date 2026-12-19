@@ -885,6 +885,13 @@ s64 shdPersonaStockListUpdate(gfdTask *a1);
 s64 shdTaskFreeWork(gfdTask *a0);
 s64 shdPersonaHpSpRecoverUpdate(gfdTask *a1);
 s64 fldPanelInstKillFreeWorkData(gfdTask *a0);
+extern u16 shdMeshTable15D13E0[2] HIDDEN;
+extern s32 shdPanelLayoutX[0] HIDDEN;
+extern u32 shdMeshParamTable[11] HIDDEN;
+extern shdMaskRectDrawParam1 shdPanelMaskRect0 HIDDEN;
+extern shdMaskRectDrawParam1 shdPanelMaskRect1 HIDDEN;
+extern shdMaskRectDrawParam1 shdPanelMaskRect2 HIDDEN;
+extern shdMaskRectDrawParam1 shdPanelMaskRect3 HIDDEN;
 #ifdef __cplusplus
 }
 #endif

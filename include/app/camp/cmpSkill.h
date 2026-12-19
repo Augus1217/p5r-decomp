@@ -703,6 +703,10 @@ void cmpDestroyCampSkill(cmpSkillCampWork *a0, cmpSkillSequenceRef *a1);
 s64 cmpSkillListTaskUpdate(gfdTask *a1);
 s64 cmmCommunityTaskRelease(gfdTask *a0);
 s64 cmmCommunityCheckSkillCard(s64 a1);
+extern f32 cmpSkillCursorOffsets[4] HIDDEN;
+extern f32 cmpSkillPageFloatTable[12] HIDDEN;
+extern cmpRowVector cmpSkillPolyVec02 HIDDEN;
+extern cmpRowVector cmpSkillPolyVec03 HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -439,6 +439,11 @@ s32 appSaveDataReadV46(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecord(appGlobalRecordReader *a0, u32 *a1);
 s32 appSaveDataReadV47(s64 a0, appSaveReadState *a1);
 u32 *appDeviceReadGlobalRecordName(appGlobalRecordNameReader *a0, u32 *a1);
+extern s64(*appSaveDataPackWriteDefaultFunc)(void *) HIDDEN;
+extern s64(*appSaveDataPackWriteStateFunc)(void *, u32 *) HIDDEN;
+extern u32 *(*appSaveDataPackWriteStateAltFunc)(void *, u32 *) HIDDEN;
+extern u32 *(*appSaveDataReadFuncV46)(void *, u32 *) HIDDEN;
+extern u32 *(*appSaveDataReadFuncV47)(void *, u32 *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

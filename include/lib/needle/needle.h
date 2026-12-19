@@ -2100,6 +2100,75 @@ OFFSET_ASSERT(nxGfxTextureMeasure3d, mipAlign, 120);
 OFFSET_ASSERT(nxGfxTextureMeasure3d, isTiled, 128);
 OFFSET_ASSERT(nxGfxTextureMeasure3d, unk81, 129);
 
+extern "C" {
+extern u32 NEEDLE_BLEND_FACTOR_TABLE[19] HIDDEN;
+extern u32 NEEDLE_BLEND_FUNCTION_TABLE[5] HIDDEN;
+extern u32 needleClearFormatCodeTable[86] HIDDEN;
+extern void *nxGfxShaderBinaryVtable;
+extern void *nxGfxShaderPoolVtablePtr HIDDEN;
+extern void *nxGfxShaderVtablePtr HIDDEN;
+extern void *nxGfxVertexShaderVtablePtr HIDDEN;
+extern void *nxGfxShaderInfoOffsetTable HIDDEN;
+extern void *nxGfxPixelShaderVtablePtr HIDDEN;
+extern void *nxGfxComputeShaderVtablePtr HIDDEN;
+extern s64 needleRsdxDevice11ContextVtbl HIDDEN;
+extern void *needleInputSlotSetFuncs HIDDEN;
+extern s64 needleRsdxDevice11MemoryBlockVtbl HIDDEN;
+extern s32 needleRsdxDevice11MemoryBlockCount;
+extern void *nxDefaultTextureMemoryType;
+extern void *needleTraceSlot0;
+extern void *needleTraceSlot1;
+extern void *needleTraceSlot2;
+extern void *needleTraceSlot3;
+extern void *needleTraceSlot4;
+extern void *nxNvnMemoryPoolGetFlags;
+extern void *nxNvnTextureBuilderGetStorageSize;
+extern void *needleFormatClassEntry;
+extern void *needleFormatSizeEntry;
+extern void *needleFormatCodeEntry;
+extern void *needleFormatWidthEntry;
+extern void *nxNvnTextureBuilderSetMemoryPool;
+extern void *needleFormatHeightEntry;
+extern void *needleFormatDepthEntry;
+extern void *needleFormatLevelEntry;
+extern void *needleFormatAspectEntry;
+extern void *needleBlendFunctionTable;
+extern void *needleClearStateImport2;
+extern void *nxGfxSetBlendColorFnRef;
+extern void *nxGfxBindBlendStateFnRef;
+extern void *nxGfxBindPolygonStateFnRef;
+extern void *nxGfxBindColorStateFnRef;
+extern void *nxGfxBarrierFnRef;
+extern void *needleClearStateImport3;
+extern void *needleSetVertexBufferImport;
+extern void *needleInputSlotGlobal;
+extern void *needleTraceSlot7;
+extern void *needleUpdateBlendImport0;
+extern void *needleUpdateBlendImport1;
+extern void *needleUpdateBlendImport2;
+extern void *nxGfxDepthStencilStateSetDepthTestEnableFnRef;
+extern void *needleRenderSettingEntry;
+extern void *nxGfxDepthStencilStateSetStencilTestEnableFnRef;
+extern void *needleInputLayoutGlobal;
+extern void *nxGfxDepthStencilStateSetDepthFuncFnRef;
+extern void *needleSetVertexBufferImport2;
+extern void *nxGfxDepthStencilStateSetStencilFuncFnRef;
+extern void *nxGfxDepthStencilStateSetStencilOpFnRef;
+extern void *nxGfxBindDepthStencilStateFnRef;
+extern void *needleUpdateBlendImport3;
+extern void *needleDeviceSettingEntry;
+extern void *nxGfxSetStencilMaskFnRef;
+extern void *needleDeviceRenderDataEntry;
+extern void *nxGfxSetStencilRefFnRef;
+extern void *needleTraceSlot9;
+extern void *needleClearColorStateEntry;
+extern void *needleGraphicsStateTable;
+extern void *needleResolveSubresourceEntry;
+extern void *needleClearAspectEntry;
+extern void *nxNvnCommandBufferSetCopyRowStride;
+extern void *nxNvnCommandBufferSetCopyImageStride;
+}
+
 namespace hh { namespace needle { s64 DeviceIsEnabled(); } }
 namespace hh { namespace needle { void DeviceBegin(); } }
 namespace hh { namespace needle { void DeviceEnd(); } }

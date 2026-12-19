@@ -348,6 +348,7 @@ void gfdEPLPolygonFlashSetDirty(gfdEPLPolygonFlash *pPolyFlash);
 f32 gfdEPLPolygonItemInit(gfdEPLPolygonItemCtx *a0, f32 *a1, u32 a2, f32 a3);
 void gfdEPLPolygonFlashRangeStreamRead(gfdStream *stream, gfdEPLPolygonFlashRangeParams *params);
 s64 gfdEPLPolygonFlashRangeStreamWrite(gfdStream *stream, gfdEPLPolygonFlashRangeParamsOut *params);
+extern s64(*gfdEPLPolygonFlashTypeTable[5])(gfdStream *, u64) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

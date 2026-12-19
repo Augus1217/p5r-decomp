@@ -22,6 +22,7 @@ void criAtomFader_SetFadeOutTime(CriAtomFaderTag *a0, s32 a1);
 void criAtomFader_SetFadeInTime(CriAtomFaderTag *a0, s32 a1);
 void criAtomFader_SetFadeInStartOffset(CriAtomFaderTag *a0, s32 a1);
 void criAtomFader_SetFadeOutEndDelay(CriAtomFaderTag *a0, s32 a1);
+extern s32 g_cri_atom_fader_init_count HIDDEN;
 #ifdef __cplusplus
 }
 #endif

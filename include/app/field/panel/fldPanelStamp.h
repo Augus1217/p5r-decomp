@@ -403,6 +403,22 @@ s32 fldModelSlotGetId(s64 a1, s64 a2);
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *a0, s32 a1);
 sub_CE159C_ret_t *gfdGetAppObject(gfdAppCtx *a0, s32 a1);
 s64 fldPanelStampEntryInit(fldModelSlotLink *a0);
+extern u32 itfButtonGuideMaskIconOffsets[16] HIDDEN;
+extern u8 sprInputPadMaskToButtonIdJumpTable HIDDEN;
+extern void ***gameDialogVtblPtr HIDDEN;
+extern appMenuTaskObject **appMenuTaskPtr HIDDEN;
+extern s64(*appTaskCallbackFunc)(s64, char **, void *) HIDDEN;
+extern void(*padDisconnectedDialogEvent)(void) HIDDEN;
+extern void(*appRenderFlagSetCallback)(void) HIDDEN;
+extern void(*appAppletThreadCallback)(void) HIDDEN;
+extern void(*appRenderFlagClearCallback)(void) HIDDEN;
+extern s64(*gamePeripheralTaskFunc)(void) HIDDEN;
+extern void(*gamePeripheralLoadBuf)(void) HIDDEN;
+extern s64(*gamePeripheralWorkBuf)(void) HIDDEN;
+extern void(*gamePeripheralHeapBuf)(void) HIDDEN;
+extern void(*gamePeripheralPoolBuf)(void) HIDDEN;
+extern s16 appInputDefaultBindings[0] HIDDEN;
+extern void *appMenuTaskVtblSlot;
 #ifdef __cplusplus
 }
 #endif

@@ -538,6 +538,7 @@ extern "C" {
 f32 bulletMotionStateInit(s64 body, bulletMotionState_t *state);
 f32 bulletBodyCacheSetMass(bulletBodyCache *cache, gameVec3Ref *massVec, f32 dt);
 void bulletStepStateAdvance(bulletStepState *state, f32 dt);
+extern s64(*bulletFreeFunc)(void) HIDDEN;
 }
 
 s64 btAlignedAllocInternal(u32 a0, s32 a1);

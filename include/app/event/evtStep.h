@@ -75,6 +75,7 @@ void evtNoopUpdate(s64 a0);
 void evtStepParamReset(s64 a0, evtStepParamResetState *a1);
 void evtStepParamRead(evtStepParamReadState *a0, void *a1, s64 a2);
 void evtStepParamWrite(void *a0, evtStepOutputParam *a1, u8 a2);
+extern u32 EVT_CAM_SHAKE_TABLE[5] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -913,6 +913,30 @@ s64 fldMypalaceDrawListView(fldMypalaceListView *a0, s64 a1, f32 a2, f32 a3);
 void fldMypalaceDrawListEntry(fldMypalaceDrawView *a0, u16 a1, fldMypalaceDrawParam *a2, s64 a3, char a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void fldMypalaceDrawListItem(f32 *a0, u8 a1, fldMypalaceListParam *a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8);
 void subAreaTick(s64 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+extern s16 fldMypalaceSoundIds[4] HIDDEN;
+extern fclMsPanelAnimTarget SUB_MUSIC_LIST_COLORS_A HIDDEN;
+extern fclMsPanelAnimTarget SUB_MUSIC_LIST_COLORS_B HIDDEN;
+extern fclMsPanelAnimTarget SUB_MUSIC_LIST_COLORS_C HIDDEN;
+extern fclMsPanelAnimTarget SUB_MUSIC_LIST_COLORS_D HIDDEN;
+extern f32 subImageViewerFadeC[8] HIDDEN;
+extern s16 fldMypalaceEntryIndices[7] HIDDEN;
+extern u32 fldMypalaceSoundParams[3] HIDDEN;
+extern fldLayoutEntry fldMypalaceEntryLayout HIDDEN;
+extern fldMypalaceViewValue fldMypalaceViewState HIDDEN;
+extern s16 fldMypalaceImageIds[4] HIDDEN;
+extern s16 fldMypalaceMenuIds[20] HIDDEN;
+extern fldMypalaceViewValue fldMypalaceViewFlags HIDDEN;
+extern s16 fldMypalaceFrameIds[36] HIDDEN;
+extern void *fldMypalaceViewObject HIDDEN;
+extern void *subSoundViewerTask HIDDEN;
+extern void *subMusicPlayerYesEntryName HIDDEN;
+extern void *subMusicPlayerYesEntryKeys HIDDEN;
+extern void *subMusicPlayerNoEntryName HIDDEN;
+extern void *subMusicPlayerNoEntryKeys HIDDEN;
+extern void *subBindNameA HIDDEN;
+extern void *subBindNameB HIDDEN;
+extern void *subBindNameC HIDDEN;
+extern void *subBindNameD HIDDEN;
 #ifdef __cplusplus
 }
 #endif

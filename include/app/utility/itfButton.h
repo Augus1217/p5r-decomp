@@ -365,6 +365,17 @@ s64 itfFieldIconUpdate(void);
 fldIconEntry *fldIconTableGetEntry(fldIconTable *a0, s32 a1, s32 a2);
 s64 fldIconTableFindEntryByName(fldIconTable *a0, s64 a1);
 s64 fldModelSlotBindAllTextures(s64 a1);
+extern u32 sprMainCameraKindTable[90] HIDDEN;
+extern s32 itfButtonTexLimitTable[10] HIDDEN;
+extern u32 itfButtonTexOffsetTable[10] HIDDEN;
+extern const char *utlButtonNames[89] HIDDEN;
+extern const char *utlButtonSuffixNames[7] HIDDEN;
+extern const char *utlButtonFileNames[57] HIDDEN;
+extern const char *itfButtonPakNames[5] HIDDEN;
+extern const char *itfButtonTexInfoNames[5] HIDDEN;
+extern const char *btnReplaceNames[83] HIDDEN;
+extern s64(*subButtonResourcesLoadTaskFunc)(void) HIDDEN;
+extern void *subButtonResourceCache;
 #ifdef __cplusplus
 }
 #endif

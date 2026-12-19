@@ -71,3 +71,7 @@ OFFSET_ASSERT(btlCutsceneCmdObjectHelperTarget, isVisible, 168);
 OFFSET_ASSERT(btlCutsceneCmdObjectHelperTarget, unka9, 169);
 OFFSET_ASSERT(btlCutsceneCmdObjectHelperTarget, resrcId, 200);
 OFFSET_ASSERT(btlCutsceneCmdObjectHelperTarget, unkcc, 204);
+
+extern "C" {
+extern const char *gameCutsceneCmdEplObjectHelperVtbl HIDDEN;
+}

@@ -48,3 +48,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_StartTime, 140);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_Enable, 144);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_IsEnabled, 145);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_correct, m_unk92, 146);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamCharaMoveData HIDDEN;
+}

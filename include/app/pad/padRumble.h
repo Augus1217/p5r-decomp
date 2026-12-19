@@ -17,6 +17,9 @@ s32 scrCommand_RUMBLE_STOP_L(void);
 s32 scrCommand_RUMBLE_START_S(void);
 s32 scrCommand_RUMBLE_STOP_S(void);
 s32 scrCommand_RUMBLE_STOP(void);
+extern s32 padRumbleParam[0] HIDDEN;
+extern padRumbleState padRumbleStateL HIDDEN;
+extern padRumbleState padRumbleStateS HIDDEN;
 #ifdef __cplusplus
 }
 #endif

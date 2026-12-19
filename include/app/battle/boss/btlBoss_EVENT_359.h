@@ -638,4 +638,7 @@ OFFSET_ASSERT(btlPackageUpdateView, pUnitList, 304);
 
 extern "C" {
 void btlCalcFloatParam(btlGuiDamageMatrix *a0, btlMatrix44 *a1);
+extern char btlBossEvent359CutscenePath[43] HIDDEN;
+extern u32 btlBossEvent359PhaseUpdateParams[3] HIDDEN;
+extern const char *btlBossVtableRef HIDDEN;
 }

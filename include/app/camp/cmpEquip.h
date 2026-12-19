@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/camp/cmpMisc.h"
 #include "app/camp/cmpSeqBase.h"
 #include "app/camp/cmpStateBase.h"
@@ -1072,6 +1073,18 @@ s64 cmpEquipDrawEquip(u16 a1, u32 a2, u32 a3, u8 a4, s16 a5, f32 a6, f32 a7, lon
 void cmpEquipAddAnimEntry(cmpEquipDrawItem *a0, s16 a1, cmpEquipPanel *a2, f32 a3, f32 a4);
 void cmpEquipDrawItemHelp(u32 a0, cmpEquipItemRow *a1, char a2, cmpEquipItemHelpState *a3, long double a4, long double a5);
 f32 cmpDrawCount(u8 a0, u16 a1, sprWork_s *work, f32 a3, f32 a4);
+extern u32 CMP_EQUIP_CATEGORY_TABLE[5] HIDDEN;
+extern f32 EQUIP_POS_ROT[5][3] HIDDEN;
+extern gfdCommonVec2 NOWEQUIP_TYPE_BASE_VEC[2][4] HIDDEN;
+extern u32 cmpEquipIconSprTable[15] HIDDEN;
+extern u32 cmpEquipIconSprTableAlt[15] HIDDEN;
+extern gfdCommonVec2 NOWEQUIP_ITEM_BASE_VEC[2][4] HIDDEN;
+extern u8 AGGR_CONST_cmpEquipDrawPcListCursor[20] HIDDEN;
+extern f32 cmpEquipRowOffsetTable[5] HIDDEN;
+extern u8 cmpEquipVertOffsetTable[48] HIDDEN;
+extern u32 cmpEquipPageRowTable[3] HIDDEN;
+extern gfdCommonVec2 HELP_ADDEFF_BASE_VEC[2][4] HIDDEN;
+extern f32 CMP_EQUIP_BACK_POLY_VERTS[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

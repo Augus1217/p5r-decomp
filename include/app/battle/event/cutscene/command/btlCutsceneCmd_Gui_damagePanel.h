@@ -66,3 +66,7 @@ typedef struct btlCutsceneCmdLink_tag
 SIZE_ASSERT(btlCutsceneCmdLink, 16);
 OFFSET_ASSERT(btlCutsceneCmdLink, pPrev, 0);
 OFFSET_ASSERT(btlCutsceneCmdLink, pNext, 8);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamPanData HIDDEN;
+}

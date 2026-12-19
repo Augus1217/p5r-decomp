@@ -26,6 +26,10 @@ void *criAtom3dPosSourceParameter_CopyInitialValues(void *a0);
 s64 criAtom3dPos_Init(u64 a0);
 s64 criAtom3dPos_GetDefaultPosition(u64 out);
 CriAtom3dPosSourceParameterTag *criAtom3dPosSourceParameter_GetDefaultValues(void);
+extern f32 criAtom3dPos_distanceVolumeNegScale HIDDEN;
+extern f32 criAtom3dPos_distanceVolumeScale HIDDEN;
+extern f32 criAtom3dPos_distanceVolumeMaxScale HIDDEN;
+extern f32 CRIATOM3D_PI HIDDEN;
 #ifdef __cplusplus
 }
 #endif

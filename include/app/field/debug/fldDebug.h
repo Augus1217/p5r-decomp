@@ -152,6 +152,14 @@ fldMoveRecord *fldGetMoveRecord(u16 index);
 sub_A99890_ret_t *fldGetBGObjTable(void);
 fldDataSubBlock *fldDataGetSubBlock(void);
 fldMainAnimTable *fldGetAuxTable(void);
+extern u8 *fldFcidTable HIDDEN;
+extern u8 *fldMoveTable HIDDEN;
+extern u8 *fldMoveRecordTable HIDDEN;
+extern u8 *fldBGObjTable HIDDEN;
+extern u8 *fldPCInfoTable HIDDEN;
+extern u8 *fldResourceTables HIDDEN;
+extern u8 *fldResSlotTable HIDDEN;
+extern u8 *fldAuxTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

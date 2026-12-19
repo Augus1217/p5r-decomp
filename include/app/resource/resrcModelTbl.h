@@ -18,6 +18,7 @@ s32 resrcModelTblGetGroupCount(s64 a1);
 s32 appResrcModelGetShoesType(appResrcUnit *a0);
 s64 appResrcModelSetShoesType(appResrcUnit *a0, u32 a1);
 s64 resrcShoeNodeVisible(gfdNode *result, u32 a1);
+extern u64 APP_RESRC_SHOES_STAT_TABLE[4] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

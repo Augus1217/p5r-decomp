@@ -925,6 +925,12 @@ s64 fldScript_FLD_GMC_LIGHT_FAR_CAMERA(void);
 s64 fldScript_FLD_GMC_LIGHT_SET_SCRIPT(void);
 s64 fldScript_FLD_GMC_LIGHT_GET_VALUE(void);
 s64 fldScript_FLD_CAMERA_LOCK_INTERP_S(void);
+extern fldScriptDungeonHitRecord fldScriptDungeonHitPath HIDDEN;
+extern u16 FLD_SCRIPT_ENCOUNT_SYMBOL_KIND_TABLE[4] HIDDEN;
+extern s16 ctrlTypeTable__fldScript[2] HIDDEN;
+extern u16 encTypeTable[3] HIDDEN;
+extern u8 FLD_RESIDENT_EFFECT_TABLE[13] HIDDEN;
+extern u32 FLD_SCRIPT_ENCOUNT_SYMBOLS[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

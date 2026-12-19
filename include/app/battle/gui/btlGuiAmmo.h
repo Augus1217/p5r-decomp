@@ -430,4 +430,12 @@ void btlGuiAmmoSlotResize(btlGuiAmmo *a0, u32 a1);
 s32 btlGuiAmmoPointerSet(btlGuiAmmoData *pAmmo, gfw::SmartPointer<> *a1);
 void btlGuiAmmoAngleRandomize(btlGuiAmmoLayout *a0);
 void btlGuiAmmoRenderIcons(btlGuiAmmoWork *a0, btlGuiAmmoDrawContext *a1, s32 a2);
+extern u32 s_btlAmmoBarColors[3] HIDDEN;
+extern u32 btlGuiAmmoColors[3] HIDDEN;
+extern const char *btlGuiAmmoVtableBase HIDDEN;
+extern const char *btlGuiAmmoPosTable HIDDEN;
+extern const char *btlGuiAmmoMinMaxValueTable HIDDEN;
+extern const char *btlGuiAmmoScaleValueTable HIDDEN;
+extern const char *btlGuiAmmoOffsetValueTable HIDDEN;
+extern const char *btlGuiAmmoFlagValueTable HIDDEN;
 }

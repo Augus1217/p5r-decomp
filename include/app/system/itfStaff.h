@@ -124,6 +124,12 @@ s64 itfStaffRollTaskStartSnapshotA(gfdTask *a0);
 s64 itfStaffRollTaskStartSnapshotB(gfdTask *a0);
 s64 subFlagsSave(gfdTask *task);
 s32 subFlagsRestore(void);
+extern u32 itfStaffRollCodeStepTable[4] HIDDEN;
+extern u32 itfStaffRollEffectColors[6] HIDDEN;
+extern const char *itfStaffRollEndcutPaths[4] HIDDEN;
+extern void *itfStaffRollResources HIDDEN;
+extern void *itfStaffRollEffectWork HIDDEN;
+extern itfFlagSnapshot subFlagSnapshot HIDDEN;
 #ifdef __cplusplus
 }
 #endif

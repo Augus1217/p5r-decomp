@@ -193,6 +193,14 @@ u32 btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *a1);
 #else
 u32 btlCountEnemyAboveLevel(void *pPkg, btlEncountChecker *a1);
 #endif
+extern u8 *btlItemStorageSavedRef HIDDEN;
+extern void *btlSupportVtableBaseA HIDDEN;
+extern void *btlSupportVtableBaseB HIDDEN;
+extern void *btlSupportVtableBaseC HIDDEN;
+extern void *btlSupportVtableKind3 HIDDEN;
+extern void *btlSupportVtableKind8 HIDDEN;
+extern void *btlSupportVtableKind9 HIDDEN;
+extern u8 btlItemStorageSaved;
 #ifdef __cplusplus
 }
 #endif

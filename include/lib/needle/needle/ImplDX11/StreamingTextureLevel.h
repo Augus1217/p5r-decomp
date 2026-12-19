@@ -446,6 +446,14 @@ OFFSET_ASSERT(needleTgaSource, unk68, 104);
 OFFSET_ASSERT(needleTgaSource, unk80, 128);
 OFFSET_ASSERT(needleTgaSource, unk81, 129);
 
+extern "C" {
+extern s32 needleDdsFormatInfoTable[0] HIDDEN;
+extern u32 needleDdsFormatTable[54] HIDDEN;
+extern u32 needleDdsAlphaFormatTable[18] HIDDEN;
+extern s32 needleDdsFourccTable[0] HIDDEN;
+extern const char *needleSemanticNames[8] HIDDEN;
+}
+
 namespace hh { namespace needle { void GcmAddressToOffsetFromMember(s64 a1); } }
 namespace hh { namespace needle { s64(*(*(*ReleaseRefFromOwner(s64 a1))))(u64); } }
 namespace hh { namespace needle { s64 SortSpan(s64 pBegin, char *pEnd, s64(*(*pCmp))(s64 *, s64 *)); } }

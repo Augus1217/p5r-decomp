@@ -43,3 +43,7 @@ public:
     ~btlObject();
 };
 SIZE_ASSERT(btlObject, 56);
+
+extern "C" {
+extern u32 btlActionIdTable[9] HIDDEN;
+}

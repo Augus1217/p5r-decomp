@@ -1280,6 +1280,32 @@ s64 fclPersonaSkillCardShopTaskStart(void);
 s64 fldSearchObjectUpdate(gfdTask *a1);
 s64 fldTaskFreeWork(gfdTask *a0);
 s32 fclPersonaSkillCardShopCheckRunning(void);
+extern u32 fclMsTabParamTable[4] HIDDEN;
+extern u16 fclMsTabValueTable[4] HIDDEN;
+extern u16 fclMsTabIndexMap[4] HIDDEN;
+extern f32 fclMsSelectWeightTableMain[8] HIDDEN;
+extern f32 fclMsSelectWeightTableRow2[8] HIDDEN;
+extern f32 fclMsSelectWeightTableRow6[8] HIDDEN;
+extern u32 fclMsPanelParamTable[30] HIDDEN;
+extern f32 fclMsPanelScaleTable[9] HIDDEN;
+extern u32 fclMsEnvColorTable[518] HIDDEN;
+extern s16 fclMsPanelAnimEntryTable[252] HIDDEN;
+extern s16 fclMsPanelAnimEntryTableB[336] HIDDEN;
+extern s16 fclMsPanelShortTable[64] HIDDEN;
+extern u16 fclMsPanelIdTable[12] HIDDEN;
+extern s16 fclMementosShopSpriteIdTable[7] HIDDEN;
+extern u32 fclMementosShopParamTable[8] HIDDEN;
+extern fclMsPanelLayoutRecord fclMsPanelLayoutTable HIDDEN;
+extern f32 fclMsPanelFloatTable[32] HIDDEN;
+extern u16 fclMsPanelIdTableB[22] HIDDEN;
+extern const char *gameWipeEffectName;
+extern cmpQuadCoords fclMsDrawArgA HIDDEN;
+extern cmpQuadCoords fclMsDrawArgB HIDDEN;
+extern fclMsPanelDefaultSet fclMsPanelDefaults HIDDEN;
+extern cmpQuadCoords fclMsDrawArgD HIDDEN;
+extern cmpQuadCoords fclMsDrawArgE HIDDEN;
+extern void *fclMementosShopResTask HIDDEN;
+extern void *fclMementosShopTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -175,6 +175,10 @@ s64 lpsLipsStop(lpsLipsInfoPlayState *a0);
 void ModelCallbackFunc(lpsLipsPlayInfo *a0, gfdMesh *a1, appResrcUnit *a2);
 void lpsLipsSetCurrentInfo(void *a0);
 s64 lpsLipsInfoSetLoop(lpsLipsInfoFlags *a0, s64 a1);
+extern s32 LPS_LIPS_FRAME_TABLE[6] HIDDEN;
+extern void(*lpsLipsCallbackKey)(s64, gfdMesh *) HIDDEN;
+extern s64(*itfResrcCompareFunc)(appResrcUnit *, appResrcUnit *) HIDDEN;
+extern lpsLipsInfo_t *gpCurrentLipsInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

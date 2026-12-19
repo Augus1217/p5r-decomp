@@ -772,4 +772,8 @@ OFFSET_ASSERT(btlBossPresidentUpdateEntry, unk20, 32);
 extern "C" {
 void btlBossPresidentRunBattleScript(s64 a1, btl::Package *pPackage);
 void btlBossPresidentPlayCutscene(btlBossPresidentSelf *a1, btl::Package *pPackage, u64 *pParam);
+extern char btlBossPresidentCutscenePath[43] HIDDEN;
+extern f32 btlBossPresidentRateTable[5] HIDDEN;
+extern f32 btlBossPresidentTimeTable[5] HIDDEN;
+extern const char *btlBossPresidentVtblRef HIDDEN;
 }

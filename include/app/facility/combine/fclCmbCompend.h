@@ -97,6 +97,10 @@ u32 *fclCmbCpdAnimStart(u32 *result, s16 a1);
 s64 fclCmbCpdInputUpdate(s64 a0, fclCmbCpdWork *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void fclCmbCpdCreateBookList(_fclCmbCpdBookList_t *pList, s32 type);
 s64 fclCmbCpdFadeStart(fclCmbCpdWork *a0, s64 a1);
+extern fclMsPanelAnimTarget fclCmbCpdSlotLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCmbCpdCursorLayout HIDDEN;
+extern fclMsPanelAnimTarget fclCmbCpdMaskLayout HIDDEN;
+extern fclCmbLayout fclCmbCpdCardLayout HIDDEN;
 #ifdef __cplusplus
 }
 #endif

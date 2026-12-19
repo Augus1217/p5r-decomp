@@ -36,6 +36,10 @@ s64 j_gfdMemFree_21(s64 a1);
 void drawMsgWindowCallback_MOB(void *pData, void *pUserData);
 s64 itfMsgProcedureSystemCall(s64 a0, void *a1, char *a2, u32 a3);
 void itfDrawStateSet(void);
+extern u8 itfMsgFlag HIDDEN;
+extern itfMsgWindowTargetPosYValue itfMsgWindowAngle HIDDEN;
+extern itfMsgWindowProgress_t itfMsgWindowProgress HIDDEN;
+extern itfMsgWindowParam_t itfMsgWindowParam HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -66,3 +66,7 @@ OFFSET_ASSERT(nn::nex::HTTPURL, m_pAttachedFlag, 152);
 OFFSET_ASSERT(nn::nex::HTTPURL, m_capacity, 160);
 OFFSET_ASSERT(nn::nex::HTTPURL, m_port, 168);
 OFFSET_ASSERT(nn::nex::HTTPURL, m_unkac, 172);
+
+extern "C" {
+extern char nxSaveDataDelimDate[2] HIDDEN;
+}

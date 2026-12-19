@@ -74,3 +74,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetZ, 152);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_StartOffsetW, 156);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EaseType, 160);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_goto, m_EaseParam, 164);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamLookAtBlendVtblPtr HIDDEN;
+}

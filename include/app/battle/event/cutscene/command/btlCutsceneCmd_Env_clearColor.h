@@ -52,3 +52,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Env_clearColor, m_ColorG, 89);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_clearColor, m_ColorB, 90);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_clearColor, m_ColorA, 91);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Env_clearColor, m_unk5c, 92);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamCharaLabel HIDDEN;
+}

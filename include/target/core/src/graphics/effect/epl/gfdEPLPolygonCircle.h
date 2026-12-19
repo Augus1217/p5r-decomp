@@ -302,6 +302,10 @@ void gfdEPLPolygonCircleSetParameter(gfdEPLPolygonCircle *pPolyCircle, void *pPa
 s64 gfdEPLPolygonCircleGetParam(gfdEPLPolygonCircleView *a0);
 void gfdEPLPolygonCircleApplyKey(gfdEPLPolygonCircle *pPolyCircle, gfdKeyTrack *pKey);
 void gfdEPLPolygonCircleSetDirty(gfdEPLPolygonCircle *pPolyCircle);
+extern s64(*gfdEPLPolygonCircleTypeTable[6])(gfdStream *, u64) HIDDEN;
+extern gfdShaderVertex *gfdEPLRenderVertexC HIDDEN;
+extern void *gfdEPLRenderTrackHandle HIDDEN;
+extern void *gfdEPLRenderTrackHandleAlt HIDDEN;
 #ifdef __cplusplus
 }
 #endif

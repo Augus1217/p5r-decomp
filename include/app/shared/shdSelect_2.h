@@ -294,6 +294,9 @@ u32 *shdSelectListDestruct(shdSelectListObject *a0);
 s64 shdSelectListDestroy(shdSelectListObject *a0);
 s64 shdSelectCursorGetTypeData(void);
 void shdSelectDraw(s64 a0, shdSelectDrawParam *a1);
+extern f32 shdSelectBlendRates[8] HIDDEN;
+extern s64 shdSelectListVtable[2];
+extern f32 shdSelectLayoutTable[32] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

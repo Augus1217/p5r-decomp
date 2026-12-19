@@ -273,6 +273,9 @@ s64 gfdAnimControllerLoadJob(gfdJobWork *a0);
 bool gfdAnimControllerIsReady(gfdMesh *a0);
 void gfdAnimControllerStreamRead(gfdStream *a1, gfdAnimController *a2, s64 a3);
 s32 gfdAnimControllerStreamWrite(gfdStream *pStream, gfdAnimController *pAnimCtrl);
+extern void(*gfdItemArrayDefaultCallback)(gfdAnimation *) HIDDEN;
+extern void(*gfdAnimControllerSyncReleaseCallback)(s64) HIDDEN;
+extern s64(*gfdAnimControllerAsyncReleaseCallback)(gfdMesh *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

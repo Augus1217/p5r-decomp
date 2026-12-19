@@ -908,6 +908,29 @@ void fclCmbRootDrawPersonaList(fclCmbRootListWork *a0, s32 a1);
 s32 fclCmbDetailListCheckInput(fclCmbDetailListInputWork *a0, u32 a1);
 s64 fclCombineStateGetMsgIdSub(fclCmbSuggestClearWork *a0);
 s64 fclCombineSetStateEnd(fclCmbSuggestParam *a0);
+extern f32 fclListPanelOffset[8] HIDDEN;
+extern u32 fclCmbPersonaSlotIds[11] HIDDEN;
+extern u32 fclCmbSlotInputIds[10] HIDDEN;
+extern f32 fclListScrollOffset[8] HIDDEN;
+extern f32 fclDetailPanelOffset[8] HIDDEN;
+extern f32 fclRankPanelOffset[8] HIDDEN;
+extern fclCmbRootListLayoutTable_t fclCmbRootListLayoutTable HIDDEN;
+extern const char *fclCombineLabel;
+extern const char *fclScrollLabel;
+extern const char *fclKeyHelpButtonNames[10] HIDDEN;
+extern const char *fclRankLabel;
+extern void *fclScrollListHead HIDDEN;
+extern s64(*fclCmbRootDrawTaskRun)(gfdTask *) HIDDEN;
+extern s64(*fclCmbRootDrawTaskEnd)(gfdTask *) HIDDEN;
+extern s64(*fclAtExitFunc)(void *) HIDDEN;
+extern const char *fclLabelName HIDDEN;
+extern void *fclDetailListHead HIDDEN;
+extern void *s_ScrollSwitchUp HIDDEN;
+extern void *s_ScrollSwitchUpBindings HIDDEN;
+extern void *s_ScrollSwitchDown HIDDEN;
+extern void *s_ScrollSwitchDownBindings HIDDEN;
+extern void *fclKeyHelpButtonValuesPtr HIDDEN;
+extern fclKeyHelpButtonValues_t fclKeyHelpButtonValues HIDDEN;
 #ifdef __cplusplus
 }
 #endif

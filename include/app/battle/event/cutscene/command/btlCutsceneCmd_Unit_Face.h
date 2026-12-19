@@ -78,3 +78,7 @@ typedef struct btlUnitPathMoveBody_tag
 SIZE_ASSERT(btlUnitPathMoveBody, 128);
 OFFSET_ASSERT(btlUnitPathMoveBody, unk0, 0);
 OFFSET_ASSERT(btlUnitPathMoveBody, unk78, 120);
+
+extern "C" {
+extern const char *btlCutsceneCmdUnitPathMoveAnimVtblRef HIDDEN;
+}

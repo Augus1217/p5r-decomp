@@ -89,6 +89,9 @@ s64 fldNpcFreeWorkDataA(gfdTask *a0);
 s32 fldNpcGetData(void);
 fldNpcCom_t *fldNpcCorpGetTable(s32 index, u16 month, u16 day, u16 tim, u16 major, u16 minor, u16 sub);
 s32 fldGetNextState(s64 a1);
+extern s32 fldNpcData HIDDEN;
+extern void *hFile HIDDEN;
+extern s32 fldNpcCorpIdTable[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

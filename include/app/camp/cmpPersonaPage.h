@@ -100,6 +100,8 @@ s32 cmpRootPageContentDraw(cmpPersonaMouseWork *a1);
 #else
 s32 cmpRootPageContentDraw(void *a1);
 #endif
+extern f32 cmpPartyFloatSet[6] HIDDEN;
+extern f32 cmpPartyFloatTable[8] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

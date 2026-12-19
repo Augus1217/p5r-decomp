@@ -51,6 +51,8 @@ void fldSchObjResetByState(fldSchObjStateRecord *a0);
 gfdTask *fldMyPalaceEnterStart(void);
 s64 fldMypalaceEnterInfoUpdate(gfdTask *a1);
 s64 fldMenuTaskFree(gfdTask *a0);
+extern const char *fldLocalDefaultNames[2] HIDDEN;
+extern const char *fldLocalAltNames[2] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

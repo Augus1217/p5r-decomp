@@ -560,6 +560,30 @@ void fldCameraMatrixInvert(fldCameraMatrix *a0, fldHitResult *a1);
 _FRQ *utlBattleResultDrawText(fldBattleResultWork *a0, utlListHeader *a1, utlListEntryWork *a2, f32 a3);
 void fldTransitionDrawTexture(s64 a0, fldTransitionTextureWork *a1);
 void utlKeyHelpInitTable(void);
+extern f32 fldBattleResultPanelOffsets[22] HIDDEN;
+extern const char *fldGameDataName;
+extern btlMissionAcceAuxOrder fldDungeonResultDefaults HIDDEN;
+extern f32 fldResultGaugePoints[12] HIDDEN;
+extern f32 fldResultFramePoints[12] HIDDEN;
+extern f32 fldResultVertexA[2] HIDDEN;
+extern f32 fldResultVertexB[2] HIDDEN;
+extern f32 fldResultVertexC[2] HIDDEN;
+extern f32 fldResultVertexD[2] HIDDEN;
+extern f32 fldResultVertexE[2] HIDDEN;
+extern f32 fldResultVertexF[2] HIDDEN;
+extern f32 fldResultVertexG[2] HIDDEN;
+extern f32 fldResultVertexH[2] HIDDEN;
+extern btlPointF fldResultVertexI HIDDEN;
+extern btlPointF fldResultVertexJ HIDDEN;
+extern f32 fldResultVertexK[2] HIDDEN;
+extern f32 fldResultVertexL[2] HIDDEN;
+extern btlPointF fldResultVertexM HIDDEN;
+extern btlPointF fldResultVertexN HIDDEN;
+extern f32 fldResultVertexO[2] HIDDEN;
+extern f32 fldResultVertexP[2] HIDDEN;
+extern void *fldDungeonResultTask HIDDEN;
+extern void *utlKeyHelpArrowUpDesc HIDDEN;
+extern void *utlKeyHelpArrowDownDesc HIDDEN;
 #ifdef __cplusplus
 }
 #endif

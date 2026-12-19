@@ -72,3 +72,7 @@ typedef struct btlAIResult_tag
 } btlAIResult;
 SIZE_ASSERT(btlAIResult, 8);
 OFFSET_ASSERT(btlAIResult, unk0, 0);
+
+extern "C" {
+extern u64 btlAIXlsConditionalTable[3] HIDDEN;
+}

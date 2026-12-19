@@ -360,6 +360,11 @@ s64 cmpSlotTaskDestroy(void *a1);
 #endif
 gfdTask *startCamp(gfdTask *ldr, s16 pcIdx);
 s64 cmpSystemMenuStartIfFlag(gfdTask *a1);
+extern u32 CMP_ITEM_USE_MSG_TABLE[8] HIDDEN;
+extern s64 cmpRootCreatorVtblInfo[2];
+extern s64(*cmpKeyHelpMouseUpdateCallback)(gfdTask *) HIDDEN;
+extern s64(*cmpKeyHelpMouseEndCallback)(gfdTask *) HIDDEN;
+extern u8 s_CmpGameReady HIDDEN;
 #ifdef __cplusplus
 }
 #endif

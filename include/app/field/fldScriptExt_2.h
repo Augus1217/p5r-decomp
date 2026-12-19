@@ -45,6 +45,24 @@ s64 fldScript_KFEVT_GET_NANPA_BEST_SEL(void);
 s64 fldScript_KFEVT_NANPA_BITON(void);
 s64 fldScript_KFEVT_NANPA_BITCHECK(void);
 s64 fldScript_SET_VTAG_HERO_CALL_PC(void);
+extern fldDishCloneParam fldKfevtDishCloneParam HIDDEN;
+extern u32 FLD_KFEVT_NANPA_QUEST_TABLE[36] HIDDEN;
+extern const char *fldKfevtFoodNodeNames[22] HIDDEN;
+extern const char *fldVtagCallPcSubNames[11] HIDDEN;
+extern const char *fldVtagCallPcHeroNames[11] HIDDEN;
+extern const char *fldVtagCallPcStaffNames[11] HIDDEN;
+extern const char *fldVtagCallPcGuestNames[11] HIDDEN;
+extern const char *fldVtagCallPcMiscNames[11] HIDDEN;
+extern const char *fldVtagCallPcMainNames[16] HIDDEN;
+extern const char *fldVtagCallPcNpcNames[16] HIDDEN;
+extern const char *fldVtagCallPcDottorNames[16] HIDDEN;
+extern const char *fldVtagCallPcDoctorNames[16] HIDDEN;
+extern const char *fldVtagCallPcDrNames[16] HIDDEN;
+extern const char *fldVtagCallPcAltNames[16] HIDDEN;
+extern const char *fldVtagCallPcKitNames[16] HIDDEN;
+extern const char *fldVtagCallPcBeachNames[16] HIDDEN;
+extern void(*fldKfevtAnimEndProc)(void *) HIDDEN;
+extern fldKfevtTables *fldLocalKfevtTables HIDDEN;
 #ifdef __cplusplus
 }
 #endif

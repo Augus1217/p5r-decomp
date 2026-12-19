@@ -101,6 +101,7 @@ utlListNodeWork_s *fldSetAnimState(utlListNodeWork_s *result, u16 a1);
 bool fldAreAnimsDone(fldAnimSet *a1);
 void fldDrawFrame(s64 a0, fldFrame *a1);
 void fldDrawCorners(fldFrame *a0, s64 a1, f32 a2, f32 a3);
+extern f32 FLD_PANEL_PLACE_PICT_FRAMES[51843] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

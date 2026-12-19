@@ -267,6 +267,12 @@ void fldMenuChildTaskUpdate(fldMenuChildTaskState *a0, fldMenuChildEvent *a1, s6
 s64 fldMenuListTaskEventProc(fldMenuListTask *a1, fldTaskEvent *a2, s64 a3);
 s64 fldCallMemberFuncPtr(s64 a0, char **a1, void *a2);
 void fldTaskEventGetResult(u32 *x1_0, s64 a1);
+extern s64(*appSaveDataWriteCallback)(s64, char **, void *) HIDDEN;
+extern void(*fldMenuTaskEndCallback)(void) HIDDEN;
+extern void(*fldNearEnemyHolderTaskCallback)(void) HIDDEN;
+extern void(*fldMenuChildEndCallback)(void) HIDDEN;
+extern void(*fldMenuTaskCloseCallback)(void) HIDDEN;
+extern void(*appSaveDataWriteThreadProc)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

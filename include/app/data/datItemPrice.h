@@ -91,6 +91,13 @@ s32 datItemGetGunLongBarrelEnhancementRounds(s64 a1, s64 a2);
 s32 datItemGetGunBarrelRangedUpgradable(s64 a1, s64 a2);
 s32 datHasCustomType(u32 id);
 s64 datRandNext(void);
+extern s64(*datSaleFuncTable[9])(u16) HIDDEN;
+extern s64(*datBuyFuncTable[9])(u16) HIDDEN;
+extern s64(*datItemGetDayTable[9])(u16) HIDDEN;
+extern s64 datItemPairFuncTable[2] HIDDEN;
+extern s64(*datItemDataTable[7])(u16) HIDDEN;
+extern s64(*datItemValueTable[9])(u16) HIDDEN;
+extern s32 datRandState[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

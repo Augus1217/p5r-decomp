@@ -47,3 +47,7 @@ SIZE_ASSERT(btlCutsceneCmdCamViewState, 256);
 OFFSET_ASSERT(btlCutsceneCmdCamViewState, unk0, 0);
 OFFSET_ASSERT(btlCutsceneCmdCamViewState, scale, 240);
 OFFSET_ASSERT(btlCutsceneCmdCamViewState, mode, 248);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamViewVtblRef HIDDEN;
+}

@@ -101,6 +101,16 @@ s32 cmmRemapIdByFlag(u16 id);
 s32 cmmMiscConvertId(s64 id);
 s64 cmmCommunityChangeArcana(s64 a1);
 s32 cmmCommunityCheckEventFlag(s64 a1);
+extern s16 cmmCommunityFlagTable[0] HIDDEN;
+extern u16 cmmSpecialIdPrimary HIDDEN;
+extern u16 cmmSpecialIdSecondary HIDDEN;
+extern u32 cmmCommunityInviteBits[38] HIDDEN;
+extern u32 cmmCommunityMaxBits[38] HIDDEN;
+extern u32 cmmCommunityGameBits[38] HIDDEN;
+extern u32 cmmCommunityReverseBits[38] HIDDEN;
+extern u64 cmmCommunityTaskUid HIDDEN;
+extern gfdTask *cmmActiveWork HIDDEN;
+extern _fclPsSkillData_t *cmmCommunitySkillData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -210,6 +210,9 @@ void evtSkipSetGameFlag(char a0);
 s64 evtSkipFastStart(gfdTask *a0, u64 a1);
 s64 evtSkipFastObsProc(gfdTask *a1);
 s64 evtSkipFastProcShutdown(gfdTask *a0);
+extern void *fldEvtListEnd HIDDEN;
+extern evtSoundSkipFlags fldScriptGameData HIDDEN;
+extern u64 fldScriptEplTaskUid HIDDEN;
 #ifdef __cplusplus
 }
 #endif

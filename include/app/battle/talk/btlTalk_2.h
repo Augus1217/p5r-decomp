@@ -134,6 +134,16 @@ gfdTask *btlTalkSetupMessage(btl::Talk *a0, btl::Package *a1);
 void btlTalkNop(void);
 void btlTalkResetScene(btl::Talk *a0, btl::Package *a1);
 s64 btlWorkCallHelper(btl::Talk *a0, btl::Talk *a1);
+extern u32 BTL_CUTSCENE_SCENE_IDS[3] HIDDEN;
+extern void(*btlTalkStateEnd)(btl::Talk *, btl::Package *, f32) HIDDEN;
+extern gfdTask *(*btlTalkStateSetupMessage)(s64, btl::Package *) HIDDEN;
+extern void(*btlTalkStateNop)(void) HIDDEN;
+extern void(*btlWorkCallbackPtr)(void) HIDDEN;
+extern void(*btlTalkStateUpdate)(s64, btl::Package *, f32) HIDDEN;
+extern void(*btlTalkStateReset)(s64, btl::Package *) HIDDEN;
+extern void(*btlTalkStateMessageEnd)(btl::Talk *, btl::Package *, f32) HIDDEN;
+extern void(*btlTalkMainStateFunc)(btl::Talk *, btl::Package *, f32) HIDDEN;
+extern s64(*btlTalkMainStateCheckFunc)(void *, btl::Talk *) HIDDEN;
 }
 
 namespace btl { namespace tools { namespace CutsceneEditorWindowTL { void RenderFileInfo(gfdCommonVec2 *a0); } } }

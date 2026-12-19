@@ -50,4 +50,5 @@ extern "C" {
 s32 appDeviceLoadHandlerRunB(s64 a0, appSaveReadState *a1);
 s64 appDeviceLoadBlockCopyFixup(appDeviceLoadTargetFixupRef *a0, u32 *a1);
 void appDeviceNop(s64 a0);
+extern s64(*appDeviceLoadHandlerB)(void *, u32 *) HIDDEN;
 }

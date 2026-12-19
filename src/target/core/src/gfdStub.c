@@ -62,7 +62,7 @@ s64 gfdStubReturnZeroFourth(void)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 gfdStubReturnZeroFifth(void)
+s32 gfdStubReturnZeroFifth(void)
 {
     return 0;
 }
@@ -70,7 +70,7 @@ s64 gfdStubReturnZeroFifth(void)
 #else
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 gfdStubReturnZeroFifth(void)
+s32 gfdStubReturnZeroFifth(void)
 {
     return 0;
 }

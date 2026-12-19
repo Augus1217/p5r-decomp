@@ -17,6 +17,7 @@ f32 criAfxBiquadFilter_CalcNotchCoefficients(f32 *a0, s64 a1, f32 a2, f32 a3, f3
 f32 criDspBiquad_CalcHighShelf(f32 *b, f32 *a, f32 sampleRate, f32 freq, f32 q, f32 gain);
 f32 criDspBiquad_CalcLowShelf(f32 *b, f32 *a, f32 sampleRate, f32 freq, f32 q, f32 gain);
 f32 criIrReverb_CalculateCoefficients(f32 *a0, f32 *a1, f32 a2, f32 a3, f32 a4, f32 a5);
+extern f32 CRIATOM_TWO_PI HIDDEN;
 #ifdef __cplusplus
 }
 #endif

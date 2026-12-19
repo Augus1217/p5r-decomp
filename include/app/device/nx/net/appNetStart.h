@@ -192,4 +192,5 @@ s64 nxNetUpdateSession(nxNetConnectTarget *a0, s32 a1);
 s64 netRankingFinishRequest(needleLoadRequest *a0);
 s32 netRankingGetEntries(netRankingQuery *a0);
 s32 netRankingSubmitScore(netRankingSubmit *a0);
+extern s64(*nxNetThreadFunc)(s64) HIDDEN;
 }

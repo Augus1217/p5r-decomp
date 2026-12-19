@@ -53,12 +53,7 @@ struct fclShopBaseHelpFlagEntry
     u32 flag; ///< 0x4
 };
 
-extern fclShopBaseTable *fclShopBaseTableList[];
-extern const u32 fclCmbCommonDataIndices[];
 extern fclShopBaseTable *fclShopBaseCmbFallbackEntry;
-extern fclShopBaseHelpFlagTable fclHelpFlagTable;
-extern fclShopBaseRoot fclItemIdListTable;
-extern fclShopBaseRoot fclHiddenItemRangeTable;
 extern const u32 fclShopBaseMarketIndices[];
 
 INCLUDE_ASM(fclShopBaseGetItemRecord);
@@ -77,7 +72,7 @@ s64 fclCmbGetCommonDataEntry(s32 a1)
     if (id == 6 && (combineFlag & 1) != 0)
         pTable = fclShopBaseCmbFallbackEntry;
     else
-        pTable = fclShopBaseTableList[fclCmbCommonDataIndices[id] + 3];
+        pTable = ((fclShopBaseTable **)fclShopBaseTableList)[fclCmbCommonDataIndices[id] + 3];
     pEntry = pTable->pEntries;
     return (s64)&pEntry->count + pEntry->field8 + 8;
 }
@@ -108,7 +103,7 @@ ilist_s *fclShopBaseCreateHelpList(s32 a0)
     if (id == 6 && (combineFlag & 1) != 0)
         pTable = fclShopBaseCmbFallbackEntry;
     else
-        pTable = fclShopBaseTableList[fclCmbCommonDataIndices[id] + 3];
+        pTable = ((fclShopBaseTable **)fclShopBaseTableList)[fclCmbCommonDataIndices[id] + 3];
     pEntry = pTable->pEntries;
     pRoot = (fclShopBaseRoot *)&pEntry->count + pEntry->field8;
     count = pRoot->count;
@@ -150,10 +145,10 @@ s32 fclShopBaseCheckItemListed(s64 a1)
 {
     s32 count;
     u16 *i;
-    count = fclItemIdListTable.count;
+    count = ((fclShopBaseRoot *)fclItemIdListTable)->count;
     if (count < 1)
         return 0;
-    for (i = (u16 *)&fclItemIdListTable.field8 + 4; *i != (u16)a1; i++)
+    for (i = (u16 *)&((fclShopBaseRoot *)fclItemIdListTable)->field8 + 4; *i != (u16)a1; i++)
     {
         if (--count == 0)
             return 0;
@@ -175,10 +170,10 @@ s32 fclCheckHiddenItem(s64 a1)
     id = (s16)a1;
     if ((datItemQueryByte(a1) & 2) != 0)
         return 1;
-    count = fclHiddenItemRangeTable.count;
+    count = ((fclShopBaseRoot *)fclHiddenItemRangeTable)->count;
     if (count >= 1)
     {
-        for (i = (s16 *)&fclHiddenItemRangeTable.field8 + 5; *(i - 1) > id || *i < id; i += 2)
+        for (i = (s16 *)&((fclShopBaseRoot *)fclHiddenItemRangeTable)->field8 + 5; *(i - 1) > id || *i < id; i += 2)
         {
             if (--count == 0)
                 return 0;
@@ -198,7 +193,7 @@ s32 fclCommonCheckHelp(s64 a1)
 {
     u32 flag;
     s32 ret;
-    flag = *(u32 *)&fclHelpFlagTable.unk1[fclHelpFlagTable.offset + (s32)a1 * 4];
+    flag = *(u32 *)&((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->unk1[((fclShopBaseHelpFlagTable *)fclHelpFlagTable)->offset + (s32)a1 * 4];
     ret = 0;
     if (flag != 0 && (j_datGetFlag(flag) & 1) == 0)
     {
@@ -220,7 +215,7 @@ INCLUDE_ASM(fclShopBaseGetCostumeLineupTable);
 s64 fclShopBaseGetMarketTable(s64 a1)
 {
     fclShopBaseTableEntry *pEntry;
-    pEntry = fclShopBaseTableList[fclShopBaseMarketIndices[(s32)a1] + 3];
+    pEntry = ((fclShopBaseTable **)fclShopBaseTableList)[fclShopBaseMarketIndices[(s32)a1] + 3];
     return (s64)&pEntry->count + pEntry->field8 + 8;
 }
 

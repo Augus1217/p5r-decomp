@@ -215,6 +215,7 @@ f32 btlScaleCurveSplit07(f32 a1);
 f64 btlDrawFullScreenQuad(s64 a1);
 s64 btlPackageIsEncountBattle(btl::Package *a0);
 long double btlPackageGetEncountRatio(btl::Package *a0);
+extern const char *itfMesManagerTaskVtbl HIDDEN;
 }
 
 namespace btl { namespace CommandPanelUtility { void TargetSelect(btl::Package *pkg, gfw::SmartPointer<btl::Action> spTarget, u16 skill, gfw::PointerList<gfw::SmartPointer<btl::Action> >*targetList, gfw::PointerList<gfw::SmartPointer<btl::Action> >*correspondList, u32 key); } }

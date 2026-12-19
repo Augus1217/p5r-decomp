@@ -199,4 +199,7 @@ extern "C" {
 s64 nxOsHeapCreateMain(nxOsHeapRegistry *a0, nxOsHeapConfig *a1);
 s64 nxOsHeapInitCrt(s64 a1);
 void utlStreamInit(utlStream *a0);
+extern void *nxOsCrtHeapRegistry HIDDEN;
+extern utlCrtFreelistHeap nxOsCrtFreelistHeap HIDDEN;
+extern void *nxOsCrtHeapResult HIDDEN;
 }

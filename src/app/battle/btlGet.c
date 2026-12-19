@@ -3,7 +3,7 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetFlagOff(void)
+s32 btlGetFlagOff(void)
 {
     return 0;
 }
@@ -13,7 +13,7 @@ INCLUDE_ASM(btlGetFlagOff);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetCountZero(void)
+s32 btlGetCountZero(void)
 {
     return 0;
 }
@@ -23,7 +23,7 @@ INCLUDE_ASM(btlGetCountZero);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetStateNone(void)
+s32 btlGetStateNone(void)
 {
     return 0;
 }
@@ -33,7 +33,7 @@ INCLUDE_ASM(btlGetStateNone);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetKindNone(void)
+s32 btlGetKindNone(void)
 {
     return 0;
 }
@@ -43,7 +43,7 @@ INCLUDE_ASM(btlGetKindNone);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetIndexNone(void)
+s32 btlGetIndexNone(void)
 {
     return 0;
 }
@@ -64,7 +64,7 @@ s64 btlIsAvailable()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetInvalidId(void)
+s32 btlGetInvalidId(void)
 {
     return -1;
 }
@@ -74,7 +74,7 @@ INCLUDE_ASM(btlGetInvalidId);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetFormationNone(void)
+s32 btlGetFormationNone(void)
 {
     return 0;
 }
@@ -84,7 +84,7 @@ INCLUDE_ASM(btlGetFormationNone);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetInvalidCollisionType(void)
+s32 btlGetInvalidCollisionType(void)
 {
     return -1;
 }
@@ -98,7 +98,7 @@ void btlOnDrawNoop(s64 arg)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetModeNone(void)
+s32 btlGetModeNone(void)
 {
     return 0;
 }
@@ -118,7 +118,7 @@ s64 btlIsEnabledAlways()
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetSlotNone(void)
+s32 btlGetSlotNone(void)
 {
     return 0;
 }
@@ -128,7 +128,7 @@ INCLUDE_ASM(btlGetSlotNone);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetUnitNone(void)
+s32 btlGetUnitNone(void)
 {
     return 0;
 }
@@ -142,7 +142,7 @@ void btlOnUpdateNoop(s64 arg)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlGetResultNone(void)
+s32 btlGetResultNone(void)
 {
     return 0;
 }

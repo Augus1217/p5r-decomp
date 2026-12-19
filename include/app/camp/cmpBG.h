@@ -834,6 +834,19 @@ s64 cmpDrawDisableExit(void);
 void cmpBGFlagDrawCallback(s64 a0, cmpBGDrawWork *a1);
 void cmpClearCampState(s64 a0, cmpCampState *a1);
 void cmpDrawRotatedQuads(cmpDrawEntry *pEntries);
+extern cmpBGNumberTable CMP_BG_NUMBER_TABLE HIDDEN;
+extern u8 cmpBGCharaTexTable[656] HIDDEN;
+extern s16 CMPBG_ANIME_TABLE[123] HIDDEN;
+extern u16 CMPBG_SETTING_TABLE[205] HIDDEN;
+extern u32 CMPBG_NUMBER_PARAM_TABLE[9] HIDDEN;
+extern f32 CMPBG_STAR_PARAM_TABLE[70] HIDDEN;
+extern u32 CMPBG_LINE_PARAM_TABLE[9] HIDDEN;
+extern u8 CMPBG_LINE_DATA_TABLE[1320] HIDDEN;
+extern u32 CMP_BG_RATE_TABLE[3] HIDDEN;
+extern u32 CMP_BG_RATE_PAIR_TABLE[6] HIDDEN;
+extern cmpBGLayoutEntry CMP_BG_NUMBER_LAYOUT_TABLE HIDDEN;
+extern char cmpBGCharaTexPaths[10496] HIDDEN;
+extern char cmpBGCharaTexMaskPaths[10496] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

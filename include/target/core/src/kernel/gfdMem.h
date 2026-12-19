@@ -14,6 +14,7 @@ evtFileCacheManager *appGetEvtFileCache(void);
 s64 appPakFileCacheCreate(void);
 s32 appIsEvtFileCacheEnabled(void);
 void appPakReadSyncNoop(void);
+extern evtFileCacheManager *appEvtFileCache HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -75,6 +75,7 @@ void evtCommandDestroy_MODEL_MOVE_DIRECT(evtCommandWork_s *work);
 void evtFileParamInit_MODEL_MOVE_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData);
 void evtFileParamInput_MODEL_MOVE_DIRECT(evtFileCommandData_s *a_pCommandData, evtMoveDirectFileInput *a1, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_MOVE_DIRECT(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
+extern u32 EVT_MODEL_MOVE_DIRECT_TABLE[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

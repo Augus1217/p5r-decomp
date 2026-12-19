@@ -15,6 +15,7 @@ s32 msgLogicTreeScript_LOGICTREE_RESET_BRANCH(void);
 s32 msgLogicTreeScript_LOGICTREE_CLEAR_BRANCH(void);
 void *msgLogicTreeUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
 void msgLogicTreeShutdownTask(gfdTask *a_TaskID);
+extern u64 s_TaskUID__msgLogicTree HIDDEN;
 #ifdef __cplusplus
 }
 #endif

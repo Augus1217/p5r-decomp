@@ -351,6 +351,11 @@ OFFSET_ASSERT(needleTextureStreaming, activeNum, 15080);
 OFFSET_ASSERT(needleTextureStreaming, unk3aec, 15084);
 OFFSET_ASSERT(needleTextureStreaming, pDevice, 15088);
 
+extern "C" {
+extern u32 needleFormatBlockAlign[30] HIDDEN;
+extern s64(*needleTextureStreamingThreadEntry)(s64) HIDDEN;
+}
+
 namespace hh { namespace needle { s64 CreateTextureMipLevel(needleStreamingTextureState *a0, u32 a1); } }
 namespace hh { namespace needle { void DrawableUpdate(s64 pThis, u64 *pArg); } }
 namespace hh { namespace needle { u32 *CreateTextureLevelFromData(needleTextureLevelSlot *a0, s64 a1, s64 a2, s64 a3, needleTextureHeader *a4, u32 a5); } }

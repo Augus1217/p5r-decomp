@@ -32,18 +32,18 @@ void appPakDeviceEndStub(void);
 s64 addContentsCheckTask(u64 a0, gfdTask *a1);
 s64 appDeviceGetInvalidId(void);
 void appDeviceStubNopE(void);
-s64 appDeviceFree(s64 a1);
+void appDeviceFree(void *p);
 s64 appDeviceStubReturnTrueA(void);
 s64 appDeviceStubReturnTrueB(void);
-s64 appDeviceStubReturnZeroA(void);
-s64 appDeviceStubReturnZeroB(void);
-s64 appDeviceStubReturnZeroC(void);
+s32 appDeviceStubReturnZeroA(void);
+s32 appDeviceStubReturnZeroB(void);
+s32 appDeviceStubReturnZeroC(void);
 s64 appDeviceStubReturnMinusOneA(void);
 s64 appDeviceStubReturnMinusOneB(void);
 s64 appDeviceStubReturnMinusOneC(void);
 s64 appDeviceStubReturnMinusOneD(void);
 s64 appDeviceStubReturnMinusOneE(void);
-s64 appDeviceStubReturnZeroD(void);
+s32 appDeviceStubReturnZeroD(void);
 s64 appDeviceStubReturnArg(s64 a1, s64 a2);
 s64 appDeviceStubReturnMinusOneF(void);
 void appEmptyFuncC(s64 a0);
@@ -68,6 +68,7 @@ s32 appSoftKeyboardIsCloseDone(void);
 void appSoftKeyboardFinishStub(void);
 void appSoftKeyboardNoop(void);
 s64 appDeviceGetNetClient(void);
+extern u64 appSystemInstance HIDDEN;
 #ifdef __cplusplus
 }
 #endif

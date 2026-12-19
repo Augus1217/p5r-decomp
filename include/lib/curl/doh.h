@@ -13,6 +13,7 @@ s32 doh_decode(s64 a1, u64 a2, s32 a3, u32 *a4);
 size_t doh_write_cb(const void *ptr, size_t size, size_t nmemb, dynbuf *s);
 s64 doh_done_cb(s64 a1, s32 a2);
 s32 Curl_dyn_addn(s64 a1, const void *a2, size_t a3);
+extern const char Curl_dot[0] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

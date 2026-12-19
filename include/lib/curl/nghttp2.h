@@ -280,6 +280,9 @@ void nn_libcurl_nghttp2_session_callbacks_set_on_begin_headers_callback(nghttp2_
 void nn_libcurl_nghttp2_session_callbacks_set_on_header_callback(nghttp2_session_callbacks *a0, s32(*a1)(nghttp2_session *, const nghttp2_frame *, const u8 *, u64, const u8 *, u64, u8, void *));
 void nn_libcurl_nghttp2_session_callbacks_set_error_callback(nghttp2_session_callbacks *a0, s32(*a1)(nghttp2_session *, const char *, u64, void *));
 nghttp2_info *nn_libcurl_nghttp2_version(s32 a0);
+extern u8 curl_nghttp2_downcase_table[258] HIDDEN;
+extern u32 curl_nghttp2_header_value_table[256] HIDDEN;
+extern u32 curl_nghttp2_header_name_table[256] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -146,3 +146,7 @@ OFFSET_ASSERT(btlCutsceneCmdPathObject, unkc1, 193);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, isDone, 195);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, hasRotateNode, 196);
 OFFSET_ASSERT(btlCutsceneCmdPathObject, unkc5, 197);
+
+extern "C" {
+extern const char *btlCutsceneCmdFldAnimData HIDDEN;
+}

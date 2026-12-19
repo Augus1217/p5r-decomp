@@ -655,6 +655,17 @@ s64 itfChatDrawCalc(gfdTask *a0, long double a1);
 void **itfChatDrawRelease(gfdTask *a0);
 void itfChatParticleListInit(itfChatParticleList *a0, s16 a1);
 void itfChatParticleSet(u16 *a0, s16 a1, char a2, s16 a3, f32 a4, f32 a5, f32 a6);
+extern f32 itfChatPhaseDuration[2] HIDDEN;
+extern f32 itfMesManagerVertexTable[380] HIDDEN;
+extern u32 itfMesManagerColorTable[50] HIDDEN;
+extern u32 itfChatParticleTable[22] HIDDEN;
+extern f32 itfMesManagerPosTop[8] HIDDEN;
+extern f32 itfChatPolyOffset[8] HIDDEN;
+extern void *itfChatFullscreenEntryName HIDDEN;
+extern void *itfChatOkEntryName HIDDEN;
+extern void *itfChatOkEntryActions HIDDEN;
+extern void *itfChatBackEntryName HIDDEN;
+extern void *itfChatBackEntryActions HIDDEN;
 #ifdef __cplusplus
 }
 #endif

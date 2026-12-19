@@ -297,6 +297,8 @@ s32 cmpArbetiSelectGet(cmpArbetiSelect *a0, u32 *a1);
 u32 *cmpCalendarDaySet(u32 *a0, cmpCalendarDate *a1);
 void cmpQuestCalendarUpdatePanelRefs(u32 *a0, cmpCalendarSubWork *a1);
 s32 cmpCalendarDateLess(s64 a1, s64 a2, s64 a3, s64 a4);
+extern f32 cmpCalendarColumnX[7] HIDDEN;
+extern f32 cmpCalendarRowY[6] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

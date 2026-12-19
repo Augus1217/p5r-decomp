@@ -1150,6 +1150,18 @@ s64 fclMementosPointShopUpdate(gfdTask *a1);
 s64 fclStampShopTaskDestroy(gfdTask *a0);
 s32 fclStampShopCheckEnd(void);
 void fclStampShopDraw(s64 a0, fclStampShopDrawWork *a1);
+extern u32 fclShopBaseTalkVoiceIdTable[11] HIDDEN;
+extern u32 fclShopBaseTalkVoiceRateTable[11] HIDDEN;
+extern const char *gameTaskTypeName;
+extern const char *fclStampShopCountFormats[11] HIDDEN;
+extern const char *fclStampShopRateFormats[11] HIDDEN;
+extern const char *fclStampShopConfirmTitleFormats[11] HIDDEN;
+extern const char *fclStampShopConfirmTextFormats[11] HIDDEN;
+extern const char *fclStampShopCostFormats[11] HIDDEN;
+extern fclShopBaseWaitTime fclShopBaseIdleTimerPtr HIDDEN;
+extern void *fclShopSwitchItemRects HIDDEN;
+extern void *fclShopSwitchListPrevRects HIDDEN;
+extern void *fclShopSwitchListNextRects HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -449,6 +449,8 @@ s64 fldEnemyResumeAllTask(gfdTask *a1);
 s64 fldEnemyResumeAll(s64 a1);
 s64 fldBgLightSetup(gfdTask *a0, fldBgLightRes *res);
 __n128 fldBgLightCopy(s64 a0, fldBgLightRes *a1);
+extern s64(*fldLocalCullingDungeonCallback)(appResrcUnit *) HIDDEN;
+extern s64(*fldLocalCullingFieldCallback)(appResrcUnit *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

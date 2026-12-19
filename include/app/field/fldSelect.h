@@ -174,6 +174,10 @@ u32 *fldSelectMenuInitShop(fldSelectMenu *a0);
 u32 *fldSelectMenuInitList(fldSelectMenu *a0, s16 *a1);
 u32 *fldSelectMenuInitNumber(fldSelectMenu *a0, fldLayout *a1);
 u32 *fldSelectMenuInitButtons(fldSelectMenu *a0);
+extern void *fldSwitchPrev HIDDEN;
+extern void *fldSwitchNext HIDDEN;
+extern void *fldShopSwitchPrev HIDDEN;
+extern void *fldShopSwitchNext HIDDEN;
 #ifdef __cplusplus
 }
 #endif

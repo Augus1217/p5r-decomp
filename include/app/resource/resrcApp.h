@@ -3562,6 +3562,36 @@ bool appResrcTexReadIsDone(appResrcTexRead *a0);
 void appResrcTexReadRelease(appResrcTexReadRel *a0);
 gfdItemArray *appResrcClearTextureArray(s64 a1, s32 a2);
 s64 appResrcTexturePakLoadJob(gfdJobWork *a0);
+extern appResrcMotionSERecord appResrcMotionSEInfo HIDDEN;
+extern u64 s_ResrcPartyMotionTable0[2] HIDDEN;
+extern u64 s_ResrcPartyMotionTable1[2] HIDDEN;
+extern u64 s_ResrcPartyMotionTable2[2] HIDDEN;
+extern u64 APPRESRC_DNG_FILTER_INDEX[12] HIDDEN;
+extern u32 APPRESRC_FOOTSTEP_SE_IDS[15] HIDDEN;
+extern u32 APPRESRC_EMOTE_ANIM_TRACKS[33] HIDDEN;
+extern u16 APP_RESRC_REQUEST_TYPE_TABLE[4] HIDDEN;
+extern u32 APP_RESRC_NPC_ANIM_TYPE_TABLE[5] HIDDEN;
+extern u64 APP_RESRC_ITEM_STAT_MASK[3] HIDDEN;
+extern s64(*appResrcHandlerTable[1])(s64) HIDDEN;
+extern void(*update_func[1])(s64, long double) HIDDEN;
+extern const char *appResrcNameFormat HIDDEN;
+extern appResrcUnit *(*s_ResrcFieldObjectCreateFunc0)(u32, char, u16, u32, u32) HIDDEN;
+extern void(*s_ResrcFieldObjectCreateFunc1)(s64, s64, s64, s32, s16) HIDDEN;
+extern appResrcUnit *(*s_ResrcFieldObjectCreateFunc2)(u16, u16, u16, u16, u8, u8) HIDDEN;
+extern appResrcUnit *(*s_ResrcFieldObjectCreateFunc3)(u32, char, u16, u32, u32, u32) HIDDEN;
+extern void(*appResrcMeshCulled)(gfdMesh *, char) HIDDEN;
+extern void(*appResrcEplCulled)(void *, char) HIDDEN;
+extern void(*appResrcMeshVisible)(gfdMesh *, char) HIDDEN;
+extern void(*appResrcEplVisible)(gfdEPL *, char) HIDDEN;
+extern appStorageDevice_s *appResrcLipsTable HIDDEN;
+extern void *appResrcLipsTable_0 HIDDEN;
+extern gfdMesh *appResrcFootstepEpl HIDDEN;
+extern void *appResrcMobRainFootEpl HIDDEN;
+extern void *appResrcHeatIslandEpl HIDDEN;
+extern void *appResrcSummerEpl HIDDEN;
+extern char appResrcEmptyName[0] HIDDEN;
+extern void *appResrcGameData HIDDEN;
+extern u64 appResrcManager[40] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -102,4 +102,5 @@ s64 bltCollisionNodeSetOffset(bltCollisionNodeList *a0, _VmathVector3 *a1);
 s64 bltCollisionObjectAttachAll(bltCollisionAttachList *a0);
 s64 bltCollisionObjectDetachAll(bltCollisionAttachList *a0);
 utlListNodeWork_s *bltCollisionNodeSetOwner(utlListWork_s **a1, s64 a2);
+extern s64(*bltCollisionNodeCallback)(bltObject *) HIDDEN;
 }

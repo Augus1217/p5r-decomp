@@ -833,6 +833,10 @@ void cmmMinigameHudDraw(s64 a0, cmmMinigameHud *a1);
 u32 *fldRefCountedArrayRelease(u32 **a1);
 u32 *subCrossWordArgSetup(sprCrossWordSetup *a0);
 u32 *sprObjectReleaseRefs(sprObject *a0);
+extern const char *gameTecRankTextName;
+extern void *fclTecRankInputName HIDDEN;
+extern gfdTask *cmmCommandButtonTask HIDDEN;
+extern sprCrossWordSave sprCrossWordSaveData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

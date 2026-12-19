@@ -184,6 +184,7 @@ void cmpButtonDrawStateReset(fldButtonDrawState *a0);
 void itfButtonDrawStateReset(fldButtonDrawState *a0);
 void appMouseListUpdate(appMouseListState *a0, f32 a1);
 void appScaleSourceDrawSprite(appScaleSource *a0, u32 a1, sprWork_s *a2, s32 a3, s32 a4, f32 a5, f32 a6, f32 a7);
+extern gameSubButtonTableRef sprMainDefaultInfoPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

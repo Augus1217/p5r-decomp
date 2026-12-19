@@ -4,9 +4,9 @@
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 hh::needle::ResourceFile::IsReady()
+bool hh::needle::ResourceFile::IsReady()
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN2hh6needle12ResourceFile7IsReadyEv);

@@ -149,6 +149,8 @@ s32 gfdTextureStreamWrite(gfdStream *pStream, gfdTexture *pTexture);
 gfdTexture *gfdTextureCreateFromInstance(void *data, u32 size);
 void gfdAssetSetStreamFunc(s64 a0);
 void gfdTextureDestroy(gfdName *a1);
+extern gfdTexture *gfdTextureListHead HIDDEN;
+extern void *s_GfdAssetStreamFunc HIDDEN;
 #ifdef __cplusplus
 }
 #endif

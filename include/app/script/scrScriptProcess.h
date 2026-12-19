@@ -162,6 +162,11 @@ void scrScriptProcessSetUserDataEx(scrScriptProcessObject *a0, s32 a1, s64 a2);
 void scrScriptShutdown(gfdTask *id);
 s32 scrRunScript(scrTaskWork_s *h);
 s64 scrScriptUpdate(gfdTask *id, f32 deltaTime);
+extern s64(*scrScriptUpdateProc)(gfdTask *, f32) HIDDEN;
+extern void(*scrScriptShutdownProc)(gfdTask *) HIDDEN;
+extern s32 scrHandleCount HIDDEN;
+extern void *scrHandleListHead HIDDEN;
+extern void *scrHandleListTail HIDDEN;
 #ifdef __cplusplus
 }
 #endif

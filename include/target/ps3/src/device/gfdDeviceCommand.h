@@ -461,6 +461,7 @@ s64 gfdDevCmdAllocEPLPolygonBoardRes(void);
 void gfdDevCmdUpdateEPLPolygonBoardRes(s64 *a0, gfdEPLPolygonRes *a1, s32 a2, u64 a3);
 s64 gfdDevCmdAllocEPLPolygonGlitterRes(s64 a1, gfdEPLPolygonGlitter *a2);
 void gfdDevCmdUpdateEPLPolygonGlitterRes(s64 *a0, gfdThJobEPLGlitterJob *a1, u64 a2, u32 a3);
+extern void *gfdDevCmdEmptyBuffer HIDDEN;
 #ifdef __cplusplus
 }
 #endif

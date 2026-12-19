@@ -86,6 +86,9 @@ s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *a1, fldTaskEvent *a2, s64 a
 void fldEnemyListTaskUpdate(fldEnemyListTaskEvent *a0);
 s32 fldEnemyListTaskIsClosed(fldMenuTaskState *a0);
 s64 fldEnemyListTaskInitEntries(fldEnemyListTaskEntries *entries);
+extern void(*fldEnemyListTaskCallbackTarget)(void) HIDDEN;
+extern void(*fldEnemyListTaskStartCallback)(void) HIDDEN;
+extern void(*fldEnemyListTaskEventCallback)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

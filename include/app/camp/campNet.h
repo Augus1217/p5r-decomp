@@ -25,6 +25,13 @@ s64 cmpRootStateUpdate(gfdTask *a1);
 s64 campNetSequenceFree(gfdTask *a0);
 s32 campNetSequenceIsFinished(void);
 gfdTask *campNetSequenceSetPos(s32 posX, s32 posY);
+extern void *cmpSequenceState;
+extern void *campPendingFadeUnit HIDDEN;
+extern void *cmpWorkPtrA HIDDEN;
+extern void *cmpWorkPtrB HIDDEN;
+extern void *cmpWorkPtrC HIDDEN;
+extern void *cmpWorkPtrD HIDDEN;
+extern void *cmpWorkPtrE HIDDEN;
 #ifdef __cplusplus
 }
 #endif

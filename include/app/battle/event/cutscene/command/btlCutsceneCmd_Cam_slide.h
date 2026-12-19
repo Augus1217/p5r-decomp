@@ -70,3 +70,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_slide, m_TargetZ, 168);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_slide, m_Elapsed, 172);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_slide, m_Mode, 176);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_slide, m_unkb4, 180);
+
+extern "C" {
+extern const char *btlCutsceneCmdFldAnimVtblRef HIDDEN;
+}

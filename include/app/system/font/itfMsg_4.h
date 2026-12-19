@@ -77,6 +77,10 @@ void shdPrimSprite2DOT(gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdT
 s64 itfMsgDestroy(void);
 s64 itfMsgPictureLoad(gfdTask *a0);
 void itfTaskFreeTexture(gfdTask *a0);
+extern const char *itfPicturePathTable[7] HIDDEN;
+extern itfWaitAnim itfWaitAnimState HIDDEN;
+extern u16 itfMsgWindowList[1] HIDDEN;
+extern plgHandle_t *itfMesManagerPolyHandle HIDDEN;
 #ifdef __cplusplus
 }
 #endif

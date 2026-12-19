@@ -381,6 +381,23 @@ s64 utlMemberFuncInvoke(s64 a0, char **a1, void *a2);
 s64 cmpTaskRunWork(gfdTask *a1);
 s64 *cmpTaskResetWork(gfdTask *a0);
 s64 cmpCrossFadeTaskRun(fldCrossFadeTask *a0);
+extern u32 cmpDetailPageColorTable[4] HIDDEN;
+extern u8 cmpCollectionTaskEventJumpTable HIDDEN;
+extern s64 CMP_KEYED_ENTRY_TABLE[0] HIDDEN;
+extern s64(*royalInitConfigDispatch)(s64, char **, void *) HIDDEN;
+extern void(*royalInitConfigNext)(void) HIDDEN;
+extern void(*cmpCollectionEventBack)(void) HIDDEN;
+extern void(*cmpCollectionEventOpen)(void) HIDDEN;
+extern void(*gameCallbackSlotA)(void) HIDDEN;
+extern void(*cmpCollectionEventNext)(void) HIDDEN;
+extern void(*gameCallbackSlotB)(void) HIDDEN;
+extern void(*gameCallbackSlotC)(void) HIDDEN;
+extern void(*gameCallbackSlotD)(void) HIDDEN;
+extern void(*gameCallbackSlotE)(void) HIDDEN;
+extern void(*gameCallbackSlotF)(void) HIDDEN;
+extern void(*gameCallbackSlotG)(void) HIDDEN;
+extern void(*gameCallbackSlotH)(void) HIDDEN;
+extern void(*gameCallbackSlotI)(void) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

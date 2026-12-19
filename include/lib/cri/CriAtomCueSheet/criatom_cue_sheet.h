@@ -50,6 +50,7 @@ s64 criAtomCueSheet_GetBeatSyncInfo(CriAtomCueSheetObjTag *a0, u16 id, u32 *out)
 s64 criAtomCueSheet_GetSlotNameForStreamAwb(s64 a0, u16 a1);
 s32 criAtomCueSheet_GetNumAwbFileSlots(void *a0);
 void criAtomAwb_WaitReady(CriAtomAwbTag *awb);
+extern s32 criAtomCueSheet_nextId HIDDEN;
 #ifdef __cplusplus
 }
 #endif

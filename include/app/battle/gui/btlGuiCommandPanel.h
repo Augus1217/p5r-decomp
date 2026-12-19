@@ -234,3 +234,9 @@ OFFSET_ASSERT(btlGuiCommandPanelLayout, bReady, 24);
 OFFSET_ASSERT(btlGuiCommandPanelLayout, unk1a, 26);
 OFFSET_ASSERT(btlGuiCommandPanelLayout, bits, 32);
 OFFSET_ASSERT(btlGuiCommandPanelLayout, unk24, 40);
+
+extern "C" {
+extern const char *btlCommandPanelVtable HIDDEN;
+extern const char *btlCommandPanelListVtable HIDDEN;
+extern const char *btlGuiCommandPanelVtableSource HIDDEN;
+}

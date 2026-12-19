@@ -164,6 +164,7 @@ void gfdFreeListFreeAllBlocks(gfdFreeList *pFreeList);
 void gfdInitDefaults(void);
 void gfdReleaseNop(void);
 s64 cslibKeyHelpArraysRelease(cslibKeyHelpArrays *a0);
+extern void *s_GfdFreeListRoot HIDDEN;
 #ifdef __cplusplus
 }
 #endif

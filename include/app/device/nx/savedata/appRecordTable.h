@@ -835,6 +835,7 @@ s64 appSaveDataSerialize(s64 *a1);
 s64 appSaveDataParse(s64 a1, s64 a2);
 void appNullFunc(s64 a0);
 s64 appResetTarget(appResetTarget_t *a0);
+extern s64(*appRecordCompare)(void *, void *) HIDDEN;
 #ifdef __cplusplus
 }
 #endif

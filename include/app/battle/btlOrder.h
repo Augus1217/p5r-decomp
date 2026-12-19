@@ -17,7 +17,7 @@ public:
     u8 m_ReSortAction[32]; ///< 0x68
 
     virtual ~Order();
-    void GetAction(u32 order) const;
+    void GetAction(u32 a0) const;
     void GetStandbyHead() const;
     void AddStandbyHead(gfw::SmartPointer<btl::Action> spAction);
     void AddStandbyTail(gfw::SmartPointer<btl::Action> spAction);
@@ -121,6 +121,7 @@ u64 *btlOrderCollectActions(btl::Order *a0, btl::Order *a1, void *pResult);
 #else
 u64 *btlOrderCollectActions(void *a0, void *a1, void *pResult);
 #endif
+extern u8 ratioTable__btlOrder[6][11] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

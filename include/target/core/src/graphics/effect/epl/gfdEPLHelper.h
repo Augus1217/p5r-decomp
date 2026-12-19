@@ -121,6 +121,7 @@ void *gfdEPLHelperGetParameter(gfdEPLHelper *pHelper);
 void gfdEPLHelperApplyKey(gfdEPLHelper *pHelper, void *pKey);
 void gfdEPLHelperSetDirty(gfdEPLHelper *pHelper);
 s64 gfdEPLDirectionalParticleAlloc(s64 a1, s64 a2, s64 a3, s64 a4);
+extern u64 gfdEPLHelperTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

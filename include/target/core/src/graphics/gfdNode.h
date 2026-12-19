@@ -61,6 +61,7 @@ u32 gfdNodeCollectObjectRecursive(gfdNode *a1, u32 a2, gfdItemArray *a3, char a4
 u32 gfdNodeCollectHelper(gfdNodeHierarchy *node, gfdItemArray *a1);
 u32 gfdNodeCollectHelperRecursive(gfdNodeHierarchy *a0, gfdItemArray *a1, bool ignoreTerminate);
 s32 gfdNodeStreamWriteHierarchyInsideRecursive(gfdStream *pStream, gfdNode *pNode, u64 exclusionBit, char root);
+extern gfdFreeList *gfdNodeFreeList HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -258,6 +258,7 @@ s64 fldFlutterUpdate(gfdTask *a1, f32 a2);
 s64 fldTaskFreeWork_0(gfdTask *a0);
 fldEntry *fldGetTableEntry(s64 row, s64 index);
 void fldDummySetValue(u32 a0);
+extern void *fldGameWorkPtr HIDDEN;
 #ifdef __cplusplus
 }
 #endif

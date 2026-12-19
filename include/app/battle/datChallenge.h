@@ -20,6 +20,10 @@ s32 datChallengeGetGlobalCount(s64 a1);
 s32 datChallengeFindIndex(s64 a1, s64 a2);
 s32 datChallengeGetAwardRequiredScore(s64 a1, s64 a2);
 s32 datChallengeGetAward(s64 a1, s64 a2);
+extern btlGuiHelpTakedownScore btlGuiHelpDataTakedownScoreEs HIDDEN;
+extern btlGuiHelpWindCn btlGuiHelpDataWindCn HIDDEN;
+extern btlGuiHelpTextEntry btlGuiHelpDataTechAttackScoreEs HIDDEN;
+extern btlGuiHelpAlmightyEn btlGuiHelpDataAlmightyEn HIDDEN;
 #ifdef __cplusplus
 }
 #endif

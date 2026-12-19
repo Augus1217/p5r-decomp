@@ -244,6 +244,13 @@ void DrawPrimSprite2D(f32 X, f32 Y, f32 Z, f32 CX, f32 CY, f32 Scale, f32 Angle,
 s64 evtCutInClearDepthFar(void);
 void evtCutInAnimUpdate(evtCutInAnimMeshState *a0, evtCutInAnimMesh *a1);
 s32 evtCutInCheckSkip(evtCutInSkipWork *a0);
+extern const char evtCutInIdFormat[0] HIDDEN;
+extern evtCutInState evtCutInDrawState HIDDEN;
+extern s32 PositionTypeMaxTable[16] HIDDEN;
+extern u32 EVT_CUTIN_POS_TYPE_TABLE[113] HIDDEN;
+extern u64 EVT_CUTIN_FACE_SLOT_TABLE[3] HIDDEN;
+extern u32 gCurrentCutInID HIDDEN;
+extern s32 gCutInTaskCnt HIDDEN;
 #ifdef __cplusplus
 }
 #endif

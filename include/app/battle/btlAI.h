@@ -537,5 +537,30 @@ bool btlAITargetSelectHouma(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
 bool btlAITargetSelectHoumaN(btlAISelectAnchor *a0, s64 a1, s64 a2, s64 a3);
 s32 btlAITargetGunKillEnemy(btlAITargetGunKillArgs *a0);
 #ifdef __cplusplus
+extern bool(*btlAITargetDefaultCallback)(gfw::SmartPointer<> *, s32) HIDDEN;
+#else
+extern bool(*btlAITargetDefaultCallback)(void *, s32) HIDDEN;
+#endif
+#ifdef __cplusplus
+extern bool(*btlAITargetUnstableCallback)(gfw::SmartPointer<> *, s32) HIDDEN;
+#else
+extern bool(*btlAITargetUnstableCallback)(void *, s32) HIDDEN;
+#endif
+#ifdef __cplusplus
+extern s64(*btlAITargetUnstableBadCallback)(gfw::SmartPointer<> *) HIDDEN;
+#else
+extern s64(*btlAITargetUnstableBadCallback)(void *) HIDDEN;
+#endif
+#ifdef __cplusplus
+extern bool(*btlAITargetUnstableBadNCallback)(gfw::SmartPointer<> *) HIDDEN;
+#else
+extern bool(*btlAITargetUnstableBadNCallback)(void *) HIDDEN;
+#endif
+#ifdef __cplusplus
+extern s64(*btlAITargetHoumaCallback)(gfw::SmartPointer<> *, s32) HIDDEN;
+#else
+extern s64(*btlAITargetHoumaCallback)(void *, s32) HIDDEN;
+#endif
+#ifdef __cplusplus
 }
 #endif

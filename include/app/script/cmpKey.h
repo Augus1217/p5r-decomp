@@ -54,6 +54,8 @@ s64 fldBeIntRecordSwap(fldBeIntRecord *a0);
 u16 *fldBeShortSwap(u16 *result);
 u16 *fldBe16TenSwap(fldBe16Ten *a0);
 u16 *fldBe16QuadSwap(fldBe16Quad *a0);
+extern const char *cmpKeyHelpTexts[34] HIDDEN;
+extern void *royalCmdCommonData HIDDEN;
 #ifdef __cplusplus
 }
 #endif

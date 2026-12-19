@@ -93,4 +93,5 @@ OFFSET_ASSERT(btlEnvBlurUnit, unka9, 169);
 
 extern "C" {
 s64 btlCutsceneEnvBlurApply(btlEnvBlurUnit *a0, btlEnvBlurParam *a1, btlEnvBlurSource *a2, f32 *a3, long double a4);
+extern const char *btlEnvBlurEffectName HIDDEN;
 }

@@ -1463,6 +1463,25 @@ u32 *cmpRootInitStateRelease(cmpRootInitState *a0);
 s64 cmpRootInitStateDelete(cmpRootInitState *a0);
 u32 *cmpGoToPalaceInit(cmpRootMenuHost *a0);
 s32 cmpRootSequence(s32 *a0, u8 *a1, cmpRootSeqWork *a2, cmpRootSeqHost *a3, long double a4);
+extern s16 cmpRootSprIds[10] HIDDEN;
+extern f32 curVecData[2][2][2][4][2] HIDDEN;
+extern u16 CMP_ROOT_VEC_INDEX_TABLE[10] HIDDEN;
+extern s32 CMP_ROOT_PAIR_TABLE[0] HIDDEN;
+extern s16 cmpRootCursorOffsets[10] HIDDEN;
+extern f32 cmpSkillScaleTable[9] HIDDEN;
+extern s64 cmpRootTaskTable[2];
+extern s64 cmpRootDataTable[2];
+extern s64 cmpStaticPair[2];
+extern const char *cmpRootSprNames[10] HIDDEN;
+extern s64 *cmpSkillObjTable[1] HIDDEN;
+extern void *s_CmpRootReturnTitleEntry0Name HIDDEN;
+extern void *s_CmpRootReturnTitleEntry0Target HIDDEN;
+extern void *s_CmpRootReturnTitleEntry1Name HIDDEN;
+extern void *s_CmpRootReturnTitleEntry1Target HIDDEN;
+extern void *cmpGoToPalaceYesName HIDDEN;
+extern void *cmpGoToPalaceNoName HIDDEN;
+extern void *cmpGoToPalaceNoText HIDDEN;
+extern void *cmpGoToPalaceTail HIDDEN;
 #ifdef __cplusplus
 }
 #endif

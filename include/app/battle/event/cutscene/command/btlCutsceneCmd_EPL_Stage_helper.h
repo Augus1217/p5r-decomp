@@ -176,4 +176,6 @@ OFFSET_ASSERT(btlEplTransform, posZ, 40);
 
 extern "C" {
 void btlMatrixToQuat(btlEplTransform *a0);
+extern const char *btlCutsceneCmdEnvStraightBlurVtblRef HIDDEN;
+extern const char *btlCutsceneCmdEplExCombVtblRef HIDDEN;
 }

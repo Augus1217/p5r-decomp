@@ -256,6 +256,12 @@ gfdTask *fldEmyMiscScaleAnimStart(gfdTask *parent, appResrcUnit *pRes, f32 waitT
 s64 fldEmyMiscScaleAnimUpdate(gfdTask *id, f32 deltaTime);
 s64 fldEmyMiscTaskShutdown(gfdTask *a0);
 char fldEmyMiscCheckActionHit(fldMainWork_t *pWork, void *pEmyInfo, _VmathVector3 *pPos);
+extern u64 fldEmyMiscWalkRateIndex[7] HIDDEN;
+extern u64 fldEmyMiscRangeIndex[7] HIDDEN;
+extern u64 FLD_EMY_MISC_ENCOUNT_RANGE_OFFSETS[7] HIDDEN;
+extern u64 FLD_EMY_MISC_TOUCH_RANGE_OFFSETS[7] HIDDEN;
+extern u64 FLD_EMY_MISC_RUN_SPEED_OFFSETS[7] HIDDEN;
+extern u64 fldEmyMiscRangeTable[7] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

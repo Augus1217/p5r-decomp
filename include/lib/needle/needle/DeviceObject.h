@@ -30,6 +30,7 @@ void cellGcmAddressToOffset(s64 a0);
 s64(*(*(*needleReleaseRef(s64(*(*(*result)))(u64)))))(u64);
 s64 needleInitMutexArray(s64 a1);
 void needleDestroyMutexArray(s64 a1);
+extern char needleShardLockTable[0] HIDDEN;
 }
 
 namespace hh { namespace needle { void ReleaseNoop(s64 a0); } }

@@ -613,6 +613,20 @@ s64 fldPanelRoadmapDrawUpdate(gfdTask *a1, f32 a2);
 void fldLocalEffectUpdate(fldLocalEffectWork *a0);
 f32 fldLocalMenuListInit(fldLocalMenuListState *a0, void *a1);
 s32 fldPanelMsgSelIsDone(void);
+extern u32 fldLocalMenuInputMaskTable[8] HIDDEN;
+extern fldOutlineEntry fldOutlineTable HIDDEN;
+extern const char *fldPanelMsgFileTaskName;
+extern const char *fldPanelMsgSelDngFiles[2] HIDDEN;
+extern const char *fldPanelMsgSelFieldFiles[2] HIDDEN;
+extern void *fldLocalMenuInputEntryA HIDDEN;
+extern void *fldLocalMenuInputUpEntry HIDDEN;
+extern void *fldLocalMenuInputUpMask HIDDEN;
+extern void *fldLocalMenuInputDownEntry HIDDEN;
+extern void *fldLocalMenuInputDownMask HIDDEN;
+extern void *fldLocalMenuInputOkEntry HIDDEN;
+extern void *fldLocalMenuInputOkMask HIDDEN;
+extern void *fldLocalMenuInputCancelEntry HIDDEN;
+extern void *fldLocalMenuInputCancelMask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

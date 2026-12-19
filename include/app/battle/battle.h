@@ -115,6 +115,9 @@ void btlUpdateEnemyAnim(btlEffectTransform *a0, f32 a1, f32 a2);
 void *btlGetSaveData(void);
 u8 *btlSaveDataExport(u32 version, s16 flags, void *pDst);
 u8 *btlSaveDataImport(u32 version, s16 flags, void *pSrc);
+extern gfdTexture *gBtlEventEncountTexture HIDDEN;
+extern u32 btlSaveData[16] HIDDEN;
+extern btlEffectHolder_t btlEffectHolder;
 #ifdef __cplusplus
 }
 #endif

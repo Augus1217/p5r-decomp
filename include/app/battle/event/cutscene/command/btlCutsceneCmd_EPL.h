@@ -122,3 +122,7 @@ OFFSET_ASSERT(btlCutsceneEplSpawn, unk83, 131);
 OFFSET_ASSERT(btlCutsceneEplSpawn, m_pEffect, 160);
 OFFSET_ASSERT(btlCutsceneEplSpawn, m_IsInited, 168);
 OFFSET_ASSERT(btlCutsceneEplSpawn, unka9, 169);
+
+extern "C" {
+extern const char *btlCutsceneCmdEplData HIDDEN;
+}

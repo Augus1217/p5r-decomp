@@ -30,3 +30,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pNext, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_pHead, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_EntryNum, 112);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_rotCam, m_unk74, 116);
+
+extern "C" {
+extern const char *gameCutsceneCmdCamLookLabel HIDDEN;
+}

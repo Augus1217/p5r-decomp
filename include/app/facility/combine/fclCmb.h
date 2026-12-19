@@ -78,6 +78,15 @@ gfdTask *fclCmbTaskSetDone(gfdTask *task);
 s64 evtFileCmbActUpdate(evtFileLoadTask *a0);
 void evtViewerShutdownTask(gfdTask *a_TaskID);
 u32 *fclCmbItemMenuCreate(fclCmbMenuInput *a0);
+extern fclMsPanelAnimTarget fclCmbItemSwitchSelect HIDDEN;
+extern u64 evtFileModeIndexTable[4] HIDDEN;
+extern fclMsPanelAnimTarget fclCmbItemSwitchItem HIDDEN;
+extern fclMsPanelAnimTarget fclCmbItemSwitchHelp HIDDEN;
+extern fclMsPanelAnimTarget fclCmbItemSwitchCancel HIDDEN;
+extern u32 evtFileLoadFlagIds[5] HIDDEN;
+extern s32 evtFileLoadSpecs[140] HIDDEN;
+extern const char *evtFilePakPathTable[68] HIDDEN;
+extern const char *evtFileTablePaths[25] HIDDEN;
 #ifdef __cplusplus
 }
 #endif

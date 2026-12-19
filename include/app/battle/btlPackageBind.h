@@ -87,6 +87,9 @@ u64 *btlParticipateChantSkillBeginArg(u64 *a0, btlParticipateLinkNode *a1, u64 a
 #endif
 s64 btlParticipateChantSkillEndArg(btlBossLast1BlendUnit *a0, s64 a1, btlParticipatePackage *a2, u64 *pResult);
 void *btlGetAffinityPairTable(s32 nElemA, s32 nElemB);
+extern const char *btlBossSlotTypeInfo HIDDEN;
+extern const char *btlBossSlotLinkTypeInfo HIDDEN;
+extern const char *btlBossSlotItemTypeInfo HIDDEN;
 #ifdef __cplusplus
 }
 #endif

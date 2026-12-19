@@ -77,6 +77,8 @@ s32 fldPanelTimerGetTime(void);
 void fldPanelTimerSetTime(s32 sec);
 void fldPanelTimerInit(fldPanelTimer *a0);
 void fldPanelTimerAddTime(s32 sec);
+extern s32 FLD_PANEL_TIMER_EASE_START[0] HIDDEN;
+extern gfdTask *pTimerTask HIDDEN;
 #ifdef __cplusplus
 }
 #endif

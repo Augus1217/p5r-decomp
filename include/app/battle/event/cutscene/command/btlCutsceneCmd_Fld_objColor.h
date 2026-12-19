@@ -82,3 +82,7 @@ typedef struct btlCutsceneFldObjRotRunParam_tag
 SIZE_ASSERT(btlCutsceneFldObjRotRunParam, 240);
 OFFSET_ASSERT(btlCutsceneFldObjRotRunParam, unk0, 0);
 OFFSET_ASSERT(btlCutsceneFldObjRotRunParam, pUnit, 232);
+
+extern "C" {
+extern const char *btlCutsceneCmdCamMoveData HIDDEN;
+}

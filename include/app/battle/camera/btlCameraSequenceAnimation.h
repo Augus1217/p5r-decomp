@@ -204,4 +204,7 @@ OFFSET_ASSERT(datCameraAnimationTable, fovy_end, 68);
 
 extern "C" {
 void btlCameraNodeAssign(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
+extern const char *btlCameraSequenceAnimationClassPtr HIDDEN;
+extern const char *btlGuiTalkNil HIDDEN;
+extern const char *btlCameraSequenceAnimationListSentinel HIDDEN;
 }
