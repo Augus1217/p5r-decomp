@@ -24,6 +24,13 @@ typedef _Bool bool;
 /// A global the code reaches with adrp+add, not through a GOT slot.
 #define HIDDEN __attribute__((visibility("hidden")))
 
+/// A member body the original only inlines: callers inline it, no unit emits an out-of-line copy. Clang
+/// warns that C++ gnu_inline without extern means "externally available"; that is the intent.
+#ifdef __cplusplus
+#pragma clang diagnostic ignored "-Wgnu-inline-cpp-without-extern"
+#endif
+#define EXTERN_INLINE __attribute__((gnu_inline)) inline
+
 /// Layout checks for the structs in the unit headers.
 #ifdef __cplusplus
 #define SIZE_ASSERT(type, size) static_assert(sizeof(type) == (size), #type)

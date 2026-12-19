@@ -287,6 +287,7 @@ sealed partial class Model
     public readonly Dictionary<string, Unit> enumUnits = new(StringComparer.Ordinal);
     public readonly Dictionary<string, Unit> typedefUnits = new(StringComparer.Ordinal);
     public readonly Skipped Skipped = new();
+    public readonly Dictionary<string, List<string>> ClassMembers = new(StringComparer.Ordinal);    // class -> member texts
     public string Stats = "";
     /// The text unit that contains an address.
     public Unit? UnitAt(long ea)
@@ -315,6 +316,28 @@ sealed partial class Model
             d.Unit = d.Users.Select(u => FunctionByEa.GetValueOrDefault(u)?.Unit).OfType<Unit>()
                             .GroupBy(u => u).OrderByDescending(g => g.Count()).ThenBy(g => g.Key.Start)
                             .Select(g => g.Key).FirstOrDefault();
+    }
+
+    /// config/class_members.txt: "class NAME" lines, then one member per indented line (deeper lines and braces
+    /// continue it).
+    void ReadClassMembers(string path)
+    {
+        if (!File.Exists(path))
+            return;
+        List<string>? list = null;
+        foreach (var line in File.ReadLines(path))
+        {
+            if (line.Length == 0 || line.StartsWith('#'))
+                continue;
+            if (line.StartsWith("class ", StringComparison.Ordinal))
+                ClassMembers[line[6..].Trim()] = list = [];
+            else if (list is null)
+                throw new InvalidDataException($"{path}: member outside a class: {line}");
+            else if (list.Count > 0 && (line.StartsWith("     ", StringComparison.Ordinal) || line.TrimStart() is ['{' or '}', ..]))
+                list[^1] += "\n" + line[4..];
+            else
+                list.Add(line.Trim());
+        }
     }
 
     static JsonDocument? pinned;    // the export, kept for the TypeExpr slices of the model
@@ -425,6 +448,7 @@ sealed partial class Model
                         model.SwTypedefs[tag] = list = [];
                     list.Add(alias);
                 }
+        model.ReadClassMembers("config/class_members.txt");
         model.MergeClassLayouts();
         model.ReadTypes();
         model.ClassifyFunctions();
@@ -2776,6 +2800,7 @@ sealed partial class Emitter
             text.Append(inner).Append(Keyword(child)).Append(' ').Append(child.Leaf).Append(";\n");
         foreach (var child in children.Where(c => !c.Forwarded))
             text.Append(CppText(child, inner));
+        int start = text.Length;
         var members = Members(t);
         bool anyMember = false;
         for (int i = 0; i < members.Count; i++)
@@ -2806,6 +2831,8 @@ sealed partial class Emitter
                 text.Append(inner).Append(GetInheritedSlot(baseType, method.Key) ?? method.Text).Append('\n');
             }
         }
+        if (model.ClassMembers.TryGetValue(t.Name, out var extra))
+            AddClassMembers(text, start, inner, extra);
         if (text[^2] == '\n' && text[^1] == '\n')
             text.Length--;
         text.Append(indent).Append("};\n");
@@ -2813,6 +2840,43 @@ sealed partial class Emitter
             text.Append(Close(t.CppName!).TrimStart()).Append('\n');
         return text.ToString();
     }
+
+    /// Merges the config members into a class body (the text after start): one that declares a name the body declares
+    /// replaces that line, the others follow the body.
+    static void AddClassMembers(StringBuilder text, int start, string inner, List<string> extra)
+    {
+        var lines = text.ToString(start, text.Length - start).Split('\n').ToList();
+        var added = new List<string>();
+        var replaced = new HashSet<int>();
+        foreach (var member in extra)
+        {
+            string body = member.Replace("\n", "\n" + inner);
+            string? name = DeclaredName(member);
+            int i = name is null ? -1 : lines.FindIndex(l => DeclaredName(l.Trim()) == name);
+            if (i >= 0 && replaced.Add(i))
+                lines[i] = inner + body;
+            else
+                added.Add(inner + body);
+        }
+        if (added.Count > 0 && lines.Count > 1 && lines[^2].Length > 0)
+            lines.Insert(lines.Count - 1, "");
+        lines.InsertRange(lines.Count - 1, added);
+        text.Length = start;
+        text.AppendJoin('\n', lines);
+    }
+
+    /// The name a member line declares ("m_p" of "T0 *m_p; ///< 0x18", "~X" of "virtual ~X()", "operator=");
+    /// null for a blank line.
+    static string? DeclaredName(string line)
+    {
+        int comment = line.IndexOf("//", StringComparison.Ordinal);
+        if (comment >= 0)
+            line = line[..comment];
+        return MemberName().Match(line) is { Success: true } m ? m.Groups[1].Value.Replace(" ", "") : null;
+    }
+
+    [GeneratedRegex(@"(operator\s*(?:\(\)|[^\s(]+)|~?[A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)?(?:\(|;|=|\{|:(?!:))")]
+    private static partial Regex MemberName();
 
     sealed record VirtualEntry(string Text, string Key, Function? Function, (string, string)? Probe);
 

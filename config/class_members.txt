@@ -1,0 +1,59 @@
+# Class members the IDB cannot express: template members and the bodies the original inlines.
+# tools/headers.cs reads it. "class NAME" starts a class (the IDB name); each following indented line starts one
+# member, deeper lines and brace lines continue it. A member with the name of a generated member replaces it,
+# the rest are added.
+# A body the original only inlines is EXTERN_INLINE, so no unit emits an out-of-line copy.
+
+class gfw::SmartPointerBase
+    EXTERN_INLINE SmartPointerBase() : m_pPrev(nullptr), m_pNext(nullptr) {}
+    EXTERN_INLINE virtual ~SmartPointerBase()
+    {
+        if (m_pPrev != nullptr)
+            m_pPrev->m_pNext = m_pNext;
+        if (m_pNext != nullptr)
+            m_pNext->m_pPrev = m_pPrev;
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+
+class gfw::SmartPointer
+    T0 *m_p;
+    EXTERN_INLINE SmartPointer(T0 *_ptr = nullptr) : m_p(_ptr) {}
+    EXTERN_INLINE SmartPointer(const SmartPointer &src) : m_p(nullptr)
+    {
+        SmartPointerBase *head = const_cast<SmartPointer *>(&src);
+        if (head->m_pNext != nullptr)
+        {
+            m_pPrev = head;
+            m_pNext = head->m_pNext;
+            head->m_pNext->m_pPrev = this;
+            head->m_pNext = this;
+        }
+        else
+        {
+            head->m_pNext = this;
+            m_pPrev = head;
+        }
+        m_p = src.m_p;
+    }
+    EXTERN_INLINE virtual ~SmartPointer()
+    {
+        if (m_pPrev == nullptr && m_pNext == nullptr)
+        {
+            if (m_p != nullptr)
+            {
+                delete m_p;
+                m_p = nullptr;
+            }
+            return;
+        }
+        if (m_pPrev != nullptr)
+            m_pPrev->m_pNext = m_pNext;
+        if (m_pNext != nullptr)
+            m_pNext->m_pPrev = m_pPrev;
+        m_pPrev = nullptr;
+        m_pNext = nullptr;
+    }
+    SmartPointer &operator=(const SmartPointer &src);
+    EXTERN_INLINE T0 *operator->() const { return m_p; }
+    EXTERN_INLINE T0 *GetPtr() const { return m_p; }
