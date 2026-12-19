@@ -10,6 +10,7 @@ s32 fldMenuTaskIsClosed(fldMenuTaskState *a0)
 }
 
 INCLUDE_ASM(fldMenuTaskGetResult);
+INCLUDE_ASM(sub_109F6F0);
 INCLUDE_ASM(_ZN16appSaveDataWrite6UpdateEv);
 INCLUDE_ASM(fldMenuChildCreate);
 INCLUDE_ASM(fldMenuTaskEventProc);

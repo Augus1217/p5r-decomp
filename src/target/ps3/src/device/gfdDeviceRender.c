@@ -114,6 +114,7 @@ s32 gfdDeviceRenderGetTextureWidth(gfdDeviceRenderTextureInfo *a0)
 
 INCLUDE_ASM(gfdDeviceRenderGetTextureHeight);
 
+INCLUDE_ASM(sub_FD8570);
 INCLUDE_ASM(gfdDeviceRenderGetTextureMipLevels);
 INCLUDE_ASM(gfdDeviceRenderIsMaterialType8Or9);
 INCLUDE_ASM(gfdDeviceRenderCreateTextureObject);

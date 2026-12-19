@@ -53,6 +53,7 @@ INCLUDE_ASM(shdModelUIAnimeStartImd);
 INCLUDE_ASM(shdModelUIGetAnimeFlag);
 INCLUDE_ASM(modelUISetVisible);
 INCLUDE_ASM(shdModelUICheckVisible);
+INCLUDE_ASM(sub_E56820);
 void shdModelUIMaskStart(void)
 {
     u32 prio = drawTaskCurrentPrio();

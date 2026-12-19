@@ -8,6 +8,7 @@ INCLUDE_ASM(_ZN3gfw5SceneD1Ev);
 INCLUDE_ASM(_ZN3gfw5SceneD0Ev);
 INCLUDE_ASM(_ZN3gfw5Scene6CreateEi);
 INCLUDE_ASM(_ZNK3gfw5Scene11GetRootNodeEv);
+INCLUDE_ASM(sub_5B4BCC);
 INCLUDE_ASM(_ZN3gfw5Scene3AddERKNS_5ActorEPKc);
 void gfw::Scene::Remove(gfw::Actor const &actor)
 {

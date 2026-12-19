@@ -7,6 +7,7 @@ s32 itfButtonGuideGetPadType()
 }
 
 INCLUDE_ASM(itfButtonGuideUpdate);
+INCLUDE_ASM(sub_CE15F4);
 INCLUDE_ASM(gameUpdateButtonGuide);
 INCLUDE_ASM(_ZN12appDataProxy6DeleteEv);
 INCLUDE_ASM(appGetLanguage);

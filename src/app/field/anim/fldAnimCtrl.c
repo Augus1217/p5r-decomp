@@ -21,6 +21,7 @@ s64 fldAnimCtrlSetPriority(fldAnimCtrlSlot *a0, s16 a1)
 INCLUDE_ASM(fldAnimCtrlSetState);
 INCLUDE_ASM(fldAnimCtrlGetState);
 
+INCLUDE_ASM(sub_A3A250);
 INCLUDE_ASM(fldAnimCtrlUpdate);
 INCLUDE_ASM(fldAnimCtrlUpdateStateTime);
 INCLUDE_ASM(fldAnimCtrlSetFromTable);

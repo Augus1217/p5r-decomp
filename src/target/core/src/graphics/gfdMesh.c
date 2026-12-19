@@ -46,6 +46,7 @@ INCLUDE_ASM(gfdMeshSetLightCullingEnable);
 
 INCLUDE_ASM(gfdMeshSetLightVisibleEnable);
 INCLUDE_ASM(gfdMeshSetRealTime);
+INCLUDE_ASM(sub_FA3620);
 gfdNode *gfdMeshGetNode(gfdMesh * pCamera)
 {
     return (gfdNode *)pCamera->object.parent;

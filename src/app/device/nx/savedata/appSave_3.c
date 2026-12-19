@@ -50,6 +50,7 @@ INCLUDE_ASM(appSaveDataReadThreadUpdate);
 INCLUDE_ASM(appSaveDataThreadIsDone);
 INCLUDE_ASM(appSaveDataThreadGetResult);
 
+INCLUDE_ASM(sub_10959F4);
 INCLUDE_ASM(_ZN15appSaveDataRead6UpdateEv);
 INCLUDE_ASM(appSaveMenuTaskUpdate);
 INCLUDE_ASM(appSaveCloseTaskUpdate);
