@@ -61,15 +61,15 @@ public:
     u8 m_unk18[8]; ///< 0x18
     s32 m_Count; ///< 0x20
     u8 m_unk24[84]; ///< 0x24
-    nn::gfx::detail::MemoryPoolImpl<>m_PoolA; ///< 0x78
+    nn::gfx::detail::MemoryPoolImpl<> m_PoolA; ///< 0x78
     u8 m_unk190[8]; ///< 0x190
-    nn::gfx::detail::MemoryPoolImpl<>m_PoolB; ///< 0x198
+    nn::gfx::detail::MemoryPoolImpl<> m_PoolB; ///< 0x198
     u8 m_unk2b0[8]; ///< 0x2B0
-    nn::gfx::detail::MemoryPoolImpl<>m_PoolC; ///< 0x2B8
+    nn::gfx::detail::MemoryPoolImpl<> m_PoolC; ///< 0x2B8
     u8 m_unk3d0[8]; ///< 0x3D0
-    nn::gfx::detail::MemoryPoolImpl<>m_PoolD; ///< 0x3D8
+    nn::gfx::detail::MemoryPoolImpl<> m_PoolD; ///< 0x3D8
     u8 m_unk4f0[8]; ///< 0x4F0
-    nn::gfx::detail::MemoryPoolImpl<>m_PoolE; ///< 0x4F8
+    nn::gfx::detail::MemoryPoolImpl<> m_PoolE; ///< 0x4F8
     u8 m_unk610[8]; ///< 0x610
 
     virtual void DeviceEnd();
@@ -113,7 +113,7 @@ public:
     nn::vi::Display *m_pDisplay; ///< 0x680
     nn::vi::Layer *m_pLayer; ///< 0x688
     u8 m_unk690[16]; ///< 0x690
-    nn::gfx::detail::SemaphoreImpl<>m_Semaphore; ///< 0x6A0
+    nn::gfx::detail::SemaphoreImpl<> m_Semaphore; ///< 0x6A0
     u8 m_unk6f8[88]; ///< 0x6F8
     s64 m_pPending; ///< 0x750
     s64 m_pGarbage; ///< 0x758
@@ -192,8 +192,8 @@ typedef struct needleCommandQueueInit_tag
     u8 unk1f8[1184]; ///< 0x1F8
     s32 count; ///< 0x698
     u8 unk69c[4]; ///< 0x69C
-    nn::gfx::detail::SemaphoreImpl<>semaphore; ///< 0x6A0
-    nn::gfx::detail::FenceImpl<>fence; ///< 0x6F8
+    nn::gfx::detail::SemaphoreImpl<> semaphore; ///< 0x6A0
+    nn::gfx::detail::FenceImpl<> fence; ///< 0x6F8
     s64 pContext; ///< 0x750
     s64 pDevice; ///< 0x758
 } needleCommandQueueInit;
@@ -227,7 +227,7 @@ typedef struct needleCommandQueue_tag
     s64 pRes; ///< 0x40
     s64 pSrcRes; ///< 0x48
     u8 unk50[16]; ///< 0x50
-    nn::gfx::detail::FenceImpl<>fence; ///< 0x60
+    nn::gfx::detail::FenceImpl<> fence; ///< 0x60
     u8 unkb8[1480]; ///< 0xB8
     nn::vi::Display *pDisplay; ///< 0x680
     u8 unk688[8]; ///< 0x688
@@ -443,7 +443,7 @@ typedef struct needleSyncMemoryBufferNode_tag
     s32 flags; ///< 0x24
     s64 pBuffer; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    nn::gfx::detail::BufferImpl<>buffer; ///< 0x38
+    nn::gfx::detail::BufferImpl<> buffer; ///< 0x38
     u8 unk80[16]; ///< 0x80
     s32 useCount; ///< 0x90
     s32 lastSyncId; ///< 0x94
@@ -580,7 +580,7 @@ typedef struct needleSyncMemoryMappedNode_tag
     u8 pad_25[3]; ///< 0x25
     s64 pMappedBuf; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    nn::gfx::detail::BufferImpl<>buffer; ///< 0x38
+    nn::gfx::detail::BufferImpl<> buffer; ///< 0x38
     u8 unk80[16]; ///< 0x80
     s32 pendingNum; ///< 0x90
     s32 usedSize; ///< 0x94
@@ -786,9 +786,9 @@ typedef struct nxGfxDevice_tag
 {
     s64 pNvnDevice; ///< 0x0
     u8 unk8[20528]; ///< 0x8
-    nn::gfx::detail::MemoryPoolImpl<>codePool; ///< 0x5038
+    nn::gfx::detail::MemoryPoolImpl<> codePool; ///< 0x5038
     u8 unk5150[8]; ///< 0x5150
-    nn::gfx::detail::MemoryPoolImpl<>dataPool; ///< 0x5158
+    nn::gfx::detail::MemoryPoolImpl<> dataPool; ///< 0x5158
     u8 unk5270[8]; ///< 0x5270
     s64 pCmdBuf; ///< 0x5278
     s64 pCmdPool; ///< 0x5280

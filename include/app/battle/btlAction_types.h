@@ -323,15 +323,15 @@ public:
     btl::Action::Flag m_Flags; ///< 0x8
     s16 m_Ctrl; ///< 0x10
     u8 m_unk12[6]; ///< 0x12
-    gfw::SmartPointer<>m_spUnit; ///< 0x18
+    gfw::SmartPointer<> m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
-    gfw::SmartPointer_btl::AI_ m_spAI; ///< 0x40
-    gfw::SmartPointer<>m_spAnimation; ///< 0x60
-    gfw::SmartPointer<>m_spVoice; ///< 0x80
+    gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
+    gfw::SmartPointer<> m_spAnimation; ///< 0x60
+    gfw::SmartPointer<> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
     btl::Action::IconEffect m_IconEffect; ///< 0x150
-    gfw::PointerList<>m_CombinationList; ///< 0x178
+    gfw::PointerList<> m_CombinationList; ///< 0x178
     s32 m_TurnCount; ///< 0x198
     s16 m_SerialCount; ///< 0x19C
     s16 m_SerialMax; ///< 0x19E
@@ -560,10 +560,10 @@ public:
     s32 m_ActionState; ///< 0x7948
     u8 m_unk794c[4]; ///< 0x794C
     u8 m_spCurrentBED[32]; ///< 0x7950
-    gfw::PointerList<>m_BEDList; ///< 0x7970
+    gfw::PointerList<> m_BEDList; ///< 0x7970
     f32 m_BEDLoadStartTime; ///< 0x7990
     u8 m_unk7994[4]; ///< 0x7994
-    gfw::PointerList<>m_ObjectList; ///< 0x7998
+    gfw::PointerList<> m_ObjectList; ///< 0x7998
     s64 m_Flags; ///< 0x79B8
     gfdTask *m_pTask; ///< 0x79C0
     s16 m_Status; ///< 0x79C8
@@ -3399,7 +3399,7 @@ typedef struct btlActionAttackSkillPackageNode_tag
     s32 count; ///< 0x10
     u8 unk14[108]; ///< 0x14
 #ifdef __cplusplus
-    gfw::SmartPointer<>action; ///< 0x80
+    gfw::SmartPointer<> action; ///< 0x80
 #else
     u8 action[32]; ///< 0x80
 #endif
@@ -3896,8 +3896,8 @@ public:
     s16 m_PersonaID; ///< 0x8
     u8 m_unka[2]; ///< 0xA
     s32 m_MinorArcanaID[5]; ///< 0xC
-    gfw::ObjectList<>m_DropItem; ///< 0x20
-    gfw::ObjectList<>m_TalkItem; ///< 0x40
+    gfw::ObjectList<> m_DropItem; ///< 0x20
+    gfw::ObjectList<> m_TalkItem; ///< 0x40
     s32 m_MaxLevelOfEnemyKilled; ///< 0x60
     s32 m_TotalLevelOfEnemyKilled; ///< 0x64
     s32 m_NumberOfEnemyKilled; ///< 0x68
@@ -5008,20 +5008,20 @@ public:
         CommandBadStatus = 0xE,
         CommandRush = 0xF,
     };
-    gfw::SmartPointer_btl::Action_ m_spAction; ///< 0x8
+    gfw::SmartPointer<btl::Action> m_spAction; ///< 0x8
     u8 m_bFuture; ///< 0x28
     s8 m_bReset; ///< 0x29
     u8 m_unk2a[2]; ///< 0x2A
     s32 m_State; ///< 0x2C
     btl::AI::Command m_Command; ///< 0x30
     s32 m_Weapon; ///< 0x34
-    gfw::PointerList<>m_TargetList; ///< 0x38
+    gfw::PointerList<> m_TargetList; ///< 0x38
     s32 m_ID; ///< 0x58
     s32 m_Flags; ///< 0x5C
     s32 m_PersonaID; ///< 0x60
     u8 m_unk64[4]; ///< 0x64
     btl::Package *m_pPackage; ///< 0x68
-    gfw::PointerList<>m_ChaserList; ///< 0x70
+    gfw::PointerList<> m_ChaserList; ///< 0x70
     s32 m_ChaserID; ///< 0x90
     s32 m_MessageID; ///< 0x94
     s16 m_ReinforcementID[8]; ///< 0x98
@@ -5394,12 +5394,12 @@ public:
         u8 m_unk21[3]; ///< 0x21
     };
     btl::Animation_8_u m_spUnit; ///< 0x8
-    gfw::ObjectList<>m_RequestQueue; ///< 0x28
+    gfw::ObjectList<> m_RequestQueue; ///< 0x28
     void *m_CurrentReq; ///< 0x48
     u8 m_Valid; ///< 0x50
     u8 m_unk51[3]; ///< 0x51
     s32 m_CurrentNo; ///< 0x54
-    gfw::ObjectList<>m_RequestAdditionalQueue; ///< 0x58
+    gfw::ObjectList<> m_RequestAdditionalQueue; ///< 0x58
     s32 m_CurrentAdditionalNo[8]; ///< 0x78
     u8 m_CurrentTransfer; ///< 0x98
     u8 m_IsCollision; ///< 0x99
@@ -5687,12 +5687,12 @@ class btlAnimation
 {
 public:
     u8 m_spUnit[32]; ///< 0x8
-    gfw::ObjectList<>m_RequestQueue; ///< 0x28
+    gfw::ObjectList<> m_RequestQueue; ///< 0x28
     void *m_CurrentReq; ///< 0x48
     u8 m_Valid; ///< 0x50
     u8 m_unk51[3]; ///< 0x51
     s32 m_CurrentNo; ///< 0x54
-    gfw::ObjectList<>m_RequestAdditionalQueue; ///< 0x58
+    gfw::ObjectList<> m_RequestAdditionalQueue; ///< 0x58
     s32 m_CurrentAdditionalNo[8]; ///< 0x78
     u8 m_CurrentTransfer; ///< 0x98
     u8 m_IsCollision; ///< 0x99
@@ -6300,7 +6300,7 @@ namespace btl {
 class Boss
 {
 public:
-    gfw::SmartPointer_btl::event::Cutscene_ m_spSequenceAnimation; ///< 0x8
+    gfw::SmartPointer<btl::event::Cutscene> m_spSequenceAnimation; ///< 0x8
 
     virtual ~Boss();
     virtual void vf2();
@@ -7326,15 +7326,15 @@ public:
     btl::Action::Flag m_Flags; ///< 0x8
     s16 m_FlagBits; ///< 0x10
     u8 m_unk12[6]; ///< 0x12
-    gfw::SmartPointer<>m_spUnit; ///< 0x18
+    gfw::SmartPointer<> m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
-    gfw::SmartPointer_btl::AI_ m_spAI; ///< 0x40
-    gfw::SmartPointer<>m_spAnimation; ///< 0x60
-    gfw::SmartPointer<>m_spVoice; ///< 0x80
+    gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
+    gfw::SmartPointer<> m_spAnimation; ///< 0x60
+    gfw::SmartPointer<> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
     btl::Action::IconEffect m_IconEffect; ///< 0x150
-    gfw::PointerList<>m_CombinationList; ///< 0x178
+    gfw::PointerList<> m_CombinationList; ///< 0x178
     s32 m_TurnCount; ///< 0x198
     s16 m_SerialCount; ///< 0x19C
     s16 m_SerialMax; ///< 0x19E
@@ -9032,9 +9032,9 @@ class Order
 {
 public:
     struct Turn;
-    gfw::PointerList<>m_StandbyList; ///< 0x8
-    gfw::PointerList<>m_DecisionList; ///< 0x28
-    gfw::PointerList<>m_InterruptList; ///< 0x48
+    gfw::PointerList<> m_StandbyList; ///< 0x8
+    gfw::PointerList<> m_DecisionList; ///< 0x28
+    gfw::PointerList<> m_InterruptList; ///< 0x48
     u8 m_ReSortAction[32]; ///< 0x68
 
     virtual ~Order();
@@ -9740,7 +9740,7 @@ public:
         };
         btl::Skill::Cut::Flags m_Flags; ///< 0x8
         u8 m_unkc[4]; ///< 0xC
-        gfw::ObjectList<>m_ItemList; ///< 0x10
+        gfw::ObjectList<> m_ItemList; ///< 0x10
         f32 m_TotalTime; ///< 0x30
         f32 m_IntervalTime; ///< 0x34
         f32 m_AnimationSwitchTime; ///< 0x38
@@ -10099,9 +10099,9 @@ public:
     btl::Package_A8_u m_spRoute; ///< 0xA8
     u8 m_spCameraCtrl[32]; ///< 0xC8
     btl::Package_E8_u m_spFrequency; ///< 0xE8
-    gfw::PointerList<>m_PlayerList; ///< 0x108
-    gfw::PointerList<>m_EnemyList; ///< 0x128
-    gfw::PointerList<>m_ActionList; ///< 0x148
+    gfw::PointerList<> m_PlayerList; ///< 0x108
+    gfw::PointerList<> m_EnemyList; ///< 0x128
+    gfw::PointerList<> m_ActionList; ///< 0x148
     s64 m_spAction; ///< 0x168
     btl::Package_170_t *m_pSlotList; ///< 0x170
     u64 *m_ppTailNext; ///< 0x178
@@ -10117,8 +10117,8 @@ public:
     s64 m_Id; ///< 0x1B8
     s32 m_isEnabled; ///< 0x1C0
     u8 m_unk1c4[4]; ///< 0x1C4
-    gfw::PointerList<>m_EffectList; ///< 0x1C8
-    gfw::PointerList<>m_SkillTimelineList; ///< 0x1E8
+    gfw::PointerList<> m_EffectList; ///< 0x1C8
+    gfw::PointerList<> m_SkillTimelineList; ///< 0x1E8
     s64 m_spObject; ///< 0x208
     void *m_pObjectList; ///< 0x210
     s64 m_Key; ///< 0x218
@@ -14350,7 +14350,7 @@ public:
     s32 m_State; ///< 0x1C
     void *m_SpriteList; ///< 0x20
     void *m_GuiSystemList; ///< 0x28
-    gfw::PointerList<>m_HPGaugeList; ///< 0x30
+    gfw::PointerList<> m_HPGaugeList; ///< 0x30
     btl::Package *m_Pkg; ///< 0x50
     void *m_hValueSprHandle; ///< 0x58
     s32 m_GuiDraw; ///< 0x60
@@ -15880,7 +15880,7 @@ public:
         u8 unk0[8]; ///< 0x0
         s64 unk8; ///< 0x8
     };
-    gfw::ObjectList<>m_objList; ///< 0x8
+    gfw::ObjectList<> m_objList; ///< 0x8
 
     virtual ~ScriptCommand();
     s32 AddList(gfw::SmartPointer<btl::event::Cutscene> pScene);

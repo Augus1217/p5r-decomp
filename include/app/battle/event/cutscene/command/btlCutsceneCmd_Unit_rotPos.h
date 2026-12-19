@@ -25,7 +25,7 @@ public:
     gfw::Effect *m_pEffect; ///< 0xA0
     s8 m_Mode; ///< 0xA8
     u8 m_unka9[7]; ///< 0xA9
-    gfw::PointerList<>m_listEffect; ///< 0xB0
+    gfw::PointerList<> m_listEffect; ///< 0xB0
     s32 m_nHelperID; ///< 0xD0
     f32 m_fScale; ///< 0xD4
     f32 m_fRotDeg; ///< 0xD8

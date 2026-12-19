@@ -628,7 +628,7 @@ typedef struct btlCameraControllerState_tag
     u8 flags; ///< 0xB
     u8 unkc[4]; ///< 0xC
 #ifdef __cplusplus
-    gfw::SmartPointer<>spAction; ///< 0x10
+    gfw::SmartPointer<> spAction; ///< 0x10
 #else
     u8 spAction[32]; ///< 0x10
 #endif

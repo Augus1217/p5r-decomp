@@ -32,7 +32,7 @@ public:
     s32 m_lkhd; ///< 0x10
     s32 m_leaves; ///< 0x14
     u32 m_opath; ///< 0x18
-    btAlignedObjectArray<>m_stkStack; ///< 0x1C
+    btAlignedObjectArray<> m_stkStack; ///< 0x1C
     u8 pad_3c[4]; ///< 0x3C
 
     btDbvt();

@@ -10,8 +10,8 @@ class InfoSupport
 {
 public:
     struct Type;
-    gfw::ObjectList<>m_RequestTaskQueue; ///< 0x8
-    gfw::ObjectList<>m_RequestTurnQueue; ///< 0x28
+    gfw::ObjectList<> m_RequestTaskQueue; ///< 0x8
+    gfw::ObjectList<> m_RequestTurnQueue; ///< 0x28
     s32 m_pcID; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
     u8 unk50[16]; ///< 0x50

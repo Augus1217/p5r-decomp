@@ -177,7 +177,7 @@ namespace std { namespace __1 { namespace pair_const_nn { namespace nex { namesp
 /// Size 0xC0.
 struct ReceivingInfo_
 {
-    nn::nex::SharedPtr<>first; ///< 0x0
+    nn::nex::SharedPtr<> first; ///< 0x0
     nn::nex::ReceivingInfo second; ///< 0x10
 };
 } } } } } } } } }
@@ -201,7 +201,7 @@ namespace std { namespace __1 { namespace pair_const_nn { namespace nex { namesp
 struct Socket__
 {
     nn::nex::SocketDriver::Socket *first; ///< 0x0
-    nn::nex::SharedPtr<>second; ///< 0x8
+    nn::nex::SharedPtr<> second; ///< 0x8
 };
 } } } } } } } } } }
 SIZE_ASSERT(std::__1::pair_const_nn::nex::SocketDriver::Socket_ptr_nn::nex::SharedPtr_nn::nex::SocketDriver::Socket__, 24);

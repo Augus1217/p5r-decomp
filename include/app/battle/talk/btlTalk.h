@@ -1335,9 +1335,9 @@ typedef struct btlTalk_tag
     u8 unk68[60]; ///< 0x68
     u8 isActive; ///< 0xA4
     u8 unka5[11]; ///< 0xA5
-    gfw::SmartPointer<>pendingEffect; ///< 0xB0
-    gfw::SmartPointer<>activeEffect; ///< 0xD0
-    gfw::SmartPointer<>doneEffect; ///< 0xF0
+    gfw::SmartPointer<> pendingEffect; ///< 0xB0
+    gfw::SmartPointer<> activeEffect; ///< 0xD0
+    gfw::SmartPointer<> doneEffect; ///< 0xF0
     u8 unk110[96]; ///< 0x110
     s64 pStepHead; ///< 0x170
     s64 pStepTail; ///< 0x178

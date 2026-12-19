@@ -262,7 +262,7 @@ typedef struct needleGfxResource_tag
 {
     s64 vtable; ///< 0x0
     u8 unk8[80]; ///< 0x8
-    nn::gfx::detail::BufferImpl<>buffer; ///< 0x58
+    nn::gfx::detail::BufferImpl<> buffer; ///< 0x58
     u8 unka0[16]; ///< 0xA0
     s32 isOwned; ///< 0xB0
     u8 unkb4[4]; ///< 0xB4
@@ -409,17 +409,17 @@ typedef struct needleResource_tag
     s64 entry; ///< 0x1D8
     s64 arg; ///< 0x1E0
     u8 unk1e8[208]; ///< 0x1E8
-    nn::gfx::detail::MemoryPoolImpl<>heapPool; ///< 0x2B8
+    nn::gfx::detail::MemoryPoolImpl<> heapPool; ///< 0x2B8
     u8 unk3d0[8]; ///< 0x3D0
-    nn::gfx::detail::MemoryPoolImpl<>tempPool; ///< 0x3D8
+    nn::gfx::detail::MemoryPoolImpl<> tempPool; ///< 0x3D8
     u8 unk4f0[8]; ///< 0x4F0
-    nn::gfx::detail::MemoryPoolImpl<>gpuPool; ///< 0x4F8
+    nn::gfx::detail::MemoryPoolImpl<> gpuPool; ///< 0x4F8
     u8 unk610[13536]; ///< 0x610
     s64 pSync; ///< 0x3AF0
     u8 unk3af8[5440]; ///< 0x3AF8
-    nn::gfx::detail::MemoryPoolImpl<>uploadPool; ///< 0x5038
+    nn::gfx::detail::MemoryPoolImpl<> uploadPool; ///< 0x5038
     u8 unk5150[8]; ///< 0x5150
-    nn::gfx::detail::MemoryPoolImpl<>readbackPool; ///< 0x5158
+    nn::gfx::detail::MemoryPoolImpl<> readbackPool; ///< 0x5158
     u8 unk5270[48]; ///< 0x5270
     s32 state; ///< 0x52A0
     u8 unk52a4[4]; ///< 0x52A4

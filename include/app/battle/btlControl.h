@@ -144,7 +144,7 @@ public:
     f32 m_BlendTime; ///< 0x4F4
     f32 m_ShakePower; ///< 0x4F8
     s32 m_ShakeFrame; ///< 0x4FC
-    gfw::ObjectList<>m_RequestQueue; ///< 0x500
+    gfw::ObjectList<> m_RequestQueue; ///< 0x500
     s32 m_RequestNum; ///< 0x520
     u8 m_unk524[12]; ///< 0x524
 

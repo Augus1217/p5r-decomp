@@ -761,7 +761,7 @@ OFFSET_ASSERT(btlBossLightListTail, pNext, 8);
 typedef struct btlBossPhaseBeginningPackage_tag
 {
     u8 unk0[168]; ///< 0x0
-    gfw::SmartPointer<>pSmart; ///< 0xA8
+    gfw::SmartPointer<> pSmart; ///< 0xA8
     u8 unkc8[104]; ///< 0xC8
     s64 pUnitPair; ///< 0x130
 } btlBossPhaseBeginningPackage;

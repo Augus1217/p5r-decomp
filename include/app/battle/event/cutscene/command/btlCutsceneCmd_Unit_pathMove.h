@@ -10,8 +10,8 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_pathMove : public CutsceneCmd_Path
 {
 public:
-    gfw::ObjectList<>m_listBefore; ///< 0x88
-    gfw::ObjectList<>m_listQuat; ///< 0xA8
+    gfw::ObjectList<> m_listBefore; ///< 0x88
+    gfw::ObjectList<> m_listQuat; ///< 0xA8
     u8 m_unkc8[8]; ///< 0xC8
     gfw::Vec3 m_v3Pos; ///< 0xD0
     f32 m_fScale; ///< 0xE0

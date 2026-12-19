@@ -24,8 +24,8 @@ class CutsceneCmd_Unit_damage : public CutsceneCmd_Base
 {
 public:
     u8 m_unk50[8]; ///< 0x50
-    gfw::ObjectList<>m_listBefore; ///< 0x58
-    gfw::ObjectList<>m_listQuat; ///< 0x78
+    gfw::ObjectList<> m_listBefore; ///< 0x58
+    gfw::ObjectList<> m_listQuat; ///< 0x78
     f32 m_fAnimSpeed; ///< 0x98
     s32 m_nEfficacy; ///< 0x9C
     btl::event::CutsceneCmd_Unit_damage_A0_u m_spInvoke; ///< 0xA0

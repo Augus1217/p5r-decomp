@@ -154,7 +154,7 @@ typedef struct needleDeviceInit_tag
     s32 heapState; ///< 0x870
     s32 isDebugHeap; ///< 0x874
     u8 unk878[648]; ///< 0x878
-    nn::gfx::detail::BufferImpl<>mappedBuffer; ///< 0xB00
+    nn::gfx::detail::BufferImpl<> mappedBuffer; ///< 0xB00
     s64 pGfxDevice; ///< 0xB48
     nn::gfx::GpuAddress gpuAddress; ///< 0xB50
     s32 isReady; ///< 0xB60
@@ -223,7 +223,7 @@ typedef struct needleDeviceInstance_tag
     s64 idxTableO; ///< 0xAE8
     s64 idxTableP; ///< 0xAF0
     s64 idxTableQ; ///< 0xAF8
-    nn::gfx::detail::BufferImpl<>gfxBuffer; ///< 0xB00
+    nn::gfx::detail::BufferImpl<> gfxBuffer; ///< 0xB00
     s64 pFreeList; ///< 0xB48
     s64 pUsedList; ///< 0xB50
     s64 pCacheHead; ///< 0xB58
@@ -395,7 +395,7 @@ typedef struct needleRsdxDeviceStateBody_tag
 {
     s64 pVtable; ///< 0x0
     u8 unk8[56]; ///< 0x8
-    nn::gfx::detail::BufferImpl<>buffer; ///< 0x40
+    nn::gfx::detail::BufferImpl<> buffer; ///< 0x40
     u8 unk88[168]; ///< 0x88
     hh::needle::Rsdx11SyncMemory syncMemory; ///< 0x130
     u8 unk138[1664]; ///< 0x138

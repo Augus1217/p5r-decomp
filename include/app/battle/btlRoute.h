@@ -102,7 +102,7 @@ public:
         u8 unk0[8]; ///< 0x0
         s64 unk8; ///< 0x8
     };
-    gfw::PointerList<>m_NodeList; ///< 0x8
+    gfw::PointerList<> m_NodeList; ///< 0x8
     s32 m_BoardScale; ///< 0x28
     s32 m_SquaresScale; ///< 0x2C
     f32 m_MaxCost; ///< 0x30

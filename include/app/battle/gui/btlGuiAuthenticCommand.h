@@ -63,7 +63,7 @@ public:
         f32 command_z; ///< 0x90
     };
     u8 m_spAction[32]; ///< 0x30
-    gfw::PointerList<>m_TargetList; ///< 0x50
+    gfw::PointerList<> m_TargetList; ///< 0x50
     void *m_pCtrlMesh; ///< 0x70
     void *m_pCtrlNode; ///< 0x78
     u8 m_Init; ///< 0x80
@@ -127,7 +127,7 @@ public:
     s16 m_StateTarget; ///< 0x69C
     u8 unk69e[2]; ///< 0x69E
     void *m_PersonaState; ///< 0x6A0
-    gfw::PointerList<>m_OperationList; ///< 0x6A8
+    gfw::PointerList<> m_OperationList; ///< 0x6A8
     u8 m_OperationOpen; ///< 0x6C8
     u8 unk6c9[3]; ///< 0x6C9
     u8 m_OperationKeyList[52]; ///< 0x6CC
@@ -136,7 +136,7 @@ public:
     s32 m_CharaCursor; ///< 0x738
     u8 unk73c[4]; ///< 0x73C
     u8 m_spSelAction[32]; ///< 0x740
-    gfw::PointerList<>m_OpponentList; ///< 0x760
+    gfw::PointerList<> m_OpponentList; ///< 0x760
     f32 m_TopLayer; ///< 0x780
     u8 unk784[4]; ///< 0x784
     void *m_pNewPanelMesh; ///< 0x788

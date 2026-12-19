@@ -215,7 +215,7 @@ typedef struct btlGuiAmmoData_tag
     f32 param1Angle; ///< 0x98
     f32 param2Angle; ///< 0x9C
     u8 unka0[56]; ///< 0xA0
-    gfw::SmartPointer<>pAction; ///< 0xD8
+    gfw::SmartPointer<> pAction; ///< 0xD8
     s32 ammoIds; ///< 0xF8
     s32 ammoPickA; ///< 0xFC
     s32 ammoPickB; ///< 0x100

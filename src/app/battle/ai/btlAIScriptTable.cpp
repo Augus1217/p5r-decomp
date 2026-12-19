@@ -17,7 +17,7 @@ INCLUDE_ASM(btlAIScript_AI_ACT_DEFENSE);
 s32 btlAIScript_AI_TAR_RND(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
-    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    gfw::SmartPointer<btl::Action> *action = &ai->m_spAction;
     char result = btl::ai::AICommand::btlAITarget_AI_RAND(*action, 0);
     scrSetIntReturnValue(result & 1);
     return 1;
@@ -35,7 +35,7 @@ s32 btlAIScript_AI_CHK_HP(void)
 {
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
     u32 argno = scrGetIntPara(0);
-    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    gfw::SmartPointer<btl::Action> *action = &ai->m_spAction;
     char result = btl::ai::AICommand::btlAICheck_HP(*action, argno);
     scrSetIntReturnValue(result & 1);
     return 1;
@@ -105,7 +105,7 @@ s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
     btl::AI *ai = (btl::AI *)scrGetActiveUserData();
     u32 charaId = scrGetIntPara(0);
     u32 argno = scrGetIntPara(1);
-    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    gfw::SmartPointer<btl::Action> *action = &ai->m_spAction;
     char result = btl::ai::AICommand::btlAICheck_ID_ALLY_HP(*action, argno, charaId);
     scrSetIntReturnValue(result & 1);
     return 1;

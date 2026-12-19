@@ -673,7 +673,7 @@ public:
 
         bool needsCollision(btBroadphaseProxy *a0) const;
     };
-    btAlignedObjectArray<>m_collisionObjects; ///< 0x8
+    btAlignedObjectArray<> m_collisionObjects; ///< 0x8
     void *m_dispatcher1; ///< 0x28
     btDispatcherInfo m_dispatchInfo; ///< 0x30
     void *m_stackAlloc; ///< 0x70

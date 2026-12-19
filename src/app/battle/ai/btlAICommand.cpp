@@ -284,7 +284,7 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointer
 // 112/118 words differ
 char btl::ai::AICommand::btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> a0, u32 argno)
 {
-    return btlAICheck_ANALYZE(a0, argno, gfw::SmartPointer<btl::AI>(*(gfw::SmartPointer<btl::AI> *)&a0->m_spAI)->m_bFuture);
+    return btlAICheck_ANALYZE(a0, argno, gfw::SmartPointer<btl::AI>(a0->m_spAI)->m_bFuture);
 }
 #else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEj);

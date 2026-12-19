@@ -265,7 +265,7 @@ namespace std { namespace __1 {
 struct __tree
 {
     std::__1::__tree_end_node<> *__begin_node_; ///< 0x0
-    std::__1::__tree_end_node<>__end_node_; ///< 0x8
+    std::__1::__tree_end_node<> __end_node_; ///< 0x8
     u64 __size_; ///< 0x10
 };
 } }

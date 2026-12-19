@@ -21,7 +21,7 @@ public:
     s64 m_pGrayscaleNode; ///< 0x88
     btl::event::CutsceneCmd_Unit_grayscale_90_t *m_pGrayscaleLink; ///< 0x90
     btl::event::CutsceneCmd_Base *m_pGrayscaleTarget; ///< 0x98
-    gfw::ObjectList<>m_listBasis; ///< 0xA0
+    gfw::ObjectList<> m_listBasis; ///< 0xA0
     f32 m_Elapsed; ///< 0xC0
     u8 m_bActive; ///< 0xC4
     u8 unkc5[3]; ///< 0xC5

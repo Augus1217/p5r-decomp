@@ -55,7 +55,7 @@ public:
     s32 m_State; ///< 0x8
     s32 m_Turn; ///< 0xC
     btl::CommandPanel_10_u m_spAction; ///< 0x10
-    gfw::PointerList<>m_LayerList; ///< 0x30
+    gfw::PointerList<> m_LayerList; ///< 0x30
     u8 m_Ready; ///< 0x50
     u8 unk51[3]; ///< 0x51
     s32 m_FormationType; ///< 0x54

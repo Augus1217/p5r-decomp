@@ -181,7 +181,7 @@ class TargetSelect : public CommandLayer
 {
 public:
     btl::TargetSelect_30_u m_spAction; ///< 0x30
-    gfw::PointerList<>m_TargetList; ///< 0x50
+    gfw::PointerList<> m_TargetList; ///< 0x50
     s32 m_Cursor; ///< 0x70
     u8 m_unk74[4]; ///< 0x74
     btl::TargetSelect_78_u m_spTarget; ///< 0x78

@@ -10,7 +10,7 @@ class EVENT_35A : public btl::Boss
 {
 public:
     u8 m_unk28[16]; ///< 0x28
-    gfw::SmartPointer<>m_spCameraAnim; ///< 0x38
+    gfw::SmartPointer<> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s32 m_Count; ///< 0x5C
 

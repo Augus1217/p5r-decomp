@@ -51,7 +51,7 @@ namespace std { namespace __1 { namespace pair_const_unsignedlong_nn { namespace
 struct Ticket__
 {
     u64 first; ///< 0x0
-    nn::nex::SharedPtr<>second; ///< 0x8
+    nn::nex::SharedPtr<> second; ///< 0x8
 };
 } } } } } }
 SIZE_ASSERT(std::__1::pair_const_unsignedlong_nn::nex::SharedPtr_nn::nex::Ticket__, 24);

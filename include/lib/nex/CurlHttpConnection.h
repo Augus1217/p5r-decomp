@@ -278,7 +278,7 @@ namespace std { namespace __1 { namespace pair_const_unsignedlong_nn { namespace
 struct SecurityContext__
 {
     u64 first; ///< 0x0
-    nn::nex::qList<>second; ///< 0x8
+    nn::nex::qList<> second; ///< 0x8
 };
 } } } } } }
 SIZE_ASSERT(std::__1::pair_const_unsignedlong_nn::nex::qList_nn::nex::SecurityContext__, 32);
