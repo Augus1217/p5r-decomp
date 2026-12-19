@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "app/system/font/mesAssist.h"
 
-INCLUDE_ASM(mesAssistProcessStart); // void mesAssistProcessStart()
-INCLUDE_ASM(mesAssistMessageCalc); // void *mesAssistMessageCalc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(mesAssistGetSpriteWork); // __int64 mesAssistGetSpriteWork(__int64 a1)
-INCLUDE_ASM(mesAssistFindSlot); // mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *, int)
-INCLUDE_ASM(mesAssistGetSpriteFirst); // iitem_s *mesAssistGetSpriteFirst(int a1)
-INCLUDE_ASM(mesAssistGetSpriteSecond); // iitem_s *mesAssistGetSpriteSecond(int a1)
-INCLUDE_ASM(mesAssistGetEntry); // __int64 mesAssistGetEntry(__int64 a1)
-INCLUDE_ASM(mesSyncSpriteMessageAssist); // int mesSyncSpriteMessageAssist()
-INCLUDE_ASM(mesSetDataMessageAssist); // void mesSetDataMessageAssist(void *pData)
-INCLUDE_ASM(mesAssistRequest); // __int64 mesAssistRequest(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(mesAssistRequestSimple); // __int64 mesAssistRequestSimple(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(mesChkStateMessageAssist); // int mesChkStateMessageAssist()
-INCLUDE_ASM(mesChkStateMessageAssistEx); // int mesChkStateMessageAssistEx(int speakerID, int Index)
-INCLUDE_ASM(mesResetMessageAssist); // void mesResetMessageAssist()
-INCLUDE_ASM(mesAssistListResetSprite_NOTACTIVE); // __int64 mesAssistListResetSprite_NOTACTIVE(ilist_s **a1)
-INCLUDE_ASM(mesStopMessageAssist); // void mesStopMessageAssist()
-INCLUDE_ASM(itfMsgFindAssistIndex); // __int64 itfMsgFindAssistIndex(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMsgGetAssistId); // __int64 itfMsgGetAssistId(__int64 a1)
+INCLUDE_ASM(mesAssistProcessStart);
+INCLUDE_ASM(mesAssistMessageCalc);
+INCLUDE_ASM(mesAssistGetSpriteWork);
+INCLUDE_ASM(mesAssistFindSlot);
+INCLUDE_ASM(mesAssistGetSpriteFirst);
+INCLUDE_ASM(mesAssistGetSpriteSecond);
+INCLUDE_ASM(mesAssistGetEntry);
+INCLUDE_ASM(mesSyncSpriteMessageAssist);
+INCLUDE_ASM(mesSetDataMessageAssist);
+INCLUDE_ASM(mesAssistRequest);
+INCLUDE_ASM(mesAssistRequestSimple);
+INCLUDE_ASM(mesChkStateMessageAssist);
+INCLUDE_ASM(mesChkStateMessageAssistEx);
+INCLUDE_ASM(mesResetMessageAssist);
+INCLUDE_ASM(mesAssistListResetSprite_NOTACTIVE);
+INCLUDE_ASM(mesStopMessageAssist);
+INCLUDE_ASM(itfMsgFindAssistIndex);
+INCLUDE_ASM(itfMsgGetAssistId);

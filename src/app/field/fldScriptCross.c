@@ -1,10 +1,10 @@
 #include "include_asm.h"
 #include "app/field/fldScriptCross.h"
 
-INCLUDE_ASM(fldScript_CROSSWORD_START); // __int64 fldScript_CROSSWORD_START()
-INCLUDE_ASM(fldScript_CROSSWORD_ENDSYNC); // __int64 fldScript_CROSSWORD_ENDSYNC()
-INCLUDE_ASM(fldScript_CROSSWORD_RELUST); // __int64 fldScript_CROSSWORD_RELUST()
-INCLUDE_ASM(subGetListEnd); // __int64 subGetListEnd()
-INCLUDE_ASM(subCrossWordDraw); // void subCrossWordDraw(__int64, fldCrossWordState *)
-INCLUDE_ASM(subSpriteDraw); // void subSpriteDraw(__int64, fldSpriteCell *)
-INCLUDE_ASM(sprCrossWordSaveDataReset); // void sprCrossWordSaveDataReset()
+INCLUDE_ASM(fldScript_CROSSWORD_START);
+INCLUDE_ASM(fldScript_CROSSWORD_ENDSYNC);
+INCLUDE_ASM(fldScript_CROSSWORD_RELUST);
+INCLUDE_ASM(subGetListEnd);
+INCLUDE_ASM(subCrossWordDraw);
+INCLUDE_ASM(subSpriteDraw);
+INCLUDE_ASM(sprCrossWordSaveDataReset);

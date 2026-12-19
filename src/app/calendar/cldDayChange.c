@@ -1,42 +1,42 @@
 #include "include_asm.h"
 #include "app/calendar/cldDayChange.h"
 
-INCLUDE_ASM(cldDrawDayHighlight); // void cldDrawDayHighlight(__int64, cldDayHighlightDrawState *)
-INCLUDE_ASM(cldUpdateMain); // void cldUpdateMain(__int64 a1, cldMainWork *a2)
-INCLUDE_ASM(cldDrawGaugeNeedleFromInput); // __int64 cldDrawGaugeNeedleFromInput(cldInputWork *)
-INCLUDE_ASM(cldUpdateInput); // __int64 cldUpdateInput(cldMainWork *)
-INCLUDE_ASM(cldDrawGaugeBand); // void cldDrawGaugeBand(cldMainWork *)
-INCLUDE_ASM(cldDrawGaugeNeedle); // __int64 cldDrawGaugeNeedle(cldMainWork *)
-INCLUDE_ASM(cldDrawDayCell); // cldDayCellDrawWork *cldDrawDayCell(cldDayCellDrawWork *result, int a2, int a3, float a4)
-INCLUDE_ASM(cldCheckSlideActive); // void cldCheckSlideActive(cldMainWork *, __int64, __int64)
-INCLUDE_ASM(cldDrawDayCellLeft); // __int64 cldDrawDayCellLeft(cldMainWork *)
-INCLUDE_ASM(cldDrawDayCellRight); // __int64 cldDrawDayCellRight(cldMainWork *)
-INCLUDE_ASM(cldDrawMonthTitle); // __int64 cldDrawMonthTitle(cldMainWork *)
-INCLUDE_ASM(cldCalcSlideOffset); // __int64 cldCalcSlideOffset(cldMainWork *)
-INCLUDE_ASM(cldGetSlideColor); // __int64 cldGetSlideColor(cldMainWork *)
-INCLUDE_ASM(cldDrawYearTitle); // __int64 cldDrawYearTitle(cldMainWork *, __int64)
-INCLUDE_ASM(cldDrawEventIcon); // __int64 cldDrawEventIcon(cldMainWork *, __int64)
-INCLUDE_ASM(cldDrawHighlight); // cldHighlightWork *cldDrawHighlight(cldHighlightWork *result, int a2)
-INCLUDE_ASM(cldDrawNeedleQuad); // __int64 cldDrawNeedleQuad(float a1, float a2, float a3, float a4, float a5)
-INCLUDE_ASM(cldOverlayDraw); // void cldOverlayDraw(__int64, cldOverlayDrawState *)
-INCLUDE_ASM(cldPanelMapGetBlock); // void cldPanelMapGetBlock(cldPanelMapBlockFlags *)
-INCLUDE_ASM(cldAlertRingStart); // __int64 cldAlertRingStart(gfdTask *)
-INCLUDE_ASM(cldAlertRingUpdate); // __int64 cldAlertRingUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(cldAlertRingFree); // __int64 cldAlertRingFree(gfdTask *)
-INCLUDE_ASM(cldCalcDayPos); // void cldCalcDayPos(float a1, float a2, float a3, float a4, long double a5)
-INCLUDE_ASM(cldGetWeekdayColor); // void cldGetWeekdayColor(long double a1, float a2, long double a3, float a4, long double a5)
-INCLUDE_ASM(cldPanelDrawRect); // __int64 cldPanelDrawRect(char r, char g, char b, float x, float y, long double unused, float alpha, float scale)
-INCLUDE_ASM(cldPanelInit); // void cldPanelInit(cldPanelInitState *)
-INCLUDE_ASM(cldDrawDayNumber); // void cldDrawDayNumber(float *, cldDayNumberDrawParam *)
-INCLUDE_ASM(cldPanelEnable); // __int64 cldPanelEnable(cldPanelEnableState *)
-INCLUDE_ASM(cldPanelDisable); // void cldPanelDisable(cldPanelDisableState *)
-INCLUDE_ASM(cldPanelEnableVisible); // __int64 cldPanelEnableVisible(cldPanelVisibleState *)
-INCLUDE_ASM(cldPanelDisableVisible); // void cldPanelDisableVisible(cldPanelHideState *)
-INCLUDE_ASM(cldDayChangeStartProcess); // gfdTask *cldDayChangeStartProcess(gfdTask *parent, int dayA, int dayB, void *ot)
-INCLUDE_ASM(cldHigawariUpdate); // __int64 cldHigawariUpdate(cldHigawariTaskState *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cldDrawPageLeft); // void cldDrawPageLeft(cldPageLeftWork *)
-INCLUDE_ASM(cldHigawariScrollUpdate); // __int64 cldHigawariScrollUpdate(cldHigawariScrollTaskState *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cldDrawPageRight); // void cldDrawPageRight(cldPageRightWork *)
-INCLUDE_ASM(cldGoodGaugeInit); // gfdTask *cldGoodGaugeInit(cldGoodGaugeTaskParam *)
-INCLUDE_ASM(cldGoodGaugeIsReady); // bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *)
-INCLUDE_ASM(cldSetDayWeather); // __int64 cldSetDayWeather(__int64 a1, __int64 a2)
+INCLUDE_ASM(cldDrawDayHighlight);
+INCLUDE_ASM(cldUpdateMain);
+INCLUDE_ASM(cldDrawGaugeNeedleFromInput);
+INCLUDE_ASM(cldUpdateInput);
+INCLUDE_ASM(cldDrawGaugeBand);
+INCLUDE_ASM(cldDrawGaugeNeedle);
+INCLUDE_ASM(cldDrawDayCell);
+INCLUDE_ASM(cldCheckSlideActive);
+INCLUDE_ASM(cldDrawDayCellLeft);
+INCLUDE_ASM(cldDrawDayCellRight);
+INCLUDE_ASM(cldDrawMonthTitle);
+INCLUDE_ASM(cldCalcSlideOffset);
+INCLUDE_ASM(cldGetSlideColor);
+INCLUDE_ASM(cldDrawYearTitle);
+INCLUDE_ASM(cldDrawEventIcon);
+INCLUDE_ASM(cldDrawHighlight);
+INCLUDE_ASM(cldDrawNeedleQuad);
+INCLUDE_ASM(cldOverlayDraw);
+INCLUDE_ASM(cldPanelMapGetBlock);
+INCLUDE_ASM(cldAlertRingStart);
+INCLUDE_ASM(cldAlertRingUpdate);
+INCLUDE_ASM(cldAlertRingFree);
+INCLUDE_ASM(cldCalcDayPos);
+INCLUDE_ASM(cldGetWeekdayColor);
+INCLUDE_ASM(cldPanelDrawRect);
+INCLUDE_ASM(cldPanelInit);
+INCLUDE_ASM(cldDrawDayNumber);
+INCLUDE_ASM(cldPanelEnable);
+INCLUDE_ASM(cldPanelDisable);
+INCLUDE_ASM(cldPanelEnableVisible);
+INCLUDE_ASM(cldPanelDisableVisible);
+INCLUDE_ASM(cldDayChangeStartProcess);
+INCLUDE_ASM(cldHigawariUpdate);
+INCLUDE_ASM(cldDrawPageLeft);
+INCLUDE_ASM(cldHigawariScrollUpdate);
+INCLUDE_ASM(cldDrawPageRight);
+INCLUDE_ASM(cldGoodGaugeInit);
+INCLUDE_ASM(cldGoodGaugeIsReady);
+INCLUDE_ASM(cldSetDayWeather);

@@ -1,62 +1,67 @@
 #include "include_asm.h"
 #include "app/camp/cmpCommuCard.h"
 
-INCLUDE_ASM(cmpCommuCardEffectReset); // void cmpCommuCardEffectReset(cmpCommuMenuWork *)
-INCLUDE_ASM(cmpCommuListInput); // void cmpCommuListInput(cmpCommuMenuWork *, unsigned int, unsigned __int16, __int16, unsigned int, unsigned int)
-INCLUDE_ASM(cmpMiscInitSlotTable); // void cmpMiscInitSlotTable(cmpCommuMenuWork *, char)
-INCLUDE_ASM(cmpCardAnimSetStep); // void cmpCardAnimSetStep(cmpCardAnimWork *, int)
-INCLUDE_ASM(cmpCommuCursorEffectInit); // float cmpCommuCursorEffectInit(cmpCommuCursorEffectWork *)
-INCLUDE_ASM(cmpCardMenuUpdate); // void cmpCardMenuUpdate(cmpCardMenuWork *)
-INCLUDE_ASM(cmpCommuCardEffectInit); // void cmpCommuCardEffectInit(cmpCommuMenuWork *)
-INCLUDE_ASM(cmpCommuCardEffectStart); // __int64 cmpCommuCardEffectStart(cmpCommuCardEffectWork *, __int16)
-INCLUDE_ASM(cmpCommuCardEffectUpdate); // __int64 cmpCommuCardEffectUpdate(__int64 a1)
-INCLUDE_ASM(cmpCommuCardEffectSetup); // void cmpCommuCardEffectSetup(cmpCommuMenuWork *, __int16, char)
-INCLUDE_ASM(cmpCommuCardEffectInitParticles); // void cmpCommuCardEffectInitParticles(cmpCommuMenuWork *)
-INCLUDE_ASM(cmpCommuCardEffectRestart); // __int64 cmpCommuCardEffectRestart(cmpCommuCardEffectWork *, __int16)
-INCLUDE_ASM(cmpMiscResetStateBase); // __int64 cmpMiscResetStateBase(cmpCommuMenuWork *a1)
-INCLUDE_ASM(cmpCommuPageEffectSync); // float cmpCommuPageEffectSync(cmpCommuPageEffectWork *)
-INCLUDE_ASM(cmpUpdateForceCampQuest); // void cmpUpdateForceCampQuest(cmpForceCampQuestWork *)
-INCLUDE_ASM(cmpMiscSyncAllSeqs); // __int64 cmpMiscSyncAllSeqs(cmpCommuMenuWork *a1)
-INCLUDE_ASM(cmpDestroyCampStatus); // __int64 cmpDestroyCampStatus(cmpStatusMenuTaskWork *, cmpCommuMenuTaskWork *)
-INCLUDE_ASM(cmpCommuSetMemberList); // void cmpCommuSetMemberList(_cmp_commu_draw_type *cmpCommuDraw)
-INCLUDE_ASM(cmpCommuBustupRectUpdate); // void cmpCommuBustupRectUpdate(cmpCommuMenuWork *)
-INCLUDE_ASM(cmpMiscSyncStateBase); // __int64 cmpMiscSyncStateBase(cmpCommuMenuWork *a1)
-INCLUDE_ASM(cmpCommuRankEntryListBuild); // __int64 cmpCommuRankEntryListBuild(cmpCommuMenuWork *)
+INCLUDE_ASM(cmpCommuCardEffectReset);
+INCLUDE_ASM(cmpCommuListInput);
+INCLUDE_ASM(cmpMiscInitSlotTable);
+INCLUDE_ASM(cmpCardAnimSetStep);
+INCLUDE_ASM(cmpCommuCursorEffectInit);
+INCLUDE_ASM(cmpCardMenuUpdate);
+INCLUDE_ASM(cmpCommuCardEffectInit);
+INCLUDE_ASM(cmpCommuCardEffectStart);
+INCLUDE_ASM(cmpCommuCardEffectUpdate);
+INCLUDE_ASM(cmpCommuCardEffectSetup);
+INCLUDE_ASM(cmpCommuCardEffectInitParticles);
+INCLUDE_ASM(cmpCommuCardEffectRestart);
+INCLUDE_ASM(cmpMiscResetStateBase);
+INCLUDE_ASM(cmpCommuPageEffectSync);
+INCLUDE_ASM(cmpUpdateForceCampQuest);
+INCLUDE_ASM(cmpMiscSyncAllSeqs);
+INCLUDE_ASM(cmpDestroyCampStatus);
+INCLUDE_ASM(cmpCommuSetMemberList);
+INCLUDE_ASM(cmpCommuBustupRectUpdate);
+INCLUDE_ASM(cmpMiscSyncStateBase);
+INCLUDE_ASM(cmpCommuRankEntryListBuild);
+
 void cmpMiscNoop()
 {
 }
-INCLUDE_ASM(cmpMiscTexReadPoll); // __int64 cmpMiscTexReadPoll(gfdTask *a1)
-INCLUDE_ASM(cmpMiscTexReadTaskDestroy); // __int64 cmpMiscTexReadTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmpCardTexSet); // __int64 cmpCardTexSet(gfdTask *result, unsigned int, unsigned int, char)
-INCLUDE_ASM(cmpCardAnimShuffleOrder); // void cmpCardAnimShuffleOrder(__int16 *, __int16)
-INCLUDE_ASM(cmpRandRangeInt); // __int64 cmpRandRangeInt(__int64 a1)
-INCLUDE_ASM(cmmMiscTexUpdate); // __int64 cmmMiscTexUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpMiscTexTaskDestroy); // __int64 cmpMiscTexTaskDestroy(gfdTask *)
-INCLUDE_ASM(royalCampCharaTexUpdate); // __int64 royalCampCharaTexUpdate(gfdTask *result, unsigned __int16 a2, int a3, char a4)
+
+INCLUDE_ASM(cmpMiscTexReadPoll);
+INCLUDE_ASM(cmpMiscTexReadTaskDestroy);
+INCLUDE_ASM(cmpCardTexSet);
+INCLUDE_ASM(cmpCardAnimShuffleOrder);
+INCLUDE_ASM(cmpRandRangeInt);
+INCLUDE_ASM(cmmMiscTexUpdate);
+INCLUDE_ASM(cmpMiscTexTaskDestroy);
+INCLUDE_ASM(royalCampCharaTexUpdate);
+
 s64 cmmCommand_CMM_FUNC_LIST_DRAW_START()
 {
     return 1;
 }
+
 s64 cmmCommand_CMM_FUNC_LIST_DRAW_END()
 {
     return 1;
 }
-INCLUDE_ASM(cmpCommuMenuUpdate); // __int64 cmpCommuMenuUpdate(cmpCommuMenuState *, void *)
-INCLUDE_ASM(cmpMiscInitRandomPanel); // void cmpMiscInitRandomPanel(cmpCommuMenuState *)
-INCLUDE_ASM(cmpCommuSeqBaseSyncAll); // __int64 cmpCommuSeqBaseSyncAll(__int64 a1)
-INCLUDE_ASM(cmpCommuBustupTaskStart); // __int64 cmpCommuBustupTaskStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(cmpCommuBustupTaskUpdate); // __int64 cmpCommuBustupTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fclCommonAllFree); // _UNKNOWN **fclCommonAllFree(gfdTask *)
-INCLUDE_ASM(fclScript_CALL_CONF_COOPERATION); // __int64 fclScript_CALL_CONF_COOPERATION()
-INCLUDE_ASM(cmpCommuBustupObjectReleaseRefs); // unsigned int *cmpCommuBustupObjectReleaseRefs(cmpListObjectWork *)
-INCLUDE_ASM(cmpCommuBustupObjectDestroy); // unsigned int *cmpCommuBustupObjectDestroy(cmpCommuBustupObject *a1)
-INCLUDE_ASM(cmpCommuGetCursorPositions); // __int64 cmpCommuGetCursorPositions()
-INCLUDE_ASM(cmpMiscShuffleIndices); // void cmpMiscShuffleIndices(__int16 *, __int16)
-INCLUDE_ASM(cmpPersonaListUpdate); // void cmpPersonaListUpdate(cmpCommuMenuWork *, char)
-INCLUDE_ASM(cmpMenuPanelFrameDraw); // void cmpMenuPanelFrameDraw(float a1, float a2, float a3, __int64 a4, unsigned int a5, unsigned __int8 a6)
-INCLUDE_ASM(cmpPersonaInfoDraw); // __int64 cmpPersonaInfoDraw(__int64, cmpMemberSlotWork *, unsigned __int8, float, float)
-INCLUDE_ASM(cmpPrevMemberBustupEffDraw); // void cmpPrevMemberBustupEffDraw(float a1, float a2)
-INCLUDE_ASM(cmpMemberDetailBustupDraw); // __int64 cmpMemberDetailBustupDraw(cmpMemberDetailWork *, float, float, float)
-INCLUDE_ASM(cmpMemberDetailAltBlendUpdate); // void cmpMemberDetailAltBlendUpdate(cmpMemberDetailAltWork *)
-INCLUDE_ASM(cmpListHighlightDrawG4); // void cmpListHighlightDrawG4(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7)
-INCLUDE_ASM(cmpListRowDrawG4); // void cmpListRowDrawG4(cmpWidgetState *, unsigned int, unsigned int, float, float, float)
+
+INCLUDE_ASM(cmpCommuMenuUpdate);
+INCLUDE_ASM(cmpMiscInitRandomPanel);
+INCLUDE_ASM(cmpCommuSeqBaseSyncAll);
+INCLUDE_ASM(cmpCommuBustupTaskStart);
+INCLUDE_ASM(cmpCommuBustupTaskUpdate);
+INCLUDE_ASM(fclCommonAllFree);
+INCLUDE_ASM(fclScript_CALL_CONF_COOPERATION);
+INCLUDE_ASM(cmpCommuBustupObjectReleaseRefs);
+INCLUDE_ASM(cmpCommuBustupObjectDestroy);
+INCLUDE_ASM(cmpCommuGetCursorPositions);
+INCLUDE_ASM(cmpMiscShuffleIndices);
+INCLUDE_ASM(cmpPersonaListUpdate);
+INCLUDE_ASM(cmpMenuPanelFrameDraw);
+INCLUDE_ASM(cmpPersonaInfoDraw);
+INCLUDE_ASM(cmpPrevMemberBustupEffDraw);
+INCLUDE_ASM(cmpMemberDetailBustupDraw);
+INCLUDE_ASM(cmpMemberDetailAltBlendUpdate);
+INCLUDE_ASM(cmpListHighlightDrawG4);
+INCLUDE_ASM(cmpListRowDrawG4);

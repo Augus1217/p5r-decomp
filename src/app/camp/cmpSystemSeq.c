@@ -1,77 +1,77 @@
 #include "include_asm.h"
 #include "app/camp/cmpSystemSeq.h"
 
-INCLUDE_ASM(cmpSystemSeqDrawLineStrip); // __int64 cmpSystemSeqDrawLineStrip(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(cmpDrawLineupSlot); // void cmpDrawLineupSlot(cmpLineupSlotWork *, __int64, __int64, char, float, float)
-INCLUDE_ASM(cmpDrawSlotGlow); // void cmpDrawSlotGlow(cmpLineupSlot *, unsigned __int8, char, float, float, long double)
-INCLUDE_ASM(cmpSystemSeqReleaseMeshAsync); // __int64 cmpSystemSeqReleaseMeshAsync(gfdTask *a1)
-INCLUDE_ASM(cmpSystemSequence); // __int64 cmpSystemSequence(_DWORD *, _BYTE *, cmpSystemSequenceWork *, cmpSystemSequenceRefs *, long double)
-INCLUDE_ASM(cmpSystemSeqStartTutorialDefault); // __int64 cmpSystemSeqStartTutorialDefault()
-INCLUDE_ASM(configWrap); // gfdTask *configWrap(gfdTask *proc)
-INCLUDE_ASM(cmpCampMenuDispatch); // __int64 cmpCampMenuDispatch(cmpCampMenu *a1)
-INCLUDE_ASM(cmpTaskWorkIsEnabled); // __int64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
-INCLUDE_ASM(cmpMemoryCardStart); // __int64 cmpMemoryCardStart()
-INCLUDE_ASM(cmpCalendarCheckEnd); // char cmpCalendarCheckEnd(gfdTask *proc)
-INCLUDE_ASM(cmpMemoryCardStop); // __int64 cmpMemoryCardStop()
-INCLUDE_ASM(cmpDrawQueue); // __int64 cmpDrawQueue(gfdTask *a1)
-INCLUDE_ASM(cmpMessageDraw); // __int64 cmpMessageDraw(__int64 a1)
-INCLUDE_ASM(cmpSystemMenuTaskDestroy); // unsigned int *cmpSystemMenuTaskDestroy(cmpSystemMenuTaskBase *)
-INCLUDE_ASM(cmpSystemMenuTaskFree); // unsigned int *cmpSystemMenuTaskFree(cmpSystemMenuTask *a1)
-INCLUDE_ASM(cmpMainMenuMouseWorkSetState); // __int64 cmpMainMenuMouseWorkSetState(cmpMainMenuRefs *, int)
-INCLUDE_ASM(cmpSelectSetup); // __int64 cmpSelectSetup(cmpMainMenuRefs *)
-INCLUDE_ASM(cmpCampTaskGet); // gfdTask *cmpCampTaskGet(cmpCampTaskOwner *)
-INCLUDE_ASM(cmpButtonBindingInit); // unsigned int *cmpButtonBindingInit(cmpMainRefs *)
-INCLUDE_ASM(cmpSystemMenuStart); // __int64 cmpSystemMenuStart(gfdTask *, _QWORD)
-INCLUDE_ASM(cmpMainTaskUpdate); // __int64 cmpMainTaskUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(cmpDofTaskFree); // void **cmpDofTaskFree(gfdTask *)
-INCLUDE_ASM(cmpSystemTaskNotify); // gfdTask *cmpSystemTaskNotify()
-INCLUDE_ASM(TestDrawTextCallBack); // void TestDrawTextCallBack(cmpMainPanelWork *, unsigned __int8)
-INCLUDE_ASM(cmpMainTaskGet); // __int64 cmpMainTaskGet()
-INCLUDE_ASM(cmpStatusSkillPageDraw); // __int64 cmpStatusSkillPageDraw(__int64, cmpStatusSkillPageState *)
-INCLUDE_ASM(cmpCampMenuEnter); // __int64 cmpCampMenuEnter()
-INCLUDE_ASM(cmpSystemSeqStartTutorialFromArg); // __int64 cmpSystemSeqStartTutorialFromArg(cmpSystemSeqStartArg *)
-INCLUDE_ASM(cmpCampConfigTask); // __int64 cmpCampConfigTask(gfdTask *a1)
-INCLUDE_ASM(cmpCampMenuRefresh); // __int64 cmpCampMenuRefresh(cmpCampMenu *a1)
-INCLUDE_ASM(cmpTaskWorkIsActive); // __int64 cmpTaskWorkIsActive(cmpTaskWork *work)
-INCLUDE_ASM(cmpMemoryCardStartAlt); // __int64 cmpMemoryCardStartAlt()
-INCLUDE_ASM(cmpMemoryCardWaitFade); // __int64 cmpMemoryCardWaitFade(gfdTask *a1)
-INCLUDE_ASM(cmpMemoryCardStopAlt); // __int64 cmpMemoryCardStopAlt()
-INCLUDE_ASM(cmpMemoryCardIsDone); // bool cmpMemoryCardIsDone(gfdTask *a1)
-INCLUDE_ASM(cmpDrawItemRender); // void cmpDrawItemRender(cmpDrawItem *, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpSystemSeqTutorialTaskDestroy); // unsigned int *cmpSystemSeqTutorialTaskDestroy(cmpSystemSeqTutorialTaskBase *)
-INCLUDE_ASM(cmpSystemSeqTutorialTaskFree); // unsigned int *cmpSystemSeqTutorialTaskFree(cmpSystemSeqTutorialTask *a1)
-INCLUDE_ASM(cmpSystemSeqInitMouseWork); // void cmpSystemSeqInitMouseWork(cmpSystemSeqInputSet *)
-INCLUDE_ASM(cmpSystemSeqInitInput); // __int64 cmpSystemSeqInitInput(cmpSystemSeqInputSet *)
-INCLUDE_ASM(cmpSystemSeqSetSelectItems); // __int64 cmpSystemSeqSetSelectItems(cmpSystemSeqInputSet *, __int64, __int64)
-INCLUDE_ASM(cmpSystemSeqSetSelectList); // __int64 cmpSystemSeqSetSelectList(cmpSystemSeqInputSet *, __int64, __int64, __int64)
-INCLUDE_ASM(cmpSystemSeqInitPadNav); // __int64 cmpSystemSeqInitPadNav(cmpSystemSeqInputSet *)
-INCLUDE_ASM(cmpTaskGetDrawBlock); // sub_83BAFC_ret_t *cmpTaskGetDrawBlock(__int64 a1)
-INCLUDE_ASM(cmpTaskGetInputBlock); // __int64 cmpTaskGetInputBlock(__int64 a1)
-INCLUDE_ASM(cmpTaskGetListBlock); // cmpListBlock *cmpTaskGetListBlock(__int64 a1)
-INCLUDE_ASM(cmpTaskGetTextBlock); // cmpTextBlock *cmpTaskGetTextBlock(__int64 a1)
-INCLUDE_ASM(cmpCampTaskResolve); // gfdTask *cmpCampTaskResolve(cmpCampTaskCache *)
-INCLUDE_ASM(cmpTaskReleaseBlock); // void cmpTaskReleaseBlock(cmpTaskBlock *, __int64)
-INCLUDE_ASM(cmpSystemSeqSetTutorialList); // __int64 cmpSystemSeqSetTutorialList(cmpSystemSeqInputSet *, __int64)
-INCLUDE_ASM(cmpSystemSeqSetListMode); // __int64 cmpSystemSeqSetListMode(cmpSystemSeqInputSet *, __int64)
-INCLUDE_ASM(cmpSystemSeqStartTutorial); // __int64 cmpSystemSeqStartTutorial(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(cmpCursorUpdate); // __int64 cmpCursorUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(cmpListTaskFree); // __int64 cmpListTaskFree(gfdTask *)
-INCLUDE_ASM(cmpMenuIsBusy); // __int64 cmpMenuIsBusy(cmpMenuCtrl *)
-INCLUDE_ASM(cmpGetArgFlag); // __int64 cmpGetArgFlag(cmpCampFlagSource *)
-INCLUDE_ASM(cmpTutorialListInit); // __int64 *cmpTutorialListInit(cmpMenuDrawParamWork *)
-INCLUDE_ASM(cmpCaptureSetState); // __int64 cmpCaptureSetState(cmpMenuDrawParamWork *, int)
-INCLUDE_ASM(cmpCaptureScreen); // __int64 cmpCaptureScreen(cmpMenuDrawParamWork *)
-INCLUDE_ASM(cmpSetSlotPair); // void cmpSetSlotPair(__int64, int, int)
-INCLUDE_ASM(cmpListPageChangeEffect); // __int64 cmpListPageChangeEffect(cmpMenuDrawParamWork *, int, int)
-INCLUDE_ASM(cmpIsCampOpen); // bool cmpIsCampOpen(cmpMenuDrawParamWork *)
-INCLUDE_ASM(cmpListWorkFree); // void cmpListWorkFree(cmpMenuDrawParamWork *)
-INCLUDE_ASM(cmpFreeBuffer28AndReset); // void cmpFreeBuffer28AndReset(cmpListBufferWork *)
-INCLUDE_ASM(cmpRunCampEntry); // __int64 cmpRunCampEntry(cmpMenuDrawParamWork *)
-INCLUDE_ASM(cmpCampCloseMenu); // __int64 cmpCampCloseMenu()
-INCLUDE_ASM(cmpCampOpenMenu); // __int64 cmpCampOpenMenu()
-INCLUDE_ASM(cmpButtonListHeadGet); // __int64 cmpButtonListHeadGet()
-INCLUDE_ASM(cmpPartyMenuDraw); // void cmpPartyMenuDraw(__int64, cmpPartyMenuState *)
-INCLUDE_ASM(cmpDrawCampRects); // void cmpDrawCampRects(cmpDrawRects *, __int64, unsigned __int8)
-INCLUDE_ASM(cmpPartyMemberListDraw); // void cmpPartyMemberListDraw(cmpMemberListWork *a1, unsigned __int8 a2, int a3, int a4, char a5)
-INCLUDE_ASM(cmpDrawSkillIcon); // __int64 cmpDrawSkillIcon(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpSystemMenuUpdate); // __int64 cmpSystemMenuUpdate(_DWORD *, _BYTE *, cmpMenuDrawParamWork *)
+INCLUDE_ASM(cmpSystemSeqDrawLineStrip);
+INCLUDE_ASM(cmpDrawLineupSlot);
+INCLUDE_ASM(cmpDrawSlotGlow);
+INCLUDE_ASM(cmpSystemSeqReleaseMeshAsync);
+INCLUDE_ASM(cmpSystemSequence);
+INCLUDE_ASM(cmpSystemSeqStartTutorialDefault);
+INCLUDE_ASM(configWrap);
+INCLUDE_ASM(cmpCampMenuDispatch);
+INCLUDE_ASM(cmpTaskWorkIsEnabled);
+INCLUDE_ASM(cmpMemoryCardStart);
+INCLUDE_ASM(cmpCalendarCheckEnd);
+INCLUDE_ASM(cmpMemoryCardStop);
+INCLUDE_ASM(cmpDrawQueue);
+INCLUDE_ASM(cmpMessageDraw);
+INCLUDE_ASM(cmpSystemMenuTaskDestroy);
+INCLUDE_ASM(cmpSystemMenuTaskFree);
+INCLUDE_ASM(cmpMainMenuMouseWorkSetState);
+INCLUDE_ASM(cmpSelectSetup);
+INCLUDE_ASM(cmpCampTaskGet);
+INCLUDE_ASM(cmpButtonBindingInit);
+INCLUDE_ASM(cmpSystemMenuStart);
+INCLUDE_ASM(cmpMainTaskUpdate);
+INCLUDE_ASM(cmpDofTaskFree);
+INCLUDE_ASM(cmpSystemTaskNotify);
+INCLUDE_ASM(TestDrawTextCallBack);
+INCLUDE_ASM(cmpMainTaskGet);
+INCLUDE_ASM(cmpStatusSkillPageDraw);
+INCLUDE_ASM(cmpCampMenuEnter);
+INCLUDE_ASM(cmpSystemSeqStartTutorialFromArg);
+INCLUDE_ASM(cmpCampConfigTask);
+INCLUDE_ASM(cmpCampMenuRefresh);
+INCLUDE_ASM(cmpTaskWorkIsActive);
+INCLUDE_ASM(cmpMemoryCardStartAlt);
+INCLUDE_ASM(cmpMemoryCardWaitFade);
+INCLUDE_ASM(cmpMemoryCardStopAlt);
+INCLUDE_ASM(cmpMemoryCardIsDone);
+INCLUDE_ASM(cmpDrawItemRender);
+INCLUDE_ASM(cmpSystemSeqTutorialTaskDestroy);
+INCLUDE_ASM(cmpSystemSeqTutorialTaskFree);
+INCLUDE_ASM(cmpSystemSeqInitMouseWork);
+INCLUDE_ASM(cmpSystemSeqInitInput);
+INCLUDE_ASM(cmpSystemSeqSetSelectItems);
+INCLUDE_ASM(cmpSystemSeqSetSelectList);
+INCLUDE_ASM(cmpSystemSeqInitPadNav);
+INCLUDE_ASM(cmpTaskGetDrawBlock);
+INCLUDE_ASM(cmpTaskGetInputBlock);
+INCLUDE_ASM(cmpTaskGetListBlock);
+INCLUDE_ASM(cmpTaskGetTextBlock);
+INCLUDE_ASM(cmpCampTaskResolve);
+INCLUDE_ASM(cmpTaskReleaseBlock);
+INCLUDE_ASM(cmpSystemSeqSetTutorialList);
+INCLUDE_ASM(cmpSystemSeqSetListMode);
+INCLUDE_ASM(cmpSystemSeqStartTutorial);
+INCLUDE_ASM(cmpCursorUpdate);
+INCLUDE_ASM(cmpListTaskFree);
+INCLUDE_ASM(cmpMenuIsBusy);
+INCLUDE_ASM(cmpGetArgFlag);
+INCLUDE_ASM(cmpTutorialListInit);
+INCLUDE_ASM(cmpCaptureSetState);
+INCLUDE_ASM(cmpCaptureScreen);
+INCLUDE_ASM(cmpSetSlotPair);
+INCLUDE_ASM(cmpListPageChangeEffect);
+INCLUDE_ASM(cmpIsCampOpen);
+INCLUDE_ASM(cmpListWorkFree);
+INCLUDE_ASM(cmpFreeBuffer28AndReset);
+INCLUDE_ASM(cmpRunCampEntry);
+INCLUDE_ASM(cmpCampCloseMenu);
+INCLUDE_ASM(cmpCampOpenMenu);
+INCLUDE_ASM(cmpButtonListHeadGet);
+INCLUDE_ASM(cmpPartyMenuDraw);
+INCLUDE_ASM(cmpDrawCampRects);
+INCLUDE_ASM(cmpPartyMemberListDraw);
+INCLUDE_ASM(cmpDrawSkillIcon);
+INCLUDE_ASM(cmpSystemMenuUpdate);

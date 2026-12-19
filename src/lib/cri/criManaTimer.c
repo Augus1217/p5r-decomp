@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "lib/cri/criManaTimer.h"
 
-INCLUDE_ASM(criAtomVoice_SetValue); // __int64 criAtomVoice_SetValue(CriManaSoundAtomVoice *voice, int value)
-INCLUDE_ASM(criAtomVoice_Unsupported); // __int64 criAtomVoice_Unsupported()
-INCLUDE_ASM(criAtomVoice_UnsupportedFail); // __int64 criAtomVoice_UnsupportedFail()
-INCLUDE_ASM(criAtomVoice_SetFlag); // __int64 criAtomVoice_SetFlag(CriManaSoundAtomVoice *voice, char flag)
-INCLUDE_ASM(criAtomVoice_UnsupportedNotify); // __int64 criAtomVoice_UnsupportedNotify()
-INCLUDE_ASM(criAtomVoice_UnsupportedReport); // __int64 criAtomVoice_UnsupportedReport()
-INCLUDE_ASM(criAtomVoice_Trap); // void criAtomVoice_Trap()
-INCLUDE_ASM(criAtomVoice_GetHandleWorkSize); // __int64 criAtomVoice_GetHandleWorkSize()
-INCLUDE_ASM(criManaTimer_Create); // _DWORD *criManaTimer_Create(void *, int)
-INCLUDE_ASM(criManaTimer_Start); // void criManaTimer_Start(__int64)
-INCLUDE_ASM(criManaTimer_Destroy); // void criManaTimer_Destroy()
-INCLUDE_ASM(criManaTimer_Stop); // void criManaTimer_Stop(__int64)
-INCLUDE_ASM(criManaTimer_GetElapsedTime); // void criManaTimer_GetElapsedTime(__int64, _QWORD *, _QWORD *)
-INCLUDE_ASM(criAtomVoice_Noop); // void criAtomVoice_Noop()
-INCLUDE_ASM(criAtomVoice_CalculateWorkSize); // __int64 criAtomVoice_CalculateWorkSize(CriManaSoundAtomVoice *, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN21CriManaSoundAtomVoice10SetupVoiceEPvjj); // __int64 CriManaSoundAtomVoice::SetupVoice(CriManaSoundAtomVoice *this, void *voiceHandle, unsigned int sampleRate, unsigned int numChannels)
-INCLUDE_ASM(j_j__ZN21CriManaSoundAtomVoice24CleanupAtomVoiceInternalEv); // __int64 j_j__ZN21CriManaSoundAtomVoice24CleanupAtomVoiceInternalEv(CriManaSoundAtomVoice *this)
-INCLUDE_ASM(criAtomVoice_GetStatusNone); // __int64 criAtomVoice_GetStatusNone()
-INCLUDE_ASM(criAtomVoice_SetWorkBuffer); // __int64 criAtomVoice_SetWorkBuffer(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criAtomVoice_NoopReset); // void criAtomVoice_NoopReset()
-INCLUDE_ASM(_ZN21CriManaSoundAtomVoice6DecodeEv); // void CriManaSoundAtomVoice::Decode(CriManaSoundAtomVoice *this)
-INCLUDE_ASM(_ZN21CriManaSoundAtomVoice7DestroyEv); // void CriManaSoundAtomVoice::Destroy(CriManaSoundAtomVoice *this)
-INCLUDE_ASM(criAtomVoice_NoopFinish); // void criAtomVoice_NoopFinish()
-INCLUDE_ASM(criAtomVoice_FreeWorkBuffer); // __int64 criAtomVoice_FreeWorkBuffer(__int64 voice)
-INCLUDE_ASM(criManaDecodeThread_CalculateWorkSize); // int criManaDecodeThread_CalculateWorkSize()
-INCLUDE_ASM(criManaDecodeThread_Create); // _QWORD *criManaDecodeThread_Create(__int64 *, void *, int)
+INCLUDE_ASM(criAtomVoice_SetValue);
+INCLUDE_ASM(criAtomVoice_Unsupported);
+INCLUDE_ASM(criAtomVoice_UnsupportedFail);
+INCLUDE_ASM(criAtomVoice_SetFlag);
+INCLUDE_ASM(criAtomVoice_UnsupportedNotify);
+INCLUDE_ASM(criAtomVoice_UnsupportedReport);
+INCLUDE_ASM(criAtomVoice_Trap);
+INCLUDE_ASM(criAtomVoice_GetHandleWorkSize);
+INCLUDE_ASM(criManaTimer_Create);
+INCLUDE_ASM(criManaTimer_Start);
+INCLUDE_ASM(criManaTimer_Destroy);
+INCLUDE_ASM(criManaTimer_Stop);
+INCLUDE_ASM(criManaTimer_GetElapsedTime);
+INCLUDE_ASM(criAtomVoice_Noop);
+INCLUDE_ASM(criAtomVoice_CalculateWorkSize);
+INCLUDE_ASM(_ZN21CriManaSoundAtomVoice10SetupVoiceEPvjj);
+INCLUDE_ASM(j_j__ZN21CriManaSoundAtomVoice24CleanupAtomVoiceInternalEv);
+INCLUDE_ASM(criAtomVoice_GetStatusNone);
+INCLUDE_ASM(criAtomVoice_SetWorkBuffer);
+INCLUDE_ASM(criAtomVoice_NoopReset);
+INCLUDE_ASM(_ZN21CriManaSoundAtomVoice6DecodeEv);
+INCLUDE_ASM(_ZN21CriManaSoundAtomVoice7DestroyEv);
+INCLUDE_ASM(criAtomVoice_NoopFinish);
+INCLUDE_ASM(criAtomVoice_FreeWorkBuffer);
+INCLUDE_ASM(criManaDecodeThread_CalculateWorkSize);
+INCLUDE_ASM(criManaDecodeThread_Create);

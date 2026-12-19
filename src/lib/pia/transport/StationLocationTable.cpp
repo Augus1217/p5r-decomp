@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/pia/transport/StationLocationTable.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable13ClearStationsEv); // void nn::pia::transport::StationLocationTable::ClearStations(nn::pia::transport::StationLocationTable *this)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable7DestroyEv); // void nn::pia::transport::StationLocationTable::Destroy(nn::pia::transport::StationLocationTable *this)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable8AllocateEj); // nn::pia::Result nn::pia::transport::StationLocationTable::Allocate(nn::pia::transport::StationLocationTable *this, unsigned int stationCount)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable4FreeEv); // __int64 nn::pia::transport::StationLocationTable::Free(nn::pia::transport::StationLocationTable *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager18SetStationLocationEPNS0_9transport15StationLocationE); // __int64 nn::pia::mesh::MeshStationManager::SetStationLocation(__int64, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable11SetLocationEPNS1_15StationLocationE); // void nn::pia::transport::StationLocationTable::SetLocation(nn::pia::transport::StationLocationTable *this, nn::pia::transport::StationLocation *a2)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable10SetAddressEPNS0_6common14StationAddressE); // void nn::pia::transport::StationLocationTable::SetAddress(nn::pia::transport::StationLocationTable *this, nn::pia::common::StationAddress *a2)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20SetLocationByStationElPNS1_15StationLocationE); // nn::pia::Result nn::pia::transport::StationLocationTable::SetLocationByStation(nn::pia::transport::StationLocationTable *this, __int64 stationId, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20GetLocationByStationElPNS1_15StationLocationE); // nn::pia::Result nn::pia::transport::StationLocationTable::GetLocationByStation(nn::pia::transport::StationLocationTable *this, __int64 stationId, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable24GetLocationByPrincipalIdElPNS1_15StationLocationE); // nn::pia::Result nn::pia::transport::StationLocationTable::GetLocationByPrincipalId(nn::pia::transport::StationLocationTable *this, __int64 principalId, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20GetStationByLocationEPNS1_15StationLocationE); // __int64 nn::pia::transport::StationLocationTable::GetStationByLocation(nn::pia::transport::StationLocationTable *this, nn::pia::transport::StationLocation *a2)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable25GetStationByPublicAddressEPNS0_6common11InetAddressE); // __int64 nn::pia::transport::StationLocationTable::GetStationByPublicAddress(nn::pia::transport::StationLocationTable *this, nn::pia::common::InetAddress *a2)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable31GetStationByServiceConnectionIdEi); // __int64 nn::pia::transport::StationLocationTable::GetStationByServiceConnectionId(nn::pia::transport::StationLocationTable *this, int a2)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable11FindStationEl); // __int64 nn::pia::mesh::StationIdTable::FindStation(nn::pia::mesh::StationIdTable *this, __int64 principalId)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable21FindStationByLocationEPNS0_9transport15StationLocationE); // __int64 nn::pia::mesh::StationIdTable::FindStationByLocation(nn::pia::mesh::StationIdTable *this, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable13RemoveStationEl); // __int64 nn::pia::mesh::StationIdTable::RemoveStation(nn::pia::mesh::StationIdTable *this, __int64 station)
-INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable5ResetEv); // __int64 nn::pia::transport::StationLocationTable::Reset(nn::pia::transport::StationLocationTable *this)
-INCLUDE_ASM(_ZN2nn3pia6common3Job4NoOpEv_0); // void _ZN2nn3pia6common3Job4NoOpEv_0()
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable13ClearStationsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable8AllocateEj);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable4FreeEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager18SetStationLocationEPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable11SetLocationEPNS1_15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable10SetAddressEPNS0_6common14StationAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20SetLocationByStationElPNS1_15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20GetLocationByStationElPNS1_15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable24GetLocationByPrincipalIdElPNS1_15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable20GetStationByLocationEPNS1_15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable25GetStationByPublicAddressEPNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable31GetStationByServiceConnectionIdEi);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable11FindStationEl);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable21FindStationByLocationEPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable13RemoveStationEl);
+INCLUDE_ASM(_ZN2nn3pia9transport20StationLocationTable5ResetEv);
+INCLUDE_ASM(_ZN2nn3pia6common3Job4NoOpEv_0);

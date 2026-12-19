@@ -2,8 +2,9 @@
 #include "app/device/nx/savedata/appSaveBlock.h"
 #include "app/field/fldProcSave.h"
 
-INCLUDE_ASM(_ZN12appSaveBlock9SetBufferEPvm); // __int64 appSaveBlock::SetBuffer(appSaveBlock *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN12appSaveBlock7GetSizeEv); // __int64 appSaveBlock::GetSize(appSaveBlock *this)
+INCLUDE_ASM(_ZN12appSaveBlock9SetBufferEPvm);
+INCLUDE_ASM(_ZN12appSaveBlock7GetSizeEv);
+
 bool appSaveBlock::Save()
 {
     s64 buf = m_pBuffer;
@@ -24,6 +25,7 @@ bool appSaveBlock::Save()
     }
     return false;
 }
+
 bool appSaveBlock::Load()
 {
     s64 buf = m_pBuffer;
@@ -44,4 +46,5 @@ bool appSaveBlock::Load()
     }
     return false;
 }
-INCLUDE_ASM(_ZN12appSaveBlock10SwapEndianEv); // unsigned __int16 *appSaveBlock::SwapEndian(appSaveBlock *this)
+
+INCLUDE_ASM(_ZN12appSaveBlock10SwapEndianEv);

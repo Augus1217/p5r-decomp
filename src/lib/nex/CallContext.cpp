@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/nex/CallContext.h"
 
-INCLUDE_ASM(_ZN2nn3nex11CallContextD1Ev); // void nn::nex::CallContext::~CallContext(nn::nex::CallContext *this)
-INCLUDE_ASM(_ZN2nn3nex11CallContext6CancelEv); // _QWORD nn::nex::CallContext::Cancel(nn::nex::CallContext *this)
-INCLUDE_ASM(_ZN2nn3nex11CallContext22SetDependentConnectionEPvj); // void nn::nex::CallContext::SetDependentConnection(nn::nex::CallContext *, void *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11CallContext21SignalCompletionDelayENS0_7qResultE); // __int64 nn::nex::CallContext::SignalCompletionDelay(nn::nex::CallContext *this, nn::nex::qResult *)
-INCLUDE_ASM(_ZN2nn3nex11CallContext12SetStateImplENS1_5StateENS0_7qResultEb); // __int64 nn::nex::CallContext::SetStateImpl(nn::nex::CallContext *this, nn::nex::CallContext::State, nn::nex::qResult *, bool)
-INCLUDE_ASM(_ZN2nn3nex11CallContext8RegisterEv); // void nn::nex::CallContext::Register(nn::nex::CallContext *)
-INCLUDE_ASM(_ZN2nn3nex19CallContextRegister10UnregisterEj); // void nn::nex::CallContextRegister::Unregister(nn::nex::CallContextRegister *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11CallContext5ResetEv); // _QWORD nn::nex::CallContext::Reset(nn::nex::CallContext *this)
-INCLUDE_ASM(_ZN2nn3nex11CallContext22SetCallInProgressStateEv); // __int64 nn::nex::CallContext::SetCallInProgressState(nn::nex::CallContext *this)
-INCLUDE_ASM(_ZN2nn3nex11CallContext36InitiateCallAndSignalCompletionDelayENS0_7qResultE); // __int64 nn::nex::CallContext::InitiateCallAndSignalCompletionDelay(nn::nex::CallContext *this, nn::nex::qResult *)
-INCLUDE_ASM(_ZN2nn3nex11CallContext26RegisterCompletionCallbackEPFvPS1_PKNS0_11UserContextEERS4_b); // void nn::nex::CallContext::RegisterCompletionCallback(nn::nex::CallContext *, void *, nn::nex::UserContext *, bool)
-INCLUDE_ASM(_ZN2nn3nex19CallContextRegister15GetAssociatedIdEjPNS0_7qVectorIjEE); // __int64 nn::nex::CallContextRegister::GetAssociatedId(nn::nex::CallContextRegister *this, unsigned int, nn::nex::qVector *)
-INCLUDE_ASM(_ZN2nn3nex11CallContext10CancelImplEv); // _QWORD nn::nex::CallContext::CancelImpl(nn::nex::CallContext *this)
-INCLUDE_ASM(_ZN2nn3nex35CallContextPreventBlockCallCallbackEPNS0_10RootObjectEj); // __int64 nn::nex::CallContextPreventBlockCallCallback(nn::nex::RootObject *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11CallContext4WaitEj); // _QWORD nn::nex::CallContext::Wait(nn::nex::CallContext *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex9Scheduler16PreventBlockCallEbjbPFbPNS0_10RootObjectEjES3_Pb); // __int64 nn::nex::Scheduler::PreventBlockCall(nn::nex::Scheduler *this, unsigned __int64, unsigned __int64, unsigned __int64, void *, nn::nex::RootObject *, bool *)
-INCLUDE_ASM(_ZN2nn3nex9Scheduler26GlobalSingleThreadDispatchEj); // __int64 nn::nex::Scheduler::GlobalSingleThreadDispatch(nn::nex::Scheduler *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11CallContext7SetFlagEj); // void nn::nex::CallContext::SetFlag(nn::nex::CallContext *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex11CallContext13FlagsAreValidEv); // __int64 nn::nex::CallContext::FlagsAreValid(nn::nex::CallContext *)
-INCLUDE_ASM(_ZN2nn3nex15SystemComponentC2ERKNS0_6StringE); // void nn::nex::SystemComponent::SystemComponent(nn::nex::SystemComponent *this, nn::nex::String *)
+INCLUDE_ASM(_ZN2nn3nex11CallContextD1Ev);
+INCLUDE_ASM(_ZN2nn3nex11CallContext6CancelEv);
+INCLUDE_ASM(_ZN2nn3nex11CallContext22SetDependentConnectionEPvj);
+INCLUDE_ASM(_ZN2nn3nex11CallContext21SignalCompletionDelayENS0_7qResultE);
+INCLUDE_ASM(_ZN2nn3nex11CallContext12SetStateImplENS1_5StateENS0_7qResultEb);
+INCLUDE_ASM(_ZN2nn3nex11CallContext8RegisterEv);
+INCLUDE_ASM(_ZN2nn3nex19CallContextRegister10UnregisterEj);
+INCLUDE_ASM(_ZN2nn3nex11CallContext5ResetEv);
+INCLUDE_ASM(_ZN2nn3nex11CallContext22SetCallInProgressStateEv);
+INCLUDE_ASM(_ZN2nn3nex11CallContext36InitiateCallAndSignalCompletionDelayENS0_7qResultE);
+INCLUDE_ASM(_ZN2nn3nex11CallContext26RegisterCompletionCallbackEPFvPS1_PKNS0_11UserContextEERS4_b);
+INCLUDE_ASM(_ZN2nn3nex19CallContextRegister15GetAssociatedIdEjPNS0_7qVectorIjEE);
+INCLUDE_ASM(_ZN2nn3nex11CallContext10CancelImplEv);
+INCLUDE_ASM(_ZN2nn3nex35CallContextPreventBlockCallCallbackEPNS0_10RootObjectEj);
+INCLUDE_ASM(_ZN2nn3nex11CallContext4WaitEj);
+INCLUDE_ASM(_ZN2nn3nex9Scheduler16PreventBlockCallEbjbPFbPNS0_10RootObjectEjES3_Pb);
+INCLUDE_ASM(_ZN2nn3nex9Scheduler26GlobalSingleThreadDispatchEj);
+INCLUDE_ASM(_ZN2nn3nex11CallContext7SetFlagEj);
+INCLUDE_ASM(_ZNK2nn3nex11CallContext13FlagsAreValidEv);
+INCLUDE_ASM(_ZN2nn3nex15SystemComponentC2ERKNS0_6StringE);

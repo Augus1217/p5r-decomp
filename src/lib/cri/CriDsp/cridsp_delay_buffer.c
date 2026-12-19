@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/cri/CriDsp/cridsp_delay_buffer.h"
 
-INCLUDE_ASM(criDspDelayBuffer_Init); // void *criDspDelayBuffer_Init(__int64 buffer, int taps, unsigned int delay, void *work)
-INCLUDE_ASM(criDspDelayBuffer_SetDelay); // void criDspDelayBuffer_SetDelay(CriDspDelayBuffer *, unsigned int)
-INCLUDE_ASM(criDspDelayBuffer_InitTap); // void *criDspDelayBuffer_InitTap(__int64 buffer, int taps, unsigned int delay, void *work)
-INCLUDE_ASM(criDspDelayBuffer_Reset); // void *criDspDelayBuffer_Reset(__int64 buf)
-INCLUDE_ASM(criDspDelayTap_SetDelay); // __int64 criDspDelayTap_SetDelay(unsigned __int64 tap, unsigned int delay)
-INCLUDE_ASM(criDspDelayBuffer_ProcessWithCrossfade); // unsigned int *criDspDelayBuffer_ProcessWithCrossfade(void *, unsigned int, unsigned int, __int64 *, __int64 *, void *, __int64)
-INCLUDE_ASM(criDspDelayBuffer_GetReadWriteSpan); // __int64 criDspDelayBuffer_GetReadWriteSpan(unsigned __int64, unsigned int, __int64)
-INCLUDE_ASM(criDspDelayBuffer_GetDelayedReadSpan); // __int64 criDspDelayBuffer_GetDelayedReadSpan(unsigned __int64, int, unsigned int, __int64)
-INCLUDE_ASM(criDspDelayBuffer_Advance); // _DWORD *criDspDelayBuffer_Advance(void *, __int64)
-INCLUDE_ASM(criDspDelayBuffer_Process); // unsigned int *criDspDelayBuffer_Process(unsigned int *, unsigned int, unsigned int, __int64 *, __int64 *)
-INCLUDE_ASM(criDspDelayBuffer_Blend); // void criDspDelayBuffer_Blend(float, float, __int64, unsigned int, int *, float *, float *, float *, _DWORD *)
-INCLUDE_ASM(criDspDelayBuffer_Write); // _DWORD *criDspDelayBuffer_Write(void *, unsigned int, _QWORD *)
-INCLUDE_ASM(criDspDelayBuffer_Read); // _DWORD *criDspDelayBuffer_Read(void *, unsigned int, _QWORD *)
-INCLUDE_ASM(criDspDelayBuffer_WriteAndRead); // _DWORD *criDspDelayBuffer_WriteAndRead(_DWORD *, unsigned int, _QWORD *)
-INCLUDE_ASM(criDspAllpass_SetDelay); // float criDspAllpass_SetDelay(__int64 allpass, unsigned int delay, float gain)
-INCLUDE_ASM(criDspDelayBuffer_Clear); // void *criDspDelayBuffer_Clear(__int64 buf)
-INCLUDE_ASM(criDspAllpassFilter_Process); // __int64 criDspAllpassFilter_Process(unsigned __int64, unsigned int, __int64, __int64)
-INCLUDE_ASM(criAfxDelayFilter_SetParameter); // float criAfxDelayFilter_SetParameter(__int64, unsigned int, unsigned int, float, float, float)
-INCLUDE_ASM(criAfxReverbChannel_Reset); // void *criAfxReverbChannel_Reset(__int64 channel)
-INCLUDE_ASM(criDspCombFilter_Process); // __int64 criDspCombFilter_Process(unsigned __int64, unsigned int, __int64, __int64)
+INCLUDE_ASM(criDspDelayBuffer_Init);
+INCLUDE_ASM(criDspDelayBuffer_SetDelay);
+INCLUDE_ASM(criDspDelayBuffer_InitTap);
+INCLUDE_ASM(criDspDelayBuffer_Reset);
+INCLUDE_ASM(criDspDelayTap_SetDelay);
+INCLUDE_ASM(criDspDelayBuffer_ProcessWithCrossfade);
+INCLUDE_ASM(criDspDelayBuffer_GetReadWriteSpan);
+INCLUDE_ASM(criDspDelayBuffer_GetDelayedReadSpan);
+INCLUDE_ASM(criDspDelayBuffer_Advance);
+INCLUDE_ASM(criDspDelayBuffer_Process);
+INCLUDE_ASM(criDspDelayBuffer_Blend);
+INCLUDE_ASM(criDspDelayBuffer_Write);
+INCLUDE_ASM(criDspDelayBuffer_Read);
+INCLUDE_ASM(criDspDelayBuffer_WriteAndRead);
+INCLUDE_ASM(criDspAllpass_SetDelay);
+INCLUDE_ASM(criDspDelayBuffer_Clear);
+INCLUDE_ASM(criDspAllpassFilter_Process);
+INCLUDE_ASM(criAfxDelayFilter_SetParameter);
+INCLUDE_ASM(criAfxReverbChannel_Reset);
+INCLUDE_ASM(criDspCombFilter_Process);

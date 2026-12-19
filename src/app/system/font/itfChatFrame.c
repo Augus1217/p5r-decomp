@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/system/font/itfChatFrame.h"
 
-INCLUDE_ASM(itfChatPanelUpdateAnim); // void itfChatPanelUpdateAnim(itfChatPanelAnim *)
-INCLUDE_ASM(itfChatPanelDraw); // __int64 itfChatPanelDraw(__int64, itfChatPanelAnim *)
-INCLUDE_ASM(subChatTaskCreate); // __int64 subChatTaskCreate(gfdTask *, unsigned int)
-INCLUDE_ASM(subChatTaskIsAbsent); // __int64 subChatTaskIsAbsent()
-INCLUDE_ASM(cmpChatListMouseInit); // void cmpChatListMouseInit(cmpChatListMenu *)
-INCLUDE_ASM(cmpChatListSetFrameRect); // __int64 cmpChatListSetFrameRect(cmpProcCloseMenu *, __int64, __int64)
-INCLUDE_ASM(cmpChatListSetItemRects); // __int64 cmpChatListSetItemRects(cmpProcCloseMenu *, __int64, __int64)
-INCLUDE_ASM(fldProcCloseMenuInit); // unsigned int *fldProcCloseMenuInit(cmpProcCloseMenu *)
-INCLUDE_ASM(cmpChatListReleaseRefs); // unsigned int *cmpChatListReleaseRefs(cmpChatListRefs *)
-INCLUDE_ASM(itfChatGetEntryIndexOrAdd); // __int64 itfChatGetEntryIndexOrAdd(__int64 a1)
-INCLUDE_ASM(itfChatIsPastDeadline); // __int64 itfChatIsPastDeadline(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfChatListDraw); // void itfChatListDraw(__int64, itfChatListWork *)
-INCLUDE_ASM(itfChatListDrawBack); // void itfChatListDrawBack(itfChatListWork *, float, float, float)
-INCLUDE_ASM(itfChatListDrawQuad); // void itfChatListDrawQuad(itfChatListWork *, unsigned int, unsigned __int8, float, float, float)
-INCLUDE_ASM(cmpChatListDrawIcon); // void cmpChatListDrawIcon(__int64, cmpChatMenuWork *)
-INCLUDE_ASM(cmpChatListUpdateInput); // __int64 cmpChatListUpdateInput(utlListCtrlWork_s *, _DWORD *, _DWORD *, cmpChatListInput *)
-INCLUDE_ASM(cmpChatListTaskCreate); // __int64 cmpChatListTaskCreate(gfdTask *)
-INCLUDE_ASM(cmpChatSystemTaskUpdate); // __int64 cmpChatSystemTaskUpdate(gfdTask *)
-INCLUDE_ASM(cmpChatListTaskDestroy); // void **cmpChatListTaskDestroy(gfdTask *)
-INCLUDE_ASM(itfChatSkipCheck); // __int64 itfChatSkipCheck()
-INCLUDE_ASM(itfChatIsListOpen); // __int64 itfChatIsListOpen()
-INCLUDE_ASM(itfChatCaptureFrame); // void itfChatCaptureFrame()
-INCLUDE_ASM(itfChatCheckDayEvents); // __int64 itfChatCheckDayEvents()
-INCLUDE_ASM(itfChatGetFlag); // itfEventFlags *itfChatGetFlag()
-INCLUDE_ASM(itfChatClearExpiredFlags); // void itfChatClearExpiredFlags()
-INCLUDE_ASM(itfChatEventTaskUpdate); // __int64 itfChatEventTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fclTaskWorkFree); // __int64 fclTaskWorkFree(gfdTask *)
+INCLUDE_ASM(itfChatPanelUpdateAnim);
+INCLUDE_ASM(itfChatPanelDraw);
+INCLUDE_ASM(subChatTaskCreate);
+INCLUDE_ASM(subChatTaskIsAbsent);
+INCLUDE_ASM(cmpChatListMouseInit);
+INCLUDE_ASM(cmpChatListSetFrameRect);
+INCLUDE_ASM(cmpChatListSetItemRects);
+INCLUDE_ASM(fldProcCloseMenuInit);
+INCLUDE_ASM(cmpChatListReleaseRefs);
+INCLUDE_ASM(itfChatGetEntryIndexOrAdd);
+INCLUDE_ASM(itfChatIsPastDeadline);
+INCLUDE_ASM(itfChatListDraw);
+INCLUDE_ASM(itfChatListDrawBack);
+INCLUDE_ASM(itfChatListDrawQuad);
+INCLUDE_ASM(cmpChatListDrawIcon);
+INCLUDE_ASM(cmpChatListUpdateInput);
+INCLUDE_ASM(cmpChatListTaskCreate);
+INCLUDE_ASM(cmpChatSystemTaskUpdate);
+INCLUDE_ASM(cmpChatListTaskDestroy);
+INCLUDE_ASM(itfChatSkipCheck);
+INCLUDE_ASM(itfChatIsListOpen);
+INCLUDE_ASM(itfChatCaptureFrame);
+INCLUDE_ASM(itfChatCheckDayEvents);
+INCLUDE_ASM(itfChatGetFlag);
+INCLUDE_ASM(itfChatClearExpiredFlags);
+INCLUDE_ASM(itfChatEventTaskUpdate);
+INCLUDE_ASM(fclTaskWorkFree);

@@ -1,44 +1,46 @@
 #include "include_asm.h"
 #include "app/bullet/bltSystem.h"
 
-INCLUDE_ASM(bltSystemCreate); // void *bltSystemCreate()
+INCLUDE_ASM(bltSystemCreate);
+
 void bltSystemDynamicsInitialize(void *)
 {
 }
-INCLUDE_ASM(bltSystemDelete); // void bltSystemDelete(resrcBltSystem *)
-INCLUDE_ASM(_Z32bltSystemCollisionListDestructorPv); // void bltSystemCollisionListDestructor(bltCollision *pData)
-INCLUDE_ASM(bltSystemDeleteCollision); // char bltSystemDeleteCollision(resrcBltSystemKey *, void *pCol)
-INCLUDE_ASM(bltSystemAttachObject); // char bltSystemAttachObject(utlMoverWork_s *pSys, bltSystemObject *)
-INCLUDE_ASM(bltSystemDetachObject); // char bltSystemDetachObject(utlMoverWork_s *pSys, bltObject *pObj)
-INCLUDE_ASM(bltSystemGetActiveFlag); // __int64 bltSystemGetActiveFlag(bltSystemFieldContext *, bltObject *)
-INCLUDE_ASM(bltSystemAttachFieldObject); // __int64 bltSystemAttachFieldObject(bltSystemFieldContext *, bltSystemFieldObject *fieldObject)
-INCLUDE_ASM(bltSystemOtherObjectActive); // __int64 bltSystemOtherObjectActive(bltSystemFieldContext *, bltSystemFieldObject *fieldObject)
-INCLUDE_ASM(bltSystemDeleteFieldObject); // char bltSystemDeleteFieldObject(appResrcBltSystem *, bltObject *pObj)
-INCLUDE_ASM(bltSystemGetFieldHeadNode); // utlListNodeWork_s *bltSystemGetFieldHeadNode(appResrcBltSystem *)
-INCLUDE_ASM(bltSystemCreateChara); // bltCollision *bltSystemCreateChara(bltSystemCharaSource *, __int64 a2, long double a3, long double a4)
-INCLUDE_ASM(bltSystemCreateRigidBox); // bltCollision *bltSystemCreateRigidBox(bltSystemFactorySet *factories, __int64 arg, bltSystemBoxExtent *extent)
-INCLUDE_ASM(bltSystemCreateRigidSphere); // bltCollision *bltSystemCreateRigidSphere(bltSystemFactorySet *, __int64, long double)
-INCLUDE_ASM(bltSystemCreateRigidCylinder); // bltCollision *bltSystemCreateRigidCylinder(bltSystemFactorySet *, __int64, long double, long double)
-INCLUDE_ASM(bltSystemAddFieldMesh); // bltObject *bltSystemAddFieldMesh(appResrcBltSystem *, gfdMesh *)
-INCLUDE_ASM(bltSystemCheckReyHitExtra); // char bltSystemCheckReyHitExtra(resrcBltSystemRef *, appResrcBltSystem *, _VmathVector3 *startPos, _VmathVector3 *endPos, _VmathVector3 *outVec, _VmathVector3 *normalVec)
-INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD1Ev); // void btCollisionWorld::ClosestConvexResultCallback::~ClosestConvexResultCallback(__int64)
-INCLUDE_ASM(bltSystemCheckCapsuleHitFromObject); // char bltSystemCheckCapsuleHitFromObject(resrcBltSystemRef *, void *pObject, _VmathVector3 *startPos, _VmathVector3 *endPos, float radius, _VmathVector3 *outVec, _VmathVector3 *normalVec)
-INCLUDE_ASM(bltSystemUpdate); // void bltSystemUpdate(bltSystemFieldContext *, long double)
-INCLUDE_ASM(bltSystemObjectSetTrans); // void bltSystemObjectSetTrans(bltCollision *pCollision, _VmathVector3 *pVec)
-INCLUDE_ASM(bltSystemCollisionSetForcePosition); // void bltSystemCollisionSetForcePosition(void *pCollision, _VmathPoint3 *pPos)
-INCLUDE_ASM(bltSystemObjectSetNodeOffset); // void bltSystemObjectSetNodeOffset(void *pCollision, gfdNode *pNode, _VmathVector3 *pOffset)
-INCLUDE_ASM(bltSystemCollisionSetAdjustYEnable); // void bltSystemCollisionSetAdjustYEnable(bltCollisionAdjustY *, char enable)
-INCLUDE_ASM(bltSystemCollisionSetAdjustWallDot); // void bltSystemCollisionSetAdjustWallDot(bltCollisionWallDot *, float value)
-INCLUDE_ASM(bltSystemCollisionSetWeight); // void bltSystemCollisionSetWeight(bltCollisionWeight *, float value)
-INCLUDE_ASM(bltSystemCollisionSetHitAttribute); // void bltSystemCollisionSetHitAttribute(void *pCollision, bltHitAttr_t *pAttr)
-INCLUDE_ASM(bltObjectSetHitAttribute); // __int64 bltObjectSetHitAttribute(bltObject *a1, __int64 attr)
-INCLUDE_ASM(bltSystemInitThunk); // __int64 bltSystemInitThunk(__int64 a1, __int64 a2)
-INCLUDE_ASM(bltSystemCreateNodeThunk); // utlListNodeWork_s *bltSystemCreateNodeThunk(void *a1, float a2)
-INCLUDE_ASM(bltSystemAddNodeThunk); // utlListNodeWork_s *bltSystemAddNodeThunk(void *a1, float a2)
-INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallbackD0Ev); // void btCollisionWorld::ClosestRayResultCallback::~ClosestRayResultCallback(btCollisionWorld::ClosestRayResultCallback *)
-INCLUDE_ASM(_ZNK16btCollisionWorld17RayResultCallback14needsCollisionEP17btBroadphaseProxy); // bool btCollisionWorld::RayResultCallback::needsCollision(gameRayResultFilter *, gameCollisionProxy *)
-INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallback15addSingleResultERNS_14LocalRayResultEb); // float btCollisionWorld::ClosestRayResultCallback::addSingleResult(btCollisionWorld::ClosestRayResultCallback *, btCollisionWorld::LocalRayResult *, bool)
-INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallbackD1Ev); // void btCollisionWorld::ClosestRayResultCallback::~ClosestRayResultCallback(btCollisionWorld::ClosestRayResultCallback *)
-INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD0Ev); // void btCollisionWorld::ClosestConvexResultCallback::~ClosestConvexResultCallback(btCollisionWorld::ClosestConvexResultCallback *)
-INCLUDE_ASM(_ZNK16btCollisionWorld20ConvexResultCallback14needsCollisionEP17btBroadphaseProxy); // bool btCollisionWorld::ConvexResultCallback::needsCollision(gameConvexResultFilter *, gameCollisionProxy *)
-INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallback15addSingleResultERNS_17LocalConvexResultEb); // float btCollisionWorld::ClosestConvexResultCallback::addSingleResult(btCollisionWorld::ClosestConvexResultCallback *, btCollisionWorld::LocalConvexResult *, bool)
+
+INCLUDE_ASM(bltSystemDelete);
+INCLUDE_ASM(_Z32bltSystemCollisionListDestructorPv);
+INCLUDE_ASM(bltSystemDeleteCollision);
+INCLUDE_ASM(bltSystemAttachObject);
+INCLUDE_ASM(bltSystemDetachObject);
+INCLUDE_ASM(bltSystemGetActiveFlag);
+INCLUDE_ASM(bltSystemAttachFieldObject);
+INCLUDE_ASM(bltSystemOtherObjectActive);
+INCLUDE_ASM(bltSystemDeleteFieldObject);
+INCLUDE_ASM(bltSystemGetFieldHeadNode);
+INCLUDE_ASM(bltSystemCreateChara);
+INCLUDE_ASM(bltSystemCreateRigidBox);
+INCLUDE_ASM(bltSystemCreateRigidSphere);
+INCLUDE_ASM(bltSystemCreateRigidCylinder);
+INCLUDE_ASM(bltSystemAddFieldMesh);
+INCLUDE_ASM(bltSystemCheckReyHitExtra);
+INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD1Ev);
+INCLUDE_ASM(bltSystemCheckCapsuleHitFromObject);
+INCLUDE_ASM(bltSystemUpdate);
+INCLUDE_ASM(bltSystemObjectSetTrans);
+INCLUDE_ASM(bltSystemCollisionSetForcePosition);
+INCLUDE_ASM(bltSystemObjectSetNodeOffset);
+INCLUDE_ASM(bltSystemCollisionSetAdjustYEnable);
+INCLUDE_ASM(bltSystemCollisionSetAdjustWallDot);
+INCLUDE_ASM(bltSystemCollisionSetWeight);
+INCLUDE_ASM(bltSystemCollisionSetHitAttribute);
+INCLUDE_ASM(bltObjectSetHitAttribute);
+INCLUDE_ASM(bltSystemInitThunk);
+INCLUDE_ASM(bltSystemCreateNodeThunk);
+INCLUDE_ASM(bltSystemAddNodeThunk);
+INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallbackD0Ev);
+INCLUDE_ASM(_ZNK16btCollisionWorld17RayResultCallback14needsCollisionEP17btBroadphaseProxy);
+INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallback15addSingleResultERNS_14LocalRayResultEb);
+INCLUDE_ASM(_ZN16btCollisionWorld24ClosestRayResultCallbackD1Ev);
+INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallbackD0Ev);
+INCLUDE_ASM(_ZNK16btCollisionWorld20ConvexResultCallback14needsCollisionEP17btBroadphaseProxy);
+INCLUDE_ASM(_ZN16btCollisionWorld27ClosestConvexResultCallback15addSingleResultERNS_17LocalConvexResultEb);

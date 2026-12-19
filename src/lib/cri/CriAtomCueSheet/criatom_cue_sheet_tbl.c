@@ -1,129 +1,129 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomCueSheet/criatom_cue_sheet_tbl.h"
 
-INCLUDE_ASM(criAtomTblCue_GetValueById); // __int64 criAtomTblCue_GetValueById(unsigned int *, unsigned int, __int64)
-INCLUDE_ASM(criAtomTblCue_Initialize); // int criAtomTblCue_Initialize(CriAtomTblCueTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblCue_GetItem); // __int64 criAtomTblCue_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblCue_GetItemIndex); // __int64 criAtomTblCue_GetItemIndex(__int64, __int64)
-INCLUDE_ASM(criAtomTbl_SearchIdIndex); // __int64 criAtomTbl_SearchIdIndex(_DWORD *, int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomTblCue_FindItem); // __int64 criAtomTblCue_FindItem(unsigned __int64, int, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblCue_Setup); // _CriCbnRtv *criAtomTblCue_Setup(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblCue_GetItemByName); // __int64 criAtomTblCue_GetItemByName(_DWORD *, __int64, __int64)
-INCLUDE_ASM(criAtomTbl_SearchNameIndex); // __int64 criAtomTbl_SearchNameIndex(_DWORD *, const char *, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomTblCueName_GetItemByIndex); // int criAtomTblCueName_GetItemByIndex(CriAtomTblCueNameTag *, unsigned __int16, CriAtomTblNameItemTag *)
-INCLUDE_ASM(criAtomTblSyn_Initialize); // int criAtomTblSyn_Initialize(CriAtomTblSynthTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSyn_ReadItem); // __int64 criAtomTblSyn_ReadItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblSyn_ReadRefIndex); // __int64 criAtomTblSyn_ReadRefIndex(_CriCbnRtv *, __int64, __int64)
-INCLUDE_ASM(criAtomTblSyn_PutItem); // void criAtomTblSyn_PutItem(CriAtomTblSynthTag *, unsigned __int16, CriAtomTblSynItemTag *)
-INCLUDE_ASM(criAtomTblWvfm_Initialize); // int criAtomTblWvfm_Initialize(CriAtomTblWvfmTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblWvfm_GetItem); // void criAtomTblWvfm_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblSndGen_Initialize); // _CriCbnRtv *criAtomTblSndGen_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSndGen_GetItem); // __int64 criAtomTblSndGen_GetItem(_CriCbnRtv **, unsigned __int16, unsigned __int8 *)
-INCLUDE_ASM(criAtomTblSequence_Initialize); // int criAtomTblSequence_Initialize(CriAtomTblSequenceTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSequence_GetItem); // __int64 criAtomTblSequence_GetItem(__int64 *, unsigned __int16, __int64, int)
-INCLUDE_ASM(criAtomTblSequence_PutItem); // void criAtomTblSequence_PutItem(CriAtomTblSequenceTag *, unsigned __int16, CriAtomTblSequenceItemTag *)
-INCLUDE_ASM(criAtomTblBlockSequence_Initialize); // int criAtomTblBlockSequence_Initialize(CriAtomTblBlockSequenceTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblBlockSequence_GetItem); // __int64 criAtomTblBlockSequence_GetItem(__int64 *, unsigned __int16, __int64, int)
-INCLUDE_ASM(criAtomTblBlockSequence_PutItem); // void criAtomTblBlockSequence_PutItem(CriAtomTblBlockSequenceTag *, unsigned __int16, CriAtomTblBlockSequenceItemTag *)
-INCLUDE_ASM(criAtomTblBlock_Initialize); // int criAtomTblBlock_Initialize(CriAtomTblBlockTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblBlock_GetItem); // _CriCbnRtv *criAtomTblBlock_GetItem(__int64 *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblBlock_PutItem); // void criAtomTblBlock_PutItem(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblBlock_Setup); // _CriCbnRtv *criAtomTblBlock_Setup(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSequence_ReadItem); // _CriCbnRtv *criAtomTblSequence_ReadItem(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblCommand_Setup); // _CriCbnRtv *criAtomTblCommand_Setup(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSequenceTrack_ReadItem); // void criAtomTblSequenceTrack_ReadItem(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblSequence_Setup); // _CriCbnRtv *criAtomTblSequence_Setup(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSequenceBlock_ReadItem); // __int64 criAtomTblSequenceBlock_ReadItem(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblCommand_Initialize); // int criAtomTblCommand_Initialize(CriAtomTblCommandTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblCommand_GetItem); // void criAtomTblCommand_GetItem(CriAtomTblCommandTag *, unsigned __int16, CriAtomTblCommandItemTag *)
-INCLUDE_ASM(criAtomTblAisac_Initialize); // int criAtomTblAisac_Initialize(CriAtomTblAisacTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblAisac_GetItem); // __int64 criAtomTblAisac_GetItem(_QWORD *, unsigned __int16, __int64, __int64, int, unsigned int)
-INCLUDE_ASM(criAtomTblGraph_Initialize); // int criAtomTblGraph_Initialize(CriAtomTblGraphTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGraph_GetItem); // void criAtomTblGraph_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblGraph_PutItem); // int criAtomTblGraph_PutItem(CriAtomTblGraphTag *, unsigned __int16, CriAtomTblGraphItemTag *)
-INCLUDE_ASM(criAtomTblGraph_Setup); // _CriCbnRtv *criAtomTblGraph_Setup(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGraph_ReadItem); // void criAtomTblGraph_ReadItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblGraph_SetupRtv); // _CriCbnRtv *criAtomTblGraph_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGlobalAisacReferenceName_SetupRtv); // _CriCbnRtv *criAtomTblGlobalAisacReferenceName_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadUint16Group); // __int64 criAtomTbl_ReadUint16Group(_CriCbnRtv **, unsigned __int16, unsigned __int16 *)
-INCLUDE_ASM(criAtomTblAisac_SetupRtv); // _CriCbnRtv *criAtomTblAisac_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadCueParams); // void criAtomTbl_ReadCueParams(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblAcf_SetupRtv); // _CriCbnRtv *criAtomTblAcf_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGlobalAisacReferenceName_GetItem); // void criAtomTblGlobalAisacReferenceName_GetItem(CriAtomTblGlobalAisacReferenceNameTag *, unsigned __int16, CriAtomTblGlobalAisacReferenceNameItemTag *)
-INCLUDE_ASM(criAtomTblAutoModulation_Initialize); // int criAtomTblAutoModulation_Initialize(CriAtomTblAutoModulationTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblAutoModulation_GetItem); // void criAtomTblAutoModulation_GetItem(CriAtomTblAutoModulationTag *, unsigned __int16, CriAtomTblAutoModulationItemTag *)
-INCLUDE_ASM(criAtomTblAutoModulation_SetupRtv); // _CriCbnRtv *criAtomTblAutoModulation_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblString_Initialize); // int criAtomTblString_Initialize(CriAtomTblStringTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblString_GetItem); // __int64 criAtomTblString_GetItem(unsigned __int64, unsigned __int16, _QWORD *)
-INCLUDE_ASM(criAtomTblString_GetItemIndex); // __int64 criAtomTblString_GetItemIndex(_DWORD *, const char *)
-INCLUDE_ASM(criAtomTblOutsideLink_Initialize); // int criAtomTblOutsideLink_Initialize(CriAtomTblOutsideLinkTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblOutsideLink_GetItem); // _CriCbnRtv *criAtomTblOutsideLink_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblActionTrack_Initialize); // int criAtomTblActionTrack_Initialize(CriAtomTblActionTrackTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblActionTrack_ReadItem); // __int64 criAtomTblActionTrack_ReadItem(_CriCbnRtv **, unsigned __int16, __int64, int)
-INCLUDE_ASM(criAtomTblAcfReference_Initialize); // int criAtomTblAcfReference_Initialize(CriAtomTblAcfReferenceTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblAcfReference_GetItem); // __int64 criAtomTblAcfReference_GetItem(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblWaveformExtensionData_Initialize); // _CriCbnRtv *criAtomTblWaveformExtensionData_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblWaveformExtensionData_GetItem); // __int64 criAtomTblWaveformExtensionData_GetItem(_QWORD *, unsigned __int16, _DWORD *)
-INCLUDE_ASM(criAtomTblBeatSyncInfo_Initialize); // _CriCbnRtv *criAtomTblBeatSyncInfo_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblBeatSyncInfo_GetItem); // __int64 criAtomTblBeatSyncInfo_GetItem(_QWORD *, unsigned __int16, _DWORD *)
-INCLUDE_ASM(criAtomTblStreamAwbSlot_Initialize); // _CriCbnRtv *criAtomTblStreamAwbSlot_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblStreamAwbSlot_GetItem); // __int64 criAtomTblStreamAwbSlot_GetItem(unsigned __int64, unsigned __int16, _QWORD *)
-INCLUDE_ASM(criAtomTblStreamAwbSlot_SetupRtv); // _CriCbnRtv *criAtomTblStreamAwbSlot_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadStreamAwbEntry); // __int64 criAtomTbl_ReadStreamAwbEntry(unsigned __int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblAcf_Initialize); // int criAtomTblAcf_Initialize(CriAtomTblAcfTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblAcf_GetItem); // __int64 criAtomTblAcf_GetItem(__int64, CriAtomTblAcfFieldNo, __int64)
-INCLUDE_ASM(criAtomTblVoiceLimitGroup_Initialize); // int criAtomTblVoiceLimitGroup_Initialize(CriAtomTblVoiceLimitGroupTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblVoiceLimitGroup_GetItem); // __int64 criAtomTblVoiceLimitGroup_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblVoiceLimitGroup_GetItemIndex); // __int64 criAtomTblVoiceLimitGroup_GetItemIndex(_DWORD *, const char *)
-INCLUDE_ASM(criAtomTblVoiceLimitGroupWork_Initialize); // int criAtomTblVoiceLimitGroupWork_Initialize(CriAtomTblVoiceLimitGroupWorkTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblVoiceLimitGroupWork_GetItem); // int criAtomTblVoiceLimitGroupWork_GetItem(CriAtomTblVoiceLimitGroupWorkTag *, CriAtomTblVlgWrkItemTag *)
-INCLUDE_ASM(criAtomTblDspSetting_Initialize); // int criAtomTblDspSetting_Initialize(CriAtomTblDspSettingTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblDspSetting_GetItem); // __int64 criAtomTblDspSetting_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblDspSetting_GetItemIndex); // __int64 criAtomTblDspSetting_GetItemIndex(_DWORD *, const char *)
-INCLUDE_ASM(criAtomTblDspSettingSnapshot_Initialize); // int criAtomTblDspSettingSnapshot_Initialize(CriAtomTblDspSettingSnapshotTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblDspSettingSnapshot_ReadItem); // __int64 criAtomTblDspSettingSnapshot_ReadItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblDspSettingSnapshot_GetItemIndex); // unsigned __int16 criAtomTblDspSettingSnapshot_GetItemIndex(CriAtomTblDspSettingSnapshotTag *, char *, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(criAtomTblDspBus_Initialize); // int criAtomTblDspBus_Initialize(CriAtomTblDspBusTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblDspBus_GetItem); // __int64 criAtomTblDspBus_GetItem(_QWORD *, unsigned __int16, __int64, __int64)
-INCLUDE_ASM(criAtomTblDspBus_GetSnapshotWorkOffset); // int criAtomTblDspBus_GetSnapshotWorkOffset(CriAtomTblDspBusTag *, unsigned __int16, unsigned __int16 *)
-INCLUDE_ASM(criAtomTblDspFx_Initialize); // int criAtomTblDspFx_Initialize(CriAtomTblDspFxTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblDspFx_GetItem); // __int64 criAtomTblDspFx_GetItem(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblDspFx_GetSnapshotWorkOffset); // int criAtomTblDspFx_GetSnapshotWorkOffset(CriAtomTblDspFxTag *, unsigned __int16, unsigned __int16 *)
-INCLUDE_ASM(criAtomTblDspBusLink_Initialize); // int criAtomTblDspBusLink_Initialize(CriAtomTblDspBusLinkTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblDspBusLink_GetItem); // int criAtomTblDspBusLink_GetItem(CriAtomTblDspBusLinkTag *, unsigned __int16, CriAtomExAcfDspBusLinkInfoTag *)
-INCLUDE_ASM(criAtomTblDspBusLink_GetSnapshotWorkOffset); // int criAtomTblDspBusLink_GetSnapshotWorkOffset(CriAtomTblDspBusLinkTag *, unsigned __int16, unsigned __int16 *)
-INCLUDE_ASM(criAtomTblAisacControl_Initialize); // int criAtomTblAisacControl_Initialize(CriAtomTblAisacControlTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblAisacControl_GetItemIndex); // __int64 criAtomTblAisacControl_GetItemIndex(_DWORD *, const char *)
-INCLUDE_ASM(criAtomTblGlobalAisacName_Initialize); // int criAtomTblGlobalAisacName_Initialize(CriAtomTblGlobalAisacNameTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGlobalAisacName_GetItemByIndex); // int criAtomTblGlobalAisacName_GetItemByIndex(CriAtomTblGlobalAisacNameTag *, unsigned __int16, CriAtomTblNameItemTag *)
-INCLUDE_ASM(criAtomTbl_GetGlobalAisacIndex); // __int64 criAtomTbl_GetGlobalAisacIndex(CriAtomTblGlobalAisacNameTag *, const char *)
-INCLUDE_ASM(criAtomTblCategory_Initialize); // int criAtomTblCategory_Initialize(CriAtomTblCategoryTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblCategory_ReadItem); // __int64 criAtomTblCategory_ReadItem(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblCategory_GetItemIndex); // __int64 criAtomTblCategory_GetItemIndex(_DWORD *, int)
-INCLUDE_ASM(criAtomTblCategoryName_Initialize); // int criAtomTblCategoryName_Initialize(CriAtomTblCategoryNameTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblCategoryName_GetItemByIndex); // int criAtomTblCategoryName_GetItemByIndex(CriAtomTblCategoryNameTag *, unsigned __int16, CriAtomTblNameItemTag *)
-INCLUDE_ASM(criAtomTbl_GetCategoryIndex); // __int64 criAtomTbl_GetCategoryIndex(CriAtomTblCategoryNameTag *, const char *)
-INCLUDE_ASM(criAtomTblReact_Initialize); // int criAtomTblReact_Initialize(CriAtomTblReactTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblReact_GetItem); // __int64 criAtomTblReact_GetItem(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblGameVariable_Initialize); // int criAtomTblGameVariable_Initialize(CriAtomTblGameVariableTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGameVariable_GetItem); // int criAtomTblGameVariable_GetItem(CriAtomTblGameVariableTag *, unsigned __int16, CriAtomTblGameVariableItemTag *)
-INCLUDE_ASM(criAtomTblGameVariable_GetItemIndexById); // unsigned __int16 criAtomTblGameVariable_GetItemIndexById(CriAtomTblGameVariableTag *, unsigned __int16)
-INCLUDE_ASM(criAtomTblGameVariableName_Initialize); // int criAtomTblGameVariableName_Initialize(CriAtomTblGameVariableNameTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblGameVariableName_GetItem); // int criAtomTblGameVariableName_GetItem(CriAtomTblGameVariableNameTag *, unsigned __int16, CriAtomTblGameVariableNameItemTag *)
-INCLUDE_ASM(criAtomTbl_GetGameVariableIndex); // __int64 criAtomTbl_GetGameVariableIndex(CriAtomTblGameVariableNameTag *, const char *, _WORD *)
-INCLUDE_ASM(criAtomTblSelector_Initialize); // int criAtomTblSelector_Initialize(CriAtomTblSelectorTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblSelector_GetItem); // _CriCbnRtv *criAtomTblSelector_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblSelector_GetItemIndex); // __int64 criAtomTblSelector_GetItemIndex(_DWORD *, const char *)
-INCLUDE_ASM(criAtomTblBusId_Initialize); // _CriCbnRtv *criAtomTblBusId_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblBusId_GetItem); // __int64 criAtomTblBusId_GetItem(_CriCbnRtv **, unsigned __int16, _WORD *)
-INCLUDE_ASM(criAtomTblRegistrationOptions_Initialize); // _CriCbnRtv *criAtomTblRegistrationOptions_Initialize(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblRegistrationOptions_GetItem); // __int64 criAtomTblRegistrationOptions_GetItem(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTblRegistrationOptions_SetupRtv); // _CriCbnRtv *criAtomTblRegistrationOptions_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTblRegistrationOptions_ReadItem); // __int64 criAtomTblRegistrationOptions_ReadItem(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomConfigAcf_SetupRtv); // _CriCbnRtv *criAtomConfigAcf_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadDefaultEntry); // __int64 criAtomTbl_ReadDefaultEntry(__int64 *, __int64)
-INCLUDE_ASM(criAtomConfigBus_SetupRtv); // _CriCbnRtv *criAtomConfigBus_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadVolumeEntry); // __int64 criAtomTbl_ReadVolumeEntry(_QWORD *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomConfigAisac_SetupRtv); // _CriCbnRtv *criAtomConfigAisac_SetupRtv(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomTbl_ReadDspBusSetting); // __int64 criAtomTbl_ReadDspBusSetting(_CriCbnRtv **, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomTbl_ApplyDspBusSetting); // __int64 criAtomTbl_ApplyDspBusSetting(_QWORD *, unsigned __int16, __int64)
+INCLUDE_ASM(criAtomTblCue_GetValueById);
+INCLUDE_ASM(criAtomTblCue_Initialize);
+INCLUDE_ASM(criAtomTblCue_GetItem);
+INCLUDE_ASM(criAtomTblCue_GetItemIndex);
+INCLUDE_ASM(criAtomTbl_SearchIdIndex);
+INCLUDE_ASM(criAtomTblCue_FindItem);
+INCLUDE_ASM(criAtomTblCue_Setup);
+INCLUDE_ASM(criAtomTblCue_GetItemByName);
+INCLUDE_ASM(criAtomTbl_SearchNameIndex);
+INCLUDE_ASM(criAtomTblCueName_GetItemByIndex);
+INCLUDE_ASM(criAtomTblSyn_Initialize);
+INCLUDE_ASM(criAtomTblSyn_ReadItem);
+INCLUDE_ASM(criAtomTblSyn_ReadRefIndex);
+INCLUDE_ASM(criAtomTblSyn_PutItem);
+INCLUDE_ASM(criAtomTblWvfm_Initialize);
+INCLUDE_ASM(criAtomTblWvfm_GetItem);
+INCLUDE_ASM(criAtomTblSndGen_Initialize);
+INCLUDE_ASM(criAtomTblSndGen_GetItem);
+INCLUDE_ASM(criAtomTblSequence_Initialize);
+INCLUDE_ASM(criAtomTblSequence_GetItem);
+INCLUDE_ASM(criAtomTblSequence_PutItem);
+INCLUDE_ASM(criAtomTblBlockSequence_Initialize);
+INCLUDE_ASM(criAtomTblBlockSequence_GetItem);
+INCLUDE_ASM(criAtomTblBlockSequence_PutItem);
+INCLUDE_ASM(criAtomTblBlock_Initialize);
+INCLUDE_ASM(criAtomTblBlock_GetItem);
+INCLUDE_ASM(criAtomTblBlock_PutItem);
+INCLUDE_ASM(criAtomTblBlock_Setup);
+INCLUDE_ASM(criAtomTblSequence_ReadItem);
+INCLUDE_ASM(criAtomTblCommand_Setup);
+INCLUDE_ASM(criAtomTblSequenceTrack_ReadItem);
+INCLUDE_ASM(criAtomTblSequence_Setup);
+INCLUDE_ASM(criAtomTblSequenceBlock_ReadItem);
+INCLUDE_ASM(criAtomTblCommand_Initialize);
+INCLUDE_ASM(criAtomTblCommand_GetItem);
+INCLUDE_ASM(criAtomTblAisac_Initialize);
+INCLUDE_ASM(criAtomTblAisac_GetItem);
+INCLUDE_ASM(criAtomTblGraph_Initialize);
+INCLUDE_ASM(criAtomTblGraph_GetItem);
+INCLUDE_ASM(criAtomTblGraph_PutItem);
+INCLUDE_ASM(criAtomTblGraph_Setup);
+INCLUDE_ASM(criAtomTblGraph_ReadItem);
+INCLUDE_ASM(criAtomTblGraph_SetupRtv);
+INCLUDE_ASM(criAtomTblGlobalAisacReferenceName_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadUint16Group);
+INCLUDE_ASM(criAtomTblAisac_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadCueParams);
+INCLUDE_ASM(criAtomTblAcf_SetupRtv);
+INCLUDE_ASM(criAtomTblGlobalAisacReferenceName_GetItem);
+INCLUDE_ASM(criAtomTblAutoModulation_Initialize);
+INCLUDE_ASM(criAtomTblAutoModulation_GetItem);
+INCLUDE_ASM(criAtomTblAutoModulation_SetupRtv);
+INCLUDE_ASM(criAtomTblString_Initialize);
+INCLUDE_ASM(criAtomTblString_GetItem);
+INCLUDE_ASM(criAtomTblString_GetItemIndex);
+INCLUDE_ASM(criAtomTblOutsideLink_Initialize);
+INCLUDE_ASM(criAtomTblOutsideLink_GetItem);
+INCLUDE_ASM(criAtomTblActionTrack_Initialize);
+INCLUDE_ASM(criAtomTblActionTrack_ReadItem);
+INCLUDE_ASM(criAtomTblAcfReference_Initialize);
+INCLUDE_ASM(criAtomTblAcfReference_GetItem);
+INCLUDE_ASM(criAtomTblWaveformExtensionData_Initialize);
+INCLUDE_ASM(criAtomTblWaveformExtensionData_GetItem);
+INCLUDE_ASM(criAtomTblBeatSyncInfo_Initialize);
+INCLUDE_ASM(criAtomTblBeatSyncInfo_GetItem);
+INCLUDE_ASM(criAtomTblStreamAwbSlot_Initialize);
+INCLUDE_ASM(criAtomTblStreamAwbSlot_GetItem);
+INCLUDE_ASM(criAtomTblStreamAwbSlot_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadStreamAwbEntry);
+INCLUDE_ASM(criAtomTblAcf_Initialize);
+INCLUDE_ASM(criAtomTblAcf_GetItem);
+INCLUDE_ASM(criAtomTblVoiceLimitGroup_Initialize);
+INCLUDE_ASM(criAtomTblVoiceLimitGroup_GetItem);
+INCLUDE_ASM(criAtomTblVoiceLimitGroup_GetItemIndex);
+INCLUDE_ASM(criAtomTblVoiceLimitGroupWork_Initialize);
+INCLUDE_ASM(criAtomTblVoiceLimitGroupWork_GetItem);
+INCLUDE_ASM(criAtomTblDspSetting_Initialize);
+INCLUDE_ASM(criAtomTblDspSetting_GetItem);
+INCLUDE_ASM(criAtomTblDspSetting_GetItemIndex);
+INCLUDE_ASM(criAtomTblDspSettingSnapshot_Initialize);
+INCLUDE_ASM(criAtomTblDspSettingSnapshot_ReadItem);
+INCLUDE_ASM(criAtomTblDspSettingSnapshot_GetItemIndex);
+INCLUDE_ASM(criAtomTblDspBus_Initialize);
+INCLUDE_ASM(criAtomTblDspBus_GetItem);
+INCLUDE_ASM(criAtomTblDspBus_GetSnapshotWorkOffset);
+INCLUDE_ASM(criAtomTblDspFx_Initialize);
+INCLUDE_ASM(criAtomTblDspFx_GetItem);
+INCLUDE_ASM(criAtomTblDspFx_GetSnapshotWorkOffset);
+INCLUDE_ASM(criAtomTblDspBusLink_Initialize);
+INCLUDE_ASM(criAtomTblDspBusLink_GetItem);
+INCLUDE_ASM(criAtomTblDspBusLink_GetSnapshotWorkOffset);
+INCLUDE_ASM(criAtomTblAisacControl_Initialize);
+INCLUDE_ASM(criAtomTblAisacControl_GetItemIndex);
+INCLUDE_ASM(criAtomTblGlobalAisacName_Initialize);
+INCLUDE_ASM(criAtomTblGlobalAisacName_GetItemByIndex);
+INCLUDE_ASM(criAtomTbl_GetGlobalAisacIndex);
+INCLUDE_ASM(criAtomTblCategory_Initialize);
+INCLUDE_ASM(criAtomTblCategory_ReadItem);
+INCLUDE_ASM(criAtomTblCategory_GetItemIndex);
+INCLUDE_ASM(criAtomTblCategoryName_Initialize);
+INCLUDE_ASM(criAtomTblCategoryName_GetItemByIndex);
+INCLUDE_ASM(criAtomTbl_GetCategoryIndex);
+INCLUDE_ASM(criAtomTblReact_Initialize);
+INCLUDE_ASM(criAtomTblReact_GetItem);
+INCLUDE_ASM(criAtomTblGameVariable_Initialize);
+INCLUDE_ASM(criAtomTblGameVariable_GetItem);
+INCLUDE_ASM(criAtomTblGameVariable_GetItemIndexById);
+INCLUDE_ASM(criAtomTblGameVariableName_Initialize);
+INCLUDE_ASM(criAtomTblGameVariableName_GetItem);
+INCLUDE_ASM(criAtomTbl_GetGameVariableIndex);
+INCLUDE_ASM(criAtomTblSelector_Initialize);
+INCLUDE_ASM(criAtomTblSelector_GetItem);
+INCLUDE_ASM(criAtomTblSelector_GetItemIndex);
+INCLUDE_ASM(criAtomTblBusId_Initialize);
+INCLUDE_ASM(criAtomTblBusId_GetItem);
+INCLUDE_ASM(criAtomTblRegistrationOptions_Initialize);
+INCLUDE_ASM(criAtomTblRegistrationOptions_GetItem);
+INCLUDE_ASM(criAtomTblRegistrationOptions_SetupRtv);
+INCLUDE_ASM(criAtomTblRegistrationOptions_ReadItem);
+INCLUDE_ASM(criAtomConfigAcf_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadDefaultEntry);
+INCLUDE_ASM(criAtomConfigBus_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadVolumeEntry);
+INCLUDE_ASM(criAtomConfigAisac_SetupRtv);
+INCLUDE_ASM(criAtomTbl_ReadDspBusSetting);
+INCLUDE_ASM(criAtomTbl_ApplyDspBusSetting);

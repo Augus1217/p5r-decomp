@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/nex/nex.h"
 
-INCLUDE_ASM(_ZN2nn3nex29RegisterPseudoGlobalVariablesEv); // __int64 nn::nex::RegisterPseudoGlobalVariables()
-INCLUDE_ASM(_ZN2nn3nex13AesDecryptEcbElil); // __int64 nn::nex::AesDecryptEcb(__int64 a1, __int64 a2, int a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3nex13AesEncryptEcbElil); // __int64 nn::nex::AesEncryptEcb(__int64 a1, __int64 a2, int a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3nex13AesDecryptCbcEPmiPhl); // __int64 nn::nex::AesDecryptCbc(_BYTE *a1, _QWORD *a2, int a3, _BYTE *a4, __int64 a5)
-INCLUDE_ASM(_ZN2nn3nex13AesEncryptCbcEPhiS1_l); // __int64 nn::nex::AesEncryptCbc(__int64 *a1, _BYTE *a2, int a3, _BYTE *a4, __int64 a5)
-INCLUDE_ASM(_ZN2nn3nex15AesDecryptBlockEPjPhl); // __int64 nn::nex::AesDecryptBlock(_DWORD *a1, _BYTE *a2, __int64 a3)
-INCLUDE_ASM(_ZN2nn3nex15AesEncryptBlockEPjPhl); // __int64 nn::nex::AesEncryptBlock(_DWORD *a1, _BYTE *a2, __int64 a3)
-INCLUDE_ASM(_ZN2nn3nex11AesFinalizeEv); // __int64 nn::nex::AesFinalize()
-INCLUDE_ASM(_ZN2nn3nex12AesInvertKeyEPiS1_); // __int64 nn::nex::AesInvertKey(int *a1, int *a2)
-INCLUDE_ASM(_ZN2nn3nex17AesKeyExpandShortEPiS1_); // __int64 nn::nex::AesKeyExpandShort(int *key, int *schedule)
-INCLUDE_ASM(_ZN2nn3nex16AesKeyExpandLongEPiS1_); // __int64 nn::nex::AesKeyExpandLong(int *key, int *schedule)
-INCLUDE_ASM(_ZN2nn3nex3Aes9ExpandKeyEPiS2_); // __int64 nn::nex::Aes::ExpandKey(int *key, int *schedule)
-INCLUDE_ASM(_ZN2nn3nex22AesExpandKey192InverseEPiS1_); // __int64 nn::nex::AesExpandKey192Inverse(int *key, int *schedule)
-INCLUDE_ASM(_ZN2nn3nex22AesExpandKey256InverseEPiS1_); // __int64 nn::nex::AesExpandKey256Inverse(int *key, int *schedule)
-INCLUDE_ASM(criManaDecrypter_Create); // unsigned __int64 criManaDecrypter_Create(CriMv **dec, unsigned __int64 buf, int size)
-INCLUDE_ASM(j__ZN5CriMv24InitializeFrame32bitARGBEv); // _QWORD j__ZN5CriMv24InitializeFrame32bitARGBEv(CriMv *this)
-INCLUDE_ASM(criManaPlayer_CopyFrameToBufferARGB32); // __int64 criManaPlayer_CopyFrameToBufferARGB32(__int64, criManaFrameInfo *, criManaImageInfo *)
+INCLUDE_ASM(_ZN2nn3nex29RegisterPseudoGlobalVariablesEv);
+INCLUDE_ASM(_ZN2nn3nex13AesDecryptEcbElil);
+INCLUDE_ASM(_ZN2nn3nex13AesEncryptEcbElil);
+INCLUDE_ASM(_ZN2nn3nex13AesDecryptCbcEPmiPhl);
+INCLUDE_ASM(_ZN2nn3nex13AesEncryptCbcEPhiS1_l);
+INCLUDE_ASM(_ZN2nn3nex15AesDecryptBlockEPjPhl);
+INCLUDE_ASM(_ZN2nn3nex15AesEncryptBlockEPjPhl);
+INCLUDE_ASM(_ZN2nn3nex11AesFinalizeEv);
+INCLUDE_ASM(_ZN2nn3nex12AesInvertKeyEPiS1_);
+INCLUDE_ASM(_ZN2nn3nex17AesKeyExpandShortEPiS1_);
+INCLUDE_ASM(_ZN2nn3nex16AesKeyExpandLongEPiS1_);
+INCLUDE_ASM(_ZN2nn3nex3Aes9ExpandKeyEPiS2_);
+INCLUDE_ASM(_ZN2nn3nex22AesExpandKey192InverseEPiS1_);
+INCLUDE_ASM(_ZN2nn3nex22AesExpandKey256InverseEPiS1_);
+INCLUDE_ASM(criManaDecrypter_Create);
+INCLUDE_ASM(j__ZN5CriMv24InitializeFrame32bitARGBEv);
+INCLUDE_ASM(criManaPlayer_CopyFrameToBufferARGB32);

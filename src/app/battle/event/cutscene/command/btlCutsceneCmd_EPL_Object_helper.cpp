@@ -1,10 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_EPL_Object_helper.h"
 
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperC1Ev); // void btl::event::CutsceneCmd_EPL_Object_helper::CutsceneCmd_EPL_Object_helper(btl::event::CutsceneCmd_EPL_Char_cylinder *this)
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperD0Ev); // void btl::event::CutsceneCmd_EPL_Object_helper::~CutsceneCmd_EPL_Object_helper(btl::event::CutsceneCmd_EPL_Object_helper *this)
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4ReadERPvPKNS0_18CutsceneDataHeaderE); // void btl::event::CutsceneCmd_EPL_Object_helper::Read(btl::event::CutsceneCmd_EPL_Object_helper *this, void **a_pData, btl::event::CutsceneDataHeader *a_pHeader)
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper3RunEPNS0_18CutsceneCmdPackageEf); // appResrcUnit *btl::event::CutsceneCmd_EPL_Object_helper::Run(appResrcUnit *result, btlCutsceneCmdObjectHelperRef *)
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper5ResetEPNS0_18CutsceneCmdPackageE); // __int64 btl::event::CutsceneCmd_EPL_Object_helper::Reset(btlCutsceneCmdObjectHelperTarget *, btlCutsceneCmdObjectHelperRef *)
-INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4LoadEv); // void btl::event::CutsceneCmd_EPL_Object_helper::Load(btl::event::CutsceneCmd_EPL_Object_helper *this)
-INCLUDE_ASM(_ZNK3btl5event29CutsceneCmd_EPL_Object_helper7IsReadyEv); // char btl::event::CutsceneCmd_EPL_Object_helper::IsReady(const btl::event::CutsceneCmd_EPL_Object_helper *this)
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperC1Ev);
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helperD0Ev);
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4ReadERPvPKNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper3RunEPNS0_18CutsceneCmdPackageEf);
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper5ResetEPNS0_18CutsceneCmdPackageE);
+INCLUDE_ASM(_ZN3btl5event29CutsceneCmd_EPL_Object_helper4LoadEv);
+INCLUDE_ASM(_ZNK3btl5event29CutsceneCmd_EPL_Object_helper7IsReadyEv);

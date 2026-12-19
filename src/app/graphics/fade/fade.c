@@ -1,17 +1,17 @@
 #include "include_asm.h"
 #include "app/graphics/fade/fade.h"
 
-INCLUDE_ASM(RequestFadeIn); // char RequestFadeIn(unsigned int type, unsigned int frame)
-INCLUDE_ASM(ExecuteFadeIn); // void ExecuteFadeIn(float deltaTime)
-INCLUDE_ASM(RequestFadeOut); // char RequestFadeOut(unsigned int type, unsigned int frame)
-INCLUDE_ASM(ExecuteFadeOut); // void ExecuteFadeOut(float deltaTime)
-INCLUDE_ASM(fadeGetType); // __int64 fadeGetType()
-INCLUDE_ASM(fadeUpdateStep); // __int64 fadeUpdateStep()
-INCLUDE_ASM(IsFadeEnd); // char IsFadeEnd()
-INCLUDE_ASM(SyncFade); // unsigned int SyncFade()
-INCLUDE_ASM(SetFadeColor); // __int64 SetFadeColor(gfdRGBA *)
-INCLUDE_ASM(fadeCheckSync); // __int64 fadeCheckSync()
-INCLUDE_ASM(TaskFadeCreate); // __int64 TaskFadeCreate(gfdTask *)
-INCLUDE_ASM(taskUpdate_0); // __int64 taskUpdate_0(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fadeTaskShutdown); // __int64 fadeTaskShutdown(gfdTask *)
-INCLUDE_ASM(fadeRequestEnd); // void fadeRequestEnd()
+INCLUDE_ASM(RequestFadeIn);
+INCLUDE_ASM(ExecuteFadeIn);
+INCLUDE_ASM(RequestFadeOut);
+INCLUDE_ASM(ExecuteFadeOut);
+INCLUDE_ASM(fadeGetType);
+INCLUDE_ASM(fadeUpdateStep);
+INCLUDE_ASM(IsFadeEnd);
+INCLUDE_ASM(SyncFade);
+INCLUDE_ASM(SetFadeColor);
+INCLUDE_ASM(fadeCheckSync);
+INCLUDE_ASM(TaskFadeCreate);
+INCLUDE_ASM(taskUpdate_0);
+INCLUDE_ASM(fadeTaskShutdown);
+INCLUDE_ASM(fadeRequestEnd);

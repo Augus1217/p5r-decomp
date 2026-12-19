@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "lib/pia/session/RandomMatchmakeJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobC2Ev); // void nn::pia::session::RandomMatchmakeJob::RandomMatchmakeJob(nn::pia::session::RandomMatchmakeJob *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobD1Ev); // void nn::pia::session::RandomMatchmakeJob::~RandomMatchmakeJob(nn::pia::session::RandomMatchmakeJob *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobD0Ev); // void nn::pia::session::RandomMatchmakeJob::~RandomMatchmakeJob(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob7StartupEPNS0_6common12AsyncContextEPKNS1_24JoinRandomSessionSettingE); // nn::pia::Result nn::pia::session::RandomMatchmakeJob::Startup(nn::pia::session::RandomMatchmakeJob *this, nn::pia::common::AsyncContext *, nn::pia::session::JoinRandomSessionSetting *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14StartMatchmakeEv); // unsigned __int64 nn::pia::session::RandomMatchmakeJob::StartMatchmake(__int64 *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob18CheckErrorOccurredEv); // __int64 nn::pia::session::RandomMatchmakeJob::CheckErrorOccurred(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14ProcessFailureEv); // __int64 nn::pia::session::RandomMatchmakeJob::ProcessFailure(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob10CreateMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::CreateMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14WaitCreateMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitCreateMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob20GetStationConnectionEv); // __int64 nn::pia::session::RandomMatchmakeJob::GetStationConnection(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob24WaitGetStationConnectionEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitGetStationConnection(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob8JoinMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::JoinMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob12WaitJoinMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitJoinMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob25CheckContextCallCancelledEv); // __int64 nn::pia::session::RandomMatchmakeJob::CheckContextCallCancelled(nn::pia::session::RandomMatchmakeJob *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob9LeaveMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::LeaveMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob13WaitLeaveMeshEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitLeaveMesh(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob29WaitSendFailureMonitoringDataEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitSendFailureMonitoringData(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob25SendFailureMonitoringDataEv); // __int64 nn::pia::session::RandomMatchmakeJob::SendFailureMonitoringData(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14ProcessSuccessEv); // __int64 nn::pia::session::RandomMatchmakeJob::ProcessSuccess(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob29WaitSendSuccessMonitoringDataEv); // __int64 nn::pia::session::RandomMatchmakeJob::WaitSendSuccessMonitoringData(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob22ProcessSuccessAsClientEv); // __int64 nn::pia::session::RandomMatchmakeJob::ProcessSuccessAsClient(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob18SetMatchmakeStatusENS1_7Session15MatchmakeStatusE); // __int64 nn::pia::session::RandomMatchmakeJob::SetMatchmakeStatus(nn::pia::session::RandomMatchmakeJob *this, nn::pia::session::Session::MatchmakeStatus)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob19SetConnectionStatusENS1_7Session16ConnectionStatusENS3_16DisconnectReasonENS0_6ResultE); // __int64 nn::pia::session::RandomMatchmakeJob::SetConnectionStatus(nn::pia::session::RandomMatchmakeJob *this, nn::pia::session::Session::ConnectionStatus, nn::pia::session::Session::DisconnectReason, nn::pia::Result *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob24SetNextStepAtMeshStartupEv); // __int64 nn::pia::session::RandomMatchmakeJob::SetNextStepAtMeshStartup(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob11CleanupImplEv); // __int64 nn::pia::session::RandomMatchmakeJob::CleanupImpl(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob7CleanupEv); // __int64 nn::pia::session::RandomMatchmakeJob::Cleanup(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob3NopEv); // void nn::pia::session::RandomMatchmakeJob::Nop(nn::pia::session::RandomMatchmakeJob *this)
-INCLUDE_ASM(_ZNK2nn3pia7session18RandomMatchmakeJob27GetJoinSessionStateForDebugEv); // __int64 nn::pia::session::RandomMatchmakeJob::GetJoinSessionStateForDebug(nn::pia::session::RandomMatchmakeJob *)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob22NoticeOwnerChangeEventEjm); // __int64 nn::pia::session::RandomMatchmakeJob::NoticeOwnerChangeEvent(nn::pia::session::RandomMatchmakeJob *this, unsigned int, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob21NoticeUnregisterEventEj); // __int64 nn::pia::session::RandomMatchmakeJob::NoticeUnregisterEvent(nn::pia::session::RandomMatchmakeJob *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobC1Ev); // void nn::pia::session::RandomMatchmakeJob::RandomMatchmakeJob(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobC2Ev);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobD1Ev);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobD0Ev);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob7StartupEPNS0_6common12AsyncContextEPKNS1_24JoinRandomSessionSettingE);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14StartMatchmakeEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob18CheckErrorOccurredEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14ProcessFailureEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob10CreateMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14WaitCreateMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob20GetStationConnectionEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob24WaitGetStationConnectionEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob8JoinMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob12WaitJoinMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob25CheckContextCallCancelledEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob9LeaveMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob13WaitLeaveMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob29WaitSendFailureMonitoringDataEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob25SendFailureMonitoringDataEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob14ProcessSuccessEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob29WaitSendSuccessMonitoringDataEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob22ProcessSuccessAsClientEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob18SetMatchmakeStatusENS1_7Session15MatchmakeStatusE);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob19SetConnectionStatusENS1_7Session16ConnectionStatusENS3_16DisconnectReasonENS0_6ResultE);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob24SetNextStepAtMeshStartupEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob11CleanupImplEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob3NopEv);
+INCLUDE_ASM(_ZNK2nn3pia7session18RandomMatchmakeJob27GetJoinSessionStateForDebugEv);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob22NoticeOwnerChangeEventEjm);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJob21NoticeUnregisterEventEj);
+INCLUDE_ASM(_ZN2nn3pia7session18RandomMatchmakeJobC1Ev);

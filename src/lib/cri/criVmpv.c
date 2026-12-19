@@ -1,94 +1,94 @@
 #include "include_asm.h"
 #include "lib/cri/criVmpv.h"
 
-INCLUDE_ASM(criVmpv_Initialize); // void criVmpv_Initialize()
-INCLUDE_ASM(criVmpv_Finalize); // void criVmpv_Finalize()
-INCLUDE_ASM(criVmpv_CalcVmpvWorkSize); // __int64 criVmpv_CalcVmpvWorkSize(_DWORD *, _DWORD *, _DWORD *)
-INCLUDE_ASM(criVmpv_Create); // _QWORD *criVmpv_Create(__int64, int *)
-INCLUDE_ASM(criVmpv_Destroy); // __int64 criVmpv_Destroy(__int64)
-INCLUDE_ASM(criVmpv_GetInputSj); // __int64 criVmpv_GetInputSj(__int64)
-INCLUDE_ASM(criVmpv_GetStatus); // __int64 criVmpv_GetStatus(__int64)
-INCLUDE_ASM(criVmpv_Execute); // void criVmpv_Execute(__int64)
-INCLUDE_ASM(criVmpv_DecodeFrame); // __int64 criVmpv_DecodeFrame(unsigned __int64)
-INCLUDE_ASM(criVmpv_SkipFrame); // _DWORD *criVmpv_SkipFrame(void *)
-INCLUDE_ASM(criVmpv_Start); // void criVmpv_Start(__int64)
-INCLUDE_ASM(criVmpv_RequestStop); // __int64 criVmpv_RequestStop(__int64)
-INCLUDE_ASM(criVmpv_TerminateSupply); // __int64 criVmpv_TerminateSupply(unsigned __int64)
-INCLUDE_ASM(criVmpv_GetNumPictureData); // __int64 criVmpv_GetNumPictureData(__int64)
-INCLUDE_ASM(criVmpv_GetNumDecPool); // __int64 criVmpv_GetNumDecPool(__int64)
-INCLUDE_ASM(criVmpv_GetNextFrameInfo); // __int64 criVmpv_GetNextFrameInfo(__int64, unsigned int *)
-INCLUDE_ASM(criVmpv_CopyFrameYuvBuffers); // __int64 criVmpv_CopyFrameYuvBuffers(_DWORD *, char **, char **)
-INCLUDE_ASM(criVmpv_GetFramePointer); // __int64 criVmpv_GetFramePointer(__int64, unsigned int *)
-INCLUDE_ASM(criVmpv_ReleaseFramePointer); // __int64 criVmpv_ReleaseFramePointer(__int64, _QWORD *)
-INCLUDE_ASM(criVmpv_GetVideoParameter); // void criVmpv_GetVideoParameter(__int64, __int64)
-INCLUDE_ASM(criVmpv_GetOffsetConcatenated); // unsigned int *criVmpv_GetOffsetConcatenated(void *, int, _QWORD *, _QWORD *)
-INCLUDE_ASM(criVmpv_GetFramePoolInfo); // __int64 criVmpv_GetFramePoolInfo(unsigned __int64, _DWORD *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)
-INCLUDE_ASM(criVmpv_SetFramerate); // __int64 criVmpv_SetFramerate(unsigned __int64, int, int)
-INCLUDE_ASM(criVmpv_SetSeekPosition); // __int64 criVmpv_SetSeekPosition(unsigned __int64, int, int)
-INCLUDE_ASM(criVmpv_SetNotifyFoundHeader); // __int64 criVmpv_SetNotifyFoundHeader(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criVmpv_SetProcessorMask); // __int64 criVmpv_SetProcessorMask(__int64, unsigned int)
-INCLUDE_ASM(criVmpv_SetDlgPara); // void criVmpv_SetDlgPara(__int64, int, __int64 *, int *)
-INCLUDE_ASM(criVmpv_SetDecryptCallback); // __int64 criVmpv_SetDecryptCallback(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criVmpv_GetNextAlphaFrameInfo); // __int64 criVmpv_GetNextAlphaFrameInfo(__int64, __int64)
-INCLUDE_ASM(criVmpv_CopyAlphaFrameBuffers); // __int64 criVmpv_CopyAlphaFrameBuffers(__int64, char **, const void **)
-INCLUDE_ASM(criVmpv_GetAlphaFramePointer); // __int64 criVmpv_GetAlphaFramePointer(__int64, __int64)
-INCLUDE_ASM(criVmpv_ReleaseAlphaFramePointer); // __int64 criVmpv_ReleaseAlphaFramePointer(__int64, __int64 *)
-INCLUDE_ASM(criVmpv_GetInterface); // void *criVmpv_GetInterface()
-INCLUDE_ASM(criVmpv_GetAlphaInterface); // void *criVmpv_GetAlphaInterface()
-INCLUDE_ASM(criVmpv_CalcMovieHandleWorkSize); // unsigned int criVmpv_CalcMovieHandleWorkSize(unsigned int num)
-INCLUDE_ASM(criVmpv_SetupMovieHandleWork); // __int64 criVmpv_SetupMovieHandleWork(int, __int64, unsigned int)
-INCLUDE_ASM(criMvPly_SendDlgParams); // void criMvPly_SendDlgParams(int, __int64 *, int *)
-INCLUDE_ASM(criVmpv_CalcFrameInfo); // unsigned int *criVmpv_CalcFrameInfo(void *, __int64)
-INCLUDE_ASM(criVmpv_FlushReferencePictures); // __int64 criVmpv_FlushReferencePictures(unsigned __int64)
-INCLUDE_ASM(criVmpv_CheckVideoChunks); // __int64 criVmpv_CheckVideoChunks(__int64)
-INCLUDE_ASM(criVmpv_ReportDecodeError); // __int64 criVmpv_ReportDecodeError()
-INCLUDE_ASM(criMana_GetDecoderTable); // void *criMana_GetDecoderTable()
-INCLUDE_ASM(criVmpv_GetMemorySize); // __int64 criVmpv_GetMemorySize(__int64, _DWORD *, _DWORD *)
-INCLUDE_ASM(criVpdSwitch_Create); // void *criVpdSwitch_Create(struct _criheap_struct *heap, __int64 param)
-INCLUDE_ASM(criMana_SetDecodeState); // __int64 criMana_SetDecodeState(unsigned __int64, __int64, int)
-INCLUDE_ASM(criVmpv_SetVersionInfo); // void criVmpv_SetVersionInfo()
-INCLUDE_ASM(criVmpv_ClearVersionInfo); // void criVmpv_ClearVersionInfo()
-INCLUDE_ASM(criVpdSwitch_Destroy); // __int64 criVpdSwitch_Destroy(__int64)
-INCLUDE_ASM(criVmpv_GetChunkPool); // __int64 criVmpv_GetChunkPool(__int64)
-INCLUDE_ASM(criVpdSwitch_GetImageWidth); // __int64 criVpdSwitch_GetImageWidth(__int64)
-INCLUDE_ASM(criVmpv_UpdateDecodeState); // void criVmpv_UpdateDecodeState(__int64)
-INCLUDE_ASM(criVmpv_OutputFrame); // __int64 criVmpv_OutputFrame(__int64)
-INCLUDE_ASM(criVmpv_Reset); // __int64 criVmpv_Reset(__int64)
-INCLUDE_ASM(criVmpv_RequestFlush); // __int64 criVmpv_RequestFlush(unsigned __int64)
-INCLUDE_ASM(criVmpv_InitParam); // __int64 criVmpv_InitParam(unsigned __int64)
-INCLUDE_ASM(criVpdSwitch_GetImageHeight); // __int64 criVpdSwitch_GetImageHeight(__int64)
-INCLUDE_ASM(criVmpv_GetChunkCount); // unsigned __int64 criVmpv_GetChunkCount(__int64)
-INCLUDE_ASM(criVmpv_GetFrameInfo); // __int64 criVmpv_GetFrameInfo(__int64, __int64)
-INCLUDE_ASM(criVmpv_CopyYuvBuffer); // __int64 criVmpv_CopyYuvBuffer(__int64, char **, __int64)
-INCLUDE_ASM(criVmpv_ReceiveFrameInfo); // __int64 criVmpv_ReceiveFrameInfo(__int64, __int64)
-INCLUDE_ASM(criVmpv_FindFrameChunk); // void criVmpv_FindFrameChunk(__int64, _QWORD *)
-INCLUDE_ASM(criVmpv_SetPlaneSize); // __int64 criVmpv_SetPlaneSize(unsigned __int64, int, int)
-INCLUDE_ASM(criVmpv_SetPlaneBuffers); // __int64 criVmpv_SetPlaneBuffers(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criVmpv_SetWorkBuffers); // __int64 criVmpv_SetWorkBuffers(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criVmpv_PopFrameIndex); // __int64 criVmpv_PopFrameIndex(_DWORD *)
-INCLUDE_ASM(criVmpv_FillFrameBuffer); // void criVmpv_FillFrameBuffer(__int64, unsigned int)
-INCLUDE_ASM(criVmpv_ScanVideoChunks); // __int64 criVmpv_ScanVideoChunks(__int64)
-INCLUDE_ASM(criVmpv_FillFrameInfo); // void *criVmpv_FillFrameInfo(_DWORD *, __int64, __int64)
-INCLUDE_ASM(criVmpv_CalcMemoryLayout); // void criVmpv_CalcMemoryLayout(int *layout, _DWORD *config, int outputFormat)
-INCLUDE_ASM(criVmpv_SetupDecoder); // void criVmpv_SetupDecoder(__int64, __int64, __int64, unsigned int, unsigned int, unsigned __int64, unsigned int)
-INCLUDE_ASM(_ZN12CriVpdSwitchD1Ev); // void CriVpdSwitch::~CriVpdSwitch(_QWORD *this)
-INCLUDE_ASM(criVmpv_EventLoop); // void criVmpv_EventLoop(__int64)
-INCLUDE_ASM(_ZN12CriVpdSwitch7DestroyEv); // __int64 CriVpdSwitch::Destroy(_QWORD *this)
-INCLUDE_ASM(criVmpv_ParseFrameHeader); // void criVmpv_ParseFrameHeader(__int64, __int64, _QWORD *, __int64, __int64)
-INCLUDE_ASM(criVmpv_SetupDecoder_0); // bool criVmpv_SetupDecoder_0(__int64)
-INCLUDE_ASM(criMovieDecoderCore_FourceLinkVersionInfo); // void criMovieDecoderCore_FourceLinkVersionInfo()
-INCLUDE_ASM(MPVDELI_Init); // __int64 MPVDELI_Init()
-INCLUDE_ASM(MPV_CheckDelim); // __int64 MPV_CheckDelim(unsigned __int8 *)
-INCLUDE_ASM(MPV_SearchDelim); // __int64 MPV_SearchDelim(__int64, int, unsigned __int8)
-INCLUDE_ASM(MPVERR_Init); // void MPVERR_Init()
-INCLUDE_ASM(MPVERR_InitErrInf); // __int64 MPVERR_InitErrInf(unsigned __int64)
-INCLUDE_ASM(MPV_SetErrFunc); // __int64 MPV_SetErrFunc(__int64, void *, void *)
-INCLUDE_ASM(MPVERR_SetCode); // int MPVERR_SetCode(void *, int)
-INCLUDE_ASM(criVmpv_DecodePicture); // __int64 criVmpv_DecodePicture(__int64, __int64, __int64)
-INCLUDE_ASM(MPVFRM_Init); // void MPVFRM_Init()
-INCLUDE_ASM(MPV_RequestStop); // __int64 MPV_RequestStop(__int64)
-INCLUDE_ASM(MPVBDEC_Init); // __int64 MPVBDEC_Init(__int64)
-INCLUDE_ASM(MPVBDEC_StartFrame); // __int64 MPVBDEC_StartFrame(unsigned __int64)
-INCLUDE_ASM(criVmpv_DecodeCoeff); // __int64 criVmpv_DecodeCoeff(__int64, __int64)
-INCLUDE_ASM(criVmpv_DecodeSignedCoeff); // __int64 criVmpv_DecodeSignedCoeff(__int64, __int64)
-INCLUDE_ASM(criVmpv_ResetContext); // __int64 criVmpv_ResetContext(_DWORD *, __int64)
+INCLUDE_ASM(criVmpv_Initialize);
+INCLUDE_ASM(criVmpv_Finalize);
+INCLUDE_ASM(criVmpv_CalcVmpvWorkSize);
+INCLUDE_ASM(criVmpv_Create);
+INCLUDE_ASM(criVmpv_Destroy);
+INCLUDE_ASM(criVmpv_GetInputSj);
+INCLUDE_ASM(criVmpv_GetStatus);
+INCLUDE_ASM(criVmpv_Execute);
+INCLUDE_ASM(criVmpv_DecodeFrame);
+INCLUDE_ASM(criVmpv_SkipFrame);
+INCLUDE_ASM(criVmpv_Start);
+INCLUDE_ASM(criVmpv_RequestStop);
+INCLUDE_ASM(criVmpv_TerminateSupply);
+INCLUDE_ASM(criVmpv_GetNumPictureData);
+INCLUDE_ASM(criVmpv_GetNumDecPool);
+INCLUDE_ASM(criVmpv_GetNextFrameInfo);
+INCLUDE_ASM(criVmpv_CopyFrameYuvBuffers);
+INCLUDE_ASM(criVmpv_GetFramePointer);
+INCLUDE_ASM(criVmpv_ReleaseFramePointer);
+INCLUDE_ASM(criVmpv_GetVideoParameter);
+INCLUDE_ASM(criVmpv_GetOffsetConcatenated);
+INCLUDE_ASM(criVmpv_GetFramePoolInfo);
+INCLUDE_ASM(criVmpv_SetFramerate);
+INCLUDE_ASM(criVmpv_SetSeekPosition);
+INCLUDE_ASM(criVmpv_SetNotifyFoundHeader);
+INCLUDE_ASM(criVmpv_SetProcessorMask);
+INCLUDE_ASM(criVmpv_SetDlgPara);
+INCLUDE_ASM(criVmpv_SetDecryptCallback);
+INCLUDE_ASM(criVmpv_GetNextAlphaFrameInfo);
+INCLUDE_ASM(criVmpv_CopyAlphaFrameBuffers);
+INCLUDE_ASM(criVmpv_GetAlphaFramePointer);
+INCLUDE_ASM(criVmpv_ReleaseAlphaFramePointer);
+INCLUDE_ASM(criVmpv_GetInterface);
+INCLUDE_ASM(criVmpv_GetAlphaInterface);
+INCLUDE_ASM(criVmpv_CalcMovieHandleWorkSize);
+INCLUDE_ASM(criVmpv_SetupMovieHandleWork);
+INCLUDE_ASM(criMvPly_SendDlgParams);
+INCLUDE_ASM(criVmpv_CalcFrameInfo);
+INCLUDE_ASM(criVmpv_FlushReferencePictures);
+INCLUDE_ASM(criVmpv_CheckVideoChunks);
+INCLUDE_ASM(criVmpv_ReportDecodeError);
+INCLUDE_ASM(criMana_GetDecoderTable);
+INCLUDE_ASM(criVmpv_GetMemorySize);
+INCLUDE_ASM(criVpdSwitch_Create);
+INCLUDE_ASM(criMana_SetDecodeState);
+INCLUDE_ASM(criVmpv_SetVersionInfo);
+INCLUDE_ASM(criVmpv_ClearVersionInfo);
+INCLUDE_ASM(criVpdSwitch_Destroy);
+INCLUDE_ASM(criVmpv_GetChunkPool);
+INCLUDE_ASM(criVpdSwitch_GetImageWidth);
+INCLUDE_ASM(criVmpv_UpdateDecodeState);
+INCLUDE_ASM(criVmpv_OutputFrame);
+INCLUDE_ASM(criVmpv_Reset);
+INCLUDE_ASM(criVmpv_RequestFlush);
+INCLUDE_ASM(criVmpv_InitParam);
+INCLUDE_ASM(criVpdSwitch_GetImageHeight);
+INCLUDE_ASM(criVmpv_GetChunkCount);
+INCLUDE_ASM(criVmpv_GetFrameInfo);
+INCLUDE_ASM(criVmpv_CopyYuvBuffer);
+INCLUDE_ASM(criVmpv_ReceiveFrameInfo);
+INCLUDE_ASM(criVmpv_FindFrameChunk);
+INCLUDE_ASM(criVmpv_SetPlaneSize);
+INCLUDE_ASM(criVmpv_SetPlaneBuffers);
+INCLUDE_ASM(criVmpv_SetWorkBuffers);
+INCLUDE_ASM(criVmpv_PopFrameIndex);
+INCLUDE_ASM(criVmpv_FillFrameBuffer);
+INCLUDE_ASM(criVmpv_ScanVideoChunks);
+INCLUDE_ASM(criVmpv_FillFrameInfo);
+INCLUDE_ASM(criVmpv_CalcMemoryLayout);
+INCLUDE_ASM(criVmpv_SetupDecoder);
+INCLUDE_ASM(_ZN12CriVpdSwitchD1Ev);
+INCLUDE_ASM(criVmpv_EventLoop);
+INCLUDE_ASM(_ZN12CriVpdSwitch7DestroyEv);
+INCLUDE_ASM(criVmpv_ParseFrameHeader);
+INCLUDE_ASM(criVmpv_SetupDecoder_0);
+INCLUDE_ASM(criMovieDecoderCore_FourceLinkVersionInfo);
+INCLUDE_ASM(MPVDELI_Init);
+INCLUDE_ASM(MPV_CheckDelim);
+INCLUDE_ASM(MPV_SearchDelim);
+INCLUDE_ASM(MPVERR_Init);
+INCLUDE_ASM(MPVERR_InitErrInf);
+INCLUDE_ASM(MPV_SetErrFunc);
+INCLUDE_ASM(MPVERR_SetCode);
+INCLUDE_ASM(criVmpv_DecodePicture);
+INCLUDE_ASM(MPVFRM_Init);
+INCLUDE_ASM(MPV_RequestStop);
+INCLUDE_ASM(MPVBDEC_Init);
+INCLUDE_ASM(MPVBDEC_StartFrame);
+INCLUDE_ASM(criVmpv_DecodeCoeff);
+INCLUDE_ASM(criVmpv_DecodeSignedCoeff);
+INCLUDE_ASM(criVmpv_ResetContext);

@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbResult.h"
 
-INCLUDE_ASM(fclCombineLowSpreadUpdate); // void fclCombineLowSpreadUpdate(_fclCombineWork_t *pWork)
-INCLUDE_ASM(fclCombineSearchListStableSortByRace); // void fclCombineSearchListStableSortByRace(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(fclCombineSearchListMergeSortByRace); // void fclCombineSearchListMergeSortByRace(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fclCombineSearchListMergeInPlaceByRace); // void fclCombineSearchListMergeInPlaceByRace(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(fclCombineSearchListRotate); // __int64 fclCombineSearchListRotate(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCombineSearchListStableSortByLevel); // void fclCombineSearchListStableSortByLevel(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(fclCombineSearchListMergeSortByLevel); // void fclCombineSearchListMergeSortByLevel(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fclCombineSearchListMergeInPlaceByLevel); // void fclCombineSearchListMergeInPlaceByLevel(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(fclCmbMainListCheckInput); // __int64 fclCmbMainListCheckInput(gfdTask **a1, int a2)
-INCLUDE_ASM(fclCombineResultStartMessage); // __int64 fclCombineResultStartMessage(fclCmbSuggestClearWork *)
-INCLUDE_ASM(fclCombineResultSetSelectState); // __int64 fclCombineResultSetSelectState(fclCmbSuggestParam *)
-INCLUDE_ASM(fclCmbRootDrawSpreadPersonaSlot); // void fclCmbRootDrawSpreadPersonaSlot(int, int, datPersonaWork *, __int64, fclCmbRootSpreadTaskRef *, __int64, long double, long double, long double, long double, long double)
-INCLUDE_ASM(fclCombineResultInit); // void fclCombineResultInit(fclCombineResultDrawWork *, fclPersonaWork_s *pPsResult, void **psList, __int16 listNum)
-INCLUDE_ASM(fclCombineResultSetCursorPos); // void fclCombineResultSetCursorPos(fclCombineResultCursorWork *, int, int)
-INCLUDE_ASM(fclCombineResultUpdate); // void fclCombineResultUpdate(fclCombineResultTaskState *)
-INCLUDE_ASM(fclCombineSetSlotAData); // __n128 fclCombineSetSlotAData(__int64, fclCombineSlotAData *)
-INCLUDE_ASM(fclCombineSetSlotBData); // __n128 fclCombineSetSlotBData(__int64, fclCombineSlotBData *)
-INCLUDE_ASM(fclCombineResetSlotData); // __n128 fclCombineResetSlotData(fclCombineResultCursorWork *)
-INCLUDE_ASM(fclCmbSkillEffectInputUpdate); // __int64 fclCmbSkillEffectInputUpdate(fclCombineResultCursorWork *, fclCmbSkillEffectWork *)
-INCLUDE_ASM(fclCombineResultConfInit); // void fclCombineResultConfInit(fclCombineResultCursorWork *)
-INCLUDE_ASM(fclCombineResultConfUpdate); // void fclCombineResultConfUpdate(fclCombineConfWork *)
-INCLUDE_ASM(fclCombineResultNGUpdate); // __int64 fclCombineResultNGUpdate(gfdTask **a1)
-INCLUDE_ASM(fclCombineResultStart); // __int64 fclCombineResultStart(fclCombineResultCursorWork *)
-INCLUDE_ASM(fclCombineResultSetPersonaStatus); // void fclCombineResultSetPersonaStatus(fclCombineResultCursorWork *, int, char)
-INCLUDE_ASM(fclCombineResultStartLabelMove); // utlListNodeWork_s *fclCombineResultStartLabelMove(fclCombineResultCursorWork *, int, int)
-INCLUDE_ASM(fclCombineResultEnd); // __int64 fclCombineResultEnd(fclCombineResultWork *, char)
-INCLUDE_ASM(fclCombineKHelpDraw); // __int64 fclCombineKHelpDraw(fclCmbRootHelpWork *)
-INCLUDE_ASM(fclCombineResultSetFlagBit); // __int64 fclCombineResultSetFlagBit(fclCombineResultCursorWork *, char)
-INCLUDE_ASM(fclCombineResultDrawLabelText); // void fclCombineResultDrawLabelText(fclCombineResultCursorWork *, sprWork_s *, int, float *)
-INCLUDE_ASM(fclCmbRootCreateInputDokubou); // unsigned int *fclCmbRootCreateInputDokubou(fclCmbMenuInput *)
-INCLUDE_ASM(fclCmbRootCreateInputList); // unsigned int *fclCmbRootCreateInputList(fclCmbMenuInput *)
-INCLUDE_ASM(fclCmbGetTaskWork); // sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *a1)
-INCLUDE_ASM(fclCombineSetWorkArgs); // __int64 fclCombineSetWorkArgs(gfdTask *result, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclCmbRootGetListLayoutIndex); // __int64 fclCmbRootGetListLayoutIndex()
-INCLUDE_ASM(fclCombineRootSetHideFlag); // void fclCombineRootSetHideFlag(fclCombineRootFlagWork *, char)
-INCLUDE_ASM(fclCombineWorkSetHideFlag); // __int64 fclCombineWorkSetHideFlag(gfdTask *result, char a2)
+INCLUDE_ASM(fclCombineLowSpreadUpdate);
+INCLUDE_ASM(fclCombineSearchListStableSortByRace);
+INCLUDE_ASM(fclCombineSearchListMergeSortByRace);
+INCLUDE_ASM(fclCombineSearchListMergeInPlaceByRace);
+INCLUDE_ASM(fclCombineSearchListRotate);
+INCLUDE_ASM(fclCombineSearchListStableSortByLevel);
+INCLUDE_ASM(fclCombineSearchListMergeSortByLevel);
+INCLUDE_ASM(fclCombineSearchListMergeInPlaceByLevel);
+INCLUDE_ASM(fclCmbMainListCheckInput);
+INCLUDE_ASM(fclCombineResultStartMessage);
+INCLUDE_ASM(fclCombineResultSetSelectState);
+INCLUDE_ASM(fclCmbRootDrawSpreadPersonaSlot);
+INCLUDE_ASM(fclCombineResultInit);
+INCLUDE_ASM(fclCombineResultSetCursorPos);
+INCLUDE_ASM(fclCombineResultUpdate);
+INCLUDE_ASM(fclCombineSetSlotAData);
+INCLUDE_ASM(fclCombineSetSlotBData);
+INCLUDE_ASM(fclCombineResetSlotData);
+INCLUDE_ASM(fclCmbSkillEffectInputUpdate);
+INCLUDE_ASM(fclCombineResultConfInit);
+INCLUDE_ASM(fclCombineResultConfUpdate);
+INCLUDE_ASM(fclCombineResultNGUpdate);
+INCLUDE_ASM(fclCombineResultStart);
+INCLUDE_ASM(fclCombineResultSetPersonaStatus);
+INCLUDE_ASM(fclCombineResultStartLabelMove);
+INCLUDE_ASM(fclCombineResultEnd);
+INCLUDE_ASM(fclCombineKHelpDraw);
+INCLUDE_ASM(fclCombineResultSetFlagBit);
+INCLUDE_ASM(fclCombineResultDrawLabelText);
+INCLUDE_ASM(fclCmbRootCreateInputDokubou);
+INCLUDE_ASM(fclCmbRootCreateInputList);
+INCLUDE_ASM(fclCmbGetTaskWork);
+INCLUDE_ASM(fclCombineSetWorkArgs);
+INCLUDE_ASM(fclCmbRootGetListLayoutIndex);
+INCLUDE_ASM(fclCombineRootSetHideFlag);
+INCLUDE_ASM(fclCombineWorkSetHideFlag);

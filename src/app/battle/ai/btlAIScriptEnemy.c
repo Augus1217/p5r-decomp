@@ -1,41 +1,41 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAIScriptEnemy.h"
 
-INCLUDE_ASM(btlAIScript_BTL_ADD_SERIES); // __int64 btlAIScript_BTL_ADD_SERIES()
-INCLUDE_ASM(btlAIScript_BTL_GET_SERIES); // __int64 btlAIScript_BTL_GET_SERIES()
-INCLUDE_ASM(btlAIScript_BTL_REQ_ASSIST); // __int64 btlAIScript_BTL_REQ_ASSIST()
-INCLUDE_ASM(btlAIScript_BTL_REQ_ASSIST_SEQ); // __int64 btlAIScript_BTL_REQ_ASSIST_SEQ()
-INCLUDE_ASM(btlAIScript_BTL_CLS_ASSIST); // __int64 btlAIScript_BTL_CLS_ASSIST()
-INCLUDE_ASM(btlAIScript_BTL_SYNC_ASSIST); // __int64 btlAIScript_BTL_SYNC_ASSIST()
-INCLUDE_ASM(btlAIScript_BTL_GET_ASSIST_PC_ID); // __int64 btlAIScript_BTL_GET_ASSIST_PC_ID()
-INCLUDE_ASM(btlAIScript_BTL_BOSSSE_PLAY); // __int64 btlAIScript_BTL_BOSSSE_PLAY()
-INCLUDE_ASM(btlAIScript_BTL_MISSION_ADD); // __int64 btlAIScript_BTL_MISSION_ADD()
-INCLUDE_ASM(btlAIScript_BTL_MISSION_REMOVE); // __int64 btlAIScript_BTL_MISSION_REMOVE()
-INCLUDE_ASM(btlAIScript_BTL_LETTERBOX_IN); // __int64 btlAIScript_BTL_LETTERBOX_IN()
-INCLUDE_ASM(btlAIScript_BTL_LETTERBOX_OUT); // __int64 btlAIScript_BTL_LETTERBOX_OUT()
-INCLUDE_ASM(btlAIScript_BTL_GET_CURRENT_CHARAID); // __int64 btlAIScript_BTL_GET_CURRENT_CHARAID()
-INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_MODE); // __int64 btlAIScript_BTL_GET_CHALLENGE_MODE()
-INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_NUMBER); // __int64 btlAIScript_BTL_GET_CHALLENGE_NUMBER()
-INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_REWARD_TYPE); // __int64 btlAIScript_BTL_GET_CHALLENGE_REWARD_TYPE()
-INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_REWARD); // __int64 btlAIScript_BTL_GET_CHALLENGE_REWARD()
-INCLUDE_ASM(btlAIScript_BTL_GER_TALK_ABI_MEMBER_ID); // __int64 btlAIScript_BTL_GER_TALK_ABI_MEMBER_ID()
-INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_SAVE); // __int64 btlAIScript_BTL_ITEM_STORAGE_SAVE()
-INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_LOAD); // __int64 btlAIScript_BTL_ITEM_STORAGE_LOAD()
-INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_CLEAR); // __int64 btlAIScript_BTL_ITEM_STORAGE_CLEAR()
-INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_CHECK); // __int64 btlAIScript_BTL_ITEM_STORAGE_CHECK()
-INCLUDE_ASM(btlMulMatrix4); // float btlMulMatrix4(float *a1, _VmathMatrix4 *a2, float *a3)
-INCLUDE_ASM(btlSupportCreateKind3); // btl::support::SupportBase *btlSupportCreateKind3()
-INCLUDE_ASM(btlSupportCreateKind8); // __int64 btlSupportCreateKind8()
-INCLUDE_ASM(btlSupportCreateKind9); // btl::support::SupportBase *btlSupportCreateKind9()
-INCLUDE_ASM(btlSupportCreateKind0); // btl::support::SupportBase *btlSupportCreateKind0(__int64 a1)
-INCLUDE_ASM(_ZN11btlLinkListD1Ev); // void btlLinkList::~btlLinkList(btlSupportLinkList *)
-INCLUDE_ASM(_ZN15btlWideNodeListD1Ev); // void btlWideNodeList::~btlWideNodeList(btlSupportWideNodeList *)
-INCLUDE_ASM(_ZN11btlUnitListD0Ev); // void btlUnitList::~btlUnitList(btlUnitList *this)
-INCLUDE_ASM(btlCheckEncountTrap); // bool btlCheckEncountTrap(btl::Package *pPkg, btlNaviTalkPackageCheck *)
-INCLUDE_ASM(btlCheckEnemySpecial); // bool btlCheckEnemySpecial(btl::Package *pPkg, btl::Package *)
-INCLUDE_ASM(btlCheckEnemyListFlag1); // __int64 btlCheckEnemyListFlag1(__int64, btl::Package *)
-INCLUDE_ASM(btlCheckPlayerActionable); // __int64 btlCheckPlayerActionable(__int64, gameSupportMsgPackageView *)
-INCLUDE_ASM(btlEncountGetLevelRank); // __int64 btlEncountGetLevelRank(long double a1, __int64 a2, btl::Package *a3)
-INCLUDE_ASM(btlUnitCompareLevel); // __int64 btlUnitCompareLevel(_QWORD, datUnit *)
-INCLUDE_ASM(btlCountEnemyDead); // __int64 btlCountEnemyDead(__int64, btl::Package *)
-INCLUDE_ASM(btlCountEnemyAboveLevel); // unsigned int btlCountEnemyAboveLevel(btl::Package *pPkg, btlEncountChecker *)
+INCLUDE_ASM(btlAIScript_BTL_ADD_SERIES);
+INCLUDE_ASM(btlAIScript_BTL_GET_SERIES);
+INCLUDE_ASM(btlAIScript_BTL_REQ_ASSIST);
+INCLUDE_ASM(btlAIScript_BTL_REQ_ASSIST_SEQ);
+INCLUDE_ASM(btlAIScript_BTL_CLS_ASSIST);
+INCLUDE_ASM(btlAIScript_BTL_SYNC_ASSIST);
+INCLUDE_ASM(btlAIScript_BTL_GET_ASSIST_PC_ID);
+INCLUDE_ASM(btlAIScript_BTL_BOSSSE_PLAY);
+INCLUDE_ASM(btlAIScript_BTL_MISSION_ADD);
+INCLUDE_ASM(btlAIScript_BTL_MISSION_REMOVE);
+INCLUDE_ASM(btlAIScript_BTL_LETTERBOX_IN);
+INCLUDE_ASM(btlAIScript_BTL_LETTERBOX_OUT);
+INCLUDE_ASM(btlAIScript_BTL_GET_CURRENT_CHARAID);
+INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_MODE);
+INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_NUMBER);
+INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_REWARD_TYPE);
+INCLUDE_ASM(btlAIScript_BTL_GET_CHALLENGE_REWARD);
+INCLUDE_ASM(btlAIScript_BTL_GER_TALK_ABI_MEMBER_ID);
+INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_SAVE);
+INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_LOAD);
+INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_CLEAR);
+INCLUDE_ASM(btlAIScript_BTL_ITEM_STORAGE_CHECK);
+INCLUDE_ASM(btlMulMatrix4);
+INCLUDE_ASM(btlSupportCreateKind3);
+INCLUDE_ASM(btlSupportCreateKind8);
+INCLUDE_ASM(btlSupportCreateKind9);
+INCLUDE_ASM(btlSupportCreateKind0);
+INCLUDE_ASM(_ZN11btlLinkListD1Ev);
+INCLUDE_ASM(_ZN15btlWideNodeListD1Ev);
+INCLUDE_ASM(_ZN11btlUnitListD0Ev);
+INCLUDE_ASM(btlCheckEncountTrap);
+INCLUDE_ASM(btlCheckEnemySpecial);
+INCLUDE_ASM(btlCheckEnemyListFlag1);
+INCLUDE_ASM(btlCheckPlayerActionable);
+INCLUDE_ASM(btlEncountGetLevelRank);
+INCLUDE_ASM(btlUnitCompareLevel);
+INCLUDE_ASM(btlCountEnemyDead);
+INCLUDE_ASM(btlCountEnemyAboveLevel);

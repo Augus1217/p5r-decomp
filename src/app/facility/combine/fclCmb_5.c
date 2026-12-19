@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmb_5.h"
 
-INCLUDE_ASM(fclCmbStartScriptTarget); // gfdTask *fclCmbStartScriptTarget(fclCmbScriptTarget *, int)
-INCLUDE_ASM(fclCmbMenuListDraw); // __int64 fclCmbMenuListDraw(__int64, fclMenuListDraw *)
-INCLUDE_ASM(fclCmbGetCombineFlag); // __int64 fclCmbGetCombineFlag()
-INCLUDE_ASM(fclCmbMiscCheckPersonaFlagClear); // __int64 fclCmbMiscCheckPersonaFlagClear(__int64 a1)
-INCLUDE_ASM(fclCmbMiscCanCombine); // __int64 fclCmbMiscCanCombine(__int64 a1)
-INCLUDE_ASM(fclCmbFileTaskStart); // __int64 fclCmbFileTaskStart()
-INCLUDE_ASM(fclCmbMiscLoadTask); // __int64 fclCmbMiscLoadTask(gfdTask *a1)
-INCLUDE_ASM(fclCmbMiscUnloadTask); // __int64 fclCmbMiscUnloadTask(gfdTask *)
-INCLUDE_ASM(fclCmbTargetCheckReady); // bool fclCmbTargetCheckReady(fclTargetRef *)
-INCLUDE_ASM(fclCmbTargetGetSprite); // __int64 fclCmbTargetGetSprite(fclTargetRef *, int)
-INCLUDE_ASM(fclCmbTargetGetModel); // __int64 fclCmbTargetGetModel(fclTargetRef *, int)
-INCLUDE_ASM(fclTargetRefGetPak); // __int64 fclTargetRefGetPak(fclTargetRef *, int)
-INCLUDE_ASM(fclCmbMiscGetTargetPtr); // __int64 fclCmbMiscGetTargetPtr(fclTargetRef *, int)
-INCLUDE_ASM(fclCmbTargetGetPakFile); // __int64 fclCmbTargetGetPakFile(fclTargetRef *, int, char *)
-INCLUDE_ASM(fclCmbTargetSetSlotValue); // void fclCmbTargetSetSlotValue(fclTargetRef *, int, int)
-INCLUDE_ASM(fclCmbTargetGetSlotValue); // __int64 fclCmbTargetGetSlotValue(fclTargetRef *, int)
-INCLUDE_ASM(fclCmbRootTargetAdvance); // __int64 fclCmbRootTargetAdvance(fclTargetRef *)
-INCLUDE_ASM(fclCmbInputCheckButton); // __int64 fclCmbInputCheckButton(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclMenuGetInputEnable); // __int64 fclMenuGetInputEnable(__int64 a1)
-INCLUDE_ASM(fclMenuInputEnableTableClear); // void fclMenuInputEnableTableClear()
+INCLUDE_ASM(fclCmbStartScriptTarget);
+INCLUDE_ASM(fclCmbMenuListDraw);
+INCLUDE_ASM(fclCmbGetCombineFlag);
+INCLUDE_ASM(fclCmbMiscCheckPersonaFlagClear);
+INCLUDE_ASM(fclCmbMiscCanCombine);
+INCLUDE_ASM(fclCmbFileTaskStart);
+INCLUDE_ASM(fclCmbMiscLoadTask);
+INCLUDE_ASM(fclCmbMiscUnloadTask);
+INCLUDE_ASM(fclCmbTargetCheckReady);
+INCLUDE_ASM(fclCmbTargetGetSprite);
+INCLUDE_ASM(fclCmbTargetGetModel);
+INCLUDE_ASM(fclTargetRefGetPak);
+INCLUDE_ASM(fclCmbMiscGetTargetPtr);
+INCLUDE_ASM(fclCmbTargetGetPakFile);
+INCLUDE_ASM(fclCmbTargetSetSlotValue);
+INCLUDE_ASM(fclCmbTargetGetSlotValue);
+INCLUDE_ASM(fclCmbRootTargetAdvance);
+INCLUDE_ASM(fclCmbInputCheckButton);
+INCLUDE_ASM(fclMenuGetInputEnable);
+INCLUDE_ASM(fclMenuInputEnableTableClear);

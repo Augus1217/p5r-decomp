@@ -1,54 +1,54 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexCreateSessionSetting.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSettingC1Ev); // void nn::pia::nex::NexCreateSessionSetting::NexCreateSessionSetting(nn::pia::nex::NexCreateSessionSetting *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSettingD1Ev); // void nn::pia::nex::NexCreateSessionSetting::~NexCreateSessionSetting(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting7DestroyEv); // __int64 nn::pia::nex::NexCreateSessionSetting::Destroy(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting4CopyEl); // __int64 nn::pia::nex::NexCreateSessionSetting::Copy(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting5ResetEv); // void nn::pia::nex::NexCreateSessionSetting::Reset(nn::pia::nex::NexCreateSessionSetting *this)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession11SetGameModeEmi); // __int64 nn::pia::nex::NexMatchmakeSession::SetGameMode(unsigned __int64, int)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting11GetGameModeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetGameMode(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsSetGameModeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetGameMode(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetSessionTypeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetSessionType(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18IsAutoCloseSessionEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsAutoCloseSession(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetSessionTypeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetSessionType(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting28IsSetSessionMatchmakeKeywordEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetSessionMatchmakeKeyword(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting12GetAttributeEj); // __int64 nn::pia::nex::NexCreateSessionSetting::GetAttribute(nn::pia::nex::NexCreateSessionSetting *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14IsSetAttributeEj); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetAttribute(nn::pia::nex::NexCreateSessionSetting *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting18SetApplicationDataEPKvj); // nn::pia::Result nn::pia::nex::NexCreateSessionSetting::SetApplicationData(nn::pia::nex::NexCreateSessionSetting *this, void *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18GetApplicationDataEPvj); // nn::pia::Result nn::pia::nex::NexCreateSessionSetting::GetApplicationData(nn::pia::nex::NexCreateSessionSetting *this, void *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetApplicationDataSizeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetApplicationDataSize(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20IsSetApplicationDataEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetApplicationData(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetSessionUserPasswordEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetSessionUserPassword(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting24IsSetSessionUserPasswordEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetSessionUserPassword(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting26GetSessionMatchmakeKeywordEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetSessionMatchmakeKeyword(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting14SetOpenSessionEb); // _QWORD nn::pia::nex::NexCreateSessionSetting::SetOpenSession(nn::pia::nex::NexCreateSessionSetting *this, bool)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsOpenSessionEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsOpenSession(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetSelectionPriorityEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetSelectionPriority(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetSelectionPriorityEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetSelectionPriority(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetRatingValueEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetRatingValue(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetRatingValueEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetRatingValue(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16GetViolationRateEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetViolationRate(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18IsSetViolationRateEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetViolationRate(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetDisconnectionRateEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetDisconnectionRate(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetDisconnectionRateEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetDisconnectionRate(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting11GetUseGeoIpEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetUseGeoIp(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsSetUseGeoIpEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetUseGeoIp(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetCountryCodeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetCountryCode(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetCountryCodeEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetCountryCode(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetOverrideIpAddressEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetOverrideIpAddress(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetOverrideIpAddressEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetOverrideIpAddress(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting24IsSetScoreBasedParameterEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetScoreBasedParameter(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting27CopyApplicationDataToVectorEPv); // __int64 nn::pia::nex::NexCreateSessionSetting::CopyApplicationDataToVector(nn::pia::nex::NexCreateSessionSetting *this, void *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetExtraParticipantNumEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetExtraParticipantNum(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetCommunityIdEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetCommunityId(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetCommunityIdEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetCommunityId(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting25GetMatchmakeSessionOptionEv); // __int64 nn::pia::nex::NexCreateSessionSetting::GetMatchmakeSessionOption(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting27IsSetMatchmakeSessionOptionEv); // __int64 nn::pia::nex::NexCreateSessionSetting::IsSetMatchmakeSessionOption(nn::pia::nex::NexCreateSessionSetting *)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession14GetSearchEntryEj); // __int64 nn::pia::nex::NexMatchmakeSession::GetSearchEntry(nn::pia::nex::NexMatchmakeSession *this, unsigned int index)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession17GetAttributeEntryEj); // __int64 nn::pia::nex::NexMatchmakeSession::GetAttributeEntry(nn::pia::nex::NexMatchmakeSession *this, unsigned int index)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession14GetSearchCountEv); // unsigned int nn::pia::nex::NexMatchmakeSession::GetSearchCount(nn::pia::nex::NexMatchmakeSession *this)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession15GetSessionEntryEj); // __int64 nn::pia::nex::NexMatchmakeSession::GetSessionEntry(nn::pia::nex::NexMatchmakeSession *this, unsigned int index)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession16GetCriteriaEntryEj); // __int64 nn::pia::nex::NexMatchmakeSession::GetCriteriaEntry(nn::pia::nex::NexMatchmakeSession *this, unsigned int index)
-INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession15GetSessionCountEv); // unsigned int nn::pia::nex::NexMatchmakeSession::GetSessionCount(nn::pia::nex::NexMatchmakeSession *this)
-INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_1); // void _ZN2nn3pia6common4NoOpEv_1()
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSettingC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSettingD1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting4CopyEl);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting5ResetEv);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession11SetGameModeEmi);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting11GetGameModeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsSetGameModeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetSessionTypeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18IsAutoCloseSessionEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetSessionTypeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting28IsSetSessionMatchmakeKeywordEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting12GetAttributeEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14IsSetAttributeEj);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting18SetApplicationDataEPKvj);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18GetApplicationDataEPvj);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetApplicationDataSizeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20IsSetApplicationDataEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetSessionUserPasswordEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting24IsSetSessionUserPasswordEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting26GetSessionMatchmakeKeywordEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexCreateSessionSetting14SetOpenSessionEb);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsOpenSessionEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetSelectionPriorityEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetSelectionPriorityEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetRatingValueEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetRatingValueEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16GetViolationRateEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting18IsSetViolationRateEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetDisconnectionRateEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetDisconnectionRateEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting11GetUseGeoIpEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting13IsSetUseGeoIpEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetCountryCodeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetCountryCodeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting20GetOverrideIpAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22IsSetOverrideIpAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting24IsSetScoreBasedParameterEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting27CopyApplicationDataToVectorEPv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting22GetExtraParticipantNumEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting14GetCommunityIdEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting16IsSetCommunityIdEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting25GetMatchmakeSessionOptionEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexCreateSessionSetting27IsSetMatchmakeSessionOptionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession14GetSearchEntryEj);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession17GetAttributeEntryEj);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession14GetSearchCountEv);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession15GetSessionEntryEj);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession16GetCriteriaEntryEj);
+INCLUDE_ASM(_ZN2nn3pia3nex19NexMatchmakeSession15GetSessionCountEv);
+INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_1);

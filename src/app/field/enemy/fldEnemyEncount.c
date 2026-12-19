@@ -1,54 +1,54 @@
 #include "include_asm.h"
 #include "app/field/enemy/fldEnemyEncount.h"
 
-INCLUDE_ASM(fldEnemyEncountStartSingle); // __int64 fldEnemyEncountStartSingle(gfdTask *a1, fldEnemyEntry *entry, char a3)
-INCLUDE_ASM(fldEmyEncountStart); // gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script)
-INCLUDE_ASM(fldEmyEncountCommandStart); // gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldEmyEncountCommandUpdate); // __int64 fldEmyEncountCommandUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountWorkFree); // __int64 fldEnemyEncountWorkFree(gfdTask *)
-INCLUDE_ASM(fldEmyEncountUpdate); // __int64 fldEmyEncountUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldEmyEncountShutdown); // __int64 fldEmyEncountShutdown(gfdTask *)
-INCLUDE_ASM(fldPSAnimUpdate); // void fldPSAnimUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountUpdate); // void fldEnemyEncountUpdate(fldEnemyEncountTaskWork *)
-INCLUDE_ASM(initUpdate); // void initUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(chanceInitUpdate); // void chanceInitUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(chanceAtkUpdate); // void chanceAtkUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountUpdateChase); // gfdNode *fldEnemyEncountUpdateChase(fldEnemyEncountChase *)
-INCLUDE_ASM(chanceEffUpdate); // void chanceEffUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(chanceSyncUpdate); // void chanceSyncUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(normalInitUpdate); // gfdTask *normalInitUpdate(gfdTask *result)
-INCLUDE_ASM(normalAtkUpdate); // void normalAtkUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountStartEffect); // void fldEnemyEncountStartEffect(fldEnemyEncountEffect *)
-INCLUDE_ASM(normalSyncUpdate); // void normalSyncUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(pinchInitUpdate); // void pinchInitUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(pinchAtkUpdate); // void pinchAtkUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountWaitCamera); // __int64 fldEnemyEncountWaitCamera(fldEnemyEncountState *)
-INCLUDE_ASM(pinchSyncUpdate); // void pinchSyncUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountBattleEnd); // unsigned __int64 fldEnemyEncountBattleEnd(fldEnemyEncountBattle *)
-INCLUDE_ASM(killInitUpdate); // void killInitUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(killInitUpdate_0); // appResrcUnit *killInitUpdate_0(fldEnemyEncountKill *, float)
-INCLUDE_ASM(killSplashUpdate); // void killSplashUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(killOutUpdate); // void killOutUpdate(fldEmyEncWork_t *pWork, long double deltaTime)
-INCLUDE_ASM(killSyncUpdate); // void killSyncUpdate(fldEmyEncWork_t *pWork, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountCreatePanel); // gfdTask *fldEnemyEncountCreatePanel(fldEnemyEncountSearch *)
-INCLUDE_ASM(fldEnemyEncountWaitUpdate); // __int64 fldEnemyEncountWaitUpdate(fldEnemyEncountWait *)
-INCLUDE_ASM(fldEnemyEncountStartBattleCamera); // gfdTask *fldEnemyEncountStartBattleCamera(fldEnemyEncountBattleUnit *)
-INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate); // void fldEnemyEncountBattleSyncUpdate(fldEnemyEncountBattleSync *, float)
-INCLUDE_ASM(fldEnemyEncountStartBattleEffect); // void fldEnemyEncountStartBattleEffect(fldEnemyEncountStartEffectWork *)
-INCLUDE_ASM(fldEnemyEncountWarnUpdate); // void fldEnemyEncountWarnUpdate(fldEnemyEncountWarn *, float)
-INCLUDE_ASM(fldEnemyEncountReset); // __int64 fldEnemyEncountReset(fldEnemyEncountCtrl *)
-INCLUDE_ASM(fldEnemyEncountRadialBlurUpdate); // __int64 fldEnemyEncountRadialBlurUpdate(fldEnemyEncountBlur *, float)
-INCLUDE_ASM(fldEnemyEncountUpdateBattleStart); // void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *, float)
-INCLUDE_ASM(fldEnemyEncountBattleInitUpdate); // __int64 fldEnemyEncountBattleInitUpdate(fldEnemyEncountBattleInit *)
-INCLUDE_ASM(fldScnChangeLMapRender); // void fldScnChangeLMapRender(fldEnemyLMapChange *, int type, float deltaTime)
-INCLUDE_ASM(fldEnemyEncountPrepareBattle); // void fldEnemyEncountPrepareBattle(fldEnemyEncountPrepareWork *)
-INCLUDE_ASM(fldEnemyEncountFadeUpdate); // void fldEnemyEncountFadeUpdate(fldEnemyEncountFade *, float)
-INCLUDE_ASM(fldEnemyEncountFinish); // __int64 fldEnemyEncountFinish(fldEnemyEncountFinishWork *)
-INCLUDE_ASM(loadEPL); // void loadEPL(fldEmyEncWork_t *pWork, int type, gfdTask *parent)
-INCLUDE_ASM(fldEnemyEncountUpdateCount); // __int64 fldEnemyEncountUpdateCount(fldMainWork_t *)
-INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel); // void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *)
-INCLUDE_ASM(fldEmyFootStepCreate); // __int64 fldEmyFootStepCreate(gfdTask *a1)
-INCLUDE_ASM(fldEnemySoundUpdate); // __int64 fldEnemySoundUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldEmyFootStepShutdown); // __int64 fldEmyFootStepShutdown(gfdTask *)
-INCLUDE_ASM(fldLocalSetUnitSnd); // __int64 fldLocalSetUnitSnd(gfdTask *result, char a2)
-INCLUDE_ASM(fldEnemyGetSoundId); // __int64 fldEnemyGetSoundId(unsigned __int64 **unit)
+INCLUDE_ASM(fldEnemyEncountStartSingle);
+INCLUDE_ASM(fldEmyEncountStart);
+INCLUDE_ASM(fldEmyEncountCommandStart);
+INCLUDE_ASM(fldEmyEncountCommandUpdate);
+INCLUDE_ASM(fldEnemyEncountWorkFree);
+INCLUDE_ASM(fldEmyEncountUpdate);
+INCLUDE_ASM(fldEmyEncountShutdown);
+INCLUDE_ASM(fldPSAnimUpdate);
+INCLUDE_ASM(fldEnemyEncountUpdate);
+INCLUDE_ASM(initUpdate);
+INCLUDE_ASM(chanceInitUpdate);
+INCLUDE_ASM(chanceAtkUpdate);
+INCLUDE_ASM(fldEnemyEncountUpdateChase);
+INCLUDE_ASM(chanceEffUpdate);
+INCLUDE_ASM(chanceSyncUpdate);
+INCLUDE_ASM(normalInitUpdate);
+INCLUDE_ASM(normalAtkUpdate);
+INCLUDE_ASM(fldEnemyEncountStartEffect);
+INCLUDE_ASM(normalSyncUpdate);
+INCLUDE_ASM(pinchInitUpdate);
+INCLUDE_ASM(pinchAtkUpdate);
+INCLUDE_ASM(fldEnemyEncountWaitCamera);
+INCLUDE_ASM(pinchSyncUpdate);
+INCLUDE_ASM(fldEnemyEncountBattleEnd);
+INCLUDE_ASM(killInitUpdate);
+INCLUDE_ASM(killInitUpdate_0);
+INCLUDE_ASM(killSplashUpdate);
+INCLUDE_ASM(killOutUpdate);
+INCLUDE_ASM(killSyncUpdate);
+INCLUDE_ASM(fldEnemyEncountCreatePanel);
+INCLUDE_ASM(fldEnemyEncountWaitUpdate);
+INCLUDE_ASM(fldEnemyEncountStartBattleCamera);
+INCLUDE_ASM(fldEnemyEncountBattleSyncUpdate);
+INCLUDE_ASM(fldEnemyEncountStartBattleEffect);
+INCLUDE_ASM(fldEnemyEncountWarnUpdate);
+INCLUDE_ASM(fldEnemyEncountReset);
+INCLUDE_ASM(fldEnemyEncountRadialBlurUpdate);
+INCLUDE_ASM(fldEnemyEncountUpdateBattleStart);
+INCLUDE_ASM(fldEnemyEncountBattleInitUpdate);
+INCLUDE_ASM(fldScnChangeLMapRender);
+INCLUDE_ASM(fldEnemyEncountPrepareBattle);
+INCLUDE_ASM(fldEnemyEncountFadeUpdate);
+INCLUDE_ASM(fldEnemyEncountFinish);
+INCLUDE_ASM(loadEPL);
+INCLUDE_ASM(fldEnemyEncountUpdateCount);
+INCLUDE_ASM(fldEnemyEncountBlurUpdatePanel);
+INCLUDE_ASM(fldEmyFootStepCreate);
+INCLUDE_ASM(fldEnemySoundUpdate);
+INCLUDE_ASM(fldEmyFootStepShutdown);
+INCLUDE_ASM(fldLocalSetUnitSnd);
+INCLUDE_ASM(fldEnemyGetSoundId);

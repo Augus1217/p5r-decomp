@@ -1,36 +1,36 @@
 #include "include_asm.h"
 #include "app/community/cmmEvent.h"
 
-INCLUDE_ASM(cmmEventPoemInputSetup); // void cmmEventPoemInputSetup(btlEventCmdData *)
-INCLUDE_ASM(cmmEventTaskStart); // __int64 cmmEventTaskStart(gfdTask *a1, int a2, int a3, unsigned int a4)
-INCLUDE_ASM(cmmEventCheckTaskExist); // __int64 cmmEventCheckTaskExist()
-INCLUDE_ASM(royalCampCardTexUpdate); // __int64 royalCampCardTexUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(cmmEventTaskDrawNull); // __int64 cmmEventTaskDrawNull()
-INCLUDE_ASM(cmmEventTaskEnd); // __int64 cmmEventTaskEnd(gfdTask *)
-INCLUDE_ASM(cmmEventPoemTaskStart); // __int64 cmmEventPoemTaskStart(gfdTask *a1, unsigned int a2, signed int a3)
-INCLUDE_ASM(cmmEventPoemIsRunning); // __int64 cmmEventPoemIsRunning()
-INCLUDE_ASM(cmmEventPoemTaskUpdate); // __int64 cmmEventPoemTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(cmmEventPoemTaskDestroy); // __int64 cmmEventPoemTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmmEventPoemRequestFadeOut); // gfdTask *cmmEventPoemRequestFadeOut()
-INCLUDE_ASM(cmmEventPoemRequestStart); // gfdTask *cmmEventPoemRequestStart()
-INCLUDE_ASM(btlMainTaskSetFlag); // gfdTask *btlMainTaskSetFlag()
-INCLUDE_ASM(cmmTimeWarpStart); // __int64 cmmTimeWarpStart(gfdTask *a1, char a2, int a3, int a4, int a5, float a6)
-INCLUDE_ASM(cmmTimeWarpCheckExist); // __int64 cmmTimeWarpCheckExist()
-INCLUDE_ASM(cmmTimeWarpUpdate); // __int64 cmmTimeWarpUpdate(gfdTask *a1)
-INCLUDE_ASM(cmmTimeWarpDrawNull); // __int64 cmmTimeWarpDrawNull()
-INCLUDE_ASM(cmmMiscEndModelTask); // __int64 cmmMiscEndModelTask(gfdTask *)
-INCLUDE_ASM(cmmMiscStartEventIntrgIn); // __int64 cmmMiscStartEventIntrgIn(gfdTask *a1)
-INCLUDE_ASM(cmmMiscIsEventIntrgInActive); // __int64 cmmMiscIsEventIntrgInActive()
-INCLUDE_ASM(cmmTimeWarp2Update); // __int64 cmmTimeWarp2Update(gfdTask *a1)
-INCLUDE_ASM(cmmTimeWarp2DrawNull); // __int64 cmmTimeWarp2DrawNull()
-INCLUDE_ASM(cmmMiscEndEventIntrgIn); // __int64 cmmMiscEndEventIntrgIn(gfdTask *)
-INCLUDE_ASM(cmmEventOpenUpdate); // __int64 cmmEventOpenUpdate(cmmEventOpenWork *, void *, float, char *, unsigned int)
-INCLUDE_ASM(cmmEventRankUpUpdate); // __int64 cmmEventRankUpUpdate(cmmEventRankUpWork *, void *, float, char *, unsigned int)
-INCLUDE_ASM(cmmEventRankMaxUpdate); // __int64 cmmEventRankMaxUpdate(cmmEventOpenWork *, void *, float, char *, unsigned int)
-INCLUDE_ASM(cmmEventReverseUpdate); // __int64 cmmEventReverseUpdate(cmmEventReverseWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmmEventUprightUpdate); // __int64 cmmEventUprightUpdate(cmmEventUprightWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmmEventBrokenUpdate); // __int64 cmmEventBrokenUpdate(cmmEventBrokenWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmmEventOpenLongUpdate); // __int64 cmmEventOpenLongUpdate(cmmEventOpenLongWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(cmmEventUpdateEffectEnd); // __int64 cmmEventUpdateEffectEnd(cmmEventOpenWork *, void *, float, char *, unsigned int)
-INCLUDE_ASM(cmmEventUpdateEffectFlags); // __int64 cmmEventUpdateEffectFlags(cmmEventOpenWork *)
-INCLUDE_ASM(cmmEventUpdateKeyframe); // void cmmEventUpdateKeyframe(cmmEventKeyframe *, float)
+INCLUDE_ASM(cmmEventPoemInputSetup);
+INCLUDE_ASM(cmmEventTaskStart);
+INCLUDE_ASM(cmmEventCheckTaskExist);
+INCLUDE_ASM(royalCampCardTexUpdate);
+INCLUDE_ASM(cmmEventTaskDrawNull);
+INCLUDE_ASM(cmmEventTaskEnd);
+INCLUDE_ASM(cmmEventPoemTaskStart);
+INCLUDE_ASM(cmmEventPoemIsRunning);
+INCLUDE_ASM(cmmEventPoemTaskUpdate);
+INCLUDE_ASM(cmmEventPoemTaskDestroy);
+INCLUDE_ASM(cmmEventPoemRequestFadeOut);
+INCLUDE_ASM(cmmEventPoemRequestStart);
+INCLUDE_ASM(btlMainTaskSetFlag);
+INCLUDE_ASM(cmmTimeWarpStart);
+INCLUDE_ASM(cmmTimeWarpCheckExist);
+INCLUDE_ASM(cmmTimeWarpUpdate);
+INCLUDE_ASM(cmmTimeWarpDrawNull);
+INCLUDE_ASM(cmmMiscEndModelTask);
+INCLUDE_ASM(cmmMiscStartEventIntrgIn);
+INCLUDE_ASM(cmmMiscIsEventIntrgInActive);
+INCLUDE_ASM(cmmTimeWarp2Update);
+INCLUDE_ASM(cmmTimeWarp2DrawNull);
+INCLUDE_ASM(cmmMiscEndEventIntrgIn);
+INCLUDE_ASM(cmmEventOpenUpdate);
+INCLUDE_ASM(cmmEventRankUpUpdate);
+INCLUDE_ASM(cmmEventRankMaxUpdate);
+INCLUDE_ASM(cmmEventReverseUpdate);
+INCLUDE_ASM(cmmEventUprightUpdate);
+INCLUDE_ASM(cmmEventBrokenUpdate);
+INCLUDE_ASM(cmmEventOpenLongUpdate);
+INCLUDE_ASM(cmmEventUpdateEffectEnd);
+INCLUDE_ASM(cmmEventUpdateEffectFlags);
+INCLUDE_ASM(cmmEventUpdateKeyframe);

@@ -1,46 +1,46 @@
 #include "include_asm.h"
 #include "app/battle/btlSoundBoss.h"
 
-INCLUDE_ASM(btlSoundBattleBankCreate); // __int64 btlSoundBattleBankCreate(gfw::SmartPointer *)
-INCLUDE_ASM(btlRequestVoice); // __int64 btlRequestVoice(btlVoiceRequest *, __int64, __int64, int)
-INCLUDE_ASM(btlSoundBpCreate); // __int64 btlSoundBpCreate(gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl5voice5Enemy6CreateEP11datUnit_tag); // btlVoiceEnemyParam *btl::voice::Enemy::Create(gfw::SmartPointer *a1)
-INCLUDE_ASM(btlSoundBossBe0201Create); // __int64 btlSoundBossBe0201Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0210Create); // __int64 btlSoundBossBe0210Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0210CreateAlt); // __int64 btlSoundBossBe0210CreateAlt(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0213Create); // __int64 btlSoundBossBe0213Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0214Create); // __int64 btlSoundBossBe0214Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0218Create); // __int64 btlSoundBossBe0218Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBeCreateByUnitIdTable); // __int64 btlSoundBossBeCreateByUnitIdTable(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0221Create); // __int64 btlSoundBossBe0221Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0217Create); // __int64 btlSoundBossBe0217Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0219And0220Create); // __int64 btlSoundBossBe0219And0220Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0232Create); // __int64 btlSoundBossBe0232Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0228And0229Create); // __int64 btlSoundBossBe0228And0229Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBeCreateByUnitIdRemap); // __int64 btlSoundBossBeCreateByUnitIdRemap(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBeCreateByUnitId); // __int64 btlSoundBossBeCreateByUnitId(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBeCreateByUnitIdAlt); // __int64 btlSoundBossBeCreateByUnitIdAlt(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0239Create); // __int64 btlSoundBossBe0239Create(gfw::SmartPointer *)
-INCLUDE_ASM(btlSoundBossBeCreateByUnitIdMapped); // __int64 btlSoundBossBeCreateByUnitIdMapped(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0499Create); // __int64 btlSoundBossBe0499Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBe0502Create); // __int64 btlSoundBossBe0502Create(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate1); // __int64 btlSoundBossBankCreate1(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate2); // __int64 btlSoundBossBankCreate2(gfw::SmartPointer *)
-INCLUDE_ASM(btlSoundBossBankCreate3); // __int64 btlSoundBossBankCreate3(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate4); // __int64 btlSoundBossBankCreate4(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate5); // __int64 btlSoundBossBankCreate5(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate6); // __int64 btlSoundBossBankCreate6(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate7); // __int64 btlSoundBossBankCreate7(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate8); // __int64 btlSoundBossBankCreate8(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate9); // __int64 btlSoundBossBankCreate9(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate10); // __int64 btlSoundBossBankCreate10(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate11); // __int64 btlSoundBossBankCreate11(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate12); // __int64 btlSoundBossBankCreate12(gfw::SmartPointer *, long double)
-INCLUDE_ASM(btlSoundBossBankCreate13); // __int64 btlSoundBossBankCreate13(gfw::SmartPointer *)
-INCLUDE_ASM(btlResetVoiceSlots); // void btlResetVoiceSlots()
-INCLUDE_ASM(btlNoop); // void btlNoop()
-INCLUDE_ASM(btlMouthPlay); // bool btlMouthPlay(btlMouthUpdate *)
-INCLUDE_ASM(btlMouthIsPlaying); // bool btlMouthIsPlaying(btlMouthUpdate *)
-INCLUDE_ASM(btlUnitVoicePlay); // void btlUnitVoicePlay(btlVoiceObject *, btl::Package *, unsigned int, int)
-INCLUDE_ASM(btlMouthFadeOut); // void btlMouthFadeOut(btlMouthUpdate *, int slot, int)
-INCLUDE_ASM(btlMouthStop); // bool btlMouthStop(btlMouthUpdate *)
+INCLUDE_ASM(btlSoundBattleBankCreate);
+INCLUDE_ASM(btlRequestVoice);
+INCLUDE_ASM(btlSoundBpCreate);
+INCLUDE_ASM(_ZN3btl5voice5Enemy6CreateEP11datUnit_tag);
+INCLUDE_ASM(btlSoundBossBe0201Create);
+INCLUDE_ASM(btlSoundBossBe0210Create);
+INCLUDE_ASM(btlSoundBossBe0210CreateAlt);
+INCLUDE_ASM(btlSoundBossBe0213Create);
+INCLUDE_ASM(btlSoundBossBe0214Create);
+INCLUDE_ASM(btlSoundBossBe0218Create);
+INCLUDE_ASM(btlSoundBossBeCreateByUnitIdTable);
+INCLUDE_ASM(btlSoundBossBe0221Create);
+INCLUDE_ASM(btlSoundBossBe0217Create);
+INCLUDE_ASM(btlSoundBossBe0219And0220Create);
+INCLUDE_ASM(btlSoundBossBe0232Create);
+INCLUDE_ASM(btlSoundBossBe0228And0229Create);
+INCLUDE_ASM(btlSoundBossBeCreateByUnitIdRemap);
+INCLUDE_ASM(btlSoundBossBeCreateByUnitId);
+INCLUDE_ASM(btlSoundBossBeCreateByUnitIdAlt);
+INCLUDE_ASM(btlSoundBossBe0239Create);
+INCLUDE_ASM(btlSoundBossBeCreateByUnitIdMapped);
+INCLUDE_ASM(btlSoundBossBe0499Create);
+INCLUDE_ASM(btlSoundBossBe0502Create);
+INCLUDE_ASM(btlSoundBossBankCreate1);
+INCLUDE_ASM(btlSoundBossBankCreate2);
+INCLUDE_ASM(btlSoundBossBankCreate3);
+INCLUDE_ASM(btlSoundBossBankCreate4);
+INCLUDE_ASM(btlSoundBossBankCreate5);
+INCLUDE_ASM(btlSoundBossBankCreate6);
+INCLUDE_ASM(btlSoundBossBankCreate7);
+INCLUDE_ASM(btlSoundBossBankCreate8);
+INCLUDE_ASM(btlSoundBossBankCreate9);
+INCLUDE_ASM(btlSoundBossBankCreate10);
+INCLUDE_ASM(btlSoundBossBankCreate11);
+INCLUDE_ASM(btlSoundBossBankCreate12);
+INCLUDE_ASM(btlSoundBossBankCreate13);
+INCLUDE_ASM(btlResetVoiceSlots);
+INCLUDE_ASM(btlNoop);
+INCLUDE_ASM(btlMouthPlay);
+INCLUDE_ASM(btlMouthIsPlaying);
+INCLUDE_ASM(btlUnitVoicePlay);
+INCLUDE_ASM(btlMouthFadeOut);
+INCLUDE_ASM(btlMouthStop);

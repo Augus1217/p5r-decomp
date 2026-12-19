@@ -1,16 +1,16 @@
 #include "include_asm.h"
 #include "app/sample/appResrc.h"
 
-INCLUDE_ASM(appResrcTexDispStart); // __int64 appResrcTexDispStart(gfdTask *, int, int)
-INCLUDE_ASM(appResrcTexDispTaskUpdate); // __int64 appResrcTexDispTaskUpdate(gfdTask *)
-INCLUDE_ASM(appResrcTexDispTaskExit); // __int64 appResrcTexDispTaskExit(gfdTask *)
-INCLUDE_ASM(appResrcTexDispIsReady); // __int64 appResrcTexDispIsReady(__int64 a1)
-INCLUDE_ASM(appResrcTexDispFadeStart); // void appResrcTexDispFadeStart(_DWORD, int, int, int)
-INCLUDE_ASM(appResrcTexDispStartLowPriority); // void appResrcTexDispStartLowPriority(_DWORD, int, int, int)
-INCLUDE_ASM(appResrcTexDispFree); // void appResrcTexDispFree(_DWORD, int)
-INCLUDE_ASM(appResrcTexDispStartAt); // void appResrcTexDispStartAt(_DWORD, int, int)
-INCLUDE_ASM(appResrcTexDispMove); // void appResrcTexDispMove(int, int)
-INCLUDE_ASM(appResrcTexDispShakeUpdate); // void appResrcTexDispShakeUpdate(appResrcTexDispShake *)
-INCLUDE_ASM(appResrcTexDispRender); // void appResrcTexDispRender(__int64, appResrcTexDispRender_t *)
-INCLUDE_ASM(appResrcTexDispFreeTaskUpdate); // __int64 appResrcTexDispFreeTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(scrScriptProcessFreeWorkData); // __int64 scrScriptProcessFreeWorkData(gfdTask *)
+INCLUDE_ASM(appResrcTexDispStart);
+INCLUDE_ASM(appResrcTexDispTaskUpdate);
+INCLUDE_ASM(appResrcTexDispTaskExit);
+INCLUDE_ASM(appResrcTexDispIsReady);
+INCLUDE_ASM(appResrcTexDispFadeStart);
+INCLUDE_ASM(appResrcTexDispStartLowPriority);
+INCLUDE_ASM(appResrcTexDispFree);
+INCLUDE_ASM(appResrcTexDispStartAt);
+INCLUDE_ASM(appResrcTexDispMove);
+INCLUDE_ASM(appResrcTexDispShakeUpdate);
+INCLUDE_ASM(appResrcTexDispRender);
+INCLUDE_ASM(appResrcTexDispFreeTaskUpdate);
+INCLUDE_ASM(scrScriptProcessFreeWorkData);

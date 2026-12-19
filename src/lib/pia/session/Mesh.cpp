@@ -1,68 +1,68 @@
 #include "include_asm.h"
 #include "lib/pia/session/Mesh.h"
 
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh13GetStationNumEv); // __int64 nn::pia::session::Mesh::GetStationNum(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh22MonitoringProcessStartENS2_16DisconnectReasonE); // void nn::pia::session::Mesh::MonitoringProcessStart(nn::pia::session::Mesh *this, nn::pia::session::Mesh::DisconnectReason a2)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh16DestroyMeshAsyncEv); // nn::pia::Result nn::pia::mesh::Mesh::DestroyMeshAsync(nn::pia::mesh::Mesh *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh22IsDestroyMeshCompletedEv); // __int64 nn::pia::session::Mesh::IsDestroyMeshCompleted(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh20GetDestroyMeshResultEv); // void __usercall nn::pia::mesh::Mesh::GetDestroyMeshResult(void *, nn::pia::mesh::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh26LeaveMeshWithHostMigrationEPNS0_6common11CallContextE); // nn::pia::Result nn::pia::session::Mesh::LeaveMeshWithHostMigration(nn::pia::session::Mesh *this, nn::pia::common::CallContext *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh22IsHostMigrationEnabledEv); // __int64 nn::pia::session::Mesh::IsHostMigrationEnabled(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh31LeaveMeshWithHostMigrationAsyncEv); // nn::pia::Result nn::pia::session::Mesh::LeaveMeshWithHostMigrationAsync(nn::pia::session::Mesh *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh37IsLeaveMeshWithHostMigrationCompletedEv); // __int64 nn::pia::session::Mesh::IsLeaveMeshWithHostMigrationCompleted(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh35GetLeaveMeshWithHostMigrationResultEv); // void __usercall nn::pia::mesh::Mesh::GetLeaveMeshWithHostMigrationResult(void *, nn::pia::mesh::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh17CheckApprovalJoinEPNS0_9transport7StationE); // __int64 nn::pia::session::Mesh::CheckApprovalJoin(nn::pia::session::Mesh *this, nn::pia::transport::Station *)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh21IsProcessingLeaveMeshEv); // __int64 nn::pia::session::Mesh::IsProcessingLeaveMesh(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh21GetUsableStationIndexEv); // __int64 nn::pia::session::Mesh::GetUsableStationIndex(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh9StartJoinEPNS0_9transport15StationLocationEPNS0_6common12AsyncContextE); // nn::pia::Result nn::pia::session::Mesh::StartJoin(nn::pia::session::Mesh *this, nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh14StartJoinAsyncEPNS0_9transport15StationLocationE); // nn::pia::Result nn::pia::session::Mesh::StartJoinAsync(nn::pia::session::Mesh *this, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh19IsJoinMeshCompletedEv); // __int64 nn::pia::session::Mesh::IsJoinMeshCompleted(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh17GetJoinMeshResultEv); // nn::pia::Result nn::pia::session::Mesh::GetJoinMeshResult(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh14CancelJoinMeshEv); // nn::pia::Result nn::pia::session::Mesh::CancelJoinMesh(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh9LeaveMeshEPNS0_6common11CallContextE); // nn::pia::Result nn::pia::session::Mesh::LeaveMesh(nn::pia::session::Mesh *this, nn::pia::common::CallContext *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh14LeaveMeshAsyncEv); // nn::pia::Result nn::pia::mesh::Mesh::LeaveMeshAsync(nn::pia::mesh::Mesh *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh20IsLeaveMeshCompletedEv); // __int64 nn::pia::session::Mesh::IsLeaveMeshCompleted(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh18GetLeaveMeshResultEv); // void __usercall nn::pia::mesh::Mesh::GetLeaveMeshResult(void *, nn::pia::mesh::Mesh *)
-INCLUDE_ASM(_ZNK2nn3pia4mesh4Mesh20CheckConnectionErrorEv); // void __usercall nn::pia::mesh::Mesh::CheckConnectionError(void *, nn::pia::mesh::Mesh *)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh19GetDisconnectReasonEv); // __int64 nn::pia::session::Mesh::GetDisconnectReason(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh14ContainsPeerIdEi); // __int64 nn::pia::session::Mesh::ContainsPeerId(__int64, int)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh10AddStationEj); // __int64 nn::pia::session::Mesh::AddStation(nn::pia::session::Mesh *this, unsigned int stationIndex)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh19GetHostStationIndexEv); // __int64 nn::pia::mesh::Mesh::GetHostStationIndex(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh19SetStationEventFlagEh); // __int64 nn::pia::session::Mesh::SetStationEventFlag(nn::pia::session::Mesh *this, unsigned __int8 stationIndex)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh18NotifyStationLeaveEv); // void nn::pia::session::Mesh::NotifyStationLeave(nn::pia::session::Mesh *this)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh20GetLocalStationIndexEv); // __int64 nn::pia::session::Mesh::GetLocalStationIndex(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh11SetFlagBitsEmh); // __int64 nn::pia::session::Mesh::SetFlagBits(unsigned __int64, unsigned __int8)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh6IsHostEv); // __int64 nn::pia::session::Mesh::IsHost(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh35RegisterJoiningMeshApprovalCallbackEPv); // nn::pia::session::Mesh *nn::pia::session::Mesh::RegisterJoiningMeshApprovalCallback(nn::pia::session::Mesh *this, void *a2)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh37UnregisterJoiningMeshApprovalCallbackEv); // void nn::pia::session::Mesh::UnregisterJoiningMeshApprovalCallback(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh41RegisterCheckHostCandidateRankingCallbackEl); // nn::pia::Result nn::pia::session::Mesh::RegisterCheckHostCandidateRankingCallback(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh43UnregisterCheckHostCandidateRankingCallbackEv); // void nn::pia::session::Mesh::UnregisterCheckHostCandidateRankingCallback(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh28RegisterGetSessionIdCallbackEPFjvE); // void nn::pia::session::Mesh::RegisterGetSessionIdCallback(nn::pia::session::Mesh *, void *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob16GetSyncClockTimeEv); // __int64 nn::pia::session::JoinMeshJob::GetSyncClockTime(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh20GetHostMigrationModeEv); // __int64 nn::pia::session::Mesh::GetHostMigrationMode(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh23SetHostMigrationStartedEb); // void nn::pia::session::Mesh::SetHostMigrationStarted(nn::pia::session::Mesh *, bool)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh22IsHostMigrationStartedEv); // __int64 nn::pia::session::Mesh::IsHostMigrationStarted(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService18SendMonitoringDataEh); // nn::pia::common::MonitoringService *nn::pia::common::MonitoringService::SendMonitoringData(nn::pia::common::MonitoringService *this, unsigned __int8 mode)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh24SetHostMigrationFinishedEb); // nn::pia::session::Mesh *nn::pia::session::Mesh::SetHostMigrationFinished(nn::pia::session::Mesh *this, bool finished)
-INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService16SetSendSuspendedEc); // __int64 nn::pia::common::MonitoringService::SetSendSuspended(nn::pia::common::MonitoringService *this, char suspended)
-INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService27SendMonitoringDataIfEnabledEv); // __int64 nn::pia::common::MonitoringService::SendMonitoringDataIfEnabled(nn::pia::common::MonitoringService *this)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh17MonitoringProcessENS2_16DisconnectReasonEh); // __int64 nn::pia::session::Mesh::MonitoringProcess(nn::pia::session::Mesh *this, nn::pia::session::Mesh::DisconnectReason, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh17ProcessingAtEndHMEv); // void nn::pia::session::Mesh::ProcessingAtEndHM(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh21RegisterEventListenerEPNS1_17MeshEventListenerE); // void nn::pia::session::Mesh::RegisterEventListener(nn::pia::session::Mesh *, nn::pia::session::MeshEventListener *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh23UnregisterEventListenerEv); // void nn::pia::session::Mesh::UnregisterEventListener(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh26GetValidStationIndexBitmapEv); // __int64 nn::pia::session::Mesh::GetValidStationIndexBitmap(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh15GetMeshProtocolEv); // __int64 nn::pia::session::Mesh::GetMeshProtocol(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh13SetFatalErrorENS2_16DisconnectReasonE); // __int64 nn::pia::session::Mesh::SetFatalError(nn::pia::session::Mesh *this, nn::pia::session::Mesh::DisconnectReason)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh16GetJoinMeshStateEv); // __int64 nn::pia::session::Mesh::GetJoinMeshState(nn::pia::session::Mesh *this)
-INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService14IsSendDisabledEv); // unsigned __int8 nn::pia::common::MonitoringService::IsSendDisabled(nn::pia::common::MonitoringService *this)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh25IsProcessingHostMigrationEv); // __int64 nn::pia::session::Mesh::IsProcessingHostMigration(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZNK2nn3pia4mesh4Mesh19IsProcessingKickoutEh); // __int64 nn::pia::mesh::Mesh::IsProcessingKickout(nn::pia::mesh::Mesh *this, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh8GetStateEv); // __int64 nn::pia::session::Mesh::GetState(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh14SetKickoutFlagEmc); // __int64 nn::pia::session::Mesh::SetKickoutFlag(unsigned __int64, char)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh22SetDenyJoinRequestFlagEmc); // __int64 nn::pia::session::Mesh::SetDenyJoinRequestFlag(unsigned __int64, char)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh32SetDenyJoinRequestByInvalidStateEb); // void nn::pia::session::Mesh::SetDenyJoinRequestByInvalidState(nn::pia::session::Mesh *, bool)
-INCLUDE_ASM(_ZNK2nn3pia7session4Mesh30IsPlayersCountedAsParticipantsEv); // __int64 nn::pia::session::Mesh::IsPlayersCountedAsParticipants(nn::pia::session::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh14GetStartupFlagEv); // __int64 nn::pia::session::Mesh::GetStartupFlag(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh20SetupLocalPlayerInfoEv); // nn::pia::Result nn::pia::session::Mesh::SetupLocalPlayerInfo(nn::pia::session::Mesh *this)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController17GetStringEncodingEPNS0_6common6StringE); // int nn::pia::session::MeshLayerController::GetStringEncoding(nn::pia::session::MeshLayerController *this, nn::pia::common::String *a2)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh19GetLocalPlayerCountEv); // unsigned __int8 nn::pia::session::Mesh::GetLocalPlayerCount(nn::pia::session::Mesh *this)
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh13GetStationNumEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh22MonitoringProcessStartENS2_16DisconnectReasonE);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh16DestroyMeshAsyncEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh22IsDestroyMeshCompletedEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh20GetDestroyMeshResultEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh26LeaveMeshWithHostMigrationEPNS0_6common11CallContextE);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh22IsHostMigrationEnabledEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh31LeaveMeshWithHostMigrationAsyncEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh37IsLeaveMeshWithHostMigrationCompletedEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh35GetLeaveMeshWithHostMigrationResultEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh17CheckApprovalJoinEPNS0_9transport7StationE);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh21IsProcessingLeaveMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh21GetUsableStationIndexEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh9StartJoinEPNS0_9transport15StationLocationEPNS0_6common12AsyncContextE);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh14StartJoinAsyncEPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh19IsJoinMeshCompletedEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh17GetJoinMeshResultEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh14CancelJoinMeshEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh9LeaveMeshEPNS0_6common11CallContextE);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh14LeaveMeshAsyncEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh20IsLeaveMeshCompletedEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh18GetLeaveMeshResultEv);
+INCLUDE_ASM(_ZNK2nn3pia4mesh4Mesh20CheckConnectionErrorEv);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh19GetDisconnectReasonEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh14ContainsPeerIdEi);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh10AddStationEj);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh19GetHostStationIndexEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh19SetStationEventFlagEh);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh18NotifyStationLeaveEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh20GetLocalStationIndexEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh11SetFlagBitsEmh);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh6IsHostEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh35RegisterJoiningMeshApprovalCallbackEPv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh37UnregisterJoiningMeshApprovalCallbackEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh41RegisterCheckHostCandidateRankingCallbackEl);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh43UnregisterCheckHostCandidateRankingCallbackEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh28RegisterGetSessionIdCallbackEPFjvE);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob16GetSyncClockTimeEv);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh20GetHostMigrationModeEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh23SetHostMigrationStartedEb);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh22IsHostMigrationStartedEv);
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService18SendMonitoringDataEh);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh24SetHostMigrationFinishedEb);
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService16SetSendSuspendedEc);
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService27SendMonitoringDataIfEnabledEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh17MonitoringProcessENS2_16DisconnectReasonEh);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh17ProcessingAtEndHMEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh21RegisterEventListenerEPNS1_17MeshEventListenerE);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh23UnregisterEventListenerEv);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh26GetValidStationIndexBitmapEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh15GetMeshProtocolEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh13SetFatalErrorENS2_16DisconnectReasonE);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh16GetJoinMeshStateEv);
+INCLUDE_ASM(_ZN2nn3pia6common17MonitoringService14IsSendDisabledEv);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh25IsProcessingHostMigrationEv);
+INCLUDE_ASM(_ZNK2nn3pia4mesh4Mesh19IsProcessingKickoutEh);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh8GetStateEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh14SetKickoutFlagEmc);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh22SetDenyJoinRequestFlagEmc);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh32SetDenyJoinRequestByInvalidStateEb);
+INCLUDE_ASM(_ZNK2nn3pia7session4Mesh30IsPlayersCountedAsParticipantsEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh14GetStartupFlagEv);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh20SetupLocalPlayerInfoEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController17GetStringEncodingEPNS0_6common6StringE);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh19GetLocalPlayerCountEv);

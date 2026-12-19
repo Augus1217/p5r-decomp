@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/field/fldBattle.h"
 
-INCLUDE_ASM(fldBattleStart); // gfdTask *fldBattleStart(gfdTask *parent, void *pData)
-INCLUDE_ASM(fldBattleUpdate); // __int64 fldBattleUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldBattleShutdown); // __int64 fldBattleShutdown(gfdTask *)
-INCLUDE_ASM(fldBattleCopyFlagBlock); // __n128 fldBattleCopyFlagBlock(fldBattleFlagHost *, __int64)
-INCLUDE_ASM(fldBattleSetFlagBit); // void fldBattleSetFlagBit(fldBattleFlagHost *, char)
-INCLUDE_ASM(fldBattleSetAtkFlag); // void fldBattleSetAtkFlag(fldBattleFlagTarget *)
-INCLUDE_ASM(fldBattleSetLockFlag); // void fldBattleSetLockFlag(fldBattleFlagHost *, char)
-INCLUDE_ASM(fldBattleSetEndFlag); // __int64 fldBattleSetEndFlag(fldBattleState *)
-INCLUDE_ASM(fldBtlEndEffCreate); // gfdTask *fldBtlEndEffCreate(unsigned __int8 *a1)
-INCLUDE_ASM(swapScene); // __int64 swapScene(fldBattleFlagHost *, long double a2)
-INCLUDE_ASM(fldBtlEndEffShutdown); // void fldBtlEndEffShutdown(gfdTask *id)
-INCLUDE_ASM(fldBtlEndEffStart); // void fldBtlEndEffStart()
-INCLUDE_ASM(fldBtlEndEffCheckReady); // char fldBtlEndEffCheckReady()
-INCLUDE_ASM(fldLocalSetupWaitUpdate); // __int64 fldLocalSetupWaitUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(btlGetFieldInfoValue); // __int64 btlGetFieldInfoValue()
-INCLUDE_ASM(btlEncountGetInfoField10); // __int64 btlEncountGetInfoField10()
-INCLUDE_ASM(btlEncountGetInfoField11); // __int64 btlEncountGetInfoField11()
-INCLUDE_ASM(btlEncountGetInfoField11Copy); // __int64 btlEncountGetInfoField11Copy()
-INCLUDE_ASM(btlEncountGetInfoField12); // __int64 btlEncountGetInfoField12()
+INCLUDE_ASM(fldBattleStart);
+INCLUDE_ASM(fldBattleUpdate);
+INCLUDE_ASM(fldBattleShutdown);
+INCLUDE_ASM(fldBattleCopyFlagBlock);
+INCLUDE_ASM(fldBattleSetFlagBit);
+INCLUDE_ASM(fldBattleSetAtkFlag);
+INCLUDE_ASM(fldBattleSetLockFlag);
+INCLUDE_ASM(fldBattleSetEndFlag);
+INCLUDE_ASM(fldBtlEndEffCreate);
+INCLUDE_ASM(swapScene);
+INCLUDE_ASM(fldBtlEndEffShutdown);
+INCLUDE_ASM(fldBtlEndEffStart);
+INCLUDE_ASM(fldBtlEndEffCheckReady);
+INCLUDE_ASM(fldLocalSetupWaitUpdate);
+INCLUDE_ASM(btlGetFieldInfoValue);
+INCLUDE_ASM(btlEncountGetInfoField10);
+INCLUDE_ASM(btlEncountGetInfoField11);
+INCLUDE_ASM(btlEncountGetInfoField11Copy);
+INCLUDE_ASM(btlEncountGetInfoField12);

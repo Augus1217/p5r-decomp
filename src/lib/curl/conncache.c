@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/curl/conncache.h"
 
-INCLUDE_ASM(Curl_conncache_init); // int Curl_conncache_init(struct conncache *, int)
-INCLUDE_ASM(free_bundle_hash_entry); // void free_bundle_hash_entry(void *)
-INCLUDE_ASM(Curl_conncache_destroy); // void Curl_conncache_destroy(struct conncache *)
-INCLUDE_ASM(Curl_conncache_unlock); // void Curl_conncache_unlock(struct Curl_easy *)
-INCLUDE_ASM(Curl_conncache_size); // unsigned __int64 Curl_conncache_size(struct Curl_easy *)
-INCLUDE_ASM(Curl_conncache_bundle_size); // __int64 Curl_conncache_bundle_size(struct Curl_easy **a1)
-INCLUDE_ASM(Curl_conncache_find_bundle); // connectbundle *Curl_conncache_find_bundle(connectdata *, conncache *)
-INCLUDE_ASM(Curl_bundle_key_string); // __int64 Curl_bundle_key_string(__int64 a1, char *a2)
-INCLUDE_ASM(Curl_conncache_add_conn); // int Curl_conncache_add_conn(conncache *, connectdata *)
-INCLUDE_ASM(Curl_bundle_destroy); // void Curl_bundle_destroy(connectbundle *)
-INCLUDE_ASM(Curl_conncache_remove_conn); // curl_hash_element *Curl_conncache_remove_conn(curl_hash_element *result, _QWORD *a2, char a3)
-INCLUDE_ASM(Curl_bundle_remove_conn); // curl_llist *Curl_bundle_remove_conn(__int64 a1, __int64 a2)
-INCLUDE_ASM(Curl_conncache_foreach); // __int64 Curl_conncache_foreach(struct Curl_easy *a1, struct curl_hash *a2, __int64 a3, unsigned int (*a4)(__int64, __int64))
-INCLUDE_ASM(Curl_conncache_return_conn); // bool Curl_conncache_return_conn(struct Curl_easy **a1)
-INCLUDE_ASM(Curl_conncache_extract_oldest); // struct Curl_easy **Curl_conncache_extract_oldest(struct Curl_easy *a1)
-INCLUDE_ASM(Curl_conncache_extract_bundle); // _QWORD *Curl_conncache_extract_bundle(__int64 a1, __int64 a2)
-INCLUDE_ASM(Curl_conncache_close_all_connections); // void Curl_conncache_close_all_connections(struct conncache *)
-INCLUDE_ASM(Curl_conncache_find_first_connection); // connectdata *Curl_conncache_find_first_connection(conncache *)
-INCLUDE_ASM(Curl_conn_clear_bundle); // void Curl_conn_clear_bundle(__int64 a1, __int64 a2)
+INCLUDE_ASM(Curl_conncache_init);
+INCLUDE_ASM(free_bundle_hash_entry);
+INCLUDE_ASM(Curl_conncache_destroy);
+INCLUDE_ASM(Curl_conncache_unlock);
+INCLUDE_ASM(Curl_conncache_size);
+INCLUDE_ASM(Curl_conncache_bundle_size);
+INCLUDE_ASM(Curl_conncache_find_bundle);
+INCLUDE_ASM(Curl_bundle_key_string);
+INCLUDE_ASM(Curl_conncache_add_conn);
+INCLUDE_ASM(Curl_bundle_destroy);
+INCLUDE_ASM(Curl_conncache_remove_conn);
+INCLUDE_ASM(Curl_bundle_remove_conn);
+INCLUDE_ASM(Curl_conncache_foreach);
+INCLUDE_ASM(Curl_conncache_return_conn);
+INCLUDE_ASM(Curl_conncache_extract_oldest);
+INCLUDE_ASM(Curl_conncache_extract_bundle);
+INCLUDE_ASM(Curl_conncache_close_all_connections);
+INCLUDE_ASM(Curl_conncache_find_first_connection);
+INCLUDE_ASM(Curl_conn_clear_bundle);

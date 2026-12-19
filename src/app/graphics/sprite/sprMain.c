@@ -1,120 +1,120 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMain.h"
 
-INCLUDE_ASM(sprMainIsHandleValid); // __int64 sprMainIsHandleValid(__int64 a1)
-INCLUDE_ASM(sprMainGetFileName); // __int64 sprMainGetFileName(__int64 a1)
-INCLUDE_ASM(sprMainGetFileInfo); // sub_CD58B0_ret_t *sprMainGetFileInfo(unsigned int a1)
-INCLUDE_ASM(sprMainFindSpriteHandle); // __int64 sprMainFindSpriteHandle(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprMainGetSpriteEntry); // __int64 sprMainGetSpriteEntry(_QWORD *a1, _QWORD *a2, _QWORD *a3, unsigned int a4, int a5)
-INCLUDE_ASM(sprCreateHandleFromPath); // sprWork_s *sprCreateHandleFromPath(char *a_strFilePath)
-INCLUDE_ASM(sprMainCreateHandle); // sprMainList *sprMainCreateHandle(__int64 path)
-INCLUDE_ASM(sprCreateHandleFromData); // sprWork_s *sprCreateHandleFromData(char *a_strFileName, void *a_pFileData, unsigned int a_FileSize)
-INCLUDE_ASM(sprCreateHandleClone); // sprWork_s *sprCreateHandleClone(sprWork_s *a_hSpriteSrc)
-INCLUDE_ASM(sprMainListIsEmpty); // bool sprMainListIsEmpty(sprMainSpriteListNode *)
-INCLUDE_ASM(sprDestroyHandle__); // void sprDestroyHandle__(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprMainCheckHandleReady); // __int64 sprMainCheckHandleReady(sprWork_s *)
-INCLUDE_ASM(sprMainGetSpriteId); // __int64 sprMainGetSpriteId(sprMainSprite *)
-INCLUDE_ASM(sprMainGetSpriteIdFromIndex); // __int64 sprMainGetSpriteIdFromIndex(sprMainSpriteList *, int)
-INCLUDE_ASM(sprGetSpriteIndexFromID); // __int64 sprGetSpriteIndexFromID(sprSpriteList *, int)
-INCLUDE_ASM(sprInitSpriteFromIndex); // char sprInitSpriteFromIndex(sprWork_s *a_hSprite, int a_SpriteIndex)
-INCLUDE_ASM(sprMainSelectSpriteReset); // __int64 sprMainSelectSpriteReset(sprWork_s *, int)
-INCLUDE_ASM(sprMainSelectSpriteById); // __int64 sprMainSelectSpriteById(sprSpriteList *, int)
-INCLUDE_ASM(sprGetSpriteID); // unsigned int sprGetSpriteID(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprGetResourceTexPosX); // float sprGetResourceTexPosX(sprMainSpriteInstance *)
-INCLUDE_ASM(sprGetResourceTexPosY); // float sprGetResourceTexPosY(sprMainSpriteInstance *)
-INCLUDE_ASM(sprGetResourceTexWidth); // float sprGetResourceTexWidth(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprMainGetResourceWidth); // long double sprMainGetResourceWidth(sprWork_s *, int)
-INCLUDE_ASM(sprMainGetSpriteInfo); // fldIconEntry *sprMainGetSpriteInfo(fldIconEntry *result, sprMainSpriteInfo *)
-INCLUDE_ASM(sprMainGetResourceTexPosZ); // float sprMainGetResourceTexPosZ(sprPanelQuickRoadmapSprA *)
-INCLUDE_ASM(sprMainGetPanelResourceWidth); // long double sprMainGetPanelResourceWidth(sprPanelQuickRoadmapSprB *, int)
-INCLUDE_ASM(sprMainNoop); // void sprMainNoop()
-INCLUDE_ASM(sprMainSelectSpriteNoResult); // float sprMainSelectSpriteNoResult(sprSpriteList *, int)
-INCLUDE_ASM(sprGetResourceTexHeight); // float sprGetResourceTexHeight(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprGetResourceScrPosX); // float sprGetResourceScrPosX(sprMainSpriteInstance *)
-INCLUDE_ASM(sprGetResourceScrPosY); // float sprGetResourceScrPosY(sprMainSpriteInstance *)
-INCLUDE_ASM(sprMainGetResourceScrWidth); // float sprMainGetResourceScrWidth(sprMainSpriteInstance *)
-INCLUDE_ASM(sprMainGetResourceScrHeight); // float sprMainGetResourceScrHeight(sprMainSpriteInstance *)
-INCLUDE_ASM(sprGetTexPosX); // float sprGetTexPosX(sprMainSpriteInstance *)
-INCLUDE_ASM(sprSetTexPosX); // __int64 sprSetTexPosX(sprMainSpriteInstance *, float)
-INCLUDE_ASM(sprGetTexPosY); // float sprGetTexPosY(sprMainSpriteInstance *)
-INCLUDE_ASM(sprSetTexPosY); // __int64 sprSetTexPosY(sprMainSpriteInstance *, float)
-INCLUDE_ASM(sprGetTexWidth); // float sprGetTexWidth(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprSetTexWidth); // __int64 sprSetTexWidth(sprWork_s *, float)
-INCLUDE_ASM(sprGetTexHeight); // float sprGetTexHeight(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprSetTexHeight); // __int64 sprSetTexHeight(sprWork_s *, float)
-INCLUDE_ASM(sprGetTexUV); // float sprGetTexUV(sprWork_s *a_hSprite, unsigned int a_VertexIndex, unsigned int a_UVIndex)
-INCLUDE_ASM(sprGetScrPosX); // float sprGetScrPosX(sprMainSpriteInstance *)
-INCLUDE_ASM(sprGetScrPosY); // float sprGetScrPosY(sprMainSpriteInstance *)
-INCLUDE_ASM(sprSetRenderPrio); // char sprSetRenderPrio(sprWork_s *a_hSprite, unsigned int a_RenderPrio, char a_bRender3D)
-INCLUDE_ASM(sprMainSetBasePosAll); // __int64 sprMainSetBasePosAll(sprWork_s *, float, float)
-INCLUDE_ASM(sprMainSetVertexPos); // __int64 sprMainSetVertexPos(sprMainSpriteInstance *, float, float, float)
-INCLUDE_ASM(sprMainSetBasePos); // __int64 sprMainSetBasePos(sprWork_s *, float, float)
-INCLUDE_ASM(sprMainSetRotBasePosXY); // __int64 sprMainSetRotBasePosXY(sprMainSpriteInstance *, float, float)
-INCLUDE_ASM(sprSetBasePosXY); // char sprSetBasePosXY(sprWork_s *a_hSprite, float a_PosX, float a_PosY)
-INCLUDE_ASM(sprMainSetRotBase); // __int64 sprMainSetRotBase(sprMainSpriteInstance *, float, float, float)
-INCLUDE_ASM(sprMainSetRotBasePos); // __int64 sprMainSetRotBasePos(sprMainSpriteInstance *, float, float, float)
-INCLUDE_ASM(sprSetPosBasePosXY); // char sprSetPosBasePosXY(sprWork_s *a_hSprite, float a_PosX, float a_PosY)
-INCLUDE_ASM(sprMainGetVertexPosX); // float sprMainGetVertexPosX(sprMainSpriteInstance *, unsigned int)
-INCLUDE_ASM(sprMainGetVertexPosY); // float sprMainGetVertexPosY(sprMainSpriteInstance *, unsigned int)
-INCLUDE_ASM(sprMainGetCornerPosX); // float sprMainGetCornerPosX(sprMainSpriteInstance *, unsigned int)
-INCLUDE_ASM(sprMainGetCornerPosY); // float sprMainGetCornerPosY(sprMainSpriteInstance *, unsigned int)
-INCLUDE_ASM(sprSetPosX); // __int64 sprSetPosX(sprMainSpriteInstance *, float)
-INCLUDE_ASM(sprSetPosXY); // char sprSetPosXY(sprWork_s *a_hSprite, float a_PosX, float a_PosY)
-INCLUDE_ASM(sprSetPos); // char sprSetPos(sprWork_s *a_hSprite, float a_PosX, float a_PosY, float a_PosZ)
-INCLUDE_ASM(sprSetRotDegZ); // char sprSetRotDegZ(sprWork_s *a_hSprite, float a_RotDegZ)
-INCLUDE_ASM(sprSetRotDeg); // char sprSetRotDeg(sprWork_s *a_hSprite, float a_RotDegX, float a_RotDegY, float a_RotDegZ)
-INCLUDE_ASM(sprSetScrWidth); // __int64 sprSetScrWidth(sprWork_s *, unsigned int)
-INCLUDE_ASM(sprSetScrHeight); // __int64 sprSetScrHeight(sprWork_s *, unsigned int)
-INCLUDE_ASM(sprSetScaleRatio); // char sprSetScaleRatio(sprWork_s *a_hSprite, float a_ScaleRatioW, float a_ScaleRatioH)
-INCLUDE_ASM(sprSetVertexColor); // __int64 sprSetVertexColor(sprMainSpriteInstance *, _QWORD, gfdRGBA *)
-INCLUDE_ASM(sprInitSprite_0); // int *sprInitSprite_0(sprWork_s *, __int64)
-INCLUDE_ASM(_ZNK3gfw4Vec2miERKS0_); // int *gfw::Vec2::operator-(__int64 a1, unsigned int *a2)
-INCLUDE_ASM(sprSetRenderEnvFlag); // char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest)
-INCLUDE_ASM(sprMainSetFlipHorizontalFlag); // __int64 sprMainSetFlipHorizontalFlag(sprWork_s *, char)
-INCLUDE_ASM(sprSetFlipVerticalFlag); // __int64 sprSetFlipVerticalFlag(sprMainSpriteInstance *, char)
-INCLUDE_ASM(sprGetTexture); // gfdTexture *sprGetTexture(sprWork_s *a_hSprite)
-INCLUDE_ASM(sprInitSprite); // char sprInitSprite(sprWork_s *a_hSprite, unsigned int a_SpriteID)
-INCLUDE_ASM(sprMainSetSpriteParams); // void sprMainSetSpriteParams(sprSpriteList *, int, int, int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(j_sprMainSetSpriteParams); // void j_sprMainSetSpriteParams(void *a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(sprMainCheckRender3D); // __int64 sprMainCheckRender3D(sprMainSpriteInstance *)
-INCLUDE_ASM(sprMainGetHandleStretchLength); // __int64 sprMainGetHandleStretchLength(sprMainSpriteInstance *)
-INCLUDE_ASM(sprMainGetSpriteListResourceWidth); // long double sprMainGetSpriteListResourceWidth(sprSpriteList *, int)
-INCLUDE_ASM(sprMainGetSpriteListResourceHeight); // long double sprMainGetSpriteListResourceHeight(sprSpriteList *, int)
-INCLUDE_ASM(sprMainSetSpriteBlendMode); // __int64 sprMainSetSpriteBlendMode(sprWork_s *, int, int)
-INCLUDE_ASM(sprMainSetSpriteFilterMode); // __int64 sprMainSetSpriteFilterMode(sprSpriteList *, int, int)
-INCLUDE_ASM(sprMainSetSpriteOverlayColor); // __int64 sprMainSetSpriteOverlayColor(sprPanelQuickRoadmapSprB *, int, unsigned int)
-INCLUDE_ASM(sprMainSetSpriteBlendOp); // __int64 sprMainSetSpriteBlendOp(sprSpriteList *, int, int)
-INCLUDE_ASM(sprMainSetSpriteFlag); // __int64 sprMainSetSpriteFlag(sprPanelQuickRoadmapSprB *, int, int)
-INCLUDE_ASM(sprMainToggleSpriteFlagById); // __int64 sprMainToggleSpriteFlagById(sprPanelQuickRoadmapSprB *, int, int)
-INCLUDE_ASM(sprMainSetSpriteFlipById); // __int64 sprMainSetSpriteFlipById(sprPanelQuickRoadmapSprB *, int, char, char, char)
-INCLUDE_ASM(sprMainSpriteBatchCreate); // __int64 sprMainSpriteBatchCreate(__int64 a1)
-INCLUDE_ASM(sprMainSpriteBatchDestroy); // __int64 sprMainSpriteBatchDestroy(__int64 a1)
-INCLUDE_ASM(sprMainReleaseBuffers); // void sprMainReleaseBuffers(sprMainSpriteBufferSet *)
-INCLUDE_ASM(sprMainSpriteSetAttach); // void sprMainSpriteSetAttach(sprPanelSearchObjSpriteSet *, char)
-INCLUDE_ASM(sprMainSpriteSetMarkDirty); // void sprMainSpriteSetMarkDirty(_DWORD *)
-INCLUDE_ASM(sprMainSpriteBatchDraw); // void sprMainSpriteBatchDraw(sprPanelSearchObjSpriteBatch *)
-INCLUDE_ASM(sprMainSpriteBatchTransform); // void sprMainSpriteBatchTransform(sprPanelSearchObjSpriteBatch *, int, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float, float)
-INCLUDE_ASM(sprMainDrawSpriteThunk); // __int64 sprMainDrawSpriteThunk()
-INCLUDE_ASM(sprMainDrawSpriteBasicThunk); // __int64 sprMainDrawSpriteBasicThunk()
-INCLUDE_ASM(sprMainWorkDestroy); // void sprMainWorkDestroy(struct sprHandleFiles *a1)
-INCLUDE_ASM(j_sprMainSetSpriteParams_0); // void j_sprMainSetSpriteParams_0(void *a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(sprMainGetSpriteIdResourceWidth); // long double sprMainGetSpriteIdResourceWidth(sprMainScreenInfo *, int)
-INCLUDE_ASM(sprMainGetSpriteIdResourceHeight); // long double sprMainGetSpriteIdResourceHeight(sprMainScreenInfo *, int)
-INCLUDE_ASM(sprCreateHandleRef); // sprWork_s *sprCreateHandleRef(sprWork_s *a_hSpriteRef)
-INCLUDE_ASM(sprMainInitHandleSprites); // void sprMainInitHandleSprites(sprMainHandleSet *)
-INCLUDE_ASM(sprMainCopySpriteParams); // void sprMainCopySpriteParams(float *, sprMainSpriteCopySource *)
-INCLUDE_ASM(sprFileInfoDestroy); // void sprFileInfoDestroy(struct sprFileInfo *a1)
-INCLUDE_ASM(sprMainUpdateSpriteTransform); // __int64 sprMainUpdateSpriteTransform(int *a1)
-INCLUDE_ASM(sprMainCalcQuadVertices); // float *sprMainCalcQuadVertices(sprMainQuad *, sprMainVector3 *, sprMainVector3 *, sprMainMatrix *, __int16, float, float)
-INCLUDE_ASM(sprMainSyncSpriteParams); // void sprMainSyncSpriteParams(sprMainSpriteState *)
-INCLUDE_ASM(sprHandleFilesFree); // void sprHandleFilesFree(sprHandleFiles *)
-INCLUDE_ASM(sprMainSetSpriteColorAll); // __int64 sprMainSetSpriteColorAll(sprMainSpriteColorBlock *, int)
-INCLUDE_ASM(sprMainDrawSprite); // void sprMainDrawSprite(sprMainSpriteTexBlock *, _VmathMatrix4 *)
-INCLUDE_ASM(sprRenderSpriteCmd); // __int64 sprRenderSpriteCmd(sprMainQuad *, __int64, __int64, __int64)
-INCLUDE_ASM(sprBatchAddSprite); // void sprBatchAddSprite(sprBatch *, unsigned int, __int64, int)
-INCLUDE_ASM(sprMainCalcFitQuad); // float *sprMainCalcFitQuad(sprMainQuadHeader *, void *, float *, _DWORD *, char, float, float)
-INCLUDE_ASM(sprMainInitSpriteRender); // __int64 sprMainInitSpriteRender(__int64 a1)
-INCLUDE_ASM(sprOtAddSprite); // __int64 sprOtAddSprite(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprOtDrawSprite); // __int64 sprOtDrawSprite(__int64 a1, __int64 a2)
-INCLUDE_ASM(sprDrawSpriteAt); // void sprDrawSpriteAt(void *a1, int a2, int a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(sprDrawSpriteAtEx); // void sprDrawSpriteAtEx(void *a1, int a2, int a3, float a4, float a5, float a6, float a7, float a8)
+INCLUDE_ASM(sprMainIsHandleValid);
+INCLUDE_ASM(sprMainGetFileName);
+INCLUDE_ASM(sprMainGetFileInfo);
+INCLUDE_ASM(sprMainFindSpriteHandle);
+INCLUDE_ASM(sprMainGetSpriteEntry);
+INCLUDE_ASM(sprCreateHandleFromPath);
+INCLUDE_ASM(sprMainCreateHandle);
+INCLUDE_ASM(sprCreateHandleFromData);
+INCLUDE_ASM(sprCreateHandleClone);
+INCLUDE_ASM(sprMainListIsEmpty);
+INCLUDE_ASM(sprDestroyHandle__);
+INCLUDE_ASM(sprMainCheckHandleReady);
+INCLUDE_ASM(sprMainGetSpriteId);
+INCLUDE_ASM(sprMainGetSpriteIdFromIndex);
+INCLUDE_ASM(sprGetSpriteIndexFromID);
+INCLUDE_ASM(sprInitSpriteFromIndex);
+INCLUDE_ASM(sprMainSelectSpriteReset);
+INCLUDE_ASM(sprMainSelectSpriteById);
+INCLUDE_ASM(sprGetSpriteID);
+INCLUDE_ASM(sprGetResourceTexPosX);
+INCLUDE_ASM(sprGetResourceTexPosY);
+INCLUDE_ASM(sprGetResourceTexWidth);
+INCLUDE_ASM(sprMainGetResourceWidth);
+INCLUDE_ASM(sprMainGetSpriteInfo);
+INCLUDE_ASM(sprMainGetResourceTexPosZ);
+INCLUDE_ASM(sprMainGetPanelResourceWidth);
+INCLUDE_ASM(sprMainNoop);
+INCLUDE_ASM(sprMainSelectSpriteNoResult);
+INCLUDE_ASM(sprGetResourceTexHeight);
+INCLUDE_ASM(sprGetResourceScrPosX);
+INCLUDE_ASM(sprGetResourceScrPosY);
+INCLUDE_ASM(sprMainGetResourceScrWidth);
+INCLUDE_ASM(sprMainGetResourceScrHeight);
+INCLUDE_ASM(sprGetTexPosX);
+INCLUDE_ASM(sprSetTexPosX);
+INCLUDE_ASM(sprGetTexPosY);
+INCLUDE_ASM(sprSetTexPosY);
+INCLUDE_ASM(sprGetTexWidth);
+INCLUDE_ASM(sprSetTexWidth);
+INCLUDE_ASM(sprGetTexHeight);
+INCLUDE_ASM(sprSetTexHeight);
+INCLUDE_ASM(sprGetTexUV);
+INCLUDE_ASM(sprGetScrPosX);
+INCLUDE_ASM(sprGetScrPosY);
+INCLUDE_ASM(sprSetRenderPrio);
+INCLUDE_ASM(sprMainSetBasePosAll);
+INCLUDE_ASM(sprMainSetVertexPos);
+INCLUDE_ASM(sprMainSetBasePos);
+INCLUDE_ASM(sprMainSetRotBasePosXY);
+INCLUDE_ASM(sprSetBasePosXY);
+INCLUDE_ASM(sprMainSetRotBase);
+INCLUDE_ASM(sprMainSetRotBasePos);
+INCLUDE_ASM(sprSetPosBasePosXY);
+INCLUDE_ASM(sprMainGetVertexPosX);
+INCLUDE_ASM(sprMainGetVertexPosY);
+INCLUDE_ASM(sprMainGetCornerPosX);
+INCLUDE_ASM(sprMainGetCornerPosY);
+INCLUDE_ASM(sprSetPosX);
+INCLUDE_ASM(sprSetPosXY);
+INCLUDE_ASM(sprSetPos);
+INCLUDE_ASM(sprSetRotDegZ);
+INCLUDE_ASM(sprSetRotDeg);
+INCLUDE_ASM(sprSetScrWidth);
+INCLUDE_ASM(sprSetScrHeight);
+INCLUDE_ASM(sprSetScaleRatio);
+INCLUDE_ASM(sprSetVertexColor);
+INCLUDE_ASM(sprInitSprite_0);
+INCLUDE_ASM(_ZNK3gfw4Vec2miERKS0_);
+INCLUDE_ASM(sprSetRenderEnvFlag);
+INCLUDE_ASM(sprMainSetFlipHorizontalFlag);
+INCLUDE_ASM(sprSetFlipVerticalFlag);
+INCLUDE_ASM(sprGetTexture);
+INCLUDE_ASM(sprInitSprite);
+INCLUDE_ASM(sprMainSetSpriteParams);
+INCLUDE_ASM(j_sprMainSetSpriteParams);
+INCLUDE_ASM(sprMainCheckRender3D);
+INCLUDE_ASM(sprMainGetHandleStretchLength);
+INCLUDE_ASM(sprMainGetSpriteListResourceWidth);
+INCLUDE_ASM(sprMainGetSpriteListResourceHeight);
+INCLUDE_ASM(sprMainSetSpriteBlendMode);
+INCLUDE_ASM(sprMainSetSpriteFilterMode);
+INCLUDE_ASM(sprMainSetSpriteOverlayColor);
+INCLUDE_ASM(sprMainSetSpriteBlendOp);
+INCLUDE_ASM(sprMainSetSpriteFlag);
+INCLUDE_ASM(sprMainToggleSpriteFlagById);
+INCLUDE_ASM(sprMainSetSpriteFlipById);
+INCLUDE_ASM(sprMainSpriteBatchCreate);
+INCLUDE_ASM(sprMainSpriteBatchDestroy);
+INCLUDE_ASM(sprMainReleaseBuffers);
+INCLUDE_ASM(sprMainSpriteSetAttach);
+INCLUDE_ASM(sprMainSpriteSetMarkDirty);
+INCLUDE_ASM(sprMainSpriteBatchDraw);
+INCLUDE_ASM(sprMainSpriteBatchTransform);
+INCLUDE_ASM(sprMainDrawSpriteThunk);
+INCLUDE_ASM(sprMainDrawSpriteBasicThunk);
+INCLUDE_ASM(sprMainWorkDestroy);
+INCLUDE_ASM(j_sprMainSetSpriteParams_0);
+INCLUDE_ASM(sprMainGetSpriteIdResourceWidth);
+INCLUDE_ASM(sprMainGetSpriteIdResourceHeight);
+INCLUDE_ASM(sprCreateHandleRef);
+INCLUDE_ASM(sprMainInitHandleSprites);
+INCLUDE_ASM(sprMainCopySpriteParams);
+INCLUDE_ASM(sprFileInfoDestroy);
+INCLUDE_ASM(sprMainUpdateSpriteTransform);
+INCLUDE_ASM(sprMainCalcQuadVertices);
+INCLUDE_ASM(sprMainSyncSpriteParams);
+INCLUDE_ASM(sprHandleFilesFree);
+INCLUDE_ASM(sprMainSetSpriteColorAll);
+INCLUDE_ASM(sprMainDrawSprite);
+INCLUDE_ASM(sprRenderSpriteCmd);
+INCLUDE_ASM(sprBatchAddSprite);
+INCLUDE_ASM(sprMainCalcFitQuad);
+INCLUDE_ASM(sprMainInitSpriteRender);
+INCLUDE_ASM(sprOtAddSprite);
+INCLUDE_ASM(sprOtDrawSprite);
+INCLUDE_ASM(sprDrawSpriteAt);
+INCLUDE_ASM(sprDrawSpriteAtEx);

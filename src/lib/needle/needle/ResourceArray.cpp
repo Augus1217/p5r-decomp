@@ -1,111 +1,111 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ResourceArray.h"
 
-INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag); // void hh::needle::PipelineStateBuild(needleDeviceTable *, needleSlotRef *)
-INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag); // unsigned __int64 *hh::needle::MergeStateMask(needleStageHeader *, needleStageInput *, __int64, needleStageDesc *)
-INCLUDE_ASM(_ZN2hh6needle20BuildStageStateFirstEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_Ptl); // unsigned int *hh::needle::BuildStageStateFirst(needleStateBuilder *, needleStateOutput *, unsigned int, _QWORD *, _QWORD *, _WORD *, __int64)
-INCLUDE_ASM(_ZN2hh6needle21BuildStageStateSecondEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_P24needleStageOffsetsPs_tagl); // unsigned int *hh::needle::BuildStageStateSecond(needleStateBuilder *, needleStateOutput *, unsigned int, _QWORD *, _QWORD *, needleStageOffsetsPs *, __int64)
-INCLUDE_ASM(_ZN2hh6needle20BuildStageStateThirdEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_P24needleStageOffsetsCs_tagl); // unsigned int *hh::needle::BuildStageStateThird(needleStateBuilder *, needleStateOutput *, unsigned int, _QWORD *, _QWORD *, needleStageOffsetsCs *, __int64)
-INCLUDE_ASM(_ZN2hh6needle16StateCacheLookupEP22needleStateContext_tagPmjS3_S3_h); // unsigned __int64 hh::needle::StateCacheLookup(needleStateContext *, unsigned __int64 *, unsigned int, unsigned __int64 *, unsigned __int64 *, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle16StateCacheInsertEP24needleStateHashCache_tagPmP25needleStateCacheEntry_tagj); // unsigned __int64 hh::needle::StateCacheInsert(needleStateHashCache *cache, _QWORD *outRef, needleStateCacheEntry *entry, unsigned int slot)
-INCLUDE_ASM(_ZN2hh6needle17StateObjectCreateEP26needleStateCacheHeader_tagP24needleStateCacheSlot_tagPl); // _QWORD *hh::needle::StateObjectCreate(needleStateCacheHeader *cache, needleStateCacheSlot *slot, __int64 *context)
-INCLUDE_ASM(_ZN2hh6needle14CopyParamBlockEP24needleStageSlotState_taglPl); // unsigned __int16 *hh::needle::CopyParamBlock(needleStageSlotState *, __int64, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle17GetParamBlockSizeEP24needleStageSlotState_tagPm); // unsigned __int64 hh::needle::GetParamBlockSize(needleStageSlotState *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle19UpdateStateRunFirstElP23needleStateRunFirst_tagPmPhS4_S3_S3_S3_P20needleStateScale_tag); // unsigned int *hh::needle::UpdateStateRunFirst(__int64, needleStateRunFirst *, _QWORD *, _BYTE *, _BYTE *, unsigned __int64 *, _QWORD *, _QWORD *, needleStateScale *)
-INCLUDE_ASM(_ZN2hh6needle20UpdateStateRunSecondElP24needleStateRunSecond_tagPmPhS4_S3_S3_S3_); // unsigned int *hh::needle::UpdateStateRunSecond(__int64, needleStateRunSecond *, _QWORD *, _BYTE *, _BYTE *, unsigned __int64 *, unsigned __int64 *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle19UpdateStateRunThirdElP23needleStateRunThird_tagPmPhS4_S3_S3_S3_); // unsigned int *hh::needle::UpdateStateRunThird(__int64, needleStateRunThird *, _QWORD *, _BYTE *, _BYTE *, unsigned __int64 *, _QWORD *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle24LookupSamplerStateCachedEP22needleSamplerCache_tagP23needleViewDescEntry_tag); // __int64 hh::needle::LookupSamplerStateCached(needleSamplerCache *cache, needleViewDescEntry *desc)
-INCLUDE_ASM(_ZN2hh6needle12ResizeBufferEP22needleContextTable_tagj); // __int64 hh::needle::ResizeBuffer(needleContextTable *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle17AllocParamBuffersEP19needleDrawState_tag); // __int64 hh::needle::AllocParamBuffers(needleDrawState *)
-INCLUDE_ASM(_ZN2hh6needle12InitRefArrayEPm); // _QWORD *hh::needle::InitRefArray(_QWORD *a1)
-INCLUDE_ASM(_ZN2hh6needle24ConstantBufferBuildBatchEP28needlePipelineStateCache_tagllPNS0_10HandlePairEllij); // _QWORD *hh::needle::ConstantBufferBuildBatch(needlePipelineStateCache *, __int64, __int64, hh::needle::HandlePair *, __int64, __int64, int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle24ConstantBufferCopyValuesEP24needleStageSlotState_taglPl); // unsigned __int16 *hh::needle::ConstantBufferCopyValues(needleStageSlotState *, __int64, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle21ConstantBufferGetSizeEP24needleStageSlotState_tagPm); // unsigned __int64 hh::needle::ConstantBufferGetSize(needleStageSlotState *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle20CopyParamBlockSharedEP24needleStageSlotState_taglPl); // unsigned __int16 *hh::needle::CopyParamBlockShared(needleStageSlotState *, __int64, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle19CalcMaxResourceSizeEP24needleStageSlotState_tagPm); // unsigned __int64 hh::needle::CalcMaxResourceSize(needleStageSlotState *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle16LookupTableBuildElPmPNS0_10HandlePairElP22needleShaderCounts_tag); // __int64 hh::needle::LookupTableBuild(__int64, _QWORD *, hh::needle::HandlePair *, __int64, needleShaderCounts *)
-INCLUDE_ASM(_ZN2hh6needle17LookupTableSearchEP25needleStageSetupState_tagP22needleStageContext_taglP22needleShaderLayout_tag); // int *hh::needle::LookupTableSearch(needleStageSetupState *, needleStageContext *, __int64, needleShaderLayout *)
-INCLUDE_ASM(_ZN2hh6needle15LookupTableSortEP26needleStageBuildResult_tagPNS0_10HandlePairEPmlS5_l); // void hh::needle::LookupTableSort(needleStageBuildResult *, hh::needle::HandlePair *, _QWORD *, __int64, _QWORD *, __int64)
-INCLUDE_ASM(_ZN2hh6needle16LookupTableResetEP21needleStageBuffer_tagP21needleStageOutput_tag); // __int64 hh::needle::LookupTableReset(needleStageBuffer *, needleStageOutput *)
-INCLUDE_ASM(_ZN2hh6needle15LookupTableFillEP19needleSlotTable_tagP22needleLookupSource_tagl); // _QWORD *hh::needle::LookupTableFill(needleSlotTable *, needleLookupSource *, __int64)
-INCLUDE_ASM(_ZN2hh6needle20LookupTableFillExtraElP21needleLookupExtra_tagPllP21needleLookupRange_tag); // __int64 hh::needle::LookupTableFillExtra(__int64, needleLookupExtra *, __int64 *, __int64, needleLookupRange *)
-INCLUDE_ASM(_ZN2hh6needle17LookupTableFinishEP15needleArena_tagPNS0_10HandlePairEjP22needleLookupSource_tag); // __int64 hh::needle::LookupTableFinish(needleArena *, hh::needle::HandlePair *, unsigned int, needleLookupSource *)
-INCLUDE_ASM(_ZN2hh6needle16LookupTableCountEP21needleLookupCount_tagP27needleLookupCountSource_tagP26needleLookupCountParam_tagP26needleLookupCountRange_tagh); // int *hh::needle::LookupTableCount(needleLookupCount *, needleLookupCountSource *, needleLookupCountParam *, needleLookupCountRange *, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle15LookupTableLinkElP26needleLookupLinkSource_tagljP19needleSlotTable_tagPNS0_10HandlePairEP25needleLookupLinkRange_tagh); // void hh::needle::LookupTableLink(__int64, needleLookupLinkSource *, __int64, unsigned int, needleSlotTable *, hh::needle::HandlePair *, needleLookupLinkRange *, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle16LookupTableMergeEP24needleStageSlotState_tagPm); // unsigned __int64 hh::needle::LookupTableMerge(needleStageSlotState *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle17WriteSlotCommandsEPjP19needleSlotTable_tagP20needleSlotRanges_tagh); // unsigned int *hh::needle::WriteSlotCommands(_DWORD *, needleSlotTable *, needleSlotRanges *, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle13ResourceTableD1Ev); // void hh::needle::ResourceTable::~ResourceTable(hh::needle::ResourceTable *)
-INCLUDE_ASM(_ZN2hh6needle12ImplDX11PassD1Ev); // __int64 hh::needle::ImplDX11Pass::~ImplDX11Pass(hh::needle::ImplDX11Pass *this)
-INCLUDE_ASM(_ZN2hh6needle18LookupTableGetSizeEiil); // int hh::needle::LookupTableGetSize(int, int, __int64)
-INCLUDE_ASM(_ZN2hh6needle19LookupTableGetEntryElP22needleLookupSource_tagP20needleShaderInfo_tag); // __int64 hh::needle::LookupTableGetEntry(__int64, needleLookupSource *, needleShaderInfo *)
-INCLUDE_ASM(_ZN2hh6needle14LookupTableAddEPtlPjS2_P22needleLookupSource_tagPi); // unsigned __int16 *hh::needle::LookupTableAdd(unsigned __int16 *, __int64, _DWORD *, _DWORD *, needleLookupSource *, int *)
-INCLUDE_ASM(_ZN2hh6needle21WriteSlotMaskCommandsEP19needleSlotRange_tagPjljj); // unsigned int *hh::needle::WriteSlotMaskCommands(needleSlotRange *, _DWORD *, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle17LookupTableRemoveEPj); // __int64 hh::needle::LookupTableRemove(unsigned int *a1)
-INCLUDE_ASM(needleGetThreadContext); // __int64 needleGetThreadContext()
-INCLUDE_ASM(needleSetThreadContext); // __int64 needleSetThreadContext(__int64)
-INCLUDE_ASM(_ZN2hh6needle15ResourcePointerC1Ev); // void hh::needle::ResourcePointer::ResourcePointer(hh::needle::ResourcePointer *this)
-INCLUDE_ASM(_ZN2hh6needle15ResourcePointerD1Ev); // void hh::needle::ResourcePointer::~ResourcePointer(hh::needle::ResourcePointer *)
-INCLUDE_ASM(needleInitTlsSlotsAndParams); // _QWORD *needleInitTlsSlotsAndParams()
-INCLUDE_ASM(_ZN2hh6needle16LookupTableClearEll); // __int64 hh::needle::LookupTableClear(__int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle15LookupTableCopyEPNS0_10HandlePairEP26needleLookupCopySource_tag); // __int64 hh::needle::LookupTableCopy(hh::needle::HandlePair *, needleLookupCopySource *)
-INCLUDE_ASM(_ZN2hh6needle16LookupTableSetupEP21needleLookupSetup_tagP27needleLookupSetupSource_tagPNS0_10HandlePairEli); // unsigned __int64 hh::needle::LookupTableSetup(needleLookupSetup *, needleLookupSetupSource *, hh::needle::HandlePair *, __int64, int)
-INCLUDE_ASM(needleRegisterRenderingPassHintParams); // __int64 needleRegisterRenderingPassHintParams()
-INCLUDE_ASM(_ZN2hh6needle13ResourceArrayC1Ev); // __int64 hh::needle::ResourceArray::ResourceArray(needleLinkedObject *)
-INCLUDE_ASM(_ZN2hh6needle13ResourceArrayD1Ev); // void hh::needle::ResourceArray::~ResourceArray(hh::needle::ResourceArray *)
-INCLUDE_ASM(_ZN2hh6needle13BufferReserveEPNS0_12ResourceListE); // __int64 hh::needle::BufferReserve(hh::needle::ResourceList *)
-INCLUDE_ASM(_ZN2hh6needle13ResourceArrayD0Ev); // __int64 hh::needle::ResourceArray::~ResourceArray(hh::needle::ResourceArray *)
-INCLUDE_ASM(_ZN2hh6needle14BufferAllocateEP16needleBuffer_tag); // __int64 hh::needle::BufferAllocate(needleBuffer *)
-INCLUDE_ASM(_ZN2hh6needle10BufferGrowEP24needleViewObjectDesc_tagPmP16needleBuffer_tag); // __int64 hh::needle::BufferGrow(needleViewObjectDesc *, _QWORD *, needleBuffer *)
-INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag); // __int64 hh::needle::ResourceSlotInit(needleScratchBufferInit *)
-INCLUDE_ASM(_ZN2hh6needle19ResourceSlotReleaseEP30needleScratchBufferRelease_tag); // unsigned __int64 *hh::needle::ResourceSlotRelease(needleScratchBufferRelease *)
-INCLUDE_ASM(_ZN2hh6needle23ResourceSlotTableAddRefElll); // __int64 hh::needle::ResourceSlotTableAddRef(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN2hh6needle13ResourceArray14QueryInterfaceEv); // __int64 hh::needle::ResourceArray::QueryInterface(hh::needle::ResourceArray *this)
-INCLUDE_ASM(_ZN2hh6needle22ResourceSlotTableAllocEP27needleResourceSlotTable_tag); // __int64 hh::needle::ResourceSlotTableAlloc(needleResourceSlotTable *)
-INCLUDE_ASM(needleRegisterRenderPassParam); // __int64 needleRegisterRenderPassParam()
-INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag); // _QWORD *hh::needle::RenderStateReset(needleRenderState *)
-INCLUDE_ASM(_ZN2hh6needle12ViewportInitEP18needleViewport_tagii); // __int64 hh::needle::ViewportInit(needleViewport *, int, int)
-INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag); // _QWORD *hh::needle::ClipRectReset(needleShaderStateKey *)
-INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc); // unsigned __int64 *hh::needle::ColorWriteMaskSet(unsigned __int64 *result, char a2, char a3, char a4, char a5)
-INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc); // unsigned __int64 *hh::needle::BlendStateSet(unsigned __int64 *result, char a2, char a3, char a4, char a5, char a6, char a7, char a8)
-INCLUDE_ASM(_ZN2hh6needle8CalcHashEP19needleHashBytes_tagl); // __int64 hh::needle::CalcHash(needleHashBytes *, __int64)
-INCLUDE_ASM(_ZN2hh6needle11ComputeHashEP19needleShaderKey_tagm); // unsigned int hh::needle::ComputeHash(needleShaderKey *data, unsigned __int64 size)
-INCLUDE_ASM(_ZN2hh6needle18GetParamBufferSizeEv); // __int64 hh::needle::GetParamBufferSize()
-INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc); // _QWORD *hh::needle::InitArena(needleBumpArena *arena, char isEmpty)
-INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc); // __int64 hh::needle::RenderStateCopy(needleResourceArena *, needleArenaParent *, char)
-INCLUDE_ASM(_ZN2hh6needle20RenderStateLinkClearEP19needleArenaView_tag); // __int64 *hh::needle::RenderStateLinkClear(needleArenaView *)
-INCLUDE_ASM(_ZN2hh6needle15RenderStateFreeEP25needleRenderStateNode_tag); // __int64 *hh::needle::RenderStateFree(needleRenderStateNode *)
-INCLUDE_ASM(_ZN2hh6needle9GrowArenaEP19needleBumpArena_tagm); // _DWORD *hh::needle::GrowArena(needleBumpArena *arena, unsigned __int64 size)
-INCLUDE_ASM(_ZN2hh6needle13PopSmallBlockEv); // _QWORD *hh::needle::PopSmallBlock()
-INCLUDE_ASM(_ZN2hh6needle13PoolFreeBlockEl); // void hh::needle::PoolFreeBlock(__int64)
-INCLUDE_ASM(_ZN2hh6needle22ConstantBufferPoolInitEj); // __int64 hh::needle::ConstantBufferPoolInit(unsigned int a1)
-INCLUDE_ASM(_ZN2hh6needle15FreeSmallBlocksEj); // __int64 hh::needle::FreeSmallBlocks(unsigned int count)
-INCLUDE_ASM(_ZN2hh6needle20VertexBufferPoolInitEj); // __int64 hh::needle::VertexBufferPoolInit(unsigned int a1)
-INCLUDE_ASM(_ZN2hh6needle15FreeLargeBlocksEj); // __int64 hh::needle::FreeLargeBlocks(unsigned int count)
-INCLUDE_ASM(_ZN2hh6needle15ChunkReaderInitEPNS0_10HandlePairEll); // _QWORD *hh::needle::ChunkReaderInit(hh::needle::HandlePair *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadChunkEPNS0_10HandlePairEPmS3_S3_); // __int64 hh::needle::ChunkReaderReadChunk(hh::needle::HandlePair *, _QWORD *, unsigned __int64 *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle16ReaderReadOffsetEPNS0_10HandlePairEPm); // __int64 hh::needle::ReaderReadOffset(hh::needle::HandlePair *reader, unsigned __int64 *outOffset)
-INCLUDE_ASM(_ZN2hh6needle16ReaderReadStringEPNS0_10HandlePairEPPKc); // __int64 hh::needle::ReaderReadString(hh::needle::HandlePair *reader, const char **outString)
-INCLUDE_ASM(_ZN2hh6needle16ReaderReadUInt32EPNS0_10HandlePairEPj); // __int64 hh::needle::ReaderReadUInt32(hh::needle::HandlePair *reader, unsigned int *outValue)
-INCLUDE_ASM(_ZN2hh6needle19ChunkReaderReadSizeEPNS0_10HandlePairEPm); // __int64 hh::needle::ChunkReaderReadSize(hh::needle::HandlePair *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadBlockEPNS0_10HandlePairEPmS3_); // __int64 hh::needle::ChunkReaderReadBlock(hh::needle::HandlePair *, _QWORD *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle14ReaderHasBytesEPNS0_10HandlePairEm); // bool hh::needle::ReaderHasBytes(hh::needle::HandlePair *reader, unsigned __int64 limit)
-INCLUDE_ASM(_ZN2hh6needle21FrameCommandQueuePushEP27needleFrameCommandQueue_tagll); // __int64 hh::needle::FrameCommandQueuePush(needleFrameCommandQueue *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle6AddRefEP14needleLock_tag); // __int64 hh::needle::AddRef(needleLock *pObject)
-INCLUDE_ASM(_ZN2hh6needle14UnlinkListNodeEP17needleRefBody_tag); // __int64 *hh::needle::UnlinkListNode(needleRefBody *)
-INCLUDE_ASM(_ZN2hh6needle14InsertListNodeEP18needleListHead_tagP18needleListNode_tag); // __int64 hh::needle::InsertListNode(needleListHead *, needleListNode *)
-INCLUDE_ASM(_ZN2hh6needle16HeapGetPlacementEll); // __int64 hh::needle::HeapGetPlacement(__int64 a1, __int64 a2)
-INCLUDE_ASM(needleAlloc16); // sub_1068590_ret_t *needleAlloc16(__int64)
-INCLUDE_ASM(needleFree); // __int64 needleFree(__int64 a1)
-INCLUDE_ASM(_ZN2hh6needle16HeapAllocCheckedEll); // needleAllocBlock *hh::needle::HeapAllocChecked(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN2hh6needle10FreeMemoryEl); // __int64 hh::needle::FreeMemory(__int64 a1)
-INCLUDE_ASM(_ZN2hh6needle13CountedBufferD1Ev); // void hh::needle::CountedBuffer::~CountedBuffer(hh::needle::CountedBuffer *this)
-INCLUDE_ASM(_ZN2hh6needle13CountedBufferD0Ev); // void hh::needle::CountedBuffer::~CountedBuffer(hh::needle::CountedBuffer *this)
-INCLUDE_ASM(_ZN2hh6needle15CreateRefHandleEl); // hh::needle::RsdxObject *hh::needle::CreateRefHandle(__int64 a1)
-INCLUDE_ASM(_ZN2hh6needle7RefBaseD1Ev); // void hh::needle::RefBase::~RefBase(hh::needle::RefBase *this)
-INCLUDE_ASM(_ZN2hh6needle13FindOrAddBlobEP19needleHashBytes_tagm); // _QWORD *hh::needle::FindOrAddBlob(needleHashBytes *a1, size_t a2)
-INCLUDE_ASM(_ZN2hh6needle7RefBase8FinalizeEv); // void hh::needle::RefBase::Finalize(hh::needle::RefBase *this)
-INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag); // __int64 hh::needle::ReleaseBlobEntry(needleCacheEntryRef *)
-INCLUDE_ASM(_ZN2hh6needle6HandleD1Ev); // void hh::needle::Handle::~Handle(hh::needle::Handle *this)
-INCLUDE_ASM(_ZN2hh6needle7RefBase7DestroyEv); // void hh::needle::RefBase::Destroy(hh::needle::RefBase *this)
-INCLUDE_ASM(_ZN2hh6needle7RefBaseD0Ev); // void hh::needle::RefBase::~RefBase(hh::needle::RefBase *this)
-INCLUDE_ASM(_ZN2hh6needle13FindOrAddNameEPhP23needleNamedParamKey_tag); // __int64 hh::needle::FindOrAddName(unsigned __int8 *, needleNamedParamKey *)
+INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
+INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle20BuildStageStateFirstEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_Ptl);
+INCLUDE_ASM(_ZN2hh6needle21BuildStageStateSecondEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_P24needleStageOffsetsPs_tagl);
+INCLUDE_ASM(_ZN2hh6needle20BuildStageStateThirdEP22needleStateBuilder_tagP21needleStateOutput_tagjPmS5_P24needleStageOffsetsCs_tagl);
+INCLUDE_ASM(_ZN2hh6needle16StateCacheLookupEP22needleStateContext_tagPmjS3_S3_h);
+INCLUDE_ASM(_ZN2hh6needle16StateCacheInsertEP24needleStateHashCache_tagPmP25needleStateCacheEntry_tagj);
+INCLUDE_ASM(_ZN2hh6needle17StateObjectCreateEP26needleStateCacheHeader_tagP24needleStateCacheSlot_tagPl);
+INCLUDE_ASM(_ZN2hh6needle14CopyParamBlockEP24needleStageSlotState_taglPl);
+INCLUDE_ASM(_ZN2hh6needle17GetParamBlockSizeEP24needleStageSlotState_tagPm);
+INCLUDE_ASM(_ZN2hh6needle19UpdateStateRunFirstElP23needleStateRunFirst_tagPmPhS4_S3_S3_S3_P20needleStateScale_tag);
+INCLUDE_ASM(_ZN2hh6needle20UpdateStateRunSecondElP24needleStateRunSecond_tagPmPhS4_S3_S3_S3_);
+INCLUDE_ASM(_ZN2hh6needle19UpdateStateRunThirdElP23needleStateRunThird_tagPmPhS4_S3_S3_S3_);
+INCLUDE_ASM(_ZN2hh6needle24LookupSamplerStateCachedEP22needleSamplerCache_tagP23needleViewDescEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle12ResizeBufferEP22needleContextTable_tagj);
+INCLUDE_ASM(_ZN2hh6needle17AllocParamBuffersEP19needleDrawState_tag);
+INCLUDE_ASM(_ZN2hh6needle12InitRefArrayEPm);
+INCLUDE_ASM(_ZN2hh6needle24ConstantBufferBuildBatchEP28needlePipelineStateCache_tagllPNS0_10HandlePairEllij);
+INCLUDE_ASM(_ZN2hh6needle24ConstantBufferCopyValuesEP24needleStageSlotState_taglPl);
+INCLUDE_ASM(_ZN2hh6needle21ConstantBufferGetSizeEP24needleStageSlotState_tagPm);
+INCLUDE_ASM(_ZN2hh6needle20CopyParamBlockSharedEP24needleStageSlotState_taglPl);
+INCLUDE_ASM(_ZN2hh6needle19CalcMaxResourceSizeEP24needleStageSlotState_tagPm);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableBuildElPmPNS0_10HandlePairElP22needleShaderCounts_tag);
+INCLUDE_ASM(_ZN2hh6needle17LookupTableSearchEP25needleStageSetupState_tagP22needleStageContext_taglP22needleShaderLayout_tag);
+INCLUDE_ASM(_ZN2hh6needle15LookupTableSortEP26needleStageBuildResult_tagPNS0_10HandlePairEPmlS5_l);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableResetEP21needleStageBuffer_tagP21needleStageOutput_tag);
+INCLUDE_ASM(_ZN2hh6needle15LookupTableFillEP19needleSlotTable_tagP22needleLookupSource_tagl);
+INCLUDE_ASM(_ZN2hh6needle20LookupTableFillExtraElP21needleLookupExtra_tagPllP21needleLookupRange_tag);
+INCLUDE_ASM(_ZN2hh6needle17LookupTableFinishEP15needleArena_tagPNS0_10HandlePairEjP22needleLookupSource_tag);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableCountEP21needleLookupCount_tagP27needleLookupCountSource_tagP26needleLookupCountParam_tagP26needleLookupCountRange_tagh);
+INCLUDE_ASM(_ZN2hh6needle15LookupTableLinkElP26needleLookupLinkSource_tagljP19needleSlotTable_tagPNS0_10HandlePairEP25needleLookupLinkRange_tagh);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableMergeEP24needleStageSlotState_tagPm);
+INCLUDE_ASM(_ZN2hh6needle17WriteSlotCommandsEPjP19needleSlotTable_tagP20needleSlotRanges_tagh);
+INCLUDE_ASM(_ZN2hh6needle13ResourceTableD1Ev);
+INCLUDE_ASM(_ZN2hh6needle12ImplDX11PassD1Ev);
+INCLUDE_ASM(_ZN2hh6needle18LookupTableGetSizeEiil);
+INCLUDE_ASM(_ZN2hh6needle19LookupTableGetEntryElP22needleLookupSource_tagP20needleShaderInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle14LookupTableAddEPtlPjS2_P22needleLookupSource_tagPi);
+INCLUDE_ASM(_ZN2hh6needle21WriteSlotMaskCommandsEP19needleSlotRange_tagPjljj);
+INCLUDE_ASM(_ZN2hh6needle17LookupTableRemoveEPj);
+INCLUDE_ASM(needleGetThreadContext);
+INCLUDE_ASM(needleSetThreadContext);
+INCLUDE_ASM(_ZN2hh6needle15ResourcePointerC1Ev);
+INCLUDE_ASM(_ZN2hh6needle15ResourcePointerD1Ev);
+INCLUDE_ASM(needleInitTlsSlotsAndParams);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableClearEll);
+INCLUDE_ASM(_ZN2hh6needle15LookupTableCopyEPNS0_10HandlePairEP26needleLookupCopySource_tag);
+INCLUDE_ASM(_ZN2hh6needle16LookupTableSetupEP21needleLookupSetup_tagP27needleLookupSetupSource_tagPNS0_10HandlePairEli);
+INCLUDE_ASM(needleRegisterRenderingPassHintParams);
+INCLUDE_ASM(_ZN2hh6needle13ResourceArrayC1Ev);
+INCLUDE_ASM(_ZN2hh6needle13ResourceArrayD1Ev);
+INCLUDE_ASM(_ZN2hh6needle13BufferReserveEPNS0_12ResourceListE);
+INCLUDE_ASM(_ZN2hh6needle13ResourceArrayD0Ev);
+INCLUDE_ASM(_ZN2hh6needle14BufferAllocateEP16needleBuffer_tag);
+INCLUDE_ASM(_ZN2hh6needle10BufferGrowEP24needleViewObjectDesc_tagPmP16needleBuffer_tag);
+INCLUDE_ASM(_ZN2hh6needle16ResourceSlotInitEP27needleScratchBufferInit_tag);
+INCLUDE_ASM(_ZN2hh6needle19ResourceSlotReleaseEP30needleScratchBufferRelease_tag);
+INCLUDE_ASM(_ZN2hh6needle23ResourceSlotTableAddRefElll);
+INCLUDE_ASM(_ZN2hh6needle13ResourceArray14QueryInterfaceEv);
+INCLUDE_ASM(_ZN2hh6needle22ResourceSlotTableAllocEP27needleResourceSlotTable_tag);
+INCLUDE_ASM(needleRegisterRenderPassParam);
+INCLUDE_ASM(_ZN2hh6needle16RenderStateResetEP21needleRenderState_tag);
+INCLUDE_ASM(_ZN2hh6needle12ViewportInitEP18needleViewport_tagii);
+INCLUDE_ASM(_ZN2hh6needle13ClipRectResetEP24needleShaderStateKey_tag);
+INCLUDE_ASM(_ZN2hh6needle17ColorWriteMaskSetEPmcccc);
+INCLUDE_ASM(_ZN2hh6needle13BlendStateSetEPmccccccc);
+INCLUDE_ASM(_ZN2hh6needle8CalcHashEP19needleHashBytes_tagl);
+INCLUDE_ASM(_ZN2hh6needle11ComputeHashEP19needleShaderKey_tagm);
+INCLUDE_ASM(_ZN2hh6needle18GetParamBufferSizeEv);
+INCLUDE_ASM(_ZN2hh6needle9InitArenaEP19needleBumpArena_tagc);
+INCLUDE_ASM(_ZN2hh6needle15RenderStateCopyEP23needleResourceArena_tagP21needleArenaParent_tagc);
+INCLUDE_ASM(_ZN2hh6needle20RenderStateLinkClearEP19needleArenaView_tag);
+INCLUDE_ASM(_ZN2hh6needle15RenderStateFreeEP25needleRenderStateNode_tag);
+INCLUDE_ASM(_ZN2hh6needle9GrowArenaEP19needleBumpArena_tagm);
+INCLUDE_ASM(_ZN2hh6needle13PopSmallBlockEv);
+INCLUDE_ASM(_ZN2hh6needle13PoolFreeBlockEl);
+INCLUDE_ASM(_ZN2hh6needle22ConstantBufferPoolInitEj);
+INCLUDE_ASM(_ZN2hh6needle15FreeSmallBlocksEj);
+INCLUDE_ASM(_ZN2hh6needle20VertexBufferPoolInitEj);
+INCLUDE_ASM(_ZN2hh6needle15FreeLargeBlocksEj);
+INCLUDE_ASM(_ZN2hh6needle15ChunkReaderInitEPNS0_10HandlePairEll);
+INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadChunkEPNS0_10HandlePairEPmS3_S3_);
+INCLUDE_ASM(_ZN2hh6needle16ReaderReadOffsetEPNS0_10HandlePairEPm);
+INCLUDE_ASM(_ZN2hh6needle16ReaderReadStringEPNS0_10HandlePairEPPKc);
+INCLUDE_ASM(_ZN2hh6needle16ReaderReadUInt32EPNS0_10HandlePairEPj);
+INCLUDE_ASM(_ZN2hh6needle19ChunkReaderReadSizeEPNS0_10HandlePairEPm);
+INCLUDE_ASM(_ZN2hh6needle20ChunkReaderReadBlockEPNS0_10HandlePairEPmS3_);
+INCLUDE_ASM(_ZN2hh6needle14ReaderHasBytesEPNS0_10HandlePairEm);
+INCLUDE_ASM(_ZN2hh6needle21FrameCommandQueuePushEP27needleFrameCommandQueue_tagll);
+INCLUDE_ASM(_ZN2hh6needle6AddRefEP14needleLock_tag);
+INCLUDE_ASM(_ZN2hh6needle14UnlinkListNodeEP17needleRefBody_tag);
+INCLUDE_ASM(_ZN2hh6needle14InsertListNodeEP18needleListHead_tagP18needleListNode_tag);
+INCLUDE_ASM(_ZN2hh6needle16HeapGetPlacementEll);
+INCLUDE_ASM(needleAlloc16);
+INCLUDE_ASM(needleFree);
+INCLUDE_ASM(_ZN2hh6needle16HeapAllocCheckedEll);
+INCLUDE_ASM(_ZN2hh6needle10FreeMemoryEl);
+INCLUDE_ASM(_ZN2hh6needle13CountedBufferD1Ev);
+INCLUDE_ASM(_ZN2hh6needle13CountedBufferD0Ev);
+INCLUDE_ASM(_ZN2hh6needle15CreateRefHandleEl);
+INCLUDE_ASM(_ZN2hh6needle7RefBaseD1Ev);
+INCLUDE_ASM(_ZN2hh6needle13FindOrAddBlobEP19needleHashBytes_tagm);
+INCLUDE_ASM(_ZN2hh6needle7RefBase8FinalizeEv);
+INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag);
+INCLUDE_ASM(_ZN2hh6needle6HandleD1Ev);
+INCLUDE_ASM(_ZN2hh6needle7RefBase7DestroyEv);
+INCLUDE_ASM(_ZN2hh6needle7RefBaseD0Ev);
+INCLUDE_ASM(_ZN2hh6needle13FindOrAddNameEPhP23needleNamedParamKey_tag);

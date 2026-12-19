@@ -1,85 +1,85 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelWire.h"
 
-INCLUDE_ASM(fldPanelDraw); // void fldPanelDraw(long double, __int64, fldPanelRender *)
-INCLUDE_ASM(fldPanelTipCreate); // sub_C4F740_ret_t *fldPanelTipCreate(gfdTask *)
-INCLUDE_ASM(fldPanelCoinUpdate); // __int64 fldPanelCoinUpdate(gfdTask *Flag, float a2)
-INCLUDE_ASM(fldPanelTipDestroy); // __int64 fldPanelTipDestroy(gfdTask *)
-INCLUDE_ASM(fldDataIsIdle); // __int64 fldDataIsIdle()
-INCLUDE_ASM(fldPanelCoinReset); // void fldPanelCoinReset()
-INCLUDE_ASM(fldPanelCoinSetEnable); // void fldPanelCoinSetEnable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelSetVisibleFlag_0); // void fldPanelSetVisibleFlag_0(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelApplyVisible); // void fldPanelApplyVisible(fldPanelCoin *, char)
-INCLUDE_ASM(fldPanelApplyEnable); // void fldPanelApplyEnable(fldPanelEnable *, char)
-INCLUDE_ASM(fldPanelSetReadyFlag); // void fldPanelSetReadyFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldDngCounterHudDraw); // void fldDngCounterHudDraw(__int64, fldDngCounterHudState *)
-INCLUDE_ASM(fldMenuRelease); // __int64 fldMenuRelease(fldMenu_t *menu)
-INCLUDE_ASM(fldMenuUpdateInput); // void fldMenuUpdateInput(unsigned int *, fldPanelToolWinMain *)
-INCLUDE_ASM(fldMenuBuildToolDetail); // __int64 fldMenuBuildToolDetail(fldMenu_t *menu)
-INCLUDE_ASM(btlMenuSetupToolWindow); // void btlMenuSetupToolWindow(fldMenu_t *a1)
-INCLUDE_ASM(fldMenuBuildSimple); // __int64 fldMenuBuildSimple(fldMenu_t *menu)
-INCLUDE_ASM(fldInputBindSwitchEntry); // __int64 fldInputBindSwitchEntry(fldPanelToolWinHeader *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldInputBindSwitchList); // __int64 fldInputBindSwitchList(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldInputListInitHelp); // __int64 fldInputListInitHelp(fldMenu_t *, __int64, __int64)
-INCLUDE_ASM(fldInputListInitRects); // __int64 fldInputListInitRects(fldMenu_t *, __int64, __int64)
-INCLUDE_ASM(fldPanelWireDrawMesh); // void fldPanelWireDrawMesh(__int64, __int64, signed int, __int64, int, int, __n128, float, float)
-INCLUDE_ASM(fldPanelSpriteGridDraw); // void fldPanelSpriteGridDraw(sprWork_s *, int, int, __int64, int, int, int, int, __n128, float, float, float)
-INCLUDE_ASM(datFontIconDrawRotated); // __int64 datFontIconDrawRotated(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6)
-INCLUDE_ASM(fldPanelToolWindowCreate); // __int64 fldPanelToolWindowCreate(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPanelToolWindowUpdate); // __int64 fldPanelToolWindowUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldPanelToolWindowDestroy); // void **fldPanelToolWindowDestroy(gfdTask *)
-INCLUDE_ASM(fldToolIsActive); // __int64 fldToolIsActive()
-INCLUDE_ASM(fldToolRequestEnd); // void fldToolRequestEnd()
-INCLUDE_ASM(fldToolEffectStart); // void fldToolEffectStart()
-INCLUDE_ASM(fldToolIsEnded); // __int64 fldToolIsEnded()
-INCLUDE_ASM(fldToolSetYesNoResult); // void fldToolSetYesNoResult(__int64)
-INCLUDE_ASM(fldElementIdZero); // __int64 fldElementIdZero()
-INCLUDE_ASM(fldItemIdGet); // __int64 fldItemIdGet()
-INCLUDE_ASM(fldItemCheckAvailable); // __int64 fldItemCheckAvailable()
-INCLUDE_ASM(fldCreateNumGet); // __int64 fldCreateNumGet()
-INCLUDE_ASM(fldItemCreate); // __int64 fldItemCreate()
-INCLUDE_ASM(scrScriptProcessGetToolAccount); // __int64 scrScriptProcessGetToolAccount()
-INCLUDE_ASM(scrScriptProcessSetToolDrawFlag); // void scrScriptProcessSetToolDrawFlag(__int64)
-INCLUDE_ASM(fldBonusNumRoll); // __int64 fldBonusNumRoll(__int64 tableId, __int64 slot)
-INCLUDE_ASM(_ZN12fldPanelWireD1Ev); // unsigned int *fldPanelWire::~fldPanelWire(fldPanelWireFields *)
-INCLUDE_ASM(fldPanelWireDelete); // unsigned int *fldPanelWireDelete(fldPanelWire *this)
-INCLUDE_ASM(fldPanelWireDataGet); // __int64 fldPanelWireDataGet()
-INCLUDE_ASM(fldAnimStateUpdate); // void fldAnimStateUpdate(fldAnimState *a1, float a2)
-INCLUDE_ASM(fldRampStateUpdate); // void fldRampStateUpdate(fldRampState *, float)
-INCLUDE_ASM(fldRampBankUpdate); // void fldRampBankUpdate(fldRampBank *, long double)
-INCLUDE_ASM(fldRampChannelUpdate); // void fldRampChannelUpdate(fldRampChannel *, long double)
-INCLUDE_ASM(fldPanelToolWindowMenuUpdate); // void fldPanelToolWindowMenuUpdate(fldPanelToolWinMain *, unsigned int *)
-INCLUDE_ASM(fldPanelToolWinDraw); // void fldPanelToolWinDraw(__int64, fldPanelToolWinDrawParam *)
-INCLUDE_ASM(fldPanelWireViewSetRenderState); // __int64 fldPanelWireViewSetRenderState()
-INCLUDE_ASM(fldPanelWireViewDrawMasked); // void fldPanelWireViewDrawMasked(fldPanelWireView *, long double)
-INCLUDE_ASM(fldPanelWireViewDrawQuadOrMesh); // void fldPanelWireViewDrawQuadOrMesh(fldPanelWireView *, long double)
-INCLUDE_ASM(fldPanelWireViewDrawStampQuad); // void fldPanelWireViewDrawStampQuad(fldPanelWireView *, int, int, long double)
-INCLUDE_ASM(fldPanelWireViewDrawSpriteFade); // void fldPanelWireViewDrawSpriteFade(fldPanelWireView *, unsigned int, long double)
-INCLUDE_ASM(fldPanelWireDraw_0); // void fldPanelWireDraw_0(fldPanelWireView *a1, __int64 layer, float dx, float dy, float a5, float x0, float y0, float x1, float y1)
-INCLUDE_ASM(fldPanelWireCreate); // gfdTask *fldPanelWireCreate(gfdTask *)
-INCLUDE_ASM(fldWipeTexLoadUpdate); // __int64 fldWipeTexLoadUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldDrawWorkFree); // __int64 fldDrawWorkFree(gfdTask *)
-INCLUDE_ASM(fldPanelWireIsIdle); // __int64 fldPanelWireIsIdle()
-INCLUDE_ASM(fldPanelWireAddPoint); // __int64 fldPanelWireAddPoint(_QWORD, _VmathVector3 *)
-INCLUDE_ASM(fldPanelClearWireFlag); // gfdTask *fldPanelClearWireFlag(unsigned __int16 id)
-INCLUDE_ASM(fldPanelWireTakeInput); // gfdTask *fldPanelWireTakeInput()
-INCLUDE_ASM(fldPanelWireSetFlag); // gfdTask *fldPanelWireSetFlag(char a1)
-INCLUDE_ASM(fldPanelWireSetValue); // gfdTask *fldPanelWireSetValue(float a1)
-INCLUDE_ASM(fldWorldPosToScreen); // __int64 fldWorldPosToScreen(fldWorldPos *, fldScreenPos *)
-INCLUDE_ASM(fldScreenPosClamp); // __int64 fldScreenPosClamp(fldEdgePos *a1, fldPair *a2, char a3)
-INCLUDE_ASM(fldMatrixMul); // void fldMatrixMul(fldCameraMatrix *a1, fldCameraMatrix *a2, fldHitResult *a3)
-INCLUDE_ASM(fldPanelWireUpdateDraw); // __int64 fldPanelWireUpdateDraw(__int64, fldPanelWireDrawWork *)
-INCLUDE_ASM(fldDrawEntryList); // void fldDrawEntryList(__int64, gfdTexture *, __n128, long double, float, float, float)
-INCLUDE_ASM(fldPanelWireCreate_0); // gfdTask *fldPanelWireCreate_0(gfdTask *)
-INCLUDE_ASM(fldPanelWireDraw); // __int64 fldPanelWireDraw(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPanelWireDestroy); // __int64 fldPanelWireDestroy(gfdTask *)
-INCLUDE_ASM(fldPanelWireIsActive); // bool fldPanelWireIsActive(gfdTask *a1)
-INCLUDE_ASM(fldPanelTargetNodeInit); // float fldPanelTargetNodeInit(gfdTask *, _VmathVector3 *)
-INCLUDE_ASM(fldPanelResetScaleCore); // void fldPanelResetScaleCore(gfdTask *task, unsigned __int16 target)
-INCLUDE_ASM(fldPanelWireSetVisible); // __int64 fldPanelWireSetVisible(gfdTask *result, char a2)
-INCLUDE_ASM(fldEdgeTargetResetBlink); // void fldEdgeTargetResetBlink(fldEdgeTarget *)
-INCLUDE_ASM(fldEdgeTargetUpdateDraw); // __int64 fldEdgeTargetUpdateDraw(__int64, fldEdgeTargetWork *)
-INCLUDE_ASM(fldEdgeMarkerUpdate); // void fldEdgeMarkerUpdate(fldEdgeMarker *, fldEdgeTarget *, float)
-INCLUDE_ASM(fldPtyPanelTaskCreate); // __int64 fldPtyPanelTaskCreate(gfdTask *a1)
-INCLUDE_ASM(fldPtyPanelTaskUpdate); // __int64 fldPtyPanelTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldPartyPanelDestroy); // __int64 fldPartyPanelDestroy(gfdTask *)
+INCLUDE_ASM(fldPanelDraw);
+INCLUDE_ASM(fldPanelTipCreate);
+INCLUDE_ASM(fldPanelCoinUpdate);
+INCLUDE_ASM(fldPanelTipDestroy);
+INCLUDE_ASM(fldDataIsIdle);
+INCLUDE_ASM(fldPanelCoinReset);
+INCLUDE_ASM(fldPanelCoinSetEnable);
+INCLUDE_ASM(fldPanelSetVisibleFlag_0);
+INCLUDE_ASM(fldPanelApplyVisible);
+INCLUDE_ASM(fldPanelApplyEnable);
+INCLUDE_ASM(fldPanelSetReadyFlag);
+INCLUDE_ASM(fldDngCounterHudDraw);
+INCLUDE_ASM(fldMenuRelease);
+INCLUDE_ASM(fldMenuUpdateInput);
+INCLUDE_ASM(fldMenuBuildToolDetail);
+INCLUDE_ASM(btlMenuSetupToolWindow);
+INCLUDE_ASM(fldMenuBuildSimple);
+INCLUDE_ASM(fldInputBindSwitchEntry);
+INCLUDE_ASM(fldInputBindSwitchList);
+INCLUDE_ASM(fldInputListInitHelp);
+INCLUDE_ASM(fldInputListInitRects);
+INCLUDE_ASM(fldPanelWireDrawMesh);
+INCLUDE_ASM(fldPanelSpriteGridDraw);
+INCLUDE_ASM(datFontIconDrawRotated);
+INCLUDE_ASM(fldPanelToolWindowCreate);
+INCLUDE_ASM(fldPanelToolWindowUpdate);
+INCLUDE_ASM(fldPanelToolWindowDestroy);
+INCLUDE_ASM(fldToolIsActive);
+INCLUDE_ASM(fldToolRequestEnd);
+INCLUDE_ASM(fldToolEffectStart);
+INCLUDE_ASM(fldToolIsEnded);
+INCLUDE_ASM(fldToolSetYesNoResult);
+INCLUDE_ASM(fldElementIdZero);
+INCLUDE_ASM(fldItemIdGet);
+INCLUDE_ASM(fldItemCheckAvailable);
+INCLUDE_ASM(fldCreateNumGet);
+INCLUDE_ASM(fldItemCreate);
+INCLUDE_ASM(scrScriptProcessGetToolAccount);
+INCLUDE_ASM(scrScriptProcessSetToolDrawFlag);
+INCLUDE_ASM(fldBonusNumRoll);
+INCLUDE_ASM(_ZN12fldPanelWireD1Ev);
+INCLUDE_ASM(fldPanelWireDelete);
+INCLUDE_ASM(fldPanelWireDataGet);
+INCLUDE_ASM(fldAnimStateUpdate);
+INCLUDE_ASM(fldRampStateUpdate);
+INCLUDE_ASM(fldRampBankUpdate);
+INCLUDE_ASM(fldRampChannelUpdate);
+INCLUDE_ASM(fldPanelToolWindowMenuUpdate);
+INCLUDE_ASM(fldPanelToolWinDraw);
+INCLUDE_ASM(fldPanelWireViewSetRenderState);
+INCLUDE_ASM(fldPanelWireViewDrawMasked);
+INCLUDE_ASM(fldPanelWireViewDrawQuadOrMesh);
+INCLUDE_ASM(fldPanelWireViewDrawStampQuad);
+INCLUDE_ASM(fldPanelWireViewDrawSpriteFade);
+INCLUDE_ASM(fldPanelWireDraw_0);
+INCLUDE_ASM(fldPanelWireCreate);
+INCLUDE_ASM(fldWipeTexLoadUpdate);
+INCLUDE_ASM(fldDrawWorkFree);
+INCLUDE_ASM(fldPanelWireIsIdle);
+INCLUDE_ASM(fldPanelWireAddPoint);
+INCLUDE_ASM(fldPanelClearWireFlag);
+INCLUDE_ASM(fldPanelWireTakeInput);
+INCLUDE_ASM(fldPanelWireSetFlag);
+INCLUDE_ASM(fldPanelWireSetValue);
+INCLUDE_ASM(fldWorldPosToScreen);
+INCLUDE_ASM(fldScreenPosClamp);
+INCLUDE_ASM(fldMatrixMul);
+INCLUDE_ASM(fldPanelWireUpdateDraw);
+INCLUDE_ASM(fldDrawEntryList);
+INCLUDE_ASM(fldPanelWireCreate_0);
+INCLUDE_ASM(fldPanelWireDraw);
+INCLUDE_ASM(fldPanelWireDestroy);
+INCLUDE_ASM(fldPanelWireIsActive);
+INCLUDE_ASM(fldPanelTargetNodeInit);
+INCLUDE_ASM(fldPanelResetScaleCore);
+INCLUDE_ASM(fldPanelWireSetVisible);
+INCLUDE_ASM(fldEdgeTargetResetBlink);
+INCLUDE_ASM(fldEdgeTargetUpdateDraw);
+INCLUDE_ASM(fldEdgeMarkerUpdate);
+INCLUDE_ASM(fldPtyPanelTaskCreate);
+INCLUDE_ASM(fldPtyPanelTaskUpdate);
+INCLUDE_ASM(fldPartyPanelDestroy);

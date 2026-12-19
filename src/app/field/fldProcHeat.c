@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/field/fldProcHeat.h"
 
-INCLUDE_ASM(fldProcSetSaveLock); // __int64 fldProcSetSaveLock(fldHoldWork *, char)
-INCLUDE_ASM(fldProcSetMenuEnable); // __int64 fldProcSetMenuEnable(fldMenuEnableWork *, char)
-INCLUDE_ASM(fldProcUpdateRain); // void fldProcUpdateRain(fldProcRainWork *)
-INCLUDE_ASM(fldRainUpdate); // void fldRainUpdate(fldRainParticleTask *)
-INCLUDE_ASM(fldProcParsePakEntries); // __int64 fldProcParsePakEntries(gfdTask *a1)
-INCLUDE_ASM(fldSnowTaskCreate); // __int64 fldSnowTaskCreate(gfdTask *a1, fldNpcList_t *)
-INCLUDE_ASM(fldEnvTaskUpdate); // __int64 fldEnvTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldRainDrawBatch); // __int64 fldRainDrawBatch(fldLightContext *)
-INCLUDE_ASM(fldProcFreeWork); // __int64 fldProcFreeWork(gfdTask *)
-INCLUDE_ASM(fldProcSetSyncSlot); // void fldProcSetSyncSlot(gfdTask *, int, fldSyncData *)
-INCLUDE_ASM(fldWeatherCheckSkip); // bool fldWeatherCheckSkip(fldWeatherCheckTask *)
-INCLUDE_ASM(fldProcSetSaveHold); // __int64 fldProcSetSaveHold(fldSaveHoldWork *, char)
-INCLUDE_ASM(fldProcSetMenuFlag); // __int64 fldProcSetMenuFlag(fldMenuSubWork *, char)
-INCLUDE_ASM(fldSnowUpdateTask); // void fldSnowUpdateTask(fldSnowTask *)
-INCLUDE_ASM(fldSnowUpdate); // __int64 fldSnowUpdate(__int64 a1)
-INCLUDE_ASM(fldHeatIslandTaskCreate); // __int64 fldHeatIslandTaskCreate(gfdTask *a1, fldNpcList_t *)
-INCLUDE_ASM(fldWeatherEffectTaskUpdate); // __int64 fldWeatherEffectTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldHeatIslandTaskDestroy); // __int64 fldHeatIslandTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldProcCheckNotHeatIsland); // bool fldProcCheckNotHeatIsland(fldAreaWork *)
-INCLUDE_ASM(fldStubReturnZero); // __int64 fldStubReturnZero()
-INCLUDE_ASM(fldHeatIslandSetFlag); // __int64 fldHeatIslandSetFlag(struct fldLightContext *pArg, char)
-INCLUDE_ASM(fldHeatIslandSetColor); // __int64 fldHeatIslandSetColor(gfdTask *result, float, float, float, float)
+INCLUDE_ASM(fldProcSetSaveLock);
+INCLUDE_ASM(fldProcSetMenuEnable);
+INCLUDE_ASM(fldProcUpdateRain);
+INCLUDE_ASM(fldRainUpdate);
+INCLUDE_ASM(fldProcParsePakEntries);
+INCLUDE_ASM(fldSnowTaskCreate);
+INCLUDE_ASM(fldEnvTaskUpdate);
+INCLUDE_ASM(fldRainDrawBatch);
+INCLUDE_ASM(fldProcFreeWork);
+INCLUDE_ASM(fldProcSetSyncSlot);
+INCLUDE_ASM(fldWeatherCheckSkip);
+INCLUDE_ASM(fldProcSetSaveHold);
+INCLUDE_ASM(fldProcSetMenuFlag);
+INCLUDE_ASM(fldSnowUpdateTask);
+INCLUDE_ASM(fldSnowUpdate);
+INCLUDE_ASM(fldHeatIslandTaskCreate);
+INCLUDE_ASM(fldWeatherEffectTaskUpdate);
+INCLUDE_ASM(fldHeatIslandTaskDestroy);
+INCLUDE_ASM(fldProcCheckNotHeatIsland);
+INCLUDE_ASM(fldStubReturnZero);
+INCLUDE_ASM(fldHeatIslandSetFlag);
+INCLUDE_ASM(fldHeatIslandSetColor);

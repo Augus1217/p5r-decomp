@@ -1,61 +1,61 @@
 #include "include_asm.h"
 #include "lib/pia/pead/TextStreamFormat.h"
 
-INCLUDE_ASM(_ZN4pead16TextStreamFormatD2Ev); // void pead::TextStreamFormat::~TextStreamFormat(pead::TextStreamFormat *)
-INCLUDE_ASM(_ZN4pead11WriteStream19writeDecorationTextERKNS_14SafeStringBaseIcEE); // __int64 pead::WriteStream::writeDecorationText(pead::WriteStream *this, pead::SafeStringBase *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat16InitStaticObjectEv); // __int64 pead::TextStreamFormat::InitStaticObject()
-INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsED2Ev); // void pead::SafeStringBase<char16_t>::~SafeStringBase(void *)
-INCLUDE_ASM(_ZN4pead14SafeStringBaseIcEaSERKS1_); // void pead::SafeStringBase<char>::operator=(void *, void *)
-INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsEaSERKS1_); // void pead::SafeStringBase<char16_t>::operator=(void *, void *)
-INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcEaSERKNS_14SafeStringBaseIcEE); // __int64 pead::BufferedSafeStringBase<char>::operator=(pead::BufferedSafeStringBase *this, pead::SafeStringBase *)
-INCLUDE_ASM(_ZNK4pead22BufferedSafeStringBaseIcE22assureTerminationImpl_Ev); // void pead::BufferedSafeStringBase<char>::assureTerminationImpl_(void *)
-INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcE6formatEPKcz); // __int64 pead::BufferedSafeStringBase<char>::format(pead::BufferedSafeStringBase *this, char *, ...)
-INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcE16appendWithFormatEPKcz); // __int64 pead::BufferedSafeStringBase<char>::appendWithFormat(pead::BufferedSafeStringBase *this, char *, ...)
-INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsED0Ev); // void pead::SafeStringBase<char16_t>::~SafeStringBase(void *)
-INCLUDE_ASM(_ZNK4pead14SafeStringBaseIDsE22assureTerminationImpl_Ev); // void pead::SafeStringBase<char16_t>::assureTerminationImpl_(void *)
-INCLUDE_ASM(_ZN4pead10StringUtil17InitStaticStringsEv); // __int64 pead::StringUtil::InitStaticStrings()
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU64EPmPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseU64(unsigned __int64 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS64EPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseS64(__int64 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU32EPjPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseU32(unsigned int *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS32EPiPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseS32(int *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU16EPtPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseU16(unsigned __int16 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS16EPsPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseS16(__int16 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7ParseU8EPhPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseU8(unsigned __int8 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7ParseS8EPaPNS_9StreamSrcEi); // __int64 pead::TextStreamFormat::ParseS8(signed __int8 *value, pead::StreamSrc *src, int base)
-INCLUDE_ASM(_ZN4pead10StringUtil9vsnprintfEPcmPKcSt9__va_list); // __int64 pead::StringUtil::vsnprintf(pead::StringUtil *this, char *, unsigned __int64, char *, std::__va_list *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormatC1Ev); // void pead::TextStreamFormat::TextStreamFormat(pead::TextStreamFormat *this)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat6readU8EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readU8(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat12getNextData_EPNS_9StreamSrcE); // __int64 pead::TextStreamFormat::getNextData_(pead::TextStreamFormat *this, pead::StreamSrc *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU16EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readU16(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU32EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readU32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU64EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readU64(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat6readS8EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readS8(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS16EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readS16(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS32EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readS32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS64EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readS64(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readF32EPNS_9StreamSrcENS_6Endian5TypesE); // __int64 pead::TextStreamFormat::readF32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat10readStringEPNS_9StreamSrcEPNS_22BufferedSafeStringBaseIcEEj); // __int64 pead::TextStreamFormat::readString(pead::TextStreamFormat *this, pead::StreamSrc *, pead::BufferedSafeStringBase *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7readBitEPNS_9StreamSrcEPvj); // __int64 pead::TextStreamFormat::readBit(pead::TextStreamFormat *this, pead::StreamSrc *, void *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat12readMemBlockEPNS_9StreamSrcEPvj); // __int64 pead::TextStreamFormat::readMemBlock(pead::TextStreamFormat *this, pead::StreamSrc *, void *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7writeU8EPNS_9StreamSrcENS_6Endian5TypesEh); // __int64 pead::TextStreamFormat::writeU8(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, unsigned __int8)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU16EPNS_9StreamSrcENS_6Endian5TypesEt); // __int64 pead::TextStreamFormat::writeU16(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, unsigned __int16)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU32EPNS_9StreamSrcENS_6Endian5TypesEj); // __int64 pead::TextStreamFormat::writeU32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU64EPNS_9StreamSrcENS_6Endian5TypesEm); // __int64 pead::TextStreamFormat::writeU64(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, unsigned __int64)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat7writeS8EPNS_9StreamSrcENS_6Endian5TypesEa); // __int64 pead::TextStreamFormat::writeS8(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, char)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS16EPNS_9StreamSrcENS_6Endian5TypesEs); // __int64 pead::TextStreamFormat::writeS16(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, __int16)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS32EPNS_9StreamSrcENS_6Endian5TypesEi); // __int64 pead::TextStreamFormat::writeS32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS64EPNS_9StreamSrcENS_6Endian5TypesEl); // __int64 pead::TextStreamFormat::writeS64(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, __int64)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeF32EPNS_9StreamSrcENS_6Endian5TypesEf); // __int64 pead::TextStreamFormat::writeF32(pead::TextStreamFormat *this, pead::StreamSrc *, pead::Endian::Types, float)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeBitEPNS_9StreamSrcEPKvj); // __int64 pead::TextStreamFormat::writeBit(pead::TextStreamFormat *this, pead::StreamSrc *, void *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat11writeStringEPNS_9StreamSrcERKNS_14SafeStringBaseIcEEj); // __int64 pead::TextStreamFormat::writeString(pead::TextStreamFormat *this, pead::StreamSrc *, pead::SafeStringBase *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat13writeMemBlockEPNS_9StreamSrcEPKvj); // __int64 pead::TextStreamFormat::writeMemBlock(pead::TextStreamFormat *this, pead::StreamSrc *, void *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat19writeDecorationTextEPNS_9StreamSrcERKNS_14SafeStringBaseIcEE); // __int64 pead::TextStreamFormat::writeDecorationText(pead::TextStreamFormat *this, pead::StreamSrc *, pead::SafeStringBase *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat8ReadByteEl); // __int64 pead::TextStreamFormat::ReadByte(__int64, __int64)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat4skipEPNS_9StreamSrcEj); // __int64 pead::TextStreamFormat::skip(pead::TextStreamFormat *this, pead::StreamSrc *, unsigned int)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat6rewindEPNS_9StreamSrcE); // __int64 pead::TextStreamFormat::rewind(pead::TextStreamFormat *this, pead::StreamSrc *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat5flushEPNS_9StreamSrcE); // __int64 pead::TextStreamFormat::flush(pead::TextStreamFormat *this, pead::StreamSrc *)
-INCLUDE_ASM(_ZN4pead15FixedSafeStringILi1024EED0Ev); // void pead::FixedSafeString<1024>::~FixedSafeString(void *)
-INCLUDE_ASM(_ZN4pead15FixedSafeStringILi1024EEaSERKNS_14SafeStringBaseIcEE); // __int64 pead::FixedSafeString<1024>::operator=(pead::FixedSafeString *this, pead::SafeStringBase *)
-INCLUDE_ASM(_ZN4pead15FixedSafeStringILi32EED0Ev); // void pead::FixedSafeString<32>::~FixedSafeString(void *)
-INCLUDE_ASM(_ZN4pead15FixedSafeStringILi32EEaSERKNS_14SafeStringBaseIcEE); // __int64 pead::FixedSafeString<32>::operator=(pead::FixedSafeString *this, pead::SafeStringBase *)
-INCLUDE_ASM(_ZN4pead16TextStreamFormat16InitStaticBufferEv); // __int64 pead::TextStreamFormat::InitStaticBuffer()
+INCLUDE_ASM(_ZN4pead16TextStreamFormatD2Ev);
+INCLUDE_ASM(_ZN4pead11WriteStream19writeDecorationTextERKNS_14SafeStringBaseIcEE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat16InitStaticObjectEv);
+INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsED2Ev);
+INCLUDE_ASM(_ZN4pead14SafeStringBaseIcEaSERKS1_);
+INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsEaSERKS1_);
+INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcEaSERKNS_14SafeStringBaseIcEE);
+INCLUDE_ASM(_ZNK4pead22BufferedSafeStringBaseIcE22assureTerminationImpl_Ev);
+INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcE6formatEPKcz);
+INCLUDE_ASM(_ZN4pead22BufferedSafeStringBaseIcE16appendWithFormatEPKcz);
+INCLUDE_ASM(_ZN4pead14SafeStringBaseIDsED0Ev);
+INCLUDE_ASM(_ZNK4pead14SafeStringBaseIDsE22assureTerminationImpl_Ev);
+INCLUDE_ASM(_ZN4pead10StringUtil17InitStaticStringsEv);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU64EPmPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS64EPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU32EPjPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS32EPiPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseU16EPtPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ParseS16EPsPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7ParseU8EPhPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7ParseS8EPaPNS_9StreamSrcEi);
+INCLUDE_ASM(_ZN4pead10StringUtil9vsnprintfEPcmPKcSt9__va_list);
+INCLUDE_ASM(_ZN4pead16TextStreamFormatC1Ev);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat6readU8EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat12getNextData_EPNS_9StreamSrcE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU16EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU32EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readU64EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat6readS8EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS16EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS32EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readS64EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readF32EPNS_9StreamSrcENS_6Endian5TypesE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat10readStringEPNS_9StreamSrcEPNS_22BufferedSafeStringBaseIcEEj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7readBitEPNS_9StreamSrcEPvj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat12readMemBlockEPNS_9StreamSrcEPvj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7writeU8EPNS_9StreamSrcENS_6Endian5TypesEh);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU16EPNS_9StreamSrcENS_6Endian5TypesEt);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU32EPNS_9StreamSrcENS_6Endian5TypesEj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeU64EPNS_9StreamSrcENS_6Endian5TypesEm);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat7writeS8EPNS_9StreamSrcENS_6Endian5TypesEa);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS16EPNS_9StreamSrcENS_6Endian5TypesEs);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS32EPNS_9StreamSrcENS_6Endian5TypesEi);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeS64EPNS_9StreamSrcENS_6Endian5TypesEl);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeF32EPNS_9StreamSrcENS_6Endian5TypesEf);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8writeBitEPNS_9StreamSrcEPKvj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat11writeStringEPNS_9StreamSrcERKNS_14SafeStringBaseIcEEj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat13writeMemBlockEPNS_9StreamSrcEPKvj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat19writeDecorationTextEPNS_9StreamSrcERKNS_14SafeStringBaseIcEE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat8ReadByteEl);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat4skipEPNS_9StreamSrcEj);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat6rewindEPNS_9StreamSrcE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat5flushEPNS_9StreamSrcE);
+INCLUDE_ASM(_ZN4pead15FixedSafeStringILi1024EED0Ev);
+INCLUDE_ASM(_ZN4pead15FixedSafeStringILi1024EEaSERKNS_14SafeStringBaseIcEE);
+INCLUDE_ASM(_ZN4pead15FixedSafeStringILi32EED0Ev);
+INCLUDE_ASM(_ZN4pead15FixedSafeStringILi32EEaSERKNS_14SafeStringBaseIcEE);
+INCLUDE_ASM(_ZN4pead16TextStreamFormat16InitStaticBufferEv);

@@ -1,14 +1,14 @@
 #include "include_asm.h"
 #include "lib/nex/JobDataStoreUpdateObject.h"
 
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED1Ev); // void nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::~JobDataStoreReceiveNewArrivedObjects(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject7DestroyEv); // __int64 nn::nex::JobDataStoreUpdateObject::Destroy(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject10InitializeEilljclPKcPmlPh); // nn::nex::qResult nn::nex::JobDataStoreUpdateObject::Initialize(__int64, int, __int64, __int64, unsigned int, char, __int64, const char *, _QWORD *, __int64, _BYTE *)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE10InitializeEjPNS0_24DataStoreClientInterfaceEjmPKhPNS0_54DataStoreReceiveNe_2e279e05); // nn::nex::qResult nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::Initialize(nn::nex::JobDataStoreReceiveNewArrivedObjects *this, unsigned int, nn::nex::DataStoreClientInterface *, unsigned int, unsigned __int64, unsigned __int8 *, nn::nex::DataStoreReceiveNewArrivedObjectsEventListenerTemplate *, bool *)
-INCLUDE_ASM(_ZN2nn3nex38JobDataStoreReceiveNewArrivedObjectsV08CompleteEPl); // void nn::nex::JobDataStoreReceiveNewArrivedObjectsV0::Complete(__int64 a1, __int64 *a2)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE20StepWaitingGetObjectEv); // __int64 nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::StepWaitingGetObject(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObjectD1Ev); // void nn::nex::JobDataStoreUpdateObject::~JobDataStoreUpdateObject(nn::nex::JobDataStoreUpdateObject *this)
-INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqUpdateInfoD2Ev); // void nn::nex::_DDL_DataStoreReqUpdateInfo::~_DDL_DataStoreReqUpdateInfo(nn::nex::_DDL_DataStoreReqUpdateInfo *this)
-INCLUDE_ASM(_ZN2nn3nex38JobDataStoreReceiveNewArrivedObjectsV110InitializeEv); // __int64 nn::nex::JobDataStoreReceiveNewArrivedObjectsV1::Initialize(nn::nex::JobDataStoreUpdateObject *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject10InitializeEjPNS0_35DataStoreLogicServerClientInterfaceERKNS0_27DataStorePrepareUpdateParamEjbmmmjiPNS0_32DataStorePostObjectEventListenerEmPKhb); // nn::nex::qResult nn::nex::JobDataStoreUpdateObject::Initialize(nn::nex::JobDataStoreUpdateObject *this, unsigned int, nn::nex::DataStoreLogicServerClientInterface *, nn::nex::DataStorePrepareUpdateParam *, unsigned int, bool, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, int, nn::nex::DataStorePostObjectEventListener *, unsigned __int64, unsigned __int8 *, bool)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject8CompleteEPl); // __int64 nn::nex::JobDataStoreUpdateObject::Complete(__int64 a1, __int64 *a2)
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED1Ev);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject7DestroyEv);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject10InitializeEilljclPKcPmlPh);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE10InitializeEjPNS0_24DataStoreClientInterfaceEjmPKhPNS0_54DataStoreReceiveNe_2e279e05);
+INCLUDE_ASM(_ZN2nn3nex38JobDataStoreReceiveNewArrivedObjectsV08CompleteEPl);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE20StepWaitingGetObjectEv);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObjectD1Ev);
+INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqUpdateInfoD2Ev);
+INCLUDE_ASM(_ZN2nn3nex38JobDataStoreReceiveNewArrivedObjectsV110InitializeEv);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject10InitializeEjPNS0_35DataStoreLogicServerClientInterfaceERKNS0_27DataStorePrepareUpdateParamEjbmmmjiPNS0_32DataStorePostObjectEventListenerEmPKhb);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStoreUpdateObject8CompleteEPl);

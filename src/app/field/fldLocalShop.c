@@ -1,43 +1,43 @@
 #include "include_asm.h"
 #include "app/field/fldLocalShop.h"
 
-INCLUDE_ASM(fldLocalUpdateScnChange); // __int64 fldLocalUpdateScnChange(gfdTask *a1)
-INCLUDE_ASM(fldScrWorkFreeShutdown); // void fldScrWorkFreeShutdown(gfdTask *)
-INCLUDE_ASM(fldDialyTaskStart); // gfdTask *fldDialyTaskStart()
-INCLUDE_ASM(fldLocalUpdateHeldItem); // __int64 fldLocalUpdateHeldItem(gfdTask *a1, float a2)
-INCLUDE_ASM(fldSummonCloneRelease); // void fldSummonCloneRelease(fldSummonCloneTask *)
-INCLUDE_ASM(fldDialySetFlag); // gfdTask *fldDialySetFlag()
-INCLUDE_ASM(fldDialyCheckStatus); // __int64 fldDialyCheckStatus()
-INCLUDE_ASM(fldSaveSeqStart); // void fldSaveSeqStart(int)
-INCLUDE_ASM(fldScrSaveSequenceUpdate); // __int64 fldScrSaveSequenceUpdate(gfdTask *a1)
-INCLUDE_ASM(fldLoadTaskFree); // __int64 fldLoadTaskFree(gfdTask *)
-INCLUDE_ASM(fldSaveSeqIsReady); // __int64 fldSaveSeqIsReady()
-INCLUDE_ASM(fldSaveSeqGetFlag); // gfdTask *fldSaveSeqGetFlag()
-INCLUDE_ASM(fldSysMsgStart); // __int64 fldSysMsgStart(__int64 a1, char a2, int a3, char a4)
-INCLUDE_ASM(fldSysMsgUpdate); // __int64 fldSysMsgUpdate(gfdTask *a1)
-INCLUDE_ASM(fldTaskFreeWork_1); // __int64 fldTaskFreeWork_1(gfdTask *)
-INCLUDE_ASM(fldSysMsgGetResult); // gfdTask *fldSysMsgGetResult()
-INCLUDE_ASM(fldStartRecoverEffect); // gfdTask *fldStartRecoverEffect()
-INCLUDE_ASM(fldLoadTaskStep); // __int64 fldLoadTaskStep(gfdTask *a1)
-INCLUDE_ASM(fldTaskFreeNoRes); // __int64 fldTaskFreeNoRes(gfdTask *)
-INCLUDE_ASM(fldLocalIsStateActive); // bool fldLocalIsStateActive(gfdTask *a1)
-INCLUDE_ASM(fldRecoverFlagSet); // void fldRecoverFlagSet(fldRecoverOwner *)
-INCLUDE_ASM(fldSupportEffectStart); // gfdTask *fldSupportEffectStart()
-INCLUDE_ASM(fldSupportEffectStartSearch); // gfdTask *fldSupportEffectStartSearch()
-INCLUDE_ASM(fldAlertEffHide); // gfdTask *fldAlertEffHide()
-INCLUDE_ASM(fldAlertEffHideUpdate); // __int64 fldAlertEffHideUpdate()
-INCLUDE_ASM(fldSubjectModeSet); // gfdTask *fldSubjectModeSet(char)
-INCLUDE_ASM(fldSubjectModeUpdate); // __int64 fldSubjectModeUpdate()
-INCLUDE_ASM(fldAtdngShopEnterStart); // gfdTask *fldAtdngShopEnterStart()
-INCLUDE_ASM(fldMmtMapDemoUpdate); // __int64 fldMmtMapDemoUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldAtdngShopArgFree); // void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *)
-INCLUDE_ASM(fldLocalGetFlag0); // __int64 fldLocalGetFlag0(gfdTask *a1)
-INCLUDE_ASM(fldLocalGetArg); // sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1)
-INCLUDE_ASM(fldLocalSetFlag1); // __int64 fldLocalSetFlag1(gfdTask *result)
-INCLUDE_ASM(fldAtdngShopEffStart); // gfdTask *fldAtdngShopEffStart()
-INCLUDE_ASM(fldMementosShopEventTaskUpdate); // __int64 fldMementosShopEventTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldResrcTaskFree); // __int64 fldResrcTaskFree(gfdTask *)
-INCLUDE_ASM(fldShopEffGetFlag); // __int64 fldShopEffGetFlag(fldShopEffArgs *)
-INCLUDE_ASM(fldLocalSetFlag2); // __int64 fldLocalSetFlag2(gfdTask *result)
-INCLUDE_ASM(fldAtdngPitfallEnterStart); // gfdTask *fldAtdngPitfallEnterStart()
-INCLUDE_ASM(fldLocalUpdateEplUnit); // __int64 fldLocalUpdateEplUnit(gfdTask *a1, long double a2)
+INCLUDE_ASM(fldLocalUpdateScnChange);
+INCLUDE_ASM(fldScrWorkFreeShutdown);
+INCLUDE_ASM(fldDialyTaskStart);
+INCLUDE_ASM(fldLocalUpdateHeldItem);
+INCLUDE_ASM(fldSummonCloneRelease);
+INCLUDE_ASM(fldDialySetFlag);
+INCLUDE_ASM(fldDialyCheckStatus);
+INCLUDE_ASM(fldSaveSeqStart);
+INCLUDE_ASM(fldScrSaveSequenceUpdate);
+INCLUDE_ASM(fldLoadTaskFree);
+INCLUDE_ASM(fldSaveSeqIsReady);
+INCLUDE_ASM(fldSaveSeqGetFlag);
+INCLUDE_ASM(fldSysMsgStart);
+INCLUDE_ASM(fldSysMsgUpdate);
+INCLUDE_ASM(fldTaskFreeWork_1);
+INCLUDE_ASM(fldSysMsgGetResult);
+INCLUDE_ASM(fldStartRecoverEffect);
+INCLUDE_ASM(fldLoadTaskStep);
+INCLUDE_ASM(fldTaskFreeNoRes);
+INCLUDE_ASM(fldLocalIsStateActive);
+INCLUDE_ASM(fldRecoverFlagSet);
+INCLUDE_ASM(fldSupportEffectStart);
+INCLUDE_ASM(fldSupportEffectStartSearch);
+INCLUDE_ASM(fldAlertEffHide);
+INCLUDE_ASM(fldAlertEffHideUpdate);
+INCLUDE_ASM(fldSubjectModeSet);
+INCLUDE_ASM(fldSubjectModeUpdate);
+INCLUDE_ASM(fldAtdngShopEnterStart);
+INCLUDE_ASM(fldMmtMapDemoUpdate);
+INCLUDE_ASM(fldAtdngShopArgFree);
+INCLUDE_ASM(fldLocalGetFlag0);
+INCLUDE_ASM(fldLocalGetArg);
+INCLUDE_ASM(fldLocalSetFlag1);
+INCLUDE_ASM(fldAtdngShopEffStart);
+INCLUDE_ASM(fldMementosShopEventTaskUpdate);
+INCLUDE_ASM(fldResrcTaskFree);
+INCLUDE_ASM(fldShopEffGetFlag);
+INCLUDE_ASM(fldLocalSetFlag2);
+INCLUDE_ASM(fldAtdngPitfallEnterStart);
+INCLUDE_ASM(fldLocalUpdateEplUnit);

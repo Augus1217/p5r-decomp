@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/curl/Curl.h"
 
-INCLUDE_ASM(Curl_SigloAllocatorInitializeDefaults); // int Curl_SigloAllocatorInitializeDefaults()
-INCLUDE_ASM(Curl_SigloMalloc); // void *Curl_SigloMalloc(unsigned __int64)
-INCLUDE_ASM(Curl_SigloFree); // void Curl_SigloFree(void *)
-INCLUDE_ASM(Curl_SigloRealloc); // void *Curl_SigloRealloc(void *, unsigned __int64)
-INCLUDE_ASM(Curl_SigloStrdup); // char *Curl_SigloStrdup(char *)
-INCLUDE_ASM(Curl_SigloCalloc); // void *Curl_SigloCalloc(unsigned __int64, unsigned __int64)
-INCLUDE_ASM(Curl_SigloAllocAligned); // void *Curl_SigloAllocAligned(unsigned __int64, unsigned __int64)
-INCLUDE_ASM(Curl_SigloFreeBlock); // void Curl_SigloFreeBlock(void *p)
-INCLUDE_ASM(Curl_GetTotalThreadCount); // int Curl_GetTotalThreadCount()
-INCLUDE_ASM(Curl_SigloThreadContextConstructor); // _QWORD *Curl_SigloThreadContextConstructor(unsigned __int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(Curl_SigloThreadEntryThunk); // void Curl_SigloThreadEntryThunk(void *)
-INCLUDE_ASM(Curl_SigloThreadContextDestructor); // void Curl_SigloThreadContextDestructor(Curl_SigloThreadContext *)
-INCLUDE_ASM(Curl_SigloThreadGCInitialize); // Curl_SigloThreadGC *Curl_SigloThreadGCInitialize()
-INCLUDE_ASM(Curl_SigloThreadGCRunLoop); // unsigned int Curl_SigloThreadGCRunLoop(void *)
-INCLUDE_ASM(Curl_SigloThreadContextLListNoopDtor); // void Curl_SigloThreadContextLListNoopDtor(void *, void *)
-INCLUDE_ASM(Curl_SigloThreadContextLListDtor); // void Curl_SigloThreadContextLListDtor(void *unused, Curl_SigloThreadContext *ctx)
-INCLUDE_ASM(Curl_SigloThreadGCRegister); // __int64 Curl_SigloThreadGCRegister(Curl_SigloThreadContext *ctx)
-INCLUDE_ASM(Curl_SigloThreadGCSetInactive); // int Curl_SigloThreadGCSetInactive(Curl_SigloThreadContext *)
-INCLUDE_ASM(Curl_SigloThreadGCFinalize); // void Curl_SigloThreadGCFinalize()
+INCLUDE_ASM(Curl_SigloAllocatorInitializeDefaults);
+INCLUDE_ASM(Curl_SigloMalloc);
+INCLUDE_ASM(Curl_SigloFree);
+INCLUDE_ASM(Curl_SigloRealloc);
+INCLUDE_ASM(Curl_SigloStrdup);
+INCLUDE_ASM(Curl_SigloCalloc);
+INCLUDE_ASM(Curl_SigloAllocAligned);
+INCLUDE_ASM(Curl_SigloFreeBlock);
+INCLUDE_ASM(Curl_GetTotalThreadCount);
+INCLUDE_ASM(Curl_SigloThreadContextConstructor);
+INCLUDE_ASM(Curl_SigloThreadEntryThunk);
+INCLUDE_ASM(Curl_SigloThreadContextDestructor);
+INCLUDE_ASM(Curl_SigloThreadGCInitialize);
+INCLUDE_ASM(Curl_SigloThreadGCRunLoop);
+INCLUDE_ASM(Curl_SigloThreadContextLListNoopDtor);
+INCLUDE_ASM(Curl_SigloThreadContextLListDtor);
+INCLUDE_ASM(Curl_SigloThreadGCRegister);
+INCLUDE_ASM(Curl_SigloThreadGCSetInactive);
+INCLUDE_ASM(Curl_SigloThreadGCFinalize);

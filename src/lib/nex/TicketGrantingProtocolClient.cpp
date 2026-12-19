@@ -1,12 +1,12 @@
 #include "include_asm.h"
 #include "lib/nex/TicketGrantingProtocolClient.h"
 
-INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClientC1Et); // void nn::nex::TicketGrantingProtocolClient::TicketGrantingProtocolClient(nn::nex::TicketGrantingProtocolClient *this, unsigned __int16 protocolId)
-INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient25ProtoReturn_RequestTicketEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::TicketGrantingProtocolClient::ProtoReturn_RequestTicket(nn::nex::TicketGrantingProtocolClient *this, nn::nex::Message *, nn::nex::ProtocolCallContext *)
-INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient45ProtoReturn_ValidateAndRequestTicketWithParamEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::TicketGrantingProtocolClient::ProtoReturn_ValidateAndRequestTicketWithParam(nn::nex::TicketGrantingProtocolClient *this, nn::nex::Message *, nn::nex::ProtocolCallContext *)
-INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient37CallValidateAndRequestTicketWithParamEPNS0_19ProtocolCallContextERKNS0_29ValidateAndRequestTicketParamEPNS0_30ValidateAndRequestTicketResultE); // __int64 nn::nex::TicketGrantingProtocolClient::CallValidateAndRequestTicketWithParam(nn::nex::TicketGrantingProtocolClient *this, nn::nex::ProtocolCallContext *, nn::nex::ValidateAndRequestTicketParam *, nn::nex::ValidateAndRequestTicketResult *)
-INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient26ExtractCallSpecificResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::TicketGrantingProtocolClient::ExtractCallSpecificResults(nn::nex::TicketGrantingProtocolClient *this, nn::nex::Message *, nn::nex::ProtocolCallContext *)
-INCLUDE_ASM(_ZN2nn3nex34_DDL_ValidateAndRequestTicketParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_ValidateAndRequestTicketParam::Add(nn::nex::_DDL_ValidateAndRequestTicketParam *this, nn::nex::Message *, nn::nex::_DDL_ValidateAndRequestTicketParam *)
-INCLUDE_ASM(_ZN2nn3nex35_DDL_ValidateAndRequestTicketResult7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_ValidateAndRequestTicketResult::Extract(nn::nex::Message *, nn::nex::_DDL_ValidateAndRequestTicketResult *)
-INCLUDE_ASM(_ZN2nn3nex39AuthenticationFoundationDDLDeclarationsD0Ev); // void nn::nex::AuthenticationFoundationDDLDeclarations::~AuthenticationFoundationDDLDeclarations(nn::nex::AuthenticationFoundationDDLDeclarations *)
-INCLUDE_ASM(_ZN2nn3nex33ProtocolFoundationDDLDeclarationsD0Ev); // void nn::nex::ProtocolFoundationDDLDeclarations::~ProtocolFoundationDDLDeclarations(nn::nex::ProtocolFoundationDDLDeclarations *)
+INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClientC1Et);
+INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient25ProtoReturn_RequestTicketEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient45ProtoReturn_ValidateAndRequestTicketWithParamEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient37CallValidateAndRequestTicketWithParamEPNS0_19ProtocolCallContextERKNS0_29ValidateAndRequestTicketParamEPNS0_30ValidateAndRequestTicketResultE);
+INCLUDE_ASM(_ZN2nn3nex28TicketGrantingProtocolClient26ExtractCallSpecificResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex34_DDL_ValidateAndRequestTicketParam3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex35_DDL_ValidateAndRequestTicketResult7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex39AuthenticationFoundationDDLDeclarationsD0Ev);
+INCLUDE_ASM(_ZN2nn3nex33ProtocolFoundationDDLDeclarationsD0Ev);

@@ -1,18 +1,18 @@
 #include "include_asm.h"
 #include "app/facility/fclShopBaseCount.h"
 
-INCLUDE_ASM(fclShopBaseResetFlags); // void fclShopBaseResetFlags()
-INCLUDE_ASM(fclShopBaseResetFlagsOnce); // __int64 fclShopBaseResetFlagsOnce()
-INCLUDE_ASM(gfdScaleByFrameTime); // float gfdScaleByFrameTime(float a1)
-INCLUDE_ASM(fldGetLayerCount); // __int64 fldGetLayerCount()
-INCLUDE_ASM(fldLayerGetEntry); // __int64 fldLayerGetEntry(__int64 a1)
-INCLUDE_ASM(fldGetPageCount); // __int64 fldGetPageCount()
-INCLUDE_ASM(fclShopResultGet); // fclShopResult *fclShopResultGet(__int64 index)
-INCLUDE_ASM(fclIndexCount); // __int64 fclIndexCount()
-INCLUDE_ASM(datDataGetEntry); // datDataEntry *datDataGetEntry(__int64 index)
-INCLUDE_ASM(fclIndexGet); // __int64 fclIndexGet(__int64 a1)
-INCLUDE_ASM(fclIndexTableGetCalendarEntry); // fldCalendarRet *fclIndexTableGetCalendarEntry(__int64 a1)
-INCLUDE_ASM(fclPublicShopGetItemText); // __int64 fclPublicShopGetItemText(__int64 a1)
-INCLUDE_ASM(fclPublicShopGetTitleText); // __int64 fclPublicShopGetTitleText(__int64 a1)
-INCLUDE_ASM(fclShopBaseGetBuyItemId); // sub_9857F0_ret_t *fclShopBaseGetBuyItemId(__int64 a1)
-INCLUDE_ASM(fclShopBaseGetBuyItemParam); // sub_985810_ret_t *fclShopBaseGetBuyItemParam(__int64 a1)
+INCLUDE_ASM(fclShopBaseResetFlags);
+INCLUDE_ASM(fclShopBaseResetFlagsOnce);
+INCLUDE_ASM(gfdScaleByFrameTime);
+INCLUDE_ASM(fldGetLayerCount);
+INCLUDE_ASM(fldLayerGetEntry);
+INCLUDE_ASM(fldGetPageCount);
+INCLUDE_ASM(fclShopResultGet);
+INCLUDE_ASM(fclIndexCount);
+INCLUDE_ASM(datDataGetEntry);
+INCLUDE_ASM(fclIndexGet);
+INCLUDE_ASM(fclIndexTableGetCalendarEntry);
+INCLUDE_ASM(fclPublicShopGetItemText);
+INCLUDE_ASM(fclPublicShopGetTitleText);
+INCLUDE_ASM(fclShopBaseGetBuyItemId);
+INCLUDE_ASM(fclShopBaseGetBuyItemParam);

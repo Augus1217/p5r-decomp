@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelSafetyRoom.h"
 
-INCLUDE_ASM(fldPanelSafetyRoomSetRefs); // unsigned int *fldPanelSafetyRoomSetRefs(unsigned int **refs, __int64 *src)
-INCLUDE_ASM(fldPanelSafetyRoomMenuReset); // unsigned int *fldPanelSafetyRoomMenuReset(fldPanelSafetyRoomMenuRefs *)
-INCLUDE_ASM(fldPanelSafetyRoomButtonUpdate); // unsigned int *fldPanelSafetyRoomButtonUpdate(unsigned int *, fldPanelSafetyRoomButtonWork *, void *, float, float)
-INCLUDE_ASM(fldPanelSafetyRoomMenuBindInput); // unsigned int *fldPanelSafetyRoomMenuBindInput(fldPanelSafetyRoomMenuInput *)
-INCLUDE_ASM(fldPanelSafetyRoomDraw); // __int64 fldPanelSafetyRoomDraw(__int64, fldPanelSafetyRoomDrawState *)
-INCLUDE_ASM(fldSafetyRoomMenuCreate); // __int64 fldSafetyRoomMenuCreate(gfdTask *)
-INCLUDE_ASM(safetyRoomMenuUpdate); // __int64 safetyRoomMenuUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldPanelSafetyRoomShutdown); // __int64 fldPanelSafetyRoomShutdown(gfdTask *)
-INCLUDE_ASM(fldSafetyRoomMenuSync); // char fldSafetyRoomMenuSync(gfdTask *id)
-INCLUDE_ASM(fldSafetyRoomMenuExit); // void fldSafetyRoomMenuExit(gfdTask *id)
-INCLUDE_ASM(fldPanelSafetyRoomSetMode); // gfdTask *fldPanelSafetyRoomSetMode(gfdTask *task, unsigned int mode)
-INCLUDE_ASM(fldSafetyRoomMenuSetMask); // void fldSafetyRoomMenuSetMask(gfdTask *id, unsigned int mask)
-INCLUDE_ASM(fldPanelSafetyRoomSetBossId); // gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *task, unsigned int bossId)
-INCLUDE_ASM(fldPanelSafetyRoomNoop); // void fldPanelSafetyRoomNoop()
-INCLUDE_ASM(fldPanelSafetyRoomIsActive); // __int64 fldPanelSafetyRoomIsActive()
-INCLUDE_ASM(fldPanelSafetyRoomPlayAnim); // void fldPanelSafetyRoomPlayAnim(gfdTask *task, unsigned int animId)
-INCLUDE_ASM(_ZN23fldPanelSafetyRoomPanelD1Ev); // unsigned int *fldPanelSafetyRoomPanel::~fldPanelSafetyRoomPanel(fldPanelSafetyRoomPanel *this)
-INCLUDE_ASM(_ZN23fldPanelSafetyRoomPanelD0Ev); // __int64 fldPanelSafetyRoomPanel::~fldPanelSafetyRoomPanel(fldPanelSafetyRoomPanel *)
-INCLUDE_ASM(fldPanelSafetyRoomGetData); // __int64 fldPanelSafetyRoomGetData()
-INCLUDE_ASM(fldPanelSafetyRoomIconPlace); // void fldPanelSafetyRoomIconPlace(fldPanelSafetyRoomButtonWork *, float, float)
-INCLUDE_ASM(fldPanelSafetyRoomItemUpdate); // unsigned int *fldPanelSafetyRoomItemUpdate(fldPanelSafetyRoomButtonWork *, unsigned int, char, long double, float)
-INCLUDE_ASM(fldPanelSafetyRoomSelectUpdate); // __int64 fldPanelSafetyRoomSelectUpdate(fldPanelSafetyRoomButtonWork *, char, float, long double)
-INCLUDE_ASM(fldPanelSafetyRoomInit); // unsigned int *fldPanelSafetyRoomInit(fldPanelSafetyRoomButtonWork *, unsigned int, char, long double, float)
-INCLUDE_ASM(fldPanelSafetyRoomFinish); // void fldPanelSafetyRoomFinish(fldPanelSafetyRoomButtonWork *, int)
-INCLUDE_ASM(fldPanelSafetyRoomInitLayout); // void fldPanelSafetyRoomInitLayout(fldPanelSafetyRoomLayout *)
-INCLUDE_ASM(fldPanelSafetyRoomUpdateSlots); // void fldPanelSafetyRoomUpdateSlots(fldPanelSafetyRoomSlots *)
-INCLUDE_ASM(fldPanelSafetyRoomAimSlot); // void fldPanelSafetyRoomAimSlot(fldPanelSafetyRoomSlotMove *, int)
-INCLUDE_ASM(fldPanelSafetyRoomReleaseRefs); // unsigned int *fldPanelSafetyRoomReleaseRefs(unsigned int **refs)
-INCLUDE_ASM(_ZN20fldPanelSearchObjectC1EP16fldAllocator_tag); // __int64 fldPanelSearchObject::fldPanelSearchObject(fldPanelSearchObject *, fldPanelSearchAllocator *)
-INCLUDE_ASM(fldPanelSearchObjectCreateFromList); // __int64 fldPanelSearchObjectCreateFromList(__int64 a1, int argCount, long double a3)
+INCLUDE_ASM(fldPanelSafetyRoomSetRefs);
+INCLUDE_ASM(fldPanelSafetyRoomMenuReset);
+INCLUDE_ASM(fldPanelSafetyRoomButtonUpdate);
+INCLUDE_ASM(fldPanelSafetyRoomMenuBindInput);
+INCLUDE_ASM(fldPanelSafetyRoomDraw);
+INCLUDE_ASM(fldSafetyRoomMenuCreate);
+INCLUDE_ASM(safetyRoomMenuUpdate);
+INCLUDE_ASM(fldPanelSafetyRoomShutdown);
+INCLUDE_ASM(fldSafetyRoomMenuSync);
+INCLUDE_ASM(fldSafetyRoomMenuExit);
+INCLUDE_ASM(fldPanelSafetyRoomSetMode);
+INCLUDE_ASM(fldSafetyRoomMenuSetMask);
+INCLUDE_ASM(fldPanelSafetyRoomSetBossId);
+INCLUDE_ASM(fldPanelSafetyRoomNoop);
+INCLUDE_ASM(fldPanelSafetyRoomIsActive);
+INCLUDE_ASM(fldPanelSafetyRoomPlayAnim);
+INCLUDE_ASM(_ZN23fldPanelSafetyRoomPanelD1Ev);
+INCLUDE_ASM(_ZN23fldPanelSafetyRoomPanelD0Ev);
+INCLUDE_ASM(fldPanelSafetyRoomGetData);
+INCLUDE_ASM(fldPanelSafetyRoomIconPlace);
+INCLUDE_ASM(fldPanelSafetyRoomItemUpdate);
+INCLUDE_ASM(fldPanelSafetyRoomSelectUpdate);
+INCLUDE_ASM(fldPanelSafetyRoomInit);
+INCLUDE_ASM(fldPanelSafetyRoomFinish);
+INCLUDE_ASM(fldPanelSafetyRoomInitLayout);
+INCLUDE_ASM(fldPanelSafetyRoomUpdateSlots);
+INCLUDE_ASM(fldPanelSafetyRoomAimSlot);
+INCLUDE_ASM(fldPanelSafetyRoomReleaseRefs);
+INCLUDE_ASM(_ZN20fldPanelSearchObjectC1EP16fldAllocator_tag);
+INCLUDE_ASM(fldPanelSearchObjectCreateFromList);

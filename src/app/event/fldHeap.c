@@ -1,11 +1,11 @@
 #include "include_asm.h"
 #include "app/event/fldHeap.h"
 
-INCLUDE_ASM(fldHeapCreateSpace); // __int64 fldHeapCreateSpace(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldHeapSpaceAlloc); // unsigned __int8 *fldHeapSpaceAlloc(fldCacheBlock *, unsigned __int64)
-INCLUDE_ASM(fldHeapSpaceFree); // __int64 fldHeapSpaceFree(fldCacheBlock *, void *)
-INCLUDE_ASM(fldHeapSpaceAlignedAlloc); // __int64 fldHeapSpaceAlignedAlloc(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(evtFileSourceCreate); // evtFileSource *evtFileSourceCreate(__int64 handle, __int64 size)
-INCLUDE_ASM(fldHeapAlignedAlloc); // __int64 fldHeapAlignedAlloc(fldHeap *, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(fldHeapFree); // __int64 fldHeapFree(fldHeap *)
-INCLUDE_ASM(j_gfdMemAllocCore_1); // __int64 j_gfdMemAllocCore_1(__int64 a1)
+INCLUDE_ASM(fldHeapCreateSpace);
+INCLUDE_ASM(fldHeapSpaceAlloc);
+INCLUDE_ASM(fldHeapSpaceFree);
+INCLUDE_ASM(fldHeapSpaceAlignedAlloc);
+INCLUDE_ASM(evtFileSourceCreate);
+INCLUDE_ASM(fldHeapAlignedAlloc);
+INCLUDE_ASM(fldHeapFree);
+INCLUDE_ASM(j_gfdMemAllocCore_1);

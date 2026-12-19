@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "app/field/fldObj_3.h"
 
-INCLUDE_ASM(fldObjReleaseAll); // void fldObjReleaseAll(fldObjGroup *)
-INCLUDE_ASM(fldPresentIsReady); // bool fldPresentIsReady(fldPresentStatus *)
-INCLUDE_ASM(fldPresentInit); // void fldPresentInit(fldPresentInit_t *)
-INCLUDE_ASM(fldPresentUpdate); // void fldPresentUpdate(fldPresent *, __int16, float)
-INCLUDE_ASM(fldObjGetSize); // __int64 fldObjGetSize()
-INCLUDE_ASM(fldTextureCapture); // void fldTextureCapture(fldTextureCapture_t *, long double)
-INCLUDE_ASM(fldFadeDraw_2); // _QWORD *fldFadeDraw_2(fldFadeDrawTaskWork *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldWipeParallelShortLoad); // gfdName *fldWipeParallelShortLoad(gfdName **ppWork, long double arg)
-INCLUDE_ASM(fldObjSetPrepare); // __int64 fldObjSetPrepare(fldObjSet *)
-INCLUDE_ASM(fldObjSetParam); // __int64 fldObjSetParam(fldObjParam *, _DWORD *)
-INCLUDE_ASM(fldLoadingIconIsIdle); // bool fldLoadingIconIsIdle(fldLoadingIconState *)
-INCLUDE_ASM(fldObjSetRelease); // void fldObjSetRelease(fldObjSetRelease_t *)
-INCLUDE_ASM(fldCaptureIsBusy); // bool fldCaptureIsBusy(fldCaptureBusyState *)
-INCLUDE_ASM(fldCaptureStart); // __int64 fldCaptureStart(fldCaptureSequence *)
-INCLUDE_ASM(fldLoadingIconHide); // __int64 fldLoadingIconHide(fldLoadingIcon *, float)
-INCLUDE_ASM(fldLoadingIconUpdate); // void fldLoadingIconUpdate(fldLoadingIconMesh *, __int16, float)
-INCLUDE_ASM(fldLoadingIconShow); // void fldLoadingIconShow(fldLoadingIcon *, float)
-INCLUDE_ASM(fldCaptureEnd); // void fldCaptureEnd(fldCaptureSequence *)
+INCLUDE_ASM(fldObjReleaseAll);
+INCLUDE_ASM(fldPresentIsReady);
+INCLUDE_ASM(fldPresentInit);
+INCLUDE_ASM(fldPresentUpdate);
+INCLUDE_ASM(fldObjGetSize);
+INCLUDE_ASM(fldTextureCapture);
+INCLUDE_ASM(fldFadeDraw_2);
+INCLUDE_ASM(fldWipeParallelShortLoad);
+INCLUDE_ASM(fldObjSetPrepare);
+INCLUDE_ASM(fldObjSetParam);
+INCLUDE_ASM(fldLoadingIconIsIdle);
+INCLUDE_ASM(fldObjSetRelease);
+INCLUDE_ASM(fldCaptureIsBusy);
+INCLUDE_ASM(fldCaptureStart);
+INCLUDE_ASM(fldLoadingIconHide);
+INCLUDE_ASM(fldLoadingIconUpdate);
+INCLUDE_ASM(fldLoadingIconShow);
+INCLUDE_ASM(fldCaptureEnd);

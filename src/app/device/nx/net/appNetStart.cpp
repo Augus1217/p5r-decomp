@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/device/nx/net/appNetStart.h"
 
-INCLUDE_ASM(_ZN11appNetStartC1Ev); // __int64 appNetStart::appNetStart(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStartD1Ev); // __int64 appNetStart::~appNetStart(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStartD0Ev); // __int64 appNetStart::~appNetStart(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart5StartEiP20appNetStartParam_tag); // __int64 appNetStart::Start(appNetStart *this, int, appNetStartParam *)
-INCLUDE_ASM(_ZN11appNetStart7IsReadyEv); // __int64 appNetStart::IsReady(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart6IsDoneEv); // __int64 appNetStart::IsDone(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart10DisconnectEv); // __int64 appNetStart::Disconnect(appNetStart *this)
-INCLUDE_ASM(nxNetUpdateSession); // __int64 nxNetUpdateSession(nxNetConnectTarget *, int)
-INCLUDE_ASM(_ZN11appNetStart5SetupEilllll); // __int64 appNetStart::Setup(appNetStart *this, int, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN11appNetStart11IsConnectedEv); // __int64 appNetStart::IsConnected(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart7ConnectEv); // __int64 appNetStart::Connect(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart9GetResultEv); // __int64 appNetStart::GetResult(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart9GetStatusEv); // __int64 appNetStart::GetStatus(appNetStart *this)
-INCLUDE_ASM(_ZN11appNetStart6OnIdleEv); // void appNetStart::OnIdle(appNetStart *this)
-INCLUDE_ASM(netRankingFinishRequest); // __int64 netRankingFinishRequest(needleLoadRequest *)
-INCLUDE_ASM(netRankingGetEntries); // __int64 netRankingGetEntries(netRankingQuery *)
-INCLUDE_ASM(netRankingSubmitScore); // __int64 netRankingSubmitScore(netRankingSubmit *)
+INCLUDE_ASM(_ZN11appNetStartC1Ev);
+INCLUDE_ASM(_ZN11appNetStartD1Ev);
+INCLUDE_ASM(_ZN11appNetStartD0Ev);
+INCLUDE_ASM(_ZN11appNetStart5StartEiP20appNetStartParam_tag);
+INCLUDE_ASM(_ZN11appNetStart7IsReadyEv);
+INCLUDE_ASM(_ZN11appNetStart6IsDoneEv);
+INCLUDE_ASM(_ZN11appNetStart10DisconnectEv);
+INCLUDE_ASM(nxNetUpdateSession);
+INCLUDE_ASM(_ZN11appNetStart5SetupEilllll);
+INCLUDE_ASM(_ZN11appNetStart11IsConnectedEv);
+INCLUDE_ASM(_ZN11appNetStart7ConnectEv);
+INCLUDE_ASM(_ZN11appNetStart9GetResultEv);
+INCLUDE_ASM(_ZN11appNetStart9GetStatusEv);
+INCLUDE_ASM(_ZN11appNetStart6OnIdleEv);
+INCLUDE_ASM(netRankingFinishRequest);
+INCLUDE_ASM(netRankingGetEntries);
+INCLUDE_ASM(netRankingSubmitScore);

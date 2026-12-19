@@ -1,18 +1,18 @@
 #include "include_asm.h"
 #include "app/test/fldNetwork.h"
 
-INCLUDE_ASM(fldNetworkResetKhFlag); // __int64 fldNetworkResetKhFlag()
-INCLUDE_ASM(fldNetworkSocialAverageUpdate); // __int64 fldNetworkSocialAverageUpdate(int *a1)
-INCLUDE_ASM(fldNetworkResetKhWork); // __int64 fldNetworkResetKhWork()
-INCLUDE_ASM(fldNetworkSocialListUpdate); // __int64 fldNetworkSocialListUpdate(void *, _DWORD *, __int64)
-INCLUDE_ASM(datNetNewsPaperSetAfterSchoolAction); // unsigned __int8 *datNetNewsPaperSetAfterSchoolAction(unsigned __int8 a1)
-INCLUDE_ASM(datNetNewsPaperSetNightAction); // __int64 datNetNewsPaperSetNightAction(__int64 a1)
-INCLUDE_ASM(netNewsPaperSetAnswerSelectNum); // __int64 netNewsPaperSetAnswerSelectNum(__int64 a1)
-INCLUDE_ASM(netNewsPaperSetAnswerSuccess); // __int64 netNewsPaperSetAnswerSuccess(__int64 a1)
-INCLUDE_ASM(netScriptSetStrategyEmpty); // void netScriptSetStrategyEmpty()
-INCLUDE_ASM(netScriptSetStrategySuccessEmpty); // void netScriptSetStrategySuccessEmpty()
-INCLUDE_ASM(_ZN18fldPanelVoiceThiefD1Ev); // unsigned int *fldPanelVoiceThief::~fldPanelVoiceThief(fldPanelVoiceThief *)
-INCLUDE_ASM(_ZN17fldVoiceThiefTaskD0Ev); // __int64 fldVoiceThiefTask::~fldVoiceThiefTask(fldPanelVoiceThief *)
-INCLUDE_ASM(fldBackSwitchInit); // unsigned int *fldBackSwitchInit(fldSelectHolder *)
-INCLUDE_ASM(fldPanelVoiceThiefStart); // __int64 fldPanelVoiceThiefStart(gfdTask *, int)
-INCLUDE_ASM(fldNetworkUpdate); // __int64 fldNetworkUpdate(fldNetworkTask *, long double)
+INCLUDE_ASM(fldNetworkResetKhFlag);
+INCLUDE_ASM(fldNetworkSocialAverageUpdate);
+INCLUDE_ASM(fldNetworkResetKhWork);
+INCLUDE_ASM(fldNetworkSocialListUpdate);
+INCLUDE_ASM(datNetNewsPaperSetAfterSchoolAction);
+INCLUDE_ASM(datNetNewsPaperSetNightAction);
+INCLUDE_ASM(netNewsPaperSetAnswerSelectNum);
+INCLUDE_ASM(netNewsPaperSetAnswerSuccess);
+INCLUDE_ASM(netScriptSetStrategyEmpty);
+INCLUDE_ASM(netScriptSetStrategySuccessEmpty);
+INCLUDE_ASM(_ZN18fldPanelVoiceThiefD1Ev);
+INCLUDE_ASM(_ZN17fldVoiceThiefTaskD0Ev);
+INCLUDE_ASM(fldBackSwitchInit);
+INCLUDE_ASM(fldPanelVoiceThiefStart);
+INCLUDE_ASM(fldNetworkUpdate);

@@ -1,16 +1,16 @@
 #include "include_asm.h"
 #include "app/field/fldSky.h"
 
-INCLUDE_ASM(fldSkyUpdate); // __int64 fldSkyUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldSkyShutdown); // __int64 fldSkyShutdown(gfdTask *)
-INCLUDE_ASM(fldSkyGetVisible); // int fldSkyGetVisible()
-INCLUDE_ASM(fldSkySetVisible); // void fldSkySetVisible(int visible)
-INCLUDE_ASM(fldSkyGetIndex); // unsigned int fldSkyGetIndex()
-INCLUDE_ASM(fldSkySetIndex); // void fldSkySetIndex(int index)
-INCLUDE_ASM(fldSkyGetAlpha); // float fldSkyGetAlpha()
-INCLUDE_ASM(fldSkySetAlpha); // void fldSkySetAlpha(float alpha)
-INCLUDE_ASM(fldSkyGetBlendType); // unsigned int fldSkyGetBlendType()
-INCLUDE_ASM(fldSkySetBlendType); // void fldSkySetBlendType(_DWORD)
-INCLUDE_ASM(fldSkyFilterInitRead); // gfdTask *fldSkyFilterInitRead(gfdTask *parent)
-INCLUDE_ASM(fldSkyCheckReady); // int fldSkyCheckReady()
-INCLUDE_ASM(filterDrawOT_callback); // void filterDrawOT_callback(void *data, fldSkyGrid *)
+INCLUDE_ASM(fldSkyUpdate);
+INCLUDE_ASM(fldSkyShutdown);
+INCLUDE_ASM(fldSkyGetVisible);
+INCLUDE_ASM(fldSkySetVisible);
+INCLUDE_ASM(fldSkyGetIndex);
+INCLUDE_ASM(fldSkySetIndex);
+INCLUDE_ASM(fldSkyGetAlpha);
+INCLUDE_ASM(fldSkySetAlpha);
+INCLUDE_ASM(fldSkyGetBlendType);
+INCLUDE_ASM(fldSkySetBlendType);
+INCLUDE_ASM(fldSkyFilterInitRead);
+INCLUDE_ASM(fldSkyCheckReady);
+INCLUDE_ASM(filterDrawOT_callback);

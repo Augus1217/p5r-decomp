@@ -332,74 +332,15 @@ static partial class Configure
     [GeneratedRegex(@"^(#include ""include_asm.h""|#include ""[\w/.+-]+\.h""|INCLUDE_ASM\(\w+\);( //.*)?)?$")]
     private static partial Regex StubLine();
 
-    [GeneratedRegex(@"\W")]
-    private static partial Regex NotWord();
-
-    const int MaxFileName = 200;    // same rule as tools/nso.cs GetFileName
-
-    /// INCLUDE_ASM argument of a symbol: tools/nso.cs GetFileName.
-    static string GetFileName(string name)
-    {
-        var file = NotWord().Replace(name, "_");
-        if (file.Length <= MaxFileName)
-            return file;
-        var hash = Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(name)));
-        return $"{file[..(MaxFileName - 9)]}_{hash[..8]}";
-    }
-
-    [GeneratedRegex(@"^(\S+) = 0x([0-9A-Fa-f]+); // type:func")]
-    private static partial Regex FunctionSymbolLine();
-
-    /// INCLUDE_ASM argument to the IDB prototype (demangled): config/signatures.tsv rows (address, IDB name,
-    /// prototype) joined with the function symbols of symbol_addrs.txt by address.
-    static Dictionary<string, string> ReadSignatures()
-    {
-        var signatures = new Dictionary<string, string>();
-        var path = Path.Combine(Root, "config", "signatures.tsv");
-        if (!File.Exists(path))
-            return signatures;
-        var byAddress = new Dictionary<long, string>();
-        foreach (var line in File.ReadLines(path))
-        {
-            var cols = line.Split('\t', 3);
-            byAddress[Convert.ToInt64(cols[0], 16)] = cols[2];
-        }
-        var tags = ReadTagTypedefs();
-        foreach (var line in File.ReadLines(Path.Combine(Root, "config", "symbol_addrs.txt")))
-        {
-            var m = FunctionSymbolLine().Match(line);
-            if (m.Success && byAddress.TryGetValue(Convert.ToInt64(m.Groups[2].Value, 16), out var sig))
-                signatures.TryAdd(GetFileName(m.Groups[1].Value), TagName().Replace(sig, t => tags.GetValueOrDefault(t.Value) ?? t.Value));
-        }
-        return signatures;
-    }
-
-    [GeneratedRegex(@"\b\w+_tag\b")]
-    private static partial Regex TagName();
-
-    [GeneratedRegex(@"^typedef (?:struct|union|class) (\w+_tag) (\w+);$", RegexOptions.Multiline)]
-    private static partial Regex TagTypedef();
-
-    /// The typedef name of every tag struct ("foo_tag" -> "foo") as include/forward.h declares it.
-    static Dictionary<string, string> ReadTagTypedefs()
-    {
-        var path = Path.Combine(Root, "include", "forward.h");
-        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
-        if (File.Exists(path))
-            foreach (Match m in TagTypedef().Matches(File.ReadAllText(path)))
-                tags.TryAdd(m.Groups[1].Value, m.Groups[2].Value);
-        return tags;
-    }
-
     static string GetSourcePath(Unit unit) => $"src/{unit.Name}.{(unit.Cpp ? "cpp" : "c")}";
 
     /// The unit header tools/headers.cs writes from the IDB, included by the stub when it exists.
     static string GetHeaderPath(Unit unit) => $"{unit.Name}.h";
 
-    static string FormatStub(Unit unit, IEnumerable<string> funcs, Dictionary<string, string> signatures)
+    static string FormatStub(Unit unit, IEnumerable<string> funcs)
     {
         string header = File.Exists(Path.Combine(Root, "include", GetHeaderPath(unit))) ? $"#include \"{GetHeaderPath(unit)}\"\n" : "";
-        return string.Concat(funcs.Select(f => signatures.TryGetValue(f, out var sig) ? $"INCLUDE_ASM({f}); // {sig}\n" : $"INCLUDE_ASM({f});\n")
+        return string.Concat(funcs.Select(f => $"INCLUDE_ASM({f});\n")
                                   .Prepend("#include \"include_asm.h\"\n" + header + "\n"));
     }
 
@@ -410,14 +351,13 @@ static partial class Configure
     static void WriteCSources(List<Unit> units)
     {
         var funcs = ReadUnitFunctions();
-        var signatures = ReadSignatures();
         var wanted = new HashSet<string>();
         foreach (var unit in units)
         {
             var path = Path.Combine(Root, GetSourcePath(unit));
             wanted.Add(path);
             string? text = File.Exists(path) ? File.ReadAllText(path) : null;
-            var stub = FormatStub(unit, funcs[unit.Name], signatures);
+            var stub = FormatStub(unit, funcs[unit.Name]);
             if (text is null || IsStub(text) && text != stub)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);

@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "lib/nex/SecureStream.h"
 
-INCLUDE_ASM(_ZN2nn3nex12SecureStream24FilterIncomingConnectionEPNS0_6BufferES3_PNS0_8EndPointE); // __int64 nn::nex::SecureStream::FilterIncomingConnection(nn::nex::SecureStream *this, nn::nex::Buffer *, nn::nex::Buffer *, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStreamC1ENS0_9SharedPtrINS0_20AuthenticationClientEEE); // void nn::nex::SecureStream::SecureStream(nn::nex::SecureStream *this, nn::nex::SharedPtr *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStreamD1Ev); // void nn::nex::SecureStream::~SecureStream(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStreamD0Ev); // void nn::nex::SecureStream::~SecureStream(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream17ResponsibleForURLEPKNS0_10StationURLE); // __int64 nn::nex::SecureStream::ResponsibleForURL(nn::nex::SecureStream *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream10GetURLTypeEv); // __int64 nn::nex::SecureStream::GetURLType(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream14CreateEndPointEPKNS0_10StationURLE); // __int64 nn::nex::SecureStream::CreateEndPoint(nn::nex::SecureStream *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream13CloseEndPointEPNS0_8EndPointE); // __int64 nn::nex::SecureStream::CloseEndPoint(nn::nex::SecureStream *this, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEPKNS0_10StationURLE); // __int64 nn::nex::SecureStream::OpenEndPoint(nn::nex::SecureStream *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEj); // __int64 nn::nex::SecureStream::OpenEndPoint(nn::nex::SecureStream *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByPIDEm); // __int64 nn::nex::SecureStream::FindEndPointByPID(nn::nex::SecureStream *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByCIDEj); // __int64 nn::nex::SecureStream::FindEndPointByCID(nn::nex::SecureStream *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex12SecureStream19GetAllConnectionIDsEv); // __int64 nn::nex::SecureStream::GetAllConnectionIDs(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream17GetEndPointNumberEv); // __int64 nn::nex::SecureStream::GetEndPointNumber(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream15LockEndPointMapEv); // __int64 nn::nex::SecureStream::LockEndPointMap(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream17UnlockEndPointMapEv); // __int64 nn::nex::SecureStream::UnlockEndPointMap(nn::nex::SecureStream *this)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream21ReceiveIncomingPacketEthPNS0_6PacketE); // __int64 nn::nex::SecureStream::ReceiveIncomingPacket(nn::nex::SecureStream *this, unsigned __int16, unsigned __int8, nn::nex::Packet *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream6DoWorkEPKNS0_4TimeE); // __int64 nn::nex::SecureStream::DoWork(nn::nex::SecureStream *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream13GetNbLocalURLEv); // __int64 nn::nex::SecureStream::GetNbLocalURL(nn::nex::SecureStream *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream11GetLocalURLEj); // __int64 nn::nex::SecureStream::GetLocalURL(nn::nex::SecureStream *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream10ReleaseURLEPNS0_10StationURLE); // __int64 nn::nex::SecureStream::ReleaseURL(nn::nex::SecureStream *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex12SecureStream8BuildURLEjm); // __int64 nn::nex::SecureStream::BuildURL(nn::nex::SecureStream *this, unsigned int, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3nex12SecureStream24FilterIncomingConnectionEPNS0_6BufferES3_PNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStreamC1ENS0_9SharedPtrINS0_20AuthenticationClientEEE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStreamD1Ev);
+INCLUDE_ASM(_ZN2nn3nex12SecureStreamD0Ev);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream17ResponsibleForURLEPKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream10GetURLTypeEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream14CreateEndPointEPKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream13CloseEndPointEPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEPKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream12OpenEndPointEj);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByPIDEm);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream17FindEndPointByCIDEj);
+INCLUDE_ASM(_ZNK2nn3nex12SecureStream19GetAllConnectionIDsEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream17GetEndPointNumberEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream15LockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream17UnlockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream21ReceiveIncomingPacketEthPNS0_6PacketE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream6DoWorkEPKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream13GetNbLocalURLEv);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream11GetLocalURLEj);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream10ReleaseURLEPNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex12SecureStream8BuildURLEjm);

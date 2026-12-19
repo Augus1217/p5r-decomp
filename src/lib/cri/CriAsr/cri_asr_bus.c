@@ -1,43 +1,43 @@
 #include "include_asm.h"
 #include "lib/cri/CriAsr/cri_asr_bus.h"
 
-INCLUDE_ASM(criAsrBus_Initialize); // _QWORD *criAsrBus_Initialize(_QWORD *bus)
-INCLUDE_ASM(criAsrMixer_Init); // void *criAsrMixer_Init(_QWORD *)
-INCLUDE_ASM(criAsrMixer_ClearRoutes); // void criAsrMixer_ClearRoutes(__int64 *routes)
-INCLUDE_ASM(criNullFunc); // void criNullFunc()
-INCLUDE_ASM(criAsrBus_UpdateVolume); // __int64 criAsrBus_UpdateVolume(__int64 bus, __int64 asr, unsigned int voiceCount, unsigned int channelCount, __int64 buffers)
-INCLUDE_ASM(criAsrBus_MixRamped); // void criAsrBus_MixRamped(__int64 bus, __int64 asr, unsigned int route, unsigned int channelCount, unsigned int frameCount, __int64 buffers)
-INCLUDE_ASM(criAsrBus_Mix); // void criAsrBus_Mix(__int64 bus, __int64 asr, unsigned int route, unsigned int channelCount, unsigned int frameCount, __int64 buffers)
-INCLUDE_ASM(criAsrBus_CalculateGainMatrix); // void criAsrBus_CalculateGainMatrix(int mode, int channelCount, float *src, float *dst, float gain, float scale)
-INCLUDE_ASM(criAsrVolume_Set); // __int64 criAsrVolume_Set(unsigned __int64, float)
-INCLUDE_ASM(criAsrMixer_SetMatrix); // __int64 criAsrMixer_SetMatrix(__int64 result, int, int, int *)
-INCLUDE_ASM(criAsrMixer_AttachRoute); // __int64 criAsrMixer_AttachRoute(__int64 result, int, char, float)
-INCLUDE_ASM(criAsrBus_GetVolume); // float criAsrBus_GetVolume(__int64 bus)
-INCLUDE_ASM(criAsrBus_GetSendLevel); // float criAsrBus_GetSendLevel(__int64 bus, int route)
-INCLUDE_ASM(criAsrBus_AddSamples); // float *criAsrBus_AddSamples(void *dst, float *src, int count)
-INCLUDE_ASM(criAsrBus_AddScaledSamples); // float *criAsrBus_AddScaledSamples(void *dst, float *src, int count, float gain)
-INCLUDE_ASM(criAsrBus_AddRamp); // float *criAsrBus_AddRamp(void *dst, float *src, unsigned int count, float from, float to)
-INCLUDE_ASM(criAsrBus_AddSamplesSimd); // float32x4_t *criAsrBus_AddSamplesSimd(void *dst, float32x4_t *src, unsigned int count)
-INCLUDE_ASM(criAsrBus_AddScaledSamplesSimd); // float32x4_t *criAsrBus_AddScaledSamplesSimd(void *, float32x4_t *, unsigned int, int32x2_t)
-INCLUDE_ASM(criAsrBus_AddRampSimd); // float32x4_t *criAsrBus_AddRampSimd(void *dst, float32x4_t *src, unsigned int count, long double from, long double to)
-INCLUDE_ASM(criAsrBus_CalculateWorkSize); // __int64 criAsrBus_CalculateWorkSize(_DWORD *)
-INCLUDE_ASM(criAsrBus_Create); // CriAsrBusTag *criAsrBus_Create(CriAsrTag *, CriAsrBusConfig *, void *, int)
-INCLUDE_ASM(criAsrBus_GetBus); // __int64 criAsrBus_GetBus(__int64 bus)
-INCLUDE_ASM(criAsrBus_Execute); // __int64 criAsrBus_Execute(__int64 *, unsigned int *)
-INCLUDE_ASM(criAsrBus_ReleaseBuffer); // __int64 criAsrBus_ReleaseBuffer(unsigned __int64)
-INCLUDE_ASM(criAsrBus_GetData); // CriAsrBusDataTag *criAsrBus_GetData(CriAsrBusTag *)
-INCLUDE_ASM(criAsrBus_SearchRoute); // int criAsrBus_SearchRoute(void *, void *, int)
-INCLUDE_ASM(criAsrBus_AttachRoute); // __int64 criAsrBus_AttachRoute(__int64 bus, int route, char flag, float level)
-INCLUDE_ASM(criAsrBus_ClearRoutes); // _QWORD *criAsrBus_ClearRoutes(__int64 bus)
-INCLUDE_ASM(criAsrBus_SetVolume); // __int64 criAsrBus_SetVolume(CriAsrBusTag *a1, float a2)
-INCLUDE_ASM(criAsrBus_SetPan3d); // __int64 criAsrBus_SetPan3d(unsigned __int64 bus, __int64 *pan)
-INCLUDE_ASM(criAsrBus_GetPan3d); // __int64 criAsrBus_GetPan3d(unsigned __int64 bus, _QWORD *pan)
-INCLUDE_ASM(criAsrBus_SetMatrix); // __int64 criAsrBus_SetMatrix(__int64 bus, int rows, int cols, int *matrix)
-INCLUDE_ASM(criAsrBus_SetSendLevel); // __int64 criAsrBus_SetSendLevel(__int64 bus, int route, float level)
-INCLUDE_ASM(criAsrBus_Reset); // void criAsrBus_Reset(__int64)
-INCLUDE_ASM(criAsrBus_InitMixer); // void *criAsrBus_InitMixer(__int64)
-INCLUDE_ASM(criAsrBus_CalculateWorkSizeForAttachDsp); // int criAsrBus_CalculateWorkSizeForAttachDsp(CriAsrBusDspConfig *)
-INCLUDE_ASM(criAsrBus_AttachDsp); // void criAsrBus_AttachDsp(CriAsrBusTag *, CriAsrBusDspConfig *, void *, int)
-INCLUDE_ASM(criAsrBus_Terminate); // __int64 criAsrBus_Terminate(__int64)
-INCLUDE_ASM(criAsrBus_FindEffectIndex); // __int64 criAsrBus_FindEffectIndex(__int64, const char *)
-INCLUDE_ASM(criAsrBus_GetDsp); // CriDspObj *criAsrBus_GetDsp(CriAsrBusTag *, unsigned int)
+INCLUDE_ASM(criAsrBus_Initialize);
+INCLUDE_ASM(criAsrMixer_Init);
+INCLUDE_ASM(criAsrMixer_ClearRoutes);
+INCLUDE_ASM(criNullFunc);
+INCLUDE_ASM(criAsrBus_UpdateVolume);
+INCLUDE_ASM(criAsrBus_MixRamped);
+INCLUDE_ASM(criAsrBus_Mix);
+INCLUDE_ASM(criAsrBus_CalculateGainMatrix);
+INCLUDE_ASM(criAsrVolume_Set);
+INCLUDE_ASM(criAsrMixer_SetMatrix);
+INCLUDE_ASM(criAsrMixer_AttachRoute);
+INCLUDE_ASM(criAsrBus_GetVolume);
+INCLUDE_ASM(criAsrBus_GetSendLevel);
+INCLUDE_ASM(criAsrBus_AddSamples);
+INCLUDE_ASM(criAsrBus_AddScaledSamples);
+INCLUDE_ASM(criAsrBus_AddRamp);
+INCLUDE_ASM(criAsrBus_AddSamplesSimd);
+INCLUDE_ASM(criAsrBus_AddScaledSamplesSimd);
+INCLUDE_ASM(criAsrBus_AddRampSimd);
+INCLUDE_ASM(criAsrBus_CalculateWorkSize);
+INCLUDE_ASM(criAsrBus_Create);
+INCLUDE_ASM(criAsrBus_GetBus);
+INCLUDE_ASM(criAsrBus_Execute);
+INCLUDE_ASM(criAsrBus_ReleaseBuffer);
+INCLUDE_ASM(criAsrBus_GetData);
+INCLUDE_ASM(criAsrBus_SearchRoute);
+INCLUDE_ASM(criAsrBus_AttachRoute);
+INCLUDE_ASM(criAsrBus_ClearRoutes);
+INCLUDE_ASM(criAsrBus_SetVolume);
+INCLUDE_ASM(criAsrBus_SetPan3d);
+INCLUDE_ASM(criAsrBus_GetPan3d);
+INCLUDE_ASM(criAsrBus_SetMatrix);
+INCLUDE_ASM(criAsrBus_SetSendLevel);
+INCLUDE_ASM(criAsrBus_Reset);
+INCLUDE_ASM(criAsrBus_InitMixer);
+INCLUDE_ASM(criAsrBus_CalculateWorkSizeForAttachDsp);
+INCLUDE_ASM(criAsrBus_AttachDsp);
+INCLUDE_ASM(criAsrBus_Terminate);
+INCLUDE_ASM(criAsrBus_FindEffectIndex);
+INCLUDE_ASM(criAsrBus_GetDsp);

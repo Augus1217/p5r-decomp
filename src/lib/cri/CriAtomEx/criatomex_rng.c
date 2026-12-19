@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomEx/criatomex_rng.h"
 
-INCLUDE_ASM(criAtomExRng_CopyState); // void *criAtomExRng_CopyState(void *)
-INCLUDE_ASM(criAtomExRng_CalculateWorkSize); // int criAtomExRng_CalculateWorkSize()
-INCLUDE_ASM(criAtomExRng_Create); // void *criAtomExRng_Create(void *, int)
-INCLUDE_ASM(criAtomExRng_Destroy); // void criAtomExRng_Destroy(void *)
-INCLUDE_ASM(criAtomExRng_Generate); // int criAtomExRng_Generate(void *, int, int)
-INCLUDE_ASM(criAtomExRng_SetSeed); // void criAtomExRng_SetSeed(void *, unsigned int)
-INCLUDE_ASM(criAtomExRng_GetWorkSize); // __int64 criAtomExRng_GetWorkSize()
-INCLUDE_ASM(criAtomExRng_CreateWithTimeSeed); // void *criAtomExRng_CreateWithTimeSeed(void *work, int workSize)
-INCLUDE_ASM(criAtomEx_NoOpForward); // __int64 criAtomEx_NoOpForward()
-INCLUDE_ASM(criAtomExRng_GetIntInRange); // __int64 criAtomExRng_GetIntInRange(__int64, int, int)
-INCLUDE_ASM(j_criAtomExRng_InitState); // __int64 j_criAtomExRng_InitState()
-INCLUDE_ASM(criAtomEx_CalculateRawPcmPlayerPoolWorkSize); // __int64 criAtomEx_CalculateRawPcmPlayerPoolWorkSize(_QWORD *)
-INCLUDE_ASM(criAtomExVoicePool_AllocateRawPcmVoicePool); // CriAtomPlayerPoolTag *criAtomExVoicePool_AllocateRawPcmVoicePool(_QWORD *, void *, signed int)
-INCLUDE_ASM(criAtomPlayerPool_CalculateWorkSizeForRawPcmPlayerPool); // __int64 criAtomPlayerPool_CalculateWorkSizeForRawPcmPlayerPool(__int64)
-INCLUDE_ASM(criAtomPlayerPool_CreateRawPcmPlayerPool); // CriAtomPlayerPoolTag *criAtomPlayerPool_CreateRawPcmPlayerPool(int *, __int64, int)
-INCLUDE_ASM(criAtomPlayer_CalculateWorkSizeForRawPcmDecoder); // __int64 criAtomPlayer_CalculateWorkSizeForRawPcmDecoder(int *)
-INCLUDE_ASM(criAtomPlayer_AttachRawPcmDecoder); // __int64 criAtomPlayer_AttachRawPcmDecoder(CriAtomPlayerTag *, int *, void *, int)
-INCLUDE_ASM(criAtomPlayer_CalculateWorkSizeForRawPcmPlayer); // __int64 criAtomPlayer_CalculateWorkSizeForRawPcmPlayer(void *)
-INCLUDE_ASM(criAtomPlayer_ParseRawPcmPlayerConfig); // _QWORD *criAtomPlayer_ParseRawPcmPlayerConfig(void *, __int64, _DWORD *)
-INCLUDE_ASM(criAtomPlayer_CreateRawPcmPlayer); // CriAtomPlayerTag *criAtomPlayer_CreateRawPcmPlayer(unsigned int *, char *, signed int)
-INCLUDE_ASM(criAtomPlayer_SetRawPcmFormatUnsafe); // __int64 criAtomPlayer_SetRawPcmFormatUnsafe(__int64, int, int, int)
-INCLUDE_ASM(criAtom_Initialize_0); // void criAtom_Initialize_0()
-INCLUDE_ASM(criAtom_Finalize); // void criAtom_Finalize()
+INCLUDE_ASM(criAtomExRng_CopyState);
+INCLUDE_ASM(criAtomExRng_CalculateWorkSize);
+INCLUDE_ASM(criAtomExRng_Create);
+INCLUDE_ASM(criAtomExRng_Destroy);
+INCLUDE_ASM(criAtomExRng_Generate);
+INCLUDE_ASM(criAtomExRng_SetSeed);
+INCLUDE_ASM(criAtomExRng_GetWorkSize);
+INCLUDE_ASM(criAtomExRng_CreateWithTimeSeed);
+INCLUDE_ASM(criAtomEx_NoOpForward);
+INCLUDE_ASM(criAtomExRng_GetIntInRange);
+INCLUDE_ASM(j_criAtomExRng_InitState);
+INCLUDE_ASM(criAtomEx_CalculateRawPcmPlayerPoolWorkSize);
+INCLUDE_ASM(criAtomExVoicePool_AllocateRawPcmVoicePool);
+INCLUDE_ASM(criAtomPlayerPool_CalculateWorkSizeForRawPcmPlayerPool);
+INCLUDE_ASM(criAtomPlayerPool_CreateRawPcmPlayerPool);
+INCLUDE_ASM(criAtomPlayer_CalculateWorkSizeForRawPcmDecoder);
+INCLUDE_ASM(criAtomPlayer_AttachRawPcmDecoder);
+INCLUDE_ASM(criAtomPlayer_CalculateWorkSizeForRawPcmPlayer);
+INCLUDE_ASM(criAtomPlayer_ParseRawPcmPlayerConfig);
+INCLUDE_ASM(criAtomPlayer_CreateRawPcmPlayer);
+INCLUDE_ASM(criAtomPlayer_SetRawPcmFormatUnsafe);
+INCLUDE_ASM(criAtom_Initialize_0);
+INCLUDE_ASM(criAtom_Finalize);

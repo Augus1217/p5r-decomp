@@ -1,31 +1,31 @@
 #include "include_asm.h"
 #include "lib/cri/criAfxDelay.h"
 
-INCLUDE_ASM(criAfxDelay_GetName); // const char *criAfxDelay_GetName()
-INCLUDE_ASM(criAfxMultiTapDelay_GetName); // const char *criAfxMultiTapDelay_GetName()
-INCLUDE_ASM(criAfxEcho_GetName); // const char *criAfxEcho_GetName()
-INCLUDE_ASM(criAfxDelay_CalcWorkSize); // __int64 criAfxDelay_CalcWorkSize(unsigned int *config)
-INCLUDE_ASM(criAfxChorus_CalcWorkSize); // __int64 criAfxChorus_CalcWorkSize(unsigned int *config)
-INCLUDE_ASM(criAfxMultiTapDelay_CalcWorkSize); // __int64 criAfxMultiTapDelay_CalcWorkSize(_DWORD *config)
-INCLUDE_ASM(criAfxDelay_Create); // unsigned __int64 criAfxDelay_Create(__int64 config, __int64 work, int maxWorkSize)
-INCLUDE_ASM(criAfxDelay_UpdateParameter); // __int64 criAfxDelay_UpdateParameter(__int64 delay)
-INCLUDE_ASM(criAfxMultiTapDelay_Create); // _DWORD *criAfxMultiTapDelay_Create(__int64 config, __int64 work, int maxWorkSize)
-INCLUDE_ASM(criAfxMultiTapDelay_UpdateParameter); // void criAfxMultiTapDelay_UpdateParameter(__int64 multiTapDelay)
-INCLUDE_ASM(criAfxChorus_Create); // unsigned __int64 criAfxChorus_Create(__int64 config, __int64 work, int maxWorkSize)
-INCLUDE_ASM(criAfxChorus_UpdateParameter); // float criAfxChorus_UpdateParameter(__int64 chorus)
-INCLUDE_ASM(criAfxEffect_Nop); // void criAfxEffect_Nop()
-INCLUDE_ASM(criAfxEffect_Idle); // void criAfxEffect_Idle()
-INCLUDE_ASM(criAfxEffect_Skip); // void criAfxEffect_Skip()
-INCLUDE_ASM(criAfxDelay_Reset); // void *criAfxDelay_Reset(__int64 delay)
-INCLUDE_ASM(criAfxDelay_Validate); // __int64 criAfxDelay_Validate(unsigned __int64 delay)
-INCLUDE_ASM(criAfxDelay_Update); // __int64 criAfxDelay_Update(unsigned __int64 delay, __int64 in, __int64 out, unsigned int count, int flag, _DWORD *pOverflow)
-INCLUDE_ASM(criAfxSurround_Process); // _DWORD *criAfxSurround_Process(void *, __int64, __int64, unsigned int, int, _DWORD *)
-INCLUDE_ASM(criAfxSurround_MixChannels); // _DWORD *criAfxSurround_MixChannels(void *, _QWORD *, __int64, int, unsigned int)
-INCLUDE_ASM(criAfxDelay_UpdateMix); // __int64 criAfxDelay_UpdateMix(unsigned __int64 delay, __int64 in, __int64 out, unsigned int count, int flag, _DWORD *pOverflow)
-INCLUDE_ASM(criAfxDelay_Blend); // float criAfxDelay_Blend(__int64, unsigned int, float *, float *, float *, float *, float *, unsigned __int64, float, double)
-INCLUDE_ASM(criAfxDelay_SetParameter); // __int64 criAfxDelay_SetParameter(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxMultiTapDelay_SetParameter); // __int64 criAfxMultiTapDelay_SetParameter(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxDelay_GetParameter); // float criAfxDelay_GetParameter(__int64, unsigned int)
-INCLUDE_ASM(criAfxMultiTapDelay_GetParameter); // float criAfxMultiTapDelay_GetParameter(__int64, unsigned int)
-INCLUDE_ASM(criAfxDelay_GetNumProcessChannels); // __int64 criAfxDelay_GetNumProcessChannels(unsigned __int64, _DWORD *, _DWORD *)
-INCLUDE_ASM(criAfxMultiTapDelay_GetNumProcessChannels); // __int64 criAfxMultiTapDelay_GetNumProcessChannels(unsigned __int64, unsigned int *, _DWORD *)
+INCLUDE_ASM(criAfxDelay_GetName);
+INCLUDE_ASM(criAfxMultiTapDelay_GetName);
+INCLUDE_ASM(criAfxEcho_GetName);
+INCLUDE_ASM(criAfxDelay_CalcWorkSize);
+INCLUDE_ASM(criAfxChorus_CalcWorkSize);
+INCLUDE_ASM(criAfxMultiTapDelay_CalcWorkSize);
+INCLUDE_ASM(criAfxDelay_Create);
+INCLUDE_ASM(criAfxDelay_UpdateParameter);
+INCLUDE_ASM(criAfxMultiTapDelay_Create);
+INCLUDE_ASM(criAfxMultiTapDelay_UpdateParameter);
+INCLUDE_ASM(criAfxChorus_Create);
+INCLUDE_ASM(criAfxChorus_UpdateParameter);
+INCLUDE_ASM(criAfxEffect_Nop);
+INCLUDE_ASM(criAfxEffect_Idle);
+INCLUDE_ASM(criAfxEffect_Skip);
+INCLUDE_ASM(criAfxDelay_Reset);
+INCLUDE_ASM(criAfxDelay_Validate);
+INCLUDE_ASM(criAfxDelay_Update);
+INCLUDE_ASM(criAfxSurround_Process);
+INCLUDE_ASM(criAfxSurround_MixChannels);
+INCLUDE_ASM(criAfxDelay_UpdateMix);
+INCLUDE_ASM(criAfxDelay_Blend);
+INCLUDE_ASM(criAfxDelay_SetParameter);
+INCLUDE_ASM(criAfxMultiTapDelay_SetParameter);
+INCLUDE_ASM(criAfxDelay_GetParameter);
+INCLUDE_ASM(criAfxMultiTapDelay_GetParameter);
+INCLUDE_ASM(criAfxDelay_GetNumProcessChannels);
+INCLUDE_ASM(criAfxMultiTapDelay_GetNumProcessChannels);

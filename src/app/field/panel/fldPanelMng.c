@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelMng.h"
 
-INCLUDE_ASM(fldPanelWindowSetIndex); // gfdTask *fldPanelWindowSetIndex(_QWORD)
-INCLUDE_ASM(fldPanelWindowSetNames); // void fldPanelWindowSetNames(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelStart); // gfdTask *fldPanelStart(_QWORD, _QWORD)
-INCLUDE_ASM(fldPanelMngChangeState); // void fldPanelMngChangeState(int a1, int *a2)
-INCLUDE_ASM(fldPanelWindowWaitLoad); // __int64 fldPanelWindowWaitLoad(gfdTask *a1)
-INCLUDE_ASM(fldPanelWindowTaskEnd); // __int64 fldPanelWindowTaskEnd(gfdTask *)
-INCLUDE_ASM(fldPnlMngIsReady); // __int64 fldPnlMngIsReady()
-INCLUDE_ASM(fldPanelMngStepBack); // gfdTask *fldPanelMngStepBack(_QWORD)
-INCLUDE_ASM(fldPanelMngOpen); // gfdTask *fldPanelMngOpen(void)
-INCLUDE_ASM(fldPnlMngCanOpenMenu); // __int64 fldPnlMngCanOpenMenu()
-INCLUDE_ASM(fldPanelMngCheckNotExist); // __int64 fldPanelMngCheckNotExist()
-INCLUDE_ASM(fldPanelMngCanSync); // bool fldPanelMngCanSync()
-INCLUDE_ASM(fldPanelIsIdle); // __int64 fldPanelIsIdle()
-INCLUDE_ASM(fldPnlMngExists); // __int64 fldPnlMngExists()
-INCLUDE_ASM(fldPnlMngIsTransitioning); // gfdTask *fldPnlMngIsTransitioning()
-INCLUDE_ASM(j_fldSelectSlotPendingCheck); // __int64 j_fldSelectSlotPendingCheck()
-INCLUDE_ASM(fldPanelMngIsActive); // bool fldPanelMngIsActive()
-INCLUDE_ASM(fldPanelMngCanDraw); // __int64 fldPanelMngCanDraw()
-INCLUDE_ASM(fldPanelWindowSetPos); // gfdTask *fldPanelWindowSetPos(fldModelInfo *)
-INCLUDE_ASM(fldPanelWindowSetHidden); // gfdTask *fldPanelWindowSetHidden(char a1)
-INCLUDE_ASM(fldPanelWindowIsVisible); // gfdTask *fldPanelWindowIsVisible()
-INCLUDE_ASM(fldDrawRotatedNumber); // __int64 fldDrawRotatedNumber(unsigned int, unsigned int, unsigned __int8, __int16, __int16, sprWork_s *, float, float, float, float, float, float)
-INCLUDE_ASM(fldPanelWindowSetFlag_0); // gfdTask *fldPanelWindowSetFlag_0(char on)
-INCLUDE_ASM(fldGetPanelIndex); // __int64 fldGetPanelIndex(__int64 index)
-INCLUDE_ASM(fldCaptureUpdate); // void fldCaptureUpdate(fldCaptureWork *)
-INCLUDE_ASM(fldPanelWindowUpdateParticles); // void fldPanelWindowUpdateParticles(__int64, float, double)
-INCLUDE_ASM(fldAnimUpdate); // void fldAnimUpdate(fldAnim *anim, float dt)
+INCLUDE_ASM(fldPanelWindowSetIndex);
+INCLUDE_ASM(fldPanelWindowSetNames);
+INCLUDE_ASM(fldPanelStart);
+INCLUDE_ASM(fldPanelMngChangeState);
+INCLUDE_ASM(fldPanelWindowWaitLoad);
+INCLUDE_ASM(fldPanelWindowTaskEnd);
+INCLUDE_ASM(fldPnlMngIsReady);
+INCLUDE_ASM(fldPanelMngStepBack);
+INCLUDE_ASM(fldPanelMngOpen);
+INCLUDE_ASM(fldPnlMngCanOpenMenu);
+INCLUDE_ASM(fldPanelMngCheckNotExist);
+INCLUDE_ASM(fldPanelMngCanSync);
+INCLUDE_ASM(fldPanelIsIdle);
+INCLUDE_ASM(fldPnlMngExists);
+INCLUDE_ASM(fldPnlMngIsTransitioning);
+INCLUDE_ASM(j_fldSelectSlotPendingCheck);
+INCLUDE_ASM(fldPanelMngIsActive);
+INCLUDE_ASM(fldPanelMngCanDraw);
+INCLUDE_ASM(fldPanelWindowSetPos);
+INCLUDE_ASM(fldPanelWindowSetHidden);
+INCLUDE_ASM(fldPanelWindowIsVisible);
+INCLUDE_ASM(fldDrawRotatedNumber);
+INCLUDE_ASM(fldPanelWindowSetFlag_0);
+INCLUDE_ASM(fldGetPanelIndex);
+INCLUDE_ASM(fldCaptureUpdate);
+INCLUDE_ASM(fldPanelWindowUpdateParticles);
+INCLUDE_ASM(fldAnimUpdate);

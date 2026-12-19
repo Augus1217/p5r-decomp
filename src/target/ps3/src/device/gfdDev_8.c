@@ -1,62 +1,62 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDev_8.h"
 
-INCLUDE_ASM(gfdDevCmdCalcMorphGeometry); // float gfdDevCmdCalcMorphGeometry(float *, unsigned int, gfdStridedArray *, gfdMorphGeometry *, float *, unsigned int, float)
-INCLUDE_ASM(gfdDevRenderStateCreate); // __int64 gfdDevRenderStateCreate()
-INCLUDE_ASM(gfdDevRenderStateReset); // void gfdDevRenderStateReset(void *)
-INCLUDE_ASM(j_gfdMemFree_24); // __int64 j_gfdMemFree_24(__int64 a1)
-INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil); // void gfdDevRenderStateResetAlphaStencil(gfdDeviceRenderStateAlphaStencil *)
-INCLUDE_ASM(gfdDevRenderStateSetColorMaskAll); // void gfdDevRenderStateSetColorMaskAll(gfdRenderPassState *)
-INCLUDE_ASM(gfdDevRenderStateResetStencilMask); // void gfdDevRenderStateResetStencilMask(gfdDevStencilMaskState *)
-INCLUDE_ASM(gfdDevRenderStateApply); // void gfdDevRenderStateApply(unsigned int *, gfdDeviceRenderStateObject *)
-INCLUDE_ASM(gfdDevRenderStateSetAlphaTest); // void gfdDevRenderStateSetAlphaTest(gfdDeviceRenderStateAlphaTest *, char, unsigned __int16, char)
-INCLUDE_ASM(gfdDevRenderStateSetStencilTestEnable); // void gfdDevRenderStateSetStencilTestEnable(gfdDevStencilTestState *, char)
-INCLUDE_ASM(gfdDevRenderStateSetStencilFunc); // void gfdDevRenderStateSetStencilFunc(gfdDevStencilFuncState *, int, int)
-INCLUDE_ASM(gfdDevRenderStateSetStencilOp); // void gfdDevRenderStateSetStencilOp(gfdDevStencilOpState *, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(gfdDevRenderStateSetStencilRef); // void gfdDevRenderStateSetStencilRef(gfdDevStencilRefState *, char, char, char, char)
-INCLUDE_ASM(gfdDevRenderStateSetBlendEnable); // void gfdDevRenderStateSetBlendEnable(gfdDeviceRenderStateBlend *, int)
-INCLUDE_ASM(gfdDevRenderStateSetBlendOp); // void gfdDevRenderStateSetBlendOp(gfdDevBlendOpState *, __int16, __int16)
-INCLUDE_ASM(gfdDevRenderStateSetBlendFunc); // void gfdDevRenderStateSetBlendFunc(gfdDevBlendFuncState *, __int16, __int16, __int16, __int16)
-INCLUDE_ASM(gfdDevRenderStateSetBlendMode); // void gfdDevRenderStateSetBlendMode(gfdDevBlendModeState *, unsigned int)
-INCLUDE_ASM(gfdDevRenderStateSetBlendModeAlt); // void gfdDevRenderStateSetBlendModeAlt(gfdDevBlendModeState *, unsigned int)
-INCLUDE_ASM(gfdDevShaderStateCreate); // __int64 gfdDevShaderStateCreate()
-INCLUDE_ASM(gfdDevStateBlockResetA); // _QWORD *gfdDevStateBlockResetA(gfdDeviceRenderContext *)
-INCLUDE_ASM(gfdDevShaderStateRelease); // __int64 gfdDevShaderStateRelease(gfdDevShaderRefList *)
-INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest); // void gfdDevShaderStateUpdateAlphaTest(gfdDeviceVertexShaderState *)
-INCLUDE_ASM(gfdDevShaderStateApply); // __int64 gfdDevShaderStateApply(gfdDeviceFragmentShaderState *)
-INCLUDE_ASM(gfdDevStateBlockResetB); // _QWORD *gfdDevStateBlockResetB(gfdDeviceRenderContext *)
-INCLUDE_ASM(gfdDevConstantStateCreate); // __int64 gfdDevConstantStateCreate()
-INCLUDE_ASM(j_gfdMemFree_25); // __int64 j_gfdMemFree_25(__int64 a1)
-INCLUDE_ASM(gfdDevConstantStateApply); // void gfdDevConstantStateApply(gfdDeviceRenderContext *)
-INCLUDE_ASM(gfdDevConstantStateClearSkin); // void gfdDevConstantStateClearSkin(gfdDevSkinState *)
-INCLUDE_ASM(gfdDevConstantStateSetScreenParams); // void gfdDevConstantStateSetScreenParams(gfdDeviceRenderContext *, float, float)
-INCLUDE_ASM(gfdDevCmdClearGeometryRes); // void gfdDevCmdClearGeometryRes(gfdDevCmdGeometryResState *)
-INCLUDE_ASM(gfdDevCmdSelectSkinBuffers); // void gfdDevCmdSelectSkinBuffers(gfdDevSkinBuffers *, __int64, __int64, int, int, __int64, int)
-INCLUDE_ASM(gfdDevCmdBindSkinnedGeometry); // __int64 gfdDevCmdBindSkinnedGeometry(__int64, gfdDevSkinBuffers *)
-INCLUDE_ASM(gfdDeviceRenderLookupFormatByte); // __int64 gfdDeviceRenderLookupFormatByte(__int64 a1)
-INCLUDE_ASM(gfdDevTextureStateCreate); // __int64 gfdDevTextureStateCreate()
-INCLUDE_ASM(gfdDevStateBlockClear); // void gfdDevStateBlockClear(gfdDeviceRenderContext *)
-INCLUDE_ASM(j_gfdMemFree_26); // __int64 j_gfdMemFree_26(__int64 a1)
-INCLUDE_ASM(gfdDevTextureStateApply); // void gfdDevTextureStateApply(gfdDeviceRenderContext *, gfdDeviceRenderTargetObject *)
-INCLUDE_ASM(gfdDevTextureStateSetTexture); // void gfdDevTextureStateSetTexture(gfdDeviceRenderContext *, unsigned int, __int64 *)
-INCLUDE_ASM(gfdDevTextureStateSetSampler); // void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *, unsigned int, gfdDeviceRenderStateParams *)
-INCLUDE_ASM(_ZN16gfdDeviceTextureD1Ev); // __int64 gfdDeviceTexture::~gfdDeviceTexture(gfdDeviceTexture_t *)
-INCLUDE_ASM(_ZN16gfdDeviceTextureD0Ev); // __int64 gfdDeviceTexture::~gfdDeviceTexture(gfdDeviceTexture_t *)
-INCLUDE_ASM(_ZN16gfdDeviceTextureC1EP24gfdDeviceTextureBody_tag); // void gfdDeviceTexture::gfdDeviceTexture(gfdDeviceTexture_t *, gfdDeviceTextureBody *)
-INCLUDE_ASM(gfdDevBindShaderConstants); // __int64 gfdDevBindShaderConstants(gfdDevShaderConstants *)
-INCLUDE_ASM(gfdDevFrameResourceAdd); // __int64 gfdDevFrameResourceAdd(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdDevFrameResourceReleaseAll); // __int64 gfdDevFrameResourceReleaseAll(__int64 a1)
-INCLUDE_ASM(gfdDevSetRenderTargetTexture); // void gfdDevSetRenderTargetTexture(_DWORD, gfdExtensionPair *)
-INCLUDE_ASM(gfdDevSetRenderTarget); // void gfdDevSetRenderTarget(_DWORD, gfdDeviceSurfaceTexture *)
-INCLUDE_ASM(gfdDevSetDepthSurface); // void gfdDevSetDepthSurface(__int64, gfdDeviceRenderDepthSurface *)
-INCLUDE_ASM(gfdDevDrawBarrierNop); // void gfdDevDrawBarrierNop()
-INCLUDE_ASM(gfdDevSurfaceClearPending); // void gfdDevSurfaceClearPending(gfdDeviceRenderDepthSurface *)
-INCLUDE_ASM(gfdDevSamplerDescInit); // void gfdDevSamplerDescInit(gfdDeviceSamplerDesc *, unsigned int, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(gfdDevTextureStateSetTextureSampler); // __int64 gfdDevTextureStateSetTextureSampler(unsigned int, gfdTextureSamplerDesc *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(gfdDevTextureStateSetSurfaceTexture); // __int64 gfdDevTextureStateSetSurfaceTexture(unsigned int, gfdDevicePostEffectTextureSlot *)
-INCLUDE_ASM(gfdDevDrawFullscreenQuad); // float gfdDevDrawFullscreenQuad(__int64 a1)
-INCLUDE_ASM(gfdDevResetPostEffectStates); // __int64 gfdDevResetPostEffectStates()
-INCLUDE_ASM(gfdDevVertexFormatInit); // void gfdDevVertexFormatInit(gfdDeviceRenderVertexFormatDesc *, int)
-INCLUDE_ASM(gfdDevVertexFormatSetSemantic); // void gfdDevVertexFormatSetSemantic(gfdDeviceTextureHeader *, char, char, char)
-INCLUDE_ASM(gfdDevVertexFormatAddElement); // __int64 gfdDevVertexFormatAddElement(gfdDeviceTextureHeaderEx *, __int64, unsigned __int8, unsigned int)
-INCLUDE_ASM(gfdDevVertexFormatApply); // void gfdDevVertexFormatApply(gfdDeviceTextureBody *)
+INCLUDE_ASM(gfdDevCmdCalcMorphGeometry);
+INCLUDE_ASM(gfdDevRenderStateCreate);
+INCLUDE_ASM(gfdDevRenderStateReset);
+INCLUDE_ASM(j_gfdMemFree_24);
+INCLUDE_ASM(gfdDevRenderStateResetAlphaStencil);
+INCLUDE_ASM(gfdDevRenderStateSetColorMaskAll);
+INCLUDE_ASM(gfdDevRenderStateResetStencilMask);
+INCLUDE_ASM(gfdDevRenderStateApply);
+INCLUDE_ASM(gfdDevRenderStateSetAlphaTest);
+INCLUDE_ASM(gfdDevRenderStateSetStencilTestEnable);
+INCLUDE_ASM(gfdDevRenderStateSetStencilFunc);
+INCLUDE_ASM(gfdDevRenderStateSetStencilOp);
+INCLUDE_ASM(gfdDevRenderStateSetStencilRef);
+INCLUDE_ASM(gfdDevRenderStateSetBlendEnable);
+INCLUDE_ASM(gfdDevRenderStateSetBlendOp);
+INCLUDE_ASM(gfdDevRenderStateSetBlendFunc);
+INCLUDE_ASM(gfdDevRenderStateSetBlendMode);
+INCLUDE_ASM(gfdDevRenderStateSetBlendModeAlt);
+INCLUDE_ASM(gfdDevShaderStateCreate);
+INCLUDE_ASM(gfdDevStateBlockResetA);
+INCLUDE_ASM(gfdDevShaderStateRelease);
+INCLUDE_ASM(gfdDevShaderStateUpdateAlphaTest);
+INCLUDE_ASM(gfdDevShaderStateApply);
+INCLUDE_ASM(gfdDevStateBlockResetB);
+INCLUDE_ASM(gfdDevConstantStateCreate);
+INCLUDE_ASM(j_gfdMemFree_25);
+INCLUDE_ASM(gfdDevConstantStateApply);
+INCLUDE_ASM(gfdDevConstantStateClearSkin);
+INCLUDE_ASM(gfdDevConstantStateSetScreenParams);
+INCLUDE_ASM(gfdDevCmdClearGeometryRes);
+INCLUDE_ASM(gfdDevCmdSelectSkinBuffers);
+INCLUDE_ASM(gfdDevCmdBindSkinnedGeometry);
+INCLUDE_ASM(gfdDeviceRenderLookupFormatByte);
+INCLUDE_ASM(gfdDevTextureStateCreate);
+INCLUDE_ASM(gfdDevStateBlockClear);
+INCLUDE_ASM(j_gfdMemFree_26);
+INCLUDE_ASM(gfdDevTextureStateApply);
+INCLUDE_ASM(gfdDevTextureStateSetTexture);
+INCLUDE_ASM(gfdDevTextureStateSetSampler);
+INCLUDE_ASM(_ZN16gfdDeviceTextureD1Ev);
+INCLUDE_ASM(_ZN16gfdDeviceTextureD0Ev);
+INCLUDE_ASM(_ZN16gfdDeviceTextureC1EP24gfdDeviceTextureBody_tag);
+INCLUDE_ASM(gfdDevBindShaderConstants);
+INCLUDE_ASM(gfdDevFrameResourceAdd);
+INCLUDE_ASM(gfdDevFrameResourceReleaseAll);
+INCLUDE_ASM(gfdDevSetRenderTargetTexture);
+INCLUDE_ASM(gfdDevSetRenderTarget);
+INCLUDE_ASM(gfdDevSetDepthSurface);
+INCLUDE_ASM(gfdDevDrawBarrierNop);
+INCLUDE_ASM(gfdDevSurfaceClearPending);
+INCLUDE_ASM(gfdDevSamplerDescInit);
+INCLUDE_ASM(gfdDevTextureStateSetTextureSampler);
+INCLUDE_ASM(gfdDevTextureStateSetSurfaceTexture);
+INCLUDE_ASM(gfdDevDrawFullscreenQuad);
+INCLUDE_ASM(gfdDevResetPostEffectStates);
+INCLUDE_ASM(gfdDevVertexFormatInit);
+INCLUDE_ASM(gfdDevVertexFormatSetSemantic);
+INCLUDE_ASM(gfdDevVertexFormatAddElement);
+INCLUDE_ASM(gfdDevVertexFormatApply);

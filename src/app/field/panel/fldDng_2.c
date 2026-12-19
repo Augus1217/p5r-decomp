@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDng_2.h"
 
-INCLUDE_ASM(fldDngTileDecode); // __int64 fldDngTileDecode(__int64, void *)
-INCLUDE_ASM(fldDngFloorPostProcess); // __int64 fldDngFloorPostProcess(fldDngPostWork *)
-INCLUDE_ASM(fldDngLinkFindCandidates); // __int64 fldDngLinkFindCandidates(fldDngLinkWork *, unsigned __int16, unsigned __int16, unsigned int, int)
-INCLUDE_ASM(fldDngTileMaskApply); // void fldDngTileMaskApply(fldDngTileMaskWork *, unsigned __int16 *, void *)
-INCLUDE_ASM(fldDngRoomLink); // __int64 fldDngRoomLink(fldDngRoomLinkWork *)
-INCLUDE_ASM(fldDngCellUpdate); // void fldDngCellUpdate(fldDngCellGrid *, fldDngCellRec *)
-INCLUDE_ASM(fldDngCellScan); // __int64 fldDngCellScan(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fldDngCellSet); // __int64 fldDngCellSet(fldDngCellSetWork *, unsigned int, unsigned int, int)
-INCLUDE_ASM(fldDngTileMatchLeft); // bool fldDngTileMatchLeft(fldDngTileEdgeLeft *, unsigned __int8, _WORD *)
-INCLUDE_ASM(fldLocalCheckNibbleMatch); // __int64 fldLocalCheckNibbleMatch(__int64 value, __int64 mask)
-INCLUDE_ASM(fldDngTileMatchRight); // bool fldDngTileMatchRight(fldDngTileEdgeRight *, unsigned __int8, _WORD *)
-INCLUDE_ASM(fldDngLinkMatchTopEdge); // __int64 fldDngLinkMatchTopEdge(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldDngLinkMatchRightEdge); // __int64 fldDngLinkMatchRightEdge(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldDngLinkMatchLeftEdge); // __int64 fldDngLinkMatchLeftEdge(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldDngTileCheckFree); // __int64 fldDngTileCheckFree(fldDngTileLinkWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldDngTileCheckDoorBlocked); // __int64 fldDngTileCheckDoorBlocked(fldDngTileLinkWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldDngTileCheckFit); // __int64 fldDngTileCheckFit(fldDngTileFlagWork *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(fldDngGetLowNibble); // __int64 fldDngGetLowNibble(__int64 a1)
-INCLUDE_ASM(fldDngTileStepCoord); // __int64 fldDngTileStepCoord(fldDngTileBoundsWork *, _BYTE *a2, __int64 a3, __int16 a4)
-INCLUDE_ASM(fldDngCellCheckSameLineBelow); // __int64 fldDngCellCheckSameLineBelow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldDngTileGetHighNibble); // __int64 fldDngTileGetHighNibble(__int64 a1)
-INCLUDE_ASM(fldDngCellAddStepInRange); // __int64 fldDngCellAddStepInRange(fldDngCellRangeWork *, __int64 a2, _BYTE *a3, __int16 a4)
-INCLUDE_ASM(fldDngCellCheckSameLineAbove); // __int64 fldDngCellCheckSameLineAbove(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldDngTileGetSecondNibble); // __int64 fldDngTileGetSecondNibble(__int64 a1)
-INCLUDE_ASM(fldDngCellCheckSameLineAfter); // __int64 fldDngCellCheckSameLineAfter(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldDngTileGetTopNibble); // __int64 fldDngTileGetTopNibble(__int64 a1)
-INCLUDE_ASM(fldDngCellCheckSameColumnAfter); // __int64 fldDngCellCheckSameColumnAfter(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldDngCellCalcOpenEdges); // __int64 fldDngCellCalcOpenEdges(fldDngCellStepWork *, fldDngCellStepInfo *)
-INCLUDE_ASM(fldDngTileCheckLinkAdjacent); // __int64 fldDngTileCheckLinkAdjacent(fldDngTileLinkWork *, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(appResrcSelectTboxItemSlot); // __int64 appResrcSelectTboxItemSlot(__int64 a1, __int64 a2)
+INCLUDE_ASM(fldDngTileDecode);
+INCLUDE_ASM(fldDngFloorPostProcess);
+INCLUDE_ASM(fldDngLinkFindCandidates);
+INCLUDE_ASM(fldDngTileMaskApply);
+INCLUDE_ASM(fldDngRoomLink);
+INCLUDE_ASM(fldDngCellUpdate);
+INCLUDE_ASM(fldDngCellScan);
+INCLUDE_ASM(fldDngCellSet);
+INCLUDE_ASM(fldDngTileMatchLeft);
+INCLUDE_ASM(fldLocalCheckNibbleMatch);
+INCLUDE_ASM(fldDngTileMatchRight);
+INCLUDE_ASM(fldDngLinkMatchTopEdge);
+INCLUDE_ASM(fldDngLinkMatchRightEdge);
+INCLUDE_ASM(fldDngLinkMatchLeftEdge);
+INCLUDE_ASM(fldDngTileCheckFree);
+INCLUDE_ASM(fldDngTileCheckDoorBlocked);
+INCLUDE_ASM(fldDngTileCheckFit);
+INCLUDE_ASM(fldDngGetLowNibble);
+INCLUDE_ASM(fldDngTileStepCoord);
+INCLUDE_ASM(fldDngCellCheckSameLineBelow);
+INCLUDE_ASM(fldDngTileGetHighNibble);
+INCLUDE_ASM(fldDngCellAddStepInRange);
+INCLUDE_ASM(fldDngCellCheckSameLineAbove);
+INCLUDE_ASM(fldDngTileGetSecondNibble);
+INCLUDE_ASM(fldDngCellCheckSameLineAfter);
+INCLUDE_ASM(fldDngTileGetTopNibble);
+INCLUDE_ASM(fldDngCellCheckSameColumnAfter);
+INCLUDE_ASM(fldDngCellCalcOpenEdges);
+INCLUDE_ASM(fldDngTileCheckLinkAdjacent);
+INCLUDE_ASM(appResrcSelectTboxItemSlot);

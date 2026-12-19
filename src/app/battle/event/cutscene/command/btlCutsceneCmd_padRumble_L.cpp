@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_padRumble_L.h"
 
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos4ReadERPvPKNS0_18CutsceneDataHeaderE); // void btl::event::CutsceneCmd_Fld_objPos::Read(btl::event::CutsceneCmd_Fld_objPos *this, btl::event::CutsceneDataReader *a2, btl::event::CutsceneDataHeader *a3)
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos3RunEPNS0_18CutsceneCmdPackageEf); // void btl::event::CutsceneCmd_Fld_objPos::Run(btlCutsceneRumbleArg *, btlCutsceneRumbleTaskList **a2)
-INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos5ResetEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_Fld_objPos::Reset(btl::event::CutsceneCmd_Fld_objPos *this)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadC1Ev); // __int64 btl::event::CutsceneCmd_Fld_objLoad::CutsceneCmd_Fld_objLoad(btl::event::CutsceneCmd_Fld_objLoad *a1)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD1Ev); // void btl::event::CutsceneCmd_Fld_objLoad::~CutsceneCmd_Fld_objLoad(btl::event::CutsceneCmd_Unit_state *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD0Ev); // void btl::event::CutsceneCmd_Fld_objLoad::~CutsceneCmd_Fld_objLoad(btl::event::CutsceneCmd_Unit_state *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4ReadEPPvPNS0_18CutsceneDataHeaderE); // __int64 btl::event::CutsceneCmd_Fld_objLoad::Read(btl::event::CutsceneCmd_Fld_objLoad *a1)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv); // __int64 btl::event::CutsceneCmd_Fld_objLoad::Load(btl::event::CutsceneCmd_Fld_objLoad *result)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv); // __int64 btl::event::CutsceneCmd_Fld_objLoad::IsReady(btl::event::CutsceneCmd_Fld_objLoad *a1)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad5ResetEPNS0_18CutsceneCmdPackageE); // appResrcUnit *btl::event::CutsceneCmd_Fld_objLoad::Reset(btl::event::CutsceneCmd_Fld_objLoad *this, btl::event::CutsceneCmdPackage_8_t *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad3RunEPNS0_18CutsceneCmdPackageEf); // void btl::event::CutsceneCmd_Fld_objLoad::Run(btl::event::CutsceneCmd_Fld_objLoad *this, btl::event::CutsceneCmdPackage *a_pPackage, float a_fElapsedTime)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev); // void btl::event::CutsceneCmd_Env_fadeOut::CutsceneCmd_Env_fadeOut(btl::event::CutsceneCmd_Env_fadeOut *this)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD1Ev); // void btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut(btl::event::CutsceneCmd_Unit_state *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD0Ev); // void btl::event::CutsceneCmd_Env_fadeOut::~CutsceneCmd_Env_fadeOut(btl::event::CutsceneCmd_Unit_state *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut4ReadEPPvPNS0_18CutsceneDataHeaderE); // __int64 btl::event::CutsceneCmd_Env_fadeOut::Read(btl::event::CutsceneCmd_Env_fadeOut *this, __int64 a2)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut3RunEPNS0_18CutsceneCmdPackageEf); // __int64 btl::event::CutsceneCmd_Env_fadeOut::Run(btl::event::CutsceneCmd_Env_fadeOut *this, btlCutsceneFadeState *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut5ResetEPNS0_18CutsceneCmdPackageE); // __int64 btl::event::CutsceneCmd_Env_fadeOut::Reset(btl::event::CutsceneCmd_Env_fadeOut *this)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LC1Ev); // void btl::event::CutsceneCmd_padRumble_L::CutsceneCmd_padRumble_L(btl::event::CutsceneCmd_padRumble_L *this)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD1Ev); // void btl::event::CutsceneCmd_padRumble_L::~CutsceneCmd_padRumble_L(btlCutsceneCmdPadRumbleSDtorView *)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD0Ev); // void btl::event::CutsceneCmd_padRumble_L::~CutsceneCmd_padRumble_L(btl::event::CutsceneCmd_Unit_state *)
-INCLUDE_ASM(btlCutsceneCmdLoadQuadParams); // void btlCutsceneCmdLoadQuadParams(void **a1, void **a2)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_L3RunEv); // void btl::event::CutsceneCmd_padRumble_L::Run(btl::event::CutsceneCmd_padRumble_L *this)
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_L5ResetEPNS0_18CutsceneCmdPackageE); // void btl::event::CutsceneCmd_padRumble_L::Reset(btl::event::CutsceneCmd_Unit_model *this, btl::event::CutsceneCmdPackage *a2)
+INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos4ReadERPvPKNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos3RunEPNS0_18CutsceneCmdPackageEf);
+INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Fld_objPos5ResetEPNS0_18CutsceneCmdPackageE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadC1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoadD0Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad4LoadEv);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad7IsReadyEv);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad5ResetEPNS0_18CutsceneCmdPackageE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Fld_objLoad3RunEPNS0_18CutsceneCmdPackageEf);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutC1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOutD0Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut4ReadEPPvPNS0_18CutsceneDataHeaderE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut3RunEPNS0_18CutsceneCmdPackageEf);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Env_fadeOut5ResetEPNS0_18CutsceneCmdPackageE);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LC1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD1Ev);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_LD0Ev);
+INCLUDE_ASM(btlCutsceneCmdLoadQuadParams);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_L3RunEv);
+INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_padRumble_L5ResetEPNS0_18CutsceneCmdPackageE);

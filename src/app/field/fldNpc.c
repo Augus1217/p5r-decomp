@@ -1,123 +1,123 @@
 #include "include_asm.h"
 #include "app/field/fldNpc.h"
 
-INCLUDE_ASM(fldNpcListFindById); // sub_AEDFB0_ret_t *fldNpcListFindById(fldNpcList_t *, __int64 a2)
-INCLUDE_ASM(fldPtrArrayGet); // __int64 fldPtrArrayGet(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldCurveApplyTransform); // void fldCurveApplyTransform(unsigned int *, fldTransform *)
-INCLUDE_ASM(fldNpcAllocate); // fldNpc_t *fldNpcAllocate(int num)
-INCLUDE_ASM(fldNpcFree); // void fldNpcFree(fldNpc_t *pNpc)
-INCLUDE_ASM(fldNpcClone); // fldNpc_t *fldNpcClone(fldNpc_t *pSrc)
-INCLUDE_ASM(fldNpcCtrlTask); // gfdTask *fldNpcCtrlTask(__int64, __int64, __int64, unsigned int, unsigned int, int, char, char, int, int)
-INCLUDE_ASM(fldNpcCtrlUpdate); // __int64 fldNpcCtrlUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldNpcCtrlShutdown); // void fldNpcCtrlShutdown(gfdTask *id)
-INCLUDE_ASM(fldNpcCtrlPause); // void fldNpcCtrlPause(gfdTask *id, char pause)
-INCLUDE_ASM(fldNpcCheckDataDivIndex); // bool fldNpcCheckDataDivIndex(gfdTask *result, int a2, int a3, int a4, int a5, int a6)
-INCLUDE_ASM(fldNpcReload); // __int64 fldNpcReload(gfdTask *result)
-INCLUDE_ASM(fldNpcSetSuspend); // __int64 fldNpcSetSuspend(gfdTask *, _QWORD)
-INCLUDE_ASM(fldNpcCtrlRemoveAllResource); // __int64 fldNpcCtrlRemoveAllResource(fldNpcWork *)
-INCLUDE_ASM(fldNpcRequestUpdate); // void fldNpcRequestUpdate(fldNpcRequest *)
-INCLUDE_ASM(setupNpcData); // void setupNpcData(fldNpcSet *)
-INCLUDE_ASM(fldNpcCtrlRemoveResource); // void fldNpcCtrlRemoveResource(gfdTask *id, unsigned int scriptID)
-INCLUDE_ASM(gfdNavGenerateThread); // gfdItemArray *gfdNavGenerateThread(gfdTask *, int, char)
-INCLUDE_ASM(syncResrcRead); // __int64 syncResrcRead(fldNpcResrcWork *, __int64 *)
-INCLUDE_ASM(fldNpcSetDefMotion); // __int64 fldNpcSetDefMotion(gfdTask *result, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(fldNpcFindById); // fldNpcSlot *fldNpcFindById(gfdTask *, _QWORD)
-INCLUDE_ASM(fldNpcSetEmoteAnim); // __int64 fldNpcSetEmoteAnim(gfdTask *result, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(fldNpcCancelEngulf); // __int64 fldNpcCancelEngulf(gfdTask *result, unsigned int a2)
-INCLUDE_ASM(fldNpcSetRadius); // fldNpcSlot *fldNpcSetRadius(float radius, gfdTask *task, __int64 id)
-INCLUDE_ASM(fldNpcIsFieldRes); // bool fldNpcIsFieldRes(fldNpcRotateRef *)
-INCLUDE_ASM(fldNpcSetFlag); // void fldNpcSetFlag(fldNpcFlagTask *, char)
-INCLUDE_ASM(fldNpcResrcSetHoldFlag); // appResrcUnit *fldNpcResrcSetHoldFlag(appResrcUnit *pUnit)
-INCLUDE_ASM(fldNpcSetMeshDetach); // __int64 fldNpcSetMeshDetach(gfdTask *, bool bDetach)
-INCLUDE_ASM(fldNpcSetTimeScale); // void fldNpcSetTimeScale(fldNpcSpeedTask *, float)
-INCLUDE_ASM(fldNpcIsDone); // bool fldNpcIsDone(gfdTask *a1)
-INCLUDE_ASM(fldNpcTakeFirstUpdate); // bool fldNpcTakeFirstUpdate(gfdTask *a1)
-INCLUDE_ASM(fldNpcCheckAllReady); // __int64 fldNpcCheckAllReady(gfdTask *)
-INCLUDE_ASM(fldNpcStateResume); // __int64 fldNpcStateResume(gfdTask *a1)
-INCLUDE_ASM(fldNpcStateSearchId); // __int64 fldNpcStateSearchId(gfdTask *a1, int a2)
-INCLUDE_ASM(fldNpcSyncFade); // __int64 fldNpcSyncFade(gfdTask *a1, int a2)
-INCLUDE_ASM(syncResrcBillBoardRead); // unsigned __int64 syncResrcBillBoardRead(fldNpcFadeSlot *, fldNpcFadeEntry *)
-INCLUDE_ASM(fldNpcSetupMesh); // __int64 fldNpcSetupMesh(gfdTask *a1)
-INCLUDE_ASM(fldNpcSetEnable); // __int64 fldNpcSetEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldNpcCheckResrcReady); // __int64 fldNpcCheckResrcReady(gfdTask *)
-INCLUDE_ASM(fldNpcGetExistValue); // __int64 fldNpcGetExistValue(gfdTask *a1, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(fldNpcCheckGroupBit); // __int64 fldNpcCheckGroupBit(gfdTask *result, unsigned int a2)
-INCLUDE_ASM(fldNpcCtrlGetResrcFromFbnID); // appResrcUnit *fldNpcCtrlGetResrcFromFbnID(gfdTask *id, int fbnIndex)
-INCLUDE_ASM(fldNpcFbnIdToNpcId); // __int64 fldNpcFbnIdToNpcId(gfdTask *result, int a2)
-INCLUDE_ASM(fldNpcSearchByModelId); // __int64 fldNpcSearchByModelId(fldNpcListSearch_t *, int)
-INCLUDE_ASM(fldNpcSetLookAtFlag); // unsigned __int64 *fldNpcSetLookAtFlag(gfdTask *a1, __int64 a2, char a3)
-INCLUDE_ASM(fldNpcFindEntry); // fldNpc_AF6BA0_ret_t *fldNpcFindEntry(gfdTask *, _QWORD)
-INCLUDE_ASM(fldNpcSetLookAtDisable); // __int64 fldNpcSetLookAtDisable(gfdTask *result, unsigned int a2, char a3)
-INCLUDE_ASM(fldNpcLookAtReset); // __int64 fldNpcLookAtReset(gfdTask *result, int a2)
-INCLUDE_ASM(fldNpcSetTalkIconForceDisp); // __int64 fldNpcSetTalkIconForceDisp(gfdTask *result, unsigned int a2, char a3)
-INCLUDE_ASM(fldNpcSetTalkIconUndisp); // __int64 fldNpcSetTalkIconUndisp(gfdTask *result, unsigned int a2, char a3)
-INCLUDE_ASM(fldNpcSetTalkDisable); // __int64 fldNpcSetTalkDisable(gfdTask *result, unsigned int a2, char a3)
-INCLUDE_ASM(fldNpcSetShadowCast); // __int64 fldNpcSetShadowCast(gfdTask *a1, __int64 a2, char a3)
-INCLUDE_ASM(fldNpcSetGreetingDisable); // unsigned __int64 *fldNpcSetGreetingDisable(gfdTask *a1, __int64 a2, char a3)
-INCLUDE_ASM(fldNpcSetNearPauseDisable); // unsigned __int64 *fldNpcSetNearPauseDisable(gfdTask *a1, __int64 a2, char a3)
-INCLUDE_ASM(fldNpcTestCollision); // __int64 fldNpcTestCollision(fldNpcCollisQuery *, float *, float *, _DWORD *)
-INCLUDE_ASM(fldNpcCtrlCheckScript); // fldNpcPack_t *fldNpcCtrlCheckScript(gfdTask *id, _VmathVector3 *pPos, _VmathVector3 *pVec)
-INCLUDE_ASM(fldNpcGetIconType); // __int64 fldNpcGetIconType(fldNpcIconInfo *)
-INCLUDE_ASM(fldNpcIsActive); // __int64 fldNpcIsActive(fldNpcRef *npc)
-INCLUDE_ASM(fldNpcCtrlGetIconTextNo); // int fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
-INCLUDE_ASM(fldNpcCtrlCheckAutoScript); // char fldNpcCtrlCheckAutoScript(gfdTask *id, fldNpcPack_t *pPack, char *flag)
-INCLUDE_ASM(fldNpcCtrlScriptTask); // gfdTask *fldNpcCtrlScriptTask(gfdTask *parent, fldNpcPack_t *pPack)
-INCLUDE_ASM(fldNpcCtrlStartScriptPause); // void fldNpcCtrlStartScriptPause(gfdTask *id, char pause)
-INCLUDE_ASM(fldNpcStartRotate); // __int64 fldNpcStartRotate(gfdTask *result, int a2, unsigned int a3, float a4)
-INCLUDE_ASM(fldNpcRotateReset); // __int64 fldNpcRotateReset(gfdTask *result, int a2, float a3)
-INCLUDE_ASM(fldNpcRotateSync); // __int64 fldNpcRotateSync(gfdTask *a1, int a2)
-INCLUDE_ASM(fldNpcSetRotateRatio); // __int64 fldNpcSetRotateRatio(float, gfdTask *)
-INCLUDE_ASM(fldNpcTurnAtTarget); // __int64 fldNpcTurnAtTarget(gfdTask *result, int a2, unsigned int a3)
-INCLUDE_ASM(fldNpcFollowCurve); // __int64 fldNpcFollowCurve(gfdTask *result, int a2)
-INCLUDE_ASM(fldNpcResetPosition); // __int64 fldNpcResetPosition(gfdTask *result, __int64 a2)
-INCLUDE_ASM(fldNpcSetPosAndDir); // void fldNpcSetPosAndDir(fldNpcPosOwner *, _DWORD *, _DWORD *)
-INCLUDE_ASM(fldNpcGetTransform); // __int64 fldNpcGetTransform(fldNpcTransformTask *, fldNpcTestPos *, _VmathVector3 *)
-INCLUDE_ASM(fldNpcGetGreetingTime); // float fldNpcGetGreetingTime(fldNpcGreetOwner *)
-INCLUDE_ASM(fldNpcSetVisibleAll); // void fldNpcSetVisibleAll(gfdTask *a1, char a2)
-INCLUDE_ASM(fldNpcSetRiskFlower); // void fldNpcSetRiskFlower(fldNpcRiskTask *, char)
-INCLUDE_ASM(fldNpcCtrlStopChaser); // void fldNpcCtrlStopChaser(gfdTask *id, unsigned int scriptID)
-INCLUDE_ASM(fldNpcCtrlStartChaser); // void fldNpcCtrlStartChaser(gfdTask *id, unsigned int scriptID)
-INCLUDE_ASM(fldNpcCtrlCheckChaseStat); // char fldNpcCtrlCheckChaseStat(gfdTask *id, unsigned int scriptID)
-INCLUDE_ASM(fldNpcCtrlSetLookAt); // void fldNpcCtrlSetLookAt(gfdTask *id, unsigned int scriptID, char flag)
-INCLUDE_ASM(fldNpcCtrlPrgAnimCtrl); // void fldNpcCtrlPrgAnimCtrl(gfdTask *id, unsigned int scriptID, char enable)
-INCLUDE_ASM(fldNpcSetPathNode); // __int64 fldNpcSetPathNode(gfdTask *result, int a2, int a3)
-INCLUDE_ASM(fldNpcStopNow); // __int64 fldNpcStopNow(gfdTask *result, int a2, char a3)
-INCLUDE_ASM(fldNpcGetCurrentPathNode); // __int64 fldNpcGetCurrentPathNode(gfdTask *a1, int a2)
-INCLUDE_ASM(fldNpcSetPathNode_0); // __int64 fldNpcSetPathNode_0(gfdTask *task, __int64 key, __int64 nodeIndex)
-INCLUDE_ASM(fldNpcSetRunState); // __int64 fldNpcSetRunState(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldNpcSetRunStateMode); // __int64 fldNpcSetRunStateMode(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(fldNpcSetEffectTarget); // __int64 fldNpcSetEffectTarget(gfdTask *result, int a2, char a3)
-INCLUDE_ASM(mdlAttachModel); // __int64 mdlAttachModel(fldLightContext *, int, appResrcUnit *, unsigned int)
-INCLUDE_ASM(fldNpcSetPartyOut); // __int64 fldNpcSetPartyOut(gfdTask *, __int64, appResrcUnit *)
-INCLUDE_ASM(fldNpcResrcRelease); // __int64 fldNpcResrcRelease(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPartyModelReload); // void fldPartyModelReload()
-INCLUDE_ASM(requestResrcRead); // void requestResrcRead(fldCarCtrlResrcLoadWork *, fldNpcLoadRequest *)
-INCLUDE_ASM(fldNpcIsGroupReady); // __int64 fldNpcIsGroupReady()
-INCLUDE_ASM(fldPartyModelDefaultCheck); // void fldPartyModelDefaultCheck()
-INCLUDE_ASM(fldNpcResetState); // __int64 fldNpcResetState()
-INCLUDE_ASM(fldNpcInitItemArray); // __int64 fldNpcInitItemArray(gfdTask *result, gfdTask *a2)
-INCLUDE_ASM(fldResrcLightCreate); // __int64 fldResrcLightCreate(__int64 a1, gfdItemArray *a2, gfdRGBAFloat *a3)
-INCLUDE_ASM(fldEmyResrcRelease); // __int64 fldEmyResrcRelease(appResrcUnit *resrc, gfdItemArray *a2)
-INCLUDE_ASM(fldNpcCollectTransforms); // __int64 fldNpcCollectTransforms(fldNpcCollectTask *, _DWORD *, __int64)
-INCLUDE_ASM(fldNpcSetDataDivIndex); // __int64 fldNpcSetDataDivIndex(gfdTask *result, __int64 a2)
-INCLUDE_ASM(fldNpcResrcHintArrayCreate); // gfdItemArray *fldNpcResrcHintArrayCreate(fldNpcResrcHintOwner *)
-INCLUDE_ASM(fldNpcSetNameId); // __int64 fldNpcSetNameId(gfdTask *result, unsigned int a2, int a3)
-INCLUDE_ASM(fldNpcGetNameId); // __int64 fldNpcGetNameId(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldNpcSetMapObjectKind); // void fldNpcSetMapObjectKind(fldMapObjectWork *)
-INCLUDE_ASM(fldNpcUpdateGroups); // void fldNpcUpdateGroups(fldNpcGroupSet *)
-INCLUDE_ASM(fldMainNpcUpdate); // void fldMainNpcUpdate(gfdTask *a1, float s0_0)
-INCLUDE_ASM(fldNpcAddToGroup); // unsigned int *fldNpcAddToGroup(fldNpcGroup *, fldNpcToEntry *)
-INCLUDE_ASM(fldNpcModelIdGetGroup); // __int64 fldNpcModelIdGetGroup(__int64 a1)
-INCLUDE_ASM(fldMatrixInvert); // void fldMatrixInvert(fldCameraMatrix *, fldHitResult *)
-INCLUDE_ASM(fldNpcResrcFree); // void fldNpcResrcFree(__int64, fldNpcResrcSlot *)
-INCLUDE_ASM(fldFreeBufferWhenDone); // __int64 fldFreeBufferWhenDone(gfdTask *a1, float a2)
-INCLUDE_ASM(fldFreeWorkDataC); // __int64 fldFreeWorkDataC(gfdTask *)
-INCLUDE_ASM(fldFreePakWhenDone); // __int64 fldFreePakWhenDone(gfdTask *a1)
-INCLUDE_ASM(fldTaskFreeWorkData); // __int64 fldTaskFreeWorkData(gfdTask *)
-INCLUDE_ASM(fldNpcAttachModelDetach); // __int64 fldNpcAttachModelDetach(fldNpcResrcSlot *)
-INCLUDE_ASM(fldNpcIconRemove); // __int64 fldNpcIconRemove(void *, fldNpcSlotState *, char, char, char)
-INCLUDE_ASM(fldNpcUpdateIconFade); // __int64 fldNpcUpdateIconFade(gfdTask *a1, float a2)
-INCLUDE_ASM(fldFieldTaskFreeWorkData); // __int64 fldFieldTaskFreeWorkData(gfdTask *)
-INCLUDE_ASM(fldNpcCtrlScriptUpdate); // __int64 fldNpcCtrlScriptUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldFreeWorkDataE); // __int64 fldFreeWorkDataE(gfdTask *)
-INCLUDE_ASM(fldNpcUpdateRotation); // __int64 fldNpcUpdateRotation(fldNpcRotator *, float)
+INCLUDE_ASM(fldNpcListFindById);
+INCLUDE_ASM(fldPtrArrayGet);
+INCLUDE_ASM(fldCurveApplyTransform);
+INCLUDE_ASM(fldNpcAllocate);
+INCLUDE_ASM(fldNpcFree);
+INCLUDE_ASM(fldNpcClone);
+INCLUDE_ASM(fldNpcCtrlTask);
+INCLUDE_ASM(fldNpcCtrlUpdate);
+INCLUDE_ASM(fldNpcCtrlShutdown);
+INCLUDE_ASM(fldNpcCtrlPause);
+INCLUDE_ASM(fldNpcCheckDataDivIndex);
+INCLUDE_ASM(fldNpcReload);
+INCLUDE_ASM(fldNpcSetSuspend);
+INCLUDE_ASM(fldNpcCtrlRemoveAllResource);
+INCLUDE_ASM(fldNpcRequestUpdate);
+INCLUDE_ASM(setupNpcData);
+INCLUDE_ASM(fldNpcCtrlRemoveResource);
+INCLUDE_ASM(gfdNavGenerateThread);
+INCLUDE_ASM(syncResrcRead);
+INCLUDE_ASM(fldNpcSetDefMotion);
+INCLUDE_ASM(fldNpcFindById);
+INCLUDE_ASM(fldNpcSetEmoteAnim);
+INCLUDE_ASM(fldNpcCancelEngulf);
+INCLUDE_ASM(fldNpcSetRadius);
+INCLUDE_ASM(fldNpcIsFieldRes);
+INCLUDE_ASM(fldNpcSetFlag);
+INCLUDE_ASM(fldNpcResrcSetHoldFlag);
+INCLUDE_ASM(fldNpcSetMeshDetach);
+INCLUDE_ASM(fldNpcSetTimeScale);
+INCLUDE_ASM(fldNpcIsDone);
+INCLUDE_ASM(fldNpcTakeFirstUpdate);
+INCLUDE_ASM(fldNpcCheckAllReady);
+INCLUDE_ASM(fldNpcStateResume);
+INCLUDE_ASM(fldNpcStateSearchId);
+INCLUDE_ASM(fldNpcSyncFade);
+INCLUDE_ASM(syncResrcBillBoardRead);
+INCLUDE_ASM(fldNpcSetupMesh);
+INCLUDE_ASM(fldNpcSetEnable);
+INCLUDE_ASM(fldNpcCheckResrcReady);
+INCLUDE_ASM(fldNpcGetExistValue);
+INCLUDE_ASM(fldNpcCheckGroupBit);
+INCLUDE_ASM(fldNpcCtrlGetResrcFromFbnID);
+INCLUDE_ASM(fldNpcFbnIdToNpcId);
+INCLUDE_ASM(fldNpcSearchByModelId);
+INCLUDE_ASM(fldNpcSetLookAtFlag);
+INCLUDE_ASM(fldNpcFindEntry);
+INCLUDE_ASM(fldNpcSetLookAtDisable);
+INCLUDE_ASM(fldNpcLookAtReset);
+INCLUDE_ASM(fldNpcSetTalkIconForceDisp);
+INCLUDE_ASM(fldNpcSetTalkIconUndisp);
+INCLUDE_ASM(fldNpcSetTalkDisable);
+INCLUDE_ASM(fldNpcSetShadowCast);
+INCLUDE_ASM(fldNpcSetGreetingDisable);
+INCLUDE_ASM(fldNpcSetNearPauseDisable);
+INCLUDE_ASM(fldNpcTestCollision);
+INCLUDE_ASM(fldNpcCtrlCheckScript);
+INCLUDE_ASM(fldNpcGetIconType);
+INCLUDE_ASM(fldNpcIsActive);
+INCLUDE_ASM(fldNpcCtrlGetIconTextNo);
+INCLUDE_ASM(fldNpcCtrlCheckAutoScript);
+INCLUDE_ASM(fldNpcCtrlScriptTask);
+INCLUDE_ASM(fldNpcCtrlStartScriptPause);
+INCLUDE_ASM(fldNpcStartRotate);
+INCLUDE_ASM(fldNpcRotateReset);
+INCLUDE_ASM(fldNpcRotateSync);
+INCLUDE_ASM(fldNpcSetRotateRatio);
+INCLUDE_ASM(fldNpcTurnAtTarget);
+INCLUDE_ASM(fldNpcFollowCurve);
+INCLUDE_ASM(fldNpcResetPosition);
+INCLUDE_ASM(fldNpcSetPosAndDir);
+INCLUDE_ASM(fldNpcGetTransform);
+INCLUDE_ASM(fldNpcGetGreetingTime);
+INCLUDE_ASM(fldNpcSetVisibleAll);
+INCLUDE_ASM(fldNpcSetRiskFlower);
+INCLUDE_ASM(fldNpcCtrlStopChaser);
+INCLUDE_ASM(fldNpcCtrlStartChaser);
+INCLUDE_ASM(fldNpcCtrlCheckChaseStat);
+INCLUDE_ASM(fldNpcCtrlSetLookAt);
+INCLUDE_ASM(fldNpcCtrlPrgAnimCtrl);
+INCLUDE_ASM(fldNpcSetPathNode);
+INCLUDE_ASM(fldNpcStopNow);
+INCLUDE_ASM(fldNpcGetCurrentPathNode);
+INCLUDE_ASM(fldNpcSetPathNode_0);
+INCLUDE_ASM(fldNpcSetRunState);
+INCLUDE_ASM(fldNpcSetRunStateMode);
+INCLUDE_ASM(fldNpcSetEffectTarget);
+INCLUDE_ASM(mdlAttachModel);
+INCLUDE_ASM(fldNpcSetPartyOut);
+INCLUDE_ASM(fldNpcResrcRelease);
+INCLUDE_ASM(fldPartyModelReload);
+INCLUDE_ASM(requestResrcRead);
+INCLUDE_ASM(fldNpcIsGroupReady);
+INCLUDE_ASM(fldPartyModelDefaultCheck);
+INCLUDE_ASM(fldNpcResetState);
+INCLUDE_ASM(fldNpcInitItemArray);
+INCLUDE_ASM(fldResrcLightCreate);
+INCLUDE_ASM(fldEmyResrcRelease);
+INCLUDE_ASM(fldNpcCollectTransforms);
+INCLUDE_ASM(fldNpcSetDataDivIndex);
+INCLUDE_ASM(fldNpcResrcHintArrayCreate);
+INCLUDE_ASM(fldNpcSetNameId);
+INCLUDE_ASM(fldNpcGetNameId);
+INCLUDE_ASM(fldNpcSetMapObjectKind);
+INCLUDE_ASM(fldNpcUpdateGroups);
+INCLUDE_ASM(fldMainNpcUpdate);
+INCLUDE_ASM(fldNpcAddToGroup);
+INCLUDE_ASM(fldNpcModelIdGetGroup);
+INCLUDE_ASM(fldMatrixInvert);
+INCLUDE_ASM(fldNpcResrcFree);
+INCLUDE_ASM(fldFreeBufferWhenDone);
+INCLUDE_ASM(fldFreeWorkDataC);
+INCLUDE_ASM(fldFreePakWhenDone);
+INCLUDE_ASM(fldTaskFreeWorkData);
+INCLUDE_ASM(fldNpcAttachModelDetach);
+INCLUDE_ASM(fldNpcIconRemove);
+INCLUDE_ASM(fldNpcUpdateIconFade);
+INCLUDE_ASM(fldFieldTaskFreeWorkData);
+INCLUDE_ASM(fldNpcCtrlScriptUpdate);
+INCLUDE_ASM(fldFreeWorkDataE);
+INCLUDE_ASM(fldNpcUpdateRotation);

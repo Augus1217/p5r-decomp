@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "app/camp/cmpPersona.h"
 
-INCLUDE_ASM(cmpChgActionCampPersona); // __int64 cmpChgActionCampPersona(cmpPersonaList *, __int64)
-INCLUDE_ASM(cmpPersonaCreatePersonaList); // __int64 cmpPersonaCreatePersonaList(cmpPersonaListSlotMap *, __int64 a2, __int64 a3)
-INCLUDE_ASM(cmpPersonaSetSynced); // __int64 cmpPersonaSetSynced(cmpPersonaSync *)
-INCLUDE_ASM(cmpPersonaStatusDraw); // void cmpPersonaStatusDraw(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpPersonaMouseWorkUpdate); // __int64 cmpPersonaMouseWorkUpdate(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpPersonaMouseHitCheck); // void cmpPersonaMouseHitCheck(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpPersonaCursorSet); // __int64 cmpPersonaCursorSet(cmpPersonaCursorState *, int, int)
-INCLUDE_ASM(cmpPersonaGetCursorItem); // __int64 cmpPersonaGetCursorItem(cmpPersonaCursorState *)
-INCLUDE_ASM(cmpPersonaDrawBackNop); // void cmpPersonaDrawBackNop()
-INCLUDE_ASM(cmpPersonaDrawLineupNop); // void cmpPersonaDrawLineupNop()
-INCLUDE_ASM(cmpPersonaSpawnEquipEffect); // gfdTask *cmpPersonaSpawnEquipEffect(cmpPersonaState *)
-INCLUDE_ASM(cmpPersonaResetEquipEffect); // gfdTask *cmpPersonaResetEquipEffect(cmpPersonaState *)
-INCLUDE_ASM(cmpPersonaDrawNop); // void cmpPersonaDrawNop()
-INCLUDE_ASM(cmpUpdateForceCampPersona); // void cmpUpdateForceCampPersona(void *pData)
-INCLUDE_ASM(cmpAnimSyncCampPersona); // char cmpAnimSyncCampPersona(_cmp_persona_draw_type *cmpPersonaDraw)
-INCLUDE_ASM(cmpPersonaResetStatus); // gfdTask *cmpPersonaResetStatus(cmpPersonaStatusTaskOwner *)
-INCLUDE_ASM(cmpDestroyCampPersona); // void cmpDestroyCampPersona(cmpCampPersonaWork *)
-INCLUDE_ASM(cmpPersonaPanelSet); // __int64 cmpPersonaPanelSet(cmpPersonaPanelWork *, __int16, __int64)
-INCLUDE_ASM(cmpPersonaPanelOpen); // void cmpPersonaPanelOpen(cmpPersonaPanelState *, char, char)
-INCLUDE_ASM(cmpPersonaPanelPoll); // bool cmpPersonaPanelPoll(cmpPersonaPanelState *)
-INCLUDE_ASM(cmpPersonaPanelGetState); // __int64 cmpPersonaPanelGetState(cmpPersonaPanelRef *)
-INCLUDE_ASM(cmpPersonaDrawVelvetBg); // __int64 cmpPersonaDrawVelvetBg(__int64 stockType, __int64 index)
-INCLUDE_ASM(cmpPersonaDrawFrame); // void cmpPersonaDrawFrame(cmpPersonaDraw *)
-INCLUDE_ASM(cmpPartyDraw); // void cmpPartyDraw(cmpPartyWork *, unsigned int, unsigned __int8, long double)
-INCLUDE_ASM(cmpPersonaSequence); // __int64 cmpPersonaSequence(int *, _BYTE *, cmpPersonaSeqState *, cmpPersonaSeqPanelRef *)
-INCLUDE_ASM(cmpPersonaRefresh); // __int64 cmpPersonaRefresh(cmpPersonaCursorState *)
+INCLUDE_ASM(cmpChgActionCampPersona);
+INCLUDE_ASM(cmpPersonaCreatePersonaList);
+INCLUDE_ASM(cmpPersonaSetSynced);
+INCLUDE_ASM(cmpPersonaStatusDraw);
+INCLUDE_ASM(cmpPersonaMouseWorkUpdate);
+INCLUDE_ASM(cmpPersonaMouseHitCheck);
+INCLUDE_ASM(cmpPersonaCursorSet);
+INCLUDE_ASM(cmpPersonaGetCursorItem);
+INCLUDE_ASM(cmpPersonaDrawBackNop);
+INCLUDE_ASM(cmpPersonaDrawLineupNop);
+INCLUDE_ASM(cmpPersonaSpawnEquipEffect);
+INCLUDE_ASM(cmpPersonaResetEquipEffect);
+INCLUDE_ASM(cmpPersonaDrawNop);
+INCLUDE_ASM(cmpUpdateForceCampPersona);
+INCLUDE_ASM(cmpAnimSyncCampPersona);
+INCLUDE_ASM(cmpPersonaResetStatus);
+INCLUDE_ASM(cmpDestroyCampPersona);
+INCLUDE_ASM(cmpPersonaPanelSet);
+INCLUDE_ASM(cmpPersonaPanelOpen);
+INCLUDE_ASM(cmpPersonaPanelPoll);
+INCLUDE_ASM(cmpPersonaPanelGetState);
+INCLUDE_ASM(cmpPersonaDrawVelvetBg);
+INCLUDE_ASM(cmpPersonaDrawFrame);
+INCLUDE_ASM(cmpPartyDraw);
+INCLUDE_ASM(cmpPersonaSequence);
+INCLUDE_ASM(cmpPersonaRefresh);

@@ -1,41 +1,41 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdMaterial.h"
 
-INCLUDE_ASM(gfdMaterialCreate); // gfdMaterial *gfdMaterialCreate()
-INCLUDE_ASM(gfdMaterialRelease); // void gfdMaterialRelease(gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialClone); // gfdMaterial *gfdMaterialClone(gfdMaterial *pSrc)
-INCLUDE_ASM(gfdMaterialSetAmbient); // void gfdMaterialSetAmbient(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
-INCLUDE_ASM(gfdMaterialSetDiffuse); // void gfdMaterialSetDiffuse(gfdMaterial *pMaterial, gfdRGBAFloat *pColor)
-INCLUDE_ASM(gfdMaterialSetEmissive); // void gfdMaterialSetEmissive(gfdMaterialSetup *, _DWORD *)
-INCLUDE_ASM(gfdMaterialUpdate); // void gfdMaterialUpdate(gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialBind); // void gfdMaterialBind(unsigned int prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t *pLightContainer)
-INCLUDE_ASM(gfdMaterialCheckShadowCaster); // char gfdMaterialCheckShadowCaster(gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialUnbind); // void gfdMaterialUnbind(unsigned int prio, gfdMaterial *pMaterial, gfdMeshLightContainer_t *pLightContainer)
-INCLUDE_ASM(gfdMaterialSetVector4); // void gfdMaterialSetVector4(gfdMaterialParams *, float, float, float, float)
-INCLUDE_ASM(gfdMaterialSetLodAlpha); // void gfdMaterialSetLodAlpha(resrcLODMaterial *, float, float, float, float)
-INCLUDE_ASM(gfdMaterialSetEmissiveFromElems); // void gfdMaterialSetEmissiveFromElems(gfdMaterial *pMaterial, float r, float g, float b, float a)
-INCLUDE_ASM(gfdMaterialSetConstantColor); // void gfdMaterialSetConstantColor(gfdMaterial *pMaterial, unsigned int rgba)
-INCLUDE_ASM(gfdMaterialSetTexture); // void gfdMaterialSetTexture(gfdMaterial *pMaterial, int stage, gfdTexture *pTexture)
-INCLUDE_ASM(gfdMaterialGetTexture); // gfdTexture *gfdMaterialGetTexture(gfdMaterial *pMaterial, int stage)
-INCLUDE_ASM(gfdMaterialSetAlphaTestEnable); // void gfdMaterialSetAlphaTestEnable(gfdMaterialState *, char)
-INCLUDE_ASM(gfdMaterialSetColorOp); // void gfdMaterialSetColorOp(gfdMaterialObject *, char)
-INCLUDE_ASM(gfdMaterialSetFlag); // void gfdMaterialSetFlag(gfdMaterial *pMaterial, unsigned int flags)
-INCLUDE_ASM(gfdMaterialSetFlag2); // void gfdMaterialSetFlag2(gfdMaterial *pMaterial, unsigned __int16 flags2)
-INCLUDE_ASM(gfdMaterialGetFlag); // unsigned int gfdMaterialGetFlag(gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialGetFlag2); // __int64 gfdMaterialGetFlag2(gfdMaterialCore *)
-INCLUDE_ASM(gfdMaterialGetShaderFlags); // __int64 gfdMaterialGetShaderFlags(gfdMaterialShaderState *, __int16 a2, int *a3, __int64 a4)
-INCLUDE_ASM(gfdMaterialCheckDeferred); // char gfdMaterialCheckDeferred(gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialCheckRenderable); // bool gfdMaterialCheckRenderable(gfdMaterialRender *)
-INCLUDE_ASM(gfdMaterialUpdateShader); // void gfdMaterialUpdateShader(gfdMaterialShaderInstance *, __int64 a2)
-INCLUDE_ASM(gfdMaterialCreateShader); // void gfdMaterialCreateShader(gfdMaterial *pMaterial, gfdShaderID *pShaderID)
-INCLUDE_ASM(gfdMaterialUpdateReflectionShader); // void gfdMaterialUpdateReflectionShader(gfdMaterial *pMaterial, gfdMeshLightContainer_t *pLightContainer)
-INCLUDE_ASM(gfdMaterialCheckInvisible); // __int64 gfdMaterialCheckInvisible(gfdMaterialJobData *)
-INCLUDE_ASM(gfdMaterialCheckAlphaTest); // __int64 gfdMaterialCheckAlphaTest(gfdMaterialAlphaState *)
-INCLUDE_ASM(gfdDeferredMaterialCreate); // gfdMaterial *gfdDeferredMaterialCreate(gfdMaterial *pSrc)
-INCLUDE_ASM(gfdDeferredMaterialUpdate); // void gfdDeferredMaterialUpdate(gfdMaterial *pMaterial, gfdMaterial *pOriginal)
-INCLUDE_ASM(gfdMaterialStreamRead); // gfdMaterial *gfdMaterialStreamRead(gfdStream *pStream)
-INCLUDE_ASM(gfdMaterialStreamWrite); // int gfdMaterialStreamWrite(gfdStream *pStream, gfdMaterial *pMaterial)
-INCLUDE_ASM(gfdMaterialPushArray); // void gfdMaterialPushArray(gfdItemArray *pItemArray)
-INCLUDE_ASM(gfdMaterialPopArray); // void gfdMaterialPopArray()
-INCLUDE_ASM(gfdMaterialGetArray); // __int64 gfdMaterialGetArray()
-INCLUDE_ASM(gfdMaterialFindArray); // gfdMaterial *gfdMaterialFindArray(char *pStr)
+INCLUDE_ASM(gfdMaterialCreate);
+INCLUDE_ASM(gfdMaterialRelease);
+INCLUDE_ASM(gfdMaterialClone);
+INCLUDE_ASM(gfdMaterialSetAmbient);
+INCLUDE_ASM(gfdMaterialSetDiffuse);
+INCLUDE_ASM(gfdMaterialSetEmissive);
+INCLUDE_ASM(gfdMaterialUpdate);
+INCLUDE_ASM(gfdMaterialBind);
+INCLUDE_ASM(gfdMaterialCheckShadowCaster);
+INCLUDE_ASM(gfdMaterialUnbind);
+INCLUDE_ASM(gfdMaterialSetVector4);
+INCLUDE_ASM(gfdMaterialSetLodAlpha);
+INCLUDE_ASM(gfdMaterialSetEmissiveFromElems);
+INCLUDE_ASM(gfdMaterialSetConstantColor);
+INCLUDE_ASM(gfdMaterialSetTexture);
+INCLUDE_ASM(gfdMaterialGetTexture);
+INCLUDE_ASM(gfdMaterialSetAlphaTestEnable);
+INCLUDE_ASM(gfdMaterialSetColorOp);
+INCLUDE_ASM(gfdMaterialSetFlag);
+INCLUDE_ASM(gfdMaterialSetFlag2);
+INCLUDE_ASM(gfdMaterialGetFlag);
+INCLUDE_ASM(gfdMaterialGetFlag2);
+INCLUDE_ASM(gfdMaterialGetShaderFlags);
+INCLUDE_ASM(gfdMaterialCheckDeferred);
+INCLUDE_ASM(gfdMaterialCheckRenderable);
+INCLUDE_ASM(gfdMaterialUpdateShader);
+INCLUDE_ASM(gfdMaterialCreateShader);
+INCLUDE_ASM(gfdMaterialUpdateReflectionShader);
+INCLUDE_ASM(gfdMaterialCheckInvisible);
+INCLUDE_ASM(gfdMaterialCheckAlphaTest);
+INCLUDE_ASM(gfdDeferredMaterialCreate);
+INCLUDE_ASM(gfdDeferredMaterialUpdate);
+INCLUDE_ASM(gfdMaterialStreamRead);
+INCLUDE_ASM(gfdMaterialStreamWrite);
+INCLUDE_ASM(gfdMaterialPushArray);
+INCLUDE_ASM(gfdMaterialPopArray);
+INCLUDE_ASM(gfdMaterialGetArray);
+INCLUDE_ASM(gfdMaterialFindArray);

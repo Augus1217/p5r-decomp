@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "lib/curl/content_encoding.h"
 
-INCLUDE_ASM(Curl_all_content_encodings); // char *Curl_all_content_encodings()
-INCLUDE_ASM(Curl_unencode_write); // int Curl_unencode_write(struct connectdata *, struct contenc_writer_s *, const char *, unsigned __int64)
-INCLUDE_ASM(Curl_unencode_cleanup); // void Curl_unencode_cleanup(struct connectdata *)
-INCLUDE_ASM(Curl_build_unencoding_stack); // __int64 Curl_build_unencoding_stack(struct connectdata *a1, unsigned __int8 *a2, int a3)
-INCLUDE_ASM(Curl_cwriterCreate); // void *Curl_cwriterCreate(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(Curl_unencodeCheckInit); // __int64 Curl_unencodeCheckInit(__int64 a1, __int64 a2)
-INCLUDE_ASM(Curl_unencodeFlush); // __int64 Curl_unencodeFlush(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(Curl_unencodeNoop); // void Curl_unencodeNoop()
-INCLUDE_ASM(gzip_init_writer); // __int64 gzip_init_writer(__int64 a1, _QWORD *a2)
-INCLUDE_ASM(Curl_unencodeFinish); // __int64 Curl_unencodeFinish(__int64 a1, __int64 a2, __int64 a3, int a4)
-INCLUDE_ASM(Curl_unencodeEnd); // __int64 Curl_unencodeEnd(__int64 a1, __int64 a2)
-INCLUDE_ASM(Curl_ccalloc); // void *Curl_ccalloc(__int64 a1, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(Curl_cfree); // void Curl_cfree(__int64 a1, void *ptr)
-INCLUDE_ASM(process_zlib_error); // void process_zlib_error(struct Curl_easy **a1, __int64 a2)
-INCLUDE_ASM(gzip_read_trailer); // __int64 gzip_read_trailer(__int64 a1, __int64 a2)
-INCLUDE_ASM(deflate_do_write); // __int64 deflate_do_write(struct Curl_easy **a1, __int64 a2, int a3)
-INCLUDE_ASM(exit_zlib); // __int64 exit_zlib(struct Curl_easy **a1, void **a2, int *a3, unsigned int a4)
-INCLUDE_ASM(deflate_init_writer); // __int64 deflate_init_writer(struct Curl_easy **a1, _QWORD *a2)
-INCLUDE_ASM(zlib_unencode_write); // int zlib_unencode_write(struct Curl_easy *data, struct zlib_writer *writer, char *buf, size_t nbytes)
-INCLUDE_ASM(Curl_unencodeClose); // __int64 Curl_unencodeClose(struct Curl_easy **a1, __int64 a2)
-INCLUDE_ASM(check_gzip_header); // __int64 check_gzip_header(_BYTE *a1, __int64 a2, _QWORD *a3)
-INCLUDE_ASM(h2_is_paused); // __int64 h2_is_paused(__int64 a1, __int64 a2)
-INCLUDE_ASM(h2_write_body); // __int64 h2_write_body(struct connectdata *conn, __int64 a2, char *buf, unsigned __int64 len)
-INCLUDE_ASM(h2_unused_hook); // void h2_unused_hook()
-INCLUDE_ASM(h2_not_paused); // __int64 h2_not_paused(__int64 a1, __int64 a2)
-INCLUDE_ASM(Curl_unencoding_error); // __int64 Curl_unencoding_error(struct Curl_easy **a1)
-INCLUDE_ASM(h2_empty_hook); // void h2_empty_hook()
+INCLUDE_ASM(Curl_all_content_encodings);
+INCLUDE_ASM(Curl_unencode_write);
+INCLUDE_ASM(Curl_unencode_cleanup);
+INCLUDE_ASM(Curl_build_unencoding_stack);
+INCLUDE_ASM(Curl_cwriterCreate);
+INCLUDE_ASM(Curl_unencodeCheckInit);
+INCLUDE_ASM(Curl_unencodeFlush);
+INCLUDE_ASM(Curl_unencodeNoop);
+INCLUDE_ASM(gzip_init_writer);
+INCLUDE_ASM(Curl_unencodeFinish);
+INCLUDE_ASM(Curl_unencodeEnd);
+INCLUDE_ASM(Curl_ccalloc);
+INCLUDE_ASM(Curl_cfree);
+INCLUDE_ASM(process_zlib_error);
+INCLUDE_ASM(gzip_read_trailer);
+INCLUDE_ASM(deflate_do_write);
+INCLUDE_ASM(exit_zlib);
+INCLUDE_ASM(deflate_init_writer);
+INCLUDE_ASM(zlib_unencode_write);
+INCLUDE_ASM(Curl_unencodeClose);
+INCLUDE_ASM(check_gzip_header);
+INCLUDE_ASM(h2_is_paused);
+INCLUDE_ASM(h2_write_body);
+INCLUDE_ASM(h2_unused_hook);
+INCLUDE_ASM(h2_not_paused);
+INCLUDE_ASM(Curl_unencoding_error);
+INCLUDE_ASM(h2_empty_hook);

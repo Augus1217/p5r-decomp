@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/camp/cmpLogo.h"
 
-INCLUDE_ASM(cmpLogoTaskUpdate); // __int64 cmpLogoTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpFreeWorkDataB); // __int64 cmpFreeWorkDataB(gfdTask *)
-INCLUDE_ASM(cmpIsLogoDone); // bool cmpIsLogoDone()
-INCLUDE_ASM(cmpReleaseSlotA); // void cmpReleaseSlotA()
-INCLUDE_ASM(cmpLogoDrawTaskCreate); // __int64 cmpLogoDrawTaskCreate(gfdTask *)
-INCLUDE_ASM(campSequenceUpdate); // __int64 campSequenceUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpLogoDrawTaskFree); // __int64 cmpLogoDrawTaskFree(gfdTask *, long double)
-INCLUDE_ASM(cmpLogoDrawTaskKill); // __int64 cmpLogoDrawTaskKill(gfdTask *a1)
-INCLUDE_ASM(cmpLogoSceneDetach); // __int64 cmpLogoSceneDetach()
-INCLUDE_ASM(cmpLogoStageDraw); // void cmpLogoStageDraw(__int64, cmpLogoStage *)
-INCLUDE_ASM(gfdSceneSyncExportCamera); // void gfdSceneSyncExportCamera(gfdSceneSyncExportCameraContext *)
-INCLUDE_ASM(_ZN11cmpLogoDrawD1Ev); // unsigned int *cmpLogoDraw::~cmpLogoDraw(cmpLogoDraw *)
-INCLUDE_ASM(_ZN11cmpLogoDrawD0Ev); // __int64 cmpLogoDraw::~cmpLogoDraw(cmpLogoDraw *)
-INCLUDE_ASM(gameMovieCreate); // void gameMovieCreate(gameMovieArg_t *)
-INCLUDE_ASM(gameMovieTaskStart); // __int64 gameMovieTaskStart(gfdTask *, int, __int16)
-INCLUDE_ASM(gameMovieTaskUpdate); // __int64 gameMovieTaskUpdate(gfdTask *)
-INCLUDE_ASM(gameMovieTaskFree); // _UNKNOWN **gameMovieTaskFree(gfdTask *)
+INCLUDE_ASM(cmpLogoTaskUpdate);
+INCLUDE_ASM(cmpFreeWorkDataB);
+INCLUDE_ASM(cmpIsLogoDone);
+INCLUDE_ASM(cmpReleaseSlotA);
+INCLUDE_ASM(cmpLogoDrawTaskCreate);
+INCLUDE_ASM(campSequenceUpdate);
+INCLUDE_ASM(cmpLogoDrawTaskFree);
+INCLUDE_ASM(cmpLogoDrawTaskKill);
+INCLUDE_ASM(cmpLogoSceneDetach);
+INCLUDE_ASM(cmpLogoStageDraw);
+INCLUDE_ASM(gfdSceneSyncExportCamera);
+INCLUDE_ASM(_ZN11cmpLogoDrawD1Ev);
+INCLUDE_ASM(_ZN11cmpLogoDrawD0Ev);
+INCLUDE_ASM(gameMovieCreate);
+INCLUDE_ASM(gameMovieTaskStart);
+INCLUDE_ASM(gameMovieTaskUpdate);
+INCLUDE_ASM(gameMovieTaskFree);

@@ -1,38 +1,38 @@
 #include "include_asm.h"
 #include "app/field/fldLocalTable.h"
 
-INCLUDE_ASM(fldLocalGetATDngPackCount); // __int64 fldLocalGetATDngPackCount()
-INCLUDE_ASM(fldDngResGetBlockA); // __int64 fldDngResGetBlockA()
-INCLUDE_ASM(fldDngResGetBlockB); // __int64 fldDngResGetBlockB()
-INCLUDE_ASM(fldLocalGetATDngTable); // __int64 fldLocalGetATDngTable()
-INCLUDE_ASM(fldLocalGetATDngBuf); // sub_A98E10_ret_t *fldLocalGetATDngBuf()
-INCLUDE_ASM(fldLocalGetDataEnd); // __int64 fldLocalGetDataEnd()
-INCLUDE_ASM(fldLocalGetDataEntry); // sub_A98E50_ret_t *fldLocalGetDataEntry()
-INCLUDE_ASM(fldLocalGetMenuDataEnd); // __int64 fldLocalGetMenuDataEnd()
-INCLUDE_ASM(fldLocalGetAstFacilTable); // fldLocalAstFacilTable *fldLocalGetAstFacilTable()
-INCLUDE_ASM(fldLocalGetSubTable); // sub_A98EB0_ret_t *fldLocalGetSubTable()
-INCLUDE_ASM(fldCmnGetBFldPack); // fldCmnGetBFldPack_ret_t *fldCmnGetBFldPack(unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldLocalGetEnemyFevNo); // __int64 fldLocalGetEnemyFevNo(__int64 enemyId)
-INCLUDE_ASM(fldLocalGetScaleTable); // sub_A98FF0_ret_t *fldLocalGetScaleTable()
-INCLUDE_ASM(fldCmnGetSymModelNo); // unsigned __int16 fldCmnGetSymModelNo(unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldEnemyFindRecord); // fldEnemyRecord *fldEnemyFindRecord(__int64)
-INCLUDE_ASM(fldSchObjFlagGetGroupCount); // __int64 fldSchObjFlagGetGroupCount(__int64 a1)
-INCLUDE_ASM(fldSchObjFlagGetGroup); // sub_A99150_ret_t *fldSchObjFlagGetGroup(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLocalGetPosFlagTable); // fldLocalKeyList *fldLocalGetPosFlagTable()
-INCLUDE_ASM(fldLocalGetCrouchTable); // sub_A991A0_ret_t *fldLocalGetCrouchTable()
-INCLUDE_ASM(fldLocalGetOutdoorTable); // fldLocalAllowList *fldLocalGetOutdoorTable()
-INCLUDE_ASM(fldMainGetFieldTable); // __int64 fldMainGetFieldTable()
-INCLUDE_ASM(fldLocalGetAreaTable); // fldLocalDenyList *fldLocalGetAreaTable()
-INCLUDE_ASM(fldLocalGetAtDngPosTable); // sub_A99220_ret_t *fldLocalGetAtDngPosTable()
-INCLUDE_ASM(fldLocalGetFieldTable); // sub_A99240_ret_t *fldLocalGetFieldTable()
-INCLUDE_ASM(fldLocalGetSpawnTable); // sub_A99260_ret_t *fldLocalGetSpawnTable()
-INCLUDE_ASM(fldLocalGetEnemyTable); // sub_A99280_ret_t *fldLocalGetEnemyTable()
-INCLUDE_ASM(fldDngRouteTableGet); // sub_A992A0_ret_t *fldDngRouteTableGet()
-INCLUDE_ASM(fldLocalGetSubTable20); // fldLocalSubTable20 *fldLocalGetSubTable20()
-INCLUDE_ASM(fldLocalGetSubTable13); // sub_A992E0_ret_t *fldLocalGetSubTable13()
-INCLUDE_ASM(fldLocalGetSubTable14); // sub_A99300_ret_t *fldLocalGetSubTable14()
-INCLUDE_ASM(fldLocalGetSubTable15); // sub_A99320_ret_t *fldLocalGetSubTable15()
-INCLUDE_ASM(fldLocalGetSubTable16); // sub_A99340_ret_t *fldLocalGetSubTable16()
-INCLUDE_ASM(fldLocalGetSubTable17); // sub_A99360_ret_t *fldLocalGetSubTable17()
-INCLUDE_ASM(fldLocalGetSubTable18Base); // __int64 fldLocalGetSubTable18Base()
-INCLUDE_ASM(fldLocalGetCrouchTable_0); // sub_A993A0_ret_t *fldLocalGetCrouchTable_0()
+INCLUDE_ASM(fldLocalGetATDngPackCount);
+INCLUDE_ASM(fldDngResGetBlockA);
+INCLUDE_ASM(fldDngResGetBlockB);
+INCLUDE_ASM(fldLocalGetATDngTable);
+INCLUDE_ASM(fldLocalGetATDngBuf);
+INCLUDE_ASM(fldLocalGetDataEnd);
+INCLUDE_ASM(fldLocalGetDataEntry);
+INCLUDE_ASM(fldLocalGetMenuDataEnd);
+INCLUDE_ASM(fldLocalGetAstFacilTable);
+INCLUDE_ASM(fldLocalGetSubTable);
+INCLUDE_ASM(fldCmnGetBFldPack);
+INCLUDE_ASM(fldLocalGetEnemyFevNo);
+INCLUDE_ASM(fldLocalGetScaleTable);
+INCLUDE_ASM(fldCmnGetSymModelNo);
+INCLUDE_ASM(fldEnemyFindRecord);
+INCLUDE_ASM(fldSchObjFlagGetGroupCount);
+INCLUDE_ASM(fldSchObjFlagGetGroup);
+INCLUDE_ASM(fldLocalGetPosFlagTable);
+INCLUDE_ASM(fldLocalGetCrouchTable);
+INCLUDE_ASM(fldLocalGetOutdoorTable);
+INCLUDE_ASM(fldMainGetFieldTable);
+INCLUDE_ASM(fldLocalGetAreaTable);
+INCLUDE_ASM(fldLocalGetAtDngPosTable);
+INCLUDE_ASM(fldLocalGetFieldTable);
+INCLUDE_ASM(fldLocalGetSpawnTable);
+INCLUDE_ASM(fldLocalGetEnemyTable);
+INCLUDE_ASM(fldDngRouteTableGet);
+INCLUDE_ASM(fldLocalGetSubTable20);
+INCLUDE_ASM(fldLocalGetSubTable13);
+INCLUDE_ASM(fldLocalGetSubTable14);
+INCLUDE_ASM(fldLocalGetSubTable15);
+INCLUDE_ASM(fldLocalGetSubTable16);
+INCLUDE_ASM(fldLocalGetSubTable17);
+INCLUDE_ASM(fldLocalGetSubTable18Base);
+INCLUDE_ASM(fldLocalGetCrouchTable_0);

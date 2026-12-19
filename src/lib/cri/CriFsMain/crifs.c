@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs.h"
 
-INCLUDE_ASM(criFs_CalculateWorkSizeForLibrary); // int criFs_CalculateWorkSizeForLibrary(CriFsConfigTag *, int *)
-INCLUDE_ASM(crifs_check_config); // int crifs_check_config(CriFsConfigTag *)
-INCLUDE_ASM(criFs_InitializeLibrary); // int criFs_InitializeLibrary(CriFsConfigTag *, void *, int)
-INCLUDE_ASM(criFs_FinalizeLibrary); // int criFs_FinalizeLibrary()
-INCLUDE_ASM(criFs_GetInvalidId); // __int64 criFs_GetInvalidId()
-INCLUDE_ASM(criFs_GetVersionString); // const char *criFs_GetVersionString()
-INCLUDE_ASM(criFs_SetUserMallocFunction); // __int64 criFs_SetUserMallocFunction(__int64 a1)
-INCLUDE_ASM(criFs_SetUserFreeFunction); // __int64 criFs_SetUserFreeFunction(__int64 a1, __int64 a2)
-INCLUDE_ASM(criFs_ExecuteMain); // int criFs_ExecuteMain()
-INCLUDE_ASM(criFs_ExecuteMainInternal); // void criFs_ExecuteMainInternal()
-INCLUDE_ASM(criFs_UpdateHandleStatus); // int criFs_UpdateHandleStatus()
-INCLUDE_ASM(criFs_GetDeviceInfo); // __int64 criFs_GetDeviceInfo(CriFsDeviceId, _QWORD *)
-INCLUDE_ASM(criFs_SetDeviceInfo); // __int64 criFs_SetDeviceInfo(CriFsDeviceId, __int64 *)
-INCLUDE_ASM(criFs_IsInitialized); // int criFs_IsInitialized()
-INCLUDE_ASM(criFs_GetMaxPathLength); // int criFs_GetMaxPathLength(int *)
-INCLUDE_ASM(criFs_IsMemoryFileSystemPath); // int criFs_IsMemoryFileSystemPath(char *, int)
-INCLUDE_ASM(criFs_PathToAddress); // int criFs_PathToAddress(char *, int, void **, __int64 *)
-INCLUDE_ASM(criFs_IncrementReferenceCounter); // void criFs_IncrementReferenceCounter()
-INCLUDE_ASM(criFs_DecrementReferenceCounter); // void criFs_DecrementReferenceCounter()
-INCLUDE_ASM(criFs_GetFileIoMode); // int criFs_GetFileIoMode()
+INCLUDE_ASM(criFs_CalculateWorkSizeForLibrary);
+INCLUDE_ASM(crifs_check_config);
+INCLUDE_ASM(criFs_InitializeLibrary);
+INCLUDE_ASM(criFs_FinalizeLibrary);
+INCLUDE_ASM(criFs_GetInvalidId);
+INCLUDE_ASM(criFs_GetVersionString);
+INCLUDE_ASM(criFs_SetUserMallocFunction);
+INCLUDE_ASM(criFs_SetUserFreeFunction);
+INCLUDE_ASM(criFs_ExecuteMain);
+INCLUDE_ASM(criFs_ExecuteMainInternal);
+INCLUDE_ASM(criFs_UpdateHandleStatus);
+INCLUDE_ASM(criFs_GetDeviceInfo);
+INCLUDE_ASM(criFs_SetDeviceInfo);
+INCLUDE_ASM(criFs_IsInitialized);
+INCLUDE_ASM(criFs_GetMaxPathLength);
+INCLUDE_ASM(criFs_IsMemoryFileSystemPath);
+INCLUDE_ASM(criFs_PathToAddress);
+INCLUDE_ASM(criFs_IncrementReferenceCounter);
+INCLUDE_ASM(criFs_DecrementReferenceCounter);
+INCLUDE_ASM(criFs_GetFileIoMode);

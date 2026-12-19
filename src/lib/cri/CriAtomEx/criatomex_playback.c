@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomEx/criatomex_playback.h"
 
-INCLUDE_ASM(criAtomExPlayback_Finalize); // void criAtomExPlayback_Finalize()
-INCLUDE_ASM(criAtomExPlayback_GetCount); // __int64 criAtomExPlayback_GetCount()
-INCLUDE_ASM(criAtomExPlaybackInfo_AllocateInfo); // CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_AllocateInfo(CriAtomExPlayerParameter *, char *)
-INCLUDE_ASM(criAtomExPlaybackInfo_FreeInfo); // void criAtomExPlaybackInfo_FreeInfo(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExPlaybackInfo_RemovePlayingCueOfCategories); // void criAtomExPlaybackInfo_RemovePlayingCueOfCategories(void *)
-INCLUDE_ASM(criAtomExPlaybackInfo_DecrementNumPlaybackCuesOfCategories); // __int64 criAtomExPlaybackInfo_DecrementNumPlaybackCuesOfCategories(unsigned __int64)
-INCLUDE_ASM(criAtomExPlaybackInfo_AllocateChildInfo); // CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_AllocateChildInfo(CriAtomExPlaybackInfoTag *, char *)
-INCLUDE_ASM(criAtomExPlaybackInfo_PlaybackInfoToId); // unsigned int criAtomExPlaybackInfo_PlaybackInfoToId(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExPlaybackInfo_PlaybackIdToInfo); // CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_PlaybackIdToInfo(unsigned int)
-INCLUDE_ASM(criAtomExPlaybackInfo_RemoveSequence); // void criAtomExPlaybackInfo_RemoveSequence(__int64, unsigned int)
-INCLUDE_ASM(criAtomExPlaybackInfo_Stop); // void criAtomExPlaybackInfo_Stop(__int64, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomExPlaybackInfo_SetGroingToStopFlag); // void criAtomExPlaybackInfo_SetGroingToStopFlag(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExPlaybackInfo_StopWithoutReleaseTime); // void criAtomExPlaybackInfo_StopWithoutReleaseTime(__int64, unsigned int)
-INCLUDE_ASM(criAtomExPlaybackInfo_Mute); // void criAtomExPlaybackInfo_Mute(CriAtomExPlaybackInfoTag *, void *, int)
-INCLUDE_ASM(criAtomExPlaybackInfo_UpdateBeatSync); // _DWORD *criAtomExPlaybackInfo_UpdateBeatSync(__int64, _DWORD *, int)
-INCLUDE_ASM(criAtomExPlaybackInfo_UpdateInfo); // int criAtomExPlaybackInfo_UpdateInfo(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExPlaybackInfo_ApplyPlayerParameters); // __int64 criAtomExPlaybackInfo_ApplyPlayerParameters(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomExPlaybackInfo_Pause); // void criAtomExPlaybackInfo_Pause(CriAtomExPlaybackInfoTag *, int)
-INCLUDE_ASM(criAtomExPlaybackInfo_UpdateCategoryInfo); // void criAtomExPlaybackInfo_UpdateCategoryInfo(CriAtomExPlaybackInfoTag *, int, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomExPlaybackInfo_AddPlaybackInfoList4Event); // void criAtomExPlaybackInfo_AddPlaybackInfoList4Event(CriAtomExPlaybackInfoTag *, CriDsSList *, char *, unsigned __int16)
-INCLUDE_ASM(criAtomExPlaybackInfo_GetFirstChild); // CriAtomExPlaybackInfoTag *criAtomExPlaybackInfo_GetFirstChild(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExPlaybackInfo_SwapFirstLastChild); // __int64 criAtomExPlaybackInfo_SwapFirstLastChild(unsigned __int64)
-INCLUDE_ASM(criAtomExPlayback_GetCueName); // char *criAtomExPlayback_GetCueName(__int64)
-INCLUDE_ASM(criAtomExPlayback_GetAcbName); // char *criAtomExPlayback_GetAcbName(__int64)
-INCLUDE_ASM(criAtomExPlayback_IsLoopInfinite); // CriAtomParameter2ObjTag *criAtomExPlayback_IsLoopInfinite(void *)
-INCLUDE_ASM(criAtomExPlaybackSound_AllocateSound); // _QWORD *criAtomExPlaybackSound_AllocateSound()
+INCLUDE_ASM(criAtomExPlayback_Finalize);
+INCLUDE_ASM(criAtomExPlayback_GetCount);
+INCLUDE_ASM(criAtomExPlaybackInfo_AllocateInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_FreeInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_RemovePlayingCueOfCategories);
+INCLUDE_ASM(criAtomExPlaybackInfo_DecrementNumPlaybackCuesOfCategories);
+INCLUDE_ASM(criAtomExPlaybackInfo_AllocateChildInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_PlaybackInfoToId);
+INCLUDE_ASM(criAtomExPlaybackInfo_PlaybackIdToInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_RemoveSequence);
+INCLUDE_ASM(criAtomExPlaybackInfo_Stop);
+INCLUDE_ASM(criAtomExPlaybackInfo_SetGroingToStopFlag);
+INCLUDE_ASM(criAtomExPlaybackInfo_StopWithoutReleaseTime);
+INCLUDE_ASM(criAtomExPlaybackInfo_Mute);
+INCLUDE_ASM(criAtomExPlaybackInfo_UpdateBeatSync);
+INCLUDE_ASM(criAtomExPlaybackInfo_UpdateInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_ApplyPlayerParameters);
+INCLUDE_ASM(criAtomExPlaybackInfo_Pause);
+INCLUDE_ASM(criAtomExPlaybackInfo_UpdateCategoryInfo);
+INCLUDE_ASM(criAtomExPlaybackInfo_AddPlaybackInfoList4Event);
+INCLUDE_ASM(criAtomExPlaybackInfo_GetFirstChild);
+INCLUDE_ASM(criAtomExPlaybackInfo_SwapFirstLastChild);
+INCLUDE_ASM(criAtomExPlayback_GetCueName);
+INCLUDE_ASM(criAtomExPlayback_GetAcbName);
+INCLUDE_ASM(criAtomExPlayback_IsLoopInfinite);
+INCLUDE_ASM(criAtomExPlaybackSound_AllocateSound);

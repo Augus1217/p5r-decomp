@@ -1,11 +1,11 @@
 #include "include_asm.h"
 #include "lib/nex/JobDataStorePostObjectV1.h"
 
-INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV110InitializeEilPNS0_30_DDL_DataStorePreparePostParamEicllliilllPKvc); // nn::nex::qResult nn::nex::JobDataStorePostObjectV1::Initialize(__int64, int, __int64, nn::nex::_DDL_DataStorePreparePostParam *, int, char, __int64, __int64, __int64, int, int, __int64, __int64, __int64, const void *, char)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV18CompleteEPl); // void nn::nex::JobDataStorePostObjectV1::Complete(__int64 a1, __int64 *a2)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED1Ev); // void nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::~JobDataStoreReceiveNewArrivedObjects(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV07DestroyEv); // __int64 nn::nex::JobDataStorePostObjectV0::Destroy(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
-INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV17DestroyEilljclPKcPmlPh); // nn::nex::qResult nn::nex::JobDataStorePostObjectV1::Destroy(__int64, int, __int64, __int64, unsigned int, char, __int64, const char *, _QWORD *, __int64, _BYTE *)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE10InitializeEjPNS0_24DataStoreClientInterfaceEjmPKhPNS0_54DataStoreReceiveNe_5c87b8b7); // nn::nex::qResult nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::Initialize(nn::nex::JobDataStoreReceiveNewArrivedObjects *this, unsigned int, nn::nex::DataStoreClientInterface *, unsigned int, unsigned __int64, unsigned __int8 *, nn::nex::DataStoreReceiveNewArrivedObjectsEventListenerTemplate *, bool *)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjects7ProcessEPl); // void nn::nex::JobDataStoreReceiveNewArrivedObjects::Process(nn::nex::JobDataStoreReceiveNewArrivedObjects *this, __int64 *result)
-INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE20StepWaitingGetObjectEv); // __int64 nn::nex::JobDataStoreReceiveNewArrivedObjects<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::StepWaitingGetObject(nn::nex::JobDataStoreReceiveNewArrivedObjects *this)
+INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV110InitializeEilPNS0_30_DDL_DataStorePreparePostParamEicllliilllPKvc);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV18CompleteEPl);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED1Ev);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV07DestroyEv);
+INCLUDE_ASM(_ZN2nn3nex24JobDataStorePostObjectV17DestroyEilljclPKcPmlPh);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE10InitializeEjPNS0_24DataStoreClientInterfaceEjmPKhPNS0_54DataStoreReceiveNe_5c87b8b7);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjects7ProcessEPl);
+INCLUDE_ASM(_ZN2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE20StepWaitingGetObjectEv);

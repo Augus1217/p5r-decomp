@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btDbvtBroadphase.h"
 
-INCLUDE_ASM(bulletArrayInit); // __int64 bulletArrayInit(needleResourceSlotTable *a1)
-INCLUDE_ASM(bulletBroadphasePairQuickSort); // __int64 bulletBroadphasePairQuickSort(__int64 result, __int64 a2, int a3, int a4)
-INCLUDE_ASM(_ZN16btDbvtBroadphaseC1EP22btOverlappingPairCache); // btHashedOverlappingPairCache *btDbvtBroadphase::btDbvtBroadphase(bltDbvtBroadphaseData *, btHashedOverlappingPairCache *)
-INCLUDE_ASM(_ZN16btDbvtBroadphaseD1Ev); // __int64 btDbvtBroadphase::~btDbvtBroadphase(bltDbvtBroadphaseInstance *)
-INCLUDE_ASM(_ZN16btDbvtBroadphaseD0Ev); // __int64 btDbvtBroadphase::~btDbvtBroadphase(bltDbvtBroadphaseInstance *)
-INCLUDE_ASM(_ZN16btDbvtBroadphase11createProxyERK9btVector3S2_iPvssP12btDispatcherS3_); // __int64 btDbvtBroadphase::createProxy(bltDbvtBroadphase *this, bltDbvtBoundsMin *, bltDbvtBoundsMax *, __int64, __int64, __int16, __int16)
-INCLUDE_ASM(_ZN28btCompoundCollisionAlgorithm26preallocateChildAlgorithmsEP17btCollisionObjectS1_); // void btCompoundCollisionAlgorithm::preallocateChildAlgorithms(__int64, __int64, gameChildAabb *, gameChildAlgorithmFactory *)
-INCLUDE_ASM(_ZN16btDbvtBroadphase12destroyProxyEP17btBroadphaseProxyP12btDispatcher); // __int64 btDbvtBroadphase::destroyProxy(bltDbvtBroadphase *this, bltDbvtProxyInfo *, __int64)
-INCLUDE_ASM(_ZNK16btDbvtBroadphase7getAabbEP17btBroadphaseProxyR9btVector3S3_); // void btDbvtBroadphase::getAabb(bltDbvtBroadphase *this, __int64, bltDbvtOutFirst *, bltDbvtOutSecond *)
-INCLUDE_ASM(_ZN16btDbvtBroadphase7rayTestERK9btVector3S2_R23btBroadphaseRayCallbackS2_S2_); // void btDbvtBroadphase::rayTest(bltDbvtBroadphase *this, float *, __int64, bltDbvtBoundsQuery *, float *, float *)
-INCLUDE_ASM(bulletTreeRayTest); // void bulletTreeRayTest(float, __int64, __int64, gameVec3Ref *, __int64, gameVec3Ref *, needleTextureExtent *, gameVec3Ref *, gameVec3Ref *, __int64)
-INCLUDE_ASM(_ZN6btDbvt8ICollideD2Ev); // void btDbvt::ICollide::~ICollide()
-INCLUDE_ASM(_ZN16btDbvtBroadphase8aabbTestERK9btVector3S2_R24btBroadphaseAabbCallback); // void btDbvtBroadphase::aabbTest(bltDbvtBroadphase *this, bltDbvtSrcPair *, bltDbvtDstPair *, __int64)
-INCLUDE_ASM(_ZN16btDbvtBroadphase7setAabbEP17btBroadphaseProxyRK9btVector3S4_P12btDispatcher); // __int64 btDbvtBroadphase::setAabb(bltDbvtBroadphaseState *, __int64, float *, bltDbvtAabbCallback *, long double)
-INCLUDE_ASM(bulletTreeAabbQuery); // __int64 bulletTreeAabbQuery(gameTreeWalkState *, __int64, __int64, gameTreeCallback *)
-INCLUDE_ASM(_ZN16btDbvtBroadphase25calculateOverlappingPairsEP12btDispatcher); // __int64 btDbvtBroadphase::calculateOverlappingPairs(bltDbvtBroadphase *this, __int64)
-INCLUDE_ASM(_ZN16btDbvtBroadphase7collideEv); // __int64 btDbvtBroadphase::collide(gameSimState *)
-INCLUDE_ASM(bulletPairPrune); // __int64 bulletPairPrune(gameShapeHolder *, __int64)
-INCLUDE_ASM(_ZN16btDbvtBroadphase23getOverlappingPairCacheEv); // __int64 btDbvtBroadphase::getOverlappingPairCache(bltDbvtBroadphase *this)
-INCLUDE_ASM(_ZNK16btDbvtBroadphase23getOverlappingPairCacheEv); // __int64 btDbvtBroadphase::getOverlappingPairCache(bltDbvtBroadphaseStats *)
-INCLUDE_ASM(_ZNK16btDbvtBroadphase17getBroadphaseAabbER9btVector3S1_); // __int64 btDbvtBroadphase::getBroadphaseAabb(bltDbvtBroadphase *this, bltDbvtBoundsVec *, bltDbvtBoundsVec *)
-INCLUDE_ASM(_ZN16btDbvtBroadphase9resetPoolEP12btDispatcher); // __int64 btDbvtBroadphase::resetPool(bltDbvtBroadphase *this)
-INCLUDE_ASM(_ZN16btDbvtBroadphase10printStatsEv); // void btDbvtBroadphase::printStats(bltDbvtBroadphase *this)
+INCLUDE_ASM(bulletArrayInit);
+INCLUDE_ASM(bulletBroadphasePairQuickSort);
+INCLUDE_ASM(_ZN16btDbvtBroadphaseC1EP22btOverlappingPairCache);
+INCLUDE_ASM(_ZN16btDbvtBroadphaseD1Ev);
+INCLUDE_ASM(_ZN16btDbvtBroadphaseD0Ev);
+INCLUDE_ASM(_ZN16btDbvtBroadphase11createProxyERK9btVector3S2_iPvssP12btDispatcherS3_);
+INCLUDE_ASM(_ZN28btCompoundCollisionAlgorithm26preallocateChildAlgorithmsEP17btCollisionObjectS1_);
+INCLUDE_ASM(_ZN16btDbvtBroadphase12destroyProxyEP17btBroadphaseProxyP12btDispatcher);
+INCLUDE_ASM(_ZNK16btDbvtBroadphase7getAabbEP17btBroadphaseProxyR9btVector3S3_);
+INCLUDE_ASM(_ZN16btDbvtBroadphase7rayTestERK9btVector3S2_R23btBroadphaseRayCallbackS2_S2_);
+INCLUDE_ASM(bulletTreeRayTest);
+INCLUDE_ASM(_ZN6btDbvt8ICollideD2Ev);
+INCLUDE_ASM(_ZN16btDbvtBroadphase8aabbTestERK9btVector3S2_R24btBroadphaseAabbCallback);
+INCLUDE_ASM(_ZN16btDbvtBroadphase7setAabbEP17btBroadphaseProxyRK9btVector3S4_P12btDispatcher);
+INCLUDE_ASM(bulletTreeAabbQuery);
+INCLUDE_ASM(_ZN16btDbvtBroadphase25calculateOverlappingPairsEP12btDispatcher);
+INCLUDE_ASM(_ZN16btDbvtBroadphase7collideEv);
+INCLUDE_ASM(bulletPairPrune);
+INCLUDE_ASM(_ZN16btDbvtBroadphase23getOverlappingPairCacheEv);
+INCLUDE_ASM(_ZNK16btDbvtBroadphase23getOverlappingPairCacheEv);
+INCLUDE_ASM(_ZNK16btDbvtBroadphase17getBroadphaseAabbER9btVector3S1_);
+INCLUDE_ASM(_ZN16btDbvtBroadphase9resetPoolEP12btDispatcher);
+INCLUDE_ASM(_ZN16btDbvtBroadphase10printStatsEv);

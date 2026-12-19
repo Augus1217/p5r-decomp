@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiTargetSelect.h"
 
-INCLUDE_ASM(_ZN3btl12TargetSelectC1EN3gfw12SmartPointerINS_6ActionEEE); // void btl::TargetSelect::TargetSelect(btl::TargetSelect *this, gfw::SmartPointer *spAction)
-INCLUDE_ASM(_ZN3btl12TargetSelectD1Ev); // void btl::TargetSelect::~TargetSelect(btl::TargetSelect *this)
-INCLUDE_ASM(_ZN3btl12TargetSelectD0Ev); // __int64 btl::TargetSelect::~TargetSelect(__int64 a1)
-INCLUDE_ASM(_ZN3btl12TargetSelect6UpdateEPNS_7PackageEf); // __int64 btl::TargetSelect::Update(btl::TargetSelect *this, btl::Package *pkg, long double deltaTime)
-INCLUDE_ASM(_ZN3btl12TargetSelect10CheckSiegeEPNS_7PackageE); // char btl::TargetSelect::CheckSiege(btl::TargetSelect *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl12TargetCursor6UpdateEPNS_7PackageEf); // void btl::TargetCursor::Update(btl::TargetCursor *, btl::Package *, unsigned __int16, char, float)
-INCLUDE_ASM(_ZN3btl12TargetSelect6RenderEPNS_7PackageE); // void btl::TargetSelect::Render(btl::TargetSelect *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl12TargetCursor6RenderEPNS_7PackageEPN3gfw11PointerListEllc); // __int64 btl::TargetCursor::Render(btl::TargetCursor *, btl::Package *, gfw::PointerList *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(btlGuiTargetSelectStart); // void btlGuiTargetSelectStart(btlGuiTargetSelectWork *, btl::Package *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl12TargetSelect5ResetEv); // __int64 btl::TargetSelect::Reset(btl::TargetSelect *result)
-INCLUDE_ASM(_ZN3btl12TargetCursorC1Ec); // float btl::TargetCursor::TargetCursor(btl::TargetCursor *, long double, __int64, char)
-INCLUDE_ASM(_ZN3btl12TargetCursor10InitializeEv_0); // float _ZN3btl12TargetCursor10InitializeEv_0(btlTargetCursorState *, long double)
-INCLUDE_ASM(_ZN3btl12TargetCursorD2Ev); // void btl::TargetCursor::~TargetCursor(__int64)
-INCLUDE_ASM(_ZN3btl12TargetCursorD0Ev); // __int64 btl::TargetCursor::~TargetCursor(__int64 a1)
-INCLUDE_ASM(_ZN3btl12TargetCursor8SetParamEv_0); // void _ZN3btl12TargetCursor8SetParamEv_0(btl::TargetCursor *)
-INCLUDE_ASM(_ZN3btl12TargetCursor13SetNeedleRandEv); // void btl::TargetCursor::SetNeedleRand(btl::TargetCursor *this)
-INCLUDE_ASM(_ZN3btl12TargetCursor7SetTypeEj); // void btl::TargetCursor::SetType(btl::TargetCursor *this, unsigned int type)
-INCLUDE_ASM(_ZN3btl12TargetCursor7SetModeEi); // void btl::TargetCursor::SetMode(btl::TargetCursor *, int)
-INCLUDE_ASM(btlVoiceSetVolume); // void btlVoiceSetVolume(btlVoiceWork *, float)
-INCLUDE_ASM(_ZN3btl12TargetCursor5ResetEv); // void btl::TargetCursor::Reset(btl::TargetCursor *)
-INCLUDE_ASM(criAtomVoice_SetInsertionDsp); // void criAtomVoice_SetInsertionDsp(btlActionSkillData *, __int64 a2)
-INCLUDE_ASM(_ZN3btl12TargetCursor12CircleRenderEPNS_7PackageEPN3gfw6Point2ES5_fffiiibb); // void btl::TargetCursor::CircleRender(btlGuiTargetSelectCursorState *, btlGuiScopeOwner *, btlTargetSelectCallTargetRef *, float *, float, float, float, __int64, int, __int64, char, char)
-INCLUDE_ASM(_ZN3btl12TargetCursor12RenderSparksEffffffliic); // void btl::TargetCursor::RenderSparks(btl::TargetCursor *, float, float, float, float, float, float, __int64, int, int, char)
-INCLUDE_ASM(btlGetGuiTextScale); // double btlGetGuiTextScale()
+INCLUDE_ASM(_ZN3btl12TargetSelectC1EN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl12TargetSelectD1Ev);
+INCLUDE_ASM(_ZN3btl12TargetSelectD0Ev);
+INCLUDE_ASM(_ZN3btl12TargetSelect6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl12TargetSelect10CheckSiegeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl12TargetCursor6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl12TargetSelect6RenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl12TargetCursor6RenderEPNS_7PackageEPN3gfw11PointerListEllc);
+INCLUDE_ASM(btlGuiTargetSelectStart);
+INCLUDE_ASM(_ZN3btl12TargetSelect5ResetEv);
+INCLUDE_ASM(_ZN3btl12TargetCursorC1Ec);
+INCLUDE_ASM(_ZN3btl12TargetCursor10InitializeEv_0);
+INCLUDE_ASM(_ZN3btl12TargetCursorD2Ev);
+INCLUDE_ASM(_ZN3btl12TargetCursorD0Ev);
+INCLUDE_ASM(_ZN3btl12TargetCursor8SetParamEv_0);
+INCLUDE_ASM(_ZN3btl12TargetCursor13SetNeedleRandEv);
+INCLUDE_ASM(_ZN3btl12TargetCursor7SetTypeEj);
+INCLUDE_ASM(_ZN3btl12TargetCursor7SetModeEi);
+INCLUDE_ASM(btlVoiceSetVolume);
+INCLUDE_ASM(_ZN3btl12TargetCursor5ResetEv);
+INCLUDE_ASM(criAtomVoice_SetInsertionDsp);
+INCLUDE_ASM(_ZN3btl12TargetCursor12CircleRenderEPNS_7PackageEPN3gfw6Point2ES5_fffiiibb);
+INCLUDE_ASM(_ZN3btl12TargetCursor12RenderSparksEffffffliic);
+INCLUDE_ASM(btlGetGuiTextScale);

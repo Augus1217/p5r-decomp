@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "lib/pia/common/InetAddress.h"
 
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddressC1Ev); // void nn::pia::common::InetAddress::InetAddress(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddressC2ERKS2_); // void nn::pia::common::InetAddress::InetAddress(nn::pia::common::InetAddress *this, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddressaSERKS2_); // __int64 nn::pia::common::InetAddress::operator=(nn::pia::common::InetAddress *this, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddressD1Ev); // void nn::pia::common::InetAddress::~InetAddress(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddressD0Ev); // void nn::pia::common::InetAddress::~InetAddress(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress10SetAddressENS1_6InAddrE); // __int64 nn::pia::common::InetAddress::SetAddress(nn::pia::common::InetAddress *this, nn::pia::common::InAddr *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress10SetAddressENS1_7In6AddrE); // __int64 nn::pia::common::InetAddress::SetAddress(nn::pia::common::InetAddress *this, nn::pia::common::In6Addr *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10GetAddressEPNS1_6InAddrE); // nn::pia::Result nn::pia::common::InetAddress::GetAddress(nn::pia::common::InetAddress *this, nn::pia::common::InAddr *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress14IsValidAddressEv); // __int64 nn::pia::common::InetAddress::IsValidAddress(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10IsAddress6Ev); // __int64 nn::pia::common::InetAddress::IsAddress6(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress11GetAddress6EPNS0_6ResultEPS2_Pv); // void nn::pia::common::InetAddress::GetAddress6(nn::pia::Result *retstr, nn::pia::common::InetAddress *this, void *out)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress17GetSerializedSizeEv); // __int64 nn::pia::common::InetAddress::GetSerializedSize(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress16GetAddressStringEPNS1_11FixedStringILj48EEE); // __int64 nn::pia::common::InetAddress::GetAddressString(nn::pia::common::InetAddress *this, nn::pia::common::FixedString *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress9SerializeEPhPjj); // nn::pia::Result nn::pia::common::InetAddress::Serialize(nn::pia::common::InetAddress *this, unsigned __int8 *, unsigned int *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress11DeserializeEPKhj); // nn::pia::Result nn::pia::common::InetAddress::Deserialize(nn::pia::common::InetAddress *this, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress13IsSameAddressERKS2_); // __int64 nn::pia::common::InetAddress::IsSameAddress(nn::pia::common::InetAddress *, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress7IsValidEv); // __int64 nn::pia::common::InetAddress::IsValid(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress5ClearEv); // void nn::pia::common::InetAddress::Clear(nn::pia::common::InetAddress *this)
-INCLUDE_ASM(_ZN2nn3pia6common11InetAddress5ClearEv_0); // void *_ZN2nn3pia6common11InetAddress5ClearEv_0(nn::pia::common::InetAddress *this)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress9IsPrivateEv); // __int64 nn::pia::common::InetAddress::IsPrivate(nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10IsLoopBackEv); // __int64 nn::pia::common::InetAddress::IsLoopBack(nn::pia::common::InetAddress *)
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddressC1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddressC2ERKS2_);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddressaSERKS2_);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddressD1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddressD0Ev);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress10SetAddressENS1_6InAddrE);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress10SetAddressENS1_7In6AddrE);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10GetAddressEPNS1_6InAddrE);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress14IsValidAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10IsAddress6Ev);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress11GetAddress6EPNS0_6ResultEPS2_Pv);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress17GetSerializedSizeEv);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress16GetAddressStringEPNS1_11FixedStringILj48EEE);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress9SerializeEPhPjj);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress11DeserializeEPKhj);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress13IsSameAddressERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress7IsValidEv);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress5ClearEv);
+INCLUDE_ASM(_ZN2nn3pia6common11InetAddress5ClearEv_0);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress9IsPrivateEv);
+INCLUDE_ASM(_ZNK2nn3pia6common11InetAddress10IsLoopBackEv);

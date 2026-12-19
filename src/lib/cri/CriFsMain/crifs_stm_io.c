@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_stm_io.h"
 
-INCLUDE_ASM(criFsStmIo_GetWorkSize); // __int64 criFsStmIo_GetWorkSize()
-INCLUDE_ASM(criFsStmIo_Create); // CriFsStmIoTag *criFsStmIo_Create(void *, void *, int)
-INCLUDE_ASM(criFsStmIo_Destroy); // void criFsStmIo_Destroy(CriFsStmIoTag *)
-INCLUDE_ASM(criFsStmIo_SetFileInfo); // void criFsStmIo_SetFileInfo(CriFsStmIoTag *, void *, char *)
-INCLUDE_ASM(criFsStmIo_SetFileInfoById); // void criFsStmIo_SetFileInfoById(__int64, CriFsBinderHnObjTag *, __int64)
-INCLUDE_ASM(criFsStmIo_Open); // void criFsStmIo_Open(CriFsStmIoTag *)
-INCLUDE_ASM(criFsStmIo_Close); // void criFsStmIo_Close(CriFsStmIoTag *)
-INCLUDE_ASM(criFsStmIo_SetReadEndCallback); // void criFsStmIo_SetReadEndCallback(CriFsStmIoTag *, void *, void *)
-INCLUDE_ASM(criFsStmIo_Read); // void criFsStmIo_Read(CriFsStmIoTag *, __int64, __int64, void *, __int64, int)
-INCLUDE_ASM(criFsStmIo_ReadEndCallback); // void criFsStmIo_ReadEndCallback(void *, CriFsLoaderObjTag *)
-INCLUDE_ASM(criFsStmIo_GetFileSize); // __int64 criFsStmIo_GetFileSize(CriFsStmIoTag *)
-INCLUDE_ASM(criFsStmIo_GetReadSize); // __int64 criFsStmIo_GetReadSize(CriFsStmIoTag *)
-INCLUDE_ASM(criFsStmIo_Execute); // __int64 criFsStmIo_Execute(int *)
-INCLUDE_ASM(criFsStmIo_GetStatus); // int criFsStmIo_GetStatus(CriFsStmIoTag *)
-INCLUDE_ASM(criFs_InitRequest); // _QWORD *criFs_InitRequest(void *, int, __int64, __int64)
-INCLUDE_ASM(criFs_GetMinObjectSize); // __int64 criFs_GetMinObjectSize()
-INCLUDE_ASM(criFs_GetExtraWorkSize); // __int64 criFs_GetExtraWorkSize()
-INCLUDE_ASM(criFs_Nop); // __int64 criFs_Nop()
+INCLUDE_ASM(criFsStmIo_GetWorkSize);
+INCLUDE_ASM(criFsStmIo_Create);
+INCLUDE_ASM(criFsStmIo_Destroy);
+INCLUDE_ASM(criFsStmIo_SetFileInfo);
+INCLUDE_ASM(criFsStmIo_SetFileInfoById);
+INCLUDE_ASM(criFsStmIo_Open);
+INCLUDE_ASM(criFsStmIo_Close);
+INCLUDE_ASM(criFsStmIo_SetReadEndCallback);
+INCLUDE_ASM(criFsStmIo_Read);
+INCLUDE_ASM(criFsStmIo_ReadEndCallback);
+INCLUDE_ASM(criFsStmIo_GetFileSize);
+INCLUDE_ASM(criFsStmIo_GetReadSize);
+INCLUDE_ASM(criFsStmIo_Execute);
+INCLUDE_ASM(criFsStmIo_GetStatus);
+INCLUDE_ASM(criFs_InitRequest);
+INCLUDE_ASM(criFs_GetMinObjectSize);
+INCLUDE_ASM(criFs_GetExtraWorkSize);
+INCLUDE_ASM(criFs_Nop);

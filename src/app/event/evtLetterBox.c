@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/event/evtLetterBox.h"
 
-INCLUDE_ASM(evtLetterBoxStartTask); // __int64 evtLetterBoxStartTask(gfdTask *)
-INCLUDE_ASM(evtLetterBoxUpdateTask); // __int64 evtLetterBoxUpdateTask(gfdTask *a_TaskID, float a_DeltaTime)
-INCLUDE_ASM(evtLetterBoxShutdownTask); // void evtLetterBoxShutdownTask(gfdTask *a_TaskID)
-INCLUDE_ASM(evtLetterBoxIsShown); // int evtLetterBoxIsShown()
-INCLUDE_ASM(evtLetterBoxRequestReset); // void evtLetterBoxRequestReset()
-INCLUDE_ASM(evtLetterBoxRequestIn); // void evtLetterBoxRequestIn(char a_bValidAnim)
-INCLUDE_ASM(evtLetterBoxSetUpdateUser); // gfdTask *evtLetterBoxSetUpdateUser(_QWORD, _QWORD)
-INCLUDE_ASM(evtLetterBoxRequestExit); // gfdTask *evtLetterBoxRequestExit(char a1)
-INCLUDE_ASM(evtLetterBoxRequestEnter); // gfdTask *evtLetterBoxRequestEnter(char a1)
-INCLUDE_ASM(evtLetterBoxCheckIn); // char evtLetterBoxCheckIn()
-INCLUDE_ASM(evtLetterBoxRequestOut); // void evtLetterBoxRequestOut(char a_bValidAnim)
-INCLUDE_ASM(evtLetterBoxCheckOut); // char evtLetterBoxCheckOut()
-INCLUDE_ASM(evtLetterBoxGetState); // __int64 evtLetterBoxGetState()
-INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_START); // int evtLetterBoxScript_LETTER_BOX_IN_START()
-INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_SYNC); // int evtLetterBoxScript_LETTER_BOX_IN_SYNC()
-INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_START); // int evtLetterBoxScript_LETTER_BOX_OUT_START()
-INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_SYNC); // int evtLetterBoxScript_LETTER_BOX_OUT_SYNC()
-INCLUDE_ASM(evtLetterBoxInitReadStartTask); // gfdTask *evtLetterBoxInitReadStartTask(gfdTask *a_ParentTaskID)
-INCLUDE_ASM(evtLetterBoxInitReadUpdateTask); // void *evtLetterBoxInitReadUpdateTask(gfdTask *a_TaskID, float a_DeltaTime)
-INCLUDE_ASM(evtLetterBoxRender); // void evtLetterBoxRender(__int64, evtLetterBoxRenderEntry *)
+INCLUDE_ASM(evtLetterBoxStartTask);
+INCLUDE_ASM(evtLetterBoxUpdateTask);
+INCLUDE_ASM(evtLetterBoxShutdownTask);
+INCLUDE_ASM(evtLetterBoxIsShown);
+INCLUDE_ASM(evtLetterBoxRequestReset);
+INCLUDE_ASM(evtLetterBoxRequestIn);
+INCLUDE_ASM(evtLetterBoxSetUpdateUser);
+INCLUDE_ASM(evtLetterBoxRequestExit);
+INCLUDE_ASM(evtLetterBoxRequestEnter);
+INCLUDE_ASM(evtLetterBoxCheckIn);
+INCLUDE_ASM(evtLetterBoxRequestOut);
+INCLUDE_ASM(evtLetterBoxCheckOut);
+INCLUDE_ASM(evtLetterBoxGetState);
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_START);
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_IN_SYNC);
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_START);
+INCLUDE_ASM(evtLetterBoxScript_LETTER_BOX_OUT_SYNC);
+INCLUDE_ASM(evtLetterBoxInitReadStartTask);
+INCLUDE_ASM(evtLetterBoxInitReadUpdateTask);
+INCLUDE_ASM(evtLetterBoxRender);

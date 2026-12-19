@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdEpl.h"
 
-INCLUDE_ASM(gfdEplPolygonRingUpdate); // __int64 gfdEplPolygonRingUpdate(gfdEplPolygonUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonRingRender); // __int64 gfdEplPolygonRingRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonRingUvUpdate); // __int64 gfdEplPolygonRingUvUpdate(gfdEplPolygonUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonRingUvRender); // __int64 gfdEplPolygonRingUvRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonDiscUpdate); // __int64 gfdEplPolygonDiscUpdate(gfdEplPolygonUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonDiscRender); // __int64 gfdEplPolygonDiscRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonRingBandUpdate); // __int64 gfdEplPolygonRingBandUpdate(gfdEplPolygonUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonRingBandRender); // __int64 gfdEplPolygonRingBandRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEPLPolygonFlashBehaviorSetup); // void gfdEPLPolygonFlashBehaviorSetup(gfdEPLPolygonJob *, gfdEPLPolygon *, float)
-INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup); // void gfdEPLPolygonFlashGeometrySetup(gfdEPLPolygonJob *, gfdEPLPolygon *)
-INCLUDE_ASM(gfdEPLPolygonFlashAllocNull); // __int64 gfdEPLPolygonFlashAllocNull()
-INCLUDE_ASM(gfdThJobEPLPolygonFlashReleaseJobData); // void gfdThJobEPLPolygonFlashReleaseJobData()
-INCLUDE_ASM(gfdEplPolygonFlashUpdate); // __int64 gfdEplPolygonFlashUpdate(gfdEplPolygonFlashUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonFlashRender); // void gfdEplPolygonFlashRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonFlashRandUpdate); // __int64 gfdEplPolygonFlashRandUpdate(gfdEplPolygonFlashUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonFlashRandRender); // void gfdEplPolygonFlashRandRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonFlashAxisUpdate); // __int64 gfdEplPolygonFlashAxisUpdate(gfdEplPolygonFlashUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonFlashAxisRender); // void gfdEplPolygonFlashAxisRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonFlashAxisRandUpdate); // __int64 gfdEplPolygonFlashAxisRandUpdate(gfdEplPolygonFlashUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonFlashAxisRandRender); // void gfdEplPolygonFlashAxisRandRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEplPolygonFlashRotUpdate); // __int64 gfdEplPolygonFlashRotUpdate(gfdEplPolygonFlashUpdateTask *)
-INCLUDE_ASM(gfdEplPolygonFlashRotRender); // void gfdEplPolygonFlashRotRender(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEPLParticleUpdateColorPos); // void gfdEPLParticleUpdateColorPos(gfdEPLParticleState *, gfdEPLParticleResource *, long double, long double)
+INCLUDE_ASM(gfdEplPolygonRingUpdate);
+INCLUDE_ASM(gfdEplPolygonRingRender);
+INCLUDE_ASM(gfdEplPolygonRingUvUpdate);
+INCLUDE_ASM(gfdEplPolygonRingUvRender);
+INCLUDE_ASM(gfdEplPolygonDiscUpdate);
+INCLUDE_ASM(gfdEplPolygonDiscRender);
+INCLUDE_ASM(gfdEplPolygonRingBandUpdate);
+INCLUDE_ASM(gfdEplPolygonRingBandRender);
+INCLUDE_ASM(gfdEPLPolygonFlashBehaviorSetup);
+INCLUDE_ASM(gfdEPLPolygonFlashGeometrySetup);
+INCLUDE_ASM(gfdEPLPolygonFlashAllocNull);
+INCLUDE_ASM(gfdThJobEPLPolygonFlashReleaseJobData);
+INCLUDE_ASM(gfdEplPolygonFlashUpdate);
+INCLUDE_ASM(gfdEplPolygonFlashRender);
+INCLUDE_ASM(gfdEplPolygonFlashRandUpdate);
+INCLUDE_ASM(gfdEplPolygonFlashRandRender);
+INCLUDE_ASM(gfdEplPolygonFlashAxisUpdate);
+INCLUDE_ASM(gfdEplPolygonFlashAxisRender);
+INCLUDE_ASM(gfdEplPolygonFlashAxisRandUpdate);
+INCLUDE_ASM(gfdEplPolygonFlashAxisRandRender);
+INCLUDE_ASM(gfdEplPolygonFlashRotUpdate);
+INCLUDE_ASM(gfdEplPolygonFlashRotRender);
+INCLUDE_ASM(gfdEPLParticleUpdateColorPos);

@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "app/field/fldProcOption_2.h"
 
-INCLUDE_ASM(fldProcOptionSetSlotBitFlag); // void fldProcOptionSetSlotBitFlag(__int64, unsigned __int16, char)
-INCLUDE_ASM(fldProcOptionCheckSlotBitFlag); // __int64 fldProcOptionCheckSlotBitFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldProcOptionAddSlotListEntry); // __int64 fldProcOptionAddSlotListEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(awardFindEmptyProgressSlot); // __int64 awardFindEmptyProgressSlot(__int64 a1)
-INCLUDE_ASM(fldOptionGetAwardUnlockFlag); // __int64 fldOptionGetAwardUnlockFlag(__int64 a1)
-INCLUDE_ASM(awardSetProgressFlag); // void awardSetProgressFlag(__int64, char)
-INCLUDE_ASM(fldOptionGetAwardSeenFlag); // __int64 fldOptionGetAwardSeenFlag(__int64 a1)
-INCLUDE_ASM(fldOptionSetAwardSeenFlag); // void fldOptionSetAwardSeenFlag(__int64, char)
-INCLUDE_ASM(fldAwardFlagCheck); // __int64 fldAwardFlagCheck(__int64 a1)
-INCLUDE_ASM(fldAwardFlagSet); // void fldAwardFlagSet(__int64, char)
-INCLUDE_ASM(itfFldProcOptionSetFlag); // void itfFldProcOptionSetFlag(__int64, int)
-INCLUDE_ASM(fldProcOptionGetValue); // __int64 fldProcOptionGetValue(__int64 a1)
-INCLUDE_ASM(itfResultFlagUpdate); // void itfResultFlagUpdate(__int64, char)
-INCLUDE_ASM(itfResultValueUpdate); // __int64 itfResultValueUpdate(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldProcOptionIsFlagSet); // __int64 fldProcOptionIsFlagSet(__int64 a1)
-INCLUDE_ASM(fldProcOptionFlagGet); // __int64 fldProcOptionFlagGet(__int64 a1)
-INCLUDE_ASM(fldProcOptionPointGet); // __int64 fldProcOptionPointGet()
-INCLUDE_ASM(fldProcOptionPointSet); // void fldProcOptionPointSet(_DWORD)
-INCLUDE_ASM(appOptionCheckFlag); // __int64 appOptionCheckFlag()
-INCLUDE_ASM(appDataGetSaveSlotNum); // __int64 appDataGetSaveSlotNum()
-INCLUDE_ASM(fldProcOptionCursorSet); // void fldProcOptionCursorSet(__int64)
-INCLUDE_ASM(appDataGetSaveId); // __int64 appDataGetSaveId()
-INCLUDE_ASM(fldProcOptionPageSet); // void fldProcOptionPageSet(__int64)
-INCLUDE_ASM(fldProcOptionKeyTypeGet); // __int64 fldProcOptionKeyTypeGet()
-INCLUDE_ASM(fldProcOptionKeyTypeSet); // __int64 fldProcOptionKeyTypeSet(__int64 a1)
-INCLUDE_ASM(appOptionGetScaleIndexLow); // __int64 appOptionGetScaleIndexLow()
-INCLUDE_ASM(appOptionGetScaleIndexHigh); // __int64 appOptionGetScaleIndexHigh()
-INCLUDE_ASM(fldProcOptionSoundBgmGet); // __int64 fldProcOptionSoundBgmGet()
-INCLUDE_ASM(cmpAutoSaveSetValue0); // void cmpAutoSaveSetValue0(__int64)
-INCLUDE_ASM(fldProcOptionSoundSeGet); // __int64 fldProcOptionSoundSeGet()
-INCLUDE_ASM(cmpAutoSaveSetValue1); // void cmpAutoSaveSetValue1(__int64)
+INCLUDE_ASM(fldProcOptionSetSlotBitFlag);
+INCLUDE_ASM(fldProcOptionCheckSlotBitFlag);
+INCLUDE_ASM(fldProcOptionAddSlotListEntry);
+INCLUDE_ASM(awardFindEmptyProgressSlot);
+INCLUDE_ASM(fldOptionGetAwardUnlockFlag);
+INCLUDE_ASM(awardSetProgressFlag);
+INCLUDE_ASM(fldOptionGetAwardSeenFlag);
+INCLUDE_ASM(fldOptionSetAwardSeenFlag);
+INCLUDE_ASM(fldAwardFlagCheck);
+INCLUDE_ASM(fldAwardFlagSet);
+INCLUDE_ASM(itfFldProcOptionSetFlag);
+INCLUDE_ASM(fldProcOptionGetValue);
+INCLUDE_ASM(itfResultFlagUpdate);
+INCLUDE_ASM(itfResultValueUpdate);
+INCLUDE_ASM(fldProcOptionIsFlagSet);
+INCLUDE_ASM(fldProcOptionFlagGet);
+INCLUDE_ASM(fldProcOptionPointGet);
+INCLUDE_ASM(fldProcOptionPointSet);
+INCLUDE_ASM(appOptionCheckFlag);
+INCLUDE_ASM(appDataGetSaveSlotNum);
+INCLUDE_ASM(fldProcOptionCursorSet);
+INCLUDE_ASM(appDataGetSaveId);
+INCLUDE_ASM(fldProcOptionPageSet);
+INCLUDE_ASM(fldProcOptionKeyTypeGet);
+INCLUDE_ASM(fldProcOptionKeyTypeSet);
+INCLUDE_ASM(appOptionGetScaleIndexLow);
+INCLUDE_ASM(appOptionGetScaleIndexHigh);
+INCLUDE_ASM(fldProcOptionSoundBgmGet);
+INCLUDE_ASM(cmpAutoSaveSetValue0);
+INCLUDE_ASM(fldProcOptionSoundSeGet);
+INCLUDE_ASM(cmpAutoSaveSetValue1);

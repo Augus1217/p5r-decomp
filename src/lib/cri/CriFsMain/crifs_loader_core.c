@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_loader_core.h"
 
-INCLUDE_ASM(criFsLoaderCore_Update); // void criFsLoaderCore_Update()
-INCLUDE_ASM(criFsLoaderCore_GetDefaultReadUnitSize); // int criFsLoaderCore_GetDefaultReadUnitSize()
-INCLUDE_ASM(criFsLoaderCore_SetDefaultReadUnitSize); // void criFsLoaderCore_SetDefaultReadUnitSize(int)
-INCLUDE_ASM(criFsLoaderCore_SetIoCallback); // void criFsLoaderCore_SetIoCallback(CriFsLoaderCoreObjTag *, void *, void *)
-INCLUDE_ASM(criFsLoaderCore_SetInplaceDecriptionCallback); // __int64 criFsLoaderCore_SetInplaceDecriptionCallback(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criFsLoaderCore_Initialize); // __int64 criFsLoaderCore_Initialize(unsigned __int64)
-INCLUDE_ASM(criFsLoaderCore_Destroy); // void criFsLoaderCore_Destroy(CriFsLoaderCoreObjTag *)
-INCLUDE_ASM(criFsLoaderCore_Stop); // void criFsLoaderCore_Stop(CriFsLoaderCoreObjTag *)
-INCLUDE_ASM(criFsLoaderCore_Execute); // void *criFsLoaderCore_Execute(void *)
-INCLUDE_ASM(criFsLoaderCore_GetStatus); // int criFsLoaderCore_GetStatus(CriFsLoaderCoreObjTag *)
-INCLUDE_ASM(criFsLoaderCore_GetErrorDetails); // void criFsLoaderCore_GetErrorDetails(CriFsLoaderCoreObjTag *, int *, void *)
-INCLUDE_ASM(criFsLoaderCore_GetReadStatus); // int criFsLoaderCore_GetReadStatus(CriFsLoaderCoreObjTag *)
-INCLUDE_ASM(criFsLoaderCore_GetLoadSize); // __int64 criFsLoaderCore_GetLoadSize(__int64)
-INCLUDE_ASM(criFsLoaderCore_GetFileHandle); // void *criFsLoaderCore_GetFileHandle(CriFsLoaderCoreObjTag *)
-INCLUDE_ASM(criFsLoaderCore_SetReadUnitSize); // void criFsLoaderCore_SetReadUnitSize(CriFsLoaderCoreObjTag *, int)
-INCLUDE_ASM(criFsLoaderCore_SetPriority); // __int64 criFsLoaderCore_SetPriority(unsigned __int64, int)
-INCLUDE_ASM(criFsLoaderCore_Load); // __int64 criFsLoaderCore_Load(__int64, CriFsIoInterfaceTag *, void *, char, char, int, __int64, char, __int64, __int64, char, __int64, int, __int64, int, __int64)
-INCLUDE_ASM(criFsLoaderCore_Retry); // void criFsLoaderCore_Retry(CriFsLoaderCoreObjTag *, char *, void *, __int64)
+INCLUDE_ASM(criFsLoaderCore_Update);
+INCLUDE_ASM(criFsLoaderCore_GetDefaultReadUnitSize);
+INCLUDE_ASM(criFsLoaderCore_SetDefaultReadUnitSize);
+INCLUDE_ASM(criFsLoaderCore_SetIoCallback);
+INCLUDE_ASM(criFsLoaderCore_SetInplaceDecriptionCallback);
+INCLUDE_ASM(criFsLoaderCore_Initialize);
+INCLUDE_ASM(criFsLoaderCore_Destroy);
+INCLUDE_ASM(criFsLoaderCore_Stop);
+INCLUDE_ASM(criFsLoaderCore_Execute);
+INCLUDE_ASM(criFsLoaderCore_GetStatus);
+INCLUDE_ASM(criFsLoaderCore_GetErrorDetails);
+INCLUDE_ASM(criFsLoaderCore_GetReadStatus);
+INCLUDE_ASM(criFsLoaderCore_GetLoadSize);
+INCLUDE_ASM(criFsLoaderCore_GetFileHandle);
+INCLUDE_ASM(criFsLoaderCore_SetReadUnitSize);
+INCLUDE_ASM(criFsLoaderCore_SetPriority);
+INCLUDE_ASM(criFsLoaderCore_Load);
+INCLUDE_ASM(criFsLoaderCore_Retry);

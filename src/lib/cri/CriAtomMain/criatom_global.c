@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomMain/criatom_global.h"
 
-INCLUDE_ASM(criAtom_SetInitializationType); // void criAtom_SetInitializationType(int)
-INCLUDE_ASM(criAtom_GetInitializationType); // int criAtom_GetInitializationType()
-INCLUDE_ASM(criAtom_CalculateWorkSize_1); // __int64 criAtom_CalculateWorkSize_1(_QWORD *config)
-INCLUDE_ASM(criAtom_CalculateWorkSize); // __int64 criAtom_CalculateWorkSize(CriAtomConfigTag *config)
-INCLUDE_ASM(criAtom_InitializeInternal); // int criAtom_InitializeInternal(CriAtomConfigTag *, int, void *, int)
-INCLUDE_ASM(criAtom_FinalizeInternal); // void criAtom_FinalizeInternal()
-INCLUDE_ASM(criAtom_AllocateMemory); // void *criAtom_AllocateMemory(unsigned int)
-INCLUDE_ASM(criAtom_ExecuteFrame); // void criAtom_ExecuteFrame()
-INCLUDE_ASM(criAtom_FreeMemory); // void criAtom_FreeMemory(void *ptr)
-INCLUDE_ASM(criAtom_IsInitialized); // int criAtom_IsInitialized()
-INCLUDE_ASM(j_criSvm_Execute); // void j_criSvm_Execute()
-INCLUDE_ASM(criAtom_ExecuteAudioPreProcess); // void criAtom_ExecuteAudioPreProcess()
-INCLUDE_ASM(criAtom_SyncPendingCallbacks); // void criAtom_SyncPendingCallbacks()
-INCLUDE_ASM(criAtom_ApplyPendingCallbacks); // void criAtom_ApplyPendingCallbacks()
-INCLUDE_ASM(criAtom_SetUserMallocFunction); // __int64 criAtom_SetUserMallocFunction(__int64 a1)
-INCLUDE_ASM(criAtom_Lock); // void criAtom_Lock()
-INCLUDE_ASM(criAtom_Unlock); // void criAtom_Unlock()
-INCLUDE_ASM(criAtom_IsAllocatorSet); // bool criAtom_IsAllocatorSet()
-INCLUDE_ASM(criAtom_SetUserFreeFunction); // __int64 criAtom_SetUserFreeFunction(__int64 a1, __int64 a2)
-INCLUDE_ASM(criAtom_AllocateWork); // void *criAtom_AllocateWork(void *, int, int, void **)
-INCLUDE_ASM(criAtom_FreeWork); // void criAtom_FreeWork(void *pWork)
-INCLUDE_ASM(criAtom_SetAudioFrameStartCallbackForMana); // void criAtom_SetAudioFrameStartCallbackForMana(void *, void *)
-INCLUDE_ASM(criAtom_GetState); // __int64 criAtom_GetState()
-INCLUDE_ASM(criAtom_GetServerFrequency); // float criAtom_GetServerFrequency()
-INCLUDE_ASM(criAtom_GetChannelMapping); // unsigned int criAtom_GetChannelMapping(int)
-INCLUDE_ASM(criAtom_StopVibration); // __int64 criAtom_StopVibration()
-INCLUDE_ASM(criAtom_NoOperation); // void criAtom_NoOperation()
+INCLUDE_ASM(criAtom_SetInitializationType);
+INCLUDE_ASM(criAtom_GetInitializationType);
+INCLUDE_ASM(criAtom_CalculateWorkSize_1);
+INCLUDE_ASM(criAtom_CalculateWorkSize);
+INCLUDE_ASM(criAtom_InitializeInternal);
+INCLUDE_ASM(criAtom_FinalizeInternal);
+INCLUDE_ASM(criAtom_AllocateMemory);
+INCLUDE_ASM(criAtom_ExecuteFrame);
+INCLUDE_ASM(criAtom_FreeMemory);
+INCLUDE_ASM(criAtom_IsInitialized);
+INCLUDE_ASM(j_criSvm_Execute);
+INCLUDE_ASM(criAtom_ExecuteAudioPreProcess);
+INCLUDE_ASM(criAtom_SyncPendingCallbacks);
+INCLUDE_ASM(criAtom_ApplyPendingCallbacks);
+INCLUDE_ASM(criAtom_SetUserMallocFunction);
+INCLUDE_ASM(criAtom_Lock);
+INCLUDE_ASM(criAtom_Unlock);
+INCLUDE_ASM(criAtom_IsAllocatorSet);
+INCLUDE_ASM(criAtom_SetUserFreeFunction);
+INCLUDE_ASM(criAtom_AllocateWork);
+INCLUDE_ASM(criAtom_FreeWork);
+INCLUDE_ASM(criAtom_SetAudioFrameStartCallbackForMana);
+INCLUDE_ASM(criAtom_GetState);
+INCLUDE_ASM(criAtom_GetServerFrequency);
+INCLUDE_ASM(criAtom_GetChannelMapping);
+INCLUDE_ASM(criAtom_StopVibration);
+INCLUDE_ASM(criAtom_NoOperation);

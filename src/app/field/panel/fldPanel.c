@@ -1,118 +1,120 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanel.h"
 
-INCLUDE_ASM(fldPanelInitSelectButton); // void fldPanelInitSelectButton()
-INCLUDE_ASM(fldPanelCreate); // gfdTask *fldPanelCreate(gfdTask *parent)
-INCLUDE_ASM(fldPanelUpdate); // __int64 fldPanelUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldPanelShutdown); // void fldPanelShutdown(gfdTask *id)
-INCLUDE_ASM(fldPanelSetLock); // __int64 fldPanelSetLock(gfdTask *a1)
-INCLUDE_ASM(fldPanelKillTasks); // __int64 fldPanelKillTasks(fldPanelTaskSet *)
-INCLUDE_ASM(fldPanelCheckHidden); // __int64 fldPanelCheckHidden(gfdTask *)
-INCLUDE_ASM(fldPanelSetVisible); // void fldPanelSetVisible(gfdTask *id, char flag)
-INCLUDE_ASM(fldPanelRequestVisibility); // __int64 fldPanelRequestVisibility(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelSetVisibleImd); // void fldPanelSetVisibleImd(gfdTask *id, char flag)
-INCLUDE_ASM(fldPanelReqPlaceName); // __int64 fldPanelReqPlaceName(gfdTask *result, char)
+INCLUDE_ASM(fldPanelInitSelectButton);
+INCLUDE_ASM(fldPanelCreate);
+INCLUDE_ASM(fldPanelUpdate);
+INCLUDE_ASM(fldPanelShutdown);
+INCLUDE_ASM(fldPanelSetLock);
+INCLUDE_ASM(fldPanelKillTasks);
+INCLUDE_ASM(fldPanelCheckHidden);
+INCLUDE_ASM(fldPanelSetVisible);
+INCLUDE_ASM(fldPanelRequestVisibility);
+INCLUDE_ASM(fldPanelSetVisibleImd);
+INCLUDE_ASM(fldPanelReqPlaceName);
+
 void fldPanelResetPCResrc()
 {
 }
-INCLUDE_ASM(fldPanelCheckVisible); // __int64 fldPanelCheckVisible(gfdTask *)
-INCLUDE_ASM(fldPanelSyncTaskExist); // __int64 fldPanelSyncTaskExist(gfdTask *)
-INCLUDE_ASM(fldPanelGetSpriteHandle); // __int64 fldPanelGetSpriteHandle(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPanelGetPlgHandle); // __int64 fldPanelGetPlgHandle(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPanelSetShowFlag); // __int64 fldPanelSetShowFlag(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelCheckDrawReady); // __int64 fldPanelCheckDrawReady(gfdTask *a1)
-INCLUDE_ASM(fldPanelMapMaskUpdate); // __int64 fldPanelMapMaskUpdate(gfdTask *result)
-INCLUDE_ASM(fldPanelCheckIdle); // bool fldPanelCheckIdle(gfdTask *a1)
-INCLUDE_ASM(fldPanelRequestWholeMap); // __int64 fldPanelRequestWholeMap(gfdTask *result)
-INCLUDE_ASM(fldPanelSyncWholeMap); // __int64 fldPanelSyncWholeMap(gfdTask *a1)
-INCLUDE_ASM(fldPanelCheckWholeMapClose); // __int64 fldPanelCheckWholeMapClose(gfdTask *a1)
-INCLUDE_ASM(fldPanelWholeMapCloseUpdate); // __int64 fldPanelWholeMapCloseUpdate(gfdTask *result)
-INCLUDE_ASM(fldPanelWholeMapOpen); // __int64 fldPanelWholeMapOpen(gfdTask *result)
-INCLUDE_ASM(fldPanelRoadmapSyncCheck); // __int64 fldPanelRoadmapSyncCheck(gfdTask *a1)
-INCLUDE_ASM(fldPanelRoadmapChange); // __int64 fldPanelRoadmapChange(gfdTask *result)
-INCLUDE_ASM(fldPanelRoadmapClose); // __int64 fldPanelRoadmapClose(gfdTask *result)
-INCLUDE_ASM(fldPanelRoadmapRequestRefresh); // __int64 fldPanelRoadmapRequestRefresh(gfdTask *result)
-INCLUDE_ASM(fldPanelRoadmapStop); // __int64 fldPanelRoadmapStop(gfdTask *result)
-INCLUDE_ASM(fldPanelResetMap); // void fldPanelResetMap(gfdTask *id)
-INCLUDE_ASM(fileReadSync); // char fileReadSync(fldPanelWork_t *pWork)
-INCLUDE_ASM(fldPanelRoadmapSetup); // __int64 fldPanelRoadmapSetup(gfdTask *result)
-INCLUDE_ASM(fldPanelSetPlaceNo); // __int64 fldPanelSetPlaceNo(gfdTask *, unsigned __int16 placeNo, unsigned __int16 subNo)
-INCLUDE_ASM(fldPanelGetPlaceNo); // __int64 fldPanelGetPlaceNo(gfdTask *result, _WORD *a2, _WORD *a3)
-INCLUDE_ASM(fldPanelInitSubState); // void fldPanelInitSubState(gfdTask *)
-INCLUDE_ASM(fldPanelInitParticles); // void fldPanelInitParticles(fldPanelEffect *)
-INCLUDE_ASM(fldPanelSetEffectEnable); // __int64 fldPanelSetEffectEnable(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelRequestSlide); // __int64 fldPanelRequestSlide(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelSetShown); // __int64 fldPanelSetShown(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelSetState); // int fldPanelSetState(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPanelGuideSetState); // int fldPanelGuideSetState(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPanelSetVisibleFlag); // gfdTask *fldPanelSetVisibleFlag(gfdTask *result, char a2, char a3)
-INCLUDE_ASM(fldPanelCheckVisibleFlag); // int fldPanelCheckVisibleFlag(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPanelCheckCoinVisible); // int fldPanelCheckCoinVisible(gfdTask *a1)
-INCLUDE_ASM(fldPanelCoinSetVisible); // __int64 fldPanelCoinSetVisible(gfdTask *result, char a2)
-INCLUDE_ASM(fldPanelSetCoinVisible); // void fldPanelSetCoinVisible(gfdTask *result, char a2)
-INCLUDE_ASM(fldPanelCheckCoinEnable); // int fldPanelCheckCoinEnable(gfdTask *a1)
-INCLUDE_ASM(fldPanelSetCoinEnable); // void fldPanelSetCoinEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldPanelSetCoinType); // void fldPanelSetCoinType(gfdTask *a1, int a2, int a3)
-INCLUDE_ASM(fldPanelCheckLockOnEnable); // int fldPanelCheckLockOnEnable(gfdTask *a1)
-INCLUDE_ASM(fldPanelSetLockOnEnable); // void fldPanelSetLockOnEnable(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPanelReqSearchObject); // gfdTask *fldPanelReqSearchObject(gfdTask *result, __int64 a2)
-INCLUDE_ASM(fldPanelRequestMapSlide); // __int64 fldPanelRequestMapSlide(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPanelInitCPosIcon); // __int64 fldPanelInitCPosIcon(gfdTask *, _VmathVector3 *, unsigned __int8, float)
-INCLUDE_ASM(fldBGObjClearAllCPosIcon); // gfdTask *fldBGObjClearAllCPosIcon(gfdTask *, _VmathVector3 *, unsigned __int8, float)
-INCLUDE_ASM(fldPanelClearLockOnTarget); // void fldPanelClearLockOnTarget(gfdTask *id)
-INCLUDE_ASM(fldPanelReqClose); // __int64 fldPanelReqClose()
-INCLUDE_ASM(fldPanelSetMissionListVisible); // void fldPanelSetMissionListVisible(gfdTask *id, char flag)
-INCLUDE_ASM(fldPanelSetMissionListHidden); // void fldPanelSetMissionListHidden(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPanelUpdateMissionListHidden); // int fldPanelUpdateMissionListHidden(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPanelHideAllMissionList); // gfdTask *fldPanelHideAllMissionList(gfdTask *a1)
-INCLUDE_ASM(fldPanelGetMissionFlag); // int fldPanelGetMissionFlag(int unused, int kind, int index)
-INCLUDE_ASM(fldPanelSetMissionFlag); // int fldPanelSetMissionFlag(int unused, int kind, int index, int on)
-INCLUDE_ASM(fldPanelClearWantedPnt); // __int64 fldPanelClearWantedPnt()
-INCLUDE_ASM(fldPanelSwapMissionListTbl); // int fldPanelSwapMissionListTbl(gfdTask *a1)
-INCLUDE_ASM(fldPanelMissionListGetItem); // __int64 fldPanelMissionListGetItem(gfdTask *a1)
-INCLUDE_ASM(fldPanelMissionListGetVisible); // __int64 fldPanelMissionListGetVisible(gfdTask *a1)
-INCLUDE_ASM(fldPanelMissionListGetInvisible); // __int64 fldPanelMissionListGetInvisible(gfdTask *a1)
-INCLUDE_ASM(fldPanelMissionListSyncVisible); // __int64 fldPanelMissionListSyncVisible(gfdTask *)
-INCLUDE_ASM(fldPanelSearchObjectRecreate); // __int64 fldPanelSearchObjectRecreate(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldPanelSearchObjectRequest); // __int64 fldPanelSearchObjectRequest(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(j_fldPanelSearchObjectTaskExist); // __int64 j_fldPanelSearchObjectTaskExist()
-INCLUDE_ASM(fldPanelSetMessage); // __int64 fldPanelSetMessage(gfdTask *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldPanelSetMessageSe); // __int64 fldPanelSetMessageSe(gfdTask *, _QWORD, _QWORD, fldPanelMessage *, _QWORD)
-INCLUDE_ASM(fldPanelSearchObjectClear); // __int64 fldPanelSearchObjectClear(gfdTask *result)
-INCLUDE_ASM(fldPanelGetState); // int fldPanelGetState(fldPanelHandle *)
-INCLUDE_ASM(fldPanelSetWirePos); // __int64 fldPanelSetWirePos(fldPanelCtx *, _QWORD, _VmathVector3 *)
-INCLUDE_ASM(fldPanelReleaseWire); // gfdTask *fldPanelReleaseWire(fldPanelRef *, unsigned __int16)
-INCLUDE_ASM(fldPanelLocalTaskStart); // __int64 fldPanelLocalTaskStart(gfdTask *)
-INCLUDE_ASM(fldPanelLocalTaskSetFlag); // __int64 fldPanelLocalTaskSetFlag(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelWireTaskSetValue); // __int64 fldPanelWireTaskSetValue(gfdTask *, float)
-INCLUDE_ASM(fldPanelSetTargetNode); // __int64 fldPanelSetTargetNode(gfdTask *, _VmathVector3 *)
-INCLUDE_ASM(fldPanelResetScale); // __int64 fldPanelResetScale(gfdTask *a1)
-INCLUDE_ASM(fldPanelResetTargetScale); // __int64 fldPanelResetTargetScale(gfdTask *)
-INCLUDE_ASM(fldPanelSetHeartVisible); // void fldPanelSetHeartVisible(gfdTask *id, char flag)
-INCLUDE_ASM(fldPanelDokidokiSetEnable); // __int64 fldPanelDokidokiSetEnable(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelDokidokiSetVisible); // __int64 fldPanelDokidokiSetVisible(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelMmtMapSetEffect); // void fldPanelMmtMapSetEffect(fldPanelMmtMapHandle *, int)
-INCLUDE_ASM(fldPanelCoinClear); // __int64 fldPanelCoinClear(gfdTask *a1)
-INCLUDE_ASM(fldPanelDrawLockOn); // void fldPanelDrawLockOn(__int64, fldPanelLockOnWork *)
-INCLUDE_ASM(fldPanelRenderCallbackHigh); // void fldPanelRenderCallbackHigh(void *pData, fldPanelRenderParam *)
-INCLUDE_ASM(fldPanelRenderOverlay); // __int64 fldPanelRenderOverlay(__int64, fldPanelOverlay *)
-INCLUDE_ASM(fldPanelRenderStateDefault); // __int64 fldPanelRenderStateDefault()
-INCLUDE_ASM(fldPanelIconInitAngles); // void fldPanelIconInitAngles(fldPanelIcon *)
-INCLUDE_ASM(fldPanelQuickRoadmapSpriteUpdate); // long double fldPanelQuickRoadmapSpriteUpdate(fldPanelQuickRoadmapWork *, int, float, float, long double, float)
-INCLUDE_ASM(fldPanelCanDrawPlain); // __int64 fldPanelCanDrawPlain(fldPanelContext *a1)
-INCLUDE_ASM(fldPanelCanDrawFlagged); // __int64 fldPanelCanDrawFlagged(fldPanelContext *a1)
-INCLUDE_ASM(fldRiskMeterDrawGauge); // __int64 fldRiskMeterDrawGauge(fldRiskMeterGauge *, float *, char, char, float, float)
-INCLUDE_ASM(fldRiskMeterDrawArc); // void fldRiskMeterDrawArc(char side, float *state, float level, float x, float y, float angle)
-INCLUDE_ASM(fldRiskMeterDrawStrip); // void fldRiskMeterDrawStrip(fldRiskMeterPoint *points, unsigned int count, unsigned __int16 *shape, unsigned int shapeCount, float x, float y, float scaleX, float scaleY, float angle)
-INCLUDE_ASM(_ZN11fldUiObjectD1Ev); // unsigned int *fldUiObject::~fldUiObject(fldUiObject *this)
-INCLUDE_ASM(fldPanelReleaseRefs); // unsigned int *fldPanelReleaseRefs(unsigned int **a1)
-INCLUDE_ASM(fldUiObjDelete); // unsigned int *fldUiObjDelete(fldUiObject *this)
-INCLUDE_ASM(fldPanelAssistClear); // __int64 fldPanelAssistClear(fldPanelAssist *pAssist)
-INCLUDE_ASM(fldPanelAssistSetState); // void fldPanelAssistSetState(unsigned int *, unsigned int)
-INCLUDE_ASM(fldPanelAssistBindButtons); // unsigned int *fldPanelAssistBindButtons(fldPanelAssist *)
-INCLUDE_ASM(fldPanelAssistLoadSwitches); // __int64 fldPanelAssistLoadSwitches(fldPanelAssist *pAssist)
-INCLUDE_ASM(fldPanelAssistTaskStart); // __int64 fldPanelAssistTaskStart(gfdTask *a1)
-INCLUDE_ASM(fldPanelAssistUpdate); // __int64 fldPanelAssistUpdate(gfdTask *a1)
-INCLUDE_ASM(fldTaskDestroy); // _UNKNOWN **fldTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldObjSetFlag); // void fldObjSetFlag(fldObjFlag_t *)
-INCLUDE_ASM(fldPanelAssistApplyState); // __int64 fldPanelAssistApplyState(fldMoveSet *, __int64)
+
+INCLUDE_ASM(fldPanelCheckVisible);
+INCLUDE_ASM(fldPanelSyncTaskExist);
+INCLUDE_ASM(fldPanelGetSpriteHandle);
+INCLUDE_ASM(fldPanelGetPlgHandle);
+INCLUDE_ASM(fldPanelSetShowFlag);
+INCLUDE_ASM(fldPanelCheckDrawReady);
+INCLUDE_ASM(fldPanelMapMaskUpdate);
+INCLUDE_ASM(fldPanelCheckIdle);
+INCLUDE_ASM(fldPanelRequestWholeMap);
+INCLUDE_ASM(fldPanelSyncWholeMap);
+INCLUDE_ASM(fldPanelCheckWholeMapClose);
+INCLUDE_ASM(fldPanelWholeMapCloseUpdate);
+INCLUDE_ASM(fldPanelWholeMapOpen);
+INCLUDE_ASM(fldPanelRoadmapSyncCheck);
+INCLUDE_ASM(fldPanelRoadmapChange);
+INCLUDE_ASM(fldPanelRoadmapClose);
+INCLUDE_ASM(fldPanelRoadmapRequestRefresh);
+INCLUDE_ASM(fldPanelRoadmapStop);
+INCLUDE_ASM(fldPanelResetMap);
+INCLUDE_ASM(fileReadSync);
+INCLUDE_ASM(fldPanelRoadmapSetup);
+INCLUDE_ASM(fldPanelSetPlaceNo);
+INCLUDE_ASM(fldPanelGetPlaceNo);
+INCLUDE_ASM(fldPanelInitSubState);
+INCLUDE_ASM(fldPanelInitParticles);
+INCLUDE_ASM(fldPanelSetEffectEnable);
+INCLUDE_ASM(fldPanelRequestSlide);
+INCLUDE_ASM(fldPanelSetShown);
+INCLUDE_ASM(fldPanelSetState);
+INCLUDE_ASM(fldPanelGuideSetState);
+INCLUDE_ASM(fldPanelSetVisibleFlag);
+INCLUDE_ASM(fldPanelCheckVisibleFlag);
+INCLUDE_ASM(fldPanelCheckCoinVisible);
+INCLUDE_ASM(fldPanelCoinSetVisible);
+INCLUDE_ASM(fldPanelSetCoinVisible);
+INCLUDE_ASM(fldPanelCheckCoinEnable);
+INCLUDE_ASM(fldPanelSetCoinEnable);
+INCLUDE_ASM(fldPanelSetCoinType);
+INCLUDE_ASM(fldPanelCheckLockOnEnable);
+INCLUDE_ASM(fldPanelSetLockOnEnable);
+INCLUDE_ASM(fldPanelReqSearchObject);
+INCLUDE_ASM(fldPanelRequestMapSlide);
+INCLUDE_ASM(fldPanelInitCPosIcon);
+INCLUDE_ASM(fldBGObjClearAllCPosIcon);
+INCLUDE_ASM(fldPanelClearLockOnTarget);
+INCLUDE_ASM(fldPanelReqClose);
+INCLUDE_ASM(fldPanelSetMissionListVisible);
+INCLUDE_ASM(fldPanelSetMissionListHidden);
+INCLUDE_ASM(fldPanelUpdateMissionListHidden);
+INCLUDE_ASM(fldPanelHideAllMissionList);
+INCLUDE_ASM(fldPanelGetMissionFlag);
+INCLUDE_ASM(fldPanelSetMissionFlag);
+INCLUDE_ASM(fldPanelClearWantedPnt);
+INCLUDE_ASM(fldPanelSwapMissionListTbl);
+INCLUDE_ASM(fldPanelMissionListGetItem);
+INCLUDE_ASM(fldPanelMissionListGetVisible);
+INCLUDE_ASM(fldPanelMissionListGetInvisible);
+INCLUDE_ASM(fldPanelMissionListSyncVisible);
+INCLUDE_ASM(fldPanelSearchObjectRecreate);
+INCLUDE_ASM(fldPanelSearchObjectRequest);
+INCLUDE_ASM(j_fldPanelSearchObjectTaskExist);
+INCLUDE_ASM(fldPanelSetMessage);
+INCLUDE_ASM(fldPanelSetMessageSe);
+INCLUDE_ASM(fldPanelSearchObjectClear);
+INCLUDE_ASM(fldPanelGetState);
+INCLUDE_ASM(fldPanelSetWirePos);
+INCLUDE_ASM(fldPanelReleaseWire);
+INCLUDE_ASM(fldPanelLocalTaskStart);
+INCLUDE_ASM(fldPanelLocalTaskSetFlag);
+INCLUDE_ASM(fldPanelWireTaskSetValue);
+INCLUDE_ASM(fldPanelSetTargetNode);
+INCLUDE_ASM(fldPanelResetScale);
+INCLUDE_ASM(fldPanelResetTargetScale);
+INCLUDE_ASM(fldPanelSetHeartVisible);
+INCLUDE_ASM(fldPanelDokidokiSetEnable);
+INCLUDE_ASM(fldPanelDokidokiSetVisible);
+INCLUDE_ASM(fldPanelMmtMapSetEffect);
+INCLUDE_ASM(fldPanelCoinClear);
+INCLUDE_ASM(fldPanelDrawLockOn);
+INCLUDE_ASM(fldPanelRenderCallbackHigh);
+INCLUDE_ASM(fldPanelRenderOverlay);
+INCLUDE_ASM(fldPanelRenderStateDefault);
+INCLUDE_ASM(fldPanelIconInitAngles);
+INCLUDE_ASM(fldPanelQuickRoadmapSpriteUpdate);
+INCLUDE_ASM(fldPanelCanDrawPlain);
+INCLUDE_ASM(fldPanelCanDrawFlagged);
+INCLUDE_ASM(fldRiskMeterDrawGauge);
+INCLUDE_ASM(fldRiskMeterDrawArc);
+INCLUDE_ASM(fldRiskMeterDrawStrip);
+INCLUDE_ASM(_ZN11fldUiObjectD1Ev);
+INCLUDE_ASM(fldPanelReleaseRefs);
+INCLUDE_ASM(fldUiObjDelete);
+INCLUDE_ASM(fldPanelAssistClear);
+INCLUDE_ASM(fldPanelAssistSetState);
+INCLUDE_ASM(fldPanelAssistBindButtons);
+INCLUDE_ASM(fldPanelAssistLoadSwitches);
+INCLUDE_ASM(fldPanelAssistTaskStart);
+INCLUDE_ASM(fldPanelAssistUpdate);
+INCLUDE_ASM(fldTaskDestroy);
+INCLUDE_ASM(fldObjSetFlag);
+INCLUDE_ASM(fldPanelAssistApplyState);

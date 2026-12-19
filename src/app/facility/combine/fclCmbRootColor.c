@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbRootColor.h"
 
-INCLUDE_ASM(fclCmbRootCheckSubTaskEnd); // __int64 fclCmbRootCheckSubTaskEnd(gfdTask *)
-INCLUDE_ASM(fclCmbRootStart); // __int64 fclCmbRootStart(gfdTask *)
-INCLUDE_ASM(fclCmbRootMain); // __int64 fclCmbRootMain(gfdTask *a1, float a2)
-INCLUDE_ASM(fclCmbRootDell); // _UNKNOWN **fclCmbRootDell(gfdTask *)
-INCLUDE_ASM(fclCmbRootGetBlinkColor); // __int64 fclCmbRootGetBlinkColor(gfdTask *)
-INCLUDE_ASM(fclCmbRootCheckEnd); // char fclCmbRootCheckEnd()
-INCLUDE_ASM(fclCmbRootGetDrawTarget); // __int64 fclCmbRootGetDrawTarget()
-INCLUDE_ASM(fclCmbGetTaskChild); // gfdTask *fclCmbGetTaskChild(gfdTask *a1, int a2)
-INCLUDE_ASM(fclCmbTaskGetHandle); // __int64 fclCmbTaskGetHandle(gfdTask *a1, int a2)
-INCLUDE_ASM(fclCmbRootGetCombineData); // fclCmbRootCombineData *fclCmbRootGetCombineData(gfdTask *a1)
-INCLUDE_ASM(fclWorkSetFlag); // void fclWorkSetFlag(fclFlagSetHost *)
-INCLUDE_ASM(fclWorkClearFlag); // __int64 fclWorkClearFlag(fclFlagClearHost *)
-INCLUDE_ASM(fclTaskGetBlendColor); // __int64 fclTaskGetBlendColor(gfdTask *result)
-INCLUDE_ASM(fclMenuHideResrc); // __int64 fclMenuHideResrc(gfdTask *)
-INCLUDE_ASM(fclMenuShowResrc); // __int64 fclMenuShowResrc(gfdTask *result)
-INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack); // void cmpBGEffectDebugDrawOT_CallBack(fclBGEffectDraw *, void *pUserData)
-INCLUDE_ASM(fclCmbRootUpdateSoundLoad); // __int64 fclCmbRootUpdateSoundLoad()
+INCLUDE_ASM(fclCmbRootCheckSubTaskEnd);
+INCLUDE_ASM(fclCmbRootStart);
+INCLUDE_ASM(fclCmbRootMain);
+INCLUDE_ASM(fclCmbRootDell);
+INCLUDE_ASM(fclCmbRootGetBlinkColor);
+INCLUDE_ASM(fclCmbRootCheckEnd);
+INCLUDE_ASM(fclCmbRootGetDrawTarget);
+INCLUDE_ASM(fclCmbGetTaskChild);
+INCLUDE_ASM(fclCmbTaskGetHandle);
+INCLUDE_ASM(fclCmbRootGetCombineData);
+INCLUDE_ASM(fclWorkSetFlag);
+INCLUDE_ASM(fclWorkClearFlag);
+INCLUDE_ASM(fclTaskGetBlendColor);
+INCLUDE_ASM(fclMenuHideResrc);
+INCLUDE_ASM(fclMenuShowResrc);
+INCLUDE_ASM(cmpBGEffectDebugDrawOT_CallBack);
+INCLUDE_ASM(fclCmbRootUpdateSoundLoad);

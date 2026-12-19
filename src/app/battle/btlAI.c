@@ -1,18 +1,18 @@
 #include "include_asm.h"
 #include "app/battle/btlAI.h"
 
-INCLUDE_ASM(btlAICheckTargetRandom); // bool btlAICheckTargetRandom(btlAICheckTargetRandomParam *, int)
-INCLUDE_ASM(btlAICheckTargetRandomVariant); // bool btlAICheckTargetRandomVariant(btlAICheckTargetRandomVariantParam *, int)
-INCLUDE_ASM(btlAICheckTargetRandomWithBad); // bool btlAICheckTargetRandomWithBad(btlAICheckTargetRandomWithBadParam *, int)
-INCLUDE_ASM(btlAICheckTargetFlag); // bool btlAICheckTargetFlag(gfw::SmartPointer *, int)
-INCLUDE_ASM(btlAITargetSelectDefaultN); // bool btlAITargetSelectDefaultN(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetSelectDefault); // bool btlAITargetSelectDefault(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetIsFlagSet); // bool btlAITargetIsFlagSet(gfw::SmartPointer *, int)
-INCLUDE_ASM(btlAITargetSelectUnstable); // bool btlAITargetSelectUnstable(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetSelectUnstableN); // bool btlAITargetSelectUnstableN(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetSelectUnstableBad); // bool btlAITargetSelectUnstableBad(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetSelectUnstableBadN); // bool btlAITargetSelectUnstableBadN(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetEnemyFlagBit3); // bool btlAITargetEnemyFlagBit3(gfw::SmartPointer *, int)
-INCLUDE_ASM(btlAITargetSelectHouma); // bool btlAITargetSelectHouma(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetSelectHoumaN); // bool btlAITargetSelectHoumaN(btlAISelectAnchor *, __int64, __int64, __int64)
-INCLUDE_ASM(btlAITargetGunKillEnemy); // int btlAITargetGunKillEnemy(btlAITargetGunKillArgs *)
+INCLUDE_ASM(btlAICheckTargetRandom);
+INCLUDE_ASM(btlAICheckTargetRandomVariant);
+INCLUDE_ASM(btlAICheckTargetRandomWithBad);
+INCLUDE_ASM(btlAICheckTargetFlag);
+INCLUDE_ASM(btlAITargetSelectDefaultN);
+INCLUDE_ASM(btlAITargetSelectDefault);
+INCLUDE_ASM(btlAITargetIsFlagSet);
+INCLUDE_ASM(btlAITargetSelectUnstable);
+INCLUDE_ASM(btlAITargetSelectUnstableN);
+INCLUDE_ASM(btlAITargetSelectUnstableBad);
+INCLUDE_ASM(btlAITargetSelectUnstableBadN);
+INCLUDE_ASM(btlAITargetEnemyFlagBit3);
+INCLUDE_ASM(btlAITargetSelectHouma);
+INCLUDE_ASM(btlAITargetSelectHoumaN);
+INCLUDE_ASM(btlAITargetGunKillEnemy);

@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "lib/btDbvtTreeCollider.h"
 
-INCLUDE_ASM(_ZN18btDbvtTreeColliderD0Ev); // void btDbvtTreeCollider::~btDbvtTreeCollider(bulletShapeQuery *this)
-INCLUDE_ASM(_ZN18btDbvtTreeCollider7ProcessEPK10btDbvtNodeS2_); // __int64 btDbvtTreeCollider::Process(bulletShapeQuery *this, gameNodeLink *, gameNodeTarget *)
-INCLUDE_ASM(_ZN18btDbvtTreeCollider7ProcessEPK10btDbvtNode); // __int64 btDbvtTreeCollider::Process(bulletShapeQuery *this, __int64)
+INCLUDE_ASM(_ZN18btDbvtTreeColliderD0Ev);
+INCLUDE_ASM(_ZN18btDbvtTreeCollider7ProcessEPK10btDbvtNodeS2_);
+INCLUDE_ASM(_ZN18btDbvtTreeCollider7ProcessEPK10btDbvtNode);

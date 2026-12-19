@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBase.h"
 
-INCLUDE_ASM(_ZN11btlBossBase10InitializeEP24btlBossInitializeArg_tag); // void btlBossBase::Initialize(btlBossBase *this, btlBossInitStateArg *)
-INCLUDE_ASM(_ZN11btlBossBase9SortOrderEP21btlBossEncountSet_tagP19btlBossUnitList_tag); // __int64 btlBossBase::SortOrder(btlBossBase *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN11btlBossBase7OnResetEv); // void btlBossBase::OnReset(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase19ExecuteActionScriptEPN3btl7PackageEPNS0_6action11ParticipateE); // __int64 btlBossBase::ExecuteActionScript(btlBossBase *this, btl::Package *, btl::action::Participate *)
-INCLUDE_ASM(_ZN11btlBossBase10OnFinalizeEv); // void btlBossBase::OnFinalize(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase13IsTargetValidElP21btlAISelectAnchor_tag); // __int64 btlBossBase::IsTargetValid(btlBossBase *this, __int64, btlAISelectAnchor *)
-INCLUDE_ASM(_ZN11btlBossBase16CheckTargetValidEv); // __int64 btlBossBase::CheckTargetValid(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase5OnEndEv); // void btlBossBase::OnEnd(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase7GetRateEv); // double btlBossBase::GetRate(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase17ExecuteActionListEPN3btl7PackageEPNS0_6action11ParticipateE); // _DWORD *btlBossBase::ExecuteActionList(btlBossBase *this, btl::Package *, btl::action::Participate *)
-INCLUDE_ASM(_ZN11btlBossBase17GetTargetFlagBitsElP24btlBossTargetFlagArg_tagj); // __int64 btlBossBase::GetTargetFlagBits(btlBossBase *this, __int64, btlBossTargetFlagRequest *, unsigned int)
-INCLUDE_ASM(_ZN11btlBossBase7GetFlagEv); // __int64 btlBossBase::GetFlag(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase7GetModeEv); // __int64 btlBossBase::GetMode(btlBossBase *this)
-INCLUDE_ASM(_ZN11btlBossBase11IsEnemyUnitEP25btlBossEnemyFilterArg_tag); // __int64 btlBossBase::IsEnemyUnit(btlBossBase *this, btlBossEnemyFilterRequest *)
-INCLUDE_ASM(_ZN11btlBossBase17GetUnitStatusCodeElP25btlBossTargetStateArg_tag); // __int64 btlBossBase::GetUnitStatusCode(btlBossBase *this, __int64, btlBossUnitStatusRequest *)
-INCLUDE_ASM(_ZN11btlBossBase11ApplyDamageEP26btlBossLast1DeadAction_taglPN3btl6action11ParticipateE); // void btlBossBase::ApplyDamage(btlBossBase *this, btlBossLast1DeadAction *, __int64, btl::action::Participate *)
-INCLUDE_ASM(_ZN11btlBossBase17CreateDamagePanelEP25btlBossDamagePanelArg_tag); // _QWORD *btlBossBase::CreateDamagePanel(btlBossBase *this, btlBossDamagePanelContext *)
-INCLUDE_ASM(_ZN11btlBossBaseD0Ev); // void btlBossBase::~btlBossBase(btlBossCleanupObject *)
+INCLUDE_ASM(_ZN11btlBossBase10InitializeEP24btlBossInitializeArg_tag);
+INCLUDE_ASM(_ZN11btlBossBase9SortOrderEP21btlBossEncountSet_tagP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN11btlBossBase7OnResetEv);
+INCLUDE_ASM(_ZN11btlBossBase19ExecuteActionScriptEPN3btl7PackageEPNS0_6action11ParticipateE);
+INCLUDE_ASM(_ZN11btlBossBase10OnFinalizeEv);
+INCLUDE_ASM(_ZN11btlBossBase13IsTargetValidElP21btlAISelectAnchor_tag);
+INCLUDE_ASM(_ZN11btlBossBase16CheckTargetValidEv);
+INCLUDE_ASM(_ZN11btlBossBase5OnEndEv);
+INCLUDE_ASM(_ZN11btlBossBase7GetRateEv);
+INCLUDE_ASM(_ZN11btlBossBase17ExecuteActionListEPN3btl7PackageEPNS0_6action11ParticipateE);
+INCLUDE_ASM(_ZN11btlBossBase17GetTargetFlagBitsElP24btlBossTargetFlagArg_tagj);
+INCLUDE_ASM(_ZN11btlBossBase7GetFlagEv);
+INCLUDE_ASM(_ZN11btlBossBase7GetModeEv);
+INCLUDE_ASM(_ZN11btlBossBase11IsEnemyUnitEP25btlBossEnemyFilterArg_tag);
+INCLUDE_ASM(_ZN11btlBossBase17GetUnitStatusCodeElP25btlBossTargetStateArg_tag);
+INCLUDE_ASM(_ZN11btlBossBase11ApplyDamageEP26btlBossLast1DeadAction_taglPN3btl6action11ParticipateE);
+INCLUDE_ASM(_ZN11btlBossBase17CreateDamagePanelEP25btlBossDamagePanelArg_tag);
+INCLUDE_ASM(_ZN11btlBossBaseD0Ev);

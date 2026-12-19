@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "target/ps3/src/nxHid.h"
 
-INCLUDE_ASM(nxHidInitialize); // __int64 nxHidInitialize()
-INCLUDE_ASM(nxHidReadNpad); // __int64 nxHidReadNpad(int, nxHidNpadState *)
-INCLUDE_ASM(nxHidSetupVibration); // void nxHidSetupVibration(nxHidVibrationCtx *, int, char)
-INCLUDE_ASM(nxHidFinalize); // __int64 nxHidFinalize()
-INCLUDE_ASM(nxHidReadPads); // __int64 nxHidReadPads(unsigned int, nxHidPadReport *, int *)
-INCLUDE_ASM(nxHidWriteVibration); // __int64 nxHidWriteVibration(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(nxHidGetMotionValue0); // __int64 nxHidGetMotionValue0(gfdHidMotion *)
-INCLUDE_ASM(nxHidGetMotionValue1); // __int64 nxHidGetMotionValue1(gfdHidMotionIndex *)
-INCLUDE_ASM(nxHidGetSixAxisQuaternion); // void nxHidGetSixAxisQuaternion(int a1)
-INCLUDE_ASM(nxHidResetMotion); // __int64 nxHidResetMotion(gfdPreviewRef *)
-INCLUDE_ASM(nxHidGetPadStyle); // __int64 nxHidGetPadStyle(__int64 a1)
-INCLUDE_ASM(gfdDevReturnZero0); // __int64 gfdDevReturnZero0()
-INCLUDE_ASM(nxHidUpdate); // __int64 nxHidUpdate()
-INCLUDE_ASM(nxHidGetTouchCount); // __int64 nxHidGetTouchCount(__int64 a1)
-INCLUDE_ASM(nxHidGetTouchValue); // __int64 nxHidGetTouchValue(__int64 a1, __int64 a2)
-INCLUDE_ASM(nxHidGetTouchScreenWidth); // __int64 nxHidGetTouchScreenWidth(__int64 a1)
-INCLUDE_ASM(nxHidGetTouchScreenHeight); // __int64 nxHidGetTouchScreenHeight(__int64 a1)
+INCLUDE_ASM(nxHidInitialize);
+INCLUDE_ASM(nxHidReadNpad);
+INCLUDE_ASM(nxHidSetupVibration);
+INCLUDE_ASM(nxHidFinalize);
+INCLUDE_ASM(nxHidReadPads);
+INCLUDE_ASM(nxHidWriteVibration);
+INCLUDE_ASM(nxHidGetMotionValue0);
+INCLUDE_ASM(nxHidGetMotionValue1);
+INCLUDE_ASM(nxHidGetSixAxisQuaternion);
+INCLUDE_ASM(nxHidResetMotion);
+INCLUDE_ASM(nxHidGetPadStyle);
+INCLUDE_ASM(gfdDevReturnZero0);
+INCLUDE_ASM(nxHidUpdate);
+INCLUDE_ASM(nxHidGetTouchCount);
+INCLUDE_ASM(nxHidGetTouchValue);
+INCLUDE_ASM(nxHidGetTouchScreenWidth);
+INCLUDE_ASM(nxHidGetTouchScreenHeight);

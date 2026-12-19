@@ -1,44 +1,44 @@
 #include "include_asm.h"
 #include "app/field/fldCollis.h"
 
-INCLUDE_ASM(collisMakeOBB); // __int64 collisMakeOBB(collisOBB_t *, gfdBoundingBox *, _VmathMatrix4 *)
-INCLUDE_ASM(fldCollisMakeAABB); // void fldCollisMakeAABB(void *object, fldCollisAabb *aabb, fldCollisTransform *xform)
-INCLUDE_ASM(collisPntInTriangle2D); // bool collisPntInTriangle2D(fldCollisPoint *pt, fldCollisPoint *a, fldCollisPoint *b, fldCollisPoint *c)
-INCLUDE_ASM(fldCollisPointInQuad); // bool fldCollisPointInQuad(fldCollisPoint *pt, fldCollisPoint *a, fldCollisPoint *b, fldCollisPoint *c, fldCollisPoint *d)
-INCLUDE_ASM(fldCollisClosestPointOnQuad); // long double fldCollisClosestPointOnQuad(fldCollisPoint *, fldCollisPoint *, fldCollisPoint *, fldCollisPoint *, fldCollisVertex *, fldCollisVertex *)
-INCLUDE_ASM(collisLineLine2D); // char collisLineLine2D(gfdCommonVec2 *pA0, gfdCommonVec2 *pA1, gfdCommonVec2 *pB0, gfdCommonVec2 *pB1, gfdCommonVec2 *p)
-INCLUDE_ASM(collisClosestPtPointLine); // float collisClosestPtPointLine(_VmathPoint3 *result, _VmathPoint3 *pt, collisLine_t *line)
-INCLUDE_ASM(fldCollisIntersectPlane); // bool fldCollisIntersectPlane(fldCollisSrc *pOut, float *pT, fldCollisHit *pSeg, fldCollisResult *pPlane)
-INCLUDE_ASM(collisIntercectSegmentPlane); // __int64 collisIntercectSegmentPlane(fldCollisSrc *, float *, fldCollisHit *, fldCollisResult *)
-INCLUDE_ASM(collisIntercectLineTriangle); // char collisIntercectLineTriangle(_VmathPoint3 *result, float *t, collisLine_t *line, _VmathPoint3 *triVertA, _VmathPoint3 *triVertB, _VmathPoint3 *triVertC)
-INCLUDE_ASM(collisIntercectLineAABB); // char collisIntercectLineAABB(_VmathPoint3 *result, float *tmin, collisLine_t *line, gfdBoundingBox *aabb)
-INCLUDE_ASM(collisGetLengthPtPointOBB); // float collisGetLengthPtPointOBB(_VmathPoint3 *pt, collisOBB_t *obb)
-INCLUDE_ASM(fldCollisClampToBox); // void fldCollisClampToBox(fldCollisPos *pOut, fldCollisVec4 *pPoint, fldCollisBox *pBox)
-INCLUDE_ASM(fldCollisPointInOBB); // __int64 fldCollisPointInOBB(resrcCollisPointVec *, collisOBB_t *)
-INCLUDE_ASM(collisTestLineOBB); // bool collisTestLineOBB(float *a1, collisOBB_t *a2)
-INCLUDE_ASM(collisTestObbInFrustum); // char collisTestObbInFrustum(collisOBB_t *obb)
-INCLUDE_ASM(collisTestVertsFrustum); // char collisTestVertsFrustum(_VmathVector3 *pVert, int num)
-INCLUDE_ASM(fldCollisTestOBBInFrustum); // __int64 fldCollisTestOBBInFrustum(fldCollisBox *box)
-INCLUDE_ASM(fldCollisProjectPoint); // __int64 fldCollisProjectPoint(fldCollisPoint *pt, int *pX, int *pY, float *pDepth, int width, int height)
-INCLUDE_ASM(fldCollisTestHeightMapVisible); // __int64 fldCollisTestHeightMapVisible(fldCollisPoint *pt)
-INCLUDE_ASM(collisTestPointInFan); // char collisTestPointInFan(_VmathPoint3 *pPoint, fldCollisFloatMatrix *)
-INCLUDE_ASM(collisTestPointInOBB); // char collisTestPointInOBB(_VmathPoint3 *pPoint, collisOBB_t *pOBB)
-INCLUDE_ASM(fldCollisTestSphereCone); // bool fldCollisTestSphereCone(fldEmyMiscPos *, fldEmyMiscCollis *)
-INCLUDE_ASM(collisTestCylinder); // char collisTestCylinder(_VmathPoint3 *result, fldCollisOutPos *, fldCrowdUnitCollisSphere *)
-INCLUDE_ASM(collisCreateCollisObject); // void *collisCreateCollisObject(gfdNode *pNode, char *pKeyword)
-INCLUDE_ASM(getGeometryTriangleNum); // void getGeometryTriangleNum(int *pResult, gfdNode *pNode, char *pKeyword, char root)
-INCLUDE_ASM(objectHierarchyCollisObject); // void objectHierarchyCollisObject(gfdNode *pNode, collisTriangle_t *pTri, int *idx, gfdBoundingBox *pAABB, char *pKeyword, char root)
-INCLUDE_ASM(collisFreeCollisObject); // void collisFreeCollisObject(collisObject_t *pObject)
-INCLUDE_ASM(fldCollisSetTransMatrix); // void fldCollisSetTransMatrix(fldCollisObject *, _VmathMatrix4 *)
-INCLUDE_ASM(collisSetTransMatrixCollisObjectArray); // void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *, _VmathMatrix4 *pTm)
-INCLUDE_ASM(collisCorrectPropCollisObjectArray); // unsigned int *collisCorrectPropCollisObjectArray(fldPropHitObj_t *, unsigned int)
-INCLUDE_ASM(fldCollisCheckRequest); // void fldCollisCheckRequest(fldCollisRequest *, unsigned __int16 *, int, int)
-INCLUDE_ASM(collisFreeCollisObjectArray); // void collisFreeCollisObjectArray(unsigned int *result)
-INCLUDE_ASM(fldMergeLocalList); // __int64 *fldMergeLocalList(fldLocalListLeft *, fldLocalListRight *)
-INCLUDE_ASM(fldCollectBoxProps); // __int64 *fldCollectBoxProps(fldBoxPropRoot *)
-INCLUDE_ASM(fldCountBoxProps); // void fldCountBoxProps(fldBoxPropNode *, int *)
-INCLUDE_ASM(fldFillBoxProps); // void fldFillBoxProps(fldBoxPropNode *, void *, int *)
-INCLUDE_ASM(fldFreeBufferAndSelfA); // void fldFreeBufferAndSelfA(fldBufferOwner *owner)
-INCLUDE_ASM(fldGetObjCount); // unsigned int fldGetObjCount(unsigned int *pCount)
-INCLUDE_ASM(fldGetObjEntry); // __int64 fldGetObjEntry(resrcObjList *, int)
-INCLUDE_ASM(fldLocalFtdGetRoot); // fldLocalFtdHeader *fldLocalFtdGetRoot(__int64)
+INCLUDE_ASM(collisMakeOBB);
+INCLUDE_ASM(fldCollisMakeAABB);
+INCLUDE_ASM(collisPntInTriangle2D);
+INCLUDE_ASM(fldCollisPointInQuad);
+INCLUDE_ASM(fldCollisClosestPointOnQuad);
+INCLUDE_ASM(collisLineLine2D);
+INCLUDE_ASM(collisClosestPtPointLine);
+INCLUDE_ASM(fldCollisIntersectPlane);
+INCLUDE_ASM(collisIntercectSegmentPlane);
+INCLUDE_ASM(collisIntercectLineTriangle);
+INCLUDE_ASM(collisIntercectLineAABB);
+INCLUDE_ASM(collisGetLengthPtPointOBB);
+INCLUDE_ASM(fldCollisClampToBox);
+INCLUDE_ASM(fldCollisPointInOBB);
+INCLUDE_ASM(collisTestLineOBB);
+INCLUDE_ASM(collisTestObbInFrustum);
+INCLUDE_ASM(collisTestVertsFrustum);
+INCLUDE_ASM(fldCollisTestOBBInFrustum);
+INCLUDE_ASM(fldCollisProjectPoint);
+INCLUDE_ASM(fldCollisTestHeightMapVisible);
+INCLUDE_ASM(collisTestPointInFan);
+INCLUDE_ASM(collisTestPointInOBB);
+INCLUDE_ASM(fldCollisTestSphereCone);
+INCLUDE_ASM(collisTestCylinder);
+INCLUDE_ASM(collisCreateCollisObject);
+INCLUDE_ASM(getGeometryTriangleNum);
+INCLUDE_ASM(objectHierarchyCollisObject);
+INCLUDE_ASM(collisFreeCollisObject);
+INCLUDE_ASM(fldCollisSetTransMatrix);
+INCLUDE_ASM(collisSetTransMatrixCollisObjectArray);
+INCLUDE_ASM(collisCorrectPropCollisObjectArray);
+INCLUDE_ASM(fldCollisCheckRequest);
+INCLUDE_ASM(collisFreeCollisObjectArray);
+INCLUDE_ASM(fldMergeLocalList);
+INCLUDE_ASM(fldCollectBoxProps);
+INCLUDE_ASM(fldCountBoxProps);
+INCLUDE_ASM(fldFillBoxProps);
+INCLUDE_ASM(fldFreeBufferAndSelfA);
+INCLUDE_ASM(fldGetObjCount);
+INCLUDE_ASM(fldGetObjEntry);
+INCLUDE_ASM(fldLocalFtdGetRoot);

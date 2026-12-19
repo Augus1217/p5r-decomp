@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/pia/Result.h"
 
-INCLUDE_ASM(_ZN2nn3pia6ResultC1ERKS1_); // void nn::pia::Result::Result(nn::pia::Result *this, nn::pia::Result *)
-INCLUDE_ASM(_ZN2nn3pia6ResultaSERKS1_); // __int64 nn::pia::Result::operator=(nn::pia::Result *this, nn::pia::Result *)
-INCLUDE_ASM(_ZN2nn3pia6Result9TranslateEPNS_3err18ErrorResultVariantE); // ReturnBuffer24 nn::pia::Result::Translate(nn::pia::Result *, nn::err::ErrorResultVariant *)
-INCLUDE_ASM(_ZNK2nn3pia6Result13MakeErrorCodeEv); // __int64 nn::pia::Result::MakeErrorCode(nn::pia::Result *this)
-INCLUDE_ASM(_ZN2nn3pia6Result13IsHigherLevelEPS1_); // bool nn::pia::Result::IsHigherLevel(nn::pia::Result *this, nn::pia::Result *other)
-INCLUDE_ASM(_ZN2nn3pia6Result20SetExternalErrorCodeERKNS_3err18ErrorResultVariantE); // void nn::pia::Result::SetExternalErrorCode(nn::pia::Result *, nn::err::ErrorResultVariant *)
-INCLUDE_ASM(_ZN2nn3pia6common11WritePaddedEll); // _QWORD *nn::pia::common::WritePadded(_QWORD *, __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia6common17WritePaddedBufferEllllh); // __int64 nn::pia::common::WritePaddedBuffer(__int64, __int64, __int64, __int64, __int64, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia6common9DoNothingEv_0); // void _ZN2nn3pia6common9DoNothingEv_0()
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager6CreateEm); // __int64 nn::pia::common::HeapManager::Create(__int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia6common19DestroyPeadManagersEv); // void nn::pia::common::DestroyPeadManagers()
-INCLUDE_ASM(_ZN2nn3pia6common13CreateExpHeapEijmllb); // __int64 nn::pia::common::CreateExpHeap(int, unsigned int, unsigned __int64, __int64, __int64, bool)
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7CleanupENS0_10ModuleTypeE); // __int64 nn::pia::common::HeapManager::Cleanup(nn::pia::ModuleType)
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7GetHeapENS0_10ModuleTypeE); // __int64 nn::pia::common::HeapManager::GetHeap(nn::pia::common::HeapManager *this, nn::pia::ModuleType)
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7GetHeapEv); // _QWORD nn::pia::common::HeapManager::GetHeap(nn::pia::common::HeapManager *this)
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager14SetCurrentHeapENS0_10ModuleTypeE); // __int64 nn::pia::common::HeapManager::SetCurrentHeap(nn::pia::common::HeapManager *this, nn::pia::ModuleType)
-INCLUDE_ASM(_ZN2nn3pia6common11HeapManager16ClearCurrentHeapEv); // __int64 nn::pia::common::HeapManager::ClearCurrentHeap(nn::pia::common::HeapManager *this)
-INCLUDE_ASM(_ZN2nn3pia6common15ResetResultDataEv); // __int64 nn::pia::common::ResetResultData()
+INCLUDE_ASM(_ZN2nn3pia6ResultC1ERKS1_);
+INCLUDE_ASM(_ZN2nn3pia6ResultaSERKS1_);
+INCLUDE_ASM(_ZN2nn3pia6Result9TranslateEPNS_3err18ErrorResultVariantE);
+INCLUDE_ASM(_ZNK2nn3pia6Result13MakeErrorCodeEv);
+INCLUDE_ASM(_ZN2nn3pia6Result13IsHigherLevelEPS1_);
+INCLUDE_ASM(_ZN2nn3pia6Result20SetExternalErrorCodeERKNS_3err18ErrorResultVariantE);
+INCLUDE_ASM(_ZN2nn3pia6common11WritePaddedEll);
+INCLUDE_ASM(_ZN2nn3pia6common17WritePaddedBufferEllllh);
+INCLUDE_ASM(_ZN2nn3pia6common9DoNothingEv_0);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager6CreateEm);
+INCLUDE_ASM(_ZN2nn3pia6common19DestroyPeadManagersEv);
+INCLUDE_ASM(_ZN2nn3pia6common13CreateExpHeapEijmllb);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7CleanupENS0_10ModuleTypeE);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7GetHeapENS0_10ModuleTypeE);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager7GetHeapEv);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager14SetCurrentHeapENS0_10ModuleTypeE);
+INCLUDE_ASM(_ZN2nn3pia6common11HeapManager16ClearCurrentHeapEv);
+INCLUDE_ASM(_ZN2nn3pia6common15ResetResultDataEv);

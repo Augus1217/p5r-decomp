@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/btlCutsceneExecute.h"
 
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteC1Ev); // void btl::event::CutsceneExecute::CutsceneExecute(btl::event::CutsceneExecute *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8DestructEv); // __int64 btl::event::CutsceneExecute::Destruct(btl::event::CutsceneExecute *a1)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD1Ev); // void btl::event::CutsceneExecute::~CutsceneExecute(btl::event::CutsceneExecute *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD0Ev); // __int64 btl::event::CutsceneExecute::~CutsceneExecute(btl::event::CutsceneExecute *a1)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE); // btl::event::CutsceneExecute *btl::event::CutsceneExecute::Create(btl::event::CutsceneData *)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_); // void btl::event::CutsceneExecute::SetInvokeAndTargetList(btl::event::CutsceneExecute *this, gfw::PointerList *a_listInvoke, gfw::PointerList *a_listTarget)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5StartEv); // void btl::event::CutsceneExecute::Start(btl::event::CutsceneExecute *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute16UpdateStandstillEPNS_7PackageEb); // __int64 btl::event::CutsceneExecute::UpdateStandstill(btl::event::CutsceneExecute *, btl::Package *, _QWORD)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute4LoadEv); // void btl::event::CutsceneExecute::Load(btl::event::CutsceneExecute *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute7IsReadyEv); // char btl::event::CutsceneExecute::IsReady(btl::event::CutsceneExecute *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6UpdateEPNS_7PackageEf); // __int64 btl::event::CutsceneExecute::Update(btl::event::CutsceneExecute *, btl::Package *, float)
-INCLUDE_ASM(_ZNK3btl5event15CutsceneExecute16ComputeTotalTimeEv); // btl::event::CutsceneData *btl::event::CutsceneExecute::ComputeTotalTime(btl::event::CutsceneExecute *)
-INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackage13CallbackEntryEv); // void btl::event::CutsceneCmdPackage::CallbackEntry(btl::event::CutsceneCmdPackage *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5IsEndEv); // __int64 btl::event::CutsceneExecute::IsEnd(btl::event::CutsceneExecute *)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute18CheckStandstillCmdEPKNS0_16CutsceneCmd_BaseE); // __int64 btl::event::CutsceneExecute::CheckStandstillCmd(__int64, btlCutsceneExecuteCmdRef *)
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED1Ev); // void gfw::PointerList<btl::event::CutsceneCmd_Base*>::~PointerList(gfw::PointerList *this)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8ShutdownEPNS_7PackageE); // void btl::event::CutsceneExecute::Shutdown(btlCutsceneExecuteRecord *)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute15ShutdownPackageEv); // void btl::event::CutsceneExecute::ShutdownPackage(btl::event::CutsceneExecuteListSet *)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute17NonActorInvisibleEPNS_7PackageE); // gfw::Actor *btl::event::CutsceneExecute::NonActorInvisible(btl::event::CutsceneExecute *, __int64)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22NonActorInvisibleResetEPNS_7PackageE); // gfw::Actor *btl::event::CutsceneExecute::NonActorInvisibleReset(btl::event::CutsceneExecute *, __int64)
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5ResetEPNS_7PackageEc); // void btl::event::CutsceneExecute::Reset(btl::event::CutsceneExecute *this, btl::Package *a_pPackage, char a_allReset)
-INCLUDE_ASM(btlEventCmdDataSetup); // void btlEventCmdDataSetup(btlEventCmdData *, __int64)
-INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD1Ev); // void btlToolCameraEditorComponentHelpList::~btlToolCameraEditorComponentHelpList(btlToolCameraEditorComponentHelpList *)
-INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD0Ev); // void btlToolCameraEditorComponentHelpList::~btlToolCameraEditorComponentHelpList(btlToolCameraEditorComponentHelpList *)
-INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpList7NewItemElll); // __int64 btlToolCameraEditorComponentHelpList::NewItem(btlToolCameraEditorComponentHelpList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5tools15CamEditHelpDataEEEE10DeleteItemEPNS_8ListItemIS5_EE); // void gfw::PointerList<gfw::SmartPointer<btl::tools::CamEditHelpData>>::DeleteItem(__int64 a1, btlToolCameraEditorHelpList *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED1Ev); // void gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback>>::~PointerList(gfw::PointerList *this)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED0Ev); // __int64 gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback>>::~PointerList(gfw::PointerList *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE7NewItemEv); // __int64 gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback>>::NewItem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE10DeleteItemEPNS_8ListItemIS5_EE); // void gfw::PointerList<gfw::SmartPointer<btl::event::CutsceneCmdCallback>>::DeleteItem(__int64 a1, btlPointerListItem *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED1Ev); // void gfw::SmartPointer<btl::event::CutsceneCmdCallback>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED0Ev); // __int64 gfw::SmartPointer<btl::event::CutsceneCmdCallback>::~SmartPointer(gfw::SmartPointer *)
-INCLUDE_ASM(btlEventCmdListClear); // void btlEventCmdListClear(gfw::SmartPointer_btl::GuiTalk_ *)
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED0Ev); // __int64 gfw::PointerList<btl::event::CutsceneCmd_Base*>::~PointerList(gfw::PointerList *)
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE7NewItemEv); // gfw::ListItem *gfw::PointerList<btl::event::CutsceneCmd_Base*>::NewItem(gfw::PointerList *this)
-INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE10DeleteItemEPNS_8ListItemIS4_EE); // void gfw::PointerList<btl::event::CutsceneCmd_Base*>::DeleteItem(gfw::PointerList *this, gfw::ListItem *pItem)
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteC1Ev);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8DestructEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD1Ev);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecuteD0Ev);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5StartEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute16UpdateStandstillEPNS_7PackageEb);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute4LoadEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute7IsReadyEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZNK3btl5event15CutsceneExecute16ComputeTotalTimeEv);
+INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackage13CallbackEntryEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5IsEndEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute18CheckStandstillCmdEPKNS0_16CutsceneCmd_BaseE);
+INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED1Ev);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute8ShutdownEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute15ShutdownPackageEv);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute17NonActorInvisibleEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22NonActorInvisibleResetEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl5event15CutsceneExecute5ResetEPNS_7PackageEc);
+INCLUDE_ASM(btlEventCmdDataSetup);
+INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD1Ev);
+INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpListD0Ev);
+INCLUDE_ASM(_ZN36btlToolCameraEditorComponentHelpList7NewItemElll);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5tools15CamEditHelpDataEEEE10DeleteItemEPNS_8ListItemIS5_EE);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED1Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEED0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE7NewItemEv);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl5event19CutsceneCmdCallbackEEEE10DeleteItemEPNS_8ListItemIS5_EE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event19CutsceneCmdCallbackEED0Ev);
+INCLUDE_ASM(btlEventCmdListClear);
+INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEED0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE7NewItemEv);
+INCLUDE_ASM(_ZN3gfw11PointerListIPN3btl5event16CutsceneCmd_BaseEE10DeleteItemEPNS_8ListItemIS4_EE);

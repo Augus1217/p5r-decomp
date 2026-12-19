@@ -1,17 +1,17 @@
 #include "include_asm.h"
 #include "app/kernel/appCue.h"
 
-INCLUDE_ASM(_ZN12gameNotifier7OnResetEv); // void gameNotifier::OnReset(gameNotifier *this)
-INCLUDE_ASM(_ZN12gameNotifier6NotifyEv); // __int64 gameNotifier::Notify(gameNotifier *this)
-INCLUDE_ASM(datGlobalGameDataCreate); // __int64 datGlobalGameDataCreate()
-INCLUDE_ASM(datGlobalGameDataDestroy); // __int64 datGlobalGameDataDestroy()
-INCLUDE_ASM(appCueTableInit); // __int64 appCueTableInit()
-INCLUDE_ASM(appCueTableUpdateFlags); // __int64 appCueTableUpdateFlags(appResrcHold *)
-INCLUDE_ASM(appCueTableApplyCue); // __int64 appCueTableApplyCue(appResrcHold *, __int64 a2, __int64 a3)
-INCLUDE_ASM(datCollectionFlagUpdate); // void datCollectionFlagUpdate(fldCrowdUnitPartList *, int)
-INCLUDE_ASM(datCollectionFlagUpdateByName); // void datCollectionFlagUpdateByName(__int64 a1, __int64 a2)
-INCLUDE_ASM(subCheckMessageStart); // _DWORD *subCheckMessageStart(gfdTask *)
-INCLUDE_ASM(subCheckMessageUpdate); // __int64 subCheckMessageUpdate(gfdTask *)
-INCLUDE_ASM(gameFreeWorkDataAndClear); // __int64 gameFreeWorkDataAndClear(gfdTask *)
-INCLUDE_ASM(subAudienceIsActive); // __int64 subAudienceIsActive()
-INCLUDE_ASM(subAudienceIsReady); // __int64 subAudienceIsReady()
+INCLUDE_ASM(_ZN12gameNotifier7OnResetEv);
+INCLUDE_ASM(_ZN12gameNotifier6NotifyEv);
+INCLUDE_ASM(datGlobalGameDataCreate);
+INCLUDE_ASM(datGlobalGameDataDestroy);
+INCLUDE_ASM(appCueTableInit);
+INCLUDE_ASM(appCueTableUpdateFlags);
+INCLUDE_ASM(appCueTableApplyCue);
+INCLUDE_ASM(datCollectionFlagUpdate);
+INCLUDE_ASM(datCollectionFlagUpdateByName);
+INCLUDE_ASM(subCheckMessageStart);
+INCLUDE_ASM(subCheckMessageUpdate);
+INCLUDE_ASM(gameFreeWorkDataAndClear);
+INCLUDE_ASM(subAudienceIsActive);
+INCLUDE_ASM(subAudienceIsReady);

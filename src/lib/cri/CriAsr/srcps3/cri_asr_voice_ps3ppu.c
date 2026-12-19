@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "lib/cri/CriAsr/srcps3/cri_asr_voice_ps3ppu.h"
 
-INCLUDE_ASM(criAsrVoice_Destroy); // __int64 criAsrVoice_Destroy(CriAsrVoiceTag *a1)
-INCLUDE_ASM(criAsrVoiceList_RemoveVoice); // void criAsrVoiceList_RemoveVoice(CriAsrVoiceListTag *, CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_Execute); // void criAsrVoice_Execute(CriAsrVoiceTag *, CriAsrProcessTag *)
-INCLUDE_ASM(criAsrVoice_GenerateData); // __int64 criAsrVoice_GenerateData(__int64, unsigned int, __int64 *, long double)
-INCLUDE_ASM(criAsrVoice_IsPlaying); // int criAsrVoice_IsPlaying(CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_Update); // CriAsrVoiceTag *criAsrVoice_Update(CriAsrVoiceTag *a1)
-INCLUDE_ASM(criAsrVoice_Stop); // void criAsrVoice_Stop(CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_Pause); // void criAsrVoice_Pause(CriAsrVoiceTag *, int)
-INCLUDE_ASM(criAsrVoice_Flush); // void criAsrVoice_Flush(CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_SetLength); // __int64 criAsrVoice_SetLength(CriAsrVoiceTag *a1, float a2)
-INCLUDE_ASM(criAsrVoice_ReadPosition); // __int64 criAsrVoice_ReadPosition(CriAsrVoiceTag *a1, _QWORD *a2, _DWORD *a3)
-INCLUDE_ASM(criAtomExPlayer_GetMinLimit); // __int64 criAtomExPlayer_GetMinLimit(__int64)
-INCLUDE_ASM(criAsrVoice_SetSamplingRate); // unsigned int *criAsrVoice_SetSamplingRate(CriAsrVoiceTag *a1, int a2)
-INCLUDE_ASM(criAtomExPlayer_StoreVolumeMatrix); // __int64 criAtomExPlayer_StoreVolumeMatrix(__int64, int, int, int *)
-INCLUDE_ASM(criAsrVoice_Reset); // __int64 criAsrVoice_Reset(__int64, unsigned int, __int16, unsigned int)
-INCLUDE_ASM(criAsrVoice_ClearHaltState); // void criAsrVoice_ClearHaltState(void *voice)
-INCLUDE_ASM(criAsrVoice_LinkTail); // __int64 criAsrVoice_LinkTail(CriAsrVoiceTag *a1, _QWORD *a2)
-INCLUDE_ASM(criDsp_SetSlot); // __int64 criDsp_SetSlot(__int64, int, char, float)
-INCLUDE_ASM(criDsp_ClearSlots); // _QWORD *criDsp_ClearSlots(__int64)
-INCLUDE_ASM(criDsp_CountSlots); // __int64 criDsp_CountSlots(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetFlags); // __int64 criAtomExPlayer_GetFlags(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetMaxVoices); // __int64 criAtomExPlayer_GetMaxVoices(__int64)
-INCLUDE_ASM(criAsrVoice_SetList); // __int64 criAsrVoice_SetList(unsigned __int64, __int64)
-INCLUDE_ASM(criAsrVoice_GetBusId); // __int64 criAsrVoice_GetBusId(CriAsrVoiceTag *a1)
+INCLUDE_ASM(criAsrVoice_Destroy);
+INCLUDE_ASM(criAsrVoiceList_RemoveVoice);
+INCLUDE_ASM(criAsrVoice_Execute);
+INCLUDE_ASM(criAsrVoice_GenerateData);
+INCLUDE_ASM(criAsrVoice_IsPlaying);
+INCLUDE_ASM(criAsrVoice_Update);
+INCLUDE_ASM(criAsrVoice_Stop);
+INCLUDE_ASM(criAsrVoice_Pause);
+INCLUDE_ASM(criAsrVoice_Flush);
+INCLUDE_ASM(criAsrVoice_SetLength);
+INCLUDE_ASM(criAsrVoice_ReadPosition);
+INCLUDE_ASM(criAtomExPlayer_GetMinLimit);
+INCLUDE_ASM(criAsrVoice_SetSamplingRate);
+INCLUDE_ASM(criAtomExPlayer_StoreVolumeMatrix);
+INCLUDE_ASM(criAsrVoice_Reset);
+INCLUDE_ASM(criAsrVoice_ClearHaltState);
+INCLUDE_ASM(criAsrVoice_LinkTail);
+INCLUDE_ASM(criDsp_SetSlot);
+INCLUDE_ASM(criDsp_ClearSlots);
+INCLUDE_ASM(criDsp_CountSlots);
+INCLUDE_ASM(criAtomExPlayer_GetFlags);
+INCLUDE_ASM(criAtomExPlayer_GetMaxVoices);
+INCLUDE_ASM(criAsrVoice_SetList);
+INCLUDE_ASM(criAsrVoice_GetBusId);

@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/pia/transport/PacketStream.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10InitializeEt); // nn::pia::Result nn::pia::transport::PacketStream::Initialize(__int64, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia9transport11PacketArray7ReleaseEv); // _QWORD *nn::pia::transport::PacketArray::Release(void *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream13ResetCountersEm); // __int64 nn::pia::transport::TransportThreadStream::ResetCounters(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream13ClearCountersEm); // __int64 nn::pia::transport::TransportThreadStream::ClearCounters(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream7AcquireEv); // __int64 nn::pia::transport::PacketStream::Acquire(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream9GetPacketEj); // __int64 nn::pia::transport::PacketStream::GetPacket(__int64, int)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseAllEv_0); // nn::pia::transport::PacketStream *_ZN2nn3pia9transport12PacketStream10ReleaseAllEv_0(nn::pia::transport::PacketStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream3GetEj); // __int64 nn::pia::transport::PacketStream::Get(nn::pia::transport::PacketStream *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream7ReleaseEv); // void nn::pia::transport::PacketStream::Release(nn::pia::transport::PacketStream *)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseOneEv); // void nn::pia::transport::PacketStream::ReleaseOne(nn::pia::transport::PacketStream *)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream5TraceEv); // void nn::pia::transport::PacketStream::Trace()
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStreamC1Ev); // void *nn::pia::transport::PacketStream::PacketStream(nn::pia::transport::PacketStream *this)
-INCLUDE_ASM(_ZN2nn3pia3nex3NopEv); // void nn::pia::nex::Nop()
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream11UnreachableEv); // void nn::pia::transport::PacketStream::Unreachable(nn::pia::transport::PacketStream *this)
-INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext15AllocateBuffersEv); // nn::pia::Result nn::pia::common::ZlibContext::AllocateBuffers(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseAllEv); // void *nn::pia::transport::PacketStream::ReleaseAll(nn::pia::transport::PacketStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream16SetHeaderAndFlagEPNS0_6common6Packet6HeaderEc); // nn::pia::Result nn::pia::transport::PacketStream::SetHeaderAndFlag(nn::pia::transport::PacketStream *this, nn::pia::common::Packet::Header *header, char flag)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream9SetHeaderEPNS0_6common6Packet6HeaderE); // nn::pia::Result nn::pia::transport::PacketStream::SetHeader(nn::pia::transport::PacketStream *this, nn::pia::common::Packet::Header *header)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream11ResetHeaderEv); // void *nn::pia::transport::PacketStream::ResetHeader(nn::pia::transport::PacketStream *this)
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10InitializeEt);
+INCLUDE_ASM(_ZN2nn3pia9transport11PacketArray7ReleaseEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream13ResetCountersEm);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream13ClearCountersEm);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream7AcquireEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream9GetPacketEj);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseAllEv_0);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream3GetEj);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream7ReleaseEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseOneEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream5TraceEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStreamC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex3NopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream11UnreachableEv);
+INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext15AllocateBuffersEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream10ReleaseAllEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream16SetHeaderAndFlagEPNS0_6common6Packet6HeaderEc);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream9SetHeaderEPNS0_6common6Packet6HeaderE);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketStream11ResetHeaderEv);

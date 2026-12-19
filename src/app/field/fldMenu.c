@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/field/fldMenu.h"
 
-INCLUDE_ASM(fldMenuFlagGet); // __int64 fldMenuFlagGet()
-INCLUDE_ASM(fldCrowdTextureGet); // __int64 fldCrowdTextureGet()
-INCLUDE_ASM(fldSceneObjectGet); // __int64 fldSceneObjectGet()
-INCLUDE_ASM(fldFlareDataGet); // __int64 fldFlareDataGet()
-INCLUDE_ASM(fldFieldFlagGet); // __int64 fldFieldFlagGet()
-INCLUDE_ASM(fldRecordHeaderEndianSwap); // unsigned __int16 *fldRecordHeaderEndianSwap(fldRecordHeader *)
-INCLUDE_ASM(fldShortVectorEndianSwap); // unsigned __int16 *fldShortVectorEndianSwap(fldShortVector *)
-INCLUDE_ASM(fldWordEndianSwap); // unsigned int *fldWordEndianSwap(unsigned int *result)
-INCLUDE_ASM(fldHalfwordEndianSwap); // _WORD *fldHalfwordEndianSwap(_WORD *result)
-INCLUDE_ASM(fldBlockEndianSwap); // __int64 fldBlockEndianSwap(void *a1)
-INCLUDE_ASM(fldTableEndianSwap); // __int64 fldTableEndianSwap(void *a1)
-INCLUDE_ASM(fldEventRecordEndianSwap); // unsigned __int16 *fldEventRecordEndianSwap(fldEventRecord *)
-INCLUDE_ASM(fldSpawnTableEndianSwap); // __int64 fldSpawnTableEndianSwap(fldSpawnTable *)
-INCLUDE_ASM(fldSmallBlockEndianSwap); // __int64 fldSmallBlockEndianSwap(void *a1)
-INCLUDE_ASM(fldAreaRecordEndianSwap); // __int64 fldAreaRecordEndianSwap(fldAreaRecord *)
-INCLUDE_ASM(fldActorRecordEndianSwap); // unsigned __int16 *fldActorRecordEndianSwap(fldActorRecord *)
-INCLUDE_ASM(fldScriptRecordEndianSwap); // unsigned __int16 *fldScriptRecordEndianSwap(fldScriptRecord *)
+INCLUDE_ASM(fldMenuFlagGet);
+INCLUDE_ASM(fldCrowdTextureGet);
+INCLUDE_ASM(fldSceneObjectGet);
+INCLUDE_ASM(fldFlareDataGet);
+INCLUDE_ASM(fldFieldFlagGet);
+INCLUDE_ASM(fldRecordHeaderEndianSwap);
+INCLUDE_ASM(fldShortVectorEndianSwap);
+INCLUDE_ASM(fldWordEndianSwap);
+INCLUDE_ASM(fldHalfwordEndianSwap);
+INCLUDE_ASM(fldBlockEndianSwap);
+INCLUDE_ASM(fldTableEndianSwap);
+INCLUDE_ASM(fldEventRecordEndianSwap);
+INCLUDE_ASM(fldSpawnTableEndianSwap);
+INCLUDE_ASM(fldSmallBlockEndianSwap);
+INCLUDE_ASM(fldAreaRecordEndianSwap);
+INCLUDE_ASM(fldActorRecordEndianSwap);
+INCLUDE_ASM(fldScriptRecordEndianSwap);

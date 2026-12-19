@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "lib/needle/Needle/source/GraphicsDX11/Memory/hhImplDX11TextureStreaming.h"
 
-INCLUDE_ASM(_ZN2hh6needle21CreateTextureMipLevelEP31needleStreamingTextureState_tagj); // __int64 hh::needle::CreateTextureMipLevel(needleStreamingTextureState *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle14DrawableUpdateElPm); // void hh::needle::DrawableUpdate(__int64 pThis, _QWORD *pArg)
-INCLUDE_ASM(_ZN2hh6needle26CreateTextureLevelFromDataEP26needleTextureLevelSlot_taglllP23needleTextureHeader_tagj); // unsigned int *hh::needle::CreateTextureLevelFromData(needleTextureLevelSlot *, __int64, __int64, __int64, needleTextureHeader *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture11UpdateStateEv); // __int64 hh::needle::ImplDX11::StreamingTexture::UpdateState(hh::needle::ImplDX11::StreamingTexture *this)
-INCLUDE_ASM(_ZN2hh6needle16DrawableSetStateEP31needleDrawableInstanceState_tag); // __int64 hh::needle::DrawableSetState(needleDrawableInstanceState *a1)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture4LoadEPcm); // __int64 hh::needle::ImplDX11::StreamingTexture::Load(hh::needle::ImplDX11::StreamingTexture *this, char *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle15DrawableSetNameElPcm); // __int64 hh::needle::DrawableSetName(__int64 pThis, char *pName, unsigned __int64 len)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture12RequestLevelEllj); // __int64 hh::needle::ImplDX11::StreamingTexture::RequestLevel(hh::needle::ImplDX11::StreamingTexture *this, __int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle20DrawableSetTransformElllj); // __int64 hh::needle::DrawableSetTransform(__int64 pThis, __int64 a2, __int64 a3, unsigned int a4)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture12SetLevelMaskEi); // __int64 hh::needle::ImplDX11::StreamingTexture::SetLevelMask(hh::needle::ImplDX11::StreamingTexture *this, int)
-INCLUDE_ASM(_ZN2hh6needle16DrawableSetIndexEli); // __int64 hh::needle::DrawableSetIndex(__int64 pThis, int index)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingC1Ev); // __int64 hh::needle::ImplDX11::TextureStreaming::TextureStreaming(needleTextureStreamingState *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingD1Ev); // void hh::needle::ImplDX11::TextureStreaming::~TextureStreaming(needleTextureStreamingDtor *)
-INCLUDE_ASM(_ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag); // __int64 hh::needle::ThreadCleanup(needleTextureStreamingBody *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingD0Ev); // __int64 hh::needle::ImplDX11::TextureStreaming::~TextureStreaming(needleTextureStreamingDel *)
-INCLUDE_ASM(_ZN2hh6needle20InitTextureStreamingEP26needleTextureStreaming_tagP30needleTextureStreamingDesc_tag); // __int64 hh::needle::InitTextureStreaming(needleTextureStreaming *, needleTextureStreamingDesc *)
-INCLUDE_ASM(_ZN2hh6needle20LinkTextureStreamingEP30needleTextureStreamingLink_tagl); // __int64 hh::needle::LinkTextureStreaming(needleTextureStreamingLink *, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming14StartStreamingEl); // needleAllocBlock *hh::needle::ImplDX11::TextureStreaming::StartStreaming(hh::needle::ImplDX11::TextureStreaming *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag); // __int64 hh::needle::RenderJobWait(needleRenderJob *a1)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming13StopStreamingEP27needleTextureStreamNode_tag); // __int64 hh::needle::ImplDX11::TextureStreaming::StopStreaming(hh::needle::ImplDX11::TextureStreaming *this, needleTextureStreamNode *)
-INCLUDE_ASM(_ZN2hh6needle16RenderJobExecuteEP26needleRenderJobContext_tag); // __int64 hh::needle::RenderJobExecute(needleRenderJobContext *a1)
-INCLUDE_ASM(_ZN2hh6needle20CompareFiberPriorityEP28needleFiberPriorityEntry_tagP33needleFiberPriorityRightEntry_tag); // bool hh::needle::CompareFiberPriority(needleFiberPriorityEntry *, needleFiberPriorityRightEntry *)
-INCLUDE_ASM(_ZN2hh6needle27CompareFiberPriorityReverseEP32needleFiberPriorityLeftEntry_tagP40needleFiberPriorityRightReverseEntry_tag); // bool hh::needle::CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *, needleFiberPriorityRightReverseEntry *)
+INCLUDE_ASM(_ZN2hh6needle21CreateTextureMipLevelEP31needleStreamingTextureState_tagj);
+INCLUDE_ASM(_ZN2hh6needle14DrawableUpdateElPm);
+INCLUDE_ASM(_ZN2hh6needle26CreateTextureLevelFromDataEP26needleTextureLevelSlot_taglllP23needleTextureHeader_tagj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture11UpdateStateEv);
+INCLUDE_ASM(_ZN2hh6needle16DrawableSetStateEP31needleDrawableInstanceState_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture4LoadEPcm);
+INCLUDE_ASM(_ZN2hh6needle15DrawableSetNameElPcm);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture12RequestLevelEllj);
+INCLUDE_ASM(_ZN2hh6needle20DrawableSetTransformElllj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116StreamingTexture12SetLevelMaskEi);
+INCLUDE_ASM(_ZN2hh6needle16DrawableSetIndexEli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingC1Ev);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingD1Ev);
+INCLUDE_ASM(_ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreamingD0Ev);
+INCLUDE_ASM(_ZN2hh6needle20InitTextureStreamingEP26needleTextureStreaming_tagP30needleTextureStreamingDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle20LinkTextureStreamingEP30needleTextureStreamingLink_tagl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming14StartStreamingEl);
+INCLUDE_ASM(_ZN2hh6needle13RenderJobWaitEP19needleRenderJob_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1116TextureStreaming13StopStreamingEP27needleTextureStreamNode_tag);
+INCLUDE_ASM(_ZN2hh6needle16RenderJobExecuteEP26needleRenderJobContext_tag);
+INCLUDE_ASM(_ZN2hh6needle20CompareFiberPriorityEP28needleFiberPriorityEntry_tagP33needleFiberPriorityRightEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle27CompareFiberPriorityReverseEP32needleFiberPriorityLeftEntry_tagP40needleFiberPriorityRightReverseEntry_tag);

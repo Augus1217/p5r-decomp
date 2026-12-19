@@ -1,38 +1,38 @@
 #include "include_asm.h"
 #include "app/battle/result/btlResultMesh.h"
 
-INCLUDE_ASM(btlResultRectSet); // void btlResultRectSet(btlResultRect *, int, float, float, float)
-INCLUDE_ASM(btlResultMeshBillboardOffsetX); // __int64 btlResultMeshBillboardOffsetX(gfdMesh *, btlResultMeshPosX *)
-INCLUDE_ASM(btlResultSetMeshViewTransform); // __int64 btlResultSetMeshViewTransform(float *, char, gfdMesh *, float, float, float, float)
-INCLUDE_ASM(btlResultMeshSetResultPos); // __int64 btlResultMeshSetResultPos(gfdMesh *, btlResultScene *)
-INCLUDE_ASM(btlResultMeshSetExpPos); // __int64 btlResultMeshSetExpPos(gfdMesh *, btlResultSceneLayout *)
-INCLUDE_ASM(btlResultMeshSetMoneyPos); // __int64 btlResultMeshSetMoneyPos(gfdMesh *, btlResultSceneLayout *)
-INCLUDE_ASM(btlResultMeshSetItemPos); // __int64 btlResultMeshSetItemPos(gfdMesh *, btlResultSceneLayout *)
-INCLUDE_ASM(btlResultMeshSetLvlupPos); // __int64 btlResultMeshSetLvlupPos(gfdMesh *, btlResultSceneLayout *)
-INCLUDE_ASM(btlResultMeshBillboardStatic); // __int64 btlResultMeshBillboardStatic(gfdMesh *)
-INCLUDE_ASM(btlResultPlaceLevelUpMesh); // gfdNode *btlResultPlaceLevelUpMesh(gfdMesh *, btlResultLevelUpPlateWork *)
-INCLUDE_ASM(btlResultMeshBillboardOffsetXY); // __int64 btlResultMeshBillboardOffsetXY(gfdMesh *, btlResultMeshPosXY *)
-INCLUDE_ASM(btlResultSceneryCreate); // gfdTask *btlResultSceneryCreate(gfdTask *a_parentTaskID)
-INCLUDE_ASM(btlResultTaskUpdate); // __int64 btlResultTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(btlResultSceneryFree); // __int64 btlResultSceneryFree(gfdTask *)
-INCLUDE_ASM(btlResultLayoutSetup); // __int64 btlResultLayoutSetup(btlResultMainTask *)
-INCLUDE_ASM(btlResultIsPhaseDone); // bool btlResultIsPhaseDone(btlResultContext *)
-INCLUDE_ASM(btlResultPersonaSetup); // __int64 btlResultPersonaSetup(btlResultPersonaTask *)
-INCLUDE_ASM(btlResultIsPhaseIdle); // bool btlResultIsPhaseIdle(btlResultContext *)
-INCLUDE_ASM(btlResultGetPsValue); // __int64 btlResultGetPsValue(btlResultContext *)
-INCLUDE_ASM(btlResultGetPsLevel); // __int64 btlResultGetPsLevel(btlResultContext *)
-INCLUDE_ASM(btlResultGetRank); // __int64 btlResultGetRank(btlResultContext *)
-INCLUDE_ASM(btlResultClearFlag); // void btlResultClearFlag(btlResultPersonaTask *)
-INCLUDE_ASM(btlResultSetTutorialFlag); // void btlResultSetTutorialFlag(btlResultPersonaTask *, char)
-INCLUDE_ASM(btlResultGetTutorialSeen); // __int64 btlResultGetTutorialSeen()
-INCLUDE_ASM(btlResultUpdateWinAnim); // __int64 btlResultUpdateWinAnim(btlResultWorkA *, btlSmartPtrNode *)
-INCLUDE_ASM(btlResultUpdateRewardAnim); // __int64 btlResultUpdateRewardAnim(btlResultWorkB *, btlSmartPtrNode *)
-INCLUDE_ASM(btlResultDrawNumber); // void btlResultDrawNumber(btlResultCommonWork *, int, unsigned int, float *, float)
-INCLUDE_ASM(btlResultItemCalloutDraw); // void btlResultItemCalloutDraw(btlResultCommonWork *, int, float *)
-INCLUDE_ASM(btlResultDrawLevelUp); // void btlResultDrawLevelUp(btlResultLevelUpWork *)
-INCLUDE_ASM(btlResultSyncMeshCallbacks); // gfdMesh *btlResultSyncMeshCallbacks(btlResultCommonWork *)
-INCLUDE_ASM(btlResultCameraProjectPoint); // void btlResultCameraProjectPoint(gfdCamera *, float *, float *, char)
-INCLUDE_ASM(btlResultMat4Multiply); // void btlResultMat4Multiply(btlMatrix44 *a1, resrcCamInfoMatrix *a2, btlMatrix44 *a3)
-INCLUDE_ASM(btlResultItemIconDraw); // void btlResultItemIconDraw(btlResultCommonWork *, float *, int, __int16, unsigned int, unsigned int, float)
-INCLUDE_ASM(_ZN12btlRefHolderD1Ev); // unsigned int *btlRefHolder::~btlRefHolder(btlRefHolder *)
-INCLUDE_ASM(_ZN12btlRefHolderD0Ev); // __int64 btlRefHolder::~btlRefHolder(btlRefHolder *)
+INCLUDE_ASM(btlResultRectSet);
+INCLUDE_ASM(btlResultMeshBillboardOffsetX);
+INCLUDE_ASM(btlResultSetMeshViewTransform);
+INCLUDE_ASM(btlResultMeshSetResultPos);
+INCLUDE_ASM(btlResultMeshSetExpPos);
+INCLUDE_ASM(btlResultMeshSetMoneyPos);
+INCLUDE_ASM(btlResultMeshSetItemPos);
+INCLUDE_ASM(btlResultMeshSetLvlupPos);
+INCLUDE_ASM(btlResultMeshBillboardStatic);
+INCLUDE_ASM(btlResultPlaceLevelUpMesh);
+INCLUDE_ASM(btlResultMeshBillboardOffsetXY);
+INCLUDE_ASM(btlResultSceneryCreate);
+INCLUDE_ASM(btlResultTaskUpdate);
+INCLUDE_ASM(btlResultSceneryFree);
+INCLUDE_ASM(btlResultLayoutSetup);
+INCLUDE_ASM(btlResultIsPhaseDone);
+INCLUDE_ASM(btlResultPersonaSetup);
+INCLUDE_ASM(btlResultIsPhaseIdle);
+INCLUDE_ASM(btlResultGetPsValue);
+INCLUDE_ASM(btlResultGetPsLevel);
+INCLUDE_ASM(btlResultGetRank);
+INCLUDE_ASM(btlResultClearFlag);
+INCLUDE_ASM(btlResultSetTutorialFlag);
+INCLUDE_ASM(btlResultGetTutorialSeen);
+INCLUDE_ASM(btlResultUpdateWinAnim);
+INCLUDE_ASM(btlResultUpdateRewardAnim);
+INCLUDE_ASM(btlResultDrawNumber);
+INCLUDE_ASM(btlResultItemCalloutDraw);
+INCLUDE_ASM(btlResultDrawLevelUp);
+INCLUDE_ASM(btlResultSyncMeshCallbacks);
+INCLUDE_ASM(btlResultCameraProjectPoint);
+INCLUDE_ASM(btlResultMat4Multiply);
+INCLUDE_ASM(btlResultItemIconDraw);
+INCLUDE_ASM(_ZN12btlRefHolderD1Ev);
+INCLUDE_ASM(_ZN12btlRefHolderD0Ev);

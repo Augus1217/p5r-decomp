@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "app/utility/itfButton.h"
 
-INCLUDE_ASM(itfButtonIsSetAvailable); // bool itfButtonIsSetAvailable(unsigned int)
-INCLUDE_ASM(sprMainGetCameraTableValue); // __int64 sprMainGetCameraTableValue(__int64 a1)
-INCLUDE_ASM(sprMainNormalizeKind); // __int64 sprMainNormalizeKind(__int64 a1)
-INCLUDE_ASM(subButtonResourceGet); // __int64 subButtonResourceGet(sprButtonResource *)
-INCLUDE_ASM(subButtonResourceDestroy); // __int64 subButtonResourceDestroy()
-INCLUDE_ASM(utlButtonResourceCheckLoaded); // __int64 utlButtonResourceCheckLoaded()
-INCLUDE_ASM(_ZN18gameButtonResourceD1Ev); // __int64 gameButtonResource::~gameButtonResource(_QWORD *a1)
-INCLUDE_ASM(itfButtonFreePakFiles); // void itfButtonFreePakFiles(appButtonResources *)
-INCLUDE_ASM(utlButtonResourceReleaseTextures); // __int64 utlButtonResourceReleaseTextures(__int64 a1)
-INCLUDE_ASM(utlButtonResourceClearArrays); // __int64 utlButtonResourceClearArrays(appButtonPakTable *)
-INCLUDE_ASM(_ZN18gameButtonResourceD0Ev); // __int64 gameButtonResource::~gameButtonResource(gameButtonResource *this)
-INCLUDE_ASM(itfGetKeyIconResource); // itfKeyIconRef *itfGetKeyIconResource(itfKeyIconTable *, int, int)
-INCLUDE_ASM(itfGetKeyIconSlot); // __int64 itfGetKeyIconSlot(itfKeyIconTable *, int)
-INCLUDE_ASM(itfButtonLoadUpdate); // void itfButtonLoadUpdate(utlButtonResource *)
-INCLUDE_ASM(itfButtonReadTexInfo); // void itfButtonReadTexInfo(void *)
-INCLUDE_ASM(itfButtonCreateTextures); // void itfButtonCreateTextures(itfButtonWork *)
-INCLUDE_ASM(itfButtonCheckTexturesPrepared); // bool itfButtonCheckTexturesPrepared(itfButtonWork *)
-INCLUDE_ASM(itfButtonSetTextureSizes); // void itfButtonSetTextureSizes(itfButtonWork *)
-INCLUDE_ASM(subButtonResourceTaskGet); // __int64 subButtonResourceTaskGet(__int64 a1)
-INCLUDE_ASM(utlButtonMakeDdsNameFull); // __int64 utlButtonMakeDdsNameFull(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(utlButtonMakeNamePair); // __int64 utlButtonMakeNamePair(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(utlButtonMakeDdsName); // __int64 utlButtonMakeDdsName(__int64 a1, __int64 a2)
-INCLUDE_ASM(utlButtonMakeName); // __int64 utlButtonMakeName(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfButtonGetPakName); // const char *itfButtonGetPakName(unsigned int)
-INCLUDE_ASM(utlButtonGetGroupIndex22); // __int64 utlButtonGetGroupIndex22(__int64 a1)
-INCLUDE_ASM(utlButtonGetGroupIndex10); // __int64 utlButtonGetGroupIndex10(__int64 a1)
-INCLUDE_ASM(itfButtonGetTexInfoName); // const char *itfButtonGetTexInfoName(unsigned int)
-INCLUDE_ASM(btnReplaceMakeTexPath); // __int64 btnReplaceMakeTexPath(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(utlButtonMakeReplaceName); // __int64 utlButtonMakeReplaceName(__int64 a1)
-INCLUDE_ASM(sprMainFieldIconTableDestroy); // __int64 sprMainFieldIconTableDestroy()
-INCLUDE_ASM(itfFieldIconUpdate); // __int64 itfFieldIconUpdate()
-INCLUDE_ASM(_ZN14itfRainTextureD1Ev); // void itfRainTexture::~itfRainTexture(_QWORD *a1)
-INCLUDE_ASM(_ZN14itfRainTextureD0Ev); // __int64 itfRainTexture::~itfRainTexture(gameRainTexture_t *)
-INCLUDE_ASM(fldIconTableGetEntry); // fldIconEntry *fldIconTableGetEntry(fldIconTable *, int, int)
-INCLUDE_ASM(fldIconTableFindEntryByName); // __int64 fldIconTableFindEntryByName(fldIconTable *, __int64)
-INCLUDE_ASM(fldModelSlotBindAllTextures); // __int64 fldModelSlotBindAllTextures(__int64 a1)
+INCLUDE_ASM(itfButtonIsSetAvailable);
+INCLUDE_ASM(sprMainGetCameraTableValue);
+INCLUDE_ASM(sprMainNormalizeKind);
+INCLUDE_ASM(subButtonResourceGet);
+INCLUDE_ASM(subButtonResourceDestroy);
+INCLUDE_ASM(utlButtonResourceCheckLoaded);
+INCLUDE_ASM(_ZN18gameButtonResourceD1Ev);
+INCLUDE_ASM(itfButtonFreePakFiles);
+INCLUDE_ASM(utlButtonResourceReleaseTextures);
+INCLUDE_ASM(utlButtonResourceClearArrays);
+INCLUDE_ASM(_ZN18gameButtonResourceD0Ev);
+INCLUDE_ASM(itfGetKeyIconResource);
+INCLUDE_ASM(itfGetKeyIconSlot);
+INCLUDE_ASM(itfButtonLoadUpdate);
+INCLUDE_ASM(itfButtonReadTexInfo);
+INCLUDE_ASM(itfButtonCreateTextures);
+INCLUDE_ASM(itfButtonCheckTexturesPrepared);
+INCLUDE_ASM(itfButtonSetTextureSizes);
+INCLUDE_ASM(subButtonResourceTaskGet);
+INCLUDE_ASM(utlButtonMakeDdsNameFull);
+INCLUDE_ASM(utlButtonMakeNamePair);
+INCLUDE_ASM(utlButtonMakeDdsName);
+INCLUDE_ASM(utlButtonMakeName);
+INCLUDE_ASM(itfButtonGetPakName);
+INCLUDE_ASM(utlButtonGetGroupIndex22);
+INCLUDE_ASM(utlButtonGetGroupIndex10);
+INCLUDE_ASM(itfButtonGetTexInfoName);
+INCLUDE_ASM(btnReplaceMakeTexPath);
+INCLUDE_ASM(utlButtonMakeReplaceName);
+INCLUDE_ASM(sprMainFieldIconTableDestroy);
+INCLUDE_ASM(itfFieldIconUpdate);
+INCLUDE_ASM(_ZN14itfRainTextureD1Ev);
+INCLUDE_ASM(_ZN14itfRainTextureD0Ev);
+INCLUDE_ASM(fldIconTableGetEntry);
+INCLUDE_ASM(fldIconTableFindEntryByName);
+INCLUDE_ASM(fldModelSlotBindAllTextures);

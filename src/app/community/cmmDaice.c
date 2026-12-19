@@ -1,10 +1,10 @@
 #include "include_asm.h"
 #include "app/community/cmmDaice.h"
 
-INCLUDE_ASM(cmmDaiceButtonEventStart); // void cmmDaiceButtonEventStart(__int64, int, int, int, int)
-INCLUDE_ASM(cmmDaiceButtonEventUpdate); // __int64 cmmDaiceButtonEventUpdate(gfdTask *a1)
-INCLUDE_ASM(cmmDaiceButtonEventEnd); // __int64 cmmDaiceButtonEventEnd(gfdTask *)
-INCLUDE_ASM(cmmDaiceButtonEventGetState); // __int64 cmmDaiceButtonEventGetState()
-INCLUDE_ASM(cmmDaiceButtonGetResult); // __int64 cmmDaiceButtonGetResult(__int64 a1)
-INCLUDE_ASM(cmmDaiceButtonEventDraw); // void cmmDaiceButtonEventDraw(__int64, cmmDaiceButtonDrawWork *)
-INCLUDE_ASM(cmmDaiceButtonDrawDiceFaces); // void cmmDaiceButtonDrawDiceFaces(cmmDaiceButtonDrawWork *, int, float, float)
+INCLUDE_ASM(cmmDaiceButtonEventStart);
+INCLUDE_ASM(cmmDaiceButtonEventUpdate);
+INCLUDE_ASM(cmmDaiceButtonEventEnd);
+INCLUDE_ASM(cmmDaiceButtonEventGetState);
+INCLUDE_ASM(cmmDaiceButtonGetResult);
+INCLUDE_ASM(cmmDaiceButtonEventDraw);
+INCLUDE_ASM(cmmDaiceButtonDrawDiceFaces);

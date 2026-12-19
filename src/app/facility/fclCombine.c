@@ -1,48 +1,48 @@
 #include "include_asm.h"
 #include "app/facility/fclCombine.h"
 
-INCLUDE_ASM(fclCombineCreateInputResult); // unsigned int *fclCombineCreateInputResult(fclCmbMenuInput *)
-INCLUDE_ASM(fclCombineCreateInputResultNetwork); // unsigned int *fclCombineCreateInputResultNetwork(fclCmbMenuInput *)
-INCLUDE_ASM(fclCombineCreateInputResultShort); // unsigned int *fclCombineCreateInputResultShort(fclCmbMenuInput *)
-INCLUDE_ASM(fclCombineCreateInputKousyukei); // unsigned int *fclCombineCreateInputKousyukei(fclCmbMenuInput *)
-INCLUDE_ASM(fclCombineCreateInputItem); // unsigned int *fclCombineCreateInputItem(fclCmbMenuInput *)
-INCLUDE_ASM(fclCombineCreateInputSetumei); // unsigned int *fclCombineCreateInputSetumei(fclCmbMenuInput *)
-INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev); // unsigned int *fclCmbTalkHolder::~fclCmbTalkHolder(fclCmbTalkHolder *this)
-INCLUDE_ASM(_ZN16fclCmbTalkHolderD0Ev); // __int64 fclCmbTalkHolder::~fclCmbTalkHolder(fclCmbTalkHolder *)
-INCLUDE_ASM(fclCmbSkillEffectCheckActive); // bool fclCmbSkillEffectCheckActive(fclCmbSkillEffectTask *)
-INCLUDE_ASM(fclCmbMiscSetResultFlag); // __int64 fclCmbMiscSetResultFlag(gfdTask *result, int a2)
-INCLUDE_ASM(fclCmbMiscTestResultFlag); // __int64 fclCmbMiscTestResultFlag(gfdTask *result, unsigned int a2)
-INCLUDE_ASM(fclCmbMiscClearResultFlag); // __int64 fclCmbMiscClearResultFlag(gfdTask *result, int a2)
-INCLUDE_ASM(fclCombineGetMsgID); // int fclCombineGetMsgID(gfdTask *ParentTaskID, fclCmbFileData_t *pFileData)
-INCLUDE_ASM(fclCombineSetStateTask); // __int64 fclCombineSetStateTask(gfdTask *a1, int a2, unsigned int a3, unsigned int a4)
-INCLUDE_ASM(fclCombineSetState); // void fclCombineSetState(fclCombineMainWork *, int, unsigned int, int)
-INCLUDE_ASM(fclCombineHomeEnd); // __int64 fclCombineHomeEnd(gfdTask *)
-INCLUDE_ASM(fclCombineStart); // __int64 fclCombineStart(gfdTask *)
-INCLUDE_ASM(fclCombineMain); // __int64 fclCombineMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fclCombineDrawMain); // __int64 fclCombineDrawMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fclCombineSearchMain); // void *fclCombineSearchMain(gfdTask *proc, float deltaTime)
-INCLUDE_ASM(fclCombineSetSpecialMode); // void fclCombineSetSpecialMode(__int64 a1)
-INCLUDE_ASM(fclCmbCheckTableFlag); // __int64 fclCmbCheckTableFlag()
-INCLUDE_ASM(fclCmbMiscNop); // __int64 fclCmbMiscNop()
-INCLUDE_ASM(fclCmbMiscSchedulerStub); // __int64 fclCmbMiscSchedulerStub()
-INCLUDE_ASM(fclCmbMiscGetBaseChance); // __int64 fclCmbMiscGetBaseChance()
-INCLUDE_ASM(fclCombineAddSpecialGauge); // __int64 fclCombineAddSpecialGauge(__int64 a1)
-INCLUDE_ASM(fclCmbMiscGetCount); // __int64 fclCmbMiscGetCount()
-INCLUDE_ASM(fclCmbMiscRollSpreadSlots); // __int64 fclCmbMiscRollSpreadSlots(fclCmbMiscSpreadSlots *)
-INCLUDE_ASM(fclCmbMiscSchedulerHook); // void fclCmbMiscSchedulerHook()
-INCLUDE_ASM(fclCombineCreateMenuSelect); // unsigned int *fclCombineCreateMenuSelect(fclModelPair *, int)
-INCLUDE_ASM(fclCombineCreateMenuResult); // void fclCombineCreateMenuResult(fclCombineMenuWork *, int)
-INCLUDE_ASM(fclCombineResultTalkUpdate); // __int64 fclCombineResultTalkUpdate(__int64, fclCombineResultTalkWork *, int, int, int, int)
-INCLUDE_ASM(fclCombineSelectTalkUpdate); // __int64 fclCombineSelectTalkUpdate(__int64, fclCombineSelectWork *, int, void *, int, int)
-INCLUDE_ASM(fclCombineSuggestInit); // __int64 fclCombineSuggestInit(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(j_fclCmbLowSpreadStart); // __int64 j_fclCmbLowSpreadStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_fclCmbHighSpreadStart); // __int64 j_fclCmbHighSpreadStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_fclCmbGallStart); // __int64 j_fclCmbGallStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_fclCmbElectStart); // __int64 j_fclCmbElectStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(j_fclCmbPublicStart); // __int64 j_fclCmbPublicStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCombinePersonaViewStart); // __int64 fclCombinePersonaViewStart(fclCombineSkillAddTask *, unsigned int)
-INCLUDE_ASM(fclCombineSkillAddStatusInit); // void fclCombineSkillAddStatusInit(fclCombineSkillAddTask *)
-INCLUDE_ASM(fclCmbRootFadeDraw); // gfdTask *fclCmbRootFadeDraw(__int64, fclCmbRootFadeTask *)
-INCLUDE_ASM(fclCombineRenderCallbackLow); // void fclCombineRenderCallbackLow(void *pData, fclCombineRenderArg *)
-INCLUDE_ASM(fclCombineRenderCallbackHigh); // void fclCombineRenderCallbackHigh(void *pData, fclCombineRenderArg *)
-INCLUDE_ASM(fclCmbRootHelpTaskDraw); // gfdTask *fclCmbRootHelpTaskDraw(__int64, fclCmbRootHelpTask *)
+INCLUDE_ASM(fclCombineCreateInputResult);
+INCLUDE_ASM(fclCombineCreateInputResultNetwork);
+INCLUDE_ASM(fclCombineCreateInputResultShort);
+INCLUDE_ASM(fclCombineCreateInputKousyukei);
+INCLUDE_ASM(fclCombineCreateInputItem);
+INCLUDE_ASM(fclCombineCreateInputSetumei);
+INCLUDE_ASM(_ZN16fclCmbTalkHolderD1Ev);
+INCLUDE_ASM(_ZN16fclCmbTalkHolderD0Ev);
+INCLUDE_ASM(fclCmbSkillEffectCheckActive);
+INCLUDE_ASM(fclCmbMiscSetResultFlag);
+INCLUDE_ASM(fclCmbMiscTestResultFlag);
+INCLUDE_ASM(fclCmbMiscClearResultFlag);
+INCLUDE_ASM(fclCombineGetMsgID);
+INCLUDE_ASM(fclCombineSetStateTask);
+INCLUDE_ASM(fclCombineSetState);
+INCLUDE_ASM(fclCombineHomeEnd);
+INCLUDE_ASM(fclCombineStart);
+INCLUDE_ASM(fclCombineMain);
+INCLUDE_ASM(fclCombineDrawMain);
+INCLUDE_ASM(fclCombineSearchMain);
+INCLUDE_ASM(fclCombineSetSpecialMode);
+INCLUDE_ASM(fclCmbCheckTableFlag);
+INCLUDE_ASM(fclCmbMiscNop);
+INCLUDE_ASM(fclCmbMiscSchedulerStub);
+INCLUDE_ASM(fclCmbMiscGetBaseChance);
+INCLUDE_ASM(fclCombineAddSpecialGauge);
+INCLUDE_ASM(fclCmbMiscGetCount);
+INCLUDE_ASM(fclCmbMiscRollSpreadSlots);
+INCLUDE_ASM(fclCmbMiscSchedulerHook);
+INCLUDE_ASM(fclCombineCreateMenuSelect);
+INCLUDE_ASM(fclCombineCreateMenuResult);
+INCLUDE_ASM(fclCombineResultTalkUpdate);
+INCLUDE_ASM(fclCombineSelectTalkUpdate);
+INCLUDE_ASM(fclCombineSuggestInit);
+INCLUDE_ASM(j_fclCmbLowSpreadStart);
+INCLUDE_ASM(j_fclCmbHighSpreadStart);
+INCLUDE_ASM(j_fclCmbGallStart);
+INCLUDE_ASM(j_fclCmbElectStart);
+INCLUDE_ASM(j_fclCmbPublicStart);
+INCLUDE_ASM(fclCombinePersonaViewStart);
+INCLUDE_ASM(fclCombineSkillAddStatusInit);
+INCLUDE_ASM(fclCmbRootFadeDraw);
+INCLUDE_ASM(fclCombineRenderCallbackLow);
+INCLUDE_ASM(fclCombineRenderCallbackHigh);
+INCLUDE_ASM(fclCmbRootHelpTaskDraw);

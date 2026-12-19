@@ -1,51 +1,51 @@
 #include "include_asm.h"
 #include "app/system/itfBustup.h"
 
-INCLUDE_ASM(itfBustupParticleSpawn); // gfdTask *itfBustupParticleSpawn(unsigned int a1)
-INCLUDE_ASM(itfBustupWorkReset); // gfdTask *itfBustupWorkReset()
-INCLUDE_ASM(itfBustupFlagClear); // gfdTask *itfBustupFlagClear()
-INCLUDE_ASM(itfBustupSparkleUpdate); // void itfBustupSparkleUpdate(itfBustupSpriteWork *, float)
-INCLUDE_ASM(itfBustupAnimUpdate); // void itfBustupAnimUpdate(itfBustupAnimWork *, float)
-INCLUDE_ASM(itfBustupEffectDraw); // gfdTask *itfBustupEffectDraw(int a1)
-INCLUDE_ASM(itfBustupDrawExpression); // void itfBustupDrawExpression(itfBustupSlotWork *, __int16, int, float, float)
-INCLUDE_ASM(itfBustupDrawPartSprite); // void itfBustupDrawPartSprite(itfBustupSlotWork *, __int16, __int16, int, float, float)
-INCLUDE_ASM(itfBustupSetDimFlag); // void itfBustupSetDimFlag(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfBustupDrawSlot); // void itfBustupDrawSlot(itfBustupSlotWork *pSlot, __int64 flags)
-INCLUDE_ASM(itfMsgDrawFrameMask); // void itfMsgDrawFrameMask(_DWORD, itfMsgFrameRect *)
-INCLUDE_ASM(itfMsgBustupDrawSprite); // void itfMsgBustupDrawSprite(int a1, unsigned int a2, unsigned int *a3)
-INCLUDE_ASM(itfMsgDrawPolyOutline); // void itfMsgDrawPolyOutline(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7)
-INCLUDE_ASM(itfMsgBustupResetWork); // gfdTask *itfMsgBustupResetWork()
-INCLUDE_ASM(itfBustupTaskCreate); // __int64 itfBustupTaskCreate()
-INCLUDE_ASM(itfMsgBustupTaskUpdate); // __int64 itfMsgBustupTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(itfBustupTaskDestroy); // __int64 itfBustupTaskDestroy(gfdTask *)
-INCLUDE_ASM(itfBustupResourceClear); // void itfBustupResourceClear(itfBustupResource *)
-INCLUDE_ASM(itfBustupSlotsClear); // __int64 itfBustupSlotsClear(__int64 a1)
-INCLUDE_ASM(itfBustupSetDrawFlag); // void itfBustupSetDrawFlag(__int64 a1)
-INCLUDE_ASM(j_gfdTaskKill_1); // __int64 j_gfdTaskKill_1(gfdTask *a1)
-INCLUDE_ASM(itfBustupLoadRequest); // __int64 itfBustupLoadRequest(int, void *)
-INCLUDE_ASM(itfBustupReleaseTextures); // __int64 itfBustupReleaseTextures(int, void *)
-INCLUDE_ASM(itfBustupDrawFrameQuads); // __int64 itfBustupDrawFrameQuads()
-INCLUDE_ASM(itfBustupCalcLipFrame); // __int64 itfBustupCalcLipFrame(itfBustupLipWork *, int)
-INCLUDE_ASM(itfMsgBustupGetLipFrame); // __int64 itfMsgBustupGetLipFrame(__int64, itfBustupLipState *)
-INCLUDE_ASM(itfMsgBustupUpdateBlink); // __int64 itfMsgBustupUpdateBlink(itfBustupBlinkWork *, float)
-INCLUDE_ASM(itfBustupSetCaptureParams); // gfdTask *itfBustupSetCaptureParams(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfBustupTaskCheckLoaded); // __int64 itfBustupTaskCheckLoaded()
-INCLUDE_ASM(itfBustupShow); // __int64 itfBustupShow(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfBustupStartAnim); // __int64 itfBustupStartAnim(__int64 a1)
-INCLUDE_ASM(itfBustupVoiceSetMouthType); // gfdTask *itfBustupVoiceSetMouthType(int a1, _DWORD *a2)
-INCLUDE_ASM(itfBustupVoiceSlotClear); // void itfBustupVoiceSlotClear(__int64 a1)
-INCLUDE_ASM(itfBustupSetVisible); // gfdTask *itfBustupSetVisible(char a1)
-INCLUDE_ASM(itfBustupRemove); // __int64 itfBustupRemove(__int64 a1)
-INCLUDE_ASM(itfBustupChangeExpression); // void itfBustupChangeExpression(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfBustupResetFadeParam); // gfdTask *itfBustupResetFadeParam(int a1)
-INCLUDE_ASM(itfBustupSetMoveParam); // void itfBustupSetMoveParam(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfBustupSlotFlagClear); // gfdTask *itfBustupSlotFlagClear(int a1)
-INCLUDE_ASM(itfBustupInterpolateRect); // float *itfBustupInterpolateRect(itfBustupRect *, int, float)
-INCLUDE_ASM(itfBustupBuildOutlineQuad); // float itfBustupBuildOutlineQuad(fldQuad *, int, float)
-INCLUDE_ASM(itfBustupDrawAll); // void itfBustupDrawAll(__int64, itfBustupWork *)
-INCLUDE_ASM(itfBustupDrawCapture); // void itfBustupDrawCapture(itfBustupWork *)
-INCLUDE_ASM(itfBustupDrawQuadOutline); // void itfBustupDrawQuadOutline(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7)
-INCLUDE_ASM(itfBustupRequestHide); // __int64 itfBustupRequestHide(__int64 a1)
-INCLUDE_ASM(itfBustupStop); // __int64 itfBustupStop(__int64 a1)
-INCLUDE_ASM(itfBustupIsHideDone); // __int64 itfBustupIsHideDone(__int64 a1)
-INCLUDE_ASM(itfBustupSetEnable); // void itfBustupSetEnable(__int64 a1)
+INCLUDE_ASM(itfBustupParticleSpawn);
+INCLUDE_ASM(itfBustupWorkReset);
+INCLUDE_ASM(itfBustupFlagClear);
+INCLUDE_ASM(itfBustupSparkleUpdate);
+INCLUDE_ASM(itfBustupAnimUpdate);
+INCLUDE_ASM(itfBustupEffectDraw);
+INCLUDE_ASM(itfBustupDrawExpression);
+INCLUDE_ASM(itfBustupDrawPartSprite);
+INCLUDE_ASM(itfBustupSetDimFlag);
+INCLUDE_ASM(itfBustupDrawSlot);
+INCLUDE_ASM(itfMsgDrawFrameMask);
+INCLUDE_ASM(itfMsgBustupDrawSprite);
+INCLUDE_ASM(itfMsgDrawPolyOutline);
+INCLUDE_ASM(itfMsgBustupResetWork);
+INCLUDE_ASM(itfBustupTaskCreate);
+INCLUDE_ASM(itfMsgBustupTaskUpdate);
+INCLUDE_ASM(itfBustupTaskDestroy);
+INCLUDE_ASM(itfBustupResourceClear);
+INCLUDE_ASM(itfBustupSlotsClear);
+INCLUDE_ASM(itfBustupSetDrawFlag);
+INCLUDE_ASM(j_gfdTaskKill_1);
+INCLUDE_ASM(itfBustupLoadRequest);
+INCLUDE_ASM(itfBustupReleaseTextures);
+INCLUDE_ASM(itfBustupDrawFrameQuads);
+INCLUDE_ASM(itfBustupCalcLipFrame);
+INCLUDE_ASM(itfMsgBustupGetLipFrame);
+INCLUDE_ASM(itfMsgBustupUpdateBlink);
+INCLUDE_ASM(itfBustupSetCaptureParams);
+INCLUDE_ASM(itfBustupTaskCheckLoaded);
+INCLUDE_ASM(itfBustupShow);
+INCLUDE_ASM(itfBustupStartAnim);
+INCLUDE_ASM(itfBustupVoiceSetMouthType);
+INCLUDE_ASM(itfBustupVoiceSlotClear);
+INCLUDE_ASM(itfBustupSetVisible);
+INCLUDE_ASM(itfBustupRemove);
+INCLUDE_ASM(itfBustupChangeExpression);
+INCLUDE_ASM(itfBustupResetFadeParam);
+INCLUDE_ASM(itfBustupSetMoveParam);
+INCLUDE_ASM(itfBustupSlotFlagClear);
+INCLUDE_ASM(itfBustupInterpolateRect);
+INCLUDE_ASM(itfBustupBuildOutlineQuad);
+INCLUDE_ASM(itfBustupDrawAll);
+INCLUDE_ASM(itfBustupDrawCapture);
+INCLUDE_ASM(itfBustupDrawQuadOutline);
+INCLUDE_ASM(itfBustupRequestHide);
+INCLUDE_ASM(itfBustupStop);
+INCLUDE_ASM(itfBustupIsHideDone);
+INCLUDE_ASM(itfBustupSetEnable);

@@ -1,129 +1,131 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/RenderingDeviceContextDX11.h"
 
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::QueryResource(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZNK2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::QueryResource(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle33ImplDX11DeviceRenderingDispatcherC1Ev); // void hh::needle::ImplDX11DeviceRenderingDispatcher::ImplDX11DeviceRenderingDispatcher(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D1Ev); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::~RenderingDeviceContextDX11(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D0Ev); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::~RenderingDeviceContextDX11(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle13BufferSetDataEPmll); // void hh::needle::BufferSetData(_QWORD *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1125GetDynamicBufferAlignmentEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetDynamicBufferAlignment(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121AllocateDynamicBufferEl); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::AllocateDynamicBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119ResizeDynamicBufferEm); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ResizeDynamicBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117FreeDynamicBufferEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::FreeDynamicBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117SetDynamicBuffersEPjlPiPljli); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetDynamicBuffers(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int *, __int64, int *, __int64 *, unsigned int, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123AllocateTransientRegionEiiPm); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::AllocateTransientRegion(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, int, int, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1127AllocateTransientRegionPairEjiiPmS3_); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::AllocateTransientRegionPair(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, int, int, _QWORD *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123AllocateTransientMemoryEljjPl); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::AllocateTransientMemory(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, unsigned int, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle21AllocateVertexBuffersEP27needleDispatcherStaging_tagljjPl); // __int64 hh::needle::AllocateVertexBuffers(needleDispatcherStaging *, __int64, unsigned int, unsigned int, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113DrawTransientEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawTransient(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120DrawIndexedTransientEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawIndexedTransient(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120FlushTransientMemoryEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::FlushTransientMemory(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle22SetVertexBuffersDirectEP26needleAlignedAllocator_tag); // __int64 hh::needle::SetVertexBuffersDirect(needleAlignedAllocator *pAllocator)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116DrawUserVerticesElii); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawUserVertices(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, int, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123DrawUserIndexedVerticesEljlii); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawUserIndexedVertices(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, __int64, int, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111DrawIndexedEjjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawIndexed(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120DrawIndexedInstancedEjjjjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawIndexedInstanced(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121DrawInstancedIndirectEP28needleDrawIndirectBuffer_tagj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawInstancedIndirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleDrawIndirectBuffer *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1128DrawIndexedInstancedIndirectEP35needleDrawIndexedIndirectBuffer_tagj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawIndexedInstancedIndirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleDrawIndexedIndirectBuffer *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114DrawEjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Draw(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119GetDeviceCapabilityEi); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetDeviceCapability(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118DispatchEjjj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Dispatch(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115GetNativeBufferEP28needleNativeBufferObject_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetNativeBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleNativeBufferObject *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetVertexDeclarationEP33needleVertexDeclarationObject_taglili); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetVertexDeclaration(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleVertexDeclarationObject *, __int64, int, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116ResetShaderStateEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ResetShaderState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114GetDeviceStateEP23needleStateQueryOut_tag); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::GetDeviceState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119GetDeviceStateTableEPPl); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::GetDeviceStateTable(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64 **)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110ApplyStateEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ApplyState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearDirtyFlagsEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::ClearDirtyFlags(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116ApplyDeviceStateEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ApplyDeviceState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearBoundStateEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ClearBoundState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ResetBoundStateEv); // _QWORD *hh::needle::ImplDX11::RenderingDeviceContextDX11::ResetBoundState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116SetVertexBuffersEilj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetVertexBuffers(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetIndexBufferEPmj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetIndexBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, _QWORD *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1122SetVertexBuffersDirectEjPmS3_Plj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetVertexBuffersDirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, _QWORD *, _QWORD *, __int64 *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetPrimitiveTopologyEllc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetPrimitiveTopology(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, __int64, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1124SetConstantBuffersDirectEijPlS3_i); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetConstantBuffersDirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, int, unsigned int, __int64 *, __int64 *, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1122SetRegularBufferDirectEjjPmS3_j); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetRegularBufferDirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, _QWORD *, _QWORD *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117GetImplEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetImpl(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetImplAltEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetImplAlt(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114ApplyBindStateEP22needleBindStateRef_tag); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ApplyBindState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114ApplyDrawStateEP22needleDrawStateRef_tag); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ApplyDrawState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117OnResetEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::OnReset(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetBufferRangeEjjli); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetBufferRange(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetConstantDataElli); // __n128 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetConstantData(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121SetConstantDataDirectElli); // __n128 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetConstantDataDirect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetFlagMaskEli); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetFlagMask(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118SetRangeEll); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetRange(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetScissorRectElP20needleRenderArea_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetScissorRect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, needleRenderArea *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetViewportRectEllP20needleRenderArea_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetViewportRect(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, __int64, needleRenderArea *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetCullModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetCullMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetFillModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetFillMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetDepthModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetDepthMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetDepthFuncEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetDepthFunc(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetStencilModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetStencilMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetBlendModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetBlendMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetAlphaModeEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetAlphaMode(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetRenderStateEcchihcchcllccc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetRenderState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, char, unsigned __int8, int, unsigned __int8, char, char, unsigned __int8, char, __int64, __int64, char, char, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetDepthStencilStateEcchihcch); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetDepthStencilState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, char, unsigned __int8, int, unsigned __int8, char, char, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117SetColorWriteMaskEc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetColorWriteMask(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetBlendOpEcc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetBlendOp(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetBlendDescEP26needleBlendDescSetting_tagj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetBlendDesc(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleBlendDescSetting *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetWriteMaskEcccc); // unsigned __int64 *hh::needle::ImplDX11::RenderingDeviceContextDX11::SetWriteMask(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, char, char, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetWriteMaskExEccccccc); // unsigned __int64 *hh::needle::ImplDX11::RenderingDeviceContextDX11::SetWriteMaskEx(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, char, char, char, char, char, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ApplyBitMaskEcP21needleBitMaskPair_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::ApplyBitMask(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, char, needleBitMaskPair *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetBitMaskEP17needleBitMask_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetBitMask(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleBitMask *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114GetRenderStateEP28needleRenderStateOutPair_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetRenderState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleRenderStateOutPair *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1118SetShaderResourcesEPj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetShaderResources(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int *)
-INCLUDE_ASM(_ZN2hh6needle19RenderingDispatcher16GetPipelineStateEP22needleSortRecord80_tag); // __int64 hh::needle::RenderingDispatcher::GetPipelineState(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleSortRecord80 *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetSamplersEP22needleResourceList_tag); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetSamplers(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleResourceList *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetShaderResourcesExEPjP22needleResourceList_tag); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetShaderResourcesEx(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int *, needleResourceList *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetVertexBufferEP25needleVertexBufferRef_tagPj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetVertexBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleVertexBufferRef *, unsigned int *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetIndexBufferEP24needleIndexBufferRef_tagPj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetIndexBuffer(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleIndexBufferRef *, unsigned int *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetInputLayoutEP24needleInputLayoutRef_tagP22needleInputElement_tagj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetInputLayout(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleInputLayoutRef *, __int64 *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetPrimitiveTopologyEP22needlePrimitiveRef_tagjh); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetPrimitiveTopology(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needlePrimitiveRef *, unsigned int, unsigned __int8)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116SetRenderTargetsEP19needleTargetRef_tagP19needleTargetSet_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetRenderTargets(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleTargetRef *, needleTargetSet *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115FlushEv_0); // void _ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115FlushEv_0(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112DrawItemRefsEljPjljP20needleDrawParams_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawItemRefs(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, unsigned int *, __int64, unsigned int, needleDrawParams *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119DrawBatchEljlj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::DrawBatch(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, __int64, unsigned int)
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm);
+INCLUDE_ASM(_ZNK2hh6needle8ImplDX1126RenderingDeviceContextDX1113QueryResourceEm);
+INCLUDE_ASM(_ZN2hh6needle33ImplDX11DeviceRenderingDispatcherC1Ev);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D1Ev);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX11D0Ev);
+INCLUDE_ASM(_ZN2hh6needle13BufferSetDataEPmll);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1125GetDynamicBufferAlignmentEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121AllocateDynamicBufferEl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119ResizeDynamicBufferEm);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117FreeDynamicBufferEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117SetDynamicBuffersEPjlPiPljli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123AllocateTransientRegionEiiPm);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1127AllocateTransientRegionPairEjiiPmS3_);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123AllocateTransientMemoryEljjPl);
+INCLUDE_ASM(_ZN2hh6needle21AllocateVertexBuffersEP27needleDispatcherStaging_tagljjPl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113DrawTransientEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120DrawIndexedTransientEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120FlushTransientMemoryEv);
+INCLUDE_ASM(_ZN2hh6needle22SetVertexBuffersDirectEP26needleAlignedAllocator_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116DrawUserVerticesElii);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1123DrawUserIndexedVerticesEljlii);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111DrawIndexedEjjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120DrawIndexedInstancedEjjjjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121DrawInstancedIndirectEP28needleDrawIndirectBuffer_tagj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1128DrawIndexedInstancedIndirectEP35needleDrawIndexedIndirectBuffer_tagj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114DrawEjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119GetDeviceCapabilityEi);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118DispatchEjjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115GetNativeBufferEP28needleNativeBufferObject_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetVertexDeclarationEP33needleVertexDeclarationObject_taglili);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116ResetShaderStateEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114GetDeviceStateEP23needleStateQueryOut_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1119GetDeviceStateTableEPPl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110ApplyStateEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearDirtyFlagsEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116ApplyDeviceStateEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearBoundStateEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ResetBoundStateEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116SetVertexBuffersEilj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetIndexBufferEPmj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1122SetVertexBuffersDirectEjPmS3_Plj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetPrimitiveTopologyEllc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1124SetConstantBuffersDirectEijPlS3_i);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1122SetRegularBufferDirectEjjPmS3_j);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117GetImplEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetImplAltEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114ApplyBindStateEP22needleBindStateRef_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114ApplyDrawStateEP22needleDrawStateRef_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117OnResetEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetBufferRangeEjjli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetConstantDataElli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1121SetConstantDataDirectElli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetFlagMaskEli);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118SetRangeEll);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetScissorRectElP20needleRenderArea_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetViewportRectEllP20needleRenderArea_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetCullModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetFillModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetDepthModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetDepthFuncEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetStencilModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetBlendModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetAlphaModeEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetRenderStateEcchihcchcllccc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetDepthStencilStateEcchihcch);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1117SetColorWriteMaskEc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetBlendOpEcc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetBlendDescEP26needleBlendDescSetting_tagj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112SetWriteMaskEcccc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetWriteMaskExEccccccc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ApplyBitMaskEcP21needleBitMaskPair_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetBitMaskEP17needleBitMask_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114GetRenderStateEP28needleRenderStateOutPair_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1118SetShaderResourcesEPj);
+INCLUDE_ASM(_ZN2hh6needle19RenderingDispatcher16GetPipelineStateEP22needleSortRecord80_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111SetSamplersEP22needleResourceList_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetShaderResourcesExEPjP22needleResourceList_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115SetVertexBufferEP25needleVertexBufferRef_tagPj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetIndexBufferEP24needleIndexBufferRef_tagPj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114SetInputLayoutEP24needleInputLayoutRef_tagP22needleInputElement_tagj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1120SetPrimitiveTopologyEP22needlePrimitiveRef_tagjh);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1116SetRenderTargetsEP19needleTargetRef_tagP19needleTargetSet_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115FlushEv_0);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112DrawItemRefsEljPjljP20needleDrawParams_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119DrawBatchEljlj);
+
 s64 hh::needle::ImplDX11::RenderingDeviceContextDX11::IsReady()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110BeginFrameEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::BeginFrame(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118EndFrameEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::EndFrame(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117PresentEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Present(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118IsActiveEv); // bool hh::needle::ImplDX11::RenderingDeviceContextDX11::IsActive(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetStatusEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetStatus(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetEntriesElj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetEntries(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetEntriesElj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetEntries(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetRecordsElj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::SetRecords(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetRecordsElj); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetRecords(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetHandleEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetHandle(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112CreateBitmapEiP24needleResourceReader_tag); // _QWORD *hh::needle::ImplDX11::RenderingDeviceContextDX11::CreateBitmap(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, int, needleResourceReader *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114SyncEm); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Sync(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116AcceptEP23needleAcceptVisitor_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Accept(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleAcceptVisitor *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116AttachEPl); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Attach(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117GetPoolEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetPool(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114FindEPl); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Find(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116RemoveEPl); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Remove(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64 *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114BindEPlc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Bind(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, _QWORD *, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116IsIdleEl); // bool hh::needle::ImplDX11::RenderingDeviceContextDX11::IsIdle(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114LoadEljjlc); // bool hh::needle::ImplDX11::RenderingDeviceContextDX11::Load(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, unsigned int, __int64, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115ClearEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Clear(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116SubmitEljP19needleDrawRange_tagPvjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Submit(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, __int64, unsigned int, needleDrawRange *, needleResource *, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetParamsEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetParams(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111GetCapacityEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetCapacity(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118ShutdownEv); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::Shutdown(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114AcquireContextEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::AcquireContext(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112EndRenderingEv); // sub_1068590_ret_t *hh::needle::ImplDX11::RenderingDeviceContextDX11::EndRendering(needleRenderingDispatcherBase *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ReleaseResourceEP20needleReleaseArg_tag); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::ReleaseResource(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, needleReleaseCommandList *)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115FlushEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::Flush(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111ResetEngineEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::ResetEngine(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetTextureEjjP24needleTextureBinding_tagc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetTexture(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, needleTextureBinding *, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ClearTextureEjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ClearTexture(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetSamplerEjjP24needleSamplerBinding_tagc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetSampler(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, needleSamplerBinding *, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ClearSamplerEjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ClearSampler(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113SetFloatParamEjjPfc); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::SetFloatParam(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int, float *, char)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearFloatParamEjj); // void hh::needle::ImplDX11::RenderingDeviceContextDX11::ClearFloatParam(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118GetLimitEv); // __int64 hh::needle::ImplDX11::RenderingDeviceContextDX11::GetLimit(hh::needle::ImplDX11::RenderingDeviceContextDX11 *this)
+
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110BeginFrameEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118EndFrameEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117PresentEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118IsActiveEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetStatusEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetEntriesElj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetEntriesElj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetRecordsElj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110GetRecordsElj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetHandleEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112CreateBitmapEiP24needleResourceReader_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114SyncEm);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116AcceptEP23needleAcceptVisitor_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116AttachEPl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX117GetPoolEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114FindEPl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116RemoveEPl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114BindEPlc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116IsIdleEl);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX114LoadEljjlc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115ClearEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX116SubmitEljP19needleDrawRange_tagPvjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX119GetParamsEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111GetCapacityEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118ShutdownEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1114AcquireContextEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112EndRenderingEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ReleaseResourceEP20needleReleaseArg_tag);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX115FlushEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1111ResetEngineEv);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetTextureEjjP24needleTextureBinding_tagc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ClearTextureEjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1110SetSamplerEjjP24needleSamplerBinding_tagc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1112ClearSamplerEjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1113SetFloatParamEjjPfc);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX1115ClearFloatParamEjj);
+INCLUDE_ASM(_ZN2hh6needle8ImplDX1126RenderingDeviceContextDX118GetLimitEv);

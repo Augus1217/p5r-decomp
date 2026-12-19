@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/camp/cmpWidget.h"
 
-INCLUDE_ASM(cmpWidgetDrawCursorGlow); // void cmpWidgetDrawCursorGlow(cmpWidgetState *, float, float, float)
-INCLUDE_ASM(cmpWidgetDrawListRow); // void cmpWidgetDrawListRow(cmpWidgetState *, int, unsigned int, unsigned int, unsigned int, char, long double, long double, long double)
-INCLUDE_ASM(cmpWidgetDrawCursorGlowQuad); // void cmpWidgetDrawCursorGlowQuad(cmpWidgetState *, float, float, float)
-INCLUDE_ASM(cmpWidgetDrawRowMark); // void cmpWidgetDrawRowMark(cmpWidgetState *, int, unsigned int, float, float)
-INCLUDE_ASM(cmpWidgetDrawPanelBack); // __int64 cmpWidgetDrawPanelBack(__int64 a1, __int64 a2, __int64 a3, float a4, float a5)
-INCLUDE_ASM(cmpWidgetDrawTitleBanner); // __int64 cmpWidgetDrawTitleBanner(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5, float a6, float a7, double a8)
-INCLUDE_ASM(cmpWidgetDrawTwoDigitNumber); // __int64 cmpWidgetDrawTwoDigitNumber(int, unsigned int, float, float, float, float)
-INCLUDE_ASM(cmpWidgetQuadRotateDraw); // void cmpWidgetQuadRotateDraw(__int64, cmpQuadCoords *, cmpQuadCoords *, float, float, float, float, float, __int64)
-INCLUDE_ASM(cmpDrawMenuListItem); // void cmpDrawMenuListItem(cmpMenuListItemData *, unsigned int, unsigned int, unsigned int, unsigned __int8, char, float, float, float, float)
-INCLUDE_ASM(cmpWidgetUpdateSparkle); // void cmpWidgetUpdateSparkle(cmpWidgetState *)
-INCLUDE_ASM(cmpPersonaHelpPanelDraw); // void cmpPersonaHelpPanelDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, long double a5)
-INCLUDE_ASM(cmpPersonaCursorDraw); // void cmpPersonaCursorDraw(cmpWidgetState *)
-INCLUDE_ASM(cmpDrawWidgetHelp); // void cmpDrawWidgetHelp(cmpWidgetState *, __int16, __int16, unsigned int)
-INCLUDE_ASM(cmpCardEffectRandomize); // void cmpCardEffectRandomize(cmpWidgetState *)
-INCLUDE_ASM(cmpEffectSlotSpawn); // void cmpEffectSlotSpawn(cmpEffectSlotWork *, float, float, float)
-INCLUDE_ASM(cmpWidgetSlideTaskUpdate); // __int64 cmpWidgetSlideTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpWidgetSlideTaskDestroy); // __int64 cmpWidgetSlideTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmpWidgetEntryDraw); // void cmpWidgetEntryDraw(__int64, cmpWidgetEntry *)
-INCLUDE_ASM(cmpSlideTaskUpdate); // __int64 cmpSlideTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpTexWorkFree); // __int64 cmpTexWorkFree(gfdTask *)
-INCLUDE_ASM(cmpWidgetDraw); // void cmpWidgetDraw(__int64, cmpWidgetWork *)
-INCLUDE_ASM(cmpPersonaMouseMenuUpdate); // __int64 cmpPersonaMouseMenuUpdate(int *, _BYTE *, cmpPersonaMouseMenuWork *, cmpCommuMenuTaskWork *)
-INCLUDE_ASM(cmpMiscGetPersonaStatusMode); // __int64 cmpMiscGetPersonaStatusMode(__int64 defaultMode, __int64 state, __int64 owner)
-INCLUDE_ASM(cmpCommuMenuInputUpdate); // unsigned int *cmpCommuMenuInputUpdate(cmpPersonaMouseInput *, __int64)
+INCLUDE_ASM(cmpWidgetDrawCursorGlow);
+INCLUDE_ASM(cmpWidgetDrawListRow);
+INCLUDE_ASM(cmpWidgetDrawCursorGlowQuad);
+INCLUDE_ASM(cmpWidgetDrawRowMark);
+INCLUDE_ASM(cmpWidgetDrawPanelBack);
+INCLUDE_ASM(cmpWidgetDrawTitleBanner);
+INCLUDE_ASM(cmpWidgetDrawTwoDigitNumber);
+INCLUDE_ASM(cmpWidgetQuadRotateDraw);
+INCLUDE_ASM(cmpDrawMenuListItem);
+INCLUDE_ASM(cmpWidgetUpdateSparkle);
+INCLUDE_ASM(cmpPersonaHelpPanelDraw);
+INCLUDE_ASM(cmpPersonaCursorDraw);
+INCLUDE_ASM(cmpDrawWidgetHelp);
+INCLUDE_ASM(cmpCardEffectRandomize);
+INCLUDE_ASM(cmpEffectSlotSpawn);
+INCLUDE_ASM(cmpWidgetSlideTaskUpdate);
+INCLUDE_ASM(cmpWidgetSlideTaskDestroy);
+INCLUDE_ASM(cmpWidgetEntryDraw);
+INCLUDE_ASM(cmpSlideTaskUpdate);
+INCLUDE_ASM(cmpTexWorkFree);
+INCLUDE_ASM(cmpWidgetDraw);
+INCLUDE_ASM(cmpPersonaMouseMenuUpdate);
+INCLUDE_ASM(cmpMiscGetPersonaStatusMode);
+INCLUDE_ASM(cmpCommuMenuInputUpdate);

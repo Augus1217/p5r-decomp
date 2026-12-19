@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_MARUKI.h"
 
-INCLUDE_ASM(_ZN3btl4boss6MARUKI7IsReadyEv); // bool btl::boss::MARUKI::IsReady(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKID1Ev); // __int64 *btl::boss::MARUKI::~MARUKI(btlBossDestroyView *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKID0Ev); // void btl::boss::MARUKI::~MARUKI(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI10InitializeEPNS_7PackageE); // void btl::boss::MARUKI::Initialize(btl::boss::MARUKI *this, btl::Package *package)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI23CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::MARUKI::CreateFormationFilename(btl::boss::MARUKI *this, char *pBFLFname, btl::Package *package)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI5OrderEPNS_7PackageE); // __int64 btl::boss::MARUKI::Order(btl::boss::MARUKI *this, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI14PhaseBeginningEP32btlBossPhaseBeginningPackage_tag); // void btl::boss::MARUKI::PhaseBeginning(btl::boss::MARUKI *this, btlBossPhaseBeginningPackage *)
-INCLUDE_ASM(btlAICommandSetSlotValue); // __int64 btlAICommandSetSlotValue(__int64, btlAISelectAnchor *, int)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionPrepareElP21btlBossActionData_tag); // void btl::boss::MARUKI::ActionPrepare(btl::boss::MARUKI *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI9SortOrderElP19btlBossUnitList_tag); // __int64 btl::boss::MARUKI::SortOrder(btl::boss::MARUKI *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI11ShowEffectsEP28btlBossShowEffectPackage_tag); // void btl::boss::MARUKI::ShowEffects(btl::boss::MARUKI *this, btlBossShowEffectPackage *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionStandbyEv); // void btl::boss::MARUKI::ActionStandby(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionAIStartElP21btlBossActionData_tag); // __int64 btl::boss::MARUKI::ActionAIStart(btl::boss::MARUKI *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI20ActionAIStartDefaultEv); // __int64 btl::boss::MARUKI::ActionAIStartDefault(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI6UpdateEP24btlBossUpdatePackage_tagP24btlBossActionContext_tag); // void btl::boss::MARUKI::Update(btl::boss::MARUKI *this, btlBossUpdatePackage *, btlBossActionContext *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI12UpdateActionEv); // void btl::boss::MARUKI::UpdateAction(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionEndTurnEP25btlBossEndTurnPackage_tagP27btlBossEndTurnActionRef_tag); // void btl::boss::MARUKI::ActionEndTurn(btl::boss::MARUKI *, btlBossEndTurnPackage *, btlBossEndTurnActionRef *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI22ActionEndTurnIfFlaggedEv); // __int64 btl::boss::MARUKI::ActionEndTurnIfFlagged(btl::boss::MARUKI *this)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI11ResetActorsEP28btlBossResetActorPackage_tag); // void btl::boss::MARUKI::ResetActors(btl::boss::MARUKI *this, btlBossResetActorPackage *)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI30IsPersonaPreparationAppearanceEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // __int64 btl::boss::MARUKI::IsPersonaPreparationAppearance()
-INCLUDE_ASM(_ZN3btl4boss6MARUKI38IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagj); // __int64 btl::boss::MARUKI::IsSwitchToChantSkillExtensionAnimation(btl::boss::MARUKI *this, __int64, btlAISelectAnchor *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss6MARUKI31IsChangeSkillExtensionAnimationElP32btlBossChangeSkillAnimAction_tag); // __int64 btl::boss::MARUKI::IsChangeSkillExtensionAnimation(btl::boss::MARUKI *this, __int64, btlBossChangeSkillAnimAction *)
+INCLUDE_ASM(_ZN3btl4boss6MARUKI7IsReadyEv);
+INCLUDE_ASM(_ZN3btl4boss6MARUKID1Ev);
+INCLUDE_ASM(_ZN3btl4boss6MARUKID0Ev);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI5OrderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI14PhaseBeginningEP32btlBossPhaseBeginningPackage_tag);
+INCLUDE_ASM(btlAICommandSetSlotValue);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionPrepareElP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI9SortOrderElP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI11ShowEffectsEP28btlBossShowEffectPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionStandbyEv);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionAIStartElP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI20ActionAIStartDefaultEv);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI6UpdateEP24btlBossUpdatePackage_tagP24btlBossActionContext_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI12UpdateActionEv);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI13ActionEndTurnEP25btlBossEndTurnPackage_tagP27btlBossEndTurnActionRef_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI22ActionEndTurnIfFlaggedEv);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI11ResetActorsEP28btlBossResetActorPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI30IsPersonaPreparationAppearanceEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI38IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagj);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI31IsChangeSkillExtensionAnimationElP32btlBossChangeSkillAnimAction_tag);

@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/curl/connect.h"
 
-INCLUDE_ASM(Curl_timeleft); // __int64 Curl_timeleft(SessionHandle *, timeval *, bool)
-INCLUDE_ASM(Curl_persistconninfo); // void Curl_persistconninfo(struct connectdata *)
-INCLUDE_ASM(Curl_updateconninfo); // void Curl_updateconninfo(connectdata *, int)
-INCLUDE_ASM(Curl_addr2string); // __int64 Curl_addr2string(__int64 a1, char *a2, _QWORD *a3)
-INCLUDE_ASM(Curl_is_connected); // int Curl_is_connected(connectdata *, int, bool *)
-INCLUDE_ASM(Curl_trynextip); // __int64 Curl_trynextip(struct connectdata *a1, int a2, int a3)
-INCLUDE_ASM(Curl_verifyconnect); // bool Curl_verifyconnect(int a1, _DWORD *a2)
-INCLUDE_ASM(Curl_closesocket); // int Curl_closesocket(struct connectdata *, int)
-INCLUDE_ASM(Curl_connecthost); // int Curl_connecthost(connectdata *, Curl_dns_entry *)
-INCLUDE_ASM(singleipconnect); // int singleipconnect(struct connectdata *, const struct Curl_addrinfo *, int *)
-INCLUDE_ASM(Curl_getconnectinfo); // int Curl_getconnectinfo(struct Curl_easy *, struct connectdata **)
-INCLUDE_ASM(Curl_findConnById); // __int64 Curl_findConnById(__int64 a1, _QWORD *a2)
-INCLUDE_ASM(Curl_connalive); // bool Curl_connalive(struct connectdata *)
-INCLUDE_ASM(Curl_socket); // int Curl_socket(connectdata *, Curl_addrinfo *, Curl_sockaddr_ex *, int *)
-INCLUDE_ASM(Curl_conncontrol); // void Curl_conncontrol(struct connectdata *, int, const char *)
-INCLUDE_ASM(Curl_conn_data_pending); // bool Curl_conn_data_pending(struct connectdata *, int)
-INCLUDE_ASM(nosigpipe); // void nosigpipe(struct Curl_easy **a1, int a2)
+INCLUDE_ASM(Curl_timeleft);
+INCLUDE_ASM(Curl_persistconninfo);
+INCLUDE_ASM(Curl_updateconninfo);
+INCLUDE_ASM(Curl_addr2string);
+INCLUDE_ASM(Curl_is_connected);
+INCLUDE_ASM(Curl_trynextip);
+INCLUDE_ASM(Curl_verifyconnect);
+INCLUDE_ASM(Curl_closesocket);
+INCLUDE_ASM(Curl_connecthost);
+INCLUDE_ASM(singleipconnect);
+INCLUDE_ASM(Curl_getconnectinfo);
+INCLUDE_ASM(Curl_findConnById);
+INCLUDE_ASM(Curl_connalive);
+INCLUDE_ASM(Curl_socket);
+INCLUDE_ASM(Curl_conncontrol);
+INCLUDE_ASM(Curl_conn_data_pending);
+INCLUDE_ASM(nosigpipe);

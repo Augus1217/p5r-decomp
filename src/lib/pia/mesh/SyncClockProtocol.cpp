@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "lib/pia/mesh/SyncClockProtocol.h"
 
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolC1Ev); // void nn::pia::mesh::SyncClockProtocol::SyncClockProtocol(nn::pia::mesh::SyncClockProtocol *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolD1Ev); // void nn::pia::mesh::SyncClockProtocol::~SyncClockProtocol(nn::pia::mesh::SyncClockProtocol *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolD0Ev); // void nn::pia::mesh::SyncClockProtocol::~SyncClockProtocol(nn::pia::mesh::SyncClockProtocol *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol25StartupWithStationAddressEPm); // nn::pia::Result nn::pia::mesh::SyncClockProtocol::StartupWithStationAddress(__int64, _QWORD *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol7CleanupEv); // void nn::pia::transport::Protocol::Cleanup(nn::pia::transport::Protocol *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol8DispatchEv); // __int64 nn::pia::mesh::SyncClockProtocol::Dispatch(nn::pia::mesh::SyncClockProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol7RequestEv); // nn::pia::Result nn::pia::mesh::SyncClockProtocol::Request(nn::pia::mesh::SyncClockProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol15ProcessByClientEPKNS0_9transport21ProtocolMessageReaderE); // __int64 nn::pia::mesh::SyncClockProtocol::ProcessByClient(nn::pia::mesh::SyncClockProtocol *this, nn::pia::transport::ProtocolMessageReader *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol4Data11DeserializeEPKhj); // void __usercall nn::pia::mesh::SyncClockProtocol::Data::Deserialize(void *, nn::pia::mesh::SyncClockProtocol::Data *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol8ResponseEmm); // nn::pia::Result nn::pia::mesh::SyncClockProtocol::Response(nn::pia::mesh::SyncClockProtocol *this, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol19UpdateProtocolEventERKNS0_9transport13ProtocolEventE); // __int64 nn::pia::mesh::SyncClockProtocol::UpdateProtocolEvent(nn::pia::mesh::SyncClockProtocol *this, nn::pia::transport::ProtocolEvent *)
-INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol5TraceERKNS0_6common9TraceFlagE); // void nn::pia::mesh::SyncClockProtocol::Trace(nn::pia::mesh::SyncClockProtocol *, nn::pia::common::TraceFlag *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol12ReadBaseTimeEPmPjj); // nn::pia::Result nn::pia::mesh::SyncClockProtocol::ReadBaseTime(__int64, _QWORD *, _DWORD *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol14GetMessageSizeEv); // __int64 nn::pia::mesh::SyncClockProtocol::GetMessageSize()
-INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol20GetProtocolVersionNoEv); // __int64 nn::pia::mesh::SyncClockProtocol::GetProtocolVersionNo(nn::pia::mesh::SyncClockProtocol *)
-INCLUDE_ASM(j_j__ZdlPv_got_11); // __int64 j_j__ZdlPv_got_11(void *)
-INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol15GetBaseTimeSizeEv); // __int64 nn::pia::mesh::SyncClockProtocol::GetBaseTimeSize()
-INCLUDE_ASM(_ZN2nn3pia7session17MeshEventListener13DeleteStationEj); // __int64 nn::pia::session::MeshEventListener::DeleteStation(__int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common10ObjectBase4InitEv); // __int64 nn::pia::common::ObjectBase::Init(_QWORD *)
-INCLUDE_ASM(j__ZN2nn3pia9transport14NetworkFactoryD1Ev); // void j__ZN2nn3pia9transport14NetworkFactoryD1Ev(nn::pia::transport::NetworkFactory *)
-INCLUDE_ASM(_ZN2nn3pia9transport14NetworkFactory19IsProtocolSupportedEh); // __int64 nn::pia::transport::NetworkFactory::IsProtocolSupported(nn::pia::transport::NetworkFactory *this, unsigned __int8 protocol)
-INCLUDE_ASM(j__ZNK2nn3pia9transport14NetworkFactory19IsSupportedProtocolEh); // __int64 j__ZNK2nn3pia9transport14NetworkFactory19IsSupportedProtocolEh(nn::pia::transport::NetworkFactory *this, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol6CreateEPNS0_6common11HeapManagerE); // __int64 nn::pia::transport::Protocol::Create(nn::pia::common::HeapManager *heapManager)
-INCLUDE_ASM(_ZN2nn3pia9transport14NetworkFactory7DestroyEPv); // void *nn::pia::transport::NetworkFactory::Destroy(__int64, void *)
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolC1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolD1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocolD0Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol25StartupWithStationAddressEPm);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol8DispatchEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol7RequestEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol15ProcessByClientEPKNS0_9transport21ProtocolMessageReaderE);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol4Data11DeserializeEPKhj);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol8ResponseEmm);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol19UpdateProtocolEventERKNS0_9transport13ProtocolEventE);
+INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol5TraceERKNS0_6common9TraceFlagE);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol12ReadBaseTimeEPmPjj);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol14GetMessageSizeEv);
+INCLUDE_ASM(_ZNK2nn3pia4mesh17SyncClockProtocol20GetProtocolVersionNoEv);
+INCLUDE_ASM(j_j__ZdlPv_got_11);
+INCLUDE_ASM(_ZN2nn3pia4mesh17SyncClockProtocol15GetBaseTimeSizeEv);
+INCLUDE_ASM(_ZN2nn3pia7session17MeshEventListener13DeleteStationEj);
+INCLUDE_ASM(_ZN2nn3pia6common10ObjectBase4InitEv);
+INCLUDE_ASM(j__ZN2nn3pia9transport14NetworkFactoryD1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport14NetworkFactory19IsProtocolSupportedEh);
+INCLUDE_ASM(j__ZNK2nn3pia9transport14NetworkFactory19IsSupportedProtocolEh);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol6CreateEPNS0_6common11HeapManagerE);
+INCLUDE_ASM(_ZN2nn3pia9transport14NetworkFactory7DestroyEPv);

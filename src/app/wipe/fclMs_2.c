@@ -1,53 +1,53 @@
 #include "include_asm.h"
 #include "app/wipe/fclMs_2.h"
 
-INCLUDE_ASM(fclMsSelectViewCreateMain); // __int64 fclMsSelectViewCreateMain(fclMsSelectViewMainWork *)
-INCLUDE_ASM(fclMsSelectViewCreateCounted); // unsigned int *fclMsSelectViewCreateCounted(fclMsSelectViewMainWork *, int)
-INCLUDE_ASM(fclMsSelectViewCreateBindOnly); // unsigned int *fclMsSelectViewCreateBindOnly(fclMsSelectViewBindWork *)
-INCLUDE_ASM(fclMsSelectViewCreateRow2); // unsigned int *fclMsSelectViewCreateRow2(fclMsSelectViewRow2Work *)
-INCLUDE_ASM(fclMsSelectViewCreateSwitchRow); // unsigned int *fclMsSelectViewCreateSwitchRow(fclMsSelectViewSwitchWork *)
-INCLUDE_ASM(fclMsSelectViewCreateRow6); // unsigned int *fclMsSelectViewCreateRow6(fclMsSelectViewRow2Work *)
-INCLUDE_ASM(fclMementosShopStart); // __int64 fclMementosShopStart(gfdTask *)
-INCLUDE_ASM(fclMsProc); // __int64 fclMsProc(gfdTask *a1, long double a2)
-INCLUDE_ASM(fclMementosShopEnd); // _UNKNOWN **fclMementosShopEnd(gfdTask *)
-INCLUDE_ASM(fclMementosShopIsActive); // __int64 fclMementosShopIsActive()
-INCLUDE_ASM(fclMementosShopRequestEnd); // void fclMementosShopRequestEnd()
-INCLUDE_ASM(fclMsShopListRefresh); // __int64 fclMsShopListRefresh()
-INCLUDE_ASM(fclMsShopListUpdate); // __int64 fclMsShopListUpdate(_DWORD *, _DWORD *, fclMsShopListWork *)
-INCLUDE_ASM(fclMsShopStateUpdate); // float fclMsShopStateUpdate(unsigned int a1, unsigned __int8 a2, int a3, unsigned int a4, unsigned int a5, unsigned int a6, __int16 a7, sprWork_s *a8, float a9, float a10, long double a11, float a12, float a13, long double a14)
-INCLUDE_ASM(_ZN14gameWipeEffect11GetResourceEv); // __int64 gameWipeEffect::GetResource(gameWipeEffect *this)
-INCLUDE_ASM(fclMsPanelSetState); // void fclMsPanelSetState(fclMsPanelWork *, _QWORD)
-INCLUDE_ASM(fclMsPanelDraw); // int *fclMsPanelDraw(fclMsPanelDrawWork *, float)
-INCLUDE_ASM(fclMementosShopDraw); // void fclMementosShopDraw(__int64, fclMementosShopDrawWork *)
-INCLUDE_ASM(fclMsPanelStateInit); // __int64 fclMsPanelStateInit(__int64 a1, fclMsPanelStateFlags *)
-INCLUDE_ASM(fclMementosShopDrawOverlay); // __int64 fclMementosShopDrawOverlay(__int64, fclMementosShopOverlayWork *)
-INCLUDE_ASM(fclMementosShopAnimSetFree); // __int64 fclMementosShopAnimSetFree(fldPanelSearchObjAnimSet *)
-INCLUDE_ASM(fclMsAnimObjSetupSlide); // __int64 fclMsAnimObjSetupSlide(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclMsPanelAnimApplyEntry); // void fclMsPanelAnimApplyEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclMsPanelAnimInit); // utlListNodeWork_s *fclMsPanelAnimInit(utlListNodeWork_s *result, unsigned __int16 a2)
-INCLUDE_ASM(fclMsPanelAnimUpdate); // void fclMsPanelAnimUpdate(fclMsPanelObjectSet *, __int64)
-INCLUDE_ASM(fclMsPanelAnimReset); // utlListNodeWork_s *fclMsPanelAnimReset(fclMsPanelObjectSet *)
-INCLUDE_ASM(wpeWipeDraw); // void wpeWipeDraw(__int16 *a1)
-INCLUDE_ASM(fclMsPanelListRebuild); // void fclMsPanelListRebuild(int *, void *, void *, unsigned __int16)
-INCLUDE_ASM(fclMsPanelSlotAnimStart); // void fclMsPanelSlotAnimStart(fclMsPanelObjectSet *)
-INCLUDE_ASM(fclMsPanelSlotRefresh); // void fclMsPanelSlotRefresh(fclMsPanelObjectSet *)
-INCLUDE_ASM(fclMsPanelCursorAnimStart); // utlListNodeWork_s *fclMsPanelCursorAnimStart(fclMsPanelObjectSet *, unsigned __int16)
-INCLUDE_ASM(fclMsPanelHideSlots); // utlListNodeWork_s *fclMsPanelHideSlots(fclMsPanelObjectSet *)
-INCLUDE_ASM(fclMsPanelPriceUpdate); // void fclMsPanelPriceUpdate(fclMsPanelObjectSet *)
-INCLUDE_ASM(fclMsPanelSetLevel); // utlListNodeWork_s *fclMsPanelSetLevel(fclMsPanelObjectSet *, __int16)
-INCLUDE_ASM(fclMsPanelSetPage); // long double fclMsPanelSetPage(fclMsPanelPageWork *, unsigned __int16)
-INCLUDE_ASM(fclMsPanelSetSlide); // void fclMsPanelSetSlide(fclMsPanelSlideWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclMsPanelClearAnim); // void fclMsPanelClearAnim(fclMsPanelClearWork *, __int64 *, __int64, unsigned __int64, char *, signed __int64)
-INCLUDE_ASM(fclMsPanelAnimSet); // void fclMsPanelAnimSet(fclMsPanelClearWork *, __int64 *, __int64, unsigned __int64, fclMsPanelAnimTarget *)
-INCLUDE_ASM(fclMsPanelCursorSet); // void fclMsPanelCursorSet(fclMsPanelCursorWork *, __int64 *, char *, __int64, __int64, __int64, void *, __int64)
-INCLUDE_ASM(fclMsTabSelect); // utlListNodeWork_s *fclMsTabSelect(fclMsTabSelectWork *, __int16, unsigned __int16, __int16)
-INCLUDE_ASM(fclMsTabHighlightAnim); // __int64 fclMsTabHighlightAnim(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclMsPanelListReset); // __int64 fclMsPanelListReset(fclMsPanelPageWork *, int)
-INCLUDE_ASM(fclMsPanelInit); // __int64 fclMsPanelInit(fclMsPanelInitWork *)
-INCLUDE_ASM(fclMsPanelRelease); // void fclMsPanelRelease(unsigned int a1, int a2, unsigned int a3, unsigned __int8 a4, unsigned int a5, unsigned __int8 a6, unsigned __int16 a7, unsigned int a8, float a9, float a10, long double a11, sprWork_s *a12)
-INCLUDE_ASM(sprScreenSpriteDrawRotated); // float sprScreenSpriteDrawRotated(sprWork_s *, float, float, long double, float, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(fclMsPanelEnd); // __int64 fclMsPanelEnd(unsigned int, unsigned __int8, unsigned __int16, sprWork_s *, float, float)
-INCLUDE_ASM(fclPersonaSkillCardShopTaskStart); // __int64 fclPersonaSkillCardShopTaskStart()
-INCLUDE_ASM(fldSearchObjectUpdate); // __int64 fldSearchObjectUpdate(gfdTask *a1)
-INCLUDE_ASM(fldTaskFreeWork); // __int64 fldTaskFreeWork(gfdTask *)
-INCLUDE_ASM(fclPersonaSkillCardShopCheckRunning); // __int64 fclPersonaSkillCardShopCheckRunning()
+INCLUDE_ASM(fclMsSelectViewCreateMain);
+INCLUDE_ASM(fclMsSelectViewCreateCounted);
+INCLUDE_ASM(fclMsSelectViewCreateBindOnly);
+INCLUDE_ASM(fclMsSelectViewCreateRow2);
+INCLUDE_ASM(fclMsSelectViewCreateSwitchRow);
+INCLUDE_ASM(fclMsSelectViewCreateRow6);
+INCLUDE_ASM(fclMementosShopStart);
+INCLUDE_ASM(fclMsProc);
+INCLUDE_ASM(fclMementosShopEnd);
+INCLUDE_ASM(fclMementosShopIsActive);
+INCLUDE_ASM(fclMementosShopRequestEnd);
+INCLUDE_ASM(fclMsShopListRefresh);
+INCLUDE_ASM(fclMsShopListUpdate);
+INCLUDE_ASM(fclMsShopStateUpdate);
+INCLUDE_ASM(_ZN14gameWipeEffect11GetResourceEv);
+INCLUDE_ASM(fclMsPanelSetState);
+INCLUDE_ASM(fclMsPanelDraw);
+INCLUDE_ASM(fclMementosShopDraw);
+INCLUDE_ASM(fclMsPanelStateInit);
+INCLUDE_ASM(fclMementosShopDrawOverlay);
+INCLUDE_ASM(fclMementosShopAnimSetFree);
+INCLUDE_ASM(fclMsAnimObjSetupSlide);
+INCLUDE_ASM(fclMsPanelAnimApplyEntry);
+INCLUDE_ASM(fclMsPanelAnimInit);
+INCLUDE_ASM(fclMsPanelAnimUpdate);
+INCLUDE_ASM(fclMsPanelAnimReset);
+INCLUDE_ASM(wpeWipeDraw);
+INCLUDE_ASM(fclMsPanelListRebuild);
+INCLUDE_ASM(fclMsPanelSlotAnimStart);
+INCLUDE_ASM(fclMsPanelSlotRefresh);
+INCLUDE_ASM(fclMsPanelCursorAnimStart);
+INCLUDE_ASM(fclMsPanelHideSlots);
+INCLUDE_ASM(fclMsPanelPriceUpdate);
+INCLUDE_ASM(fclMsPanelSetLevel);
+INCLUDE_ASM(fclMsPanelSetPage);
+INCLUDE_ASM(fclMsPanelSetSlide);
+INCLUDE_ASM(fclMsPanelClearAnim);
+INCLUDE_ASM(fclMsPanelAnimSet);
+INCLUDE_ASM(fclMsPanelCursorSet);
+INCLUDE_ASM(fclMsTabSelect);
+INCLUDE_ASM(fclMsTabHighlightAnim);
+INCLUDE_ASM(fclMsPanelListReset);
+INCLUDE_ASM(fclMsPanelInit);
+INCLUDE_ASM(fclMsPanelRelease);
+INCLUDE_ASM(sprScreenSpriteDrawRotated);
+INCLUDE_ASM(fclMsPanelEnd);
+INCLUDE_ASM(fclPersonaSkillCardShopTaskStart);
+INCLUDE_ASM(fldSearchObjectUpdate);
+INCLUDE_ASM(fldTaskFreeWork);
+INCLUDE_ASM(fclPersonaSkillCardShopCheckRunning);

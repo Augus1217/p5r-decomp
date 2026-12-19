@@ -1,9 +1,9 @@
 #include "include_asm.h"
 #include "lib/cri/CriHnManager/cri_hn_manager.h"
 
-INCLUDE_ASM(criHnManager_CalculateWorkSize); // int criHnManager_CalculateWorkSize(int, int)
-INCLUDE_ASM(criHnManager_Create); // CriHnManagerObjTag *criHnManager_Create(int, int, void *, int)
-INCLUDE_ASM(criHnManager_Destroy); // void criHnManager_Destroy(CriHnManagerObjTag *)
-INCLUDE_ASM(criHnManager_AllocateHandle); // void *criHnManager_AllocateHandle(int *, _DWORD *)
-INCLUDE_ASM(criHnManager_FreeHandle); // __int64 criHnManager_FreeHandle(void *, int)
-INCLUDE_ASM(criHnManager_EnumHandles); // int *criHnManager_EnumHandles(void *, __int64, void *)
+INCLUDE_ASM(criHnManager_CalculateWorkSize);
+INCLUDE_ASM(criHnManager_Create);
+INCLUDE_ASM(criHnManager_Destroy);
+INCLUDE_ASM(criHnManager_AllocateHandle);
+INCLUDE_ASM(criHnManager_FreeHandle);
+INCLUDE_ASM(criHnManager_EnumHandles);

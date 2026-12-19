@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "app/field/fldEnv.h"
 
-INCLUDE_ASM(fldEnvCtrlRelease); // __int64 fldEnvCtrlRelease(gfdTask *)
-INCLUDE_ASM(monotoneUpdate); // __int64 monotoneUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldEnvSceneApply); // void fldEnvSceneApply(fldEnvScene *, char, float)
-INCLUDE_ASM(fldEnvReqChange); // __int64 fldEnvReqChange(gfdTask *, _QWORD, _QWORD, long double)
-INCLUDE_ASM(fldEnemyIsEnvSynced); // bool fldEnemyIsEnvSynced(gfdTask *a1)
-INCLUDE_ASM(CreateClipParam); // void CreateClipParam(gfdTask *a1, __int64 a2, long double a3)
-INCLUDE_ASM(fldEnvGetNowParam); // __n128 fldEnvGetNowParam(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBgLightUpdate); // __int64 fldBgLightUpdate(gfdTask *, _QWORD)
-INCLUDE_ASM(fldLocalCopyAlertColor); // __n128 fldLocalCopyAlertColor(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(setHDRCore); // __int64 setHDRCore(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldLocalCheckWorkFlagBit); // __int64 fldLocalCheckWorkFlagBit(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fldLocalCopyEnvParam); // __n128 fldLocalCopyEnvParam(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldEnvSetMonotone); // void fldEnvSetMonotone(gfdTask *id, char flag)
-INCLUDE_ASM(fldMainSetSearchEffect); // __int64 fldMainSetSearchEffect(gfdTask *result, char a2)
-INCLUDE_ASM(fldEnvCheckMonotone); // __int64 fldEnvCheckMonotone(gfdTask *a1)
-INCLUDE_ASM(fldBgLightGetFade); // float fldBgLightGetFade(gfdTask *a1)
-INCLUDE_ASM(fldEnemyStartEnvTask); // __int64 fldEnemyStartEnvTask(gfdTask *a1)
-INCLUDE_ASM(fldEnemyEnvUpdate); // __int64 fldEnemyEnvUpdate(gfdTask *a1, float a2)
+INCLUDE_ASM(fldEnvCtrlRelease);
+INCLUDE_ASM(monotoneUpdate);
+INCLUDE_ASM(fldEnvSceneApply);
+INCLUDE_ASM(fldEnvReqChange);
+INCLUDE_ASM(fldEnemyIsEnvSynced);
+INCLUDE_ASM(CreateClipParam);
+INCLUDE_ASM(fldEnvGetNowParam);
+INCLUDE_ASM(fldBgLightUpdate);
+INCLUDE_ASM(fldLocalCopyAlertColor);
+INCLUDE_ASM(setHDRCore);
+INCLUDE_ASM(fldLocalCheckWorkFlagBit);
+INCLUDE_ASM(fldLocalCopyEnvParam);
+INCLUDE_ASM(fldEnvSetMonotone);
+INCLUDE_ASM(fldMainSetSearchEffect);
+INCLUDE_ASM(fldEnvCheckMonotone);
+INCLUDE_ASM(fldBgLightGetFade);
+INCLUDE_ASM(fldEnemyStartEnvTask);
+INCLUDE_ASM(fldEnemyEnvUpdate);

@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/lips/fldEntry.h"
 
-INCLUDE_ASM(lpsSprDrawCenter); // void lpsSprDrawCenter(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(loadingIconInit); // __int64 loadingIconInit()
-INCLUDE_ASM(lpsLoadingIconUpdate); // __int64 lpsLoadingIconUpdate(__int64 a1, float a2, __int64 a3, char *a4, __int64 a5)
-INCLUDE_ASM(fldStubReturn); // __int64 fldStubReturn()
-INCLUDE_ASM(loadingIconShow); // __int64 loadingIconShow()
-INCLUDE_ASM(loadingIconShowDelayed); // void loadingIconShowDelayed()
-INCLUDE_ASM(loadingDelayUpdate); // __int64 loadingDelayUpdate(float a1)
-INCLUDE_ASM(loadingIconHide); // __int64 loadingIconHide()
-INCLUDE_ASM(fldLoadingDelayCancel); // __int64 fldLoadingDelayCancel()
-INCLUDE_ASM(fldLoadingIconInit); // void fldLoadingIconInit()
-INCLUDE_ASM(fldEntryButtonDraw); // void fldEntryButtonDraw(__int64, fldEntryButtonDraw_t *)
-INCLUDE_ASM(fldEntryButtonSpriteDraw); // void fldEntryButtonSpriteDraw(fldEntryButtonDraw_t *, float *, unsigned int, unsigned __int8, char)
-INCLUDE_ASM(fldEntryButtonShadowDraw); // void fldEntryButtonShadowDraw(void *, unsigned int, fldEntryPosition *, unsigned int, unsigned int, void (*a6)(__int64, _QWORD, float *, __int64, _QWORD, long double))
-INCLUDE_ASM(fldEntryCenterIconDraw); // void fldEntryCenterIconDraw(fldEntryCornerDraw *, long double, double, double, long double, double, double, long double, __int64, float *, unsigned int, unsigned __int8)
-INCLUDE_ASM(fldEntryCornerIconDraw); // void fldEntryCornerIconDraw(fldEntryCornerDraw *, unsigned int, float *, unsigned int, unsigned __int8, float)
-INCLUDE_ASM(fldEntryLabelIconDraw); // void fldEntryLabelIconDraw(fldEntryCornerDraw *, long double, double, double, long double, double, double, long double, __int64, float *, unsigned int, unsigned __int8)
-INCLUDE_ASM(fldEntryCursorSpriteDraw); // void fldEntryCursorSpriteDraw(fldEntryCornerDraw *, float, __int64, float *, int, unsigned __int8)
+INCLUDE_ASM(lpsSprDrawCenter);
+INCLUDE_ASM(loadingIconInit);
+INCLUDE_ASM(lpsLoadingIconUpdate);
+INCLUDE_ASM(fldStubReturn);
+INCLUDE_ASM(loadingIconShow);
+INCLUDE_ASM(loadingIconShowDelayed);
+INCLUDE_ASM(loadingDelayUpdate);
+INCLUDE_ASM(loadingIconHide);
+INCLUDE_ASM(fldLoadingDelayCancel);
+INCLUDE_ASM(fldLoadingIconInit);
+INCLUDE_ASM(fldEntryButtonDraw);
+INCLUDE_ASM(fldEntryButtonSpriteDraw);
+INCLUDE_ASM(fldEntryButtonShadowDraw);
+INCLUDE_ASM(fldEntryCenterIconDraw);
+INCLUDE_ASM(fldEntryCornerIconDraw);
+INCLUDE_ASM(fldEntryLabelIconDraw);
+INCLUDE_ASM(fldEntryCursorSpriteDraw);

@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "app/shared/fldBank.h"
 
-INCLUDE_ASM(shdParticleStep); // void shdParticleStep(shdParticleState *)
-INCLUDE_ASM(shdParticleBlendUpdate); // __int64 shdParticleBlendUpdate(shdParticleBlendState *)
-INCLUDE_ASM(shdCampEntryGetLayout); // void shdCampEntryGetLayout(shdSelectDrawState *, int, char, shdSelectWork *)
-INCLUDE_ASM(shdCampEntryDrawAll); // void shdCampEntryDrawAll(shdSelectDrawState *, float, float)
-INCLUDE_ASM(fldSelectGenericTaskUpdate); // __int64 fldSelectGenericTaskUpdate(gfdTask *)
-INCLUDE_ASM(fldSelectGenericTaskShutdown); // _UNKNOWN **fldSelectGenericTaskShutdown(gfdTask *)
-INCLUDE_ASM(fldBankMaskGetNthClearBit); // __int64 fldBankMaskGetNthClearBit(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldBankLabelDraw); // void fldBankLabelDraw(fldBankLabelDrawParam *, int, int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(fclBankManagerDrawLabel); // void fclBankManagerDrawLabel(itfBankManagerLabel *, int, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(fldBankMessageDraw); // void fldBankMessageDraw(fldBankMessageDrawParam *, unsigned int, unsigned __int8, float, float, double, long double)
-INCLUDE_ASM(gameSelectGenericUpdate); // __int64 gameSelectGenericUpdate(gfdTask *)
-INCLUDE_ASM(fldTaskFreeWorkAndBuffer); // __int64 fldTaskFreeWorkAndBuffer(gfdTask *)
-INCLUDE_ASM(cmpItemSelectProc); // __int64 cmpItemSelectProc(gfdTask *)
-INCLUDE_ASM(fldTaskFreeWorkAndKillChild); // __int64 fldTaskFreeWorkAndKillChild(gfdTask *)
-INCLUDE_ASM(fldBankItemDrawRotated); // __int64 fldBankItemDrawRotated(fldBankItemDrawParam *, int, unsigned int, unsigned __int8, float, float, long double, float)
-INCLUDE_ASM(fldScreenDrawDimFill); // __int64 fldScreenDrawDimFill(__int64 a1)
-INCLUDE_ASM(cmpButtonPromptDraw); // __int64 cmpButtonPromptDraw(__int64, cmpButtonPromptWork *)
-INCLUDE_ASM(shdTimerClear); // void shdTimerClear(shdTimerClearParam0 *)
+INCLUDE_ASM(shdParticleStep);
+INCLUDE_ASM(shdParticleBlendUpdate);
+INCLUDE_ASM(shdCampEntryGetLayout);
+INCLUDE_ASM(shdCampEntryDrawAll);
+INCLUDE_ASM(fldSelectGenericTaskUpdate);
+INCLUDE_ASM(fldSelectGenericTaskShutdown);
+INCLUDE_ASM(fldBankMaskGetNthClearBit);
+INCLUDE_ASM(fldBankLabelDraw);
+INCLUDE_ASM(fclBankManagerDrawLabel);
+INCLUDE_ASM(fldBankMessageDraw);
+INCLUDE_ASM(gameSelectGenericUpdate);
+INCLUDE_ASM(fldTaskFreeWorkAndBuffer);
+INCLUDE_ASM(cmpItemSelectProc);
+INCLUDE_ASM(fldTaskFreeWorkAndKillChild);
+INCLUDE_ASM(fldBankItemDrawRotated);
+INCLUDE_ASM(fldScreenDrawDimFill);
+INCLUDE_ASM(cmpButtonPromptDraw);
+INCLUDE_ASM(shdTimerClear);

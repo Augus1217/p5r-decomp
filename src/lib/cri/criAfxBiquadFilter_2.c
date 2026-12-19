@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/cri/criAfxBiquadFilter_2.h"
 
-INCLUDE_ASM(criAfxBiquadFilter_GetInterfaceWithVersion); // __int64 criAfxBiquadFilter_GetInterfaceWithVersion()
-INCLUDE_ASM(criAfxButterworthFilter_GetInterfaceWithVersion); // void *criAfxButterworthFilter_GetInterfaceWithVersion()
-INCLUDE_ASM(criAfxBiquadFilter_GetEffectName); // const char *criAfxBiquadFilter_GetEffectName()
-INCLUDE_ASM(criAfxButterworthFilter_GetEffectName); // const char *criAfxButterworthFilter_GetEffectName()
-INCLUDE_ASM(criAfxButterworthFilter_GetWorkSize); // __int64 criAfxButterworthFilter_GetWorkSize(_DWORD *)
-INCLUDE_ASM(criAfxBiquadFilter_GetWorkSize); // __int64 criAfxBiquadFilter_GetWorkSize(_DWORD *)
-INCLUDE_ASM(criAfxBiquadFilter_Create); // unsigned __int64 criAfxBiquadFilter_Create(int *, __int64, int)
-INCLUDE_ASM(criAfxBiquadFilter_UpdateParameter); // float criAfxBiquadFilter_UpdateParameter(__int64)
-INCLUDE_ASM(criAfxBiquadFilter_Init); // unsigned __int64 criAfxBiquadFilter_Init(_DWORD *config, __int64 work, int maxWorkSize)
-INCLUDE_ASM(criAfxBiquadFilter_UpdateCoefficient); // float criAfxBiquadFilter_UpdateCoefficient(__int64 filter)
-INCLUDE_ASM(criAfxBiquadFilter_NoOp); // void criAfxBiquadFilter_NoOp()
-INCLUDE_ASM(criAfxBiquadFilter_Destroy); // void criAfxBiquadFilter_Destroy()
-INCLUDE_ASM(criAfxBiquadFilter_ClearState); // void *criAfxBiquadFilter_ClearState(__int64)
-INCLUDE_ASM(criAfxBiquadFilter_Update); // __int64 criAfxBiquadFilter_Update(unsigned __int64, _BYTE *, _BYTE *, int, int, _DWORD *)
-INCLUDE_ASM(criAfxBiquadFilter_SetParameter); // __int64 criAfxBiquadFilter_SetParameter(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxBiquadFilter_GetParameter); // float criAfxBiquadFilter_GetParameter(__int64, unsigned int)
-INCLUDE_ASM(criAfxBiquadFilter_GetNumProcessChannels); // __int64 criAfxBiquadFilter_GetNumProcessChannels(unsigned __int64, _DWORD *, _DWORD *)
+INCLUDE_ASM(criAfxBiquadFilter_GetInterfaceWithVersion);
+INCLUDE_ASM(criAfxButterworthFilter_GetInterfaceWithVersion);
+INCLUDE_ASM(criAfxBiquadFilter_GetEffectName);
+INCLUDE_ASM(criAfxButterworthFilter_GetEffectName);
+INCLUDE_ASM(criAfxButterworthFilter_GetWorkSize);
+INCLUDE_ASM(criAfxBiquadFilter_GetWorkSize);
+INCLUDE_ASM(criAfxBiquadFilter_Create);
+INCLUDE_ASM(criAfxBiquadFilter_UpdateParameter);
+INCLUDE_ASM(criAfxBiquadFilter_Init);
+INCLUDE_ASM(criAfxBiquadFilter_UpdateCoefficient);
+INCLUDE_ASM(criAfxBiquadFilter_NoOp);
+INCLUDE_ASM(criAfxBiquadFilter_Destroy);
+INCLUDE_ASM(criAfxBiquadFilter_ClearState);
+INCLUDE_ASM(criAfxBiquadFilter_Update);
+INCLUDE_ASM(criAfxBiquadFilter_SetParameter);
+INCLUDE_ASM(criAfxBiquadFilter_GetParameter);
+INCLUDE_ASM(criAfxBiquadFilter_GetNumProcessChannels);

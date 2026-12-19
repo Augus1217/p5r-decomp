@@ -1,68 +1,68 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomStreamer/criatom_std_streamer.h"
 
-INCLUDE_ASM(criAtomStdStreamer_GetInterface); // CriAtomStreamerInterfaceTag *criAtomStdStreamer_GetInterface()
-INCLUDE_ASM(criAtomStdStreamer_Initialize); // void criAtomStdStreamer_Initialize()
-INCLUDE_ASM(criAtomStdStreamer_CalculateWorkSize); // int criAtomStdStreamer_CalculateWorkSize(CriAtomStreamerConfig *)
-INCLUDE_ASM(criAtomStdStreamer_CreateManaged); // CriAtomStdStreamerTag *criAtomStdStreamer_CreateManaged(int *config, void *heap, int size)
-INCLUDE_ASM(criManagedStdStreamer_Create); // CriAtomStdStreamerTag *criManagedStdStreamer_Create(CriAtomStdStreamerConfig *, void *, int)
-INCLUDE_ASM(criAtomStdStreamer_DestroyStreamer); // void criAtomStdStreamer_DestroyStreamer(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_Reset); // void criAtomStdStreamer_Reset(void *)
-INCLUDE_ASM(criAtomStdStreamer_SendPackets); // __int64 criAtomStdStreamer_SendPackets(CriAtomStdStreamerTag *streamer, __int64 target)
-INCLUDE_ASM(criAtomStdStreamer_Execute); // __int64 criAtomStdStreamer_Execute(__int64)
-INCLUDE_ASM(criAtomStdStreamer_SetFileInfo); // void criAtomStdStreamer_SetFileInfo(void *, CriAtomStreamerFileInfo *)
-INCLUDE_ASM(criAtomStdStreamer_SetCallback); // void criAtomStdStreamer_SetCallback(CriAtomStdStreamerTag *streamer, __int64 callback, __int64 userData)
-INCLUDE_ASM(criAtomStdStreamer_ResetBps); // void criAtomStdStreamer_ResetBps(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_RequestStop); // void criAtomStdStreamer_RequestStop(CriAtomStdStreamerTag *streamer, __int64 arg)
-INCLUDE_ASM(criAtomStdStreamer_Start); // void criAtomStdStreamer_Start(void *)
-INCLUDE_ASM(criAtomStdStreamer_ResetStatus); // void criAtomStdStreamer_ResetStatus(void **streamer)
-INCLUDE_ASM(criAtomStdStreamer_ResetStatusInternal); // __int64 criAtomStdStreamer_ResetStatusInternal(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_GetStatus); // int criAtomStdStreamer_GetStatus(void *)
-INCLUDE_ASM(criAtomStdStreamer_GetStatusInternal); // int criAtomStdStreamer_GetStatusInternal(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_GetManagedHandle); // CriStreamerTag *criAtomStdStreamer_GetManagedHandle(void *)
-INCLUDE_ASM(criAtomStdStreamer_GetDrainBps); // int criAtomStdStreamer_GetDrainBps(void *)
-INCLUDE_ASM(criAtomStdStreamer_GetRemainIbufSize); // int criAtomStdStreamer_GetRemainIbufSize(void *)
-INCLUDE_ASM(criAtomStdStreamer_CreateInternal); // _QWORD *criAtomStdStreamer_CreateInternal(int *, void *, int)
-INCLUDE_ASM(criAtomStdStreamer_DestroyInternal); // void criAtomStdStreamer_DestroyInternal(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_ForceStop); // void criAtomStdStreamer_ForceStop(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_ReleaseResources); // __int64 criAtomStdStreamer_ReleaseResources(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_GetBps); // float criAtomStdStreamer_GetBps(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_EnqueueFreeBlock); // void criAtomStdStreamer_EnqueueFreeBlock(void **streamer, __int64 block)
-INCLUDE_ASM(criAtomStdStreamer_GetBlock); // CriStmIbufBlockTag *criAtomStdStreamer_GetBlock(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_SortPackets); // __int64 criAtomStdStreamer_SortPackets(void *streamer)
-INCLUDE_ASM(criAtomStdStreamer_RegisterStreamingCacheId); // __int64 criAtomStdStreamer_RegisterStreamingCacheId(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomStdStreamer_RemoveStreamingCacheId); // unsigned int criAtomStdStreamer_RemoveStreamingCacheId(void *)
-INCLUDE_ASM(criAtomStdStreamer_GetCacheUnit); // __int64 criAtomStdStreamer_GetCacheUnit(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_SetupCacheUnit); // __int64 criAtomStdStreamer_SetupCacheUnit(CriAtomStdStreamerTag *streamer)
-INCLUDE_ASM(criAtomStdStreamer_GetStatusValue); // __int64 criAtomStdStreamer_GetStatusValue(__int64)
-INCLUDE_ASM(criAtomStdStreamer_GetReadSize); // __int64 criAtomStdStreamer_GetReadSize(__int64)
-INCLUDE_ASM(criAtomStdStreamer_GetBufferSize); // __int64 criAtomStdStreamer_GetBufferSize(__int64)
-INCLUDE_ASM(criAtomStdStreamer_GetBitRate); // __int64 criAtomStdStreamer_GetBitRate(__int64)
-INCLUDE_ASM(criAtomStdStreamer_GetBlockSize); // __int64 criAtomStdStreamer_GetBlockSize()
-INCLUDE_ASM(criAtomStdStreamer_Seek); // void criAtomStdStreamer_Seek(CriAtomStdStreamerTag *pStreamer, int a2)
-INCLUDE_ASM(criAtomStdStreamer_GetBusy); // __int64 criAtomStdStreamer_GetBusy(__int64)
-INCLUDE_ASM(criAtomStdStreamer_IsStopped); // bool criAtomStdStreamer_IsStopped(__int64)
-INCLUDE_ASM(criAtomStdStreamer_IsActive); // __int64 criAtomStdStreamer_IsActive(__int64)
-INCLUDE_ASM(criAtomStdStreamer_GetNullValue); // __int64 criAtomStdStreamer_GetNullValue()
-INCLUDE_ASM(criAtomStdStreamer_GetWorkSize); // __int64 criAtomStdStreamer_GetWorkSize()
-INCLUDE_ASM(criAtomStdStreamer_Create); // _QWORD *criAtomStdStreamer_Create(void *pHeap, int a2, int *pResult)
-INCLUDE_ASM(j_criAtomStdStreamer_DestroyInternal); // void j_criAtomStdStreamer_DestroyInternal(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_GetDefaultTable); // void *criAtomStdStreamer_GetDefaultTable()
-INCLUDE_ASM(criAtomStdStreamer_Nop); // void criAtomStdStreamer_Nop()
-INCLUDE_ASM(criAtomStdStreamer_executeProcessOpening); // void criAtomStdStreamer_executeProcessOpening(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_executeProcessClosing); // __int64 criAtomStdStreamer_executeProcessClosing(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_executeProcessBuffering); // void criAtomStdStreamer_executeProcessBuffering(__int64)
-INCLUDE_ASM(criAtomStdStreamer_UpdateState); // void criAtomStdStreamer_UpdateState(CriAtomStdStreamerTag *pStreamer)
-INCLUDE_ASM(criAtomStdStreamer_ProcessStop); // void criAtomStdStreamer_ProcessStop(CriAtomStdStreamerTag *pStreamer)
-INCLUDE_ASM(criAtomStdStreamer_ProcessRead); // __int64 criAtomStdStreamer_ProcessRead(CriAtomStdStreamerTag *pStreamer)
-INCLUDE_ASM(criAtomStdStreamer_executeProcessStopping); // void criAtomStdStreamer_executeProcessStopping(__int64)
-INCLUDE_ASM(criAtomStdStreamer_ProcessClose); // void criAtomStdStreamer_ProcessClose(CriAtomStdStreamerTag *pStreamer)
-INCLUDE_ASM(criAtomStdStreamer_executeProcessReading); // void criAtomStdStreamer_executeProcessReading(__int64)
-INCLUDE_ASM(criAtomStdStreamer_Nop_0); // void criAtomStdStreamer_Nop_0()
-INCLUDE_ASM(criAtomStdStreamer_Stop); // void criAtomStdStreamer_Stop()
-INCLUDE_ASM(criAtomStdStreamer_UpdateBuffer); // void criAtomStdStreamer_UpdateBuffer(CriAtomStdStreamerTag *)
-INCLUDE_ASM(criAtomStdStreamer_completeClose); // __int64 criAtomStdStreamer_completeClose(__int64)
-INCLUDE_ASM(criAtomStdStreamer_StartRead); // void criAtomStdStreamer_StartRead(__int64)
-INCLUDE_ASM(criAtomStdStreamer_ReadEnd); // void criAtomStdStreamer_ReadEnd(__int64)
-INCLUDE_ASM(criAtom_CalculateWorkSize_0); // __int64 criAtom_CalculateWorkSize_0()
-INCLUDE_ASM(criAtom_InitializeStreamerManager); // void criAtom_InitializeStreamerManager(void *, int)
+INCLUDE_ASM(criAtomStdStreamer_GetInterface);
+INCLUDE_ASM(criAtomStdStreamer_Initialize);
+INCLUDE_ASM(criAtomStdStreamer_CalculateWorkSize);
+INCLUDE_ASM(criAtomStdStreamer_CreateManaged);
+INCLUDE_ASM(criManagedStdStreamer_Create);
+INCLUDE_ASM(criAtomStdStreamer_DestroyStreamer);
+INCLUDE_ASM(criAtomStdStreamer_Reset);
+INCLUDE_ASM(criAtomStdStreamer_SendPackets);
+INCLUDE_ASM(criAtomStdStreamer_Execute);
+INCLUDE_ASM(criAtomStdStreamer_SetFileInfo);
+INCLUDE_ASM(criAtomStdStreamer_SetCallback);
+INCLUDE_ASM(criAtomStdStreamer_ResetBps);
+INCLUDE_ASM(criAtomStdStreamer_RequestStop);
+INCLUDE_ASM(criAtomStdStreamer_Start);
+INCLUDE_ASM(criAtomStdStreamer_ResetStatus);
+INCLUDE_ASM(criAtomStdStreamer_ResetStatusInternal);
+INCLUDE_ASM(criAtomStdStreamer_GetStatus);
+INCLUDE_ASM(criAtomStdStreamer_GetStatusInternal);
+INCLUDE_ASM(criAtomStdStreamer_GetManagedHandle);
+INCLUDE_ASM(criAtomStdStreamer_GetDrainBps);
+INCLUDE_ASM(criAtomStdStreamer_GetRemainIbufSize);
+INCLUDE_ASM(criAtomStdStreamer_CreateInternal);
+INCLUDE_ASM(criAtomStdStreamer_DestroyInternal);
+INCLUDE_ASM(criAtomStdStreamer_ForceStop);
+INCLUDE_ASM(criAtomStdStreamer_ReleaseResources);
+INCLUDE_ASM(criAtomStdStreamer_GetBps);
+INCLUDE_ASM(criAtomStdStreamer_EnqueueFreeBlock);
+INCLUDE_ASM(criAtomStdStreamer_GetBlock);
+INCLUDE_ASM(criAtomStdStreamer_SortPackets);
+INCLUDE_ASM(criAtomStdStreamer_RegisterStreamingCacheId);
+INCLUDE_ASM(criAtomStdStreamer_RemoveStreamingCacheId);
+INCLUDE_ASM(criAtomStdStreamer_GetCacheUnit);
+INCLUDE_ASM(criAtomStdStreamer_SetupCacheUnit);
+INCLUDE_ASM(criAtomStdStreamer_GetStatusValue);
+INCLUDE_ASM(criAtomStdStreamer_GetReadSize);
+INCLUDE_ASM(criAtomStdStreamer_GetBufferSize);
+INCLUDE_ASM(criAtomStdStreamer_GetBitRate);
+INCLUDE_ASM(criAtomStdStreamer_GetBlockSize);
+INCLUDE_ASM(criAtomStdStreamer_Seek);
+INCLUDE_ASM(criAtomStdStreamer_GetBusy);
+INCLUDE_ASM(criAtomStdStreamer_IsStopped);
+INCLUDE_ASM(criAtomStdStreamer_IsActive);
+INCLUDE_ASM(criAtomStdStreamer_GetNullValue);
+INCLUDE_ASM(criAtomStdStreamer_GetWorkSize);
+INCLUDE_ASM(criAtomStdStreamer_Create);
+INCLUDE_ASM(j_criAtomStdStreamer_DestroyInternal);
+INCLUDE_ASM(criAtomStdStreamer_GetDefaultTable);
+INCLUDE_ASM(criAtomStdStreamer_Nop);
+INCLUDE_ASM(criAtomStdStreamer_executeProcessOpening);
+INCLUDE_ASM(criAtomStdStreamer_executeProcessClosing);
+INCLUDE_ASM(criAtomStdStreamer_executeProcessBuffering);
+INCLUDE_ASM(criAtomStdStreamer_UpdateState);
+INCLUDE_ASM(criAtomStdStreamer_ProcessStop);
+INCLUDE_ASM(criAtomStdStreamer_ProcessRead);
+INCLUDE_ASM(criAtomStdStreamer_executeProcessStopping);
+INCLUDE_ASM(criAtomStdStreamer_ProcessClose);
+INCLUDE_ASM(criAtomStdStreamer_executeProcessReading);
+INCLUDE_ASM(criAtomStdStreamer_Nop_0);
+INCLUDE_ASM(criAtomStdStreamer_Stop);
+INCLUDE_ASM(criAtomStdStreamer_UpdateBuffer);
+INCLUDE_ASM(criAtomStdStreamer_completeClose);
+INCLUDE_ASM(criAtomStdStreamer_StartRead);
+INCLUDE_ASM(criAtomStdStreamer_ReadEnd);
+INCLUDE_ASM(criAtom_CalculateWorkSize_0);
+INCLUDE_ASM(criAtom_InitializeStreamerManager);

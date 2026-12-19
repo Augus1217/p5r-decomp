@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/event/evtDraw.h"
 
-INCLUDE_ASM(evtReadIconStart); // __int64 evtReadIconStart()
-INCLUDE_ASM(evtReadIconUpdate); // __int64 evtReadIconUpdate(gfdTask *)
-INCLUDE_ASM(gameFreeWorkDataA); // __int64 gameFreeWorkDataA(gfdTask *)
-INCLUDE_ASM(evtDrawDialUpdate); // __int64 evtDrawDialUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(evtFreeWorkDataA); // __int64 evtFreeWorkDataA(gfdTask *)
-INCLUDE_ASM(evtDialArgRandomize); // void evtDialArgRandomize(evtDialRandomLayout *)
-INCLUDE_ASM(evtDrawDialRefresh); // gfdTask *evtDrawDialRefresh(void)
-INCLUDE_ASM(evtCreateSysSaveTaskStart); // __int64 evtCreateSysSaveTaskStart(gfdTask *)
-INCLUDE_ASM(evtSaveMenuUpdate); // __int64 evtSaveMenuUpdate(gfdTask *a1)
-INCLUDE_ASM(evtDestroyPanelSearchWork); // __int64 evtDestroyPanelSearchWork(gfdTask *)
-INCLUDE_ASM(evtMenuSetState); // utlListNodeWork_s *evtMenuSetState(utlListNodeWork_s *node, unsigned __int16 state)
-INCLUDE_ASM(evtPanelWaitDone); // bool evtPanelWaitDone(evtPanelWaitAnimList *)
-INCLUDE_ASM(evtDrawPanelSearch); // __int64 evtDrawPanelSearch(__int64, evtSearchPanelDraw *)
-INCLUDE_ASM(evtPanelAnimRandomize); // utlListWork_s **evtPanelAnimRandomize(utlListWork_s **, float, float)
-INCLUDE_ASM(evtEndDrawDial); // __int64 evtEndDrawDial(gfdTask *)
-INCLUDE_ASM(appStorageTaskPoll); // __int64 appStorageTaskPoll(appStorageTaskPollTask *)
-INCLUDE_ASM(evtFreeBuffer48); // void evtFreeBuffer48(evtBufferOwner *)
-INCLUDE_ASM(evtDrawDial); // void evtDrawDial(__int64, evtDialDraw *)
-INCLUDE_ASM(evtRandRange); // int evtRandRange(int min, int max)
+INCLUDE_ASM(evtReadIconStart);
+INCLUDE_ASM(evtReadIconUpdate);
+INCLUDE_ASM(gameFreeWorkDataA);
+INCLUDE_ASM(evtDrawDialUpdate);
+INCLUDE_ASM(evtFreeWorkDataA);
+INCLUDE_ASM(evtDialArgRandomize);
+INCLUDE_ASM(evtDrawDialRefresh);
+INCLUDE_ASM(evtCreateSysSaveTaskStart);
+INCLUDE_ASM(evtSaveMenuUpdate);
+INCLUDE_ASM(evtDestroyPanelSearchWork);
+INCLUDE_ASM(evtMenuSetState);
+INCLUDE_ASM(evtPanelWaitDone);
+INCLUDE_ASM(evtDrawPanelSearch);
+INCLUDE_ASM(evtPanelAnimRandomize);
+INCLUDE_ASM(evtEndDrawDial);
+INCLUDE_ASM(appStorageTaskPoll);
+INCLUDE_ASM(evtFreeBuffer48);
+INCLUDE_ASM(evtDrawDial);
+INCLUDE_ASM(evtRandRange);

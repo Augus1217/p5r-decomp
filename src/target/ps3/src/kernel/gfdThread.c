@@ -1,15 +1,15 @@
 #include "include_asm.h"
 #include "target/ps3/src/kernel/gfdThread.h"
 
-INCLUDE_ASM(gfdThreadCreateEx); // __int64 gfdThreadCreateEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(gfdThJobRunCallback); // __int64 gfdThJobRunCallback(gfdThJobCallback *)
-INCLUDE_ASM(gfdThreadRelease); // void gfdThreadRelease(gfdThreadObject *)
-INCLUDE_ASM(gfdThreadResume); // void gfdThreadResume(gfdThreadState *)
-INCLUDE_ASM(gfdThreadJoin); // __int64 gfdThreadJoin()
-INCLUDE_ASM(gfdThreadSetProcessor); // __int64 gfdThreadSetProcessor(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdSleep); // void gfdSleep(int us)
-INCLUDE_ASM(gfdYield); // void gfdYield()
-INCLUDE_ASM(gfdIsMainThread); // __int64 gfdIsMainThread()
-INCLUDE_ASM(gfdThreadSetMainThread); // __int64 gfdThreadSetMainThread()
-INCLUDE_ASM(gfdScanIdentifier); // _BYTE *gfdScanIdentifier(gameScanner *, _BYTE *)
-INCLUDE_ASM(needleXmlScannerDecodeText); // __int64 needleXmlScannerDecodeText(gameScanner *)
+INCLUDE_ASM(gfdThreadCreateEx);
+INCLUDE_ASM(gfdThJobRunCallback);
+INCLUDE_ASM(gfdThreadRelease);
+INCLUDE_ASM(gfdThreadResume);
+INCLUDE_ASM(gfdThreadJoin);
+INCLUDE_ASM(gfdThreadSetProcessor);
+INCLUDE_ASM(gfdSleep);
+INCLUDE_ASM(gfdYield);
+INCLUDE_ASM(gfdIsMainThread);
+INCLUDE_ASM(gfdThreadSetMainThread);
+INCLUDE_ASM(gfdScanIdentifier);
+INCLUDE_ASM(needleXmlScannerDecodeText);

@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBattle.h"
 
-INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE); // void btlBossBattle::SetupBattle(btlBossBattle *this, btl::Package *a2)
-INCLUDE_ASM(_ZN13btlBossBattle13IsInitializedEv); // __int64 btlBossBattle::IsInitialized(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle10InitializeEP18btlBossInitArg_tag); // void btlBossBattle::Initialize(btlBossBattle *this, btlBossInitParam *)
-INCLUDE_ASM(_ZN13btlBossBattle9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag); // __int64 btlBossBattle::SortOrder(btl::Boss *, btl::Package *, btlBossUnitList *)
-INCLUDE_ASM(_ZN13btlBossBattle8OnUpdateEv); // void btlBossBattle::OnUpdate(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle15BuildTargetListElP21btlBossActionData_tag); // void btlBossBattle::BuildTargetList(btlBossBattle *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN13btlBossBattle14HasValidTargetElP21btlAISelectAnchor_tag); // __int64 btlBossBattle::HasValidTarget(btlBossBattle *this, __int64, btlAISelectAnchor *)
-INCLUDE_ASM(_ZN13btlBossBattle13IsTargetValidEv); // bool btlBossBattle::IsTargetValid(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle12ClearTargetsEv); // void btlBossBattle::ClearTargets(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle13GetTargetRateEv); // double btlBossBattle::GetTargetRate(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle7OnResetEv); // void btlBossBattle::OnReset(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle14AddTargetFlagsElP23btlBossFlagQueryArg_tagj); // __int64 btlBossBattle::AddTargetFlags(btlBossBattle *this, __int64, btlBossFlagQueryRequest *, unsigned int)
-INCLUDE_ASM(_ZN13btlBossBattle14GetTargetCountEv); // __int64 btlBossBattle::GetTargetCount(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle14GetTargetLimitEv); // __int64 btlBossBattle::GetTargetLimit(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle13IsEnemyTargetEP25btlBossTargetQueryArg_tag); // __int64 btlBossBattle::IsEnemyTarget(btlBossBattle *this, btlBossEnemyTargetRequest *)
-INCLUDE_ASM(_ZN13btlBossBattle17GetTargetPriorityElP25btlBossResultQueryArg_tag); // __int64 btlBossBattle::GetTargetPriority(btlBossBattle *this, __int64, btlBossTargetPriorityRequest *)
-INCLUDE_ASM(_ZN13btlBossBattle17PlayEventCutsceneEP22btlBossCutsceneArg_tag); // void btlBossBattle::PlayEventCutscene(btlBossBattle *this, btlBossCutsceneRequest *arg)
-INCLUDE_ASM(_ZN13btlBossBattle10OnDefeatedEv); // __int64 btlBossBattle::OnDefeated(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv); // __int64 btlBossBattle::HideModel(btlBossBattle *this)
-INCLUDE_ASM(_ZN13btlBossBattle11MatchTargetEP19btlBossMatchArg_tag); // bool btlBossBattle::MatchTarget(btlBossBattle *this, btlBossMatchTargetList *)
-INCLUDE_ASM(_ZN13btlBossBattleD0Ev); // void btlBossBattle::~btlBossBattle(btlBossCleanupObject *)
-INCLUDE_ASM(_ZN13btlBossBattle15GetTargetResultEv); // __int64 btlBossBattle::GetTargetResult(btlBossBattle *this)
+INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE);
+INCLUDE_ASM(_ZN13btlBossBattle13IsInitializedEv);
+INCLUDE_ASM(_ZN13btlBossBattle10InitializeEP18btlBossInitArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattle9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN13btlBossBattle8OnUpdateEv);
+INCLUDE_ASM(_ZN13btlBossBattle15BuildTargetListElP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN13btlBossBattle14HasValidTargetElP21btlAISelectAnchor_tag);
+INCLUDE_ASM(_ZN13btlBossBattle13IsTargetValidEv);
+INCLUDE_ASM(_ZN13btlBossBattle12ClearTargetsEv);
+INCLUDE_ASM(_ZN13btlBossBattle13GetTargetRateEv);
+INCLUDE_ASM(_ZN13btlBossBattle7OnResetEv);
+INCLUDE_ASM(_ZN13btlBossBattle14AddTargetFlagsElP23btlBossFlagQueryArg_tagj);
+INCLUDE_ASM(_ZN13btlBossBattle14GetTargetCountEv);
+INCLUDE_ASM(_ZN13btlBossBattle14GetTargetLimitEv);
+INCLUDE_ASM(_ZN13btlBossBattle13IsEnemyTargetEP25btlBossTargetQueryArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattle17GetTargetPriorityElP25btlBossResultQueryArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattle17PlayEventCutsceneEP22btlBossCutsceneArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattle10OnDefeatedEv);
+INCLUDE_ASM(_ZN13btlBossBattle9HideModelEv);
+INCLUDE_ASM(_ZN13btlBossBattle11MatchTargetEP19btlBossMatchArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattleD0Ev);
+INCLUDE_ASM(_ZN13btlBossBattle15GetTargetResultEv);

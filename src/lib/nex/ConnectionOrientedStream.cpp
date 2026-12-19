@@ -1,31 +1,31 @@
 #include "include_asm.h"
 #include "lib/nex/ConnectionOrientedStream.h"
 
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamC2ENS0_6Stream4TypeEPNS0_13RootTransportE); // void nn::nex::ConnectionOrientedStream::ConnectionOrientedStream(nn::nex::ConnectionOrientedStream *this, nn::nex::Stream::Type, nn::nex::RootTransport *)
-INCLUDE_ASM(_ZN2nn3nex6StreamC2ENS1_4TypeE); // void nn::nex::Stream::Stream(nn::nex::Stream *this, nn::nex::Stream::Type)
-INCLUDE_ASM(_ZN2nn3nex7Network15AcquireInstanceEv); // _QWORD nn::nex::Network::AcquireInstance(nn::nex::Network *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamD1Ev); // void nn::nex::ConnectionOrientedStream::~ConnectionOrientedStream(nn::nex::ConnectionOrientedStream *)
-INCLUDE_ASM(_ZN2nn3nex7Network15ReleaseInstanceEv); // _QWORD nn::nex::Network::ReleaseInstance(nn::nex::Network *this)
-INCLUDE_ASM(_ZN2nn3nex6StreamD1Ev); // void nn::nex::Stream::~Stream(nn::nex::Stream *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamD0Ev); // void nn::nex::ConnectionOrientedStream::~ConnectionOrientedStream(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream10InitializeEv); // nn::nex::qResult nn::nex::ConnectionOrientedStream::Initialize(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream8TeardownEv); // nn::nex::qResult nn::nex::ConnectionOrientedStream::Teardown(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream11StartListenEhPh); // __int64 nn::nex::ConnectionOrientedStream::StartListen(nn::nex::ConnectionOrientedStream *, unsigned __int8, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream10StopListenEv); // __int64 nn::nex::ConnectionOrientedStream::StopListen(nn::nex::ConnectionOrientedStream *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddPIDEndPointAssociationEmPNS0_8EndPointE); // __int64 nn::nex::ConnectionOrientedStream::AddPIDEndPointAssociation(nn::nex::ConnectionOrientedStream *this, unsigned __int64, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemovePIDEndPointAssociationEmPNS0_8EndPointE); // __int64 nn::nex::ConnectionOrientedStream::RemovePIDEndPointAssociation(nn::nex::ConnectionOrientedStream *this, unsigned __int64, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByPIDEm); // __int64 nn::nex::ConnectionOrientedStream::FindEndPointByPID(nn::nex::ConnectionOrientedStream *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddCIDEndPointAssociationEjPNS0_8EndPointE); // __int64 nn::nex::ConnectionOrientedStream::AddCIDEndPointAssociation(nn::nex::ConnectionOrientedStream *this, unsigned int, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemoveCIDEndPointAssociationEjPNS0_8EndPointE); // __int64 nn::nex::ConnectionOrientedStream::RemoveCIDEndPointAssociation(nn::nex::ConnectionOrientedStream *this, unsigned int, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByCIDEj); // __int64 nn::nex::ConnectionOrientedStream::FindEndPointByCID(nn::nex::ConnectionOrientedStream *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex24ConnectionOrientedStream19GetAllConnectionIDsEv); // ReturnBuffer24 nn::nex::ConnectionOrientedStream::GetAllConnectionIDs(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17GetEndPointNumberEv); // __int64 nn::nex::ConnectionOrientedStream::GetEndPointNumber(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream15LockEndPointMapEv); // __int64 nn::nex::ConnectionOrientedStream::LockEndPointMap(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17UnlockEndPointMapEv); // __int64 nn::nex::ConnectionOrientedStream::UnlockEndPointMap(nn::nex::ConnectionOrientedStream *this)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream5TraceEm); // __int64 nn::nex::ConnectionOrientedStream::Trace(nn::nex::ConnectionOrientedStream *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream20RegisterEventHandlerEPNS0_21TransportEventHandlerE); // nn::nex::qResult nn::nex::ConnectionOrientedStream::RegisterEventHandler(nn::nex::ConnectionOrientedStream *this, nn::nex::TransportEventHandler *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream12OpenEndPointEPNS0_8EndPointE); // __int64 nn::nex::ConnectionOrientedStream::OpenEndPoint(nn::nex::ConnectionOrientedStream *this, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream13SendBroadcastEPNS0_10StationURLEPNS0_6BufferE); // nn::nex::qResult nn::nex::ConnectionOrientedStream::SendBroadcast(nn::nex::ConnectionOrientedStream *this, nn::nex::StationURL *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream4SendEPNS0_10StationURLEPNS0_6BufferE); // nn::nex::qResult nn::nex::ConnectionOrientedStream::Send(nn::nex::ConnectionOrientedStream *this, nn::nex::StationURL *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream18AddEndPointToGroupEPNS0_8EndPointEPNS0_13EndPointGroupE); // nn::nex::qResult nn::nex::ConnectionOrientedStream::AddEndPointToGroup(nn::nex::ConnectionOrientedStream *this, nn::nex::EndPoint *, nn::nex::EndPointGroup *)
-INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream23RemoveEndPointFromGroupEPNS0_8EndPointEPNS0_13EndPointGroupE); // nn::nex::qResult nn::nex::ConnectionOrientedStream::RemoveEndPointFromGroup(nn::nex::ConnectionOrientedStream *this, nn::nex::EndPoint *, nn::nex::EndPointGroup *)
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamC2ENS0_6Stream4TypeEPNS0_13RootTransportE);
+INCLUDE_ASM(_ZN2nn3nex6StreamC2ENS1_4TypeE);
+INCLUDE_ASM(_ZN2nn3nex7Network15AcquireInstanceEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamD1Ev);
+INCLUDE_ASM(_ZN2nn3nex7Network15ReleaseInstanceEv);
+INCLUDE_ASM(_ZN2nn3nex6StreamD1Ev);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStreamD0Ev);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream10InitializeEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream8TeardownEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream11StartListenEhPh);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream10StopListenEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddPIDEndPointAssociationEmPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemovePIDEndPointAssociationEmPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByPIDEm);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream25AddCIDEndPointAssociationEjPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream28RemoveCIDEndPointAssociationEjPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17FindEndPointByCIDEj);
+INCLUDE_ASM(_ZNK2nn3nex24ConnectionOrientedStream19GetAllConnectionIDsEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17GetEndPointNumberEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream15LockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream17UnlockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream5TraceEm);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream20RegisterEventHandlerEPNS0_21TransportEventHandlerE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream12OpenEndPointEPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream13SendBroadcastEPNS0_10StationURLEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream4SendEPNS0_10StationURLEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream18AddEndPointToGroupEPNS0_8EndPointEPNS0_13EndPointGroupE);
+INCLUDE_ASM(_ZN2nn3nex24ConnectionOrientedStream23RemoveEndPointFromGroupEPNS0_8EndPointEPNS0_13EndPointGroupE);

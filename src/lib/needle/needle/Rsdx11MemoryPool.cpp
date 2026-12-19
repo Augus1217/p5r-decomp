@@ -1,84 +1,84 @@
 #include "include_asm.h"
 #include "lib/needle/needle/Rsdx11MemoryPool.h"
 
-INCLUDE_ASM(_ZN2hh6needle18nxGfxDeviceAcquireEv); // void hh::needle::nxGfxDeviceAcquire()
-INCLUDE_ASM(_ZN2hh6needle18nxGfxDeviceReleaseEv); // void hh::needle::nxGfxDeviceRelease()
-INCLUDE_ASM(_ZN2hh6needle16GetRsdxGfxDeviceEv); // __int64 hh::needle::GetRsdxGfxDevice()
-INCLUDE_ASM(_ZN2hh6needle24RsdxDispatchAsyncCommandEljljjc); // __int64 hh::needle::RsdxDispatchAsyncCommand(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, unsigned int a5, char a6)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11MemoryPoolD1Ev); // _QWORD *hh::needle::Rsdx11MemoryPool::~Rsdx11MemoryPool(hh::needle::Rsdx11MemoryPool *)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11MemoryPoolD0Ev); // __int64 hh::needle::Rsdx11MemoryPool::~Rsdx11MemoryPool(hh::needle::Rsdx11MemoryPool *this)
-INCLUDE_ASM(_ZN2hh6needle24nxGfxGpuBufferMemoryInitEP21nxGpuBufferMemory_taglmi); // needleResource *hh::needle::nxGfxGpuBufferMemoryInit(nxGpuBufferMemory *, __int64, unsigned __int64, int)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxGpuBufferMemoryNewElmi); // nxGfx_1024E74_ret_t *hh::needle::nxGfxGpuBufferMemoryNew(__int64, unsigned __int64, int)
-INCLUDE_ASM(_ZN2hh6needle11Rsdx11FenceD1Ev); // void hh::needle::Rsdx11Fence::~Rsdx11Fence(_QWORD *a1)
-INCLUDE_ASM(_ZN2hh6needle11Rsdx11FenceD0Ev); // __int64 hh::needle::Rsdx11Fence::~Rsdx11Fence(_QWORD *a1)
-INCLUDE_ASM(_ZN2hh6needle18RsdxResourceHandleC1Ev); // void hh::needle::RsdxResourceHandle::RsdxResourceHandle(hh::needle::Rsdx11FenceQueue *this)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11FenceQueueD1Ev); // _QWORD *hh::needle::Rsdx11FenceQueue::~Rsdx11FenceQueue(nxFenceQueue *)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11FenceQueueD0Ev); // __int64 hh::needle::Rsdx11FenceQueue::~Rsdx11FenceQueue(nxFenceQueueList *)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxFenceQueuePopSignaledEP24needleTimestampQueue_tagPm); // __int64 hh::needle::nxGfxFenceQueuePopSignaled(needleTimestampQueue *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle17nxGfxFenceNodeNewEll); // needleResource *hh::needle::nxGfxFenceNodeNew(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN2hh6needle19ReturnCommandBufferEP23needleIntrusiveList_tagP18netWrapperItemList); // __int64 hh::needle::ReturnCommandBuffer(needleIntrusiveList *, netWrapperItemList *)
-INCLUDE_ASM(_ZN2hh6needle15nxGfxDeviceInitEP15nxGfxDevice_tag); // __int64 hh::needle::nxGfxDeviceInit(nxGfxDevice_t *)
-INCLUDE_ASM(_ZN2hh6needle19NVNGraphicsAllocateEmm); // void *hh::needle::NVNGraphicsAllocate(unsigned __int64 size, unsigned __int64 align)
-INCLUDE_ASM(_ZN2hh6needle15NVNGraphicsFreeEl); // __int64 hh::needle::NVNGraphicsFree(__int64 result)
-INCLUDE_ASM(_ZN2hh6needle21NVNGraphicsReallocateEll); // __int64 hh::needle::NVNGraphicsReallocate(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN2hh6needle11SetViewportEP29needleViewportRenderState_tagliij); // __int64 hh::needle::SetViewport(struct needleViewportRenderState *pState, __int64 a2, int width, int height, unsigned int flags)
-INCLUDE_ASM(_ZN2hh6needle22nxGfxSwapChainFinalizeEl); // void hh::needle::nxGfxSwapChainFinalize(__int64 result)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxDisplayInitResolutionEP29needleViewportRenderState_tagliij); // __int64 hh::needle::nxGfxDisplayInitResolution(needleViewportRenderState *, __int64, int, int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle17nxGfxDisplaySetupEP22needleCommandQueue_taglllllP21needleQueueParams_taglj); // __int64 hh::needle::nxGfxDisplaySetup(needleCommandQueue *, __int64, __int64, __int64, __int64, __int64, needleQueueParams *, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle21nxGfxSwapChainPresentEP25needleSwapChainHandle_tagj); // __int64 hh::needle::nxGfxSwapChainPresent(needleSwapChainHandle *, unsigned int)
-INCLUDE_ASM(needleCallDeviceHook); // __int64 needleCallDeviceHook(needleDeviceHook *)
-INCLUDE_ASM(_ZN2hh6needle16GetScanBufferRtvEljPm); // __int64 hh::needle::GetScanBufferRtv(__int64 display, unsigned int index, _QWORD *out)
-INCLUDE_ASM(_ZN2hh6needle13GetBackBufferEljPm); // __int64 hh::needle::GetBackBuffer(__int64 display, unsigned int type, _QWORD *out)
-INCLUDE_ASM(_ZN2hh6needle18nxGfxSwapChainInitEP26needleCommandQueueInit_tag); // __int64 hh::needle::nxGfxSwapChainInit(needleCommandQueueInit *)
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11SwapChainD1Ev); // _QWORD *hh::needle::Rsdx11SwapChain::~Rsdx11SwapChain(hh::needle::Rsdx11SwapChain *)
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11SwapChainD0Ev); // __int64 hh::needle::Rsdx11SwapChain::~Rsdx11SwapChain(hh::needle::Rsdx11SwapChain *this)
-INCLUDE_ASM(_ZN2hh6needle18Rsdx11GetLocalAttrEP19needleLocalAttr_tagPKcj); // __int64 hh::needle::Rsdx11GetLocalAttr(struct needleLocalAttr *pAttr, const char *pName, unsigned int semanticIndex)
-INCLUDE_ASM(_ZN2hh6needle22nxGfxInputLayoutCreateEljllPP18needleResource_tag); // __int64 hh::needle::nxGfxInputLayoutCreate(__int64 a1, unsigned int a2, __int64 a3, __int64 a4, needleResource **a5)
-INCLUDE_ASM(_ZN2hh6needle20GetMeshListEntryInfoEjPjS1_Pb); // bool hh::needle::GetMeshListEntryInfo(unsigned int index, unsigned int *pCount, unsigned int *pOffset, bool *pHasHighBit)
-INCLUDE_ASM(_ZN2hh6needle16GetMeshListEntryEiPjPb); // bool hh::needle::GetMeshListEntry(int index, unsigned int *pValue, bool *pHasHighBit)
-INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi); // int hh::needle::GetImagePitch(int)
-INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi); // int hh::needle::GetImageTall(int)
-INCLUDE_ASM(_ZN2hh6needle13IsTiledFormatEi); // int hh::needle::IsTiledFormat(int)
-INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi); // int hh::needle::GetImageBlockSize(int)
-INCLUDE_ASM(_ZN2hh6needle17GetImageAlignmentEP19needleImageDesc_tag); // __int64 hh::needle::GetImageAlignment(needleImageDesc *)
-INCLUDE_ASM(_ZN2hh6needle13CalcImageSizeEP19needleImageDesc_tagijjj); // unsigned __int64 hh::needle::CalcImageSize(needleImageDesc *, int, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureCalcMipLayoutEPjP28nxGfxTextureLayoutSource_tagl); // void hh::needle::nxGfxTextureCalcMipLayout(unsigned int *, nxGfxTextureLayoutSource *, __int64)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxDescriptorAddEntryEP23needleMemoryManager_tagP26needleMemoryDescriptor_tag); // __int64 hh::needle::nxGfxDescriptorAddEntry(needleMemoryManager *, needleMemoryDescriptor *)
-INCLUDE_ASM(_ZN2hh6needle20SyncMemoryAllocIndexEP20needleSyncMemory_tag); // unsigned int hh::needle::SyncMemoryAllocIndex(struct needleSyncMemory *pThis)
-INCLUDE_ASM(_ZN2hh6needle21SyncMemoryDeleteEntryEP29needleSyncMemoryAllocator_tagP25needleSyncMemoryEntry_tag); // void hh::needle::SyncMemoryDeleteEntry(struct needleSyncMemoryAllocator *pThis, struct needleSyncMemoryEntry *pEntry)
-INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD1Ev); // _QWORD *hh::needle::Rsdx11DescriptorPool::~Rsdx11DescriptorPool(nxGfxDescriptorPool *)
-INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD0Ev); // __int64 hh::needle::Rsdx11DescriptorPool::~Rsdx11DescriptorPool(nxGfxDescriptorPoolObject *)
-INCLUDE_ASM(_ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag); // __int64 hh::needle::SyncMemoryNodeGetMemorySize(needleSyncMemoryNode *node)
-INCLUDE_ASM(_ZN2hh6needle17RsdxResourceTableC1Ev); // __int64 hh::needle::RsdxResourceTable::RsdxResourceTable(hh::needle::Rsdx11SyncMemory *)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11SyncMemoryD1Ev); // _QWORD *hh::needle::Rsdx11SyncMemory::~Rsdx11SyncMemory(hh::needle::Rsdx11SyncMemory *)
-INCLUDE_ASM(_ZN2hh6needle18SyncMemoryFinalizeEl); // void hh::needle::SyncMemoryFinalize(__int64)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11SyncMemoryD0Ev); // __int64 hh::needle::Rsdx11SyncMemory::~Rsdx11SyncMemory(hh::needle::Rsdx11SyncMemory *)
-INCLUDE_ASM(_ZN2hh6needle21SyncMemoryGetPoolSizeEll); // __int64 hh::needle::SyncMemoryGetPoolSize(__int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle31SyncMemoryAllocPageMemoryHeaderEljmm); // __int64 hh::needle::SyncMemoryAllocPageMemoryHeader(__int64 a1, unsigned int a2, unsigned __int64 a3, unsigned __int64 a4)
-INCLUDE_ASM(_ZN2hh6needle14SyncMemoryFreeEP20needleSyncMemory_tagP29needleSyncMemoryNodeEntry_tag); // void hh::needle::SyncMemoryFree(needleSyncMemory *memory, needleSyncMemoryNodeEntry *node)
-INCLUDE_ASM(_ZN2hh6needle19nxGfxSyncMemoryInitEP16nxSyncMemory_taglP24needleGpuBufferSlice_tag); // void hh::needle::nxGfxSyncMemoryInit(nxSyncMemory *, __int64, needleGpuBufferSlice *)
-INCLUDE_ASM(_ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag); // __int64 hh::needle::SyncMemorySlotInit(needleTextureGfxDesc *)
-INCLUDE_ASM(_ZN2hh6needle23SyncMemoryEntryPoolFreeEP25needleSyncMemoryEntry_tag); // needleSyncMemoryAllocator *hh::needle::SyncMemoryEntryPoolFree(needleSyncMemoryEntry *a1)
-INCLUDE_ASM(_ZN2hh6needle25SyncMemoryDescriptorSetupEP30needleSyncMemoryDescriptor_tagll); // __int64 hh::needle::SyncMemoryDescriptorSetup(needleSyncMemoryDescriptor *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupMappedEP36needleSyncMemoryDescriptorMapped_tagll); // __int64 hh::needle::SyncMemoryDescriptorSetupMapped(needleSyncMemoryDescriptorMapped *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupSharedEP30needleSyncMemoryDescriptor_tagll); // __int64 hh::needle::SyncMemoryDescriptorSetupShared(needleSyncMemoryDescriptor *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle28SyncMemoryDescriptorAddEntryEP30needleSyncMemoryDescriptor_tagPP24needleSyncMemoryList_tag); // void hh::needle::SyncMemoryDescriptorAddEntry(struct needleSyncMemoryDescriptor *pEntry, struct needleSyncMemoryList **ppHead)
-INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorDeleteEntryEPNS0_8ImplDX1114ConstantBufferEPm); // void hh::needle::SyncMemoryDescriptorDeleteEntry(hh::needle::ImplDX11::ConstantBuffer *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle26SyncMemoryEntryPoolDestroyEP25needleSyncMemoryEntry_tag); // needleSyncMemoryAllocator *hh::needle::SyncMemoryEntryPoolDestroy(needleSyncMemoryEntry *a1)
-INCLUDE_ASM(_ZN2hh6needle20SyncMemoryNodeAppendEPmS1_); // void hh::needle::SyncMemoryNodeAppend(_QWORD *node, _QWORD *listHead)
-INCLUDE_ASM(_ZN2hh6needle26SyncMemoryNodeSetTimestampEP28needleSyncMemoryFreeNode_tagl); // __int64 hh::needle::SyncMemoryNodeSetTimestamp(needleSyncMemoryFreeNode *node, __int64 timestamp)
-INCLUDE_ASM(j__ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag); // __int64 j__ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag(needleSyncMemoryNode *a1)
-INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv); // needleResource *hh::needle::CommandNodeCreate()
-INCLUDE_ASM(_ZN2hh6needle21nxGfxBufferInitializeEllmiP21nxGfxPoolLocation_tag); // unsigned __int64 hh::needle::nxGfxBufferInitialize(__int64, __int64, unsigned __int64, int, nxGfxPoolLocation *)
-INCLUDE_ASM(_ZN2hh6needle30SyncMemoryNodeInitializeBufferEP30needleFrameGpuBufferHeader_tagi); // void hh::needle::SyncMemoryNodeInitializeBuffer(needleFrameGpuBufferHeader *node, int kind)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxMemoryNodeFinalizeEP26needleSyncMemoryHeader_tag); // __int64 hh::needle::nxGfxMemoryNodeFinalize(needleSyncMemoryHeader *)
-INCLUDE_ASM(_ZN2hh6needle22SyncMemoryNodeIsMappedEP25needleSyncMemoryFlags_tag); // __int64 hh::needle::SyncMemoryNodeIsMapped(needleSyncMemoryFlags *node)
-INCLUDE_ASM(_ZN2hh6needle20nxGfxMemoryNodeUnmapEP30needleSyncMemoryMappedNode_tag); // __int64 hh::needle::nxGfxMemoryNodeUnmap(needleSyncMemoryMappedNode *)
-INCLUDE_ASM(_ZN2hh6needle18nxGfxMemoryNodeMapEP30needleSyncMemoryBufferNode_tag); // __int64 hh::needle::nxGfxMemoryNodeMap(needleSyncMemoryBufferNode *)
-INCLUDE_ASM(_ZN2hh6needle21SyncMemoryNodeReleaseEP26needleSyncMemoryHeader_tag); // __int64 hh::needle::SyncMemoryNodeRelease(needleSyncMemoryHeader *a1)
-INCLUDE_ASM(_ZN2hh6needle16nxOsThreadCreateEP20needleThreadDesc_tag); // __int64 hh::needle::nxOsThreadCreate(needleThreadDesc *)
-INCLUDE_ASM(_ZN2hh6needle16RsdxThreadCreateEiPvS1_bPS1_iPKc); // void *hh::needle::RsdxThreadCreate(int id, void *pFn, void *pArg, bool bValue, void **ppOut, int priority, const char *pName)
-INCLUDE_ASM(_ZN2hh6needle11StartThreadEP22needleThreadHandle_tag); // __int64 hh::needle::StartThread(needleThreadHandle *pThread)
-INCLUDE_ASM(_ZN2hh6needle13SetThreadNameElPc); // __int64 hh::needle::SetThreadName(__int64 thread, char *pName)
-INCLUDE_ASM(_ZN2hh6needle11SleepThreadEj); // __int64 hh::needle::SleepThread(unsigned int milliseconds)
-INCLUDE_ASM(_ZN2hh6needle19JobDispatchCallbackEP14needleJobt_tag); // __int64 hh::needle::JobDispatchCallback(needleJobt *)
+INCLUDE_ASM(_ZN2hh6needle18nxGfxDeviceAcquireEv);
+INCLUDE_ASM(_ZN2hh6needle18nxGfxDeviceReleaseEv);
+INCLUDE_ASM(_ZN2hh6needle16GetRsdxGfxDeviceEv);
+INCLUDE_ASM(_ZN2hh6needle24RsdxDispatchAsyncCommandEljljjc);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11MemoryPoolD1Ev);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11MemoryPoolD0Ev);
+INCLUDE_ASM(_ZN2hh6needle24nxGfxGpuBufferMemoryInitEP21nxGpuBufferMemory_taglmi);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxGpuBufferMemoryNewElmi);
+INCLUDE_ASM(_ZN2hh6needle11Rsdx11FenceD1Ev);
+INCLUDE_ASM(_ZN2hh6needle11Rsdx11FenceD0Ev);
+INCLUDE_ASM(_ZN2hh6needle18RsdxResourceHandleC1Ev);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11FenceQueueD1Ev);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11FenceQueueD0Ev);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxFenceQueuePopSignaledEP24needleTimestampQueue_tagPm);
+INCLUDE_ASM(_ZN2hh6needle17nxGfxFenceNodeNewEll);
+INCLUDE_ASM(_ZN2hh6needle19ReturnCommandBufferEP23needleIntrusiveList_tagP18netWrapperItemList);
+INCLUDE_ASM(_ZN2hh6needle15nxGfxDeviceInitEP15nxGfxDevice_tag);
+INCLUDE_ASM(_ZN2hh6needle19NVNGraphicsAllocateEmm);
+INCLUDE_ASM(_ZN2hh6needle15NVNGraphicsFreeEl);
+INCLUDE_ASM(_ZN2hh6needle21NVNGraphicsReallocateEll);
+INCLUDE_ASM(_ZN2hh6needle11SetViewportEP29needleViewportRenderState_tagliij);
+INCLUDE_ASM(_ZN2hh6needle22nxGfxSwapChainFinalizeEl);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxDisplayInitResolutionEP29needleViewportRenderState_tagliij);
+INCLUDE_ASM(_ZN2hh6needle17nxGfxDisplaySetupEP22needleCommandQueue_taglllllP21needleQueueParams_taglj);
+INCLUDE_ASM(_ZN2hh6needle21nxGfxSwapChainPresentEP25needleSwapChainHandle_tagj);
+INCLUDE_ASM(needleCallDeviceHook);
+INCLUDE_ASM(_ZN2hh6needle16GetScanBufferRtvEljPm);
+INCLUDE_ASM(_ZN2hh6needle13GetBackBufferEljPm);
+INCLUDE_ASM(_ZN2hh6needle18nxGfxSwapChainInitEP26needleCommandQueueInit_tag);
+INCLUDE_ASM(_ZN2hh6needle15Rsdx11SwapChainD1Ev);
+INCLUDE_ASM(_ZN2hh6needle15Rsdx11SwapChainD0Ev);
+INCLUDE_ASM(_ZN2hh6needle18Rsdx11GetLocalAttrEP19needleLocalAttr_tagPKcj);
+INCLUDE_ASM(_ZN2hh6needle22nxGfxInputLayoutCreateEljllPP18needleResource_tag);
+INCLUDE_ASM(_ZN2hh6needle20GetMeshListEntryInfoEjPjS1_Pb);
+INCLUDE_ASM(_ZN2hh6needle16GetMeshListEntryEiPjPb);
+INCLUDE_ASM(_ZN2hh6needle13GetImagePitchEi);
+INCLUDE_ASM(_ZN2hh6needle12GetImageTallEi);
+INCLUDE_ASM(_ZN2hh6needle13IsTiledFormatEi);
+INCLUDE_ASM(_ZN2hh6needle17GetImageBlockSizeEi);
+INCLUDE_ASM(_ZN2hh6needle17GetImageAlignmentEP19needleImageDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle13CalcImageSizeEP19needleImageDesc_tagijjj);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureCalcMipLayoutEPjP28nxGfxTextureLayoutSource_tagl);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxDescriptorAddEntryEP23needleMemoryManager_tagP26needleMemoryDescriptor_tag);
+INCLUDE_ASM(_ZN2hh6needle20SyncMemoryAllocIndexEP20needleSyncMemory_tag);
+INCLUDE_ASM(_ZN2hh6needle21SyncMemoryDeleteEntryEP29needleSyncMemoryAllocator_tagP25needleSyncMemoryEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD1Ev);
+INCLUDE_ASM(_ZN2hh6needle20Rsdx11DescriptorPoolD0Ev);
+INCLUDE_ASM(_ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag);
+INCLUDE_ASM(_ZN2hh6needle17RsdxResourceTableC1Ev);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11SyncMemoryD1Ev);
+INCLUDE_ASM(_ZN2hh6needle18SyncMemoryFinalizeEl);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11SyncMemoryD0Ev);
+INCLUDE_ASM(_ZN2hh6needle21SyncMemoryGetPoolSizeEll);
+INCLUDE_ASM(_ZN2hh6needle31SyncMemoryAllocPageMemoryHeaderEljmm);
+INCLUDE_ASM(_ZN2hh6needle14SyncMemoryFreeEP20needleSyncMemory_tagP29needleSyncMemoryNodeEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle19nxGfxSyncMemoryInitEP16nxSyncMemory_taglP24needleGpuBufferSlice_tag);
+INCLUDE_ASM(_ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle23SyncMemoryEntryPoolFreeEP25needleSyncMemoryEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle25SyncMemoryDescriptorSetupEP30needleSyncMemoryDescriptor_tagll);
+INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupMappedEP36needleSyncMemoryDescriptorMapped_tagll);
+INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorSetupSharedEP30needleSyncMemoryDescriptor_tagll);
+INCLUDE_ASM(_ZN2hh6needle28SyncMemoryDescriptorAddEntryEP30needleSyncMemoryDescriptor_tagPP24needleSyncMemoryList_tag);
+INCLUDE_ASM(_ZN2hh6needle31SyncMemoryDescriptorDeleteEntryEPNS0_8ImplDX1114ConstantBufferEPm);
+INCLUDE_ASM(_ZN2hh6needle26SyncMemoryEntryPoolDestroyEP25needleSyncMemoryEntry_tag);
+INCLUDE_ASM(_ZN2hh6needle20SyncMemoryNodeAppendEPmS1_);
+INCLUDE_ASM(_ZN2hh6needle26SyncMemoryNodeSetTimestampEP28needleSyncMemoryFreeNode_tagl);
+INCLUDE_ASM(j__ZN2hh6needle27SyncMemoryNodeGetMemorySizeEP24needleSyncMemoryNode_tag);
+INCLUDE_ASM(_ZN2hh6needle17CommandNodeCreateEv);
+INCLUDE_ASM(_ZN2hh6needle21nxGfxBufferInitializeEllmiP21nxGfxPoolLocation_tag);
+INCLUDE_ASM(_ZN2hh6needle30SyncMemoryNodeInitializeBufferEP30needleFrameGpuBufferHeader_tagi);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxMemoryNodeFinalizeEP26needleSyncMemoryHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle22SyncMemoryNodeIsMappedEP25needleSyncMemoryFlags_tag);
+INCLUDE_ASM(_ZN2hh6needle20nxGfxMemoryNodeUnmapEP30needleSyncMemoryMappedNode_tag);
+INCLUDE_ASM(_ZN2hh6needle18nxGfxMemoryNodeMapEP30needleSyncMemoryBufferNode_tag);
+INCLUDE_ASM(_ZN2hh6needle21SyncMemoryNodeReleaseEP26needleSyncMemoryHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle16nxOsThreadCreateEP20needleThreadDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle16RsdxThreadCreateEiPvS1_bPS1_iPKc);
+INCLUDE_ASM(_ZN2hh6needle11StartThreadEP22needleThreadHandle_tag);
+INCLUDE_ASM(_ZN2hh6needle13SetThreadNameElPc);
+INCLUDE_ASM(_ZN2hh6needle11SleepThreadEj);
+INCLUDE_ASM(_ZN2hh6needle19JobDispatchCallbackEP14needleJobt_tag);

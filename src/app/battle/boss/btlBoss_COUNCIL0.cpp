@@ -1,40 +1,40 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_COUNCIL0.h"
 
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL04LoadEPNS_7PackageEc); // void btl::boss::COUNCIL0::Load(btl::boss::COUNCIL0 *this, btlResidentDataBossParam *, char)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEEaSERKS2_); // __int64 gfw::SmartPointer<gfw::Actor>::operator=(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv); // bool btl::boss::COUNCIL0::IsReady(btl::boss::COUNCIL0 *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE); // void btl::boss::COUNCIL0::Initialize(btl::boss::COUNCIL0 *, btlBossCouncil0EncountInfo *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL023CreateFormationFilenameEPNS_7PackageE); // gfw::Node *btl::boss::COUNCIL0::CreateFormationFilename(btl::boss::COUNCIL0 *, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL09SortOrderElP19btlBossUnitList_tag); // __int64 btl::boss::COUNCIL0::SortOrder(btl::boss::COUNCIL0 *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL014PhaseBeginningEPNS_7PackageE); // void btl::boss::COUNCIL0::PhaseBeginning(btl::boss::COUNCIL0 *this, btl::Package *pkg)
-INCLUDE_ASM(btlBossCouncil0LoadFormation); // void btlBossCouncil0LoadFormation(btlBossFormationTable *, btlBossCOUNCIL0Package *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL014PhaseBeginningEv); // __int64 btl::boss::COUNCIL0::PhaseBeginning(btl::boss::COUNCIL0 *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateEP31btlBossCouncil0ResrcRequest_tag); // __int64 btl::boss::COUNCIL0::Update(btl::boss::COUNCIL0 *, btlBossCouncil0ResrcRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL013ActionStandbyEPNS_7PackageEPNS_6ActionE); // void btl::boss::COUNCIL0::ActionStandby(btl::boss::COUNCIL0 *this)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateElP30btlBossCouncil0StateTarget_tag); // void btl::boss::COUNCIL0::Update(btl::boss::COUNCIL0 *this, __int64 delta, btlBossCouncil0StateTarget *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL013ActionEndTurnEPNS_7PackageEPN3gfw12SmartPointerE); // void btl::boss::COUNCIL0::ActionEndTurn(btl::boss::COUNCIL0 *, btl::Package *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL016TryActionEndTurnEP35btlBossCouncil0InterruptRequest_tagP33btlBossCouncil0InterruptFlags_tag); // __int64 btl::boss::COUNCIL0::TryActionEndTurn(btl::boss::COUNCIL0 *, btlBossCouncil0InterruptRequest *, btlBossCouncil0InterruptFlags *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL038IsSwitchToChantSkillExtensionAnimationElP27btlBossCouncil0ChantArg_tagt); // __int64 btl::boss::COUNCIL0::IsSwitchToChantSkillExtensionAnimation(btl::boss::COUNCIL0 *, __int64, btlBossCouncil0ChantRequest *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL031IsChangeSkillExtensionAnimationElP28btlBossCouncil0ChangeArg_tagt); // __int64 btl::boss::COUNCIL0::IsChangeSkillExtensionAnimation(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0ChangeRequest *, unsigned __int16)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL029ChangeSkillExtensionAnimationElP32btlBossCouncil0ChangeAnimArg_tags); // __int64 btl::boss::COUNCIL0::ChangeSkillExtensionAnimation(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0ChangeAnimRequest *, void *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL018GetSkillShotTimingElP32btlBossCouncil0ShotTimingArg_tagt); // long double btl::boss::COUNCIL0::GetSkillShotTiming(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0ShotTimingRequest *, unsigned __int16)
-INCLUDE_ASM(btlBossCouncil0AssignFormationPointer); // __int64 btlBossCouncil0AssignFormationPointer(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateEP32btlBossCouncil0AffectRequest_tag); // bool btl::boss::COUNCIL0::Update(btl::boss::COUNCIL0 *, btlBossCouncil0AffectRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL011GetBossFlagEv); // bool btl::boss::COUNCIL0::GetBossFlag(btl::boss::COUNCIL0 *this)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL015CalculateCameraEPNS_7PackageEP28btlBossCouncil0CameraArg_tagif); // __int64 btl::boss::COUNCIL0::CalculateCamera(btl::boss::COUNCIL0 *this, btl::Package *a2, btlBossCouncil0CameraState *a3, int a4, float a5)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL05StartEP34btlBossCouncil0CylinderRequest_tag); // __int64 btl::boss::COUNCIL0::Start(btl::boss::COUNCIL0 *this, btlBossCouncil0CylinderRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL013GetEnemyScaleEP32btlBossCouncil0CylinderShape_tagP31btlBossCouncil0CylinderAnim_tag); // __int64 btl::boss::COUNCIL0::GetEnemyScale(btl::boss::COUNCIL0 *this, btlBossCouncil0CylinderShape *a2, btlBossCouncil0CylinderAnim *a3)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL028IsLookingTargetOnCommandviewElP36btlBossCouncil0LookTargetRequest_tag); // bool btl::boss::COUNCIL0::IsLookingTargetOnCommandview(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0LookTargetRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL030IsPersonaPreparationAppearanceEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // __int64 btl::boss::COUNCIL0::IsPersonaPreparationAppearance(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0TargetRequest *, __int16)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL015SkillLookTargetElP32btlBossCouncil0TargetRequest_tag); // bool btl::boss::COUNCIL0::SkillLookTarget(btl::boss::COUNCIL0 *this, __int64, btlBossCouncil0TargetRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL022PlayInfoSupportCommandEP33btlBossCouncil0CommandRequest_tagP32btlBossCouncil0CommandTarget_tag); // __int64 btl::boss::COUNCIL0::PlayInfoSupportCommand(btl::boss::COUNCIL0 *this, btlBossCouncil0CommandRequest *, btlBossCouncil0CommandTarget *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL016IsPlayerUnitPairEP32btlBossCouncil0TargetRequest_tagS3_); // __int64 btl::boss::COUNCIL0::IsPlayerUnitPair(btl::boss::COUNCIL0 *this, btlBossCouncil0TargetRequest *, btlBossCouncil0TargetRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL014CreateCutsceneEP27btlBossCOUNCIL0Cutscene_tag); // void btl::boss::COUNCIL0::CreateCutscene(btl::boss::COUNCIL0 *this, btlBossCOUNCIL0Cutscene *a2)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL013UpdatePackageEPNS_7PackageEP29btlBossCouncil0CameraUnit_tag); // void btl::boss::COUNCIL0::UpdatePackage(btl::boss::COUNCIL0 *, btl::Package *, btlBossCouncil0CameraUnit *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL033CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // __int64 btl::boss::COUNCIL0::CreateSkillBEDEffectAndSEFilename()
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag); // bool btl::boss::COUNCIL0::IsOwnEnemy(btl::boss::COUNCIL0 *this, btlBossCouncil0SceneRequest *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL017GetHelperPositionEP27btlBossCouncil0Position_tagP33btlBossCouncil0PositionTarget_tag); // __int64 btl::boss::COUNCIL0::GetHelperPosition(btl::boss::COUNCIL0 *this, btlBossCouncil0Position *, btlBossCouncil0PositionTarget *)
-INCLUDE_ASM(_ZN3btl5phase10CameraEdit10FiberEntryEPv); // int btl::phase::CameraEdit::FiberEntry(void *this, btlBossCouncil0CameraEditContext *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL0D1Ev); // __int64 *btl::boss::COUNCIL0::~COUNCIL0(btl::boss::COUNCIL0 *)
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL0D0Ev); // __int64 btl::boss::COUNCIL0::~COUNCIL0(__int64 a1)
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL04LoadEPNS_7PackageEc);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEEaSERKS2_);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL023CreateFormationFilenameEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL09SortOrderElP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL014PhaseBeginningEPNS_7PackageE);
+INCLUDE_ASM(btlBossCouncil0LoadFormation);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL014PhaseBeginningEv);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateEP31btlBossCouncil0ResrcRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL013ActionStandbyEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateElP30btlBossCouncil0StateTarget_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL013ActionEndTurnEPNS_7PackageEPN3gfw12SmartPointerE);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL016TryActionEndTurnEP35btlBossCouncil0InterruptRequest_tagP33btlBossCouncil0InterruptFlags_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL038IsSwitchToChantSkillExtensionAnimationElP27btlBossCouncil0ChantArg_tagt);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL031IsChangeSkillExtensionAnimationElP28btlBossCouncil0ChangeArg_tagt);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL029ChangeSkillExtensionAnimationElP32btlBossCouncil0ChangeAnimArg_tags);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL018GetSkillShotTimingElP32btlBossCouncil0ShotTimingArg_tagt);
+INCLUDE_ASM(btlBossCouncil0AssignFormationPointer);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL06UpdateEP32btlBossCouncil0AffectRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL011GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL015CalculateCameraEPNS_7PackageEP28btlBossCouncil0CameraArg_tagif);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL05StartEP34btlBossCouncil0CylinderRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL013GetEnemyScaleEP32btlBossCouncil0CylinderShape_tagP31btlBossCouncil0CylinderAnim_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL028IsLookingTargetOnCommandviewElP36btlBossCouncil0LookTargetRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL030IsPersonaPreparationAppearanceEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL015SkillLookTargetElP32btlBossCouncil0TargetRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL022PlayInfoSupportCommandEP33btlBossCouncil0CommandRequest_tagP32btlBossCouncil0CommandTarget_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL016IsPlayerUnitPairEP32btlBossCouncil0TargetRequest_tagS3_);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL014CreateCutsceneEP27btlBossCOUNCIL0Cutscene_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL013UpdatePackageEPNS_7PackageEP29btlBossCouncil0CameraUnit_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL033CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL010IsOwnEnemyEP31btlBossCouncil0SceneRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL017GetHelperPositionEP27btlBossCouncil0Position_tagP33btlBossCouncil0PositionTarget_tag);
+INCLUDE_ASM(_ZN3btl5phase10CameraEdit10FiberEntryEPv);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL0D1Ev);
+INCLUDE_ASM(_ZN3btl4boss8COUNCIL0D0Ev);

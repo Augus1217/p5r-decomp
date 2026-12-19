@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdRenderOt.h"
 
-INCLUDE_ASM(gfdRenderOtLinkNamedCommand); // __int64 gfdRenderOtLinkNamedCommand(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderOtLink); // void gfdRenderOtLink(unsigned int prio, gfdRenderOt *pOt)
-INCLUDE_ASM(gfdRenderOtSkip); // void gfdRenderOtSkip(_DWORD, unsigned int, int)
-INCLUDE_ASM(gfdRenderGetEntry); // sub_FAE3B0_ret_t *gfdRenderGetEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdRenderSetEntryHead); // void gfdRenderSetEntryHead(__int64, __int64)
-INCLUDE_ASM(gfdRenderSetEntryTail); // void gfdRenderSetEntryTail(__int64, __int64)
-INCLUDE_ASM(gfdRenderSetEntryFlags); // void gfdRenderSetEntryFlags(__int64, int)
-INCLUDE_ASM(gfdRenderOtGetListFlag); // unsigned int gfdRenderOtGetListFlag(unsigned int prio)
-INCLUDE_ASM(gfdRenderOtInsertJob); // void gfdRenderOtInsertJob(__int64, gfdRenderOtJob *)
-INCLUDE_ASM(gfdRenderOtGetFlaggedBucket); // gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(__int64 key, int slot)
-INCLUDE_ASM(gfdRenderOtSetEntryHead); // void gfdRenderOtSetEntryHead(__int64, __int64)
-INCLUDE_ASM(gfdRenderOtShadowClear); // void gfdRenderOtShadowClear(_DWORD)
-INCLUDE_ASM(gfdRenderOtInsertPlainJob); // void gfdRenderOtInsertPlainJob(gfdRenderOtNode *)
-INCLUDE_ASM(gfdRenderOtGetBucket); // gfdRenderOtBucket *gfdRenderOtGetBucket(__int64 slot)
-INCLUDE_ASM(gfdRenderOtInitialize); // char gfdRenderOtInitialize(unsigned int prioMax)
-INCLUDE_ASM(gfdFreeRenderResources); // __int64 gfdFreeRenderResources()
-INCLUDE_ASM(gfdRenderOtRun); // void gfdRenderOtRun(_DWORD, unsigned int, int)
-INCLUDE_ASM(gfdRenderOtRunShadow); // void gfdRenderOtRunShadow(_DWORD)
-INCLUDE_ASM(gfdRenderOtRunPre); // void gfdRenderOtRunPre(_DWORD)
-INCLUDE_ASM(gfdRenderSetCurrentTarget); // void gfdRenderSetCurrentTarget(__int64)
-INCLUDE_ASM(gfdRenderCmdInit); // void gfdRenderCmdInit(gfdRenderPacket *)
-INCLUDE_ASM(gfdTlsfPoolCreate); // void *gfdTlsfPoolCreate(gfdTlsfPool *pool, __int64 size)
-INCLUDE_ASM(gfdTlsfFindFreeBlock); // gfdTlsfFreeBlock *gfdTlsfFindFreeBlock(gfdTlsfHead *, unsigned __int64)
-INCLUDE_ASM(gfdTlsfBlockUse); // __int64 gfdTlsfBlockUse(gfdTlsfHead *, gfdTlsfBlockHeader *, __int64)
+INCLUDE_ASM(gfdRenderOtLinkNamedCommand);
+INCLUDE_ASM(gfdRenderOtLink);
+INCLUDE_ASM(gfdRenderOtSkip);
+INCLUDE_ASM(gfdRenderGetEntry);
+INCLUDE_ASM(gfdRenderSetEntryHead);
+INCLUDE_ASM(gfdRenderSetEntryTail);
+INCLUDE_ASM(gfdRenderSetEntryFlags);
+INCLUDE_ASM(gfdRenderOtGetListFlag);
+INCLUDE_ASM(gfdRenderOtInsertJob);
+INCLUDE_ASM(gfdRenderOtGetFlaggedBucket);
+INCLUDE_ASM(gfdRenderOtSetEntryHead);
+INCLUDE_ASM(gfdRenderOtShadowClear);
+INCLUDE_ASM(gfdRenderOtInsertPlainJob);
+INCLUDE_ASM(gfdRenderOtGetBucket);
+INCLUDE_ASM(gfdRenderOtInitialize);
+INCLUDE_ASM(gfdFreeRenderResources);
+INCLUDE_ASM(gfdRenderOtRun);
+INCLUDE_ASM(gfdRenderOtRunShadow);
+INCLUDE_ASM(gfdRenderOtRunPre);
+INCLUDE_ASM(gfdRenderSetCurrentTarget);
+INCLUDE_ASM(gfdRenderCmdInit);
+INCLUDE_ASM(gfdTlsfPoolCreate);
+INCLUDE_ASM(gfdTlsfFindFreeBlock);
+INCLUDE_ASM(gfdTlsfBlockUse);

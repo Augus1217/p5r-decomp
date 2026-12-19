@@ -1,78 +1,78 @@
 #include "include_asm.h"
 #include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 
-INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f); // float hh::needle::LerpFloat(const float *pA, const float *pB, float t)
-INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag); // float hh::needle::Vec2Dot(appVec2Offset *, appVec2Dir *)
-INCLUDE_ASM(_ZN2hh6needle9Vec2CrossEP11appEdge_tagP11appVec2_tag); // float hh::needle::Vec2Cross(appEdge *, appVec2 *)
-INCLUDE_ASM(_ZN2hh6needle14ListClearNodesEPm); // _QWORD *hh::needle::ListClearNodes(_QWORD *result)
-INCLUDE_ASM(_ZN2hh6needle10ListUnlinkEP20needleListHeader_tagP18needleListLink_tag); // __int64 hh::needle::ListUnlink(needleListHeader *list, needleListLink *node)
-INCLUDE_ASM(_ZN2hh6needle14ListInsertTailEP20needleListHeader_tagP18needleListLink_taglS4_); // _QWORD *hh::needle::ListInsertTail(needleListHeader *list, needleListLink *pos, __int64 unused, needleListLink *node)
-INCLUDE_ASM(_ZN2hh6needle16SlotFindNextUsedEPK19needleSlotTable_tagl); // __int64 hh::needle::SlotFindNextUsed(const needleSlotTable *pTable, __int64 startIndex)
-INCLUDE_ASM(_ZN2hh6needle12SlotGetEntryEPml); // needleSlotEntry *hh::needle::SlotGetEntry(_QWORD *, __int64)
-INCLUDE_ASM(_ZN2hh6needle13SlotTableInitEP24needleGpuBufferSlice_tagl); // _QWORD *hh::needle::SlotTableInit(needleGpuBufferSlice *, __int64)
-INCLUDE_ASM(_ZN2hh6needle13SlotTableFreeEP21appKeyboardButton_tag); // __int64 hh::needle::SlotTableFree(appKeyboardButton *)
-INCLUDE_ASM(_ZN2hh6needle17SlotFindFirstUsedEP23needleSlotScanState_tag); // __int64 hh::needle::SlotFindFirstUsed(needleSlotScanState *)
-INCLUDE_ASM(_ZN2hh6needle18SlotTableNoOpStartEl); // void hh::needle::SlotTableNoOpStart(__int64)
-INCLUDE_ASM(_ZN2hh6needle16SlotTableNoOpEndEl); // void hh::needle::SlotTableNoOpEnd(__int64)
-INCLUDE_ASM(_ZN2hh6needle12SlotGetValueEPmll); // __int64 hh::needle::SlotGetValue(_QWORD *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN2hh6needle12SlotTableSetEP24needleGpuBufferSlice_tagml); // __int64 *hh::needle::SlotTableSet(needleGpuBufferSlice *, unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle13SlotTableFindEPK19needleSlotTable_tagm); // void *hh::needle::SlotTableFind(const needleSlotTable *pTable, unsigned __int64 key)
-INCLUDE_ASM(_ZN2hh6needle17SlotTableContainsEPK19needleSlotTable_tagm); // bool hh::needle::SlotTableContains(const needleSlotTable *pTable, unsigned __int64 key)
-INCLUDE_ASM(_ZN2hh6needle14SlotTableEraseEPNS0_10HandlePairElm); // __int64 *hh::needle::SlotTableErase(hh::needle::HandlePair *, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray32EP17appBlobResult_tagP16appBlobValue_tagi); // _DWORD *hh::needle::ByteSwapArray32(appBlobResult *, appBlobValue *, int)
-INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray16EP21needleDstWordPair_tagP21needleSrcWordPair_tagi); // _WORD *hh::needle::ByteSwapArray16(needleDstWordPair *, needleSrcWordPair *, int)
-INCLUDE_ASM(_ZN2hh6needle11Crc32UpdateEPhlj); // __int64 hh::needle::Crc32Update(unsigned __int8 *a1, __int64 a2, unsigned int a3)
-INCLUDE_ASM(_ZN2hh6needle27HeapInitSystemMemoryManagerEv); // void hh::needle::HeapInitSystemMemoryManager()
-INCLUDE_ASM(_ZN2hh6needle21HeapGetAllocatorProxyEi); // __int64 hh::needle::HeapGetAllocatorProxy(int)
-INCLUDE_ASM(RsdxHeapAlloc); // __int64 RsdxHeapAlloc(rsdxHeapAllocOwner *, __int64)
-INCLUDE_ASM(RsdxHeapAllocAlign_0); // __int64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, __int64 size, unsigned int align)
-INCLUDE_ASM(RsdxHeapFree); // __int64 RsdxHeapFree(rsdxHeapFreeOwner *, unsigned __int64)
-INCLUDE_ASM(RsdxHeapSize); // __int64 RsdxHeapSize(rsdxHeapSizeOwner *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle16HeapAllocAlignedEjlj); // __int64 hh::needle::HeapAllocAligned(unsigned int index, __int64 size, unsigned int align)
-INCLUDE_ASM(_ZN2hh6needle14HeapSampleFreeEi); // void hh::needle::HeapSampleFree(int heapIndex)
-INCLUDE_ASM(_ZN2hh6needle14HeapFreeHookedEiPv); // void hh::needle::HeapFreeHooked(int heapIndex, void *pMem)
-INCLUDE_ASM(_ZN2hh6needle11HeapGetStatEiPmS1_S1_); // int hh::needle::HeapGetStat(int heapIndex, _QWORD *a2, _QWORD *pValue1, _QWORD *pValue2)
-INCLUDE_ASM(_ZN2hh6needle11HeapSetStatEill); // void hh::needle::HeapSetStat(int heapIndex, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN2hh6needle24HeapGetControlBufferSizeEl); // __int64 hh::needle::HeapGetControlBufferSize(__int64)
-INCLUDE_ASM(_ZN2hh6needle26HeapCreateDefaultAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tagc); // _QWORD *hh::needle::HeapCreateDefaultAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info, char flags)
-INCLUDE_ASM(_ZN2hh6needle19HeapCreateAllocatorEiP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag); // __int64 hh::needle::HeapCreateAllocator(int flags, needleHeapConfig *config, needleHeapMeasureInfo *info)
-INCLUDE_ASM(_ZN2hh6needle10ChunkAllocEllj); // __int64 hh::needle::ChunkAlloc(__int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle12HeapFreeTinyEP23needleHeapAllocator_tagm); // __int64 hh::needle::HeapFreeTiny(needleHeapAllocator *allocator, unsigned __int64 ptr)
-INCLUDE_ASM(_ZN2hh6needle12ChunkGetSizeEPvS1_); // __int64 hh::needle::ChunkGetSize(void *pMutex, void *pMem)
-INCLUDE_ASM(_ZN2hh6needle14ChunkAllocCopyEP19needleChunkPool_taglmj); // void *hh::needle::ChunkAllocCopy(struct needleChunkPool *pPool, __int64 a2, unsigned __int64 a3, unsigned int a4)
-INCLUDE_ASM(_ZN2hh6needle19AllocatorHandleTaskEP23needleTaskAllocator_tagil); // __int64 hh::needle::AllocatorHandleTask(struct needleTaskAllocator *pAlloc, int code, __int64 pArg)
-INCLUDE_ASM(_ZN2hh6needle16HeapAddTinyChunkEP18needleTinyHeap_tagllc); // unsigned __int64 hh::needle::HeapAddTinyChunk(needleTinyHeap *heap, __int64 base, __int64 size, char flags)
-INCLUDE_ASM(_ZN2hh6needle14ChunkAllocPoolEP19needleChunkPool_taglj); // void *hh::needle::ChunkAllocPool(needleChunkPool *, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle13HeapAllocTinyEP24needleChunkAllocator_tagll); // __int64 hh::needle::HeapAllocTiny(needleChunkAllocator *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle19HeapMakeAllocHeaderEll9un__int64l); // void hh::needle::HeapMakeAllocHeader(__int64 buckets, signed __int64 chunk, unsigned __int64 prevSize, __int64 allocSize)
-INCLUDE_ASM(_ZN2hh6needle18HeapSetHeaderLinksEPvlllli); // void hh::needle::HeapSetHeaderLinks(void *, __int64, __int64, __int64, __int64, int)
-INCLUDE_ASM(_ZN2hh6needle21MemoryTinyAllocHeaderElP25needleHeapChunkHeader_tag); // unsigned __int64 hh::needle::MemoryTinyAllocHeader(__int64, needleHeapChunkHeader *)
-INCLUDE_ASM(_ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli); // void hh::needle::HeapInitNoIntrusive(needleHeapAllocator *allocator, __int64 name, int flags)
-INCLUDE_ASM(_ZN2hh6needle22MemoryNointrusiveAllocEP27hhRsdxMemoryNointrusive_taglj); // unsigned __int64 hh::needle::MemoryNointrusiveAlloc(hhRsdxMemoryNointrusive *, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle19MemoryHeapProxyFreeEP25hhRsdxMemoryHeapProxy_tagm); // __int64 hh::needle::MemoryHeapProxyFree(hhRsdxMemoryHeapProxy *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle34MemoryNointrusiveGetSeparateHeaderEP27hhRsdxMemoryNointrusive_tagm); // __int64 hh::needle::MemoryNointrusiveGetSeparateHeader(hhRsdxMemoryNointrusive *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle30MemoryNointrusivePageAllocCopyEP31hhRsdxMemoryNointrusivePage_tagmmj); // unsigned __int64 hh::needle::MemoryNointrusivePageAllocCopy(hhRsdxMemoryNointrusivePage *, unsigned __int64, unsigned __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle19AllocatorHandleInfoEP23needleTaskAllocator_tagiP19needleAllocInfo_tag); // __int64 hh::needle::AllocatorHandleInfo(struct needleTaskAllocator *pAlloc, int code, struct needleAllocInfo *pInfo)
-INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapInitEP30needleHeapNoIntrusiveState_tagml); // void hh::needle::MemoryNointrusiveHeapInit(needleHeapNoIntrusiveState *, unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle21AllocatorAllocAlignedEP23needleTaskAllocator_tagllc); // void *hh::needle::AllocatorAllocAligned(struct needleTaskAllocator *pAlloc, __int64 a2, __int64 a3, char a4)
-INCLUDE_ASM(_ZN2hh6needle26MemoryFreeMapGetFreeHeaderEP19needleBindParam_tagml); // _QWORD *hh::needle::MemoryFreeMapGetFreeHeader(needleBindParam *, unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle26MemoryViewRemoveFreeHeaderEP31hhRsdxMemoryNointrusiveView_tagP26hhRsdxMemoryFreeHeader_tag); // __int64 hh::needle::MemoryViewRemoveFreeHeader(hhRsdxMemoryNointrusiveView *, hhRsdxMemoryFreeHeader *)
-INCLUDE_ASM(_ZN2hh6needle22MemoryCacheAllocHeaderEP32hhRsdxMemoryNointrusiveCache_tag); // needleResource *hh::needle::MemoryCacheAllocHeader(hhRsdxMemoryNointrusiveCache *)
-INCLUDE_ASM(_ZN2hh6needle19MemoryLinkPrevBlockEP31hhRsdxMemoryNointrusiveLink_tagP26hhRsdxMemoryLinkHeader_tagS4_); // void hh::needle::MemoryLinkPrevBlock(hhRsdxMemoryNointrusiveLink *, hhRsdxMemoryLinkHeader *, hhRsdxMemoryLinkHeader *)
-INCLUDE_ASM(_ZN2hh6needle22MemoryFreeMapAddHeaderEP34hhRsdxMemoryNointrusiveFreeMap_tagP26hhRsdxMemoryFreeHeader_tag); // void hh::needle::MemoryFreeMapAddHeader(hhRsdxMemoryNointrusiveFreeMap *, hhRsdxMemoryFreeHeader *)
-INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapFreeEP31hhRsdxMemoryNointrusiveHeap_tagm); // void hh::needle::MemoryNointrusiveHeapFree(hhRsdxMemoryNointrusiveHeap *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle25MemoryGetHeaderFromOffsetEP33hhRsdxMemoryNointrusiveOffset_tagm); // __int64 hh::needle::MemoryGetHeaderFromOffset(hhRsdxMemoryNointrusiveOffset *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle21MemoryRemoveAdrHeaderEP30hhRsdxMemoryNointrusiveAdr_tagP22hhRsdxMemoryHeader_tag); // void hh::needle::MemoryRemoveAdrHeader(hhRsdxMemoryNointrusiveAdr *, hhRsdxMemoryHeader *)
-INCLUDE_ASM(_ZN2hh6needle13MemoryGetInfoEP31hhRsdxMemoryNointrusiveInfo_tagPjS3_PmS4_S4_S4_S4_); // void hh::needle::MemoryGetInfo(hhRsdxMemoryNointrusiveInfo *, _DWORD *, _DWORD *, _QWORD *, unsigned __int64 *, _QWORD *, unsigned __int64 *, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle15HeapInitFixPoolEP21needleHeapFixPool_taglc); // unsigned __int64 hh::needle::HeapInitFixPool(needleHeapFixPool *pool, __int64 name, char flags)
-INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj); // _QWORD *hh::needle::BlockPoolPop(needleBlockPool *pool, unsigned __int64 size, unsigned int align)
-INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockDataEP20needleHeapRegion_tagPm); // unsigned __int64 *hh::needle::HeapProxyGetBlockData(needleHeapRegion *, unsigned __int64 *)
-INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm); // __int64 hh::needle::HeapProxyFindUserData(needleHeapRegionInfo *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroAEv); // __int64 hh::needle::HeapProxyReturnZeroA()
-INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroBEv); // __int64 hh::needle::HeapProxyReturnZeroB()
-INCLUDE_ASM(_ZN2hh6needle23HeapCreateUserAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag); // __int64 hh::needle::HeapCreateUserAllocator(needleHeapConfig *config, needleHeapMeasureInfo *info)
-INCLUDE_ASM(_ZN2hh6needle20HeapProxySetUserDataEP24needleHeapProxyAlloc_taglj); // void hh::needle::HeapProxySetUserData(needleHeapProxyAlloc *, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle13HeapProxyFreeEP19needleHeapProxy_tagm); // void hh::needle::HeapProxyFree(needleHeapProxy *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockSizeEll); // __int64 hh::needle::HeapProxyGetBlockSize(__int64 this, __int64 p)
-INCLUDE_ASM(_ZN2hh6needle20HeapProxyReallocCopyEP24needleHeapProxyAlloc_tagmmj); // __int64 hh::needle::HeapProxyReallocCopy(needleHeapProxyAlloc *, unsigned __int64, unsigned __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle19HeapProxyWalkBlocksEP23needleTaskAllocator_tagil); // __int64 hh::needle::HeapProxyWalkBlocks(needleTaskAllocator *, int, __int64)
+INCLUDE_ASM(_ZN2hh6needle9LerpFloatEPKfS2_f);
+INCLUDE_ASM(_ZN2hh6needle7Vec2DotEP17appVec2Offset_tagP14appVec2Dir_tag);
+INCLUDE_ASM(_ZN2hh6needle9Vec2CrossEP11appEdge_tagP11appVec2_tag);
+INCLUDE_ASM(_ZN2hh6needle14ListClearNodesEPm);
+INCLUDE_ASM(_ZN2hh6needle10ListUnlinkEP20needleListHeader_tagP18needleListLink_tag);
+INCLUDE_ASM(_ZN2hh6needle14ListInsertTailEP20needleListHeader_tagP18needleListLink_taglS4_);
+INCLUDE_ASM(_ZN2hh6needle16SlotFindNextUsedEPK19needleSlotTable_tagl);
+INCLUDE_ASM(_ZN2hh6needle12SlotGetEntryEPml);
+INCLUDE_ASM(_ZN2hh6needle13SlotTableInitEP24needleGpuBufferSlice_tagl);
+INCLUDE_ASM(_ZN2hh6needle13SlotTableFreeEP21appKeyboardButton_tag);
+INCLUDE_ASM(_ZN2hh6needle17SlotFindFirstUsedEP23needleSlotScanState_tag);
+INCLUDE_ASM(_ZN2hh6needle18SlotTableNoOpStartEl);
+INCLUDE_ASM(_ZN2hh6needle16SlotTableNoOpEndEl);
+INCLUDE_ASM(_ZN2hh6needle12SlotGetValueEPmll);
+INCLUDE_ASM(_ZN2hh6needle12SlotTableSetEP24needleGpuBufferSlice_tagml);
+INCLUDE_ASM(_ZN2hh6needle13SlotTableFindEPK19needleSlotTable_tagm);
+INCLUDE_ASM(_ZN2hh6needle17SlotTableContainsEPK19needleSlotTable_tagm);
+INCLUDE_ASM(_ZN2hh6needle14SlotTableEraseEPNS0_10HandlePairElm);
+INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray32EP17appBlobResult_tagP16appBlobValue_tagi);
+INCLUDE_ASM(_ZN2hh6needle15ByteSwapArray16EP21needleDstWordPair_tagP21needleSrcWordPair_tagi);
+INCLUDE_ASM(_ZN2hh6needle11Crc32UpdateEPhlj);
+INCLUDE_ASM(_ZN2hh6needle27HeapInitSystemMemoryManagerEv);
+INCLUDE_ASM(_ZN2hh6needle21HeapGetAllocatorProxyEi);
+INCLUDE_ASM(RsdxHeapAlloc);
+INCLUDE_ASM(RsdxHeapAllocAlign_0);
+INCLUDE_ASM(RsdxHeapFree);
+INCLUDE_ASM(RsdxHeapSize);
+INCLUDE_ASM(_ZN2hh6needle16HeapAllocAlignedEjlj);
+INCLUDE_ASM(_ZN2hh6needle14HeapSampleFreeEi);
+INCLUDE_ASM(_ZN2hh6needle14HeapFreeHookedEiPv);
+INCLUDE_ASM(_ZN2hh6needle11HeapGetStatEiPmS1_S1_);
+INCLUDE_ASM(_ZN2hh6needle11HeapSetStatEill);
+INCLUDE_ASM(_ZN2hh6needle24HeapGetControlBufferSizeEl);
+INCLUDE_ASM(_ZN2hh6needle26HeapCreateDefaultAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tagc);
+INCLUDE_ASM(_ZN2hh6needle19HeapCreateAllocatorEiP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle10ChunkAllocEllj);
+INCLUDE_ASM(_ZN2hh6needle12HeapFreeTinyEP23needleHeapAllocator_tagm);
+INCLUDE_ASM(_ZN2hh6needle12ChunkGetSizeEPvS1_);
+INCLUDE_ASM(_ZN2hh6needle14ChunkAllocCopyEP19needleChunkPool_taglmj);
+INCLUDE_ASM(_ZN2hh6needle19AllocatorHandleTaskEP23needleTaskAllocator_tagil);
+INCLUDE_ASM(_ZN2hh6needle16HeapAddTinyChunkEP18needleTinyHeap_tagllc);
+INCLUDE_ASM(_ZN2hh6needle14ChunkAllocPoolEP19needleChunkPool_taglj);
+INCLUDE_ASM(_ZN2hh6needle13HeapAllocTinyEP24needleChunkAllocator_tagll);
+INCLUDE_ASM(_ZN2hh6needle19HeapMakeAllocHeaderEll9un__int64l);
+INCLUDE_ASM(_ZN2hh6needle18HeapSetHeaderLinksEPvlllli);
+INCLUDE_ASM(_ZN2hh6needle21MemoryTinyAllocHeaderElP25needleHeapChunkHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli);
+INCLUDE_ASM(_ZN2hh6needle22MemoryNointrusiveAllocEP27hhRsdxMemoryNointrusive_taglj);
+INCLUDE_ASM(_ZN2hh6needle19MemoryHeapProxyFreeEP25hhRsdxMemoryHeapProxy_tagm);
+INCLUDE_ASM(_ZN2hh6needle34MemoryNointrusiveGetSeparateHeaderEP27hhRsdxMemoryNointrusive_tagm);
+INCLUDE_ASM(_ZN2hh6needle30MemoryNointrusivePageAllocCopyEP31hhRsdxMemoryNointrusivePage_tagmmj);
+INCLUDE_ASM(_ZN2hh6needle19AllocatorHandleInfoEP23needleTaskAllocator_tagiP19needleAllocInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapInitEP30needleHeapNoIntrusiveState_tagml);
+INCLUDE_ASM(_ZN2hh6needle21AllocatorAllocAlignedEP23needleTaskAllocator_tagllc);
+INCLUDE_ASM(_ZN2hh6needle26MemoryFreeMapGetFreeHeaderEP19needleBindParam_tagml);
+INCLUDE_ASM(_ZN2hh6needle26MemoryViewRemoveFreeHeaderEP31hhRsdxMemoryNointrusiveView_tagP26hhRsdxMemoryFreeHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle22MemoryCacheAllocHeaderEP32hhRsdxMemoryNointrusiveCache_tag);
+INCLUDE_ASM(_ZN2hh6needle19MemoryLinkPrevBlockEP31hhRsdxMemoryNointrusiveLink_tagP26hhRsdxMemoryLinkHeader_tagS4_);
+INCLUDE_ASM(_ZN2hh6needle22MemoryFreeMapAddHeaderEP34hhRsdxMemoryNointrusiveFreeMap_tagP26hhRsdxMemoryFreeHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle25MemoryNointrusiveHeapFreeEP31hhRsdxMemoryNointrusiveHeap_tagm);
+INCLUDE_ASM(_ZN2hh6needle25MemoryGetHeaderFromOffsetEP33hhRsdxMemoryNointrusiveOffset_tagm);
+INCLUDE_ASM(_ZN2hh6needle21MemoryRemoveAdrHeaderEP30hhRsdxMemoryNointrusiveAdr_tagP22hhRsdxMemoryHeader_tag);
+INCLUDE_ASM(_ZN2hh6needle13MemoryGetInfoEP31hhRsdxMemoryNointrusiveInfo_tagPjS3_PmS4_S4_S4_S4_);
+INCLUDE_ASM(_ZN2hh6needle15HeapInitFixPoolEP21needleHeapFixPool_taglc);
+INCLUDE_ASM(_ZN2hh6needle12BlockPoolPopEP19needleBlockPool_tagmj);
+INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockDataEP20needleHeapRegion_tagPm);
+INCLUDE_ASM(_ZN2hh6needle21HeapProxyFindUserDataEP24needleHeapRegionInfo_tagm);
+INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroAEv);
+INCLUDE_ASM(_ZN2hh6needle20HeapProxyReturnZeroBEv);
+INCLUDE_ASM(_ZN2hh6needle23HeapCreateUserAllocatorEP20needleHeapConfig_tagP25needleHeapMeasureInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle20HeapProxySetUserDataEP24needleHeapProxyAlloc_taglj);
+INCLUDE_ASM(_ZN2hh6needle13HeapProxyFreeEP19needleHeapProxy_tagm);
+INCLUDE_ASM(_ZN2hh6needle21HeapProxyGetBlockSizeEll);
+INCLUDE_ASM(_ZN2hh6needle20HeapProxyReallocCopyEP24needleHeapProxyAlloc_tagmmj);
+INCLUDE_ASM(_ZN2hh6needle19HeapProxyWalkBlocksEP23needleTaskAllocator_tagil);

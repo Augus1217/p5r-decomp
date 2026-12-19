@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/battle/btlUnitSpawner.h"
 
-INCLUDE_ASM(_ZN14btlUnitSpawner9UnitClearEP19btlUnitClearArg_tag); // __int64 btlUnitSpawner::UnitClear(btlNaviTalkEncount *this, btlUnitClearTaskParam *)
-INCLUDE_ASM(_ZN14btlUnitSpawner11UnitRebuildEP21btlUnitRebuildArg_tag); // __int64 btlUnitSpawner::UnitRebuild(btlNaviTalkEncount *this, btlUnitRebuildTaskParam *)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedAEP26btlUnitResetMarkedAArg_tag); // __int64 btlUnitSpawner::UnitResetMarkedA(btlNaviTalkEncount *this, btlUnitResetMarkedFirstTaskParam *)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedBEP26btlUnitResetMarkedBArg_tag); // __int64 btlUnitSpawner::UnitResetMarkedB(btlNaviTalkEncount *this, btlUnitResetMarkedSecondTaskParam *)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateLinkedEv); // __int64 btlUnitSpawner::UnitCreateLinked(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateMarkedEv); // __int64 btlUnitSpawner::UnitCreateMarked(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner13UnitNoopFirstEv); // void btlUnitSpawner::UnitNoopFirst(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner14UnitNoopSecondEv); // void btlUnitSpawner::UnitNoopSecond(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomAEv); // __int64 btlUnitSpawner::UnitSpawnRandomA(gameSupportMsgQueue_t *)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomBEv); // __int64 btlUnitSpawner::UnitSpawnRandomB(gameSupportMsgQueue_t *)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotAEv); // __int64 btlUnitSpawner::UnitEnsureSlotA(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotBEv); // __int64 btlUnitSpawner::UnitEnsureSlotB(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotCEv); // __int64 btlUnitSpawner::UnitEnsureSlotC(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotDEv); // __int64 btlUnitSpawner::UnitEnsureSlotD(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotEEv); // __int64 btlUnitSpawner::UnitEnsureSlotE(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotFEv); // __int64 btlUnitSpawner::UnitEnsureSlotF(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotGEv); // __int64 btlUnitSpawner::UnitEnsureSlotG(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotHEv); // __int64 btlUnitSpawner::UnitEnsureSlotH(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnFlaggedEv); // __int64 btlUnitSpawner::UnitSpawnFlagged(gameSupportMsgQueue_t *)
+INCLUDE_ASM(_ZN14btlUnitSpawner9UnitClearEP19btlUnitClearArg_tag);
+INCLUDE_ASM(_ZN14btlUnitSpawner11UnitRebuildEP21btlUnitRebuildArg_tag);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedAEP26btlUnitResetMarkedAArg_tag);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitResetMarkedBEP26btlUnitResetMarkedBArg_tag);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateLinkedEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitCreateMarkedEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner13UnitNoopFirstEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner14UnitNoopSecondEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomAEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnRandomBEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotAEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotBEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotCEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotDEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotEEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotFEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotGEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner15UnitEnsureSlotHEv);
+INCLUDE_ASM(_ZN14btlUnitSpawner16UnitSpawnFlaggedEv);

@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdEnvironment.h"
 
-INCLUDE_ASM(gfdEnvironmentRelease); // __int64 gfdEnvironmentRelease(gfdEnvironment *a1)
-INCLUDE_ASM(gfdEnvironmentApplyScene); // __int64 gfdEnvironmentApplyScene(gfdEnvironment *)
-INCLUDE_ASM(gfdEnvironmentLightApplyScene); // void gfdEnvironmentLightApplyScene(gfdEnvironmentLight *pEnvLight, int index)
-INCLUDE_ASM(gfdEnvironmentIndependenceLightApplyScene); // void gfdEnvironmentIndependenceLightApplyScene(gfdEnvironmentLight *pEnvLight)
-INCLUDE_ASM(gfdEnvironmentCameraApplyScene); // void gfdEnvironmentCameraApplyScene(gfdEnvironmentCamera *pEnvCamera)
-INCLUDE_ASM(gfdEnvironmentFogApplyScene); // void gfdEnvironmentFogApplyScene(gfdEnvironmentFog *pEnvFog)
-INCLUDE_ASM(gfdEnvironmentHeightFogApplyScene); // void gfdEnvironmentHeightFogApplyScene(gfdEnvironmentHeightFog *pEnvHeightFog)
-INCLUDE_ASM(gfdEnvironmentHDRApplyScene); // void gfdEnvironmentHDRApplyScene(gfdEnvironmentHDR *pEnvHDR)
-INCLUDE_ASM(gfdEnvironmentDOFApplyScene); // __int64 gfdEnvironmentDOFApplyScene(gfdEnvironmentDOF *, _QWORD)
-INCLUDE_ASM(gfdEnvironmentPersonaStatusSet); // void gfdEnvironmentPersonaStatusSet(shdPersonaStatusFlagSet *)
-INCLUDE_ASM(gfdEnvironmentShadowApplyScene); // void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
-INCLUDE_ASM(gfdEnvironmentColorCorrectApplyScene); // void gfdEnvironmentColorCorrectApplyScene(gfdEnvironmentColorCorrect *pEnvColorCorrect)
-INCLUDE_ASM(gfdEnvironmentLightMapApplyScene); // void gfdEnvironmentLightMapApplyScene(gfdLightMapSceneState *)
-INCLUDE_ASM(gfdEnvironmentSetStatusFlags); // void gfdEnvironmentSetStatusFlags(shdPersonaStatusFlagSet *)
-INCLUDE_ASM(gfdEnvironmentSetParam); // void gfdEnvironmentSetParam(_DWORD *)
-INCLUDE_ASM(gfdEnvironmentPhysicsApplyScene); // void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics)
-INCLUDE_ASM(gfdEnvironmentClearColorApplyScene); // void gfdEnvironmentClearColorApplyScene(unsigned int clearColor)
-INCLUDE_ASM(gfdEnvironmentAcquireScene); // __int64 gfdEnvironmentAcquireScene(gfdEnvironment *)
-INCLUDE_ASM(gfdEnvironmentLoad); // struct gfdEnvironment *gfdEnvironmentLoad(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFile); // gfdEnvironment *gfdEnvironmentLoadAsyncFromFile(char *pFilename)
-INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFileJob); // void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork)
-INCLUDE_ASM(gfdEnvironmentCheckPrepared); // bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *)
-INCLUDE_ASM(gfdEnvironmentStreamReadInside); // char gfdEnvironmentStreamReadInside(gfdStream *pStream, gfdEnvironment *pEnv)
-INCLUDE_ASM(gfdEnvironmentCopy); // __int64 gfdEnvironmentCopy(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdFadeNearGet); // float gfdFadeNearGet()
-INCLUDE_ASM(gfdFadeFarGet); // float gfdFadeFarGet()
+INCLUDE_ASM(gfdEnvironmentRelease);
+INCLUDE_ASM(gfdEnvironmentApplyScene);
+INCLUDE_ASM(gfdEnvironmentLightApplyScene);
+INCLUDE_ASM(gfdEnvironmentIndependenceLightApplyScene);
+INCLUDE_ASM(gfdEnvironmentCameraApplyScene);
+INCLUDE_ASM(gfdEnvironmentFogApplyScene);
+INCLUDE_ASM(gfdEnvironmentHeightFogApplyScene);
+INCLUDE_ASM(gfdEnvironmentHDRApplyScene);
+INCLUDE_ASM(gfdEnvironmentDOFApplyScene);
+INCLUDE_ASM(gfdEnvironmentPersonaStatusSet);
+INCLUDE_ASM(gfdEnvironmentShadowApplyScene);
+INCLUDE_ASM(gfdEnvironmentColorCorrectApplyScene);
+INCLUDE_ASM(gfdEnvironmentLightMapApplyScene);
+INCLUDE_ASM(gfdEnvironmentSetStatusFlags);
+INCLUDE_ASM(gfdEnvironmentSetParam);
+INCLUDE_ASM(gfdEnvironmentPhysicsApplyScene);
+INCLUDE_ASM(gfdEnvironmentClearColorApplyScene);
+INCLUDE_ASM(gfdEnvironmentAcquireScene);
+INCLUDE_ASM(gfdEnvironmentLoad);
+INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFile);
+INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFileJob);
+INCLUDE_ASM(gfdEnvironmentCheckPrepared);
+INCLUDE_ASM(gfdEnvironmentStreamReadInside);
+INCLUDE_ASM(gfdEnvironmentCopy);
+INCLUDE_ASM(gfdFadeNearGet);
+INCLUDE_ASM(gfdFadeFarGet);

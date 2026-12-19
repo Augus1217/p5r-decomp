@@ -1,47 +1,47 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelMap.h"
 
-INCLUDE_ASM(fldPanelMapRingDraw); // void fldPanelMapRingDraw(float radiusX, float radiusY)
-INCLUDE_ASM(fldPanelRoadmapLoadStep); // __int64 fldPanelRoadmapLoadStep(gfdTask *a1)
-INCLUDE_ASM(fldLmapFree); // __int64 fldLmapFree(gfdTask *)
-INCLUDE_ASM(fldPanelMapLmapRelease); // unsigned int *fldPanelMapLmapRelease(unsigned int **lmap)
-INCLUDE_ASM(fldPanelRoadmapInputSetup); // void fldPanelRoadmapInputSetup(fldPanelRoadmap_t *roadmap)
-INCLUDE_ASM(fldPanelRoadmapKeysSetup); // unsigned int *fldPanelRoadmapKeysSetup(fldPanelRoadmapKeys *)
-INCLUDE_ASM(fldPanelMapGetSubWork); // sub_BE97C4_ret_t *fldPanelMapGetSubWork(__int64 a1)
-INCLUDE_ASM(fldPanelRoadmapBindingCopy); // unsigned int *fldPanelRoadmapBindingCopy(fldPanelRoadmapBinding *, fldPanelRoadmapBindingSrc *)
-INCLUDE_ASM(fldPanelMapCreate); // gfdTask *fldPanelMapCreate(gfdTask *)
-INCLUDE_ASM(_fldPanelMapUpdate); // __int64 _fldPanelMapUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldPanelMapShutdown); // void fldPanelMapShutdown(gfdTask *id)
-INCLUDE_ASM(fldPanelMapReadSync); // __int64 fldPanelMapReadSync(gfdTask *a1)
-INCLUDE_ASM(fldPanelMapMaskFadeStartEx); // void fldPanelMapMaskFadeStartEx(fldPanelMapUpdate *, unsigned __int8, __int64, unsigned __int8)
-INCLUDE_ASM(fldPanelMapIsIdle); // bool fldPanelMapIsIdle(fldPanelMap *)
-INCLUDE_ASM(fldPanelMapGetPartsInfo); // __int64 fldPanelMapGetPartsInfo(gfdTask *a1)
-INCLUDE_ASM(fldPanelMapInitRoadmapState); // __int64 fldPanelMapInitRoadmapState(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelMapReset); // __int64 fldPanelMapReset(gfdTask *)
-INCLUDE_ASM(fldPanelMapRequestEntry); // __int64 fldPanelMapRequestEntry(gfdTask *result)
-INCLUDE_ASM(fldPanelMapStartEntry); // __int64 fldPanelMapStartEntry(gfdTask *)
-INCLUDE_ASM(fldPanelMapRequestExit); // __int64 fldPanelMapRequestExit(gfdTask *result)
-INCLUDE_ASM(fldPanelMapRequestExitRapid); // __int64 fldPanelMapRequestExitRapid(gfdTask *)
-INCLUDE_ASM(fldPanelMapRequestChange); // void fldPanelMapRequestChange(gfdTask *a_id, unsigned __int16 a_major, unsigned __int16 a_minor)
-INCLUDE_ASM(fldPanelMapChangeParts); // void fldPanelMapChangeParts(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelMapInitView); // float fldPanelMapInitView()
-INCLUDE_ASM(fldPanelMapIsVisible); // gfdTask *fldPanelMapIsVisible()
-INCLUDE_ASM(fldPanelMapGetTask); // gfdTask *fldPanelMapGetTask(void)
-INCLUDE_ASM(fldPanelMapRequestSlide); // gfdTask *fldPanelMapRequestSlide(_QWORD, _QWORD)
-INCLUDE_ASM(fldPanelMapClearParts); // gfdTask *fldPanelMapClearParts()
-INCLUDE_ASM(_ZN18fldPanelMapHandlerD1Ev); // unsigned int *fldPanelMapHandler::~fldPanelMapHandler(fldPanelMapHandler *)
-INCLUDE_ASM(_ZN18fldPanelMapHandlerD0Ev); // __int64 fldPanelMapHandler::~fldPanelMapHandler(fldPanelMapHandler *)
-INCLUDE_ASM(fldPanelMapGetMapData); // __int64 fldPanelMapGetMapData()
-INCLUDE_ASM(fldPanelMapRenderWhole); // void fldPanelMapRenderWhole(__int64, void *)
-INCLUDE_ASM(fldPanelMapDrawSymbols); // __int64 fldPanelMapDrawSymbols(__int64, fldPanelMapSymbolParam *)
-INCLUDE_ASM(zMask_beforeMask); // void zMask_beforeMask(float a_fX, float a_fY, float a_fW, float a_fH)
-INCLUDE_ASM(fldPanelMapUpdateAll); // __int64 fldPanelMapUpdateAll(fldPanelMapView *)
-INCLUDE_ASM(wholeMap_update); // float wholeMap_update(fldPanelMapIconParam *, fldPanelMapPosEntry *, fldPanelMapIconSize *, char)
-INCLUDE_ASM(fldPanelMapDrawMaskTexture); // __int64 fldPanelMapDrawMaskTexture(fldPanelMapDrawOwner *)
-INCLUDE_ASM(fldPanelMapSetSprite); // __int64 fldPanelMapSetSprite(sprWork_s *, int, unsigned int, char, char, float, float, float, float, float, float, long double, float, __int64, __int64, __int64, fldPanelMapIconUV *)
-INCLUDE_ASM(fldPanelMapMakeIconQuad); // void fldPanelMapMakeIconQuad(fldPanelMapQuadOwner *, fldPanelMapQuadVertex *, float *, int, int, int, char, float)
-INCLUDE_ASM(fldPanelMapDrawIcon); // void fldPanelMapDrawIcon(fldPanelMapIconWork *, unsigned int, float *, float *, unsigned int, char, float)
-INCLUDE_ASM(fldPanelMapFindUnitInMask); // __int64 fldPanelMapFindUnitInMask(fldMainWorkPanelMask *, float *)
-INCLUDE_ASM(fldPanelMapCheckUnitInMask); // __int64 fldPanelMapCheckUnitInMask(fldMainWorkPanelMask *, float *)
-INCLUDE_ASM(fldPanelMapDrawMarker); // void fldPanelMapDrawMarker(fldPanelMapQuadOwner *, float *, unsigned int)
-INCLUDE_ASM(mapAnim_update); // void mapAnim_update(fldPanelMapAnim *, void *a2)
+INCLUDE_ASM(fldPanelMapRingDraw);
+INCLUDE_ASM(fldPanelRoadmapLoadStep);
+INCLUDE_ASM(fldLmapFree);
+INCLUDE_ASM(fldPanelMapLmapRelease);
+INCLUDE_ASM(fldPanelRoadmapInputSetup);
+INCLUDE_ASM(fldPanelRoadmapKeysSetup);
+INCLUDE_ASM(fldPanelMapGetSubWork);
+INCLUDE_ASM(fldPanelRoadmapBindingCopy);
+INCLUDE_ASM(fldPanelMapCreate);
+INCLUDE_ASM(_fldPanelMapUpdate);
+INCLUDE_ASM(fldPanelMapShutdown);
+INCLUDE_ASM(fldPanelMapReadSync);
+INCLUDE_ASM(fldPanelMapMaskFadeStartEx);
+INCLUDE_ASM(fldPanelMapIsIdle);
+INCLUDE_ASM(fldPanelMapGetPartsInfo);
+INCLUDE_ASM(fldPanelMapInitRoadmapState);
+INCLUDE_ASM(fldPanelMapReset);
+INCLUDE_ASM(fldPanelMapRequestEntry);
+INCLUDE_ASM(fldPanelMapStartEntry);
+INCLUDE_ASM(fldPanelMapRequestExit);
+INCLUDE_ASM(fldPanelMapRequestExitRapid);
+INCLUDE_ASM(fldPanelMapRequestChange);
+INCLUDE_ASM(fldPanelMapChangeParts);
+INCLUDE_ASM(fldPanelMapInitView);
+INCLUDE_ASM(fldPanelMapIsVisible);
+INCLUDE_ASM(fldPanelMapGetTask);
+INCLUDE_ASM(fldPanelMapRequestSlide);
+INCLUDE_ASM(fldPanelMapClearParts);
+INCLUDE_ASM(_ZN18fldPanelMapHandlerD1Ev);
+INCLUDE_ASM(_ZN18fldPanelMapHandlerD0Ev);
+INCLUDE_ASM(fldPanelMapGetMapData);
+INCLUDE_ASM(fldPanelMapRenderWhole);
+INCLUDE_ASM(fldPanelMapDrawSymbols);
+INCLUDE_ASM(zMask_beforeMask);
+INCLUDE_ASM(fldPanelMapUpdateAll);
+INCLUDE_ASM(wholeMap_update);
+INCLUDE_ASM(fldPanelMapDrawMaskTexture);
+INCLUDE_ASM(fldPanelMapSetSprite);
+INCLUDE_ASM(fldPanelMapMakeIconQuad);
+INCLUDE_ASM(fldPanelMapDrawIcon);
+INCLUDE_ASM(fldPanelMapFindUnitInMask);
+INCLUDE_ASM(fldPanelMapCheckUnitInMask);
+INCLUDE_ASM(fldPanelMapDrawMarker);
+INCLUDE_ASM(mapAnim_update);

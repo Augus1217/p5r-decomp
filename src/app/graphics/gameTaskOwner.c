@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/graphics/gameTaskOwner.h"
 
-INCLUDE_ASM(fldIconTextureSetRequestEnd); // void fldIconTextureSetRequestEnd(fldIconTextureSetEnd *)
-INCLUDE_ASM(gameIconPreviewCtxFlushIfValid); // __int64 gameIconPreviewCtxFlushIfValid(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameIconTextureSetReleaseUnused); // __int64 gameIconTextureSetReleaseUnused(gameIconTextureSetCtx *)
-INCLUDE_ASM(gameIconPreviewCtxFlushQueue); // __int64 gameIconPreviewCtxFlushQueue(void *a1)
-INCLUDE_ASM(itfPreviewDraw); // void itfPreviewDraw(gamePreviewCtx *, int *)
-INCLUDE_ASM(gfdRenderSlotPreview); // void gfdRenderSlotPreview(gamePreviewCtx *, itfPreviewRequest *)
-INCLUDE_ASM(itfGetKeyName); // __int64 itfGetKeyName(__int64 code)
-INCLUDE_ASM(gfdCollectModelSlots); // void gfdCollectModelSlots(gfdCollectCtx *, __int64 *, int mode, int row)
-INCLUDE_ASM(gameIconTextureContextInit); // __int64 gameIconTextureContextInit()
-INCLUDE_ASM(gfdKeyHelpSlotsInit); // __int64 gfdKeyHelpSlotsInit()
-INCLUDE_ASM(subButtonInfoLoadTaskGet); // __int64 subButtonInfoLoadTaskGet()
-INCLUDE_ASM(_ZN17gameSubButtonTaskD1Ev); // gfdTask *gameSubButtonTask::~gameSubButtonTask(appTaskOwner *)
-INCLUDE_ASM(_ZN13gameTaskOwner7DestroyEv); // gfdTask *gameTaskOwner::Destroy(gameTaskOwner *this)
-INCLUDE_ASM(subButtonInfoCreate); // void subButtonInfoCreate()
-INCLUDE_ASM(subButtonInfoDestroy); // __int64 subButtonInfoDestroy()
-INCLUDE_ASM(subButtonInfoLoadUpdate); // void subButtonInfoLoadUpdate(sprMainSpriteSet *, long double)
-INCLUDE_ASM(subButtonInfoParse); // __int64 subButtonInfoParse(sprMainSpriteSet *)
+INCLUDE_ASM(fldIconTextureSetRequestEnd);
+INCLUDE_ASM(gameIconPreviewCtxFlushIfValid);
+INCLUDE_ASM(gameIconTextureSetReleaseUnused);
+INCLUDE_ASM(gameIconPreviewCtxFlushQueue);
+INCLUDE_ASM(itfPreviewDraw);
+INCLUDE_ASM(gfdRenderSlotPreview);
+INCLUDE_ASM(itfGetKeyName);
+INCLUDE_ASM(gfdCollectModelSlots);
+INCLUDE_ASM(gameIconTextureContextInit);
+INCLUDE_ASM(gfdKeyHelpSlotsInit);
+INCLUDE_ASM(subButtonInfoLoadTaskGet);
+INCLUDE_ASM(_ZN17gameSubButtonTaskD1Ev);
+INCLUDE_ASM(_ZN13gameTaskOwner7DestroyEv);
+INCLUDE_ASM(subButtonInfoCreate);
+INCLUDE_ASM(subButtonInfoDestroy);
+INCLUDE_ASM(subButtonInfoLoadUpdate);
+INCLUDE_ASM(subButtonInfoParse);

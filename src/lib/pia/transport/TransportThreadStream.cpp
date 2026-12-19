@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/pia/transport/TransportThreadStream.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream14SetNexStreamIdEv); // nn::pia::transport::TransportThreadStream *nn::pia::transport::TransportThreadStream::SetNexStreamId(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream3NopEv); // void nn::pia::transport::TransportThreadStream::Nop()
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream9InitListsEv); // void nn::pia::transport::TransportThreadStream::InitLists(_QWORD *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream11InitBuffersEji); // _QWORD *nn::pia::transport::TransportThreadStream::InitBuffers(__int64, unsigned int, int)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream14ReleaseBuffersEv); // void nn::pia::transport::TransportThreadStream::ReleaseBuffers(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport16SendThreadStream15SetPacketOutputEPNS0_6common13IPacketOutputE); // nn::pia::transport::SendThreadStream *nn::pia::transport::SendThreadStream::SetPacketOutput(nn::pia::transport::SendThreadStream *this, nn::pia::common::IPacketOutput *output)
-INCLUDE_ASM(_ZN2nn3pia9transport19ReceiveThreadStream14SetPacketInputEPNS0_6common12IPacketInputE); // nn::pia::transport::ReceiveThreadStream *nn::pia::transport::ReceiveThreadStream::SetPacketInput(nn::pia::transport::ReceiveThreadStream *this, nn::pia::common::IPacketInput *input)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream18ReleaseQueuedNodesEv); // void nn::pia::transport::TransportThreadStream::ReleaseQueuedNodes(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport16NetworkSimulator7ReceiveEl); // nn::pia::Result nn::pia::transport::NetworkSimulator::Receive(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream4SendEl); // nn::pia::Result nn::pia::transport::TransportThreadStream::Send(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream12GetSendDelayEPNS0_6common11InetAddressE); // __int64 nn::pia::transport::TransportThreadStream::GetSendDelay(__int64, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream6UpdateEv); // nn::pia::Result nn::pia::transport::TransportThreadStream::Update(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStreamC2Ev); // void nn::pia::transport::TransportThreadStream::TransportThreadStream(nn::pia::transport::TransportThreadStream *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream10ThreadFuncEPN4pead6ThreadEl); // __int64 nn::pia::transport::TransportThreadStream::ThreadFunc(nn::pia::transport::TransportThreadStream *this, pead::Thread *, __int64)
-INCLUDE_ASM(_ZN2nn3pia6common12FixedObjListINS0_9transport21TransportThreadStream26PacketLossEmulationSettingELj17EEC2Ev); // void nn::pia::common::FixedObjList<nn::pia::transport::TransportThreadStream::PacketLossEmulationSetting, 17u>::FixedObjList(void *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStreamD1Ev); // void nn::pia::transport::TransportThreadStream::~TransportThreadStream(nn::pia::transport::TransportThreadStream *)
-INCLUDE_ASM(_ZN2nn3pia6common11UnreachableEllllll); // ReturnBuffer24 nn::pia::common::Unreachable(__int64, __int64, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream5StartElitjic); // nn::pia::Result nn::pia::transport::TransportThreadStream::Start(__int64, __int64, int, unsigned __int16, unsigned int, int, char)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream8ShutdownEv); // __int64 nn::pia::transport::TransportThreadStream::Shutdown(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream7StartupEv); // nn::pia::Result nn::pia::transport::TransportThreadStream::Startup(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream7CleanupEv); // __int64 nn::pia::transport::TransportThreadStream::Cleanup(nn::pia::transport::TransportThreadStream *this)
-INCLUDE_ASM(_ZNK2nn3pia9transport21TransportThreadStream13GetLastResultEv); // void __usercall nn::pia::transport::TransportThreadStream::GetLastResult(void *, nn::pia::transport::TransportThreadStream *)
-INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream16ShouldDropPacketEPNS0_6common11InetAddressE); // bool nn::pia::transport::TransportThreadStream::ShouldDropPacket(__int64, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN4pead9Delegate2IN2nn3pia9transport21TransportThreadStreamEPNS_6ThreadElE6invokeES6_l); // __int64 pead::Delegate2<nn::pia::transport::TransportThreadStream, pead::Thread*, long>::invoke(pead::Delegate2 *this, pead::Thread *, __int64)
-INCLUDE_ASM(_ZNK4pead9Delegate2IN2nn3pia9transport21TransportThreadStreamEPNS_6ThreadElE5cloneEPNS_4HeapE); // __int64 pead::Delegate2<nn::pia::transport::TransportThreadStream, pead::Thread*, long>::clone(pead::Delegate2 *this, pead::Heap *)
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream14SetNexStreamIdEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream3NopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream9InitListsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream11InitBuffersEji);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream14ReleaseBuffersEv);
+INCLUDE_ASM(_ZN2nn3pia9transport16SendThreadStream15SetPacketOutputEPNS0_6common13IPacketOutputE);
+INCLUDE_ASM(_ZN2nn3pia9transport19ReceiveThreadStream14SetPacketInputEPNS0_6common12IPacketInputE);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream18ReleaseQueuedNodesEv);
+INCLUDE_ASM(_ZN2nn3pia9transport16NetworkSimulator7ReceiveEl);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream4SendEl);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream12GetSendDelayEPNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream6UpdateEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStreamC2Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream10ThreadFuncEPN4pead6ThreadEl);
+INCLUDE_ASM(_ZN2nn3pia6common12FixedObjListINS0_9transport21TransportThreadStream26PacketLossEmulationSettingELj17EEC2Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStreamD1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common11UnreachableEllllll);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream5StartElitjic);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream8ShutdownEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream7StartupEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream7CleanupEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport21TransportThreadStream13GetLastResultEv);
+INCLUDE_ASM(_ZN2nn3pia9transport21TransportThreadStream16ShouldDropPacketEPNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN4pead9Delegate2IN2nn3pia9transport21TransportThreadStreamEPNS_6ThreadElE6invokeES6_l);
+INCLUDE_ASM(_ZNK4pead9Delegate2IN2nn3pia9transport21TransportThreadStreamEPNS_6ThreadElE5cloneEPNS_4HeapE);

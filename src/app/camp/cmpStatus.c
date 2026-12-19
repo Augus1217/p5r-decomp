@@ -1,62 +1,62 @@
 #include "include_asm.h"
 #include "app/camp/cmpStatus.h"
 
-INCLUDE_ASM(cmpStatusRelease); // __int64 cmpStatusRelease(cmpStatus *)
-INCLUDE_ASM(cmpStatusInit); // unsigned int *cmpStatusInit(cmpStatus *, cmpStatusParam *)
-INCLUDE_ASM(cmpStatusInitCard); // unsigned int *cmpStatusInitCard(cmpStatus *, cmpStatusCardWork *)
-INCLUDE_ASM(cmpStatusInitSwitches); // __int64 cmpStatusInitSwitches(cmpStatus *)
-INCLUDE_ASM(cmpStatusSetSelect); // __int64 cmpStatusSetSelect(cmpStatusSelect *, int)
-INCLUDE_ASM(cmpStatusSetInput); // __int64 cmpStatusSetInput(cmpStatusInput *, char)
-INCLUDE_ASM(cmpStatusInputDisableSlot); // __int64 cmpStatusInputDisableSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpStatusInputEnable); // __int64 cmpStatusInputEnable(cmpStatusInputPair *)
-INCLUDE_ASM(cmpStatusInputDisable); // __int64 cmpStatusInputDisable(cmpStatusInputPair *)
-INCLUDE_ASM(cmpStatusKeyhelpSet); // float *cmpStatusKeyhelpSet(cmpStatusInputPair *, char)
-INCLUDE_ASM(cmpStatusDrawInit); // __int64 cmpStatusDrawInit(void *)
-INCLUDE_ASM(cmpStatusMenuUpdateFusionFlags); // __int64 cmpStatusMenuUpdateFusionFlags(cmpStatusMenuWork *, long double)
-INCLUDE_ASM(cmpChgActionCampStatus); // char cmpChgActionCampStatus(_cmp_status_draw_type *cmpStatusDraw, char Action)
-INCLUDE_ASM(cmpStatusSyncOnce); // __int64 cmpStatusSyncOnce(cmpStatusSync *)
-INCLUDE_ASM(cmpStatusSetCursorIndex); // __int64 cmpStatusSetCursorIndex(cmpStatusCursorWork *, int, unsigned int)
-INCLUDE_ASM(cmpStatusBgSetup); // void cmpStatusBgSetup(cmpStatusWork *, char)
-INCLUDE_ASM(cmpStatusIsFlagSet); // __int64 cmpStatusIsFlagSet()
-INCLUDE_ASM(cmpPersonaStatusMouseUpdate); // void cmpPersonaStatusMouseUpdate(cmpPersonaMouseWork *a1, _QWORD)
-INCLUDE_ASM(cmpStatusPersonaMouseDraw); // __int64 cmpStatusPersonaMouseDraw(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpStatusDetailDraw); // __int64 cmpStatusDetailDraw(cmpPersonaMouseWork *a1, _QWORD)
-INCLUDE_ASM(cmpStatusQstScrInitLayout); // __int64 cmpStatusQstScrInitLayout(cmpStatusSequenceWork *)
-INCLUDE_ASM(cmpStatusNoopEnter); // void cmpStatusNoopEnter()
-INCLUDE_ASM(cmpStatusCursorMoveUp); // __int64 cmpStatusCursorMoveUp(cmpStatusCursorWork *)
-INCLUDE_ASM(cmpStatusCursorMoveDown); // __int64 cmpStatusCursorMoveDown(cmpStatusCursorWork *)
-INCLUDE_ASM(cmpStatusIsReady); // __int64 cmpStatusIsReady(cmpStatusCursorWork *)
-INCLUDE_ASM(cmpStatusRandomizePos); // void cmpStatusRandomizePos(cmpStatusCursorWork *)
-INCLUDE_ASM(cmpStatusSetFlag); // void cmpStatusSetFlag(cmpStatusState *, char)
-INCLUDE_ASM(cmpStatusNoopLineup); // void cmpStatusNoopLineup()
-INCLUDE_ASM(cmpStatusNoopChgAct); // void cmpStatusNoopChgAct()
-INCLUDE_ASM(cmpUpdateForceCampStatus); // void cmpUpdateForceCampStatus(cmpStatusForceWork *)
-INCLUDE_ASM(cmpAnimSyncCampStatus); // char cmpAnimSyncCampStatus(_cmp_status_draw_type *cmpStatusDraw)
-INCLUDE_ASM(cmpStatusPersonaReset); // gfdTask *cmpStatusPersonaReset(cmpStatusPersona *)
-INCLUDE_ASM(cmpDestroyCampItem); // void cmpDestroyCampItem(cmpCampItemWork *)
-INCLUDE_ASM(cmpStatusFusionEffectUpdate); // __int64 cmpStatusFusionEffectUpdate(cmpStatusSkillWork *, int)
-INCLUDE_ASM(cmpStatusGetRemain); // __int64 cmpStatusGetRemain(cmpStatusCounter *)
-INCLUDE_ASM(cmpStatusSetSlot); // __int64 cmpStatusSetSlot(cmpStatusSlots *, signed int)
-INCLUDE_ASM(cmpStatusBeforeEndProc); // void cmpStatusBeforeEndProc(_cmp_status_draw_type *cmpStatusDraw)
-INCLUDE_ASM(cmpStatusWaitTaskEnd); // __int64 cmpStatusWaitTaskEnd(cmpStatusTaskWait *)
-INCLUDE_ASM(cmpStatusPanelAct); // __int64 cmpStatusPanelAct(cmpStatusPanelMsgOwner *, __int16, __int64)
-INCLUDE_ASM(cmpStatusPanelSelect); // void cmpStatusPanelSelect(cmpStatusPanelCtx *, char, char)
-INCLUDE_ASM(cmpStatusPanelViewUpdate); // bool cmpStatusPanelViewUpdate(cmpStatusPanelCtx *)
-INCLUDE_ASM(cmpStatusHeroParaTaskStart); // gfdTask *cmpStatusHeroParaTaskStart(cmpStatusHeroParaTarget *, cmpStatusHeroParaCurrent *)
-INCLUDE_ASM(cmpStatusHeroParaTaskStartEmpty); // __int64 cmpStatusHeroParaTaskStartEmpty(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpStatusHeroParaCheckEnd); // __int64 cmpStatusHeroParaCheckEnd()
-INCLUDE_ASM(fldStatusHeroParaSetFlag); // gfdTask *fldStatusHeroParaSetFlag()
-INCLUDE_ASM(fldStatusHeroParaCheckFlag); // __int64 fldStatusHeroParaCheckFlag()
-INCLUDE_ASM(cmpStatusHeroParaSetBit4); // gfdTask *cmpStatusHeroParaSetBit4()
-INCLUDE_ASM(cmpStatusHeroParaCheckBit6); // __int64 cmpStatusHeroParaCheckBit6()
-INCLUDE_ASM(cmpStatusHeroParaSetModeA); // gfdTask *cmpStatusHeroParaSetModeA()
-INCLUDE_ASM(cmpStatusHeroParaSetModeB); // gfdTask *cmpStatusHeroParaSetModeB()
-INCLUDE_ASM(cmpStatusHeroParaSetBit10); // gfdTask *cmpStatusHeroParaSetBit10()
-INCLUDE_ASM(cmpStatusHeroParaIsClosed); // __int64 cmpStatusHeroParaIsClosed()
-INCLUDE_ASM(cmpMiscQstScrMain); // __int64 cmpMiscQstScrMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpStatusLevelupTaskExit); // __int64 cmpStatusLevelupTaskExit(gfdTask *)
-INCLUDE_ASM(cmpStatusLevelupStart); // __int64 cmpStatusLevelupStart(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, __int64 a10)
-INCLUDE_ASM(cmpStatusLevelupCheckEnd); // __int64 cmpStatusLevelupCheckEnd()
-INCLUDE_ASM(cmpStatusGetObjectClassName); // __int64 cmpStatusGetObjectClassName()
-INCLUDE_ASM(cmpFusionEffectUpdate); // void cmpFusionEffectUpdate(cmpStatusMenuWork *, int)
-INCLUDE_ASM(cmpStatusCombSkillEffectCreate); // __int64 cmpStatusCombSkillEffectCreate(cmpStatusEffectWork *, int, float)
+INCLUDE_ASM(cmpStatusRelease);
+INCLUDE_ASM(cmpStatusInit);
+INCLUDE_ASM(cmpStatusInitCard);
+INCLUDE_ASM(cmpStatusInitSwitches);
+INCLUDE_ASM(cmpStatusSetSelect);
+INCLUDE_ASM(cmpStatusSetInput);
+INCLUDE_ASM(cmpStatusInputDisableSlot);
+INCLUDE_ASM(cmpStatusInputEnable);
+INCLUDE_ASM(cmpStatusInputDisable);
+INCLUDE_ASM(cmpStatusKeyhelpSet);
+INCLUDE_ASM(cmpStatusDrawInit);
+INCLUDE_ASM(cmpStatusMenuUpdateFusionFlags);
+INCLUDE_ASM(cmpChgActionCampStatus);
+INCLUDE_ASM(cmpStatusSyncOnce);
+INCLUDE_ASM(cmpStatusSetCursorIndex);
+INCLUDE_ASM(cmpStatusBgSetup);
+INCLUDE_ASM(cmpStatusIsFlagSet);
+INCLUDE_ASM(cmpPersonaStatusMouseUpdate);
+INCLUDE_ASM(cmpStatusPersonaMouseDraw);
+INCLUDE_ASM(cmpStatusDetailDraw);
+INCLUDE_ASM(cmpStatusQstScrInitLayout);
+INCLUDE_ASM(cmpStatusNoopEnter);
+INCLUDE_ASM(cmpStatusCursorMoveUp);
+INCLUDE_ASM(cmpStatusCursorMoveDown);
+INCLUDE_ASM(cmpStatusIsReady);
+INCLUDE_ASM(cmpStatusRandomizePos);
+INCLUDE_ASM(cmpStatusSetFlag);
+INCLUDE_ASM(cmpStatusNoopLineup);
+INCLUDE_ASM(cmpStatusNoopChgAct);
+INCLUDE_ASM(cmpUpdateForceCampStatus);
+INCLUDE_ASM(cmpAnimSyncCampStatus);
+INCLUDE_ASM(cmpStatusPersonaReset);
+INCLUDE_ASM(cmpDestroyCampItem);
+INCLUDE_ASM(cmpStatusFusionEffectUpdate);
+INCLUDE_ASM(cmpStatusGetRemain);
+INCLUDE_ASM(cmpStatusSetSlot);
+INCLUDE_ASM(cmpStatusBeforeEndProc);
+INCLUDE_ASM(cmpStatusWaitTaskEnd);
+INCLUDE_ASM(cmpStatusPanelAct);
+INCLUDE_ASM(cmpStatusPanelSelect);
+INCLUDE_ASM(cmpStatusPanelViewUpdate);
+INCLUDE_ASM(cmpStatusHeroParaTaskStart);
+INCLUDE_ASM(cmpStatusHeroParaTaskStartEmpty);
+INCLUDE_ASM(cmpStatusHeroParaCheckEnd);
+INCLUDE_ASM(fldStatusHeroParaSetFlag);
+INCLUDE_ASM(fldStatusHeroParaCheckFlag);
+INCLUDE_ASM(cmpStatusHeroParaSetBit4);
+INCLUDE_ASM(cmpStatusHeroParaCheckBit6);
+INCLUDE_ASM(cmpStatusHeroParaSetModeA);
+INCLUDE_ASM(cmpStatusHeroParaSetModeB);
+INCLUDE_ASM(cmpStatusHeroParaSetBit10);
+INCLUDE_ASM(cmpStatusHeroParaIsClosed);
+INCLUDE_ASM(cmpMiscQstScrMain);
+INCLUDE_ASM(cmpStatusLevelupTaskExit);
+INCLUDE_ASM(cmpStatusLevelupStart);
+INCLUDE_ASM(cmpStatusLevelupCheckEnd);
+INCLUDE_ASM(cmpStatusGetObjectClassName);
+INCLUDE_ASM(cmpFusionEffectUpdate);
+INCLUDE_ASM(cmpStatusCombSkillEffectCreate);

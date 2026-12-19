@@ -1,61 +1,61 @@
 #include "include_asm.h"
 #include "app/field/fldProc_2.h"
 
-INCLUDE_ASM(procSetPause); // __int64 procSetPause(gfdTask *, long double)
-INCLUDE_ASM(fldCheckExec); // bool fldCheckExec(gfdTask *)
-INCLUDE_ASM(fldProcCheckEnd); // __int64 fldProcCheckEnd(gfdTask *)
-INCLUDE_ASM(fldPanelDisableHide); // __int64 fldPanelDisableHide(gfdTask *result)
-INCLUDE_ASM(fldCheckScnChangeReq); // bool fldCheckScnChangeReq(gfdTask *)
-INCLUDE_ASM(fldPCCheckSearchMode); // __int64 fldPCCheckSearchMode(gfdTask *)
-INCLUDE_ASM(fldTaskSetFloatParam); // __int64 fldTaskSetFloatParam(gfdTask *result, float a2)
-INCLUDE_ASM(fldProcStartResidentScript3); // __int64 fldProcStartResidentScript3(__int64 a1)
-INCLUDE_ASM(timerCheckEnd); // char timerCheckEnd(fldMainWork_t *pWork)
-INCLUDE_ASM(fldDngSetBGObj); // __int64 fldDngSetBGObj(fldDngRouteCheck *)
-INCLUDE_ASM(fldSubTaskCheckDone); // __int64 fldSubTaskCheckDone(fldSubTask *)
-INCLUDE_ASM(fldEnemyEncountExec); // __int64 fldEnemyEncountExec(fldEnemyEncountTask *)
-INCLUDE_ASM(fldSubTaskCheckEnd); // __int64 fldSubTaskCheckEnd(fldSubTask *)
-INCLUDE_ASM(fldLocalTryEncount); // __int64 fldLocalTryEncount(fldLocalEncount *)
-INCLUDE_ASM(battleCheckEnd); // char battleCheckEnd(fldMainWork_t *pWork)
-INCLUDE_ASM(hitExec); // char hitExec(fldMainWork_t *pWork)
-INCLUDE_ASM(fldProcUpdateSubTask); // __int64 fldProcUpdateSubTask(fldProcSubWork *)
-INCLUDE_ASM(npcExec); // char npcExec(fldMainWork_t *pWork)
-INCLUDE_ASM(fldProcNpcCheckEnd); // __int64 fldProcNpcCheckEnd(fldEventNpcWork *)
-INCLUDE_ASM(fldProcCheckDoorInteract); // __int64 fldProcCheckDoorInteract(fldProcInteractWork *)
-INCLUDE_ASM(fldProcCheckDngEnd); // __int64 fldProcCheckDngEnd(fldProcDngWork *)
-INCLUDE_ASM(tboxExec); // char tboxExec(fldMainWork_t *pWork)
-INCLUDE_ASM(fldProcCheckLocalEnd); // __int64 fldProcCheckLocalEnd(fldProcWork_t *)
-INCLUDE_ASM(fldProcStartSixSenseByHitPos); // fldPos_t *fldProcStartSixSenseByHitPos(void *)
-INCLUDE_ASM(fldProcCheckCommonScriptEnd); // __int64 fldProcCheckCommonScriptEnd(fldProcCommonScriptWork *)
-INCLUDE_ASM(fldProcStartSixSenseScript); // __int64 fldProcStartSixSenseScript(fldProcSixSenseWork *)
-INCLUDE_ASM(fldProcCheckCommonScriptDone); // __int64 fldProcCheckCommonScriptDone(fldProcEventWork *)
-INCLUDE_ASM(fldProcStartSixSense); // __int64 fldProcStartSixSense(fldProcMainWorkView *)
-INCLUDE_ASM(j_fldLocalCheckEndCommonScript); // __int64 j_fldLocalCheckEndCommonScript(__int64 a1)
-INCLUDE_ASM(fldProcCheckSearchObject); // __int64 fldProcCheckSearchObject(void *)
-INCLUDE_ASM(fldProcRouteCheckEnd); // __int64 fldProcRouteCheckEnd(fldRouteWork *)
-INCLUDE_ASM(partyExec); // char partyExec(fldMainWork_t *pWork)
-INCLUDE_ASM(fldProcPcCheckEndRelease); // __int64 fldProcPcCheckEndRelease(fldEventNpcWork *)
-INCLUDE_ASM(fldProcReturnZero); // __int64 fldProcReturnZero()
-INCLUDE_ASM(fldProcTaskCheckEnd); // __int64 fldProcTaskCheckEnd(fldEventNpcWork *)
-INCLUDE_ASM(campExec); // char campExec(fldMainWork_t *pWork)
-INCLUDE_ASM(campCheckEnd); // char campCheckEnd(fldMainWork_t *pWork)
-INCLUDE_ASM(fldCmnScrStart); // __int64 fldCmnScrStart(fldCmnScrWork *)
-INCLUDE_ASM(fldPanelRoadmapUpdate); // __int64 fldPanelRoadmapUpdate(fldPanelRoadmapMainView *)
-INCLUDE_ASM(fldLocalStartMenuScript); // __int64 fldLocalStartMenuScript(void *)
-INCLUDE_ASM(fldProcResumeCheckEnd); // __int64 fldProcResumeCheckEnd(fldPauseResumeWork *)
-INCLUDE_ASM(fldProcStartObjInteract); // __int64 fldProcStartObjInteract(fldProcObjInteractWork *)
-INCLUDE_ASM(fldProcTaskCheckExist); // __int64 fldProcTaskCheckExist(fldSubTask *)
-INCLUDE_ASM(fldMissionStart); // __int64 fldMissionStart(void *)
-INCLUDE_ASM(fldCmnScrEnd); // __int64 fldCmnScrEnd(fldCmnScrEndWork *)
-INCLUDE_ASM(fldMainCheckCoverStart); // __int64 fldMainCheckCoverStart(fldMainCoverOwner *)
-INCLUDE_ASM(fldProcSyncPause); // __int64 fldProcSyncPause(__int64 a1)
-INCLUDE_ASM(fldLocalResumeFromPause); // __int64 fldLocalResumeFromPause(fldLocalPauseWork *)
-INCLUDE_ASM(fldLocalSetMouseFromState); // __int64 fldLocalSetMouseFromState(__int64 a1)
-INCLUDE_ASM(fldPauseStart); // __int64 fldPauseStart(fldPauseStartWork *)
-INCLUDE_ASM(fldPauseEnd); // __int64 fldPauseEnd(fldPauseEndWork *)
-INCLUDE_ASM(fldProcStartPCFadeOut); // __int64 fldProcStartPCFadeOut(fldProcPCFadeWork *)
-INCLUDE_ASM(fldProcClearPCFade); // __int64 fldProcClearPCFade(__int64 a1)
-INCLUDE_ASM(fldProcStartTransform); // gfdTask *fldProcStartTransform(fldProcTransformWork *)
-INCLUDE_ASM(fldProcWaitCheckEnd); // __int64 fldProcWaitCheckEnd(fldSubTask *)
-INCLUDE_ASM(fldProcCheckSaveEnable); // __int64 fldProcCheckSaveEnable(fldMainWork_t *)
-INCLUDE_ASM(scrTurnUpdate); // __int64 scrTurnUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(scrTurnShutdown); // void scrTurnShutdown(gfdTask *id)
+INCLUDE_ASM(procSetPause);
+INCLUDE_ASM(fldCheckExec);
+INCLUDE_ASM(fldProcCheckEnd);
+INCLUDE_ASM(fldPanelDisableHide);
+INCLUDE_ASM(fldCheckScnChangeReq);
+INCLUDE_ASM(fldPCCheckSearchMode);
+INCLUDE_ASM(fldTaskSetFloatParam);
+INCLUDE_ASM(fldProcStartResidentScript3);
+INCLUDE_ASM(timerCheckEnd);
+INCLUDE_ASM(fldDngSetBGObj);
+INCLUDE_ASM(fldSubTaskCheckDone);
+INCLUDE_ASM(fldEnemyEncountExec);
+INCLUDE_ASM(fldSubTaskCheckEnd);
+INCLUDE_ASM(fldLocalTryEncount);
+INCLUDE_ASM(battleCheckEnd);
+INCLUDE_ASM(hitExec);
+INCLUDE_ASM(fldProcUpdateSubTask);
+INCLUDE_ASM(npcExec);
+INCLUDE_ASM(fldProcNpcCheckEnd);
+INCLUDE_ASM(fldProcCheckDoorInteract);
+INCLUDE_ASM(fldProcCheckDngEnd);
+INCLUDE_ASM(tboxExec);
+INCLUDE_ASM(fldProcCheckLocalEnd);
+INCLUDE_ASM(fldProcStartSixSenseByHitPos);
+INCLUDE_ASM(fldProcCheckCommonScriptEnd);
+INCLUDE_ASM(fldProcStartSixSenseScript);
+INCLUDE_ASM(fldProcCheckCommonScriptDone);
+INCLUDE_ASM(fldProcStartSixSense);
+INCLUDE_ASM(j_fldLocalCheckEndCommonScript);
+INCLUDE_ASM(fldProcCheckSearchObject);
+INCLUDE_ASM(fldProcRouteCheckEnd);
+INCLUDE_ASM(partyExec);
+INCLUDE_ASM(fldProcPcCheckEndRelease);
+INCLUDE_ASM(fldProcReturnZero);
+INCLUDE_ASM(fldProcTaskCheckEnd);
+INCLUDE_ASM(campExec);
+INCLUDE_ASM(campCheckEnd);
+INCLUDE_ASM(fldCmnScrStart);
+INCLUDE_ASM(fldPanelRoadmapUpdate);
+INCLUDE_ASM(fldLocalStartMenuScript);
+INCLUDE_ASM(fldProcResumeCheckEnd);
+INCLUDE_ASM(fldProcStartObjInteract);
+INCLUDE_ASM(fldProcTaskCheckExist);
+INCLUDE_ASM(fldMissionStart);
+INCLUDE_ASM(fldCmnScrEnd);
+INCLUDE_ASM(fldMainCheckCoverStart);
+INCLUDE_ASM(fldProcSyncPause);
+INCLUDE_ASM(fldLocalResumeFromPause);
+INCLUDE_ASM(fldLocalSetMouseFromState);
+INCLUDE_ASM(fldPauseStart);
+INCLUDE_ASM(fldPauseEnd);
+INCLUDE_ASM(fldProcStartPCFadeOut);
+INCLUDE_ASM(fldProcClearPCFade);
+INCLUDE_ASM(fldProcStartTransform);
+INCLUDE_ASM(fldProcWaitCheckEnd);
+INCLUDE_ASM(fldProcCheckSaveEnable);
+INCLUDE_ASM(scrTurnUpdate);
+INCLUDE_ASM(scrTurnShutdown);

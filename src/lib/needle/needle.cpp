@@ -1,143 +1,145 @@
 #include "include_asm.h"
 #include "lib/needle/needle.h"
 
-INCLUDE_ASM(_ZN2hh6needle15DeviceIsEnabledEv); // __int64 hh::needle::DeviceIsEnabled()
-INCLUDE_ASM(_ZN2hh6needle8OwnerRefD1Ev); // void hh::needle::OwnerRef::~OwnerRef(hh::needle::OwnerRef *this)
-INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD0Ev); // __int64 hh::needle::ResourcePipeline::~ResourcePipeline(needleResourcePipelineObject *)
-INCLUDE_ASM(_ZN2hh6needle11DeviceBeginEv); // void hh::needle::DeviceBegin()
-INCLUDE_ASM(_ZN2hh6needle9DeviceEndEv); // void hh::needle::DeviceEnd()
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture3DD0Ev); // __int64 hh::needle::Rsdx11Texture3D::~Rsdx11Texture3D(hh::needle::Rsdx11Texture3D *this)
-INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv); // __int64 hh::needle::Rsdx11Texture::GetResource(hh::needle::Rsdx11Texture *this)
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev); // __int64 hh::needle::Rsdx11Texture2D::~Rsdx11Texture2D(hh::needle::Rsdx11Texture2D *this)
-INCLUDE_ASM(_ZN2hh6needle13Rsdx11TextureD1Ev); // _QWORD *hh::needle::Rsdx11Texture::~Rsdx11Texture(needleRsdxCommandListBody *)
-INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture1DD0Ev); // __int64 hh::needle::Rsdx11Texture1D::~Rsdx11Texture1D(hh::needle::Rsdx11Texture1D *this)
-INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader11GetResourceEv); // __int64 hh::needle::Rsdx11Shader::GetResource(needleResourceShaderObject *)
-INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader12GetAllocatorEv); // __int64 hh::needle::Rsdx11Shader::GetAllocator(needleResourceShaderAllocView *)
-INCLUDE_ASM(_ZN2hh6needle22nxOsTextureCopyMipDataEP24needleGfxDeviceSetup_taglll); // _DWORD *hh::needle::nxOsTextureCopyMipData(needleGfxDeviceSetup *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle16TraceDrawCommandEP24needleGfxDeviceTrace_taglP24needleMipLevelParams_tag); // __int64 hh::needle::TraceDrawCommand(needleGfxDeviceTrace *, __int64, needleMipLevelParams *)
-INCLUDE_ASM(_ZN2hh6needle18CopyLevelResourcesEP23needleGfxDeviceCopy_taglll); // void hh::needle::CopyLevelResources(needleGfxDeviceCopy *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle21nxGfxShaderPoolCreateEP25needleGfxShaderBuffer_taglP26needleShaderMemoryDesc_tagPmPPj); // __int64 hh::needle::nxGfxShaderPoolCreate(needleGfxShaderBuffer *, __int64, needleShaderMemoryDesc *, _QWORD *, unsigned int **)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxShaderPoolInitializeEP29needleGfxShaderBufferView_tag); // _QWORD *hh::needle::nxGfxShaderPoolInitialize(needleGfxShaderBufferView *)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxShaderPoolAllocMemoryEP19nxGfxShaderPool_taglm); // __int64 hh::needle::nxGfxShaderPoolAllocMemory(nxGfxShaderPool *, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11ShaderPoolD1Ev); // _QWORD *hh::needle::Rsdx11ShaderPool::~Rsdx11ShaderPool(needleRsdxDeviceBody *)
-INCLUDE_ASM(_ZN2hh6needle16Rsdx11ShaderPoolD0Ev); // __int64 hh::needle::Rsdx11ShaderPool::~Rsdx11ShaderPool(hh::needle::Rsdx11ShaderPool *this)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxTextureMeasureSetup3dEP25nxGfxTextureMeasure3d_tagP22nxGfxTextureDesc3d_tag); // __int64 hh::needle::nxGfxTextureMeasureSetup3d(nxGfxTextureMeasure3d *, nxGfxTextureDesc3d *)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup3dElP22needleGfxSetupInfo_tagPmPl); // __int64 hh::needle::nxGfxTextureMemorySetup3d(__int64 a1, needleGfxSetupInfo *a2, _QWORD *a3, __int64 *a4)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup2dElP22needleGfxSetupInfo_tagPmPl); // __int64 hh::needle::nxGfxTextureMemorySetup2d(__int64 a1, needleGfxSetupInfo *a2, _QWORD *a3, __int64 *a4)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxTextureMeasureSetup1dEP25nxGfxTextureMeasure1d_tagP22nxGfxTextureDesc1d_tag); // __int64 hh::needle::nxGfxTextureMeasureSetup1d(nxGfxTextureMeasure1d *, nxGfxTextureDesc1d *)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup1dElP22needleGfxSetupInfo_tagPmPl); // __int64 hh::needle::nxGfxTextureMemorySetup1d(__int64 a1, needleGfxSetupInfo *a2, _QWORD *a3, __int64 *a4)
-INCLUDE_ASM(_ZN2hh6needle28nxGfxVertexShaderCreateArrayElPmjPP18needleResource_taglS1_S3_); // __int64 hh::needle::nxGfxVertexShaderCreateArray(__int64 a1, _QWORD *a2, unsigned int a3, needleResource **a4, __int64 a5, _QWORD *a6, needleResource *a7)
-INCLUDE_ASM(_ZN2hh6needle25DeviceCreateVertexShadersElPPjPmjPlP24needleShaderInitDesc_tagl); // bool hh::needle::DeviceCreateVertexShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderInitDesc *a6, __int64 a7)
-INCLUDE_ASM(_ZN2hh6needle26DeviceDestroyVertexShadersElPPjPmjPlP25needleShaderAllocInfo_tag); // __int64 hh::needle::DeviceDestroyVertexShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderAllocInfo *a6)
-INCLUDE_ASM(_ZN2hh6needle24nxGfxVertexShaderMeasureElPjmP30needleShaderPackCreateInfo_tag); // __int64 hh::needle::nxGfxVertexShaderMeasure(__int64, unsigned int *, unsigned __int64, needleShaderPackCreateInfo *)
-INCLUDE_ASM(_ZN2hh6needle28nxGfxVertexShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm); // void hh::needle::nxGfxVertexShaderBinaryParse(needleArena *, nxGfxShaderBinaryHeader *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle18Rsdx11VertexShaderD0Ev); // __int64 hh::needle::Rsdx11VertexShader::~Rsdx11VertexShader(hh::needle::Rsdx11VertexShader *this)
-INCLUDE_ASM(_ZN2hh6needle22nxGfxVertexShaderSetupElPjmP24needleShaderInitDesc_tag); // __int64 hh::needle::nxGfxVertexShaderSetup(__int64, unsigned int *, unsigned __int64, needleShaderInitDesc *)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxVertexShaderPostSetupElPjmP25needleShaderAllocInfo_tagl); // __int64 hh::needle::nxGfxVertexShaderPostSetup(__int64, unsigned int *, unsigned __int64, needleShaderAllocInfo *, __int64)
-INCLUDE_ASM(_ZN2hh6needle27nxGfxPixelShaderCreateArrayElPmjPP18needleResource_taglS1_S3_); // __int64 hh::needle::nxGfxPixelShaderCreateArray(__int64 a1, _QWORD *a2, unsigned int a3, needleResource **a4, __int64 a5, _QWORD *a6, needleResource *a7)
-INCLUDE_ASM(_ZN2hh6needle24DeviceCreatePixelShadersElPPjPmjPlP24needleShaderInitDesc_tagl); // bool hh::needle::DeviceCreatePixelShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderInitDesc *a6, __int64 a7)
-INCLUDE_ASM(_ZN2hh6needle25DeviceDestroyPixelShadersElPPjPmjPlP25needleShaderAllocInfo_tag); // __int64 hh::needle::DeviceDestroyPixelShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderAllocInfo *a6)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxPixelShaderMeasureElPjmP30needleShaderPackCreateInfo_tag); // __int64 hh::needle::nxGfxPixelShaderMeasure(__int64, unsigned int *, unsigned __int64, needleShaderPackCreateInfo *)
-INCLUDE_ASM(_ZN2hh6needle27nxGfxPixelShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm); // void hh::needle::nxGfxPixelShaderBinaryParse(needleArena *, nxGfxShaderBinaryHeader *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle12Rsdx11ShaderD1Ev); // _QWORD *hh::needle::Rsdx11Shader::~Rsdx11Shader(needleRsdxBufferBody *)
-INCLUDE_ASM(_ZN2hh6needle17Rsdx11PixelShaderD0Ev); // __int64 hh::needle::Rsdx11PixelShader::~Rsdx11PixelShader(hh::needle::Rsdx11PixelShader *this)
-INCLUDE_ASM(_ZN2hh6needle21nxGfxPixelShaderSetupElPjmP24needleShaderInitDesc_tag); // __int64 hh::needle::nxGfxPixelShaderSetup(__int64, unsigned int *, unsigned __int64, needleShaderInitDesc *)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxPixelShaderPostSetupElPjmP25needleShaderAllocInfo_tagl); // __int64 hh::needle::nxGfxPixelShaderPostSetup(__int64, unsigned int *, unsigned __int64, needleShaderAllocInfo *, __int64)
-INCLUDE_ASM(_ZN2hh6needle29nxGfxComputeShaderCreateArrayElPmjPP18needleResource_taglS1_S3_); // __int64 hh::needle::nxGfxComputeShaderCreateArray(__int64 a1, _QWORD *a2, unsigned int a3, needleResource **a4, __int64 a5, _QWORD *a6, needleResource *a7)
-INCLUDE_ASM(_ZN2hh6needle27DeviceCreateGeometryShadersElPPjPmjPlP24needleShaderInitDesc_tagl); // bool hh::needle::DeviceCreateGeometryShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderInitDesc *a6, __int64 a7)
-INCLUDE_ASM(_ZN2hh6needle28DeviceDestroyGeometryShadersElPPjPmjPlP25needleShaderAllocInfo_tag); // __int64 hh::needle::DeviceDestroyGeometryShaders(__int64 a1, unsigned int **a2, unsigned __int64 *a3, unsigned int a4, __int64 *a5, needleShaderAllocInfo *a6)
-INCLUDE_ASM(_ZN2hh6needle25nxGfxComputeShaderMeasureElPjmP30needleShaderPackCreateInfo_tag); // __int64 hh::needle::nxGfxComputeShaderMeasure(__int64, unsigned int *, unsigned __int64, needleShaderPackCreateInfo *)
-INCLUDE_ASM(_ZN2hh6needle29nxGfxComputeShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm); // void hh::needle::nxGfxComputeShaderBinaryParse(needleArena *, nxGfxShaderBinaryHeader *, unsigned __int64)
-INCLUDE_ASM(_ZN2hh6needle19Rsdx11ComputeShaderD0Ev); // __int64 hh::needle::Rsdx11ComputeShader::~Rsdx11ComputeShader(hh::needle::Rsdx11ComputeShader *this)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxComputeShaderSetupElPjmP24needleShaderInitDesc_tag); // __int64 hh::needle::nxGfxComputeShaderSetup(__int64, unsigned int *, unsigned __int64, needleShaderInitDesc *)
-INCLUDE_ASM(_ZN2hh6needle27nxGfxComputeShaderPostSetupElPjmP25needleShaderAllocInfo_tagl); // __int64 hh::needle::nxGfxComputeShaderPostSetup(__int64, unsigned int *, unsigned __int64, needleShaderAllocInfo *, __int64)
-INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextC1EPjli); // void hh::needle::RsdxDevice11Context::RsdxDevice11Context(hh::needle::RsdxDevice11Context *this, unsigned int *pParam, __int64 pResource, int mode)
-INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD1Ev); // hh::needle::RsdxDevice11Context *hh::needle::RsdxDevice11Context::~RsdxDevice11Context(hh::needle::RsdxDevice11Context *this)
-INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD0Ev); // hh::needle::RsdxDevice11Context *hh::needle::RsdxDevice11Context::~RsdxDevice11Context(hh::needle::RsdxDevice11Context *this)
-INCLUDE_ASM(_ZN2hh6needle21ContextSetInputLayoutEP23needleContextLayout_tagP27needleContextLayoutDesc_tag); // __int64 hh::needle::ContextSetInputLayout(needleContextLayout *ctx, needleContextLayoutDesc *layout)
-INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiPj); // void hh::needle::SetVertexBuffers(needleDevice11Context *pContext, int startSlot, int numBuffers, void **ppBuffers, int *pStrides, unsigned int *pOffsets)
-INCLUDE_ASM(_ZN2hh6needle14SetIndexBufferEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagij); // void hh::needle::SetIndexBuffer(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, int format, unsigned int offset)
-INCLUDE_ASM(_ZN2hh6needle14SetInputLayoutEP25needleDevice11Context_tagl); // __int64 hh::needle::SetInputLayout(needleDevice11Context *pContext, __int64 layout)
-INCLUDE_ASM(_ZN2hh6needle18GetMemoryAlignmentEP26needleAlignedAllocator_tagj); // __int64 hh::needle::GetMemoryAlignment(needleAlignedAllocator *pAllocator, unsigned int index)
-INCLUDE_ASM(_ZN2hh6needle18ContextAllocBufferEP25needleGfxDeviceBuffer_tagjmPm); // __int64 hh::needle::ContextAllocBuffer(needleGfxDeviceBuffer *, unsigned int, unsigned __int64, _QWORD *)
-INCLUDE_ASM(_ZN2hh6needle21SetVertexBufferMemoryEP31needleGfxDeviceBufferResize_tagjml); // void hh::needle::SetVertexBufferMemory(needleGfxDeviceBufferResize *, unsigned int, unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle15GetNativeDeviceEP28needleDevice11CmdContext_tag); // __int64 hh::needle::GetNativeDevice(needleDevice11CmdContext *pContext)
-INCLUDE_ASM(_ZN2hh6needle27SetVertexBufferMemoryDirectEP25needleDevice11Context_tagiP21needleResourceRef_tagil); // __int64 hh::needle::SetVertexBufferMemoryDirect(needleDevice11Context *pContext, int slot, needleResourceRef *pResource, int format, __int64 offset)
-INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl); // __int64 hh::needle::SetIndexBufferMemoryDirect(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, __int64 offset)
-INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_taglP25needleUniformBlockRef_tag); // void hh::needle::SetVertexUniformBlock(needleContextVertexBuffer *, __int64, needleUniformBlockRef *)
-INCLUDE_ASM(_ZN2hh6needle29ContextSetVertexUniformBlocksEP30needleContextUniformBlocks_tagjjPl); // void hh::needle::ContextSetVertexUniformBlocks(needleContextUniformBlocks *ctx, unsigned int startSlot, unsigned int count, __int64 *buffers)
-INCLUDE_ASM(_ZN2hh6needle28ContextSetVertexUniformBlockEP29needleContextVertexUnbind_tagjlj); // void hh::needle::ContextSetVertexUniformBlock(needleContextVertexUnbind *, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle27nxGfxContextSetVertexShaderEP29needleContextVertexShader_taglli); // void hh::needle::nxGfxContextSetVertexShader(needleContextVertexShader *context, __int64 shader, __int64 classInstances, int numClassInstances)
-INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexTexturesEP31needleContextVertexTextures_tagjjPl); // void hh::needle::ContextSetVertexTextures(needleContextVertexTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *textures)
-INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexSamplersEP31needleContextVertexTextures_tagjjPl); // void hh::needle::ContextSetVertexSamplers(needleContextVertexTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *samplers)
-INCLUDE_ASM(_ZN2hh6needle20SetPixelUniformBlockEP30needleContextVertexSampler_taglP25needleUniformBlockRef_tag); // void hh::needle::SetPixelUniformBlock(needleContextVertexSampler *, __int64, needleUniformBlockRef *)
-INCLUDE_ASM(_ZN2hh6needle28ContextSetPixelUniformBlocksEP30needleContextUniformBlocks_tagjjPl); // void hh::needle::ContextSetPixelUniformBlocks(needleContextUniformBlocks *ctx, unsigned int startSlot, unsigned int count, __int64 *buffers)
-INCLUDE_ASM(_ZN2hh6needle27ContextSetPixelUniformBlockEP28needleContextPixelUnbind_tagjlj); // void hh::needle::ContextSetPixelUniformBlock(needleContextPixelUnbind *, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxContextSetPixelShaderEP28needleContextPixelShader_taglli); // void hh::needle::nxGfxContextSetPixelShader(needleContextPixelShader *context, __int64 shader, __int64 classInstances, int numClassInstances)
-INCLUDE_ASM(_ZN2hh6needle23ContextSetPixelTexturesEP30needleContextPixelTextures_tagjjPl); // void hh::needle::ContextSetPixelTextures(needleContextPixelTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *textures)
-INCLUDE_ASM(_ZN2hh6needle23ContextSetPixelSamplersEP30needleContextPixelTextures_tagjjPl); // void hh::needle::ContextSetPixelSamplers(needleContextPixelTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *samplers)
-INCLUDE_ASM(_ZN2hh6needle22SetComputeUniformBlockEP29needleContextPixelSampler_taglP25needleUniformBlockRef_tag); // void hh::needle::SetComputeUniformBlock(needleContextPixelSampler *, __int64, needleUniformBlockRef *)
-INCLUDE_ASM(_ZN2hh6needle30ContextSetComputeUniformBlocksEP30needleContextUniformBlocks_tagjjPl); // void hh::needle::ContextSetComputeUniformBlocks(needleContextUniformBlocks *ctx, unsigned int startSlot, unsigned int count, __int64 *buffers)
-INCLUDE_ASM(_ZN2hh6needle29ContextSetComputeUniformBlockEP30needleContextComputeUnbind_tagjlj); // void hh::needle::ContextSetComputeUniformBlock(needleContextComputeUnbind *, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle28nxGfxContextSetComputeShaderEP30needleContextComputeShader_taglli); // void hh::needle::nxGfxContextSetComputeShader(needleContextComputeShader *context, __int64 shader, __int64 classInstances, int numClassInstances)
-INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeTexturesEP32needleContextComputeTextures_tagjjPl); // void hh::needle::ContextSetComputeTextures(needleContextComputeTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *textures)
-INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeSamplersEP32needleContextComputeTextures_tagjjPl); // void hh::needle::ContextSetComputeSamplers(needleContextComputeTextures *ctx, unsigned int startSlot, unsigned int count, __int64 *samplers)
-INCLUDE_ASM(_ZN2hh6needle23SetUnorderedAccessViewsEljjPl); // void hh::needle::SetUnorderedAccessViews(__int64 result, unsigned int a2, unsigned int a3, __int64 *a4)
-INCLUDE_ASM(_ZN2hh6needle23SetRenderTargetsAndUavsEP25needleDevice11Context_tagjPmljjPl); // void hh::needle::SetRenderTargetsAndUavs(needleDevice11Context *pContext, unsigned int count, _QWORD *ppTargets, __int64 depthStencil, unsigned int uavStartSlot, unsigned int uavCount, __int64 *ppUavs)
-INCLUDE_ASM(_ZN2hh6needle16SetRenderTargetsEP25needleDevice11Context_tagjPml); // __int64 hh::needle::SetRenderTargets(needleDevice11Context *pContext, unsigned int count, _QWORD *ppTargets, __int64 depthStencil)
-INCLUDE_ASM(_ZN2hh6needle12WaitDrawDoneEP28needleDevice11StateBlock_tag); // __int64 hh::needle::WaitDrawDone(needleDevice11StateBlock *pState)
-INCLUDE_ASM(_ZN2hh6needle10ClearStateEP28needleDevice11StateBlock_taglic); // void hh::needle::ClearState(needleDevice11StateBlock *pState, __int64 pCommandList, int commandListType, char fullReset)
-INCLUDE_ASM(_ZN2hh6needle15ApplyBlendStateEP28needleDevice11StateBlock_tagP19needleBlendDesc_tag); // __int64 hh::needle::ApplyBlendState(needleDevice11StateBlock *pState, needleBlendDesc *pBlendDesc)
-INCLUDE_ASM(_ZN2hh6needle23nxGfxContextDrawIndexedEljjj); // void hh::needle::nxGfxContextDrawIndexed(__int64 a1, unsigned int a2, unsigned int a3, unsigned int a4)
-INCLUDE_ASM(_ZN2hh6needle16nxGfxContextDrawEljj); // void hh::needle::nxGfxContextDraw(__int64 device, unsigned int vertexCount, unsigned int firstVertex)
-INCLUDE_ASM(_ZN2hh6needle20nxGfxContextDispatchEP27needleGfxDeviceDispatch_tagjjj); // __int64 hh::needle::nxGfxContextDispatch(needleGfxDeviceDispatch *context, unsigned int groupsX, unsigned int groupsY, unsigned int groupsZ)
-INCLUDE_ASM(_ZN2hh6needle32nxGfxContextDrawIndexedInstancedEljjjjj); // void hh::needle::nxGfxContextDrawIndexedInstanced(__int64 a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6)
-INCLUDE_ASM(_ZN2hh6needle33nxGfxContextDrawInstancedIndirectElP22needleNativeBuffer_tagj); // void hh::needle::nxGfxContextDrawInstancedIndirect(__int64, needleNativeBuffer *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle40nxGfxContextDrawIndexedInstancedIndirectElP22needleNativeBuffer_tagj); // void hh::needle::nxGfxContextDrawIndexedInstancedIndirect(__int64, needleNativeBuffer *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle16UpdateBlendStateEP28needleDevice11StateBlock_taglP19needleBlendDesc_tag); // void hh::needle::UpdateBlendState(needleDevice11StateBlock *pState, __int64 pCommandList, needleBlendDesc *pBlendDesc)
-INCLUDE_ASM(_ZN2hh6needle16UpdateStateBlockEP33needleCommandListStateBinding_tagP21needleStateObject_tagi); // __int64 hh::needle::UpdateStateBlock(needleCommandListStateBinding *, needleStateObject *, int)
-INCLUDE_ASM(_ZN2hh6needle23SetDeviceRenderSettingsEP25needleDevice11Context_tagP25needleRasterizerState_tag); // __int64 hh::needle::SetDeviceRenderSettings(needleDevice11Context *, needleRasterizerState *)
-INCLUDE_ASM(_ZN2hh6needle16SetViewportsCoreEP23needleDeviceContext_tagiPNS0_10HandlePairE); // void hh::needle::SetViewportsCore(needleDeviceContext *, int, hh::needle::HandlePair *)
-INCLUDE_ASM(_ZN2hh6needle19SetScissorRectsCoreEljPj); // void hh::needle::SetScissorRectsCore(__int64 a1, unsigned int a2, _DWORD *a3)
-INCLUDE_ASM(_ZN2hh6needle33nxGfxContextCopySubresourceRegionEP28needleSubresourceUpdater_tagP20needleTargetDesc_tagjjjjP23needleTargetSetDesc_tagjP19needleDrawRange_tag); // void hh::needle::nxGfxContextCopySubresourceRegion(needleSubresourceUpdater *, needleTargetDesc *, unsigned int, unsigned int, unsigned int, unsigned int, needleTargetSetDesc *, unsigned int, needleDrawRange *)
-INCLUDE_ASM(_ZN2hh6needle16InitResourceViewEPvS1_S1_); // int hh::needle::InitResourceView(void *, void *, void *)
-INCLUDE_ASM(_ZN2hh6needle12CopyResourceElP20needleTargetDesc_tagjjjjP23needleTargetSetDesc_tagjP19needleDrawRange_tag); // void hh::needle::CopyResource(__int64 a1, needleTargetDesc *a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, needleTargetSetDesc *a7, unsigned int a8, needleDrawRange *a9)
-INCLUDE_ASM(_ZN2hh6needle24nxGfxContextCopyResourceEP20needleGfxContext_tagP18needleDrawItem_tagS4_); // void hh::needle::nxGfxContextCopyResource(needleGfxContext *, needleDrawItem *, needleDrawItem *)
-INCLUDE_ASM(_ZN2hh6needle8CopyViewElP18needleDrawItem_tagS2_); // void hh::needle::CopyView(__int64 a1, needleDrawItem *a2, needleDrawItem *a3)
-INCLUDE_ASM(_ZN2hh6needle14ClearColorViewEP22needleIndexContext_tagP24needleBufferInitDesc_tagP21needleBufferSlots_tag); // __int64 hh::needle::ClearColorView(needleIndexContext *, needleBufferInitDesc *, needleBufferSlots *)
-INCLUDE_ASM(_ZN2hh6needle13GetFormatDescEP21needleTextureDesc_tagP20needleFormatDesc_tag); // __int64 hh::needle::GetFormatDesc(needleTextureDesc *, needleFormatDesc *)
-INCLUDE_ASM(_ZN2hh6needle21ClearDepthStencilViewEP23needleVertexContext_tagP24needleBufferInitDesc_tagP21needleBufferSlots_tag); // __int64 hh::needle::ClearDepthStencilView(needleVertexContext *, needleBufferInitDesc *, needleBufferSlots *)
-INCLUDE_ASM(_ZN2hh6needle24ContextUpdateSubresourceEP20needleSubmitItem_tagljP19needleDrawRange_tagP18needleResource_tagjj); // void hh::needle::ContextUpdateSubresource(needleSubmitItem *context, __int64 resource, unsigned int subresource, needleDrawRange *box, needleResource *src, unsigned int rowPitch, unsigned int depthPitch)
-INCLUDE_ASM(_ZN2hh6needle10BeginEventEv); // void hh::needle::BeginEvent()
-INCLUDE_ASM(_ZN2hh6needle8EndEventEv); // void hh::needle::EndEvent()
-INCLUDE_ASM(_ZN2hh6needle18ResolveSubresourceEP25needlePipelineContext_tagljlj); // void hh::needle::ResolveSubresource(needlePipelineContext *, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle19GetResourceViewInfoElP21needleLoadRequest_tagllPlPjS4_); // __int64 hh::needle::GetResourceViewInfo(__int64, needleLoadRequest *, __int64, __int64, __int64 *, _DWORD *, _DWORD *)
-INCLUDE_ASM(_ZN2hh6needle15ClearColorStateEP22needleClearContext_tagPNS0_10HandlePairElj); // __int64 hh::needle::ClearColorState(needleClearContext *, hh::needle::HandlePair *, __int64, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle30CommandBufferClearDepthStencilEP21needlePrimContext_tagljhf); // __int64 hh::needle::CommandBufferClearDepthStencil(needlePrimContext *, __int64, unsigned int, unsigned __int8, float)
-INCLUDE_ASM(_ZN2hh6needle19SetClearColorTargetEP21needlePrimContext_taglP22needleInputElement_tagj); // __int64 hh::needle::SetClearColorTarget(needlePrimContext *, __int64, needleInputElement *, unsigned int)
-INCLUDE_ASM(_ZN2hh6needle10ResetStateEP25needleDevice11Context_tag); // void hh::needle::ResetState(needleDevice11Context *pContext)
-INCLUDE_ASM(_ZN2hh6needle12ContextFlushEP22needleContextState_tag); // void hh::needle::ContextFlush(needleContextState *)
-INCLUDE_ASM(_ZN2hh6needle19nxGfxContextPreDrawEP22needleContextCache_tag); // void hh::needle::nxGfxContextPreDraw(needleContextCache *)
-INCLUDE_ASM(_ZN2hh6needle17ResetContextStateEPv); // void hh::needle::ResetContextState(void *pContext)
-INCLUDE_ASM(_ZN2hh6needle15ResetDirtyFlagsEP21needleDeviceState_tag); // needleDeviceState *hh::needle::ResetDirtyFlags(needleDeviceState *pState)
-INCLUDE_ASM(_ZN2hh6needle4NoopEv); // void hh::needle::Noop()
-INCLUDE_ASM(_ZN2hh6needle23SynchronizeDrawResourceEP28needleDevice11StateBlock_tag); // __int64 hh::needle::SynchronizeDrawResource(needleDevice11StateBlock *pState)
-INCLUDE_ASM(_ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag); // __int64 hh::needle::ContextBeginCommandList(needleSceneState *)
-INCLUDE_ASM(_ZN2hh6needle8EndStateEP32needleRenderingDeviceContext_taglPPv); // __int64 hh::needle::EndState(struct needleRenderingDeviceContext *pContext, __int64 a2, void **ppCommandBuffer)
-INCLUDE_ASM(_ZN2hh6needle23BeginExecuteCommandListEP32needleRenderingDeviceContext_tag); // void hh::needle::BeginExecuteCommandList(needleRenderingDeviceContext *)
-INCLUDE_ASM(_ZN2hh6needle28ContextBeginCommandRecordingEPNS0_19RsdxDevice11ContextE); // int hh::needle::ContextBeginCommandRecording(hh::needle::RsdxDevice11Context *this)
-INCLUDE_ASM(_ZN2hh6needle18ExecuteCommandListEP32needleRenderingDeviceContext_tagPv); // void hh::needle::ExecuteCommandList(struct needleRenderingDeviceContext *pContext, void *pUser)
-INCLUDE_ASM(_ZN2hh6needle15SetQueryCounterEP20needleFindTarget_tagP17needleFindKey_tag); // __int64 hh::needle::SetQueryCounter(needleFindTarget *, needleFindKey *)
-INCLUDE_ASM(_ZN2hh6needle21CommandBufferEndQueryEP25needleDevice11Context_tagP19needleRemoveKey_tag); // __int64 hh::needle::CommandBufferEndQuery(needleDevice11Context *pCommandBuffer, needleRemoveKey *pQuery)
-INCLUDE_ASM(_ZN2hh6needle26nxGfxContextSetPredicationEP25needleDevice11Context_tagP19needleBindParam_tagi); // __int64 hh::needle::nxGfxContextSetPredication(needleDevice11Context *, needleBindParam *, int)
+INCLUDE_ASM(_ZN2hh6needle15DeviceIsEnabledEv);
+INCLUDE_ASM(_ZN2hh6needle8OwnerRefD1Ev);
+INCLUDE_ASM(_ZN2hh6needle16ResourcePipelineD0Ev);
+INCLUDE_ASM(_ZN2hh6needle11DeviceBeginEv);
+INCLUDE_ASM(_ZN2hh6needle9DeviceEndEv);
+INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture3DD0Ev);
+INCLUDE_ASM(_ZN2hh6needle13Rsdx11Texture11GetResourceEv);
+INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture2DD0Ev);
+INCLUDE_ASM(_ZN2hh6needle13Rsdx11TextureD1Ev);
+INCLUDE_ASM(_ZN2hh6needle15Rsdx11Texture1DD0Ev);
+INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader11GetResourceEv);
+INCLUDE_ASM(_ZN2hh6needle12Rsdx11Shader12GetAllocatorEv);
+INCLUDE_ASM(_ZN2hh6needle22nxOsTextureCopyMipDataEP24needleGfxDeviceSetup_taglll);
+INCLUDE_ASM(_ZN2hh6needle16TraceDrawCommandEP24needleGfxDeviceTrace_taglP24needleMipLevelParams_tag);
+INCLUDE_ASM(_ZN2hh6needle18CopyLevelResourcesEP23needleGfxDeviceCopy_taglll);
+INCLUDE_ASM(_ZN2hh6needle21nxGfxShaderPoolCreateEP25needleGfxShaderBuffer_taglP26needleShaderMemoryDesc_tagPmPPj);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxShaderPoolInitializeEP29needleGfxShaderBufferView_tag);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxShaderPoolAllocMemoryEP19nxGfxShaderPool_taglm);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11ShaderPoolD1Ev);
+INCLUDE_ASM(_ZN2hh6needle16Rsdx11ShaderPoolD0Ev);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxTextureMeasureSetup3dEP25nxGfxTextureMeasure3d_tagP22nxGfxTextureDesc3d_tag);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup3dElP22needleGfxSetupInfo_tagPmPl);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup2dElP22needleGfxSetupInfo_tagPmPl);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxTextureMeasureSetup1dEP25nxGfxTextureMeasure1d_tagP22nxGfxTextureDesc1d_tag);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxTextureMemorySetup1dElP22needleGfxSetupInfo_tagPmPl);
+INCLUDE_ASM(_ZN2hh6needle28nxGfxVertexShaderCreateArrayElPmjPP18needleResource_taglS1_S3_);
+INCLUDE_ASM(_ZN2hh6needle25DeviceCreateVertexShadersElPPjPmjPlP24needleShaderInitDesc_tagl);
+INCLUDE_ASM(_ZN2hh6needle26DeviceDestroyVertexShadersElPPjPmjPlP25needleShaderAllocInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle24nxGfxVertexShaderMeasureElPjmP30needleShaderPackCreateInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle28nxGfxVertexShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm);
+INCLUDE_ASM(_ZN2hh6needle18Rsdx11VertexShaderD0Ev);
+INCLUDE_ASM(_ZN2hh6needle22nxGfxVertexShaderSetupElPjmP24needleShaderInitDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxVertexShaderPostSetupElPjmP25needleShaderAllocInfo_tagl);
+INCLUDE_ASM(_ZN2hh6needle27nxGfxPixelShaderCreateArrayElPmjPP18needleResource_taglS1_S3_);
+INCLUDE_ASM(_ZN2hh6needle24DeviceCreatePixelShadersElPPjPmjPlP24needleShaderInitDesc_tagl);
+INCLUDE_ASM(_ZN2hh6needle25DeviceDestroyPixelShadersElPPjPmjPlP25needleShaderAllocInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxPixelShaderMeasureElPjmP30needleShaderPackCreateInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle27nxGfxPixelShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm);
+INCLUDE_ASM(_ZN2hh6needle12Rsdx11ShaderD1Ev);
+INCLUDE_ASM(_ZN2hh6needle17Rsdx11PixelShaderD0Ev);
+INCLUDE_ASM(_ZN2hh6needle21nxGfxPixelShaderSetupElPjmP24needleShaderInitDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxPixelShaderPostSetupElPjmP25needleShaderAllocInfo_tagl);
+INCLUDE_ASM(_ZN2hh6needle29nxGfxComputeShaderCreateArrayElPmjPP18needleResource_taglS1_S3_);
+INCLUDE_ASM(_ZN2hh6needle27DeviceCreateGeometryShadersElPPjPmjPlP24needleShaderInitDesc_tagl);
+INCLUDE_ASM(_ZN2hh6needle28DeviceDestroyGeometryShadersElPPjPmjPlP25needleShaderAllocInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle25nxGfxComputeShaderMeasureElPjmP30needleShaderPackCreateInfo_tag);
+INCLUDE_ASM(_ZN2hh6needle29nxGfxComputeShaderBinaryParseEP15needleArena_tagP27nxGfxShaderBinaryHeader_tagm);
+INCLUDE_ASM(_ZN2hh6needle19Rsdx11ComputeShaderD0Ev);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxComputeShaderSetupElPjmP24needleShaderInitDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle27nxGfxComputeShaderPostSetupElPjmP25needleShaderAllocInfo_tagl);
+INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextC1EPjli);
+INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD1Ev);
+INCLUDE_ASM(_ZN2hh6needle19RsdxDevice11ContextD0Ev);
+INCLUDE_ASM(_ZN2hh6needle21ContextSetInputLayoutEP23needleContextLayout_tagP27needleContextLayoutDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiPj);
+INCLUDE_ASM(_ZN2hh6needle14SetIndexBufferEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagij);
+INCLUDE_ASM(_ZN2hh6needle14SetInputLayoutEP25needleDevice11Context_tagl);
+INCLUDE_ASM(_ZN2hh6needle18GetMemoryAlignmentEP26needleAlignedAllocator_tagj);
+INCLUDE_ASM(_ZN2hh6needle18ContextAllocBufferEP25needleGfxDeviceBuffer_tagjmPm);
+INCLUDE_ASM(_ZN2hh6needle21SetVertexBufferMemoryEP31needleGfxDeviceBufferResize_tagjml);
+INCLUDE_ASM(_ZN2hh6needle15GetNativeDeviceEP28needleDevice11CmdContext_tag);
+INCLUDE_ASM(_ZN2hh6needle27SetVertexBufferMemoryDirectEP25needleDevice11Context_tagiP21needleResourceRef_tagil);
+INCLUDE_ASM(_ZN2hh6needle26SetIndexBufferMemoryDirectEP29needleDevice11IndexBuffer_tagP21needleResourceRef_tagl);
+INCLUDE_ASM(_ZN2hh6needle21SetVertexUniformBlockEP29needleContextVertexBuffer_taglP25needleUniformBlockRef_tag);
+INCLUDE_ASM(_ZN2hh6needle29ContextSetVertexUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle28ContextSetVertexUniformBlockEP29needleContextVertexUnbind_tagjlj);
+INCLUDE_ASM(_ZN2hh6needle27nxGfxContextSetVertexShaderEP29needleContextVertexShader_taglli);
+INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexTexturesEP31needleContextVertexTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle24ContextSetVertexSamplersEP31needleContextVertexTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle20SetPixelUniformBlockEP30needleContextVertexSampler_taglP25needleUniformBlockRef_tag);
+INCLUDE_ASM(_ZN2hh6needle28ContextSetPixelUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle27ContextSetPixelUniformBlockEP28needleContextPixelUnbind_tagjlj);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxContextSetPixelShaderEP28needleContextPixelShader_taglli);
+INCLUDE_ASM(_ZN2hh6needle23ContextSetPixelTexturesEP30needleContextPixelTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle23ContextSetPixelSamplersEP30needleContextPixelTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle22SetComputeUniformBlockEP29needleContextPixelSampler_taglP25needleUniformBlockRef_tag);
+INCLUDE_ASM(_ZN2hh6needle30ContextSetComputeUniformBlocksEP30needleContextUniformBlocks_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle29ContextSetComputeUniformBlockEP30needleContextComputeUnbind_tagjlj);
+INCLUDE_ASM(_ZN2hh6needle28nxGfxContextSetComputeShaderEP30needleContextComputeShader_taglli);
+INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeTexturesEP32needleContextComputeTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle25ContextSetComputeSamplersEP32needleContextComputeTextures_tagjjPl);
+INCLUDE_ASM(_ZN2hh6needle23SetUnorderedAccessViewsEljjPl);
+INCLUDE_ASM(_ZN2hh6needle23SetRenderTargetsAndUavsEP25needleDevice11Context_tagjPmljjPl);
+INCLUDE_ASM(_ZN2hh6needle16SetRenderTargetsEP25needleDevice11Context_tagjPml);
+INCLUDE_ASM(_ZN2hh6needle12WaitDrawDoneEP28needleDevice11StateBlock_tag);
+INCLUDE_ASM(_ZN2hh6needle10ClearStateEP28needleDevice11StateBlock_taglic);
+INCLUDE_ASM(_ZN2hh6needle15ApplyBlendStateEP28needleDevice11StateBlock_tagP19needleBlendDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle23nxGfxContextDrawIndexedEljjj);
+INCLUDE_ASM(_ZN2hh6needle16nxGfxContextDrawEljj);
+INCLUDE_ASM(_ZN2hh6needle20nxGfxContextDispatchEP27needleGfxDeviceDispatch_tagjjj);
+INCLUDE_ASM(_ZN2hh6needle32nxGfxContextDrawIndexedInstancedEljjjjj);
+INCLUDE_ASM(_ZN2hh6needle33nxGfxContextDrawInstancedIndirectElP22needleNativeBuffer_tagj);
+INCLUDE_ASM(_ZN2hh6needle40nxGfxContextDrawIndexedInstancedIndirectElP22needleNativeBuffer_tagj);
+INCLUDE_ASM(_ZN2hh6needle16UpdateBlendStateEP28needleDevice11StateBlock_taglP19needleBlendDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle16UpdateStateBlockEP33needleCommandListStateBinding_tagP21needleStateObject_tagi);
+INCLUDE_ASM(_ZN2hh6needle23SetDeviceRenderSettingsEP25needleDevice11Context_tagP25needleRasterizerState_tag);
+INCLUDE_ASM(_ZN2hh6needle16SetViewportsCoreEP23needleDeviceContext_tagiPNS0_10HandlePairE);
+INCLUDE_ASM(_ZN2hh6needle19SetScissorRectsCoreEljPj);
+INCLUDE_ASM(_ZN2hh6needle33nxGfxContextCopySubresourceRegionEP28needleSubresourceUpdater_tagP20needleTargetDesc_tagjjjjP23needleTargetSetDesc_tagjP19needleDrawRange_tag);
+INCLUDE_ASM(_ZN2hh6needle16InitResourceViewEPvS1_S1_);
+INCLUDE_ASM(_ZN2hh6needle12CopyResourceElP20needleTargetDesc_tagjjjjP23needleTargetSetDesc_tagjP19needleDrawRange_tag);
+INCLUDE_ASM(_ZN2hh6needle24nxGfxContextCopyResourceEP20needleGfxContext_tagP18needleDrawItem_tagS4_);
+INCLUDE_ASM(_ZN2hh6needle8CopyViewElP18needleDrawItem_tagS2_);
+INCLUDE_ASM(_ZN2hh6needle14ClearColorViewEP22needleIndexContext_tagP24needleBufferInitDesc_tagP21needleBufferSlots_tag);
+INCLUDE_ASM(_ZN2hh6needle13GetFormatDescEP21needleTextureDesc_tagP20needleFormatDesc_tag);
+INCLUDE_ASM(_ZN2hh6needle21ClearDepthStencilViewEP23needleVertexContext_tagP24needleBufferInitDesc_tagP21needleBufferSlots_tag);
+INCLUDE_ASM(_ZN2hh6needle24ContextUpdateSubresourceEP20needleSubmitItem_tagljP19needleDrawRange_tagP18needleResource_tagjj);
+INCLUDE_ASM(_ZN2hh6needle10BeginEventEv);
+INCLUDE_ASM(_ZN2hh6needle8EndEventEv);
+INCLUDE_ASM(_ZN2hh6needle18ResolveSubresourceEP25needlePipelineContext_tagljlj);
+INCLUDE_ASM(_ZN2hh6needle19GetResourceViewInfoElP21needleLoadRequest_tagllPlPjS4_);
+INCLUDE_ASM(_ZN2hh6needle15ClearColorStateEP22needleClearContext_tagPNS0_10HandlePairElj);
+INCLUDE_ASM(_ZN2hh6needle30CommandBufferClearDepthStencilEP21needlePrimContext_tagljhf);
+INCLUDE_ASM(_ZN2hh6needle19SetClearColorTargetEP21needlePrimContext_taglP22needleInputElement_tagj);
+INCLUDE_ASM(_ZN2hh6needle10ResetStateEP25needleDevice11Context_tag);
+INCLUDE_ASM(_ZN2hh6needle12ContextFlushEP22needleContextState_tag);
+INCLUDE_ASM(_ZN2hh6needle19nxGfxContextPreDrawEP22needleContextCache_tag);
+INCLUDE_ASM(_ZN2hh6needle17ResetContextStateEPv);
+INCLUDE_ASM(_ZN2hh6needle15ResetDirtyFlagsEP21needleDeviceState_tag);
+INCLUDE_ASM(_ZN2hh6needle4NoopEv);
+INCLUDE_ASM(_ZN2hh6needle23SynchronizeDrawResourceEP28needleDevice11StateBlock_tag);
+INCLUDE_ASM(_ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag);
+INCLUDE_ASM(_ZN2hh6needle8EndStateEP32needleRenderingDeviceContext_taglPPv);
+INCLUDE_ASM(_ZN2hh6needle23BeginExecuteCommandListEP32needleRenderingDeviceContext_tag);
+INCLUDE_ASM(_ZN2hh6needle28ContextBeginCommandRecordingEPNS0_19RsdxDevice11ContextE);
+INCLUDE_ASM(_ZN2hh6needle18ExecuteCommandListEP32needleRenderingDeviceContext_tagPv);
+INCLUDE_ASM(_ZN2hh6needle15SetQueryCounterEP20needleFindTarget_tagP17needleFindKey_tag);
+INCLUDE_ASM(_ZN2hh6needle21CommandBufferEndQueryEP25needleDevice11Context_tagP19needleRemoveKey_tag);
+INCLUDE_ASM(_ZN2hh6needle26nxGfxContextSetPredicationEP25needleDevice11Context_tagP19needleBindParam_tagi);
+
 s64 hh::needle::ReturnTrue()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN2hh6needle23nxGfxContextPreDispatchEP21nxGfxContextState_tag); // __int64 hh::needle::nxGfxContextPreDispatch(nxGfxContextState *)
-INCLUDE_ASM(_ZN2hh6needle20BufferAllocatorAllocEPmjmP24needleGpuBufferSlice_tag); // __int64 hh::needle::BufferAllocatorAlloc(_QWORD *a1, unsigned int a2, unsigned __int64 a3, needleGpuBufferSlice *a4)
-INCLUDE_ASM(_ZN2hh6needle15GetNativeHandleEP26needleBufferAllocation_tag); // __int64 hh::needle::GetNativeHandle(needleBufferAllocation *)
-INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD1Ev); // _QWORD *hh::needle::Rsdx11CommandBlockMemory::~Rsdx11CommandBlockMemory(needleRsdxMemoryBlockBody *)
-INCLUDE_ASM(_ZN2hh6needle23RsdxDevice11CommandList8FinalizeEv); // void hh::needle::RsdxDevice11CommandList::Finalize(hh::needle::Rsdx11Texture2D *this)
-INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD0Ev); // __int64 hh::needle::Rsdx11CommandBlockMemory::~Rsdx11CommandBlockMemory(hh::needle::Rsdx11CommandBlockMemory *this)
-INCLUDE_ASM(_ZN2hh6needle32CommandListFinalizeCommandBufferEPNS0_15Rsdx11Texture2DE); // void hh::needle::CommandListFinalizeCommandBuffer(hh::needle::Rsdx11Texture2D *)
+
+INCLUDE_ASM(_ZN2hh6needle23nxGfxContextPreDispatchEP21nxGfxContextState_tag);
+INCLUDE_ASM(_ZN2hh6needle20BufferAllocatorAllocEPmjmP24needleGpuBufferSlice_tag);
+INCLUDE_ASM(_ZN2hh6needle15GetNativeHandleEP26needleBufferAllocation_tag);
+INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD1Ev);
+INCLUDE_ASM(_ZN2hh6needle23RsdxDevice11CommandList8FinalizeEv);
+INCLUDE_ASM(_ZN2hh6needle24Rsdx11CommandBlockMemoryD0Ev);
+INCLUDE_ASM(_ZN2hh6needle32CommandListFinalizeCommandBufferEPNS0_15Rsdx11Texture2DE);

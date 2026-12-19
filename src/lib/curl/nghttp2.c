@@ -1,277 +1,277 @@
 #include "include_asm.h"
 #include "lib/curl/nghttp2.h"
 
-INCLUDE_ASM(nn_libcurl_nghttp2_put_uint32be); // __int64 nn_libcurl_nghttp2_put_uint32be(_DWORD *a1, unsigned int a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_get_uint16); // unsigned __int16 nn_libcurl_nghttp2_get_uint16(const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_get_uint32); // unsigned int nn_libcurl_nghttp2_get_uint32(const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_downcase); // void nn_libcurl_nghttp2_downcase(unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_adjust_local_window_size); // int nn_libcurl_nghttp2_adjust_local_window_size(int *, int *, int *, int *)
-INCLUDE_ASM(nn_libcurl_nghttp2_increase_local_window_size); // int nn_libcurl_nghttp2_increase_local_window_size(int *, int *, int *, int *)
-INCLUDE_ASM(nn_libcurl_nghttp2_should_send_window_update); // int nn_libcurl_nghttp2_should_send_window_update(int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_strerror); // const char *nn_libcurl_nghttp2_strerror(int)
-INCLUDE_ASM(nn_libcurl_nghttp2_check_header_name); // int nn_libcurl_nghttp2_check_header_name(const unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_check_header_value); // int nn_libcurl_nghttp2_check_header_value(const unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_cpymem); // unsigned __int8 *nn_libcurl_nghttp2_cpymem(unsigned __int8 *, void *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_http2_strerror); // const char *nn_libcurl_nghttp2_http2_strerror(unsigned int)
-INCLUDE_ASM(nn_libcurl_nghttp2_is_fatal); // int nn_libcurl_nghttp2_is_fatal(int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_terminate_session2); // __int64 nn_libcurl_nghttp2_session_terminate_session2(__int64 a1, int a2, unsigned int a3, const char *a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_get_stream); // struct nghttp2_stream *nn_libcurl_nghttp2_session_get_stream(struct nghttp2_session *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_client_new); // int nn_libcurl_nghttp2_session_client_new(struct nghttp2_session **, const struct nghttp2_session_callbacks *, void *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_init); // __int64 nn_libcurl_nghttp2_session_init(void **a1, const void *a2, __int64 a3, int a4, __int64 a5, struct nghttp2_mem *a6)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_del); // void nn_libcurl_nghttp2_session_del(struct nghttp2_session *)
-INCLUDE_ASM(nghttp2_frame_settings_free); // void nghttp2_frame_settings_free(void **entries, struct nghttp2_mem *mem)
-INCLUDE_ASM(nghttp2_session_stream_destroy); // int nghttp2_session_stream_destroy(struct nghttp2_stream **stream, uint64_t session)
-INCLUDE_ASM(nghttp2_outbound_queue_free); // void nghttp2_outbound_queue_free(struct nghttp2_outbound_item **queue, struct nghttp2_mem *mem)
-INCLUDE_ASM(nn_libcurl_nghttp2_active_outbound_item_reset); // __int64 nn_libcurl_nghttp2_active_outbound_item_reset(__int64 a1, struct nghttp2_mem *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_inbound_frame_reset); // __int64 nn_libcurl_nghttp2_session_inbound_frame_reset(__int64 a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_reprioritize_stream); // __int64 nn_libcurl_nghttp2_session_reprioritize_stream(__int64 a1, __int64 a2, unsigned int *a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_open_stream); // _BYTE *nn_libcurl_nghttp2_session_open_stream(__int64 a1, __int64 a2, char a3, unsigned int *a4, int a5, void *a6)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_item); // int nn_libcurl_nghttp2_session_add_item(struct nghttp2_session *, struct nghttp2_outbound_item *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_rst_stream); // int nn_libcurl_nghttp2_session_add_rst_stream(struct nghttp2_session *, int, unsigned int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_close_stream); // __int64 nn_libcurl_nghttp2_session_close_stream(__int64 a1, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_destroy_stream); // int nn_libcurl_nghttp2_session_destroy_stream(struct nghttp2_session *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_adjust_closed_stream); // int nn_libcurl_nghttp2_session_adjust_closed_stream(struct nghttp2_session *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_adjust_idle_stream); // int nn_libcurl_nghttp2_session_adjust_idle_stream(struct nghttp2_session *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_is_closing); // bool nn_libcurl_nghttp2_session_is_closing(struct nghttp2_session *a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_pop_next_ob_item); // struct nghttp2_outbound_item *nn_libcurl_nghttp2_session_pop_next_ob_item(struct nghttp2_session *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_mem_send_internal); // __int64 nn_libcurl_nghttp2_session_mem_send_internal(__int64 a1, _QWORD *a2, int a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_after_frame_sent2); // __int64 nn_libcurl_nghttp2_session_after_frame_sent2(__int64 a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_send); // int nn_libcurl_nghttp2_session_send(struct nghttp2_session *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_request_headers_received); // int nn_libcurl_nghttp2_session_on_request_headers_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_response_headers_received); // int nn_libcurl_nghttp2_session_on_response_headers_received(struct nghttp2_session *, struct nghttp2_frame *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_push_response_headers_received); // int nn_libcurl_nghttp2_session_on_push_response_headers_received(struct nghttp2_session *, struct nghttp2_frame *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_headers_received); // int nn_libcurl_nghttp2_session_on_headers_received(struct nghttp2_session *, struct nghttp2_frame *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_priority_received); // int nn_libcurl_nghttp2_session_on_priority_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_handle_invalid_connection); // __int64 nn_libcurl_nghttp2_session_handle_invalid_connection(__int64 a1, __int64 a2, unsigned int a3, const char *a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_rst_stream_received); // int nn_libcurl_nghttp2_session_on_rst_stream_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_update_local_settings); // int nn_libcurl_nghttp2_session_update_local_settings(struct nghttp2_session *, struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_settings_received); // int nn_libcurl_nghttp2_session_on_settings_received(struct nghttp2_session *, struct nghttp2_frame *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_settings); // __int64 nn_libcurl_nghttp2_session_add_settings(__int64 a1, unsigned __int8 a2, const struct nghttp2_settings_entry *a3, unsigned __int64 a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_push_promise_received); // int nn_libcurl_nghttp2_session_on_push_promise_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_ping_received); // int nn_libcurl_nghttp2_session_on_ping_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_ping); // int nn_libcurl_nghttp2_session_add_ping(struct nghttp2_session *, unsigned __int8, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_goaway_received); // int nn_libcurl_nghttp2_session_on_goaway_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_close_stream_on_goaway); // __int64 nn_libcurl_nghttp2_session_close_stream_on_goaway(__int64 a1, int a2, int a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_window_update_received); // int nn_libcurl_nghttp2_session_on_window_update_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_altsvc_received); // int nn_libcurl_nghttp2_session_on_altsvc_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_on_data_received); // int nn_libcurl_nghttp2_session_on_data_received(struct nghttp2_session *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_mem_recv); // __int64 nn_libcurl_nghttp2_session_mem_recv(struct nghttp2_session *, const unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_want_read); // int nn_libcurl_nghttp2_session_want_read(struct nghttp2_session *)
-INCLUDE_ASM(nghttp2_session_log_printf); // int nghttp2_session_log_printf(struct nghttp2_session *session, unsigned int event, const char *format, ...)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_process_headers_frame); // __int64 nn_libcurl_nghttp2_session_process_headers_frame(__int64 a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_update_connection_consumed_size); // __int64 nn_libcurl_nghttp2_session_update_connection_consumed_size(__int64 a1, int a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_consume); // int nn_libcurl_nghttp2_session_consume(struct nghttp2_session *, int, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_update_stream_consumed_size); // __int64 nn_libcurl_nghttp2_session_update_stream_consumed_size(struct nghttp2_session *a1, __int64 a2, int a3, int a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_want_write); // int nn_libcurl_nghttp2_session_want_write(struct nghttp2_session *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_goaway); // int nn_libcurl_nghttp2_session_add_goaway(struct nghttp2_session *, int, unsigned int, const unsigned __int8 *, unsigned __int64, unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_window_update); // int nn_libcurl_nghttp2_session_add_window_update(struct nghttp2_session *, unsigned __int8, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_pack_data); // int nn_libcurl_nghttp2_session_pack_data(struct nghttp2_session *, struct nghttp2_bufs *, unsigned __int64, struct nghttp2_frame *, struct nghttp2_data_aux_data *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_call_select_padding); // __int64 nn_libcurl_nghttp2_session_call_select_padding(__int64 a1, __int64 *a2, unsigned __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_get_stream_user_data); // void *nn_libcurl_nghttp2_session_get_stream_user_data(struct nghttp2_session *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_set_stream_user_data); // int nn_libcurl_nghttp2_session_set_stream_user_data(struct nghttp2_session *, int, void *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_resume_data); // int nn_libcurl_nghttp2_session_resume_data(struct nghttp2_session *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_get_remote_settings); // unsigned int nn_libcurl_nghttp2_session_get_remote_settings(struct nghttp2_session *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_upgrade); // int nn_libcurl_nghttp2_session_upgrade(struct nghttp2_session *, const unsigned __int8 *, unsigned __int64, void *)
-INCLUDE_ASM(nghttp2_session_upgrade_settings); // int nghttp2_session_upgrade_settings(struct nghttp2_session *session, const uint8_t *payload, size_t payloadlen, void *stream_user_data)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_after_frame_sent1); // __int64 nn_libcurl_nghttp2_session_after_frame_sent1(_QWORD *a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_check_stream_send); // __int64 nn_libcurl_nghttp2_session_check_stream_send(struct nghttp2_session *a1, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_headers_add_pad); // __int64 nn_libcurl_nghttp2_session_headers_add_pad(__int64 a1, __int64 *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_handle_invalid_stream); // __int64 nn_libcurl_nghttp2_session_handle_invalid_stream(struct nghttp2_session *a1, int a2, __int64 a3, unsigned int a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_infer_error_code); // __int64 nn_libcurl_nghttp2_infer_error_code(int a1)
-INCLUDE_ASM(nghttp2_session_update_recv_stream_window); // int nghttp2_session_update_recv_stream_window(struct nghttp2_stream *stream, struct nghttp2_stream_window_update *update)
-INCLUDE_ASM(nghttp2_session_update_send_stream_window); // int nghttp2_session_update_send_stream_window(struct nghttp2_stream *stream, struct nghttp2_stream_window_update *update)
-INCLUDE_ASM(nghttp2_session_insert_deferred_stream); // int nghttp2_session_insert_deferred_stream(struct nghttp2_stream *stream, struct nghttp2_stream_queue *queue)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_update_consumed_size); // __int64 nn_libcurl_nghttp2_session_update_consumed_size(int *a1, int *a2, int *a3, char a4, int a5, __int64 a6, int a7)
-INCLUDE_ASM(nn_libcurl_nghttp2_buf_init); // _QWORD *nn_libcurl_nghttp2_buf_init(_QWORD *result)
-INCLUDE_ASM(nn_libcurl_nghttp2_buf_reserve); // __int64 nn_libcurl_nghttp2_buf_reserve(__int64 a1, unsigned __int64 a2, struct nghttp2_mem *a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_buf_free); // void nn_libcurl_nghttp2_buf_free(void **a1, struct nghttp2_mem *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_buf_reset); // __int64 *nn_libcurl_nghttp2_buf_reset(__int64 *result)
-INCLUDE_ASM(nn_libcurl_nghttp2_buf_wrap_init); // _QWORD *nn_libcurl_nghttp2_buf_wrap_init(_QWORD *result, __int64 a2, __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_init3); // __int64 nn_libcurl_nghttp2_bufs_init3(_QWORD *a1, unsigned __int64 a2, unsigned __int64 a3, __int64 a4, unsigned __int64 a5, __int64 a6)
-INCLUDE_ASM(nghttp2_bufs_chunk_new); // int nghttp2_bufs_chunk_new(void **chunk, size_t size, struct nghttp2_mem *mem)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_realloc); // __int64 nn_libcurl_nghttp2_bufs_realloc(__int64 a1, unsigned __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_free); // void nn_libcurl_nghttp2_bufs_free(__int64 a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_len); // __int64 nn_libcurl_nghttp2_bufs_len(_QWORD *a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_add); // int nn_libcurl_nghttp2_bufs_add(struct nghttp2_bufs *, void *, unsigned __int64)
-INCLUDE_ASM(nghttp2_bufs_advance); // int nghttp2_bufs_advance(struct nghttp2_bufs *bufs)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_addb); // int nn_libcurl_nghttp2_bufs_addb(struct nghttp2_bufs *, unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_addb_hold); // int nn_libcurl_nghttp2_bufs_addb_hold(struct nghttp2_bufs *, unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_reset); // void nn_libcurl_nghttp2_bufs_reset(void **a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_bufs_next_present); // int nn_libcurl_nghttp2_bufs_next_present(struct nghttp2_bufs *)
-INCLUDE_ASM(nn_libcurl_nghttp2_mem_default); // struct nghttp2_mem *nn_libcurl_nghttp2_mem_default()
-INCLUDE_ASM(nn_libcurl_nghttp2_mem_malloc); // void *nn_libcurl_nghttp2_mem_malloc(struct nghttp2_mem *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_mem_free); // void nn_libcurl_nghttp2_mem_free(struct nghttp2_mem *, void *)
-INCLUDE_ASM(nn_libcurl_nghttp2_mem_calloc); // void *nn_libcurl_nghttp2_mem_calloc(struct nghttp2_mem *, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_mem_realloc); // void *nn_libcurl_nghttp2_mem_realloc(struct nghttp2_mem *, void *, unsigned __int64)
-INCLUDE_ASM(j_Curl_SigloMalloc); // void *j_Curl_SigloMalloc(unsigned __int64 a1)
-INCLUDE_ASM(j_Curl_SigloFree_2); // void j_Curl_SigloFree_2(void *a1)
-INCLUDE_ASM(j_Curl_SigloCalloc); // void *j_Curl_SigloCalloc(unsigned __int64 a1, unsigned __int64 a2)
-INCLUDE_ASM(j_Curl_SigloRealloc); // void *j_Curl_SigloRealloc(void *a1, unsigned __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_frame_hd); // void nn_libcurl_nghttp2_frame_pack_frame_hd(unsigned __int8 *, const struct nghttp2_frame_hd *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_frame_hd); // void nn_libcurl_nghttp2_frame_unpack_frame_hd(struct nghttp2_frame_hd *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_hd_init); // void nn_libcurl_nghttp2_frame_hd_init(struct nghttp2_frame_hd *, unsigned __int64, unsigned __int8, unsigned __int8, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_headers_init); // void nn_libcurl_nghttp2_frame_headers_init(__int64 a1, char a2, int a3, int a4, __int64 *a5, __int64 a6, __int64 a7)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_headers_free); // void nn_libcurl_nghttp2_frame_headers_free(struct nghttp2_headers *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_nv_array_del); // void nn_libcurl_nghttp2_nv_array_del(struct nghttp2_nv *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_init); // __int64 nn_libcurl_nghttp2_frame_priority_init(__int64 result, int a2, __int64 *a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_free); // void nn_libcurl_nghttp2_frame_priority_free(struct nghttp2_priority *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_rst_stream_init); // void nn_libcurl_nghttp2_frame_rst_stream_init(struct nghttp2_rst_stream *, int, unsigned int)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_rst_stream_free); // void nn_libcurl_nghttp2_frame_rst_stream_free(struct nghttp2_rst_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_settings_init); // void nn_libcurl_nghttp2_frame_settings_init(struct nghttp2_settings *, unsigned __int8, struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_settings_free); // void nn_libcurl_nghttp2_frame_settings_free(struct nghttp2_settings *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_push_promise_free); // void nn_libcurl_nghttp2_frame_push_promise_free(struct nghttp2_push_promise *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_ping_init); // __int64 nn_libcurl_nghttp2_frame_ping_init(__int64 result, char a2, _QWORD *a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_ping_free); // void nn_libcurl_nghttp2_frame_ping_free(struct nghttp2_ping *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_goaway_init); // void nn_libcurl_nghttp2_frame_goaway_init(struct nghttp2_goaway *, int, unsigned int, unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_goaway_free); // void nn_libcurl_nghttp2_frame_goaway_free(struct nghttp2_goaway *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_window_update_init); // void nn_libcurl_nghttp2_frame_window_update_init(struct nghttp2_window_update *, unsigned __int8, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_window_update_free); // void nn_libcurl_nghttp2_frame_window_update_free(struct nghttp2_window_update *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_trail_padlen); // unsigned __int64 nn_libcurl_nghttp2_frame_trail_padlen(struct nghttp2_frame *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_data_init); // void nn_libcurl_nghttp2_frame_data_init(struct nghttp2_data *, unsigned __int8, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_data_free); // void nn_libcurl_nghttp2_frame_data_free(struct nghttp2_data *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_extension_free); // void nn_libcurl_nghttp2_frame_extension_free(struct nghttp2_extension *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_altsvc_free); // void nn_libcurl_nghttp2_frame_altsvc_free(struct nghttp2_extension *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_origin_free); // void nn_libcurl_nghttp2_frame_origin_free(struct nghttp2_extension *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_len); // unsigned __int64 nn_libcurl_nghttp2_frame_priority_len(unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_headers); // int nn_libcurl_nghttp2_frame_pack_headers(struct nghttp2_bufs *, struct nghttp2_headers *, struct nghttp2_hd_deflater *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_priority_spec); // __int64 nn_libcurl_nghttp2_frame_pack_priority_spec(__int64 a1, __int64 a2)
-INCLUDE_ASM(nghttp2_frame_pack_headers_chunks); // int nghttp2_frame_pack_headers_chunks(__int64 **chunks, struct nghttp2_frame_hd *hd)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_priority_spec); // void nn_libcurl_nghttp2_frame_unpack_priority_spec(struct nghttp2_priority_spec *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_headers_payload); // int nn_libcurl_nghttp2_frame_unpack_headers_payload(struct nghttp2_headers *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_priority); // __int64 nn_libcurl_nghttp2_frame_pack_priority(__int64 *a1, const struct nghttp2_frame_hd *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_priority_payload); // void nn_libcurl_nghttp2_frame_unpack_priority_payload(struct nghttp2_priority *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_rst_stream); // __int64 nn_libcurl_nghttp2_frame_pack_rst_stream(__int64 *a1, unsigned int *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_rst_stream_payload); // void nn_libcurl_nghttp2_frame_unpack_rst_stream_payload(struct nghttp2_rst_stream *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_settings); // __int64 nn_libcurl_nghttp2_frame_pack_settings(__int64 *a1, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_settings_payload); // unsigned __int64 nn_libcurl_nghttp2_frame_pack_settings_payload(unsigned __int8 *, const struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_payload); // void nn_libcurl_nghttp2_frame_unpack_settings_payload(struct nghttp2_settings *, struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_entry); // __int64 nn_libcurl_nghttp2_frame_unpack_settings_entry(_DWORD *a1, const unsigned __int8 *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_payload2); // __int64 nn_libcurl_nghttp2_frame_unpack_settings_payload2(_QWORD *a1, unsigned __int64 *a2, const unsigned __int8 *a3, unsigned __int64 a4, struct nghttp2_mem *a5)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_push_promise); // int nn_libcurl_nghttp2_frame_pack_push_promise(struct nghttp2_bufs *, struct nghttp2_push_promise *, struct nghttp2_hd_deflater *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_push_promise_payload); // int nn_libcurl_nghttp2_frame_unpack_push_promise_payload(struct nghttp2_push_promise *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_ping); // __int64 nn_libcurl_nghttp2_frame_pack_ping(__int64 *a1, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_ping_payload); // __int64 nn_libcurl_nghttp2_frame_unpack_ping_payload(__int64 result, _QWORD *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_goaway); // int nn_libcurl_nghttp2_frame_pack_goaway(struct nghttp2_bufs *, struct nghttp2_goaway *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_goaway_payload); // void nn_libcurl_nghttp2_frame_unpack_goaway_payload(struct nghttp2_goaway *, const unsigned __int8 *, unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_window_update); // __int64 nn_libcurl_nghttp2_frame_pack_window_update(__int64 *a1, unsigned int *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_window_update_payload); // void nn_libcurl_nghttp2_frame_unpack_window_update_payload(struct nghttp2_window_update *, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_altsvc); // int nn_libcurl_nghttp2_frame_pack_altsvc(struct nghttp2_bufs *, struct nghttp2_extension *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_altsvc_payload); // void nn_libcurl_nghttp2_frame_unpack_altsvc_payload(struct nghttp2_extension *, unsigned __int64, unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_origin); // __int64 nn_libcurl_nghttp2_frame_pack_origin(__int64 *a1, const struct nghttp2_frame_hd *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_origin_payload); // int nn_libcurl_nghttp2_frame_unpack_origin_payload(struct nghttp2_extension *, const unsigned __int8 *, unsigned __int64, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_iv_copy); // struct nghttp2_settings_entry *nn_libcurl_nghttp2_frame_iv_copy(const struct nghttp2_settings_entry *, unsigned __int64, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_nv_array_copy); // __int64 nn_libcurl_nghttp2_nv_array_copy(_QWORD *a1, __int64 a2, unsigned __int64 a3, struct nghttp2_mem *a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_iv_check); // int nn_libcurl_nghttp2_iv_check(const struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_frame_add_pad); // __int64 nn_libcurl_nghttp2_frame_add_pad(__int64 *a1, __int64 a2, __int64 a3, int a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_entry_init); // void nn_libcurl_nghttp2_hd_entry_init(__int64 a1, __int64 *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_init2); // int nn_libcurl_nghttp2_hd_deflate_init2(struct nghttp2_hd_deflater *, unsigned __int64, struct nghttp2_mem *)
-INCLUDE_ASM(nghttp2_hd_context_init); // int nghttp2_hd_context_init(struct nghttp2_hd_context *ctx, struct nghttp2_mem *mem)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_init); // int nn_libcurl_nghttp2_hd_inflate_init(struct nghttp2_hd_inflater *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_ringbuf_free); // void nn_libcurl_nghttp2_hd_ringbuf_free(__int64 a1)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_free); // void nn_libcurl_nghttp2_hd_inflate_free(struct nghttp2_hd_inflater *)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_change_table_size); // int nn_libcurl_nghttp2_hd_deflate_change_table_size(struct nghttp2_hd_deflater *, unsigned __int64)
-INCLUDE_ASM(nghttp2_hd_table_evict); // void nghttp2_hd_table_evict(_QWORD *a1, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_change_table_size); // int nn_libcurl_nghttp2_hd_inflate_change_table_size(struct nghttp2_hd_inflater *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_hd_bufs); // int nn_libcurl_nghttp2_hd_deflate_hd_bufs(struct nghttp2_hd_deflater *, struct nghttp2_bufs *, const struct nghttp2_nv *, unsigned __int64)
-INCLUDE_ASM(nghttp2_hd_encode_length); // int nghttp2_hd_encode_length(struct nghttp2_bufs *bufs, size_t n)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_bound); // unsigned __int64 nn_libcurl_nghttp2_hd_deflate_bound(struct nghttp2_hd_deflater *, const struct nghttp2_nv *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_hd_nv); // __int64 nn_libcurl_nghttp2_hd_inflate_hd_nv(struct nghttp2_hd_inflater *, struct nghttp2_hd_nv *, int *, const unsigned __int8 *, unsigned __int64, int)
-INCLUDE_ASM(nghttp2_hd_inflate_read_table_size); // int nghttp2_hd_inflate_read_table_size(struct nghttp2_hd_inflate *inflater, uint32_t *final, const uint8_t *in, const uint8_t *last, uint8_t prefix, uint64_t max)
-INCLUDE_ASM(nghttp2_hd_inflate_huff_decode); // __int64 nghttp2_hd_inflate_huff_decode(struct nghttp2_hd_inflate *inflater, uint8_t *out, const uint8_t *in, const uint8_t *last)
-INCLUDE_ASM(nghttp2_hd_inflate_emit_nv); // __int64 nghttp2_hd_inflate_emit_nv(__int64 a1, _QWORD *a2)
-INCLUDE_ASM(nghttp2_hd_get_indexed_entry); // __int64 nghttp2_hd_get_indexed_entry(struct nghttp2_hd_table *table, struct nghttp2_rcbuf **out)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_end_headers); // int nn_libcurl_nghttp2_hd_inflate_end_headers(struct nghttp2_hd_inflater *)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_indname_block); // __int64 nn_libcurl_nghttp2_hd_emit_indname_block(struct nghttp2_bufs *bufs, __int64 index, struct nghttp2_nv *nv, unsigned int indexing_mode)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_newname_block); // __int64 nn_libcurl_nghttp2_hd_emit_newname_block(struct nghttp2_bufs *bufs, _QWORD *nv, unsigned int indexing_mode)
-INCLUDE_ASM(nghttp2_hd_decode_length); // __int64 nghttp2_hd_decode_length(uint32_t *value, uint64_t *shift, uint32_t *final, uint32_t initial, uint64_t shift_in, const uint8_t *in, const uint8_t *last, uint8_t prefix)
-INCLUDE_ASM(nghttp2_hd_lookup_token); // __int64 nghttp2_hd_lookup_token(const uint8_t *name, size_t namelen)
-INCLUDE_ASM(nghttp2_hd_add_table_entry); // int nghttp2_hd_add_table_entry(struct nghttp2_hd_table *table, void *nv, struct nghttp2_hd_map *map, int token)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_string); // __int64 nn_libcurl_nghttp2_hd_emit_string(struct nghttp2_bufs *bufs, unsigned __int8 *str, unsigned __int64 len)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_encode_count); // unsigned __int64 nn_libcurl_nghttp2_hd_huff_encode_count(const unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_encode); // int nn_libcurl_nghttp2_hd_huff_encode(struct nghttp2_bufs *, const unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_decode_context_init); // _WORD *nn_libcurl_nghttp2_hd_huff_decode_context_init(_WORD *result)
-INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_decode); // __int64 nn_libcurl_nghttp2_hd_huff_decode(unsigned __int8 *a1, __int64 a2, _BYTE *a3, __int64 a4, int a5)
-INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_new); // int nn_libcurl_nghttp2_rcbuf_new(struct nghttp2_rcbuf **, unsigned __int64, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_new2); // int nn_libcurl_nghttp2_rcbuf_new2(struct nghttp2_rcbuf **, const unsigned __int8 *, unsigned __int64, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_incref); // void nn_libcurl_nghttp2_rcbuf_incref(struct nghttp2_rcbuf *)
-INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_decref); // void nn_libcurl_nghttp2_rcbuf_decref(struct nghttp2_rcbuf *)
-INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_init); // void nn_libcurl_nghttp2_priority_spec_init(struct nghttp2_priority_spec *, int, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_default_init); // void nn_libcurl_nghttp2_priority_spec_default_init(struct nghttp2_priority_spec *)
-INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_check_default); // int nn_libcurl_nghttp2_priority_spec_check_default(const struct nghttp2_priority_spec *)
-INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_normalize_weight); // void nn_libcurl_nghttp2_priority_spec_normalize_weight(struct nghttp2_priority_spec *)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_header); // __int64 nn_libcurl_nghttp2_http_on_header(__int64 a1, __int64 a2, __int64 a3, __int64 *a4, int a5)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_request_headers); // int nn_libcurl_nghttp2_http_on_request_headers(struct nghttp2_stream *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_response_headers); // int nn_libcurl_nghttp2_http_on_response_headers(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_trailer_headers); // int nn_libcurl_nghttp2_http_on_trailer_headers(struct nghttp2_stream *, struct nghttp2_frame *)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_remote_end_stream); // int nn_libcurl_nghttp2_http_on_remote_end_stream(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_on_data_chunk); // int nn_libcurl_nghttp2_http_on_data_chunk(struct nghttp2_stream *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_record_request_method); // __int64 nn_libcurl_nghttp2_http_record_request_method(__int64 result, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_http_set_nonempty_flag); // __int64 nn_libcurl_nghttp2_http_set_nonempty_flag(__int64 a1, __int64 a2, int a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_parse_uint); // __int64 nn_libcurl_nghttp2_parse_uint(unsigned __int8 *s, __int64 len)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_init); // int nn_libcurl_nghttp2_map_init(struct nghttp2_map *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_free); // void nn_libcurl_nghttp2_map_free(struct nghttp2_map *)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_each_free); // __int64 nn_libcurl_nghttp2_map_each_free(__int64 result, void (*a2)(), __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_each); // __int64 nn_libcurl_nghttp2_map_each(__int64 a1, __int64 (*a2)(_QWORD *, __int64), __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_entry_init); // void nn_libcurl_nghttp2_map_entry_init(struct nghttp2_map_entry *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_insert); // int nn_libcurl_nghttp2_map_insert(struct nghttp2_map *, struct nghttp2_map_entry *)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_bucket_insert); // __int64 nn_libcurl_nghttp2_map_bucket_insert(__int64 a1, int a2, __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_find); // __int64 nn_libcurl_nghttp2_map_find(__int64 a1, unsigned int a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_remove); // int nn_libcurl_nghttp2_map_remove(struct nghttp2_map *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_map_size); // unsigned __int64 nn_libcurl_nghttp2_map_size(struct nghttp2_map *)
-INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_init); // void nn_libcurl_nghttp2_outbound_item_init(struct nghttp2_outbound_item *)
-INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_free); // void nn_libcurl_nghttp2_outbound_item_free(struct nghttp2_outbound_item *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_outbound_queue_push); // _QWORD *nn_libcurl_nghttp2_outbound_queue_push(_QWORD *result, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_outbound_queue_pop); // __int64 *nn_libcurl_nghttp2_outbound_queue_pop(__int64 *result)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_init); // __int64 nn_libcurl_nghttp2_pq_init(_QWORD *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_free); // void nn_libcurl_nghttp2_pq_free(struct nghttp2_pq *)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_push); // __int64 nn_libcurl_nghttp2_pq_push(_QWORD *a1, _QWORD *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_upheap); // __int64 nn_libcurl_nghttp2_pq_upheap(__int64 pq, unsigned __int64 index)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_top); // struct nghttp2_pq_entry *nn_libcurl_nghttp2_pq_top(struct nghttp2_pq *)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_remove); // __int64 nn_libcurl_nghttp2_pq_remove(__int64 result, unsigned __int64 *a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_pq_empty); // int nn_libcurl_nghttp2_pq_empty(struct nghttp2_pq *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_init); // void nn_libcurl_nghttp2_stream_init(struct nghttp2_stream *, int, unsigned __int8, int, int, int, int, void *, struct nghttp2_mem *)
-INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_less); // bool nn_libcurl_nghttp2_outbound_item_less(__int64 a1, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_free); // void nn_libcurl_nghttp2_stream_free(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_shutdown); // void nn_libcurl_nghttp2_stream_shutdown(struct nghttp2_stream *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_reschedule); // void nn_libcurl_nghttp2_stream_reschedule(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_change_weight); // void nn_libcurl_nghttp2_stream_change_weight(struct nghttp2_stream *, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_attach_item); // int nn_libcurl_nghttp2_stream_attach_item(struct nghttp2_stream *, struct nghttp2_outbound_item *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_detach_item); // int nn_libcurl_nghttp2_stream_detach_item(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_defer_item); // int nn_libcurl_nghttp2_stream_defer_item(struct nghttp2_stream *, unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_resume_deferred_item); // int nn_libcurl_nghttp2_stream_resume_deferred_item(struct nghttp2_stream *, unsigned __int8)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_check_deferred_item); // int nn_libcurl_nghttp2_stream_check_deferred_item(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_check_deferred_by_flow_control); // int nn_libcurl_nghttp2_stream_check_deferred_by_flow_control(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_remote_initial_window_size); // int nn_libcurl_nghttp2_stream_update_remote_initial_window_size(struct nghttp2_stream *, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_local_initial_window_size); // int nn_libcurl_nghttp2_stream_update_local_initial_window_size(struct nghttp2_stream *, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_promise_fulfilled); // void nn_libcurl_nghttp2_stream_promise_fulfilled(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_find_ancestor); // int nn_libcurl_nghttp2_stream_dep_find_ancestor(struct nghttp2_stream *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_insert); // int nn_libcurl_nghttp2_stream_dep_insert(struct nghttp2_stream *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dequeue_item); // __int64 nn_libcurl_nghttp2_stream_dequeue_item(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_dep_queue); // __int64 nn_libcurl_nghttp2_stream_update_dep_queue(__int64 dep, _QWORD *stream)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_add); // void nn_libcurl_nghttp2_stream_dep_add(struct nghttp2_stream *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_remove); // int nn_libcurl_nghttp2_stream_dep_remove(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dequeue_chain); // __int64 nn_libcurl_nghttp2_stream_dequeue_chain(__int64 result)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_insert_subtree); // int nn_libcurl_nghttp2_stream_dep_insert_subtree(struct nghttp2_stream *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_add_subtree); // int nn_libcurl_nghttp2_stream_dep_add_subtree(struct nghttp2_stream *, struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_remove_subtree); // void nn_libcurl_nghttp2_stream_dep_remove_subtree(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_in_dep_tree); // int nn_libcurl_nghttp2_stream_in_dep_tree(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_stream_next_outbound_item); // struct nghttp2_outbound_item *nn_libcurl_nghttp2_stream_next_outbound_item(struct nghttp2_stream *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_add_request); // __int64 nn_libcurl_nghttp2_session_add_request(_DWORD *a1, char a2, int a3, __int64 a4, __int64 a5, unsigned __int64 a6, _QWORD *a7, __int64 a8)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_ping); // int nn_libcurl_nghttp2_submit_ping(struct nghttp2_session *, unsigned __int8, const unsigned __int8 *)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_priority); // __int64 nn_libcurl_nghttp2_submit_priority(struct nghttp2_session *a1, __int64 a2, int a3, __int64 a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_rst_stream); // int nn_libcurl_nghttp2_submit_rst_stream(struct nghttp2_session *, unsigned __int8, int, unsigned int)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_settings); // int nn_libcurl_nghttp2_submit_settings(struct nghttp2_session *, unsigned __int8, const struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_set_local_window_size); // int nn_libcurl_nghttp2_session_set_local_window_size(struct nghttp2_session *, unsigned __int8, int, int)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_request); // int nn_libcurl_nghttp2_submit_request(struct nghttp2_session *, const struct nghttp2_priority_spec *, const struct nghttp2_nv *, unsigned __int64, const struct nghttp2_data_provider *, void *)
-INCLUDE_ASM(nn_libcurl_nghttp2_submit_data); // __int64 nn_libcurl_nghttp2_submit_data(__int64 a1, char a2, int a3, __int64 *a4)
-INCLUDE_ASM(nn_libcurl_nghttp2_pack_settings_payload); // __int64 nn_libcurl_nghttp2_pack_settings_payload(unsigned __int8 *, unsigned __int64, const struct nghttp2_settings_entry *, unsigned __int64)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_new); // int nn_libcurl_nghttp2_session_callbacks_new(struct nghttp2_session_callbacks **)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_del); // void nn_libcurl_nghttp2_session_callbacks_del(struct nghttp2_session_callbacks *)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_send_callback); // _QWORD *nn_libcurl_nghttp2_session_callbacks_set_send_callback(_QWORD *result, __int64 a2)
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_frame_recv_callback); // void nn_libcurl_nghttp2_session_callbacks_set_on_frame_recv_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, const struct nghttp2_frame *, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_data_chunk_recv_callback); // void nn_libcurl_nghttp2_session_callbacks_set_on_data_chunk_recv_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, unsigned __int8, int, const unsigned __int8 *, unsigned __int64, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_stream_close_callback); // void nn_libcurl_nghttp2_session_callbacks_set_on_stream_close_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, int, unsigned int, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_begin_headers_callback); // void nn_libcurl_nghttp2_session_callbacks_set_on_begin_headers_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, const struct nghttp2_frame *, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_header_callback); // void nn_libcurl_nghttp2_session_callbacks_set_on_header_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, const struct nghttp2_frame *, const unsigned __int8 *, unsigned __int64, const unsigned __int8 *, unsigned __int64, unsigned __int8, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_error_callback); // void nn_libcurl_nghttp2_session_callbacks_set_error_callback(struct nghttp2_session_callbacks *, int (*)(struct nghttp2_session *, const char *, unsigned __int64, void *))
-INCLUDE_ASM(nn_libcurl_nghttp2_version); // struct nghttp2_info *nn_libcurl_nghttp2_version(int)
+INCLUDE_ASM(nn_libcurl_nghttp2_put_uint32be);
+INCLUDE_ASM(nn_libcurl_nghttp2_get_uint16);
+INCLUDE_ASM(nn_libcurl_nghttp2_get_uint32);
+INCLUDE_ASM(nn_libcurl_nghttp2_downcase);
+INCLUDE_ASM(nn_libcurl_nghttp2_adjust_local_window_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_increase_local_window_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_should_send_window_update);
+INCLUDE_ASM(nn_libcurl_nghttp2_strerror);
+INCLUDE_ASM(nn_libcurl_nghttp2_check_header_name);
+INCLUDE_ASM(nn_libcurl_nghttp2_check_header_value);
+INCLUDE_ASM(nn_libcurl_nghttp2_cpymem);
+INCLUDE_ASM(nn_libcurl_nghttp2_http2_strerror);
+INCLUDE_ASM(nn_libcurl_nghttp2_is_fatal);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_terminate_session2);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_get_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_client_new);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_del);
+INCLUDE_ASM(nghttp2_frame_settings_free);
+INCLUDE_ASM(nghttp2_session_stream_destroy);
+INCLUDE_ASM(nghttp2_outbound_queue_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_active_outbound_item_reset);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_inbound_frame_reset);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_reprioritize_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_open_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_rst_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_close_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_destroy_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_adjust_closed_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_adjust_idle_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_is_closing);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_pop_next_ob_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_mem_send_internal);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_after_frame_sent2);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_send);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_request_headers_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_response_headers_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_push_response_headers_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_headers_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_priority_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_handle_invalid_connection);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_rst_stream_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_update_local_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_settings_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_push_promise_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_ping_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_ping);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_goaway_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_close_stream_on_goaway);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_window_update_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_altsvc_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_on_data_received);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_mem_recv);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_want_read);
+INCLUDE_ASM(nghttp2_session_log_printf);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_process_headers_frame);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_update_connection_consumed_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_consume);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_update_stream_consumed_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_want_write);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_goaway);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_window_update);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_pack_data);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_call_select_padding);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_get_stream_user_data);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_set_stream_user_data);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_resume_data);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_get_remote_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_upgrade);
+INCLUDE_ASM(nghttp2_session_upgrade_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_after_frame_sent1);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_check_stream_send);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_headers_add_pad);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_handle_invalid_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_infer_error_code);
+INCLUDE_ASM(nghttp2_session_update_recv_stream_window);
+INCLUDE_ASM(nghttp2_session_update_send_stream_window);
+INCLUDE_ASM(nghttp2_session_insert_deferred_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_update_consumed_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_buf_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_buf_reserve);
+INCLUDE_ASM(nn_libcurl_nghttp2_buf_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_buf_reset);
+INCLUDE_ASM(nn_libcurl_nghttp2_buf_wrap_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_init3);
+INCLUDE_ASM(nghttp2_bufs_chunk_new);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_realloc);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_len);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_add);
+INCLUDE_ASM(nghttp2_bufs_advance);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_addb);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_addb_hold);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_reset);
+INCLUDE_ASM(nn_libcurl_nghttp2_bufs_next_present);
+INCLUDE_ASM(nn_libcurl_nghttp2_mem_default);
+INCLUDE_ASM(nn_libcurl_nghttp2_mem_malloc);
+INCLUDE_ASM(nn_libcurl_nghttp2_mem_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_mem_calloc);
+INCLUDE_ASM(nn_libcurl_nghttp2_mem_realloc);
+INCLUDE_ASM(j_Curl_SigloMalloc);
+INCLUDE_ASM(j_Curl_SigloFree_2);
+INCLUDE_ASM(j_Curl_SigloCalloc);
+INCLUDE_ASM(j_Curl_SigloRealloc);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_frame_hd);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_frame_hd);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_hd_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_headers_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_headers_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_nv_array_del);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_rst_stream_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_rst_stream_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_settings_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_settings_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_push_promise_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_ping_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_ping_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_goaway_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_goaway_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_window_update_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_window_update_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_trail_padlen);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_data_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_data_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_extension_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_altsvc_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_origin_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_priority_len);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_headers);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_priority_spec);
+INCLUDE_ASM(nghttp2_frame_pack_headers_chunks);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_priority_spec);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_headers_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_priority);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_priority_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_rst_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_rst_stream_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_settings_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_entry);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_settings_payload2);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_push_promise);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_push_promise_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_ping);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_ping_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_goaway);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_goaway_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_window_update);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_window_update_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_altsvc);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_altsvc_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_pack_origin);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_unpack_origin_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_iv_copy);
+INCLUDE_ASM(nn_libcurl_nghttp2_nv_array_copy);
+INCLUDE_ASM(nn_libcurl_nghttp2_iv_check);
+INCLUDE_ASM(nn_libcurl_nghttp2_frame_add_pad);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_entry_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_init2);
+INCLUDE_ASM(nghttp2_hd_context_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_ringbuf_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_change_table_size);
+INCLUDE_ASM(nghttp2_hd_table_evict);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_change_table_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_hd_bufs);
+INCLUDE_ASM(nghttp2_hd_encode_length);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_deflate_bound);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_hd_nv);
+INCLUDE_ASM(nghttp2_hd_inflate_read_table_size);
+INCLUDE_ASM(nghttp2_hd_inflate_huff_decode);
+INCLUDE_ASM(nghttp2_hd_inflate_emit_nv);
+INCLUDE_ASM(nghttp2_hd_get_indexed_entry);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_inflate_end_headers);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_indname_block);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_newname_block);
+INCLUDE_ASM(nghttp2_hd_decode_length);
+INCLUDE_ASM(nghttp2_hd_lookup_token);
+INCLUDE_ASM(nghttp2_hd_add_table_entry);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_emit_string);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_encode_count);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_encode);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_decode_context_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_hd_huff_decode);
+INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_new);
+INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_new2);
+INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_incref);
+INCLUDE_ASM(nn_libcurl_nghttp2_rcbuf_decref);
+INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_default_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_check_default);
+INCLUDE_ASM(nn_libcurl_nghttp2_priority_spec_normalize_weight);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_header);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_request_headers);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_response_headers);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_trailer_headers);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_remote_end_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_on_data_chunk);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_record_request_method);
+INCLUDE_ASM(nn_libcurl_nghttp2_http_set_nonempty_flag);
+INCLUDE_ASM(nn_libcurl_nghttp2_parse_uint);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_each_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_each);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_entry_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_insert);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_bucket_insert);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_find);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_remove);
+INCLUDE_ASM(nn_libcurl_nghttp2_map_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_outbound_queue_push);
+INCLUDE_ASM(nn_libcurl_nghttp2_outbound_queue_pop);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_push);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_upheap);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_top);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_remove);
+INCLUDE_ASM(nn_libcurl_nghttp2_pq_empty);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_init);
+INCLUDE_ASM(nn_libcurl_nghttp2_outbound_item_less);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_free);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_shutdown);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_reschedule);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_change_weight);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_attach_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_detach_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_defer_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_resume_deferred_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_check_deferred_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_check_deferred_by_flow_control);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_remote_initial_window_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_local_initial_window_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_promise_fulfilled);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_find_ancestor);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_insert);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dequeue_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_update_dep_queue);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_add);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_remove);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dequeue_chain);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_insert_subtree);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_add_subtree);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_dep_remove_subtree);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_in_dep_tree);
+INCLUDE_ASM(nn_libcurl_nghttp2_stream_next_outbound_item);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_add_request);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_ping);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_priority);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_rst_stream);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_settings);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_set_local_window_size);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_request);
+INCLUDE_ASM(nn_libcurl_nghttp2_submit_data);
+INCLUDE_ASM(nn_libcurl_nghttp2_pack_settings_payload);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_new);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_del);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_send_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_frame_recv_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_data_chunk_recv_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_stream_close_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_begin_headers_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_on_header_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_session_callbacks_set_error_callback);
+INCLUDE_ASM(nn_libcurl_nghttp2_version);

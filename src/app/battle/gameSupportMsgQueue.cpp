@@ -1,31 +1,31 @@
 #include "include_asm.h"
 #include "app/battle/gameSupportMsgQueue.h"
 
-INCLUDE_ASM(_ZN19gameSupportMsgQueue12ApplyPackageElPN3btl7PackageE); // void gameSupportMsgQueue::ApplyPackage(long double a1, __int64 a2, btl::Package *a3)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue15CreateMarkedAltEv); // __int64 gameSupportMsgQueue::CreateMarkedAlt(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue3NopEv); // void gameSupportMsgQueue::Nop(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue12AddEnemyNodeEP33gameSupportMsgAddEnemyNodeArg_tagP37gameSupportMsgAddEnemyNodeUnitArg_tag); // void gameSupportMsgQueue::AddEnemyNode(btlNaviTalkEncount *this, gameSupportMsgEnemyNode *, gameSupportMsgEnemyUnit *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddRandNodeEP32gameSupportMsgAddRandNodeArg_tag); // __int64 gameSupportMsgQueue::AddRandNode(btlNaviTalkEncount *this, gameSupportMsgRandNode *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddUniqueNodeEv); // __int64 gameSupportMsgQueue::AddUniqueNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddModeNodeEls); // __int64 gameSupportMsgQueue::AddModeNode(gameSupportMsgQueue_t *, __int64, __int16)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddPairNodeEP32gameSupportMsgAddPairNodeArg_tag); // __int64 gameSupportMsgQueue::AddPairNode(gameSupportMsgQueue_t *, gameSupportMsgPairNode *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue10AddDuoNodeEP31gameSupportMsgAddDuoNodeArg_tag); // __int64 gameSupportMsgQueue::AddDuoNode(gameSupportMsgQueue_t *, gameSupportMsgDuoNode *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddOnceNodeEP32gameSupportMsgAddOnceNodeArg_tag); // __int64 gameSupportMsgQueue::AddOnceNode(btlNaviTalkEncount *this, gameSupportMsgOnceNodeTaskParam *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddTripleNodeEP34gameSupportMsgAddTripleNodeArg_tag); // __int64 gameSupportMsgQueue::AddTripleNode(gameSupportMsgQueue_t *, gameSupportMsgTripleNode *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue7NewNodeEv); // __int64 gameSupportMsgQueue::NewNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue15SelectFormationEPN3btl7PackageEP11datUnit_tag); // __int64 gameSupportMsgQueue::SelectFormation(btlNaviTalkEncount *this, btl::Package *, datUnit *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddCoinNodeEv); // __int64 gameSupportMsgQueue::AddCoinNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue10RunActionsEP31gameSupportMsgRunActionsArg_tagjlP21btlAISelectAnchor_tag); // __int64 gameSupportMsgQueue::RunActions(btlNaviTalkEncount *this, gameSupportMsgActionList *, unsigned int, __int64, btlAISelectAnchor *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddChoiceNodeEv); // __int64 gameSupportMsgQueue::AddChoiceNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddPickNodeEv); // __int64 gameSupportMsgQueue::AddPickNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddStepNodeEv); // __int64 gameSupportMsgQueue::AddStepNode(gameSupportMsgQueue_t *)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue12ResetAddNodeEv); // __int64 gameSupportMsgQueue::ResetAddNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue18ResetAddTripleNodeEv); // __int64 gameSupportMsgQueue::ResetAddTripleNode(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue15ResetAddNodeSetEv); // __int64 gameSupportMsgQueue::ResetAddNodeSet(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue16ResetAddNodeKindEv); // __int64 gameSupportMsgQueue::ResetAddNodeKind(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg833Ev); // __int64 gameSupportMsgQueue::PushSupportMsg833(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg836Ev); // __int64 gameSupportMsgQueue::PushSupportMsg836(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg839Ev); // __int64 gameSupportMsgQueue::PushSupportMsg839(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg844Ev); // __int64 gameSupportMsgQueue::PushSupportMsg844(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg846Ev); // __int64 gameSupportMsgQueue::PushSupportMsg846(btlNaviTalkEncount *this)
-INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg848Ev); // __int64 gameSupportMsgQueue::PushSupportMsg848(btlNaviTalkEncount *this)
+INCLUDE_ASM(_ZN19gameSupportMsgQueue12ApplyPackageElPN3btl7PackageE);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue15CreateMarkedAltEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue3NopEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue12AddEnemyNodeEP33gameSupportMsgAddEnemyNodeArg_tagP37gameSupportMsgAddEnemyNodeUnitArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddRandNodeEP32gameSupportMsgAddRandNodeArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddUniqueNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddModeNodeEls);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddPairNodeEP32gameSupportMsgAddPairNodeArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue10AddDuoNodeEP31gameSupportMsgAddDuoNodeArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddOnceNodeEP32gameSupportMsgAddOnceNodeArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddTripleNodeEP34gameSupportMsgAddTripleNodeArg_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue7NewNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue15SelectFormationEPN3btl7PackageEP11datUnit_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddCoinNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue10RunActionsEP31gameSupportMsgRunActionsArg_tagjlP21btlAISelectAnchor_tag);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue13AddChoiceNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddPickNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue11AddStepNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue12ResetAddNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue18ResetAddTripleNodeEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue15ResetAddNodeSetEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue16ResetAddNodeKindEv);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg833Ev);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg836Ev);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg839Ev);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg844Ev);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg846Ev);
+INCLUDE_ASM(_ZN19gameSupportMsgQueue17PushSupportMsg848Ev);

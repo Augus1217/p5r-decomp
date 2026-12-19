@@ -4,70 +4,75 @@
 s64 fldLmapNoOp()
 {
 }
-INCLUDE_ASM(fldLmapStageDataReleaseRefs); // unsigned int *fldLmapStageDataReleaseRefs(fldLmapStageData *)
-INCLUDE_ASM(fldLmapInputSetupOpenNewSpot); // unsigned int *fldLmapInputSetupOpenNewSpot(fldLmapStageData *)
-INCLUDE_ASM(evtTaskSetupInputSwitches); // unsigned int *evtTaskSetupInputSwitches(fldLmapStageData *)
-INCLUDE_ASM(fldLmapInputSetupDragArea); // void fldLmapInputSetupDragArea(fldLmapStageData *)
-INCLUDE_ASM(fldLmapInputSetupArrows); // __int64 fldLmapInputSetupArrows(fldLmapStageData *)
-INCLUDE_ASM(fldPanelLmapStationMarkerUpdate); // unsigned int *fldPanelLmapStationMarkerUpdate(fldPanelLmapMarkerGroupA *, fldPair *, fldPair *, int, char)
-INCLUDE_ASM(fldPanelLmapMarkerGroupUpdate); // void fldPanelLmapMarkerGroupUpdate(fldPanelLmapMarkerGroupB *, __int64, float *, int, char)
-INCLUDE_ASM(fldLmapStart); // __int64 fldLmapStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldLmapUpdate); // __int64 fldLmapUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldLmapRequestFree); // _UNKNOWN **fldLmapRequestFree(gfdTask *)
-INCLUDE_ASM(fldLmapStartWithParam); // __int64 fldLmapStartWithParam(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLmapTaskStart); // sub_BD4730_ret_t *fldLmapTaskStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLmapCheckAllFlagsSet); // gfdTask *fldLmapCheckAllFlagsSet()
-INCLUDE_ASM(j_fldLmapTaskStart); // __int64 j_fldLmapTaskStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLmapTaskStartLocked); // sub_BD4730_ret_t *fldLmapTaskStartLocked(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldLmapStartWithFlag); // __int64 fldLmapStartWithFlag(__int64 a1)
-INCLUDE_ASM(fldLmapGetTask); // gfdTask *fldLmapGetTask()
-INCLUDE_ASM(fldLmapIsFadeDone); // __int64 fldLmapIsFadeDone()
-INCLUDE_ASM(fldLmapEnd); // void fldLmapEnd(char a1)
-INCLUDE_ASM(fldLmapGetEndState); // __int64 fldLmapGetEndState()
-INCLUDE_ASM(fldLmapSetPos); // gfdTask *fldLmapSetPos(__int16 a1, unsigned __int16 a2)
-INCLUDE_ASM(fldLmapGetRouteValue); // __int64 fldLmapGetRouteValue()
-INCLUDE_ASM(fldLmapIsBusy); // __int64 fldLmapIsBusy()
-INCLUDE_ASM(fldLmapSetHold); // void fldLmapSetHold(__int64 a1)
-INCLUDE_ASM(fldLmapIsInputOpen); // gfdTask *fldLmapIsInputOpen()
-INCLUDE_ASM(fldLmapSetRequest); // gfdTask *fldLmapSetRequest()
-INCLUDE_ASM(fldLmapReset); // void fldLmapReset()
-INCLUDE_ASM(fldLmapSpotInit); // void fldLmapSpotInit(fldLmapSpot *, char)
-INCLUDE_ASM(fldPanelLmapClearFlag); // gfdTask *fldPanelLmapClearFlag()
-INCLUDE_ASM(fldLmapGetSelectId); // gfdTask *fldLmapGetSelectId()
-INCLUDE_ASM(fldLmapCheckSpotTrophy); // __int64 fldLmapCheckSpotTrophy()
-INCLUDE_ASM(_ZN7fldProcD1Ev); // unsigned int *fldProc::~fldProc(fldProc *this)
-INCLUDE_ASM(fldGameClassDelete); // unsigned int *fldGameClassDelete(fldProc *this)
-INCLUDE_ASM(fldPanelMapGetLmapData); // __int64 fldPanelMapGetLmapData()
-INCLUDE_ASM(fldPanelMapLmapLoad); // gfdEPL *fldPanelMapLmapLoad(fldPanelMapLmap *lmap)
-INCLUDE_ASM(fldLmapLoadStep); // __int64 fldLmapLoadStep(fldPanelMapLmapWork *)
-INCLUDE_ASM(fldLmapSpotScaleReset); // __int64 fldLmapSpotScaleReset(__int64 result, char a2)
-INCLUDE_ASM(fldLmapSpotLinkUpdate); // void fldLmapSpotLinkUpdate(fldLmapWorkMain *)
-INCLUDE_ASM(fldLmapOpenSpotUpdate); // void fldLmapOpenSpotUpdate(fldLmapWorkLayout *, fldLmapWorkLayoutSub *)
-INCLUDE_ASM(fldLmapPosOffsetUpdate); // void fldLmapPosOffsetUpdate(fldLmapPosOffset *)
-INCLUDE_ASM(fldLmapPosScaleUpdate); // void fldLmapPosScaleUpdate(fldLmapPosScale *)
-INCLUDE_ASM(fldLmapRoadmapTweenUpdateAll); // __int64 fldLmapRoadmapTweenUpdateAll(__int64 a1)
-INCLUDE_ASM(fldLmapIconUpdate); // void fldLmapIconUpdate(fldLmapIconWork *)
-INCLUDE_ASM(fldLmapParticleUpdate); // void fldLmapParticleUpdate(fldLmapCursorWork *)
-INCLUDE_ASM(fldLmapRouteUpdate); // void fldLmapRouteUpdate(fldLmapRouteWork *)
-INCLUDE_ASM(fldLmapCameraTargetSet); // void fldLmapCameraTargetSet(fldLmapWorkCore *, int)
-INCLUDE_ASM(fldLmapCameraUpdate); // void fldLmapCameraUpdate(fldLmapAreaWork *)
-INCLUDE_ASM(fldLmapArrowPulseUpdate); // void fldLmapArrowPulseUpdate(fldLmapPosTrans *)
-INCLUDE_ASM(fldPanelLmapDraw); // void fldPanelLmapDraw(__int64 a1, fldPanelLmapDrawParam *)
-INCLUDE_ASM(fldLmapIconDraw); // void fldLmapIconDraw(__int64, fldLmapIconDrawParam *)
+
+INCLUDE_ASM(fldLmapStageDataReleaseRefs);
+INCLUDE_ASM(fldLmapInputSetupOpenNewSpot);
+INCLUDE_ASM(evtTaskSetupInputSwitches);
+INCLUDE_ASM(fldLmapInputSetupDragArea);
+INCLUDE_ASM(fldLmapInputSetupArrows);
+INCLUDE_ASM(fldPanelLmapStationMarkerUpdate);
+INCLUDE_ASM(fldPanelLmapMarkerGroupUpdate);
+INCLUDE_ASM(fldLmapStart);
+INCLUDE_ASM(fldLmapUpdate);
+INCLUDE_ASM(fldLmapRequestFree);
+INCLUDE_ASM(fldLmapStartWithParam);
+INCLUDE_ASM(fldLmapTaskStart);
+INCLUDE_ASM(fldLmapCheckAllFlagsSet);
+INCLUDE_ASM(j_fldLmapTaskStart);
+INCLUDE_ASM(fldLmapTaskStartLocked);
+INCLUDE_ASM(fldLmapStartWithFlag);
+INCLUDE_ASM(fldLmapGetTask);
+INCLUDE_ASM(fldLmapIsFadeDone);
+INCLUDE_ASM(fldLmapEnd);
+INCLUDE_ASM(fldLmapGetEndState);
+INCLUDE_ASM(fldLmapSetPos);
+INCLUDE_ASM(fldLmapGetRouteValue);
+INCLUDE_ASM(fldLmapIsBusy);
+INCLUDE_ASM(fldLmapSetHold);
+INCLUDE_ASM(fldLmapIsInputOpen);
+INCLUDE_ASM(fldLmapSetRequest);
+INCLUDE_ASM(fldLmapReset);
+INCLUDE_ASM(fldLmapSpotInit);
+INCLUDE_ASM(fldPanelLmapClearFlag);
+INCLUDE_ASM(fldLmapGetSelectId);
+INCLUDE_ASM(fldLmapCheckSpotTrophy);
+INCLUDE_ASM(_ZN7fldProcD1Ev);
+INCLUDE_ASM(fldGameClassDelete);
+INCLUDE_ASM(fldPanelMapGetLmapData);
+INCLUDE_ASM(fldPanelMapLmapLoad);
+INCLUDE_ASM(fldLmapLoadStep);
+INCLUDE_ASM(fldLmapSpotScaleReset);
+INCLUDE_ASM(fldLmapSpotLinkUpdate);
+INCLUDE_ASM(fldLmapOpenSpotUpdate);
+INCLUDE_ASM(fldLmapPosOffsetUpdate);
+INCLUDE_ASM(fldLmapPosScaleUpdate);
+INCLUDE_ASM(fldLmapRoadmapTweenUpdateAll);
+INCLUDE_ASM(fldLmapIconUpdate);
+INCLUDE_ASM(fldLmapParticleUpdate);
+INCLUDE_ASM(fldLmapRouteUpdate);
+INCLUDE_ASM(fldLmapCameraTargetSet);
+INCLUDE_ASM(fldLmapCameraUpdate);
+INCLUDE_ASM(fldLmapArrowPulseUpdate);
+INCLUDE_ASM(fldPanelLmapDraw);
+INCLUDE_ASM(fldLmapIconDraw);
+
 s64 fldLmapFtdSetupLine()
 {
 }
-INCLUDE_ASM(fldLmapFtdSetupStation); // __int64 fldLmapFtdSetupStation(void *)
-INCLUDE_ASM(fldLmapFtdSetupFare); // unsigned int *fldLmapFtdSetupFare(unsigned int *result)
+
+INCLUDE_ASM(fldLmapFtdSetupStation);
+INCLUDE_ASM(fldLmapFtdSetupFare);
+
 s64 fldLmapFtdSetupCorpName()
 {
 }
-INCLUDE_ASM(fldLmapLineInit); // void fldLmapLineInit(fldLmapLineWork *)
-INCLUDE_ASM(fldLmapViewSet); // void fldLmapViewSet(fldLmapRenderParam *, float *, float *, float *, long double)
-INCLUDE_ASM(fldLmapRotationMatrixBuild); // void fldLmapRotationMatrixBuild(fldLmapRenderParam *, long double)
-INCLUDE_ASM(fldCameraMatrixMultiplyDstLast); // void fldCameraMatrixMultiplyDstLast(fldCameraMatrix *, fldCameraMatrix *, fldHitResult *)
-INCLUDE_ASM(fldLmapStickScrollUpdate); // void fldLmapStickScrollUpdate(fldLmapStationWork *, fldLmapStageData *)
-INCLUDE_ASM(fldLmapScrollTargetSet); // void fldLmapScrollTargetSet(fldLmapScroll *, int, char, __int64, char)
-INCLUDE_ASM(fldPanelRoadmapTweenUpdate); // void fldPanelRoadmapTweenUpdate(fldPanelRoadmapStep *, fldPanelRoadmapTween *)
-INCLUDE_ASM(fldPanelMapTextureSet); // gfdTexture *fldPanelMapTextureSet(gfdTexture *result, int index)
-INCLUDE_ASM(fldLmapSpotSetMode); // void fldLmapSpotSetMode(fldLmapSpot *, int, signed int)
+
+INCLUDE_ASM(fldLmapLineInit);
+INCLUDE_ASM(fldLmapViewSet);
+INCLUDE_ASM(fldLmapRotationMatrixBuild);
+INCLUDE_ASM(fldCameraMatrixMultiplyDstLast);
+INCLUDE_ASM(fldLmapStickScrollUpdate);
+INCLUDE_ASM(fldLmapScrollTargetSet);
+INCLUDE_ASM(fldPanelRoadmapTweenUpdate);
+INCLUDE_ASM(fldPanelMapTextureSet);
+INCLUDE_ASM(fldLmapSpotSetMode);

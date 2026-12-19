@@ -1,31 +1,31 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDevicePostEffect.h"
 
-INCLUDE_ASM(gfdDevicePostEffectSwapTextures); // void gfdDevicePostEffectSwapTextures()
-INCLUDE_ASM(gfdDevicePostEffectBeginFiltering); // __int64 gfdDevicePostEffectBeginFiltering()
-INCLUDE_ASM(gfdDevicePostEffectEndFiltering); // __int64 gfdDevicePostEffectEndFiltering()
-INCLUDE_ASM(gfdDeviceDrawCopyToFrameBuffer); // void gfdDeviceDrawCopyToFrameBuffer(__int64)
-INCLUDE_ASM(gfdDevicePostEffectInitialize); // char gfdDevicePostEffectInitialize()
-INCLUDE_ASM(gfdDeviceHDRInitialize); // __int64 gfdDeviceHDRInitialize()
-INCLUDE_ASM(gfdDeviceHDREnable); // void gfdDeviceHDREnable(char enable)
-INCLUDE_ASM(gfdDeviceDOFInitialize); // __int64 gfdDeviceDOFInitialize()
-INCLUDE_ASM(gfdDeviceDOFEnable); // void gfdDeviceDOFEnable(__int64, char)
-INCLUDE_ASM(gfdShaderRelease); // void gfdShaderRelease()
-INCLUDE_ASM(gfdDevicePostEffectRelease); // void gfdDevicePostEffectRelease()
-INCLUDE_ASM(gfdDeviceHDRInitBlurWeights); // void gfdDeviceHDRInitBlurWeights(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5)
-INCLUDE_ASM(gfdDeviceHDRSetStarFilterParams); // void gfdDeviceHDRSetStarFilterParams(unsigned int, float, float, float)
-INCLUDE_ASM(gfdDeviceHDRInitGaussBlurKernel); // void gfdDeviceHDRInitGaussBlurKernel(__int64, unsigned int, gfdDeviceGaussKernel *, gfdDeviceGaussWeights *, float, float)
-INCLUDE_ASM(gfdDeviceHDRFiltering); // __int64 gfdDeviceHDRFiltering(__int64 a1)
-INCLUDE_ASM(gfdDeviceHDRStarFiltering); // void gfdDeviceHDRStarFiltering(char)
-INCLUDE_ASM(gfdDeviceHDRGetEnable); // __int64 gfdDeviceHDRGetEnable()
-INCLUDE_ASM(gfdDeviceHDRSetParams); // void gfdDeviceHDRSetParams(gfdDeviceHDRParams *pParams)
-INCLUDE_ASM(gfdDeviceHDRGetParams); // void gfdDeviceHDRGetParams(gfdDeviceHDRParams *pParams)
-INCLUDE_ASM(gfdDeviceSetFade); // void gfdDeviceSetFade(float a1)
-INCLUDE_ASM(gfdDeviceGetFade); // float gfdDeviceGetFade()
-INCLUDE_ASM(gfdDeviceGetTimeScale); // double gfdDeviceGetTimeScale()
-INCLUDE_ASM(gfdPostEffectFiltering); // __int64 gfdPostEffectFiltering()
-INCLUDE_ASM(gfdDevicePostEffectIsBloomEnabled); // __int64 gfdDevicePostEffectIsBloomEnabled()
-INCLUDE_ASM(gfdDeviceDOFSetParams); // __int64 gfdDeviceDOFSetParams(gfdDeviceDofSetParams *)
-INCLUDE_ASM(gfdDeviceDOFGetParams); // void gfdDeviceDOFGetParams(gfdDeviceDofGetParams *)
-INCLUDE_ASM(gfdDeviceOUTLINEFiltering); // void gfdDeviceOUTLINEFiltering(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(gfdDeviceRenderDisableStencilTest); // __int64 gfdDeviceRenderDisableStencilTest()
+INCLUDE_ASM(gfdDevicePostEffectSwapTextures);
+INCLUDE_ASM(gfdDevicePostEffectBeginFiltering);
+INCLUDE_ASM(gfdDevicePostEffectEndFiltering);
+INCLUDE_ASM(gfdDeviceDrawCopyToFrameBuffer);
+INCLUDE_ASM(gfdDevicePostEffectInitialize);
+INCLUDE_ASM(gfdDeviceHDRInitialize);
+INCLUDE_ASM(gfdDeviceHDREnable);
+INCLUDE_ASM(gfdDeviceDOFInitialize);
+INCLUDE_ASM(gfdDeviceDOFEnable);
+INCLUDE_ASM(gfdShaderRelease);
+INCLUDE_ASM(gfdDevicePostEffectRelease);
+INCLUDE_ASM(gfdDeviceHDRInitBlurWeights);
+INCLUDE_ASM(gfdDeviceHDRSetStarFilterParams);
+INCLUDE_ASM(gfdDeviceHDRInitGaussBlurKernel);
+INCLUDE_ASM(gfdDeviceHDRFiltering);
+INCLUDE_ASM(gfdDeviceHDRStarFiltering);
+INCLUDE_ASM(gfdDeviceHDRGetEnable);
+INCLUDE_ASM(gfdDeviceHDRSetParams);
+INCLUDE_ASM(gfdDeviceHDRGetParams);
+INCLUDE_ASM(gfdDeviceSetFade);
+INCLUDE_ASM(gfdDeviceGetFade);
+INCLUDE_ASM(gfdDeviceGetTimeScale);
+INCLUDE_ASM(gfdPostEffectFiltering);
+INCLUDE_ASM(gfdDevicePostEffectIsBloomEnabled);
+INCLUDE_ASM(gfdDeviceDOFSetParams);
+INCLUDE_ASM(gfdDeviceDOFGetParams);
+INCLUDE_ASM(gfdDeviceOUTLINEFiltering);
+INCLUDE_ASM(gfdDeviceRenderDisableStencilTest);

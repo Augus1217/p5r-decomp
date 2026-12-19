@@ -1,65 +1,65 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbRootWipe.h"
 
-INCLUDE_ASM(fclCmbRootDrawIconPanel); // void fclCmbRootDrawIconPanel(fclIconInfo *, unsigned int, __int64, float, float)
-INCLUDE_ASM(fclCombineHomeWipeStart); // __int64 fclCombineHomeWipeStart(__int64 a1)
-INCLUDE_ASM(fclFadeRectDraw); // void fclFadeRectDraw(fclFadeWork *, _BYTE *, unsigned int)
-INCLUDE_ASM(fclCmbRootSetMaskStencil); // void fclCmbRootSetMaskStencil(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbRootDrawRingStrip); // __int64 fclCmbRootDrawRingStrip(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8)
-INCLUDE_ASM(fclMeshLoadTask); // __int64 fclMeshLoadTask(gfdTask *a1)
-INCLUDE_ASM(fclCmbRootDrawMenuMain); // __int64 fclCmbRootDrawMenuMain(fclCmbRootDrawMenu *, gfdMesh *)
-INCLUDE_ASM(fclCmbSlotOffsetApplyList1); // void fclCmbSlotOffsetApplyList1(fclCmbSlotLayout *)
-INCLUDE_ASM(fclCmbSlotOffsetApplyList2); // void fclCmbSlotOffsetApplyList2(fclCmbSlotLayout *)
-INCLUDE_ASM(fclWipeListStartIn); // void fclWipeListStartIn(__int64 a1, float a2)
-INCLUDE_ASM(fclWipeListStartOut); // void fclWipeListStartOut(__int64 a1, float a2)
-INCLUDE_ASM(fclWipeListStartRandom); // void fclWipeListStartRandom(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbCellWipeSlideOut); // void fclCmbCellWipeSlideOut(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbCellWipeSlideInOut); // void fclCmbCellWipeSlideInOut(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbCellWipeFadeOut); // void fclCmbCellWipeFadeOut(__int64 a1, float a2)
-INCLUDE_ASM(fldWipeStartSlide); // void fldWipeStartSlide(fldWipeSlideWork *, float)
-INCLUDE_ASM(fldWipeStartSlideMirror); // void fldWipeStartSlideMirror(fldWipeSlideWork *, float)
-INCLUDE_ASM(fclCmbRootMoversStartWipeIn); // void fclCmbRootMoversStartWipeIn(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbRootMoversStartWipeOut); // void fclCmbRootMoversStartWipeOut(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbRootSpreadRandomStart); // void fclCmbRootSpreadRandomStart(__int64 a1, float a2)
-INCLUDE_ASM(fclUiListStartFadeWipes); // __int64 fclUiListStartFadeWipes(__int64 a1, __int64 a2, float a3)
-INCLUDE_ASM(fclIconSpriteInit); // sprWork_s *fclIconSpriteInit(unsigned int, fclIconInfo *, char, unsigned int, __int64, float, float)
-INCLUDE_ASM(fclButtonSpriteInit); // void fclButtonSpriteInit(unsigned int, fclButtonSpriteParam *, __int16, unsigned int, __int64, float, float, float, float, float, float, float)
-INCLUDE_ASM(_ZN13gameRefHolderD1Ev); // unsigned int *gameRefHolder::~gameRefHolder(gameRefHolder *)
-INCLUDE_ASM(_ZN13gameRefHolderD0Ev); // __int64 gameRefHolder::~gameRefHolder(gameRefHolder *)
-INCLUDE_ASM(fclElectListCreate); // void fclElectListCreate(fclListPanel *, fclElectListParam *)
-INCLUDE_ASM(fclElectMouseWorkCreate); // unsigned int *fclElectMouseWorkCreate(fclElectMouseWork *, int, fclElectMouseParam *)
-INCLUDE_ASM(fclCmbRootItemIsVisible); // __int64 fclCmbRootItemIsVisible(__int64 itemId)
-INCLUDE_ASM(fclCmbElectStart); // __int64 fclCmbElectStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRandomListSetCreate); // __int64 fclCmbRandomListSetCreate()
-INCLUDE_ASM(fclCmbMiscDrawEquipPersonaList); // __int64 fclCmbMiscDrawEquipPersonaList(gfdTask *a1)
-INCLUDE_ASM(fclCmbTaskDestroy); // _UNKNOWN **fclCmbTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclCmbElectCheckEnd); // __int64 fclCmbElectCheckEnd()
-INCLUDE_ASM(_ZN13gameRefHolder7GetInfoEv); // __int64 gameRefHolder::GetInfo(gameRefHolder *this)
-INCLUDE_ASM(fclCombineDrawItem); // void fclCombineDrawItem(fclCombineWork *, int)
-INCLUDE_ASM(fclCmbListCheckInput); // __int64 fclCmbListCheckInput(fclCmbListInputWork *, int, int *)
-INCLUDE_ASM(fclCmbListWipeStartMain); // utlListNodeWork_s *fclCmbListWipeStartMain(fclCmbListWipeWork *, char)
-INCLUDE_ASM(fclCmbListWipeStartSub); // utlListNodeWork_s *fclCmbListWipeStartSub(fclCmbListWipeWork *, char)
-INCLUDE_ASM(fclCmbRootSetItemHelpMessage); // __int64 fclCmbRootSetItemHelpMessage(fclCmbItemHelpTaskRef *, unsigned __int16)
-INCLUDE_ASM(fclCmbRootGetPersonaRewardItem); // __int64 fclCmbRootGetPersonaRewardItem(datPersonaWork *)
-INCLUDE_ASM(fclCmbRootDrawItemCell); // void fclCmbRootDrawItemCell(__int64, fldCmbCellDrawWork *)
-INCLUDE_ASM(fclCombineUpdateFadeWipes); // void fclCombineUpdateFadeWipes(utlListWork_s ***a1)
-INCLUDE_ASM(fclCmbRootDrawStencilMask); // void fclCmbRootDrawStencilMask()
-INCLUDE_ASM(fclCmbRootDrawPersonaItemIcon); // void fclCmbRootDrawPersonaItemIcon(char, char, int, unsigned int, fclCmbEquipListWork *, __int64, long double, long double, long double, long double)
-INCLUDE_ASM(fclCmbRootDrawItemEquipEntry); // void fclCmbRootDrawItemEquipEntry(int, char, int, fclCmbItemListWork *, __int64, long double, long double, long double)
-INCLUDE_ASM(fclCmbRootDrawItemDetail); // __int64 fclCmbRootDrawItemDetail(int, unsigned int, unsigned int, __int64 *, __int64, long double, long double, long double, long double)
-INCLUDE_ASM(fclCmbRootDrawEquipOwner); // __int64 fclCmbRootDrawEquipOwner(int a1, int a2, int a3, void *a4, float a5, long double a6, long double a7)
-INCLUDE_ASM(fclEquipDrawAttack); // void fclEquipDrawAttack(int, unsigned int, unsigned __int16, int, utlListWork_s ***, __int64, float, float, long double, float, long double, float)
-INCLUDE_ASM(fclEquipDrawDefense); // void fclEquipDrawDefense(int, unsigned int, unsigned __int16, int, utlListWork_s ***, __int64, float, float, long double, float, long double, float)
-INCLUDE_ASM(fclEquipDrawBulletMax); // void fclEquipDrawBulletMax(int, int, unsigned __int16, __int64, float, float, long double, float, long double, float)
-INCLUDE_ASM(fclEquipDrawBonusOffset); // void fclEquipDrawBonusOffset(int, unsigned __int8, __int16, __int64, float, float, long double, float, long double, float, float)
-INCLUDE_ASM(fclEquipDrawBonus); // void fclEquipDrawBonus(int, unsigned __int8, __int16, __int64, float, float, long double, float, long double)
-INCLUDE_ASM(fclEquipDrawCompareArrow); // void fclEquipDrawCompareArrow(char a1, int a2, utlListWork_s ***a3, void *a4, float a5, float a6, long double a7, float a8, long double a9)
-INCLUDE_ASM(fclCmbRootDrawItemNumber); // void fclCmbRootDrawItemNumber(unsigned int, unsigned int, unsigned __int16, __int64, long double, long double, long double, long double, long double, long double)
-INCLUDE_ASM(fclCmbRootDrawEquipStatAttack); // void fclCmbRootDrawEquipStatAttack(int a1, int a2, unsigned __int16 a3, int a4, utlListWork_s ***a5, void *a6, float a7, float a8, long double a9, float a10, long double a11, float a12)
-INCLUDE_ASM(fclCmbRootDrawEquipStatDefense); // void fclCmbRootDrawEquipStatDefense(int a1, int a2, unsigned __int16 a3, int a4, utlListWork_s ***a5, void *a6, float a7, float a8, long double a9, float a10, long double a11, float a12)
-INCLUDE_ASM(fclCmbRootDrawItemEquipMenu); // __int64 fclCmbRootDrawItemEquipMenu(__int64, fclCmbRootItemMenuWork *)
-INCLUDE_ASM(_ZN18gameTaskTypeHolderD1Ev); // unsigned int *gameTaskTypeHolder::~gameTaskTypeHolder(gameTaskTypeHolder *)
-INCLUDE_ASM(_ZN18gameTaskTypeHolderD0Ev); // __int64 gameTaskTypeHolder::~gameTaskTypeHolder(gameTaskTypeHolder *)
-INCLUDE_ASM(_ZN18gameTaskTypeHolder7GetInfoEv); // __int64 gameTaskTypeHolder::GetInfo(gameTaskTypeHolder *this)
-INCLUDE_ASM(_ZN14fclCmbGallListD1Ev); // unsigned int *fclCmbGallList::~fclCmbGallList(fclCmbGallList *)
-INCLUDE_ASM(_ZN14fclCmbGallListD0Ev); // __int64 fclCmbGallList::~fclCmbGallList(fclCmbGallList *)
+INCLUDE_ASM(fclCmbRootDrawIconPanel);
+INCLUDE_ASM(fclCombineHomeWipeStart);
+INCLUDE_ASM(fclFadeRectDraw);
+INCLUDE_ASM(fclCmbRootSetMaskStencil);
+INCLUDE_ASM(fclCmbRootDrawRingStrip);
+INCLUDE_ASM(fclMeshLoadTask);
+INCLUDE_ASM(fclCmbRootDrawMenuMain);
+INCLUDE_ASM(fclCmbSlotOffsetApplyList1);
+INCLUDE_ASM(fclCmbSlotOffsetApplyList2);
+INCLUDE_ASM(fclWipeListStartIn);
+INCLUDE_ASM(fclWipeListStartOut);
+INCLUDE_ASM(fclWipeListStartRandom);
+INCLUDE_ASM(fclCmbCellWipeSlideOut);
+INCLUDE_ASM(fclCmbCellWipeSlideInOut);
+INCLUDE_ASM(fclCmbCellWipeFadeOut);
+INCLUDE_ASM(fldWipeStartSlide);
+INCLUDE_ASM(fldWipeStartSlideMirror);
+INCLUDE_ASM(fclCmbRootMoversStartWipeIn);
+INCLUDE_ASM(fclCmbRootMoversStartWipeOut);
+INCLUDE_ASM(fclCmbRootSpreadRandomStart);
+INCLUDE_ASM(fclUiListStartFadeWipes);
+INCLUDE_ASM(fclIconSpriteInit);
+INCLUDE_ASM(fclButtonSpriteInit);
+INCLUDE_ASM(_ZN13gameRefHolderD1Ev);
+INCLUDE_ASM(_ZN13gameRefHolderD0Ev);
+INCLUDE_ASM(fclElectListCreate);
+INCLUDE_ASM(fclElectMouseWorkCreate);
+INCLUDE_ASM(fclCmbRootItemIsVisible);
+INCLUDE_ASM(fclCmbElectStart);
+INCLUDE_ASM(fclCmbRandomListSetCreate);
+INCLUDE_ASM(fclCmbMiscDrawEquipPersonaList);
+INCLUDE_ASM(fclCmbTaskDestroy);
+INCLUDE_ASM(fclCmbElectCheckEnd);
+INCLUDE_ASM(_ZN13gameRefHolder7GetInfoEv);
+INCLUDE_ASM(fclCombineDrawItem);
+INCLUDE_ASM(fclCmbListCheckInput);
+INCLUDE_ASM(fclCmbListWipeStartMain);
+INCLUDE_ASM(fclCmbListWipeStartSub);
+INCLUDE_ASM(fclCmbRootSetItemHelpMessage);
+INCLUDE_ASM(fclCmbRootGetPersonaRewardItem);
+INCLUDE_ASM(fclCmbRootDrawItemCell);
+INCLUDE_ASM(fclCombineUpdateFadeWipes);
+INCLUDE_ASM(fclCmbRootDrawStencilMask);
+INCLUDE_ASM(fclCmbRootDrawPersonaItemIcon);
+INCLUDE_ASM(fclCmbRootDrawItemEquipEntry);
+INCLUDE_ASM(fclCmbRootDrawItemDetail);
+INCLUDE_ASM(fclCmbRootDrawEquipOwner);
+INCLUDE_ASM(fclEquipDrawAttack);
+INCLUDE_ASM(fclEquipDrawDefense);
+INCLUDE_ASM(fclEquipDrawBulletMax);
+INCLUDE_ASM(fclEquipDrawBonusOffset);
+INCLUDE_ASM(fclEquipDrawBonus);
+INCLUDE_ASM(fclEquipDrawCompareArrow);
+INCLUDE_ASM(fclCmbRootDrawItemNumber);
+INCLUDE_ASM(fclCmbRootDrawEquipStatAttack);
+INCLUDE_ASM(fclCmbRootDrawEquipStatDefense);
+INCLUDE_ASM(fclCmbRootDrawItemEquipMenu);
+INCLUDE_ASM(_ZN18gameTaskTypeHolderD1Ev);
+INCLUDE_ASM(_ZN18gameTaskTypeHolderD0Ev);
+INCLUDE_ASM(_ZN18gameTaskTypeHolder7GetInfoEv);
+INCLUDE_ASM(_ZN14fclCmbGallListD1Ev);
+INCLUDE_ASM(_ZN14fclCmbGallListD0Ev);

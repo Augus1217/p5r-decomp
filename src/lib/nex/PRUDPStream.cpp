@@ -1,45 +1,45 @@
 #include "include_asm.h"
 #include "lib/nex/PRUDPStream.h"
 
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamC1ENS0_6Stream4TypeEPNS0_13RootTransportE); // void nn::nex::PRUDPStream::PRUDPStream(nn::nex::PRUDPStream *this, nn::nex::Stream::Type, nn::nex::RootTransport *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamD1Ev); // void nn::nex::PRUDPStream::~PRUDPStream(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream21PurgeDeletedEndPointsERKNS0_4TimeEb); // __int64 nn::nex::PRUDPStream::PurgeDeletedEndPoints(nn::nex::PRUDPStream *this, nn::nex::Time *, bool)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamD0Ev); // void nn::nex::PRUDPStream::~PRUDPStream(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10InitializeEv); // nn::nex::qResult nn::nex::PRUDPStream::Initialize(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream8TeardownEv); // nn::nex::qResult nn::nex::PRUDPStream::Teardown(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10StopListenEv); // __int64 nn::nex::PRUDPStream::StopListen(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17ResponsibleForURLEPKNS0_10StationURLE); // __int64 nn::nex::PRUDPStream::ResponsibleForURL(nn::nex::PRUDPStream *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10GetURLTypeEv); // __int64 nn::nex::PRUDPStream::GetURLType(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14CreateEndPointEPKNS0_10StationURLEtb); // __int64 nn::nex::PRUDPStream::CreateEndPoint(nn::nex::PRUDPStream *this, nn::nex::StationURL *, unsigned __int16, bool)
-INCLUDE_ASM(_ZN2nn3nex16PRUDPEndPointMap3AddEPNS0_13PRUDPEndPointEh); // __int64 nn::nex::PRUDPEndPointMap::Add(nn::nex::PRUDPEndPointMap *this, nn::nex::PRUDPEndPoint *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEPKNS0_10StationURLE); // __int64 nn::nex::PRUDPStream::OpenEndPoint(nn::nex::PRUDPStream *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEj); // __int64 nn::nex::PRUDPStream::OpenEndPoint(nn::nex::PRUDPStream *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::OpenEndPoint(nn::nex::PRUDPStream *this, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream13CloseEndPointEPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::CloseEndPoint(nn::nex::PRUDPStream *this, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15ForceCompleteIOEv); // __int64 nn::nex::PRUDPStream::ForceCompleteIO(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream19ReleaseEndPointImplEPNS0_13PRUDPEndPointE); // __int64 nn::nex::PRUDPStream::ReleaseEndPointImpl(nn::nex::PRUDPStream *this, nn::nex::PRUDPEndPoint *)
-INCLUDE_ASM(_ZN2nn3nex16PRUDPEndPointMap6RemoveERKNS0_11InetAddressEh); // __int64 nn::nex::PRUDPEndPointMap::Remove(nn::nex::PRUDPEndPointMap *this, nn::nex::InetAddress *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream25AddPIDEndPointAssociationEmPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::AddPIDEndPointAssociation(nn::nex::PRUDPStream *this, unsigned __int64, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream28RemovePIDEndPointAssociationEmPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::RemovePIDEndPointAssociation(nn::nex::PRUDPStream *this, unsigned __int64, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17FindEndPointByPIDEm); // __int64 nn::nex::PRUDPStream::FindEndPointByPID(nn::nex::PRUDPStream *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream25AddCIDEndPointAssociationEjPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::AddCIDEndPointAssociation(nn::nex::PRUDPStream *this, unsigned int, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream28RemoveCIDEndPointAssociationEjPNS0_8EndPointE); // __int64 nn::nex::PRUDPStream::RemoveCIDEndPointAssociation(nn::nex::PRUDPStream *this, unsigned int, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17FindEndPointByCIDEj); // __int64 nn::nex::PRUDPStream::FindEndPointByCID(nn::nex::PRUDPStream *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex11PRUDPStream19GetAllConnectionIDsEv); // ReturnBuffer24 nn::nex::PRUDPStream::GetAllConnectionIDs(nn::nex::PRUDPStream *this)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17GetEndPointNumberEv); // __int64 nn::nex::PRUDPStream::GetEndPointNumber(nn::nex::PRUDPStream *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream13SendBroadcastEPNS0_10StationURLEPNS0_6BufferE); // ReturnBuffer24 nn::nex::PRUDPStream::SendBroadcast(nn::nex::PRUDPStream *this, nn::nex::StationURL *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream4SendEPNS0_10StationURLEPNS0_6BufferE); // nn::nex::qResult nn::nex::PRUDPStream::Send(nn::nex::PRUDPStream *this, nn::nex::StationURL *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream9IsCapableEj); // __int64 nn::nex::PRUDPStream::IsCapable(nn::nex::PRUDPStream *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream24ServiceConnectionRequestEPNS0_11InetAddressEPNS0_6BufferEthj); // nn::nex::PRUDPEndPoint *nn::nex::PRUDPStream::ServiceConnectionRequest(nn::nex::PRUDPStream *this, nn::nex::InetAddress *address, nn::nex::Buffer *buffer, unsigned __int16 port, unsigned __int8 streamId, unsigned int transportType)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14ServiceUserMsgEPNS0_11InetAddressEPNS0_6BufferE); // __int64 nn::nex::PRUDPStream::ServiceUserMsg(nn::nex::PRUDPStream *this, nn::nex::InetAddress *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14CheckSignatureEPNS0_11InetAddressEthPNS0_6PacketE); // __int64 nn::nex::PRUDPStream::CheckSignature(nn::nex::PRUDPStream *this, nn::nex::InetAddress *, unsigned __int16, unsigned __int8, nn::nex::Packet *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream21ReceiveIncomingPacketEthPNS0_6PacketE); // __int64 nn::nex::PRUDPStream::ReceiveIncomingPacket(nn::nex::PRUDPStream *this, unsigned __int16, unsigned __int8, nn::nex::Packet *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream27IsDuplicateReorderingPacketEPNS0_6PacketE); // __int64 nn::nex::PRUDPStream::IsDuplicateReorderingPacket(nn::nex::PRUDPStream *this, nn::nex::Packet *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17CheckSocketStatusERKNS0_4TimeE); // __int64 nn::nex::PRUDPStream::CheckSocketStatus(nn::nex::PRUDPStream *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15ServiceTimeoutsERKNS0_4TimeE); // __int64 nn::nex::PRUDPStream::ServiceTimeouts(nn::nex::PRUDPStream *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex14TimeoutManager21ServicePacketTimeoutsERKNS0_4TimeE); // __int64 nn::nex::TimeoutManager::ServicePacketTimeouts(nn::nex::TimeoutManager *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream6DoWorkEPKNS0_4TimeE); // __int64 nn::nex::PRUDPStream::DoWork(nn::nex::PRUDPStream *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15LockEndPointMapEv); // void nn::nex::PRUDPStream::LockEndPointMap(nn::nex::PRUDPStream *)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17UnlockEndPointMapEv); // void nn::nex::PRUDPStream::UnlockEndPointMap(nn::nex::PRUDPStream *)
-INCLUDE_ASM(_ZN2nn3nex14TimeoutManager22ForceSetPacketTimeoutsENS0_4TimeE); // __int64 nn::nex::TimeoutManager::ForceSetPacketTimeouts(nn::nex::TimeoutManager *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex11PRUDPStream20SetMaxSilenceTimeAllEj); // __int64 nn::nex::PRUDPStream::SetMaxSilenceTimeAll(nn::nex::PRUDPStream *this, unsigned int)
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamC1ENS0_6Stream4TypeEPNS0_13RootTransportE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamD1Ev);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream21PurgeDeletedEndPointsERKNS0_4TimeEb);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStreamD0Ev);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10InitializeEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream8TeardownEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10StopListenEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17ResponsibleForURLEPKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream10GetURLTypeEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14CreateEndPointEPKNS0_10StationURLEtb);
+INCLUDE_ASM(_ZN2nn3nex16PRUDPEndPointMap3AddEPNS0_13PRUDPEndPointEh);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEPKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEj);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream12OpenEndPointEPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream13CloseEndPointEPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15ForceCompleteIOEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream19ReleaseEndPointImplEPNS0_13PRUDPEndPointE);
+INCLUDE_ASM(_ZN2nn3nex16PRUDPEndPointMap6RemoveERKNS0_11InetAddressEh);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream25AddPIDEndPointAssociationEmPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream28RemovePIDEndPointAssociationEmPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17FindEndPointByPIDEm);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream25AddCIDEndPointAssociationEjPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream28RemoveCIDEndPointAssociationEjPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17FindEndPointByCIDEj);
+INCLUDE_ASM(_ZNK2nn3nex11PRUDPStream19GetAllConnectionIDsEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17GetEndPointNumberEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream13SendBroadcastEPNS0_10StationURLEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream4SendEPNS0_10StationURLEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream9IsCapableEj);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream24ServiceConnectionRequestEPNS0_11InetAddressEPNS0_6BufferEthj);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14ServiceUserMsgEPNS0_11InetAddressEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream14CheckSignatureEPNS0_11InetAddressEthPNS0_6PacketE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream21ReceiveIncomingPacketEthPNS0_6PacketE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream27IsDuplicateReorderingPacketEPNS0_6PacketE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17CheckSocketStatusERKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15ServiceTimeoutsERKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex14TimeoutManager21ServicePacketTimeoutsERKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream6DoWorkEPKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream15LockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream17UnlockEndPointMapEv);
+INCLUDE_ASM(_ZN2nn3nex14TimeoutManager22ForceSetPacketTimeoutsENS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex11PRUDPStream20SetMaxSilenceTimeAllEj);

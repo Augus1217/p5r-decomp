@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/pia/common/ZlibContext.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport9TransportC1Ev); // void *nn::pia::transport::Transport::Transport(nn::pia::transport::Transport *this)
-INCLUDE_ASM(_ZN2nn3pia9transport13TransportDataD1Ev); // __int64 nn::pia::transport::TransportData::~TransportData(_QWORD *)
-INCLUDE_ASM(_ZN2nn3pia6common13GetTrapResultEv); // ReturnBuffer24 nn::pia::common::GetTrapResult(__int64)
-INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext16CreateCompressorEv); // nn::pia::Result nn::pia::common::ZlibContext::CreateCompressor(_QWORD *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol17ReleaseCompressorEv); // __int64 nn::pia::transport::Protocol::ReleaseCompressor(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport5StartEllli); // nn::pia::Result nn::pia::transport::Transport::Start(nn::pia::transport::Transport *this, __int64 a2, __int64 a3, __int64 a4, int a5)
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport5ClearEv); // __int64 nn::pia::transport::Transport::Clear(nn::pia::transport::Transport *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh7NopStubEv); // void nn::pia::mesh::NopStub()
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter11EndDispatchEml); // __int64 nn::pia::transport::PacketWriter::EndDispatch(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetPendingFlagsEv); // ReturnBuffer24 *nn::pia::transport::Transport::GetPendingFlags(nn::pia::transport::Transport *this)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketSender11PushMessageEl); // nn::pia::Result nn::pia::transport::PacketSender::PushMessage(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter21WriteMessageToAddressElPNS0_6common14StationAddressEjPh); // __int64 nn::pia::transport::PacketWriter::WriteMessageToAddress(__int64, __int64, nn::pia::common::StationAddress *, unsigned int, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol10CanStartupElijii); // __int64 nn::pia::transport::Protocol::CanStartup(nn::pia::transport::Protocol *this, __int64 a2, int a3, unsigned int a4, int a5, int a6)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter13AcquirePacketEPNS0_6common14StationAddressEPjiPh); // __int64 nn::pia::transport::PacketWriter::AcquirePacket(__int64, nn::pia::common::StationAddress *, _DWORD *, int, _BYTE *)
-INCLUDE_ASM(_ZN2nn3pia6common6Packet14ReserveClearedElj); // __int64 nn::pia::common::Packet::ReserveCleared(__int64, __int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport14DataCompressor8CompressEPhj); // nn::pia::Result nn::pia::transport::DataCompressor::Compress(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common33CryptoSecurePseudoRandomGenerator10GenerateIdEv); // __int64 nn::pia::common::CryptoSecurePseudoRandomGenerator::GenerateId(nn::pia::common::CryptoSecurePseudoRandomGenerator *this)
-INCLUDE_ASM(_ZN2nn3pia6common13EmptyFunctionEv); // void nn::pia::common::EmptyFunction()
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport16SetHeaderAndFlagElc); // nn::pia::Result nn::pia::transport::Transport::SetHeaderAndFlag(nn::pia::transport::Transport *this, nn::pia::common::Packet::Header *header, char flag)
+INCLUDE_ASM(_ZN2nn3pia9transport9TransportC1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport13TransportDataD1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common13GetTrapResultEv);
+INCLUDE_ASM(_ZN2nn3pia6common11ZlibContext16CreateCompressorEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol17ReleaseCompressorEv);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport5StartEllli);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport5ClearEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh7NopStubEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter11EndDispatchEml);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetPendingFlagsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketSender11PushMessageEl);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter21WriteMessageToAddressElPNS0_6common14StationAddressEjPh);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol10CanStartupElijii);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter13AcquirePacketEPNS0_6common14StationAddressEPjiPh);
+INCLUDE_ASM(_ZN2nn3pia6common6Packet14ReserveClearedElj);
+INCLUDE_ASM(_ZN2nn3pia9transport14DataCompressor8CompressEPhj);
+INCLUDE_ASM(_ZN2nn3pia6common33CryptoSecurePseudoRandomGenerator10GenerateIdEv);
+INCLUDE_ASM(_ZN2nn3pia6common13EmptyFunctionEv);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport16SetHeaderAndFlagElc);

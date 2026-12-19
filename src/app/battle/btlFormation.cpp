@@ -1,31 +1,31 @@
 #include "include_asm.h"
 #include "app/battle/btlFormation.h"
 
-INCLUDE_ASM(_ZN3btl9FormationC1Ev); // void btl::Formation::Formation(btl::Formation *this)
-INCLUDE_ASM(_ZN3btl9FormationD1Ev); // void btl::Formation::~Formation(btl::Formation *this)
-INCLUDE_ASM(_ZN3btl9FormationD0Ev); // __int64 btl::Formation::~Formation(__int64 a1)
-INCLUDE_ASM(_ZN3btl9Formation5ResetEv); // void btl::Formation::Reset(btl::Formation *this)
-INCLUDE_ASM(btlFormationInit); // void btlFormationInit(void *, char *)
-INCLUDE_ASM(_Z21_FormationLoadFileJobP14gfdJobWork_tag); // void _FormationLoadFileJob(gfdJobWork *pWork)
-INCLUDE_ASM(_ZN3btl9Formation4LoadEPKc); // void btl::Formation::Load(btlFormationLoadedTable *, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_Z21_FormationLoadDataJobP14gfdJobWork_tag); // void _FormationLoadDataJob(gfdJobWork *pWork)
-INCLUDE_ASM(_Z14_FormationLoadP20btlFormationPack_tagPvi); // void _FormationLoad(btlFormationPack *pPack, void *pBFL, int size)
-INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff); // int btl::Formation::GetScaleType(float radius, float top)
-INCLUDE_ASM(_ZN3btl9Formation17GetScaleTypeByTopEf); // int btl::Formation::GetScaleTypeByTop(float top)
-INCLUDE_ASM(_ZN3btl9Formation23CreateDefaultPlayerDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj); // __int64 btl::Formation::CreateDefaultPlayerData(__int64, gfw::ObjectList *, btl::Package *, int, unsigned int)
-INCLUDE_ASM(_ZN3btl9Formation22CreateDefaultEnemyDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj); // void btl::Formation::CreateDefaultEnemyData(__int64, btlFormationList *, btl::Package *, int, unsigned int)
-INCLUDE_ASM(btlFormationCalcEncountPos); // void btlFormationCalcEncountPos(btlFormationData *, btl::Package *a2, btlFormationEncountRef *, int a4, int a5, __int16 a6, int a7, long double Aspect, double a9, double a10, double a11, double a12, float a13, float a14)
-INCLUDE_ASM(btlFormationGetEnemyCameraData); // __int64 btlFormationGetEnemyCameraData(btlFormationFlags *, _DWORD *, _DWORD *, _DWORD *, _DWORD *, int, int, unsigned int)
-INCLUDE_ASM(btlFormationUnitListNodeDtor); // void btlFormationUnitListNodeDtor(btlBossActorList *)
-INCLUDE_ASM(btlFormationGetAvoidanceRank); // __int64 btlFormationGetAvoidanceRank(__int64, btl::Package *, int, unsigned int)
-INCLUDE_ASM(_ZN3btl9Formation13RecalculationEPNS_7PackageENS0_4TypeEc); // __int64 btl::Formation::Recalculation(void *a1, btlFormationPackage *, void *a3, void *a4, __int64 a5)
-INCLUDE_ASM(btlFormationClearEscapeFlag); // __int64 btlFormationClearEscapeFlag(btlFormationData *, unsigned __int16, unsigned int)
-INCLUDE_ASM(btlFormationGetCameraData); // __int64 btlFormationGetCameraData(btlDebugFormationWork *, _DWORD *, _DWORD *, _DWORD *, _DWORD *, unsigned int)
-INCLUDE_ASM(_ZN3btl9Formation28GetUnusedPlayerFormationUnitEPi); // btlFormationUnit *btl::Formation::GetUnusedPlayerFormationUnit(btl::Formation *this, int *pOutIndex)
-INCLUDE_ASM(btlWorkBuildTable); // void btlWorkBuildTable(btlFormationSetup *, gfw::PointerList *a2)
-INCLUDE_ASM(btlWorkSwitchSelect); // __int64 btlWorkSwitchSelect(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN16btlBossActorListD0Ev); // void btlBossActorList::~btlBossActorList(btlBossActorList *)
-INCLUDE_ASM(_ZN16btlBossActorList10CreateNodeElll); // __int64 btlBossActorList::CreateNode(btlBossActorList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN16btlBossActorList11DestroyNodeEP16btlBossActorNode); // void btlBossActorList::DestroyNode(btlBossActorList *this, btlBossActorNode_tag *)
-INCLUDE_ASM(btlCameraShakeStart); // void btlCameraShakeStart(btlCameraShake *, float, float)
-INCLUDE_ASM(btlWorkSelectEntry); // float btlWorkSelectEntry(btlCameraShake *, btl::Package *)
+INCLUDE_ASM(_ZN3btl9FormationC1Ev);
+INCLUDE_ASM(_ZN3btl9FormationD1Ev);
+INCLUDE_ASM(_ZN3btl9FormationD0Ev);
+INCLUDE_ASM(_ZN3btl9Formation5ResetEv);
+INCLUDE_ASM(btlFormationInit);
+INCLUDE_ASM(_Z21_FormationLoadFileJobP14gfdJobWork_tag);
+INCLUDE_ASM(_ZN3btl9Formation4LoadEPKc);
+INCLUDE_ASM(_Z21_FormationLoadDataJobP14gfdJobWork_tag);
+INCLUDE_ASM(_Z14_FormationLoadP20btlFormationPack_tagPvi);
+INCLUDE_ASM(_ZN3btl9Formation12GetScaleTypeEff);
+INCLUDE_ASM(_ZN3btl9Formation17GetScaleTypeByTopEf);
+INCLUDE_ASM(_ZN3btl9Formation23CreateDefaultPlayerDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj);
+INCLUDE_ASM(_ZN3btl9Formation22CreateDefaultEnemyDataERN3gfw10ObjectListINS_13FormationDataEEEPNS_7PackageENS0_4TypeEj);
+INCLUDE_ASM(btlFormationCalcEncountPos);
+INCLUDE_ASM(btlFormationGetEnemyCameraData);
+INCLUDE_ASM(btlFormationUnitListNodeDtor);
+INCLUDE_ASM(btlFormationGetAvoidanceRank);
+INCLUDE_ASM(_ZN3btl9Formation13RecalculationEPNS_7PackageENS0_4TypeEc);
+INCLUDE_ASM(btlFormationClearEscapeFlag);
+INCLUDE_ASM(btlFormationGetCameraData);
+INCLUDE_ASM(_ZN3btl9Formation28GetUnusedPlayerFormationUnitEPi);
+INCLUDE_ASM(btlWorkBuildTable);
+INCLUDE_ASM(btlWorkSwitchSelect);
+INCLUDE_ASM(_ZN16btlBossActorListD0Ev);
+INCLUDE_ASM(_ZN16btlBossActorList10CreateNodeElll);
+INCLUDE_ASM(_ZN16btlBossActorList11DestroyNodeEP16btlBossActorNode);
+INCLUDE_ASM(btlCameraShakeStart);
+INCLUDE_ASM(btlWorkSelectEntry);

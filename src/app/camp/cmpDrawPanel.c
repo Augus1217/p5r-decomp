@@ -1,45 +1,45 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawPanel.h"
 
-INCLUDE_ASM(cmpDrawStampPanelGlobal); // void cmpDrawStampPanelGlobal(__int64, unsigned __int16, unsigned __int16, float, float)
-INCLUDE_ASM(cmpDrawStampPanel); // void cmpDrawStampPanel(cmpStampPanel *, unsigned __int8, unsigned __int16, unsigned __int16, float, float)
-INCLUDE_ASM(cmpDrawStampPanelMessage); // void cmpDrawStampPanelMessage(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5)
-INCLUDE_ASM(cmpDrawStampPanelTitle); // void cmpDrawStampPanelTitle(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, long double a6)
-INCLUDE_ASM(cmpDrawNumberSprites); // void cmpDrawNumberSprites(unsigned int, unsigned __int8, int, float, float, long double, float)
-INCLUDE_ASM(cmpDrawStampPanelSprite); // void cmpDrawStampPanelSprite(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, long double a7)
-INCLUDE_ASM(cmpDrawStampPanelSpritePair); // void cmpDrawStampPanelSpritePair(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, double a7)
-INCLUDE_ASM(itfMenuDrawScreenScaleOn); // __int64 itfMenuDrawScreenScaleOn(unsigned int a1, unsigned __int8 a2, int a3, float a4, float a5, long double a6, long double a7)
-INCLUDE_ASM(cmpDrawStampPanelArea); // void cmpDrawStampPanelArea(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5)
-INCLUDE_ASM(fclScript_MYP_CONF_OBJECT); // __int64 fclScript_MYP_CONF_OBJECT()
-INCLUDE_ASM(fldSelectColorSetUpdate); // fldSelectColorSet *fldSelectColorSetUpdate()
-INCLUDE_ASM(mypalaceMenuTaskUpdate); // __int64 mypalaceMenuTaskUpdate(gfdTask *, long double)
-INCLUDE_ASM(mypalaceMenuTaskFree); // __int64 mypalaceMenuTaskFree(gfdTask *)
-INCLUDE_ASM(cmpDrawStampPanelByMode); // __int64 cmpDrawStampPanelByMode(__int64, cmpStampPanelRequest *)
-INCLUDE_ASM(subViewerPanelSetCursor); // utlListNodeWork_s *subViewerPanelSetCursor(subViewerPanelWork *, __int16)
-INCLUDE_ASM(subViewerPanelTaskUpdate); // __int64 subViewerPanelTaskUpdate(gfdTask *)
-INCLUDE_ASM(mypalaceListTaskFree); // __int64 mypalaceListTaskFree(gfdTask *)
-INCLUDE_ASM(_ZN20royalMypalaceRefCellD1Ev); // unsigned int *royalMypalaceRefCell::~royalMypalaceRefCell(royalMypalaceRefCell *)
-INCLUDE_ASM(_ZN20royalMypalaceRefCellD0Ev); // __int64 royalMypalaceRefCell::~royalMypalaceRefCell(royalMypalaceRefCell *)
-INCLUDE_ASM(_ZN19royalMypalaceOption8GetValueEv); // __int64 royalMypalaceOption::GetValue()
-INCLUDE_ASM(msnDataGetVideoTable); // sub_D860D0_ret_t *msnDataGetVideoTable()
-INCLUDE_ASM(msnDataGetVideoInfo); // __int64 msnDataGetVideoInfo(__int64 a1)
-INCLUDE_ASM(_ZN14gameProcOption8GetEntryEv); // __int64 gameProcOption::GetEntry(gameProcOption *this)
-INCLUDE_ASM(msnDataGetVideoTrackCount); // __int64 msnDataGetVideoTrackCount(__int64 a1)
-INCLUDE_ASM(subVideoViewerGetListCount); // __int64 subVideoViewerGetListCount(__int64 a1)
-INCLUDE_ASM(subVideoViewerGetListEntries); // __int64 subVideoViewerGetListEntries(__int64 a1)
-INCLUDE_ASM(msnSoundTrackGetCount); // __int64 msnSoundTrackGetCount()
-INCLUDE_ASM(msnDataGetSoundTable); // __int64 msnDataGetSoundTable()
-INCLUDE_ASM(subMypGetEntryData); // __int64 subMypGetEntryData(__int64 a1)
-INCLUDE_ASM(subMypGetEntryLimit); // __int64 subMypGetEntryLimit(__int64 a1)
-INCLUDE_ASM(subMypGetListCount); // __int64 subMypGetListCount(__int64 a1)
-INCLUDE_ASM(subMypGetListEntries); // __int64 subMypGetListEntries(__int64 a1)
-INCLUDE_ASM(msnImageGetCount); // __int64 msnImageGetCount()
-INCLUDE_ASM(subGalleryGetListData); // __int64 subGalleryGetListData()
-INCLUDE_ASM(msnItemTableGetEntry); // __int64 msnItemTableGetEntry(__int64 a1)
-INCLUDE_ASM(msnRecordTableGetRecord); // __int64 msnRecordTableGetRecord(__int64 a1)
-INCLUDE_ASM(msnRecordTableGetRecordValue); // __int64 msnRecordTableGetRecordValue(__int64 a1)
-INCLUDE_ASM(msnMypGetEntryValue); // __int64 msnMypGetEntryValue(__int64 a1)
-INCLUDE_ASM(msnMypGetEntryData); // __int64 msnMypGetEntryData(__int64 a1)
-INCLUDE_ASM(khDataGetEntryCount); // __int64 khDataGetEntryCount()
-INCLUDE_ASM(testMenuDraw); // __int64 testMenuDraw(__int64 a1)
-INCLUDE_ASM(khDataGetEntryKind); // __int64 khDataGetEntryKind(__int64 a1)
+INCLUDE_ASM(cmpDrawStampPanelGlobal);
+INCLUDE_ASM(cmpDrawStampPanel);
+INCLUDE_ASM(cmpDrawStampPanelMessage);
+INCLUDE_ASM(cmpDrawStampPanelTitle);
+INCLUDE_ASM(cmpDrawNumberSprites);
+INCLUDE_ASM(cmpDrawStampPanelSprite);
+INCLUDE_ASM(cmpDrawStampPanelSpritePair);
+INCLUDE_ASM(itfMenuDrawScreenScaleOn);
+INCLUDE_ASM(cmpDrawStampPanelArea);
+INCLUDE_ASM(fclScript_MYP_CONF_OBJECT);
+INCLUDE_ASM(fldSelectColorSetUpdate);
+INCLUDE_ASM(mypalaceMenuTaskUpdate);
+INCLUDE_ASM(mypalaceMenuTaskFree);
+INCLUDE_ASM(cmpDrawStampPanelByMode);
+INCLUDE_ASM(subViewerPanelSetCursor);
+INCLUDE_ASM(subViewerPanelTaskUpdate);
+INCLUDE_ASM(mypalaceListTaskFree);
+INCLUDE_ASM(_ZN20royalMypalaceRefCellD1Ev);
+INCLUDE_ASM(_ZN20royalMypalaceRefCellD0Ev);
+INCLUDE_ASM(_ZN19royalMypalaceOption8GetValueEv);
+INCLUDE_ASM(msnDataGetVideoTable);
+INCLUDE_ASM(msnDataGetVideoInfo);
+INCLUDE_ASM(_ZN14gameProcOption8GetEntryEv);
+INCLUDE_ASM(msnDataGetVideoTrackCount);
+INCLUDE_ASM(subVideoViewerGetListCount);
+INCLUDE_ASM(subVideoViewerGetListEntries);
+INCLUDE_ASM(msnSoundTrackGetCount);
+INCLUDE_ASM(msnDataGetSoundTable);
+INCLUDE_ASM(subMypGetEntryData);
+INCLUDE_ASM(subMypGetEntryLimit);
+INCLUDE_ASM(subMypGetListCount);
+INCLUDE_ASM(subMypGetListEntries);
+INCLUDE_ASM(msnImageGetCount);
+INCLUDE_ASM(subGalleryGetListData);
+INCLUDE_ASM(msnItemTableGetEntry);
+INCLUDE_ASM(msnRecordTableGetRecord);
+INCLUDE_ASM(msnRecordTableGetRecordValue);
+INCLUDE_ASM(msnMypGetEntryValue);
+INCLUDE_ASM(msnMypGetEntryData);
+INCLUDE_ASM(khDataGetEntryCount);
+INCLUDE_ASM(testMenuDraw);
+INCLUDE_ASM(khDataGetEntryKind);

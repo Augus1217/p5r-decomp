@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDngFilter.h"
 
-INCLUDE_ASM(fldDngFilterSetPending); // void fldDngFilterSetPending()
-INCLUDE_ASM(fldDngFilterCreate); // __int64 fldDngFilterCreate(gfdTask *a1)
-INCLUDE_ASM(fldDngFilterUpdateCamera); // void fldDngFilterUpdateCamera(_VmathQuat *)
-INCLUDE_ASM(fldDngFilterCalcParam); // __int64 fldDngFilterCalcParam(fldDngFilterParam_t *, _VmathQuat *, float, float, float, float)
-INCLUDE_ASM(fldDngFilterUpdate); // __int64 fldDngFilterUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldDngFilterRenderCallback); // void fldDngFilterRenderCallback(fldDngFilterRenderCtx *, void *pUserData)
-INCLUDE_ASM(fldDngFilterRelease); // void fldDngFilterRelease(gfdTask *)
-INCLUDE_ASM(fldDngFilterSetEnable); // __int64 fldDngFilterSetEnable(gfdTask *, char)
-INCLUDE_ASM(fldMainSetStatus); // gfdTask *fldMainSetStatus(gfdTask *, char, char, char)
-INCLUDE_ASM(fldDngFilterSetDefaultAlpha); // __int64 fldDngFilterSetDefaultAlpha(gfdTask *, char)
-INCLUDE_ASM(fldGimmickObjectReset); // void fldGimmickObjectReset(fldGimmickObjectWork *)
-INCLUDE_ASM(fldGimmickObjectExtSetRate); // void fldGimmickObjectExtSetRate(fldGimmickObjectExtWork *, float)
-INCLUDE_ASM(fldMainSetEnable); // gfdTask *fldMainSetEnable(gfdTask *, char)
-INCLUDE_ASM(fldMainSetVisible); // gfdTask *fldMainSetVisible(gfdTask *, char)
-INCLUDE_ASM(fldMainSetRatio); // gfdTask *fldMainSetRatio(gfdTask *, float)
-INCLUDE_ASM(fldTaskSetWorkFlagBit1); // __int64 fldTaskSetWorkFlagBit1(gfdTask *, char)
-INCLUDE_ASM(fldDngFilterNop); // __int64 fldDngFilterNop()
-INCLUDE_ASM(fldDngFilterRender); // __int64 fldDngFilterRender()
-INCLUDE_ASM(fldFlsBackTaskStart); // gfdTask *fldFlsBackTaskStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldFlsBackTaskUpdate); // __int64 fldFlsBackTaskUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldFlsBackTaskDestroy); // __int64 fldFlsBackTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldTaskReqFlashback); // __int64 fldTaskReqFlashback(gfdTask *result)
-INCLUDE_ASM(fldFlashbackReset); // gfdTask *fldFlashbackReset(gfdTask *)
-INCLUDE_ASM(fldFlashbackSetEnable); // gfdTask *fldFlashbackSetEnable(gfdTask *result, char a2)
-INCLUDE_ASM(fldTaskSetWaitTime); // __int64 fldTaskSetWaitTime(gfdTask *result, float a2)
+INCLUDE_ASM(fldDngFilterSetPending);
+INCLUDE_ASM(fldDngFilterCreate);
+INCLUDE_ASM(fldDngFilterUpdateCamera);
+INCLUDE_ASM(fldDngFilterCalcParam);
+INCLUDE_ASM(fldDngFilterUpdate);
+INCLUDE_ASM(fldDngFilterRenderCallback);
+INCLUDE_ASM(fldDngFilterRelease);
+INCLUDE_ASM(fldDngFilterSetEnable);
+INCLUDE_ASM(fldMainSetStatus);
+INCLUDE_ASM(fldDngFilterSetDefaultAlpha);
+INCLUDE_ASM(fldGimmickObjectReset);
+INCLUDE_ASM(fldGimmickObjectExtSetRate);
+INCLUDE_ASM(fldMainSetEnable);
+INCLUDE_ASM(fldMainSetVisible);
+INCLUDE_ASM(fldMainSetRatio);
+INCLUDE_ASM(fldTaskSetWorkFlagBit1);
+INCLUDE_ASM(fldDngFilterNop);
+INCLUDE_ASM(fldDngFilterRender);
+INCLUDE_ASM(fldFlsBackTaskStart);
+INCLUDE_ASM(fldFlsBackTaskUpdate);
+INCLUDE_ASM(fldFlsBackTaskDestroy);
+INCLUDE_ASM(fldTaskReqFlashback);
+INCLUDE_ASM(fldFlashbackReset);
+INCLUDE_ASM(fldFlashbackSetEnable);
+INCLUDE_ASM(fldTaskSetWaitTime);

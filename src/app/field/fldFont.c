@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldFont.h"
 
-INCLUDE_ASM(fldFontDrawStrRotateWide); // __int64 fldFontDrawStrRotateWide(unsigned int, unsigned int, char, char, float, float, float, float, float, __int64, unsigned __int8, fldPanelStampEntry *, __int64, __int64, fldFontStrStartPos *, fldFontStrEndPos *)
-INCLUDE_ASM(fldFontDrawStrRotateMb); // __int64 fldFontDrawStrRotateMb(unsigned int, float, float, long double, float, __int64, char, char, unsigned __int8, __int64, fldDngPosRec *, __int64, __int64, fldFontStrPos *, fldFontStrPos *)
-INCLUDE_ASM(fldFontDrawStrRotateShadowA); // __int64 fldFontDrawStrRotateShadowA(unsigned int, unsigned int, char, unsigned __int8, float, float, long double, float, float, unsigned __int8, unsigned __int8, char *, __int64, __int64, fldFontStrPos *, fldFontStrPos *)
-INCLUDE_ASM(fldFontDrawStrRotateShadowB); // __int64 fldFontDrawStrRotateShadowB(unsigned int, unsigned int, char, unsigned __int8, float, float, long double, float, float, unsigned __int8, unsigned __int8, char *, __int64, __int64, fldFontStrPos *, fldFontStrPos *)
-INCLUDE_ASM(fldFontDrawStrRotateShadowC); // __int64 fldFontDrawStrRotateShadowC(unsigned int, unsigned int, char, unsigned __int8, float, float, long double, float, float, unsigned __int8, unsigned __int8, char *, __int64, __int64, fldFontStrPos *, fldFontStrPos *)
+INCLUDE_ASM(fldFontDrawStrRotateWide);
+INCLUDE_ASM(fldFontDrawStrRotateMb);
+INCLUDE_ASM(fldFontDrawStrRotateShadowA);
+INCLUDE_ASM(fldFontDrawStrRotateShadowB);
+INCLUDE_ASM(fldFontDrawStrRotateShadowC);

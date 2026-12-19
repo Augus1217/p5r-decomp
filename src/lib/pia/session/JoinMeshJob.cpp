@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/pia/session/JoinMeshJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob11StartupImplEv); // __int64 nn::pia::session::JoinMeshJob::StartupImpl(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob20SetupLocalPlayerInfoEv); // __int64 nn::pia::session::JoinMeshJob::SetupLocalPlayerInfo(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh11JoinMeshJob8FailJoinEv); // __int64 nn::pia::mesh::JoinMeshJob::FailJoin(nn::pia::mesh::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob37SetNextStepAtSetupLocalPlayerInfoImplEv); // void nn::pia::session::JoinMeshJob::SetNextStepAtSetupLocalPlayerInfoImpl(nn::pia::session::JoinMeshJob *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob17SetupLocalStationEv); // __int64 nn::pia::session::JoinMeshJob::SetupLocalStation(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob21StartConnectingToHostEv); // __int64 nn::pia::session::JoinMeshJob::StartConnectingToHost(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob25CheckContextCallCancelledEv); // _QWORD nn::pia::session::JoinMeshJob::CheckContextCallCancelled(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh11JoinMeshJob22WaitUntilConnectToHostEv); // __int64 nn::pia::mesh::JoinMeshJob::WaitUntilConnectToHost(nn::pia::mesh::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob30CheckTransportConnectionStatusEv); // __int64 nn::pia::session::JoinMeshJob::CheckTransportConnectionStatus(nn::pia::session::JoinMeshJob *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob15SendJoinRequestEv); // __int64 nn::pia::session::JoinMeshJob::SendJoinRequest(nn::pia::session::JoinMeshJob *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob14WaitRequestAckEv); // __int64 nn::pia::session::JoinMeshJob::WaitRequestAck(nn::pia::session::JoinMeshJob *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob35CheckConnectionStateWithHostStationEv); // _QWORD nn::pia::session::JoinMeshJob::CheckConnectionStateWithHostStation(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob19AnalyzeJoinResponseEv); // __int64 nn::pia::session::JoinMeshJob::AnalyzeJoinResponse(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob16WaitJoinResponseEv); // __int64 nn::pia::session::JoinMeshJob::WaitJoinResponse(nn::pia::session::JoinMeshJob *)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob18SetStationDataListEPKhj); // __int64 nn::pia::session::JoinMeshJob::SetStationDataList(nn::pia::session::JoinMeshJob *this, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob29UpdateLocalAndHostInformationENS0_12StationIndexES3_); // __int64 nn::pia::session::JoinMeshJob::UpdateLocalAndHostInformation(nn::pia::session::JoinMeshJob *this, nn::pia::StationIndex, nn::pia::StationIndex, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob17WaitAllConnectionEv); // __int64 nn::pia::session::JoinMeshJob::WaitAllConnection(nn::pia::session::JoinMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob23StartDisconnectStationsEv); // __int64 nn::pia::session::JoinMeshJob::StartDisconnectStations(nn::pia::session::JoinMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob11StartupImplEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob20SetupLocalPlayerInfoEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh11JoinMeshJob8FailJoinEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob37SetNextStepAtSetupLocalPlayerInfoImplEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob17SetupLocalStationEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob21StartConnectingToHostEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob25CheckContextCallCancelledEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh11JoinMeshJob22WaitUntilConnectToHostEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob30CheckTransportConnectionStatusEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob15SendJoinRequestEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob14WaitRequestAckEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob35CheckConnectionStateWithHostStationEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob19AnalyzeJoinResponseEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob16WaitJoinResponseEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob18SetStationDataListEPKhj);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob29UpdateLocalAndHostInformationENS0_12StationIndexES3_);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob17WaitAllConnectionEv);
+INCLUDE_ASM(_ZN2nn3pia7session11JoinMeshJob23StartDisconnectStationsEv);

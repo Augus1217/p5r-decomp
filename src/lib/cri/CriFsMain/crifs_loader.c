@@ -1,37 +1,37 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_loader.h"
 
-INCLUDE_ASM(criFsLoader_CalculateWorkSize); // __int64 criFsLoader_CalculateWorkSize(unsigned __int64, int, _DWORD *)
-INCLUDE_ASM(criFsLoader_Initialize); // __int64 criFsLoader_Initialize(unsigned __int64, int, char *, int)
-INCLUDE_ASM(criFsLoader_Finalize); // int criFsLoader_Finalize()
-INCLUDE_ASM(criFsLoader_DestroyPrimaryAll); // int *criFsLoader_DestroyPrimaryAll()
-INCLUDE_ASM(criFsLoader_DestroyObj); // __int64 criFsLoader_DestroyObj(__int64, CriFsLoaderObjTag *)
-INCLUDE_ASM(criFsLoader_DestroySecondaryAll); // int *criFsLoader_DestroySecondaryAll()
-INCLUDE_ASM(criFsLoader_GetMaxPathLength); // int criFsLoader_GetMaxPathLength(int *)
-INCLUDE_ASM(criFsLoader_Create); // int criFsLoader_Create(void **)
-INCLUDE_ASM(crifsloader_Create); // int crifsloader_Create(void **, int)
-INCLUDE_ASM(criFsLoader_Destroy); // int criFsLoader_Destroy(CriFsLoaderObjTag *)
-INCLUDE_ASM(criFsLoader_LoadRegisteredFile); // int criFsLoader_LoadRegisteredFile(CriFsLoaderObjTag *, __int64, __int64, void *, __int64)
-INCLUDE_ASM(criFsLoader_SetLoadEndCallback); // int criFsLoader_SetLoadEndCallback(CriFsLoaderObjTag *, void *, void *)
-INCLUDE_ASM(criFsLoader_Load); // int criFsLoader_Load(CriFsLoaderObjTag *, CriFsBinderHnObjTag *, char *, s64, s64, void *, s64)
-INCLUDE_ASM(crifsloader_register_file); // int crifsloader_register_file(CriFsLoaderObjTag *, CriFsBinderHnObjTag *, char *, int, void *)
-INCLUDE_ASM(criFsLoader_LoadByFileHandle); // int criFsLoader_LoadByFileHandle(CriFsLoaderObjTag *, void *, char *, __int64, __int64, void *, __int64)
-INCLUDE_ASM(criFsLoader_RegisterFile); // int criFsLoader_RegisterFile(CriFsLoaderObjTag *, CriFsBinderHnObjTag *, char *)
-INCLUDE_ASM(criFsLoader_RegisterFileById); // int criFsLoader_RegisterFileById(CriFsLoaderObjTag *, CriFsBinderHnObjTag *, int)
-INCLUDE_ASM(criFsLoader_UnregisterFile); // int criFsLoader_UnregisterFile(CriFsLoaderObjTag *)
-INCLUDE_ASM(crifsloader_LoadRegisteredFile32); // int crifsloader_LoadRegisteredFile32(CriFsLoaderObjTag *, s64, int, void *, int)
-INCLUDE_ASM(criFsLoader_GetRegisteredFileSize); // int criFsLoader_GetRegisteredFileSize(CriFsLoaderObjTag *, __int64 *)
-INCLUDE_ASM(criFsLoader_WaitForCompletion); // int criFsLoader_WaitForCompletion(CriFsLoaderObjTag *, void *)
-INCLUDE_ASM(criFsLoader_GetStatus); // int criFsLoader_GetStatus(CriFsLoaderObjTag *, void *)
-INCLUDE_ASM(criFsLoader_Stop); // int criFsLoader_Stop(CriFsLoaderObjTag *)
-INCLUDE_ASM(criFsLoader_ExecuteServer); // int criFsLoader_ExecuteServer()
-INCLUDE_ASM(criFsLoader_GetLoadSize); // int criFsLoader_GetLoadSize(CriFsLoaderObjTag *, __int64 *)
-INCLUDE_ASM(criFsLoader_SetCloseFlag); // int criFsLoader_SetCloseFlag(CriFsLoaderObjTag *, int)
-INCLUDE_ASM(criFsLoader_SetIgnoreEofFlag); // int criFsLoader_SetIgnoreEofFlag(CriFsLoaderObjTag *, int)
-INCLUDE_ASM(criFsLoader_GetFileHandle); // int criFsLoader_GetFileHandle(CriFsLoaderObjTag *, void **)
-INCLUDE_ASM(criFsLoader_GetIoError); // int criFsLoader_GetIoError(CriFsLoaderObjTag *, void *)
-INCLUDE_ASM(criFsLoader_SetPriority); // int criFsLoader_SetPriority(void *, int)
-INCLUDE_ASM(criFsLoader_SetPrioritySint32); // int criFsLoader_SetPrioritySint32(CriFsLoaderObjTag *, int)
-INCLUDE_ASM(criFsLoader_SetReadUnitSize); // int criFsLoader_SetReadUnitSize(CriFsLoaderObjTag *, s64)
-INCLUDE_ASM(criFsLoader_InvokeIoCallback); // __int64 criFsLoader_InvokeIoCallback(unsigned __int64, __int64, int, __int64, __int64, int)
-INCLUDE_ASM(crifsloader_task_func); // int crifsloader_task_func(void *)
+INCLUDE_ASM(criFsLoader_CalculateWorkSize);
+INCLUDE_ASM(criFsLoader_Initialize);
+INCLUDE_ASM(criFsLoader_Finalize);
+INCLUDE_ASM(criFsLoader_DestroyPrimaryAll);
+INCLUDE_ASM(criFsLoader_DestroyObj);
+INCLUDE_ASM(criFsLoader_DestroySecondaryAll);
+INCLUDE_ASM(criFsLoader_GetMaxPathLength);
+INCLUDE_ASM(criFsLoader_Create);
+INCLUDE_ASM(crifsloader_Create);
+INCLUDE_ASM(criFsLoader_Destroy);
+INCLUDE_ASM(criFsLoader_LoadRegisteredFile);
+INCLUDE_ASM(criFsLoader_SetLoadEndCallback);
+INCLUDE_ASM(criFsLoader_Load);
+INCLUDE_ASM(crifsloader_register_file);
+INCLUDE_ASM(criFsLoader_LoadByFileHandle);
+INCLUDE_ASM(criFsLoader_RegisterFile);
+INCLUDE_ASM(criFsLoader_RegisterFileById);
+INCLUDE_ASM(criFsLoader_UnregisterFile);
+INCLUDE_ASM(crifsloader_LoadRegisteredFile32);
+INCLUDE_ASM(criFsLoader_GetRegisteredFileSize);
+INCLUDE_ASM(criFsLoader_WaitForCompletion);
+INCLUDE_ASM(criFsLoader_GetStatus);
+INCLUDE_ASM(criFsLoader_Stop);
+INCLUDE_ASM(criFsLoader_ExecuteServer);
+INCLUDE_ASM(criFsLoader_GetLoadSize);
+INCLUDE_ASM(criFsLoader_SetCloseFlag);
+INCLUDE_ASM(criFsLoader_SetIgnoreEofFlag);
+INCLUDE_ASM(criFsLoader_GetFileHandle);
+INCLUDE_ASM(criFsLoader_GetIoError);
+INCLUDE_ASM(criFsLoader_SetPriority);
+INCLUDE_ASM(criFsLoader_SetPrioritySint32);
+INCLUDE_ASM(criFsLoader_SetReadUnitSize);
+INCLUDE_ASM(criFsLoader_InvokeIoCallback);
+INCLUDE_ASM(crifsloader_task_func);

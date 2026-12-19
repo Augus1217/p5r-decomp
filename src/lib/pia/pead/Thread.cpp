@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "lib/pia/pead/Thread.h"
 
-INCLUDE_ASM(_ZN4pead6ThreadC2ERKNS_14SafeStringBaseIcEEPNS_4HeapEiNS_12MessageQueue9BlockTypeElii); // void pead::Thread::Thread(pead::Thread *this, pead::SafeStringBase *, pead::Heap *, int, pead::MessageQueue::BlockType, __int64, int, int)
-INCLUDE_ASM(_ZN4pead6Thread14ninThreadFunc_EPv); // __int64 pead::Thread::ninThreadFunc_(pead::Thread *this, void *)
-INCLUDE_ASM(_ZN4pead6ThreadD1Ev); // void pead::Thread::~Thread(pead::Thread *)
-INCLUDE_ASM(_ZN4pead6Thread8waitDoneEv); // void pead::Thread::waitDone(pead::Thread *)
-INCLUDE_ASM(_ZN4pead6ThreadD0Ev); // void pead::Thread::~Thread(pead::Thread *this)
-INCLUDE_ASM(_ZN4pead6Thread9SleepTickEN2nn2os4TickE); // void pead::Thread::SleepTick(nn::os::Tick tick)
-INCLUDE_ASM(_ZN4pead6Thread5yieldEv); // void pead::Thread::yield(pead::Thread *this)
-INCLUDE_ASM(_ZN4pead6Thread5startEv); // __int64 pead::Thread::start(pead::Thread *)
-INCLUDE_ASM(_ZNK4pead6Thread26getStackCheckStartAddress_Ev); // __int64 pead::Thread::getStackCheckStartAddress_(pead::Thread *)
-INCLUDE_ASM(_ZN4pead6Thread11setPriorityEi); // void pead::Thread::setPriority(pead::Thread *, int)
-INCLUDE_ASM(_ZNK4pead6Thread11getPriorityEv); // __int64 pead::Thread::getPriority(pead::Thread *)
-INCLUDE_ASM(_ZN4pead6Thread11setAffinityERKNS_10CoreIdMaskE); // __int64 pead::Thread::setAffinity(pead::Thread *this, pead::CoreIdMask *)
-INCLUDE_ASM(_ZN4pead9ThreadMgr18SingletonDisposer_D1Ev); // void pead::ThreadMgr::SingletonDisposer_::~SingletonDisposer_(pead::ThreadMgr::SingletonDisposer_ *this)
-INCLUDE_ASM(_ZN4pead9ThreadMgr18SingletonDisposer_D0Ev); // void pead::ThreadMgr::SingletonDisposer_::~SingletonDisposer_(pead::ThreadMgr::SingletonDisposer_ *this)
-INCLUDE_ASM(_ZN4pead9ThreadMgr6CreateEPNS_4HeapE); // pead::ThreadMgr *pead::ThreadMgr::Create(pead::Heap *heap)
-INCLUDE_ASM(_ZN4pead9ThreadMgr7DestroyEv); // void pead::ThreadMgr::Destroy()
-INCLUDE_ASM(_ZN4pead6Thread16CreateMainThreadEPNS_4HeapE); // void pead::Thread::CreateMainThread(__int64, pead::Heap *)
-INCLUDE_ASM(_ZN4pead6Thread7destroyEv); // __int64 pead::Thread::destroy(pead::Thread *this)
-INCLUDE_ASM(_ZNK4pead6Thread15getMessageQueueEv); // __int64 pead::Thread::getMessageQueue(pead::Thread *)
-INCLUDE_ASM(_ZN4pead6Thread26quitAndDestroySingleThreadEb); // __int64 pead::Thread::quitAndDestroySingleThread(pead::Thread *this, bool)
-INCLUDE_ASM(_ZNK4pead6Thread12getBlockTypeEv); // __int64 pead::Thread::getBlockType(pead::Thread *)
-INCLUDE_ASM(_ZNK4pead6Thread12getStackSizeEv); // __int64 pead::Thread::getStackSize(pead::Thread *)
+INCLUDE_ASM(_ZN4pead6ThreadC2ERKNS_14SafeStringBaseIcEEPNS_4HeapEiNS_12MessageQueue9BlockTypeElii);
+INCLUDE_ASM(_ZN4pead6Thread14ninThreadFunc_EPv);
+INCLUDE_ASM(_ZN4pead6ThreadD1Ev);
+INCLUDE_ASM(_ZN4pead6Thread8waitDoneEv);
+INCLUDE_ASM(_ZN4pead6ThreadD0Ev);
+INCLUDE_ASM(_ZN4pead6Thread9SleepTickEN2nn2os4TickE);
+INCLUDE_ASM(_ZN4pead6Thread5yieldEv);
+INCLUDE_ASM(_ZN4pead6Thread5startEv);
+INCLUDE_ASM(_ZNK4pead6Thread26getStackCheckStartAddress_Ev);
+INCLUDE_ASM(_ZN4pead6Thread11setPriorityEi);
+INCLUDE_ASM(_ZNK4pead6Thread11getPriorityEv);
+INCLUDE_ASM(_ZN4pead6Thread11setAffinityERKNS_10CoreIdMaskE);
+INCLUDE_ASM(_ZN4pead9ThreadMgr18SingletonDisposer_D1Ev);
+INCLUDE_ASM(_ZN4pead9ThreadMgr18SingletonDisposer_D0Ev);
+INCLUDE_ASM(_ZN4pead9ThreadMgr6CreateEPNS_4HeapE);
+INCLUDE_ASM(_ZN4pead9ThreadMgr7DestroyEv);
+INCLUDE_ASM(_ZN4pead6Thread16CreateMainThreadEPNS_4HeapE);
+INCLUDE_ASM(_ZN4pead6Thread7destroyEv);
+INCLUDE_ASM(_ZNK4pead6Thread15getMessageQueueEv);
+INCLUDE_ASM(_ZN4pead6Thread26quitAndDestroySingleThreadEb);
+INCLUDE_ASM(_ZNK4pead6Thread12getBlockTypeEv);
+INCLUDE_ASM(_ZNK4pead6Thread12getStackSizeEv);

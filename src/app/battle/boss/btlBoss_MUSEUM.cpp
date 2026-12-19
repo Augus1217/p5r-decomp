@@ -1,41 +1,43 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_MUSEUM.h"
 
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM10InitializeEPNS_7PackageE); // void btl::boss::MUSEUM::Initialize(btl::boss::MUSEUM *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM23CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::MUSEUM::CreateFormationFilename(btl::Boss *a1, char *a2, btl::Package *a3)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM9SortOrderElP19btlBossUnitList_tag); // __int64 btl::boss::MUSEUM::SortOrder(btl::boss::MUSEUM *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionPrepareEPNS_7PackageEPNS_6ActionE); // void btl::boss::MUSEUM::ActionPrepare(__int64, __int64, btl::Action *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEPNS_7PackageEPNS_6ActionE); // char btl::boss::MUSEUM::ActionAIStart(btl::boss::MUSEUM *this, btl::Package *pkg, btl::Action *pAction)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM14ActionDispatchEPNS_7PackageEPNS_6ActionE); // void btl::boss::MUSEUM::ActionDispatch(btl::boss::MUSEUM *this, btl::Package *pkg, btl::Action *pAction)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM14IsRecoveryDownEPNS_7PackageEPNS_6ActionE); // char btl::boss::MUSEUM::IsRecoveryDown(btl::boss::MUSEUM *this, btl::Package *a2, btl::Action *a3)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::MUSEUM::IsChangeSkillExtensionAnimation(btl::boss::MUSEUM *this, btl::Package *pkg, void *spAction, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM14PhaseBeginningEP27btlBossMuseumPhaseBegin_tag); // void btl::boss::MUSEUM::PhaseBeginning(btl::boss::MUSEUM *this, btlBossMuseumPhaseBegin *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionStandbyEv); // bool btl::boss::MUSEUM::ActionStandby(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEv); // bool btl::boss::MUSEUM::ActionAIStart(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM10ApplyStageEP31btlBossMuseumPhaseUpdateCtx_tag); // __int64 btl::boss::MUSEUM::ApplyStage(btl::boss::MUSEUM *this, btlBossMuseumPhaseUpdateCtx *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM11ActionAIEndEv); // bool btl::boss::MUSEUM::ActionAIEnd(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM28IsLookingTargetOnCommandviewEv); // bool btl::boss::MUSEUM::IsLookingTargetOnCommandview(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionEndTurnEPNS_7PackageE); // __int64 btl::boss::MUSEUM::ActionEndTurn(btl::boss::MUSEUM *, btl::Package *)
-INCLUDE_ASM(btlBossMUSEUMFormationLoad); // __int64 btlBossMUSEUMFormationLoad(btlBossMUSEUMUnitState *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM16TryActionEndTurnEv); // __int64 btl::boss::MUSEUM::TryActionEndTurn(btl::boss::MUSEUM *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEP35btlBossMUSEUMSelectTargetsParam_tags); // bool btl::boss::MUSEUM::CreateSkillBEDEffectAndSEFilename(btl::boss::MUSEUM *, char *pBEDFname, char *pAcbFname, btl::Package *pPackage, btlBossMUSEUMSelectTargetsParam *, __int16)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM6UpdateEP32btlBossMUSEUMActionBeginBoss_tagP33btlBossMUSEUMActionBeginParam_tag); // __int64 btl::boss::MUSEUM::Update(btl::boss::MUSEUM *, btlBossMUSEUMActionBeginBoss *, btlBossMUSEUMActionBeginParam *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM8SetParamElP31btlBossMUSEUMActionEndParam_tagP35btlBossMUSEUMSelectTargetsParam_tag); // void btl::boss::MUSEUM::SetParam(btl::boss::MUSEUM *, __int64, btlBossMUSEUMActionEndParam *, btlBossMUSEUMSelectTargetsParam *)
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM9SortOrderElP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionPrepareEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM14ActionDispatchEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM14IsRecoveryDownEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM14PhaseBeginningEP27btlBossMuseumPhaseBegin_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionStandbyEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM10ApplyStageEP31btlBossMuseumPhaseUpdateCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM11ActionAIEndEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM28IsLookingTargetOnCommandviewEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionEndTurnEPNS_7PackageE);
+INCLUDE_ASM(btlBossMUSEUMFormationLoad);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM16TryActionEndTurnEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEP35btlBossMUSEUMSelectTargetsParam_tags);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM6UpdateEP32btlBossMUSEUMActionBeginBoss_tagP33btlBossMUSEUMActionBeginParam_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM8SetParamElP31btlBossMUSEUMActionEndParam_tagP35btlBossMUSEUMSelectTargetsParam_tag);
+
 s64 btl::boss::MUSEUM::GetBossFlag()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // __int64 btl::boss::MUSEUM::CalculateCamera(btl::boss::MUSEUM *, btl::Package *, btl::CameraController *, float)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM5SetupEP34btlBossMUSEUMUpdateTargetsBoss_tagP35btlBossMUSEUMUpdateTargetsParam_tagj); // __int64 btl::boss::MUSEUM::Setup(btl::boss::MUSEUM *this, btlBossMUSEUMUpdateTargetsBoss *, btlBossMUSEUMUpdateTargetsParam *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM17UnitUpdateControlEP32btlBossMUSEUMEffectTimerBoss_tagP33btlBossMUSEUMEffectTimerParam_tagf); // void btl::boss::MUSEUM::UnitUpdateControl(btl::boss::MUSEUM *this, btlBossMUSEUMEffectTimerBoss *, btlBossMUSEUMEffectTimerParam *, float)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM5ResetEv); // __int64 btl::boss::MUSEUM::Reset(btl::boss::MUSEUM *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM13GetResultFlagEv); // __int64 btl::boss::MUSEUM::GetResultFlag(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM12HoldUpResultEPNS_7PackageEj); // void btl::boss::MUSEUM::HoldUpResult(btl::boss::MUSEUM *this, btl::Package *pkg, unsigned int result)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM16GetCollisionTypeEPNS_7PackageEPNS_6ActionEi); // int btl::boss::MUSEUM::GetCollisionType(btl::boss::MUSEUM *this, btl::Package *pkg, btl::Action *pAction, int type)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM22PlayInfoSupportCommandEP34btlBossMUSEUMSelectTargetsBoss_tagP35btlBossMUSEUMSelectTargetsParam_tag); // __int64 btl::boss::MUSEUM::PlayInfoSupportCommand(btl::boss::MUSEUM *, btlBossMUSEUMSelectTargetsBoss *, btlBossMUSEUMSelectTargetsParam *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM14CreateCutsceneEP30btlBossMUSEUMTurnBeginBoss_tag); // void btl::boss::MUSEUM::CreateCutscene(btl::boss::MUSEUM *this, btlBossMUSEUMTurnBeginBoss *a2)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM10GetEnemyIdEP28btlBossMUSEUMTurnEndBoss_tag); // __int64 btl::boss::MUSEUM::GetEnemyId(btl::boss::MUSEUM *this, btlBossMUSEUMTurnEndBoss *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM14IsSequenceDoneEP26btlBossMuseumFiberWork_tag); // __int64 btl::boss::MUSEUM::IsSequenceDone(btl::boss::MUSEUM *this, btlBossMuseumFiberWork *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM7GetFlagEv); // bool btl::boss::MUSEUM::GetFlag(btl::boss::MUSEUM *this)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUMD1Ev); // _QWORD *btl::boss::MUSEUM::~MUSEUM(btl::boss::MUSEUM *)
-INCLUDE_ASM(_ZN3btl4boss6MUSEUMD0Ev); // void btl::boss::MUSEUM::~MUSEUM(btl::boss::MUSEUM *)
+
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM5SetupEP34btlBossMUSEUMUpdateTargetsBoss_tagP35btlBossMUSEUMUpdateTargetsParam_tagj);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM17UnitUpdateControlEP32btlBossMUSEUMEffectTimerBoss_tagP33btlBossMUSEUMEffectTimerParam_tagf);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM5ResetEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM13GetResultFlagEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM12HoldUpResultEPNS_7PackageEj);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM16GetCollisionTypeEPNS_7PackageEPNS_6ActionEi);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM22PlayInfoSupportCommandEP34btlBossMUSEUMSelectTargetsBoss_tagP35btlBossMUSEUMSelectTargetsParam_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM14CreateCutsceneEP30btlBossMUSEUMTurnBeginBoss_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM10GetEnemyIdEP28btlBossMUSEUMTurnEndBoss_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM14IsSequenceDoneEP26btlBossMuseumFiberWork_tag);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM7GetFlagEv);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUMD1Ev);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUMD0Ev);

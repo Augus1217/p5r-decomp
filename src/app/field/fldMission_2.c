@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/field/fldMission_2.h"
 
-INCLUDE_ASM(fldMissionListIsFinished); // __int64 fldMissionListIsFinished()
-INCLUDE_ASM(fldMissionListGetEntryCount); // __int64 fldMissionListGetEntryCount()
-INCLUDE_ASM(fldMissionListIsVisible); // __int64 fldMissionListIsVisible()
-INCLUDE_ASM(fldMissionListPanelIsVisible); // __int64 fldMissionListPanelIsVisible(fldPanelMissionList *)
-INCLUDE_ASM(fldMissionListSetVisible); // void fldMissionListSetVisible(__int64 a1)
-INCLUDE_ASM(fldMissionListPanelSetVisible); // void fldMissionListPanelSetVisible(fldPanelMissionList *, char)
-INCLUDE_ASM(fldMissionListSetFadeActive); // void fldMissionListSetFadeActive(__int64)
-INCLUDE_ASM(fldMissionListPanelOpen); // void fldMissionListPanelOpen(fldPanelMissionList *)
-INCLUDE_ASM(fldMissionListPanelSetActive); // void fldMissionListPanelSetActive(fldPanelMissionList *, char)
-INCLUDE_ASM(fldMissionListEntryStartEnter); // void fldMissionListEntryStartEnter(fldPanelMissionList *, int, float)
-INCLUDE_ASM(fldMissionListEntryStartExit); // void fldMissionListEntryStartExit(fldMissionListPanelRef *, int, float)
-INCLUDE_ASM(fldMissionListEntryAddEnter); // __int64 fldMissionListEntryAddEnter(fldPanelMissionList *, __int64)
-INCLUDE_ASM(fldMissionListEntryAdd); // __int64 fldMissionListEntryAdd(fldMissionListAddView *, int)
-INCLUDE_ASM(fldMissionListEntryRemove); // __int64 fldMissionListEntryRemove(fldMissionListRemoveView *, __int64)
-INCLUDE_ASM(fldIsStateFlagSet); // __int64 fldIsStateFlagSet(fldPanelMissionList *)
-INCLUDE_ASM(fldToggleMode); // __int64 fldToggleMode(fldPanelMissionListToggle *)
-INCLUDE_ASM(fldUpdateSlideFade); // void fldUpdateSlideFade(fldSlideState *, float)
-INCLUDE_ASM(fldMissionListPanelUpdateAnim); // void fldMissionListPanelUpdateAnim(fldMissionListWork *, float)
-INCLUDE_ASM(fldUpdateEntryAnims); // __int64 fldUpdateEntryAnims(fldAnimWork *, float)
-INCLUDE_ASM(fldMissionListEntryUpdateAnim); // void fldMissionListEntryUpdateAnim(void **a1, float a2)
+INCLUDE_ASM(fldMissionListIsFinished);
+INCLUDE_ASM(fldMissionListGetEntryCount);
+INCLUDE_ASM(fldMissionListIsVisible);
+INCLUDE_ASM(fldMissionListPanelIsVisible);
+INCLUDE_ASM(fldMissionListSetVisible);
+INCLUDE_ASM(fldMissionListPanelSetVisible);
+INCLUDE_ASM(fldMissionListSetFadeActive);
+INCLUDE_ASM(fldMissionListPanelOpen);
+INCLUDE_ASM(fldMissionListPanelSetActive);
+INCLUDE_ASM(fldMissionListEntryStartEnter);
+INCLUDE_ASM(fldMissionListEntryStartExit);
+INCLUDE_ASM(fldMissionListEntryAddEnter);
+INCLUDE_ASM(fldMissionListEntryAdd);
+INCLUDE_ASM(fldMissionListEntryRemove);
+INCLUDE_ASM(fldIsStateFlagSet);
+INCLUDE_ASM(fldToggleMode);
+INCLUDE_ASM(fldUpdateSlideFade);
+INCLUDE_ASM(fldMissionListPanelUpdateAnim);
+INCLUDE_ASM(fldUpdateEntryAnims);
+INCLUDE_ASM(fldMissionListEntryUpdateAnim);

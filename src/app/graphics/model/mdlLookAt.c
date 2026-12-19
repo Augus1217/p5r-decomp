@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/graphics/model/mdlLookAt.h"
 
-INCLUDE_ASM(mdlLookAtCreate); // mdlLookAtWork_s *mdlLookAtCreate()
-INCLUDE_ASM(mdlLookAtDestroy__); // void mdlLookAtDestroy__(mdlLookAtWork_s *a_hLookAt)
-INCLUDE_ASM(mdlLookAtPartsInitialize); // __int64 mdlLookAtPartsInitialize(fldNpcCtrlWork *, gfdMesh *)
-INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngle_0); // __int64 mdlLookAtUpdateEyeLimitAngle_0(void *)
-INCLUDE_ASM(mdlLookAtUpdate); // void mdlLookAtUpdate(mdlLookAtWork_s *a_hLookAt)
-INCLUDE_ASM(mdlLookAtSyncCallback); // void mdlLookAtSyncCallback(gfdMesh *a_pMesh, mdlLookAtSyncWork *)
-INCLUDE_ASM(mdlLookAtReset); // void mdlLookAtReset(mdlLookAtWork_s *a_hLookAt)
-INCLUDE_ASM(mdlLookAtRequestStart); // void mdlLookAtRequestStart(mdlLookAtWork_s *a_hLookAt, mdlLookAtParam_t *a_pParam)
-INCLUDE_ASM(mdlLookAtRequestStartAngle); // void mdlLookAtRequestStartAngle(mdlLookAtWork_s *a_hLookAt, unsigned int a_Flags, unsigned int a_SpeedType, float a_PitchAngleDeg, float a_YawAngleDeg)
-INCLUDE_ASM(appResrcModelLookAtReset); // void appResrcModelLookAtReset(appResrcLookAtState *state, int mask, int param, unsigned int index)
-INCLUDE_ASM(mdlLookAtRequestLookAway); // void mdlLookAtRequestLookAway(mdlLookAtParam *, char, float, float, float)
-INCLUDE_ASM(mdlLookAtSetTargetPosDefault); // void mdlLookAtSetTargetPosDefault(mdlLookAtWork_s *a_hLookAt, float a_TargetPosX, float a_TargetPosY, float a_TargetPosZ)
-INCLUDE_ASM(mdlLookAtSetFlag); // void mdlLookAtSetFlag(mdlLookAtWork_s *, char)
-INCLUDE_ASM(mdlLookAtUpdateTask); // void mdlLookAtUpdateTask(__int64)
-INCLUDE_ASM(mdlLookAtGetNodeName); // char *mdlLookAtGetNodeName(unsigned int a_NodeType)
-INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive); // gfdNode *mdlLookAtUpdateEyeLimitAngleRecursive(gfdNode *pNode, char bRoot)
-INCLUDE_ASM(mdlLookAtUpdateMotion); // __int64 mdlLookAtUpdateMotion(mdlLookAtMotionParam *, gfdMesh *, float *, char)
-INCLUDE_ASM(sprCalcLookAngle); // void sprCalcLookAngle(float *, float *, sprLookAngleMatrix *)
-INCLUDE_ASM(sprGetAspectRatio); // float sprGetAspectRatio()
+INCLUDE_ASM(mdlLookAtCreate);
+INCLUDE_ASM(mdlLookAtDestroy__);
+INCLUDE_ASM(mdlLookAtPartsInitialize);
+INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngle_0);
+INCLUDE_ASM(mdlLookAtUpdate);
+INCLUDE_ASM(mdlLookAtSyncCallback);
+INCLUDE_ASM(mdlLookAtReset);
+INCLUDE_ASM(mdlLookAtRequestStart);
+INCLUDE_ASM(mdlLookAtRequestStartAngle);
+INCLUDE_ASM(appResrcModelLookAtReset);
+INCLUDE_ASM(mdlLookAtRequestLookAway);
+INCLUDE_ASM(mdlLookAtSetTargetPosDefault);
+INCLUDE_ASM(mdlLookAtSetFlag);
+INCLUDE_ASM(mdlLookAtUpdateTask);
+INCLUDE_ASM(mdlLookAtGetNodeName);
+INCLUDE_ASM(mdlLookAtUpdateEyeLimitAngleRecursive);
+INCLUDE_ASM(mdlLookAtUpdateMotion);
+INCLUDE_ASM(sprCalcLookAngle);
+INCLUDE_ASM(sprGetAspectRatio);

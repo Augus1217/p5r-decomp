@@ -1,76 +1,76 @@
 #include "include_asm.h"
 #include "app/battle/talk/btlTalk.h"
 
-INCLUDE_ASM(btlTalkCreate); // gfdTaskHandle *btlTalkCreate(btl::Package *, char isEnemy)
-INCLUDE_ASM(_Z10TaskUpdateP11gfdTask_tagf); // __int64 TaskUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(_Z12TaskShutdownP11gfdTask_tag); // void TaskShutdown(gfdTask *id)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEEaSERKS3_); // gfw::SmartPointer *gfw::SmartPointer<btl::Talk>::operator=(gfw::SmartPointer *this, gfw::SmartPointer *src)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEED0Ev); // __int64 gfw::SmartPointer<btl::Talk>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(_ZN3btl4Talk12SetActionPtrEPNS_7PackageE); // void btl::Talk::SetActionPtr(btl::Talk *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4Talk12CreateEnTalkEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEES6_c); // gfdTask *btl::Talk::CreateEnTalk(btl::Package *pkg, btlTalkPackage *, btlTalkPackage *, char bauto)
-INCLUDE_ASM(btlTalkCreateEnemyTalk); // gfdTaskHandle *btlTalkCreateEnemyTalk(btl::Package *, char flag)
-INCLUDE_ASM(btlTalkCreateSurrenderTalk); // gfdTaskHandle *btlTalkCreateSurrenderTalk(btl::Package *, char w1_0, btlTalkSmartRef *)
-INCLUDE_ASM(btlTalkCreateTutorialTalk); // gfdTaskHandle *btlTalkCreateTutorialTalk(btl::Package *, char flag)
-INCLUDE_ASM(btlTalkCanStartTalk); // bool btlTalkCanStartTalk(btlTalkStateRef *)
-INCLUDE_ASM(btlTalkAdvanceTalkState); // void btlTalkAdvanceTalkState(btlTalkStateRef *)
-INCLUDE_ASM(btlTalkIsPreemptive); // bool btlTalkIsPreemptive(btlTalkStateRef *)
-INCLUDE_ASM(btlTalkGetPreemptFlag); // unsigned int btlTalkGetPreemptFlag(btlTalkStateRef *)
-INCLUDE_ASM(btlTalkResetTalkState); // void btlTalkResetTalkState(btlTalkStateRef *)
-INCLUDE_ASM(btlTalkExecTalkEntry); // unsigned int btlTalkExecTalkEntry(gfdTask *a1, btlTalkSmartRef *)
-INCLUDE_ASM(btlTalkFindTalkEntry); // unsigned int btlTalkFindTalkEntry(btlTalkEntryList *, btlTalkFindQuery *)
-INCLUDE_ASM(btlTalkRequestIconEffect); // void btlTalkRequestIconEffect(gfdTask *a1, __int64 a2, btlTalkSmartRef *)
-INCLUDE_ASM(btlTalkPlayIconEffect); // btlTalkEffectWork *btlTalkPlayIconEffect(btlTalkEffectWork *, int a2, gfw::SmartPointer *)
-INCLUDE_ASM(btlTalkGetState); // unsigned int btlTalkGetState(gfdTask *a1)
-INCLUDE_ASM(btlTalkSetState); // void btlTalkSetState(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj); // void btl::Talk::SetState(btlTalkTalk *, btlTalkTalkSub *, int a3)
-INCLUDE_ASM(btlTalkGetDataId); // unsigned int btlTalkGetDataId(gfdTask *a1)
-INCLUDE_ASM(_ZN3btl4Talk14IsTutorialTalkEv); // char btl::Talk::IsTutorialTalk(btl::Talk *this)
-INCLUDE_ASM(btlTalkGetTalkRef); // __int64 __usercall btlTalkGetTalkRef(gfdTask *result, _QWORD *a2)
-INCLUDE_ASM(_ZN3btl4TalkD1Ev); // void btl::Talk::~Talk(btl::Talk *)
-INCLUDE_ASM(btlTalkListClear); // void btlTalkListClear(btlTalkList *a1)
-INCLUDE_ASM(_ZN3btl4Talk15IsSurrenderTalkEv); // char btl::Talk::IsSurrenderTalk(btl::Talk *this)
-INCLUDE_ASM(btlTalkIsEnemyTalk); // unsigned int btlTalkIsEnemyTalk(btlTalkTalkFlagView *)
-INCLUDE_ASM(btlTalkIsAutoMode); // unsigned int btlTalkIsAutoMode(btl::Talk *)
-INCLUDE_ASM(_ZN3btl4Talk11InitStepRunEv); // void btl::Talk::InitStepRun(btlTalkRefList **a1)
-INCLUDE_ASM(_ZN3btl4Talk4LoadEv); // void btl::Talk::Load(btlTalk *this)
-INCLUDE_ASM(btlTalkCheckEncountFlag); // __n128 btlTalkCheckEncountFlag(__int64, btl::Package *)
-INCLUDE_ASM(_ZN3btl4Talk14IsLoadCompleteEv); // __int64 btl::Talk::IsLoadComplete(btl::Talk *)
-INCLUDE_ASM(_ZN3btl4Talk7CleanUpEv); // void btl::Talk::CleanUp(btl::Talk *)
-INCLUDE_ASM(_ZN3btl4Talk10InitializeEv); // void btl::Talk::Initialize(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk14SelectTalkKindEv); // void btl::Talk::SelectTalkKind(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk11GetTargetIDEv); // unsigned int btl::Talk::GetTargetID(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk15SetScriptResultEi); // void btl::Talk::SetScriptResult(btlTalkScriptResult *, int)
-INCLUDE_ASM(_ZN3btl4Talk19UpdateMessageEffectEf); // void btl::Talk::UpdateMessageEffect(btl::Talk *, float)
-INCLUDE_ASM(_ZN3btl4Talk11GatherItemsEj); // void btl::Talk::GatherItems(btl::Talk *this, unsigned int num)
-INCLUDE_ASM(_ZN3btl4Talk16IsTalkFlagsClearEv); // bool btl::Talk::IsTalkFlagsClear(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk12PlayCutSceneEj); // void btl::Talk::PlayCutScene(btl::Talk *this, unsigned int num)
-INCLUDE_ASM(_ZN3btl4Talk13ResetCutSceneEPNS_7PackageE); // btl::event::CutscenePlayer *btl::Talk::ResetCutScene(btl::event::CutscenePlayer *result, btl::Package *, char)
-INCLUDE_ASM(_ZN3btl4Talk11ResetEffectEPNS_7PackageE); // void btl::Talk::ResetEffect(btlTalkResetEffectWork *, btl::Package *)
-INCLUDE_ASM(_ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf); // void btl::Talk::UpdateCutScene(btl::Talk *this, btl::Package *pkg, long double deltaTime)
-INCLUDE_ASM(_ZN3btl4Talk9GetTargetEv); // void btl::Talk::GetTarget(btlTalkTargetState *, btl::Talk *a2)
-INCLUDE_ASM(btlTalkPlaceEffect); // void btlTalkPlaceEffect(btl::Talk *, btl::Package *, btlTalkPlaceEffectNode *)
-INCLUDE_ASM(_ZN3btl4Talk17SetObtainItemDataEiii); // void btl::Talk::SetObtainItemData(btl::Talk *this, int money, int comitem, int card)
-INCLUDE_ASM(_ZN3btl4Talk15SetMessageParamEii); // void btl::Talk::SetMessageParam(btlTalkMessageParam *, int, int)
-INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj); // void btl::Talk::ObtainItemData(btl::Talk *this, unsigned int state)
-INCLUDE_ASM(_ZN3btl4Talk13CheckInfoDataEv); // char btl::Talk::CheckInfoData(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk13SetSelectMaskEPNS_7PackageEj); // void btl::Talk::SetSelectMask(btl::Talk *this, btl::Package *pkg, unsigned int mask)
-INCLUDE_ASM(_ZN3btl4Talk9SetDoubleEv); // void btl::Talk::SetDouble(btlTalkDouble *)
-INCLUDE_ASM(btlTalkClearFormerCutscene); // void btlTalkClearFormerCutscene(btl::event::CutscenePlayer *)
-INCLUDE_ASM(_ZN3btl4Talk7SetCoopEi); // void btl::Talk::SetCoop(btl::event::CutscenePlayer *a1, int a2)
-INCLUDE_ASM(_ZN3btl4Talk9PlayVoiceEi); // _QWORD *btl::Talk::PlayVoice(btl::Talk *, btl::Talk *)
-INCLUDE_ASM(_ZN3btl4Talk7SetItemEi); // void btl::Talk::SetItem(btlTalkItemSlot *, int)
-INCLUDE_ASM(_ZN3btl4Talk11SetItemRareEi); // void btl::Talk::SetItemRare(btlTalkItemRareSlot *, int)
-INCLUDE_ASM(_ZN3btl4Talk7GetItemEv); // __int64 btl::Talk::GetItem(btlTalkItemQuery *)
-INCLUDE_ASM(_ZN3btl4Talk11GetItemRareEv); // __int64 btl::Talk::GetItemRare(btlTalkItemRareQuery *)
-INCLUDE_ASM(_ZN3btl4Talk7HasItemEv); // __int64 btl::Talk::HasItem(btlTalkHasItemQuery *)
-INCLUDE_ASM(_ZN3btl4Talk11HasItemRareEv); // __int64 btl::Talk::HasItemRare(btlTalkHasItemRareQuery *)
-INCLUDE_ASM(_ZN3btl4Talk9AddWantedEv); // void btl::Talk::AddWanted(btl::Talk *this)
-INCLUDE_ASM(_ZN3btl4Talk22ResetDungeonMatchTimerEv); // void btl::Talk::ResetDungeonMatchTimer(btlTalkMatchTimerReset *)
-INCLUDE_ASM(_ZN3btl4Talk21IsDungeonMatchTimeoutEv); // bool btl::Talk::IsDungeonMatchTimeout(btlTalkMatchTimer *)
-INCLUDE_ASM(_ZN3btl4Talk14SetWeatherItemEi); // void btl::Talk::SetWeatherItem(btlTalkWeatherItem *, int)
-INCLUDE_ASM(btlTalkNoYouNop); // void btlTalkNoYouNop()
-INCLUDE_ASM(btlTalkUpdate); // __int64 btlTalkUpdate(btl::Talk *)
-INCLUDE_ASM(btlTalkListDestroy); // void btlTalkListDestroy(btlTalkList *a1)
-INCLUDE_ASM(btlTalkAllocLocalTask); // btlTalkLocalTask *btlTalkAllocLocalTask()
-INCLUDE_ASM(btlTalkDeleteListNode); // void btlTalkDeleteListNode(__int64 a1, void *a2)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEED1Ev); // void gfw::SmartPointer<btl::Talk>::~SmartPointer(gfw::SmartPointer *this)
+INCLUDE_ASM(btlTalkCreate);
+INCLUDE_ASM(_Z10TaskUpdateP11gfdTask_tagf);
+INCLUDE_ASM(_Z12TaskShutdownP11gfdTask_tag);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEEaSERKS3_);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEED0Ev);
+INCLUDE_ASM(_ZN3btl4Talk12SetActionPtrEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4Talk12CreateEnTalkEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEES6_c);
+INCLUDE_ASM(btlTalkCreateEnemyTalk);
+INCLUDE_ASM(btlTalkCreateSurrenderTalk);
+INCLUDE_ASM(btlTalkCreateTutorialTalk);
+INCLUDE_ASM(btlTalkCanStartTalk);
+INCLUDE_ASM(btlTalkAdvanceTalkState);
+INCLUDE_ASM(btlTalkIsPreemptive);
+INCLUDE_ASM(btlTalkGetPreemptFlag);
+INCLUDE_ASM(btlTalkResetTalkState);
+INCLUDE_ASM(btlTalkExecTalkEntry);
+INCLUDE_ASM(btlTalkFindTalkEntry);
+INCLUDE_ASM(btlTalkRequestIconEffect);
+INCLUDE_ASM(btlTalkPlayIconEffect);
+INCLUDE_ASM(btlTalkGetState);
+INCLUDE_ASM(btlTalkSetState);
+INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj);
+INCLUDE_ASM(btlTalkGetDataId);
+INCLUDE_ASM(_ZN3btl4Talk14IsTutorialTalkEv);
+INCLUDE_ASM(btlTalkGetTalkRef);
+INCLUDE_ASM(_ZN3btl4TalkD1Ev);
+INCLUDE_ASM(btlTalkListClear);
+INCLUDE_ASM(_ZN3btl4Talk15IsSurrenderTalkEv);
+INCLUDE_ASM(btlTalkIsEnemyTalk);
+INCLUDE_ASM(btlTalkIsAutoMode);
+INCLUDE_ASM(_ZN3btl4Talk11InitStepRunEv);
+INCLUDE_ASM(_ZN3btl4Talk4LoadEv);
+INCLUDE_ASM(btlTalkCheckEncountFlag);
+INCLUDE_ASM(_ZN3btl4Talk14IsLoadCompleteEv);
+INCLUDE_ASM(_ZN3btl4Talk7CleanUpEv);
+INCLUDE_ASM(_ZN3btl4Talk10InitializeEv);
+INCLUDE_ASM(_ZN3btl4Talk14SelectTalkKindEv);
+INCLUDE_ASM(_ZN3btl4Talk11GetTargetIDEv);
+INCLUDE_ASM(_ZN3btl4Talk15SetScriptResultEi);
+INCLUDE_ASM(_ZN3btl4Talk19UpdateMessageEffectEf);
+INCLUDE_ASM(_ZN3btl4Talk11GatherItemsEj);
+INCLUDE_ASM(_ZN3btl4Talk16IsTalkFlagsClearEv);
+INCLUDE_ASM(_ZN3btl4Talk12PlayCutSceneEj);
+INCLUDE_ASM(_ZN3btl4Talk13ResetCutSceneEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4Talk11ResetEffectEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl4Talk9GetTargetEv);
+INCLUDE_ASM(btlTalkPlaceEffect);
+INCLUDE_ASM(_ZN3btl4Talk17SetObtainItemDataEiii);
+INCLUDE_ASM(_ZN3btl4Talk15SetMessageParamEii);
+INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj);
+INCLUDE_ASM(_ZN3btl4Talk13CheckInfoDataEv);
+INCLUDE_ASM(_ZN3btl4Talk13SetSelectMaskEPNS_7PackageEj);
+INCLUDE_ASM(_ZN3btl4Talk9SetDoubleEv);
+INCLUDE_ASM(btlTalkClearFormerCutscene);
+INCLUDE_ASM(_ZN3btl4Talk7SetCoopEi);
+INCLUDE_ASM(_ZN3btl4Talk9PlayVoiceEi);
+INCLUDE_ASM(_ZN3btl4Talk7SetItemEi);
+INCLUDE_ASM(_ZN3btl4Talk11SetItemRareEi);
+INCLUDE_ASM(_ZN3btl4Talk7GetItemEv);
+INCLUDE_ASM(_ZN3btl4Talk11GetItemRareEv);
+INCLUDE_ASM(_ZN3btl4Talk7HasItemEv);
+INCLUDE_ASM(_ZN3btl4Talk11HasItemRareEv);
+INCLUDE_ASM(_ZN3btl4Talk9AddWantedEv);
+INCLUDE_ASM(_ZN3btl4Talk22ResetDungeonMatchTimerEv);
+INCLUDE_ASM(_ZN3btl4Talk21IsDungeonMatchTimeoutEv);
+INCLUDE_ASM(_ZN3btl4Talk14SetWeatherItemEi);
+INCLUDE_ASM(btlTalkNoYouNop);
+INCLUDE_ASM(btlTalkUpdate);
+INCLUDE_ASM(btlTalkListDestroy);
+INCLUDE_ASM(btlTalkAllocLocalTask);
+INCLUDE_ASM(btlTalkDeleteListNode);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4TalkEED1Ev);

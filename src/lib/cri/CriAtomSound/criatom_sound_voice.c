@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomSound/criatom_sound_voice.h"
 
-INCLUDE_ASM(criAtomSoundVoice_SetMaxPitch); // void criAtomSoundVoice_SetMaxPitch(float)
-INCLUDE_ASM(criAtomSoundVoice_SetGroupInfo); // int criAtomSoundVoice_SetGroupInfo(int, int *)
-INCLUDE_ASM(criAtomSoundVoice_AllocateVoice); // CriAtomSoundVoiceObjTag *criAtomSoundVoice_AllocateVoice(CriAtomSoundPacketP2VTag *, CriAtomSoundSlotTag *, CriAtomParameter2ObjTag *, void *)
-INCLUDE_ASM(criAtomSoundVoice_UpdateParameter); // __int64 criAtomSoundVoice_UpdateParameter(__int64, CriAtomParameter2ObjTag *, __int64)
-INCLUDE_ASM(criAtomSoundVoice_SetupVirtualize); // __int64 criAtomSoundVoice_SetupVirtualize(__int64, CriAtomParameter2ObjTag *)
-INCLUDE_ASM(criAtomSoundVoice_AllocatePlayer); // __int64 criAtomSoundVoice_AllocatePlayer(unsigned int *, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomSoundVoice_AttachPlayer); // __int64 criAtomSoundVoice_AttachPlayer(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomSoundVoice_FreeVoice); // void criAtomSoundVoice_FreeVoice(CriAtomSoundVoiceObjTag *)
-INCLUDE_ASM(criAtomSoundVoice_IsActive); // int criAtomSoundVoice_IsActive(CriAtomSoundVoiceObjTag *)
-INCLUDE_ASM(criAtomSoundVoice_GetAtomPlayer); // CriAtomPlayerTag *criAtomSoundVoice_GetAtomPlayer(CriAtomSoundVoiceObjTag *)
-INCLUDE_ASM(criAtomSoundVoice_Execute); // __int64 criAtomSoundVoice_Execute(__int64, CriAtomSoundServerRequest, int, unsigned int, unsigned int, __int64, unsigned int, _DWORD *)
-INCLUDE_ASM(criAtomSoundVoice_SetDataRequestCallback); // void criAtomSoundVoice_SetDataRequestCallback(CriAtomSoundVoiceObjTag *, void *, void *)
-INCLUDE_ASM(criAtomSoundVoice_SetFilterCallback); // void criAtomSoundVoice_SetFilterCallback(CriAtomSoundVoiceObjTag *, void *, void *)
-INCLUDE_ASM(criAtomSoundVoice_GetSoundGroupInfo); // CriAtomSoundGroupInfoTag *criAtomSoundVoice_GetSoundGroupInfo(__int64, unsigned int)
-INCLUDE_ASM(criAtomSoundVoice_ReleaseByHandle); // __int64 criAtomSoundVoice_ReleaseByHandle(unsigned __int64, unsigned int)
-INCLUDE_ASM(criAtomSoundVoice_ForceResetBusSend); // void criAtomSoundVoice_ForceResetBusSend()
-INCLUDE_ASM(criAtomEx_SetHeap); // __int64 criAtomEx_SetHeap(unsigned __int64)
-INCLUDE_ASM(criAtomSoundVoice_ApplyVoiceParameter); // void *criAtomSoundVoice_ApplyVoiceParameter(__int64, CriAtomParameter2ObjTag *, float *)
-INCLUDE_ASM(criAtom_NoOp); // void criAtom_NoOp()
-INCLUDE_ASM(criAtomSoundVoice_ReleasePlayer); // CriAtomSoundGroupInfoTag *criAtomSoundVoice_ReleasePlayer(__int64)
-INCLUDE_ASM(criAtomSoundVoice_CheckParameterUpdate); // __int64 criAtomSoundVoice_CheckParameterUpdate(__int64, CriAtomParameter2ObjTag *, int)
-INCLUDE_ASM(criAtomSoundVoice_ApplyParameters); // __int64 criAtomSoundVoice_ApplyParameters(__int64, CriAtomParameter2ObjTag *, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomSoundVoice_UpdatePlayerParameters); // __int64 criAtomSoundVoice_UpdatePlayerParameters(__int64, CriAtomParameter2ObjTag *, __int64, char, int)
-INCLUDE_ASM(criAtomSoundVoice_CheckVirtualize); // __int64 criAtomSoundVoice_CheckVirtualize(__int64, float)
-INCLUDE_ASM(criAtom_SetAllocator); // __int64 criAtom_SetAllocator(unsigned __int64)
+INCLUDE_ASM(criAtomSoundVoice_SetMaxPitch);
+INCLUDE_ASM(criAtomSoundVoice_SetGroupInfo);
+INCLUDE_ASM(criAtomSoundVoice_AllocateVoice);
+INCLUDE_ASM(criAtomSoundVoice_UpdateParameter);
+INCLUDE_ASM(criAtomSoundVoice_SetupVirtualize);
+INCLUDE_ASM(criAtomSoundVoice_AllocatePlayer);
+INCLUDE_ASM(criAtomSoundVoice_AttachPlayer);
+INCLUDE_ASM(criAtomSoundVoice_FreeVoice);
+INCLUDE_ASM(criAtomSoundVoice_IsActive);
+INCLUDE_ASM(criAtomSoundVoice_GetAtomPlayer);
+INCLUDE_ASM(criAtomSoundVoice_Execute);
+INCLUDE_ASM(criAtomSoundVoice_SetDataRequestCallback);
+INCLUDE_ASM(criAtomSoundVoice_SetFilterCallback);
+INCLUDE_ASM(criAtomSoundVoice_GetSoundGroupInfo);
+INCLUDE_ASM(criAtomSoundVoice_ReleaseByHandle);
+INCLUDE_ASM(criAtomSoundVoice_ForceResetBusSend);
+INCLUDE_ASM(criAtomEx_SetHeap);
+INCLUDE_ASM(criAtomSoundVoice_ApplyVoiceParameter);
+INCLUDE_ASM(criAtom_NoOp);
+INCLUDE_ASM(criAtomSoundVoice_ReleasePlayer);
+INCLUDE_ASM(criAtomSoundVoice_CheckParameterUpdate);
+INCLUDE_ASM(criAtomSoundVoice_ApplyParameters);
+INCLUDE_ASM(criAtomSoundVoice_UpdatePlayerParameters);
+INCLUDE_ASM(criAtomSoundVoice_CheckVirtualize);
+INCLUDE_ASM(criAtom_SetAllocator);

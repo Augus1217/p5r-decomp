@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelMove.h"
 
-INCLUDE_ASM(fldPanelJumpTableDispatchA); // void fldPanelJumpTableDispatchA(__int64, fldPanelCallbackOwner *, int)
-INCLUDE_ASM(fldPanelJumpTableDispatchB); // void fldPanelJumpTableDispatchB(__int64, fldPanelCallbackOwner *, int)
-INCLUDE_ASM(cmpCollectionTaskEvent); // __int64 __usercall cmpCollectionTaskEvent(cmpCollectionTaskWork *a1, fldTaskEvent *a2, __int64 a3)
-INCLUDE_ASM(fldPanelStateSetC); // void fldPanelStateSetC(fldPanelStateCWork *, fldPanelStateCRequest *, __int64)
-INCLUDE_ASM(fldPanelStateSetA); // void fldPanelStateSetA(fldPanelStateAWork *, fldPanelStateARequest *, __int64)
-INCLUDE_ASM(fldButtonGuideIconLoadStep); // void fldButtonGuideIconLoadStep(fldButtonGuideIconTask *, int *, __int64)
-INCLUDE_ASM(fldPanelStampTableReset); // void fldPanelStampTableReset(fldPanelStampResetWork *, fldPanelStampResetRequest *, __int64)
-INCLUDE_ASM(fldPanelSlotSelect); // void __usercall fldPanelSlotSelect(int *a1, fldPanelSlotSelectContext *a2, __int64 a3)
-INCLUDE_ASM(fldPanelSlotSelectB); // void __usercall fldPanelSlotSelectB(int *a1, fldPanelSlotSelectContext *a2, __int64 a3)
-INCLUDE_ASM(fldPanelSlotSelectC); // void __usercall fldPanelSlotSelectC(int *a1, fldPanelSlotSelectContext *a2, __int64 a3)
-INCLUDE_ASM(fldPanelCursorMovePrev); // void fldPanelCursorMovePrev(fldPanelCursorPrevWork *, fldPanelCursorPrevRequest *, __int64)
-INCLUDE_ASM(fldPanelCursorMoveNext); // void fldPanelCursorMoveNext(fldPanelCursorNextWork *, fldPanelCursorNextRequest *, __int64)
-INCLUDE_ASM(fldPanelPageMovePrev); // void fldPanelPageMovePrev(fldPanelPagePrevWork *, fldPanelPagePrevRequest *, __int64)
-INCLUDE_ASM(fldPanelStateSetB); // void fldPanelStateSetB(fldPanelStateBWork *, fldPanelStateBRequest *, __int64)
-INCLUDE_ASM(evtAutoSaveStepRun); // void __usercall evtAutoSaveStepRun(int *a1, __int64 *a2, __int64 a3)
-INCLUDE_ASM(utlMemberFuncInvoke); // __int64 utlMemberFuncInvoke(__int64, char **, void *)
-INCLUDE_ASM(cmpTaskRunWork); // __int64 cmpTaskRunWork(gfdTask *a1)
-INCLUDE_ASM(cmpTaskResetWork); // __int64 *cmpTaskResetWork(gfdTask *)
-INCLUDE_ASM(cmpCrossFadeTaskRun); // __int64 cmpCrossFadeTaskRun(fldCrossFadeTask *)
+INCLUDE_ASM(fldPanelJumpTableDispatchA);
+INCLUDE_ASM(fldPanelJumpTableDispatchB);
+INCLUDE_ASM(cmpCollectionTaskEvent);
+INCLUDE_ASM(fldPanelStateSetC);
+INCLUDE_ASM(fldPanelStateSetA);
+INCLUDE_ASM(fldButtonGuideIconLoadStep);
+INCLUDE_ASM(fldPanelStampTableReset);
+INCLUDE_ASM(fldPanelSlotSelect);
+INCLUDE_ASM(fldPanelSlotSelectB);
+INCLUDE_ASM(fldPanelSlotSelectC);
+INCLUDE_ASM(fldPanelCursorMovePrev);
+INCLUDE_ASM(fldPanelCursorMoveNext);
+INCLUDE_ASM(fldPanelPageMovePrev);
+INCLUDE_ASM(fldPanelStateSetB);
+INCLUDE_ASM(evtAutoSaveStepRun);
+INCLUDE_ASM(utlMemberFuncInvoke);
+INCLUDE_ASM(cmpTaskRunWork);
+INCLUDE_ASM(cmpTaskResetWork);
+INCLUDE_ASM(cmpCrossFadeTaskRun);

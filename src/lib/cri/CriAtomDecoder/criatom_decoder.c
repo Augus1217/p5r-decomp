@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomDecoder/criatom_decoder.h"
 
-INCLUDE_ASM(criAtomDecoder_Initialize); // void criAtomDecoder_Initialize(__int64)
-INCLUDE_ASM(criAtomDecoder_Finalize); // void criAtomDecoder_Finalize()
-INCLUDE_ASM(criAtomDecoder_RemoveFromList); // __int64 criAtomDecoder_RemoveFromList(void *this, __int64 node)
-INCLUDE_ASM(criAtomDecoder_CalculateWorkSize); // int criAtomDecoder_CalculateWorkSize(CriAtomDecoderConfigTag *)
-INCLUDE_ASM(criAtomDecoder_Create); // CriAtomDecoderTag *criAtomDecoder_Create(CriAtomDecoderConfigTag *, void *, int)
-INCLUDE_ASM(criAtomDecoder_Destroy); // void criAtomDecoder_Destroy(CriAtomDecoderTag *)
-INCLUDE_ASM(criAtomDecoder_Reset); // void criAtomDecoder_Reset(CriAtomDecoderTag *)
-INCLUDE_ASM(criAtomDecoder_SetDecodeParameters); // __int64 criAtomDecoder_SetDecodeParameters(unsigned __int64, int, int, int, float)
-INCLUDE_ASM(criAtomDecoder_SetDecodeSwitch); // void criAtomDecoder_SetDecodeSwitch(CriAtomDecoderTag *, int)
-INCLUDE_ASM(criAtomDecoder_ReleasePackets); // __int64 criAtomDecoder_ReleasePackets(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomDecoder_SetDecoder); // void criAtomDecoder_SetDecoder(CriAtomDecoderTag *, _CriDecoderObj *, int)
-INCLUDE_ASM(criAtomDecoder_SetLatency); // void criAtomDecoder_SetLatency(CriAtomDecoderTag *, int)
-INCLUDE_ASM(criAtomDecoder_ExecuteServer); // __int64 criAtomDecoder_ExecuteServer()
-INCLUDE_ASM(criAtomDecoder_IsOutputBufferFull); // int criAtomDecoder_IsOutputBufferFull(CriAtomDecoderTag *)
-INCLUDE_ASM(criAtomDecoder_IsPacketQueueFull); // bool criAtomDecoder_IsPacketQueueFull(__int64)
-INCLUDE_ASM(criAtomDecoder_SetDecodedCallback); // __int64 criAtomDecoder_SetDecodedCallback(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criAtomDecoder_SetBlockCallback); // __int64 criAtomDecoder_SetBlockCallback(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criAtomPlayer_GetOutputBufferSize); // __int64 criAtomPlayer_GetOutputBufferSize(__int64, int)
-INCLUDE_ASM(criAtomDecoder_DecodePackets); // void criAtomDecoder_DecodePackets(__int64, __int64)
-INCLUDE_ASM(criAtomCueSheet_SetupHeader); // _CriCbnRtv *criAtomCueSheet_SetupHeader(__int64, unsigned __int8 *, unsigned int)
+INCLUDE_ASM(criAtomDecoder_Initialize);
+INCLUDE_ASM(criAtomDecoder_Finalize);
+INCLUDE_ASM(criAtomDecoder_RemoveFromList);
+INCLUDE_ASM(criAtomDecoder_CalculateWorkSize);
+INCLUDE_ASM(criAtomDecoder_Create);
+INCLUDE_ASM(criAtomDecoder_Destroy);
+INCLUDE_ASM(criAtomDecoder_Reset);
+INCLUDE_ASM(criAtomDecoder_SetDecodeParameters);
+INCLUDE_ASM(criAtomDecoder_SetDecodeSwitch);
+INCLUDE_ASM(criAtomDecoder_ReleasePackets);
+INCLUDE_ASM(criAtomDecoder_SetDecoder);
+INCLUDE_ASM(criAtomDecoder_SetLatency);
+INCLUDE_ASM(criAtomDecoder_ExecuteServer);
+INCLUDE_ASM(criAtomDecoder_IsOutputBufferFull);
+INCLUDE_ASM(criAtomDecoder_IsPacketQueueFull);
+INCLUDE_ASM(criAtomDecoder_SetDecodedCallback);
+INCLUDE_ASM(criAtomDecoder_SetBlockCallback);
+INCLUDE_ASM(criAtomPlayer_GetOutputBufferSize);
+INCLUDE_ASM(criAtomDecoder_DecodePackets);
+INCLUDE_ASM(criAtomCueSheet_SetupHeader);

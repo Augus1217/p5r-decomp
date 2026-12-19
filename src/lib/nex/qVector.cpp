@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "lib/nex/qVector.h"
 
-INCLUDE_ASM(_ZN2nn3nex30_DDL_DataStorePreparePostParamC2ERKS1_); // void nn::nex::_DDL_DataStorePreparePostParam::_DDL_DataStorePreparePostParam(nn::nex::_DDL_DataStorePreparePostParam *, nn::nex::_DDL_DataStorePreparePostParam *)
-INCLUDE_ASM(_ZN2nn3nex28DataStoreRatingInitParamList8CopyFromEPKl); // void nn::nex::DataStoreRatingInitParamList::CopyFrom(void *, __int64 *)
-INCLUDE_ASM(_ZN2nn3nex7qVector6ResizeEPvPPc); // void nn::nex::qVector::Resize(void *, void *, char **)
-INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIaN2nn3nex19DataStoreRatingInfoEEENS_19__map_value_compareIaS5_NS_4lessIaEELb1EEENS3_12MemAllocatorIS5_EEE12__find_equalIaEERPNS_16__tree_node_baseIPvEENS_21_f437e6ee); // std::__1::__tree_node_base **std::__1::__tree_node_base<void*>*& std::__1::__tree<std::__1::__value_type<signed char, nn::nex::DataStoreRatingInfo>, std::__1::__map_value_compare<signed char, std::__1::__value_type<signed char, nn::nex::DataStoreRatingInfo>, std::__1::less<signed char>, true>, nn::nex::MemAllocator<std::__1::__value_type<signed char, nn::nex::DataStoreRatingInfo>>>::__find_equal<signed char>(std::__1::__tree *this, std::__1::__tree_const_iterator_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__std::__1::__tree_node_std::__1::__value_type_signedchar_nn::nex::DataStoreRatingInfo__void_ptr__ptr_long_, std::__1::__tree_end_node **, std::__1::__tree_node_base **, char *)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED2Ev); // void nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::~DataStoreCheckConsistencyEventListenerAdaptor(void *)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED0Ev); // void nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::~DataStoreCheckConsistencyEventListenerAdaptor(void *)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE13BeginInternalEjmmttb); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::BeginInternal(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, unsigned int, unsigned __int64, unsigned __int64, unsigned __int16, unsigned __int16, bool)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE5BeginEjm); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::Begin(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, unsigned int, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE15ProcessResponseEPKvm); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)0>>::ProcessResponse(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, void *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED2Ev); // void nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::~DataStoreCheckConsistencyEventListenerAdaptor(void *)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED0Ev); // void nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::~DataStoreCheckConsistencyEventListenerAdaptor(void *)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE13BeginInternalEmmmttb); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::BeginInternal(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int16, unsigned __int16, bool)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE5BeginEmm); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::Begin(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE15ProcessResponseEPKvm); // __int64 nn::nex::DataStoreCheckConsistencyEventListenerAdaptor<nn::nex::DataStoreApiVersionTraits<(nn::nex::DATASTORE_API_VERSION)1>>::ProcessResponse(nn::nex::DataStoreCheckConsistencyEventListenerAdaptor *this, void *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEED0Ev); // void nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::~PseudoGlobalVariable(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE21AllocateExtraContextsEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::AllocateExtraContexts(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE17FreeExtraContextsEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::FreeExtraContexts(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE12ResetContextEj); // void nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::ResetContext(void *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE7GetNextEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::GetNext(void *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE7SetNextEPNS0_24PseudoGlobalVariableRootE); // void nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::SetNext(void *, nn::nex::PseudoGlobalVariableRoot *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE13ResetContextsEv); // void nn::nex::PseudoGlobalVariable<nn::nex::DataStoreDDLDeclarations>::ResetContexts(void *)
-INCLUDE_ASM(_ZN2nn3nex23JobDataStoreGetObjectV114PrepareRequestEPPvm); // void nn::nex::JobDataStoreGetObjectV1::PrepareRequest(void **a1, unsigned __int64 a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ReserveKeyValueListEPPcm); // void nn::nex::DataStoreProtocolClient::ReserveKeyValueList(char **a1, unsigned __int64 a2)
+INCLUDE_ASM(_ZN2nn3nex30_DDL_DataStorePreparePostParamC2ERKS1_);
+INCLUDE_ASM(_ZN2nn3nex28DataStoreRatingInitParamList8CopyFromEPKl);
+INCLUDE_ASM(_ZN2nn3nex7qVector6ResizeEPvPPc);
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIaN2nn3nex19DataStoreRatingInfoEEENS_19__map_value_compareIaS5_NS_4lessIaEELb1EEENS3_12MemAllocatorIS5_EEE12__find_equalIaEERPNS_16__tree_node_baseIPvEENS_21_f437e6ee);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED2Ev);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE13BeginInternalEjmmttb);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE5BeginEjm);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEE15ProcessResponseEPKvm);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED2Ev);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE13BeginInternalEmmmttb);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE5BeginEmm);
+INCLUDE_ASM(_ZN2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEE15ProcessResponseEPKvm);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE21AllocateExtraContextsEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE17FreeExtraContextsEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE12ResetContextEj);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE7GetNextEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE7SetNextEPNS0_24PseudoGlobalVariableRootE);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_24DataStoreDDLDeclarationsEE13ResetContextsEv);
+INCLUDE_ASM(_ZN2nn3nex23JobDataStoreGetObjectV114PrepareRequestEPPvm);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ReserveKeyValueListEPPcm);

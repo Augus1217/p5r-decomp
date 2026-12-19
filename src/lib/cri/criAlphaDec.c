@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "lib/cri/criAlphaDec.h"
 
-INCLUDE_ASM(criAlphaDec_Initialize); // void *criAlphaDec_Initialize(void *)
-INCLUDE_ASM(criAlphaDec_Finalize); // __int64 criAlphaDec_Finalize(unsigned __int64)
-INCLUDE_ASM(criAlphaDec_CalcAlphaDecWorkSize); // __int64 criAlphaDec_CalcAlphaDecWorkSize(unsigned __int64, __int64, _DWORD *, __int64)
-INCLUDE_ASM(criAlphaDec_Create); // __int64 *criAlphaDec_Create(__int64, _criheap_struct *, __int64)
-INCLUDE_ASM(criAlphaDec_Destroy); // _QWORD *criAlphaDec_Destroy(void *)
-INCLUDE_ASM(criAlphaDec_GetInputSj); // __int64 criAlphaDec_GetInputSj(_QWORD *)
-INCLUDE_ASM(criAlphaDec_GetStatus); // __int64 criAlphaDec_GetStatus(_QWORD *)
-INCLUDE_ASM(criAlphaDec_Execute); // _QWORD *criAlphaDec_Execute(void *)
-INCLUDE_ASM(criAlphaDec_DecodeFrame); // __int64 criAlphaDec_DecodeFrame(_QWORD *)
-INCLUDE_ASM(criAlphaDec_Start); // _QWORD *criAlphaDec_Start(void *)
-INCLUDE_ASM(criAlphaDec_RequestStop); // _QWORD *criAlphaDec_RequestStop(void *)
-INCLUDE_ASM(criAlphaDec_TerminateSupply); // _QWORD *criAlphaDec_TerminateSupply(void *)
-INCLUDE_ASM(criAlphaDec_GetNumPictureData); // __int64 criAlphaDec_GetNumPictureData(_QWORD *)
-INCLUDE_ASM(criAlphaDec_GetNumDecPool); // __int64 criAlphaDec_GetNumDecPool(_QWORD *)
-INCLUDE_ASM(criAlphaDec_GetNextAlphaFrameInfo); // __int64 criAlphaDec_GetNextAlphaFrameInfo(_QWORD *)
-INCLUDE_ASM(criAlphaDec_CopyAlphaFrameBuffer); // __int64 criAlphaDec_CopyAlphaFrameBuffer(_QWORD *)
-INCLUDE_ASM(criAlphaDec_GetAlphaFramePointer); // __int64 criAlphaDec_GetAlphaFramePointer(_QWORD *)
-INCLUDE_ASM(criAlphaDec_ReleaseAlphaFramePointer); // _QWORD *criAlphaDec_ReleaseAlphaFramePointer(void *)
-INCLUDE_ASM(criAlphaDec_SetSeekPosition); // _QWORD *criAlphaDec_SetSeekPosition(void *)
-INCLUDE_ASM(criAlphaDec_SetNotifyFoundHeader); // _QWORD *criAlphaDec_SetNotifyFoundHeader(void *)
-INCLUDE_ASM(criAlphaDec_SetProcessorMask); // _QWORD *criAlphaDec_SetProcessorMask(void *)
-INCLUDE_ASM(criAlphaDec_SetDlgPara); // _QWORD *criAlphaDec_SetDlgPara(void *)
-INCLUDE_ASM(criAlphaDec_SetDecryptCallback); // _QWORD *criAlphaDec_SetDecryptCallback(void *)
-INCLUDE_ASM(criAlphaDec_SetGetElementaryDataCallback); // _QWORD *criAlphaDec_SetGetElementaryDataCallback(void *)
-INCLUDE_ASM(criAlphaDec_SetNotifyFoundSeekTable); // _QWORD *criAlphaDec_SetNotifyFoundSeekTable(void *)
-INCLUDE_ASM(criAlphaDec_SetHeaderInfo); // _QWORD *criAlphaDec_SetHeaderInfo(void *)
+INCLUDE_ASM(criAlphaDec_Initialize);
+INCLUDE_ASM(criAlphaDec_Finalize);
+INCLUDE_ASM(criAlphaDec_CalcAlphaDecWorkSize);
+INCLUDE_ASM(criAlphaDec_Create);
+INCLUDE_ASM(criAlphaDec_Destroy);
+INCLUDE_ASM(criAlphaDec_GetInputSj);
+INCLUDE_ASM(criAlphaDec_GetStatus);
+INCLUDE_ASM(criAlphaDec_Execute);
+INCLUDE_ASM(criAlphaDec_DecodeFrame);
+INCLUDE_ASM(criAlphaDec_Start);
+INCLUDE_ASM(criAlphaDec_RequestStop);
+INCLUDE_ASM(criAlphaDec_TerminateSupply);
+INCLUDE_ASM(criAlphaDec_GetNumPictureData);
+INCLUDE_ASM(criAlphaDec_GetNumDecPool);
+INCLUDE_ASM(criAlphaDec_GetNextAlphaFrameInfo);
+INCLUDE_ASM(criAlphaDec_CopyAlphaFrameBuffer);
+INCLUDE_ASM(criAlphaDec_GetAlphaFramePointer);
+INCLUDE_ASM(criAlphaDec_ReleaseAlphaFramePointer);
+INCLUDE_ASM(criAlphaDec_SetSeekPosition);
+INCLUDE_ASM(criAlphaDec_SetNotifyFoundHeader);
+INCLUDE_ASM(criAlphaDec_SetProcessorMask);
+INCLUDE_ASM(criAlphaDec_SetDlgPara);
+INCLUDE_ASM(criAlphaDec_SetDecryptCallback);
+INCLUDE_ASM(criAlphaDec_SetGetElementaryDataCallback);
+INCLUDE_ASM(criAlphaDec_SetNotifyFoundSeekTable);
+INCLUDE_ASM(criAlphaDec_SetHeaderInfo);

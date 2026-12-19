@@ -1,62 +1,62 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_binder.h"
 
-INCLUDE_ASM(criFsBinder_CalcWorkSize); // int criFsBinder_CalcWorkSize(int, int)
-INCLUDE_ASM(criFsBinder_Initialize); // int criFsBinder_Initialize(int, int, void *, int)
-INCLUDE_ASM(criFsBinder_SetUserHeapFunc); // int criFsBinder_SetUserHeapFunc(void *, void *, void *)
-INCLUDE_ASM(criFsBinder_Finalize); // void criFsBinder_Finalize()
-INCLUDE_ASM(criFsBinder_CleanImplicitUnbindList); // int criFsBinder_CleanImplicitUnbindList()
-INCLUDE_ASM(criFsBinder_DestroyTree); // void criFsBinder_DestroyTree(__int64 *binder)
-INCLUDE_ASM(criFsBinder_UnbindAll); // void criFsBinder_UnbindAll()
-INCLUDE_ASM(criFsBinder_SetNumRootBinders); // void criFsBinder_SetNumRootBinders(int)
-INCLUDE_ASM(criFsBinder_Create); // int criFsBinder_Create(void **)
-INCLUDE_ASM(criFsBinder_Destroy); // int criFsBinder_Destroy(CriFsBinderHnObjTag *)
-INCLUDE_ASM(crifsbinder_BindCpkInternal); // int crifsbinder_BindCpkInternal(CriFsBinderHnObjTag *, CriFsBinderHnObjTag *, char *, void *, int, unsigned int *, int)
-INCLUDE_ASM(criFsBinder_CheckCpkType); // __int64 criFsBinder_CheckCpkType(__int64, _DWORD *)
-INCLUDE_ASM(criFsBinder_GetWorkSizeForBindFiles); // int criFsBinder_GetWorkSizeForBindFiles(CriFsBinderHnObjTag *, char *, int *)
-INCLUDE_ASM(criFsBinder_GetWorkSizeForBindFile); // int criFsBinder_GetWorkSizeForBindFile(CriFsBinderHnObjTag *, char *, int *)
-INCLUDE_ASM(criFsBinder_BindCpkInternal); // __int64 criFsBinder_BindCpkInternal(__int64, __int64, _BYTE *, char *, signed int, _DWORD *)
-INCLUDE_ASM(criFsBinder_BindDirectory); // int criFsBinder_BindDirectory(CriFsBinderHnObjTag *, CriFsBinderHnObjTag *, char *, void *, int, unsigned int *)
-INCLUDE_ASM(crifsbinder_SetupBinderSafe); // __int64 crifsbinder_SetupBinderSafe(__int64, __int64, __int64, __int64, __int64, CriFsBinderKind, int)
-INCLUDE_ASM(criFsBinder_GetStatus); // __int64 criFsBinder_GetStatus(unsigned int, int *)
-INCLUDE_ASM(criFsBinder_UpdateBinder); // __int64 criFsBinder_UpdateBinder(unsigned int, __int64)
-INCLUDE_ASM(criFsBinder_GetIoError); // __int64 criFsBinder_GetIoError(unsigned int, _DWORD *)
-INCLUDE_ASM(criFsBinder_Unbind); // int criFsBinder_Unbind(unsigned int)
-INCLUDE_ASM(criFsBinder_UnbindId); // __int64 criFsBinder_UnbindId(__int64 *binder, unsigned int id)
-INCLUDE_ASM(criFsBinder_UnbindAsync); // int criFsBinder_UnbindAsync(unsigned int)
-INCLUDE_ASM(criFsBinder_ProcessPending); // __int64 criFsBinder_ProcessPending(__int64)
-INCLUDE_ASM(criFsBinder_Find); // __int64 criFsBinder_Find(__int64, __int64, void **, _DWORD *)
-INCLUDE_ASM(criFsBinder_ResolvePath); // __int64 criFsBinder_ResolvePath(CriFsBinderHnObjTag *, const char *, int, __int64, _QWORD *, int *)
-INCLUDE_ASM(criFsBinder_GetStaticObj); // void *criFsBinder_GetStaticObj()
-INCLUDE_ASM(criFsBinder_FindById); // int criFsBinder_FindById(CriFsBinderHnObjTag *, int, void *, int *)
-INCLUDE_ASM(criFsBinder_GetFileSize); // int criFsBinder_GetFileSize(CriFsBinderHnObjTag *, char *, s64 *)
-INCLUDE_ASM(criFsBinder_GetFileSizeByPath); // __int64 criFsBinder_GetFileSizeByPath(char *path, _QWORD *size)
-INCLUDE_ASM(criFsBinder_GetHandle); // int criFsBinder_GetHandle(unsigned int, void **)
-INCLUDE_ASM(criFsBinder_GetContentsInfo); // __int64 criFsBinder_GetContentsInfo(__int64, _DWORD *)
-INCLUDE_ASM(crifsbinder_getContentsFileCrc32Common); // int crifsbinder_getContentsFileCrc32Common(CriFsBinderHnObjTag *, CriFsBinderCrc32CommonTag *, unsigned int *)
-INCLUDE_ASM(criFsBinder_GetFileCrc32); // __int64 criFsBinder_GetFileCrc32(unsigned int, __int64, unsigned int *)
-INCLUDE_ASM(criFsBinder_GetFileInfoByPath); // __int64 criFsBinder_GetFileInfoByPath(__int64, char *, __int64, char *, int, _DWORD *)
-INCLUDE_ASM(criFsBinder_FindFileInfo); // __int64 criFsBinder_FindFileInfo(CriFsBinderHnObjTag *, int, __int64, _DWORD *)
-INCLUDE_ASM(criFsBinder_IsCpkReady); // _QWORD *criFsBinder_IsCpkReady(void *)
-INCLUDE_ASM(criFsBinder_IsPrimaryCpkActive); // int criFsBinder_IsPrimaryCpkActive(unsigned int, int *)
-INCLUDE_ASM(criFsBinder_Alloc); // void *criFsBinder_Alloc(_CriMemoryAllocatorObj *allocator, unsigned int size)
-INCLUDE_ASM(criFsBinder_Free); // void criFsBinder_Free(_CriMemoryAllocatorObj *allocator, void *ptr)
-INCLUDE_ASM(criFsBinder_GetCpkFlag); // __int64 criFsBinder_GetCpkFlag(unsigned int)
-INCLUDE_ASM(criFsBinder_GetContentsFileInfoByIndexForInternal); // int criFsBinder_GetContentsFileInfoByIndexForInternal(int, int, void *, int)
-INCLUDE_ASM(criFsBinder_SetCrcCheckMasterSwitch); // int criFsBinder_SetCrcCheckMasterSwitch(int)
-INCLUDE_ASM(criFsBinder_GetWorkSizeForCpkIdAccessTable); // int criFsBinder_GetWorkSizeForCpkIdAccessTable(unsigned int, int, int *)
-INCLUDE_ASM(criFsBinder_GetStepsFromWorkSizeForCpkIdAccessTable); // int criFsBinder_GetStepsFromWorkSizeForCpkIdAccessTable(int, int)
-INCLUDE_ASM(criFsBinder_SetupCpkIdAccessTable); // int criFsBinder_SetupCpkIdAccessTable(unsigned int, int, void *, int)
-INCLUDE_ASM(criFsBinder_GetCpkId); // __int64 criFsBinder_GetCpkId(CriFsBinderHnObjTag *, const char *)
-INCLUDE_ASM(criFsBinder_Reset); // void criFsBinder_Reset(__int64 *binder)
-INCLUDE_ASM(crifsbinder_get); // __int64 crifsbinder_get(__int64)
-INCLUDE_ASM(crifsbinder_FinishAndDestroy); // __int64 crifsbinder_FinishAndDestroy(unsigned __int64)
-INCLUDE_ASM(crifsbinder_UpdateEntryStatus); // __int64 crifsbinder_UpdateEntryStatus(CriFsLoaderObjTag *, void **, char *, int *)
-INCLUDE_ASM(crifsbinder_ActivateTree); // __int64 crifsbinder_ActivateTree(unsigned __int64, unsigned int)
-INCLUDE_ASM(crifsbinder_ReleaseUnused); // __int64 crifsbinder_ReleaseUnused(__int64 *entry)
-INCLUDE_ASM(crifsbinder_RunEntryCallbacks); // __int64 crifsbinder_RunEntryCallbacks(unsigned __int64 *entry)
-INCLUDE_ASM(crifsbinder_MarkUnbound); // __int64 crifsbinder_MarkUnbound(unsigned __int64)
-INCLUDE_ASM(crifsbinder_ProcessPendingTree); // __int64 crifsbinder_ProcessPendingTree(__int64)
-INCLUDE_ASM(crifsbinder_findEntry); // int crifsbinder_findEntry(CriFsBinderHnObjTag *, CriFsFindArgTag *, void **, int *)
-INCLUDE_ASM(criFsBinder_FindEntryInNode); // __int64 criFsBinder_FindEntryInNode(__int64, __int64)
-INCLUDE_ASM(criFsBinder_FindEntryInTree); // __int64 criFsBinder_FindEntryInTree(__int64, __int64)
+INCLUDE_ASM(criFsBinder_CalcWorkSize);
+INCLUDE_ASM(criFsBinder_Initialize);
+INCLUDE_ASM(criFsBinder_SetUserHeapFunc);
+INCLUDE_ASM(criFsBinder_Finalize);
+INCLUDE_ASM(criFsBinder_CleanImplicitUnbindList);
+INCLUDE_ASM(criFsBinder_DestroyTree);
+INCLUDE_ASM(criFsBinder_UnbindAll);
+INCLUDE_ASM(criFsBinder_SetNumRootBinders);
+INCLUDE_ASM(criFsBinder_Create);
+INCLUDE_ASM(criFsBinder_Destroy);
+INCLUDE_ASM(crifsbinder_BindCpkInternal);
+INCLUDE_ASM(criFsBinder_CheckCpkType);
+INCLUDE_ASM(criFsBinder_GetWorkSizeForBindFiles);
+INCLUDE_ASM(criFsBinder_GetWorkSizeForBindFile);
+INCLUDE_ASM(criFsBinder_BindCpkInternal);
+INCLUDE_ASM(criFsBinder_BindDirectory);
+INCLUDE_ASM(crifsbinder_SetupBinderSafe);
+INCLUDE_ASM(criFsBinder_GetStatus);
+INCLUDE_ASM(criFsBinder_UpdateBinder);
+INCLUDE_ASM(criFsBinder_GetIoError);
+INCLUDE_ASM(criFsBinder_Unbind);
+INCLUDE_ASM(criFsBinder_UnbindId);
+INCLUDE_ASM(criFsBinder_UnbindAsync);
+INCLUDE_ASM(criFsBinder_ProcessPending);
+INCLUDE_ASM(criFsBinder_Find);
+INCLUDE_ASM(criFsBinder_ResolvePath);
+INCLUDE_ASM(criFsBinder_GetStaticObj);
+INCLUDE_ASM(criFsBinder_FindById);
+INCLUDE_ASM(criFsBinder_GetFileSize);
+INCLUDE_ASM(criFsBinder_GetFileSizeByPath);
+INCLUDE_ASM(criFsBinder_GetHandle);
+INCLUDE_ASM(criFsBinder_GetContentsInfo);
+INCLUDE_ASM(crifsbinder_getContentsFileCrc32Common);
+INCLUDE_ASM(criFsBinder_GetFileCrc32);
+INCLUDE_ASM(criFsBinder_GetFileInfoByPath);
+INCLUDE_ASM(criFsBinder_FindFileInfo);
+INCLUDE_ASM(criFsBinder_IsCpkReady);
+INCLUDE_ASM(criFsBinder_IsPrimaryCpkActive);
+INCLUDE_ASM(criFsBinder_Alloc);
+INCLUDE_ASM(criFsBinder_Free);
+INCLUDE_ASM(criFsBinder_GetCpkFlag);
+INCLUDE_ASM(criFsBinder_GetContentsFileInfoByIndexForInternal);
+INCLUDE_ASM(criFsBinder_SetCrcCheckMasterSwitch);
+INCLUDE_ASM(criFsBinder_GetWorkSizeForCpkIdAccessTable);
+INCLUDE_ASM(criFsBinder_GetStepsFromWorkSizeForCpkIdAccessTable);
+INCLUDE_ASM(criFsBinder_SetupCpkIdAccessTable);
+INCLUDE_ASM(criFsBinder_GetCpkId);
+INCLUDE_ASM(criFsBinder_Reset);
+INCLUDE_ASM(crifsbinder_get);
+INCLUDE_ASM(crifsbinder_FinishAndDestroy);
+INCLUDE_ASM(crifsbinder_UpdateEntryStatus);
+INCLUDE_ASM(crifsbinder_ActivateTree);
+INCLUDE_ASM(crifsbinder_ReleaseUnused);
+INCLUDE_ASM(crifsbinder_RunEntryCallbacks);
+INCLUDE_ASM(crifsbinder_MarkUnbound);
+INCLUDE_ASM(crifsbinder_ProcessPendingTree);
+INCLUDE_ASM(crifsbinder_findEntry);
+INCLUDE_ASM(criFsBinder_FindEntryInNode);
+INCLUDE_ASM(criFsBinder_FindEntryInTree);

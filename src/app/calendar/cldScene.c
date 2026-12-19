@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "app/calendar/cldScene.h"
 
-INCLUDE_ASM(cldSceneUpdate); // __int64 cldSceneUpdate(__int64 a1, fldPanelAssistResrcHandle *)
-INCLUDE_ASM(cldShootingStarUpdate); // void cldShootingStarUpdate(cldShootingStarSet *, float, float, float)
-INCLUDE_ASM(cldSceneEffectProc); // void cldSceneEffectProc(cldSceneWork *)
-INCLUDE_ASM(cldSceneDrawPanels); // void cldSceneDrawPanels(cldSceneWork *)
-INCLUDE_ASM(cldCloudUpdateAll); // void cldCloudUpdateAll(cldSceneWork *)
-INCLUDE_ASM(cldSceneUpdateScroll); // void cldSceneUpdateScroll(cldSceneWork *)
-INCLUDE_ASM(cldSceneUpdateFadeColor); // void cldSceneUpdateFadeColor(cldSceneWork *)
-INCLUDE_ASM(cldSceneDrawNumber); // __int64 cldSceneDrawNumber(__int64 a1)
-INCLUDE_ASM(cldSceneDrawSpinner); // void cldSceneDrawSpinner(cldSceneWork *)
-INCLUDE_ASM(cldSceneDrawNumberFrames); // void cldSceneDrawNumberFrames(cldSceneWork *)
-INCLUDE_ASM(cldSparkleSpawn); // __int64 cldSparkleSpawn(cldSparkleEntry *, unsigned __int16, __int16, float, float, float)
-INCLUDE_ASM(cldPanelAnimFadeIn); // utlListNodeWork_s *cldPanelAnimFadeIn(utlListNodeWork_s *)
-INCLUDE_ASM(cldSparkleUpdate); // void cldSparkleUpdate(cldSceneWork *, float *, unsigned int)
-INCLUDE_ASM(cldFlashDraw); // void cldFlashDraw(cldFlashState *)
-INCLUDE_ASM(cldSparkleAnimDraw); // void cldSparkleAnimDraw(cldSparkleDrawState *, int, __int64)
-INCLUDE_ASM(cldCloudPieceUpdate); // __int64 cldCloudPieceUpdate(cldCloudScene *, float *, int, char)
-INCLUDE_ASM(cldCloudLargePieceUpdate); // void cldCloudLargePieceUpdate(cldSceneWork *, float *, int, int)
-INCLUDE_ASM(cldNumberDraw); // void cldNumberDraw(cldSceneWork *, cldNumberSlot *, cldNumberFrame *, unsigned __int8, char)
-INCLUDE_ASM(cldShootingStarDraw); // __int64 cldShootingStarDraw(__int64, void *, __int64)
-INCLUDE_ASM(cldSpriteTableFreeAnimHandles); // void cldSpriteTableFreeAnimHandles(cldSpriteTable *)
-INCLUDE_ASM(cldFreeSpriteSlotList); // void cldFreeSpriteSlotList(cldSpriteSlotList *)
-INCLUDE_ASM(cldFreeSpriteSlotListEx); // void cldFreeSpriteSlotListEx(cldSpriteSlotListEx *)
-INCLUDE_ASM(cldSpriteTableBFreeAnimHandles); // void cldSpriteTableBFreeAnimHandles(cldSpriteTableB *)
-INCLUDE_ASM(cldHigawariCalcCellPositions); // __int64 cldHigawariCalcCellPositions(float *pOutX, float *pOutY, fldModelInfo *pInfo, float scrollX, float scrollY)
-INCLUDE_ASM(cldHigawariUpdateDayCells); // void cldHigawariUpdateDayCells(cldHigawariWork *)
-INCLUDE_ASM(cldSceneDraw); // void cldSceneDraw(__int64, cldSceneDrawTaskParam *)
+INCLUDE_ASM(cldSceneUpdate);
+INCLUDE_ASM(cldShootingStarUpdate);
+INCLUDE_ASM(cldSceneEffectProc);
+INCLUDE_ASM(cldSceneDrawPanels);
+INCLUDE_ASM(cldCloudUpdateAll);
+INCLUDE_ASM(cldSceneUpdateScroll);
+INCLUDE_ASM(cldSceneUpdateFadeColor);
+INCLUDE_ASM(cldSceneDrawNumber);
+INCLUDE_ASM(cldSceneDrawSpinner);
+INCLUDE_ASM(cldSceneDrawNumberFrames);
+INCLUDE_ASM(cldSparkleSpawn);
+INCLUDE_ASM(cldPanelAnimFadeIn);
+INCLUDE_ASM(cldSparkleUpdate);
+INCLUDE_ASM(cldFlashDraw);
+INCLUDE_ASM(cldSparkleAnimDraw);
+INCLUDE_ASM(cldCloudPieceUpdate);
+INCLUDE_ASM(cldCloudLargePieceUpdate);
+INCLUDE_ASM(cldNumberDraw);
+INCLUDE_ASM(cldShootingStarDraw);
+INCLUDE_ASM(cldSpriteTableFreeAnimHandles);
+INCLUDE_ASM(cldFreeSpriteSlotList);
+INCLUDE_ASM(cldFreeSpriteSlotListEx);
+INCLUDE_ASM(cldSpriteTableBFreeAnimHandles);
+INCLUDE_ASM(cldHigawariCalcCellPositions);
+INCLUDE_ASM(cldHigawariUpdateDayCells);
+INCLUDE_ASM(cldSceneDraw);

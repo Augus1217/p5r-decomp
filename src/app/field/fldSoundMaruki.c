@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/field/fldSoundMaruki.h"
 
-INCLUDE_ASM(fldSoundPoll); // __int64 fldSoundPoll(fldSoundHolder *)
-INCLUDE_ASM(fldSoundHolderFree); // void fldSoundHolderFree(fldSoundHolderOwner *)
-INCLUDE_ASM(fldDrawScreenRect); // __int64 fldDrawScreenRect(__int64, fldFadeScreen *)
-INCLUDE_ASM(fldGetTaskSize); // __int64 fldGetTaskSize()
-INCLUDE_ASM(fldCaptureScreenTexture); // void fldCaptureScreenTexture(fldScreenCapture *, long double)
-INCLUDE_ASM(fldAddDrawPacket); // _QWORD *fldAddDrawPacket(fldDrawPacketTask *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldDrawCapturedScreen); // __int64 fldDrawCapturedScreen(__int64, fldDrawCapturedPacket *)
-INCLUDE_ASM(fldMarukiWipeLoad); // _DWORD *fldMarukiWipeLoad(fldMarukiWipe *, long double)
-INCLUDE_ASM(fldMarukiWipeUpdate); // __int64 fldMarukiWipeUpdate(fldMarukiWipeRun *)
-INCLUDE_ASM(fldNoop_3); // void fldNoop_3()
-INCLUDE_ASM(fldIsTaskActive); // bool fldIsTaskActive(fldTaskActiveState *)
-INCLUDE_ASM(fldMarukiWipeFree); // void fldMarukiWipeFree(fldMarukiWipeRes *)
-INCLUDE_ASM(fldIsPhaseAdvanced); // bool fldIsPhaseAdvanced(fldTaskPhase *)
-INCLUDE_ASM(fldPanelTwinSceneInit); // void fldPanelTwinSceneInit(fldPanelTwinSceneWork *)
-INCLUDE_ASM(fldIntroUiInit); // utlListNodeWork_s *fldIntroUiInit(fldIntroUiState *)
-INCLUDE_ASM(fldSoundPlayerUpdate); // __int64 fldSoundPlayerUpdate(gfdTask *a1)
-INCLUDE_ASM(fldSoundPlayerDestroy); // __int64 fldSoundPlayerDestroy(gfdTask *)
+INCLUDE_ASM(fldSoundPoll);
+INCLUDE_ASM(fldSoundHolderFree);
+INCLUDE_ASM(fldDrawScreenRect);
+INCLUDE_ASM(fldGetTaskSize);
+INCLUDE_ASM(fldCaptureScreenTexture);
+INCLUDE_ASM(fldAddDrawPacket);
+INCLUDE_ASM(fldDrawCapturedScreen);
+INCLUDE_ASM(fldMarukiWipeLoad);
+INCLUDE_ASM(fldMarukiWipeUpdate);
+INCLUDE_ASM(fldNoop_3);
+INCLUDE_ASM(fldIsTaskActive);
+INCLUDE_ASM(fldMarukiWipeFree);
+INCLUDE_ASM(fldIsPhaseAdvanced);
+INCLUDE_ASM(fldPanelTwinSceneInit);
+INCLUDE_ASM(fldIntroUiInit);
+INCLUDE_ASM(fldSoundPlayerUpdate);
+INCLUDE_ASM(fldSoundPlayerDestroy);

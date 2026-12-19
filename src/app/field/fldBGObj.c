@@ -1,116 +1,116 @@
 #include "include_asm.h"
 #include "app/field/fldBGObj.h"
 
-INCLUDE_ASM(fldBGObjCtrlInit); // void fldBGObjCtrlInit(fldBGObjInitArg *)
-INCLUDE_ASM(fldBGObjReleaseRes); // void fldBGObjReleaseRes(fldBGObjResHolder *)
-INCLUDE_ASM(fldBGObjCtrlRelease); // __int64 fldBGObjCtrlRelease(fldBGObjCtrl_t *ctrl)
-INCLUDE_ASM(fldBGObjCtrlTaskUpdate); // __int64 fldBGObjCtrlTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(fldBGObjCtrlUpdate); // void fldBGObjCtrlUpdate(void *a1, float a2)
-INCLUDE_ASM(fldBGObjUpdateMain); // __int64 fldBGObjUpdateMain(gfdTask *, long double)
-INCLUDE_ASM(fldBGObjUpdateSlide); // void fldBGObjUpdateSlide(__int64 a1, __int64 a2, float a3)
-INCLUDE_ASM(searchLightUpdate); // __int64 searchLightUpdate(fldBGObjBase *, long double a2)
-INCLUDE_ASM(fldBGObjCtrlPostUpdate); // void fldBGObjCtrlPostUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldBGObjDoorOpenStart); // fldBGObjDoorOpenStart_ret_t *fldBGObjDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
-INCLUDE_ASM(fldBGObjDoorNotOpenStart); // fldBGObjDoorNotOpenStart_ret_t *fldBGObjDoorNotOpenStart(gfdTask *a1, appResrcUnit *a2)
-INCLUDE_ASM(fldBGObjDoorOpenFadeStart); // fldBGObjDoorOpenFadeStart_ret_t *fldBGObjDoorOpenFadeStart(gfdTask *a1, appResrcUnit *a2)
-INCLUDE_ASM(fldBGObjGetDoorFlag); // __int64 fldBGObjGetDoorFlag(fldBGObjDoorWork *)
-INCLUDE_ASM(fldBGObjSetDoorOpened); // void fldBGObjSetDoorOpened(gfdTask *id, unsigned int uid)
-INCLUDE_ASM(fldBGObjSetDoorClose); // void fldBGObjSetDoorClose(gfdTask *id, unsigned int uid)
-INCLUDE_ASM(fldBGObjSearchUpdate); // __int64 fldBGObjSearchUpdate(gfdTask *)
-INCLUDE_ASM(fldBGObjSetHitFlag); // __int64 fldBGObjSetHitFlag(gfdTask *result, int a2, char a3)
-INCLUDE_ASM(fldBGObjCheckHitEnable); // bool fldBGObjCheckHitEnable(gfdTask *a1, int a2)
-INCLUDE_ASM(fldBGObjCheckDoorSelect); // __int64 fldBGObjCheckDoorSelect(appResrcUnit *, appResrcUnit *, _QWORD)
-INCLUDE_ASM(fldBGObjOrdDoorOpenStart); // fldBGObjOrdDoorOpenStart_ret_t *fldBGObjOrdDoorOpenStart(gfdTask *a1, appResrcUnit *a2)
-INCLUDE_ASM(fldBGObjStartDoorOpenArg); // fldBGObj_A6F310_ret_t *fldBGObjStartDoorOpenArg(gfdTask *a1, __int64 a2, __int16 a3, __int16 a4)
-INCLUDE_ASM(fldBGObjStartDoorOpen); // fldBGObj_A6F420_ret_t *fldBGObjStartDoorOpen(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjStartDoorOpenImd); // fldBGObj_A6F500_ret_t *fldBGObjStartDoorOpenImd(gfdTask *a1)
-INCLUDE_ASM(fldBGObjIsFixedKind); // bool fldBGObjIsFixedKind(_QWORD *id)
-INCLUDE_ASM(fldBGObjSelectTBoxItem); // __int64 fldBGObjSelectTBoxItem(fldBGObjTBoxInfo *)
-INCLUDE_ASM(fldBGObjTBoxOpenStart); // gfdTask *fldBGObjTBoxOpenStart(gfdTask *id, appResrcUnit *pRes)
-INCLUDE_ASM(fldBGObjStartTBoxOpen); // gfdTask *fldBGObjStartTBoxOpen(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjStartTBoxOpenSub); // gfdTask *fldBGObjStartTBoxOpenSub(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjStartTBoxOpenAlt); // gfdTask *fldBGObjStartTBoxOpenAlt(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjTBoxUpdateResult); // __int64 fldBGObjTBoxUpdateResult(gfdTask *a1)
-INCLUDE_ASM(fldBGObjTBoxGet); // __int64 fldBGObjTBoxGet(fldBGObjTBoxWork *, fldBGObjTBoxInfo *)
-INCLUDE_ASM(fldBGObjSchItemGet); // __n128 fldBGObjSchItemGet(gfdTask *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldBGObjSetTBoxItem); // void fldBGObjSetTBoxItem(fldLocalMapWork *, fldBGObjTBoxInfo *, unsigned int, unsigned __int16, char)
-INCLUDE_ASM(fldBGObjSchRollItems); // __int64 fldBGObjSchRollItems(gfdTask *a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned int a5)
-INCLUDE_ASM(fldBGObjGetSchObjEnemy); // __int64 fldBGObjGetSchObjEnemy(gfdTask *a1, fldBGObjSchResult *)
-INCLUDE_ASM(fldBGObjSetSchParam); // void fldBGObjSetSchParam(__int64, fldBGObjSchSetupArg *, __int16, int, _DWORD *)
-INCLUDE_ASM(fldBGObjGetSchObjCoin); // __int64 fldBGObjGetSchObjCoin(gfdTask *a1, _DWORD *a2)
-INCLUDE_ASM(fldBGObjGetSchFixItem); // unsigned __int16 *fldBGObjGetSchFixItem(fldBGObjFixItem *, unsigned int)
-INCLUDE_ASM(fldBGObjSetFixItem); // void fldBGObjSetFixItem(fldBGObjFixItem *, unsigned __int16, int, char)
-INCLUDE_ASM(fldBGObjIsTBox); // bool fldBGObjIsTBox(_QWORD *obj)
-INCLUDE_ASM(fldBGObjCalcDoorPose); // __int64 fldBGObjCalcDoorPose(gfdTask *, appResrcUnit *, _VmathVector3 *, float *, char)
-INCLUDE_ASM(fldBGObjFridgeOpenStart); // void fldBGObjFridgeOpenStart(gfdTask *id, appResrcUnit *pRes)
-INCLUDE_ASM(fldBGObjFridgeUpdate); // __int64 fldBGObjFridgeUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldBGObjFridgeShutdown); // void fldBGObjFridgeShutdown(gfdTask *id)
-INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd); // __int64 fldBGObjFridgeCheckOpenEnd(gfdTask *a1)
-INCLUDE_ASM(fldBGObjFridgeCloseStart); // __int64 fldBGObjFridgeCloseStart(gfdTask *a1, char a2)
-INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd); // __int64 fldBGObjFridgeCheckCloseEnd(gfdTask *a1)
-INCLUDE_ASM(fldBGObjFridgeGetResClone); // fldBGObj_A71F80_ret_t *fldBGObjFridgeGetResClone(gfdTask *a1)
-INCLUDE_ASM(fldBGObjButtonPushStart); // gfdTask *fldBGObjButtonPushStart(gfdTask *, appResrcUnit *)
-INCLUDE_ASM(fldBGObjSwitchOffStart); // gfdTask *fldBGObjSwitchOffStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjSwitchFailureStart); // gfdTask *fldBGObjSwitchFailureStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjElevatorStart); // gfdTask *fldBGObjElevatorStart(gfdTask *a1, __int64 a2, int a3)
-INCLUDE_ASM(fldBGObjOverturnTagStart); // gfdTask *fldBGObjOverturnTagStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjBreakWallStart); // gfdTask *fldBGObjBreakWallStart(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldBGObjStateUpdate); // __int64 fldBGObjStateUpdate(gfdTask *a1)
-INCLUDE_ASM(fldBGObjCtrlRelease_0); // __int64 fldBGObjCtrlRelease_0(gfdTask *)
-INCLUDE_ASM(fldBGObjCheckHit); // __int64 fldBGObjCheckHit(gfdTask *)
-INCLUDE_ASM(fldBGObjPitfallStart); // __int64 fldBGObjPitfallStart(gfdTask *, sub_FB7E00_ret_t_8_t *arg)
-INCLUDE_ASM(fldBGObjPitfallUpdate); // __int64 fldBGObjPitfallUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldBGObjFreeWorkData); // __int64 fldBGObjFreeWorkData(gfdTask *)
-INCLUDE_ASM(fldBGObjSirenEnvAnimStart); // fldBgObj *fldBGObjSirenEnvAnimStart(gfdTask *, appResrcUnit *)
-INCLUDE_ASM(fldBGObjSirenEnvAnimUpdate); // __int64 fldBGObjSirenEnvAnimUpdate(gfdTask *a1)
-INCLUDE_ASM(fldBGObjSirenEnvAnimRelease); // __int64 fldBGObjSirenEnvAnimRelease(gfdTask *)
-INCLUDE_ASM(fldMainSetResrcFlagBit); // void fldMainSetResrcFlagBit(gfdTask *task, bool flag)
-INCLUDE_ASM(fldBGObjSetEnvReq); // __int64 fldBGObjSetEnvReq(gfdTask *)
-INCLUDE_ASM(fldBGObjCollectFlagged); // __int64 fldBGObjCollectFlagged(gfdTask *)
-INCLUDE_ASM(fldBGObjUpdateSound); // __int64 fldBGObjUpdateSound(fldBGObjSoundCtx *, _VmathVector3 *)
-INCLUDE_ASM(fldBGObjAnimApplyList); // unsigned __int64 fldBGObjAnimApplyList(fldBGObjAnimTask *)
-INCLUDE_ASM(fldBGObjAnimSetFirst); // __int64 fldBGObjAnimSetFirst()
-INCLUDE_ASM(fldBGObjSetFlagBit); // void fldBGObjSetFlagBit(fldBGObjRef *, char)
-INCLUDE_ASM(fldBGObjGetFlagBit); // __int64 fldBGObjGetFlagBit(fldBGObjRef *, char)
-INCLUDE_ASM(fldBGObjRareSmnCtrl); // __int64 fldBGObjRareSmnCtrl(gfdTask *a1, int *a2)
-INCLUDE_ASM(fldBGObjPanelSE); // __int64 fldBGObjPanelSE(gfdTask *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldBGObjNoticeCheck); // __int64 fldBGObjNoticeCheck(gfdTask *a1, _DWORD *a2)
-INCLUDE_ASM(fldBGObjReqSearchObject); // __int64 fldBGObjReqSearchObject(gfdTask *result, char a2)
-INCLUDE_ASM(fldBGObjIsActive); // __int64 fldBGObjIsActive(fldBGObjCtx *)
-INCLUDE_ASM(fldBGObjReqSearchObjectUID); // void fldBGObjReqSearchObjectUID(gfdTask *id, unsigned __int16 uid, char flag)
-INCLUDE_ASM(fldBGObjGetSearchRatio); // float fldBGObjGetSearchRatio(gfdTask *a1)
-INCLUDE_ASM(clearCPosIcon); // __int64 clearCPosIcon(fldBGObjBase *)
-INCLUDE_ASM(fldBGObjUpdate); // __int64 fldBGObjUpdate(gfdTask *a1)
-INCLUDE_ASM(fldBGObjSetWireTarget); // __int64 fldBGObjSetWireTarget(gfdTask *result, char a2)
-INCLUDE_ASM(fldBGObjGetMaxSlotValue); // __int64 fldBGObjGetMaxSlotValue(gfdTask *a1)
-INCLUDE_ASM(fldBGObjCheckGimmickCameraEnable); // __int64 fldBGObjCheckGimmickCameraEnable(__int64 obj)
-INCLUDE_ASM(fldBGObjSetGimmickCameraEnable); // void fldBGObjSetGimmickCameraEnable(appResrcFieldObj3 *pObj, bool enable)
-INCLUDE_ASM(fldBGObjAddHitIcon); // __int64 fldBGObjAddHitIcon(gfdTask *result, __int16 a2, __int16 a3, __int16 a4)
-INCLUDE_ASM(fldBGObjSetCPosIcon); // __int64 fldBGObjSetCPosIcon(gfdTask *result, unsigned __int16 a2, char a3, float a4)
-INCLUDE_ASM(fldBGObjSetDoorHitType); // __int64 fldBGObjSetDoorHitType(gfdTask *result, unsigned __int16 a2, unsigned __int16 a3, unsigned __int16 a4, unsigned __int16 a5, unsigned __int16 a6)
-INCLUDE_ASM(fldBGObjGetDoorInfo); // __int64 fldBGObjGetDoorInfo(gfdTask *, unsigned __int16, _VmathVector3 *, _WORD *, _WORD *)
-INCLUDE_ASM(fldBGObjCheckBackSide); // char fldBGObjCheckBackSide(appResrcUnit *pRes, _VmathVector3 *pPos)
-INCLUDE_ASM(fldBGObjAddGmkCameraUid); // __int64 fldBGObjAddGmkCameraUid(gfdTask *result, __int16 a2)
-INCLUDE_ASM(fldBGObjHasGmkCameraUid); // __int64 fldBGObjHasGmkCameraUid(gfdTask *a1, unsigned __int16 a2)
-INCLUDE_ASM(fldBGObjCheckSetFlag); // __int64 fldBGObjCheckSetFlag(gfdTask *)
-INCLUDE_ASM(fldBGObjRecordFind); // void *fldBGObjRecordFind(unsigned int group, unsigned __int16 kind, unsigned int id, unsigned int *pCount)
-INCLUDE_ASM(fldBGObjSetSoundPause); // __int64 fldBGObjSetSoundPause(gfdTask *a1, char a2)
-INCLUDE_ASM(fldBGObjSetupSound); // void fldBGObjSetupSound(fldBGObjSound *sound, appResrcUnit *unit, int bank, __int16 soundId, int slot)
-INCLUDE_ASM(fldBGObjMeshUpdateColor); // __int64 fldBGObjMeshUpdateColor(gfdMesh *, fldBGObjMeshColorParam *)
-INCLUDE_ASM(fldBGObjUpdate_0); // gfdTask *fldBGObjUpdate_0(fldMainWork_t *a1, long double a2, long double a3)
-INCLUDE_ASM(fldBGObjGetSearchRatio_0); // long double fldBGObjGetSearchRatio_0(fldBGObjMainWorkView *, appResrcUnit *)
-INCLUDE_ASM(fldBGObjCalcCameraView); // void fldBGObjCalcCameraView(__int64 a1, __int64 a2)
-INCLUDE_ASM(gfdMatrix4Inverse_0); // __int64 gfdMatrix4Inverse_0(_VmathMatrix4 *, _VmathMatrix4 *)
-INCLUDE_ASM(fldBGObjInsertSearchPath); // void fldBGObjInsertSearchPath(fldMainWork_t *, fldBGObjSearchPathList *, fldBGObjIntVec3 *, fldBGObjIntVec3 *, int, float)
-INCLUDE_ASM(fldBGObjUpdateSoundPos); // appResrcUnit *fldBGObjUpdateSoundPos(appResrcUnit *sound)
-INCLUDE_ASM(fldBGObjUpdateSearchColor); // void fldBGObjUpdateSearchColor(gfdNode *, fldCollisHitPoint *, fldBGObjSearchArea *, unsigned int, long double)
-INCLUDE_ASM(fldBGObjDoorOpenUpdate); // __int64 fldBGObjDoorOpenUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldBGObjDoorOpenShutdown); // void fldBGObjDoorOpenShutdown(gfdTask *id)
-INCLUDE_ASM(fldBGObjTBoxOpenUpdate); // __int64 fldBGObjTBoxOpenUpdate(gfdTask *a1, long double q0_0)
-INCLUDE_ASM(fldBGObjTBoxOpenShutdown); // void fldBGObjTBoxOpenShutdown(gfdTask *id)
-INCLUDE_ASM(fldBGObjTBoxGiveItems); // void fldBGObjTBoxGiveItems(fldBGObjTBoxOpenWork *)
-INCLUDE_ASM(setTBoxCutCamera); // __int64 setTBoxCutCamera(appResrcUnit *, _QWORD, long double)
-INCLUDE_ASM(fldBGObjButtonPushUpdate); // __int64 fldBGObjButtonPushUpdate(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(fldUnitRestoreUpdate); // __int64 fldUnitRestoreUpdate(gfdTask *)
-INCLUDE_ASM(fldMainSummonTask); // __int64 fldMainSummonTask(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldUnitRestoreFree); // __int64 fldUnitRestoreFree(gfdTask *)
+INCLUDE_ASM(fldBGObjCtrlInit);
+INCLUDE_ASM(fldBGObjReleaseRes);
+INCLUDE_ASM(fldBGObjCtrlRelease);
+INCLUDE_ASM(fldBGObjCtrlTaskUpdate);
+INCLUDE_ASM(fldBGObjCtrlUpdate);
+INCLUDE_ASM(fldBGObjUpdateMain);
+INCLUDE_ASM(fldBGObjUpdateSlide);
+INCLUDE_ASM(searchLightUpdate);
+INCLUDE_ASM(fldBGObjCtrlPostUpdate);
+INCLUDE_ASM(fldBGObjDoorOpenStart);
+INCLUDE_ASM(fldBGObjDoorNotOpenStart);
+INCLUDE_ASM(fldBGObjDoorOpenFadeStart);
+INCLUDE_ASM(fldBGObjGetDoorFlag);
+INCLUDE_ASM(fldBGObjSetDoorOpened);
+INCLUDE_ASM(fldBGObjSetDoorClose);
+INCLUDE_ASM(fldBGObjSearchUpdate);
+INCLUDE_ASM(fldBGObjSetHitFlag);
+INCLUDE_ASM(fldBGObjCheckHitEnable);
+INCLUDE_ASM(fldBGObjCheckDoorSelect);
+INCLUDE_ASM(fldBGObjOrdDoorOpenStart);
+INCLUDE_ASM(fldBGObjStartDoorOpenArg);
+INCLUDE_ASM(fldBGObjStartDoorOpen);
+INCLUDE_ASM(fldBGObjStartDoorOpenImd);
+INCLUDE_ASM(fldBGObjIsFixedKind);
+INCLUDE_ASM(fldBGObjSelectTBoxItem);
+INCLUDE_ASM(fldBGObjTBoxOpenStart);
+INCLUDE_ASM(fldBGObjStartTBoxOpen);
+INCLUDE_ASM(fldBGObjStartTBoxOpenSub);
+INCLUDE_ASM(fldBGObjStartTBoxOpenAlt);
+INCLUDE_ASM(fldBGObjTBoxUpdateResult);
+INCLUDE_ASM(fldBGObjTBoxGet);
+INCLUDE_ASM(fldBGObjSchItemGet);
+INCLUDE_ASM(fldBGObjSetTBoxItem);
+INCLUDE_ASM(fldBGObjSchRollItems);
+INCLUDE_ASM(fldBGObjGetSchObjEnemy);
+INCLUDE_ASM(fldBGObjSetSchParam);
+INCLUDE_ASM(fldBGObjGetSchObjCoin);
+INCLUDE_ASM(fldBGObjGetSchFixItem);
+INCLUDE_ASM(fldBGObjSetFixItem);
+INCLUDE_ASM(fldBGObjIsTBox);
+INCLUDE_ASM(fldBGObjCalcDoorPose);
+INCLUDE_ASM(fldBGObjFridgeOpenStart);
+INCLUDE_ASM(fldBGObjFridgeUpdate);
+INCLUDE_ASM(fldBGObjFridgeShutdown);
+INCLUDE_ASM(fldBGObjFridgeCheckOpenEnd);
+INCLUDE_ASM(fldBGObjFridgeCloseStart);
+INCLUDE_ASM(fldBGObjFridgeCheckCloseEnd);
+INCLUDE_ASM(fldBGObjFridgeGetResClone);
+INCLUDE_ASM(fldBGObjButtonPushStart);
+INCLUDE_ASM(fldBGObjSwitchOffStart);
+INCLUDE_ASM(fldBGObjSwitchFailureStart);
+INCLUDE_ASM(fldBGObjElevatorStart);
+INCLUDE_ASM(fldBGObjOverturnTagStart);
+INCLUDE_ASM(fldBGObjBreakWallStart);
+INCLUDE_ASM(fldBGObjStateUpdate);
+INCLUDE_ASM(fldBGObjCtrlRelease_0);
+INCLUDE_ASM(fldBGObjCheckHit);
+INCLUDE_ASM(fldBGObjPitfallStart);
+INCLUDE_ASM(fldBGObjPitfallUpdate);
+INCLUDE_ASM(fldBGObjFreeWorkData);
+INCLUDE_ASM(fldBGObjSirenEnvAnimStart);
+INCLUDE_ASM(fldBGObjSirenEnvAnimUpdate);
+INCLUDE_ASM(fldBGObjSirenEnvAnimRelease);
+INCLUDE_ASM(fldMainSetResrcFlagBit);
+INCLUDE_ASM(fldBGObjSetEnvReq);
+INCLUDE_ASM(fldBGObjCollectFlagged);
+INCLUDE_ASM(fldBGObjUpdateSound);
+INCLUDE_ASM(fldBGObjAnimApplyList);
+INCLUDE_ASM(fldBGObjAnimSetFirst);
+INCLUDE_ASM(fldBGObjSetFlagBit);
+INCLUDE_ASM(fldBGObjGetFlagBit);
+INCLUDE_ASM(fldBGObjRareSmnCtrl);
+INCLUDE_ASM(fldBGObjPanelSE);
+INCLUDE_ASM(fldBGObjNoticeCheck);
+INCLUDE_ASM(fldBGObjReqSearchObject);
+INCLUDE_ASM(fldBGObjIsActive);
+INCLUDE_ASM(fldBGObjReqSearchObjectUID);
+INCLUDE_ASM(fldBGObjGetSearchRatio);
+INCLUDE_ASM(clearCPosIcon);
+INCLUDE_ASM(fldBGObjUpdate);
+INCLUDE_ASM(fldBGObjSetWireTarget);
+INCLUDE_ASM(fldBGObjGetMaxSlotValue);
+INCLUDE_ASM(fldBGObjCheckGimmickCameraEnable);
+INCLUDE_ASM(fldBGObjSetGimmickCameraEnable);
+INCLUDE_ASM(fldBGObjAddHitIcon);
+INCLUDE_ASM(fldBGObjSetCPosIcon);
+INCLUDE_ASM(fldBGObjSetDoorHitType);
+INCLUDE_ASM(fldBGObjGetDoorInfo);
+INCLUDE_ASM(fldBGObjCheckBackSide);
+INCLUDE_ASM(fldBGObjAddGmkCameraUid);
+INCLUDE_ASM(fldBGObjHasGmkCameraUid);
+INCLUDE_ASM(fldBGObjCheckSetFlag);
+INCLUDE_ASM(fldBGObjRecordFind);
+INCLUDE_ASM(fldBGObjSetSoundPause);
+INCLUDE_ASM(fldBGObjSetupSound);
+INCLUDE_ASM(fldBGObjMeshUpdateColor);
+INCLUDE_ASM(fldBGObjUpdate_0);
+INCLUDE_ASM(fldBGObjGetSearchRatio_0);
+INCLUDE_ASM(fldBGObjCalcCameraView);
+INCLUDE_ASM(gfdMatrix4Inverse_0);
+INCLUDE_ASM(fldBGObjInsertSearchPath);
+INCLUDE_ASM(fldBGObjUpdateSoundPos);
+INCLUDE_ASM(fldBGObjUpdateSearchColor);
+INCLUDE_ASM(fldBGObjDoorOpenUpdate);
+INCLUDE_ASM(fldBGObjDoorOpenShutdown);
+INCLUDE_ASM(fldBGObjTBoxOpenUpdate);
+INCLUDE_ASM(fldBGObjTBoxOpenShutdown);
+INCLUDE_ASM(fldBGObjTBoxGiveItems);
+INCLUDE_ASM(setTBoxCutCamera);
+INCLUDE_ASM(fldBGObjButtonPushUpdate);
+INCLUDE_ASM(fldUnitRestoreUpdate);
+INCLUDE_ASM(fldMainSummonTask);
+INCLUDE_ASM(fldUnitRestoreFree);

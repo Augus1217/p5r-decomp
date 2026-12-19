@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/field/debug/fldPrimitive.h"
 
-INCLUDE_ASM(fldPrimDrawQuad); // void fldPrimDrawQuad(__int64, gfdTexture *, float, float, float, float, float, float, float, float, __int64, __int64, __int64, __int64, __int64, __int64, float)
-INCLUDE_ASM(fldPrimDrawTexQuad); // void fldPrimDrawTexQuad(__int64, gfdTexture *, float, float, float, float, float, float, float, float, __int64, __int64, __int64, __int64, __int64, __int64, int, int, int, int)
-INCLUDE_ASM(fldNetCaptureStart); // void fldNetCaptureStart(fldNetCapture *, float, float)
-INCLUDE_ASM(fldTextureRelease); // void fldTextureRelease(gfdName **ppTexture)
-INCLUDE_ASM(fldNetCaptureUpdate); // void fldNetCaptureUpdate(fldNetCaptureAnim *, float)
-INCLUDE_ASM(fldNetCaptureStartOut); // void fldNetCaptureStartOut(fldNetCaptureOut *)
-INCLUDE_ASM(fldNetCaptureCheckEnd); // bool fldNetCaptureCheckEnd(fldNetCaptureCheck *)
-INCLUDE_ASM(fldPrimDrawGlow); // void fldPrimDrawGlow(fldGlowCtx *)
-INCLUDE_ASM(fldSpdUpdateObject); // void fldSpdUpdateObject(fldSpdPlayerBody *, fldSpdObject *, fldSpdParentTransform *, fldSpdParentObject *)
-INCLUDE_ASM(fldSpdInitKeyFrame); // void fldSpdInitKeyFrame(fldSpdAnimState *, fldSpdKeyFrames *, int, char)
-INCLUDE_ASM(fldSpdSetObjectAnim); // void fldSpdSetObjectAnim(fldSpdPlayerBody *, fldSpdObject *, int, int)
-INCLUDE_ASM(fldObjDrawByType); // void fldObjDrawByType(fldDrawCtx *, fldObjInst *, void *, long double, long double)
-INCLUDE_ASM(fldSpriteSetup); // __int64 *fldSpriteSetup(float *, fldSpriteEntry *, __int64 *, int, unsigned int, char, float, float, float, float, float, float)
-INCLUDE_ASM(fldPrimDrawMesh); // void fldPrimDrawMesh(fldPair *, __int64, int, fldTint *, __int64, unsigned int, char, char, float, float, float, float, float, float, char)
-INCLUDE_ASM(shdConvertItemId); // __int64 shdConvertItemId(__int64 a1)
-INCLUDE_ASM(shdPersonaEffectInit); // void shdPersonaEffectInit(shdPersonaEffect *, __int64)
-INCLUDE_ASM(shdParticleUpdate); // __int64 shdParticleUpdate(shdParticleUpdateParam0 *, float *, char)
-INCLUDE_ASM(shdSpriteEntryGet); // void shdSpriteEntryGet(__int64, unsigned __int16, shdSpriteEntryGetParam2 *)
-INCLUDE_ASM(shdSpriteQuadDraw); // void shdSpriteQuadDraw(shdSpriteQuadDrawParam0 *, shdSpriteQuadDrawParam1 *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float)
+INCLUDE_ASM(fldPrimDrawQuad);
+INCLUDE_ASM(fldPrimDrawTexQuad);
+INCLUDE_ASM(fldNetCaptureStart);
+INCLUDE_ASM(fldTextureRelease);
+INCLUDE_ASM(fldNetCaptureUpdate);
+INCLUDE_ASM(fldNetCaptureStartOut);
+INCLUDE_ASM(fldNetCaptureCheckEnd);
+INCLUDE_ASM(fldPrimDrawGlow);
+INCLUDE_ASM(fldSpdUpdateObject);
+INCLUDE_ASM(fldSpdInitKeyFrame);
+INCLUDE_ASM(fldSpdSetObjectAnim);
+INCLUDE_ASM(fldObjDrawByType);
+INCLUDE_ASM(fldSpriteSetup);
+INCLUDE_ASM(fldPrimDrawMesh);
+INCLUDE_ASM(shdConvertItemId);
+INCLUDE_ASM(shdPersonaEffectInit);
+INCLUDE_ASM(shdParticleUpdate);
+INCLUDE_ASM(shdSpriteEntryGet);
+INCLUDE_ASM(shdSpriteQuadDraw);

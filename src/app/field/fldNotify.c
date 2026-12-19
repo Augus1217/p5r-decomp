@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "app/field/fldNotify.h"
 
-INCLUDE_ASM(fldNotifyWindowRequestClose); // __int64 fldNotifyWindowRequestClose(fldNotifyWindow *)
-INCLUDE_ASM(fldNotifyWindowGetState); // __int64 fldNotifyWindowGetState(fldNotifyWindow *)
-INCLUDE_ASM(fldNotifyWindowSetItems); // __int64 fldNotifyWindowSetItems(fldNotifyWindow *, _DWORD *)
-INCLUDE_ASM(itfFontListCreate); // ilist_s *itfFontListCreate(_QWORD, _QWORD)
-INCLUDE_ASM(fldNotifyWindowOpen); // __int64 fldNotifyWindowOpen(fldNotifyWindow *)
-INCLUDE_ASM(fldNotifyWindowSetSelection); // __int64 fldNotifyWindowSetSelection(fldNotifyWindow *, unsigned int)
-INCLUDE_ASM(fldNotifyWindowSetMode); // __int64 fldNotifyWindowSetMode(fldNotifyWindow *, int)
-INCLUDE_ASM(fldNotifyWindowReset); // __int64 fldNotifyWindowReset(fldNotifyWindow *)
-INCLUDE_ASM(fldNotifyWindowGetResult); // __int64 fldNotifyWindowGetResult(fldNotifyWindow *)
-INCLUDE_ASM(fldStaffRollMenuDraw); // __int64 fldStaffRollMenuDraw(__int64, fldStaffRollMenu *)
-INCLUDE_ASM(fldStaffRollMenuDrawPanel); // void fldStaffRollMenuDrawPanel(fldStaffRollMenu *)
-INCLUDE_ASM(fldStaffRollMenuDrawFrame); // void fldStaffRollMenuDrawFrame(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldDrawQuadFrame); // void fldDrawQuadFrame(fldCameraMatrix *, int, char, float, float)
-INCLUDE_ASM(fldListItemsDraw); // __int64 fldListItemsDraw(ilist_s *, unsigned __int8, _DWORD *, float, float, long double)
-INCLUDE_ASM(subSaveDataLoadStart); // __int64 subSaveDataLoadStart()
-INCLUDE_ASM(fldSaveMessageTask); // __int64 fldSaveMessageTask(gfdTask *)
-INCLUDE_ASM(fldNotifyWindowTaskDestroy); // __int64 fldNotifyWindowTaskDestroy(gfdTask *)
-INCLUDE_ASM(subSaveDataLoadRequest); // __int64 subSaveDataLoadRequest(fldClearDataCheck *)
-INCLUDE_ASM(subSaveDataLoadIsDone); // __int64 subSaveDataLoadIsDone(fldSaveDataLoadRef *)
-INCLUDE_ASM(_ZN17gameSequenceStateC1El); // __int64 gameSequenceState::gameSequenceState(cmpData *, __int64)
-INCLUDE_ASM(_ZN7cmpDataD1Ev); // void cmpData::~cmpData(cmpData *)
-INCLUDE_ASM(_ZN7cmpDataD0Ev); // __int64 cmpData::~cmpData(cmpData *)
-INCLUDE_ASM(appTitleSaveLoadSequenceUpdate); // __int64 appTitleSaveLoadSequenceUpdate(appTitleSaveLoadSeq *, gfdTask *, float)
-INCLUDE_ASM(itfBuildStaffRollTable); // __int64 itfBuildStaffRollTable(void *a1)
-INCLUDE_ASM(j_gfdMemFree_18); // __int64 j_gfdMemFree_18(__int64 a1)
+INCLUDE_ASM(fldNotifyWindowRequestClose);
+INCLUDE_ASM(fldNotifyWindowGetState);
+INCLUDE_ASM(fldNotifyWindowSetItems);
+INCLUDE_ASM(itfFontListCreate);
+INCLUDE_ASM(fldNotifyWindowOpen);
+INCLUDE_ASM(fldNotifyWindowSetSelection);
+INCLUDE_ASM(fldNotifyWindowSetMode);
+INCLUDE_ASM(fldNotifyWindowReset);
+INCLUDE_ASM(fldNotifyWindowGetResult);
+INCLUDE_ASM(fldStaffRollMenuDraw);
+INCLUDE_ASM(fldStaffRollMenuDrawPanel);
+INCLUDE_ASM(fldStaffRollMenuDrawFrame);
+INCLUDE_ASM(fldDrawQuadFrame);
+INCLUDE_ASM(fldListItemsDraw);
+INCLUDE_ASM(subSaveDataLoadStart);
+INCLUDE_ASM(fldSaveMessageTask);
+INCLUDE_ASM(fldNotifyWindowTaskDestroy);
+INCLUDE_ASM(subSaveDataLoadRequest);
+INCLUDE_ASM(subSaveDataLoadIsDone);
+INCLUDE_ASM(_ZN17gameSequenceStateC1El);
+INCLUDE_ASM(_ZN7cmpDataD1Ev);
+INCLUDE_ASM(_ZN7cmpDataD0Ev);
+INCLUDE_ASM(appTitleSaveLoadSequenceUpdate);
+INCLUDE_ASM(itfBuildStaffRollTable);
+INCLUDE_ASM(j_gfdMemFree_18);

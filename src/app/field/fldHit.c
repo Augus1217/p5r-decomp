@@ -1,103 +1,103 @@
 #include "include_asm.h"
 #include "app/field/fldHit.h"
 
-INCLUDE_ASM(fldHitRecordGet); // __int64 fldHitRecordGet(__int64 table, __int64 index)
-INCLUDE_ASM(fldHitTransform); // void fldHitTransform(appResrcFbnData *, _VmathMatrix4 *pTm)
-INCLUDE_ASM(fldPosGet); // fldPos_t *fldPosGet(fldHitPosList *, unsigned int index)
-INCLUDE_ASM(fldHitGetDataPtr); // fldHitRec *fldHitGetDataPtr(__int64 pTable, int index)
-INCLUDE_ASM(fldPosSerchType); // int *fldPosSerchType(fldPosTable *pTable, int type)
-INCLUDE_ASM(fldPosSerchHitTbl); // unsigned int *fldPosSerchHitTbl(unsigned int *, fldHitSearch *)
-INCLUDE_ASM(fldPosTransform); // unsigned int *fldPosTransform(unsigned int *pTable, fldPosMatrix *pMatrix)
-INCLUDE_ASM(fldHitMerge); // __int64 *fldHitMerge(_DWORD *, fldHitPointWork *)
-INCLUDE_ASM(fldHitMergeUnflagged); // __int64 *fldHitMergeUnflagged(_DWORD *, fldHitPointWork *)
-INCLUDE_ASM(fldHitTableGetFileName); // void fldHitTableGetFileName(int major, int minor, int index, char *filename)
-INCLUDE_ASM(fldHitMakeVoiceHitPath); // int fldHitMakeVoiceHitPath(int mapId, int subId, int index, char *pPath)
-INCLUDE_ASM(fldHitMakeKfEventHitPath); // int fldHitMakeKfEventHitPath(int mapId, int subId, int index, char *pPath)
-INCLUDE_ASM(fldObjHitTableGetFileName); // void fldObjHitTableGetFileName(int major, int minor, char *filename)
-INCLUDE_ASM(fldHitTableDungeonGetFileName); // void fldHitTableDungeonGetFileName(int major, int minor, char *filename)
-INCLUDE_ASM(fldHitTableFixed); // void *fldHitTableFixed(fldHitFixedTable *)
-INCLUDE_ASM(fldHitTableFree); // void fldHitTableFree(void *pData)
-INCLUDE_ASM(fldHitTableOverrideType); // void fldHitTableOverrideType(void *pTbl, int index, unsigned __int8 type, unsigned __int16 nameid)
-INCLUDE_ASM(fldHitTableResetType); // void fldHitTableResetType(void *pTbl, int index)
-INCLUDE_ASM(fldHitTableGetType); // unsigned __int8 fldHitTableGetType(void *pTbl, int index)
-INCLUDE_ASM(fldHitTableGetNameID); // unsigned __int16 fldHitTableGetNameID(void *pTbl, int index)
-INCLUDE_ASM(fldObjHitTableFixed); // void *fldObjHitTableFixed(void *pData)
-INCLUDE_ASM(fldObjHitTableFree); // void fldObjHitTableFree(void *pData)
-INCLUDE_ASM(fldEnmySpawnGetDataNum); // unsigned int *fldEnmySpawnGetDataNum(unsigned int *result)
-INCLUDE_ASM(fldEnmySpawnGet); // fldEnmySpawn_t *fldEnmySpawnGet(void *pSpawn, unsigned int index)
-INCLUDE_ASM(fldEnmySpawnTransform); // void fldEnmySpawnTransform(fldHitPosList *, _VmathMatrix4 *pTm)
-INCLUDE_ASM(fldEditObjectGetDataNum); // unsigned int *fldEditObjectGetDataNum(unsigned int *result)
-INCLUDE_ASM(fldEditObjectGet); // fldEditObj_t *fldEditObjectGet(void *pObj, unsigned int index)
-INCLUDE_ASM(fldEditObjTransform); // void fldEditObjTransform(fldEditObjId *, _VmathMatrix4 *pTm)
-INCLUDE_ASM(fldCPosGetDataNum); // unsigned int *fldCPosGetDataNum(unsigned int *result)
-INCLUDE_ASM(fldCPosGet); // fldCPos_t *fldCPosGet(void *pPos, unsigned int index)
-INCLUDE_ASM(fldHitFlagGet); // __int64 fldHitFlagGet(__int64 table, __int64 index)
-INCLUDE_ASM(fldHitCheckAttrFlag); // bool fldHitCheckAttrFlag(__int64 pAttrTbl, unsigned int index)
-INCLUDE_ASM(fldCPosTransform); // void fldCPosTransform(unsigned int *pTable, fldCPosMatrix *pMatrix)
-INCLUDE_ASM(fldHitGetFlagNumber); // int fldHitGetFlagNumber(unsigned int *pTable, unsigned __int8 flag, int *pNumber)
-INCLUDE_ASM(fldCPosObjectGetDataNum); // unsigned int *fldCPosObjectGetDataNum(unsigned int *result)
-INCLUDE_ASM(fldCPosObjectGet); // fldCPosObj_t *fldCPosObjectGet(void *pObj, unsigned int index)
-INCLUDE_ASM(fldHitGetFloor); // __int64 fldHitGetFloor(unsigned int *a1, unsigned int *a2, float *a3, float a4, __int64 a7, fldHitFloorResult *)
-INCLUDE_ASM(fldHitGetInfoById); // fldHitInfo_t *fldHitGetInfoById(fldHitInfo *pList, unsigned __int16 id)
-INCLUDE_ASM(fldHitCheckCylinder); // __int64 fldHitCheckCylinder(_QWORD, _QWORD, _QWORD, _VmathVector3 *, _QWORD, long double, long double)
-INCLUDE_ASM(fldHitGetPosInfo); // bool fldHitGetPosInfo(unsigned int *, unsigned int *, unsigned __int16, fldHitPosResult *)
-INCLUDE_ASM(fldHitGetEntryPos); // bool fldHitGetEntryPos(signed int *, unsigned int, unsigned int *, fldHitEntryPosResult *)
-INCLUDE_ASM(fldHitGetDataNum); // int fldHitGetDataNum(unsigned int *pTable)
-INCLUDE_ASM(fldPosGetDataPtr); // fldFbnPos *fldPosGetDataPtr(__int64 pTable, int index)
-INCLUDE_ASM(fldEnmyPathGetDataNum); // unsigned int *fldEnmyPathGetDataNum(unsigned int *result)
-INCLUDE_ASM(fldEnmyPathGet); // fldEnmyPath_t *fldEnmyPathGet(void *pPath, unsigned int index)
-INCLUDE_ASM(fldEnmyPathGetParam); // fldHit_AC8CA0_ret_t *fldEnmyPathGetParam(fldEnmyPath_t *, int)
-INCLUDE_ASM(fldEnmyPathTransform); // void fldEnmyPathTransform(fldHitPosList *, _VmathMatrix4 *pTm)
-INCLUDE_ASM(fldEnmyPathAllocate); // fldEnmyPath_t *fldEnmyPathAllocate(int num)
-INCLUDE_ASM(fldEnmyPathFree); // void fldEnmyPathFree(fldEnmyPath_t *pPath)
-INCLUDE_ASM(fldEnmyPathClone); // _QWORD *fldEnmyPathClone(fldEnmyPath_t *a1)
-INCLUDE_ASM(fldStealsObjectGetDataNum); // int fldStealsObjectGetDataNum(unsigned int *pTable)
-INCLUDE_ASM(fldStealsObjectGet); // fldStealsObj_t *fldStealsObjectGet(void *pObj, unsigned int index)
-INCLUDE_ASM(fldStealsGetDataNum); // int fldStealsGetDataNum(unsigned int *pTable)
-INCLUDE_ASM(fldStealsGetDataPtr); // fldFbnPos *fldStealsGetDataPtr(__int64 pTable, int index)
-INCLUDE_ASM(fldStealsTransform); // void fldStealsTransform(unsigned int *pTable, fldCPosMatrix *pMatrix)
-INCLUDE_ASM(fldHitLightPathGetNum); // unsigned int *fldHitLightPathGetNum(unsigned int *pPath)
-INCLUDE_ASM(fldHitLightPathGet); // fldEnmyPath_t *fldHitLightPathGet(__int64 result, unsigned int)
-INCLUDE_ASM(fldLightPathTransform); // void fldLightPathTransform(void *pPath, _VmathMatrix4 *pTm)
-INCLUDE_ASM(fldHitGetDataHead); // unsigned int *fldHitGetDataHead(unsigned int *pRef)
-INCLUDE_ASM(fldHitGetObjInfo); // fldHitInfo_t *fldHitGetObjInfo(unsigned int *pList, unsigned int index)
-INCLUDE_ASM(fldGimmickObjectSetupCollis); // void fldGimmickObjectSetupCollis(fldGimmickObj_t *pObj)
-INCLUDE_ASM(fldHitVertexSetTransform); // void fldHitVertexSetTransform(unsigned int *, fldHitMatrix *)
-INCLUDE_ASM(fldHitTableEntryCheckFlag); // __int64 fldHitTableEntryCheckFlag(__int64 a1)
-INCLUDE_ASM(hitTableCheckFlag); // char hitTableCheckFlag(fldHitTable_t *pTbl)
-INCLUDE_ASM(fldHitCheckPointList); // fldHitCheck_point_ret_t *fldHitCheckPointList(_DWORD *a1, __int64 a2, _VmathVector3 *a3, __int64 a4, long double a5)
-INCLUDE_ASM(fldHitCheckPointListFirst); // __int64 fldHitCheckPointListFirst(_DWORD *, __int64, _VmathVector3 *, __int64, long double)
-INCLUDE_ASM(fldHitCheckSegment); // __int64 fldHitCheckSegment(_DWORD *, __int64, _VmathVector3 *, _VmathVector3 *, float *, _DWORD *, long double)
-INCLUDE_ASM(fldHitCheck_point); // fldHitCheck_point_ret_t *fldHitCheck_point(_QWORD, _QWORD, _QWORD, _VmathVector3 *, _QWORD, long double)
-INCLUDE_ASM(fldHitBoxCheckFaceDir); // __int64 fldHitBoxCheckFaceDir(fldHitBox *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldHitDoorCheck_point); // __int64 fldHitDoorCheck_point(fldHitDoorSet *, _VmathVector3 *a2, _VmathVector3 *a3, fldHitDoorResult *, long double a5, long double a6, long double a7, long double a8, long double a9)
-INCLUDE_ASM(checkDoorHierarchyRecursive); // __int64 checkDoorHierarchyRecursive(gfdNode *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldHitBoxCheck); // bool fldHitBoxCheck(fldHitBoxSet *, float *, float *, char, fldHitBoxHit *)
-INCLUDE_ASM(fldHitGimmickRayCheck_point); // char fldHitGimmickRayCheck_point(ResrcFieldMng_t *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec, float height, fldHitGimmickRayResult *pResult)
-INCLUDE_ASM(fldHitCheckSegment_0); // bool fldHitCheckSegment_0(fldHitFieldResource *, _VmathVector3 *, _VmathVector3 *, float)
-INCLUDE_ASM(fldHitFindObjByPos); // bool fldHitFindObjByPos(fldHitFieldResource *, float *, __int64, unsigned int **)
-INCLUDE_ASM(fldHitCheckLineClosest); // bool fldHitCheckLineClosest(fldHitFieldResource *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldHitFindRayObj); // bool fldHitFindRayObj(fldHitFieldResource *, float *, double, __int64, __int64 *)
-INCLUDE_ASM(fldHitFindObj); // __int64 fldHitFindObj(fldHitContext *, float *, float *, appResrcUnit **)
-INCLUDE_ASM(fldHitSetConnectBit); // __int64 fldHitSetConnectBit(appResrcFieldObjRef **ppObj, bool set)
-INCLUDE_ASM(fldHitEncountFieldCheckPart_point); // int fldHitEncountFieldCheckPart_point(fldHitSet *, _VmathVector3 *pPos, _VmathVector3 *pVec)
-INCLUDE_ASM(fldHitFixedCameraCheckPart_point); // char fldHitFixedCameraCheckPart_point(fldHitSet *, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitFixedCameraResult_t *)
-INCLUDE_ASM(fldHitGroupRayCheck); // bool fldHitGroupRayCheck(fldHitSet *, _VmathVector3 *, __int64, _DWORD *)
-INCLUDE_ASM(fldHitGroupAnimCheck); // __int64 fldHitGroupAnimCheck(fldHitSetCtrl *, fldHitAnimPos *, __int64, int)
-INCLUDE_ASM(fldHitSetCtxUpdate); // void fldHitSetCtxUpdate(fldHitSetCtx *, char)
-INCLUDE_ASM(fldHitObjectAnim); // gfdTaskHandle *fldHitObjectAnim(fldHitObject *, char a2, unsigned __int8 a3, unsigned __int8 a4, char a5, unsigned __int16 a6, char a7, float a8)
-INCLUDE_ASM(fldHitApplyState); // void fldHitApplyState(fldHitSetCtx *, __int16, unsigned __int16, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(fldHitSetCtrlClearIds); // void fldHitSetCtrlClearIds(fldHitSetCtrl *)
-INCLUDE_ASM(fldHitSetCtrlKillTasks); // __int64 fldHitSetCtrlKillTasks(fldHitSetCtrl *)
-INCLUDE_ASM(fldHitObjectAnimGetDefaultAnim); // int fldHitObjectAnimGetDefaultAnim(ResrcField_t *pRes, int mesh_idx, int major, int minor, int uid)
-INCLUDE_ASM(fldHitFloorCheck_point); // __int64 fldHitFloorCheck_point(fldHitField *, _VmathVector3 *)
-INCLUDE_ASM(fldHitFloorCheckPart_point); // __int64 fldHitFloorCheckPart_point(fldHitSet *, _VmathVector3 *)
-INCLUDE_ASM(fldHitActionCheckPart_point); // char fldHitActionCheckPart_point(fldHitSet *, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitRayResult *)
-INCLUDE_ASM(fldHitVertexSetAdd); // unsigned __int16 *fldHitVertexSetAdd(fldHitVertexSet *pSet, fldHitVertex *pSlots)
-INCLUDE_ASM(fldHitStateCheckPart_point); // __int64 fldHitStateCheckPart_point(fldHitSet *, _VmathVector3 *)
-INCLUDE_ASM(fldHitSwingObjCheckPart_point); // char fldHitSwingObjCheckPart_point(fldHitSwingCtx *, _VmathVector3 *pPos, _VmathVector3 *pVec, fldHitSwingPart *)
-INCLUDE_ASM(fldHitAnimCheckEnd); // bool fldHitAnimCheckEnd(appResrcUnit **pUnit)
-INCLUDE_ASM(fldHitCheckLine); // __int64 fldHitCheckLine(fldHitWork *, float *, float *, fldHitLineResult *, float)
-INCLUDE_ASM(fldHitSetCheckLine); // __int64 fldHitSetCheckLine(fldHitSet *, _VmathVector3 *, float)
-INCLUDE_ASM(fldHitDebugRenderArc); // void fldHitDebugRenderArc(fldHitArcPos *pos, int color, float radius, float startAngle, float endAngle)
-INCLUDE_ASM(objanimUpdate); // __int64 objanimUpdate(gfdTask *id, float deltaTime)
+INCLUDE_ASM(fldHitRecordGet);
+INCLUDE_ASM(fldHitTransform);
+INCLUDE_ASM(fldPosGet);
+INCLUDE_ASM(fldHitGetDataPtr);
+INCLUDE_ASM(fldPosSerchType);
+INCLUDE_ASM(fldPosSerchHitTbl);
+INCLUDE_ASM(fldPosTransform);
+INCLUDE_ASM(fldHitMerge);
+INCLUDE_ASM(fldHitMergeUnflagged);
+INCLUDE_ASM(fldHitTableGetFileName);
+INCLUDE_ASM(fldHitMakeVoiceHitPath);
+INCLUDE_ASM(fldHitMakeKfEventHitPath);
+INCLUDE_ASM(fldObjHitTableGetFileName);
+INCLUDE_ASM(fldHitTableDungeonGetFileName);
+INCLUDE_ASM(fldHitTableFixed);
+INCLUDE_ASM(fldHitTableFree);
+INCLUDE_ASM(fldHitTableOverrideType);
+INCLUDE_ASM(fldHitTableResetType);
+INCLUDE_ASM(fldHitTableGetType);
+INCLUDE_ASM(fldHitTableGetNameID);
+INCLUDE_ASM(fldObjHitTableFixed);
+INCLUDE_ASM(fldObjHitTableFree);
+INCLUDE_ASM(fldEnmySpawnGetDataNum);
+INCLUDE_ASM(fldEnmySpawnGet);
+INCLUDE_ASM(fldEnmySpawnTransform);
+INCLUDE_ASM(fldEditObjectGetDataNum);
+INCLUDE_ASM(fldEditObjectGet);
+INCLUDE_ASM(fldEditObjTransform);
+INCLUDE_ASM(fldCPosGetDataNum);
+INCLUDE_ASM(fldCPosGet);
+INCLUDE_ASM(fldHitFlagGet);
+INCLUDE_ASM(fldHitCheckAttrFlag);
+INCLUDE_ASM(fldCPosTransform);
+INCLUDE_ASM(fldHitGetFlagNumber);
+INCLUDE_ASM(fldCPosObjectGetDataNum);
+INCLUDE_ASM(fldCPosObjectGet);
+INCLUDE_ASM(fldHitGetFloor);
+INCLUDE_ASM(fldHitGetInfoById);
+INCLUDE_ASM(fldHitCheckCylinder);
+INCLUDE_ASM(fldHitGetPosInfo);
+INCLUDE_ASM(fldHitGetEntryPos);
+INCLUDE_ASM(fldHitGetDataNum);
+INCLUDE_ASM(fldPosGetDataPtr);
+INCLUDE_ASM(fldEnmyPathGetDataNum);
+INCLUDE_ASM(fldEnmyPathGet);
+INCLUDE_ASM(fldEnmyPathGetParam);
+INCLUDE_ASM(fldEnmyPathTransform);
+INCLUDE_ASM(fldEnmyPathAllocate);
+INCLUDE_ASM(fldEnmyPathFree);
+INCLUDE_ASM(fldEnmyPathClone);
+INCLUDE_ASM(fldStealsObjectGetDataNum);
+INCLUDE_ASM(fldStealsObjectGet);
+INCLUDE_ASM(fldStealsGetDataNum);
+INCLUDE_ASM(fldStealsGetDataPtr);
+INCLUDE_ASM(fldStealsTransform);
+INCLUDE_ASM(fldHitLightPathGetNum);
+INCLUDE_ASM(fldHitLightPathGet);
+INCLUDE_ASM(fldLightPathTransform);
+INCLUDE_ASM(fldHitGetDataHead);
+INCLUDE_ASM(fldHitGetObjInfo);
+INCLUDE_ASM(fldGimmickObjectSetupCollis);
+INCLUDE_ASM(fldHitVertexSetTransform);
+INCLUDE_ASM(fldHitTableEntryCheckFlag);
+INCLUDE_ASM(hitTableCheckFlag);
+INCLUDE_ASM(fldHitCheckPointList);
+INCLUDE_ASM(fldHitCheckPointListFirst);
+INCLUDE_ASM(fldHitCheckSegment);
+INCLUDE_ASM(fldHitCheck_point);
+INCLUDE_ASM(fldHitBoxCheckFaceDir);
+INCLUDE_ASM(fldHitDoorCheck_point);
+INCLUDE_ASM(checkDoorHierarchyRecursive);
+INCLUDE_ASM(fldHitBoxCheck);
+INCLUDE_ASM(fldHitGimmickRayCheck_point);
+INCLUDE_ASM(fldHitCheckSegment_0);
+INCLUDE_ASM(fldHitFindObjByPos);
+INCLUDE_ASM(fldHitCheckLineClosest);
+INCLUDE_ASM(fldHitFindRayObj);
+INCLUDE_ASM(fldHitFindObj);
+INCLUDE_ASM(fldHitSetConnectBit);
+INCLUDE_ASM(fldHitEncountFieldCheckPart_point);
+INCLUDE_ASM(fldHitFixedCameraCheckPart_point);
+INCLUDE_ASM(fldHitGroupRayCheck);
+INCLUDE_ASM(fldHitGroupAnimCheck);
+INCLUDE_ASM(fldHitSetCtxUpdate);
+INCLUDE_ASM(fldHitObjectAnim);
+INCLUDE_ASM(fldHitApplyState);
+INCLUDE_ASM(fldHitSetCtrlClearIds);
+INCLUDE_ASM(fldHitSetCtrlKillTasks);
+INCLUDE_ASM(fldHitObjectAnimGetDefaultAnim);
+INCLUDE_ASM(fldHitFloorCheck_point);
+INCLUDE_ASM(fldHitFloorCheckPart_point);
+INCLUDE_ASM(fldHitActionCheckPart_point);
+INCLUDE_ASM(fldHitVertexSetAdd);
+INCLUDE_ASM(fldHitStateCheckPart_point);
+INCLUDE_ASM(fldHitSwingObjCheckPart_point);
+INCLUDE_ASM(fldHitAnimCheckEnd);
+INCLUDE_ASM(fldHitCheckLine);
+INCLUDE_ASM(fldHitSetCheckLine);
+INCLUDE_ASM(fldHitDebugRenderArc);
+INCLUDE_ASM(objanimUpdate);

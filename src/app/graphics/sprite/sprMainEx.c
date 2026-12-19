@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "app/graphics/sprite/sprMainEx.h"
 
-INCLUDE_ASM(sprDrawCalendarPanel); // void sprDrawCalendarPanel(__int64, cldIconWork *)
-INCLUDE_ASM(cldDrawDayMark); // void cldDrawDayMark(cldCalendarWork *, int, float, float, float, float)
-INCLUDE_ASM(sprMainSetPrimRenderState); // __int64 sprMainSetPrimRenderState()
-INCLUDE_ASM(sprDrawCalendarDate); // void sprDrawCalendarDate(cldIconWork *, unsigned __int8, int, long double, long double)
-INCLUDE_ASM(sprDrawCalendarPanelBody); // void sprDrawCalendarPanelBody(cldIconWork *, int, char, char, long double)
-INCLUDE_ASM(sprDrawCalendarWeekdayIcon); // void sprDrawCalendarWeekdayIcon(cldIconWork *)
-INCLUDE_ASM(sprUpdateWeekdaySprite); // __int64 sprUpdateWeekdaySprite(cldIconWork *)
-INCLUDE_ASM(sprGetCalendarEventIconPos); // __int64 sprGetCalendarEventIconPos(float *, float *, cldIconWork *, float *, float *, int, float)
-INCLUDE_ASM(sprDrawCalendarEventIcons); // void sprDrawCalendarEventIcons(cldIconWork *, unsigned __int8, int, float, long double)
-INCLUDE_ASM(sprDrawCalendarDayFrame); // void sprDrawCalendarDayFrame(cldIconWork *, unsigned int, char, long double)
-INCLUDE_ASM(sprDrawCalendarMonthNumber); // void sprDrawCalendarMonthNumber(cldIconWork *, unsigned int, char, float, long double)
-INCLUDE_ASM(sprDrawCalendarDayNumber); // void sprDrawCalendarDayNumber(cldIconWork *, unsigned int, char, long double)
-INCLUDE_ASM(sprDrawCalendarWeekdayIconAlt); // void sprDrawCalendarWeekdayIconAlt(cldIconWork *, unsigned int, char, float)
-INCLUDE_ASM(sprDrawCalendarWeekdayName); // void sprDrawCalendarWeekdayName(cldIconWork *, unsigned int, char, char, long double)
-INCLUDE_ASM(sprDrawCalendarWeatherIcon); // void sprDrawCalendarWeatherIcon(cldIconWork *)
-INCLUDE_ASM(sprDrawCalendarMonthSprite); // void sprDrawCalendarMonthSprite(cldIconWork *, float)
-INCLUDE_ASM(sprDrawCalendarDaySprite); // void sprDrawCalendarDaySprite(cldIconWork *)
-INCLUDE_ASM(sprDrawCalendarWeekdayOverlay); // __int64 sprDrawCalendarWeekdayOverlay(cldIconWork *)
-INCLUDE_ASM(sprDrawCalendarMonthOverlay); // void sprDrawCalendarMonthOverlay(cldIconWork *, long double)
-INCLUDE_ASM(sprDrawCalendarDayOverlay); // void sprDrawCalendarDayOverlay(cldIconWork *)
-INCLUDE_ASM(sprDrawCalendarSpecialIcon); // __int64 sprDrawCalendarSpecialIcon(cldIconWork *, char, long double)
-INCLUDE_ASM(cldIconStubA); // void cldIconStubA(__int64)
-INCLUDE_ASM(cldIconStubB); // void cldIconStubB(__int64)
-INCLUDE_ASM(sprDrawCalendarDayChange); // void sprDrawCalendarDayChange(cldIconWork *, float, float, float, __int64, int, char)
-INCLUDE_ASM(cldIconDrawMarkWhite); // __int64 cldIconDrawMarkWhite(cldIconMarkArg *, float, float)
-INCLUDE_ASM(cldIconDrawMarkAlpha); // __int64 cldIconDrawMarkAlpha(cldIconMarkArg *, float, float, float)
-INCLUDE_ASM(cldIconDrawMarkColor); // __int64 cldIconDrawMarkColor(cldIconMarkArg *, unsigned int, float, float, __int64, int)
-INCLUDE_ASM(cldIconDrawNumber); // __int64 cldIconDrawNumber(cldIconNumberSprite *, unsigned int, int)
-INCLUDE_ASM(cldIconDrawTableSprite); // __int64 cldIconDrawTableSprite(cldIconWork *, unsigned int, char, float)
-INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIconSprite); // __int64 sprDrawCalendarSpecialWeekdayIconSprite(cldIconWork *, unsigned int, int)
-INCLUDE_ASM(cldIconDrawNumberGlow); // void cldIconDrawNumberGlow(cldIconWork *, double, double, float, __int64, unsigned int)
-INCLUDE_ASM(cldIconDrawDigit); // __int64 cldIconDrawDigit(cldIconWork *, int, unsigned __int8, int, char, float, float, float, float)
-INCLUDE_ASM(sprDrawCalendarDayDigit); // __int64 sprDrawCalendarDayDigit(cldIconWork *, int, int, float, float, float, float)
-INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIcon); // __int64 sprDrawCalendarSpecialWeekdayIcon(cldIconWork *, int)
-INCLUDE_ASM(cldDateUpdatePanels); // void cldDateUpdatePanels(cldDateMainWork *)
-INCLUDE_ASM(cldDateInitMove); // void cldDateInitMove(cldDateMove *, cldDatePos *, cldDatePos *, float)
+INCLUDE_ASM(sprDrawCalendarPanel);
+INCLUDE_ASM(cldDrawDayMark);
+INCLUDE_ASM(sprMainSetPrimRenderState);
+INCLUDE_ASM(sprDrawCalendarDate);
+INCLUDE_ASM(sprDrawCalendarPanelBody);
+INCLUDE_ASM(sprDrawCalendarWeekdayIcon);
+INCLUDE_ASM(sprUpdateWeekdaySprite);
+INCLUDE_ASM(sprGetCalendarEventIconPos);
+INCLUDE_ASM(sprDrawCalendarEventIcons);
+INCLUDE_ASM(sprDrawCalendarDayFrame);
+INCLUDE_ASM(sprDrawCalendarMonthNumber);
+INCLUDE_ASM(sprDrawCalendarDayNumber);
+INCLUDE_ASM(sprDrawCalendarWeekdayIconAlt);
+INCLUDE_ASM(sprDrawCalendarWeekdayName);
+INCLUDE_ASM(sprDrawCalendarWeatherIcon);
+INCLUDE_ASM(sprDrawCalendarMonthSprite);
+INCLUDE_ASM(sprDrawCalendarDaySprite);
+INCLUDE_ASM(sprDrawCalendarWeekdayOverlay);
+INCLUDE_ASM(sprDrawCalendarMonthOverlay);
+INCLUDE_ASM(sprDrawCalendarDayOverlay);
+INCLUDE_ASM(sprDrawCalendarSpecialIcon);
+INCLUDE_ASM(cldIconStubA);
+INCLUDE_ASM(cldIconStubB);
+INCLUDE_ASM(sprDrawCalendarDayChange);
+INCLUDE_ASM(cldIconDrawMarkWhite);
+INCLUDE_ASM(cldIconDrawMarkAlpha);
+INCLUDE_ASM(cldIconDrawMarkColor);
+INCLUDE_ASM(cldIconDrawNumber);
+INCLUDE_ASM(cldIconDrawTableSprite);
+INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIconSprite);
+INCLUDE_ASM(cldIconDrawNumberGlow);
+INCLUDE_ASM(cldIconDrawDigit);
+INCLUDE_ASM(sprDrawCalendarDayDigit);
+INCLUDE_ASM(sprDrawCalendarSpecialWeekdayIcon);
+INCLUDE_ASM(cldDateUpdatePanels);
+INCLUDE_ASM(cldDateInitMove);

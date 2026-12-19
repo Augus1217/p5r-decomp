@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexProcessHostMigrationJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJobC1Ev); // _QWORD *nn::pia::nex::NexProcessHostMigrationJob::NexProcessHostMigrationJob(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJobD1Ev); // void nn::pia::nex::NexProcessHostMigrationJob::~NexProcessHostMigrationJob(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob6DeleteEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::Delete(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob11StartupImplEbh); // __int64 nn::pia::nex::NexProcessHostMigrationJob::StartupImpl(nn::pia::nex::NexProcessHostMigrationJob *this, bool, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob22PrepareForBecomingHostEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::PrepareForBecomingHost(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob31WaitAfterPrepareForBecomingHostEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::WaitAfterPrepareForBecomingHost(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob16StartupMultiImplEbt); // __int64 nn::pia::nex::NexProcessHostMigrationJob::StartupMultiImpl(nn::pia::nex::NexProcessHostMigrationJob *this, bool, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob19NexSendRankDecisionEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexSendRankDecision(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob19NexWaitRankDecisionEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexWaitRankDecision(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27NexGetMatchMakingClientHostEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexGetMatchMakingClientHost(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob30NexPrepareForBecomingHostMultiEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexPrepareForBecomingHostMulti(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28NexWaitMatchMakingClientHostEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexWaitMatchMakingClientHost(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28NexCheckOldHostDisconnectionEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexCheckOldHostDisconnection(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob16StopResendingAllEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::StopResendingAll(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob13StopResendingEh); // __int64 nn::pia::nex::NexProcessHostMigrationJob::StopResending(nn::pia::nex::NexProcessHostMigrationJob *this, unsigned __int8 slot)
-INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob5AbortEv); // void nn::pia::session::ProcessHostMigrationJob::Abort(nn::pia::session::ProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27CheckWhetherReselectNewHostEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::CheckWhetherReselectNewHost(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob35PreprocessForSendingMigrationFinishEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::PreprocessForSendingMigrationFinish(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob23UpdateSessionOpenStatusEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::UpdateSessionOpenStatus(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27WaitUpdateSessionOpenStatusEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::WaitUpdateSessionOpenStatus(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob32NexWaitCheckOldHostDisconnectionEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexWaitCheckOldHostDisconnection(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob17IsFatalErrorOccurEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::IsFatalErrorOccur(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28CheckWhetherNewHostIsUnknownEm); // void nn::pia::nex::NexProcessHostMigrationJob::CheckWhetherNewHostIsUnknown(nn::pia::nex::NexProcessHostMigrationJob *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob38NexCheckMatchMakingClientHostIsUpdatedEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexCheckMatchMakingClientHostIsUpdated(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob37NexWaitMatchMakingClientHostIsUpdatedEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::NexWaitMatchMakingClientHostIsUpdated(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27IsValidHostMigrationSettingEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::IsValidHostMigrationSetting(nn::pia::nex::NexProcessHostMigrationJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob11CleanupImplEv); // __int64 nn::pia::nex::NexProcessHostMigrationJob::CleanupImpl(nn::pia::nex::NexProcessHostMigrationJob *this)
-INCLUDE_ASM(_ZNK2nn3pia3nex26NexProcessHostMigrationJob5TraceEm); // void nn::pia::nex::NexProcessHostMigrationJob::Trace(nn::pia::nex::NexProcessHostMigrationJob *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_58); // __int64 j__ZN2nn3nex10RootObjectdlEPv_58(nn::nex::RootObject *this, void *)
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJobC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJobD1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob6DeleteEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob11StartupImplEbh);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob22PrepareForBecomingHostEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob31WaitAfterPrepareForBecomingHostEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob16StartupMultiImplEbt);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob19NexSendRankDecisionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob19NexWaitRankDecisionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27NexGetMatchMakingClientHostEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob30NexPrepareForBecomingHostMultiEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28NexWaitMatchMakingClientHostEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28NexCheckOldHostDisconnectionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob16StopResendingAllEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob13StopResendingEh);
+INCLUDE_ASM(_ZN2nn3pia7session23ProcessHostMigrationJob5AbortEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27CheckWhetherReselectNewHostEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob35PreprocessForSendingMigrationFinishEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob23UpdateSessionOpenStatusEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27WaitUpdateSessionOpenStatusEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob32NexWaitCheckOldHostDisconnectionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob17IsFatalErrorOccurEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob28CheckWhetherNewHostIsUnknownEm);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob38NexCheckMatchMakingClientHostIsUpdatedEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob37NexWaitMatchMakingClientHostIsUpdatedEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob27IsValidHostMigrationSettingEv);
+INCLUDE_ASM(_ZN2nn3pia3nex26NexProcessHostMigrationJob11CleanupImplEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex26NexProcessHostMigrationJob5TraceEm);
+INCLUDE_ASM(j__ZN2nn3nex10RootObjectdlEPv_58);

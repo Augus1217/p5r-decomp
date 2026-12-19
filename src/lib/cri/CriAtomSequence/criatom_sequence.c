@@ -1,78 +1,78 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomSequence/criatom_sequence.h"
 
-INCLUDE_ASM(criAtomSequenceBlock_Initialize); // void criAtomSequenceBlock_Initialize(__int64)
-INCLUDE_ASM(criAtomSequenceTrack_Finalize); // __int64 criAtomSequenceTrack_Finalize(__int64)
-INCLUDE_ASM(criAtomSequence_Finalize); // void criAtomSequence_Finalize()
-INCLUDE_ASM(criAtomSequence_Execute); // void criAtomSequence_Execute()
-INCLUDE_ASM(criAtomSequence_GetSequence); // CriAtomSequenceTag *criAtomSequence_GetSequence()
-INCLUDE_ASM(criAtomSequence_FreePlaybackInfo); // void criAtomSequence_FreePlaybackInfo(__int64)
-INCLUDE_ASM(criAtomSequence_AllocateSequenceBlock); // __int64 criAtomSequence_AllocateSequenceBlock(__int64, __int64)
-INCLUDE_ASM(criAtomSequenceBlock_Release); // void criAtomSequenceBlock_Release(__int64)
-INCLUDE_ASM(criAtomSequence_FreeSequenceTrack); // void criAtomSequence_FreeSequenceTrack(CriAtomSequenceTrackTag *)
-INCLUDE_ASM(criAtomSequence_AllocateBlockManeger); // CriAtomSequenceBlockManegerTag *criAtomSequence_AllocateBlockManeger()
-INCLUDE_ASM(criAtomSequence_FreeBlockManeger); // void criAtomSequence_FreeBlockManeger(CriAtomSequenceBlockManegerTag *)
-INCLUDE_ASM(criAtomSequence_AllocateSequenceActionTargetInfo); // __int64 criAtomSequence_AllocateSequenceActionTargetInfo()
-INCLUDE_ASM(criAtomSequence_FreeSequenceActionTargetInfo); // __int64 criAtomSequence_FreeSequenceActionTargetInfo(unsigned __int64)
-INCLUDE_ASM(criAtomSequence_AllocateActionParam); // __int64 criAtomSequence_AllocateActionParam()
-INCLUDE_ASM(criAtomSequence_FreeActionParam); // void criAtomSequence_FreeActionParam(CriAtomSequenceActionParamTag *)
-INCLUDE_ASM(criAtomSequence_AddPrepareList); // void criAtomSequence_AddPrepareList(CriAtomSequencePlayListItemTag *)
-INCLUDE_ASM(criAtomSequence_AllocateSequenceTrack); // CriAtomSequenceTrackTag *criAtomSequence_AllocateSequenceTrack()
-INCLUDE_ASM(criAtomSequence_AllocatePlayListItem); // CriAtomSequencePlayListItemTag *criAtomSequence_AllocatePlayListItem()
-INCLUDE_ASM(criAtomSequence_FreePlayListItem); // void criAtomSequence_FreePlayListItem(CriAtomSequencePlayListItemTag *)
-INCLUDE_ASM(criAtomSequence_AllocateSequencePlaybackInfo); // CriAtomSequencePlaybackInfoTag *criAtomSequence_AllocateSequencePlaybackInfo(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomSequence_AttachSequencePlaybackInfo); // void criAtomSequence_AttachSequencePlaybackInfo(CriAtomSequencePlaybackInfoTag *)
-INCLUDE_ASM(criAtomSequence_Stop); // int criAtomSequence_Stop(void *, int, int)
-INCLUDE_ASM(criAtomSequenceBlock_SetStopState); // _DWORD *criAtomSequenceBlock_SetStopState(void *, unsigned int, unsigned int)
-INCLUDE_ASM(criAtomSequence_Mute); // void criAtomSequence_Mute(CriAtomExPlaybackInfoTag *, CriAtomSequenceActionParamTag *)
-INCLUDE_ASM(criAtomSequence_ApplyTrackMute); // __int64 criAtomSequence_ApplyTrackMute(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomSequence_FreeBlockList); // void criAtomSequence_FreeBlockList(__int64, unsigned int)
-INCLUDE_ASM(criAtomSequence_FreeBlockAndTrackList); // void criAtomSequence_FreeBlockAndTrackList(__int64, unsigned int)
-INCLUDE_ASM(criAtomSequence_FreeChildList); // void criAtomSequence_FreeChildList(__int64, unsigned int)
-INCLUDE_ASM(criAtomSequence_StopWithCueSheet); // _DWORD *criAtomSequence_StopWithCueSheet(void *, unsigned int)
-INCLUDE_ASM(criAtomSequence_StopByCueSheet); // _DWORD *criAtomSequence_StopByCueSheet(void *, __int64, unsigned int)
-INCLUDE_ASM(criAtomSequence_GetStatus); // int criAtomSequence_GetStatus(CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomSequence_CountPlaying); // __int64 criAtomSequence_CountPlaying(__int64, __int64, _DWORD *)
-INCLUDE_ASM(criAtomSequence_GetPlaybackTime); // int criAtomSequence_GetPlaybackTime(CriAtomExPlaybackInfoTag *, int *)
-INCLUDE_ASM(criAtomSequence_FindPlaybackTime); // __int64 criAtomSequence_FindPlaybackTime(__int64, __int64, _DWORD *, _QWORD *)
-INCLUDE_ASM(criAtomSequence_GetPlayingFlag); // __int64 criAtomSequence_GetPlayingFlag(__int64)
-INCLUDE_ASM(criAtomSequence_ActivatePlayList); // void criAtomSequence_ActivatePlayList()
-INCLUDE_ASM(criAtomSequence_AddPlayingList2Track); // void criAtomSequence_AddPlayingList2Track(int)
-INCLUDE_ASM(criAtomSequenceTrack_AddPlayingList); // void criAtomSequenceTrack_AddPlayingList(CriAtomSequencePlayListItemTag *)
-INCLUDE_ASM(criAtomSequence_SetGlobalVolume); // void criAtomSequence_SetGlobalVolume(float)
-INCLUDE_ASM(criAtomSequence_UpdateBlockList); // _DWORD *criAtomSequence_UpdateBlockList(void *, long double, long double, long double, __int64, __int64, __int64)
-INCLUDE_ASM(criAtomSequence_ChangeFloat32ByVelocityForTrack); // __int64 criAtomSequence_ChangeFloat32ByVelocityForTrack(unsigned __int64, unsigned int, unsigned int, unsigned __int16, long double, float, long double)
-INCLUDE_ASM(criAtomSequence_FindTrack); // _DWORD *criAtomSequence_FindTrack(__int64, int)
-INCLUDE_ASM(criAtomSequencePlaybackInfo_OverwriteParameterFloat32); // void criAtomSequencePlaybackInfo_OverwriteParameterFloat32(__int64, unsigned __int16, float)
-INCLUDE_ASM(criAtomSequenceBlock_GetFirstTrack); // CriAtomSequenceTrackTag *criAtomSequenceBlock_GetFirstTrack(CriAtomSequenceBlockTag *)
-INCLUDE_ASM(criAtomSequenceBlock_MoveTrackItem); // void criAtomSequenceBlock_MoveTrackItem(void *, void *)
-INCLUDE_ASM(criAtomSequenceTrack_AddAisacId); // __int64 criAtomSequenceTrack_AddAisacId(__int64, unsigned __int16)
-INCLUDE_ASM(criAtom_GetLinkedObject); // __int64 criAtom_GetLinkedObject(unsigned __int64)
-INCLUDE_ASM(criAtomSequenceBlock_Execute); // __int64 criAtomSequenceBlock_Execute(__int64, __int64, __int64, _QWORD *)
-INCLUDE_ASM(criAtomSequenceBlock_UpdateChildren); // bool criAtomSequenceBlock_UpdateChildren(__int64, __int64, _QWORD *)
-INCLUDE_ASM(criAtomSequenceBlock_Jump); // void criAtomSequenceBlock_Jump(__int64, CriAtomExPlaybackInfoTag *)
-INCLUDE_ASM(criAtomExCategory_ApplyParameters); // __int64 criAtomExCategory_ApplyParameters(unsigned int, __int64, __int64, __int64)
-INCLUDE_ASM(criAtomSequence_ProcessCommands); // __int64 criAtomSequence_ProcessCommands(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _DWORD)
-INCLUDE_ASM(criAtomSequenceBlock_SetPlaybackTime); // _QWORD *criAtomSequenceBlock_SetPlaybackTime(void *, __int64)
-INCLUDE_ASM(criAtomSequenceBlock_IsPlaying); // __int64 criAtomSequenceBlock_IsPlaying(__int64)
-INCLUDE_ASM(criAtomSequence_ApplyAisacGraphs); // __int64 criAtomSequence_ApplyAisacGraphs(__int64, __int64, CriAtomCueSheetObjTag *, unsigned int, long double)
-INCLUDE_ASM(criAtom_StopPlayListItems); // __int64 criAtom_StopPlayListItems(unsigned __int64, int, unsigned int)
-INCLUDE_ASM(criAtomExCue_StartSequenceTrack); // void criAtomExCue_StartSequenceTrack(__int64, __int64, _DWORD *, CriAtomBinaryReferenceType, int)
-INCLUDE_ASM(criAtom_CollectPlaybackInfoList); // void criAtom_CollectPlaybackInfoList(__int64, __int64, __int64)
-INCLUDE_ASM(criAtomExPlayback_ExecutePauseAction); // void criAtomExPlayback_ExecutePauseAction(__int64, __int64, unsigned __int16, __int64, int, unsigned int)
-INCLUDE_ASM(criAtom_ProcessTrackEvent); // void criAtom_ProcessTrackEvent(__int64, __int64, unsigned __int16, __int64, int, int)
-INCLUDE_ASM(criAtom_SetPlaybackInfoListField); // void criAtom_SetPlaybackInfoListField(__int64, __int64, unsigned __int16, __int64, int)
-INCLUDE_ASM(criAtom_StopPlaybackItem); // void criAtom_StopPlaybackItem(__int64, unsigned int)
-INCLUDE_ASM(criAtom_StopPlayListItem); // void criAtom_StopPlayListItem(__int64, unsigned int)
-INCLUDE_ASM(criAtom_SetControlChange); // void criAtom_SetControlChange(__int64, int, _QWORD *)
-INCLUDE_ASM(criAtom_FreePlayListItems); // void criAtom_FreePlayListItems(__int64, unsigned int)
-INCLUDE_ASM(criAtom_PrepareBlockItem); // __int64 criAtom_PrepareBlockItem(unsigned __int64, __int64, __int64, int, __int64, _BYTE *, __int64)
-INCLUDE_ASM(criAtom_StopMatchingPlayListItems); // void criAtom_StopMatchingPlayListItems(__int64, unsigned int)
-INCLUDE_ASM(criAtom_EnumerateTrackItems); // void *criAtom_EnumerateTrackItems(void *, void *, __int64)
-INCLUDE_ASM(criAtom_StartPlaybackOnce); // __int64 criAtom_StartPlaybackOnce(unsigned __int64, __int64, long double, double, long double)
-INCLUDE_ASM(criAtomExPlayback_ApplyPauseVolume); // _DWORD *criAtomExPlayback_ApplyPauseVolume(void *, int *, long double, long double)
-INCLUDE_ASM(criAtomExPlayback_ApplyPauseVolumeWithFade); // _DWORD *criAtomExPlayback_ApplyPauseVolumeWithFade(void *, __int64, long double, double, long double)
-INCLUDE_ASM(criAtomSequencePlayListItem_Tick); // void criAtomSequencePlayListItem_Tick(__int64, int)
-INCLUDE_ASM(criAtomSequenceBlock_CountActivePlayers); // __int64 criAtomSequenceBlock_CountActivePlayers(__int64)
-INCLUDE_ASM(criAtom_UseInstrument); // __int64 criAtom_UseInstrument(__int64, __int64)
-INCLUDE_ASM(criAtomPlayer_CanUseInstrument); // __int64 criAtomPlayer_CanUseInstrument(__int64)
+INCLUDE_ASM(criAtomSequenceBlock_Initialize);
+INCLUDE_ASM(criAtomSequenceTrack_Finalize);
+INCLUDE_ASM(criAtomSequence_Finalize);
+INCLUDE_ASM(criAtomSequence_Execute);
+INCLUDE_ASM(criAtomSequence_GetSequence);
+INCLUDE_ASM(criAtomSequence_FreePlaybackInfo);
+INCLUDE_ASM(criAtomSequence_AllocateSequenceBlock);
+INCLUDE_ASM(criAtomSequenceBlock_Release);
+INCLUDE_ASM(criAtomSequence_FreeSequenceTrack);
+INCLUDE_ASM(criAtomSequence_AllocateBlockManeger);
+INCLUDE_ASM(criAtomSequence_FreeBlockManeger);
+INCLUDE_ASM(criAtomSequence_AllocateSequenceActionTargetInfo);
+INCLUDE_ASM(criAtomSequence_FreeSequenceActionTargetInfo);
+INCLUDE_ASM(criAtomSequence_AllocateActionParam);
+INCLUDE_ASM(criAtomSequence_FreeActionParam);
+INCLUDE_ASM(criAtomSequence_AddPrepareList);
+INCLUDE_ASM(criAtomSequence_AllocateSequenceTrack);
+INCLUDE_ASM(criAtomSequence_AllocatePlayListItem);
+INCLUDE_ASM(criAtomSequence_FreePlayListItem);
+INCLUDE_ASM(criAtomSequence_AllocateSequencePlaybackInfo);
+INCLUDE_ASM(criAtomSequence_AttachSequencePlaybackInfo);
+INCLUDE_ASM(criAtomSequence_Stop);
+INCLUDE_ASM(criAtomSequenceBlock_SetStopState);
+INCLUDE_ASM(criAtomSequence_Mute);
+INCLUDE_ASM(criAtomSequence_ApplyTrackMute);
+INCLUDE_ASM(criAtomSequence_FreeBlockList);
+INCLUDE_ASM(criAtomSequence_FreeBlockAndTrackList);
+INCLUDE_ASM(criAtomSequence_FreeChildList);
+INCLUDE_ASM(criAtomSequence_StopWithCueSheet);
+INCLUDE_ASM(criAtomSequence_StopByCueSheet);
+INCLUDE_ASM(criAtomSequence_GetStatus);
+INCLUDE_ASM(criAtomSequence_CountPlaying);
+INCLUDE_ASM(criAtomSequence_GetPlaybackTime);
+INCLUDE_ASM(criAtomSequence_FindPlaybackTime);
+INCLUDE_ASM(criAtomSequence_GetPlayingFlag);
+INCLUDE_ASM(criAtomSequence_ActivatePlayList);
+INCLUDE_ASM(criAtomSequence_AddPlayingList2Track);
+INCLUDE_ASM(criAtomSequenceTrack_AddPlayingList);
+INCLUDE_ASM(criAtomSequence_SetGlobalVolume);
+INCLUDE_ASM(criAtomSequence_UpdateBlockList);
+INCLUDE_ASM(criAtomSequence_ChangeFloat32ByVelocityForTrack);
+INCLUDE_ASM(criAtomSequence_FindTrack);
+INCLUDE_ASM(criAtomSequencePlaybackInfo_OverwriteParameterFloat32);
+INCLUDE_ASM(criAtomSequenceBlock_GetFirstTrack);
+INCLUDE_ASM(criAtomSequenceBlock_MoveTrackItem);
+INCLUDE_ASM(criAtomSequenceTrack_AddAisacId);
+INCLUDE_ASM(criAtom_GetLinkedObject);
+INCLUDE_ASM(criAtomSequenceBlock_Execute);
+INCLUDE_ASM(criAtomSequenceBlock_UpdateChildren);
+INCLUDE_ASM(criAtomSequenceBlock_Jump);
+INCLUDE_ASM(criAtomExCategory_ApplyParameters);
+INCLUDE_ASM(criAtomSequence_ProcessCommands);
+INCLUDE_ASM(criAtomSequenceBlock_SetPlaybackTime);
+INCLUDE_ASM(criAtomSequenceBlock_IsPlaying);
+INCLUDE_ASM(criAtomSequence_ApplyAisacGraphs);
+INCLUDE_ASM(criAtom_StopPlayListItems);
+INCLUDE_ASM(criAtomExCue_StartSequenceTrack);
+INCLUDE_ASM(criAtom_CollectPlaybackInfoList);
+INCLUDE_ASM(criAtomExPlayback_ExecutePauseAction);
+INCLUDE_ASM(criAtom_ProcessTrackEvent);
+INCLUDE_ASM(criAtom_SetPlaybackInfoListField);
+INCLUDE_ASM(criAtom_StopPlaybackItem);
+INCLUDE_ASM(criAtom_StopPlayListItem);
+INCLUDE_ASM(criAtom_SetControlChange);
+INCLUDE_ASM(criAtom_FreePlayListItems);
+INCLUDE_ASM(criAtom_PrepareBlockItem);
+INCLUDE_ASM(criAtom_StopMatchingPlayListItems);
+INCLUDE_ASM(criAtom_EnumerateTrackItems);
+INCLUDE_ASM(criAtom_StartPlaybackOnce);
+INCLUDE_ASM(criAtomExPlayback_ApplyPauseVolume);
+INCLUDE_ASM(criAtomExPlayback_ApplyPauseVolumeWithFade);
+INCLUDE_ASM(criAtomSequencePlayListItem_Tick);
+INCLUDE_ASM(criAtomSequenceBlock_CountActivePlayers);
+INCLUDE_ASM(criAtom_UseInstrument);
+INCLUDE_ASM(criAtomPlayer_CanUseInstrument);

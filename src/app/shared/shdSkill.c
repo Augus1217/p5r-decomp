@@ -1,49 +1,49 @@
 #include "include_asm.h"
 #include "app/shared/shdSkill.h"
 
-INCLUDE_ASM(shdSkillNameDraw); // void shdSkillNameDraw(__int64, shdSkillNameDrawParam1 *, __n128, long double, long double, long double)
-INCLUDE_ASM(shdSkillGetSkill); // char shdSkillGetSkill(int Idx, datPersonaWork *persona, int ofs, shdSkillStockData *personaSkill)
-INCLUDE_ASM(shdSkillListSetData); // __int64 shdSkillListSetData(datPersonaWork *, unsigned int, shdSkillListInfo *)
-INCLUDE_ASM(shdSkillEffectInit); // __int64 shdSkillEffectInit(shdSkillEffectState *)
-INCLUDE_ASM(shdSkillEffectUpdate); // void shdSkillEffectUpdate(shdSkillEffect2 *)
-INCLUDE_ASM(shdSkillEffectUpdateEnd); // void shdSkillEffectUpdateEnd(shdSkillEffect2 *, long double)
-INCLUDE_ASM(shdSkillEffectSetSlot); // void shdSkillEffectSetSlot(shdSkillDispWork *, __int16)
-INCLUDE_ASM(shdSkillMenuUpdate); // __int64 shdSkillMenuUpdate(shdSkillMenuWork *)
-INCLUDE_ASM(shdSkillTweenUpdate); // __int64 shdSkillTweenUpdate(shdSkillTweenWork *)
-INCLUDE_ASM(shdSkillScrollUpdate); // __int64 shdSkillScrollUpdate(shdSkillScrollWork *)
-INCLUDE_ASM(shdSkillParticleUpdate); // __int64 shdSkillParticleUpdate(shdSkillParticleWork *)
-INCLUDE_ASM(shdSkillEffectStart); // void shdSkillEffectStart(shdSkillEffect *, __int16, __int16, int)
-INCLUDE_ASM(shdSkillEffectStartEx); // void shdSkillEffectStartEx(shdSkillEffect *, __int16, __int16, int)
-INCLUDE_ASM(shdSkillPersonaSetSlot); // void shdSkillPersonaSetSlot(shdSkillDispListWork *, __int16)
-INCLUDE_ASM(shdSkillSelectUpdate); // __int64 shdSkillSelectUpdate(shdSkillSelectWork *)
-INCLUDE_ASM(shdSkillListInitDispData); // void shdSkillListInitDispData(shdPersonaSkillList3 *skill_list)
-INCLUDE_ASM(shdPersonaSkillWindowInit); // void shdPersonaSkillWindowInit(shdPersonaSkillWindow *)
-INCLUDE_ASM(shdPersonaParamPanelAnim); // void shdPersonaParamPanelAnim(shdPersonaParamPanel *)
-INCLUDE_ASM(shdSkillListSetSlotEnable); // void shdSkillListSetSlotEnable(shdSkillListSlots *, __int16, char)
-INCLUDE_ASM(shdSkillListDrawDispDataByMode); // void shdSkillListDrawDispDataByMode(__int64, long double, long double, double, long double, long double, long double, __int64, __int64, __int64, __int64, _WORD *)
-INCLUDE_ASM(shdSkillListDrawDispData); // void shdSkillListDrawDispData(long double a1, long double a2, long double a3, long double a4, long double a5, unsigned int a6, _BYTE *x1_0, __int64 a8, char a9, float *x4_0, shdSkillListDrawDispDataParam10 *, char a12, char a13, char a14, char a15, shdSkillListDrawDispDataParam15 *, sprWork_s *a17)
-INCLUDE_ASM(shdSkillIconSpriteDraw); // sprWork_s *shdSkillIconSpriteDraw(sprWork_s *, char, float *, shdSkillIconSpriteDrawParam3 *, float, float, float, float)
-INCLUDE_ASM(shdSkillDrawIcon); // void shdSkillDrawIcon(unsigned int, unsigned __int16, float, float, float, float, float)
-INCLUDE_ASM(shdSkillDrawQueue); // __int64 shdSkillDrawQueue(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(shdSkillIconTaskDraw); // void shdSkillIconTaskDraw(double, double, long double, __int64, shdSkillIconDraw *)
-INCLUDE_ASM(shdSkillDrawInfoPanel); // void shdSkillDrawInfoPanel(unsigned __int8, unsigned int, unsigned __int16, unsigned int, datPersonaWork *, long double, long double, long double, __int64, float *, char)
-INCLUDE_ASM(shdSkillDrawNumber); // float shdSkillDrawNumber(__int64, int, __int64, float, float, float, float)
-INCLUDE_ASM(shdPersonaPanelUpdateCursor); // __int64 shdPersonaPanelUpdateCursor(shdPersonaPanelData *, char, char, char, char, char, shdPersonaStatusFlashState *)
-INCLUDE_ASM(shdPersonaSetCheckFlag); // void shdPersonaSetCheckFlag(shdPersonaCheckFlagHolder *, char)
-INCLUDE_ASM(shdPersonaSetFlag); // void shdPersonaSetFlag(shdPersonaPanelData *, char)
-INCLUDE_ASM(shdPersonaPanelGetWork); // __int64 shdPersonaPanelGetWork(shdPersonaPanelWork *)
-INCLUDE_ASM(shdSkillListGetCursorFromSkillID); // __int16 shdSkillListGetCursorFromSkillID(shdSkillCursorList *skill_list, unsigned __int16 skillID)
-INCLUDE_ASM(shdSkillListGetCount); // __int64 shdSkillListGetCount(shdSkillDispEntry *)
-INCLUDE_ASM(shdSkillListSkillInsert); // unsigned __int16 *shdSkillListSkillInsert(shdSkillList *, unsigned __int16, char)
-INCLUDE_ASM(shdPersonaSkillListSetSkillId); // void shdPersonaSkillListSetSkillId(shdPersonaSkillList *, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(shdPersonaPanelWorkReplaceSkill); // unsigned __int16 *shdPersonaPanelWorkReplaceSkill(shdPersonaPanelWorkEx *, unsigned __int16, unsigned __int16, char)
-INCLUDE_ASM(shdSkillSwapSlotId); // void shdSkillSwapSlotId(__int64, unsigned __int16, shdSkillSlotTable *)
-INCLUDE_ASM(shdSkillListGetNextCount); // __int64 shdSkillListGetNextCount(shdSkillNextList *)
-INCLUDE_ASM(shdSkillListGetTopCount); // __int64 shdSkillListGetTopCount(shdSkillTopList *)
-INCLUDE_ASM(shdSkillListTopNextSkillDelete); // void shdSkillListTopNextSkillDelete(shdSkillTopNextList *)
-INCLUDE_ASM(shdPersonaSkillShuffleSelect); // void shdPersonaSkillShuffleSelect(shdPersonaSkillList2 *, void *, void *)
-INCLUDE_ASM(shdPersonaSkillEffectSetParam); // __int64 shdPersonaSkillEffectSetParam(shdPersonaEffectList *, __int16, __int16, char)
-INCLUDE_ASM(shdPersonaSkillEffectUpdate); // __int64 shdPersonaSkillEffectUpdate(shdPersonaEffectList *)
-INCLUDE_ASM(shdSkillPanelFrameDraw); // void shdSkillPanelFrameDraw(unsigned __int8, shdSkillPanelFrameDrawParam1 *, float, float, float)
-INCLUDE_ASM(shdSkillListDrawCursorGlow); // void shdSkillListDrawCursorGlow(unsigned __int8, _BYTE *, __int64, shdSkillPanelFrameParam3 *, float, float)
-INCLUDE_ASM(shdSkillListDrawNumber); // void shdSkillListDrawNumber(unsigned int, unsigned int, __int64, char, float, float)
+INCLUDE_ASM(shdSkillNameDraw);
+INCLUDE_ASM(shdSkillGetSkill);
+INCLUDE_ASM(shdSkillListSetData);
+INCLUDE_ASM(shdSkillEffectInit);
+INCLUDE_ASM(shdSkillEffectUpdate);
+INCLUDE_ASM(shdSkillEffectUpdateEnd);
+INCLUDE_ASM(shdSkillEffectSetSlot);
+INCLUDE_ASM(shdSkillMenuUpdate);
+INCLUDE_ASM(shdSkillTweenUpdate);
+INCLUDE_ASM(shdSkillScrollUpdate);
+INCLUDE_ASM(shdSkillParticleUpdate);
+INCLUDE_ASM(shdSkillEffectStart);
+INCLUDE_ASM(shdSkillEffectStartEx);
+INCLUDE_ASM(shdSkillPersonaSetSlot);
+INCLUDE_ASM(shdSkillSelectUpdate);
+INCLUDE_ASM(shdSkillListInitDispData);
+INCLUDE_ASM(shdPersonaSkillWindowInit);
+INCLUDE_ASM(shdPersonaParamPanelAnim);
+INCLUDE_ASM(shdSkillListSetSlotEnable);
+INCLUDE_ASM(shdSkillListDrawDispDataByMode);
+INCLUDE_ASM(shdSkillListDrawDispData);
+INCLUDE_ASM(shdSkillIconSpriteDraw);
+INCLUDE_ASM(shdSkillDrawIcon);
+INCLUDE_ASM(shdSkillDrawQueue);
+INCLUDE_ASM(shdSkillIconTaskDraw);
+INCLUDE_ASM(shdSkillDrawInfoPanel);
+INCLUDE_ASM(shdSkillDrawNumber);
+INCLUDE_ASM(shdPersonaPanelUpdateCursor);
+INCLUDE_ASM(shdPersonaSetCheckFlag);
+INCLUDE_ASM(shdPersonaSetFlag);
+INCLUDE_ASM(shdPersonaPanelGetWork);
+INCLUDE_ASM(shdSkillListGetCursorFromSkillID);
+INCLUDE_ASM(shdSkillListGetCount);
+INCLUDE_ASM(shdSkillListSkillInsert);
+INCLUDE_ASM(shdPersonaSkillListSetSkillId);
+INCLUDE_ASM(shdPersonaPanelWorkReplaceSkill);
+INCLUDE_ASM(shdSkillSwapSlotId);
+INCLUDE_ASM(shdSkillListGetNextCount);
+INCLUDE_ASM(shdSkillListGetTopCount);
+INCLUDE_ASM(shdSkillListTopNextSkillDelete);
+INCLUDE_ASM(shdPersonaSkillShuffleSelect);
+INCLUDE_ASM(shdPersonaSkillEffectSetParam);
+INCLUDE_ASM(shdPersonaSkillEffectUpdate);
+INCLUDE_ASM(shdSkillPanelFrameDraw);
+INCLUDE_ASM(shdSkillListDrawCursorGlow);
+INCLUDE_ASM(shdSkillListDrawNumber);

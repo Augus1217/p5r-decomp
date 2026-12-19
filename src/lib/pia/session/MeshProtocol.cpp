@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "lib/pia/session/MeshProtocol.h"
 
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocolC1Ev); // void nn::pia::session::MeshProtocol::MeshProtocol(nn::pia::session::MeshProtocol *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocolD1Ev); // void nn::pia::session::MeshProtocol::~MeshProtocol(nn::pia::session::MeshProtocol *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol6DeleteEv); // void nn::pia::session::MeshProtocol::Delete(nn::pia::session::MeshProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol10InitializeEv); // nn::pia::Result nn::pia::session::MeshProtocol::Initialize(nn::pia::session::MeshProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol8FinalizeEv); // __int64 nn::pia::session::MeshProtocol::Finalize(nn::pia::session::MeshProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol18NoticeStationEventEl); // _QWORD *nn::pia::session::MeshProtocol::NoticeStationEvent(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia7session4Mesh19InitTransportParamsEv); // nn::pia::Result nn::pia::session::Mesh::InitTransportParams(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol8DispatchEv); // __int64 nn::pia::session::MeshProtocol::Dispatch(nn::pia::session::MeshProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol11ParseHelperERKNS0_9transport23ReceivedMessageAccessorE); // __int64 nn::pia::session::MeshProtocol::ParseHelper(nn::pia::session::MeshProtocol *this, nn::pia::transport::ReceivedMessageAccessor *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol14SendUpdateMeshEci); // void nn::pia::session::MeshProtocol::SendUpdateMesh(__int64, char, int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol11SendMessageEj); // nn::pia::Result nn::pia::session::MeshProtocol::SendMessage(nn::pia::session::MeshProtocol *this, unsigned int messageType)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19ParseMigrationStartERKNS0_9transport23ReceivedMessageAccessorE); // __int64 nn::pia::session::MeshProtocol::ParseMigrationStart(nn::pia::session::MeshProtocol *this, nn::pia::transport::ReceivedMessageAccessor *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol28ParseConnectionFailureNoticeEml); // __int64 nn::pia::session::MeshProtocol::ParseConnectionFailureNotice(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol18SendMigrationStartEl); // bool nn::pia::session::MeshProtocol::SendMigrationStart(nn::pia::session::MeshProtocol *this, __int64 job)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol27SendConnectionFailureReportEjjj); // __int64 nn::pia::session::MeshProtocol::SendConnectionFailureReport(__int64, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol27SendConnectionFailureNoticeENS0_12StationIndexES3_S3_hj); // __int64 nn::pia::session::MeshProtocol::SendConnectionFailureNotice(nn::pia::session::MeshProtocol *this, nn::pia::StationIndex, nn::pia::StationIndex, nn::pia::StationIndex, unsigned __int8, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol16SendLeaveRequestEv); // _QWORD nn::pia::session::MeshProtocol::SendLeaveRequest(nn::pia::session::MeshProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol23SendDenyingJoinResponseERKNS0_6common14StationAddressEh); // __int64 nn::pia::session::MeshProtocol::SendDenyingJoinResponse(nn::pia::session::MeshProtocol *this, nn::pia::common::StationAddress *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol15SendDestroyMeshEj); // __int64 nn::pia::session::MeshProtocol::SendDestroyMesh(__int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19SendDestroyResponseEj); // __int64 nn::pia::session::MeshProtocol::SendDestroyResponse(__int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol12SendGreetingEh); // __int64 nn::pia::session::MeshProtocol::SendGreeting(nn::pia::session::MeshProtocol *this, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19SendMigrationFinishEc); // __int64 nn::pia::session::MeshProtocol::SendMigrationFinish(__int64, char)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20SendGreetingResponseEj); // __int64 nn::pia::session::MeshProtocol::SendGreetingResponse(__int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia4mesh12MeshProtocol18SendMigrationStartEhh); // __int64 nn::pia::mesh::MeshProtocol::SendMigrationStart(nn::pia::mesh::MeshProtocol *this, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol33SendRequestDirectConnectionReportEj); // __int64 nn::pia::session::MeshProtocol::SendRequestDirectConnectionReport(__int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20SendConnectionReportEjjjPjc); // __int64 nn::pia::session::MeshProtocol::SendConnectionReport(__int64, unsigned int, unsigned int, unsigned int, _DWORD *, char)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol24SendRelayRouteDirectionsEv); // __int64 nn::pia::session::MeshProtocol::SendRelayRouteDirections(nn::pia::session::MeshProtocol *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol23SendMultiMigrationStartEPb); // __int64 nn::pia::session::MeshProtocol::SendMultiMigrationStart(nn::pia::session::MeshProtocol *, bool *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol30SendMultiMigrationRankDecisionEjlPj); // __int64 nn::pia::session::MeshProtocol::SendMultiMigrationRankDecision(__int64, unsigned int, __int64, unsigned int *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol17SendKickoutNoticeEhh); // __int64 nn::pia::session::MeshProtocol::SendKickoutNotice(nn::pia::session::MeshProtocol *, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol15SendJoinRequestElPj); // _QWORD nn::pia::session::MeshProtocol::SendJoinRequest(nn::pia::session::MeshProtocol *this, __int64, unsigned int *)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20MakeJoinResponseDataEhPPhPj); // __int64 nn::pia::session::MeshProtocol::MakeJoinResponseData(nn::pia::session::MeshProtocol *this, unsigned __int8, unsigned __int8 **, unsigned int *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol24SetProcessJoinRequestJobEPv); // __int64 nn::pia::session::MeshProtocol::SetProcessJoinRequestJob(nn::pia::session::MeshProtocol *this, void *job)
-INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob8SetOwnerEl); // __int64 nn::pia::common::StepSequenceJob::SetOwner(nn::pia::common::StepSequenceJob *this, __int64 owner)
-INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol26SetWaitingLeaveResponseJobEPNS0_6common15StepSequenceJobE); // void nn::pia::session::MeshProtocol::SetWaitingLeaveResponseJob(nn::pia::session::MeshProtocol *, nn::pia::common::StepSequenceJob *)
-INCLUDE_ASM(_ZNK2nn3pia4mesh12MeshProtocol5TraceERKNS0_6common9TraceFlagE); // void nn::pia::mesh::MeshProtocol::Trace(nn::pia::mesh::MeshProtocol *, nn::pia::common::TraceFlag *)
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocolC1Ev);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocolD1Ev);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol6DeleteEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol10InitializeEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol8FinalizeEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol18NoticeStationEventEl);
+INCLUDE_ASM(_ZN2nn3pia7session4Mesh19InitTransportParamsEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol8DispatchEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol11ParseHelperERKNS0_9transport23ReceivedMessageAccessorE);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol14SendUpdateMeshEci);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol11SendMessageEj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19ParseMigrationStartERKNS0_9transport23ReceivedMessageAccessorE);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol28ParseConnectionFailureNoticeEml);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol18SendMigrationStartEl);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol27SendConnectionFailureReportEjjj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol27SendConnectionFailureNoticeENS0_12StationIndexES3_S3_hj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol16SendLeaveRequestEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol23SendDenyingJoinResponseERKNS0_6common14StationAddressEh);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol15SendDestroyMeshEj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19SendDestroyResponseEj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol12SendGreetingEh);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol19SendMigrationFinishEc);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20SendGreetingResponseEj);
+INCLUDE_ASM(_ZN2nn3pia4mesh12MeshProtocol18SendMigrationStartEhh);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol33SendRequestDirectConnectionReportEj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20SendConnectionReportEjjjPjc);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol24SendRelayRouteDirectionsEv);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol23SendMultiMigrationStartEPb);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol30SendMultiMigrationRankDecisionEjlPj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol17SendKickoutNoticeEhh);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol15SendJoinRequestElPj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol20MakeJoinResponseDataEhPPhPj);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol24SetProcessJoinRequestJobEPv);
+INCLUDE_ASM(_ZN2nn3pia6common15StepSequenceJob8SetOwnerEl);
+INCLUDE_ASM(_ZN2nn3pia7session12MeshProtocol26SetWaitingLeaveResponseJobEPNS0_6common15StepSequenceJobE);
+INCLUDE_ASM(_ZNK2nn3pia4mesh12MeshProtocol5TraceERKNS0_6common9TraceFlagE);

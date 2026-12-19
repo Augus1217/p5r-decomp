@@ -1,44 +1,44 @@
 #include "include_asm.h"
 #include "app/battle/btlUnit.h"
 
-INCLUDE_ASM(_ZN3btl4UnitD1Ev); // void btl::Unit::~Unit(btl::Unit *this)
-INCLUDE_ASM(btlUnitReleaseActor); // __int64 btlUnitReleaseActor(btl::Unit *)
-INCLUDE_ASM(_ZN3btl4UnitD0Ev); // __int64 btl::Unit::~Unit(__int64 a1)
-INCLUDE_ASM(_ZN3btl4Unit6CreateEP11datUnit_tagcc); // btl::Unit *btl::Unit::Create(datUnit *, char, char, int)
-INCLUDE_ASM(btlUnitIsNineFlag); // __int64 btlUnitIsNineFlag(__int64 a1)
-INCLUDE_ASM(_ZN3btl4Unit12SetCollisionEi); // void btl::Unit::SetCollision(btl::Unit *this, int type)
-INCLUDE_ASM(btlUnitCopyRef); // void btlUnitCopyRef(btlUnitRef *, btlUnitRef *)
-INCLUDE_ASM(_ZNK3btl4Unit7IsReadyEv); // char btl::Unit::IsReady(btl::Unit *this)
-INCLUDE_ASM(_ZN3btl4Unit10SetHPGaugeEPNS_7PackageEPv); // void btl::Unit::SetHPGauge(btl::Unit *this, btl::Package *pkg, void *handle)
-INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionCenterEv); // long double btl::Unit::GetCollisionCenter(btl::Unit *)
-INCLUDE_ASM(_ZNK3btl4Unit24GetCollisionBottomCenterEv); // float btl::Unit::GetCollisionBottomCenter(btl::Unit *)
-INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionHeightEv); // long double btl::Unit::GetCollisionHeight(btl::Unit *)
-INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionOffsetEv); // void btl::Unit::GetCollisionOffset(gfw::Vec3 *this, btl::Unit *a2)
-INCLUDE_ASM(_ZNK3btl4Unit24GetCollisionBottomOffsetEv); // _QWORD *btl::Unit::GetCollisionBottomOffset(gfw::Vec3 *, btl::Unit *)
-INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionRadiusEv); // long double btl::Unit::GetCollisionRadius(btl::Unit *)
-INCLUDE_ASM(_ZNK3btl4Unit11IsCollisionEPS0_RKN3gfw6Point3Ef); // char btl::Unit::IsCollision(btl::Unit *this, btl::Unit *trgUnit, gfw::Point3 *trgCenter, long double space)
-INCLUDE_ASM(_ZNK3btl4Unit11IsCollisionERKN3gfw6Point3EPS0_S4_f); // char btl::Unit::IsCollision(btl::Unit *this, gfw::Point3 *ownCenter, btl::Unit *trgUnit, gfw::Point3 *trgCenter, float space)
-INCLUDE_ASM(btlUnitGetHomeX); // float btlUnitGetHomeX(btl::Unit *)
-INCLUDE_ASM(btlUnitUpdateRotation); // void btlUnitUpdateRotation(btlCutsceneUnitView *, __int64, long double)
-INCLUDE_ASM(_ZN3btl4Unit13UpdateEffectsEPNS_7PackageEf); // __int64 btl::Unit::UpdateEffects(btlCutsceneUnitResetView *, btl::Package *, long double)
-INCLUDE_ASM(_ZN3btl4Unit13UpdateControlEPNS_7PackageEf); // void btl::Unit::UpdateControl(btl::Unit *this, btl::Package *pkg, float deltaTime)
-INCLUDE_ASM(_ZN3btl4Unit7Visible6UpdateEf); // void btl::Unit::Visible::Update(btl::Unit::Visible *this, float deltaTime)
-INCLUDE_ASM(_ZN3btl4Unit17GetCenterPositionEv); // long double btl::Unit::GetCenterPosition(btl::Unit *)
-INCLUDE_ASM(j__ZN3btl4Unit17GetCenterPositionEv); // long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *)
-INCLUDE_ASM(btlUnitCanBeHit); // bool btlUnitCanBeHit(datUnit *)
-INCLUDE_ASM(btlUnitGetSkillList); // __int64 btlUnitGetSkillList(long double, btl::Unit *)
-INCLUDE_ASM(_ZN3btl4Unit15AddDamageEffectEPNS_7PackageEi); // __int64 btl::Unit::AddDamageEffect(btl::Unit *, btl::Package *, int)
-INCLUDE_ASM(_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji); // __int64 btl::Unit::AddDamageMoney(btl::Unit *, btlPackageMoney *, unsigned int, int)
-INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEcc); // _DWORD *btl::Unit::SetHitFlag(btl::Unit *result, char, char)
-INCLUDE_ASM(btlEnemySetupEntry); // __int64 btlEnemySetupEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(btlEnemySetup); // void btlEnemySetup(btlEnemyUnit *a1, btlEnemySetupSource *a2)
-INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagc); // __int64 btl::Unit::UpdateEndTurnGauge(btl::Unit *result, btlPackageEndTurn *, char)
-INCLUDE_ASM(_ZN3btl4Unit17UpdateAttackGaugeEP20btlPackageAttack_tagii); // __int64 btl::Unit::UpdateAttackGauge(btl::Unit *, btlPackageAttack *, int, int)
-INCLUDE_ASM(_ZN3btl4Unit12IsGaugeReadyEP19btlPackageGauge_tagc); // __int64 btl::Unit::IsGaugeReady(btl::Unit *, btlPackageGauge *, char)
-INCLUDE_ASM(_ZN3btl4Unit10ResetGaugeEv); // __int64 btl::Unit::ResetGauge(btl::Unit *)
-INCLUDE_ASM(_ZN3btl4Unit17UpdateGaugeEffectEPNS_7PackageEP20btlUnitEffectArg_tag); // __int64 btl::Unit::UpdateGaugeEffect(btl::Unit *, btl::Package *, btlUnitGaugeEffectHolder *)
-INCLUDE_ASM(_ZN3btl4Unit17SetActorNodeOwnerEv); // _QWORD *btl::Unit::SetActorNodeOwner(btl::Unit *)
-INCLUDE_ASM(btlEncountBonus); // datEncountTable *btlEncountBonus(btlEncountBonus_t *, btlEncountBonusSource *)
-INCLUDE_ASM(btlEncountBonusAdd); // datEncountTable *btlEncountBonusAdd(btlEncountBonus_t *, btlEncountBonusAddSource *)
-INCLUDE_ASM(btlEncountSlot); // datEncountTable *btlEncountSlot(btlEncountSlot_t *, btlEncountSlotSource *)
-INCLUDE_ASM(_ZN3btl4Unit17GetBoundingSphereEPNS_7PackageES2_); // _QWORD *btl::Unit::GetBoundingSphere(btl::Unit *, btl::Package *, btl::Package *)
+INCLUDE_ASM(_ZN3btl4UnitD1Ev);
+INCLUDE_ASM(btlUnitReleaseActor);
+INCLUDE_ASM(_ZN3btl4UnitD0Ev);
+INCLUDE_ASM(_ZN3btl4Unit6CreateEP11datUnit_tagcc);
+INCLUDE_ASM(btlUnitIsNineFlag);
+INCLUDE_ASM(_ZN3btl4Unit12SetCollisionEi);
+INCLUDE_ASM(btlUnitCopyRef);
+INCLUDE_ASM(_ZNK3btl4Unit7IsReadyEv);
+INCLUDE_ASM(_ZN3btl4Unit10SetHPGaugeEPNS_7PackageEPv);
+INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionCenterEv);
+INCLUDE_ASM(_ZNK3btl4Unit24GetCollisionBottomCenterEv);
+INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionHeightEv);
+INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionOffsetEv);
+INCLUDE_ASM(_ZNK3btl4Unit24GetCollisionBottomOffsetEv);
+INCLUDE_ASM(_ZNK3btl4Unit18GetCollisionRadiusEv);
+INCLUDE_ASM(_ZNK3btl4Unit11IsCollisionEPS0_RKN3gfw6Point3Ef);
+INCLUDE_ASM(_ZNK3btl4Unit11IsCollisionERKN3gfw6Point3EPS0_S4_f);
+INCLUDE_ASM(btlUnitGetHomeX);
+INCLUDE_ASM(btlUnitUpdateRotation);
+INCLUDE_ASM(_ZN3btl4Unit13UpdateEffectsEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl4Unit13UpdateControlEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl4Unit7Visible6UpdateEf);
+INCLUDE_ASM(_ZN3btl4Unit17GetCenterPositionEv);
+INCLUDE_ASM(j__ZN3btl4Unit17GetCenterPositionEv);
+INCLUDE_ASM(btlUnitCanBeHit);
+INCLUDE_ASM(btlUnitGetSkillList);
+INCLUDE_ASM(_ZN3btl4Unit15AddDamageEffectEPNS_7PackageEi);
+INCLUDE_ASM(_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji);
+INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEcc);
+INCLUDE_ASM(btlEnemySetupEntry);
+INCLUDE_ASM(btlEnemySetup);
+INCLUDE_ASM(_ZN3btl4Unit18UpdateEndTurnGaugeEP21btlPackageEndTurn_tagc);
+INCLUDE_ASM(_ZN3btl4Unit17UpdateAttackGaugeEP20btlPackageAttack_tagii);
+INCLUDE_ASM(_ZN3btl4Unit12IsGaugeReadyEP19btlPackageGauge_tagc);
+INCLUDE_ASM(_ZN3btl4Unit10ResetGaugeEv);
+INCLUDE_ASM(_ZN3btl4Unit17UpdateGaugeEffectEPNS_7PackageEP20btlUnitEffectArg_tag);
+INCLUDE_ASM(_ZN3btl4Unit17SetActorNodeOwnerEv);
+INCLUDE_ASM(btlEncountBonus);
+INCLUDE_ASM(btlEncountBonusAdd);
+INCLUDE_ASM(btlEncountSlot);
+INCLUDE_ASM(_ZN3btl4Unit17GetBoundingSphereEPNS_7PackageES2_);

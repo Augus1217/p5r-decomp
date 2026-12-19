@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/unknown/appScreen.h"
 
-INCLUDE_ASM(appScreenShotInitialize); // void appScreenShotInitialize(__int64 a1)
-INCLUDE_ASM(appScreenShotEnableState); // void appScreenShotEnableState(__int64 a1)
-INCLUDE_ASM(appScreenShotStartHandler); // void appScreenShotStartHandler()
-INCLUDE_ASM(appScreenShotStopHandler); // void appScreenShotStopHandler()
-INCLUDE_ASM(appScreenShotDisableState); // void appScreenShotDisableState(__int64 a1)
-INCLUDE_ASM(appKeyHelpGetReadyFlag); // unsigned __int8 appKeyHelpGetReadyFlag(const void *pThis)
-INCLUDE_ASM(appHelpTextInit); // _QWORD *appHelpTextInit(_QWORD *result)
-INCLUDE_ASM(appNexSendCompleteHandler); // void appNexSendCompleteHandler()
-INCLUDE_ASM(j_j__ZdlPv_got_4); // __int64 j_j__ZdlPv_got_4(void *)
-INCLUDE_ASM(appNexReceiveHandler); // void appNexReceiveHandler()
-INCLUDE_ASM(appSharePlayEnableDone); // void appSharePlayEnableDone()
-INCLUDE_ASM(appSharePlayDisableDone); // void appSharePlayDisableDone()
-INCLUDE_ASM(appGetZero); // __int64 appGetZero()
-INCLUDE_ASM(appKeyGuideInit); // __int64 appKeyGuideInit(__int64 result)
-INCLUDE_ASM(appNexSessionHandler); // void appNexSessionHandler()
-INCLUDE_ASM(j_j__ZdlPv_got_5); // __int64 j_j__ZdlPv_got_5(void *)
-INCLUDE_ASM(appNexErrorReportHandler); // void appNexErrorReportHandler()
-INCLUDE_ASM(appNop); // void appNop()
-INCLUDE_ASM(appRecordingEnableState); // void appRecordingEnableState(__int64 a1)
-INCLUDE_ASM(appRecordingDisableState); // void appRecordingDisableState(__int64 a1)
-INCLUDE_ASM(appGetFlag8); // __int64 appGetFlag8(__int64 a1)
-INCLUDE_ASM(stopSoundAdx2); // int stopSoundAdx2(int a1)
+INCLUDE_ASM(appScreenShotInitialize);
+INCLUDE_ASM(appScreenShotEnableState);
+INCLUDE_ASM(appScreenShotStartHandler);
+INCLUDE_ASM(appScreenShotStopHandler);
+INCLUDE_ASM(appScreenShotDisableState);
+INCLUDE_ASM(appKeyHelpGetReadyFlag);
+INCLUDE_ASM(appHelpTextInit);
+INCLUDE_ASM(appNexSendCompleteHandler);
+INCLUDE_ASM(j_j__ZdlPv_got_4);
+INCLUDE_ASM(appNexReceiveHandler);
+INCLUDE_ASM(appSharePlayEnableDone);
+INCLUDE_ASM(appSharePlayDisableDone);
+INCLUDE_ASM(appGetZero);
+INCLUDE_ASM(appKeyGuideInit);
+INCLUDE_ASM(appNexSessionHandler);
+INCLUDE_ASM(j_j__ZdlPv_got_5);
+INCLUDE_ASM(appNexErrorReportHandler);
+INCLUDE_ASM(appNop);
+INCLUDE_ASM(appRecordingEnableState);
+INCLUDE_ASM(appRecordingDisableState);
+INCLUDE_ASM(appGetFlag8);
+INCLUDE_ASM(stopSoundAdx2);

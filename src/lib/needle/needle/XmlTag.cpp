@@ -1,16 +1,16 @@
 #include "include_asm.h"
 #include "lib/needle/needle/XmlTag.h"
 
-INCLUDE_ASM(_ZN2hh6needle6XmlTagD0Ev); // void hh::needle::XmlTag::~XmlTag(hh::needle::XmlTag *this)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag8ParseEndEPc); // char *hh::needle::XmlTag::ParseEnd(hh::needle::XmlTag *this, char *)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag10CreateNodeEP20needleXmlContext_tag); // _QWORD *hh::needle::XmlTag::CreateNode(hh::needle::XmlTag *this, needleXmlContext *)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag11MatchesNameEP21needleXmlTagMatch_tag); // gameScanner *hh::needle::XmlTag::MatchesName(hh::needle::XmlTag *this, needleXmlTagMatch *)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag6AcceptEP24needleXmlNodeVisitor_tag); // __int64 hh::needle::XmlTag::Accept(hh::needle::XmlTag *this, needleXmlNodeVisitor *)
-INCLUDE_ASM(_ZN2hh6needle10ScanAttribEP17needleScanner_tagPKci); // char *hh::needle::ScanAttrib(needleScanner *pScanner, const char *pText, int flags)
-INCLUDE_ASM(_ZN2hh6needle7ElementD1Ev); // void hh::needle::Element::~Element(hh::needle::Element *this)
-INCLUDE_ASM(_ZN2hh6needle7ElementD0Ev); // void hh::needle::Element::~Element(hh::needle::Element *this)
-INCLUDE_ASM(_ZN2hh6needle18LookupScannerValueEP20needleLookupArgs_tagll); // __int64 hh::needle::LookupScannerValue(needleLookupArgs *, __int64, __int64)
-INCLUDE_ASM(_ZN2hh6needle17HeapTryAllocSmallEP22needleScannerCheck_tag); // __int64 hh::needle::HeapTryAllocSmall(struct needleScannerCheck *this)
-INCLUDE_ASM(_ZN2hh6needle23FindOrCreateScannerNodeEPNS0_9AttributeEl); // _QWORD *hh::needle::FindOrCreateScannerNode(hh::needle::Attribute *, __int64)
-INCLUDE_ASM(_ZN2hh6needle10RecordPool5AllocEv); // _QWORD *hh::needle::RecordPool::Alloc(hh::needle::RecordPool *this)
-INCLUDE_ASM(_ZN2hh6needle14ParseDirectiveEP25needleElementScanAttr_tagPc); // _BYTE *hh::needle::ParseDirective(needleElementScanAttr *, char *)
+INCLUDE_ASM(_ZN2hh6needle6XmlTagD0Ev);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag8ParseEndEPc);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag10CreateNodeEP20needleXmlContext_tag);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag11MatchesNameEP21needleXmlTagMatch_tag);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag6AcceptEP24needleXmlNodeVisitor_tag);
+INCLUDE_ASM(_ZN2hh6needle10ScanAttribEP17needleScanner_tagPKci);
+INCLUDE_ASM(_ZN2hh6needle7ElementD1Ev);
+INCLUDE_ASM(_ZN2hh6needle7ElementD0Ev);
+INCLUDE_ASM(_ZN2hh6needle18LookupScannerValueEP20needleLookupArgs_tagll);
+INCLUDE_ASM(_ZN2hh6needle17HeapTryAllocSmallEP22needleScannerCheck_tag);
+INCLUDE_ASM(_ZN2hh6needle23FindOrCreateScannerNodeEPNS0_9AttributeEl);
+INCLUDE_ASM(_ZN2hh6needle10RecordPool5AllocEv);
+INCLUDE_ASM(_ZN2hh6needle14ParseDirectiveEP25needleElementScanAttr_tagPc);

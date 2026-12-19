@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/field/fldCurve.h"
 
-INCLUDE_ASM(fldCurveSplineSolve); // float fldCurveSplineSolve(fldCurve_t *a1)
-INCLUDE_ASM(IsSplineType); // char IsSplineType(int a_type)
-INCLUDE_ASM(fldCurveAllocate); // fldCurve_t *fldCurveAllocate(int num)
-INCLUDE_ASM(fldCurveFree); // __int64 fldCurveFree(fldCurve_t *)
-INCLUDE_ASM(fldCurveClone); // fldCurve_t *fldCurveClone(fldCurve_t *pSrc)
-INCLUDE_ASM(fldCurveGetCtrlPntRatio); // float fldCurveGetCtrlPntRatio(fldCurve_t *pCurve, int index)
-INCLUDE_ASM(fldCurveGetPathTotalLength); // float fldCurveGetPathTotalLength(fldCurve_t *)
-INCLUDE_ASM(fldCurveFindNodeFromRatio); // int fldCurveFindNodeFromRatio(fldCurve_t *curve, float ratio)
-INCLUDE_ASM(fldCurveFindPrevNodeFromRatio); // int fldCurveFindPrevNodeFromRatio(fldCurve_t *curve, float ratio)
-INCLUDE_ASM(fldCurveFindPosition); // long double fldCurveFindPosition(fldCurve_t *, _VmathVector3 *, _VmathVector3 *, float)
-INCLUDE_ASM(fldCurveSplineGetPos); // void fldCurveSplineGetPos(fldCurve_t *pCurve, long double rate, _VmathVector3 *pResult)
-INCLUDE_ASM(fldCurveSplineCalcFromIndex); // __int64 fldCurveSplineCalcFromIndex(fldCurve_t *, _VmathVector3 *, _VmathVector3 *, long double)
-INCLUDE_ASM(fldCurveSplineGetPosFromLength); // void fldCurveSplineGetPosFromLength(fldCurve_t *pCurve, float length, _VmathVector3 *pResult)
-INCLUDE_ASM(fldCurveGetPathLength); // float fldCurveGetPathLength(fldCurve_t *pCurve, float startRatio, float endRatio)
-INCLUDE_ASM(fldCurveSplineComputeData); // __int64 fldCurveSplineComputeData(fldCurve_t *)
-INCLUDE_ASM(fldCurveClosestPointPath); // long double fldCurveClosestPointPath(fldCurve_t *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(sortNodePoint); // int sortNodePoint(fldCurvePathNode *, fldCurvePathNode *)
-INCLUDE_ASM(fldCurveClosestPointPathIterative); // void fldCurveClosestPointPathIterative(fldCurve_t *, _VmathVector3 *, _VmathVector3 *, float)
-INCLUDE_ASM(fldLocalCurveSplineMatrixMul); // void fldLocalCurveSplineMatrixMul(fldCameraMatrix *dst, fldCameraMatrix *geom, fldHitResult *basis)
-INCLUDE_ASM(fldEPLCreateTask); // gfdTask *fldEPLCreateTask(gfdTask *, _QWORD, _QWORD, _VmathVector3 *, float)
+INCLUDE_ASM(fldCurveSplineSolve);
+INCLUDE_ASM(IsSplineType);
+INCLUDE_ASM(fldCurveAllocate);
+INCLUDE_ASM(fldCurveFree);
+INCLUDE_ASM(fldCurveClone);
+INCLUDE_ASM(fldCurveGetCtrlPntRatio);
+INCLUDE_ASM(fldCurveGetPathTotalLength);
+INCLUDE_ASM(fldCurveFindNodeFromRatio);
+INCLUDE_ASM(fldCurveFindPrevNodeFromRatio);
+INCLUDE_ASM(fldCurveFindPosition);
+INCLUDE_ASM(fldCurveSplineGetPos);
+INCLUDE_ASM(fldCurveSplineCalcFromIndex);
+INCLUDE_ASM(fldCurveSplineGetPosFromLength);
+INCLUDE_ASM(fldCurveGetPathLength);
+INCLUDE_ASM(fldCurveSplineComputeData);
+INCLUDE_ASM(fldCurveClosestPointPath);
+INCLUDE_ASM(sortNodePoint);
+INCLUDE_ASM(fldCurveClosestPointPathIterative);
+INCLUDE_ASM(fldLocalCurveSplineMatrixMul);
+INCLUDE_ASM(fldEPLCreateTask);

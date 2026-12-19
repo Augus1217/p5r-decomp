@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/system/itfMenu.h"
 
-INCLUDE_ASM(itfMenuInitTask); // __int64 itfMenuInitTask(_DWORD *a1, void *a2, unsigned int a3)
-INCLUDE_ASM(itfMenuInitWorkBuild); // __int64 itfMenuInitWorkBuild(itfMenuInitWork *, itfMenuInitSlotTable *, unsigned int)
-INCLUDE_ASM(itfMenuInitSlotFlagsBuild); // __int64 itfMenuInitSlotFlagsBuild(_DWORD *, itfMenuInitSlotTable *, unsigned int)
-INCLUDE_ASM(itfMenuPageUpdate); // void itfMenuPageUpdate(_DWORD *, itfGaugeSource *, unsigned int, char)
-INCLUDE_ASM(itfMenuGaugeCollectSlots); // __int64 itfMenuGaugeCollectSlots(itfGaugeSource *, itfMenuInitParam *, int, int, int)
-INCLUDE_ASM(itfGaugeLevelsBuild); // __int64 itfGaugeLevelsBuild(itfGaugeSource *, unsigned int, int *)
-INCLUDE_ASM(itfGaugeLevelsBuildBase); // __int64 itfGaugeLevelsBuildBase(itfGaugeSource *, unsigned int, itfGaugeLevelsBase *)
-INCLUDE_ASM(itfGaugeLevelsBuildLong); // __int64 itfGaugeLevelsBuildLong(itfGaugeSource *, unsigned int, itfGaugeLevelsLong *)
-INCLUDE_ASM(itfGaugeGetActiveLevel); // __int64 itfGaugeGetActiveLevel(__int64 a1)
-INCLUDE_ASM(itfGaugeLevelsBuildFull); // __int64 itfGaugeLevelsBuildFull(_DWORD *, unsigned int, itfGaugeLevelsFull *)
-INCLUDE_ASM(itfMenuGaugeInfer); // __int64 itfMenuGaugeInfer(_DWORD *, void *, itfMenuPageParam *, void *)
-INCLUDE_ASM(itfMenuGaugeFindSlots); // bool itfMenuGaugeFindSlots(itfGaugeSource *, unsigned int, unsigned int, int *, _QWORD *)
-INCLUDE_ASM(itfRoyalCardLevelCopy); // __int64 itfRoyalCardLevelCopy(_QWORD *, void *, void *)
-INCLUDE_ASM(itfWeightTableAdd); // void itfWeightTableAdd(itfWeightSum *, itfWeightSum *, itfWeightAddend *)
-INCLUDE_ASM(itfWeightTableAddExt); // void itfWeightTableAddExt(itfWeightSumExt *, itfWeightSumExt *, itfWeightAddendExt *)
-INCLUDE_ASM(itfWeightTableSoftmax); // void itfWeightTableSoftmax(itfWeightSumExt *)
-INCLUDE_ASM(itfMenuPageDraw); // __int64 itfMenuPageDraw(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(itfMenuMainCheckReady); // __int64 itfMenuMainCheckReady()
-INCLUDE_ASM(itfFormatIdName); // __int64 itfFormatIdName(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfRoyalCardGetTableOffset); // __int64 itfRoyalCardGetTableOffset(__int64 a1)
+INCLUDE_ASM(itfMenuInitTask);
+INCLUDE_ASM(itfMenuInitWorkBuild);
+INCLUDE_ASM(itfMenuInitSlotFlagsBuild);
+INCLUDE_ASM(itfMenuPageUpdate);
+INCLUDE_ASM(itfMenuGaugeCollectSlots);
+INCLUDE_ASM(itfGaugeLevelsBuild);
+INCLUDE_ASM(itfGaugeLevelsBuildBase);
+INCLUDE_ASM(itfGaugeLevelsBuildLong);
+INCLUDE_ASM(itfGaugeGetActiveLevel);
+INCLUDE_ASM(itfGaugeLevelsBuildFull);
+INCLUDE_ASM(itfMenuGaugeInfer);
+INCLUDE_ASM(itfMenuGaugeFindSlots);
+INCLUDE_ASM(itfRoyalCardLevelCopy);
+INCLUDE_ASM(itfWeightTableAdd);
+INCLUDE_ASM(itfWeightTableAddExt);
+INCLUDE_ASM(itfWeightTableSoftmax);
+INCLUDE_ASM(itfMenuPageDraw);
+INCLUDE_ASM(itfMenuMainCheckReady);
+INCLUDE_ASM(itfFormatIdName);
+INCLUDE_ASM(itfRoyalCardGetTableOffset);

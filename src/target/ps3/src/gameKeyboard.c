@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "target/ps3/src/gameKeyboard.h"
 
-INCLUDE_ASM(gfdTextureSlotBindAll); // __int64 gfdTextureSlotBindAll(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldIconTableCreateTextures); // __int64 fldIconTableCreateTextures(__int64 a1)
-INCLUDE_ASM(fldIconTableCheckPrepared); // __int64 fldIconTableCheckPrepared(__int64 a1)
-INCLUDE_ASM(gfdTextureSlotBind); // __int64 gfdTextureSlotBind(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(itfConfigButtonTaskGet); // __int64 itfConfigButtonTaskGet()
-INCLUDE_ASM(itfFieldIconProcess); // __int64 itfFieldIconProcess(__int64 a1)
-INCLUDE_ASM(utlOwnedPtrReset); // __int64 utlOwnedPtrReset(fldPanelCallbackOwner *)
-INCLUDE_ASM(gfdTextureSlotGetIndex); // __int64 gfdTextureSlotGetIndex(__int64 a1)
-INCLUDE_ASM(appInputCollectSlotModes); // __int64 appInputCollectSlotModes(appU32Array *, int)
-INCLUDE_ASM(gameIconTextureContextUpdate); // void gameIconTextureContextUpdate()
-INCLUDE_ASM(gameIconTextureSetDestroy); // __int64 gameIconTextureSetDestroy()
-INCLUDE_ASM(_ZN12gameKeyboardC1El); // char *gameKeyboard::gameKeyboard(appKeyboard *, __int64)
-INCLUDE_ASM(gameIconTextureSetDraw); // __int64 gameIconTextureSetDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldIconTextureSetCheckEmpty); // __int64 fldIconTextureSetCheckEmpty()
-INCLUDE_ASM(_ZN12gameKeyboardD1Ev); // __int64 gameKeyboard::~gameKeyboard(appKeyboard *)
-INCLUDE_ASM(fldIconTextureSetRelease); // __int64 fldIconTextureSetRelease(appKeyboard *)
-INCLUDE_ASM(_ZN12gameKeyboard7DestroyEv); // __int64 gameKeyboard::Destroy(gameKeyboard *this)
-INCLUDE_ASM(gameIconPreviewQueuePushById); // __int64 gameIconPreviewQueuePushById(gameIconTextureWork *, __int64 a2)
-INCLUDE_ASM(gameIconTextureSetHasId); // __int64 gameIconTextureSetHasId(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameIconPreviewQueuePushByShortId); // __int64 gameIconPreviewQueuePushByShortId(gameIconTextureWork *, __int64 a2)
-INCLUDE_ASM(gameIconTextureSetHasShortId); // __int64 gameIconTextureSetHasShortId(__int64 a1, __int64 a2)
-INCLUDE_ASM(gameIconTextureSetUpdate); // void gameIconTextureSetUpdate(void *, unsigned int)
-INCLUDE_ASM(fldIconTextureSetIsReady); // bool fldIconTextureSetIsReady(fldIconTextureSet *)
-INCLUDE_ASM(gameIconTextureSetGetTextures); // __int64 gameIconTextureSetGetTextures(gameIconTextureSet *, unsigned int, int)
-INCLUDE_ASM(gameIconTextureSetGetTexturesShortId); // __int64 gameIconTextureSetGetTexturesShortId(gameIconTextureTable *, unsigned __int16, int)
-INCLUDE_ASM(gfdTextureSlotGetEntry); // __int64 gfdTextureSlotGetEntry(gfdTextureSlotTable *, int, int)
+INCLUDE_ASM(gfdTextureSlotBindAll);
+INCLUDE_ASM(fldIconTableCreateTextures);
+INCLUDE_ASM(fldIconTableCheckPrepared);
+INCLUDE_ASM(gfdTextureSlotBind);
+INCLUDE_ASM(itfConfigButtonTaskGet);
+INCLUDE_ASM(itfFieldIconProcess);
+INCLUDE_ASM(utlOwnedPtrReset);
+INCLUDE_ASM(gfdTextureSlotGetIndex);
+INCLUDE_ASM(appInputCollectSlotModes);
+INCLUDE_ASM(gameIconTextureContextUpdate);
+INCLUDE_ASM(gameIconTextureSetDestroy);
+INCLUDE_ASM(_ZN12gameKeyboardC1El);
+INCLUDE_ASM(gameIconTextureSetDraw);
+INCLUDE_ASM(fldIconTextureSetCheckEmpty);
+INCLUDE_ASM(_ZN12gameKeyboardD1Ev);
+INCLUDE_ASM(fldIconTextureSetRelease);
+INCLUDE_ASM(_ZN12gameKeyboard7DestroyEv);
+INCLUDE_ASM(gameIconPreviewQueuePushById);
+INCLUDE_ASM(gameIconTextureSetHasId);
+INCLUDE_ASM(gameIconPreviewQueuePushByShortId);
+INCLUDE_ASM(gameIconTextureSetHasShortId);
+INCLUDE_ASM(gameIconTextureSetUpdate);
+INCLUDE_ASM(fldIconTextureSetIsReady);
+INCLUDE_ASM(gameIconTextureSetGetTextures);
+INCLUDE_ASM(gameIconTextureSetGetTexturesShortId);
+INCLUDE_ASM(gfdTextureSlotGetEntry);

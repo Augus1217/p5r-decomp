@@ -1,53 +1,57 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_TEACHER.h"
 
-INCLUDE_ASM(_ZN3btl4boss7TEACHER11PhaseUpdateEPNS_7PackageE); // void btl::boss::TEACHER::PhaseUpdate(btl::boss::TEACHER *this, btl::Package *a2)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10InitializeEPNS_7PackageE); // void btl::boss::TEACHER::Initialize(btl::boss::TEACHER *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER9SortOrderEPvP19btlBossUnitList_tag); // __int64 btl::boss::TEACHER::SortOrder(btl::boss::TEACHER *, btlBossTeacherSetupCtx *, btlBossUnitList *)
+INCLUDE_ASM(_ZN3btl4boss7TEACHER11PhaseUpdateEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER9SortOrderEPvP19btlBossUnitList_tag);
+
 void btl::boss::TEACHER::PhaseBeginning()
 {
 }
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEPNS_7PackageE); // void btl::boss::TEACHER::ApplyStage(btl::boss::TEACHER *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag); // __int64 btl::boss::TEACHER::Update(btl::boss::TEACHER *, btlBossTeacherStateCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionPrepareElP26btlBossTeacherEventCtx_tag); // void btl::boss::TEACHER::ActionPrepare(btl::boss::TEACHER *this, __int64, btlBossTeacherEventCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER16CheckExistTrophyEPNS_7PackageE); // char btl::boss::TEACHER::CheckExistTrophy(btl::boss::TEACHER *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionStandbyEPNS_7PackageEPNS_6ActionE); // void btl::boss::TEACHER::ActionStandby(btl::boss::TEACHER *a1, btl::Package *x1_0)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionAIStartEPNS_7PackageE); // __int64 btl::boss::TEACHER::ActionAIStart(btl::boss::TEACHER *this, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER18SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag); // void btl::boss::TEACHER::SetSkillLastAffect(btl::boss::TEACHER *this, btl::Package *pkg, btl::Action *pTarget, datSkillEfficacy *pEfficacy)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEv); // bool btl::boss::TEACHER::ApplyStage(btl::boss::TEACHER *this)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionStandbyEv); // bool btl::boss::TEACHER::ActionStandby(btl::boss::TEACHER *this)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER18IsOccurrenceHoldUpEPNS_7PackageEN3gfw12SmartPointerINS_2AIEEE); // char btl::boss::TEACHER::IsOccurrenceHoldUp(btl::boss::TEACHER *this, btl::Package *pkg, void *spAI)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER12HoldUpResultEP27btlBossTeacherSelectCtx_tag); // __int64 btl::boss::TEACHER::HoldUpResult(btl::boss::TEACHER *, btlBossTeacherSelectCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER12ResetPackageEPNS_7PackageE); // __int64 btl::boss::TEACHER::ResetPackage(btl::boss::TEACHER *, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER19ActionReinforcementEv); // bool btl::boss::TEACHER::ActionReinforcement(btl::boss::TEACHER *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageE); // void btl::boss::TEACHER::ActionEndTurn(btl::boss::TEACHER *this, btl::Package *package)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageEPNS_6ActionE); // void btl::boss::TEACHER::ActionEndTurn(btl::boss::TEACHER *this, btl::Package *pkg, btl::Action *pAction)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER16TryActionEndTurnEll); // __int64 btl::boss::TEACHER::TryActionEndTurn(btl::boss::TEACHER *this, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER14ActionDispatchEPNS_7PackageEPNS_6ActionE); // __int64 btl::boss::TEACHER::ActionDispatch(btl::boss::TEACHER *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER15SkillLookTargetEPNS_7PackageEPNS_6ActionEt); // char btl::boss::TEACHER::SkillLookTarget(btl::boss::TEACHER *this, btl::Package *pkg, btl::Action *pAction, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER28IsLookingTargetOnCommandviewEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE); // char btl::boss::TEACHER::IsLookingTargetOnCommandview(btl::boss::TEACHER *this, btl::Package *a2, void *a3)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER17UnitUpdateControlEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEEf); // void btl::boss::TEACHER::UnitUpdateControl(btl::boss::TEACHER *this, btl::Package *pkg, btlBossTeacherUpdateCtx *, float deltaTime)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::TEACHER::IsSwitchToChantSkillExtensionAnimation(btl::boss::TEACHER *this, btl::Package *pkg, btlBossTeacherSkillCtx *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::TEACHER::IsChangeSkillExtensionAnimation(btl::boss::TEACHER *this, btl::Package *a2, btlBossTeacherUpdateCtx *, unsigned __int16 a4)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // void btl::boss::TEACHER::ChangeSkillExtensionAnimation(btl::boss::TEACHER *, btlBossTeacherExtensionWork *, btlBossTeacherUpdateCtx *, __int16)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // float btl::boss::TEACHER::GetSkillShotTiming(btl::boss::TEACHER *this, btl::Package *pkg, btlBossTeacherUpdateCtx *, unsigned __int16 skillID)
+
+INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER6UpdateEP26btlBossTeacherStateCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionPrepareElP26btlBossTeacherEventCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER16CheckExistTrophyEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionStandbyEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionAIStartEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER18SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER10ApplyStageEv);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionStandbyEv);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER18IsOccurrenceHoldUpEPNS_7PackageEN3gfw12SmartPointerINS_2AIEEE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER12HoldUpResultEP27btlBossTeacherSelectCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER12ResetPackageEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER19ActionReinforcementEv);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13ActionEndTurnEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER16TryActionEndTurnEll);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER14ActionDispatchEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER15SkillLookTargetEPNS_7PackageEPNS_6ActionEt);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER28IsLookingTargetOnCommandviewEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER17UnitUpdateControlEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEEf);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+
 s64 btl::boss::TEACHER::GetBossFlag()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl4boss7TEACHER8GetPhaseEv); // bool btl::boss::TEACHER::GetPhase(btl::boss::TEACHER *this)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // __int64 btl::boss::TEACHER::CalculateCamera(btl::boss::TEACHER *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE); // char btl::boss::TEACHER::GetCameraCollision(btl::boss::TEACHER *this, btl::Cylinder *pCylinder, btl::Package *pkg, btl::Unit *pUnit)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER5StartEP25btlBossTeacherCalcCtx_tag); // __int64 btl::boss::TEACHER::Start(btl::boss::TEACHER *this, btlBossTeacherCalcCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER13GetEnemyScaleEP24btlBossTeacherPosCtx_tagP25btlBossTeacherPosUnit_tag); // __int64 btl::boss::TEACHER::GetEnemyScale(btl::boss::TEACHER *this, btlBossTeacherPosCtx *out, btlBossTeacherPosUnit *unit)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER17GetHelperPositionEP24btlBossTeacherRotCtx_tagP25btlBossTeacherRotUnit_tag); // __int64 btl::boss::TEACHER::GetHelperPosition(btl::boss::TEACHER *this, btlBossTeacherRotCtx *out, btlBossTeacherRotUnit *unit)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj); // void btl::boss::TEACHER::AffectSkillEfficacy(btl::boss::TEACHER *, btlBossTeacherSkillSetup *, __int64, btlBossTeacherUpdateCtx *, btlBossTeacherSkillEntryTable *, int)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE); // char btl::boss::TEACHER::PlayInfoSupport_Command(btl::boss::TEACHER *this, btl::Package *pkg, btlBossTeacherUpdateCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER14CreateCutsceneEP26btlBossTeacherResetCtx_tag); // void btl::boss::TEACHER::CreateCutscene(btl::boss::TEACHER *this, btlBossTeacherResetCtx *ctx)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER9ReadStateEPjl); // __int64 btl::boss::TEACHER::ReadState(btl::boss::TEACHER *this, _DWORD *a2, __int64 a3, unsigned __int16 a4)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER8SetStateEl); // void btl::boss::TEACHER::SetState(btl::boss::TEACHER *, btlBossTeacherFlagCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER10GetEnemyIdEP28btlBossTeacherReleaseCtx_tag); // __int64 btl::boss::TEACHER::GetEnemyId(btl::boss::TEACHER *this, btlBossTeacherReleaseCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHER14IsSequenceDoneEP27btlBossTeacherFinishCtx_tag); // __int64 btl::boss::TEACHER::IsSequenceDone(btl::boss::TEACHER *this, btlBossTeacherFinishCtx *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHERD1Ev); // _QWORD *btl::boss::TEACHER::~TEACHER(btl::boss::TEACHER *)
-INCLUDE_ASM(_ZN3btl4boss7TEACHERD0Ev); // void btl::boss::TEACHER::~TEACHER(btl::boss::TEACHER *)
-INCLUDE_ASM(btlResidentDataLoadEnemy0497Actors); // void btlResidentDataLoadEnemy0497Actors(void *a1, void *a2)
+
+INCLUDE_ASM(_ZN3btl4boss7TEACHER8GetPhaseEv);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetCameraCollisionEPNS_8CylinderEPNS_7PackageEPKNS_4UnitE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER5StartEP25btlBossTeacherCalcCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER13GetEnemyScaleEP24btlBossTeacherPosCtx_tagP25btlBossTeacherPosUnit_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER17GetHelperPositionEP24btlBossTeacherRotCtx_tagP25btlBossTeacherRotUnit_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER19AffectSkillEfficacyEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEPK20datSkillEfficacy_tagj);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER23PlayInfoSupport_CommandEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEE);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER14CreateCutsceneEP26btlBossTeacherResetCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER9ReadStateEPjl);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER8SetStateEl);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER10GetEnemyIdEP28btlBossTeacherReleaseCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHER14IsSequenceDoneEP27btlBossTeacherFinishCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss7TEACHERD1Ev);
+INCLUDE_ASM(_ZN3btl4boss7TEACHERD0Ev);
+INCLUDE_ASM(btlResidentDataLoadEnemy0497Actors);

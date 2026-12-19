@@ -1,40 +1,40 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiUtility.h"
 
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j); // void btl::CommandPanelUtility::TargetSelect(btl::Package *pkg, gfw::SmartPointer *spTarget, unsigned __int16 skill, gfw::PointerList *targetList, gfw::PointerList *correspondList, unsigned int key)
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj); // void btl::CommandPanelUtility::DrawTextMessage(sprWork_s *hSprite, char *pMess, gfdCommonVec2 *position, float widthscale, char select, unsigned int bgframe)
-INCLUDE_ASM(btlGuiUtilityIsSkillAnimPending); // __int64 btlGuiUtilityIsSkillAnimPending()
-INCLUDE_ASM(btlGuiUtilityIsSkillAnimDone); // __int64 btlGuiUtilityIsSkillAnimDone()
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility13TargetSelect2EPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_jPj); // void btl::CommandPanelUtility::TargetSelect2(btl::Package *pkg, gfw::SmartPointer *spTarget, unsigned __int16 skill, gfw::PointerList *targetList, gfw::PointerList *correspondList, unsigned int key, unsigned int *oldcursor)
-INCLUDE_ASM(btlGuiUtilitySetScaledPos); // __int64 btlGuiUtilitySetScaledPos(sprWork_s *, float, float, float)
-INCLUDE_ASM(btlGuiUtilitySetupScaleCenterSprite); // __int64 btlGuiUtilitySetupScaleCenterSprite(sprWork_s *, int, btlGuiUtilityPos *, char, char, unsigned int, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteExtra); // long double btlGuiUtilitySetupSpriteExtra(unsigned int, sprWork_s *, int, btlGuiUtilityPos *, char, char, unsigned int, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteBase); // __int64 btlGuiUtilitySetupSpriteBase(sprWork_s *, __int64, btlGuiUtilityPos *, char, unsigned int, long double, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteScaleCenter); // btlGuiUtility666474ret *btlGuiUtilitySetupSpriteScaleCenter(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, char, char, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteVariant); // btlGuiUtility_666588_ret_t *btlGuiUtilitySetupSpriteVariant()
-INCLUDE_ASM(btlGuiUtilityDraw3DSprite); // __int64 btlGuiUtilityDraw3DSprite(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, btlGuiSpriteParam *, unsigned int, char, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteOffset); // __int64 btlGuiUtilitySetupSpriteOffset(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, btlGuiUtilityPos *, unsigned int, char, long double, long double)
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility12Draw2DSpriteEP9sprWork_sjRN3gfw4Vec2Ef); // __int64 btl::CommandPanelUtility::Draw2DSprite(sprWork_s *, long double, long double, int, btlGuiSystemRef2 *, unsigned int, unsigned int, char, char)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteScaleFlag); // btlGuiUtility_666864_ret_t *btlGuiUtilitySetupSpriteScaleFlag(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, unsigned int, char, char, char, long double, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteFit); // __int64 btlGuiUtilitySetupSpriteFit(sprWork_s *, __int64, btlGuiUtilityPos *, btlGuiUtilityPos *, unsigned int, unsigned int, char, char, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteExact); // __int64 btlGuiUtilitySetupSpriteExact(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, unsigned int, char, long double, double, double, long double, long double)
-INCLUDE_ASM(btlGuiUtilitySetupSpriteFullWidth); // __int64 btlGuiUtilitySetupSpriteFullWidth(sprWork_s *, __int64, btlGuiUtilityPos *, unsigned int, long double)
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility12Draw2DCircleERN3gfw4Vec2ES3_j); // void btl::CommandPanelUtility::Draw2DCircle(btl::guiSystemRef_tag *, btlGuiSystemRef2 *, int, int, int, unsigned int)
-INCLUDE_ASM(_ZN3btl19CommandPanelUtility10Draw2DTextEPcRN3gfw4Vec2Ejjf); // void btl::CommandPanelUtility::Draw2DText(char *pMess, gfw::Vec2 *pos, unsigned int color, unsigned int style, float rot)
-INCLUDE_ASM(btlIgnoreRender); // void btlIgnoreRender()
-INCLUDE_ASM(btlIgnoreUpdate); // void btlIgnoreUpdate()
-INCLUDE_ASM(btlGuiDrawFontExLarge); // __int64 btlGuiDrawFontExLarge(__int64, __int64, __int64, char *, __int64, __int64, float, float, long double)
-INCLUDE_ASM(btlFontCreateJobScaled); // sub_666D30_ret_t *btlFontCreateJobScaled(long double a1, long double a2, int a3, char a4, unsigned __int8 a5, __int64 a6, char a7, __int64 a8, char a9, _QWORD *a10, long double a11, float a12)
-INCLUDE_ASM(btlGuiDrawFontAtScreenWidth); // __int64 btlGuiDrawFontAtScreenWidth(char *, char, char)
-INCLUDE_ASM(btlRenderIndexedQuads); // __int64 btlRenderIndexedQuads(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
-INCLUDE_ASM(btlRenderQuads); // __int64 btlRenderQuads(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(btlPrimDrawRectScaled); // void btlPrimDrawRectScaled(__int64, __int64, __int64, __int64, char, float, float, long double, float, long double, long double, long double, long double)
-INCLUDE_ASM(btlDrawPolygonRect); // void btlDrawPolygonRect(__int64, __int64, __int64, __int64, float, float, long double, float, long double, long double, long double, long double, float, float)
-INCLUDE_ASM(btlScaleCurveSplit09); // float btlScaleCurveSplit09(float a1)
-INCLUDE_ASM(btlScaleCurveSplit08); // float btlScaleCurveSplit08(float a1)
-INCLUDE_ASM(btlScaleCurveSplit08Wide); // float btlScaleCurveSplit08Wide(float)
-INCLUDE_ASM(btlScaleCurveSplit07); // float btlScaleCurveSplit07(float a1)
-INCLUDE_ASM(btlDrawFullScreenQuad); // double btlDrawFullScreenQuad(__int64 a1)
-INCLUDE_ASM(btlPackageIsEncountBattle); // __int64 btlPackageIsEncountBattle(btl::Package *)
-INCLUDE_ASM(btlPackageGetEncountRatio); // long double btlPackageGetEncountRatio(btl::Package *)
-INCLUDE_ASM(_ZN10gameBattleC1EP21gameBattleCreator_tag); // __int64 gameBattle::gameBattle(gameBattle *, gameBattleCreator *)
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j);
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj);
+INCLUDE_ASM(btlGuiUtilityIsSkillAnimPending);
+INCLUDE_ASM(btlGuiUtilityIsSkillAnimDone);
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility13TargetSelect2EPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_jPj);
+INCLUDE_ASM(btlGuiUtilitySetScaledPos);
+INCLUDE_ASM(btlGuiUtilitySetupScaleCenterSprite);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteExtra);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteBase);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteScaleCenter);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteVariant);
+INCLUDE_ASM(btlGuiUtilityDraw3DSprite);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteOffset);
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility12Draw2DSpriteEP9sprWork_sjRN3gfw4Vec2Ef);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteScaleFlag);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteFit);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteExact);
+INCLUDE_ASM(btlGuiUtilitySetupSpriteFullWidth);
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility12Draw2DCircleERN3gfw4Vec2ES3_j);
+INCLUDE_ASM(_ZN3btl19CommandPanelUtility10Draw2DTextEPcRN3gfw4Vec2Ejjf);
+INCLUDE_ASM(btlIgnoreRender);
+INCLUDE_ASM(btlIgnoreUpdate);
+INCLUDE_ASM(btlGuiDrawFontExLarge);
+INCLUDE_ASM(btlFontCreateJobScaled);
+INCLUDE_ASM(btlGuiDrawFontAtScreenWidth);
+INCLUDE_ASM(btlRenderIndexedQuads);
+INCLUDE_ASM(btlRenderQuads);
+INCLUDE_ASM(btlPrimDrawRectScaled);
+INCLUDE_ASM(btlDrawPolygonRect);
+INCLUDE_ASM(btlScaleCurveSplit09);
+INCLUDE_ASM(btlScaleCurveSplit08);
+INCLUDE_ASM(btlScaleCurveSplit08Wide);
+INCLUDE_ASM(btlScaleCurveSplit07);
+INCLUDE_ASM(btlDrawFullScreenQuad);
+INCLUDE_ASM(btlPackageIsEncountBattle);
+INCLUDE_ASM(btlPackageGetEncountRatio);
+INCLUDE_ASM(_ZN10gameBattleC1EP21gameBattleCreator_tag);

@@ -1,10 +1,10 @@
 #include "include_asm.h"
 #include "app/camp/cmpConfigFont.h"
 
-INCLUDE_ASM(cmpConfigTaskDestroy); // __int64 cmpConfigTaskDestroy(gfdTask *)
-INCLUDE_ASM(cmpConfigIsRunning); // __int64 cmpConfigIsRunning()
-INCLUDE_ASM(cmpConfigGetSequenceValue); // __int64 cmpConfigGetSequenceValue()
-INCLUDE_ASM(appDisconnectDispTaskStart); // __int64 appDisconnectDispTaskStart()
-INCLUDE_ASM(cmpConfigTaskUpdate); // __int64 cmpConfigTaskUpdate(gfdTask *)
-INCLUDE_ASM(khFontTestFreeTaskWork); // __int64 khFontTestFreeTaskWork(gfdTask *)
-INCLUDE_ASM(khFontTestResetNewsPaperState); // void khFontTestResetNewsPaperState()
+INCLUDE_ASM(cmpConfigTaskDestroy);
+INCLUDE_ASM(cmpConfigIsRunning);
+INCLUDE_ASM(cmpConfigGetSequenceValue);
+INCLUDE_ASM(appDisconnectDispTaskStart);
+INCLUDE_ASM(cmpConfigTaskUpdate);
+INCLUDE_ASM(khFontTestFreeTaskWork);
+INCLUDE_ASM(khFontTestResetNewsPaperState);

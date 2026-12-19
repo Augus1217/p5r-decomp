@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/unknown/appResrc.h"
 
-INCLUDE_ASM(appResrcMovieAlloc); // char *appResrcMovieAlloc()
-INCLUDE_ASM(appMovieFreeWorkBuffer); // void appMovieFreeWorkBuffer(__int64 a1)
-INCLUDE_ASM(appResrcMovieRequestViewer); // __int64 appResrcMovieRequestViewer(__int64 a1, _BYTE *a2, int a3, char a4)
-INCLUDE_ASM(appResrcMovieRequestGame); // __int64 appResrcMovieRequestGame(__int64 a1, _BYTE *a2, int a3, char a4)
-INCLUDE_ASM(moviePlayerUpdate); // __int64 moviePlayerUpdate(__int64 a1)
-INCLUDE_ASM(appResrcMovieDraw); // void appResrcMovieDraw(__int64 a1, char a2)
-INCLUDE_ASM(moviePlayerPause); // __int64 moviePlayerPause(__int64 a1, __int8 a2)
-INCLUDE_ASM(appResrcMovieIsFinished); // bool appResrcMovieIsFinished(_BOOL2 result)
-INCLUDE_ASM(appResrcMovieRequestEnd); // __int64 appResrcMovieRequestEnd(__int64 result)
-INCLUDE_ASM(appResrcMovieIsSeekReady); // bool appResrcMovieIsSeekReady(_BOOL2 result)
-INCLUDE_ASM(moviePlayerStart); // __int64 moviePlayerStart(__int64 result)
-INCLUDE_ASM(appResrcMovieGetTexture); // __int64 appResrcMovieGetTexture(__int64 result)
-INCLUDE_ASM(appResrcMovieSetName); // void appResrcMovieSetName(__int64 a1, const char *a2)
-INCLUDE_ASM(appResrcMovieSeekTo); // __int64 appResrcMovieSeekTo(__int64 a1, unsigned int a2)
-INCLUDE_ASM(appResrcMovieSeekPause); // __int64 appResrcMovieSeekPause(__int64 a1, unsigned int a2)
-INCLUDE_ASM(appResrcMovieSetIdle); // void appResrcMovieSetIdle()
-INCLUDE_ASM(appPauseMovieOnIdle); // void appPauseMovieOnIdle()
-INCLUDE_ASM(appResumeMovieOnIdle); // void appResumeMovieOnIdle()
-INCLUDE_ASM(gfdDevicePadGetType); // __int64 gfdDevicePadGetType()
-INCLUDE_ASM(sysGetDesiredLanguageIndex); // __int64 sysGetDesiredLanguageIndex()
-INCLUDE_ASM(appSettingsInit); // __int64 appSettingsInit(__int64 a1)
-INCLUDE_ASM(appConfigLoad); // __int64 appConfigLoad(__int64 x0_0)
-INCLUDE_ASM(appConfigApplyEntries); // __int64 appConfigApplyEntries(__int64 result, __int64 x1_0)
-INCLUDE_ASM(appNexDummySub); // void appNexDummySub()
-INCLUDE_ASM(j_j__ZdlPv_got); // __int64 j_j__ZdlPv_got(void *)
-INCLUDE_ASM(nxFsMountRom); // void nxFsMountRom(__int64 a1)
-INCLUDE_ASM(nxFsUnmountRom); // __int64 nxFsUnmountRom(__int64 a1)
+INCLUDE_ASM(appResrcMovieAlloc);
+INCLUDE_ASM(appMovieFreeWorkBuffer);
+INCLUDE_ASM(appResrcMovieRequestViewer);
+INCLUDE_ASM(appResrcMovieRequestGame);
+INCLUDE_ASM(moviePlayerUpdate);
+INCLUDE_ASM(appResrcMovieDraw);
+INCLUDE_ASM(moviePlayerPause);
+INCLUDE_ASM(appResrcMovieIsFinished);
+INCLUDE_ASM(appResrcMovieRequestEnd);
+INCLUDE_ASM(appResrcMovieIsSeekReady);
+INCLUDE_ASM(moviePlayerStart);
+INCLUDE_ASM(appResrcMovieGetTexture);
+INCLUDE_ASM(appResrcMovieSetName);
+INCLUDE_ASM(appResrcMovieSeekTo);
+INCLUDE_ASM(appResrcMovieSeekPause);
+INCLUDE_ASM(appResrcMovieSetIdle);
+INCLUDE_ASM(appPauseMovieOnIdle);
+INCLUDE_ASM(appResumeMovieOnIdle);
+INCLUDE_ASM(gfdDevicePadGetType);
+INCLUDE_ASM(sysGetDesiredLanguageIndex);
+INCLUDE_ASM(appSettingsInit);
+INCLUDE_ASM(appConfigLoad);
+INCLUDE_ASM(appConfigApplyEntries);
+INCLUDE_ASM(appNexDummySub);
+INCLUDE_ASM(j_j__ZdlPv_got);
+INCLUDE_ASM(nxFsMountRom);
+INCLUDE_ASM(nxFsUnmountRom);

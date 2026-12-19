@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/field/fldCrowd.h"
 
-INCLUDE_ASM(fldCrowdObjUpdate); // void fldCrowdObjUpdate(fldCrowdMng *)
-INCLUDE_ASM(fldModelListUpdate); // void fldModelListUpdate(fldUnitAnimalAction *)
-INCLUDE_ASM(fldModelCompareDepth); // __int64 fldModelCompareDepth(fldSortKey *, fldSortKeyRef *)
-INCLUDE_ASM(fldModelCreate); // __int64 *fldModelCreate(fldModelInfo *, __int64)
-INCLUDE_ASM(fldModelSetFlag); // __int64 fldModelSetFlag(fldUnitAnimalSlot *)
-INCLUDE_ASM(fldCrowdObjRequest); // __int64 fldCrowdObjRequest(fldCrowdObjLoad *)
-INCLUDE_ASM(fldCrowdObjSetup); // __int64 fldCrowdObjSetup(fldCrowdObj *, __int64)
-INCLUDE_ASM(fldVecTableGetEntry); // void fldVecTableGetEntry(__int64, int, fldSpdKeyFrames *)
-INCLUDE_ASM(fldModelSetScale); // __int64 fldModelSetScale(fldUnitAnimalTimer *, _VmathVector3 *)
-INCLUDE_ASM(fldModelNop); // void fldModelNop(__int64, int)
-INCLUDE_ASM(fldCrowdObjSetTranslate); // __int64 fldCrowdObjSetTranslate(fldCrowdObjTransformTarget *, _VmathQuat *a2)
-INCLUDE_ASM(fldCrowdObjSetAlpha); // void fldCrowdObjSetAlpha(fldCrowdObj *, int, unsigned __int8)
-INCLUDE_ASM(fldCrowdObjRelease); // appResrcUnit *fldCrowdObjRelease(fldCrowdObjUnload *)
-INCLUDE_ASM(fldModelDestroy); // void fldModelDestroy(fldModelNode *)
-INCLUDE_ASM(fldModelDetach); // void fldModelDetach(fldModelNode *)
-INCLUDE_ASM(fldModelAttach); // void fldModelAttach(fldModelNode *)
-INCLUDE_ASM(fldTypeGetEntry); // fldAnimalResult *fldTypeGetEntry(__int64 a1)
-INCLUDE_ASM(fldCrowdObjUpdateExt); // void fldCrowdObjUpdateExt(int *, fldCrowdTargetPosExt *, long double, long double)
-INCLUDE_ASM(fldVecCalcAngle); // void fldVecCalcAngle(fldUnitAnimalPoint *, long double)
-INCLUDE_ASM(fldYawCalcQuat); // void fldYawCalcQuat(fldPCDPosQuery *, float)
-INCLUDE_ASM(fldCrowdObjUpdateMove); // void fldCrowdObjUpdateMove(fldUnitAnimalParam *, fldCrowdTargetPos *, float *a3, long double a4, long double a5)
-INCLUDE_ASM(fldCrowdObjSetPartFlag); // void fldCrowdObjSetPartFlag(fldCrowdObjFlags *, int, char)
-INCLUDE_ASM(fldCrowdObjFadeIn); // void fldCrowdObjFadeIn(fldCrowdObjFade *, int, int)
-INCLUDE_ASM(fldCrowdObjFadeOut); // void fldCrowdObjFadeOut(fldCrowdObjFade *, int, int)
-INCLUDE_ASM(fldModelGetNodeInfo); // __int64 fldModelGetNodeInfo(fldUnitAnimalBuffer *)
-INCLUDE_ASM(fldCrowdObjSetAnim); // void fldCrowdObjSetAnim(fldCrowdObjAnim *, unsigned int, unsigned int, float, float)
-INCLUDE_ASM(fldCrowdObjSetColor); // void fldCrowdObjSetColor(fldCrowdObjAnim *, int, int)
+INCLUDE_ASM(fldCrowdObjUpdate);
+INCLUDE_ASM(fldModelListUpdate);
+INCLUDE_ASM(fldModelCompareDepth);
+INCLUDE_ASM(fldModelCreate);
+INCLUDE_ASM(fldModelSetFlag);
+INCLUDE_ASM(fldCrowdObjRequest);
+INCLUDE_ASM(fldCrowdObjSetup);
+INCLUDE_ASM(fldVecTableGetEntry);
+INCLUDE_ASM(fldModelSetScale);
+INCLUDE_ASM(fldModelNop);
+INCLUDE_ASM(fldCrowdObjSetTranslate);
+INCLUDE_ASM(fldCrowdObjSetAlpha);
+INCLUDE_ASM(fldCrowdObjRelease);
+INCLUDE_ASM(fldModelDestroy);
+INCLUDE_ASM(fldModelDetach);
+INCLUDE_ASM(fldModelAttach);
+INCLUDE_ASM(fldTypeGetEntry);
+INCLUDE_ASM(fldCrowdObjUpdateExt);
+INCLUDE_ASM(fldVecCalcAngle);
+INCLUDE_ASM(fldYawCalcQuat);
+INCLUDE_ASM(fldCrowdObjUpdateMove);
+INCLUDE_ASM(fldCrowdObjSetPartFlag);
+INCLUDE_ASM(fldCrowdObjFadeIn);
+INCLUDE_ASM(fldCrowdObjFadeOut);
+INCLUDE_ASM(fldModelGetNodeInfo);
+INCLUDE_ASM(fldCrowdObjSetAnim);
+INCLUDE_ASM(fldCrowdObjSetColor);

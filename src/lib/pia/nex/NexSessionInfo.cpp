@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexSessionInfo.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoC1Ev); // void nn::pia::nex::NexSessionInfo::NexSessionInfo(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoD1Ev); // void nn::pia::nex::NexSessionInfo::~NexSessionInfo(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoD0Ev); // void nn::pia::nex::NexSessionInfo::~NexSessionInfo(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo5ClearEv); // void nn::pia::nex::NexSessionInfo::Clear(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoaSERKS2_); // __int64 nn::pia::nex::NexSessionInfo::operator=(nn::pia::nex::NexSessionInfo *this, nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo11GetGameModeEv); // __int64 nn::pia::nex::NexSessionInfo::GetGameMode(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo12GetSessionIdEv); // __int64 nn::pia::nex::NexSessionInfo::GetSessionId(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo24GetCurrentParticipantNumEv); // __int64 nn::pia::nex::NexSessionInfo::GetCurrentParticipantNum(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo20GetMinParticipantNumEv); // __int64 nn::pia::nex::NexSessionInfo::GetMinParticipantNum(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo20GetMaxParticipantNumEv); // __int64 nn::pia::nex::NexSessionInfo::GetMaxParticipantNum(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo8IsOpenedEv); // __int64 nn::pia::nex::NexSessionInfo::IsOpened(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo11SetGameModeEj); // void nn::pia::nex::NexSessionInfo::SetGameMode(nn::pia::nex::NexSessionInfo *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo12SetSessionIdEj); // void nn::pia::nex::NexSessionInfo::SetSessionId(nn::pia::nex::NexSessionInfo *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetCommunityIdEj); // void nn::pia::nex::NexSessionInfo::SetCommunityId(nn::pia::nex::NexSessionInfo *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo24SetCurrentParticipantNumEt); // void nn::pia::nex::NexSessionInfo::SetCurrentParticipantNum(nn::pia::nex::NexSessionInfo *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetMinParticipantNumEt); // void nn::pia::nex::NexSessionInfo::SetMinParticipantNum(nn::pia::nex::NexSessionInfo *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetMaxParticipantNumEt); // void nn::pia::nex::NexSessionInfo::SetMaxParticipantNum(nn::pia::nex::NexSessionInfo *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo7SetOpenEb); // void nn::pia::nex::NexSessionInfo::SetOpen(nn::pia::nex::NexSessionInfo *, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo12SetAttributeEhj); // void nn::pia::nex::NexSessionInfo::SetAttribute(nn::pia::nex::NexSessionInfo *, unsigned __int8, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo18SetApplicationDataEPKvj); // __int64 nn::pia::nex::NexSessionInfo::SetApplicationData(nn::pia::nex::NexSessionInfo *this, void *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo18GetApplicationDataEPvj); // nn::pia::Result nn::pia::nex::NexSessionInfo::GetApplicationData(nn::pia::nex::NexSessionInfo *this, void *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo22GetApplicationDataSizeEv); // __int64 nn::pia::nex::NexSessionInfo::GetApplicationDataSize(nn::pia::nex::NexSessionInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo22SetUserPasswordEnabledEb); // void nn::pia::nex::NexSessionInfo::SetUserPasswordEnabled(nn::pia::nex::NexSessionInfo *, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo24SetSystemPasswordEnabledEb); // void nn::pia::nex::NexSessionInfo::SetSystemPasswordEnabled(nn::pia::nex::NexSessionInfo *, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetSessionTypeENS1_11SessionTypeEb); // __int64 nn::pia::nex::NexSessionInfo::SetSessionType(nn::pia::nex::NexSessionInfo *this, nn::pia::nex::SessionType, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo18SetHostPrincipalIdEm); // void nn::pia::nex::NexSessionInfo::SetHostPrincipalId(nn::pia::nex::NexSessionInfo *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo15SetOwnerContextEml); // __int64 nn::pia::nex::NexSessionInfo::SetOwnerContext(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetSelectionPriorityEh); // void nn::pia::nex::NexSessionInfo::SetSelectionPriority(nn::pia::nex::NexSessionInfo *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetStartedTimeERKNS0_6common8DateTimeE); // void nn::pia::nex::NexSessionInfo::SetStartedTime(nn::pia::nex::NexSessionInfo *, nn::pia::common::DateTime *)
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoD1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoD0Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo5ClearEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfoaSERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo11GetGameModeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo12GetSessionIdEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo24GetCurrentParticipantNumEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo20GetMinParticipantNumEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo20GetMaxParticipantNumEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo8IsOpenedEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo11SetGameModeEj);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo12SetSessionIdEj);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetCommunityIdEj);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo24SetCurrentParticipantNumEt);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetMinParticipantNumEt);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetMaxParticipantNumEt);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo7SetOpenEb);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo12SetAttributeEhj);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo18SetApplicationDataEPKvj);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo18GetApplicationDataEPvj);
+INCLUDE_ASM(_ZNK2nn3pia3nex14NexSessionInfo22GetApplicationDataSizeEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo22SetUserPasswordEnabledEb);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo24SetSystemPasswordEnabledEb);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetSessionTypeENS1_11SessionTypeEb);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo18SetHostPrincipalIdEm);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo15SetOwnerContextEml);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo20SetSelectionPriorityEh);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexSessionInfo14SetStartedTimeERKNS0_6common8DateTimeE);

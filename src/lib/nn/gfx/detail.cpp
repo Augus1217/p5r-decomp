@@ -1,502 +1,502 @@
 #include "include_asm.h"
 #include "lib/nn/gfx/detail.h"
 
-INCLUDE_ASM(_ZN2nn3gfx6detail22InitializeNvnProcTableEv); // bool nn::gfx::detail::InitializeNvnProcTable(__int64 *table)
-INCLUDE_ASM(_ZN2nn3gfx6detail13IsObjectValidEv); // bool nn::gfx::detail::IsObjectValid(_QWORD *a1)
-INCLUDE_ASM(_ZN2nn3gfx6detail11IsSupportedEv); // bool nn::gfx::detail::IsSupported()
-INCLUDE_ASM(_ZN2nn3gfx6detail18GetNvnProcFunctionEv); // void *nn::gfx::detail::GetNvnProcFunction()
-INCLUDE_ASM(_ZN2nn3gfx6detail15GetNvnProcTableEv); // void *nn::gfx::detail::GetNvnProcTable()
-INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcLoaderEv); // void *nn::gfx::detail::GetNvnProcLoader()
-INCLUDE_ASM(_ZN2nn3gfx6detail17GetNvnProcContextEv); // void *nn::gfx::detail::GetNvnProcContext()
-INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcDeviceEv); // void *nn::gfx::detail::GetNvnProcDevice()
-INCLUDE_ASM(_ZN2nn3gfx6detail15GetNvnProcQueueEv); // void *nn::gfx::detail::GetNvnProcQueue()
-INCLUDE_ASM(_ZN2nn3gfx6detail17GetNvnProcTextureEv); // void *nn::gfx::detail::GetNvnProcTexture()
-INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcBufferEv); // void *nn::gfx::detail::GetNvnProcBuffer()
-INCLUDE_ASM(other_1316B60); // void other_1316B60()
-INCLUDE_ASM(j___nnmusl_init_dso_got); // void j___nnmusl_init_dso_got()
-INCLUDE_ASM(j_sinf_got); // float j_sinf_got(float)
-INCLUDE_ASM(j_sqrtf_got); // float j_sqrtf_got(float)
-INCLUDE_ASM(j_sprintf_got); // int j_sprintf_got(char *, const char *, ...)
-INCLUDE_ASM(j_cosf_got); // float j_cosf_got(float)
-INCLUDE_ASM(j_atan2f_got); // float j_atan2f_got(float, float)
-INCLUDE_ASM(j_tanf_got); // float j_tanf_got(float)
-INCLUDE_ASM(j_strcmp_got); // int j_strcmp_got(const char *, const char *)
-INCLUDE_ASM(j_acosf_got); // float j_acosf_got(float)
-INCLUDE_ASM(j_atanf_got); // float j_atanf_got(float)
-INCLUDE_ASM(j___cxa_guard_acquire_got); // void j___cxa_guard_acquire_got()
-INCLUDE_ASM(j___cxa_guard_release_got); // void j___cxa_guard_release_got()
-INCLUDE_ASM(j_powf_got); // float j_powf_got(float, float)
-INCLUDE_ASM(j_strlen_got); // size_t j_strlen_got(const char *)
-INCLUDE_ASM(j_strcpy_got); // char *j_strcpy_got(char *, const char *)
-INCLUDE_ASM(j_strncpy_got); // sub_1316C70_ret_t *j_strncpy_got(_QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(j_strcat_got); // char *j_strcat_got(char *, const char *)
-INCLUDE_ASM(j_memset_got); // void *j_memset_got(void *, int, size_t)
-INCLUDE_ASM(j_log10f_got); // float j_log10f_got(float)
-INCLUDE_ASM(j__ZnwmRKSt9nothrow_t_got); // __int64 j__ZnwmRKSt9nothrow_t_got(unsigned __int64, std::nothrow_t *)
-INCLUDE_ASM(j__ZdlPv_got); // __int64 j__ZdlPv_got(void *)
-INCLUDE_ASM(j_asinf_got); // float j_asinf_got(float)
-INCLUDE_ASM(j_memmove_got); // void *j_memmove_got(void *, const void *, size_t)
-INCLUDE_ASM(j_memcpy_got); // void *j_memcpy_got(void *, const void *, size_t)
-INCLUDE_ASM(j_fmodf_got); // float j_fmodf_got(float, float)
-INCLUDE_ASM(j__Znwm_got); // sub_1316D10_ret_t *j__Znwm_got(_QWORD)
-INCLUDE_ASM(j__ZdaPv_got); // __int64 j__ZdaPv_got(void *)
-INCLUDE_ASM(j__Znam_got); // sub_1316D30_ret_t *j__Znam_got(_QWORD)
-INCLUDE_ASM(j_vsnprintf_got); // void j_vsnprintf_got()
-INCLUDE_ASM(j_qsort_got); // void j_qsort_got()
-INCLUDE_ASM(j_strnlen_got); // size_t j_strnlen_got(const char *, size_t)
-INCLUDE_ASM(j_bsearch_got); // void j_bsearch_got()
-INCLUDE_ASM(j_snprintf_got); // int j_snprintf_got(char *, size_t, const char *, ...)
-INCLUDE_ASM(j_sscanf_got); // int j_sscanf_got(const char *, const char *, ...)
-INCLUDE_ASM(j_strncmp_got); // int j_strncmp_got(const char *, const char *, size_t)
-INCLUDE_ASM(j_strstr_got); // char *j_strstr_got(const char *, const char *)
-INCLUDE_ASM(j_puts_got); // int j_puts_got(const char *)
-INCLUDE_ASM(j__ZN2nn5swkbd10MakePresetEPNS0_14KeyboardConfigENS0_6PresetE_got); // void j__ZN2nn5swkbd10MakePresetEPNS0_14KeyboardConfigENS0_6PresetE_got(nn::swkbd::KeyboardConfig *, nn::swkbd::Preset *)
-INCLUDE_ASM(j__ZN2nn5swkbd16SetGuideTextUtf8EPNS0_14KeyboardConfigEPKc_got); // void j__ZN2nn5swkbd16SetGuideTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn::swkbd::KeyboardConfig *, char *)
-INCLUDE_ASM(j__ZN2nn5swkbd17SetHeaderTextUtf8EPNS0_14KeyboardConfigEPKc_got); // void j__ZN2nn5swkbd17SetHeaderTextUtf8EPNS0_14KeyboardConfigEPKc_got(nn::swkbd::KeyboardConfig *, char *)
-INCLUDE_ASM(j__ZN2nn5swkbd25GetRequiredWorkBufferSizeEb_got); // __int64 j__ZN2nn5swkbd25GetRequiredWorkBufferSizeEb_got(bool)
-INCLUDE_ASM(j__ZN2nn5swkbd27GetRequiredStringBufferSizeEv_got); // __int64 j__ZN2nn5swkbd27GetRequiredStringBufferSizeEv_got()
-INCLUDE_ASM(j__ZN2nn5swkbd14SetInitialTextEPNS0_15ShowKeyboardArgEPKDs_got); // void j__ZN2nn5swkbd14SetInitialTextEPNS0_15ShowKeyboardArgEPKDs_got(nn::swkbd::ShowKeyboardArg *, unsigned __int16 *)
-INCLUDE_ASM(j__ZN2nn5swkbd12ShowKeyboardEPNS0_6StringERKNS0_15ShowKeyboardArgE_got); // __int64 j__ZN2nn5swkbd12ShowKeyboardEPNS0_6StringERKNS0_15ShowKeyboardArgE_got(nn::swkbd::String *, nn::swkbd::ShowKeyboardArg *)
-INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilterC1Ev_got); // void j__ZN2nn3ngc15ProfanityFilterC1Ev_got(nn::ngc::ProfanityFilter *)
-INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter10InitializeEPvm_got); // void j__ZN2nn3ngc15ProfanityFilter10InitializeEPvm_got(nn::ngc::ProfanityFilter *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter24MaskProfanityWordsInTextEPiPDsj_got); // void j__ZN2nn3ngc15ProfanityFilter24MaskProfanityWordsInTextEPiPDsj_got(nn::ngc::ProfanityFilter *this, int *, unsigned __int16 *, unsigned int)
-INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter8FinalizeEv_got); // void j__ZN2nn3ngc15ProfanityFilter8FinalizeEv_got(nn::ngc::ProfanityFilter *this)
-INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilterD1Ev_got); // void j__ZN2nn3ngc15ProfanityFilterD1Ev_got(nn::ngc::ProfanityFilter *)
-INCLUDE_ASM(j_strcasecmp_got); // int j_strcasecmp_got(const char *, const char *)
-INCLUDE_ASM(j_atoi_got); // int j_atoi_got(const char *)
-INCLUDE_ASM(j_strchr_got); // char *j_strchr_got(const char *, int)
-INCLUDE_ASM(j_modff_got); // float j_modff_got(float, float *)
-INCLUDE_ASM(j__ZN2nn2oe16GetOperationModeEv_got); // __int64 j__ZN2nn2oe16GetOperationModeEv_got()
-INCLUDE_ASM(j__ZN2nn2os13GetSystemTickEv_got); // __int64 j__ZN2nn2os13GetSystemTickEv_got()
-INCLUDE_ASM(j__ZN2nn2os13ConvertToTickENS_8TimeSpanE_got); // __int64 j__ZN2nn2os13ConvertToTickENS_8TimeSpanE_got(nn::TimeSpan *)
-INCLUDE_ASM(j__ZN2nn3hid20ControllerSupportArg10SetDefaultEv_got); // void j__ZN2nn3hid20ControllerSupportArg10SetDefaultEv_got(nn::hid::ControllerSupportArg *this)
-INCLUDE_ASM(j__ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE_got); // __int64 j__ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE_got(nn::hid::ControllerSupportResultInfo *, nn::hid::ControllerSupportArg *)
-INCLUDE_ASM(j___errno_location_got); // int *j___errno_location_got()
-INCLUDE_ASM(j_abort_got); // void j_abort_got()
-INCLUDE_ASM(j__ZN2nn2oe18GetPerformanceModeEv_got); // __int64 j__ZN2nn2oe18GetPerformanceModeEv_got()
-INCLUDE_ASM(j__ZN2nn2os11GetHostArgcEv_got); // __int64 j__ZN2nn2os11GetHostArgcEv_got()
-INCLUDE_ASM(j__ZN2nn2os11GetHostArgvEv_got); // __int64 j__ZN2nn2os11GetHostArgvEv_got()
-INCLUDE_ASM(j__ZN2nn3hid18SetNpadJoyHoldTypeENS0_15NpadJoyHoldTypeE_got); // __int64 j__ZN2nn3hid18SetNpadJoyHoldTypeENS0_15NpadJoyHoldTypeE_got(nn::hid::NpadJoyHoldType *)
-INCLUDE_ASM(j__ZN2nn3hid28SetNpadJoyAssignmentModeDualERKj_got); // __int64 j__ZN2nn3hid28SetNpadJoyAssignmentModeDualERKj_got(unsigned int *)
-INCLUDE_ASM(j_expf_got); // float j_expf_got(float)
-INCLUDE_ASM(j_sinhf_got); // float j_sinhf_got(float)
-INCLUDE_ASM(j_vsprintf_got); // void j_vsprintf_got()
-INCLUDE_ASM(_ZN2nn2os5MutexD2Ev_0); // void _ZN2nn2os5MutexD2Ev_0(nn::os::Mutex *this)
-INCLUDE_ASM(j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got); // __int64 j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *)
-INCLUDE_ASM(j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got); // __int64 j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *)
-INCLUDE_ASM(j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got); // __int64 j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got(nn::os::MutexType *, bool, int)
-INCLUDE_ASM(j_strtok_got); // char *j_strtok_got(char *, const char *)
-INCLUDE_ASM(j_printf_got); // int j_printf_got(const char *, ...)
-INCLUDE_ASM(j__ZN2nn2fs22QueryMountRomCacheSizeEPm_got); // __int64 j__ZN2nn2fs22QueryMountRomCacheSizeEPm_got(unsigned __int64 *)
-INCLUDE_ASM(j__ZN2nn2fs8MountRomEPKcPvm_got); // __int64 j__ZN2nn2fs8MountRomEPKcPvm_got(char *, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got); // __int64 j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got(nn::os::EventType *, bool, nn::os::EventClearMode *)
-INCLUDE_ASM(j__ZN2nn2os13FinalizeEventEPNS0_9EventTypeE_got); // void j__ZN2nn2os13FinalizeEventEPNS0_9EventTypeE_got(nn::os::EventType *)
-INCLUDE_ASM(j_memcmp_got); // int j_memcmp_got(const void *, const void *, size_t)
-INCLUDE_ASM(j__ZN2nn3hid14InitializeNpadEv_got); // void j__ZN2nn3hid14InitializeNpadEv_got()
-INCLUDE_ASM(j__ZN2nn3hid21InitializeTouchScreenEv_got); // __int64 j__ZN2nn3hid21InitializeTouchScreenEv_got()
-INCLUDE_ASM(j__ZN2nn3hid22SetSupportedNpadIdTypeEPKjm_got); // __int64 j__ZN2nn3hid22SetSupportedNpadIdTypeEPKjm_got(unsigned int *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3hid24SetSupportedNpadStyleSetENS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got); // __int64 j__ZN2nn3hid24SetSupportedNpadStyleSetENS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::util::BitFlagSet *)
-INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnectionC1Ev_got); // void j__ZN2nn3hid23VibrationNodeConnectionC1Ev_got(nn::hid::VibrationNodeConnection *)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationWriterC1Ev_got); // void j__ZN2nn3hid15VibrationWriterC1Ev_got(nn::hid::VibrationWriter *)
-INCLUDE_ASM(j__ZN2nn3hid14VibrationMixerC1Ev_got); // void j__ZN2nn3hid14VibrationMixerC1Ev_got(nn::hid::VibrationMixer *)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationTargetC1Ev_got); // void j__ZN2nn3hid15VibrationTargetC1Ev_got(nn::hid::VibrationTarget *)
-INCLUDE_ASM(j__ZN2nn3hid14VibrationMixer10SetMixModeERKNS0_16VibrationMixModeE_got); // __int64 j__ZN2nn3hid14VibrationMixer10SetMixModeERKNS0_16VibrationMixModeE_got(nn::hid::VibrationMixer *this, nn::hid::VibrationMixMode *)
-INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnection7ConnectEPNS0_13VibrationNodeES3__got); // __int64 j__ZN2nn3hid23VibrationNodeConnection7ConnectEPNS0_13VibrationNodeES3__got(nn::hid::VibrationNodeConnection *this, nn::hid::VibrationNode *, nn::hid::VibrationNode *)
-INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnection13SetModulationERKNS0_19VibrationModulationE_got); // __int64 j__ZN2nn3hid23VibrationNodeConnection13SetModulationERKNS0_19VibrationModulationE_got(nn::hid::VibrationNodeConnection *this, nn::hid::VibrationModulation *)
-INCLUDE_ASM(j__ZN2nn3hid15GetNpadStyleSetERKj_got); // __int64 j__ZN2nn3hid15GetNpadStyleSetERKj_got(unsigned int *)
-INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_16NpadFullKeyStateERKj_got); // __int64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadFullKeyStateERKj_got(nn::hid::NpadFullKeyState *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_17NpadHandheldStateERKj_got); // __int64 j__ZN2nn3hid12GetNpadStateEPNS0_17NpadHandheldStateERKj_got(nn::hid::NpadHandheldState *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_16NpadJoyDualStateERKj_got); // __int64 j__ZN2nn3hid12GetNpadStateEPNS0_16NpadJoyDualStateERKj_got(nn::hid::NpadJoyDualState *, unsigned int *)
-INCLUDE_ASM(j__ZNK2nn3hid15VibrationTarget26IsVibrationDeviceHandleSetEv_got); // __int64 j__ZNK2nn3hid15VibrationTarget26IsVibrationDeviceHandleSetEv_got(nn::hid::VibrationTarget *)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationTarget26UnsetVibrationDeviceHandleEv_got); // void j__ZN2nn3hid15VibrationTarget26UnsetVibrationDeviceHandleEv_got(nn::hid::VibrationTarget *this)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationTarget24SetVibrationDeviceHandleERKNS0_21VibrationDeviceHandleE_got); // void j__ZN2nn3hid15VibrationTarget24SetVibrationDeviceHandleERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationTarget *this, nn::hid::VibrationDeviceHandle *)
-INCLUDE_ASM(j__ZN2nn2os11SignalEventEPNS0_9EventTypeE_got); // __int64 j__ZN2nn2os11SignalEventEPNS0_9EventTypeE_got(nn::os::EventType *)
-INCLUDE_ASM(j__ZN2nn3hid19GetTouchScreenStateILm16EEEvPNS0_16TouchScreenStateIXT_EEE_got); // void j__ZN2nn3hid19GetTouchScreenStateILm16EEEvPNS0_16TouchScreenStateIXT_EEE_got(nn::hid::TouchScreenState *)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationWriter5WriteERKNS0_14VibrationValueE_got); // void j__ZN2nn3hid15VibrationWriter5WriteERKNS0_14VibrationValueE_got(nn::hid::VibrationWriter *this, nn::hid::VibrationValue *)
-INCLUDE_ASM(j__ZNK2nn3hid18SixAxisSensorState13GetQuaternionEPNS_4util4neon12Vector4fTypeE_got); // void j__ZNK2nn3hid18SixAxisSensorState13GetQuaternionEPNS_4util4neon12Vector4fTypeE_got(nn::hid::SixAxisSensorState *this, nn::util::neon::Vector4fType *)
-INCLUDE_ASM(j__ZN2nn3hid13VibrationNode6UpdateEv_got); // void j__ZN2nn3hid13VibrationNode6UpdateEv_got(nn::hid::VibrationNode *this)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationTargetD1Ev_got); // void j__ZN2nn3hid15VibrationTargetD1Ev_got(nn::hid::VibrationTarget *)
-INCLUDE_ASM(j__ZN2nn3hid14VibrationMixerD1Ev_got); // void j__ZN2nn3hid14VibrationMixerD1Ev_got(nn::hid::VibrationMixer *)
-INCLUDE_ASM(j__ZN2nn3hid15VibrationWriterD1Ev_got); // void j__ZN2nn3hid15VibrationWriterD1Ev_got(nn::hid::VibrationWriter *)
-INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got); // void j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got(nn::hid::VibrationNodeConnection *)
-INCLUDE_ASM(j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got); // __int64 j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got(nn::os::EventType *)
-INCLUDE_ASM(j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got); // void j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::SixAxisSensorHandle *, int, unsigned int *, nn::util::BitFlagSet *)
-INCLUDE_ASM(j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got); // void j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *)
-INCLUDE_ASM(j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got); // void j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *)
-INCLUDE_ASM(j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got); // void j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorState *, nn::hid::SixAxisSensorHandle *)
-INCLUDE_ASM(j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got); // void j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got(nn::hid::SixAxisSensorHandle *)
-INCLUDE_ASM(j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got); // void j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got(nn::hid::VibrationDeviceHandle *, int, unsigned int *, nn::util::BitFlagSet *)
-INCLUDE_ASM(j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got); // void j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceHandle *)
-INCLUDE_ASM(j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got); // void j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got(nn::hid::VibrationDeviceInfo *, nn::hid::VibrationDeviceHandle *)
-INCLUDE_ASM(j__ZN2nn2os14FlushDataCacheEPKvm_got); // __int64 j__ZN2nn2os14FlushDataCacheEPKvm_got(void *, unsigned __int64)
-INCLUDE_ASM(j__ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv_got); // void __noreturn j__ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv_got()
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc_got); // __int64 j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc_got(char *)
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5__got); // void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5__got(void *, void *)
-INCLUDE_ASM(j__ZN2nn2fs12GetEntryTypeEPNS0_18DirectoryEntryTypeEPKc_got); // void j__ZN2nn2fs12GetEntryTypeEPNS0_18DirectoryEntryTypeEPKc_got(nn::fs::DirectoryEntryType *, char *)
-INCLUDE_ASM(j__ZN2nn2fs10CreateFileEPKcl_got); // __int64 j__ZN2nn2fs10CreateFileEPKcl_got(char *, __int64)
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm_got); // void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm_got(char *, unsigned __int64)
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc_got); // void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc_got(char *)
-INCLUDE_ASM(j__ZN2nn2fs15CreateDirectoryEPKc_got); // __int64 j__ZN2nn2fs15CreateDirectoryEPKc_got(char *)
-INCLUDE_ASM(j__ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci_got); // __int64 j__ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci_got(nn::fs::FileHandle *, char *, int)
-INCLUDE_ASM(j__ZN2nn2fs11SetFileSizeENS0_10FileHandleEl_got); // void j__ZN2nn2fs11SetFileSizeENS0_10FileHandleEl_got(nn::fs::FileHandle *, __int64)
-INCLUDE_ASM(j__ZN2nn2fs9WriteFileENS0_10FileHandleElPKvmRKNS0_11WriteOptionE_got); // __int64 j__ZN2nn2fs9WriteFileENS0_10FileHandleElPKvmRKNS0_11WriteOptionE_got(nn::fs::FileHandle *, __int64, void *, unsigned __int64, nn::fs::WriteOption *)
-INCLUDE_ASM(j__ZN2nn2fs11GetFileSizeEPlNS0_10FileHandleE_got); // __int64 j__ZN2nn2fs11GetFileSizeEPlNS0_10FileHandleE_got(__int64 *, nn::fs::FileHandle *)
-INCLUDE_ASM(j__ZN2nn2fs9CloseFileENS0_10FileHandleE_got); // __int64 j__ZN2nn2fs9CloseFileENS0_10FileHandleE_got(nn::fs::FileHandle *)
-INCLUDE_ASM(j__ZN2nn2fs6CommitEPKc_got); // __int64 j__ZN2nn2fs6CommitEPKc_got(char *)
-INCLUDE_ASM(j__ZN2nn2fs7UnmountEPKc_got); // __int64 j__ZN2nn2fs7UnmountEPKc_got(char *)
-INCLUDE_ASM(j__ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv_got); // void __noreturn j__ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv_got()
-INCLUDE_ASM(j__ZN2nn2fs8ReadFileEPmNS0_10FileHandleElPvm_got); // __int64 j__ZN2nn2fs8ReadFileEPmNS0_10FileHandleElPvm_got(unsigned __int64 *, nn::fs::FileHandle *, __int64, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2fs14EnsureSaveDataERKNS_7account3UidE_got); // __int64 j__ZN2nn2fs14EnsureSaveDataERKNS_7account3UidE_got(nn::account::Uid *)
-INCLUDE_ASM(j__ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE_got); // __int64 j__ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE_got(char *, nn::account::Uid *)
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5__got); // void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5__got(std::__1::basic_string *)
-INCLUDE_ASM(j_log2f_got); // float j_log2f_got(float)
-INCLUDE_ASM(j__ZN2nn7account9CloseUserERKNS0_10UserHandleE_got); // void j__ZN2nn7account9CloseUserERKNS0_10UserHandleE_got(nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn7account10InitializeEv_got); // __int64 j__ZN2nn7account10InitializeEv_got()
-INCLUDE_ASM(j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got); // __int64 j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got(nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got); // __int64 j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got(nn::account::Uid *, nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got); // __int64 j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got(nn::account::Nickname *, nn::account::Uid *)
-INCLUDE_ASM(j_fprintf_got); // void j_fprintf_got()
-INCLUDE_ASM(j__ZN2nn4time10InitializeEv_got); // __int64 j__ZN2nn4time10InitializeEv_got()
-INCLUDE_ASM(j__ZN2nn2oe10InitializeEv_got); // __int64 j__ZN2nn2oe10InitializeEv_got()
-INCLUDE_ASM(j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got); // __int64 j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got(nn::oe::PerformanceMode *, int)
-INCLUDE_ASM(j__ZN2nn2oe20SetFocusHandlingModeENS0_17FocusHandlingModeE_got); // __int64 j__ZN2nn2oe20SetFocusHandlingModeENS0_17FocusHandlingModeE_got(nn::oe::FocusHandlingMode *)
-INCLUDE_ASM(j__ZN2nn2oe28SetResumeNotificationEnabledEb_got); // __int64 j__ZN2nn2oe28SetResumeNotificationEnabledEb_got(bool)
-INCLUDE_ASM(j__ZN2nn2oe31EnterExitRequestHandlingSectionEv_got); // __int64 j__ZN2nn2oe31EnterExitRequestHandlingSectionEv_got()
-INCLUDE_ASM(j__ZN2nn2oe42SetOperationModeChangedNotificationEnabledEb_got); // __int64 j__ZN2nn2oe42SetOperationModeChangedNotificationEnabledEb_got(bool)
-INCLUDE_ASM(j__ZN2nn2oe44SetPerformanceModeChangedNotificationEnabledEb_got); // __int64 j__ZN2nn2oe44SetPerformanceModeChangedNotificationEnabledEb_got(bool)
-INCLUDE_ASM(j__ZN2nn4time8FinalizeEv_got); // __int64 j__ZN2nn4time8FinalizeEv_got()
-INCLUDE_ASM(j__ZN2nn2oe17FinishStartupLogoEv_got); // __int64 j__ZN2nn2oe17FinishStartupLogoEv_got()
-INCLUDE_ASM(j__ZN2nn2oe25TryPopNotificationMessageEPj_got); // __int64 j__ZN2nn2oe25TryPopNotificationMessageEPj_got(unsigned int *)
-INCLUDE_ASM(j__ZN2nn2oe31LeaveExitRequestHandlingSectionEv_got); // __int64 j__ZN2nn2oe31LeaveExitRequestHandlingSectionEv_got()
-INCLUDE_ASM(j__ZN2nn2oe20GetCurrentFocusStateEv_got); // __int64 j__ZN2nn2oe20GetCurrentFocusStateEv_got()
-INCLUDE_ASM(j__ZN2nn2os22GetSystemTickFrequencyEv_got); // __int64 j__ZN2nn2os22GetSystemTickFrequencyEv_got()
-INCLUDE_ASM(j__ZN2nn2os15InitializeFiberEPNS0_9FiberTypeEPFS2_PvES3_S3_mi_got); // __int64 j__ZN2nn2os15InitializeFiberEPNS0_9FiberTypeEPFS2_PvES3_S3_mi_got(nn::os::FiberType *, void *, void *, void *, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn2os13SwitchToFiberEPNS0_9FiberTypeE_got); // __int64 j__ZN2nn2os13SwitchToFiberEPNS0_9FiberTypeE_got(nn::os::FiberType *)
-INCLUDE_ASM(j__ZN2nn2os13FinalizeFiberEPNS0_9FiberTypeE_got); // void j__ZN2nn2os13FinalizeFiberEPNS0_9FiberTypeE_got(nn::os::FiberType *)
-INCLUDE_ASM(j__ZN2nn2os15GetCurrentFiberEv_got); // __int64 j__ZN2nn2os15GetCurrentFiberEv_got()
-INCLUDE_ASM(j__ZN2nn2fs15GetFileOpenModeENS0_10FileHandleE_got); // __int64 j__ZN2nn2fs15GetFileOpenModeENS0_10FileHandleE_got(nn::fs::FileHandle *)
-INCLUDE_ASM(j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got); // __int64 j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got(nn::fs::FileHandle *)
-INCLUDE_ASM(j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got); // void j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got()
-INCLUDE_ASM(j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got); // __int64 j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got(nn::time::CalendarTime *, nn::time::CalendarAdditionalInfo *, nn::time::PosixTime *)
-INCLUDE_ASM(j__ZN2nn2os26GetThreadAvailableCoreMaskEv_got); // __int64 j__ZN2nn2os26GetThreadAvailableCoreMaskEv_got()
-INCLUDE_ASM(j_sem_init_got); // int j_sem_init_got(sem_t *, int, unsigned int)
-INCLUDE_ASM(j_sem_getvalue_got); // int j_sem_getvalue_got(sem_t *, int *)
-INCLUDE_ASM(j_sem_trywait_got); // int j_sem_trywait_got(sem_t *)
-INCLUDE_ASM(j_sem_wait_got); // int j_sem_wait_got(sem_t *)
-INCLUDE_ASM(j_sem_post_got); // int j_sem_post_got(sem_t *)
-INCLUDE_ASM(j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mi_got); // __int64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mi_got(nn::os::ThreadType *, void *, void *, void *, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn2os13SetThreadNameEPNS0_10ThreadTypeEPKc_got); // __int64 j__ZN2nn2os13SetThreadNameEPNS0_10ThreadTypeEPKc_got(nn::os::ThreadType *, char *)
-INCLUDE_ASM(j__ZN2nn2os11StartThreadEPNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os11StartThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2os13DestroyThreadEPNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os13DestroyThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got); // __int64 j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got(nn::os::ThreadType *, int, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got); // __int64 j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got(nn::TimeSpan *)
-INCLUDE_ASM(j__ZN2nn2os16GetCurrentThreadEv_got); // __int64 j__ZN2nn2os16GetCurrentThreadEv_got()
-INCLUDE_ASM(j_isalpha_got); // int j_isalpha_got(int)
-INCLUDE_ASM(j_isspace_got); // int j_isspace_got(int)
-INCLUDE_ASM(j_strrchr_got); // char *j_strrchr_got(const char *, int)
-INCLUDE_ASM(j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got); // __int64 j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn::os::TlsSlot *, void *)
-INCLUDE_ASM(j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got); // __int64 j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got(nn::os::TlsSlot *)
-INCLUDE_ASM(j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got); // __int64 j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got(nn::os::TlsSlot *)
-INCLUDE_ASM(j__ZN2nn2os11SetTlsValueENS0_7TlsSlotEm_got); // void j__ZN2nn2os11SetTlsValueENS0_7TlsSlotEm_got(unsigned int, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os15QueryMemoryInfoEPNS0_10MemoryInfoE_got); // __int64 j__ZN2nn2os15QueryMemoryInfoEPNS0_10MemoryInfoE_got(nn::os::MemoryInfo *)
-INCLUDE_ASM(j__ZN2nn2os17SetMemoryHeapSizeEm_got); // __int64 j__ZN2nn2os17SetMemoryHeapSizeEm_got(unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os19AllocateMemoryBlockEPmm_got); // __int64 j__ZN2nn2os19AllocateMemoryBlockEPmm_got(unsigned __int64 *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os32SetMemoryAllocatorForThreadLocalEPFPvmmEPFvS1_mE_got); // __int64 j__ZN2nn2os32SetMemoryAllocatorForThreadLocalEPFPvmmEPFvS1_mE_got(void *, void *)
-INCLUDE_ASM(j__ZN2nn2os15FreeMemoryBlockEmm_got); // void j__ZN2nn2os15FreeMemoryBlockEmm_got(unsigned __int64, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn6detail21UnexpectedDefaultImplEPKcS2_i_got); // void j__ZN2nn6detail21UnexpectedDefaultImplEPKcS2_i_got(char *, char *, int)
-INCLUDE_ASM(j__ZN2nn4util16BinaryFileHeader13GetFirstBlockEv_got); // __int64 j__ZN2nn4util16BinaryFileHeader13GetFirstBlockEv_got(nn::util::BinaryFileHeader *)
-INCLUDE_ASM(j__ZN2nv18InitializeGraphicsEPvm_got); // __int64 j__ZN2nv18InitializeGraphicsEPvm_got(void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nv20SetGraphicsAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got); // __int64 j__ZN2nv20SetGraphicsAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got(void *, void *, void *, void *)
-INCLUDE_ASM(j__ZN2nn2vi10InitializeEv_got); // void j__ZN2nn2vi10InitializeEv_got()
-INCLUDE_ASM(j__ZN2nn2vi18OpenDefaultDisplayEPPNS0_7DisplayE_got); // void j__ZN2nn2vi18OpenDefaultDisplayEPPNS0_7DisplayE_got(nn::vi::Display **)
-INCLUDE_ASM(j__ZN2nn2vi11CreateLayerEPPNS0_5LayerEPNS0_7DisplayE_got); // void j__ZN2nn2vi11CreateLayerEPPNS0_5LayerEPNS0_7DisplayE_got(nn::vi::Layer **, nn::vi::Display *)
-INCLUDE_ASM(j__ZN2nn2vi12DestroyLayerEPNS0_5LayerE_got); // void j__ZN2nn2vi12DestroyLayerEPNS0_5LayerE_got(nn::vi::Layer *)
-INCLUDE_ASM(j__ZN2nn2vi12CloseDisplayEPNS0_7DisplayE_got); // void j__ZN2nn2vi12CloseDisplayEPNS0_7DisplayE_got(nn::vi::Display *)
-INCLUDE_ASM(j__ZN2nn2vi8FinalizeEv_got); // void j__ZN2nn2vi8FinalizeEv_got()
-INCLUDE_ASM(j__ZN2nn2os20GetCurrentCoreNumberEv_got); // __int64 j__ZN2nn2os20GetCurrentCoreNumberEv_got()
-INCLUDE_ASM(j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got); // __int64 j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got(nn::os::ThreadType *, void *, void *, void *, unsigned __int64, int, int)
-INCLUDE_ASM(j_fputs_got); // void j_fputs_got()
-INCLUDE_ASM(j_fflush_got); // void j_fflush_got()
-INCLUDE_ASM(j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got); // __int64 j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got(nn::os::EventType *, nn::TimeSpan *)
-INCLUDE_ASM(j_log2_got); // double j_log2_got(double)
-INCLUDE_ASM(j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_iPKNS_6ResultES3_z_got); // __int64 j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_iPKNS_6ResultES3_z_got(char *, char *, char *, int, nn::Result *, char *, ...)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8FinalizeEv_got); // __int64 j__ZN2nn3mem17StandardAllocator8FinalizeEv_got(nn::mem::StandardAllocator *this)
-INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1Ev_got); // void j__ZN2nn3err18ErrorResultVariantC1Ev_got(nn::err::ErrorResultVariant *)
-INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1ERKNS_6ResultE_got); // void j__ZN2nn3err18ErrorResultVariantC1ERKNS_6ResultE_got(nn::err::ErrorResultVariant *, nn::Result *)
-INCLUDE_ASM(j__ZN2nn3err9ShowErrorERKNS0_18ErrorResultVariantE_got); // __int64 j__ZN2nn3err9ShowErrorERKNS0_18ErrorResultVariantE_got(nn::err::ErrorResultVariant *)
-INCLUDE_ASM(j__ZN2nn6socket10InitializeEPvmmi_got); // __int64 j__ZN2nn6socket10InitializeEPvmmi_got(void *, unsigned __int64, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10InitializeEPvm_got); // void j__ZN2nn3mem17StandardAllocator10InitializeEPvm_got(nn::mem::StandardAllocator *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got); // __int64 j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got(nn::err::ErrorResultVariant *)
-INCLUDE_ASM(j__ZN2nn4nifm10InitializeEv_got); // __int64 j__ZN2nn4nifm10InitializeEv_got()
-INCLUDE_ASM(j__ZN2nn4nifm27SubmitNetworkRequestAndWaitEv_got); // __int64 j__ZN2nn4nifm27SubmitNetworkRequestAndWaitEv_got()
-INCLUDE_ASM(j__ZN2nn4nifm18IsNetworkAvailableEv_got); // __int64 j__ZN2nn4nifm18IsNetworkAvailableEv_got()
-INCLUDE_ASM(j__ZN2nn4nifm31HandleNetworkRequestErrorResultEv_got); // __int64 j__ZN2nn4nifm31HandleNetworkRequestErrorResultEv_got()
-INCLUDE_ASM(j__ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE_got); // __int64 j__ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE_got(nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE_got); // void j__ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE_got(nn::err::ErrorResultVariant *this, nn::Result *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContextD1Ev_got); // void j__ZN2nn7account12AsyncContextD1Ev_got(nn::account::AsyncContext *)
-INCLUDE_ASM(j__ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE_got); // __int64 j__ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE_got(nn::account::NetworkServiceAccountId *, nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContextC1Ev_got); // void j__ZN2nn7account12AsyncContextC1Ev_got(nn::account::AsyncContext *)
-INCLUDE_ASM(j__ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE_got); // __int64 j__ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE_got(nn::account::AsyncContext *, nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE_got); // __int64 j__ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE_got(nn::account::AsyncContext *, nn::os::SystemEvent *)
-INCLUDE_ASM(j__ZN2nn2os15WaitSystemEventEPNS0_15SystemEventTypeE_got); // void j__ZN2nn2os15WaitSystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *)
-INCLUDE_ASM(j__ZN2nn2os17ConvertToTimeSpanENS0_4TickE_got); // void j__ZN2nn2os17ConvertToTimeSpanENS0_4TickE_got(nn::os::Tick *)
-INCLUDE_ASM(j__ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE_got); // void j__ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContext9GetResultEv_got); // __int64 j__ZN2nn7account12AsyncContext9GetResultEv_got(nn::account::AsyncContext *)
-INCLUDE_ASM(j__ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE_got); // __int64 j__ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE_got(unsigned __int64 *, char *, unsigned __int64, nn::account::UserHandle *)
-INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantaSERKNS0_9ErrorCodeE_got); // void j__ZN2nn3err18ErrorResultVariantaSERKNS0_9ErrorCodeE_got(nn::err::ErrorResultVariant *this, nn::err::ErrorCode *)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocatorC1Ev_got); // void j__ZN2nn3mem17StandardAllocatorC1Ev_got(nn::mem::StandardAllocator *)
-INCLUDE_ASM(j__ZN2nn8settings25GetAvailableLanguageCodesEPNS0_12LanguageCodeEi_got); // __int64 j__ZN2nn8settings25GetAvailableLanguageCodesEPNS0_12LanguageCodeEi_got(nn::settings::LanguageCode *, int)
-INCLUDE_ASM(j__ZN2nn8settingseqERKNS0_12LanguageCodeERKNS0_8LanguageE_got); // __int64 j__ZN2nn8settingseqERKNS0_12LanguageCodeERKNS0_8LanguageE_got(nn::settings::LanguageCode *, nn::settings::Language *)
-INCLUDE_ASM(j__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE_got); // void j__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE_got(void *, void *)
-INCLUDE_ASM(j__ZNSt3__113random_deviceclEv_got); // __int64 j__ZNSt3__113random_deviceclEv_got(void *)
-INCLUDE_ASM(j__ZNSt3__113random_deviceD1Ev_got); // void j__ZNSt3__113random_deviceD1Ev_got(void *)
-INCLUDE_ASM(j_isalnum_got); // int j_isalnum_got(int)
-INCLUDE_ASM(j__ZN5movie12SetAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got); // void j__ZN5movie12SetAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got(void *, void *, void *, void *)
-INCLUDE_ASM(j__ZN2nn2oe18GetDesiredLanguageEv_got); // __int64 j__ZN2nn2oe18GetDesiredLanguageEv_got()
-INCLUDE_ASM(j__ZN2nn8settingseqERKNS0_8LanguageERKNS0_12LanguageCodeE_got); // __int64 j__ZN2nn8settingseqERKNS0_8LanguageERKNS0_12LanguageCodeE_got(nn::settings::Language *, nn::settings::LanguageCode *)
-INCLUDE_ASM(j_fopen_got); // void j_fopen_got()
-INCLUDE_ASM(j_fseek_got); // void j_fseek_got()
-INCLUDE_ASM(j_fclose_got); // void j_fclose_got()
-INCLUDE_ASM(j_ftell_got); // void j_ftell_got()
-INCLUDE_ASM(j_fread_got); // void j_fread_got()
-INCLUDE_ASM(j__ZN2nn2oe16EnableScreenShotEv_got); // void j__ZN2nn2oe16EnableScreenShotEv_got()
-INCLUDE_ASM(j__ZN2nn2oe17DisableScreenShotEv_got); // void j__ZN2nn2oe17DisableScreenShotEv_got()
-INCLUDE_ASM(j__ZN2nn2oe15EnableRecordingEv_got); // void j__ZN2nn2oe15EnableRecordingEv_got()
-INCLUDE_ASM(j__ZN2nn2oe16DisableRecordingEv_got); // void j__ZN2nn2oe16DisableRecordingEv_got()
-INCLUDE_ASM(j_toupper_got); // int j_toupper_got(int)
-INCLUDE_ASM(j__ZN2nn2os11YieldThreadEv_got); // void j__ZN2nn2os11YieldThreadEv_got()
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8AllocateEm_got); // void j__ZN2nn3mem17StandardAllocator8AllocateEm_got(nn::mem::StandardAllocator *this, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator4FreeEPv_got); // void j__ZN2nn3mem17StandardAllocator4FreeEPv_got(nn::mem::StandardAllocator *this, void *)
-INCLUDE_ASM(j__ZN2nn2os11GetThreadIdEPKNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os11GetThreadIdEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2os20ChangeThreadPriorityEPNS0_10ThreadTypeEi_got); // void j__ZN2nn2os20ChangeThreadPriorityEPNS0_10ThreadTypeEi_got(nn::os::ThreadType *, int)
-INCLUDE_ASM(j__ZN2nn2os19GenerateRandomBytesEPvm_got); // void j__ZN2nn2os19GenerateRandomBytesEPvm_got(void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os26TimedWaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeENS_8TimeSpanE_got); // void j__ZN2nn2os26TimedWaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeENS_8TimeSpanE_got(nn::os::ConditionVariableType *, nn::os::MutexType *, nn::TimeSpan *)
-INCLUDE_ASM(j__ZN2nn2os21WaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeE_got); // void j__ZN2nn2os21WaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeE_got(nn::os::ConditionVariableType *, nn::os::MutexType *)
-INCLUDE_ASM(j__ZN2nn2os26BroadcastConditionVariableEPNS0_21ConditionVariableTypeE_got); // void j__ZN2nn2os26BroadcastConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *)
-INCLUDE_ASM(j__ZN2nn2os23SignalConditionVariableEPNS0_21ConditionVariableTypeE_got); // void j__ZN2nn2os23SignalConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *)
-INCLUDE_ASM(j_strtoull_got); // unsigned __int64 j_strtoull_got(const char *, char **, int)
-INCLUDE_ASM(j__ZN2nn4util11ReferSymbolEPKv_got); // void j__ZN2nn4util11ReferSymbolEPKv_got(void *)
-INCLUDE_ASM(j__ZN2nn2os27InitializeConditionVariableEPNS0_21ConditionVariableTypeE_got); // void j__ZN2nn2os27InitializeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *)
-INCLUDE_ASM(j__ZN2nn2os25FinalizeConditionVariableEPNS0_21ConditionVariableTypeE_got); // void j__ZN2nn2os25FinalizeConditionVariableEPNS0_21ConditionVariableTypeE_got(nn::os::ConditionVariableType *)
-INCLUDE_ASM(j__ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE_got); // __int64 j__ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE_got(nn::os::MutexType *)
-INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl10InitializeEv_got); // void j__ZN2nn6crypto6detail7Md5Impl10InitializeEv_got(nn::crypto::detail::Md5Impl *this)
-INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl6UpdateEPKvm_got); // void j__ZN2nn6crypto6detail7Md5Impl6UpdateEPKvm_got(nn::crypto::detail::Md5Impl *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl7GetHashEPvm_got); // void j__ZN2nn6crypto6detail7Md5Impl7GetHashEPvm_got(nn::crypto::detail::Md5Impl *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5ImplD1Ev_got); // void j__ZN2nn6crypto6detail7Md5ImplD1Ev_got(nn::crypto::detail::Md5Impl *)
-INCLUDE_ASM(j__ZN2nn6crypto16GenerateSha1HashEPvmPKvm_got); // void j__ZN2nn6crypto16GenerateSha1HashEPvmPKvm_got(void *, unsigned __int64, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_i_got); // void j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_i_got(char *, char *, char *, int)
-INCLUDE_ASM(j_tolower_got); // int j_tolower_got(int)
-INCLUDE_ASM(j_strcspn_got); // size_t j_strcspn_got(const char *, const char *)
-INCLUDE_ASM(j__ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv_got); // void j__ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv_got(std::__1::__vector_base_common *this)
-INCLUDE_ASM(j__ZN2nn3ssl7Context6CreateENS1_10SslVersionE_got); // void j__ZN2nn3ssl7Context6CreateENS1_10SslVersionE_got(nn::ssl::Context *this, nn::ssl::Context::SslVersion *)
-INCLUDE_ASM(j__ZN2nn6socket10SetSockOptEiiiPKvj_got); // __int64 j__ZN2nn6socket10SetSockOptEiiiPKvj_got(int, int, int, void *, unsigned int)
-INCLUDE_ASM(j__ZN2nn3ssl7Context15ImportServerPkiEPmPKcjNS0_17CertificateFormatE_got); // void j__ZN2nn3ssl7Context15ImportServerPkiEPmPKcjNS0_17CertificateFormatE_got(nn::ssl::Context *this, unsigned __int64 *, char *, unsigned int, nn::ssl::CertificateFormat *)
-INCLUDE_ASM(j__ZN2nn6socket9InetNtohlEj_got); // __int64 j__ZN2nn6socket9InetNtohlEj_got(unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket9InetHtonlEj_got); // __int64 j__ZN2nn6socket9InetHtonlEj_got(unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket9InetNtohsEt_got); // __int64 j__ZN2nn6socket9InetNtohsEt_got(unsigned __int16)
-INCLUDE_ASM(j__ZN2nn6socket9InetHtonsEt_got); // __int64 j__ZN2nn6socket9InetHtonsEt_got(unsigned __int16)
-INCLUDE_ASM(j__ZN2nn6socket6SocketEiii_got); // __int64 j__ZN2nn6socket6SocketEiii_got(int, int, int)
-INCLUDE_ASM(j__ZN2nn6socket5FcntlEiiz_got); // __int64 j__ZN2nn6socket5FcntlEiiz_got(int, int, ...)
-INCLUDE_ASM(j__ZN2nn6socket4BindEiPK8sockaddrj_got); // __int64 j__ZN2nn6socket4BindEiPK8sockaddrj_got(int, sockaddr *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket11GetSockNameEiP8sockaddrPj_got); // __int64 j__ZN2nn6socket11GetSockNameEiP8sockaddrPj_got(int, sockaddr *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn6socket4PollEP6pollfdmi_got); // __int64 j__ZN2nn6socket4PollEP6pollfdmi_got(pollfd *, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn6socket8RecvFromEiPvmiP8sockaddrPj_got); // void j__ZN2nn6socket8RecvFromEiPvmiP8sockaddrPj_got(int, void *, unsigned __int64, int, sockaddr *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn6socket10GetSockOptEiiiPvPj_got); // __int64 j__ZN2nn6socket10GetSockOptEiiiPvPj_got(int, int, int, void *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn6socket12GetLastErrnoEv_got); // __int64 j__ZN2nn6socket12GetLastErrnoEv_got()
-INCLUDE_ASM(j__ZN2nn6socket6SendToEiPKvmiPK8sockaddrj_got); // void j__ZN2nn6socket6SendToEiPKvmiPK8sockaddrj_got(int, void *, unsigned __int64, int, sockaddr *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket7ConnectEiPK8sockaddrj_got); // __int64 j__ZN2nn6socket7ConnectEiPK8sockaddrj_got(int, sockaddr *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket6ListenEii_got); // __int64 j__ZN2nn6socket6ListenEii_got(int, int)
-INCLUDE_ASM(j__ZN2nn6socket6AcceptEiP8sockaddrPj_got); // __int64 j__ZN2nn6socket6AcceptEiP8sockaddrPj_got(int, sockaddr *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn6socket4RecvEiPvmi_got); // __int64 j__ZN2nn6socket4RecvEiPvmi_got(int, void *, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn6socket4SendEiPKvmi_got); // __int64 j__ZN2nn6socket4SendEiPKvmi_got(int, void *, unsigned __int64, int)
-INCLUDE_ASM(j__ZN2nn6socket5CloseEi_got); // __int64 j__ZN2nn6socket5CloseEi_got(int)
-INCLUDE_ASM(j__ZN2nn6socket8ShutdownEii_got); // __int64 j__ZN2nn6socket8ShutdownEii_got(int, int)
-INCLUDE_ASM(j__ZN2nn6socket8InetNtoaE7in_addr_got); // void j__ZN2nn6socket8InetNtoaE7in_addr_got(in_addr *)
-INCLUDE_ASM(j__ZN2nn6socket8InetPtonEiPKcPv_got); // __int64 j__ZN2nn6socket8InetPtonEiPKcPv_got(int, char *, void *)
-INCLUDE_ASM(j__ZN2nn6socket11GetAddrInfoEPKcS2_PK8addrinfoPPS3__got); // __int64 j__ZN2nn6socket11GetAddrInfoEPKcS2_PK8addrinfoPPS3__got(char *, char *, addrinfo *, addrinfo **)
-INCLUDE_ASM(j__ZN2nn6socket12FreeAddrInfoEP8addrinfo_got); // void j__ZN2nn6socket12FreeAddrInfoEP8addrinfo_got(addrinfo *)
-INCLUDE_ASM(j__ZN2nn6socket8InetNtopEiPKvPcj_got); // void j__ZN2nn6socket8InetNtopEiPKvPcj_got(int, void *, char *, unsigned int)
-INCLUDE_ASM(j__ZN2nn4nifm26GetCurrentPrimaryIpAddressEP7in_addr_got); // __int64 j__ZN2nn4nifm26GetCurrentPrimaryIpAddressEP7in_addr_got(in_addr *)
-INCLUDE_ASM(j_nndetailDiagAbortFormatImpl_got); // void j_nndetailDiagAbortFormatImpl_got()
-INCLUDE_ASM(j_nnosLockMutex_got); // void j_nnosLockMutex_got()
-INCLUDE_ASM(j_nnosUnlockMutex_got); // void j_nnosUnlockMutex_got()
-INCLUDE_ASM(j_nnosGetCurrentThread_got); // __int64 j_nnosGetCurrentThread_got()
-INCLUDE_ASM(j_nnosGetThreadPriority_got); // __int64 j_nnosGetThreadPriority_got(nn::os::ThreadType *)
-INCLUDE_ASM(j_nnosCreateThread_got); // void j_nnosCreateThread_got()
-INCLUDE_ASM(j_nnResultIsFailure_got); // void j_nnResultIsFailure_got()
-INCLUDE_ASM(j_nnosGetThreadCoreMask_got); // void j_nnosGetThreadCoreMask_got()
-INCLUDE_ASM(j_nnosSetThreadCoreMask_got); // void j_nnosSetThreadCoreMask_got()
-INCLUDE_ASM(j_nnosSetThreadNamePointer_got); // void j_nnosSetThreadNamePointer_got()
-INCLUDE_ASM(j_nnosDestroyThread_got); // void j_nnosDestroyThread_got()
-INCLUDE_ASM(j_nnosInitializeMutex_got); // void j_nnosInitializeMutex_got()
-INCLUDE_ASM(j_nnosInitializeEvent_got); // void j_nnosInitializeEvent_got()
-INCLUDE_ASM(j_nnosStartThread_got); // void j_nnosStartThread_got()
-INCLUDE_ASM(j_nnosWaitEvent_got); // void j_nnosWaitEvent_got()
-INCLUDE_ASM(j_nnosFinalizeEvent_got); // void j_nnosFinalizeEvent_got()
-INCLUDE_ASM(j_nnosSignalEvent_got); // void j_nnosSignalEvent_got()
-INCLUDE_ASM(j_nnosWaitThread_got); // void j_nnosWaitThread_got()
-INCLUDE_ASM(j_nnosFinalizeMutex_got); // void j_nnosFinalizeMutex_got()
-INCLUDE_ASM(j_nnsocketSetLastErrno_got); // void j_nnsocketSetLastErrno_got()
-INCLUDE_ASM(j_nnsocketPoll_got); // __int64 j_nnsocketPoll_got(pollfd *, unsigned __int64, int)
-INCLUDE_ASM(j_nnsocketGetLastErrno_got); // __int64 j_nnsocketGetLastErrno_got()
-INCLUDE_ASM(j_gettimeofday_got); // void j_gettimeofday_got()
-INCLUDE_ASM(j_nnsocketSend_got); // __int64 j_nnsocketSend_got(int, void *, unsigned __int64, int)
-INCLUDE_ASM(j_nnsocketRecv_got); // __int64 j_nnsocketRecv_got(int, void *, unsigned __int64, int)
-INCLUDE_ASM(j_memchr_got); // void *j_memchr_got(const void *, int, size_t)
-INCLUDE_ASM(j_strtol_got); // __int64 j_strtol_got(const char *, char **, int)
-INCLUDE_ASM(j_strtoul_got); // unsigned __int64 j_strtoul_got(const char *, char **, int)
-INCLUDE_ASM(j_nnsocketInetHtons_got); // __int64 j_nnsocketInetHtons_got(unsigned __int16)
-INCLUDE_ASM(j_nnosGetSystemTick_got); // __int64 j_nnosGetSystemTick_got()
-INCLUDE_ASM(j_nnosGetSystemTickFrequency_got); // __int64 j_nnosGetSystemTickFrequency_got()
-INCLUDE_ASM(j_gmtime_got); // void j_gmtime_got()
-INCLUDE_ASM(j_nnsslInitialize_got); // void j_nnsslInitialize_got()
-INCLUDE_ASM(j_nnsslFinalize_got); // void j_nnsslFinalize_got()
-INCLUDE_ASM(j_nnsslConnectionPeek_got); // void j_nnsslConnectionPeek_got()
-INCLUDE_ASM(j_nnsslConnectionPending_got); // void j_nnsslConnectionPending_got()
-INCLUDE_ASM(j_nnResultIsSuccess_got); // void j_nnResultIsSuccess_got()
-INCLUDE_ASM(j_nnsslConnectionDoHandshakeWithCertBuffer_got); // void j_nnsslConnectionDoHandshakeWithCertBuffer_got()
-INCLUDE_ASM(j_nnsslContextGetContextId_got); // void j_nnsslContextGetContextId_got()
-INCLUDE_ASM(j_nnsslConnectionCreate_got); // void j_nnsslConnectionCreate_got()
-INCLUDE_ASM(j_nnsocketFcntl_got); // void j_nnsocketFcntl_got()
-INCLUDE_ASM(j_nnsslConnectionSetOption_got); // void j_nnsslConnectionSetOption_got()
-INCLUDE_ASM(j_nnsslConnectionSetSocketDescriptor_got); // void j_nnsslConnectionSetSocketDescriptor_got()
-INCLUDE_ASM(j_nnsslConnectionSetHostName_got); // void j_nnsslConnectionSetHostName_got()
-INCLUDE_ASM(j_nnsslConnectionSetVerifyOption_got); // void j_nnsslConnectionSetVerifyOption_got()
-INCLUDE_ASM(j_nnsslConnectionSetSessionCacheMode_got); // void j_nnsslConnectionSetSessionCacheMode_got()
-INCLUDE_ASM(j_nnsslConnectionGetNextAlpnProto_got); // void j_nnsslConnectionGetNextAlpnProto_got()
-INCLUDE_ASM(j_nnsslContextDestroy_got); // void j_nnsslContextDestroy_got()
-INCLUDE_ASM(j_nnsslConnectionGetVerifyCertError_got); // void j_nnsslConnectionGetVerifyCertError_got()
-INCLUDE_ASM(j_nnsslConnectionSetNextAlpnProto_got); // void j_nnsslConnectionSetNextAlpnProto_got()
-INCLUDE_ASM(j_nnsslConnectionSetIoMode_got); // void j_nnsslConnectionSetIoMode_got()
-INCLUDE_ASM(j_nnResultGetModule_got); // void j_nnResultGetModule_got()
-INCLUDE_ASM(j_nnResultGetDescription_got); // void j_nnResultGetDescription_got()
-INCLUDE_ASM(j_nnsslConnectionRead_got); // void j_nnsslConnectionRead_got()
-INCLUDE_ASM(j_nnsslConnectionWrite_got); // void j_nnsslConnectionWrite_got()
-INCLUDE_ASM(j_nnsslConnectionGetConnectionId_got); // void j_nnsslConnectionGetConnectionId_got()
-INCLUDE_ASM(j_nnsslConnectionDestroy_got); // void j_nnsslConnectionDestroy_got()
-INCLUDE_ASM(j_nnsocketGetPeerName_got); // __int64 j_nnsocketGetPeerName_got(int, sockaddr *, unsigned int *)
-INCLUDE_ASM(j_nnsocketGetSockName_got); // __int64 j_nnsocketGetSockName_got(int, sockaddr *, unsigned int *)
-INCLUDE_ASM(j_nnsocketInetNtohs_got); // __int64 j_nnsocketInetNtohs_got(unsigned __int16)
-INCLUDE_ASM(j_nnsocketGetSockOpt_got); // __int64 j_nnsocketGetSockOpt_got(int, int, int, void *, unsigned int *)
-INCLUDE_ASM(j_nnsocketClose_got); // __int64 j_nnsocketClose_got(int)
-INCLUDE_ASM(j_nnsocketSetSockOpt_got); // __int64 j_nnsocketSetSockOpt_got(int, int, int, void *, unsigned int)
-INCLUDE_ASM(j_nnsocketBind_got); // __int64 j_nnsocketBind_got(int, sockaddr *, unsigned int)
-INCLUDE_ASM(j_nnsocketConnect_got); // __int64 j_nnsocketConnect_got(int, sockaddr *, unsigned int)
-INCLUDE_ASM(j_nnsocketSocket_got); // __int64 j_nnsocketSocket_got(int, int, int)
-INCLUDE_ASM(j_nnsocketResolverSetOption_got); // void j_nnsocketResolverSetOption_got()
-INCLUDE_ASM(j_nnosSleepThread_got); // void j_nnosSleepThread_got()
-INCLUDE_ASM(j_nnsocketResolverGetOption_got); // void j_nnsocketResolverGetOption_got()
-INCLUDE_ASM(j_nnsocketGetHostByNameWithOptions_got); // void j_nnsocketGetHostByNameWithOptions_got()
-INCLUDE_ASM(j_strerror_got); // char *j_strerror_got(int)
-INCLUDE_ASM(j_getenv_got); // char *j_getenv_got(const char *)
-INCLUDE_ASM(j_strspn_got); // size_t j_strspn_got(const char *, const char *)
-INCLUDE_ASM(j__ZN2nn3nsd9ResolveExEPNS0_4FqdnERKS1__got); // __int64 j__ZN2nn3nsd9ResolveExEPNS0_4FqdnERKS1__got(nn::nsd::Fqdn *, nn::nsd::Fqdn *)
-INCLUDE_ASM(j_nnsocketInetHtonl_got); // __int64 j_nnsocketInetHtonl_got(unsigned int)
-INCLUDE_ASM(j_nnsocketInetNtohl_got); // __int64 j_nnsocketInetNtohl_got(unsigned int)
-INCLUDE_ASM(j__ZN2nn4nifm22GetCurrentProxySettingEPNS0_12ProxySettingE_got); // __int64 j__ZN2nn4nifm22GetCurrentProxySettingEPNS0_12ProxySettingE_got(nn::nifm::ProxySetting *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContext7HasDoneEPb_got); // void j__ZN2nn7account12AsyncContext7HasDoneEPb_got(nn::account::AsyncContext *this, bool *)
-INCLUDE_ASM(j__ZN2nn7account12AsyncContext6CancelEv_got); // __int64 j__ZN2nn7account12AsyncContext6CancelEv_got(nn::account::AsyncContext *)
-INCLUDE_ASM(j__ZN2nn2os20TimedWaitSystemEventEPNS0_15SystemEventTypeENS_8TimeSpanE_got); // void j__ZN2nn2os20TimedWaitSystemEventEPNS0_15SystemEventTypeENS_8TimeSpanE_got(nn::os::SystemEventType *, nn::TimeSpan *)
-INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1ERKNS0_9ErrorCodeE_got); // void j__ZN2nn3err18ErrorResultVariantC1ERKNS0_9ErrorCodeE_got(nn::err::ErrorResultVariant *, nn::err::ErrorCode *)
-INCLUDE_ASM(j__ZN2nn6socket8InetAtonEPKcPNS0_6InAddrE_got); // __int64 j__ZN2nn6socket8InetAtonEPKcPNS0_6InAddrE_got(char *, nn::socket::InAddr *)
-INCLUDE_ASM(j__ZN2nn4util8SNPrintfEPcmPKcz_got); // __int64 j__ZN2nn4util8SNPrintfEPcmPKcz_got(char *, unsigned __int64, char *, ...)
-INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariantcvNS0_9ErrorCodeEEv_got); // __int64 j__ZNK2nn3err18ErrorResultVariantcvNS0_9ErrorCodeEEv_got(void *)
-INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariantcvNS_6ResultEEv_got); // __int64 j__ZNK2nn3err18ErrorResultVariantcvNS_6ResultEEv_got(void *)
-INCLUDE_ASM(j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3__got); // void j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3__got(void *, void *)
-INCLUDE_ASM(j__ZNKSt3__18ios_base6getlocEv_got); // void j__ZNKSt3__18ios_base6getlocEv_got(std::__1::ios_base *this)
-INCLUDE_ASM(j__ZNKSt3__16locale9use_facetERNS0_2idE_got); // __int64 j__ZNKSt3__16locale9use_facetERNS0_2idE_got(void *, void *)
-INCLUDE_ASM(j__ZNSt3__16localeD1Ev_got); // void j__ZNSt3__16localeD1Ev_got(void *)
-INCLUDE_ASM(j__ZNSt3__18ios_base5clearEj_got); // void j__ZNSt3__18ios_base5clearEj_got(unsigned int)
-INCLUDE_ASM(j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev_got); // void j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev_got(void *)
-INCLUDE_ASM(j__ZN2nn4util9VSNPrintfEPcmPKcSt9__va_list_got); // void j__ZN2nn4util9VSNPrintfEPcmPKcSt9__va_list_got(char *, unsigned __int64, char *, std::__va_list *)
-INCLUDE_ASM(j__ZN2nn6socket6SocketENS0_6FamilyENS0_4TypeENS0_8ProtocolE_got); // void j__ZN2nn6socket6SocketENS0_6FamilyENS0_4TypeENS0_8ProtocolE_got(nn::socket::Family *, nn::socket::Type *, nn::socket::Protocol *)
-INCLUDE_ASM(j__ZN2nn6socket12GetLastErrorEv_got); // __int64 j__ZN2nn6socket12GetLastErrorEv_got()
-INCLUDE_ASM(j__ZN2nn6socket4BindEiPKNS0_8SockAddrEj_got); // __int64 j__ZN2nn6socket4BindEiPKNS0_8SockAddrEj_got(int, nn::socket::SockAddr *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket10SetSockOptEiNS0_5LevelENS0_6OptionEPKvj_got); // void j__ZN2nn6socket10SetSockOptEiNS0_5LevelENS0_6OptionEPKvj_got(int, nn::socket::Level *, nn::socket::Option *, void *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket8RecvFromEiPvmNS0_7MsgFlagEPNS0_8SockAddrEPj_got); // void j__ZN2nn6socket8RecvFromEiPvmNS0_7MsgFlagEPNS0_8SockAddrEPj_got(int, void *, unsigned __int64, nn::socket::MsgFlag *, nn::socket::SockAddr *, unsigned int *)
-INCLUDE_ASM(j__ZN2nn6socket6SendToEiPKvmNS0_7MsgFlagEPKNS0_8SockAddrEj_got); // void j__ZN2nn6socket6SendToEiPKvmNS0_7MsgFlagEPKNS0_8SockAddrEj_got(int, void *, unsigned __int64, nn::socket::MsgFlag *, nn::socket::SockAddr *, unsigned int)
-INCLUDE_ASM(j__ZN2nn6socket11GetAddrInfoEPKcS2_PKNS0_8AddrInfoEPPS3__got); // __int64 j__ZN2nn6socket11GetAddrInfoEPKcS2_PKNS0_8AddrInfoEPPS3__got(char *, char *, nn::socket::AddrInfo *, nn::socket::AddrInfo **)
-INCLUDE_ASM(j__ZN2nn6socket11GAIStrErrorENS0_7AiErrnoE_got); // void j__ZN2nn6socket11GAIStrErrorENS0_7AiErrnoE_got(nn::socket::AiErrno *)
-INCLUDE_ASM(j__ZN2nn6socket12FreeAddrInfoEPNS0_8AddrInfoE_got); // void j__ZN2nn6socket12FreeAddrInfoEPNS0_8AddrInfoE_got(nn::socket::AddrInfo *)
-INCLUDE_ASM(j_memset_s_got); // void j_memset_s_got()
-INCLUDE_ASM(j__ZN2nn2os17GetThreadPriorityEPKNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os17GetThreadPriorityEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2os19GetCurrentStackInfoEPmS1__got); // void j__ZN2nn2os19GetCurrentStackInfoEPmS1__got(unsigned __int64 *, unsigned __int64 *)
-INCLUDE_ASM(j__ZN2nn2os22InitializeMessageQueueEPNS0_16MessageQueueTypeEPmm_got); // void j__ZN2nn2os22InitializeMessageQueueEPNS0_16MessageQueueTypeEPmm_got(nn::os::MessageQueueType *, unsigned __int64 *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os20FinalizeMessageQueueEPNS0_16MessageQueueTypeE_got); // void j__ZN2nn2os20FinalizeMessageQueueEPNS0_16MessageQueueTypeE_got(nn::os::MessageQueueType *)
-INCLUDE_ASM(j__ZN2nn2os19TrySendMessageQueueEPNS0_16MessageQueueTypeEm_got); // void j__ZN2nn2os19TrySendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os16SendMessageQueueEPNS0_16MessageQueueTypeEm_got); // void j__ZN2nn2os16SendMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os22TryReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got); // __int64 j__ZN2nn2os22TryReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(unsigned __int64 *, nn::os::MessageQueueType *)
-INCLUDE_ASM(j__ZN2nn2os19ReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got); // void j__ZN2nn2os19ReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got(unsigned __int64 *, nn::os::MessageQueueType *)
-INCLUDE_ASM(j__ZN2nn2os18TryJamMessageQueueEPNS0_16MessageQueueTypeEm_got); // void j__ZN2nn2os18TryJamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os15JamMessageQueueEPNS0_16MessageQueueTypeEm_got); // void j__ZN2nn2os15JamMessageQueueEPNS0_16MessageQueueTypeEm_got(nn::os::MessageQueueType *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2os18SdkAllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got); // __int64 j__ZN2nn2os18SdkAllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got(nn::os::TlsSlot *, void *)
-INCLUDE_ASM(j__ZN2nn2os10ClearEventEPNS0_9EventTypeE_got); // void j__ZN2nn2os10ClearEventEPNS0_9EventTypeE_got(nn::os::EventType *)
-INCLUDE_ASM(j__ZN2nn7friends29GetPlayHistoryRegistrationKeyEPNS0_26PlayHistoryRegistrationKeyERKNS_7account3UidEb_got); // __int64 j__ZN2nn7friends29GetPlayHistoryRegistrationKeyEPNS0_26PlayHistoryRegistrationKeyERKNS_7account3UidEb_got(nn::friends::PlayHistoryRegistrationKey *, nn::account::Uid *, bool)
-INCLUDE_ASM(j__ZN2nn7account16GetUserExistenceEPbRKNS0_3UidE_got); // __int64 j__ZN2nn7account16GetUserExistenceEPbRKNS0_3UidE_got(bool *, nn::account::Uid *)
-INCLUDE_ASM(j__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T__got); // void j__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T__got(int *, int *, std::__1::__less *)
-INCLUDE_ASM(j__ZN2nn8settings12LanguageCode4MakeENS0_8LanguageE_got); // void j__ZN2nn8settings12LanguageCode4MakeENS0_8LanguageE_got(nn::settings::LanguageCode *this, nn::settings::Language *)
-INCLUDE_ASM(j__ZN2nn7friends14AddPlayHistoryERKNS_7account3UidERKNS0_26PlayHistoryRegistrationKeyERKNS0_15InAppScreenNameESA__got); // __int64 j__ZN2nn7friends14AddPlayHistoryERKNS_7account3UidERKNS0_26PlayHistoryRegistrationKeyERKNS0_15InAppScreenNameESA__got(nn::account::Uid *, nn::friends::PlayHistoryRegistrationKey *, nn::friends::InAppScreenName *, nn::friends::InAppScreenName *)
-INCLUDE_ASM(j_logf_got); // float j_logf_got(float)
-INCLUDE_ASM(j__ZN2nn2oe25GetProgramTotalActiveTimeEv_got); // void j__ZN2nn2oe25GetProgramTotalActiveTimeEv_got()
-INCLUDE_ASM(j_strncat_got); // char *j_strncat_got(char *, const char *, size_t)
-INCLUDE_ASM(j__ZN5movie6BufferC1Ev_got); // void j__ZN5movie6BufferC1Ev_got(movie::Buffer *)
-INCLUDE_ASM(j__ZN2nn2os23FinalizeMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got); // void j__ZN2nn2os23FinalizeMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitHolderType *)
-INCLUDE_ASM(j__ZN2nn2os17FinalizeMultiWaitEPNS0_13MultiWaitTypeE_got); // void j__ZN2nn2os17FinalizeMultiWaitEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *)
-INCLUDE_ASM(j__ZN2nn4diag6detail18OnAssertionFailureENS0_13AssertionTypeEPKcS4_S4_i_got); // void j__ZN2nn4diag6detail18OnAssertionFailureENS0_13AssertionTypeEPKcS4_S4_i_got(nn::diag::AssertionType *, char *, char *, char *, int)
-INCLUDE_ASM(j__ZN5movie6BufferD1Ev_got); // void j__ZN5movie6BufferD1Ev_got(movie::Buffer *)
-INCLUDE_ASM(j__ZNK5movie6Buffer4BaseEv_got); // __int64 j__ZNK5movie6Buffer4BaseEv_got(movie::Buffer *)
-INCLUDE_ASM(j__ZN5movie6Buffer18SetDataAndCapacityEPvm_got); // void j__ZN5movie6Buffer18SetDataAndCapacityEPvm_got(movie::Buffer *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN5movie6Buffer8SetRangeEii_got); // void j__ZN5movie6Buffer8SetRangeEii_got(movie::Buffer *this, int, int)
-INCLUDE_ASM(j__ZN5movie9MediaDataC1Ev_got); // void j__ZN5movie9MediaDataC1Ev_got(movie::MediaData *)
-INCLUDE_ASM(j__ZNK5movie9MediaData9FindInt32EPKcPi_got); // __int64 j__ZNK5movie9MediaData9FindInt32EPKcPi_got(movie::MediaData *, char *, int *)
-INCLUDE_ASM(j__ZN5movie9MediaDataD1Ev_got); // void j__ZN5movie9MediaDataD1Ev_got(movie::MediaData *)
-INCLUDE_ASM(j__ZN5movie11SetCoreMaskEm_got); // __int64 j__ZN5movie11SetCoreMaskEm_got(unsigned __int64)
-INCLUDE_ASM(j__ZN5movie17SetThreadPriorityEi_got); // __int64 j__ZN5movie17SetThreadPriorityEi_got(int)
-INCLUDE_ASM(j__ZN5movie17GetThreadPriorityEv_got); // __int64 j__ZN5movie17GetThreadPriorityEv_got()
-INCLUDE_ASM(j__ZN5movie7DecoderC1ENS_11DecoderTypeENS_19DecoderOutputFormatENS_11DecoderModeEi_got); // void j__ZN5movie7DecoderC1ENS_11DecoderTypeENS_19DecoderOutputFormatENS_11DecoderModeEi_got(movie::Decoder *this, movie::DecoderType *, movie::DecoderOutputFormat *, movie::DecoderMode *, int)
-INCLUDE_ASM(j__ZN2nn2os19InitializeMultiWaitEPNS0_13MultiWaitTypeE_got); // void j__ZN2nn2os19InitializeMultiWaitEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *)
-INCLUDE_ASM(j__ZN2nn2os25InitializeMultiWaitHolderEPNS0_19MultiWaitHolderTypeEPNS0_9EventTypeE_got); // void j__ZN2nn2os25InitializeMultiWaitHolderEPNS0_19MultiWaitHolderTypeEPNS0_9EventTypeE_got(nn::os::MultiWaitHolderType *, nn::os::EventType *)
-INCLUDE_ASM(j__ZN2nn2os19LinkMultiWaitHolderEPNS0_13MultiWaitTypeEPNS0_19MultiWaitHolderTypeE_got); // __int64 j__ZN2nn2os19LinkMultiWaitHolderEPNS0_13MultiWaitTypeEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitType *, nn::os::MultiWaitHolderType *)
-INCLUDE_ASM(j__ZNK5movie9MediaData8FindRectEPKcPiS3_S3_S3__got); // __int64 j__ZNK5movie9MediaData8FindRectEPKcPiS3_S3_S3__got(movie::MediaData *, char *, int *, int *, int *, int *)
-INCLUDE_ASM(j__ZN5movie9MediaData5ClearEv_got); // __int64 j__ZN5movie9MediaData5ClearEv_got(movie::MediaData *)
-INCLUDE_ASM(j__ZN2nn2os7WaitAnyEPNS0_13MultiWaitTypeE_got); // __int64 j__ZN2nn2os7WaitAnyEPNS0_13MultiWaitTypeE_got(nn::os::MultiWaitType *)
-INCLUDE_ASM(j__ZN2nn2os21UnlinkMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got); // void j__ZN2nn2os21UnlinkMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got(nn::os::MultiWaitHolderType *)
-INCLUDE_ASM(j__ZNK5movie6Buffer8CapacityEv_got); // __int64 j__ZNK5movie6Buffer8CapacityEv_got(movie::Buffer *)
-INCLUDE_ASM(j__ZN5movie33CreateVp9DecoderConfigurationDataEiiiPNS_9MediaDataE_got); // __int64 j__ZN5movie33CreateVp9DecoderConfigurationDataEiiiPNS_9MediaDataE_got(int, int, int, movie::MediaData *)
-INCLUDE_ASM(j_cos_got); // double j_cos_got(double)
-INCLUDE_ASM(j__ZN2nn5audio39AcquireAudioDeviceNotificationForOutputEPNS_2os11SystemEventE_got); // __int64 j__ZN2nn5audio39AcquireAudioDeviceNotificationForOutputEPNS_2os11SystemEventE_got(nn::os::SystemEvent *)
-INCLUDE_ASM(j__ZN2nn5audio27InitializeAudioOutParameterEPNS0_17AudioOutParameterE_got); // void j__ZN2nn5audio27InitializeAudioOutParameterEPNS0_17AudioOutParameterE_got(nn::audio::AudioOutParameter *)
-INCLUDE_ASM(j__ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE_got); // __int64 j__ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE_got(nn::audio::AudioOut *, nn::os::SystemEvent *, nn::audio::AudioOutParameter *)
-INCLUDE_ASM(j__ZN2nn5audio23GetAudioOutChannelCountEPKNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio23GetAudioOutChannelCountEPKNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio21GetAudioOutSampleRateEPKNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio21GetAudioOutSampleRateEPKNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio23GetAudioOutSampleFormatEPKNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio23GetAudioOutSampleFormatEPKNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio15GetAudioOutNameEPKNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio15GetAudioOutNameEPKNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio21SetAudioOutBufferInfoEPNS0_14AudioOutBufferEPvmm_got); // void j__ZN2nn5audio21SetAudioOutBufferInfoEPNS0_14AudioOutBufferEPvmm_got(nn::audio::AudioOutBuffer *, void *, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn5audio20AppendAudioOutBufferEPNS0_8AudioOutEPNS0_14AudioOutBufferE_got); // __int64 j__ZN2nn5audio20AppendAudioOutBufferEPNS0_8AudioOutEPNS0_14AudioOutBufferE_got(nn::audio::AudioOut *, nn::audio::AudioOutBuffer *)
-INCLUDE_ASM(j__ZN2nn5audio13StartAudioOutEPNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio13StartAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio12StopAudioOutEPNS0_8AudioOutE_got); // void j__ZN2nn5audio12StopAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE_got); // void j__ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio25GetReleasedAudioOutBufferEPNS0_8AudioOutE_got); // __int64 j__ZN2nn5audio25GetReleasedAudioOutBufferEPNS0_8AudioOutE_got(nn::audio::AudioOut *)
-INCLUDE_ASM(j__ZN2nn5audio28GetAudioOutBufferDataPointerEPKNS0_14AudioOutBufferE_got); // __int64 j__ZN2nn5audio28GetAudioOutBufferDataPointerEPKNS0_14AudioOutBufferE_got(nn::audio::AudioOutBuffer *)
-INCLUDE_ASM(j__ZN2nn5audio25GetAudioOutBufferDataSizeEPKNS0_14AudioOutBufferE_got); // __int64 j__ZN2nn5audio25GetAudioOutBufferDataSizeEPKNS0_14AudioOutBufferE_got(nn::audio::AudioOutBuffer *)
-INCLUDE_ASM(j__ZN2nn2os18TryWaitSystemEventEPNS0_15SystemEventTypeE_got); // __int64 j__ZN2nn2os18TryWaitSystemEventEPNS0_15SystemEventTypeE_got(nn::os::SystemEventType *)
-INCLUDE_ASM(j_exp2f_got); // float j_exp2f_got(float)
-INCLUDE_ASM(j_pow_got); // double j_pow_got(double, double)
-INCLUDE_ASM(j_modf_got); // double j_modf_got(double, double *)
-INCLUDE_ASM(j___assert_fail_got); // void j___assert_fail_got()
-INCLUDE_ASM(j_sqrt_got); // double j_sqrt_got(double)
-INCLUDE_ASM(j_tan_got); // double j_tan_got(double)
-INCLUDE_ASM(j__ZN2nn2os20GetThreadNamePointerEPKNS0_10ThreadTypeE_got); // __int64 j__ZN2nn2os20GetThreadNamePointerEPKNS0_10ThreadTypeE_got(nn::os::ThreadType *)
-INCLUDE_ASM(j__ZN2nn2fs10DeleteFileEPKc_got); // __int64 j__ZN2nn2fs10DeleteFileEPKc_got(char *)
-INCLUDE_ASM(j__ZN2nn2fs10RenameFileEPKcS2__got); // __int64 j__ZN2nn2fs10RenameFileEPKcS2__got(char *, char *)
-INCLUDE_ASM(j__ZN2nn2fs8ReadFileENS0_10FileHandleElPvm_got); // void j__ZN2nn2fs8ReadFileENS0_10FileHandleElPvm_got(nn::fs::FileHandle *, __int64, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10InitializeEPvmb_got); // void j__ZN2nn3mem17StandardAllocator10InitializeEPvmb_got(nn::mem::StandardAllocator *this, void *, unsigned __int64, bool)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10ReallocateEPvm_got); // void j__ZN2nn3mem17StandardAllocator10ReallocateEPvm_got(nn::mem::StandardAllocator *this, void *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8AllocateEmm_got); // void j__ZN2nn3mem17StandardAllocator8AllocateEmm_got(nn::mem::StandardAllocator *this, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(j__ZNK2nn4util16BinaryFileHeader11IsRelocatedEv_got); // __int64 j__ZNK2nn4util16BinaryFileHeader11IsRelocatedEv_got(nn::util::BinaryFileHeader *)
-INCLUDE_ASM(j__ZN2nn4util16BinaryFileHeader18GetRelocationTableEv_got); // __int64 j__ZN2nn4util16BinaryFileHeader18GetRelocationTableEv_got(nn::util::BinaryFileHeader *)
-INCLUDE_ASM(j__ZN2nn4util15RelocationTable8RelocateEv_got); // void j__ZN2nn4util15RelocationTable8RelocateEv_got(nn::util::RelocationTable *this)
-INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm_got); // void j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm_got(char *, unsigned __int64)
-INCLUDE_ASM(j__ZN2nn2vi15GetNativeWindowEPPvPNS0_5LayerE_got); // __int64 j__ZN2nn2vi15GetNativeWindowEPPvPNS0_5LayerE_got(void **, nn::vi::Layer *)
-INCLUDE_ASM(j_nvnBootstrapLoader_got); // void j_nvnBootstrapLoader_got()
+INCLUDE_ASM(_ZN2nn3gfx6detail22InitializeNvnProcTableEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail13IsObjectValidEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail11IsSupportedEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail18GetNvnProcFunctionEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail15GetNvnProcTableEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcLoaderEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail17GetNvnProcContextEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcDeviceEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail15GetNvnProcQueueEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail17GetNvnProcTextureEv);
+INCLUDE_ASM(_ZN2nn3gfx6detail16GetNvnProcBufferEv);
+INCLUDE_ASM(other_1316B60);
+INCLUDE_ASM(j___nnmusl_init_dso_got);
+INCLUDE_ASM(j_sinf_got);
+INCLUDE_ASM(j_sqrtf_got);
+INCLUDE_ASM(j_sprintf_got);
+INCLUDE_ASM(j_cosf_got);
+INCLUDE_ASM(j_atan2f_got);
+INCLUDE_ASM(j_tanf_got);
+INCLUDE_ASM(j_strcmp_got);
+INCLUDE_ASM(j_acosf_got);
+INCLUDE_ASM(j_atanf_got);
+INCLUDE_ASM(j___cxa_guard_acquire_got);
+INCLUDE_ASM(j___cxa_guard_release_got);
+INCLUDE_ASM(j_powf_got);
+INCLUDE_ASM(j_strlen_got);
+INCLUDE_ASM(j_strcpy_got);
+INCLUDE_ASM(j_strncpy_got);
+INCLUDE_ASM(j_strcat_got);
+INCLUDE_ASM(j_memset_got);
+INCLUDE_ASM(j_log10f_got);
+INCLUDE_ASM(j__ZnwmRKSt9nothrow_t_got);
+INCLUDE_ASM(j__ZdlPv_got);
+INCLUDE_ASM(j_asinf_got);
+INCLUDE_ASM(j_memmove_got);
+INCLUDE_ASM(j_memcpy_got);
+INCLUDE_ASM(j_fmodf_got);
+INCLUDE_ASM(j__Znwm_got);
+INCLUDE_ASM(j__ZdaPv_got);
+INCLUDE_ASM(j__Znam_got);
+INCLUDE_ASM(j_vsnprintf_got);
+INCLUDE_ASM(j_qsort_got);
+INCLUDE_ASM(j_strnlen_got);
+INCLUDE_ASM(j_bsearch_got);
+INCLUDE_ASM(j_snprintf_got);
+INCLUDE_ASM(j_sscanf_got);
+INCLUDE_ASM(j_strncmp_got);
+INCLUDE_ASM(j_strstr_got);
+INCLUDE_ASM(j_puts_got);
+INCLUDE_ASM(j__ZN2nn5swkbd10MakePresetEPNS0_14KeyboardConfigENS0_6PresetE_got);
+INCLUDE_ASM(j__ZN2nn5swkbd16SetGuideTextUtf8EPNS0_14KeyboardConfigEPKc_got);
+INCLUDE_ASM(j__ZN2nn5swkbd17SetHeaderTextUtf8EPNS0_14KeyboardConfigEPKc_got);
+INCLUDE_ASM(j__ZN2nn5swkbd25GetRequiredWorkBufferSizeEb_got);
+INCLUDE_ASM(j__ZN2nn5swkbd27GetRequiredStringBufferSizeEv_got);
+INCLUDE_ASM(j__ZN2nn5swkbd14SetInitialTextEPNS0_15ShowKeyboardArgEPKDs_got);
+INCLUDE_ASM(j__ZN2nn5swkbd12ShowKeyboardEPNS0_6StringERKNS0_15ShowKeyboardArgE_got);
+INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilterC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter10InitializeEPvm_got);
+INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter24MaskProfanityWordsInTextEPiPDsj_got);
+INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilter8FinalizeEv_got);
+INCLUDE_ASM(j__ZN2nn3ngc15ProfanityFilterD1Ev_got);
+INCLUDE_ASM(j_strcasecmp_got);
+INCLUDE_ASM(j_atoi_got);
+INCLUDE_ASM(j_strchr_got);
+INCLUDE_ASM(j_modff_got);
+INCLUDE_ASM(j__ZN2nn2oe16GetOperationModeEv_got);
+INCLUDE_ASM(j__ZN2nn2os13GetSystemTickEv_got);
+INCLUDE_ASM(j__ZN2nn2os13ConvertToTickENS_8TimeSpanE_got);
+INCLUDE_ASM(j__ZN2nn3hid20ControllerSupportArg10SetDefaultEv_got);
+INCLUDE_ASM(j__ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE_got);
+INCLUDE_ASM(j___errno_location_got);
+INCLUDE_ASM(j_abort_got);
+INCLUDE_ASM(j__ZN2nn2oe18GetPerformanceModeEv_got);
+INCLUDE_ASM(j__ZN2nn2os11GetHostArgcEv_got);
+INCLUDE_ASM(j__ZN2nn2os11GetHostArgvEv_got);
+INCLUDE_ASM(j__ZN2nn3hid18SetNpadJoyHoldTypeENS0_15NpadJoyHoldTypeE_got);
+INCLUDE_ASM(j__ZN2nn3hid28SetNpadJoyAssignmentModeDualERKj_got);
+INCLUDE_ASM(j_expf_got);
+INCLUDE_ASM(j_sinhf_got);
+INCLUDE_ASM(j_vsprintf_got);
+INCLUDE_ASM(_ZN2nn2os5MutexD2Ev_0);
+INCLUDE_ASM(j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi_got);
+INCLUDE_ASM(j_strtok_got);
+INCLUDE_ASM(j_printf_got);
+INCLUDE_ASM(j__ZN2nn2fs22QueryMountRomCacheSizeEPm_got);
+INCLUDE_ASM(j__ZN2nn2fs8MountRomEPKcPvm_got);
+INCLUDE_ASM(j__ZN2nn2os15InitializeEventEPNS0_9EventTypeEbNS0_14EventClearModeE_got);
+INCLUDE_ASM(j__ZN2nn2os13FinalizeEventEPNS0_9EventTypeE_got);
+INCLUDE_ASM(j_memcmp_got);
+INCLUDE_ASM(j__ZN2nn3hid14InitializeNpadEv_got);
+INCLUDE_ASM(j__ZN2nn3hid21InitializeTouchScreenEv_got);
+INCLUDE_ASM(j__ZN2nn3hid22SetSupportedNpadIdTypeEPKjm_got);
+INCLUDE_ASM(j__ZN2nn3hid24SetSupportedNpadStyleSetENS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got);
+INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnectionC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationWriterC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid14VibrationMixerC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationTargetC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid14VibrationMixer10SetMixModeERKNS0_16VibrationMixModeE_got);
+INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnection7ConnectEPNS0_13VibrationNodeES3__got);
+INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnection13SetModulationERKNS0_19VibrationModulationE_got);
+INCLUDE_ASM(j__ZN2nn3hid15GetNpadStyleSetERKj_got);
+INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_16NpadFullKeyStateERKj_got);
+INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_17NpadHandheldStateERKj_got);
+INCLUDE_ASM(j__ZN2nn3hid12GetNpadStateEPNS0_16NpadJoyDualStateERKj_got);
+INCLUDE_ASM(j__ZNK2nn3hid15VibrationTarget26IsVibrationDeviceHandleSetEv_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationTarget26UnsetVibrationDeviceHandleEv_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationTarget24SetVibrationDeviceHandleERKNS0_21VibrationDeviceHandleE_got);
+INCLUDE_ASM(j__ZN2nn2os11SignalEventEPNS0_9EventTypeE_got);
+INCLUDE_ASM(j__ZN2nn3hid19GetTouchScreenStateILm16EEEvPNS0_16TouchScreenStateIXT_EEE_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationWriter5WriteERKNS0_14VibrationValueE_got);
+INCLUDE_ASM(j__ZNK2nn3hid18SixAxisSensorState13GetQuaternionEPNS_4util4neon12Vector4fTypeE_got);
+INCLUDE_ASM(j__ZN2nn3hid13VibrationNode6UpdateEv_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationTargetD1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid14VibrationMixerD1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid15VibrationWriterD1Ev_got);
+INCLUDE_ASM(j__ZN2nn3hid23VibrationNodeConnectionD1Ev_got);
+INCLUDE_ASM(j__ZN2nn2os9WaitEventEPNS0_9EventTypeE_got);
+INCLUDE_ASM(j__ZN2nn3hid23GetSixAxisSensorHandlesEPNS0_19SixAxisSensorHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got);
+INCLUDE_ASM(j__ZN2nn3hid18StartSixAxisSensorERKNS0_19SixAxisSensorHandleE_got);
+INCLUDE_ASM(j__ZN2nn3hid17StopSixAxisSensorERKNS0_19SixAxisSensorHandleE_got);
+INCLUDE_ASM(j__ZN2nn3hid21GetSixAxisSensorStateEPNS0_18SixAxisSensorStateERKNS0_19SixAxisSensorHandleE_got);
+INCLUDE_ASM(j__ZN2nn3hid34ResetSixAxisSensorFusionParametersERKNS0_19SixAxisSensorHandleE_got);
+INCLUDE_ASM(j__ZN2nn3hid25GetVibrationDeviceHandlesEPNS0_21VibrationDeviceHandleEiRKjNS_4util10BitFlagSetILi32ENS0_12NpadStyleTagEEE_got);
+INCLUDE_ASM(j__ZN2nn3hid25InitializeVibrationDeviceERKNS0_21VibrationDeviceHandleE_got);
+INCLUDE_ASM(j__ZN2nn3hid22GetVibrationDeviceInfoEPNS0_19VibrationDeviceInfoERKNS0_21VibrationDeviceHandleE_got);
+INCLUDE_ASM(j__ZN2nn2os14FlushDataCacheEPKvm_got);
+INCLUDE_ASM(j__ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5__got);
+INCLUDE_ASM(j__ZN2nn2fs12GetEntryTypeEPNS0_18DirectoryEntryTypeEPKc_got);
+INCLUDE_ASM(j__ZN2nn2fs10CreateFileEPKcl_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc_got);
+INCLUDE_ASM(j__ZN2nn2fs15CreateDirectoryEPKc_got);
+INCLUDE_ASM(j__ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci_got);
+INCLUDE_ASM(j__ZN2nn2fs11SetFileSizeENS0_10FileHandleEl_got);
+INCLUDE_ASM(j__ZN2nn2fs9WriteFileENS0_10FileHandleElPKvmRKNS0_11WriteOptionE_got);
+INCLUDE_ASM(j__ZN2nn2fs11GetFileSizeEPlNS0_10FileHandleE_got);
+INCLUDE_ASM(j__ZN2nn2fs9CloseFileENS0_10FileHandleE_got);
+INCLUDE_ASM(j__ZN2nn2fs6CommitEPKc_got);
+INCLUDE_ASM(j__ZN2nn2fs7UnmountEPKc_got);
+INCLUDE_ASM(j__ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv_got);
+INCLUDE_ASM(j__ZN2nn2fs8ReadFileEPmNS0_10FileHandleElPvm_got);
+INCLUDE_ASM(j__ZN2nn2fs14EnsureSaveDataERKNS_7account3UidE_got);
+INCLUDE_ASM(j__ZN2nn2fs13MountSaveDataEPKcRKNS_7account3UidE_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5__got);
+INCLUDE_ASM(j_log2f_got);
+INCLUDE_ASM(j__ZN2nn7account9CloseUserERKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn7account10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got);
+INCLUDE_ASM(j_fprintf_got);
+INCLUDE_ASM(j__ZN2nn4time10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn2oe10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got);
+INCLUDE_ASM(j__ZN2nn2oe20SetFocusHandlingModeENS0_17FocusHandlingModeE_got);
+INCLUDE_ASM(j__ZN2nn2oe28SetResumeNotificationEnabledEb_got);
+INCLUDE_ASM(j__ZN2nn2oe31EnterExitRequestHandlingSectionEv_got);
+INCLUDE_ASM(j__ZN2nn2oe42SetOperationModeChangedNotificationEnabledEb_got);
+INCLUDE_ASM(j__ZN2nn2oe44SetPerformanceModeChangedNotificationEnabledEb_got);
+INCLUDE_ASM(j__ZN2nn4time8FinalizeEv_got);
+INCLUDE_ASM(j__ZN2nn2oe17FinishStartupLogoEv_got);
+INCLUDE_ASM(j__ZN2nn2oe25TryPopNotificationMessageEPj_got);
+INCLUDE_ASM(j__ZN2nn2oe31LeaveExitRequestHandlingSectionEv_got);
+INCLUDE_ASM(j__ZN2nn2oe20GetCurrentFocusStateEv_got);
+INCLUDE_ASM(j__ZN2nn2os22GetSystemTickFrequencyEv_got);
+INCLUDE_ASM(j__ZN2nn2os15InitializeFiberEPNS0_9FiberTypeEPFS2_PvES3_S3_mi_got);
+INCLUDE_ASM(j__ZN2nn2os13SwitchToFiberEPNS0_9FiberTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os13FinalizeFiberEPNS0_9FiberTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os15GetCurrentFiberEv_got);
+INCLUDE_ASM(j__ZN2nn2fs15GetFileOpenModeENS0_10FileHandleE_got);
+INCLUDE_ASM(j__ZN2nn2fs9FlushFileENS0_10FileHandleE_got);
+INCLUDE_ASM(j__ZN2nn4time23StandardUserSystemClock14GetCurrentTimeEPNS0_9PosixTimeE_got);
+INCLUDE_ASM(j__ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditionalInfoERKNS0_9PosixTimeE_got);
+INCLUDE_ASM(j__ZN2nn2os26GetThreadAvailableCoreMaskEv_got);
+INCLUDE_ASM(j_sem_init_got);
+INCLUDE_ASM(j_sem_getvalue_got);
+INCLUDE_ASM(j_sem_trywait_got);
+INCLUDE_ASM(j_sem_wait_got);
+INCLUDE_ASM(j_sem_post_got);
+INCLUDE_ASM(j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mi_got);
+INCLUDE_ASM(j__ZN2nn2os13SetThreadNameEPNS0_10ThreadTypeEPKc_got);
+INCLUDE_ASM(j__ZN2nn2os11StartThreadEPNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os13DestroyThreadEPNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os10WaitThreadEPNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os17SetThreadCoreMaskEPNS0_10ThreadTypeEim_got);
+INCLUDE_ASM(j__ZN2nn2os11SleepThreadENS_8TimeSpanE_got);
+INCLUDE_ASM(j__ZN2nn2os16GetCurrentThreadEv_got);
+INCLUDE_ASM(j_isalpha_got);
+INCLUDE_ASM(j_isspace_got);
+INCLUDE_ASM(j_strrchr_got);
+INCLUDE_ASM(j__ZN2nn2os15AllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got);
+INCLUDE_ASM(j__ZN2nn2os11FreeTlsSlotENS0_7TlsSlotE_got);
+INCLUDE_ASM(j__ZN2nn2os11GetTlsValueENS0_7TlsSlotE_got);
+INCLUDE_ASM(j__ZN2nn2os11SetTlsValueENS0_7TlsSlotEm_got);
+INCLUDE_ASM(j__ZN2nn2os15QueryMemoryInfoEPNS0_10MemoryInfoE_got);
+INCLUDE_ASM(j__ZN2nn2os17SetMemoryHeapSizeEm_got);
+INCLUDE_ASM(j__ZN2nn2os19AllocateMemoryBlockEPmm_got);
+INCLUDE_ASM(j__ZN2nn2os32SetMemoryAllocatorForThreadLocalEPFPvmmEPFvS1_mE_got);
+INCLUDE_ASM(j__ZN2nn2os15FreeMemoryBlockEmm_got);
+INCLUDE_ASM(j__ZN2nn6detail21UnexpectedDefaultImplEPKcS2_i_got);
+INCLUDE_ASM(j__ZN2nn4util16BinaryFileHeader13GetFirstBlockEv_got);
+INCLUDE_ASM(j__ZN2nv18InitializeGraphicsEPvm_got);
+INCLUDE_ASM(j__ZN2nv20SetGraphicsAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got);
+INCLUDE_ASM(j__ZN2nn2vi10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn2vi18OpenDefaultDisplayEPPNS0_7DisplayE_got);
+INCLUDE_ASM(j__ZN2nn2vi11CreateLayerEPPNS0_5LayerEPNS0_7DisplayE_got);
+INCLUDE_ASM(j__ZN2nn2vi12DestroyLayerEPNS0_5LayerE_got);
+INCLUDE_ASM(j__ZN2nn2vi12CloseDisplayEPNS0_7DisplayE_got);
+INCLUDE_ASM(j__ZN2nn2vi8FinalizeEv_got);
+INCLUDE_ASM(j__ZN2nn2os20GetCurrentCoreNumberEv_got);
+INCLUDE_ASM(j__ZN2nn2os12CreateThreadEPNS0_10ThreadTypeEPFvPvES3_S3_mii_got);
+INCLUDE_ASM(j_fputs_got);
+INCLUDE_ASM(j_fflush_got);
+INCLUDE_ASM(j__ZN2nn2os14TimedWaitEventEPNS0_9EventTypeENS_8TimeSpanE_got);
+INCLUDE_ASM(j_log2_got);
+INCLUDE_ASM(j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_iPKNS_6ResultES3_z_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8FinalizeEv_got);
+INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1Ev_got);
+INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1ERKNS_6ResultE_got);
+INCLUDE_ASM(j__ZN2nn3err9ShowErrorERKNS0_18ErrorResultVariantE_got);
+INCLUDE_ASM(j__ZN2nn6socket10InitializeEPvmmi_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10InitializeEPvm_got);
+INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariant8GetStateEv_got);
+INCLUDE_ASM(j__ZN2nn4nifm10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn4nifm27SubmitNetworkRequestAndWaitEv_got);
+INCLUDE_ASM(j__ZN2nn4nifm18IsNetworkAvailableEv_got);
+INCLUDE_ASM(j__ZN2nn4nifm31HandleNetworkRequestErrorResultEv_got);
+INCLUDE_ASM(j__ZN2nn7account36EnsureNetworkServiceAccountAvailableERKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContextD1Ev_got);
+INCLUDE_ASM(j__ZN2nn7account26GetNetworkServiceAccountIdEPNS0_23NetworkServiceAccountIdERKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContextC1Ev_got);
+INCLUDE_ASM(j__ZN2nn7account44EnsureNetworkServiceAccountIdTokenCacheAsyncEPNS0_12AsyncContextERKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContext14GetSystemEventEPNS_2os11SystemEventE_got);
+INCLUDE_ASM(j__ZN2nn2os15WaitSystemEventEPNS0_15SystemEventTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os17ConvertToTimeSpanENS0_4TickE_got);
+INCLUDE_ASM(j__ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContext9GetResultEv_got);
+INCLUDE_ASM(j__ZN2nn7account37LoadNetworkServiceAccountIdTokenCacheEPmPcmRKNS0_10UserHandleE_got);
+INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantaSERKNS0_9ErrorCodeE_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocatorC1Ev_got);
+INCLUDE_ASM(j__ZN2nn8settings25GetAvailableLanguageCodesEPNS0_12LanguageCodeEi_got);
+INCLUDE_ASM(j__ZN2nn8settingseqERKNS0_12LanguageCodeERKNS0_8LanguageE_got);
+INCLUDE_ASM(j__ZNSt3__113random_deviceC1ERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE_got);
+INCLUDE_ASM(j__ZNSt3__113random_deviceclEv_got);
+INCLUDE_ASM(j__ZNSt3__113random_deviceD1Ev_got);
+INCLUDE_ASM(j_isalnum_got);
+INCLUDE_ASM(j__ZN5movie12SetAllocatorEPFPvmmS0_EPFvS0_S0_EPFS0_S0_mS0_ES0__got);
+INCLUDE_ASM(j__ZN2nn2oe18GetDesiredLanguageEv_got);
+INCLUDE_ASM(j__ZN2nn8settingseqERKNS0_8LanguageERKNS0_12LanguageCodeE_got);
+INCLUDE_ASM(j_fopen_got);
+INCLUDE_ASM(j_fseek_got);
+INCLUDE_ASM(j_fclose_got);
+INCLUDE_ASM(j_ftell_got);
+INCLUDE_ASM(j_fread_got);
+INCLUDE_ASM(j__ZN2nn2oe16EnableScreenShotEv_got);
+INCLUDE_ASM(j__ZN2nn2oe17DisableScreenShotEv_got);
+INCLUDE_ASM(j__ZN2nn2oe15EnableRecordingEv_got);
+INCLUDE_ASM(j__ZN2nn2oe16DisableRecordingEv_got);
+INCLUDE_ASM(j_toupper_got);
+INCLUDE_ASM(j__ZN2nn2os11YieldThreadEv_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8AllocateEm_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator4FreeEPv_got);
+INCLUDE_ASM(j__ZN2nn2os11GetThreadIdEPKNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os20ChangeThreadPriorityEPNS0_10ThreadTypeEi_got);
+INCLUDE_ASM(j__ZN2nn2os19GenerateRandomBytesEPvm_got);
+INCLUDE_ASM(j__ZN2nn2os26TimedWaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeENS_8TimeSpanE_got);
+INCLUDE_ASM(j__ZN2nn2os21WaitConditionVariableEPNS0_21ConditionVariableTypeEPNS0_9MutexTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os26BroadcastConditionVariableEPNS0_21ConditionVariableTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os23SignalConditionVariableEPNS0_21ConditionVariableTypeE_got);
+INCLUDE_ASM(j_strtoull_got);
+INCLUDE_ASM(j__ZN2nn4util11ReferSymbolEPKv_got);
+INCLUDE_ASM(j__ZN2nn2os27InitializeConditionVariableEPNS0_21ConditionVariableTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os25FinalizeConditionVariableEPNS0_21ConditionVariableTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os12TryLockMutexEPNS0_9MutexTypeE_got);
+INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl10InitializeEv_got);
+INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl6UpdateEPKvm_got);
+INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5Impl7GetHashEPvm_got);
+INCLUDE_ASM(j__ZN2nn6crypto6detail7Md5ImplD1Ev_got);
+INCLUDE_ASM(j__ZN2nn6crypto16GenerateSha1HashEPvmPKvm_got);
+INCLUDE_ASM(j__ZN2nn4diag6detail9AbortImplEPKcS3_S3_i_got);
+INCLUDE_ASM(j_tolower_got);
+INCLUDE_ASM(j_strcspn_got);
+INCLUDE_ASM(j__ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv_got);
+INCLUDE_ASM(j__ZN2nn3ssl7Context6CreateENS1_10SslVersionE_got);
+INCLUDE_ASM(j__ZN2nn6socket10SetSockOptEiiiPKvj_got);
+INCLUDE_ASM(j__ZN2nn3ssl7Context15ImportServerPkiEPmPKcjNS0_17CertificateFormatE_got);
+INCLUDE_ASM(j__ZN2nn6socket9InetNtohlEj_got);
+INCLUDE_ASM(j__ZN2nn6socket9InetHtonlEj_got);
+INCLUDE_ASM(j__ZN2nn6socket9InetNtohsEt_got);
+INCLUDE_ASM(j__ZN2nn6socket9InetHtonsEt_got);
+INCLUDE_ASM(j__ZN2nn6socket6SocketEiii_got);
+INCLUDE_ASM(j__ZN2nn6socket5FcntlEiiz_got);
+INCLUDE_ASM(j__ZN2nn6socket4BindEiPK8sockaddrj_got);
+INCLUDE_ASM(j__ZN2nn6socket11GetSockNameEiP8sockaddrPj_got);
+INCLUDE_ASM(j__ZN2nn6socket4PollEP6pollfdmi_got);
+INCLUDE_ASM(j__ZN2nn6socket8RecvFromEiPvmiP8sockaddrPj_got);
+INCLUDE_ASM(j__ZN2nn6socket10GetSockOptEiiiPvPj_got);
+INCLUDE_ASM(j__ZN2nn6socket12GetLastErrnoEv_got);
+INCLUDE_ASM(j__ZN2nn6socket6SendToEiPKvmiPK8sockaddrj_got);
+INCLUDE_ASM(j__ZN2nn6socket7ConnectEiPK8sockaddrj_got);
+INCLUDE_ASM(j__ZN2nn6socket6ListenEii_got);
+INCLUDE_ASM(j__ZN2nn6socket6AcceptEiP8sockaddrPj_got);
+INCLUDE_ASM(j__ZN2nn6socket4RecvEiPvmi_got);
+INCLUDE_ASM(j__ZN2nn6socket4SendEiPKvmi_got);
+INCLUDE_ASM(j__ZN2nn6socket5CloseEi_got);
+INCLUDE_ASM(j__ZN2nn6socket8ShutdownEii_got);
+INCLUDE_ASM(j__ZN2nn6socket8InetNtoaE7in_addr_got);
+INCLUDE_ASM(j__ZN2nn6socket8InetPtonEiPKcPv_got);
+INCLUDE_ASM(j__ZN2nn6socket11GetAddrInfoEPKcS2_PK8addrinfoPPS3__got);
+INCLUDE_ASM(j__ZN2nn6socket12FreeAddrInfoEP8addrinfo_got);
+INCLUDE_ASM(j__ZN2nn6socket8InetNtopEiPKvPcj_got);
+INCLUDE_ASM(j__ZN2nn4nifm26GetCurrentPrimaryIpAddressEP7in_addr_got);
+INCLUDE_ASM(j_nndetailDiagAbortFormatImpl_got);
+INCLUDE_ASM(j_nnosLockMutex_got);
+INCLUDE_ASM(j_nnosUnlockMutex_got);
+INCLUDE_ASM(j_nnosGetCurrentThread_got);
+INCLUDE_ASM(j_nnosGetThreadPriority_got);
+INCLUDE_ASM(j_nnosCreateThread_got);
+INCLUDE_ASM(j_nnResultIsFailure_got);
+INCLUDE_ASM(j_nnosGetThreadCoreMask_got);
+INCLUDE_ASM(j_nnosSetThreadCoreMask_got);
+INCLUDE_ASM(j_nnosSetThreadNamePointer_got);
+INCLUDE_ASM(j_nnosDestroyThread_got);
+INCLUDE_ASM(j_nnosInitializeMutex_got);
+INCLUDE_ASM(j_nnosInitializeEvent_got);
+INCLUDE_ASM(j_nnosStartThread_got);
+INCLUDE_ASM(j_nnosWaitEvent_got);
+INCLUDE_ASM(j_nnosFinalizeEvent_got);
+INCLUDE_ASM(j_nnosSignalEvent_got);
+INCLUDE_ASM(j_nnosWaitThread_got);
+INCLUDE_ASM(j_nnosFinalizeMutex_got);
+INCLUDE_ASM(j_nnsocketSetLastErrno_got);
+INCLUDE_ASM(j_nnsocketPoll_got);
+INCLUDE_ASM(j_nnsocketGetLastErrno_got);
+INCLUDE_ASM(j_gettimeofday_got);
+INCLUDE_ASM(j_nnsocketSend_got);
+INCLUDE_ASM(j_nnsocketRecv_got);
+INCLUDE_ASM(j_memchr_got);
+INCLUDE_ASM(j_strtol_got);
+INCLUDE_ASM(j_strtoul_got);
+INCLUDE_ASM(j_nnsocketInetHtons_got);
+INCLUDE_ASM(j_nnosGetSystemTick_got);
+INCLUDE_ASM(j_nnosGetSystemTickFrequency_got);
+INCLUDE_ASM(j_gmtime_got);
+INCLUDE_ASM(j_nnsslInitialize_got);
+INCLUDE_ASM(j_nnsslFinalize_got);
+INCLUDE_ASM(j_nnsslConnectionPeek_got);
+INCLUDE_ASM(j_nnsslConnectionPending_got);
+INCLUDE_ASM(j_nnResultIsSuccess_got);
+INCLUDE_ASM(j_nnsslConnectionDoHandshakeWithCertBuffer_got);
+INCLUDE_ASM(j_nnsslContextGetContextId_got);
+INCLUDE_ASM(j_nnsslConnectionCreate_got);
+INCLUDE_ASM(j_nnsocketFcntl_got);
+INCLUDE_ASM(j_nnsslConnectionSetOption_got);
+INCLUDE_ASM(j_nnsslConnectionSetSocketDescriptor_got);
+INCLUDE_ASM(j_nnsslConnectionSetHostName_got);
+INCLUDE_ASM(j_nnsslConnectionSetVerifyOption_got);
+INCLUDE_ASM(j_nnsslConnectionSetSessionCacheMode_got);
+INCLUDE_ASM(j_nnsslConnectionGetNextAlpnProto_got);
+INCLUDE_ASM(j_nnsslContextDestroy_got);
+INCLUDE_ASM(j_nnsslConnectionGetVerifyCertError_got);
+INCLUDE_ASM(j_nnsslConnectionSetNextAlpnProto_got);
+INCLUDE_ASM(j_nnsslConnectionSetIoMode_got);
+INCLUDE_ASM(j_nnResultGetModule_got);
+INCLUDE_ASM(j_nnResultGetDescription_got);
+INCLUDE_ASM(j_nnsslConnectionRead_got);
+INCLUDE_ASM(j_nnsslConnectionWrite_got);
+INCLUDE_ASM(j_nnsslConnectionGetConnectionId_got);
+INCLUDE_ASM(j_nnsslConnectionDestroy_got);
+INCLUDE_ASM(j_nnsocketGetPeerName_got);
+INCLUDE_ASM(j_nnsocketGetSockName_got);
+INCLUDE_ASM(j_nnsocketInetNtohs_got);
+INCLUDE_ASM(j_nnsocketGetSockOpt_got);
+INCLUDE_ASM(j_nnsocketClose_got);
+INCLUDE_ASM(j_nnsocketSetSockOpt_got);
+INCLUDE_ASM(j_nnsocketBind_got);
+INCLUDE_ASM(j_nnsocketConnect_got);
+INCLUDE_ASM(j_nnsocketSocket_got);
+INCLUDE_ASM(j_nnsocketResolverSetOption_got);
+INCLUDE_ASM(j_nnosSleepThread_got);
+INCLUDE_ASM(j_nnsocketResolverGetOption_got);
+INCLUDE_ASM(j_nnsocketGetHostByNameWithOptions_got);
+INCLUDE_ASM(j_strerror_got);
+INCLUDE_ASM(j_getenv_got);
+INCLUDE_ASM(j_strspn_got);
+INCLUDE_ASM(j__ZN2nn3nsd9ResolveExEPNS0_4FqdnERKS1__got);
+INCLUDE_ASM(j_nnsocketInetHtonl_got);
+INCLUDE_ASM(j_nnsocketInetNtohl_got);
+INCLUDE_ASM(j__ZN2nn4nifm22GetCurrentProxySettingEPNS0_12ProxySettingE_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContext7HasDoneEPb_got);
+INCLUDE_ASM(j__ZN2nn7account12AsyncContext6CancelEv_got);
+INCLUDE_ASM(j__ZN2nn2os20TimedWaitSystemEventEPNS0_15SystemEventTypeENS_8TimeSpanE_got);
+INCLUDE_ASM(j__ZN2nn3err18ErrorResultVariantC1ERKNS0_9ErrorCodeE_got);
+INCLUDE_ASM(j__ZN2nn6socket8InetAtonEPKcPNS0_6InAddrE_got);
+INCLUDE_ASM(j__ZN2nn4util8SNPrintfEPcmPKcz_got);
+INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariantcvNS0_9ErrorCodeEEv_got);
+INCLUDE_ASM(j__ZNK2nn3err18ErrorResultVariantcvNS_6ResultEEv_got);
+INCLUDE_ASM(j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryC1ERS3__got);
+INCLUDE_ASM(j__ZNKSt3__18ios_base6getlocEv_got);
+INCLUDE_ASM(j__ZNKSt3__16locale9use_facetERNS0_2idE_got);
+INCLUDE_ASM(j__ZNSt3__16localeD1Ev_got);
+INCLUDE_ASM(j__ZNSt3__18ios_base5clearEj_got);
+INCLUDE_ASM(j__ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEE6sentryD1Ev_got);
+INCLUDE_ASM(j__ZN2nn4util9VSNPrintfEPcmPKcSt9__va_list_got);
+INCLUDE_ASM(j__ZN2nn6socket6SocketENS0_6FamilyENS0_4TypeENS0_8ProtocolE_got);
+INCLUDE_ASM(j__ZN2nn6socket12GetLastErrorEv_got);
+INCLUDE_ASM(j__ZN2nn6socket4BindEiPKNS0_8SockAddrEj_got);
+INCLUDE_ASM(j__ZN2nn6socket10SetSockOptEiNS0_5LevelENS0_6OptionEPKvj_got);
+INCLUDE_ASM(j__ZN2nn6socket8RecvFromEiPvmNS0_7MsgFlagEPNS0_8SockAddrEPj_got);
+INCLUDE_ASM(j__ZN2nn6socket6SendToEiPKvmNS0_7MsgFlagEPKNS0_8SockAddrEj_got);
+INCLUDE_ASM(j__ZN2nn6socket11GetAddrInfoEPKcS2_PKNS0_8AddrInfoEPPS3__got);
+INCLUDE_ASM(j__ZN2nn6socket11GAIStrErrorENS0_7AiErrnoE_got);
+INCLUDE_ASM(j__ZN2nn6socket12FreeAddrInfoEPNS0_8AddrInfoE_got);
+INCLUDE_ASM(j_memset_s_got);
+INCLUDE_ASM(j__ZN2nn2os17GetThreadPriorityEPKNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os19GetCurrentStackInfoEPmS1__got);
+INCLUDE_ASM(j__ZN2nn2os22InitializeMessageQueueEPNS0_16MessageQueueTypeEPmm_got);
+INCLUDE_ASM(j__ZN2nn2os20FinalizeMessageQueueEPNS0_16MessageQueueTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os19TrySendMessageQueueEPNS0_16MessageQueueTypeEm_got);
+INCLUDE_ASM(j__ZN2nn2os16SendMessageQueueEPNS0_16MessageQueueTypeEm_got);
+INCLUDE_ASM(j__ZN2nn2os22TryReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os19ReceiveMessageQueueEPmPNS0_16MessageQueueTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os18TryJamMessageQueueEPNS0_16MessageQueueTypeEm_got);
+INCLUDE_ASM(j__ZN2nn2os15JamMessageQueueEPNS0_16MessageQueueTypeEm_got);
+INCLUDE_ASM(j__ZN2nn2os18SdkAllocateTlsSlotEPNS0_7TlsSlotEPFvmE_got);
+INCLUDE_ASM(j__ZN2nn2os10ClearEventEPNS0_9EventTypeE_got);
+INCLUDE_ASM(j__ZN2nn7friends29GetPlayHistoryRegistrationKeyEPNS0_26PlayHistoryRegistrationKeyERKNS_7account3UidEb_got);
+INCLUDE_ASM(j__ZN2nn7account16GetUserExistenceEPbRKNS0_3UidE_got);
+INCLUDE_ASM(j__ZNSt3__16__sortIRNS_6__lessIiiEEPiEEvT0_S5_T__got);
+INCLUDE_ASM(j__ZN2nn8settings12LanguageCode4MakeENS0_8LanguageE_got);
+INCLUDE_ASM(j__ZN2nn7friends14AddPlayHistoryERKNS_7account3UidERKNS0_26PlayHistoryRegistrationKeyERKNS0_15InAppScreenNameESA__got);
+INCLUDE_ASM(j_logf_got);
+INCLUDE_ASM(j__ZN2nn2oe25GetProgramTotalActiveTimeEv_got);
+INCLUDE_ASM(j_strncat_got);
+INCLUDE_ASM(j__ZN5movie6BufferC1Ev_got);
+INCLUDE_ASM(j__ZN2nn2os23FinalizeMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os17FinalizeMultiWaitEPNS0_13MultiWaitTypeE_got);
+INCLUDE_ASM(j__ZN2nn4diag6detail18OnAssertionFailureENS0_13AssertionTypeEPKcS4_S4_i_got);
+INCLUDE_ASM(j__ZN5movie6BufferD1Ev_got);
+INCLUDE_ASM(j__ZNK5movie6Buffer4BaseEv_got);
+INCLUDE_ASM(j__ZN5movie6Buffer18SetDataAndCapacityEPvm_got);
+INCLUDE_ASM(j__ZN5movie6Buffer8SetRangeEii_got);
+INCLUDE_ASM(j__ZN5movie9MediaDataC1Ev_got);
+INCLUDE_ASM(j__ZNK5movie9MediaData9FindInt32EPKcPi_got);
+INCLUDE_ASM(j__ZN5movie9MediaDataD1Ev_got);
+INCLUDE_ASM(j__ZN5movie11SetCoreMaskEm_got);
+INCLUDE_ASM(j__ZN5movie17SetThreadPriorityEi_got);
+INCLUDE_ASM(j__ZN5movie17GetThreadPriorityEv_got);
+INCLUDE_ASM(j__ZN5movie7DecoderC1ENS_11DecoderTypeENS_19DecoderOutputFormatENS_11DecoderModeEi_got);
+INCLUDE_ASM(j__ZN2nn2os19InitializeMultiWaitEPNS0_13MultiWaitTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os25InitializeMultiWaitHolderEPNS0_19MultiWaitHolderTypeEPNS0_9EventTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os19LinkMultiWaitHolderEPNS0_13MultiWaitTypeEPNS0_19MultiWaitHolderTypeE_got);
+INCLUDE_ASM(j__ZNK5movie9MediaData8FindRectEPKcPiS3_S3_S3__got);
+INCLUDE_ASM(j__ZN5movie9MediaData5ClearEv_got);
+INCLUDE_ASM(j__ZN2nn2os7WaitAnyEPNS0_13MultiWaitTypeE_got);
+INCLUDE_ASM(j__ZN2nn2os21UnlinkMultiWaitHolderEPNS0_19MultiWaitHolderTypeE_got);
+INCLUDE_ASM(j__ZNK5movie6Buffer8CapacityEv_got);
+INCLUDE_ASM(j__ZN5movie33CreateVp9DecoderConfigurationDataEiiiPNS_9MediaDataE_got);
+INCLUDE_ASM(j_cos_got);
+INCLUDE_ASM(j__ZN2nn5audio39AcquireAudioDeviceNotificationForOutputEPNS_2os11SystemEventE_got);
+INCLUDE_ASM(j__ZN2nn5audio27InitializeAudioOutParameterEPNS0_17AudioOutParameterE_got);
+INCLUDE_ASM(j__ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE_got);
+INCLUDE_ASM(j__ZN2nn5audio23GetAudioOutChannelCountEPKNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio21GetAudioOutSampleRateEPKNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio23GetAudioOutSampleFormatEPKNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio15GetAudioOutNameEPKNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio21SetAudioOutBufferInfoEPNS0_14AudioOutBufferEPvmm_got);
+INCLUDE_ASM(j__ZN2nn5audio20AppendAudioOutBufferEPNS0_8AudioOutEPNS0_14AudioOutBufferE_got);
+INCLUDE_ASM(j__ZN2nn5audio13StartAudioOutEPNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio12StopAudioOutEPNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio25GetReleasedAudioOutBufferEPNS0_8AudioOutE_got);
+INCLUDE_ASM(j__ZN2nn5audio28GetAudioOutBufferDataPointerEPKNS0_14AudioOutBufferE_got);
+INCLUDE_ASM(j__ZN2nn5audio25GetAudioOutBufferDataSizeEPKNS0_14AudioOutBufferE_got);
+INCLUDE_ASM(j__ZN2nn2os18TryWaitSystemEventEPNS0_15SystemEventTypeE_got);
+INCLUDE_ASM(j_exp2f_got);
+INCLUDE_ASM(j_pow_got);
+INCLUDE_ASM(j_modf_got);
+INCLUDE_ASM(j___assert_fail_got);
+INCLUDE_ASM(j_sqrt_got);
+INCLUDE_ASM(j_tan_got);
+INCLUDE_ASM(j__ZN2nn2os20GetThreadNamePointerEPKNS0_10ThreadTypeE_got);
+INCLUDE_ASM(j__ZN2nn2fs10DeleteFileEPKc_got);
+INCLUDE_ASM(j__ZN2nn2fs10RenameFileEPKcS2__got);
+INCLUDE_ASM(j__ZN2nn2fs8ReadFileENS0_10FileHandleElPvm_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10InitializeEPvmb_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator10ReallocateEPvm_got);
+INCLUDE_ASM(j__ZN2nn3mem17StandardAllocator8AllocateEmm_got);
+INCLUDE_ASM(j__ZNK2nn4util16BinaryFileHeader11IsRelocatedEv_got);
+INCLUDE_ASM(j__ZN2nn4util16BinaryFileHeader18GetRelocationTableEv_got);
+INCLUDE_ASM(j__ZN2nn4util15RelocationTable8RelocateEv_got);
+INCLUDE_ASM(j__ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm_got);
+INCLUDE_ASM(j__ZN2nn2vi15GetNativeWindowEPPvPNS0_5LayerE_got);
+INCLUDE_ASM(j_nvnBootstrapLoader_got);

@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/unknown/appKey.h"
 
-INCLUDE_ASM(appKeyHelpStart); // __int64 appKeyHelpStart()
-INCLUDE_ASM(appSharePlayEnable); // __int64 appSharePlayEnable()
-INCLUDE_ASM(appSharePlayDisable); // __int64 appSharePlayDisable()
-INCLUDE_ASM(appHelpTextStart); // __int64 appHelpTextStart()
-INCLUDE_ASM(appEnableRecording); // __int64 appEnableRecording()
-INCLUDE_ASM(appDisableRecording); // __int64 appDisableRecording()
-INCLUDE_ASM(appKeyGuideStart); // __int64 appKeyGuideStart()
-INCLUDE_ASM(appCaptureLockInit); // __int64 appCaptureLockInit(__int64 result)
-INCLUDE_ASM(appCaptureLockDone); // void appCaptureLockDone()
-INCLUDE_ASM(j_j__ZdlPv_got_1); // __int64 j_j__ZdlPv_got_1(void *)
-INCLUDE_ASM(appCaptureLockSetActive); // __int64 appCaptureLockSetActive(__int64 result)
-INCLUDE_ASM(appFlagSet); // __int64 appFlagSet(__int64 result)
-INCLUDE_ASM(appFlagClear); // __int64 appFlagClear(__int64 result)
-INCLUDE_ASM(appGetFlag); // __int64 appGetFlag(__int64 a1)
-INCLUDE_ASM(appRenderInitSurface); // void appRenderInitSurface(__int64 pSurface, __int64 pConfig, __int64 pCtx)
-INCLUDE_ASM(appScreenShotInit); // __int64 appScreenShotInit()
-INCLUDE_ASM(appRenderUpdateSize); // float appRenderUpdateSize()
-INCLUDE_ASM(appUpdateRenderSize); // float appUpdateRenderSize()
-INCLUDE_ASM(appKernelNop); // void appKernelNop()
-INCLUDE_ASM(j_j__ZdlPv_got_2); // __int64 j_j__ZdlPv_got_2(void *)
-INCLUDE_ASM(appKeyHelpOnConnect); // void appKeyHelpOnConnect()
-INCLUDE_ASM(appKeyHelpOnDisconnect); // void appKeyHelpOnDisconnect()
-INCLUDE_ASM(appKeyHelpOnError); // void appKeyHelpOnError()
-INCLUDE_ASM(appKeyHelpOnData); // void appKeyHelpOnData()
-INCLUDE_ASM(appKeyHelpCreate); // void *appKeyHelpCreate(void *pThis)
-INCLUDE_ASM(appKeyHelpOnRequest); // void appKeyHelpOnRequest()
-INCLUDE_ASM(j_j__ZdlPv_got_3); // __int64 j_j__ZdlPv_got_3(void *)
+INCLUDE_ASM(appKeyHelpStart);
+INCLUDE_ASM(appSharePlayEnable);
+INCLUDE_ASM(appSharePlayDisable);
+INCLUDE_ASM(appHelpTextStart);
+INCLUDE_ASM(appEnableRecording);
+INCLUDE_ASM(appDisableRecording);
+INCLUDE_ASM(appKeyGuideStart);
+INCLUDE_ASM(appCaptureLockInit);
+INCLUDE_ASM(appCaptureLockDone);
+INCLUDE_ASM(j_j__ZdlPv_got_1);
+INCLUDE_ASM(appCaptureLockSetActive);
+INCLUDE_ASM(appFlagSet);
+INCLUDE_ASM(appFlagClear);
+INCLUDE_ASM(appGetFlag);
+INCLUDE_ASM(appRenderInitSurface);
+INCLUDE_ASM(appScreenShotInit);
+INCLUDE_ASM(appRenderUpdateSize);
+INCLUDE_ASM(appUpdateRenderSize);
+INCLUDE_ASM(appKernelNop);
+INCLUDE_ASM(j_j__ZdlPv_got_2);
+INCLUDE_ASM(appKeyHelpOnConnect);
+INCLUDE_ASM(appKeyHelpOnDisconnect);
+INCLUDE_ASM(appKeyHelpOnError);
+INCLUDE_ASM(appKeyHelpOnData);
+INCLUDE_ASM(appKeyHelpCreate);
+INCLUDE_ASM(appKeyHelpOnRequest);
+INCLUDE_ASM(j_j__ZdlPv_got_3);

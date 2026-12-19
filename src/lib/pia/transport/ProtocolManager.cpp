@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/pia/transport/ProtocolManager.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager8FindSlotEi); // __int64 nn::pia::transport::ProtocolManager::FindSlot(nn::pia::transport::ProtocolManager *this, int a2)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager7AddSlotEi); // __int64 nn::pia::transport::ProtocolManager::AddSlot(nn::pia::transport::ProtocolManager *this, int a2)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerC1Ev); // void nn::pia::transport::ProtocolManager::ProtocolManager(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerD1Ev); // void nn::pia::transport::ProtocolManager::~ProtocolManager(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager8FinalizeEv); // __int64 nn::pia::transport::ProtocolManager::Finalize(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerD0Ev); // void nn::pia::transport::ProtocolManager::~ProtocolManager(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager10InitializeEPNS1_14NetworkFactoryE); // nn::pia::Result nn::pia::transport::ProtocolManager::Initialize(nn::pia::transport::ProtocolManager *this, nn::pia::transport::NetworkFactory *)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14DeleteProtocolEPv); // _QWORD nn::pia::transport::ProtocolManager::DeleteProtocol(nn::pia::transport::ProtocolManager *this, void *)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager13AllocProtocolEj); // _QWORD nn::pia::transport::ProtocolManager::AllocProtocol(nn::pia::transport::ProtocolManager *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager18CreateProtocolImplEPNS1_8ProtocolENS1_10ProtocolIdE); // __int64 nn::pia::transport::ProtocolManager::CreateProtocolImpl(nn::pia::transport::ProtocolManager *this, nn::pia::transport::Protocol *, nn::pia::transport::ProtocolId *)
-INCLUDE_ASM(_ZN2nn3pia9transport14GetProtocolBitEt); // __int64 nn::pia::transport::GetProtocolBit(unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager15DestroyProtocolEt); // _QWORD nn::pia::transport::ProtocolManager::DestroyProtocol(nn::pia::transport::ProtocolManager *this, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14SearchProtocolENS1_10ProtocolIdEh); // __int64 nn::pia::transport::ProtocolManager::SearchProtocol(nn::pia::transport::ProtocolManager *this, nn::pia::transport::ProtocolId *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager7StartupEPNS1_12PacketWriterEPNS1_12PacketReaderE); // nn::pia::Result nn::pia::transport::ProtocolManager::Startup(nn::pia::transport::ProtocolManager *this, nn::pia::transport::PacketWriter *, nn::pia::transport::PacketReader *)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14ResetProtocolsEv); // __int64 nn::pia::transport::ProtocolManager::ResetProtocols(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager34StartupProtocolsWithStationAddressERKNS0_6common14StationAddressE); // nn::pia::Result nn::pia::transport::ProtocolManager::StartupProtocolsWithStationAddress(nn::pia::transport::ProtocolManager *this, nn::pia::common::StationAddress *, unsigned __int64, unsigned __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager34CleanupProtocolsWithStationAddressEv); // __int64 nn::pia::transport::ProtocolManager::CleanupProtocolsWithStationAddress(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager16StartupProtocolsEv); // nn::pia::Result nn::pia::transport::ProtocolManager::StartupProtocols(nn::pia::transport::ProtocolManager *this)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager15UpdateProtocolsEm); // __int64 nn::pia::transport::ProtocolManager::UpdateProtocols(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager17DispatchProtocolsEm); // __int64 nn::pia::transport::ProtocolManager::DispatchProtocols(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager11NotifyEventEPv); // void nn::pia::transport::ProtocolManager::NotifyEvent(nn::pia::transport::ProtocolManager *this, void *a2)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14GetProtocolNumEv); // __int64 nn::pia::transport::ProtocolManager::GetProtocolNum(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager27GetProtocolIdAndVersionListEmlPj); // __int64 nn::pia::transport::ProtocolManager::GetProtocolIdAndVersionList(unsigned __int64, __int64, _DWORD *)
-INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager12FindProtocolEh); // __int64 nn::pia::transport::ProtocolManager::FindProtocol(__int64, unsigned __int8)
-INCLUDE_ASM(_ZNK2nn3pia9transport15ProtocolManager5TraceEm); // void nn::pia::transport::ProtocolManager::Trace(nn::pia::transport::ProtocolManager *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager8FindSlotEi);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager7AddSlotEi);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerC1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerD1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager8FinalizeEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManagerD0Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager10InitializeEPNS1_14NetworkFactoryE);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14DeleteProtocolEPv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager13AllocProtocolEj);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager18CreateProtocolImplEPNS1_8ProtocolENS1_10ProtocolIdE);
+INCLUDE_ASM(_ZN2nn3pia9transport14GetProtocolBitEt);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager15DestroyProtocolEt);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14SearchProtocolENS1_10ProtocolIdEh);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager7StartupEPNS1_12PacketWriterEPNS1_12PacketReaderE);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14ResetProtocolsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager34StartupProtocolsWithStationAddressERKNS0_6common14StationAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager34CleanupProtocolsWithStationAddressEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager16StartupProtocolsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager15UpdateProtocolsEm);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager17DispatchProtocolsEm);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager11NotifyEventEPv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager14GetProtocolNumEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager27GetProtocolIdAndVersionListEmlPj);
+INCLUDE_ASM(_ZN2nn3pia9transport15ProtocolManager12FindProtocolEh);
+INCLUDE_ASM(_ZNK2nn3pia9transport15ProtocolManager5TraceEm);

@@ -1,59 +1,59 @@
 #include "include_asm.h"
 #include "lib/nex/CurlHttpConnection.h"
 
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14SetThreadIndexEv); // __int64 nn::nex::CurlHttpConnection::SetThreadIndex(__int64 result)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection6UpdateEv); // __int64 nn::nex::CurlHttpConnection::Update(__int64 a1)
-INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIN2nn3nex4TimeEPNS3_3JobEEENS_19__map_value_compareIS4_S7_NS_4lessIS4_EELb1EEENS3_12MemAllocatorIS7_EEE7destroyEPNS_11__tree_nodeIS7_PvEE); // __int64 std::__1::__tree<std::__1::__value_type<nn::nex::Time, nn::nex::Job*>, std::__1::__map_value_compare<nn::nex::Time, std::__1::__value_type<nn::nex::Time, nn::nex::Job*>, std::__1::less<nn::nex::Time>, true>, nn::nex::MemAllocator<std::__1::__value_type<nn::nex::Time, nn::nex::Job*>>>::destroy(std::__1::__tree *this, std::__1::__tree_node_std::__1::__value_type_nn::nex::Time_nn::nex::Job_ptr__void_ptr_ *)
-INCLUDE_ASM(_ZN2nn3nex15SecurityContextD0Ev); // void nn::nex::SecurityContext::~SecurityContext(nn::nex::SecurityContext *)
-INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex6BufferEEENS_19__map_value_compareImS5_NS_4lessImEELb1EEENS3_12MemAllocatorIS5_EEE25__emplace_unique_key_argsImJRKNS_21piecewise_construct_tENS_5tu_c329b738); // void *std::__1::pair<std::__1::__tree_iterator<std::__1::__value_type<unsigned long, nn::nex::Buffer>, std::__1::__tree_node<std::__1::__value_type<unsigned long, nn::nex::Buffer>, void*>*, long>, bool> std::__1::__tree<std::__1::__value_type<unsigned long, nn::nex::Buffer>, std::__1::__map_value_compare<unsigned long, std::__1::__value_type<unsigned long, nn::nex::Buffer>, std::__1::less<unsigned long>, true>, nn::nex::MemAllocator<std::__1::__value_type<unsigned long, nn::nex::Buffer>>>::__emplace_unique_key_args<unsigned long, std::__1::piecewise_construct_t const&, std::__1::tuple<unsigned long const&>, std::__1::tuple<>>(__int64 **, unsigned __int64 *, _QWORD, __int64 **)
-INCLUDE_ASM(_ZN2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEED0Ev); // void nn::nex::MethodCallJob<nn::nex::CallContextRegister, int, nn::nex::PeriodicJob>::~MethodCallJob(void *)
-INCLUDE_ASM(_ZN2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEE7ExecuteEv); // __int64 nn::nex::MethodCallJob<nn::nex::CallContextRegister, int, nn::nex::PeriodicJob>::Execute(nn::nex::MethodCallJob *this)
-INCLUDE_ASM(_ZNK2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEE12GetTraceInfoEv); // nn::nex::String nn::nex::MethodCallJob<nn::nex::CallContextRegister, int, nn::nex::PeriodicJob>::GetTraceInfo(nn::nex::MethodCallJob *this)
-INCLUDE_ASM(_ZNSt3__16vectorIhN2nn3nex12MemAllocatorIhEEE8__appendEm); // __int64 std::__1::vector<unsigned char, nn::nex::MemAllocator<unsigned char>>::__append(std::__1::vector *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEED0Ev); // void nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>>::~ThreadVariable(void *)
-INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE11ResetValuesEv); // __int64 nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>>::ResetValues(nn::nex::ThreadVariable *this)
-INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE10ClearValueEv); // __int64 nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>>::ClearValue(nn::nex::ThreadVariable *this)
-INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE10ClearValueEm); // __int64 nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>>::ClearValue(nn::nex::ThreadVariable *this, unsigned __int64)
-INCLUDE_ASM(_ZNSt3__14listIN2nn3nex15SecurityContextENS2_12MemAllocatorIS3_EEE6assignINS_21__list_const_iteratorIS3_PvEEEEvT_SB_PNS_9enable_ifIXsr19__is_input_iteratorISB_EE5valueEvE4typeE); // void void std::__1::list<nn::nex::SecurityContext, nn::nex::MemAllocator<nn::nex::SecurityContext>>::assign<std::__1::__list_const_iterator<nn::nex::SecurityContext, void*>>(std::__1::__list_const_iterator *, std::__1::__list_const_iterator *, std::__1::enable_if::type *)
-INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex5qListINS3_15SecurityContextEEEEENS_19__map_value_compareImS7_NS_4lessImEELb1EEENS3_12MemAllocatorIS7_EEE5eraseENS_21__tree_const_iteratorIS7_PNS_1_12a4d6d5); // __int64 std::__1::__tree<std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>, std::__1::__map_value_compare<unsigned long, std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>, std::__1::less<unsigned long>, true>, nn::nex::MemAllocator<std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>>>::erase(std::__1::__tree *this, std::__1::__tree_const_iterator_std::__1::__value_type_unsignedlong_nn::nex::qList_nn::nex::SecurityContext___std::__1::__tree_node_std::__1::__value_type_unsignedlong_nn::nex::qList_nn::nex::SecurityContext___void_ptr__ptr_long_)
-INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex5qListINS3_15SecurityContextEEEEENS_19__map_value_compareImS7_NS_4lessImEELb1EEENS3_12MemAllocatorIS7_EEE7destroyEPNS_11__tree_nodeIS7_PvEE); // __int64 std::__1::__tree<std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>, std::__1::__map_value_compare<unsigned long, std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>, std::__1::less<unsigned long>, true>, nn::nex::MemAllocator<std::__1::__value_type<unsigned long, nn::nex::qList<nn::nex::SecurityContext>>>>::destroy(std::__1::__tree *this, std::__1::__tree_node_std::__1::__value_type_unsignedlong_nn::nex::qList_nn::nex::SecurityContext___void_ptr_ *)
-INCLUDE_ASM(_ZN2nn3nex8CallbackINS0_15StepSequenceJobEPNS2_4StepEED0Ev); // void nn::nex::Callback<nn::nex::StepSequenceJob, nn::nex::StepSequenceJob::Step*>::~Callback(void *)
-INCLUDE_ASM(_ZN2nn3nex12CallbackRoot4CallEv); // __int64 nn::nex::CallbackRoot::Call(nn::nex::CallbackRoot *this)
-INCLUDE_ASM(_ZN2nn3nex8CallbackINS0_15StepSequenceJobEPNS2_4StepEE16CallObjectMethodEv); // __int64 nn::nex::Callback<nn::nex::StepSequenceJob, nn::nex::StepSequenceJob::Step*>::CallObjectMethod(nn::nex::Callback *this)
-INCLUDE_ASM(_ZN2nn3nex6String4SwapERS1_); // void nn::nex::String::Swap(nn::nex::String *, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex6qChainIPNS0_13SystemSettingENS0_18DefaultChainPolicyIS3_EEED0Ev); // void nn::nex::qChain<nn::nex::SystemSetting*, nn::nex::DefaultChainPolicy<nn::nex::SystemSetting*>>::~qChain(void *)
-INCLUDE_ASM(_ZN2nn3nex12ObjectThreadINS0_13WorkerThreadsEiED0Ev); // void nn::nex::ObjectThread<nn::nex::WorkerThreads, int>::~ObjectThread(void *)
-INCLUDE_ASM(_ZN2nn3nex12ObjectThreadINS0_13WorkerThreadsEiE16CallObjectMethodEv); // __int64 nn::nex::ObjectThread<nn::nex::WorkerThreads, int>::CallObjectMethod(nn::nex::ObjectThread *this)
-INCLUDE_ASM(_GLOBAL__sub_I_Online_Core_Blob_cpp); // __int64 _GLOBAL__sub_I_Online_Core_Blob.cpp()
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection13WriteCallbackEPhlll); // unsigned __int64 nn::nex::CurlHttpConnection::WriteCallback(unsigned __int8 *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection12ReadCallbackEPhlll); // unsigned __int64 nn::nex::CurlHttpConnection::ReadCallback(unsigned __int8 *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14HeaderCallbackElll); // __int64 nn::nex::CurlHttpConnection::HeaderCallback(char *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection18SslContextCallbackEPNS_3ssl7ContextE); // __int64 nn::nex::CurlHttpConnection::SslContextCallback(__int64 a1, nn::ssl::Context *a2)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionC1Ev); // void nn::nex::CurlHttpConnection::CurlHttpConnection(nn::nex::CurlHttpConnection *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionD1Ev); // void nn::nex::CurlHttpConnection::~CurlHttpConnection(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection15FixedBufferPoolD2Ev); // void nn::nex::CurlHttpConnection::FixedBufferPool::~FixedBufferPool(nn::nex::CurlHttpConnection::FixedBufferPool *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionD0Ev); // void nn::nex::CurlHttpConnection::~CurlHttpConnection(nn::nex::CurlHttpConnection *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection10InitializeEPKcNS0_14HttpConnection6MethodE); // nn::nex::qResult nn::nex::CurlHttpConnection::Initialize(nn::nex::CurlHttpConnection *this, char *, nn::nex::HttpConnection::Method)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddPostDataEPKcS3_); // nn::nex::qResult nn::nex::CurlHttpConnection::AddPostData(nn::nex::CurlHttpConnection *this, char *, char *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddPostDataERKNS0_6StringE); // nn::nex::qResult nn::nex::CurlHttpConnection::AddPostData(nn::nex::CurlHttpConnection *this, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14AddHeaderFieldEPKcS3_); // nn::nex::qResult nn::nex::CurlHttpConnection::AddHeaderField(nn::nex::CurlHttpConnection *this, char *, char *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14UseChunkedPostEm); // __int64 nn::nex::CurlHttpConnection::UseChunkedPost(nn::nex::CurlHttpConnection *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection19CompleteChunkedPostEv); // __int64 nn::nex::CurlHttpConnection::CompleteChunkedPost(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection18SetupCurlParameterEv); // __int64 nn::nex::CurlHttpConnection::SetupCurlParameter(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex14HttpConnection17GetBoundaryStringEv); // __int64 nn::nex::HttpConnection::GetBoundaryString(nn::nex::HttpConnection *this)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection16SetSocketBuffersEi); // __int64 nn::nex::CurlHttpConnection::SetSocketBuffers(__int64 a1, int a2)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection9RunThreadEPv); // __int64 nn::nex::CurlHttpConnection::RunThread(nn::nex::CurlHttpConnection *this, void *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection12ConnectAsyncEv); // nn::nex::qResult nn::nex::CurlHttpConnection::ConnectAsync(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection6CancelEv); // nn::nex::qResult nn::nex::CurlHttpConnection::Cancel(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection13GetStatusCodeEPi); // __int64 nn::nex::CurlHttpConnection::GetStatusCode(nn::nex::CurlHttpConnection *this, int *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection4ReadEPhPmm); // nn::nex::qResult nn::nex::CurlHttpConnection::Read(nn::nex::CurlHttpConnection *this, unsigned __int8 *, unsigned __int64 *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14WritePostChunkEPhm); // nn::nex::qResult nn::nex::CurlHttpConnection::WritePostChunk(nn::nex::CurlHttpConnection *this, unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection15GetWritableSizeEv); // __int64 nn::nex::CurlHttpConnection::GetWritableSize(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection8GetErrorEv); // ReturnBuffer24 nn::nex::CurlHttpConnection::GetError(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection26IsReceivingHeaderCompletedEv); // nn::nex::qResult nn::nex::CurlHttpConnection::IsReceivingHeaderCompleted(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection10IsFinishedEv); // __int64 nn::nex::CurlHttpConnection::IsFinished(nn::nex::CurlHttpConnection *this)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection21IsCompleteChunkedPostEv); // __int64 nn::nex::CurlHttpConnection::IsCompleteChunkedPost(nn::nex::CurlHttpConnection *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddFormDataEPKcPKvm); // nn::nex::qResult nn::nex::CurlHttpConnection::AddFormData(nn::nex::CurlHttpConnection *this, char *, void *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection10BufferPool3AddEPKvm); // __int64 nn::nex::CurlHttpConnection::BufferPool::Add(nn::nex::CurlHttpConnection::BufferPool *this, void *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection17GetResponseHeaderEPKcPNS0_6StringE); // __int64 nn::nex::CurlHttpConnection::GetResponseHeader(nn::nex::CurlHttpConnection *this, char *, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11IsSupportedEv); // __int64 nn::nex::CurlHttpConnection::IsSupported()
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14SetThreadIndexEv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection6UpdateEv);
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeIN2nn3nex4TimeEPNS3_3JobEEENS_19__map_value_compareIS4_S7_NS_4lessIS4_EELb1EEENS3_12MemAllocatorIS7_EEE7destroyEPNS_11__tree_nodeIS7_PvEE);
+INCLUDE_ASM(_ZN2nn3nex15SecurityContextD0Ev);
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex6BufferEEENS_19__map_value_compareImS5_NS_4lessImEELb1EEENS3_12MemAllocatorIS5_EEE25__emplace_unique_key_argsImJRKNS_21piecewise_construct_tENS_5tu_c329b738);
+INCLUDE_ASM(_ZN2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEE7ExecuteEv);
+INCLUDE_ASM(_ZNK2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEE12GetTraceInfoEv);
+INCLUDE_ASM(_ZNSt3__16vectorIhN2nn3nex12MemAllocatorIhEEE8__appendEm);
+INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE11ResetValuesEv);
+INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE10ClearValueEv);
+INCLUDE_ASM(_ZN2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEE10ClearValueEm);
+INCLUDE_ASM(_ZNSt3__14listIN2nn3nex15SecurityContextENS2_12MemAllocatorIS3_EEE6assignINS_21__list_const_iteratorIS3_PvEEEEvT_SB_PNS_9enable_ifIXsr19__is_input_iteratorISB_EE5valueEvE4typeE);
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex5qListINS3_15SecurityContextEEEEENS_19__map_value_compareImS7_NS_4lessImEELb1EEENS3_12MemAllocatorIS7_EEE5eraseENS_21__tree_const_iteratorIS7_PNS_1_12a4d6d5);
+INCLUDE_ASM(_ZNSt3__16__treeINS_12__value_typeImN2nn3nex5qListINS3_15SecurityContextEEEEENS_19__map_value_compareImS7_NS_4lessImEELb1EEENS3_12MemAllocatorIS7_EEE7destroyEPNS_11__tree_nodeIS7_PvEE);
+INCLUDE_ASM(_ZN2nn3nex8CallbackINS0_15StepSequenceJobEPNS2_4StepEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex12CallbackRoot4CallEv);
+INCLUDE_ASM(_ZN2nn3nex8CallbackINS0_15StepSequenceJobEPNS2_4StepEE16CallObjectMethodEv);
+INCLUDE_ASM(_ZN2nn3nex6String4SwapERS1_);
+INCLUDE_ASM(_ZN2nn3nex6qChainIPNS0_13SystemSettingENS0_18DefaultChainPolicyIS3_EEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex12ObjectThreadINS0_13WorkerThreadsEiED0Ev);
+INCLUDE_ASM(_ZN2nn3nex12ObjectThreadINS0_13WorkerThreadsEiE16CallObjectMethodEv);
+INCLUDE_ASM(_GLOBAL__sub_I_Online_Core_Blob_cpp);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection13WriteCallbackEPhlll);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection12ReadCallbackEPhlll);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14HeaderCallbackElll);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection18SslContextCallbackEPNS_3ssl7ContextE);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionC1Ev);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionD1Ev);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection15FixedBufferPoolD2Ev);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnectionD0Ev);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection10InitializeEPKcNS0_14HttpConnection6MethodE);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddPostDataEPKcS3_);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddPostDataERKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14AddHeaderFieldEPKcS3_);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14UseChunkedPostEm);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection19CompleteChunkedPostEv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection18SetupCurlParameterEv);
+INCLUDE_ASM(_ZNK2nn3nex14HttpConnection17GetBoundaryStringEv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection16SetSocketBuffersEi);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection9RunThreadEPv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection12ConnectAsyncEv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection6CancelEv);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection13GetStatusCodeEPi);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection4ReadEPhPmm);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection14WritePostChunkEPhm);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection15GetWritableSizeEv);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection8GetErrorEv);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection26IsReceivingHeaderCompletedEv);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection10IsFinishedEv);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection21IsCompleteChunkedPostEv);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11AddFormDataEPKcPKvm);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection10BufferPool3AddEPKvm);
+INCLUDE_ASM(_ZNK2nn3nex18CurlHttpConnection17GetResponseHeaderEPKcPNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex18CurlHttpConnection11IsSupportedEv);

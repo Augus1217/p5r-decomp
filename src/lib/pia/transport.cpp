@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "lib/pia/transport.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport28ShutdownStationLocationTableEv); // __int64 nn::pia::transport::ShutdownStationLocationTable()
-INCLUDE_ASM(_ZN2nn3pia6common3Job7DestroyEv_3); // void _ZN2nn3pia6common3Job7DestroyEv_3(nn::pia::common::Job *this)
-INCLUDE_ASM(_ZN2nn3pia9transport10InitializeEv); // nn::pia::Result nn::pia::transport::Initialize()
-INCLUDE_ASM(_ZN2nn3pia9transport8FinalizeEv); // void nn::pia::transport::Finalize()
-INCLUDE_ASM(_ZN2nn3pia9transport11ReleaseHeapENS0_10ModuleTypeE); // nn::pia::Result nn::pia::transport::ReleaseHeap(nn::pia::ModuleType moduleType)
-INCLUDE_ASM(_ZN2nn3pia9transport13SetModuleHeapENS0_10ModuleTypeE); // nn::pia::Result nn::pia::transport::SetModuleHeap(nn::pia::ModuleType)
-INCLUDE_ASM(_ZN2nn3pia9transport9IsCreatedEv); // __int64 nn::pia::transport::IsCreated()
-INCLUDE_ASM(_ZN2nn3pia9transport13IsInitializedEv); // __int64 nn::pia::transport::IsInitialized()
-INCLUDE_ASM(_ZN2nn3pia9transport18ReferVersionStringEv); // void nn::pia::transport::ReferVersionString()
-INCLUDE_ASM(_ZN2nn3pia9transport11ResendTimerC1Ev); // __int64 nn::pia::transport::ResendTimer::ResendTimer(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport13TransportData4NoopEv); // void nn::pia::transport::TransportData::Noop()
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetTimeoutValueEPii); // nn::pia::Result nn::pia::transport::Protocol::SetTimeoutValue(int *timeout, int value)
-INCLUDE_ASM(_ZN2nn3pia9transport22GetTimedOutStationMaskEPilPm); // ReturnBuffer24 nn::pia::transport::GetTimedOutStationMask(int *, __int64, unsigned __int64 *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationC1Ev); // void nn::pia::transport::StationLocation::StationLocation(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationC1ERKS2_); // void nn::pia::transport::StationLocation::StationLocation(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation18SetStationLocationERKS2_); // void nn::pia::transport::StationLocation::SetStationLocation(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationD1Ev); // void nn::pia::transport::StationLocation::~StationLocation(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationD0Ev); // void nn::pia::transport::StationLocation::~StationLocation(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationaSERKS2_); // void nn::pia::transport::StationLocation::operator=(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocationeqERKS2_); // __int64 nn::pia::transport::StationLocation::operator==(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocationneERKS2_); // __int64 nn::pia::transport::StationLocation::operator!=(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
+INCLUDE_ASM(_ZN2nn3pia9transport28ShutdownStationLocationTableEv);
+INCLUDE_ASM(_ZN2nn3pia6common3Job7DestroyEv_3);
+INCLUDE_ASM(_ZN2nn3pia9transport10InitializeEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8FinalizeEv);
+INCLUDE_ASM(_ZN2nn3pia9transport11ReleaseHeapENS0_10ModuleTypeE);
+INCLUDE_ASM(_ZN2nn3pia9transport13SetModuleHeapENS0_10ModuleTypeE);
+INCLUDE_ASM(_ZN2nn3pia9transport9IsCreatedEv);
+INCLUDE_ASM(_ZN2nn3pia9transport13IsInitializedEv);
+INCLUDE_ASM(_ZN2nn3pia9transport18ReferVersionStringEv);
+INCLUDE_ASM(_ZN2nn3pia9transport11ResendTimerC1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport13TransportData4NoopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetTimeoutValueEPii);
+INCLUDE_ASM(_ZN2nn3pia9transport22GetTimedOutStationMaskEPilPm);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationC1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationC1ERKS2_);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation18SetStationLocationERKS2_);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationD1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationD0Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocationaSERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocationeqERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocationneERKS2_);

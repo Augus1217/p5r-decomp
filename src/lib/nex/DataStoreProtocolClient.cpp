@@ -1,78 +1,78 @@
 #include "include_asm.h"
 #include "lib/nex/DataStoreProtocolClient.h"
 
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClientC1Et); // void nn::nex::DataStoreProtocolClient::DataStoreProtocolClient(nn::nex::ClientProtocol *a1, unsigned __int16 a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient32ExtractPreparePostObjectV1ResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractPreparePostObjectV1Result(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17OnResponseIgnoredEv); // void nn::nex::DataStoreProtocolClient::OnResponseIgnored()
-INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo17OnResponseIgnoredEv); // void nn::nex::_DDL_DataStoreMetaInfo::OnResponseIgnored()
-INCLUDE_ASM(_ZN2nn3nex10ByteStream17ExtractCallBufferEPNS0_19ProtocolCallContextE); // void nn::nex::ByteStream::ExtractCallBuffer(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult17OnResponseIgnoredEv); // void nn::nex::_DDL_DataStoreSearchResult::OnResponseIgnored()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractCallBufferEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractCallBuffer(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo17ExtractCallResultEPNS0_19ProtocolCallContextE); // void nn::nex::_DDL_DataStoreMetaInfo::ExtractCallResult(nn::nex::_DDL_DataStoreMetaInfo *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo15ExtractCallListEPNS0_19ProtocolCallContextE); // void nn::nex::_DDL_DataStoreMetaInfo::ExtractCallList(nn::nex::_DDL_DataStoreMetaInfo *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient32ExtractPrepareUpdateObjectResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractPrepareUpdateObjectResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo17OnResponseIgnoredEv); // void nn::nex::_DDL_DataStoreRatingInfo::OnResponseIgnored()
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult17ExtractCallResultEPNS0_19ProtocolCallContextE); // void nn::nex::_DDL_DataStoreSearchResult::ExtractCallResult(nn::nex::_DDL_DataStoreSearchResult *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient15ExtractCallInfoEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractCallInfo(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient25ExtractMetaInfoListResultEPNS0_10ByteStreamEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractMetaInfoListResult(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo17ExtractCallResultEPNS0_19ProtocolCallContextE); // __int64 nn::nex::_DDL_DataStoreRatingInfo::ExtractCallResult(nn::nex::_DDL_DataStoreRatingInfo *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient21ExtractCallRatingInfoEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractCallRatingInfo(nn::nex::DataStoreProtocolClient *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient23ExtractRatingListResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractRatingListResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex10ByteStream17OnResponseIgnoredEv); // void nn::nex::ByteStream::OnResponseIgnored()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractBufferResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractBufferResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient29ExtractNotificationListResultEPNS0_7MessageEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractNotificationListResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractUInt64ResultEPNS0_19ProtocolCallContextE); // _QWORD *nn::nex::DataStoreProtocolClient::ExtractUInt64Result(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient13DefaultNotifyEv); // void nn::nex::DataStoreProtocolClient::DefaultNotify()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractRatingResultEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractRatingResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient30ExtractPreparePostObjectResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractPreparePostObjectResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient29ExtractPrepareGetObjectResultEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractPrepareGetObjectResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient15DefaultCompleteEv); // void nn::nex::DataStoreProtocolClient::DefaultComplete()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient25ExtractListAndFlagResultsEPNS0_10ByteStreamEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractListAndFlagResults(nn::nex::ByteStream *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient30ExtractSpecificMetaInfoResultsEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractSpecificMetaInfoResults(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient28ExtractPersistenceInfoResultEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractPersistenceInfoResult(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient33ExtractPersistenceInfoListResultsEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractPersistenceInfoListResults(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultResetEv); // void nn::nex::DataStoreProtocolClient::DefaultReset()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient13DefaultCancelEv); // void nn::nex::DataStoreProtocolClient::DefaultCancel()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient41ExtractPrepareGetObjectOrMetaBinaryResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractPrepareGetObjectOrMetaBinaryResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient14ExtractCallKeyEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractCallKey(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient18ExtractCallKeyListEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractCallKeyList(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult15ExtractCallListEPNS0_19ProtocolCallContextE); // void nn::nex::_DDL_DataStoreSearchResult::ExtractCallList(nn::nex::_DDL_DataStoreSearchResult *this, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient11DefaultFailEv); // void nn::nex::DataStoreProtocolClient::DefaultFail()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultCloseEv); // void nn::nex::DataStoreProtocolClient::DefaultClose()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractBlobResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractBlobResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient23ExtractGetRatingsResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractGetRatingsResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultAbortEv); // void nn::nex::DataStoreProtocolClient::DefaultAbort()
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient16ExtractRawResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractRawResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractRatingInfoEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractRatingInfo(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient22ExtractGetRatingResultEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractGetRatingResult(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient21ExtractCallResultPairEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractCallResultPair(__int64 a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient20ExtractSearchResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE); // void nn::nex::DataStoreProtocolClient::ExtractSearchResults(nn::nex::Message *a1, nn::nex::ProtocolCallContext *a2)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient26ExtractCallSpecificResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE); // __int64 nn::nex::DataStoreProtocolClient::ExtractCallSpecificResults(nn::nex::DataStoreProtocolClient *this, nn::nex::Message *, nn::nex::ProtocolCallContext *)
-INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRateObjectParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreRateObjectParam::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreRateObjectParam *)
-INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_DataStoreRatingInfo::Extract(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingInfo *)
-INCLUDE_ASM(_ZN2nn3nex32_DDL_DataStoreRatingInfoWithSlot7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_DataStoreRatingInfoWithSlot::Extract(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingInfoWithSlot *)
-INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRatingInitParamaSERKS1_); // __int64 nn::nex::_DDL_DataStoreRatingInitParam::operator=(nn::nex::_DDL_DataStoreRatingInitParam *this, nn::nex::_DDL_DataStoreRatingInitParam *)
-INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRatingInitParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreRatingInitParam::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingInitParam *)
-INCLUDE_ASM(_ZN2nn3nex37_DDL_DataStoreRatingInitParamWithSlot3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreRatingInitParamWithSlot::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingInitParamWithSlot *)
-INCLUDE_ASM(_ZN2nn3nex23_DDL_DataStoreRatingLog7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_DataStoreRatingLog::Extract(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingLog *)
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreRatingTarget3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreRatingTarget::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreRatingTarget *)
-INCLUDE_ASM(_ZN2nn3nex34_DDL_DataStoreReqGetAdditionalMeta7ExtractEl); // __int64 nn::nex::_DDL_DataStoreReqGetAdditionalMeta::Extract(__int64 result, __int64 a2)
-INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreReqGetInfo7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_DataStoreReqGetInfo::Extract(nn::nex::Message *message, nn::nex::_DDL_DataStoreReqGetInfo *dst)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractKeyValueListEmPv); // __int64 nn::nex::DataStoreProtocolClient::ExtractKeyValueList(unsigned __int64, void *)
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreReqGetInfoV17ExtractEml); // __int64 nn::nex::_DDL_DataStoreReqGetInfoV1::Extract(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3nex10ByteStream27ExtractDataStoreSearchParamEPv); // __int64 nn::nex::ByteStream::ExtractDataStoreSearchParam(nn::nex::ByteStream *this, void *a2)
-INCLUDE_ASM(_ZN2nn3nex25_DDL_DataStoreReqPostInfo7ExtractEml); // __int64 nn::nex::_DDL_DataStoreReqPostInfo::Extract(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqPostInfoV17ExtractEml); // __int64 nn::nex::_DDL_DataStoreReqPostInfoV1::Extract(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqUpdateInfo7ExtractEml); // __int64 nn::nex::_DDL_DataStoreReqUpdateInfo::Extract(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3nex25_DDL_DataStoreSearchParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreSearchParam::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreSearchParam *)
-INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult7ExtractEPNS0_7MessageEPS1_); // __int64 nn::nex::_DDL_DataStoreSearchResult::Extract(nn::nex::Message *, nn::nex::_DDL_DataStoreSearchResult *)
-INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo11ExtractListEPv); // void nn::nex::_DDL_DataStoreMetaInfo::ExtractList(nn::nex::_DDL_DataStoreMetaInfo *this, void *a2)
-INCLUDE_ASM(_ZN2nn3nex7Message21ExtractNotificationV1El); // __int64 nn::nex::Message::ExtractNotificationV1(__int64 result, __int64 a2)
-INCLUDE_ASM(_ZN2nn3nex30_DDL_DataStoreTouchObjectParam3AddEPNS0_7MessageERKS1_); // __int64 nn::nex::_DDL_DataStoreTouchObjectParam::Add(nn::nex::Message *, nn::nex::_DDL_DataStoreTouchObjectParam *)
-INCLUDE_ASM(_ZN2nn3nex15DDLDeclarations6DeleteEv); // __int64 nn::nex::DDLDeclarations::Delete(nn::nex::DDLDeclarations *this)
-INCLUDE_ASM(_ZNK2nn3nex26DataStoreLogicServerClient16GetMyPrincipalIdEv); // __int64 nn::nex::DataStoreLogicServerClient::GetMyPrincipalId(nn::nex::DataStoreLogicServerClient *)
-INCLUDE_ASM(_ZN2nn3nex26DataStoreLogicServerClient7IsReadyEv); // __int64 nn::nex::DataStoreLogicServerClient::IsReady()
-INCLUDE_ASM(_ZThn32_NK2nn3nex26DataStoreLogicServerClient16GetMyPrincipalIdEv); // __int64 non-virtual thunk to nn::nex::DataStoreLogicServerClient::GetMyPrincipalId(void *)
-INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient7IsReadyEv); // __int64 nn::nex::DataStoreProtocolClient::IsReady()
-INCLUDE_ASM(_ZN2nn3nex14ClientProtocol6DeleteEv); // __int64 nn::nex::ClientProtocol::Delete(nn::nex::ClientProtocol *this)
-INCLUDE_ASM(_ZNK2nn3nex23DataStoreProtocolClient15CreateResponderEv); // __int64 nn::nex::DataStoreProtocolClient::CreateResponder(nn::nex::DataStoreProtocolClient *this)
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClientC1Et);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient32ExtractPreparePostObjectV1ResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17OnResponseIgnoredEv);
+INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo17OnResponseIgnoredEv);
+INCLUDE_ASM(_ZN2nn3nex10ByteStream17ExtractCallBufferEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult17OnResponseIgnoredEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractCallBufferEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo17ExtractCallResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo15ExtractCallListEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient32ExtractPrepareUpdateObjectResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo17OnResponseIgnoredEv);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult17ExtractCallResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient15ExtractCallInfoEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient25ExtractMetaInfoListResultEPNS0_10ByteStreamEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo17ExtractCallResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient21ExtractCallRatingInfoEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient23ExtractRatingListResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex10ByteStream17OnResponseIgnoredEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractBufferResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient29ExtractNotificationListResultEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractUInt64ResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient13DefaultNotifyEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractRatingResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient30ExtractPreparePostObjectResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient29ExtractPrepareGetObjectResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient15DefaultCompleteEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient25ExtractListAndFlagResultsEPNS0_10ByteStreamEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient30ExtractSpecificMetaInfoResultsEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient28ExtractPersistenceInfoResultEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient33ExtractPersistenceInfoListResultsEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultResetEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient13DefaultCancelEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient41ExtractPrepareGetObjectOrMetaBinaryResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient14ExtractCallKeyEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient18ExtractCallKeyListEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult15ExtractCallListEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient11DefaultFailEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultCloseEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractBlobResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient23ExtractGetRatingsResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient12DefaultAbortEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient16ExtractRawResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient17ExtractRatingInfoEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient22ExtractGetRatingResultEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient21ExtractCallResultPairEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient20ExtractSearchResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient26ExtractCallSpecificResultsEPNS0_7MessageEPNS0_19ProtocolCallContextE);
+INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRateObjectParam3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreRatingInfo7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex32_DDL_DataStoreRatingInfoWithSlot7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRatingInitParamaSERKS1_);
+INCLUDE_ASM(_ZN2nn3nex29_DDL_DataStoreRatingInitParam3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex37_DDL_DataStoreRatingInitParamWithSlot3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex23_DDL_DataStoreRatingLog7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreRatingTarget3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex34_DDL_DataStoreReqGetAdditionalMeta7ExtractEl);
+INCLUDE_ASM(_ZN2nn3nex24_DDL_DataStoreReqGetInfo7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient19ExtractKeyValueListEmPv);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreReqGetInfoV17ExtractEml);
+INCLUDE_ASM(_ZN2nn3nex10ByteStream27ExtractDataStoreSearchParamEPv);
+INCLUDE_ASM(_ZN2nn3nex25_DDL_DataStoreReqPostInfo7ExtractEml);
+INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqPostInfoV17ExtractEml);
+INCLUDE_ASM(_ZN2nn3nex27_DDL_DataStoreReqUpdateInfo7ExtractEml);
+INCLUDE_ASM(_ZN2nn3nex25_DDL_DataStoreSearchParam3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex26_DDL_DataStoreSearchResult7ExtractEPNS0_7MessageEPS1_);
+INCLUDE_ASM(_ZN2nn3nex22_DDL_DataStoreMetaInfo11ExtractListEPv);
+INCLUDE_ASM(_ZN2nn3nex7Message21ExtractNotificationV1El);
+INCLUDE_ASM(_ZN2nn3nex30_DDL_DataStoreTouchObjectParam3AddEPNS0_7MessageERKS1_);
+INCLUDE_ASM(_ZN2nn3nex15DDLDeclarations6DeleteEv);
+INCLUDE_ASM(_ZNK2nn3nex26DataStoreLogicServerClient16GetMyPrincipalIdEv);
+INCLUDE_ASM(_ZN2nn3nex26DataStoreLogicServerClient7IsReadyEv);
+INCLUDE_ASM(_ZThn32_NK2nn3nex26DataStoreLogicServerClient16GetMyPrincipalIdEv);
+INCLUDE_ASM(_ZN2nn3nex23DataStoreProtocolClient7IsReadyEv);
+INCLUDE_ASM(_ZN2nn3nex14ClientProtocol6DeleteEv);
+INCLUDE_ASM(_ZNK2nn3nex23DataStoreProtocolClient15CreateResponderEv);

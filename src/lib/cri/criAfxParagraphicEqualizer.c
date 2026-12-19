@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/cri/criAfxParagraphicEqualizer.h"
 
-INCLUDE_ASM(criAfxParagraphicEqualizer_Create); // unsigned int *criAfxParagraphicEqualizer_Create(float **, __int64, int)
-INCLUDE_ASM(criAfxParagraphicEqualizer_ApplyParameters); // __int64 criAfxParagraphicEqualizer_ApplyParameters(unsigned __int64)
-INCLUDE_ASM(criAfxParagraphicEqualizer_Destroy); // unsigned int *criAfxParagraphicEqualizer_Destroy(void *)
-INCLUDE_ASM(criAfxMultiBandsEqualizer_Destroy); // unsigned int *criAfxMultiBandsEqualizer_Destroy(void *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_Process); // _DWORD *criAfxParagraphicEqualizer_Process(void *, __int64, __int64, unsigned int, unsigned int, unsigned int *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_SetParameter); // __int64 criAfxParagraphicEqualizer_SetParameter(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxParagraphicEqualizer_GetParameter); // float criAfxParagraphicEqualizer_GetParameter(__int64, unsigned int)
-INCLUDE_ASM(criAfx_ApplyParameters); // _DWORD *criAfx_ApplyParameters(void *)
-INCLUDE_ASM(criAfx_GetCounts); // __int64 criAfx_GetCounts(unsigned __int64, _DWORD *, _DWORD *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_GetDescriptor); // void *criAfxParagraphicEqualizer_GetDescriptor()
-INCLUDE_ASM(criAfxChannelSplitEqualizer_GetName); // const char *criAfxChannelSplitEqualizer_GetName()
-INCLUDE_ASM(criAfxParagraphicEqualizer_CalculateWorkSize); // __int64 criAfxParagraphicEqualizer_CalculateWorkSize(int *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_Initialize); // float *criAfxParagraphicEqualizer_Initialize(int *config, __int64 work, int workSize)
-INCLUDE_ASM(criAfxParagraphicEqualizer_ResetParameters); // unsigned int *criAfxParagraphicEqualizer_ResetParameters(void *)
-INCLUDE_ASM(criAfx_Finalize); // unsigned int *criAfx_Finalize(void *)
-INCLUDE_ASM(criAfx_Initialize); // unsigned int *criAfx_Initialize(void *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_ProcessStages); // unsigned int *criAfxParagraphicEqualizer_ProcessStages(void *, const void **, void **, unsigned int, unsigned int, unsigned int *)
-INCLUDE_ASM(criAfxParagraphicEqualizer_SetBandGain); // __int64 criAfxParagraphicEqualizer_SetBandGain(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxParagraphicEqualizer_GetBandGain); // float criAfxParagraphicEqualizer_GetBandGain(__int64, unsigned int)
-INCLUDE_ASM(criAfxParagraphicEqualizer_GetNumChannels); // __int64 criAfxParagraphicEqualizer_GetNumChannels(unsigned __int64, _DWORD *, _DWORD *)
+INCLUDE_ASM(criAfxParagraphicEqualizer_Create);
+INCLUDE_ASM(criAfxParagraphicEqualizer_ApplyParameters);
+INCLUDE_ASM(criAfxParagraphicEqualizer_Destroy);
+INCLUDE_ASM(criAfxMultiBandsEqualizer_Destroy);
+INCLUDE_ASM(criAfxParagraphicEqualizer_Process);
+INCLUDE_ASM(criAfxParagraphicEqualizer_SetParameter);
+INCLUDE_ASM(criAfxParagraphicEqualizer_GetParameter);
+INCLUDE_ASM(criAfx_ApplyParameters);
+INCLUDE_ASM(criAfx_GetCounts);
+INCLUDE_ASM(criAfxParagraphicEqualizer_GetDescriptor);
+INCLUDE_ASM(criAfxChannelSplitEqualizer_GetName);
+INCLUDE_ASM(criAfxParagraphicEqualizer_CalculateWorkSize);
+INCLUDE_ASM(criAfxParagraphicEqualizer_Initialize);
+INCLUDE_ASM(criAfxParagraphicEqualizer_ResetParameters);
+INCLUDE_ASM(criAfx_Finalize);
+INCLUDE_ASM(criAfx_Initialize);
+INCLUDE_ASM(criAfxParagraphicEqualizer_ProcessStages);
+INCLUDE_ASM(criAfxParagraphicEqualizer_SetBandGain);
+INCLUDE_ASM(criAfxParagraphicEqualizer_GetBandGain);
+INCLUDE_ASM(criAfxParagraphicEqualizer_GetNumChannels);

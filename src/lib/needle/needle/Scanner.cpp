@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "lib/needle/needle/Scanner.h"
 
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetKindEv); // __int64 hh::needle::Scanner::GetKind(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle4Text7OnBeginEv); // void hh::needle::Text::OnBegin(hh::needle::Text *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetFlagsEv); // __int64 hh::needle::Scanner::GetFlags(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetDepthEv); // __int64 hh::needle::Scanner::GetDepth(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetModeEv); // __int64 hh::needle::Scanner::GetMode(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner7GetSizeEv); // __int64 hh::needle::Scanner::GetSize(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner9GetOffsetEv); // __int64 hh::needle::Scanner::GetOffset(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle4Text5OnEndEv); // void hh::needle::Text::OnEnd(hh::needle::Text *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetCountEv); // __int64 hh::needle::Scanner::GetCount(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetIndexEv); // __int64 hh::needle::Scanner::GetIndex(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner6GetTagEv); // __int64 hh::needle::Scanner::GetTag(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetStateEv); // __int64 hh::needle::Scanner::GetState(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7ScannerD1Ev); // _QWORD *hh::needle::Scanner::~Scanner(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle4TextD0Ev); // void hh::needle::Text::~Text(hh::needle::Text *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner7IsReadyEv); // __int64 hh::needle::Scanner::IsReady(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle7Scanner8GetLimitEv); // __int64 hh::needle::Scanner::GetLimit(hh::needle::Scanner *this)
-INCLUDE_ASM(_ZN2hh6needle10XmlComment5ResetEv); // void hh::needle::XmlComment::Reset(hh::needle::XmlComment *this)
-INCLUDE_ASM(_ZN2hh6needle10XmlComment6FinishEv); // void hh::needle::XmlComment::Finish(hh::needle::XmlComment *this)
-INCLUDE_ASM(_ZN2hh6needle7XmlDecl5BeginEv); // void hh::needle::XmlDecl::Begin(hh::needle::XmlDecl *this)
-INCLUDE_ASM(_ZN2hh6needle7XmlDecl5ClearEv); // void hh::needle::XmlDecl::Clear(hh::needle::XmlDecl *this)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag5FlushEv); // void hh::needle::XmlTag::Flush(hh::needle::XmlTag *this)
-INCLUDE_ASM(_ZN2hh6needle6XmlTag7ReleaseEv); // void hh::needle::XmlTag::Release(hh::needle::XmlTag *this)
-INCLUDE_ASM(_ZN2hh6needle7Element7OnResetEv); // void hh::needle::Element::OnReset(hh::needle::Element *this)
-INCLUDE_ASM(_ZN2hh6needle7Element8OnFinishEv); // void hh::needle::Element::OnFinish(hh::needle::Element *this)
+INCLUDE_ASM(_ZN2hh6needle7Scanner7GetKindEv);
+INCLUDE_ASM(_ZN2hh6needle4Text7OnBeginEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetFlagsEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetDepthEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner7GetModeEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner7GetSizeEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner9GetOffsetEv);
+INCLUDE_ASM(_ZN2hh6needle4Text5OnEndEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetCountEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetIndexEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner6GetTagEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetStateEv);
+INCLUDE_ASM(_ZN2hh6needle7ScannerD1Ev);
+INCLUDE_ASM(_ZN2hh6needle4TextD0Ev);
+INCLUDE_ASM(_ZN2hh6needle7Scanner7IsReadyEv);
+INCLUDE_ASM(_ZN2hh6needle7Scanner8GetLimitEv);
+INCLUDE_ASM(_ZN2hh6needle10XmlComment5ResetEv);
+INCLUDE_ASM(_ZN2hh6needle10XmlComment6FinishEv);
+INCLUDE_ASM(_ZN2hh6needle7XmlDecl5BeginEv);
+INCLUDE_ASM(_ZN2hh6needle7XmlDecl5ClearEv);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag5FlushEv);
+INCLUDE_ASM(_ZN2hh6needle6XmlTag7ReleaseEv);
+INCLUDE_ASM(_ZN2hh6needle7Element7OnResetEv);
+INCLUDE_ASM(_ZN2hh6needle7Element8OnFinishEv);

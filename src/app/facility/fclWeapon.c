@@ -1,79 +1,79 @@
 #include "include_asm.h"
 #include "app/facility/fclWeapon.h"
 
-INCLUDE_ASM(fclWeaponStartEx); // __int64 fclWeaponStartEx(gfdTask *)
-INCLUDE_ASM(fclWeaponAnimStart); // __int64 fclWeaponAnimStart(fclWeaponAnimArg *)
-INCLUDE_ASM(fclWeaponCameraUpdate); // __int64 fclWeaponCameraUpdate(fclWeaponCameraState *)
-INCLUDE_ASM(fclWeaponCursor); // int fclWeaponCursor(fclWeaponTaskRef *)
-INCLUDE_ASM(fclWeaponCheckItemAvailable); // __int64 fclWeaponCheckItemAvailable()
-INCLUDE_ASM(fclWeaponLoadStart); // __int64 fclWeaponLoadStart(fclWeaponLoadTask *)
-INCLUDE_ASM(fclWeaponLoadSync); // __int64 fclWeaponLoadSync(fclWeaponLoadSyncTask *)
-INCLUDE_ASM(fclWeaponMain); // __int64 fclWeaponMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fclWeaponDell); // void fclWeaponDell(gfdTask *id)
-INCLUDE_ASM(fclWeaponCheckEnd); // char fclWeaponCheckEnd()
-INCLUDE_ASM(fclWeaponTopTagStart); // gfdTask *fclWeaponTopTagStart(gfdTask *result, int a2)
-INCLUDE_ASM(fclWeaponBaseMoneyStart); // void fclWeaponBaseMoneyStart(_fclWeaponWork_t *pWork, __int16 state)
-INCLUDE_ASM(fclWeaponAnimSelect); // void fclWeaponAnimSelect(fclWeaponAnimSyncSelect *, __int16)
-INCLUDE_ASM(fclWeaponEffectInit); // void fclWeaponEffectInit(fclWeaponEffectTask *)
-INCLUDE_ASM(fclWeaponLayoutInit); // void fclWeaponLayoutInit(fclWeaponLayoutTask *, int)
-INCLUDE_ASM(fclWeaponCursorInit); // float fclWeaponCursorInit(fclWeaponCursorTask *)
-INCLUDE_ASM(fclWeaponItemInit); // __int64 fclWeaponItemInit(void *)
-INCLUDE_ASM(fclWeaponItemUpdate); // gfdTask *fclWeaponItemUpdate(gfdTask *result)
-INCLUDE_ASM(fclWeaponSparkInit); // void fclWeaponSparkInit(__int64 a1)
-INCLUDE_ASM(fclWeaponEquipInfoSet); // void fclWeaponEquipInfoSet(void *)
-INCLUDE_ASM(fclWeaponListInit); // void fclWeaponListInit(fclWeaponWork *)
-INCLUDE_ASM(fclWeaponNetAlwaysAnimeStart); // void fclWeaponNetAlwaysAnimeStart(_fclWeaponWork_t *pWork, int type)
-INCLUDE_ASM(fclWeaponCaptureMaskStart); // void fclWeaponCaptureMaskStart(_fclWeaponWork_t *pWork)
-INCLUDE_ASM(fclWeaponAnimSetStart); // void fclWeaponAnimSetStart(fclWeaponTaskRef *, unsigned int, __int64)
-INCLUDE_ASM(fclWeaponTrailInit); // __int64 fclWeaponTrailInit(char *, unsigned __int16, int, fclWeaponTrailParam *, float)
-INCLUDE_ASM(fclWeaponNetRippleUpdate); // __int64 fclWeaponNetRippleUpdate(fclWeaponNetRippleWork *)
-INCLUDE_ASM(fclWeaponNetRippleNode); // void fclWeaponNetRippleNode(fclWeaponNetNode *, fclWeaponNetNodePool *)
-INCLUDE_ASM(fclWeaponCheckOddFlag); // __int64 fclWeaponCheckOddFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclWeaponNetRippleNeighbors); // void fclWeaponNetRippleNeighbors(fclWeaponNetNeighbors *, fclWeaponNetNeighborsPool *)
-INCLUDE_ASM(fclWeaponNetRippleDelayed); // __int64 fclWeaponNetRippleDelayed(fclWeaponNetDelayed *, char)
-INCLUDE_ASM(fclWeaponAnimWorkInit); // void fclWeaponAnimWorkInit(fclWeaponAnimWork *, fclWeaponAnimParam *)
-INCLUDE_ASM(fclWeaponAnimLayoutInit); // float fclWeaponAnimLayoutInit(fclWeaponAnimLayoutWork *, _WORD *)
-INCLUDE_ASM(fclWeaponNetRippleStep); // __int64 fclWeaponNetRippleStep(fclWeaponNetRippleWork *)
-INCLUDE_ASM(fclWeaponTagMoveAcuteInit); // void fclWeaponTagMoveAcuteInit(__int64, __int64, __int64, fclWeaponTrailParam *)
-INCLUDE_ASM(fclWeaponTagMoveStart); // void fclWeaponTagMoveStart(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, __int64 a10, __int64 a11, __int64 a12, fclWeaponChainPointEntry *, fclWeaponChainPointEntry *, float a15)
-INCLUDE_ASM(fclWeaponRenderLowerModelCallback); // void fclWeaponRenderLowerModelCallback(void *pData, void *pUserData)
-INCLUDE_ASM(fclWeaponMainUpdate); // __int64 fclWeaponMainUpdate(__int64 a1, fclWeaponMainInput *)
-INCLUDE_ASM(fclWeaponChainDrawMain); // void fclWeaponChainDrawMain(fclWeaponChainWork *)
-INCLUDE_ASM(fclWeaponBackGradientDraw); // __int64 fclWeaponBackGradientDraw(fclWeaponDrawState *, unsigned __int16, __int16, __int16, long double, double)
-INCLUDE_ASM(fclWeaponNetMaskPartsDraw); // void fclWeaponNetMaskPartsDraw(int a1, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, void *a5, float a6, float a7, float a8)
-INCLUDE_ASM(fclWeaponBuyWindowDraw); // void fclWeaponBuyWindowDraw(_fclWeaponWork_t *pWork)
-INCLUDE_ASM(fclWeaponMembDrawMain); // __int64 fclWeaponMembDrawMain(fclWeaponMembWork *)
-INCLUDE_ASM(fclWeaponEquipDrawMain); // void fclWeaponEquipDrawMain(fclWeaponEquipWork *)
-INCLUDE_ASM(fclWeaponItemDrawMain); // __int64 fclWeaponItemDrawMain(fclWeaponItemDrawWork *)
-INCLUDE_ASM(fclWeaponStatusDraw); // __int64 fclWeaponStatusDraw(fclWeaponStatusWork *)
-INCLUDE_ASM(fclWeaponBuyListDraw); // __int64 fclWeaponBuyListDraw(fclWeaponBuyWork *)
-INCLUDE_ASM(fclWeaponSellDrawMain); // __int64 fclWeaponSellDrawMain(fclWeaponSellWork *)
-INCLUDE_ASM(fclTopTitleBaseSet); // void fclTopTitleBaseSet(_fclWeaponWork_t *pWork, float centerX, float centerY, float depth, float rotate, int state)
-INCLUDE_ASM(fclWeaponHelpTextDraw); // void fclWeaponHelpTextDraw(fclWeaponEffectWork *)
-INCLUDE_ASM(fclOrnamentBaseDraw); // void fclOrnamentBaseDraw(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(fclWeaponNumDraw); // void fclWeaponNumDraw(void *a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, double a11)
-INCLUDE_ASM(fclWeaponNetDraw); // void fclWeaponNetDraw(fclWeaponNetWork *)
-INCLUDE_ASM(fclWeaponDigitsDraw); // float fclWeaponDigitsDraw(fclWeaponDigitsWork *, int, int, int, unsigned __int16, char, float, float, float, float, long double, long double, float)
-INCLUDE_ASM(fclWeaponStockCountDraw); // void fclWeaponStockCountDraw(fclWeaponStockCountWork *, unsigned __int16, unsigned __int16, char, float, float)
-INCLUDE_ASM(fclWeaponTornNetDrawMain); // void fclWeaponTornNetDrawMain(fclWeaponTornNetWork *)
-INCLUDE_ASM(fclWeaponBackCurtainDraw); // void fclWeaponBackCurtainDraw(fclWeaponTornNetWork *, float)
-INCLUDE_ASM(fclWeaponButtonGuideDraw); // void fclWeaponButtonGuideDraw(fclWeaponButtonGuideWork *, char, int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(fclWeaponRingDraw); // void fclWeaponRingDraw(void *, unsigned int, char, float, float, float, float, float, float)
-INCLUDE_ASM(fclWeaponBgFadeDraw); // void fclWeaponBgFadeDraw(fclWeaponTornNetWork *, float)
-INCLUDE_ASM(fclWeaponAnimSyncUpdate); // void fclWeaponAnimSyncUpdate(fclWeaponTornNetWork *, float)
-INCLUDE_ASM(fclWeaponEquipSellItemDraw); // void fclWeaponEquipSellItemDraw(_fclWeaponWork_t *pWork, float movePos)
-INCLUDE_ASM(fclWeaponItemPriceEx); // double fclWeaponItemPriceEx(fclWeaponAnimSyncSelect *, __int64 a2, __int64 a3, float a4, float a5, double a6, float a7)
-INCLUDE_ASM(fclWeaponGetOwnedCount); // __int64 fclWeaponGetOwnedCount(fclWeaponOwnedCountWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclWeaponPriceDraw); // void fclWeaponPriceDraw(__int16 *, unsigned int, unsigned int, int, float, float)
-INCLUDE_ASM(fclWeaponItemPlateDraw); // __n128 fclWeaponItemPlateDraw(_DWORD *, int, gfdCommonVec2 *, unsigned int, unsigned int, unsigned int, unsigned __int16, long double, long double, float)
-INCLUDE_ASM(fclWeaponListCursorDraw); // void fclWeaponListCursorDraw(fclWeaponListCursorWork *, __int16, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, char, float)
-INCLUDE_ASM(fclWeaponListCursorGrayDraw); // void fclWeaponListCursorGrayDraw(fclWeaponListCursorGrayWork *, __int16, unsigned __int8, float)
-INCLUDE_ASM(fclWeaponShuffleInit); // void fclWeaponShuffleInit(fclWeaponShuffleWork *, float)
-INCLUDE_ASM(fclWeaponNumDrawSell); // void fclWeaponNumDrawSell(fclWeaponNumberDrawWork *, unsigned __int16, __int64, char, float, float)
-INCLUDE_ASM(fclWeaponDrawEquipDetail); // __int64 fclWeaponDrawEquipDetail(fclWeaponDrawContext *, unsigned int, int, char, long double, long double, long double)
-INCLUDE_ASM(fclWeaponTutorialUpdate); // void fclWeaponTutorialUpdate(fclWeaponTutorialWork *, int, int, char, float, float, float)
-INCLUDE_ASM(fclWeaponChainDraw); // void fclWeaponChainDraw(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6)
-INCLUDE_ASM(fclWeaponGetChainPosFromRatio); // void fclWeaponGetChainPosFromRatio(float *, fclWeaponChainPos *, float)
-INCLUDE_ASM(shdRandom); // __int64 shdRandom(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclSplineCalcSegments); // float fclSplineCalcSegments(fclSplinePointList *, fclSplineSegmentLengths *, fclSplinePointList *)
-INCLUDE_ASM(nxSwkbdOpen); // void nxSwkbdOpen(_BYTE *a1, _BYTE *a2, __int64 a3, __int64 a4, int a5)
+INCLUDE_ASM(fclWeaponStartEx);
+INCLUDE_ASM(fclWeaponAnimStart);
+INCLUDE_ASM(fclWeaponCameraUpdate);
+INCLUDE_ASM(fclWeaponCursor);
+INCLUDE_ASM(fclWeaponCheckItemAvailable);
+INCLUDE_ASM(fclWeaponLoadStart);
+INCLUDE_ASM(fclWeaponLoadSync);
+INCLUDE_ASM(fclWeaponMain);
+INCLUDE_ASM(fclWeaponDell);
+INCLUDE_ASM(fclWeaponCheckEnd);
+INCLUDE_ASM(fclWeaponTopTagStart);
+INCLUDE_ASM(fclWeaponBaseMoneyStart);
+INCLUDE_ASM(fclWeaponAnimSelect);
+INCLUDE_ASM(fclWeaponEffectInit);
+INCLUDE_ASM(fclWeaponLayoutInit);
+INCLUDE_ASM(fclWeaponCursorInit);
+INCLUDE_ASM(fclWeaponItemInit);
+INCLUDE_ASM(fclWeaponItemUpdate);
+INCLUDE_ASM(fclWeaponSparkInit);
+INCLUDE_ASM(fclWeaponEquipInfoSet);
+INCLUDE_ASM(fclWeaponListInit);
+INCLUDE_ASM(fclWeaponNetAlwaysAnimeStart);
+INCLUDE_ASM(fclWeaponCaptureMaskStart);
+INCLUDE_ASM(fclWeaponAnimSetStart);
+INCLUDE_ASM(fclWeaponTrailInit);
+INCLUDE_ASM(fclWeaponNetRippleUpdate);
+INCLUDE_ASM(fclWeaponNetRippleNode);
+INCLUDE_ASM(fclWeaponCheckOddFlag);
+INCLUDE_ASM(fclWeaponNetRippleNeighbors);
+INCLUDE_ASM(fclWeaponNetRippleDelayed);
+INCLUDE_ASM(fclWeaponAnimWorkInit);
+INCLUDE_ASM(fclWeaponAnimLayoutInit);
+INCLUDE_ASM(fclWeaponNetRippleStep);
+INCLUDE_ASM(fclWeaponTagMoveAcuteInit);
+INCLUDE_ASM(fclWeaponTagMoveStart);
+INCLUDE_ASM(fclWeaponRenderLowerModelCallback);
+INCLUDE_ASM(fclWeaponMainUpdate);
+INCLUDE_ASM(fclWeaponChainDrawMain);
+INCLUDE_ASM(fclWeaponBackGradientDraw);
+INCLUDE_ASM(fclWeaponNetMaskPartsDraw);
+INCLUDE_ASM(fclWeaponBuyWindowDraw);
+INCLUDE_ASM(fclWeaponMembDrawMain);
+INCLUDE_ASM(fclWeaponEquipDrawMain);
+INCLUDE_ASM(fclWeaponItemDrawMain);
+INCLUDE_ASM(fclWeaponStatusDraw);
+INCLUDE_ASM(fclWeaponBuyListDraw);
+INCLUDE_ASM(fclWeaponSellDrawMain);
+INCLUDE_ASM(fclTopTitleBaseSet);
+INCLUDE_ASM(fclWeaponHelpTextDraw);
+INCLUDE_ASM(fclOrnamentBaseDraw);
+INCLUDE_ASM(fclWeaponNumDraw);
+INCLUDE_ASM(fclWeaponNetDraw);
+INCLUDE_ASM(fclWeaponDigitsDraw);
+INCLUDE_ASM(fclWeaponStockCountDraw);
+INCLUDE_ASM(fclWeaponTornNetDrawMain);
+INCLUDE_ASM(fclWeaponBackCurtainDraw);
+INCLUDE_ASM(fclWeaponButtonGuideDraw);
+INCLUDE_ASM(fclWeaponRingDraw);
+INCLUDE_ASM(fclWeaponBgFadeDraw);
+INCLUDE_ASM(fclWeaponAnimSyncUpdate);
+INCLUDE_ASM(fclWeaponEquipSellItemDraw);
+INCLUDE_ASM(fclWeaponItemPriceEx);
+INCLUDE_ASM(fclWeaponGetOwnedCount);
+INCLUDE_ASM(fclWeaponPriceDraw);
+INCLUDE_ASM(fclWeaponItemPlateDraw);
+INCLUDE_ASM(fclWeaponListCursorDraw);
+INCLUDE_ASM(fclWeaponListCursorGrayDraw);
+INCLUDE_ASM(fclWeaponShuffleInit);
+INCLUDE_ASM(fclWeaponNumDrawSell);
+INCLUDE_ASM(fclWeaponDrawEquipDetail);
+INCLUDE_ASM(fclWeaponTutorialUpdate);
+INCLUDE_ASM(fclWeaponChainDraw);
+INCLUDE_ASM(fclWeaponGetChainPosFromRatio);
+INCLUDE_ASM(shdRandom);
+INCLUDE_ASM(fclSplineCalcSegments);
+INCLUDE_ASM(nxSwkbdOpen);

@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/battle/btlRoute.h"
 
-INCLUDE_ASM(_ZN3btl5Route3AddEN3gfw12SmartPointerINS_4UnitEEE); // btl::Route::Node *btl::Route::Add(btl::Route *this, btlRouteUnitEntry *)
-INCLUDE_ASM(_ZN3btl5Route6RemoveEP19btlRouteUnitRef_tag); // __int64 btl::Route::Remove(btl::Route *result, btlRouteUnitRef *)
-INCLUDE_ASM(_ZN3btl5Route11IsCrossCellEPfS1_); // __int64 btl::Route::IsCrossCell(btl::Route *a1, float *a2, float *a3)
-INCLUDE_ASM(_ZN3btl5Route14CheckCollisionERKN3gfw4Vec2ES4_f); // char btl::Route::CheckCollision(btl::Route *this, gfw::Vec2 *start, gfw::Vec2 *end, float space)
-INCLUDE_ASM(_ZN3btl5Route11IsCrossLinkEPfP21btlRouteLineQuery_tag); // __int64 btl::Route::IsCrossLink(btl::Route *a1, float *a2, btlRouteLineQuery *)
-INCLUDE_ASM(_ZN3btl5Route18GatherVisibleCellsEPff); // __int64 btl::Route::GatherVisibleCells(btl::Route *a1, float *a2, float a3)
-INCLUDE_ASM(_ZN3btl5Route14UpdateAllCellsEf); // void btl::Route::UpdateAllCells(btl::Route *this, float space)
-INCLUDE_ASM(_ZN3btl5Route10UpdateNodeEPNS0_4NodeE); // char btl::Route::UpdateNode(btl::Route *this, btl::Route::Node *pNode)
-INCLUDE_ASM(_ZN3btl5Route16CreateSmoothPathEPNS0_4PathEf); // __int64 btl::Route::CreateSmoothPath(btl::Route *, btl::Route::Path *, float)
-INCLUDE_ASM(_ZN3btl5Route10CreatePathEPNS0_4PathERN3gfw4Vec2ES5_f); // char btl::Route::CreatePath(btl::Route *this, btl::Route::Path *pPath, gfw::Vec2 *start, gfw::Vec2 *end, float space)
-INCLUDE_ASM(_ZN20btlBossSlotFormationD1Ev); // void btlBossSlotFormation::~btlBossSlotFormation(btlBossSlotFormation *this)
-INCLUDE_ASM(_ZN20btlBossSlotFormationD0Ev); // void btlBossSlotFormation::~btlBossSlotFormation(btlBossSlotFormation *this)
-INCLUDE_ASM(_ZN19btlBossNodeListBossD1Ev); // void btlBossNodeListBoss::~btlBossNodeListBoss(btlBossNodeList *)
-INCLUDE_ASM(_ZN19btlBossNodeListBossD0Ev); // void btlBossNodeListBoss::~btlBossNodeListBoss(btlBossNodeList *)
-INCLUDE_ASM(_ZN19btlBossNodeListBoss10CreateNodeElll); // __int64 btlBossNodeListBoss::CreateNode(btlBossNodeListBoss *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN19btlBossNodeListBoss11DestroyNodeEP11btlBossNode); // void btlBossNodeListBoss::DestroyNode(btlBossNodeListBoss *this, btlBossNode_t *)
-INCLUDE_ASM(_ZN11btlBossSlotD1Ev); // void btlBossSlot::~btlBossSlot(btlBossSlot *this)
-INCLUDE_ASM(_ZN11btlBossSlotD0Ev); // void btlBossSlot::~btlBossSlot(btlBossSlot *this)
-INCLUDE_ASM(_ZN13btlNullObjectD1Ev); // void btlNullObject::~btlNullObject(btlNullObject *this)
-INCLUDE_ASM(_ZN13btlNullObjectD0Ev); // __int64 btlNullObject::~btlNullObject(btlNullObject *this)
-INCLUDE_ASM(_ZN13btlNoopObjectD1Ev); // void btlNoopObject::~btlNoopObject(btlNoopObject *this)
-INCLUDE_ASM(_ZN13btlNoopObjectD0Ev); // __int64 btlNoopObject::~btlNoopObject(btlNoopObject *this)
-INCLUDE_ASM(_ZN12btlTaskQueueD1Ev); // btlTaskQueue *btlTaskQueue::~btlTaskQueue(btlTaskQueue *result)
-INCLUDE_ASM(_ZN12btlTaskQueueD0Ev); // void btlTaskQueue::~btlTaskQueue(btlTaskQueue_t *)
+INCLUDE_ASM(_ZN3btl5Route3AddEN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl5Route6RemoveEP19btlRouteUnitRef_tag);
+INCLUDE_ASM(_ZN3btl5Route11IsCrossCellEPfS1_);
+INCLUDE_ASM(_ZN3btl5Route14CheckCollisionERKN3gfw4Vec2ES4_f);
+INCLUDE_ASM(_ZN3btl5Route11IsCrossLinkEPfP21btlRouteLineQuery_tag);
+INCLUDE_ASM(_ZN3btl5Route18GatherVisibleCellsEPff);
+INCLUDE_ASM(_ZN3btl5Route14UpdateAllCellsEf);
+INCLUDE_ASM(_ZN3btl5Route10UpdateNodeEPNS0_4NodeE);
+INCLUDE_ASM(_ZN3btl5Route16CreateSmoothPathEPNS0_4PathEf);
+INCLUDE_ASM(_ZN3btl5Route10CreatePathEPNS0_4PathERN3gfw4Vec2ES5_f);
+INCLUDE_ASM(_ZN20btlBossSlotFormationD1Ev);
+INCLUDE_ASM(_ZN20btlBossSlotFormationD0Ev);
+INCLUDE_ASM(_ZN19btlBossNodeListBossD1Ev);
+INCLUDE_ASM(_ZN19btlBossNodeListBossD0Ev);
+INCLUDE_ASM(_ZN19btlBossNodeListBoss10CreateNodeElll);
+INCLUDE_ASM(_ZN19btlBossNodeListBoss11DestroyNodeEP11btlBossNode);
+INCLUDE_ASM(_ZN11btlBossSlotD1Ev);
+INCLUDE_ASM(_ZN11btlBossSlotD0Ev);
+INCLUDE_ASM(_ZN13btlNullObjectD1Ev);
+INCLUDE_ASM(_ZN13btlNullObjectD0Ev);
+INCLUDE_ASM(_ZN13btlNoopObjectD1Ev);
+INCLUDE_ASM(_ZN13btlNoopObjectD0Ev);
+INCLUDE_ASM(_ZN12btlTaskQueueD1Ev);
+INCLUDE_ASM(_ZN12btlTaskQueueD0Ev);

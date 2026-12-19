@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomVoice/srcps3/crinc_voice_hca_mx_ps3ppu.h"
 
-INCLUDE_ASM(criNcvHcaMx_GetInterface); // CriNcVoiceInterfaceTag *criNcvHcaMx_GetInterface()
-INCLUDE_ASM(criNcvHcaMx_SetDecryptionTable); // void criNcvHcaMx_SetDecryptionTable(unsigned __int8 *, size_t)
-INCLUDE_ASM(criNcvHcaMx_CalculateWorkSizeForLibrary); // int criNcvHcaMx_CalculateWorkSizeForLibrary(CriNcVoiceLibraryConfigTag *)
-INCLUDE_ASM(criNcvHcaMx_Initialize); // void criNcvHcaMx_Initialize(CriNcVoiceLibraryConfigTag *, void *, int)
-INCLUDE_ASM(criNcvHcaMx_Finalize); // __int64 criNcvHcaMx_Finalize()
-INCLUDE_ASM(criNcvHcaMx_Begin); // void criNcvHcaMx_Begin()
-INCLUDE_ASM(criNcvHcaMx_End); // void criNcvHcaMx_End()
-INCLUDE_ASM(criNcvHcaMx_CalculateWorkSize); // int criNcvHcaMx_CalculateWorkSize(CriNcVoiceConfigTag *)
-INCLUDE_ASM(criNcvHcaMx_Create); // void *criNcvHcaMx_Create(CriNcVoiceConfigTag *, void *, int)
-INCLUDE_ASM(criNcvHcaMx_Destroy); // void criNcvHcaMx_Destroy(void *)
-INCLUDE_ASM(criNcvHcaMx_Setup); // int criNcvHcaMx_Setup(void *, int, int, void *)
-INCLUDE_ASM(criNcvHcaMx_Stop); // void criNcvHcaMx_Stop(void *)
-INCLUDE_ASM(criNcvHcaMx_SetStopRequest); // void criNcvHcaMx_SetStopRequest(_DWORD *)
-INCLUDE_ASM(criNcvHcaMx_Flush); // void criNcvHcaMx_Flush(void *)
-INCLUDE_ASM(criNcvHcaMx_Update); // int criNcvHcaMx_Update(void *)
-INCLUDE_ASM(criNcvHcaMx_PutPreparePacket); // CriSjxPacketTag *criNcvHcaMx_PutPreparePacket(void *, CriSjxPacketTag *)
-INCLUDE_ASM(criNcvHcaMx_PutPacket); // CriSjxPacketTag *criNcvHcaMx_PutPacket(void *, CriSjxPacketTag *)
-INCLUDE_ASM(criNcvHcaMx_Pause); // void criNcvHcaMx_Pause(void *, int)
-INCLUDE_ASM(criNcvHcaMx_IsPlaying); // int criNcvHcaMx_IsPlaying(void *)
-INCLUDE_ASM(criNcvHcaMx_GetTime); // void criNcvHcaMx_GetTime(void *, __int64 *, int *)
-INCLUDE_ASM(criNcvHcaMx_IsAvailable); // __int64 criNcvHcaMx_IsAvailable()
-INCLUDE_ASM(criNcvHcaMx_SetOutputMatrix); // void criNcvHcaMx_SetOutputMatrix(void *, int, int, void **)
-INCLUDE_ASM(criNcvHcaMx_SetPan); // void criNcvHcaMx_SetPan(void *, int, float)
-INCLUDE_ASM(criNcvHcaMx_SetChannelVolume); // void criNcvHcaMx_SetChannelVolume(void *, int, float)
-INCLUDE_ASM(criNcvHcaMx_SetDspActiveSwitch); // void criNcvHcaMx_SetDspActiveSwitch(void *, unsigned int, int)
-INCLUDE_ASM(criNcvHcaMx_SetDspParameter); // void criNcvHcaMx_SetDspParameter(void *, unsigned int, unsigned int, float)
-INCLUDE_ASM(criNcvHcaMx_ResetDsp); // void criNcvHcaMx_ResetDsp(__int64)
-INCLUDE_ASM(criNcvHcaMx_UpdateDsp); // void criNcvHcaMx_UpdateDsp(void *, unsigned int)
-INCLUDE_ASM(criNcvHcaMx_GetOutputNcVoice); // CriNcVoiceTag *criNcvHcaMx_GetOutputNcVoice(void *)
-INCLUDE_ASM(criNcvHcaMx_Execute); // int criNcvHcaMx_Execute(CriNcvHcaMxTag *)
-INCLUDE_ASM(criNcvHcaMx_GetDecoder); // void *criNcvHcaMx_GetDecoder(CriNcvHcaMxTag *)
+INCLUDE_ASM(criNcvHcaMx_GetInterface);
+INCLUDE_ASM(criNcvHcaMx_SetDecryptionTable);
+INCLUDE_ASM(criNcvHcaMx_CalculateWorkSizeForLibrary);
+INCLUDE_ASM(criNcvHcaMx_Initialize);
+INCLUDE_ASM(criNcvHcaMx_Finalize);
+INCLUDE_ASM(criNcvHcaMx_Begin);
+INCLUDE_ASM(criNcvHcaMx_End);
+INCLUDE_ASM(criNcvHcaMx_CalculateWorkSize);
+INCLUDE_ASM(criNcvHcaMx_Create);
+INCLUDE_ASM(criNcvHcaMx_Destroy);
+INCLUDE_ASM(criNcvHcaMx_Setup);
+INCLUDE_ASM(criNcvHcaMx_Stop);
+INCLUDE_ASM(criNcvHcaMx_SetStopRequest);
+INCLUDE_ASM(criNcvHcaMx_Flush);
+INCLUDE_ASM(criNcvHcaMx_Update);
+INCLUDE_ASM(criNcvHcaMx_PutPreparePacket);
+INCLUDE_ASM(criNcvHcaMx_PutPacket);
+INCLUDE_ASM(criNcvHcaMx_Pause);
+INCLUDE_ASM(criNcvHcaMx_IsPlaying);
+INCLUDE_ASM(criNcvHcaMx_GetTime);
+INCLUDE_ASM(criNcvHcaMx_IsAvailable);
+INCLUDE_ASM(criNcvHcaMx_SetOutputMatrix);
+INCLUDE_ASM(criNcvHcaMx_SetPan);
+INCLUDE_ASM(criNcvHcaMx_SetChannelVolume);
+INCLUDE_ASM(criNcvHcaMx_SetDspActiveSwitch);
+INCLUDE_ASM(criNcvHcaMx_SetDspParameter);
+INCLUDE_ASM(criNcvHcaMx_ResetDsp);
+INCLUDE_ASM(criNcvHcaMx_UpdateDsp);
+INCLUDE_ASM(criNcvHcaMx_GetOutputNcVoice);
+INCLUDE_ASM(criNcvHcaMx_Execute);
+INCLUDE_ASM(criNcvHcaMx_GetDecoder);

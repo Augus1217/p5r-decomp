@@ -1,42 +1,42 @@
 #include "include_asm.h"
 #include "app/shared/shdModelUI.h"
 
-INCLUDE_ASM(shdModelUIProc); // __int64 shdModelUIProc(shdModelUIHandle *, __n128 a2, int16x4_t a3, double a4, double a5)
-INCLUDE_ASM(shdModelUIDelete); // void shdModelUIDelete(gfdTask *id)
-INCLUDE_ASM(shdModelUIStart); // gfdTask *shdModelUIStart(gfdTask *parent)
-INCLUDE_ASM(shdModelUIEnd); // void shdModelUIEnd(gfdTask *id)
-INCLUDE_ASM(shdModelUILoadStart); // void shdModelUILoadStart(gfdTask *id, char *mFileName, unsigned int mColor, char *mLineFileName, unsigned int mLineColor, char *mAnimePackName, char *aFileName, unsigned int animeNum)
-INCLUDE_ASM(shdModelUILoadSync); // char shdModelUILoadSync(gfdTask *id)
-INCLUDE_ASM(shdModelUIDataLoad); // void shdModelUIDataLoad(__int64, signed int, __int64, __int16, shdModelUIWork3 *)
-INCLUDE_ASM(shdModelUICloneStart); // void shdModelUICloneStart(gfdTask *id, gfdMesh *pMainMesh, unsigned int mColor, gfdMesh *pLineMesh, unsigned int mLineColor, void *pAnimeData, int aAnimeSize, unsigned int animeNum)
-INCLUDE_ASM(shdModelUICloneSync); // char shdModelUICloneSync(gfdTask *id)
-INCLUDE_ASM(shdModelUIRegist); // void shdModelUIRegist(gfdTask *id)
-INCLUDE_ASM(mUICameraUpdate); // void mUICameraUpdate(float *result, _DWORD *a2)
-INCLUDE_ASM(shdModelUIRegistSync); // char shdModelUIRegistSync(gfdTask *id)
-INCLUDE_ASM(modelUIClear); // void modelUIClear(shdModelUIHandle *)
-INCLUDE_ASM(shdModelUIAnimeSet); // __int64 shdModelUIAnimeSet(shdModelUIHandle *, int)
-INCLUDE_ASM(mUIAnimationEnd); // void mUIAnimationEnd(void *a1, void *a2, __int64 a3)
-INCLUDE_ASM(shdModelUIAnimeSetEnd); // __int64 shdModelUIAnimeSetEnd(shdModelUIMeshAnime *, __int64)
-INCLUDE_ASM(shdModelUIAnimeSync); // char shdModelUIAnimeSync(gfdTask *id)
-INCLUDE_ASM(shdModelUICheckMotionEnd); // bool shdModelUICheckMotionEnd(shdModelUIHandle *)
-INCLUDE_ASM(shdModelUICheckAnimeNearEnd); // __int64 shdModelUICheckAnimeNearEnd(shdModelUIHandle *)
-INCLUDE_ASM(shdModelUIAnimeStartImd); // void shdModelUIAnimeStartImd(gfdTask *id, int animeID)
-INCLUDE_ASM(shdModelUIGetAnimeFlag); // __int64 shdModelUIGetAnimeFlag(shdModelUIHandle *, int)
-INCLUDE_ASM(modelUISetVisible); // void modelUISetVisible(shdModelUIHandle *, char)
-INCLUDE_ASM(shdModelUICheckVisible); // __int64 shdModelUICheckVisible(shdModelUIHandleVisible *)
-INCLUDE_ASM(shdModelUIMaskStart); // void shdModelUIMaskStart()
-INCLUDE_ASM(shdModelUIMaskEnd); // void shdModelUIMaskEnd()
-INCLUDE_ASM(cmpBGSetColor); // void cmpBGSetColor(cmpBGMaskState *bg, unsigned int rgba)
-INCLUDE_ASM(shdModelUISetDefCameraMain); // void shdModelUISetDefCameraMain()
-INCLUDE_ASM(shdModelUISetDefCamera); // __int64 shdModelUISetDefCamera(double a1, double a2, double a3, double a4)
-INCLUDE_ASM(modelUICameraSet); // void modelUICameraSet(int, float, float, float, double, float, float, float, float)
-INCLUDE_ASM(shdModelUIGetDefCameraPos); // void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *)
-INCLUDE_ASM(shdModelUISetPos); // void shdModelUISetPos(shdModelUIHandle2 *, _DWORD *)
-INCLUDE_ASM(shdModelUISetGeometryVisibleByNodeName); // void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, char visible)
-INCLUDE_ASM(shdModelUIGetNodeMatrix); // __int64 shdModelUIGetNodeMatrix(gfdMesh *, char *pNodeName, _VmathMatrix4 *pOut)
-INCLUDE_ASM(shdModelUIGetCameraRot); // __int64 shdModelUIGetCameraRot(unsigned int, float *, shdModelUIQuat *)
-INCLUDE_ASM(shdModelUIGetPatternData); // __int64 shdModelUIGetPatternData(shdModelUIHandle *, char)
-INCLUDE_ASM(shdModelUIAnimePlay); // void shdModelUIAnimePlay(shdModelUIMeshAnime *, unsigned int)
-INCLUDE_ASM(mUIModelUpdate); // __int64 mUIModelUpdate(void *a1)
-INCLUDE_ASM(shdModelUIRenderBeforeCallback); // void shdModelUIRenderBeforeCallback(void *pData, void *pUserdata)
-INCLUDE_ASM(shdModelUIRenderAfterCallback); // void shdModelUIRenderAfterCallback(void *pData, void *pUserdata)
+INCLUDE_ASM(shdModelUIProc);
+INCLUDE_ASM(shdModelUIDelete);
+INCLUDE_ASM(shdModelUIStart);
+INCLUDE_ASM(shdModelUIEnd);
+INCLUDE_ASM(shdModelUILoadStart);
+INCLUDE_ASM(shdModelUILoadSync);
+INCLUDE_ASM(shdModelUIDataLoad);
+INCLUDE_ASM(shdModelUICloneStart);
+INCLUDE_ASM(shdModelUICloneSync);
+INCLUDE_ASM(shdModelUIRegist);
+INCLUDE_ASM(mUICameraUpdate);
+INCLUDE_ASM(shdModelUIRegistSync);
+INCLUDE_ASM(modelUIClear);
+INCLUDE_ASM(shdModelUIAnimeSet);
+INCLUDE_ASM(mUIAnimationEnd);
+INCLUDE_ASM(shdModelUIAnimeSetEnd);
+INCLUDE_ASM(shdModelUIAnimeSync);
+INCLUDE_ASM(shdModelUICheckMotionEnd);
+INCLUDE_ASM(shdModelUICheckAnimeNearEnd);
+INCLUDE_ASM(shdModelUIAnimeStartImd);
+INCLUDE_ASM(shdModelUIGetAnimeFlag);
+INCLUDE_ASM(modelUISetVisible);
+INCLUDE_ASM(shdModelUICheckVisible);
+INCLUDE_ASM(shdModelUIMaskStart);
+INCLUDE_ASM(shdModelUIMaskEnd);
+INCLUDE_ASM(cmpBGSetColor);
+INCLUDE_ASM(shdModelUISetDefCameraMain);
+INCLUDE_ASM(shdModelUISetDefCamera);
+INCLUDE_ASM(modelUICameraSet);
+INCLUDE_ASM(shdModelUIGetDefCameraPos);
+INCLUDE_ASM(shdModelUISetPos);
+INCLUDE_ASM(shdModelUISetGeometryVisibleByNodeName);
+INCLUDE_ASM(shdModelUIGetNodeMatrix);
+INCLUDE_ASM(shdModelUIGetCameraRot);
+INCLUDE_ASM(shdModelUIGetPatternData);
+INCLUDE_ASM(shdModelUIAnimePlay);
+INCLUDE_ASM(mUIModelUpdate);
+INCLUDE_ASM(shdModelUIRenderBeforeCallback);
+INCLUDE_ASM(shdModelUIRenderAfterCallback);

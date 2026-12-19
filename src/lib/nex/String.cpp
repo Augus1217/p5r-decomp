@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "lib/nex/String.h"
 
-INCLUDE_ASM(_ZN2nn3nex6String6AssignIcEEvPKT_m); // void void nn::nex::String::Assign<char>(nn::nex::String *this, char *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex6String13DeleteContentEv); // _QWORD nn::nex::String::DeleteContent(nn::nex::String *this)
-INCLUDE_ASM(_ZN2nn3nex6String6AssignIwEEvPKT_m); // void void nn::nex::String::Assign<wchar_t>(nn::nex::String *this, int *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex6String6AssignIDsEEvPKT_m); // void void nn::nex::String::Assign<char16_t>(nn::nex::String *this, unsigned __int16 *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex16StringConversion25GetNeedWideCharBufferSizeEPKc); // _QWORD nn::nex::StringConversion::GetNeedWideCharBufferSize(nn::nex::StringConversion *this, char *)
-INCLUDE_ASM(_ZN2nn3nex6String7IsEqualEPKcS3_); // _QWORD nn::nex::String::IsEqual(char *, char *)
-INCLUDE_ASM(_ZNK2nn3nex6StringltERKS1_); // __int64 nn::nex::String::operator<(nn::nex::String *, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex6StringpLERKS1_); // __int64 nn::nex::String::operator+=(nn::nex::String *this, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nexplERKNS0_6StringES3_); // nn::nex::String nn::nex::operator+(nn::nex::String *, nn::nex::String *)
-INCLUDE_ASM(_ZNK2nn3nex6String8TruncateEm); // ReturnBuffer24 nn::nex::String::Truncate(nn::nex::String *this, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3nex6String9GetLengthEv); // __int64 nn::nex::String::GetLength(nn::nex::String *this)
-INCLUDE_ASM(_ZN2nn3nex6String7ReserveEm); // _QWORD nn::nex::String::Reserve(nn::nex::String *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex6String28SetStringToPreReservedBufferEPKc); // void nn::nex::String::SetStringToPreReservedBuffer(nn::nex::String *, char *)
-INCLUDE_ASM(_ZNK2nn3nex6String17FindSubstringCaseEPKci); // __int64 nn::nex::String::FindSubstringCase(nn::nex::String *, char *, int)
-INCLUDE_ASM(_ZNK2nn3nex6String19FindSubstringNoCaseEPKc); // __int64 nn::nex::String::FindSubstringNoCase(nn::nex::String *this, char *)
-INCLUDE_ASM(_ZN2nn3nex16StringConversion17ByteArrayToBase64EPKhmPcPm); // _QWORD nn::nex::StringConversion::ByteArrayToBase64(nn::nex::StringConversion *this, unsigned __int8 *, unsigned __int64, char *, unsigned __int64 *)
-INCLUDE_ASM(_ZNK2nn3nex6String8ToUInt64Ev); // __int64 nn::nex::String::ToUInt64(nn::nex::String *this)
-INCLUDE_ASM(_ZN2nn3nex6StringC1EPKclS3_l); // void nn::nex::String::String(nn::nex::String *this, const char *a2, __int64 a3, const char *a4, __int64 a5)
-INCLUDE_ASM(_ZN2nn3nexlsERNS0_12StringStreamERKNS0_6StringE); // __int64 nn::nex::operator<<(nn::nex::StringStream *, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex11StringCopyNEPcm); // char *nn::nex::StringCopyN(const char *src, char *dst, unsigned __int64 n)
-INCLUDE_ASM(_ZN2nn3nex11InetAddress14CopyAddressStrEll); // sub_1316C70_ret_t *nn::nex::InetAddress::CopyAddressStr(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(_ZN2nn3nex17WSClientHandShake10CopyKeyStrEll); // sub_1316C70_ret_t *nn::nex::WSClientHandShake::CopyKeyStr(__int64 a1, __int64 a2, __int64 a3)
+INCLUDE_ASM(_ZN2nn3nex6String6AssignIcEEvPKT_m);
+INCLUDE_ASM(_ZN2nn3nex6String13DeleteContentEv);
+INCLUDE_ASM(_ZN2nn3nex6String6AssignIwEEvPKT_m);
+INCLUDE_ASM(_ZN2nn3nex6String6AssignIDsEEvPKT_m);
+INCLUDE_ASM(_ZN2nn3nex16StringConversion25GetNeedWideCharBufferSizeEPKc);
+INCLUDE_ASM(_ZN2nn3nex6String7IsEqualEPKcS3_);
+INCLUDE_ASM(_ZNK2nn3nex6StringltERKS1_);
+INCLUDE_ASM(_ZN2nn3nex6StringpLERKS1_);
+INCLUDE_ASM(_ZN2nn3nexplERKNS0_6StringES3_);
+INCLUDE_ASM(_ZNK2nn3nex6String8TruncateEm);
+INCLUDE_ASM(_ZNK2nn3nex6String9GetLengthEv);
+INCLUDE_ASM(_ZN2nn3nex6String7ReserveEm);
+INCLUDE_ASM(_ZN2nn3nex6String28SetStringToPreReservedBufferEPKc);
+INCLUDE_ASM(_ZNK2nn3nex6String17FindSubstringCaseEPKci);
+INCLUDE_ASM(_ZNK2nn3nex6String19FindSubstringNoCaseEPKc);
+INCLUDE_ASM(_ZN2nn3nex16StringConversion17ByteArrayToBase64EPKhmPcPm);
+INCLUDE_ASM(_ZNK2nn3nex6String8ToUInt64Ev);
+INCLUDE_ASM(_ZN2nn3nex6StringC1EPKclS3_l);
+INCLUDE_ASM(_ZN2nn3nexlsERNS0_12StringStreamERKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex11StringCopyNEPcm);
+INCLUDE_ASM(_ZN2nn3nex11InetAddress14CopyAddressStrEll);
+INCLUDE_ASM(_ZN2nn3nex17WSClientHandShake10CopyKeyStrEll);

@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/cri/CriDsp/cridsp_biquad_filter.h"
 
-INCLUDE_ASM(criDspBiquadFilter_CalculateWorkSize); // __int64 criDspBiquadFilter_CalculateWorkSize()
-INCLUDE_ASM(criDspBiquadFilter_Create); // _QWORD *criDspBiquadFilter_Create(unsigned int *config, void *memory)
-INCLUDE_ASM(criDspBiquadFilter_Destroy); // void criDspBiquadFilter_Destroy(CriDspObj *)
-INCLUDE_ASM(criDspBiquadFilter_Reset); // void criDspBiquadFilter_Reset(CriDspObj *)
-INCLUDE_ASM(criDspBiquadFilter_Process); // void criDspBiquadFilter_Process(CriDspObj *, unsigned int, unsigned int, void **, unsigned int *, unsigned int *, void **)
-INCLUDE_ASM(criDspBiquadFilter_UpdateCoefficients); // float criDspBiquadFilter_UpdateCoefficients(float *filter)
-INCLUDE_ASM(criDspBiquadFilter_SetSamplingRate); // void criDspBiquadFilter_SetSamplingRate(CriDspObj *, unsigned int)
-INCLUDE_ASM(criDspButterworthFilter_CalculateWorkSize); // int criDspButterworthFilter_CalculateWorkSize(CriDspConfig *)
-INCLUDE_ASM(criDspButterworthFilter_Destroy); // void criDspButterworthFilter_Destroy(CriDspObj *)
-INCLUDE_ASM(criDspButterworthFilter_Reset); // void criDspButterworthFilter_Reset(CriDspObj *)
-INCLUDE_ASM(criDspButterworthFilter_Create); // _QWORD *criDspButterworthFilter_Create(unsigned int *config, void *memory)
-INCLUDE_ASM(criDspButterworthFilter_UpdateCoefficients); // __int64 criDspButterworthFilter_UpdateCoefficients(float *filter)
-INCLUDE_ASM(criDspButterworthFilter_SetSamplingRate); // float criDspButterworthFilter_SetSamplingRate(__int64, unsigned int)
-INCLUDE_ASM(criDspButterworthFilter_ExpandPolynomial); // void *criDspButterworthFilter_ExpandPolynomial(__int64, unsigned int, _QWORD *)
-INCLUDE_ASM(criDspButterworthFilter_BuildCoefficients); // __int64 criDspButterworthFilter_BuildCoefficients(__int64, unsigned int, __int64, unsigned int, _QWORD *, void *, double)
-INCLUDE_ASM(criDspButterworthFilter_BuildSections); // __int64 criDspButterworthFilter_BuildSections(__int64, unsigned int, __int64, unsigned int, _QWORD *, __int64, unsigned int *, __int64, double, double, unsigned int *)
-INCLUDE_ASM(criDspButterworthFilter_CalculatePoles); // double *criDspButterworthFilter_CalculatePoles(void *, double *, _DWORD *, _QWORD *, _DWORD *, double, double)
-INCLUDE_ASM(criDspButterworthFilter_DesignBilinear); // bool criDspButterworthFilter_DesignBilinear(__int64, double, double, double)
-INCLUDE_ASM(criDspButterworthFilter_CalculateCoefficients); // __int64 criDspButterworthFilter_CalculateCoefficients(unsigned __int64, __int64, float, float, float)
+INCLUDE_ASM(criDspBiquadFilter_CalculateWorkSize);
+INCLUDE_ASM(criDspBiquadFilter_Create);
+INCLUDE_ASM(criDspBiquadFilter_Destroy);
+INCLUDE_ASM(criDspBiquadFilter_Reset);
+INCLUDE_ASM(criDspBiquadFilter_Process);
+INCLUDE_ASM(criDspBiquadFilter_UpdateCoefficients);
+INCLUDE_ASM(criDspBiquadFilter_SetSamplingRate);
+INCLUDE_ASM(criDspButterworthFilter_CalculateWorkSize);
+INCLUDE_ASM(criDspButterworthFilter_Destroy);
+INCLUDE_ASM(criDspButterworthFilter_Reset);
+INCLUDE_ASM(criDspButterworthFilter_Create);
+INCLUDE_ASM(criDspButterworthFilter_UpdateCoefficients);
+INCLUDE_ASM(criDspButterworthFilter_SetSamplingRate);
+INCLUDE_ASM(criDspButterworthFilter_ExpandPolynomial);
+INCLUDE_ASM(criDspButterworthFilter_BuildCoefficients);
+INCLUDE_ASM(criDspButterworthFilter_BuildSections);
+INCLUDE_ASM(criDspButterworthFilter_CalculatePoles);
+INCLUDE_ASM(criDspButterworthFilter_DesignBilinear);
+INCLUDE_ASM(criDspButterworthFilter_CalculateCoefficients);

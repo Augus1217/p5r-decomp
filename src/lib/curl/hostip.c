@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/curl/hostip.h"
 
-INCLUDE_ASM(Curl_global_host_cache_init); // struct curl_hash *Curl_global_host_cache_init()
-INCLUDE_ASM(freednsentry); // void freednsentry(void *)
-INCLUDE_ASM(Curl_global_host_cache_dtor); // void Curl_global_host_cache_dtor()
-INCLUDE_ASM(Curl_num_addresses); // int Curl_num_addresses(const struct Curl_addrinfo *)
-INCLUDE_ASM(Curl_printable_address); // const char *Curl_printable_address(const struct Curl_addrinfo *, char *, unsigned __int64)
-INCLUDE_ASM(Curl_hostcache_prune); // void Curl_hostcache_prune(struct Curl_easy *)
-INCLUDE_ASM(Curl_fetch_addr); // Curl_dns_entry *Curl_fetch_addr(connectdata *, char *, int)
-INCLUDE_ASM(fetch_addr); // Curl_dns_entry *fetch_addr(connectdata *, char *, int)
-INCLUDE_ASM(Curl_cache_addr); // Curl_dns_entry *Curl_cache_addr(SessionHandle *, Curl_addrinfo *, char *, int)
-INCLUDE_ASM(create_hostcache_id); // __int64 create_hostcache_id(const char *a1, int a2, char *a3)
-INCLUDE_ASM(Curl_resolv); // int Curl_resolv(connectdata *, char *, int, Curl_dns_entry **)
-INCLUDE_ASM(Curl_resolv_check); // int Curl_resolv_check(struct connectdata *, struct Curl_dns_entry **)
-INCLUDE_ASM(Curl_resolv_timeout); // int Curl_resolv_timeout(connectdata *, char *, int, Curl_dns_entry **, __int64)
-INCLUDE_ASM(Curl_resolv_unlock); // void Curl_resolv_unlock(struct Curl_easy *, struct Curl_dns_entry *)
-INCLUDE_ASM(Curl_mk_dnscache); // int Curl_mk_dnscache(struct curl_hash *)
-INCLUDE_ASM(Curl_hostcache_clean); // void Curl_hostcache_clean(struct Curl_easy *, struct curl_hash *)
-INCLUDE_ASM(Curl_loadhostpairs); // int Curl_loadhostpairs(struct Curl_easy *)
-INCLUDE_ASM(Curl_once_resolved); // int Curl_once_resolved(struct connectdata *, bool *)
-INCLUDE_ASM(Curl_always_true); // __int64 Curl_always_true()
+INCLUDE_ASM(Curl_global_host_cache_init);
+INCLUDE_ASM(freednsentry);
+INCLUDE_ASM(Curl_global_host_cache_dtor);
+INCLUDE_ASM(Curl_num_addresses);
+INCLUDE_ASM(Curl_printable_address);
+INCLUDE_ASM(Curl_hostcache_prune);
+INCLUDE_ASM(Curl_fetch_addr);
+INCLUDE_ASM(fetch_addr);
+INCLUDE_ASM(Curl_cache_addr);
+INCLUDE_ASM(create_hostcache_id);
+INCLUDE_ASM(Curl_resolv);
+INCLUDE_ASM(Curl_resolv_check);
+INCLUDE_ASM(Curl_resolv_timeout);
+INCLUDE_ASM(Curl_resolv_unlock);
+INCLUDE_ASM(Curl_mk_dnscache);
+INCLUDE_ASM(Curl_hostcache_clean);
+INCLUDE_ASM(Curl_loadhostpairs);
+INCLUDE_ASM(Curl_once_resolved);
+INCLUDE_ASM(Curl_always_true);

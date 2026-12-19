@@ -1,74 +1,78 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_BANK.h"
 
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev); // __int64 gfw::SmartPointer<btl::CameraSequenceAnimation>::~SmartPointer(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag); // void btl::boss::BANK::CreateCutscene(btl::boss::LOKI *this, btlBossBANKCutscene *)
-INCLUDE_ASM(_ZN3btl4boss4BANK10IsOwnEnemyEP24btlBoss_BANKEnemyArg_tag); // bool btl::boss::BANK::IsOwnEnemy(btl::boss::LOKI *this, btlBossBANKEnemy *)
-INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E); // __int64 btl::boss::BANK::PlayInfoSupportCommand(btl::boss::LOKI *this, btlBossBANKSupport *, btlBossBANKUnit *)
-INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag); // __int64 btl::boss::BANK::GetCommandId(btl::boss::LOKI *this, btlBossBANKCommand *)
-INCLUDE_ASM(_ZN3btl4boss4BANK8DestructEv); // __int64 *btl::boss::BANK::Destruct(btlBossBANKPackage *)
-INCLUDE_ASM(_ZN3btl4boss4BANK15DestructAndFreeEv); // void btl::boss::BANK::DestructAndFree(btl::boss::BANK *this)
-INCLUDE_ASM(_ZN21btlBossBANKActionListD0Ev); // void btlBossBANKActionList::~btlBossBANKActionList(btlBossBANKActionList *)
-INCLUDE_ASM(_ZN21btlBossBANKActionList10CreateNodeElll); // __int64 btlBossBANKActionList::CreateNode(btlBossBANKActionList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN21btlBossBANKActionList10DeleteNodeEP19btlBossUnitNode_tag); // void btlBossBANKActionList::DeleteNode(btlBossBANKActionList *this, btlBossUnitNode *pNode)
-INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE); // void btl::boss::BANK::Initialize(btl::boss::BANK *)
-INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::BANK::CreateFormationFilename(btl::Boss *a1, char *a2, btl::Package *a3)
-INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag); // __int64 btl::boss::BANK::SortOrder(btl::boss::BANK *, btlBossBANKSortOrderPackage *, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEPNS_7PackageE); // void btl::boss::BANK::PhaseBeginning(__int64, __int64, btlBossBANKStandbyAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEP36btlBossBANKPhaseBeginningPackage_tag); // void btl::boss::BANK::PhaseBeginning(btl::boss::BANK *, btlBossBANKPhaseBeginningPackage *)
-INCLUDE_ASM(btlBossBANKPlayCutscene); // void btlBossBANKPlayCutscene(btlBossBANKObjectView *, int unknown, gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl4boss4BANK12ActionFinishEP27btlBossBANKOrderPackage_tag); // void btl::boss::BANK::ActionFinish(btl::boss::BANK *this, btlBossBANKOrderPackage *)
-INCLUDE_ASM(_ZN3btl4boss4BANK13ActionEndTurnEP35btlBossBANKActionEndTurnPackage_tagP28btlBossBANKEndTurnAction_tag); // void btl::boss::BANK::ActionEndTurn(btl::boss::BANK *, btlBossBANKActionEndTurnPackage *, btlBossBANKEndTurnAction *)
-INCLUDE_ASM(btlBossBANKSetupFormation); // datUnit **btlBossBANKSetupFormation(int this, btl::Package *, btlBossBANKCommandAction *, btlBossBANKCommandUnit *)
-INCLUDE_ASM(btlBossBANKSetupFormationFixed); // datUnit **btlBossBANKSetupFormationFixed(int this, btl::Package *, btlBossBANKTargetAction *, btlBossBANKTargetUnit *)
-INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEv); // __int64 btl::boss::BANK::TryActionEndTurn(btl::boss::BANK *)
-INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag); // void btl::boss::BANK::ActionStandby(btl::boss::BANK *this, btl::Package *, btlBossBANKStandbyAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK15UpdateTranslateEP27btlBoss_BANKNodePackage_tag); // void btl::boss::BANK::UpdateTranslate(btl::boss::BANK *, btlBossBANKNodePackage *)
-INCLUDE_ASM(_ZN3btl4boss4BANK13ActionAIStartEPNS_7PackageEPNS_6ActionE); // char btl::boss::BANK::ActionAIStart(btl::boss::BANK *this, btl::Package *pkg, btl::Action *pAction)
-INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKUpdatePackage_tagP27btlBossBANKUpdateAction_tag); // void btl::boss::BANK::Update(btl::boss::BANK *this, btlBossBANKUpdatePackage *pkg, btlBossBANKUpdateAction *action)
-INCLUDE_ASM(btlBossBANKEndCutscene); // _DWORD *btlBossBANKEndCutscene(btlBossUpdateRefHolder *)
-INCLUDE_ASM(btlBossBANKRemoveCutsceneNode); // gfw::PointerList *btlBossBANKRemoveCutsceneNode(__int64, btlBossUpdatePairRef *, __int64)
-INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKSummonPackage_tagP23btlBossBANKSummonAI_tag); // __int64 btl::boss::BANK::Update(btl::boss::BANK *this, btlBossBANKSummonPackage *, btlBossBANKSummonAI *)
-INCLUDE_ASM(_ZN3btl4boss4BANK8SetParamEllP30btlBossBANKOrderFlagHolder_tag); // void btl::boss::BANK::SetParam(btl::boss::BANK *this, __int64, __int64, btlBossBANKOrderFlagHolder *)
-INCLUDE_ASM(_ZN3btl4boss4BANK38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::BANK::IsSwitchToChantSkillExtensionAnimation(btl::boss::BANK *this, btl::Package *pkg, btlBossBANKSkillExtEntry *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss4BANK30IsPersonaPreparationAppearanceElP28btlBoss_BANKUpdateAction_tags); // __int64 btl::boss::BANK::IsPersonaPreparationAppearance(btl::boss::BANK *this, __int64, btlBossBANKUpdateAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss4BANK31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::BANK::IsChangeSkillExtensionAnimation(btl::boss::BANK *this, btl::Package *pkg, btlBossBANKUnitAction *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss4BANK29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // void btl::boss::BANK::ChangeSkillExtensionAnimation(btl::boss::BANK *, btlBossBANKNodePackage *, btlBossBANKUnitAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss4BANK18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // __int64 btl::boss::BANK::GetSkillShotTiming(__int64 a1, __int64 a2, btlBossBANKUnitAction *, __int64 a4)
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
+INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK10IsOwnEnemyEP24btlBoss_BANKEnemyArg_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
+INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK8DestructEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK15DestructAndFreeEv);
+INCLUDE_ASM(_ZN21btlBossBANKActionListD0Ev);
+INCLUDE_ASM(_ZN21btlBossBANKActionList10CreateNodeElll);
+INCLUDE_ASM(_ZN21btlBossBANKActionList10DeleteNodeEP19btlBossUnitNode_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEP36btlBossBANKPhaseBeginningPackage_tag);
+INCLUDE_ASM(btlBossBANKPlayCutscene);
+INCLUDE_ASM(_ZN3btl4boss4BANK12ActionFinishEP27btlBossBANKOrderPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK13ActionEndTurnEP35btlBossBANKActionEndTurnPackage_tagP28btlBossBANKEndTurnAction_tag);
+INCLUDE_ASM(btlBossBANKSetupFormation);
+INCLUDE_ASM(btlBossBANKSetupFormationFixed);
+INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK15UpdateTranslateEP27btlBoss_BANKNodePackage_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK13ActionAIStartEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKUpdatePackage_tagP27btlBossBANKUpdateAction_tag);
+INCLUDE_ASM(btlBossBANKEndCutscene);
+INCLUDE_ASM(btlBossBANKRemoveCutsceneNode);
+INCLUDE_ASM(_ZN3btl4boss4BANK6UpdateEP28btlBossBANKSummonPackage_tagP23btlBossBANKSummonAI_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK8SetParamEllP30btlBossBANKOrderFlagHolder_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss4BANK30IsPersonaPreparationAppearanceElP28btlBoss_BANKUpdateAction_tags);
+INCLUDE_ASM(_ZN3btl4boss4BANK31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss4BANK29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss4BANK18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+
 s64 btl::boss::BANK::ActionStandby()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl4boss4BANK11ActionAIEndEP28btlBossBANKHoldUpPackage_tag); // __int64 btl::boss::BANK::ActionAIEnd(btl::boss::BANK *, btlBossBANKHoldUpPackage *)
-INCLUDE_ASM(_ZN3btl4boss4BANK12HoldUpResultEv); // __int64 btl::boss::BANK::HoldUpResult(btl::boss::BANK *)
-INCLUDE_ASM(_ZN3btl4boss4BANK12ResetPackageEv); // __int64 btl::boss::BANK::ResetPackage(btl::boss::BANK *)
-INCLUDE_ASM(_ZN3btl4boss4BANK11GetBossFlagEv); // __int64 btl::boss::BANK::GetBossFlag(btl::boss::BANK *this)
-INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // char btl::boss::BANK::CalculateCamera(btl::boss::BANK *this, btl::Package *pkg, btl::CameraController *pCameraController, float time)
-INCLUDE_ASM(_ZN3btl4boss4BANK14UpdateLocationEP29btlBoss_BANKLocationPoint_tagllP28btlBoss_BANKLocationUnit_tag); // void btl::boss::BANK::UpdateLocation(btl::boss::BANK *, btlBossBANKLocationPoint *, __int64, __int64, btlBossBANKLocationUnit *)
-INCLUDE_ASM(_ZN3btl4boss4BANK28IsLookingTargetOnCommandviewElP25btlBossBANKLookAction_tag); // bool btl::boss::BANK::IsLookingTargetOnCommandview(btl::boss::BANK *this, __int64, btlBossBANKLookAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK17UnitUpdateControlEP28btlBossBANKPackageUpdate_tagP25btlBossBANKUnitAction_tagf); // void btl::boss::BANK::UnitUpdateControl(btl::boss::BANK *, btlBossBANKPackageUpdate *, btlBossBANKUnitAction *, float)
-INCLUDE_ASM(_ZN3btl4boss4BANK3HitEPvS2_); // __int64 btl::boss::BANK::Hit(btl::boss::BANK *this, btlBossBANKPackageMovable *, btlBossBANKMovableAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK16IsPlayerUnitPairEP28btlBossBANKStandbyAction_tagS3_); // bool btl::boss::BANK::IsPlayerUnitPair(btl::boss::BANK *this, btlBossBANKStandbyAction *, btlBossBANKStandbyAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag); // __int64 btl::boss::BANK::GetCameraBounds(btl::boss::BANK *this, btlBossBANKPackageReset *out)
-INCLUDE_ASM(_ZN3btl4boss4BANK5ClearEv); // __int64 btl::boss::BANK::Clear(btl::boss::BANK *this)
-INCLUDE_ASM(_ZN3btl4boss4BANK13GetEnemyScaleEP27btlBossBANKPackageParam_tagP24btlBossBANKParamUnit_tag); // __int64 btl::boss::BANK::GetEnemyScale(btl::boss::BANK *this, btlBossBANKPackageParam *out, btlBossBANKParamUnit *unit)
-INCLUDE_ASM(_ZN3btl4boss4BANK5StartEP31btlBossBANKPackageUnitSetup_tagi); // __int64 btl::boss::BANK::Start(btl::boss::BANK *this, btlBossBANKPackageUnitSetup *, int)
-INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag); // bool btl::boss::BANK::ActionPrepare(btl::boss::BANK *this, __int64, btlBossBANKActionTarget *)
-INCLUDE_ASM(_ZN3btl4boss4BANK14AdjustEfficacyEP29btlBossBANKPackageSession_taglP27btlBossBANKActionTarget_tag); // void btl::boss::BANK::AdjustEfficacy(btl::boss::BANK *this, btlBossBANKPackageSession *, __int64, btlBossBANKActionTarget *)
-INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEP26btlBossBANKPackageSlot_tagP25btlBossBANKUnitAction_tag); // __int64 btl::boss::BANK::PlayInfoSupportCommand(btl::boss::BANK *, btlBossBANKPackageSlot *, btlBossBANKUnitAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBossBANKPackageCheck_tag); // void btl::boss::BANK::CreateCutscene(btl::boss::BANK *this, btlBossBANKPackageCheck *a2)
-INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf); // __int64 btl::boss::BANK::GetBlendTime(btl::boss::BANK *this, btlBossBANKPackageQuery *query, float *blendTime)
-INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl); // long double btl::boss::BANK::CheckPackage(btl::boss::BANK *this, btl::Package *a2, btlBossBANKEventUnit *)
-INCLUDE_ASM(_ZN3btl4boss4BANK10GetEnemyIdEP27btlBossBANKPackageState_tag); // __int64 btl::boss::BANK::GetEnemyId(btl::boss::BANK *this, btlBossBANKPackageState *)
-INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv); // __int64 btl::boss::BANK::Reset(btl::boss::BANK *this)
-INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl); // __int64 btl::boss::BANK::SetMode(btl::boss::BANK *this, __int64 a2)
-INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl); // __int64 btl::boss::BANK::SetSubMode(btl::boss::BANK *this, __int64 a2)
-INCLUDE_ASM(_ZN3btl4boss4BANK14IsSequenceDoneEP28btlBossBANKPackageAction_tag); // __int64 btl::boss::BANK::IsSequenceDone(btl::boss::BANK *this, btlBossBANKPackageAction *)
-INCLUDE_ASM(_ZN3btl4boss4BANKD1Ev); // _QWORD *btl::boss::BANK::~BANK(btl::boss::BANK *)
-INCLUDE_ASM(_ZN3btl4boss4BANKD0Ev); // void btl::boss::BANK::~BANK(btl::boss::BANK *)
+
+INCLUDE_ASM(_ZN3btl4boss4BANK11ActionAIEndEP28btlBossBANKHoldUpPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK12HoldUpResultEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK12ResetPackageEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK11GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss4BANK14UpdateLocationEP29btlBoss_BANKLocationPoint_tagllP28btlBoss_BANKLocationUnit_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK28IsLookingTargetOnCommandviewElP25btlBossBANKLookAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK17UnitUpdateControlEP28btlBossBANKPackageUpdate_tagP25btlBossBANKUnitAction_tagf);
+INCLUDE_ASM(_ZN3btl4boss4BANK3HitEPvS2_);
+INCLUDE_ASM(_ZN3btl4boss4BANK16IsPlayerUnitPairEP28btlBossBANKStandbyAction_tagS3_);
+INCLUDE_ASM(_ZN3btl4boss4BANK15GetCameraBoundsEP27btlBossBANKPackageReset_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK5ClearEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK13GetEnemyScaleEP27btlBossBANKPackageParam_tagP24btlBossBANKParamUnit_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK5StartEP31btlBossBANKPackageUnitSetup_tagi);
+INCLUDE_ASM(_ZN3btl4boss4BANK13ActionPrepareElP27btlBossBANKActionTarget_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK14AdjustEfficacyEP29btlBossBANKPackageSession_taglP27btlBossBANKActionTarget_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEP26btlBossBANKPackageSlot_tagP25btlBossBANKUnitAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBossBANKPackageCheck_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf);
+INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl);
+INCLUDE_ASM(_ZN3btl4boss4BANK10GetEnemyIdEP27btlBossBANKPackageState_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
+INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
+INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl);
+INCLUDE_ASM(_ZN3btl4boss4BANK14IsSequenceDoneEP28btlBossBANKPackageAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4BANKD1Ev);
+INCLUDE_ASM(_ZN3btl4boss4BANKD0Ev);
+
 s64 btl::boss::BANK::ApplyStage()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN3btl4boss4BANK5IsEndEv); // __int64 btl::boss::BANK::IsEnd(btl::boss::BANK *this)
-INCLUDE_ASM(btlSmartPointerAssign); // _QWORD *btlSmartPointerAssign(gfw::SmartPointer *, gfw::SmartPointer *)
+
+INCLUDE_ASM(_ZN3btl4boss4BANK5IsEndEv);
+INCLUDE_ASM(btlSmartPointerAssign);

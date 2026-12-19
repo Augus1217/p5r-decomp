@@ -1,77 +1,77 @@
 #include "include_asm.h"
 #include "target/ps3/src/job/gfdThreadJob.h"
 
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdateSetup); // void gfdThJobEPLPolygonGlitterBehaviorUpdateSetup(gfdEPLPolygonJob *, gfdEPLPolygon *, float)
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup); // void gfdThJobEPLPolygonGlitterGeometryUpdateSetup(gfdEPLPolygonJob *, gfdEPLPolygon *)
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterCreateJobData); // __int64 gfdThJobEPLPolygonGlitterCreateJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterReleaseJobData); // void gfdThJobEPLPolygonGlitterReleaseJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdate); // __int64 gfdThJobEPLPolygonWindBehaviorUpdate(gfdEplWindBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonWindQuadGeometryUpdate); // void gfdThJobEPLPolygonWindQuadGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonWindSparkBehaviorUpdate); // __int64 gfdThJobEPLPolygonWindSparkBehaviorUpdate(gfdEplWindBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonWindSparkGeometryUpdate); // void gfdThJobEPLPolygonWindSparkGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdate); // __int64 gfdThJobEPLPolygonGlitterBehaviorUpdate(gfdEplWindBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterSinCosGeometryUpdate); // void gfdThJobEPLPolygonGlitterSinCosGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralBehaviorUpdate); // __int64 gfdThJobEPLPolygonWindSpiralBehaviorUpdate(gfdEplWindBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralGeometryUpdate); // void gfdThJobEPLPolygonWindSpiralGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdEPLKeyframeEvaluate); // void gfdEPLKeyframeEvaluate(gfdEPLKeyframeOut *a1, gfdEPLBehaviorResource *a2, float a3, float a4)
-INCLUDE_ASM(gfdEPLParticleUpdateBehaviorA); // void gfdEPLParticleUpdateBehaviorA(gfdEPLBehaviorStateA *, float *, float, float)
-INCLUDE_ASM(gfdEPLParticleUpdateBehaviorB); // void gfdEPLParticleUpdateBehaviorB(gfdEPLBehaviorStateB *, gfdEPLBehaviorResource *, float, float)
-INCLUDE_ASM(gfdEPLParticleUpdateBehaviorC); // void gfdEPLParticleUpdateBehaviorC(gfdEPLBehaviorStateC *, gfdEPLBehaviorResource *, float, float)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdateSetup); // void gfdThJobEPLPolygonThunderBehaviorUpdateSetup(gfdEPLPolygonJob *, gfdEPLPolygon *, float)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup); // void gfdThJobEPLPolygonThunderGeometryUpdateSetup(gfdEPLPolygonJob *, gfdEPLPolygon *)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderCreateJobData); // __int64 gfdThJobEPLPolygonThunderCreateJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonThunderReleaseJobData); // void gfdThJobEPLPolygonThunderReleaseJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdate); // __int64 gfdThJobEPLPolygonThunderBehaviorUpdate(gfdEplThunderBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderSegmentGeometryUpdate); // __int64 gfdThJobEPLPolygonThunderSegmentGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningBehaviorUpdate); // __int64 gfdThJobEPLPolygonThunderLightningBehaviorUpdate(gfdEplThunderBehaviorTask *)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningGeometryUpdate); // __int64 gfdThJobEPLPolygonThunderLightningGeometryUpdate(gfdEffectRenderJob *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdateSetup); // gfdEffectRenderJob *(**gfdThJobEPLPolygonTrackBehaviorUpdateSetup(gfdEffectRenderJob *(**result)(gfdEffectRenderJob *result), gfdEffectRenderJob *(*a2)(gfdEffectRenderJob *result), float a3))(gfdEffectRenderJob *result)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdate); // gfdEffectRenderJob *gfdThJobEPLPolygonTrackBehaviorUpdate(gfdEffectRenderJob *result)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdateSetup); // void (**gfdThJobEPLPolygonTrackGeometryUpdateSetup(void (**result)(gfdEffectRenderJob *x0_0), void (*a2)(gfdEffectRenderJob *x0_0)))(gfdEffectRenderJob *x0_0)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate); // void gfdThJobEPLPolygonTrackGeometryUpdate(gfdEffectRenderJob *x0_0)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackCreateJobData); // __int64 gfdThJobEPLPolygonTrackCreateJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonTrackReleaseJobData); // void gfdThJobEPLPolygonTrackReleaseJobData()
-INCLUDE_ASM(gfdEPLTrackCalcVerticesSquare); // void gfdEPLTrackCalcVerticesSquare(gfdEplMatrixIn *, gfdEPLTrackBasis *, gfdEPLTrackSquareParam *, gfdEPLVector3 *, float, float, float, float, float)
-INCLUDE_ASM(gfdEPLTrackCalcVerticesOblong); // void gfdEPLTrackCalcVerticesOblong(gfdEplMatrixIn *, gfdEPLTrackBasis *, gfdEPLTrackOblongParam *, gfdEPLVector3 *, float, float, float, float, float)
-INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdateSetup); // __int64 gfdThJobEPLPolygonWindBehaviorUpdateSetup(gfdEPLPolygonJob *, gfdEPLPolygonWind *, long double)
-INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup); // void gfdThJobEPLPolygonWindGeometryUpdateSetup(gfdThJobEPLPolygonWind *, gfdEPLPolygonWind *pPolyWind)
-INCLUDE_ASM(gfdThJobEPLPolygonWindCreateJobData); // __int64 gfdThJobEPLPolygonWindCreateJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonWindReleaseJobData); // void gfdThJobEPLPolygonWindReleaseJobData()
-INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareBehaviorUpdate); // void gfdThJobEPLPolygonBoardSquareBehaviorUpdate(gfdThJobEmitterTick *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate); // __int64 gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate); // __int64 gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongBehaviorUpdate); // void gfdThJobEPLPolygonBoardOblongBehaviorUpdate(gfdThJobEmitterTick *a1)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryEPDUpdate); // __int64 gfdThJobEPLPolygonBoardSquareGeometryEPDUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate); // __int64 gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEmitterUpdate); // void gfdThJobEmitterUpdate(gfdThJobEmitterTick *desc)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate); // __int64 gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate); // __int64 gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate(gfdThJobEplBoardGeometryRef *)
-INCLUDE_ASM(gfdThJobEPLParticleInitVelocity); // __int64 gfdThJobEPLParticleInitVelocity(gfdThJobEplParticleVelocityState *, int, int, float, float)
-INCLUDE_ASM(gfdThJobMaterialUpdate); // void gfdThJobMaterialUpdate(gfdJobWork *pWork, gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdThJobInit_0); // void gfdThJobInit_0(gfdThJobDesc *, gfdThJobSource *)
-INCLUDE_ASM(gfdThJobGeometryCreateJobData); // void *gfdThJobGeometryCreateJobData(gfdGeometry *pGeometry)
-INCLUDE_ASM(gfdThJobGeometryReleaseJobData); // void gfdThJobGeometryReleaseJobData(gfdThJobReleaseDesc *desc)
-INCLUDE_ASM(gfdThJobMaterialPacketMake); // __int64 *gfdThJobMaterialPacketMake(__int64 *)
-INCLUDE_ASM(gfdThJobSetMaterial); // void gfdThJobSetMaterial(gfdThJobEplBoardGeometryRef *, __int64)
-INCLUDE_ASM(gfdThJobMaterialCreateJobData); // void *gfdThJobMaterialCreateJobData(gfdMaterial *pMaterial)
-INCLUDE_ASM(j_gfdMemFree_27); // __int64 j_gfdMemFree_27(__int64 a1)
-INCLUDE_ASM(gfdThJobInit); // __int64 (**gfdThJobInit(__int64 (**result)(gfdThJob *), __int64 (*a2)(gfdThJob *), float a3))(gfdThJob *)
-INCLUDE_ASM(gfdThJobMeshNodeUpdate); // __int64 gfdThJobMeshNodeUpdate(gfdThJob *)
-INCLUDE_ASM(gfdMeshRenderJobInit); // void (**gfdMeshRenderJobInit(void (**result)(gfdJobWork *), gfdMesh *mesh))(gfdJobWork *)
-INCLUDE_ASM(gfdThJobMeshGeometryUpdate); // void gfdThJobMeshGeometryUpdate(gfdJobWork *)
-INCLUDE_ASM(gfdMeshRenderInit); // _QWORD *gfdMeshRenderInit(gfdCallbackNode *, gfdMesh *)
-INCLUDE_ASM(gfdEffectUpdateLights); // __int64 gfdEffectUpdateLights(gfdEffectLightUpdateRef *)
-INCLUDE_ASM(gfdMeshRenderCallbackInit); // __int64 (**gfdMeshRenderCallbackInit(__int64 (**result)(gfdMeshRenderCallbackTarget *), __int64 (*callback)(gfdMeshRenderCallbackTarget *)))(gfdMeshRenderCallbackTarget *)
-INCLUDE_ASM(gfdThJobClearFlags); // __int64 gfdThJobClearFlags(gfdMeshRenderCallbackTarget *)
-INCLUDE_ASM(gfdMeshLightBuffersCreate); // gfdMeshLightBuffers *gfdMeshLightBuffersCreate(gfdMesh *)
-INCLUDE_ASM(gfdMeshLightBuffersDestroy); // void gfdMeshLightBuffersDestroy(gfdMeshLightSet *set)
-INCLUDE_ASM(gfdRenderFrameJobInit); // void (**gfdRenderFrameJobInit(void (**result)(gfdRenderFrameData *)))(gfdRenderFrameData *)
-INCLUDE_ASM(gfdDeviceRenderFrame); // void gfdDeviceRenderFrame(gfdRenderFrameData *)
-INCLUDE_ASM(gfdRenderUpdateJobInit); // void gfdRenderUpdateJobInit(gfdGameCallback *)
-INCLUDE_ASM(gfdRenderUpdateJobRun); // gfdRenderUpdateJob **gfdRenderUpdateJobRun(gfdRenderUpdateJob **result, long double a2, long double a3)
-INCLUDE_ASM(gfdArg0SetGame); // void gfdArg0SetGame(gfdGameCallback *a1)
-INCLUDE_ASM(gfdThJobListUpdate); // gfdRenderUpdateJob **gfdThJobListUpdate(gfdRenderUpdateJob **list)
-INCLUDE_ASM(gfdArg0SetGameOther); // void gfdArg0SetGameOther(gfdGameCallback *a1)
-INCLUDE_ASM(gfdThJobListPrune); // gfdThJobPruneHead **gfdThJobListPrune(gfdThJobPruneHead **head)
-INCLUDE_ASM(gfdThJobListSortAsc); // sub_1003A60_ret_t *gfdThJobListSortAsc(gfdThJobListLink *)
-INCLUDE_ASM(gfdThJobListSortDesc); // sub_1003B50_ret_t *gfdThJobListSortDesc(gfdThJobListLink *)
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterCreateJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterReleaseJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonWindQuadGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonWindSparkBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonWindSparkGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterSinCosGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonWindSpiralGeometryUpdate);
+INCLUDE_ASM(gfdEPLKeyframeEvaluate);
+INCLUDE_ASM(gfdEPLParticleUpdateBehaviorA);
+INCLUDE_ASM(gfdEPLParticleUpdateBehaviorB);
+INCLUDE_ASM(gfdEPLParticleUpdateBehaviorC);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderCreateJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderReleaseJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderSegmentGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderLightningGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackCreateJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackReleaseJobData);
+INCLUDE_ASM(gfdEPLTrackCalcVerticesSquare);
+INCLUDE_ASM(gfdEPLTrackCalcVerticesOblong);
+INCLUDE_ASM(gfdThJobEPLPolygonWindBehaviorUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonWindCreateJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonWindReleaseJobData);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryTextureUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryTextureUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryEPDUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryEPDUpdate);
+INCLUDE_ASM(gfdThJobEmitterUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardOblongGeometryEPTUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardSquareGeometryEPTUpdate);
+INCLUDE_ASM(gfdThJobEPLParticleInitVelocity);
+INCLUDE_ASM(gfdThJobMaterialUpdate);
+INCLUDE_ASM(gfdThJobInit_0);
+INCLUDE_ASM(gfdThJobGeometryCreateJobData);
+INCLUDE_ASM(gfdThJobGeometryReleaseJobData);
+INCLUDE_ASM(gfdThJobMaterialPacketMake);
+INCLUDE_ASM(gfdThJobSetMaterial);
+INCLUDE_ASM(gfdThJobMaterialCreateJobData);
+INCLUDE_ASM(j_gfdMemFree_27);
+INCLUDE_ASM(gfdThJobInit);
+INCLUDE_ASM(gfdThJobMeshNodeUpdate);
+INCLUDE_ASM(gfdMeshRenderJobInit);
+INCLUDE_ASM(gfdThJobMeshGeometryUpdate);
+INCLUDE_ASM(gfdMeshRenderInit);
+INCLUDE_ASM(gfdEffectUpdateLights);
+INCLUDE_ASM(gfdMeshRenderCallbackInit);
+INCLUDE_ASM(gfdThJobClearFlags);
+INCLUDE_ASM(gfdMeshLightBuffersCreate);
+INCLUDE_ASM(gfdMeshLightBuffersDestroy);
+INCLUDE_ASM(gfdRenderFrameJobInit);
+INCLUDE_ASM(gfdDeviceRenderFrame);
+INCLUDE_ASM(gfdRenderUpdateJobInit);
+INCLUDE_ASM(gfdRenderUpdateJobRun);
+INCLUDE_ASM(gfdArg0SetGame);
+INCLUDE_ASM(gfdThJobListUpdate);
+INCLUDE_ASM(gfdArg0SetGameOther);
+INCLUDE_ASM(gfdThJobListPrune);
+INCLUDE_ASM(gfdThJobListSortAsc);
+INCLUDE_ASM(gfdThJobListSortDesc);

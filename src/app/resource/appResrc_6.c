@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "app/resource/appResrc_6.h"
 
-INCLUDE_ASM(appResrcBltHoldGetSystem); // __int64 appResrcBltHoldGetSystem(appResrcBltHold *a1)
-INCLUDE_ASM(appResrcBltHoldSetObject); // __int64 appResrcBltHoldSetObject(appResrcBltHold *result, __int64 a2, int a3)
-INCLUDE_ASM(ResrcBltObjectGetSystem); // __int64 ResrcBltObjectGetSystem(appResrcBltHold *, int index)
-INCLUDE_ASM(appResrcCacheTaskStart); // __int64 appResrcCacheTaskStart()
-INCLUDE_ASM(appResrcCacheTaskUpdate); // __int64 appResrcCacheTaskUpdate()
-INCLUDE_ASM(appResrcCacheLoadResidentStart); // __int64 appResrcCacheLoadResidentStart()
-INCLUDE_ASM(appResrcCacheLoadTaskUpdate); // __int64 appResrcCacheLoadTaskUpdate(gfdTask *)
-INCLUDE_ASM(gameFreeWorkDataD); // __int64 gameFreeWorkDataD(gfdTask *)
-INCLUDE_ASM(fldResrcCacheIsIdle); // bool fldResrcCacheIsIdle()
-INCLUDE_ASM(fldResrcCacheSetHold); // void fldResrcCacheSetHold(bool hold)
-INCLUDE_ASM(fldResrcCacheTryGet); // __int64 *fldResrcCacheTryGet(char *, _QWORD *, _QWORD *, _DWORD *)
-INCLUDE_ASM(fldResrcTypeFind); // appStorageDevice_s **fldResrcTypeFind(char *name, int *index)
-INCLUDE_ASM(fldResourceTypeCountGet); // __int64 fldResourceTypeCountGet(__int64 a1)
-INCLUDE_ASM(fldResourceTypeEntryGet); // sub_E20580_ret_t *fldResourceTypeEntryGet(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldFindResUnitByKey); // _QWORD *fldFindResUnitByKey(signed int a1, int a2, unsigned int a3, unsigned int a4, unsigned int a5, int a6)
-INCLUDE_ASM(fldMakeResId); // void fldMakeResId(unsigned __int64 *, unsigned __int64 *, unsigned int, int, unsigned int, unsigned int, unsigned int, int, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(fldFindHeldResUnit); // __int64 fldFindHeldResUnit(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8)
-INCLUDE_ASM(fldResourceFindFreeUnit); // sub_E209F0_ret_t *fldResourceFindFreeUnit(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(appResrcHoldListAdd); // _QWORD *appResrcHoldListAdd(appResrcUnit *)
-INCLUDE_ASM(appResrcHoldListRemoveUnheld); // gfdItemArray *appResrcHoldListRemoveUnheld(unsigned int a1)
-INCLUDE_ASM(appResrcSafeRemove); // gfdItemArray *appResrcSafeRemove(appResrcUnit *)
-INCLUDE_ASM(appResrcHoldListRemoveHeld); // gfdItemArray *appResrcHoldListRemoveHeld(unsigned int a1)
-INCLUDE_ASM(appResrcHoldListRemoveUnheldAll); // __int64 appResrcHoldListRemoveUnheldAll()
-INCLUDE_ASM(appResrcHoldListRemoveHeldAll); // __int64 appResrcHoldListRemoveHeldAll()
-INCLUDE_ASM(evtPakFileRequestRead); // __int64 evtPakFileRequestRead(__int64 a1)
-INCLUDE_ASM(appResrcSlotCheckReady); // __int64 appResrcSlotCheckReady(__int64 a1)
-INCLUDE_ASM(appResrcSlotBuildPakHashes); // __int64 appResrcSlotBuildPakHashes(appResrcSlot *)
-INCLUDE_ASM(appPakFindFileDevice); // __int64 appPakFindFileDevice(char *a1, appPakFileInfo **a2, char *a3)
-INCLUDE_ASM(appPakDeviceRelease); // void appPakDeviceRelease(__int64 a1)
-INCLUDE_ASM(appResrcSafeRemoveTask); // __int64 appResrcSafeRemoveTask(gfdTask *a1)
+INCLUDE_ASM(appResrcBltHoldGetSystem);
+INCLUDE_ASM(appResrcBltHoldSetObject);
+INCLUDE_ASM(ResrcBltObjectGetSystem);
+INCLUDE_ASM(appResrcCacheTaskStart);
+INCLUDE_ASM(appResrcCacheTaskUpdate);
+INCLUDE_ASM(appResrcCacheLoadResidentStart);
+INCLUDE_ASM(appResrcCacheLoadTaskUpdate);
+INCLUDE_ASM(gameFreeWorkDataD);
+INCLUDE_ASM(fldResrcCacheIsIdle);
+INCLUDE_ASM(fldResrcCacheSetHold);
+INCLUDE_ASM(fldResrcCacheTryGet);
+INCLUDE_ASM(fldResrcTypeFind);
+INCLUDE_ASM(fldResourceTypeCountGet);
+INCLUDE_ASM(fldResourceTypeEntryGet);
+INCLUDE_ASM(fldFindResUnitByKey);
+INCLUDE_ASM(fldMakeResId);
+INCLUDE_ASM(fldFindHeldResUnit);
+INCLUDE_ASM(fldResourceFindFreeUnit);
+INCLUDE_ASM(appResrcHoldListAdd);
+INCLUDE_ASM(appResrcHoldListRemoveUnheld);
+INCLUDE_ASM(appResrcSafeRemove);
+INCLUDE_ASM(appResrcHoldListRemoveHeld);
+INCLUDE_ASM(appResrcHoldListRemoveUnheldAll);
+INCLUDE_ASM(appResrcHoldListRemoveHeldAll);
+INCLUDE_ASM(evtPakFileRequestRead);
+INCLUDE_ASM(appResrcSlotCheckReady);
+INCLUDE_ASM(appResrcSlotBuildPakHashes);
+INCLUDE_ASM(appPakFindFileDevice);
+INCLUDE_ASM(appPakDeviceRelease);
+INCLUDE_ASM(appResrcSafeRemoveTask);

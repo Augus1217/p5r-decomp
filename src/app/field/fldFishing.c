@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "app/field/fldFishing.h"
 
-INCLUDE_ASM(fldFishingSceneRelease); // __int64 fldFishingSceneRelease(gfdTask *)
-INCLUDE_ASM(fldBattingSceneCreate); // gfdTask *fldBattingSceneCreate(gfdTask *, fldListNode *)
-INCLUDE_ASM(subParticleSpawn); // void subParticleSpawn(__int64, int)
-INCLUDE_ASM(fldCameraUpdateSceneView); // void fldCameraUpdateSceneView(fldCameraView *)
-INCLUDE_ASM(subHandNodeUpdate); // __int64 subHandNodeUpdate(fldHandOwner *, fldHandPose *)
-INCLUDE_ASM(subOverlaySpriteUpdate); // void subOverlaySpriteUpdate(fldOverlayState *)
-INCLUDE_ASM(subTriangleLineHit); // __int64 subTriangleLineHit(fldTriangleSet *, float *, float *, float *, float *, bool *)
-INCLUDE_ASM(subSpriteInitAt); // __int64 subSpriteInitAt(sprWork_s *, int, float, float)
-INCLUDE_ASM(subSpriteInitQuad); // void subSpriteInitQuad(sprWork_s *, __int64, __int64, float *, float *, float *, float *, unsigned int, float)
-INCLUDE_ASM(fldFishingSpriteInitQuadColor); // void fldFishingSpriteInitQuadColor(sprWork_s *, __int64, float *, unsigned int)
-INCLUDE_ASM(sprMainInitSpriteQuad); // __int64 sprMainInitSpriteQuad(sprWork_s *, int, unsigned int, sprVec2 *, sprVec2 *, sprVec2 *, sprVec2 *, sprVec2 *, float, unsigned int, char, char, char)
-INCLUDE_ASM(fldFishingSpriteInitQuadScaled); // void fldFishingSpriteInitQuadScaled(sprWork_s *, int, float *, float)
-INCLUDE_ASM(fldFishingSpriteInitQuadPair); // void fldFishingSpriteInitQuadPair(sprWork_s *, int, unsigned int, float *, float *, unsigned int, float)
-INCLUDE_ASM(subSpriteInitQuadEx); // void subSpriteInitQuadEx(sprWork_s *, int, unsigned int, float *, float *, float *, float *, float *, float, unsigned int, char, char)
-INCLUDE_ASM(subRenderG4Scaled); // __int64 subRenderG4Scaled(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fldFishingQuadWipeRender); // double fldFishingQuadWipeRender(__int64 a1)
-INCLUDE_ASM(subFishingInit); // void subFishingInit(fldSelectHolder *)
-INCLUDE_ASM(subListViewInit); // unsigned int *subListViewInit(fldListState *, fldListSource *)
-INCLUDE_ASM(fldFishingTaskUpdate); // __int64 fldFishingTaskUpdate(gfdTask *)
-INCLUDE_ASM(fldFishingTaskDestroy); // _UNKNOWN **fldFishingTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldFishingSceneCreate); // gfdTask *fldFishingSceneCreate(gfdTask *, fldListNode *)
-INCLUDE_ASM(subGetTableField); // __int64 subGetTableField(int field, unsigned int id)
-INCLUDE_ASM(_ZN13fldFlagObjectD1Ev); // unsigned int *fldFlagObject::~fldFlagObject(fldFlagObject *)
-INCLUDE_ASM(_ZN13fldFlagObjectD0Ev); // __int64 fldFlagObject::~fldFlagObject(fldFlagObject *)
-INCLUDE_ASM(subGetDataTable); // __int64 subGetDataTable()
-INCLUDE_ASM(subGetWeatherIndex); // __int64 subGetWeatherIndex(__int64 a1)
-INCLUDE_ASM(fldFishingCheckEntryTypes); // bool fldFishingCheckEntryTypes(fldFishingSceneState *)
-INCLUDE_ASM(fldFishingFishInit); // void fldFishingFishInit(fldFishingSceneNode *, fldFishingSceneMesh *, int)
-INCLUDE_ASM(fldFishingFishSlotUpdate); // __int64 fldFishingFishSlotUpdate(fldFishingSceneNode *)
+INCLUDE_ASM(fldFishingSceneRelease);
+INCLUDE_ASM(fldBattingSceneCreate);
+INCLUDE_ASM(subParticleSpawn);
+INCLUDE_ASM(fldCameraUpdateSceneView);
+INCLUDE_ASM(subHandNodeUpdate);
+INCLUDE_ASM(subOverlaySpriteUpdate);
+INCLUDE_ASM(subTriangleLineHit);
+INCLUDE_ASM(subSpriteInitAt);
+INCLUDE_ASM(subSpriteInitQuad);
+INCLUDE_ASM(fldFishingSpriteInitQuadColor);
+INCLUDE_ASM(sprMainInitSpriteQuad);
+INCLUDE_ASM(fldFishingSpriteInitQuadScaled);
+INCLUDE_ASM(fldFishingSpriteInitQuadPair);
+INCLUDE_ASM(subSpriteInitQuadEx);
+INCLUDE_ASM(subRenderG4Scaled);
+INCLUDE_ASM(fldFishingQuadWipeRender);
+INCLUDE_ASM(subFishingInit);
+INCLUDE_ASM(subListViewInit);
+INCLUDE_ASM(fldFishingTaskUpdate);
+INCLUDE_ASM(fldFishingTaskDestroy);
+INCLUDE_ASM(fldFishingSceneCreate);
+INCLUDE_ASM(subGetTableField);
+INCLUDE_ASM(_ZN13fldFlagObjectD1Ev);
+INCLUDE_ASM(_ZN13fldFlagObjectD0Ev);
+INCLUDE_ASM(subGetDataTable);
+INCLUDE_ASM(subGetWeatherIndex);
+INCLUDE_ASM(fldFishingCheckEntryTypes);
+INCLUDE_ASM(fldFishingFishInit);
+INCLUDE_ASM(fldFishingFishSlotUpdate);

@@ -1,38 +1,38 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbRootHelp.h"
 
-INCLUDE_ASM(fclCmbRootSetInputLock); // __int64 fclCmbRootSetInputLock(gfdTask *, _QWORD)
-INCLUDE_ASM(fclCmbRootCopyStatus); // void fclCmbRootCopyStatus(__int64, fclCmbStatus *)
-INCLUDE_ASM(fclCmbRootQuery); // __int64 fclCmbRootQuery()
-INCLUDE_ASM(fclCmbRootSetFlag); // void fclCmbRootSetFlag(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbTaskStart); // __int64 fclCmbTaskStart(gfdTask *a1)
-INCLUDE_ASM(fclCmbSceneApply); // __int64 fclCmbSceneApply(gfdTask *)
-INCLUDE_ASM(fclCmbRootResumeAnim); // __int64 fclCmbRootResumeAnim()
-INCLUDE_ASM(fclCmbTestScriptStart); // __int64 fclCmbTestScriptStart(gfdTask *a1)
-INCLUDE_ASM(fclCmbRootCreateMenu); // void fclCmbRootCreateMenu(gfdTask **, int)
-INCLUDE_ASM(fclCmbRootMenuSyncUpdate); // __int64 fclCmbRootMenuSyncUpdate(__int64, fclCmbRootMenuSyncSlot *, int, int, int, int)
-INCLUDE_ASM(fclCmbRootSetMode); // __int64 fclCmbRootSetMode(gfdTask *a1, unsigned int a2)
-INCLUDE_ASM(fclCmbTalkUpdateWait); // float *fclCmbTalkUpdateWait(fclCmbTalkCtx *)
-INCLUDE_ASM(fclCmbTaskSetFlag); // __int64 fclCmbTaskSetFlag(gfdTask *result, char a2)
-INCLUDE_ASM(fclCmbRootSetHelpMessage); // __int64 fclCmbRootSetHelpMessage(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootSetHelpMessageFlag); // __int64 fclCmbRootSetHelpMessageFlag(gfdTask *a1, __int64 a2, char a3)
-INCLUDE_ASM(fclCmbRootSetHelpVisible); // __int64 fclCmbRootSetHelpVisible(gfdTask *result, char a2)
-INCLUDE_ASM(fclCmbRootSetHelpValue); // __int64 fclCmbRootSetHelpValue(gfdTask *result, int a2)
-INCLUDE_ASM(fclCmbSetButtonStateBit); // __int64 fclCmbSetButtonStateBit(gfdTask *result, char a2, char a3)
-INCLUDE_ASM(fclCmbRootSetCancelFlag); // __int64 fclCmbRootSetCancelFlag(gfdTask *result)
-INCLUDE_ASM(fclCmbTalkSetSprNo); // float *fclCmbTalkSetSprNo(fclCmbTalkSprCtx *, unsigned int)
-INCLUDE_ASM(fclCmbTaskSetTableNo); // __int64 fclCmbTaskSetTableNo(gfdTask *a1, int a2)
-INCLUDE_ASM(fclCmbTaskReset); // __int64 fclCmbTaskReset(gfdTask *a1)
-INCLUDE_ASM(fclKeyHelpGetSource); // sub_96D780_ret_t *fclKeyHelpGetSource(fclKeyHelpOwner *)
-INCLUDE_ASM(fclCmbTalkSetTimer); // __int64 fclCmbTalkSetTimer(gfdTask *, _QWORD, float)
-INCLUDE_ASM(fclCmbTalkSetTableNo); // __int64 fclCmbTalkSetTableNo(gfdTask *, _QWORD, _QWORD, float, float)
-INCLUDE_ASM(fclCmbRootSetInScene); // __int64 fclCmbRootSetInScene(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootSetMenuTableNoTime); // __int64 fclCmbRootSetMenuTableNoTime(gfdTask *a1, unsigned int a2, unsigned int a3, float a4)
-INCLUDE_ASM(fclCmbRootSetMenuTableNo); // __int64 fclCmbRootSetMenuTableNo(gfdTask *a1, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(fclCmbRootSetParam); // __int64 fclCmbRootSetParam(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclCmbRootUpdate); // __int64 fclCmbRootUpdate()
-INCLUDE_ASM(fclCmbRootUpdateIdleVoice); // void fclCmbRootUpdateIdleVoice()
-INCLUDE_ASM(fclCmbPlayVoice); // void fclCmbPlayVoice(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbGetSoundTime); // __int64 fclCmbGetSoundTime()
-INCLUDE_ASM(fclCmbStopSoundGroup2); // __int64 fclCmbStopSoundGroup2()
-INCLUDE_ASM(fclCmbResrcAnimSet); // __int64 fclCmbResrcAnimSet(_QWORD, _QWORD, fclResrcTranslate *, _QWORD, _VmathVector3 *, _VmathQuat *, long double, long double)
+INCLUDE_ASM(fclCmbRootSetInputLock);
+INCLUDE_ASM(fclCmbRootCopyStatus);
+INCLUDE_ASM(fclCmbRootQuery);
+INCLUDE_ASM(fclCmbRootSetFlag);
+INCLUDE_ASM(fclCmbTaskStart);
+INCLUDE_ASM(fclCmbSceneApply);
+INCLUDE_ASM(fclCmbRootResumeAnim);
+INCLUDE_ASM(fclCmbTestScriptStart);
+INCLUDE_ASM(fclCmbRootCreateMenu);
+INCLUDE_ASM(fclCmbRootMenuSyncUpdate);
+INCLUDE_ASM(fclCmbRootSetMode);
+INCLUDE_ASM(fclCmbTalkUpdateWait);
+INCLUDE_ASM(fclCmbTaskSetFlag);
+INCLUDE_ASM(fclCmbRootSetHelpMessage);
+INCLUDE_ASM(fclCmbRootSetHelpMessageFlag);
+INCLUDE_ASM(fclCmbRootSetHelpVisible);
+INCLUDE_ASM(fclCmbRootSetHelpValue);
+INCLUDE_ASM(fclCmbSetButtonStateBit);
+INCLUDE_ASM(fclCmbRootSetCancelFlag);
+INCLUDE_ASM(fclCmbTalkSetSprNo);
+INCLUDE_ASM(fclCmbTaskSetTableNo);
+INCLUDE_ASM(fclCmbTaskReset);
+INCLUDE_ASM(fclKeyHelpGetSource);
+INCLUDE_ASM(fclCmbTalkSetTimer);
+INCLUDE_ASM(fclCmbTalkSetTableNo);
+INCLUDE_ASM(fclCmbRootSetInScene);
+INCLUDE_ASM(fclCmbRootSetMenuTableNoTime);
+INCLUDE_ASM(fclCmbRootSetMenuTableNo);
+INCLUDE_ASM(fclCmbRootSetParam);
+INCLUDE_ASM(fclCmbRootUpdate);
+INCLUDE_ASM(fclCmbRootUpdateIdleVoice);
+INCLUDE_ASM(fclCmbPlayVoice);
+INCLUDE_ASM(fclCmbGetSoundTime);
+INCLUDE_ASM(fclCmbStopSoundGroup2);
+INCLUDE_ASM(fclCmbResrcAnimSet);

@@ -1,68 +1,68 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbRootSprite.h"
 
-INCLUDE_ASM(fclCmbRootDrawCpdMain); // __int64 fclCmbRootDrawCpdMain(__int64, fclCmbRootCpdWork *)
-INCLUDE_ASM(fclCmbCpdGetTask); // __int64 fclCmbCpdGetTask()
-INCLUDE_ASM(fclCmbCellDrawBackdrop); // void fclCmbCellDrawBackdrop(__int64 a1, float a2)
-INCLUDE_ASM(fclCmbRootDrawFadeRect); // void fclCmbRootDrawFadeRect(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootDrawStencilFadeRect); // __int64 fclCmbRootDrawStencilFadeRect(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootSetDrawState); // __int64 fclCmbRootSetDrawState(__int64 a1)
-INCLUDE_ASM(fclCmbRootSetStencil); // __int64 fclCmbRootSetStencil(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclCmbRootDisableStencil); // __int64 fclCmbRootDisableStencil(__int64 a1)
-INCLUDE_ASM(fclCmbCellSetCamera); // float fclCmbCellSetCamera(float *, float *, fclCmbCellCamera *, float, float, float)
-INCLUDE_ASM(fclCmbRotatePoint); // void fclCmbRotatePoint(float *, float *, float, float, float)
-INCLUDE_ASM(fclCmbDrawTextRotated); // __int64 fclCmbDrawTextRotated(__int64 a1, __int64 a2, float a3)
-INCLUDE_ASM(fclCmbDrawTextGetWidth); // __int64 fclCmbDrawTextGetWidth(unsigned int, char, char, char *, int, char, float, float, long double, float)
-INCLUDE_ASM(fclCmbCellEvalCurve); // void fclCmbCellEvalCurve(__int64, int, int, fclCmbVec3 *, long double)
-INCLUDE_ASM(fclCmbEplLoad); // gfdNode *fclCmbEplLoad(gfdEPL **a1, char *a2)
-INCLUDE_ASM(fclCmbEplCheckPrepared); // __int64 fclCmbEplCheckPrepared(gfdEPL **ppEpl)
-INCLUDE_ASM(fclCmbEplRelease); // __int64 fclCmbEplRelease(fclCmbRootDrawView *)
-INCLUDE_ASM(fclCmbCellSetNodeTransform); // __int64 fclCmbCellSetNodeTransform(_VmathVector3 *, _VmathVector3 *, _QWORD, fclCmbCellNode *)
-INCLUDE_ASM(fclCmbCellSetEplColor); // void fclCmbCellSetEplColor(gfdRGBA *result, gfdEPL **a2)
-INCLUDE_ASM(fclCmbEplSetVisible); // void fclCmbEplSetVisible(char visible, gfdEPLNode **ppEpl)
-INCLUDE_ASM(fclCmbDrawTextShadow); // utlListNodeWork_s *fclCmbDrawTextShadow(_DWORD, fclCmbRootPoint *, fclCmbRootPoint *, fclCmbRootPoint *, fclCmbRootPoint *, int, int, float, float, float, float, float, float)
-INCLUDE_ASM(j_gfdMemFree_4); // __int64 j_gfdMemFree_4(__int64 a1)
-INCLUDE_ASM(fclCmbLineListUpdate); // __int64 fclCmbLineListUpdate(float a1, float a2)
-INCLUDE_ASM(fclCmbRootFlushMaskList); // void fclCmbRootFlushMaskList(unsigned int a1, unsigned int a2, unsigned int a3, float a4)
-INCLUDE_ASM(fclCmbRootDrawMaskPolyList); // __int64 fclCmbRootDrawMaskPolyList(utlListWork_s *, _QWORD, _QWORD, _QWORD, float)
-INCLUDE_ASM(fclCmbRootFlushMaskListDefault); // void fclCmbRootFlushMaskListDefault(unsigned int a1, unsigned int a2, float a3)
-INCLUDE_ASM(fclCmbRootDrawQuadList); // void fclCmbRootDrawQuadList(float *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, unsigned int a7, float a8, float a9, float a10)
-INCLUDE_ASM(fclCmbRootMaskQuadListDraw); // void fclCmbRootMaskQuadListDraw(float *a1, int a2, int a3, float *a4, int a5, int a6, int a7, unsigned int a8, float a9, float a10, float a11, unsigned int prio)
-INCLUDE_ASM(fclCmbRectDraw); // void fclCmbRectDraw(int a1, int a2, int a3, int a4, char a5, unsigned int a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(fclCmbViewMatrixDecompose); // float *fclCmbViewMatrixDecompose(fclCmbViewMatrix *, fclCmbFadeParam *, fclCmbVec3 *)
-INCLUDE_ASM(fclCmbWorldToScreen); // void fclCmbWorldToScreen(fclCmbVec3 *, fclCmbVec3 *, fclCmbProjMatrix *, fclCmbScreenPos *, float)
-INCLUDE_ASM(gfdDrawQuad); // void gfdDrawQuad(gfdQuadArgs *args, int value, gfdTexture *texture, __int64 uvRect, char filter, unsigned int renderPrio)
-INCLUDE_ASM(sprMainInitSpriteFromTexture); // __int64 sprMainInitSpriteFromTexture(signed int, signed int, unsigned int, int, sprWork_s *, int, char, char, float, float, float, long double, unsigned int)
-INCLUDE_ASM(fclCmbSpriteReqUpdate); // void fclCmbSpriteReqUpdate()
-INCLUDE_ASM(fclCmbRootStateSetFlag); // void fclCmbRootStateSetFlag(fclCmbRootState *, int, char)
-INCLUDE_ASM(fclCmbRootMenuSetSyncParam); // void fclCmbRootMenuSetSyncParam(fclCmbRootMenuSync *, int, __int64, __int64)
-INCLUDE_ASM(fclCmbRootStartLoadTask); // void fclCmbRootStartLoadTask(fclCmbMuiLoadWork *, __int64 a2)
-INCLUDE_ASM(fclCmbMuiMeshLoadUpdate); // __int64 fclCmbMuiMeshLoadUpdate(gfdTask *a1)
-INCLUDE_ASM(fclCmbListCreate); // __int64 fclCmbListCreate()
-INCLUDE_ASM(fclCmbCellCreate); // __int64 fclCmbCellCreate(__int64 a1)
-INCLUDE_ASM(fclCmbRootCheckReady); // __int64 fclCmbRootCheckReady(fclCmbRootState *)
-INCLUDE_ASM(fclCmbRootReleaseResources); // void fclCmbRootReleaseResources(fclCmbRootState *)
-INCLUDE_ASM(fclListDestroy); // void fclListDestroy(utlListWork_s **a1)
-INCLUDE_ASM(fclCmbListPairDestroy); // void fclCmbListPairDestroy(fclCmbListPair *)
-INCLUDE_ASM(fclCmbRootCheckFadeEnd); // __int64 fclCmbRootCheckFadeEnd(fclCmbRootFadeWork *)
-INCLUDE_ASM(fclCmbParamSetValue); // bool fclCmbParamSetValue(fldCmbParam *, int, int, int)
-INCLUDE_ASM(fclCmbRootStartLists); // void fclCmbRootStartLists(fldCmbRootState *)
-INCLUDE_ASM(fclCmbListUpdate); // __int64 fclCmbListUpdate(__int64 a1)
-INCLUDE_ASM(fclWipeCreateFade); // void fclWipeCreateFade(int, int, char, utlListWork_s **, float, float, long double, long double)
-INCLUDE_ASM(fclUiListStartAll); // utlListNodeWork_s *fclUiListStartAll(utlListWork_s **a1)
-INCLUDE_ASM(fclCmbRootRequestAnim); // void fclCmbRootRequestAnim(fclCmbRootState *, int, int, float, float)
-INCLUDE_ASM(fclCmbRootCameraUpdate); // void fclCmbRootCameraUpdate(void *)
-INCLUDE_ASM(fclCameraUpdate); // void fclCameraUpdate(fclCameraSource *, char *, gfdScene *, char, fclCameraOut *, float)
-INCLUDE_ASM(fclCmbRootDrawScene); // void fclCmbRootDrawScene(int *, void *)
-INCLUDE_ASM(fclMeshFadeUpdate); // void fclMeshFadeUpdate(fclMeshFade *)
-INCLUDE_ASM(fclCmbRootUpdateModelMaterial); // void fclCmbRootUpdateModelMaterial(fclCmbRootModelWork *, fclCmbRootModelDrawWork *)
-INCLUDE_ASM(fclCmbRootDrawMenuMainSwapArgs); // __int64 fclCmbRootDrawMenuMainSwapArgs(gfdMesh *, __int64)
-INCLUDE_ASM(fclCmbFadeUpdate); // __int64 fclCmbFadeUpdate(fclFadeWork *, float)
-INCLUDE_ASM(fclMeshSetInScene); // void fclMeshSetInScene(fclMeshEntry *, char)
-INCLUDE_ASM(fclSpriteSetupDraw); // int *fclSpriteSetupDraw(unsigned int, fclCmbRootSpriteDrawParam *, sprWork_s *, int, int, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(fclSpriteDrawBlend); // __int64 fclSpriteDrawBlend(unsigned int a1, char a2, float *a3, sprWork_s *a4, int a5, int a6, unsigned int a7, long double a8, float a9, float a10, float a11, float a12, float a13, long double a14, long double a15, float a16, float a17)
-INCLUDE_ASM(fclCmbRootDrawSprite); // void fclCmbRootDrawSprite(unsigned int, char, long double, long double, long double, long double, float *, sprWork_s *, int, int, unsigned int)
-INCLUDE_ASM(fclCmbDrawSprite); // void fclCmbDrawSprite(unsigned int, char, long double, long double, long double, long double, long double, long double, float *, sprWork_s *, int, int, unsigned int)
-INCLUDE_ASM(fclSpriteDrawBlendArgs); // void fclSpriteDrawBlendArgs(unsigned int, char, long double, long double, long double, long double, long double, long double, float, float, float *, sprWork_s *, int, int, unsigned int)
-INCLUDE_ASM(fclSpriteDrawBlendThunk); // __int64 fclSpriteDrawBlendThunk(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, long double a8, long double a9, long double a10, long double a11, long double a12, long double a13, long double a14, long double a15, long double a16, long double a17)
-INCLUDE_ASM(fclSpriteDrawStencilMasked); // __int64 fclSpriteDrawStencilMasked(unsigned int a1, sprWork_s *a2, int a3, int a4, int a5, unsigned int a6, long double a7, long double a8, long double a9, float a10, float a11, float a12, float a13, float a14, float a15, float a16)
+INCLUDE_ASM(fclCmbRootDrawCpdMain);
+INCLUDE_ASM(fclCmbCpdGetTask);
+INCLUDE_ASM(fclCmbCellDrawBackdrop);
+INCLUDE_ASM(fclCmbRootDrawFadeRect);
+INCLUDE_ASM(fclCmbRootDrawStencilFadeRect);
+INCLUDE_ASM(fclCmbRootSetDrawState);
+INCLUDE_ASM(fclCmbRootSetStencil);
+INCLUDE_ASM(fclCmbRootDisableStencil);
+INCLUDE_ASM(fclCmbCellSetCamera);
+INCLUDE_ASM(fclCmbRotatePoint);
+INCLUDE_ASM(fclCmbDrawTextRotated);
+INCLUDE_ASM(fclCmbDrawTextGetWidth);
+INCLUDE_ASM(fclCmbCellEvalCurve);
+INCLUDE_ASM(fclCmbEplLoad);
+INCLUDE_ASM(fclCmbEplCheckPrepared);
+INCLUDE_ASM(fclCmbEplRelease);
+INCLUDE_ASM(fclCmbCellSetNodeTransform);
+INCLUDE_ASM(fclCmbCellSetEplColor);
+INCLUDE_ASM(fclCmbEplSetVisible);
+INCLUDE_ASM(fclCmbDrawTextShadow);
+INCLUDE_ASM(j_gfdMemFree_4);
+INCLUDE_ASM(fclCmbLineListUpdate);
+INCLUDE_ASM(fclCmbRootFlushMaskList);
+INCLUDE_ASM(fclCmbRootDrawMaskPolyList);
+INCLUDE_ASM(fclCmbRootFlushMaskListDefault);
+INCLUDE_ASM(fclCmbRootDrawQuadList);
+INCLUDE_ASM(fclCmbRootMaskQuadListDraw);
+INCLUDE_ASM(fclCmbRectDraw);
+INCLUDE_ASM(fclCmbViewMatrixDecompose);
+INCLUDE_ASM(fclCmbWorldToScreen);
+INCLUDE_ASM(gfdDrawQuad);
+INCLUDE_ASM(sprMainInitSpriteFromTexture);
+INCLUDE_ASM(fclCmbSpriteReqUpdate);
+INCLUDE_ASM(fclCmbRootStateSetFlag);
+INCLUDE_ASM(fclCmbRootMenuSetSyncParam);
+INCLUDE_ASM(fclCmbRootStartLoadTask);
+INCLUDE_ASM(fclCmbMuiMeshLoadUpdate);
+INCLUDE_ASM(fclCmbListCreate);
+INCLUDE_ASM(fclCmbCellCreate);
+INCLUDE_ASM(fclCmbRootCheckReady);
+INCLUDE_ASM(fclCmbRootReleaseResources);
+INCLUDE_ASM(fclListDestroy);
+INCLUDE_ASM(fclCmbListPairDestroy);
+INCLUDE_ASM(fclCmbRootCheckFadeEnd);
+INCLUDE_ASM(fclCmbParamSetValue);
+INCLUDE_ASM(fclCmbRootStartLists);
+INCLUDE_ASM(fclCmbListUpdate);
+INCLUDE_ASM(fclWipeCreateFade);
+INCLUDE_ASM(fclUiListStartAll);
+INCLUDE_ASM(fclCmbRootRequestAnim);
+INCLUDE_ASM(fclCmbRootCameraUpdate);
+INCLUDE_ASM(fclCameraUpdate);
+INCLUDE_ASM(fclCmbRootDrawScene);
+INCLUDE_ASM(fclMeshFadeUpdate);
+INCLUDE_ASM(fclCmbRootUpdateModelMaterial);
+INCLUDE_ASM(fclCmbRootDrawMenuMainSwapArgs);
+INCLUDE_ASM(fclCmbFadeUpdate);
+INCLUDE_ASM(fclMeshSetInScene);
+INCLUDE_ASM(fclSpriteSetupDraw);
+INCLUDE_ASM(fclSpriteDrawBlend);
+INCLUDE_ASM(fclCmbRootDrawSprite);
+INCLUDE_ASM(fclCmbDrawSprite);
+INCLUDE_ASM(fclSpriteDrawBlendArgs);
+INCLUDE_ASM(fclSpriteDrawBlendThunk);
+INCLUDE_ASM(fclSpriteDrawStencilMasked);

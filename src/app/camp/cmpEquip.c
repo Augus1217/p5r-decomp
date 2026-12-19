@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "app/camp/cmpEquip.h"
 
-INCLUDE_ASM(cmpEquipGetEquipID); // int cmpEquipGetEquipID(int id)
-INCLUDE_ASM(cmpInitCampEquip); // void cmpInitCampEquip(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpEquipCreateItemList); // void cmpEquipCreateItemList(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpEquipSyncOnce); // __int64 cmpEquipSyncOnce(cmpEquipSync *)
-INCLUDE_ASM(cmpEquipDrawBackPage); // void cmpEquipDrawBackPage(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpCampEquipDraw); // char cmpCampEquipDraw(cmpRootEquipPage *)
-INCLUDE_ASM(cmpEquipDrawPage); // void cmpEquipDrawPage(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpEquipDrawFrontPage); // void cmpEquipDrawFrontPage(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpEquipSetSlotValue); // __int64 cmpEquipSetSlotValue(void *, int slot, int)
-INCLUDE_ASM(cmpEquipTakeItemId); // datItemBag *cmpEquipTakeItemId(cmpEquipItemCursor *)
-INCLUDE_ASM(cmpEquipResetCursorState); // void cmpEquipResetCursorState(cmpEquipCursor *)
-INCLUDE_ASM(cmpEquipResetEquipState); // void cmpEquipResetEquipState(cmpEquipEquipState *)
-INCLUDE_ASM(cmpEquipChgActItemOk); // void cmpEquipChgActItemOk(cmpEquipActItemState *, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(cmpEquipArrangeInit); // void cmpEquipArrangeInit(cmpEquipArrange *)
-INCLUDE_ASM(cmpEquipArrangeRestart); // void cmpEquipArrangeRestart(cmpEquipArrange *)
-INCLUDE_ASM(cmpEquipUpdateGunCharge); // __int64 cmpEquipUpdateGunCharge(cmpEquipGun *)
-INCLUDE_ASM(cmpEquipChkEquipChange); // char cmpEquipChkEquipChange(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpUpdateForceCampEquip); // void cmpUpdateForceCampEquip(cmpEquipForceState *)
-INCLUDE_ASM(cmpAnimSyncCampEquip); // char cmpAnimSyncCampEquip(_cmp_equip_draw_type *cmpEquipDraw)
-INCLUDE_ASM(cmpDestroyCampEquip); // void cmpDestroyCampEquip(cmpEquipDestroyState *)
-INCLUDE_ASM(cmpEquipHandlesRelease); // unsigned int *cmpEquipHandlesRelease(cmpEquipHandles *)
-INCLUDE_ASM(cmpEquipHandlesDestroy); // unsigned int *cmpEquipHandlesDestroy(cmpEquipHandles *)
-INCLUDE_ASM(cmpEquipGetDataRef); // __int64 cmpEquipGetDataRef()
-INCLUDE_ASM(cmpEquipGetBackGroundData); // void cmpEquipGetBackGroundData(_cmp_equip_type *pEquip, gfdCommonVec2 *pPos, gfdCommonVec2 *pSize, float *pRot, unsigned __int8 *pAlpha)
-INCLUDE_ASM(cmpEquipGetPcListBGData); // void cmpEquipGetPcListBGData(cmpEquipPcListState *, float *a2, float *a3, float *a4, float *a5, _BYTE *a6, float *a7, char *a8, float *a9, float *a10)
-INCLUDE_ASM(cmpEquipGetDrawParams); // void cmpEquipGetDrawParams(cmpEquipPage *, float *, float *, _BYTE *)
-INCLUDE_ASM(cmpEquipDrawItemPanel); // void cmpEquipDrawItemPanel(unsigned int a1, _item_disp_type *a2, long double a3, float a4, long double a5, long double a6)
-INCLUDE_ASM(cmpEquipDrawEquip); // __int64 cmpEquipDrawEquip(unsigned __int16 a1, unsigned int a2, unsigned int a3, unsigned __int8 a4, __int16 a5, float a6, float a7, long double a8, long double a9)
-INCLUDE_ASM(cmpEquipAddAnimEntry); // void cmpEquipAddAnimEntry(cmpEquipDrawItem *, __int16, cmpEquipPanel *, float, float)
-INCLUDE_ASM(cmpEquipDrawItemHelp); // void cmpEquipDrawItemHelp(unsigned int, cmpEquipItemRow *, char, cmpEquipItemHelpState *, long double, long double)
-INCLUDE_ASM(cmpDrawCount); // float cmpDrawCount(unsigned __int8, unsigned __int16, sprWork_s *work, float, float)
+INCLUDE_ASM(cmpEquipGetEquipID);
+INCLUDE_ASM(cmpInitCampEquip);
+INCLUDE_ASM(cmpEquipCreateItemList);
+INCLUDE_ASM(cmpEquipSyncOnce);
+INCLUDE_ASM(cmpEquipDrawBackPage);
+INCLUDE_ASM(cmpCampEquipDraw);
+INCLUDE_ASM(cmpEquipDrawPage);
+INCLUDE_ASM(cmpEquipDrawFrontPage);
+INCLUDE_ASM(cmpEquipSetSlotValue);
+INCLUDE_ASM(cmpEquipTakeItemId);
+INCLUDE_ASM(cmpEquipResetCursorState);
+INCLUDE_ASM(cmpEquipResetEquipState);
+INCLUDE_ASM(cmpEquipChgActItemOk);
+INCLUDE_ASM(cmpEquipArrangeInit);
+INCLUDE_ASM(cmpEquipArrangeRestart);
+INCLUDE_ASM(cmpEquipUpdateGunCharge);
+INCLUDE_ASM(cmpEquipChkEquipChange);
+INCLUDE_ASM(cmpUpdateForceCampEquip);
+INCLUDE_ASM(cmpAnimSyncCampEquip);
+INCLUDE_ASM(cmpDestroyCampEquip);
+INCLUDE_ASM(cmpEquipHandlesRelease);
+INCLUDE_ASM(cmpEquipHandlesDestroy);
+INCLUDE_ASM(cmpEquipGetDataRef);
+INCLUDE_ASM(cmpEquipGetBackGroundData);
+INCLUDE_ASM(cmpEquipGetPcListBGData);
+INCLUDE_ASM(cmpEquipGetDrawParams);
+INCLUDE_ASM(cmpEquipDrawItemPanel);
+INCLUDE_ASM(cmpEquipDrawEquip);
+INCLUDE_ASM(cmpEquipAddAnimEntry);
+INCLUDE_ASM(cmpEquipDrawItemHelp);
+INCLUDE_ASM(cmpDrawCount);

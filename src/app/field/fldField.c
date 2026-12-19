@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/field/fldField.h"
 
-INCLUDE_ASM(fldFieldAddEnemyNode); // __int64 fldFieldAddEnemyNode(btlFieldObjectGame *this, fldUpdateFieldCtx *, fldUnitRef *)
-INCLUDE_ASM(fldFieldAddRandNode); // __int64 fldFieldAddRandNode(btlFieldObjectGame *this, fldSpawnCtx *)
-INCLUDE_ASM(fldFieldAddUniqueNode); // __int64 fldFieldAddUniqueNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldAddModeNode); // __int64 fldFieldAddModeNode(btlFieldProcOwner *, __int64, __int16)
-INCLUDE_ASM(fldFieldAddPairNode); // __int64 fldFieldAddPairNode(btlFieldProcOwner *, fldStepFieldCtx *)
-INCLUDE_ASM(fldFieldAddDuoNode); // __int64 fldFieldAddDuoNode(btlFieldProcOwner *, fldPhaseCtx *)
-INCLUDE_ASM(fldFieldAddOnceNode); // __int64 fldFieldAddOnceNode(btlFieldObjectGame *this, fldWaitCtx *)
-INCLUDE_ASM(fldFieldAddTripleNode); // __int64 fldFieldAddTripleNode(btlFieldProcOwner *, fldRouteCtx *)
-INCLUDE_ASM(fldFieldNewNode); // __int64 fldFieldNewNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldSelectFormation); // __int64 fldFieldSelectFormation(btlFieldObjectGame *this, btl::Package *, datUnit *)
-INCLUDE_ASM(fldFieldAddCoinNode); // __int64 fldFieldAddCoinNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldRunActions); // __int64 fldFieldRunActions(btlFieldObjectGame *this, fldActionCtx *, unsigned int, __int64, fldParticipant *)
-INCLUDE_ASM(fldFieldAddChoiceNode); // __int64 fldFieldAddChoiceNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldAddPickNode); // __int64 fldFieldAddPickNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldAddStepNode); // __int64 fldFieldAddStepNode(btlFieldProcOwner *)
-INCLUDE_ASM(fldFieldResetAddNode); // __int64 fldFieldResetAddNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldResetAddTripleNode); // __int64 fldFieldResetAddTripleNode(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldResetAddNodeSet); // __int64 fldFieldResetAddNodeSet(btlFieldObjectGame *this)
-INCLUDE_ASM(fldFieldResetAddNodeKind); // __int64 fldFieldResetAddNodeKind(btlFieldObjectGame *this)
+INCLUDE_ASM(fldFieldAddEnemyNode);
+INCLUDE_ASM(fldFieldAddRandNode);
+INCLUDE_ASM(fldFieldAddUniqueNode);
+INCLUDE_ASM(fldFieldAddModeNode);
+INCLUDE_ASM(fldFieldAddPairNode);
+INCLUDE_ASM(fldFieldAddDuoNode);
+INCLUDE_ASM(fldFieldAddOnceNode);
+INCLUDE_ASM(fldFieldAddTripleNode);
+INCLUDE_ASM(fldFieldNewNode);
+INCLUDE_ASM(fldFieldSelectFormation);
+INCLUDE_ASM(fldFieldAddCoinNode);
+INCLUDE_ASM(fldFieldRunActions);
+INCLUDE_ASM(fldFieldAddChoiceNode);
+INCLUDE_ASM(fldFieldAddPickNode);
+INCLUDE_ASM(fldFieldAddStepNode);
+INCLUDE_ASM(fldFieldResetAddNode);
+INCLUDE_ASM(fldFieldResetAddTripleNode);
+INCLUDE_ASM(fldFieldResetAddNodeSet);
+INCLUDE_ASM(fldFieldResetAddNodeKind);

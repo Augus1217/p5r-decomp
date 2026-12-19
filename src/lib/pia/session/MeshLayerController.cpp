@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/pia/session/MeshLayerController.h"
 
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerC2Ev); // void nn::pia::session::MeshLayerController::MeshLayerController(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController9MeshSetupEv); // nn::pia::Result nn::pia::session::MeshLayerController::MeshSetup(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController11MeshCleanupEv); // __int64 nn::pia::session::MeshLayerController::MeshCleanup(nn::pia::session::MeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7StartupERKNS1_7Session14StartupSettingE); // nn::pia::Result nn::pia::session::MeshLayerController::Startup(nn::pia::session::MeshLayerController *this, nn::pia::session::Session::StartupSetting *)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7CleanupEv); // __int64 nn::pia::session::MeshLayerController::Cleanup(nn::pia::session::MeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController12SetLeaveFlagEv); // __int64 nn::pia::session::MeshLayerController::SetLeaveFlag(nn::pia::session::MeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18IsAllStationJoinedEj); // __int64 nn::pia::session::MeshLayerController::IsAllStationJoined(nn::pia::session::MeshLayerController *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController5TraceEm); // void nn::pia::session::MeshLayerController::Trace(nn::pia::session::MeshLayerController *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD2Ev); // void nn::pia::session::MeshLayerController::~MeshLayerController(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD0Ev); // void nn::pia::session::MeshLayerController::~MeshLayerController(nn::pia::session::MeshLayerController *this)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController32GetMatchmakeSessionTotalStationsEv); // __int64 nn::pia::session::MeshLayerController::GetMatchmakeSessionTotalStations(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController36GetMatchmakeSessionTotalParticipantsEv); // __int64 nn::pia::session::MeshLayerController::GetMatchmakeSessionTotalParticipants(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18GetProtocolVersionEv); // __int64 nn::pia::session::MeshLayerController::GetProtocolVersion()
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController22IsJoinedUnknownSessionEjj); // __int64 nn::pia::session::MeshLayerController::IsJoinedUnknownSession(nn::pia::session::MeshLayerController *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session7Session5SetupEv); // nn::pia::Result nn::pia::session::Session::Setup(_QWORD *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh8ShutdownEv); // nn::pia::mesh::Mesh *nn::pia::mesh::Mesh::Shutdown()
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerC1Ev); // void *nn::pia::session::MeshLayerController::MeshLayerController(__int64)
-INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol7CleanupEv); // nn::pia::session::SessionProtocol *nn::pia::session::SessionProtocol::Cleanup(__int64)
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerC2Ev);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController9MeshSetupEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController11MeshCleanupEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7StartupERKNS1_7Session14StartupSettingE);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController12SetLeaveFlagEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18IsAllStationJoinedEj);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController5TraceEm);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD2Ev);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerD0Ev);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController32GetMatchmakeSessionTotalStationsEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController36GetMatchmakeSessionTotalParticipantsEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18GetProtocolVersionEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController22IsJoinedUnknownSessionEjj);
+INCLUDE_ASM(_ZN2nn3pia7session7Session5SetupEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh8ShutdownEv);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerControllerC1Ev);
+INCLUDE_ASM(_ZN2nn3pia7session15SessionProtocol7CleanupEv);

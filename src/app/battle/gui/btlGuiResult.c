@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiResult.h"
 
-INCLUDE_ASM(btlGuiGetSpriteTexHeight); // float btlGuiGetSpriteTexHeight(__int64, btlAuthenticCommandDrawState *, int)
-INCLUDE_ASM(btlGuiDrawResultPanel); // void btlGuiDrawResultPanel(btlAuthenticCommandDraw *, __int64, int, unsigned int, unsigned int, float *, long double, __int64, char, long double)
-INCLUDE_ASM(btlGuiDrawResultSprite); // void btlGuiDrawResultSprite(__int64, btlAuthenticCommandDrawState *, int, int, int, int, int, int, float, float, float, float, float *)
-INCLUDE_ASM(btlGuiSystemBgmAlloc); // __int64 btlGuiSystemBgmAlloc(btlGuiSystemBgmState *, int, int, float)
-INCLUDE_ASM(btlGuiListClear); // __int64 btlGuiListClear(btlGuiList *)
-INCLUDE_ASM(btlGuiAuthenticCommandDrawBackdrop); // void btlGuiAuthenticCommandDrawBackdrop(__int64 a1, __int64 a2)
-INCLUDE_ASM(btlGuiAuthenticCommandDrawSprite); // void btlGuiAuthenticCommandDrawSprite(long double, long double, long double, __int64, btlAuthenticCommandDrawState *, unsigned int, float *, unsigned int, char)
-INCLUDE_ASM(btlGuiGetResultMessage); // __int64 btlGuiGetResultMessage(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(btlGuiDrawRotatedQuad); // void btlGuiDrawRotatedQuad(__int64, unsigned int, btlPointF *, btlPointF *, gfdRGBA *, float)
-INCLUDE_ASM(btlSpawnEffectNode); // void btlSpawnEffectNode(btlEffectSlot *, btlEffectParam *)
-INCLUDE_ASM(btlGuiDrawResultIcon); // void btlGuiDrawResultIcon(long double, float, __int64, btlAuthenticCommandDrawState *, float *, int)
-INCLUDE_ASM(btlGuiAuthenticCommandDrawNumberAt); // __int64 btlGuiAuthenticCommandDrawNumberAt(__int64, __int64, btlPointF *, int, long double, long double)
-INCLUDE_ASM(btlGuiBuildSpriteQuad); // void btlGuiBuildSpriteQuad(btlSpriteQuad *, sprWork_s *, int, float *, gfdRGBA *, float, float)
-INCLUDE_ASM(btlRemoveSceneNode); // __int64 btlRemoveSceneNode(btlGuiChallengeResult *)
-INCLUDE_ASM(btlStartChallengeRound); // __int64 btlStartChallengeRound(btlGuiChallengeResultEffect *)
-INCLUDE_ASM(_ZN3btl12guiChallenge6UpdateEPNS_7PackageE); // void btl::guiChallenge::Update(btl::guiChallenge *this)
-INCLUDE_ASM(_ZN12btlItemGroupD0Ev); // void btlItemGroup::~btlItemGroup(btlItemGroup *this)
-INCLUDE_ASM(_ZN12btlItemGroup7NewItemElll); // __int64 btlItemGroup::NewItem(btlItemGroup *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN12btlItemGroup10DeleteItemEPv); // void btlItemGroup::DeleteItem(btlItemGroup *this, __int64 a2)
-INCLUDE_ASM(_ZN11btlItemPoolD0Ev); // void btlItemPool::~btlItemPool(btlItemPool *this)
-INCLUDE_ASM(_ZN11btlItemPool7NewItemElll); // __int64 btlItemPool::NewItem(btlItemPool *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN11btlItemPool10DeleteItemEPv); // void btlItemPool::DeleteItem(btlItemPool *this, __int64 a2)
+INCLUDE_ASM(btlGuiGetSpriteTexHeight);
+INCLUDE_ASM(btlGuiDrawResultPanel);
+INCLUDE_ASM(btlGuiDrawResultSprite);
+INCLUDE_ASM(btlGuiSystemBgmAlloc);
+INCLUDE_ASM(btlGuiListClear);
+INCLUDE_ASM(btlGuiAuthenticCommandDrawBackdrop);
+INCLUDE_ASM(btlGuiAuthenticCommandDrawSprite);
+INCLUDE_ASM(btlGuiGetResultMessage);
+INCLUDE_ASM(btlGuiDrawRotatedQuad);
+INCLUDE_ASM(btlSpawnEffectNode);
+INCLUDE_ASM(btlGuiDrawResultIcon);
+INCLUDE_ASM(btlGuiAuthenticCommandDrawNumberAt);
+INCLUDE_ASM(btlGuiBuildSpriteQuad);
+INCLUDE_ASM(btlRemoveSceneNode);
+INCLUDE_ASM(btlStartChallengeRound);
+INCLUDE_ASM(_ZN3btl12guiChallenge6UpdateEPNS_7PackageE);
+INCLUDE_ASM(_ZN12btlItemGroupD0Ev);
+INCLUDE_ASM(_ZN12btlItemGroup7NewItemElll);
+INCLUDE_ASM(_ZN12btlItemGroup10DeleteItemEPv);
+INCLUDE_ASM(_ZN11btlItemPoolD0Ev);
+INCLUDE_ASM(_ZN11btlItemPool7NewItemElll);
+INCLUDE_ASM(_ZN11btlItemPool10DeleteItemEPv);

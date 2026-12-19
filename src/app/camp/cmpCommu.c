@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/camp/cmpCommu.h"
 
-INCLUDE_ASM(cmpCampCommuDrawLineup); // void cmpCampCommuDrawLineup(void *pData)
-INCLUDE_ASM(cmpCommuWorkInit); // __int64 cmpCommuWorkInit(cmpCommuDrawWork *)
-INCLUDE_ASM(cmpCommuInitSpark); // void cmpCommuInitSpark(cmpCommuSpark *)
-INCLUDE_ASM(cmpChgActionCampCommu); // char cmpChgActionCampCommu(_cmp_commu_draw_type *cmpCommuDraw, int Action)
-INCLUDE_ASM(cmpCommuSetCursorIndex); // __int64 cmpCommuSetCursorIndex(cmpCommuCursorWork *, int, unsigned int)
-INCLUDE_ASM(cmpCommuQuestWorkSetEffect); // void cmpCommuQuestWorkSetEffect(cmpCommuQuestWork *, char)
-INCLUDE_ASM(cmpCommuResetEntryA); // __int64 cmpCommuResetEntryA(cmpCommuEntry *)
-INCLUDE_ASM(cmpCommuResetEntryB); // __int64 cmpCommuResetEntryB(cmpCommuEntry *)
-INCLUDE_ASM(cmpCommuUpdateQuestSlot); // __int64 cmpCommuUpdateQuestSlot(cmpCommuQuestSel *)
-INCLUDE_ASM(cmpCommuTryLatch); // __int64 cmpCommuTryLatch(cmpCommuLatch *)
-INCLUDE_ASM(cmpUpdateForceCampCommu); // void cmpUpdateForceCampCommu(cmpForceCampCommuWork *)
-INCLUDE_ASM(cmpAnimSyncCampCommu); // char cmpAnimSyncCampCommu(_cmp_commu_draw_type *cmpCommuDraw)
-INCLUDE_ASM(cmpDestroyCampCommu); // void cmpDestroyCampCommu(cmpCommuWork *)
-INCLUDE_ASM(cmpMiscClearMarkedQuests); // void cmpMiscClearMarkedQuests(cmpMiscQuestClear *)
-INCLUDE_ASM(cmpCommuOpenQuestList); // void cmpCommuOpenQuestList(__int64 a1)
-INCLUDE_ASM(cmpQuestListTaskUpdate); // __int64 cmpQuestListTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpMiscTaskDestroy); // void **cmpMiscTaskDestroy(gfdTask *)
+INCLUDE_ASM(cmpCampCommuDrawLineup);
+INCLUDE_ASM(cmpCommuWorkInit);
+INCLUDE_ASM(cmpCommuInitSpark);
+INCLUDE_ASM(cmpChgActionCampCommu);
+INCLUDE_ASM(cmpCommuSetCursorIndex);
+INCLUDE_ASM(cmpCommuQuestWorkSetEffect);
+INCLUDE_ASM(cmpCommuResetEntryA);
+INCLUDE_ASM(cmpCommuResetEntryB);
+INCLUDE_ASM(cmpCommuUpdateQuestSlot);
+INCLUDE_ASM(cmpCommuTryLatch);
+INCLUDE_ASM(cmpUpdateForceCampCommu);
+INCLUDE_ASM(cmpAnimSyncCampCommu);
+INCLUDE_ASM(cmpDestroyCampCommu);
+INCLUDE_ASM(cmpMiscClearMarkedQuests);
+INCLUDE_ASM(cmpCommuOpenQuestList);
+INCLUDE_ASM(cmpQuestListTaskUpdate);
+INCLUDE_ASM(cmpMiscTaskDestroy);

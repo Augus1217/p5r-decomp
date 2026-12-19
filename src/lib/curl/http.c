@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "lib/curl/http.h"
 
-INCLUDE_ASM(Curl_http); // int Curl_http(connectdata *, bool *)
-INCLUDE_ASM(Curl_http_done); // int Curl_http_done(struct connectdata *, int, bool)
-INCLUDE_ASM(Curl_http_connect); // int Curl_http_connect(struct connectdata *, bool *)
-INCLUDE_ASM(http_getsock_do); // int http_getsock_do(struct connectdata *, int *, int)
-INCLUDE_ASM(https_connecting); // int https_connecting(struct connectdata *, bool *)
-INCLUDE_ASM(Curl_http_noop); // __int64 Curl_http_noop(struct connectdata *conn)
-INCLUDE_ASM(Curl_checkProxyheaders); // char *Curl_checkProxyheaders(connectdata *, char *)
-INCLUDE_ASM(Curl_copy_header_value); // char *Curl_copy_header_value(char *)
-INCLUDE_ASM(Curl_http_auth_act); // int Curl_http_auth_act(connectdata *)
-INCLUDE_ASM(pickoneauth); // __int64 pickoneauth(_QWORD *a1, __int64 a2)
-INCLUDE_ASM(http_perhapsrewind); // __int64 http_perhapsrewind(struct connectdata *conn, __int64 data, const char *reason)
-INCLUDE_ASM(http_should_fail); // __int64 http_should_fail(struct connectdata *conn)
-INCLUDE_ASM(Curl_http_output_auth); // int Curl_http_output_auth(connectdata *, char *, char *, bool)
-INCLUDE_ASM(output_auth_headers); // int output_auth_headers(struct connectdata *, struct auth *, const char *, const char *, bool)
-INCLUDE_ASM(Curl_http_input_auth); // int Curl_http_input_auth(connectdata *, bool, char *)
-INCLUDE_ASM(Curl_add_buffer_init); // struct Curl_send_buffer *Curl_add_buffer_init()
-INCLUDE_ASM(Curl_add_buffer_free); // void Curl_add_buffer_free(void ***a1)
-INCLUDE_ASM(Curl_add_buffer_send); // int Curl_add_buffer_send(Curl_send_buffer *, connectdata *, __int64 *, unsigned __int64, int)
-INCLUDE_ASM(readmoredata); // unsigned __int64 readmoredata(char *, unsigned __int64, unsigned __int64, void *)
-INCLUDE_ASM(Curl_add_bufferf); // __int64 Curl_add_bufferf(Curl_send_buffer *a1, char *a2, ...)
-INCLUDE_ASM(Curl_add_buffer); // int Curl_add_buffer(Curl_send_buffer *, void *, unsigned __int64)
-INCLUDE_ASM(Curl_compareheader); // bool Curl_compareheader(char *, char *, char *)
-INCLUDE_ASM(Curl_http_compile_trailers); // __int64 Curl_http_compile_trailers(__int64, __int64, struct Curl_easy *)
-INCLUDE_ASM(Curl_add_custom_headers); // int Curl_add_custom_headers(connectdata *, bool, Curl_send_buffer *)
-INCLUDE_ASM(Curl_add_timecondition); // int Curl_add_timecondition(struct Curl_easy *, struct Curl_send_buffer *)
-INCLUDE_ASM(expect100); // __int64 expect100(struct connectdata *conn, __int64 data, __int64 req)
-INCLUDE_ASM(Curl_http_readwrite_headers); // int Curl_http_readwrite_headers(struct Curl_easy *, struct connectdata *, __int64 *, bool *)
-INCLUDE_ASM(header_append); // __int64 header_append(struct Curl_easy *data, struct SingleRequest *k, size_t length)
-INCLUDE_ASM(checkprotoprefix); // __int64 checkprotoprefix(struct Curl_easy *data, struct connectdata *conn, const char *s)
+INCLUDE_ASM(Curl_http);
+INCLUDE_ASM(Curl_http_done);
+INCLUDE_ASM(Curl_http_connect);
+INCLUDE_ASM(http_getsock_do);
+INCLUDE_ASM(https_connecting);
+INCLUDE_ASM(Curl_http_noop);
+INCLUDE_ASM(Curl_checkProxyheaders);
+INCLUDE_ASM(Curl_copy_header_value);
+INCLUDE_ASM(Curl_http_auth_act);
+INCLUDE_ASM(pickoneauth);
+INCLUDE_ASM(http_perhapsrewind);
+INCLUDE_ASM(http_should_fail);
+INCLUDE_ASM(Curl_http_output_auth);
+INCLUDE_ASM(output_auth_headers);
+INCLUDE_ASM(Curl_http_input_auth);
+INCLUDE_ASM(Curl_add_buffer_init);
+INCLUDE_ASM(Curl_add_buffer_free);
+INCLUDE_ASM(Curl_add_buffer_send);
+INCLUDE_ASM(readmoredata);
+INCLUDE_ASM(Curl_add_bufferf);
+INCLUDE_ASM(Curl_add_buffer);
+INCLUDE_ASM(Curl_compareheader);
+INCLUDE_ASM(Curl_http_compile_trailers);
+INCLUDE_ASM(Curl_add_custom_headers);
+INCLUDE_ASM(Curl_add_timecondition);
+INCLUDE_ASM(expect100);
+INCLUDE_ASM(Curl_http_readwrite_headers);
+INCLUDE_ASM(header_append);
+INCLUDE_ASM(checkprotoprefix);

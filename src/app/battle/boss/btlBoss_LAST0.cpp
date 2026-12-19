@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_LAST0.h"
 
-INCLUDE_ASM(_ZN3btl4boss5LAST010InitializeEP27btlBossLast0InitPackage_tag); // void btl::boss::LAST0::Initialize(btl::boss::LAST0 *this, btlBossLast0InitPackage *)
-INCLUDE_ASM(_ZN3btl4boss5LAST014PhaseBeginningEP28btlBossLast0PhasePackage_tag); // void btl::boss::LAST0::PhaseBeginning(btl::boss::LAST0 *this, btlBossLast0PhasePackage *)
-INCLUDE_ASM(_ZN3btl4boss5LAST013ActionPrepareElP21btlBossActionData_tag); // void btl::boss::LAST0::ActionPrepare(btl::boss::LAST0 *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss5LAST031IsChangeSkillExtensionAnimationElP34btlBossLast0IsChangeAnimAction_tagt); // bool btl::boss::LAST0::IsChangeSkillExtensionAnimation(btl::boss::LAST0 *this, __int64, btlBossLast0IsChangeAnimAction *, unsigned __int16)
-INCLUDE_ASM(_ZN3btl4boss5LAST038IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagj); // __int64 btl::boss::LAST0::IsSwitchToChantSkillExtensionAnimation(btl::boss::LAST0 *this, __int64, btlAISelectAnchor *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss5LAST029ChangeSkillExtensionAnimationElP32btlBossLast0ChangeAnimAction_tags); // void btl::boss::LAST0::ChangeSkillExtensionAnimation(btl::boss::LAST0 *this, __int64, btlBossLast0ChangeAnimAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss5LAST018GetSkillShotTimingElP32btlBossLast0ShotTimingAction_tags); // float btl::boss::LAST0::GetSkillShotTiming(btl::boss::LAST0 *this, __int64, btlBossLast0ShotTimingAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss5LAST015GetCameraBoundsEP22btlBossLast0Bounds_tag); // __int64 btl::boss::LAST0::GetCameraBounds(btl::boss::LAST0 *this, btlBossLast0Bounds *out)
-INCLUDE_ASM(_ZN3btl4boss5LAST013GetEnemyScaleEP28btlBossLast0TargetSphere_tagP27btlBossLast0TargetQuery_tag); // __int64 btl::boss::LAST0::GetEnemyScale(btl::boss::LAST0 *this, btlBossLast0TargetSphere *out, btlBossLast0TargetQuery *query)
-INCLUDE_ASM(_ZN3btl4boss5LAST011GetBossFlagEv); // __int64 btl::boss::LAST0::GetBossFlag(btl::boss::LAST0 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST015CalculateCameraEPvP29btlBossLast0CameraPackage_tagif); // __int64 btl::boss::LAST0::CalculateCamera(btl::boss::LAST0 *this, void *pkg, btlBossLast0CameraPackage *camera, int mode, float delta)
-INCLUDE_ASM(_ZN3btl4boss5LAST013ActionAIStartEPNS_7PackageEP24btlBossActionContext_tag); // __int64 btl::boss::LAST0::ActionAIStart(_BYTE *, btl::Package *, btlBossActionContext *)
-INCLUDE_ASM(_ZN3btl4boss5LAST014ActionDispatchEPNS_7PackageEP30btlBossLast0DispatchAction_tag); // __int64 btl::boss::LAST0::ActionDispatch(btl::boss::LAST0 *this, btl::Package *, btlBossLast0DispatchAction *)
-INCLUDE_ASM(_ZN3btl4boss5LAST013ActionEndTurnEPNS_7PackageE); // __int64 btl::boss::LAST0::ActionEndTurn(__int64 result, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss5LAST06UpdateEP23btlBossSkillPackage_taglP22btlBossActUnitPair_tagli); // void btl::boss::LAST0::Update(btl::boss::LAST0 *this, btlBossSkillPackage *, __int64, btlBossActUnitPair *, __int64, int)
-INCLUDE_ASM(_ZN3btl4boss5LAST018SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag); // datIsEnemy_ret_t *btl::boss::LAST0::SetSkillLastAffect(btl::boss::LAST0 *this, btlBossLastAffectPackage *, btlBossOrder *, __int64 a4, __int16 a5)
-INCLUDE_ASM(_ZN3btl4boss5LAST014IsCutinAllowedEv); // bool btl::boss::LAST0::IsCutinAllowed(btl::boss::LAST0 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST011IsFlagUnsetEP12btlActor_tag); // bool btl::boss::LAST0::IsFlagUnset(btl::boss::LAST0 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST022PlayInfoSupportCommandEP22btlBossInfoPackage_tagP22btlBossInfoRequest_tag); // __int64 btl::boss::LAST0::PlayInfoSupportCommand(btl::boss::LAST0 *this, btlBossInfoPackage *, btlBossInfoRequest *)
-INCLUDE_ASM(_ZN3btl4boss5LAST016IsPlayerUnitPairEP21btlBossActionData_tagS3_); // __int64 btl::boss::LAST0::IsPlayerUnitPair(btl::boss::LAST0 *this, btlBossActionData *, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss5LAST014CreateCutsceneEP23btlBossEventPackage_tag); // void btl::boss::LAST0::CreateCutscene(btl::boss::LAST0 *this, btlBossEventPackage *pPackage)
-INCLUDE_ASM(_ZN3btl4boss5LAST0D1Ev); // btlClass18D1210Object *btl::boss::LAST0::~LAST0(btlClass18D1210Object *result)
-INCLUDE_ASM(_ZN3btl4boss5LAST0D0Ev); // __int64 btl::boss::LAST0::~LAST0(__int64 a1)
+INCLUDE_ASM(_ZN3btl4boss5LAST010InitializeEP27btlBossLast0InitPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST014PhaseBeginningEP28btlBossLast0PhasePackage_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST013ActionPrepareElP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST031IsChangeSkillExtensionAnimationElP34btlBossLast0IsChangeAnimAction_tagt);
+INCLUDE_ASM(_ZN3btl4boss5LAST038IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagj);
+INCLUDE_ASM(_ZN3btl4boss5LAST029ChangeSkillExtensionAnimationElP32btlBossLast0ChangeAnimAction_tags);
+INCLUDE_ASM(_ZN3btl4boss5LAST018GetSkillShotTimingElP32btlBossLast0ShotTimingAction_tags);
+INCLUDE_ASM(_ZN3btl4boss5LAST015GetCameraBoundsEP22btlBossLast0Bounds_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST013GetEnemyScaleEP28btlBossLast0TargetSphere_tagP27btlBossLast0TargetQuery_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST011GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST015CalculateCameraEPvP29btlBossLast0CameraPackage_tagif);
+INCLUDE_ASM(_ZN3btl4boss5LAST013ActionAIStartEPNS_7PackageEP24btlBossActionContext_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST014ActionDispatchEPNS_7PackageEP30btlBossLast0DispatchAction_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST013ActionEndTurnEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss5LAST06UpdateEP23btlBossSkillPackage_taglP22btlBossActUnitPair_tagli);
+INCLUDE_ASM(_ZN3btl4boss5LAST018SetSkillLastAffectEPNS_7PackageEPNS_6ActionEPK20datSkillEfficacy_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST014IsCutinAllowedEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST011IsFlagUnsetEP12btlActor_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST022PlayInfoSupportCommandEP22btlBossInfoPackage_tagP22btlBossInfoRequest_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST016IsPlayerUnitPairEP21btlBossActionData_tagS3_);
+INCLUDE_ASM(_ZN3btl4boss5LAST014CreateCutsceneEP23btlBossEventPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST0D1Ev);
+INCLUDE_ASM(_ZN3btl4boss5LAST0D0Ev);

@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/pia/transport/PacketWriter.h"
 
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager12SendDispatchElljl); // __int64 nn::pia::mesh::MeshStationManager::SendDispatch(__int64, __int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport7Station4SendElljl); // __int64 nn::pia::transport::Station::Send(nn::pia::transport::Station *this, __int64 a2, __int64 a3, unsigned int a4, __int64 a5)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager13CanSendToMaskElPKvll); // __int64 nn::pia::mesh::MeshStationManager::CanSendToMask(__int64, __int64, const void *, __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport7Station13SendBroadcastEljl); // __int64 nn::pia::transport::Station::SendBroadcast(nn::pia::transport::Station *this, __int64 a2, unsigned int a3, __int64 a4)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager10SendDirectElhjl); // __int64 nn::pia::mesh::MeshStationManager::SendDirect(__int64, __int64, unsigned __int8, unsigned int, __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager13SendToAddressEjlPi); // __int64 nn::pia::mesh::MeshStationManager::SendToAddress(__int64, unsigned int, __int64, int *)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter22WriteMessageToStationsEijjjPh); // __int64 nn::pia::transport::PacketWriter::WriteMessageToStations(__int64, int, unsigned int, unsigned int, unsigned int, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager9BroadcastEljl); // __int64 nn::pia::mesh::MeshStationManager::Broadcast(__int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter17WriteMessageToAllEjjjPh); // __int64 nn::pia::transport::PacketWriter::WriteMessageToAll(__int64, unsigned int, unsigned int, unsigned int, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager14SendDirectMaskElijPh); // __int64 nn::pia::mesh::MeshStationManager::SendDirectMask(__int64, __int64, int, unsigned int, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia9transport7Station4BindEPjlll); // __int64 nn::pia::transport::Station::Bind(__int64, _DWORD *, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager14CheckStationIdEl); // nn::pia::Result nn::pia::mesh::MeshStationManager::CheckStationId(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh16MeshPacketWriter9SyncStateEv); // __int64 nn::pia::mesh::MeshPacketWriter::SyncState(nn::pia::mesh::MeshPacketWriter *this)
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetStationEntryEl); // __int64 nn::pia::transport::Transport::GetStationEntry(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetStationFlagsEl); // __int64 nn::pia::transport::Transport::GetStationFlags(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_3); // void _ZN2nn3pia6common4NoOpEv_3()
-INCLUDE_ASM(_ZN2nn3pia6common15MakeErrorResultEv); // nn::pia::Result nn::pia::common::MakeErrorResult()
-INCLUDE_ASM(_ZN2nn3pia9transport24NetworkEmulationProtocolC1Ev); // void nn::pia::transport::NetworkEmulationProtocol::NetworkEmulationProtocol(nn::pia::transport::NetworkEmulationProtocol *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager12SendDispatchElljl);
+INCLUDE_ASM(_ZN2nn3pia9transport7Station4SendElljl);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager13CanSendToMaskElPKvll);
+INCLUDE_ASM(_ZN2nn3pia9transport7Station13SendBroadcastEljl);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager10SendDirectElhjl);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager13SendToAddressEjlPi);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter22WriteMessageToStationsEijjjPh);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager9BroadcastEljl);
+INCLUDE_ASM(_ZN2nn3pia9transport12PacketWriter17WriteMessageToAllEjjjPh);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager14SendDirectMaskElijPh);
+INCLUDE_ASM(_ZN2nn3pia9transport7Station4BindEPjlll);
+INCLUDE_ASM(_ZN2nn3pia4mesh18MeshStationManager14CheckStationIdEl);
+INCLUDE_ASM(_ZN2nn3pia4mesh16MeshPacketWriter9SyncStateEv);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetStationEntryEl);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport15GetStationFlagsEl);
+INCLUDE_ASM(_ZN2nn3pia6common4NoOpEv_3);
+INCLUDE_ASM(_ZN2nn3pia6common15MakeErrorResultEv);
+INCLUDE_ASM(_ZN2nn3pia9transport24NetworkEmulationProtocolC1Ev);

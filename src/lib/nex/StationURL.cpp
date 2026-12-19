@@ -1,42 +1,42 @@
 #include "include_asm.h"
 #include "lib/nex/StationURL.h"
 
-INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetAddressEv); // void __usercall nn::nex::StationURL::GetAddress(void *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL14SetPrincipalIDEm); // void nn::nex::StationURL::SetPrincipalID(nn::nex::StationURL *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex10StationURLC1Ev); // void nn::nex::StationURL::StationURL(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL6SetURLEPKc); // void nn::nex::StationURL::SetURL(nn::nex::StationURL *, char *)
-INCLUDE_ASM(_ZN2nn3nex10StationURLC1EPKc); // void nn::nex::StationURL::StationURL(nn::nex::StationURL *this, const char *url)
-INCLUDE_ASM(_ZN2nn3nex10StationURLC1ERKS1_); // void nn::nex::StationURL::StationURL(nn::nex::StationURL *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL8CopyFromEl); // void nn::nex::StationURL::CopyFrom(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN2nn3nex10StationURLD1Ev); // void nn::nex::StationURL::~StationURL(nn::nex::StationURL *this)
-INCLUDE_ASM(_ZN2nn3nex10StationURLD0Ev); // void nn::nex::StationURL::~StationURL(nn::nex::StationURL *this)
-INCLUDE_ASM(_ZN2nn3nex10StationURL5ParseEv); // void nn::nex::StationURL::Parse(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL6FormatEv); // _QWORD nn::nex::StationURL::Format(nn::nex::StationURL *this)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetURLTypeEv); // __int64 nn::nex::StationURL::GetURLType(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL10SetAddressEPKc); // __int64 nn::nex::StationURL::SetAddress(nn::nex::StationURL *this, char *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL13SetParamValueEPKcm); // nn::nex::qResult nn::nex::StationURL::SetParamValue(nn::nex::StationURL *this, char *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetParamValueEPKcm); // __int64 nn::nex::StationURL::GetParamValue(nn::nex::StationURL *this, char *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetStreamTypeEv); // __int64 nn::nex::StationURL::GetStreamType(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL15SetConnectionIDEj); // void nn::nex::StationURL::SetConnectionID(nn::nex::StationURL *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex10StationURL13SetNATMappingENS0_13NATProperties17MappingPropertiesE); // __int64 nn::nex::StationURL::SetNATMapping(nn::nex::StationURL *this, nn::nex::NATProperties::MappingProperties)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetNATMappingEv); // __int64 nn::nex::StationURL::GetNATMapping(nn::nex::StationURL *this)
-INCLUDE_ASM(_ZN2nn3nex10StationURL15SetNATFilteringENS0_13NATProperties19FilteringPropertiesE); // __int64 nn::nex::StationURL::SetNATFiltering(nn::nex::StationURL *this, nn::nex::NATProperties::FilteringProperties)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL15GetNATFilteringEv); // __int64 nn::nex::StationURL::GetNATFiltering(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL14SetUPnPSupportEb); // __int64 nn::nex::StationURL::SetUPnPSupport(nn::nex::StationURL *this, bool)
-INCLUDE_ASM(_ZN2nn3nex10StationURL16SetNatPMPSupportEb); // __int64 nn::nex::StationURL::SetNatPMPSupport(nn::nex::StationURL *this, bool)
-INCLUDE_ASM(_ZN2nn3nex10StationURL7SetTypeEj); // void nn::nex::StationURL::SetType(nn::nex::StationURL *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL7GetTypeEv); // __int64 nn::nex::StationURL::GetType(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL14SetOptionalUriERKNS0_6StringE); // void nn::nex::StationURL::SetOptionalUri(nn::nex::StationURL *, nn::nex::String *)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL14GetOptionalUriEv); // void __usercall nn::nex::StationURL::GetOptionalUri(void *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL24GetTransportProtocolTypeEv); // __int64 nn::nex::StationURL::GetTransportProtocolType(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL15SetPlatformTypeEv); // void nn::nex::StationURL::SetPlatformType(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL15GetPlatformTypeEv); // __int64 nn::nex::StationURL::GetPlatformType()
-INCLUDE_ASM(_ZNK2nn3nex10StationURL6GetURLEv); // __int64 nn::nex::StationURL::GetURL(nn::nex::StationURL *)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetURLTypeEPcm); // nn::nex::qResult nn::nex::StationURL::GetURLType(nn::nex::StationURL *this, char *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex10StationURL10ParseParamEPcb); // __int64 nn::nex::StationURL::ParseParam(nn::nex::StationURL *, char *, bool)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL20IsMatchingExceptPortERKS1_); // __int64 nn::nex::StationURL::IsMatchingExceptPort(nn::nex::StationURL *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nexlsERNS0_12StringStreamERKNS0_10StationURLE); // __int64 nn::nex::operator<<(nn::nex::StringStream *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEC2Ev); // void nn::nex::PseudoGlobalVariable<nn::nex::StreamSettings>::PseudoGlobalVariable(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(__cxx_global_array_dtor); // void __cxx_global_array_dtor()
-INCLUDE_ASM(_GLOBAL__sub_I_Online_Transport_Blob_cpp); // __int64 _GLOBAL__sub_I_Online_Transport_Blob.cpp()
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEED2Ev); // void nn::nex::PseudoGlobalVariable<nn::nex::StreamSettings>::~PseudoGlobalVariable(nn::nex::PseudoGlobalVariable *this)
+INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetAddressEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL14SetPrincipalIDEm);
+INCLUDE_ASM(_ZN2nn3nex10StationURLC1Ev);
+INCLUDE_ASM(_ZN2nn3nex10StationURL6SetURLEPKc);
+INCLUDE_ASM(_ZN2nn3nex10StationURLC1EPKc);
+INCLUDE_ASM(_ZN2nn3nex10StationURLC1ERKS1_);
+INCLUDE_ASM(_ZN2nn3nex10StationURL8CopyFromEl);
+INCLUDE_ASM(_ZN2nn3nex10StationURLD1Ev);
+INCLUDE_ASM(_ZN2nn3nex10StationURLD0Ev);
+INCLUDE_ASM(_ZN2nn3nex10StationURL5ParseEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL6FormatEv);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetURLTypeEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL10SetAddressEPKc);
+INCLUDE_ASM(_ZN2nn3nex10StationURL13SetParamValueEPKcm);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetParamValueEPKcm);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetStreamTypeEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL15SetConnectionIDEj);
+INCLUDE_ASM(_ZN2nn3nex10StationURL13SetNATMappingENS0_13NATProperties17MappingPropertiesE);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetNATMappingEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL15SetNATFilteringENS0_13NATProperties19FilteringPropertiesE);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL15GetNATFilteringEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL14SetUPnPSupportEb);
+INCLUDE_ASM(_ZN2nn3nex10StationURL16SetNatPMPSupportEb);
+INCLUDE_ASM(_ZN2nn3nex10StationURL7SetTypeEj);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL7GetTypeEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL14SetOptionalUriERKNS0_6StringE);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL14GetOptionalUriEv);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL24GetTransportProtocolTypeEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL15SetPlatformTypeEv);
+INCLUDE_ASM(_ZN2nn3nex10StationURL15GetPlatformTypeEv);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL6GetURLEv);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL10GetURLTypeEPcm);
+INCLUDE_ASM(_ZN2nn3nex10StationURL10ParseParamEPcb);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL20IsMatchingExceptPortERKS1_);
+INCLUDE_ASM(_ZN2nn3nexlsERNS0_12StringStreamERKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEC2Ev);
+INCLUDE_ASM(__cxx_global_array_dtor);
+INCLUDE_ASM(_GLOBAL__sub_I_Online_Transport_Blob_cpp);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEED2Ev);

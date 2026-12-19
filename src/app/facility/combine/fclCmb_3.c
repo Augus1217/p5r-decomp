@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmb_3.h"
 
-INCLUDE_ASM(fclCmbModelCreate); // __int64 fclCmbModelCreate(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbFlagsSet); // void fclCmbFlagsSet(fclCmbFlagsWork *)
-INCLUDE_ASM(fclCmbModelCheckReady); // __int64 fclCmbModelCheckReady(fclStateRef *)
-INCLUDE_ASM(fclCmbFlagResultGet); // __int64 fclCmbFlagResultGet(fclMeshRef *)
-INCLUDE_ASM(fclCmbModelGetParam); // __int64 fclCmbModelGetParam(fclPersonaRef *)
-INCLUDE_ASM(fclCmbModelPlay); // __int64 fclCmbModelPlay(fclTargetRef *, _QWORD, _VmathVector3 *, _VmathVector3 *, _VmathQuat *)
-INCLUDE_ASM(fclCmbModelAttach); // void fclCmbModelAttach(fclCmbModelTaskRef *, unsigned int)
-INCLUDE_ASM(fclCmbModelDetach); // __int64 fclCmbModelDetach(gfdTask *)
-INCLUDE_ASM(fclCmbModelUpdate); // __int64 fclCmbModelUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fclCmbModelDestroy); // __int64 fclCmbModelDestroy(gfdTask *)
-INCLUDE_ASM(_ZN15fclCardTypeListD1Ev); // unsigned int *fclCardTypeList::~fclCardTypeList(fclCardTypeList_t *)
-INCLUDE_ASM(_ZN15fclCardTypeList7DestroyEv); // unsigned int *fclCardTypeList::Destroy(fclCardTypeList *this)
-INCLUDE_ASM(fclCmbPublicViewCreate); // unsigned int *fclCmbPublicViewCreate(fclModelPair *, unsigned int **, int, int)
-INCLUDE_ASM(fclCmbPublicStart); // __int64 fclCmbPublicStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbPersonaListDrawMain); // __int64 fclCmbPersonaListDrawMain(gfdTask *a1)
-INCLUDE_ASM(fclCmbCardTaskDestroy); // _UNKNOWN **fclCmbCardTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclCmbPublicCheckEnd); // __int64 fclCmbPublicCheckEnd()
-INCLUDE_ASM(fclCmbResetState); // void fclCmbResetState()
-INCLUDE_ASM(_ZN15fclCardTypeList7GetInfoEv); // __int64 fclCardTypeList::GetInfo(fclCardTypeList *this)
-INCLUDE_ASM(fclCmbCardListCheckInput); // __int64 fclCmbCardListCheckInput(fclCmbCardListInputWork *, int)
-INCLUDE_ASM(fclCmbPersonaListLoad); // void fclCmbPersonaListLoad(fclCmbPersonaList *)
+INCLUDE_ASM(fclCmbModelCreate);
+INCLUDE_ASM(fclCmbFlagsSet);
+INCLUDE_ASM(fclCmbModelCheckReady);
+INCLUDE_ASM(fclCmbFlagResultGet);
+INCLUDE_ASM(fclCmbModelGetParam);
+INCLUDE_ASM(fclCmbModelPlay);
+INCLUDE_ASM(fclCmbModelAttach);
+INCLUDE_ASM(fclCmbModelDetach);
+INCLUDE_ASM(fclCmbModelUpdate);
+INCLUDE_ASM(fclCmbModelDestroy);
+INCLUDE_ASM(_ZN15fclCardTypeListD1Ev);
+INCLUDE_ASM(_ZN15fclCardTypeList7DestroyEv);
+INCLUDE_ASM(fclCmbPublicViewCreate);
+INCLUDE_ASM(fclCmbPublicStart);
+INCLUDE_ASM(fclCmbPersonaListDrawMain);
+INCLUDE_ASM(fclCmbCardTaskDestroy);
+INCLUDE_ASM(fclCmbPublicCheckEnd);
+INCLUDE_ASM(fclCmbResetState);
+INCLUDE_ASM(_ZN15fclCardTypeList7GetInfoEv);
+INCLUDE_ASM(fclCmbCardListCheckInput);
+INCLUDE_ASM(fclCmbPersonaListLoad);

@@ -1,40 +1,40 @@
 #include "include_asm.h"
 #include "app/facility/fclPublic.h"
 
-INCLUDE_ASM(fclPublicShopStockTitleQuadUpdate); // float *fclPublicShopStockTitleQuadUpdate(float *result, int a2, void **a3)
-INCLUDE_ASM(fclPublicShopStockLayoutQuadUpdate); // float *fclPublicShopStockLayoutQuadUpdate(float *result, int a2, void **a3)
-INCLUDE_ASM(fldProcCalendarUpdate); // __int64 fldProcCalendarUpdate(gfdTask *a1)
-INCLUDE_ASM(fldMainExitTask); // _UNKNOWN **fldMainExitTask(gfdTask *)
-INCLUDE_ASM(callFldViewLauncher); // void callFldViewLauncher(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPublicShopCall); // __int64 fldPublicShopCall()
-INCLUDE_ASM(fclPublicShopTvGetState); // __int64 fclPublicShopTvGetState()
-INCLUDE_ASM(fldPublicShopIsRunning); // __int64 fldPublicShopIsRunning()
-INCLUDE_ASM(fclPublicShopGetBuyTypeNum); // __int64 fclPublicShopGetBuyTypeNum(__int64 a1)
-INCLUDE_ASM(fclPublicShopGetItemId); // __int64 fclPublicShopGetItemId(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclPublicShopGetItemBuyNum); // __int64 fclPublicShopGetItemBuyNum(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclPublicShopCheckSetItem); // __int64 fclPublicShopCheckSetItem(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclShopBaseGetPackState); // __int64 fclShopBaseGetPackState(__int64 a1)
-INCLUDE_ASM(fclShopBaseGetPackItemId); // __int64 fclShopBaseGetPackItemId(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclPublicShopBuyItemCopy); // fclPublicShopBuy *fclPublicShopBuyItemCopy()
-INCLUDE_ASM(fclShopBaseBuyItemBagIn); // void fclShopBaseBuyItemBagIn()
-INCLUDE_ASM(fclPublicShopStockAdd); // fclShopResult *fclPublicShopStockAdd(int choice, unsigned __int16 itemId, int delta)
-INCLUDE_ASM(fclPublicShopStockSet); // fclShopResult *fclPublicShopStockSet(int choice, unsigned __int16 itemId, int value)
-INCLUDE_ASM(fclPublicShopDiscountSet); // fclShopResult *fclPublicShopDiscountSet(int choice, unsigned __int16 itemId, int value)
-INCLUDE_ASM(fclPublicShopCheckStock); // __int64 fclPublicShopCheckStock(__int64 choice)
-INCLUDE_ASM(fclPublicShopUpdate); // __int64 fclPublicShopUpdate()
-INCLUDE_ASM(fldObjectGetRoot); // __int64 fldObjectGetRoot()
-INCLUDE_ASM(fldShopUpdateCount); // __int64 fldShopUpdateCount(fldShopState *)
-INCLUDE_ASM(fclShopSignDraw); // void fclShopSignDraw(__int64, fclShopSignDraw_t *)
-INCLUDE_ASM(fldShopCalcStock); // void fldShopCalcStock(fldShopItems *)
-INCLUDE_ASM(fclPsTitleUpdate); // __int64 fclPsTitleUpdate(gfdTask *)
-INCLUDE_ASM(fclPsTitleTaskFree); // __int64 fclPsTitleTaskFree(gfdTask *)
-INCLUDE_ASM(fclPublicShopStockDraw); // void fclPublicShopStockDraw(__int64, fclPublicShopStockDrawWork *)
-INCLUDE_ASM(fclPsTitleAnimUpdate); // __int64 fclPsTitleAnimUpdate(fclPsTitleAnimWork *)
-INCLUDE_ASM(fclPublicShopStockGetQuadOffset); // void fclPublicShopStockGetQuadOffset(fclPublicShopStockWork *, int, char, fclVintageShopQuadOffset *)
-INCLUDE_ASM(fclPublicShopStockBgDraw); // void fclPublicShopStockBgDraw(fclPublicShopStockWork *, fclPublicShopPageWork *, unsigned int, int)
-INCLUDE_ASM(fclPublicShopDrawStockItem); // void fclPublicShopDrawStockItem(fclPublicShopDetailWork *, fclPublicShopDetailView *, int, unsigned __int8, float, float)
-INCLUDE_ASM(fclPublicShopTitleDraw); // void fclPublicShopTitleDraw(fclPublicShopTitleWork *, unsigned __int8, float, float, float)
-INCLUDE_ASM(fclPublicShopStockItemQuadDraw); // void fclPublicShopStockItemQuadDraw(fclPublicShopStockWork *, int)
-INCLUDE_ASM(fldShopUpdateAnim); // __int64 fldShopUpdateAnim(fldShopAnim *)
-INCLUDE_ASM(fldShopInitAnim); // void fldShopInitAnim(fldShopInit *)
-INCLUDE_ASM(fclShopSwitchInit); // void fclShopSwitchInit()
+INCLUDE_ASM(fclPublicShopStockTitleQuadUpdate);
+INCLUDE_ASM(fclPublicShopStockLayoutQuadUpdate);
+INCLUDE_ASM(fldProcCalendarUpdate);
+INCLUDE_ASM(fldMainExitTask);
+INCLUDE_ASM(callFldViewLauncher);
+INCLUDE_ASM(fldPublicShopCall);
+INCLUDE_ASM(fclPublicShopTvGetState);
+INCLUDE_ASM(fldPublicShopIsRunning);
+INCLUDE_ASM(fclPublicShopGetBuyTypeNum);
+INCLUDE_ASM(fclPublicShopGetItemId);
+INCLUDE_ASM(fclPublicShopGetItemBuyNum);
+INCLUDE_ASM(fclPublicShopCheckSetItem);
+INCLUDE_ASM(fclShopBaseGetPackState);
+INCLUDE_ASM(fclShopBaseGetPackItemId);
+INCLUDE_ASM(fclPublicShopBuyItemCopy);
+INCLUDE_ASM(fclShopBaseBuyItemBagIn);
+INCLUDE_ASM(fclPublicShopStockAdd);
+INCLUDE_ASM(fclPublicShopStockSet);
+INCLUDE_ASM(fclPublicShopDiscountSet);
+INCLUDE_ASM(fclPublicShopCheckStock);
+INCLUDE_ASM(fclPublicShopUpdate);
+INCLUDE_ASM(fldObjectGetRoot);
+INCLUDE_ASM(fldShopUpdateCount);
+INCLUDE_ASM(fclShopSignDraw);
+INCLUDE_ASM(fldShopCalcStock);
+INCLUDE_ASM(fclPsTitleUpdate);
+INCLUDE_ASM(fclPsTitleTaskFree);
+INCLUDE_ASM(fclPublicShopStockDraw);
+INCLUDE_ASM(fclPsTitleAnimUpdate);
+INCLUDE_ASM(fclPublicShopStockGetQuadOffset);
+INCLUDE_ASM(fclPublicShopStockBgDraw);
+INCLUDE_ASM(fclPublicShopDrawStockItem);
+INCLUDE_ASM(fclPublicShopTitleDraw);
+INCLUDE_ASM(fclPublicShopStockItemQuadDraw);
+INCLUDE_ASM(fldShopUpdateAnim);
+INCLUDE_ASM(fldShopInitAnim);
+INCLUDE_ASM(fclShopSwitchInit);

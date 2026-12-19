@@ -1,71 +1,71 @@
 #include "include_asm.h"
 #include "app/camp/cmpBG.h"
 
-INCLUDE_ASM(cmpBGCreate); // gfdTask *cmpBGCreate()
-INCLUDE_ASM(cmpBGProc); // __int64 cmpBGProc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpBGDell); // void cmpBGDell(gfdTask *id)
-INCLUDE_ASM(cmpBGDataLoad); // __int64 cmpBGDataLoad()
-INCLUDE_ASM(cmpBGDataSync); // char cmpBGDataSync()
-INCLUDE_ASM(cmpBGStart); // void cmpBGStart()
-INCLUDE_ASM(cmpBGSetBaseValue); // gfdTask *cmpBGSetBaseValue()
-INCLUDE_ASM(cmpBGSetDestroyFlag); // gfdTask *cmpBGSetDestroyFlag(char a1)
-INCLUDE_ASM(cmpBGInitDraw); // void cmpBGInitDraw(cmpBGWorkData *)
-INCLUDE_ASM(cmpBGStartSync); // char cmpBGStartSync()
-INCLUDE_ASM(cmpBGEnd); // void cmpBGEnd()
-INCLUDE_ASM(cmpBGEffectEnd); // void cmpBGEffectEnd(cmpBGEffect_t *pEffect)
-INCLUDE_ASM(cmpBGSetVisible); // gfdTask *cmpBGSetVisible(bool isVisible)
-INCLUDE_ASM(cmpBGAnimeStart); // __int64 cmpBGAnimeStart(__int64 a1)
-INCLUDE_ASM(cmpBGAnimeStartImd); // __int64 cmpBGAnimeStartImd(__int64 a1)
-INCLUDE_ASM(cmpBGSync); // char cmpBGSync()
-INCLUDE_ASM(cmpBGCheckAnimeEnd); // bool cmpBGCheckAnimeEnd(unsigned __int8 step)
-INCLUDE_ASM(cmpBGGetTask); // __int64 cmpBGGetTask()
-INCLUDE_ASM(cmpBGGetFlags); // __int64 cmpBGGetFlags()
-INCLUDE_ASM(cmpBGRenderMaskSet); // void cmpBGRenderMaskSet()
-INCLUDE_ASM(cmpBGDispatch); // __int64 cmpBGDispatch()
-INCLUDE_ASM(cmpBGDrawPanel); // void cmpBGDrawPanel(float alpha)
-INCLUDE_ASM(cmpBGNumberReset); // __int64 cmpBGNumberReset()
-INCLUDE_ASM(cmpBGNumberChangeEx); // void cmpBGNumberChangeEx(unsigned int number, char flag)
-INCLUDE_ASM(cmpBGSetQuakeGap); // void cmpBGSetQuakeGap(float x, float y)
-INCLUDE_ASM(cmpBGGetModelPos); // __int64 cmpBGGetModelPos(cmpBGModelPos *)
-INCLUDE_ASM(cmpBGSetRange); // __int64 cmpBGSetRange(__int64 a1)
-INCLUDE_ASM(cmpBGResetRange); // __int64 cmpBGResetRange()
-INCLUDE_ASM(cmpBGSetColorState); // gfdTask *cmpBGSetColorState(int state)
-INCLUDE_ASM(cmpBGHeroTexCheckDraw); // __int64 cmpBGHeroTexCheckDraw()
-INCLUDE_ASM(cmpBGHeroTexAlphaMaskStart); // void cmpBGHeroTexAlphaMaskStart(long double depth)
-INCLUDE_ASM(cmpBGBlendStateReset); // __int64 cmpBGBlendStateReset()
-INCLUDE_ASM(cmpBGDrawCharaTexFront); // gfdTask *cmpBGDrawCharaTexFront(long double a1)
-INCLUDE_ASM(cmpBGDrawCharaTexBack); // gfdTask *cmpBGDrawCharaTexBack(long double a1)
-INCLUDE_ASM(cmpBGSetPos); // gfdTask *cmpBGSetPos(float x, float y)
-INCLUDE_ASM(cmpBGSetRate); // gfdTask *cmpBGSetRate(float rate)
-INCLUDE_ASM(cmpBGGetModelMesh); // void *cmpBGGetModelMesh()
-INCLUDE_ASM(cmpBGSetDrawGeometry); // char cmpBGSetDrawGeometry(gfdMesh *pMesh, unsigned __int8 type)
-INCLUDE_ASM(cmpBGSetVisibleMegane); // __int64 cmpBGSetVisibleMegane(gfdMesh *, char)
-INCLUDE_ASM(cmpBGSetVisibleKamen); // __int64 cmpBGSetVisibleKamen(gfdMesh *, char)
-INCLUDE_ASM(cmpBGSetScreenTextureIfReady); // gfdTask *cmpBGSetScreenTextureIfReady(gfdTask *a1)
-INCLUDE_ASM(cmpBGUpdateBlend); // void cmpBGUpdateBlend()
-INCLUDE_ASM(cmpBGHeroNameDraw); // void cmpBGHeroNameDraw(unsigned __int8, float, long double, long double, float)
-INCLUDE_ASM(cmpBGGetWorkState); // __int64 cmpBGGetWorkState()
-INCLUDE_ASM(cmpBGFadeDraw); // void cmpBGFadeDraw(unsigned int a1, long double a2, float a3)
-INCLUDE_ASM(cmpBGTextureDraw); // void cmpBGTextureDraw(cmpBGTextureWork *, int a2, unsigned __int8 a3, unsigned __int8 a4, unsigned __int8 a5, cmpBGTextureState *, long double a7)
-INCLUDE_ASM(cmpBGHeroNameBlendDraw); // __int64 cmpBGHeroNameBlendDraw(long double a1)
-INCLUDE_ASM(cmpBGDrawStar); // void cmpBGDrawStar(unsigned int color, float x, float y, float z, float scale, float angle, float innerScale)
-INCLUDE_ASM(cmpBGCharaTexProc); // __int64 cmpBGCharaTexProc(gfdTask *a1)
-INCLUDE_ASM(cmpBGCharaTexDell); // void cmpBGCharaTexDell(gfdTask *proc)
-INCLUDE_ASM(cmpBGCharaTextureDraw); // __int64 cmpBGCharaTextureDraw(cmpBGChara *, cmpBGCharaWork *, __int64 a3, float a4)
-INCLUDE_ASM(cmpBGNumberNodeInit); // void cmpBGNumberNodeInit(void *, cmpBGNumberFlags *)
-INCLUDE_ASM(cmpBGNumberMaskAnimeStart); // void cmpBGNumberMaskAnimeStart(cmpBgNumber_t *pData)
-INCLUDE_ASM(cmpBGOutAnimeStart); // char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
-INCLUDE_ASM(cmpBGLineSet); // void cmpBGLineSet(cmpBGLineState *, unsigned __int16, unsigned __int8)
-INCLUDE_ASM(cmpBGLineCalcStraight); // void cmpBGLineCalcStraight(__int64 a1, __int64 a2, __int64 a3, float *a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(cmpBGLineCalcArc); // float cmpBGLineCalcArc(__int64 a1, __int64 a2, __int64 a3, float *a4, char a5, char a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, __int64 a15, __int64 a16, cmpBGPoint *, float a18, float a19, cmpBGPoint *, cmpBGPoint *, float a22, float a23, float a24)
-INCLUDE_ASM(cmpBGStarInit); // void cmpBGStarInit(cmpBGStarState *, unsigned __int16)
-INCLUDE_ASM(cmpBGLineInit); // void cmpBGLineInit(cmpBGLineWork *, unsigned __int16)
-INCLUDE_ASM(cmpBGNumberInit); // void cmpBGNumberInit(cmpBGNumberColumn *, char, int, float, float, float, float)
-INCLUDE_ASM(cmpBGRenderFieldTexCallback); // void cmpBGRenderFieldTexCallback(void *pData, void *pUserdata)
-INCLUDE_ASM(cmpBGNumberDraw); // void cmpBGNumberDraw(cmpBgNumber_t *pData, float depth, cmpBGWork_t *pMain)
-INCLUDE_ASM(cmpBGRenderHeroTexCallback); // void cmpBGRenderHeroTexCallback(void *pData, cmpBGHeroTexWork *)
-INCLUDE_ASM(cmpBGRenderUpperCallback); // void cmpBGRenderUpperCallback(__int64, cmpBGUpperWork *)
-INCLUDE_ASM(cmpDrawDisableExit); // __int64 cmpDrawDisableExit()
-INCLUDE_ASM(cmpBGFlagDrawCallback); // void cmpBGFlagDrawCallback(__int64, cmpBGDrawWork *)
-INCLUDE_ASM(cmpClearCampState); // void cmpClearCampState(__int64, cmpCampState *)
-INCLUDE_ASM(cmpDrawRotatedQuads); // void cmpDrawRotatedQuads(cmpDrawEntry *pEntries)
+INCLUDE_ASM(cmpBGCreate);
+INCLUDE_ASM(cmpBGProc);
+INCLUDE_ASM(cmpBGDell);
+INCLUDE_ASM(cmpBGDataLoad);
+INCLUDE_ASM(cmpBGDataSync);
+INCLUDE_ASM(cmpBGStart);
+INCLUDE_ASM(cmpBGSetBaseValue);
+INCLUDE_ASM(cmpBGSetDestroyFlag);
+INCLUDE_ASM(cmpBGInitDraw);
+INCLUDE_ASM(cmpBGStartSync);
+INCLUDE_ASM(cmpBGEnd);
+INCLUDE_ASM(cmpBGEffectEnd);
+INCLUDE_ASM(cmpBGSetVisible);
+INCLUDE_ASM(cmpBGAnimeStart);
+INCLUDE_ASM(cmpBGAnimeStartImd);
+INCLUDE_ASM(cmpBGSync);
+INCLUDE_ASM(cmpBGCheckAnimeEnd);
+INCLUDE_ASM(cmpBGGetTask);
+INCLUDE_ASM(cmpBGGetFlags);
+INCLUDE_ASM(cmpBGRenderMaskSet);
+INCLUDE_ASM(cmpBGDispatch);
+INCLUDE_ASM(cmpBGDrawPanel);
+INCLUDE_ASM(cmpBGNumberReset);
+INCLUDE_ASM(cmpBGNumberChangeEx);
+INCLUDE_ASM(cmpBGSetQuakeGap);
+INCLUDE_ASM(cmpBGGetModelPos);
+INCLUDE_ASM(cmpBGSetRange);
+INCLUDE_ASM(cmpBGResetRange);
+INCLUDE_ASM(cmpBGSetColorState);
+INCLUDE_ASM(cmpBGHeroTexCheckDraw);
+INCLUDE_ASM(cmpBGHeroTexAlphaMaskStart);
+INCLUDE_ASM(cmpBGBlendStateReset);
+INCLUDE_ASM(cmpBGDrawCharaTexFront);
+INCLUDE_ASM(cmpBGDrawCharaTexBack);
+INCLUDE_ASM(cmpBGSetPos);
+INCLUDE_ASM(cmpBGSetRate);
+INCLUDE_ASM(cmpBGGetModelMesh);
+INCLUDE_ASM(cmpBGSetDrawGeometry);
+INCLUDE_ASM(cmpBGSetVisibleMegane);
+INCLUDE_ASM(cmpBGSetVisibleKamen);
+INCLUDE_ASM(cmpBGSetScreenTextureIfReady);
+INCLUDE_ASM(cmpBGUpdateBlend);
+INCLUDE_ASM(cmpBGHeroNameDraw);
+INCLUDE_ASM(cmpBGGetWorkState);
+INCLUDE_ASM(cmpBGFadeDraw);
+INCLUDE_ASM(cmpBGTextureDraw);
+INCLUDE_ASM(cmpBGHeroNameBlendDraw);
+INCLUDE_ASM(cmpBGDrawStar);
+INCLUDE_ASM(cmpBGCharaTexProc);
+INCLUDE_ASM(cmpBGCharaTexDell);
+INCLUDE_ASM(cmpBGCharaTextureDraw);
+INCLUDE_ASM(cmpBGNumberNodeInit);
+INCLUDE_ASM(cmpBGNumberMaskAnimeStart);
+INCLUDE_ASM(cmpBGOutAnimeStart);
+INCLUDE_ASM(cmpBGLineSet);
+INCLUDE_ASM(cmpBGLineCalcStraight);
+INCLUDE_ASM(cmpBGLineCalcArc);
+INCLUDE_ASM(cmpBGStarInit);
+INCLUDE_ASM(cmpBGLineInit);
+INCLUDE_ASM(cmpBGNumberInit);
+INCLUDE_ASM(cmpBGRenderFieldTexCallback);
+INCLUDE_ASM(cmpBGNumberDraw);
+INCLUDE_ASM(cmpBGRenderHeroTexCallback);
+INCLUDE_ASM(cmpBGRenderUpperCallback);
+INCLUDE_ASM(cmpDrawDisableExit);
+INCLUDE_ASM(cmpBGFlagDrawCallback);
+INCLUDE_ASM(cmpClearCampState);
+INCLUDE_ASM(cmpDrawRotatedQuads);

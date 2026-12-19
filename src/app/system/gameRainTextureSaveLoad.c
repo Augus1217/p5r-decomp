@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/system/gameRainTextureSaveLoad.h"
 
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoadC1EP13fldSubArg_tag); // void gameRainTextureSaveLoad::gameRainTextureSaveLoad(gameRainTextureSaveLoad *, __int64)
-INCLUDE_ASM(fldMenuTaskDefaultUpdate); // void __usercall fldMenuTaskDefaultUpdate(_DWORD *x1_0, __int64 a1)
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoadD1Ev); // void gameRainTextureSaveLoad::~gameRainTextureSaveLoad(gameRainTextureSaveLoad *)
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoadD0Ev); // __int64 gameRainTextureSaveLoad::~gameRainTextureSaveLoad(gameRainTextureSaveLoad *)
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoad6UpdateEv); // __int64 gameRainTextureSaveLoad::Update(gameRainTextureSaveLoad *this)
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoad6IsDoneEv); // __int64 gameRainTextureSaveLoad::IsDone(gameRainTextureSaveLoad *)
-INCLUDE_ASM(_ZN23gameRainTextureSaveLoad5StartEiiil); // __int64 gameRainTextureSaveLoad::Start(gameRainTextureSaveLoad *, int, int, int, __int64)
-INCLUDE_ASM(appDeviceSaveLoadMessageTaskUpdate); // void appDeviceSaveLoadMessageTaskUpdate(appDeviceSaveLoadMessage *, appDeviceSaveLoadTaskEvent *, __int64)
-INCLUDE_ASM(itfFileSizeMessageSet); // _FRQ *itfFileSizeMessageSet(itfFileSizeTask *)
-INCLUDE_ASM(fldSaveMessageRetryTaskUpdate); // void fldSaveMessageRetryTaskUpdate(fldSaveMessageRetryTask *, fldSaveMessageEvent *, __int64)
-INCLUDE_ASM(fldSaveMessageNoRetryTaskUpdate); // void fldSaveMessageNoRetryTaskUpdate(fldSaveMessageRetryTask *, fldSaveMessageSimpleEvent *, __int64)
-INCLUDE_ASM(fldSaveMessageModeTaskUpdate); // void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask *, fldSaveMessageModeEvent *, __int64)
-INCLUDE_ASM(fldStringFormat); // void fldStringFormat(__int64 a1, __int64 a2, ...)
-INCLUDE_ASM(fldCallMemberFunc); // __int64 fldCallMemberFunc(__int64, char **, void *)
-INCLUDE_ASM(fldSaveTaskDefaultUpdate); // void __usercall fldSaveTaskDefaultUpdate(_DWORD *x1_0, __int64 a1)
-INCLUDE_ASM(_ZN16appSaveDataWriteD1Ev); // void appSaveDataWrite::~appSaveDataWrite(appSaveDataWrite *)
-INCLUDE_ASM(_ZN16appSaveDataWriteD0Ev); // __int64 appSaveDataWrite::~appSaveDataWrite(appSaveDataWrite *)
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoadC1EP13fldSubArg_tag);
+INCLUDE_ASM(fldMenuTaskDefaultUpdate);
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoadD1Ev);
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoadD0Ev);
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoad6UpdateEv);
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoad6IsDoneEv);
+INCLUDE_ASM(_ZN23gameRainTextureSaveLoad5StartEiiil);
+INCLUDE_ASM(appDeviceSaveLoadMessageTaskUpdate);
+INCLUDE_ASM(itfFileSizeMessageSet);
+INCLUDE_ASM(fldSaveMessageRetryTaskUpdate);
+INCLUDE_ASM(fldSaveMessageNoRetryTaskUpdate);
+INCLUDE_ASM(fldSaveMessageModeTaskUpdate);
+INCLUDE_ASM(fldStringFormat);
+INCLUDE_ASM(fldCallMemberFunc);
+INCLUDE_ASM(fldSaveTaskDefaultUpdate);
+INCLUDE_ASM(_ZN16appSaveDataWriteD1Ev);
+INCLUDE_ASM(_ZN16appSaveDataWriteD0Ev);

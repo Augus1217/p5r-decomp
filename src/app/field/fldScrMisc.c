@@ -1,103 +1,103 @@
 #include "include_asm.h"
 #include "app/field/fldScrMisc.h"
 
-INCLUDE_ASM(fldScrUnitSyncTransform); // void fldScrUnitSyncTransform(fldScrUnitSync *)
-INCLUDE_ASM(fldScrReturnZero); // __int64 fldScrReturnZero()
-INCLUDE_ASM(fldScrTaskFreeWorkBase); // __int64 fldScrTaskFreeWorkBase(gfdTask *)
-INCLUDE_ASM(fldScrLightColorInit); // void fldScrLightColorInit()
-INCLUDE_ASM(fldCameraLockField); // gfdTask *fldCameraLockField(_QWORD)
-INCLUDE_ASM(fldScrModelTranslateStart); // gfdTask *fldScrModelTranslateStart(appResrcUnit *pRes, _VmathVector3 *pPos, float duration)
-INCLUDE_ASM(fldScrResrcPoseUpdate); // __int64 fldScrResrcPoseUpdate(appResrcUnit *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(updateMaskObject); // __int64 updateMaskObject(appResrcUnit *)
-INCLUDE_ASM(recursiveMaskObjectFromNode); // unsigned int recursiveMaskObjectFromNode(fldMaskObject_t *pMaskObj, void **pBuf, unsigned int count, gfdNode *pNode, char dirty)
-INCLUDE_ASM(fldScrGetFieldMngResrc); // fldScrGetFieldMngResrc_ret_t *fldScrGetFieldMngResrc()
-INCLUDE_ASM(fldScrModelTranslateUpdate); // __int64 fldScrModelTranslateUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrTaskFreeWork); // __int64 fldScrTaskFreeWork(gfdTask *)
-INCLUDE_ASM(fldScrModelRotateStart); // gfdTask *fldScrModelRotateStart(appResrcUnit *pRes, _VmathQuat *pRot, float duration)
-INCLUDE_ASM(fldScrModelRotateUpdate); // __int64 fldScrModelRotateUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrModelRotateShutdown); // void fldScrModelRotateShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrModelPathTranslateStart); // gfdTask *fldScrModelPathTranslateStart(appResrcUnit *, fldCurve_t *, float)
-INCLUDE_ASM(fldScrModelPathTranslateUpdate); // __int64 fldScrModelPathTranslateUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrTaskFreeWorkPath); // __int64 fldScrTaskFreeWorkPath(gfdTask *)
-INCLUDE_ASM(fldScrModelVisibleStart); // gfdTask *fldScrModelVisibleStart(appResrcUnit *pRes, char visible, float duration)
-INCLUDE_ASM(fldScrResrcSetColor); // __int64 fldScrResrcSetColor(appResrcUnit *, _QWORD)
-INCLUDE_ASM(fldScrModelFadeUpdate); // __int64 fldScrModelFadeUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldScrTaskFreeWorkSub); // __int64 fldScrTaskFreeWorkSub(gfdTask *)
-INCLUDE_ASM(fldScrModelTranslationKeyStart); // gfdTask *fldScrModelTranslationKeyStart(appResrcUnit *)
-INCLUDE_ASM(fldScrModelTranslationKeyUpdate); // __int64 fldScrModelTranslationKeyUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrTaskFreeWorkKey); // __int64 fldScrTaskFreeWorkKey(gfdTask *)
-INCLUDE_ASM(fldScrModelAttach); // gfdTask *fldScrModelAttach(__int64, appResrcUnit *resrc, unsigned int, __int16)
-INCLUDE_ASM(fldScrModelVisibleSync); // __int64 fldScrModelVisibleSync(gfdTask *a1)
-INCLUDE_ASM(fldScrTaskFreeWorkMesh); // __int64 fldScrTaskFreeWorkMesh(gfdTask *)
-INCLUDE_ASM(fldScrModelDetach); // gfdTask *fldScrModelDetach(appResrcUnit *unit, __int16 flags)
-INCLUDE_ASM(fldScrModelSyncCallback); // _VmathMatrix4 *fldScrModelSyncCallback(__int64, fldScrModelSync *)
-INCLUDE_ASM(fldScrModelAdjustGround); // __int64 fldScrModelAdjustGround(fldScrModelGround *)
-INCLUDE_ASM(fldScrTaskCancel); // __int64 fldScrTaskCancel(gfdTask *a1)
-INCLUDE_ASM(fldScrUnitTranslateStart); // __int64 fldScrUnitTranslateStart(fldUnit_t *, _VmathVector3 *, _DWORD *, __int16, __int16, float, float)
-INCLUDE_ASM(fldScrUnitTranslateUpdate); // void *fldScrUnitTranslateUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrUnitTranslateShutdown); // void fldScrUnitTranslateShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrModelUnitTranslate); // gfdTask *fldScrModelUnitTranslate(_QWORD *, _VmathVector3 *, __int16)
-INCLUDE_ASM(fldScrModelDirTranslate); // gfdTask *fldScrModelDirTranslate(_QWORD *, _DWORD *, __int16, float)
-INCLUDE_ASM(fldScrModelDstTranslate); // gfdTask *fldScrModelDstTranslate(_QWORD *, _VmathVector3 *, __int16, float)
-INCLUDE_ASM(fldScrModelTranslateSetFlag); // __int64 fldScrModelTranslateSetFlag(gfdTask *result)
-INCLUDE_ASM(fldScrUnitMoveFloatingStart); // gfdTask *fldScrUnitMoveFloatingStart(fldUnit_t *unit, _DWORD *)
-INCLUDE_ASM(fldScrUnitTranslateCameraUpdate); // __int64 fldScrUnitTranslateCameraUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldScrTaskWorkFreeShutdown); // void fldScrTaskWorkFreeShutdown(gfdTask *)
-INCLUDE_ASM(fldScrUnitRotateStart); // gfdTask *fldScrUnitRotateStart(_QWORD *a1, _VmathQuat *a2, __int16 a3)
-INCLUDE_ASM(fldScrUnitMoveUpdate); // __int64 fldScrUnitMoveUpdate(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldScrUnitRotateShutdown); // void fldScrUnitRotateShutdown(gfdTask *)
-INCLUDE_ASM(fldScrUnitRotateEnd); // gfdTask *fldScrUnitRotateEnd(gfdTask *result)
-INCLUDE_ASM(fldScrUnitSetState); // void fldScrUnitSetState(fldUnit_t *a1, unsigned __int16 a2, char a3)
-INCLUDE_ASM(fldScrUnitAnimUpdate); // __int64 fldScrUnitAnimUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldScrUnitRotateFinish); // void fldScrUnitRotateFinish(gfdTask *)
-INCLUDE_ASM(fldScrPcOfsTranslate); // __int64 fldScrPcOfsTranslate(fldUnit_t *pUnit, __int64 arg)
-INCLUDE_ASM(fldScrModelTalkAnim); // __int64 fldScrModelTalkAnim(fldUnit_t *pUnit, __int64 arg)
-INCLUDE_ASM(fldScrModelCloneAddMotionStart); // gfdTask *fldScrModelCloneAddMotionStart(appResrcUnit *, unsigned int, unsigned int, __int16)
-INCLUDE_ASM(fldScrModelCloneAddMotionUpdate); // __int64 fldScrModelCloneAddMotionUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrModelAddMotionShutdown); // void fldScrModelAddMotionShutdown(gfdTask *)
-INCLUDE_ASM(fldScrMotionIdGet); // unsigned int fldScrMotionIdGet(unsigned int index)
-INCLUDE_ASM(fldScrModelCloneAddMotionGetResrc); // appResrcUnit *fldScrModelCloneAddMotionGetResrc(gfdTask *id)
-INCLUDE_ASM(fldScrModelLoadSync); // __int64 fldScrModelLoadSync(appResrcUnit *)
-INCLUDE_ASM(fldScrModelAnimBlendDone); // bool fldScrModelAnimBlendDone(appResrcUnit *model)
-INCLUDE_ASM(fldScrModelEndAnimStart); // gfdTask *fldScrModelEndAnimStart(__int64, int, int, char, float, float)
-INCLUDE_ASM(fldScrResAnimTaskUpdate); // __int64 fldScrResAnimTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldScrModelEndAnimShutdown); // void fldScrModelEndAnimShutdown(gfdTask *)
-INCLUDE_ASM(fldScrCameraZoomStart); // gfdTask *fldScrCameraZoomStart(char flag)
-INCLUDE_ASM(fldScrCameraZoomUpdate); // __int64 fldScrCameraZoomUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrCameraZoomShutdown); // void fldScrCameraZoomShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrLoadPathStart); // gfdTask *fldScrLoadPathStart(gfdTask *parent, int major, int minor, int no)
-INCLUDE_ASM(fldScrLoadPathUpdate); // __int64 fldScrLoadPathUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrLoadPathShutdown); // void fldScrLoadPathShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrLoadPathGetSpline); // fldCurve_t *fldScrLoadPathGetSpline(fldScrLoadPathArg *)
-INCLUDE_ASM(fldScrLoadPathSync); // bool fldScrLoadPathSync(fldScrPathSyncOwner *)
-INCLUDE_ASM(fldScrLoadPathDestroy); // void fldScrLoadPathDestroy(fldScrPathDestroyOwner *)
-INCLUDE_ASM(fldScrBossScriptStart); // gfdTask *fldScrBossScriptStart(unsigned int no)
-INCLUDE_ASM(fldScrBossScriptUpdate); // void *fldScrBossScriptUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrBossScriptShutdown); // void fldScrBossScriptShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrSchObjBeginStart); // gfdTask *fldScrSchObjBeginStart(gfdTask *a1, appResrcUnit *a2, char a3)
-INCLUDE_ASM(fldScrSchObjBeginUpdate); // __int64 fldScrSchObjBeginUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrSchObjBeginShutdown); // void fldScrSchObjBeginShutdown(gfdTask *id)
-INCLUDE_ASM(fldScrSchObjEndStart); // gfdTask *fldScrSchObjEndStart(gfdTask *parent)
-INCLUDE_ASM(fldScrSchObjEndUpdate); // __int64 fldScrSchObjEndUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldScrObjEndTaskShutdown); // __int64 fldScrObjEndTaskShutdown(gfdTask *)
-INCLUDE_ASM(fldScrObjEndRequest); // gfdTask *fldScrObjEndRequest(gfdTask *result)
-INCLUDE_ASM(fldScrTraestEffectStart); // gfdTask *fldScrTraestEffectStart(gfdTask *a1)
-INCLUDE_ASM(fldScrEffectFadeUpdate); // __int64 fldScrEffectFadeUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldScrFadeUpdate); // __int64 fldScrFadeUpdate(gfdTask *)
-INCLUDE_ASM(fldScrGetMainWork); // fldMainWork_t *fldScrGetMainWork()
-INCLUDE_ASM(fldScrSetAfterTranslation); // void fldScrSetAfterTranslation(__int64 a1)
-INCLUDE_ASM(fldScrObjModelSetPosition); // void fldScrObjModelSetPosition(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathQuat *pRot)
-INCLUDE_ASM(fldLocalUpdatePC); // gfdTask *fldLocalUpdatePC(_QWORD)
-INCLUDE_ASM(fldScrCalcDotRate); // float fldScrCalcDotRate(void *)
-INCLUDE_ASM(fldScrGmcPuzzleStart); // __int64 fldScrGmcPuzzleStart(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldScrPuzzleIsGone); // __int64 fldScrPuzzleIsGone()
-INCLUDE_ASM(fldScrGmcPuzzleParam); // __int64 fldScrGmcPuzzleParam(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fldScrGmcObjMoveStart); // __int64 fldScrGmcObjMoveStart(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldScrModelTransformLerpUpdate); // __int64 fldScrModelTransformLerpUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldScrWorkFreeCheckedShutdown); // void fldScrWorkFreeCheckedShutdown(gfdTask *)
-INCLUDE_ASM(fldScrGmcObjMoveIsGone); // __int64 fldScrGmcObjMoveIsGone()
-INCLUDE_ASM(fldScrGmcTenkeyStart); // __int64 fldScrGmcTenkeyStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldScrGmcTenkeySync); // __int64 fldScrGmcTenkeySync()
-INCLUDE_ASM(fldTenkeyCtrlEntry); // __int64 fldTenkeyCtrlEntry(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldTenkeyEnd); // void fldTenkeyEnd()
-INCLUDE_ASM(fldSmpEventTaskStart); // gfdTask *fldSmpEventTaskStart(void)
+INCLUDE_ASM(fldScrUnitSyncTransform);
+INCLUDE_ASM(fldScrReturnZero);
+INCLUDE_ASM(fldScrTaskFreeWorkBase);
+INCLUDE_ASM(fldScrLightColorInit);
+INCLUDE_ASM(fldCameraLockField);
+INCLUDE_ASM(fldScrModelTranslateStart);
+INCLUDE_ASM(fldScrResrcPoseUpdate);
+INCLUDE_ASM(updateMaskObject);
+INCLUDE_ASM(recursiveMaskObjectFromNode);
+INCLUDE_ASM(fldScrGetFieldMngResrc);
+INCLUDE_ASM(fldScrModelTranslateUpdate);
+INCLUDE_ASM(fldScrTaskFreeWork);
+INCLUDE_ASM(fldScrModelRotateStart);
+INCLUDE_ASM(fldScrModelRotateUpdate);
+INCLUDE_ASM(fldScrModelRotateShutdown);
+INCLUDE_ASM(fldScrModelPathTranslateStart);
+INCLUDE_ASM(fldScrModelPathTranslateUpdate);
+INCLUDE_ASM(fldScrTaskFreeWorkPath);
+INCLUDE_ASM(fldScrModelVisibleStart);
+INCLUDE_ASM(fldScrResrcSetColor);
+INCLUDE_ASM(fldScrModelFadeUpdate);
+INCLUDE_ASM(fldScrTaskFreeWorkSub);
+INCLUDE_ASM(fldScrModelTranslationKeyStart);
+INCLUDE_ASM(fldScrModelTranslationKeyUpdate);
+INCLUDE_ASM(fldScrTaskFreeWorkKey);
+INCLUDE_ASM(fldScrModelAttach);
+INCLUDE_ASM(fldScrModelVisibleSync);
+INCLUDE_ASM(fldScrTaskFreeWorkMesh);
+INCLUDE_ASM(fldScrModelDetach);
+INCLUDE_ASM(fldScrModelSyncCallback);
+INCLUDE_ASM(fldScrModelAdjustGround);
+INCLUDE_ASM(fldScrTaskCancel);
+INCLUDE_ASM(fldScrUnitTranslateStart);
+INCLUDE_ASM(fldScrUnitTranslateUpdate);
+INCLUDE_ASM(fldScrUnitTranslateShutdown);
+INCLUDE_ASM(fldScrModelUnitTranslate);
+INCLUDE_ASM(fldScrModelDirTranslate);
+INCLUDE_ASM(fldScrModelDstTranslate);
+INCLUDE_ASM(fldScrModelTranslateSetFlag);
+INCLUDE_ASM(fldScrUnitMoveFloatingStart);
+INCLUDE_ASM(fldScrUnitTranslateCameraUpdate);
+INCLUDE_ASM(fldScrTaskWorkFreeShutdown);
+INCLUDE_ASM(fldScrUnitRotateStart);
+INCLUDE_ASM(fldScrUnitMoveUpdate);
+INCLUDE_ASM(fldScrUnitRotateShutdown);
+INCLUDE_ASM(fldScrUnitRotateEnd);
+INCLUDE_ASM(fldScrUnitSetState);
+INCLUDE_ASM(fldScrUnitAnimUpdate);
+INCLUDE_ASM(fldScrUnitRotateFinish);
+INCLUDE_ASM(fldScrPcOfsTranslate);
+INCLUDE_ASM(fldScrModelTalkAnim);
+INCLUDE_ASM(fldScrModelCloneAddMotionStart);
+INCLUDE_ASM(fldScrModelCloneAddMotionUpdate);
+INCLUDE_ASM(fldScrModelAddMotionShutdown);
+INCLUDE_ASM(fldScrMotionIdGet);
+INCLUDE_ASM(fldScrModelCloneAddMotionGetResrc);
+INCLUDE_ASM(fldScrModelLoadSync);
+INCLUDE_ASM(fldScrModelAnimBlendDone);
+INCLUDE_ASM(fldScrModelEndAnimStart);
+INCLUDE_ASM(fldScrResAnimTaskUpdate);
+INCLUDE_ASM(fldScrModelEndAnimShutdown);
+INCLUDE_ASM(fldScrCameraZoomStart);
+INCLUDE_ASM(fldScrCameraZoomUpdate);
+INCLUDE_ASM(fldScrCameraZoomShutdown);
+INCLUDE_ASM(fldScrLoadPathStart);
+INCLUDE_ASM(fldScrLoadPathUpdate);
+INCLUDE_ASM(fldScrLoadPathShutdown);
+INCLUDE_ASM(fldScrLoadPathGetSpline);
+INCLUDE_ASM(fldScrLoadPathSync);
+INCLUDE_ASM(fldScrLoadPathDestroy);
+INCLUDE_ASM(fldScrBossScriptStart);
+INCLUDE_ASM(fldScrBossScriptUpdate);
+INCLUDE_ASM(fldScrBossScriptShutdown);
+INCLUDE_ASM(fldScrSchObjBeginStart);
+INCLUDE_ASM(fldScrSchObjBeginUpdate);
+INCLUDE_ASM(fldScrSchObjBeginShutdown);
+INCLUDE_ASM(fldScrSchObjEndStart);
+INCLUDE_ASM(fldScrSchObjEndUpdate);
+INCLUDE_ASM(fldScrObjEndTaskShutdown);
+INCLUDE_ASM(fldScrObjEndRequest);
+INCLUDE_ASM(fldScrTraestEffectStart);
+INCLUDE_ASM(fldScrEffectFadeUpdate);
+INCLUDE_ASM(fldScrFadeUpdate);
+INCLUDE_ASM(fldScrGetMainWork);
+INCLUDE_ASM(fldScrSetAfterTranslation);
+INCLUDE_ASM(fldScrObjModelSetPosition);
+INCLUDE_ASM(fldLocalUpdatePC);
+INCLUDE_ASM(fldScrCalcDotRate);
+INCLUDE_ASM(fldScrGmcPuzzleStart);
+INCLUDE_ASM(fldScrPuzzleIsGone);
+INCLUDE_ASM(fldScrGmcPuzzleParam);
+INCLUDE_ASM(fldScrGmcObjMoveStart);
+INCLUDE_ASM(fldScrModelTransformLerpUpdate);
+INCLUDE_ASM(fldScrWorkFreeCheckedShutdown);
+INCLUDE_ASM(fldScrGmcObjMoveIsGone);
+INCLUDE_ASM(fldScrGmcTenkeyStart);
+INCLUDE_ASM(fldScrGmcTenkeySync);
+INCLUDE_ASM(fldTenkeyCtrlEntry);
+INCLUDE_ASM(fldTenkeyEnd);
+INCLUDE_ASM(fldSmpEventTaskStart);

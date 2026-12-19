@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/nex/ServerProtocol.h"
 
-INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol7GetTypeEv); // __int64 nn::nex::ServerProtocol::GetType(nn::nex::ServerProtocol *)
-INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol9IsAKindOfEPKc); // __int64 nn::nex::ServerProtocol::IsAKindOf(nn::nex::ServerProtocol *, char *)
-INCLUDE_ASM(_ZN2nn3nex14ServerProtocol31EnforceDeclareSysComponentMacroEv); // __int64 nn::nex::ServerProtocol::EnforceDeclareSysComponentMacro(nn::nex::ServerProtocol *this)
-INCLUDE_ASM(_ZN2nn3nex14ServerProtocol10IsEnforcedEv); // __int64 nn::nex::ServerProtocol::IsEnforced()
-INCLUDE_ASM(_ZN2nn3nex8Protocol20EndPointDisconnectedEPNS0_8EndPointE); // __int64 nn::nex::Protocol::EndPointDisconnected(nn::nex::Protocol *this, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex8Protocol13FaultDetectedEPNS0_8EndPointEj); // __int64 nn::nex::Protocol::FaultDetected(nn::nex::Protocol *this, nn::nex::EndPoint *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex8Protocol5CloneEv); // __int64 nn::nex::Protocol::Clone(nn::nex::Protocol *)
-INCLUDE_ASM(_ZN2nn3nex8Protocol11IsCloneableEv); // __int64 nn::nex::Protocol::IsCloneable()
-INCLUDE_ASM(_ZN2nn3nex14ServerProtocol39DispatchProtocolMessageWithAttemptCountEmPNS0_7MessageES3_PbPiPNS0_8EndPointE); // __int64 nn::nex::ServerProtocol::DispatchProtocolMessageWithAttemptCount(nn::nex::ServerProtocol *this, unsigned __int64, nn::nex::Message *, nn::nex::Message *, bool *, int *, nn::nex::EndPoint *)
-INCLUDE_ASM(_ZN2nn3nex14ServerProtocol21UseAttemptCountMethodEv); // __int64 nn::nex::ServerProtocol::UseAttemptCountMethod(nn::nex::ServerProtocol *this)
-INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol7GetTypeEv); // __int64 nn::nex::ClientProtocol::GetType(nn::nex::ClientProtocol *)
-INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol9IsAKindOfEPKc); // __int64 nn::nex::ClientProtocol::IsAKindOf(nn::nex::ClientProtocol *, char *)
-INCLUDE_ASM(_ZN2nn3nex14ClientProtocol31EnforceDeclareSysComponentMacroEv); // __int64 nn::nex::ClientProtocol::EnforceDeclareSysComponentMacro(nn::nex::ClientProtocol *this)
-INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol15GetProtocolTypeEv); // __int64 nn::nex::ClientProtocol::GetProtocolType(nn::nex::ClientProtocol *)
-INCLUDE_ASM(_ZN2nn3nex39AccountManagementServiceDDLDeclarationsD0Ev); // void nn::nex::AccountManagementServiceDDLDeclarations::~AccountManagementServiceDDLDeclarations(nn::nex::AccountManagementServiceDDLDeclarations *)
-INCLUDE_ASM(_ZN2nn3nex30GlobalNotificationEventManagerD2Ev); // void nn::nex::GlobalNotificationEventManager::~GlobalNotificationEventManager(nn::nex::GlobalNotificationEventManager *)
-INCLUDE_ASM(_ZN2nn3nex30GlobalNotificationEventManagerD0Ev); // void nn::nex::GlobalNotificationEventManager::~GlobalNotificationEventManager(nn::nex::GlobalNotificationEventManager *)
-INCLUDE_ASM(_ZN2nn3nex24NotificationEventManager24ProcessNotificationEventERKNS0_17NotificationEventE); // __int64 nn::nex::NotificationEventManager::ProcessNotificationEvent(nn::nex::NotificationEventManager *this, nn::nex::NotificationEvent *)
+INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol7GetTypeEv);
+INCLUDE_ASM(_ZNK2nn3nex14ServerProtocol9IsAKindOfEPKc);
+INCLUDE_ASM(_ZN2nn3nex14ServerProtocol31EnforceDeclareSysComponentMacroEv);
+INCLUDE_ASM(_ZN2nn3nex14ServerProtocol10IsEnforcedEv);
+INCLUDE_ASM(_ZN2nn3nex8Protocol20EndPointDisconnectedEPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex8Protocol13FaultDetectedEPNS0_8EndPointEj);
+INCLUDE_ASM(_ZNK2nn3nex8Protocol5CloneEv);
+INCLUDE_ASM(_ZN2nn3nex8Protocol11IsCloneableEv);
+INCLUDE_ASM(_ZN2nn3nex14ServerProtocol39DispatchProtocolMessageWithAttemptCountEmPNS0_7MessageES3_PbPiPNS0_8EndPointE);
+INCLUDE_ASM(_ZN2nn3nex14ServerProtocol21UseAttemptCountMethodEv);
+INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol7GetTypeEv);
+INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol9IsAKindOfEPKc);
+INCLUDE_ASM(_ZN2nn3nex14ClientProtocol31EnforceDeclareSysComponentMacroEv);
+INCLUDE_ASM(_ZNK2nn3nex14ClientProtocol15GetProtocolTypeEv);
+INCLUDE_ASM(_ZN2nn3nex39AccountManagementServiceDDLDeclarationsD0Ev);
+INCLUDE_ASM(_ZN2nn3nex30GlobalNotificationEventManagerD2Ev);
+INCLUDE_ASM(_ZN2nn3nex30GlobalNotificationEventManagerD0Ev);
+INCLUDE_ASM(_ZN2nn3nex24NotificationEventManager24ProcessNotificationEventERKNS0_17NotificationEventE);

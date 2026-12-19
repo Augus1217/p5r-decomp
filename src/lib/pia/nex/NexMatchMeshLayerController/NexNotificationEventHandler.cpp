@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexMatchMeshLayerController/NexNotificationEventHandler.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandlerC1Ev); // void nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::NexNotificationEventHandler(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandlerD1Ev); // void nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::~NexNotificationEventHandler(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler7DestroyEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::Destroy(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler17AllClearSessionIdEv); // _QWORD nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::AllClearSessionId(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler25AddParticipantPrincipalIdEjmmh); // void nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::AddParticipantPrincipalId(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *, unsigned int, unsigned __int64, unsigned __int64, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler28RemoveParticipantPrincipalIdEjms); // void nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::RemoveParticipantPrincipalId(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *, unsigned int, unsigned __int64, __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler24ProcessNotificationEventERKNS_3nex17NotificationEventE); // __int64 nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::ProcessNotificationEvent(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *this, nn::nex::NotificationEvent *)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18SetBufferSessionIdEj); // __int64 nn::pia::session::MeshLayerController::SetBufferSessionId(nn::pia::session::MeshLayerController *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController19SetCurrentSessionIdEj); // __int64 nn::pia::session::MeshLayerController::SetCurrentSessionId(nn::pia::session::MeshLayerController *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController21GetJointSessionJobPtrEv); // __int64 nn::pia::session::MeshLayerController::GetJointSessionJobPtr(nn::pia::session::MeshLayerController *this)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController13GetPlayerInfoEh); // __int64 nn::pia::session::MeshLayerController::GetPlayerInfo(nn::pia::session::MeshLayerController *, unsigned __int8)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController17GetPlayerInfoSizeEv); // __int64 nn::pia::session::MeshLayerController::GetPlayerInfoSize(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController30IsPlayersCountedAsParticipantsEv); // __int64 nn::pia::session::MeshLayerController::IsPlayersCountedAsParticipants(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController22IsRegisteredPlayerInfoEv); // __int64 nn::pia::session::MeshLayerController::IsRegisteredPlayerInfo(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController22IsHostMigrationEnabledEv); // __int64 nn::pia::session::MeshLayerController::IsHostMigrationEnabled(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController11IsStartedUpEv); // __int64 nn::pia::session::MeshLayerController::IsStartedUp(nn::pia::session::MeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj32EE5ClearEv); // void nn::pia::common::FixedString<32u>::Clear(void *)
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandlerC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandlerD1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler17AllClearSessionIdEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler25AddParticipantPrincipalIdEjmmh);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler28RemoveParticipantPrincipalIdEjms);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler24ProcessNotificationEventERKNS_3nex17NotificationEventE);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController18SetBufferSessionIdEj);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController19SetCurrentSessionIdEj);
+INCLUDE_ASM(_ZN2nn3pia7session19MeshLayerController21GetJointSessionJobPtrEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController13GetPlayerInfoEh);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController17GetPlayerInfoSizeEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController30IsPlayersCountedAsParticipantsEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController22IsRegisteredPlayerInfoEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController22IsHostMigrationEnabledEv);
+INCLUDE_ASM(_ZNK2nn3pia7session19MeshLayerController11IsStartedUpEv);
+INCLUDE_ASM(_ZN2nn3pia6common11FixedStringILj32EE5ClearEv);

@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/pia/mesh/StationIdTable.h"
 
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTableC1Ev); // void nn::pia::mesh::StationIdTable::StationIdTable(nn::pia::mesh::StationIdTable *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTableD1Ev); // void nn::pia::mesh::StationIdTable::~StationIdTable(nn::pia::mesh::StationIdTable *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable8FinalizeEv); // void nn::pia::mesh::StationIdTable::Finalize(nn::pia::mesh::StationIdTable *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable10InitializeEj); // nn::pia::Result nn::pia::mesh::StationIdTable::Initialize(nn::pia::mesh::StationIdTable *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable5ClearEv); // void nn::pia::mesh::StationIdTable::Clear(nn::pia::mesh::StationIdTable *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable3AddEmhm); // nn::pia::Result nn::pia::mesh::StationIdTable::Add(nn::pia::mesh::StationIdTable *this, unsigned __int64, unsigned __int8, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable31SetJoinEventNotifiedByStationIdEmb); // void nn::pia::mesh::StationIdTable::SetJoinEventNotifiedByStationId(nn::pia::mesh::StationIdTable *, unsigned __int64, bool)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable19GetEntryByStationIdEl); // __int64 nn::pia::mesh::StationIdTable::GetEntryByStationId(nn::pia::mesh::StationIdTable *this, __int64 a2)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable34SetJoinEventNotifiedByStationIndexEhb); // void nn::pia::mesh::StationIdTable::SetJoinEventNotifiedByStationIndex(nn::pia::mesh::StationIdTable *, unsigned __int8, bool)
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable22FindByStationIndexCoreEh); // __int64 nn::pia::mesh::StationIdTable::FindByStationIndexCore(nn::pia::mesh::StationIdTable *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport14StationIdTable17RemoveByStationIdEm); // void __usercall nn::pia::transport::StationIdTable::RemoveByStationId(void *, nn::pia::transport::StationIdTable *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable18FindByStationIndexEPNS2_5EntryEh); // void __usercall nn::pia::mesh::StationIdTable::FindByStationIndex(void *, nn::pia::mesh::StationIdTable *, nn::pia::mesh::StationIdTable::Entry *, unsigned __int8)
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable14FindByUniqueIdEPNS2_5EntryEm); // void __usercall nn::pia::mesh::StationIdTable::FindByUniqueId(void *, nn::pia::mesh::StationIdTable *, nn::pia::mesh::StationIdTable::Entry *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable11GetEntryNumEv); // __int64 nn::pia::mesh::StationIdTable::GetEntryNum(nn::pia::mesh::StationIdTable *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable20SetAvailableEntryNumEj); // void nn::pia::mesh::StationIdTable::SetAvailableEntryNum(nn::pia::mesh::StationIdTable *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable5TraceERKNS0_6common9TraceFlagE); // void nn::pia::mesh::StationIdTable::Trace(nn::pia::mesh::StationIdTable *, nn::pia::common::TraceFlag *)
-INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable10InitializeEv); // void nn::pia::mesh::StationIdTable::Initialize(nn::pia::mesh::StationIdTable *this)
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTableC1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTableD1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable8FinalizeEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable10InitializeEj);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable5ClearEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable3AddEmhm);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable31SetJoinEventNotifiedByStationIdEmb);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable19GetEntryByStationIdEl);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable34SetJoinEventNotifiedByStationIndexEhb);
+INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable22FindByStationIndexCoreEh);
+INCLUDE_ASM(_ZN2nn3pia9transport14StationIdTable17RemoveByStationIdEm);
+INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable18FindByStationIndexEPNS2_5EntryEh);
+INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable14FindByUniqueIdEPNS2_5EntryEm);
+INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable11GetEntryNumEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable20SetAvailableEntryNumEj);
+INCLUDE_ASM(_ZNK2nn3pia4mesh14StationIdTable5TraceERKNS0_6common9TraceFlagE);
+INCLUDE_ASM(_ZN2nn3pia4mesh14StationIdTable10InitializeEv);

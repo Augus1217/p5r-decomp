@@ -1,43 +1,43 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawMoney.h"
 
-INCLUDE_ASM(cmpDrawSprGetHeight); // __int64 cmpDrawSprGetHeight(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpMiscSpriteDraw); // void cmpMiscSpriteDraw(sprWork_s *, int, int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(j_cmpDrawScreenSprite); // void j_cmpDrawScreenSprite(sprWork_s *result, int a2, int a3, unsigned __int8 a4, unsigned __int8 a5, unsigned __int8 a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(cmpDrawSprRenderCenterBase); // void cmpDrawSprRenderCenterBase(sprWork_s *pSprM, int sprNo, float x, float y, float depth, unsigned __int8 red, unsigned __int8 green, unsigned __int8 blue, unsigned __int8 alpha, float scaleX, float scaleY, float mX, float mY, float rotate)
-INCLUDE_ASM(cmpDrawSprRotateRenderThunk); // void cmpDrawSprRotateRenderThunk(sprWork_s *, int, char, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpSpriteDrawQuadEntry); // void cmpSpriteDrawQuadEntry(__int64 a1, int a2, cmpQuadCoords *a3, int a4, unsigned __int8 a5, unsigned __int8 a6, unsigned __int8 a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(cmpSpriteDrawQuadMirrorEntry); // void cmpSpriteDrawQuadMirrorEntry(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(cmpSpriteDrawIndexedEntry); // void cmpSpriteDrawIndexedEntry(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(cmpDrawSprBlendRender); // void cmpDrawSprBlendRender(sprWork_s *a1, int a2, int a3, char a4, char a5, unsigned __int8 a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(cmpMsgFontSetPos); // __int64 cmpMsgFontSetPos(float a1, float a2, long double a3, __int64 a4)
-INCLUDE_ASM(cmpMesRectDraw); // __int64 cmpMesRectDraw(float *, _FRQ *)
-INCLUDE_ASM(cmpMeasureTextEntry); // __int64 cmpMeasureTextEntry(__int64 a1)
-INCLUDE_ASM(cmpMiscDrawString); // __int64 cmpMiscDrawString(unsigned int a1, char a2, char a3, char *a4, int a5, unsigned int a6, float a7, float a8, long double a9)
-INCLUDE_ASM(cmpDrawFontDraw); // __int64 cmpDrawFontDraw(unsigned int, char, char, char *, int, unsigned int, float, float, long double, float)
-INCLUDE_ASM(j_fclDrawTextSetJitter); // __int64 j_fclDrawTextSetJitter(__int64 a1, __int64 a2, long double a3)
-INCLUDE_ASM(j_fclDrawFontRotated); // __int64 j_fclDrawFontRotated(int a1, char a2, unsigned __int8 a3, __int64 a4, unsigned int a5, void *a6, float a7, float a8, long double a9, float a10)
-INCLUDE_ASM(j_itfFontDrawScaled); // _FRQ *j_itfFontDrawScaled(float x, float y, float z, unsigned int rgba, int style, int colno, int State, int id, int message)
-INCLUDE_ASM(cmpGetItemSpriteIdA); // __int64 cmpGetItemSpriteIdA(__int64 a1)
-INCLUDE_ASM(cmpGetItemSpriteIdB); // __int64 cmpGetItemSpriteIdB(__int64 a1)
-INCLUDE_ASM(cmpItemSpriteId); // __int64 cmpItemSpriteId(__int64 a1)
-INCLUDE_ASM(cmpItemRowIndex); // __int64 cmpItemRowIndex(__int64 a1)
-INCLUDE_ASM(cmpDrawItemSprites); // __int64 cmpDrawItemSprites(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, float a10, float a11, double a12, double a13, double a14, double a15, double a16, double a17)
-INCLUDE_ASM(cmpDrawItemIcon); // void cmpDrawItemIcon(sprWork_s *a1, unsigned int a2, int a3, unsigned __int8 a4, unsigned __int8 a5, unsigned __int8 a6, float a7, float a8, float a9, float a10, long double a11, long double a12, long double a13, long double a14)
-INCLUDE_ASM(cmpDrawItemPair); // void cmpDrawItemPair(sprWork_s *a1, unsigned int a2, int a3, unsigned __int8 a4, unsigned __int8 a5, int a6, unsigned __int8 a7, unsigned __int8 a8, float a9, float a10, long double a11, long double a12, long double a13, long double a14, unsigned __int8 a15)
-INCLUDE_ASM(cmpSpriteDraw); // void cmpSpriteDraw(int, unsigned __int8, unsigned __int8, unsigned __int8, __int16, __int16, __int16, float, float, long double, float)
-INCLUDE_ASM(cmpDrawFontIcon); // void cmpDrawFontIcon(char a1, char a2, char a3, char a4, __int16 a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(cmpGaugeDraw); // void cmpGaugeDraw(__int64, cmpGaugeParam *)
-INCLUDE_ASM(cmpMoneyDrawUpdate); // __int64 cmpMoneyDrawUpdate(gfdTask *a1)
-INCLUDE_ASM(cmpSprTaskFree); // __int64 cmpSprTaskFree(gfdTask *)
-INCLUDE_ASM(fclCmpMoneyDrawStart); // void fclCmpMoneyDrawStart(__int64 a1)
-INCLUDE_ASM(cmpDrawAnimPosUpdate); // __int64 cmpDrawAnimPosUpdate(cmpDrawAnimPos *)
-INCLUDE_ASM(cmpDrawAnimNumUpdate); // __int64 cmpDrawAnimNumUpdate(cmpDrawAnimNum *)
-INCLUDE_ASM(fclCmpMoneyDrawSetNormal); // gfdTask *fclCmpMoneyDrawSetNormal(_QWORD)
-INCLUDE_ASM(cmpChangeMoney); // int cmpChangeMoney(int delta, int waitForPanel, int kind)
-INCLUDE_ASM(fclCmpMoneyDrawSetClose); // gfdTask *fclCmpMoneyDrawSetClose(void)
-INCLUDE_ASM(fclMoneyPanelRequestClose); // gfdTask *fclMoneyPanelRequestClose(void)
-INCLUDE_ASM(fclCmpMoneyDrawIsEnded); // __int64 fclCmpMoneyDrawIsEnded()
-INCLUDE_ASM(fclMoneyPanelDraw); // void fclMoneyPanelDraw(__int64, fclMoneyPanelState *)
-INCLUDE_ASM(fclMoneyPanelUpdate); // __int64 fclMoneyPanelUpdate(gfdTask *a1)
-INCLUDE_ASM(fclMoneyPanelDestroy); // __int64 fclMoneyPanelDestroy(gfdTask *)
+INCLUDE_ASM(cmpDrawSprGetHeight);
+INCLUDE_ASM(cmpMiscSpriteDraw);
+INCLUDE_ASM(j_cmpDrawScreenSprite);
+INCLUDE_ASM(cmpDrawSprRenderCenterBase);
+INCLUDE_ASM(cmpDrawSprRotateRenderThunk);
+INCLUDE_ASM(cmpSpriteDrawQuadEntry);
+INCLUDE_ASM(cmpSpriteDrawQuadMirrorEntry);
+INCLUDE_ASM(cmpSpriteDrawIndexedEntry);
+INCLUDE_ASM(cmpDrawSprBlendRender);
+INCLUDE_ASM(cmpMsgFontSetPos);
+INCLUDE_ASM(cmpMesRectDraw);
+INCLUDE_ASM(cmpMeasureTextEntry);
+INCLUDE_ASM(cmpMiscDrawString);
+INCLUDE_ASM(cmpDrawFontDraw);
+INCLUDE_ASM(j_fclDrawTextSetJitter);
+INCLUDE_ASM(j_fclDrawFontRotated);
+INCLUDE_ASM(j_itfFontDrawScaled);
+INCLUDE_ASM(cmpGetItemSpriteIdA);
+INCLUDE_ASM(cmpGetItemSpriteIdB);
+INCLUDE_ASM(cmpItemSpriteId);
+INCLUDE_ASM(cmpItemRowIndex);
+INCLUDE_ASM(cmpDrawItemSprites);
+INCLUDE_ASM(cmpDrawItemIcon);
+INCLUDE_ASM(cmpDrawItemPair);
+INCLUDE_ASM(cmpSpriteDraw);
+INCLUDE_ASM(cmpDrawFontIcon);
+INCLUDE_ASM(cmpGaugeDraw);
+INCLUDE_ASM(cmpMoneyDrawUpdate);
+INCLUDE_ASM(cmpSprTaskFree);
+INCLUDE_ASM(fclCmpMoneyDrawStart);
+INCLUDE_ASM(cmpDrawAnimPosUpdate);
+INCLUDE_ASM(cmpDrawAnimNumUpdate);
+INCLUDE_ASM(fclCmpMoneyDrawSetNormal);
+INCLUDE_ASM(cmpChangeMoney);
+INCLUDE_ASM(fclCmpMoneyDrawSetClose);
+INCLUDE_ASM(fclMoneyPanelRequestClose);
+INCLUDE_ASM(fclCmpMoneyDrawIsEnded);
+INCLUDE_ASM(fclMoneyPanelDraw);
+INCLUDE_ASM(fclMoneyPanelUpdate);
+INCLUDE_ASM(fclMoneyPanelDestroy);

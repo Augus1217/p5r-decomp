@@ -1,52 +1,52 @@
 #include "include_asm.h"
 #include "app/device/nx/net/nxNet_2.h"
 
-INCLUDE_ASM(nxNetQueueStateInit); // __int64 nxNetQueueStateInit(nxNetQueueState *)
-INCLUDE_ASM(nxNetTextBufferClear); // void *nxNetTextBufferClear(__int64 a1)
-INCLUDE_ASM(nxNetEmptyFuncB); // void nxNetEmptyFuncB()
-INCLUDE_ASM(nxNetDeleteThunkA); // __int64 nxNetDeleteThunkA(void *a1)
-INCLUDE_ASM(nxNetPiaStringSetChars); // __int64 __usercall nxNetPiaStringSetChars(nxNetPiaStringBuffer *a1, nxNetPiaStringSource *a2, unsigned int a3, int a4, __int64 a5)
-INCLUDE_ASM(_ZN11ErrMsgShort6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgShort::Encode(errMsgCodec *a1, _DWORD *a2, errMsgWire *a3, unsigned int a4, __int64 a5)
-INCLUDE_ASM(_ZN11ErrMsgShort6DecodeEP17errMsgShortIn_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgShort::Decode(errMsgCodec *a1, errMsgShortIn *a2, unsigned int a3, __int64 a4)
-INCLUDE_ASM(_ZN13piaStringLenA14GetEncodedSizeEv); // __int64 piaStringLenA::GetEncodedSize(ErrMsgShort *this)
-INCLUDE_ASM(nxNetEmptyFuncC); // void nxNetEmptyFuncC()
-INCLUDE_ASM(nxNetDeleteAdjustedThisA); // __int64 nxNetDeleteAdjustedThisA(__int64 a1)
-INCLUDE_ASM(nxNetCallVf6AdjustedThisA); // __int64 __usercall nxNetCallVf6AdjustedThisA(__int64 a1, errMsgWire *a2, errMsgWire *a3, unsigned int a4, __int64 x8_0)
-INCLUDE_ASM(nxNetCallVf7AdjustedThis); // __int64 __usercall nxNetCallVf7AdjustedThis(__int64 a1, errMsgShortIn *a2, unsigned int a3, __int64 x8_0)
-INCLUDE_ASM(nxNetPiaStringGetSize); // __int64 nxNetPiaStringGetSize(__int64 a1)
-INCLUDE_ASM(nxNetEmptyFuncD); // void nxNetEmptyFuncD()
-INCLUDE_ASM(nxNetDeleteThunkB); // __int64 nxNetDeleteThunkB(void *a1)
-INCLUDE_ASM(nxNetPiaStringSetCharsWide); // __int64 __usercall nxNetPiaStringSetCharsWide(nxNetPiaStringBuffer *a1, nxNetPiaStringSourceWide *a2, unsigned int a3, int a4, __int64 a5)
-INCLUDE_ASM(_ZN10ErrMsgLong6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgLong::Encode(errMsgCodec *a1, _DWORD *a2, errMsgWire *a3, unsigned int a4, __int64 a5)
-INCLUDE_ASM(_ZN10ErrMsgLong6DecodeEP16errMsgLongIn_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgLong::Decode(errMsgCodec *a1, errMsgLongIn *a2, unsigned int a3, __int64 a4)
-INCLUDE_ASM(_ZN13piaStringLenB14GetEncodedSizeEv); // __int64 piaStringLenB::GetEncodedSize(ErrMsgLong *this)
-INCLUDE_ASM(nxNetEmptyFuncE); // void nxNetEmptyFuncE()
-INCLUDE_ASM(nxNetDeleteAdjustedThisB); // __int64 nxNetDeleteAdjustedThisB(__int64 a1)
-INCLUDE_ASM(nxNetCallVf6AdjustedThisB); // __int64 __usercall nxNetCallVf6AdjustedThisB(__int64 a1, errMsgWire *a2, errMsgWire *a3, unsigned int a4, __int64 x8_0)
-INCLUDE_ASM(nxNetBaseVf7Thunk); // __int64 __usercall nxNetBaseVf7Thunk(__int64 a1, errMsgLongIn *a2, unsigned int a3, __int64 x8_0)
-INCLUDE_ASM(nxNetPiaStringGetLengthThunk); // __int64 nxNetPiaStringGetLengthThunk(__int64 a1)
-INCLUDE_ASM(nxNetRecordClear); // __int64 nxNetRecordClear(nxNetClearedRecord *)
-INCLUDE_ASM(nxNetDeleteThunk); // __int64 nxNetDeleteThunk(void *a1)
-INCLUDE_ASM(nxNetStringBufSet); // __int64 __usercall nxNetStringBufSet(nxNetPiaStringBuffer *a1, nxNetStringChars *a2, unsigned int a3, int a4, __int64 a5)
-INCLUDE_ASM(_ZN12ErrMsgMedium6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgMedium::Encode(errMsgCodec *a1, _DWORD *a2, errMsgWire *a3, unsigned int a4, __int64 a5)
-INCLUDE_ASM(_ZN12ErrMsgMedium6DecodeEP18errMsgMediumIn_tagjPN2nn3pia6ResultE); // __int64 __usercall ErrMsgMedium::Decode(errMsgCodec *a1, errMsgMediumIn *a2, unsigned int a3, __int64 a4)
-INCLUDE_ASM(_ZN13piaStringLenC14GetEncodedSizeEv); // __int64 piaStringLenC::GetEncodedSize(ErrMsgMedium *this)
-INCLUDE_ASM(nxNetNop); // void nxNetNop()
-INCLUDE_ASM(nxNetDeleteAdjustedThunk); // __int64 nxNetDeleteAdjustedThunk(__int64 a1)
-INCLUDE_ASM(nxNetStringVf6Thunk); // __int64 __usercall nxNetStringVf6Thunk(__int64 a1, errMsgWire *a2, errMsgWire *a3, unsigned int a4, __int64 x8_0)
-INCLUDE_ASM(nxNetStringVf7Thunk); // __int64 __usercall nxNetStringVf7Thunk(__int64 a1, errMsgMediumIn *a2, unsigned int a3, __int64 x8_0)
-INCLUDE_ASM(nxNetPiaStringGetBytesSizeThunk); // __int64 nxNetPiaStringGetBytesSizeThunk(__int64 a1)
-INCLUDE_ASM(nxNetAllocatorInit); // __int64 nxNetAllocatorInit()
-INCLUDE_ASM(nxNetSessionManagerInit); // __int64 nxNetSessionManagerInit()
-INCLUDE_ASM(nxNetSessionManagerCreate); // __int64 nxNetSessionManagerCreate()
-INCLUDE_ASM(nxNetSessionInit); // void nxNetSessionInit(__int64)
-INCLUDE_ASM(_ZN14appNetPeerListD1Ev); // __int64 appNetPeerList::~appNetPeerList(appNetPeerList *this)
-INCLUDE_ASM(_ZN14appNetPeerListD0Ev); // __int64 appNetPeerList::~appNetPeerList(appNetPeerList *this)
-INCLUDE_ASM(_ZN14appNetPeerList6IsOpenEv); // __int64 appNetPeerList::IsOpen(appNetPeerList *this)
-INCLUDE_ASM(_ZN14appNetPeerList4OpenEv); // __int64 appNetPeerList::Open(appNetPeerList *this)
-INCLUDE_ASM(netSessionUpdate); // __int64 netSessionUpdate(appNetPeerList_t *a1)
-INCLUDE_ASM(nxNetSessionRegisterEvents); // __int64 nxNetSessionRegisterEvents(appNetPeerList_t *)
-INCLUDE_ASM(nxNetSessionInfoInit); // __int64 nxNetSessionInfoInit(netSessionCreateParam *)
-INCLUDE_ASM(nxNetSessionInfoDestroy); // __int64 nxNetSessionInfoDestroy(_QWORD *a1)
-INCLUDE_ASM(nxNetPiaObjectDestroyThunk); // __int64 nxNetPiaObjectDestroyThunk(__int64 a1)
-INCLUDE_ASM(netIsProtocolRegistered); // bool netIsProtocolRegistered(appNetProtocolQuery *)
+INCLUDE_ASM(nxNetQueueStateInit);
+INCLUDE_ASM(nxNetTextBufferClear);
+INCLUDE_ASM(nxNetEmptyFuncB);
+INCLUDE_ASM(nxNetDeleteThunkA);
+INCLUDE_ASM(nxNetPiaStringSetChars);
+INCLUDE_ASM(_ZN11ErrMsgShort6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN11ErrMsgShort6DecodeEP17errMsgShortIn_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN13piaStringLenA14GetEncodedSizeEv);
+INCLUDE_ASM(nxNetEmptyFuncC);
+INCLUDE_ASM(nxNetDeleteAdjustedThisA);
+INCLUDE_ASM(nxNetCallVf6AdjustedThisA);
+INCLUDE_ASM(nxNetCallVf7AdjustedThis);
+INCLUDE_ASM(nxNetPiaStringGetSize);
+INCLUDE_ASM(nxNetEmptyFuncD);
+INCLUDE_ASM(nxNetDeleteThunkB);
+INCLUDE_ASM(nxNetPiaStringSetCharsWide);
+INCLUDE_ASM(_ZN10ErrMsgLong6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN10ErrMsgLong6DecodeEP16errMsgLongIn_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN13piaStringLenB14GetEncodedSizeEv);
+INCLUDE_ASM(nxNetEmptyFuncE);
+INCLUDE_ASM(nxNetDeleteAdjustedThisB);
+INCLUDE_ASM(nxNetCallVf6AdjustedThisB);
+INCLUDE_ASM(nxNetBaseVf7Thunk);
+INCLUDE_ASM(nxNetPiaStringGetLengthThunk);
+INCLUDE_ASM(nxNetRecordClear);
+INCLUDE_ASM(nxNetDeleteThunk);
+INCLUDE_ASM(nxNetStringBufSet);
+INCLUDE_ASM(_ZN12ErrMsgMedium6EncodeEPiP14errMsgWire_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN12ErrMsgMedium6DecodeEP18errMsgMediumIn_tagjPN2nn3pia6ResultE);
+INCLUDE_ASM(_ZN13piaStringLenC14GetEncodedSizeEv);
+INCLUDE_ASM(nxNetNop);
+INCLUDE_ASM(nxNetDeleteAdjustedThunk);
+INCLUDE_ASM(nxNetStringVf6Thunk);
+INCLUDE_ASM(nxNetStringVf7Thunk);
+INCLUDE_ASM(nxNetPiaStringGetBytesSizeThunk);
+INCLUDE_ASM(nxNetAllocatorInit);
+INCLUDE_ASM(nxNetSessionManagerInit);
+INCLUDE_ASM(nxNetSessionManagerCreate);
+INCLUDE_ASM(nxNetSessionInit);
+INCLUDE_ASM(_ZN14appNetPeerListD1Ev);
+INCLUDE_ASM(_ZN14appNetPeerListD0Ev);
+INCLUDE_ASM(_ZN14appNetPeerList6IsOpenEv);
+INCLUDE_ASM(_ZN14appNetPeerList4OpenEv);
+INCLUDE_ASM(netSessionUpdate);
+INCLUDE_ASM(nxNetSessionRegisterEvents);
+INCLUDE_ASM(nxNetSessionInfoInit);
+INCLUDE_ASM(nxNetSessionInfoDestroy);
+INCLUDE_ASM(nxNetPiaObjectDestroyThunk);
+INCLUDE_ASM(netIsProtocolRegistered);

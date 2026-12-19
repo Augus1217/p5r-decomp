@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/kernel/appInput.h"
 
-INCLUDE_ASM(appInputSensitivityGetLoadTask); // __int64 appInputSensitivityGetLoadTask()
-INCLUDE_ASM(appOptionGetSmallScale); // float appOptionGetSmallScale(__int64 a1)
-INCLUDE_ASM(appOptionGetLargeScale); // float appOptionGetLargeScale(__int64 a1)
-INCLUDE_ASM(_ZN14gameScaleTableC1EP23gameScaleTableOwner_tag); // __int64 gameScaleTable::gameScaleTable(gameScaleTable *, __int64)
-INCLUDE_ASM(_ZN14gameScaleTableD1Ev); // gfdTask *gameScaleTable::~gameScaleTable(gameScaleTable *this)
-INCLUDE_ASM(_ZN14gameScaleTableD0Ev); // __int64 gameScaleTable::~gameScaleTable(gameScaleTable *)
-INCLUDE_ASM(appInputSensitivityCreate); // void appInputSensitivityCreate()
-INCLUDE_ASM(appInputSensitivityDestroy); // __int64 appInputSensitivityDestroy()
-INCLUDE_ASM(appInputSensitivityUpdateLoad); // void appInputSensitivityUpdateLoad(appInputSensitivityLoad *)
-INCLUDE_ASM(appInputSensitivityApplyParam); // void appInputSensitivityApplyParam(appInputSensitivity *)
-INCLUDE_ASM(appInputSensitivityLoadTaskUpdate); // __int64 appInputSensitivityLoadTaskUpdate()
-INCLUDE_ASM(appInputSensitivityLoadTaskEnd); // void appInputSensitivityLoadTaskEnd()
-INCLUDE_ASM(appKeyMapInit); // void appKeyMapInit(__int64 a1)
-INCLUDE_ASM(_ZN12gameSlotPoolC1EP27gamePeripheralAllocator_tag); // void gameSlotPool::gameSlotPool(gameSlotPool *this, gamePeripheralAllocator *alloc)
-INCLUDE_ASM(_ZN12gameSlotPoolD1Ev); // __int64 gameSlotPool::~gameSlotPool(gameSlotPool *)
-INCLUDE_ASM(_ZN12gameSlotPoolD0Ev); // __int64 gameSlotPool::~gameSlotPool(gameSlotPool *)
-INCLUDE_ASM(appInputGetBinding); // __int64 appInputGetBinding(__int64 a1, __int64 a2)
-INCLUDE_ASM(appInputSetBinding); // void appInputSetBinding(__int64, int, __int16)
-INCLUDE_ASM(appInputGetSlotFirstLink); // __int64 appInputGetSlotFirstLink(__int64 a1, __int64 a2)
-INCLUDE_ASM(appInputGetSlot); // sub_CDE5CC_ret_t *appInputGetSlot(__int64 a1, __int64 a2)
-INCLUDE_ASM(appInputAddSlotLink); // __int64 appInputAddSlotLink(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(appGetEntryByIndex); // sub_CDEAB8_ret_t *appGetEntryByIndex(__int64 a1, __int64 a2)
+INCLUDE_ASM(appInputSensitivityGetLoadTask);
+INCLUDE_ASM(appOptionGetSmallScale);
+INCLUDE_ASM(appOptionGetLargeScale);
+INCLUDE_ASM(_ZN14gameScaleTableC1EP23gameScaleTableOwner_tag);
+INCLUDE_ASM(_ZN14gameScaleTableD1Ev);
+INCLUDE_ASM(_ZN14gameScaleTableD0Ev);
+INCLUDE_ASM(appInputSensitivityCreate);
+INCLUDE_ASM(appInputSensitivityDestroy);
+INCLUDE_ASM(appInputSensitivityUpdateLoad);
+INCLUDE_ASM(appInputSensitivityApplyParam);
+INCLUDE_ASM(appInputSensitivityLoadTaskUpdate);
+INCLUDE_ASM(appInputSensitivityLoadTaskEnd);
+INCLUDE_ASM(appKeyMapInit);
+INCLUDE_ASM(_ZN12gameSlotPoolC1EP27gamePeripheralAllocator_tag);
+INCLUDE_ASM(_ZN12gameSlotPoolD1Ev);
+INCLUDE_ASM(_ZN12gameSlotPoolD0Ev);
+INCLUDE_ASM(appInputGetBinding);
+INCLUDE_ASM(appInputSetBinding);
+INCLUDE_ASM(appInputGetSlotFirstLink);
+INCLUDE_ASM(appInputGetSlot);
+INCLUDE_ASM(appInputAddSlotLink);
+INCLUDE_ASM(appGetEntryByIndex);

@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/nex/MatchMakingClient.h"
 
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientC1Ev); // void nn::nex::MatchMakingClient::MatchMakingClient(nn::nex::MatchMakingClient *this)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient17RegisterPrototypeEPNS0_9GatheringE); // __int64 nn::nex::MatchMakingClient::RegisterPrototype(nn::nex::MatchMakingClient *, nn::nex::Gathering *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientD1Ev); // void nn::nex::MatchMakingClient::~MatchMakingClient(nn::nex::MatchMakingClient *)
-INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter13UnregisterUseEv); // _QWORD nn::nex::AnyGatheringAdapter::UnregisterUse(nn::nex::AnyGatheringAdapter *this)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientD0Ev); // void nn::nex::MatchMakingClient::~MatchMakingClient(nn::nex::MatchMakingClient *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient33UpdateProtocolsDefaultCredentialsEPNS0_11CredentialsE); // __int64 nn::nex::MatchMakingClient::UpdateProtocolsDefaultCredentials(nn::nex::MatchMakingClient *this, nn::nex::Credentials *)
-INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter17RegisterPrototypeEPNS0_9GatheringE); // _QWORD nn::nex::AnyGatheringAdapter::RegisterPrototype(nn::nex::AnyGatheringAdapter *this, nn::nex::Gathering *)
-INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter19UnregisterPrototypeERKNS0_6StringE); // __int64 nn::nex::AnyGatheringAdapter::UnregisterPrototype(nn::nex::AnyGatheringAdapter *this, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient23CallUnregisterGatheringEPNS0_19ProtocolCallContextEPbRKj); // _QWORD nn::nex::MatchMakingProtocolClient::CallUnregisterGathering(nn::nex::MatchMakingProtocolClient *this, nn::nex::ProtocolCallContext *, bool *, unsigned int *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient19UnregisterGatheringEPNS0_19ProtocolCallContextEj); // __int64 nn::nex::MatchMakingClient::UnregisterGathering(nn::nex::MatchMakingClient *, nn::nex::ProtocolCallContext *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex28MatchMakingProtocolExtClient20CallEndParticipationEPNS0_19ProtocolCallContextEPbRKjRKNS0_6StringE); // _QWORD nn::nex::MatchMakingProtocolExtClient::CallEndParticipation(nn::nex::MatchMakingProtocolExtClient *this, nn::nex::ProtocolCallContext *, bool *, unsigned int *, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient16EndParticipationEPNS0_19ProtocolCallContextEjRKNS0_6StringE); // __int64 nn::nex::MatchMakingClient::EndParticipation(nn::nex::MatchMakingClient *, nn::nex::ProtocolCallContext *, unsigned int, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient25MigrateGatheringOwnershipEPNS0_19ProtocolCallContextEjRKNS0_5qListImEE); // __int64 nn::nex::MatchMakingClient::MigrateGatheringOwnership(nn::nex::MatchMakingClient *this, nn::nex::ProtocolCallContext *, unsigned int, nn::nex::qList *)
-INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient29CallMigrateGatheringOwnershipEPNS0_19ProtocolCallContextERKjRKNS0_5qListImEERKb); // __int64 nn::nex::MatchMakingProtocolClient::CallMigrateGatheringOwnership(nn::nex::MatchMakingProtocolClient *this, nn::nex::ProtocolCallContext *, unsigned int *, nn::nex::qList *, bool *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient17UpdateSessionHostEPNS0_19ProtocolCallContextEjb); // __int64 nn::nex::MatchMakingClient::UpdateSessionHost(nn::nex::MatchMakingClient *, nn::nex::ProtocolCallContext *, unsigned int, bool)
-INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient21CallUpdateSessionHostEPNS0_19ProtocolCallContextERKjRKb); // _QWORD nn::nex::MatchMakingProtocolClient::CallUpdateSessionHost(nn::nex::MatchMakingProtocolClient *this, nn::nex::ProtocolCallContext *, unsigned int *, bool *)
-INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient14GetSessionURLsEPNS0_19ProtocolCallContextEjPNS0_5qListINS0_10StationURLEEE); // __int64 nn::nex::MatchMakingClient::GetSessionURLs(nn::nex::MatchMakingClient *, nn::nex::ProtocolCallContext *, unsigned int, void *)
-INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient18CallGetSessionURLsEPNS0_19ProtocolCallContextERKjPNS0_5qListINS0_10StationURLEEE); // __int64 nn::nex::MatchMakingProtocolClient::CallGetSessionURLs(nn::nex::MatchMakingProtocolClient *this, nn::nex::ProtocolCallContext *, unsigned int *, nn::nex::qList *)
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientC1Ev);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient17RegisterPrototypeEPNS0_9GatheringE);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientD1Ev);
+INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter13UnregisterUseEv);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClientD0Ev);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient33UpdateProtocolsDefaultCredentialsEPNS0_11CredentialsE);
+INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter17RegisterPrototypeEPNS0_9GatheringE);
+INCLUDE_ASM(_ZN2nn3nex19AnyGatheringAdapter19UnregisterPrototypeERKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient23CallUnregisterGatheringEPNS0_19ProtocolCallContextEPbRKj);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient19UnregisterGatheringEPNS0_19ProtocolCallContextEj);
+INCLUDE_ASM(_ZN2nn3nex28MatchMakingProtocolExtClient20CallEndParticipationEPNS0_19ProtocolCallContextEPbRKjRKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient16EndParticipationEPNS0_19ProtocolCallContextEjRKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient25MigrateGatheringOwnershipEPNS0_19ProtocolCallContextEjRKNS0_5qListImEE);
+INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient29CallMigrateGatheringOwnershipEPNS0_19ProtocolCallContextERKjRKNS0_5qListImEERKb);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient17UpdateSessionHostEPNS0_19ProtocolCallContextEjb);
+INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient21CallUpdateSessionHostEPNS0_19ProtocolCallContextERKjRKb);
+INCLUDE_ASM(_ZN2nn3nex17MatchMakingClient14GetSessionURLsEPNS0_19ProtocolCallContextEjPNS0_5qListINS0_10StationURLEEE);
+INCLUDE_ASM(_ZN2nn3nex25MatchMakingProtocolClient18CallGetSessionURLsEPNS0_19ProtocolCallContextERKjPNS0_5qListINS0_10StationURLEEE);

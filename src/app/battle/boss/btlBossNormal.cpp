@@ -1,24 +1,29 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossNormal.h"
 
-INCLUDE_ASM(_ZN13btlBossNormal7OnStartEP19btlBossStartArg_tag); // void btlBossNormal::OnStart(btlBossNormal *this, btlBossStartRequest *)
-INCLUDE_ASM(_ZN13btlBossNormal23CreateFormationFilenameEPcPN3btl7PackageE); // void btlBossNormal::CreateFormationFilename(btl::Boss *, btlBossEndParam *, btl::Package *)
-INCLUDE_ASM(_ZN13btlBossNormal15ResetUnitStatesEP22btlBossUnitListArg_tag); // void btlBossNormal::ResetUnitStates(btlBossNormal *this, btlBossUnitStateList *)
-INCLUDE_ASM(_ZN13btlBossNormal14SelectAITargetElP24btlBossActionContext_tag); // __int64 btlBossNormal::SelectAITarget(btlBossNormal *this, __int64 a2, btlBossActionContext *a3)
-INCLUDE_ASM(_ZN13btlBossNormal21SelectAITargetDefaultEv); // __int64 btlBossNormal::SelectAITargetDefault(btlBossNormal *this)
-INCLUDE_ASM(_ZN13btlBossNormal9IsSkippedEv); // __int64 btlBossNormal::IsSkipped(btlBossNormal *this)
-INCLUDE_ASM(_ZN13btlBossNormal7GetFlagEv); // __int64 btlBossNormal::GetFlag(btlBossNormal *this)
+INCLUDE_ASM(_ZN13btlBossNormal7OnStartEP19btlBossStartArg_tag);
+INCLUDE_ASM(_ZN13btlBossNormal23CreateFormationFilenameEPcPN3btl7PackageE);
+INCLUDE_ASM(_ZN13btlBossNormal15ResetUnitStatesEP22btlBossUnitListArg_tag);
+INCLUDE_ASM(_ZN13btlBossNormal14SelectAITargetElP24btlBossActionContext_tag);
+INCLUDE_ASM(_ZN13btlBossNormal21SelectAITargetDefaultEv);
+INCLUDE_ASM(_ZN13btlBossNormal9IsSkippedEv);
+INCLUDE_ASM(_ZN13btlBossNormal7GetFlagEv);
+
 s64 btlBossNormal::CanExecute()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN13btlBossNormal10IsFinishedEv); // __int64 btlBossNormal::IsFinished(btlBossNormal *this)
+
+INCLUDE_ASM(_ZN13btlBossNormal10IsFinishedEv);
+
 s64 btlBossNormal::IsValid()
 {
     return 1;
 }
-INCLUDE_ASM(_ZN13btlBossNormal20CheckTargetConditionEP19btlBossCheckArg_tagP25btlBossCheckTargetArg_tag); // __int64 btlBossNormal::CheckTargetCondition(btlBossNormal *this, btlBossPartyCheck *, btlBossTargetListCheck *)
-INCLUDE_ASM(_ZN13btlBossNormalD0Ev); // void btlBossNormal::~btlBossNormal(btlBossCleanupObject *)
+
+INCLUDE_ASM(_ZN13btlBossNormal20CheckTargetConditionEP19btlBossCheckArg_tagP25btlBossCheckTargetArg_tag);
+INCLUDE_ASM(_ZN13btlBossNormalD0Ev);
+
 s64 btlBossNormal::IsActive()
 {
     return 1;

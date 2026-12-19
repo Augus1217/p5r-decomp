@@ -1,9 +1,9 @@
 #include "include_asm.h"
 #include "app/event/command/evtCmd_CAMERA_SET_DIRECT.h"
 
-INCLUDE_ASM(evtCommandRequest_CAMERA_SET_DIRECT); // __int64 evtCommandRequest_CAMERA_SET_DIRECT(evtCommandArgCamera *)
-INCLUDE_ASM(evtMoverAlpha); // float evtMoverAlpha(evtMoverTaskContext *)
-INCLUDE_ASM(evtMoverFreeTexture); // void evtMoverFreeTexture(evtTask *)
-INCLUDE_ASM(evtFileParamInit_CAMERA_SET_DIRECT); // void evtFileParamInit_CAMERA_SET_DIRECT(evtFileWork_s *a_hFile, evtFileCommandData_s *a_pCommandData)
-INCLUDE_ASM(evtFileParamInput_CAMERA_SET_DIRECT); // void evtFileParamInput_CAMERA_SET_DIRECT(evtFileCommandData_s *a_pCommandData, evtCameraSetDirectPos *, unsigned __int8 a_EndianType, unsigned int a_FileVersion)
-INCLUDE_ASM(evtMiscWriteCameraRecord); // void evtMiscWriteCameraRecord(void *, evtMiscCameraRecordParam *, char)
+INCLUDE_ASM(evtCommandRequest_CAMERA_SET_DIRECT);
+INCLUDE_ASM(evtMoverAlpha);
+INCLUDE_ASM(evtMoverFreeTexture);
+INCLUDE_ASM(evtFileParamInit_CAMERA_SET_DIRECT);
+INCLUDE_ASM(evtFileParamInput_CAMERA_SET_DIRECT);
+INCLUDE_ASM(evtMiscWriteCameraRecord);

@@ -1,12 +1,12 @@
 #include "include_asm.h"
 #include "app/field/fldRiskMeterCmn.h"
 
-INCLUDE_ASM(fldRiskMeterGetEntry); // void *fldRiskMeterGetEntry(unsigned __int16 index)
-INCLUDE_ASM(fldRiskMeterGetScrName); // void *fldRiskMeterGetScrName(unsigned __int16 index)
-INCLUDE_ASM(fldRiskMeterSearchEntry); // __int64 fldRiskMeterSearchEntry(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldRiskMeterFindFlagEntry); // unsigned __int16 fldRiskMeterFindFlagEntry(unsigned __int16 kind, unsigned __int16 id)
-INCLUDE_ASM(fldRiskMeterGetMenuTable); // fldRiskMeterMenu *fldRiskMeterGetMenuTable()
-INCLUDE_ASM(fldRiskMeterGetCmnBlock); // fldRiskMeterCmnHeader *fldRiskMeterGetCmnBlock()
-INCLUDE_ASM(fldRiskMeterGetTvSchedule); // fldRiskMeterTvSchedule *fldRiskMeterGetTvSchedule()
-INCLUDE_ASM(fldRiskMeterGetCmnIndexEntry); // void *fldRiskMeterGetCmnIndexEntry(unsigned __int16 index)
-INCLUDE_ASM(fldRiskMeterGetCmnValue); // __int64 fldRiskMeterGetCmnValue()
+INCLUDE_ASM(fldRiskMeterGetEntry);
+INCLUDE_ASM(fldRiskMeterGetScrName);
+INCLUDE_ASM(fldRiskMeterSearchEntry);
+INCLUDE_ASM(fldRiskMeterFindFlagEntry);
+INCLUDE_ASM(fldRiskMeterGetMenuTable);
+INCLUDE_ASM(fldRiskMeterGetCmnBlock);
+INCLUDE_ASM(fldRiskMeterGetTvSchedule);
+INCLUDE_ASM(fldRiskMeterGetCmnIndexEntry);
+INCLUDE_ASM(fldRiskMeterGetCmnValue);

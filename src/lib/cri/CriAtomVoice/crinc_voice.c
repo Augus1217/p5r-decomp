@@ -1,21 +1,21 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomVoice/crinc_voice.h"
 
-INCLUDE_ASM(criNcVoice_QueryStatus); // _QWORD *criNcVoice_QueryStatus(__int64)
-INCLUDE_ASM(criNcVoice_QueryInfo); // _QWORD *criNcVoice_QueryInfo(__int64)
-INCLUDE_ASM(criNcVoice_QueryState); // _QWORD *criNcVoice_QueryState(__int64)
-INCLUDE_ASM(criNcVoice_QueryParam); // _QWORD *criNcVoice_QueryParam(__int64)
-INCLUDE_ASM(criNcVoice_GetWorkSize_0); // __int64 criNcVoice_GetWorkSize_0(__int64)
-INCLUDE_ASM(criNcVoice_Reset); // __int64 criNcVoice_Reset(__int64)
-INCLUDE_ASM(criNcVoice_Initialize); // void criNcVoice_Initialize()
-INCLUDE_ASM(criNcVoice_Finalize); // void criNcVoice_Finalize()
-INCLUDE_ASM(criNcVoice_QueryFlags); // __int64 criNcVoice_QueryFlags(__int64)
-INCLUDE_ASM(criNcVoice_QueryMode); // __int64 criNcVoice_QueryMode(__int64)
-INCLUDE_ASM(criNcVoice_QueryPriority); // __int64 criNcVoice_QueryPriority(__int64)
-INCLUDE_ASM(criSjx_SetPaused); // __int64 criSjx_SetPaused(unsigned __int64, int)
-INCLUDE_ASM(criSjxPacketPool_Init); // __int64 criSjxPacketPool_Init(__int64 *, __int64)
-INCLUDE_ASM(criSjx_FillPackets); // __int64 criSjx_FillPackets(unsigned __int64)
-INCLUDE_ASM(criNcVoice_CalculateActiveSize); // __int64 criNcVoice_CalculateActiveSize(__int64)
-INCLUDE_ASM(criNcVoice_SetCallbacks); // __int64 criNcVoice_SetCallbacks(unsigned __int64, __int64, __int64)
-INCLUDE_ASM(criAtomInstrument_GetOutputFormat); // __int64 criAtomInstrument_GetOutputFormat(__int64, unsigned int *)
-INCLUDE_ASM(criSjx_GetStatus); // __int64 criSjx_GetStatus(__int64)
+INCLUDE_ASM(criNcVoice_QueryStatus);
+INCLUDE_ASM(criNcVoice_QueryInfo);
+INCLUDE_ASM(criNcVoice_QueryState);
+INCLUDE_ASM(criNcVoice_QueryParam);
+INCLUDE_ASM(criNcVoice_GetWorkSize_0);
+INCLUDE_ASM(criNcVoice_Reset);
+INCLUDE_ASM(criNcVoice_Initialize);
+INCLUDE_ASM(criNcVoice_Finalize);
+INCLUDE_ASM(criNcVoice_QueryFlags);
+INCLUDE_ASM(criNcVoice_QueryMode);
+INCLUDE_ASM(criNcVoice_QueryPriority);
+INCLUDE_ASM(criSjx_SetPaused);
+INCLUDE_ASM(criSjxPacketPool_Init);
+INCLUDE_ASM(criSjx_FillPackets);
+INCLUDE_ASM(criNcVoice_CalculateActiveSize);
+INCLUDE_ASM(criNcVoice_SetCallbacks);
+INCLUDE_ASM(criAtomInstrument_GetOutputFormat);
+INCLUDE_ASM(criSjx_GetStatus);

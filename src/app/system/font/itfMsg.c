@@ -1,60 +1,60 @@
 #include "include_asm.h"
 #include "app/system/font/itfMsg.h"
 
-INCLUDE_ASM(itfMsgWinBackStart); // void itfMsgWinBackStart()
-INCLUDE_ASM(itfMsgFadeUpdate); // __int64 itfMsgFadeUpdate(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5)
-INCLUDE_ASM(itfMsgFadeReset); // void itfMsgFadeReset()
-INCLUDE_ASM(itfMsgGetTask); // __int64 itfMsgGetTask()
-INCLUDE_ASM(itfMsgUpdateState); // __int64 itfMsgUpdateState()
-INCLUDE_ASM(itfMsgSetFlag); // __int64 itfMsgSetFlag(__int64 clearState)
-INCLUDE_ASM(itfMsgCommitState); // __int64 itfMsgCommitState()
-INCLUDE_ASM(itfMsgSetEnabled); // __int64 itfMsgSetEnabled(__int64 enabled)
-INCLUDE_ASM(itfMsgSetOwner); // void itfMsgSetOwner(__int64)
-INCLUDE_ASM(itfMsgResetOwner); // void itfMsgResetOwner()
-INCLUDE_ASM(itfSbmCutinTextureLoad); // void itfSbmCutinTextureLoad(itfSbmCutinLoad *)
-INCLUDE_ASM(itfSbmCutinAnimUpdate); // __int64 itfSbmCutinAnimUpdate(itfSbmCutinAnim *)
-INCLUDE_ASM(itfSbmCutinVoiceUpdate); // void itfSbmCutinVoiceUpdate(itfSbmCutinDraw *, float)
-INCLUDE_ASM(itfMsgDrawDimmed); // __int64 itfMsgDrawDimmed(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMsgWaitTexture); // __int64 itfMsgWaitTexture(gfdTask *a1)
-INCLUDE_ASM(itfMsgTaskFree); // __int64 itfMsgTaskFree(gfdTask *)
-INCLUDE_ASM(itfMsgDrawAnimWindow); // void itfMsgDrawAnimWindow(itfMesWindowWork *, float, float, float, float)
-INCLUDE_ASM(itfMsgDrawIfVisible); // void itfMsgDrawIfVisible(__int64, itfMesWindowWork *)
-INCLUDE_ASM(itfMsgDrawFade); // __int64 itfMsgDrawFade()
-INCLUDE_ASM(itfMsgProcedure_ASSIST); // __int64 itfMsgProcedure_ASSIST(__int64 a1, void *a2)
-INCLUDE_ASM(itfMsgAssistQueueDraw); // void itfMsgAssistQueueDraw(int, _QWORD *)
-INCLUDE_ASM(itfMsgSetId); // _DWORD *itfMsgSetId(int slot, int id, int value)
-INCLUDE_ASM(itfSetMode); // void itfSetMode(__int64)
-INCLUDE_ASM(itfMsgDrawAssist); // void itfMsgDrawAssist(__int64, itfMsgAssistDraw *)
-INCLUDE_ASM(itfMsgProcWinDrawRotatedQuad); // void itfMsgProcWinDrawRotatedQuad(__int64, unsigned __int8, unsigned __int8, unsigned __int8, gfdTexture *, float, float, float, float, float, float, float, __int64, __int64, __int64, itfMesManagerVec2 *, __int64)
-INCLUDE_ASM(itfMsgProcWinDrawTask); // __int64 itfMsgProcWinDrawTask(__int64 unused, itfMsgProcWin *win)
-INCLUDE_ASM(itfMsgProcWinDraw); // void itfMsgProcWinDraw(itfMsgProcWin *)
-INCLUDE_ASM(itfMsgProcWinDrawTaskNoFade); // __int64 itfMsgProcWinDrawTaskNoFade(__int64 unused, itfMsgProcWin *win)
-INCLUDE_ASM(itfMsgProcWinDrawFade); // float itfMsgProcWinDrawFade(__int64, itfMsgProcWin *)
-INCLUDE_ASM(itfEffectSpawn); // float itfEffectSpawn(itfMsgEffect *)
-INCLUDE_ASM(itfEffectDraw); // __int64 itfEffectDraw(gfdTask *a1)
-INCLUDE_ASM(itfEffectFree); // __int64 itfEffectFree(gfdTask *)
-INCLUDE_ASM(itfMsgProcedureGreetingCall); // __int64 itfMsgProcedureGreetingCall(void *, void *)
-INCLUDE_ASM(itfEffectUpdate); // __int64 itfEffectUpdate(itfEffect *)
-INCLUDE_ASM(itfMsgSpeakerFontInit); // void itfMsgSpeakerFontInit(int, itfMsgSpeakerInit *)
-INCLUDE_ASM(itfMsgSetGreetingArgs); // __int64 itfMsgSetGreetingArgs(__int64 msg, int value, __int16 pos, __int16 greetingId, char flag)
-INCLUDE_ASM(itfMsgSpeakerFontInitOffset); // __int64 itfMsgSpeakerFontInitOffset(__int64 a1, float a2, float a3)
-INCLUDE_ASM(itfGreetingTaskClose); // gfdTask *itfGreetingTaskClose()
-INCLUDE_ASM(itfGreetingGetValue); // unsigned int itfGreetingGetValue()
-INCLUDE_ASM(itfMsgProcWinDrawItem); // void itfMsgProcWinDrawItem(itfMsgProcWin *, int, char, float, float)
-INCLUDE_ASM(itfMsgProcWinDrawFrame); // void itfMsgProcWinDrawFrame(itfMsgProcWin *, unsigned int, unsigned __int8, unsigned __int8, float)
-INCLUDE_ASM(j_gfdMemFree_20); // __int64 j_gfdMemFree_20(__int64 a1)
-INCLUDE_ASM(itfEffectUpdateMotion); // void itfEffectUpdateMotion(itfEffect *)
-INCLUDE_ASM(itfSlotPoseCalc); // float itfSlotPoseCalc(itfPose *, int, int, float *)
-INCLUDE_ASM(itfMsgProcedureMindCall); // bool itfMsgProcedureMindCall(void *, int)
-INCLUDE_ASM(itfMsgWindowSimpleUpdate); // __int64 itfMsgWindowSimpleUpdate(int, itfMsgWindowSimpleWork *)
-INCLUDE_ASM(itfSelectUpdate); // __int64 itfSelectUpdate(int, itfSelect *)
-INCLUDE_ASM(itfMsgStyleLoad); // _DWORD *itfMsgStyleLoad(int, itfMsgStyle *)
-INCLUDE_ASM(itfStateClear); // void itfStateClear()
-INCLUDE_ASM(itfMsgDrawRotated); // void itfMsgDrawRotated(__int64 layer, float alpha)
-INCLUDE_ASM(itfMsgSetGreetingFlag); // _DWORD *itfMsgSetGreetingFlag(int msg)
-INCLUDE_ASM(itfGreetingGetPos); // __int64 itfGreetingGetPos(itfSpritePivot *)
-INCLUDE_ASM(itfGreetingDraw); // void itfGreetingDraw(__int64, itfGreeting *)
-INCLUDE_ASM(itfGreetingDrawQuad); // void itfGreetingDrawQuad(itfGreetingAnim *, int, char, __int16, char, float, float, float, float)
-INCLUDE_ASM(itfWaveUpdate); // void itfWaveUpdate(itfMesManagerQuad *)
-INCLUDE_ASM(itfSelectDrawAll); // void itfSelectDrawAll(__int64, itfSelectView *)
-INCLUDE_ASM(itfSelectDrawOne); // void itfSelectDrawOne(__int64, itfSelectOneItem *)
+INCLUDE_ASM(itfMsgWinBackStart);
+INCLUDE_ASM(itfMsgFadeUpdate);
+INCLUDE_ASM(itfMsgFadeReset);
+INCLUDE_ASM(itfMsgGetTask);
+INCLUDE_ASM(itfMsgUpdateState);
+INCLUDE_ASM(itfMsgSetFlag);
+INCLUDE_ASM(itfMsgCommitState);
+INCLUDE_ASM(itfMsgSetEnabled);
+INCLUDE_ASM(itfMsgSetOwner);
+INCLUDE_ASM(itfMsgResetOwner);
+INCLUDE_ASM(itfSbmCutinTextureLoad);
+INCLUDE_ASM(itfSbmCutinAnimUpdate);
+INCLUDE_ASM(itfSbmCutinVoiceUpdate);
+INCLUDE_ASM(itfMsgDrawDimmed);
+INCLUDE_ASM(itfMsgWaitTexture);
+INCLUDE_ASM(itfMsgTaskFree);
+INCLUDE_ASM(itfMsgDrawAnimWindow);
+INCLUDE_ASM(itfMsgDrawIfVisible);
+INCLUDE_ASM(itfMsgDrawFade);
+INCLUDE_ASM(itfMsgProcedure_ASSIST);
+INCLUDE_ASM(itfMsgAssistQueueDraw);
+INCLUDE_ASM(itfMsgSetId);
+INCLUDE_ASM(itfSetMode);
+INCLUDE_ASM(itfMsgDrawAssist);
+INCLUDE_ASM(itfMsgProcWinDrawRotatedQuad);
+INCLUDE_ASM(itfMsgProcWinDrawTask);
+INCLUDE_ASM(itfMsgProcWinDraw);
+INCLUDE_ASM(itfMsgProcWinDrawTaskNoFade);
+INCLUDE_ASM(itfMsgProcWinDrawFade);
+INCLUDE_ASM(itfEffectSpawn);
+INCLUDE_ASM(itfEffectDraw);
+INCLUDE_ASM(itfEffectFree);
+INCLUDE_ASM(itfMsgProcedureGreetingCall);
+INCLUDE_ASM(itfEffectUpdate);
+INCLUDE_ASM(itfMsgSpeakerFontInit);
+INCLUDE_ASM(itfMsgSetGreetingArgs);
+INCLUDE_ASM(itfMsgSpeakerFontInitOffset);
+INCLUDE_ASM(itfGreetingTaskClose);
+INCLUDE_ASM(itfGreetingGetValue);
+INCLUDE_ASM(itfMsgProcWinDrawItem);
+INCLUDE_ASM(itfMsgProcWinDrawFrame);
+INCLUDE_ASM(j_gfdMemFree_20);
+INCLUDE_ASM(itfEffectUpdateMotion);
+INCLUDE_ASM(itfSlotPoseCalc);
+INCLUDE_ASM(itfMsgProcedureMindCall);
+INCLUDE_ASM(itfMsgWindowSimpleUpdate);
+INCLUDE_ASM(itfSelectUpdate);
+INCLUDE_ASM(itfMsgStyleLoad);
+INCLUDE_ASM(itfStateClear);
+INCLUDE_ASM(itfMsgDrawRotated);
+INCLUDE_ASM(itfMsgSetGreetingFlag);
+INCLUDE_ASM(itfGreetingGetPos);
+INCLUDE_ASM(itfGreetingDraw);
+INCLUDE_ASM(itfGreetingDrawQuad);
+INCLUDE_ASM(itfWaveUpdate);
+INCLUDE_ASM(itfSelectDrawAll);
+INCLUDE_ASM(itfSelectDrawOne);

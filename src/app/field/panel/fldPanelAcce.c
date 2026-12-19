@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelAcce.h"
 
-INCLUDE_ASM(fldPanelSparkleUpdate); // __int64 fldPanelSparkleUpdate(fldPanelSparkleOwner *, float)
-INCLUDE_ASM(fldPanelSparkleDrawGlow); // void fldPanelSparkleDrawGlow(fldPanelSparkleDrawOwner *)
-INCLUDE_ASM(fldPanelShineAddDefault); // __int64 fldPanelShineAddDefault(__int64 a1)
-INCLUDE_ASM(fldPanelShineUpdate); // __int64 fldPanelShineUpdate(fldPanelShineOwner *, float)
-INCLUDE_ASM(fldPanelSparkleDraw); // void fldPanelSparkleDraw(fldPanelSparkleDrawOwner *)
-INCLUDE_ASM(fldPanelSparkleAdd); // utlListNodeWork_s *fldPanelSparkleAdd(utlListNodeWork_s *result, int a2, int a3)
-INCLUDE_ASM(fldPanelSparkleInit); // void fldPanelSparkleInit(utlListNodeWork_s *, fldPanelSparkleNode *, int, int)
-INCLUDE_ASM(j_gfdMemFree_16); // __int64 j_gfdMemFree_16(__int64 a1)
-INCLUDE_ASM(fldPanelSparkleSetRenderState); // __int64 fldPanelSparkleSetRenderState()
-INCLUDE_ASM(fldPanelShineAdd); // utlListNodeWork_s *fldPanelShineAdd(utlListNodeWork_s *result, int a2, int a3)
-INCLUDE_ASM(fldPanelShineInit); // void fldPanelShineInit(utlListNodeWork_s *, fldPanelSparkleNode *, int, int)
-INCLUDE_ASM(j_gfdMemFree_17); // __int64 j_gfdMemFree_17(__int64 a1)
-INCLUDE_ASM(fldPanelDrawListCall); // __int64 fldPanelDrawListCall(__int64, fldPanelDrawListEntry *)
-INCLUDE_ASM(fldPanelStrokeDraw); // void fldPanelStrokeDraw(__int64 result, unsigned __int8 a2, unsigned __int8 a3, unsigned __int8 a4, __int64 a5, unsigned int a6, __int64 a7, unsigned int a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, float a16, float a17, int a18)
-INCLUDE_ASM(fldMissionAcceWidgetInit); // void fldMissionAcceWidgetInit(fldMissionAcceWidget *)
-INCLUDE_ASM(fldMissionAcceTextStarReset); // void fldMissionAcceTextStarReset(__int16 *, float)
-INCLUDE_ASM(fldMissionAcceAnimInit); // float fldMissionAcceAnimInit(fldMissionAcceAnim *, float, float)
-INCLUDE_ASM(fldMissionAcceTextUpdate); // __int64 fldMissionAcceTextUpdate(fldMissionAcceText *, char)
-INCLUDE_ASM(fldMissionAcceEffectUpdate); // __int64 fldMissionAcceEffectUpdate(unsigned int *a1)
-INCLUDE_ASM(fldMissionAcceEffectInit); // float fldMissionAcceEffectInit(fldMissionAcceEffect *, char)
-INCLUDE_ASM(fldMissionAcceListInit); // __int64 fldMissionAcceListInit(fldMissionAcceList *)
-INCLUDE_ASM(fldPanelStampPartsDraw); // void fldPanelStampPartsDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7, double a8, float a9, float a10, float a11)
-INCLUDE_ASM(fldPanelStampPartsDrawAll); // __n128 fldPanelStampPartsDrawAll(fldPanelStampPartsParam *, char, int, unsigned int, unsigned __int8, char, long double, long double, long double, float, float, float)
-INCLUDE_ASM(fldMissionAcceQuadUpdate); // void fldMissionAcceQuadUpdate(fldQuad *)
-INCLUDE_ASM(fldPanelCircleDraw); // __int64 fldPanelCircleDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(fldPanelStampPartDraw); // void fldPanelStampPartDraw(__int64, int, unsigned int, unsigned __int8, char, float, float, float, float, float, float)
-INCLUDE_ASM(fldPanelInstKillStart); // __int64 fldPanelInstKillStart(gfdTask *, __int64)
-INCLUDE_ASM(fldPanelInstKillResultUpdate); // __int64 fldPanelInstKillResultUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldPanelInstKillMeshDelete); // __int64 fldPanelInstKillMeshDelete(gfdTask *)
-INCLUDE_ASM(fldFlagPanelSetFlag); // void fldFlagPanelSetFlag(fldFlagPanel *)
+INCLUDE_ASM(fldPanelSparkleUpdate);
+INCLUDE_ASM(fldPanelSparkleDrawGlow);
+INCLUDE_ASM(fldPanelShineAddDefault);
+INCLUDE_ASM(fldPanelShineUpdate);
+INCLUDE_ASM(fldPanelSparkleDraw);
+INCLUDE_ASM(fldPanelSparkleAdd);
+INCLUDE_ASM(fldPanelSparkleInit);
+INCLUDE_ASM(j_gfdMemFree_16);
+INCLUDE_ASM(fldPanelSparkleSetRenderState);
+INCLUDE_ASM(fldPanelShineAdd);
+INCLUDE_ASM(fldPanelShineInit);
+INCLUDE_ASM(j_gfdMemFree_17);
+INCLUDE_ASM(fldPanelDrawListCall);
+INCLUDE_ASM(fldPanelStrokeDraw);
+INCLUDE_ASM(fldMissionAcceWidgetInit);
+INCLUDE_ASM(fldMissionAcceTextStarReset);
+INCLUDE_ASM(fldMissionAcceAnimInit);
+INCLUDE_ASM(fldMissionAcceTextUpdate);
+INCLUDE_ASM(fldMissionAcceEffectUpdate);
+INCLUDE_ASM(fldMissionAcceEffectInit);
+INCLUDE_ASM(fldMissionAcceListInit);
+INCLUDE_ASM(fldPanelStampPartsDraw);
+INCLUDE_ASM(fldPanelStampPartsDrawAll);
+INCLUDE_ASM(fldMissionAcceQuadUpdate);
+INCLUDE_ASM(fldPanelCircleDraw);
+INCLUDE_ASM(fldPanelStampPartDraw);
+INCLUDE_ASM(fldPanelInstKillStart);
+INCLUDE_ASM(fldPanelInstKillResultUpdate);
+INCLUDE_ASM(fldPanelInstKillMeshDelete);
+INCLUDE_ASM(fldFlagPanelSetFlag);

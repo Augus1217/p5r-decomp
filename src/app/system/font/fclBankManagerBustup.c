@@ -1,52 +1,52 @@
 #include "include_asm.h"
 #include "app/system/font/fclBankManagerBustup.h"
 
-INCLUDE_ASM(fclBankManagerInitialize); // __int64 fclBankManagerInitialize()
-INCLUDE_ASM(fldBustupInitReadTaskStart); // __int64 fldBustupInitReadTaskStart(gfdTask *a1)
-INCLUDE_ASM(fldBustupInitReadTaskUpdate); // __int64 fldBustupInitReadTaskUpdate()
-INCLUDE_ASM(fclBankManagerNop); // void fclBankManagerNop()
-INCLUDE_ASM(fclBankManagerStartLipAnim); // __int64 fclBankManagerStartLipAnim(gfdTask *, unsigned int, int, float)
-INCLUDE_ASM(fclBankManagerLipAnimUpdate); // __int64 fclBankManagerLipAnimUpdate(gfdTask *, float)
-INCLUDE_ASM(fclBankManagerTaskDestroy); // __int64 fclBankManagerTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclBankManagerStopLipAnim); // __int64 fclBankManagerStopLipAnim(gfdTask *task)
-INCLUDE_ASM(fclBankManagerResetData); // __int64 fclBankManagerResetData()
-INCLUDE_ASM(fclBankManagerDraw); // __int64 fclBankManagerDraw(float scale)
-INCLUDE_ASM(fclBankManagerSetInitData); // void fclBankManagerSetInitData(__int64, int)
-INCLUDE_ASM(fclBankManagerSetInitBuffer); // void fclBankManagerSetInitBuffer(__int64, int)
-INCLUDE_ASM(fclBankManagerSetStateFinish); // void fclBankManagerSetStateFinish(__int64)
-INCLUDE_ASM(fclBankManagerLoadBustup); // __int64 fclBankManagerLoadBustup(__int64 unitId, __int64 charaId, __int64 costumeId, __int64 variant, __int64 mode)
-INCLUDE_ASM(itfBustupInitParam); // void itfBustupInitParam(__int64 a1)
-INCLUDE_ASM(itfBustupInitDefaultParam); // void itfBustupInitDefaultParam(__int64 a1)
-INCLUDE_ASM(fclBankManagerIsSlotLoaded); // bool fclBankManagerIsSlotLoaded(__int64 slot)
-INCLUDE_ASM(fclBankManagerSetSlotAlpha); // void fclBankManagerSetSlotAlpha(__int64, char)
-INCLUDE_ASM(fclBankManagerSetLipState); // __int64 fclBankManagerSetLipState(__int64 unitId, __int64 state)
-INCLUDE_ASM(fclBankManagerQueueSlot); // void fclBankManagerQueueSlot(__int64)
-INCLUDE_ASM(itfBustupSetStateReady); // void itfBustupSetStateReady(__int64)
-INCLUDE_ASM(fclBankManagerGetSlotPos); // fclBankManagerPos *fclBankManagerGetSlotPos(__int64 a1)
-INCLUDE_ASM(itfBustupIsStateReady); // __int64 itfBustupIsStateReady(__int64 slot)
-INCLUDE_ASM(fclBankManagerGetSlotLayout); // void fclBankManagerGetSlotLayout(__int64, __int16 *, __int16 *, __int16 *)
-INCLUDE_ASM(itfMsgSetSlotParam); // __int64 itfMsgSetSlotParam(unsigned __int16, itfMsgSlotParam *)
-INCLUDE_ASM(fclBankManagerClearSlotFlag); // void fclBankManagerClearSlotFlag(__int64)
-INCLUDE_ASM(fclBankManagerSetSlotFlag); // void fclBankManagerSetSlotFlag(__int64)
-INCLUDE_ASM(itfBustupDrawTask); // __int64 itfBustupDrawTask()
-INCLUDE_ASM(itfBustupEffectUpdate); // void itfBustupEffectUpdate(itfBustupEffect *, long double)
-INCLUDE_ASM(itfBustupDrawFrame); // void itfBustupDrawFrame(itfBustupUnit *, unsigned int, unsigned int, long double, long double, float)
-INCLUDE_ASM(itfBustupDrawUnit); // void itfBustupDrawUnit(void *, unsigned int, unsigned int, float, float, float)
-INCLUDE_ASM(itfBustupDrawPart); // void itfBustupDrawPart(itfBustupUnit *, unsigned int, int, unsigned int, float, float, float)
-INCLUDE_ASM(itfBustupEffectInitParticle); // void itfBustupEffectInitParticle(int *, __int16, __int16, float)
-INCLUDE_ASM(itfBustupEffectDrawTriangles); // void itfBustupEffectDrawTriangles(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6)
-INCLUDE_ASM(itfBustupEffectInitParamList); // void itfBustupEffectInitParamList(__int64 a1)
-INCLUDE_ASM(itfBustupLogAddCount); // gfdTask *itfBustupLogAddCount(__int16 a1, __int16 a2, __int16 a3)
-INCLUDE_ASM(fclBankManagerCreateData); // __int64 fclBankManagerCreateData()
-INCLUDE_ASM(fldBustupParamReadRequest); // __int64 fldBustupParamReadRequest()
-INCLUDE_ASM(fldBustupParamReadCheck); // __int64 fldBustupParamReadCheck()
-INCLUDE_ASM(fldBustupParamSetup); // __int64 fldBustupParamSetup()
-INCLUDE_ASM(fldBustupEyePlayParamSetup); // __int64 fldBustupEyePlayParamSetup()
-INCLUDE_ASM(fclBankManagerFindBustupEntry); // __int64 fclBankManagerFindBustupEntry(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclBankManagerFindEntryById); // __int64 fclBankManagerFindEntryById(__int64 a1)
-INCLUDE_ASM(frFontBustupGetFlags); // __int64 frFontBustupGetFlags(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclBankManagerStartTask); // __int64 fclBankManagerStartTask()
-INCLUDE_ASM(fclBankManagerDrawQuiet); // __int64 fclBankManagerDrawQuiet(float a1)
-INCLUDE_ASM(itfBustupReleaseTaskStart); // char *itfBustupReleaseTaskStart(__int64, void *, _QWORD *, int)
-INCLUDE_ASM(itfBustupReleaseUpdate); // __int64 itfBustupReleaseUpdate(gfdTask *)
-INCLUDE_ASM(itfBustupReleaseFree); // __int64 itfBustupReleaseFree(gfdTask *)
+INCLUDE_ASM(fclBankManagerInitialize);
+INCLUDE_ASM(fldBustupInitReadTaskStart);
+INCLUDE_ASM(fldBustupInitReadTaskUpdate);
+INCLUDE_ASM(fclBankManagerNop);
+INCLUDE_ASM(fclBankManagerStartLipAnim);
+INCLUDE_ASM(fclBankManagerLipAnimUpdate);
+INCLUDE_ASM(fclBankManagerTaskDestroy);
+INCLUDE_ASM(fclBankManagerStopLipAnim);
+INCLUDE_ASM(fclBankManagerResetData);
+INCLUDE_ASM(fclBankManagerDraw);
+INCLUDE_ASM(fclBankManagerSetInitData);
+INCLUDE_ASM(fclBankManagerSetInitBuffer);
+INCLUDE_ASM(fclBankManagerSetStateFinish);
+INCLUDE_ASM(fclBankManagerLoadBustup);
+INCLUDE_ASM(itfBustupInitParam);
+INCLUDE_ASM(itfBustupInitDefaultParam);
+INCLUDE_ASM(fclBankManagerIsSlotLoaded);
+INCLUDE_ASM(fclBankManagerSetSlotAlpha);
+INCLUDE_ASM(fclBankManagerSetLipState);
+INCLUDE_ASM(fclBankManagerQueueSlot);
+INCLUDE_ASM(itfBustupSetStateReady);
+INCLUDE_ASM(fclBankManagerGetSlotPos);
+INCLUDE_ASM(itfBustupIsStateReady);
+INCLUDE_ASM(fclBankManagerGetSlotLayout);
+INCLUDE_ASM(itfMsgSetSlotParam);
+INCLUDE_ASM(fclBankManagerClearSlotFlag);
+INCLUDE_ASM(fclBankManagerSetSlotFlag);
+INCLUDE_ASM(itfBustupDrawTask);
+INCLUDE_ASM(itfBustupEffectUpdate);
+INCLUDE_ASM(itfBustupDrawFrame);
+INCLUDE_ASM(itfBustupDrawUnit);
+INCLUDE_ASM(itfBustupDrawPart);
+INCLUDE_ASM(itfBustupEffectInitParticle);
+INCLUDE_ASM(itfBustupEffectDrawTriangles);
+INCLUDE_ASM(itfBustupEffectInitParamList);
+INCLUDE_ASM(itfBustupLogAddCount);
+INCLUDE_ASM(fclBankManagerCreateData);
+INCLUDE_ASM(fldBustupParamReadRequest);
+INCLUDE_ASM(fldBustupParamReadCheck);
+INCLUDE_ASM(fldBustupParamSetup);
+INCLUDE_ASM(fldBustupEyePlayParamSetup);
+INCLUDE_ASM(fclBankManagerFindBustupEntry);
+INCLUDE_ASM(fclBankManagerFindEntryById);
+INCLUDE_ASM(frFontBustupGetFlags);
+INCLUDE_ASM(fclBankManagerStartTask);
+INCLUDE_ASM(fclBankManagerDrawQuiet);
+INCLUDE_ASM(itfBustupReleaseTaskStart);
+INCLUDE_ASM(itfBustupReleaseUpdate);
+INCLUDE_ASM(itfBustupReleaseFree);

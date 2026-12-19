@@ -1,36 +1,36 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_PRESIDENT.h"
 
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11PhaseUpdateEPNS_7PackageE); // void btl::boss::PRESIDENT::PhaseUpdate(btl::boss::PRESIDENT *this, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEPNS_7PackageEf); // void btl::boss::PRESIDENT::Update(btl::boss::PRESIDENT *this, btl::Package *pkg, float deltaTime)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10InitializeEPNS_7PackageE); // void btl::boss::PRESIDENT::Initialize(btl::boss::PRESIDENT *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENTD1Ev); // void btl::boss::PRESIDENT::~PRESIDENT(btlBossPresidentDtorState *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENTD0Ev); // __int64 btl::boss::PRESIDENT::~PRESIDENT(__int64 a1)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionPrepareElP30btlBossPresidentSetupState_tag); // void btl::boss::PRESIDENT::ActionPrepare(btl::boss::PRESIDENT *this, __int64, btlBossPresidentSetupState *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT9SortOrderEll); // __int64 btl::boss::PRESIDENT::SortOrder(btl::boss::PRESIDENT *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10ResetPhaseEP27btlBossPresidentInitCtx_tag); // void btl::boss::PRESIDENT::ResetPhase(btl::boss::PRESIDENT *this, btlBossPresidentInitCtx *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT14PhaseBeginningEPNS_7PackageE); // void btl::boss::PRESIDENT::PhaseBeginning(btl::boss::PRESIDENT *this, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionStandbyEPNS_7PackageEPNS_6ActionE); // void btl::boss::PRESIDENT::ActionStandby(btl::boss::PRESIDENT *this, btlBossPresidentUpdateCtx *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionAIStartEv); // void btl::boss::PRESIDENT::ActionAIStart(btl::boss::PRESIDENT *this)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT7IsReadyEv); // void btl::boss::PRESIDENT::IsReady(btl::boss::PRESIDENT *this)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateElP29btlBossPresidentTurnFrame_tag); // void btl::boss::PRESIDENT::Update(btl::boss::PRESIDENT *, btlBossPresidentTurnCtx *, btlBossPresidentTurnFrame *)
-INCLUDE_ASM(btlBossPresidentRunBattleScript); // void btlBossPresidentRunBattleScript(__int64 a1, btl::Package *pPackage)
-INCLUDE_ASM(btlBossPresidentPlayCutscene); // void btlBossPresidentPlayCutscene(btlBossPresidentSelf *a1, btl::Package *pPackage, _QWORD *pParam)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionEndTurnEP28btlBossPresidentMergeCtx_tagP29btlBossPresidentUnitState_tag); // void btl::boss::PRESIDENT::ActionEndTurn(_DWORD *, btlBossPresidentMergeCtx *, btlBossPresidentUnitState *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16TryActionEndTurnEPNS_7PackageEP29btlBossPresidentUnitState_tag); // __int64 btl::boss::PRESIDENT::TryActionEndTurn(btl::boss::PRESIDENT *this, btl::Package *, btlBossPresidentUnitState *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT9SortOrderEPNS_7PackageE); // void btl::boss::PRESIDENT::SortOrder(__int64, btl::Package *, btl::Order *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::PRESIDENT::IsSwitchToChantSkillExtensionAnimation(btl::boss::PRESIDENT *this, btl::Package *pkg, btlBossPresidentSkillExtension *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::PRESIDENT::IsChangeSkillExtensionAnimation(btl::boss::PRESIDENT *this, btl::Package *pkg, btlBossPresidentSkillExtension *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // void btl::boss::PRESIDENT::ChangeSkillExtensionAnimation(btl::boss::PRESIDENT *this, btl::Package *pkg, void *spAction, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt); // char btl::boss::PRESIDENT::CreateSkillBEDEffectAndSEFilename(btl::boss::PRESIDENT *this, char *pBEDFname, char *pAcbFname, btl::Package *pkg, btlBossPresidentSkillExtension *, unsigned __int16 skillID)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6SummonEPNS_7PackageEPNS_2AIE); // int btl::boss::PRESIDENT::Summon(btlBossPresidentSummonState *, btl::Package *pkg, btl::AI *pAI)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11GetBossFlagEv); // void btl::boss::PRESIDENT::GetBossFlag(btl::boss::PRESIDENT *this)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // __int64 btl::boss::PRESIDENT::CalculateCamera(btlBossPresidentPackage *, btlBossPresidentCameraPackage *, btlBossPresidentCameraCtrl *, __int64 a4, float a5)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16GetFormationDataERNS_13FormationDataEPNS_7PackageEst); // char btl::boss::PRESIDENT::GetFormationData(btl::boss::PRESIDENT *this, btl::FormationData *out, btl::Package *pkg, __int16 genus, unsigned __int16 id)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13GetEnemyScaleEP29btlBossPresidentCameraCtx_tagP32btlBossPresidentCameraTarget_tag); // __int64 btl::boss::PRESIDENT::GetEnemyScale(btl::boss::PRESIDENT *this, btlBossPresidentCameraCtx *out, btlBossPresidentCameraTarget *target)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEllP27btlBossPresidentHitArgA_tagP27btlBossPresidentHitArgB_tagi); // void btl::boss::PRESIDENT::Update(btl::boss::PRESIDENT *this, __int64, __int64, btlBossPresidentHitArgA *, btlBossPresidentHitArgB *, int)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT22PlayInfoSupportCommandEPNS_7PackageEP30btlBossPresidentStartParam_tag); // __int64 btl::boss::PRESIDENT::PlayInfoSupportCommand(btl::boss::PRESIDENT *this, btl::Package *, btlBossPresidentStartParam *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT14CreateCutsceneEP26btlBossPresidentEndCtx_tag); // void btl::boss::PRESIDENT::CreateCutscene(btl::boss::PRESIDENT *this, btlBossPresidentEndCtx *a2)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10GetEnemyIdEP28btlBossPresidentQueryCtx_tag); // __int64 btl::boss::PRESIDENT::GetEnemyId(btl::boss::PRESIDENT *this, btlBossPresidentQueryCtx *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT8SetStateEP29btlBossPresidentNotifyCtx_tag); // void btl::boss::PRESIDENT::SetState(btl::boss::PRESIDENT *this, btlBossPresidentNotifyCtx *)
-INCLUDE_ASM(_ZN3btl4boss9PRESIDENT7GetFlagEv); // void btl::boss::PRESIDENT::GetFlag(btl::boss::PRESIDENT *this)
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11PhaseUpdateEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENTD1Ev);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENTD0Ev);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionPrepareElP30btlBossPresidentSetupState_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT9SortOrderEll);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10ResetPhaseEP27btlBossPresidentInitCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT14PhaseBeginningEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionStandbyEPNS_7PackageEPNS_6ActionE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionAIStartEv);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT7IsReadyEv);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateElP29btlBossPresidentTurnFrame_tag);
+INCLUDE_ASM(btlBossPresidentRunBattleScript);
+INCLUDE_ASM(btlBossPresidentPlayCutscene);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13ActionEndTurnEP28btlBossPresidentMergeCtx_tagP29btlBossPresidentUnitState_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16TryActionEndTurnEPNS_7PackageEP29btlBossPresidentUnitState_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT9SortOrderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT38IsSwitchToChantSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT31IsChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6SummonEPNS_7PackageEPNS_2AIE);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT11GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT16GetFormationDataERNS_13FormationDataEPNS_7PackageEst);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT13GetEnemyScaleEP29btlBossPresidentCameraCtx_tagP32btlBossPresidentCameraTarget_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT6UpdateEllP27btlBossPresidentHitArgA_tagP27btlBossPresidentHitArgB_tagi);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT22PlayInfoSupportCommandEPNS_7PackageEP30btlBossPresidentStartParam_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT14CreateCutsceneEP26btlBossPresidentEndCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT10GetEnemyIdEP28btlBossPresidentQueryCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT8SetStateEP29btlBossPresidentNotifyCtx_tag);
+INCLUDE_ASM(_ZN3btl4boss9PRESIDENT7GetFlagEv);

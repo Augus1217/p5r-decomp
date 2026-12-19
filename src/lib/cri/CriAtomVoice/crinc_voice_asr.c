@@ -1,37 +1,37 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomVoice/crinc_voice_asr.h"
 
-INCLUDE_ASM(j_criNcVoiceAsr_GetAmbisonicRackId); // __int64 j_criNcVoiceAsr_GetAmbisonicRackId()
-INCLUDE_ASM(criNcVoiceAsr_GetInterface); // CriNcVoiceInterfaceTag *criNcVoiceAsr_GetInterface()
-INCLUDE_ASM(criNcAsr_CalculateWorkSize); // __int64 criNcAsr_CalculateWorkSize(__int64)
-INCLUDE_ASM(criNcAsrRack_CalculateWorkSize); // __int64 criNcAsrRack_CalculateWorkSize(_DWORD *config)
-INCLUDE_ASM(criNcAsr_Initialize); // __int64 criNcAsr_Initialize(__int64, __int64)
-INCLUDE_ASM(criNcAsrRack_Create); // CriNcAsrRackTag *criNcAsrRack_Create(CriNcAsrRackConfigTag *, void *, int)
-INCLUDE_ASM(criNcAsrRack_DestroyAll); // void criNcAsrRack_DestroyAll()
-INCLUDE_ASM(criNcAsrRack_Destroy); // void criNcAsrRack_Destroy(__int64)
-INCLUDE_ASM(criNcAsr_GetHandle); // __int64 criNcAsr_GetHandle(int)
-INCLUDE_ASM(criNcVoiceAsr_GetAsrHn); // CriAsrTag *criNcVoiceAsr_GetAsrHn(int)
-INCLUDE_ASM(criNcVoiceAsr_GetState); // __int64 criNcVoiceAsr_GetState(int)
-INCLUDE_ASM(criNcVoiceAsr_GetLatency); // unsigned __int64 criNcVoiceAsr_GetLatency(int)
-INCLUDE_ASM(criNcVoiceAsr_GetAmbisonicRackId); // __int64 criNcVoiceAsr_GetAmbisonicRackId()
-INCLUDE_ASM(criNcVoiceAsr_IsValid); // bool criNcVoiceAsr_IsValid(unsigned int)
-INCLUDE_ASM(criNcVoiceAsr_Stop); // CriAsrTag *criNcVoiceAsr_Stop(int)
-INCLUDE_ASM(criNcVoiceAsr_Update); // CriAsrTag *criNcVoiceAsr_Update(int)
-INCLUDE_ASM(criNcVoiceAsr_IsBusy); // CriAsrTag *criNcVoiceAsr_IsBusy(int)
-INCLUDE_ASM(criNcVoiceAsr_Execute); // __int64 criNcVoiceAsr_Execute(_QWORD *, unsigned int)
-INCLUDE_ASM(criNcVoiceAsr_Nop); // void criNcVoiceAsr_Nop()
-INCLUDE_ASM(criNcVoiceAsr_StopAll); // void criNcVoiceAsr_StopAll()
-INCLUDE_ASM(criNcVoiceAsr_CalculateWorkSize); // __int64 criNcVoiceAsr_CalculateWorkSize(__int64)
-INCLUDE_ASM(criNcVoiceAsr_Create); // void *criNcVoiceAsr_Create(CriNcVoiceConfigTag *, void *, int)
-INCLUDE_ASM(j_criAsrVoice_Destroy); // __int64 j_criAsrVoice_Destroy()
-INCLUDE_ASM(criNcVoiceAsr_Setup); // int criNcVoiceAsr_Setup(void *, int, int, void *)
-INCLUDE_ASM(criAsrVoice_Prepare); // __int64 criAsrVoice_Prepare(CriAsrVoiceTag *a1)
-INCLUDE_ASM(j_criAsrVoice_Stop); // void j_criAsrVoice_Stop(CriAsrVoiceTag *)
-INCLUDE_ASM(j_criAsrVoice_Flush); // void j_criAsrVoice_Flush(CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_Halt); // __int64 criAsrVoice_Halt()
-INCLUDE_ASM(criAsrVoice_Append); // __int64 criAsrVoice_Append()
-INCLUDE_ASM(criAsrVoice_Enqueue); // __int64 criAsrVoice_Enqueue()
-INCLUDE_ASM(j_criAsrVoice_Pause); // void j_criAsrVoice_Pause(CriAsrVoiceTag *, int)
-INCLUDE_ASM(j_criAsrVoice_IsPlaying); // __int64 j_criAsrVoice_IsPlaying(CriAsrVoiceTag *)
-INCLUDE_ASM(criAsrVoice_GetPosition); // __int64 criAsrVoice_GetPosition()
-INCLUDE_ASM(criAsrVoice_ApplySamplingRate); // __int64 criAsrVoice_ApplySamplingRate()
+INCLUDE_ASM(j_criNcVoiceAsr_GetAmbisonicRackId);
+INCLUDE_ASM(criNcVoiceAsr_GetInterface);
+INCLUDE_ASM(criNcAsr_CalculateWorkSize);
+INCLUDE_ASM(criNcAsrRack_CalculateWorkSize);
+INCLUDE_ASM(criNcAsr_Initialize);
+INCLUDE_ASM(criNcAsrRack_Create);
+INCLUDE_ASM(criNcAsrRack_DestroyAll);
+INCLUDE_ASM(criNcAsrRack_Destroy);
+INCLUDE_ASM(criNcAsr_GetHandle);
+INCLUDE_ASM(criNcVoiceAsr_GetAsrHn);
+INCLUDE_ASM(criNcVoiceAsr_GetState);
+INCLUDE_ASM(criNcVoiceAsr_GetLatency);
+INCLUDE_ASM(criNcVoiceAsr_GetAmbisonicRackId);
+INCLUDE_ASM(criNcVoiceAsr_IsValid);
+INCLUDE_ASM(criNcVoiceAsr_Stop);
+INCLUDE_ASM(criNcVoiceAsr_Update);
+INCLUDE_ASM(criNcVoiceAsr_IsBusy);
+INCLUDE_ASM(criNcVoiceAsr_Execute);
+INCLUDE_ASM(criNcVoiceAsr_Nop);
+INCLUDE_ASM(criNcVoiceAsr_StopAll);
+INCLUDE_ASM(criNcVoiceAsr_CalculateWorkSize);
+INCLUDE_ASM(criNcVoiceAsr_Create);
+INCLUDE_ASM(j_criAsrVoice_Destroy);
+INCLUDE_ASM(criNcVoiceAsr_Setup);
+INCLUDE_ASM(criAsrVoice_Prepare);
+INCLUDE_ASM(j_criAsrVoice_Stop);
+INCLUDE_ASM(j_criAsrVoice_Flush);
+INCLUDE_ASM(criAsrVoice_Halt);
+INCLUDE_ASM(criAsrVoice_Append);
+INCLUDE_ASM(criAsrVoice_Enqueue);
+INCLUDE_ASM(j_criAsrVoice_Pause);
+INCLUDE_ASM(j_criAsrVoice_IsPlaying);
+INCLUDE_ASM(criAsrVoice_GetPosition);
+INCLUDE_ASM(criAsrVoice_ApplySamplingRate);

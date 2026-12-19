@@ -1,59 +1,59 @@
 #include "include_asm.h"
 #include "app/field/fldCrowdUnit.h"
 
-INCLUDE_ASM(fldCrowdUnitCheckIdOverlap); // __int64 fldCrowdUnitCheckIdOverlap(__int64 id1, __int64 id2)
-INCLUDE_ASM(fldCrowdUnitListGetState); // int fldCrowdUnitListGetState(fldCrowdLayoutSource *)
-INCLUDE_ASM(fldCrowdUnitListGetRangeX); // float fldCrowdUnitListGetRangeX(fldCrowdLayoutSource *)
-INCLUDE_ASM(fldCrowdUnitListGetRangeY); // float fldCrowdUnitListGetRangeY(fldCrowdLayoutSource *)
-INCLUDE_ASM(fldCrowdUnitElemStableSort); // void fldCrowdUnitElemStableSort(char *, char *, __int64, unsigned __int64, char *, signed __int64)
-INCLUDE_ASM(fldCrowdUnitElemSortToBuf); // void fldCrowdUnitElemSortToBuf(char *, char *, __int64, unsigned __int64, char *)
-INCLUDE_ASM(fldCrowdUnitElemMergeInPlace); // void fldCrowdUnitElemMergeInPlace(void *, char *, char *, __int64, __int64, __int64, fldCrowdUnitElemBuf *, __int64)
-INCLUDE_ASM(fldCrowdUnitRead); // void *fldCrowdUnitRead()
-INCLUDE_ASM(fldCrowdUnitReadSync); // char fldCrowdUnitReadSync(fldCrowdUnitReadWork *, char await)
-INCLUDE_ASM(fldCrowdUnitFree); // void fldCrowdUnitFree(fldCrowdUnitTable *)
-INCLUDE_ASM(resrcCrowdUnitTableGetEntry); // __int64 resrcCrowdUnitTableGetEntry(__int64 result, int)
-INCLUDE_ASM(fldCrowdUnitCreateWork); // __int64 fldCrowdUnitCreateWork(__int64 a1)
-INCLUDE_ASM(fldCrowdUnitCreateObject); // __int64 fldCrowdUnitCreateObject(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(fldCrowdUnitSetupDefault); // __int64 fldCrowdUnitSetupDefault(_DWORD *a1)
-INCLUDE_ASM(fldCrowdUnitSyncModel); // __int64 fldCrowdUnitSyncModel(fldCrowdUnitSyncParam *param, unsigned __int16 a2, unsigned __int16 a3, appResrcUnit *unit, gfdMesh *mesh)
-INCLUDE_ASM(fldCrowdUnitObjectGetTranslate); // _VmathVector3 *fldCrowdUnitObjectGetTranslate(fldCrowdObject_t *pObject)
-INCLUDE_ASM(fldCutEdit_unitUpdate); // __int64 fldCutEdit_unitUpdate(fldCrowdUnitReadObject *, __int64 a2)
-INCLUDE_ASM(fldCrowdUnitSetGraymobVisible); // void fldCrowdUnitSetGraymobVisible(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldCrowdUnitSetAnim); // void fldCrowdUnitSetAnim(appResrcUnit *a1, unsigned int a2, int a3)
-INCLUDE_ASM(fldCrowdUnitAlphaUpdate); // void fldCrowdUnitAlphaUpdate(fldCrowdUnitBase *, int, float)
-INCLUDE_ASM(fldCrowdUnitSetMaterialAlpha); // void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *, int, float)
-INCLUDE_ASM(fldCrowdUnitDetachObject); // __int64 fldCrowdUnitDetachObject(void *a1)
-INCLUDE_ASM(fldCrowdUnitObjectRead); // __int64 fldCrowdUnitObjectRead(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fldCrowdUnitSetLoadFlag); // void fldCrowdUnitSetLoadFlag(unsigned int *, char)
-INCLUDE_ASM(fldCrowdUnitObjectAddEPL); // void fldCrowdUnitObjectAddEPL(fldCrowdObject_t *pObject, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldCrowdUnitObjectSync); // char fldCrowdUnitObjectSync(fldCrowdObject_t *pObject)
-INCLUDE_ASM(fldCrowdUnitObjectRemove); // void fldCrowdUnitObjectRemove(fldCrowdObject_t *pObject)
-INCLUDE_ASM(fldCrowdUnitObjectDetachScene); // void fldCrowdUnitObjectDetachScene(fldCrowdObject_t *pObject)
-INCLUDE_ASM(fldCrowdUnitAttachSceneNode); // _BYTE *fldCrowdUnitAttachSceneNode(fldCrowdObject_t *result)
-INCLUDE_ASM(fldCrowdUnitUpdateAnim); // void fldCrowdUnitUpdateAnim(int *a1, fldCrowdUnitUpdateParam *param, long double t0, long double t1)
-INCLUDE_ASM(fldCrowdUnitObjectVisibleState); // fldCrowdUnitVisibility *fldCrowdUnitObjectVisibleState(fldCrowdUnitVisibility *result, char a2)
-INCLUDE_ASM(fldCrowdUnitElemSetFlag200); // void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *, int, char)
-INCLUDE_ASM(fldCrowdUnitElemSetVisible); // void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *, int, char)
-INCLUDE_ASM(fldCrowdUnitElemGetFlag40); // __int64 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *, int)
-INCLUDE_ASM(fldCrowdUnitSetWait); // void fldCrowdUnitSetWait(unsigned int *, char)
-INCLUDE_ASM(fldCrowdUnitGetActive); // __int64 fldCrowdUnitGetActive(fldCrowdUnitActive *)
-INCLUDE_ASM(fldCrowdUnitIsDisplayed); // __int64 fldCrowdUnitIsDisplayed(fldCrowdUnitList *, int)
-INCLUDE_ASM(fldCrowdUnitFadeIn); // __int64 fldCrowdUnitFadeIn(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldCrowdUnitStartFade); // void fldCrowdUnitStartFade(fldCrowdUnitFade *, int, char, int)
-INCLUDE_ASM(fldCrowdUnitFadeOut); // __int64 fldCrowdUnitFadeOut(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldCrowdUnitStartFadeOut); // void fldCrowdUnitStartFadeOut(fldCrowdUnitFade *, int, char, int)
-INCLUDE_ASM(fldCrowdUnitGroupIsIdle); // bool fldCrowdUnitGroupIsIdle(fldCrowdUnitGroup *)
-INCLUDE_ASM(fldCrowdUnitElemStartFadeIn); // void fldCrowdUnitElemStartFadeIn(fldCrowdUnit_t *, int, int)
-INCLUDE_ASM(fldCrowdUnitElemStartFadeOut); // void fldCrowdUnitElemStartFadeOut(fldCrowdUnit_t *, int, int)
-INCLUDE_ASM(fldCrowdUnitElemSetFlag400); // void fldCrowdUnitElemSetFlag400(fldCrowdUnitFade *, int)
-INCLUDE_ASM(fldCrowdUnitElemStartAlphaIn); // void fldCrowdUnitElemStartAlphaIn(fldCrowdUnitFade *, int, int)
-INCLUDE_ASM(fldCrowdUnitElemStartAlphaOut); // void fldCrowdUnitElemStartAlphaOut(fldCrowdUnitFade *, int, int)
-INCLUDE_ASM(fldCrowdUnitObjectSetTranslate); // void fldCrowdUnitObjectSetTranslate(fldCrowdObject_t *pObject, _VmathVector3 *pPos)
-INCLUDE_ASM(fldCrowdUnitObjectSetRotate); // void fldCrowdUnitObjectSetRotate(fldCrowdObject_t *pObject, _VmathQuat *pDir)
-INCLUDE_ASM(fldCrowdUnitObjectSetAnimation); // void fldCrowdUnitObjectSetAnimation(fldCrowdObject_t *pObject, unsigned int anim, float blend, float weight, unsigned int flags)
-INCLUDE_ASM(fldCrowdUnitSetAnimTrack); // void fldCrowdUnitSetAnimTrack(fldCrowdUnitAnimState *, int, unsigned int, long double)
-INCLUDE_ASM(fldCrowdUnitSetAllAlpha); // void fldCrowdUnitSetAllAlpha(fldCrowdUnitAlpha *, char)
-INCLUDE_ASM(fldCrowdUnitSetFlag2000); // void fldCrowdUnitSetFlag2000(unsigned int *, char)
-INCLUDE_ASM(fldCrowdUnitObjectSetMaterialRGB); // void fldCrowdUnitObjectSetMaterialRGB(fldCrowdObject_t *pObject, int index, unsigned int rgb)
-INCLUDE_ASM(fldEPLTaskUpdate); // __int64 fldEPLTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldLocalBufFree); // void fldLocalBufFree(fldLocalBufHolder *)
+INCLUDE_ASM(fldCrowdUnitCheckIdOverlap);
+INCLUDE_ASM(fldCrowdUnitListGetState);
+INCLUDE_ASM(fldCrowdUnitListGetRangeX);
+INCLUDE_ASM(fldCrowdUnitListGetRangeY);
+INCLUDE_ASM(fldCrowdUnitElemStableSort);
+INCLUDE_ASM(fldCrowdUnitElemSortToBuf);
+INCLUDE_ASM(fldCrowdUnitElemMergeInPlace);
+INCLUDE_ASM(fldCrowdUnitRead);
+INCLUDE_ASM(fldCrowdUnitReadSync);
+INCLUDE_ASM(fldCrowdUnitFree);
+INCLUDE_ASM(resrcCrowdUnitTableGetEntry);
+INCLUDE_ASM(fldCrowdUnitCreateWork);
+INCLUDE_ASM(fldCrowdUnitCreateObject);
+INCLUDE_ASM(fldCrowdUnitSetupDefault);
+INCLUDE_ASM(fldCrowdUnitSyncModel);
+INCLUDE_ASM(fldCrowdUnitObjectGetTranslate);
+INCLUDE_ASM(fldCutEdit_unitUpdate);
+INCLUDE_ASM(fldCrowdUnitSetGraymobVisible);
+INCLUDE_ASM(fldCrowdUnitSetAnim);
+INCLUDE_ASM(fldCrowdUnitAlphaUpdate);
+INCLUDE_ASM(fldCrowdUnitSetMaterialAlpha);
+INCLUDE_ASM(fldCrowdUnitDetachObject);
+INCLUDE_ASM(fldCrowdUnitObjectRead);
+INCLUDE_ASM(fldCrowdUnitSetLoadFlag);
+INCLUDE_ASM(fldCrowdUnitObjectAddEPL);
+INCLUDE_ASM(fldCrowdUnitObjectSync);
+INCLUDE_ASM(fldCrowdUnitObjectRemove);
+INCLUDE_ASM(fldCrowdUnitObjectDetachScene);
+INCLUDE_ASM(fldCrowdUnitAttachSceneNode);
+INCLUDE_ASM(fldCrowdUnitUpdateAnim);
+INCLUDE_ASM(fldCrowdUnitObjectVisibleState);
+INCLUDE_ASM(fldCrowdUnitElemSetFlag200);
+INCLUDE_ASM(fldCrowdUnitElemSetVisible);
+INCLUDE_ASM(fldCrowdUnitElemGetFlag40);
+INCLUDE_ASM(fldCrowdUnitSetWait);
+INCLUDE_ASM(fldCrowdUnitGetActive);
+INCLUDE_ASM(fldCrowdUnitIsDisplayed);
+INCLUDE_ASM(fldCrowdUnitFadeIn);
+INCLUDE_ASM(fldCrowdUnitStartFade);
+INCLUDE_ASM(fldCrowdUnitFadeOut);
+INCLUDE_ASM(fldCrowdUnitStartFadeOut);
+INCLUDE_ASM(fldCrowdUnitGroupIsIdle);
+INCLUDE_ASM(fldCrowdUnitElemStartFadeIn);
+INCLUDE_ASM(fldCrowdUnitElemStartFadeOut);
+INCLUDE_ASM(fldCrowdUnitElemSetFlag400);
+INCLUDE_ASM(fldCrowdUnitElemStartAlphaIn);
+INCLUDE_ASM(fldCrowdUnitElemStartAlphaOut);
+INCLUDE_ASM(fldCrowdUnitObjectSetTranslate);
+INCLUDE_ASM(fldCrowdUnitObjectSetRotate);
+INCLUDE_ASM(fldCrowdUnitObjectSetAnimation);
+INCLUDE_ASM(fldCrowdUnitSetAnimTrack);
+INCLUDE_ASM(fldCrowdUnitSetAllAlpha);
+INCLUDE_ASM(fldCrowdUnitSetFlag2000);
+INCLUDE_ASM(fldCrowdUnitObjectSetMaterialRGB);
+INCLUDE_ASM(fldEPLTaskUpdate);
+INCLUDE_ASM(fldLocalBufFree);

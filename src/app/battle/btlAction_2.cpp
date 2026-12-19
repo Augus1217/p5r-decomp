@@ -1,63 +1,63 @@
 #include "include_asm.h"
 #include "app/battle/btlAction_2.h"
 
-INCLUDE_ASM(_ZN3btl6Action5SetAIEN3gfw12SmartPointerINS_2AIEEE); // void btl::Action::SetAI(btlAISmartPointer *, btlAISmartPointer *)
-INCLUDE_ASM(btlSmartPointerAssignAI); // void btlSmartPointerAssignAI(btlSmartPointerNode *, btlSmartPointerNode *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5SceneEED0Ev); // void gfw::SmartPointer<gfw::Scene>::~SmartPointer(btlSceneSmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6CameraEED0Ev); // __int64 gfw::SmartPointer<gfw::Camera>::~SmartPointer(gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEED0Ev); // void gfw::SmartPointer<btl::Unit>::~SmartPointer(gfw::SmartPointer_btl::Field_ *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9AnimationEED0Ev); // void gfw::SmartPointer<btl::Animation>::~SmartPointer(btlAnimationSmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED0Ev); // __int64 gfw::SmartPointer<gfw::Effect>::~SmartPointer(gfw::SmartPointer *a1)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED0Ev); // __int64 gfw::SmartPointer<btl::Action>::~SmartPointer(gfw::SmartPointer *a1)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEE9RemovePosERPv); // _QWORD *gfw::PointerList<gfw::SmartPointer<btl::Action>>::RemovePos(gfw::PointerList *, gfw::PointerList *, _QWORD)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5debug4DataEED0Ev); // void gfw::SmartPointer<btl::debug::Data>::~SmartPointer(btlDebugDataPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6action11Participate3BEDEED0Ev); // void gfw::SmartPointer<btl::action::Participate::BED>::~SmartPointer(btlParticipateBedPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED0Ev); // __int64 gfw::SmartPointer<btl::Skill::Timeline>::~SmartPointer(gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event8CutsceneEED0Ev); // void gfw::SmartPointer<btl::event::Cutscene>::~SmartPointer(btlCutscenePointer *)
-INCLUDE_ASM(_ZN3btl6action11Participate2AIEPNS_7PackageE); // __int64 btl::action::Participate::AI(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN16btlActionPersona13IsUnitFlagSetEi); // bool btlActionPersona::IsUnitFlagSet(btlActionPersona_t *, int)
-INCLUDE_ASM(_ZN16btlActionPersona16GetUnitTranslateEv); // void btlActionPersona::GetUnitTranslate(btlActionPersona_t *)
-INCLUDE_ASM(_ZN3btl6action11Participate14AISelectActionEPNS_7PackageE); // __int64 btl::action::Participate::AISelectAction(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(btlActionChooseAiSkill); // __int64 btlActionChooseAiSkill(btlActionParticipateTarget *, btlActionPackageAi *)
-INCLUDE_ASM(btlActionGetEnemyTablePair); // __int64 btlActionGetEnemyTablePair(btlActionParticipateEnemy *, __int64, btlActionEnemyTableArg *, _DWORD *)
-INCLUDE_ASM(_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE); // __int64 btl::action::Participate::AttackSkill(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(btlParticipateSetupAttackCamera); // __int64 btlParticipateSetupAttackCamera(btlAttackCameraOwner *, btl::Package *, __int64, _BYTE *)
-INCLUDE_ASM(btlParticipateUpdateSkillCamera); // _DWORD *btlParticipateUpdateSkillCamera(btlSkillTimelineOwner *, btl::Package *a2, long double a3)
-INCLUDE_ASM(btlParticipateSetupEnemyAttackCamera); // btl::CameraController *btlParticipateSetupEnemyAttackCamera(btlAttackCameraOwner *, btl::Package *a2, btlListNodeExt *, long double a4)
-INCLUDE_ASM(btlActionSetAttackCamera); // __int64 btlActionSetAttackCamera(btlActionParticipateCamera *, btlActionPackageCamera *)
-INCLUDE_ASM(btlActionCheckAttackTarget); // __int64 btlActionCheckAttackTarget(btlActionParticipateTarget *, btlActionPackageTarget *, float)
-INCLUDE_ASM(_ZN16btlActionPersona18IsUnitAnimationEndEv); // __int64 btlActionPersona::IsUnitAnimationEnd(btlActionPersona_t *)
-INCLUDE_ASM(btlActionPlayAttackSkillHit); // __int64 btlActionPlayAttackSkillHit(btlActionSkillHitState *, btl::Package *a2, float *a3, long double a4, float a5)
-INCLUDE_ASM(btlActionUpdateAttackSkillHit); // __int64 btlActionUpdateAttackSkillHit(btlActionSkillHitUpdateState *, btlActionSkillHitTarget *, long double, long double)
-INCLUDE_ASM(_ZN16btlActionPersona27GetUnitAnimationCurrentTimeEv); // long double btlActionPersona::GetUnitAnimationCurrentTime(btlActionPersona_t *)
-INCLUDE_ASM(btlActionSetupAttackSkillCamera); // _QWORD *btlActionSetupAttackSkillCamera(btlActionAttackSkillState *state, btlActionAttackSkillPackage *package)
-INCLUDE_ASM(btlActionApplySkillResult); // __int64 btlActionApplySkillResult(btlActionSkillResultState *state, btlActionSkillResultPackage *package, char flag, _BYTE *outFlag)
-INCLUDE_ASM(btlActionSetActorCulled); // void btlActionSetActorCulled(gfw::Actor *actor, char culled)
-INCLUDE_ASM(btlAttackPlayEffect); // void btlAttackPlayEffect(btlBossActionData *, btl::Package *, btlAttackPlayArg *, char, char)
-INCLUDE_ASM(btlParticipatePlaySkillEffect); // void btlParticipatePlaySkillEffect(btlSkillEffectOwner *, btlSkillEffectPackage *)
-INCLUDE_ASM(btlActionUpdateGunSelect); // __int64 btlActionUpdateGunSelect(btlActionAttackSkillWork *, btl::Package *a2, int a3)
-INCLUDE_ASM(_ZN3btl6action11Participate16ConcertedPursuitEPNS_7PackageE); // __int64 btl::action::Participate::ConcertedPursuit(_QWORD *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate19ConcertedPursuitGunEPNS_7PackageE); // __int64 btl::action::Participate::ConcertedPursuitGun(btl::Action *a1, btlActionGunState *, char *a3, __int64 a4)
-INCLUDE_ASM(btlActionRunPackageEvent); // __int64 btlActionRunPackageEvent(btlActionParticipateCutscene *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate18ConcertedBadStatusEPNS_7PackageE); // __int64 btl::action::Participate::ConcertedBadStatus(char *, btl::Package *)
-INCLUDE_ASM(btlParticipatePersonaCutinRun); // __int64 btlParticipatePersonaCutinRun(btlPersonaCutinWork *, btlPersonaCutinParam *)
-INCLUDE_ASM(_ZN17btlGuiWarningListD1Ev); // void btlGuiWarningList::~btlGuiWarningList(btlGuiWarningList *)
-INCLUDE_ASM(btlParticipateChantSkillRun); // __int64 btlParticipateChantSkillRun(btlBossActionParam *work, btlChantSkillParam *param)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<gfw::Texture>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(btlMatrix4Multiply); // float btlMatrix4Multiply(float *a1, _VmathMatrix4 *a2, float *a3)
-INCLUDE_ASM(btlParticipateAttackSkillRun); // __int64 btlParticipateAttackSkillRun(btlBossActionParam *, btlAttackSkillParam *)
-INCLUDE_ASM(btlTemptationCutsceneStart); // __int64 btlTemptationCutsceneStart(btlTemptationEvent *, btl::Package *)
-INCLUDE_ASM(_ZN17btlGuiWarningListD0Ev); // void btlGuiWarningList::~btlGuiWarningList(btlGuiWarningList *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerINS_6EffectEEEE7NewItemEv); // __int64 gfw::PointerList<gfw::SmartPointer<gfw::Effect>>::NewItem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN17btlGuiWarningList10DeleteListEP21btlGuiWarningNode_tag); // void btlGuiWarningList::DeleteList(btlGuiWarningList *this, btlGuiWarningNode *a2)
-INCLUDE_ASM(btlAiRunCorrespondList); // btlGuiWarningNode *btlAiRunCorrespondList(btlGuiWarningNode *result)
-INCLUDE_ASM(btlSmartPointerAssignCamera); // void btlSmartPointerAssignCamera(btlGuiRouletteBetSlotList *, btlGuiRouletteBetSlotList *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED0Ev); // void gfw::SmartPointer<gfw::Texture>::~SmartPointer(btlTexturePointer *)
-INCLUDE_ASM(btlActionCheckHitArea); // __int64 btlActionCheckHitArea(btl::action::Participate *, btl::Package *, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(_ZN3btl6action11Participate15ChantSkillBeginEPNS_7PackageE); // __int64 btl::action::Participate::ChantSkillBegin(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate13ChantSkillEndEPNS_7PackageE); // __int64 btl::action::Participate::ChantSkillEnd(btl::action::Participate *, btlChantSkillEndPackage *)
-INCLUDE_ASM(_ZN16btlActionPersona19IsUnitAnimationLoopEv); // __int64 btlActionPersona::IsUnitAnimationLoop(btlActionPersona_t *)
-INCLUDE_ASM(_ZN3btl6action11Participate12PrepareSkillEPNS_7PackageE); // __int64 btl::action::Participate::PrepareSkill(btlParticipatePrepareSkillThis *, btlPackage *)
-INCLUDE_ASM(btlParticipateWaitTimelineReady); // __int64 btlParticipateWaitTimelineReady(btlTimelineWaitOwner *, btl::Package *)
-INCLUDE_ASM(btlActionCalcAiScore); // __int64 btlActionCalcAiScore(btl::action::Participate *, int *, int *, btl::Package *)
-INCLUDE_ASM(btlActionApplyDamage); // __int64 btlActionApplyDamage(btl::action::Participate *, btl::Package *)
+INCLUDE_ASM(_ZN3btl6Action5SetAIEN3gfw12SmartPointerINS_2AIEEE);
+INCLUDE_ASM(btlSmartPointerAssignAI);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5SceneEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6CameraEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9AnimationEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEE9RemovePosERPv);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5debug4DataEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6action11Participate3BEDEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event8CutsceneEED0Ev);
+INCLUDE_ASM(_ZN3btl6action11Participate2AIEPNS_7PackageE);
+INCLUDE_ASM(_ZN16btlActionPersona13IsUnitFlagSetEi);
+INCLUDE_ASM(_ZN16btlActionPersona16GetUnitTranslateEv);
+INCLUDE_ASM(_ZN3btl6action11Participate14AISelectActionEPNS_7PackageE);
+INCLUDE_ASM(btlActionChooseAiSkill);
+INCLUDE_ASM(btlActionGetEnemyTablePair);
+INCLUDE_ASM(_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE);
+INCLUDE_ASM(btlParticipateSetupAttackCamera);
+INCLUDE_ASM(btlParticipateUpdateSkillCamera);
+INCLUDE_ASM(btlParticipateSetupEnemyAttackCamera);
+INCLUDE_ASM(btlActionSetAttackCamera);
+INCLUDE_ASM(btlActionCheckAttackTarget);
+INCLUDE_ASM(_ZN16btlActionPersona18IsUnitAnimationEndEv);
+INCLUDE_ASM(btlActionPlayAttackSkillHit);
+INCLUDE_ASM(btlActionUpdateAttackSkillHit);
+INCLUDE_ASM(_ZN16btlActionPersona27GetUnitAnimationCurrentTimeEv);
+INCLUDE_ASM(btlActionSetupAttackSkillCamera);
+INCLUDE_ASM(btlActionApplySkillResult);
+INCLUDE_ASM(btlActionSetActorCulled);
+INCLUDE_ASM(btlAttackPlayEffect);
+INCLUDE_ASM(btlParticipatePlaySkillEffect);
+INCLUDE_ASM(btlActionUpdateGunSelect);
+INCLUDE_ASM(_ZN3btl6action11Participate16ConcertedPursuitEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate19ConcertedPursuitGunEPNS_7PackageE);
+INCLUDE_ASM(btlActionRunPackageEvent);
+INCLUDE_ASM(_ZN3btl6action11Participate18ConcertedBadStatusEPNS_7PackageE);
+INCLUDE_ASM(btlParticipatePersonaCutinRun);
+INCLUDE_ASM(_ZN17btlGuiWarningListD1Ev);
+INCLUDE_ASM(btlParticipateChantSkillRun);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED1Ev);
+INCLUDE_ASM(btlMatrix4Multiply);
+INCLUDE_ASM(btlParticipateAttackSkillRun);
+INCLUDE_ASM(btlTemptationCutsceneStart);
+INCLUDE_ASM(_ZN17btlGuiWarningListD0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerINS_6EffectEEEE7NewItemEv);
+INCLUDE_ASM(_ZN17btlGuiWarningList10DeleteListEP21btlGuiWarningNode_tag);
+INCLUDE_ASM(btlAiRunCorrespondList);
+INCLUDE_ASM(btlSmartPointerAssignCamera);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED0Ev);
+INCLUDE_ASM(btlActionCheckHitArea);
+INCLUDE_ASM(_ZN3btl6action11Participate15ChantSkillBeginEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate13ChantSkillEndEPNS_7PackageE);
+INCLUDE_ASM(_ZN16btlActionPersona19IsUnitAnimationLoopEv);
+INCLUDE_ASM(_ZN3btl6action11Participate12PrepareSkillEPNS_7PackageE);
+INCLUDE_ASM(btlParticipateWaitTimelineReady);
+INCLUDE_ASM(btlActionCalcAiScore);
+INCLUDE_ASM(btlActionApplyDamage);

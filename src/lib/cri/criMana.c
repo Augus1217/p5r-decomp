@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/cri/criMana.h"
 
-INCLUDE_ASM(criMana_CalculateLibWorkSize_Common); // __int64 criMana_CalculateLibWorkSize_Common(_DWORD *)
-INCLUDE_ASM(criMana_Initialize_Common); // __int64 criMana_Initialize_Common(int *, __int64, CriFixedAllocator *, __int64)
-INCLUDE_ASM(criMana_Finalize); // void criMana_Finalize()
-INCLUDE_ASM(criMana_Free); // void criMana_Free(__int64)
-INCLUDE_ASM(criMana_GetDataHandle); // __int64 criMana_GetDataHandle()
-INCLUDE_ASM(criMana_ExecuteSvmLibrary); // void criMana_ExecuteSvmLibrary()
-INCLUDE_ASM(criMana_GetDataFlags); // __int64 criMana_GetDataFlags()
-INCLUDE_ASM(criMana_SetUserAllocator); // __int64 criMana_SetUserAllocator(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(criMana_Malloc); // __int64 criMana_Malloc(int, int)
-INCLUDE_ASM(criMana_AddMainSvrList); // void criMana_AddMainSvrList(_QWORD *)
-INCLUDE_ASM(criMana_RemoveSvrList); // void criMana_RemoveSvrList(__int64)
-INCLUDE_ASM(criMana_AddDecodeSvrList); // void criMana_AddDecodeSvrList(__int64)
-INCLUDE_ASM(criMana_RemoveDecodeSvrList); // void criMana_RemoveDecodeSvrList(__int64)
-INCLUDE_ASM(criMana_ExecuteMain); // __int64 criMana_ExecuteMain()
-INCLUDE_ASM(criMana_SyncMasterTimer); // __int64 criMana_SyncMasterTimer()
-INCLUDE_ASM(criMana_ExecuteVideoQueue); // void criMana_ExecuteVideoQueue()
-INCLUDE_ASM(criMana_SetDefaultDecryptionKey); // __int64 criMana_SetDefaultDecryptionKey(void *, unsigned __int64)
-INCLUDE_ASM(criManaSetGlobalValue); // __int64 criManaSetGlobalValue(__int64 a1)
-INCLUDE_ASM(criMana_GetDiscardLimit); // __int64 criMana_GetDiscardLimit()
-INCLUDE_ASM(criMana_GetSkipTolerance); // float criMana_GetSkipTolerance()
-INCLUDE_ASM(criMana_GetDefaultFloat); // float criMana_GetDefaultFloat()
-INCLUDE_ASM(criMana_GetPauseMode); // __int64 criMana_GetPauseMode()
-INCLUDE_ASM(criMana_Lock); // void criMana_Lock()
-INCLUDE_ASM(criMana_Unlock); // void criMana_Unlock()
-INCLUDE_ASM(criMana_GetExecuteMode); // __int64 criMana_GetExecuteMode()
+INCLUDE_ASM(criMana_CalculateLibWorkSize_Common);
+INCLUDE_ASM(criMana_Initialize_Common);
+INCLUDE_ASM(criMana_Finalize);
+INCLUDE_ASM(criMana_Free);
+INCLUDE_ASM(criMana_GetDataHandle);
+INCLUDE_ASM(criMana_ExecuteSvmLibrary);
+INCLUDE_ASM(criMana_GetDataFlags);
+INCLUDE_ASM(criMana_SetUserAllocator);
+INCLUDE_ASM(criMana_Malloc);
+INCLUDE_ASM(criMana_AddMainSvrList);
+INCLUDE_ASM(criMana_RemoveSvrList);
+INCLUDE_ASM(criMana_AddDecodeSvrList);
+INCLUDE_ASM(criMana_RemoveDecodeSvrList);
+INCLUDE_ASM(criMana_ExecuteMain);
+INCLUDE_ASM(criMana_SyncMasterTimer);
+INCLUDE_ASM(criMana_ExecuteVideoQueue);
+INCLUDE_ASM(criMana_SetDefaultDecryptionKey);
+INCLUDE_ASM(criManaSetGlobalValue);
+INCLUDE_ASM(criMana_GetDiscardLimit);
+INCLUDE_ASM(criMana_GetSkipTolerance);
+INCLUDE_ASM(criMana_GetDefaultFloat);
+INCLUDE_ASM(criMana_GetPauseMode);
+INCLUDE_ASM(criMana_Lock);
+INCLUDE_ASM(criMana_Unlock);
+INCLUDE_ASM(criMana_GetExecuteMode);

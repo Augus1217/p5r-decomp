@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmb.h"
 
-INCLUDE_ASM(evtTaskPushEntry); // __int64 evtTaskPushEntry(evtTaskCombine *, int, unsigned __int16)
-INCLUDE_ASM(evtTaskIsEntryFull); // bool evtTaskIsEntryFull(evtTaskCombine *)
-INCLUDE_ASM(evtTaskIsDone); // bool evtTaskIsDone(gfdTask *task)
-INCLUDE_ASM(evtTaskStartCombineAct); // __int64 evtTaskStartCombineAct(gfdTask *a1, int a2, int a3)
-INCLUDE_ASM(evtTaskUpdateCombine); // __int64 (*evtTaskUpdateCombine(gfdTask *a1))()
-INCLUDE_ASM(fclCmbTaskFree); // __int64 fclCmbTaskFree(gfdTask *)
-INCLUDE_ASM(fclCmbPrepareStart); // __int64 fclCmbPrepareStart(__int64 id)
-INCLUDE_ASM(fclCmbPrepareUpdate); // __int64 fclCmbPrepareUpdate(gfdTask *a1)
-INCLUDE_ASM(fclCmbPrepareFree); // __int64 fclCmbPrepareFree(gfdTask *)
-INCLUDE_ASM(fclCmbTaskGetIndex); // __int64 fclCmbTaskGetIndex(fclCmbTaskRef *)
-INCLUDE_ASM(fclCmbTaskGetState); // gfdTask *fclCmbTaskGetState(gfdTask *task)
-INCLUDE_ASM(fclCombineTaskSetReadyFlag); // gfdTask *fclCombineTaskSetReadyFlag(gfdTask *result)
-INCLUDE_ASM(fclCmbPrepareTaskFind); // __int64 fclCmbPrepareTaskFind()
-INCLUDE_ASM(fclCmbTaskSetDone); // gfdTask *fclCmbTaskSetDone(gfdTask *task)
-INCLUDE_ASM(evtFileCmbActUpdate); // __int64 evtFileCmbActUpdate(evtFileLoadTask *)
-INCLUDE_ASM(evtViewerShutdownTask); // void evtViewerShutdownTask(gfdTask *a_TaskID)
-INCLUDE_ASM(fclCmbItemMenuCreate); // unsigned int *fclCmbItemMenuCreate(fclCmbMenuInput *)
-INCLUDE_ASM(_ZN11gameDataSetD1Ev); // unsigned int *gameDataSet::~gameDataSet(gameDataSet *)
-INCLUDE_ASM(_ZN11gameDataSetD0Ev); // __int64 gameDataSet::~gameDataSet(gameDataSet *)
+INCLUDE_ASM(evtTaskPushEntry);
+INCLUDE_ASM(evtTaskIsEntryFull);
+INCLUDE_ASM(evtTaskIsDone);
+INCLUDE_ASM(evtTaskStartCombineAct);
+INCLUDE_ASM(evtTaskUpdateCombine);
+INCLUDE_ASM(fclCmbTaskFree);
+INCLUDE_ASM(fclCmbPrepareStart);
+INCLUDE_ASM(fclCmbPrepareUpdate);
+INCLUDE_ASM(fclCmbPrepareFree);
+INCLUDE_ASM(fclCmbTaskGetIndex);
+INCLUDE_ASM(fclCmbTaskGetState);
+INCLUDE_ASM(fclCombineTaskSetReadyFlag);
+INCLUDE_ASM(fclCmbPrepareTaskFind);
+INCLUDE_ASM(fclCmbTaskSetDone);
+INCLUDE_ASM(evtFileCmbActUpdate);
+INCLUDE_ASM(evtViewerShutdownTask);
+INCLUDE_ASM(fclCmbItemMenuCreate);
+INCLUDE_ASM(_ZN11gameDataSetD1Ev);
+INCLUDE_ASM(_ZN11gameDataSetD0Ev);

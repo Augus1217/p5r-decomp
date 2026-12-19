@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexRelayStationAddressMonitor.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22UpdateStationAddressesEv); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::UpdateStationAddresses(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor6UpdateEv); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::Update(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl); // nn::pia::Result nn::pia::nex::NexNatRelay::PackRelayHeaderWithStation(__int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl); // nn::pia::Result j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl(__int64, __int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob15GetDefaultPortsElPtS3_); // void nn::pia::nex::NexJoinMeshJob::GetDefaultPorts(__int64, __int64, _WORD *, _WORD *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo15GetDefaultPortsElPtS3_); // void nn::pia::nex::NexCommunityInfo::GetDefaultPorts(__int64, __int64, _WORD *, _WORD *)
-INCLUDE_ASM(_ZN2nn3pia6common14IsNotSupportedEv); // __int64 nn::pia::common::IsNotSupported()
-INCLUDE_ASM(_ZN2nn3pia6common14IsDisconnectedEv); // __int64 nn::pia::common::IsDisconnected()
-INCLUDE_ASM(_ZN2nn3pia6common16GetSuccessResultEv); // nn::pia::Result nn::pia::common::GetSuccessResult()
-INCLUDE_ASM(_ZN2nn3pia3nex16GetSuccessResultEv); // nn::pia::Result nn::pia::nex::GetSuccessResult()
-INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor20UpdateConnectionInfoEl); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::UpdateConnectionInfo(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22RequestRelayConnectionEljPNS0_6common11InetAddressEj); // nn::pia::Result nn::pia::nex::NexRelayStationAddressMonitor::RequestRelayConnection(__int64, __int64, unsigned int, nn::pia::common::InetAddress *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common6Socket11SendWithTtlEljlj); // nn::pia::Result nn::pia::common::Socket::SendWithTtl(__int64, __int64, unsigned int, __int64, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common13ForwardResultEl); // nn::pia::Result nn::pia::common::ForwardResult(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia6common9IsEnabledEv); // __int64 nn::pia::common::IsEnabled()
-INCLUDE_ASM(_ZN2nn3pia6common7IsReadyEv_0); // __int64 _ZN2nn3pia6common7IsReadyEv_0()
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob11IsRetryableEv); // __int64 nn::pia::nex::NexJoinMeshJob::IsRetryable()
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob12IsCancelableEv); // __int64 nn::pia::nex::NexJoinMeshJob::IsCancelable()
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob11IsResumableEv); // __int64 nn::pia::nex::NexJoinMeshJob::IsResumable()
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob13IsSuspendableEv); // __int64 nn::pia::nex::NexJoinMeshJob::IsSuspendable()
-INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob15IsInterruptibleEv); // __int64 nn::pia::nex::NexJoinMeshJob::IsInterruptible()
+INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22UpdateStationAddressesEv);
+INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor6UpdateEv);
+INCLUDE_ASM(_ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl);
+INCLUDE_ASM(j__ZN2nn3pia3nex11NexNatRelay26PackRelayHeaderWithStationEljl);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob15GetDefaultPortsElPtS3_);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo15GetDefaultPortsElPtS3_);
+INCLUDE_ASM(_ZN2nn3pia6common14IsNotSupportedEv);
+INCLUDE_ASM(_ZN2nn3pia6common14IsDisconnectedEv);
+INCLUDE_ASM(_ZN2nn3pia6common16GetSuccessResultEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16GetSuccessResultEv);
+INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor20UpdateConnectionInfoEl);
+INCLUDE_ASM(_ZN2nn3pia3nex29NexRelayStationAddressMonitor22RequestRelayConnectionEljPNS0_6common11InetAddressEj);
+INCLUDE_ASM(_ZN2nn3pia6common6Socket11SendWithTtlEljlj);
+INCLUDE_ASM(_ZN2nn3pia6common13ForwardResultEl);
+INCLUDE_ASM(_ZN2nn3pia6common9IsEnabledEv);
+INCLUDE_ASM(_ZN2nn3pia6common7IsReadyEv_0);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob11IsRetryableEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob12IsCancelableEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob11IsResumableEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob13IsSuspendableEv);
+INCLUDE_ASM(_ZN2nn3pia3nex14NexJoinMeshJob15IsInterruptibleEv);

@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "app/camp/cmpDrawBuffers.h"
 
-INCLUDE_ASM(cmpDrawParticleUpdate); // __int64 cmpDrawParticleUpdate(cmpParticleParam *, float *, char, float)
-INCLUDE_ASM(cmpParticleEmitterUpdateStub); // void cmpParticleEmitterUpdateStub(cmpParticleEmitterWork *)
-INCLUDE_ASM(cmpCountdownReached); // bool cmpCountdownReached(cmpCountdown *, int)
-INCLUDE_ASM(cmpDrawGetQuadOffset); // void cmpDrawGetQuadOffset(__int64, unsigned __int16, cmpDrawQuadOffset *)
-INCLUDE_ASM(cmpDrawQuadParamRender); // void cmpDrawQuadParamRender(cmpDrawQuadParamSet *, cmpDrawQuadVertexUv *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float)
-INCLUDE_ASM(cmpDrawRingBorder); // void cmpDrawRingBorder(cmpUiAnimKeyOffset *, cmpQuadCoords *, int, unsigned __int8, unsigned __int8, unsigned __int8, long double, long double, long double, long double, long double, long double)
-INCLUDE_ASM(cmpSlotClaim); // cmpSlot *cmpSlotClaim(void *owner)
-INCLUDE_ASM(cmpPoolAllocEntries); // __int64 cmpPoolAllocEntries(cmpPool *, int, _DWORD *)
-INCLUDE_ASM(cmpPoolAllocIndices); // __int64 cmpPoolAllocIndices(cmpPool *, int)
-INCLUDE_ASM(cmpPoolCopyEntries); // void cmpPoolCopyEntries(cmpPool *, __int64, unsigned int, unsigned int)
-INCLUDE_ASM(cmpBuffersCreate); // cmpBuffers *cmpBuffersCreate(int count)
-INCLUDE_ASM(cmpBuffersDestroy); // void cmpBuffersDestroy(cmpBuffers *buffers)
-INCLUDE_ASM(cmpReleaseBuffers); // void cmpReleaseBuffers(cmpBuffers *)
-INCLUDE_ASM(cmpEntryInit); // void cmpEntryInit(cmpEntry *, char)
-INCLUDE_ASM(cmpQuadBufferSetQuad); // void cmpQuadBufferSetQuad(cmpQuadBuffer *, unsigned int, _DWORD *, unsigned __int8, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(cmpMarkDirty); // void cmpMarkDirty(_DWORD *)
-INCLUDE_ASM(cmpQuadBufferFlush); // void cmpQuadBufferFlush(cmpQuadRenderBatch *, unsigned int)
-INCLUDE_ASM(wpeSplineCreate); // __int64 wpeSplineCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(wpeFreeBuffers); // void wpeFreeBuffers(void **a1)
-INCLUDE_ASM(wpeSplineGetPoint); // __int64 wpeSplineGetPoint(wpeSplinePoint *, fldVec2Dir *, wpeSplineData *, float)
+INCLUDE_ASM(cmpDrawParticleUpdate);
+INCLUDE_ASM(cmpParticleEmitterUpdateStub);
+INCLUDE_ASM(cmpCountdownReached);
+INCLUDE_ASM(cmpDrawGetQuadOffset);
+INCLUDE_ASM(cmpDrawQuadParamRender);
+INCLUDE_ASM(cmpDrawRingBorder);
+INCLUDE_ASM(cmpSlotClaim);
+INCLUDE_ASM(cmpPoolAllocEntries);
+INCLUDE_ASM(cmpPoolAllocIndices);
+INCLUDE_ASM(cmpPoolCopyEntries);
+INCLUDE_ASM(cmpBuffersCreate);
+INCLUDE_ASM(cmpBuffersDestroy);
+INCLUDE_ASM(cmpReleaseBuffers);
+INCLUDE_ASM(cmpEntryInit);
+INCLUDE_ASM(cmpQuadBufferSetQuad);
+INCLUDE_ASM(cmpMarkDirty);
+INCLUDE_ASM(cmpQuadBufferFlush);
+INCLUDE_ASM(wpeSplineCreate);
+INCLUDE_ASM(wpeFreeBuffers);
+INCLUDE_ASM(wpeSplineGetPoint);

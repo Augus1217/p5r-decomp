@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/cri/criManaStreamer.h"
 
-INCLUDE_ASM(criManaStreamer_GetWorkSize); // __int64 criManaStreamer_GetWorkSize()
-INCLUDE_ASM(criManaStreamer_Initialize); // __int64 criManaStreamer_Initialize(__int64, int, _QWORD *)
-INCLUDE_ASM(criManaStreamer_DestoryStreamerCore); // void criManaStreamer_DestoryStreamerCore()
-INCLUDE_ASM(criManaStreamer_GetStreamerManagedInterface); // void *criManaStreamer_GetStreamerManagedInterface()
-INCLUDE_ASM(criManaStreamer_IsIoRequestQueued); // __int64 criManaStreamer_IsIoRequestQueued(CriStreamerTag *streamer)
-INCLUDE_ASM(criManaStreamer_GetBufferRemainSize); // __int64 criManaStreamer_GetBufferRemainSize(__int64)
-INCLUDE_ASM(criManaStreamer_GetBufferMaxSize); // __int64 criManaStreamer_GetBufferMaxSize(_DWORD *)
-INCLUDE_ASM(criManaStreamer_GetBps); // __int64 criManaStreamer_GetBps(_DWORD *)
-INCLUDE_ASM(criManaStreamer_GetDefaultBufferSize); // __int64 criManaStreamer_GetDefaultBufferSize()
-INCLUDE_ASM(criManaStreamer_ExecuteAsyncIO); // __int64 criManaStreamer_ExecuteAsyncIO(CriStreamerTag *streamer, int size)
-INCLUDE_ASM(criManaStreamer_IsIoBusy); // bool criManaStreamer_IsIoBusy(CriStreamerTag *streamer)
-INCLUDE_ASM(criManaStreamer_IsClosing); // __int64 criManaStreamer_IsClosing(_QWORD **)
-INCLUDE_ASM(criManaStreamer_IsOpened); // bool criManaStreamer_IsOpened(__int64)
-INCLUDE_ASM(criManaStreamer_IsCandidate); // bool criManaStreamer_IsCandidate(_DWORD *)
-INCLUDE_ASM(criManaStreamer_RegisterToManager); // _QWORD *criManaStreamer_RegisterToManager(void *, int)
-INCLUDE_ASM(criManaStreamer_UnregisterToManager); // void criManaStreamer_UnregisterToManager(__int64)
-INCLUDE_ASM(criManaStreamer_GetRegisterState); // __int64 criManaStreamer_GetRegisterState(CriStreamerTag *streamer)
-INCLUDE_ASM(criManaStreamer_UpdateIo); // __int64 criManaStreamer_UpdateIo(CriStreamerTag *streamer)
-INCLUDE_ASM(criManaStreamer_SetSpeed); // _DWORD *criManaStreamer_SetSpeed(CriStreamerTag *, int, int)
+INCLUDE_ASM(criManaStreamer_GetWorkSize);
+INCLUDE_ASM(criManaStreamer_Initialize);
+INCLUDE_ASM(criManaStreamer_DestoryStreamerCore);
+INCLUDE_ASM(criManaStreamer_GetStreamerManagedInterface);
+INCLUDE_ASM(criManaStreamer_IsIoRequestQueued);
+INCLUDE_ASM(criManaStreamer_GetBufferRemainSize);
+INCLUDE_ASM(criManaStreamer_GetBufferMaxSize);
+INCLUDE_ASM(criManaStreamer_GetBps);
+INCLUDE_ASM(criManaStreamer_GetDefaultBufferSize);
+INCLUDE_ASM(criManaStreamer_ExecuteAsyncIO);
+INCLUDE_ASM(criManaStreamer_IsIoBusy);
+INCLUDE_ASM(criManaStreamer_IsClosing);
+INCLUDE_ASM(criManaStreamer_IsOpened);
+INCLUDE_ASM(criManaStreamer_IsCandidate);
+INCLUDE_ASM(criManaStreamer_RegisterToManager);
+INCLUDE_ASM(criManaStreamer_UnregisterToManager);
+INCLUDE_ASM(criManaStreamer_GetRegisterState);
+INCLUDE_ASM(criManaStreamer_UpdateIo);
+INCLUDE_ASM(criManaStreamer_SetSpeed);

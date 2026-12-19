@@ -1,59 +1,59 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelWipe.h"
 
-INCLUDE_ASM(fldPanelStartLoad); // gfdTask *fldPanelStartLoad(fldPanelLoadWork *)
-INCLUDE_ASM(fldPanelModeGet); // __int64 fldPanelModeGet(unsigned int, int, float *, fldPanelLoadWork *)
-INCLUDE_ASM(fldPanelCreateFixed); // gfdTask *fldPanelCreateFixed(fldPanelFixedState *)
-INCLUDE_ASM(fldPanelCreateDaily); // gfdTask *fldPanelCreateDaily(fldPanelFixedState *)
-INCLUDE_ASM(fldWipeTexSlotUpdate); // __int64 fldWipeTexSlotUpdate(fldWipeTexSlot *)
-INCLUDE_ASM(fldClearStateInit); // struct fldClearState *fldClearStateInit(fldClearState *)
-INCLUDE_ASM(fldSccNeonInit); // void fldSccNeonInit(fldSccNeonWork *, float)
-INCLUDE_ASM(fldSeqStart); // unsigned int *fldSeqStart(struct fldSeq *pSeq, float time)
-INCLUDE_ASM(fldSeqUpdate); // bool fldSeqUpdate(fldSeqCtrl *)
-INCLUDE_ASM(fldWipeCrowdUpdate); // _QWORD *fldWipeCrowdUpdate(fldWipeCrowd *, __int16, float, char *, unsigned int)
-INCLUDE_ASM(fldWipeCrowdTexUpdate); // __int64 fldWipeCrowdTexUpdate(fldWipeCrowdTex *, _DWORD *)
-INCLUDE_ASM(fldWipeTexPairUpdate); // __int64 fldWipeTexPairUpdate(fldWipeTexPair *)
-INCLUDE_ASM(fldSccNeonUpdateDraw); // __int64 fldSccNeonUpdateDraw(__int64, fldSlideBandWork *)
-INCLUDE_ASM(fldScnChgResourceFree); // void fldScnChgResourceFree(fldScnChgResource *)
-INCLUDE_ASM(fldScnChgTexTaskFree); // __int64 fldScnChgTexTaskFree(gfdTask *a1)
-INCLUDE_ASM(fldWipeCrowdTexTaskFree); // __int64 fldWipeCrowdTexTaskFree(gfdTask *a1)
-INCLUDE_ASM(fldWipeCrowdTexFree); // void fldWipeCrowdTexFree(struct fldWipeCrowdTexRes *pRes)
-INCLUDE_ASM(fldWipeBrushEnd); // __int64 fldWipeBrushEnd(gfdTask *a1)
-INCLUDE_ASM(fldFlagsIsActive); // bool fldFlagsIsActive(unsigned int *pFlags)
-INCLUDE_ASM(fldPanelUpdateLoadMode); // __int64 fldPanelUpdateLoadMode(fldPanelWork_t *a1, unsigned int a2, int a3)
-INCLUDE_ASM(fldPakSlotGet); // int *fldPakSlotGet(struct fldPakSlot *pSlot)
-INCLUDE_ASM(fldCalendarPakUpdate); // __int64 fldCalendarPakUpdate(fldCalendarPak *)
-INCLUDE_ASM(fldPakSlotIsReady); // __int64 fldPakSlotIsReady(fldPakSlotPair *)
-INCLUDE_ASM(fldLocalClearNop); // __int64 fldLocalClearNop()
-INCLUDE_ASM(fldSlideBandCreate); // void fldSlideBandCreate(fldScnChgWork *, void *, unsigned __int8, char, float)
-INCLUDE_ASM(fldSlideBandUpdate); // void fldSlideBandUpdate(fldSlideBand *)
-INCLUDE_ASM(fldScnChgParticleSpawn); // _BYTE *fldScnChgParticleSpawn(fldScnChgWork *, __int16)
-INCLUDE_ASM(fldScnChgRenderStateReset); // __int64 fldScnChgRenderStateReset(fldScnChgWork *)
-INCLUDE_ASM(fldSlideBandUpdateStep); // __int64 fldSlideBandUpdateStep(fldScnChgWork *, void *, float)
-INCLUDE_ASM(fldWipeColorCalc); // __int64 fldWipeColorCalc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(fldWipeBandDraw); // void fldWipeBandDraw(fldWipeBandDrawState *, fldWipeBand *, float, float, float, float, float)
-INCLUDE_ASM(fldWipeColorBlend); // __int64 fldWipeColorBlend(fldScnChgWork *, __int16, __int16, char)
-INCLUDE_ASM(fldSpriteListDraw); // void fldSpriteListDraw(fldSpriteList *, long double, float)
-INCLUDE_ASM(fldRotSpriteListDraw); // void fldRotSpriteListDraw(fldSpriteList *, __int64, __int64, float, float)
-INCLUDE_ASM(fldGetWipeKind); // __int64 fldGetWipeKind()
-INCLUDE_ASM(fldPanelWipeMeshLoad); // gfdMesh *fldPanelWipeMeshLoad()
-INCLUDE_ASM(fldPanelWipeIsReady); // bool fldPanelWipeIsReady()
-INCLUDE_ASM(fldCaptureUpdate_1); // void fldCaptureUpdate_1(fldCaptureBuffer *, long double)
-INCLUDE_ASM(fldPanelEnqueue); // _QWORD *fldPanelEnqueue(fldPanelQueue *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldPanelDrawWipe); // void fldPanelDrawWipe(__int64, fldPanelDraw_t *)
-INCLUDE_ASM(fldWipeMeshClone); // gfdMesh *fldWipeMeshClone(fldWipeMeshes *)
-INCLUDE_ASM(fldWipeMeshesReady); // bool fldWipeMeshesReady(fldWipeMeshes *)
-INCLUDE_ASM(fldScnChangeSetupWipe); // void fldScnChangeSetupWipe(fldScnChangeWipe *)
-INCLUDE_ASM(fldPanelStart_0); // _WORD *fldPanelStart_0(fldPanelStampRange *)
-INCLUDE_ASM(fldPanelIsIdle_0); // bool fldPanelIsIdle_0(_BYTE *a1)
-INCLUDE_ASM(fldPanelWipeUpdate); // void fldPanelWipeUpdate(fldPanelWipeWork *, __int16, float)
-INCLUDE_ASM(fldPanelRelease); // void fldPanelRelease(fldPanelMeshTextureSet *)
-INCLUDE_ASM(fldPanelMeshSlotRelease); // void fldPanelMeshSlotRelease(fldPanelMeshSlot *)
-INCLUDE_ASM(fldWipeStepReady); // bool fldWipeStepReady(fldWipeStep *)
-INCLUDE_ASM(fldGetMenuWipeId); // __int64 fldGetMenuWipeId()
-INCLUDE_ASM(fldMenuCaptureUpdate); // void fldMenuCaptureUpdate(fldMenuCapture *, long double)
-INCLUDE_ASM(fldMenuTextureDraw); // void fldMenuTextureDraw(__int64, fldMenuTexture *)
-INCLUDE_ASM(fldMenuRenderStateSet); // void fldMenuRenderStateSet()
-INCLUDE_ASM(fldPanelDrawQuad); // void fldPanelDrawQuad(gfdTexture *)
-INCLUDE_ASM(fldDrawSubmit); // _QWORD *fldDrawSubmit(fldDrawSubmitTask *, float, unsigned int, char *, unsigned int)
-INCLUDE_ASM(fldPanelWipeInit); // bool fldPanelWipeInit(fldPanelWipe *, __int64 *)
+INCLUDE_ASM(fldPanelStartLoad);
+INCLUDE_ASM(fldPanelModeGet);
+INCLUDE_ASM(fldPanelCreateFixed);
+INCLUDE_ASM(fldPanelCreateDaily);
+INCLUDE_ASM(fldWipeTexSlotUpdate);
+INCLUDE_ASM(fldClearStateInit);
+INCLUDE_ASM(fldSccNeonInit);
+INCLUDE_ASM(fldSeqStart);
+INCLUDE_ASM(fldSeqUpdate);
+INCLUDE_ASM(fldWipeCrowdUpdate);
+INCLUDE_ASM(fldWipeCrowdTexUpdate);
+INCLUDE_ASM(fldWipeTexPairUpdate);
+INCLUDE_ASM(fldSccNeonUpdateDraw);
+INCLUDE_ASM(fldScnChgResourceFree);
+INCLUDE_ASM(fldScnChgTexTaskFree);
+INCLUDE_ASM(fldWipeCrowdTexTaskFree);
+INCLUDE_ASM(fldWipeCrowdTexFree);
+INCLUDE_ASM(fldWipeBrushEnd);
+INCLUDE_ASM(fldFlagsIsActive);
+INCLUDE_ASM(fldPanelUpdateLoadMode);
+INCLUDE_ASM(fldPakSlotGet);
+INCLUDE_ASM(fldCalendarPakUpdate);
+INCLUDE_ASM(fldPakSlotIsReady);
+INCLUDE_ASM(fldLocalClearNop);
+INCLUDE_ASM(fldSlideBandCreate);
+INCLUDE_ASM(fldSlideBandUpdate);
+INCLUDE_ASM(fldScnChgParticleSpawn);
+INCLUDE_ASM(fldScnChgRenderStateReset);
+INCLUDE_ASM(fldSlideBandUpdateStep);
+INCLUDE_ASM(fldWipeColorCalc);
+INCLUDE_ASM(fldWipeBandDraw);
+INCLUDE_ASM(fldWipeColorBlend);
+INCLUDE_ASM(fldSpriteListDraw);
+INCLUDE_ASM(fldRotSpriteListDraw);
+INCLUDE_ASM(fldGetWipeKind);
+INCLUDE_ASM(fldPanelWipeMeshLoad);
+INCLUDE_ASM(fldPanelWipeIsReady);
+INCLUDE_ASM(fldCaptureUpdate_1);
+INCLUDE_ASM(fldPanelEnqueue);
+INCLUDE_ASM(fldPanelDrawWipe);
+INCLUDE_ASM(fldWipeMeshClone);
+INCLUDE_ASM(fldWipeMeshesReady);
+INCLUDE_ASM(fldScnChangeSetupWipe);
+INCLUDE_ASM(fldPanelStart_0);
+INCLUDE_ASM(fldPanelIsIdle_0);
+INCLUDE_ASM(fldPanelWipeUpdate);
+INCLUDE_ASM(fldPanelRelease);
+INCLUDE_ASM(fldPanelMeshSlotRelease);
+INCLUDE_ASM(fldWipeStepReady);
+INCLUDE_ASM(fldGetMenuWipeId);
+INCLUDE_ASM(fldMenuCaptureUpdate);
+INCLUDE_ASM(fldMenuTextureDraw);
+INCLUDE_ASM(fldMenuRenderStateSet);
+INCLUDE_ASM(fldPanelDrawQuad);
+INCLUDE_ASM(fldDrawSubmit);
+INCLUDE_ASM(fldPanelWipeInit);

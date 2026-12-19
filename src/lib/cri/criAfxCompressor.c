@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/cri/criAfxCompressor.h"
 
-INCLUDE_ASM(criAfxCompressor_GetDescriptor); // void *criAfxCompressor_GetDescriptor()
-INCLUDE_ASM(criAfxCompressor_GetName); // const char *criAfxCompressor_GetName()
-INCLUDE_ASM(criAfxLimiter_GetName); // const char *criAfxLimiter_GetName()
-INCLUDE_ASM(criAfxCompressor_CalcWorkSize); // __int64 criAfxCompressor_CalcWorkSize(_DWORD *config)
-INCLUDE_ASM(criAfxLimiter_CalcWorkSize); // __int64 criAfxLimiter_CalcWorkSize(_DWORD *config)
-INCLUDE_ASM(criAfxCompressor_Create); // unsigned __int64 criAfxCompressor_Create(__int64, __int64, int)
-INCLUDE_ASM(criAfxCompressor_UpdateParameter); // void criAfxCompressor_UpdateParameter(__int64)
-INCLUDE_ASM(criAfxLimiter_Create); // unsigned __int64 criAfxLimiter_Create(__int64, __int64, int)
-INCLUDE_ASM(criAfxLimiter_UpdateParameter); // float criAfxLimiter_UpdateParameter(__int64)
-INCLUDE_ASM(criAfx_NoOp); // void criAfx_NoOp()
-INCLUDE_ASM(criAfx_ResetState); // __int64 criAfx_ResetState(unsigned __int64 state)
-INCLUDE_ASM(criAfxCompressor_ProcessFiltered); // __int64 criAfxCompressor_ProcessFiltered(unsigned __int64, __int64, __int64, unsigned int, int, _DWORD *, double, long double)
-INCLUDE_ASM(criAfxCompressor_UpdateGain); // __int64 criAfxCompressor_UpdateGain(unsigned __int64, unsigned int, unsigned int, float)
-INCLUDE_ASM(criAfxCompressor_ProcessSelectLevel); // __int64 criAfxCompressor_ProcessSelectLevel(unsigned __int64, __int64, __int64, unsigned int, int, _DWORD *, double, long double)
-INCLUDE_ASM(criAfxCompressor_SetParameter); // __int64 criAfxCompressor_SetParameter(unsigned __int64, unsigned int, float)
-INCLUDE_ASM(criAfxCompressor_GetParameter); // float criAfxCompressor_GetParameter(__int64, unsigned int)
-INCLUDE_ASM(criAfxCompressor_GetNumProcessChannels); // __int64 criAfxCompressor_GetNumProcessChannels(unsigned __int64, _DWORD *, _DWORD *)
+INCLUDE_ASM(criAfxCompressor_GetDescriptor);
+INCLUDE_ASM(criAfxCompressor_GetName);
+INCLUDE_ASM(criAfxLimiter_GetName);
+INCLUDE_ASM(criAfxCompressor_CalcWorkSize);
+INCLUDE_ASM(criAfxLimiter_CalcWorkSize);
+INCLUDE_ASM(criAfxCompressor_Create);
+INCLUDE_ASM(criAfxCompressor_UpdateParameter);
+INCLUDE_ASM(criAfxLimiter_Create);
+INCLUDE_ASM(criAfxLimiter_UpdateParameter);
+INCLUDE_ASM(criAfx_NoOp);
+INCLUDE_ASM(criAfx_ResetState);
+INCLUDE_ASM(criAfxCompressor_ProcessFiltered);
+INCLUDE_ASM(criAfxCompressor_UpdateGain);
+INCLUDE_ASM(criAfxCompressor_ProcessSelectLevel);
+INCLUDE_ASM(criAfxCompressor_SetParameter);
+INCLUDE_ASM(criAfxCompressor_GetParameter);
+INCLUDE_ASM(criAfxCompressor_GetNumProcessChannels);

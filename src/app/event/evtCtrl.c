@@ -1,29 +1,29 @@
 #include "include_asm.h"
 #include "app/event/evtCtrl.h"
 
-INCLUDE_ASM(evtCtrlCreateHandle); // evtCtrlWork_s *evtCtrlCreateHandle()
-INCLUDE_ASM(evtCtrlIsValidHandle); // _QWORD *evtCtrlIsValidHandle(_QWORD *result)
-INCLUDE_ASM(evtCtrlDestroyHandle__); // void evtCtrlDestroyHandle__(evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlSetFileHandle); // evtCtrlFileLink *evtCtrlSetFileHandle(evtCtrlFileLink *result, evtFileWork_s *a2)
-INCLUDE_ASM(evtCtrlInitEvent); // char evtCtrlInitEvent(evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlCommandListDestructer); // void evtCtrlCommandListDestructer(evtCommandInstance **a1)
-INCLUDE_ASM(evtCtrlResetEvent); // char evtCtrlResetEvent(evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlUpdateEvent); // int evtCtrlUpdateEvent(int *a_pFrame, evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlUpdateEventCore); // int evtCtrlUpdateEventCore(int *a_pFrame, evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlUpdateObject); // void evtCtrlUpdateObject(evtCtrlWork_s *a_hCtrl)
-INCLUDE_ASM(evtCtrlUpdateEventFrame); // __int64 evtCtrlUpdateEventFrame(_DWORD *a1, evtCtrlFrameRequest *, int TotalFrame)
-INCLUDE_ASM(evtCtrlRenderEvent); // utlListNodeWork_s *evtCtrlRenderEvent(utlListNodeWork_s *result)
-INCLUDE_ASM(evtCtrlGetTimeScale); // float evtCtrlGetTimeScale()
-INCLUDE_ASM(evtCtrlUpdateValidRequest); // __int64 evtCtrlUpdateValidRequest(__int64 a1, evtCtrlValidateArg *, __int64 a3)
-INCLUDE_ASM(evtCtrlGetLocalData); // evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *)
-INCLUDE_ASM(evtCtrlHasChapterSkip); // __int64 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter)
-INCLUDE_ASM(evtCtrlGetNextChapterFrame); // utlListNodeWork_s *evtCtrlGetNextChapterFrame(int *, evtCtrlChapter *)
-INCLUDE_ASM(evtCtrlRequestChapterSkip); // utlListNodeWork_s *evtCtrlRequestChapterSkip(_DWORD *, evtCtrlChapterRef *)
-INCLUDE_ASM(evtCtrlIsChapterSkipped); // __int64 evtCtrlIsChapterSkipped(evtCtrlCommandRef *)
-INCLUDE_ASM(evtCtrlSetMessageWait); // void evtCtrlSetMessageWait(evtCtrlMessage *, char, int)
-INCLUDE_ASM(evtCtrlUpdateCommand); // void evtCtrlUpdateCommand(evtCtrlWork_s *a_hCtrl, unsigned int a_TargetCommandType)
-INCLUDE_ASM(evtCtrlSetLocalHold); // void evtCtrlSetLocalHold(evtCtrlEventRef *)
-INCLUDE_ASM(evtCtrlSetMoviePause); // void evtCtrlSetMoviePause(evtCtrlCommand *, char, char)
-INCLUDE_ASM(evtCtrlUpdateMessageCommand); // void evtCtrlUpdateMessageCommand(evtCtrlMessage *, char)
-INCLUDE_ASM(evtCtrlGetMovieMov308PlayerId); // __int64 evtCtrlGetMovieMov308PlayerId(evtCtrlMovieAssetArg *)
-INCLUDE_ASM(evtMiscSearchFadeInfo); // unsigned __int16 *evtMiscSearchFadeInfo(unsigned __int16 a1, unsigned __int16 a2)
+INCLUDE_ASM(evtCtrlCreateHandle);
+INCLUDE_ASM(evtCtrlIsValidHandle);
+INCLUDE_ASM(evtCtrlDestroyHandle__);
+INCLUDE_ASM(evtCtrlSetFileHandle);
+INCLUDE_ASM(evtCtrlInitEvent);
+INCLUDE_ASM(evtCtrlCommandListDestructer);
+INCLUDE_ASM(evtCtrlResetEvent);
+INCLUDE_ASM(evtCtrlUpdateEvent);
+INCLUDE_ASM(evtCtrlUpdateEventCore);
+INCLUDE_ASM(evtCtrlUpdateObject);
+INCLUDE_ASM(evtCtrlUpdateEventFrame);
+INCLUDE_ASM(evtCtrlRenderEvent);
+INCLUDE_ASM(evtCtrlGetTimeScale);
+INCLUDE_ASM(evtCtrlUpdateValidRequest);
+INCLUDE_ASM(evtCtrlGetLocalData);
+INCLUDE_ASM(evtCtrlHasChapterSkip);
+INCLUDE_ASM(evtCtrlGetNextChapterFrame);
+INCLUDE_ASM(evtCtrlRequestChapterSkip);
+INCLUDE_ASM(evtCtrlIsChapterSkipped);
+INCLUDE_ASM(evtCtrlSetMessageWait);
+INCLUDE_ASM(evtCtrlUpdateCommand);
+INCLUDE_ASM(evtCtrlSetLocalHold);
+INCLUDE_ASM(evtCtrlSetMoviePause);
+INCLUDE_ASM(evtCtrlUpdateMessageCommand);
+INCLUDE_ASM(evtCtrlGetMovieMov308PlayerId);
+INCLUDE_ASM(evtMiscSearchFadeInfo);

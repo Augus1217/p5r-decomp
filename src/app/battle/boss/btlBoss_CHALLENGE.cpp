@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_CHALLENGE.h"
 
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE10InitializeEPNS_7PackageE); // void btl::boss::CHALLENGE::Initialize(btl::Boss *a1)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14PhaseBeginningEl); // __int64 btl::boss::CHALLENGE::PhaseBeginning(btl::boss::CHALLENGE *this, __int64 a2)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE9SortOrderEP26btlPackageEncountTable_tagP15btlUnitList_tag); // __int64 btl::boss::CHALLENGE::SortOrder(btl::boss::CHALLENGE *this, btlPackageEncountTable *pkg, btlUnitList_t *order)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE13ActionPrepareElPNS_6action11ParticipateE); // void btl::boss::CHALLENGE::ActionPrepare(btl::boss::CHALLENGE *this, __int64, btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE13ActionAIStartElP20btlActionHeroRef_tag); // __int64 btl::boss::CHALLENGE::ActionAIStart(btl::boss::CHALLENGE *this, __int64, btlBossActionContext *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE20ActionAIStartForwardEv); // __int64 btl::boss::CHALLENGE::ActionAIStartForward(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE11UpdateOrderEv); // void btl::boss::CHALLENGE::UpdateOrder(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17IsEnemyActionUnitEP24btlActionUnitWrapper_tag); // bool btl::boss::CHALLENGE::IsEnemyActionUnit(btl::boss::CHALLENGE *this, btlActionUnitWrapper *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17CheckSkillTriggerEv); // __int64 btl::boss::CHALLENGE::CheckSkillTrigger(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE19IsEnemyActionTargetEP22btlActionTargetRef_tag); // __int64 btl::boss::CHALLENGE::IsEnemyActionTarget(btl::boss::CHALLENGE *this, btlActionTargetRef *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE11GetBossFlagEv); // __int64 btl::boss::CHALLENGE::GetBossFlag(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE16IsEnemyFlagMatchElP20btlActionHeroRef_tag); // bool btl::boss::CHALLENGE::IsEnemyFlagMatch(btl::boss::CHALLENGE *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE15CalculateCameraEv); // __int64 btl::boss::CHALLENGE::CalculateCamera(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE19GetEnemyActionValueElP21btlActionValueRef_tag); // __int64 btl::boss::CHALLENGE::GetEnemyActionValue(btl::boss::CHALLENGE *this, __int64, btlActionValueRef *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14CreateCutsceneEP21btlBossActionList_tag); // void btl::boss::CHALLENGE::CreateCutscene(btl::boss::CHALLENGE *this, btlBossActionList *pActions)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE23CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::CHALLENGE::CreateFormationFilename(btl::Boss *a1, char *a2, btl::Package *a3)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGED1Ev); // void btl::boss::CHALLENGE::~CHALLENGE(btlBossChallengeWideNodeOwner *)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGED0Ev); // void btl::boss::CHALLENGE::~CHALLENGE(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE31IsChangeSkillExtensionAnimationEv); // __int64 btl::boss::CHALLENGE::IsChangeSkillExtensionAnimation(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17IsCutsceneEnabledEv); // __int64 btl::boss::CHALLENGE::IsCutsceneEnabled(btl::boss::CHALLENGE *this)
-INCLUDE_ASM(_ZN19btlBossWideNodeListD1Ev); // void btlBossWideNodeList::~btlBossWideNodeList(btlBossWideNodeListData *)
-INCLUDE_ASM(_ZN19btlBossWideNodeListD0Ev); // void btlBossWideNodeList::~btlBossWideNodeList(btlBossWideNodeListData *)
-INCLUDE_ASM(_ZN19btlBossWideNodeList7NewNodeElll); // __int64 btlBossWideNodeList::NewNode(btlBossWideNodeList *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN19btlBossWideNodeList8FreeNodeEPv); // void btlBossWideNodeList::FreeNode(btlBossWideNodeList *this, __int64 a2)
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14PhaseBeginningEl);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE9SortOrderEP26btlPackageEncountTable_tagP15btlUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE13ActionPrepareElPNS_6action11ParticipateE);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE13ActionAIStartElP20btlActionHeroRef_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE20ActionAIStartForwardEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE11UpdateOrderEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17IsEnemyActionUnitEP24btlActionUnitWrapper_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17CheckSkillTriggerEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE19IsEnemyActionTargetEP22btlActionTargetRef_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE11GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE16IsEnemyFlagMatchElP20btlActionHeroRef_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE15CalculateCameraEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE19GetEnemyActionValueElP21btlActionValueRef_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE14CreateCutsceneEP21btlBossActionList_tag);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGED1Ev);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGED0Ev);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE31IsChangeSkillExtensionAnimationEv);
+INCLUDE_ASM(_ZN3btl4boss9CHALLENGE17IsCutsceneEnabledEv);
+INCLUDE_ASM(_ZN19btlBossWideNodeListD1Ev);
+INCLUDE_ASM(_ZN19btlBossWideNodeListD0Ev);
+INCLUDE_ASM(_ZN19btlBossWideNodeList7NewNodeElll);
+INCLUDE_ASM(_ZN19btlBossWideNodeList8FreeNodeEPv);

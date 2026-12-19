@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexMatchLeaveSessionJob.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob9ConstructEv); // void nn::pia::nex::NexMatchLeaveSessionJob::Construct(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJobD1Ev); // void nn::pia::nex::NexMatchLeaveSessionJob::~NexMatchLeaveSessionJob(nn::pia::nex::NexMatchLeaveSessionJob *)
-INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob7DestroyEv); // __int64 nn::pia::session::LeaveSessionJob::Destroy(nn::pia::session::LeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob51SetNextStepAtWaitForcedTerminatingOfJointSessionJobEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtWaitForcedTerminatingOfJointSessionJob(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob25GetMatchmakeSessionOwnersEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::GetMatchmakeSessionOwners(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob29WaitGetMatchmakeSessionOwnersEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::WaitGetMatchmakeSessionOwners(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob28MigrateMatchmakeSessionOwnerEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::MigrateMatchmakeSessionOwner(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob32WaitMigrateMatchmakeSessionOwnerEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::WaitMigrateMatchmakeSessionOwner(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob31LeaveMatchmakeSessionCompanionsEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::LeaveMatchmakeSessionCompanions(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob35WaitLeaveMatchmakeSessionCompanionsEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::WaitLeaveMatchmakeSessionCompanions(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob47ChooseNextStepByCheckingBufferMatchmakeSessionsERKNS0_6common15StepSequenceJob4StepE); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::ChooseNextStepByCheckingBufferMatchmakeSessions(nn::pia::nex::NexMatchLeaveSessionJob *this, nn::pia::common::StepSequenceJob::Step *)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob36SetNextStepAtWaitHostMigratedTimeoutEv); // _QWORD *nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtWaitHostMigratedTimeout(void *)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob24SetNextStepAtMeshCleanupEv); // void nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtMeshCleanup(nn::pia::nex::NexMatchLeaveSessionJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob44SetNextStepAtWaitLeaveBufferMatchmakeSessionEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtWaitLeaveBufferMatchmakeSession(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob45SetNextStepAtWaitLeaveCurrentMatchmakeSessionEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtWaitLeaveCurrentMatchmakeSession(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob48SetNextStepAtLeaveCurrentMatchmakeSessionFailureEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::SetNextStepAtLeaveCurrentMatchmakeSessionFailure(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob38IsNeedSkipLeaveCurrentMatchmakeSessionEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::IsNeedSkipLeaveCurrentMatchmakeSession(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob27GetWaitHostMigrationTimeoutEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::GetWaitHostMigrationTimeout(nn::pia::nex::NexMatchLeaveSessionJob *)
-INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob5ClearEv); // __int64 nn::pia::nex::NexMatchLeaveSessionJob::Clear(nn::pia::nex::NexMatchLeaveSessionJob *this)
-INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob5TraceERKNS0_6common9TraceFlagE); // void nn::pia::nex::NexMatchLeaveSessionJob::Trace(nn::pia::nex::NexMatchLeaveSessionJob *, nn::pia::common::TraceFlag *)
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob9ConstructEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJobD1Ev);
+INCLUDE_ASM(_ZN2nn3pia7session15LeaveSessionJob7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob51SetNextStepAtWaitForcedTerminatingOfJointSessionJobEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob25GetMatchmakeSessionOwnersEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob29WaitGetMatchmakeSessionOwnersEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob28MigrateMatchmakeSessionOwnerEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob32WaitMigrateMatchmakeSessionOwnerEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob31LeaveMatchmakeSessionCompanionsEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob35WaitLeaveMatchmakeSessionCompanionsEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob47ChooseNextStepByCheckingBufferMatchmakeSessionsERKNS0_6common15StepSequenceJob4StepE);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob36SetNextStepAtWaitHostMigratedTimeoutEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob24SetNextStepAtMeshCleanupEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob44SetNextStepAtWaitLeaveBufferMatchmakeSessionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob45SetNextStepAtWaitLeaveCurrentMatchmakeSessionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob48SetNextStepAtLeaveCurrentMatchmakeSessionFailureEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob38IsNeedSkipLeaveCurrentMatchmakeSessionEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob27GetWaitHostMigrationTimeoutEv);
+INCLUDE_ASM(_ZN2nn3pia3nex23NexMatchLeaveSessionJob5ClearEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex23NexMatchLeaveSessionJob5TraceERKNS0_6common9TraceFlagE);

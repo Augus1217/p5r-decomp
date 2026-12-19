@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_EVENT_359.h"
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_3597IsReadyEv); // __int64 btl::boss::EVENT_359::IsReady(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_359D1Ev); // __int64 *btl::boss::EVENT_359::~EVENT_359(btlBossDtorObject *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_359D0Ev); // void btl::boss::EVENT_359::~EVENT_359(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35910InitializeEPNS_7PackageE); // __int64 btl::boss::EVENT_359::Initialize(btl::boss::EVENT_359 *this, btlPackageInitViewCompare *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35923CreateFormationFilenameEPcPNS_7PackageE); // void btl::boss::EVENT_359::CreateFormationFilename(btl::boss::EVENT_359 *this, char *fileName, btl::Package *pkg)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35913RemoveEffectsEPNS_7PackageE); // void btl::boss::EVENT_359::RemoveEffects(btl::boss::EVENT_359 *this, btl::Package *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35921PhaseBeginningRestoreElP21btlBossActionData_tag); // void btl::boss::EVENT_359::PhaseBeginningRestore(btl::boss::EVENT_359 *this, __int64, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_3599SortOrderEPNS_7PackageEP19btlBossUnitList_tag); // __int64 btl::boss::EVENT_359::SortOrder(btl::boss::EVENT_359 *, btlBossSortOrderPackage *, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35911PhaseEndingEPNS_7PackageE); // void btl::boss::EVENT_359::PhaseEnding(btl::boss::EVENT_359 *this, btlPackagePhaseEndView *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35914PhaseBeginningEPNS_7PackageE); // void btl::boss::EVENT_359::PhaseBeginning(btl::boss::EVENT_359 *this, btlPackagePhaseBeginView *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35913ActionStandbyEv); // void btl::boss::EVENT_359::ActionStandby(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_3594LoadElP22btlPackageLoadView_tagP26btlBossActionLoadParam_tag); // __int64 btl::boss::EVENT_359::Load(long double, __int64, btlPackageLoadView *, btlBossActionLoadParam *)
-INCLUDE_ASM(btlCalcFloatParam); // void btlCalcFloatParam(btlGuiDamageMatrix *, btlMatrix44 *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35914IsReadyPackageEPNS_7PackageE); // __int64 btl::boss::EVENT_359::IsReadyPackage(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_3596UpdateEPNS_7PackageEP22btlBossActionParam_tag); // void btl::boss::EVENT_359::Update(btl::boss::EVENT_359 *this, btlPackageUpdateView *, btlBossActionParam *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35918SetSkillLastAffectEv); // __int64 btl::boss::EVENT_359::SetSkillLastAffect(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35912FinishActionEv); // __int64 btl::boss::EVENT_359::FinishAction(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35913ActionEndTurnEPNS_7PackageEP22btlBossActionParam_tag); // void btl::boss::EVENT_359::ActionEndTurn(btl::boss::EVENT_359 *this, btlPackageEndTurnView *, btlBossActionParam *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35918ActionEndTurnCheckEPNS_7PackageE); // __int64 btl::boss::EVENT_359::ActionEndTurnCheck(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35911PhaseUpdateEPNS_7PackageEf); // void btl::boss::EVENT_359::PhaseUpdate(btl::boss::EVENT_359 *this, btl::Package *pkg, long double dt)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35910ApplyStageEv); // bool btl::boss::EVENT_359::ApplyStage(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35911ActionAIEndEv); // bool btl::boss::EVENT_359::ActionAIEnd(btl::boss::EVENT_359 *this)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35938IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tag); // __int64 btl::boss::EVENT_359::IsSwitchToChantSkillExtensionAnimation(btl::boss::EVENT_359 *this, __int64, btlAISelectAnchor *)
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35931IsChangeSkillExtensionAnimationElP21btlActionUnitView_tag); // __int64 btl::boss::EVENT_359::IsChangeSkillExtensionAnimation(btl::boss::EVENT_359 *this, __int64, btlActionUnitView *)
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3597IsReadyEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_359D1Ev);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_359D0Ev);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35910InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35923CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35913RemoveEffectsEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35921PhaseBeginningRestoreElP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3599SortOrderEPNS_7PackageEP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35911PhaseEndingEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35914PhaseBeginningEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35913ActionStandbyEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3594LoadElP22btlPackageLoadView_tagP26btlBossActionLoadParam_tag);
+INCLUDE_ASM(btlCalcFloatParam);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35914IsReadyPackageEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_3596UpdateEPNS_7PackageEP22btlBossActionParam_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35918SetSkillLastAffectEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35912FinishActionEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35913ActionEndTurnEPNS_7PackageEP22btlBossActionParam_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35918ActionEndTurnCheckEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35911PhaseUpdateEPNS_7PackageEf);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35910ApplyStageEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35911ActionAIEndEv);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35938IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_35931IsChangeSkillExtensionAnimationElP21btlActionUnitView_tag);

@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/field/appResrc.h"
 
-INCLUDE_ASM(appResrcSetRange); // void appResrcSetRange(appResrcRangeSet *, unsigned int, unsigned int)
-INCLUDE_ASM(appResrcGetRange); // __int64 appResrcGetRange(appResrcRangeGet *, _DWORD *, _DWORD *)
-INCLUDE_ASM(appResrcCheckStateOver3); // bool appResrcCheckStateOver3(appResrcStateOver3Arg *)
-INCLUDE_ASM(appResrcCheckStateOver7); // bool appResrcCheckStateOver7(appResrcStateOver7Arg *)
-INCLUDE_ASM(appResrcSoundSetPause); // __int64 appResrcSoundSetPause(gfdTask *, char)
-INCLUDE_ASM(appResrcTaskGetBgObj); // appResrcBgObj *appResrcTaskGetBgObj(gfdTask *)
-INCLUDE_ASM(appResrcTaskGetBgObjIndex); // __int64 appResrcTaskGetBgObjIndex(gfdTask *)
-INCLUDE_ASM(appResrcTaskGetBgObjAnim); // appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *)
-INCLUDE_ASM(appResrcFieldStopSound); // _QWORD *appResrcFieldStopSound(appResrcUnit *)
-INCLUDE_ASM(fldSoundFadeOutAll); // void fldSoundFadeOutAll(appResrcUnit *, int)
-INCLUDE_ASM(fldSndEnvPlayerResume); // void fldSndEnvPlayerResume(appResrcUnit *, int)
-INCLUDE_ASM(fldSndGroupSetPause); // __int64 fldSndGroupSetPause(fldSndWork *, char)
-INCLUDE_ASM(fldSndGroupSetMute); // __int64 fldSndGroupSetMute(appResrcUnit *, char)
-INCLUDE_ASM(fldBgEnvAisacFadeOut); // __int64 fldBgEnvAisacFadeOut(appResrcUnit *, float, __int64, int)
-INCLUDE_ASM(fldBgEnvAisacFadeIn); // __int64 fldBgEnvAisacFadeIn(appResrcUnit *, float, __int64, int)
-INCLUDE_ASM(fldBgEnvAisacFadeSync); // _BYTE *fldBgEnvAisacFadeSync(appResrcUnit *)
-INCLUDE_ASM(fldSoundEnvPlayCueId); // void fldSoundEnvPlayCueId(appResrcUnit *, unsigned int)
-INCLUDE_ASM(fldNpcSeFadeOutCueAll); // void fldNpcSeFadeOutCueAll(appResrcUnit *, int, int)
-INCLUDE_ASM(fldNpcSeStopCueAll); // __int64 fldNpcSeStopCueAll(appResrcUnit *, int)
-INCLUDE_ASM(fldResrcTableRecordSetFlag); // __int64 fldResrcTableRecordSetFlag(appResrcUnit *, int, unsigned int, char)
-INCLUDE_ASM(appResrcFieldSetSoundDisable); // _QWORD *appResrcFieldSetSoundDisable(appResrcUnit *, char)
-INCLUDE_ASM(appResrcFieldCheckSeCueId); // _QWORD *appResrcFieldCheckSeCueId(appResrcUnit *)
+INCLUDE_ASM(appResrcSetRange);
+INCLUDE_ASM(appResrcGetRange);
+INCLUDE_ASM(appResrcCheckStateOver3);
+INCLUDE_ASM(appResrcCheckStateOver7);
+INCLUDE_ASM(appResrcSoundSetPause);
+INCLUDE_ASM(appResrcTaskGetBgObj);
+INCLUDE_ASM(appResrcTaskGetBgObjIndex);
+INCLUDE_ASM(appResrcTaskGetBgObjAnim);
+INCLUDE_ASM(appResrcFieldStopSound);
+INCLUDE_ASM(fldSoundFadeOutAll);
+INCLUDE_ASM(fldSndEnvPlayerResume);
+INCLUDE_ASM(fldSndGroupSetPause);
+INCLUDE_ASM(fldSndGroupSetMute);
+INCLUDE_ASM(fldBgEnvAisacFadeOut);
+INCLUDE_ASM(fldBgEnvAisacFadeIn);
+INCLUDE_ASM(fldBgEnvAisacFadeSync);
+INCLUDE_ASM(fldSoundEnvPlayCueId);
+INCLUDE_ASM(fldNpcSeFadeOutCueAll);
+INCLUDE_ASM(fldNpcSeStopCueAll);
+INCLUDE_ASM(fldResrcTableRecordSetFlag);
+INCLUDE_ASM(appResrcFieldSetSoundDisable);
+INCLUDE_ASM(appResrcFieldCheckSeCueId);

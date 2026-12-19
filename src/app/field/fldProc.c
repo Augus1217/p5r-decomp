@@ -1,96 +1,96 @@
 #include "include_asm.h"
 #include "app/field/fldProc.h"
 
-INCLUDE_ASM(fldProcBattleStartSelect); // void fldProcBattleStartSelect(fldProcTaskQueue *, btl::Package *a2, char a3, long double a4)
-INCLUDE_ASM(fldProcBattleAddEntry); // __int64 fldProcBattleAddEntry(fldProcBattle_t *this, fldProcStateVf3 *)
-INCLUDE_ASM(timerExec); // __int64 timerExec(fldTimerState *, fldProcTimerArg *)
-INCLUDE_ASM(fldProcBattleAddEvent); // void fldProcBattleAddEvent(fldProcBattle_t *this, fldProcStateVf5 *, fldUnitRefVf5 *, __int16)
-INCLUDE_ASM(fldProcBattleRemoveParticipants); // void fldProcBattleRemoveParticipants(fldProcBattle_t *self, fldProcStateVf6 *state, fldUnitRefVf6 *unit, __int16 kind)
-INCLUDE_ASM(fldProcBattleAddFlagEvent); // void fldProcBattleAddFlagEvent(fldProcBattle_t *this, fldProcStateVf7 *, fldUnitRefVf7 *, __int16)
-INCLUDE_ASM(fldProcTaskAddWait); // __int64 fldProcTaskAddWait(fldProcBattle_t *this, fldProcWaitTaskParam *)
-INCLUDE_ASM(fldProcBattleSetupEntries); // void fldProcBattleSetupEntries(fldProcBattle_t *this, fldProcStateVf9 *, fldUnitRefVf9 *)
-INCLUDE_ASM(fldProcBattleAddLinkedEntry); // __int64 fldProcBattleAddLinkedEntry(fldProcBattle_t *this, __int64, fldUnitRefVf10 *)
-INCLUDE_ASM(fldProcBattleActionSelect); // void fldProcBattleActionSelect(fldProcBattle_t *this, fldProcBattleActionSelectParam *, btl::action::Participate *a3)
-INCLUDE_ASM(fldProcTaskNop); // void fldProcTaskNop(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleEnemyEvent); // void fldProcBattleEnemyEvent(fldProcTaskQueueEvent *, btl::Package *a2, fldProcBattleEventUnit *, __int16 a4, long double a5)
-INCLUDE_ASM(fldProcBattleApplyPackage); // void fldProcBattleApplyPackage(fldProcBattle_t *this, btl::Package *, fldUnitRefVf14 *, unsigned __int16)
-INCLUDE_ASM(fldProcBattleUpdateList); // __int64 fldProcBattleUpdateList(fldProcBattle_t *this, fldProcStateVf15 *)
-INCLUDE_ASM(fldProcBattleCheckEnemy); // void fldProcBattleCheckEnemy(fldProcBattle_t *this, fldProcStateVf16 *, fldUnitRefVf16 *)
-INCLUDE_ASM(fldProcBattleCheckEnemyEntry); // void fldProcBattleCheckEnemyEntry(fldProcBattle_t *this, fldProcStateVf17 *, fldUnitRefVf17 *)
-INCLUDE_ASM(fldProcBattleCheckDownEntry); // void fldProcBattleCheckDownEntry(fldProcBattle_t *this, fldProcStateVf18 *, fldUnitRefVf18 *)
-INCLUDE_ASM(fldProcBattleResultTaskAdd); // __int64 fldProcBattleResultTaskAdd(fldProcBattle_t *this, btl::Package *)
-INCLUDE_ASM(fldProcBattleAddParticipant); // void fldProcBattleAddParticipant(fldProcBattle_t *this, fldFieldState *, fldUnitRefVf20 *)
-INCLUDE_ASM(fldProcBattleClearEntries); // __int64 fldProcBattleClearEntries(fldProcBattle_t *this, fldProcStateVf21 *)
-INCLUDE_ASM(fldProcTaskAddBattleEnd); // __int64 fldProcTaskAddBattleEnd(fldProcBattle_t *this, fldProcBattleEndTaskParam *)
-INCLUDE_ASM(fldProcTaskAddBattleWin); // __int64 fldProcTaskAddBattleWin(fldProcBattle_t *this, fldProcBattleWinTaskParam *)
-INCLUDE_ASM(fldProcTaskAddBattleLose); // __int64 fldProcTaskAddBattleLose(fldProcBattle_t *this, fldProcBattleLoseTaskParam *)
-INCLUDE_ASM(fldProcTaskAddBattleEscape); // __int64 fldProcTaskAddBattleEscape(fldProcBattle_t *this, fldProcBattleEscapeTaskParam *)
-INCLUDE_ASM(fldProcTaskAddBattleRetry); // __int64 fldProcTaskAddBattleRetry(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddBattleCancel); // fldObjEntry *fldProcTaskAddBattleCancel(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskNopB); // void fldProcTaskNopB(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskNopC); // void fldProcTaskNopC(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleReset); // __int64 fldProcBattleReset(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleFlush); // __int64 fldProcBattleFlush(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldA); // __int64 fldProcTaskAddFieldA(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldB); // __int64 fldProcTaskAddFieldB(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldC); // __int64 fldProcTaskAddFieldC(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldD); // __int64 fldProcTaskAddFieldD(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldE); // __int64 fldProcTaskAddFieldE(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcTaskAddFieldF); // __int64 fldProcTaskAddFieldF(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestTaskId454); // __int64 fldProcRequestTaskId454(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestTaskId455); // __int64 fldProcRequestTaskId455(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleRelease); // __int64 fldProcBattleRelease(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBtlRequestRandomVoice); // void fldProcBtlRequestRandomVoice(long double a1, __int64 a2, btl::Package *a3)
-INCLUDE_ASM(fldProcRequestTaskId53); // __int64 fldProcRequestTaskId53(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcNop); // void fldProcNop(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleAddSpawn); // void fldProcBattleAddSpawn(fldProcBattle_t *this, fldProcStateVf44 *, fldUnitRefVf44 *)
-INCLUDE_ASM(fldProcBattleRemoveEntry); // __int64 fldProcBattleRemoveEntry(fldProcBattle_t *this, fldProcStateVf45 *)
-INCLUDE_ASM(fldProcRequestTaskId438); // __int64 fldProcRequestTaskId438(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleInit); // __int64 fldProcBattleInit(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestMessageTask); // __int64 fldProcRequestMessageTask(fldProcBattle_t *this, void *, unsigned __int16)
-INCLUDE_ASM(fldProcBattleFinish); // void fldProcBattleFinish(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddRandomEntry); // __int64 fldProcClassAddRandomEntry(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddRandomEntryWide); // __int64 fldProcClassAddRandomEntryWide(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddRandomEntryNarrow); // __int64 fldProcClassAddRandomEntryNarrow(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddRandomEntryFlagged); // __int64 fldProcClassAddRandomEntryFlagged(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddRandomEntryPair); // __int64 fldProcClassAddRandomEntryPair(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddChoiceEntry); // __int64 fldProcClassAddChoiceEntry(fldProcBattle_t *this, fldProcArgChoice *)
-INCLUDE_ASM(fldProcClassAddFlagEntry); // __int64 fldProcClassAddFlagEntry(fldProcBattle_t *this, fldProcArgFlags *)
-INCLUDE_ASM(fldProcClassAddFlagEntryB); // __int64 fldProcClassAddFlagEntryB(fldProcBattle_t *this, fldProcArgFlagsB *)
-INCLUDE_ASM(fldProcRequestTaskId629); // __int64 fldProcRequestTaskId629(fldProcBattle_t *this, fldProcBattleState *)
-INCLUDE_ASM(fldProcClassAddFlagEntryC); // __int64 fldProcClassAddFlagEntryC(fldProcBattle_t *this, fldProcArgFlagsC *)
-INCLUDE_ASM(fldProcRequestTaskId512); // __int64 fldProcRequestTaskId512(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestEncountMessage); // __int64 fldProcRequestEncountMessage(fldProcBattle_t *this, btl::Package *, datUnit *)
-INCLUDE_ASM(fldProcClassAddEntryFixed); // __int64 fldProcClassAddEntryFixed(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestPartyMessage); // __int64 fldProcRequestPartyMessage(fldProcBattle_t *this, fldProcPartyState *, unsigned int, __int64, fldParticipant *)
-INCLUDE_ASM(fldProcClassAddPlainEntry); // __int64 fldProcClassAddPlainEntry(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryB); // __int64 fldProcClassAddPlainEntryB(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryC); // __int64 fldProcClassAddPlainEntryC(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryD); // __int64 fldProcClassAddPlainEntryD(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryE); // __int64 fldProcClassAddPlainEntryE(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryF); // __int64 fldProcClassAddPlainEntryF(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryG); // __int64 fldProcClassAddPlainEntryG(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryH); // __int64 fldProcClassAddPlainEntryH(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryI); // __int64 fldProcClassAddPlainEntryI(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcClassAddPlainEntryJ); // __int64 fldProcClassAddPlainEntryJ(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle11SpawnActionEv); // __int64 fldProcBattle::SpawnAction(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction2Ev); // __int64 fldProcBattle::SpawnAction2(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestTaskId839); // fldObjEntry *fldProcRequestTaskId839(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction3Ev); // __int64 fldProcBattle::SpawnAction3(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction4Ev); // __int64 fldProcBattle::SpawnAction4(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction5Ev); // __int64 fldProcBattle::SpawnAction5(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcRequestEventMessage); // __int64 fldProcRequestEventMessage(fldProcBattle_t *this, fldProcEventRequestState *, __int16)
-INCLUDE_ASM(_ZN13fldProcBattle15TrySpawnSupportEP18fldEncountInfo_tag); // __int64 fldProcBattle::TrySpawnSupport(fldProcBattle_t *this, fldEncountInfo *)
-INCLUDE_ASM(_ZN13fldProcBattle16TrySpawnSupport2EP18fldEncountInfo_tag); // __int64 fldProcBattle::TrySpawnSupport2(fldProcBattle_t *this, fldEncountInfo *)
-INCLUDE_ASM(fldProcRequestParticipateMessage); // __int64 fldProcRequestParticipateMessage(fldProcBattle_t *this, fldEncountInfo *, unsigned __int16)
-INCLUDE_ASM(fldProcRequestParticipateMessageA); // __int64 fldProcRequestParticipateMessageA(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcRequestParticipateMessageB); // __int64 fldProcRequestParticipateMessageB(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcRequestParticipateMessageC); // __int64 fldProcRequestParticipateMessageC(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcRequestParticipateMessageD); // __int64 fldProcRequestParticipateMessageD(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcRequestParticipateMessageE); // __int64 fldProcRequestParticipateMessageE(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcRequestParticipateMessageF); // __int64 fldProcRequestParticipateMessageF(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcBattleParticipate); // __int64 fldProcBattleParticipate(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(fldProcBattleParticipateAlt); // __int64 fldProcBattleParticipateAlt(fldProcBattle_t *this, fldParticipateEncountInfo *, btl::action::Participate *)
-INCLUDE_ASM(_ZN13fldProcBattle9SpawnTaskEv); // __int64 fldProcBattle::SpawnTask(fldProcBattle_t *this)
-INCLUDE_ASM(_ZN13fldProcBattle10SpawnTask2Ev); // __int64 fldProcBattle::SpawnTask2(fldProcBattle_t *this)
-INCLUDE_ASM(fldProcBattleSideCheck); // __int64 fldProcBattleSideCheck(fldProcBattle_t *this, fldEncountInfo *, unsigned __int16)
+INCLUDE_ASM(fldProcBattleStartSelect);
+INCLUDE_ASM(fldProcBattleAddEntry);
+INCLUDE_ASM(timerExec);
+INCLUDE_ASM(fldProcBattleAddEvent);
+INCLUDE_ASM(fldProcBattleRemoveParticipants);
+INCLUDE_ASM(fldProcBattleAddFlagEvent);
+INCLUDE_ASM(fldProcTaskAddWait);
+INCLUDE_ASM(fldProcBattleSetupEntries);
+INCLUDE_ASM(fldProcBattleAddLinkedEntry);
+INCLUDE_ASM(fldProcBattleActionSelect);
+INCLUDE_ASM(fldProcTaskNop);
+INCLUDE_ASM(fldProcBattleEnemyEvent);
+INCLUDE_ASM(fldProcBattleApplyPackage);
+INCLUDE_ASM(fldProcBattleUpdateList);
+INCLUDE_ASM(fldProcBattleCheckEnemy);
+INCLUDE_ASM(fldProcBattleCheckEnemyEntry);
+INCLUDE_ASM(fldProcBattleCheckDownEntry);
+INCLUDE_ASM(fldProcBattleResultTaskAdd);
+INCLUDE_ASM(fldProcBattleAddParticipant);
+INCLUDE_ASM(fldProcBattleClearEntries);
+INCLUDE_ASM(fldProcTaskAddBattleEnd);
+INCLUDE_ASM(fldProcTaskAddBattleWin);
+INCLUDE_ASM(fldProcTaskAddBattleLose);
+INCLUDE_ASM(fldProcTaskAddBattleEscape);
+INCLUDE_ASM(fldProcTaskAddBattleRetry);
+INCLUDE_ASM(fldProcTaskAddBattleCancel);
+INCLUDE_ASM(fldProcTaskNopB);
+INCLUDE_ASM(fldProcTaskNopC);
+INCLUDE_ASM(fldProcBattleReset);
+INCLUDE_ASM(fldProcBattleFlush);
+INCLUDE_ASM(fldProcTaskAddFieldA);
+INCLUDE_ASM(fldProcTaskAddFieldB);
+INCLUDE_ASM(fldProcTaskAddFieldC);
+INCLUDE_ASM(fldProcTaskAddFieldD);
+INCLUDE_ASM(fldProcTaskAddFieldE);
+INCLUDE_ASM(fldProcTaskAddFieldF);
+INCLUDE_ASM(fldProcRequestTaskId454);
+INCLUDE_ASM(fldProcRequestTaskId455);
+INCLUDE_ASM(fldProcBattleRelease);
+INCLUDE_ASM(fldProcBtlRequestRandomVoice);
+INCLUDE_ASM(fldProcRequestTaskId53);
+INCLUDE_ASM(fldProcNop);
+INCLUDE_ASM(fldProcBattleAddSpawn);
+INCLUDE_ASM(fldProcBattleRemoveEntry);
+INCLUDE_ASM(fldProcRequestTaskId438);
+INCLUDE_ASM(fldProcBattleInit);
+INCLUDE_ASM(fldProcRequestMessageTask);
+INCLUDE_ASM(fldProcBattleFinish);
+INCLUDE_ASM(fldProcClassAddRandomEntry);
+INCLUDE_ASM(fldProcClassAddRandomEntryWide);
+INCLUDE_ASM(fldProcClassAddRandomEntryNarrow);
+INCLUDE_ASM(fldProcClassAddRandomEntryFlagged);
+INCLUDE_ASM(fldProcClassAddRandomEntryPair);
+INCLUDE_ASM(fldProcClassAddChoiceEntry);
+INCLUDE_ASM(fldProcClassAddFlagEntry);
+INCLUDE_ASM(fldProcClassAddFlagEntryB);
+INCLUDE_ASM(fldProcRequestTaskId629);
+INCLUDE_ASM(fldProcClassAddFlagEntryC);
+INCLUDE_ASM(fldProcRequestTaskId512);
+INCLUDE_ASM(fldProcRequestEncountMessage);
+INCLUDE_ASM(fldProcClassAddEntryFixed);
+INCLUDE_ASM(fldProcRequestPartyMessage);
+INCLUDE_ASM(fldProcClassAddPlainEntry);
+INCLUDE_ASM(fldProcClassAddPlainEntryB);
+INCLUDE_ASM(fldProcClassAddPlainEntryC);
+INCLUDE_ASM(fldProcClassAddPlainEntryD);
+INCLUDE_ASM(fldProcClassAddPlainEntryE);
+INCLUDE_ASM(fldProcClassAddPlainEntryF);
+INCLUDE_ASM(fldProcClassAddPlainEntryG);
+INCLUDE_ASM(fldProcClassAddPlainEntryH);
+INCLUDE_ASM(fldProcClassAddPlainEntryI);
+INCLUDE_ASM(fldProcClassAddPlainEntryJ);
+INCLUDE_ASM(_ZN13fldProcBattle11SpawnActionEv);
+INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction2Ev);
+INCLUDE_ASM(fldProcRequestTaskId839);
+INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction3Ev);
+INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction4Ev);
+INCLUDE_ASM(_ZN13fldProcBattle12SpawnAction5Ev);
+INCLUDE_ASM(fldProcRequestEventMessage);
+INCLUDE_ASM(_ZN13fldProcBattle15TrySpawnSupportEP18fldEncountInfo_tag);
+INCLUDE_ASM(_ZN13fldProcBattle16TrySpawnSupport2EP18fldEncountInfo_tag);
+INCLUDE_ASM(fldProcRequestParticipateMessage);
+INCLUDE_ASM(fldProcRequestParticipateMessageA);
+INCLUDE_ASM(fldProcRequestParticipateMessageB);
+INCLUDE_ASM(fldProcRequestParticipateMessageC);
+INCLUDE_ASM(fldProcRequestParticipateMessageD);
+INCLUDE_ASM(fldProcRequestParticipateMessageE);
+INCLUDE_ASM(fldProcRequestParticipateMessageF);
+INCLUDE_ASM(fldProcBattleParticipate);
+INCLUDE_ASM(fldProcBattleParticipateAlt);
+INCLUDE_ASM(_ZN13fldProcBattle9SpawnTaskEv);
+INCLUDE_ASM(_ZN13fldProcBattle10SpawnTask2Ev);
+INCLUDE_ASM(fldProcBattleSideCheck);

@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/calendar/cldHigawari.h"
 
-INCLUDE_ASM(cldHigawariInitWork); // void cldHigawariInitWork(cldHigawariWork *)
-INCLUDE_ASM(cldHigawariLoadSpd); // void cldHigawariLoadSpd(cldHigawariWork *)
-INCLUDE_ASM(cldHigawariResetWork); // __int64 cldHigawariResetWork(cldHigawariWork *)
-INCLUDE_ASM(cldHigawariInitFallingItems); // void cldHigawariInitFallingItems(cldHigawariWork *)
-INCLUDE_ASM(cldHigawariInitSparkles); // void cldHigawariInitSparkles(cldSparkleSet *)
-INCLUDE_ASM(cldHigawariInitAnimNodes); // __int64 cldHigawariInitAnimNodes(cldAnimNodeSet *)
-INCLUDE_ASM(cldHigawariInitAnimNodesEx); // __int64 cldHigawariInitAnimNodesEx(cldAnimNodeSetEx *)
-INCLUDE_ASM(cldHigawariInitDecoObject); // utlListNodeWork_s *cldHigawariInitDecoObject(cldDecoObject *)
-INCLUDE_ASM(cldHigawariInitShootingStars); // void cldHigawariInitShootingStars(cldShootingStarSet *, float)
-INCLUDE_ASM(cldHigawariInitClouds); // void cldHigawariInitClouds(__int64)
-INCLUDE_ASM(cldHigawariInitCloudPiece); // void cldHigawariInitCloudPiece(__int64, int, char, int)
-INCLUDE_ASM(cldHigawariInitDayCell); // void cldHigawariInitDayCell(cldDayCellLayout *, int, int)
-INCLUDE_ASM(cldHigawariStartNodeAnim); // utlListNodeWork_s *cldHigawariStartNodeAnim(utlListNodeWork_s *result, __int16 a2)
-INCLUDE_ASM(cldHigawariSpawnStars); // void cldHigawariSpawnStars(__int64 a1, __int64 a2)
-INCLUDE_ASM(cldHigawariShuffleOrder); // void cldHigawariShuffleOrder(cldShootingStarSet *)
-INCLUDE_ASM(cldHigawariAllocParticle); // __int16 *cldHigawariAllocParticle(cldShootingStarSet *)
-INCLUDE_ASM(cldHigawariUpdateDays); // __int64 cldHigawariUpdateDays(cldHigawariWork *)
-INCLUDE_ASM(cldFadeItemUpdate); // __int64 cldFadeItemUpdate(cldFadeItem *, unsigned int, unsigned int)
-INCLUDE_ASM(cldHigawariFadeUpdate); // __int64 cldHigawariFadeUpdate(cldHigawariWorkTail *)
-INCLUDE_ASM(cldHigawariResetLayout); // void cldHigawariResetLayout(cldHigawariWork *, char)
-INCLUDE_ASM(cldHigawariStartHeaderAnim); // utlListNodeWork_s *cldHigawariStartHeaderAnim(utlListNodeWork_s *result)
+INCLUDE_ASM(cldHigawariInitWork);
+INCLUDE_ASM(cldHigawariLoadSpd);
+INCLUDE_ASM(cldHigawariResetWork);
+INCLUDE_ASM(cldHigawariInitFallingItems);
+INCLUDE_ASM(cldHigawariInitSparkles);
+INCLUDE_ASM(cldHigawariInitAnimNodes);
+INCLUDE_ASM(cldHigawariInitAnimNodesEx);
+INCLUDE_ASM(cldHigawariInitDecoObject);
+INCLUDE_ASM(cldHigawariInitShootingStars);
+INCLUDE_ASM(cldHigawariInitClouds);
+INCLUDE_ASM(cldHigawariInitCloudPiece);
+INCLUDE_ASM(cldHigawariInitDayCell);
+INCLUDE_ASM(cldHigawariStartNodeAnim);
+INCLUDE_ASM(cldHigawariSpawnStars);
+INCLUDE_ASM(cldHigawariShuffleOrder);
+INCLUDE_ASM(cldHigawariAllocParticle);
+INCLUDE_ASM(cldHigawariUpdateDays);
+INCLUDE_ASM(cldFadeItemUpdate);
+INCLUDE_ASM(cldHigawariFadeUpdate);
+INCLUDE_ASM(cldHigawariResetLayout);
+INCLUDE_ASM(cldHigawariStartHeaderAnim);

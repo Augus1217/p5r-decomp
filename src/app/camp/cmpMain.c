@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "app/camp/cmpMain.h"
 
-INCLUDE_ASM(cmpMain); // __int64 cmpMain(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cmpMainDell); // void cmpMainDell(gfdTask *id)
-INCLUDE_ASM(cmpMainGetData); // __int64 cmpMainGetData()
-INCLUDE_ASM(cmpGetPsPanelProc); // gfdTask *cmpGetPsPanelProc(void)
-INCLUDE_ASM(cmpMainReturnToTop); // void cmpMainReturnToTop()
-INCLUDE_ASM(cmpMainCheckTexFree); // __int64 cmpMainCheckTexFree()
-INCLUDE_ASM(cmpMainSetFlag); // void cmpMainSetFlag()
-INCLUDE_ASM(cmpMainGetStateBit0); // int cmpMainGetStateBit0()
-INCLUDE_ASM(cmpMainIsStateLow2Set); // int cmpMainIsStateLow2Set()
-INCLUDE_ASM(cmpMainClearState); // void cmpMainClearState()
-INCLUDE_ASM(cmpMainCheckFieldSave); // int cmpMainCheckFieldSave(__int64 saveArg)
-INCLUDE_ASM(cmpCmnGetSpr); // sprWork_s *cmpCmnGetSpr(unsigned int sprID)
-INCLUDE_ASM(cmpMainReturnZero); // __int64 cmpMainReturnZero()
-INCLUDE_ASM(cmpCommonInitRead); // gfdTask *cmpCommonInitRead(gfdTask *id)
-INCLUDE_ASM(cmpCommonInitReadProc); // __int64 cmpCommonInitReadProc(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(cmpMainFreeWorkData); // __int64 cmpMainFreeWorkData(gfdTask *)
-INCLUDE_ASM(cmpCheckDrawDisable); // char cmpCheckDrawDisable()
-INCLUDE_ASM(cmpMainIsActive); // __int64 cmpMainIsActive()
-INCLUDE_ASM(cmpMainGetMlrEntry); // __int64 cmpMainGetMlrEntry(__int64 index)
-INCLUDE_ASM(cmpMainGetMlrEntryAlt); // __int64 cmpMainGetMlrEntryAlt(__int64 index)
-INCLUDE_ASM(cmpMainGetMlrValue); // __int64 cmpMainGetMlrValue(__int64 a1)
-INCLUDE_ASM(cmpMiscCrossFadeStart); // __int64 cmpMiscCrossFadeStart()
-INCLUDE_ASM(cmpMainResourceDelete); // __int64 cmpMainResourceDelete()
-INCLUDE_ASM(cmpMainResourceCheck); // __int64 cmpMainResourceCheck(cmpMainResourceWork *)
-INCLUDE_ASM(cmpMainResourceFree); // __int64 cmpMainResourceFree(cmpMainResourceWork *)
-INCLUDE_ASM(cmpMainLoadResourceProc); // __int64 cmpMainLoadResourceProc(gfdTask *a1)
-INCLUDE_ASM(cmpMainFreeResourceData); // __int64 cmpMainFreeResourceData(gfdTask *)
-INCLUDE_ASM(j_cmpBGGetModelMesh); // __int64 j_cmpBGGetModelMesh()
-INCLUDE_ASM(cmpSetHeroModelDrawGeometry); // char cmpSetHeroModelDrawGeometry(gfdMesh *pMesh, int type)
-INCLUDE_ASM(cmpSetHeroModelVisibleMegane); // __int64 cmpSetHeroModelVisibleMegane(gfdMesh *, char)
-INCLUDE_ASM(cmpSetHeroModelVisibleKamen); // __int64 cmpSetHeroModelVisibleKamen(gfdMesh *, char)
+INCLUDE_ASM(cmpMain);
+INCLUDE_ASM(cmpMainDell);
+INCLUDE_ASM(cmpMainGetData);
+INCLUDE_ASM(cmpGetPsPanelProc);
+INCLUDE_ASM(cmpMainReturnToTop);
+INCLUDE_ASM(cmpMainCheckTexFree);
+INCLUDE_ASM(cmpMainSetFlag);
+INCLUDE_ASM(cmpMainGetStateBit0);
+INCLUDE_ASM(cmpMainIsStateLow2Set);
+INCLUDE_ASM(cmpMainClearState);
+INCLUDE_ASM(cmpMainCheckFieldSave);
+INCLUDE_ASM(cmpCmnGetSpr);
+INCLUDE_ASM(cmpMainReturnZero);
+INCLUDE_ASM(cmpCommonInitRead);
+INCLUDE_ASM(cmpCommonInitReadProc);
+INCLUDE_ASM(cmpMainFreeWorkData);
+INCLUDE_ASM(cmpCheckDrawDisable);
+INCLUDE_ASM(cmpMainIsActive);
+INCLUDE_ASM(cmpMainGetMlrEntry);
+INCLUDE_ASM(cmpMainGetMlrEntryAlt);
+INCLUDE_ASM(cmpMainGetMlrValue);
+INCLUDE_ASM(cmpMiscCrossFadeStart);
+INCLUDE_ASM(cmpMainResourceDelete);
+INCLUDE_ASM(cmpMainResourceCheck);
+INCLUDE_ASM(cmpMainResourceFree);
+INCLUDE_ASM(cmpMainLoadResourceProc);
+INCLUDE_ASM(cmpMainFreeResourceData);
+INCLUDE_ASM(j_cmpBGGetModelMesh);
+INCLUDE_ASM(cmpSetHeroModelDrawGeometry);
+INCLUDE_ASM(cmpSetHeroModelVisibleMegane);
+INCLUDE_ASM(cmpSetHeroModelVisibleKamen);

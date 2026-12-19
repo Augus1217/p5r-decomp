@@ -1,44 +1,44 @@
 #include "include_asm.h"
 #include "lib/nex/SocketTransport.h"
 
-INCLUDE_ASM(_ZN2nn3nex15SocketTransportC1Ev); // void nn::nex::SocketTransport::SocketTransport(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransportD1Ev); // void nn::nex::SocketTransport::~SocketTransport(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport18TerminateTransportEv); // __int64 nn::nex::SocketTransport::TerminateTransport(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex11PacketQueue5PurgeEv); // __int64 nn::nex::PacketQueue::Purge(nn::nex::PacketQueue *this)
-INCLUDE_ASM(_ZN2nn3nex6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS3_EEED2Ev); // void nn::nex::qChain<nn::nex::Packet*, nn::nex::ChainPolicyHistoryPacket<nn::nex::Packet*>>::~qChain(void *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransportD0Ev); // void nn::nex::SocketTransport::~SocketTransport(nn::nex::SocketTransport *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport10InitializeEv); // nn::nex::qResult nn::nex::SocketTransport::Initialize(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport14StartTransportEv); // __int64 nn::nex::SocketTransport::StartTransport(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport10BindSocketEtPtNS0_17TransportProtocol4TypeEbbb); // __int64 nn::nex::SocketTransport::BindSocket(nn::nex::SocketTransport *this, unsigned __int16, unsigned __int16 *, nn::nex::TransportProtocol::Type, bool, bool, bool)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport7ConnectEPKNS0_10StationURLENS0_17TransportProtocol4TypeEt); // __int64 nn::nex::SocketTransport::Connect(nn::nex::SocketTransport *this, nn::nex::StationURL *, nn::nex::TransportProtocol::Type, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport9GetSocketERKNS1_15ProtocolAndPortE); // __int64 nn::nex::SocketTransport::GetSocket(nn::nex::SocketTransport *this, nn::nex::SocketTransport::ProtocolAndPort *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport10OpenSocketEtPtbNS0_17TransportProtocol4TypeEbbbb); // __int64 nn::nex::SocketTransport::OpenSocket(nn::nex::SocketTransport *this, unsigned __int16, unsigned __int16 *, bool, nn::nex::TransportProtocol::Type, bool, bool, bool, bool)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport13OpenUdpSocketEtPt); // __int64 nn::nex::SocketTransport::OpenUdpSocket(nn::nex::SocketTransport *this, unsigned __int16, unsigned __int16 *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport20NotifyCreateEndPointENS0_17TransportProtocol4TypeEtRKNS0_11InetAddressE); // __int64 nn::nex::SocketTransport::NotifyCreateEndPoint(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, unsigned __int16, nn::nex::InetAddress *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport20NotifyDeleteEndPointENS0_17TransportProtocol4TypeEtRKNS0_11InetAddressE); // __int64 nn::nex::SocketTransport::NotifyDeleteEndPoint(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, unsigned __int16, nn::nex::InetAddress *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport11CloseSocketEv); // __int64 nn::nex::SocketTransport::CloseSocket(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport14CloseUdpSocketEt); // __int64 nn::nex::SocketTransport::CloseUdpSocket(nn::nex::SocketTransport *this, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport11CloseSocketENS0_17TransportProtocol4TypeEt); // __int64 nn::nex::SocketTransport::CloseSocket(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport22GetListenPortLocalUrlsEPNS0_5qListINS0_10StationURLEEE); // __int64 nn::nex::SocketTransport::GetListenPortLocalUrls(nn::nex::SocketTransport *this, nn::nex::qList *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport19GetNbListeningPortsEv); // __int64 nn::nex::SocketTransport::GetNbListeningPorts(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport18GetTransportStatusENS0_17TransportProtocol4TypeEt); // __int64 nn::nex::SocketTransport::GetTransportStatus(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport4SendENS0_17TransportProtocol4TypeEtNS0_6Stream4TypeEhhPNS0_9PacketOutEb); // __int64 nn::nex::SocketTransport::Send(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type *, unsigned __int64, nn::nex::Stream::Type *, unsigned __int64, unsigned __int64, nn::nex::PacketOut *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport4SendENS0_17TransportProtocol4TypeEPNS0_10StationURLEPNS0_6BufferE); // nn::nex::qResult nn::nex::SocketTransport::Send(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, nn::nex::StationURL *, nn::nex::Buffer *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport25FillPacketQueueFromBufferEPNS0_13QueuingSocketEPNS0_6BufferEPKNS0_11InetAddressE); // __int64 nn::nex::SocketTransport::FillPacketQueueFromBuffer(nn::nex::SocketTransport *this, nn::nex::QueuingSocket *, nn::nex::Buffer *, nn::nex::InetAddress *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport7ReceiveENS0_17TransportProtocol4TypeEtPNS0_6BufferEPKNS0_11InetAddressE); // __int64 nn::nex::SocketTransport::Receive(nn::nex::SocketTransport *this, nn::nex::TransportProtocol::Type, unsigned __int16, nn::nex::Buffer *, nn::nex::InetAddress *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport9GetRouterEv); // __int64 nn::nex::SocketTransport::GetRouter(nn::nex::SocketTransport *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport18TransportJobMethodENS0_4TimeE); // __int64 nn::nex::SocketTransport::TransportJobMethod(nn::nex::SocketTransport *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport15DeliverIncomingERKNS0_4TimeE); // __int64 nn::nex::SocketTransport::DeliverIncoming(nn::nex::SocketTransport *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport15DeliverOutgoingERKNS0_4TimeE); // __int64 nn::nex::SocketTransport::DeliverOutgoing(nn::nex::SocketTransport *this, nn::nex::Time *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport21DeliverIncomingBufferEv); // __int64 nn::nex::SocketTransport::DeliverIncomingBuffer(nn::nex::SocketTransport *this)
-INCLUDE_ASM(_ZN2nn3nex11PacketQueue7DequeueENS0_6qChainIPNS0_6PacketENS0_18DefaultChainPolicyIS4_EEE8iteratorE); // ReturnBuffer24 nn::nex::PacketQueue::Dequeue(nn::nex::PacketQueue *this, nn::nex::qChain::iterator *)
-INCLUDE_ASM(_ZN2nn3nex13QueuingSocket26RecvAndQueueIncomingBufferEj); // __int64 nn::nex::QueuingSocket::RecvAndQueueIncomingBuffer(nn::nex::QueuingSocket *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex13QueuingSocket32RetransmitFromHistoryPacketQueueEPNS0_11PacketQueueEPNS0_6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS6_EEEEt); // __int64 nn::nex::QueuingSocket::RetransmitFromHistoryPacketQueue(nn::nex::QueuingSocket *this, nn::nex::PacketQueue *, nn::nex::qChain *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex13QueuingSocket27CreateBufferFromPacketQueueEPNS0_11PacketQueueEPNS0_6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS6_EEEEj); // __int64 nn::nex::QueuingSocket::CreateBufferFromPacketQueue(nn::nex::QueuingSocket *this, nn::nex::PacketQueue *, nn::nex::qChain *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport21DeliverOutgoingBufferEPNS0_13QueuingSocketEPNS0_6BufferERKNS0_11InetAddressEt); // __int64 nn::nex::SocketTransport::DeliverOutgoingBuffer(nn::nex::SocketTransport *this, nn::nex::QueuingSocket *, nn::nex::Buffer *, nn::nex::InetAddress *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex13QueuingSocket28DequeueAndSendOutgoingBufferEv); // __int64 nn::nex::QueuingSocket::DequeueAndSendOutgoingBuffer(nn::nex::QueuingSocket *this)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport26RouteRelaySendMultiMessageEPNS0_6BufferEt); // __int64 nn::nex::SocketTransport::RouteRelaySendMultiMessage(nn::nex::SocketTransport *, nn::nex::Buffer *, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex6Router12RouteMessageEPNS0_6BufferEPKNS0_11InetAddressEt); // _QWORD nn::nex::Router::RouteMessage(nn::nex::Router *this, nn::nex::Buffer *, nn::nex::InetAddress *, unsigned __int16)
-INCLUDE_ASM(_ZNK2nn3nex15SocketTransport18GetPacketQueueSizeEv); // __int64 nn::nex::SocketTransport::GetPacketQueueSize(nn::nex::SocketTransport *)
-INCLUDE_ASM(_ZNK2nn3nex15SocketTransport34GetEstimatedPacketQueueMemoryUsageEv); // __int64 nn::nex::SocketTransport::GetEstimatedPacketQueueMemoryUsage(nn::nex::SocketTransport *)
-INCLUDE_ASM(_ZN2nn3nex15SocketTransport29ClearPacketInPacketBufferPoolEv); // __int64 nn::nex::SocketTransport::ClearPacketInPacketBufferPool(nn::nex::SocketTransport *this)
+INCLUDE_ASM(_ZN2nn3nex15SocketTransportC1Ev);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransportD1Ev);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport18TerminateTransportEv);
+INCLUDE_ASM(_ZN2nn3nex11PacketQueue5PurgeEv);
+INCLUDE_ASM(_ZN2nn3nex6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS3_EEED2Ev);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransportD0Ev);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport10InitializeEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport14StartTransportEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport10BindSocketEtPtNS0_17TransportProtocol4TypeEbbb);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport7ConnectEPKNS0_10StationURLENS0_17TransportProtocol4TypeEt);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport9GetSocketERKNS1_15ProtocolAndPortE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport10OpenSocketEtPtbNS0_17TransportProtocol4TypeEbbbb);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport13OpenUdpSocketEtPt);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport20NotifyCreateEndPointENS0_17TransportProtocol4TypeEtRKNS0_11InetAddressE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport20NotifyDeleteEndPointENS0_17TransportProtocol4TypeEtRKNS0_11InetAddressE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport11CloseSocketEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport14CloseUdpSocketEt);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport11CloseSocketENS0_17TransportProtocol4TypeEt);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport22GetListenPortLocalUrlsEPNS0_5qListINS0_10StationURLEEE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport19GetNbListeningPortsEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport18GetTransportStatusENS0_17TransportProtocol4TypeEt);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport4SendENS0_17TransportProtocol4TypeEtNS0_6Stream4TypeEhhPNS0_9PacketOutEb);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport4SendENS0_17TransportProtocol4TypeEPNS0_10StationURLEPNS0_6BufferE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport25FillPacketQueueFromBufferEPNS0_13QueuingSocketEPNS0_6BufferEPKNS0_11InetAddressE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport7ReceiveENS0_17TransportProtocol4TypeEtPNS0_6BufferEPKNS0_11InetAddressE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport9GetRouterEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport18TransportJobMethodENS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport15DeliverIncomingERKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport15DeliverOutgoingERKNS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport21DeliverIncomingBufferEv);
+INCLUDE_ASM(_ZN2nn3nex11PacketQueue7DequeueENS0_6qChainIPNS0_6PacketENS0_18DefaultChainPolicyIS4_EEE8iteratorE);
+INCLUDE_ASM(_ZN2nn3nex13QueuingSocket26RecvAndQueueIncomingBufferEj);
+INCLUDE_ASM(_ZN2nn3nex13QueuingSocket32RetransmitFromHistoryPacketQueueEPNS0_11PacketQueueEPNS0_6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS6_EEEEt);
+INCLUDE_ASM(_ZN2nn3nex13QueuingSocket27CreateBufferFromPacketQueueEPNS0_11PacketQueueEPNS0_6qChainIPNS0_6PacketENS0_24ChainPolicyHistoryPacketIS6_EEEEj);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport21DeliverOutgoingBufferEPNS0_13QueuingSocketEPNS0_6BufferERKNS0_11InetAddressEt);
+INCLUDE_ASM(_ZN2nn3nex13QueuingSocket28DequeueAndSendOutgoingBufferEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport26RouteRelaySendMultiMessageEPNS0_6BufferEt);
+INCLUDE_ASM(_ZN2nn3nex6Router12RouteMessageEPNS0_6BufferEPKNS0_11InetAddressEt);
+INCLUDE_ASM(_ZNK2nn3nex15SocketTransport18GetPacketQueueSizeEv);
+INCLUDE_ASM(_ZNK2nn3nex15SocketTransport34GetEstimatedPacketQueueMemoryUsageEv);
+INCLUDE_ASM(_ZN2nn3nex15SocketTransport29ClearPacketInPacketBufferPoolEv);

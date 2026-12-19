@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/pia/mesh/MeshStationProtocol.h"
 
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocolC1Ev); // __int64 nn::pia::mesh::MeshStationProtocol::MeshStationProtocol(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocolD1Ev); // void nn::pia::mesh::MeshStationProtocol::~MeshStationProtocol(nn::pia::mesh::MeshStationProtocol *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol7DestroyEv); // void nn::pia::mesh::MeshStationProtocol::Destroy(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol10InitializeEv); // nn::pia::Result nn::pia::mesh::MeshStationProtocol::Initialize(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8FinalizeEv); // __int64 nn::pia::mesh::MeshStationProtocol::Finalize(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol11PostMessageEPm); // __int64 nn::pia::mesh::MeshStationProtocol::PostMessage(__int64, _QWORD *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol25CleanupWithStationAddressEv); // __int64 nn::pia::mesh::MeshStationProtocol::CleanupWithStationAddress(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8DispatchEv); // __int64 nn::pia::mesh::MeshStationProtocol::Dispatch(nn::pia::mesh::MeshStationProtocol *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol11ParseHelperERKNS1_23ReceivedMessageAccessorE); // nn::pia::Result nn::pia::mesh::MeshStationProtocol::ParseHelper(nn::pia::mesh::MeshStationProtocol *this, nn::pia::mesh::ReceivedMessageAccessor *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol25ParseDisconnectionRequestERKNS1_23ReceivedMessageAccessorE); // __int64 nn::pia::mesh::MeshStationProtocol::ParseDisconnectionRequest(nn::pia::mesh::MeshStationProtocol *this, nn::pia::mesh::ReceivedMessageAccessor *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8ParseAckERKNS1_23ReceivedMessageAccessorE); // __int64 nn::pia::mesh::MeshStationProtocol::ParseAck(nn::pia::mesh::MeshStationProtocol *this, nn::pia::mesh::ReceivedMessageAccessor *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22ParseConnectionMessageEPPhS3_llPj); // nn::pia::Result nn::pia::mesh::MeshStationProtocol::ParseConnectionMessage(__int64, unsigned __int8 **, _BYTE *, __int64, __int64, _DWORD *)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22ParseConnectionRequestEPPhc); // void nn::pia::mesh::MeshStationProtocol::ParseConnectionRequest(__int64, unsigned __int8 **, char)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22CheckConnectionStationEPPhPNS0_9transport15StationLocationEc); // nn::pia::Result nn::pia::mesh::MeshStationProtocol::CheckConnectionStation(__int64, unsigned __int8 **, nn::pia::transport::StationLocation *, char)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol21SendConnectionFailureElcmjc); // _QWORD *nn::pia::mesh::MeshStationProtocol::SendConnectionFailure(__int64, __int64, char, unsigned __int64, unsigned int, char)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol24SendDisconnectionRequestEjj); // _QWORD *nn::pia::mesh::MeshStationProtocol::SendDisconnectionRequest(__int64, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol33SendDisconnectionRequestToAddressEjl); // _QWORD *nn::pia::mesh::MeshStationProtocol::SendDisconnectionRequestToAddress(__int64, unsigned int, __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol23ParseConnectionResponseElc); // void nn::pia::mesh::MeshStationProtocol::ParseConnectionResponse(_BYTE *, __int64, char)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol17SendDisconnectionEjc); // _QWORD *nn::pia::mesh::MeshStationProtocol::SendDisconnection(__int64, unsigned int, char)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol26SendDisconnectionToAddressEl); // _QWORD *nn::pia::mesh::MeshStationProtocol::SendDisconnectionToAddress(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol21MakeConnectionMessageEPhPjlic); // _QWORD *nn::pia::mesh::MeshStationProtocol::MakeConnectionMessage(__int64, _BYTE *, _DWORD *, __int64, int, char)
-INCLUDE_ASM(_ZN2nn3pia9transport17ConnectStationJob33MakeRelayConnectionRequestMessageEPhPjlic); // _QWORD *nn::pia::transport::ConnectStationJob::MakeRelayConnectionRequestMessage(__int64, _BYTE *, _DWORD *, __int64, int, char)
-INCLUDE_ASM(_ZN2nn3pia9transport27ProcessConnectionRequestJob29MakeConnectionResponseMessageEPhPjlic); // _QWORD *nn::pia::transport::ProcessConnectionRequestJob::MakeConnectionResponseMessage(__int64, _BYTE *, _DWORD *, __int64, int, char)
-INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol5TraceERKNS0_6common9TraceFlagE); // void nn::pia::mesh::MeshStationProtocol::Trace(nn::pia::mesh::MeshStationProtocol *, nn::pia::common::TraceFlag *)
-INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol15GetProtocolTypeEv); // __int64 nn::pia::mesh::MeshStationProtocol::GetProtocolType(nn::pia::mesh::MeshStationProtocol *)
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocolC1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocolD1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol10InitializeEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8FinalizeEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol11PostMessageEPm);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol25CleanupWithStationAddressEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8DispatchEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol11ParseHelperERKNS1_23ReceivedMessageAccessorE);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol25ParseDisconnectionRequestERKNS1_23ReceivedMessageAccessorE);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol8ParseAckERKNS1_23ReceivedMessageAccessorE);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22ParseConnectionMessageEPPhS3_llPj);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22ParseConnectionRequestEPPhc);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol22CheckConnectionStationEPPhPNS0_9transport15StationLocationEc);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol21SendConnectionFailureElcmjc);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol24SendDisconnectionRequestEjj);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol33SendDisconnectionRequestToAddressEjl);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol23ParseConnectionResponseElc);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol17SendDisconnectionEjc);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol26SendDisconnectionToAddressEl);
+INCLUDE_ASM(_ZN2nn3pia4mesh19MeshStationProtocol21MakeConnectionMessageEPhPjlic);
+INCLUDE_ASM(_ZN2nn3pia9transport17ConnectStationJob33MakeRelayConnectionRequestMessageEPhPjlic);
+INCLUDE_ASM(_ZN2nn3pia9transport27ProcessConnectionRequestJob29MakeConnectionResponseMessageEPhPjlic);
+INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol5TraceERKNS0_6common9TraceFlagE);
+INCLUDE_ASM(_ZNK2nn3pia4mesh19MeshStationProtocol15GetProtocolTypeEv);

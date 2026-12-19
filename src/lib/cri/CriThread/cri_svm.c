@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/cri/CriThread/cri_svm.h"
 
-INCLUDE_ASM(criSvm_Initialize); // void criSvm_Initialize(CriSvmConfigTag *)
-INCLUDE_ASM(criSvm_Finalize); // void criSvm_Finalize()
-INCLUDE_ASM(criSvm_IsInitialized); // int criSvm_IsInitialized()
-INCLUDE_ASM(criSvm_GetThreadModel); // int criSvm_GetThreadModel()
-INCLUDE_ASM(criSvm_GetServerHn); // CriServerObjTag *criSvm_GetServerHn()
-INCLUDE_ASM(criSvm_Execute); // void criSvm_Execute()
-INCLUDE_ASM(criSvm_RunServerFunctions); // void criSvm_RunServerFunctions()
-INCLUDE_ASM(criSvm_RegisterServerFunction); // void criSvm_RegisterServerFunction(void *, int)
-INCLUDE_ASM(criSvm_IsServerRegistered); // int criSvm_IsServerRegistered(int)
-INCLUDE_ASM(criSvm_ServerFrequencyIsInitialized); // int criSvm_ServerFrequencyIsInitialized()
-INCLUDE_ASM(criSvm_SetServerFrequency); // int criSvm_SetServerFrequency(float)
-INCLUDE_ASM(criSvm_GetServerFrequency); // float criSvm_GetServerFrequency()
-INCLUDE_ASM(criSvm_RunOnce); // __int64 criSvm_RunOnce()
-INCLUDE_ASM(j_criCond_Wait); // void j_criCond_Wait(void *)
-INCLUDE_ASM(j_criCond_Signal); // void j_criCond_Signal(void *)
-INCLUDE_ASM(criSvm_WaitFrame); // float criSvm_WaitFrame(__int64)
-INCLUDE_ASM(criSvm_NoOp); // void criSvm_NoOp()
+INCLUDE_ASM(criSvm_Initialize);
+INCLUDE_ASM(criSvm_Finalize);
+INCLUDE_ASM(criSvm_IsInitialized);
+INCLUDE_ASM(criSvm_GetThreadModel);
+INCLUDE_ASM(criSvm_GetServerHn);
+INCLUDE_ASM(criSvm_Execute);
+INCLUDE_ASM(criSvm_RunServerFunctions);
+INCLUDE_ASM(criSvm_RegisterServerFunction);
+INCLUDE_ASM(criSvm_IsServerRegistered);
+INCLUDE_ASM(criSvm_ServerFrequencyIsInitialized);
+INCLUDE_ASM(criSvm_SetServerFrequency);
+INCLUDE_ASM(criSvm_GetServerFrequency);
+INCLUDE_ASM(criSvm_RunOnce);
+INCLUDE_ASM(j_criCond_Wait);
+INCLUDE_ASM(j_criCond_Signal);
+INCLUDE_ASM(criSvm_WaitFrame);
+INCLUDE_ASM(criSvm_NoOp);

@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NatTraverser.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverserC1Ev); // void nn::pia::nex::NatTraverser::NatTraverser(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverserD1Ev); // void nn::pia::nex::NatTraverser::~NatTraverser(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EED2Ev); // void nn::pia::common::SimpleContainer<nn::pia::common::InetAddress, 4>::~SimpleContainer(void *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7DestroyEv); // __int64 nn::pia::nex::NatTraverser::Destroy(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser26CreateNatTraversalProtocolEv); // nn::pia::Result nn::pia::nex::NatTraverser::CreateNatTraversalProtocol(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser18ResetNatPropertiesEv); // void nn::pia::nex::NatTraverser::ResetNatProperties(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7StartupEPNS0_6common12AsyncContextEjtttRKNS3_11InetAddressE); // nn::pia::Result nn::pia::nex::NatTraverser::Startup(nn::pia::nex::NatTraverser *this, nn::pia::common::AsyncContext *, unsigned int, unsigned __int16, unsigned __int16, unsigned __int16, nn::pia::common::InetAddress *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7CleanupEv); // __int64 nn::pia::nex::NatTraverser::Cleanup(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19StartupNatTraversalEv); // nn::pia::Result nn::pia::nex::NatTraverser::StartupNatTraversal(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19ReportNatPropertiesEv); // __int64 nn::pia::nex::NatTraverser::ReportNatProperties(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser16UpdateRelayTableEv); // __int64 nn::pia::nex::NatTraverser::UpdateRelayTable(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser25StartNatPropertyDetectionEv); // nn::pia::Result nn::pia::nex::NatTraverser::StartNatPropertyDetection(__int64)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser29CompletedNatPropertyDetectionEb); // void nn::pia::nex::NatTraverser::CompletedNatPropertyDetection(__int64, __int64 *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser27CompletedNatDetectionCommonEv); // void nn::pia::nex::NatTraverser::CompletedNatDetectionCommon(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21StartNatPortDetectionEv); // nn::pia::Result nn::pia::nex::NatTraverser::StartNatPortDetection(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21CompletedNatDetectionEl); // void nn::pia::nex::NatTraverser::CompletedNatDetection(__int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser13DetectNatPortEPNS0_6common12AsyncContextERKNS0_9transport15StationLocationES9_); // __int64 nn::pia::nex::NatTraverser::DetectNatPort(nn::pia::nex::NatTraverser *this, nn::pia::common::AsyncContext *, nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser12ProbeNatPortEPNS0_9transport15StationLocationEPNS0_6common12AsyncContextEccPh); // nn::pia::Result nn::pia::nex::NatTraverser::ProbeNatPort(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *location, nn::pia::common::AsyncContext *context, char isRetry, char useDebugRate, _BYTE *isProbing)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17ClearNatTraversalERKNS0_9transport15StationLocationEb); // __int64 nn::pia::nex::NatTraverser::ClearNatTraversal(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21RelayProbeRequestImplERKNS0_9transport15StationLocationES6_); // __int64 nn::pia::nex::NatTraverser::RelayProbeRequestImpl(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17RelayProbeRequestERKNS0_9transport15StationLocationES6_bt); // __int64 nn::pia::nex::NatTraverser::RelayProbeRequest(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *, bool, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19ProcessProbeRequestERKNS0_9transport15StationLocationE); // __int64 nn::pia::nex::NatTraverser::ProcessProbeRequest(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade23SetNatTraverserLocationEPNS0_9transport15StationLocationE); // void nn::pia::nex::NexFacade::SetNatTraverserLocation(nn::pia::nex::NexFacade *this, nn::pia::transport::StationLocation *a2)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser16GetProbeLocationEPNS0_9transport15StationLocationE); // nn::pia::Result nn::pia::nex::NatTraverser::GetProbeLocation(nn::pia::nex::NatTraverser *this, nn::pia::transport::StationLocation *location)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser23IsNatDetectionCompletedEv); // __int64 nn::pia::nex::NatTraverser::IsNatDetectionCompleted(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser11IsTraversedERKNS0_9transport15StationLocationE); // __int64 nn::pia::nex::NatTraverser::IsTraversed(nn::pia::nex::NatTraverser *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser11IsTraversedEj); // __int64 nn::pia::nex::NatTraverser::IsTraversed(nn::pia::nex::NatTraverser *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser14GetNatPropertyEv); // __int64 nn::pia::nex::NatTraverser::GetNatProperty(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser14GetPrivatePortEv); // __int64 nn::pia::nex::NatTraverser::GetPrivatePort(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser20GetServerAddressListEv); // __int64 nn::pia::nex::NatTraverser::GetServerAddressList(nn::pia::nex::NatTraverser *this)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser18GetNatPortDetecterEv); // __int64 nn::pia::nex::NatTraverser::GetNatPortDetecter(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser21GetRelayServerAddressEv); // __int64 nn::pia::nex::NatTraverser::GetRelayServerAddress(nn::pia::nex::NatTraverser *)
-INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17GetTargetLocationEmPNS0_9transport15StationLocationE); // void __usercall nn::pia::nex::NatTraverser::GetTargetLocation(void *, nn::pia::nex::NatTraverser *, unsigned __int64, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser5TraceERKNS0_6common9TraceFlagE); // void nn::pia::nex::NatTraverser::Trace(nn::pia::nex::NatTraverser *, nn::pia::common::TraceFlag *)
-INCLUDE_ASM(_ZN2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EED0Ev); // void nn::pia::common::SimpleContainer<nn::pia::common::InetAddress, 4>::~SimpleContainer(void *)
-INCLUDE_ASM(_ZNK2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EE5TraceEm); // void nn::pia::common::SimpleContainer<nn::pia::common::InetAddress, 4>::Trace(void *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverserC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverserD1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EED2Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7DestroyEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser26CreateNatTraversalProtocolEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser18ResetNatPropertiesEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7StartupEPNS0_6common12AsyncContextEjtttRKNS3_11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19StartupNatTraversalEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19ReportNatPropertiesEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser16UpdateRelayTableEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser25StartNatPropertyDetectionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser29CompletedNatPropertyDetectionEb);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser27CompletedNatDetectionCommonEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21StartNatPortDetectionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21CompletedNatDetectionEl);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser13DetectNatPortEPNS0_6common12AsyncContextERKNS0_9transport15StationLocationES9_);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser12ProbeNatPortEPNS0_9transport15StationLocationEPNS0_6common12AsyncContextEccPh);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17ClearNatTraversalERKNS0_9transport15StationLocationEb);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser21RelayProbeRequestImplERKNS0_9transport15StationLocationES6_);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17RelayProbeRequestERKNS0_9transport15StationLocationES6_bt);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser19ProcessProbeRequestERKNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia3nex9NexFacade23SetNatTraverserLocationEPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser16GetProbeLocationEPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser23IsNatDetectionCompletedEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser11IsTraversedERKNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser11IsTraversedEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser14GetNatPropertyEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser14GetPrivatePortEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser20GetServerAddressListEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser18GetNatPortDetecterEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser21GetRelayServerAddressEv);
+INCLUDE_ASM(_ZN2nn3pia3nex12NatTraverser17GetTargetLocationEmPNS0_9transport15StationLocationE);
+INCLUDE_ASM(_ZNK2nn3pia3nex12NatTraverser5TraceERKNS0_6common9TraceFlagE);
+INCLUDE_ASM(_ZN2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EED0Ev);
+INCLUDE_ASM(_ZNK2nn3pia6common15SimpleContainerINS1_11InetAddressELi4EE5TraceEm);

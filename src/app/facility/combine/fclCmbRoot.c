@@ -1,71 +1,71 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCmbRoot.h"
 
-INCLUDE_ASM(fclCmbRootAddMaskQuad); // void fclCmbRootAddMaskQuad(__int64, void *, void *, __int64, int, fclCmbRootMaskQuadParam *, float, float, float, float, float, float, __int64, unsigned int)
-INCLUDE_ASM(fclCmbRootMaskQuadAdd); // __int64 fclCmbRootMaskQuadAdd(__int64 a1, __int64 a2, fclCmbMiscSortEntry *, __int64 a4, __int64 a5, __int64 a6, __int64 a7, double a8, double a9, double a10, double a11)
-INCLUDE_ASM(fclCmbSelectWorkInit); // void fclCmbSelectWorkInit(fclCmbSelectWork *, int, int)
-INCLUDE_ASM(fclPersonaNameLength); // __n128 fclPersonaNameLength(datPersonaWork *)
-INCLUDE_ASM(fclCmbRootGetPersonaColor); // __int64 fclCmbRootGetPersonaColor(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclLayoutInit); // utlListNodeWork_s *fclLayoutInit(void *a1, int a2, int a3, float a4, float a5, float a6, float a7, __int64 a8, int a9)
-INCLUDE_ASM(fclCmbLayoutGetSlotPos); // void fclCmbLayoutGetSlotPos(void *, int, int, float *, float *, float *, float *)
-INCLUDE_ASM(fclCmbRootDrawBlendQuad); // utlListNodeWork_s *fclCmbRootDrawBlendQuad(void *, unsigned int, int, int, int, float, float, float, float, float, __int64, int, fclCmbRootQuadOffset *)
-INCLUDE_ASM(fclCmbRootDrawLevelNumber); // __int64 fclCmbRootDrawLevelNumber(unsigned int a1, int a2, char a3, char a4, sprWork_s *a5, unsigned int a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15)
-INCLUDE_ASM(fclCmbRootNumberDraw); // __int64 fclCmbRootNumberDraw(__int64, char, int, int, sprWork_s *, sprWork_s *, unsigned int, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(fclCmbRootDrawPersonaEntry); // void fclCmbRootDrawPersonaEntry(unsigned int, unsigned int, unsigned int, char, int, fclCmbRootPersonaDrawInfo *, sprWork_s *, unsigned int, long double, long double, long double, float, long double, long double, float)
-INCLUDE_ASM(fclCmbRootDrawEquipMarkPacket); // void fclCmbRootDrawEquipMarkPacket(__int64, fclCmbRootSlotDrawParam *)
-INCLUDE_ASM(fclCmbRootDrawItemInfo); // void fclCmbRootDrawItemInfo(unsigned int, unsigned int, float, float, long double, float, double, double, float, __int64, char, __int64, fclCmbRootItemLabel *, sprWork_s *, unsigned int)
-INCLUDE_ASM(fclCmbRootDrawItemIcon); // void fclCmbRootDrawItemIcon(int, char, unsigned int, unsigned int, unsigned int, float, float, float, float, float, float)
-INCLUDE_ASM(fclCmbRootDrawNumber); // __int64 fclCmbRootDrawNumber(unsigned int, unsigned int, int, int, sprWork_s *, unsigned int, float, float, double, double, float, float, float, float)
-INCLUDE_ASM(fclCmbRootDrawEmptySlot); // __int64 fclCmbRootDrawEmptySlot(unsigned int, int, sprWork_s *, unsigned int, float, float, float, float)
-INCLUDE_ASM(fclCmbEffectPoolCreate); // sub_93CB40_ret_t *fclCmbEffectPoolCreate()
-INCLUDE_ASM(fclCmbListPoolDestroy); // void fclCmbListPoolDestroy(_QWORD *a1)
-INCLUDE_ASM(fclUiListResetAll); // void fclUiListResetAll(__int64)
-INCLUDE_ASM(fclCmbCallFuncTable); // void fclCmbCallFuncTable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootSpreadWipeStart); // __int64 fclCmbRootSpreadWipeStart(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbRootSpreadRandomize); // void fclCmbRootSpreadRandomize(void *, __int64, float)
-INCLUDE_ASM(fclCmbRootSpreadMoversStart); // __int64 fclCmbRootSpreadMoversStart(__int64 a1, __int64 a2, __int64 a3, float a4)
-INCLUDE_ASM(fclCmbRootMoversIsEmpty); // __int64 fclCmbRootMoversIsEmpty(__int64 a1)
-INCLUDE_ASM(fclUiListFinishAnim); // void fclUiListFinishAnim(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootMoversWaitIdle); // void fclCmbRootMoversWaitIdle(__int64 a1)
-INCLUDE_ASM(fclUiListStartFade); // utlListNodeWork_s *fclUiListStartFade(__int64 a1, __int64 a2, int a3, float a4)
-INCLUDE_ASM(fclCmbRootSetSlotMove); // void fclCmbRootSetSlotMove(_DWORD, __int64, int, float, float)
-INCLUDE_ASM(fclCmbRootMoverReset); // void fclCmbRootMoverReset(_DWORD, __int64)
-INCLUDE_ASM(fclCmbRootGetSlotMoveState); // __int64 fclCmbRootGetSlotMoveState(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootMoverSetPos); // void fclCmbRootMoverSetPos(__int64, int, fclCmbRootMoverPosInput *)
-INCLUDE_ASM(fclCmbRootGetPersonaNameColor); // __int64 fclCmbRootGetPersonaNameColor(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbRootGetPersonaLevelColor); // __int64 fclCmbRootGetPersonaLevelColor(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclCmbRootGetPersonaShadowColor); // __int64 fclCmbRootGetPersonaShadowColor(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclCmbRootSlotMaskDraw); // void fclCmbRootSlotMaskDraw(unsigned int a1, unsigned int a2, int a3, __int64 a4, fclCmbRootEffectWork *a5, char a6, unsigned int a7, void *a8, float a9, float a10, float a11, float a12, float a13, float a14)
-INCLUDE_ASM(fclCmbRootDrawSlotCursor); // void fclCmbRootDrawSlotCursor(unsigned int a1, int a2, __int64 a3, fclCmbRootEffectWork *a4, char a5, unsigned int a6, void *a7, float a8, float a9, float a10, float a11, float a12, float a13)
-INCLUDE_ASM(fclCmbRootDrawSlotEffect); // void fclCmbRootDrawSlotEffect(int a1, int a2, int a3, __int64 a4, fclCmbRootEffectWork *a5, char a6, unsigned int a7, void *a8, float a9, float a10, float a11, float a12, float a13, float a14)
-INCLUDE_ASM(fclCmbRootSlotListFrameDraw); // void fclCmbRootSlotListFrameDraw(int a1, __int64 a2, fclCmbRootEffectWork *a3, char a4, unsigned int a5, void *a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(fclCmbRootDrawSlotFrame); // void fclCmbRootDrawSlotFrame(__int64 result, int a2, __int64 a3, unsigned int a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(fclCmbRootDrawPlayerStatus); // void fclCmbRootDrawPlayerStatus(unsigned int, int, unsigned int, __int64)
-INCLUDE_ASM(fclUiSetPosFromTable); // void fclUiSetPosFromTable(__int64, int, int)
-INCLUDE_ASM(fclCombineLowSpreadDrawFrame); // void fclCombineLowSpreadDrawFrame(int, fclLowSpreadFrameAnim *, int, unsigned int, __int64, float, float, float)
-INCLUDE_ASM(fclCmbListWorkCreate); // __int64 fclCmbListWorkCreate()
-INCLUDE_ASM(fclCmbTopListRefDestroy); // void fclCmbTopListRefDestroy(fclCmbTopListRef *)
-INCLUDE_ASM(fclCombineDrawScrollBar); // sprWork_s *fclCombineDrawScrollBar(unsigned int, fclCmbPageCounter *, unsigned int, __int64, float, float, float, float)
-INCLUDE_ASM(fclCmbFourListWorkCreate); // __int64 fclCmbFourListWorkCreate()
-INCLUDE_ASM(fclCmbPanelWorkDestroy); // void fclCmbPanelWorkDestroy(fclCmbPanelWork *)
-INCLUDE_ASM(fclCmbRootLineSetRotation); // void fclCmbRootLineSetRotation(fclCmbRootLine *, _DWORD *, float, float, float, float, float, float, float, float)
-INCLUDE_ASM(fclCmbJumpStub); // __int64 fclCmbJumpStub()
-INCLUDE_ASM(fclCmbRootLineDrawSparks); // void fclCmbRootLineDrawSparks(fclCmbRootLine *, unsigned int, int, unsigned int, __int64, float)
-INCLUDE_ASM(fclCmbThreeListWorkCreate); // __int64 fclCmbThreeListWorkCreate()
-INCLUDE_ASM(fclListGroupDestroy); // void fclListGroupDestroy(fldListGroupWork *)
-INCLUDE_ASM(fclCmbRootGetNextEquipPlayer); // __int64 fclCmbRootGetNextEquipPlayer(unsigned int, void *, int)
-INCLUDE_ASM(fclCmbItemGetEquipPlayer); // __int64 fclCmbItemGetEquipPlayer(__int64 itemId)
-INCLUDE_ASM(fclCmbRootDrawSlotIcon); // void fclCmbRootDrawSlotIcon(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, float a9, float a10, double a11)
-INCLUDE_ASM(fclCmbListGroupSetWipe); // void fclCmbListGroupSetWipe(fldListGroupWork *, int)
-INCLUDE_ASM(fclCmbRootDrawEquipSlot); // __int64 fclCmbRootDrawEquipSlot(int, char, fclCmbRootCursorParam *, unsigned int, __int64, float, float, long double)
-INCLUDE_ASM(fclCmbSpriteSetNo); // float *fclCmbSpriteSetNo(fldCmbSprite *, int, int)
-INCLUDE_ASM(fclDrawShopItemEntry); // void fclDrawShopItemEntry(int, char, fclShopItemDrawWork *, unsigned int, __int64)
-INCLUDE_ASM(fclCmbRootCreate); // __int64 fclCmbRootCreate()
-INCLUDE_ASM(fclCmbRootWorkDestroy); // void fclCmbRootWorkDestroy(fclCmbRootLists *)
-INCLUDE_ASM(fclCmbHelpMessageSetIndex); // utlListNodeWork_s *fclCmbHelpMessageSetIndex(utlListNodeWork_s *result, int a2, char a3)
-INCLUDE_ASM(fclCmbRootSlotDraw); // float *fclCmbRootSlotDraw(fclCmbRootSlot *, unsigned int, __int64, float *, float, float, float)
-INCLUDE_ASM(fclMenuUpdateInput); // __int64 fclMenuUpdateInput(fclMenuInputWork *, char)
-INCLUDE_ASM(fclKeyHelpBuildIconList); // __int64 fclKeyHelpBuildIconList(fclKeyHelpIconList *, int)
-INCLUDE_ASM(fclCmbRootWorkCreate); // __int64 fclCmbRootWorkCreate()
-INCLUDE_ASM(fclCmbRootListsDestroy); // void fclCmbRootListsDestroy(utlListWork_s ***lists)
-INCLUDE_ASM(fclCmbRootDrawViewWipeStart); // void fclCmbRootDrawViewWipeStart(fclCmbRootDrawView *)
+INCLUDE_ASM(fclCmbRootAddMaskQuad);
+INCLUDE_ASM(fclCmbRootMaskQuadAdd);
+INCLUDE_ASM(fclCmbSelectWorkInit);
+INCLUDE_ASM(fclPersonaNameLength);
+INCLUDE_ASM(fclCmbRootGetPersonaColor);
+INCLUDE_ASM(fclLayoutInit);
+INCLUDE_ASM(fclCmbLayoutGetSlotPos);
+INCLUDE_ASM(fclCmbRootDrawBlendQuad);
+INCLUDE_ASM(fclCmbRootDrawLevelNumber);
+INCLUDE_ASM(fclCmbRootNumberDraw);
+INCLUDE_ASM(fclCmbRootDrawPersonaEntry);
+INCLUDE_ASM(fclCmbRootDrawEquipMarkPacket);
+INCLUDE_ASM(fclCmbRootDrawItemInfo);
+INCLUDE_ASM(fclCmbRootDrawItemIcon);
+INCLUDE_ASM(fclCmbRootDrawNumber);
+INCLUDE_ASM(fclCmbRootDrawEmptySlot);
+INCLUDE_ASM(fclCmbEffectPoolCreate);
+INCLUDE_ASM(fclCmbListPoolDestroy);
+INCLUDE_ASM(fclUiListResetAll);
+INCLUDE_ASM(fclCmbCallFuncTable);
+INCLUDE_ASM(fclCmbRootSpreadWipeStart);
+INCLUDE_ASM(fclCmbRootSpreadRandomize);
+INCLUDE_ASM(fclCmbRootSpreadMoversStart);
+INCLUDE_ASM(fclCmbRootMoversIsEmpty);
+INCLUDE_ASM(fclUiListFinishAnim);
+INCLUDE_ASM(fclCmbRootMoversWaitIdle);
+INCLUDE_ASM(fclUiListStartFade);
+INCLUDE_ASM(fclCmbRootSetSlotMove);
+INCLUDE_ASM(fclCmbRootMoverReset);
+INCLUDE_ASM(fclCmbRootGetSlotMoveState);
+INCLUDE_ASM(fclCmbRootMoverSetPos);
+INCLUDE_ASM(fclCmbRootGetPersonaNameColor);
+INCLUDE_ASM(fclCmbRootGetPersonaLevelColor);
+INCLUDE_ASM(fclCmbRootGetPersonaShadowColor);
+INCLUDE_ASM(fclCmbRootSlotMaskDraw);
+INCLUDE_ASM(fclCmbRootDrawSlotCursor);
+INCLUDE_ASM(fclCmbRootDrawSlotEffect);
+INCLUDE_ASM(fclCmbRootSlotListFrameDraw);
+INCLUDE_ASM(fclCmbRootDrawSlotFrame);
+INCLUDE_ASM(fclCmbRootDrawPlayerStatus);
+INCLUDE_ASM(fclUiSetPosFromTable);
+INCLUDE_ASM(fclCombineLowSpreadDrawFrame);
+INCLUDE_ASM(fclCmbListWorkCreate);
+INCLUDE_ASM(fclCmbTopListRefDestroy);
+INCLUDE_ASM(fclCombineDrawScrollBar);
+INCLUDE_ASM(fclCmbFourListWorkCreate);
+INCLUDE_ASM(fclCmbPanelWorkDestroy);
+INCLUDE_ASM(fclCmbRootLineSetRotation);
+INCLUDE_ASM(fclCmbJumpStub);
+INCLUDE_ASM(fclCmbRootLineDrawSparks);
+INCLUDE_ASM(fclCmbThreeListWorkCreate);
+INCLUDE_ASM(fclListGroupDestroy);
+INCLUDE_ASM(fclCmbRootGetNextEquipPlayer);
+INCLUDE_ASM(fclCmbItemGetEquipPlayer);
+INCLUDE_ASM(fclCmbRootDrawSlotIcon);
+INCLUDE_ASM(fclCmbListGroupSetWipe);
+INCLUDE_ASM(fclCmbRootDrawEquipSlot);
+INCLUDE_ASM(fclCmbSpriteSetNo);
+INCLUDE_ASM(fclDrawShopItemEntry);
+INCLUDE_ASM(fclCmbRootCreate);
+INCLUDE_ASM(fclCmbRootWorkDestroy);
+INCLUDE_ASM(fclCmbHelpMessageSetIndex);
+INCLUDE_ASM(fclCmbRootSlotDraw);
+INCLUDE_ASM(fclMenuUpdateInput);
+INCLUDE_ASM(fclKeyHelpBuildIconList);
+INCLUDE_ASM(fclCmbRootWorkCreate);
+INCLUDE_ASM(fclCmbRootListsDestroy);
+INCLUDE_ASM(fclCmbRootDrawViewWipeStart);

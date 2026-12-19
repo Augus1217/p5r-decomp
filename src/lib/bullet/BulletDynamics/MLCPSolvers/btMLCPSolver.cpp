@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "lib/bullet/BulletDynamics/MLCPSolvers/btMLCPSolver.h"
 
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolverD1Ev); // __int64 btSequentialImpulseConstraintSolver::~btSequentialImpulseConstraintSolver(bltOverlapPairCache *)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolverD0Ev); // void btSequentialImpulseConstraintSolver::~btSequentialImpulseConstraintSolver(bltSolverState *this)
-INCLUDE_ASM(bulletContactImpulseApply); // float bulletContactImpulseApply(__int64 world, bulletRigidState *rigidA, bulletRigidState *rigidB, bulletBodyTransform *contact)
-INCLUDE_ASM(bulletJointImpulseApply); // float bulletJointImpulseApply(__int64 world, bulletRigidState *rigidA, bulletRigidState *rigidB, bulletJointTransform *joint)
-INCLUDE_ASM(bulletSolverRowStep); // float bulletSolverRowStep(float dt, __int64 unusedArg, bulletSolverBody *bodyA, bulletSolverBody *bodyB, bulletSolverTransform *row)
-INCLUDE_ASM(bulletRigidBodySetup); // float bulletRigidBodySetup(float mass, float dt, float damping, __int64 unusedArg, __int64 body, __int64 transform, __int64 a7, __int64 a8, bulletShapeInfo *shape, gameVec3Ref *linVel, gameVec3Ref *angVel, bulletObjectInfo *objA, bulletOtherObjectInfo *objB)
-INCLUDE_ASM(bulletRingBufferAppend); // __int64 bulletRingBufferAppend(bulletRingBuffer *buffer, __int64 a2, float a3, float a4, float a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, float *a10, float *a11, __int64 a12, __int64 a13)
-INCLUDE_ASM(bulletContactSolveRow); // void bulletContactSolveRow(__int64 world, __int64 row, bulletContactState *stateA, bulletContactState *stateB, __int64 unusedArg, bulletContactParams *params, bulletVector4 *a7, float *a8, float *a9, bulletVector4 *a10, bulletVector4 *a11)
-INCLUDE_ASM(bulletSlotApplyImpulse); // void bulletSlotApplyImpulse(bulletSlotTable *table, bulletSlotSet *set, bulletSlotBody *bodyA, bulletSlotBody *bodyB, bulletSlotScale *scale, bulletSlotFlags *flags)
-INCLUDE_ASM(bulletWorldStep); // void bulletWorldStep(__int64 world, bulletWorldState *state, bulletRigidFlags *flags)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver28solveGroupCacheFriendlySetupEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc); // float btSequentialImpulseConstraintSolver::solveGroupCacheFriendlySetup(bltSolverState *this, bltCollisionObjectRef *, int, __int64 *, int, _QWORD *, int, bltDispatcherInfo *)
-INCLUDE_ASM(bulletSolverIterate); // float bulletSolverIterate(bulletRandomState *solver, char flags, __int64 a3, __int64 a4, __int64 a5, __int64 a6, _QWORD **a7, int iterations, __int64 info)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver45solveGroupCacheFriendlySplitImpulseIterationsEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebug_20c6755f); // void btSequentialImpulseConstraintSolver::solveGroupCacheFriendlySplitImpulseIterations(bltSolverState *this, float, __int64, __int64, __int64, __int64, __int64, __int64, bltContactQuery *)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver33solveGroupCacheFriendlyIterationsEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc); // float btSequentialImpulseConstraintSolver::solveGroupCacheFriendlyIterations(bltSolverState *this, __int64, __int64, __int64, __int64, _QWORD **, unsigned int, bltSupportBatch *, __int64, __int64)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver29solveGroupCacheFriendlyFinishEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc); // float btSequentialImpulseConstraintSolver::solveGroupCacheFriendlyFinish(bltSolverState *this, __int64 *, int, __int64, __int64, __int64, __int64, bltCollisionShapeInfo *)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver10solveGroupEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAllocP12btDispatcher); // float btSequentialImpulseConstraintSolver::solveGroup(bltSolverState *this, __int64, unsigned int, __int64, unsigned int, __int64, unsigned int, __int64, __int64, __int64)
-INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver5resetEv); // __int64 btSequentialImpulseConstraintSolver::reset(bltSolverState *this)
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolverD1Ev);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolverD0Ev);
+INCLUDE_ASM(bulletContactImpulseApply);
+INCLUDE_ASM(bulletJointImpulseApply);
+INCLUDE_ASM(bulletSolverRowStep);
+INCLUDE_ASM(bulletRigidBodySetup);
+INCLUDE_ASM(bulletRingBufferAppend);
+INCLUDE_ASM(bulletContactSolveRow);
+INCLUDE_ASM(bulletSlotApplyImpulse);
+INCLUDE_ASM(bulletWorldStep);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver28solveGroupCacheFriendlySetupEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc);
+INCLUDE_ASM(bulletSolverIterate);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver45solveGroupCacheFriendlySplitImpulseIterationsEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebug_20c6755f);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver33solveGroupCacheFriendlyIterationsEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver29solveGroupCacheFriendlyFinishEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAlloc);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver10solveGroupEPP17btCollisionObjectiPP20btPersistentManifoldiPP17btTypedConstraintiRK19btContactSolverInfoP12btIDebugDrawP12btStackAllocP12btDispatcher);
+INCLUDE_ASM(_ZN35btSequentialImpulseConstraintSolver5resetEv);

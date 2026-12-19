@@ -1,10 +1,10 @@
 #include "include_asm.h"
 #include "lib/nex/PRUDPStreamTemplatePRUDPLiteImp.h"
 
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImpD1Ev); // void nn::nex::PRUDPStreamTemplatePRUDPLiteImp::~PRUDPStreamTemplatePRUDPLiteImp(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImpD0Ev); // void nn::nex::PRUDPStreamTemplatePRUDPLiteImp::~PRUDPStreamTemplatePRUDPLiteImp(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp10GetVersionEv); // __int64 nn::nex::PRUDPStreamTemplatePRUDPLiteImp::GetVersion(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp18VersionNegotiationEPNS0_6PacketES3_); // __int64 nn::nex::PRUDPStreamTemplatePRUDPLiteImp::VersionNegotiation(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *, nn::nex::Packet *, nn::nex::Packet *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp27CalcSendConnectionSignatureEPNS0_6PacketEPNS0_27TransportSignatureGeneratorEhPNS0_14SignatureBytesE); // __int64 nn::nex::PRUDPStreamTemplatePRUDPLiteImp::CalcSendConnectionSignature(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *this, nn::nex::Packet *, nn::nex::TransportSignatureGenerator *, unsigned __int8, nn::nex::SignatureBytes *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp26GetSendConnectionSignatureEPNS0_6PacketEPNS0_27TransportSignatureGeneratorEhPNS0_14SignatureBytesE); // __int64 nn::nex::PRUDPStreamTemplatePRUDPLiteImp::GetSendConnectionSignature(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *this, nn::nex::Packet *, nn::nex::TransportSignatureGenerator *, unsigned __int8, nn::nex::SignatureBytes *)
-INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp14CheckSignatureEPNS0_11InetAddressEthPNS0_6PacketEPNS0_3KeyEPNS0_27TransportSignatureGeneratorEPNS0_14SignatureBytesENS0_21PRUDPMessageInterface15S_6b39aa5a); // __int64 nn::nex::PRUDPStreamTemplatePRUDPLiteImp::CheckSignature(nn::nex::PRUDPStreamTemplatePRUDPLiteImp *this, nn::nex::InetAddress *, unsigned __int16, unsigned __int8, nn::nex::Packet *, nn::nex::Key *, nn::nex::TransportSignatureGenerator *, nn::nex::SignatureBytes *, nn::nex::PRUDPMessageInterface::SignatureMethod)
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImpD1Ev);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImpD0Ev);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp10GetVersionEv);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp18VersionNegotiationEPNS0_6PacketES3_);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp27CalcSendConnectionSignatureEPNS0_6PacketEPNS0_27TransportSignatureGeneratorEhPNS0_14SignatureBytesE);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp26GetSendConnectionSignatureEPNS0_6PacketEPNS0_27TransportSignatureGeneratorEhPNS0_14SignatureBytesE);
+INCLUDE_ASM(_ZN2nn3nex31PRUDPStreamTemplatePRUDPLiteImp14CheckSignatureEPNS0_11InetAddressEthPNS0_6PacketEPNS0_3KeyEPNS0_27TransportSignatureGeneratorEPNS0_14SignatureBytesENS0_21PRUDPMessageInterface15S_6b39aa5a);

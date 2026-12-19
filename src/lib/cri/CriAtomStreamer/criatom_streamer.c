@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomStreamer/criatom_streamer.h"
 
-INCLUDE_ASM(criAtomStreamer_AddByDeviceId); // __int64 criAtomStreamer_AddByDeviceId(__int64, int)
-INCLUDE_ASM(j_criStreamerManager_UpdateStreamerBpsByDeviceId); // __int64 j_criStreamerManager_UpdateStreamerBpsByDeviceId(int, float, float)
-INCLUDE_ASM(criAtomStreamer_DeleteStreamerByDeviceId); // __int64 criAtomStreamer_DeleteStreamerByDeviceId(__int64, int)
-INCLUDE_ASM(criAtomStreamer_Setup); // CriAtomStreamerInterfaceTag *criAtomStreamer_Setup()
-INCLUDE_ASM(criAtomStreamer_Finalize); // __int64 criAtomStreamer_Finalize()
-INCLUDE_ASM(criAtomStreamer_CalculateWorkSize); // int criAtomStreamer_CalculateWorkSize(CriAtomStreamerConfig *)
-INCLUDE_ASM(criAtomStreamer_Create); // __int64 criAtomStreamer_Create()
-INCLUDE_ASM(criAtomStreamer_Destroy); // __int64 criAtomStreamer_Destroy()
-INCLUDE_ASM(criAtomStreamer_Prepare); // __int64 criAtomStreamer_Prepare()
-INCLUDE_ASM(criAtomStreamer_Update_0); // __int64 criAtomStreamer_Update_0()
-INCLUDE_ASM(criAtomStreamer_Stop); // __int64 criAtomStreamer_Stop()
-INCLUDE_ASM(criAtomStreamer_Open); // __int64 criAtomStreamer_Open()
-INCLUDE_ASM(criAtomStreamer_Reset); // __int64 criAtomStreamer_Reset()
-INCLUDE_ASM(criAtomStreamer_Start); // __int64 criAtomStreamer_Start()
-INCLUDE_ASM(criAtomStreamer_Flush); // __int64 criAtomStreamer_Flush()
-INCLUDE_ASM(criAtomStreamer_Stop_0); // __int64 criAtomStreamer_Stop_0()
-INCLUDE_ASM(criAtomStreamer_GetStatus); // int criAtomStreamer_GetStatus(void *)
-INCLUDE_ASM(criAtomStreamer_QueryInterface); // __int64 criAtomStreamer_QueryInterface()
-INCLUDE_ASM(criAtom_Update); // __int64 criAtom_Update()
-INCLUDE_ASM(criAtom_GetDeviceStatus); // __int64 criAtom_GetDeviceStatus()
-INCLUDE_ASM(criAtom_Acquire); // __int64 criAtom_Acquire()
-INCLUDE_ASM(criAtom_MatchCacheEntry); // bool criAtom_MatchCacheEntry(__int64 entry, __int64 key)
-INCLUDE_ASM(criAtom_IsRangeValid); // bool criAtom_IsRangeValid(_DWORD *handle)
-INCLUDE_ASM(criAtomStreamingCacheUnit_SetInfo); // __int64 criAtomStreamingCacheUnit_SetInfo(__int64 unit, __int64 info)
-INCLUDE_ASM(criAtom_GetData); // __int64 criAtom_GetData(__int64 handle)
-INCLUDE_ASM(criAtom_GetSize); // unsigned int criAtom_GetSize(__int64 handle)
-INCLUDE_ASM(criAtomStdStreamer_SetIbufBlocks); // __int64 criAtomStdStreamer_SetIbufBlocks(unsigned __int64 this, __int64 ibuf)
+INCLUDE_ASM(criAtomStreamer_AddByDeviceId);
+INCLUDE_ASM(j_criStreamerManager_UpdateStreamerBpsByDeviceId);
+INCLUDE_ASM(criAtomStreamer_DeleteStreamerByDeviceId);
+INCLUDE_ASM(criAtomStreamer_Setup);
+INCLUDE_ASM(criAtomStreamer_Finalize);
+INCLUDE_ASM(criAtomStreamer_CalculateWorkSize);
+INCLUDE_ASM(criAtomStreamer_Create);
+INCLUDE_ASM(criAtomStreamer_Destroy);
+INCLUDE_ASM(criAtomStreamer_Prepare);
+INCLUDE_ASM(criAtomStreamer_Update_0);
+INCLUDE_ASM(criAtomStreamer_Stop);
+INCLUDE_ASM(criAtomStreamer_Open);
+INCLUDE_ASM(criAtomStreamer_Reset);
+INCLUDE_ASM(criAtomStreamer_Start);
+INCLUDE_ASM(criAtomStreamer_Flush);
+INCLUDE_ASM(criAtomStreamer_Stop_0);
+INCLUDE_ASM(criAtomStreamer_GetStatus);
+INCLUDE_ASM(criAtomStreamer_QueryInterface);
+INCLUDE_ASM(criAtom_Update);
+INCLUDE_ASM(criAtom_GetDeviceStatus);
+INCLUDE_ASM(criAtom_Acquire);
+INCLUDE_ASM(criAtom_MatchCacheEntry);
+INCLUDE_ASM(criAtom_IsRangeValid);
+INCLUDE_ASM(criAtomStreamingCacheUnit_SetInfo);
+INCLUDE_ASM(criAtom_GetData);
+INCLUDE_ASM(criAtom_GetSize);
+INCLUDE_ASM(criAtomStdStreamer_SetIbufBlocks);

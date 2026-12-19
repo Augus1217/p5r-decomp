@@ -1,18 +1,18 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossBes033B.h"
 
-INCLUDE_ASM(_ZN14btlBossBes033B11CreateUnitsEPN3btl7PackageE); // void btlBossBes033B::CreateUnits(btlBossBes033B *this, btl::Package *a2)
-INCLUDE_ASM(_ZN14btlBossBes033B9IsCreatedEv); // __int64 btlBossBes033B::IsCreated(btlBossBes033B *this)
-INCLUDE_ASM(_ZN14btlBossBes033B10InitializeEP18btlBossInitArg_tag); // void btlBossBes033B::Initialize(btlBossBes033B *this, btlBossInitParam *arg)
-INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEP23btlBossFormationArg_tagPN3btl7PackageE); // void btlBossBes033B::CreateFormationFilename(btlBossBes033B *this, btlBossFormationUnitFlags *arg, btl::Package *package)
-INCLUDE_ASM(_ZN14btlBossBes033B9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag); // __int64 btlBossBes033B::SortOrder(btlBossBes033B *this, btl::Package *package, btlBossUnitList *list)
-INCLUDE_ASM(_ZN14btlBossBes033B8FinalizeEv); // void btlBossBes033B::Finalize(btlBossBes033B *this)
-INCLUDE_ASM(_ZN14btlBossBes033B14SetActionFlagsEP24btlBossActionListArg_tag); // __int64 btlBossBes033B::SetActionFlags(btlBossBes033B *this, btlBossActionFlagList *)
-INCLUDE_ASM(_ZN14btlBossBes033B12HandleActionEPN3btl7PackageEP20btlBossActionArg_tag); // void btlBossBes033B::HandleAction(btlBossBes033B *this, btl::Package *x1_0, btlBossActionContext *)
-INCLUDE_ASM(_ZN14btlBossBes033B14CreateCutsceneEP22btlBossCutsceneArg_tag); // void btlBossBes033B::CreateCutscene(btlBossBes033B *this, btlBossCutsceneRequest *arg)
-INCLUDE_ASM(_ZN14btlBossBes033B11ApplyDamageEP20btlBossDamageArg_taglP20btlBossActionArg_tag); // __int64 btlBossBes033B::ApplyDamage(btlBossBes033B *this, btlBossDamageRequest *, __int64, btlBossActionContext *)
-INCLUDE_ASM(_ZN14btlBossBes033B13IsTargetEnemyElP20btlBossActionArg_tag); // __int64 btlBossBes033B::IsTargetEnemy(btlBossBes033B *this, __int64, btlBossActionContext *)
-INCLUDE_ASM(_ZN14btlBossBes033B15AreTargetsValidEP26btlBossTargetsValidArg_tag); // bool btlBossBes033B::AreTargetsValid(btlBossBes033B *this, btlBossTargetsValid *)
-INCLUDE_ASM(_ZN14btlBossBes033BD0Ev); // void btlBossBes033B::~btlBossBes033B(btlBossCleanupObject *)
-INCLUDE_ASM(_ZN14btlBossBes033B7GetFlagEv); // __int64 btlBossBes033B::GetFlag(btlBossBes033B *this)
-INCLUDE_ASM(_ZN14btlBossBes033B8GetStateEv); // __int64 btlBossBes033B::GetState(btlBossBes033B *this)
+INCLUDE_ASM(_ZN14btlBossBes033B11CreateUnitsEPN3btl7PackageE);
+INCLUDE_ASM(_ZN14btlBossBes033B9IsCreatedEv);
+INCLUDE_ASM(_ZN14btlBossBes033B10InitializeEP18btlBossInitArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEP23btlBossFormationArg_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN14btlBossBes033B9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B8FinalizeEv);
+INCLUDE_ASM(_ZN14btlBossBes033B14SetActionFlagsEP24btlBossActionListArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B12HandleActionEPN3btl7PackageEP20btlBossActionArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B14CreateCutsceneEP22btlBossCutsceneArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B11ApplyDamageEP20btlBossDamageArg_taglP20btlBossActionArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B13IsTargetEnemyElP20btlBossActionArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033B15AreTargetsValidEP26btlBossTargetsValidArg_tag);
+INCLUDE_ASM(_ZN14btlBossBes033BD0Ev);
+INCLUDE_ASM(_ZN14btlBossBes033B7GetFlagEv);
+INCLUDE_ASM(_ZN14btlBossBes033B8GetStateEv);

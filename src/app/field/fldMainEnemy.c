@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/field/fldMainEnemy.h"
 
-INCLUDE_ASM(fldMainSummonUpdate); // __int64 fldMainSummonUpdate(fldEnemyActor *, float)
-INCLUDE_ASM(fldMainIconJobEnd); // __int64 fldMainIconJobEnd(fldMainIconJobEndTask *)
-INCLUDE_ASM(fldEnemyEncountGetStateLock); // __int64 fldEnemyEncountGetStateLock(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEmyBaseApproachInit); // __int64 fldEmyBaseApproachInit(fldUnit_t *unit)
-INCLUDE_ASM(fldEnemyEncountChaseTimerUpdate); // __int64 fldEnemyEncountChaseTimerUpdate(fldEmyChaseUnit *, float)
-INCLUDE_ASM(fldMainSummonReset); // __int64 fldMainSummonReset(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyEncountGetStateChase); // __int64 fldEnemyEncountGetStateChase(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEnemyEncountInitMoveDir); // __int64 fldEnemyEncountInitMoveDir(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyWanderRun); // __int64 fldEnemyWanderRun(fldEnemyMoveUnit *, float)
-INCLUDE_ASM(fldMainSummonEnd); // __int64 fldMainSummonEnd(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyEncountGetStateArea); // __int64 fldEnemyEncountGetStateArea(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEmyBaseCreate); // void fldEmyBaseCreate(fldEmyBaseCreateTask *)
-INCLUDE_ASM(fldEnemyRareTerm); // void fldEnemyRareTerm(fldEmyInfo_t *pEmyInfo)
-INCLUDE_ASM(fldMainIsBusy); // __int64 fldMainIsBusy(fldMainIsBusyTask *)
-INCLUDE_ASM(fldEnemyReliefCheckLeaveMode); // __int64 fldEnemyReliefCheckLeaveMode(fldEmyBaseStateUnit *a1)
-INCLUDE_ASM(fldEmyAltCheckSearchFsmState); // bool fldEmyAltCheckSearchFsmState(fldEmyBaseStateUnit *a1)
-INCLUDE_ASM(fldMainNoop); // __int64 fldMainNoop()
-INCLUDE_ASM(fldEnemyTaskReleaseWithFlag); // __int64 fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char)
-INCLUDE_ASM(fldMainSetVectors); // void fldMainSetVectors(fldMainSetVectorsTask *, _DWORD *, _DWORD *)
-INCLUDE_ASM(fldMainCheckWaitEnd); // __int64 fldMainCheckWaitEnd(fldMainCheckWaitTask *)
-INCLUDE_ASM(fldEnemyEnterPath); // __int64 fldEnemyEnterPath(fldEmyBaseOwner *)
-INCLUDE_ASM(j_fldEmyBasePathRun); // __int64 j_fldEmyBasePathRun(__int64 a1, long double a2)
-INCLUDE_ASM(fldEnemyExitPath); // __int64 fldEnemyExitPath(fldEmyBaseOwner *)
-INCLUDE_ASM(j_fldEmyBasePathTrans); // __int64 j_fldEmyBasePathTrans(__int64 a1)
-INCLUDE_ASM(fldMainClearState); // __int64 fldMainClearState(fldMainClearStateTask *)
-INCLUDE_ASM(fldEnemyUpdateIcon); // __int64 fldEnemyUpdateIcon(fldEmyBaseOwner *, float)
-INCLUDE_ASM(fldMainIgnore); // __int64 fldMainIgnore()
+INCLUDE_ASM(fldMainSummonUpdate);
+INCLUDE_ASM(fldMainIconJobEnd);
+INCLUDE_ASM(fldEnemyEncountGetStateLock);
+INCLUDE_ASM(fldEmyBaseApproachInit);
+INCLUDE_ASM(fldEnemyEncountChaseTimerUpdate);
+INCLUDE_ASM(fldMainSummonReset);
+INCLUDE_ASM(fldEnemyEncountGetStateChase);
+INCLUDE_ASM(fldEnemyEncountInitMoveDir);
+INCLUDE_ASM(fldEnemyWanderRun);
+INCLUDE_ASM(fldMainSummonEnd);
+INCLUDE_ASM(fldEnemyEncountGetStateArea);
+INCLUDE_ASM(fldEmyBaseCreate);
+INCLUDE_ASM(fldEnemyRareTerm);
+INCLUDE_ASM(fldMainIsBusy);
+INCLUDE_ASM(fldEnemyReliefCheckLeaveMode);
+INCLUDE_ASM(fldEmyAltCheckSearchFsmState);
+INCLUDE_ASM(fldMainNoop);
+INCLUDE_ASM(fldEnemyTaskReleaseWithFlag);
+INCLUDE_ASM(fldMainSetVectors);
+INCLUDE_ASM(fldMainCheckWaitEnd);
+INCLUDE_ASM(fldEnemyEnterPath);
+INCLUDE_ASM(j_fldEmyBasePathRun);
+INCLUDE_ASM(fldEnemyExitPath);
+INCLUDE_ASM(j_fldEmyBasePathTrans);
+INCLUDE_ASM(fldMainClearState);
+INCLUDE_ASM(fldEnemyUpdateIcon);
+INCLUDE_ASM(fldMainIgnore);

@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/btlBossSae.h"
 
-INCLUDE_ASM(_ZN3btl7BossSaeD1Ev); // _QWORD *btl::BossSae::~BossSae(btlBossCleanupObject *)
-INCLUDE_ASM(_ZN3btl7BossSaeD0Ev); // void btl::BossSae::~BossSae(btlBossCleanupObject *)
-INCLUDE_ASM(_ZN3btl7BossSae10InitializeEP29btlBossSaeInitializeParam_tag); // void btl::BossSae::Initialize(btl::BossSae *this, btlBossSaeInitializeParam *)
-INCLUDE_ASM(_ZN3btl7BossSae23CreateFormationFilenameEP29btlBossSaeInitializeParam_tagPNS_7PackageE); // void btl::BossSae::CreateFormationFilename(btl::Boss *, btlBossSaeInitializeParam *, btl::Package *)
-INCLUDE_ASM(_ZN3btl7BossSae9SortOrderEP14btlBossSortArgP19btlBossUnitList_tag); // __int64 btl::BossSae::SortOrder(btl::BossSae *this, __int64, btlBossUnitList *)
-INCLUDE_ASM(_ZN3btl7BossSae16OnEnemyTurnStartEP23btlBossSaeTurnParam_tag); // void btl::BossSae::OnEnemyTurnStart(btl::BossSae *this, btlBossSaeTurnParam *)
-INCLUDE_ASM(_ZN3btl7BossSae13OnParticipateElPNS_6action11ParticipateE); // __int64 btl::BossSae::OnParticipate(btl::BossSae *this, __int64, btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl7BossSae9IsTurnEndEP23btlBossSaeTurnParam_tagPNS_6action11ParticipateE); // __int64 btl::BossSae::IsTurnEnd(btl::BossSae *this, btlActionWorkHeader_t *, btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl7BossSae12SelectActionElP24btlBossActionContext_tag); // datUnit **btl::BossSae::SelectAction(btl::BossSae *this, __int64, btlBossActionContext *)
-INCLUDE_ASM(_ZN3btl7BossSae9GetStatusEv); // __int64 btl::BossSae::GetStatus(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae9IsFlag823EP22btlBossUnitFlagArg_tag); // bool btl::BossSae::IsFlag823(btl::BossSae *this, btlBossUnitFlagContext *)
-INCLUDE_ASM(_ZN3btl7BossSae12OnDamageCalcEP23btlBossSaeDamageArg_tagP24btlBossSaeDamageArg2_tagPNS_6action11ParticipateE); // __int64 btl::BossSae::OnDamageCalc(btl::BossSae *this, btlBossSaeDamageInfo *, btlBossSaeDamageTargetCtx *, btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl7BossSae15ExecEventScriptEPNS_7PackageEP22btlBossSaeEventArg_tag); // __int64 btl::BossSae::ExecEventScript(btl::BossSae *this, btl::Package *, btlBossSaeEventScriptCtx *)
-INCLUDE_ASM(_ZN3btl7BossSae6OnIdleEv); // void btl::BossSae::OnIdle(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae19CreateEventCutsceneEP27btlBossSaeCutsceneParam_tag); // void btl::BossSae::CreateEventCutscene(btl::BossSae *this, btlBossSaeCutsceneParam *param)
-INCLUDE_ASM(_ZN3btl7BossSae16UpdateUnitStatusEP27btlBossSaeUnitListParam_tag); // __int64 btl::BossSae::UpdateUnitStatus(btl::BossSae *this, btlBossSaeUnitListParam *)
-INCLUDE_ASM(_ZN3btl7BossSae7IsReadyEv); // __int64 btl::BossSae::IsReady(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae9IsBlockedEv); // __int64 btl::BossSae::IsBlocked(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae8IsHiddenEv); // __int64 btl::BossSae::IsHidden(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae8IsPausedEv); // __int64 btl::BossSae::IsPaused(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae10IsFinishedEv); // __int64 btl::BossSae::IsFinished(btl::BossSae *this)
-INCLUDE_ASM(_ZN3btl7BossSae7IsAliveEv); // __int64 btl::BossSae::IsAlive(btl::BossSae *this)
+INCLUDE_ASM(_ZN3btl7BossSaeD1Ev);
+INCLUDE_ASM(_ZN3btl7BossSaeD0Ev);
+INCLUDE_ASM(_ZN3btl7BossSae10InitializeEP29btlBossSaeInitializeParam_tag);
+INCLUDE_ASM(_ZN3btl7BossSae23CreateFormationFilenameEP29btlBossSaeInitializeParam_tagPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl7BossSae9SortOrderEP14btlBossSortArgP19btlBossUnitList_tag);
+INCLUDE_ASM(_ZN3btl7BossSae16OnEnemyTurnStartEP23btlBossSaeTurnParam_tag);
+INCLUDE_ASM(_ZN3btl7BossSae13OnParticipateElPNS_6action11ParticipateE);
+INCLUDE_ASM(_ZN3btl7BossSae9IsTurnEndEP23btlBossSaeTurnParam_tagPNS_6action11ParticipateE);
+INCLUDE_ASM(_ZN3btl7BossSae12SelectActionElP24btlBossActionContext_tag);
+INCLUDE_ASM(_ZN3btl7BossSae9GetStatusEv);
+INCLUDE_ASM(_ZN3btl7BossSae9IsFlag823EP22btlBossUnitFlagArg_tag);
+INCLUDE_ASM(_ZN3btl7BossSae12OnDamageCalcEP23btlBossSaeDamageArg_tagP24btlBossSaeDamageArg2_tagPNS_6action11ParticipateE);
+INCLUDE_ASM(_ZN3btl7BossSae15ExecEventScriptEPNS_7PackageEP22btlBossSaeEventArg_tag);
+INCLUDE_ASM(_ZN3btl7BossSae6OnIdleEv);
+INCLUDE_ASM(_ZN3btl7BossSae19CreateEventCutsceneEP27btlBossSaeCutsceneParam_tag);
+INCLUDE_ASM(_ZN3btl7BossSae16UpdateUnitStatusEP27btlBossSaeUnitListParam_tag);
+INCLUDE_ASM(_ZN3btl7BossSae7IsReadyEv);
+INCLUDE_ASM(_ZN3btl7BossSae9IsBlockedEv);
+INCLUDE_ASM(_ZN3btl7BossSae8IsHiddenEv);
+INCLUDE_ASM(_ZN3btl7BossSae8IsPausedEv);
+INCLUDE_ASM(_ZN3btl7BossSae10IsFinishedEv);
+INCLUDE_ASM(_ZN3btl7BossSae7IsAliveEv);

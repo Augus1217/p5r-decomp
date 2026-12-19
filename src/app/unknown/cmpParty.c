@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/unknown/cmpParty.h"
 
-INCLUDE_ASM(cmpPartyPanelDraw); // void cmpPartyPanelDraw(fldPanelStampSlot *, _QWORD, fldPanelStampCursor *, long double, long double)
-INCLUDE_ASM(cmpPartyPanelDrawSlotFrame); // void cmpPartyPanelDrawSlotFrame(fldPanelStampSlot *, __int64, __int64, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, char, float, float, float)
-INCLUDE_ASM(cmpPartyPanelGetSlotPos); // void cmpPartyPanelGetSlotPos(float *, unsigned int, int, cmpPartyPanelSlot *, char)
-INCLUDE_ASM(cmpPartyPanelGetEffectColor); // __int64 cmpPartyPanelGetEffectColor(__int64 a1, __int64 a2)
+INCLUDE_ASM(cmpPartyPanelDraw);
+INCLUDE_ASM(cmpPartyPanelDrawSlotFrame);
+INCLUDE_ASM(cmpPartyPanelGetSlotPos);
+INCLUDE_ASM(cmpPartyPanelGetEffectColor);

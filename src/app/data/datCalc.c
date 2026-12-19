@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "app/data/datCalc.h"
 
-INCLUDE_ASM(datConvertTableAffinity); // unsigned int datConvertTableAffinity(unsigned __int16 value)
-INCLUDE_ASM(datGetAttrBit); // unsigned int datGetAttrBit(__int16 attr)
-INCLUDE_ASM(datGetBadStatusAttr); // __int16 datGetBadStatusAttr(unsigned __int16 skillID, unsigned int bad)
-INCLUDE_ASM(datGetSkillAttr); // __int16 datGetSkillAttr(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datCalcBadStatusCheck); // __int64 datCalcBadStatusCheck(datUnit *a1, unsigned int a2, unsigned int a3)
-INCLUDE_ASM(_ZN15CriMvEasyPlayer17IsNextFrameOnTimeER8CriError); // __int64 CriMvEasyPlayer::IsNextFrameOnTime(__int64 a1, __int64 a2)
-INCLUDE_ASM(datGetSkillCost); // __int64 datGetSkillCost(datUnit *, __int64, unsigned int)
-INCLUDE_ASM(datCalcStockSkillCost); // __int64 datCalcStockSkillCost(datUnit *, _QWORD, _QWORD)
-INCLUDE_ASM(datGetSkillCostType); // unsigned __int16 datGetSkillCostType(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datCheckSkillCost); // unsigned int datCheckSkillCost(datUnit *pUnit, unsigned int id)
-INCLUDE_ASM(datCalcSkillCostCheck); // __int64 datCalcSkillCostCheck(datUnit *, _QWORD, _QWORD)
-INCLUDE_ASM(datCalcHit); // __int64 datCalcHit(datUnit *, datUnit *, unsigned int, __int16, char)
-INCLUDE_ASM(datCalcAffinity); // __int64 datCalcAffinity(__int64 a1, __int64 a2)
-INCLUDE_ASM(datCalcDamage); // __int64 datCalcDamage(datUnit *, datUnit *, unsigned int, unsigned __int16, int, int)
-INCLUDE_ASM(datCalcDown); // char datCalcDown(datUnit *pEmployment, datUnit *pTarget, unsigned __int16 skillID, unsigned __int16 hit, unsigned __int16 damage, unsigned int flags)
-INCLUDE_ASM(datCalcFixedZero); // __int64 datCalcFixedZero()
-INCLUDE_ASM(datCalcSkill); // int datCalcSkill(unsigned __int16 skillID, datUnit *pEmployment, datUnit *pTarget, unsigned __int16 divide, unsigned __int16 hitType, unsigned __int16 damageType, unsigned int flags, unsigned __int8 type)
-INCLUDE_ASM(datCalcSkillScale); // float datCalcSkillScale(datCalcSkillScaleParam *, datUnit *)
-INCLUDE_ASM(datCalcSkillBadDamageDefault); // __int64 datCalcSkillBadDamageDefault(__int64 a1, datUnit *a2, datUnit *a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(datCalcSkillBadDamage); // __int64 datCalcSkillBadDamage(_QWORD, datUnit *, datUnit *, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(datCalcSkillBad); // __int64 datCalcSkillBad(__int64, datUnit *, datUnit *, unsigned int, unsigned int *)
-INCLUDE_ASM(datCalcSkillBadRecovery); // unsigned int datCalcSkillBadRecovery(unsigned __int16 skillID, datUnit *pEmployment, datUnit *pTarget, unsigned __int16 hit, unsigned __int16 damage, unsigned int flags)
-INCLUDE_ASM(datCalcSkillMoney); // int datCalcSkillMoney(unsigned __int16 skillID, datUnit *pEmployment, datUnit *pTarget, unsigned int flag)
-INCLUDE_ASM(datCalcDead); // char datCalcDead(datUnit *pUnit, int hpAdd)
-INCLUDE_ASM(datCalcDying); // char datCalcDying(datUnit *pUnit)
-INCLUDE_ASM(datCalcEndure); // __int16 datCalcEndure(datUnit *pUnit, unsigned __int16 skillID)
-INCLUDE_ASM(datCalcSkillSeries); // unsigned __int8 datCalcSkillSeries(datUnit *pUnit, unsigned __int16 skillID, unsigned __int16 damage)
-INCLUDE_ASM(datCalcFixedRatio); // float datCalcFixedRatio()
-INCLUDE_ASM(datCalcSkillCostByType); // __int64 datCalcSkillCostByType(datUnit *a1, datPersonaWork *a2, unsigned int a3)
+INCLUDE_ASM(datConvertTableAffinity);
+INCLUDE_ASM(datGetAttrBit);
+INCLUDE_ASM(datGetBadStatusAttr);
+INCLUDE_ASM(datGetSkillAttr);
+INCLUDE_ASM(datCalcBadStatusCheck);
+INCLUDE_ASM(_ZN15CriMvEasyPlayer17IsNextFrameOnTimeER8CriError);
+INCLUDE_ASM(datGetSkillCost);
+INCLUDE_ASM(datCalcStockSkillCost);
+INCLUDE_ASM(datGetSkillCostType);
+INCLUDE_ASM(datCheckSkillCost);
+INCLUDE_ASM(datCalcSkillCostCheck);
+INCLUDE_ASM(datCalcHit);
+INCLUDE_ASM(datCalcAffinity);
+INCLUDE_ASM(datCalcDamage);
+INCLUDE_ASM(datCalcDown);
+INCLUDE_ASM(datCalcFixedZero);
+INCLUDE_ASM(datCalcSkill);
+INCLUDE_ASM(datCalcSkillScale);
+INCLUDE_ASM(datCalcSkillBadDamageDefault);
+INCLUDE_ASM(datCalcSkillBadDamage);
+INCLUDE_ASM(datCalcSkillBad);
+INCLUDE_ASM(datCalcSkillBadRecovery);
+INCLUDE_ASM(datCalcSkillMoney);
+INCLUDE_ASM(datCalcDead);
+INCLUDE_ASM(datCalcDying);
+INCLUDE_ASM(datCalcEndure);
+INCLUDE_ASM(datCalcSkillSeries);
+INCLUDE_ASM(datCalcFixedRatio);
+INCLUDE_ASM(datCalcSkillCostByType);

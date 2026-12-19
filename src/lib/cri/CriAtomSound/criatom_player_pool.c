@@ -1,26 +1,26 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomSound/criatom_player_pool.h"
 
-INCLUDE_ASM(criAtomPlayerPool_Initialize); // void criAtomPlayerPool_Initialize()
-INCLUDE_ASM(criAtomPlayerPool_Finalize); // void criAtomPlayerPool_Finalize()
-INCLUDE_ASM(criAtomPlayerPool_Destroy); // void criAtomPlayerPool_Destroy(CriAtomPlayerPoolTag *)
-INCLUDE_ASM(criAtomPlayerPool_GetFirstPool); // CriAtomPlayerPoolTag *criAtomPlayerPool_GetFirstPool()
-INCLUDE_ASM(criAtomPlayerPool_CalculateWorkSize); // __int64 criAtomPlayerPool_CalculateWorkSize(int *)
-INCLUDE_ASM(criAtomPlayerPool_Create); // unsigned __int64 criAtomPlayerPool_Create(int *, __int64, int)
-INCLUDE_ASM(criAtomPlayerPool_FreeAll); // __int64 criAtomPlayerPool_FreeAll(unsigned __int64)
-INCLUDE_ASM(criAtomPlayerPool_FreePlayer); // __int64 criAtomPlayerPool_FreePlayer(unsigned __int64, unsigned int)
-INCLUDE_ASM(criAtomPlayerPool_ResetPlayer); // void criAtomPlayerPool_ResetPlayer(__int64, int)
-INCLUDE_ASM(criAtomPlayerPool_IsStopped); // int criAtomPlayerPool_IsStopped(void *)
-INCLUDE_ASM(criAtomPlayerPool_RegisterPlayer); // void criAtomPlayerPool_RegisterPlayer(CriAtomPlayerPoolTag *, CriAtomPlayerTag *)
-INCLUDE_ASM(criAtomPlayerPool_SetParams); // __int64 criAtomPlayerPool_SetParams(unsigned __int64, int, int, __int64 *)
-INCLUDE_ASM(criAtomPlayerPool_AddToList); // void criAtomPlayerPool_AddToList(CriAtomPlayerPoolTag *)
-INCLUDE_ASM(criAtomPlayerPool_RemoveFromList); // void criAtomPlayerPool_RemoveFromList(CriAtomPlayerPoolTag *)
-INCLUDE_ASM(criAtomPlayerPool_AllocatePlayer); // CriAtomPlayerPoolPlayerInfoTag *criAtomPlayerPool_AllocatePlayer(unsigned int, int, int, void *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int *, __int64, __int64)
-INCLUDE_ASM(criatomplayerpool_search_weak_player_in_group); // CriAtomPlayerPoolPlayerInfoTag *criatomplayerpool_search_weak_player_in_group(int, void *, int, unsigned int, char, void **)
-INCLUDE_ASM(criatomplayerpool_search_free_player); // CriAtomPlayerPoolPlayerInfoTag *criatomplayerpool_search_free_player(unsigned int, unsigned int, unsigned int *)
-INCLUDE_ASM(criAtomPlayerPool_MatchPlayer); // __int64 criAtomPlayerPool_MatchPlayer(_DWORD *, int, int, _DWORD *, int *)
-INCLUDE_ASM(criAtomPlayerPool_SearchPlayerByPriority); // __int64 criAtomPlayerPool_SearchPlayerByPriority(int, int, int, char, int, _DWORD *)
-INCLUDE_ASM(criAtomPlayerPool_ReleasePlayer); // __int64 criAtomPlayerPool_ReleasePlayer(__int64, unsigned int)
-INCLUDE_ASM(criAtomPlayerPool_AllocateInstrumentPlayer); // __int64 *criAtomPlayerPool_AllocateInstrumentPlayer(unsigned int, int, int, __int64, __int64, __int64)
-INCLUDE_ASM(criAtomParameter2_CreatePool); // CriAtomParameter2ObjTag *criAtomParameter2_CreatePool(int *, __int64, int)
-INCLUDE_ASM(criAtomParameter2_Terminate); // void criAtomParameter2_Terminate()
+INCLUDE_ASM(criAtomPlayerPool_Initialize);
+INCLUDE_ASM(criAtomPlayerPool_Finalize);
+INCLUDE_ASM(criAtomPlayerPool_Destroy);
+INCLUDE_ASM(criAtomPlayerPool_GetFirstPool);
+INCLUDE_ASM(criAtomPlayerPool_CalculateWorkSize);
+INCLUDE_ASM(criAtomPlayerPool_Create);
+INCLUDE_ASM(criAtomPlayerPool_FreeAll);
+INCLUDE_ASM(criAtomPlayerPool_FreePlayer);
+INCLUDE_ASM(criAtomPlayerPool_ResetPlayer);
+INCLUDE_ASM(criAtomPlayerPool_IsStopped);
+INCLUDE_ASM(criAtomPlayerPool_RegisterPlayer);
+INCLUDE_ASM(criAtomPlayerPool_SetParams);
+INCLUDE_ASM(criAtomPlayerPool_AddToList);
+INCLUDE_ASM(criAtomPlayerPool_RemoveFromList);
+INCLUDE_ASM(criAtomPlayerPool_AllocatePlayer);
+INCLUDE_ASM(criatomplayerpool_search_weak_player_in_group);
+INCLUDE_ASM(criatomplayerpool_search_free_player);
+INCLUDE_ASM(criAtomPlayerPool_MatchPlayer);
+INCLUDE_ASM(criAtomPlayerPool_SearchPlayerByPriority);
+INCLUDE_ASM(criAtomPlayerPool_ReleasePlayer);
+INCLUDE_ASM(criAtomPlayerPool_AllocateInstrumentPlayer);
+INCLUDE_ASM(criAtomParameter2_CreatePool);
+INCLUDE_ASM(criAtomParameter2_Terminate);

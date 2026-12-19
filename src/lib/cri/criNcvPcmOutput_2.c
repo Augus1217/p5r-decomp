@@ -1,40 +1,40 @@
 #include "include_asm.h"
 #include "lib/cri/criNcvPcmOutput_2.h"
 
-INCLUDE_ASM(criNcvPcmOutput_DestroyEvents); // void criNcvPcmOutput_DestroyEvents(_BYTE *this)
-INCLUDE_ASM(criNcvPcmOutput_CalcBufferBytes); // __int64 criNcvPcmOutput_CalcBufferBytes(float *)
-INCLUDE_ASM(criNcDevice_Initialize); // __int64 criNcDevice_Initialize(__int64, void *, int)
-INCLUDE_ASM(criNcDevice_Finalize); // void criNcDevice_Finalize()
-INCLUDE_ASM(criNcvPcmOutput_ProcessBuffers); // void criNcvPcmOutput_ProcessBuffers()
-INCLUDE_ASM(soundRegisterParamDefault); // __int64 soundRegisterParamDefault()
-INCLUDE_ASM(criNcvPcmOutput_Register); // __int64 *criNcvPcmOutput_Register()
-INCLUDE_ASM(criNcvPcmOutput_Start); // __int64 criNcvPcmOutput_Start(float *)
-INCLUDE_ASM(criNcvPcmOutput_SetupBuffers); // __int64 criNcvPcmOutput_SetupBuffers(float *, __int64, int)
-INCLUDE_ASM(criNcvPcmOutput_Finalize); // void criNcvPcmOutput_Finalize(__int64)
-INCLUDE_ASM(criNcvPcmOutput_Open); // __int64 criNcvPcmOutput_Open(__int64, __int64, unsigned int)
-INCLUDE_ASM(criNcvPcmOutput_Close); // __int64 criNcvPcmOutput_Close(__int64)
-INCLUDE_ASM(criNcvPcmOutput_Stop); // void criNcvPcmOutput_Stop(__int64)
-INCLUDE_ASM(criNcvPcmOutput_GetStereoPcmData); // __int64 criNcvPcmOutput_GetStereoPcmData(__int64, int, _WORD *, unsigned __int64)
-INCLUDE_ASM(criNcvPcmOutput_GetVtable); // void *criNcvPcmOutput_GetVtable()
-INCLUDE_ASM(criNcvPcmOutput_GetPcmData); // __int64 criNcvPcmOutput_GetPcmData(__int64, int, unsigned int, void **)
-INCLUDE_ASM(criNcvPcmOutput_GetAvailableBytes); // __int64 criNcvPcmOutput_GetAvailableBytes(__int64, __int64)
-INCLUDE_ASM(criNcvPcmOutput_SetBufferSize); // __int64 criNcvPcmOutput_SetBufferSize(unsigned __int64)
-INCLUDE_ASM(criNcvPcmOutput_GetAvailableSamples); // __int64 criNcvPcmOutput_GetAvailableSamples(__int64)
-INCLUDE_ASM(criNcvPcmOutput_DoNothing); // __int64 criNcvPcmOutput_DoNothing()
-INCLUDE_ASM(criNcvPcmOutput_Initialize); // __int64 criNcvPcmOutput_Initialize()
-INCLUDE_ASM(criNcvPcmOutput_Finalize_0); // __int64 criNcvPcmOutput_Finalize_0()
-INCLUDE_ASM(criNcvPcmOutput_Noop); // void criNcvPcmOutput_Noop()
-INCLUDE_ASM(criAtomPlayer_Noop); // void criAtomPlayer_Noop()
-INCLUDE_ASM(criNcvPcmOutput_CalculateWorkSize); // __int64 criNcvPcmOutput_CalculateWorkSize(__int64)
-INCLUDE_ASM(criNcvPcmOutput_CreateBuffer); // _DWORD *criNcvPcmOutput_CreateBuffer(__int64, _DWORD *, int)
-INCLUDE_ASM(criNcvPcmOutput_DestroyBuffers); // int *criNcvPcmOutput_DestroyBuffers(void *)
-INCLUDE_ASM(criNcvPcmOutput_Initialize_0); // __int64 criNcvPcmOutput_Initialize_0(__int64, int)
-INCLUDE_ASM(criNcvPcmOutput_Start_0); // __int64 criNcvPcmOutput_Start_0(unsigned __int64)
-INCLUDE_ASM(criNcvPcmOutput_Reset); // void criNcvPcmOutput_Reset(__int64)
-INCLUDE_ASM(criNcvPcmOutput_BeginDrain); // __int64 criNcvPcmOutput_BeginDrain(unsigned __int64)
-INCLUDE_ASM(criNcvPcmOutput_CheckDrain); // __int64 criNcvPcmOutput_CheckDrain(__int64)
-INCLUDE_ASM(criNcvPcmOutput_ReadPcmChunks); // __int64 criNcvPcmOutput_ReadPcmChunks(__int64, __int64)
-INCLUDE_ASM(criNcvPcmOutput_SetOutputMode); // __int64 criNcvPcmOutput_SetOutputMode(unsigned __int64, char)
-INCLUDE_ASM(criNcvPcmOutput_IsStarted); // __int64 criNcvPcmOutput_IsStarted(__int64)
-INCLUDE_ASM(criNcvPcmOutput_GetPosition); // __int64 criNcvPcmOutput_GetPosition(unsigned __int64, _QWORD *, _DWORD *)
-INCLUDE_ASM(criNcvPcmOutput_SetPosition); // __int64 criNcvPcmOutput_SetPosition(__int64, int)
+INCLUDE_ASM(criNcvPcmOutput_DestroyEvents);
+INCLUDE_ASM(criNcvPcmOutput_CalcBufferBytes);
+INCLUDE_ASM(criNcDevice_Initialize);
+INCLUDE_ASM(criNcDevice_Finalize);
+INCLUDE_ASM(criNcvPcmOutput_ProcessBuffers);
+INCLUDE_ASM(soundRegisterParamDefault);
+INCLUDE_ASM(criNcvPcmOutput_Register);
+INCLUDE_ASM(criNcvPcmOutput_Start);
+INCLUDE_ASM(criNcvPcmOutput_SetupBuffers);
+INCLUDE_ASM(criNcvPcmOutput_Finalize);
+INCLUDE_ASM(criNcvPcmOutput_Open);
+INCLUDE_ASM(criNcvPcmOutput_Close);
+INCLUDE_ASM(criNcvPcmOutput_Stop);
+INCLUDE_ASM(criNcvPcmOutput_GetStereoPcmData);
+INCLUDE_ASM(criNcvPcmOutput_GetVtable);
+INCLUDE_ASM(criNcvPcmOutput_GetPcmData);
+INCLUDE_ASM(criNcvPcmOutput_GetAvailableBytes);
+INCLUDE_ASM(criNcvPcmOutput_SetBufferSize);
+INCLUDE_ASM(criNcvPcmOutput_GetAvailableSamples);
+INCLUDE_ASM(criNcvPcmOutput_DoNothing);
+INCLUDE_ASM(criNcvPcmOutput_Initialize);
+INCLUDE_ASM(criNcvPcmOutput_Finalize_0);
+INCLUDE_ASM(criNcvPcmOutput_Noop);
+INCLUDE_ASM(criAtomPlayer_Noop);
+INCLUDE_ASM(criNcvPcmOutput_CalculateWorkSize);
+INCLUDE_ASM(criNcvPcmOutput_CreateBuffer);
+INCLUDE_ASM(criNcvPcmOutput_DestroyBuffers);
+INCLUDE_ASM(criNcvPcmOutput_Initialize_0);
+INCLUDE_ASM(criNcvPcmOutput_Start_0);
+INCLUDE_ASM(criNcvPcmOutput_Reset);
+INCLUDE_ASM(criNcvPcmOutput_BeginDrain);
+INCLUDE_ASM(criNcvPcmOutput_CheckDrain);
+INCLUDE_ASM(criNcvPcmOutput_ReadPcmChunks);
+INCLUDE_ASM(criNcvPcmOutput_SetOutputMode);
+INCLUDE_ASM(criNcvPcmOutput_IsStarted);
+INCLUDE_ASM(criNcvPcmOutput_GetPosition);
+INCLUDE_ASM(criNcvPcmOutput_SetPosition);

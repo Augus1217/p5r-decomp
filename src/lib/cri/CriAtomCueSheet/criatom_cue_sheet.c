@@ -1,47 +1,47 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomCueSheet/criatom_cue_sheet.h"
 
-INCLUDE_ASM(criAtomCueSheet_CalculateWorkSize); // int criAtomCueSheet_CalculateWorkSize(CriAtomCueSheetConfigTag *)
-INCLUDE_ASM(criAtomCueSheet_Create); // CriAtomCueSheetObjTag *criAtomCueSheet_Create(CriAtomCueSheetConfigTag *, void *, int)
-INCLUDE_ASM(criAtomExAcb_ReleaseAwbs); // void criAtomExAcb_ReleaseAwbs(void *pAcb)
-INCLUDE_ASM(criatomcuesheet_CreateTables); // _CriCbnRtv *criatomcuesheet_CreateTables(__int64, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomCueSheet_GetVersion); // __int64 criAtomCueSheet_GetVersion(__int64)
-INCLUDE_ASM(criAtomCueSheet_SetCueSheetBinaryFile); // void criAtomCueSheet_SetCueSheetBinaryFile(CriAtomCueSheetObjTag *, unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomCueSheet_Reset); // _DWORD *criAtomCueSheet_Reset(CriAtomCueSheetObjTag *this)
-INCLUDE_ASM(criAtomCueSheet_GetCueNameByIndex); // char *criAtomCueSheet_GetCueNameByIndex(CriAtomCueSheetObjTag *, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetCueNameById); // char *criAtomCueSheet_GetCueNameById(CriAtomCueSheetObjTag *, unsigned int)
-INCLUDE_ASM(criAtomCueSheet_GetCueItemIndexById); // int criAtomCueSheet_GetCueItemIndexById(CriAtomCueSheetObjTag *, unsigned int, unsigned __int16 *)
-INCLUDE_ASM(criAtomCueSheet_GetCueItemIndexByName); // int criAtomCueSheet_GetCueItemIndexByName(CriAtomCueSheetObjTag *, char *, unsigned __int16 *)
-INCLUDE_ASM(criAtomCueSheet_FindCueItemIndexById); // __int64 criAtomCueSheet_FindCueItemIndexById(void *cueSheet, __int64 cueId)
-INCLUDE_ASM(criAtomCueSheet_GetCueIndexByName); // __int64 criAtomCueSheet_GetCueIndexByName(CriAtomCueSheetObjTag *this, char *name)
-INCLUDE_ASM(criAtomCueSheet_GetLengthById); // unsigned int criAtomCueSheet_GetLengthById(CriAtomCueSheetObjTag *, unsigned int)
-INCLUDE_ASM(criAtomCueSheet_GetWaveformItem); // void criAtomCueSheet_GetWaveformItem(CriAtomCueSheetObjTag *, unsigned __int16, CriAtomTblWvfmItemTag *)
-INCLUDE_ASM(criAtomCueSheet_GetSndGenItem); // __int64 criAtomCueSheet_GetSndGenItem(__int64, unsigned __int16, unsigned __int8 *)
-INCLUDE_ASM(criAtomCueSheet_InterpolateCurve); // long double criAtomCueSheet_InterpolateCurve(unsigned int *, unsigned __int16 *, __int64, unsigned __int16, float, float)
-INCLUDE_ASM(criAtomCueSheet_GetAisacControlValue); // __int64 criAtomCueSheet_GetAisacControlValue(__int64, unsigned __int16, __int16, int, _DWORD *, float)
-INCLUDE_ASM(criAtomCueSheet_GetAisacRandomRangeValue); // float criAtomCueSheet_GetAisacRandomRangeValue(CriAtomCueSheetObjTag *, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetAisacNumGraphs); // unsigned __int16 criAtomCueSheet_GetAisacNumGraphs(CriAtomCueSheetObjTag *, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetAisacControlId); // unsigned __int16 criAtomCueSheet_GetAisacControlId(CriAtomCueSheetObjTag *, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetAisacControlValue_0); // __int64 criAtomCueSheet_GetAisacControlValue_0(CriAtomCueSheetObjTag *this, unsigned int id, unsigned __int16 index)
-INCLUDE_ASM(criAtomCueSheet_GetAisacEntry); // __int64 criAtomCueSheet_GetAisacEntry(CriAtomCueSheetObjTag *this, unsigned __int16 id, unsigned __int16 index, _WORD *value)
-INCLUDE_ASM(criAtomCueSheet_ClampCueIndex); // bool criAtomCueSheet_ClampCueIndex(CriAtomCueSheetObjTag *this, unsigned __int16 index, __int16 *out)
-INCLUDE_ASM(criAtomCueSheet_CheckAcfReferences); // __int64 criAtomCueSheet_CheckAcfReferences(CriAtomCueSheetObjTag *this)
-INCLUDE_ASM(criAtomCueSheet_LoadStreamAwbToc); // __int64 criAtomCueSheet_LoadStreamAwbToc(__int64, CriFsBinderHnObjTag *, char *, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomCueSheet_IsAwbAttached); // bool criAtomCueSheet_IsAwbAttached(__int64, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_IsHavingStreamSound); // int criAtomCueSheet_IsHavingStreamSound(CriAtomCueSheetObjTag *)
-INCLUDE_ASM(criAtomCueSheet_GetAwbHn); // __int64 criAtomCueSheet_GetAwbHn(__int64, int, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetStreamAwbHn); // __int64 criAtomCueSheet_GetStreamAwbHn(__int64, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetMemoryAwbHn); // __int64 criAtomCueSheet_GetMemoryAwbHn(void *)
-INCLUDE_ASM(criAtomCueSheet_SearchCueSheetById); // int criAtomCueSheet_SearchCueSheetById(CriAtomCueSheetObjTag *, unsigned int)
-INCLUDE_ASM(criAtomCueSheet_HasCueItemByName); // __int64 criAtomCueSheet_HasCueItemByName(CriAtomCueSheetObjTag *this, char *name)
-INCLUDE_ASM(criAtomCueSheet_GetCueInfo); // __int64 criAtomCueSheet_GetCueInfo(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomCueSheet_HasCueById); // __int64 criAtomCueSheet_HasCueById(__int64, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_SearchNextBlock); // int criAtomCueSheet_SearchNextBlock(CriAtomCueSheetObjTag *, CriAtomTblBlockSequenceItemTag *, unsigned __int16, CriAtomTblBlockItemTag *, unsigned __int16 *, unsigned __int16 *)
-INCLUDE_ASM(criAtomCueSheet_GetBlockIndexFromCue); // int criAtomCueSheet_GetBlockIndexFromCue(CriAtomCueSheetObjTag *, unsigned __int16, char *)
-INCLUDE_ASM(criAtomCueSheet_GetStringItem); // __int64 criAtomCueSheet_GetStringItem(CriAtomCueSheetObjTag *this, unsigned __int16 id)
-INCLUDE_ASM(criAtomCueSheet_GetAisacAutomodulation); // int criAtomCueSheet_GetAisacAutomodulation(CriAtomCueSheetObjTag *, unsigned __int16, CriAtomAisacAutoModulationInfoTag *)
-INCLUDE_ASM(criAtomCueSheet_GetGraphItem); // void criAtomCueSheet_GetGraphItem(__int64, unsigned __int16, __int64)
-INCLUDE_ASM(criAtomCueSheet_GetBeatSyncInfo); // __int64 criAtomCueSheet_GetBeatSyncInfo(CriAtomCueSheetObjTag *this, unsigned __int16 id, _DWORD *out)
-INCLUDE_ASM(criAtomCueSheet_GetSlotNameForStreamAwb); // __int64 criAtomCueSheet_GetSlotNameForStreamAwb(__int64, unsigned __int16)
-INCLUDE_ASM(criAtomCueSheet_GetNumAwbFileSlots); // int criAtomCueSheet_GetNumAwbFileSlots(void *)
-INCLUDE_ASM(criAtomAwb_WaitReady); // void criAtomAwb_WaitReady(CriAtomAwbTag *awb)
+INCLUDE_ASM(criAtomCueSheet_CalculateWorkSize);
+INCLUDE_ASM(criAtomCueSheet_Create);
+INCLUDE_ASM(criAtomExAcb_ReleaseAwbs);
+INCLUDE_ASM(criatomcuesheet_CreateTables);
+INCLUDE_ASM(criAtomCueSheet_GetVersion);
+INCLUDE_ASM(criAtomCueSheet_SetCueSheetBinaryFile);
+INCLUDE_ASM(criAtomCueSheet_Reset);
+INCLUDE_ASM(criAtomCueSheet_GetCueNameByIndex);
+INCLUDE_ASM(criAtomCueSheet_GetCueNameById);
+INCLUDE_ASM(criAtomCueSheet_GetCueItemIndexById);
+INCLUDE_ASM(criAtomCueSheet_GetCueItemIndexByName);
+INCLUDE_ASM(criAtomCueSheet_FindCueItemIndexById);
+INCLUDE_ASM(criAtomCueSheet_GetCueIndexByName);
+INCLUDE_ASM(criAtomCueSheet_GetLengthById);
+INCLUDE_ASM(criAtomCueSheet_GetWaveformItem);
+INCLUDE_ASM(criAtomCueSheet_GetSndGenItem);
+INCLUDE_ASM(criAtomCueSheet_InterpolateCurve);
+INCLUDE_ASM(criAtomCueSheet_GetAisacControlValue);
+INCLUDE_ASM(criAtomCueSheet_GetAisacRandomRangeValue);
+INCLUDE_ASM(criAtomCueSheet_GetAisacNumGraphs);
+INCLUDE_ASM(criAtomCueSheet_GetAisacControlId);
+INCLUDE_ASM(criAtomCueSheet_GetAisacControlValue_0);
+INCLUDE_ASM(criAtomCueSheet_GetAisacEntry);
+INCLUDE_ASM(criAtomCueSheet_ClampCueIndex);
+INCLUDE_ASM(criAtomCueSheet_CheckAcfReferences);
+INCLUDE_ASM(criAtomCueSheet_LoadStreamAwbToc);
+INCLUDE_ASM(criAtomCueSheet_IsAwbAttached);
+INCLUDE_ASM(criAtomCueSheet_IsHavingStreamSound);
+INCLUDE_ASM(criAtomCueSheet_GetAwbHn);
+INCLUDE_ASM(criAtomCueSheet_GetStreamAwbHn);
+INCLUDE_ASM(criAtomCueSheet_GetMemoryAwbHn);
+INCLUDE_ASM(criAtomCueSheet_SearchCueSheetById);
+INCLUDE_ASM(criAtomCueSheet_HasCueItemByName);
+INCLUDE_ASM(criAtomCueSheet_GetCueInfo);
+INCLUDE_ASM(criAtomCueSheet_HasCueById);
+INCLUDE_ASM(criAtomCueSheet_SearchNextBlock);
+INCLUDE_ASM(criAtomCueSheet_GetBlockIndexFromCue);
+INCLUDE_ASM(criAtomCueSheet_GetStringItem);
+INCLUDE_ASM(criAtomCueSheet_GetAisacAutomodulation);
+INCLUDE_ASM(criAtomCueSheet_GetGraphItem);
+INCLUDE_ASM(criAtomCueSheet_GetBeatSyncInfo);
+INCLUDE_ASM(criAtomCueSheet_GetSlotNameForStreamAwb);
+INCLUDE_ASM(criAtomCueSheet_GetNumAwbFileSlots);
+INCLUDE_ASM(criAtomAwb_WaitReady);

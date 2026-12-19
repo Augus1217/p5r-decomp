@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelEff.h"
 
-INCLUDE_ASM(fldPanelStampBCreate); // gfdTask *fldPanelStampBCreate(gfdTask *)
-INCLUDE_ASM(fldPanelStampBUpdate); // __int64 fldPanelStampBUpdate(gfdTask *a1)
-INCLUDE_ASM(fldPanelStampBDestroy); // __int64 fldPanelStampBDestroy(gfdTask *)
-INCLUDE_ASM(fldPanelSearchObjTimerStart); // void fldPanelSearchObjTimerStart()
-INCLUDE_ASM(fldPanelSearchObjTimerStop); // void fldPanelSearchObjTimerStop()
-INCLUDE_ASM(fldPanelCloseWindow); // void fldPanelCloseWindow()
-INCLUDE_ASM(fldPanelSearchObjStub); // __int64 fldPanelSearchObjStub()
-INCLUDE_ASM(fldPanelMmtEffDraw); // __int64 fldPanelMmtEffDraw(__int64 a1, fldPanelMmtEffDrawParam *)
-INCLUDE_ASM(fldPanelSuisenCreate); // gfdTask *fldPanelSuisenCreate(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPanelMmtEffUpdate); // __int64 fldPanelMmtEffUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldPanelSuisenDestroy); // __int64 fldPanelSuisenDestroy(gfdTask *)
-INCLUDE_ASM(fldPanelSearchObjTaskIsState1); // bool fldPanelSearchObjTaskIsState1(gfdTask *result)
-INCLUDE_ASM(fldPanelMmtEffCheckEnd); // __int64 fldPanelMmtEffCheckEnd(fldPanelMmtEffEntryArray *)
-INCLUDE_ASM(fldPanelSearchObjTaskSetFlag); // __int64 fldPanelSearchObjTaskSetFlag(gfdTask *, _QWORD)
-INCLUDE_ASM(fldTaskGetSprStatus); // __int64 fldTaskGetSprStatus(gfdTask *result)
-INCLUDE_ASM(fldPanelMmtEffReset); // __int64 fldPanelMmtEffReset(gfdTask *)
-INCLUDE_ASM(fldPanelMmtEffInitStar); // void fldPanelMmtEffInitStar(fldPanelMmtEffStarWork *)
-INCLUDE_ASM(fldPanelMmtEffSetState); // __int64 fldPanelMmtEffSetState(gfdTask *result, int a2)
-INCLUDE_ASM(fldPanelMmtEffInitSparkA); // void fldPanelMmtEffInitSparkA(fldPanelMmtEffMain *)
-INCLUDE_ASM(fldPanelMmtEffInitSparkB); // void fldPanelMmtEffInitSparkB(fldPanelMmtEffMain *)
-INCLUDE_ASM(fldPanelResetVisibleState); // void fldPanelResetVisibleState(gfdTask *task)
-INCLUDE_ASM(fldPanelTaskMarkEnd); // gfdTask *fldPanelTaskMarkEnd(gfdTask *result)
-INCLUDE_ASM(fldFreeBufferAndSelfB); // void fldFreeBufferAndSelfB(fldPanelBuffer *)
-INCLUDE_ASM(fldObjAnimSetMeshVisible); // void fldObjAnimSetMeshVisible(fldLocalListLeft *)
+INCLUDE_ASM(fldPanelStampBCreate);
+INCLUDE_ASM(fldPanelStampBUpdate);
+INCLUDE_ASM(fldPanelStampBDestroy);
+INCLUDE_ASM(fldPanelSearchObjTimerStart);
+INCLUDE_ASM(fldPanelSearchObjTimerStop);
+INCLUDE_ASM(fldPanelCloseWindow);
+INCLUDE_ASM(fldPanelSearchObjStub);
+INCLUDE_ASM(fldPanelMmtEffDraw);
+INCLUDE_ASM(fldPanelSuisenCreate);
+INCLUDE_ASM(fldPanelMmtEffUpdate);
+INCLUDE_ASM(fldPanelSuisenDestroy);
+INCLUDE_ASM(fldPanelSearchObjTaskIsState1);
+INCLUDE_ASM(fldPanelMmtEffCheckEnd);
+INCLUDE_ASM(fldPanelSearchObjTaskSetFlag);
+INCLUDE_ASM(fldTaskGetSprStatus);
+INCLUDE_ASM(fldPanelMmtEffReset);
+INCLUDE_ASM(fldPanelMmtEffInitStar);
+INCLUDE_ASM(fldPanelMmtEffSetState);
+INCLUDE_ASM(fldPanelMmtEffInitSparkA);
+INCLUDE_ASM(fldPanelMmtEffInitSparkB);
+INCLUDE_ASM(fldPanelResetVisibleState);
+INCLUDE_ASM(fldPanelTaskMarkEnd);
+INCLUDE_ASM(fldFreeBufferAndSelfB);
+INCLUDE_ASM(fldObjAnimSetMeshVisible);

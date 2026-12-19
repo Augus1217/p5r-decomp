@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelRoadmapMap.h"
 
-INCLUDE_ASM(fldPanelRoadmapDrawTextured); // void fldPanelRoadmapDrawTextured(__int64, fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapDrawFieldPanel); // void fldPanelRoadmapDrawFieldPanel(__int64, fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapDrawFull); // void fldPanelRoadmapDrawFull(__int64, fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapResetRenderState); // __int64 fldPanelRoadmapResetRenderState()
-INCLUDE_ASM(fldPanelRoadmapDrawBackground); // void fldPanelRoadmapDrawBackground(fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapDrawFadeOverlay); // void fldPanelRoadmapDrawFadeOverlay(__int64, float)
-INCLUDE_ASM(fldPanelRoadmapDraw); // void fldPanelRoadmapDraw(fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapDrawCategoryIcons); // void fldPanelRoadmapDrawCategoryIcons(__int64, __int16, fldPanelRoadmapFieldWork *, __int64, float, float, float, float)
-INCLUDE_ASM(fldPanelRoadmapDrawEmblem); // void fldPanelRoadmapDrawEmblem(fldPanelRoadmapDrawState *)
-INCLUDE_ASM(fldPanelRoadmapDrawSymbolList); // void fldPanelRoadmapDrawSymbolList(fldPanelRoadmapDrawState *, unsigned int, unsigned int, char, long double)
-INCLUDE_ASM(fldPanelRoadmapDrawRing); // __int64 fldPanelRoadmapDrawRing(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(_ZN7fldDataD1Ev); // unsigned int *fldData::~fldData(fldData *this)
-INCLUDE_ASM(_ZN7fldData6DeleteEv); // unsigned int *fldData::Delete(fldData *this)
-INCLUDE_ASM(fldInputBindingInit); // unsigned int *fldInputBindingInit(fldInputBindingSet *, fldPanelMmtMapMain *)
-INCLUDE_ASM(fldKeyhelpSlotSetPos); // __int64 fldKeyhelpSlotSetPos(__int64 a1, __int64 a2, __int64 a3, float a4, float a5)
-INCLUDE_ASM(fldKeyhelpSlotListSetPos); // float *fldKeyhelpSlotListSetPos(fldKeyhelpSlotList *, int, int, float, float)
-INCLUDE_ASM(fldNoop_2); // void fldNoop_2()
-INCLUDE_ASM(fldMmtMapCreate); // gfdTask *fldMmtMapCreate(_QWORD)
-INCLUDE_ASM(fldMmtMapUpdate); // __int64 fldMmtMapUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(fldMmtMapFree); // _UNKNOWN **fldMmtMapFree(gfdTask *)
-INCLUDE_ASM(fldMmtMapStart); // __int64 fldMmtMapStart(gfdTask *)
+INCLUDE_ASM(fldPanelRoadmapDrawTextured);
+INCLUDE_ASM(fldPanelRoadmapDrawFieldPanel);
+INCLUDE_ASM(fldPanelRoadmapDrawFull);
+INCLUDE_ASM(fldPanelRoadmapResetRenderState);
+INCLUDE_ASM(fldPanelRoadmapDrawBackground);
+INCLUDE_ASM(fldPanelRoadmapDrawFadeOverlay);
+INCLUDE_ASM(fldPanelRoadmapDraw);
+INCLUDE_ASM(fldPanelRoadmapDrawCategoryIcons);
+INCLUDE_ASM(fldPanelRoadmapDrawEmblem);
+INCLUDE_ASM(fldPanelRoadmapDrawSymbolList);
+INCLUDE_ASM(fldPanelRoadmapDrawRing);
+INCLUDE_ASM(_ZN7fldDataD1Ev);
+INCLUDE_ASM(_ZN7fldData6DeleteEv);
+INCLUDE_ASM(fldInputBindingInit);
+INCLUDE_ASM(fldKeyhelpSlotSetPos);
+INCLUDE_ASM(fldKeyhelpSlotListSetPos);
+INCLUDE_ASM(fldNoop_2);
+INCLUDE_ASM(fldMmtMapCreate);
+INCLUDE_ASM(fldMmtMapUpdate);
+INCLUDE_ASM(fldMmtMapFree);
+INCLUDE_ASM(fldMmtMapStart);

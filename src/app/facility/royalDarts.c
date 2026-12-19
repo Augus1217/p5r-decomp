@@ -1,97 +1,97 @@
 #include "include_asm.h"
 #include "app/facility/royalDarts.h"
 
-INCLUDE_ASM(subDartsRefsSet); // unsigned int *subDartsRefsSet(unsigned int **a1, __int64 *a2)
-INCLUDE_ASM(subDartsInputBind); // __int64 subDartsInputBind(fclDartsObject *)
-INCLUDE_ASM(subDartsSwitchBind); // __int64 subDartsSwitchBind(void *a1, __int64 a2)
-INCLUDE_ASM(subDartsObjectInit); // __int64 subDartsObjectInit(fclDartsObject *)
-INCLUDE_ASM(subDartsSwitchListUpdate); // __int64 subDartsSwitchListUpdate(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(subDartsViewItemsSet); // __int64 subDartsViewItemsSet(fclDartsObject *, __int64, __int64)
-INCLUDE_ASM(subDartsHandlesRelease); // void subDartsHandlesRelease(fclDartsHandleList *, int)
-INCLUDE_ASM(subDartsMainTaskUpdate); // __int64 subDartsMainTaskUpdate(gfdTask *)
-INCLUDE_ASM(subDartsRenderTaskDestroy); // __int64 subDartsRenderTaskDestroy(gfdTask *)
-INCLUDE_ASM(subDartsStartResrc); // void subDartsStartResrc(appResrcUnit *, __int64, int, int)
-INCLUDE_ASM(subDartsStart); // void subDartsStart(appResrcUnit *, int, int)
-INCLUDE_ASM(subDartsStartFinished); // __int64 subDartsStartFinished()
-INCLUDE_ASM(subDartsFinishRequest); // __int64 subDartsFinishRequest()
-INCLUDE_ASM(subDartsPlaySetup); // gfdTask *subDartsPlaySetup(int, int, int, int, int)
-INCLUDE_ASM(subDartsPlayRoundSetup); // gfdTask *subDartsPlayRoundSetup(int, int, int)
-INCLUDE_ASM(subDartsLoopCountAdd); // gfdTask *subDartsLoopCountAdd()
-INCLUDE_ASM(subDartsLoopCountGet); // gfdTask *subDartsLoopCountGet()
-INCLUDE_ASM(subDartsStateIsDone); // __int64 subDartsStateIsDone()
-INCLUDE_ASM(subDartsRoundGet); // gfdTask *subDartsRoundGet()
-INCLUDE_ASM(royalBilliardsGetState); // void royalBilliardsGetState(__int64, int)
-INCLUDE_ASM(subDartsCheckBust); // __int64 subDartsCheckBust()
-INCLUDE_ASM(subDartsCheckNpcFinish); // gfdTask *subDartsCheckNpcFinish(int a1)
-INCLUDE_ASM(subDartsSetFinishMode); // gfdTask *subDartsSetFinishMode()
-INCLUDE_ASM(royalBilliardsGetMode); // __int64 royalBilliardsGetMode()
-INCLUDE_ASM(royalBilliardsSetMode); // __int64 royalBilliardsSetMode(__int64 a1, __int64 a2)
-INCLUDE_ASM(subDartsGetChallengeHighRank); // gfdTask *subDartsGetChallengeHighRank()
-INCLUDE_ASM(_ZN15gameDartsObjectD1Ev); // unsigned int *gameDartsObject::~gameDartsObject(gameDartsObject *)
-INCLUDE_ASM(_ZN15gameDartsObject7DestroyEv); // unsigned int *gameDartsObject::Destroy(gameDartsObject *this)
-INCLUDE_ASM(_ZN15gameDartsObject7GetDataEv); // __int64 gameDartsObject::GetData(gameDartsObject *this)
-INCLUDE_ASM(subDartsModeMenuDraw); // __int64 subDartsModeMenuDraw(__int64, subDartsModeMenuView *)
-INCLUDE_ASM(dartsMainUpdateTask); // __int64 dartsMainUpdateTask(gfdTask *)
-INCLUDE_ASM(subDartsMainTaskDestroy); // _UNKNOWN **subDartsMainTaskDestroy(gfdTask *)
-INCLUDE_ASM(subDartsInitAimTrail); // void subDartsInitAimTrail(fclDartsMain *)
-INCLUDE_ASM(subDartsInitScoreUi); // void subDartsInitScoreUi(fclDartsMain *, int)
-INCLUDE_ASM(subDartsUpdateMainState); // void subDartsUpdateMainState(fclDartsMainState *, unsigned int **)
-INCLUDE_ASM(subDartsDrawMain); // __int64 subDartsDrawMain(__int64, void *)
-INCLUDE_ASM(shdDartsCameraUpdate); // void shdDartsCameraUpdate(shdDartsCameraWork *)
-INCLUDE_ASM(subTransformMultiply); // void subTransformMultiply(fldCameraMatrix *dst, fldCameraMatrix *src, fldHitResult *mat)
-INCLUDE_ASM(subDartsSelectCommentMessage); // void subDartsSelectCommentMessage(fclDartsMain *, unsigned int)
-INCLUDE_ASM(subDartsUpdateDartFlight); // void subDartsUpdateDartFlight(fclDartsMain *, float, float, float, float)
-INCLUDE_ASM(subDartsUpdateHitFlags); // void subDartsUpdateHitFlags(fclDartsMain *)
-INCLUDE_ASM(subDartsCalcDartLanding); // void subDartsCalcDartLanding(fclDartsMain *)
-INCLUDE_ASM(subDartsUpdateScoreIntro); // bool subDartsUpdateScoreIntro(fclDartsMain *)
-INCLUDE_ASM(subDartsUpdateOrbitPos); // void subDartsUpdateOrbitPos(fclDartsMain *, float, float, float)
-INCLUDE_ASM(subDartsUpdateScoreFade); // __int64 subDartsUpdateScoreFade(fclDartsMain *, int)
-INCLUDE_ASM(subDartsCalcReactionId); // __int64 subDartsCalcReactionId(fclDartsMain *)
-INCLUDE_ASM(subDartsInitAnimTable); // void subDartsInitAnimTable(fclDartsMain *)
-INCLUDE_ASM(subDartsUpdateScoreRowAlpha); // void subDartsUpdateScoreRowAlpha(fclDartsMain *)
-INCLUDE_ASM(subDartsShowCommentMessage); // __int64 subDartsShowCommentMessage(fclDartsMain *, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(subDartsCheckSegmentHit); // bool subDartsCheckSegmentHit(fclDartsBoardSegment *, fclBgRingPos *)
-INCLUDE_ASM(subDartsDrawPolygon); // __int64 subDartsDrawPolygon(fclDartsPolygonParts *, int, int)
-INCLUDE_ASM(subDartsDrawTargetCell); // __int64 subDartsDrawTargetCell(fclDartsMain *, float *, int, int)
-INCLUDE_ASM(subDartsSetRenderState); // __int64 subDartsSetRenderState()
-INCLUDE_ASM(subDartsDrawFrameShape); // void subDartsDrawFrameShape(float, float, int, unsigned __int8)
-INCLUDE_ASM(subDartsDrawRing); // void subDartsDrawRing(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(subDartsDrawCircleOutline); // __int64 subDartsDrawCircleOutline(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(subDartsDrawRect); // void subDartsDrawRect(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7)
-INCLUDE_ASM(fldDartsMembListInitInput); // unsigned int *fldDartsMembListInitInput(fldDartsMembListInput *, subDartsMembPickState *)
-INCLUDE_ASM(subDartsMembListCreateBinding); // __int64 subDartsMembListCreateBinding(fclDartsMembListContext *, __int64 a2, __int64 a3)
-INCLUDE_ASM(subDartsMembListUpdateTask); // __int64 subDartsMembListUpdateTask(gfdTask *)
-INCLUDE_ASM(subDartsAddMembTaskDestroy); // __int64 subDartsAddMembTaskDestroy(gfdTask *)
-INCLUDE_ASM(subDartsMembListStart); // void subDartsMembListStart(_QWORD, int)
-INCLUDE_ASM(subDartsMembListGetResult); // __int64 subDartsMembListGetResult()
-INCLUDE_ASM(subDartsAddMembStart); // void subDartsAddMembStart(__int64)
-INCLUDE_ASM(subDartsAddMembTaskUpdate); // __int64 subDartsAddMembTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(subDartsAddMembTaskFreeWork); // __int64 subDartsAddMembTaskFreeWork()
-INCLUDE_ASM(subDartsGetPlayerId); // __int64 subDartsGetPlayerId(__int64 a1)
-INCLUDE_ASM(royalDartsInit); // __int64 royalDartsInit(__int64 a1)
-INCLUDE_ASM(royalDartsEnd); // __int64 royalDartsEnd()
-INCLUDE_ASM(subDartsRequestRelease); // void subDartsRequestRelease()
-INCLUDE_ASM(_ZN17gameDartsMembListD1Ev); // unsigned int *gameDartsMembList::~gameDartsMembList(gameDartsMembList *)
-INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv); // unsigned int *gameDartsMembList::Destroy(gameDartsMembList *this)
-INCLUDE_ASM(_ZN17gameDartsMembList7GetDataEv); // __int64 gameDartsMembList::GetData(gameDartsMembList *this)
-INCLUDE_ASM(royalDartsUpdate); // __int64 royalDartsUpdate(gfdTask *a1)
-INCLUDE_ASM(subDartsMembListTaskDestroy); // _UNKNOWN **subDartsMembListTaskDestroy(gfdTask *)
-INCLUDE_ASM(subDartsMembListDrawParamUpdate); // void subDartsMembListDrawParamUpdate(subDartsMembListDrawParam_t *)
-INCLUDE_ASM(subDartsMembListDraw); // __int64 subDartsMembListDraw(__int64, fclDartsMembListDrawParam *)
-INCLUDE_ASM(subDartsMembEffectUpdate); // __int64 subDartsMembEffectUpdate(subDartsMembEffectWork *)
-INCLUDE_ASM(subDartsMembListDrawEntries); // void subDartsMembListDrawEntries(fclDartsMembListState *, int, float, float)
-INCLUDE_ASM(subDartsMembListGetLayout); // void subDartsMembListGetLayout(fclDartsMembListState *, int, char, fclVintageShopQuadOffset *)
-INCLUDE_ASM(subDartsMembPickRandom); // void subDartsMembPickRandom(subDartsMembPickState *, int, unsigned int)
-INCLUDE_ASM(subDartsMembIsAvailable); // __int64 subDartsMembIsAvailable(__int64 a1)
-INCLUDE_ASM(subDartsWipeStartTaskUpdate); // __int64 subDartsWipeStartTaskUpdate(gfdTask *)
-INCLUDE_ASM(subDartsIrisTaskDestroy); // __int64 subDartsIrisTaskDestroy(gfdTask *)
-INCLUDE_ASM(subDartsIrisTaskUpdate); // __int64 subDartsIrisTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(subDartsWorkFree); // __int64 subDartsWorkFree(gfdTask *)
-INCLUDE_ASM(subDartsWipeStartTaskCreate); // void subDartsWipeStartTaskCreate(int)
-INCLUDE_ASM(subDartsWipeSetMode); // gfdTask *subDartsWipeSetMode(int)
-INCLUDE_ASM(subDartsWipeFinished); // __int64 subDartsWipeFinished()
-INCLUDE_ASM(subDartsWipeRequestEnd); // gfdTask *subDartsWipeRequestEnd()
-INCLUDE_ASM(subDartsWipeIsFinished); // __int64 subDartsWipeIsFinished()
-INCLUDE_ASM(subDartsIrisDraw); // __int64 subDartsIrisDraw(__int64, subDartsIrisView *)
-INCLUDE_ASM(subTableInit); // __int64 subTableInit(fldTableSet *)
-INCLUDE_ASM(sndPtrSetClear); // __int64 sndPtrSetClear(sndPtrTableWork *pWork)
+INCLUDE_ASM(subDartsRefsSet);
+INCLUDE_ASM(subDartsInputBind);
+INCLUDE_ASM(subDartsSwitchBind);
+INCLUDE_ASM(subDartsObjectInit);
+INCLUDE_ASM(subDartsSwitchListUpdate);
+INCLUDE_ASM(subDartsViewItemsSet);
+INCLUDE_ASM(subDartsHandlesRelease);
+INCLUDE_ASM(subDartsMainTaskUpdate);
+INCLUDE_ASM(subDartsRenderTaskDestroy);
+INCLUDE_ASM(subDartsStartResrc);
+INCLUDE_ASM(subDartsStart);
+INCLUDE_ASM(subDartsStartFinished);
+INCLUDE_ASM(subDartsFinishRequest);
+INCLUDE_ASM(subDartsPlaySetup);
+INCLUDE_ASM(subDartsPlayRoundSetup);
+INCLUDE_ASM(subDartsLoopCountAdd);
+INCLUDE_ASM(subDartsLoopCountGet);
+INCLUDE_ASM(subDartsStateIsDone);
+INCLUDE_ASM(subDartsRoundGet);
+INCLUDE_ASM(royalBilliardsGetState);
+INCLUDE_ASM(subDartsCheckBust);
+INCLUDE_ASM(subDartsCheckNpcFinish);
+INCLUDE_ASM(subDartsSetFinishMode);
+INCLUDE_ASM(royalBilliardsGetMode);
+INCLUDE_ASM(royalBilliardsSetMode);
+INCLUDE_ASM(subDartsGetChallengeHighRank);
+INCLUDE_ASM(_ZN15gameDartsObjectD1Ev);
+INCLUDE_ASM(_ZN15gameDartsObject7DestroyEv);
+INCLUDE_ASM(_ZN15gameDartsObject7GetDataEv);
+INCLUDE_ASM(subDartsModeMenuDraw);
+INCLUDE_ASM(dartsMainUpdateTask);
+INCLUDE_ASM(subDartsMainTaskDestroy);
+INCLUDE_ASM(subDartsInitAimTrail);
+INCLUDE_ASM(subDartsInitScoreUi);
+INCLUDE_ASM(subDartsUpdateMainState);
+INCLUDE_ASM(subDartsDrawMain);
+INCLUDE_ASM(shdDartsCameraUpdate);
+INCLUDE_ASM(subTransformMultiply);
+INCLUDE_ASM(subDartsSelectCommentMessage);
+INCLUDE_ASM(subDartsUpdateDartFlight);
+INCLUDE_ASM(subDartsUpdateHitFlags);
+INCLUDE_ASM(subDartsCalcDartLanding);
+INCLUDE_ASM(subDartsUpdateScoreIntro);
+INCLUDE_ASM(subDartsUpdateOrbitPos);
+INCLUDE_ASM(subDartsUpdateScoreFade);
+INCLUDE_ASM(subDartsCalcReactionId);
+INCLUDE_ASM(subDartsInitAnimTable);
+INCLUDE_ASM(subDartsUpdateScoreRowAlpha);
+INCLUDE_ASM(subDartsShowCommentMessage);
+INCLUDE_ASM(subDartsCheckSegmentHit);
+INCLUDE_ASM(subDartsDrawPolygon);
+INCLUDE_ASM(subDartsDrawTargetCell);
+INCLUDE_ASM(subDartsSetRenderState);
+INCLUDE_ASM(subDartsDrawFrameShape);
+INCLUDE_ASM(subDartsDrawRing);
+INCLUDE_ASM(subDartsDrawCircleOutline);
+INCLUDE_ASM(subDartsDrawRect);
+INCLUDE_ASM(fldDartsMembListInitInput);
+INCLUDE_ASM(subDartsMembListCreateBinding);
+INCLUDE_ASM(subDartsMembListUpdateTask);
+INCLUDE_ASM(subDartsAddMembTaskDestroy);
+INCLUDE_ASM(subDartsMembListStart);
+INCLUDE_ASM(subDartsMembListGetResult);
+INCLUDE_ASM(subDartsAddMembStart);
+INCLUDE_ASM(subDartsAddMembTaskUpdate);
+INCLUDE_ASM(subDartsAddMembTaskFreeWork);
+INCLUDE_ASM(subDartsGetPlayerId);
+INCLUDE_ASM(royalDartsInit);
+INCLUDE_ASM(royalDartsEnd);
+INCLUDE_ASM(subDartsRequestRelease);
+INCLUDE_ASM(_ZN17gameDartsMembListD1Ev);
+INCLUDE_ASM(_ZN17gameDartsMembList7DestroyEv);
+INCLUDE_ASM(_ZN17gameDartsMembList7GetDataEv);
+INCLUDE_ASM(royalDartsUpdate);
+INCLUDE_ASM(subDartsMembListTaskDestroy);
+INCLUDE_ASM(subDartsMembListDrawParamUpdate);
+INCLUDE_ASM(subDartsMembListDraw);
+INCLUDE_ASM(subDartsMembEffectUpdate);
+INCLUDE_ASM(subDartsMembListDrawEntries);
+INCLUDE_ASM(subDartsMembListGetLayout);
+INCLUDE_ASM(subDartsMembPickRandom);
+INCLUDE_ASM(subDartsMembIsAvailable);
+INCLUDE_ASM(subDartsWipeStartTaskUpdate);
+INCLUDE_ASM(subDartsIrisTaskDestroy);
+INCLUDE_ASM(subDartsIrisTaskUpdate);
+INCLUDE_ASM(subDartsWorkFree);
+INCLUDE_ASM(subDartsWipeStartTaskCreate);
+INCLUDE_ASM(subDartsWipeSetMode);
+INCLUDE_ASM(subDartsWipeFinished);
+INCLUDE_ASM(subDartsWipeRequestEnd);
+INCLUDE_ASM(subDartsWipeIsFinished);
+INCLUDE_ASM(subDartsIrisDraw);
+INCLUDE_ASM(subTableInit);
+INCLUDE_ASM(sndPtrSetClear);

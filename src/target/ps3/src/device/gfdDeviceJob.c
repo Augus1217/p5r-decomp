@@ -1,15 +1,15 @@
 #include "include_asm.h"
 #include "target/ps3/src/device/gfdDeviceJob.h"
 
-INCLUDE_ASM(gfdJobQueueRunOne); // __int64 gfdJobQueueRunOne(gfdJobQueue *)
-INCLUDE_ASM(gfdJobQueueRunOneById); // __int64 gfdJobQueueRunOneById(__int64 a1)
-INCLUDE_ASM(gfdJobQueueInitialize); // __int64 gfdJobQueueInitialize()
-INCLUDE_ASM(gfdJobQueueCreate); // gfdJobQueueCtx *gfdJobQueueCreate(const char *a1, unsigned int a2, int a3, _DWORD *a4)
-INCLUDE_ASM(gfdNavGenerateShutdownTask); // void gfdNavGenerateShutdownTask(gfdTask *id)
-INCLUDE_ASM(gfdDeviceJobSyncPort); // void gfdDeviceJobSyncPort(int)
-INCLUDE_ASM(gfdDeviceJobSyncPortAll); // __int64 gfdDeviceJobSyncPortAll()
-INCLUDE_ASM(gfdDeviceJobFlush); // void gfdDeviceJobFlush()
-INCLUDE_ASM(gfdDeviceJobSubmit); // void gfdDeviceJobSubmit(__int64, _QWORD *)
-INCLUDE_ASM(gfdJobQueueWaitJob); // __int64 gfdJobQueueWaitJob(gfdJobQueueCore *, gfdJobHandle *)
-INCLUDE_ASM(gfdDeviceEffectGetVertexIndexBuffer); // __int64 gfdDeviceEffectGetVertexIndexBuffer(__int64, gfdEffectRenderJob *)
-INCLUDE_ASM(gfdJobQueueThreadMain); // __int64 gfdJobQueueThreadMain(utlDecodeJob *)
+INCLUDE_ASM(gfdJobQueueRunOne);
+INCLUDE_ASM(gfdJobQueueRunOneById);
+INCLUDE_ASM(gfdJobQueueInitialize);
+INCLUDE_ASM(gfdJobQueueCreate);
+INCLUDE_ASM(gfdNavGenerateShutdownTask);
+INCLUDE_ASM(gfdDeviceJobSyncPort);
+INCLUDE_ASM(gfdDeviceJobSyncPortAll);
+INCLUDE_ASM(gfdDeviceJobFlush);
+INCLUDE_ASM(gfdDeviceJobSubmit);
+INCLUDE_ASM(gfdJobQueueWaitJob);
+INCLUDE_ASM(gfdDeviceEffectGetVertexIndexBuffer);
+INCLUDE_ASM(gfdJobQueueThreadMain);

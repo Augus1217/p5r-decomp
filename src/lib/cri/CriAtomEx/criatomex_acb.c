@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomEx/criatomex_acb.h"
 
-INCLUDE_ASM(criAtomExAcb_ReleaseUnused); // void criAtomExAcb_ReleaseUnused()
-INCLUDE_ASM(criAtomExAcb_CalculateWorkSizeForLoadAcbFile); // __int64 criAtomExAcb_CalculateWorkSizeForLoadAcbFile(CriFsBinderHnObjTag *, char *, __int64, __int64)
-INCLUDE_ASM(criAtomExAcb_CalculateWorkSizeForLoadAcbData); // __int64 criAtomExAcb_CalculateWorkSizeForLoadAcbData(__int64, __int64, __int64, char *)
-INCLUDE_ASM(criatomexacb_LoadAcbFile); // CriAtomExAcbTag *criatomexacb_LoadAcbFile(CriFsBinderHnObjTag *, char *, CriFsBinderHnObjTag *, char *, void *, int)
-INCLUDE_ASM(criAtomExAcb_LoadAcbDataThunk); // __int64 criAtomExAcb_LoadAcbDataThunk()
-INCLUDE_ASM(criatomexacb_load_acb_data); // CriAtomExAcbTag *criatomexacb_load_acb_data(void *, int, CriFsBinderHnObjTag *, char *, void *, int)
-INCLUDE_ASM(criAtomExAcb_Release); // __int64 criAtomExAcb_Release(__int64 a1)
-INCLUDE_ASM(criAtomExAcb_GetOnMemoryAwbHandle); // CriAtomAwbTag *criAtomExAcb_GetOnMemoryAwbHandle(CriAtomExAcbTag *)
-INCLUDE_ASM(criAtomExAcb_SetAwbStorage); // __int64 criAtomExAcb_SetAwbStorage(unsigned __int64, __int64)
-INCLUDE_ASM(criAtomExAcb_AddToList); // void criAtomExAcb_AddToList(__int64)
-INCLUDE_ASM(criAtomExAcb_ReleaseAll); // void criAtomExAcb_ReleaseAll()
-INCLUDE_ASM(criAtomExAcb_IsReleasable); // bool criAtomExAcb_IsReleasable(void **)
-INCLUDE_ASM(criAtomExAcb_IsIdle); // __int64 criAtomExAcb_IsIdle(void **)
-INCLUDE_ASM(criAtomExAcb_GetCueSheet); // CriAtomCueSheetObjTag *criAtomExAcb_GetCueSheet(CriAtomExAcbTag *)
-INCLUDE_ASM(criAtomEx_SearchCueSheetByCueId); // __int64 criAtomEx_SearchCueSheetByCueId(unsigned __int64, unsigned int)
-INCLUDE_ASM(criAtomExAcb_FindAcbByCueId); // __int64 criAtomExAcb_FindAcbByCueId(unsigned int)
-INCLUDE_ASM(criAtomExAcb_FindAcbByCueName); // __int64 criAtomExAcb_FindAcbByCueName(__int64)
-INCLUDE_ASM(criAtomExAcb_FindAcbByName); // CriAtomExAcbTag *criAtomExAcb_FindAcbByName(char *)
-INCLUDE_ASM(criAtomExAcb_GetName); // char *criAtomExAcb_GetName(CriAtomExAcbTag *)
-INCLUDE_ASM(criAtomExAcb_GetCueIndexById); // int criAtomExAcb_GetCueIndexById(CriAtomExAcbTag *, int)
-INCLUDE_ASM(criAtomExAcb_GetCueIndexByName); // int criAtomExAcb_GetCueIndexByName(CriAtomExAcbTag *, char *)
-INCLUDE_ASM(criAtomExAcb_GetLengthById); // __int64 criAtomExAcb_GetLengthById(CriAtomExAcbTag *, int)
-INCLUDE_ASM(criAtomExAcb_ReadFileSync); // __int64 criAtomExAcb_ReadFileSync(CriFsBinderHnObjTag *binder, char *path, void *buffer, int size)
-INCLUDE_ASM(criAtomExAcb_GetCueInfoById); // int criAtomExAcb_GetCueInfoById(CriAtomExAcbTag *, int, CriAtomExCueInfoTag *)
-INCLUDE_ASM(criAtomExAcb_HasCueById); // __int64 criAtomExAcb_HasCueById(__int64)
-INCLUDE_ASM(criAtomAwb_GenerateKeyTable); // __int64 criAtomAwb_GenerateKeyTable(__int64, _BYTE *)
-INCLUDE_ASM(criAtomExAcb_RemoveFromList); // __int64 criAtomExAcb_RemoveFromList(unsigned __int64)
-INCLUDE_ASM(criAtomEx_CalculateDelayBufferSize); // __int64 criAtomEx_CalculateDelayBufferSize()
-INCLUDE_ASM(criAtom_Initialize); // void *criAtom_Initialize(void *heap, int heapSize)
+INCLUDE_ASM(criAtomExAcb_ReleaseUnused);
+INCLUDE_ASM(criAtomExAcb_CalculateWorkSizeForLoadAcbFile);
+INCLUDE_ASM(criAtomExAcb_CalculateWorkSizeForLoadAcbData);
+INCLUDE_ASM(criatomexacb_LoadAcbFile);
+INCLUDE_ASM(criAtomExAcb_LoadAcbDataThunk);
+INCLUDE_ASM(criatomexacb_load_acb_data);
+INCLUDE_ASM(criAtomExAcb_Release);
+INCLUDE_ASM(criAtomExAcb_GetOnMemoryAwbHandle);
+INCLUDE_ASM(criAtomExAcb_SetAwbStorage);
+INCLUDE_ASM(criAtomExAcb_AddToList);
+INCLUDE_ASM(criAtomExAcb_ReleaseAll);
+INCLUDE_ASM(criAtomExAcb_IsReleasable);
+INCLUDE_ASM(criAtomExAcb_IsIdle);
+INCLUDE_ASM(criAtomExAcb_GetCueSheet);
+INCLUDE_ASM(criAtomEx_SearchCueSheetByCueId);
+INCLUDE_ASM(criAtomExAcb_FindAcbByCueId);
+INCLUDE_ASM(criAtomExAcb_FindAcbByCueName);
+INCLUDE_ASM(criAtomExAcb_FindAcbByName);
+INCLUDE_ASM(criAtomExAcb_GetName);
+INCLUDE_ASM(criAtomExAcb_GetCueIndexById);
+INCLUDE_ASM(criAtomExAcb_GetCueIndexByName);
+INCLUDE_ASM(criAtomExAcb_GetLengthById);
+INCLUDE_ASM(criAtomExAcb_ReadFileSync);
+INCLUDE_ASM(criAtomExAcb_GetCueInfoById);
+INCLUDE_ASM(criAtomExAcb_HasCueById);
+INCLUDE_ASM(criAtomAwb_GenerateKeyTable);
+INCLUDE_ASM(criAtomExAcb_RemoveFromList);
+INCLUDE_ASM(criAtomEx_CalculateDelayBufferSize);
+INCLUDE_ASM(criAtom_Initialize);

@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "app/mission/msnWindow.h"
 
-INCLUDE_ASM(msnWindowTaskStart); // __int64 msnWindowTaskStart(gfdTask *, int, int)
-INCLUDE_ASM(msnWindowTaskUpdate); // __int64 msnWindowTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(msnWindowTaskExit); // _UNKNOWN **msnWindowTaskExit(gfdTask *)
-INCLUDE_ASM(msnWindowTaskCheckExist); // __int64 msnWindowTaskCheckExist()
-INCLUDE_ASM(_ZN14gameProcOptionD1Ev); // unsigned int *gameProcOption::~gameProcOption(gameProcOption *)
-INCLUDE_ASM(_ZN14gameProcOptionD0Ev); // __int64 gameProcOption::~gameProcOption(gameProcOption *)
-INCLUDE_ASM(_ZN14gameProcOption7GetInfoEv); // __int64 gameProcOption::GetInfo(gameProcOption *this)
-INCLUDE_ASM(msnWindowTaskDraw); // __int64 msnWindowTaskDraw(__int64, msnWindowDraw *)
-INCLUDE_ASM(msnWindowDrawBackground); // double msnWindowDrawBackground(__int64 a1, float a2, float a3)
-INCLUDE_ASM(msnWindowDrawNameFrame); // void msnWindowDrawNameFrame(int, msnWindowDrawWork *, float)
-INCLUDE_ASM(msnWindowDrawIcon); // float msnWindowDrawIcon(msnWindowDrawWork *, float, float)
-INCLUDE_ASM(mypAwardAnnounceStart); // __int64 mypAwardAnnounceStart()
-INCLUDE_ASM(mypAwardScheduleUpdate); // __int64 mypAwardScheduleUpdate()
-INCLUDE_ASM(fldOptionUpdateUnlockFlags); // __int64 fldOptionUpdateUnlockFlags()
-INCLUDE_ASM(royalMypalaceInfoUpdate); // __int64 royalMypalaceInfoUpdate(gfdTask *, float)
-INCLUDE_ASM(subAwardAnnounceTaskExit); // __int64 subAwardAnnounceTaskExit(gfdTask *)
-INCLUDE_ASM(subAwardAnnounceCheckExist); // gfdTask *subAwardAnnounceCheckExist(void)
-INCLUDE_ASM(subAwardAnnounceSetPause); // void subAwardAnnounceSetPause()
-INCLUDE_ASM(mypAwardAnnounceStop); // __int64 mypAwardAnnounceStop()
-INCLUDE_ASM(subMypCheckIdNotListed); // __int64 subMypCheckIdNotListed(__int64 a1)
-INCLUDE_ASM(subAwardAnnounceDraw); // void subAwardAnnounceDraw(__int64, subAwardAnnounceView *)
-INCLUDE_ASM(subSetPausedFlag); // __int64 subSetPausedFlag()
-INCLUDE_ASM(subMarkTaskDone); // __int64 subMarkTaskDone()
-INCLUDE_ASM(awardAddProgress); // void awardAddProgress(unsigned int, unsigned int)
-INCLUDE_ASM(scrCommand_AWARD_REQUEST); // __int64 scrCommand_AWARD_REQUEST()
-INCLUDE_ASM(subMypalaceAwardInfoUpdateTask); // __int64 subMypalaceAwardInfoUpdateTask(gfdTask *, float)
-INCLUDE_ASM(subAwardGetTaskDestroy); // __int64 subAwardGetTaskDestroy(gfdTask *)
-INCLUDE_ASM(subAwardGetDraw); // void subAwardGetDraw(__int64, subAwardGetView *)
-INCLUDE_ASM(subAwardViewerMouseWorkInit); // unsigned int *subAwardViewerMouseWorkInit(fclAwardViewerMouseWork *)
+INCLUDE_ASM(msnWindowTaskStart);
+INCLUDE_ASM(msnWindowTaskUpdate);
+INCLUDE_ASM(msnWindowTaskExit);
+INCLUDE_ASM(msnWindowTaskCheckExist);
+INCLUDE_ASM(_ZN14gameProcOptionD1Ev);
+INCLUDE_ASM(_ZN14gameProcOptionD0Ev);
+INCLUDE_ASM(_ZN14gameProcOption7GetInfoEv);
+INCLUDE_ASM(msnWindowTaskDraw);
+INCLUDE_ASM(msnWindowDrawBackground);
+INCLUDE_ASM(msnWindowDrawNameFrame);
+INCLUDE_ASM(msnWindowDrawIcon);
+INCLUDE_ASM(mypAwardAnnounceStart);
+INCLUDE_ASM(mypAwardScheduleUpdate);
+INCLUDE_ASM(fldOptionUpdateUnlockFlags);
+INCLUDE_ASM(royalMypalaceInfoUpdate);
+INCLUDE_ASM(subAwardAnnounceTaskExit);
+INCLUDE_ASM(subAwardAnnounceCheckExist);
+INCLUDE_ASM(subAwardAnnounceSetPause);
+INCLUDE_ASM(mypAwardAnnounceStop);
+INCLUDE_ASM(subMypCheckIdNotListed);
+INCLUDE_ASM(subAwardAnnounceDraw);
+INCLUDE_ASM(subSetPausedFlag);
+INCLUDE_ASM(subMarkTaskDone);
+INCLUDE_ASM(awardAddProgress);
+INCLUDE_ASM(scrCommand_AWARD_REQUEST);
+INCLUDE_ASM(subMypalaceAwardInfoUpdateTask);
+INCLUDE_ASM(subAwardGetTaskDestroy);
+INCLUDE_ASM(subAwardGetDraw);
+INCLUDE_ASM(subAwardViewerMouseWorkInit);

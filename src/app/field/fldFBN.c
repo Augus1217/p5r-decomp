@@ -1,30 +1,30 @@
 #include "include_asm.h"
 #include "app/field/fldFBN.h"
 
-INCLUDE_ASM(fldFbnMakeFileName); // __int64 fldFbnMakeFileName(char *buf, unsigned __int16 mapNo, unsigned __int16 areaNo, int subNo)
-INCLUDE_ASM(appResrcFormatKfEventPath); // int appResrcFormatKfEventPath(char *pPath, unsigned __int16 fieldId, unsigned __int16 eventId, unsigned __int16 eventNo)
-INCLUDE_ASM(fldFbnGetDungeonPartsFileName); // void fldFbnGetDungeonPartsFileName(char *pFileName, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldFdsGetFileName); // void fldFdsGetFileName(char *pFileName, unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(appResrcExternAnimParse); // int *appResrcExternAnimParse(const void *pData, int size)
-INCLUDE_ASM(appResrcNpcDataParse); // __int64 *appResrcNpcDataParse(_DWORD *a1, int a2)
-INCLUDE_ASM(appResrcMotionListParse); // int *appResrcMotionListParse(const void *pData, int size)
-INCLUDE_ASM(appResrcMotionListParse2); // int *appResrcMotionListParse2(const void *pData, int size)
-INCLUDE_ASM(fldFbnLoadPosData); // void *fldFbnLoadPosData(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadEnemySpawn); // __int64 *fldFbnLoadEnemySpawn(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnGetMaskData); // fldMaskData_t *fldFbnGetMaskData(fldFbnMaskHeader *, int dataSize)
-INCLUDE_ASM(fldFbnLoadHitData); // gfdMemAllocCore_ret_t *fldFbnLoadHitData(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadTableA); // __int64 *fldFbnLoadTableA(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadTableB); // __int64 *fldFbnLoadTableB(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadNaviTable); // __int64 *fldFbnLoadNaviTable(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadTableC); // __int64 *fldFbnLoadTableC(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnGetEnmyPathData); // gfdMemAllocCore_ret_t *fldFbnGetEnmyPathData(fldFbnFile *, int)
-INCLUDE_ASM(fldFbnGetNpcData); // gfdMemAllocCore_ret_t *fldFbnGetNpcData(fldFbnFile *, int)
-INCLUDE_ASM(fldFbnGetStealsObjectData); // __int64 *fldFbnGetStealsObjectData(fldFbnFile *, int)
-INCLUDE_ASM(fldFbnGetStealsData); // __int64 *fldFbnGetStealsData(fldFbnFile *, int)
-INCLUDE_ASM(fldFbnGetLightPathData); // gfdMemAllocCore_ret_t *fldFbnGetLightPathData(fldFbnFile *, int)
-INCLUDE_ASM(fldFbnLoadObjectTable); // __int64 *fldFbnLoadObjectTable(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnLoadLightPath); // __int64 *fldFbnLoadLightPath(_DWORD *a1, int a2)
-INCLUDE_ASM(fldFbnGetPosList); // fldFbnPos *fldFbnGetPosList(unsigned int *pBuf, int size)
-INCLUDE_ASM(fldFbnGetHitList); // float fldFbnGetHitList(unsigned int *pBuf, int size)
-INCLUDE_ASM(fldFbnCloneData); // fldMaskData_t *fldFbnCloneData(fldMaskData_t *a1, int a2)
-INCLUDE_ASM(fldFbnRemovePickupData); // void fldFbnRemovePickupData(__int64 a1, __int64 a2)
+INCLUDE_ASM(fldFbnMakeFileName);
+INCLUDE_ASM(appResrcFormatKfEventPath);
+INCLUDE_ASM(fldFbnGetDungeonPartsFileName);
+INCLUDE_ASM(fldFdsGetFileName);
+INCLUDE_ASM(appResrcExternAnimParse);
+INCLUDE_ASM(appResrcNpcDataParse);
+INCLUDE_ASM(appResrcMotionListParse);
+INCLUDE_ASM(appResrcMotionListParse2);
+INCLUDE_ASM(fldFbnLoadPosData);
+INCLUDE_ASM(fldFbnLoadEnemySpawn);
+INCLUDE_ASM(fldFbnGetMaskData);
+INCLUDE_ASM(fldFbnLoadHitData);
+INCLUDE_ASM(fldFbnLoadTableA);
+INCLUDE_ASM(fldFbnLoadTableB);
+INCLUDE_ASM(fldFbnLoadNaviTable);
+INCLUDE_ASM(fldFbnLoadTableC);
+INCLUDE_ASM(fldFbnGetEnmyPathData);
+INCLUDE_ASM(fldFbnGetNpcData);
+INCLUDE_ASM(fldFbnGetStealsObjectData);
+INCLUDE_ASM(fldFbnGetStealsData);
+INCLUDE_ASM(fldFbnGetLightPathData);
+INCLUDE_ASM(fldFbnLoadObjectTable);
+INCLUDE_ASM(fldFbnLoadLightPath);
+INCLUDE_ASM(fldFbnGetPosList);
+INCLUDE_ASM(fldFbnGetHitList);
+INCLUDE_ASM(fldFbnCloneData);
+INCLUDE_ASM(fldFbnRemovePickupData);

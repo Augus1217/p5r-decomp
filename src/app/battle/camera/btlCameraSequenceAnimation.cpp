@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/battle/camera/btlCameraSequenceAnimation.h"
 
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationC1EPK27datCameraAnimationTable_tagi); // void btl::CameraSequenceAnimation::CameraSequenceAnimation(btl::CameraSequenceAnimation *this, datCameraAnimationTable *a_pAnimTable, int a_sequenceNum)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEE7NewItemEv); // btlCurveCursor *gfw::PointerList<gfw::SmartPointer<btl::CameraAnimation>>::NewItem(btlCurveCursor *result)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation6UpdateEf); // bool btl::CameraSequenceAnimation::Update(btlCameraSequenceAnimationUpdateView *, long double)
-INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEf); // int btl::CameraSequenceAnimation::GetCurrentCamaraIndex(btl::CameraSequenceAnimation *this, float a_timeRate)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpXEv); // __int64 btl::CameraSequenceAnimation::GetLerpX(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpYEv); // __int64 btl::CameraSequenceAnimation::GetLerpY(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpZEv); // __int64 btl::CameraSequenceAnimation::GetLerpZ(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpWEv); // __int64 btl::CameraSequenceAnimation::GetLerpW(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEv); // int btl::CameraSequenceAnimation::GetCurrentCamaraIndex(btl::CameraSequenceAnimation *this)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation11GetDurationEv); // long double btl::CameraSequenceAnimation::GetDuration(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation18GetPartialDurationEi); // long double btl::CameraSequenceAnimation::GetPartialDuration(btl::CameraSequenceAnimation *, int)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationD1Ev); // void btl::CameraSequenceAnimation::~CameraSequenceAnimation(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationD0Ev); // void btl::CameraSequenceAnimation::~CameraSequenceAnimation(btl::CameraSequenceAnimation *)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation10IsFinishedEv); // bool btl::CameraSequenceAnimation::IsFinished(btl::CameraSequenceAnimation *this)
-INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation10GetElapsedEv); // float btl::CameraSequenceAnimation::GetElapsed(btl::CameraSequenceAnimation *this)
-INCLUDE_ASM(_ZN14btlGuiTalkListD1Ev); // void btlGuiTalkList::~btlGuiTalkList(btlGuiTalkList *)
-INCLUDE_ASM(_ZN14btlGuiTalkListD0Ev); // void btlGuiTalkList::~btlGuiTalkList(btlGuiTalkList *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEED1Ev); // __int64 gfw::PointerList<gfw::SmartPointer<btl::CameraAnimation>>::~PointerList(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag); // void btlGuiTalkList::DeleteList(btlGuiTalkList *this, btlGuiTalkList_t *a2)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl7GuiTalkEED0Ev); // void gfw::SmartPointer<btl::GuiTalk>::~SmartPointer(gfw::SmartPointer_btl::GuiTalk_ *)
-INCLUDE_ASM(btlCameraNodeAssign); // void btlCameraNodeAssign(btlSmartPointerNode *, btlSmartPointerNode *)
-INCLUDE_ASM(_ZN3btl6camera7Usually22CalculateFormationViewEPNS_7PackageEf); // __int64 btl::camera::Usually::CalculateFormationView(btl::camera::Usually *, btl::Package *, long double)
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationC1EPK27datCameraAnimationTable_tagi);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEE7NewItemEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation6UpdateEf);
+INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEf);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpXEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpYEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpZEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation8GetLerpWEv);
+INCLUDE_ASM(_ZNK3btl23CameraSequenceAnimation21GetCurrentCamaraIndexEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation11GetDurationEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation18GetPartialDurationEi);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationD1Ev);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimationD0Ev);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation10IsFinishedEv);
+INCLUDE_ASM(_ZN3btl23CameraSequenceAnimation10GetElapsedEv);
+INCLUDE_ASM(_ZN14btlGuiTalkListD1Ev);
+INCLUDE_ASM(_ZN14btlGuiTalkListD0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl15CameraAnimationEEEED1Ev);
+INCLUDE_ASM(_ZN14btlGuiTalkList10DeleteListEP18btlGuiTalkList_tag);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl7GuiTalkEED0Ev);
+INCLUDE_ASM(btlCameraNodeAssign);
+INCLUDE_ASM(_ZN3btl6camera7Usually22CalculateFormationViewEPNS_7PackageEf);

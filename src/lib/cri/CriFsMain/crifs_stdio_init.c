@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/cri/CriFsMain/crifs_stdio_init.h"
 
-INCLUDE_ASM(criFsStdio_CalculateWorkSize); // int criFsStdio_CalculateWorkSize(int, int *)
-INCLUDE_ASM(criFsStdio_Initialize); // int criFsStdio_Initialize(int, void *, int)
-INCLUDE_ASM(criFsStdio_Finalize); // int criFsStdio_Finalize()
-INCLUDE_ASM(criFsStdio_DestroyAll); // int *criFsStdio_DestroyAll()
-INCLUDE_ASM(criFsStdio_Destroy); // void criFsStdio_Destroy(__int64, __int64)
-INCLUDE_ASM(_ZN2nn4init19InitializeAllocatorEPvm); // _QWORD nn::init::InitializeAllocator(void *, unsigned __int64)
-INCLUDE_ASM(malloc); // void *malloc(unsigned __int64)
-INCLUDE_ASM(free); // void free(void *)
-INCLUDE_ASM(calloc); // void *calloc(unsigned __int64, unsigned __int64)
-INCLUDE_ASM(realloc); // void *realloc(void *, unsigned __int64)
-INCLUDE_ASM(aligned_alloc); // void *aligned_alloc(unsigned __int64, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3gfx10BufferInfo10SetDefaultEv); // _QWORD nn::gfx::BufferInfo::SetDefault(nn::gfx::BufferInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx21BufferTextureViewInfo10SetDefaultEv); // _QWORD nn::gfx::BufferTextureViewInfo::SetDefault(nn::gfx::BufferTextureViewInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx17CommandBufferInfo10SetDefaultEv); // _QWORD nn::gfx::CommandBufferInfo::SetDefault(nn::gfx::CommandBufferInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx18DescriptorPoolInfo10SetDefaultEv); // _QWORD nn::gfx::DescriptorPoolInfo::SetDefault(nn::gfx::DescriptorPoolInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx10DeviceInfo10SetDefaultEv); // _QWORD nn::gfx::DeviceInfo::SetDefault(nn::gfx::DeviceInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx14MemoryPoolInfo10SetDefaultEv); // _QWORD nn::gfx::MemoryPoolInfo::SetDefault(nn::gfx::MemoryPoolInfo *this)
-INCLUDE_ASM(_ZN2nn3gfx13ResShaderFile7ResCastEPv); // _QWORD nn::gfx::ResShaderFile::ResCast(nn::gfx::ResShaderFile *this, void *)
-INCLUDE_ASM(_ZN2nn3gfx11SamplerInfo10SetDefaultEv); // _QWORD nn::gfx::SamplerInfo::SetDefault(nn::gfx::SamplerInfo *this)
+INCLUDE_ASM(criFsStdio_CalculateWorkSize);
+INCLUDE_ASM(criFsStdio_Initialize);
+INCLUDE_ASM(criFsStdio_Finalize);
+INCLUDE_ASM(criFsStdio_DestroyAll);
+INCLUDE_ASM(criFsStdio_Destroy);
+INCLUDE_ASM(_ZN2nn4init19InitializeAllocatorEPvm);
+INCLUDE_ASM(malloc);
+INCLUDE_ASM(free);
+INCLUDE_ASM(calloc);
+INCLUDE_ASM(realloc);
+INCLUDE_ASM(aligned_alloc);
+INCLUDE_ASM(_ZN2nn3gfx10BufferInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx21BufferTextureViewInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx17CommandBufferInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx18DescriptorPoolInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx10DeviceInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx14MemoryPoolInfo10SetDefaultEv);
+INCLUDE_ASM(_ZN2nn3gfx13ResShaderFile7ResCastEPv);
+INCLUDE_ASM(_ZN2nn3gfx11SamplerInfo10SetDefaultEv);

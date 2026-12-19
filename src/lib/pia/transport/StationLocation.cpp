@@ -1,54 +1,54 @@
 #include "include_asm.h"
 #include "lib/pia/transport/StationLocation.h"
 
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation16GetPublicAddressEv); // __int64 nn::pia::transport::StationLocation::GetPublicAddress(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17GetPrivateAddressEv); // __int64 nn::pia::transport::StationLocation::GetPrivateAddress(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17GetStationAddressEv); // void __usercall nn::pia::transport::StationLocation::GetStationAddress(void *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation13GetNatMappingEv); // __int64 nn::pia::transport::StationLocation::GetNatMapping(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation15GetNatFilteringEv); // __int64 nn::pia::transport::StationLocation::GetNatFiltering(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation10GetNatTypeEv); // __int64 nn::pia::transport::StationLocation::GetNatType(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation14GetPrincipalIdEv); // __int64 nn::pia::transport::StationLocation::GetPrincipalId(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation15GetConnectionIdEv); // __int64 nn::pia::transport::StationLocation::GetConnectionId(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation22GetServiceConnectionIdEv); // __int64 nn::pia::transport::StationLocation::GetServiceConnectionId(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation14GetNatTypeFlagEv); // __int64 nn::pia::transport::StationLocation::GetNatTypeFlag(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation5IsEdmEv); // __int64 nn::pia::transport::StationLocation::IsEdm(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation5IsEimEv); // __int64 nn::pia::transport::StationLocation::IsEim(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation11IsBehindNatEv); // __int64 nn::pia::transport::StationLocation::IsBehindNat(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation8IsPublicEv); // __int64 nn::pia::transport::StationLocation::IsPublic(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation8IsGlobalEv); // __int64 nn::pia::transport::StationLocation::IsGlobal(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation21GetRelayServerAddressEv); // __int64 nn::pia::transport::StationLocation::GetRelayServerAddress(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation21GetRelayServerAddressEv); // __int64 nn::pia::transport::StationLocation::GetRelayServerAddress(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation19IsSamePublicAddressERKS2_); // __int64 nn::pia::transport::StationLocation::IsSamePublicAddress(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation20IsSamePrivateAddressERKS2_); // __int64 nn::pia::transport::StationLocation::IsSamePrivateAddress(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17IsSamePrincipalIdERKS2_); // __int64 nn::pia::transport::StationLocation::IsSamePrincipalId(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation25IsSameServiceConnectionIdERKS2_); // __int64 nn::pia::transport::StationLocation::IsSameServiceConnectionId(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation18IsSameConnectionIdERKS2_); // __int64 nn::pia::transport::StationLocation::IsSameConnectionId(nn::pia::transport::StationLocation *, nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation24IsProbeRequestInitiationEv); // __int64 nn::pia::transport::StationLocation::IsProbeRequestInitiation(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation25IsPrivateAddressAvailableEv); // __int64 nn::pia::transport::StationLocation::IsPrivateAddressAvailable(nn::pia::transport::StationLocation *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation16SetPublicAddressERKNS0_6common11InetAddressE); // _QWORD nn::pia::transport::StationLocation::SetPublicAddress(nn::pia::transport::StationLocation *this, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation17SetPrivateAddressERKNS0_6common11InetAddressE); // _QWORD nn::pia::transport::StationLocation::SetPrivateAddress(nn::pia::transport::StationLocation *this, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation21SetRelayServerAddressERKNS0_6common11InetAddressE); // __int64 nn::pia::transport::StationLocation::SetRelayServerAddress(nn::pia::transport::StationLocation *this, nn::pia::common::InetAddress *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation14SetPrincipalIdEm); // void nn::pia::transport::StationLocation::SetPrincipalId(nn::pia::transport::StationLocation *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation15SetConnectionIdEj); // void nn::pia::transport::StationLocation::SetConnectionId(nn::pia::transport::StationLocation *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation22SetServiceConnectionIdEj); // void nn::pia::transport::StationLocation::SetServiceConnectionId(nn::pia::transport::StationLocation *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation13SetNatMappingEh); // void nn::pia::transport::StationLocation::SetNatMapping(nn::pia::transport::StationLocation *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation15SetNatFilteringEh); // void nn::pia::transport::StationLocation::SetNatFiltering(nn::pia::transport::StationLocation *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation10SetNatTypeEh); // void nn::pia::transport::StationLocation::SetNatType(nn::pia::transport::StationLocation *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation14SetNatTypeFlagEh); // void nn::pia::transport::StationLocation::SetNatTypeFlag(nn::pia::transport::StationLocation *, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation25SetProbeRequestInitiationEb); // void nn::pia::transport::StationLocation::SetProbeRequestInitiation(nn::pia::transport::StationLocation *, bool)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation26SetPrivateAddressPreferredEb); // void nn::pia::transport::StationLocation::SetPrivateAddressPreferred(nn::pia::transport::StationLocation *, bool)
-INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation9SerializeEPhPjj); // void __usercall nn::pia::transport::StationLocation::Serialize(void *, nn::pia::transport::StationLocation *, unsigned __int8 *, unsigned int *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation11DeserializeEPKh); // nn::pia::Result nn::pia::transport::StationLocation::Deserialize(nn::pia::transport::StationLocation *this, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation5TraceEv); // void nn::pia::transport::StationLocation::Trace()
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation9ConstructEv); // _QWORD *nn::pia::transport::StationLocation::Construct(void *)
-INCLUDE_ASM(_ZN2nn3pia9transport7Station4NoopEv); // void nn::pia::transport::Station::Noop()
-INCLUDE_ASM(j_j__ZdlPv_got_12); // __int64 j_j__ZdlPv_got_12(void *)
-INCLUDE_ASM(_ZN2nn3pia6Result11MakeSuccessEv); // nn::pia::Result nn::pia::Result::MakeSuccess()
-INCLUDE_ASM(_ZN2nn3pia9transport15AnalysisPrinter4NoopEv); // void nn::pia::transport::AnalysisPrinter::Noop()
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport12ResetSendIdsEv); // nn::pia::Result nn::pia::transport::Transport::ResetSendIds(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationIndexMap5ClearEm); // __int64 nn::pia::transport::StationIndexMap::Clear(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation4NoopEv); // void nn::pia::transport::StationLocation::Noop()
-INCLUDE_ASM(_ZN2nn3pia9transport9Transport8InitBaseEv); // __int64 nn::pia::transport::Transport::InitBase(nn::pia::transport::Transport *this)
-INCLUDE_ASM(_ZN2nn3pia9transport19AnalysisPrinterBaseD1Ev); // _QWORD *nn::pia::transport::AnalysisPrinterBase::~AnalysisPrinterBase(void *)
-INCLUDE_ASM(_ZN2nn3pia9transport15AnalysisPrinter5FlushEv); // void nn::pia::transport::AnalysisPrinter::Flush()
-INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation7DestroyEv); // __int64 nn::pia::transport::StationLocation::Destroy(void *)
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation16GetPublicAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17GetPrivateAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17GetStationAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation13GetNatMappingEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation15GetNatFilteringEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation10GetNatTypeEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation14GetPrincipalIdEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation15GetConnectionIdEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation22GetServiceConnectionIdEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation14GetNatTypeFlagEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation5IsEdmEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation5IsEimEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation11IsBehindNatEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation8IsPublicEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation8IsGlobalEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation21GetRelayServerAddressEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation21GetRelayServerAddressEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation19IsSamePublicAddressERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation20IsSamePrivateAddressERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation17IsSamePrincipalIdERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation25IsSameServiceConnectionIdERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation18IsSameConnectionIdERKS2_);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation24IsProbeRequestInitiationEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation25IsPrivateAddressAvailableEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation16SetPublicAddressERKNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation17SetPrivateAddressERKNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation21SetRelayServerAddressERKNS0_6common11InetAddressE);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation14SetPrincipalIdEm);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation15SetConnectionIdEj);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation22SetServiceConnectionIdEj);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation13SetNatMappingEh);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation15SetNatFilteringEh);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation10SetNatTypeEh);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation14SetNatTypeFlagEh);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation25SetProbeRequestInitiationEb);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation26SetPrivateAddressPreferredEb);
+INCLUDE_ASM(_ZNK2nn3pia9transport15StationLocation9SerializeEPhPjj);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation11DeserializeEPKh);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation5TraceEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation9ConstructEv);
+INCLUDE_ASM(_ZN2nn3pia9transport7Station4NoopEv);
+INCLUDE_ASM(j_j__ZdlPv_got_12);
+INCLUDE_ASM(_ZN2nn3pia6Result11MakeSuccessEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15AnalysisPrinter4NoopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport12ResetSendIdsEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationIndexMap5ClearEm);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation4NoopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport9Transport8InitBaseEv);
+INCLUDE_ASM(_ZN2nn3pia9transport19AnalysisPrinterBaseD1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport15AnalysisPrinter5FlushEv);
+INCLUDE_ASM(_ZN2nn3pia9transport15StationLocation7DestroyEv);

@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "target/ps3/src/gfdTh.h"
 
-INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup); // __int64 (**gfdThJobEPLBehaviorUpdateSetup(__int64 (**result)(unsigned int **a1), __int64 (*a2)(unsigned int **a1), float a3))(unsigned int **a1)
-INCLUDE_ASM(gfdThJobEPLBehaviorUpdate); // __int64 gfdThJobEPLBehaviorUpdate(unsigned int **a1)
-INCLUDE_ASM(gfdThJobEPLBehaviorCreateJobData); // __int64 gfdThJobEPLBehaviorCreateJobData()
-INCLUDE_ASM(gfdThJobEPLBehaviorReleaseJobData); // void gfdThJobEPLBehaviorReleaseJobData()
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleUpdateSetup); // void gfdThJobEPLDirectionalParticleUpdateSetup(gfdEPLParticleUpdateSetup *, gfdEPLParticle *pParticle)
-INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate); // __int64 *gfdThJobEPLPolygonWindGeometryUpdate(gfdThJobPolygonArgs *)
-INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0); // __int64 *gfdThJobEPLPolygonTrackGeometryUpdate_0(gfdThJobPolygonArgs *)
-INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdate); // __int64 *gfdThJobEPLPolygonGlitterGeometryUpdate(gfdThJobPolygonArgs *)
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleCreateJobData); // __int64 gfdThJobEPLDirectionalParticleCreateJobData()
-INCLUDE_ASM(gfdThJobEPLDirectionalParticleReleaseJobData); // void gfdThJobEPLDirectionalParticleReleaseJobData()
-INCLUDE_ASM(gfdThJobEPLCurveSampleRandom); // __int64 gfdThJobEPLCurveSampleRandom(gfdCurve4 *, int, int, float, float)
-INCLUDE_ASM(gfdThJobMatrixMultiply); // void gfdThJobMatrixMultiply(gfdThJobMatrixIn *, gfdThJobMatrixIn *, gfdThJobMatrixOut *)
-INCLUDE_ASM(gfdThJobEPLParticleUpdateSetup); // void gfdThJobEPLParticleUpdateSetup(gfdEPLParticleUpdateSetup *, gfdEPLParticle *pParticle)
-INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate); // __int64 *gfdThJobEPLPolygonThunderGeometryUpdate(gfdEplJobArgs *)
-INCLUDE_ASM(gfdThJobEPLPolygonCircleGeometryUpdate); // __int64 *gfdThJobEPLPolygonCircleGeometryUpdate(gfdEplJobArgs *)
-INCLUDE_ASM(gfdThJobEPLPolygonFlashGeometryUpdate); // __int64 *gfdThJobEPLPolygonFlashGeometryUpdate(gfdEplJobArgs *)
-INCLUDE_ASM(gfdEPLParticleCreateNull); // __int64 gfdEPLParticleCreateNull()
-INCLUDE_ASM(gfdEPLParticleReleaseNull); // void gfdEPLParticleReleaseNull()
-INCLUDE_ASM(gfdThJobEPLCurveSample); // __int64 gfdThJobEPLCurveSample(gfdCurve4 *, int, int, float, float)
-INCLUDE_ASM(gfdThJobMatrixMultiplyEPL); // void gfdThJobMatrixMultiplyEPL(gfdEplMatrixIn *, gfdEplMatrixIn *, gfdEplMatrixOut *)
-INCLUDE_ASM(gfdThJobEPLPolygonBoardBehaviorUpdateSetup); // void gfdThJobEPLPolygonBoardBehaviorUpdateSetup(gfdJob *pJob, gfdEPLPolygonBoard *pPolyBoard, float deltaTime)
+INCLUDE_ASM(gfdThJobEPLBehaviorUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLBehaviorUpdate);
+INCLUDE_ASM(gfdThJobEPLBehaviorCreateJobData);
+INCLUDE_ASM(gfdThJobEPLBehaviorReleaseJobData);
+INCLUDE_ASM(gfdThJobEPLDirectionalParticleUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonWindGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonTrackGeometryUpdate_0);
+INCLUDE_ASM(gfdThJobEPLPolygonGlitterGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLDirectionalParticleCreateJobData);
+INCLUDE_ASM(gfdThJobEPLDirectionalParticleReleaseJobData);
+INCLUDE_ASM(gfdThJobEPLCurveSampleRandom);
+INCLUDE_ASM(gfdThJobMatrixMultiply);
+INCLUDE_ASM(gfdThJobEPLParticleUpdateSetup);
+INCLUDE_ASM(gfdThJobEPLPolygonThunderGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonCircleGeometryUpdate);
+INCLUDE_ASM(gfdThJobEPLPolygonFlashGeometryUpdate);
+INCLUDE_ASM(gfdEPLParticleCreateNull);
+INCLUDE_ASM(gfdEPLParticleReleaseNull);
+INCLUDE_ASM(gfdThJobEPLCurveSample);
+INCLUDE_ASM(gfdThJobMatrixMultiplyEPL);
+INCLUDE_ASM(gfdThJobEPLPolygonBoardBehaviorUpdateSetup);

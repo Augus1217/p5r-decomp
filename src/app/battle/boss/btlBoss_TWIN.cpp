@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_TWIN.h"
 
-INCLUDE_ASM(_ZN3btl4boss4TWIN10InitializeEPNS_7PackageE); // void btl::boss::TWIN::Initialize(btl::boss::TWIN *this, btl::Package *package)
-INCLUDE_ASM(_ZN3btl4boss4TWIN14PhaseBeginningEP36btlBossTWINPhaseBeginningPackage_tag); // void btl::boss::TWIN::PhaseBeginning(btl::boss::TWIN *this, btlBossTWINPhaseBeginningPackage *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN13ActionPrepareElP34btlBossTWINActionPrepareAction_tag); // void btl::boss::TWIN::ActionPrepare(btl::boss::TWIN *this, __int64, btlBossTWINActionPrepareAction *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN38IsSwitchToChantSkillExtensionAnimationElP32btlBoss_TWINChantCheckAction_tag); // __int64 btl::boss::TWIN::IsSwitchToChantSkillExtensionAnimation(btl::boss::TWIN *this, __int64, btlBossTWINChantCheckAction *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN31IsChangeSkillExtensionAnimationEP34btlBoss_TWINChangeCheckPackage_tagP33btlBoss_TWINChangeCheckAction_tags); // __int64 btl::boss::TWIN::IsChangeSkillExtensionAnimation(btl::boss::TWIN *this, btlBossTWINChangeCheckPackage *, btlBossTWINChangeCheckAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss4TWIN29ChangeSkillExtensionAnimationElP33btlBoss_TWINChangeSkillAction_tags); // __int64 btl::boss::TWIN::ChangeSkillExtensionAnimation(btl::boss::TWIN *this, __int64, btlBossTWINChangeSkillAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss4TWIN18GetSkillShotTimingElP32btlBoss_TWINShotTimingAction_tags); // long double btl::boss::TWIN::GetSkillShotTiming(btl::boss::TWIN *this, __int64, btlBossTWINShotTimingAction *, __int16)
-INCLUDE_ASM(_ZN3btl4boss4TWIN12ActionFinishEPNS_7PackageEP26btlBossTWINUpdateOrder_tag); // void btl::boss::TWIN::ActionFinish(btl::boss::TWIN *this, btl::Package *pkg, btlBossTWINUpdateOrder *order)
-INCLUDE_ASM(_ZN3btl4boss4TWIN5SetupElP32btlBossTWINActionFlagsAction_tagj); // __int64 btl::boss::TWIN::Setup(btl::boss::TWIN *this, __int64, btlBossTWINActionFlagsAction *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss4TWIN11GetBossFlagEv); // __int64 btl::boss::TWIN::GetBossFlag(btl::boss::TWIN *this)
-INCLUDE_ASM(_ZN3btl4boss4TWIN15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // __int64 btl::boss::TWIN::CalculateCamera(btl::boss::TWIN *this, btl::Package *package, btl::CameraController *camera, float time)
-INCLUDE_ASM(_ZN3btl4boss4TWIN17IsEnemyActionUnitEP34btlBossTWINIsEnemyTargetAction_tag); // __int64 btl::boss::TWIN::IsEnemyActionUnit(btl::boss::TWIN *this, btlBossTWINIsEnemyTargetAction *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN16GetSkillCameraIdElP32btlBossTWINSkillCameraAction_tag); // __int64 btl::boss::TWIN::GetSkillCameraId(btl::boss::TWIN *this, __int64, btlBossTWINSkillCameraAction *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN6UpdateEllP29btlBossTWINEfficacyAction_tagP27btlBossTWINEfficacyList_tagi); // void btl::boss::TWIN::Update(btl::boss::TWIN *this, __int64, __int64, btlBossTWINEfficacyAction *, btlBossTWINEfficacyList *, int)
-INCLUDE_ASM(_ZN3btl4boss4TWIN14GetTotalDamageEv); // __int64 btl::boss::TWIN::GetTotalDamage(btl::boss::TWIN *this)
-INCLUDE_ASM(_ZN3btl4boss4TWIN19ResetCompletionFlagEv); // __int64 btl::boss::TWIN::ResetCompletionFlag(btl::boss::TWIN *this)
-INCLUDE_ASM(_ZN3btl4boss4TWIN22PlayInfoSupportCommandEP33btlBossTWINInfoSupportPackage_tagP32btlBossTWINInfoSupportAction_tag); // __int64 btl::boss::TWIN::PlayInfoSupportCommand(_BYTE *, btlBossTWINInfoSupportPackage *, btlBossTWINInfoSupportAction *)
-INCLUDE_ASM(_ZN3btl4boss4TWIN14CreateCutsceneEP30btlBossTWINCutscenePackage_tag); // void btl::boss::TWIN::CreateCutscene(btl::boss::TWIN *this, btlBossTWINCutscenePackage *a2)
-INCLUDE_ASM(_ZN3btl4boss4TWIN27ConvertCameraInvisibleFlagsEP21btlBattlePhaseArg_tag); // __int64 btl::boss::TWIN::ConvertCameraInvisibleFlags(btl::boss::TWIN *this, btlPhaseCameraInvisibleCtx *)
-INCLUDE_ASM(_ZN3btl4boss4TWIND1Ev); // btlBossTwinInfoUnitOwner *btl::boss::TWIN::~TWIN(btlBossTwinInfoUnitOwner *result)
-INCLUDE_ASM(_ZN3btl4boss4TWIND0Ev); // __int64 btl::boss::TWIN::~TWIN(__int64 a1)
+INCLUDE_ASM(_ZN3btl4boss4TWIN10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4TWIN14PhaseBeginningEP36btlBossTWINPhaseBeginningPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN13ActionPrepareElP34btlBossTWINActionPrepareAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN38IsSwitchToChantSkillExtensionAnimationElP32btlBoss_TWINChantCheckAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN31IsChangeSkillExtensionAnimationEP34btlBoss_TWINChangeCheckPackage_tagP33btlBoss_TWINChangeCheckAction_tags);
+INCLUDE_ASM(_ZN3btl4boss4TWIN29ChangeSkillExtensionAnimationElP33btlBoss_TWINChangeSkillAction_tags);
+INCLUDE_ASM(_ZN3btl4boss4TWIN18GetSkillShotTimingElP32btlBoss_TWINShotTimingAction_tags);
+INCLUDE_ASM(_ZN3btl4boss4TWIN12ActionFinishEPNS_7PackageEP26btlBossTWINUpdateOrder_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN5SetupElP32btlBossTWINActionFlagsAction_tagj);
+INCLUDE_ASM(_ZN3btl4boss4TWIN11GetBossFlagEv);
+INCLUDE_ASM(_ZN3btl4boss4TWIN15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss4TWIN17IsEnemyActionUnitEP34btlBossTWINIsEnemyTargetAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN16GetSkillCameraIdElP32btlBossTWINSkillCameraAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN6UpdateEllP29btlBossTWINEfficacyAction_tagP27btlBossTWINEfficacyList_tagi);
+INCLUDE_ASM(_ZN3btl4boss4TWIN14GetTotalDamageEv);
+INCLUDE_ASM(_ZN3btl4boss4TWIN19ResetCompletionFlagEv);
+INCLUDE_ASM(_ZN3btl4boss4TWIN22PlayInfoSupportCommandEP33btlBossTWINInfoSupportPackage_tagP32btlBossTWINInfoSupportAction_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN14CreateCutsceneEP30btlBossTWINCutscenePackage_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIN27ConvertCameraInvisibleFlagsEP21btlBattlePhaseArg_tag);
+INCLUDE_ASM(_ZN3btl4boss4TWIND1Ev);
+INCLUDE_ASM(_ZN3btl4boss4TWIND0Ev);

@@ -1,52 +1,52 @@
 #include "include_asm.h"
 #include "app/device/appSave.h"
 
-INCLUDE_ASM(appSaveDataUiFreeRefs); // unsigned int *appSaveDataUiFreeRefs(appDeviceKeyMenuRefs *)
-INCLUDE_ASM(_ZN16appDeviceKeyMenuD0Ev); // __int64 appDeviceKeyMenu::~appDeviceKeyMenu(appDeviceKeyMenu *)
-INCLUDE_ASM(appSaveDataUiInit); // unsigned int *appSaveDataUiInit(appSaveDataUiWork *)
-INCLUDE_ASM(appSaveDataUiSetSlotQuad); // void appSaveDataUiSetSlotQuad(__int64 a1, __int64 a2, float a3, float a4, float a5)
-INCLUDE_ASM(appSaveDataUiSaveStart); // gfdTaskHandle *appSaveDataUiSaveStart(int)
-INCLUDE_ASM(appSaveDataUiSaveUpdate); // __int64 appSaveDataUiSaveUpdate(__int64, float)
-INCLUDE_ASM(saveRelease); // void saveRelease(gfdTask *id)
-INCLUDE_ASM(appMenuDialogIsDone); // __int64 appMenuDialogIsDone(appMenuDialog *)
-INCLUDE_ASM(appMenuDialogGetResult); // __int64 appMenuDialogGetResult(appMenuDialog *)
-INCLUDE_ASM(appMenuDialogSetConsumed); // void appMenuDialogSetConsumed(appMenuDialog *)
-INCLUDE_ASM(appMemoryCardSetCursor); // void appMemoryCardSetCursor(appMemoryCardCursorOwner *, int)
-INCLUDE_ASM(appMemoryCardSetPage); // void appMemoryCardSetPage(appMemoryCardPageOwner *, int)
-INCLUDE_ASM(appSaveDataUiLoadStart); // gfdTaskHandle *appSaveDataUiLoadStart(int)
-INCLUDE_ASM(appSaveDataUiLoadUpdate); // __int64 appSaveDataUiLoadUpdate(__int64, float)
-INCLUDE_ASM(loadRelease); // void loadRelease(gfdTask *id)
-INCLUDE_ASM(appTitleLoadIsDone); // __int64 appTitleLoadIsDone(appTitleLoad *)
-INCLUDE_ASM(appTitleLoadGetResult); // __int64 appTitleLoadGetResult(appTitleLoad *)
-INCLUDE_ASM(appTitleLoadSetConsumed); // void appTitleLoadSetConsumed(appTitleLoad *)
-INCLUDE_ASM(appMemoryCardSetTitleCursor); // void appMemoryCardSetTitleCursor(appMemoryCardTitleCursorOwner *, int)
-INCLUDE_ASM(appMemoryCardSetTitlePage); // void appMemoryCardSetTitlePage(appMemoryCardPageOwner *, int)
-INCLUDE_ASM(appStorageGetSaveSlotSize); // __int64 appStorageGetSaveSlotSize()
-INCLUDE_ASM(appMemoryCardGetBufferSize); // __int64 appMemoryCardGetBufferSize()
-INCLUDE_ASM(appSaveDataCreateBuffer); // __int64 appSaveDataCreateBuffer(_DWORD *a1)
-INCLUDE_ASM(appSaveDataLoadBuffer); // __int64 appSaveDataLoadBuffer(unsigned int *a1)
-INCLUDE_ASM(_ZN16appDeviceKeyMenu8GetTitleEv); // const char *appDeviceKeyMenu::GetTitle(appDeviceKeyMenu *this)
-INCLUDE_ASM(appSaveSlotSelectLatest); // __int64 appSaveSlotSelectLatest(appSaveSlotSelectState *, int *, _DWORD *, char, appSaveSlotCounts *)
-INCLUDE_ASM(appSaveMenuCheckItemEnabled); // bool appSaveMenuCheckItemEnabled(appSaveMenuState *, appSaveMenuItem *)
-INCLUDE_ASM(saveDataIO2UpdateItemValue); // __int64 saveDataIO2UpdateItemValue(saveDataIO2MenuState *, saveDataIO2MenuItem *)
-INCLUDE_ASM(appSaveMenuCalcCursorMove); // __int64 appSaveMenuCalcCursorMove(appSaveMenuNavState *, appSaveMenuNavItem *, int, int)
-INCLUDE_ASM(appSaveMenuDrawSlotSprite); // __int64 appSaveMenuDrawSlotSprite(appSaveMenuSpriteState *, appSaveMenuSpriteItem *, long double, float, long double)
-INCLUDE_ASM(appSaveMenuInitSlotFlags); // __int64 appSaveMenuInitSlotFlags(appSaveMenuSlotState *, _DWORD *, char)
-INCLUDE_ASM(appSaveMenuDrawSpriteRing); // float appSaveMenuDrawSpriteRing(appSaveMenuSpriteState *, appSaveMenuSpriteItem *, int, int, int, float, float, float)
-INCLUDE_ASM(appSaveDataUiDrawSlotQuads); // void appSaveDataUiDrawSlotQuads(__int64, appSaveUiDrawCtx *)
-INCLUDE_ASM(appSaveUiDrawKeyHelpChildren); // void appSaveUiDrawKeyHelpChildren(__int64 a1, fldSpdPlayerDone *a2)
-INCLUDE_ASM(appSaveDataUiDrawSlotQuadsLate); // void appSaveDataUiDrawSlotQuadsLate(__int64, appSaveUiDrawCtx *)
-INCLUDE_ASM(evtHelpTextInit); // void evtHelpTextInit()
-INCLUDE_ASM(evtSystemSaveDataTaskStart); // __int64 evtSystemSaveDataTaskStart()
-INCLUDE_ASM(evtSaveTaskUpdate); // __int64 evtSaveTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(evtSaveTaskFree); // __int64 evtSaveTaskFree(gfdTask *)
-INCLUDE_ASM(evtAutoSaveStart); // gfdTask *evtAutoSaveStart()
-INCLUDE_ASM(evtAutoSaveIsIdle); // __int64 evtAutoSaveIsIdle()
-INCLUDE_ASM(evtAutoSaveStartChecked); // __int64 evtAutoSaveStartChecked()
-INCLUDE_ASM(appSystemSaveDataReadStart); // gfdTaskHandle *appSystemSaveDataReadStart()
-INCLUDE_ASM(appSystemSaveDataWriteStart); // gfdTaskHandle *appSystemSaveDataWriteStart()
-INCLUDE_ASM(appDrawDialSetup); // void appDrawDialSetup(char a1)
-INCLUDE_ASM(appKeysGetResultState); // __int64 appKeysGetResultState(appKeysDialog *)
-INCLUDE_ASM(appMemoryCardGetWorkSize); // __int64 appMemoryCardGetWorkSize()
-INCLUDE_ASM(appSaveDataCreateSystemBuffer); // __int64 appSaveDataCreateSystemBuffer(_DWORD *a1)
-INCLUDE_ASM(appSaveDataLoadSystemBuffer); // __int64 appSaveDataLoadSystemBuffer(unsigned int *a1)
+INCLUDE_ASM(appSaveDataUiFreeRefs);
+INCLUDE_ASM(_ZN16appDeviceKeyMenuD0Ev);
+INCLUDE_ASM(appSaveDataUiInit);
+INCLUDE_ASM(appSaveDataUiSetSlotQuad);
+INCLUDE_ASM(appSaveDataUiSaveStart);
+INCLUDE_ASM(appSaveDataUiSaveUpdate);
+INCLUDE_ASM(saveRelease);
+INCLUDE_ASM(appMenuDialogIsDone);
+INCLUDE_ASM(appMenuDialogGetResult);
+INCLUDE_ASM(appMenuDialogSetConsumed);
+INCLUDE_ASM(appMemoryCardSetCursor);
+INCLUDE_ASM(appMemoryCardSetPage);
+INCLUDE_ASM(appSaveDataUiLoadStart);
+INCLUDE_ASM(appSaveDataUiLoadUpdate);
+INCLUDE_ASM(loadRelease);
+INCLUDE_ASM(appTitleLoadIsDone);
+INCLUDE_ASM(appTitleLoadGetResult);
+INCLUDE_ASM(appTitleLoadSetConsumed);
+INCLUDE_ASM(appMemoryCardSetTitleCursor);
+INCLUDE_ASM(appMemoryCardSetTitlePage);
+INCLUDE_ASM(appStorageGetSaveSlotSize);
+INCLUDE_ASM(appMemoryCardGetBufferSize);
+INCLUDE_ASM(appSaveDataCreateBuffer);
+INCLUDE_ASM(appSaveDataLoadBuffer);
+INCLUDE_ASM(_ZN16appDeviceKeyMenu8GetTitleEv);
+INCLUDE_ASM(appSaveSlotSelectLatest);
+INCLUDE_ASM(appSaveMenuCheckItemEnabled);
+INCLUDE_ASM(saveDataIO2UpdateItemValue);
+INCLUDE_ASM(appSaveMenuCalcCursorMove);
+INCLUDE_ASM(appSaveMenuDrawSlotSprite);
+INCLUDE_ASM(appSaveMenuInitSlotFlags);
+INCLUDE_ASM(appSaveMenuDrawSpriteRing);
+INCLUDE_ASM(appSaveDataUiDrawSlotQuads);
+INCLUDE_ASM(appSaveUiDrawKeyHelpChildren);
+INCLUDE_ASM(appSaveDataUiDrawSlotQuadsLate);
+INCLUDE_ASM(evtHelpTextInit);
+INCLUDE_ASM(evtSystemSaveDataTaskStart);
+INCLUDE_ASM(evtSaveTaskUpdate);
+INCLUDE_ASM(evtSaveTaskFree);
+INCLUDE_ASM(evtAutoSaveStart);
+INCLUDE_ASM(evtAutoSaveIsIdle);
+INCLUDE_ASM(evtAutoSaveStartChecked);
+INCLUDE_ASM(appSystemSaveDataReadStart);
+INCLUDE_ASM(appSystemSaveDataWriteStart);
+INCLUDE_ASM(appDrawDialSetup);
+INCLUDE_ASM(appKeysGetResultState);
+INCLUDE_ASM(appMemoryCardGetWorkSize);
+INCLUDE_ASM(appSaveDataCreateSystemBuffer);
+INCLUDE_ASM(appSaveDataLoadSystemBuffer);

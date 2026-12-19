@@ -1,28 +1,28 @@
 #include "include_asm.h"
 #include "lib/cri/CriAsr/cri_asr.h"
 
-INCLUDE_ASM(criAsr_InitializeInterfaceTable); // void criAsr_InitializeInterfaceTable()
-INCLUDE_ASM(criAsr_Finalize); // void criAsr_Finalize()
-INCLUDE_ASM(criAsr_FindInterfaceIndex); // __int64 criAsr_FindInterfaceIndex(const char *)
-INCLUDE_ASM(criAsr_CalculateWorkSizeForDsp); // __int64 criAsr_CalculateWorkSizeForDsp(__int64, __int64)
-INCLUDE_ASM(criAsr_GetInterfaceByName); // char *criAsr_GetInterfaceByName(void *)
-INCLUDE_ASM(criAsr_CreateDsp); // ReturnBuffer24 criAsr_CreateDsp(__int64, char *, __int64, __int64, unsigned int)
-INCLUDE_ASM(criAsr_CalculateWorkSize); // int criAsr_CalculateWorkSize(CriAsrConfig *)
-INCLUDE_ASM(criAsr_Create); // CriAsrTag *criAsr_Create(CriAsrConfig *, void *, int)
-INCLUDE_ASM(criAsr_SetBus); // void criAsr_SetBus(CriAsrTag *asr, unsigned int index, __int64 bus)
-INCLUDE_ASM(criAsr_Destroy); // void criAsr_Destroy(CriAsrTag *)
-INCLUDE_ASM(criAsr_UpdateBusRouting); // void criAsr_UpdateBusRouting(CriAsrTag *)
-INCLUDE_ASM(criAsr_Process); // __int64 criAsr_Process(__int64, unsigned int, unsigned int, void **)
-INCLUDE_ASM(criAsr_GetNumBuses); // __int64 criAsr_GetNumBuses(__int64)
-INCLUDE_ASM(criAsr_GetBus); // CriAsrBusTag *criAsr_GetBus(CriAsrTag *, unsigned int)
-INCLUDE_ASM(criAsr_Lock); // void criAsr_Lock(__int64)
-INCLUDE_ASM(criAsr_Unlock); // void criAsr_Unlock(__int64)
-INCLUDE_ASM(criAsr_AddVoice); // void criAsr_AddVoice(__int64, __int64)
-INCLUDE_ASM(criAsr_GetOutputChannels); // unsigned int criAsr_GetOutputChannels(CriAsrTag *)
-INCLUDE_ASM(criAsr_GetOutputSamplingRate); // unsigned int criAsr_GetOutputSamplingRate(CriAsrTag *)
-INCLUDE_ASM(criAsr_ComparePriority); // __int64 criAsr_ComparePriority(__int64 *, __int64 *)
-INCLUDE_ASM(criAfxMultiBandsEqualizer_GetDescriptor); // void *criAfxMultiBandsEqualizer_GetDescriptor()
-INCLUDE_ASM(criAsr_GetDescriptor); // void *criAsr_GetDescriptor()
-INCLUDE_ASM(criAfxMultiBandsEqualizer_GetName); // const char *criAfxMultiBandsEqualizer_GetName()
-INCLUDE_ASM(criAfx32BandsEqualizer_GetName); // const char *criAfx32BandsEqualizer_GetName()
-INCLUDE_ASM(criAfxMultiBandsEqualizer_CalculateWorkSize); // __int64 criAfxMultiBandsEqualizer_CalculateWorkSize(float **)
+INCLUDE_ASM(criAsr_InitializeInterfaceTable);
+INCLUDE_ASM(criAsr_Finalize);
+INCLUDE_ASM(criAsr_FindInterfaceIndex);
+INCLUDE_ASM(criAsr_CalculateWorkSizeForDsp);
+INCLUDE_ASM(criAsr_GetInterfaceByName);
+INCLUDE_ASM(criAsr_CreateDsp);
+INCLUDE_ASM(criAsr_CalculateWorkSize);
+INCLUDE_ASM(criAsr_Create);
+INCLUDE_ASM(criAsr_SetBus);
+INCLUDE_ASM(criAsr_Destroy);
+INCLUDE_ASM(criAsr_UpdateBusRouting);
+INCLUDE_ASM(criAsr_Process);
+INCLUDE_ASM(criAsr_GetNumBuses);
+INCLUDE_ASM(criAsr_GetBus);
+INCLUDE_ASM(criAsr_Lock);
+INCLUDE_ASM(criAsr_Unlock);
+INCLUDE_ASM(criAsr_AddVoice);
+INCLUDE_ASM(criAsr_GetOutputChannels);
+INCLUDE_ASM(criAsr_GetOutputSamplingRate);
+INCLUDE_ASM(criAsr_ComparePriority);
+INCLUDE_ASM(criAfxMultiBandsEqualizer_GetDescriptor);
+INCLUDE_ASM(criAsr_GetDescriptor);
+INCLUDE_ASM(criAfxMultiBandsEqualizer_GetName);
+INCLUDE_ASM(criAfx32BandsEqualizer_GetName);
+INCLUDE_ASM(criAfxMultiBandsEqualizer_CalculateWorkSize);

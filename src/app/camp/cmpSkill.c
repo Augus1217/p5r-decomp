@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "app/camp/cmpSkill.h"
 
-INCLUDE_ASM(cmpInitCampSkill); // unsigned int *cmpInitCampSkill(cmpSkillWork *, __int64)
-INCLUDE_ASM(cmpSkillCreateSkillList); // void cmpSkillCreateSkillList(_cmp_skill_draw_type *cmpSkillDraw)
-INCLUDE_ASM(cmpChgActionCampSkill); // char cmpChgActionCampSkill(_cmp_skill_draw_type *cmpSkillDraw, char Action)
-INCLUDE_ASM(cmpChgCursorCampSkill); // char cmpChgCursorCampSkill(_cmp_skill_draw_type *cmpSkillDraw, int type, int num)
-INCLUDE_ASM(cmpSkillTryLock); // __int64 cmpSkillTryLock(cmpSkillOnce *)
-INCLUDE_ASM(cmpSkillUpdate); // void cmpSkillUpdate(cmpSkill *)
-INCLUDE_ASM(cmpSkillPageDrawItems); // void cmpSkillPageDrawItems(cmpPersonaMouseWork *a1, __n128)
-INCLUDE_ASM(cmpSkillPageDrawHelp); // __int64 cmpSkillPageDrawHelp(cmpPersonaMouseWork *a1)
-INCLUDE_ASM(cmpSkillListPageDraw); // void cmpSkillListPageDraw(cmpPersonaMouseWork *a1, cmpSkillListDraw_t *)
-INCLUDE_ASM(cmpSkillResetUseState); // void cmpSkillResetUseState(cmpSkillUseState *)
-INCLUDE_ASM(cmpSkillResetCursor); // void cmpSkillResetCursor(cmpSkillCursor *)
-INCLUDE_ASM(cmpSkillSetEffectLevel); // void cmpSkillSetEffectLevel(cmpSkillEffectWork *, int)
-INCLUDE_ASM(cmpSkillEffectDone); // bool cmpSkillEffectDone(cmpSkillPanelWork *)
-INCLUDE_ASM(cmpUpdateForceCampSkill); // void cmpUpdateForceCampSkill(cmpForceCampSkillWork *)
-INCLUDE_ASM(cmpAnimSyncCampSkill); // char cmpAnimSyncCampSkill(_cmp_skill_draw_type *cmpSkillDraw)
-INCLUDE_ASM(cmpDestroyCampSkill); // void cmpDestroyCampSkill(cmpSkillCampWork *, cmpSkillSequenceRef *)
-INCLUDE_ASM(cmpSkillListTaskUpdate); // __int64 cmpSkillListTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(cmmCommunityTaskRelease); // __int64 cmmCommunityTaskRelease(gfdTask *)
-INCLUDE_ASM(cmmCommunityCheckSkillCard); // __int64 cmmCommunityCheckSkillCard(__int64 a1)
+INCLUDE_ASM(cmpInitCampSkill);
+INCLUDE_ASM(cmpSkillCreateSkillList);
+INCLUDE_ASM(cmpChgActionCampSkill);
+INCLUDE_ASM(cmpChgCursorCampSkill);
+INCLUDE_ASM(cmpSkillTryLock);
+INCLUDE_ASM(cmpSkillUpdate);
+INCLUDE_ASM(cmpSkillPageDrawItems);
+INCLUDE_ASM(cmpSkillPageDrawHelp);
+INCLUDE_ASM(cmpSkillListPageDraw);
+INCLUDE_ASM(cmpSkillResetUseState);
+INCLUDE_ASM(cmpSkillResetCursor);
+INCLUDE_ASM(cmpSkillSetEffectLevel);
+INCLUDE_ASM(cmpSkillEffectDone);
+INCLUDE_ASM(cmpUpdateForceCampSkill);
+INCLUDE_ASM(cmpAnimSyncCampSkill);
+INCLUDE_ASM(cmpDestroyCampSkill);
+INCLUDE_ASM(cmpSkillListTaskUpdate);
+INCLUDE_ASM(cmmCommunityTaskRelease);
+INCLUDE_ASM(cmmCommunityCheckSkillCard);

@@ -1,37 +1,37 @@
 #include "include_asm.h"
 #include "app/system/itfStaff.h"
 
-INCLUDE_ASM(itfStaffRollTableGetString); // __int64 itfStaffRollTableGetString(itfStaffRollStringTable *, int)
-INCLUDE_ASM(itfStaffRollTableGetEntryCount); // __int64 itfStaffRollTableGetEntryCount(itfStaffRollCountTable *)
-INCLUDE_ASM(itfStaffRollTableGetCode); // __int64 itfStaffRollTableGetCode(itfStaffRollCodeTable *, int)
-INCLUDE_ASM(itfStaffRollTableGetLineCount); // __int64 itfStaffRollTableGetLineCount(unsigned int *a1)
-INCLUDE_ASM(itfStaffRollTableGetSplitLine); // __int64 itfStaffRollTableGetSplitLine(itfStaffRollCodeTable *)
-INCLUDE_ASM(itfStaffRollResourcesInit); // void itfStaffRollResourcesInit(itfStaffRollResources_t *, __int16)
-INCLUDE_ASM(itfStaffRollResourcesIsDone); // __int64 itfStaffRollResourcesIsDone()
-INCLUDE_ASM(itfStaffRollResourcesFree); // void itfStaffRollResourcesFree()
-INCLUDE_ASM(itfStaffRollLoadUpdate); // __int64 itfStaffRollLoadUpdate()
-INCLUDE_ASM(itfStaffRollGetTable); // __int64 itfStaffRollGetTable()
-INCLUDE_ASM(itfStaffRollResourcesGetTexture); // sub_CBBD80_ret_t *itfStaffRollResourcesGetTexture()
-INCLUDE_ASM(itfStaffRollResourcesGetSubTexture); // __int64 itfStaffRollResourcesGetSubTexture()
-INCLUDE_ASM(itfStaffRollResourcesGetExtraTexture); // __int64 itfStaffRollResourcesGetExtraTexture()
-INCLUDE_ASM(itfStaffRollGetRectColor); // __int64 itfStaffRollGetRectColor()
-INCLUDE_ASM(itfStaffRollEffectInit); // __int64 itfStaffRollEffectInit(itfStaffRollEffect *, __int16)
-INCLUDE_ASM(itfFreeStaffRollBuffers); // void itfFreeStaffRollBuffers()
-INCLUDE_ASM(itfStaffRollInitScroll); // void itfStaffRollInitScroll(float a1, float a2)
-INCLUDE_ASM(itfStaffRollEffectDisable); // void itfStaffRollEffectDisable()
-INCLUDE_ASM(itfStaffRollEffectIsDone); // __int64 itfStaffRollEffectIsDone()
-INCLUDE_ASM(itfStaffRollUpdate); // __int64 itfStaffRollUpdate()
-INCLUDE_ASM(itfStaffRollDraw); // void itfStaffRollDraw()
-INCLUDE_ASM(itfStaffRollEffectSetFlag); // void itfStaffRollEffectSetFlag(__int64)
-INCLUDE_ASM(itfFontDrawString); // __int64 itfFontDrawString(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6)
-INCLUDE_ASM(itfFontDrawStringEx); // __int64 itfFontDrawStringEx(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, float a6, float a7)
-INCLUDE_ASM(itfStaffRollDrawTexturePoly); // void itfStaffRollDrawTexturePoly(__int64 a1, char a2, unsigned int a3, unsigned __int8 a4, int a5, float a6, float a7)
-INCLUDE_ASM(itfStaffRollTaskStart); // __int64 itfStaffRollTaskStart(gfdTask *, char, char)
-INCLUDE_ASM(itfStaffRollTaskIsRunning); // __int64 itfStaffRollTaskIsRunning()
-INCLUDE_ASM(cmmCommand_CALL_STAFF_ROLL); // __int64 cmmCommand_CALL_STAFF_ROLL()
-INCLUDE_ASM(itfStaffRollTaskStartDefault); // __int64 itfStaffRollTaskStartDefault(gfdTask *)
-INCLUDE_ASM(itfStaffRollProcGetFlag); // __int64 itfStaffRollProcGetFlag()
-INCLUDE_ASM(itfStaffRollTaskStartSnapshotA); // __int64 itfStaffRollTaskStartSnapshotA(gfdTask *)
-INCLUDE_ASM(itfStaffRollTaskStartSnapshotB); // __int64 itfStaffRollTaskStartSnapshotB(gfdTask *)
-INCLUDE_ASM(subFlagsSave); // __int64 subFlagsSave(gfdTask *task)
-INCLUDE_ASM(subFlagsRestore); // __int64 subFlagsRestore()
+INCLUDE_ASM(itfStaffRollTableGetString);
+INCLUDE_ASM(itfStaffRollTableGetEntryCount);
+INCLUDE_ASM(itfStaffRollTableGetCode);
+INCLUDE_ASM(itfStaffRollTableGetLineCount);
+INCLUDE_ASM(itfStaffRollTableGetSplitLine);
+INCLUDE_ASM(itfStaffRollResourcesInit);
+INCLUDE_ASM(itfStaffRollResourcesIsDone);
+INCLUDE_ASM(itfStaffRollResourcesFree);
+INCLUDE_ASM(itfStaffRollLoadUpdate);
+INCLUDE_ASM(itfStaffRollGetTable);
+INCLUDE_ASM(itfStaffRollResourcesGetTexture);
+INCLUDE_ASM(itfStaffRollResourcesGetSubTexture);
+INCLUDE_ASM(itfStaffRollResourcesGetExtraTexture);
+INCLUDE_ASM(itfStaffRollGetRectColor);
+INCLUDE_ASM(itfStaffRollEffectInit);
+INCLUDE_ASM(itfFreeStaffRollBuffers);
+INCLUDE_ASM(itfStaffRollInitScroll);
+INCLUDE_ASM(itfStaffRollEffectDisable);
+INCLUDE_ASM(itfStaffRollEffectIsDone);
+INCLUDE_ASM(itfStaffRollUpdate);
+INCLUDE_ASM(itfStaffRollDraw);
+INCLUDE_ASM(itfStaffRollEffectSetFlag);
+INCLUDE_ASM(itfFontDrawString);
+INCLUDE_ASM(itfFontDrawStringEx);
+INCLUDE_ASM(itfStaffRollDrawTexturePoly);
+INCLUDE_ASM(itfStaffRollTaskStart);
+INCLUDE_ASM(itfStaffRollTaskIsRunning);
+INCLUDE_ASM(cmmCommand_CALL_STAFF_ROLL);
+INCLUDE_ASM(itfStaffRollTaskStartDefault);
+INCLUDE_ASM(itfStaffRollProcGetFlag);
+INCLUDE_ASM(itfStaffRollTaskStartSnapshotA);
+INCLUDE_ASM(itfStaffRollTaskStartSnapshotB);
+INCLUDE_ASM(subFlagsSave);
+INCLUDE_ASM(subFlagsRestore);

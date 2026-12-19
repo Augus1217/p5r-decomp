@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/camp/cmpPress.h"
 
-INCLUDE_ASM(cmpPressAnyTaskCreate); // __int64 cmpPressAnyTaskCreate(gfdTask *)
-INCLUDE_ASM(cmpPressAnyTaskUpdate); // __int64 cmpPressAnyTaskUpdate(gfdTask *x0_0, long double a2)
-INCLUDE_ASM(cmpPanelTaskFree); // __int64 cmpPanelTaskFree(gfdTask *)
-INCLUDE_ASM(cmpTitleTaskKill); // __int64 cmpTitleTaskKill(gfdTask *a1)
-INCLUDE_ASM(fldReturnZeroCallback); // __int64 fldReturnZeroCallback()
-INCLUDE_ASM(cmpPressAnySkipBindingSet); // __int64 cmpPressAnySkipBindingSet(cmpPressAnyWork *, __int64)
-INCLUDE_ASM(cmpPressAnyPanelSetState); // void cmpPressAnyPanelSetState(fldPressAnyPanelArray *a1, unsigned __int16 a2)
-INCLUDE_ASM(cmpPressAnyMenuBindingSet); // unsigned int *cmpPressAnyMenuBindingSet(cmpPressAnyWork *)
-INCLUDE_ASM(fldForwardCall); // __int64 fldForwardCall(__int64 a1)
-INCLUDE_ASM(cmpUiAnimDrawQuads); // __int64 cmpUiAnimDrawQuads(__int64, gfdUiAnimDrawWork *)
-INCLUDE_ASM(cmpSelectObjectRefReset); // __int64 cmpSelectObjectRefReset(cmpPressAnyWork *, __int64)
-INCLUDE_ASM(cmpPressAnyPanelShow); // __int64 cmpPressAnyPanelShow(fldPressAnyPanelSet *)
-INCLUDE_ASM(cmpPressAnyPanelHide); // __int64 cmpPressAnyPanelHide(fldPressAnyPanelSet *)
-INCLUDE_ASM(cmpPressAnyObjectHide); // void cmpPressAnyObjectHide(__int64 a1)
-INCLUDE_ASM(fldPressAnyFadeSetAnim); // void fldPressAnyFadeSetAnim(gfdAnimController *result, __int16 a2, int a3)
-INCLUDE_ASM(cmpPressAnyAnimUpdate); // void cmpPressAnyAnimUpdate(void *)
-INCLUDE_ASM(fldPressAnyFadeUpdate); // __int64 fldPressAnyFadeUpdate(fldPressAnyFadeState *)
-INCLUDE_ASM(gfdSceneApplyExportCamera); // void gfdSceneApplyExportCamera(gfdExportCameraSource *, float *)
-INCLUDE_ASM(cmpUiAnimBuildQuadList); // unsigned int *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *)
-INCLUDE_ASM(cmpUiAnimSetFade); // void cmpUiAnimSetFade(gfdUiAnimDrawWork *, unsigned __int16, unsigned __int8, float, float)
-INCLUDE_ASM(j_gfdDeviceGetWidthA); // __int64 j_gfdDeviceGetWidthA()
-INCLUDE_ASM(j_gfdDeviceGetHeight); // __int64 j_gfdDeviceGetHeight()
+INCLUDE_ASM(cmpPressAnyTaskCreate);
+INCLUDE_ASM(cmpPressAnyTaskUpdate);
+INCLUDE_ASM(cmpPanelTaskFree);
+INCLUDE_ASM(cmpTitleTaskKill);
+INCLUDE_ASM(fldReturnZeroCallback);
+INCLUDE_ASM(cmpPressAnySkipBindingSet);
+INCLUDE_ASM(cmpPressAnyPanelSetState);
+INCLUDE_ASM(cmpPressAnyMenuBindingSet);
+INCLUDE_ASM(fldForwardCall);
+INCLUDE_ASM(cmpUiAnimDrawQuads);
+INCLUDE_ASM(cmpSelectObjectRefReset);
+INCLUDE_ASM(cmpPressAnyPanelShow);
+INCLUDE_ASM(cmpPressAnyPanelHide);
+INCLUDE_ASM(cmpPressAnyObjectHide);
+INCLUDE_ASM(fldPressAnyFadeSetAnim);
+INCLUDE_ASM(cmpPressAnyAnimUpdate);
+INCLUDE_ASM(fldPressAnyFadeUpdate);
+INCLUDE_ASM(gfdSceneApplyExportCamera);
+INCLUDE_ASM(cmpUiAnimBuildQuadList);
+INCLUDE_ASM(cmpUiAnimSetFade);
+INCLUDE_ASM(j_gfdDeviceGetWidthA);
+INCLUDE_ASM(j_gfdDeviceGetHeight);

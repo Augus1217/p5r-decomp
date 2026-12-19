@@ -1,43 +1,43 @@
 #include "include_asm.h"
 #include "lib/curl/multi.h"
 
-INCLUDE_ASM(Curl_multi_handle); // Curl_multi *Curl_multi_handle(int, int)
-INCLUDE_ASM(multi_freeamsg); // void multi_freeamsg(void *, void *)
-INCLUDE_ASM(curl_multi_add_handle); // int curl_multi_add_handle(struct Curl_multi *, struct Curl_easy *)
-INCLUDE_ASM(multistate); // struct Curl_easy *multistate(struct Curl_easy *data, int state)
-INCLUDE_ASM(Curl_expire); // void Curl_expire(struct Curl_easy *, __int64, int)
-INCLUDE_ASM(Curl_update_timer); // __int64 Curl_update_timer(struct Curl_multi *multi)
-INCLUDE_ASM(curl_multi_remove_handle); // int curl_multi_remove_handle(struct Curl_multi *, struct Curl_easy *)
-INCLUDE_ASM(Curl_expire_clear); // void Curl_expire_clear(struct Curl_easy *)
-INCLUDE_ASM(multi_done); // __int64 multi_done(struct Curl_easy *data, unsigned int status, char premature)
-INCLUDE_ASM(singlesocket); // __int64 singlesocket(__int64 a1, curl_llist_element *a2)
-INCLUDE_ASM(Curl_pipeline_wanted); // bool Curl_pipeline_wanted(const struct Curl_multi *, int)
-INCLUDE_ASM(Curl_attach_connnection); // void Curl_attach_connnection(struct Curl_easy *, struct connectdata *)
-INCLUDE_ASM(multi_getsock); // __int64 multi_getsock(struct Curl_easy *data, int *socks)
-INCLUDE_ASM(Curl_multi_wait); // int Curl_multi_wait(struct Curl_multi *, struct curl_waitfd *, unsigned int, int, int *, bool *)
-INCLUDE_ASM(Curl_multi_timeout_ms); // _QWORD *Curl_multi_timeout_ms(struct Curl_multi *multi, __int64 *timeout_ms)
-INCLUDE_ASM(Curl_multi_add_perform); // int Curl_multi_add_perform(struct Curl_multi *, struct Curl_easy *, struct connectdata *)
-INCLUDE_ASM(curl_multi_perform); // int curl_multi_perform(struct Curl_multi *, int *)
-INCLUDE_ASM(multi_runsingle); // __int64 multi_runsingle(__int64 a1, __time_t a2, __suseconds_t a3, __int64 a4)
-INCLUDE_ASM(add_next_timeout); // __int64 add_next_timeout(__int64 result, int a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(curl_multi_cleanup); // int curl_multi_cleanup(struct Curl_multi *)
-INCLUDE_ASM(curl_multi_info_read); // struct CURLMsg *curl_multi_info_read(struct Curl_multi *, int *)
-INCLUDE_ASM(Curl_updatesocket); // void Curl_updatesocket(struct Curl_easy *)
-INCLUDE_ASM(Curl_multi_closed); // void Curl_multi_closed(struct Curl_easy *, int)
-INCLUDE_ASM(curl_multi_setopt); // int curl_multi_setopt(struct Curl_multi *, int, ...)
-INCLUDE_ASM(curl_multi_timeout); // int curl_multi_timeout(struct Curl_multi *, __int64 *)
-INCLUDE_ASM(Curl_expire_remove_id); // curl_llist *Curl_expire_remove_id(curl_llist *multi, int id)
-INCLUDE_ASM(j_Curl_expire_remove_id); // curl_llist *j_Curl_expire_remove_id(curl_llist *multi, int id)
-INCLUDE_ASM(Curl_multi_max_host_connections); // unsigned __int64 Curl_multi_max_host_connections(struct Curl_multi *)
-INCLUDE_ASM(Curl_connGetEasy); // __int64 Curl_connGetEasy(__int64 conn)
-INCLUDE_ASM(Curl_multi_content_length_penalty_size); // __int64 Curl_multi_content_length_penalty_size(struct Curl_multi *)
-INCLUDE_ASM(Curl_multi_chunk_length_penalty_size); // __int64 Curl_multi_chunk_length_penalty_size(struct Curl_multi *)
-INCLUDE_ASM(Curl_multi_pipelining_site_bl); // struct curl_llist *Curl_multi_pipelining_site_bl(struct Curl_multi *)
-INCLUDE_ASM(Curl_multi_pipelining_server_bl); // struct curl_llist *Curl_multi_pipelining_server_bl(struct Curl_multi *)
-INCLUDE_ASM(Curl_set_in_callback); // void Curl_set_in_callback(struct Curl_easy *, bool)
-INCLUDE_ASM(Curl_is_in_callback); // bool Curl_is_in_callback(struct Curl_easy *)
-INCLUDE_ASM(sh_hash); // unsigned __int64 sh_hash(int *key, __int64 key_len, unsigned __int64 slots)
-INCLUDE_ASM(sh_compare); // bool sh_compare(int *k1, __int64 k1_len, int *k2)
-INCLUDE_ASM(j_Curl_SigloFree); // void j_Curl_SigloFree(void *a1)
-INCLUDE_ASM(Curl_detach_connection); // void Curl_detach_connection(struct Curl_easy *data)
-INCLUDE_ASM(move_pending_to_connect); // void move_pending_to_connect(curl_llist *a1)
+INCLUDE_ASM(Curl_multi_handle);
+INCLUDE_ASM(multi_freeamsg);
+INCLUDE_ASM(curl_multi_add_handle);
+INCLUDE_ASM(multistate);
+INCLUDE_ASM(Curl_expire);
+INCLUDE_ASM(Curl_update_timer);
+INCLUDE_ASM(curl_multi_remove_handle);
+INCLUDE_ASM(Curl_expire_clear);
+INCLUDE_ASM(multi_done);
+INCLUDE_ASM(singlesocket);
+INCLUDE_ASM(Curl_pipeline_wanted);
+INCLUDE_ASM(Curl_attach_connnection);
+INCLUDE_ASM(multi_getsock);
+INCLUDE_ASM(Curl_multi_wait);
+INCLUDE_ASM(Curl_multi_timeout_ms);
+INCLUDE_ASM(Curl_multi_add_perform);
+INCLUDE_ASM(curl_multi_perform);
+INCLUDE_ASM(multi_runsingle);
+INCLUDE_ASM(add_next_timeout);
+INCLUDE_ASM(curl_multi_cleanup);
+INCLUDE_ASM(curl_multi_info_read);
+INCLUDE_ASM(Curl_updatesocket);
+INCLUDE_ASM(Curl_multi_closed);
+INCLUDE_ASM(curl_multi_setopt);
+INCLUDE_ASM(curl_multi_timeout);
+INCLUDE_ASM(Curl_expire_remove_id);
+INCLUDE_ASM(j_Curl_expire_remove_id);
+INCLUDE_ASM(Curl_multi_max_host_connections);
+INCLUDE_ASM(Curl_connGetEasy);
+INCLUDE_ASM(Curl_multi_content_length_penalty_size);
+INCLUDE_ASM(Curl_multi_chunk_length_penalty_size);
+INCLUDE_ASM(Curl_multi_pipelining_site_bl);
+INCLUDE_ASM(Curl_multi_pipelining_server_bl);
+INCLUDE_ASM(Curl_set_in_callback);
+INCLUDE_ASM(Curl_is_in_callback);
+INCLUDE_ASM(sh_hash);
+INCLUDE_ASM(sh_compare);
+INCLUDE_ASM(j_Curl_SigloFree);
+INCLUDE_ASM(Curl_detach_connection);
+INCLUDE_ASM(move_pending_to_connect);

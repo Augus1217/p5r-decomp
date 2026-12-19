@@ -1,73 +1,73 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelMap_2.h"
 
-INCLUDE_ASM(fldPanelMmtMapUpdate); // __int64 fldPanelMmtMapUpdate(gfdTask *)
-INCLUDE_ASM(fldPanelMmtMapInit); // void fldPanelMmtMapInit(fldPanelMmtMapWork *)
-INCLUDE_ASM(fldPanelMmtMapUpdateInit); // __int64 fldPanelMmtMapUpdateInit(gfdTask *)
-INCLUDE_ASM(fldLocalCheckMapReady); // __int64 fldLocalCheckMapReady(gfdTask *a1)
-INCLUDE_ASM(fldLocalEndMapEffect); // __int64 fldLocalEndMapEffect(gfdTask *)
-INCLUDE_ASM(fldMmtMapInitEndEffect); // void fldMmtMapInitEndEffect(fldLocalMapEndWork *)
-INCLUDE_ASM(fldMmtMapCheckEndReady); // __int64 fldMmtMapCheckEndReady(gfdTask *)
-INCLUDE_ASM(fldMmtMapEnd); // __int64 fldMmtMapEnd(gfdTask *)
-INCLUDE_ASM(fldPanelMementosMapGetTask); // gfdTask *fldPanelMementosMapGetTask(_QWORD)
-INCLUDE_ASM(fldPanelMementosExists); // __int64 fldPanelMementosExists()
-INCLUDE_ASM(fldPanelMmapWhole); // __int64 fldPanelMmapWhole(__int64 a1)
-INCLUDE_ASM(fldPanelMmapWholeIsDone); // __int64 fldPanelMmapWholeIsDone()
-INCLUDE_ASM(fldPanelMementosClose); // void fldPanelMementosClose()
-INCLUDE_ASM(fldPanelMmapNewStage); // __int64 fldPanelMmapNewStage(__int64 stage)
-INCLUDE_ASM(fldPanelMmtMapCheckReady); // __int64 fldPanelMmtMapCheckReady()
-INCLUDE_ASM(fldMmtMapEndByName); // __int64 fldMmtMapEndByName()
-INCLUDE_ASM(fldPanelMmapStageExitIsDone); // __int64 fldPanelMmapStageExitIsDone()
-INCLUDE_ASM(fldMainUpdateAllowed); // __int64 fldMainUpdateAllowed()
-INCLUDE_ASM(fldGetDataTable); // __int64 fldGetDataTable()
-INCLUDE_ASM(fldMmtMapUpdateMain); // void fldMmtMapUpdateMain(fldMmtMapWorkHead *)
-INCLUDE_ASM(fldColorFadeUpdate); // void fldColorFadeUpdate(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldPanelMmtMapUpdateCameraBlend); // void fldPanelMmtMapUpdateCameraBlend(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldPanelMmtMapRandomizeDirections); // void fldPanelMmtMapRandomizeDirections(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldATDngStencilMaskDraw); // float fldATDngStencilMaskDraw(__n128, void *, fldATDngStencilWork *)
-INCLUDE_ASM(fldPanelMmtMapNop); // __int64 fldPanelMmtMapNop()
-INCLUDE_ASM(fldPanelMmtMapSwapShortPair); // unsigned __int16 *fldPanelMmtMapSwapShortPair(unsigned __int16 *result)
-INCLUDE_ASM(fldPanelMmtMapUpdateOpen); // void fldPanelMmtMapUpdateOpen(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldPanelMmtMapUpdateEaseTimers); // void fldPanelMmtMapUpdateEaseTimers(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldPanelMmtMapUpdateEnvFade); // void fldPanelMmtMapUpdateEnvFade(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldPanelIconGetSpriteNo); // __int64 fldPanelIconGetSpriteNo(__int64 a1)
-INCLUDE_ASM(fldPanelMmtMapSelectCameraPreset); // void fldPanelMmtMapSelectCameraPreset(fldPanelMmtMapMain *, char)
-INCLUDE_ASM(fldPanelMmtMapCheckRangeQuestDone); // __int64 fldPanelMmtMapCheckRangeQuestDone()
-INCLUDE_ASM(fldPanelMmtMapStartCameraDrift); // void fldPanelMmtMapStartCameraDrift(fldPanelMmtMapMain *, char)
-INCLUDE_ASM(fldATDngCheckAreaOpen); // __int64 fldATDngCheckAreaOpen(__int64 a1)
-INCLUDE_ASM(fldPanelMmtMapSpriteInitParticles); // void fldPanelMmtMapSpriteInitParticles(fldPanelMmtMapSprite *)
-INCLUDE_ASM(fldPanelMmtMapSetFloorCellsLow); // void fldPanelMmtMapSetFloorCellsLow(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldPanelMmtMapSetFloorCellsHigh); // void fldPanelMmtMapSetFloorCellsHigh(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldPanelMmtMapGetListPos); // unsigned __int64 fldPanelMmtMapGetListPos(fldPanelMmtMapMain *, float *, int)
-INCLUDE_ASM(fldPanelMmtMapUpdateWave); // void fldPanelMmtMapUpdateWave(fldPanelMmtMapMain *)
-INCLUDE_ASM(fldRenderStateSetDefault2D); // __int64 fldRenderStateSetDefault2D()
-INCLUDE_ASM(fldATDngPanelDraw); // __int64 fldATDngPanelDraw(fldATDngPanelMain *)
-INCLUDE_ASM(cmpMenuMainDrawPanels); // __n128 cmpMenuMainDrawPanels(fldATDngPanelLayout *)
-INCLUDE_ASM(fldATDngMarkListDraw); // void fldATDngMarkListDraw(void *)
-INCLUDE_ASM(cmpDungeonMenuDraw); // void cmpDungeonMenuDraw(cmpMapPanelMain *)
-INCLUDE_ASM(fldATDngFloorPanelDraw); // void fldATDngFloorPanelDraw(fldATDngFloorPanel *)
-INCLUDE_ASM(fldPanelRingDraw); // __int64 fldPanelRingDraw(__int64 a1, __int64 a2, float a3, float a4, float a5)
-INCLUDE_ASM(cmpPanelSpriteDrawSet); // void cmpPanelSpriteDrawSet(__int64, float *, int)
-INCLUDE_ASM(cmpDungeonFloorMarkDraw); // void cmpDungeonFloorMarkDraw(cmpMenuMainWork *, float *, int)
-INCLUDE_ASM(cmpPanelSpriteDraw); // void cmpPanelSpriteDraw(cmpMenuMainWork *, float *, int)
-INCLUDE_ASM(cmpPanelSpriteFadeDraw); // void cmpPanelSpriteFadeDraw(cmpMenuMainWork *, cmpPanelPosition *, cmpPanelSpriteParam *, unsigned int, float)
-INCLUDE_ASM(cmpRingMeshDraw); // void cmpRingMeshDraw(cmpMenuMainWork *, float *, float *, float)
-INCLUDE_ASM(cmpCircleMeshDraw); // void cmpCircleMeshDraw(int a1, __int64 a2, int *a3, float a4, float a5, float a6)
-INCLUDE_ASM(cmpPanelIconDraw); // void cmpPanelIconDraw(cmpMenuMainWork *, float *, int, int, long double, long double)
-INCLUDE_ASM(cmpMapPanelMarkerDraw); // void cmpMapPanelMarkerDraw(fldPanelMmtMapMain *)
-INCLUDE_ASM(cmpMapPanelGetEntryPosition); // void cmpMapPanelGetEntryPosition(fldPanelMmtMapMain *, float *, int)
-INCLUDE_ASM(cmpPanelRectDraw); // void cmpPanelRectDraw(fldPanelMmtMapMain *, cmpPanelRectParam *)
-INCLUDE_ASM(campDrawWipeQuad); // void campDrawWipeQuad(__int64, cmpDrawParam *)
-INCLUDE_ASM(fldPanelFrameQuadDraw); // void fldPanelFrameQuadDraw(__int64, fldPanelFrameParam *)
-INCLUDE_ASM(campDrawEffectBuildQuad); // float campDrawEffectBuildQuad(campDrawEffect *, int, char, int, char, float *, float *, float *, float, char)
-INCLUDE_ASM(fldPanelCornerSpriteDraw); // void fldPanelCornerSpriteDraw(void *, int *)
-INCLUDE_ASM(fldPanelEdgeDraw); // void fldPanelEdgeDraw(fldPanelMmtMapMain *, fldPanelEdgeParam *)
-INCLUDE_ASM(fldPanelArrowDraw); // void fldPanelArrowDraw(void *, fldPanelArrowParam *)
-INCLUDE_ASM(fldPanelCornerDraw); // __int64 fldPanelCornerDraw(void *, int *)
-INCLUDE_ASM(fldPanelBarDraw); // void fldPanelBarDraw(fldPanelBarWork *, char)
-INCLUDE_ASM(fldPanelSpriteBarDraw); // void fldPanelSpriteBarDraw(unsigned __int16 *, fldPanelBarParam *, char)
-INCLUDE_ASM(fldSpriteDrawDistortMesh); // void fldSpriteDrawDistortMesh(sprWork_s *, __int64, fldPair *, float *, int, fldPair *, float, float)
-INCLUDE_ASM(fldPanelMmtMapInitMarkers); // void fldPanelMmtMapInitMarkers(fldBe16Quad *, int)
-INCLUDE_ASM(campInitHelpTable); // void campInitHelpTable()
-INCLUDE_ASM(fldMenuDraw); // void fldMenuDraw(__int64, fldMenuTaskWork *)
-INCLUDE_ASM(fldMenuListEntryDraw); // void fldMenuListEntryDraw(fldMenuTaskWork *, fldMenuListEntry *, unsigned __int8, fldMenuListItem *, float, float)
+INCLUDE_ASM(fldPanelMmtMapUpdate);
+INCLUDE_ASM(fldPanelMmtMapInit);
+INCLUDE_ASM(fldPanelMmtMapUpdateInit);
+INCLUDE_ASM(fldLocalCheckMapReady);
+INCLUDE_ASM(fldLocalEndMapEffect);
+INCLUDE_ASM(fldMmtMapInitEndEffect);
+INCLUDE_ASM(fldMmtMapCheckEndReady);
+INCLUDE_ASM(fldMmtMapEnd);
+INCLUDE_ASM(fldPanelMementosMapGetTask);
+INCLUDE_ASM(fldPanelMementosExists);
+INCLUDE_ASM(fldPanelMmapWhole);
+INCLUDE_ASM(fldPanelMmapWholeIsDone);
+INCLUDE_ASM(fldPanelMementosClose);
+INCLUDE_ASM(fldPanelMmapNewStage);
+INCLUDE_ASM(fldPanelMmtMapCheckReady);
+INCLUDE_ASM(fldMmtMapEndByName);
+INCLUDE_ASM(fldPanelMmapStageExitIsDone);
+INCLUDE_ASM(fldMainUpdateAllowed);
+INCLUDE_ASM(fldGetDataTable);
+INCLUDE_ASM(fldMmtMapUpdateMain);
+INCLUDE_ASM(fldColorFadeUpdate);
+INCLUDE_ASM(fldPanelMmtMapUpdateCameraBlend);
+INCLUDE_ASM(fldPanelMmtMapRandomizeDirections);
+INCLUDE_ASM(fldATDngStencilMaskDraw);
+INCLUDE_ASM(fldPanelMmtMapNop);
+INCLUDE_ASM(fldPanelMmtMapSwapShortPair);
+INCLUDE_ASM(fldPanelMmtMapUpdateOpen);
+INCLUDE_ASM(fldPanelMmtMapUpdateEaseTimers);
+INCLUDE_ASM(fldPanelMmtMapUpdateEnvFade);
+INCLUDE_ASM(fldPanelIconGetSpriteNo);
+INCLUDE_ASM(fldPanelMmtMapSelectCameraPreset);
+INCLUDE_ASM(fldPanelMmtMapCheckRangeQuestDone);
+INCLUDE_ASM(fldPanelMmtMapStartCameraDrift);
+INCLUDE_ASM(fldATDngCheckAreaOpen);
+INCLUDE_ASM(fldPanelMmtMapSpriteInitParticles);
+INCLUDE_ASM(fldPanelMmtMapSetFloorCellsLow);
+INCLUDE_ASM(fldPanelMmtMapSetFloorCellsHigh);
+INCLUDE_ASM(fldPanelMmtMapGetListPos);
+INCLUDE_ASM(fldPanelMmtMapUpdateWave);
+INCLUDE_ASM(fldRenderStateSetDefault2D);
+INCLUDE_ASM(fldATDngPanelDraw);
+INCLUDE_ASM(cmpMenuMainDrawPanels);
+INCLUDE_ASM(fldATDngMarkListDraw);
+INCLUDE_ASM(cmpDungeonMenuDraw);
+INCLUDE_ASM(fldATDngFloorPanelDraw);
+INCLUDE_ASM(fldPanelRingDraw);
+INCLUDE_ASM(cmpPanelSpriteDrawSet);
+INCLUDE_ASM(cmpDungeonFloorMarkDraw);
+INCLUDE_ASM(cmpPanelSpriteDraw);
+INCLUDE_ASM(cmpPanelSpriteFadeDraw);
+INCLUDE_ASM(cmpRingMeshDraw);
+INCLUDE_ASM(cmpCircleMeshDraw);
+INCLUDE_ASM(cmpPanelIconDraw);
+INCLUDE_ASM(cmpMapPanelMarkerDraw);
+INCLUDE_ASM(cmpMapPanelGetEntryPosition);
+INCLUDE_ASM(cmpPanelRectDraw);
+INCLUDE_ASM(campDrawWipeQuad);
+INCLUDE_ASM(fldPanelFrameQuadDraw);
+INCLUDE_ASM(campDrawEffectBuildQuad);
+INCLUDE_ASM(fldPanelCornerSpriteDraw);
+INCLUDE_ASM(fldPanelEdgeDraw);
+INCLUDE_ASM(fldPanelArrowDraw);
+INCLUDE_ASM(fldPanelCornerDraw);
+INCLUDE_ASM(fldPanelBarDraw);
+INCLUDE_ASM(fldPanelSpriteBarDraw);
+INCLUDE_ASM(fldSpriteDrawDistortMesh);
+INCLUDE_ASM(fldPanelMmtMapInitMarkers);
+INCLUDE_ASM(campInitHelpTable);
+INCLUDE_ASM(fldMenuDraw);
+INCLUDE_ASM(fldMenuListEntryDraw);

@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_LAST2.h"
 
-INCLUDE_ASM(_ZN3btl4boss5LAST210InitializeEv); // void btl::boss::LAST2::Initialize(btl::boss::LAST2 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST26UpdateEP24btlBossPackageUpdate_tag); // void btl::boss::LAST2::Update(btl::boss::LAST2 *this, btlBossPackageUpdate *)
-INCLUDE_ASM(_ZN3btl4boss5LAST214PhaseBeginningEv); // void btl::boss::LAST2::PhaseBeginning(btl::boss::LAST2 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST213ActionPrepareEP31btlBossPackageActionPrepare_tagP21btlBossActionData_tag); // void btl::boss::LAST2::ActionPrepare(btl::boss::LAST2 *this, btlBossPackageActionPrepare *, btlBossActionData *)
-INCLUDE_ASM(_ZN3btl4boss5LAST213ActionAIStartEPNS_7PackageEP24btlBossActionAIStart_tag); // __int64 btl::boss::LAST2::ActionAIStart(btl::boss::LAST2 *this, btl::Package *, btlBossActionAIStart *)
-INCLUDE_ASM(_ZN3btl4boss5LAST211ActionAIEndEP29btlBossPackageActionAIEnd_tagP24btlBossActionContext_tag); // __int64 btl::boss::LAST2::ActionAIEnd(btl::boss::LAST2 *this, btlBossPackageActionAIEnd *, btlBossActionContext *)
-INCLUDE_ASM(_ZN3btl4boss5LAST238IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagt); // __int64 btl::boss::LAST2::IsSwitchToChantSkillExtensionAnimation(btl::boss::LAST2 *this, __int64, btlAISelectAnchor *)
-INCLUDE_ASM(_ZN3btl4boss5LAST231IsChangeSkillExtensionAnimationElPvt); // bool btl::boss::LAST2::IsChangeSkillExtensionAnimation(btl::boss::LAST2 *this, __int64 package, void *action, unsigned __int16 skillId)
-INCLUDE_ASM(_ZN3btl4boss5LAST229ChangeSkillExtensionAnimationElP31btlBossActionChangeSkillExt_tagt); // __int64 btl::boss::LAST2::ChangeSkillExtensionAnimation(btl::boss::LAST2 *this, __int64, btlBossActionChangeSkillExt *)
-INCLUDE_ASM(_ZN3btl4boss5LAST218GetSkillShotTimingElP32btlBossActionSkillShotTiming_tagt); // float btl::boss::LAST2::GetSkillShotTiming(btl::boss::LAST2 *this, __int64, btlBossActionSkillShotTiming *)
-INCLUDE_ASM(_ZN3btl4boss5LAST213OnActionStartEv); // void btl::boss::LAST2::OnActionStart(btl::boss::LAST2 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST213ActionEndTurnEP31btlBossPackageActionEndTurn_tagP24btlBossActionEndTurn_tag); // void btl::boss::LAST2::ActionEndTurn(btl::boss::LAST2 *this, btlBossPackageActionEndTurn *, btlBossActionEndTurn *)
-INCLUDE_ASM(_ZN3btl4boss5LAST221ConvertInvisibleFlagsElP31btlBossActionInvisibleFlags_tagj); // __int64 btl::boss::LAST2::ConvertInvisibleFlags(btl::boss::LAST2 *this, __int64, btlBossActionInvisibleFlags *, unsigned int)
-INCLUDE_ASM(_ZN3btl4boss5LAST214IsHoldUpResultEv); // bool btl::boss::LAST2::IsHoldUpResult(btl::boss::LAST2 *this)
-INCLUDE_ASM(_ZN3btl4boss5LAST215CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf); // __int64 btl::boss::LAST2::CalculateCamera(btl::boss::LAST2 *this, btl::Package *package, btl::CameraController *camera, float deltaTime)
-INCLUDE_ASM(_ZN3btl4boss5LAST213IsEnemyActionEP27btlBossActionEnemyCheck_tag); // __int64 btl::boss::LAST2::IsEnemyAction(btl::boss::LAST2 *this, btlBossActionEnemyCheck *)
-INCLUDE_ASM(_ZN3btl4boss5LAST219GetEnemyActionFrameEP34btlBossPackageEnemyActionFrame_tagP33btlBossActionEnemyActionFrame_tag); // __int64 btl::boss::LAST2::GetEnemyActionFrame(btl::boss::LAST2 *this, btlBossPackageEnemyActionFrame *, btlBossActionEnemyActionFrame *)
-INCLUDE_ASM(_ZN3btl4boss5LAST219AffectSkillEfficacyEllP36btlBossActionAffectSkillEfficacy_tagP29btlAffectTargetResultView_tagi); // void btl::boss::LAST2::AffectSkillEfficacy(btl::boss::LAST2 *this, __int64, __int64, btlBossActionAffectSkillEfficacy *, btlAffectTargetResultView *, int)
-INCLUDE_ASM(_ZN3btl4boss5LAST218SetSkillLastAffectEP36btlBossPackageSetSkillLastAffect_tagP21btlBossActionData_tagP23btlBossAffectTarget_tagt); // void btl::boss::LAST2::SetSkillLastAffect(btl::boss::LAST2 *this, btlBossPackageSetSkillLastAffect *, btlBossActionData *, btlBossAffectTarget *, unsigned __int16)
-INCLUDE_ASM(_ZN3btl4boss5LAST214AdjustEfficacyEP30btlBossPackageCalcEfficacy_taglP22btlBossActionParam_tag); // void btl::boss::LAST2::AdjustEfficacy(btl::boss::LAST2 *this, btlBossPackageCalcEfficacy *, __int64, btlBossActionParam *)
-INCLUDE_ASM(_ZN3btl4boss5LAST214GetTotalDamageEv); // __int64 btl::boss::LAST2::GetTotalDamage(btl::boss::LAST2 *this)
+INCLUDE_ASM(_ZN3btl4boss5LAST210InitializeEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST26UpdateEP24btlBossPackageUpdate_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST214PhaseBeginningEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST213ActionPrepareEP31btlBossPackageActionPrepare_tagP21btlBossActionData_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST213ActionAIStartEPNS_7PackageEP24btlBossActionAIStart_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST211ActionAIEndEP29btlBossPackageActionAIEnd_tagP24btlBossActionContext_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST238IsSwitchToChantSkillExtensionAnimationElP21btlAISelectAnchor_tagt);
+INCLUDE_ASM(_ZN3btl4boss5LAST231IsChangeSkillExtensionAnimationElPvt);
+INCLUDE_ASM(_ZN3btl4boss5LAST229ChangeSkillExtensionAnimationElP31btlBossActionChangeSkillExt_tagt);
+INCLUDE_ASM(_ZN3btl4boss5LAST218GetSkillShotTimingElP32btlBossActionSkillShotTiming_tagt);
+INCLUDE_ASM(_ZN3btl4boss5LAST213OnActionStartEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST213ActionEndTurnEP31btlBossPackageActionEndTurn_tagP24btlBossActionEndTurn_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST221ConvertInvisibleFlagsElP31btlBossActionInvisibleFlags_tagj);
+INCLUDE_ASM(_ZN3btl4boss5LAST214IsHoldUpResultEv);
+INCLUDE_ASM(_ZN3btl4boss5LAST215CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
+INCLUDE_ASM(_ZN3btl4boss5LAST213IsEnemyActionEP27btlBossActionEnemyCheck_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST219GetEnemyActionFrameEP34btlBossPackageEnemyActionFrame_tagP33btlBossActionEnemyActionFrame_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST219AffectSkillEfficacyEllP36btlBossActionAffectSkillEfficacy_tagP29btlAffectTargetResultView_tagi);
+INCLUDE_ASM(_ZN3btl4boss5LAST218SetSkillLastAffectEP36btlBossPackageSetSkillLastAffect_tagP21btlBossActionData_tagP23btlBossAffectTarget_tagt);
+INCLUDE_ASM(_ZN3btl4boss5LAST214AdjustEfficacyEP30btlBossPackageCalcEfficacy_taglP22btlBossActionParam_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST214GetTotalDamageEv);

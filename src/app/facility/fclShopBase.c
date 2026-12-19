@@ -1,101 +1,101 @@
 #include "include_asm.h"
 #include "app/facility/fclShopBase.h"
 
-INCLUDE_ASM(fclShopBaseEquipBindingSetup); // unsigned int *fclShopBaseEquipBindingSetup(fclShopSelectEquipWork *, _fclShopBaseWork_t *)
-INCLUDE_ASM(fclShopBaseHelpBindingSetup); // unsigned int *fclShopBaseHelpBindingSetup(fclShopSelectHelpWork *, _fclShopBaseWork_t *)
-INCLUDE_ASM(fclWeaponCursorGetEntry); // float *fclWeaponCursorGetEntry(fclWeaponCursorList *, int, __int64 *)
-INCLUDE_ASM(fclShopTaskStart); // __int64 *fclShopTaskStart(fclShopSelectMoneyWork *, int, __int64 *)
-INCLUDE_ASM(fclWeaponCursorSetPos); // void fclWeaponCursorSetPos(fclWeaponTopTag *, int, float, float)
-INCLUDE_ASM(fclWeaponCursorSetRect); // float *fclWeaponCursorSetRect(fclWeaponTopTag *, int, char, float, float)
-INCLUDE_ASM(fclShopBaseInputEnd); // __int64 fclShopBaseInputEnd(fclWeaponTopTag *, int)
-INCLUDE_ASM(fclShopBaseInputBegin); // __int64 fclShopBaseInputBegin(fclWeaponTopTag *, int)
-INCLUDE_ASM(fclShopTalkLineDraw); // void fclShopTalkLineDraw(fclShopSelectArrowWork *)
-INCLUDE_ASM(fclShopTaskEnd); // void fclShopTaskEnd(fclShopSelectArrowWork *, int)
-INCLUDE_ASM(fclShopBaseGetUserID); // __int16 fclShopBaseGetUserID(unsigned __int16 itemID)
-INCLUDE_ASM(fclShopBaseCreateMemberList); // __int64 fclShopBaseCreateMemberList(fclShopBaseMemberIds *)
-INCLUDE_ASM(fclShopBaseCheckFixedItem); // bool fclShopBaseCheckFixedItem(_fclShopBaseItemList_t *)
-INCLUDE_ASM(fclShopBaseCheckBuyCustom); // bool fclShopBaseCheckBuyCustom(fclShopBaseListEntry *, int)
-INCLUDE_ASM(fclShopBaseFindArcana); // __int64 fclShopBaseFindArcana()
-INCLUDE_ASM(fclShopBaseStart); // gfdTask *fclShopBaseStart(gfdTask *id, void *pCallback, _fclShopBaseTbl_t *pTable, __int16 state, char flag)
-INCLUDE_ASM(fclShopBaseUpdateMain); // __int64 fclShopBaseUpdateMain(gfdTask *a1, long double a2)
-INCLUDE_ASM(fclShopBaseDell); // void fclShopBaseDell(gfdTask *id)
-INCLUDE_ASM(fclShopBaseGetItemListData); // _fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemWork_t *pItemWork, int no)
-INCLUDE_ASM(fclShopBaseInitHandle); // void fclShopBaseInitHandle(__int64)
-INCLUDE_ASM(fclShopBaseWorkInit); // void fclShopBaseWorkInit(_DWORD, char)
-INCLUDE_ASM(fclShopBaseGetFlag); // __int64 fclShopBaseGetFlag(__int64 a1)
-INCLUDE_ASM(fclShopBaseUpdateShopNewListFlag); // void fclShopBaseUpdateShopNewListFlag()
-INCLUDE_ASM(fclShopBaseSetTalkTable); // __int64 fclShopBaseSetTalkTable(__int64 a1)
-INCLUDE_ASM(fclShopBaseModelAnimeSet); // __int64 fclShopBaseModelAnimeSet(gfdTask *, _QWORD, _QWORD)
-INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance); // __int64 fclShopBaseBgModelAnimeAdvance(gfdTask *)
-INCLUDE_ASM(fclShopBaseBgModelMotionSync); // char fclShopBaseBgModelMotionSync(gfdTask *id)
-INCLUDE_ASM(fclShopBaseBgModelSetVisible); // void fclShopBaseBgModelSetVisible(gfdTask *id, char visible)
-INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible); // void fclShopBaseFieldNpcModelSetVisible(int major, int minor, int sub, char visible)
-INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0); // void fclShopBaseFieldNpcModelSetStartPosData_SCENE0(gfdTask *id, int major, int minor, int sub, char inVisible)
-INCLUDE_ASM(fclShopBaseSetBuyConfCursorTypeLateral); // void fclShopBaseSetBuyConfCursorTypeLateral(gfdTask *id)
-INCLUDE_ASM(fclShopBaseWorkTerm); // __int64 fclShopBaseWorkTerm(gfdTask *)
-INCLUDE_ASM(fclShopBaseGetEquipConfCursor); // __int64 fclShopBaseGetEquipConfCursor(gfdTask *)
-INCLUDE_ASM(fclShopBaseGetEquipSellCursor); // __int64 fclShopBaseGetEquipSellCursor(gfdTask *)
-INCLUDE_ASM(fclShopBaseGetSellConfCursor); // __int64 fclShopBaseGetSellConfCursor(gfdTask *)
-INCLUDE_ASM(fclShopBaseGetAllSellCursor); // __int64 fclShopBaseGetAllSellCursor(fclShopBaseCursorState *)
-INCLUDE_ASM(scrGetCommandTimer); // int scrGetCommandTimer()
-INCLUDE_ASM(fclShopBaseHelpTaskWaitStart); // void fclShopBaseHelpTaskWaitStart()
-INCLUDE_ASM(fclShopBaseCheckWait); // __int64 fclShopBaseCheckWait()
-INCLUDE_ASM(fclShopBaseGetState); // __int64 fclShopBaseGetState()
-INCLUDE_ASM(fclShopBaseGetOpenFlag); // __int64 fclShopBaseGetOpenFlag()
-INCLUDE_ASM(fclShopBaseCheckEnd); // __int64 fclShopBaseCheckEnd()
-INCLUDE_ASM(fclShopBaseEnd); // void fclShopBaseEnd()
-INCLUDE_ASM(fclShopBaseGetTask); // __int64 fclShopBaseGetTask()
-INCLUDE_ASM(fclShopBaseGetGameData); // __int64 fclShopBaseGetGameData()
-INCLUDE_ASM(fclShopBaseReadStart); // __int64 fclShopBaseReadStart(_fclShopBaseWork_t *)
-INCLUDE_ASM(fclShopBaseSetState); // __int64 fclShopBaseSetState(_fclShopBaseWork_t *, _QWORD)
-INCLUDE_ASM(fclShopBaseCreateTopMenu); // void fclShopBaseCreateTopMenu(_fclShopBaseWork_t *pWork)
-INCLUDE_ASM(fclShopBaseSetBuySelect); // void fclShopBaseSetBuySelect(_fclShopBaseWork_t *pWork)
-INCLUDE_ASM(fclShopBasePlayTalkVoice); // void fclShopBasePlayTalkVoice(fclShopBaseTalkWork *, int)
-INCLUDE_ASM(fclShopBaseCreateBuyItemList); // int fclShopBaseCreateBuyItemList(_fclShopBaseList_t *pList, int type, unsigned __int8 subType, unsigned int flag)
-INCLUDE_ASM(fclShopBaseAddBuyItemList); // __int64 fclShopBaseAddBuyItemList(fclShopBaseItemListWork *, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
-INCLUDE_ASM(j_fclCommonCheckBuyItem); // __int64 j_fclCommonCheckBuyItem(__int64 a1)
-INCLUDE_ASM(fclShopBaseSortCompare); // __int64 fclShopBaseSortCompare(fclShopBaseSortKey *, fclShopBaseSortKey *)
-INCLUDE_ASM(fclShopBaseCompareFlagDesc); // __int64 fclShopBaseCompareFlagDesc(fclShopBaseFlagLeft *, fclShopBaseFlagRight *)
-INCLUDE_ASM(fclShopBaseCheckBuyableItem); // __int64 fclShopBaseCheckBuyableItem(__int64 itemId)
-INCLUDE_ASM(fclShopBaseCheckCardTradeItem); // __int64 fclShopBaseCheckCardTradeItem(__int64 a1)
-INCLUDE_ASM(fclShopBaseCompareSellFlagDesc); // __int64 fclShopBaseCompareSellFlagDesc(fclShopBaseSellFlagLeft *, fclShopBaseSellFlagRight *)
-INCLUDE_ASM(fclShopBaseCheckBookItem); // __int64 fclShopBaseCheckBookItem(__int64 a1)
-INCLUDE_ASM(fclShopBaseCheckMarketItem); // __int64 fclShopBaseCheckMarketItem(__int64 a1)
-INCLUDE_ASM(fclShopBaseCheckTimedItem); // __int64 fclShopBaseCheckTimedItem(__int64 a1)
-INCLUDE_ASM(fclShopBaseCheckBuyEquip); // __int64 fclShopBaseCheckBuyEquip(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclShopBaseFindTradeEntry); // fclShopBase_9D9C80_ret_t *fclShopBaseFindTradeEntry(__int64 a1)
-INCLUDE_ASM(fclShopBaseSortRowsAdaptive); // __int64 fclShopBaseSortRowsAdaptive(__int64 result, fclShopBaseSortRow *a2, __int64 (**a3)(__int64, __int64), unsigned __int64 a4, fclShopBaseSortRow *a5, signed __int64 a6)
-INCLUDE_ASM(fclShopBaseMergeSortBuffered); // __int64 fclShopBaseMergeSortBuffered(fclShopBaseSortEntry *, fclShopBaseSortRow *, __int64 (**a3)(__int64, __int64), unsigned __int64, fclShopBaseSortRow *)
-INCLUDE_ASM(fclShopBaseMergeAdaptive); // __int64 fclShopBaseMergeAdaptive(__int64 result, fclShopBaseSortRow *a2, fclShopBaseSortRow *a3, __int64 (**a4)(__int64, __int64), __int64 a5, __int64 a6, fclShopBaseSortBufferEntry *, __int64 a8)
-INCLUDE_ASM(fclShopBaseCreateSellItemList); // void fclShopBaseCreateSellItemList(fclShopBaseSellListWork *, void *)
-INCLUDE_ASM(fclShopBaseAddSellItemListEx); // void fclShopBaseAddSellItemListEx(fclShopBaseSellListWork *, int, int, int, int)
-INCLUDE_ASM(fclShopBaseCompareItemCategory); // __int64 fclShopBaseCompareItemCategory(fclShopBaseItemLeft *, fclShopBaseItemRight *)
-INCLUDE_ASM(fclShopBaseItemListReset); // void fclShopBaseItemListReset(_fclShopBaseItemWork_t *pItemWork)
-INCLUDE_ASM(fclShopBaseSortBuyItemList); // void fclShopBaseSortBuyItemList(fclShopBaseItemListWork *, __int64, unsigned int, char)
-INCLUDE_ASM(fclShopBaseAddBuyEquipOther); // __int64 fclShopBaseAddBuyEquipOther(fclShopBaseItemListWork *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fclShopBaseCompareItemCategoryDesc); // __int64 fclShopBaseCompareItemCategoryDesc(fclShopBaseItemAltLeft *, fclShopBaseItemAltRight *)
-INCLUDE_ASM(fclShopBaseAddBuyEquipCurrent); // __int64 fclShopBaseAddBuyEquipCurrent(fclShopBaseItemListWork *, __int16, int)
-INCLUDE_ASM(fclShopBaseAddBuyEquipAll); // __int64 fclShopBaseAddBuyEquipAll(fclShopBaseItemListWork *, __int16, int)
-INCLUDE_ASM(fclShopBaseUpdateIdleTalk); // void fclShopBaseUpdateIdleTalk(fclShopBaseTalkWork *)
-INCLUDE_ASM(fclShopBaseDecideBuyItem); // __int64 fclShopBaseDecideBuyItem(_fclShopBaseWork_t *)
-INCLUDE_ASM(fclShopBaseBuyChangeMember); // __int64 fclShopBaseBuyChangeMember(fclShopBaseMemberChangeWork *)
-INCLUDE_ASM(fclShopBaseCheckBuyItemLimit); // __int64 fclShopBaseCheckBuyItemLimit(_fclShopBaseWork_t *, fclShopBaseBuyCheckEntry *)
-INCLUDE_ASM(fclShopBaseDecideEquipItem); // __int64 fclShopBaseDecideEquipItem(_fclShopBaseWork_t *)
-INCLUDE_ASM(fclShopBaseGetCursorStep); // __int64 fclShopBaseGetCursorStep(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclShopBaseAddItemNum); // __int64 fclShopBaseAddItemNum(fclShopBaseBoughtItem *, int)
-INCLUDE_ASM(fclShopBaseUpdateBuyMaxNum); // void fclShopBaseUpdateBuyMaxNum(fclShopBaseBuyListWork *, int)
-INCLUDE_ASM(fclShopBaseOpenItemList); // __int64 fclShopBaseOpenItemList(_fclShopBaseWork_t *)
-INCLUDE_ASM(fclShopBaseAddBuyGunList); // __int64 fclShopBaseAddBuyGunList(fclShopBaseItemListWork *, __int16, unsigned __int16, __int16)
-INCLUDE_ASM(fclShopBaseSellItem); // void fclShopBaseSellItem(int price, unsigned __int16 itemID, unsigned __int8 num)
-INCLUDE_ASM(fclShopBaseSellDecide); // void fclShopBaseSellDecide(_fclShopBaseWork_t *pWork)
-INCLUDE_ASM(fclShopBaseCollectBuyableItems); // __int64 fclShopBaseCollectBuyableItems(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(fclShopBaseSetExit); // void fclShopBaseSetExit(_fclShopBaseWork_t *pWork)
-INCLUDE_ASM(fclShopSwitchInitTable); // void fclShopSwitchInitTable()
-INCLUDE_ASM(fclStampShopTaskStart); // gfdTask *fclStampShopTaskStart(gfdTask *a1)
-INCLUDE_ASM(fclMementosPointShopUpdate); // __int64 fclMementosPointShopUpdate(gfdTask *a1)
-INCLUDE_ASM(fclStampShopTaskDestroy); // __int64 fclStampShopTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclStampShopCheckEnd); // __int64 fclStampShopCheckEnd()
-INCLUDE_ASM(fclStampShopDraw); // void fclStampShopDraw(__int64, fclStampShopDrawWork *)
-INCLUDE_ASM(_ZN18fclVintageShopTaskC1EP19fclMemAllocator_tag); // unsigned int *fclVintageShopTask::fclVintageShopTask(fclVintageShopTaskObject *, fclMemAllocator *)
-INCLUDE_ASM(_ZN18fclVintageShopTaskD1Ev); // unsigned int *fclVintageShopTask::~fclVintageShopTask(fclVintageShopTaskObject *)
-INCLUDE_ASM(_ZN18fclVintageShopTask7ReleaseEv); // unsigned int *fclVintageShopTask::Release(fclVintageShopTask *this)
+INCLUDE_ASM(fclShopBaseEquipBindingSetup);
+INCLUDE_ASM(fclShopBaseHelpBindingSetup);
+INCLUDE_ASM(fclWeaponCursorGetEntry);
+INCLUDE_ASM(fclShopTaskStart);
+INCLUDE_ASM(fclWeaponCursorSetPos);
+INCLUDE_ASM(fclWeaponCursorSetRect);
+INCLUDE_ASM(fclShopBaseInputEnd);
+INCLUDE_ASM(fclShopBaseInputBegin);
+INCLUDE_ASM(fclShopTalkLineDraw);
+INCLUDE_ASM(fclShopTaskEnd);
+INCLUDE_ASM(fclShopBaseGetUserID);
+INCLUDE_ASM(fclShopBaseCreateMemberList);
+INCLUDE_ASM(fclShopBaseCheckFixedItem);
+INCLUDE_ASM(fclShopBaseCheckBuyCustom);
+INCLUDE_ASM(fclShopBaseFindArcana);
+INCLUDE_ASM(fclShopBaseStart);
+INCLUDE_ASM(fclShopBaseUpdateMain);
+INCLUDE_ASM(fclShopBaseDell);
+INCLUDE_ASM(fclShopBaseGetItemListData);
+INCLUDE_ASM(fclShopBaseInitHandle);
+INCLUDE_ASM(fclShopBaseWorkInit);
+INCLUDE_ASM(fclShopBaseGetFlag);
+INCLUDE_ASM(fclShopBaseUpdateShopNewListFlag);
+INCLUDE_ASM(fclShopBaseSetTalkTable);
+INCLUDE_ASM(fclShopBaseModelAnimeSet);
+INCLUDE_ASM(fclShopBaseBgModelAnimeAdvance);
+INCLUDE_ASM(fclShopBaseBgModelMotionSync);
+INCLUDE_ASM(fclShopBaseBgModelSetVisible);
+INCLUDE_ASM(fclShopBaseFieldNpcModelSetVisible);
+INCLUDE_ASM(fclShopBaseFieldNpcModelSetStartPosData_SCENE0);
+INCLUDE_ASM(fclShopBaseSetBuyConfCursorTypeLateral);
+INCLUDE_ASM(fclShopBaseWorkTerm);
+INCLUDE_ASM(fclShopBaseGetEquipConfCursor);
+INCLUDE_ASM(fclShopBaseGetEquipSellCursor);
+INCLUDE_ASM(fclShopBaseGetSellConfCursor);
+INCLUDE_ASM(fclShopBaseGetAllSellCursor);
+INCLUDE_ASM(scrGetCommandTimer);
+INCLUDE_ASM(fclShopBaseHelpTaskWaitStart);
+INCLUDE_ASM(fclShopBaseCheckWait);
+INCLUDE_ASM(fclShopBaseGetState);
+INCLUDE_ASM(fclShopBaseGetOpenFlag);
+INCLUDE_ASM(fclShopBaseCheckEnd);
+INCLUDE_ASM(fclShopBaseEnd);
+INCLUDE_ASM(fclShopBaseGetTask);
+INCLUDE_ASM(fclShopBaseGetGameData);
+INCLUDE_ASM(fclShopBaseReadStart);
+INCLUDE_ASM(fclShopBaseSetState);
+INCLUDE_ASM(fclShopBaseCreateTopMenu);
+INCLUDE_ASM(fclShopBaseSetBuySelect);
+INCLUDE_ASM(fclShopBasePlayTalkVoice);
+INCLUDE_ASM(fclShopBaseCreateBuyItemList);
+INCLUDE_ASM(fclShopBaseAddBuyItemList);
+INCLUDE_ASM(j_fclCommonCheckBuyItem);
+INCLUDE_ASM(fclShopBaseSortCompare);
+INCLUDE_ASM(fclShopBaseCompareFlagDesc);
+INCLUDE_ASM(fclShopBaseCheckBuyableItem);
+INCLUDE_ASM(fclShopBaseCheckCardTradeItem);
+INCLUDE_ASM(fclShopBaseCompareSellFlagDesc);
+INCLUDE_ASM(fclShopBaseCheckBookItem);
+INCLUDE_ASM(fclShopBaseCheckMarketItem);
+INCLUDE_ASM(fclShopBaseCheckTimedItem);
+INCLUDE_ASM(fclShopBaseCheckBuyEquip);
+INCLUDE_ASM(fclShopBaseFindTradeEntry);
+INCLUDE_ASM(fclShopBaseSortRowsAdaptive);
+INCLUDE_ASM(fclShopBaseMergeSortBuffered);
+INCLUDE_ASM(fclShopBaseMergeAdaptive);
+INCLUDE_ASM(fclShopBaseCreateSellItemList);
+INCLUDE_ASM(fclShopBaseAddSellItemListEx);
+INCLUDE_ASM(fclShopBaseCompareItemCategory);
+INCLUDE_ASM(fclShopBaseItemListReset);
+INCLUDE_ASM(fclShopBaseSortBuyItemList);
+INCLUDE_ASM(fclShopBaseAddBuyEquipOther);
+INCLUDE_ASM(fclShopBaseCompareItemCategoryDesc);
+INCLUDE_ASM(fclShopBaseAddBuyEquipCurrent);
+INCLUDE_ASM(fclShopBaseAddBuyEquipAll);
+INCLUDE_ASM(fclShopBaseUpdateIdleTalk);
+INCLUDE_ASM(fclShopBaseDecideBuyItem);
+INCLUDE_ASM(fclShopBaseBuyChangeMember);
+INCLUDE_ASM(fclShopBaseCheckBuyItemLimit);
+INCLUDE_ASM(fclShopBaseDecideEquipItem);
+INCLUDE_ASM(fclShopBaseGetCursorStep);
+INCLUDE_ASM(fclShopBaseAddItemNum);
+INCLUDE_ASM(fclShopBaseUpdateBuyMaxNum);
+INCLUDE_ASM(fclShopBaseOpenItemList);
+INCLUDE_ASM(fclShopBaseAddBuyGunList);
+INCLUDE_ASM(fclShopBaseSellItem);
+INCLUDE_ASM(fclShopBaseSellDecide);
+INCLUDE_ASM(fclShopBaseCollectBuyableItems);
+INCLUDE_ASM(fclShopBaseSetExit);
+INCLUDE_ASM(fclShopSwitchInitTable);
+INCLUDE_ASM(fclStampShopTaskStart);
+INCLUDE_ASM(fclMementosPointShopUpdate);
+INCLUDE_ASM(fclStampShopTaskDestroy);
+INCLUDE_ASM(fclStampShopCheckEnd);
+INCLUDE_ASM(fclStampShopDraw);
+INCLUDE_ASM(_ZN18fclVintageShopTaskC1EP19fclMemAllocator_tag);
+INCLUDE_ASM(_ZN18fclVintageShopTaskD1Ev);
+INCLUDE_ASM(_ZN18fclVintageShopTask7ReleaseEv);

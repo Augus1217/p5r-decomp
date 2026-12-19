@@ -1,22 +1,22 @@
 #include "include_asm.h"
 #include "lib/nex/NATTraversalReportInternalProtocolClient.h"
 
-INCLUDE_ASM(_ZN2nn3nex40NATTraversalReportInternalProtocolClientD0Ev); // void nn::nex::NATTraversalReportInternalProtocolClient::~NATTraversalReportInternalProtocolClient(nn::nex::NATTraversalReportInternalProtocolClient *)
-INCLUDE_ASM(_ZNK2nn3nex40NATTraversalReportInternalProtocolClient15CreateResponderEv); // __int64 nn::nex::NATTraversalReportInternalProtocolClient::CreateResponder(nn::nex::NATTraversalReportInternalProtocolClient *this)
-INCLUDE_ASM(_ZN2nn3nex25NATTraversalRelayProtocol13InitiateProbeERKNS0_10StationURLE); // __int64 nn::nex::NATTraversalRelayProtocol::InitiateProbe(nn::nex::NATTraversalRelayProtocol *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex11_Type_qlistINS0_16_Type_stationurlEE7ExtractEPNS0_7MessageEPNS0_5qListINS0_10StationURLEEE); // __int64 nn::nex::_Type_qlist<nn::nex::_Type_stationurl>::Extract(nn::nex::Message *, nn::nex::qList *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEED0Ev); // void nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::~PseudoGlobalVariable(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE21AllocateExtraContextsEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::AllocateExtraContexts(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE17FreeExtraContextsEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::FreeExtraContexts(nn::nex::PseudoGlobalVariable *this)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE12ResetContextEj); // void nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::ResetContext(void *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE7GetNextEv); // __int64 nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::GetNext(void *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE7SetNextEPNS0_24PseudoGlobalVariableRootE); // void nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::SetNext(void *, nn::nex::PseudoGlobalVariableRoot *)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE13ResetContextsEv); // void nn::nex::PseudoGlobalVariable<nn::nex::NATTraversalDDLDeclarations>::ResetContexts(void *)
-INCLUDE_ASM(_ZN2nn3nex27NATTraversalDDLDeclarations6CreateEv); // __int64 nn::nex::NATTraversalDDLDeclarations::Create()
-INCLUDE_ASM(_ZN2nn3pia7session7Session14SetMeshSettingEPKh); // nn::pia::Result nn::pia::session::Session::SetMeshSetting(__int16 *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh14CreateInstanceERKNS2_7SettingE); // nn::pia::Result nn::pia::mesh::Mesh::CreateInstance(nn::pia::mesh::Mesh *this, nn::pia::mesh::Mesh::Setting *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh10InitializeERKNS2_7SettingEb); // nn::pia::Result nn::pia::mesh::Mesh::Initialize(nn::pia::mesh::Mesh *this, nn::pia::mesh::Mesh::Setting *, bool)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh15DestroyInstanceEv); // __int64 nn::pia::mesh::Mesh::DestroyInstance(nn::pia::mesh::Mesh *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh7CleanupEv); // void nn::pia::mesh::Mesh::Cleanup(nn::pia::mesh::Mesh *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4MeshC2ERKNS2_7SettingE); // void nn::pia::mesh::Mesh::Mesh(nn::pia::mesh::Mesh *, nn::pia::mesh::Mesh::Setting *)
-INCLUDE_ASM(_ZN2nn3pia4mesh4MeshD1Ev); // void nn::pia::mesh::Mesh::~Mesh(nn::pia::mesh::Mesh *this)
+INCLUDE_ASM(_ZN2nn3nex40NATTraversalReportInternalProtocolClientD0Ev);
+INCLUDE_ASM(_ZNK2nn3nex40NATTraversalReportInternalProtocolClient15CreateResponderEv);
+INCLUDE_ASM(_ZN2nn3nex25NATTraversalRelayProtocol13InitiateProbeERKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex11_Type_qlistINS0_16_Type_stationurlEE7ExtractEPNS0_7MessageEPNS0_5qListINS0_10StationURLEEE);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEED0Ev);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE21AllocateExtraContextsEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE17FreeExtraContextsEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE12ResetContextEj);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE7GetNextEv);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE7SetNextEPNS0_24PseudoGlobalVariableRootE);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableINS0_27NATTraversalDDLDeclarationsEE13ResetContextsEv);
+INCLUDE_ASM(_ZN2nn3nex27NATTraversalDDLDeclarations6CreateEv);
+INCLUDE_ASM(_ZN2nn3pia7session7Session14SetMeshSettingEPKh);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh14CreateInstanceERKNS2_7SettingE);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh10InitializeERKNS2_7SettingEb);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh15DestroyInstanceEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4Mesh7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia4mesh4MeshC2ERKNS2_7SettingE);
+INCLUDE_ASM(_ZN2nn3pia4mesh4MeshD1Ev);

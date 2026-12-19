@@ -1,141 +1,141 @@
 #include "include_asm.h"
 #include "app/field/fldParty.h"
 
-INCLUDE_ASM(fldPartyInfoInit); // void fldPartyInfoInit(fldPtyInfo_t *pPtyInfo, appResrcUnit *pRes, unsigned int uid, void *pData)
-INCLUDE_ASM(fldPartyInfoRelease); // void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
-INCLUDE_ASM(fldPartyMoveUpdate_0); // __int64 fldPartyMoveUpdate_0(gfdTask *, long double)
-INCLUDE_ASM(fldPartyGetRandomOrderArray); // __int64 fldPartyGetRandomOrderArray(void *)
-INCLUDE_ASM(setAlyPosData); // void setAlyPosData(fldMainWork_t *pWork, int index, alyPosData_t *pAlyPosData)
-INCLUDE_ASM(fldPartyUpdateUnitMoves); // __int64 fldPartyUpdateUnitMoves(fldPCParty *, long double)
-INCLUDE_ASM(checkStateHit); // void checkStateHit(__int64, fldPartyStateWork *)
-INCLUDE_ASM(fldPartyMoveUpdate); // void fldPartyMoveUpdate(fldBGObjTaskWork *, __int64 a2, float a3)
-INCLUDE_ASM(fldPartyAnimUpdate); // __int64 fldPartyAnimUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldPartyGetActiveOrder); // __int64 fldPartyGetActiveOrder(gfdTask *a1, __int64 a2)
-INCLUDE_ASM(fldPartyGetStandardPos); // void fldPartyGetStandardPos(gfdTask *id, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, int index, long double ofsRad, _VmathVector3 *pPos)
-INCLUDE_ASM(getStandardPos); // __int64 getStandardPos(_QWORD, _VmathVector3 *, _VmathQuat *, _QWORD, _QWORD, _QWORD, _VmathVector3 *, long double)
-INCLUDE_ASM(fldPartySetStdPos); // __int64 fldPartySetStdPos(gfdTask *)
-INCLUDE_ASM(fldPartyForceUnitsWait); // void fldPartyForceUnitsWait(__int64)
-INCLUDE_ASM(fldPartySetStopState); // void fldPartySetStopState(fldPtyInfo_t *pPtyInfo)
-INCLUDE_ASM(fldPartyMoveStandardPos); // __int64 fldPartyMoveStandardPos(gfdTask *a1)
-INCLUDE_ASM(fldPartySetLinePos); // __int64 fldPartySetLinePos(gfdTask *a1)
-INCLUDE_ASM(fldPartyForceApproach); // __int64 fldPartyForceApproach(gfdTask *)
-INCLUDE_ASM(getLeaveDir); // __int64 getLeaveDir(__int64 a1, __int64 a2, float *a3, _VmathVector3 *a4)
-INCLUDE_ASM(fldPartyForceHide); // void fldPartyForceHide(gfdTask *id, char flag)
-INCLUDE_ASM(fldPartyUpdateFlags); // void fldPartyUpdateFlags(fldPartyPC *, char)
-INCLUDE_ASM(fldPartyClearCoverState); // unsigned __int16 *fldPartyClearCoverState(gfdTask *a1)
-INCLUDE_ASM(fldPartyNop); // void fldPartyNop()
-INCLUDE_ASM(fldPartySyncCoverState); // unsigned __int16 *fldPartySyncCoverState(gfdTask *a1)
-INCLUDE_ASM(fldPartyReqFrameOut); // void fldPartyReqFrameOut(gfdTask *id)
-INCLUDE_ASM(fldPartySetFsmDefault); // __int64 fldPartySetFsmDefault(gfdTask *a1)
-INCLUDE_ASM(fldPartyFsmRestart); // __int64 fldPartyFsmRestart(gfdTask *a1)
-INCLUDE_ASM(fldPartyCheckUnitStateHit); // __int64 fldPartyCheckUnitStateHit(gfdTask *a1, int a2)
-INCLUDE_ASM(fldPartyCheckStateHit); // __int64 fldPartyCheckStateHit(gfdTask *)
-INCLUDE_ASM(fldPartySetWalkOnly); // void fldPartySetWalkOnly(fldPartyUnit *)
-INCLUDE_ASM(fldPartySetCrouchOnly); // void fldPartySetCrouchOnly(fldPartyUnitCrouch *)
-INCLUDE_ASM(fldPartyUpdateNearBGHit); // __int64 fldPartyUpdateNearBGHit(gfdTask *a1)
-INCLUDE_ASM(fldPartyAdvanceBGObj); // __int64 fldPartyAdvanceBGObj(gfdTask *a1)
-INCLUDE_ASM(fldPartySetUnitAttach); // void fldPartySetUnitAttach(fldPartyUnitAttach *, char)
-INCLUDE_ASM(fldPartyIsAttached); // bool fldPartyIsAttached(fldPartyUnitStatus *)
-INCLUDE_ASM(fldPartyCheckStopState); // __int64 fldPartyCheckStopState(__int64 a1)
-INCLUDE_ASM(fldPartyCheckHideState); // __int64 fldPartyCheckHideState(__int64 a1)
-INCLUDE_ASM(fldPartySetPause); // void fldPartySetPause(fldPartyUnitPause *, char)
-INCLUDE_ASM(fldPartyIsPaused); // __int64 fldPartyIsPaused(fldPartyUnitPaused *)
-INCLUDE_ASM(fldPartySetCoverLookAt); // __int64 fldPartySetCoverLookAt(fldPartyCoverState *)
-INCLUDE_ASM(fldPartyGetFoundEnemyType); // __int64 fldPartyGetFoundEnemyType(fldPartyUnitEnemy *)
-INCLUDE_ASM(fldPartySetActive); // __int64 fldPartySetActive(gfdTask *, _QWORD)
-INCLUDE_ASM(fldPartyIsActive); // bool fldPartyIsActive(gfdTask *a1)
-INCLUDE_ASM(fldPartyCheckTalk); // int fldPartyCheckTalk(gfdTask *id)
-INCLUDE_ASM(fldPartyTalkStart); // __int64 fldPartyTalkStart(gfdTask *a1, gfdTask *a2, __int16 a3)
-INCLUDE_ASM(fldPartyTalkUpdate); // __int64 fldPartyTalkUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldPartyTalkShutdown); // __int64 fldPartyTalkShutdown(gfdTask *)
-INCLUDE_ASM(fldPartyInStart); // gfdTask *fldPartyInStart(gfdTask *a1)
-INCLUDE_ASM(fldPartyInRun); // __int64 fldPartyInRun(gfdTask *a1, long double a2)
-INCLUDE_ASM(fldPartyInRelease); // __int64 fldPartyInRelease(gfdTask *)
-INCLUDE_ASM(fldPartyCPosUpdate); // __int64 fldPartyCPosUpdate(gfdTask *a1)
-INCLUDE_ASM(fldPartyFindLockUnit); // __int64 fldPartyFindLockUnit(fldMainWork_t *, fldPartyLockUnit *)
-INCLUDE_ASM(fldPartyInfoSwap); // void fldPartyInfoSwap(fldPtyInfo_t *pPtyInfoA, fldPtyInfo_t *pPtyInfoB)
-INCLUDE_ASM(fldPartyAddUnit); // __int64 fldPartyAddUnit(gfdTask *, appResrcUnit *, unsigned int)
-INCLUDE_ASM(fldPartyBufReset); // __int64 fldPartyBufReset(gfdTask *a1)
-INCLUDE_ASM(fldPartySetMeshCulled); // __int64 fldPartySetMeshCulled(gfdTask *a1, char a2)
-INCLUDE_ASM(fldPartyInfoSetRes); // __int64 fldPartyInfoSetRes(gfdTask *a1, appResrcUnit *pResrc, unsigned int a3)
-INCLUDE_ASM(fldPartyDungeonMaskSet); // void fldPartyDungeonMaskSet(unsigned __int8 *pMask, char doSetup)
-INCLUDE_ASM(fldMaskCheckOBB); // char fldMaskCheckOBB(fldMaskData_t *pData, _VmathVector3 *pEye, collisOBB_t *pObb)
-INCLUDE_ASM(fldPartyTimerReset); // __int64 fldPartyTimerReset(fldPartyTimerOwner *)
-INCLUDE_ASM(fldPartyTimerAdd); // float fldPartyTimerAdd(fldPartyTimedObj *, float)
-INCLUDE_ASM(fldPartyClearFlag_0); // __int64 fldPartyClearFlag_0(fldPartyFlagOwner *)
-INCLUDE_ASM(waitTrans); // __int64 waitTrans(fldPartyStopUnit *)
-INCLUDE_ASM(turnEntry); // __int64 turnEntry(__int64 a1)
-INCLUDE_ASM(turnRun); // __int64 turnRun(fldPartyTurnState *)
-INCLUDE_ASM(turnExit); // __int64 turnExit(__int64 a1)
-INCLUDE_ASM(turnTrans); // __int64 turnTrans(fldPartyStopUnit *)
-INCLUDE_ASM(fldPartyStopEntry); // __int64 fldPartyStopEntry(fldPartyStopUnit *)
-INCLUDE_ASM(stopRun); // int stopRun(fldPartyCoverState *, float deltaTime)
-INCLUDE_ASM(stopTrans); // int stopTrans(fldPartyTransState *)
-INCLUDE_ASM(fldPartyMoveEntry); // __int64 fldPartyMoveEntry(fldPartyTransState *)
-INCLUDE_ASM(approachRun_0); // __int64 approachRun_0(void *, float)
-INCLUDE_ASM(fldPartyClearFlag); // __int64 fldPartyClearFlag(fldUnit_t *pUnit)
-INCLUDE_ASM(approachTrans); // __int64 approachTrans(fldPartyTransState *)
-INCLUDE_ASM(leaveEntry); // __int64 leaveEntry(fldPartyLeaveEntryState *)
-INCLUDE_ASM(leaveRun); // __int64 leaveRun(fldPartyLeaveSearchState *, float)
-INCLUDE_ASM(leaveTrans); // __int64 leaveTrans(fldPartyStopUnit *)
-INCLUDE_ASM(avoidEntry); // int avoidEntry(fldPartyUnitAttach *)
-INCLUDE_ASM(avoidRun); // int avoidRun(void *pData, float deltaTime)
-INCLUDE_ASM(avoidExit); // int avoidExit(fldPartyUnitAttach *)
-INCLUDE_ASM(avoidTrans); // int avoidTrans(fldPartyUnitAttach *)
-INCLUDE_ASM(fldPartyFadeOutStart); // __int64 fldPartyFadeOutStart(fldPartyFadeUnit *)
-INCLUDE_ASM(fldPartyFadeOutUpdate); // __int64 fldPartyFadeOutUpdate(fldPartyFadeUnit *, float)
-INCLUDE_ASM(fldPartyColorShow); // __int64 fldPartyColorShow(fldPartyColorUnit *)
-INCLUDE_ASM(fldPartyStopTrans); // __int64 fldPartyStopTrans(fldPartyStopUnit *)
-INCLUDE_ASM(hideEntry); // int hideEntry(fldPartyHideState *)
-INCLUDE_ASM(fldPartyStopRun); // __int64 fldPartyStopRun(fldPartyStopUnit *, float)
-INCLUDE_ASM(fldPartyRepopEntry); // __int64 fldPartyRepopEntry(fldPartyMoveUnit *)
-INCLUDE_ASM(fldPartyGetState); // __int64 fldPartyGetState(fldPartyObj *)
-INCLUDE_ASM(fldPartyFadeInStart); // __int64 fldPartyFadeInStart(fldPartyFadeUnit *)
-INCLUDE_ASM(fldPartyFadeInUpdate); // __int64 fldPartyFadeInUpdate(fldPartyFadeUnit *, float)
-INCLUDE_ASM(fldPartyFadeInEnd); // __int64 fldPartyFadeInEnd(fldPartyFadeInUnit *)
-INCLUDE_ASM(fldPartyCheckThreshold); // __int64 fldPartyCheckThreshold(fldPartyThresholdOwner *)
-INCLUDE_ASM(fldPartySetupSearchBC); // __int64 fldPartySetupSearchBC(fldPartyLeaveSearchState *)
-INCLUDE_ASM(fldPartyUpdateRotation); // __int64 fldPartyUpdateRotation(fldPartyMember *, float)
-INCLUDE_ASM(fldPartyEndSearch); // __int64 fldPartyEndSearch(fldPartyUnitAttach *)
-INCLUDE_ASM(repopTrans); // int repopTrans(fldPartyRepopState *)
-INCLUDE_ASM(accessEntry); // int accessEntry(fldPartyAccessState *)
-INCLUDE_ASM(accessRun); // int accessRun(fldPartyAccessRunState *, float deltaTime)
-INCLUDE_ASM(accessExit); // int accessExit(fldPartyTaskWork *)
-INCLUDE_ASM(accessTrans); // int accessTrans(fldPartyAccessState *)
-INCLUDE_ASM(coverEntry); // int coverEntry(fldPartyMoveUnit *)
-INCLUDE_ASM(coverRun); // int coverRun(fldPartyCoverState *, float deltaTime)
-INCLUDE_ASM(coverExit); // int coverExit(fldPartySlotUnit *)
-INCLUDE_ASM(coverTrans); // int coverTrans(fldPartyTransState *)
-INCLUDE_ASM(behindEntry); // int behindEntry(fldPartyCoverState *)
-INCLUDE_ASM(behindRun); // int behindRun(fldPartyCoverState *, float deltaTime)
-INCLUDE_ASM(behindExit); // int behindExit(fldPartySlotUnit *)
-INCLUDE_ASM(behindTrans); // int behindTrans(fldPartyCoverState *)
-INCLUDE_ASM(fldPartyStartRunEffect); // __int64 fldPartyStartRunEffect(fldPartyRunEffectUnit *)
-INCLUDE_ASM(fldPartyNoopInit); // __int64 fldPartyNoopInit()
-INCLUDE_ASM(fldPartyReleaseTask); // __int64 fldPartyReleaseTask(fldPartyTaskWork *)
-INCLUDE_ASM(fldPartyCheckTaskState); // __int64 fldPartyCheckTaskState(fldPartyCheckWork *)
-INCLUDE_ASM(fldPartyResetFollowerUnit); // __int64 fldPartyResetFollowerUnit(fldPartyFollowerUnitView *)
-INCLUDE_ASM(fldPartyNoopExit); // __int64 fldPartyNoopExit()
-INCLUDE_ASM(fldPartyHideModel); // __int64 fldPartyHideModel(fldUnit_t *unit)
-INCLUDE_ASM(fldPartyGetNextState); // __int64 fldPartyGetNextState(fldPartyObj *)
-INCLUDE_ASM(fldPartyWaitStateDetach); // __int64 fldPartyWaitStateDetach(fldUnit_t *unit)
-INCLUDE_ASM(fldPartyNoopEntry); // __int64 fldPartyNoopEntry()
-INCLUDE_ASM(fldPartyHideModelNoAnim); // __int64 fldPartyHideModelNoAnim(fldUnit_t *unit)
-INCLUDE_ASM(fldPartyGetMoveStateCode); // __int64 fldPartyGetMoveStateCode(fldPartyObj *)
-INCLUDE_ASM(fldPartyNoopRun); // __int64 fldPartyNoopRun()
-INCLUDE_ASM(fldPartyUpdateMoveState); // __int64 fldPartyUpdateMoveState(fldPartyMoveWork *)
-INCLUDE_ASM(fldPartyNoopUpdate); // __int64 fldPartyNoopUpdate()
-INCLUDE_ASM(fldPartyCheckPCBusy); // __int64 fldPartyCheckPCBusy(fldPartyPCWork *)
-INCLUDE_ASM(searchCPos); // __int64 searchCPos(fldPartyMainWorkView *, fldPartyAllyUnitView *)
-INCLUDE_ASM(checkAvoid); // __int64 checkAvoid(__int64 a1, fldUnit_t *a2)
-INCLUDE_ASM(checkCPosAssign); // char checkCPosAssign(fldMainWork_t *pWork, fldCPos_t *pCPos)
-INCLUDE_ASM(fldPartyCheckLockOnEnemyClear); // __int64 fldPartyCheckLockOnEnemyClear(fldMainWork_t *work, fldPartyLockOnParam *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldPartyCheckRayHit); // bool fldPartyCheckRayHit(appResrcUnit *, _VmathVector3 *, _VmathVector3 *)
-INCLUDE_ASM(fldPartyCalcTurnVec); // __n128 fldPartyCalcTurnVec(fldMainWork_t *work, _VmathVector3 *, float)
-INCLUDE_ASM(fldPartySelectMoveSpd); // void fldPartySelectMoveSpd(fldPartyMoveWork *)
-INCLUDE_ASM(fldPartyFindRepopPos); // __int64 fldPartyFindRepopPos(fldPartyFindEntry *, fldPartyAllyUnitView *)
-INCLUDE_ASM(fldPartyFindNearHit); // __int64 fldPartyFindNearHit(fldMainWork_t *work, fldUnit_t *unit, int *pHitType, _VmathVector3 *)
-INCLUDE_ASM(checkNearUnit); // __int64 checkNearUnit(fldPartyMgr *, _QWORD, _VmathVector3 *, _QWORD)
-INCLUDE_ASM(checkCoverEnd); // char checkCoverEnd(fldMainWork_t *pWork, fldPtyInfo_t *pPtyInfo)
-INCLUDE_ASM(fldPartyCollectActiveUnits); // __int64 fldPartyCollectActiveUnits(_QWORD *a1, _QWORD *a2)
-INCLUDE_ASM(fldPartyAdjustStandardPos); // __n128 fldPartyAdjustStandardPos(fldMainWork_t *work, fldCrowdTargetPosExt *, _VmathVector3 *, unsigned __int16 unitId)
+INCLUDE_ASM(fldPartyInfoInit);
+INCLUDE_ASM(fldPartyInfoRelease);
+INCLUDE_ASM(fldPartyMoveUpdate_0);
+INCLUDE_ASM(fldPartyGetRandomOrderArray);
+INCLUDE_ASM(setAlyPosData);
+INCLUDE_ASM(fldPartyUpdateUnitMoves);
+INCLUDE_ASM(checkStateHit);
+INCLUDE_ASM(fldPartyMoveUpdate);
+INCLUDE_ASM(fldPartyAnimUpdate);
+INCLUDE_ASM(fldPartyGetActiveOrder);
+INCLUDE_ASM(fldPartyGetStandardPos);
+INCLUDE_ASM(getStandardPos);
+INCLUDE_ASM(fldPartySetStdPos);
+INCLUDE_ASM(fldPartyForceUnitsWait);
+INCLUDE_ASM(fldPartySetStopState);
+INCLUDE_ASM(fldPartyMoveStandardPos);
+INCLUDE_ASM(fldPartySetLinePos);
+INCLUDE_ASM(fldPartyForceApproach);
+INCLUDE_ASM(getLeaveDir);
+INCLUDE_ASM(fldPartyForceHide);
+INCLUDE_ASM(fldPartyUpdateFlags);
+INCLUDE_ASM(fldPartyClearCoverState);
+INCLUDE_ASM(fldPartyNop);
+INCLUDE_ASM(fldPartySyncCoverState);
+INCLUDE_ASM(fldPartyReqFrameOut);
+INCLUDE_ASM(fldPartySetFsmDefault);
+INCLUDE_ASM(fldPartyFsmRestart);
+INCLUDE_ASM(fldPartyCheckUnitStateHit);
+INCLUDE_ASM(fldPartyCheckStateHit);
+INCLUDE_ASM(fldPartySetWalkOnly);
+INCLUDE_ASM(fldPartySetCrouchOnly);
+INCLUDE_ASM(fldPartyUpdateNearBGHit);
+INCLUDE_ASM(fldPartyAdvanceBGObj);
+INCLUDE_ASM(fldPartySetUnitAttach);
+INCLUDE_ASM(fldPartyIsAttached);
+INCLUDE_ASM(fldPartyCheckStopState);
+INCLUDE_ASM(fldPartyCheckHideState);
+INCLUDE_ASM(fldPartySetPause);
+INCLUDE_ASM(fldPartyIsPaused);
+INCLUDE_ASM(fldPartySetCoverLookAt);
+INCLUDE_ASM(fldPartyGetFoundEnemyType);
+INCLUDE_ASM(fldPartySetActive);
+INCLUDE_ASM(fldPartyIsActive);
+INCLUDE_ASM(fldPartyCheckTalk);
+INCLUDE_ASM(fldPartyTalkStart);
+INCLUDE_ASM(fldPartyTalkUpdate);
+INCLUDE_ASM(fldPartyTalkShutdown);
+INCLUDE_ASM(fldPartyInStart);
+INCLUDE_ASM(fldPartyInRun);
+INCLUDE_ASM(fldPartyInRelease);
+INCLUDE_ASM(fldPartyCPosUpdate);
+INCLUDE_ASM(fldPartyFindLockUnit);
+INCLUDE_ASM(fldPartyInfoSwap);
+INCLUDE_ASM(fldPartyAddUnit);
+INCLUDE_ASM(fldPartyBufReset);
+INCLUDE_ASM(fldPartySetMeshCulled);
+INCLUDE_ASM(fldPartyInfoSetRes);
+INCLUDE_ASM(fldPartyDungeonMaskSet);
+INCLUDE_ASM(fldMaskCheckOBB);
+INCLUDE_ASM(fldPartyTimerReset);
+INCLUDE_ASM(fldPartyTimerAdd);
+INCLUDE_ASM(fldPartyClearFlag_0);
+INCLUDE_ASM(waitTrans);
+INCLUDE_ASM(turnEntry);
+INCLUDE_ASM(turnRun);
+INCLUDE_ASM(turnExit);
+INCLUDE_ASM(turnTrans);
+INCLUDE_ASM(fldPartyStopEntry);
+INCLUDE_ASM(stopRun);
+INCLUDE_ASM(stopTrans);
+INCLUDE_ASM(fldPartyMoveEntry);
+INCLUDE_ASM(approachRun_0);
+INCLUDE_ASM(fldPartyClearFlag);
+INCLUDE_ASM(approachTrans);
+INCLUDE_ASM(leaveEntry);
+INCLUDE_ASM(leaveRun);
+INCLUDE_ASM(leaveTrans);
+INCLUDE_ASM(avoidEntry);
+INCLUDE_ASM(avoidRun);
+INCLUDE_ASM(avoidExit);
+INCLUDE_ASM(avoidTrans);
+INCLUDE_ASM(fldPartyFadeOutStart);
+INCLUDE_ASM(fldPartyFadeOutUpdate);
+INCLUDE_ASM(fldPartyColorShow);
+INCLUDE_ASM(fldPartyStopTrans);
+INCLUDE_ASM(hideEntry);
+INCLUDE_ASM(fldPartyStopRun);
+INCLUDE_ASM(fldPartyRepopEntry);
+INCLUDE_ASM(fldPartyGetState);
+INCLUDE_ASM(fldPartyFadeInStart);
+INCLUDE_ASM(fldPartyFadeInUpdate);
+INCLUDE_ASM(fldPartyFadeInEnd);
+INCLUDE_ASM(fldPartyCheckThreshold);
+INCLUDE_ASM(fldPartySetupSearchBC);
+INCLUDE_ASM(fldPartyUpdateRotation);
+INCLUDE_ASM(fldPartyEndSearch);
+INCLUDE_ASM(repopTrans);
+INCLUDE_ASM(accessEntry);
+INCLUDE_ASM(accessRun);
+INCLUDE_ASM(accessExit);
+INCLUDE_ASM(accessTrans);
+INCLUDE_ASM(coverEntry);
+INCLUDE_ASM(coverRun);
+INCLUDE_ASM(coverExit);
+INCLUDE_ASM(coverTrans);
+INCLUDE_ASM(behindEntry);
+INCLUDE_ASM(behindRun);
+INCLUDE_ASM(behindExit);
+INCLUDE_ASM(behindTrans);
+INCLUDE_ASM(fldPartyStartRunEffect);
+INCLUDE_ASM(fldPartyNoopInit);
+INCLUDE_ASM(fldPartyReleaseTask);
+INCLUDE_ASM(fldPartyCheckTaskState);
+INCLUDE_ASM(fldPartyResetFollowerUnit);
+INCLUDE_ASM(fldPartyNoopExit);
+INCLUDE_ASM(fldPartyHideModel);
+INCLUDE_ASM(fldPartyGetNextState);
+INCLUDE_ASM(fldPartyWaitStateDetach);
+INCLUDE_ASM(fldPartyNoopEntry);
+INCLUDE_ASM(fldPartyHideModelNoAnim);
+INCLUDE_ASM(fldPartyGetMoveStateCode);
+INCLUDE_ASM(fldPartyNoopRun);
+INCLUDE_ASM(fldPartyUpdateMoveState);
+INCLUDE_ASM(fldPartyNoopUpdate);
+INCLUDE_ASM(fldPartyCheckPCBusy);
+INCLUDE_ASM(searchCPos);
+INCLUDE_ASM(checkAvoid);
+INCLUDE_ASM(checkCPosAssign);
+INCLUDE_ASM(fldPartyCheckLockOnEnemyClear);
+INCLUDE_ASM(fldPartyCheckRayHit);
+INCLUDE_ASM(fldPartyCalcTurnVec);
+INCLUDE_ASM(fldPartySelectMoveSpd);
+INCLUDE_ASM(fldPartyFindRepopPos);
+INCLUDE_ASM(fldPartyFindNearHit);
+INCLUDE_ASM(checkNearUnit);
+INCLUDE_ASM(checkCoverEnd);
+INCLUDE_ASM(fldPartyCollectActiveUnits);
+INCLUDE_ASM(fldPartyAdjustStandardPos);

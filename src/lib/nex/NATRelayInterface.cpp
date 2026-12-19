@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "lib/nex/NATRelayInterface.h"
 
-INCLUDE_ASM(_ZN2nn3nex17NATRelayInterfaceC2Ev); // void nn::nex::NATRelayInterface::NATRelayInterface(nn::nex::NATRelayInterface *)
-INCLUDE_ASM(_ZN2nn3nex17NATRelayInterfaceD1Ev); // void nn::nex::NATRelayInterface::~NATRelayInterface(nn::nex::NATRelayInterface *)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14ReceiveMessageERKNS0_10StationURLEPKhm); // __int64 nn::nex::NATTraversalEngine::ReceiveMessage(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *, unsigned __int8 *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngineD1Ev); // void nn::nex::NATTraversalEngine::~NATTraversalEngine(nn::nex::NATTraversalEngine *this)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngineD0Ev); // void nn::nex::NATTraversalEngine::~NATTraversalEngine(nn::nex::NATTraversalEngine *)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL5TraceEm); // void nn::nex::StationURL::Trace(nn::nex::StationURL *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex10StationURL17SetUseRelayServerEb); // void nn::nex::StationURL::SetUseRelayServer(nn::nex::StationURL *, bool)
-INCLUDE_ASM(_ZN2nn3nex10StationURL21SetRelayServerAddressERKNS0_6StringE); // __int64 nn::nex::StationURL::SetRelayServerAddress(nn::nex::StationURL *this, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex10StationURL18SetRelayServerPortEt); // void nn::nex::StationURL::SetRelayServerPort(nn::nex::StationURL *, unsigned __int16)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL25GetProbeRequestInitiationEv); // __int64 nn::nex::StationURL::GetProbeRequestInitiation(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14StartSendProbeERKNS0_10StationURLE); // __int64 nn::nex::NATTraversalEngine::StartSendProbe(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex12URLProbeList9FindProbeERKNS0_10StationURLE); // __int64 nn::nex::URLProbeList::FindProbe(nn::nex::URLProbeList *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex8URLProbe6UpdateERKNS0_10StationURLENS0_4TimeE); // __int64 nn::nex::URLProbe::Update(nn::nex::URLProbe *this, nn::nex::StationURL *, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine9SendProbeENS1_3MsgERKNS0_10StationURLENS0_4TimeEh); // __int64 nn::nex::NATTraversalEngine::SendProbe(nn::nex::NATTraversalEngine *this, nn::nex::NATTraversalEngine::Msg, nn::nex::StationURL *, unsigned __int64, unsigned __int8)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14GetCIDPingTimeEj); // __int64 nn::nex::NATTraversalEngine::GetCIDPingTime(nn::nex::NATTraversalEngine *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine21GetNATTraversalResultEj); // __int64 nn::nex::NATTraversalEngine::GetNATTraversalResult(nn::nex::NATTraversalEngine *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL17GetUseRelayServerEv); // __int64 nn::nex::StationURL::GetUseRelayServer(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine10SendProbesEv); // _QWORD nn::nex::NATTraversalEngine::SendProbes(nn::nex::NATTraversalEngine *this)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine10StopProbesEv); // _QWORD nn::nex::NATTraversalEngine::StopProbes(nn::nex::NATTraversalEngine *this)
-INCLUDE_ASM(_ZNK2nn3nex18NATTraversalEngine11CanUseRelayERKNS0_10StationURLEb); // __int64 nn::nex::NATTraversalEngine::CanUseRelay(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *, bool)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine17GetNumOfMaxProbesEv); // __int64 nn::nex::NATTraversalEngine::GetNumOfMaxProbes(nn::nex::NATTraversalEngine *this)
+INCLUDE_ASM(_ZN2nn3nex17NATRelayInterfaceC2Ev);
+INCLUDE_ASM(_ZN2nn3nex17NATRelayInterfaceD1Ev);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14ReceiveMessageERKNS0_10StationURLEPKhm);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngineD1Ev);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngineD0Ev);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL5TraceEm);
+INCLUDE_ASM(_ZN2nn3nex10StationURL17SetUseRelayServerEb);
+INCLUDE_ASM(_ZN2nn3nex10StationURL21SetRelayServerAddressERKNS0_6StringE);
+INCLUDE_ASM(_ZN2nn3nex10StationURL18SetRelayServerPortEt);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL25GetProbeRequestInitiationEv);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14StartSendProbeERKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex12URLProbeList9FindProbeERKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex8URLProbe6UpdateERKNS0_10StationURLENS0_4TimeE);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine9SendProbeENS1_3MsgERKNS0_10StationURLENS0_4TimeEh);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14GetCIDPingTimeEj);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine21GetNATTraversalResultEj);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL17GetUseRelayServerEv);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine10SendProbesEv);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine10StopProbesEv);
+INCLUDE_ASM(_ZNK2nn3nex18NATTraversalEngine11CanUseRelayERKNS0_10StationURLEb);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine17GetNumOfMaxProbesEv);

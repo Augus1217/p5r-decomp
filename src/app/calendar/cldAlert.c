@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/calendar/cldAlert.h"
 
-INCLUDE_ASM(cldAlertUpdate); // int cldAlertUpdate(int frames)
-INCLUDE_ASM(cldAlertEnqueue); // sub_7235E0_ret_t *cldAlertEnqueue(cldAlertWork *, unsigned int, float)
-INCLUDE_ASM(cldWantedCreate); // __int64 cldWantedCreate(gfdTask *)
-INCLUDE_ASM(wantedUpdate); // __int64 wantedUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(wantedShutdown); // void wantedShutdown(gfdTask *id)
-INCLUDE_ASM(cldAlertSetHold); // void cldAlertSetHold(int flags)
-INCLUDE_ASM(cldAlertIsVisible); // int cldAlertIsVisible()
-INCLUDE_ASM(cldAlertSeqAdvance); // void cldAlertSeqAdvance(int flags)
-INCLUDE_ASM(cldAlertFadeUpdate); // void cldAlertFadeUpdate(char)
-INCLUDE_ASM(cldAlertPlaceSet); // void cldAlertPlaceSet(int flags, int kind)
-INCLUDE_ASM(cldAlertPlaceFadeSet); // void cldAlertPlaceFadeSet(int flags, int kind)
-INCLUDE_ASM(cldAlertIsPaused); // int cldAlertIsPaused()
-INCLUDE_ASM(cldAlertSetKeep); // void cldAlertSetKeep(int flags)
-INCLUDE_ASM(cldAlertResetCursor); // void cldAlertResetCursor()
-INCLUDE_ASM(cldGetWantedLevel); // __int64 cldGetWantedLevel()
-INCLUDE_ASM(cldAlertSetSpecial); // void cldAlertSetSpecial(_DWORD)
-INCLUDE_ASM(cldAlertIsSpecial); // int cldAlertIsSpecial()
-INCLUDE_ASM(cldWantedSetAlertValue); // void cldWantedSetAlertValue(__int64)
-INCLUDE_ASM(cldDangerSetup); // float cldDangerSetup(int index)
-INCLUDE_ASM(cldWantedIsActive); // bool cldWantedIsActive()
-INCLUDE_ASM(cldHitSpreadInit); // void cldHitSpreadInit(_DWORD, unsigned __int16)
+INCLUDE_ASM(cldAlertUpdate);
+INCLUDE_ASM(cldAlertEnqueue);
+INCLUDE_ASM(cldWantedCreate);
+INCLUDE_ASM(wantedUpdate);
+INCLUDE_ASM(wantedShutdown);
+INCLUDE_ASM(cldAlertSetHold);
+INCLUDE_ASM(cldAlertIsVisible);
+INCLUDE_ASM(cldAlertSeqAdvance);
+INCLUDE_ASM(cldAlertFadeUpdate);
+INCLUDE_ASM(cldAlertPlaceSet);
+INCLUDE_ASM(cldAlertPlaceFadeSet);
+INCLUDE_ASM(cldAlertIsPaused);
+INCLUDE_ASM(cldAlertSetKeep);
+INCLUDE_ASM(cldAlertResetCursor);
+INCLUDE_ASM(cldGetWantedLevel);
+INCLUDE_ASM(cldAlertSetSpecial);
+INCLUDE_ASM(cldAlertIsSpecial);
+INCLUDE_ASM(cldWantedSetAlertValue);
+INCLUDE_ASM(cldDangerSetup);
+INCLUDE_ASM(cldWantedIsActive);
+INCLUDE_ASM(cldHitSpreadInit);

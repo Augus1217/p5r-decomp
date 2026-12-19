@@ -1,99 +1,99 @@
 #include "include_asm.h"
 #include "app/test/horinouchi/khFontTest.h"
 
-INCLUDE_ASM(subMedalSetDrawParam); // void subMedalSetDrawParam(float x, float y, float z, float alpha)
-INCLUDE_ASM(subMedalSetExtraParam); // gfdTask *subMedalSetExtraParam(float value)
-INCLUDE_ASM(fldMedalTaskSetState); // void fldMedalTaskSetState(__int64 a1)
-INCLUDE_ASM(subMedalResetSlots); // gfdTask *subMedalResetSlots()
-INCLUDE_ASM(subMypalaceMedalSetCount); // void subMypalaceMedalSetCount(__int64 a1)
-INCLUDE_ASM(fldMyPalaceMedalSetDelta); // void fldMyPalaceMedalSetDelta(__int64 a1)
-INCLUDE_ASM(itfMedalTaskStartCount); // gfdTask *itfMedalTaskStartCount(int a1)
-INCLUDE_ASM(subMypalaceMedalResetAnim); // gfdTask *subMypalaceMedalResetAnim()
-INCLUDE_ASM(fldMedalTaskRequestEnd); // void fldMedalTaskRequestEnd()
-INCLUDE_ASM(fldMenuCalcDigitOffset); // __int64 fldMenuCalcDigitOffset(fldMenuPanelAnim *, float)
-INCLUDE_ASM(fldMypNpcUnreadTaskStart); // __int64 fldMypNpcUnreadTaskStart()
-INCLUDE_ASM(subFindUnreadTask); // gfdTask *subFindUnreadTask(void)
-INCLUDE_ASM(subNpcUnreadSetFlag); // gfdTask *subNpcUnreadSetFlag()
-INCLUDE_ASM(fldNpcMypalaceUpdate); // __int64 fldNpcMypalaceUpdate(gfdTask *, float)
-INCLUDE_ASM(fldNpcHoldTaskDestroy); // __int64 fldNpcHoldTaskDestroy(gfdTask *)
-INCLUDE_ASM(subNpcUnreadSetMode); // gfdTask *subNpcUnreadSetMode()
-INCLUDE_ASM(subNpcUnreadClearMode); // gfdTask *subNpcUnreadClearMode()
-INCLUDE_ASM(subAreaEnterDraw); // void subAreaEnterDraw(__int64 result, fldUnitEntryArray **a2)
-INCLUDE_ASM(subAreaListUpdate); // void subAreaListUpdate(fldAreaTextDraw *)
-INCLUDE_ASM(subAreaDrawHint); // void subAreaDrawHint(fldAreaTextDraw *)
-INCLUDE_ASM(khFontTestMouseWorkRelease); // __int64 khFontTestMouseWorkRelease(khFontTestMouseWork *)
-INCLUDE_ASM(khRefPairArrayAssign); // unsigned int *khRefPairArrayAssign(khFontTestSwitchSlotSet *, fclChallengeSelBindingSource *)
-INCLUDE_ASM(khFontTestMouseWorkSetState); // void khFontTestMouseWorkSetState(khFontTestMouseWork *, khFontTestStateRequest *)
-INCLUDE_ASM(khFontTestMouseWorkInitTwoItemMenu); // __int64 khFontTestMouseWorkInitTwoItemMenu(khFontTestMouseWork *)
-INCLUDE_ASM(khFontTestMouseWorkBindSwitches); // __int64 khFontTestMouseWorkBindSwitches(khFontTestMouseWork *)
-INCLUDE_ASM(khFontTestMouseWorkInitSixItemMenu); // __int64 khFontTestMouseWorkInitSixItemMenu(khFontTestMouseWork *)
-INCLUDE_ASM(khFontTestMouseWorkInitSelectMenu); // __int64 khFontTestMouseWorkInitSelectMenu(khFontTestMouseWork *)
-INCLUDE_ASM(khPalaceMakerCreateInputA); // __int64 khPalaceMakerCreateInputA(khFontTestMouseWork *)
-INCLUDE_ASM(khPalaceMakerCreateInputB); // __int64 khPalaceMakerCreateInputB(khFontTestMouseWork *)
-INCLUDE_ASM(khPalaceMakerCreateInputC); // __int64 khPalaceMakerCreateInputC(khFontTestMouseWork *)
-INCLUDE_ASM(khPalaceMakerCreateDpadBindings); // __int64 khPalaceMakerCreateDpadBindings(khFontTestMouseWork *)
-INCLUDE_ASM(khFontTestUpdateColorSet); // void khFontTestUpdateColorSet(khFontTestColorSetWork *)
-INCLUDE_ASM(khPalaceMakerSetKeyhelpPos); // void khPalaceMakerSetKeyhelpPos(__int64, __int64, int)
-INCLUDE_ASM(khPalaceMakerCreateSelectView); // __int64 khPalaceMakerCreateSelectView(khFontTestMouseWork *, __int64, __int64)
-INCLUDE_ASM(khPalaceMakerCreateSelectItems); // __int64 khPalaceMakerCreateSelectItems(khFontTestMouseWork *, __int64, __int64)
-INCLUDE_ASM(khPalaceMakerAddSwitchBindings); // __int64 khPalaceMakerAddSwitchBindings(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(khFontCreateTest); // gfdTask *khFontCreateTest(gfdTask *proc)
-INCLUDE_ASM(khFontTestCreate); // khFontTest_DBACA0_ret_t *khFontTestCreate(khFontTestAllocator *)
-INCLUDE_ASM(fontTestMain); // void *fontTestMain(gfdTask *proc, float deltaTime)
-INCLUDE_ASM(fontTestDell); // void fontTestDell(gfdTask *proc)
-INCLUDE_ASM(fclScript_START_PALACE_MAKER); // __int64 fclScript_START_PALACE_MAKER()
-INCLUDE_ASM(khFontTestReleaseMembers); // unsigned int *khFontTestReleaseMembers(khFontTestObject *)
-INCLUDE_ASM(khFontTestDestroy); // unsigned int *khFontTestDestroy(khFontTestObject *)
-INCLUDE_ASM(khFontTestGetInstance); // __int64 khFontTestGetInstance()
-INCLUDE_ASM(khFontTestInitParticles); // void khFontTestInitParticles(khFontTestInitCtx *, khFontTestParticleSetInit *, int)
-INCLUDE_ASM(khFontTestInitMenuTimers); // void khFontTestInitMenuTimers(void *)
-INCLUDE_ASM(khFontTestInitSlideRanges); // void khFontTestInitSlideRanges(void *)
-INCLUDE_ASM(chatMessWindowInit); // void chatMessWindowInit(chatMessWindow_t *pWindow)
-INCLUDE_ASM(khFontTestBuildItemLists); // __int64 khFontTestBuildItemLists(void *, unsigned int)
-INCLUDE_ASM(khFontTestUpdateParticles); // void khFontTestUpdateParticles(khFontTestParticleCtx *, khFontTestParticleSet *)
-INCLUDE_ASM(khFontTestDrawPanel); // __int64 khFontTestDrawPanel(__int64, khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawMenu); // __int64 khFontTestDrawMenu(__int64, khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestHasPurchasableItem); // __int64 khFontTestHasPurchasableItem(khFontTestPurchaseCheckWork *)
-INCLUDE_ASM(khFontTestHasNewItem); // __int64 khFontTestHasNewItem(khFontTestNewCheckWork *)
-INCLUDE_ASM(khFontTestUpdatePreviewItem); // void khFontTestUpdatePreviewItem(khFontTestPreviewUpdateWork *, unsigned __int16)
-INCLUDE_ASM(khFontTestUpdateCamera); // void khFontTestUpdateCamera(khFontTestCameraUpdateWork *, khFontTestCameraSource *)
-INCLUDE_ASM(khFontTestUpdateFadeTimers); // void khFontTestUpdateFadeTimers(void *, __int64)
-INCLUDE_ASM(khFontTestUpdateMedalTimers); // void khFontTestUpdateMedalTimers(khFontTestMedalCtx *)
-INCLUDE_ASM(khFontTestUpdateSlotTimers); // void khFontTestUpdateSlotTimers(void *, khFontTestTabInputSource *)
-INCLUDE_ASM(khFontTestUpdateShakeTimers); // void khFontTestUpdateShakeTimers(khFontTestShakeCtx *)
-INCLUDE_ASM(khFontTestUpdateTabInput); // __n128 khFontTestUpdateTabInput(void *, unsigned int, unsigned int, khFontTestInputSource *)
-INCLUDE_ASM(khFontTestHandleMenuInput); // __n128 khFontTestHandleMenuInput(khFontTestMenuInputWork *, khFontTestListRange *, void *, _QWORD, void *, khFontTestInputContext *)
-INCLUDE_ASM(khFontTestUpdateScrollAnim); // void khFontTestUpdateScrollAnim(khFontTestScrollAnimWork *)
-INCLUDE_ASM(khFontTestSelectItem); // gfdAnimController *khFontTestSelectItem(khFontTestSelectItemWork *)
-INCLUDE_ASM(khFontTestDrawMedalPoly); // void khFontTestDrawMedalPoly(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(cmpPanelDrawMedalWindow); // void cmpPanelDrawMedalWindow(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(cmpPanelDrawListWindow); // void cmpPanelDrawListWindow(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawMedalMask); // void khFontTestDrawMedalMask(khFontTestPalaceMakerWork *, char)
-INCLUDE_ASM(cmpDrawPolyMaskBlend); // void cmpDrawPolyMaskBlend(gfdCommonVec2 *a1, gfdCommonVec2 *a2, unsigned __int8 a3, unsigned __int8 a4, unsigned __int8 a5, unsigned __int8 a6, int a7, unsigned __int8 a8, float a9, float a10, float a11, float a12, unsigned __int8 a13, unsigned __int8 a14)
-INCLUDE_ASM(khFontTestDrawRotatedMessage); // void khFontTestDrawRotatedMessage(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawItemList); // void khFontTestDrawItemList(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawItemDetail); // _FRQ *khFontTestDrawItemDetail(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawRotatedLabel); // _FRQ *khFontTestDrawRotatedLabel(khFontTestPalaceMakerWork *)
-INCLUDE_ASM(khFontTestDrawMypPalaceMaker); // __int64 khFontTestDrawMypPalaceMaker(khFontTestDrawListWork *)
-INCLUDE_ASM(fclWeaponOrnamentDraw); // void fclWeaponOrnamentDraw(khFontTestPalaceMakerWork *, khFontTestDrawOrigin *, int, unsigned int, char, long double, float)
-INCLUDE_ASM(evtCmdTableStartModelRotate); // unsigned int *evtCmdTableStartModelRotate(evtCmdTableModelRotateTask *)
-INCLUDE_ASM(royalMypalaceCreateMakerModelTask); // __int64 royalMypalaceCreateMakerModelTask(gfdTask *)
-INCLUDE_ASM(royalMypalaceUpdateMakerModelTask); // __int64 royalMypalaceUpdateMakerModelTask(gfdTask *, long double)
-INCLUDE_ASM(khFontTestDestroyMakerModelTask); // __int64 khFontTestDestroyMakerModelTask(gfdTask *)
-INCLUDE_ASM(khFontTestPreviewSetItemId); // void khFontTestPreviewSetItemId(khFontTestPreviewObject *, __int16)
-INCLUDE_ASM(khFontTestIsMakerModelIdle); // bool khFontTestIsMakerModelIdle(khFontTestPreviewObject *)
-INCLUDE_ASM(khFontTestPreviewSetEndFlag); // void khFontTestPreviewSetEndFlag(khFontTestPreviewObject *, char)
-INCLUDE_ASM(khFontTestPreviewSetFlipFlag); // void khFontTestPreviewSetFlipFlag(khFontTestPreviewObject *, char)
-INCLUDE_ASM(khFontTestIsRotateEnabled); // bool khFontTestIsRotateEnabled(khFontTestMakerTaskRef *)
-INCLUDE_ASM(khFontTestPreviewSetVisible); // void khFontTestPreviewSetVisible(khFontTestPreviewObject *, char)
-INCLUDE_ASM(khFontTestPreviewUpdateSlide); // void khFontTestPreviewUpdateSlide(khFontTestPreviewSlideWork *, float)
-INCLUDE_ASM(khFontTestPreviewUpdateCamera); // void khFontTestPreviewUpdateCamera(khFontTestPreviewCameraWork *)
-INCLUDE_ASM(khFontTestPreviewIsVisible); // __int64 khFontTestPreviewIsVisible(khFontTestPreviewObject *)
-INCLUDE_ASM(khFontTestDetachMakerModel); // __int64 khFontTestDetachMakerModel(khFontTestPreviewObject *)
-INCLUDE_ASM(_ZN17royalMypalaceNodeD1Ev); // unsigned int *royalMypalaceNode::~royalMypalaceNode(royalMypalaceNode *)
-INCLUDE_ASM(_ZN17royalMypalaceNodeD0Ev); // __int64 royalMypalaceNode::~royalMypalaceNode(royalMypalaceNode *)
-INCLUDE_ASM(fldResrcUnitRemoveTaskUpdate); // __int64 fldResrcUnitRemoveTaskUpdate(gfdTask *a1)
-INCLUDE_ASM(fldMatrixMultiply4x4); // void fldMatrixMultiply4x4(fldCameraMatrix *, fldCameraMatrix *, fldHitResult *)
-INCLUDE_ASM(subModelPairCreate); // __int64 subModelPairCreate(__int64 a1)
-INCLUDE_ASM(subModelPairIsReady); // bool subModelPairIsReady(fclModelPair *)
-INCLUDE_ASM(subModelPairFree); // void subModelPairFree(appResrcUnit **a1)
+INCLUDE_ASM(subMedalSetDrawParam);
+INCLUDE_ASM(subMedalSetExtraParam);
+INCLUDE_ASM(fldMedalTaskSetState);
+INCLUDE_ASM(subMedalResetSlots);
+INCLUDE_ASM(subMypalaceMedalSetCount);
+INCLUDE_ASM(fldMyPalaceMedalSetDelta);
+INCLUDE_ASM(itfMedalTaskStartCount);
+INCLUDE_ASM(subMypalaceMedalResetAnim);
+INCLUDE_ASM(fldMedalTaskRequestEnd);
+INCLUDE_ASM(fldMenuCalcDigitOffset);
+INCLUDE_ASM(fldMypNpcUnreadTaskStart);
+INCLUDE_ASM(subFindUnreadTask);
+INCLUDE_ASM(subNpcUnreadSetFlag);
+INCLUDE_ASM(fldNpcMypalaceUpdate);
+INCLUDE_ASM(fldNpcHoldTaskDestroy);
+INCLUDE_ASM(subNpcUnreadSetMode);
+INCLUDE_ASM(subNpcUnreadClearMode);
+INCLUDE_ASM(subAreaEnterDraw);
+INCLUDE_ASM(subAreaListUpdate);
+INCLUDE_ASM(subAreaDrawHint);
+INCLUDE_ASM(khFontTestMouseWorkRelease);
+INCLUDE_ASM(khRefPairArrayAssign);
+INCLUDE_ASM(khFontTestMouseWorkSetState);
+INCLUDE_ASM(khFontTestMouseWorkInitTwoItemMenu);
+INCLUDE_ASM(khFontTestMouseWorkBindSwitches);
+INCLUDE_ASM(khFontTestMouseWorkInitSixItemMenu);
+INCLUDE_ASM(khFontTestMouseWorkInitSelectMenu);
+INCLUDE_ASM(khPalaceMakerCreateInputA);
+INCLUDE_ASM(khPalaceMakerCreateInputB);
+INCLUDE_ASM(khPalaceMakerCreateInputC);
+INCLUDE_ASM(khPalaceMakerCreateDpadBindings);
+INCLUDE_ASM(khFontTestUpdateColorSet);
+INCLUDE_ASM(khPalaceMakerSetKeyhelpPos);
+INCLUDE_ASM(khPalaceMakerCreateSelectView);
+INCLUDE_ASM(khPalaceMakerCreateSelectItems);
+INCLUDE_ASM(khPalaceMakerAddSwitchBindings);
+INCLUDE_ASM(khFontCreateTest);
+INCLUDE_ASM(khFontTestCreate);
+INCLUDE_ASM(fontTestMain);
+INCLUDE_ASM(fontTestDell);
+INCLUDE_ASM(fclScript_START_PALACE_MAKER);
+INCLUDE_ASM(khFontTestReleaseMembers);
+INCLUDE_ASM(khFontTestDestroy);
+INCLUDE_ASM(khFontTestGetInstance);
+INCLUDE_ASM(khFontTestInitParticles);
+INCLUDE_ASM(khFontTestInitMenuTimers);
+INCLUDE_ASM(khFontTestInitSlideRanges);
+INCLUDE_ASM(chatMessWindowInit);
+INCLUDE_ASM(khFontTestBuildItemLists);
+INCLUDE_ASM(khFontTestUpdateParticles);
+INCLUDE_ASM(khFontTestDrawPanel);
+INCLUDE_ASM(khFontTestDrawMenu);
+INCLUDE_ASM(khFontTestHasPurchasableItem);
+INCLUDE_ASM(khFontTestHasNewItem);
+INCLUDE_ASM(khFontTestUpdatePreviewItem);
+INCLUDE_ASM(khFontTestUpdateCamera);
+INCLUDE_ASM(khFontTestUpdateFadeTimers);
+INCLUDE_ASM(khFontTestUpdateMedalTimers);
+INCLUDE_ASM(khFontTestUpdateSlotTimers);
+INCLUDE_ASM(khFontTestUpdateShakeTimers);
+INCLUDE_ASM(khFontTestUpdateTabInput);
+INCLUDE_ASM(khFontTestHandleMenuInput);
+INCLUDE_ASM(khFontTestUpdateScrollAnim);
+INCLUDE_ASM(khFontTestSelectItem);
+INCLUDE_ASM(khFontTestDrawMedalPoly);
+INCLUDE_ASM(cmpPanelDrawMedalWindow);
+INCLUDE_ASM(cmpPanelDrawListWindow);
+INCLUDE_ASM(khFontTestDrawMedalMask);
+INCLUDE_ASM(cmpDrawPolyMaskBlend);
+INCLUDE_ASM(khFontTestDrawRotatedMessage);
+INCLUDE_ASM(khFontTestDrawItemList);
+INCLUDE_ASM(khFontTestDrawItemDetail);
+INCLUDE_ASM(khFontTestDrawRotatedLabel);
+INCLUDE_ASM(khFontTestDrawMypPalaceMaker);
+INCLUDE_ASM(fclWeaponOrnamentDraw);
+INCLUDE_ASM(evtCmdTableStartModelRotate);
+INCLUDE_ASM(royalMypalaceCreateMakerModelTask);
+INCLUDE_ASM(royalMypalaceUpdateMakerModelTask);
+INCLUDE_ASM(khFontTestDestroyMakerModelTask);
+INCLUDE_ASM(khFontTestPreviewSetItemId);
+INCLUDE_ASM(khFontTestIsMakerModelIdle);
+INCLUDE_ASM(khFontTestPreviewSetEndFlag);
+INCLUDE_ASM(khFontTestPreviewSetFlipFlag);
+INCLUDE_ASM(khFontTestIsRotateEnabled);
+INCLUDE_ASM(khFontTestPreviewSetVisible);
+INCLUDE_ASM(khFontTestPreviewUpdateSlide);
+INCLUDE_ASM(khFontTestPreviewUpdateCamera);
+INCLUDE_ASM(khFontTestPreviewIsVisible);
+INCLUDE_ASM(khFontTestDetachMakerModel);
+INCLUDE_ASM(_ZN17royalMypalaceNodeD1Ev);
+INCLUDE_ASM(_ZN17royalMypalaceNodeD0Ev);
+INCLUDE_ASM(fldResrcUnitRemoveTaskUpdate);
+INCLUDE_ASM(fldMatrixMultiply4x4);
+INCLUDE_ASM(subModelPairCreate);
+INCLUDE_ASM(subModelPairIsReady);
+INCLUDE_ASM(subModelPairFree);

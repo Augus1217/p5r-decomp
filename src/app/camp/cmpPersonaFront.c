@@ -1,46 +1,46 @@
 #include "include_asm.h"
 #include "app/camp/cmpPersonaFront.h"
 
-INCLUDE_ASM(cmpPersonaPnlOpen); // unsigned int *cmpPersonaPnlOpen(cmpPersonaPnl *, __int16)
-INCLUDE_ASM(cmpPersonaPnlRelease); // unsigned int *cmpPersonaPnlRelease(cmpPersonaPnl *)
-INCLUDE_ASM(cmpPersonaEffectCreate); // __int64 cmpPersonaEffectCreate(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpSetPersonaSlotInfo); // void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, unsigned __int16, unsigned __int16, char, char, char)
-INCLUDE_ASM(j_gfdMemFree_1); // __int64 j_gfdMemFree_1(__int64 a1)
-INCLUDE_ASM(cmpFrontPageReset); // void cmpFrontPageReset(cmpFrontPage *)
-INCLUDE_ASM(cmpFrontSlotSetActive); // void cmpFrontSlotSetActive(_WORD *, char)
-INCLUDE_ASM(cmpFrontSlotSetHidden); // void cmpFrontSlotSetHidden(_WORD *, char)
-INCLUDE_ASM(cmpFrontPageSetIndex); // void cmpFrontPageSetIndex(cmpFrontPage *, unsigned __int16)
-INCLUDE_ASM(cmpFrontSlotSetLocked); // void cmpFrontSlotSetLocked(_WORD *, char)
-INCLUDE_ASM(cmpInitPersonaSlot); // void cmpInitPersonaSlot(cmpPersonaSlotTable *, unsigned __int16, char)
-INCLUDE_ASM(cmpFrontSlotSetCode); // void cmpFrontSlotSetCode(__int64, unsigned __int16, __int16, char)
-INCLUDE_ASM(cmpFrontSlotGetCode); // __int64 cmpFrontSlotGetCode(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpPersonaListEntryReset); // void cmpPersonaListEntryReset(__int64, unsigned __int16)
-INCLUDE_ASM(cmpItemSetPageOffset); // void cmpItemSetPageOffset(__int64, unsigned __int16, char, float, float)
-INCLUDE_ASM(cmpStatusPageLocalUpdate); // void cmpStatusPageLocalUpdate(cmpFrontPage *, __int64, __int64, __int64, long double, long double)
-INCLUDE_ASM(cmpDrawEffectUpdate); // void cmpDrawEffectUpdate(cmpDrawEffectState *)
-INCLUDE_ASM(cmpParticleEffectUpdate); // void cmpParticleEffectUpdate(cmpParticleEffectState *, char, __n128)
-INCLUDE_ASM(cmpPersonaListFrameDraw); // void cmpPersonaListFrameDraw(cmpPersonaListFrameParam *, unsigned __int8, long double, long double)
-INCLUDE_ASM(cmpPersonaListDrawName); // void cmpPersonaListDrawName(cmpFrontPage *, unsigned int, unsigned int, unsigned __int8, float, float)
-INCLUDE_ASM(cmpDrawFrontPagePersonaRow); // void cmpDrawFrontPagePersonaRow(cmpFrontPage *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(btlFrontPageUpdate); // __int64 btlFrontPageUpdate(__int64 a1, __int64 a2, __int64 a3, __int64 a4, long double a5, long double a6)
-INCLUDE_ASM(btlCreateSway); // btlSway *btlCreateSway(__int64 a1)
-INCLUDE_ASM(stCombineSetPersonaEntry); // __int64 stCombineSetPersonaEntry(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
-INCLUDE_ASM(btlInitRoster); // void btlInitRoster(btlRoster *)
-INCLUDE_ASM(cmpCombineCursorSetIndex); // void cmpCombineCursorSetIndex(btlRoster *, unsigned __int16)
-INCLUDE_ASM(btlSetLockFlag); // void btlSetLockFlag(_WORD *, char)
-INCLUDE_ASM(btlGetLockFlag); // __int64 btlGetLockFlag(unsigned __int8 *a1)
-INCLUDE_ASM(btlSetCurrentSlot); // void btlSetCurrentSlot(btlRoster *, unsigned __int16)
-INCLUDE_ASM(btlSetSlotTiming); // void btlSetSlotTiming(__int64, unsigned __int16, char, float, float)
-INCLUDE_ASM(cmpPersonaListDrawEffect); // void cmpPersonaListDrawEffect(fldCameraTarget *, unsigned __int8, __n128, long double)
-INCLUDE_ASM(cmpPersonaListDrawAll); // void cmpPersonaListDrawAll(fldCameraTarget *, unsigned __int8, long double, long double)
-INCLUDE_ASM(cmpPersonaListDrawEntryName); // void cmpPersonaListDrawEntryName(fldCameraTarget *, unsigned int, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpDrawFrontPagePersonaRowAlt); // void cmpDrawFrontPagePersonaRowAlt(fldCameraTarget *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned __int8, char, char, float, float, long double)
-INCLUDE_ASM(cmpCameraTargetFrameFill); // __int64 cmpCameraTargetFrameFill(__int64 a1, __int64 a2, long double a3, long double a4)
-INCLUDE_ASM(cmpCameraTargetFrameDraw); // void cmpCameraTargetFrameDraw(fldCameraTarget *, unsigned int, unsigned __int8, unsigned int, void *, char, long double, long double, long double)
-INCLUDE_ASM(cmpCameraTargetIconDraw); // void cmpCameraTargetIconDraw(fldCameraTarget *, unsigned __int8, long double, long double, long double)
-INCLUDE_ASM(cmpIconDrawRotated); // float cmpIconDrawRotated(fldCameraTarget *, unsigned int, unsigned __int8, float, float, long double)
-INCLUDE_ASM(cmpFrameListDraw); // void cmpFrameListDraw(cmpFrontPage *, unsigned int, int, int, unsigned int, unsigned __int8, char, float, float, float)
-INCLUDE_ASM(cmpFrameOutlineVertexSet); // gfdIm2DVertex *cmpFrameOutlineVertexSet(gfdIm2DVertex *a1, int *a2, __int64 a3, unsigned int a4, float a5)
-INCLUDE_ASM(cmpDrawPersonaEntry); // float cmpDrawPersonaEntry(unsigned int, unsigned __int8, unsigned int, unsigned __int8, char, char, char, char, float, float, float, float)
-INCLUDE_ASM(cmpCardDrawSprite); // void cmpCardDrawSprite(cmpPersonaCard *, unsigned int, unsigned __int8, char, float, float, long double, float, float)
-INCLUDE_ASM(cmpPersonaListDrawFrame); // void cmpPersonaListDrawFrame(fldCameraTarget *, unsigned int, int, int, unsigned int, unsigned __int8, float, float, float)
+INCLUDE_ASM(cmpPersonaPnlOpen);
+INCLUDE_ASM(cmpPersonaPnlRelease);
+INCLUDE_ASM(cmpPersonaEffectCreate);
+INCLUDE_ASM(cmpSetPersonaSlotInfo);
+INCLUDE_ASM(j_gfdMemFree_1);
+INCLUDE_ASM(cmpFrontPageReset);
+INCLUDE_ASM(cmpFrontSlotSetActive);
+INCLUDE_ASM(cmpFrontSlotSetHidden);
+INCLUDE_ASM(cmpFrontPageSetIndex);
+INCLUDE_ASM(cmpFrontSlotSetLocked);
+INCLUDE_ASM(cmpInitPersonaSlot);
+INCLUDE_ASM(cmpFrontSlotSetCode);
+INCLUDE_ASM(cmpFrontSlotGetCode);
+INCLUDE_ASM(cmpPersonaListEntryReset);
+INCLUDE_ASM(cmpItemSetPageOffset);
+INCLUDE_ASM(cmpStatusPageLocalUpdate);
+INCLUDE_ASM(cmpDrawEffectUpdate);
+INCLUDE_ASM(cmpParticleEffectUpdate);
+INCLUDE_ASM(cmpPersonaListFrameDraw);
+INCLUDE_ASM(cmpPersonaListDrawName);
+INCLUDE_ASM(cmpDrawFrontPagePersonaRow);
+INCLUDE_ASM(btlFrontPageUpdate);
+INCLUDE_ASM(btlCreateSway);
+INCLUDE_ASM(stCombineSetPersonaEntry);
+INCLUDE_ASM(btlInitRoster);
+INCLUDE_ASM(cmpCombineCursorSetIndex);
+INCLUDE_ASM(btlSetLockFlag);
+INCLUDE_ASM(btlGetLockFlag);
+INCLUDE_ASM(btlSetCurrentSlot);
+INCLUDE_ASM(btlSetSlotTiming);
+INCLUDE_ASM(cmpPersonaListDrawEffect);
+INCLUDE_ASM(cmpPersonaListDrawAll);
+INCLUDE_ASM(cmpPersonaListDrawEntryName);
+INCLUDE_ASM(cmpDrawFrontPagePersonaRowAlt);
+INCLUDE_ASM(cmpCameraTargetFrameFill);
+INCLUDE_ASM(cmpCameraTargetFrameDraw);
+INCLUDE_ASM(cmpCameraTargetIconDraw);
+INCLUDE_ASM(cmpIconDrawRotated);
+INCLUDE_ASM(cmpFrameListDraw);
+INCLUDE_ASM(cmpFrameOutlineVertexSet);
+INCLUDE_ASM(cmpDrawPersonaEntry);
+INCLUDE_ASM(cmpCardDrawSprite);
+INCLUDE_ASM(cmpPersonaListDrawFrame);

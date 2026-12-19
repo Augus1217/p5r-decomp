@@ -1,20 +1,20 @@
 #include "include_asm.h"
 #include "app/utility/utlSpr.h"
 
-INCLUDE_ASM(utlSprInitAtPos); // __int64 utlSprInitAtPos(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7)
-INCLUDE_ASM(utlSprInitAtPosScale); // __int64 utlSprInitAtPosScale(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(utlScreenSpriteInit); // __int64 utlScreenSpriteInit(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7)
-INCLUDE_ASM(utlSprInitCenterOrigin); // __int64 utlSprInitCenterOrigin(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprInitScaled); // __int64 utlSprInitScaled(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(utlSprInitCenterShift); // __int64 utlSprInitCenterShift(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprInitBaseX); // __int64 utlSprInitBaseX(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprInitBaseXY); // __int64 utlSprInitBaseXY(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprInitRotateUniform); // __int64 utlSprInitRotateUniform(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5, double a6, double a7, double a8, double a9)
-INCLUDE_ASM(utlSprInitRotate); // __int64 utlSprInitRotate(sprWork_s *a1, int a2, unsigned int a3, char a4, int a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(utlSprInitRotateFlagged); // __int64 utlSprInitRotateFlagged(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5, double a6, double a7, double a8, double a9, double a10)
-INCLUDE_ASM(utlScreenSpriteInitRot); // __int64 utlScreenSpriteInitRot(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(utlSprInitCenterRotate); // __int64 utlSprInitCenterRotate(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6, float a7, float a8, float a9)
-INCLUDE_ASM(utlSprInitRotatePos); // __int64 utlSprInitRotatePos(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprInitOriginRotate); // __int64 utlSprInitOriginRotate(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprSetupCentered); // __int64 utlSprSetupCentered(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(utlSprSetupScaled); // __int64 utlSprSetupScaled(sprWork_s *a1, int a2, unsigned int a3, int a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
+INCLUDE_ASM(utlSprInitAtPos);
+INCLUDE_ASM(utlSprInitAtPosScale);
+INCLUDE_ASM(utlScreenSpriteInit);
+INCLUDE_ASM(utlSprInitCenterOrigin);
+INCLUDE_ASM(utlSprInitScaled);
+INCLUDE_ASM(utlSprInitCenterShift);
+INCLUDE_ASM(utlSprInitBaseX);
+INCLUDE_ASM(utlSprInitBaseXY);
+INCLUDE_ASM(utlSprInitRotateUniform);
+INCLUDE_ASM(utlSprInitRotate);
+INCLUDE_ASM(utlSprInitRotateFlagged);
+INCLUDE_ASM(utlScreenSpriteInitRot);
+INCLUDE_ASM(utlSprInitCenterRotate);
+INCLUDE_ASM(utlSprInitRotatePos);
+INCLUDE_ASM(utlSprInitOriginRotate);
+INCLUDE_ASM(utlSprSetupCentered);
+INCLUDE_ASM(utlSprSetupScaled);

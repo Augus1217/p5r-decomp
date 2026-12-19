@@ -1,40 +1,40 @@
 #include "include_asm.h"
 #include "app/facility/combine/fclCombineMiscEx.h"
 
-INCLUDE_ASM(fclCmbMisc_CreateGblWork); // void fclCmbMisc_CreateGblWork(void *pData)
-INCLUDE_ASM(fclCmbMisc_ReleaseGblWork); // void fclCmbMisc_ReleaseGblWork()
-INCLUDE_ASM(fclCmbMisc_InitQuery); // void fclCmbMisc_InitQuery(_fclSearchQuery_t *pQuery)
-INCLUDE_ASM(fclCmbMisc_ReqSearch); // void fclCmbMisc_ReqSearch(_fclSearchQuery_t *pQuery)
-INCLUDE_ASM(fclCmbMisc_CreateSearchWork); // void fclCmbMisc_CreateSearchWork(_fclCmbSearchWork_t *pWork, _fclSearchQuery_t *pQuery)
-INCLUDE_ASM(fclCmbMisc_UpdateSearch); // void fclCmbMisc_UpdateSearch()
-INCLUDE_ASM(fclCmbMisc_GetSpreadList); // char fclCmbMisc_GetSpreadList(_fclCmbResultList_t *pList, _fclCmbSearchWork_t *pSearchWork, _fclPsSearchBuf_t *pBuf)
-INCLUDE_ASM(fclCmbMisc_SyncSearch); // char fclCmbMisc_SyncSearch()
-INCLUDE_ASM(fclCmbMisc_GetSearchList); // int fclCmbMisc_GetSearchList(void *pSearchList, _fclSearchQuery_t *pQuery)
-INCLUDE_ASM(fclCmbMisc_CheckStockSpace); // char fclCmbMisc_CheckStockSpace(void **pPsList, int listNum)
-INCLUDE_ASM(fclCmbMiscCalcPersonaPrice); // __int64 fclCmbMiscCalcPersonaPrice(__int64 a1)
-INCLUDE_ASM(fclCmbMisc_NormalSpreadCombineEx); // int fclCmbMisc_NormalSpreadCombineEx(datPersonaWork *pPsResult, unsigned __int16 psIDA, unsigned __int16 psIDB)
-INCLUDE_ASM(fclCmbMisc_GetRaceIDTable); // int fclCmbMisc_GetRaceIDTable(void **pArray, unsigned __int8 raceID)
-INCLUDE_ASM(fclCmbMisc_CreatePsSkillData); // void fclCmbMisc_CreatePsSkillData(_fclPsSkillData_t *pData, datPersonaWork *pPsResult, void **pPsList, int num)
-INCLUDE_ASM(fclCmbMisc_ReleasePsSkillData); // void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData)
-INCLUDE_ASM(fclCmbMiscGetArgFlag); // __int64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *)
-INCLUDE_ASM(fclCmbMiscGetPsSkillEntryFlag); // unsigned int fclCmbMiscGetPsSkillEntryFlag(unsigned __int16 *a1, datPersonaWork *a2)
-INCLUDE_ASM(fclCmbMiscCheckPsSkillSuccession); // bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *)
-INCLUDE_ASM(fclCmbMiscFindItemByBattleData); // __int64 fclCmbMiscFindItemByBattleData(__int64 a1)
-INCLUDE_ASM(fclCmbMisc_RegisterSkcBook); // char fclCmbMisc_RegisterSkcBook(__int16 itemID)
-INCLUDE_ASM(fclCmbMiscCreateSkillSuccessionList); // __int16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, int a4)
-INCLUDE_ASM(fclCmbMiscResetResult); // __int64 fclCmbMiscResetResult(__int64 a1)
-INCLUDE_ASM(fclCmbMiscHasEntries); // bool fclCmbMiscHasEntries(fclCmbMiscEntries *)
-INCLUDE_ASM(fclCmbMisc_SetSkcBookHandle); // void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle)
-INCLUDE_ASM(fclCmbMisc_InitSkcBook); // void fclCmbMisc_InitSkcBook()
-INCLUDE_ASM(fclCmbMiscBookGetStatus); // __int64 fclCmbMiscBookGetStatus(__int64 a1)
-INCLUDE_ASM(fclCmbMisc_CopyBookData); // int fclCmbMisc_CopyBookData(datPersonaWork *pPsWork, __int16 psID)
-INCLUDE_ASM(fclCmbMisc_GetBookDrawOut); // unsigned int fclCmbMisc_GetBookDrawOut(datPersonaWork *pPsWork)
-INCLUDE_ASM(fclCmbMisc_CreateSourceList); // int fclCmbMisc_CreateSourceList(void *pPsList)
-INCLUDE_ASM(fclCmbMiscMergeSort); // void fclCmbMiscMergeSort(fclCmbMiscSortSrc *, void *a2, __int64 a3, __int64 a4, void *a5, __int64 a6)
-INCLUDE_ASM(fclCmbMiscMergeSortTo); // void fclCmbMiscMergeSortTo(fclCmbMiscMergeSrc *, void *, __int64, __int64, fclCmbMiscSortDst *)
-INCLUDE_ASM(fclCmbMiscSymMerge); // void fclCmbMiscSymMerge(char *, char *, char *, __int64, __int64, __int64, fclCmbMiscSortBuf *, __int64)
-INCLUDE_ASM(fclSkillEntrySortRange); // void fclSkillEntrySortRange(fclSkillSuccessionList *, void *, __int64, __int64, void *, __int64)
-INCLUDE_ASM(fclSkillEntrySortCopy); // void fclSkillEntrySortCopy(fclSkillSuccessionList *, void *, __int64, __int64, fclSkillEntryTemp *)
-INCLUDE_ASM(fclSkillEntryMergeInplace); // __int16 *fclSkillEntryMergeInplace(__int16 *, fclSkillEntryRunHead *, __int16 *, __int64, __int64, __int64, fclSkillEntryBuffer *, __int64)
-INCLUDE_ASM(fclCmbMiscTableLoad); // __int64 fclCmbMiscTableLoad(void *a1, __int64 a2)
-INCLUDE_ASM(fclGetTypeEntry); // __int64 fclGetTypeEntry(__int64 a1)
+INCLUDE_ASM(fclCmbMisc_CreateGblWork);
+INCLUDE_ASM(fclCmbMisc_ReleaseGblWork);
+INCLUDE_ASM(fclCmbMisc_InitQuery);
+INCLUDE_ASM(fclCmbMisc_ReqSearch);
+INCLUDE_ASM(fclCmbMisc_CreateSearchWork);
+INCLUDE_ASM(fclCmbMisc_UpdateSearch);
+INCLUDE_ASM(fclCmbMisc_GetSpreadList);
+INCLUDE_ASM(fclCmbMisc_SyncSearch);
+INCLUDE_ASM(fclCmbMisc_GetSearchList);
+INCLUDE_ASM(fclCmbMisc_CheckStockSpace);
+INCLUDE_ASM(fclCmbMiscCalcPersonaPrice);
+INCLUDE_ASM(fclCmbMisc_NormalSpreadCombineEx);
+INCLUDE_ASM(fclCmbMisc_GetRaceIDTable);
+INCLUDE_ASM(fclCmbMisc_CreatePsSkillData);
+INCLUDE_ASM(fclCmbMisc_ReleasePsSkillData);
+INCLUDE_ASM(fclCmbMiscGetArgFlag);
+INCLUDE_ASM(fclCmbMiscGetPsSkillEntryFlag);
+INCLUDE_ASM(fclCmbMiscCheckPsSkillSuccession);
+INCLUDE_ASM(fclCmbMiscFindItemByBattleData);
+INCLUDE_ASM(fclCmbMisc_RegisterSkcBook);
+INCLUDE_ASM(fclCmbMiscCreateSkillSuccessionList);
+INCLUDE_ASM(fclCmbMiscResetResult);
+INCLUDE_ASM(fclCmbMiscHasEntries);
+INCLUDE_ASM(fclCmbMisc_SetSkcBookHandle);
+INCLUDE_ASM(fclCmbMisc_InitSkcBook);
+INCLUDE_ASM(fclCmbMiscBookGetStatus);
+INCLUDE_ASM(fclCmbMisc_CopyBookData);
+INCLUDE_ASM(fclCmbMisc_GetBookDrawOut);
+INCLUDE_ASM(fclCmbMisc_CreateSourceList);
+INCLUDE_ASM(fclCmbMiscMergeSort);
+INCLUDE_ASM(fclCmbMiscMergeSortTo);
+INCLUDE_ASM(fclCmbMiscSymMerge);
+INCLUDE_ASM(fclSkillEntrySortRange);
+INCLUDE_ASM(fclSkillEntrySortCopy);
+INCLUDE_ASM(fclSkillEntryMergeInplace);
+INCLUDE_ASM(fclCmbMiscTableLoad);
+INCLUDE_ASM(fclGetTypeEntry);

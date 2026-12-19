@@ -1,46 +1,46 @@
 #include "include_asm.h"
 #include "app/field/fldMypalace.h"
 
-INCLUDE_ASM(fldMypalaceViewDetachRes); // void fldMypalaceViewDetachRes(appResrcUnit **a1)
-INCLUDE_ASM(fldMypalaceViewAttachRes); // void fldMypalaceViewAttachRes(appResrcUnit **a1)
-INCLUDE_ASM(subMypalaceViewRefGetHandle); // __int64 subMypalaceViewRefGetHandle(fclMypalaceViewRef *)
-INCLUDE_ASM(fldListNodeGetUnit); // __int64 fldListNodeGetUnit(fldListNode *)
-INCLUDE_ASM(_ZN17royalMypalaceMenuD1Ev); // unsigned int *royalMypalaceMenu::~royalMypalaceMenu(royalMypalaceMenu *)
-INCLUDE_ASM(_ZN17royalMypalaceMenuD0Ev); // unsigned int *royalMypalaceMenu::~royalMypalaceMenu(royalMypalaceMenu *this)
-INCLUDE_ASM(subMusicPlayerSetMode); // __int64 subMusicPlayerSetMode(fldDrawList *, unsigned __int16)
-INCLUDE_ASM(subMusicPlayerInitListBindings); // __int64 subMusicPlayerInitListBindings(fldDrawList *)
-INCLUDE_ASM(subMusicPlayerInitYesNoBindings); // __int64 subMusicPlayerInitYesNoBindings(fldDrawList *)
-INCLUDE_ASM(subMenuDraw); // __int64 subMenuDraw(fldDrawList *)
-INCLUDE_ASM(subMusicPlayerUpdateSelectColors); // void subMusicPlayerUpdateSelectColors(fclMusicPlayerSelectState *)
-INCLUDE_ASM(fldSwitchBindingListAdd); // __int64 fldSwitchBindingListAdd(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldInputListInitMenu); // __int64 fldInputListInitMenu(fldDrawList *, __int64, __int64)
-INCLUDE_ASM(fldInputListInitSlots); // __int64 fldInputListInitSlots(fldDrawList *, __int64, __int64)
-INCLUDE_ASM(_ZN24royalMypalaceSoundViewerC1EP27fclSoundViewerAllocator_tag); // __int64 royalMypalaceSoundViewer::royalMypalaceSoundViewer(fldMypalaceSoundViewer *, fclSoundViewerAllocator *)
-INCLUDE_ASM(_ZN24royalMypalaceSoundViewerD1Ev); // __int64 royalMypalaceSoundViewer::~royalMypalaceSoundViewer(royalMypalaceSoundViewer *)
-INCLUDE_ASM(_ZN24royalMypalaceSoundViewerD0Ev); // __int64 royalMypalaceSoundViewer::~royalMypalaceSoundViewer(royalMypalaceSoundViewer *)
-INCLUDE_ASM(subSoundViewerResrcTaskUpdate); // __int64 subSoundViewerResrcTaskUpdate(gfdTask *)
-INCLUDE_ASM(fldTaskDestroyFreeWork); // __int64 fldTaskDestroyFreeWork(gfdTask *)
-INCLUDE_ASM(subSoundViewerStart); // void subSoundViewerStart()
-INCLUDE_ASM(subSoundViewerTaskUpdate); // __int64 subSoundViewerTaskUpdate(gfdTask *)
-INCLUDE_ASM(fldPanelSearchTaskDestroy); // __int64 fldPanelSearchTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclScript_START_SOUND_VIEWER); // __int64 fclScript_START_SOUND_VIEWER()
-INCLUDE_ASM(fldMypalaceViewInit); // void fldMypalaceViewInit(fldMypalaceView *, unsigned __int16)
-INCLUDE_ASM(subSoundViewerCountTracks); // void subSoundViewerCountTracks(fclSoundViewerCountWork *)
-INCLUDE_ASM(subSoundViewerBuildTrackList); // void subSoundViewerBuildTrackList(subSoundViewerListWork *)
-INCLUDE_ASM(subSoundViewerPlaySelected); // utlListNodeWork_s *subSoundViewerPlaySelected(fclSoundViewerPlayWork *)
-INCLUDE_ASM(fldMypalaceDrawSoundViewer); // __int64 fldMypalaceDrawSoundViewer(__int64 a1, fldMypalaceSoundViewerParam *)
-INCLUDE_ASM(subAreaParamInit); // void subAreaParamInit(__int64, fldAreaParam *)
-INCLUDE_ASM(fldMypalaceResetUiAnim); // void fldMypalaceResetUiAnim(fldMypalaceView *)
-INCLUDE_ASM(fldMypalaceMakeRotation); // void fldMypalaceMakeRotation(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(subAreaListSort); // __int64 subAreaListSort(utlListNodeWork_s *a1, unsigned __int16 a2, int a3)
-INCLUDE_ASM(subAreaListAdd); // utlListNodeWork_s *subAreaListAdd(utlListNodeWork_s *result, __int16 a2, __int16 a3)
-INCLUDE_ASM(subAreaListFind); // utlListNodeWork_s *subAreaListFind(utlListNodeWork_s *result)
-INCLUDE_ASM(subSoundViewerPageEnter); // utlListNodeWork_s *subSoundViewerPageEnter(subSoundViewerPageWork *, __int16)
-INCLUDE_ASM(subSoundViewerNoteSpawn); // utlListNodeWork_s *subSoundViewerNoteSpawn(subSoundViewerTrackWork *, __int16)
-INCLUDE_ASM(subSoundViewerNoteLaunch); // __int64 subSoundViewerNoteLaunch(__int64 a1)
-INCLUDE_ASM(fldMypalaceDrawSoundQuadBlend); // void fldMypalaceDrawSoundQuadBlend(__int64, fldPanelBarWork *, fldPanelBarWork *, long double, long double, float)
-INCLUDE_ASM(fldMypalaceDrawSoundQuad); // void fldMypalaceDrawSoundQuad(__int64 a1, __int64 a2, __int64 a3, float a4, float a5, float a6, float a7, double a8, double a9)
-INCLUDE_ASM(fldMypalaceDrawListView); // __int64 fldMypalaceDrawListView(fldMypalaceListView *, __int64, float, float)
-INCLUDE_ASM(fldMypalaceDrawListEntry); // void fldMypalaceDrawListEntry(fldMypalaceDrawView *, unsigned __int16, fldMypalaceDrawParam *, __int64, char, float, float, float, float)
-INCLUDE_ASM(fldMypalaceDrawListItem); // void fldMypalaceDrawListItem(float *, unsigned __int8, fldMypalaceListParam *, __int64, float, float, float, float, float)
-INCLUDE_ASM(subAreaTick); // void subAreaTick(__int64 a1, __int64 a2, float a3, float a4, float a5, float a6, float a7)
+INCLUDE_ASM(fldMypalaceViewDetachRes);
+INCLUDE_ASM(fldMypalaceViewAttachRes);
+INCLUDE_ASM(subMypalaceViewRefGetHandle);
+INCLUDE_ASM(fldListNodeGetUnit);
+INCLUDE_ASM(_ZN17royalMypalaceMenuD1Ev);
+INCLUDE_ASM(_ZN17royalMypalaceMenuD0Ev);
+INCLUDE_ASM(subMusicPlayerSetMode);
+INCLUDE_ASM(subMusicPlayerInitListBindings);
+INCLUDE_ASM(subMusicPlayerInitYesNoBindings);
+INCLUDE_ASM(subMenuDraw);
+INCLUDE_ASM(subMusicPlayerUpdateSelectColors);
+INCLUDE_ASM(fldSwitchBindingListAdd);
+INCLUDE_ASM(fldInputListInitMenu);
+INCLUDE_ASM(fldInputListInitSlots);
+INCLUDE_ASM(_ZN24royalMypalaceSoundViewerC1EP27fclSoundViewerAllocator_tag);
+INCLUDE_ASM(_ZN24royalMypalaceSoundViewerD1Ev);
+INCLUDE_ASM(_ZN24royalMypalaceSoundViewerD0Ev);
+INCLUDE_ASM(subSoundViewerResrcTaskUpdate);
+INCLUDE_ASM(fldTaskDestroyFreeWork);
+INCLUDE_ASM(subSoundViewerStart);
+INCLUDE_ASM(subSoundViewerTaskUpdate);
+INCLUDE_ASM(fldPanelSearchTaskDestroy);
+INCLUDE_ASM(fclScript_START_SOUND_VIEWER);
+INCLUDE_ASM(fldMypalaceViewInit);
+INCLUDE_ASM(subSoundViewerCountTracks);
+INCLUDE_ASM(subSoundViewerBuildTrackList);
+INCLUDE_ASM(subSoundViewerPlaySelected);
+INCLUDE_ASM(fldMypalaceDrawSoundViewer);
+INCLUDE_ASM(subAreaParamInit);
+INCLUDE_ASM(fldMypalaceResetUiAnim);
+INCLUDE_ASM(fldMypalaceMakeRotation);
+INCLUDE_ASM(subAreaListSort);
+INCLUDE_ASM(subAreaListAdd);
+INCLUDE_ASM(subAreaListFind);
+INCLUDE_ASM(subSoundViewerPageEnter);
+INCLUDE_ASM(subSoundViewerNoteSpawn);
+INCLUDE_ASM(subSoundViewerNoteLaunch);
+INCLUDE_ASM(fldMypalaceDrawSoundQuadBlend);
+INCLUDE_ASM(fldMypalaceDrawSoundQuad);
+INCLUDE_ASM(fldMypalaceDrawListView);
+INCLUDE_ASM(fldMypalaceDrawListEntry);
+INCLUDE_ASM(fldMypalaceDrawListItem);
+INCLUDE_ASM(subAreaTick);

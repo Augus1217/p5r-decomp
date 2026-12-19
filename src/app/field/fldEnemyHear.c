@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "app/field/fldEnemyHear.h"
 
-INCLUDE_ASM(fldEnemyTaskRelease); // __int64 fldEnemyTaskRelease(fldEmyBaseStateUnit *a1, char)
-INCLUDE_ASM(findTrans_0); // __int64 findTrans_0(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEnemyCheckPcRange); // __int64 fldEnemyCheckPcRange(fldEnemyTransUnit *)
-INCLUDE_ASM(fldEnemyCheckPcRangeOther); // __int64 fldEnemyCheckPcRangeOther(fldEnemyTransUnit *)
-INCLUDE_ASM(apprTrans_0); // __int64 apprTrans_0(__int64 a1)
-INCLUDE_ASM(fldFlagSet); // __int64 fldFlagSet(fldFlagSetCtx *)
-INCLUDE_ASM(fldFlagClear); // __int64 fldFlagClear(fldFlagClearCtx *)
-INCLUDE_ASM(noticeEntry_0); // __int64 noticeEntry_0(fldEmyBaseNoticeOwner *)
-INCLUDE_ASM(fldEmyBaseClearLayoutFlag); // __int64 fldEmyBaseClearLayoutFlag(fldEmyBaseLayoutOwner *)
-INCLUDE_ASM(fldEnemyStateAlertEnter); // __int64 fldEnemyStateAlertEnter(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyUpdateHearDng); // __int64 fldEnemyUpdateHearDng(fldEnemyActor *actor, float dt)
-INCLUDE_ASM(fldEnemyEndHear); // __int64 fldEnemyEndHear(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyStateCheckWaitTimerLong); // __int64 fldEnemyStateCheckWaitTimerLong(fldEnemyEncountUnit *)
-INCLUDE_ASM(approachEntry); // __int64 approachEntry(fldEmyMiscUnit *)
-INCLUDE_ASM(approachRun); // __int64 approachRun(fldEnemyTrackWork *, float)
-INCLUDE_ASM(fldUnitStop); // __int64 fldUnitStop(fldEmyBaseOwner *)
-INCLUDE_ASM(fldEnemyStateUpdateChaseSearch); // __int64 fldEnemyStateUpdateChaseSearch(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEmyMiscInitAlert); // __int64 fldEmyMiscInitAlert(fldEmyMiscUnit *)
-INCLUDE_ASM(fldEnemyUpdateHear); // __int64 fldEnemyUpdateHear(fldEnemyActor *, float)
-INCLUDE_ASM(fldEnemyEndHearIcon); // __int64 fldEnemyEndHearIcon(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyStateCheckWaitTimerShort); // __int64 fldEnemyStateCheckWaitTimerShort(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEnemyUpdateLeave_0); // __int64 fldEnemyUpdateLeave_0(fldEnemyActor *)
-INCLUDE_ASM(fldEnemyUpdateSummonRotate); // __int64 fldEnemyUpdateSummonRotate(fldEnemySummonRotate *, float)
-INCLUDE_ASM(fldFlagModeSet); // __int64 fldFlagModeSet(fldFlagModeCtx *)
-INCLUDE_ASM(fldEnemyStateUpdateLockCheck); // __int64 fldEnemyStateUpdateLockCheck(fldEnemyEncountUnit *)
-INCLUDE_ASM(fldEmyBaseApproachRestart); // __int64 fldEmyBaseApproachRestart(unsigned __int64 **unit)
-INCLUDE_ASM(fldWordFlagSet); // __int64 fldWordFlagSet(fldWordFlagCtx *, float)
-INCLUDE_ASM(fldCounterReset); // __int64 fldCounterReset(fldCounterResetCtx *)
-INCLUDE_ASM(fldEnemyStateCheckReturnFlag); // __int64 fldEnemyStateCheckReturnFlag(fldEnemyEncountUnit *)
+INCLUDE_ASM(fldEnemyTaskRelease);
+INCLUDE_ASM(findTrans_0);
+INCLUDE_ASM(fldEnemyCheckPcRange);
+INCLUDE_ASM(fldEnemyCheckPcRangeOther);
+INCLUDE_ASM(apprTrans_0);
+INCLUDE_ASM(fldFlagSet);
+INCLUDE_ASM(fldFlagClear);
+INCLUDE_ASM(noticeEntry_0);
+INCLUDE_ASM(fldEmyBaseClearLayoutFlag);
+INCLUDE_ASM(fldEnemyStateAlertEnter);
+INCLUDE_ASM(fldEnemyUpdateHearDng);
+INCLUDE_ASM(fldEnemyEndHear);
+INCLUDE_ASM(fldEnemyStateCheckWaitTimerLong);
+INCLUDE_ASM(approachEntry);
+INCLUDE_ASM(approachRun);
+INCLUDE_ASM(fldUnitStop);
+INCLUDE_ASM(fldEnemyStateUpdateChaseSearch);
+INCLUDE_ASM(fldEmyMiscInitAlert);
+INCLUDE_ASM(fldEnemyUpdateHear);
+INCLUDE_ASM(fldEnemyEndHearIcon);
+INCLUDE_ASM(fldEnemyStateCheckWaitTimerShort);
+INCLUDE_ASM(fldEnemyUpdateLeave_0);
+INCLUDE_ASM(fldEnemyUpdateSummonRotate);
+INCLUDE_ASM(fldFlagModeSet);
+INCLUDE_ASM(fldEnemyStateUpdateLockCheck);
+INCLUDE_ASM(fldEmyBaseApproachRestart);
+INCLUDE_ASM(fldWordFlagSet);
+INCLUDE_ASM(fldCounterReset);
+INCLUDE_ASM(fldEnemyStateCheckReturnFlag);

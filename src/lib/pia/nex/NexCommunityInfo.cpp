@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexCommunityInfo.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoC1Ev); // void nn::pia::nex::NexCommunityInfo::NexCommunityInfo(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoD1Ev); // void nn::pia::nex::NexCommunityInfo::~NexCommunityInfo(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia6common8DateTimeD2Ev); // void nn::pia::common::DateTime::~DateTime(nn::pia::common::DateTime *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoD0Ev); // void nn::pia::nex::NexCommunityInfo::~NexCommunityInfo(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo5ClearEv); // __int64 nn::pia::nex::NexCommunityInfo::Clear(nn::pia::nex::NexCommunityInfo *this)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo14GetCommunityIdEv); // __int64 nn::pia::nex::NexCommunityInfo::GetCommunityId(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo14SetCommunityIdEj); // void nn::pia::nex::NexCommunityInfo::SetCommunityId(nn::pia::nex::NexCommunityInfo *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo19IsOfficialCommunityEv); // __int64 nn::pia::nex::NexCommunityInfo::IsOfficialCommunity(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetOfficialCommunityEb); // void nn::pia::nex::NexCommunityInfo::SetOfficialCommunity(nn::pia::nex::NexCommunityInfo *, bool)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo22IsRestrictedByPasswordEv); // __int64 nn::pia::nex::NexCommunityInfo::IsRestrictedByPassword(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23SetRestrictedByPasswordEb); // void nn::pia::nex::NexCommunityInfo::SetRestrictedByPassword(nn::pia::nex::NexCommunityInfo *, bool)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo25GetParticipationStartDateEv); // __int64 nn::pia::nex::NexCommunityInfo::GetParticipationStartDate(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo25SetParticipationStartTimeERKNS0_6common8DateTimeE); // void nn::pia::nex::NexCommunityInfo::SetParticipationStartTime(nn::pia::nex::NexCommunityInfo *, nn::pia::common::DateTime *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23GetParticipationEndDateEv); // __int64 nn::pia::nex::NexCommunityInfo::GetParticipationEndDate(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23SetParticipationEndTimeERKNS0_6common8DateTimeE); // void nn::pia::nex::NexCommunityInfo::SetParticipationEndTime(nn::pia::nex::NexCommunityInfo *, nn::pia::common::DateTime *)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo22GetRelatedSessionCountEv); // __int64 nn::pia::nex::NexCommunityInfo::GetRelatedSessionCount(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo22SetRelatedSessionCountEj); // void nn::pia::nex::NexCommunityInfo::SetRelatedSessionCount(nn::pia::nex::NexCommunityInfo *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo12GetAttributeEhPj); // nn::pia::Result nn::pia::nex::NexCommunityInfo::GetAttribute(nn::pia::nex::NexCommunityInfo *this, unsigned __int8, unsigned int *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo12SetAttributeEhj); // void nn::pia::nex::NexCommunityInfo::SetAttribute(nn::pia::nex::NexCommunityInfo *, unsigned __int8, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo19GetOwnerPrincipalIdEv); // __int64 nn::pia::nex::NexCommunityInfo::GetOwnerPrincipalId(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo19SetOwnerPrincipalIdEm); // void nn::pia::nex::NexCommunityInfo::SetOwnerPrincipalId(nn::pia::nex::NexCommunityInfo *, unsigned __int64)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo24GetCurrentParticipantNumEv); // __int64 nn::pia::nex::NexCommunityInfo::GetCurrentParticipantNum(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo24SetCurrentParticipantNumEt); // void nn::pia::nex::NexCommunityInfo::SetCurrentParticipantNum(nn::pia::nex::NexCommunityInfo *, unsigned __int16)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo20GetMaxParticipantNumEv); // __int64 nn::pia::nex::NexCommunityInfo::GetMaxParticipantNum(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetMaxParticipantNumEt); // void nn::pia::nex::NexCommunityInfo::SetMaxParticipantNum(nn::pia::nex::NexCommunityInfo *, unsigned __int16)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo20GetMinParticipantNumEv); // __int64 nn::pia::nex::NexCommunityInfo::GetMinParticipantNum(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetMinParticipantNumEt); // void nn::pia::nex::NexCommunityInfo::SetMinParticipantNum(nn::pia::nex::NexCommunityInfo *, unsigned __int16)
-INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo14GetDescriptionEv); // __int64 nn::pia::nex::NexCommunityInfo::GetDescription(nn::pia::nex::NexCommunityInfo *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo14SetDescriptionEPNS0_6common6StringES5_); // __int64 nn::pia::nex::NexCommunityInfo::SetDescription(nn::pia::common::String *, nn::pia::common::String *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo18GetApplicationDataEPvj); // nn::pia::Result nn::pia::nex::NexCommunityInfo::GetApplicationData(nn::pia::nex::NexCommunityInfo *this, void *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo22GetApplicationDataSizeEPj); // nn::pia::Result nn::pia::nex::NexCommunityInfo::GetApplicationDataSize(nn::pia::nex::NexCommunityInfo *this, unsigned int *)
-INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo18SetApplicationDataEPKvj); // __int64 nn::pia::nex::NexCommunityInfo::SetApplicationData(nn::pia::nex::NexCommunityInfo *this, void *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia6common8DateTimeD0Ev); // void nn::pia::common::DateTime::~DateTime(nn::pia::common::DateTime *)
-INCLUDE_ASM(_ZN2nn3pia3nex6NexJobC1Ev); // __int64 nn::pia::nex::NexJob::NexJob(_QWORD *)
-INCLUDE_ASM(j__ZN2nn3pia4mesh13CreateMeshJobD1Ev); // void j__ZN2nn3pia4mesh13CreateMeshJobD1Ev(nn::pia::mesh::CreateMeshJob *this)
-INCLUDE_ASM(_ZN2nn3pia4mesh13CreateMeshJob7DestroyEv); // void nn::pia::mesh::CreateMeshJob::Destroy(nn::pia::mesh::CreateMeshJob *this)
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoD1Ev);
+INCLUDE_ASM(_ZN2nn3pia6common8DateTimeD2Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfoD0Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo5ClearEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo14GetCommunityIdEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo14SetCommunityIdEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo19IsOfficialCommunityEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetOfficialCommunityEb);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo22IsRestrictedByPasswordEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23SetRestrictedByPasswordEb);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo25GetParticipationStartDateEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo25SetParticipationStartTimeERKNS0_6common8DateTimeE);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23GetParticipationEndDateEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo23SetParticipationEndTimeERKNS0_6common8DateTimeE);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo22GetRelatedSessionCountEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo22SetRelatedSessionCountEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo12GetAttributeEhPj);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo12SetAttributeEhj);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo19GetOwnerPrincipalIdEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo19SetOwnerPrincipalIdEm);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo24GetCurrentParticipantNumEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo24SetCurrentParticipantNumEt);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo20GetMaxParticipantNumEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetMaxParticipantNumEt);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo20GetMinParticipantNumEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo20SetMinParticipantNumEt);
+INCLUDE_ASM(_ZNK2nn3pia3nex16NexCommunityInfo14GetDescriptionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo14SetDescriptionEPNS0_6common6StringES5_);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo18GetApplicationDataEPvj);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo22GetApplicationDataSizeEPj);
+INCLUDE_ASM(_ZN2nn3pia3nex16NexCommunityInfo18SetApplicationDataEPKvj);
+INCLUDE_ASM(_ZN2nn3pia6common8DateTimeD0Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex6NexJobC1Ev);
+INCLUDE_ASM(j__ZN2nn3pia4mesh13CreateMeshJobD1Ev);
+INCLUDE_ASM(_ZN2nn3pia4mesh13CreateMeshJob7DestroyEv);

@@ -1,14 +1,14 @@
 #include "include_asm.h"
 #include "app/graphics/movie/scrMoviePlay.h"
 
-INCLUDE_ASM(scrMoviePlayStart); // _DWORD *scrMoviePlayStart(gfdTask *a1, int a2, char a3)
-INCLUDE_ASM(scrMoviePlayProc); // __int64 scrMoviePlayProc(gfdTask *id, long double deltaTime)
-INCLUDE_ASM(scrMoviePlayDell); // void scrMoviePlayDell(gfdTask *id)
-INCLUDE_ASM(scrMoviePlayStartTask); // __int64 scrMoviePlayStartTask(gfdTask *, _QWORD)
-INCLUDE_ASM(scrMoviePlayIsAlive); // int scrMoviePlayIsAlive()
-INCLUDE_ASM(scrMoviePlayRequestEnd); // int scrMoviePlayRequestEnd()
-INCLUDE_ASM(scrMoviePlayIsStarted); // int scrMoviePlayIsStarted()
-INCLUDE_ASM(scrMoviePlayStartRoot); // scrMoviePlayData *scrMoviePlayStartRoot(int *mode)
-INCLUDE_ASM(sprMoviePlayIsAlive); // int sprMoviePlayIsAlive()
-INCLUDE_ASM(sprMoviePlayRequestEnd); // int sprMoviePlayRequestEnd()
-INCLUDE_ASM(sprMoviePlayStartFlag); // int sprMoviePlayStartFlag(int a1, sprMovieViewer *)
+INCLUDE_ASM(scrMoviePlayStart);
+INCLUDE_ASM(scrMoviePlayProc);
+INCLUDE_ASM(scrMoviePlayDell);
+INCLUDE_ASM(scrMoviePlayStartTask);
+INCLUDE_ASM(scrMoviePlayIsAlive);
+INCLUDE_ASM(scrMoviePlayRequestEnd);
+INCLUDE_ASM(scrMoviePlayIsStarted);
+INCLUDE_ASM(scrMoviePlayStartRoot);
+INCLUDE_ASM(sprMoviePlayIsAlive);
+INCLUDE_ASM(sprMoviePlayRequestEnd);
+INCLUDE_ASM(sprMoviePlayStartFlag);

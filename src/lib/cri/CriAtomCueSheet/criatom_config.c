@@ -1,94 +1,94 @@
 #include "include_asm.h"
 #include "lib/cri/CriAtomCueSheet/criatom_config.h"
 
-INCLUDE_ASM(criAtomConfig_CalculateWorkSize); // int criAtomConfig_CalculateWorkSize()
-INCLUDE_ASM(criAtomConfig_Initialize); // void criAtomConfig_Initialize(void *, void *, int)
-INCLUDE_ASM(criAtomConfig_Finalize); // __int64 criAtomConfig_Finalize()
-INCLUDE_ASM(criAtomConfig_Unregister); // __int64 criAtomConfig_Unregister()
-INCLUDE_ASM(criAtomConfig_SetConfigForWorkSizeCalculation); // int criAtomConfig_SetConfigForWorkSizeCalculation(__int64)
-INCLUDE_ASM(criAtomConfig_CreateTables); // int criAtomConfig_CreateTables(CriAtomConfigObjTag *, unsigned __int8 *, int)
-INCLUDE_ASM(criAtomConfig_GetVersion); // unsigned int criAtomConfig_GetVersion()
-INCLUDE_ASM(criAtomConfig_GetBinaryType); // int criAtomConfig_GetBinaryType()
-INCLUDE_ASM(criAtomConfig_Register); // void criAtomConfig_Register(unsigned __int8 *, unsigned int)
-INCLUDE_ASM(criAtomConfig_Reset); // __int64 criAtomConfig_Reset(unsigned __int64)
-INCLUDE_ASM(criAtomConfig_GetBusIdByAisacGraphType); // __int64 criAtomConfig_GetBusIdByAisacGraphType(int)
-INCLUDE_ASM(criAtomConfig_GetBusIdForActionByParameterId); // int criAtomConfig_GetBusIdForActionByParameterId(int)
-INCLUDE_ASM(criAtomConfig_ActivateBusName); // __int64 criAtomConfig_ActivateBusName(unsigned __int64, __int64, __int16)
-INCLUDE_ASM(criAtomConfig_GetBusId); // __int64 criAtomConfig_GetBusId(const char *)
-INCLUDE_ASM(criAtomConfig_GetAcfHash); // __int64 criAtomConfig_GetAcfHash()
-INCLUDE_ASM(criAtomConfig_GetAcfInitInfo); // __int64 criAtomConfig_GetAcfInitInfo(__int64)
-INCLUDE_ASM(criAtomConfig_GetNumCategories); // __int64 criAtomConfig_GetNumCategories()
-INCLUDE_ASM(criAtomConfig_GetNumGameVariables); // int criAtomConfig_GetNumGameVariables()
-INCLUDE_ASM(criAtomConfig_GetMaxBusesOfDspSettings); // __int64 criAtomConfig_GetMaxBusesOfDspSettings()
-INCLUDE_ASM(criAtomConfig_GetNumBuses); // __int64 criAtomConfig_GetNumBuses()
-INCLUDE_ASM(criAtomConfig_GetVoiceLimitGroupInformation); // CriAtomConfigGroupInfoTag *criAtomConfig_GetVoiceLimitGroupInformation()
-INCLUDE_ASM(criAtomConfig_FindSelectorLabel); // int criAtomConfig_FindSelectorLabel(char *, char *)
-INCLUDE_ASM(criAtomConfig_GetSelectorLabelIndex); // void criAtomConfig_GetSelectorLabelIndex(char *, char *, unsigned __int16 *, unsigned __int16 *)
-INCLUDE_ASM(criAtomConfig_GetSelectorLabel); // __int64 criAtomConfig_GetSelectorLabel(unsigned __int64, __int16, __int64 *, _QWORD *)
-INCLUDE_ASM(criAtomConfig_GetGlobalLabelIndex); // __int64 criAtomConfig_GetGlobalLabelIndex(int)
-INCLUDE_ASM(criAtomConfig_FindSelector); // int criAtomConfig_FindSelector(char *)
-INCLUDE_ASM(criAtomConfig_GetSelectorItem); // void criAtomConfig_GetSelectorItem(char *, CriAtomTblSelectorItemTag *)
-INCLUDE_ASM(criAtomConfig_FindBusName); // __int64 criAtomConfig_FindBusName(__int64)
-INCLUDE_ASM(criAtomConfig_GetMasterOutBusId); // __int64 criAtomConfig_GetMasterOutBusId()
-INCLUDE_ASM(criAtomConfig_FindVoiceLimitGroup); // int criAtomConfig_FindVoiceLimitGroup(char *)
-INCLUDE_ASM(criAtomConfig_GetVoiceLimitGroupIndex); // unsigned __int16 criAtomConfig_GetVoiceLimitGroupIndex(char *)
-INCLUDE_ASM(criAtomConfig_GetCategoryInformation); // int criAtomConfig_GetCategoryInformation(CriAtomConfigCategoryInfoTag *)
-INCLUDE_ASM(criAtomConfig_GetCategoryItem); // int criAtomConfig_GetCategoryItem(unsigned __int16, CriAtomTblCategoryItemTag *)
-INCLUDE_ASM(criAtomConfig_FindCategory); // int criAtomConfig_FindCategory(unsigned int, char *)
-INCLUDE_ASM(criAtomConfig_GetCategoryIndexById); // unsigned __int16 criAtomConfig_GetCategoryIndexById(unsigned int)
-INCLUDE_ASM(criAtomConfig_GetCategoryIndexByName); // unsigned __int16 criAtomConfig_GetCategoryIndexByName(char *)
-INCLUDE_ASM(criAtomConfig_GetCategoryInfo); // int criAtomConfig_GetCategoryInfo(unsigned __int16, CriAtomExCategoryInfoTag *)
-INCLUDE_ASM(criAtom_GetCommandItem); // void criAtom_GetCommandItem(unsigned __int16, CriAtomTblCommandItemTag *)
-INCLUDE_ASM(criAtomExAcf_GetDspSettingInformationInternal); // int criAtomExAcf_GetDspSettingInformationInternal(CriAtomConfigObjTag *, char *, CriAtomExAcfDspSettingInfoTag *)
-INCLUDE_ASM(criAtomExAcf_GetDspSettingSnapshotInformation); // int criAtomExAcf_GetDspSettingSnapshotInformation(unsigned __int16, CriAtomExAcfDspSettingSnapshotInfoTag *)
-INCLUDE_ASM(criAtomExAcf_GetDspSettingSnapshotInformationInternal); // int criAtomExAcf_GetDspSettingSnapshotInformationInternal(CriAtomExAcfDspSettingInfoTag *, char *, CriAtomExAcfDspSettingSnapshotInfoTag *)
-INCLUDE_ASM(criAtomExAcf_GetDspBusSnapshotTable); // __int64 criAtomExAcf_GetDspBusSnapshotTable()
-INCLUDE_ASM(criAtomExAcf_GetDspBusInformation); // int criAtomExAcf_GetDspBusInformation(unsigned __int16, CriAtomExAcfDspBusInfoTag *)
-INCLUDE_ASM(criAtomExAcf_ConvertDspFxType); // unsigned int criAtomExAcf_ConvertDspFxType(unsigned int, unsigned int)
-INCLUDE_ASM(criAtomExAcf_GetDspFxInfo); // __int64 criAtomExAcf_GetDspFxInfo(unsigned __int16 id, unsigned int *pType, unsigned int *pParam)
-INCLUDE_ASM(criAtomExAcf_GetDspFxName); // __int64 criAtomExAcf_GetDspFxName(int)
-INCLUDE_ASM(criAtomExAcf_GetDspFxPluginType); // __int64 criAtomExAcf_GetDspFxPluginType(unsigned __int16, _DWORD *)
-INCLUDE_ASM(criAtomExAcf_GetDspFxParameterBlock); // __int64 criAtomExAcf_GetDspFxParameterBlock(unsigned int id, void *buf, int bufSize, int otherSize, int *outInfo)
-INCLUDE_ASM(criAtomExAcf_GetDspFxParameters); // __int64 criAtomExAcf_GetDspFxParameters(unsigned __int16 id, float *outFloat, int outFloatCapacity, __int64 outInt, int outIntCapacity, int outIntOffset, int *outFloatCount, int *outIntTotal, int *outType)
-INCLUDE_ASM(criAtomExAcf_BlendDspFxParameters); // __int64 criAtomExAcf_BlendDspFxParameters(unsigned int, unsigned __int16, _DWORD *, float, __int64, __int64, unsigned int)
-INCLUDE_ASM(criAtomExAcf_CopyDspFxSnapshot); // __int64 criAtomExAcf_CopyDspFxSnapshot(unsigned __int16 id, void *dst, int size, __int64 base, unsigned __int16 offset)
-INCLUDE_ASM(criAtomExAcf_GetDspBusLinkInfo); // __int64 criAtomExAcf_GetDspBusLinkInfo(unsigned __int16 id, CriAtomExAcfDspBusLinkInfoTag *info)
-INCLUDE_ASM(criAtomConfig_FindAisacControl); // __int64 criAtomConfig_FindAisacControl(const char *name)
-INCLUDE_ASM(criAtomConfig_FindGlobalAisac); // int criAtomConfig_FindGlobalAisac(char *)
-INCLUDE_ASM(criAtomConfig_GetGlobalAisacIndex); // unsigned __int16 criAtomConfig_GetGlobalAisacIndex(char *)
-INCLUDE_ASM(criAtomConfig_GetAisacItemInternal); // __int64 criAtomConfig_GetAisacItemInternal(unsigned __int16 index, __int64 outItem)
-INCLUDE_ASM(criAtomConfig_GetAisacItem); // int criAtomConfig_GetAisacItem(unsigned __int16, CriAtomTblAisacItemTag *)
-INCLUDE_ASM(criAtomConfig_GetAisacGraphIndexes); // __int64 criAtomConfig_GetAisacGraphIndexes(unsigned __int64, _QWORD *, _DWORD *)
-INCLUDE_ASM(criAtomConfig_GetAisacGraphItem); // void criAtomConfig_GetAisacGraphItem(unsigned __int16, __int64)
-INCLUDE_ASM(criAtomConfig_GetAisacIndex); // __int64 criAtomConfig_GetAisacIndex(unsigned __int16 id)
-INCLUDE_ASM(criAtomConfig_PutAisacGraphItem); // __int64 criAtomConfig_PutAisacGraphItem(unsigned __int16, CriAtomTblGraphItemTag *)
-INCLUDE_ASM(criAtomConfig_GetAutoModulationItem); // void criAtomConfig_GetAutoModulationItem(unsigned __int16, CriAtomTblAutoModulationItemTag *)
-INCLUDE_ASM(criAtomConfig_GetDefaultDspBusSettingName); // __int64 criAtomConfig_GetDefaultDspBusSettingName()
-INCLUDE_ASM(criAtomConfig_GetReactItem); // int criAtomConfig_GetReactItem(unsigned __int16, CriAtomTblReactItemTag *)
-INCLUDE_ASM(criAtomConfig_GetReactItemTable); // __int64 criAtomConfig_GetReactItemTable()
-INCLUDE_ASM(criAtomConfig_PopReactItem); // __int64 criAtomConfig_PopReactItem()
-INCLUDE_ASM(criAtomConfig_FindGameVariableByName); // int criAtomConfig_FindGameVariableByName(char *)
-INCLUDE_ASM(criAtomConfig_FindGameVariableById); // int criAtomConfig_FindGameVariableById(unsigned __int16)
-INCLUDE_ASM(criAtomConfig_GetGameVariableInfoById); // int criAtomConfig_GetGameVariableInfoById(unsigned __int16, CriAtomExGameVariableInfoTag *)
-INCLUDE_ASM(criAtomConfig_GetGameVariableInfoByName); // int criAtomConfig_GetGameVariableInfoByName(char *, CriAtomExGameVariableInfoTag *)
-INCLUDE_ASM(criAtomConfig_GetGameVariableById); // __int64 criAtomConfig_GetGameVariableById(unsigned __int16, _DWORD *)
-INCLUDE_ASM(criAtomConfig_GetGameVariableByName); // __int64 criAtomConfig_GetGameVariableByName(const char *, _DWORD *)
-INCLUDE_ASM(criAtomExAcf_ReadVolumeEntry); // __int64 criAtomExAcf_ReadVolumeEntry(unsigned __int16, __int64)
-INCLUDE_ASM(criAtom_GetDspSettingCount); // __int64 criAtom_GetDspSettingCount(unsigned __int16)
-INCLUDE_ASM(criAtom_GetDspGraphWorkSize); // __int64 criAtom_GetDspGraphWorkSize(unsigned __int16)
-INCLUDE_ASM(criAtom_GetDspGraphItem); // __int64 criAtom_GetDspGraphItem(unsigned __int16, unsigned __int16)
-INCLUDE_ASM(criAtomExAcf_ReadDspBusSetting); // __int64 criAtomExAcf_ReadDspBusSetting(unsigned __int16, __int64)
-INCLUDE_ASM(criAtomExAcf_ApplyDspBusSetting); // __int64 criAtomExAcf_ApplyDspBusSetting(unsigned __int16, __int64)
-INCLUDE_ASM(criAtomExAcf_GetDspBusVolume); // __int64 criAtomExAcf_GetDspBusVolume(unsigned __int16, _DWORD *, float)
-INCLUDE_ASM(criAtomExAcf_GetDspSettingWorkSize); // __int64 criAtomExAcf_GetDspSettingWorkSize(CriAtomConfigObjTag *, __int64, CriAtomExAcfDspSettingInfoTag *)
-INCLUDE_ASM(criAtomExAcf_GetDspGraphIndex); // __int64 criAtomExAcf_GetDspGraphIndex(CriAtomConfigObjTag *, unsigned __int16, CriAtomExAcfDspSettingInfoTag *)
-INCLUDE_ASM(criAtomExAcf_CopyDspBusSnapshot); // __int64 criAtomExAcf_CopyDspBusSnapshot(unsigned __int64 offset, void *dst, __int64 base)
-INCLUDE_ASM(criAtom_GetDspBusSnapshot); // __int64 criAtom_GetDspBusSnapshot(unsigned __int16 busIndex, void *dst, __int64 workBuf)
-INCLUDE_ASM(criAtomEx_SetDspFxSnapshotParameter); // __int64 criAtomEx_SetDspFxSnapshotParameter(unsigned __int64, void *, int, __int64, unsigned __int16)
-INCLUDE_ASM(criAtomEx_SetDspBusLinkVolume); // __int64 criAtomEx_SetDspBusLinkVolume(unsigned __int64, __int64, float)
-INCLUDE_ASM(criAtomEx_GetDspBusLinkParameter); // __int64 criAtomEx_GetDspBusLinkParameter(unsigned __int16, void *, __int64)
-INCLUDE_ASM(criAtom_GetDspFxEnabled); // __int64 criAtom_GetDspFxEnabled()
-INCLUDE_ASM(criAtom_GetDspBusEnabled); // __int64 criAtom_GetDspBusEnabled()
-INCLUDE_ASM(criAtomExAcf_GetBusActiveMapSize); // __int64 criAtomExAcf_GetBusActiveMapSize()
-INCLUDE_ASM(criAtomParameter2Utility_ConvertCentToRatio); // float criAtomParameter2Utility_ConvertCentToRatio(float cents)
-INCLUDE_ASM(criAtomParameter2Utility_ConvertDbToAmplitude); // float criAtomParameter2Utility_ConvertDbToAmplitude(float db)
+INCLUDE_ASM(criAtomConfig_CalculateWorkSize);
+INCLUDE_ASM(criAtomConfig_Initialize);
+INCLUDE_ASM(criAtomConfig_Finalize);
+INCLUDE_ASM(criAtomConfig_Unregister);
+INCLUDE_ASM(criAtomConfig_SetConfigForWorkSizeCalculation);
+INCLUDE_ASM(criAtomConfig_CreateTables);
+INCLUDE_ASM(criAtomConfig_GetVersion);
+INCLUDE_ASM(criAtomConfig_GetBinaryType);
+INCLUDE_ASM(criAtomConfig_Register);
+INCLUDE_ASM(criAtomConfig_Reset);
+INCLUDE_ASM(criAtomConfig_GetBusIdByAisacGraphType);
+INCLUDE_ASM(criAtomConfig_GetBusIdForActionByParameterId);
+INCLUDE_ASM(criAtomConfig_ActivateBusName);
+INCLUDE_ASM(criAtomConfig_GetBusId);
+INCLUDE_ASM(criAtomConfig_GetAcfHash);
+INCLUDE_ASM(criAtomConfig_GetAcfInitInfo);
+INCLUDE_ASM(criAtomConfig_GetNumCategories);
+INCLUDE_ASM(criAtomConfig_GetNumGameVariables);
+INCLUDE_ASM(criAtomConfig_GetMaxBusesOfDspSettings);
+INCLUDE_ASM(criAtomConfig_GetNumBuses);
+INCLUDE_ASM(criAtomConfig_GetVoiceLimitGroupInformation);
+INCLUDE_ASM(criAtomConfig_FindSelectorLabel);
+INCLUDE_ASM(criAtomConfig_GetSelectorLabelIndex);
+INCLUDE_ASM(criAtomConfig_GetSelectorLabel);
+INCLUDE_ASM(criAtomConfig_GetGlobalLabelIndex);
+INCLUDE_ASM(criAtomConfig_FindSelector);
+INCLUDE_ASM(criAtomConfig_GetSelectorItem);
+INCLUDE_ASM(criAtomConfig_FindBusName);
+INCLUDE_ASM(criAtomConfig_GetMasterOutBusId);
+INCLUDE_ASM(criAtomConfig_FindVoiceLimitGroup);
+INCLUDE_ASM(criAtomConfig_GetVoiceLimitGroupIndex);
+INCLUDE_ASM(criAtomConfig_GetCategoryInformation);
+INCLUDE_ASM(criAtomConfig_GetCategoryItem);
+INCLUDE_ASM(criAtomConfig_FindCategory);
+INCLUDE_ASM(criAtomConfig_GetCategoryIndexById);
+INCLUDE_ASM(criAtomConfig_GetCategoryIndexByName);
+INCLUDE_ASM(criAtomConfig_GetCategoryInfo);
+INCLUDE_ASM(criAtom_GetCommandItem);
+INCLUDE_ASM(criAtomExAcf_GetDspSettingInformationInternal);
+INCLUDE_ASM(criAtomExAcf_GetDspSettingSnapshotInformation);
+INCLUDE_ASM(criAtomExAcf_GetDspSettingSnapshotInformationInternal);
+INCLUDE_ASM(criAtomExAcf_GetDspBusSnapshotTable);
+INCLUDE_ASM(criAtomExAcf_GetDspBusInformation);
+INCLUDE_ASM(criAtomExAcf_ConvertDspFxType);
+INCLUDE_ASM(criAtomExAcf_GetDspFxInfo);
+INCLUDE_ASM(criAtomExAcf_GetDspFxName);
+INCLUDE_ASM(criAtomExAcf_GetDspFxPluginType);
+INCLUDE_ASM(criAtomExAcf_GetDspFxParameterBlock);
+INCLUDE_ASM(criAtomExAcf_GetDspFxParameters);
+INCLUDE_ASM(criAtomExAcf_BlendDspFxParameters);
+INCLUDE_ASM(criAtomExAcf_CopyDspFxSnapshot);
+INCLUDE_ASM(criAtomExAcf_GetDspBusLinkInfo);
+INCLUDE_ASM(criAtomConfig_FindAisacControl);
+INCLUDE_ASM(criAtomConfig_FindGlobalAisac);
+INCLUDE_ASM(criAtomConfig_GetGlobalAisacIndex);
+INCLUDE_ASM(criAtomConfig_GetAisacItemInternal);
+INCLUDE_ASM(criAtomConfig_GetAisacItem);
+INCLUDE_ASM(criAtomConfig_GetAisacGraphIndexes);
+INCLUDE_ASM(criAtomConfig_GetAisacGraphItem);
+INCLUDE_ASM(criAtomConfig_GetAisacIndex);
+INCLUDE_ASM(criAtomConfig_PutAisacGraphItem);
+INCLUDE_ASM(criAtomConfig_GetAutoModulationItem);
+INCLUDE_ASM(criAtomConfig_GetDefaultDspBusSettingName);
+INCLUDE_ASM(criAtomConfig_GetReactItem);
+INCLUDE_ASM(criAtomConfig_GetReactItemTable);
+INCLUDE_ASM(criAtomConfig_PopReactItem);
+INCLUDE_ASM(criAtomConfig_FindGameVariableByName);
+INCLUDE_ASM(criAtomConfig_FindGameVariableById);
+INCLUDE_ASM(criAtomConfig_GetGameVariableInfoById);
+INCLUDE_ASM(criAtomConfig_GetGameVariableInfoByName);
+INCLUDE_ASM(criAtomConfig_GetGameVariableById);
+INCLUDE_ASM(criAtomConfig_GetGameVariableByName);
+INCLUDE_ASM(criAtomExAcf_ReadVolumeEntry);
+INCLUDE_ASM(criAtom_GetDspSettingCount);
+INCLUDE_ASM(criAtom_GetDspGraphWorkSize);
+INCLUDE_ASM(criAtom_GetDspGraphItem);
+INCLUDE_ASM(criAtomExAcf_ReadDspBusSetting);
+INCLUDE_ASM(criAtomExAcf_ApplyDspBusSetting);
+INCLUDE_ASM(criAtomExAcf_GetDspBusVolume);
+INCLUDE_ASM(criAtomExAcf_GetDspSettingWorkSize);
+INCLUDE_ASM(criAtomExAcf_GetDspGraphIndex);
+INCLUDE_ASM(criAtomExAcf_CopyDspBusSnapshot);
+INCLUDE_ASM(criAtom_GetDspBusSnapshot);
+INCLUDE_ASM(criAtomEx_SetDspFxSnapshotParameter);
+INCLUDE_ASM(criAtomEx_SetDspBusLinkVolume);
+INCLUDE_ASM(criAtomEx_GetDspBusLinkParameter);
+INCLUDE_ASM(criAtom_GetDspFxEnabled);
+INCLUDE_ASM(criAtom_GetDspBusEnabled);
+INCLUDE_ASM(criAtomExAcf_GetBusActiveMapSize);
+INCLUDE_ASM(criAtomParameter2Utility_ConvertCentToRatio);
+INCLUDE_ASM(criAtomParameter2Utility_ConvertDbToAmplitude);

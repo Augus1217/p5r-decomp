@@ -1,37 +1,37 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelLmap.h"
 
-INCLUDE_ASM(fldPanelLmapDrawMarkers); // void fldPanelLmapDrawMarkers(__int64 a1, fldPanelLmapMarkerParam *)
-INCLUDE_ASM(fldPanelLmapDrawMarkerSprite); // void fldPanelLmapDrawMarkerSprite(fldPanelLmapSpriteSetA *, unsigned int, fldPair *, fldModelInfo *, fldPair *)
-INCLUDE_ASM(fldPanelLmapDrawFlashQuad); // void fldPanelLmapDrawFlashQuad(fldPair *, unsigned __int8)
-INCLUDE_ASM(fldPanelLmapDrawIconOutline); // float fldPanelLmapDrawIconOutline(fldPanelLmapIconSetA *, int, fldPair *, fldPair *, unsigned int, int)
-INCLUDE_ASM(fldPanelLmapDrawIconSprite); // void fldPanelLmapDrawIconSprite(fldPanelLmapIconSetB *, int, fldPair *, float *, int)
-INCLUDE_ASM(fldPanelLmapDrawIconPolygon); // float fldPanelLmapDrawIconPolygon(fldPanelLmapIconSetA *, int, fldPair *, fldPair *)
-INCLUDE_ASM(fldPanelLmapDrawPinSprite); // void fldPanelLmapDrawPinSprite(fldPanelLmapIconSetC *, int, float *, float *, int)
-INCLUDE_ASM(fldPanelLmapDrawPinSpriteNoColor); // void fldPanelLmapDrawPinSpriteNoColor(fldPanelLmapIconSetC *, int, float *, float *)
-INCLUDE_ASM(fldPanelLmapDrawPinOverlay); // void fldPanelLmapDrawPinOverlay(fldPanelLmapIconSetB *, int, fldPair *, float *)
-INCLUDE_ASM(fldPanelLmapDrawSpriteRotate); // void fldPanelLmapDrawSpriteRotate(sprWork_s *, __int64, int, fldPair *, fldPanelLmapSpriteColor *, fldPanelLmapSpriteParam *, unsigned int, char, float, float, float, float, float, float, float, char)
-INCLUDE_ASM(fldPanelLmapDrawSpriteMatrix); // void fldPanelLmapDrawSpriteMatrix(sprWork_s *, __int64, int, fldPair *, fldPanelLmapSpriteColor *, float, float, float, float, float, float)
-INCLUDE_ASM(fldPanelLmapDrawSprite); // void fldPanelLmapDrawSprite(sprWork_s *, __int64, int, fldPanelLmapSpriteRect *, fldPanelLmapSpriteColor *, float, float, float, float)
-INCLUDE_ASM(fldPanelLmapDrawCameraArea); // void fldPanelLmapDrawCameraArea(fldPanelLmapCameraWork *, int, float *, char, float, float, float)
-INCLUDE_ASM(fldPanelLmapDrawPinSpriteB); // void fldPanelLmapDrawPinSpriteB(fldPanelLmapSpriteSetB *, unsigned int, float *, float *)
-INCLUDE_ASM(fldPanelLmapDrawSpriteScaleMatrix); // void fldPanelLmapDrawSpriteScaleMatrix(sprWork_s *, __int64, int, fldPair *, fldPanelLmapSpriteColor *, float, float, float, float, float)
-INCLUDE_ASM(fldPanelLmapDrawMarkerIcon); // void fldPanelLmapDrawMarkerIcon(fldPanelLmapSpriteSetC *, int, float *, float)
-INCLUDE_ASM(fldPanelLmapDrawMarkerCount); // void fldPanelLmapDrawMarkerCount(fldPanelLmapState *, int, float *, float)
-INCLUDE_ASM(fldPanelLmapDrawSpriteScale); // void fldPanelLmapDrawSpriteScale(sprWork_s *, __int64, int, fldPair *, float, float, float, float, float)
-INCLUDE_ASM(fldPanelLmapDrawNumber); // void fldPanelLmapDrawNumber(fldPanelLmapState *, int, float *, float *, int, fldPanelLmapSpriteTransform *, char, float)
-INCLUDE_ASM(fldPanelLmapDrawMaskedCursor); // void fldPanelLmapDrawMaskedCursor(fldPanelLmapIconSetB *, fldPair *, float *, char)
-INCLUDE_ASM(fldPanelLmapDrawFrame); // void fldPanelLmapDrawFrame(__int64, fldPanelLmapFrameStyle *)
-INCLUDE_ASM(fldPanelLmapDrawFrameBase); // void fldPanelLmapDrawFrameBase(float *, fldPanelLmapRectA *)
-INCLUDE_ASM(fldPanelLmapDrawNpcMarker); // void fldPanelLmapDrawNpcMarker(fldPanelLmapState *, fldPanelLmapRectB *)
-INCLUDE_ASM(fldPanelLmapDrawTileStrip); // void fldPanelLmapDrawTileStrip(__int64, fldPanelLmapRectC *)
-INCLUDE_ASM(fldPanelLmapDrawNpcDial); // void fldPanelLmapDrawNpcDial(fldPanelLmapState *, fldPanelLmapRectD *)
-INCLUDE_ASM(fldPanelLmapDrawAreaName); // __int64 fldPanelLmapDrawAreaName(fldPanelLmapState *, fldPCDPosQuery *, long double, long double, long double)
-INCLUDE_ASM(fldPanelLmapDrawAreaText); // unsigned __int64 fldPanelLmapDrawAreaText(fldPanelLmapState *, fldPCDPosQuery *)
-INCLUDE_ASM(fldPanelLmapDrawFrameOutline); // void fldPanelLmapDrawFrameOutline(fldPanelLmapFrameWork *, int, fldPanelLmapFrameStyle *)
-INCLUDE_ASM(fldPanelLmapFillScreenBlend); // void fldPanelLmapFillScreenBlend()
-INCLUDE_ASM(fldPanelLmapDrawQuadFeather); // void fldPanelLmapDrawQuadFeather(float *a1, int a2, char a3, float a4, float a5, float a6, float a7, float a8)
-INCLUDE_ASM(fldPanelLmapGetNpcIconId); // __int64 fldPanelLmapGetNpcIconId(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelLmapIsAreaFlagSet); // __int64 fldPanelLmapIsAreaFlagSet(__int64 a1)
-INCLUDE_ASM(fldPanelLmapIsAreaEventAvailable); // __int64 fldPanelLmapIsAreaEventAvailable(__int64 a1, __int64 a2)
-INCLUDE_ASM(fldPanelLmapDrawSpriteOffset); // __int64 fldPanelLmapDrawSpriteOffset(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float a5, float a6)
+INCLUDE_ASM(fldPanelLmapDrawMarkers);
+INCLUDE_ASM(fldPanelLmapDrawMarkerSprite);
+INCLUDE_ASM(fldPanelLmapDrawFlashQuad);
+INCLUDE_ASM(fldPanelLmapDrawIconOutline);
+INCLUDE_ASM(fldPanelLmapDrawIconSprite);
+INCLUDE_ASM(fldPanelLmapDrawIconPolygon);
+INCLUDE_ASM(fldPanelLmapDrawPinSprite);
+INCLUDE_ASM(fldPanelLmapDrawPinSpriteNoColor);
+INCLUDE_ASM(fldPanelLmapDrawPinOverlay);
+INCLUDE_ASM(fldPanelLmapDrawSpriteRotate);
+INCLUDE_ASM(fldPanelLmapDrawSpriteMatrix);
+INCLUDE_ASM(fldPanelLmapDrawSprite);
+INCLUDE_ASM(fldPanelLmapDrawCameraArea);
+INCLUDE_ASM(fldPanelLmapDrawPinSpriteB);
+INCLUDE_ASM(fldPanelLmapDrawSpriteScaleMatrix);
+INCLUDE_ASM(fldPanelLmapDrawMarkerIcon);
+INCLUDE_ASM(fldPanelLmapDrawMarkerCount);
+INCLUDE_ASM(fldPanelLmapDrawSpriteScale);
+INCLUDE_ASM(fldPanelLmapDrawNumber);
+INCLUDE_ASM(fldPanelLmapDrawMaskedCursor);
+INCLUDE_ASM(fldPanelLmapDrawFrame);
+INCLUDE_ASM(fldPanelLmapDrawFrameBase);
+INCLUDE_ASM(fldPanelLmapDrawNpcMarker);
+INCLUDE_ASM(fldPanelLmapDrawTileStrip);
+INCLUDE_ASM(fldPanelLmapDrawNpcDial);
+INCLUDE_ASM(fldPanelLmapDrawAreaName);
+INCLUDE_ASM(fldPanelLmapDrawAreaText);
+INCLUDE_ASM(fldPanelLmapDrawFrameOutline);
+INCLUDE_ASM(fldPanelLmapFillScreenBlend);
+INCLUDE_ASM(fldPanelLmapDrawQuadFeather);
+INCLUDE_ASM(fldPanelLmapGetNpcIconId);
+INCLUDE_ASM(fldPanelLmapIsAreaFlagSet);
+INCLUDE_ASM(fldPanelLmapIsAreaEventAvailable);
+INCLUDE_ASM(fldPanelLmapDrawSpriteOffset);

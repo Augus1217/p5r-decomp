@@ -1,172 +1,172 @@
 #include "include_asm.h"
 #include "app/battle/btlAction.h"
 
-INCLUDE_ASM(_ZN3btl6action11Participate12ExecuteFiberEblll); // __int64 btl::action::Participate::ExecuteFiber(btl::action::Participate *, char, __int64, __int64, __int64)
-INCLUDE_ASM(btl_554); // __int64 btl_554(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(game_710); // void game_710()
-INCLUDE_ASM(btl_744); // __int64 btl_744()
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEED1Ev); // void gfw::SmartPointer<gfw::Actor>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btl_85C); // void btl_85C(btlSetupParams *, char, __int64, __int64, __int64)
-INCLUDE_ASM(btlAction_984); // void btlAction_984(btl::action::Participate *)
-INCLUDE_ASM(game_C80); // __int64 game_C80()
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_); // __int64 gfw::SmartPointer<btl::Unit>::operator=(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED1Ev); // _QWORD *gfw::SmartPointer<btl::Boss>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(btlActionCommandviewRun); // __int64 btlActionCommandviewRun(btl::Action *, btlCommandviewPackage *)
-INCLUDE_ASM(btlOrderActionSelect); // __int64 btlOrderActionSelect(__int64 a1, btl::Order *a2)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl3GuiEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::Gui>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(btlActionCommandviewMain); // void btlActionCommandviewMain(__int64, __int64 x1_0, float)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9AnimationEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::Animation>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5VoiceEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::Voice>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(btlSkillTimelineUpdate); // __int64 btlSkillTimelineUpdate(btlSkillTimelineWork *work, btl::Package *package, char bSkip)
-INCLUDE_ASM(btlSkillTimelineFadeOutAll); // __int64 __usercall btlSkillTimelineFadeOutAll(_BYTE *a1, __int64 a2)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEE9RemovePosERPv); // __int64 __usercall gfw::PointerList<gfw::SmartPointer<btl::action::Participate::BED>>::RemovePos(__int64 **a1, gfw::PointerList *a2, btlActionPointerList *a3)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6action11Participate3BEDEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::action::Participate::BED>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FormationEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::Formation>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl7ControlEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::Control>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl2AIEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::AI>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl16CameraControllerEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::CameraController>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<gfw::Stage>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5SceneEED1Ev); // _QWORD *gfw::SmartPointer<gfw::Scene>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_11EnvironmentEED1Ev); // _QWORD *gfw::SmartPointer<gfw::Environment>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(btlSmartPointerAssignAction); // _QWORD *btlSmartPointerAssignAction(gfw::SmartPointer *a1, gfw::SmartPointer *a2)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev); // void gfw::SmartPointer<btl::Action>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btlActionAnimationNoGet); // unsigned int btlActionAnimationNoGet(btlActionPersona_t *)
-INCLUDE_ASM(_ZN3btl5DebugD1Ev); // void btl::Debug::~Debug(btl::Debug *this)
-INCLUDE_ASM(btlSkillTimelineStart); // void btlSkillTimelineStart(btlSkillTimelineStartWork *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill3CutEED1Ev); // _QWORD *gfw::SmartPointer<btl::Skill::Cut>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED1Ev); // _QWORD *gfw::SmartPointer<btl::Skill::Timeline>::~SmartPointer(gfw::SmartPointer *result)
-INCLUDE_ASM(btlSmartPointerAssignSkillTimeline); // gfw::SmartPointer *btlSmartPointerAssignSkillTimeline(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(btlActionCheckUnitListFlag); // __int64 btlActionCheckUnitListFlag(btlSkillTimelineStartWork *)
-INCLUDE_ASM(_ZN3btl6action11Participate7PrepareEPNS_7PackageE); // datUnit **btl::action::Participate::Prepare(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate8NextTurnEPNS_7PackageE); // __int64 btl::action::Participate::NextTurn(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5OrderEED1Ev); // btlActionCutsceneRefLink *gfw::SmartPointer<btl::Order>::~SmartPointer(btlActionCutsceneRefLink *result)
-INCLUDE_ASM(_ZN3btl6action11Participate14ExecuteCommandEP26btlActionBattleContext_tag); // void btl::action::Participate::ExecuteCommand(btl::action::Participate *, __int64)
-INCLUDE_ASM(btlActionTryEscape); // __int64 btlActionTryEscape(btl::action::Participate *participate, __int64 *, btlActionBattleContext *, btlActionSmartPointerSource *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED1Ev_0); // void _ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED1Ev_0(btlActionSmartPtrListData *)
-INCLUDE_ASM(_ZN3btl6action11Participate13ClearRequestsEv); // __int64 btl::action::Participate::ClearRequests(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate11SelectSkillEP27btlActionSkillSelectArg_tag); // void btl::action::Participate::SelectSkill(btl::action::Participate *, btlActionSkillSelectWork *)
-INCLUDE_ASM(_ZN3btl6action11Participate9GetUnitIdEv); // __int64 btl::action::Participate::GetUnitId(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate15CheckPlayerFlagEv); // __int64 btl::action::Participate::CheckPlayerFlag(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate9CheckDownEP25btlActionBattleStatus_tag); // __int64 btl::action::Participate::CheckDown(datUnit **, btlActionBattleStatus *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_); // btlActionSmartPointer *gfw::SmartPointer<btl::Action>::operator=(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv); // __int64 btl::action::Participate::UpdateChainTotal(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi); // __int64 btl::action::Participate::AddChainEntry(btl::action::Participate *, btlActionBattleStatus *, int)
-INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl); // __int64 btl::action::Participate::HasChainEntry(btl::action::Participate *this, btlActionBattleContext *context, __int64 value)
-INCLUDE_ASM(_ZN3btl6action11Participate13SetPlayerFlagEv); // _QWORD *btl::action::Participate::SetPlayerFlag(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate8IsTimeUpEf); // bool btl::action::Participate::IsTimeUp(btl::action::Participate *this, float)
-INCLUDE_ASM(_ZNK3btl6Action9IsRunningEv); // char btl::Action::IsRunning(btl::Action *this)
-INCLUDE_ASM(_ZNK3btl6action11Participate6IsIdleEv); // char btl::action::Participate::IsIdle(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate7StandbyEPNS_7PackageE); // __int64 btl::action::Participate::Standby(btlActionParticipate *, btl::Package *)
-INCLUDE_ASM(_ZNK3btl6action11Participate9IsStandbyEv); // char btl::action::Participate::IsStandby(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate7EndTurnEPNS_7PackageE); // __int64 btl::action::Participate::EndTurn(btl::Action *, btlActionPackage *)
-INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv); // char btl::action::Participate::IsCommandSelecting(btl::action::Participate *this)
-INCLUDE_ASM(_ZNK3btl6action11Participate12IsPlayingBEDEv); // char btl::action::Participate::IsPlayingBED(btl::action::Participate *this)
-INCLUDE_ASM(btlActionCheckBadStatusPackage); // __int64 btlActionCheckBadStatusPackage(btlActionParticipateStatus *, btl::Package *)
-INCLUDE_ASM(btlActionCheckBadStatusActor); // __int64 btlActionCheckBadStatusActor(btlActionActorLinks *)
-INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv); // char btl::action::Participate::IsExpireSupport(btl::action::Participate *this)
-INCLUDE_ASM(btlActionCheckEncountCondition); // __int64 btlActionCheckEncountCondition(btlActionAiOwner *, btl::Package *, btlAISelectAnchor *)
-INCLUDE_ASM(btlActionCheckEnemyTalk); // __int64 btlActionCheckEnemyTalk(btlBossActionContext *, btlActionResultWork *, btlActionTalkWork *)
-INCLUDE_ASM(btlActionCheckEnemyEscape); // __int64 btlActionCheckEnemyEscape(btlBossEndTurnActionRef *, btl::Package *, btlAISelectAnchor *, _QWORD)
-INCLUDE_ASM(btlActionCheckHoldUp); // __int64 btlActionCheckHoldUp(btlActionUnitListWork *, btlActionCheckWork *, btlActionHoldUpWork *)
-INCLUDE_ASM(btlActionCheckUnitState); // __int64 btlActionCheckUnitState(__int64, __int64, btlActionUnitStateWork *)
-INCLUDE_ASM(btlActionCheckPackageList); // __int64 btlActionCheckPackageList(btlSupportUnitNode *, btl::Package *)
-INCLUDE_ASM(btlActionCheckOrderList); // __int64 btlActionCheckOrderList(btlActionOrderWork *, btl::Package *)
-INCLUDE_ASM(btlActionParticipateSelectAction); // sub_345DC_ret_t *btlActionParticipateSelectAction(btlActionParticipate_t *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl11InfoSupportEED1Ev); // void gfw::SmartPointer<btl::InfoSupport>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btlActionCheckEndTurnTarget); // __int64 btlActionCheckEndTurnTarget(__int64 *, btlUnitList_t *, btlActionEndTurnWork *, btlActionEndTurnInfo *)
-INCLUDE_ASM(btlActionCheckEndTurnEvent); // __int64 btlActionCheckEndTurnEvent(btlActionUnitListWork *, btlActionEndTurnWork *, btlActionEndTurnEventArg *)
-INCLUDE_ASM(btlFindBadStatusRecoveryIndex); // __int64 btlFindBadStatusRecoveryIndex(btlParticipateStatusContext *, btl::Package *)
-INCLUDE_ASM(btlRollBadStatusRecovery); // __int64 btlRollBadStatusRecovery(__int64, btlBadStatusRecoveryUnitCtx *)
-INCLUDE_ASM(btlFindSacrificeIndex); // __int64 btlFindSacrificeIndex(btlSacrificeCandidateUnit *, btlSacrificeUnitListCtx *, btlSacrificeEntryHolder *)
-INCLUDE_ASM(btlCountJoinableMembers); // __int64 btlCountJoinableMembers(_QWORD, btl::Package *, btlJoinCheckContext *)
-INCLUDE_ASM(btlParticipateCheckStandbyHpSp); // __int64 btlParticipateCheckStandbyHpSp(btlSupportUnitNode *, btl::Package *, btlStandbyHpSpCheckContext *)
-INCLUDE_ASM(btlParticipateCheckStandbyDead); // __int64 btlParticipateCheckStandbyDead(_QWORD, btl::Package *, btlStandbyDeadCheckContext *)
-INCLUDE_ASM(btlParticipateCheckPrepareSkillEnemy); // __int64 btlParticipateCheckPrepareSkillEnemy(btlPrepareSkillOwner *, btlBossFormationUnitFlags *, btlPrepareSkillCheckContext *)
-INCLUDE_ASM(btlParticipateCheckEndTurnDead); // __int64 btlParticipateCheckEndTurnDead(__int64, gameSupportMsgPackageView *)
-INCLUDE_ASM(_ZN3btl6action11Participate23UpdatePersonalAnimationEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEENS5_INS_9AnimationEEE); // void btl::action::Participate::UpdatePersonalAnimation(btl::action::Participate *this, btl::Package *pkg, btlActionUnitPtr *, btlActionUnitPtr *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event14CutscenePlayerEED1Ev); // btlActionCutsceneRefLink *gfw::SmartPointer<btl::event::CutscenePlayer>::~SmartPointer(btlActionCutsceneRefLink *result)
-INCLUDE_ASM(_ZN3btl6action11Participate16CalcAttackResultEPtPNS_7PackageE); // __int64 btl::action::Participate::CalcAttackResult(btl::action::Participate *, unsigned __int16 *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate18AttachSourceEffectEPNS_7PackageE); // __int64 btl::action::Participate::AttachSourceEffect(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED1Ev); // void gfw::SmartPointer<gfw::Effect>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEEaSERKS2_); // __int64 gfw::SmartPointer<gfw::Effect>::operator=(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl12ResidentDataEED1Ev); // void gfw::SmartPointer<btl::ResidentData>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(_ZN3btl6action11Participate18AttachTargetEffectEPNS_7PackageE); // _DWORD *btl::action::Participate::AttachTargetEffect(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate13FadeOutEffectEf); // _BYTE *btl::action::Participate::FadeOutEffect(btl::action::Participate *, float)
-INCLUDE_ASM(_ZN3btl6action11Participate17ResetAttachEffectEPNS_7PackageE); // __int64 btl::action::Participate::ResetAttachEffect(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf); // void btl::action::Participate::FadeInAttachEffect(btl::action::Participate *this, float time)
-INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf); // void btl::action::Participate::FadeOutAttachEffect(btl::action::Participate *this, float time)
-INCLUDE_ASM(_ZN3btl6action11Participate11SetRealTimeEc); // void btl::action::Participate::SetRealTime(btl::action::Participate *, char)
-INCLUDE_ASM(_ZN3btl6action11Participate14SetVoiceVolumeEf); // __int64 btl::action::Participate::SetVoiceVolume(btl::action::Participate *, float)
-INCLUDE_ASM(_ZN3btl6action11Participate13SetVoicePitchEf); // __int64 btl::action::Participate::SetVoicePitch(btl::action::Participate *, float)
-INCLUDE_ASM(_ZN3btl6action11Participate11GetUnitSizeEv); // long double btl::action::Participate::GetUnitSize(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate15GetUnitBodySizeEv); // long double btl::action::Participate::GetUnitBodySize(btl::action::Participate *)
-INCLUDE_ASM(btlActionRemoveOrderAction); // __int64 btlActionRemoveOrderAction(btl::Order *a1, btlActionSmartPointerSource *)
-INCLUDE_ASM(_ZN3btl6action11Participate4ExitEPNS_7PackageE); // __int64 btl::action::Participate::Exit(btlActionParticipateState *, btl::Package *a2)
-INCLUDE_ASM(_ZN3btl6action11Participate13GeneralAttackEPNS_7PackageE); // __int64 btl::action::Participate::GeneralAttack(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(btlActionResetState); // __int64 btlActionResetState(btlActionStateOwner *)
-INCLUDE_ASM(_ZN3btl6action11Participate4TalkEPNS_7PackageE); // __int64 btl::action::Participate::Talk(btlParticipateState *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate13SelectCommandEPNS_7PackageE); // __int64 btl::action::Participate::SelectCommand(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(btlActionPlayRefreshCutscene); // __int64 btlActionPlayRefreshCutscene(_QWORD *, btlActionPackageRefresh *)
-INCLUDE_ASM(_ZN3btl6action11Participate13ExpireSupportEPNS_7PackageE); // __int64 btl::action::Participate::ExpireSupport(btlParticipateSupportState *, btlParticipateSupportPackage *)
-INCLUDE_ASM(_ZN3btl6action11Participate17RecoveryBadStatusEPNS_7PackageE); // __int64 btl::action::Participate::RecoveryBadStatus(btl::Action *, btl::Package *)
-INCLUDE_ASM(btlActionBadStatus); // __int64 btlActionBadStatus(btl::action::Participate *, btlBadStatusArg *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl3GUI10JyokyoHelpEED1Ev); // btlActionCutsceneRefLink *gfw::SmartPointer<btl::GUI::JyokyoHelp>::~SmartPointer(btlActionCutsceneRefLink *result)
-INCLUDE_ASM(btlActionPlayEventCutscene); // __int64 btlActionPlayEventCutscene(btlActionParticipateCutscene *, btl::Package *)
-INCLUDE_ASM(btlPackageFinishSkillAction); // __int64 btlPackageFinishSkillAction(btlBossActionParam *, btl::Package *)
-INCLUDE_ASM(btlPackageRequestJyokyoHelp); // __int64 btlPackageRequestJyokyoHelp(btlJyokyoHelpOwner *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event8CutsceneEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::event::Cutscene>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4Unit7VisibleEED1Ev); // void gfw::SmartPointer<btl::Unit::Visible>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl10ScreenFadeEED1Ev); // gfw::SmartPointer_btl::Object_ *gfw::SmartPointer<btl::ScreenFade>::~SmartPointer(gfw::SmartPointer_btl::Object_ *result)
-INCLUDE_ASM(_ZN3gfw7Matrix47inverseERKS0_); // _QWORD *gfw::Matrix4::inverse(btlCameraMatrix *, gfw::Matrix4 *)
-INCLUDE_ASM(btlActionSelectAiSkill); // int btlActionSelectAiSkill(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FrequencyEED1Ev); // void gfw::SmartPointer<btl::Frequency>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btlParticipateClearAttackUnitFlag); // _DWORD *btlParticipateClearAttackUnitFlag(btlBossPyramidVf80Args *arg)
-INCLUDE_ASM(_ZN3btl6action11Participate5StartEPNS_7PackageE); // __int64 btl::action::Participate::Start(btlParticipateStartThis *, btl::Package *a2, char *a3, __int64 a4)
-INCLUDE_ASM(btlSmartPointerAssignSkill); // void btlSmartPointerAssignSkill(btlSmartPointerNode *, btlSmartPointerNode *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEEaSERKS3_); // __int64 gfw::SmartPointer<btl::Skill>::operator=(gfw::SmartPointer *, gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED1Ev); // void gfw::SmartPointer<btl::Skill>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btlShowtimeCutsceneStart); // __int64 btlShowtimeCutsceneStart(btlBossActionParam *, btl::Package *)
-INCLUDE_ASM(btlParticipateShowtimeRun); // __int64 btlParticipateShowtimeRun(btlShowtimeWork *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate7UseItemEPNS_7PackageE); // __int64 btl::action::Participate::UseItem(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate6EscapeEPNS_7PackageE); // __int64 btl::action::Participate::Escape(btlActionEscapeState *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate13SwitchPersonaEPNS_7PackageE); // __int64 btl::action::Participate::SwitchPersona(btlActionSwitchPersonaState *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate7AnalyzeEPNS_7PackageE); // __int64 btl::action::Participate::Analyze(btlParticipateState *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate9SurrenderEPNS_7PackageE); // __int64 btl::action::Participate::Surrender(btlActionSurrenderState *, btl::Package *)
-INCLUDE_ASM(_ZN3btl6action11Participate8TakeOverEPNS_7PackageE); // __int64 btl::action::Participate::TakeOver(btlParticipateSupportState *, btl::Package *x1_0)
-INCLUDE_ASM(btlActionChangeParticipate); // __int64 btlActionChangeParticipate(btlActionStateObject *, __int64)
-INCLUDE_ASM(btlActionGetNoState); // __int64 btlActionGetNoState()
-INCLUDE_ASM(_ZN3btl6action11Participate6ChangeEPNS_7PackageE); // void __usercall btl::action::Participate::Change(gfw::SmartPointer *a1, btl::Action *a2, btlActionPackageChange *a3)
-INCLUDE_ASM(btlActionReleaseCutsceneRef); // btlActionCutsceneRefLink *btlActionReleaseCutsceneRef(btlActionCutsceneRefLink *result)
-INCLUDE_ASM(_ZN3btl6action11Participate13ReinforcementEPNS_7PackageE); // __int64 btl::action::Participate::Reinforcement(btl::action::Participate *, btl::Package *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6CameraEED1Ev); // void gfw::SmartPointer<gfw::Camera>::~SmartPointer(gfw::SmartPointer *this)
-INCLUDE_ASM(btlActionSaveActorState); // __int64 btlActionSaveActorState(btlActionParticipateTarget *)
-INCLUDE_ASM(btlActionCanFuse); // bool btlActionCanFuse(__int64, btlActionListFirst *, btlActionListSecond *)
-INCLUDE_ASM(_ZN3btl6action11Participate18SelectAttackTargetEPlP26btlActionBattleContext_tagPN3gfw12SmartPointerE); // __int64 btl::action::Participate::SelectAttackTarget(btl::action::Participate *, __int64 *, btlActionBattleContext *, gfw::SmartPointer *)
-INCLUDE_ASM(btlActionResetCutscenePlayer); // btl::event::CutscenePlayer *btlActionResetCutscenePlayer(btlActionParticipateCutscene *, btl::Package *)
-INCLUDE_ASM(btlActionEvalEndTurnSkill); // __int64 btlActionEvalEndTurnSkill(btlActionParticipateTurn *, btlActionPackageTurn *)
-INCLUDE_ASM(_ZN3btl6action11Participate10FiberEntryEPv); // int btl::action::Participate::FiberEntry(btl::action::Participate *this, btlActionFiberState *)
-INCLUDE_ASM(_ZThn272_N3btl6action11Participate10FiberEntryEPv); // __int64 non-virtual thunk to btl::action::Participate::FiberEntry(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN3btl6action11ParticipateD1Ev); // void btl::action::Participate::~Participate(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11ParticipateD0Ev); // __int64 btl::action::Participate::~Participate(__int64 a1)
-INCLUDE_ASM(_ZN3btl6action11Participate17GetEmployEfficacyEv); // __int64 btl::action::Participate::GetEmployEfficacy(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate17GetTargetEfficacyEv); // __int64 btl::action::Participate::GetTargetEfficacy(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv); // bool btl::action::Participate::HasStatusFlags(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate15IsStatusFlagSetEv); // __int64 btl::action::Participate::IsStatusFlagSet(btl::action::Participate *)
-INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv); // __int64 btl::action::Participate::GetModifiedAmount(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate9GetAmountEv); // __int64 btl::action::Participate::GetAmount(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate13GetBaseAmountEv); // __int64 btl::action::Participate::GetBaseAmount(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate15GetModifierRateEv); // float btl::action::Participate::GetModifierRate(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate13ResetModifierEv); // __int64 btl::action::Participate::ResetModifier(btl::action::Participate *this)
-INCLUDE_ASM(_ZN3btl6action11Participate13ClearModifierEv); // __int64 btl::action::Participate::ClearModifier(btl::action::Participate *this)
-INCLUDE_ASM(btlParticipateDestroyThunk); // __int64 btlParticipateDestroyThunk(__int64 a1)
-INCLUDE_ASM(btlParticipateDeleteThunk); // __int64 btlParticipateDeleteThunk(__int64 a1)
-INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEED0Ev); // __int64 gfw::SmartPointer<gfw::Actor>::~SmartPointer(gfw::SmartPointer *)
-INCLUDE_ASM(gfw__SmartPointer_btl__Action___dtor); // _QWORD *gfw::SmartPointer_btl::Action_::dtor(btlSmartPointerActionRef *)
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED0Ev_0); // __int64 _ZN3gfw12SmartPointerIN3btl6ActionEED0Ev_0(btlSmartPointerActionRef *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED1Ev); // void gfw::PointerList<gfw::SmartPointer<btl::action::Participate::BED>>::~PointerList(btlParticipateBedSmartPtrListData *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED0Ev); // void gfw::PointerList<gfw::SmartPointer<btl::action::Participate::BED>>::~PointerList(btlParticipateBedSmartPtrListData *)
-INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___7NewItemElll); // __int64 gfw::PointerList_gfw::SmartPointer_btl::action::Participate::BED___::NewItem(gfw::PointerList_gfw::SmartPointer_btl::action::Participate::BED___ *this, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___11PointerListEP29btlParticipateBedCallback_tag); // void gfw::PointerList_gfw::SmartPointer_btl::action::Participate::BED___::PointerList(gfw::PointerList_gfw::SmartPointer_btl::action::Participate::BED___ *this, btlParticipateBedCallback *a2)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED1Ev); // void gfw::PointerList<gfw::SmartPointer<btl::Object>>::~PointerList(gfw::PointerList *this)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED0Ev); // __int64 gfw::PointerList<gfw::SmartPointer<btl::Object>>::~PointerList(gfw::PointerList *)
-INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv); // __int64 gfw::PointerList<gfw::SmartPointer<btl::Object>>::NewItem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+INCLUDE_ASM(_ZN3btl6action11Participate12ExecuteFiberEblll);
+INCLUDE_ASM(btl_554);
+INCLUDE_ASM(game_710);
+INCLUDE_ASM(btl_744);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEED1Ev);
+INCLUDE_ASM(btl_85C);
+INCLUDE_ASM(btlAction_984);
+INCLUDE_ASM(game_C80);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4UnitEEaSERKS3_);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4BossEED1Ev);
+INCLUDE_ASM(btlActionCommandviewRun);
+INCLUDE_ASM(btlOrderActionSelect);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl3GuiEED1Ev);
+INCLUDE_ASM(btlActionCommandviewMain);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9AnimationEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5VoiceEED1Ev);
+INCLUDE_ASM(btlSkillTimelineUpdate);
+INCLUDE_ASM(btlSkillTimelineFadeOutAll);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEE9RemovePosERPv);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6action11Participate3BEDEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FormationEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl7ControlEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl2AIEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl16CameraControllerEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5SceneEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_11EnvironmentEED1Ev);
+INCLUDE_ASM(btlSmartPointerAssignAction);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
+INCLUDE_ASM(btlActionAnimationNoGet);
+INCLUDE_ASM(_ZN3btl5DebugD1Ev);
+INCLUDE_ASM(btlSkillTimelineStart);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill3CutEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED1Ev);
+INCLUDE_ASM(btlSmartPointerAssignSkillTimeline);
+INCLUDE_ASM(btlActionCheckUnitListFlag);
+INCLUDE_ASM(_ZN3btl6action11Participate7PrepareEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate8NextTurnEPNS_7PackageE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5OrderEED1Ev);
+INCLUDE_ASM(_ZN3btl6action11Participate14ExecuteCommandEP26btlActionBattleContext_tag);
+INCLUDE_ASM(btlActionTryEscape);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED1Ev_0);
+INCLUDE_ASM(_ZN3btl6action11Participate13ClearRequestsEv);
+INCLUDE_ASM(_ZN3btl6action11Participate11SelectSkillEP27btlActionSkillSelectArg_tag);
+INCLUDE_ASM(_ZN3btl6action11Participate9GetUnitIdEv);
+INCLUDE_ASM(_ZN3btl6action11Participate15CheckPlayerFlagEv);
+INCLUDE_ASM(_ZN3btl6action11Participate9CheckDownEP25btlActionBattleStatus_tag);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEEaSERKS3_);
+INCLUDE_ASM(_ZN3btl6action11Participate16UpdateChainTotalEv);
+INCLUDE_ASM(_ZN3btl6action11Participate13AddChainEntryEP25btlActionBattleStatus_tagi);
+INCLUDE_ASM(_ZN3btl6action11Participate13HasChainEntryEP26btlActionBattleContext_tagl);
+INCLUDE_ASM(_ZN3btl6action11Participate13SetPlayerFlagEv);
+INCLUDE_ASM(_ZN3btl6action11Participate8IsTimeUpEf);
+INCLUDE_ASM(_ZNK3btl6Action9IsRunningEv);
+INCLUDE_ASM(_ZNK3btl6action11Participate6IsIdleEv);
+INCLUDE_ASM(_ZN3btl6action11Participate7StandbyEPNS_7PackageE);
+INCLUDE_ASM(_ZNK3btl6action11Participate9IsStandbyEv);
+INCLUDE_ASM(_ZN3btl6action11Participate7EndTurnEPNS_7PackageE);
+INCLUDE_ASM(_ZNK3btl6action11Participate18IsCommandSelectingEv);
+INCLUDE_ASM(_ZNK3btl6action11Participate12IsPlayingBEDEv);
+INCLUDE_ASM(btlActionCheckBadStatusPackage);
+INCLUDE_ASM(btlActionCheckBadStatusActor);
+INCLUDE_ASM(_ZN3btl6action11Participate15IsExpireSupportEv);
+INCLUDE_ASM(btlActionCheckEncountCondition);
+INCLUDE_ASM(btlActionCheckEnemyTalk);
+INCLUDE_ASM(btlActionCheckEnemyEscape);
+INCLUDE_ASM(btlActionCheckHoldUp);
+INCLUDE_ASM(btlActionCheckUnitState);
+INCLUDE_ASM(btlActionCheckPackageList);
+INCLUDE_ASM(btlActionCheckOrderList);
+INCLUDE_ASM(btlActionParticipateSelectAction);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl11InfoSupportEED1Ev);
+INCLUDE_ASM(btlActionCheckEndTurnTarget);
+INCLUDE_ASM(btlActionCheckEndTurnEvent);
+INCLUDE_ASM(btlFindBadStatusRecoveryIndex);
+INCLUDE_ASM(btlRollBadStatusRecovery);
+INCLUDE_ASM(btlFindSacrificeIndex);
+INCLUDE_ASM(btlCountJoinableMembers);
+INCLUDE_ASM(btlParticipateCheckStandbyHpSp);
+INCLUDE_ASM(btlParticipateCheckStandbyDead);
+INCLUDE_ASM(btlParticipateCheckPrepareSkillEnemy);
+INCLUDE_ASM(btlParticipateCheckEndTurnDead);
+INCLUDE_ASM(_ZN3btl6action11Participate23UpdatePersonalAnimationEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEENS5_INS_9AnimationEEE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event14CutscenePlayerEED1Ev);
+INCLUDE_ASM(_ZN3btl6action11Participate16CalcAttackResultEPtPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate18AttachSourceEffectEPNS_7PackageE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6EffectEEaSERKS2_);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl12ResidentDataEED1Ev);
+INCLUDE_ASM(_ZN3btl6action11Participate18AttachTargetEffectEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate13FadeOutEffectEf);
+INCLUDE_ASM(_ZN3btl6action11Participate17ResetAttachEffectEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
+INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf);
+INCLUDE_ASM(_ZN3btl6action11Participate11SetRealTimeEc);
+INCLUDE_ASM(_ZN3btl6action11Participate14SetVoiceVolumeEf);
+INCLUDE_ASM(_ZN3btl6action11Participate13SetVoicePitchEf);
+INCLUDE_ASM(_ZN3btl6action11Participate11GetUnitSizeEv);
+INCLUDE_ASM(_ZN3btl6action11Participate15GetUnitBodySizeEv);
+INCLUDE_ASM(btlActionRemoveOrderAction);
+INCLUDE_ASM(_ZN3btl6action11Participate4ExitEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate13GeneralAttackEPNS_7PackageE);
+INCLUDE_ASM(btlActionResetState);
+INCLUDE_ASM(_ZN3btl6action11Participate4TalkEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate13SelectCommandEPNS_7PackageE);
+INCLUDE_ASM(btlActionPlayRefreshCutscene);
+INCLUDE_ASM(_ZN3btl6action11Participate13ExpireSupportEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate17RecoveryBadStatusEPNS_7PackageE);
+INCLUDE_ASM(btlActionBadStatus);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl3GUI10JyokyoHelpEED1Ev);
+INCLUDE_ASM(btlActionPlayEventCutscene);
+INCLUDE_ASM(btlPackageFinishSkillAction);
+INCLUDE_ASM(btlPackageRequestJyokyoHelp);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5event8CutsceneEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl4Unit7VisibleEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl10ScreenFadeEED1Ev);
+INCLUDE_ASM(_ZN3gfw7Matrix47inverseERKS0_);
+INCLUDE_ASM(btlActionSelectAiSkill);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl9FrequencyEED1Ev);
+INCLUDE_ASM(btlParticipateClearAttackUnitFlag);
+INCLUDE_ASM(_ZN3btl6action11Participate5StartEPNS_7PackageE);
+INCLUDE_ASM(btlSmartPointerAssignSkill);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEEaSERKS3_);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5SkillEED1Ev);
+INCLUDE_ASM(btlShowtimeCutsceneStart);
+INCLUDE_ASM(btlParticipateShowtimeRun);
+INCLUDE_ASM(_ZN3btl6action11Participate7UseItemEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate6EscapeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate13SwitchPersonaEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate7AnalyzeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate9SurrenderEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl6action11Participate8TakeOverEPNS_7PackageE);
+INCLUDE_ASM(btlActionChangeParticipate);
+INCLUDE_ASM(btlActionGetNoState);
+INCLUDE_ASM(_ZN3btl6action11Participate6ChangeEPNS_7PackageE);
+INCLUDE_ASM(btlActionReleaseCutsceneRef);
+INCLUDE_ASM(_ZN3btl6action11Participate13ReinforcementEPNS_7PackageE);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_6CameraEED1Ev);
+INCLUDE_ASM(btlActionSaveActorState);
+INCLUDE_ASM(btlActionCanFuse);
+INCLUDE_ASM(_ZN3btl6action11Participate18SelectAttackTargetEPlP26btlActionBattleContext_tagPN3gfw12SmartPointerE);
+INCLUDE_ASM(btlActionResetCutscenePlayer);
+INCLUDE_ASM(btlActionEvalEndTurnSkill);
+INCLUDE_ASM(_ZN3btl6action11Participate10FiberEntryEPv);
+INCLUDE_ASM(_ZThn272_N3btl6action11Participate10FiberEntryEPv);
+INCLUDE_ASM(_ZN3btl6action11ParticipateD1Ev);
+INCLUDE_ASM(_ZN3btl6action11ParticipateD0Ev);
+INCLUDE_ASM(_ZN3btl6action11Participate17GetEmployEfficacyEv);
+INCLUDE_ASM(_ZN3btl6action11Participate17GetTargetEfficacyEv);
+INCLUDE_ASM(_ZN3btl6action11Participate14HasStatusFlagsEv);
+INCLUDE_ASM(_ZN3btl6action11Participate15IsStatusFlagSetEv);
+INCLUDE_ASM(_ZN3btl6action11Participate17GetModifiedAmountEv);
+INCLUDE_ASM(_ZN3btl6action11Participate9GetAmountEv);
+INCLUDE_ASM(_ZN3btl6action11Participate13GetBaseAmountEv);
+INCLUDE_ASM(_ZN3btl6action11Participate15GetModifierRateEv);
+INCLUDE_ASM(_ZN3btl6action11Participate13ResetModifierEv);
+INCLUDE_ASM(_ZN3btl6action11Participate13ClearModifierEv);
+INCLUDE_ASM(btlParticipateDestroyThunk);
+INCLUDE_ASM(btlParticipateDeleteThunk);
+INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEED0Ev);
+INCLUDE_ASM(gfw__SmartPointer_btl__Action___dtor);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED0Ev_0);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED1Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6action11Participate3BEDEEEED0Ev);
+INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___7NewItemElll);
+INCLUDE_ASM(_ZN3gfw15PointerList_gfw16SmartPointer_btl6action11Participate6BED___11PointerListEP29btlParticipateBedCallback_tag);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED1Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEED0Ev);
+INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ObjectEEEE7NewItemEv);

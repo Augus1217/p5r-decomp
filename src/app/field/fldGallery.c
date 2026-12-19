@@ -1,139 +1,139 @@
 #include "include_asm.h"
 #include "app/field/fldGallery.h"
 
-INCLUDE_ASM(fldGallerySetViewerScale); // void fldGallerySetViewerScale(__int64)
-INCLUDE_ASM(fldGalleryCursorInit); // void fldGalleryCursorInit(fldGalleryCursor *, int)
-INCLUDE_ASM(fldGalleryViewLayoutUpdate); // void fldGalleryViewLayoutUpdate(fldViewLayout *, int)
-INCLUDE_ASM(fldGalleryTimedValueUpdate); // void fldGalleryTimedValueUpdate(fldTimedValue *, float)
-INCLUDE_ASM(sprMainInitSpriteScaledRot); // __int64 sprMainInitSpriteScaledRot(sprWork_s *a1, int a2, unsigned int a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(fldGalleryBackdropDraw); // __int64 fldGalleryBackdropDraw(subBackdropWork *, sprWork_s *)
-INCLUDE_ASM(fldGalleryViewRangeInit); // void fldGalleryViewRangeInit(fldViewRange *)
-INCLUDE_ASM(fldGalleryThumbnailUpdate); // void fldGalleryThumbnailUpdate(fldGalleryThumbnail *, float)
-INCLUDE_ASM(fldGalleryFrameInit); // void fldGalleryFrameInit(fldGalleryFrame *)
-INCLUDE_ASM(fldGalleryPairedValueUpdate); // void fldGalleryPairedValueUpdate(fldPairedValue *, float)
-INCLUDE_ASM(subGalleryIconInit); // void subGalleryIconInit(fclGalleryIcon *, int)
-INCLUDE_ASM(fldGalleryLabelInit); // void fldGalleryLabelInit(fldGalleryLabel *, int, char)
-INCLUDE_ASM(fldGalleryIconInit); // void fldGalleryIconInit(fldGalleryIcon *)
-INCLUDE_ASM(fldGalleryPulseUpdate); // void fldGalleryPulseUpdate(fldGalleryPulse *, float)
-INCLUDE_ASM(subGalleryPanelInitMain); // void subGalleryPanelInitMain(fclGalleryPanel *)
-INCLUDE_ASM(subGalleryPanelInitSub); // void subGalleryPanelInitSub(fclGalleryPanel *)
-INCLUDE_ASM(fldGalleryScrollInit); // void fldGalleryScrollInit(fldGalleryScroll *)
-INCLUDE_ASM(subGalleryScrollInit); // void subGalleryScrollInit(fclGalleryScroll *, float, float)
-INCLUDE_ASM(fldGalleryFadeInit); // void fldGalleryFadeInit(fldGalleryFade *)
-INCLUDE_ASM(fldGalleryFadeSetRange); // float *fldGalleryFadeSetRange(fldGalleryFadeRange *, float, float, float, float)
-INCLUDE_ASM(fldGalleryMotionUpdate); // void fldGalleryMotionUpdate(fldMotion *, float)
-INCLUDE_ASM(fldGalleryTitleResetTween); // void fldGalleryTitleResetTween(fldGalleryTitle *)
-INCLUDE_ASM(fldTweenUpdate); // __int64 fldTweenUpdate(fldTweenState *, float *, float)
-INCLUDE_ASM(fldGalleryTweenSetPreset); // char *fldGalleryTweenSetPreset(fldTweenState *, int)
-INCLUDE_ASM(fldGalleryBlockSetLayout); // void fldGalleryBlockSetLayout(__int64, int, subGalleryBlockParam *, subGalleryBlockLayout *)
-INCLUDE_ASM(fldTweenReset); // __int64 fldTweenReset(fldTweenState *)
-INCLUDE_ASM(fldGalleryFlagSet); // void fldGalleryFlagSet(_BYTE *, char)
-INCLUDE_ASM(fldTweenStart); // void fldTweenStart(fldTweenState *, int, float)
-INCLUDE_ASM(fldGalleryBlockChange); // void fldGalleryBlockChange(fldTweenState *, unsigned int, __int64, __int64)
-INCLUDE_ASM(fldTweenIsDone); // bool fldTweenIsDone(fldTweenTimer *)
-INCLUDE_ASM(fldGalleryQuadDraw); // void fldGalleryQuadDraw(__int64 result, int a2, long double a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(subGalleryListInit); // void subGalleryListInit(fclGalleryList *, int)
-INCLUDE_ASM(fldGalleryViewObjectListInit); // void fldGalleryViewObjectListInit(fldViewObjectList *)
-INCLUDE_ASM(fldViewCameraCopyCurrent); // void fldViewCameraCopyCurrent(fldViewCameraSet *)
-INCLUDE_ASM(fldGalleryViewSetMode); // void fldGalleryViewSetMode(fldGalleryViewState *, char)
-INCLUDE_ASM(fldGalleryZoomStart); // void fldGalleryZoomStart(fldGalleryZoom *)
-INCLUDE_ASM(fldGalleryPanStart); // void fldGalleryPanStart(fldGalleryPan *)
-INCLUDE_ASM(fldGalleryViewMotionTableReset); // void fldGalleryViewMotionTableReset(fldViewMotionTable *)
-INCLUDE_ASM(fldGalleryInputStepNext); // void fldGalleryInputStepNext(fldGalleryInput *)
-INCLUDE_ASM(fldGalleryInputStepPrev); // void fldGalleryInputStepPrev(fldGalleryInput *)
-INCLUDE_ASM(fldGalleryScrollStartDir); // void fldGalleryScrollStartDir(fldMenuScrollWork *, char)
-INCLUDE_ASM(fldGalleryScrollStartToggle); // void fldGalleryScrollStartToggle(fldMenuCursorWork *)
-INCLUDE_ASM(fldGalleryScrollGetActive); // __int64 fldGalleryScrollGetActive(fldMenuTabWork *)
-INCLUDE_ASM(fldGalleryMessageStart); // void fldGalleryMessageStart(fldGalleryMessage *)
-INCLUDE_ASM(fldGalleryZoomStepScale); // void fldGalleryZoomStepScale(fldMenuPopupWork *)
-INCLUDE_ASM(fldGallerySlotTableSetPositions); // void fldGallerySlotTableSetPositions(fldGallerySlotPositionTable *, float, float, float, float)
-INCLUDE_ASM(fldGallerySlotInitImage); // void fldGallerySlotInitImage(fldSlotTable *, int, fldListNode *, unsigned int)
-INCLUDE_ASM(fldGallerySlotSetImage); // void fldGallerySlotSetImage(fldSlotTable *, int, __int64, unsigned int, char, char)
-INCLUDE_ASM(subSetSlot); // void subSetSlot(void *result, int a2, void *a3, unsigned int a4, char a5)
-INCLUDE_ASM(fldGalleryPickRandomImage); // __int64 fldGalleryPickRandomImage(fldViewFadeParam *, __int64, void *, __int16)
-INCLUDE_ASM(fldGallerySlotTableUpdate); // void fldGallerySlotTableUpdate(fldSlotTable *, float)
-INCLUDE_ASM(shdPolylineOutlineDraw); // __int64 shdPolylineOutlineDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7)
-INCLUDE_ASM(shdPolylineOutlineDrawSimple); // void shdPolylineOutlineDrawSimple(__int64 a1, __int64 a2, char a3, float a4)
-INCLUDE_ASM(fldGalleryOutlineDraw); // __int64 fldGalleryOutlineDraw(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, float a8)
-INCLUDE_ASM(fldGalleryOutlineDrawSimple); // __int64 fldGalleryOutlineDrawSimple(__int64 a1, __int64 a2, __int64 a3, __int64 a4, double a5)
-INCLUDE_ASM(subGalleryDrawFrame); // void subGalleryDrawFrame(subGalleryViewParam *, float, float, float)
-INCLUDE_ASM(subGalleryDrawFrameAt); // __int64 subGalleryDrawFrameAt(__int64 a1, double a2, double a3)
-INCLUDE_ASM(fldGalleryViewResetParam); // void fldGalleryViewResetParam(_BYTE *)
-INCLUDE_ASM(shdProjectedPanelDraw); // void shdProjectedPanelDraw(gfdTexture *a1, int a2, gfdTexture *a3, gfdTexture *a4, int *a5, float *a6, gfdTexture *x6_0, float *a8, long double a9, float a10, long double a11, long double a12, float a13, long double a14, long double a15, long double a16, float a17, float a18, float a19, float a20, gfdTexture *a21, unsigned __int8 a22, float a23, float a24, int a25, unsigned __int8 a26, float *a27, float a28, float a29, float a30, float a31, float a32)
-INCLUDE_ASM(fldMypalaceDrawSlotTextures); // __int64 fldMypalaceDrawSlotTextures(fldMypalaceSlotView *, int, long double, long double, long double, long double, long double, long double, long double, long double)
-INCLUDE_ASM(subViewerSetRectModeA); // __int64 subViewerSetRectModeA(__int64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
-INCLUDE_ASM(subViewerSetRectModeB); // __int64 subViewerSetRectModeB(__int64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
-INCLUDE_ASM(fldMypalaceDrawSlotsLast); // __int64 fldMypalaceDrawSlotsLast(__int64 a1, long double a2, long double a3, long double a4, long double a5, long double a6, long double a7, long double a8, long double a9)
-INCLUDE_ASM(fldGalleryLoadStateInit); // void fldGalleryLoadStateInit(fldGalleryLoadState *, int, float)
-INCLUDE_ASM(fldGalleryLoadQueueIsDone); // bool fldGalleryLoadQueueIsDone(fldGalleryLoadQueue *)
-INCLUDE_ASM(subInfoBoxSetAlpha); // void subInfoBoxSetAlpha(subInfoBoxColor *, int)
-INCLUDE_ASM(subInfoBoxSetMode); // void subInfoBoxSetMode(subInfoBoxMode *, int)
-INCLUDE_ASM(subInfoBoxSetLine); // void subInfoBoxSetLine(__int64, int, __int64)
-INCLUDE_ASM(subInfoBoxSetFont); // void subInfoBoxSetFont(subInfoBoxFont *, int, int)
-INCLUDE_ASM(subInfoBoxSetCount); // void subInfoBoxSetCount(subInfoBoxCount *, int)
-INCLUDE_ASM(fldGalleryLoadStateSetTexture); // void fldGalleryLoadStateSetTexture(__int64, __int64, int)
-INCLUDE_ASM(fldGalleryToggleUpdate); // void fldGalleryToggleUpdate(fldToggle *, float)
-INCLUDE_ASM(subInfoBoxDraw); // void subInfoBoxDraw(subInfoBoxWork *, float, float)
-INCLUDE_ASM(fldImageViewerUpdateCursor); // __int64 fldImageViewerUpdateCursor(float a1, float a2)
-INCLUDE_ASM(fldMatrixInvert4x4); // void fldMatrixInvert4x4(resrcCamInfoMatrix *, fldHitResult *)
-INCLUDE_ASM(fldGalleryScrollStateUpdate); // void fldGalleryScrollStateUpdate(fldScrollState *, float)
-INCLUDE_ASM(fldGalleryScrollViewGetOffset); // float fldGalleryScrollViewGetOffset(fldScrollView *)
-INCLUDE_ASM(fldIm2DDrawRotatedTexture); // void fldIm2DDrawRotatedTexture(gfdTexture *result, gfdCamera *a2, int a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
-INCLUDE_ASM(fldSpriteDrawRotated); // void fldSpriteDrawRotated(fldSpriteDrawer *, int, int, float, float, float)
-INCLUDE_ASM(fldVideoViewerSpinUpdate); // float fldVideoViewerSpinUpdate(fldVideoViewerSpin *, char, float)
-INCLUDE_ASM(khMypalaceLoadingRequestEnd); // void khMypalaceLoadingRequestEnd()
-INCLUDE_ASM(fldMypalaceVideoViewerTaskStart); // __int64 fldMypalaceVideoViewerTaskStart(__int64 a1)
-INCLUDE_ASM(khMypalaceLoadingTaskUpdate); // __int64 khMypalaceLoadingTaskUpdate(gfdTask *, long double)
-INCLUDE_ASM(khMypalaceLoadingTaskDestroy); // __int64 khMypalaceLoadingTaskDestroy(gfdTask *)
-INCLUDE_ASM(khMypalaceLoadingSetFlagCheckEnd); // __int64 khMypalaceLoadingSetFlagCheckEnd(__int64 a1)
-INCLUDE_ASM(khMypalaceLoadingDrawCallback); // void khMypalaceLoadingDrawCallback(__int64, fldSpriteDrawer *)
-INCLUDE_ASM(_ZN23gameImageViewerResourceD1Ev); // void gameImageViewerResource::~gameImageViewerResource(gameImageViewerResource *)
-INCLUDE_ASM(_ZN23gameImageViewerResourceD0Ev); // __int64 gameImageViewerResource::~gameImageViewerResource(gameImageViewerResource *)
-INCLUDE_ASM(khMypalaceGalleryThumbLoadUpdate); // void khMypalaceGalleryThumbLoadUpdate(khGalleryEntry *)
-INCLUDE_ASM(_ZN15gameImageViewerC1EP28gameImageViewerAllocator_tag); // unsigned int *gameImageViewer::gameImageViewer(khImageViewerObject_t *, gameImageViewerAllocator *)
-INCLUDE_ASM(_ZN15gameImageViewerD1Ev); // unsigned int *gameImageViewer::~gameImageViewer(gameImageViewer *)
-INCLUDE_ASM(_ZN19khImageViewerObjectD0Ev); // __int64 khImageViewerObject::~khImageViewerObject(gameImageViewer *)
-INCLUDE_ASM(fldGalleryTextureListUpdate); // void fldGalleryTextureListUpdate(fldGalleryTextureList *)
-INCLUDE_ASM(fldGallerySlotRequestImage); // __int64 fldGallerySlotRequestImage(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
-INCLUDE_ASM(subEntryListGet); // unsigned int *subEntryListGet(fldEntryList *, unsigned __int16, unsigned int **)
-INCLUDE_ASM(subEntryArrayPush); // __int64 subEntryArrayPush(fldEntryArray *, fldListLocalNode *)
-INCLUDE_ASM(subGalleryReset); // __int64 subGalleryReset(__int64 a1)
-INCLUDE_ASM(subImageViewerIsDone); // __int64 subImageViewerIsDone()
-INCLUDE_ASM(fldGameDataSetFlag); // void fldGameDataSetFlag(__int64)
-INCLUDE_ASM(subImageViewerStart); // __int64 subImageViewerStart()
-INCLUDE_ASM(fldGalleryTaskUpdate); // __int64 fldGalleryTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(fldGalleryTaskDestroy); // __int64 fldGalleryTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldGameDataSetWordFlag); // void fldGameDataSetWordFlag()
-INCLUDE_ASM(subSwitchPush); // __int64 subSwitchPush(__int64 a1)
-INCLUDE_ASM(subGalleryUpdate); // __int64 subGalleryUpdate(__int64 a1)
-INCLUDE_ASM(subBindingCopy); // unsigned int *subBindingCopy(fldBindingSlots *, fldPanelRoadmapBindingSrc *)
-INCLUDE_ASM(subImageViewerSetMode); // __int64 subImageViewerSetMode(fclImageViewer *, unsigned __int16)
-INCLUDE_ASM(subSwitchBindingsInit); // unsigned int *subSwitchBindingsInit(fclImageViewer *)
-INCLUDE_ASM(subImageViewerMouseWorkInit); // __int64 subImageViewerMouseWorkInit(fclImageViewer *)
-INCLUDE_ASM(subImageViewerSetMouseListDetail); // void subImageViewerSetMouseListDetail(fclImageViewer *)
-INCLUDE_ASM(subImageViewerSetMouseListDrag); // __int64 subImageViewerSetMouseListDrag(fclImageViewer *)
-INCLUDE_ASM(fldSelectColorMenuSync); // void fldSelectColorMenuSync(fldSelectColorMenuArg *)
-INCLUDE_ASM(subMouseWorkAddBindings); // __int64 subMouseWorkAddBindings(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(subImageViewerSetSliderBindings); // __int64 subImageViewerSetSliderBindings(fclImageViewer *, __int64, __int64)
-INCLUDE_ASM(fldImageViewerInitInput); // __int64 fldImageViewerInitInput(fclImageViewer *, __int64, __int64)
-INCLUDE_ASM(fldGalleryUpdate); // void fldGalleryUpdate(fldImageViewerListWork *, float)
-INCLUDE_ASM(subImageViewerDrawInfoPanel); // __int64 subImageViewerDrawInfoPanel(fclImageViewerPanel *)
-INCLUDE_ASM(subImageViewerWorkInit); // void subImageViewerWorkInit(fclImageViewerWork *)
-INCLUDE_ASM(subImageViewerTaskCreate); // __int64 subImageViewerTaskCreate()
-INCLUDE_ASM(fldImageViewerTaskUpdate); // __int64 fldImageViewerTaskUpdate(gfdTask *, long double)
-INCLUDE_ASM(subImageViewerTaskDestroy); // void subImageViewerTaskDestroy(gfdTask *)
-INCLUDE_ASM(fclScript_START_IMAGE_VIEWER); // __int64 fclScript_START_IMAGE_VIEWER()
-INCLUDE_ASM(_ZN24royalMypalaceImageViewerD1Ev); // unsigned int *royalMypalaceImageViewer::~royalMypalaceImageViewer(royalMypalaceImageViewer *)
-INCLUDE_ASM(_ZN24royalMypalaceImageViewerD0Ev); // unsigned int *royalMypalaceImageViewer::~royalMypalaceImageViewer(royalMypalaceImageViewer *this)
-INCLUDE_ASM(_ZN24royalMypalaceImageViewer12GetClassInfoEv); // __int64 royalMypalaceImageViewer::GetClassInfo()
-INCLUDE_ASM(fldGalleryChangeState); // void fldGalleryChangeState(fldImageViewerDrawWork *, unsigned __int16)
-INCLUDE_ASM(fldGalleryCheckStateReady); // __int64 fldGalleryCheckStateReady(fldImageViewerInputWork *)
-INCLUDE_ASM(subImageViewerDraw); // void subImageViewerDraw(__int64, fclImageViewerDrawState *)
-INCLUDE_ASM(fldMenuDrawScreenSprite); // void fldMenuDrawScreenSprite(__int64, fldMenuScreenWork *)
-INCLUDE_ASM(royalMypalaceGalleryUpdate); // void royalMypalaceGalleryUpdate(__int64)
-INCLUDE_ASM(fldRefCountedSetRelease); // unsigned int *fldRefCountedSetRelease(appMypalaceImageRefs *)
-INCLUDE_ASM(fldMenuDrawPanelAnim); // void fldMenuDrawPanelAnim(__int64, fldMenuPanelAnim *)
-INCLUDE_ASM(fldMenuDrawPanelState); // __int64 fldMenuDrawPanelState(fldMenuPanelState *)
-INCLUDE_ASM(fldMyPalaceMedalTaskStart); // void fldMyPalaceMedalTaskStart(int, float, float)
-INCLUDE_ASM(fldMyPalaceMedalTaskUpdate); // __int64 fldMyPalaceMedalTaskUpdate(gfdTask *, float)
-INCLUDE_ASM(fldMyPalaceMedalTaskDestroy); // __int64 fldMyPalaceMedalTaskDestroy(gfdTask *)
+INCLUDE_ASM(fldGallerySetViewerScale);
+INCLUDE_ASM(fldGalleryCursorInit);
+INCLUDE_ASM(fldGalleryViewLayoutUpdate);
+INCLUDE_ASM(fldGalleryTimedValueUpdate);
+INCLUDE_ASM(sprMainInitSpriteScaledRot);
+INCLUDE_ASM(fldGalleryBackdropDraw);
+INCLUDE_ASM(fldGalleryViewRangeInit);
+INCLUDE_ASM(fldGalleryThumbnailUpdate);
+INCLUDE_ASM(fldGalleryFrameInit);
+INCLUDE_ASM(fldGalleryPairedValueUpdate);
+INCLUDE_ASM(subGalleryIconInit);
+INCLUDE_ASM(fldGalleryLabelInit);
+INCLUDE_ASM(fldGalleryIconInit);
+INCLUDE_ASM(fldGalleryPulseUpdate);
+INCLUDE_ASM(subGalleryPanelInitMain);
+INCLUDE_ASM(subGalleryPanelInitSub);
+INCLUDE_ASM(fldGalleryScrollInit);
+INCLUDE_ASM(subGalleryScrollInit);
+INCLUDE_ASM(fldGalleryFadeInit);
+INCLUDE_ASM(fldGalleryFadeSetRange);
+INCLUDE_ASM(fldGalleryMotionUpdate);
+INCLUDE_ASM(fldGalleryTitleResetTween);
+INCLUDE_ASM(fldTweenUpdate);
+INCLUDE_ASM(fldGalleryTweenSetPreset);
+INCLUDE_ASM(fldGalleryBlockSetLayout);
+INCLUDE_ASM(fldTweenReset);
+INCLUDE_ASM(fldGalleryFlagSet);
+INCLUDE_ASM(fldTweenStart);
+INCLUDE_ASM(fldGalleryBlockChange);
+INCLUDE_ASM(fldTweenIsDone);
+INCLUDE_ASM(fldGalleryQuadDraw);
+INCLUDE_ASM(subGalleryListInit);
+INCLUDE_ASM(fldGalleryViewObjectListInit);
+INCLUDE_ASM(fldViewCameraCopyCurrent);
+INCLUDE_ASM(fldGalleryViewSetMode);
+INCLUDE_ASM(fldGalleryZoomStart);
+INCLUDE_ASM(fldGalleryPanStart);
+INCLUDE_ASM(fldGalleryViewMotionTableReset);
+INCLUDE_ASM(fldGalleryInputStepNext);
+INCLUDE_ASM(fldGalleryInputStepPrev);
+INCLUDE_ASM(fldGalleryScrollStartDir);
+INCLUDE_ASM(fldGalleryScrollStartToggle);
+INCLUDE_ASM(fldGalleryScrollGetActive);
+INCLUDE_ASM(fldGalleryMessageStart);
+INCLUDE_ASM(fldGalleryZoomStepScale);
+INCLUDE_ASM(fldGallerySlotTableSetPositions);
+INCLUDE_ASM(fldGallerySlotInitImage);
+INCLUDE_ASM(fldGallerySlotSetImage);
+INCLUDE_ASM(subSetSlot);
+INCLUDE_ASM(fldGalleryPickRandomImage);
+INCLUDE_ASM(fldGallerySlotTableUpdate);
+INCLUDE_ASM(shdPolylineOutlineDraw);
+INCLUDE_ASM(shdPolylineOutlineDrawSimple);
+INCLUDE_ASM(fldGalleryOutlineDraw);
+INCLUDE_ASM(fldGalleryOutlineDrawSimple);
+INCLUDE_ASM(subGalleryDrawFrame);
+INCLUDE_ASM(subGalleryDrawFrameAt);
+INCLUDE_ASM(fldGalleryViewResetParam);
+INCLUDE_ASM(shdProjectedPanelDraw);
+INCLUDE_ASM(fldMypalaceDrawSlotTextures);
+INCLUDE_ASM(subViewerSetRectModeA);
+INCLUDE_ASM(subViewerSetRectModeB);
+INCLUDE_ASM(fldMypalaceDrawSlotsLast);
+INCLUDE_ASM(fldGalleryLoadStateInit);
+INCLUDE_ASM(fldGalleryLoadQueueIsDone);
+INCLUDE_ASM(subInfoBoxSetAlpha);
+INCLUDE_ASM(subInfoBoxSetMode);
+INCLUDE_ASM(subInfoBoxSetLine);
+INCLUDE_ASM(subInfoBoxSetFont);
+INCLUDE_ASM(subInfoBoxSetCount);
+INCLUDE_ASM(fldGalleryLoadStateSetTexture);
+INCLUDE_ASM(fldGalleryToggleUpdate);
+INCLUDE_ASM(subInfoBoxDraw);
+INCLUDE_ASM(fldImageViewerUpdateCursor);
+INCLUDE_ASM(fldMatrixInvert4x4);
+INCLUDE_ASM(fldGalleryScrollStateUpdate);
+INCLUDE_ASM(fldGalleryScrollViewGetOffset);
+INCLUDE_ASM(fldIm2DDrawRotatedTexture);
+INCLUDE_ASM(fldSpriteDrawRotated);
+INCLUDE_ASM(fldVideoViewerSpinUpdate);
+INCLUDE_ASM(khMypalaceLoadingRequestEnd);
+INCLUDE_ASM(fldMypalaceVideoViewerTaskStart);
+INCLUDE_ASM(khMypalaceLoadingTaskUpdate);
+INCLUDE_ASM(khMypalaceLoadingTaskDestroy);
+INCLUDE_ASM(khMypalaceLoadingSetFlagCheckEnd);
+INCLUDE_ASM(khMypalaceLoadingDrawCallback);
+INCLUDE_ASM(_ZN23gameImageViewerResourceD1Ev);
+INCLUDE_ASM(_ZN23gameImageViewerResourceD0Ev);
+INCLUDE_ASM(khMypalaceGalleryThumbLoadUpdate);
+INCLUDE_ASM(_ZN15gameImageViewerC1EP28gameImageViewerAllocator_tag);
+INCLUDE_ASM(_ZN15gameImageViewerD1Ev);
+INCLUDE_ASM(_ZN19khImageViewerObjectD0Ev);
+INCLUDE_ASM(fldGalleryTextureListUpdate);
+INCLUDE_ASM(fldGallerySlotRequestImage);
+INCLUDE_ASM(subEntryListGet);
+INCLUDE_ASM(subEntryArrayPush);
+INCLUDE_ASM(subGalleryReset);
+INCLUDE_ASM(subImageViewerIsDone);
+INCLUDE_ASM(fldGameDataSetFlag);
+INCLUDE_ASM(subImageViewerStart);
+INCLUDE_ASM(fldGalleryTaskUpdate);
+INCLUDE_ASM(fldGalleryTaskDestroy);
+INCLUDE_ASM(fldGameDataSetWordFlag);
+INCLUDE_ASM(subSwitchPush);
+INCLUDE_ASM(subGalleryUpdate);
+INCLUDE_ASM(subBindingCopy);
+INCLUDE_ASM(subImageViewerSetMode);
+INCLUDE_ASM(subSwitchBindingsInit);
+INCLUDE_ASM(subImageViewerMouseWorkInit);
+INCLUDE_ASM(subImageViewerSetMouseListDetail);
+INCLUDE_ASM(subImageViewerSetMouseListDrag);
+INCLUDE_ASM(fldSelectColorMenuSync);
+INCLUDE_ASM(subMouseWorkAddBindings);
+INCLUDE_ASM(subImageViewerSetSliderBindings);
+INCLUDE_ASM(fldImageViewerInitInput);
+INCLUDE_ASM(fldGalleryUpdate);
+INCLUDE_ASM(subImageViewerDrawInfoPanel);
+INCLUDE_ASM(subImageViewerWorkInit);
+INCLUDE_ASM(subImageViewerTaskCreate);
+INCLUDE_ASM(fldImageViewerTaskUpdate);
+INCLUDE_ASM(subImageViewerTaskDestroy);
+INCLUDE_ASM(fclScript_START_IMAGE_VIEWER);
+INCLUDE_ASM(_ZN24royalMypalaceImageViewerD1Ev);
+INCLUDE_ASM(_ZN24royalMypalaceImageViewerD0Ev);
+INCLUDE_ASM(_ZN24royalMypalaceImageViewer12GetClassInfoEv);
+INCLUDE_ASM(fldGalleryChangeState);
+INCLUDE_ASM(fldGalleryCheckStateReady);
+INCLUDE_ASM(subImageViewerDraw);
+INCLUDE_ASM(fldMenuDrawScreenSprite);
+INCLUDE_ASM(royalMypalaceGalleryUpdate);
+INCLUDE_ASM(fldRefCountedSetRelease);
+INCLUDE_ASM(fldMenuDrawPanelAnim);
+INCLUDE_ASM(fldMenuDrawPanelState);
+INCLUDE_ASM(fldMyPalaceMedalTaskStart);
+INCLUDE_ASM(fldMyPalaceMedalTaskUpdate);
+INCLUDE_ASM(fldMyPalaceMedalTaskDestroy);

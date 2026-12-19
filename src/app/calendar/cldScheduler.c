@@ -1,15 +1,15 @@
 #include "include_asm.h"
 #include "app/calendar/cldScheduler.h"
 
-INCLUDE_ASM(startSceneChange); // void startSceneChange()
-INCLUDE_ASM(syncSceneChange); // char syncSceneChange()
-INCLUDE_ASM(cldSchedulerIsSceneChange); // __int64 cldSchedulerIsSceneChange()
-INCLUDE_ASM(cldSchedulerInitialize); // __int64 cldSchedulerInitialize()
-INCLUDE_ASM(cldSchedulerStartProcess); // gfdTask *cldSchedulerStartProcess(unsigned __int16 prevDay, unsigned __int8 prevTime)
-INCLUDE_ASM(sdlSchedulerCalc); // __int64 sdlSchedulerCalc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(sdlSchedulerRelease); // void sdlSchedulerRelease(gfdTask *id)
-INCLUDE_ASM(cldSchedulerSetCalenderNotCall); // void cldSchedulerSetCalenderNotCall()
-INCLUDE_ASM(cldSchedulerKillProcess); // void cldSchedulerKillProcess()
-INCLUDE_ASM(cldSchedulerUpdateDay); // __int16 cldSchedulerUpdateDay()
-INCLUDE_ASM(sceneChangeProc); // __int64 sceneChangeProc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(cldBitIsSet); // __int64 cldBitIsSet(__int64 a1)
+INCLUDE_ASM(startSceneChange);
+INCLUDE_ASM(syncSceneChange);
+INCLUDE_ASM(cldSchedulerIsSceneChange);
+INCLUDE_ASM(cldSchedulerInitialize);
+INCLUDE_ASM(cldSchedulerStartProcess);
+INCLUDE_ASM(sdlSchedulerCalc);
+INCLUDE_ASM(sdlSchedulerRelease);
+INCLUDE_ASM(cldSchedulerSetCalenderNotCall);
+INCLUDE_ASM(cldSchedulerKillProcess);
+INCLUDE_ASM(cldSchedulerUpdateDay);
+INCLUDE_ASM(sceneChangeProc);
+INCLUDE_ASM(cldBitIsSet);

@@ -1,58 +1,58 @@
 #include "include_asm.h"
 #include "app/system/font/itfBacklog.h"
 
-INCLUDE_ASM(itfBacklogGetSpriteHandle); // __int64 itfBacklogGetSpriteHandle()
-INCLUDE_ASM(itfBacklogCreateInput); // unsigned int *itfBacklogCreateInput(itfBacklogEntryWork *, int)
-INCLUDE_ASM(itfBacklogReleaseInput); // unsigned int *itfBacklogReleaseInput(itfBacklogLayoutWork *)
-INCLUDE_ASM(itfKeyhelpSlotUpdate); // __int64 itfKeyhelpSlotUpdate(itfKeyhelpSlots *, int, float, float, float)
-INCLUDE_ASM(itfBacklogProc); // int itfBacklogProc(int msg, ilist_s *pList, iitem_s *pItem, void *pExtra)
-INCLUDE_ASM(itfBacklogCreate); // __int64 itfBacklogCreate()
-INCLUDE_ASM(itfBacklogInit); // itfBacklogInitLayout *itfBacklogInit(itfBacklogInitWork *, int, unsigned int, unsigned int, int, void *)
-INCLUDE_ASM(itfBacklogDrawCheck); // char itfBacklogDrawCheck()
-INCLUDE_ASM(itfBacklogRemoveRepeat); // iitem_s *itfBacklogRemoveRepeat(itfBacklogInitParam *)
-INCLUDE_ASM(itfBacklogReadTagParam); // __int64 itfBacklogReadTagParam(__int64, int, itfChatEntry *)
-INCLUDE_ASM(itfBacklogTrimOverflow); // void itfBacklogTrimOverflow(itfBacklogInitParam *)
-INCLUDE_ASM(itfBacklogInitFromRear); // void itfBacklogInitFromRear(itfBacklogInitParam *)
-INCLUDE_ASM(itfBacklogUpdate); // itfBacklogUpdateState *itfBacklogUpdate(itfBacklogInitParam *, int, unsigned int, unsigned int, void *)
-INCLUDE_ASM(itfBacklogCheckAddEntry); // itfBacklogEntryHead *itfBacklogCheckAddEntry(itfBacklogInitParam *, int)
-INCLUDE_ASM(itfBacklogClear); // void itfBacklogClear(itfBacklog_s *pBacklog)
-INCLUDE_ASM(itfBacklogDrawEVENT); // int itfBacklogDrawEVENT(unsigned int event)
-INCLUDE_ASM(itfBacklogSetDrawActive); // gfdTask *itfBacklogSetDrawActive(int active)
-INCLUDE_ASM(itfBacklogInitStart); // __int64 itfBacklogInitStart(gfdTask *a1)
-INCLUDE_ASM(itfBacklogInitProc); // __int64 itfBacklogInitProc(gfdTask *)
-INCLUDE_ASM(itfBacklogFreeWorkData); // __int64 itfBacklogFreeWorkData(gfdTask *)
-INCLUDE_ASM(itfBacklogTextureInit); // void itfBacklogTextureInit()
-INCLUDE_ASM(itfBacklogNop); // void itfBacklogNop()
-INCLUDE_ASM(itfBacklogDrawBackground); // void itfBacklogDrawBackground(unsigned int, float)
-INCLUDE_ASM(itfBacklogDrawEntry); // gfdTask *itfBacklogDrawEntry(itfBacklogDrawEntryWork *)
-INCLUDE_ASM(itfBacklogCreateRowRequest); // _FRQ *itfBacklogCreateRowRequest(itfBacklogRowWork *, unsigned int)
-INCLUDE_ASM(itfBacklogSetDrawFlag); // gfdTask *itfBacklogSetDrawFlag(char enable)
-INCLUDE_ASM(itfBacklogVoiceSetBank); // void itfBacklogVoiceSetBank(itfBacklogOwner *, int)
-INCLUDE_ASM(itfBacklogVoiceDestroy); // void itfBacklogVoiceDestroy(itfMesOwner *)
-INCLUDE_ASM(itfBacklogSetStopFlag); // void itfBacklogSetStopFlag(__int64)
-INCLUDE_ASM(_ZN14itfBacklogTaskD1Ev); // unsigned int *itfBacklogTask::~itfBacklogTask(itfBacklogTask *)
-INCLUDE_ASM(_ZN14itfBacklogTaskD0Ev); // unsigned int *itfBacklogTask::~itfBacklogTask(itfBacklogTask *this)
-INCLUDE_ASM(_ZN14itfBacklogTask11GetTypeInfoEv); // __int64 itfBacklogTask::GetTypeInfo(itfBacklogTask *this)
-INCLUDE_ASM(itfBacklogTaskUpdate); // __int64 itfBacklogTaskUpdate(itfBacklogTask_t *, float)
-INCLUDE_ASM(itfBacklogTaskDestroy); // void **itfBacklogTaskDestroy(gfdTask *)
-INCLUDE_ASM(itfBacklogDrawList); // __int64 itfBacklogDrawList(__int64, itfBacklogListParam *)
-INCLUDE_ASM(itfBacklogDrawOutlinePoly); // __int64 itfBacklogDrawOutlinePoly(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8, float a9, float a10)
-INCLUDE_ASM(itfBacklogSetSpriteCentered); // __int64 itfBacklogSetSpriteCentered(sprWork_s *a1, int a2, unsigned int a3, unsigned int a4, float a5, float a6, float a7)
-INCLUDE_ASM(itfBacklogSetSpriteScaled); // __int64 itfBacklogSetSpriteScaled(sprWork_s *a1, int a2, int a3, unsigned int a4, char a5, float a6, float a7, float a8, float a9, float a10, float a11)
-INCLUDE_ASM(itfBacklogDrawKeyhelpButton); // __int64 itfBacklogDrawKeyhelpButton(itfBacklogScrollWork *, char, char, char, int, float, float, float, float, float)
-INCLUDE_ASM(itfCursorSwitchEntryInit); // void itfCursorSwitchEntryInit()
-INCLUDE_ASM(itfBacklogScrollUpdate); // __int64 itfBacklogScrollUpdate(int a1, __int64 a2, iitem_s *a3)
-INCLUDE_ASM(itfBacklogDrawTaskCreate); // __int64 itfBacklogDrawTaskCreate()
-INCLUDE_ASM(itfBacklogAddMessage); // __int64 itfBacklogAddMessage(itfMenuListParam *, int, int, int, int, __int64)
-INCLUDE_ASM(itfBacklogMessageCheckRepeat); // iitem_s *itfBacklogMessageCheckRepeat(itfBacklogCreateWork *)
-INCLUDE_ASM(itfBacklogCreateMessageRequest); // _FRQ *itfBacklogCreateMessageRequest(itfBacklogMessageWork *)
-INCLUDE_ASM(itfChatReadTagParam); // __int64 itfChatReadTagParam(__int64, int, itfChatEntry *)
-INCLUDE_ASM(itfBacklogRebuildLast); // void itfBacklogRebuildLast(itfBacklogCreateWork *)
-INCLUDE_ASM(itfBacklogAddEntry); // itfBacklogAddState *itfBacklogAddEntry(itfBacklogCreateWork *, int, unsigned int, unsigned int, void *)
-INCLUDE_ASM(itfBacklogTrimRepeat); // itfBacklogRepeatItem *itfBacklogTrimRepeat(itfBacklogCreateWork *, int)
-INCLUDE_ASM(itfOverlayDraw); // void itfOverlayDraw(__int64 a1, float a2)
-INCLUDE_ASM(itfBacklogSelectionUpdate); // __int64 itfBacklogSelectionUpdate(fldLightContext *, float)
-INCLUDE_ASM(itfBacklogDestroy); // __int64 itfBacklogDestroy(gfdTask *)
-INCLUDE_ASM(itfBacklogDraw); // __int64 itfBacklogDraw(__int64, itfBacklogDrawTaskState *)
-INCLUDE_ASM(itfPrimDrawQuadList); // __int64 itfPrimDrawQuadList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float a7, float a8)
-INCLUDE_ASM(itfSpriteSetupScaled); // __int64 itfSpriteSetupScaled(sprWork_s *a1, int a2, int a3, unsigned int a4, char a5, float a6, float a7, float a8, float a9, float a10, float a11)
+INCLUDE_ASM(itfBacklogGetSpriteHandle);
+INCLUDE_ASM(itfBacklogCreateInput);
+INCLUDE_ASM(itfBacklogReleaseInput);
+INCLUDE_ASM(itfKeyhelpSlotUpdate);
+INCLUDE_ASM(itfBacklogProc);
+INCLUDE_ASM(itfBacklogCreate);
+INCLUDE_ASM(itfBacklogInit);
+INCLUDE_ASM(itfBacklogDrawCheck);
+INCLUDE_ASM(itfBacklogRemoveRepeat);
+INCLUDE_ASM(itfBacklogReadTagParam);
+INCLUDE_ASM(itfBacklogTrimOverflow);
+INCLUDE_ASM(itfBacklogInitFromRear);
+INCLUDE_ASM(itfBacklogUpdate);
+INCLUDE_ASM(itfBacklogCheckAddEntry);
+INCLUDE_ASM(itfBacklogClear);
+INCLUDE_ASM(itfBacklogDrawEVENT);
+INCLUDE_ASM(itfBacklogSetDrawActive);
+INCLUDE_ASM(itfBacklogInitStart);
+INCLUDE_ASM(itfBacklogInitProc);
+INCLUDE_ASM(itfBacklogFreeWorkData);
+INCLUDE_ASM(itfBacklogTextureInit);
+INCLUDE_ASM(itfBacklogNop);
+INCLUDE_ASM(itfBacklogDrawBackground);
+INCLUDE_ASM(itfBacklogDrawEntry);
+INCLUDE_ASM(itfBacklogCreateRowRequest);
+INCLUDE_ASM(itfBacklogSetDrawFlag);
+INCLUDE_ASM(itfBacklogVoiceSetBank);
+INCLUDE_ASM(itfBacklogVoiceDestroy);
+INCLUDE_ASM(itfBacklogSetStopFlag);
+INCLUDE_ASM(_ZN14itfBacklogTaskD1Ev);
+INCLUDE_ASM(_ZN14itfBacklogTaskD0Ev);
+INCLUDE_ASM(_ZN14itfBacklogTask11GetTypeInfoEv);
+INCLUDE_ASM(itfBacklogTaskUpdate);
+INCLUDE_ASM(itfBacklogTaskDestroy);
+INCLUDE_ASM(itfBacklogDrawList);
+INCLUDE_ASM(itfBacklogDrawOutlinePoly);
+INCLUDE_ASM(itfBacklogSetSpriteCentered);
+INCLUDE_ASM(itfBacklogSetSpriteScaled);
+INCLUDE_ASM(itfBacklogDrawKeyhelpButton);
+INCLUDE_ASM(itfCursorSwitchEntryInit);
+INCLUDE_ASM(itfBacklogScrollUpdate);
+INCLUDE_ASM(itfBacklogDrawTaskCreate);
+INCLUDE_ASM(itfBacklogAddMessage);
+INCLUDE_ASM(itfBacklogMessageCheckRepeat);
+INCLUDE_ASM(itfBacklogCreateMessageRequest);
+INCLUDE_ASM(itfChatReadTagParam);
+INCLUDE_ASM(itfBacklogRebuildLast);
+INCLUDE_ASM(itfBacklogAddEntry);
+INCLUDE_ASM(itfBacklogTrimRepeat);
+INCLUDE_ASM(itfOverlayDraw);
+INCLUDE_ASM(itfBacklogSelectionUpdate);
+INCLUDE_ASM(itfBacklogDestroy);
+INCLUDE_ASM(itfBacklogDraw);
+INCLUDE_ASM(itfPrimDrawQuadList);
+INCLUDE_ASM(itfSpriteSetupScaled);

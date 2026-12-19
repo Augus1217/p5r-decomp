@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "target/core/src/animation/gfdAnimationKey.h"
 
-INCLUDE_ASM(gfdKeyListInitialize); // void gfdKeyListInitialize(gfdKeyList *pKeyList, unsigned int type)
-INCLUDE_ASM(gfdKeyListFinalize); // void gfdKeyListFinalize(gfdKeyList *pKeyList)
-INCLUDE_ASM(gfdKeyListStreamRead); // void gfdKeyListStreamRead(gfdStream *pStream, gfdKeyList *pKeyList)
-INCLUDE_ASM(gfdKeyListStreamWrite); // __int64 gfdKeyListStreamWrite(gfdStream *, gfdKeyList *)
-INCLUDE_ASM(gfdKeyNodeMakeKeySeek); // void gfdKeyNodeMakeKeySeek(gfdKeySeekState *, unsigned int *a2, long double a3)
-INCLUDE_ASM(gfdAnimSampleMerge); // void gfdAnimSampleMerge(gfdAnimSample *a1, gfdAnimSampleSource *a2)
-INCLUDE_ASM(gfdAnimSampleCopy); // int *gfdAnimSampleCopy(gfdAnimSample *a1, gfdAnimSample *a2)
-INCLUDE_ASM(gfdBlendStateLerp); // void gfdBlendStateLerp(gfdBlendState *, gfdBlendKey *, float *, float)
-INCLUDE_ASM(gfdTransformSlerp); // void gfdTransformSlerp(gfdTransform *a1, gfdTransformFrom *a2, gfdTransformTo *a3, float a4)
-INCLUDE_ASM(gfdPosRotSlerp); // void gfdPosRotSlerp(gfdPosRot *a1, gfdTransformFrom *a2, gfdTransformTo *a3, float a4)
-INCLUDE_ASM(gfdFloatLerp); // float gfdFloatLerp(float *a1, float *a2, float *a3, float a4)
-INCLUDE_ASM(gfdAnimationSlerpNode); // void gfdAnimationSlerpNode(gfdAnimationNode *, float *, float *, float)
-INCLUDE_ASM(gfdAnimTrackEvaluate); // __n128 gfdAnimTrackEvaluate(_DWORD *, gfdAnimTrackState *, float)
-INCLUDE_ASM(gfdAnimKeyBlockMerge); // void gfdAnimKeyBlockMerge(gfdAnimKeyBlock *a1, gfdAnimKeyBlockSource *a2)
-INCLUDE_ASM(gfdAnimKeyBlockCopy); // int *gfdAnimKeyBlockCopy(gfdAnimKeyBlock *a1, gfdAnimKeyBlock *a2)
-INCLUDE_ASM(gfdFloatKeyBlockLerp); // float gfdFloatKeyBlockLerp(gfdFloatKeyBlock *, float *, float *, float)
-INCLUDE_ASM(gfdVec3Lerp); // float gfdVec3Lerp(gfdVec3 *a1, gfdVec3 *a2, gfdVec3 *a3, float a4)
-INCLUDE_ASM(gfdFadeRectLerp); // float gfdFadeRectLerp(gfdFadeRect *a1, gfdFadeRect *a2, gfdFadeRect *a3, float a4)
-INCLUDE_ASM(gfdFadeParamsLerp); // float gfdFadeParamsLerp(gfdFadeParams *a1, gfdFadeParams *a2, gfdFadeParams *a3, float a4)
-INCLUDE_ASM(gfdAnimationBlendMaterial); // float gfdAnimationBlendMaterial(gfdAnimationMaterial *, float *, float *, float)
-INCLUDE_ASM(gfdKeyTrackEvaluate); // __n128 gfdKeyTrackEvaluate(unsigned int *out, struct gfdKeyTrack *track, float t)
-INCLUDE_ASM(gfdFlagIntCopyOnce); // void gfdFlagIntCopyOnce(_DWORD *, gfdFlagInt *)
-INCLUDE_ASM(gfdFlagIntCopyIfSet); // _DWORD *gfdFlagIntCopyIfSet(_DWORD *, gfdFlagIntSrc *)
-INCLUDE_ASM(gfdFlagFloatLerp); // float gfdFlagFloatLerp(gfdAnimationShape *, gfdFlagFloat *, gfdAnimationShapeKey *, float)
-INCLUDE_ASM(gfdAnimationBlendShape); // float gfdAnimationBlendShape(gfdAnimationShape *, gfdAnimationShapeBase *, gfdAnimationShapeKey *, float)
-INCLUDE_ASM(gfdKeyTrackEvaluateEx); // __n128 gfdKeyTrackEvaluateEx(unsigned int *out, struct gfdKeyTrack *track, float t)
-INCLUDE_ASM(gfdFlagPairSet); // void gfdFlagPairSet(int *, gfdFlagPair *)
-INCLUDE_ASM(gfdFlagValuesMerge); // unsigned int *gfdFlagValuesMerge(struct gfdFlagValues *dst, struct gfdFlagValues *src)
-INCLUDE_ASM(gfdFlagFloatBlend); // float gfdFlagFloatBlend(gfdAnimationCamera *, gfdAnimationCameraBase *, float *, float)
-INCLUDE_ASM(gfdAnimationBlendCamera); // float gfdAnimationBlendCamera(gfdAnimationCamera *, gfdAnimationCameraBase *, float *, float)
-INCLUDE_ASM(gfdKeyTrackEvaluateSet); // __n128 gfdKeyTrackEvaluateSet(unsigned int *out, struct gfdKeyTrack *track, float t)
-INCLUDE_ASM(gfdStateSrcCopyOnce); // void gfdStateSrcCopyOnce(gfdRandState *dst, struct gfdStateSrc *src)
-INCLUDE_ASM(gfdFlagVec3CopyIfSet); // _DWORD *gfdFlagVec3CopyIfSet(_DWORD *, gfdFlagVec3 *)
-INCLUDE_ASM(gfdFlagVec3Lerp); // float gfdFlagVec3Lerp(gfdAnimationLight *, float *, gfdAnimationLightKey *, float)
-INCLUDE_ASM(gfdAnimationBlendLight); // float gfdAnimationBlendLight(gfdAnimationLight *, float *, gfdAnimationLightKey *, float)
-INCLUDE_ASM(gfdKeyTrackMakeKeySeek); // __int64 gfdKeyTrackMakeKeySeek(_QWORD, gfdKeyList *, long double)
+INCLUDE_ASM(gfdKeyListInitialize);
+INCLUDE_ASM(gfdKeyListFinalize);
+INCLUDE_ASM(gfdKeyListStreamRead);
+INCLUDE_ASM(gfdKeyListStreamWrite);
+INCLUDE_ASM(gfdKeyNodeMakeKeySeek);
+INCLUDE_ASM(gfdAnimSampleMerge);
+INCLUDE_ASM(gfdAnimSampleCopy);
+INCLUDE_ASM(gfdBlendStateLerp);
+INCLUDE_ASM(gfdTransformSlerp);
+INCLUDE_ASM(gfdPosRotSlerp);
+INCLUDE_ASM(gfdFloatLerp);
+INCLUDE_ASM(gfdAnimationSlerpNode);
+INCLUDE_ASM(gfdAnimTrackEvaluate);
+INCLUDE_ASM(gfdAnimKeyBlockMerge);
+INCLUDE_ASM(gfdAnimKeyBlockCopy);
+INCLUDE_ASM(gfdFloatKeyBlockLerp);
+INCLUDE_ASM(gfdVec3Lerp);
+INCLUDE_ASM(gfdFadeRectLerp);
+INCLUDE_ASM(gfdFadeParamsLerp);
+INCLUDE_ASM(gfdAnimationBlendMaterial);
+INCLUDE_ASM(gfdKeyTrackEvaluate);
+INCLUDE_ASM(gfdFlagIntCopyOnce);
+INCLUDE_ASM(gfdFlagIntCopyIfSet);
+INCLUDE_ASM(gfdFlagFloatLerp);
+INCLUDE_ASM(gfdAnimationBlendShape);
+INCLUDE_ASM(gfdKeyTrackEvaluateEx);
+INCLUDE_ASM(gfdFlagPairSet);
+INCLUDE_ASM(gfdFlagValuesMerge);
+INCLUDE_ASM(gfdFlagFloatBlend);
+INCLUDE_ASM(gfdAnimationBlendCamera);
+INCLUDE_ASM(gfdKeyTrackEvaluateSet);
+INCLUDE_ASM(gfdStateSrcCopyOnce);
+INCLUDE_ASM(gfdFlagVec3CopyIfSet);
+INCLUDE_ASM(gfdFlagVec3Lerp);
+INCLUDE_ASM(gfdAnimationBlendLight);
+INCLUDE_ASM(gfdKeyTrackMakeKeySeek);

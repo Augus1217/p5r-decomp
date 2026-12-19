@@ -1,32 +1,32 @@
 #include "include_asm.h"
 #include "app/battle/btlSound.h"
 
-INCLUDE_ASM(btlSoundCheckPrepare); // __int64 btlSoundCheckPrepare(__int64, btlSoundPrepareHolder *)
-INCLUDE_ASM(btlSoundUpdate); // __int64 btlSoundUpdate(__int64, btlSoundUpdateParam *)
-INCLUDE_ASM(btlSkillSeLoad); // __int64 btlSkillSeLoad(__int64)
-INCLUDE_ASM(_ZN3btl7SkillSE8PreparedEj); // char btl::SkillSE::Prepared(unsigned int handle)
-INCLUDE_ASM(btlSoundAttachSkillSe); // appResrcUnit **btlSoundAttachSkillSe(int, btlSoundUnitPointer *)
-INCLUDE_ASM(_ZN3btl7SkillSE6DetachEjN3gfw12SmartPointerINS_4UnitEEE); // void btl::SkillSE::Detach(unsigned int handle, btlSoundEffectNode *)
-INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut1Ej); // __int64 btl::SkillSE::PlayCut1(__int64 a1, __int64 a2)
-INCLUDE_ASM(_ZN3btl7SkillSE8StopCut1Ej); // void btl::SkillSE::StopCut1(unsigned int handle)
-INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej); // char btl::SkillSE::IsPlayingCut1(unsigned int handle)
-INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut2EjN3gfw12SmartPointerINS_4UnitEEE); // void btl::SkillSE::PlayCut2(btl::Package *, int, btlSoundUnitPointer *)
-INCLUDE_ASM(btlSoundStopSkillSeCut2); // void btlSoundStopSkillSeCut2(int, btlSoundUnitPointer *)
-INCLUDE_ASM(btlSoundIsPlayingSkillSeCut2); // bool btlSoundIsPlayingSkillSeCut2(int, btlSoundUnitPointer *)
-INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut3EjN3gfw12SmartPointerINS_4UnitEEE); // void btl::SkillSE::PlayCut3(btl::Package *, int, btlSoundUnitPointer *)
-INCLUDE_ASM(btlSoundStopSkillSeCut3); // void btlSoundStopSkillSeCut3(int, btlSoundUnitPointer *)
-INCLUDE_ASM(btlSoundIsPlayingSkillSeCut3); // bool btlSoundIsPlayingSkillSeCut3(int, btlSoundUnitPointer *)
-INCLUDE_ASM(_ZN3btl7SkillSE7ReleaseEj); // void btl::SkillSE::Release(unsigned int handle)
-INCLUDE_ASM(_ZN3btl7SkillSE10InitializeEv); // void btl::SkillSE::Initialize()
-INCLUDE_ASM(_ZN3btl7SkillSE8FinalizeEv); // void btl::SkillSE::Finalize()
-INCLUDE_ASM(_ZN3btl11Alpha3Sound5SetupEv); // void btl::Alpha3Sound::Setup(btlAlpha3SoundState *)
-INCLUDE_ASM(_ZN3btl11Alpha3Sound8PreparedEv); // char btl::Alpha3Sound::Prepared()
-INCLUDE_ASM(_ZN3btl11Alpha3Sound7ReleaseEv); // void btl::Alpha3Sound::Release()
-INCLUDE_ASM(btlSoundGetTime); // __int64 btlSoundGetTime()
-INCLUDE_ASM(btlSoundPlayVoice); // void btlSoundPlayVoice(__int64)
-INCLUDE_ASM(btlSoundStop); // void btlSoundStop(float)
-INCLUDE_ASM(btlSoundEventBattleLoad); // __int64 btlSoundEventBattleLoad(__int64 a1)
-INCLUDE_ASM(btlSoundIsLoaded); // __int64 btlSoundIsLoaded()
-INCLUDE_ASM(btlSoundLoad); // __int64 btlSoundLoad()
-INCLUDE_ASM(btlSoundPlayCue); // void btlSoundPlayCue(__int64)
-INCLUDE_ASM(btlSoundRelease); // __int64 btlSoundRelease()
+INCLUDE_ASM(btlSoundCheckPrepare);
+INCLUDE_ASM(btlSoundUpdate);
+INCLUDE_ASM(btlSkillSeLoad);
+INCLUDE_ASM(_ZN3btl7SkillSE8PreparedEj);
+INCLUDE_ASM(btlSoundAttachSkillSe);
+INCLUDE_ASM(_ZN3btl7SkillSE6DetachEjN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut1Ej);
+INCLUDE_ASM(_ZN3btl7SkillSE8StopCut1Ej);
+INCLUDE_ASM(_ZN3btl7SkillSE13IsPlayingCut1Ej);
+INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut2EjN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(btlSoundStopSkillSeCut2);
+INCLUDE_ASM(btlSoundIsPlayingSkillSeCut2);
+INCLUDE_ASM(_ZN3btl7SkillSE8PlayCut3EjN3gfw12SmartPointerINS_4UnitEEE);
+INCLUDE_ASM(btlSoundStopSkillSeCut3);
+INCLUDE_ASM(btlSoundIsPlayingSkillSeCut3);
+INCLUDE_ASM(_ZN3btl7SkillSE7ReleaseEj);
+INCLUDE_ASM(_ZN3btl7SkillSE10InitializeEv);
+INCLUDE_ASM(_ZN3btl7SkillSE8FinalizeEv);
+INCLUDE_ASM(_ZN3btl11Alpha3Sound5SetupEv);
+INCLUDE_ASM(_ZN3btl11Alpha3Sound8PreparedEv);
+INCLUDE_ASM(_ZN3btl11Alpha3Sound7ReleaseEv);
+INCLUDE_ASM(btlSoundGetTime);
+INCLUDE_ASM(btlSoundPlayVoice);
+INCLUDE_ASM(btlSoundStop);
+INCLUDE_ASM(btlSoundEventBattleLoad);
+INCLUDE_ASM(btlSoundIsLoaded);
+INCLUDE_ASM(btlSoundLoad);
+INCLUDE_ASM(btlSoundPlayCue);
+INCLUDE_ASM(btlSoundRelease);

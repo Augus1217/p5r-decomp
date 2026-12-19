@@ -1,66 +1,66 @@
 #include "include_asm.h"
 #include "app/test/fclChallenge.h"
 
-INCLUDE_ASM(fclChallengeSelApplyBattleEnv); // void fclChallengeSelApplyBattleEnv()
-INCLUDE_ASM(cmbChallengeBattleDetachScene); // appResrcFieldMngObjs *cmbChallengeBattleDetachScene(appResrcFieldMngObjs *result, char a2)
-INCLUDE_ASM(_ZN23gameImageViewerListenerD1Ev); // void gameImageViewerListener::~gameImageViewerListener(gameImageViewerListener *this)
-INCLUDE_ASM(fldHelpBindingsRelease); // unsigned int *fldHelpBindingsRelease(gameImageViewerListenerData *)
-INCLUDE_ASM(_ZN23gameImageViewerListenerD0Ev); // __int64 gameImageViewerListener::~gameImageViewerListener(gameImageViewerListener *)
-INCLUDE_ASM(fclChallengeSelCopyBindings); // unsigned int *fclChallengeSelCopyBindings(fclChallengeSelBindingList *, fclChallengeSelBindingSource *)
-INCLUDE_ASM(fclChallengeSelSetInputMode); // void fclChallengeSelSetInputMode(unsigned int *, unsigned int)
-INCLUDE_ASM(fclChallengeSelBindLevelInput); // unsigned int *fclChallengeSelBindLevelInput(fclChallengeSelInputWork *)
-INCLUDE_ASM(fldHelpKeyBindingsCreate); // __int64 fldHelpKeyBindingsCreate(void *a1, __int64 a2)
-INCLUDE_ASM(fldHelpArrowBindingsCreate); // unsigned int *fldHelpArrowBindingsCreate(fclChallengeSelInputWork *)
-INCLUDE_ASM(fldHelpSelectViewCreate); // __int64 fldHelpSelectViewCreate(fclChallengeSelInputWork *)
-INCLUDE_ASM(fclChallengeSelCreate); // void fclChallengeSelCreate()
-INCLUDE_ASM(fclChallengeSelUpdate); // __int64 fclChallengeSelUpdate(gfdTask *a1, float a2)
-INCLUDE_ASM(cmpPanelSearchTaskFinish); // _UNKNOWN **cmpPanelSearchTaskFinish(gfdTask *)
-INCLUDE_ASM(cmbChallengeBattleMenuClose); // __int64 cmbChallengeBattleMenuClose()
-INCLUDE_ASM(testMenuShutdown); // gfdTask *testMenuShutdown(cmbChallengeBattleMenuBody *, char)
-INCLUDE_ASM(fclScript_CALL_CHALLENGE_BTL_SEL); // __int64 fclScript_CALL_CHALLENGE_BTL_SEL()
-INCLUDE_ASM(_ZN23gameImageViewerListener7GetTypeEv); // __int64 gameImageViewerListener::GetType(gameImageViewerListener *this)
-INCLUDE_ASM(cmbChallengeBattleRelease); // void cmbChallengeBattleRelease(appResrcFieldMngObjs *a1)
-INCLUDE_ASM(fclChallengeSelSetState); // void fclChallengeSelSetState(fclChallengeSelWork *, __int16)
-INCLUDE_ASM(cmbChallengeBattleDrawBackground); // __int64 cmbChallengeBattleDrawBackground(__int64, cmbChallengeBattleDrawState *)
-INCLUDE_ASM(fclChallengeSelDraw); // __int64 fclChallengeSelDraw(__int64, fclChallengeSelState *)
-INCLUDE_ASM(cmbChallengeBattleDrawFinish); // void cmbChallengeBattleDrawFinish(__int64, cmbChallengeBattleFinishState *)
-INCLUDE_ASM(fclChallengeSelAttachMesh); // void fclChallengeSelAttachMesh(gfdAnimController *, fclChallengeSelMeshSet *, char *, unsigned __int16)
-INCLUDE_ASM(fclChallengeSelHideGeometry); // __int64 fclChallengeSelHideGeometry(void *a1)
-INCLUDE_ASM(fclChallengeSelShowHeader); // utlListNodeWork_s *fclChallengeSelShowHeader(fclChallengeSelWork *, char)
-INCLUDE_ASM(fclChallengeSelShowTabPanel); // void fclChallengeSelShowTabPanel(fclChallengeSelWork *, char)
-INCLUDE_ASM(fclChallengeSelShowPanelFade); // void fclChallengeSelShowPanelFade(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclChallengeSelShowPanelSlide); // void fclChallengeSelShowPanelSlide(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclChallengeSelHideHeader); // utlListNodeWork_s *fclChallengeSelHideHeader(fclChallengeSelWork *)
-INCLUDE_ASM(fclChallengeSelHidePanelSlide); // void fclChallengeSelHidePanelSlide(__int64 a1)
-INCLUDE_ASM(fclChallengeSelHidePanelFade); // void fclChallengeSelHidePanelFade(__int64 a1)
-INCLUDE_ASM(fclChallengeSelHidePanelAlpha); // void fclChallengeSelHidePanelAlpha(__int64 a1)
-INCLUDE_ASM(fclChallengeSelHideStampList); // utlListNodeWork_s *fclChallengeSelHideStampList(fclChallengeSelWork *, __int16)
-INCLUDE_ASM(fclChallengeSelHideAwardPanels); // void fclChallengeSelHideAwardPanels(fclChallengeSelWork *, __int64)
-INCLUDE_ASM(fclChallengeSelHideRecordPanels); // utlListNodeWork_s *fclChallengeSelHideRecordPanels(fclChallengeSelWork *, __int16)
-INCLUDE_ASM(fclChallengeSelSetRankAnim); // __int64 fclChallengeSelSetRankAnim(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclChallengeSelShowRecordPanels); // utlListNodeWork_s *fclChallengeSelShowRecordPanels(void *, __int16)
-INCLUDE_ASM(fclChallengeSelShowHelpPanel); // void fclChallengeSelShowHelpPanel(fclChallengeSelWork *)
-INCLUDE_ASM(fclChallengeSelSetStampRot); // void fclChallengeSelSetStampRot(__int64 a1)
-INCLUDE_ASM(fclChallengeSelSetPageArrows); // utlListNodeWork_s *fclChallengeSelSetPageArrows(fclChallengeSelWork *, unsigned __int16)
-INCLUDE_ASM(fclChallengeSelShowAwardPanels); // utlListNodeWork_s *fclChallengeSelShowAwardPanels(fclChallengeSelWork *, unsigned __int16)
-INCLUDE_ASM(fclChallengeSelSetArrowFlip); // utlListNodeWork_s *fclChallengeSelSetArrowFlip(fclChallengeSelWork *, char)
-INCLUDE_ASM(fclChallengeSelFadeInPanel); // __int64 fclChallengeSelFadeInPanel(__int64 a1)
-INCLUDE_ASM(fclChallengeSelFadeOutPanel); // __int64 fclChallengeSelFadeOutPanel(__int64 a1)
-INCLUDE_ASM(khModelSelectAnimGetDuration); // float khModelSelectAnimGetDuration(fclChallengeSelWork *, unsigned __int16)
-INCLUDE_ASM(fclChallengeSelInitStampAnim); // __int64 fclChallengeSelInitStampAnim(__int64 a1)
-INCLUDE_ASM(fclChallengeSelInitTitleAnim); // utlListNodeWork_s *fclChallengeSelInitTitleAnim(fclChallengeSelWork *)
-INCLUDE_ASM(fclChallengeSelSetListAnim); // void fclChallengeSelSetListAnim(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(cmpUiAnimItemSetSelected); // __int64 cmpUiAnimItemSetSelected(__int64 a1, __int64 a2)
-INCLUDE_ASM(cmpUiAnimGroupFadeOut); // utlListNodeWork_s *cmpUiAnimGroupFadeOut(cmpUiAnimObjectState **a1)
-INCLUDE_ASM(khSetRandomOffsets); // void khSetRandomOffsets(fclChallengeSelParticleWork *)
-INCLUDE_ASM(fclChallengeSelChangeSelection); // __int64 fclChallengeSelChangeSelection(fclChallengeSelWork *, unsigned __int16, unsigned int)
-INCLUDE_ASM(fclChallengeSelCheckPageInput); // __int64 fclChallengeSelCheckPageInput(fclChallengeSelWork *, __int16)
-INCLUDE_ASM(gfdSceneSyncCameraNode); // void gfdSceneSyncCameraNode(gfdSceneSyncCameraContext *)
-INCLUDE_ASM(fldAnimalNodeSyncTransform); // void fldAnimalNodeSyncTransform(gfdMesh *, fldUnitAnimalNode *)
-INCLUDE_ASM(fclChallengeSelSetFlickerAnim); // __int64 fclChallengeSelSetFlickerAnim(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclChallengeSelSetScatterAnim); // __int64 fclChallengeSelSetScatterAnim(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclChallengeSelShowCursorEntry); // void fclChallengeSelShowCursorEntry(fclChallengeSelDrawWork *, float a2, float a3)
-INCLUDE_ASM(fclChallengeSelDrawRecordRow); // void fclChallengeSelDrawRecordRow(fclChallengeSelDrawWork *, _DWORD *, long double)
-INCLUDE_ASM(cmpPanelSearchObjDrawBlend); // void cmpPanelSearchObjDrawBlend(void *, float, float, float, float)
-INCLUDE_ASM(_ZN7fclDataD1Ev); // unsigned int *fclData::~fclData(fclData *this)
-INCLUDE_ASM(_ZN12gameWorkItem7ReleaseEv); // unsigned int *gameWorkItem::Release(fclData *this)
+INCLUDE_ASM(fclChallengeSelApplyBattleEnv);
+INCLUDE_ASM(cmbChallengeBattleDetachScene);
+INCLUDE_ASM(_ZN23gameImageViewerListenerD1Ev);
+INCLUDE_ASM(fldHelpBindingsRelease);
+INCLUDE_ASM(_ZN23gameImageViewerListenerD0Ev);
+INCLUDE_ASM(fclChallengeSelCopyBindings);
+INCLUDE_ASM(fclChallengeSelSetInputMode);
+INCLUDE_ASM(fclChallengeSelBindLevelInput);
+INCLUDE_ASM(fldHelpKeyBindingsCreate);
+INCLUDE_ASM(fldHelpArrowBindingsCreate);
+INCLUDE_ASM(fldHelpSelectViewCreate);
+INCLUDE_ASM(fclChallengeSelCreate);
+INCLUDE_ASM(fclChallengeSelUpdate);
+INCLUDE_ASM(cmpPanelSearchTaskFinish);
+INCLUDE_ASM(cmbChallengeBattleMenuClose);
+INCLUDE_ASM(testMenuShutdown);
+INCLUDE_ASM(fclScript_CALL_CHALLENGE_BTL_SEL);
+INCLUDE_ASM(_ZN23gameImageViewerListener7GetTypeEv);
+INCLUDE_ASM(cmbChallengeBattleRelease);
+INCLUDE_ASM(fclChallengeSelSetState);
+INCLUDE_ASM(cmbChallengeBattleDrawBackground);
+INCLUDE_ASM(fclChallengeSelDraw);
+INCLUDE_ASM(cmbChallengeBattleDrawFinish);
+INCLUDE_ASM(fclChallengeSelAttachMesh);
+INCLUDE_ASM(fclChallengeSelHideGeometry);
+INCLUDE_ASM(fclChallengeSelShowHeader);
+INCLUDE_ASM(fclChallengeSelShowTabPanel);
+INCLUDE_ASM(fclChallengeSelShowPanelFade);
+INCLUDE_ASM(fclChallengeSelShowPanelSlide);
+INCLUDE_ASM(fclChallengeSelHideHeader);
+INCLUDE_ASM(fclChallengeSelHidePanelSlide);
+INCLUDE_ASM(fclChallengeSelHidePanelFade);
+INCLUDE_ASM(fclChallengeSelHidePanelAlpha);
+INCLUDE_ASM(fclChallengeSelHideStampList);
+INCLUDE_ASM(fclChallengeSelHideAwardPanels);
+INCLUDE_ASM(fclChallengeSelHideRecordPanels);
+INCLUDE_ASM(fclChallengeSelSetRankAnim);
+INCLUDE_ASM(fclChallengeSelShowRecordPanels);
+INCLUDE_ASM(fclChallengeSelShowHelpPanel);
+INCLUDE_ASM(fclChallengeSelSetStampRot);
+INCLUDE_ASM(fclChallengeSelSetPageArrows);
+INCLUDE_ASM(fclChallengeSelShowAwardPanels);
+INCLUDE_ASM(fclChallengeSelSetArrowFlip);
+INCLUDE_ASM(fclChallengeSelFadeInPanel);
+INCLUDE_ASM(fclChallengeSelFadeOutPanel);
+INCLUDE_ASM(khModelSelectAnimGetDuration);
+INCLUDE_ASM(fclChallengeSelInitStampAnim);
+INCLUDE_ASM(fclChallengeSelInitTitleAnim);
+INCLUDE_ASM(fclChallengeSelSetListAnim);
+INCLUDE_ASM(cmpUiAnimItemSetSelected);
+INCLUDE_ASM(cmpUiAnimGroupFadeOut);
+INCLUDE_ASM(khSetRandomOffsets);
+INCLUDE_ASM(fclChallengeSelChangeSelection);
+INCLUDE_ASM(fclChallengeSelCheckPageInput);
+INCLUDE_ASM(gfdSceneSyncCameraNode);
+INCLUDE_ASM(fldAnimalNodeSyncTransform);
+INCLUDE_ASM(fclChallengeSelSetFlickerAnim);
+INCLUDE_ASM(fclChallengeSelSetScatterAnim);
+INCLUDE_ASM(fclChallengeSelShowCursorEntry);
+INCLUDE_ASM(fclChallengeSelDrawRecordRow);
+INCLUDE_ASM(cmpPanelSearchObjDrawBlend);
+INCLUDE_ASM(_ZN7fclDataD1Ev);
+INCLUDE_ASM(_ZN12gameWorkItem7ReleaseEv);

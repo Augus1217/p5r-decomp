@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/field/fldSpd.h"
 
-INCLUDE_ASM(fldSpdSetCallback); // void fldSpdSetCallback(fldSpdPlayerCallbacks *, __int64, __int64, __int64, __int64, __int64)
-INCLUDE_ASM(fldWorkSetLink); // __int64 fldWorkSetLink(fldWork *, __int64)
-INCLUDE_ASM(fldSpdSetFlag10); // void fldSpdSetFlag10(fldSpdPlayerFlag *)
-INCLUDE_ASM(fldSpdSetFlag20); // void fldSpdSetFlag20(fldSpdPlayerFlag *)
-INCLUDE_ASM(fldSpdLoadUpdate); // __int64 fldSpdLoadUpdate(void *)
-INCLUDE_ASM(fldSpdInitObject); // float fldSpdInitObject(fldSpdPlayerSetup *, fldSpdObjectInit *)
-INCLUDE_ASM(fldSpdStartAll); // void fldSpdStartAll(fldSpdPlayerBody *, int, int)
-INCLUDE_ASM(padResetTargetTaskID); // void padResetTargetTaskID(gfdTask *TaskID)
-INCLUDE_ASM(fldSpdRequestStart); // __int64 fldSpdRequestStart(fldSpdPlayerState *)
-INCLUDE_ASM(fldObjIsMultiple); // bool fldObjIsMultiple(fldCtx *)
-INCLUDE_ASM(fldSpdUpdate); // void fldSpdUpdate(fldSpdPlayerBody *, float)
-INCLUDE_ASM(fldSpdLinkObject); // void fldSpdLinkObject(fldSpdPlayerBody *, fldSpdObject *, float *, fldSpdParentLink *)
-INCLUDE_ASM(fldSpdUpdateList); // void fldSpdUpdateList(fldSpdPlayerBody *, float)
-INCLUDE_ASM(fldObjDrawChildren); // void fldObjDrawChildren(fldCtx *ctx, fldObj *)
-INCLUDE_ASM(fldObjDraw); // void fldObjDraw(fldCtx *, fldObj *, char)
-INCLUDE_ASM(fldDrawLayers); // void fldDrawLayers(fldCtx *)
-INCLUDE_ASM(fldSpdStartObject); // void fldSpdStartObject(fldSpdPlayerBody *, fldSpdObject *, unsigned int, int)
-INCLUDE_ASM(fldSpdCheckDone); // __int64 fldSpdCheckDone(fldSpdPlayerDone *)
-INCLUDE_ASM(fldSpdCheckBusy); // bool fldSpdCheckBusy(fldSpdPlayerBusy *)
-INCLUDE_ASM(fldSpdEndAllAnim); // void fldSpdEndAllAnim(fldSpdPlayerBody *)
-INCLUDE_ASM(fldSpdEndObjectAnim); // void fldSpdEndObjectAnim(fldSpdPlayerBody *, fldSpdObject *)
+INCLUDE_ASM(fldSpdSetCallback);
+INCLUDE_ASM(fldWorkSetLink);
+INCLUDE_ASM(fldSpdSetFlag10);
+INCLUDE_ASM(fldSpdSetFlag20);
+INCLUDE_ASM(fldSpdLoadUpdate);
+INCLUDE_ASM(fldSpdInitObject);
+INCLUDE_ASM(fldSpdStartAll);
+INCLUDE_ASM(padResetTargetTaskID);
+INCLUDE_ASM(fldSpdRequestStart);
+INCLUDE_ASM(fldObjIsMultiple);
+INCLUDE_ASM(fldSpdUpdate);
+INCLUDE_ASM(fldSpdLinkObject);
+INCLUDE_ASM(fldSpdUpdateList);
+INCLUDE_ASM(fldObjDrawChildren);
+INCLUDE_ASM(fldObjDraw);
+INCLUDE_ASM(fldDrawLayers);
+INCLUDE_ASM(fldSpdStartObject);
+INCLUDE_ASM(fldSpdCheckDone);
+INCLUDE_ASM(fldSpdCheckBusy);
+INCLUDE_ASM(fldSpdEndAllAnim);
+INCLUDE_ASM(fldSpdEndObjectAnim);

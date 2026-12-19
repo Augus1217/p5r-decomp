@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/nex/MatchmakeSessionSearchCriteria.h"
 
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteriaC1Ev); // void nn::nex::MatchmakeSessionSearchCriteria::MatchmakeSessionSearchCriteria(nn::nex::MatchmakeSessionSearchCriteria *)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria5ResetEv); // _QWORD nn::nex::MatchmakeSessionSearchCriteria::Reset(nn::nex::MatchmakeSessionSearchCriteria *this)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria11SetGameModeEj); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetGameMode(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria22SetMatchmakeSystemTypeENS0_19MatchmakeSystemTypeE); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetMatchmakeSystemType(nn::nex::MatchmakeSessionSearchCriteria *this, nn::nex::MatchmakeSystemType)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetMinParticipantsEt); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetMinParticipants(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria27SetMinParticipantsWithRangeEtt); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetMinParticipantsWithRange(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetMaxParticipantsEt); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetMaxParticipants(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria27SetMaxParticipantsWithRangeEtt); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetMaxParticipantsWithRange(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned __int16, unsigned __int16)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria12SetAttributeEjj); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetAttribute(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria12SetAttributeEjRKNS0_7qVectorIjEE); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetAttribute(nn::nex::MatchmakeSessionSearchCriteria *, unsigned int, void *)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria21SetAttributeWithRangeEjjj); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetAttributeWithRange(nn::nex::MatchmakeSessionSearchCriteria *this, unsigned int, unsigned int, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria16SetExcludeLockedEb); // void nn::nex::MatchmakeSessionSearchCriteria::SetExcludeLocked(nn::nex::MatchmakeSessionSearchCriteria *, bool)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria13SetVacantOnlyEb); // void nn::nex::MatchmakeSessionSearchCriteria::SetVacantOnly(nn::nex::MatchmakeSessionSearchCriteria *, bool)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria20SetExcludeNonHostPidEb); // void nn::nex::MatchmakeSessionSearchCriteria::SetExcludeNonHostPid(nn::nex::MatchmakeSessionSearchCriteria *, bool)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria25SetExcludeUserPasswordSetEb); // void nn::nex::MatchmakeSessionSearchCriteria::SetExcludeUserPasswordSet(nn::nex::MatchmakeSessionSearchCriteria *, bool)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetSelectionMethodENS0_24MatchmakeSelectionMethodE); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetSelectionMethod(nn::nex::MatchmakeSessionSearchCriteria *this, nn::nex::MatchmakeSelectionMethod)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetSelectionMethodENS0_24MatchmakeSelectionMethodERKNS0_14MatchmakeParamE); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetSelectionMethod(nn::nex::MatchmakeSessionSearchCriteria *this, nn::nex::MatchmakeSelectionMethod, nn::nex::MatchmakeParam *)
-INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria11SetCodewordERKNS0_6StringE); // __int64 nn::nex::MatchmakeSessionSearchCriteria::SetCodeword(nn::nex::MatchmakeSessionSearchCriteria *, nn::nex::String *)
-INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex6StringENS2_12MemAllocatorIS3_EEE6assignEmRKS3_); // __int64 std::__1::vector<nn::nex::String, nn::nex::MemAllocator<nn::nex::String>>::assign(std::__1::vector *this, unsigned __int64, nn::nex::String *)
-INCLUDE_ASM(_ZN2nn3nex35_DDL_MatchmakeSessionSearchCriteriaaSERKS1_); // void nn::nex::_DDL_MatchmakeSessionSearchCriteria::operator=(nn::nex::_DDL_MatchmakeSessionSearchCriteria *, nn::nex::_DDL_MatchmakeSessionSearchCriteria *)
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteriaC1Ev);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria5ResetEv);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria11SetGameModeEj);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria22SetMatchmakeSystemTypeENS0_19MatchmakeSystemTypeE);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetMinParticipantsEt);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria27SetMinParticipantsWithRangeEtt);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetMaxParticipantsEt);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria27SetMaxParticipantsWithRangeEtt);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria12SetAttributeEjj);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria12SetAttributeEjRKNS0_7qVectorIjEE);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria21SetAttributeWithRangeEjjj);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria16SetExcludeLockedEb);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria13SetVacantOnlyEb);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria20SetExcludeNonHostPidEb);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria25SetExcludeUserPasswordSetEb);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetSelectionMethodENS0_24MatchmakeSelectionMethodE);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria18SetSelectionMethodENS0_24MatchmakeSelectionMethodERKNS0_14MatchmakeParamE);
+INCLUDE_ASM(_ZN2nn3nex30MatchmakeSessionSearchCriteria11SetCodewordERKNS0_6StringE);
+INCLUDE_ASM(_ZNSt3__16vectorIN2nn3nex6StringENS2_12MemAllocatorIS3_EEE6assignEmRKS3_);
+INCLUDE_ASM(_ZN2nn3nex35_DDL_MatchmakeSessionSearchCriteriaaSERKS1_);

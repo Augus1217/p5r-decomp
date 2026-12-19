@@ -1,39 +1,39 @@
 #include "include_asm.h"
 #include "app/event/evtCutIn.h"
 
-INCLUDE_ASM(evtCutInDrawScreenTexture); // void evtCutInDrawScreenTexture(long double, double, double, double, double, long double, __int64, evtCutInScreenTextureArg *)
-INCLUDE_ASM(evtCutInSetCurrentCutInID); // void evtCutInSetCurrentCutInID(unsigned int id)
-INCLUDE_ASM(evtCutInStart); // evtCutIn_s *evtCutInStart(int Flag, evtCutInParam_t *pParam)
-INCLUDE_ASM(SearchCutInTaskID); // gfdTask *SearchCutInTaskID(unsigned int CutInID, int FrameID, int Index)
-INCLUDE_ASM(evtCutInStop); // void evtCutInStop(int FrameID, int Mode)
-INCLUDE_ASM(evtCutInStopMasked); // void evtCutInStopMasked(__int64 mask, __int64 flags)
-INCLUDE_ASM(evtCutInRequestEndAll); // void evtCutInRequestEndAll()
-INCLUDE_ASM(evtCutInIsAllIdle); // __int64 evtCutInIsAllIdle()
-INCLUDE_ASM(evtCutInCheckEnd); // char evtCutInCheckEnd()
-INCLUDE_ASM(evtCutInSetScaleType); // void evtCutInSetScaleType(int FrameID, int ScaleType)
-INCLUDE_ASM(evtCutInLipStart); // void evtCutInLipStart(int FrameID, int Flag)
-INCLUDE_ASM(evtCutInLipStop); // void evtCutInLipStop(int FrameID, int Flag)
-INCLUDE_ASM(evtCutInLipStopAll); // void evtCutInLipStopAll()
-INCLUDE_ASM(evtCutInRequestEPL); // void evtCutInRequestEPL(int FrameID, int ReqNo, int Mode)
-INCLUDE_ASM(evtCutInHasTask); // __int64 evtCutInHasTask(__int64 cutInId)
-INCLUDE_ASM(evtCutInIsBusy); // __int64 evtCutInIsBusy()
-INCLUDE_ASM(cmmCommand_CUTIN_START); // __int64 cmmCommand_CUTIN_START()
-INCLUDE_ASM(evtCutInRequest); // __int64 evtCutInRequest(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9)
-INCLUDE_ASM(cmmCommand_CUTIN_START2); // __int64 cmmCommand_CUTIN_START2()
-INCLUDE_ASM(cmmCommand_CUTIN_START3); // __int64 cmmCommand_CUTIN_START3()
-INCLUDE_ASM(cmmCommand_CUTIN_START4); // __int64 cmmCommand_CUTIN_START4()
-INCLUDE_ASM(scrCommand_EVT_CUTIN_STOP); // int scrCommand_EVT_CUTIN_STOP()
-INCLUDE_ASM(evtCutInNormalizeType); // __int64 evtCutInNormalizeType(__int64 type)
-INCLUDE_ASM(evtCutInResetRate); // void evtCutInResetRate()
-INCLUDE_ASM(evtCutInTask); // __int64 evtCutInTask(gfdTask *id, float deltaTime)
-INCLUDE_ASM(evtCutInShutdown); // void evtCutInShutdown(gfdTask *id)
-INCLUDE_ASM(SearchTableDataFromFrameID); // __int64 SearchTableDataFromFrameID(evtCutInTableKey *, __int64 a2)
-INCLUDE_ASM(MeshInit); // void MeshInit(void *a1, __int64 a2, __int64 a3, __int64 a4)
-INCLUDE_ASM(MeshSyncCallback); // void MeshSyncCallback(gfdMesh *pMesh, void *pUserData)
-INCLUDE_ASM(evtCutInDraw); // void evtCutInDraw(__int64, evtCutInDrawWork *)
-INCLUDE_ASM(evtCutInClearDepth); // void evtCutInClearDepth(unsigned int color, float depth)
-INCLUDE_ASM(FaceDraw); // void FaceDraw(evtCutInFaceCell *, evtCutInFaceWork *, __int64 a3, __int64 a4, float a5, float a6, float a7)
-INCLUDE_ASM(DrawPrimSprite2D); // void DrawPrimSprite2D(float X, float Y, float Z, float CX, float CY, float Scale, float Angle, unsigned int RGBA, gfdTexture *pTex, gfdRect *pUV, unsigned int Prio)
-INCLUDE_ASM(evtCutInClearDepthFar); // __int64 evtCutInClearDepthFar()
-INCLUDE_ASM(evtCutInAnimUpdate); // void evtCutInAnimUpdate(evtCutInAnimMeshState *, evtCutInAnimMesh *)
-INCLUDE_ASM(evtCutInCheckSkip); // __int64 evtCutInCheckSkip(evtCutInSkipWork *)
+INCLUDE_ASM(evtCutInDrawScreenTexture);
+INCLUDE_ASM(evtCutInSetCurrentCutInID);
+INCLUDE_ASM(evtCutInStart);
+INCLUDE_ASM(SearchCutInTaskID);
+INCLUDE_ASM(evtCutInStop);
+INCLUDE_ASM(evtCutInStopMasked);
+INCLUDE_ASM(evtCutInRequestEndAll);
+INCLUDE_ASM(evtCutInIsAllIdle);
+INCLUDE_ASM(evtCutInCheckEnd);
+INCLUDE_ASM(evtCutInSetScaleType);
+INCLUDE_ASM(evtCutInLipStart);
+INCLUDE_ASM(evtCutInLipStop);
+INCLUDE_ASM(evtCutInLipStopAll);
+INCLUDE_ASM(evtCutInRequestEPL);
+INCLUDE_ASM(evtCutInHasTask);
+INCLUDE_ASM(evtCutInIsBusy);
+INCLUDE_ASM(cmmCommand_CUTIN_START);
+INCLUDE_ASM(evtCutInRequest);
+INCLUDE_ASM(cmmCommand_CUTIN_START2);
+INCLUDE_ASM(cmmCommand_CUTIN_START3);
+INCLUDE_ASM(cmmCommand_CUTIN_START4);
+INCLUDE_ASM(scrCommand_EVT_CUTIN_STOP);
+INCLUDE_ASM(evtCutInNormalizeType);
+INCLUDE_ASM(evtCutInResetRate);
+INCLUDE_ASM(evtCutInTask);
+INCLUDE_ASM(evtCutInShutdown);
+INCLUDE_ASM(SearchTableDataFromFrameID);
+INCLUDE_ASM(MeshInit);
+INCLUDE_ASM(MeshSyncCallback);
+INCLUDE_ASM(evtCutInDraw);
+INCLUDE_ASM(evtCutInClearDepth);
+INCLUDE_ASM(FaceDraw);
+INCLUDE_ASM(DrawPrimSprite2D);
+INCLUDE_ASM(evtCutInClearDepthFar);
+INCLUDE_ASM(evtCutInAnimUpdate);
+INCLUDE_ASM(evtCutInCheckSkip);

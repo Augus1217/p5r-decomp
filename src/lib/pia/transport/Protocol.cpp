@@ -1,23 +1,23 @@
 #include "include_asm.h"
 #include "lib/pia/transport/Protocol.h"
 
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol8GetStateEv); // __int64 nn::pia::transport::Protocol::GetState(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolC1Ev_0); // void _ZN2nn3pia9transport8ProtocolC1Ev_0(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolD1Ev); // void nn::pia::transport::Protocol::~Protocol(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolD0Ev); // void nn::pia::transport::Protocol::~Protocol(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol13SetProtocolIdENS1_10ProtocolIdE); // __int64 nn::pia::transport::Protocol::SetProtocolId(nn::pia::transport::Protocol *this, nn::pia::transport::ProtocolId *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol7StartupEv); // nn::pia::Result nn::pia::transport::Protocol::Startup(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol23ResetStationAddressFlagEm); // __int64 nn::pia::transport::Protocol::ResetStationAddressFlag(unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol25StartupWithStationAddressEPh); // nn::pia::Result nn::pia::transport::Protocol::StartupWithStationAddress(__int64, unsigned __int8 *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol25CleanupWithStationAddressEv); // void nn::pia::transport::Protocol::CleanupWithStationAddress(nn::pia::transport::Protocol *)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol3NopEv); // void nn::pia::transport::Protocol::Nop()
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12SetEventDataEml); // __int64 nn::pia::transport::Protocol::SetEventData(unsigned __int64, __int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12GetStationIdEv); // __int64 nn::pia::transport::Protocol::GetStationId(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12GetSessionIdEv); // unsigned int nn::pia::transport::Protocol::GetSessionId(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetStationIndexEv); // unsigned __int8 nn::pia::transport::Protocol::GetStationIndex(nn::pia::transport::Protocol *this)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetPacketSenderEv); // __int64 nn::pia::transport::Protocol::GetPacketSender(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetPacketWriterEl); // __int64 nn::pia::transport::Protocol::SetPacketWriter(nn::pia::transport::Protocol *this, __int64 a2)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetPacketStreamEv); // __int64 nn::pia::transport::Protocol::GetPacketStream(__int64)
-INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetPacketReaderEl); // __int64 nn::pia::transport::Protocol::SetPacketReader(nn::pia::transport::Protocol *this, __int64 a2)
-INCLUDE_ASM(_ZNK2nn3pia9transport8Protocol13GetProtocolIdEv); // __int64 nn::pia::transport::Protocol::GetProtocolId(nn::pia::transport::Protocol *)
-INCLUDE_ASM(_ZNK2nn3pia9transport8Protocol5TraceEm); // void nn::pia::transport::Protocol::Trace(nn::pia::transport::Protocol *, unsigned __int64)
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol8GetStateEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolC1Ev_0);
+INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolD1Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport8ProtocolD0Ev);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol13SetProtocolIdENS1_10ProtocolIdE);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol7StartupEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol23ResetStationAddressFlagEm);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol25StartupWithStationAddressEPh);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol25CleanupWithStationAddressEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol3NopEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12SetEventDataEml);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12GetStationIdEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol12GetSessionIdEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetStationIndexEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetPacketSenderEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetPacketWriterEl);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15GetPacketStreamEv);
+INCLUDE_ASM(_ZN2nn3pia9transport8Protocol15SetPacketReaderEl);
+INCLUDE_ASM(_ZNK2nn3pia9transport8Protocol13GetProtocolIdEv);
+INCLUDE_ASM(_ZNK2nn3pia9transport8Protocol5TraceEm);

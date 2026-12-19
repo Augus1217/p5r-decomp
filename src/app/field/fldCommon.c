@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/field/fldCommon.h"
 
-INCLUDE_ASM(fldCmnFTDSetup); // appResrcCullChunk *fldCmnFTDSetup(void *a1, __int64 a2)
-INCLUDE_ASM(fldCmnInitRead); // gfdTask *fldCmnInitRead(gfdTask *parent)
-INCLUDE_ASM(fldCmnInitReadUpdate); // void *fldCmnInitReadUpdate(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fldCmnInitReadShutdown); // void fldCmnInitReadShutdown(gfdTask *id)
-INCLUDE_ASM(fldCmnDataFree); // void fldCmnDataFree()
-INCLUDE_ASM(fldCmnGetTable); // sub_A987C0_ret_t *fldCmnGetTable(__int64 a1)
-INCLUDE_ASM(fldCmnGetInfo); // fldCmnInfo *fldCmnGetInfo()
-INCLUDE_ASM(fldCmnGetParam); // fldCmnParam *fldCmnGetParam()
-INCLUDE_ASM(fldCmnGetRestItemTable); // sub_A98820_ret_t *fldCmnGetRestItemTable()
-INCLUDE_ASM(fldCmnGetEntryList); // __int64 fldCmnGetEntryList()
-INCLUDE_ASM(fldCmnGetFlagList); // __int64 fldCmnGetFlagList()
-INCLUDE_ASM(fldCmnGetRateTable); // fldEmyMiscRangeTable_t *fldCmnGetRateTable()
-INCLUDE_ASM(fldCmnGetEntryData); // void *fldCmnGetEntryData()
-INCLUDE_ASM(fldCmnGetAlertGauge); // fldLocalAlertParam *fldCmnGetAlertGauge()
-INCLUDE_ASM(fldCmnGetDngPack); // fldCmnGetDngPack_ret_t *fldCmnGetDngPack(unsigned __int16 major, unsigned __int16 minor)
-INCLUDE_ASM(fldCmnGetTBoxFlag); // unsigned int fldCmnGetTBoxFlag(unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index)
-INCLUDE_ASM(fldCmnGetTBoxNo); // int fldCmnGetTBoxNo(unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index, unsigned __int16 no)
-INCLUDE_ASM(fldCmnGetTBoxType); // unsigned __int8 fldCmnGetTBoxType(unsigned __int16 major, unsigned __int16 minor, unsigned __int16 index)
-INCLUDE_ASM(fldDataGetFieldInfo); // fldFieldInfo *fldDataGetFieldInfo(__int64)
-INCLUDE_ASM(fldGetSchObjTable); // void *fldGetSchObjTable()
-INCLUDE_ASM(fldTBoxItemSlotGetEntry); // __int64 fldTBoxItemSlotGetEntry(__int64 a1)
-INCLUDE_ASM(fldNpcRefGetRandomEntry); // __int64 fldNpcRefGetRandomEntry()
-INCLUDE_ASM(fldTBoxItemDefGetEntry); // __int64 fldTBoxItemDefGetEntry(__int64 a1)
-INCLUDE_ASM(fldGetEnemyLayoutTable); // void *fldGetEnemyLayoutTable()
+INCLUDE_ASM(fldCmnFTDSetup);
+INCLUDE_ASM(fldCmnInitRead);
+INCLUDE_ASM(fldCmnInitReadUpdate);
+INCLUDE_ASM(fldCmnInitReadShutdown);
+INCLUDE_ASM(fldCmnDataFree);
+INCLUDE_ASM(fldCmnGetTable);
+INCLUDE_ASM(fldCmnGetInfo);
+INCLUDE_ASM(fldCmnGetParam);
+INCLUDE_ASM(fldCmnGetRestItemTable);
+INCLUDE_ASM(fldCmnGetEntryList);
+INCLUDE_ASM(fldCmnGetFlagList);
+INCLUDE_ASM(fldCmnGetRateTable);
+INCLUDE_ASM(fldCmnGetEntryData);
+INCLUDE_ASM(fldCmnGetAlertGauge);
+INCLUDE_ASM(fldCmnGetDngPack);
+INCLUDE_ASM(fldCmnGetTBoxFlag);
+INCLUDE_ASM(fldCmnGetTBoxNo);
+INCLUDE_ASM(fldCmnGetTBoxType);
+INCLUDE_ASM(fldDataGetFieldInfo);
+INCLUDE_ASM(fldGetSchObjTable);
+INCLUDE_ASM(fldTBoxItemSlotGetEntry);
+INCLUDE_ASM(fldNpcRefGetRandomEntry);
+INCLUDE_ASM(fldTBoxItemDefGetEntry);
+INCLUDE_ASM(fldGetEnemyLayoutTable);

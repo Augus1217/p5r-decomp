@@ -1,34 +1,34 @@
 #include "include_asm.h"
 #include "lib/cri/criAtomNcVoice.h"
 
-INCLUDE_ASM(criAtomPlayer_GetWorkSize); // __int64 criAtomPlayer_GetWorkSize()
-INCLUDE_ASM(criAtomPlayer_GetFeatureCount); // __int64 criAtomPlayer_GetFeatureCount()
-INCLUDE_ASM(criAtomVoice_Stub); // void criAtomVoice_Stub()
-INCLUDE_ASM(criAtomDecoder_Stub); // void criAtomDecoder_Stub()
-INCLUDE_ASM(criAtomHcaMx_Stub); // void criAtomHcaMx_Stub()
-INCLUDE_ASM(criNcVoice_GetWorkSize); // __int64 criNcVoice_GetWorkSize(int *)
-INCLUDE_ASM(criAtomNcVoice_Create); // unsigned __int64 criAtomNcVoice_Create(int *config, void *work, int workSize)
-INCLUDE_ASM(criAtomPlayer_ClearDataSource); // __int64 criAtomPlayer_ClearDataSource(unsigned __int64)
-INCLUDE_ASM(criSjx_Setup); // _QWORD *criSjx_Setup(__int64, unsigned int, unsigned int, _QWORD *)
-INCLUDE_ASM(criAtomPlayer_ResetDecodeState); // _QWORD *criAtomPlayer_ResetDecodeState(__int64)
-INCLUDE_ASM(criSjx_Start); // __int64 criSjx_Start(__int64)
-INCLUDE_ASM(criAtomExPlayer_Nop_0); // void criAtomExPlayer_Nop_0()
-INCLUDE_ASM(criAtomExPlayer_ProcessPackets); // __int64 criAtomExPlayer_ProcessPackets(__int64)
-INCLUDE_ASM(criAtomExPlayer_ReleasePacket); // __int64 criAtomExPlayer_ReleasePacket(__int64, __int64)
-INCLUDE_ASM(criAtomExPlayer_PutPacket); // __int64 criAtomExPlayer_PutPacket(__int64, __int64)
-INCLUDE_ASM(criAtomExPlayer_SetMode); // _QWORD *criAtomExPlayer_SetMode(__int64, int)
-INCLUDE_ASM(criAtomExPlayer_IsActive); // bool criAtomExPlayer_IsActive(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetVoice); // _QWORD *criAtomExPlayer_GetVoice(__int64)
-INCLUDE_ASM(criAtomExPlayer_Reset); // __int64 criAtomExPlayer_Reset(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetParam); // _QWORD *criAtomExPlayer_GetParam(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetSound); // _QWORD *criAtomExPlayer_GetSound(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetCue); // _QWORD *criAtomExPlayer_GetCue(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetTrack); // _QWORD *criAtomExPlayer_GetTrack(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetResult); // _QWORD *criAtomExPlayer_GetResult(__int64, __int64, __int64)
-INCLUDE_ASM(criAtomExPlayer_GetBus); // _QWORD *criAtomExPlayer_GetBus(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetDefaultResult); // _QWORD *criAtomExPlayer_GetDefaultResult(__int64, int)
-INCLUDE_ASM(criAtomExPlayer_GetSend); // _QWORD *criAtomExPlayer_GetSend(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetFader); // _QWORD *criAtomExPlayer_GetFader(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetFilter); // _QWORD *criAtomExPlayer_GetFilter(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetMixer); // _QWORD *criAtomExPlayer_GetMixer(__int64)
-INCLUDE_ASM(criAtomExPlayer_GetTarget); // __int64 criAtomExPlayer_GetTarget(__int64)
+INCLUDE_ASM(criAtomPlayer_GetWorkSize);
+INCLUDE_ASM(criAtomPlayer_GetFeatureCount);
+INCLUDE_ASM(criAtomVoice_Stub);
+INCLUDE_ASM(criAtomDecoder_Stub);
+INCLUDE_ASM(criAtomHcaMx_Stub);
+INCLUDE_ASM(criNcVoice_GetWorkSize);
+INCLUDE_ASM(criAtomNcVoice_Create);
+INCLUDE_ASM(criAtomPlayer_ClearDataSource);
+INCLUDE_ASM(criSjx_Setup);
+INCLUDE_ASM(criAtomPlayer_ResetDecodeState);
+INCLUDE_ASM(criSjx_Start);
+INCLUDE_ASM(criAtomExPlayer_Nop_0);
+INCLUDE_ASM(criAtomExPlayer_ProcessPackets);
+INCLUDE_ASM(criAtomExPlayer_ReleasePacket);
+INCLUDE_ASM(criAtomExPlayer_PutPacket);
+INCLUDE_ASM(criAtomExPlayer_SetMode);
+INCLUDE_ASM(criAtomExPlayer_IsActive);
+INCLUDE_ASM(criAtomExPlayer_GetVoice);
+INCLUDE_ASM(criAtomExPlayer_Reset);
+INCLUDE_ASM(criAtomExPlayer_GetParam);
+INCLUDE_ASM(criAtomExPlayer_GetSound);
+INCLUDE_ASM(criAtomExPlayer_GetCue);
+INCLUDE_ASM(criAtomExPlayer_GetTrack);
+INCLUDE_ASM(criAtomExPlayer_GetResult);
+INCLUDE_ASM(criAtomExPlayer_GetBus);
+INCLUDE_ASM(criAtomExPlayer_GetDefaultResult);
+INCLUDE_ASM(criAtomExPlayer_GetSend);
+INCLUDE_ASM(criAtomExPlayer_GetFader);
+INCLUDE_ASM(criAtomExPlayer_GetFilter);
+INCLUDE_ASM(criAtomExPlayer_GetMixer);
+INCLUDE_ASM(criAtomExPlayer_GetTarget);

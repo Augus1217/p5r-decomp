@@ -1,25 +1,25 @@
 #include "include_asm.h"
 #include "app/system/font/itfMsgProcWindow.h"
 
-INCLUDE_ASM(itfMsgProcedureWindowSet); // void itfMsgProcedureWindowSet()
-INCLUDE_ASM(itfMsgDrawWindow); // void itfMsgDrawWindow(float time)
-INCLUDE_ASM(mesInitReadTaskStart); // gfdTask *mesInitReadTaskStart(gfdTask *a_ParentTaskID)
-INCLUDE_ASM(itfMsgFontLoadUpdate); // __int64 itfMsgFontLoadUpdate(gfdTask *)
-INCLUDE_ASM(itfMesManagerInitFinish); // __int64 itfMesManagerInitFinish(gfdTask *)
-INCLUDE_ASM(itfMsgGetGreetingTexture); // __int64 itfMsgGetGreetingTexture(__int64 index)
-INCLUDE_ASM(itfMsgGetSpdHandle); // __int64 itfMsgGetSpdHandle(__int64 a1)
-INCLUDE_ASM(itfMsgGetFontChatSprite); // __int64 itfMsgGetFontChatSprite()
-INCLUDE_ASM(itfMsgGetWindowData); // __int64 itfMsgGetWindowData()
-INCLUDE_ASM(itfMsgGetPlgPrim); // __int64 itfMsgGetPlgPrim(__int64 a1)
-INCLUDE_ASM(itfMsgGetFontChatStampSpd); // __int64 itfMsgGetFontChatStampSpd()
-INCLUDE_ASM(itfMsgGetPolygonSet); // __int64 itfMsgGetPolygonSet(__int64 a1)
-INCLUDE_ASM(itfMsgGetPolygonPrim); // __int64 itfMsgGetPolygonPrim(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMsgGetPolygonVertexList); // sub_EE9A60_ret_t *itfMsgGetPolygonVertexList(__int64 a1, __int64 a2)
-INCLUDE_ASM(itfMsgGetAssistTable); // sub_EE9A90_ret_t *itfMsgGetAssistTable()
-INCLUDE_ASM(itfMsgGetAssistCount); // __int64 itfMsgGetAssistCount()
-INCLUDE_ASM(itfMsgAssistBustupLoad); // __int64 itfMsgAssistBustupLoad()
-INCLUDE_ASM(itfMsgDrawEffectEnable); // void itfMsgDrawEffectEnable(char flag)
-INCLUDE_ASM(itfMsgProcWinGetCenterPos); // gfdTask *itfMsgProcWinGetCenterPos(_DWORD *a1, _DWORD *a2)
-INCLUDE_ASM(evtMiscMsgRootSetPos); // void evtMiscMsgRootSetPos()
-INCLUDE_ASM(itfMsgProcWinSetRootPosDirectON_Ex); // void itfMsgProcWinSetRootPosDirectON_Ex(float x, float y, float rot)
-INCLUDE_ASM(itfMsgProcWinSetRootPosDirectOFF); // void itfMsgProcWinSetRootPosDirectOFF()
+INCLUDE_ASM(itfMsgProcedureWindowSet);
+INCLUDE_ASM(itfMsgDrawWindow);
+INCLUDE_ASM(mesInitReadTaskStart);
+INCLUDE_ASM(itfMsgFontLoadUpdate);
+INCLUDE_ASM(itfMesManagerInitFinish);
+INCLUDE_ASM(itfMsgGetGreetingTexture);
+INCLUDE_ASM(itfMsgGetSpdHandle);
+INCLUDE_ASM(itfMsgGetFontChatSprite);
+INCLUDE_ASM(itfMsgGetWindowData);
+INCLUDE_ASM(itfMsgGetPlgPrim);
+INCLUDE_ASM(itfMsgGetFontChatStampSpd);
+INCLUDE_ASM(itfMsgGetPolygonSet);
+INCLUDE_ASM(itfMsgGetPolygonPrim);
+INCLUDE_ASM(itfMsgGetPolygonVertexList);
+INCLUDE_ASM(itfMsgGetAssistTable);
+INCLUDE_ASM(itfMsgGetAssistCount);
+INCLUDE_ASM(itfMsgAssistBustupLoad);
+INCLUDE_ASM(itfMsgDrawEffectEnable);
+INCLUDE_ASM(itfMsgProcWinGetCenterPos);
+INCLUDE_ASM(evtMiscMsgRootSetPos);
+INCLUDE_ASM(itfMsgProcWinSetRootPosDirectON_Ex);
+INCLUDE_ASM(itfMsgProcWinSetRootPosDirectOFF);

@@ -1,35 +1,35 @@
 #include "include_asm.h"
 #include "lib/pia/nex/NexMatchMeshLayerController.h"
 
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerC1Ev); // void nn::pia::nex::NexMatchMeshLayerController::NexMatchMeshLayerController(nn::pia::nex::NexMatchMeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerD1Ev); // void nn::pia::nex::NexMatchMeshLayerController::~NexMatchMeshLayerController(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerD0Ev); // void nn::pia::nex::NexMatchMeshLayerController::~NexMatchMeshLayerController(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15GetNgsInterfaceEh); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetNgsInterface(nn::pia::nex::NexMatchMeshLayerController *, unsigned __int8)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController34GetNgsInterfaceIndexBoundNexFacadeEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetNgsInterfaceIndexBoundNexFacade(nn::pia::nex::NexMatchMeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController7StartupERKNS0_7session7Session14StartupSettingE); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::Startup(nn::pia::nex::NexMatchMeshLayerController *this, nn::pia::session::Session::StartupSetting *)
-INCLUDE_ASM(_ZN2nn3pia3nexL26IsParticipatedForNexFacadeEjm); // __int64 nn::pia::nex::IsParticipatedForNexFacade(unsigned int, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15StartNatSessionEv); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::StartNatSession(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController19WaitStartNatSessionEPNS0_6ResultE); // __int64 nn::pia::nex::NexMatchMeshLayerController::WaitStartNatSession(nn::pia::nex::NexMatchMeshLayerController *, nn::pia::Result *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController21CancelStartNatSessionEv); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::CancelStartNatSession(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController11MeshStartupEPh); // ReturnBuffer24 nn::pia::nex::NexMatchMeshLayerController::MeshStartup(__int64, _BYTE *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController24CheckConnectedStatusCoreEPNS_3nex18NgsBridgeInterfaceE); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::CheckConnectedStatusCore(nn::pia::nex::NexMatchMeshLayerController *this, nn::nex::NgsBridgeInterface *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController20CheckConnectedStatusEv); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::CheckConnectedStatus(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController12SetLeaveFlagEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::SetLeaveFlag(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController11MeshCleanupEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::MeshCleanup(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController7CleanupEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::Cleanup(nn::pia::nex::NexMatchMeshLayerController *this)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController19CleanupEventHandlerEv); // void nn::pia::nex::NexMatchMeshLayerController::CleanupEventHandler(nn::pia::nex::NexMatchMeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler13SaveSessionIdEj); // nn::pia::Result nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::SaveSessionId(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController14CheckSessionIdEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::CheckSessionId(nn::pia::nex::NexMatchMeshLayerController *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler14ClearSessionIdEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler::ClearSessionId(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler *this, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController12GetSessionIdEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetSessionId(nn::pia::nex::NexMatchMeshLayerController *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController21GetSessionIdArraySizeEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetSessionIdArraySize(nn::pia::nex::NexMatchMeshLayerController *)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController25GetSessionParticipantInfoEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetSessionParticipantInfo(nn::pia::nex::NexMatchMeshLayerController *, unsigned int)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController32GetMatchmakeSessionTotalStationsEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetMatchmakeSessionTotalStations(nn::pia::nex::NexMatchMeshLayerController *)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController37GetJointMatchmakeSessionTotalStationsEv); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetJointMatchmakeSessionTotalStations(__int64)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController32GetMatchmakeSessionTotalStationsEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::GetMatchmakeSessionTotalStations(nn::pia::nex::NexMatchMeshLayerController *, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController17SetLeaveRequestedEmil); // __int64 nn::pia::nex::NexMatchMeshLayerController::SetLeaveRequested(unsigned __int64, int, __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController16IsLeaveRequestedEil); // bool nn::pia::nex::NexMatchMeshLayerController::IsLeaveRequested(__int64, int, __int64)
-INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController14IsParticipatedEjm); // __int64 nn::pia::nex::NexMatchMeshLayerController::IsParticipated(nn::pia::nex::NexMatchMeshLayerController *, unsigned int, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15IsSlotAvailableEii); // __int64 nn::pia::nex::NexMatchMeshLayerController::IsSlotAvailable(__int64, int, int)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController18IsAllStationJoinedEj); // __int64 nn::pia::nex::NexMatchMeshLayerController::IsAllStationJoined(nn::pia::nex::NexMatchMeshLayerController *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController4NoOpEv); // void nn::pia::nex::NexMatchMeshLayerController::NoOp()
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerC1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerD1Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerControllerD0Ev);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15GetNgsInterfaceEh);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController34GetNgsInterfaceIndexBoundNexFacadeEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController7StartupERKNS0_7session7Session14StartupSettingE);
+INCLUDE_ASM(_ZN2nn3pia3nexL26IsParticipatedForNexFacadeEjm);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15StartNatSessionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController19WaitStartNatSessionEPNS0_6ResultE);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController21CancelStartNatSessionEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController11MeshStartupEPh);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController24CheckConnectedStatusCoreEPNS_3nex18NgsBridgeInterfaceE);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController20CheckConnectedStatusEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController12SetLeaveFlagEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController11MeshCleanupEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController7CleanupEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController19CleanupEventHandlerEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler13SaveSessionIdEj);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController14CheckSessionIdEj);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController27NexNotificationEventHandler14ClearSessionIdEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController12GetSessionIdEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController21GetSessionIdArraySizeEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController25GetSessionParticipantInfoEj);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController32GetMatchmakeSessionTotalStationsEv);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController37GetJointMatchmakeSessionTotalStationsEv);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController32GetMatchmakeSessionTotalStationsEj);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController17SetLeaveRequestedEmil);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController16IsLeaveRequestedEil);
+INCLUDE_ASM(_ZNK2nn3pia3nex27NexMatchMeshLayerController14IsParticipatedEjm);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController15IsSlotAvailableEii);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController18IsAllStationJoinedEj);
+INCLUDE_ASM(_ZN2nn3pia3nex27NexMatchMeshLayerController4NoOpEv);

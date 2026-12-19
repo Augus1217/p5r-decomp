@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "app/test/fclName.h"
 
-INCLUDE_ASM(fclNameEntryInitInput); // void fclNameEntryInitInput(fclCmbMenuInput *)
-INCLUDE_ASM(fclNameEntryCountInputChars); // __int64 fclNameEntryCountInputChars(int *a1, int a2, _DWORD *a3)
-INCLUDE_ASM(fclNameEntryConvertText); // void fclNameEntryConvertText(fclNameEntryTextTransform *, unsigned __int8, unsigned __int8, unsigned __int8, unsigned __int8, long double, long double, long double, long double, long double, long double)
-INCLUDE_ASM(fclNameEntryReleaseResources); // __int64 fclNameEntryReleaseResources()
-INCLUDE_ASM(fclNameEntryStart); // __int64 fclNameEntryStart(__int64 a1)
-INCLUDE_ASM(fclNameEntryUpdate); // __int64 fclNameEntryUpdate(gfdTask *, long double, long double)
-INCLUDE_ASM(fclNameEntryEnd); // __int64 fclNameEntryEnd(gfdTask *)
-INCLUDE_ASM(startNameEntry); // __int64 startNameEntry()
-INCLUDE_ASM(fclNameEntryStartCheck); // __int64 fclNameEntryStartCheck()
-INCLUDE_ASM(existNameEntry); // char existNameEntry()
-INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev); // unsigned int *fclNameEntryRef::~fclNameEntryRef(fclNameEntryRef *)
-INCLUDE_ASM(_ZN15fclNameEntryRefD0Ev); // __int64 fclNameEntryRef::~fclNameEntryRef(fclNameEntryRef *)
-INCLUDE_ASM(_ZN15fclNameEntryRef7GetListEv); // __int64 fclNameEntryRef::GetList(fclNameEntryRef *this)
-INCLUDE_ASM(fclNameEntryResetParticles); // void fclNameEntryResetParticles(fclNameEntryParticleWork *)
-INCLUDE_ASM(fclNameEntryRun); // void fclNameEntryRun(khNameEntryDrawWork *)
-INCLUDE_ASM(fclNameEntryGetState); // __int64 fclNameEntryGetState(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclNameEntryInit); // void fclNameEntryInit(void *, char)
-INCLUDE_ASM(fclNameEntryUpdateSwkbdCells); // __int64 fclNameEntryUpdateSwkbdCells(fclNameEntryWork *)
-INCLUDE_ASM(fclNameEntryDrawCursor); // void fclNameEntryDrawCursor(fclNameEntryCursorLayout *)
-INCLUDE_ASM(fclNameEntryDraw); // void fclNameEntryDraw(void *)
-INCLUDE_ASM(nameEntryCheckName); // __int64 nameEntryCheckName(void *)
-INCLUDE_ASM(fclNameEntryPushInputChar); // __int64 fclNameEntryPushInputChar(__int64 a1, __int64 a2)
-INCLUDE_ASM(fclNameEntrySetCharCell); // void fclNameEntrySetCharCell(fclNameEntryCellWork *, __int16, int)
-INCLUDE_ASM(softwareKeyboardThreadFunc); // __int64 softwareKeyboardThreadFunc()
-INCLUDE_ASM(fclNameEntryResetCells); // void fclNameEntryResetCells(__int64, __int64, __int64, int)
-INCLUDE_ASM(fclNameEntryDrawBoard); // __int64 fclNameEntryDrawBoard(fclNameEntryBoardWork *)
-INCLUDE_ASM(fclNameEntryDrawResult); // void fclNameEntryDrawResult(fclNameEntryResultWork *, int, unsigned __int8, unsigned __int8)
-INCLUDE_ASM(fclNameEntryUpdateResult); // void fclNameEntryUpdateResult(int, unsigned __int8, unsigned __int8, unsigned __int8, float, float, float, float, float, float, float, float, __int64, __int64, __int64, __int64, fclNameEntryBlendValue *)
-INCLUDE_ASM(ctbHandleCreate); // _ctbHandle_t *ctbHandleCreate(void *pData, unsigned int size)
-INCLUDE_ASM(ctbHandleDestroy); // void ctbHandleDestroy(_ctbHandle_t *handle)
+INCLUDE_ASM(fclNameEntryInitInput);
+INCLUDE_ASM(fclNameEntryCountInputChars);
+INCLUDE_ASM(fclNameEntryConvertText);
+INCLUDE_ASM(fclNameEntryReleaseResources);
+INCLUDE_ASM(fclNameEntryStart);
+INCLUDE_ASM(fclNameEntryUpdate);
+INCLUDE_ASM(fclNameEntryEnd);
+INCLUDE_ASM(startNameEntry);
+INCLUDE_ASM(fclNameEntryStartCheck);
+INCLUDE_ASM(existNameEntry);
+INCLUDE_ASM(_ZN15fclNameEntryRefD1Ev);
+INCLUDE_ASM(_ZN15fclNameEntryRefD0Ev);
+INCLUDE_ASM(_ZN15fclNameEntryRef7GetListEv);
+INCLUDE_ASM(fclNameEntryResetParticles);
+INCLUDE_ASM(fclNameEntryRun);
+INCLUDE_ASM(fclNameEntryGetState);
+INCLUDE_ASM(fclNameEntryInit);
+INCLUDE_ASM(fclNameEntryUpdateSwkbdCells);
+INCLUDE_ASM(fclNameEntryDrawCursor);
+INCLUDE_ASM(fclNameEntryDraw);
+INCLUDE_ASM(nameEntryCheckName);
+INCLUDE_ASM(fclNameEntryPushInputChar);
+INCLUDE_ASM(fclNameEntrySetCharCell);
+INCLUDE_ASM(softwareKeyboardThreadFunc);
+INCLUDE_ASM(fclNameEntryResetCells);
+INCLUDE_ASM(fclNameEntryDrawBoard);
+INCLUDE_ASM(fclNameEntryDrawResult);
+INCLUDE_ASM(fclNameEntryUpdateResult);
+INCLUDE_ASM(ctbHandleCreate);
+INCLUDE_ASM(ctbHandleDestroy);

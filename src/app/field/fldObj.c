@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/field/fldObj.h"
 
-INCLUDE_ASM(fldObjRebuild); // __int64 fldObjRebuild(btlFieldObjectGame *this, fldUpdateObjCtx *)
-INCLUDE_ASM(fldObjResetMarkedA); // __int64 fldObjResetMarkedA(btlFieldObjectGame *this, fldMarkCtx *)
-INCLUDE_ASM(fldObjResetMarkedB); // __int64 fldObjResetMarkedB(btlFieldObjectGame *this, fldMarkRespawnCtx *)
-INCLUDE_ASM(fldObjCreateLinked); // __int64 fldObjCreateLinked(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjCreateMarked); // __int64 fldObjCreateMarked(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjNoopFirst); // void fldObjNoopFirst(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjNoopSecond); // void fldObjNoopSecond(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjSpawnRandomA); // __int64 fldObjSpawnRandomA(btlFieldProcOwner *)
-INCLUDE_ASM(fldObjSpawnRandomB); // __int64 fldObjSpawnRandomB(btlFieldProcOwner *)
-INCLUDE_ASM(fldObjEnsureSlotA); // __int64 fldObjEnsureSlotA(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotB); // __int64 fldObjEnsureSlotB(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotC); // __int64 fldObjEnsureSlotC(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotD); // __int64 fldObjEnsureSlotD(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotE); // __int64 fldObjEnsureSlotE(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotF); // __int64 fldObjEnsureSlotF(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotG); // __int64 fldObjEnsureSlotG(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjEnsureSlotH); // __int64 fldObjEnsureSlotH(btlFieldObjectGame *this)
-INCLUDE_ASM(fldObjSpawnFlagged); // __int64 fldObjSpawnFlagged(btlFieldProcOwner *)
-INCLUDE_ASM(fldObjApplyPackage); // void fldObjApplyPackage(long double a1, __int64 a2, btl::Package *a3)
-INCLUDE_ASM(fldObjCreateMarkedAlt); // __int64 fldObjCreateMarkedAlt(btlFieldObjectGame *this)
-INCLUDE_ASM(fldStateNop); // void fldStateNop(btlFieldObjectGame *this)
+INCLUDE_ASM(fldObjRebuild);
+INCLUDE_ASM(fldObjResetMarkedA);
+INCLUDE_ASM(fldObjResetMarkedB);
+INCLUDE_ASM(fldObjCreateLinked);
+INCLUDE_ASM(fldObjCreateMarked);
+INCLUDE_ASM(fldObjNoopFirst);
+INCLUDE_ASM(fldObjNoopSecond);
+INCLUDE_ASM(fldObjSpawnRandomA);
+INCLUDE_ASM(fldObjSpawnRandomB);
+INCLUDE_ASM(fldObjEnsureSlotA);
+INCLUDE_ASM(fldObjEnsureSlotB);
+INCLUDE_ASM(fldObjEnsureSlotC);
+INCLUDE_ASM(fldObjEnsureSlotD);
+INCLUDE_ASM(fldObjEnsureSlotE);
+INCLUDE_ASM(fldObjEnsureSlotF);
+INCLUDE_ASM(fldObjEnsureSlotG);
+INCLUDE_ASM(fldObjEnsureSlotH);
+INCLUDE_ASM(fldObjSpawnFlagged);
+INCLUDE_ASM(fldObjApplyPackage);
+INCLUDE_ASM(fldObjCreateMarkedAlt);
+INCLUDE_ASM(fldStateNop);

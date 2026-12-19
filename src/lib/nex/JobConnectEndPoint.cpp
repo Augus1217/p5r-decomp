@@ -1,36 +1,36 @@
 #include "include_asm.h"
 #include "lib/nex/JobConnectEndPoint.h"
 
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointC1ENS0_3Job7JobTypeEPNS0_17ConnectionManagerEjPNS0_6BufferES7_RKNS0_5qListINS0_10StationURLEEEPPNS0_8EndPointEjb); // void nn::nex::JobConnectEndPoint::JobConnectEndPoint(nn::nex::JobConnectEndPoint *this, nn::nex::Job::JobType, nn::nex::ConnectionManager *, unsigned int, nn::nex::Buffer *, nn::nex::Buffer *, nn::nex::qList *, nn::nex::EndPoint **, unsigned int, bool)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16TryDirectConnectEv); // __int64 nn::nex::JobConnectEndPoint::TryDirectConnect(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint20TryConnectViaRoutingEv); // __int64 nn::nex::JobConnectEndPoint::TryConnectViaRouting(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16ConnectionFailedEv); // __int64 nn::nex::JobConnectEndPoint::ConnectionFailed(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint8SortURLsEv); // __int64 nn::nex::JobConnectEndPoint::SortURLs(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointD1Ev); // void nn::nex::JobConnectEndPoint::~JobConnectEndPoint(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex7qVectorIjED2Ev); // void nn::nex::qVector<unsigned int>::~qVector(void *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointD0Ev); // void nn::nex::JobConnectEndPoint::~JobConnectEndPoint(nn::nex::JobConnectEndPoint *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint22IsCallContextCancelledEv); // unsigned int *nn::nex::JobConnectEndPoint::IsCallContextCancelled(__int64 a1)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL17GetRVConnectionIDEv); // __int64 nn::nex::StationURL::GetRVConnectionID(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint21TestSuspendedJobStateEv); // __int64 nn::nex::JobConnectEndPoint::TestSuspendedJobState(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint15CheckExceptionsEv); // __int64 nn::nex::JobConnectEndPoint::CheckExceptions(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint19ConnectionCancelledEv); // __int64 nn::nex::JobConnectEndPoint::ConnectionCancelled(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16ConnectionFailedEPlS2_); // __int64 nn::nex::JobConnectEndPoint::ConnectionFailed(__int64 a1, __int64 *a2, __int64 *a3)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint17ConnectionAbortedElPl); // __int64 nn::nex::JobConnectEndPoint::ConnectionAborted(__int64 a1, __int64 a2, __int64 *a3)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint25SelectConnectionTechniqueEv); // __int64 nn::nex::JobConnectEndPoint::SelectConnectionTechnique(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint14TestCurrentURLEv); // __int64 nn::nex::JobConnectEndPoint::TestCurrentURL(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint11IsRoutedURLERNS0_10StationURLE); // __int64 nn::nex::JobConnectEndPoint::IsRoutedURL(nn::nex::JobConnectEndPoint *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint11StepConnectEv); // void nn::nex::JobConnectEndPoint::StepConnect(__int64 a1)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine19PrepareNATTraversalENS0_10StationURLE); // __int64 nn::nex::NATTraversalEngine::PrepareNATTraversal(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14GetProbeFailedERKNS0_10StationURLE); // __int64 nn::nex::NATTraversalEngine::GetProbeFailed(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint22CheckForUpdatedURLImplEv); // __int64 nn::nex::JobConnectEndPoint::CheckForUpdatedURLImpl(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint13TryCurrentURLEv); // __int64 nn::nex::JobConnectEndPoint::TryCurrentURL(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint23ProcessConnectionResultEv); // __int64 nn::nex::JobConnectEndPoint::ProcessConnectionResult(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint19ConnectionSucceededEv); // __int64 nn::nex::JobConnectEndPoint::ConnectionSucceeded(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint10TryNextURLEv); // void nn::nex::JobConnectEndPoint::TryNextURL(__int64 a1)
-INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine13GetUpdatedURLERKNS0_10StationURLEPS2_); // __int64 nn::nex::NATTraversalEngine::GetUpdatedURL(nn::nex::NATTraversalEngine *this, nn::nex::StationURL *, nn::nex::StationURL *)
-INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetPortNumberEv); // __int64 nn::nex::StationURL::GetPortNumber(nn::nex::StationURL *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint13SetFinalStateENS0_11CallContext5StateENS0_7qResultE); // __int64 nn::nex::JobConnectEndPoint::SetFinalState(nn::nex::JobConnectEndPoint *this, nn::nex::CallContext::State, nn::nex::qResult *)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint9CancelJobEv); // __int64 nn::nex::JobConnectEndPoint::CancelJob(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint20ProcessInTerminationEv); // __int64 nn::nex::JobConnectEndPoint::ProcessInTermination(nn::nex::JobConnectEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint5TraceEm); // __int64 nn::nex::JobConnectEndPoint::Trace(nn::nex::JobConnectEndPoint *this, unsigned __int64)
-INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableIbED2Ev); // void nn::nex::PseudoGlobalVariable<bool>::~PseudoGlobalVariable(nn::nex::PseudoGlobalVariable *this)
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointC1ENS0_3Job7JobTypeEPNS0_17ConnectionManagerEjPNS0_6BufferES7_RKNS0_5qListINS0_10StationURLEEEPPNS0_8EndPointEjb);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16TryDirectConnectEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint20TryConnectViaRoutingEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16ConnectionFailedEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint8SortURLsEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointD1Ev);
+INCLUDE_ASM(_ZN2nn3nex7qVectorIjED2Ev);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPointD0Ev);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint22IsCallContextCancelledEv);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL17GetRVConnectionIDEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint21TestSuspendedJobStateEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint15CheckExceptionsEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint19ConnectionCancelledEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint16ConnectionFailedEPlS2_);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint17ConnectionAbortedElPl);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint25SelectConnectionTechniqueEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint14TestCurrentURLEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint11IsRoutedURLERNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint11StepConnectEv);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine19PrepareNATTraversalENS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine14GetProbeFailedERKNS0_10StationURLE);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint22CheckForUpdatedURLImplEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint13TryCurrentURLEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint23ProcessConnectionResultEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint19ConnectionSucceededEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint10TryNextURLEv);
+INCLUDE_ASM(_ZN2nn3nex18NATTraversalEngine13GetUpdatedURLERKNS0_10StationURLEPS2_);
+INCLUDE_ASM(_ZNK2nn3nex10StationURL13GetPortNumberEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint13SetFinalStateENS0_11CallContext5StateENS0_7qResultE);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint9CancelJobEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint20ProcessInTerminationEv);
+INCLUDE_ASM(_ZN2nn3nex18JobConnectEndPoint5TraceEm);
+INCLUDE_ASM(_ZN2nn3nex20PseudoGlobalVariableIbED2Ev);

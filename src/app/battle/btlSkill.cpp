@@ -1,24 +1,24 @@
 #include "include_asm.h"
 #include "app/battle/btlSkill.h"
 
-INCLUDE_ASM(btlSkillCreate); // btl::Skill *btlSkillCreate(const char *path, char bSync)
-INCLUDE_ASM(btlSkillFileLoadJob); // __int64 btlSkillFileLoadJob(gfdJobWork *)
-INCLUDE_ASM(_ZN3btl5Skill10StreamReadEP13gfdStream_tag); // void btl::Skill::StreamRead(btl::Skill *this, gfdStream *pStream)
-INCLUDE_ASM(btlSkillCreateFromStream); // btl::Skill *btlSkillCreateFromStream(__int64, unsigned int, __int64)
-INCLUDE_ASM(_Z17_SkillDataLoadJobP14gfdJobWork_tag); // void _SkillDataLoadJob(gfdJobWork *pWork)
-INCLUDE_ASM(_ZNK3btl5Skill7IsReadyEv); // char btl::Skill::IsReady(btl::Skill *this)
-INCLUDE_ASM(_ZN3btl5Skill3Cut5CloneEcc); // btl::Skill::Cut *btl::Skill::Cut::Clone(btl::Skill::Cut *this, char bResident, char waitForEnd)
-INCLUDE_ASM(_ZNK3btl5Skill3Cut7IsReadyEv); // char btl::Skill::Cut::IsReady(btl::Skill::Cut *this)
-INCLUDE_ASM(_ZN3btl5Skill3Cut9AlignmentEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEES7_); // gfw::Actor *btl::Skill::Cut::Alignment(btl::Skill::Cut *this, btl::Package *pkg, btlSkillTarget *, void *spTarget)
-INCLUDE_ASM(_ZN3btl5Skill8TimelineC1EN3gfw12SmartPointerINS0_3CutEEENS3_INS_6ActionEEES7_PK20datSkillEfficacy_tagfj); // void btl::Skill::Timeline::Timeline(btl::Skill::Timeline *this, gfw::SmartPointer *spCut, gfw::SmartPointer *spAction, gfw::SmartPointer *spTarget, datSkillEfficacy *pEfficacy, float delayTime, unsigned int flags)
-INCLUDE_ASM(btlSkillResetActionPointer); // __int64 btlSkillResetActionPointer(gfw::SmartPointer *)
-INCLUDE_ASM(_ZN3btl5Skill8TimelineD1Ev); // void btl::Skill::Timeline::~Timeline(btl::Skill::Timeline *)
-INCLUDE_ASM(_ZN3btl5Skill8TimelineD0Ev); // __int64 btl::Skill::Timeline::~Timeline(__int64 a1)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline7CleanupEPNS_7PackageE); // void btl::Skill::Timeline::Cleanup(btl::Skill::Timeline *this, btl::Package *pkg)
-INCLUDE_ASM(_ZNK3btl5Skill8Timeline7IsReadyEv); // char btl::Skill::Timeline::IsReady(btl::Skill::Timeline *this)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline8SetAlphaEf); // void btl::Skill::Timeline::SetAlpha(btl::Skill::Timeline *this, float alpha)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline6FadeInEf); // gfw::Effect *btl::Skill::Timeline::FadeIn(gfw::Effect *result, float a2)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline7FadeOutEf); // gfw::Effect *btl::Skill::Timeline::FadeOut(gfw::Effect *result, float a2)
-INCLUDE_ASM(_ZNK3btl5Skill8Timeline6IsFadeEv); // char btl::Skill::Timeline::IsFade(btl::Skill::Timeline *this)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline9AlignmentEPNS_7PackageE); // gfw::Actor *btl::Skill::Timeline::Alignment(btl::Skill::Timeline *, btl::Package *)
-INCLUDE_ASM(_ZN3btl5Skill8Timeline6UpdateEPNS_7PackageEf); // void btl::Skill::Timeline::Update(btl::Skill::Timeline *this, btl::Package *pkg, float deltaTime)
+INCLUDE_ASM(btlSkillCreate);
+INCLUDE_ASM(btlSkillFileLoadJob);
+INCLUDE_ASM(_ZN3btl5Skill10StreamReadEP13gfdStream_tag);
+INCLUDE_ASM(btlSkillCreateFromStream);
+INCLUDE_ASM(_Z17_SkillDataLoadJobP14gfdJobWork_tag);
+INCLUDE_ASM(_ZNK3btl5Skill7IsReadyEv);
+INCLUDE_ASM(_ZN3btl5Skill3Cut5CloneEcc);
+INCLUDE_ASM(_ZNK3btl5Skill3Cut7IsReadyEv);
+INCLUDE_ASM(_ZN3btl5Skill3Cut9AlignmentEPNS_7PackageEN3gfw12SmartPointerINS_4UnitEEES7_);
+INCLUDE_ASM(_ZN3btl5Skill8TimelineC1EN3gfw12SmartPointerINS0_3CutEEENS3_INS_6ActionEEES7_PK20datSkillEfficacy_tagfj);
+INCLUDE_ASM(btlSkillResetActionPointer);
+INCLUDE_ASM(_ZN3btl5Skill8TimelineD1Ev);
+INCLUDE_ASM(_ZN3btl5Skill8TimelineD0Ev);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline7CleanupEPNS_7PackageE);
+INCLUDE_ASM(_ZNK3btl5Skill8Timeline7IsReadyEv);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline8SetAlphaEf);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline6FadeInEf);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline7FadeOutEf);
+INCLUDE_ASM(_ZNK3btl5Skill8Timeline6IsFadeEv);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline9AlignmentEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl5Skill8Timeline6UpdateEPNS_7PackageEf);

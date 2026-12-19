@@ -1,36 +1,36 @@
 #include "include_asm.h"
 #include "app/field/fldVideo.h"
 
-INCLUDE_ASM(fldVideoViewerStart); // __int64 fldVideoViewerStart()
-INCLUDE_ASM(fldVideoViewerUpdate); // __int64 fldVideoViewerUpdate(fldLightContext *, float)
-INCLUDE_ASM(fldNpcDataTaskDestroy); // __int64 fldNpcDataTaskDestroy(gfdTask *)
-INCLUDE_ASM(fldVideoViewerIsReady); // __int64 fldVideoViewerIsReady()
-INCLUDE_ASM(fldEvtFileSetFlag); // void fldEvtFileSetFlag(__int64)
-INCLUDE_ASM(fldEvtFileRelease); // void fldEvtFileRelease()
-INCLUDE_ASM(evtFileEventUpdate); // __int64 evtFileEventUpdate(gfdTask *)
-INCLUDE_ASM(fldNpcFreeTaskWork); // __int64 fldNpcFreeTaskWork(gfdTask *)
-INCLUDE_ASM(fldMypalaceReleaseView); // unsigned int *fldMypalaceReleaseView(fldMypalaceViewRefs *)
-INCLUDE_ASM(fldVideoViewerSyncSelect); // void fldVideoViewerSyncSelect(fldVideoViewerPlayer *)
-INCLUDE_ASM(subVideoViewerBindSwitch); // __int64 subVideoViewerBindSwitch(subVideoViewerTaskObject *, __int64 a2, __int64 a3)
-INCLUDE_ASM(fldMypalaceCreateSelectView); // unsigned int *fldMypalaceCreateSelectView(fldMypalaceSelectView *, float *, unsigned int)
-INCLUDE_ASM(fldVideoViewerMouseInit); // unsigned int *fldVideoViewerMouseInit(fldVideoViewerMouseWork *)
-INCLUDE_ASM(fldMypalaceInitVideoViewer); // void fldMypalaceInitVideoViewer(fldVideoViewer *)
-INCLUDE_ASM(fldVideoViewerSetTexture); // __int64 fldVideoViewerSetTexture(fldVideoViewer *, __int64, __int64)
-INCLUDE_ASM(fldVideoViewerBindSwitches); // __int64 fldVideoViewerBindSwitches(void *a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(subMypalaceUpdate); // void subMypalaceUpdate(fldMypalace *, float)
-INCLUDE_ASM(subVideoViewerWorkInit); // void subVideoViewerWorkInit(fclVideoViewerWork *)
-INCLUDE_ASM(subVideoViewerStart); // __int64 subVideoViewerStart()
-INCLUDE_ASM(fldMypalaceVideoViewerTaskUpdate); // __int64 fldMypalaceVideoViewerTaskUpdate(gfdTask *, long double)
-INCLUDE_ASM(fldVideoViewerEnd); // _UNKNOWN **fldVideoViewerEnd(gfdTask *)
-INCLUDE_ASM(fclScript_START_VIDEO_VIEWER); // __int64 fclScript_START_VIDEO_VIEWER()
-INCLUDE_ASM(_ZN14fldTypedObjectD1Ev); // unsigned int *fldTypedObject::~fldTypedObject(fldTypedObject_t *)
-INCLUDE_ASM(fldTypedObjectDelete); // unsigned int *fldTypedObjectDelete(fldTypedObject *this)
-INCLUDE_ASM(fldTypedObjectGetType); // __int64 fldTypedObjectGetType()
-INCLUDE_ASM(royalMypalaceMovieUpdate); // void royalMypalaceMovieUpdate(fldMypalaceMovieWork *, unsigned __int16)
-INCLUDE_ASM(fldMypalaceAttachMovieModel); // bool fldMypalaceAttachMovieModel(fldVideoViewerTitle *)
-INCLUDE_ASM(fldVideoViewerRequestImage); // void fldVideoViewerRequestImage(fldVideoViewerImageWork *)
-INCLUDE_ASM(fldVideoViewerDrawFill); // void fldVideoViewerDrawFill(__n128, void *, fldVideoViewerDrawParam *)
-INCLUDE_ASM(subVideoViewerDraw); // void subVideoViewerDraw(__int64, fclVideoViewerDrawState *)
-INCLUDE_ASM(fldDrawWipeSprite); // sprWork_s *fldDrawWipeSprite(__int64, fldWipeSpriteWork *)
-INCLUDE_ASM(fldDrawWipeEffect); // void fldDrawWipeEffect(__int64, fldWipeEffectWork *)
-INCLUDE_ASM(fldVideoViewerImageStart); // __int64 fldVideoViewerImageStart(fldVideoViewerImageWork *, fldVideoViewerImageEntry *)
+INCLUDE_ASM(fldVideoViewerStart);
+INCLUDE_ASM(fldVideoViewerUpdate);
+INCLUDE_ASM(fldNpcDataTaskDestroy);
+INCLUDE_ASM(fldVideoViewerIsReady);
+INCLUDE_ASM(fldEvtFileSetFlag);
+INCLUDE_ASM(fldEvtFileRelease);
+INCLUDE_ASM(evtFileEventUpdate);
+INCLUDE_ASM(fldNpcFreeTaskWork);
+INCLUDE_ASM(fldMypalaceReleaseView);
+INCLUDE_ASM(fldVideoViewerSyncSelect);
+INCLUDE_ASM(subVideoViewerBindSwitch);
+INCLUDE_ASM(fldMypalaceCreateSelectView);
+INCLUDE_ASM(fldVideoViewerMouseInit);
+INCLUDE_ASM(fldMypalaceInitVideoViewer);
+INCLUDE_ASM(fldVideoViewerSetTexture);
+INCLUDE_ASM(fldVideoViewerBindSwitches);
+INCLUDE_ASM(subMypalaceUpdate);
+INCLUDE_ASM(subVideoViewerWorkInit);
+INCLUDE_ASM(subVideoViewerStart);
+INCLUDE_ASM(fldMypalaceVideoViewerTaskUpdate);
+INCLUDE_ASM(fldVideoViewerEnd);
+INCLUDE_ASM(fclScript_START_VIDEO_VIEWER);
+INCLUDE_ASM(_ZN14fldTypedObjectD1Ev);
+INCLUDE_ASM(fldTypedObjectDelete);
+INCLUDE_ASM(fldTypedObjectGetType);
+INCLUDE_ASM(royalMypalaceMovieUpdate);
+INCLUDE_ASM(fldMypalaceAttachMovieModel);
+INCLUDE_ASM(fldVideoViewerRequestImage);
+INCLUDE_ASM(fldVideoViewerDrawFill);
+INCLUDE_ASM(subVideoViewerDraw);
+INCLUDE_ASM(fldDrawWipeSprite);
+INCLUDE_ASM(fldDrawWipeEffect);
+INCLUDE_ASM(fldVideoViewerImageStart);

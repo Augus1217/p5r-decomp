@@ -1,27 +1,27 @@
 #include "include_asm.h"
 #include "app/system/font/fclBankManager.h"
 
-INCLUDE_ASM(fclBankManagerReset); // void fclBankManagerReset(int effect)
-INCLUDE_ASM(fclBankManagerCloseById); // __int64 fclBankManagerCloseById(__int64 a1)
-INCLUDE_ASM(fclBankManagerNotOpen); // ilist_s *fclBankManagerNotOpen()
-INCLUDE_ASM(fclBankManagerCashClean); // void fclBankManagerCashClean(int effect)
-INCLUDE_ASM(fclBankManagerGetNum); // int fclBankManagerGetNum()
-INCLUDE_ASM(fclBankManagerHasEntry); // __int64 fclBankManagerHasEntry(__int64 unitKey, int *pSlot)
-INCLUDE_ASM(fclBankManagerFindEntry); // unsigned __int8 *fclBankManagerFindEntry(int unitKey, int mask, int *pSlot)
-INCLUDE_ASM(fclBankManagerFindUnitID); // __int64 fclBankManagerFindUnitID(int unitKey, int *pUnitID)
-INCLUDE_ASM(fclBankManagerGetCurrentUnitID); // __int64 fclBankManagerGetCurrentUnitID()
-INCLUDE_ASM(fclBankManagerCheckLoading); // __int64 fclBankManagerCheckLoading()
-INCLUDE_ASM(fclBankManagerCalc); // void *fclBankManagerCalc(gfdTask *id, float deltaTime)
-INCLUDE_ASM(fclBankManagerOPENSupply); // int fclBankManagerOPENSupply(fclBank_s *pBank)
-INCLUDE_ASM(fclBankManagerCheckUnitID); // fclBank_s *fclBankManagerCheckUnitID(fclBank_s *pBank, int flag)
-INCLUDE_ASM(fclBankManagerUpdateIcons); // __int64 fclBankManagerUpdateIcons(bool phase)
-INCLUDE_ASM(fclBackManagerStart); // gfdTask *fclBackManagerStart(gfdTask *parent)
-INCLUDE_ASM(fclBankManagerReleaseFunc); // void fclBankManagerReleaseFunc(gfdTask *id)
-INCLUDE_ASM(frFontBustupGetKey); // __int64 frFontBustupGetKey(__int64 a1, __int64 a2, __int64 a3)
-INCLUDE_ASM(frFontBustupRequestAdd); // ilist_s *frFontBustupRequestAdd(__int64, __int64, __int64, int, __int64, int)
-INCLUDE_ASM(fclBankManagerAddBustupRequest); // __int64 fclBankManagerAddBustupRequest(__int64 a1)
-INCLUDE_ASM(itfMsgFindSlotIndex); // __int64 itfMsgFindSlotIndex(__int64 a1)
-INCLUDE_ASM(fclBankManagerGetCurrentUnitId); // __int64 fclBankManagerGetCurrentUnitId()
-INCLUDE_ASM(fclBankManagerUpdateIconPos); // __int64 fclBankManagerUpdateIconPos(itfBankManagerIcon *)
-INCLUDE_ASM(fclBankManagerAddChild); // __int64 fclBankManagerAddChild(void *a1, __int64 a2)
-INCLUDE_ASM(fclBankManagerPruneChildren); // __int64 fclBankManagerPruneChildren(itfBankManagerIconChildren *a1)
+INCLUDE_ASM(fclBankManagerReset);
+INCLUDE_ASM(fclBankManagerCloseById);
+INCLUDE_ASM(fclBankManagerNotOpen);
+INCLUDE_ASM(fclBankManagerCashClean);
+INCLUDE_ASM(fclBankManagerGetNum);
+INCLUDE_ASM(fclBankManagerHasEntry);
+INCLUDE_ASM(fclBankManagerFindEntry);
+INCLUDE_ASM(fclBankManagerFindUnitID);
+INCLUDE_ASM(fclBankManagerGetCurrentUnitID);
+INCLUDE_ASM(fclBankManagerCheckLoading);
+INCLUDE_ASM(fclBankManagerCalc);
+INCLUDE_ASM(fclBankManagerOPENSupply);
+INCLUDE_ASM(fclBankManagerCheckUnitID);
+INCLUDE_ASM(fclBankManagerUpdateIcons);
+INCLUDE_ASM(fclBackManagerStart);
+INCLUDE_ASM(fclBankManagerReleaseFunc);
+INCLUDE_ASM(frFontBustupGetKey);
+INCLUDE_ASM(frFontBustupRequestAdd);
+INCLUDE_ASM(fclBankManagerAddBustupRequest);
+INCLUDE_ASM(itfMsgFindSlotIndex);
+INCLUDE_ASM(fclBankManagerGetCurrentUnitId);
+INCLUDE_ASM(fclBankManagerUpdateIconPos);
+INCLUDE_ASM(fclBankManagerAddChild);
+INCLUDE_ASM(fclBankManagerPruneChildren);

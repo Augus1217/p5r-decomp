@@ -2,8 +2,9 @@
 #include "app/device/nx/savedata/appSaveHeroNameTableSub.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN23appSaveHeroNameTableSub9SetBufferEPvm); // __int64 appSaveHeroNameTableSub::SetBuffer(appSaveHeroNameTableSub *this, __int64, unsigned __int64)
-INCLUDE_ASM(_ZN23appSaveHeroNameTableSub11GetDataSizeEv); // unsigned __int64 appSaveHeroNameTableSub::GetDataSize(appSaveHeroNameTableSub *this)
+INCLUDE_ASM(_ZN23appSaveHeroNameTableSub9SetBufferEPvm);
+INCLUDE_ASM(_ZN23appSaveHeroNameTableSub11GetDataSizeEv);
+
 bool appSaveHeroNameTableSub::Store()
 {
     s64 buf = m_pBuffer;
@@ -24,6 +25,7 @@ bool appSaveHeroNameTableSub::Store()
     }
     return false;
 }
+
 bool appSaveHeroNameTableSub::Load()
 {
     s64 buf = m_pBuffer;
@@ -44,4 +46,5 @@ bool appSaveHeroNameTableSub::Load()
     }
     return false;
 }
-INCLUDE_ASM(_ZN23appSaveHeroNameTableSub9HasBufferEv); // bool appSaveHeroNameTableSub::HasBuffer(appSaveHeroNameTableSub *this)
+
+INCLUDE_ASM(_ZN23appSaveHeroNameTableSub9HasBufferEv);

@@ -1,61 +1,61 @@
 #include "include_asm.h"
 #include "app/calendar/date/cldDate.h"
 
-INCLUDE_ASM(cldDateDrawStart); // __int64 cldDateDrawStart(gfdTask *)
-INCLUDE_ASM(cldDateUpdateTask); // __int64 cldDateUpdateTask(gfdTask *a1, long double a2)
-INCLUDE_ASM(dateDrawShutdown); // void dateDrawShutdown(gfdTask *id)
-INCLUDE_ASM(cldDateDrawFrame); // int *cldDateDrawFrame(__int64)
-INCLUDE_ASM(cldDateDrawSlots); // void cldDateDrawSlots(cldDateMainWork *, int)
-INCLUDE_ASM(cldDateDrawIcon); // __int64 cldDateDrawIcon(cldIconWork *)
-INCLUDE_ASM(cldDateDrawCursor); // __int64 cldDateDrawCursor(cldDateCursorWork *)
-INCLUDE_ASM(cldDateUpdateAnim); // void cldDateUpdateAnim(cldDateAnimWork *, long double)
-INCLUDE_ASM(cldDateSetShow); // void cldDateSetShow(__int64)
-INCLUDE_ASM(cldDateIsDispOn); // __int64 cldDateIsDispOn(gfdTask *)
-INCLUDE_ASM(cldDateGetDrawDispIm); // char cldDateGetDrawDispIm()
-INCLUDE_ASM(cldDateDrawSetDayTime); // void cldDateDrawSetDayTime()
-INCLUDE_ASM(cldDateSetVisible); // void cldDateSetVisible(__int64 a1)
-INCLUDE_ASM(cldDateIsChanged); // __int64 cldDateIsChanged()
-INCLUDE_ASM(cldDateIsTypeChanging); // __int64 cldDateIsTypeChanging()
-INCLUDE_ASM(cldSetDateDrawShow); // void cldSetDateDrawShow(__int64 a1)
-INCLUDE_ASM(cldDateIsDispAllowed); // __int64 cldDateIsDispAllowed()
-INCLUDE_ASM(cldDateSnapshotState); // __int64 cldDateSnapshotState(cldDateSnapshot *)
-INCLUDE_ASM(cldDateRefreshState); // void cldDateRefreshState(cldDateState *)
-INCLUDE_ASM(cldDateDrawNumbers); // void cldDateDrawNumbers(_DWORD, float)
-INCLUDE_ASM(cldDateStartRoll); // void cldDateStartRoll(_DWORD, int, float)
-INCLUDE_ASM(cldDateIsOverrideOff); // __int64 cldDateIsOverrideOff()
-INCLUDE_ASM(cldDateStartTimeChange); // __int64 cldDateStartTimeChange(gfdTask *a1, int a2, int a3)
-INCLUDE_ASM(cldDateTaskCanRun); // __int64 cldDateTaskCanRun()
-INCLUDE_ASM(cldDateIsTimeChangeActive); // __int64 cldDateIsTimeChangeActive()
-INCLUDE_ASM(cldDateGetTime); // __int64 cldDateGetTime()
-INCLUDE_ASM(cldDateGetWeatherType); // __int64 cldDateGetWeatherType()
-INCLUDE_ASM(cldDateDrawIsFinished); // __int64 cldDateDrawIsFinished()
-INCLUDE_ASM(cldDateRequestRefresh); // void cldDateRequestRefresh()
-INCLUDE_ASM(cldDateSetFakeDate); // __int64 cldDateSetFakeDate(gfdTask *, _QWORD, _QWORD, _QWORD, _QWORD)
-INCLUDE_ASM(cldDateUpdateSlots); // __int64 cldDateUpdateSlots(gfdTask *a1)
-INCLUDE_ASM(cldDateChangeDispTaskExit); // __int64 cldDateChangeDispTaskExit(gfdTask *)
-INCLUDE_ASM(scrCommand_FAKE_DATE_SET); // __int64 scrCommand_FAKE_DATE_SET()
-INCLUDE_ASM(scrCommand_FAKE_DATE_RESET); // __int64 scrCommand_FAKE_DATE_RESET()
-INCLUDE_ASM(cldDateUpdateCursor); // __int64 cldDateUpdateCursor(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float a9, float a10, _DWORD *a11, int a12)
-INCLUDE_ASM(cldDrawWeekLabels); // void cldDrawWeekLabels(float *, float)
-INCLUDE_ASM(cldDateInitEntry); // __int64 cldDateInitEntry(cldDateEntry *, float)
-INCLUDE_ASM(cldDateSpawnRandom); // __int64 cldDateSpawnRandom(cldDateSpawn *, __int64, cldDateSpawnRange *)
-INCLUDE_ASM(cldDateTickTimer); // __int64 cldDateTickTimer(cldDateCallbacks *, char)
-INCLUDE_ASM(cldOrbitUpdate); // __int64 cldOrbitUpdate(float *, cldOrbitParams *, float)
-INCLUDE_ASM(cldSpriteDraw); // __int64 cldSpriteDraw(cldSpriteEntry *entry, sprWork_s *sprite, __int64 slotTable, float x, float y, float z, float alpha, float angleDeg)
-INCLUDE_ASM(cldParticleInit); // float cldParticleInit(cldParticle *, unsigned __int16)
-INCLUDE_ASM(cldDateTickTimerAlt); // __int64 cldDateTickTimerAlt(cldDateCallbacks *, char)
-INCLUDE_ASM(cldTimerAdvance); // bool cldTimerAdvance(cldTimer *, float)
-INCLUDE_ASM(cldEffectDraw); // void cldEffectDraw(cldEffect *, sprWork_s *, long double, long double, long double, long double, long double, __int64, cldEffectView *, __int64, __int64, __int64, __int64, cldEffectParams *)
-INCLUDE_ASM(cldDateRunCallback); // void cldDateRunCallback(cldDateCallbacks *, char)
-INCLUDE_ASM(cldPulseDraw); // __int64 cldPulseDraw(cldPulseWork *, cldPulseState *, unsigned int, float, float, long double, float, float)
-INCLUDE_ASM(cldSparkleDraw); // void cldSparkleDraw(cldDispWork *, cldSparkleState *, unsigned int, float, float, float, float, float)
-INCLUDE_ASM(cldClockDraw); // __int64 cldClockDraw(void *, cldClockState *, float, float, double, float, float)
-INCLUDE_ASM(cldTimerInit); // __int64 cldTimerInit(cldTimerInit_t *, float)
-INCLUDE_ASM(cldTimerUpdate); // __int64 cldTimerUpdate(cldTimerUpdate_t *, float)
-INCLUDE_ASM(cldDecoDrawRight); // void cldDecoDrawRight(cldDispWork *, cldDecoState *, float, float, double, long double, float)
-INCLUDE_ASM(cldDecoDrawLeft); // void cldDecoDrawLeft(cldDispWork *, cldDecoState *, float, float, double, long double, float)
-INCLUDE_ASM(cldSignDraw); // __int64 cldSignDraw(cldSignWork *, cldSignState *, unsigned int, float, long double, float, float, float)
-INCLUDE_ASM(cldGlowDraw); // void cldGlowDraw(cldGlowWork *, cldGlowState *, unsigned int, float, float, float, float, float)
-INCLUDE_ASM(cldKeyframeSample); // void cldKeyframeSample(float *valueA, float *valueB, float)
-INCLUDE_ASM(cldSparkInit); // float cldSparkInit(cldSpark *, float)
-INCLUDE_ASM(cldPathStep); // __int64 cldPathStep(cldPath *, void *, __int16, float)
+INCLUDE_ASM(cldDateDrawStart);
+INCLUDE_ASM(cldDateUpdateTask);
+INCLUDE_ASM(dateDrawShutdown);
+INCLUDE_ASM(cldDateDrawFrame);
+INCLUDE_ASM(cldDateDrawSlots);
+INCLUDE_ASM(cldDateDrawIcon);
+INCLUDE_ASM(cldDateDrawCursor);
+INCLUDE_ASM(cldDateUpdateAnim);
+INCLUDE_ASM(cldDateSetShow);
+INCLUDE_ASM(cldDateIsDispOn);
+INCLUDE_ASM(cldDateGetDrawDispIm);
+INCLUDE_ASM(cldDateDrawSetDayTime);
+INCLUDE_ASM(cldDateSetVisible);
+INCLUDE_ASM(cldDateIsChanged);
+INCLUDE_ASM(cldDateIsTypeChanging);
+INCLUDE_ASM(cldSetDateDrawShow);
+INCLUDE_ASM(cldDateIsDispAllowed);
+INCLUDE_ASM(cldDateSnapshotState);
+INCLUDE_ASM(cldDateRefreshState);
+INCLUDE_ASM(cldDateDrawNumbers);
+INCLUDE_ASM(cldDateStartRoll);
+INCLUDE_ASM(cldDateIsOverrideOff);
+INCLUDE_ASM(cldDateStartTimeChange);
+INCLUDE_ASM(cldDateTaskCanRun);
+INCLUDE_ASM(cldDateIsTimeChangeActive);
+INCLUDE_ASM(cldDateGetTime);
+INCLUDE_ASM(cldDateGetWeatherType);
+INCLUDE_ASM(cldDateDrawIsFinished);
+INCLUDE_ASM(cldDateRequestRefresh);
+INCLUDE_ASM(cldDateSetFakeDate);
+INCLUDE_ASM(cldDateUpdateSlots);
+INCLUDE_ASM(cldDateChangeDispTaskExit);
+INCLUDE_ASM(scrCommand_FAKE_DATE_SET);
+INCLUDE_ASM(scrCommand_FAKE_DATE_RESET);
+INCLUDE_ASM(cldDateUpdateCursor);
+INCLUDE_ASM(cldDrawWeekLabels);
+INCLUDE_ASM(cldDateInitEntry);
+INCLUDE_ASM(cldDateSpawnRandom);
+INCLUDE_ASM(cldDateTickTimer);
+INCLUDE_ASM(cldOrbitUpdate);
+INCLUDE_ASM(cldSpriteDraw);
+INCLUDE_ASM(cldParticleInit);
+INCLUDE_ASM(cldDateTickTimerAlt);
+INCLUDE_ASM(cldTimerAdvance);
+INCLUDE_ASM(cldEffectDraw);
+INCLUDE_ASM(cldDateRunCallback);
+INCLUDE_ASM(cldPulseDraw);
+INCLUDE_ASM(cldSparkleDraw);
+INCLUDE_ASM(cldClockDraw);
+INCLUDE_ASM(cldTimerInit);
+INCLUDE_ASM(cldTimerUpdate);
+INCLUDE_ASM(cldDecoDrawRight);
+INCLUDE_ASM(cldDecoDrawLeft);
+INCLUDE_ASM(cldSignDraw);
+INCLUDE_ASM(cldGlowDraw);
+INCLUDE_ASM(cldKeyframeSample);
+INCLUDE_ASM(cldSparkInit);
+INCLUDE_ASM(cldPathStep);

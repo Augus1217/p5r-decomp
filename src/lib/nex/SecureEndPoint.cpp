@@ -1,33 +1,33 @@
 #include "include_asm.h"
 #include "lib/nex/SecureEndPoint.h"
 
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPointD1Ev); // void nn::nex::SecureEndPoint::~SecureEndPoint(nn::nex::SecureEndPoint *)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPointD0Ev); // void nn::nex::SecureEndPoint::~SecureEndPoint(nn::nex::SecureEndPoint *)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint20RegisterEventHandlerEPNS0_20EndPointEventHandlerE); // nn::nex::qResult nn::nex::SecureEndPoint::RegisterEventHandler(nn::nex::SecureEndPoint *this, nn::nex::EndPointEventHandler *)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint8_ConnectEPNS0_6BufferES3_PFvPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextEERS8_j); // nn::nex::qResult nn::nex::SecureEndPoint::_Connect(nn::nex::SecureEndPoint *this, nn::nex::Buffer *, nn::nex::Buffer *, void *, nn::nex::UserContext *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint11_DisconnectEPFvPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextEERS6_j); // nn::nex::qResult nn::nex::SecureEndPoint::_Disconnect(nn::nex::SecureEndPoint *this, void *, nn::nex::UserContext *, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18DisconnectCallbackEPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextE); // __int64 nn::nex::SecureEndPoint::DisconnectCallback(nn::nex::SecureEndPoint *this, nn::nex::EndPoint *, nn::nex::qResult *, nn::nex::UserContext *)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint5_SendEPNS0_6BufferEjbhj); // ReturnBuffer24 nn::nex::SecureEndPoint::_Send(nn::nex::SecureEndPoint *this, nn::nex::Buffer *, unsigned int, bool, unsigned __int8, unsigned int)
-INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint6GetRTTEv); // __int64 nn::nex::SecureEndPoint::GetRTT(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint13GetRTTAverageEv); // __int64 nn::nex::SecureEndPoint::GetRTTAverage(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint14IsNotConnectedEv); // __int64 nn::nex::SecureEndPoint::IsNotConnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint12IsConnectingEv); // __int64 nn::nex::SecureEndPoint::IsConnecting(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint15IsDisconnectingEv); // __int64 nn::nex::SecureEndPoint::IsDisconnecting(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint8IsFaultyEv); // __int64 nn::nex::SecureEndPoint::IsFaulty(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint11IsConnectedEv); // __int64 nn::nex::SecureEndPoint::IsConnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint15PeerIsConnectedEv); // __int64 nn::nex::SecureEndPoint::PeerIsConnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18PeerIsDisconnectedEv); // __int64 nn::nex::SecureEndPoint::PeerIsDisconnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SetPeerConnectedEv); // __int64 nn::nex::SecureEndPoint::SetPeerConnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19SetPeerDisconnectedEv); // __int64 nn::nex::SecureEndPoint::SetPeerDisconnected(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint18GetConnectionStateEv); // __int64 nn::nex::SecureEndPoint::GetConnectionState(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18SetConnectionStateENS0_8EndPoint16_ConnectionStateE); // __int64 nn::nex::SecureEndPoint::SetConnectionState(nn::nex::SecureEndPoint *this, nn::nex::EndPoint::_ConnectionState)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19SetKeepAliveTimeoutEj); // __int64 nn::nex::SecureEndPoint::SetKeepAliveTimeout(nn::nex::SecureEndPoint *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19GetKeepAliveTimeoutEv); // __int64 nn::nex::SecureEndPoint::GetKeepAliveTimeout(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint17SetMaxSilenceTimeEj); // __int64 nn::nex::SecureEndPoint::SetMaxSilenceTime(nn::nex::SecureEndPoint *this, unsigned int)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint17GetMaxSilenceTimeEv); // __int64 nn::nex::SecureEndPoint::GetMaxSilenceTime(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SetEncryptionKeyERKNS0_3KeyE); // __int64 nn::nex::SecureEndPoint::SetEncryptionKey(nn::nex::SecureEndPoint *this, nn::nex::Key *)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16GetEncryptionKeyEv); // __int64 nn::nex::SecureEndPoint::GetEncryptionKey(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SignalFaultEventENS0_14NetFaultReasonEb); // __int64 nn::nex::SecureEndPoint::SignalFaultEvent(nn::nex::SecureEndPoint *this, nn::nex::NetFaultReason, bool)
-INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint20IsAnyPacketProcessedEv); // __int64 nn::nex::SecureEndPoint::IsAnyPacketProcessed(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint26GetSupportedFunctionsFlagsEv); // __int64 nn::nex::SecureEndPoint::GetSupportedFunctionsFlags(nn::nex::SecureEndPoint *this)
-INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint21GetSignaledFaultErrorEv); // __int64 nn::nex::SecureEndPoint::GetSignaledFaultError(nn::nex::SecureEndPoint *this)
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPointD1Ev);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPointD0Ev);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint20RegisterEventHandlerEPNS0_20EndPointEventHandlerE);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint8_ConnectEPNS0_6BufferES3_PFvPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextEERS8_j);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint11_DisconnectEPFvPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextEERS6_j);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18DisconnectCallbackEPNS0_8EndPointENS0_7qResultEPKNS0_11UserContextE);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint5_SendEPNS0_6BufferEjbhj);
+INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint6GetRTTEv);
+INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint13GetRTTAverageEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint14IsNotConnectedEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint12IsConnectingEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint15IsDisconnectingEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint8IsFaultyEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint11IsConnectedEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint15PeerIsConnectedEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18PeerIsDisconnectedEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SetPeerConnectedEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19SetPeerDisconnectedEv);
+INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint18GetConnectionStateEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint18SetConnectionStateENS0_8EndPoint16_ConnectionStateE);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19SetKeepAliveTimeoutEj);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint19GetKeepAliveTimeoutEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint17SetMaxSilenceTimeEj);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint17GetMaxSilenceTimeEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SetEncryptionKeyERKNS0_3KeyE);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16GetEncryptionKeyEv);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint16SignalFaultEventENS0_14NetFaultReasonEb);
+INCLUDE_ASM(_ZN2nn3nex14SecureEndPoint20IsAnyPacketProcessedEv);
+INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint26GetSupportedFunctionsFlagsEv);
+INCLUDE_ASM(_ZNK2nn3nex14SecureEndPoint21GetSignaledFaultErrorEv);
