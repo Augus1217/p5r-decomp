@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "target/core/src/kernel/gfdMem.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/event/evtFileCache.h"
 
 void *j_gfdMemAllocCore_0(s64 a1)
 {
@@ -17,7 +18,11 @@ void *appAllocAligned(u32 a1, s64 a2)
 }
 
 #else
-INCLUDE_ASM(appAllocAligned);
+void *appAllocAligned(u32 size, s64 align)
+{
+    return j_gfdRsdxHeapAllocAlign(size, align);
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -30,7 +35,11 @@ void *gfdMemCallocCore(u32 a1, s64 a2)
 }
 
 #else
-INCLUDE_ASM(gfdMemCallocCore);
+void *gfdMemCallocCore(u32 count, s64 size)
+{
+    return gfdMemCalloc(count, size);
+}
+
 #endif
 
 void j_gfdMemFree_2(void *a1)
@@ -38,8 +47,18 @@ void j_gfdMemFree_2(void *a1)
     gfdMemFree(a1);
 }
 
-INCLUDE_ASM(appGetEvtFileCache);
-INCLUDE_ASM(appPakFileCacheCreate);
+evtFileCacheManager *appGetEvtFileCache(void)
+{
+    return appEvtFileCache;
+}
+
+s64 appPakFileCacheCreate(void)
+{
+    evtFileCacheManager *pCache = evtFileCacheCreate(512, 262144000);
+
+    appEvtFileCache = pCache;
+    return (s64)pCache;
+}
 
 s32 appIsEvtFileCacheEnabled()
 {

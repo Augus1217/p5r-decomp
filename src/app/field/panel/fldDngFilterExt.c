@@ -1,6 +1,18 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDngFilterExt.h"
+#include "app/field/fldCommon.h"
 
-INCLUDE_ASM(fldDngFilterParamGet);
-INCLUDE_ASM(fldDngFilterScaleGet);
-INCLUDE_ASM(fldDngFilterOffsetGet);
+s64 fldDngFilterParamGet(void)
+{
+    return fldDngFilterParam;
+}
+
+s64 fldDngFilterScaleGet(void)
+{
+    return fldDngFilterScale;
+}
+
+s64 fldDngFilterOffsetGet(void)
+{
+    return fldDngFilterOffset;
+}

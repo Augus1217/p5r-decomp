@@ -134,8 +134,13 @@ s32 appDeviceStubReturnZeroA(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(appDeviceStubReturnZeroA);
+s32 appDeviceStubReturnZeroA()
+{
+    return 0;
+}
+
 #endif
 
 #endif
@@ -154,8 +159,13 @@ s32 appDeviceStubReturnZeroB(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(appDeviceStubReturnZeroB);
+s32 appDeviceStubReturnZeroB()
+{
+    return 0;
+}
+
 #endif
 
 #endif
@@ -174,8 +184,13 @@ s32 appDeviceStubReturnZeroC(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(appDeviceStubReturnZeroC);
+s32 appDeviceStubReturnZeroC()
+{
+    return 0;
+}
+
 #endif
 
 #endif
@@ -199,8 +214,13 @@ s32 appDeviceStubReturnZeroD(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(appDeviceStubReturnZeroD);
+s32 appDeviceStubReturnZeroD()
+{
+    return 0;
+}
+
 #endif
 
 #endif

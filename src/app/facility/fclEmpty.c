@@ -59,7 +59,18 @@ u16 *fclHeadPairSwap(fclU16Pair *a0)
 }
 
 #else
+#ifdef NON_MATCHING
+// 4/9 words differ
+u16 *fclHeadPairSwap(fclU16Pair *a0)
+{
+    a0->x = __builtin_bswap16(a0->x);
+    a0->y = __builtin_bswap16(a0->y);
+    return &a0->x;
+}
+#else
 INCLUDE_ASM(fclHeadPairSwap);
+#endif
+
 #endif
 
 u16 *fclSparseSwap(fclSparse *pSparse)

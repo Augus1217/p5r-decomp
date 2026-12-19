@@ -74,8 +74,13 @@ s32 gfdStubReturnZeroFifth(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(gfdStubReturnZeroFifth);
+s32 gfdStubReturnZeroFifth()
+{
+    return 0;
+}
+
 #endif
 
 #endif

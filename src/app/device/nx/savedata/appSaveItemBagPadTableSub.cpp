@@ -2,8 +2,22 @@
 #include "app/device/nx/savedata/appSaveItemBagPadTableSub.h"
 #include "app/data/datGlobal.h"
 
-INCLUDE_ASM(_ZN25appSaveItemBagPadTableSub9SetBufferEPvm);
-INCLUDE_ASM(_ZN25appSaveItemBagPadTableSub7GetSizeEv);
+s64 appSaveItemBagPadTableSub::SetBuffer(void *a0, u64 a1)
+{
+    void *buffer = a0;
+
+    if (a1 < 4 || buffer == nullptr)
+    {
+        buffer = nullptr;
+    }
+    m_pBuffer = buffer;
+    return (s64)this;
+}
+
+s64 appSaveItemBagPadTableSub::GetSize()
+{
+    return 4;
+}
 
 bool appSaveItemBagPadTableSub::Save()
 {
@@ -47,4 +61,19 @@ bool appSaveItemBagPadTableSub::Load()
     return false;
 }
 
+#ifdef NON_MATCHING
+// 1/9 words differ
+s64 appSaveItemBagPadTableSub::SwapEndian()
+{
+    u32 *pData = (u32 *)m_pBuffer;
+
+    if (pData == nullptr)
+    {
+        return 0;
+    }
+    *pData = __builtin_bswap32(*pData);
+    return 1;
+}
+#else
 INCLUDE_ASM(_ZN25appSaveItemBagPadTableSub10SwapEndianEv);
+#endif
