@@ -33,6 +33,7 @@ void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
         btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, (btlCameraTargetPosition *)target);
     }
 }
+
 #else
 INCLUDE_ASM(btlEventCmdCamUpdateLookAt);
 #endif

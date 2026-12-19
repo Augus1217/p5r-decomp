@@ -2,6 +2,7 @@
 #include "app/battle/boss/btlBoss_BANK.h"
 #include "app/data/datGlobal.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
@@ -9,10 +10,27 @@ INCLUDE_ASM(_ZN3btl4boss4BANK10IsOwnEnemyEP24btlBoss_BANKEnemyArg_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
 INCLUDE_ASM(_ZN3btl4boss4BANK12GetCommandIdEP26btlBoss_BANKCommandArg_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK8DestructEv);
-INCLUDE_ASM(_ZN3btl4boss4BANK15DestructAndFreeEv);
+void btl::boss::BANK::DestructAndFree()
+{
+    Destruct();
+    gfw::MemObject::operator delete(this);
+}
+
 INCLUDE_ASM(_ZN21btlBossBANKActionListD0Ev);
-INCLUDE_ASM(_ZN21btlBossBANKActionList10CreateNodeElll);
-INCLUDE_ASM(_ZN21btlBossBANKActionList10DeleteNodeEP19btlBossUnitNode_tag);
+s64 btlBossBANKActionList::CreateNode(s64 a0, s64 a3, s64 a4)
+{
+    return (s64)gfw::MemObject::operator new(24);
+}
+
+void btlBossBANKActionList::DeleteNode(btlBossUnitNode *pNode)
+{
+    if (pNode != nullptr)
+    {
+        pNode->pUnit = 0;
+        gfw::MemObject::operator delete(pNode);
+    }
+}
+
 INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPcPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
@@ -29,6 +47,7 @@ s64 btl::boss::BANK::TryActionEndTurn()
 {
     return vf23();
 }
+
 #else
 INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEv);
 #endif

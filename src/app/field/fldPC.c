@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldPC.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldPCInfoInit);
 INCLUDE_ASM(fldPCInfoRelease);
@@ -33,7 +34,16 @@ INCLUDE_ASM(fldPCIsIdle);
 INCLUDE_ASM(fldPCSyncCopyFromSave);
 INCLUDE_ASM(fldPCGetEnemyLockOnNo);
 INCLUDE_ASM(fldPCIsFlagSet);
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 fldPCIsStealth(fldPCStealthWork *a0)
+{
+    return a0->flags & 1;
+}
+#else
 INCLUDE_ASM(fldPCIsStealth);
+#endif
+
 INCLUDE_ASM(fldPCResetPause);
 INCLUDE_ASM(fldPCIsTranslucent);
 INCLUDE_ASM(fldPCIsActionIdle);
@@ -52,12 +62,20 @@ INCLUDE_ASM(fldPCTaskUpdate);
 INCLUDE_ASM(fldPCResetPos);
 INCLUDE_ASM(fldPCCheckCoverEnable);
 INCLUDE_ASM(fldPCIsInputActive);
-INCLUDE_ASM(fldPCIsStopped);
+bool fldPCIsStopped(fldUnitView5E8A *a0)
+{
+    return a0->mode == 11;
+}
+
 INCLUDE_ASM(fldPCTaskClearCover);
 INCLUDE_ASM(fldPCReqEnvChange);
 INCLUDE_ASM(fldPCCheckWireMove);
 INCLUDE_ASM(fldPCSetWireSpeed);
-INCLUDE_ASM(fldPCIsSpecialState);
+bool fldPCIsSpecialState(fldPCStateView *a0)
+{
+    return a0->state == 9;
+}
+
 INCLUDE_ASM(checkCPosTarget);
 INCLUDE_ASM(fldPCCheckSearchFlag);
 INCLUDE_ASM(fldPCGetFieldFlag);
@@ -66,7 +84,11 @@ INCLUDE_ASM(fldPCCheckEnemyAppear);
 INCLUDE_ASM(fldPCCheckTargetEnemy);
 INCLUDE_ASM(fldPCCheckMoveable);
 INCLUDE_ASM(fldPCIsBusy);
-INCLUDE_ASM(fldPCIsDown);
+bool fldPCIsDown(fldUnitView5E2C *a0)
+{
+    return a0->mode == 8;
+}
+
 INCLUDE_ASM(fldPCIsStealthMoveState);
 INCLUDE_ASM(fldPCCheckEncountBit8);
 INCLUDE_ASM(fldPCCheckEncountBit10);
@@ -75,7 +97,11 @@ INCLUDE_ASM(fldPCGetCposTargetId);
 INCLUDE_ASM(fldPCClearCoverBits);
 INCLUDE_ASM(fldPCCheckAttackFlag);
 INCLUDE_ASM(checkWalkStopCondition);
-INCLUDE_ASM(fldPCGetSneakFlag);
+s32 fldPCGetSneakFlag(fldPCSneakFlags *a0)
+{
+    return a0->flags & 1;
+}
+
 INCLUDE_ASM(fldPCGetCPosID);
 INCLUDE_ASM(fldPCResetBreadCrumb);
 INCLUDE_ASM(fldPCBreadCrumbUpdate);
@@ -90,7 +116,21 @@ INCLUDE_ASM(fldPCSetCrouchOnly);
 INCLUDE_ASM(fldPCSetWalkOnly);
 INCLUDE_ASM(fldPCReqLookAround);
 INCLUDE_ASM(fldPCClearWalkLookAt);
+#ifdef NON_MATCHING
+// 5/6 words differ
+void fldPCSetGlimpse(fldPCGlimpse *a0, char a1)
+{
+    s32 flags = a0->flags & 0xFFFBFFFF;
+    if ((a1 & 1) == 0)
+    {
+        flags |= 0x40000;
+    }
+    a0->flags = flags;
+}
+#else
 INCLUDE_ASM(fldPCSetGlimpse);
+#endif
+
 INCLUDE_ASM(fldPCSetCoverEnable);
 INCLUDE_ASM(fldPCIsFloating);
 INCLUDE_ASM(fldPCSetPassGate);
@@ -98,7 +138,11 @@ INCLUDE_ASM(fldPCGetFloatingEntry);
 INCLUDE_ASM(fldPCEnableControl);
 INCLUDE_ASM(fldPCDisableControl);
 INCLUDE_ASM(fldPCPanelOpen);
-INCLUDE_ASM(fldPCIsPanelOpen);
+s32 fldPCIsPanelOpen(gfdTask *a1)
+{
+    return a1->workData->activeBits & 1;
+}
+
 INCLUDE_ASM(fldPCPanelClose);
 INCLUDE_ASM(fldPCSetHandItemAnim);
 INCLUDE_ASM(fldPCGetHandItemUnit);
@@ -121,17 +165,34 @@ INCLUDE_ASM(fldPCSearchCoverPos);
 INCLUDE_ASM(fldPCCheckCoverPos);
 INCLUDE_ASM(stealthMoveInit);
 INCLUDE_ASM(fldPCSetAttackEff);
+#ifdef NON_MATCHING
+// 1/5 words differ
+s32 fldPCCheckAttackEff(gfdTask *a1)
+{
+    return a1->workData->pcFlags & 1;
+}
+#else
 INCLUDE_ASM(fldPCCheckAttackEff);
+#endif
+
 INCLUDE_ASM(fldPCSetAttackPreEff);
 INCLUDE_ASM(fldPCCheckAttackPreEff);
 INCLUDE_ASM(fldPCSetMeshAttach);
-INCLUDE_ASM(fldPCCheckHitEff);
+s32 fldPCCheckHitEff(gfdTask *a1)
+{
+    return a1->workData->pcState.state & 1;
+}
+
 INCLUDE_ASM(fldPCSetSubMeshAttach);
 INCLUDE_ASM(fldPCCheckHitPreEff);
 INCLUDE_ASM(fldPCSetEffectAttach);
 INCLUDE_ASM(fldPCCheckHoldFlag);
 INCLUDE_ASM(fldPCSetModelAttach);
-INCLUDE_ASM(fldPCCheckAttachFlag);
+s32 fldPCCheckAttachFlag(gfdTask *a1)
+{
+    return a1->workData->isShown & 1;
+}
+
 INCLUDE_ASM(fldPCChangeAttachMesh);
 INCLUDE_ASM(fldPCCheckApproachEnemy);
 INCLUDE_ASM(fldPCGetRateLinear);
@@ -140,7 +201,11 @@ INCLUDE_ASM(fldPCCheckPauseFlag);
 INCLUDE_ASM(fldPCClearPauseFlag);
 INCLUDE_ASM(fldPCStartSearchObject);
 INCLUDE_ASM(fldPCGetLocalValue);
-INCLUDE_ASM(fldPCClearStopFlag);
+void fldPCClearStopFlag(fldPCPauseWork *a0)
+{
+    a0->pauseFlags &= ~2;
+}
+
 INCLUDE_ASM(fldPCCameraEventEnd);
 INCLUDE_ASM(fldPCSetInfoFlag);
 INCLUDE_ASM(fldPCStartSyncCover);
@@ -202,7 +267,16 @@ INCLUDE_ASM(stealthActionUpdate);
 INCLUDE_ASM(fldPCUpdateCPosList);
 INCLUDE_ASM(fldPCReqCamTarget);
 INCLUDE_ASM(cameraHitUpdate);
+#ifdef NON_MATCHING
+// 3/6 words differ
+s64 fldPCCompareKey(fldPCSortKey *a0, fldPCSortItem *a1)
+{
+    return (s32)(a0->value - a1->sortKey);
+}
+#else
 INCLUDE_ASM(fldPCCompareKey);
+#endif
+
 INCLUDE_ASM(fldPCUpdateAreaPos);
 INCLUDE_ASM(fldPCCalcCPosPos);
 INCLUDE_ASM(stealthAttackInit);

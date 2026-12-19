@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpRoot.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(cmpRootReturnTitleMenuInit);
 INCLUDE_ASM(cmpCursorMoveToIndex);
@@ -38,11 +39,24 @@ INCLUDE_ASM(cmpRootDrawMenuIcon);
 INCLUDE_ASM(cmpRootDrawPageStamps);
 INCLUDE_ASM(cmpChgCursorDrawSet);
 INCLUDE_ASM(cmpPadSyncCampRoot);
-INCLUDE_ASM(cmpRootGetEndFlag);
+s32 cmpRootGetEndFlag(cmpRootEndState *a0)
+{
+    return a0->endFlag;
+}
+
 INCLUDE_ASM(cmpRootCursorStep);
 INCLUDE_ASM(cmpRootPanelFree);
 INCLUDE_ASM(cmpRootStatusShow);
-INCLUDE_ASM(cmpRootStatusPoll);
+bool cmpRootStatusPoll(cmpRootStatusHost *a0)
+{
+    bool updated = fldPanelEntryUpdate(a0->pPanel);
+    if (updated)
+    {
+        a0->isPending = 0;
+    }
+    return updated;
+}
+
 INCLUDE_ASM(cmpChgCursorCampRoot);
 INCLUDE_ASM(cmpRootObjectInit);
 INCLUDE_ASM(cmpRootObjectDestroy);

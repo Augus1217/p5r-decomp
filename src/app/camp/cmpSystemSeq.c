@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/camp/cmpSystemSeq.h"
+#include "app/camp/cmpConfig.h"
+#include "app/script/cmpKey.h"
+#include "app/camp/cmpDrawHelp.h"
+#include "app/camp/cmpDraw.h"
+#include "app/camp/cmpDrawEffect.h"
 
 INCLUDE_ASM(cmpSystemSeqDrawLineStrip);
 INCLUDE_ASM(cmpDrawLineupSlot);
@@ -8,8 +13,24 @@ INCLUDE_ASM(cmpSystemSeqReleaseMeshAsync);
 INCLUDE_ASM(cmpSystemSequence);
 INCLUDE_ASM(cmpSystemSeqStartTutorialDefault);
 INCLUDE_ASM(configWrap);
-INCLUDE_ASM(cmpCampMenuDispatch);
-INCLUDE_ASM(cmpTaskWorkIsEnabled);
+s64 cmpCampMenuDispatch(cmpCampMenu *a1)
+{
+    if (cmpConfigIsPcMenu())
+    {
+        return cmpCampMenuIsDetailClosing(a1);
+    }
+    return cmpCampMenuGetBusyFlag(a1);
+}
+
+s64 cmpTaskWorkIsEnabled(cmpTaskWork *work)
+{
+    if (cmpConfigIsPcMenu())
+    {
+        return cmpTaskWorkIsPcVisible(work);
+    }
+    return cmpTaskWorkIsFinished(work);
+}
+
 INCLUDE_ASM(cmpMemoryCardStart);
 INCLUDE_ASM(cmpCalendarCheckEnd);
 INCLUDE_ASM(cmpMemoryCardStop);
@@ -28,11 +49,31 @@ INCLUDE_ASM(cmpSystemTaskNotify);
 INCLUDE_ASM(TestDrawTextCallBack);
 INCLUDE_ASM(cmpMainTaskGet);
 INCLUDE_ASM(cmpStatusSkillPageDraw);
-INCLUDE_ASM(cmpCampMenuEnter);
+s64 cmpCampMenuEnter(void)
+{
+    return cmpKeyHelpUpdate(0);
+}
+
 INCLUDE_ASM(cmpSystemSeqStartTutorialFromArg);
 INCLUDE_ASM(cmpCampConfigTask);
-INCLUDE_ASM(cmpCampMenuRefresh);
-INCLUDE_ASM(cmpTaskWorkIsActive);
+s64 cmpCampMenuRefresh(cmpCampMenu *a1)
+{
+    if (cmpConfigIsPcMenu())
+    {
+        return cmpCampMenuIsDetailClosing(a1);
+    }
+    return cmpCampMenuGetBusyFlag(a1);
+}
+
+s64 cmpTaskWorkIsActive(cmpTaskWork *work)
+{
+    if (cmpConfigIsPcMenu())
+    {
+        return cmpTaskWorkIsPcVisible(work);
+    }
+    return cmpTaskWorkIsFinished(work);
+}
+
 INCLUDE_ASM(cmpMemoryCardStartAlt);
 INCLUDE_ASM(cmpMemoryCardWaitFade);
 INCLUDE_ASM(cmpMemoryCardStopAlt);
@@ -46,8 +87,16 @@ INCLUDE_ASM(cmpSystemSeqSetSelectItems);
 INCLUDE_ASM(cmpSystemSeqSetSelectList);
 INCLUDE_ASM(cmpSystemSeqInitPadNav);
 INCLUDE_ASM(cmpTaskGetDrawBlock);
-INCLUDE_ASM(cmpTaskGetInputBlock);
-INCLUDE_ASM(cmpTaskGetListBlock);
+s64 cmpTaskGetInputBlock(s64 a1)
+{
+    return a1 + 40;
+}
+
+cmpListBlock *cmpTaskGetListBlock(s64 a1)
+{
+    return a1 + 48;
+}
+
 INCLUDE_ASM(cmpTaskGetTextBlock);
 INCLUDE_ASM(cmpCampTaskResolve);
 INCLUDE_ASM(cmpTaskReleaseBlock);

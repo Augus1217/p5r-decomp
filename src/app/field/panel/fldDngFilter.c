@@ -1,7 +1,14 @@
 #include "include_asm.h"
 #include "app/field/panel/fldDngFilter.h"
 
-INCLUDE_ASM(fldDngFilterSetPending);
+void fldDngFilterSetPending(void)
+{
+    if (fldDngFilterGamePtr != NULL)
+    {
+        fldDngFilterFlags |= 1;
+    }
+}
+
 INCLUDE_ASM(fldDngFilterCreate);
 INCLUDE_ASM(fldDngFilterUpdateCamera);
 INCLUDE_ASM(fldDngFilterCalcParam);
@@ -11,7 +18,11 @@ INCLUDE_ASM(fldDngFilterRelease);
 INCLUDE_ASM(fldDngFilterSetEnable);
 INCLUDE_ASM(fldMainSetStatus);
 INCLUDE_ASM(fldDngFilterSetDefaultAlpha);
-INCLUDE_ASM(fldGimmickObjectReset);
+void fldGimmickObjectReset(fldGimmickObjectWork *a0)
+{
+    a0->pParam->stateId = 0xFF;
+}
+
 INCLUDE_ASM(fldGimmickObjectExtSetRate);
 INCLUDE_ASM(fldMainSetEnable);
 INCLUDE_ASM(fldMainSetVisible);

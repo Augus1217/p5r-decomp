@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpItem.h"
+#include "app/camp/cmpSet.h"
 
 INCLUDE_ASM(cmpItemListInit);
 INCLUDE_ASM(cmpSetItemRefs);
@@ -13,7 +14,16 @@ INCLUDE_ASM(cmpItemStub);
 INCLUDE_ASM(cmpItemLatch);
 INCLUDE_ASM(cmpItemUpdate);
 INCLUDE_ASM(cmpPersonaSkillRowDraw);
-INCLUDE_ASM(cmpCampItemDraw);
+char cmpCampItemDraw(cmpCampItemEntry *a0)
+{
+    if (a0->kind == 16)
+    {
+        return 1;
+    }
+    cmpItemListDraw((cmpItemListWork *)a0);
+    return 0;
+}
+
 INCLUDE_ASM(cmpItemListDraw);
 INCLUDE_ASM(cmpItemDrawFrontPage);
 INCLUDE_ASM(cmpChgCursorCampItem);
@@ -28,7 +38,16 @@ INCLUDE_ASM(cmpUpdateForceCampItem);
 INCLUDE_ASM(cmpAnimSyncCampConfig);
 INCLUDE_ASM(cmpPersonaWorkEnd);
 INCLUDE_ASM(cmpItemPanelStart);
-INCLUDE_ASM(cmpItemPanelIsDone);
+bool cmpItemPanelIsDone(cmpItemPanelWait *a0)
+{
+    bool done = fldPanelEntryUpdate((fldPersonaStatusPanelView *)a0->pView);
+    if (done)
+    {
+        a0->waitFlags &= ~1;
+    }
+    return done;
+}
+
 INCLUDE_ASM(cmpItemClassifyResult);
 INCLUDE_ASM(cmpItemRandomizeDirs);
 INCLUDE_ASM(cmpItemGetPanelMode);
