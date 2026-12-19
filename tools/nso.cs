@@ -715,6 +715,25 @@ static class UnitCheck
         }
         foreach (var e in link.Errors.Where(e => !link.Sections.Any(s => e.Pc >= s.Address && e.Pc < s.Address + s.Size)))
             report.AppendLine(e.Message);
+        // a draft the preprocessor dropped is missing from the object: every function the split gave the unit
+        // must be placed (build/src/<unit>.o -> the unit's line in asm/unit_functions.txt)
+        var unitName = Path.ChangeExtension(Path.GetRelativePath("build/src", objectPath), null).Replace('\\', '/');
+        var list = Path.Combine("asm", "unit_functions.txt");
+        var placed = link.Sections.Select(s => s.Address).ToHashSet();
+        var addresses = Symbols.Read(symbolsPath).Where(s => s.Func).GroupBy(s => Split.GetFileName(s.Name)).ToDictionary(g => g.Key, g => g.First().Address);
+        if (File.Exists(list))
+            foreach (var line in File.ReadLines(list))
+            {
+                var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (words.Length == 0 || words[0] != unitName)
+                    continue;
+                foreach (var f in words[1..])
+                    if (addresses.TryGetValue(f, out var address) && !placed.Contains(address))
+                    {
+                        failed++;
+                        report.AppendLine($"MISSING  {f}: not in the object");
+                    }
+            }
         report.AppendLine($"{objectPath}: {matched} of {matched + failed} functions match");
         Console.Write(report);
         if (failed > 0)
