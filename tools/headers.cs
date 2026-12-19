@@ -1373,7 +1373,7 @@ sealed partial class Emitter
         "s8", "u8", "s16", "u16", "s32", "u32", "s64", "u64", "f32", "f64",
     };
 
-    [GeneratedRegex(@"^operator(\(\)|\[\]|[^\w\s()\[\]]+)$")]
+    [GeneratedRegex(@"^operator(\(\)|\[\]|[^\w\s()\[\]]+| (new|delete)(\[\])?)$")]
     private static partial Regex Operator();
 
     readonly Model model;
@@ -2379,6 +2379,13 @@ sealed partial class Emitter
         if (!hasThis && leaf.StartsWith("operator", StringComparison.Ordinal) && leaf is not ("operator new" or "operator delete"))
         {
             model.Skipped.Add($"method {f.Name}: operator without this");
+            return null;
+        }
+        // C++ requires these return types; an IDB guess like s64 would not compile.
+        if (leaf.StartsWith("operator new", StringComparison.Ordinal) && ret.Declare("x") != "void *x"
+            || leaf.StartsWith("operator delete", StringComparison.Ordinal) && ret.Declare("x") != "void x")
+        {
+            model.Skipped.Add($"method {f.Name}: operator return type");
             return null;
         }
         var (list, types) = dtor ? ("", "") : parameters.Value;
