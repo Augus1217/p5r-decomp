@@ -28,7 +28,7 @@ INCLUDE_ASM(scrSelectGenericIsEnd);
 // 6/7 words differ
 void fclBankManagerSetNoRelease(itfBankManagerFlagRef *a0, char a1)
 {
-    u16 *flags = (u16 *)a0->pFlags;
+    u16 *flags = a0->pFlags;
     u16 value = 0;
 
     if (a1 & 1)

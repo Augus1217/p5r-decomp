@@ -594,7 +594,7 @@ void fldCrowdObjUpdateExt(s32 *a0, fldCrowdTargetPosExt *a1, long double a2, lon
 void fldVecCalcAngle(fldUnitAnimalPoint *a0, long double a1);
 void fldYawCalcQuat(fldPCDPosQuery *a0, f32 a1);
 void fldCrowdObjUpdateMove(fldUnitAnimalParam *a0, fldCrowdTargetPos *a1, f32 *a3, long double a4, long double a5);
-void fldCrowdObjSetPartFlag(fldCrowdObjFlags *a0, s32 a1, char a2);
+void fldCrowdObjSetPartFlag(fldCrowdObjFlags *a0, s32 a1, bool a2);
 void fldCrowdObjFadeIn(fldCrowdObjFade *a0, s32 a1, s32 a2);
 void fldCrowdObjFadeOut(fldCrowdObjFade *a0, s32 a1, s32 a2);
 s64 fldModelGetNodeInfo(fldUnitAnimalBuffer *a0);

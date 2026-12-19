@@ -38,7 +38,7 @@ s32 btlDungeonMatchStartRequest(s64 a1, s64 a2, s64 a3);
 s32 btlDungeonMatchUpdate(void);
 bool btlDungeonMatchAdvance(void);
 s32 btlPackageGetCapacity(void);
-void btlNetLoginProcStart(s64 a0, char a1);
+void btlNetLoginProcStart(s64 a0, bool a1);
 s64 appSoftKeyboardTask(gfdTask *a0);
 extern s32 gfdPlayGOResult HIDDEN;
 extern gfdStateData *gameState HIDDEN;

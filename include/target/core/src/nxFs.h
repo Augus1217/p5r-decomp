@@ -94,7 +94,7 @@ class gfdRainTextureState
 public:
     u8 m_unk8[80]; ///< 0x8
     gameRainTextureValue *m_pCurrent; ///< 0x58
-    s64 m_pEnd; ///< 0x60
+    gameRainTextureValue *m_pEnd; ///< 0x60
 
     virtual ~gfdRainTextureState();
     bool IsIdle();

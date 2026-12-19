@@ -101,7 +101,7 @@ INCLUDE_ASM(gfdExtensionDescCreate);
 s64 gfdExtensionDescRead(gfdStream *a1)
 {
     gfdExtensionDesc *pDesc;
-    pDesc = (gfdExtensionDesc *)gfdChipAllocCore(40, 0, 0, 0);
+    pDesc = (gfdExtensionDesc *)gfdChipAllocCore(40);
     gfdDevMemSetZero(pDesc, 40);
     *(u32 *)pDesc->unk0 = 0x10006;
     pDesc->key = gfdStreamReadInt32(a1);
@@ -135,7 +135,7 @@ INCLUDE_ASM(gfdExtensionPairCreate);
 s64 gfdExtensionValueRead(gfdStream *a1)
 {
     gfdExtensionValue *pValue;
-    pValue = (gfdExtensionValue *)gfdChipAllocCore(32, 0, 0, 0);
+    pValue = (gfdExtensionValue *)gfdChipAllocCore(32);
     gfdDevMemSetZero(pValue, 32);
     *(u32 *)pValue->unk0 = 0x10008;
     pValue->value = gfdStreamReadFloat(a1);

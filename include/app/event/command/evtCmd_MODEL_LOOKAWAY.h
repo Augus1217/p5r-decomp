@@ -7,11 +7,27 @@
 typedef struct evtAttachInitCommand_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pData; ///< 0x38
+    evtAttachInitData *pData; ///< 0x38
 } evtAttachInitCommand;
 SIZE_ASSERT(evtAttachInitCommand, 64);
 OFFSET_ASSERT(evtAttachInitCommand, unk0, 0);
 OFFSET_ASSERT(evtAttachInitCommand, pData, 56);
+
+/// Size 0x18.
+typedef struct evtAttachInitData_tag
+{
+    s32 flags; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    s64 scale; ///< 0x8
+    u8 unk10[4]; ///< 0x10
+    s32 frames; ///< 0x14
+} evtAttachInitData;
+SIZE_ASSERT(evtAttachInitData, 24);
+OFFSET_ASSERT(evtAttachInitData, flags, 0);
+OFFSET_ASSERT(evtAttachInitData, unk4, 4);
+OFFSET_ASSERT(evtAttachInitData, scale, 8);
+OFFSET_ASSERT(evtAttachInitData, unk10, 16);
+OFFSET_ASSERT(evtAttachInitData, frames, 20);
 
 /// Size 0x40.
 typedef struct evtMatrixOperand_tag
@@ -92,7 +108,7 @@ OFFSET_ASSERT(evtMatrix, dW, 60);
 /// Size 0xD0.
 typedef struct evtNodeMatrix_tag
 {
-    s64 pNode; ///< 0x0
+    gfdNode *pNode; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s32 xAxisX; ///< 0x10
     s32 xAxisY; ///< 0x14

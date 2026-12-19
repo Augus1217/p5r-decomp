@@ -22,7 +22,7 @@ void btl::Damage::SetSizeType(s32 a0)
     m_SizeType = a0;
 }
 
-void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, char a1)
+void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, bool a1)
 {
     a0->isEnabled = a1 & 1;
 }

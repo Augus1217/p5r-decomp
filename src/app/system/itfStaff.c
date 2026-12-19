@@ -3,7 +3,7 @@
 
 s64 itfStaffRollTableGetString(itfStaffRollStringTable *a0, s32 a1)
 {
-    s64 *pStrings = (s64 *)a0->pStrings;
+    s64 *pStrings = a0->pStrings;
 
     return pStrings[a1];
 }
@@ -35,7 +35,7 @@ sub_CBBD80_ret_t *itfStaffRollResourcesGetTexture(void)
 
     if (pResources)
     {
-        return (sub_CBBD80_ret_t *)pResources->unk40;
+        return pResources->unk40;
     }
     return NULL;
 }

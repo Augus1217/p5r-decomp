@@ -68,7 +68,7 @@ s64 gfdRenderSetScene(s64 a0, gfdScene *a1);
 gfdRenderState *gfdRenderGetState(s64 index);
 gfdCamera *gfdRenderGetSceneCamera(u32 no);
 gfdLight *gfdRenderGetSceneLight(u32 type, u32 index);
-s64 gfdRenderStateSet(s64 a1, s64 a2, s64 a3);
+void gfdRenderStateSet(u32 prio, u32 state, s64 value);
 s64 gfdRenderApplyState(s64 unusedArg, gfdCallbackNode *arg);
 #ifdef __cplusplus
 }

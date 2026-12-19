@@ -43,7 +43,7 @@ INCLUDE_ASM(fldScrUnitTranslateUpdate);
 INCLUDE_ASM(fldScrUnitTranslateShutdown);
 gfdTask *fldScrModelUnitTranslate(u64 *a0, _VmathVector3 *a1, s16 a2)
 {
-    return (gfdTask *)fldScrUnitTranslateStart((fldUnit_t *)a0, a1, NULL, a2, 0, 0.0f, 0.0f);
+    return fldScrUnitTranslateStart((fldUnit_t *)a0, a1, NULL, a2, 0, 0.0f, 0.0f);
 }
 
 INCLUDE_ASM(fldScrModelDirTranslate);
@@ -94,7 +94,7 @@ INCLUDE_ASM(fldScrLoadPathUpdate);
 INCLUDE_ASM(fldScrLoadPathShutdown);
 fldCurve_t *fldScrLoadPathGetSpline(fldScrLoadPathArg *a0)
 {
-    return (fldCurve_t *)a0->pPathRef->pCurve;
+    return a0->pPathRef->pCurve;
 }
 
 bool fldScrLoadPathSync(fldScrPathSyncOwner *a0)

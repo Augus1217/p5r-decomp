@@ -5,7 +5,7 @@
 
 #ifdef NON_MATCHING
 // 10/25 words differ
-void fldUseContextSetVisible(fldUseContext *a0, char a1)
+void fldUseContextSetVisible(fldUseContext *a0, bool a1)
 {
     fldUseContextBattle *pBattle = a0->pBattle;
     s32 visible = a1 & 1;

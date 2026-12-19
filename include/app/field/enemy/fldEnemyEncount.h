@@ -1121,7 +1121,7 @@ OFFSET_ASSERT(fldEnemyLMapChange, unk10a0, 4256);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEnemyEncountStartSingle(gfdTask *a1, fldEnemyEntry *entry, char a3);
+s64 fldEnemyEncountStartSingle(gfdTask *a1, fldEnemyEntry *entry, bool a3);
 gfdTask *fldEmyEncountStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo, char script);
 gfdTask *fldEmyEncountCommandStart(gfdTask *hParent, fldEmyInfo_t *pEmyInfo);
 s64 fldEmyEncountCommandUpdate(gfdTask *id, f32 deltaTime);

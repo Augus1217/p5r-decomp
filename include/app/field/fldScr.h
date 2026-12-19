@@ -917,7 +917,7 @@ extern "C" {
 u32 *fldScrPuzzleSetCount(fldScrPuzzleTask *a0, s32 a1);
 u32 *fldDngWorkRelease(fldDngWork *work);
 s64 fldInputUpdateSlotsShort(fldInputSlotsShort *pInput);
-void fldInputSetAllEnable(u32 *a0, char a1);
+void fldInputSetAllEnable(u32 *a0, bool a1);
 s64 fldScrPuzzleTaskStart(s64 a1, s64 a2);
 s64 fldUpdate(gfdTask *a1, f32 a2);
 gfdTask *fldScrPuzzleTaskFind(void);
@@ -928,7 +928,7 @@ s64 fldRefsRelease(utlRefCounted2 **refs);
 u32 *fldScrPasscodeSetLayout(fldScrPasscodeTask *a0, s32 a1);
 u32 *fldRefWorkRelease(fldRefWorkSlotTable *a0);
 s64 fldInputUpdatePair(fldInputPair *pInput);
-void fldInputSetPairEnable(u32 *a0, char a1);
+void fldInputSetPairEnable(u32 *a0, bool a1);
 u32 *fldInputHandlesRelease(fldInputHandles *handles, char enable);
 s64 fldScrPasscodeTaskStart(s64 a1, s64 a2, s64 a3);
 s64 fldPasscodeUpdate(gfdTask *a1);

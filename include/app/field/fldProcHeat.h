@@ -82,7 +82,7 @@ OFFSET_ASSERT(fldNpcList_t, unk4, 4);
 typedef struct fldProcRainWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pRainTask; ///< 0x48
+    fldRainParticleTask *pRainTask; ///< 0x48
 } fldProcRainWork;
 SIZE_ASSERT(fldProcRainWork, 80);
 OFFSET_ASSERT(fldProcRainWork, unk0, 0);
@@ -188,8 +188,8 @@ OFFSET_ASSERT(fldWeatherCheckTask, pState, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldProcSetSaveLock(fldHoldWork *a0, char a1);
-s64 fldProcSetMenuEnable(fldMenuEnableWork *a0, char a1);
+s64 fldProcSetSaveLock(fldHoldWork *a0, bool a1);
+s64 fldProcSetMenuEnable(fldMenuEnableWork *a0, bool a1);
 void fldProcUpdateRain(fldProcRainWork *a0);
 void fldRainUpdate(fldRainParticleTask *a0);
 s32 fldProcParsePakEntries(gfdTask *a1);
@@ -199,8 +199,8 @@ s64 fldRainDrawBatch(fldLightContext *a0);
 s64 fldProcFreeWork(gfdTask *a0);
 void fldProcSetSyncSlot(gfdTask *a0, s32 a1, fldSyncData *a2);
 bool fldWeatherCheckSkip(fldWeatherCheckTask *a0);
-s64 fldProcSetSaveHold(fldSaveHoldWork *a0, char a1);
-s64 fldProcSetMenuFlag(fldMenuSubWork *a0, char a1);
+s64 fldProcSetSaveHold(fldSaveHoldWork *a0, bool a1);
+s64 fldProcSetMenuFlag(fldMenuSubWork *a0, bool a1);
 void fldSnowUpdateTask(fldSnowTask *a0);
 s64 fldSnowUpdate(s64 a1);
 s64 fldHeatIslandTaskCreate(gfdTask *a1, fldNpcList_t *a2);

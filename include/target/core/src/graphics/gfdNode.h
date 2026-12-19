@@ -51,7 +51,7 @@ gfdNode *gfdNodeFindHierarchyByNameRecursive(gfdNode *pNode, char *pName, u32 ha
 gfdNode *gfdNodeFindByHelperID(gfdNodeHierarchy *pRoot, u32 helperId);
 gfdNode *gfdNodeFindByHelperIDRecursive(gfdNodeHierarchy *a0, u32 a1, char a2);
 u32 gfdNodeGetCount(gfdNode *a0);
-u32 gfdNodeGetCountRecursive(gfdNode *a1, char a2);
+u32 gfdNodeGetCountRecursive(gfdNode *a1, bool a2);
 u32 gfdNodeCollect(gfdNode *a0, gfdItemArray *a1);
 u32 gfdNodeCollectRecursive(gfdNode *a1, gfdItemArray *a2, char a3);
 u32 gfdNodeGetObjectCount(gfdNode *a0, u32 type);

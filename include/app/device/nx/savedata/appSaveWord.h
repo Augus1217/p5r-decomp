@@ -7,17 +7,17 @@
 class appSaveWord
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    void *m_pBuffer; ///< 0x8
     s32 m_Id; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, u64 a1);
+    virtual appSaveWord *SetBuffer(void *pBuffer, u64 size);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
-    virtual s64 SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveWord, 24);
 OFFSET_ASSERT(appSaveWord, m_pBuffer, 8);

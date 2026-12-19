@@ -38,7 +38,7 @@ INCLUDE_ASM(gfdEPLSetVisible);
 INCLUDE_ASM(gfdEPLIsVisible);
 #ifdef NON_MATCHING
 // 3/4 words differ
-void gfdEPLSetCulled(gfdEPLCullFlags *a0, char a1)
+void gfdEPLSetCulled(gfdEPLCullFlags *a0, bool a1)
 {
     if (a1 & 1) {
         a0->flags = (a0->flags & 0xFFFFFFF7) | 8;

@@ -9,7 +9,7 @@
 // 15/22 words differ
 gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset)
 {
-    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16, 0, NULL, 0);
+    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16);
     gfdDevMemSetZero(pMaterial, 16);
     pMaterial[0] = pAsset;
     gfdAtomicIncrement(&pAsset->ref.count);
@@ -31,7 +31,7 @@ void gfdEPLMaterialRelease(gfdAsset **a1)
 gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4)
 {
     gfdAsset *pAsset = *a1;
-    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16, a2, a3, a4);
+    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16);
     gfdDevMemSetZero(pMaterial, 16);
     pMaterial[0] = pAsset;
     gfdAtomicIncrement(&pAsset->ref.count);

@@ -133,7 +133,7 @@ extern "C" {
 u32 shdPrimCurrentRenderPrio(void);
 void shdRenderState2DPresetPrio(u32 prio);
 s64 shdPrimRectangle2D(u32 a1, u32 *a2, gfdRect *a3, char a4, f32 a5);
-s64 shdPrimRectangle2DCurrentPrio(u32 *color, gfdRect *a1, u64 a2, long double a3);
+void shdPrimRectangle2DCurrentPrio(gfdRGBA *color, gfdRect *rect, u32 state, f32 z);
 void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, shdOt_t *pOt);
 void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *a1);
 void shdPrimSprite2D_native(u32 prio, gfdRGBA *pRGBA, gfdRect *pRect, gfdRect *pUV, f32 z, gfdTexture *pTexture, char state_on);
@@ -161,7 +161,7 @@ void shdAlphaMask_AfterMain(void);
 void shdZMask_BeforeMask(void);
 void shdZMask_BeforeMain(char flag);
 void shdZMask_AfterMain(void);
-s64 shdPrimitiveResetRenderState(void);
+void shdPrimitiveResetRenderState(void);
 void shdStencilTest_BeforeTest(void);
 void shdStencilTest_BeforeMain(void);
 void shdStencilTest_SetStencilValue(u8 val);

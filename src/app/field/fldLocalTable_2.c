@@ -70,10 +70,9 @@ sub_A99710_ret_t * fldLocalGetFCIDTable(void)
     return (sub_A99710_ret_t *)table;
 }
 
-s64 fldTBoxSelectTableGet(void)
+void *fldTBoxSelectTableGet(void)
 {
     void *base = fldTBoxSelectTable;
     u32 *words = (u32 *)base;
-    void *table = (u8 *)words + words[4];
-    return (s64)table;
+    return (u8 *)words + words[4];
 }

@@ -133,7 +133,7 @@ sub_A996B0_ret_t *fldLocalGetDoorTable(void);
 sub_A996D0_ret_t *fldLocalGetPCSubTypeTable(void);
 sub_A996F0_ret_t *fldLocalGetEmySpawnTable(void);
 sub_A99710_ret_t *fldLocalGetFCIDTable(void);
-s64 fldTBoxSelectTableGet(void);
+void *fldTBoxSelectTableGet(void);
 extern sub_A99650_ret_t *fldLocalSoundTable HIDDEN;
 extern sub_A99670_ret_t *fldLocalFootStepTable HIDDEN;
 extern sub_A99690_ret_t *fldLocalCPosTable HIDDEN;

@@ -57,9 +57,9 @@ extern "C" {
 #endif
 void gfdTimeLineRelease(gfdTimeLine *pTimeLine);
 gfdTimeLine *gfdTimeLineClone(gfdTimeLine *pSrc, gfdItemArray *pSrcObjArray, gfdItemArray *pDstObjArray);
-void gfdTimeLineSeekKey(gfdTimeLine *a0, long double a1);
+void gfdTimeLineSeekKey(gfdTimeLine *pTimeLine, long double time);
 f32 gfdTimeLineGetDuration(gfdTimeLine *pTimeLine);
-s64 gfdTimeLineStreamRead(gfdStream *a0, gfdItemArray *a1);
+gfdTimeLine *gfdTimeLineStreamRead(gfdStream *pStream, gfdItemArray *pObjArray);
 s32 gfdTimeLineStreamWrite(gfdStream *a0, gfdTimeLine *a1, gfdItemArray *a2);
 #ifdef __cplusplus
 }

@@ -73,7 +73,7 @@ OFFSET_ASSERT(resrcLodDistance, distance, 16);
 extern "C" {
 #endif
 gfdItemArray *resrcLodCollect(gfdNode *a0);
-s64 collectHierarchyRecursive_1(gfdNode *result, gfdItemArray *a1, char a3);
+s64 collectHierarchyRecursive_1(gfdNode *result, gfdItemArray *a1, bool a3);
 void resrcLodUpdate(resrcLODSet *a0, f32 *a1);
 s64 collectLodObjectRecursive(gfdNode *a0, u64 a1);
 s64 sortOrder(resrcLodDistance *a0, resrcLodDistanceB *a1);

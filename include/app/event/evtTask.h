@@ -42,7 +42,7 @@ s64 cmmCommand_CALL_EVENT_TEST(void);
 s64 cmmCommand_CALL_EVENT_PREPARE(void);
 gfdTask *evtTaskCheckEventInTable(void);
 bool evtTaskIsActive(void);
-char evtTaskGetFlag(void);
+bool evtTaskGetFlag(void);
 gfdTask *evtTaskSetViewerIds(s32 eventId, s32 eventIndex);
 gfdTask *evtTaskGetViewerIds(s32 *eventId, s32 *eventIndex);
 gfdTask *evtTaskCheckHeaderType(void);

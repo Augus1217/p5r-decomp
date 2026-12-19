@@ -31,11 +31,11 @@ INCLUDE_ASM(fldLocalResrcCloneAddMotion);
 INCLUDE_ASM(fldCaptureUpdate_0);
 INCLUDE_ASM(fldCharPoseUpdate);
 INCLUDE_ASM(fldApplyCalTimeState);
-u16 *fldSetStateBit4(fldPanelStampRange *a0)
+fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange)
 {
-    a0->value = 4;
-    a0->modelNo |= 4;
-    return (u16 *)&a0->modelNo;
+    pRange->value = 4;
+    pRange->modelNo |= 4;
+    return pRange;
 }
 
 bool fldIsStateBit4Clear(u8 * a1)
@@ -48,15 +48,15 @@ INCLUDE_ASM(fldDrawOverlay_0);
 void fldReleaseResrc(fldResrcSet *a1)
 {
     if (a1->pUnit != 0) {
-        appResrcRemove((appResrcUnit *)a1->pUnit);
+        appResrcRemove(a1->pUnit);
         a1->pUnit = 0;
     }
     if (a1->pTexture != 0) {
-        gfdTextureRelease((gfdTexture *)a1->pTexture);
+        gfdTextureRelease(a1->pTexture);
         a1->pTexture = 0;
     }
     if (a1->pTextureAlt != 0) {
-        gfdTextureRelease((gfdTexture *)a1->pTextureAlt);
+        gfdTextureRelease(a1->pTextureAlt);
         a1->pTextureAlt = 0;
     }
 }

@@ -3,6 +3,6 @@
 
 INCLUDE_ASM(gfdDeviceSaveCreate);
 INCLUDE_ASM(gfdDeviceSaveRelease);
-INCLUDE_ASM(sub_FE0FC0);
+INCLUDE_ASM(gfdDeviceSaveHandleRegister);
 INCLUDE_ASM(gfdDeviceSaveHandleIsRegistered);
 INCLUDE_ASM(gfdDeviceSaveHandleUnregister);

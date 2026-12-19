@@ -218,7 +218,7 @@ appResrcUnit *fldLocalLoadResrc(appResrcUnit *result, u64 *a1, s16 a3);
 s64 fldLocalSetEnvIndex(fldEnvSlot *a0);
 void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1);
 char fldLocalSyncBGSetup(fldMainWork_t *pWork);
-void fldLocalSetFlag(fldFlagObj *a0, char a1);
+void fldLocalSetFlag(fldFlagObj *a0, bool a1);
 s32 fldLocalCheckStateFlag_0(fldStateObj *a0);
 bool fldLocalGetTaskState(fldTaskHolder *holder);
 s32 fldTestPointInCellObb(fldLocalObj *a0, _VmathVector3 *a1);

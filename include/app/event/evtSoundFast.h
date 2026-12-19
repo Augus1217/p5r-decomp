@@ -17,7 +17,7 @@ bool fldCheckSkipFastProc(void);
 s32 evtSoundIsSkipFastRunning(void);
 s32 evtSoundSkipFastSync(void);
 s32 evtSoundCanStartSkipFast(void);
-void fldScriptSetEplState(char isSlow, char useScene);
+void fldScriptSetEplState(bool isSlow, bool useScene);
 void fldLocalSetMessageSkip(char enable, char playSound);
 s32 fldLocalCheckFastProcStart(void);
 s32 evtSoundGetEplFlag(void);

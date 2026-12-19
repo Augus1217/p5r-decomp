@@ -21,7 +21,7 @@ extern "C" {
 void gfdBipedIKRelease(gfdBipedIK *pBipedIK);
 s64 gfdPhysicsNodeUpdate(gfdPhysicsWorld *a0);
 void gfdTransformInverse(gfdEplMatrixIn *a0, gfdEplMatrixOut *a1);
-void gfdUnitSetActive(char *units, u32 a1, char a2);
+void gfdUnitSetActive(char *units, u32 a1, bool a2);
 #ifdef __cplusplus
 }
 #endif

@@ -12,12 +12,12 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, u64 a1);
+    virtual appSaveItemBagPadTableSub *SetBuffer(void *pBuffer, u64 size);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Save();
     virtual bool Load();
-    virtual s64 SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveItemBagPadTableSub, 24);
 OFFSET_ASSERT(appSaveItemBagPadTableSub, m_pBuffer, 8);

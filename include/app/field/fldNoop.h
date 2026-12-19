@@ -175,10 +175,10 @@ OFFSET_ASSERT(fldOverlayDrawArg, unk58, 112);
 typedef struct fldResrcSet_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pUnit; ///< 0x20
+    appResrcUnit *pUnit; ///< 0x20
     u8 unk28[40]; ///< 0x28
-    s64 pTexture; ///< 0x50
-    s64 pTextureAlt; ///< 0x58
+    gfdTexture *pTexture; ///< 0x50
+    gfdTexture *pTextureAlt; ///< 0x58
 } fldResrcSet;
 SIZE_ASSERT(fldResrcSet, 96);
 OFFSET_ASSERT(fldResrcSet, unk0, 0);
@@ -250,7 +250,7 @@ appResrcUnit *fldLocalResrcCloneAddMotion(appResrcUnit *pResSrc, u32 packNo);
 s64 fldCaptureUpdate_0(fldCaptureState *a1);
 void fldCharPoseUpdate(fldCharPose *a0, char a1);
 void fldApplyCalTimeState(fldResrcView *a0);
-u16 *fldSetStateBit4(fldPanelStampRange *a0);
+fldPanelStampRange *fldSetStateBit4(fldPanelStampRange *pRange);
 bool fldIsStateBit4Clear(u8 *a1);
 void fldCaptureFadeUpdate(fldCaptureFade *a0, s16 a1, f32 a2);
 void fldDrawOverlay_0(s64 a0, fldOverlayDrawArg *a1);

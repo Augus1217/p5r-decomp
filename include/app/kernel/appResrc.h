@@ -99,7 +99,7 @@ extern "C" {
 char *appResrcSysGetWork(void);
 void appKeyHelpWorkInit(appKeyHelpWork_t *a0);
 void appStubNopArg(s64 a0);
-void appBoolSet(u8 *a0, char a1);
+void appBoolSet(u8 *a0, bool a1);
 s32 appBoolGet(u8 *a1);
 void appKeyHelpSetEnable(appKeyHelpWork_t *a0, char a1);
 s32 appResrcSysGetBindFlag(void);
@@ -107,7 +107,7 @@ s32 appResrcSysGetCheckFlag(void);
 s32 appResrcSysGetMovieFlag(void);
 s32 appResrcSysGetVoiceLanguage(void);
 s32 appResrcSysGetBlockValue(void);
-void appKeyHelpSetActive(appKeyHelpWork_t *a0, char a1);
+void appKeyHelpSetActive(appKeyHelpWork_t *a0, bool a1);
 s32 fldResrcGetUnk10(fldCrowdUnitPartList *a0);
 void appParamSet(appKeyHelpWork_t *a0, s32 a1, f32 a2, f32 a3);
 void fldResrcGetCoord(fldCrowdUnitPartPos *a0, u32 *a1, u32 *a2, u32 *a3);

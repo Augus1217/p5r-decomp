@@ -23,7 +23,7 @@ extern "C" {
 cmmMiscCountText *cmmMiscAddCount(s64 a1, s32 a2);
 u32 cmmMiscGetCount(s64 id);
 void cmmMiscSetComplete(u32 a0);
-u8 cmmMiscGetComplete(s64 id);
+bool cmmMiscGetComplete(s64 id);
 s32 cmmMiscCheckMember(s64 format);
 s32 cmmIdCheckFlag(s64 a1);
 s32 cmmFuncGetEnableState(s64 a1);

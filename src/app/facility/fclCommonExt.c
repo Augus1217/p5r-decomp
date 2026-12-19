@@ -54,7 +54,8 @@ s64 cldFadeDraw(s64 a0, cldFadeDrawState *a1)
     rect.w = (f32)screenWidth * 1.5f;
     rect.h = screenHeight * 1.5f;
     color = __builtin_bswap32(alpha);
-    return shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0L);
+    shdPrimRectangle2DCurrentPrio(&color, &rect, 0, 0.0f);
+    return 0;
 }
 #else
 INCLUDE_ASM(cldFadeDraw);

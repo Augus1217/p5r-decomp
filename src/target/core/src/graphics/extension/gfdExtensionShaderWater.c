@@ -10,7 +10,7 @@ INCLUDE_ASM(gfdExtensionShaderWaterRelease_0);
 // 6/18 words differ
 u32 *gfdExtensionShaderWaterCreate(gfdExtensionShaderWaterDesc *a0, u32 a1, char *a2, u32 a3)
 {
-    gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32, a1, a2, a3);
+    gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32);
     gfdExtensionShaderWaterData *data = (gfdExtensionShaderWaterData *)head;
 
     gfdDevMemSetZero(head, 32);
@@ -26,10 +26,7 @@ INCLUDE_ASM(gfdExtensionShaderWaterCreate);
 
 u32 *gfdExtensionShaderWaterStreamRead_0(gfdStream *a0)
 {
-    u32 hint;
-    char *file;
-    u32 line;
-    gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32, hint, file, line);
+    gfdExtensionObject *head = (gfdExtensionObject *)gfdChipAllocCore(32);
     gfdExtensionShaderWaterData *data = (gfdExtensionShaderWaterData *)head;
 
     gfdDevMemSetZero(head, 32);

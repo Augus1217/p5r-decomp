@@ -51,6 +51,7 @@ public:
     virtual ~Scene();
     static gfw::Scene *Create(s32 no);
     gfw::Node *GetRootNode() const;
+    void SetCamera(gfw::Camera const&camera);
     void Add(gfw::Actor const&actor, char const*pName);
     void Remove(gfw::Actor const&actor);
     void Add(gfw::Effect const&effect, char const*pName);

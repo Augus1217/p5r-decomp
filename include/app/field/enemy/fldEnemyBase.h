@@ -591,7 +591,7 @@ void fldEmyBaseInit(fldEmyBase_t *pEmyBase);
 void fldEmyBaseTerm(fldEmyBase_t *pEmyBase);
 s64 fldEmyBaseSetPause(fldEmyBaseFlags *a0, char a1);
 void fldEmyBaseClearStateBits(fldEmyBaseStateBits *a0);
-void fldEmyBaseReleaseTask(fldEmyBaseTask *a0, char a1);
+void fldEmyBaseReleaseTask(fldEmyBaseTask *a0, bool a1);
 #ifdef __cplusplus
 }
 #endif

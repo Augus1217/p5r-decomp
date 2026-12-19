@@ -92,7 +92,7 @@ void appResrcSetRange(appResrcRangeSet *a0, u32 a1, u32 a2);
 s64 appResrcGetRange(appResrcRangeGet *a0, u32 *a1, u32 *a2);
 bool appResrcCheckStateOver3(appResrcStateOver3Arg *a0);
 bool appResrcCheckStateOver7(appResrcStateOver7Arg *a0);
-s64 appResrcSoundSetPause(gfdTask *a0, char a1);
+s64 appResrcSoundSetPause(gfdTask *a0, bool a1);
 appResrcBgObj *appResrcTaskGetBgObj(gfdTask *a0);
 s64 appResrcTaskGetBgObjIndex(gfdTask *a0);
 appResrcBgObjAnim *appResrcTaskGetBgObjAnim(gfdTask *a0);
@@ -108,7 +108,7 @@ void fldSoundEnvPlayCueId(appResrcUnit *a0, u32 a1);
 void fldNpcSeFadeOutCueAll(appResrcUnit *a0, s32 a1, s32 a2);
 s64 fldNpcSeStopCueAll(appResrcUnit *a0, s32 a1);
 void fldResrcTableRecordSetFlag(appResrcUnit *pUnit, s32 type, s32 key, u32 value);
-u64 *appResrcFieldSetSoundDisable(appResrcUnit *a0, char a1);
+u64 *appResrcFieldSetSoundDisable(appResrcUnit *a0, bool a1);
 bool appResrcFieldCheckSeCueId(appResrcUnit *pRes);
 #ifdef __cplusplus
 }

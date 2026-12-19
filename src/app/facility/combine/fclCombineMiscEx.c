@@ -47,7 +47,7 @@ bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0)
 
 #ifdef NON_MATCHING
 // 11/28 words differ
-s32 fclCmbMiscFindItemByBattleData(s64 a1)
+s32 fclCmbMiscFindItemByBattleData(s32 a1)
 {
     s32 count = datItemCallTypeFunc(6);
     if (count < 1) {

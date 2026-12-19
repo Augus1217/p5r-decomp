@@ -7,7 +7,7 @@
 typedef struct evtCtrlChapterRef_tag
 {
     u8 unk0[64]; ///< 0x0
-    s64 pChapter; ///< 0x40
+    u32 *pChapter; ///< 0x40
 } evtCtrlChapterRef;
 SIZE_ASSERT(evtCtrlChapterRef, 72);
 OFFSET_ASSERT(evtCtrlChapterRef, unk0, 0);
@@ -40,7 +40,7 @@ typedef struct evtCtrlCommandRef_tag
 {
     s64 pNext; ///< 0x0
     u8 unk8[56]; ///< 0x8
-    s64 pCommand; ///< 0x40
+    u8 *pCommand; ///< 0x40
 } evtCtrlCommandRef;
 SIZE_ASSERT(evtCtrlCommandRef, 72);
 OFFSET_ASSERT(evtCtrlCommandRef, pNext, 0);
@@ -50,11 +50,11 @@ OFFSET_ASSERT(evtCtrlCommandRef, pCommand, 64);
 /// Size 0x48.
 typedef struct evtCtrlCommand_tag
 {
-    s64 pNext; ///< 0x0
+    evtCtrlCommand *pNext; ///< 0x0
     u8 unk8[8]; ///< 0x8
     s64 pFile; ///< 0x10
     u8 unk18[40]; ///< 0x18
-    s64 pLocal; ///< 0x40
+    evtCtrlLocalData *pLocal; ///< 0x40
 } evtCtrlCommand;
 SIZE_ASSERT(evtCtrlCommand, 72);
 OFFSET_ASSERT(evtCtrlCommand, pNext, 0);
@@ -194,9 +194,9 @@ OFFSET_ASSERT(evtCtrlValidateArg, pFlags, 64);
 /// Size 0x68.
 struct evtCtrlWork_s
 {
-    s64 pSelf; ///< 0x0
+    evtCtrlWork_s *pSelf; ///< 0x0
     s64 pCamera; ///< 0x8
-    s64 pFile; ///< 0x10
+    evtFileWork_s *pFile; ///< 0x10
     s64 pList; ///< 0x18
     s32 flags; ///< 0x20
     f32 timeOffset; ///< 0x24
@@ -207,7 +207,7 @@ struct evtCtrlWork_s
     s32 pendingCount; ///< 0x38
     u8 unk3c[4]; ///< 0x3C
     s64 pCommon; ///< 0x40
-    s64 pTask; ///< 0x48
+    gfdTask *pTask; ///< 0x48
     s64 pTaskSub; ///< 0x50
     u8 unk58[8]; ///< 0x58
     s64 pTexture; ///< 0x60
@@ -261,6 +261,7 @@ void evtCtrlUpdateMessageCommand(evtCtrlMessage *a0, char a1);
 s64 evtCtrlGetMovieMov308PlayerId(evtCtrlMovieAssetArg *a0);
 u16 *evtMiscSearchFadeInfo(u16 a1, u16 a2);
 extern evtFadeInfoRate evtCtrlTimeData HIDDEN;
+extern s32 evtFadeInfoCount HIDDEN;
 extern void *evtFadeInfoTable HIDDEN;
 #ifdef __cplusplus
 }

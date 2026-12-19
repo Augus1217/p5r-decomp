@@ -47,7 +47,7 @@ typedef struct itfStaffRollResources_tag
     s16 mode; ///< 0x6
     s64 unk8; ///< 0x8
     u8 unk10[48]; ///< 0x10
-    s64 unk40; ///< 0x40
+    sub_CBBD80_ret_t *unk40; ///< 0x40
     s64 unk48; ///< 0x48
     s64 unk50; ///< 0x50
     s64 unk58; ///< 0x58
@@ -71,7 +71,7 @@ OFFSET_ASSERT(itfStaffRollResources_t, unk68, 104);
 typedef struct itfStaffRollStringTable_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pStrings; ///< 0x10
+    s64 *pStrings; ///< 0x10
 } itfStaffRollStringTable;
 SIZE_ASSERT(itfStaffRollStringTable, 24);
 OFFSET_ASSERT(itfStaffRollStringTable, unk0, 0);

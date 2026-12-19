@@ -5842,7 +5842,7 @@ public:
     s64 AddMissionListEntry();
     s64 RemoveMissionListEntry();
     bool IsMissionListIdle();
-    s64 IsMissionListVisible();
+    u32 IsMissionListVisible();
     s64 ChangeBgm(s32 a0);
     s64 RestoreBgm(s32 a0);
     s64 ReleasePartyResources();

@@ -55,6 +55,7 @@ void fldSetCameraAisac(void *enable, f32 value);
 s64 resrcSoundBgEnvRead(void);
 s32 resrcSoundBgEnvSync(void);
 extern appSoundBgEnvFile resrcSoundBgEnvFileName HIDDEN;
+extern s32 resrcSoundBgEnvCount HIDDEN;
 extern void *resrcSoundBgEnvTable HIDDEN;
 extern appStorageDevice_s *resrcSoundBgEnvPak HIDDEN;
 #ifdef __cplusplus

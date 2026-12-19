@@ -125,7 +125,7 @@ INCLUDE_ASM(cmpDrawTextureDestroy);
 INCLUDE_ASM(cmpDrawTextureDestroyTask);
 f32 cmpDrawTextureGetWidth(cmpDrawTexture *a0)
 {
-    f32 result = (f32)gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)a0->pTexture);
+    f32 result = (f32)gfdDeviceRenderGetTextureWidth(a0->pTexture);
     if (shdScreenScaleMode != 1) {
         return result / 1.5f;
     }

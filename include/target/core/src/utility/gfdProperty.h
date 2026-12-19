@@ -45,7 +45,7 @@ struct gfdProperty_tag_10_t
     u8 unk0[8]; ///< 0x0
     gfdName name; ///< 0x8
     u8 unk20[24]; ///< 0x20
-    s64 pNext; ///< 0x38
+    gfdProperty_tag_10_t *pNext; ///< 0x38
 };
 SIZE_ASSERT(gfdProperty_tag_10_t, 64);
 OFFSET_ASSERT(gfdProperty_tag_10_t, unk0, 0);

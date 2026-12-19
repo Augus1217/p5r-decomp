@@ -83,7 +83,7 @@ extern "C" {
 #endif
 void fldEnemyResetEvent(fldEnemySummonEvent *a0);
 void fldEnemySetHold(fldEnemyHoldStatus *a0);
-void fldEnemySetPathFlag(fldEnemyPathStatus *a0, char a1);
+void fldEnemySetPathFlag(fldEnemyPathStatus *a0, bool a1);
 void fldEnemySetLock(fldEnemyLockStatus *a0);
 s64 fldEnemyReleaseTask(fldEnemyTask *a0);
 s64 fldEnemyCreateUnit(fldUnitTurnTarget *a0);

@@ -5,6 +5,26 @@
 #include "app/battle/btlAction_types.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLMesh.h"
 
+/// Size 0x48.
+typedef struct gfdEPLDirectionalParticle_tag
+{
+    u8 type[4]; ///< 0x0
+    s32 particleCount; ///< 0x4
+    s32 curIndex; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pBehavior; ///< 0x10
+    u8 unk18[40]; ///< 0x18
+    s64 pParams; ///< 0x40
+} gfdEPLDirectionalParticle;
+SIZE_ASSERT(gfdEPLDirectionalParticle, 72);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, type, 0);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, particleCount, 4);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, curIndex, 8);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, unkc, 12);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, pBehavior, 16);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, unk18, 24);
+OFFSET_ASSERT(gfdEPLDirectionalParticle, pParams, 64);
+
 /// Size 0xB0.
 typedef struct gfdEPLHelperRenderContext_tag
 {
@@ -37,11 +57,11 @@ typedef struct gfdEPLHelper_tag
     gfdKeyCONTROLLER next; ///< 0x70
     u8 unk84[4]; ///< 0x84
     void *material[2]; ///< 0x88
-    gfdEPLHelper_tag_98_t *effectArray; ///< 0x98
-    void *node; ///< 0xA0
+    gfdMesh *effectArray; ///< 0x98
+    gfdEPL *node; ///< 0xA0
     void *params; ///< 0xA8
-    s64 pItemArray; ///< 0xB0
-    s64 pNode; ///< 0xB8
+    gfdEPLItemList *pItemArray; ///< 0xB0
+    gfdNode *pNode; ///< 0xB8
     gfdEPLHelper_tag_C0_t *pParamBlock; ///< 0xC0
     u8 unkc8[24]; ///< 0xC8
 } gfdEPLHelper;
@@ -63,20 +83,6 @@ OFFSET_ASSERT(gfdEPLHelper, pNode, 184);
 OFFSET_ASSERT(gfdEPLHelper, pParamBlock, 192);
 OFFSET_ASSERT(gfdEPLHelper, unkc8, 200);
 
-/// Size 0x30.
-struct gfdEPLHelper_tag_98_t
-{
-    u8 unk0[32]; ///< 0x0
-    s32 flags; ///< 0x20
-    u8 unk24[4]; ///< 0x24
-    s64 pNode; ///< 0x28
-};
-SIZE_ASSERT(gfdEPLHelper_tag_98_t, 48);
-OFFSET_ASSERT(gfdEPLHelper_tag_98_t, unk0, 0);
-OFFSET_ASSERT(gfdEPLHelper_tag_98_t, flags, 32);
-OFFSET_ASSERT(gfdEPLHelper_tag_98_t, unk24, 36);
-OFFSET_ASSERT(gfdEPLHelper_tag_98_t, pNode, 40);
-
 /// Size 0x8.
 struct gfdEPLHelper_tag_C0_t
 {
@@ -97,15 +103,29 @@ OFFSET_ASSERT(gfdEPLHelper_tag_C0_t_0_t, flags, 0);
 OFFSET_ASSERT(gfdEPLHelper_tag_C0_t_0_t, offsetX, 4);
 OFFSET_ASSERT(gfdEPLHelper_tag_C0_t_0_t, offsetY, 8);
 
+/// Size 0x18.
+typedef struct gfdEPLItemList_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pItems; ///< 0x10
+} gfdEPLItemList;
+SIZE_ASSERT(gfdEPLItemList, 24);
+OFFSET_ASSERT(gfdEPLItemList, unk0, 0);
+OFFSET_ASSERT(gfdEPLItemList, count, 8);
+OFFSET_ASSERT(gfdEPLItemList, unkc, 12);
+OFFSET_ASSERT(gfdEPLItemList, pItems, 16);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 gfdEPLHelper *gfdEPLHelperCreate(u32 type, void *pParams);
 void gfdEPLHelperRelease(gfdEPLHelper *pHelper);
 gfdEPLHelper *gfdEPLHelperClone(gfdEPLHelper *pSrc);
-s64 gfdMeshAttachAll(gfdMesh *a0, u64 a1);
+void gfdMeshAttachAll(gfdMesh *pMesh, gfdObject *pObject);
 void gfdEPLHelperUpdate(gfdEPLHelper *pHelper, long double deltaTime);
-s64 gfdEPLHelperRender(s64 a1, gfdEPLHelperRenderContext *a2, f64 a3);
+void gfdEPLHelperRender(u32 prioGrp, gfdEPLHelperRenderContext *pContext);
 void gfdEPLHelperSetTransform(gfdEPLHelper *pHelper, _VmathMatrix4 *pMat);
 void gfdEPLHelperSetScale(gfdEPLHelper *pHelper, _VmathVector3 *pScl);
 void gfdEPLHelperSetColor(gfdEPLHelper *pHelper, u32 color);
@@ -120,7 +140,7 @@ void gfdEPLHelperSetParameter(gfdEPLHelper *pHelper, void *pParams);
 void *gfdEPLHelperGetParameter(gfdEPLHelper *pHelper);
 void gfdEPLHelperApplyKey(gfdEPLHelper *pHelper, void *pKey);
 void gfdEPLHelperSetDirty(gfdEPLHelper *pHelper);
-s64 gfdEPLDirectionalParticleAlloc(s64 a1, s64 a2, s64 a3, s64 a4);
+gfdEPLDirectionalParticle *gfdEPLDirectionalParticleAlloc(u32 type, void *pParams, char *file, s64 line);
 extern u64 gfdEPLHelperTypeTable[1] HIDDEN;
 #ifdef __cplusplus
 }

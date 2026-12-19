@@ -152,7 +152,7 @@ OFFSET_ASSERT(btlTalkPointerLinkHead, unk141, 321);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void btlTalkInputInit(btlTalkPointerLinkHead *a0, char a1);
+void btlTalkInputInit(btlTalkPointerLinkHead *a0, bool a1);
 u32 *btlStateBindSwitchFlags(btlSwitchState *a0);
 void btlArgClearInputs(btlArgInputs *a0);
 void btlArgEnableInputs(btlArgInputs *a0);

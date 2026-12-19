@@ -80,7 +80,7 @@ extern "C" {
 #endif
 void shdOtInit(u32 otPacketMax0, u32 otPacketMax1);
 void shdOtRelease(void);
-shdOtAllocatePacket_ret_t *shdOtAllocatePacket(s64 a1, s64 a2, s64 a3, s64 a4);
+shdOtAllocatePacket_ret_t *shdOtAllocatePacket(void);
 void shdOtClear(shdOt_t *ot, s32 n);
 s64 shdOtLink(void *a1, void *a2);
 void itfCallbackListRun(itfCallbackNode *head);

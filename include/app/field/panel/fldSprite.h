@@ -84,8 +84,8 @@ OFFSET_ASSERT(fldPanelMapWork_t, unk1ad, 429);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldSpriteRenderEx(u64 a0, u64 a1, gfdRGBA *a2, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, f32 a6, f32 a7, long double a8, long double a9, long double a10, f32 a11, f32 a12, f32 a13, f64 a14, f64 a15, f64 a16);
-sprWork_s *fldSpriteRenderCenteringEx(sprWork_s *result, s32 a1, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, gfdRGBA *a6, f32 a7, f32 a8, long double a9, long double a10, long double a11, f32 a12, f32 a13, f32 a14);
+s64 fldSpriteRenderEx(u64 a0, u64 a1, gfdRGBA *a2, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, f32 a6, f32 a7, long double a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f64 a14, f64 a15, f64 a16);
+sprWork_s *fldSpriteRenderCenteringEx(sprWork_s *result, s32 a1, gfdRGBA *a3, gfdRGBA *a4, gfdRGBA *a5, gfdRGBA *a6, f32 a7, f32 a8, long double a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14);
 f32 fldSpriteGetWidth(sprWork_s *hSprite, u32 sprNo);
 f32 fldSpriteGetHeight(sprWork_s *hSprite, u32 sprNo);
 s64 Init(fldPanelMapWork_t *a_pWork);

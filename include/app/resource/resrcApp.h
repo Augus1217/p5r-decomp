@@ -2574,7 +2574,7 @@ OFFSET_ASSERT(appResrcSpline, pCurve, 736);
 typedef struct appResrcTexReadRel_tag
 {
     u8 head[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    s32 *pState; ///< 0x48
 } appResrcTexReadRel;
 SIZE_ASSERT(appResrcTexReadRel, 80);
 OFFSET_ASSERT(appResrcTexReadRel, head, 0);
@@ -3135,7 +3135,7 @@ appResrcUnit *appResrcRequestForm(u16 type, u16 category, u16 uid, u16 major, u8
 s64 appResrcRequestForm2(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 s64 appResrcRequestFormDirect(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8);
 s64 appResrcRequestFormDirect2(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9);
-s64 appResrcRequestAwait(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
+appResrcUnit *appResrcRequestAwait(u16 type, u16 category, u16 uid, u16 major, u8 minor, u8 sub);
 s64 appResrcAwait(appResrcUnit *result);
 appResrcUnit *appResrcNpcListRequest2(u32 a0, char a1, u16 a2, u32 a3, u32 a4);
 s64 appResrcNpcListRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
@@ -3161,7 +3161,7 @@ s64 appResrcSetRotate(appResrcUnit *a0, f32 a1);
 s64 appResrcGetNode(appResrcUnit *a0);
 s64 appResrcSetMeshNode(s64 a1, s64 a2);
 s64 appResrcUpdateMeshNode(appResrcUnit *a0, char a1, f32 a2);
-s64 appResrcSetVisible(appResrcUnit *result, char a1);
+s64 appResrcSetVisible(appResrcUnit *result, bool a1);
 s64 appResrcGetVisible_1(appResrcUnit *a0);
 void appResrcLightSetEnable(appResrcLightOwner *a0, char a1);
 s64 appResrcGetPhysicsSystem(appResrcUnit *a0);
@@ -3203,7 +3203,7 @@ void appResrcAnimationSetLoop(appResrcUnit *a0, u32 a1, char a2);
 s64 appResrcAnimationCheckLoop(appResrcUnit *a0, u32 a1);
 void appResrcAnimationPause(s64 a1, s64 a2);
 s32 appResrcAnimationCheckPause(appResrcUnit *a0);
-s64 appResrcAnimationCheckBlend(appResrcUnit *a0, u32 a1);
+bool appResrcAnimationCheckBlend(appResrcUnit *a0, u32 a1);
 s32 appResrcAnimationCheckSame(s64 pResrc, u32 animId, s64 id, f32 frame);
 void appResrcSetNpcMovePoints(appResrcNpcMoveArgs *a0, u32 *a1);
 void appResrcSetNpcResId(appResrcNpcIdArgs *a0, s32 a1);
@@ -3377,7 +3377,7 @@ s64 appResrcFieldObjGetConnectIndex(appResrcFieldObjRef *a0);
 void appResrcFieldUpdateObb(appResrcObbNode *a0);
 s64 appResrcFieldObj_arrayRemove(appResrcUnit *result);
 s64 appResrcFieldMngCollectConnectObjs(appResrcFieldMngConnect *a0);
-s64 appResrcFieldObjDisconnect(s64 a1);
+bool appResrcFieldObjDisconnect(appResrcUnit *pUnit);
 s64 appResrcFieldConnectNpc(appResrcUnit *a0, appResrcUnit *a1);
 s64 appResrcFieldMngDisconnectObj(appResrcUnit *a0, s64 a1);
 u64 *appResrcLinkProcSetInput(appResrcUnit *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, f32 a6);
@@ -3506,7 +3506,7 @@ gfdNode *appResrcStoreLookAtTranslate(gfdNode *result);
 s64 appResrcApplyLookAtTranslate(appResrcUnit *a0);
 void appResrcReleaseMeshAnim(appResrcMeshAnimRef *a0);
 void appMatrix4InvertCofactor(appResrcMatrix4Dst *a0, appResrcMatrix4Src *a1);
-s64 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1);
+s32 appResrcGetFrameDiff(appResrcFrameSrcA *pA, appResrcFrameSrcB *pB);
 s64 appResrcFieldObjectCreate(appResrcMng *a0, s64 a1, void *a3, s64 a4);
 void request_obj_init(appResrcUnit *result);
 s64 appResrcSlotSet(appResrcSlotTable *a0, appResrcSlotReq *a1);

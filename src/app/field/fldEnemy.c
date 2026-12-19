@@ -33,7 +33,7 @@ INCLUDE_ASM(fldEnemyResetState);
 INCLUDE_ASM(fldEnemySetInOut);
 #ifdef NON_MATCHING
 // 5/6 words differ
-void fldEnemySetOrnament(fldEnemyObj *a0, char a1)
+void fldEnemySetOrnament(fldEnemyObj *a0, bool a1)
 {
     u32 flags = (u16)a0->flags & 0xFDFF;
     u32 bit = 0;

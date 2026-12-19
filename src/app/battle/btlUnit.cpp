@@ -45,9 +45,9 @@ INCLUDE_ASM(btlUnitGetSkillList);
 INCLUDE_ASM(_ZN3btl4Unit15AddDamageEffectEPNS_7PackageEi);
 INCLUDE_ASM(_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji);
 INCLUDE_ASM(_ZN3btl4Unit10SetHitFlagEcc);
-s64 btlEnemySetupEntry(s64 a1, s64 a2)
+s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src)
 {
-    btlEnemySetup((btlEnemyUnit *)a1, (btlEnemySetupSource *)a2);
+    btlEnemySetup(unit, src);
     return 1;
 }
 

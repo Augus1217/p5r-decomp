@@ -28,7 +28,7 @@ extern "C" {
 #endif
 s64 btlResultBonusStart(gfdTask *a0);
 s64 btlResultBonusUpdate(gfdTask *a1, f32 a2);
-s64 btlResultBonusShutdown(gfdTask *a0);
+void btlResultBonusShutdown(gfdTask *task);
 void btlResultBonusRender(long double a0, s64 a1, btlResultBonusRenderParam *a2);
 extern btlResultBonusDataPair btlResultBonusData HIDDEN;
 extern u32 btlResultBonusArcanaIconIds[5] HIDDEN;

@@ -202,7 +202,7 @@ OFFSET_ASSERT(cmpDrawRect, height, 12);
 typedef struct cmpDrawTexture_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pTexture; ///< 0x8
+    gfdDeviceRenderTextureInfo *pTexture; ///< 0x8
 } cmpDrawTexture;
 SIZE_ASSERT(cmpDrawTexture, 16);
 OFFSET_ASSERT(cmpDrawTexture, unk0, 0);
@@ -318,7 +318,7 @@ s64 cmpDrawRestoreState(void);
 s64 shdPrimSetBlendAdd(void);
 void cmpDrawFillScreenAlpha(char a0, long double a1);
 s64 shdPrimBlendStateSetAdd(void);
-s64 cmpDrawSetBlendAddAlphaSrc(void);
+void cmpDrawSetBlendAddAlphaSrc(void);
 s64 shdPrimSetBlendAlphaMax(void);
 s64 shdPrimSetBlendAlphaAdd(void);
 s64 cmpDrawSetBlendAddAlphaDst(void);
@@ -338,7 +338,7 @@ void cmpIm2DRenderIndexedPrimitive(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a
 void fclDrawFillRectZ(u32 color, f32 depth);
 void cmpDrawRectRotatedGradient(cmpDrawEntry *a0, char a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, u32 a10);
 void cmpDrawEntryFaded(cmpDrawEntry *a0, u8 a1, char a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
-void cmpDrawFillRect(char a1, u8 a2, u8 a3, u8 a4, char a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
+void cmpDrawFillRect(char a1, u8 a2, u8 a3, u8 a4, bool a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
 void cmpDrawPolyRenderVecOffsetEx(f32 x, f32 y, f32 depth, gfdCommonVec2 *pVec, u8 red, u8 green, u8 blue, u8 alpha, f32 scale, f32 rotate);
 __n128 cmpDrawQuadRotateScale(gfdCommonVec2 *a0, u64 a1, u64 a2, u64 a3, u64 a4, long double a5, f32 a6, long double a7, long double a8, long double a9);
 void cmpDrawQuadColorRender(cmpDrawRectColor *a0, s32 a1, u8 a2, u8 a3, u8 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10);
@@ -363,7 +363,7 @@ f32 cmpDrawSineEase(s64 a0, f32 a1, f32 a2, f32 a3);
 f32 cmpDrawCalcBlend(f32 st, f32 ed, f32 rate);
 void cmpDrawPlgPrimitive(s64 a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s64 cmpDrawPlgRenderEx(plgPrim_t *a0, u32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
-s64 cmpDrawTextureDestroy(gfdTexture *texture);
+void cmpDrawTextureDestroy(gfdTexture *pTexture);
 s64 cmpDrawTextureDestroyTask(gfdTask *a1);
 f32 cmpDrawTextureGetWidth(cmpDrawTexture *a0);
 f32 cmpDrawTextureGetHeight(cmpDrawTexture *a0);

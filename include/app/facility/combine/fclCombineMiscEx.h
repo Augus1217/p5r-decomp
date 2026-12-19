@@ -283,7 +283,7 @@ void fclCmbMisc_ReleasePsSkillData(_fclPsSkillData_t *pData);
 s64 fclCmbMiscGetArgFlag(fclCmbCombineInfo *a0);
 u32 fclCmbMiscGetPsSkillEntryFlag(u16 *a1, datPersonaWork *a2);
 bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0);
-s32 fclCmbMiscFindItemByBattleData(s64 a1);
+s32 fclCmbMiscFindItemByBattleData(s32 battleData);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
 s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, s32 a4);
 s64 fclCmbMiscResetResult(s64 a1);

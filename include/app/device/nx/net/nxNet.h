@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 nxNetSetThreadFlag(char a1);
+s64 nxNetSetThreadFlag(bool a1);
 s64 nxNetGetHandlerStatus(void);
 bool nxNetIsHandlerReady(void);
 s64 nxNetGetHandlerResult(void);

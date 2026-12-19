@@ -1261,7 +1261,7 @@ extern "C" {
 s32 fclItemCheckEquipBonus(s64 a1);
 s32 fclWeaponHasSkill(u64 itemId);
 void fclWeaponDrawBonusText(u32 a0, u8 a1, u32 a2, u8 a3, s32 a4, s32 a5, u16 a6, f32 a7, f32 a8, long double a9, f32 a10);
-void fclItemGetSortKey(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7, long double a8);
+void fclItemGetSortKey(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7, f32 a8);
 void fclWeaponDrawBonusFront(u32 a1, s32 a2, s32 a3, u16 a4, f32 a5, f32 a6, long double a7);
 void fclWeaponDrawLabel(u32 a0, s32 a1, s32 a2, u16 a3, f32 a4, f32 a5, long double a6, f32 a7);
 s32 fclEquipBonusDraw(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, f32 a9, f32 a10, f64 a11, f32 a12);

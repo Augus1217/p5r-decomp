@@ -5131,20 +5131,6 @@ struct gfdTask_tag_48_t_78_t
 {
 };
 
-/// Size 0x10.
-struct gfdTask_tag_48_t_80_t
-{
-    s16 typeId; ///< 0x0
-    s16 linkKind; ///< 0x2
-    f32 linkPos; ///< 0x4
-    s64 limit; ///< 0x8
-};
-SIZE_ASSERT(gfdTask_tag_48_t_80_t, 16);
-OFFSET_ASSERT(gfdTask_tag_48_t_80_t, typeId, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkKind, 2);
-OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkPos, 4);
-OFFSET_ASSERT(gfdTask_tag_48_t_80_t, limit, 8);
-
 /// Size 0x24.
 struct gfdTask_tag_48_t_850_t
 {

@@ -39,15 +39,15 @@ void fldCollisSetTransMatrix(fldCollisObject *a0, _VmathMatrix4 *a1);
 void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *a0, _VmathMatrix4 *pTm);
 u32 *collisCorrectPropCollisObjectArray(fldPropHitObj_t *a0, u32 a1);
 void fldCollisCheckRequest(fldCollisRequest *a0, u16 *a1, s32 a2, s32 a3);
-void collisFreeCollisObjectArray(u32 *result);
+void collisFreeCollisObjectArray(fldCollisObjectArray *array);
 s64 *fldMergeLocalList(fldLocalListLeft *a0, fldLocalListRight *a1);
 s64 *fldCollectBoxProps(fldBoxPropRoot *a0);
 void fldCountBoxProps(fldBoxPropNode *a0, s32 *a1);
 void fldFillBoxProps(fldBoxPropNode *a0, void *a1, s32 *a2);
 void fldFreeBufferAndSelfA(fldBufferOwner *owner);
 u32 fldGetObjCount(u32 *pCount);
-s64 fldGetObjEntry(resrcObjList *a0, s32 a1);
-fldLocalFtdHeader *fldLocalFtdGetRoot(s64 a0);
+void *fldGetObjEntry(resrcObjList *list, s32 index);
+fldLocalFtdHeader *fldLocalFtdGetRoot(void *pFtd);
 #ifdef __cplusplus
 }
 #endif

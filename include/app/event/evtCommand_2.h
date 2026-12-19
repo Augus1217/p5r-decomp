@@ -661,7 +661,7 @@ struct evtCommandWork_s
     void *pCommandData; ///< 0x18
     evtCommandCommonWork_t *pCommonWork; ///< 0x20
     evtCommandWork_s_28_t *pCamera; ///< 0x28
-    evtCommandWork_s_30_t *pUpdateWork; ///< 0x30
+    evtInterventionState *pUpdateWork; ///< 0x30
 };
 SIZE_ASSERT(evtCommandWork_s, 56);
 OFFSET_ASSERT(evtCommandWork_s, AddrID, 0);
@@ -721,20 +721,6 @@ OFFSET_ASSERT(evtCommandWork_s_28_t, rawValue, 356);
 OFFSET_ASSERT(evtCommandWork_s_28_t, unk168, 360);
 OFFSET_ASSERT(evtCommandWork_s_28_t, alpha, 435);
 
-/// Size 0x1B4.
-struct evtCommandWork_s_30_t
-{
-    u8 unk0[424]; ///< 0x0
-    s32 keyStart; ///< 0x1A8
-    u8 unk1ac[4]; ///< 0x1AC
-    s32 keyEnd; ///< 0x1B0
-};
-SIZE_ASSERT(evtCommandWork_s_30_t, 436);
-OFFSET_ASSERT(evtCommandWork_s_30_t, unk0, 0);
-OFFSET_ASSERT(evtCommandWork_s_30_t, keyStart, 424);
-OFFSET_ASSERT(evtCommandWork_s_30_t, unk1ac, 428);
-OFFSET_ASSERT(evtCommandWork_s_30_t, keyEnd, 432);
-
 /// Size 0x678.
 typedef struct evtCtrlWork_tag
 {
@@ -788,6 +774,26 @@ OFFSET_ASSERT(evtFadeObj, unk5c, 92);
 OFFSET_ASSERT(evtFadeObj, fadeBuf, 216);
 OFFSET_ASSERT(evtFadeObj, unkf4, 244);
 OFFSET_ASSERT(evtFadeObj, status, 435);
+
+/// Size 0x18.
+typedef struct evtInterventionState_tag
+{
+    s32 state; ///< 0x0
+    s32 lastState; ///< 0x4
+    s32 count; ///< 0x8
+    u8 isSet; ///< 0xC
+    u8 unkd[3]; ///< 0xD
+    f32 timeLeft; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} evtInterventionState;
+SIZE_ASSERT(evtInterventionState, 24);
+OFFSET_ASSERT(evtInterventionState, state, 0);
+OFFSET_ASSERT(evtInterventionState, lastState, 4);
+OFFSET_ASSERT(evtInterventionState, count, 8);
+OFFSET_ASSERT(evtInterventionState, isSet, 12);
+OFFSET_ASSERT(evtInterventionState, unkd, 13);
+OFFSET_ASSERT(evtInterventionState, timeLeft, 16);
+OFFSET_ASSERT(evtInterventionState, unk14, 20);
 
 /// Size 0x40.
 typedef struct evtMoverTaskContext_tag

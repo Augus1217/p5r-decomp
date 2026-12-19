@@ -464,7 +464,7 @@ gfdMaterial *gfdMaterialStreamRead(gfdStream *pStream);
 s32 gfdMaterialStreamWrite(gfdStream *pStream, gfdMaterial *pMaterial);
 void gfdMaterialPushArray(gfdItemArray *pItemArray);
 void gfdMaterialPopArray(void);
-s64 gfdMaterialGetArray(void);
+void *gfdMaterialGetArray(void);
 gfdMaterial *gfdMaterialFindArray(char *pStr);
 extern u32 gfdMaterialLightFlags[3] HIDDEN;
 extern u32 gfdMaterialSceneLightFlags[3] HIDDEN;

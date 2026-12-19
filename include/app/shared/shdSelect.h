@@ -7,7 +7,7 @@
 typedef struct itfBankManagerFlagRef_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlags; ///< 0x48
+    u16 *pFlags; ///< 0x48
 } itfBankManagerFlagRef;
 SIZE_ASSERT(itfBankManagerFlagRef, 80);
 OFFSET_ASSERT(itfBankManagerFlagRef, unk0, 0);
@@ -255,7 +255,7 @@ s64 shdSelectGenericSetCursor(shdSelectGeneric *a0, s64 a1, s64 a2);
 gfdTask *scrSelectGenericStart(f32 a0, f32 a1, s64 a2, s32 a3, char a4, scrCommandArgs *a5);
 s64 shdCampSharedTaskUpdate(gfdTask *a0);
 bool shdSelectMenuIsStateOpen(gfdTask *a1);
-s64 shdSelectMenuSetFlags(gfdTask *result, char a1, char a3, char a4);
+s64 shdSelectMenuSetFlags(gfdTask *result, bool a1, bool a3, bool a4);
 bool shdSelectMenuIsStateClosing(gfdTask *a1);
 __n128 shdSelectMenuSetScroll(gfdTask *a0, u64 a1, u64 a2);
 s64 shdSelectMenuSetEnable(gfdTask *result, char a1);

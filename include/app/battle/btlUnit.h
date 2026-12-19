@@ -232,7 +232,7 @@ public:
     long double GetCollisionHeight() const;
     void GetCollisionOffset() const;
     u64 *GetCollisionBottomOffset() const;
-    long double GetCollisionRadius() const;
+    f32 GetCollisionRadius() const;
     char IsCollision(btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
     char IsCollision(gfw::Point3 const&ownCenter, btl::Unit *trgUnit, gfw::Point3 const&trgCenter, f32 space) const;
     s64 UpdateEffects(btl::Package *a0, f32 a1);
@@ -244,7 +244,7 @@ public:
     s64 UpdateEndTurnGauge(btlPackageEndTurn *a0, char a1);
     s64 UpdateAttackGauge(btlPackageAttack *a0, s32 a1, s32 a2);
     s32 IsGaugeReady(btlPackageGauge *a0, char a1);
-    s64 ResetGauge();
+    void ResetGauge();
     s64 UpdateGaugeEffect(btl::Package *a0, btlUnitEffectArg *a1);
     u64 *SetActorNodeOwner();
     u64 *GetBoundingSphere(btl::Package *a0, btl::Package *a1);
@@ -900,14 +900,14 @@ OFFSET_ASSERT(datEncountTable, extraData2b, 43);
 
 extern "C" {
 s64 btlUnitReleaseActor(btl::Unit *a0);
-s32 btlUnitIsNineFlag(s64 a1);
+s32 btlUnitIsNineFlag(s32 type);
 void btlUnitCopyRef(btlUnitRef *a0, btlUnitRef *a1);
 f32 btlUnitGetHomeX(btl::Unit *a0);
 void btlUnitUpdateRotation(btlCutsceneUnitView *a0, s64 a1, long double a2);
 long double j__ZN3btl4Unit17GetCenterPositionEv(btl::Unit *a0);
 bool btlUnitCanBeHit(datUnit *a0);
 s32 btlUnitGetSkillList(long double a0, btl::Unit *a1);
-s64 btlEnemySetupEntry(s64 a1, s64 a2);
+s32 btlEnemySetupEntry(btlEnemyUnit *unit, btlEnemySetupSource *src);
 void btlEnemySetup(btlEnemyUnit *a1, btlEnemySetupSource *a2);
 datEncountTable *btlEncountBonus(btlEncountBonus_t *a0, btlEncountBonusSource *a1);
 datEncountTable *btlEncountBonusAdd(btlEncountBonus_t *a0, btlEncountBonusAddSource *a1);

@@ -19,7 +19,7 @@ gfdPropertyChunk *gfdPropertyFind(gfdProperty *pProperty, char *pName)
             if (gfdNameEqualStringHash(&node->name, pName, hash)) {
                 break;
             }
-            node = (gfdProperty_tag_10_t *)node->pNext;
+            node = node->pNext;
         } while (node != 0);
     }
     if (pProperty->access == 1) {
@@ -37,7 +37,7 @@ s32 gfdPropertyCountNodes(gfdProperty *a1)
         gfdMutexLock((u32 *)&a1->mutex);
     }
     s32 count = 0;
-    for (gfdProperty_tag_10_t *node = a1->tail; node != 0; node = (gfdProperty_tag_10_t *)node->pNext) {
+    for (gfdProperty_tag_10_t *node = a1->tail; node != 0; node = node->pNext) {
         count++;
     }
     if (a1->access == 1) {

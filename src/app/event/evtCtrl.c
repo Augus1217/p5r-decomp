@@ -22,7 +22,7 @@ INCLUDE_ASM(evtCtrlResetEvent);
 s32 evtCtrlUpdateEvent(s32 *a_pFrame, evtCtrlWork_s *a_hCtrl)
 {
     s32 updated;
-    if (a_hCtrl != 0 && a_hCtrl->pSelf == (s64)a_hCtrl && (evtFileIsValidHandle((evtFileWork_s *)a_hCtrl->pFile) & 1)) {
+    if (a_hCtrl != 0 && a_hCtrl->pSelf == (s64)a_hCtrl && (evtFileIsValidHandle(a_hCtrl->pFile) & 1)) {
         updated = evtCtrlUpdateEventCore(a_pFrame, a_hCtrl);
         evtCtrlUpdateObject(a_hCtrl);
         return updated;
@@ -44,10 +44,10 @@ evtCtrlLocalData *evtCtrlGetLocalData(evtCtrlCommand *a0)
     if (a0 == 0) {
         return 0;
     }
-    if (a0->pNext != (s64)a0) {
+    if ((s64)a0->pNext != (s64)a0) {
         return 0;
     }
-    return (evtCtrlLocalData *)a0->pLocal;
+    return a0->pLocal;
 }
 
 s32 evtCtrlHasChapterSkip(evtCtrlChapter *pChapter)
@@ -65,7 +65,7 @@ s32 evtCtrlIsChapterSkipped(evtCtrlCommandRef *a0)
     if (a0->pNext != (s64)a0) {
         return 0;
     }
-    return (*(u8 *)a0->pCommand >> 5) & 1;
+    return (*a0->pCommand >> 5) & 1;
 }
 
 #ifdef NON_MATCHING

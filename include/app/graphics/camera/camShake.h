@@ -71,7 +71,7 @@ OFFSET_ASSERT(sub_CCB3B0_ret_t, pTexture, 8);
 extern "C" {
 #endif
 void camShakeRequest(gfdAnimController *result, long double a1, f32 a3);
-s64 camShakeBegin(s32 mode, char resetTime, f32 amplitude);
+s64 camShakeBegin(s32 mode, bool resetTime, f32 amplitude);
 f32 camShakeGetPhase(void);
 void camShakeStart(s32 a1);
 gfdAnimController *camShakeRestoreState(gfdAnimController *result);

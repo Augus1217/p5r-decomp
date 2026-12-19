@@ -42,7 +42,7 @@ u32 reqMemoryReadAcbAwbAdx2(u32 a1, s32 a2, s64 a3, s64 a4);
 u32 reqReadAwbOnlyAdx2(u32 a1, s64 a2);
 bool sndBankIsReady(s32 bank);
 s64 sndPlayerSetBank(s32 a1, s32 a2);
-s64 __reqSoundAdx2withStartTime(s32 a1, s32 a2, s64 a3, char a4, char a5);
+s64 __reqSoundAdx2withStartTime(s32 a1, s32 a2, s64 a3, char a4, bool a5);
 bool sndPlaybackIsPlaying(s32 a1);
 s64 sndPlaybackResume(s32 a1);
 s64 sndPlaybackSetPause(s32 a1, char a2);

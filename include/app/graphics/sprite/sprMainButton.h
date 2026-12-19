@@ -178,7 +178,7 @@ void subButtonDrawInit(sprButtonDraw *a0);
 void subButtonDrawNoop(void);
 void subButtonDrawReset(sprButtonDraw *a0);
 s32 fldMouseWorkRectGetFlag(fldMouseWorkRect *a0);
-void sprButtonDrawSetFlag(sprButtonDraw *a0, char a1);
+void sprButtonDrawSetFlag(sprButtonDraw *a0, bool a1);
 void fldMouseWorkItemSetFlag(fldMouseWorkItem *a0);
 void cmpButtonDrawStateReset(fldButtonDrawState *a0);
 void itfButtonDrawStateReset(fldButtonDrawState *a0);

@@ -156,7 +156,7 @@ extern "C" {
 #endif
 gfdFreeList *gfdFreeListCreate(u32 entrySize, u32 entriesPerBlock, u32 alignment, u32 preallocBlocks, gfdFreeList *placeSpaceForHandle, u32 hint);
 void gfdFreeListRelease(gfdFreeList *pFreeList);
-gfdFreeListAllocCore_ret_t *gfdFreeListAllocCore(gfdFreeList *pFreeList, u32 hint);
+gfdFreeListAllocCore_ret_t *gfdFreeListAllocCore(gfdFreeList *pFreeList);
 void gfdFreeListFree(gfdFreeList *pFreeList, void *pEntry);
 s32 gfdFreeListReleaseCompleted(gfdFreeListNode *a0);
 u32 gfdFreeListReleaseAllCompleted(void);

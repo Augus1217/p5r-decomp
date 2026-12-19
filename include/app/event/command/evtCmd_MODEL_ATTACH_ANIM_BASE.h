@@ -4,10 +4,26 @@
 #include "forward.h"
 
 /// Size 0x40.
+typedef struct evtLightData_tag
+{
+    u8 unk0[28]; ///< 0x0
+    s32 scale; ///< 0x1C
+    u8 unk20[24]; ///< 0x20
+    s32 flags; ///< 0x38
+    s32 intensity; ///< 0x3C
+} evtLightData;
+SIZE_ASSERT(evtLightData, 64);
+OFFSET_ASSERT(evtLightData, unk0, 0);
+OFFSET_ASSERT(evtLightData, scale, 28);
+OFFSET_ASSERT(evtLightData, unk20, 32);
+OFFSET_ASSERT(evtLightData, flags, 56);
+OFFSET_ASSERT(evtLightData, intensity, 60);
+
+/// Size 0x40.
 typedef struct evtLightInitCommand_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pLightData; ///< 0x38
+    evtLightData *pLightData; ///< 0x38
 } evtLightInitCommand;
 SIZE_ASSERT(evtLightInitCommand, 64);
 OFFSET_ASSERT(evtLightInitCommand, unk0, 0);

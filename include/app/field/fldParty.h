@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/field/anim/fldAnimCtrl.h"
 #include "app/field/fldFSM.h"
 
 /// Size 0xA0.

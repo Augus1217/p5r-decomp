@@ -42,7 +42,7 @@ INCLUDE_ASM(cmpBGGetModelMesh);
 INCLUDE_ASM(cmpBGSetDrawGeometry);
 #ifdef NON_MATCHING
 // 2/10 words differ
-s64 cmpBGSetVisibleMegane(gfdMesh *mesh, char visible)
+s64 cmpBGSetVisibleMegane(gfdMesh *mesh, bool visible)
 {
     if (mesh == NULL)
     {
@@ -57,7 +57,7 @@ INCLUDE_ASM(cmpBGSetVisibleMegane);
 
 #ifdef NON_MATCHING
 // 2/10 words differ
-s64 cmpBGSetVisibleKamen(gfdMesh *mesh, char visible)
+s64 cmpBGSetVisibleKamen(gfdMesh *mesh, bool visible)
 {
     if (mesh == NULL)
     {

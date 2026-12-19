@@ -13,7 +13,7 @@ void datAnalyzeCloseAttribute(u16 id, u16 bit);
 char datAnalyzeIsOpenAttribute(u16 id, s16 attr);
 char datAnalyzeIsOpenAttributeWeakAll(u16 id);
 s32 datAnalyzeGetRank(u16 id);
-void datAnalyzeSetFlag(u16 id, char on);
+void datAnalyzeSetFlag(u16 id, bool on);
 s32 datAnalyzeCheckBit(u32 bit);
 s64 datAnalyzeCheckAll(void);
 s64 btlRunPhase30(void);

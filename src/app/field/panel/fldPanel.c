@@ -54,7 +54,7 @@ INCLUDE_ASM(fldPanelSetVisibleFlag);
 INCLUDE_ASM(fldPanelCheckVisibleFlag);
 INCLUDE_ASM(fldPanelCheckCoinVisible);
 INCLUDE_ASM(fldPanelCoinSetVisible);
-void fldPanelSetCoinVisible(gfdTask *result, char a1)
+void fldPanelSetCoinVisible(gfdTask *result, bool a1)
 {
     fldPanelCoin *pLink;
 
@@ -71,7 +71,7 @@ void fldPanelSetCoinVisible(gfdTask *result, char a1)
 INCLUDE_ASM(fldPanelCheckCoinEnable);
 #ifdef NON_MATCHING
 // 1/7 words differ
-void fldPanelSetCoinEnable(gfdTask *result, char a1)
+void fldPanelSetCoinEnable(gfdTask *result, bool a1)
 {
     gfdTask_tag_48_t_80_t *pLink;
 
@@ -110,7 +110,7 @@ s32 fldPanelSwapMissionListTbl(gfdTask *a1)
 {
     fldPanelMissionListToggle *toggle = (fldPanelMissionListToggle *)a1->workData->pBuffer;
 
-    return (s32)fldToggleMode(toggle);
+    return fldToggleMode(toggle);
 }
 #else
 INCLUDE_ASM(fldPanelSwapMissionListTbl);

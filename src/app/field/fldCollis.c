@@ -44,7 +44,7 @@ void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *a0, _VmathMatri
         i = 0;
         do
         {
-            fldCollisSetTransMatrix(((fldCollisObject **)a0->pObjList)[i], pTm);
+            fldCollisSetTransMatrix((a0->pObjList)[i], pTm);
             i++;
         } while (i < (u32)a0->num);
     }
@@ -52,9 +52,8 @@ void collisSetTransMatrixCollisObjectArray(fldCollisObjectArray *a0, _VmathMatri
 
 INCLUDE_ASM(collisCorrectPropCollisObjectArray);
 INCLUDE_ASM(fldCollisCheckRequest);
-void collisFreeCollisObjectArray(u32 *result)
+void collisFreeCollisObjectArray(fldCollisObjectArray *array)
 {
-    fldCollisObjectArray *array = (fldCollisObjectArray *)result;
     collisObject_t **list;
     u32 count;
     u64 i;
@@ -83,22 +82,7 @@ void collisFreeCollisObjectArray(u32 *result)
 
 INCLUDE_ASM(fldMergeLocalList);
 INCLUDE_ASM(fldCollectBoxProps);
-void fldCountBoxProps(fldBoxPropNode *a0, s32 *a1)
-{
-    fldBoxPropLink *link = a0->pLinks;
-    fldBoxPropChild *child;
-
-    while (link)
-    {
-        (*a1)++;
-        link = (fldBoxPropLink *)link->pNext;
-    }
-    for (child = a0->pChild; child; child = (fldBoxPropChild *)child->pNext)
-    {
-        fldCountBoxProps((fldBoxPropNode *)child, a1);
-    }
-}
-
+INCLUDE_ASM(fldCountBoxProps);
 INCLUDE_ASM(fldFillBoxProps);
 void fldFreeBufferAndSelfA(fldBufferOwner *owner)
 {
@@ -106,7 +90,7 @@ void fldFreeBufferAndSelfA(fldBufferOwner *owner)
     {
         if (owner->pOwned)
         {
-            gfdMemFree((void *)owner->pOwned);
+            gfdMemFree(owner->pOwned);
         }
         gfdMemFree(owner);
     }
@@ -121,16 +105,16 @@ u32 fldGetObjCount(u32 *pCount)
     return 0;
 }
 
-s64 fldGetObjEntry(resrcObjList *a0, s32 a1)
+void *fldGetObjEntry(resrcObjList *list, s32 index)
 {
-    if (a0)
+    if (list)
     {
-        return a0->count + 112LL * a1;
+        return (u8 *)list->count + 112LL * index;
     }
-    return (s64)a0;
+    return list;
 }
 
-fldLocalFtdHeader *fldLocalFtdGetRoot(s64 a0)
+fldLocalFtdHeader *fldLocalFtdGetRoot(void *pFtd)
 {
-    return (fldLocalFtdHeader *)fldCmnFTDSetup((void *)a0, 0);
+    return (fldLocalFtdHeader *)fldCmnFTDSetup(pFtd, 0);
 }

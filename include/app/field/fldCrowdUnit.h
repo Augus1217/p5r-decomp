@@ -483,7 +483,7 @@ void fldCrowdUnitAlphaUpdate(fldCrowdUnitBase *a0, s32 a1, f32 a2);
 void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *a0, s32 a1, f32 a2);
 s64 fldCrowdUnitDetachObject(void *a1);
 s64 fldCrowdUnitObjectRead(s64 a1, s64 a2, s64 a3, s64 a4);
-void fldCrowdUnitSetLoadFlag(u32 *a0, char a1);
+void fldCrowdUnitSetLoadFlag(u32 *a0, bool a1);
 void fldCrowdUnitObjectAddEPL(fldCrowdObject_t *pObject, u16 major, u16 minor);
 char fldCrowdUnitObjectSync(fldCrowdObject_t *pObject);
 void fldCrowdUnitObjectRemove(fldCrowdObject_t *pObject);
@@ -494,7 +494,7 @@ fldCrowdUnitVisibility *fldCrowdUnitObjectVisibleState(fldCrowdUnitVisibility *r
 void fldCrowdUnitElemSetFlag200(fldCrowdUnitFlagSet *a0, s32 a1, char a2);
 void fldCrowdUnitElemSetVisible(fldCrowdUnitVisible *a0, s32 a1, char a2);
 s32 fldCrowdUnitElemGetFlag40(fldCrowdUnitQuery *a0, s32 a1);
-void fldCrowdUnitSetWait(u32 *a0, char a1);
+void fldCrowdUnitSetWait(u32 *a0, bool a1);
 s32 fldCrowdUnitGetActive(fldCrowdUnitActive *a0);
 s32 fldCrowdUnitIsDisplayed(fldCrowdUnitList *a0, s32 a1);
 s64 fldCrowdUnitFadeIn(s64 a1, s64 a2, s64 a3);

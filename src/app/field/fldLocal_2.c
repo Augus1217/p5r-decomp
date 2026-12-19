@@ -34,7 +34,7 @@ INCLUDE_ASM(fldLocalUpdateDarkZoneLight);
 INCLUDE_ASM(fldLocalSyncBGSetup);
 #ifdef NON_MATCHING
 // 4/5 words differ
-void fldLocalSetFlag(fldFlagObj *a0, char a1)
+void fldLocalSetFlag(fldFlagObj *a0, bool a1)
 {
     bool enable = a1 & 1;
 

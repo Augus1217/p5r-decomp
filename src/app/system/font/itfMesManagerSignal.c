@@ -13,7 +13,7 @@ INCLUDE_ASM(itfMesManagerDrawCursor);
 INCLUDE_ASM(itfMesManagerDrawTutorial);
 #ifdef NON_MATCHING
 // 33/71 words differ
-s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, char centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY)
+s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, bool centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY)
 {
     sprWork_s *pSpr = cmpCmnGetSpr(0);
 
@@ -45,7 +45,7 @@ INCLUDE_ASM(itfTimeLimitUpdate);
 INCLUDE_ASM(itfTimeLimitDestroy);
 void itfMesSignalSetPending(itfMesSignalWork *a0)
 {
-    *(u16 *)a0->pFlags |= 4;
+    *a0->pFlags |= 4;
 }
 
 bool itfMesSignalCheckFlag(itfMesSignalFlagWork *a0)
@@ -57,7 +57,7 @@ INCLUDE_ASM(itfMesSignalGetValue);
 INCLUDE_ASM(itfMesSignalSetType);
 void itfMesSignalSetId(itfMesSignalIdWork *a0)
 {
-    *(u16 *)a0->pSignal |= 8;
+    *a0->pSignal |= 8;
 }
 
 bool itfMesSignalCheckPos(itfMesSignalPosWork *a0)
@@ -67,7 +67,7 @@ bool itfMesSignalCheckPos(itfMesSignalPosWork *a0)
 
 void itfMesSignalSetCount(itfMesSignalCountWork *a0)
 {
-    *(u16 *)a0->pSignal |= 0x10;
+    *a0->pSignal |= 0x10;
 }
 
 INCLUDE_ASM(itfTimeLimitDraw);

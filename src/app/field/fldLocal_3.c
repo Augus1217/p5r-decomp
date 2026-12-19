@@ -157,7 +157,7 @@ INCLUDE_ASM(fldLocalCheckLockFlag_0);
 INCLUDE_ASM(fldLocalSetSixSenseUsing);
 #ifdef NON_MATCHING
 // 7/7 words differ
-char fldLocalCheckResChgFlag(void)
+bool fldLocalCheckResChgFlag(void)
 {
     return datGetFlag(171);
 }

@@ -52,12 +52,12 @@ evtFileCacheManager *appGetEvtFileCache(void)
     return appEvtFileCache;
 }
 
-s64 appPakFileCacheCreate(void)
+evtFileCacheManager *appPakFileCacheCreate(void)
 {
     evtFileCacheManager *pCache = evtFileCacheCreate(512, 262144000);
 
     appEvtFileCache = pCache;
-    return (s64)pCache;
+    return pCache;
 }
 
 s32 appIsEvtFileCacheEnabled()

@@ -72,7 +72,7 @@ OFFSET_ASSERT(fldClearDataCheckQuery, pData, 72);
 typedef struct fldClearDataCheck_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pData; ///< 0x48
+    s32 *pData; ///< 0x48
 } fldClearDataCheck;
 SIZE_ASSERT(fldClearDataCheck, 80);
 OFFSET_ASSERT(fldClearDataCheck, unk0, 0);

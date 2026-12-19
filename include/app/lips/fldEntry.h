@@ -81,7 +81,7 @@ typedef struct fldEntryCornerDraw_tag
     u8 unk0[8]; ///< 0x0
     s32 layerOffset; ///< 0x8
     u8 unkc[212]; ///< 0xC
-    s64 pSpr; ///< 0xE0
+    sprWork_s *pSpr; ///< 0xE0
 } fldEntryCornerDraw;
 SIZE_ASSERT(fldEntryCornerDraw, 232);
 OFFSET_ASSERT(fldEntryCornerDraw, unk0, 0);
@@ -102,7 +102,7 @@ OFFSET_ASSERT(fldEntryPosition, posY, 4);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void lpsSprDrawCenter(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void lpsSprDrawCenter(sprWork_s *pSpr, s32 spriteId, u8 r, u8 g, u8 b, u8 a, f32 x, f32 y, f32 depth, f32 scaleX, f32 scaleY, f32 angle);
 s64 loadingIconInit(void);
 s64 lpsLoadingIconUpdate(s64 a1, f32 a2, s64 a3, char *a4, s64 a5);
 s64 fldStubReturn(void);
@@ -115,13 +115,15 @@ void fldLoadingIconInit(void);
 void fldEntryButtonDraw(s64 a0, fldEntryButtonDraw_t *a1);
 void fldEntryButtonSpriteDraw(fldEntryButtonDraw_t *a0, f32 *a1, u32 a2, u8 a3, char a4);
 void fldEntryButtonShadowDraw(void *a0, u32 a1, fldEntryPosition *a2, u32 a3, u32 a4, void(*a6)(s64, u64, f32 *, s64, u64, long double));
-void fldEntryCenterIconDraw(fldEntryCornerDraw *a0, long double a1, f64 a2, f64 a3, long double a4, f64 a5, f64 a6, long double a7, s64 a8, f32 *a9, u32 a10, u8 a11);
+void fldEntryCenterIconDraw(fldEntryCornerDraw *a0, f32 a1, f64 a2, f64 a3, long double a4, f64 a5, f64 a6, long double a7, s64 a8, f32 *a9, u32 a10, u8 a11);
 void fldEntryCornerIconDraw(fldEntryCornerDraw *a0, u32 a1, f32 *a2, u32 a3, u8 a4, f32 a5);
-void fldEntryLabelIconDraw(fldEntryCornerDraw *a0, long double a1, f64 a2, f64 a3, long double a4, f64 a5, f64 a6, long double a7, s64 a8, f32 *a9, u32 a10, u8 a11);
+void fldEntryLabelIconDraw(fldEntryCornerDraw *pDraw, f32 scale, s64 a2, f32 *pPos, u32 color, u8 alpha);
 void fldEntryCursorSpriteDraw(fldEntryCornerDraw *a0, f32 a1, s64 a2, f32 *a3, s32 a4, u8 a5);
 extern f32 fldEntryCornerScaleTable[6] HIDDEN;
 extern u32 fldEntryColorTable[6] HIDDEN;
 extern s32 fldLoadingActive[0] HIDDEN;
+extern gfdTask *loadingDelayTask HIDDEN;
+extern u16 loadingIconFlags HIDDEN;
 extern f32 lpsLoadingIconTimer HIDDEN;
 extern fldLoadingIconPos_t fldLoadingIconPos HIDDEN;
 extern lpsLoadingTrailAnim lpsLoadingTrailAAnim HIDDEN;

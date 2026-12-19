@@ -14,7 +14,7 @@ s64 datGlobalGetLangString(void);
 s64 datGlobalGetHeroNameDefaultDic(void);
 s64 appGetUserCallback(void);
 f32 utlDebugOverlayDrawHeapInfo(f32 a1, f32 a2, s64 a3, s16 a4);
-long double utlDebugHeapInfoDraw(fldListNode *a0, long double a1);
+f32 utlDebugHeapInfoDraw(fldListNode *a0, f32 a1);
 s64 appDbgLoudnessTaskStart(void);
 s64 appDbgLoudnessTaskDraw(void);
 void appDbgLoudnessTaskFree(void);

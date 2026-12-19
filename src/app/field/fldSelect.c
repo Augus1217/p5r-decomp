@@ -7,34 +7,34 @@ u32 *fldSelectMenuReset(fldSelectMenu *menu)
     utlRefCounted2 *ref;
     u32 *result;
 
-    ref = (utlRefCounted2 *)menu->pView;
+    ref = menu->pView;
     menu->pView = 0;
     if (ref != NULL)
     {
         utlRefCountedRelease(ref);
     }
-    ref = (utlRefCounted2 *)menu->pCursorRef;
+    ref = menu->pCursorRef;
     menu->isActive = 0;
     menu->pCursorRef = 0;
     if (ref != NULL)
     {
         utlRefCountedRelease(ref);
     }
-    ref = (utlRefCounted2 *)menu->pListRef;
+    ref = menu->pListRef;
     menu->isVisible = 0;
     menu->pListRef = 0;
     if (ref != NULL)
     {
         utlRefCountedRelease(ref);
     }
-    ref = (utlRefCounted2 *)menu->pIconRef;
+    ref = menu->pIconRef;
     menu->isLocked = 0;
     menu->pIconRef = 0;
     if (ref != NULL)
     {
         utlRefCountedRelease(ref);
     }
-    ref = (utlRefCounted2 *)menu->pTextRef;
+    ref = menu->pTextRef;
     menu->isPaused = 0;
     menu->pTextRef = 0;
     result = NULL;

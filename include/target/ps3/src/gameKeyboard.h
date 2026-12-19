@@ -345,11 +345,35 @@ OFFSET_ASSERT(gameKeyboard, m_unk110, 272);
 OFFSET_ASSERT(gameKeyboard, m_unk111, 273);
 #endif
 
+/// Size 0x20.
+typedef struct gfdIconTextureEntry_tag
+{
+    s64 pTexture; ///< 0x0
+    s32 width; ///< 0x8
+    s32 height; ///< 0xC
+    s64 stateKey; ///< 0x10
+    s64 pOwner; ///< 0x18
+} gfdIconTextureEntry;
+SIZE_ASSERT(gfdIconTextureEntry, 32);
+OFFSET_ASSERT(gfdIconTextureEntry, pTexture, 0);
+OFFSET_ASSERT(gfdIconTextureEntry, width, 8);
+OFFSET_ASSERT(gfdIconTextureEntry, height, 12);
+OFFSET_ASSERT(gfdIconTextureEntry, stateKey, 16);
+OFFSET_ASSERT(gfdIconTextureEntry, pOwner, 24);
+
+/// Size 0xE0.
+typedef struct gfdTextureSlotRow_tag
+{
+    gfdIconTextureEntry entries[7]; ///< 0x0
+} gfdTextureSlotRow;
+SIZE_ASSERT(gfdTextureSlotRow, 224);
+OFFSET_ASSERT(gfdTextureSlotRow, entries, 0);
+
 /// Size 0xC0.
 typedef struct gfdTextureSlotTable_tag
 {
     u8 unk0[176]; ///< 0x0
-    s64 pBase; ///< 0xB0
+    gfdTextureSlotRow *pBase; ///< 0xB0
     s64 limit; ///< 0xB8
 } gfdTextureSlotTable;
 SIZE_ASSERT(gfdTextureSlotTable, 192);
@@ -375,14 +399,15 @@ s64 gameIconTextureSetDraw(s64 a1, s64 a2, s64 a3, s64 a4);
 s64 fldIconTextureSetCheckEmpty(void);
 s64 fldIconTextureSetRelease(appKeyboard *a0);
 s64 gameIconPreviewQueuePushById(gameIconTextureWork *a0, s64 a1);
-s64 gameIconTextureSetHasId(s64 a1, s64 a2);
+bool gameIconTextureSetHasId(gameIconTextureSet *set, u32 id);
 s64 gameIconPreviewQueuePushByShortId(gameIconTextureWork *a0, s64 a1);
-s64 gameIconTextureSetHasShortId(s64 a1, s64 a2);
+bool gameIconTextureSetHasShortId(gameIconTextureTable *table, u16 id);
 void gameIconTextureSetUpdate(void *a0, u32 a1);
 bool fldIconTextureSetIsReady(fldIconTextureSet *a0);
 s64 gameIconTextureSetGetTextures(gameIconTextureSet *a0, u32 a1, s32 a2);
 s64 gameIconTextureSetGetTexturesShortId(gameIconTextureTable *a0, u16 a1, s32 a2);
-s64 gfdTextureSlotGetEntry(gfdTextureSlotTable *a0, s32 a1, s32 a2);
+gfdIconTextureEntry *gfdTextureSlotGetEntry(gfdTextureSlotTable *pTable, s32 index, s32 sub);
+extern gameIconTextureSet **gameIconTextureSetPtr HIDDEN;
 extern s64(*itfAssetStreamFunc)(s64) HIDDEN;
 extern s64(*itfConfigTaskFunc)(void) HIDDEN;
 extern s64(*gameKeyboardButtonTaskProc)(s64, u32, char *, u32) HIDDEN;

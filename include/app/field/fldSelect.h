@@ -121,21 +121,21 @@ typedef struct fldSelectMenu_tag
     s32 bindingNum; ///< 0x18
     s32 itemNum; ///< 0x1C
     u8 unk20[8]; ///< 0x20
-    s64 pView; ///< 0x28
+    utlRefCounted2 *pView; ///< 0x28
     fldSelectList *pList; ///< 0x30
     fldBindingGroup *pBindingGroup; ///< 0x38
     u8 isActive; ///< 0x40
     u8 unk41[7]; ///< 0x41
-    s64 pCursorRef; ///< 0x48
+    utlRefCounted2 *pCursorRef; ///< 0x48
     u8 isVisible; ///< 0x50
     u8 unk51[7]; ///< 0x51
-    s64 pListRef; ///< 0x58
+    utlRefCounted2 *pListRef; ///< 0x58
     u8 isLocked; ///< 0x60
     u8 unk61[7]; ///< 0x61
-    s64 pIconRef; ///< 0x68
+    utlRefCounted2 *pIconRef; ///< 0x68
     u8 isPaused; ///< 0x70
     u8 unk71[7]; ///< 0x71
-    s64 pTextRef; ///< 0x78
+    utlRefCounted2 *pTextRef; ///< 0x78
 } fldSelectMenu;
 SIZE_ASSERT(fldSelectMenu, 128);
 OFFSET_ASSERT(fldSelectMenu, unk0, 0);

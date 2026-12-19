@@ -135,7 +135,7 @@ OFFSET_ASSERT(fldMeshMaterial, pMaterials, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *evtSoundEplSetPadEnable(char a1);
+gfdTask *evtSoundEplSetPadEnable(bool a1);
 gfdTask *fldUpdateMovieFlag(void);
 void addMeshTexture(fldMeshMaterial *a0, gfdTexture *a1, gfdTexture **a3);
 void fldEffectUpdate(fldEffect *a0, f32 a1, u32 a2, char *a3, u32 a4);

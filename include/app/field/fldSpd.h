@@ -645,14 +645,14 @@ OFFSET_ASSERT(fldWork, pCtx, 2936);
 extern "C" {
 #endif
 void fldSpdSetCallback(fldSpdPlayerCallbacks *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-s64 fldWorkSetLink(fldWork *a0, s64 a1);
+fldWork *fldWorkSetLink(fldWork *work, fldCtx *ctx);
 void fldSpdSetFlag10(fldSpdPlayerFlag *a0);
 void fldSpdSetFlag20(fldSpdPlayerFlag *a0);
 s32 fldSpdLoadUpdate(void *a0);
 f32 fldSpdInitObject(fldSpdPlayerSetup *a0, fldSpdObjectInit *a1);
 void fldSpdStartAll(fldSpdPlayerBody *a0, s32 a1, s32 a2);
 void padResetTargetTaskID(gfdTask *TaskID);
-s64 fldSpdRequestStart(fldSpdPlayerState *a0);
+bool fldSpdRequestStart(fldSpdPlayerState *player);
 bool fldObjIsMultiple(fldCtx *a0);
 void fldSpdUpdate(fldSpdPlayerBody *a0, f32 a1);
 void fldSpdLinkObject(fldSpdPlayerBody *a0, fldSpdObject *a1, f32 *a2, fldSpdParentLink *a3);

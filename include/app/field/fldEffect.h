@@ -16,7 +16,7 @@ OFFSET_ASSERT(fldEPLTaskHandle, pData, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdTask *fldEPLCreateClone(gfdTask *a0, u64 a1, u64 a2, _VmathVector3 *a3, long double a4);
+gfdTask *fldEPLCreateClone(gfdTask *a0, u64 a1, u64 a2, _VmathVector3 *a3, f32 a4);
 gfdTask *fldEPLCreateRefer(gfdTask *parent, gfdEPL *pEPL, gfdNode *pBaseNode, _VmathVector3 *pOfs, f32 life);
 void fldEPLStart(gfdTask *id);
 s64 fldEPLTaskStopUpdate(gfdTask *a0);
@@ -34,8 +34,8 @@ void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale);
 s64 fldEPLSetPosition(gfdTask *result, u32 *a1, f32 a3);
 s64 fldEPLSetColor(gfdTask *result, u32 a1);
 void fldEPLSetSpeed(gfdTask *id, f32 speed);
-s64 fldRingBufRelease(gfdTask *a0, char a1);
-s64 fldEPLSetLoopFlag(gfdTask *result, char a1);
+s64 fldRingBufRelease(gfdTask *a0, bool a1);
+s64 fldEPLSetLoopFlag(gfdTask *result, bool a1);
 s64 fldEPLSetMesh(gfdTask *a0, gfdMesh *a1, u32 a2, s64 a3);
 s64 fldEPLReleaseMesh(gfdTask *a1);
 s64 fldEPLUpdate(gfdTask *id, f32 deltaTime);

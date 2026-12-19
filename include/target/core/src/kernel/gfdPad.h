@@ -16,6 +16,7 @@ extern fclNameEntryGlyphCode gfdPadDigitalPress_ptr HIDDEN;
 extern void *gfdPadSnapshotPtr HIDDEN;
 extern u16 gfdPadDigitalPress[2] HIDDEN;
 extern scrPadPressSnapshot gfdPadPressSnapshot;
+extern u8 gfdPadSnapshotActive HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -960,7 +960,7 @@ s64 fclCmbRootCheckFadeEnd(fclCmbRootFadeWork *a0);
 bool fclCmbParamSetValue(fldCmbParam *a0, s32 a1, s32 a2, s32 a3);
 void fclCmbRootStartLists(fldCmbRootState *a0);
 s64 fclCmbListUpdate(s64 a1);
-void fclWipeCreateFade(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, long double a6, long double a7);
+void fclWipeCreateFade(s32 a0, s32 a1, bool a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 utlListNodeWork_s *fclUiListStartAll(utlListWork_s **a1);
 void fclCmbRootRequestAnim(fclCmbRootState *a0, s32 a1, s32 a2, f32 a3, f32 a4);
 void fclCmbRootCameraUpdate(void *a0);

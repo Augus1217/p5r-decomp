@@ -193,7 +193,7 @@ void gfdLensFlareSetParam(gfdLensFlareCreateWork *a0, s32 a1);
 void gfdLensFlarePartsSetEnable(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit1(gfdLensFlareParts *a0, char a1);
 void gfdLensFlarePartsSetBit2(gfdLensFlareParts *a0, char a1);
-void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, char a2);
+void gfdLensFlarePartsRenderSetActive(gfdLensFlarePartsRender *a1, bool a2);
 extern gfdCommonVec2 _assetAdjustment[27];
 #ifdef __cplusplus
 }

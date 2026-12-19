@@ -6,7 +6,7 @@
 /// Size 0xF8.
 typedef struct fldCaptureTexture_tag
 {
-    s64 pTexture; ///< 0x0
+    gfdTexture *pTexture; ///< 0x0
     u8 unk8[236]; ///< 0x8
     u8 texFlags; ///< 0xF4
     u8 unkf5[1]; ///< 0xF5
@@ -415,11 +415,11 @@ typedef struct fldWipeMorgana_tag
 {
     s32 flags; ///< 0x0
     u8 unk4[4]; ///< 0x4
-    s64 pPakFile; ///< 0x8
+    PAK_FILE *pPakFile; ///< 0x8
     u8 unk10[16]; ///< 0x10
-    s64 pTexture; ///< 0x20
-    s64 pTexLoad; ///< 0x28
-    s64 pAsync; ///< 0x30
+    gfdTexture *pTexture; ///< 0x20
+    gfdTexture *pTexLoad; ///< 0x28
+    gfdTexture *pAsync; ///< 0x30
 } fldWipeMorgana;
 SIZE_ASSERT(fldWipeMorgana, 56);
 OFFSET_ASSERT(fldWipeMorgana, flags, 0);
@@ -670,7 +670,7 @@ void fldSlotObjInit(fldSlotObj *a0);
 s64 fldSlotObjSetup(fldSlotObj *a1, s64 slotId);
 void fldSlotObjInitAlt(fldSlotObj *a0);
 void fldSlotObjInitExt(fldSlotObj *a0);
-s64 fldStateObjInit(fldStateFlagsInit *a0);
+fldStateFlagsInit *fldStateObjInit(fldStateFlagsInit *state);
 bool fldStateFlagIsClear(u8 *flags);
 void fldWipeRender(s64 unused, fldWipe *wipe);
 s64 fldRenderStateReset(void);

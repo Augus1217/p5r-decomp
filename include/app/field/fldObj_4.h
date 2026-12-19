@@ -58,7 +58,7 @@ OFFSET_ASSERT(fldFlagDoneObj, doneState, 2);
 /// Size 0x8.
 typedef struct fldPanelStampRange_tag
 {
-    s16 modelNo; ///< 0x0
+    u16 modelNo; ///< 0x0
     s16 value; ///< 0x2
     u8 unk4[4]; ///< 0x4
 } fldPanelStampRange;

@@ -52,7 +52,11 @@ typedef struct btlCmd610EA4_tag
     s64 lastStart; ///< 0x8F8
     s64 lastEnd; ///< 0x900
     u8 unk908[648]; ///< 0x908
-    s64 pCursor; ///< 0xB90
+#ifdef __cplusplus
+    btl::TargetCursor *pCursor; ///< 0xB90
+#else
+    void *pCursor; ///< 0xB90
+#endif
     u8 unkb98[2300]; ///< 0xB98
     f32 elapsed; ///< 0x1494
 } btlCmd610EA4;

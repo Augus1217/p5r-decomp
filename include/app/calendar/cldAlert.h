@@ -191,7 +191,7 @@ void cldAlertSeqAdvance(s32 flags);
 void cldAlertFadeUpdate(char a0);
 void cldAlertPlaceSet(s32 flags, s32 kind);
 void cldAlertPlaceFadeSet(s32 flags, s32 kind);
-s32 cldAlertIsPaused(void);
+bool cldAlertIsPaused(void);
 void cldAlertSetKeep(s32 flags);
 void cldAlertResetCursor(void);
 s32 cldGetWantedLevel(void);

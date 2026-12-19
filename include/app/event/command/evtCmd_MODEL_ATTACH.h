@@ -78,7 +78,7 @@ struct evtFileCommandData_s_38_t
     s32 posZ; ///< 0xC
     f32 posY; ///< 0x10
     f32 rotX; ///< 0x14
-    s32 rotZ; ///< 0x18
+    f32 rotZ; ///< 0x18
     f32 fovY; ///< 0x1C
     f32 mode; ///< 0x20
     f32 focalPlane; ///< 0x24

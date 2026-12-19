@@ -95,11 +95,11 @@ INCLUDE_ASM(shdZMask_AfterMain);
 
 #ifdef NON_MATCHING
 // 16/18 words differ
-s64 shdPrimitiveResetRenderState(void)
+void shdPrimitiveResetRenderState(void)
 {
     gfdRenderStateSet(drawTaskCurrentPrio(), 1, 1);
     gfdRenderStateSet(drawTaskCurrentPrio(), 3, 1);
-    return gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
+    gfdRenderStateSet(drawTaskCurrentPrio(), 6, 7);
 }
 
 #else

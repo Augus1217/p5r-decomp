@@ -5,7 +5,7 @@ INCLUDE_ASM(fldObjUpdateVisibility);
 INCLUDE_ASM(fldObjSetFlagById);
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, char a1)
+void fldCtxSetDrawEnabled(fldCtxDrawFlags *a0, bool a1)
 {
     s32 flags = a0->drawFlags & ~8;
 
@@ -21,7 +21,7 @@ INCLUDE_ASM(fldCtxSetDrawEnabled);
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-void fldCtxSetBit40(fldCtxFlags *a0, char a1)
+void fldCtxSetBit40(fldCtxFlags *a0, bool a1)
 {
     s32 flags = a0->flags;
     s32 bit = (a1 & 1) ? 0x40 : 0;
@@ -37,11 +37,11 @@ INCLUDE_ASM(fldSpdInitRandomOffset);
 INCLUDE_ASM(fldObjSetBit8);
 #ifdef NON_MATCHING
 // 7/8 words differ
-void fldObjSetShown(u32 *a0, char a1)
+void fldObjSetShown(u32 *a0, bool a1)
 {
     if (a0 != NULL) {
         u32 flags = *a0;
-        u32 bit = (a1 & 1) ? 0 : 4;
+        u32 bit = a1 ? 0 : 4;
 
         *a0 = (flags & ~4) | bit;
     }

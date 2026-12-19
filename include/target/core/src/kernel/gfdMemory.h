@@ -334,7 +334,7 @@ sub_FB7DE0_ret_t *j_gfdRsdxHeapAllocAlign(s64 a1, s64 a2);
 s64 gfdMemRealloc(s64 a1, s64 a2);
 sub_FB7E00_ret_t *gfdMemCalloc(s64 a1, s64 a2);
 void gfdMemFree(void *p);
-gfdChipAllocCore_ret_t *gfdChipAllocCore(u32 size, u32 hint, char *pFILE, u32 LINE);
+gfdChipAllocCore_ret_t *gfdChipAllocCore(u32 size);
 void gfdChipFree(void *p);
 gfdFreeList *gfdFreeListSystemInitialize(void);
 void gfdFreeListSystemRelease(void);

@@ -47,7 +47,7 @@ OFFSET_ASSERT(fldScrModelSync, flags, 28);
 typedef struct fldScrPathCurveRef_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pCurve; ///< 0x10
+    fldCurve_t *pCurve; ///< 0x10
 } fldScrPathCurveRef;
 SIZE_ASSERT(fldScrPathCurveRef, 24);
 OFFSET_ASSERT(fldScrPathCurveRef, unk0, 0);
@@ -145,7 +145,7 @@ gfdTask *fldScrModelDetach(appResrcUnit *unit, s16 flags);
 _VmathMatrix4 *fldScrModelSyncCallback(s64 a0, fldScrModelSync *a1);
 s64 fldScrModelAdjustGround(fldScrModelGround *a0);
 s64 fldScrTaskCancel(gfdTask *a1);
-s64 fldScrUnitTranslateStart(fldUnit_t *a0, _VmathVector3 *a1, u32 *a2, s16 a3, s16 a4, f32 a5, f32 a6);
+gfdTask *fldScrUnitTranslateStart(fldUnit_t *unit, _VmathVector3 *pos, u32 *a2, s16 a3, s16 a4, f32 a5, f32 a6);
 void *fldScrUnitTranslateUpdate(gfdTask *id, f32 deltaTime);
 void fldScrUnitTranslateShutdown(gfdTask *id);
 gfdTask *fldScrModelUnitTranslate(u64 *a0, _VmathVector3 *a1, s16 a2);

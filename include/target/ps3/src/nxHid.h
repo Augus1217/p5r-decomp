@@ -95,7 +95,7 @@ extern "C" {
 #endif
 s64 nxHidInitialize(void);
 s32 nxHidReadNpad(s32 a0, nxHidNpadState *a1);
-void nxHidSetupVibration(nxHidVibrationCtx *a0, s32 a1, char a2);
+void nxHidSetupVibration(nxHidVibrationCtx *a0, s32 a1, bool a2);
 s64 nxHidFinalize(void);
 s64 nxHidReadPads(u32 a0, nxHidPadReport *a1, s32 *a2);
 s64 nxHidWriteVibration(s64 a1, s64 a2, s64 a3);

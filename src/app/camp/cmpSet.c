@@ -95,7 +95,7 @@ void cmpSetPageIndex(cmpMainStateWork *a0, s16 a1)
 
 INCLUDE_ASM(cmpSetPageCursor);
 INCLUDE_ASM(cmpSetPageScroll);
-void btlSetActive(fldPanelStampFlag *a0, char a1)
+void btlSetActive(fldPanelStampFlag *a0, bool a1)
 {
     a0->enabled = a1 & 1;
 }

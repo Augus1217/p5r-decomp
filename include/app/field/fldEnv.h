@@ -693,7 +693,7 @@ s64 setHDRCore(gfdTask *a1, s64 a2);
 s32 fldLocalCheckWorkFlagBit(gfdTask *a1, u32 a2);
 __n128 fldLocalCopyEnvParam(gfdTask *a1, s64 a2);
 void fldEnvSetMonotone(gfdTask *id, char flag);
-s64 fldMainSetSearchEffect(gfdTask *result, char a1);
+s64 fldMainSetSearchEffect(gfdTask *result, bool a1);
 s32 fldEnvCheckMonotone(gfdTask *a1);
 f32 fldBgLightGetFade(gfdTask *a1);
 s64 fldEnemyStartEnvTask(gfdTask *a1);

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldLocalSetGameDataBit(u16 id, char a1, char a2);
+void fldLocalSetGameDataBit(u16 id, char a1, bool a2);
 s32 fldLocalGetFieldMajorId(void);
 void fldLocalSetFieldData(s64 a0);
 void fldLocalSetGameDataWord(s64 a0, s32 a1);

@@ -65,28 +65,28 @@ OFFSET_ASSERT(fldIntroUiState, frame, 200);
 /// Size 0xC0.
 typedef struct fldMarukiWipeRes_tag
 {
-    s64 pPak; ///< 0x0
-    s64 pPakAux; ///< 0x8
-    s64 pName; ///< 0x10
-    s64 pNameAux; ///< 0x18
-    s64 pMesh; ///< 0x20
-    s64 pNode; ///< 0x28
+    PAK_FILE *pPak; ///< 0x0
+    PAK_FILE *pPakAux; ///< 0x8
+    gfdName *pName; ///< 0x10
+    gfdName *pNameAux; ///< 0x18
+    gfdMesh *pMesh; ///< 0x20
+    gfdNode *pNode; ///< 0x28
     s32 flags; ///< 0x30
     u8 unk34[4]; ///< 0x34
-    s64 pTex; ///< 0x38
+    gfdTexture *pTex; ///< 0x38
     u8 unk40[32]; ///< 0x40
-    s64 pAnim; ///< 0x60
-    s64 pAnimNext; ///< 0x68
-    s64 pAnimPrev; ///< 0x70
-    s64 pAnimCur; ///< 0x78
-    s64 pAnimTail; ///< 0x80
-    s64 pAnimHead; ///< 0x88
-    s64 pAnimMid; ///< 0x90
-    s64 pAnimOld; ///< 0x98
-    s64 pAnimNew; ///< 0xA0
-    s64 pAnimSub; ///< 0xA8
-    s64 pAnimEx; ///< 0xB0
-    s64 pAnimAlt; ///< 0xB8
+    cmpPanelSearchObjAnimHandle *pAnim; ///< 0x60
+    cmpPanelSearchObjAnimHandle *pAnimNext; ///< 0x68
+    cmpPanelSearchObjAnimHandle *pAnimPrev; ///< 0x70
+    cmpPanelSearchObjAnimHandle *pAnimCur; ///< 0x78
+    cmpPanelSearchObjAnimHandle *pAnimTail; ///< 0x80
+    cmpPanelSearchObjAnimHandle *pAnimHead; ///< 0x88
+    cmpPanelSearchObjAnimHandle *pAnimMid; ///< 0x90
+    cmpPanelSearchObjAnimHandle *pAnimOld; ///< 0x98
+    cmpPanelSearchObjAnimHandle *pAnimNew; ///< 0xA0
+    cmpPanelSearchObjAnimHandle *pAnimSub; ///< 0xA8
+    cmpPanelSearchObjAnimHandle *pAnimEx; ///< 0xB0
+    cmpPanelSearchObjAnimHandle *pAnimAlt; ///< 0xB8
 } fldMarukiWipeRes;
 SIZE_ASSERT(fldMarukiWipeRes, 192);
 OFFSET_ASSERT(fldMarukiWipeRes, pPak, 0);
@@ -271,8 +271,8 @@ OFFSET_ASSERT(fldPanelTwinSceneWork, stage, 200);
 typedef struct fldScreenCapture_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pTexture; ///< 0x10
-    s64 pTextureAux; ///< 0x18
+    gfdTexture *pTexture; ///< 0x10
+    gfdTexture *pTextureAux; ///< 0x18
     u8 unk20[160]; ///< 0x20
     u8 flags; ///< 0xC0
     u8 unkc1[1]; ///< 0xC1
@@ -310,7 +310,7 @@ OFFSET_ASSERT(fldSoundHolder, player, 72);
 typedef struct fldSoundPlayerRef_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pPlayer; ///< 0x8
+    sndAppPlayer *pPlayer; ///< 0x8
 } fldSoundPlayerRef;
 SIZE_ASSERT(fldSoundPlayerRef, 16);
 OFFSET_ASSERT(fldSoundPlayerRef, unk0, 0);
@@ -320,7 +320,7 @@ OFFSET_ASSERT(fldSoundPlayerRef, pPlayer, 8);
 typedef struct fldSoundPlayer_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pPlayer; ///< 0x8
+    sndAppPlayer *pPlayer; ///< 0x8
 } fldSoundPlayer_t;
 SIZE_ASSERT(fldSoundPlayer_t, 16);
 OFFSET_ASSERT(fldSoundPlayer_t, unk0, 0);
@@ -351,7 +351,7 @@ extern "C" {
 #endif
 s64 fldSoundPoll(fldSoundHolder *a0);
 void fldSoundHolderFree(fldSoundHolderOwner *a0);
-s64 fldDrawScreenRect(s64 a0, fldFadeScreen *a1);
+void fldDrawScreenRect(s64 a0, fldFadeScreen *a1);
 s64 fldGetTaskSize(void);
 void fldCaptureScreenTexture(fldScreenCapture *a0, long double a1);
 u64 *fldAddDrawPacket(fldDrawPacketTask *a0, f32 a1, u32 a2, char *a3, u32 a4);

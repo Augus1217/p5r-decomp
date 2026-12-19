@@ -5,7 +5,7 @@
 INCLUDE_ASM(cmpPersonaPnlOpen);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *pnl)
 {
-    utlRefCounted2 *ref = (utlRefCounted2 *)pnl->pRefObj;
+    utlRefCounted2 *ref = pnl->pRefObj;
 
     if (ref == NULL)
     {
@@ -22,9 +22,9 @@ INCLUDE_ASM(cmpFrontPageReset);
 INCLUDE_ASM(cmpFrontSlotSetActive);
 #ifdef NON_MATCHING
 // 6/6 words differ
-void cmpFrontSlotSetHidden(u16 *flags, char hidden)
+void cmpFrontSlotSetHidden(u16 *flags, bool hidden)
 {
-    u16 bit = (hidden & 1) ? 2 : 0;
+    u16 bit = hidden ? 2 : 0;
 
     *flags = (*flags & 0xFFFD) | bit;
 }
@@ -35,9 +35,9 @@ INCLUDE_ASM(cmpFrontSlotSetHidden);
 INCLUDE_ASM(cmpFrontPageSetIndex);
 #ifdef NON_MATCHING
 // 6/6 words differ
-void cmpFrontSlotSetLocked(u16 *flags, char locked)
+void cmpFrontSlotSetLocked(u16 *flags, bool locked)
 {
-    u16 bit = (locked & 1) ? 4 : 0;
+    u16 bit = locked ? 4 : 0;
 
     *flags = (*flags & 0xFFFB) | bit;
 }
@@ -63,9 +63,9 @@ INCLUDE_ASM(btlInitRoster);
 INCLUDE_ASM(cmpCombineCursorSetIndex);
 #ifdef NON_MATCHING
 // 6/6 words differ
-void btlSetLockFlag(u16 *flags, char locked)
+void btlSetLockFlag(u16 *flags, bool locked)
 {
-    u16 bit = (locked & 1) ? 4 : 0;
+    u16 bit = locked ? 4 : 0;
 
     *flags = (*flags & 0xFFFB) | bit;
 }

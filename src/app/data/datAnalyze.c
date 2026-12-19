@@ -59,7 +59,7 @@ INCLUDE_ASM(datAnalyzeIsOpenAttributeWeakAll);
 INCLUDE_ASM(datAnalyzeGetRank);
 #ifdef NON_MATCHING
 // 3/24 words differ
-void datAnalyzeSetFlag(u16 id, char on)
+void datAnalyzeSetFlag(u16 id, bool on)
 {
     datAnalyze *analyze = datGetAnalyze();
     u32 mask = 1 << id;

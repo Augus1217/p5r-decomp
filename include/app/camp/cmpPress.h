@@ -536,7 +536,7 @@ void gfdSceneApplyExportCamera(gfdExportCameraSource *a0, f32 *a1);
 u32 *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *a0);
 void cmpUiAnimSetFade(gfdUiAnimDrawWork *a0, u16 a1, u8 a2, f32 a3, f32 a4);
 u32 j_gfdDeviceGetWidthA(void);
-s64 j_gfdDeviceGetHeight(void);
+u32 j_gfdDeviceGetHeight(void);
 extern u32 cmpTitleMenuBindCodesA[3] HIDDEN;
 extern u32 cmpTitleMenuBindCodesB[3] HIDDEN;
 extern const char *cmpTitleMenuBindNames[3];

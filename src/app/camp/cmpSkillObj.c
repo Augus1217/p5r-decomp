@@ -5,9 +5,9 @@ INCLUDE_ASM(cmpSkillObjTaskDestroy);
 INCLUDE_ASM(cmpSkillObjTaskFree);
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 cmpSkillObjGetTypeInfo(void)
+void *cmpSkillObjGetTypeInfo(void)
 {
-    return (s64)&cmpSkillObjTypeInfo;
+    return &cmpSkillObjTypeInfo;
 }
 #else
 INCLUDE_ASM(cmpSkillObjGetTypeInfo);

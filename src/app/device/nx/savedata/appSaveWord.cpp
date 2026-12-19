@@ -2,7 +2,7 @@
 #include "app/device/nx/savedata/appSaveWord.h"
 #include "app/field/fldProcSave.h"
 
-s64 appSaveWord::SetBuffer(void *a0, u64 a1)
+appSaveWord *appSaveWord::SetBuffer(void *a0, u64 a1)
 {
     void *buffer = a0;
 
@@ -10,8 +10,8 @@ s64 appSaveWord::SetBuffer(void *a0, u64 a1)
     {
         buffer = nullptr;
     }
-    m_pBuffer = (s64)buffer;
-    return (s64)this;
+    m_pBuffer = buffer;
+    return this;
 }
 
 s64 appSaveWord::GetSize()
@@ -21,7 +21,7 @@ s64 appSaveWord::GetSize()
 
 bool appSaveWord::Save()
 {
-    s64 pBuffer = m_pBuffer;
+    s64 pBuffer = (s64)m_pBuffer;
 
     if (pBuffer != 0 && m_Id != 0)
     {
@@ -37,7 +37,7 @@ bool appSaveWord::Save()
 
 bool appSaveWord::Load()
 {
-    s64 pBuffer = m_pBuffer;
+    s64 pBuffer = (s64)m_pBuffer;
 
     if (pBuffer != 0 && m_Id != 0)
     {
@@ -53,7 +53,7 @@ bool appSaveWord::Load()
 
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 appSaveWord::SwapEndian()
+bool appSaveWord::SwapEndian()
 {
     u32 *pData = (u32 *)m_pBuffer;
 

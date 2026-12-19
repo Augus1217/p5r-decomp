@@ -165,7 +165,7 @@ INCLUDE_ASM(collectGimmickHierarchyRecursive);
 INCLUDE_ASM(fldPropertyCreateMementosItems);
 #ifdef NON_MATCHING
 // 8/34 words differ
-void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3)
+void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, bool a3)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;

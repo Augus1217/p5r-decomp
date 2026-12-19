@@ -11,7 +11,7 @@ void *appAllocAligned(u32 size, s64 align);
 void *gfdMemCallocCore(u32 count, s64 size);
 void j_gfdMemFree_2(void *p);
 evtFileCacheManager *appGetEvtFileCache(void);
-s64 appPakFileCacheCreate(void);
+evtFileCacheManager *appPakFileCacheCreate(void);
 s32 appIsEvtFileCacheEnabled(void);
 void appPakReadSyncNoop(void);
 extern evtFileCacheManager *appEvtFileCache HIDDEN;

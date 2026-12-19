@@ -37,7 +37,7 @@ void btlStateSetLimit(btlState *pState, s32 limit)
     pState->pData->param = limit;
 }
 
-void btlFlagSetBit(btlFlagSetArg *pArg, char value)
+void btlFlagSetBit(btlFlagSetArg *pArg, bool value)
 {
     pArg->pState->isSet = value & 1;
 }

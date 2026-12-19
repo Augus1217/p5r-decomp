@@ -66,6 +66,7 @@ extern "C" {
 #endif
 s32 itfButtonGuideGetPadType(void);
 void itfButtonGuideUpdate(itfButtonGuideState *a0);
+void itfButtonGuideUpdatePadType(itfButtonGuideState *pState);
 void gameUpdateButtonGuide(gfdButtonGuide *a0);
 u32 appGetLanguage(void);
 void appUserArgSet(u32 language);

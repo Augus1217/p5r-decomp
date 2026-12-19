@@ -32,19 +32,19 @@ INCLUDE_ASM(gameIconTextureSetGetTextures);
 INCLUDE_ASM(gameIconTextureSetGetTexturesShortId);
 #ifdef NON_MATCHING
 // 13/17 words differ
-s64 gfdTextureSlotGetEntry(gfdTextureSlotTable *table, s32 index, s32 sub)
+gfdIconTextureEntry *gfdTextureSlotGetEntry(gfdTextureSlotTable *pTable, s32 index, s32 sub)
 {
     if (index == -1) {
-        return 0;
+        return NULL;
     }
-    if ((u64)table->limit <= (u64)(s64)index) {
-        return 0;
+    if ((u64)pTable->limit <= (u64)(s64)index) {
+        return NULL;
     }
-    s64 base = table->pBase;
-    if (*(s64 *)(base + (s64)index * 224) == 0) {
-        return 0;
+    gfdTextureSlotRow *pRow = &pTable->pBase[index];
+    if (pRow->entries[0].pTexture == 0) {
+        return NULL;
     }
-    return base + (s64)index * 224 + (s64)sub * 32;
+    return &pRow->entries[sub];
 }
 #else
 INCLUDE_ASM(gfdTextureSlotGetEntry);

@@ -19,7 +19,7 @@ void gameHitCircle::Update(s32 *a0)
     appUiCircleDraw((gamePoint *)&m_CenterX, a0, m_Radius);
 }
 
-s64 gameHitCircle::Draw(f64 a1)
+u32 gameHitCircle::Draw(f64 a1)
 {
     j_gfdDeviceGetWidthA();
     return j_gfdDeviceGetHeight();

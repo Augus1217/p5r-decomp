@@ -48,7 +48,7 @@ OFFSET_ASSERT(fclPersonaSlotRef, curIdx, 36);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclPersonaWorkUpdate(datPersonaWork *a1, gfdTask *a2, gfdTask *a3, char a4);
+s64 fclPersonaWorkUpdate(datPersonaWork *a1, gfdTask *a2, gfdTask *a3, bool a4);
 s64 fclCmbPersonaStatusSetup(datPersonaWork *a0, u64 a1, gfdTask *a2, gfdTask *a3, u64 a4);
 s64 fclPersonaSlotUpdate(s64 a1, fclPersonaSlotRef *a2, u32 a3, gfdTask *a4, gfdTask *a5);
 s64 fclPersonaListUpdate(s64 a1, fclPersonaSlotRef *a2, u32 a3, gfdTask *a4, gfdTask *a5);
@@ -57,11 +57,11 @@ s64 fclCmbCreateSkillAddTask(gfdTask *a0, gfdTask *a1);
 bool fclTaskIsFadeDone(s64 a1, gfdTask *a2);
 s32 fclCombineCheckResult(u32 a1, gfdTask *a2, gfdTask *a3, s64 a4, s64 a5, s64 a6, s64 a7);
 s64 fclPersonaSelectFriend(s64 a1, s64 a2, s32 a3, u32 a4, gfdTask *a5, gfdTask *a6);
-s64 fclPersonaSelectWork(s64 a1, s64 a2, s32 a3, s32 a4, u32 a5, char a6, gfdTask *a7, gfdTask *a8);
+s64 fclPersonaSelectWork(s64 a1, s64 a2, s32 a3, s32 a4, u32 a5, bool a6, gfdTask *a7, gfdTask *a8);
 s64 fclPersonaSelectRun(fclPersonaSelect *a0, u64 a1, u64 a2, u64 a3, u64 a4, gfdTask *a5, gfdTask *a6);
 s64 fclPersonaSelectBlock(s64 a1, s64 a2, s32 a3, u32 a4, gfdTask *a5, gfdTask *a6);
 s32 fclCmbStatusPanelCreate(gfdTask *a0, gfdTask *a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u64 a8);
-s64 fclCmbPersonaSelectCreate(gfdTask *a1, gfdTask *a2, u32 a3, u32 a4, char a5, s64 a6, s64 a7);
+s64 fclCmbPersonaSelectCreate(gfdTask *a1, gfdTask *a2, u32 a3, u32 a4, bool a5, s64 a6, s64 a7);
 s32 fclCmbStatusPanelDestroy(gfdTask *a0, gfdTask *a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u64 a8, u64 a9, u32 a10);
 s64 fclCmbPersonaSelectCreateEx(gfdTask *a0, gfdTask *a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u64 a8);
 #ifdef __cplusplus

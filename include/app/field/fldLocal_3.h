@@ -123,7 +123,7 @@ s64 fldLocalCheckUmbrellaFlag(void);
 void fclCmbMisc_SetAccidentUp(char flag);
 s64 fldLocalCheckLockFlag_0(void);
 void fldLocalSetSixSenseUsing(char flag);
-char fldLocalCheckResChgFlag(void);
+bool fldLocalCheckResChgFlag(void);
 s64 fldLocalCheckStateHitEnable(void);
 s64 fldLocalCheckStateHitBlock(void);
 bool fldLocalGetFlagBase(void);

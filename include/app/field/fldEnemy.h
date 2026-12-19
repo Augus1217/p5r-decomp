@@ -625,7 +625,7 @@ void fldEnemySetInOutState(fldEnemyObject *a0, char a1);
 s32 fldEnemyCheckSummon(fldEnemyEnableUnit *a0);
 void fldEnemyResetState(s64 a1);
 void fldEnemySetInOut(fldEnemyObj *a0, char a1);
-void fldEnemySetOrnament(fldEnemyObj *a0, char a1);
+void fldEnemySetOrnament(fldEnemyObj *a0, bool a1);
 bool fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0);
 s64 fldEnemyHideNearSymbol(gfdTask *a0);
 s64 fldEnemyCheckSight(gfdTask *a0);

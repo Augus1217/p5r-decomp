@@ -16,7 +16,7 @@ INCLUDE_ASM(shdNetScrCheckResult);
 INCLUDE_ASM(shdNewsPaperHandleClose);
 #ifdef NON_MATCHING
 // 1/84 words differ
-utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, char a2)
+utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, bool a2)
 {
     cmpUiAnimObjectState *pObjSub;
 
@@ -38,7 +38,7 @@ INCLUDE_ASM(shdNetScrShowResultAnim);
 
 #ifdef NON_MATCHING
 // 1/53 words differ
-utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, char skipMsg)
+utlListNodeWork_s *shdNetScrHideWaitAnim(char msgId, utlListWork_s ***pObjs, bool skipMsg)
 {
     cmpUiAnimObjectState *pObjMain;
     cmpUiAnimObjectState *pObjSub;

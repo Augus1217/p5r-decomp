@@ -34,7 +34,7 @@ INCLUDE_ASM(fldNotifyWindowSetItems);
 INCLUDE_ASM(itfFontListCreate);
 #ifdef NON_MATCHING
 // 4/9 words differ
-s64 fldNotifyWindowOpen(fldNotifyWindow *a0)
+s32 fldNotifyWindowOpen(fldNotifyWindow *a0)
 {
     fldNotifyWindowWork *pWork = a0->pWork;
     if (!pWork)

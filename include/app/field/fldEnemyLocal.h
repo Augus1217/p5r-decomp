@@ -418,7 +418,7 @@ bool fldAnyUnitFlagPairSet(gfdTask *a1);
 char fldEnemyCheckPCAttackActionArea(gfdTask *id);
 void fldEnemyCollectNear(fldNearEnemyOwner *a0);
 s64 fldEnemyEncountSet(u64 a0, fldEmyLayout_t *a1, u64 a2);
-void fldLocalEnemyCullingCallback(s64 a1, fldEnemyUnit *a2, char a3);
+void fldLocalEnemyCullingCallback(s64 a1, fldEnemyUnit *a2, bool a3);
 bool fldEnemyCheckActionEnable(gfdTask *a1, fldEnemyUnit *a2, s16 a3);
 s32 fldEnemyStartAlertEffect(gfdTask *a1, fldEnemyUnit *a2, u32 a3);
 s64 fldSurpriseStartEffect(gfdTask *a1);

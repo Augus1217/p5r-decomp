@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/field/anim/fldAnimCtrl.h"
 #include "app/field/fldFSM.h"
 #include "app/field/fldMisc.h"
 
@@ -169,8 +168,8 @@ appResrcUnit *fldUnitStopSound(appResrcUnit **a1, s32 a2);
 sndAppPlayer *fldUnitSetSoundAisac(sndAppPlayer **ppPlayer, s32 soundId, u32 aisacId, f32 value);
 appResrcUnit *fldUnitSetInitState(appResrcUnit **a1, u8 a2);
 appResrcUnit *fldUnitSetLinkedValue(appResrcUnit **a1, s32 a2, s32 a3);
-void fldUnitSetStopSmokeFlag(fldUnitStopSmokeFlags *a0, char a1);
-void fldUnitSetFootStepFlag(fldUnitFootStepFlags *a0, char a1);
+void fldUnitSetStopSmokeFlag(fldUnitStopSmokeFlags *a0, bool a1);
+void fldUnitSetFootStepFlag(fldUnitFootStepFlags *a0, bool a1);
 bool fldUnitCheckActive(fldUnitStatus *a0);
 void fldUnitSetRippleFlareEnable(fldUnit_t *pUnit, char flag);
 s64 fldUnitReleaseSlotEffects(fldUnitSlotList *a0);
@@ -184,9 +183,9 @@ s32 fldUnitGetPoseFlag(fldUnitPoseFlags *pUnit);
 void fldUnitFlareSetup(fldUnitFlareWork *a0, char a1);
 void fldUnitReleaseFlareEffects(fldUnitFlareState *a0);
 void fldUnitSetFloating(void *a0, char a1);
-void fldUnitSetSurfaceFlag(fldUnitSurfaceFlags *a0, char a1);
+void fldUnitSetSurfaceFlag(fldUnitSurfaceFlags *a0, bool a1);
 void fldUnitSetRollEnable(fldUnitData *a0, s64 a1);
-void fldUnitSetScriptMoveFlag(fldUnitFlagHolder *a0, char a1);
+void fldUnitSetScriptMoveFlag(fldUnitFlagHolder *a0, bool a1);
 s32 fldUnitGetWaitFlag(fldUnitObj *a0);
 void fldUnitResetState(fldUnitStateWork *a0);
 fldUnitPose_t *fldUnitGetPoseBuf(fldUnit_t *pUnit, u32 prev);

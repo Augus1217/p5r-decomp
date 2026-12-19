@@ -24,7 +24,7 @@ INCLUDE_ASM(fldWipeSetRenderState);
 u64 *fldWipeQueueDraw(fldWipeOt *a0, f32 a1, u32 a2, char *a3, u32 a4)
 {
     a0->depth = a1;
-    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket((s64)a0, a2, (s64)a3, a4);
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
     pPacket->pData = (s64)a0;
     pPacket->pCallback = (s64)fldWipeDrawCallback;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);
@@ -41,7 +41,7 @@ s32 *fldWipeBrushLoadA(fldWipeBrush *a0, long double a1)
     if (a0->pTex == 0)
     {
         u32 width = j_gfdDeviceGetWidthA();
-        u32 height = (u32)j_gfdDeviceGetHeight();
+        u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
     s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
@@ -61,7 +61,7 @@ s32 *fldWipeBrushLoadB(fldWipeBrush *a0, long double a1)
     if (a0->pTex == 0)
     {
         u32 width = j_gfdDeviceGetWidthA();
-        u32 height = (u32)j_gfdDeviceGetHeight();
+        u32 height = j_gfdDeviceGetHeight();
         a0->pTex = (s64)gfdTextureCreateBlank(width, height, 4, 16);
     }
     s32 *pFile = (s32 *)readReqPakFile((s64)"field/panel/wipe/brush/wipe_hake.plg", 0);
@@ -106,7 +106,7 @@ INCLUDE_ASM(fldCaptureTargetUpdate);
 u64 *fldFadeEffectDraw(fldFadeEffect *a0, f32 a1, u32 a2, char *a3, u32 a4)
 {
     a0->alpha = a1;
-    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket((s64)a0, a2, (s64)a3, a4);
+    shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket();
     pPacket->pCallback = (s64)fldFadeEffectRender;
     pPacket->pData = (s64)a0;
     return (u64 *)shdOtLink(drawTaskOT(53), pPacket);

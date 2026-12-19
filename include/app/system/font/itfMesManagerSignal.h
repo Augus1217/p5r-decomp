@@ -250,7 +250,7 @@ OFFSET_ASSERT(itfMesManagerTutorial, duration, 396);
 typedef struct itfMesSignalCountWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pSignal; ///< 0x48
+    u16 *pSignal; ///< 0x48
 } itfMesSignalCountWork;
 SIZE_ASSERT(itfMesSignalCountWork, 80);
 OFFSET_ASSERT(itfMesSignalCountWork, unk0, 0);
@@ -280,7 +280,7 @@ OFFSET_ASSERT(itfMesSignalFlagWork, pState, 72);
 typedef struct itfMesSignalIdWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pSignal; ///< 0x48
+    u16 *pSignal; ///< 0x48
 } itfMesSignalIdWork;
 SIZE_ASSERT(itfMesSignalIdWork, 80);
 OFFSET_ASSERT(itfMesSignalIdWork, unk0, 0);
@@ -306,21 +306,49 @@ SIZE_ASSERT(itfMesSignalPosWork, 80);
 OFFSET_ASSERT(itfMesSignalPosWork, unk0, 0);
 OFFSET_ASSERT(itfMesSignalPosWork, pState, 72);
 
+/// Size 0x10.
+typedef struct itfMesSignalTypeState_tag
+{
+    s16 flags; ///< 0x0
+    s16 mode; ///< 0x2
+    u8 unk4[10]; ///< 0x4
+    s16 value; ///< 0xE
+} itfMesSignalTypeState;
+SIZE_ASSERT(itfMesSignalTypeState, 16);
+OFFSET_ASSERT(itfMesSignalTypeState, flags, 0);
+OFFSET_ASSERT(itfMesSignalTypeState, mode, 2);
+OFFSET_ASSERT(itfMesSignalTypeState, unk4, 4);
+OFFSET_ASSERT(itfMesSignalTypeState, value, 14);
+
 /// Size 0x50.
 typedef struct itfMesSignalTypeWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    itfMesSignalTypeState *pState; ///< 0x48
 } itfMesSignalTypeWork;
 SIZE_ASSERT(itfMesSignalTypeWork, 80);
 OFFSET_ASSERT(itfMesSignalTypeWork, unk0, 0);
 OFFSET_ASSERT(itfMesSignalTypeWork, pState, 72);
 
+/// Size 0x10.
+typedef struct itfMesSignalValueState_tag
+{
+    u8 flags; ///< 0x0
+    u8 unk1[11]; ///< 0x1
+    s16 value; ///< 0xC
+    u8 unke[2]; ///< 0xE
+} itfMesSignalValueState;
+SIZE_ASSERT(itfMesSignalValueState, 16);
+OFFSET_ASSERT(itfMesSignalValueState, flags, 0);
+OFFSET_ASSERT(itfMesSignalValueState, unk1, 1);
+OFFSET_ASSERT(itfMesSignalValueState, value, 12);
+OFFSET_ASSERT(itfMesSignalValueState, unke, 14);
+
 /// Size 0x50.
 typedef struct itfMesSignalValueWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    itfMesSignalValueState *pState; ///< 0x48
 } itfMesSignalValueWork;
 SIZE_ASSERT(itfMesSignalValueWork, 80);
 OFFSET_ASSERT(itfMesSignalValueWork, unk0, 0);
@@ -330,7 +358,7 @@ OFFSET_ASSERT(itfMesSignalValueWork, pState, 72);
 typedef struct itfMesSignalWork_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlags; ///< 0x48
+    u16 *pFlags; ///< 0x48
 } itfMesSignalWork;
 SIZE_ASSERT(itfMesSignalWork, 80);
 OFFSET_ASSERT(itfMesSignalWork, unk0, 0);
@@ -360,9 +388,9 @@ void itfMesManagerDrawStrip(u32 a0, s32 a1, char a2, s64 a3, s32 a4, s64 a5, s32
 void itfMesManagerDrawSpriteMode(s64 a0, char a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6);
 void itfMesManagerDrawCursor(itfMesManagerCursor_t *a0, u32 a1);
 void itfMesManagerDrawTutorial(s64 a0, itfMesManagerTutorial *a1);
-s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, char centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY);
+s64 itfMesManagerDrawSprite(s32 spriteId, u32 color, u32 prio, bool centered, f32 x, f32 y, f32 z, f32 rot, f32 scaleX, f32 scaleY);
 void itfMesManagerDrawSelect(s64 a0, itfMesManagerSelectState *a1);
-s64 itfSetRenderState(void);
+void itfSetRenderState(void);
 void itfMesManagerDrawSelectItem(itfMesManagerSelectLayout *a0, s32 a1, s32 a2, u8 a3, f32 a4, f32 a5, f32 a6);
 void itfGreetingSpriteRender(s64 a0, itfGreetingSpriteDrawParam *a1);
 s64 itfTimeLimitStart(s32 limit, s16 interval);

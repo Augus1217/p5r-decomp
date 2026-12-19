@@ -72,7 +72,7 @@ u8 datItemGetFlag(u16 id);
 void datItemGetIDList(u16 *ids, u16 *count);
 void datItemClearFlag(u16 id);
 datItemBag *datItemRemoveID(u16 id);
-s32 datItemMakeID(s64 a1, s64 a2);
+s32 datItemMakeID(s32 type, s32 index);
 s64 datItemCallTypeFunc(u16 type);
 u16 datItemGetCategoryFromID(u16 id);
 u16 datItemGetIndexFromID(u16 id);

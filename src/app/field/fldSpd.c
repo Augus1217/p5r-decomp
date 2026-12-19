@@ -10,10 +10,10 @@ void fldSpdSetCallback(fldSpdPlayerCallbacks *player, s64 pfnCheck, s64 pfnApply
     player->pCtx = ctx;
 }
 
-s64 fldWorkSetLink(fldWork *work, s64 ctx)
+fldWork *fldWorkSetLink(fldWork *work, fldCtx *ctx)
 {
-    work->pCtx = ctx;
-    return (s64)work;
+    work->pCtx = (s64)ctx;
+    return work;
 }
 
 void fldSpdSetFlag10(fldSpdPlayerFlag *player)
@@ -32,14 +32,14 @@ INCLUDE_ASM(fldSpdStartAll);
 INCLUDE_ASM(padResetTargetTaskID);
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 fldSpdRequestStart(fldSpdPlayerState *player)
+bool fldSpdRequestStart(fldSpdPlayerState *player)
 {
     if (player->state != 1)
     {
-        return 0;
+        return false;
     }
     player->state = 2;
-    return 1;
+    return true;
 }
 #else
 INCLUDE_ASM(fldSpdRequestStart);

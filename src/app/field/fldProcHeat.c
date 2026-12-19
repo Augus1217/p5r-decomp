@@ -7,7 +7,7 @@ void fldProcUpdateRain(fldProcRainWork *a0)
 {
     if (a0)
     {
-        fldRainUpdate((fldRainParticleTask *)a0->pRainTask);
+        fldRainUpdate(a0->pRainTask);
     }
 }
 

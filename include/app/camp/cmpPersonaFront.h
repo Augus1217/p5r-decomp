@@ -617,7 +617,7 @@ typedef struct cmpPersonaPnl_tag
     cmpPersonaPnlFactory *pFactory; ///< 0x8
     s16 index; ///< 0x10
     u8 unk12[6]; ///< 0x12
-    s64 pRefObj; ///< 0x18
+    utlRefCounted2 *pRefObj; ///< 0x18
     cmpPersonaPnlList *pList; ///< 0x20
 } cmpPersonaPnl;
 SIZE_ASSERT(cmpPersonaPnl, 40);
@@ -711,13 +711,13 @@ extern "C" {
 u32 *cmpPersonaPnlOpen(cmpPersonaPnl *a0, s16 a1);
 u32 *cmpPersonaPnlRelease(cmpPersonaPnl *a0);
 s64 cmpPersonaEffectCreate(s64 a1, s64 a2);
-void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 a1, u16 a2, char a3, char a4, char a5);
+void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 a1, u16 a2, char a3, bool a4, bool a5);
 s64 j_gfdMemFree_1(s64 a1);
 void cmpFrontPageReset(cmpFrontPage *a0);
 void cmpFrontSlotSetActive(u16 *a0, char a1);
-void cmpFrontSlotSetHidden(u16 *a0, char a1);
+void cmpFrontSlotSetHidden(u16 *a0, bool a1);
 void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1);
-void cmpFrontSlotSetLocked(u16 *a0, char a1);
+void cmpFrontSlotSetLocked(u16 *flags, bool locked);
 void cmpInitPersonaSlot(cmpPersonaSlotTable *a0, u16 a1, char a2);
 void cmpFrontSlotSetCode(s64 a0, u16 a1, s16 a2, char a3);
 s32 cmpFrontSlotGetCode(s64 a1, s64 a2);
@@ -726,7 +726,7 @@ void cmpItemSetPageOffset(s64 a0, u16 a1, char a2, f32 a3, f32 a4);
 void cmpStatusPageLocalUpdate(cmpFrontPage *a0, s64 a1, s64 a2, s64 a3, long double a4, long double a5);
 void cmpDrawEffectUpdate(cmpDrawEffectState *a0);
 void cmpParticleEffectUpdate(cmpParticleEffectState *a0, char a1, __n128 a2);
-void cmpPersonaListFrameDraw(cmpPersonaListFrameParam *a0, u8 a1, long double a2, long double a3);
+void cmpPersonaListFrameDraw(cmpPersonaListFrameParam *a0, u8 a1, f32 a2, f32 a3);
 void cmpPersonaListDrawName(cmpFrontPage *a0, u32 a1, u32 a2, u8 a3, f32 a4, f32 a5);
 void cmpDrawFrontPagePersonaRow(cmpFrontPage *a0, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, f32 a6, f32 a7, long double a8);
 s64 btlFrontPageUpdate(s64 a1, s64 a2, s64 a3, s64 a4, long double a5, long double a6);
@@ -734,7 +734,7 @@ btlSway *btlCreateSway(s64 a1);
 s64 stCombineSetPersonaEntry(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 void btlInitRoster(btlRoster *a0);
 void cmpCombineCursorSetIndex(btlRoster *a0, u16 a1);
-void btlSetLockFlag(u16 *a0, char a1);
+void btlSetLockFlag(u16 *flags, bool locked);
 s32 btlGetLockFlag(u8 *a1);
 void btlSetCurrentSlot(btlRoster *a0, u16 a1);
 void btlSetSlotTiming(s64 a0, u16 a1, char a2, f32 a3, f32 a4);
@@ -742,7 +742,7 @@ void cmpPersonaListDrawEffect(fldCameraTarget *a0, u8 a1, __n128 a2, long double
 void cmpPersonaListDrawAll(fldCameraTarget *a0, u8 a1, long double a2, long double a3);
 void cmpPersonaListDrawEntryName(fldCameraTarget *a0, u32 a1, u32 a2, u8 a3, f32 a4, f32 a5, long double a6);
 void cmpDrawFrontPagePersonaRowAlt(fldCameraTarget *a0, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, char a6, char a7, f32 a8, f32 a9, long double a10);
-s64 cmpCameraTargetFrameFill(s64 a1, s64 a2, long double a3, long double a4);
+void cmpCameraTargetFrameFill(fldCameraTarget *target, u8 arg, long double a3, long double a4);
 void cmpCameraTargetFrameDraw(fldCameraTarget *a0, u32 a1, u8 a2, u32 a3, void *a4, char a5, long double a6, long double a7, long double a8);
 void cmpCameraTargetIconDraw(fldCameraTarget *a0, u8 a1, long double a2, long double a3, long double a4);
 f32 cmpIconDrawRotated(fldCameraTarget *a0, u32 a1, u8 a2, f32 a3, f32 a4, long double a5);

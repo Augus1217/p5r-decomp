@@ -49,7 +49,7 @@ OFFSET_ASSERT(fldUseContext, pBattle, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fldUseContextSetVisible(fldUseContext *a0, char a1);
+void fldUseContextSetVisible(fldUseContext *a0, bool a1);
 s64 fldBattleStatus(fldUseContext *a0);
 void fldUseContextSetHideFlag(fldUseContext *pContext, bool hide);
 s64 fldUseAutoRecover(fldUseContext *a0, u16 a1);

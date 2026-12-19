@@ -2885,7 +2885,7 @@ void shdSkillDrawInfoPanel(u8 a0, u32 a1, u16 a2, u32 a3, datPersonaWork *a4, lo
 f32 shdSkillDrawNumber(s64 a0, s32 a1, s64 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 s32 shdPersonaPanelUpdateCursor(shdPersonaPanelData *a0, char a1, char a2, char a3, char a4, char a5, shdPersonaStatusFlashState *a6);
 void shdPersonaSetCheckFlag(shdPersonaCheckFlagHolder *a0, char a1);
-void shdPersonaSetFlag(shdPersonaPanelData *a0, char a1);
+void shdPersonaSetFlag(shdPersonaPanelData *a0, bool a1);
 s32 shdPersonaPanelGetWork(shdPersonaPanelWork *a0);
 s16 shdSkillListGetCursorFromSkillID(shdSkillCursorList *skill_list, u16 skillID);
 s32 shdSkillListGetCount(shdSkillDispEntry *a0);

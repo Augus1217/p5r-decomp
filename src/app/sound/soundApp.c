@@ -141,7 +141,7 @@ INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
 #ifdef NON_MATCHING
 // 9/9 words differ
-char soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
+bool soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
 {
     return chkCueIDSndMng(a1->groupID, a1->playerID, a2);
 }

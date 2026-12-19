@@ -45,7 +45,7 @@ s32 appInputSwitchGetBit(appInputSwitch *a0, char a1)
 
 #ifdef NON_MATCHING
 // 9/9 words differ
-void appInputHandleSetBit(appInputHandle *a0, char a1, char a2)
+void appInputHandleSetBit(appInputHandle *a0, char a1, bool a2)
 {
     s32 mask = 1 << a1;
     s32 flags;

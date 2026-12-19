@@ -1380,6 +1380,20 @@ OFFSET_ASSERT(fldWorldPos, posZ, 24);
 OFFSET_ASSERT(fldWorldPos, unk1c, 28);
 OFFSET_ASSERT(fldWorldPos, flags, 144);
 
+/// Size 0x10.
+struct gfdTask_tag_48_t_80_t
+{
+    s16 typeId; ///< 0x0
+    s16 linkKind; ///< 0x2
+    f32 linkPos; ///< 0x4
+    s64 limit; ///< 0x8
+};
+SIZE_ASSERT(gfdTask_tag_48_t_80_t, 16);
+OFFSET_ASSERT(gfdTask_tag_48_t_80_t, typeId, 0);
+OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkKind, 2);
+OFFSET_ASSERT(gfdTask_tag_48_t_80_t, linkPos, 4);
+OFFSET_ASSERT(gfdTask_tag_48_t_80_t, limit, 8);
+
 /// Size 0xC0.
 struct sub_C4F740_ret_t
 {
@@ -1400,10 +1414,10 @@ s64 fldPanelTipDestroy(gfdTask *a0);
 s32 fldDataIsIdle(void);
 void fldPanelCoinReset(void);
 void fldPanelCoinSetEnable(s64 a1, s64 a2);
-void fldPanelSetVisibleFlag_0(s64 a1, s64 a2);
+void fldPanelSetVisibleFlag_0(gfdTask_tag_48_t_80_t *pCoin, bool visible);
 void fldPanelApplyVisible(fldPanelCoin *a0, char a1);
 void fldPanelApplyEnable(fldPanelEnable *a0, char a1);
-void fldPanelSetReadyFlag(s64 a1, s64 a2);
+void fldPanelSetReadyFlag(gfdTask_tag_48_t_80_t *pCoin, bool ready);
 void fldDngCounterHudDraw(s64 a0, fldDngCounterHudState *a1);
 s64 fldMenuRelease(fldMenu_t *menu);
 void fldMenuUpdateInput(u32 *a0, fldPanelToolWinMain *a1);

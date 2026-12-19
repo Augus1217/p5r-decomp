@@ -115,7 +115,7 @@ INCLUDE_ASM(_ZN3btl7Package19AddMissionListEntryEv);
 
 INCLUDE_ASM(_ZN3btl7Package22RemoveMissionListEntryEv);
 INCLUDE_ASM(_ZN3btl7Package17IsMissionListIdleEv);
-s64 btl::Package::IsMissionListVisible()
+u32 btl::Package::IsMissionListVisible()
 {
     if (m_pMissionList) {
         return fldMissionListPanelIsVisible((fldPanelMissionList *)m_pMissionList);

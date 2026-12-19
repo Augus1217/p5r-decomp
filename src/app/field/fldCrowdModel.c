@@ -22,7 +22,7 @@ INCLUDE_ASM(fldMsgEnd);
 
 #ifdef NON_MATCHING
 // 1/12 words differ
-gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, char a1)
+gfdTask *fldMenuEnd(fldSpdPlayerFlag *a0, bool a1)
 {
     u32 close = a1 & 1;
     gfdTask *result = (gfdTask *)itfMsgSetFlagArg(close);
@@ -58,7 +58,7 @@ INCLUDE_ASM(fldSpdUpdateMessage);
 
 #ifdef NON_MATCHING
 // 3/28 words differ
-void fldMsgUpdate(fldMsgUpdateCtx *ctx, char end, char closeMenu)
+void fldMsgUpdate(fldMsgUpdateCtx *ctx, bool end, bool closeMenu)
 {
     u32 msgId = ctx->msgId;
     ctx->result = msgId;

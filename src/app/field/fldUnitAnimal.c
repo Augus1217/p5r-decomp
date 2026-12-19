@@ -2,22 +2,22 @@
 #include "app/field/fldUnitAnimal.h"
 #include "app/field/anim/fldAnimCtrl.h"
 
-s64 fldUnitGetPosition(s64 a1)
+_VmathVector3 *fldUnitGetPosition(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a1 != 0)
+    if (pAnimCtrl != NULL)
     {
-        return a1 + 112;
+        return &pAnimCtrl->motionPos;
     }
-    return 0;
+    return NULL;
 }
 
-s64 fldUnitGetTargetPos(s64 a1)
+_VmathQuat *fldUnitGetTargetPos(fldAnimCtrl_t *pAnimCtrl)
 {
-    if (a1 != 0)
+    if (pAnimCtrl != NULL)
     {
-        return a1 + 144;
+        return &pAnimCtrl->motionRot;
     }
-    return 0;
+    return NULL;
 }
 
 s64 fldAnimCtrlSetFlush(fldAnimCtrl_t *a0)

@@ -302,7 +302,7 @@ u32 *fldLightDelete(fldLightCtrl *a0);
 u32 *fldLightDelete(void *a0);
 #endif
 s64 fldInputUpdateSlots(fldInputSlots *pInput);
-void fldLightCtrlSetEnable(u32 *a0, char a1);
+void fldLightCtrlSetEnable(u32 *a0, bool a1);
 void fldLightInputsSetEnable(fldMenuInputSet *a0, char a1);
 gfdTask *fldLightCtrlSetInputs(fldLightInputMask *a0);
 gfdTask *fldLightCtrlStart(u8 a0, u8 a1, s32 a2);

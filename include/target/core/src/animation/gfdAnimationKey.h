@@ -857,7 +857,7 @@ void gfdStateSrcCopyOnce(gfdRandState *dst, gfdStateSrc *src);
 u32 *gfdFlagVec3CopyIfSet(u32 *a0, gfdFlagVec3 *a1);
 f32 gfdFlagVec3Lerp(gfdAnimationLight *a0, f32 *a1, gfdAnimationLightKey *a2, f32 a3);
 f32 gfdAnimationBlendLight(gfdAnimationLight *a0, f32 *a1, gfdAnimationLightKey *a2, f32 a3);
-s64 gfdKeyTrackMakeKeySeek(u64 a0, gfdKeyList *a1, long double a2);
+s64 gfdKeyTrackMakeKeySeek(u64 a0, gfdKeyList *a1, f32 a2);
 extern s64 keyTypeTable[7] HIDDEN;
 #ifdef __cplusplus
 }

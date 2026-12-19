@@ -1033,7 +1033,7 @@ typedef struct fclWeaponTopTag_tag
     void *pSwitchList; ///< 0x48
     s64 timer; ///< 0x50
     u8 unk58[296]; ///< 0x58
-    s64 pHandles; ///< 0x180
+    fldInputHandle **pHandles; ///< 0x180
     u8 unk188[48]; ///< 0x188
     s64 value; ///< 0x1B8
 } fclWeaponTopTag;

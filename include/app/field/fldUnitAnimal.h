@@ -182,8 +182,8 @@ OFFSET_ASSERT(sub_A3B650_ret_t_48_t, unk48, 72);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldUnitGetPosition(s64 a1);
-s64 fldUnitGetTargetPos(s64 a1);
+_VmathVector3 *fldUnitGetPosition(fldAnimCtrl_t *pAnimCtrl);
+_VmathQuat *fldUnitGetTargetPos(fldAnimCtrl_t *pAnimCtrl);
 s64 fldAnimCtrlSetFlush(fldAnimCtrl_t *a0);
 s64 fldAnimCtrlClearBlendTime(fldAnimCtrl_t *a0);
 s64 fldResrcCreate(gfdTask *a1, u64 *a2);
@@ -191,11 +191,11 @@ fldAnimalHandle *fldUnitAnimalCreate(gfdTask *a0, u64 a1, u64 a2, u64 a3, u64 a4
 void fldUnitParamInit(fldUnitParam *a0);
 s64 fldUnitAnimalUpdate(gfdTask *a1, f32 a2);
 s64 fldUnitAnimalTaskDestroy(gfdTask *a0);
-void fldUnitAnimalSetPause(fldCarObjectBase *a0, char a1);
+void fldUnitAnimalSetPause(fldCarObjectBase *a0, bool a1);
 bool fldCarObjectIsActive(fldCarObjectBase *a0);
-void fldUnitAnimalSetEnable(fldCarObjectBase *a0, char a1);
+void fldUnitAnimalSetEnable(fldCarObjectBase *a0, bool a1);
 void fldCrowdUnitPlayReset(fldCarObjectBase *a0);
-s64 appResrcNpcLocalSetTimeScale(s64 result, f32 a1);
+void appResrcNpcLocalSetTimeScale(fldCarObjectBase *pObj, f32 scale);
 extern u32 fldUnitAnimalData[7] HIDDEN;
 extern s32 fldUnitAnimalNextID HIDDEN;
 #ifdef __cplusplus

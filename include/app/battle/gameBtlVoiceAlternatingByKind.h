@@ -22,10 +22,10 @@ public:
     void PlayVoiceRevive(btl::Package *a0);
     void PlayVoiceAllOut(btl::Package *a0);
     void PlayVoiceAttack(btl::Package *pPackage);
-    s64 PlayVoiceAttackEnd(btl::Package *a0);
+    void PlayVoiceAttackEnd(btl::Package *a0);
     void PlayVoiceCritical(btl::Package *a0);
     void PlayVoiceKnockdown(btl::Package *a0);
-    s64 PlayVoiceDown(btl::Package *a0);
+    void PlayVoiceDown(btl::Package *a0);
     void PlayVoiceBatonPass(btl::Package *a0);
     void PlayVoiceDefeat(btl::Package *a0);
     void PlayVoiceTaunt(btl::Package *a0);

@@ -4,7 +4,7 @@
 
 #ifdef NON_MATCHING
 // 2/6 words differ
-s64 fclPersonaWorkUpdate(datPersonaWork *a1, gfdTask *a2, gfdTask *a3, char a4)
+s64 fclPersonaWorkUpdate(datPersonaWork *a1, gfdTask *a2, gfdTask *a3, bool a4)
 {
     return fclCmbPersonaStatusSetup(a1, 0, a2, a3, a4 & 1);
 }

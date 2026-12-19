@@ -379,8 +379,8 @@ void cmpDrawSprBlendRender(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a
 s64 cmpMsgFontSetPos(f32 a1, f32 a2, long double a3, s64 a4);
 s64 cmpMesRectDraw(f32 *a0, _FRQ *a1);
 s64 cmpMeasureTextEntry(s64 a1);
-s64 cmpMiscDrawString(u32 a1, char a2, char a3, char *a4, s32 a5, u32 a6, f32 a7, f32 a8, long double a9);
-s64 cmpDrawFontDraw(u32 a0, char a1, char a2, char *a3, s32 a4, u32 a5, f32 a6, f32 a7, long double a8, f32 a9);
+s64 cmpMiscDrawString(u32 a1, char a2, char a3, char *a4, s32 a5, u32 a6, f32 a7, f32 a8, f32 a9);
+s64 cmpDrawFontDraw(u32 a0, char a1, char a2, char *a3, s32 a4, u32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 s64 j_fclDrawTextSetJitter(s64 a1, s64 a2, long double a3);
 s64 j_fclDrawFontRotated(s32 a1, char a2, u8 a3, s64 a4, u32 a5, void *a6, f32 a7, f32 a8, long double a9, f32 a10);
 _FRQ *j_itfFontDrawScaled(f32 x, f32 y, f32 z, u32 rgba, s32 style, s32 colno, s32 State, s32 id, s32 message);

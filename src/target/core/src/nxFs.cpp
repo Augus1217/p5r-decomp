@@ -21,7 +21,7 @@ INCLUDE_ASM(nxFsMountSaveData);
 INCLUDE_ASM(nxFsJoinSavePath);
 bool gfdRainTextureState::IsIdle()
 {
-    return m_pCurrent == (gameRainTextureValue *)m_pEnd;
+    return m_pCurrent == m_pEnd;
 }
 
 INCLUDE_ASM(_ZN16gameBufferHolderD1Ev);

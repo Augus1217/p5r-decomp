@@ -863,7 +863,7 @@ OFFSET_ASSERT(btlNodeOwnerListData, unk10, 16);
 OFFSET_ASSERT(btlNodeOwnerListData, unk18, 24);
 
 extern "C" {
-void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, char a1);
+void btlGuiDamageSetCondition(btlGuiDamageCondition *a0, bool a1);
 void btlGuiDamageSetReady(btlGuiDamageCondition *a0);
 void btlGuiDamageSetFlagCD(btlGuiDamageFlags *a0);
 void btlGuiDamageSetFlagCE(btlGuiDamageFlags *a0);

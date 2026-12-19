@@ -37,11 +37,11 @@ INCLUDE_ASM(fldSlotObjInit);
 INCLUDE_ASM(fldSlotObjSetup);
 INCLUDE_ASM(fldSlotObjInitAlt);
 INCLUDE_ASM(fldSlotObjInitExt);
-s64 fldStateObjInit(fldStateFlagsInit *state)
+fldStateFlagsInit *fldStateObjInit(fldStateFlagsInit *state)
 {
     state->count = 0;
     state->flags |= 10;
-    return (s64)state;
+    return state;
 }
 
 bool fldStateFlagIsClear(u8 *flags)
@@ -129,22 +129,22 @@ s64 fldWipeMorganaEnd(gfdTask *task)
         {
             if (work->pTexture != 0)
             {
-                gfdTextureRelease((gfdTexture *)work->pTexture);
+                gfdTextureRelease(work->pTexture);
                 work->pTexture = 0;
             }
             if (work->pTexLoad != 0)
             {
-                gfdTextureRelease((gfdTexture *)work->pTexLoad);
+                gfdTextureRelease(work->pTexLoad);
                 work->pTexLoad = 0;
             }
             if (work->pAsync != 0)
             {
-                gfdTextureRelease((gfdTexture *)work->pAsync);
+                gfdTextureRelease(work->pAsync);
                 work->pAsync = 0;
             }
             if (work->pPakFile != 0)
             {
-                freePakFile((PAK_FILE *)work->pPakFile);
+                freePakFile(work->pPakFile);
                 work->pPakFile = 0;
             }
             gfdMemFree(work);
@@ -166,12 +166,12 @@ s64 fldBoundsWidth(void)
 // 3/32 words differ
 void fldCaptureUpdate_2(fldCaptureTexture *capture, long double unused)
 {
-    gfdTexture *texture = (gfdTexture *)capture->pTexture;
+    gfdTexture *texture = capture->pTexture;
 
     if (texture == NULL)
     {
         u32 width = j_gfdDeviceGetWidthA();
-        u32 height = (u32)j_gfdDeviceGetHeight();
+        u32 height = j_gfdDeviceGetHeight();
 
         texture = gfdTextureCreateBlank(width, height, 4, 16);
         capture->pTexture = (s64)texture;

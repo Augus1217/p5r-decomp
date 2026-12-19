@@ -119,7 +119,7 @@ OFFSET_ASSERT(fldPanelObjectHandle, pEntry, 0);
 extern "C" {
 #endif
 s32 fldSelectCurrentIdGet(void);
-gfdTask *fldPanelMsgSelHasChoice(void);
+bool fldPanelMsgSelHasChoice(void);
 gfdTask *fldSelectRequestClose(void);
 bool fldSelectIsActive(void);
 gfdTask *fldSelectDataRequest(s32 a1);

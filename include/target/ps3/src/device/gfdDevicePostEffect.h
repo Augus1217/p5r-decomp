@@ -300,7 +300,7 @@ char gfdDevicePostEffectInitialize(void);
 s64 gfdDeviceHDRInitialize(void);
 void gfdDeviceHDREnable(char enable);
 s64 gfdDeviceDOFInitialize(void);
-void gfdDeviceDOFEnable(s64 a0, char a1);
+void gfdDeviceDOFEnable(s64 a0, bool a1);
 void gfdShaderRelease(void);
 void gfdDevicePostEffectRelease(void);
 void gfdDeviceHDRInitBlurWeights(s64 a1, s64 a2, s64 a3, s64 a4, f32 a5);

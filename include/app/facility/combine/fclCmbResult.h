@@ -657,7 +657,7 @@ sub_96CE30_ret_t *fclCmbGetTaskWork(gfdTask *a1);
 s64 fclCombineSetWorkArgs(gfdTask *result, s64 a1, s64 a3, s64 a4);
 s32 fclCmbRootGetListLayoutIndex(void);
 void fclCombineRootSetHideFlag(fclCombineRootFlagWork *a0, char a1);
-s64 fclCombineWorkSetHideFlag(gfdTask *result, char a1);
+s64 fclCombineWorkSetHideFlag(gfdTask *result, bool a1);
 extern fclCmbRootDokubouLayout_t fclCmbRootDokubouLayout HIDDEN;
 extern fclCmbLayout fclCmbRootCombLayout HIDDEN;
 extern fclCmbLayout fclCmbRootListLayout HIDDEN;

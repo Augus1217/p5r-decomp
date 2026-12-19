@@ -1541,7 +1541,7 @@ bool btlTalkCanStartTalk(btlTalkStateRef *a0);
 void btlTalkAdvanceTalkState(btlTalkStateRef *a0);
 bool btlTalkIsPreemptive(btlTalkStateRef *a0);
 u32 btlTalkGetPreemptFlag(btlTalkStateRef *a0);
-void btlTalkResetTalkState(btlTalkStateRef *a0);
+void btlTalkResetTalkState(btl::Talk *talk);
 u32 btlTalkExecTalkEntry(gfdTask *a1, btlTalkSmartRef *a2);
 u32 btlTalkFindTalkEntry(btlTalkEntryList *a0, btlTalkFindQuery *a1);
 void btlTalkRequestIconEffect(gfdTask *a1, s64 a2, btlTalkSmartRef *a3);

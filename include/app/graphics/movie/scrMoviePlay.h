@@ -34,7 +34,7 @@ OFFSET_ASSERT(sprMovieViewer, pMoviePlayer, 272);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 *scrMoviePlayStart(gfdTask *a1, s32 a2, char a3);
+u32 *scrMoviePlayStart(gfdTask *a1, s32 a2, bool a3);
 s64 scrMoviePlayProc(gfdTask *id, long double deltaTime);
 void scrMoviePlayDell(gfdTask *id);
 s64 scrMoviePlayStartTask(gfdTask *a0, u64 a1);

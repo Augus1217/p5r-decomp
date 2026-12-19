@@ -42,7 +42,7 @@ INCLUDE_ASM(fldCrowdUnitSetPathVisibleAll);
 INCLUDE_ASM(fldCrowdUnitIsMoveReady);
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, char visible)
+void fldCrowdUnitSetBbEffectVisible(fldResrcRecord_t *pRecord, bool visible)
 {
     if (pRecord != NULL) {
         s32 flag;
@@ -61,7 +61,7 @@ INCLUDE_ASM(fldCrowdUnitSetBbEffectVisible);
 
 #ifdef NON_MATCHING
 // 8/8 words differ
-void fldSetFilterEnable(fldDngFilter *pFilter, char enable)
+void fldSetFilterEnable(fldDngFilter *pFilter, bool enable)
 {
     if (pFilter != NULL) {
         s32 flag;

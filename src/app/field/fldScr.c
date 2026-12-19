@@ -46,7 +46,7 @@ INCLUDE_ASM(fldRefWorkRelease);
 INCLUDE_ASM(fldInputUpdatePair);
 #ifdef NON_MATCHING
 // 51/56 words differ
-void fldInputSetPairEnable(u32 *a0, char a1)
+void fldInputSetPairEnable(u32 *a0, bool a1)
 {
     fldInputPair *pPair = (fldInputPair *)a0;
     utlRefCounted2 *pPart;

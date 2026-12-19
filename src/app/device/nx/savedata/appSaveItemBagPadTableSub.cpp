@@ -2,7 +2,7 @@
 #include "app/device/nx/savedata/appSaveItemBagPadTableSub.h"
 #include "app/data/datGlobal.h"
 
-s64 appSaveItemBagPadTableSub::SetBuffer(void *a0, u64 a1)
+appSaveItemBagPadTableSub *appSaveItemBagPadTableSub::SetBuffer(void *a0, u64 a1)
 {
     void *buffer = a0;
 
@@ -11,7 +11,7 @@ s64 appSaveItemBagPadTableSub::SetBuffer(void *a0, u64 a1)
         buffer = nullptr;
     }
     m_pBuffer = buffer;
-    return (s64)this;
+    return this;
 }
 
 s64 appSaveItemBagPadTableSub::GetSize()
@@ -63,7 +63,7 @@ bool appSaveItemBagPadTableSub::Load()
 
 #ifdef NON_MATCHING
 // 1/9 words differ
-s64 appSaveItemBagPadTableSub::SwapEndian()
+bool appSaveItemBagPadTableSub::SwapEndian()
 {
     u32 *pData = (u32 *)m_pBuffer;
 

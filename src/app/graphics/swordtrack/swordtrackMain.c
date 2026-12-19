@@ -8,7 +8,7 @@ INCLUDE_ASM(SwordtrackUpdateTask_0);
 INCLUDE_ASM(SwordtrackShutdownTask_0);
 INCLUDE_ASM(swordtrackMainGetDataClone);
 INCLUDE_ASM(swordtrackMainExit);
-void swordtrackMainSetFlag(swordtrackMainWork *a0, char a1)
+void swordtrackMainSetFlag(swordtrackMainWork *a0, bool a1)
 {
     if (a0)
     {

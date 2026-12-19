@@ -414,10 +414,10 @@ INCLUDE_ASM(appResrcFieldObjGetConnectIndex);
 INCLUDE_ASM(appResrcFieldUpdateObb);
 INCLUDE_ASM(appResrcFieldObj_arrayRemove);
 INCLUDE_ASM(appResrcFieldMngCollectConnectObjs);
-s64 appResrcFieldObjDisconnect(s64 a1)
+bool appResrcFieldObjDisconnect(appResrcUnit *pUnit)
 {
-    appResrcFieldObj_arrayRemove((appResrcUnit *)a1);
-    return 1;
+    appResrcFieldObj_arrayRemove(pUnit);
+    return true;
 }
 
 INCLUDE_ASM(appResrcFieldConnectNpc);
@@ -571,7 +571,7 @@ INCLUDE_ASM(appResrcReleaseMeshAnim);
 INCLUDE_ASM(appMatrix4InvertCofactor);
 #ifdef NON_MATCHING
 // 3/6 words differ
-s64 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1)
+s32 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1)
 {
     return (s32)(a0->sortKey - a1->sortKey);
 }
@@ -638,7 +638,7 @@ INCLUDE_ASM(appFreeWorkDataB);
 INCLUDE_ASM(appResrcTexReadIsDone);
 void appResrcTexReadRelease(appResrcTexReadRel *a0)
 {
-    *(s32 *)a0->pState = 5;
+    *a0->pState = 5;
 }
 
 INCLUDE_ASM(appResrcClearTextureArray);

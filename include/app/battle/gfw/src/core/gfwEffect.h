@@ -199,7 +199,7 @@ OFFSET_ASSERT(gfw::Effect::Fade, m_unkd, 13);
 
 extern "C" {
 gfw::Effect *gfwEffectCreate(u64 a0, u64 a1);
-gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a2);
+gfw::Effect *gfwEffectClone(gfw::Effect *a1, bool a2);
 bool gfwEffectIsReady(gfw::Effect *a1);
 s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);
 void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);

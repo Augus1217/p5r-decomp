@@ -17,7 +17,7 @@ fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0)
 {
     a0->value = 4;
     a0->modelNo |= 4;
-    return (u16 *)&a0->modelNo;
+    return &a0->modelNo;
 }
 
 bool fldObjIsActive(u8 *a1)
