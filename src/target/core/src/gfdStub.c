@@ -66,6 +66,16 @@ s64 gfdStubReturnZeroFifth(void)
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 gfdStubReturnZeroFifth(void)
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(gfdStubReturnZeroFifth);
+#endif
+
 #endif

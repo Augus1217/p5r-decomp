@@ -2,8 +2,21 @@
 #include "app/device/nx/savedata/appSaveDataBlock.h"
 #include "app/data/datTable.h"
 
-INCLUDE_ASM(_ZN16appSaveDataBlock9SetBufferElm);
-INCLUDE_ASM(_ZN16appSaveDataBlock7GetSizeEv);
+s64 appSaveDataBlock::SetBuffer(s64 a0, u64 a1)
+{
+    u32 *buffer = (u32 *)a0;
+    if (a1 < 320 || buffer == nullptr)
+    {
+        buffer = nullptr;
+    }
+    m_pBuffer = buffer;
+    return (s64)this;
+}
+
+s64 appSaveDataBlock::GetSize()
+{
+    return 320;
+}
 
 bool appSaveDataBlock::CheckRead()
 {

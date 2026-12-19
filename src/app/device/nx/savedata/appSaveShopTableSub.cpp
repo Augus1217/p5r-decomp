@@ -12,7 +12,10 @@ appSaveShopTableSub *appSaveShopTableSub::SetBuffer(void *pBuffer, u64 size)
     return this;
 }
 
-INCLUDE_ASM(_ZN19appSaveShopTableSub11GetDataSizeEv);
+u64 appSaveShopTableSub::GetDataSize()
+{
+    return 0x8FFF;
+}
 
 bool appSaveShopTableSub::Store()
 {
@@ -56,4 +59,7 @@ bool appSaveShopTableSub::Load()
     return false;
 }
 
-INCLUDE_ASM(_ZN19appSaveShopTableSub9HasBufferEv);
+bool appSaveShopTableSub::HasBuffer()
+{
+    return m_pBuffer != nullptr;
+}

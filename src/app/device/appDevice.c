@@ -126,10 +126,28 @@ s64 appDeviceStubReturnZeroA(void)
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroA(void)
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(appDeviceStubReturnZeroA);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroB(void)
+{
+    return 0;
+}
+
+#else
 #ifdef NON_MATCHING
 // 1/2 words differ
 s64 appDeviceStubReturnZeroB(void)
@@ -140,6 +158,16 @@ s64 appDeviceStubReturnZeroB(void)
 INCLUDE_ASM(appDeviceStubReturnZeroB);
 #endif
 
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroC(void)
+{
+    return 0;
+}
+
+#else
 #ifdef NON_MATCHING
 // 1/2 words differ
 s64 appDeviceStubReturnZeroC(void)
@@ -148,6 +176,8 @@ s64 appDeviceStubReturnZeroC(void)
 }
 #else
 INCLUDE_ASM(appDeviceStubReturnZeroC);
+#endif
+
 #endif
 
 INCLUDE_ASM(appDeviceStubReturnMinusOneA);
@@ -161,8 +191,18 @@ s64 appDeviceStubReturnZeroD(void)
 {
     return 0;
 }
+
+#else
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroD(void)
+{
+    return 0;
+}
 #else
 INCLUDE_ASM(appDeviceStubReturnZeroD);
+#endif
+
 #endif
 
 INCLUDE_ASM(appDeviceStubReturnArg);
@@ -187,7 +227,11 @@ INCLUDE_ASM(appSoftKeyboardGetStatus);
 INCLUDE_ASM(appNetShutdown);
 INCLUDE_ASM(appDeviceUpdateNetError);
 INCLUDE_ASM(appDeviceIsNetErrorBusy);
-INCLUDE_ASM(appSoftKeyboardIsOpenRequested);
+s32 appSoftKeyboardIsOpenRequested()
+{
+    return 0;
+}
+
 void appSoftKeyboardCloseStub(void)
 {
 }

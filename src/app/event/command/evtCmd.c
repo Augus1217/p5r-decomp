@@ -8,7 +8,11 @@ INCLUDE_ASM(evtCmdTypeInfoGetSecond);
 INCLUDE_ASM(evtCmdTypeInfoGetThird);
 INCLUDE_ASM(evtCmdTypeInfoGetFourth);
 INCLUDE_ASM(evtCmdTypeInfoGetFifth);
-INCLUDE_ASM(evtReadU32Ptr);
+s32 evtReadU32Ptr(u32 * pType)
+{
+    return *pType;
+}
+
 INCLUDE_ASM(evtCmdTypeInfoGetSixth);
 INCLUDE_ASM(evtCmdTypeInfoGetSeventh);
 INCLUDE_ASM(evtCmdTypeInfoGetEighth);

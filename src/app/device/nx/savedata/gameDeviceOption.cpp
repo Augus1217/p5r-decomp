@@ -2,8 +2,21 @@
 #include "app/device/nx/savedata/gameDeviceOption.h"
 #include "app/data/datGet.h"
 
-INCLUDE_ASM(_ZN16gameDeviceOption9SetBufferElm);
-INCLUDE_ASM(_ZN16gameDeviceOption7GetSizeEv);
+s64 gameDeviceOption::SetBuffer(s64 a0, u64 a1)
+{
+    u32 *buffer = (u32 *)a0;
+    if (a1 < 64 || buffer == nullptr)
+    {
+        buffer = nullptr;
+    }
+    m_pBuffer = buffer;
+    return (s64)this;
+}
+
+u64 gameDeviceOption::GetSize()
+{
+    return 64;
+}
 
 bool gameDeviceOption::Validate()
 {

@@ -28,7 +28,11 @@ void btl::Sprite::Render(u32 a0)
 }
 
 #else
-INCLUDE_ASM(_ZN3btl6Sprite6RenderEj);
+void btl::Sprite::Render(u32 a0)
+{
+    sprInitSprite((sprWork_s *)m_hSprite, a0);
+}
+
 #endif
 
 void btl::Sprite::Update(btl::Package* s64, float)
