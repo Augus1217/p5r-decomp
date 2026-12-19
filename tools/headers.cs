@@ -1329,7 +1329,7 @@ sealed record CDecl(string Text, bool Declared)
         if (name.Length == 0)
             return Text[..^1].TrimEnd();
         int at = Text.IndexOf('@');
-        string separator = at > 0 && (char.IsLetterOrDigit(Text[at - 1]) || Text[at - 1] == '_') ? " " : "";
+        string separator = at > 0 && (char.IsLetterOrDigit(Text[at - 1]) || Text[at - 1] is '_' or '>') ? " " : "";
         return Text[..at] + separator + name + Text[(at + 1)..];
     }
 
@@ -1714,6 +1714,8 @@ sealed partial class Emitter
                 string name = w[1].GetString()!;
                 if (Game.Builtin.Contains(name))
                     return new(c + (name switch { "__int64" => "s64", "__int32" => "s32", "__int16" => "s16", "__int8" => "s8", _ => name }) + "@", true);
+                if (cpp && FlatInstance(name) is { } instance)
+                    return new(c + instance + "@", true);
                 if (!model.Types.TryGetValue(name, out var t) || !Declared(t))
                     return CDecl.Fail;
                 if (cpp)
@@ -1782,6 +1784,9 @@ sealed partial class Emitter
 
     void NeedType(Type t, bool complete, HashSet<Type> into, int depth)
     {
+        if (complete && t.Template is null && FlatInstance(t.Name) is not null
+            && model.Types.Values.FirstOrDefault(x => x.TemplateParams is ["class"] && t.Name.StartsWith(x.Name + "_", StringComparison.Ordinal)) is { } template)
+            NeedType(template, true, into, depth + 1);
         if (t.Typedef && !t.HasClass)
         {
             if (depth < 8 && model.Typedefs.TryGetValue(t.Name, out var typedef))
@@ -2126,6 +2131,27 @@ sealed partial class Emitter
                 return null;
         return ret.TrimEnd() + " (*)(" + string.Join(", ", types) + ")";
     }
+
+    /// The template instance an IDB struct flattens ("gfw::SmartPointer_btl::Unit_" -> "gfw::SmartPointer<btl::Unit>" in
+    /// header names): IDA cannot name a struct with angle brackets. Null for any other name.
+    string? FlatInstance(string name)
+    {
+        if (!name.EndsWith('_') || name.IndexOf('_') is var cut && cut < 0)
+            return null;
+        if (flatInstances.TryGetValue(name, out var known))
+            return known;
+        string? result = null;
+        foreach (var t in model.Types.Values.Where(t => t.TemplateParams is ["class"]))
+            if (name.Length > t.Name.Length + 2 && name.StartsWith(t.Name + "_", StringComparison.Ordinal)
+                && model.Types.TryGetValue(name[(t.Name.Length + 1)..^1], out var arg) && Declared(arg) && arg.TemplateParams is null)
+            {
+                result = TemplateInstance(t.Name + "<" + arg.Name + ">");
+                break;
+            }
+        return flatInstances[name] = result;
+    }
+
+    readonly Dictionary<string, string?> flatInstances = new(StringComparer.Ordinal);
 
     /// A class template instance in header names ("gfw::SmartPointer<btl::Unit>" -> "gfw::SmartPointer<btl_Unit>"),
     /// recorded as a use of the template; null when the template or an argument is not declared.
