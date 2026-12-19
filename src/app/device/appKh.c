@@ -54,4 +54,7 @@ s64 appKhStubReturnTrueF()
 }
 
 INCLUDE_ASM(appKhGetDictionary);
-INCLUDE_ASM(appKhStubReturnFalse);
+s32 appKhStubReturnFalse(void)
+{
+    return 0;
+}

@@ -1,7 +1,25 @@
 #include "include_asm.h"
 #include "lib/needle/needle/Document.h"
 
-INCLUDE_ASM(_ZN2hh6needle8Document7OnClearEv);
-INCLUDE_ASM(_ZN2hh6needle8Document10IsNamelessEv);
-INCLUDE_ASM(_ZN2hh6needle8Document11CreateChildEPv);
+void hh::needle::Document::OnClear()
+{
+}
+
+void hh::needle::Document::IsNameless()
+{
+}
+
+s64 hh::needle::Document::CreateChild(void*)
+{
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 hh::needle::Document::Matches(void *a0)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle8Document7MatchesEPv);
+#endif

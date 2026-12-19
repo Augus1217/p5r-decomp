@@ -2,7 +2,10 @@
 #include "app/device/appDevice.h"
 #include "target/core/src/kernel/gfdTask.h"
 
-INCLUDE_ASM(appDeviceStubReturnFalseA);
+s32 appDeviceStubReturnFalseA(void)
+{
+    return 0;
+}
 
 s32 appDeviceIsEnabled()
 {
@@ -13,18 +16,34 @@ void appDeviceStubNopA(void)
 {
 }
 
-INCLUDE_ASM(appDeviceStubReturnFalseB);
-INCLUDE_ASM(appDeviceIsOverlayActive);
+s32 appDeviceStubReturnFalseB(void)
+{
+    return 0;
+}
+
+s32 appDeviceIsOverlayActive(void)
+{
+    return 0;
+}
+
 void appDeviceStubReturnNone(void)
 {
 }
 
-INCLUDE_ASM(appDeviceIsInputOverride);
+s32 appDeviceIsInputOverride(void)
+{
+    return 0;
+}
+
 void appDeviceOnIdle(void)
 {
 }
 
-INCLUDE_ASM(appDeviceUpdateGameSequence);
+s32 appDeviceUpdateGameSequence(void)
+{
+    return 0;
+}
+
 void appDeviceNopGameSequence(void)
 {
 }
@@ -46,11 +65,19 @@ s32 appDeviceIsMessageCheckEnabled()
     return 1;
 }
 
-INCLUDE_ASM(appPakIsSlotBusy);
+s32 appPakIsSlotBusy(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(appPakFindFreeSlotIdStub);
 INCLUDE_ASM(appPakDeviceStartStub);
 INCLUDE_ASM(appPakDeviceBeginStub);
-INCLUDE_ASM(appPakDeviceEndCheckStub);
+s32 appPakDeviceEndCheckStub(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM(appContentsCheckTaskAdd);
 void appPakGetSlotIndex(void)
 {
@@ -93,15 +120,51 @@ s64 appDeviceStubReturnTrueB()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroA(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(appDeviceStubReturnZeroA);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroB(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(appDeviceStubReturnZeroB);
+#endif
+
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroC(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(appDeviceStubReturnZeroC);
+#endif
+
 INCLUDE_ASM(appDeviceStubReturnMinusOneA);
 INCLUDE_ASM(appDeviceStubReturnMinusOneB);
 INCLUDE_ASM(appDeviceStubReturnMinusOneC);
 INCLUDE_ASM(appDeviceStubReturnMinusOneD);
 INCLUDE_ASM(appDeviceStubReturnMinusOneE);
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 appDeviceStubReturnZeroD(void)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(appDeviceStubReturnZeroD);
+#endif
+
 INCLUDE_ASM(appDeviceStubReturnArg);
 INCLUDE_ASM(appDeviceStubReturnMinusOneF);
 

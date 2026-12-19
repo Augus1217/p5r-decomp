@@ -1,13 +1,25 @@
 #include "include_asm.h"
 #include "app/field/fldProcPoint.h"
 
-INCLUDE_ASM(fldProcFadeIsDone);
+s32 fldProcFadeIsDone(void)
+{
+    return 0;
+}
+
 void fldProcWantedPointSetStart()
 {
 }
 
-INCLUDE_ASM(fldProcWantedPointGetNone);
-INCLUDE_ASM(fldProcWantedPointGetDefault);
+s32 fldProcWantedPointGetNone(void)
+{
+    return 0;
+}
+
+s32 fldProcWantedPointGetDefault(void)
+{
+    return 0;
+}
+
 void fldProcWantedPointAddStub()
 {
 }

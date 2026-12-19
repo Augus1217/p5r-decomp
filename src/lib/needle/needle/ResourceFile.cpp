@@ -2,8 +2,20 @@
 #include "lib/needle/needle/ResourceFile.h"
 #include "lib/needle/needle/RsdxObject.h"
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 hh::needle::ResourceFile::IsReady()
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle12ResourceFile7IsReadyEv);
-INCLUDE_ASM(_ZN2hh6needle12ResourceFile6IsOpenEv);
+#endif
+
+s64 hh::needle::ResourceFile::IsOpen()
+{
+    return 1;
+}
 
 s64 hh::needle::ResourceFile::Destroy()
 {
@@ -11,4 +23,7 @@ s64 hh::needle::ResourceFile::Destroy()
     return HeapFreeDefault(this);
 }
 
-INCLUDE_ASM(_ZN2hh6needle12ResourceFile7GetDataEv);
+s64 hh::needle::ResourceFile::GetData()
+{
+    return m_Data;
+}
