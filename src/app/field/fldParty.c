@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/field/fldParty.h"
+#include "app/field/fldUnit.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
 INCLUDE_ASM(fldPartyInfoRelease);
@@ -35,7 +38,18 @@ INCLUDE_ASM(fldPartySetCrouchOnly);
 INCLUDE_ASM(fldPartyUpdateNearBGHit);
 INCLUDE_ASM(fldPartyAdvanceBGObj);
 INCLUDE_ASM(fldPartySetUnitAttach);
+#ifdef NON_MATCHING
+// 3/4 words differ
+bool fldPartyIsAttached(fldPartyUnitStatus *a0)
+{
+    u32 flags = a0->flags;
+
+    return (flags & 0x80) == 0;
+}
+#else
 INCLUDE_ASM(fldPartyIsAttached);
+#endif
+
 INCLUDE_ASM(fldPartyCheckStopState);
 INCLUDE_ASM(fldPartyCheckHideState);
 INCLUDE_ASM(fldPartySetPause);
@@ -62,7 +76,17 @@ INCLUDE_ASM(fldPartyDungeonMaskSet);
 INCLUDE_ASM(fldMaskCheckOBB);
 INCLUDE_ASM(fldPartyTimerReset);
 INCLUDE_ASM(fldPartyTimerAdd);
+#ifdef NON_MATCHING
+// 1/5 words differ
+s64 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
+{
+    a0->flags &= ~1;
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyClearFlag_0);
+#endif
+
 INCLUDE_ASM(waitTrans);
 INCLUDE_ASM(turnEntry);
 INCLUDE_ASM(turnRun);
@@ -80,11 +104,32 @@ INCLUDE_ASM(leaveRun);
 INCLUDE_ASM(leaveTrans);
 INCLUDE_ASM(avoidEntry);
 INCLUDE_ASM(avoidRun);
-INCLUDE_ASM(avoidExit);
+s32 avoidExit(fldPartyUnitAttach *a0)
+{
+    a0->flags &= ~2;
+    return 0;
+}
+
 INCLUDE_ASM(avoidTrans);
 INCLUDE_ASM(fldPartyFadeOutStart);
 INCLUDE_ASM(fldPartyFadeOutUpdate);
+#ifdef NON_MATCHING
+// 1/21 words differ
+s64 fldPartyColorShow(fldPartyColorUnit *a0)
+{
+    gfdRGBA rgba;
+    u32 color;
+
+    gfdUInt32ToRGBA(a0->color, &rgba);
+    color = (rgba.r << 24) | (rgba.g << 16) | (rgba.b << 8) | 0xFF;
+    a0->color = color;
+    fldUnitSetColor((fldUnit_t *)a0, color);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyColorShow);
+#endif
+
 INCLUDE_ASM(fldPartyStopTrans);
 INCLUDE_ASM(hideEntry);
 INCLUDE_ASM(fldPartyStopRun);
@@ -92,7 +137,23 @@ INCLUDE_ASM(fldPartyRepopEntry);
 INCLUDE_ASM(fldPartyGetState);
 INCLUDE_ASM(fldPartyFadeInStart);
 INCLUDE_ASM(fldPartyFadeInUpdate);
+#ifdef NON_MATCHING
+// 1/21 words differ
+s64 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
+{
+    gfdRGBA rgba;
+    u32 color;
+
+    gfdUInt32ToRGBA(a0->colorRgba, &rgba);
+    color = (rgba.r << 24) | (rgba.g << 16) | (rgba.b << 8) | 0xFF;
+    a0->colorRgba = color;
+    fldUnitSetColor((fldUnit_t *)a0, color);
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPartyFadeInEnd);
+#endif
+
 INCLUDE_ASM(fldPartyCheckThreshold);
 INCLUDE_ASM(fldPartySetupSearchBC);
 INCLUDE_ASM(fldPartyUpdateRotation);

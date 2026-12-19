@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldHit.h"
+#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldHitRecordGet);
 INCLUDE_ASM(fldHitTransform);
@@ -16,13 +17,27 @@ INCLUDE_ASM(fldHitMakeKfEventHitPath);
 INCLUDE_ASM(fldObjHitTableGetFileName);
 INCLUDE_ASM(fldHitTableDungeonGetFileName);
 INCLUDE_ASM(fldHitTableFixed);
-INCLUDE_ASM(fldHitTableFree);
+void fldHitTableFree(void *pData)
+{
+    if (pData)
+    {
+        gfdMemFree(pData);
+    }
+}
+
 INCLUDE_ASM(fldHitTableOverrideType);
 INCLUDE_ASM(fldHitTableResetType);
 INCLUDE_ASM(fldHitTableGetType);
 INCLUDE_ASM(fldHitTableGetNameID);
 INCLUDE_ASM(fldObjHitTableFixed);
-INCLUDE_ASM(fldObjHitTableFree);
+void fldObjHitTableFree(void *pData)
+{
+    if (pData)
+    {
+        gfdMemFree(pData);
+    }
+}
+
 INCLUDE_ASM(fldEnmySpawnGetDataNum);
 INCLUDE_ASM(fldEnmySpawnGet);
 INCLUDE_ASM(fldEnmySpawnTransform);
@@ -42,7 +57,15 @@ INCLUDE_ASM(fldHitGetInfoById);
 INCLUDE_ASM(fldHitCheckCylinder);
 INCLUDE_ASM(fldHitGetPosInfo);
 INCLUDE_ASM(fldHitGetEntryPos);
-INCLUDE_ASM(fldHitGetDataNum);
+s32 fldHitGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldPosGetDataPtr);
 INCLUDE_ASM(fldEnmyPathGetDataNum);
 INCLUDE_ASM(fldEnmyPathGet);
@@ -51,9 +74,25 @@ INCLUDE_ASM(fldEnmyPathTransform);
 INCLUDE_ASM(fldEnmyPathAllocate);
 INCLUDE_ASM(fldEnmyPathFree);
 INCLUDE_ASM(fldEnmyPathClone);
-INCLUDE_ASM(fldStealsObjectGetDataNum);
+s32 fldStealsObjectGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldStealsObjectGet);
-INCLUDE_ASM(fldStealsGetDataNum);
+s32 fldStealsGetDataNum(u32 *pTable)
+{
+    if (pTable)
+    {
+        return *pTable;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(fldStealsGetDataPtr);
 INCLUDE_ASM(fldStealsTransform);
 INCLUDE_ASM(fldHitLightPathGetNum);

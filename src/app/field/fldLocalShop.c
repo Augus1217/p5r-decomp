@@ -1,5 +1,12 @@
 #include "include_asm.h"
 #include "app/field/fldLocalShop.h"
+#include "app/shared/shdPersona.h"
+#include "app/resource/resrcApp.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/device/pakFile.h"
+#include "app/system/font/mesMisc.h"
+#include "app/field/fldLocal.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(fldLocalUpdateScnChange);
 INCLUDE_ASM(fldScrWorkFreeShutdown);
@@ -10,7 +17,22 @@ INCLUDE_ASM(fldDialySetFlag);
 INCLUDE_ASM(fldDialyCheckStatus);
 INCLUDE_ASM(fldSaveSeqStart);
 INCLUDE_ASM(fldScrSaveSequenceUpdate);
-INCLUDE_ASM(fldLoadTaskFree);
+s64 fldLoadTaskFree(gfdTask *a0)
+{
+    gfdTask_tag_48_t *work = a0->workData;
+
+    if (work->flags)
+    {
+        freePakFile((PAK_FILE *)work->flags);
+    }
+    s8 setId = ((s8 *)&work->pRes)[2];
+    if (setId >= 0)
+    {
+        mesDestroyMessageSetId(setId);
+    }
+    gfdMemFree(work);
+}
+
 INCLUDE_ASM(fldSaveSeqIsReady);
 INCLUDE_ASM(fldSaveSeqGetFlag);
 INCLUDE_ASM(fldSysMsgStart);
@@ -20,7 +42,13 @@ INCLUDE_ASM(fldSysMsgGetResult);
 INCLUDE_ASM(fldStartRecoverEffect);
 INCLUDE_ASM(fldLoadTaskStep);
 INCLUDE_ASM(fldTaskFreeNoRes);
-INCLUDE_ASM(fldLocalIsStateActive);
+bool fldLocalIsStateActive(gfdTask *a1)
+{
+    fldRecoverFlag *state = (fldRecoverFlag *)a1->workData;
+
+    return (state->flags & 3) == 1;
+}
+
 INCLUDE_ASM(fldRecoverFlagSet);
 INCLUDE_ASM(fldSupportEffectStart);
 INCLUDE_ASM(fldSupportEffectStartSearch);
@@ -30,14 +58,73 @@ INCLUDE_ASM(fldSubjectModeSet);
 INCLUDE_ASM(fldSubjectModeUpdate);
 INCLUDE_ASM(fldAtdngShopEnterStart);
 INCLUDE_ASM(fldMmtMapDemoUpdate);
-INCLUDE_ASM(fldAtdngShopArgFree);
-INCLUDE_ASM(fldLocalGetFlag0);
-INCLUDE_ASM(fldLocalGetArg);
-INCLUDE_ASM(fldLocalSetFlag1);
+void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0)
+{
+    appResrcUnit **slot = (appResrcUnit **)a0->pPackageTextSlot;
+
+    if (slot[0])
+    {
+        appResrcRemoveAsync(slot[0]);
+    }
+    if (slot[1])
+    {
+        appResrcRemoveAsync(slot[1]);
+    }
+    if (slot[2])
+    {
+        appResrcRemoveAsync(slot[2]);
+    }
+    gfdMemFree(slot);
+}
+
+s32 fldLocalGetFlag0(gfdTask *a1)
+{
+    return (u32)(u64)a1->workData->pTexture & 1;
+}
+
+sub_CA1AC0_ret_t *fldLocalGetArg(gfdTask *a1)
+{
+    return (sub_CA1AC0_ret_t *)a1->workData->flags;
+}
+
+s64 fldLocalSetFlag1(gfdTask *result)
+{
+    u32 *flags = (u32 *)&result->workData->pTexture;
+
+    *flags |= 2;
+    return (s64)result;
+}
+
 INCLUDE_ASM(fldAtdngShopEffStart);
 INCLUDE_ASM(fldMementosShopEventTaskUpdate);
-INCLUDE_ASM(fldResrcTaskFree);
-INCLUDE_ASM(fldShopEffGetFlag);
+s64 fldResrcTaskFree(gfdTask *a0)
+{
+    gfdTask_tag_48_t *work = a0->workData;
+
+    if (work->pNode)
+    {
+        appResrcRemoveAsync((appResrcUnit *)work->pNode);
+    }
+    if (work->pMesh)
+    {
+        appResrcRemoveAsync((appResrcUnit *)work->pMesh);
+    }
+    if (work->pTexture)
+    {
+        appResrcRemoveAsync((appResrcUnit *)work->pTexture);
+    }
+    if (work->pList)
+    {
+        appResrcRemoveAsync((appResrcUnit *)work->pList);
+    }
+    gfdMemFree(work);
+}
+
+s32 fldShopEffGetFlag(fldShopEffArgs *a0)
+{
+    return a0->pExtra->flags & 1;
+}
+
 INCLUDE_ASM(fldLocalSetFlag2);
 INCLUDE_ASM(fldAtdngPitfallEnterStart);
 INCLUDE_ASM(fldLocalUpdateEplUnit);

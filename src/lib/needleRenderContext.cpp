@@ -1,9 +1,20 @@
 #include "include_asm.h"
 #include "lib/needleRenderContext.h"
+#include "lib/needle/needle/ImplDX11/RenderingDeviceDX11.h"
+#include "lib/needle/needle/Stream.h"
+#include "lib/needle/needle/ResourceGarbage.h"
 
-INCLUDE_ASM(_ZN2hh6needle16CompareDepthLessEP16needleSize16_tagP17needleSize16B_tag);
+bool hh::needle::CompareDepthLess(needleSize16 *a0, needleSize16B *a1)
+{
+    return (u64)a0->key < (u64)a1->key;
+}
+
 INCLUDE_ASM(_ZN2hh6needle8Renderer13BuildDrawDataEPPvjP16needleDrawList_t);
-INCLUDE_ASM(_ZN2hh6needle18ComparePointerLessEP20needlePointerKey_tagP21needlePointerKeyB_tag);
+bool hh::needle::ComparePointerLess(needlePointerKey *a0, needlePointerKeyB *a1)
+{
+    return (u64)a0->key < (u64)a1->key;
+}
+
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX115ResetEv);
 INCLUDE_ASM(_ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j);
 INCLUDE_ASM(_ZN19needleRenderContextC1EPj);
@@ -18,6 +29,14 @@ INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119GetDeviceEv);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1114SetDeviceIndexEi);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX119SetTargetEl);
 INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX114DrawEilcc);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX118GetValueEv);
-INCLUDE_ASM(_ZN2hh6needle8ImplDX1119RenderingDeviceDX1115SetRenderTargetEP22needleRenderTarget_tagP26gameDeviceRenderHandle_tag);
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::GetValue()
+{
+    return (s64)m_pContext;
+}
+
+s64 hh::needle::ImplDX11::RenderingDeviceDX11::SetRenderTarget(needleRenderTarget *a0, gameDeviceRenderHandle *a1)
+{
+    return hh::needle::SubmitRenderHandle(a0, (hh::needle::RsdxObject *)a1);
+}
+
 INCLUDE_ASM(j__ZN2hh6needle13CreateDisplayEPlPP17sub_1068590_ret_tP33gameDeviceRenderDisplayParams_tagS1_j);

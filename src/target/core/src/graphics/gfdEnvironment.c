@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "target/core/src/graphics/gfdEnvironment.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/device/gfdDevicePostEffect.h"
+#include "app/event/evtFileMisc.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdLight.h"
 
 INCLUDE_ASM(gfdEnvironmentRelease);
 INCLUDE_ASM(gfdEnvironmentApplyScene);
@@ -8,7 +13,14 @@ INCLUDE_ASM(gfdEnvironmentIndependenceLightApplyScene);
 INCLUDE_ASM(gfdEnvironmentCameraApplyScene);
 INCLUDE_ASM(gfdEnvironmentFogApplyScene);
 INCLUDE_ASM(gfdEnvironmentHeightFogApplyScene);
-INCLUDE_ASM(gfdEnvironmentHDRApplyScene);
+void gfdEnvironmentHDRApplyScene(gfdEnvironmentHDR *pEnvHDR)
+{
+    gfdDeviceHDRParams *params = &pEnvHDR->params;
+
+    gfdDeviceHDREnable(pEnvHDR->active);
+    gfdDeviceHDRSetParams(params);
+}
+
 INCLUDE_ASM(gfdEnvironmentDOFApplyScene);
 INCLUDE_ASM(gfdEnvironmentPersonaStatusSet);
 INCLUDE_ASM(gfdEnvironmentShadowApplyScene);
@@ -22,8 +34,16 @@ INCLUDE_ASM(gfdEnvironmentAcquireScene);
 INCLUDE_ASM(gfdEnvironmentLoad);
 INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFile);
 INCLUDE_ASM(gfdEnvironmentLoadAsyncFromFileJob);
-INCLUDE_ASM(gfdEnvironmentCheckPrepared);
+bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *a0)
+{
+    return a0->loadStatus >= 0;
+}
+
 INCLUDE_ASM(gfdEnvironmentStreamReadInside);
-INCLUDE_ASM(gfdEnvironmentCopy);
+s64 gfdEnvironmentCopy(s64 a1, s64 a2)
+{
+    return gfdDevMemCopy(a1, a2, 1120);
+}
+
 INCLUDE_ASM(gfdFadeNearGet);
 INCLUDE_ASM(gfdFadeFarGet);
