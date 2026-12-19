@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_BANK.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
@@ -44,7 +45,16 @@ s64 btl::boss::BANK::ActionStandby()
 INCLUDE_ASM(_ZN3btl4boss4BANK11ActionAIEndEP28btlBossBANKHoldUpPackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK12HoldUpResultEv);
 INCLUDE_ASM(_ZN3btl4boss4BANK12ResetPackageEv);
+#ifdef NON_MATCHING
+// 8/8 words differ
+s64 btl::boss::BANK::GetBossFlag()
+{
+    return datGetFlag(0x30000030);
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK11GetBossFlagEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
 INCLUDE_ASM(_ZN3btl4boss4BANK14UpdateLocationEP29btlBoss_BANKLocationPoint_tagllP28btlBoss_BANKLocationUnit_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK28IsLookingTargetOnCommandviewElP25btlBossBANKLookAction_tag);
@@ -61,7 +71,20 @@ INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEP26btlBossBANKPackageSlot_
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBossBANKPackageCheck_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf);
 INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl);
+#ifdef NON_MATCHING
+// 1/6 words differ
+s64 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
+{
+    if (a0->state == 841)
+    {
+        return 474;
+    }
+    return 213;
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK10GetEnemyIdEP27btlBossBANKPackageState_tag);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);
 INCLUDE_ASM(_ZN3btl4boss4BANK7SetModeEl);
 INCLUDE_ASM(_ZN3btl4boss4BANK10SetSubModeEl);

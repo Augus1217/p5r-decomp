@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAICommand.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand11btlAIGet_IDEN3gfw12SmartPointerINS_6ActionEEEtj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ACTIONEN3gfw12SmartPointerINS_6ActionEEEtj);
@@ -64,7 +65,11 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_HIT_HPMINEN3gfw12SmartPointerI
 INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_UNIQUE_HIT_HPMIN_STANDEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_HIT_HPMIN_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_BEST_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjjsi);
-INCLUDE_ASM(btlAICommandGetUniqueAppoint);
+s32 btlAICommandGetUniqueAppoint()
+{
+    return -1;
+}
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand34btlAIGet_UNIQUE_WEAK_ELEMENT_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand20btlAIGet_UNIQUE_HEROEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_ELEMENTEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -81,7 +86,11 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand32btlAIGet_UNIQUE_ENEMY_MOST_LEVELEN3gfw12SmartP
 INCLUDE_ASM(_ZN3btl2ai9AICommand42btlAIGet_UNIQUE_ENEMY_ELEMHIT_MOST_LVANDHPEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand30btlAIGet_UNIQUE_ENEMY_NELEMHITEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand31btlAIGet_NUM_ENEMY_ELEMHIT_NBADEN3gfw12SmartPointerINS_6ActionEEEj);
-INCLUDE_ASM(btlAICommandGetUniqueMyId);
+s32 btlAICommandGetUniqueMyId(btlAICommandUniqueIdArg *a0)
+{
+    return a0->pContext->uniqueId;
+}
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAIGet_UNIQUE_MAXHPEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_CURRENTHPEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAIGet_UNIQUE_NEXT_IDEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -102,7 +111,11 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAIGet_UNIQUE_BAD_HPMINEN3gfw12SmartPointerI
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_RANDOMEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(btlAICommandCheckBoss);
 INCLUDE_ASM(btlAICommandDebugPrintTargetUnitId);
-INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckInvalidTargetEN3gfw12SmartPointerINS_6ActionEEES5_);
+char btl::ai::AICommand::CheckInvalidTarget(gfw::SmartPointer<btl::Action> action, gfw::SmartPointer<btl::Action> target)
+{
+    return 1;
+}
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckActionPtrAllyEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand22CheckActionPtrOpponentEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ISENEMYEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -238,7 +251,12 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAICheck_ID_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw
 INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEjc);
-INCLUDE_ASM(_ZN3btl2ai9AICommand14btlAICheck_UIDEN3gfw12SmartPointerINS_6ActionEEEjc);
+char btl::ai::AICommand::btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future)
+{
+    btlAICommandMyIdWork *work = (btlAICommandMyIdWork *)a0.m_p;
+    return work->uniqueId == argno;
+}
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ALLY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand27btlAICheck_ENEMY_AVERAGE_HPEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand23btlAICheck_ENABLE_SKILLEN3gfw12SmartPointerINS_6ActionEEEj);
@@ -289,11 +307,26 @@ INCLUDE_ASM(btlAICommandCheckNotEnHojo2);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_PREVIOUS_ATTACKEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand24btlAICheck_PREVIOUS_WAITEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(btlAICommandIsTargetFlagSet);
+#ifdef NON_MATCHING
+// 4/4 words differ
+bool btlAICommandIsActionFlagSet(btlAICommandActionFlagQuery *a0)
+{
+    btlAICommandActionFlagCtx *ctx = a0->pContext;
+    s64 flags = ctx->flags;
+    return ((u64)flags >> 53) & 1;
+}
+#else
 INCLUDE_ASM(btlAICommandIsActionFlagSet);
+#endif
+
 INCLUDE_ASM(btlAICommandIsCountWithinLimit);
 INCLUDE_ASM(btlAICommandCheckWallAny);
 INCLUDE_ASM(btlAICommandIsNotPhysical);
-INCLUDE_ASM(btlAICommandIsFlagClear);
+bool btlAICommandIsFlagClear(void)
+{
+    return !datGetFlag(0x40000032);
+}
+
 INCLUDE_ASM(btlAICommandCheckSupport);
 INCLUDE_ASM(btlAICommandIsAttrEqual);
 INCLUDE_ASM(btlAICommandIsNotUnitMatch);

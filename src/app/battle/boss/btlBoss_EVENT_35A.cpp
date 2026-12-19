@@ -62,5 +62,9 @@ void btl::boss::EVENT_35A::UpdateNoop()
 {
 }
 
-INCLUDE_ASM(_ZN3btl4boss9EVENT_35A19ActionReinforcementEv);
+bool btl::boss::EVENT_35A::ActionReinforcement()
+{
+    return true;
+}
+
 INCLUDE_ASM(_ZN3btl4boss9EVENT_35A15IsAttackMovableEv);

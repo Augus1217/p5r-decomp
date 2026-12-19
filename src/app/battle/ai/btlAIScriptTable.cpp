@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAIScriptTable.h"
+#include "app/script/scrTraceCode.h"
+#include "app/battle/talk/btlTalk.h"
+#include "app/battle/ai/btlAICommand.h"
 
 INCLUDE_ASM(scrCommand_AI_RND);
 INCLUDE_ASM(btlAIScript_AI_ACT_ATTACK);
@@ -256,7 +259,11 @@ INCLUDE_ASM(btlAIScript_AI_CHK_MYSUPPORT);
 INCLUDE_ASM(btlAIScript_AI_CHK_MYHOJO2);
 INCLUDE_ASM(btlAIScript_AI_GET_FIRST_ACTION);
 INCLUDE_ASM(btlAIScript_AI_GET_GLOBAL);
-INCLUDE_ASM(btlAIScript_AI_SET_ASSISTSKILL_MODE);
+s32 btlAIScript_AI_SET_ASSISTSKILL_MODE()
+{
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_AVERAGE_SP);
 INCLUDE_ASM(btlAIScript_AI_SET_GLOBAL);
 INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_END);
@@ -304,7 +311,13 @@ INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_PARAM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_EN_PARAM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_STATE);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_OBTAIN);
-INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_INFODATA);
+s32 btlAIScript_AI_CHK_TALKMESS_INFODATA(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    scrSetIntReturnValue(talk->CheckInfoData() & 1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_MASK);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKMESS_DOUBLE);
 INCLUDE_ASM(btlAIScript_AI_CHK_TALKMESS_CRITICAL);

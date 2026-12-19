@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
+#include "lib/needle/needle/RsdxObject.h"
 
 INCLUDE_ASM(_ZN2hh6needle13InitAllocatorEP23needleAllocatorInit_tag);
 INCLUDE_ASM(_ZN2hh6needle26ReleaseAllocatorSlotsFirstEP25needleBucketAllocator_tag);
@@ -168,7 +169,13 @@ INCLUDE_ASM(_ZN2hh6needle23ReadMaterialBinaryTableElPNS0_10HandlePairE);
 INCLUDE_ASM(_ZN2hh6needle16SortEntriesRangeElP25needleSortEntryFourth_tagl);
 INCLUDE_ASM(_ZN2hh6needle15SortEntriesFourEP24needleSortEntryFirst_tagP25needleSortEntrySecond_tagP24needleSortEntryThird_tagP25needleSortEntryFourth_tag);
 INCLUDE_ASM(_ZN2hh6needle20SortEntriesInsertionEP19needlePairBlock_tagPc);
-INCLUDE_ASM(_ZN2hh6needle8ListInitEP24needleCommandContext_tag);
+u64 *hh::needle::ListInit(needleCommandContext *context)
+{
+    u64 *head = AtomicListInit((u64 *)context->unk0);
+    context->pOwner = 0;
+    return head;
+}
+
 INCLUDE_ASM(_ZN2hh6needle11NoopReleaseEv);
 INCLUDE_ASM(_ZN2hh6needle14NoopBeginFrameEv);
 INCLUDE_ASM(_ZN2hh6needle8NoopInitEv);

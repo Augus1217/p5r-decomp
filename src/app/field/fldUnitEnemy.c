@@ -10,7 +10,10 @@ INCLUDE_ASM(fldUnitCreatePlaced);
 INCLUDE_ASM(fldUnitAddFlagged);
 INCLUDE_ASM(fldUnitAddById);
 INCLUDE_ASM(fldUnitUpdateTurn);
-INCLUDE_ASM(fldUnitReset);
+void fldUnitReset(void *a0)
+{
+}
+
 INCLUDE_ASM(fldUnitUpdatePkg);
 INCLUDE_ASM(fldUnitUpdatePkgEnemy);
 INCLUDE_ASM(fldUnitCreateRandB);

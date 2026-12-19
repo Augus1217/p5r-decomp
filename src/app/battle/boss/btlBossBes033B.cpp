@@ -2,11 +2,18 @@
 #include "app/battle/boss/btlBossBes033B.h"
 
 INCLUDE_ASM(_ZN14btlBossBes033B11CreateUnitsEPN3btl7PackageE);
-INCLUDE_ASM(_ZN14btlBossBes033B9IsCreatedEv);
+s64 btlBossBes033B::IsCreated()
+{
+    return m_bCreated;
+}
+
 INCLUDE_ASM(_ZN14btlBossBes033B10InitializeEP18btlBossInitArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEP23btlBossFormationArg_tagPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlBossBes033B9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
-INCLUDE_ASM(_ZN14btlBossBes033B8FinalizeEv);
+void btlBossBes033B::Finalize()
+{
+}
+
 INCLUDE_ASM(_ZN14btlBossBes033B14SetActionFlagsEP24btlBossActionListArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B12HandleActionEPN3btl7PackageEP20btlBossActionArg_tag);
 INCLUDE_ASM(_ZN14btlBossBes033B14CreateCutsceneEP22btlBossCutsceneArg_tag);
