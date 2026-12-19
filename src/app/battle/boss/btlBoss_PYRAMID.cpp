@@ -36,9 +36,9 @@ INCLUDE_ASM(_ZN3btl4boss7PYRAMID15SkillLookEmployEv);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10UpdateUnitEP30btlBoss_PYRAMIDPackageUnit_tagl);
 
-s64 btl::boss::PYRAMID::GetBossFlag()
+bool btl::boss::PYRAMID::GetBossFlag()
 {
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);

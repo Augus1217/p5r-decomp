@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0xF0.
@@ -44,7 +46,7 @@ public:
     virtual void Initialize(btl::Package *a0);
     virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual s64 GetHelperPosition(btlBossCouncil0Position *a0, btlBossCouncil0PositionTarget *a1);
     void Load(btl::Package *a0, char a1);
     bool IsReady();

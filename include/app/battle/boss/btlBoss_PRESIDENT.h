@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
@@ -68,7 +69,7 @@ public:
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual void Update(btl::Package *a0, f32 a1);
     void ActionPrepare(s64 a0, btlBossPresidentSetupState *a1);
     s64 SortOrder(s64 a0, s64 a1);

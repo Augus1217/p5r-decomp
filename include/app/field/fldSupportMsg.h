@@ -3,14 +3,12 @@
 #include "types.h"
 #include "forward.h"
 
-#ifdef __cplusplus
 class btlFieldObject
 {
 public:
     // layout unknown: no IDB struct
     ~btlFieldObject();
 };
-#endif
 
 /// Size 0x70.
 struct btlUnitList_fields
@@ -68,7 +66,6 @@ typedef struct gameObjFields_tag
 SIZE_ASSERT(gameObjFields, 112);
 OFFSET_ASSERT(gameObjFields, base, 0);
 
-#ifdef __cplusplus
 /// Size 0x78.
 class btlFieldObjectGame
 {
@@ -175,7 +172,6 @@ public:
 };
 SIZE_ASSERT(btlFieldObjectGame, 120);
 OFFSET_ASSERT(btlFieldObjectGame, fields, 8);
-#endif
 
 /// Size 0x78.
 typedef struct btlFieldObject_tag
@@ -288,110 +284,26 @@ SIZE_ASSERT(fldParticipateEncountSub, 16);
 OFFSET_ASSERT(fldParticipateEncountSub, unk0, 0);
 OFFSET_ASSERT(fldParticipateEncountSub, unk8, 8);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush833(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush833(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush836(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush836(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush839(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush839(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush844(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush844(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush846(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush846(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPush848(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPush848(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPushByTable(btlFieldObjectGame *a0, btl::Package *a1, s16 a2);
-#else
-s64 fldSupportMsgPushByTable(void *a0, void *a1, s16 a2);
-#endif
-#ifdef __cplusplus
 s64 fldSupportCheckParty908(btlFieldObjectGame *a0, fldEncountInfo *a1);
-#else
-s64 fldSupportCheckParty908(void *a0, fldEncountInfo *a1);
-#endif
-#ifdef __cplusplus
 s64 fldSupportCheckParty909(btlFieldObjectGame *a0, fldEncountInfo *a1);
-#else
-s64 fldSupportCheckParty909(void *a0, fldEncountInfo *a1);
-#endif
-#ifdef __cplusplus
 s64 fldSupportCheckParty918(btlFieldObjectGame *a0, fldEncountInfo *a1, u16 a2);
-#else
-s64 fldSupportCheckParty918(void *a0, fldEncountInfo *a1, u16 a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect86(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect86(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect87(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect87(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect88(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect88(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect89(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect89(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect90(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect90(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect91(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect91(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect92(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect92(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldParticipateSupportSelect94(btlFieldObjectGame *a0, fldParticipateEncountInfo *a1, btl::action::Participate *a2);
-#else
-s64 fldParticipateSupportSelect94(void *a0, fldParticipateEncountInfo *a1, void *a2);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPushFlagged96(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPushFlagged96(void *a0);
-#endif
-#ifdef __cplusplus
 s64 fldSupportMsgPushFlagged97(btlFieldObjectGame *a0);
-#else
-s64 fldSupportMsgPushFlagged97(void *a0);
-#endif
 extern u32 fldSupportMsgIdTable[20] HIDDEN;
-#ifdef __cplusplus
 }
-#endif

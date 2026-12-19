@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 extern "C" {
 void btlWorkSetParam(s32 *pExp, datUnit *pUnit);

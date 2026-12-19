@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Base.h"
+#include "app/battle/btlAction_types.h"
 #include "target/core/src/graphics/effect/epl/gfdEPLPostEffect.h"
 #include "target/core/src/graphics/effect/gfdPostEffect.h"
 

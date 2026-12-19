@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0xCB18.
 struct _fclCmbSearchWork_t

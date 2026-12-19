@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/animation/btlAnimation.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace animation { 
 /// Size 0x228.

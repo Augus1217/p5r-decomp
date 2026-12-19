@@ -47,7 +47,7 @@ INCLUDE_ASM(_ZN3btl4boss4BANK12HoldUpResultEv);
 INCLUDE_ASM(_ZN3btl4boss4BANK12ResetPackageEv);
 #ifdef NON_MATCHING
 // 8/8 words differ
-s64 btl::boss::BANK::GetBossFlag()
+bool btl::boss::BANK::GetBossFlag()
 {
     return datGetFlag(0x30000030);
 }
@@ -73,7 +73,7 @@ INCLUDE_ASM(_ZN3btl4boss4BANK12GetBlendTimeEP27btlBossBANKPackageQuery_tagPf);
 INCLUDE_ASM(_ZN3btl4boss4BANK12CheckPackageEPNS_7PackageEl);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
+s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
 {
     if (a0->state == 841)
     {

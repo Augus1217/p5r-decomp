@@ -143,6 +143,6 @@ extern "C" {
 void btlCutsceneCmdDestructLinked(btl::event::CutsceneCmd_Unit_state *a0);
 f32 btlEventCmdCamCaptureView(btlCutsceneCamCmd *a0, gfw::Camera *a1);
 void btlEventCmdCamSetLookAt(btlCutscenePackage *pCmd, btlCameraEye *pEye, btlCameraTargetPosition *pTarget);
-void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, s64 *a1);
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1);
 extern const char *btlCutsceneCmdCamLookAtVtblPtr HIDDEN;
 }

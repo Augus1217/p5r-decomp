@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/btlBoss.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
 
 void btl::Boss::HoldUpResult(btl::Package *a0, u32 a1)
 {

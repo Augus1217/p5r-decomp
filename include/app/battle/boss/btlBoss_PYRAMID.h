@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
@@ -74,7 +75,7 @@ public:
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual btl::CameraController *ResetPackage(btl::Package *a0);
     virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, s64 a1);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual s64 Clear();
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);

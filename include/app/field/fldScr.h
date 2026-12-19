@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x11.
 typedef struct fldDngSlotFlag_tag

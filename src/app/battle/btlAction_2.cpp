@@ -47,7 +47,7 @@ INCLUDE_ASM(btlParticipateChantSkillRun);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_7TextureEED1Ev);
 #ifdef NON_MATCHING
 // 44/44 words differ
-f32 btlMatrix4Multiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
+void btlMatrix4Multiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
 {
     f32 b0 = a3[0];
     f32 b1 = a3[1];
@@ -113,7 +113,6 @@ f32 btlMatrix4Multiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
     a1[13] = r13;
     a1[14] = r14;
     a1[15] = r15;
-    return r15;
 }
 #else
 INCLUDE_ASM(btlMatrix4Multiply);

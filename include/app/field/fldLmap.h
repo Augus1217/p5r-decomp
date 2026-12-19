@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 #include "app/field/panel/fldPanelLmap.h"
 
 /// Size 0x20.

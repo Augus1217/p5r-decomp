@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { 
 /// Size 0x8.
@@ -187,13 +187,13 @@ OFFSET_ASSERT(sub_666D30_ret_t_0_t, unk8, 8);
 extern "C" {
 s32 btlGuiUtilityIsSkillAnimPending(void);
 s32 btlGuiUtilityIsSkillAnimDone(void);
-s64 btlGuiUtilitySetScaledPos(sprWork_s *a0, f32 a1, f32 a2, f32 a3);
+char btlGuiUtilitySetScaledPos(sprWork_s *sprite, f32 x, f32 y, f32 z);
 s64 btlGuiUtilitySetupScaleCenterSprite(sprWork_s *a0, s32 a1, btlGuiUtilityPos *a2, char a3, char a4, u32 a5, long double a6, long double a7);
 long double btlGuiUtilitySetupSpriteExtra(u32 a0, sprWork_s *a1, s32 a2, btlGuiUtilityPos *a3, char a4, char a5, u32 a6, long double a7, long double a8);
 s64 btlGuiUtilitySetupSpriteBase(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, char a3, u32 a4, long double a5, long double a6, long double a7);
 btlGuiUtility666474ret *btlGuiUtilitySetupSpriteScaleCenter(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, u32 a3, char a4, char a5, long double a6, long double a7);
 btlGuiUtility_666588_ret_t *btlGuiUtilitySetupSpriteVariant(void);
-s64 btlGuiUtilityDraw3DSprite(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, u32 a3, btlGuiSpriteParam *a4, u32 a5, char a6, long double a7, long double a8);
+char btlGuiUtilityDraw3DSprite(sprWork_s *spr, s32 sprId, btlGuiUtilityPos *pos, u32 prio, btlGuiSpriteParam *param, u32 color, bool center, f32 rotZ, f32 scale);
 s64 btlGuiUtilitySetupSpriteOffset(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, u32 a3, btlGuiUtilityPos *a4, u32 a5, char a6, long double a7, long double a8);
 btlGuiUtility_666864_ret_t *btlGuiUtilitySetupSpriteScaleFlag(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, u32 a3, u32 a4, char a5, char a6, char a7, long double a8, long double a9, long double a10);
 s64 btlGuiUtilitySetupSpriteFit(sprWork_s *a0, s64 a1, btlGuiUtilityPos *a2, btlGuiUtilityPos *a3, u32 a4, u32 a5, char a6, char a7, long double a8);

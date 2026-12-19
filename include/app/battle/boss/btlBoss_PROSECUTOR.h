@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { 
 /// Size 0x20.
@@ -67,7 +69,7 @@ public:
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual void UpdateTrackedPackages(s64 package, btlBossProsecutorOnDamageWork *work);
     virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
     virtual void Order(btl::Package *pkg, btl::Action *pAction);

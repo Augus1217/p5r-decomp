@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
 #include "app/facility/fclShopBase.h"
 #include "target/core/src/graphics/gfdPrimitive.h"

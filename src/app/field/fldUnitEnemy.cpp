@@ -10,7 +10,7 @@ INCLUDE_ASM(fldUnitCreatePlaced);
 INCLUDE_ASM(fldUnitAddFlagged);
 INCLUDE_ASM(fldUnitAddById);
 INCLUDE_ASM(fldUnitUpdateTurn);
-void fldUnitReset(void *a0)
+void fldUnitReset(btlFieldObjectGame *a0)
 {
 }
 

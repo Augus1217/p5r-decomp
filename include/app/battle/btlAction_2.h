@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 extern "C" {
 void btlSmartPointerAssignAI(btlSmartPointerNode *a0, btlSmartPointerNode *a1);
@@ -24,7 +24,7 @@ s64 btlActionUpdateGunSelect(btlActionAttackSkillWork *a0, btl::Package *a1, s32
 s64 btlActionRunPackageEvent(btlActionParticipateCutscene *a0, btl::Package *a1);
 s64 btlParticipatePersonaCutinRun(btlPersonaCutinWork *a0, btlPersonaCutinParam *a1);
 s64 btlParticipateChantSkillRun(btlBossActionParam *work, btlChantSkillParam *param);
-f32 btlMatrix4Multiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3);
+void btlMatrix4Multiply(f32 *dst, _VmathMatrix4 *a, f32 *b);
 s64 btlParticipateAttackSkillRun(btlBossActionParam *a0, btlAttackSkillParam *a1);
 s64 btlTemptationCutsceneStart(btlTemptationEvent *a0, btl::Package *a1);
 btlGuiWarningNode *btlAiRunCorrespondList(btlGuiWarningNode *result);

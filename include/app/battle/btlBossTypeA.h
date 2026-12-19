@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
 
 namespace btl { 
 /// Size 0x38.

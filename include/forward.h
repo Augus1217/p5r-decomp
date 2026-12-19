@@ -15110,7 +15110,6 @@ typedef struct scrCodeIfBranch_tag scrCodeIfBranch;
 typedef struct scrCodeIfContext_tag scrCodeIfContext;
 typedef struct scrCodeNotContext_tag scrCodeNotContext;
 typedef struct scrCommandArgs_tag scrCommandArgs;
-typedef struct scrGetActiveUserDataEx_ret_t scrGetActiveUserDataEx_ret_t;
 typedef struct scrGetActiveUserDataEx_ret_t_58_t scrGetActiveUserDataEx_ret_t_58_t;
 typedef struct scrGetActiveUserDataEx_ret_t_60_t scrGetActiveUserDataEx_ret_t_60_t;
 typedef struct scrGetActiveUserDataEx_ret_t_60_t_28_t scrGetActiveUserDataEx_ret_t_60_t_28_t;

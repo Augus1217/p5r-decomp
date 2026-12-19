@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlNodeList.h"
 
 namespace btl { namespace boss { 
@@ -15,7 +16,7 @@ public:
 
     virtual ~TWIN();
     virtual void Initialize(btl::Package *a0);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction *a0);
     virtual s64 GetSkillCameraId(s64 a0, btlBossTWINSkillCameraAction *a1);
     virtual s64 GetTotalDamage();

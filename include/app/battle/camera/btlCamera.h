@@ -3,7 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/boss/btlBoss_TEACHER.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x8.
 union _4E71D63C2E7C212AB9418F9925A6CB5A

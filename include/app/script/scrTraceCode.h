@@ -49,84 +49,6 @@ OFFSET_ASSERT(scrCodeNotContext, stack, 0);
 OFFSET_ASSERT(scrCodeNotContext, codePointer, 40);
 OFFSET_ASSERT(scrCodeNotContext, stackCount, 44);
 
-/// Size 0x2A0.
-struct scrGetActiveUserDataEx_ret_t
-{
-    u8 unk0[88]; ///< 0x0
-    scrGetActiveUserDataEx_ret_t_58_t *pScriptNode; ///< 0x58
-    scrGetActiveUserDataEx_ret_t_60_t *pScriptOwner; ///< 0x60
-    u8 unk68[380]; ///< 0x68
-    s32 status; ///< 0x1E4
-    u8 unk1e8[112]; ///< 0x1E8
-    s32 resultCode; ///< 0x258
-    u8 unk25c[60]; ///< 0x25C
-    s32 resultIndex; ///< 0x298
-    s32 resultCount; ///< 0x29C
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t, 672);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, pScriptNode, 88);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, pScriptOwner, 96);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, unk68, 104);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, status, 484);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, unk1e8, 488);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, resultCode, 600);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, unk25c, 604);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, resultIndex, 664);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t, resultCount, 668);
-
-/// Size 0x10.
-struct scrGetActiveUserDataEx_ret_t_58_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pData; ///< 0x8
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t_58_t, 16);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_58_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_58_t, pData, 8);
-
-/// Size 0x38.
-struct scrGetActiveUserDataEx_ret_t_60_t
-{
-    u8 unk0[40]; ///< 0x0
-    scrGetActiveUserDataEx_ret_t_60_t_28_t *unk28; ///< 0x28
-    scrGetActiveUserDataEx_ret_t_60_t_30_t *unk30; ///< 0x30
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t_60_t, 56);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t, unk28, 40);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t, unk30, 48);
-
-/// Size 0x10.
-struct scrGetActiveUserDataEx_ret_t_60_t_28_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_28_t, 16);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_28_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_28_t, unk8, 8);
-
-/// Size 0x10.
-struct scrGetActiveUserDataEx_ret_t_60_t_30_t
-{
-    u8 unk0[8]; ///< 0x0
-    scrGetActiveUserDataEx_ret_t_60_t_30_t_8_t *unk8; ///< 0x8
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t, 16);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t, unk8, 8);
-
-/// Size 0xC.
-struct scrGetActiveUserDataEx_ret_t_60_t_30_t_8_t
-{
-    u8 unk0[8]; ///< 0x0
-    s32 unk8; ///< 0x8
-};
-SIZE_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t_8_t, 12);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t_8_t, unk0, 0);
-OFFSET_ASSERT(scrGetActiveUserDataEx_ret_t_60_t_30_t_8_t, unk8, 8);
-
 /// Size 0x270.
 struct scrTaskWork_s
 {
@@ -227,7 +149,7 @@ f64 scrGetUserTimer(void);
 s32 scrGetMessageID(void);
 scrTaskWork_s *scrGetScriptHandle(void);
 void *scrGetActiveUserData(void);
-scrGetActiveUserDataEx_ret_t *scrGetActiveUserDataEx(s32 index);
+void *scrGetActiveUserDataEx(s32 index);
 s64 CodeFunc_PushI(scrTaskWork_s *a0);
 s32 CodeFunc_PushF(scrTaskWork_s *pwork);
 s32 CodeFunc_PushIX(scrTaskWork_s *pwork);

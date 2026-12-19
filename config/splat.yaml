@@ -320,10 +320,10 @@ segments:
       - {start: 0x6967B0, type: asmtu, name: app/battle/btlUnitList, lang: cpp}
       - {start: 0x698BAC, type: asmtu, name: app/battle/btlFieldBuilder, lang: cpp}
       - {start: 0x698C4C, type: asmtu, name: app/battle/btlInfoSupport, lang: cpp}
-      - {start: 0x6992E4, type: asmtu, name: app/field/fldUnitEnemy}
+      - {start: 0x6992E4, type: asmtu, name: app/field/fldUnitEnemy, lang: cpp}
       - {start: 0x6A532C, type: asmtu, name: app/field/fldObj}
       - {start: 0x6A6B08, type: asmtu, name: app/field/fldField}
-      - {start: 0x6A8F20, type: asmtu, name: app/field/fldSupportMsg}
+      - {start: 0x6A8F20, type: asmtu, name: app/field/fldSupportMsg, lang: cpp}
       - {start: 0x6AFD68, type: asmtu, name: app/field/fldProc}
       - {start: 0x6C773C, type: asmtu, name: app/battle/btlNaviTalkEncount, lang: cpp}
       - {start: 0x6D3F60, type: asmtu, name: app/battle/btlUnitSpawner, lang: cpp}

@@ -2,7 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
 
 namespace btl { namespace boss { 
 /// Size 0xA8.
@@ -39,7 +40,7 @@ public:
 
     virtual ~LAST1();
     virtual s64 TryActionEndTurn();
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual s64 GetProgressId(btlBossLast1ProgressPackage *a0);
     virtual s64 GetEnemyScale(btlBossLast0TargetSphere *out, btlBossLast0TargetQuery *query);
     virtual s64 IsPlayerUnitPair(btlBossActionData *a0, btlBossActionData *a1);

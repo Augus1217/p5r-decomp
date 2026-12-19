@@ -251,7 +251,7 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand40btlAICheck_ID_ENEMY_PREVIOUS_GROUP_SKILLEN3gfw
 INCLUDE_ASM(_ZN3btl2ai9AICommand36btlAICheck_ID_ENEMY_LEARN_CURE_SKILLEN3gfw12SmartPointerINS_6ActionEEEjj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand13btlAICheck_IDEN3gfw12SmartPointerINS_6ActionEEEjc);
-char btl::ai::AICommand::btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future)
+bool btl::ai::AICommand::btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future)
 {
     btlAICommandMyIdWork *work = (btlAICommandMyIdWork *)a0.m_p;
     return work->uniqueId == argno;

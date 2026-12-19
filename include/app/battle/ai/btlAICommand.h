@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x20.
 typedef struct btlAICommandActionContextRef_tag
@@ -2433,7 +2433,7 @@ namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID_ENEMY_PR
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID_ENEMY_LEARN_CURE_SKILL(gfw::SmartPointer<btl::Action> a0, u32 argno, u32 charaId); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
-namespace btl { namespace ai { namespace AICommand { char btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
+namespace btl { namespace ai { namespace AICommand { bool btlAICheck_UID(gfw::SmartPointer<btl::Action> a0, u32 argno, char future); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ALLY_AVERAGE_HP(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ENEMY_AVERAGE_HP(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }
 namespace btl { namespace ai { namespace AICommand { char btlAICheck_ENABLE_SKILL(gfw::SmartPointer<btl::Action> a0, u32 argno); } } }

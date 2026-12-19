@@ -2,10 +2,8 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/camera/btlCamera.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_DOF.h"
 #include "app/field/fldMisc.h"
 
 /// Size 0x18C.

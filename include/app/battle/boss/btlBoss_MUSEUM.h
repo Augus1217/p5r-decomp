@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
 /// Size 0xE.
@@ -49,7 +51,7 @@ public:
     virtual void Initialize(btl::Package *a0);
     virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
     virtual s64 TryActionEndTurn();
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual s64 Reset();
     virtual s64 GetResultFlag();
     s64 SortOrder(s64 a0, btlBossUnitList *a1);

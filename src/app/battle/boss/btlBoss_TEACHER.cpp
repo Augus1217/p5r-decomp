@@ -34,9 +34,9 @@ INCLUDE_ASM(_ZN3btl4boss7TEACHER31IsChangeSkillExtensionAnimationEPNS_7PackageEN
 INCLUDE_ASM(_ZN3btl4boss7TEACHER29ChangeSkillExtensionAnimationEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 INCLUDE_ASM(_ZN3btl4boss7TEACHER18GetSkillShotTimingEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEt);
 
-s64 btl::boss::TEACHER::GetBossFlag()
+bool btl::boss::TEACHER::GetBossFlag()
 {
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(_ZN3btl4boss7TEACHER8GetPhaseEv);

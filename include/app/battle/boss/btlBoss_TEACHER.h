@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/boss/btlBoss.h"
+#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 #ifdef __cplusplus
@@ -90,7 +92,7 @@ public:
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual btl::CameraController *ResetPackage(btl::Package *a0);
-    virtual s64 GetBossFlag();
+    virtual bool GetBossFlag();
     virtual bool GetPhase();
     s64 SortOrder(void *a0, btlBossUnitList *a1);
     void PhaseBeginning();

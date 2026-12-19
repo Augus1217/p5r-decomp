@@ -22,9 +22,9 @@ INCLUDE_ASM(_ZN3btl4boss6MUSEUM33CreateSkillBEDEffectAndSEFilenameEPcS2_PNS_7Pac
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM6UpdateEP32btlBossMUSEUMActionBeginBoss_tagP33btlBossMUSEUMActionBeginParam_tag);
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM8SetParamElP31btlBossMUSEUMActionEndParam_tagP35btlBossMUSEUMSelectTargetsParam_tag);
 
-s64 btl::boss::MUSEUM::GetBossFlag()
+bool btl::boss::MUSEUM::GetBossFlag()
 {
-    return 1;
+    return true;
 }
 
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);

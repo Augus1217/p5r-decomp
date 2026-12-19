@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/ai/btlAI.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/gui/btlGuiSprite.h"
 
