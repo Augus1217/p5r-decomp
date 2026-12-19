@@ -23,7 +23,29 @@ INCLUDE_ASM(gameIconTextureSetHasId);
 INCLUDE_ASM(gameIconPreviewQueuePushByShortId);
 INCLUDE_ASM(gameIconTextureSetHasShortId);
 INCLUDE_ASM(gameIconTextureSetUpdate);
-INCLUDE_ASM(fldIconTextureSetIsReady);
+bool fldIconTextureSetIsReady(fldIconTextureSet *set)
+{
+    return set->pFirst == 0 && set->pLast == 0;
+}
+
 INCLUDE_ASM(gameIconTextureSetGetTextures);
 INCLUDE_ASM(gameIconTextureSetGetTexturesShortId);
+#ifdef NON_MATCHING
+// 13/17 words differ
+s64 gfdTextureSlotGetEntry(gfdTextureSlotTable *table, s32 index, s32 sub)
+{
+    if (index == -1) {
+        return 0;
+    }
+    if ((u64)table->limit <= (u64)(s64)index) {
+        return 0;
+    }
+    s64 base = table->pBase;
+    if (*(s64 *)(base + (s64)index * 224) == 0) {
+        return 0;
+    }
+    return base + (s64)index * 224 + (s64)sub * 32;
+}
+#else
 INCLUDE_ASM(gfdTextureSlotGetEntry);
+#endif
