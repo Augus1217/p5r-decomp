@@ -2,9 +2,12 @@
 #include "target/core/src/nxFs.h"
 
 INCLUDE_ASM(nxFsSaveDataRequestA);
+INCLUDE_ASM(_ZN9gameRangeD1Ev);
 INCLUDE_ASM(nxFsSaveDataRequestB);
+INCLUDE_ASM(_ZN19gfdRainTextureStateD1Ev);
 INCLUDE_ASM(gfdDeviceSaveVectorGrow);
-INCLUDE_ASM(nxFsSaveDataRequestDestroy);
+INCLUDE_ASM(nxFsSaveDataAbort);
+INCLUDE_ASM(_ZN9gameRangeD0Ev);
 bool gameRange::IsEmpty()
 {
     return m_pBegin == m_pEnd;
@@ -19,6 +22,7 @@ bool gfdRainTextureResource::IsIdle()
 
 INCLUDE_ASM(nxFsMountSaveData);
 INCLUDE_ASM(nxFsJoinSavePath);
+INCLUDE_ASM(_ZN19gfdRainTextureStateD0Ev);
 bool gfdRainTextureState::IsIdle()
 {
     return m_pCurrent == m_pEnd;
