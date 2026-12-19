@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlAction.h"
+#include "app/battle/btlAction_3.h"
+#include "app/battle/gfw/src/core/gfwEffect.h"
 
 INCLUDE_ASM(_ZN3btl6action11Participate12ExecuteFiberEblll);
 INCLUDE_ASM(btl_554);
@@ -93,7 +95,29 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl12ResidentDataEED1Ev);
 INCLUDE_ASM(_ZN3btl6action11Participate18AttachTargetEffectEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl6action11Participate13FadeOutEffectEf);
 INCLUDE_ASM(_ZN3btl6action11Participate17ResetAttachEffectEPNS_7PackageE);
+#ifdef NON_MATCHING
+// 19/32 words differ
+void btl::action::Participate::FadeInAttachEffect(f32 time)
+{
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 0, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 1, time);
+    gfw::Effect *attach = (gfw::Effect *)m_pAttachEffect;
+    if (attach != nullptr)
+    {
+        attach->FadeIn(time);
+    }
+    gfw::Effect *attachSub = (gfw::Effect *)m_pAttachEffectSub;
+    if (attachSub != nullptr)
+    {
+        attachSub->FadeIn(time);
+    }
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 2, time);
+    btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 3, time);
+}
+#else
 INCLUDE_ASM(_ZN3btl6action11Participate18FadeInAttachEffectEf);
+#endif
+
 INCLUDE_ASM(_ZN3btl6action11Participate19FadeOutAttachEffectEf);
 INCLUDE_ASM(_ZN3btl6action11Participate11SetRealTimeEc);
 INCLUDE_ASM(_ZN3btl6action11Participate14SetVoiceVolumeEf);

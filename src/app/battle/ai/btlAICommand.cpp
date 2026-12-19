@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/ai/btlAICommand.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/btlAction_types.h"
 
 INCLUDE_ASM(_ZN3btl2ai9AICommand11btlAIGet_IDEN3gfw12SmartPointerINS_6ActionEEEtj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIGet_UNIQUE_ACTIONEN3gfw12SmartPointerINS_6ActionEEEtj);
@@ -119,7 +120,16 @@ char btl::ai::AICommand::CheckInvalidTarget(gfw::SmartPointer<btl::Action> actio
 INCLUDE_ASM(_ZN3btl2ai9AICommand18CheckActionPtrAllyEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand22CheckActionPtrOpponentEN3gfw12SmartPointerINS_6ActionEEES5_);
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ISENEMYEN3gfw12SmartPointerINS_6ActionEEEj);
+#ifdef NON_MATCHING
+// 1/2 words differ
+char btl::ai::AICommand::btlAISet_BADSTATUS(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    return -1;
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAISet_BADSTATUSEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand22btlAIChange_CAMERA_FIXEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_SEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
 INCLUDE_ASM(_ZN3btl2ai9AICommand21btlAISet_CAMERA_ANM_EEN3gfw12SmartPointerINS_6ActionEEEP13_VmathVector3S7_f);
@@ -270,7 +280,16 @@ INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerI
 INCLUDE_ASM(_ZN3btl2ai9AICommand25btlAICheck_ELEMENT_RESISTEN3gfw12SmartPointerINS_6ActionEEEjc);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand26btlAICheck_ELEMENT_NULLIFYEN3gfw12SmartPointerINS_6ActionEEEjc);
+#ifdef NON_MATCHING
+// 112/118 words differ
+char btl::ai::AICommand::btlAICheck_ANALYZE(gfw::SmartPointer<btl::Action> a0, u32 argno)
+{
+    return btlAICheck_ANALYZE(a0, argno, gfw::SmartPointer<btl::AI>(*(gfw::SmartPointer<btl::AI> *)&a0->m_spAI)->m_bFuture);
+}
+#else
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEj);
+#endif
+
 INCLUDE_ASM(_ZN3btl2ai9AICommand18btlAICheck_ANALYZEEN3gfw12SmartPointerINS_6ActionEEEjc);
 INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEj);
 INCLUDE_ASM(_ZN3btl2ai9AICommand15btlAICheck_DOWNEN3gfw12SmartPointerINS_6ActionEEEjc);
@@ -315,6 +334,7 @@ bool btlAICommandIsActionFlagSet(btlAICommandActionFlagQuery *a0)
     s64 flags = ctx->flags;
     return ((u64)flags >> 53) & 1;
 }
+
 #else
 INCLUDE_ASM(btlAICommandIsActionFlagSet);
 #endif

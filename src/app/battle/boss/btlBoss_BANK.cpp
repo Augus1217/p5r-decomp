@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_BANK.h"
 #include "app/data/datGlobal.h"
+#include "app/data/datGlobal.h"
 
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
@@ -22,7 +23,16 @@ INCLUDE_ASM(_ZN3btl4boss4BANK12ActionFinishEP27btlBossBANKOrderPackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionEndTurnEP35btlBossBANKActionEndTurnPackage_tagP28btlBossBANKEndTurnAction_tag);
 INCLUDE_ASM(btlBossBANKSetupFormation);
 INCLUDE_ASM(btlBossBANKSetupFormationFixed);
+#ifdef NON_MATCHING
+// 2/3 words differ
+s64 btl::boss::BANK::TryActionEndTurn()
+{
+    return vf23();
+}
+#else
 INCLUDE_ASM(_ZN3btl4boss4BANK16TryActionEndTurnEv);
+#endif
+
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionStandbyEPNS_7PackageEP28btlBossBANKStandbyAction_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK15UpdateTranslateEP27btlBoss_BANKNodePackage_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK13ActionAIStartEPNS_7PackageEPNS_6ActionE);
@@ -43,7 +53,11 @@ s64 btl::boss::BANK::ActionStandby()
 }
 
 INCLUDE_ASM(_ZN3btl4boss4BANK11ActionAIEndEP28btlBossBANKHoldUpPackage_tag);
-INCLUDE_ASM(_ZN3btl4boss4BANK12HoldUpResultEv);
+void btl::boss::BANK::HoldUpResult()
+{
+    m_IsActive = 1;
+}
+
 INCLUDE_ASM(_ZN3btl4boss4BANK12ResetPackageEv);
 #ifdef NON_MATCHING
 // 8/8 words differ
@@ -51,8 +65,13 @@ bool btl::boss::BANK::GetBossFlag()
 {
     return datGetFlag(0x30000030);
 }
+
 #else
-INCLUDE_ASM(_ZN3btl4boss4BANK11GetBossFlagEv);
+bool btl::boss::BANK::GetBossFlag()
+{
+    return datGetFlag(0x30000030);
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK15CalculateCameraEPNS_7PackageEPNS_16CameraControllerEf);
@@ -81,8 +100,17 @@ s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a0)
     }
     return 213;
 }
+
 #else
-INCLUDE_ASM(_ZN3btl4boss4BANK10GetEnemyIdEP27btlBossBANKPackageState_tag);
+s32 btl::boss::BANK::GetEnemyId(btlBossBANKPackageState *a1)
+{
+    if (a1->state == 841)
+    {
+        return 474;
+    }
+    return 213;
+}
+
 #endif
 
 INCLUDE_ASM(_ZN3btl4boss4BANK5ResetEv);

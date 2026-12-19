@@ -114,6 +114,7 @@ void btlMatrix4Multiply(f32 *a1, _VmathMatrix4 *a2, f32 *a3)
     a1[14] = r14;
     a1[15] = r15;
 }
+
 #else
 INCLUDE_ASM(btlMatrix4Multiply);
 #endif

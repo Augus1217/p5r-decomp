@@ -3,6 +3,8 @@
 #include "app/graphics/sprite/sprMain.h"
 #include "app/battle/btlRoute.h"
 #include "app/system/font/frFont.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
+#include "target/core/src/graphics/gfdIm2D.h"
 
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility12TargetSelectEPNS_7PackageEN3gfw12SmartPointerINS_6ActionEEEtPNS3_11PointerListIS6_EES9_j);
 INCLUDE_ASM(_ZN3btl19CommandPanelUtility15DrawTextMessageEP9sprWork_sPcR17gfdCommonVec2_tagfcj);
@@ -36,15 +38,37 @@ void btlIgnoreRender(void)
 {
 }
 
-INCLUDE_ASM(btlIgnoreUpdate);
+void btlIgnoreUpdate()
+{
+}
+
 INCLUDE_ASM(btlGuiDrawFontExLarge);
 INCLUDE_ASM(btlFontCreateJobScaled);
+#ifdef NON_MATCHING
+// 15/23 words differ
+s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2)
+{
+    s32 screenWidth = gfdDeviceRenderGetScreenWidth();
+    return frFontDrawEx((f32)screenWidth, 0.0f, 0.0f, 0, a1, a2, a0, 1, 0);
+}
+#else
 INCLUDE_ASM(btlGuiDrawFontAtScreenWidth);
+#endif
+
 INCLUDE_ASM(btlRenderIndexedQuads);
 INCLUDE_ASM(btlRenderQuads);
 INCLUDE_ASM(btlPrimDrawRectScaled);
 INCLUDE_ASM(btlDrawPolygonRect);
-INCLUDE_ASM(btlScaleCurveSplit09);
+f32 btlScaleCurveSplit09(f32 a1)
+{
+    f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
+    if (t < 0.9f)
+    {
+        return (t / 0.9f) * 1.1f;
+    }
+    return 1.1f - ((t - 0.9f) / 0.1f) * 0.1f;
+}
+
 f32 btlScaleCurveSplit08(f32 a1)
 {
     f32 t = __builtin_fminf(a1 / 0.1f, 1.0f);
@@ -55,7 +79,16 @@ f32 btlScaleCurveSplit08(f32 a1)
     return ((t - 0.8f) / -0.2f) * 0.1f + 1.1f;
 }
 
-INCLUDE_ASM(btlScaleCurveSplit08Wide);
+f32 btlScaleCurveSplit08Wide(f32 a0)
+{
+    f32 t = __builtin_fminf(a0 / 0.2f, 1.0f);
+    if (t < 0.8f)
+    {
+        return (t / 0.8f) * 1.3f;
+    }
+    return ((t - 0.8f) / -0.2f) * 0.3f + 1.3f;
+}
+
 INCLUDE_ASM(btlScaleCurveSplit07);
 INCLUDE_ASM(btlDrawFullScreenQuad);
 INCLUDE_ASM(btlPackageIsEncountBattle);

@@ -5,7 +5,34 @@ INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1Ev);
 INCLUDE_ASM(btlCutsceneCmdDestructLinked);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadEPPvPNS0_18CutsceneDataHeaderE);
-INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam3RunEPNS0_18CutsceneCmdPackageEf);
+void btl::event::CutsceneCmd_Cam::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)
+{
+    if ((m_Flags & 4) == 0)
+    {
+        btlEventCmdCamCaptureView((btlCutsceneCamCmd *)this, (gfw::Camera *)a0);
+        btlEventCmdCamSetLookAt((btlCutscenePackage *)a0, (btlCameraEye *)&m_EyeX, (btlCameraTargetPosition *)&m_TargetX);
+    }
+}
+
 INCLUDE_ASM(btlEventCmdCamCaptureView);
 INCLUDE_ASM(btlEventCmdCamSetLookAt);
+#ifdef NON_MATCHING
+// 16/21 words differ
+void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1)
+{
+    if ((a0->flags & 4) != 0)
+    {
+        f32 offsetZ = a0->vTargetOffsetZ;
+        f32 offsetY = a0->vTargetOffsetY;
+        f32 eyeY = a0->vEyeY;
+        f32 eyeZ = a0->vEyeZ;
+        f32 target[3];
+        target[0] = a0->vEye + a0->vTargetOffset;
+        target[1] = eyeY + offsetY;
+        target[2] = eyeZ + offsetZ;
+        btlEventCmdCamSetLookAt(a1, (btlCameraEye *)&a0->vEye, (btlCameraTargetPosition *)target);
+    }
+}
+#else
 INCLUDE_ASM(btlEventCmdCamUpdateLookAt);
+#endif

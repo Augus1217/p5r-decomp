@@ -3,17 +3,47 @@
 #include "app/script/scrTraceCode.h"
 #include "app/battle/talk/btlTalk.h"
 #include "app/battle/ai/btlAICommand.h"
+#include "app/battle/btlAction_types.h"
+#include "app/battle/ai/btlAICommand.h"
+#include "target/core/src/btlDungeon.h"
 
 INCLUDE_ASM(scrCommand_AI_RND);
 INCLUDE_ASM(btlAIScript_AI_ACT_ATTACK);
 INCLUDE_ASM(btlAIScript_AI_ACT_SKILL);
 INCLUDE_ASM(btlAIScript_AI_ACT_ESCAPE);
 INCLUDE_ASM(btlAIScript_AI_ACT_DEFENSE);
+#ifdef NON_MATCHING
+// 44/73 words differ
+s32 btlAIScript_AI_TAR_RND(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    char result = btl::ai::AICommand::btlAITarget_AI_RAND(*action, 0);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_TAR_RND);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT);
 INCLUDE_ASM(btlAIScript_AI_DEBUG_PRINT_VALUE);
 INCLUDE_ASM(btlAIScript_AI_CHK_FRID);
+#ifdef NON_MATCHING
+// 44/76 words differ
+s32 btlAIScript_AI_CHK_HP(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 argno = scrGetIntPara(0);
+    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    char result = btl::ai::AICommand::btlAICheck_HP(*action, argno);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_CHK_HP);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_CHK_SP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_HP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENEMY_HP);
@@ -68,7 +98,22 @@ INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_NULLIFY_STAND);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENEMY_NULLIFY_STAND);
 INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_WEAK_STAND);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENEMY_WEAK_STAND);
+#ifdef NON_MATCHING
+// 44/80 words differ
+s32 btlAIScript_AI_CHK_ID_ALLY_HP(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    u32 charaId = scrGetIntPara(0);
+    u32 argno = scrGetIntPara(1);
+    gfw::SmartPointer<btl::Action> *action = (gfw::SmartPointer<btl::Action> *)&ai->m_spAction;
+    char result = btl::ai::AICommand::btlAICheck_ID_ALLY_HP(*action, argno, charaId);
+    scrSetIntReturnValue(result & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_HP);
+#endif
+
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_SP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_LV_O);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_ALLY_BAD);
@@ -266,7 +311,13 @@ s32 btlAIScript_AI_SET_ASSISTSKILL_MODE()
 
 INCLUDE_ASM(btlAIScript_AI_CHK_ALLY_AVERAGE_SP);
 INCLUDE_ASM(btlAIScript_AI_SET_GLOBAL);
-INCLUDE_ASM(btlAIScript_AI_SET_CAMERA_END);
+s32 btlAIScript_AI_SET_CAMERA_END(void)
+{
+    scrGetActiveUserData();
+    scrSetIntReturnValue(1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_GET_UNI_TALKCHARA);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_PSTOCK);
 INCLUDE_ASM(btlAIScript_AI_SET_TALKRESULT);
@@ -379,7 +430,13 @@ INCLUDE_ASM(btlAIScript_AI_ACT_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_SET_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_CANCEL_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_GET_UNI_ATTACK);
-INCLUDE_ASM(btlAIScript_BTL_CHK_DUNGEONMATCH);
+s64 btlAIScript_BTL_CHK_DUNGEONMATCH(gfdTask *a1)
+{
+    bool enabled = gameIsSaveEnabled(a1);
+    scrSetIntReturnValue(enabled);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_SET_STARTDUNGEONMATCH);
 INCLUDE_ASM(btlAIScript_BTL_WAIT_DUNGEONMATCH);
 INCLUDE_ASM(btlAIScript_AI_FRID_SUSPEND);
