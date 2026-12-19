@@ -13,7 +13,7 @@ public:
 /// Size 0x70.
 struct btlUnitList_fields
 {
-    s64 m_pAllocOps; ///< 0x0
+    fldNodeAllocOps *m_pAllocOps; ///< 0x0
     s8 m_pHead; ///< 0x8
     u8 m_unk11[3]; ///< 0x9
     s32 m_Mode; ///< 0xC

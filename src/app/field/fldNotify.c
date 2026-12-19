@@ -6,9 +6,9 @@
 
 #ifdef NON_MATCHING
 // 1/8 words differ
-s64 fldNotifyWindowRequestClose(fldNotifyWindow *a0)
+s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow)
 {
-    fldNotifyWindowWork *pWork = a0->pWork;
+    fldNotifyWindowWork *pWork = pWindow->pWork;
     if (!pWork)
     {
         return 0;

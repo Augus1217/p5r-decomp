@@ -2,20 +2,17 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { 
 /// Size 0x38.
 class BossTypeA : public Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
 
-    virtual s64 IsFinished();
     void Initialize(btlBossInitState *pkg);
     void CreateFormationFilename(btlBossFormationState *state, btl::Package *package);
     void ReleaseEntries(btlBossReleaseState *a0);
@@ -23,10 +20,10 @@ public:
     bool IsHeroTarget(s64 pkg, btlBossActionData *spAction);
     ~BossTypeA();
     s64 IsActive();
+    virtual s64 IsFinished();
 };
 }
 SIZE_ASSERT(btl::BossTypeA, 56);
-OFFSET_ASSERT(btl::BossTypeA, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::BossTypeA, m_unk28, 40);
 OFFSET_ASSERT(btl::BossTypeA, m_unk30, 48);
 OFFSET_ASSERT(btl::BossTypeA, m_unk34, 52);

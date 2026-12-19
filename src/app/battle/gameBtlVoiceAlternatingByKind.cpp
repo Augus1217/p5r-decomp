@@ -129,9 +129,9 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceSurrender(btl::Package*)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package *pkg)
+bool gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package *pkg)
 {
-    return 0;
+    return false;
 }
 #else
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind16TryPlayVoiceIdleEPN3btl7PackageE);

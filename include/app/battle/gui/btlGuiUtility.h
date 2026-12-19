@@ -204,7 +204,7 @@ void btlIgnoreUpdate(void);
 s64 btlGuiDrawFontExLarge(s64 a0, s64 a1, s64 a2, char *a3, s64 a4, s64 a5, f32 a6, f32 a7, long double a8);
 sub_666D30_ret_t *btlFontCreateJobScaled(long double a1, long double a2, s32 a3, char a4, u8 a5, s64 a6, char a7, s64 a8, char a9, u64 *a10, long double a11, f32 a12);
 s64 btlGuiDrawFontAtScreenWidth(char *a0, char a1, char a2);
-s64 btlRenderIndexedQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
+void btlRenderIndexedQuads(u32 prio, u8 primType, gfdIm2DVertexG4 *verts, s32 count, void *idx, s32 idxCount, u32 flags);
 s64 btlRenderQuads(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 void btlPrimDrawRectScaled(s64 a0, s64 a1, s64 a2, s64 a3, char a4, f32 a5, f32 a6, long double a7, f32 a8, long double a9, long double a10, long double a11, long double a12);
 void btlDrawPolygonRect(s64 a0, s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, long double a6, f32 a7, long double a8, long double a9, long double a10, long double a11, f32 a12, f32 a13);

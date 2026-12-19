@@ -430,9 +430,9 @@ INCLUDE_ASM(btlAIScript_AI_ACT_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_SET_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_CANCEL_GUARDORDER);
 INCLUDE_ASM(btlAIScript_AI_GET_UNI_ATTACK);
-s64 btlAIScript_BTL_CHK_DUNGEONMATCH(gfdTask *a1)
+s32 btlAIScript_BTL_CHK_DUNGEONMATCH(void)
 {
-    bool enabled = gameIsSaveEnabled(a1);
+    bool enabled = gameIsSaveEnabled();
     scrSetIntReturnValue(enabled);
     return 1;
 }

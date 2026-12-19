@@ -16399,7 +16399,6 @@ class btTriangleShape;
 namespace btl { class AI; }
 namespace btl { struct AI_20_t_28_t; }
 namespace btl { struct AI_20_t_50_t; }
-namespace btl { union AI_8_u; }
 namespace btl { union AI_AA_u; }
 namespace btl { class Action; }
 namespace btl { struct Action_58_t_0_t; }
@@ -17576,6 +17575,7 @@ namespace gfw { struct List_8_t_28_t_30_t; }
 namespace gfw { struct List_8_t_28_t_30_t_0_t; }
 namespace gfw { struct List_8_t_40_t; }
 namespace gfw { class Matrix4; }
+namespace gfw { class MemObject; }
 namespace gfw { class Node; }
 namespace gfw { template <class T0 = void> class ObjectList; }
 namespace gfw { namespace ObjectList_btl { namespace CompensationData { class Item_; } } }
@@ -17613,9 +17613,9 @@ namespace gfw { struct SmartPointer_18_t_58_t; }
 namespace gfw { struct SmartPointer_18_t_58_t_68_t; }
 namespace gfw { struct SmartPointer_18_t_58_t_68_t_110_t; }
 namespace gfw { struct SmartPointer_18_t_58_t_68_t_110_t_20_t; }
+namespace gfw { namespace SmartPointer_btl { class AI_; } }
 namespace gfw { namespace SmartPointer_btl { class Action_; } }
 namespace gfw { namespace SmartPointer_btl { class Animation_; } }
-namespace gfw { namespace SmartPointer_btl { class CameraSequenceAnimation_; } }
 namespace gfw { namespace SmartPointer_btl { class Event_; } }
 namespace gfw { namespace SmartPointer_btl { class Field_; } }
 namespace gfw { namespace SmartPointer_btl { class GuiTalk_; } }

@@ -101,12 +101,12 @@ void btl::action::Participate::FadeInAttachEffect(f32 time)
 {
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 0, time);
     btlActionEffectFadeIn((btlActionPersona_t *)m_pUnitRefGroup, 1, time);
-    gfw::Effect *attach = (gfw::Effect *)m_pAttachEffect;
+    gfw::Effect *attach = m_pAttachEffect;
     if (attach != nullptr)
     {
         attach->FadeIn(time);
     }
-    gfw::Effect *attachSub = (gfw::Effect *)m_pAttachEffectSub;
+    gfw::Effect *attachSub = m_pAttachEffectSub;
     if (attachSub != nullptr)
     {
         attachSub->FadeIn(time);

@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
@@ -11,7 +9,6 @@ namespace btl { namespace boss {
 class LAST0 : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     u8 m_unk28[24]; ///< 0x28
     void *m_pNode; ///< 0x40
     btlSmartPtrLink *m_pLink; ///< 0x48
@@ -49,7 +46,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::LAST0, 104);
-OFFSET_ASSERT(btl::boss::LAST0, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::LAST0, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::LAST0, m_pNode, 64);
 OFFSET_ASSERT(btl::boss::LAST0, m_pLink, 72);

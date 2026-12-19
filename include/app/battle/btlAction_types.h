@@ -143,6 +143,19 @@ OFFSET_ASSERT(gfw::SmartPointer<>, m_p, 24);
 #endif
 
 #ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class AI_ : public gfw::SmartPointerBase
+{
+public:
+    btl::AI *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::AI_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::AI_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
 namespace gfw { 
 /// Size 0x20.
 class List
@@ -312,7 +325,7 @@ public:
     u8 m_unk12[6]; ///< 0x12
     gfw::SmartPointer<>m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
-    gfw::SmartPointer<>m_spAI; ///< 0x40
+    gfw::SmartPointer_btl::AI_ m_spAI; ///< 0x40
     gfw::SmartPointer<>m_spAnimation; ///< 0x60
     gfw::SmartPointer<>m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
@@ -523,11 +536,11 @@ public:
     s64 m_spSubEffect; ///< 0x7888
     btlActionParticipateSlotNode *m_pSlotNode; ///< 0x7890
     btlActionParticipateListAnchor *m_pListAnchor; ///< 0x7898
-    s64 m_pAttachEffect; ///< 0x78A0
+    gfw::Effect *m_pAttachEffect; ///< 0x78A0
     s64 m_pAttachLink; ///< 0x78A8
     btlParticipateActor *m_pActor; ///< 0x78B0
     btlParticipateHandle *m_pHandle; ///< 0x78B8
-    s64 m_pAttachEffectSub; ///< 0x78C0
+    gfw::Effect *m_pAttachEffectSub; ///< 0x78C0
     s64 m_pEventLink; ///< 0x78C8
     btlParticipateEvent *m_pEvent; ///< 0x78D0
     btlParticipateCursor *m_pCursor; ///< 0x78D8
@@ -4944,17 +4957,16 @@ SIZE_ASSERT(gfw::SmartPointer_btl::Field_, 8);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union AI_8_u
+class Action_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Action *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::AI_8_u, 32);
-OFFSET_ASSERT(btl::AI_8_u, b, 0);
-OFFSET_ASSERT(btl::AI_8_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Action_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Action_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -4996,7 +5008,7 @@ public:
         CommandBadStatus = 0xE,
         CommandRush = 0xF,
     };
-    btl::AI_8_u m_spAction; ///< 0x8
+    gfw::SmartPointer_btl::Action_ m_spAction; ///< 0x8
     u8 m_bFuture; ///< 0x28
     s8 m_bReset; ///< 0x29
     u8 m_unk2a[2]; ///< 0x2A
@@ -6230,6 +6242,1062 @@ SIZE_ASSERT(btlAnimationValueTable, 8);
 OFFSET_ASSERT(btlAnimationValueTable, pData, 0);
 
 #ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x40.
+class event
+{
+public:
+    class CutscenePlayer_;
+    class Cutscene_;
+    class Area_;
+    /// Size 0x20.
+    class CutscenePlayer_ : public gfw::SmartPointerBase
+    {
+    public:
+        btl::event::CutscenePlayer *m_p; ///< 0x18
+    };
+    /// Size 0x20.
+    class Cutscene_ : public gfw::SmartPointerBase
+    {
+    public:
+        btl::event::Cutscene *m_p; ///< 0x18
+    };
+    /// Size 0x8.
+    class Area_
+    {
+    public:
+        virtual ~Area_();
+    };
+    s64 m_pPrev; ///< 0x8
+    s64 m_pNext; ///< 0x10
+    s64 m_pOwned; ///< 0x18
+    s64 m_pStrRep; ///< 0x20
+    s64 m_pAllocator; ///< 0x28
+    s64 m_pfnAllocNode; ///< 0x30
+    s64 m_pParent; ///< 0x38
+
+    virtual ~event();
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::event, 64);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pPrev, 8);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pNext, 16);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pOwned, 24);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pStrRep, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pAllocator, 40);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pfnAllocNode, 48);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event, m_pParent, 56);
+SIZE_ASSERT(gfw::SmartPointer_btl::event::CutscenePlayer_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event::CutscenePlayer_, m_p, 24);
+SIZE_ASSERT(gfw::SmartPointer_btl::event::Cutscene_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::event::Cutscene_, m_p, 24);
+SIZE_ASSERT(gfw::SmartPointer_btl::event::Area_, 8);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x28.
+class Boss
+{
+public:
+    gfw::SmartPointer_btl::event::Cutscene_ m_spSequenceAnimation; ///< 0x8
+
+    virtual ~Boss();
+    virtual void vf2();
+    virtual s64 vf3();
+    virtual s64 vf4();
+    virtual void Initialize(btl::Package *a0);
+    virtual s32 SortOrder(btl::Package *a0);
+    virtual void StartCharacterOrder(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction);
+    virtual btl::CameraController *ResetCamera(btl::Package *a0);
+    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual s64 vf10();
+    virtual void PhaseEnding(btl::Package *a0);
+    virtual void PhaseUpdate(btl::Package *a0);
+    virtual s64 IsCreated();
+    virtual void PhaseBeginning(btl::Package *a0);
+    virtual s64 vf15();
+    virtual void UpdateTranslate(btlBoss_BANKNodePackage *a0);
+    virtual s64 Load(btl::Package *a0);
+    virtual s64 IsReady() const;
+    virtual void Update(btl::Package *a0, f32 a1);
+    virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
+    virtual s64 vf21();
+    virtual void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
+    virtual s64 vf23();
+    virtual s64 TryActionEndTurn();
+    virtual s64 vf25();
+    virtual s64 PhaseBeginning_26();
+    virtual void Finalize(btl::Package *a0);
+    virtual s64 ApplyStage(btl::Package *a0);
+    virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionAIEnd(btl::Package *a0, btl::Action *a1);
+    virtual s64 BossProsecutorCalcEfficacy();
+    virtual s64 SetSkillLastAffect(btl::Package *a0, btl::Action *a1, datSkillEfficacy const*a2);
+    virtual s64 ActionEndTurn(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionEndInterrupt(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionReinforcement(btl::Package *a0, btl::Action *a1);
+    virtual s64 IsExtensionCheckHoldUp(btl::Package *a0);
+    virtual s64 IsOccurrenceHoldUp(btl::Package *a0, gfw::SmartPointer<btl::AI> a1);
+    virtual s64 IsMiss(btl::Package *a0, btl::Action *a1);
+    virtual s64 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
+    virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s64 SkillLookTarget(btl::Package *a0, btl::Action *a1, u16 a2);
+    virtual s64 SkillLookEmploy(btl::Package *a0, btl::Action *a1);
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    virtual void UnitUpdateControl(btlBossBANKPackageUpdate *a0, btlBossBANKUnitAction *a1, f32 a2);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual bool IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s64 IsShowChantEffect(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual s64 IsLoadExtension();
+    virtual s64 vf55();
+    virtual btl::CameraController *ResetPackage(btl::Package *a0);
+    virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, s64 a1);
+    virtual bool GetBossFlag();
+    virtual s64 vf59();
+    virtual bool GetPhase();
+    virtual s64 Clear();
+    virtual s64 Setup(s64 a0, btlBossInvisibleRequest *a1, u32 a2);
+    virtual s64 vf63();
+    virtual s64 Hit(void *a0, void *a1);
+    virtual s64 Reset();
+    virtual s64 vf66();
+    virtual s64 GetProgressId(btlBossLast1ProgressPackage *a0);
+    virtual s64 vf68();
+    virtual s64 CheckUnitId(btlBossBIdState *a0);
+    virtual s64 IsVisible();
+    virtual s64 IsSuspended();
+    virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
+    virtual s64 vf73();
+    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2);
+    virtual s64 GetResultNone();
+    virtual s64 NoopThis();
+    virtual s64 vf77(s64 a0, s64 a1, s64 a2);
+    virtual s64 Start(btlBossBANKPackageUnitSetup *a0, s32 a1);
+    virtual s64 GetEnemyScale(btlBossLast0TargetSphere *out, btlBossLast0TargetQuery *query);
+    virtual s64 GetHelperPosition(btlBossCouncil0Position *a0, btlBossCouncil0PositionTarget *a1);
+    virtual s64 IsFinished();
+    virtual s64 GetStatus();
+    virtual bool IsFlag823(btlBossUnitFlagArg *a0);
+    virtual s64 IsEnemyActionTarget(btlActionTargetRef *a0);
+    virtual s64 GetEnemyActionValue(s64 a0, btlActionValueRef *a1);
+    virtual s64 GetTotalDamage();
+    virtual s64 ResetCompletionFlag();
+    virtual s64 IsPlayerUnitPair(btlBossActionData *a0, btlBossActionData *a1);
+    virtual s64 GetCameraBounds(btlBossLast0Bounds *out);
+    virtual s64 ReturnZeroK();
+    virtual bool IsPlayerAssistAllowed();
+    virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
+    virtual bool IsAutoTargetAllowed();
+    virtual bool IsEnemyFlagMatch(s64 a0, btlActionHeroRef *a1);
+    virtual s64 GetDeadAction(btlBossLast1DeadPackage *package, btlBossLast1DeadAction *action);
+    virtual bool IsCutinAllowed();
+    virtual bool IsFlagUnset(btlActor *a0);
+    virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
+    virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
+    virtual void EmptyStrInitC();
+    virtual void EmptyStrInitD();
+    virtual void EmptyStrInitE();
+    virtual void EmptyStrInitF();
+    virtual s64 IsCutsceneEnabled();
+    virtual void CreateEventCutscene(btlBossCutsceneParam *pParam);
+    virtual void HoldUpResult(btl::Package *a0, u32 a1);
+    virtual void Crossfade(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    virtual void GetCameraCollision(btl::Cylinder *a0, btl::Package *a1, btl::Unit const*a2);
+    virtual s64 ConvertCameraInvisibleFlags(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u32 a2);
+    virtual s64 UpdateLocation(gfw::Point3 *a0, gfw::Vec3 *a1, btl::Package *a2, btl::Unit *a3, f32 a4);
+    virtual void IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    virtual s64 IsFormationFree(btl::Package *a0);
+    virtual void GetFormationData(btl::FormationData &a0, btl::Package *a1, s16 a2, u16 a3);
+    virtual s64 GetCollisionType(btl::Package *a0, btl::Action *a1, s32 a2);
+    virtual s64 AffectSkillEfficacy(btl::Package *a1, gfw::SmartPointer<btl::Action> a2, datSkillEfficacy const*a3, u32 a4);
+    virtual f64 IsVictory(btl::Package *a0);
+    virtual s64 IsResult(btl::Package *a0);
+    virtual s64 PlayInfoSupport_Command(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    virtual s32 GetEnemyId(btlBossBANKPackageState *a0);
+    virtual s64 GetResultFlag();
+    virtual s64 IsEnd();
+    virtual s64 Arg0SetValue(s32 a0);
+    virtual s64 Arg0GetValue();
+    virtual s64 StubFalseB();
+    virtual s64 StubFalseC();
+    virtual s64 StubVoidA();
+    virtual s64 StubFalseD();
+    virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
+    virtual s64 SetMode(s64 a0);
+    virtual s64 SetSubMode(s64 a0);
+    virtual s32 Summon(btl::Package *pPackage, btl::AI *pAI);
+};
+}
+SIZE_ASSERT(btl::Boss, 40);
+OFFSET_ASSERT(btl::Boss, m_spSequenceAnimation, 8);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x20.
+struct TalkNodeInvoke
+{
+    u8 m_pNext[16]; ///< 0x0
+    s64 m_pUnk10; ///< 0x10
+    btlTalkNodeEntry *m_pUnk18; ///< 0x18
+};
+}
+SIZE_ASSERT(btl::TalkNodeInvoke, 32);
+OFFSET_ASSERT(btl::TalkNodeInvoke, m_pNext, 0);
+OFFSET_ASSERT(btl::TalkNodeInvoke, m_pUnk10, 16);
+OFFSET_ASSERT(btl::TalkNodeInvoke, m_pUnk18, 24);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x20.
+struct TalkNodeTarget
+{
+    u8 m_pNext[8]; ///< 0x0
+    s64 m_pData; ///< 0x8
+    s64 m_pUnk10; ///< 0x10
+    s64 m_pUnk18; ///< 0x18
+};
+}
+SIZE_ASSERT(btl::TalkNodeTarget, 32);
+OFFSET_ASSERT(btl::TalkNodeTarget, m_pNext, 0);
+OFFSET_ASSERT(btl::TalkNodeTarget, m_pData, 8);
+OFFSET_ASSERT(btl::TalkNodeTarget, m_pUnk10, 16);
+OFFSET_ASSERT(btl::TalkNodeTarget, m_pUnk18, 24);
+#endif
+
+/// Size 0x278.
+typedef struct btlActorFlags_tag
+{
+    u8 body[628]; ///< 0x0
+    s32 flags; ///< 0x274
+} btlActorFlags;
+SIZE_ASSERT(btlActorFlags, 632);
+OFFSET_ASSERT(btlActorFlags, body, 0);
+OFFSET_ASSERT(btlActorFlags, flags, 628);
+
+/// Size 0x278.
+typedef struct btlActor_tag
+{
+    u8 body[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 flags; ///< 0x270
+} btlActor;
+SIZE_ASSERT(btlActor, 632);
+OFFSET_ASSERT(btlActor, body, 0);
+OFFSET_ASSERT(btlActor, flags, 624);
+
+/// Size 0x280.
+typedef struct btlBossEncountSet_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 flags; ///< 0x27C
+} btlBossEncountSet;
+SIZE_ASSERT(btlBossEncountSet, 640);
+OFFSET_ASSERT(btlBossEncountSet, unk0, 0);
+OFFSET_ASSERT(btlBossEncountSet, flags, 636);
+
+/// Size 0x30.
+typedef struct btlBossFormationPos_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s32 posX; ///< 0x28
+    s32 posY; ///< 0x2C
+} btlBossFormationPos;
+SIZE_ASSERT(btlBossFormationPos, 48);
+OFFSET_ASSERT(btlBossFormationPos, unk0, 0);
+OFFSET_ASSERT(btlBossFormationPos, posX, 40);
+OFFSET_ASSERT(btlBossFormationPos, posY, 44);
+
+/// Size 0x20.
+typedef struct btlBossOrderListVtbl_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 allocNode; ///< 0x10
+    s64 freeNode; ///< 0x18
+} btlBossOrderListVtbl;
+SIZE_ASSERT(btlBossOrderListVtbl, 32);
+OFFSET_ASSERT(btlBossOrderListVtbl, unk0, 0);
+OFFSET_ASSERT(btlBossOrderListVtbl, allocNode, 16);
+OFFSET_ASSERT(btlBossOrderListVtbl, freeNode, 24);
+
+/// Size 0x28.
+typedef struct btlBossProsecutorActionList_tag
+{
+    u8 pNext[32]; ///< 0x0
+    btlBossProsecutorListLink *pPrev; ///< 0x20
+} btlBossProsecutorActionList;
+SIZE_ASSERT(btlBossProsecutorActionList, 40);
+OFFSET_ASSERT(btlBossProsecutorActionList, pNext, 0);
+OFFSET_ASSERT(btlBossProsecutorActionList, pPrev, 32);
+
+/// Size 0x280.
+typedef struct btlBossProsecutorCutsceneSource_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossProsecutorActionList *pActionList; ///< 0x130
+    u8 unk138[324]; ///< 0x138
+    s32 encountId; ///< 0x27C
+} btlBossProsecutorCutsceneSource;
+SIZE_ASSERT(btlBossProsecutorCutsceneSource, 640);
+OFFSET_ASSERT(btlBossProsecutorCutsceneSource, unk0, 0);
+OFFSET_ASSERT(btlBossProsecutorCutsceneSource, pActionList, 304);
+OFFSET_ASSERT(btlBossProsecutorCutsceneSource, unk138, 312);
+OFFSET_ASSERT(btlBossProsecutorCutsceneSource, encountId, 636);
+
+/// Size 0x280.
+typedef struct btlBossProsecutorEncountTable_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 encountId; ///< 0x27C
+} btlBossProsecutorEncountTable;
+SIZE_ASSERT(btlBossProsecutorEncountTable, 640);
+OFFSET_ASSERT(btlBossProsecutorEncountTable, unk0, 0);
+OFFSET_ASSERT(btlBossProsecutorEncountTable, encountId, 636);
+
+/// Size 0x10.
+typedef struct btlBossProsecutorListLink_tag
+{
+    u8 pNext[8]; ///< 0x0
+    s64 pPrev; ///< 0x8
+} btlBossProsecutorListLink;
+SIZE_ASSERT(btlBossProsecutorListLink, 16);
+OFFSET_ASSERT(btlBossProsecutorListLink, pNext, 0);
+OFFSET_ASSERT(btlBossProsecutorListLink, pPrev, 8);
+
+/// Size 0x278.
+typedef struct btlBossReadyState_tag
+{
+    u8 unk0[628]; ///< 0x0
+    s32 stateFlags; ///< 0x274
+} btlBossReadyState;
+SIZE_ASSERT(btlBossReadyState, 632);
+OFFSET_ASSERT(btlBossReadyState, unk0, 0);
+OFFSET_ASSERT(btlBossReadyState, stateFlags, 628);
+
+/// Size 0x18.
+typedef struct btlBossUnitListNode_tag
+{
+    u8 pNext[16]; ///< 0x0
+    s64 pUnit; ///< 0x10
+} btlBossUnitListNode;
+SIZE_ASSERT(btlBossUnitListNode, 24);
+OFFSET_ASSERT(btlBossUnitListNode, pNext, 0);
+OFFSET_ASSERT(btlBossUnitListNode, pUnit, 16);
+
+/// Size 0x20.
+typedef struct btlBossUnitList_tag
+{
+    btlBossOrderListVtbl *pVtbl; ///< 0x0
+    btlBossUnitListNode *pHead; ///< 0x8
+    s64 pTail; ///< 0x10
+    s32 count; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+} btlBossUnitList;
+SIZE_ASSERT(btlBossUnitList, 32);
+OFFSET_ASSERT(btlBossUnitList, pVtbl, 0);
+OFFSET_ASSERT(btlBossUnitList, pHead, 8);
+OFFSET_ASSERT(btlBossUnitList, pTail, 16);
+OFFSET_ASSERT(btlBossUnitList, count, 24);
+
+/// Size 0x280.
+typedef struct btlResidentDataBossParam_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 bossId; ///< 0x27C
+} btlResidentDataBossParam;
+SIZE_ASSERT(btlResidentDataBossParam, 640);
+OFFSET_ASSERT(btlResidentDataBossParam, unk0, 0);
+OFFSET_ASSERT(btlResidentDataBossParam, bossId, 636);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlTalkNodeEntry
+{
+public:
+    virtual ~btlTalkNodeEntry();
+};
+SIZE_ASSERT(btlTalkNodeEntry, 8);
+#endif
+
+/// Size 0xC0.
+typedef struct btlVirtualCallObjectBody_tag
+{
+    u8 unk0[184]; ///< 0x0
+    s64 pFunc; ///< 0xB8
+} btlVirtualCallObjectBody;
+SIZE_ASSERT(btlVirtualCallObjectBody, 192);
+OFFSET_ASSERT(btlVirtualCallObjectBody, unk0, 0);
+OFFSET_ASSERT(btlVirtualCallObjectBody, pFunc, 184);
+
+/// Size 0x8.
+typedef struct btlVirtualCallObject_tag
+{
+    btlVirtualCallObjectBody *pVtbl; ///< 0x0
+} btlVirtualCallObject;
+SIZE_ASSERT(btlVirtualCallObject, 8);
+OFFSET_ASSERT(btlVirtualCallObject, pVtbl, 0);
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0x8.
+union PYRAMID_58_u
+{
+    u8 b[8]; ///< 0x0
+    s16 h[4]; ///< 0x0
+    s32 w[2]; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::boss::PYRAMID_58_u, 8);
+OFFSET_ASSERT(btl::boss::PYRAMID_58_u, b, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_58_u, h, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_58_u, w, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0x20.
+union PYRAMID_60_u
+{
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::boss::PYRAMID_60_u, 32);
+OFFSET_ASSERT(btl::boss::PYRAMID_60_u, b, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_60_u, q, 0);
+#endif
+
+/// Size 0x10.
+struct _VmathVector3
+{
+    u8 vec128[16]; ///< 0x0
+};
+SIZE_ASSERT(_VmathVector3, 16);
+OFFSET_ASSERT(_VmathVector3, vec128, 0);
+
+#ifdef __cplusplus
+namespace gfw { 
+/// Size 0x10.
+struct Vec3
+{
+    _VmathVector3 m_Vec; ///< 0x0
+};
+}
+SIZE_ASSERT(gfw::Vec3, 16);
+OFFSET_ASSERT(gfw::Vec3, m_Vec, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0x10.
+union PYRAMID_90_u
+{
+    u8 b[16]; ///< 0x0
+    s16 h[8]; ///< 0x0
+    s32 w[4]; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::boss::PYRAMID_90_u, 16);
+OFFSET_ASSERT(btl::boss::PYRAMID_90_u, b, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_90_u, h, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_90_u, w, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0xB0.
+class PYRAMID : public btl::Boss
+{
+public:
+    s32 m_CommandPanelLayer; ///< 0x28
+    s32 m_StartRound; ///< 0x2C
+    u8 unk30[8]; ///< 0x30
+    s64 m_spRefHolder; ///< 0x38
+    s64 m_pLinkTail; ///< 0x40
+    btl::boss::PYRAMID_48_t *m_pEntry; ///< 0x48
+    s64 m_pPyramid; ///< 0x50
+    btl::boss::PYRAMID_58_u m_Packed; ///< 0x58
+    btl::boss::PYRAMID_60_u m_spFloatingPath; ///< 0x60
+    gfw::Vec3 m_FloatingPathOffset; ///< 0x80
+    btl::boss::PYRAMID_90_u m_Actor; ///< 0x90
+    gfdTask *m_pCutInTask; ///< 0xA0
+    u8 m_IsStarted; ///< 0xA8
+    u8 unka9[3]; ///< 0xA9
+    s32 m_State; ///< 0xAC
+
+    virtual ~PYRAMID();
+    virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual btl::CameraController *ResetPackage(btl::Package *a0);
+    virtual s64 UpdateUnit(btlBoss_PYRAMIDPackageUnit *a0, s64 a1);
+    virtual bool GetBossFlag();
+    virtual s64 Clear();
+    virtual bool IsCutinAllowed();
+    virtual bool IsFlagUnset(btlActor *a0);
+    virtual void Initialize(btl::Package *a0);
+    virtual s64 Load(btl::Package *a0);
+    virtual s64 IsReady() const;
+    u16 *Initialize(btlBoss_PYRAMIDPackageInit *a0);
+    virtual void Finalize(btl::Package *a0);
+    void PhaseBeginning(btlBossPYRAMIDPackagePhase *a0);
+    s64 SortOrder(s64 a0, s64 a1);
+    s64 ActionAIStart(btl::Package *a0, btlBossPYRAMIDPhaseUpdateWork *a1);
+    void Update(btl::Package *a0, s64 a1);
+    void AdjustEfficacy(s64 a0, s64 a1, btlBossPYRAMIDSelectWork *a2);
+    virtual s64 ActionDispatch(btl::Package *a0, btl::Action *a1);
+    virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
+    s64 ActionStandby();
+    btl::CameraController *HoldUpResult(btl::Package *a0);
+    virtual s64 IsOccurrenceHoldUp(btl::Package *a0, gfw::SmartPointer<btl::AI> a1);
+    virtual s64 IsMiss(btl::Package *a0, btl::Action *a1);
+    bool IsExtensionCheckHoldUp(s64 a0, btlBossPYRAMIDPhaseStartWork *a1);
+    virtual s64 IsRecoveryDown(btl::Package *a0, btl::Action *a1);
+    bool IsRecoveryDown(btl::Package *pPackage, btlBossPYRAMIDConditionWork *a1);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
+    s64 SkillLookEmploy();
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    s64 ActionFinish(s64 pkg, btlBossPYRAMIDActionWork *arg);
+    virtual s64 ActionEndTurn(btl::Package *a0, btl::Action *a1);
+    s64 TryActionEndTurn(btlBossPYRAMIDPackageTimer *a0, btlBossPYRAMIDTimerWork *a1);
+    s64 GetEnemyScale(btlBossPYRAMIDPackagePos *out, btlBossPYRAMIDPosWork *work);
+    bool SkillLookTarget(s64 a0, btlBossPYRAMIDTargetWork *a1);
+    bool IsPersonaPreparationAppearance(btl::Package *a0, btlBoss_PYRAMIDUnitArg *a1);
+    bool IsLookingTargetOnCommandview(btl::Package *pPackage, gfw::SmartPointer_btl::Action_ action);
+    virtual s64 UpdateLocation(gfw::Point3 *a0, gfw::Vec3 *a1, btl::Package *a2, btl::Unit *a3, f32 a4);
+    virtual void IsAttackMovable(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
+    s64 GetHelperPosition(btlBossPYRAMIDPoint *a0, btlBossPyramidUnitRequest *a1);
+    bool IsPlayerUnitPair();
+    s64 PlayInfoSupportCommand(btlBossPyramidCommandUnit *a0);
+    void CreateCutscene(btlBossPYRAMIDCutscene *a0);
+    void HoldUpResult(btl::Package *a0, gfw::Point3 *a1);
+    void Crossfade(btl::Package *a0);
+    s64 ApplyStage();
+    s64 GetCollisionType();
+};
+} }
+SIZE_ASSERT(btl::boss::PYRAMID, 176);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_CommandPanelLayer, 40);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_StartRound, 44);
+OFFSET_ASSERT(btl::boss::PYRAMID, unk30, 48);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_spRefHolder, 56);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_pLinkTail, 64);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_pEntry, 72);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_pPyramid, 80);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_Packed, 88);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_spFloatingPath, 96);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_FloatingPathOffset, 128);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_Actor, 144);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_pCutInTask, 160);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_IsStarted, 168);
+OFFSET_ASSERT(btl::boss::PYRAMID, unka9, 169);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_State, 172);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0x10.
+struct PYRAMID_48_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 m_Value; ///< 0x8
+};
+} }
+SIZE_ASSERT(btl::boss::PYRAMID_48_t, 16);
+OFFSET_ASSERT(btl::boss::PYRAMID_48_t, unk0, 0);
+OFFSET_ASSERT(btl::boss::PYRAMID_48_t, m_Value, 8);
+#endif
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDActionLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossPYRAMIDActionLink;
+SIZE_ASSERT(btlBossPYRAMIDActionLink, 16);
+OFFSET_ASSERT(btlBossPYRAMIDActionLink, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDActionLink, pLink, 8);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDActionListNode_tag
+{
+    u8 unit[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDActionListNode;
+SIZE_ASSERT(btlBossPYRAMIDActionListNode, 16);
+OFFSET_ASSERT(btlBossPYRAMIDActionListNode, unit, 0);
+OFFSET_ASSERT(btlBossPYRAMIDActionListNode, pNext, 8);
+
+/// Size 0x28.
+typedef struct btlBossPYRAMIDActionList_tag
+{
+    u8 pNext[32]; ///< 0x0
+    btlBossPYRAMIDActionListNode *pLink; ///< 0x20
+} btlBossPYRAMIDActionList;
+SIZE_ASSERT(btlBossPYRAMIDActionList, 40);
+OFFSET_ASSERT(btlBossPYRAMIDActionList, pNext, 0);
+OFFSET_ASSERT(btlBossPYRAMIDActionList, pLink, 32);
+
+#ifdef __cplusplus
+/// Size 0x10.
+class btlBossPYRAMIDActionParam_tag
+{
+public:
+    s64 pFlags; ///< 0x8
+
+    virtual ~btlBossPYRAMIDActionParam_tag();
+};
+SIZE_ASSERT(btlBossPYRAMIDActionParam, 16);
+OFFSET_ASSERT(btlBossPYRAMIDActionParam, pFlags, 8);
+#endif
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDActionTarget_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossPYRAMIDActionTarget;
+SIZE_ASSERT(btlBossPYRAMIDActionTarget, 16);
+OFFSET_ASSERT(btlBossPYRAMIDActionTarget, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDActionTarget, pLink, 8);
+
+/// Size 0x60.
+typedef struct btlBossPYRAMIDActionWork_tag
+{
+    u8 unk0[40]; ///< 0x0
+    btlBossPYRAMIDActionTarget *pTarget; ///< 0x28
+#ifdef __cplusplus
+    btlBossPYRAMIDActionParam *pParam; ///< 0x30
+#else
+    void *pParam; ///< 0x30
+#endif
+    u8 unk38[24]; ///< 0x38
+    btlBossPYRAMIDActionLink *pLink; ///< 0x50
+    s64 pEntry; ///< 0x58
+} btlBossPYRAMIDActionWork;
+SIZE_ASSERT(btlBossPYRAMIDActionWork, 96);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, pTarget, 40);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, pParam, 48);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, unk38, 56);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, pLink, 80);
+OFFSET_ASSERT(btlBossPYRAMIDActionWork, pEntry, 88);
+
+/// Size 0x30.
+typedef struct btlBossPYRAMIDConditionList_tag
+{
+    btlBossPYRAMIDRefLinkNode *pRefLink; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlBossPYRAMIDConditionNode *pNode; ///< 0x28
+} btlBossPYRAMIDConditionList;
+SIZE_ASSERT(btlBossPYRAMIDConditionList, 48);
+OFFSET_ASSERT(btlBossPYRAMIDConditionList, pRefLink, 0);
+OFFSET_ASSERT(btlBossPYRAMIDConditionList, unk8, 8);
+OFFSET_ASSERT(btlBossPYRAMIDConditionList, pNode, 40);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDConditionNode_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossPYRAMIDConditionNode;
+SIZE_ASSERT(btlBossPYRAMIDConditionNode, 16);
+OFFSET_ASSERT(btlBossPYRAMIDConditionNode, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDConditionNode, pLink, 8);
+
+/// Size 0x20.
+typedef struct btlBossPYRAMIDConditionWork_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlBossPYRAMIDConditionList *pList; ///< 0x18
+} btlBossPYRAMIDConditionWork;
+SIZE_ASSERT(btlBossPYRAMIDConditionWork, 32);
+OFFSET_ASSERT(btlBossPYRAMIDConditionWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDConditionWork, pList, 24);
+
+/// Size 0x138.
+typedef struct btlBossPYRAMIDCutscene_tag
+{
+    u8 package[304]; ///< 0x0
+    btlBossPYRAMIDActionList *pActionList; ///< 0x130
+} btlBossPYRAMIDCutscene;
+SIZE_ASSERT(btlBossPYRAMIDCutscene, 312);
+OFFSET_ASSERT(btlBossPYRAMIDCutscene, package, 0);
+OFFSET_ASSERT(btlBossPYRAMIDCutscene, pActionList, 304);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDPackageEntryData_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossPYRAMIDPackageEntryData;
+SIZE_ASSERT(btlBossPYRAMIDPackageEntryData, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPackageEntryData, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageEntryData, unk8, 8);
+
+/// Size 0x28.
+typedef struct btlBossPYRAMIDPackageEntry_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlBossPYRAMIDPackageEntryData *unk20; ///< 0x20
+} btlBossPYRAMIDPackageEntry;
+SIZE_ASSERT(btlBossPYRAMIDPackageEntry, 40);
+OFFSET_ASSERT(btlBossPYRAMIDPackageEntry, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageEntry, unk20, 32);
+
+/// Size 0x288.
+typedef struct btlBossPYRAMIDPackageInit_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pRefLink; ///< 0x18
+    s64 pScene; ///< 0x20
+    u8 unk28[580]; ///< 0x28
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    s16 initFlags; ///< 0x278
+    u8 unk27a_[2]; ///< 0x27A
+    s16 flags; ///< 0x27C
+    u8 unk27a[2]; ///< 0x27E
+    s32 unk27c; ///< 0x280
+    u8 pad_284[4]; ///< 0x284
+} btlBossPYRAMIDPackageInit;
+SIZE_ASSERT(btlBossPYRAMIDPackageInit, 648);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, pRefLink, 24);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, pScene, 32);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk28, 40);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk26c, 624);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, initFlags, 632);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27a_, 634);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, flags, 636);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27a, 638);
+OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27c, 640);
+
+/// Size 0x138.
+typedef struct btlBossPYRAMIDPackagePhase_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossPYRAMIDPackageEntry *pEntry; ///< 0x130
+} btlBossPYRAMIDPackagePhase;
+SIZE_ASSERT(btlBossPYRAMIDPackagePhase, 312);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePhase, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePhase, pEntry, 304);
+
+/// Size 0x28.
+typedef struct btlBossPYRAMIDPackagePos_tag
+{
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 sizeX; ///< 0x20
+    f32 sizeY; ///< 0x24
+} btlBossPYRAMIDPackagePos;
+SIZE_ASSERT(btlBossPYRAMIDPackagePos, 40);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, posX, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, posY, 20);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, posZ, 24);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, unk1c, 28);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, sizeX, 32);
+OFFSET_ASSERT(btlBossPYRAMIDPackagePos, sizeY, 36);
+
+/// Size 0x280.
+typedef struct btlBossPYRAMIDPackageSort_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 state; ///< 0x27C
+} btlBossPYRAMIDPackageSort;
+SIZE_ASSERT(btlBossPYRAMIDPackageSort, 640);
+OFFSET_ASSERT(btlBossPYRAMIDPackageSort, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageSort, state, 636);
+
+/// Size 0x278.
+typedef struct btlBossPYRAMIDPackageTimer_tag
+{
+    u8 unk0[628]; ///< 0x0
+    s32 flags; ///< 0x274
+} btlBossPYRAMIDPackageTimer;
+SIZE_ASSERT(btlBossPYRAMIDPackageTimer, 632);
+OFFSET_ASSERT(btlBossPYRAMIDPackageTimer, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageTimer, flags, 628);
+
+/// Size 0xE8.
+typedef struct btlBossPYRAMIDPackageUnit_tag
+{
+    u8 unk0[216]; ///< 0x0
+    s64 pRefLink; ///< 0xD8
+    s64 pCameraCtrl; ///< 0xE0
+} btlBossPYRAMIDPackageUnit;
+SIZE_ASSERT(btlBossPYRAMIDPackageUnit, 232);
+OFFSET_ASSERT(btlBossPYRAMIDPackageUnit, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPackageUnit, pRefLink, 216);
+OFFSET_ASSERT(btlBossPYRAMIDPackageUnit, pCameraCtrl, 224);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDPhaseParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossPYRAMIDPhaseParam;
+SIZE_ASSERT(btlBossPYRAMIDPhaseParam, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseParam, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseParam, unk8, 8);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDPhaseStartLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDPhaseStartLink;
+SIZE_ASSERT(btlBossPYRAMIDPhaseStartLink, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseStartLink, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseStartLink, pNext, 8);
+
+/// Size 0x60.
+typedef struct btlBossPYRAMIDPhaseStartWork_tag
+{
+    u8 unk0[80]; ///< 0x0
+    btlBossPYRAMIDPhaseStartLink *pStartLink; ///< 0x50
+    s64 pParam; ///< 0x58
+} btlBossPYRAMIDPhaseStartWork;
+SIZE_ASSERT(btlBossPYRAMIDPhaseStartWork, 96);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseStartWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseStartWork, pStartLink, 80);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseStartWork, pParam, 88);
+
+/// Size 0x80.
+typedef struct btlBossPYRAMIDPhaseUpdateWork_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s64 pUpdateChain; ///< 0x28
+    btlBossPYRAMIDPhaseParam *pPhaseParam; ///< 0x30
+    u8 unk38[24]; ///< 0x38
+    s64 pUpdateNode; ///< 0x50
+    s64 pUpdateTemp; ///< 0x58
+    u8 unk60[16]; ///< 0x60
+    s64 pUpdateLink; ///< 0x70
+    s64 pEfficacy; ///< 0x78
+} btlBossPYRAMIDPhaseUpdateWork;
+SIZE_ASSERT(btlBossPYRAMIDPhaseUpdateWork, 128);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pUpdateChain, 40);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pPhaseParam, 48);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, unk38, 56);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pUpdateNode, 80);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pUpdateTemp, 88);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, unk60, 96);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pUpdateLink, 112);
+OFFSET_ASSERT(btlBossPYRAMIDPhaseUpdateWork, pEfficacy, 120);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDPoint_tag
+{
+    s64 x; ///< 0x0
+    s32 z; ///< 0x8
+    u8 pad_c[4]; ///< 0xC
+} btlBossPYRAMIDPoint;
+SIZE_ASSERT(btlBossPYRAMIDPoint, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPoint, x, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPoint, z, 8);
+
+/// Size 0x158.
+typedef struct btlBossPYRAMIDPosData_tag
+{
+    u8 unk0[336]; ///< 0x0
+    s64 unk150; ///< 0x150
+} btlBossPYRAMIDPosData;
+SIZE_ASSERT(btlBossPYRAMIDPosData, 344);
+OFFSET_ASSERT(btlBossPYRAMIDPosData, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPosData, unk150, 336);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDPosEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDPosEntry;
+SIZE_ASSERT(btlBossPYRAMIDPosEntry, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPosEntry, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPosEntry, pNext, 8);
+
+/// Size 0xB8.
+typedef struct btlBossPYRAMIDPosWork_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossPYRAMIDPosEntry *pPosEntry; ///< 0x28
+    btlBossPYRAMIDPosData *pPosList; ///< 0x30
+    u8 unk38[120]; ///< 0x38
+    s32 posMode; ///< 0xB0
+    u8 pad_b4[4]; ///< 0xB4
+} btlBossPYRAMIDPosWork;
+SIZE_ASSERT(btlBossPYRAMIDPosWork, 184);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, pUnit, 8);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, unk10, 16);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, pPosEntry, 40);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, pPosList, 48);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, unk38, 56);
+OFFSET_ASSERT(btlBossPYRAMIDPosWork, posMode, 176);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDRefLinkNode_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDRefLinkNode;
+SIZE_ASSERT(btlBossPYRAMIDRefLinkNode, 16);
+OFFSET_ASSERT(btlBossPYRAMIDRefLinkNode, pVtbl, 0);
+OFFSET_ASSERT(btlBossPYRAMIDRefLinkNode, pNext, 8);
+
+/// Size 0x60.
+typedef struct btlBossPYRAMIDSelectWork_tag
+{
+    u8 unk0[80]; ///< 0x0
+    s64 pRefLink; ///< 0x50
+    s64 pPhaseEntry; ///< 0x58
+} btlBossPYRAMIDSelectWork;
+SIZE_ASSERT(btlBossPYRAMIDSelectWork, 96);
+OFFSET_ASSERT(btlBossPYRAMIDSelectWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDSelectWork, pRefLink, 80);
+OFFSET_ASSERT(btlBossPYRAMIDSelectWork, pPhaseEntry, 88);
+
+/// Size 0x20.
+typedef struct btlBossPYRAMIDSkillExtEntry_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pListLink; ///< 0x10
+    s64 pEffect; ///< 0x18
+} btlBossPYRAMIDSkillExtEntry;
+SIZE_ASSERT(btlBossPYRAMIDSkillExtEntry, 32);
+OFFSET_ASSERT(btlBossPYRAMIDSkillExtEntry, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDSkillExtEntry, pListLink, 16);
+OFFSET_ASSERT(btlBossPYRAMIDSkillExtEntry, pEffect, 24);
+
+/// Size 0x20.
+typedef struct btlBossPYRAMIDSkillExtension_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pPhaseEntry; ///< 0x18
+} btlBossPYRAMIDSkillExtension;
+SIZE_ASSERT(btlBossPYRAMIDSkillExtension, 32);
+OFFSET_ASSERT(btlBossPYRAMIDSkillExtension, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDSkillExtension, pPhaseEntry, 24);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDTargetEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDTargetEntry;
+SIZE_ASSERT(btlBossPYRAMIDTargetEntry, 16);
+OFFSET_ASSERT(btlBossPYRAMIDTargetEntry, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDTargetEntry, pNext, 8);
+
+#ifdef __cplusplus
+/// Size 0x10.
+class btlBossPYRAMIDTargetParam_tag
+{
+public:
+    s64 pUnit; ///< 0x8
+
+    virtual ~btlBossPYRAMIDTargetParam_tag();
+};
+SIZE_ASSERT(btlBossPYRAMIDTargetParam, 16);
+OFFSET_ASSERT(btlBossPYRAMIDTargetParam, pUnit, 8);
+#endif
+
+/// Size 0x38.
+typedef struct btlBossPYRAMIDTargetWork_tag
+{
+    u8 unk0[40]; ///< 0x0
+    btlBossPYRAMIDTargetEntry *pEntry; ///< 0x28
+#ifdef __cplusplus
+    btlBossPYRAMIDTargetParam *pParam; ///< 0x30
+#else
+    void *pParam; ///< 0x30
+#endif
+} btlBossPYRAMIDTargetWork;
+SIZE_ASSERT(btlBossPYRAMIDTargetWork, 56);
+OFFSET_ASSERT(btlBossPYRAMIDTargetWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDTargetWork, pEntry, 40);
+OFFSET_ASSERT(btlBossPYRAMIDTargetWork, pParam, 48);
+
+/// Size 0x18.
+typedef struct btlBossPYRAMIDTimerWork_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 flags; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 pad_14[4]; ///< 0x14
+} btlBossPYRAMIDTimerWork;
+SIZE_ASSERT(btlBossPYRAMIDTimerWork, 24);
+OFFSET_ASSERT(btlBossPYRAMIDTimerWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDTimerWork, flags, 8);
+OFFSET_ASSERT(btlBossPYRAMIDTimerWork, unk10, 16);
+
+/// Size 0x10.
+typedef struct btlBossPYRAMIDUnitArgLink_tag
+{
+    u8 unit[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossPYRAMIDUnitArgLink;
+SIZE_ASSERT(btlBossPYRAMIDUnitArgLink, 16);
+OFFSET_ASSERT(btlBossPYRAMIDUnitArgLink, unit, 0);
+OFFSET_ASSERT(btlBossPYRAMIDUnitArgLink, pNext, 8);
+
+/// Size 0x20.
+typedef struct btlBossPYRAMIDUnitWork_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pRefLink; ///< 0x10
+    s64 pUnitEntry; ///< 0x18
+} btlBossPYRAMIDUnitWork;
+SIZE_ASSERT(btlBossPYRAMIDUnitWork, 32);
+OFFSET_ASSERT(btlBossPYRAMIDUnitWork, unk0, 0);
+OFFSET_ASSERT(btlBossPYRAMIDUnitWork, pRefLink, 16);
+OFFSET_ASSERT(btlBossPYRAMIDUnitWork, pUnitEntry, 24);
+
+/// Size 0x280.
+typedef struct btlBossPyramidCommandUnit_tag
+{
+    u8 unit[636]; ///< 0x0
+    s32 unitId; ///< 0x27C
+} btlBossPyramidCommandUnit;
+SIZE_ASSERT(btlBossPyramidCommandUnit, 640);
+OFFSET_ASSERT(btlBossPyramidCommandUnit, unit, 0);
+OFFSET_ASSERT(btlBossPyramidCommandUnit, unitId, 636);
+
+/// Size 0x38.
+typedef struct btlBossPyramidUnitRequest_tag
+{
+    u8 unit[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 link[24]; ///< 0x10
+    btlBossPYRAMIDUnitArgLink *pLink; ///< 0x28
+    s64 pActor; ///< 0x30
+} btlBossPyramidUnitRequest;
+SIZE_ASSERT(btlBossPyramidUnitRequest, 56);
+OFFSET_ASSERT(btlBossPyramidUnitRequest, unit, 0);
+OFFSET_ASSERT(btlBossPyramidUnitRequest, pUnit, 8);
+OFFSET_ASSERT(btlBossPyramidUnitRequest, link, 16);
+OFFSET_ASSERT(btlBossPyramidUnitRequest, pLink, 40);
+OFFSET_ASSERT(btlBossPyramidUnitRequest, pActor, 48);
+
+#ifdef __cplusplus
 namespace btl { 
 /// Size 0x1128.
 class AnimState
@@ -6260,7 +7328,7 @@ public:
     u8 m_unk12[6]; ///< 0x12
     gfw::SmartPointer<>m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
-    gfw::SmartPointer<>m_spAI; ///< 0x40
+    gfw::SmartPointer_btl::AI_ m_spAI; ///< 0x40
     gfw::SmartPointer<>m_spAnimation; ///< 0x60
     gfw::SmartPointer<>m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
@@ -7860,26 +8928,6 @@ public:
 } }
 SIZE_ASSERT(btl::animation::Player, 560);
 OFFSET_ASSERT(btl::animation::Player, m_Counters, 504);
-#endif
-
-/// Size 0x10.
-struct _VmathVector3
-{
-    u8 vec128[16]; ///< 0x0
-};
-SIZE_ASSERT(_VmathVector3, 16);
-OFFSET_ASSERT(_VmathVector3, vec128, 0);
-
-#ifdef __cplusplus
-namespace gfw { 
-/// Size 0x10.
-struct Vec3
-{
-    _VmathVector3 m_Vec; ///< 0x0
-};
-}
-SIZE_ASSERT(gfw::Vec3, 16);
-OFFSET_ASSERT(gfw::Vec3, m_Vec, 0);
 #endif
 
 /// Size 0x68.
@@ -14803,6 +15851,118 @@ OFFSET_ASSERT(resrcCamInfoMatrix, m30, 48);
 OFFSET_ASSERT(resrcCamInfoMatrix, m31, 52);
 OFFSET_ASSERT(resrcCamInfoMatrix, m32, 56);
 OFFSET_ASSERT(resrcCamInfoMatrix, m33, 60);
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x28.
+class ScriptCommand
+{
+public:
+    struct stCutScene;
+    struct stCutScene_30_t;
+    /// Size 0x48.
+    struct stCutScene
+    {
+        u8 m_unk0[16]; ///< 0x0
+        s64 m_pHead; ///< 0x10
+        s64 m_pCutscene; ///< 0x18
+        u8 m_unk20[8]; ///< 0x20
+        s64 m_pLink; ///< 0x28
+        s64 m_pListLink; ///< 0x30
+        s64 m_pEffect; ///< 0x38
+        u8 m_unk40[4]; ///< 0x40
+        u8 m_IsActive; ///< 0x44
+        u8 m_unk45[3]; ///< 0x45
+    };
+    /// Size 0x10.
+    struct stCutScene_30_t
+    {
+        u8 unk0[8]; ///< 0x0
+        s64 unk8; ///< 0x8
+    };
+    gfw::ObjectList<>m_objList; ///< 0x8
+
+    virtual ~ScriptCommand();
+    s32 AddList(gfw::SmartPointer<btl::event::Cutscene> pScene);
+    void RemoveList(s32 handle);
+    btl::ScriptCommand::stCutScene *GetList(s32 handle);
+    void CreateCutSceneList(gfw::PointerList<gfw::SmartPointer<btl::Action> > const&a0, gfw::PointerList<gfw::SmartPointer<btl::Action> >*a1, s32 a2);
+};
+}
+SIZE_ASSERT(btl::ScriptCommand, 40);
+OFFSET_ASSERT(btl::ScriptCommand, m_objList, 8);
+SIZE_ASSERT(btl::ScriptCommand::stCutScene, 72);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk0, 0);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pHead, 16);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pCutscene, 24);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk20, 32);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pLink, 40);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pListLink, 48);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pEffect, 56);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk40, 64);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_IsActive, 68);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk45, 69);
+SIZE_ASSERT(btl::ScriptCommand::stCutScene_30_t, 16);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene_30_t, unk0, 0);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene_30_t, unk8, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlCutsceneList
+{
+public:
+    virtual ~btlCutsceneList();
+    virtual s64 NewNode(s64 a0, s64 a3, s64 a4);
+    virtual void FreeNode(void *a0);
+};
+SIZE_ASSERT(btlCutsceneList, 8);
+#endif
+
+/// Size 0x18.
+typedef struct btlResultUpdateContext_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pHead; ///< 0x10
+} btlResultUpdateContext;
+SIZE_ASSERT(btlResultUpdateContext, 24);
+OFFSET_ASSERT(btlResultUpdateContext, unk0, 0);
+OFFSET_ASSERT(btlResultUpdateContext, pHead, 16);
+
+/// Size 0x18.
+typedef struct btlScriptInvokeArg_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pInvoke; ///< 0x10
+} btlScriptInvokeArg;
+SIZE_ASSERT(btlScriptInvokeArg, 24);
+OFFSET_ASSERT(btlScriptInvokeArg, unk0, 0);
+OFFSET_ASSERT(btlScriptInvokeArg, pInvoke, 16);
+
+/// Size 0x20.
+typedef struct btlScriptInvokeList_tag
+{
+    btlScriptInvokeArg *pHead; ///< 0x0
+    s64 pTail; ///< 0x8
+    s64 count; ///< 0x10
+    s32 invokeNum; ///< 0x18
+    u8 pad_1c[4]; ///< 0x1C
+} btlScriptInvokeList;
+SIZE_ASSERT(btlScriptInvokeList, 32);
+OFFSET_ASSERT(btlScriptInvokeList, pHead, 0);
+OFFSET_ASSERT(btlScriptInvokeList, pTail, 8);
+OFFSET_ASSERT(btlScriptInvokeList, count, 16);
+OFFSET_ASSERT(btlScriptInvokeList, invokeNum, 24);
+
+/// Size 0x10.
+typedef struct btlScriptListLink_tag
+{
+    u8 next[8]; ///< 0x0
+    s64 prev; ///< 0x8
+} btlScriptListLink;
+SIZE_ASSERT(btlScriptListLink, 16);
+OFFSET_ASSERT(btlScriptListLink, next, 0);
+OFFSET_ASSERT(btlScriptListLink, prev, 8);
 
 /// Size 0x8.
 union _A100CA3BDB1E4B3DA18370AC920F8D8E

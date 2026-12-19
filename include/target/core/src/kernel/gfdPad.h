@@ -17,6 +17,7 @@ extern void *gfdPadSnapshotPtr HIDDEN;
 extern u16 gfdPadDigitalPress[2] HIDDEN;
 extern scrPadPressSnapshot gfdPadPressSnapshot;
 extern u8 gfdPadSnapshotActive HIDDEN;
+extern u32 gfdPadHoldState HIDDEN;
 #ifdef __cplusplus
 }
 #endif

@@ -2,8 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/btlNodeList.h"
 
 namespace btl { namespace boss { 
@@ -11,14 +10,11 @@ namespace btl { namespace boss {
 class TWIN : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     u8 m_unk28[56]; ///< 0x28
 
     virtual ~TWIN();
     virtual void Initialize(btl::Package *a0);
     virtual bool GetBossFlag();
-    virtual s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction *a0);
-    virtual s64 GetSkillCameraId(s64 a0, btlBossTWINSkillCameraAction *a1);
     virtual s64 GetTotalDamage();
     virtual s64 ResetCompletionFlag();
     void PhaseBeginning(btlBossTWINPhaseBeginningPackage *a0);
@@ -30,6 +26,8 @@ public:
     void ActionFinish(btl::Package *pkg, btlBossTWINUpdateOrder *a1);
     s64 Setup(s64 a0, btlBossTWINActionFlagsAction *a1, u32 a2);
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    s64 IsEnemyActionUnit(btlBossTWINIsEnemyTargetAction *a0);
+    s64 GetSkillCameraId(s64 a0, btlBossTWINSkillCameraAction *a1);
     void Update(s64 a0, s64 a1, btlBossTWINEfficacyAction *a2, btlBossTWINEfficacyList *a3, s32 a4);
     s64 PlayInfoSupportCommand(btlBossTWINInfoSupportPackage *a0, btlBossTWINInfoSupportAction *a1);
     void CreateCutscene(btlBossTWINCutscenePackage *a0);
@@ -37,7 +35,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::TWIN, 96);
-OFFSET_ASSERT(btl::boss::TWIN, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::TWIN, m_unk28, 40);
 
 /// Size 0x10.

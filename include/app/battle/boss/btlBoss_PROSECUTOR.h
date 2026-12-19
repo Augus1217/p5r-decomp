@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 
 namespace btl { 
@@ -33,7 +31,6 @@ namespace btl { namespace boss {
 class PROSECUTOR : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     u8 unk28[16]; ///< 0x28
     s64 m_spTarget; ///< 0x38
     s64 m_pResetUnit; ///< 0x40
@@ -70,7 +67,6 @@ public:
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual bool GetBossFlag();
-    virtual void UpdateTrackedPackages(s64 package, btlBossProsecutorOnDamageWork *work);
     virtual s64 SetRate(btlBossProsecutorRateCtx *a0, f32 a1);
     virtual void Order(btl::Package *pkg, btl::Action *pAction);
     virtual void CalcEfficacy(btl::CalcEfficacyResult *pResult, btl::Package *pkg, btl::Action *pAction);
@@ -93,6 +89,7 @@ public:
     virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
     s64 UnitUpdateControl();
     void Update(s64 a0, s64 a1, s64 a2, s64 a3, s32 a4);
+    void UpdateTrackedPackages(s64 package, btlBossProsecutorOnDamageWork *work);
     s64 PlayInfoSupportCommand(btl::Package *a0, btlBossProsecutorResetWork *a1);
     void CreateCutscene(btlBossProsecutorOnDead *package);
     s64 GetEnemyId(btlBossProsecutorEventUnit *a0);
@@ -101,7 +98,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::PROSECUTOR, 128);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, unk28, 40);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spTarget, 56);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pResetUnit, 64);

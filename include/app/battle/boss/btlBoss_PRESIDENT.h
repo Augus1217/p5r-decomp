@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
@@ -40,7 +38,6 @@ namespace btl { namespace boss {
 class PRESIDENT : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
@@ -58,13 +55,13 @@ public:
     s32 m_State; ///< 0x6C
     u8 m_IsReady; ///< 0x70
     u8 m_unk71[3]; ///< 0x71
-    u8 pad_74[4]; ///< 0x74
+    u8 m_unk74_[4]; ///< 0x74
     s64 m_unk74; ///< 0x78
     u8 m_unk7c[4]; ///< 0x80
+    u8 m_unk84[4]; ///< 0x84
 
     virtual ~PRESIDENT();
     virtual void Initialize(btl::Package *a0);
-    virtual void ResetPhase(btlBossPresidentInitCtx *a0);
     virtual void PhaseUpdate(btl::Package *a0);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -73,6 +70,7 @@ public:
     virtual void Update(btl::Package *a0, f32 a1);
     void ActionPrepare(s64 a0, btlBossPresidentSetupState *a1);
     s64 SortOrder(s64 a0, s64 a1);
+    void ResetPhase(btlBossPresidentInitCtx *a0);
     virtual void PhaseBeginning(btl::Package *a0);
     virtual s64 ActionStandby(btl::Package *a0, btl::Action *a1);
     void ActionAIStart();
@@ -95,7 +93,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::PRESIDENT, 136);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk34, 52);
@@ -113,8 +110,10 @@ OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk6b, 107);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_State, 108);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_IsReady, 112);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk71, 113);
+OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk74_, 116);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk74, 120);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk7c, 128);
+OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk84, 132);
 
 /// Size 0x10.
 typedef struct btlBossPresidentListNode_tag

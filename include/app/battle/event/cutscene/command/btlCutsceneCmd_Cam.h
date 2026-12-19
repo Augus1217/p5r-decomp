@@ -2,50 +2,31 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
 /// Size 0xA0.
-class CutsceneCmd_Cam
+class CutsceneCmd_Cam : public CutsceneCmd_Base
 {
 public:
-    u8 m_BaseState[8]; ///< 0x8
-    s32 m_CmdType; ///< 0x10
-    u8 m_StartTime[16]; ///< 0x14
-    u8 m_Flags; ///< 0x24
-    u8 m_ExtraFlags[59]; ///< 0x25
-    s32 m_EyeX; ///< 0x60
-    s32 m_EyeY; ///< 0x64
-    s32 m_EyeZ; ///< 0x68
+    u8 m_unk50[16]; ///< 0x50
+    f32 m_EyeX; ///< 0x60
+    f32 m_EyeY; ///< 0x64
+    f32 m_EyeZ; ///< 0x68
     u8 m_EyeW[4]; ///< 0x6C
     f32 m_TargetX; ///< 0x70
     f32 m_TargetY; ///< 0x74
     f32 m_TargetZ; ///< 0x78
     u8 m_TargetW[36]; ///< 0x7C
 
-    virtual ~CutsceneCmd_Cam();
-    virtual f32 Read(void **a0, btl::event::CutsceneDataHeader *a1);
-    virtual s64 Load();
-    virtual s64 IsReady();
-    virtual s64 IsCallAlready();
-    virtual void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    virtual s64 AfterRun();
-    virtual s64 CutsceneCmd_Base_Run();
-    virtual s64 Reset();
-    virtual s64 AfterCall();
-    virtual bool IsFinished(f32 a0);
-    virtual s64 ExitFromExternal();
-    virtual char IsEnd(f32 a0);
-    virtual s64 AfterCall_14();
-    virtual void ReadBaseData();
     CutsceneCmd_Cam();
+    ~CutsceneCmd_Cam();
+    f32 Read(void **a0, btl::event::CutsceneDataHeader *a1);
+    void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Cam, 160);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_BaseState, 8);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_CmdType, 16);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_StartTime, 20);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_Flags, 36);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_ExtraFlags, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_unk50, 80);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeX, 96);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeY, 100);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Cam, m_EyeZ, 104);

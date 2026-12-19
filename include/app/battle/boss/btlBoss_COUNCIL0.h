@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
@@ -11,7 +9,6 @@ namespace btl { namespace boss {
 class COUNCIL0 : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s64 m_BaseCountB; ///< 0x28
     s32 m_BasePhase; ///< 0x30
     u8 m_BasePad[4]; ///< 0x34
@@ -77,7 +74,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::COUNCIL0, 240);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseCountB, 40);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePhase, 48);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePad, 52);

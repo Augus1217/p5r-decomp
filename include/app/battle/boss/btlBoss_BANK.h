@@ -2,29 +2,13 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
 #include "app/battle/btlAction_types.h"
 
-#ifdef __cplusplus
-namespace gfw { namespace SmartPointer_btl { 
-/// Size 0x20.
-class CameraSequenceAnimation_ : public gfw::SmartPointerBase
-{
-public:
-    btl::CameraSequenceAnimation *m_p; ///< 0x18
-};
-} }
-SIZE_ASSERT(gfw::SmartPointer_btl::CameraSequenceAnimation_, 32);
-OFFSET_ASSERT(gfw::SmartPointer_btl::CameraSequenceAnimation_, m_p, 24);
-#endif
-
-#ifdef __cplusplus
 namespace btl { namespace boss { 
 /// Size 0xA8.
 class BANK : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     s32 m_CommandPanelLayer; ///< 0x28
     u8 unk2c[12]; ///< 0x2C
     s64 m_spRefHolder; ///< 0x38
@@ -58,8 +42,6 @@ public:
     virtual btl::CameraController *ResetCamera(btl::Package *a0);
     virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
     virtual void UpdateTranslate(btlBoss_BANKNodePackage *a0);
-    virtual void AdjustEfficacy(btlBossBANKPackageSession *a0, s64 a1, btlBossBANKActionTarget *a2);
-    virtual void ActionFinish(btlBossBANKOrderPackage *a0);
     virtual s64 TryActionEndTurn();
     virtual void UnitUpdateControl(btlBossBANKPackageUpdate *a0, btlBossBANKUnitAction *a1, f32 a2);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -73,7 +55,7 @@ public:
     virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2);
     virtual s64 Start(btlBossBANKPackageUnitSetup *a0, s32 a1);
     virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
-    virtual s32 GetEnemyId(btlBossBANKPackageState *a1);
+    virtual s32 GetEnemyId(btlBossBANKPackageState *a0);
     virtual s64 IsEnd();
     virtual s64 SetMode(s64 a0);
     virtual s64 SetSubMode(s64 a0);
@@ -86,6 +68,7 @@ public:
     s64 SortOrder(btlBossBANKSortOrderPackage *a0, btlBossUnitList *a1);
     virtual void PhaseBeginning(btl::Package *a0);
     void PhaseBeginning(btlBossBANKPhaseBeginningPackage *a0);
+    void ActionFinish(btlBossBANKOrderPackage *a0);
     void ActionEndTurn(btlBossBANKActionEndTurnPackage *a0, btlBossBANKEndTurnAction *a1);
     void ActionStandby(btl::Package *a0, btlBossBANKStandbyAction *a1);
     virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
@@ -104,6 +87,7 @@ public:
     s64 GetCameraBounds(btlBossBANKPackageReset *out);
     s64 GetEnemyScale(btlBossBANKPackageParam *out, btlBossBANKParamUnit *unit);
     bool ActionPrepare(s64 a0, btlBossBANKActionTarget *a1);
+    void AdjustEfficacy(btlBossBANKPackageSession *a0, s64 a1, btlBossBANKActionTarget *a2);
     void CreateCutscene(btlBossBANKPackageCheck *a0);
     long double CheckPackage(btl::Package *a0, s64 a1);
     s64 IsSequenceDone(btlBossBANKPackageAction *a0);
@@ -111,7 +95,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::BANK, 168);
-OFFSET_ASSERT(btl::boss::BANK, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::BANK, m_CommandPanelLayer, 40);
 OFFSET_ASSERT(btl::boss::BANK, unk2c, 44);
 OFFSET_ASSERT(btl::boss::BANK, m_spRefHolder, 56);
@@ -139,9 +122,7 @@ OFFSET_ASSERT(btl::boss::BANK, m_pHolder, 136);
 OFFSET_ASSERT(btl::boss::BANK, m_pListNext, 144);
 OFFSET_ASSERT(btl::boss::BANK, m_pBankList, 152);
 OFFSET_ASSERT(btl::boss::BANK, m_pBank, 160);
-#endif
 
-#ifdef __cplusplus
 namespace btl { namespace boss { 
 /// Size 0x10.
 struct BANK_48_t
@@ -153,9 +134,7 @@ struct BANK_48_t
 SIZE_ASSERT(btl::boss::BANK_48_t, 16);
 OFFSET_ASSERT(btl::boss::BANK_48_t, unk0, 0);
 OFFSET_ASSERT(btl::boss::BANK_48_t, m_pNext, 8);
-#endif
 
-#ifdef __cplusplus
 namespace btl { namespace boss { 
 /// Size 0x10.
 struct BANK_98_t
@@ -167,7 +146,6 @@ struct BANK_98_t
 SIZE_ASSERT(btl::boss::BANK_98_t, 16);
 OFFSET_ASSERT(btl::boss::BANK_98_t, unk0, 0);
 OFFSET_ASSERT(btl::boss::BANK_98_t, m_pNext, 8);
-#endif
 
 /// Size 0x9B0.
 typedef struct btlBossBANKActionEndTurnPackage_tag
@@ -181,11 +159,7 @@ typedef struct btlBossBANKActionEndTurnPackage_tag
     u8 unke8[72]; ///< 0xE8
     s64 pUnitList; ///< 0x130
     u8 unk138[584]; ///< 0x138
-#ifdef __cplusplus
     btl::CompensationData compensation; ///< 0x380
-#else
-    u8 compensation[112]; ///< 0x380
-#endif
     u8 unk3f0[1240]; ///< 0x3F0
     s64 pScript; ///< 0x8C8
     u8 unk8d0[208]; ///< 0x8D0
@@ -209,7 +183,6 @@ OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk8d0, 2256);
 OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartNode, 2464);
 OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartLink, 2472);
 
-#ifdef __cplusplus
 /// Size 0x8.
 class btlBossBANKActionList
 {
@@ -219,7 +192,6 @@ public:
     void DeleteNode(btlBossUnitNode *pNode);
 };
 SIZE_ASSERT(btlBossBANKActionList, 8);
-#endif
 
 /// Size 0x10.
 typedef struct btlBossBANKActionNodeLink_tag
@@ -275,7 +247,6 @@ SIZE_ASSERT(btlBossBANKCommandActionArg, 16);
 OFFSET_ASSERT(btlBossBANKCommandActionArg, unk0, 0);
 OFFSET_ASSERT(btlBossBANKCommandActionArg, unk8, 8);
 
-#ifdef __cplusplus
 /// Size 0x30.
 class btlBossBANKCommandActionBody_tag
 {
@@ -288,7 +259,6 @@ public:
 SIZE_ASSERT(btlBossBANKCommandActionBody, 48);
 OFFSET_ASSERT(btlBossBANKCommandActionBody, unk8, 8);
 OFFSET_ASSERT(btlBossBANKCommandActionBody, unk28, 40);
-#endif
 
 /// Size 0x20.
 typedef struct btlBossBANKCommandAction_tag
@@ -296,11 +266,7 @@ typedef struct btlBossBANKCommandAction_tag
     s64 pVtbl; ///< 0x0
     void *pNode; ///< 0x8
     void *pNext; ///< 0x10
-#ifdef __cplusplus
     btlBossBANKCommandActionBody *pBody; ///< 0x18
-#else
-    void *pBody; ///< 0x18
-#endif
 } btlBossBANKCommandAction;
 SIZE_ASSERT(btlBossBANKCommandAction, 32);
 OFFSET_ASSERT(btlBossBANKCommandAction, pVtbl, 0);
@@ -308,7 +274,6 @@ OFFSET_ASSERT(btlBossBANKCommandAction, pNode, 8);
 OFFSET_ASSERT(btlBossBANKCommandAction, pNext, 16);
 OFFSET_ASSERT(btlBossBANKCommandAction, pBody, 24);
 
-#ifdef __cplusplus
 /// Size 0x30.
 class btlBossBANKCommandUnitBody_tag
 {
@@ -321,7 +286,6 @@ public:
 SIZE_ASSERT(btlBossBANKCommandUnitBody, 48);
 OFFSET_ASSERT(btlBossBANKCommandUnitBody, unk8, 8);
 OFFSET_ASSERT(btlBossBANKCommandUnitBody, pNodeList, 40);
-#endif
 
 /// Size 0x20.
 typedef struct btlBossBANKCommandUnit_tag
@@ -329,11 +293,7 @@ typedef struct btlBossBANKCommandUnit_tag
     s64 pVtbl; ///< 0x0
     s64 pNode; ///< 0x8
     void *pNext; ///< 0x10
-#ifdef __cplusplus
     btlBossBANKCommandUnitBody *pBody; ///< 0x18
-#else
-    void *pBody; ///< 0x18
-#endif
 } btlBossBANKCommandUnit;
 SIZE_ASSERT(btlBossBANKCommandUnit, 32);
 OFFSET_ASSERT(btlBossBANKCommandUnit, pVtbl, 0);
@@ -671,7 +631,6 @@ SIZE_ASSERT(btlBossBANKOrderPackage, 312);
 OFFSET_ASSERT(btlBossBANKOrderPackage, unk0, 0);
 OFFSET_ASSERT(btlBossBANKOrderPackage, pEntry, 304);
 
-#ifdef __cplusplus
 /// Size 0x130.
 class btlBossBANKPackage
 {
@@ -752,7 +711,6 @@ OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeHead, 272);
 OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeTail, 280);
 OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeAlloc, 288);
 OFFSET_ASSERT(btlBossBANKPackage, unk128, 296);
-#endif
 
 /// Size 0x28.
 typedef struct btlBossBANKPackageActionBody_tag
@@ -888,7 +846,6 @@ SIZE_ASSERT(btlBossBANKPackageQueryTail, 16);
 OFFSET_ASSERT(btlBossBANKPackageQueryTail, unk0, 0);
 OFFSET_ASSERT(btlBossBANKPackageQueryTail, pLast, 8);
 
-#ifdef __cplusplus
 /// Size 0x118.
 class btlBossBANKPackageQueryUnit_tag
 {
@@ -901,18 +858,13 @@ public:
 SIZE_ASSERT(btlBossBANKPackageQueryUnit, 280);
 OFFSET_ASSERT(btlBossBANKPackageQueryUnit, unk8, 8);
 OFFSET_ASSERT(btlBossBANKPackageQueryUnit, pParams, 272);
-#endif
 
 /// Size 0x340.
 typedef struct btlBossBANKPackageQuery_tag
 {
     u8 unk0[216]; ///< 0x0
     btlBossBANKPackageQueryHead *pHead; ///< 0xD8
-#ifdef __cplusplus
     btlBossBANKPackageQueryUnit *pUnit; ///< 0xE0
-#else
-    void *pUnit; ///< 0xE0
-#endif
     u8 unke8[584]; ///< 0xE8
     btlBossBANKPackageQueryTail *pTail; ///< 0x330
     s64 pGui; ///< 0x338
@@ -1116,7 +1068,6 @@ OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk138, 312);
 OFFSET_ASSERT(btlBossBANKSortOrderPackage, count, 320);
 OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk144, 324);
 
-#ifdef __cplusplus
 /// Size 0x70.
 class btlBossBANKStandbyActionActor_tag
 {
@@ -1135,7 +1086,6 @@ OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk10, 16);
 OFFSET_ASSERT(btlBossBANKStandbyActionActor, pSlot, 40);
 OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk30, 48);
 OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk68, 104);
-#endif
 
 /// Size 0x10.
 typedef struct btlBossBANKStandbyActionUnit_tag
@@ -1152,11 +1102,7 @@ typedef struct btlBossBANKStandbyAction_tag
 {
     u8 unk0[40]; ///< 0x0
     btlBossBANKStandbyActionUnit *pUnit; ///< 0x28
-#ifdef __cplusplus
     btlBossBANKStandbyActionActor *pActor; ///< 0x30
-#else
-    void *pActor; ///< 0x30
-#endif
 } btlBossBANKStandbyAction;
 SIZE_ASSERT(btlBossBANKStandbyAction, 56);
 OFFSET_ASSERT(btlBossBANKStandbyAction, unk0, 0);
@@ -1289,7 +1235,6 @@ SIZE_ASSERT(btlBossBANKTargetActionArg, 16);
 OFFSET_ASSERT(btlBossBANKTargetActionArg, unk0, 0);
 OFFSET_ASSERT(btlBossBANKTargetActionArg, unk8, 8);
 
-#ifdef __cplusplus
 /// Size 0x80.
 class btlBossBANKTargetActionBody_tag
 {
@@ -1310,7 +1255,6 @@ OFFSET_ASSERT(btlBossBANKTargetActionBody, pUnitSlot, 48);
 OFFSET_ASSERT(btlBossBANKTargetActionBody, unk38, 56);
 OFFSET_ASSERT(btlBossBANKTargetActionBody, unk70, 112);
 OFFSET_ASSERT(btlBossBANKTargetActionBody, unk78, 120);
-#endif
 
 /// Size 0x18.
 typedef struct btlBossBANKTargetActionChainNode_tag
@@ -1336,11 +1280,7 @@ typedef struct btlBossBANKTargetAction_tag
     s64 pVtbl; ///< 0x0
     void *pList; ///< 0x8
     btlBossBANKSmartPointerNode *pNext; ///< 0x10
-#ifdef __cplusplus
     btlBossBANKTargetActionBody *pBody; ///< 0x18
-#else
-    void *pBody; ///< 0x18
-#endif
 } btlBossBANKTargetAction;
 SIZE_ASSERT(btlBossBANKTargetAction, 32);
 OFFSET_ASSERT(btlBossBANKTargetAction, pVtbl, 0);
@@ -1358,7 +1298,6 @@ SIZE_ASSERT(btlBossBANKTargetUnitArg, 16);
 OFFSET_ASSERT(btlBossBANKTargetUnitArg, unk0, 0);
 OFFSET_ASSERT(btlBossBANKTargetUnitArg, unk8, 8);
 
-#ifdef __cplusplus
 /// Size 0x30.
 class btlBossBANKTargetUnitBody_tag
 {
@@ -1375,7 +1314,6 @@ OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk8, 8);
 OFFSET_ASSERT(btlBossBANKTargetUnitBody, flags, 16);
 OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk12, 18);
 OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk28, 40);
-#endif
 
 /// Size 0x20.
 typedef struct btlBossBANKTargetUnit_tag
@@ -1383,11 +1321,7 @@ typedef struct btlBossBANKTargetUnit_tag
     s64 pVtbl; ///< 0x0
     s64 pList; ///< 0x8
     btlBossBANKSmartPointerNode *pNext; ///< 0x10
-#ifdef __cplusplus
     btlBossBANKTargetUnitBody *pBody; ///< 0x18
-#else
-    void *pBody; ///< 0x18
-#endif
 } btlBossBANKTargetUnit;
 SIZE_ASSERT(btlBossBANKTargetUnit, 32);
 OFFSET_ASSERT(btlBossBANKTargetUnit, pVtbl, 0);
@@ -1501,7 +1435,6 @@ typedef struct btlBossBANKUpdateActionTargetRef_tag
 SIZE_ASSERT(btlBossBANKUpdateActionTargetRef, 8);
 OFFSET_ASSERT(btlBossBANKUpdateActionTargetRef, unk0, 0);
 
-#ifdef __cplusplus
 /// Size 0x58.
 class btlBossBANKUpdateActionTarget_tag
 {
@@ -1518,18 +1451,13 @@ OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pUnit, 8);
 OFFSET_ASSERT(btlBossBANKUpdateActionTarget, unk10, 16);
 OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pList, 72);
 OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pRef, 80);
-#endif
 
 /// Size 0x60.
 typedef struct btlBossBANKUpdateAction_tag
 {
     u8 unk0[40]; ///< 0x0
     s64 pLink; ///< 0x28
-#ifdef __cplusplus
     btlBossBANKUpdateActionTarget *pTarget; ///< 0x30
-#else
-    void *pTarget; ///< 0x30
-#endif
     u8 unk38[24]; ///< 0x38
     btlBossBANKUpdateActionSkill *pSkill; ///< 0x50
     s64 pParam; ///< 0x58
@@ -1598,41 +1526,17 @@ OFFSET_ASSERT(btlBossUpdateRefHolder, unk10, 16);
 OFFSET_ASSERT(btlBossUpdateRefHolder, pSummonList, 40);
 OFFSET_ASSERT(btlBossUpdateRefHolder, pUnit, 48);
 
-#ifdef __cplusplus
 extern "C" {
-#endif
-#ifdef __cplusplus
 void btlBossBANKPlayCutscene(btlBossBANKObjectView *a0, s32 unknown, gfw::SmartPointer<> *a2, gfw::SmartPointer<> *a3);
-#else
-void btlBossBANKPlayCutscene(btlBossBANKObjectView *a0, s32 unknown, void *a2, void *a3);
-#endif
-#ifdef __cplusplus
 datUnit **btlBossBANKSetupFormation(s32 a0, btl::Package *a1, btlBossBANKCommandAction *a2, btlBossBANKCommandUnit *a3);
-#else
-datUnit **btlBossBANKSetupFormation(s32 a0, void *a1, btlBossBANKCommandAction *a2, btlBossBANKCommandUnit *a3);
-#endif
-#ifdef __cplusplus
 datUnit **btlBossBANKSetupFormationFixed(s32 a0, btl::Package *a1, btlBossBANKTargetAction *a2, btlBossBANKTargetUnit *a3);
-#else
-datUnit **btlBossBANKSetupFormationFixed(s32 a0, void *a1, btlBossBANKTargetAction *a2, btlBossBANKTargetUnit *a3);
-#endif
 u32 *btlBossBANKEndCutscene(btlBossUpdateRefHolder *a0);
-#ifdef __cplusplus
 gfw::PointerList<> *btlBossBANKRemoveCutsceneNode(s64 a0, btlBossUpdatePairRef *a1, s64 a2);
-#else
-void *btlBossBANKRemoveCutsceneNode(s64 a0, btlBossUpdatePairRef *a1, s64 a2);
-#endif
-#ifdef __cplusplus
 u64 *btlSmartPointerAssign(gfw::SmartPointer<> *a0, gfw::SmartPointer<> *a1);
-#else
-u64 *btlSmartPointerAssign(void *a0, void *a1);
-#endif
 extern btlBossBANKFormationPath_t btlBossBANKFormationPath HIDDEN;
 extern u32 btlBossBANKCommandIds[3] HIDDEN;
 extern const char *btlBossBANKCutsceneNames[3] HIDDEN;
 extern const char *btlBossRefHolderVtable HIDDEN;
 extern const char *btlBossBANKVtbl HIDDEN;
 extern const char *btlBossBANKVtblRef HIDDEN;
-#ifdef __cplusplus
 }
-#endif

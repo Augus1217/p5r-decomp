@@ -681,7 +681,7 @@ OFFSET_ASSERT(fldEnvScene, unk1488, 5268);
 extern "C" {
 #endif
 s64 fldEnvCtrlRelease(gfdTask *a0);
-s64 monotoneUpdate(gfdTask *a0, long double a1);
+void monotoneUpdate(gfdTask *task, f32 delta);
 void fldEnvSceneApply(fldEnvScene *a0, char a1, f32 a2);
 s64 fldEnvReqChange(gfdTask *a0, u64 a1, u64 a2, long double a3);
 bool fldEnemyIsEnvSynced(gfdTask *a1);

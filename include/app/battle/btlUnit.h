@@ -229,7 +229,7 @@ public:
     void SetHPGauge(btl::Package *pkg, void *handle);
     long double GetCollisionCenter() const;
     f32 GetCollisionBottomCenter() const;
-    long double GetCollisionHeight() const;
+    f32 GetCollisionHeight() const;
     void GetCollisionOffset() const;
     u64 *GetCollisionBottomOffset() const;
     f32 GetCollisionRadius() const;

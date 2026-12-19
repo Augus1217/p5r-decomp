@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
-#include "app/battle/boss/btlBoss_BANK.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
@@ -64,7 +62,6 @@ namespace btl { namespace boss {
 class TEACHER : public btl::Boss
 {
 public:
-    gfw::SmartPointer_btl::CameraSequenceAnimation_ m_spSequenceAnimation; ///< 0x8
     btl::boss::TEACHER_28_u m_Key; ///< 0x28
     s64 m_pAiNode; ///< 0x40
     btl::boss::TEACHER_48_t *m_pTarget; ///< 0x48
@@ -130,7 +127,6 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::TEACHER, 120);
-OFFSET_ASSERT(btl::boss::TEACHER, m_spSequenceAnimation, 8);
 OFFSET_ASSERT(btl::boss::TEACHER, m_Key, 40);
 OFFSET_ASSERT(btl::boss::TEACHER, m_pAiNode, 64);
 OFFSET_ASSERT(btl::boss::TEACHER, m_pTarget, 72);

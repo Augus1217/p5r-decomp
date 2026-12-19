@@ -2,10 +2,10 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/boss/btlBoss.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { namespace boss { 
-/// Size 0x8.
+/// Size 0x28.
 class EVENT_317 : public btl::Boss
 {
 public:
@@ -23,7 +23,7 @@ public:
     void CreateCutscene(btlBossPackageActions *pkg);
 };
 } }
-SIZE_ASSERT(btl::boss::EVENT_317, 8);
+SIZE_ASSERT(btl::boss::EVENT_317, 40);
 
 /// Size 0x10.
 typedef struct btlBossActionPrepareData_tag

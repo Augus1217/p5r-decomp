@@ -27,7 +27,7 @@ OFFSET_ASSERT(btlActionWork_t, unkb40, 2880);
 class btlUnitList
 {
 public:
-    s64 m_pAllocOps; ///< 0x8
+    fldNodeAllocOps *m_pAllocOps; ///< 0x8
     s8 m_pHead; ///< 0x10
     u8 m_unk11[3]; ///< 0x11
     s32 m_Mode; ///< 0x14

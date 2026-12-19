@@ -212,7 +212,7 @@ public:
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldNotifyWindowRequestClose(fldNotifyWindow *a0);
+s32 fldNotifyWindowRequestClose(fldNotifyWindow *pWindow);
 s32 fldNotifyWindowGetState(fldNotifyWindow *a0);
 s64 fldNotifyWindowSetItems(fldNotifyWindow *a0, u32 *a1);
 ilist_s *itfFontListCreate(u64 a0, u64 a1);

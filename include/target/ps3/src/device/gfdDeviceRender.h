@@ -1499,6 +1499,7 @@ s64 gfdTexturePoolListParse(s64 a1, s64 a2);
 bool gfdMatchWildcard(u8 *a1, u8 *a2);
 extern gfdRenderOutlineParam gfdDeviceRenderBeginOutlineParams HIDDEN;
 extern f32 gfdFogModeScaleTable[3] HIDDEN;
+extern u8 *appResrcSysBase HIDDEN;
 extern gfdCmdBuffer *gfdDeviceRenderCmdBuffer HIDDEN;
 extern gfdResources *gfdDeviceRenderResourceHeap HIDDEN;
 extern gfdDeviceRenderContext *gfdDeviceRenderSetting24 HIDDEN;

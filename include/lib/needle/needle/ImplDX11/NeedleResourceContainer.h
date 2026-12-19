@@ -2158,7 +2158,7 @@ namespace hh { namespace needle { s32 CreateUnorderedAccessView(needleResource *
 namespace hh { namespace needle { s32 CreateRenderSurface(hh::needle::RsdxObject *a1, needleBufferFactory *a2, needleBufferInitData *a3); } }
 namespace hh { namespace needle { s64 CreateConstantBuffer(needleBufferFactory *a1, needleBufferInitData *a2); } }
 namespace hh { namespace needle { s64 LoadVertexShader(needleVertexShaderSource *stream, s32 flags, s64 device); } }
-namespace hh { namespace needle { s64 QuickSortPairs(s64 result, needleOffsetEntry *a1); } }
+namespace hh { namespace needle { void QuickSortPairs(s64 first, needleOffsetEntry *last); } }
 namespace hh { namespace needle { s64 SortFourPairs(needleSortPairFirst *a0, needleSortPairSecond *a1, needleSortPairThird *a2, needleOffsetEntry *a3); } }
 namespace hh { namespace needle { bool InsertionSortPairsLimited(needlePairBlock *a0, char *a1); } }
 namespace hh { namespace needle { s64 CreateVertexShader(s64 a1, needleShaderSource *a2); } }
@@ -2236,6 +2236,7 @@ namespace hh { namespace needle { s64 SortEntriesFour(needleSortEntryFirst *a, n
 namespace hh { namespace needle { bool SortEntriesInsertion(needlePairBlock *a0, char *a1); } }
 namespace hh { namespace needle { u64 *ListInit(needleCommandContext *a0); } }
 namespace hh { namespace needle { void NoopRelease(); } }
+namespace hh { namespace needle { void NoopGetCommandBuffer(void *a0, s64 a1); } }
 namespace hh { namespace needle { void NoopBeginFrame(); } }
 namespace hh { namespace needle { void NoopInit(); } }
 namespace hh { namespace needle { void NoopTerm(s64 a0); } }

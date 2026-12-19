@@ -286,7 +286,7 @@ bool fclCmbMiscCheckPsSkillSuccession(fclCmbSkillInfo *a0);
 s32 fclCmbMiscFindItemByBattleData(s32 battleData);
 char fclCmbMisc_RegisterSkcBook(s16 itemID);
 s16 *fclCmbMiscCreateSkillSuccessionList(fclCmbMiscSkillSuccessionEntry *a1, datPersonaWork *a2, void **a3, s32 a4);
-s64 fclCmbMiscResetResult(s64 a1);
+void fclCmbMiscResetResult(fclCmbMiscEntries *pResult);
 bool fclCmbMiscHasEntries(fclCmbMiscEntries *a0);
 void fclCmbMisc_SetSkcBookHandle(_fclSkcBookWork_t *pHandle);
 void fclCmbMisc_InitSkcBook(void);

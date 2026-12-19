@@ -715,7 +715,7 @@ void cmpSetPersonaSlotInfo(cmpPersonaSlotTable *table, u16 a1, u16 a2, char a3, 
 s64 j_gfdMemFree_1(s64 a1);
 void cmpFrontPageReset(cmpFrontPage *a0);
 void cmpFrontSlotSetActive(u16 *a0, char a1);
-void cmpFrontSlotSetHidden(u16 *a0, bool a1);
+void cmpFrontSlotSetHidden(u16 *flags, bool hidden);
 void cmpFrontPageSetIndex(cmpFrontPage *a0, u16 a1);
 void cmpFrontSlotSetLocked(u16 *flags, bool locked);
 void cmpInitPersonaSlot(cmpPersonaSlotTable *a0, u16 a1, char a2);

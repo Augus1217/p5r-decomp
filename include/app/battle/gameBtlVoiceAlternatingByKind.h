@@ -34,7 +34,7 @@ public:
     void PlayVoiceRetreat(btl::Package *a0);
     void PlayVoiceFlee(btl::Package *a0);
     void PlayVoiceSurrender(btl::Package *a0);
-    s64 TryPlayVoiceIdle(btl::Package *pkg);
+    bool TryPlayVoiceIdle(btl::Package *pkg);
     void PlayVoiceSpecial(btl::Package *a0);
 };
 SIZE_ASSERT(gameBtlVoiceAlternatingByKind, 56);

@@ -32,7 +32,7 @@ bool gfdGameTryEnter(void);
 s32 gfdGameIsRunning(void);
 bool gfdGameTryPause(void);
 s32 gfdGameIsPlaying(void);
-bool gameIsSaveEnabled(gfdTask *a0);
+bool gameIsSaveEnabled(void);
 s32 btlDungeonMatchCheckReady(void);
 s32 btlDungeonMatchStartRequest(s64 a1, s64 a2, s64 a3);
 s32 btlDungeonMatchUpdate(void);

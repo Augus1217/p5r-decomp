@@ -30696,6 +30696,7 @@ _ZN2hh6needle15SortEntriesFourEP24needleSortEntryFirst_tagP25needleSortEntrySeco
 _ZN2hh6needle20SortEntriesInsertionEP19needlePairBlock_tagPc = 0x01048B80; // type:func
 _ZN2hh6needle8ListInitEP24needleCommandContext_tag = 0x01048F08; // type:func
 _ZN2hh6needle11NoopReleaseEv = 0x01048F2C; // type:func
+_ZN2hh6needle20NoopGetCommandBufferEPvl = 0x01048F30; // type:func
 _ZN2hh6needle14NoopBeginFrameEv = 0x01048F34; // type:func
 _ZN2hh6needle8NoopInitEv = 0x01048F38; // type:func
 _ZN2hh6needle8NoopTermEl = 0x01048F3C; // type:func
@@ -68185,7 +68186,7 @@ gfdPadAnalogLSnapshot = 0x02326FA2; // type:data size:0x2
 gfdPadMergeState = 0x02326FA4; // type:data size:0x2
 gfdPadSnapshotActive = 0x02326FA6; // type:data size:0x1
 gfdPadMergeEnable = 0x02326FA8; // type:data size:0x1
-gfdPadHoldState = 0x02326FB0; // type:data size:0x8
+gfdPadHoldState = 0x02326FB0; // type:data size:0x4
 gfdCameraState = 0x02326FB8; // type:data size:0x4
 gfdEntryTable = 0x02326FC0; // type:data size:0x8
 gfdEntryState = 0x02326FC8; // type:data size:0x8
