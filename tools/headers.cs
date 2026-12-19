@@ -535,10 +535,13 @@ sealed partial class Model
             var vptr = raw.Members.FirstOrDefault(m => m.Virtual && m.Offset == 0);
             var fields = raw.Members.FirstOrDefault(m => m.Name == "fields" && m.Type.Kind == "ref"
                                                          && m.Type.words[1].GetString()!.EndsWith("_fields", StringComparison.Ordinal));
-            if (vptr is null || fields is null || raw.Members.Count != 2
+            var emptyBase = raw.Members.FirstOrDefault(m => m.Base && m.Offset == 0 && m.Type.Kind == "ref" && IsEmpty(m.Type.words[1].GetString()!));
+            if (vptr is null || fields is null || raw.Members.Count != (emptyBase is null ? 2 : 3)
                 || !Raw.TryGetValue(fields.Type.words[1].GetString()!, out var body))
                 continue;
             var members = new List<RawMember>();
+            if (emptyBase is not null)
+                members.Add(emptyBase);
             foreach (var m in body.Members.OrderBy(m => m.Offset))
             {
                 if (m.Offset == 0 && m.Name == "base" && m.Type.Kind == "ref"
@@ -547,11 +550,11 @@ sealed partial class Model
                     members.Add(new RawMember("base", TypeExpr.Reference(b), 0, true, false));
                     continue;
                 }
-                if (members.Count == 0)
+                if (!members.Contains(vptr))
                     members.Add(vptr);
                 members.Add(m with { Offset = m.Offset + fields.Offset });
             }
-            if (members.Count == 0)
+            if (!members.Contains(vptr))
                 members.Add(vptr);
             raw.Members = members;
             MergedFields.Add(body.Name);
@@ -697,6 +700,12 @@ sealed partial class Model
                        : (m.Base || IsUnflaggedBase(m) && raw.Size % 8 == 0) && m.Offset == 0 && !raw.Union ? MemberKind.Base
                        : MemberKind.Data;
             long size = kind == MemberKind.Base ? DataSize(m.Type.words[1].GetString()!) : ElementSize(m.Type);
+            // An empty base (gfw::MemObject) takes no bytes; the vptr shares its offset.
+            if (kind == MemberKind.Base && size == 0 && m.Offset == 0 && IsEmpty(m.Type.words[1].GetString()!))
+            {
+                members.Add(new NewMember { Kind = kind, Name = m.Name, Type = m.Type, Offset = 0, Size = 0, BaseName = m.Type.words[1].GetString() });
+                continue;
+            }
             if (size == 0 && m.Type.Kind == "arr")
             {
                 Skipped.Add($"member {raw.Name}::{m.Name}: size 0");
@@ -725,6 +734,8 @@ sealed partial class Model
             AddHole(members, raw.Union ? 0 : end, raw.Union ? raw.Size : raw.Size - end);
         return members;
     }
+
+    bool IsEmpty(string name) => Raw.TryGetValue(name, out var r) && !r.Union && r.Size == 0 && r.Members.Count == 0;
 
     /// A member named "base" at offset 0 whose type is a polymorphic class: IDA lost the base flag.
     bool IsUnflaggedBase(RawMember m) =>
@@ -1902,6 +1913,7 @@ sealed partial class Emitter
                             used.Parent.Inner.Remove(used);
                             used.Parent = null;
                             model.Skipped.Add($"nesting {used.Name}: unnested, cycle through {user.Name}");
+                            flatInstances.Clear();   // names cached before the move still say the nested path
                             changed = true;
                         }
             }
@@ -2961,6 +2973,10 @@ sealed partial class Emitter
                 slotKeys.Add(baseKeys[i]);
                 if (baseKeys[i] == "~")
                 {
+                    // A class with no dtor work of its own shares the base D1 (clang aliases D2), so its D0 alone says it declares one.
+                    var g = i + 1 < slots.Count ? slots[i + 1].Function : null;
+                    if (!(own(f) && f!.Leaf!.StartsWith('~')) && own(g) && g!.Leaf!.StartsWith('~'))
+                        f = g;
                     if (own(f) && f!.Leaf!.StartsWith('~') && i + 1 < baseKeys.Count && baseKeys[i + 1] == "~")
                     {
                         if (MethodText(t, f, true, true) is { } d)
