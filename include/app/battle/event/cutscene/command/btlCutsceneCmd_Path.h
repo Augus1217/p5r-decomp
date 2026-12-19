@@ -4,17 +4,16 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 
-namespace btl { namespace event { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union CutsceneCmd_Path_58_u
+class btlCurve_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::btlCurve *m_p; ///< 0x18
 };
 } }
-SIZE_ASSERT(btl::event::CutsceneCmd_Path_58_u, 32);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Path_58_u, b, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Path_58_u, q, 0);
+SIZE_ASSERT(gfw::SmartPointer_btl::btlCurve_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::btlCurve_, m_p, 24);
 
 namespace btl { namespace event { 
 /// Size 0x88.
@@ -22,7 +21,7 @@ class CutsceneCmd_Path : public CutsceneCmd_Base
 {
 public:
     void *m_sFileName; ///< 0x50
-    btl::event::CutsceneCmd_Path_58_u m_spCurve; ///< 0x58
+    gfw::SmartPointer<btl::btlCurve> m_spCurve; ///< 0x58
     s32 m_typeCurve; ///< 0x78
     u8 m_unk7c[4]; ///< 0x7C
     s32 m_Type; ///< 0x80

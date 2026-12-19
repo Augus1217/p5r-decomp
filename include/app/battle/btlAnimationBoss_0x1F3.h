@@ -10,10 +10,10 @@ namespace btl { namespace animation {
 class Boss_0x1F3 : public Enemy
 {
 public:
+    virtual ~Boss_0x1F3();
     virtual s64 IsIdle() = 0;
     virtual void OnUpdate() = 0;
     Boss_0x1F3(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x1F3();
     virtual bool IsReady();
     s64 Idle(char a0, char a1);
     s64 IdleNoBlend(bool a0, bool a1);

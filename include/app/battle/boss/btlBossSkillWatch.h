@@ -15,11 +15,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossSkillWatchInit *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 GetValue();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btlBossSkillWatchFormation *arg, btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void Prepare(btlBossSkillWatchPrepare *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -148,28 +148,6 @@ SIZE_ASSERT(btlBossSkillWatch, 56);
 OFFSET_ASSERT(btlBossSkillWatch, m_BossState, 8);
 OFFSET_ASSERT(btlBossSkillWatch, m_bReacted, 52);
 OFFSET_ASSERT(btlBossSkillWatch, m_Flags, 53);
-
-/// Size 0x278.
-typedef struct btlBossSkillWatchFormation_tag
-{
-    u8 header[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossSkillWatchFormation;
-SIZE_ASSERT(btlBossSkillWatchFormation, 632);
-OFFSET_ASSERT(btlBossSkillWatchFormation, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchFormation, flags, 624);
-
-/// Size 0x278.
-typedef struct btlBossSkillWatchInit_tag
-{
-    u8 header[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossSkillWatchInit;
-SIZE_ASSERT(btlBossSkillWatchInit, 632);
-OFFSET_ASSERT(btlBossSkillWatchInit, header, 0);
-OFFSET_ASSERT(btlBossSkillWatchInit, flags, 624);
 
 /// Size 0x20.
 typedef struct btlBossSkillWatchParticipate_tag

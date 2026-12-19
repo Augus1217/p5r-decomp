@@ -11,11 +11,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossRulePhaseInitCtx *ctx);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(s64 a0, s64 a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btlBossRulePhaseNameCtx *ctx, btl::Package *package);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void SetUnitFlag(btlBossRulePhaseSetCtx *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -151,28 +151,6 @@ typedef struct btlBossRulePhaseClearCtx_tag
 SIZE_ASSERT(btlBossRulePhaseClearCtx, 312);
 OFFSET_ASSERT(btlBossRulePhaseClearCtx, unk0, 0);
 OFFSET_ASSERT(btlBossRulePhaseClearCtx, pUnitList, 304);
-
-/// Size 0x278.
-typedef struct btlBossRulePhaseInitCtx_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossRulePhaseInitCtx;
-SIZE_ASSERT(btlBossRulePhaseInitCtx, 632);
-OFFSET_ASSERT(btlBossRulePhaseInitCtx, unk0, 0);
-OFFSET_ASSERT(btlBossRulePhaseInitCtx, flags, 624);
-
-/// Size 0x278.
-typedef struct btlBossRulePhaseNameCtx_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossRulePhaseNameCtx;
-SIZE_ASSERT(btlBossRulePhaseNameCtx, 632);
-OFFSET_ASSERT(btlBossRulePhaseNameCtx, unk0, 0);
-OFFSET_ASSERT(btlBossRulePhaseNameCtx, flags, 624);
 
 /// Size 0x138.
 typedef struct btlBossRulePhaseSetCtx_tag

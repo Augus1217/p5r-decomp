@@ -10,10 +10,7 @@ class MARUKI : public btl::Boss
 {
 public:
     u8 m_unk28[16]; ///< 0x28
-    s64 m_spLink; ///< 0x38
-    s64 m_pSmartNode; ///< 0x40
-    btlBossFirstLink *m_pFirstLink; ///< 0x48
-    s64 m_pCamera; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s32 m_Mode; ///< 0x5C
     s64 m_pLinkNode; ///< 0x60
@@ -132,8 +129,8 @@ public:
     u8 m_unk411[7]; ///< 0x411
 
     virtual ~MARUKI();
-    virtual void Initialize(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 Order(btl::Package *a0);
     bool IsReady();
@@ -172,10 +169,7 @@ public:
 } }
 SIZE_ASSERT(btl::boss::MARUKI, 1048);
 OFFSET_ASSERT(btl::boss::MARUKI, m_unk28, 40);
-OFFSET_ASSERT(btl::boss::MARUKI, m_spLink, 56);
-OFFSET_ASSERT(btl::boss::MARUKI, m_pSmartNode, 64);
-OFFSET_ASSERT(btl::boss::MARUKI, m_pFirstLink, 72);
-OFFSET_ASSERT(btl::boss::MARUKI, m_pCamera, 80);
+OFFSET_ASSERT(btl::boss::MARUKI, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::MARUKI, m_CommandPanelLayer, 88);
 OFFSET_ASSERT(btl::boss::MARUKI, m_Mode, 92);
 OFFSET_ASSERT(btl::boss::MARUKI, m_pLinkNode, 96);

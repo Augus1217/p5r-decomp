@@ -13,6 +13,7 @@ public:
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
 
+    virtual ~BossTypeB();
     virtual s64 CheckUnitId(btlBossBIdState *a0);
     virtual s64 IsSuspended();
     void ReleaseEntries(btlBossBReleaseState *a0);
@@ -20,7 +21,6 @@ public:
     s64 IsHeroTarget();
     s64 IsPending();
     void FinalizeEntries(btlBossBFinalizeState *state);
-    ~BossTypeB();
     virtual s64 IsFinished();
 };
 }

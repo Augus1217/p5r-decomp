@@ -46,13 +46,13 @@ public:
     s64 m_pEffectTail; ///< 0x120
     s64 m_pTexture; ///< 0x128
 
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 TryActionEndTurn();
     virtual void GetLoopEffectList(btlBossActionData *a0, u64 *a1);
     virtual void GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
     virtual s64 Load(btl::Package *a0);
     bool IsReady();
-    void Initialize();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void PhaseBeginning();
     void ActionPrepare(s64 a0, btlBossActionData *a1);

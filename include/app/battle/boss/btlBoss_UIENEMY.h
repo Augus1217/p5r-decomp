@@ -30,11 +30,11 @@ public:
     virtual gfw::Effect *Load(btl::Package *a0);
     virtual bool IsReady();
     virtual s64 Update();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(s64 a0, s64 a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual s64 CreateFormationFilename(char *a0, btl::Package *a1);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void PhaseBeginning(btl::Package *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -260,17 +260,6 @@ typedef struct btlPackageEventView_tag
 SIZE_ASSERT(btlPackageEventView, 312);
 OFFSET_ASSERT(btlPackageEventView, unk0, 0);
 OFFSET_ASSERT(btlPackageEventView, pEntry, 304);
-
-/// Size 0x278.
-typedef struct btlPackageInitView_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-} btlPackageInitView;
-SIZE_ASSERT(btlPackageInitView, 632);
-OFFSET_ASSERT(btlPackageInitView, unk0, 0);
-OFFSET_ASSERT(btlPackageInitView, unk26c, 624);
 
 /// Size 0x10.
 typedef struct btlPackageTurnChainNode_tag

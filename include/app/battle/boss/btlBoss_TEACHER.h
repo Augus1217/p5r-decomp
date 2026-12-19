@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 #ifdef __cplusplus
 namespace btl { 
@@ -30,20 +29,6 @@ OFFSET_ASSERT(btl::Cylinder, m_unk1c, 28);
 
 #ifdef __cplusplus
 namespace btl { namespace boss { 
-/// Size 0x18.
-union TEACHER_28_u
-{
-    u8 b[24]; ///< 0x0
-    s64 q[3]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::boss::TEACHER_28_u, 24);
-OFFSET_ASSERT(btl::boss::TEACHER_28_u, b, 0);
-OFFSET_ASSERT(btl::boss::TEACHER_28_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace boss { 
 /// Size 0x2.
 union TEACHER_64_u
 {
@@ -62,10 +47,8 @@ namespace btl { namespace boss {
 class TEACHER : public btl::Boss
 {
 public:
-    btl::boss::TEACHER_28_u m_Key; ///< 0x28
-    s64 m_pAiNode; ///< 0x40
-    btl::boss::TEACHER_48_t *m_pTarget; ///< 0x48
-    s64 m_pCamera; ///< 0x50
+    u8 m_unk28[16]; ///< 0x28
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 unk58; ///< 0x58
     s16 m_Count; ///< 0x5C
     u8 unk5e[2]; ///< 0x5E
@@ -82,7 +65,7 @@ public:
     s32 m_State; ///< 0x74
 
     virtual ~TEACHER();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual void PhaseUpdate(btl::Package *a0);
     virtual s64 IsLookingTargetOnCommandview(btl::Package *a0, gfw::SmartPointer<btl::Action> a1);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -127,10 +110,8 @@ public:
 };
 } }
 SIZE_ASSERT(btl::boss::TEACHER, 120);
-OFFSET_ASSERT(btl::boss::TEACHER, m_Key, 40);
-OFFSET_ASSERT(btl::boss::TEACHER, m_pAiNode, 64);
-OFFSET_ASSERT(btl::boss::TEACHER, m_pTarget, 72);
-OFFSET_ASSERT(btl::boss::TEACHER, m_pCamera, 80);
+OFFSET_ASSERT(btl::boss::TEACHER, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::TEACHER, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::TEACHER, unk58, 88);
 OFFSET_ASSERT(btl::boss::TEACHER, m_Count, 92);
 OFFSET_ASSERT(btl::boss::TEACHER, unk5e, 94);
@@ -145,20 +126,6 @@ OFFSET_ASSERT(btl::boss::TEACHER, m_IsOpen, 110);
 OFFSET_ASSERT(btl::boss::TEACHER, unk67_, 111);
 OFFSET_ASSERT(btl::boss::TEACHER, m_Hp, 112);
 OFFSET_ASSERT(btl::boss::TEACHER, m_State, 116);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace boss { 
-/// Size 0x10.
-struct TEACHER_48_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_Value; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::boss::TEACHER_48_t, 16);
-OFFSET_ASSERT(btl::boss::TEACHER_48_t, unk0, 0);
-OFFSET_ASSERT(btl::boss::TEACHER_48_t, m_Value, 8);
 #endif
 
 /// Size 0xA8.

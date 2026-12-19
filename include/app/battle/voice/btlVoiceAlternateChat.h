@@ -8,9 +8,9 @@
 class btlVoiceAlternateChat : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceAlternateChat();
     virtual void PlayTurnStartVoice(btl::Package *a0);
     virtual void PlayRandomVoice(btl::Package *a0);
-    ~btlVoiceAlternateChat();
     void PlayBattleStartVoice(s64 a0, btl::Package *a1);
     void PlaySkillVoice(btl::Package *a0, s64 a3);
     s64 PlaySkillVoiceFlagged(btl::Package *a0, s64 a1, char a2);

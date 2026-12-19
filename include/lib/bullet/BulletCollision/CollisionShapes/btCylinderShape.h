@@ -11,6 +11,7 @@ public:
     s32 m_upAxis; ///< 0x40
     u8 m_unk44[4]; ///< 0x44
 
+    virtual ~btCylinderShape();
     virtual f32 getAabb(btTransform const&a0, btVector3 &a1, btVector3 &a2) const = 0;
     virtual f32 setLocalScaling(btVector3 const&a0) = 0;
     virtual void calculateLocalInertia(f32 a0, btVector3 &a1) const = 0;
@@ -22,7 +23,6 @@ public:
     virtual void batchedUnitVectorGetSupportingVertexWithoutMargin(btVector3 const*a0, btVector3 *a1, s32 a2) const = 0;
     virtual f32 getRadius() const;
     btCylinderShape(btVector3 const&a0);
-    ~btCylinderShape();
     long double localGetSupportingVertex(btVector3 const&a0) const;
 };
 SIZE_ASSERT(btCylinderShape, 72);

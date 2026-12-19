@@ -3,7 +3,17 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
+
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class CameraAnimation_ : public gfw::SmartPointerBase
+{
+public:
+    btl::CameraAnimation *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::CameraAnimation_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::CameraAnimation_, m_p, 24);
 
 namespace btl { namespace event { 
 /// Size 0xC.
@@ -38,7 +48,7 @@ namespace btl { namespace event {
 class CutsceneCmd_Cam_upshot : public CutsceneCmd_Base
 {
 public:
-    u8 m_spAnimator[32]; ///< 0x50
+    gfw::SmartPointer<btl::CameraAnimation> m_spAnimator; ///< 0x50
     gfw::Point3 m_posBase; ///< 0x70
     f32 m_fRotBase; ///< 0x80
     btl::event::CutsceneCmd_Cam_upshot_84_u m_Offset; ///< 0x84

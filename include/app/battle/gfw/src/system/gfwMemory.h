@@ -39,6 +39,7 @@ typedef struct btlReleaseWrapper_tag
 SIZE_ASSERT(btlReleaseWrapper, 8);
 OFFSET_ASSERT(btlReleaseWrapper, pBody, 0);
 
+#ifdef __cplusplus
 namespace gfw { 
 class MemObject
 {
@@ -47,8 +48,13 @@ public:
     static void operator delete(void *ptr);
 };
 }
+#endif
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s64 btlObjectRelease(btlReleaseWrapper *a0);
 s64 btlObjectReleaseChecked(btlObjectTagged *a0);
+#ifdef __cplusplus
 }
+#endif

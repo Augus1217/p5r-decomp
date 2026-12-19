@@ -8,9 +8,9 @@
 class btlVoiceUnitSet : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceUnitSet();
     virtual s64 CheckVoiceBlocked();
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceUnitSet();
     void OnBattleStart();
     void OnTurnStart(btl::Package *a0);
     void OnUseSkill(btl::Package *a0, u16 a1);

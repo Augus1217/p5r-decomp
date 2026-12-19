@@ -2,7 +2,7 @@
 #include "app/battle/boss/btlBoss_MUSEUM.h"
 
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss6MUSEUM23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MUSEUM23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM9SortOrderElP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionPrepareEPNS_7PackageEPNS_6ActionE);
 INCLUDE_ASM(_ZN3btl4boss6MUSEUM13ActionAIStartEPNS_7PackageEPNS_6ActionE);

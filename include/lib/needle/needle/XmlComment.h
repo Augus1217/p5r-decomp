@@ -9,7 +9,7 @@ namespace hh { namespace needle {
 class XmlComment : public Scanner
 {
 public:
-    ~XmlComment();
+    virtual ~XmlComment();
     u8 *ParseEnd(char *a0);
     u64 *CreateNode(needleXmlContext *a0);
     gameScanner *MatchesName(needleXmlNode *a0);

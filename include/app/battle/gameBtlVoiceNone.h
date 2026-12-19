@@ -8,7 +8,7 @@
 class gameBtlVoiceNone : public btlMsgDispatcher
 {
 public:
-    ~gameBtlVoiceNone();
+    virtual ~gameBtlVoiceNone();
     void PlayVoiceAction();
     void PlayVoiceDamage();
     void PlayVoiceSkill();

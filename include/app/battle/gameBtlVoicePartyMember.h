@@ -8,8 +8,8 @@
 class gameBtlVoicePartyMember : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoicePartyMember();
     virtual void PlayVictoryVoice(btl::Package *a0);
-    ~gameBtlVoicePartyMember();
     void PlayEventVoice(s64 a0, btl::Package *a3);
     void PlayStartVoice(btl::Package *a0);
     s64 PlayMessageVoice(btl::Package *a0, s16 a3);

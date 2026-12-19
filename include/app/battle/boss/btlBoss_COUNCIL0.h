@@ -12,10 +12,7 @@ public:
     s64 m_BaseCountB; ///< 0x28
     s32 m_BasePhase; ///< 0x30
     u8 m_BasePad[4]; ///< 0x34
-    s64 m_CameraAnimVptr; ///< 0x38
-    s64 m_pCameraAnimPrev; ///< 0x40
-    btl::boss::COUNCIL0_48_t *m_pCameraAnimNext; ///< 0x48
-    s64 m_pCameraAnim; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     u8 m_PanelLayer[8]; ///< 0x58
     soundWidgetPakFile *m_pPakFilePrimary; ///< 0x60
     soundWidgetPakFile *m_pPakFileSecondary; ///< 0x68
@@ -40,14 +37,14 @@ public:
     u8 m_TailPad[4]; ///< 0xEC
 
     virtual ~COUNCIL0();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 IsPersonaPreparationAppearance(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual bool GetBossFlag();
     virtual s64 GetHelperPosition(btlBossCouncil0Position *a0, btlBossCouncil0PositionTarget *a1);
     void Load(btl::Package *a0, char a1);
     bool IsReady();
-    gfw::Node *CreateFormationFilename(btl::Package *a0);
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
     virtual void PhaseBeginning(btl::Package *a0);
     s64 PhaseBeginning();
@@ -77,10 +74,7 @@ SIZE_ASSERT(btl::boss::COUNCIL0, 240);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BaseCountB, 40);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePhase, 48);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_BasePad, 52);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_CameraAnimVptr, 56);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_pCameraAnimPrev, 64);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_pCameraAnimNext, 72);
-OFFSET_ASSERT(btl::boss::COUNCIL0, m_pCameraAnim, 80);
+OFFSET_ASSERT(btl::boss::COUNCIL0, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_PanelLayer, 88);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_pPakFilePrimary, 96);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_pPakFileSecondary, 104);
@@ -103,18 +97,6 @@ OFFSET_ASSERT(btl::boss::COUNCIL0, m_pTextureActorNext, 216);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_pTextureActor, 224);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_VisibleRequest, 232);
 OFFSET_ASSERT(btl::boss::COUNCIL0, m_TailPad, 236);
-
-namespace btl { namespace boss { 
-/// Size 0x10.
-struct COUNCIL0_48_t
-{
-    u8 m_vptr[8]; ///< 0x0
-    s64 m_pPrev; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::boss::COUNCIL0_48_t, 16);
-OFFSET_ASSERT(btl::boss::COUNCIL0_48_t, m_vptr, 0);
-OFFSET_ASSERT(btl::boss::COUNCIL0_48_t, m_pPrev, 8);
 
 namespace btl { namespace boss { 
 /// Size 0x10.
@@ -642,16 +624,6 @@ OFFSET_ASSERT(btlBossCouncil0CylinderShape, centerZ, 24);
 OFFSET_ASSERT(btlBossCouncil0CylinderShape, gap, 28);
 OFFSET_ASSERT(btlBossCouncil0CylinderShape, radius, 32);
 OFFSET_ASSERT(btlBossCouncil0CylinderShape, height, 36);
-
-/// Size 0x280.
-typedef struct btlBossCouncil0EncountInfo_tag
-{
-    u8 header[636]; ///< 0x0
-    s32 encountType; ///< 0x27C
-} btlBossCouncil0EncountInfo;
-SIZE_ASSERT(btlBossCouncil0EncountInfo, 640);
-OFFSET_ASSERT(btlBossCouncil0EncountInfo, header, 0);
-OFFSET_ASSERT(btlBossCouncil0EncountInfo, encountType, 636);
 
 /// Size 0x18.
 typedef struct btlBossCouncil0InterruptFlags_tag

@@ -2,9 +2,9 @@
 #include "app/battle/boss/btlBossFormationController.h"
 
 INCLUDE_ASM(_ZN26btlBossFormationControllerD0Ev);
-INCLUDE_ASM(_ZN26btlBossFormationController10InitializeEP18btlBossBattleParam);
+INCLUDE_ASM(_ZN26btlBossFormationController10InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN26btlBossFormationController7IsReadyEv);
-INCLUDE_ASM(_ZN26btlBossFormationController23CreateFormationFilenameEPcPN3btl7PackageE);
+INCLUDE_ASM(_ZN26btlBossFormationController23CreateFormationFilenameEPN3btl7PackageE);
 INCLUDE_ASM(_ZN26btlBossFormationController6IsDoneEv);
 INCLUDE_ASM(_ZN26btlBossFormationController8IsActiveEv);
 INCLUDE_ASM(btlMatrixMultiply);

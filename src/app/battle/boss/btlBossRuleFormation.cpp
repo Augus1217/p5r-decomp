@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossRuleFormation.h"
 
-INCLUDE_ASM(_ZN20btlBossRuleFormation10InitializeEP31btlBossRuleFormationInitCtx_tag);
-INCLUDE_ASM(_ZN20btlBossRuleFormation23CreateFormationFilenameEP31btlBossRuleFormationNameCtx_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN20btlBossRuleFormation10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN20btlBossRuleFormation23CreateFormationFilenameEPN3btl7PackageE);
 INCLUDE_ASM(_ZN20btlBossRuleFormation11SetUnitFlagEP30btlBossRuleFormationSetCtx_tag);
 INCLUDE_ASM(_ZN20btlBossRuleFormation10IsDisabledEv);
 s64 btlBossRuleFormation::IsEnabled()

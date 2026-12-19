@@ -5,20 +5,6 @@
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
-/// Size 0x20.
-union CutsceneCmd_Unit_damage_A0_u
-{
-    u8 b[32]; ///< 0x0
-    s32 w[8]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_Unit_damage_A0_u, 32);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage_A0_u, b, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage_A0_u, w, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_damage_A0_u, q, 0);
-
-namespace btl { namespace event { 
 /// Size 0xC8.
 class CutsceneCmd_Unit_damage : public CutsceneCmd_Base
 {
@@ -28,7 +14,7 @@ public:
     gfw::ObjectList<> m_listQuat; ///< 0x78
     f32 m_fAnimSpeed; ///< 0x98
     s32 m_nEfficacy; ///< 0x9C
-    btl::event::CutsceneCmd_Unit_damage_A0_u m_spInvoke; ///< 0xA0
+    gfw::SmartPointer<btl::Action> m_spInvoke; ///< 0xA0
     u8 m_areaInvoke[1]; ///< 0xC0
     u8 m_Reserved[7]; ///< 0xC1
 

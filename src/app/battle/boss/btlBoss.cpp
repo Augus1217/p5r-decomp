@@ -2,7 +2,7 @@
 #include "app/battle/boss/btlBoss.h"
 
 INCLUDE_ASM(_ZN3btl4Boss10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4Boss23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4Boss23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(btlBossPlayEventSe);
 INCLUDE_ASM(btlBossIsActive);
 INCLUDE_ASM(_ZN3btl4Boss9SortOrderEPNS_7PackageE);

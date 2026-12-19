@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
 
 namespace btl { 
 /// Size 0x40.
@@ -41,10 +40,7 @@ public:
     s64 m_unk28; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
-    s64 m_unk38; ///< 0x38
-    s64 m_unk40; ///< 0x40
-    s64 m_unk48; ///< 0x48
-    s64 m_unk50; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     u8 m_unk58[4]; ///< 0x58
     s32 m_Step; ///< 0x5C
     s64 m_pTimer; ///< 0x60
@@ -61,7 +57,7 @@ public:
     u8 m_unk84[4]; ///< 0x84
 
     virtual ~PRESIDENT();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual void PhaseUpdate(btl::Package *a0);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -96,10 +92,7 @@ SIZE_ASSERT(btl::boss::PRESIDENT, 136);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk34, 52);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk38, 56);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk40, 64);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk48, 72);
-OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk50, 80);
+OFFSET_ASSERT(btl::boss::PRESIDENT, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_unk58, 88);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_Step, 92);
 OFFSET_ASSERT(btl::boss::PRESIDENT, m_pTimer, 96);

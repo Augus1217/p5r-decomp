@@ -10,6 +10,7 @@ namespace btl { namespace animation {
 class Boss_0x1F6_F7 : public Enemy
 {
 public:
+    virtual ~Boss_0x1F6_F7();
     virtual s64 IsIdle() = 0;
     virtual s64 IsActionBusy() = 0;
     virtual s64 PlayAttack(long double a0, long double a1, long double a2, s64 a3, char a4, char a5) = 0;
@@ -31,7 +32,6 @@ public:
     virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     Boss_0x1F6_F7(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x1F6_F7();
     s64 IsFinished();
     s64 IsKindInMask();
     s64 PlayIdle(char a0, char a1);

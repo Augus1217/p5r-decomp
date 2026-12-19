@@ -5,7 +5,7 @@ INCLUDE_ASM(_ZN3btl4boss6MARUKI7IsReadyEv);
 INCLUDE_ASM(_ZN3btl4boss6MARUKID1Ev);
 INCLUDE_ASM(_ZN3btl4boss6MARUKID0Ev);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss6MARUKI23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss6MARUKI23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI5OrderEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss6MARUKI14PhaseBeginningEP32btlBossPhaseBeginningPackage_tag);
 INCLUDE_ASM(btlAICommandSetSlotValue);

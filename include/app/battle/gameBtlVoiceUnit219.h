@@ -8,9 +8,9 @@
 class gameBtlVoiceUnit219 : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceUnit219();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
-    ~gameBtlVoiceUnit219();
     void PlayStartVoice(btl::Package *a0);
     s64 PlaySkillHitVoice(s64 a0, s64 a1, char a2);
     void PlayHitVoice();

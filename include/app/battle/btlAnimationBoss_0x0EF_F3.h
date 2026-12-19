@@ -10,6 +10,7 @@ namespace btl { namespace animation {
 class Boss_0x0EF_F3 : public Enemy
 {
 public:
+    virtual ~Boss_0x0EF_F3();
     virtual bool CanAct() = 0;
     virtual s64 IsIdle() = 0;
     virtual bool IsIdleReady() = 0;
@@ -22,7 +23,6 @@ public:
     virtual void Revival(f32 a0, char a1, f32 a2) = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0EF_F3(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0EF_F3();
     s64 IsStateInVariantMask();
     s64 ApplyAnimation(char a0, char a1, long double a2, long double a3, long double a4);
     s64 ApplyAnimationAlt(bool a0, bool a1, f32 a2, f32 a3, f32 a4);

@@ -15,8 +15,8 @@ public:
     s8 m_Enable; ///< 0x60
     u8 m_unk61[7]; ///< 0x61
 
+    virtual ~CutsceneCmd_Env_hue();
     CutsceneCmd_Env_hue();
-    ~CutsceneCmd_Env_hue();
     void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };

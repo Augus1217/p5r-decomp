@@ -32,10 +32,7 @@ class PROSECUTOR : public btl::Boss
 {
 public:
     u8 unk28[16]; ///< 0x28
-    s64 m_spTarget; ///< 0x38
-    s64 m_pResetUnit; ///< 0x40
-    btl::boss::PROSECUTOR_48_t *m_pEntry; ///< 0x48
-    s64 m_pCamera; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s32 m_Phase; ///< 0x5C
     s8 m_IsEnabled; ///< 0x60
@@ -59,9 +56,9 @@ public:
     s32 m_Mode; ///< 0x7C
 
     virtual ~PROSECUTOR();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s32 SortOrder(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -99,10 +96,7 @@ public:
 } }
 SIZE_ASSERT(btl::boss::PROSECUTOR, 128);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, unk28, 40);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spTarget, 56);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pResetUnit, 64);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pEntry, 72);
-OFFSET_ASSERT(btl::boss::PROSECUTOR, m_pCamera, 80);
+OFFSET_ASSERT(btl::boss::PROSECUTOR, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_CommandPanelLayer, 88);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_Phase, 92);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_IsEnabled, 96);
@@ -124,19 +118,6 @@ OFFSET_ASSERT(btl::boss::PROSECUTOR, m_IsReset, 117);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, unk76, 118);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_Hits, 120);
 OFFSET_ASSERT(btl::boss::PROSECUTOR, m_Mode, 124);
-
-namespace btl { namespace boss { 
-/// Size 0x10.
-class PROSECUTOR_48_t
-{
-public:
-    s64 m_Value; ///< 0x8
-
-    virtual ~PROSECUTOR_48_t();
-};
-} }
-SIZE_ASSERT(btl::boss::PROSECUTOR_48_t, 16);
-OFFSET_ASSERT(btl::boss::PROSECUTOR_48_t, m_Value, 8);
 
 /// Size 0x80.
 typedef struct btlBossProsecutorCameraCurveNode_tag

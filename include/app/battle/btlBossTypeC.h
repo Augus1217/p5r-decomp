@@ -13,15 +13,15 @@ public:
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
 
+    virtual ~BossTypeC();
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 IsSuspended();
-    s64 Initialize();
     void CheckTargetUnit(s64 a0, btlBossActionData *a1);
     s64 IsBusy();
     s64 IsSkippable();
     void ReleaseFormationEntries(btlBossCReleaseState *a0);
     virtual bool GetPhase();
     void FinalizeEntries(btlBossCFinalizeState *state);
-    ~BossTypeC();
     virtual s64 IsFinished();
 };
 }

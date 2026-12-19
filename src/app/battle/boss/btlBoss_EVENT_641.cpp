@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(_ZN3btl4boss9EVENT_641D1Ev);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_641D0Ev);
-INCLUDE_ASM(_ZN3btl4boss9EVENT_64110InitializeEP26btlPackageEncountTable_tag);
+INCLUDE_ASM(_ZN3btl4boss9EVENT_64110InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64114PhaseBeginningEP25btlPackageEncountFlag_tag);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_6419SortOrderEv);
 INCLUDE_ASM(_ZN3btl4boss9EVENT_64131IsChangeSkillExtensionAnimationEv);

@@ -2,39 +2,16 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/battle/event/btlEventCutscene.h"
-
-namespace btl { namespace event { 
-/// Size 0x20.
-union CutscenePlayer_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutscenePlayer_8_u, 32);
-OFFSET_ASSERT(btl::event::CutscenePlayer_8_u, b, 0);
-OFFSET_ASSERT(btl::event::CutscenePlayer_8_u, q, 0);
-
-namespace btl { namespace event { 
-/// Size 0x20.
-union CutscenePlayer_28_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutscenePlayer_28_u, 32);
-OFFSET_ASSERT(btl::event::CutscenePlayer_28_u, b, 0);
-OFFSET_ASSERT(btl::event::CutscenePlayer_28_u, q, 0);
 
 namespace btl { namespace event { 
 /// Size 0x50.
 class CutscenePlayer : public btl::Event
 {
 public:
-    btl::event::CutscenePlayer_8_u m_spFormerCS; ///< 0x8
-    btl::event::CutscenePlayer_28_u m_spPresentCS; ///< 0x28
+    gfw::SmartPointer<btl::event::Cutscene> m_spFormerCS; ///< 0x8
+    gfw::SmartPointer<btl::event::Cutscene> m_spPresentCS; ///< 0x28
     s32 m_state; ///< 0x48
     f32 m_Timer; ///< 0x4C
 

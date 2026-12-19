@@ -8,7 +8,7 @@
 class btlVoiceUnit289 : public btlMsgDispatcher
 {
 public:
-    ~btlVoiceUnit289();
+    virtual ~btlVoiceUnit289();
     void StartVoice(s64 a0, btl::Package *a1);
     void EndVoice(btl::Package *a0);
     void PlayVoiceBySkill(btl::Package *a0);

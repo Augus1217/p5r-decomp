@@ -5,42 +5,18 @@
 #include "app/battle/btlAction_types.h"
 
 namespace btl { namespace event { 
-/// Size 0x20.
-union CutsceneCmd_EPL_58_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_EPL_58_u, 32);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_58_u, b, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_58_u, q, 0);
-
-namespace btl { namespace event { 
-/// Size 0x20.
-union CutsceneCmd_EPL_88_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-} }
-SIZE_ASSERT(btl::event::CutsceneCmd_EPL_88_u, 32);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_88_u, b, 0);
-OFFSET_ASSERT(btl::event::CutsceneCmd_EPL_88_u, q, 0);
-
-namespace btl { namespace event { 
 /// Size 0xB0.
 class CutsceneCmd_EPL : public CutsceneCmd_Base
 {
 public:
     void *m_sFileName; ///< 0x50
-    btl::event::CutsceneCmd_EPL_58_u m_spEffectBase; ///< 0x58
+    gfw::SmartPointer<gfw::Effect> m_spEffectBase; ///< 0x58
     s64 m_pEffect; ///< 0x78
     u8 m_bAttachNode; ///< 0x80
     u8 m_bEntryEffect; ///< 0x81
     u8 m_bAssign; ///< 0x82
     u8 unk83[5]; ///< 0x83
-    btl::event::CutsceneCmd_EPL_88_u m_spEffect; ///< 0x88
+    gfw::SmartPointer<gfw::Effect> m_spEffect; ///< 0x88
     u8 m_bRender; ///< 0xA8
     u8 unka9[3]; ///< 0xA9
     f32 m_Scale; ///< 0xAC

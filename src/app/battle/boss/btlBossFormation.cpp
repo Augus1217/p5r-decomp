@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossFormation.h"
 
-INCLUDE_ASM(_ZN16btlBossFormation10InitializeEP20btlBossInitOwner_tag);
-INCLUDE_ASM(_ZN16btlBossFormation23CreateFormationFilenameEP24btlBossFilenameOwner_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlBossFormation10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN16btlBossFormation23CreateFormationFilenameEPN3btl7PackageE);
 INCLUDE_ASM(_ZN16btlBossFormation11CreateActorElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN16btlBossFormation7OnResetEv);
 INCLUDE_ASM(_ZN16btlBossFormation13ExecuteScriptEPN3btl7PackageEP24btlBossScriptContext_tag);

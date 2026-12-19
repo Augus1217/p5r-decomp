@@ -10,6 +10,7 @@ namespace btl { namespace animation {
 class Boss_0x1F1 : public Enemy
 {
 public:
+    virtual ~Boss_0x1F1();
     virtual s64 SetStateDown() = 0;
     virtual s64 PlayMove(char a0, char a3) = 0;
     virtual s64 PlayGuard(char a0) = 0;
@@ -28,7 +29,6 @@ public:
     virtual s64 StandUp(char a0, long double a3, long double a4) = 0;
     virtual bool IsStandUp() = 0;
     Boss_0x1F1(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x1F1();
     s64 IsSettled();
     s64 CheckStateMask();
     s64 PlayIdleBlend(char a0, char a1, long double a2, long double a3, long double a4);

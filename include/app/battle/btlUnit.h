@@ -2,55 +2,30 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
+#include "app/battle/btlAction_types.h"
+#include "app/battle/btlResidentData.h"
 
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Unit_18_u
+class Control_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Control *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Unit_18_u, 32);
-OFFSET_ASSERT(btl::Unit_18_u, b, 0);
-OFFSET_ASSERT(btl::Unit_18_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Control_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Control_, m_p, 24);
 
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { namespace Unit { 
 /// Size 0x20.
-union Unit_38_u
+class Visible_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl_Unit_Visible *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Unit_38_u, 32);
-OFFSET_ASSERT(btl::Unit_38_u, b, 0);
-OFFSET_ASSERT(btl::Unit_38_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union Unit_58_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Unit_58_u, 32);
-OFFSET_ASSERT(btl::Unit_58_u, b, 0);
-OFFSET_ASSERT(btl::Unit_58_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union Unit_118_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Unit_118_u, 32);
-OFFSET_ASSERT(btl::Unit_118_u, b, 0);
-OFFSET_ASSERT(btl::Unit_118_u, q, 0);
+} } }
+SIZE_ASSERT(gfw::SmartPointer_btl::Unit::Visible_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Unit::Visible_, m_p, 24);
 
 namespace btl { 
 /// Size 0x260.
@@ -58,7 +33,6 @@ class Unit
 {
 public:
     struct Collision;
-    class Visible;
     /// Size 0x30.
     struct Collision
     {
@@ -68,79 +42,11 @@ public:
         f32 m_Radius; ///< 0x24
         u8 m_unk28[8]; ///< 0x28
     };
-    /// Size 0x108.
-    class Visible
-    {
-    public:
-        s32 m_Flags; ///< 0x0
-        f32 m_Speed; ///< 0x4
-        f32 m_Pos; ///< 0x8
-        f32 m_ScaleX; ///< 0xC
-        f32 m_ScaleY; ///< 0x10
-        f32 m_ScaleZ; ///< 0x14
-        f32 m_ScaleW; ///< 0x18
-        f32 m_Damping; ///< 0x1C
-        f32 m_Timer; ///< 0x20
-        f32 m_TimerMax; ///< 0x24
-        f32 m_Countdown; ///< 0x28
-        s32 m_Count; ///< 0x2C
-        f32 m_Elapsed; ///< 0x30
-        f32 m_BaseX; ///< 0x34
-        f32 m_BaseY; ///< 0x38
-        f32 m_PrevX; ///< 0x3C
-        f32 m_PrevY; ///< 0x40
-        f32 m_PrevZ; ///< 0x44
-        f32 m_PrevW; ///< 0x48
-        f32 m_CurX; ///< 0x4C
-        f32 m_CurY; ///< 0x50
-        f32 m_CurZ; ///< 0x54
-        f32 m_CurW; ///< 0x58
-        f32 m_TgtX; ///< 0x5C
-        f32 m_TgtY; ///< 0x60
-        f32 m_TgtZ; ///< 0x64
-        f32 m_TgtW; ///< 0x68
-        f32 m_DeltaX; ///< 0x6C
-        f32 m_DeltaY; ///< 0x70
-        f32 m_DeltaZ; ///< 0x74
-        f32 m_DeltaW; ///< 0x78
-        u8 m_unk7c[16]; ///< 0x7C
-        s32 m_State; ///< 0x8C
-        f32 m_Age; ///< 0x90
-        f32 m_BaseZ; ///< 0x94
-        f32 m_BaseW; ///< 0x98
-        f32 m_ColorR; ///< 0x9C
-        f32 m_ColorG; ///< 0xA0
-        f32 m_ColorB; ///< 0xA4
-        f32 m_ColorA; ///< 0xA8
-        f32 m_ColorStartR; ///< 0xAC
-        f32 m_ColorStartG; ///< 0xB0
-        f32 m_ColorStartB; ///< 0xB4
-        f32 m_ColorStartA; ///< 0xB8
-        f32 m_ColorEndR; ///< 0xBC
-        f32 m_ColorEndG; ///< 0xC0
-        f32 m_ColorEndB; ///< 0xC4
-        f32 m_ColorEndA; ///< 0xC8
-        f32 m_ColorDeltaR; ///< 0xCC
-        f32 m_ColorDeltaG; ///< 0xD0
-        f32 m_ColorDeltaB; ///< 0xD4
-        f32 m_ColorDeltaA; ///< 0xD8
-        u8 m_unkdc[16]; ///< 0xDC
-        u8 m_Shown; ///< 0xEC
-        u8 m_unked[3]; ///< 0xED
-        f32 m_MulX; ///< 0xF0
-        f32 m_MulY; ///< 0xF4
-        f32 m_MulZ; ///< 0xF8
-        f32 m_MulW; ///< 0xFC
-        u8 m_PrevShown; ///< 0x100
-        u8 m_unk101[7]; ///< 0x101
-
-        void Update(f32 deltaTime);
-    };
     btl::Unit_8_t *m_pWork; ///< 0x8
     void *m_pFutureWork; ///< 0x10
-    btl::Unit_18_u m_spActor; ///< 0x18
-    btl::Unit_38_u m_spControl; ///< 0x38
-    btl::Unit_58_u m_spVisible; ///< 0x58
+    gfw::SmartPointer<gfw::Actor> m_spActor; ///< 0x18
+    gfw::SmartPointer<btl::Control> m_spControl; ///< 0x38
+    gfw::SmartPointer<btl_Unit_Visible> m_spVisible; ///< 0x58
     u8 unk78[8]; ///< 0x78
     btl::Unit::Collision m_Collision; ///< 0x80
     s32 m_Type; ///< 0xB0
@@ -163,7 +69,7 @@ public:
     s32 m_ReferenceCounter; ///< 0x108
     s32 m_Flags; ///< 0x10C
     void *m_GuiHPGauge; ///< 0x110
-    btl::Unit_118_u m_spGunSkill; ///< 0x118
+    gfw::SmartPointer<btl::Skill> m_spGunSkill; ///< 0x118
     u8 unk138[8]; ///< 0x138
     btl::Unit_140_t *m_pEntryList; ///< 0x140
     btl::Unit_148_t *m_pListItem; ///< 0x148
@@ -346,68 +252,137 @@ OFFSET_ASSERT(btl::Unit::Collision, m_Center, 16);
 OFFSET_ASSERT(btl::Unit::Collision, m_Height, 32);
 OFFSET_ASSERT(btl::Unit::Collision, m_Radius, 36);
 OFFSET_ASSERT(btl::Unit::Collision, m_unk28, 40);
-SIZE_ASSERT(btl::Unit::Visible, 264);
-OFFSET_ASSERT(btl::Unit::Visible, m_Flags, 0);
-OFFSET_ASSERT(btl::Unit::Visible, m_Speed, 4);
-OFFSET_ASSERT(btl::Unit::Visible, m_Pos, 8);
-OFFSET_ASSERT(btl::Unit::Visible, m_ScaleX, 12);
-OFFSET_ASSERT(btl::Unit::Visible, m_ScaleY, 16);
-OFFSET_ASSERT(btl::Unit::Visible, m_ScaleZ, 20);
-OFFSET_ASSERT(btl::Unit::Visible, m_ScaleW, 24);
-OFFSET_ASSERT(btl::Unit::Visible, m_Damping, 28);
-OFFSET_ASSERT(btl::Unit::Visible, m_Timer, 32);
-OFFSET_ASSERT(btl::Unit::Visible, m_TimerMax, 36);
-OFFSET_ASSERT(btl::Unit::Visible, m_Countdown, 40);
-OFFSET_ASSERT(btl::Unit::Visible, m_Count, 44);
-OFFSET_ASSERT(btl::Unit::Visible, m_Elapsed, 48);
-OFFSET_ASSERT(btl::Unit::Visible, m_BaseX, 52);
-OFFSET_ASSERT(btl::Unit::Visible, m_BaseY, 56);
-OFFSET_ASSERT(btl::Unit::Visible, m_PrevX, 60);
-OFFSET_ASSERT(btl::Unit::Visible, m_PrevY, 64);
-OFFSET_ASSERT(btl::Unit::Visible, m_PrevZ, 68);
-OFFSET_ASSERT(btl::Unit::Visible, m_PrevW, 72);
-OFFSET_ASSERT(btl::Unit::Visible, m_CurX, 76);
-OFFSET_ASSERT(btl::Unit::Visible, m_CurY, 80);
-OFFSET_ASSERT(btl::Unit::Visible, m_CurZ, 84);
-OFFSET_ASSERT(btl::Unit::Visible, m_CurW, 88);
-OFFSET_ASSERT(btl::Unit::Visible, m_TgtX, 92);
-OFFSET_ASSERT(btl::Unit::Visible, m_TgtY, 96);
-OFFSET_ASSERT(btl::Unit::Visible, m_TgtZ, 100);
-OFFSET_ASSERT(btl::Unit::Visible, m_TgtW, 104);
-OFFSET_ASSERT(btl::Unit::Visible, m_DeltaX, 108);
-OFFSET_ASSERT(btl::Unit::Visible, m_DeltaY, 112);
-OFFSET_ASSERT(btl::Unit::Visible, m_DeltaZ, 116);
-OFFSET_ASSERT(btl::Unit::Visible, m_DeltaW, 120);
-OFFSET_ASSERT(btl::Unit::Visible, m_unk7c, 124);
-OFFSET_ASSERT(btl::Unit::Visible, m_State, 140);
-OFFSET_ASSERT(btl::Unit::Visible, m_Age, 144);
-OFFSET_ASSERT(btl::Unit::Visible, m_BaseZ, 148);
-OFFSET_ASSERT(btl::Unit::Visible, m_BaseW, 152);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorR, 156);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorG, 160);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorB, 164);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorA, 168);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartR, 172);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartG, 176);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartB, 180);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorStartA, 184);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndR, 188);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndG, 192);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndB, 196);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorEndA, 200);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaR, 204);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaG, 208);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaB, 212);
-OFFSET_ASSERT(btl::Unit::Visible, m_ColorDeltaA, 216);
-OFFSET_ASSERT(btl::Unit::Visible, m_unkdc, 220);
-OFFSET_ASSERT(btl::Unit::Visible, m_Shown, 236);
-OFFSET_ASSERT(btl::Unit::Visible, m_unked, 237);
-OFFSET_ASSERT(btl::Unit::Visible, m_MulX, 240);
-OFFSET_ASSERT(btl::Unit::Visible, m_MulY, 244);
-OFFSET_ASSERT(btl::Unit::Visible, m_MulZ, 248);
-OFFSET_ASSERT(btl::Unit::Visible, m_MulW, 252);
-OFFSET_ASSERT(btl::Unit::Visible, m_PrevShown, 256);
-OFFSET_ASSERT(btl::Unit::Visible, m_unk101, 257);
+
+/// Size 0x108.
+class btl_Unit_Visible
+{
+public:
+    s32 m_Flags; ///< 0x0
+    f32 m_Speed; ///< 0x4
+    f32 m_Pos; ///< 0x8
+    f32 m_ScaleX; ///< 0xC
+    f32 m_ScaleY; ///< 0x10
+    f32 m_ScaleZ; ///< 0x14
+    f32 m_ScaleW; ///< 0x18
+    f32 m_Damping; ///< 0x1C
+    f32 m_Timer; ///< 0x20
+    f32 m_TimerMax; ///< 0x24
+    f32 m_Countdown; ///< 0x28
+    s32 m_Count; ///< 0x2C
+    f32 m_Elapsed; ///< 0x30
+    f32 m_BaseX; ///< 0x34
+    f32 m_BaseY; ///< 0x38
+    f32 m_PrevX; ///< 0x3C
+    f32 m_PrevY; ///< 0x40
+    f32 m_PrevZ; ///< 0x44
+    f32 m_PrevW; ///< 0x48
+    f32 m_CurX; ///< 0x4C
+    f32 m_CurY; ///< 0x50
+    f32 m_CurZ; ///< 0x54
+    f32 m_CurW; ///< 0x58
+    f32 m_TgtX; ///< 0x5C
+    f32 m_TgtY; ///< 0x60
+    f32 m_TgtZ; ///< 0x64
+    f32 m_TgtW; ///< 0x68
+    f32 m_DeltaX; ///< 0x6C
+    f32 m_DeltaY; ///< 0x70
+    f32 m_DeltaZ; ///< 0x74
+    f32 m_DeltaW; ///< 0x78
+    u8 m_unk7c[16]; ///< 0x7C
+    s32 m_State; ///< 0x8C
+    f32 m_Age; ///< 0x90
+    f32 m_BaseZ; ///< 0x94
+    f32 m_BaseW; ///< 0x98
+    f32 m_ColorR; ///< 0x9C
+    f32 m_ColorG; ///< 0xA0
+    f32 m_ColorB; ///< 0xA4
+    f32 m_ColorA; ///< 0xA8
+    f32 m_ColorStartR; ///< 0xAC
+    f32 m_ColorStartG; ///< 0xB0
+    f32 m_ColorStartB; ///< 0xB4
+    f32 m_ColorStartA; ///< 0xB8
+    f32 m_ColorEndR; ///< 0xBC
+    f32 m_ColorEndG; ///< 0xC0
+    f32 m_ColorEndB; ///< 0xC4
+    f32 m_ColorEndA; ///< 0xC8
+    f32 m_ColorDeltaR; ///< 0xCC
+    f32 m_ColorDeltaG; ///< 0xD0
+    f32 m_ColorDeltaB; ///< 0xD4
+    f32 m_ColorDeltaA; ///< 0xD8
+    u8 m_unkdc[16]; ///< 0xDC
+    u8 m_Shown; ///< 0xEC
+    u8 m_unked[3]; ///< 0xED
+    f32 m_MulX; ///< 0xF0
+    f32 m_MulY; ///< 0xF4
+    f32 m_MulZ; ///< 0xF8
+    f32 m_MulW; ///< 0xFC
+    u8 m_PrevShown; ///< 0x100
+    u8 m_unk101[7]; ///< 0x101
+
+    void Update(f32 deltaTime);
+};
+SIZE_ASSERT(btl_Unit_Visible, 264);
+OFFSET_ASSERT(btl_Unit_Visible, m_Flags, 0);
+OFFSET_ASSERT(btl_Unit_Visible, m_Speed, 4);
+OFFSET_ASSERT(btl_Unit_Visible, m_Pos, 8);
+OFFSET_ASSERT(btl_Unit_Visible, m_ScaleX, 12);
+OFFSET_ASSERT(btl_Unit_Visible, m_ScaleY, 16);
+OFFSET_ASSERT(btl_Unit_Visible, m_ScaleZ, 20);
+OFFSET_ASSERT(btl_Unit_Visible, m_ScaleW, 24);
+OFFSET_ASSERT(btl_Unit_Visible, m_Damping, 28);
+OFFSET_ASSERT(btl_Unit_Visible, m_Timer, 32);
+OFFSET_ASSERT(btl_Unit_Visible, m_TimerMax, 36);
+OFFSET_ASSERT(btl_Unit_Visible, m_Countdown, 40);
+OFFSET_ASSERT(btl_Unit_Visible, m_Count, 44);
+OFFSET_ASSERT(btl_Unit_Visible, m_Elapsed, 48);
+OFFSET_ASSERT(btl_Unit_Visible, m_BaseX, 52);
+OFFSET_ASSERT(btl_Unit_Visible, m_BaseY, 56);
+OFFSET_ASSERT(btl_Unit_Visible, m_PrevX, 60);
+OFFSET_ASSERT(btl_Unit_Visible, m_PrevY, 64);
+OFFSET_ASSERT(btl_Unit_Visible, m_PrevZ, 68);
+OFFSET_ASSERT(btl_Unit_Visible, m_PrevW, 72);
+OFFSET_ASSERT(btl_Unit_Visible, m_CurX, 76);
+OFFSET_ASSERT(btl_Unit_Visible, m_CurY, 80);
+OFFSET_ASSERT(btl_Unit_Visible, m_CurZ, 84);
+OFFSET_ASSERT(btl_Unit_Visible, m_CurW, 88);
+OFFSET_ASSERT(btl_Unit_Visible, m_TgtX, 92);
+OFFSET_ASSERT(btl_Unit_Visible, m_TgtY, 96);
+OFFSET_ASSERT(btl_Unit_Visible, m_TgtZ, 100);
+OFFSET_ASSERT(btl_Unit_Visible, m_TgtW, 104);
+OFFSET_ASSERT(btl_Unit_Visible, m_DeltaX, 108);
+OFFSET_ASSERT(btl_Unit_Visible, m_DeltaY, 112);
+OFFSET_ASSERT(btl_Unit_Visible, m_DeltaZ, 116);
+OFFSET_ASSERT(btl_Unit_Visible, m_DeltaW, 120);
+OFFSET_ASSERT(btl_Unit_Visible, m_unk7c, 124);
+OFFSET_ASSERT(btl_Unit_Visible, m_State, 140);
+OFFSET_ASSERT(btl_Unit_Visible, m_Age, 144);
+OFFSET_ASSERT(btl_Unit_Visible, m_BaseZ, 148);
+OFFSET_ASSERT(btl_Unit_Visible, m_BaseW, 152);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorR, 156);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorG, 160);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorB, 164);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorA, 168);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartR, 172);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartG, 176);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartB, 180);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorStartA, 184);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndR, 188);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndG, 192);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndB, 196);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorEndA, 200);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaR, 204);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaG, 208);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaB, 212);
+OFFSET_ASSERT(btl_Unit_Visible, m_ColorDeltaA, 216);
+OFFSET_ASSERT(btl_Unit_Visible, m_unkdc, 220);
+OFFSET_ASSERT(btl_Unit_Visible, m_Shown, 236);
+OFFSET_ASSERT(btl_Unit_Visible, m_unked, 237);
+OFFSET_ASSERT(btl_Unit_Visible, m_MulX, 240);
+OFFSET_ASSERT(btl_Unit_Visible, m_MulY, 244);
+OFFSET_ASSERT(btl_Unit_Visible, m_MulZ, 248);
+OFFSET_ASSERT(btl_Unit_Visible, m_MulW, 252);
+OFFSET_ASSERT(btl_Unit_Visible, m_PrevShown, 256);
+OFFSET_ASSERT(btl_Unit_Visible, m_unk101, 257);
 
 namespace btl { 
 /// Size 0x20.

@@ -8,7 +8,7 @@
 class gameBtlVoiceAlternatingByKind : public btlMsgDispatcher
 {
 public:
-    ~gameBtlVoiceAlternatingByKind();
+    virtual ~gameBtlVoiceAlternatingByKind();
     void PlayVoiceByKind(s64 a0, btl::Package *a1);
     void PlayVoiceTurnStart(btl::Package *a0);
     void PlayVoiceSkill(btl::Package *a0, s16 a1);

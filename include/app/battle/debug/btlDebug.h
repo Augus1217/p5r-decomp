@@ -3,6 +3,34 @@
 #include "types.h"
 #include "forward.h"
 
+namespace btl { 
+/// Size 0x20.
+union Debug_8_u
+{
+    u8 b[32]; ///< 0x0
+    s64 q[4]; ///< 0x0
+};
+}
+SIZE_ASSERT(btl::Debug_8_u, 32);
+OFFSET_ASSERT(btl::Debug_8_u, b, 0);
+OFFSET_ASSERT(btl::Debug_8_u, q, 0);
+
+namespace btl { 
+/// Size 0x48.
+class Debug
+{
+public:
+    btl::Debug_8_u m_spData; ///< 0x8
+    u8 m_spControlWidget[32]; ///< 0x28
+
+    virtual ~Debug();
+    s64 Create();
+};
+}
+SIZE_ASSERT(btl::Debug, 72);
+OFFSET_ASSERT(btl::Debug, m_spData, 8);
+OFFSET_ASSERT(btl::Debug, m_spControlWidget, 40);
+
 namespace btl { namespace camera { 
 /// Size 0x8.
 class UsuallyDebug

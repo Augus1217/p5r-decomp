@@ -8,6 +8,7 @@
 class btlVoiceCharaSupport : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceCharaSupport();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void PlayCriticalVoice(btl::Package *a0);
@@ -15,7 +16,6 @@ public:
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayDamageVoice(btl::Package *a0);
     virtual void OnBattleEnd();
-    ~btlVoiceCharaSupport();
     void PlayAmbushVoice(btl::Package *a0);
     void PlaySkillVoice(btl::Package *a0, s64 a3);
     s64 PlaySkillVoiceFlagged(btl::Package *a0, s64 a1, char a2);

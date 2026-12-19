@@ -24,12 +24,12 @@ public:
     u8 m_unk59[7]; ///< 0x59
 
     virtual s64 CreateChild(void *a0) = 0;
+    virtual ~Text();
     u8 *Scan(char *a0);
     gameScanner *Matches(hh::needle::MatchText *a0);
     s64 Accept(hh::needle::VisitorText *a0);
     void OnBegin();
     void OnEnd();
-    ~Text();
 };
 } }
 SIZE_ASSERT(hh::needle::Text, 96);

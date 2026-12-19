@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_Chara.h"
+#include "app/battle/btlAction_types.h"
 
 namespace btl { 
 /// Size 0x40.

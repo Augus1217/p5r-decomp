@@ -3,24 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x288.
-typedef struct btlBossBattleParam_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-    u8 unk274[4]; ///< 0x278
-    s32 mode; ///< 0x27C
-    s32 unk27c; ///< 0x280
-    u8 pad_284[4]; ///< 0x284
-} btlBossBattleParam_t;
-SIZE_ASSERT(btlBossBattleParam_t, 648);
-OFFSET_ASSERT(btlBossBattleParam_t, unk0, 0);
-OFFSET_ASSERT(btlBossBattleParam_t, unk26c, 624);
-OFFSET_ASSERT(btlBossBattleParam_t, unk274, 632);
-OFFSET_ASSERT(btlBossBattleParam_t, mode, 636);
-OFFSET_ASSERT(btlBossBattleParam_t, unk27c, 640);
-
 /// Size 0x38.
 class btlBossFormationController
 {
@@ -31,11 +13,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossBattleParam *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 IsReady();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(char *a0, btl::Package *a1);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 NopLeave();
     virtual s64 NopUpdate();
     virtual s64 NopDraw();

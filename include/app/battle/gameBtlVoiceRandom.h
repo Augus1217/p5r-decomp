@@ -8,8 +8,8 @@
 class gameBtlVoiceRandom : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceRandom();
     virtual void OnFinish();
-    ~gameBtlVoiceRandom();
     void PlayStartVoice(s64 a0, btl::Package *a3);
     void PlayReadyVoice(btl::Package *a0);
     void PlayDamageVoice(btl::Package *a0, s16 a3);

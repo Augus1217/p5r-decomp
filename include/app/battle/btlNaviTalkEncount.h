@@ -5,6 +5,24 @@
 #include "app/battle/btlAction_types.h"
 #include "app/battle/btlUnitList.h"
 
+/// Size 0x288.
+typedef struct btlBossBattleParam_tag
+{
+    u8 unk0[620]; ///< 0x0
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+    u8 unk274[4]; ///< 0x278
+    s32 mode; ///< 0x27C
+    s32 unk27c; ///< 0x280
+    u8 pad_284[4]; ///< 0x284
+} btlBossBattleParam;
+SIZE_ASSERT(btlBossBattleParam, 648);
+OFFSET_ASSERT(btlBossBattleParam, unk0, 0);
+OFFSET_ASSERT(btlBossBattleParam, unk26c, 624);
+OFFSET_ASSERT(btlBossBattleParam, unk274, 632);
+OFFSET_ASSERT(btlBossBattleParam, mode, 636);
+OFFSET_ASSERT(btlBossBattleParam, unk27c, 640);
+
 /// Size 0x2C0.
 typedef struct btlNaviTalkCueActionPackage_tag
 {
@@ -260,8 +278,8 @@ OFFSET_ASSERT(btlNaviTalkCueTargetParam, pUnit, 8);
 class btlNaviTalkEncount : public btlUnitList
 {
 public:
+    virtual ~btlNaviTalkEncount();
     virtual s64 TryInfoSupport(u16 a0);
-    ~btlNaviTalkEncount();
     void RequestBattleStart(btl::Package *a0, char a1, long double a2);
     s64 RequestRandomCue(btlNaviTalkRandomCuePackage *a0);
     s64 RequestCueByMode(btlNaviTalkCueByModePackage *a0);

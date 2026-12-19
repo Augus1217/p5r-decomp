@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBoss_LAST0.h"
 
-INCLUDE_ASM(_ZN3btl4boss5LAST010InitializeEP27btlBossLast0InitPackage_tag);
+INCLUDE_ASM(_ZN3btl4boss5LAST010InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss5LAST014PhaseBeginningEP28btlBossLast0PhasePackage_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST013ActionPrepareElP21btlBossActionData_tag);
 INCLUDE_ASM(_ZN3btl4boss5LAST031IsChangeSkillExtensionAnimationElP34btlBossLast0IsChangeAnimAction_tagt);

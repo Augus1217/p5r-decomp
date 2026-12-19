@@ -25,8 +25,8 @@ public:
     s8 m_isPaused; ///< 0x6E
     u8 m_unk6f[1]; ///< 0x6F
 
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 GetTotalDamage();
-    void Initialize();
     void Update(btlBossPackageUpdate *a0);
     void PhaseBeginning();
     void ActionPrepare(btlBossPackageActionPrepare *a0, btlBossActionData *a1);

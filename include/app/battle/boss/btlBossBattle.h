@@ -17,11 +17,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 HideModel();
-    virtual void Initialize(btlBossInitArg *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btl::Package *a0);
+    virtual void CreateFormationFilename();
     virtual void OnUpdate();
     virtual s64 NopUpdate();
     virtual void SetupBattle(btl::Package *a0);

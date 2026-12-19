@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossEvent0356.h"
 
-INCLUDE_ASM(_ZN16btlBossEvent035610InitializeEv);
+INCLUDE_ASM(_ZN16btlBossEvent035610InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN16btlBossEvent03569SortOrderElP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN16btlBossEvent03567OnResetEv);
 INCLUDE_ASM(_ZN16btlBossEvent035616UpdateTurnActionEP18btlBossTurnArg_tagP21btlBossActionData_tag);

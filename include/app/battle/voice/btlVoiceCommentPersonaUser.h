@@ -8,8 +8,8 @@
 class btlVoiceCommentPersonaUser : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceCommentPersonaUser();
     virtual void OnCounter(btl::Package *a0);
-    ~btlVoiceCommentPersonaUser();
     void OnAttack(s64 a0, btl::Package *a1);
     void OnDown(btl::Package *a0);
     void OnSkill(btl::Package *a0, u16 a1);

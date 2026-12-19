@@ -10,10 +10,12 @@ namespace btl { namespace boss {
 class TWIN : public btl::Boss
 {
 public:
-    u8 m_unk28[56]; ///< 0x28
+    u8 m_unk28[16]; ///< 0x28
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
+    u8 m_unk58[8]; ///< 0x58
 
     virtual ~TWIN();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual bool GetBossFlag();
     virtual s64 GetTotalDamage();
     virtual s64 ResetCompletionFlag();
@@ -36,6 +38,8 @@ public:
 } }
 SIZE_ASSERT(btl::boss::TWIN, 96);
 OFFSET_ASSERT(btl::boss::TWIN, m_unk28, 40);
+OFFSET_ASSERT(btl::boss::TWIN, m_spCameraAnim, 56);
+OFFSET_ASSERT(btl::boss::TWIN, m_unk58, 88);
 
 /// Size 0x10.
 typedef struct btlBattlePhaseArgComplexEntry_tag

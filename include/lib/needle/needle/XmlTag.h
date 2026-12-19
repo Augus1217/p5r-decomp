@@ -26,7 +26,7 @@ namespace hh { namespace needle {
 class XmlTag : public Scanner
 {
 public:
-    ~XmlTag();
+    virtual ~XmlTag();
     char *ParseEnd(char *a0);
     u64 *CreateNode(needleXmlContext *a0);
     gameScanner *MatchesName(needleXmlTagMatch *a0);

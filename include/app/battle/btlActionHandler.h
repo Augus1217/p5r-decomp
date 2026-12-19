@@ -40,7 +40,7 @@ SIZE_ASSERT(btlActionHandler, 8);
 class btlObject : public btlMsgDispatcher
 {
 public:
-    ~btlObject();
+    virtual ~btlObject();
 };
 SIZE_ASSERT(btlObject, 56);
 

@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossUnitFlag.h"
 
-INCLUDE_ASM(_ZN15btlBossUnitFlag10InitializeEP24btlBossInitializeArg_tag);
-INCLUDE_ASM(_ZN15btlBossUnitFlag23CreateFormationFilenameEP23btlBossFormationArg_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN15btlBossUnitFlag10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN15btlBossUnitFlag23CreateFormationFilenameEPN3btl7PackageE);
 INCLUDE_ASM(_ZN15btlBossUnitFlag10SetupUnitsEP24btlBossSetupUnitsArg_tag);
 INCLUDE_ASM(_ZN15btlBossUnitFlag15IsSpecialBattleEv);
 INCLUDE_ASM(_ZN15btlBossUnitFlag12IsTargetHeroElP26btlBossIsTargetHeroArg_tag);

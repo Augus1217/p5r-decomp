@@ -4,7 +4,7 @@
 #include "app/data/datGlobal.h"
 #include "app/battle/gfw/src/system/gfwMemory.h"
 
-INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEEaSERKS3_);
 INCLUDE_ASM(_ZN3btl4boss4BANK14CreateCutsceneEP27btlBoss_BANKCutsceneArg_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK10IsOwnEnemyEP24btlBoss_BANKEnemyArg_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK22PlayInfoSupportCommandEPNS_7PackageEN3gfw16SmartPointer_btl7Action_E);
@@ -32,7 +32,7 @@ void btlBossBANKActionList::DeleteNode(btlBossUnitNode *pNode)
 }
 
 INCLUDE_ASM(_ZN3btl4boss4BANK10InitializeEPNS_7PackageE);
-INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4BANK23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK9SortOrderEP31btlBossBANKSortOrderPackage_tagP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4BANK14PhaseBeginningEP36btlBossBANKPhaseBeginningPackage_tag);

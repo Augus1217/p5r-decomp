@@ -9,10 +9,8 @@ namespace btl { namespace boss {
 class LAST1 : public btl::Boss
 {
 public:
-    u8 m_unk28[24]; ///< 0x28
-    void *m_pNode; ///< 0x40
-    btlSmartPtrLink *m_pLink; ///< 0x48
-    void *m_pCameraAnim; ///< 0x50
+    u8 m_unk28[16]; ///< 0x28
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s16 m_Genus; ///< 0x5C
     u8 m_unk5e[2]; ///< 0x5E
@@ -37,6 +35,8 @@ public:
     void *m_pPersonaBuf; ///< 0xA0
 
     virtual ~LAST1();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 TryActionEndTurn();
     virtual bool GetBossFlag();
     virtual s64 GetProgressId(btlBossLast1ProgressPackage *a0);
@@ -50,7 +50,6 @@ public:
     virtual bool IsFlagUnset(btlActor *a0);
     virtual s64 Load(btl::Package *a0);
     bool IsReady();
-    void CreateFormationFilename(btlPackageHeadScene *a0, btl::Package *a1);
     virtual s64 ActionPrepare(btl::Package *a0, btl::Action *a1);
     s64 ActionAIStart(btl::Package *a0, btl::CameraController *a1);
     void Update(btlPackageHeadUpdate *a0, btlBossActionContext *a1);
@@ -84,9 +83,7 @@ public:
 } }
 SIZE_ASSERT(btl::boss::LAST1, 168);
 OFFSET_ASSERT(btl::boss::LAST1, m_unk28, 40);
-OFFSET_ASSERT(btl::boss::LAST1, m_pNode, 64);
-OFFSET_ASSERT(btl::boss::LAST1, m_pLink, 72);
-OFFSET_ASSERT(btl::boss::LAST1, m_pCameraAnim, 80);
+OFFSET_ASSERT(btl::boss::LAST1, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::LAST1, m_CommandPanelLayer, 88);
 OFFSET_ASSERT(btl::boss::LAST1, m_Genus, 92);
 OFFSET_ASSERT(btl::boss::LAST1, m_unk5e, 94);
@@ -744,22 +741,6 @@ SIZE_ASSERT(btlPackageHeadLink, 16);
 OFFSET_ASSERT(btlPackageHeadLink, unk0, 0);
 OFFSET_ASSERT(btlPackageHeadLink, unk8, 8);
 
-/// Size 0x278.
-typedef struct btlPackageHeadScene_tag
-{
-    u8 unk0[24]; ///< 0x0
-    btlSceneRefLink *pSceneRef; ///< 0x18
-    s64 pScene; ///< 0x20
-    u8 unk28[588]; ///< 0x28
-    s32 flags; ///< 0x274
-} btlPackageHeadScene;
-SIZE_ASSERT(btlPackageHeadScene, 632);
-OFFSET_ASSERT(btlPackageHeadScene, unk0, 0);
-OFFSET_ASSERT(btlPackageHeadScene, pSceneRef, 24);
-OFFSET_ASSERT(btlPackageHeadScene, pScene, 32);
-OFFSET_ASSERT(btlPackageHeadScene, unk28, 40);
-OFFSET_ASSERT(btlPackageHeadScene, flags, 628);
-
 /// Size 0x138.
 typedef struct btlPackageHeadSkillAnim_tag
 {
@@ -819,16 +800,6 @@ typedef struct btlPackageHeadUpdate_tag
 SIZE_ASSERT(btlPackageHeadUpdate, 640);
 OFFSET_ASSERT(btlPackageHeadUpdate, unk0, 0);
 OFFSET_ASSERT(btlPackageHeadUpdate, state, 636);
-
-/// Size 0x10.
-typedef struct btlSceneRefLink_tag
-{
-    u8 unk0[8]; ///< 0x0
-    s64 pRefTarget; ///< 0x8
-} btlSceneRefLink;
-SIZE_ASSERT(btlSceneRefLink, 16);
-OFFSET_ASSERT(btlSceneRefLink, unk0, 0);
-OFFSET_ASSERT(btlSceneRefLink, pRefTarget, 8);
 
 /// Size 0xC8.
 typedef struct datEnemyCylinder_tag

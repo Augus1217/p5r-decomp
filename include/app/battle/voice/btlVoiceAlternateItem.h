@@ -8,6 +8,7 @@
 class btlVoiceAlternateItem : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceAlternateItem();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void OnReset();
@@ -15,7 +16,6 @@ public:
     virtual void PlayDebuffVoice(btl::Package *a0);
     virtual void PlayVictoryVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceAlternateItem();
     void PlayBattleStartVoice(btl::Package *a0);
     void PlaySkillVoice(btl::Package *a0, u16 a1);
     s64 PlaySkillVoiceFlagged(s64 a0, s64 a1, char a2);

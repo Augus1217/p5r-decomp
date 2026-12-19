@@ -27,17 +27,6 @@ SIZE_ASSERT(btlBossCommandOwner, 32);
 OFFSET_ASSERT(btlBossCommandOwner, unk0, 0);
 OFFSET_ASSERT(btlBossCommandOwner, pCommand, 24);
 
-/// Size 0x278.
-typedef struct btlBossFilenameOwner_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-} btlBossFilenameOwner;
-SIZE_ASSERT(btlBossFilenameOwner, 632);
-OFFSET_ASSERT(btlBossFilenameOwner, unk0, 0);
-OFFSET_ASSERT(btlBossFilenameOwner, unk26c, 624);
-
 /// Size 0x38.
 class btlBossFormation
 {
@@ -52,11 +41,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossInitOwner *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(s64 a0, s64 a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btlBossFilenameOwner *owner, btl::Package *package);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void OnReset();
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -187,17 +176,6 @@ OFFSET_ASSERT(btlBossFormation, m_IsBusy, 52);
 OFFSET_ASSERT(btlBossFormation, m_IsOpened, 53);
 OFFSET_ASSERT(btlBossFormation, m_IsClosed, 54);
 OFFSET_ASSERT(btlBossFormation, m_unk37, 55);
-
-/// Size 0x278.
-typedef struct btlBossInitOwner_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-} btlBossInitOwner;
-SIZE_ASSERT(btlBossInitOwner, 632);
-OFFSET_ASSERT(btlBossInitOwner, unk0, 0);
-OFFSET_ASSERT(btlBossInitOwner, unk26c, 624);
 
 /// Size 0x280.
 typedef struct btlBossParamOwner_tag

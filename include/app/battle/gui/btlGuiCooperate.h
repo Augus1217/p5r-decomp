@@ -6,23 +6,11 @@
 #include "app/battle/gui/btlGuiSystem.h"
 
 namespace btl { 
-/// Size 0x20.
-union guiCooperate_10_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::guiCooperate_10_u, 32);
-OFFSET_ASSERT(btl::guiCooperate_10_u, b, 0);
-OFFSET_ASSERT(btl::guiCooperate_10_u, q, 0);
-
-namespace btl { 
 /// Size 0x68.
 class guiCooperate : public guiSystem
 {
 public:
-    btl::guiCooperate_10_u m_spAction; ///< 0x10
+    gfw::SmartPointer<btl::Action> m_spAction; ///< 0x10
     s32 m_Type; ///< 0x30
     s32 m_State; ///< 0x34
     PAK_FILE *m_pFile; ///< 0x38

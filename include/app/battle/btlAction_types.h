@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlStruct.h"
 #include "app/battle/gfw/src/system/gfwFiber.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 #include "app/data/datSkill.h"
 #include "app/data/datUnit.h"
 #include "app/event/evtCommand.h"
@@ -30,41 +31,9 @@ OFFSET_ASSERT(_C3AD596546F8B2B617B3DDAC6587CCD2, i32, 0);
 OFFSET_ASSERT(_C3AD596546F8B2B617B3DDAC6587CCD2, f32_, 0);
 
 #ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Debug_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Debug_8_u, 32);
-OFFSET_ASSERT(btl::Debug_8_u, b, 0);
-OFFSET_ASSERT(btl::Debug_8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x48.
-class Debug
-{
-public:
-    btl::Debug_8_u m_spData; ///< 0x8
-    u8 m_spControlWidget[32]; ///< 0x28
-
-    virtual ~Debug();
-    s64 Create();
-};
-}
-SIZE_ASSERT(btl::Debug, 72);
-OFFSET_ASSERT(btl::Debug, m_spData, 8);
-OFFSET_ASSERT(btl::Debug, m_spControlWidget, 40);
-#endif
-
-#ifdef __cplusplus
 namespace gfw { 
 /// Size 0x18.
-class SmartPointerBase
+class SmartPointerBase : public MemObject
 {
 public:
     gfw::SmartPointerBase *m_pPrev; ///< 0x8
@@ -145,6 +114,19 @@ OFFSET_ASSERT(gfw::SmartPointer<>, m_p, 24);
 #ifdef __cplusplus
 namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
+class Unit_ : public gfw::SmartPointerBase
+{
+public:
+    btl::Unit *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Unit_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Unit_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
 class AI_ : public gfw::SmartPointerBase
 {
 public:
@@ -153,6 +135,19 @@ public:
 } }
 SIZE_ASSERT(gfw::SmartPointer_btl::AI_, 32);
 OFFSET_ASSERT(gfw::SmartPointer_btl::AI_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class Animation_ : public gfw::SmartPointerBase
+{
+public:
+    btl::Animation *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Animation_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Animation_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -189,19 +184,26 @@ SIZE_ASSERT(gfw::PointerList<>, 32);
 #endif
 
 #ifdef __cplusplus
+namespace gfw { namespace SmartPointer_gfw { 
+/// Size 0x20.
+class Effect_ : public gfw::SmartPointerBase
+{
+public:
+    gfw::Effect *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Effect_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Effect_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
 namespace btl { 
 /// Size 0x228.
 class Action
 {
 public:
-    union StatusEffect_8_u;
-    union StatusEffect_28_u;
-    union StatusEffect_48_u;
-    union StatusEffect_68_u;
-    union StatusEffect_88_u;
     class StatusEffect;
     struct Flag;
-    union IconEffect_8_u;
     class IconEffect;
     struct IconEffect_18_t;
     struct IconEffect_20_t;
@@ -210,47 +212,23 @@ public:
     struct StatusEffect_58_t;
     struct StatusEffect_78_t;
     struct StatusEffect_98_t;
-    /// Size 0x20.
-    union StatusEffect_8_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
-    /// Size 0x20.
-    union StatusEffect_28_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
-    /// Size 0x20.
-    union StatusEffect_48_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
-    /// Size 0x20.
-    union StatusEffect_68_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
-    /// Size 0x20.
-    union StatusEffect_88_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
+    union IconEffect_8_u;
+    union StatusEffect_8_u;
+    union StatusEffect_28_u;
+    union StatusEffect_48_u;
+    union StatusEffect_68_u;
+    union StatusEffect_88_u;
     /// Size 0xA8.
     class StatusEffect
     {
     public:
         s32 m_CurrentTerm; ///< 0x0
         u8 m_unk4[4]; ///< 0x4
-        btl::Action::StatusEffect_8_u m_spTermEffect; ///< 0x8
-        btl::Action::StatusEffect_28_u m_spDownEffect; ///< 0x28
-        btl::Action::StatusEffect_48_u m_spStrongEffect; ///< 0x48
-        btl::Action::StatusEffect_68_u m_spCowardlyEffect; ///< 0x68
-        btl::Action::StatusEffect_88_u m_spVoltageEffect; ///< 0x88
+        gfw::SmartPointer<gfw::Effect> m_spTermEffect; ///< 0x8
+        gfw::SmartPointer<gfw::Effect> m_spDownEffect; ///< 0x28
+        gfw::SmartPointer<gfw::Effect> m_spStrongEffect; ///< 0x48
+        gfw::SmartPointer<gfw::Effect> m_spCowardlyEffect; ///< 0x68
+        gfw::SmartPointer<gfw::Effect> m_spVoltageEffect; ///< 0x88
 
         void Update(btl::Package *pkg, gfw::SmartPointer<btl::Unit> spUnit);
         void Cleanup(btl::Package *pkg, char term, char down, char strong, char cowardly, char volt);
@@ -261,19 +239,13 @@ public:
         s32 TurningToNextAction; ///< 0x0
         s32 PursuitCorporate; ///< 0x4
     };
-    /// Size 0x20.
-    union IconEffect_8_u
-    {
-        u8 b[32]; ///< 0x0
-        s64 q[4]; ///< 0x0
-    };
     /// Size 0x28.
     class IconEffect
     {
     public:
         f32 m_CurrentTime; ///< 0x0
         f32 m_Duration; ///< 0x4
-        btl::Action::IconEffect_8_u m_spEffect; ///< 0x8
+        gfw::SmartPointer<gfw::Effect> m_spEffect; ///< 0x8
 
         void Cleanup(btl::Package *pkg);
         void Update(btl::Package *pkg, gfw::SmartPointer<btl::Unit> a1, f32 deltaTime);
@@ -320,13 +292,49 @@ public:
         u8 unk0[8]; ///< 0x0
         s64 unk8; ///< 0x8
     };
+    /// Size 0x20.
+    union IconEffect_8_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    /// Size 0x20.
+    union StatusEffect_8_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    /// Size 0x20.
+    union StatusEffect_28_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    /// Size 0x20.
+    union StatusEffect_48_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    /// Size 0x20.
+    union StatusEffect_68_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    /// Size 0x20.
+    union StatusEffect_88_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
     btl::Action::Flag m_Flags; ///< 0x8
     s16 m_Ctrl; ///< 0x10
     u8 m_unk12[6]; ///< 0x12
-    gfw::SmartPointer<> m_spUnit; ///< 0x18
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
     gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
-    gfw::SmartPointer<> m_spAnimation; ///< 0x60
+    gfw::SmartPointer<btl::Animation> m_spAnimation; ///< 0x60
     gfw::SmartPointer<> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
@@ -5367,20 +5375,6 @@ OFFSET_ASSERT(btlSkillOutputWork, pData, 24);
 
 #ifdef __cplusplus
 namespace btl { 
-/// Size 0x20.
-union Animation_8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Animation_8_u, 32);
-OFFSET_ASSERT(btl::Animation_8_u, b, 0);
-OFFSET_ASSERT(btl::Animation_8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
 /// Size 0x1F8.
 class Animation
 {
@@ -5393,7 +5387,7 @@ public:
         u8 m_Count; ///< 0x20
         u8 m_unk21[3]; ///< 0x21
     };
-    btl::Animation_8_u m_spUnit; ///< 0x8
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x8
     gfw::ObjectList<> m_RequestQueue; ///< 0x28
     void *m_CurrentReq; ///< 0x48
     u8 m_Valid; ///< 0x50
@@ -5686,7 +5680,7 @@ OFFSET_ASSERT(btlAnimRequest, pSlot, 0);
 class btlAnimation
 {
 public:
-    u8 m_spUnit[32]; ///< 0x8
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x8
     gfw::ObjectList<> m_RequestQueue; ///< 0x28
     void *m_CurrentReq; ///< 0x48
     u8 m_Valid; ///< 0x50
@@ -6297,7 +6291,7 @@ SIZE_ASSERT(gfw::SmartPointer_btl::event::Area_, 8);
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0x28.
-class Boss
+class Boss : public gfw::MemObject
 {
 public:
     gfw::SmartPointer<btl::event::Cutscene> m_spSequenceAnimation; ///< 0x8
@@ -6306,11 +6300,11 @@ public:
     virtual void vf2();
     virtual s64 vf3();
     virtual s64 vf4();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s32 SortOrder(btl::Package *a0);
     virtual void StartCharacterOrder(btl::Package *pkg, gfw::SmartPointer<btl::Action> spAction);
     virtual btl::CameraController *ResetCamera(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 vf10();
     virtual void PhaseEnding(btl::Package *a0);
     virtual void PhaseUpdate(btl::Package *a0);
@@ -6647,6 +6641,1577 @@ SIZE_ASSERT(btlVirtualCallObject, 8);
 OFFSET_ASSERT(btlVirtualCallObject, pVtbl, 0);
 
 #ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class CameraSequenceAnimation_ : public gfw::SmartPointerBase
+{
+public:
+    btl::CameraSequenceAnimation *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::CameraSequenceAnimation_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::CameraSequenceAnimation_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0xA8.
+class BANK : public btl::Boss
+{
+public:
+    s32 m_CommandPanelLayer; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
+    s32 m_PanelLayer; ///< 0x58
+    s32 m_LastAction; ///< 0x5C
+    s32 m_Count; ///< 0x60
+    f32 m_AnimSpeed; ///< 0x64
+    s8 m_IsSet; ///< 0x68
+    s8 m_IsActive; ///< 0x69
+    s8 m_IsLocked; ///< 0x6A
+    s8 m_IsReady; ///< 0x6B
+    s32 m_Speed; ///< 0x6C
+    s16 m_State; ///< 0x70
+    u8 unk72[2]; ///< 0x72
+    s32 m_RumbleStrength; ///< 0x74
+    s32 m_Rumble; ///< 0x78
+    s32 m_RumbleTime; ///< 0x7C
+    s8 m_IsRumble; ///< 0x80
+    u8 unk79[3]; ///< 0x81
+    s32 m_Step; ///< 0x84
+    s64 m_pHolder; ///< 0x88
+    s64 m_pListNext; ///< 0x90
+    btl::boss::BANK_98_t *m_pBankList; ///< 0x98
+    s64 m_pBank; ///< 0xA0
+
+    virtual ~BANK();
+    virtual void Initialize(btl::Package *pkg);
+    virtual btl::CameraController *ResetCamera(btl::Package *a0);
+    virtual void CreateFormationFilename(btl::Package *pkg);
+    virtual void UpdateTranslate(btlBoss_BANKNodePackage *a0);
+    virtual s64 TryActionEndTurn();
+    virtual void UnitUpdateControl(btlBossBANKPackageUpdate *a0, btlBossBANKUnitAction *a1, f32 a2);
+    virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual f64 GetSkillShotTiming(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
+    virtual bool GetBossFlag();
+    virtual s64 Clear();
+    virtual s64 Hit(void *a0, void *a1);
+    virtual s64 Reset();
+    virtual s64 PlayInfoSupportCommand(btlBossBANKPackageSlot *a0, btlBossBANKUnitAction *a1);
+    virtual void SetParam(s64 a0, s64 a1, btlBossBANKOrderFlagHolder *a2);
+    virtual s64 Start(btlBossBANKPackageUnitSetup *a0, s32 a1);
+    virtual s64 GetBlendTime(btlBossBANKPackageQuery *query, f32 *blendTime);
+    virtual s32 GetEnemyId(btlBossBANKPackageState *a0);
+    virtual s64 IsEnd();
+    virtual s64 SetMode(s64 a0);
+    virtual s64 SetSubMode(s64 a0);
+    void CreateCutscene(btlBoss_BANKCutsceneArg *a0);
+    bool IsOwnEnemy(btlBoss_BANKEnemyArg *a0);
+    s64 PlayInfoSupportCommand(btl::Package *a0, gfw::SmartPointer_btl::Action_ a1);
+    s64 GetCommandId(btlBoss_BANKCommandArg *a0);
+    s64 *Destruct();
+    void DestructAndFree();
+    s64 SortOrder(btlBossBANKSortOrderPackage *a0, btlBossUnitList *a1);
+    virtual void PhaseBeginning(btl::Package *a0);
+    void PhaseBeginning(btlBossBANKPhaseBeginningPackage *a0);
+    void ActionFinish(btlBossBANKOrderPackage *a0);
+    void ActionEndTurn(btlBossBANKActionEndTurnPackage *a0, btlBossBANKEndTurnAction *a1);
+    void ActionStandby(btl::Package *a0, btlBossBANKStandbyAction *a1);
+    virtual s64 ActionAIStart(btl::Package *a0, btl::Action *a1);
+    void Update(btlBossBANKUpdatePackage *pkg, btlBossBANKUpdateAction *action);
+    s64 Update(btlBossBANKSummonPackage *a0, btlBossBANKSummonAI *a1);
+    s64 IsPersonaPreparationAppearance(s64 a0, btlBoss_BANKUpdateAction *a1, s16 a2);
+    char IsChangeSkillExtensionAnimation(btl::Package *pkg, gfw::SmartPointer<btl::Action> a1, u16 skillID);
+    s64 ActionStandby();
+    s64 ActionAIEnd(btlBossBANKHoldUpPackage *a0);
+    void HoldUpResult();
+    s64 ResetPackage();
+    virtual void CalculateCamera(btl::Package *a0, btl::CameraController *a1, f32 a2);
+    void UpdateLocation(btlBoss_BANKLocationPoint *a0, s64 a1, s64 a2, btlBoss_BANKLocationUnit *a3);
+    bool IsLookingTargetOnCommandview(s64 a0, btlBossBANKLookAction *a1);
+    bool IsPlayerUnitPair(btlBossBANKStandbyAction *a0, btlBossBANKStandbyAction *a1);
+    s64 GetCameraBounds(btlBossBANKPackageReset *out);
+    s64 GetEnemyScale(btlBossBANKPackageParam *out, btlBossBANKParamUnit *unit);
+    bool ActionPrepare(s64 a0, btlBossBANKActionTarget *a1);
+    void AdjustEfficacy(btlBossBANKPackageSession *a0, s64 a1, btlBossBANKActionTarget *a2);
+    void CreateCutscene(btlBossBANKPackageCheck *a0);
+    long double CheckPackage(btl::Package *a0, s64 a1);
+    s64 IsSequenceDone(btlBossBANKPackageAction *a0);
+    s64 ApplyStage();
+};
+} }
+SIZE_ASSERT(btl::boss::BANK, 168);
+OFFSET_ASSERT(btl::boss::BANK, m_CommandPanelLayer, 40);
+OFFSET_ASSERT(btl::boss::BANK, unk2c, 44);
+OFFSET_ASSERT(btl::boss::BANK, m_spCameraAnim, 56);
+OFFSET_ASSERT(btl::boss::BANK, m_PanelLayer, 88);
+OFFSET_ASSERT(btl::boss::BANK, m_LastAction, 92);
+OFFSET_ASSERT(btl::boss::BANK, m_Count, 96);
+OFFSET_ASSERT(btl::boss::BANK, m_AnimSpeed, 100);
+OFFSET_ASSERT(btl::boss::BANK, m_IsSet, 104);
+OFFSET_ASSERT(btl::boss::BANK, m_IsActive, 105);
+OFFSET_ASSERT(btl::boss::BANK, m_IsLocked, 106);
+OFFSET_ASSERT(btl::boss::BANK, m_IsReady, 107);
+OFFSET_ASSERT(btl::boss::BANK, m_Speed, 108);
+OFFSET_ASSERT(btl::boss::BANK, m_State, 112);
+OFFSET_ASSERT(btl::boss::BANK, unk72, 114);
+OFFSET_ASSERT(btl::boss::BANK, m_RumbleStrength, 116);
+OFFSET_ASSERT(btl::boss::BANK, m_Rumble, 120);
+OFFSET_ASSERT(btl::boss::BANK, m_RumbleTime, 124);
+OFFSET_ASSERT(btl::boss::BANK, m_IsRumble, 128);
+OFFSET_ASSERT(btl::boss::BANK, unk79, 129);
+OFFSET_ASSERT(btl::boss::BANK, m_Step, 132);
+OFFSET_ASSERT(btl::boss::BANK, m_pHolder, 136);
+OFFSET_ASSERT(btl::boss::BANK, m_pListNext, 144);
+OFFSET_ASSERT(btl::boss::BANK, m_pBankList, 152);
+OFFSET_ASSERT(btl::boss::BANK, m_pBank, 160);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace boss { 
+/// Size 0x10.
+struct BANK_98_t
+{
+    u8 unk0[8]; ///< 0x0
+    s64 m_pNext; ///< 0x8
+};
+} }
+SIZE_ASSERT(btl::boss::BANK_98_t, 16);
+OFFSET_ASSERT(btl::boss::BANK_98_t, unk0, 0);
+OFFSET_ASSERT(btl::boss::BANK_98_t, m_pNext, 8);
+#endif
+
+/// Size 0x9B0.
+typedef struct btlBossBANKActionEndTurnPackage_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 pEventRef; ///< 0x78
+    s64 pOrder; ///< 0x80
+    u8 unk88[80]; ///< 0x88
+    s64 pNode; ///< 0xD8
+    s64 pCameraFlags; ///< 0xE0
+    u8 unke8[72]; ///< 0xE8
+    s64 pUnitList; ///< 0x130
+    u8 unk138[584]; ///< 0x138
+#ifdef __cplusplus
+    btl::CompensationData compensation; ///< 0x380
+#else
+    u8 compensation[112]; ///< 0x380
+#endif
+    u8 unk3f0[1240]; ///< 0x3F0
+    s64 pScript; ///< 0x8C8
+    u8 unk8d0[208]; ///< 0x8D0
+    s64 pSmartNode; ///< 0x9A0
+    s64 pSmartLink; ///< 0x9A8
+} btlBossBANKActionEndTurnPackage;
+SIZE_ASSERT(btlBossBANKActionEndTurnPackage, 2480);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pEventRef, 120);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pOrder, 128);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk88, 136);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pNode, 216);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pCameraFlags, 224);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unke8, 232);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pUnitList, 304);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk138, 312);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, compensation, 896);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk3f0, 1008);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pScript, 2248);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, unk8d0, 2256);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartNode, 2464);
+OFFSET_ASSERT(btlBossBANKActionEndTurnPackage, pSmartLink, 2472);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlBossBANKActionList
+{
+public:
+    virtual ~btlBossBANKActionList();
+    s64 CreateNode(s64 a0, s64 a3, s64 a4);
+    void DeleteNode(btlBossUnitNode *pNode);
+};
+SIZE_ASSERT(btlBossBANKActionList, 8);
+#endif
+
+/// Size 0x10.
+typedef struct btlBossBANKActionNodeLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKActionNodeLink;
+SIZE_ASSERT(btlBossBANKActionNodeLink, 16);
+OFFSET_ASSERT(btlBossBANKActionNodeLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKActionNodeLink, unk8, 8);
+
+/// Size 0x28.
+typedef struct btlBossBANKActionNode_tag
+{
+    void *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlBossBANKActionNodeLink *pLink; ///< 0x20
+} btlBossBANKActionNode;
+SIZE_ASSERT(btlBossBANKActionNode, 40);
+OFFSET_ASSERT(btlBossBANKActionNode, pNext, 0);
+OFFSET_ASSERT(btlBossBANKActionNode, unk8, 8);
+OFFSET_ASSERT(btlBossBANKActionNode, pLink, 32);
+
+/// Size 0x10.
+typedef struct btlBossBANKActionTargetLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pTarget; ///< 0x8
+} btlBossBANKActionTargetLink;
+SIZE_ASSERT(btlBossBANKActionTargetLink, 16);
+OFFSET_ASSERT(btlBossBANKActionTargetLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKActionTargetLink, pTarget, 8);
+
+/// Size 0x60.
+typedef struct btlBossBANKActionTarget_tag
+{
+    u8 unk0[80]; ///< 0x0
+    btlBossBANKActionTargetLink *pLink; ///< 0x50
+    s64 pVector; ///< 0x58
+} btlBossBANKActionTarget;
+SIZE_ASSERT(btlBossBANKActionTarget, 96);
+OFFSET_ASSERT(btlBossBANKActionTarget, unk0, 0);
+OFFSET_ASSERT(btlBossBANKActionTarget, pLink, 80);
+OFFSET_ASSERT(btlBossBANKActionTarget, pVector, 88);
+
+/// Size 0x10.
+typedef struct btlBossBANKCommandActionArg_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKCommandActionArg;
+SIZE_ASSERT(btlBossBANKCommandActionArg, 16);
+OFFSET_ASSERT(btlBossBANKCommandActionArg, unk0, 0);
+OFFSET_ASSERT(btlBossBANKCommandActionArg, unk8, 8);
+
+#ifdef __cplusplus
+/// Size 0x30.
+class btlBossBANKCommandActionBody_tag
+{
+public:
+    u8 unk8[32]; ///< 0x8
+    btlBossBANKCommandActionArg *unk28; ///< 0x28
+
+    virtual ~btlBossBANKCommandActionBody_tag();
+};
+SIZE_ASSERT(btlBossBANKCommandActionBody, 48);
+OFFSET_ASSERT(btlBossBANKCommandActionBody, unk8, 8);
+OFFSET_ASSERT(btlBossBANKCommandActionBody, unk28, 40);
+#endif
+
+/// Size 0x20.
+typedef struct btlBossBANKCommandAction_tag
+{
+    s64 pVtbl; ///< 0x0
+    void *pNode; ///< 0x8
+    void *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlBossBANKCommandActionBody *pBody; ///< 0x18
+#else
+    void *pBody; ///< 0x18
+#endif
+} btlBossBANKCommandAction;
+SIZE_ASSERT(btlBossBANKCommandAction, 32);
+OFFSET_ASSERT(btlBossBANKCommandAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKCommandAction, pNode, 8);
+OFFSET_ASSERT(btlBossBANKCommandAction, pNext, 16);
+OFFSET_ASSERT(btlBossBANKCommandAction, pBody, 24);
+
+#ifdef __cplusplus
+/// Size 0x30.
+class btlBossBANKCommandUnitBody_tag
+{
+public:
+    u8 unk8[32]; ///< 0x8
+    btlBossBANKCutsceneNodeList *pNodeList; ///< 0x28
+
+    virtual ~btlBossBANKCommandUnitBody_tag();
+};
+SIZE_ASSERT(btlBossBANKCommandUnitBody, 48);
+OFFSET_ASSERT(btlBossBANKCommandUnitBody, unk8, 8);
+OFFSET_ASSERT(btlBossBANKCommandUnitBody, pNodeList, 40);
+#endif
+
+/// Size 0x20.
+typedef struct btlBossBANKCommandUnit_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pNode; ///< 0x8
+    void *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlBossBANKCommandUnitBody *pBody; ///< 0x18
+#else
+    void *pBody; ///< 0x18
+#endif
+} btlBossBANKCommandUnit;
+SIZE_ASSERT(btlBossBANKCommandUnit, 32);
+OFFSET_ASSERT(btlBossBANKCommandUnit, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKCommandUnit, pNode, 8);
+OFFSET_ASSERT(btlBossBANKCommandUnit, pNext, 16);
+OFFSET_ASSERT(btlBossBANKCommandUnit, pBody, 24);
+
+/// Size 0x280.
+typedef struct btlBossBANKCommand_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 commandId; ///< 0x27C
+} btlBossBANKCommand;
+SIZE_ASSERT(btlBossBANKCommand, 640);
+OFFSET_ASSERT(btlBossBANKCommand, unk0, 0);
+OFFSET_ASSERT(btlBossBANKCommand, commandId, 636);
+
+/// Size 0x10.
+typedef struct btlBossBANKCutsceneNodeList2_tag
+{
+    u8 pPrev[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossBANKCutsceneNodeList2;
+SIZE_ASSERT(btlBossBANKCutsceneNodeList2, 16);
+OFFSET_ASSERT(btlBossBANKCutsceneNodeList2, pPrev, 0);
+OFFSET_ASSERT(btlBossBANKCutsceneNodeList2, pNext, 8);
+
+/// Size 0x10.
+typedef struct btlBossBANKCutsceneNodeList_tag
+{
+    u8 pPrev[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossBANKCutsceneNodeList;
+SIZE_ASSERT(btlBossBANKCutsceneNodeList, 16);
+OFFSET_ASSERT(btlBossBANKCutsceneNodeList, pPrev, 0);
+OFFSET_ASSERT(btlBossBANKCutsceneNodeList, pNext, 8);
+
+/// Size 0x138.
+typedef struct btlBossBANKCutscene_tag
+{
+    u8 unk0[12]; ///< 0x0
+    s32 cutsceneId; ///< 0xC
+    u8 unk10[288]; ///< 0x10
+    btlBossBANKActionNode *pAction; ///< 0x130
+} btlBossBANKCutscene;
+SIZE_ASSERT(btlBossBANKCutscene, 312);
+OFFSET_ASSERT(btlBossBANKCutscene, unk0, 0);
+OFFSET_ASSERT(btlBossBANKCutscene, cutsceneId, 12);
+OFFSET_ASSERT(btlBossBANKCutscene, unk10, 16);
+OFFSET_ASSERT(btlBossBANKCutscene, pAction, 304);
+
+/// Size 0x60.
+typedef struct btlBossBANKEndTurnAction_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pVtable; ///< 0x8
+    s32 count; ///< 0x10
+    u8 unk14[60]; ///< 0x14
+    s64 pList; ///< 0x50
+    s64 pEffect; ///< 0x58
+} btlBossBANKEndTurnAction;
+SIZE_ASSERT(btlBossBANKEndTurnAction, 96);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, pVtable, 8);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, count, 16);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, unk14, 20);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, pList, 80);
+OFFSET_ASSERT(btlBossBANKEndTurnAction, pEffect, 88);
+
+/// Size 0x280.
+typedef struct btlBossBANKEnemy_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 enemyId; ///< 0x27C
+} btlBossBANKEnemy;
+SIZE_ASSERT(btlBossBANKEnemy, 640);
+OFFSET_ASSERT(btlBossBANKEnemy, unk0, 0);
+OFFSET_ASSERT(btlBossBANKEnemy, enemyId, 636);
+
+/// Size 0x20.
+typedef struct btlBossBANKEventUnit_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pUnit; ///< 0x18
+} btlBossBANKEventUnit;
+SIZE_ASSERT(btlBossBANKEventUnit, 32);
+OFFSET_ASSERT(btlBossBANKEventUnit, unk0, 0);
+OFFSET_ASSERT(btlBossBANKEventUnit, pUnit, 24);
+
+/// Size 0x138.
+typedef struct btlBossBANKHoldUpPackage_tag
+{
+    u8 unk0[272]; ///< 0x0
+    s64 pEntryList; ///< 0x110
+    u8 unk118[24]; ///< 0x118
+    s64 pEntries; ///< 0x130
+} btlBossBANKHoldUpPackage;
+SIZE_ASSERT(btlBossBANKHoldUpPackage, 312);
+OFFSET_ASSERT(btlBossBANKHoldUpPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKHoldUpPackage, pEntryList, 272);
+OFFSET_ASSERT(btlBossBANKHoldUpPackage, unk118, 280);
+OFFSET_ASSERT(btlBossBANKHoldUpPackage, pEntries, 304);
+
+/// Size 0x10.
+typedef struct btlBossBANKListLink_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pUnit; ///< 0x8
+} btlBossBANKListLink;
+SIZE_ASSERT(btlBossBANKListLink, 16);
+OFFSET_ASSERT(btlBossBANKListLink, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKListLink, pUnit, 8);
+
+/// Size 0x10.
+typedef struct btlBossBANKLocationPoint_tag
+{
+    s64 pOwner; ///< 0x0
+    s32 flags; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+} btlBossBANKLocationPoint;
+SIZE_ASSERT(btlBossBANKLocationPoint, 16);
+OFFSET_ASSERT(btlBossBANKLocationPoint, pOwner, 0);
+OFFSET_ASSERT(btlBossBANKLocationPoint, flags, 8);
+OFFSET_ASSERT(btlBossBANKLocationPoint, unkc, 12);
+
+/// Size 0x38.
+typedef struct btlBossBANKLocationUnit_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    s64 pActorRef; ///< 0x28
+    s64 pActor; ///< 0x30
+} btlBossBANKLocationUnit;
+SIZE_ASSERT(btlBossBANKLocationUnit, 56);
+OFFSET_ASSERT(btlBossBANKLocationUnit, unk0, 0);
+OFFSET_ASSERT(btlBossBANKLocationUnit, pUnit, 8);
+OFFSET_ASSERT(btlBossBANKLocationUnit, unk10, 16);
+OFFSET_ASSERT(btlBossBANKLocationUnit, pActorRef, 40);
+OFFSET_ASSERT(btlBossBANKLocationUnit, pActor, 48);
+
+/// Size 0x30.
+typedef struct btlBossBANKLookActionBody_tag
+{
+    btlBossBANKListLink *pLink; ///< 0x0
+    u8 unk8[32]; ///< 0x8
+    btlBossBANKLookActionTarget *pTarget; ///< 0x28
+} btlBossBANKLookActionBody;
+SIZE_ASSERT(btlBossBANKLookActionBody, 48);
+OFFSET_ASSERT(btlBossBANKLookActionBody, pLink, 0);
+OFFSET_ASSERT(btlBossBANKLookActionBody, unk8, 8);
+OFFSET_ASSERT(btlBossBANKLookActionBody, pTarget, 40);
+
+/// Size 0x10.
+typedef struct btlBossBANKLookActionTarget_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlBossBANKLookActionTarget;
+SIZE_ASSERT(btlBossBANKLookActionTarget, 16);
+OFFSET_ASSERT(btlBossBANKLookActionTarget, unk0, 0);
+OFFSET_ASSERT(btlBossBANKLookActionTarget, pOwner, 8);
+
+/// Size 0x20.
+typedef struct btlBossBANKLookAction_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlBossBANKLookActionBody *pBody; ///< 0x18
+} btlBossBANKLookAction;
+SIZE_ASSERT(btlBossBANKLookAction, 32);
+OFFSET_ASSERT(btlBossBANKLookAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKLookAction, pBody, 24);
+
+/// Size 0x18.
+typedef struct btlBossBANKMeshList_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 count; ///< 0x8
+    u8 unkc[4]; ///< 0xC
+    s64 pEntry; ///< 0x10
+} btlBossBANKMeshList;
+SIZE_ASSERT(btlBossBANKMeshList, 24);
+OFFSET_ASSERT(btlBossBANKMeshList, unk0, 0);
+OFFSET_ASSERT(btlBossBANKMeshList, count, 8);
+OFFSET_ASSERT(btlBossBANKMeshList, unkc, 12);
+OFFSET_ASSERT(btlBossBANKMeshList, pEntry, 16);
+
+/// Size 0x3.
+typedef struct btlBossBANKMeshStateFlags_tag
+{
+    u8 unk0[2]; ///< 0x0
+    u8 unk2; ///< 0x2
+} btlBossBANKMeshStateFlags;
+SIZE_ASSERT(btlBossBANKMeshStateFlags, 3);
+OFFSET_ASSERT(btlBossBANKMeshStateFlags, unk0, 0);
+OFFSET_ASSERT(btlBossBANKMeshStateFlags, unk2, 2);
+
+/// Size 0x10.
+typedef struct btlBossBANKMeshStateRef_tag
+{
+    u8 unk0[8]; ///< 0x0
+    btlBossBANKMeshStateFlags *unk8; ///< 0x8
+} btlBossBANKMeshStateRef;
+SIZE_ASSERT(btlBossBANKMeshStateRef, 16);
+OFFSET_ASSERT(btlBossBANKMeshStateRef, unk0, 0);
+OFFSET_ASSERT(btlBossBANKMeshStateRef, unk8, 8);
+
+/// Size 0x20.
+typedef struct btlBossBANKMeshState_tag
+{
+    btlBossBANKMeshList *pMeshList; ///< 0x0
+    u8 unk8[16]; ///< 0x8
+    btlBossBANKMeshStateRef *unk18; ///< 0x18
+} btlBossBANKMeshState;
+SIZE_ASSERT(btlBossBANKMeshState, 32);
+OFFSET_ASSERT(btlBossBANKMeshState, pMeshList, 0);
+OFFSET_ASSERT(btlBossBANKMeshState, unk8, 8);
+OFFSET_ASSERT(btlBossBANKMeshState, unk18, 24);
+
+/// Size 0x150.
+typedef struct btlBossBANKModelState_tag
+{
+    s64 pVtbl; ///< 0x0
+    u8 unk8[320]; ///< 0x8
+    btlBossBANKMeshState *pMeshState; ///< 0x148
+} btlBossBANKModelState;
+SIZE_ASSERT(btlBossBANKModelState, 336);
+OFFSET_ASSERT(btlBossBANKModelState, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKModelState, unk8, 8);
+OFFSET_ASSERT(btlBossBANKModelState, pMeshState, 328);
+
+/// Size 0x20.
+typedef struct btlBossBANKMovableAction_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pWork; ///< 0x18
+} btlBossBANKMovableAction;
+SIZE_ASSERT(btlBossBANKMovableAction, 32);
+OFFSET_ASSERT(btlBossBANKMovableAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKMovableAction, pWork, 24);
+
+/// Size 0x138.
+typedef struct btlBossBANKNodePackage_tag
+{
+    u8 unk0[304]; ///< 0x0
+    s64 pEntryList; ///< 0x130
+} btlBossBANKNodePackage;
+SIZE_ASSERT(btlBossBANKNodePackage, 312);
+OFFSET_ASSERT(btlBossBANKNodePackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKNodePackage, pEntryList, 304);
+
+/// Size 0xA8.
+typedef struct btlBossBANKObjectView_tag
+{
+    u8 unk0[144]; ///< 0x0
+    s64 unk90; ///< 0x90
+    s64 unk98; ///< 0x98
+    s64 pParent; ///< 0xA0
+} btlBossBANKObjectView;
+SIZE_ASSERT(btlBossBANKObjectView, 168);
+OFFSET_ASSERT(btlBossBANKObjectView, unk0, 0);
+OFFSET_ASSERT(btlBossBANKObjectView, unk90, 144);
+OFFSET_ASSERT(btlBossBANKObjectView, unk98, 152);
+OFFSET_ASSERT(btlBossBANKObjectView, pParent, 160);
+
+/// Size 0x80.
+typedef struct btlBossBANKOrderEntryActionVtbl_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 fnIsDone; ///< 0x78
+} btlBossBANKOrderEntryActionVtbl;
+SIZE_ASSERT(btlBossBANKOrderEntryActionVtbl, 128);
+OFFSET_ASSERT(btlBossBANKOrderEntryActionVtbl, unk0, 0);
+OFFSET_ASSERT(btlBossBANKOrderEntryActionVtbl, fnIsDone, 120);
+
+/// Size 0x8.
+typedef struct btlBossBANKOrderEntryAction_tag
+{
+    btlBossBANKOrderEntryActionVtbl *pVtbl; ///< 0x0
+} btlBossBANKOrderEntryAction;
+SIZE_ASSERT(btlBossBANKOrderEntryAction, 8);
+OFFSET_ASSERT(btlBossBANKOrderEntryAction, pVtbl, 0);
+
+/// Size 0x10.
+typedef struct btlBossBANKOrderEntryLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pEntry; ///< 0x8
+} btlBossBANKOrderEntryLink;
+SIZE_ASSERT(btlBossBANKOrderEntryLink, 16);
+OFFSET_ASSERT(btlBossBANKOrderEntryLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKOrderEntryLink, pEntry, 8);
+
+/// Size 0x30.
+typedef struct btlBossBANKOrderEntry_tag
+{
+    btlBossBANKOrderEntry *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlBossBANKOrderEntryLink *pLink; ///< 0x20
+    btlBossBANKOrderEntryAction *pAction; ///< 0x28
+} btlBossBANKOrderEntry;
+SIZE_ASSERT(btlBossBANKOrderEntry, 48);
+OFFSET_ASSERT(btlBossBANKOrderEntry, pNext, 0);
+OFFSET_ASSERT(btlBossBANKOrderEntry, unk8, 8);
+OFFSET_ASSERT(btlBossBANKOrderEntry, pLink, 32);
+OFFSET_ASSERT(btlBossBANKOrderEntry, pAction, 40);
+
+/// Size 0x10.
+typedef struct btlBossBANKOrderFlagEntry_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pFlags; ///< 0x8
+} btlBossBANKOrderFlagEntry;
+SIZE_ASSERT(btlBossBANKOrderFlagEntry, 16);
+OFFSET_ASSERT(btlBossBANKOrderFlagEntry, unk0, 0);
+OFFSET_ASSERT(btlBossBANKOrderFlagEntry, pFlags, 8);
+
+/// Size 0x20.
+typedef struct btlBossBANKOrderFlagHolder_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlBossBANKOrderFlagEntry *pEntry; ///< 0x18
+} btlBossBANKOrderFlagHolder;
+SIZE_ASSERT(btlBossBANKOrderFlagHolder, 32);
+OFFSET_ASSERT(btlBossBANKOrderFlagHolder, unk0, 0);
+OFFSET_ASSERT(btlBossBANKOrderFlagHolder, pEntry, 24);
+
+/// Size 0x138.
+typedef struct btlBossBANKOrderPackage_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossBANKOrderEntry *pEntry; ///< 0x130
+} btlBossBANKOrderPackage;
+SIZE_ASSERT(btlBossBANKOrderPackage, 312);
+OFFSET_ASSERT(btlBossBANKOrderPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKOrderPackage, pEntry, 304);
+
+#ifdef __cplusplus
+/// Size 0x130.
+class btlBossBANKPackage
+{
+public:
+    s64 m_TargetList; ///< 0x8
+    s64 m_PendingList; ///< 0x10
+    s64 m_pTargetHead; ///< 0x18
+    s64 m_pTargetTail; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    s64 m_pRefHolder; ///< 0x38
+    s64 m_CameraTrackList; ///< 0x40
+    btlBossCameraTrackNode *m_pCameraTrack; ///< 0x48
+    s64 m_pOwnedPackage; ///< 0x50
+    s32 unk58; ///< 0x58
+    u8 unk5c[12]; ///< 0x5C
+    s64 m_pRefLink; ///< 0x68
+    s64 m_LoopEffectList; ///< 0x70
+    btlBossLoopEffectNode *m_pLoopEffect; ///< 0x78
+    s64 m_pOwnedCheck; ///< 0x80
+    s64 m_pRefTarget; ///< 0x88
+    s64 m_LoopEffectBList; ///< 0x90
+    btlBossLoopEffectNodeB *m_pLoopEffectB; ///< 0x98
+    s64 m_pOwnedMovable; ///< 0xA0
+    s64 m_pRefSource; ///< 0xA8
+    s64 m_CounterList; ///< 0xB0
+    btlBossBANKPackageCounter *m_pCounter; ///< 0xB8
+    s64 m_pOwnedQuery; ///< 0xC0
+    s64 m_pRefUnit; ///< 0xC8
+    s64 m_TimerList; ///< 0xD0
+    btlBossBANKPackageTimer *m_pTimer; ///< 0xD8
+    s64 m_pOwnedAction; ///< 0xE0
+    s64 m_pRefItem; ///< 0xE8
+    s64 m_FlagsList; ///< 0xF0
+    btlBossBANKPackageFlags *m_pFlags; ///< 0xF8
+    s64 m_pOwnedNode; ///< 0x100
+    s64 m_InvokeList; ///< 0x108
+    btlBossBANKObjectLink *m_pInvokeHead; ///< 0x110
+    btlBossTrackNodeAlt *m_pInvokeTail; ///< 0x118
+    s64 m_pInvokeAlloc; ///< 0x120
+    s64 unk128; ///< 0x128
+
+    virtual ~btlBossBANKPackage();
+};
+SIZE_ASSERT(btlBossBANKPackage, 304);
+OFFSET_ASSERT(btlBossBANKPackage, m_TargetList, 8);
+OFFSET_ASSERT(btlBossBANKPackage, m_PendingList, 16);
+OFFSET_ASSERT(btlBossBANKPackage, m_pTargetHead, 24);
+OFFSET_ASSERT(btlBossBANKPackage, m_pTargetTail, 32);
+OFFSET_ASSERT(btlBossBANKPackage, unk28, 40);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefHolder, 56);
+OFFSET_ASSERT(btlBossBANKPackage, m_CameraTrackList, 64);
+OFFSET_ASSERT(btlBossBANKPackage, m_pCameraTrack, 72);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedPackage, 80);
+OFFSET_ASSERT(btlBossBANKPackage, unk58, 88);
+OFFSET_ASSERT(btlBossBANKPackage, unk5c, 92);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefLink, 104);
+OFFSET_ASSERT(btlBossBANKPackage, m_LoopEffectList, 112);
+OFFSET_ASSERT(btlBossBANKPackage, m_pLoopEffect, 120);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedCheck, 128);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefTarget, 136);
+OFFSET_ASSERT(btlBossBANKPackage, m_LoopEffectBList, 144);
+OFFSET_ASSERT(btlBossBANKPackage, m_pLoopEffectB, 152);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedMovable, 160);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefSource, 168);
+OFFSET_ASSERT(btlBossBANKPackage, m_CounterList, 176);
+OFFSET_ASSERT(btlBossBANKPackage, m_pCounter, 184);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedQuery, 192);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefUnit, 200);
+OFFSET_ASSERT(btlBossBANKPackage, m_TimerList, 208);
+OFFSET_ASSERT(btlBossBANKPackage, m_pTimer, 216);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedAction, 224);
+OFFSET_ASSERT(btlBossBANKPackage, m_pRefItem, 232);
+OFFSET_ASSERT(btlBossBANKPackage, m_FlagsList, 240);
+OFFSET_ASSERT(btlBossBANKPackage, m_pFlags, 248);
+OFFSET_ASSERT(btlBossBANKPackage, m_pOwnedNode, 256);
+OFFSET_ASSERT(btlBossBANKPackage, m_InvokeList, 264);
+OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeHead, 272);
+OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeTail, 280);
+OFFSET_ASSERT(btlBossBANKPackage, m_pInvokeAlloc, 288);
+OFFSET_ASSERT(btlBossBANKPackage, unk128, 296);
+#endif
+
+/// Size 0x28.
+typedef struct btlBossBANKPackageActionBody_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlBossBANKPackageActionMeta *unk20; ///< 0x20
+} btlBossBANKPackageActionBody;
+SIZE_ASSERT(btlBossBANKPackageActionBody, 40);
+OFFSET_ASSERT(btlBossBANKPackageActionBody, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageActionBody, unk20, 32);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageActionMeta_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKPackageActionMeta;
+SIZE_ASSERT(btlBossBANKPackageActionMeta, 16);
+OFFSET_ASSERT(btlBossBANKPackageActionMeta, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageActionMeta, unk8, 8);
+
+/// Size 0x138.
+typedef struct btlBossBANKPackageAction_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossBANKPackageActionBody *pEntryList; ///< 0x130
+} btlBossBANKPackageAction;
+SIZE_ASSERT(btlBossBANKPackageAction, 312);
+OFFSET_ASSERT(btlBossBANKPackageAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageAction, pEntryList, 304);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageCheckUnitLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKPackageCheckUnitLink;
+SIZE_ASSERT(btlBossBANKPackageCheckUnitLink, 16);
+OFFSET_ASSERT(btlBossBANKPackageCheckUnitLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageCheckUnitLink, unk8, 8);
+
+/// Size 0x28.
+typedef struct btlBossBANKPackageCheckUnit_tag
+{
+    void *pNext; ///< 0x0
+    u8 unk8[24]; ///< 0x8
+    btlBossBANKPackageCheckUnitLink *pLink; ///< 0x20
+} btlBossBANKPackageCheckUnit;
+SIZE_ASSERT(btlBossBANKPackageCheckUnit, 40);
+OFFSET_ASSERT(btlBossBANKPackageCheckUnit, pNext, 0);
+OFFSET_ASSERT(btlBossBANKPackageCheckUnit, unk8, 8);
+OFFSET_ASSERT(btlBossBANKPackageCheckUnit, pLink, 32);
+
+/// Size 0x138.
+typedef struct btlBossBANKPackageCheck_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossBANKPackageCheckUnit *pUnit; ///< 0x130
+} btlBossBANKPackageCheck;
+SIZE_ASSERT(btlBossBANKPackageCheck, 312);
+OFFSET_ASSERT(btlBossBANKPackageCheck, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageCheck, pUnit, 304);
+
+/// Size 0xE8.
+typedef struct btlBossBANKPackageMovable_tag
+{
+    u8 unk0[216]; ///< 0x0
+    s64 pLink; ///< 0xD8
+    s64 pMovable; ///< 0xE0
+} btlBossBANKPackageMovable;
+SIZE_ASSERT(btlBossBANKPackageMovable, 232);
+OFFSET_ASSERT(btlBossBANKPackageMovable, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageMovable, pLink, 216);
+OFFSET_ASSERT(btlBossBANKPackageMovable, pMovable, 224);
+
+/// Size 0x28.
+typedef struct btlBossBANKPackageParam_tag
+{
+    u8 unk0[16]; ///< 0x0
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 radius; ///< 0x20
+    f32 height; ///< 0x24
+} btlBossBANKPackageParam;
+SIZE_ASSERT(btlBossBANKPackageParam, 40);
+OFFSET_ASSERT(btlBossBANKPackageParam, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageParam, posX, 16);
+OFFSET_ASSERT(btlBossBANKPackageParam, posY, 20);
+OFFSET_ASSERT(btlBossBANKPackageParam, posZ, 24);
+OFFSET_ASSERT(btlBossBANKPackageParam, unk1c, 28);
+OFFSET_ASSERT(btlBossBANKPackageParam, radius, 32);
+OFFSET_ASSERT(btlBossBANKPackageParam, height, 36);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageQueryFilter_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKPackageQueryFilter;
+SIZE_ASSERT(btlBossBANKPackageQueryFilter, 16);
+OFFSET_ASSERT(btlBossBANKPackageQueryFilter, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageQueryFilter, unk8, 8);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageQueryHead_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pFirst; ///< 0x8
+} btlBossBANKPackageQueryHead;
+SIZE_ASSERT(btlBossBANKPackageQueryHead, 16);
+OFFSET_ASSERT(btlBossBANKPackageQueryHead, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageQueryHead, pFirst, 8);
+
+/// Size 0x28.
+typedef struct btlBossBANKPackageQueryParams_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlBossBANKPackageQueryFilter *unk20; ///< 0x20
+} btlBossBANKPackageQueryParams;
+SIZE_ASSERT(btlBossBANKPackageQueryParams, 40);
+OFFSET_ASSERT(btlBossBANKPackageQueryParams, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageQueryParams, unk20, 32);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageQueryTail_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLast; ///< 0x8
+} btlBossBANKPackageQueryTail;
+SIZE_ASSERT(btlBossBANKPackageQueryTail, 16);
+OFFSET_ASSERT(btlBossBANKPackageQueryTail, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageQueryTail, pLast, 8);
+
+#ifdef __cplusplus
+/// Size 0x118.
+class btlBossBANKPackageQueryUnit_tag
+{
+public:
+    u8 unk8[264]; ///< 0x8
+    btlBossBANKPackageQueryParams *pParams; ///< 0x110
+
+    virtual ~btlBossBANKPackageQueryUnit_tag();
+};
+SIZE_ASSERT(btlBossBANKPackageQueryUnit, 280);
+OFFSET_ASSERT(btlBossBANKPackageQueryUnit, unk8, 8);
+OFFSET_ASSERT(btlBossBANKPackageQueryUnit, pParams, 272);
+#endif
+
+/// Size 0x340.
+typedef struct btlBossBANKPackageQuery_tag
+{
+    u8 unk0[216]; ///< 0x0
+    btlBossBANKPackageQueryHead *pHead; ///< 0xD8
+#ifdef __cplusplus
+    btlBossBANKPackageQueryUnit *pUnit; ///< 0xE0
+#else
+    void *pUnit; ///< 0xE0
+#endif
+    u8 unke8[584]; ///< 0xE8
+    btlBossBANKPackageQueryTail *pTail; ///< 0x330
+    s64 pGui; ///< 0x338
+} btlBossBANKPackageQuery;
+SIZE_ASSERT(btlBossBANKPackageQuery, 832);
+OFFSET_ASSERT(btlBossBANKPackageQuery, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageQuery, pHead, 216);
+OFFSET_ASSERT(btlBossBANKPackageQuery, pUnit, 224);
+OFFSET_ASSERT(btlBossBANKPackageQuery, unke8, 232);
+OFFSET_ASSERT(btlBossBANKPackageQuery, pTail, 816);
+OFFSET_ASSERT(btlBossBANKPackageQuery, pGui, 824);
+
+/// Size 0x18.
+typedef struct btlBossBANKPackageReset_tag
+{
+    s64 vecA; ///< 0x0
+    s64 vecB; ///< 0x8
+    s64 vecC; ///< 0x10
+} btlBossBANKPackageReset;
+SIZE_ASSERT(btlBossBANKPackageReset, 24);
+OFFSET_ASSERT(btlBossBANKPackageReset, vecA, 0);
+OFFSET_ASSERT(btlBossBANKPackageReset, vecB, 8);
+OFFSET_ASSERT(btlBossBANKPackageReset, vecC, 16);
+
+/// Size 0x20.
+typedef struct btlBossBANKPackageSession_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pCounter; ///< 0x18
+} btlBossBANKPackageSession;
+SIZE_ASSERT(btlBossBANKPackageSession, 32);
+OFFSET_ASSERT(btlBossBANKPackageSession, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageSession, pCounter, 24);
+
+/// Size 0x360.
+typedef struct btlBossBANKPackageSlot_tag
+{
+    u8 unk0[848]; ///< 0x0
+    s64 pSlotWork; ///< 0x350
+    s64 pInfoSupport; ///< 0x358
+} btlBossBANKPackageSlot;
+SIZE_ASSERT(btlBossBANKPackageSlot, 864);
+OFFSET_ASSERT(btlBossBANKPackageSlot, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageSlot, pSlotWork, 848);
+OFFSET_ASSERT(btlBossBANKPackageSlot, pInfoSupport, 856);
+
+/// Size 0x280.
+typedef struct btlBossBANKPackageState_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 state; ///< 0x27C
+} btlBossBANKPackageState;
+SIZE_ASSERT(btlBossBANKPackageState, 640);
+OFFSET_ASSERT(btlBossBANKPackageState, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageState, state, 636);
+
+/// Size 0x10.
+typedef struct btlBossBANKPackageUnitSetupLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossBANKPackageUnitSetupLink;
+SIZE_ASSERT(btlBossBANKPackageUnitSetupLink, 16);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetupLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetupLink, pNext, 8);
+
+/// Size 0xA8.
+typedef struct btlBossBANKPackageUnitSetup_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossBANKPackageUnitSetupLink *pLink; ///< 0x28
+    s64 pActor; ///< 0x30
+    u8 unk38[88]; ///< 0x38
+    f32 posX; ///< 0x90
+    f32 posY; ///< 0x94
+    f32 posZ; ///< 0x98
+    u8 unk9c[4]; ///< 0x9C
+    f32 radius; ///< 0xA0
+    s32 index; ///< 0xA4
+} btlBossBANKPackageUnitSetup;
+SIZE_ASSERT(btlBossBANKPackageUnitSetup, 168);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, pUnit, 8);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, unk10, 16);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, pLink, 40);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, pActor, 48);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, unk38, 56);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, posX, 144);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, posY, 148);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, posZ, 152);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, unk9c, 156);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, radius, 160);
+OFFSET_ASSERT(btlBossBANKPackageUnitSetup, index, 164);
+
+/// Size 0x280.
+typedef struct btlBossBANKPackageUpdate_tag
+{
+    u8 unk0[304]; ///< 0x0
+    s64 pEntryList; ///< 0x130
+    u8 unk138[324]; ///< 0x138
+    s32 state; ///< 0x27C
+} btlBossBANKPackageUpdate;
+SIZE_ASSERT(btlBossBANKPackageUpdate, 640);
+OFFSET_ASSERT(btlBossBANKPackageUpdate, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPackageUpdate, pEntryList, 304);
+OFFSET_ASSERT(btlBossBANKPackageUpdate, unk138, 312);
+OFFSET_ASSERT(btlBossBANKPackageUpdate, state, 636);
+
+/// Size 0x10.
+typedef struct btlBossBANKParamUnitLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossBANKParamUnitLink;
+SIZE_ASSERT(btlBossBANKParamUnitLink, 16);
+OFFSET_ASSERT(btlBossBANKParamUnitLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKParamUnitLink, pNext, 8);
+
+/// Size 0xB8.
+typedef struct btlBossBANKParamUnit_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossBANKParamUnitLink *pLink; ///< 0x28
+    s64 pWork; ///< 0x30
+    u8 unk38[120]; ///< 0x38
+    s32 phase; ///< 0xB0
+    u8 pad_b4[4]; ///< 0xB4
+} btlBossBANKParamUnit;
+SIZE_ASSERT(btlBossBANKParamUnit, 184);
+OFFSET_ASSERT(btlBossBANKParamUnit, unk0, 0);
+OFFSET_ASSERT(btlBossBANKParamUnit, pUnit, 8);
+OFFSET_ASSERT(btlBossBANKParamUnit, unk10, 16);
+OFFSET_ASSERT(btlBossBANKParamUnit, pLink, 40);
+OFFSET_ASSERT(btlBossBANKParamUnit, pWork, 48);
+OFFSET_ASSERT(btlBossBANKParamUnit, unk38, 56);
+OFFSET_ASSERT(btlBossBANKParamUnit, phase, 176);
+
+/// Size 0x340.
+typedef struct btlBossBANKPhaseBeginningPackage_tag
+{
+    u8 unk0[304]; ///< 0x0
+    s64 pEntryList; ///< 0x130
+    u8 unk138[504]; ///< 0x138
+    s64 pLink; ///< 0x330
+    s64 pGui; ///< 0x338
+} btlBossBANKPhaseBeginningPackage;
+SIZE_ASSERT(btlBossBANKPhaseBeginningPackage, 832);
+OFFSET_ASSERT(btlBossBANKPhaseBeginningPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKPhaseBeginningPackage, pEntryList, 304);
+OFFSET_ASSERT(btlBossBANKPhaseBeginningPackage, unk138, 312);
+OFFSET_ASSERT(btlBossBANKPhaseBeginningPackage, pLink, 816);
+OFFSET_ASSERT(btlBossBANKPhaseBeginningPackage, pGui, 824);
+
+/// Size 0x20.
+typedef struct btlBossBANKSkillExtEntry_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pListLink; ///< 0x10
+    s64 pEffect; ///< 0x18
+} btlBossBANKSkillExtEntry;
+SIZE_ASSERT(btlBossBANKSkillExtEntry, 32);
+OFFSET_ASSERT(btlBossBANKSkillExtEntry, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSkillExtEntry, pListLink, 16);
+OFFSET_ASSERT(btlBossBANKSkillExtEntry, pEffect, 24);
+
+/// Size 0x10.
+typedef struct btlBossBANKSmartPointerNode_tag
+{
+    void *pVtbl; ///< 0x0
+    s64 pOwner; ///< 0x8
+} btlBossBANKSmartPointerNode;
+SIZE_ASSERT(btlBossBANKSmartPointerNode, 16);
+OFFSET_ASSERT(btlBossBANKSmartPointerNode, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKSmartPointerNode, pOwner, 8);
+
+/// Size 0x148.
+typedef struct btlBossBANKSortOrderPackage_tag
+{
+    u8 unk0[272]; ///< 0x0
+    s64 pEntryList; ///< 0x110
+    s64 pSortTail; ///< 0x118
+    s32 enabled; ///< 0x120
+    u8 unk124[12]; ///< 0x124
+    s64 pSortList; ///< 0x130
+    u8 unk138[8]; ///< 0x138
+    s32 count; ///< 0x140
+    u8 unk144[4]; ///< 0x144
+} btlBossBANKSortOrderPackage;
+SIZE_ASSERT(btlBossBANKSortOrderPackage, 328);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, pEntryList, 272);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, pSortTail, 280);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, enabled, 288);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk124, 292);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, pSortList, 304);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk138, 312);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, count, 320);
+OFFSET_ASSERT(btlBossBANKSortOrderPackage, unk144, 324);
+
+#ifdef __cplusplus
+/// Size 0x70.
+class btlBossBANKStandbyActionActor_tag
+{
+public:
+    s64 pUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossBANKStandbyActorSlot *pSlot; ///< 0x28
+    u8 unk30[56]; ///< 0x30
+    btlBossBANKStandbyActorTarget *unk68; ///< 0x68
+
+    virtual ~btlBossBANKStandbyActionActor_tag();
+};
+SIZE_ASSERT(btlBossBANKStandbyActionActor, 112);
+OFFSET_ASSERT(btlBossBANKStandbyActionActor, pUnit, 8);
+OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk10, 16);
+OFFSET_ASSERT(btlBossBANKStandbyActionActor, pSlot, 40);
+OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk30, 48);
+OFFSET_ASSERT(btlBossBANKStandbyActionActor, unk68, 104);
+#endif
+
+/// Size 0x10.
+typedef struct btlBossBANKStandbyActionUnit_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossBANKStandbyActionUnit;
+SIZE_ASSERT(btlBossBANKStandbyActionUnit, 16);
+OFFSET_ASSERT(btlBossBANKStandbyActionUnit, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKStandbyActionUnit, pLink, 8);
+
+/// Size 0x38.
+typedef struct btlBossBANKStandbyAction_tag
+{
+    u8 unk0[40]; ///< 0x0
+    btlBossBANKStandbyActionUnit *pUnit; ///< 0x28
+#ifdef __cplusplus
+    btlBossBANKStandbyActionActor *pActor; ///< 0x30
+#else
+    void *pActor; ///< 0x30
+#endif
+} btlBossBANKStandbyAction;
+SIZE_ASSERT(btlBossBANKStandbyAction, 56);
+OFFSET_ASSERT(btlBossBANKStandbyAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKStandbyAction, pUnit, 40);
+OFFSET_ASSERT(btlBossBANKStandbyAction, pActor, 48);
+
+/// Size 0x10.
+typedef struct btlBossBANKStandbyActorSlot_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKStandbyActorSlot;
+SIZE_ASSERT(btlBossBANKStandbyActorSlot, 16);
+OFFSET_ASSERT(btlBossBANKStandbyActorSlot, unk0, 0);
+OFFSET_ASSERT(btlBossBANKStandbyActorSlot, unk8, 8);
+
+/// Size 0x10.
+typedef struct btlBossBANKStandbyActorTarget_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKStandbyActorTarget;
+SIZE_ASSERT(btlBossBANKStandbyActorTarget, 16);
+OFFSET_ASSERT(btlBossBANKStandbyActorTarget, unk0, 0);
+OFFSET_ASSERT(btlBossBANKStandbyActorTarget, unk8, 8);
+
+/// Size 0xB0.
+typedef struct btlBossBANKSummonAI_tag
+{
+    s32 paramList[12]; ///< 0x0
+    s32 mode; ///< 0x30
+    u8 unk34[36]; ///< 0x34
+    s32 limit; ///< 0x58
+    u8 unk5c[60]; ///< 0x5C
+    s16 summonIdList[10]; ///< 0x98
+    s16 count; ///< 0xAC
+    u8 pad_ae[2]; ///< 0xAE
+} btlBossBANKSummonAI;
+SIZE_ASSERT(btlBossBANKSummonAI, 176);
+OFFSET_ASSERT(btlBossBANKSummonAI, paramList, 0);
+OFFSET_ASSERT(btlBossBANKSummonAI, mode, 48);
+OFFSET_ASSERT(btlBossBANKSummonAI, unk34, 52);
+OFFSET_ASSERT(btlBossBANKSummonAI, limit, 88);
+OFFSET_ASSERT(btlBossBANKSummonAI, unk5c, 92);
+OFFSET_ASSERT(btlBossBANKSummonAI, summonIdList, 152);
+OFFSET_ASSERT(btlBossBANKSummonAI, count, 172);
+
+/// Size 0x80.
+typedef struct btlBossBANKSummonPackageLinkData_tag
+{
+    u8 unk0[120]; ///< 0x0
+    s64 unk78; ///< 0x78
+} btlBossBANKSummonPackageLinkData;
+SIZE_ASSERT(btlBossBANKSummonPackageLinkData, 128);
+OFFSET_ASSERT(btlBossBANKSummonPackageLinkData, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSummonPackageLinkData, unk78, 120);
+
+/// Size 0x8.
+typedef struct btlBossBANKSummonPackageLink_tag
+{
+    btlBossBANKSummonPackageLinkData *unk0; ///< 0x0
+} btlBossBANKSummonPackageLink;
+SIZE_ASSERT(btlBossBANKSummonPackageLink, 8);
+OFFSET_ASSERT(btlBossBANKSummonPackageLink, unk0, 0);
+
+/// Size 0x10.
+typedef struct btlBossBANKSummonPackageMeta_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKSummonPackageMeta;
+SIZE_ASSERT(btlBossBANKSummonPackageMeta, 16);
+OFFSET_ASSERT(btlBossBANKSummonPackageMeta, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSummonPackageMeta, unk8, 8);
+
+/// Size 0x30.
+typedef struct btlBossBANKSummonPackageParts_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlBossBANKSummonPackageMeta *unk20; ///< 0x20
+    btlBossBANKSummonPackageLink *unk28; ///< 0x28
+} btlBossBANKSummonPackageParts;
+SIZE_ASSERT(btlBossBANKSummonPackageParts, 48);
+OFFSET_ASSERT(btlBossBANKSummonPackageParts, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSummonPackageParts, unk20, 32);
+OFFSET_ASSERT(btlBossBANKSummonPackageParts, unk28, 40);
+
+/// Size 0x278.
+typedef struct btlBossBANKSummonPackage_tag
+{
+    u8 unk0[304]; ///< 0x0
+    btlBossBANKSummonPackageParts *pParts; ///< 0x130
+    u8 unk138[308]; ///< 0x138
+    u8 pad_26c[4]; ///< 0x26C
+    s64 unk26c; ///< 0x270
+} btlBossBANKSummonPackage;
+SIZE_ASSERT(btlBossBANKSummonPackage, 632);
+OFFSET_ASSERT(btlBossBANKSummonPackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSummonPackage, pParts, 304);
+OFFSET_ASSERT(btlBossBANKSummonPackage, unk138, 312);
+OFFSET_ASSERT(btlBossBANKSummonPackage, unk26c, 624);
+
+/// Size 0x10.
+typedef struct btlBossBANKSummonUnitList_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossBANKSummonUnitList;
+SIZE_ASSERT(btlBossBANKSummonUnitList, 16);
+OFFSET_ASSERT(btlBossBANKSummonUnitList, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSummonUnitList, pLink, 8);
+
+/// Size 0x280.
+typedef struct btlBossBANKSupport_tag
+{
+    u8 unk0[636]; ///< 0x0
+    s32 commandId; ///< 0x27C
+} btlBossBANKSupport;
+SIZE_ASSERT(btlBossBANKSupport, 640);
+OFFSET_ASSERT(btlBossBANKSupport, unk0, 0);
+OFFSET_ASSERT(btlBossBANKSupport, commandId, 636);
+
+/// Size 0x10.
+typedef struct btlBossBANKTargetActionArg_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKTargetActionArg;
+SIZE_ASSERT(btlBossBANKTargetActionArg, 16);
+OFFSET_ASSERT(btlBossBANKTargetActionArg, unk0, 0);
+OFFSET_ASSERT(btlBossBANKTargetActionArg, unk8, 8);
+
+#ifdef __cplusplus
+/// Size 0x80.
+class btlBossBANKTargetActionBody_tag
+{
+public:
+    u8 unk8[32]; ///< 0x8
+    btlBossBANKCutsceneNodeList2 *pCutsceneList; ///< 0x28
+    btlBossBANKUnitSlot *pUnitSlot; ///< 0x30
+    u8 unk38[56]; ///< 0x38
+    btlBossBANKTargetActionArg *unk70; ///< 0x70
+    btlBossBANKTargetActionChain *unk78; ///< 0x78
+
+    virtual ~btlBossBANKTargetActionBody_tag();
+};
+SIZE_ASSERT(btlBossBANKTargetActionBody, 128);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, unk8, 8);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, pCutsceneList, 40);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, pUnitSlot, 48);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, unk38, 56);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, unk70, 112);
+OFFSET_ASSERT(btlBossBANKTargetActionBody, unk78, 120);
+#endif
+
+/// Size 0x18.
+typedef struct btlBossBANKTargetActionChainNode_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 unk10; ///< 0x10
+} btlBossBANKTargetActionChainNode;
+SIZE_ASSERT(btlBossBANKTargetActionChainNode, 24);
+OFFSET_ASSERT(btlBossBANKTargetActionChainNode, unk0, 0);
+OFFSET_ASSERT(btlBossBANKTargetActionChainNode, unk10, 16);
+
+/// Size 0x8.
+typedef struct btlBossBANKTargetActionChain_tag
+{
+    btlBossBANKTargetActionChainNode *unk0; ///< 0x0
+} btlBossBANKTargetActionChain;
+SIZE_ASSERT(btlBossBANKTargetActionChain, 8);
+OFFSET_ASSERT(btlBossBANKTargetActionChain, unk0, 0);
+
+/// Size 0x20.
+typedef struct btlBossBANKTargetAction_tag
+{
+    s64 pVtbl; ///< 0x0
+    void *pList; ///< 0x8
+    btlBossBANKSmartPointerNode *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlBossBANKTargetActionBody *pBody; ///< 0x18
+#else
+    void *pBody; ///< 0x18
+#endif
+} btlBossBANKTargetAction;
+SIZE_ASSERT(btlBossBANKTargetAction, 32);
+OFFSET_ASSERT(btlBossBANKTargetAction, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKTargetAction, pList, 8);
+OFFSET_ASSERT(btlBossBANKTargetAction, pNext, 16);
+OFFSET_ASSERT(btlBossBANKTargetAction, pBody, 24);
+
+/// Size 0x10.
+typedef struct btlBossBANKTargetUnitArg_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKTargetUnitArg;
+SIZE_ASSERT(btlBossBANKTargetUnitArg, 16);
+OFFSET_ASSERT(btlBossBANKTargetUnitArg, unk0, 0);
+OFFSET_ASSERT(btlBossBANKTargetUnitArg, unk8, 8);
+
+#ifdef __cplusplus
+/// Size 0x30.
+class btlBossBANKTargetUnitBody_tag
+{
+public:
+    u8 unk8[8]; ///< 0x8
+    s16 flags; ///< 0x10
+    u8 unk12[22]; ///< 0x12
+    btlBossBANKTargetUnitArg *unk28; ///< 0x28
+
+    virtual ~btlBossBANKTargetUnitBody_tag();
+};
+SIZE_ASSERT(btlBossBANKTargetUnitBody, 48);
+OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk8, 8);
+OFFSET_ASSERT(btlBossBANKTargetUnitBody, flags, 16);
+OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk12, 18);
+OFFSET_ASSERT(btlBossBANKTargetUnitBody, unk28, 40);
+#endif
+
+/// Size 0x20.
+typedef struct btlBossBANKTargetUnit_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pList; ///< 0x8
+    btlBossBANKSmartPointerNode *pNext; ///< 0x10
+#ifdef __cplusplus
+    btlBossBANKTargetUnitBody *pBody; ///< 0x18
+#else
+    void *pBody; ///< 0x18
+#endif
+} btlBossBANKTargetUnit;
+SIZE_ASSERT(btlBossBANKTargetUnit, 32);
+OFFSET_ASSERT(btlBossBANKTargetUnit, pVtbl, 0);
+OFFSET_ASSERT(btlBossBANKTargetUnit, pList, 8);
+OFFSET_ASSERT(btlBossBANKTargetUnit, pNext, 16);
+OFFSET_ASSERT(btlBossBANKTargetUnit, pBody, 24);
+
+/// Size 0x20.
+typedef struct btlBossBANKUnitAction_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pHolder; ///< 0x18
+} btlBossBANKUnitAction;
+SIZE_ASSERT(btlBossBANKUnitAction, 32);
+OFFSET_ASSERT(btlBossBANKUnitAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnitAction, pHolder, 24);
+
+/// Size 0x78.
+typedef struct btlBossBANKUnitSlot_tag
+{
+    u8 unk0[104]; ///< 0x0
+    s64 pUnitControl; ///< 0x68
+    s64 pNext; ///< 0x70
+} btlBossBANKUnitSlot;
+SIZE_ASSERT(btlBossBANKUnitSlot, 120);
+OFFSET_ASSERT(btlBossBANKUnitSlot, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnitSlot, pUnitControl, 104);
+OFFSET_ASSERT(btlBossBANKUnitSlot, pNext, 112);
+
+/// Size 0x3.
+typedef struct btlBossBANKUnitStateFlags_tag
+{
+    u8 unk0[2]; ///< 0x0
+    u8 flags; ///< 0x2
+} btlBossBANKUnitStateFlags;
+SIZE_ASSERT(btlBossBANKUnitStateFlags, 3);
+OFFSET_ASSERT(btlBossBANKUnitStateFlags, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnitStateFlags, flags, 2);
+
+/// Size 0x10.
+typedef struct btlBossBANKUnitStateLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlBossBANKUnitStateLink;
+SIZE_ASSERT(btlBossBANKUnitStateLink, 16);
+OFFSET_ASSERT(btlBossBANKUnitStateLink, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnitStateLink, pNext, 8);
+
+/// Size 0x38.
+typedef struct btlBossBANKUnitState_tag
+{
+    u8 unk0[8]; ///< 0x0
+    btlBossBANKUnitStateFlags *pFlags; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossBANKUnitStateLink *pLink; ///< 0x28
+    btlBossBANKModelState *pModel; ///< 0x30
+} btlBossBANKUnitState;
+SIZE_ASSERT(btlBossBANKUnitState, 56);
+OFFSET_ASSERT(btlBossBANKUnitState, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnitState, pFlags, 8);
+OFFSET_ASSERT(btlBossBANKUnitState, unk10, 16);
+OFFSET_ASSERT(btlBossBANKUnitState, pLink, 40);
+OFFSET_ASSERT(btlBossBANKUnitState, pModel, 48);
+
+/// Size 0x20.
+typedef struct btlBossBANKUnit_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlBossBANKUnitState *pState; ///< 0x18
+} btlBossBANKUnit;
+SIZE_ASSERT(btlBossBANKUnit, 32);
+OFFSET_ASSERT(btlBossBANKUnit, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUnit, pState, 24);
+
+/// Size 0x10.
+typedef struct btlBossBANKUpdateActionSkill_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pLink; ///< 0x8
+} btlBossBANKUpdateActionSkill;
+SIZE_ASSERT(btlBossBANKUpdateActionSkill, 16);
+OFFSET_ASSERT(btlBossBANKUpdateActionSkill, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUpdateActionSkill, pLink, 8);
+
+/// Size 0x78.
+typedef struct btlBossBANKUpdateActionTargetData_tag
+{
+    u8 unk0[112]; ///< 0x0
+    s64 unk70; ///< 0x70
+} btlBossBANKUpdateActionTargetData;
+SIZE_ASSERT(btlBossBANKUpdateActionTargetData, 120);
+OFFSET_ASSERT(btlBossBANKUpdateActionTargetData, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUpdateActionTargetData, unk70, 112);
+
+/// Size 0x10.
+typedef struct btlBossBANKUpdateActionTargetList_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlBossBANKUpdateActionTargetList;
+SIZE_ASSERT(btlBossBANKUpdateActionTargetList, 16);
+OFFSET_ASSERT(btlBossBANKUpdateActionTargetList, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUpdateActionTargetList, unk8, 8);
+
+/// Size 0x8.
+typedef struct btlBossBANKUpdateActionTargetRef_tag
+{
+    btlBossBANKUpdateActionTargetData *unk0; ///< 0x0
+} btlBossBANKUpdateActionTargetRef;
+SIZE_ASSERT(btlBossBANKUpdateActionTargetRef, 8);
+OFFSET_ASSERT(btlBossBANKUpdateActionTargetRef, unk0, 0);
+
+#ifdef __cplusplus
+/// Size 0x58.
+class btlBossBANKUpdateActionTarget_tag
+{
+public:
+    s64 pUnit; ///< 0x8
+    u8 unk10[56]; ///< 0x10
+    btlBossBANKUpdateActionTargetList *pList; ///< 0x48
+    btlBossBANKUpdateActionTargetRef *pRef; ///< 0x50
+
+    virtual ~btlBossBANKUpdateActionTarget_tag();
+};
+SIZE_ASSERT(btlBossBANKUpdateActionTarget, 88);
+OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pUnit, 8);
+OFFSET_ASSERT(btlBossBANKUpdateActionTarget, unk10, 16);
+OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pList, 72);
+OFFSET_ASSERT(btlBossBANKUpdateActionTarget, pRef, 80);
+#endif
+
+/// Size 0x60.
+typedef struct btlBossBANKUpdateAction_tag
+{
+    u8 unk0[40]; ///< 0x0
+    s64 pLink; ///< 0x28
+#ifdef __cplusplus
+    btlBossBANKUpdateActionTarget *pTarget; ///< 0x30
+#else
+    void *pTarget; ///< 0x30
+#endif
+    u8 unk38[24]; ///< 0x38
+    btlBossBANKUpdateActionSkill *pSkill; ///< 0x50
+    s64 pParam; ///< 0x58
+} btlBossBANKUpdateAction;
+SIZE_ASSERT(btlBossBANKUpdateAction, 96);
+OFFSET_ASSERT(btlBossBANKUpdateAction, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUpdateAction, pLink, 40);
+OFFSET_ASSERT(btlBossBANKUpdateAction, pTarget, 48);
+OFFSET_ASSERT(btlBossBANKUpdateAction, unk38, 56);
+OFFSET_ASSERT(btlBossBANKUpdateAction, pSkill, 80);
+OFFSET_ASSERT(btlBossBANKUpdateAction, pParam, 88);
+
+/// Size 0x138.
+typedef struct btlBossBANKUpdatePackage_tag
+{
+    u8 unk0[272]; ///< 0x0
+    s64 pUnitList; ///< 0x110
+    u8 unk118[24]; ///< 0x118
+    s64 pNodeList; ///< 0x130
+} btlBossBANKUpdatePackage;
+SIZE_ASSERT(btlBossBANKUpdatePackage, 312);
+OFFSET_ASSERT(btlBossBANKUpdatePackage, unk0, 0);
+OFFSET_ASSERT(btlBossBANKUpdatePackage, pUnitList, 272);
+OFFSET_ASSERT(btlBossBANKUpdatePackage, unk118, 280);
+OFFSET_ASSERT(btlBossBANKUpdatePackage, pNodeList, 304);
+
+/// Size 0x18.
+typedef struct btlBossUnitNode_tag
+{
+    s64 pNext; ///< 0x0
+    s64 pLink; ///< 0x8
+    s64 pUnit; ///< 0x10
+} btlBossUnitNode;
+SIZE_ASSERT(btlBossUnitNode, 24);
+OFFSET_ASSERT(btlBossUnitNode, pNext, 0);
+OFFSET_ASSERT(btlBossUnitNode, pLink, 8);
+OFFSET_ASSERT(btlBossUnitNode, pUnit, 16);
+
+/// Size 0x20.
+typedef struct btlBossUpdatePairRef_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pLink; ///< 0x8
+    s64 pNode; ///< 0x10
+    s64 pObject; ///< 0x18
+} btlBossUpdatePairRef;
+SIZE_ASSERT(btlBossUpdatePairRef, 32);
+OFFSET_ASSERT(btlBossUpdatePairRef, pVtbl, 0);
+OFFSET_ASSERT(btlBossUpdatePairRef, pLink, 8);
+OFFSET_ASSERT(btlBossUpdatePairRef, pNode, 16);
+OFFSET_ASSERT(btlBossUpdatePairRef, pObject, 24);
+
+/// Size 0x38.
+typedef struct btlBossUpdateRefHolder_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pDatUnit; ///< 0x8
+    u8 unk10[24]; ///< 0x10
+    btlBossBANKSummonUnitList *pSummonList; ///< 0x28
+    s64 pUnit; ///< 0x30
+} btlBossUpdateRefHolder;
+SIZE_ASSERT(btlBossUpdateRefHolder, 56);
+OFFSET_ASSERT(btlBossUpdateRefHolder, pVtbl, 0);
+OFFSET_ASSERT(btlBossUpdateRefHolder, pDatUnit, 8);
+OFFSET_ASSERT(btlBossUpdateRefHolder, unk10, 16);
+OFFSET_ASSERT(btlBossUpdateRefHolder, pSummonList, 40);
+OFFSET_ASSERT(btlBossUpdateRefHolder, pUnit, 48);
+
+#ifdef __cplusplus
 namespace btl { namespace boss { 
 /// Size 0x8.
 union PYRAMID_58_u
@@ -6663,17 +8228,16 @@ OFFSET_ASSERT(btl::boss::PYRAMID_58_u, w, 0);
 #endif
 
 #ifdef __cplusplus
-namespace btl { namespace boss { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union PYRAMID_60_u
+class Actor_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Actor *m_p; ///< 0x18
 };
 } }
-SIZE_ASSERT(btl::boss::PYRAMID_60_u, 32);
-OFFSET_ASSERT(btl::boss::PYRAMID_60_u, b, 0);
-OFFSET_ASSERT(btl::boss::PYRAMID_60_u, q, 0);
+SIZE_ASSERT(gfw::SmartPointer_gfw::Actor_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Actor_, m_p, 24);
 #endif
 
 /// Size 0x10.
@@ -6721,12 +8285,9 @@ public:
     s32 m_CommandPanelLayer; ///< 0x28
     s32 m_StartRound; ///< 0x2C
     u8 unk30[8]; ///< 0x30
-    s64 m_spRefHolder; ///< 0x38
-    s64 m_pLinkTail; ///< 0x40
-    btl::boss::PYRAMID_48_t *m_pEntry; ///< 0x48
-    s64 m_pPyramid; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     btl::boss::PYRAMID_58_u m_Packed; ///< 0x58
-    btl::boss::PYRAMID_60_u m_spFloatingPath; ///< 0x60
+    gfw::SmartPointer<gfw::Actor> m_spFloatingPath; ///< 0x60
     gfw::Vec3 m_FloatingPathOffset; ///< 0x80
     btl::boss::PYRAMID_90_u m_Actor; ///< 0x90
     gfdTask *m_pCutInTask; ///< 0xA0
@@ -6735,6 +8296,8 @@ public:
     s32 m_State; ///< 0xAC
 
     virtual ~PYRAMID();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 CreateSkillBEDEffectAndSEFilename(char *a0, char *a1, btl::Package *a2, gfw::SmartPointer<btl::Action> a3, u16 a4);
     virtual s64 IsSwitchToChantSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
     virtual void ChangeSkillExtensionAnimation(btl::Package *a0, gfw::SmartPointer<btl::Action> a1, u16 a2);
@@ -6745,11 +8308,8 @@ public:
     virtual s64 Clear();
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
-    virtual void Initialize(btl::Package *a0);
     virtual s64 Load(btl::Package *a0);
     virtual s64 IsReady() const;
-    u16 *Initialize(btlBoss_PYRAMIDPackageInit *a0);
-    virtual void Finalize(btl::Package *a0);
     void PhaseBeginning(btlBossPYRAMIDPackagePhase *a0);
     s64 SortOrder(s64 a0, s64 a1);
     s64 ActionAIStart(btl::Package *a0, btlBossPYRAMIDPhaseUpdateWork *a1);
@@ -6790,10 +8350,7 @@ SIZE_ASSERT(btl::boss::PYRAMID, 176);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_CommandPanelLayer, 40);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_StartRound, 44);
 OFFSET_ASSERT(btl::boss::PYRAMID, unk30, 48);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_spRefHolder, 56);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_pLinkTail, 64);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_pEntry, 72);
-OFFSET_ASSERT(btl::boss::PYRAMID, m_pPyramid, 80);
+OFFSET_ASSERT(btl::boss::PYRAMID, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_Packed, 88);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_spFloatingPath, 96);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_FloatingPathOffset, 128);
@@ -6802,20 +8359,6 @@ OFFSET_ASSERT(btl::boss::PYRAMID, m_pCutInTask, 160);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_IsStarted, 168);
 OFFSET_ASSERT(btl::boss::PYRAMID, unka9, 169);
 OFFSET_ASSERT(btl::boss::PYRAMID, m_State, 172);
-#endif
-
-#ifdef __cplusplus
-namespace btl { namespace boss { 
-/// Size 0x10.
-struct PYRAMID_48_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_Value; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::boss::PYRAMID_48_t, 16);
-OFFSET_ASSERT(btl::boss::PYRAMID_48_t, unk0, 0);
-OFFSET_ASSERT(btl::boss::PYRAMID_48_t, m_Value, 8);
 #endif
 
 /// Size 0x10.
@@ -6954,34 +8497,6 @@ typedef struct btlBossPYRAMIDPackageEntry_tag
 SIZE_ASSERT(btlBossPYRAMIDPackageEntry, 40);
 OFFSET_ASSERT(btlBossPYRAMIDPackageEntry, unk0, 0);
 OFFSET_ASSERT(btlBossPYRAMIDPackageEntry, unk20, 32);
-
-/// Size 0x288.
-typedef struct btlBossPYRAMIDPackageInit_tag
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pRefLink; ///< 0x18
-    s64 pScene; ///< 0x20
-    u8 unk28[580]; ///< 0x28
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-    s16 initFlags; ///< 0x278
-    u8 unk27a_[2]; ///< 0x27A
-    s16 flags; ///< 0x27C
-    u8 unk27a[2]; ///< 0x27E
-    s32 unk27c; ///< 0x280
-    u8 pad_284[4]; ///< 0x284
-} btlBossPYRAMIDPackageInit;
-SIZE_ASSERT(btlBossPYRAMIDPackageInit, 648);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk0, 0);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, pRefLink, 24);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, pScene, 32);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk28, 40);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk26c, 624);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, initFlags, 632);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27a_, 634);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, flags, 636);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27a, 638);
-OFFSET_ASSERT(btlBossPYRAMIDPackageInit, unk27c, 640);
 
 /// Size 0x138.
 typedef struct btlBossPYRAMIDPackagePhase_tag
@@ -7326,10 +8841,10 @@ public:
     btl::Action::Flag m_Flags; ///< 0x8
     s16 m_FlagBits; ///< 0x10
     u8 m_unk12[6]; ///< 0x12
-    gfw::SmartPointer<> m_spUnit; ///< 0x18
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x18
     gfw::Fiber *m_pFiber; ///< 0x38
     gfw::SmartPointer<btl::AI> m_spAI; ///< 0x40
-    gfw::SmartPointer<> m_spAnimation; ///< 0x60
+    gfw::SmartPointer<btl::Animation> m_spAnimation; ///< 0x60
     gfw::SmartPointer<> m_spVoice; ///< 0x80
     btlActionUnitRefGroup *m_pUnitRefGroup; ///< 0xA0
     btl::Action::StatusEffect m_StatusEffect; ///< 0xA8
@@ -8749,6 +10264,7 @@ class Player : public btl::Animation
 public:
     btl::animation::Player_1F8_u m_Counters; ///< 0x1F8
 
+    virtual ~Player();
     virtual bool CanAct() = 0;
     virtual s64 IsStateInMask() = 0;
     virtual s64 PlayIdle(char a0, char a1, long double a2, long double a3, long double a4) = 0;
@@ -8810,7 +10326,6 @@ public:
     virtual void ResetFaceFlagB() = 0;
     virtual s64 IsFaceIdle() = 0;
     Player(s64 a0);
-    ~Player();
     s64 PlayActionAnimDefault(char a0, char a3);
     bool IsIdleOrTurn();
     s64 PlayUpdate(char a0, char a3, long double a4, long double a5, long double a6);
@@ -9025,6 +10540,809 @@ OFFSET_ASSERT(btlTalkItemCounter, unk0, 0);
 OFFSET_ASSERT(btlTalkItemCounter, count, 8);
 OFFSET_ASSERT(btlTalkItemCounter, unkc, 12);
 
+/// Size 0x10.
+struct _VmathPoint3
+{
+    u8 vec128[16]; ///< 0x0
+};
+SIZE_ASSERT(_VmathPoint3, 16);
+OFFSET_ASSERT(_VmathPoint3, vec128, 0);
+
+#ifdef __cplusplus
+namespace gfw { 
+/// Size 0x10.
+struct Point3
+{
+    _VmathPoint3 m_Pnt; ///< 0x0
+};
+}
+SIZE_ASSERT(gfw::Point3, 16);
+OFFSET_ASSERT(gfw::Point3, m_Pnt, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x80.
+class Control
+{
+public:
+    struct Speed;
+    struct MoveMode;
+    struct RouteType;
+    /// Size 0x8.
+    struct Speed
+    {
+        f32 m_Dash; ///< 0x0
+        f32 m_Walk; ///< 0x4
+    };
+    u8 m_Valid; ///< 0x8
+    u8 m_unk9[3]; ///< 0x9
+    btl::Control::Speed m_Speed; ///< 0xC
+    u8 m_unk14[12]; ///< 0x14
+    gfw::Point3 m_CurrentPoint; ///< 0x20
+    gfw::Vec3 m_CurrentDirection; ///< 0x30
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x40
+    gfw::SmartPointer<btl::Animation> m_spAnimation; ///< 0x60
+
+    virtual ~Control();
+    virtual s64 vf2() = 0;
+    virtual char IsValid() const;
+    virtual void SetValid(char b);
+    virtual void SetSpeed(f32 dash, f32 walk);
+    virtual void Shake(f32 a0);
+    virtual void Free(char override) = 0;
+    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
+    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
+    virtual s64 HasTarget() = 0;
+    virtual s64 IsLooking() = 0;
+    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
+    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
+    virtual void SetHomeRotation(char moment, char override) = 0;
+    virtual void SetTarget(gfw::SmartPointer_btl::Unit_ a0, f32 a1, btl::Control::MoveMode a2, btl::Control::RouteType a3, char a4, char a5);
+    virtual void SetTargetPoint(gfw::Point3 const&a0, btl::Control::MoveMode a1, btl::Control::RouteType a2, char a3, char a4);
+    virtual void ShuffleAroundTarget(gfw::SmartPointer_btl::Unit_ a0, char a1);
+    virtual void LookTarget(gfw::SmartPointer_btl::Unit_ a0, char a1, char a2);
+    virtual void LookTargetPoint(gfw::Point3 const&a0, char a1, char a2);
+    virtual void Damage(gfw::SmartPointer_btl::Unit_ a0, char a1);
+    virtual void DamageLarge(gfw::SmartPointer_btl::Unit_ a0, char a1);
+    virtual void KeepSpace(f32 a0, char a1);
+    virtual void Sleep(f32 time, char override) = 0;
+    virtual void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const*a1);
+    virtual void Cancel();
+    virtual char IsRunning();
+    virtual char IsMoving();
+    virtual char IsFree();
+    virtual char IsDamage();
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual f32 GetSpeed() = 0;
+};
+}
+SIZE_ASSERT(btl::Control, 128);
+OFFSET_ASSERT(btl::Control, m_Valid, 8);
+OFFSET_ASSERT(btl::Control, m_unk9, 9);
+OFFSET_ASSERT(btl::Control, m_Speed, 12);
+OFFSET_ASSERT(btl::Control, m_unk14, 20);
+OFFSET_ASSERT(btl::Control, m_CurrentPoint, 32);
+OFFSET_ASSERT(btl::Control, m_CurrentDirection, 48);
+OFFSET_ASSERT(btl::Control, m_spUnit, 64);
+OFFSET_ASSERT(btl::Control, m_spAnimation, 96);
+SIZE_ASSERT(btl::Control::Speed, 8);
+OFFSET_ASSERT(btl::Control::Speed, m_Dash, 0);
+OFFSET_ASSERT(btl::Control::Speed, m_Walk, 4);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace control { 
+/// Size 0x10.
+union RoutePath_80_u
+{
+    u8 b[16]; ///< 0x0
+    s64 q[2]; ///< 0x0
+};
+} }
+SIZE_ASSERT(btl::control::RoutePath_80_u, 16);
+OFFSET_ASSERT(btl::control::RoutePath_80_u, b, 0);
+OFFSET_ASSERT(btl::control::RoutePath_80_u, q, 0);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class Route_ : public gfw::SmartPointerBase
+{
+public:
+    btl::Route *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Route_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Route_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { 
+/// Size 0x8.
+class Vec2
+{
+public:
+    f32 m_X; ///< 0x0
+    f32 m_Y; ///< 0x4
+
+    s32 *operator-(gfw::Vec2 const&a0) const;
+};
+}
+SIZE_ASSERT(gfw::Vec2, 8);
+OFFSET_ASSERT(gfw::Vec2, m_X, 0);
+OFFSET_ASSERT(gfw::Vec2, m_Y, 4);
+#endif
+
+#ifdef __cplusplus
+namespace btl { 
+/// Size 0x2628.
+class Route
+{
+public:
+    class AStar;
+    class Link;
+    class Cell;
+    class Node;
+    class Path;
+    struct Node_18_t;
+    union Node_8_u;
+    /// Size 0x28.
+    class AStar
+    {
+    public:
+        f32 m_Now; ///< 0x8
+        f32 m_Total; ///< 0xC
+        btl::Route::Cell *m_pOpen; ///< 0x10
+        btl::Route::Cell *m_pClose; ///< 0x18
+        btl::Route::Cell *m_pParent; ///< 0x20
+
+        virtual ~AStar();
+    };
+    /// Size 0x18.
+    class Link
+    {
+    public:
+        btl::Route::Cell *m_pCell; ///< 0x8
+        f32 m_Cost; ///< 0x10
+        u8 m_unk14[4]; ///< 0x14
+
+        virtual ~Link();
+    };
+    /// Size 0x650.
+    class Cell
+    {
+    public:
+        gfw::Vec2 m_Vertex; ///< 0x8
+        gfw::Vec2 m_Point; ///< 0x10
+        btl::Route::Cell *m_pNear; ///< 0x18
+        f32 m_Length; ///< 0x20
+        f32 m_Space; ///< 0x24
+        btl::Route::AStar m_AStar; ///< 0x28
+        btl::Route::Link m_LinkList[64]; ///< 0x50
+
+        virtual ~Cell();
+    };
+    /// Size 0x1978.
+    class Node
+    {
+    public:
+        gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x8
+        s32 m_IndexX; ///< 0x28
+        s32 m_IndexZ; ///< 0x2C
+        f32 m_Radius; ///< 0x30
+        u8 m_unk34[4]; ///< 0x34
+        btl::Route::Cell m_Cells[4]; ///< 0x38
+
+        virtual ~Node();
+    };
+    /// Size 0x410.
+    class Path
+    {
+    public:
+        gfw::Vec2 m_Points[128]; ///< 0x8
+        s32 m_Count; ///< 0x408
+        f32 m_Distance; ///< 0x40C
+
+        virtual ~Path();
+    };
+    /// Size 0x10.
+    struct Node_18_t
+    {
+        u8 unk0[8]; ///< 0x0
+        s64 unk8; ///< 0x8
+    };
+    /// Size 0x20.
+    union Node_8_u
+    {
+        u8 b[32]; ///< 0x0
+        s64 q[4]; ///< 0x0
+    };
+    gfw::PointerList<> m_NodeList; ///< 0x8
+    s32 m_BoardScale; ///< 0x28
+    s32 m_SquaresScale; ///< 0x2C
+    f32 m_MaxCost; ///< 0x30
+    u8 m_Flags[4]; ///< 0x34
+    btl::Route::Cell m_Cells[4]; ///< 0x38
+    btl::Route::Cell m_Start; ///< 0x1978
+    btl::Route::Cell m_End; ///< 0x1FC8
+    btl::Route::Cell *m_pOpen; ///< 0x2618
+    btl::Route::Cell *m_pClose; ///< 0x2620
+
+    virtual ~Route();
+    btl::Route::Node *Add(gfw::SmartPointer<btl::Unit> a0);
+    s64 Remove(btlRouteUnitRef *a0);
+    s32 IsCrossCell(f32 *a0, f32 *a1);
+    char CheckCollision(gfw::Vec2 const&start, gfw::Vec2 const&end, f32 space);
+    s32 IsCrossLink(f32 *a0, btlRouteLineQuery *a1);
+    s64 GatherVisibleCells(f32 *a0, f32 a1);
+    void UpdateAllCells(f32 space);
+    char UpdateNode(btl::Route::Node *pNode);
+    s64 CreateSmoothPath(btl::Route::Path *a0, f32 a1);
+    char CreatePath(btl::Route::Path *pPath, gfw::Vec2 &start, gfw::Vec2 &end, f32 space);
+};
+}
+SIZE_ASSERT(btl::Route, 9768);
+OFFSET_ASSERT(btl::Route, m_NodeList, 8);
+OFFSET_ASSERT(btl::Route, m_BoardScale, 40);
+OFFSET_ASSERT(btl::Route, m_SquaresScale, 44);
+OFFSET_ASSERT(btl::Route, m_MaxCost, 48);
+OFFSET_ASSERT(btl::Route, m_Flags, 52);
+OFFSET_ASSERT(btl::Route, m_Cells, 56);
+OFFSET_ASSERT(btl::Route, m_Start, 6520);
+OFFSET_ASSERT(btl::Route, m_End, 8136);
+OFFSET_ASSERT(btl::Route, m_pOpen, 9752);
+OFFSET_ASSERT(btl::Route, m_pClose, 9760);
+SIZE_ASSERT(btl::Route::AStar, 40);
+OFFSET_ASSERT(btl::Route::AStar, m_Now, 8);
+OFFSET_ASSERT(btl::Route::AStar, m_Total, 12);
+OFFSET_ASSERT(btl::Route::AStar, m_pOpen, 16);
+OFFSET_ASSERT(btl::Route::AStar, m_pClose, 24);
+OFFSET_ASSERT(btl::Route::AStar, m_pParent, 32);
+SIZE_ASSERT(btl::Route::Cell, 1616);
+OFFSET_ASSERT(btl::Route::Cell, m_Vertex, 8);
+OFFSET_ASSERT(btl::Route::Cell, m_Point, 16);
+OFFSET_ASSERT(btl::Route::Cell, m_pNear, 24);
+OFFSET_ASSERT(btl::Route::Cell, m_Length, 32);
+OFFSET_ASSERT(btl::Route::Cell, m_Space, 36);
+OFFSET_ASSERT(btl::Route::Cell, m_AStar, 40);
+OFFSET_ASSERT(btl::Route::Cell, m_LinkList, 80);
+SIZE_ASSERT(btl::Route::Link, 24);
+OFFSET_ASSERT(btl::Route::Link, m_pCell, 8);
+OFFSET_ASSERT(btl::Route::Link, m_Cost, 16);
+OFFSET_ASSERT(btl::Route::Link, m_unk14, 20);
+SIZE_ASSERT(btl::Route::Node, 6520);
+OFFSET_ASSERT(btl::Route::Node, m_spUnit, 8);
+OFFSET_ASSERT(btl::Route::Node, m_IndexX, 40);
+OFFSET_ASSERT(btl::Route::Node, m_IndexZ, 44);
+OFFSET_ASSERT(btl::Route::Node, m_Radius, 48);
+OFFSET_ASSERT(btl::Route::Node, m_unk34, 52);
+OFFSET_ASSERT(btl::Route::Node, m_Cells, 56);
+SIZE_ASSERT(btl::Route::Path, 1040);
+OFFSET_ASSERT(btl::Route::Path, m_Points, 8);
+OFFSET_ASSERT(btl::Route::Path, m_Count, 1032);
+OFFSET_ASSERT(btl::Route::Path, m_Distance, 1036);
+SIZE_ASSERT(btl::Route::Node_18_t, 16);
+OFFSET_ASSERT(btl::Route::Node_18_t, unk0, 0);
+OFFSET_ASSERT(btl::Route::Node_18_t, unk8, 8);
+SIZE_ASSERT(btl::Route::Node_8_u, 32);
+OFFSET_ASSERT(btl::Route::Node_8_u, b, 0);
+OFFSET_ASSERT(btl::Route::Node_8_u, q, 0);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace control { 
+/// Size 0x530.
+class RoutePath : public btl::Control
+{
+public:
+    btl::control::RoutePath_80_u m_pRequest; ///< 0x80
+    gfw::SmartPointer<btl::Route> m_spRoute; ///< 0x90
+    btl::Route::Node *m_pRouteNode; ///< 0xB0
+    btl::Route::Path m_RoutePath; ///< 0xB8
+    s32 m_RoutePathIndex; ///< 0x4C8
+    u8 m_unk4cc[4]; ///< 0x4CC
+    gfw::Point3 m_RoutePoint; ///< 0x4D0
+    f32 m_CurrentSpeed; ///< 0x4E0
+    f32 m_StartSpeed; ///< 0x4E4
+    f32 m_TargetSpeed; ///< 0x4E8
+    f32 m_TotalDistance; ///< 0x4EC
+    f32 m_TotalTime; ///< 0x4F0
+    f32 m_BlendTime; ///< 0x4F4
+    f32 m_ShakePower; ///< 0x4F8
+    s32 m_ShakeFrame; ///< 0x4FC
+    gfw::ObjectList<> m_RequestQueue; ///< 0x500
+    s32 m_RequestNum; ///< 0x520
+    u8 m_unk524[12]; ///< 0x524
+
+    virtual ~RoutePath();
+    virtual void Shake(f32 a0);
+    virtual void Free(char override) = 0;
+    virtual s64 SetPose(gfw::Point3 *a0, gfw::Quat *a1, char a2) = 0;
+    virtual s64 SetRotationUnlessLooking(gfw::Quat *a0, char a1) = 0;
+    virtual s64 HasTarget() = 0;
+    virtual s64 IsLooking() = 0;
+    virtual void SetPosition(gfw::Point3 const&pos, char moment, char height, char override) = 0;
+    virtual void SetRotation(gfw::Quat const&rotate, char moment, char override) = 0;
+    virtual void SetHomeRotation(char moment, char override) = 0;
+    virtual void KeepSpace(f32 a0, char a1);
+    virtual void Sleep(f32 time, char override) = 0;
+    virtual void Cancel();
+    virtual void UpdateRequest(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual void UpdateLocation(btl::Package *pkg, btl::Unit *unit, f32 deltaTime) = 0;
+    virtual f32 GetSpeed() = 0;
+    RoutePath(gfw::SmartPointer<btl::Route> spRoute, gfw::SmartPointer<btl::Unit> a1, gfw::SmartPointer<btl::Animation> a2);
+    char IsFree() const;
+    char IsDamage() const;
+    s64 SetTarget(gfw::SmartPointer<btl::Unit> a0, f32 a1, btl::Control::MoveMode a2, btl::Control::RouteType a3, char a4, char a5);
+    s64 SetTarget(gfw::Point3 const&a0, btl::Control::MoveMode a1, btl::Control::RouteType a2, char a3, char a4);
+    void ShuffleAroundTarget(gfw::SmartPointer<btl::Unit> a0, char override);
+    void LookTarget(gfw::SmartPointer<btl::Unit> a0, char moment, char override);
+    void LookTarget(gfw::Point3 const&point, char moment, char override);
+    void Damage(gfw::SmartPointer<btl::Unit> a0, char override);
+    void DamageLarge(gfw::SmartPointer<btl::Unit> a0, char override);
+    void SetAnimationTransfer(btl::Package *a0, gfw::Vec3 const&a3);
+    char IsRunning() const;
+    char IsMoving() const;
+    char SetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SetRotate(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchAccessPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char TestTargetPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchAroundPoint(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char LookUnit(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char SearchDamageAnimation(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char DequeueRequest(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char GenerateRoutePath(btl::Package *a0, btl::Unit *a3, f32 a4);
+    char MoveAlongRoutePath(btl::Package *a0, btl::Unit *a3, f32 a4);
+    long double GetNearestUnitAndLineDistance(btl::Package *a0, btl::Unit *a1, gfw::Point3 a2);
+};
+} }
+SIZE_ASSERT(btl::control::RoutePath, 1328);
+OFFSET_ASSERT(btl::control::RoutePath, m_pRequest, 128);
+OFFSET_ASSERT(btl::control::RoutePath, m_spRoute, 144);
+OFFSET_ASSERT(btl::control::RoutePath, m_pRouteNode, 176);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePath, 184);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePathIndex, 1224);
+OFFSET_ASSERT(btl::control::RoutePath, m_unk4cc, 1228);
+OFFSET_ASSERT(btl::control::RoutePath, m_RoutePoint, 1232);
+OFFSET_ASSERT(btl::control::RoutePath, m_CurrentSpeed, 1248);
+OFFSET_ASSERT(btl::control::RoutePath, m_StartSpeed, 1252);
+OFFSET_ASSERT(btl::control::RoutePath, m_TargetSpeed, 1256);
+OFFSET_ASSERT(btl::control::RoutePath, m_TotalDistance, 1260);
+OFFSET_ASSERT(btl::control::RoutePath, m_TotalTime, 1264);
+OFFSET_ASSERT(btl::control::RoutePath, m_BlendTime, 1268);
+OFFSET_ASSERT(btl::control::RoutePath, m_ShakePower, 1272);
+OFFSET_ASSERT(btl::control::RoutePath, m_ShakeFrame, 1276);
+OFFSET_ASSERT(btl::control::RoutePath, m_RequestQueue, 1280);
+OFFSET_ASSERT(btl::control::RoutePath, m_RequestNum, 1312);
+OFFSET_ASSERT(btl::control::RoutePath, m_unk524, 1316);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlBossRouteRequest
+{
+public:
+    virtual ~btlBossRouteRequest();
+};
+SIZE_ASSERT(btlBossRouteRequest, 8);
+#endif
+
+/// Size 0x20.
+typedef struct btlControlIdleOwnerArg_tag
+{
+    u8 unk0[24]; ///< 0x0
+    s64 pfnCheck; ///< 0x18
+} btlControlIdleOwnerArg;
+SIZE_ASSERT(btlControlIdleOwnerArg, 32);
+OFFSET_ASSERT(btlControlIdleOwnerArg, unk0, 0);
+OFFSET_ASSERT(btlControlIdleOwnerArg, pfnCheck, 24);
+
+/// Size 0x10.
+typedef struct btlControlListNodeA_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeA;
+SIZE_ASSERT(btlControlListNodeA, 16);
+OFFSET_ASSERT(btlControlListNodeA, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeA, pNext, 8);
+
+/// Size 0x10.
+typedef struct btlControlListNodeB_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeB;
+SIZE_ASSERT(btlControlListNodeB, 16);
+OFFSET_ASSERT(btlControlListNodeB, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeB, pNext, 8);
+
+/// Size 0x10.
+typedef struct btlControlListNodeC_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeC;
+SIZE_ASSERT(btlControlListNodeC, 16);
+OFFSET_ASSERT(btlControlListNodeC, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeC, pNext, 8);
+
+/// Size 0x10.
+typedef struct btlControlListNodeD_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlListNodeD;
+SIZE_ASSERT(btlControlListNodeD, 16);
+OFFSET_ASSERT(btlControlListNodeD, unk0, 0);
+OFFSET_ASSERT(btlControlListNodeD, pNext, 8);
+
+#ifdef __cplusplus
+/// Size 0x28.
+class btlControlRefHandle_tag
+{
+public:
+    u8 unk8[24]; ///< 0x8
+    btlControlListNodeD *pNode; ///< 0x20
+
+    virtual ~btlControlRefHandle_tag();
+};
+SIZE_ASSERT(btlControlRefHandle, 40);
+OFFSET_ASSERT(btlControlRefHandle, unk8, 8);
+OFFSET_ASSERT(btlControlRefHandle, pNode, 32);
+#endif
+
+/// Size 0x48.
+typedef struct btlControlRouteList_tag
+{
+    s64 pHead; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 pVtable; ///< 0x10
+    u8 unk18[16]; ///< 0x18
+    s64 pVtableBase; ///< 0x28
+    s64 pAllocator; ///< 0x30
+    btlControlRouteNode *pNode; ///< 0x38
+    s64 pCallback; ///< 0x40
+} btlControlRouteList;
+SIZE_ASSERT(btlControlRouteList, 72);
+OFFSET_ASSERT(btlControlRouteList, pHead, 0);
+OFFSET_ASSERT(btlControlRouteList, unk8, 8);
+OFFSET_ASSERT(btlControlRouteList, pVtable, 16);
+OFFSET_ASSERT(btlControlRouteList, unk18, 24);
+OFFSET_ASSERT(btlControlRouteList, pVtableBase, 40);
+OFFSET_ASSERT(btlControlRouteList, pAllocator, 48);
+OFFSET_ASSERT(btlControlRouteList, pNode, 56);
+OFFSET_ASSERT(btlControlRouteList, pCallback, 64);
+
+/// Size 0x10.
+typedef struct btlControlRouteNode_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlControlRouteNode;
+SIZE_ASSERT(btlControlRouteNode, 16);
+OFFSET_ASSERT(btlControlRouteNode, unk0, 0);
+OFFSET_ASSERT(btlControlRouteNode, pNext, 8);
+
+/// Size 0x8.
+typedef struct btlControlRouteOwner78_tag
+{
+    btlControlRouteOwnerArg *pOwner; ///< 0x0
+} btlControlRouteOwner78;
+SIZE_ASSERT(btlControlRouteOwner78, 8);
+OFFSET_ASSERT(btlControlRouteOwner78, pOwner, 0);
+
+/// Size 0xA0.
+typedef struct btlControlRouteOwnerArg_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pfnUpdate; ///< 0x10
+    u8 unk18[120]; ///< 0x18
+    s64 pfnMove; ///< 0x90
+    s64 pfnIsEnd; ///< 0x98
+} btlControlRouteOwnerArg;
+SIZE_ASSERT(btlControlRouteOwnerArg, 160);
+OFFSET_ASSERT(btlControlRouteOwnerArg, unk0, 0);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnUpdate, 16);
+OFFSET_ASSERT(btlControlRouteOwnerArg, unk18, 24);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnMove, 144);
+OFFSET_ASSERT(btlControlRouteOwnerArg, pfnIsEnd, 152);
+
+/// Size 0x8.
+typedef struct btlControlRouteOwnerIdle_tag
+{
+    btlControlIdleOwnerArg *pArg; ///< 0x0
+} btlControlRouteOwnerIdle;
+SIZE_ASSERT(btlControlRouteOwnerIdle, 8);
+OFFSET_ASSERT(btlControlRouteOwnerIdle, pArg, 0);
+
+/// Size 0x18.
+typedef struct btlControlRouteParamLink_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pNext; ///< 0x10
+} btlControlRouteParamLink;
+SIZE_ASSERT(btlControlRouteParamLink, 24);
+OFFSET_ASSERT(btlControlRouteParamLink, unk0, 0);
+OFFSET_ASSERT(btlControlRouteParamLink, pNext, 16);
+
+/// Size 0x20.
+typedef struct btlControlRouteParam_tag
+{
+    s64 pVtbl; ///< 0x0
+    btlControlRouteParamLink *pLink; ///< 0x8
+    s64 pTarget; ///< 0x10
+    s64 pOwner; ///< 0x18
+} btlControlRouteParam;
+SIZE_ASSERT(btlControlRouteParam, 32);
+OFFSET_ASSERT(btlControlRouteParam, pVtbl, 0);
+OFFSET_ASSERT(btlControlRouteParam, pLink, 8);
+OFFSET_ASSERT(btlControlRouteParam, pTarget, 16);
+OFFSET_ASSERT(btlControlRouteParam, pOwner, 24);
+
+/// Size 0x518.
+typedef struct btlControlRoutePathActor_tag
+{
+    u8 unk0[12]; ///< 0x0
+    f32 moveSpd; ///< 0xC
+    u8 unk10[16]; ///< 0x10
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    f32 posZ; ///< 0x28
+    f32 routeTime; ///< 0x2C
+    f32 velX; ///< 0x30
+    f32 velY; ///< 0x34
+    f32 velZ; ///< 0x38
+    u8 unk3c[60]; ///< 0x3C
+    btlControlRouteOwner78 *pOwner; ///< 0x78
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1152]; ///< 0x90
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathActor;
+SIZE_ASSERT(btlControlRoutePathActor, 1304);
+OFFSET_ASSERT(btlControlRoutePathActor, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathActor, moveSpd, 12);
+OFFSET_ASSERT(btlControlRoutePathActor, unk10, 16);
+OFFSET_ASSERT(btlControlRoutePathActor, posX, 32);
+OFFSET_ASSERT(btlControlRoutePathActor, posY, 36);
+OFFSET_ASSERT(btlControlRoutePathActor, posZ, 40);
+OFFSET_ASSERT(btlControlRoutePathActor, routeTime, 44);
+OFFSET_ASSERT(btlControlRoutePathActor, velX, 48);
+OFFSET_ASSERT(btlControlRoutePathActor, velY, 52);
+OFFSET_ASSERT(btlControlRoutePathActor, velZ, 56);
+OFFSET_ASSERT(btlControlRoutePathActor, unk3c, 60);
+OFFSET_ASSERT(btlControlRoutePathActor, pOwner, 120);
+OFFSET_ASSERT(btlControlRoutePathActor, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathActor, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathActor, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathActor, pRouteTable, 1296);
+
+/// Size 0x28.
+typedef struct btlControlRoutePathArg_tag
+{
+    u8 unk0[32]; ///< 0x0
+    btlControlRoutePathNode *unk20; ///< 0x20
+} btlControlRoutePathArg;
+SIZE_ASSERT(btlControlRoutePathArg, 40);
+OFFSET_ASSERT(btlControlRoutePathArg, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathArg, unk20, 32);
+
+/// Size 0x9B0.
+typedef struct btlControlRoutePathContext_tag
+{
+    u8 unk0[216]; ///< 0x0
+    s64 pLinkHead; ///< 0xD8
+    s64 pOwner; ///< 0xE0
+    u8 unke8[344]; ///< 0xE8
+    s32 bStopRequested; ///< 0x240
+    u8 unk244[1884]; ///< 0x244
+    s64 pRouteList; ///< 0x9A0
+    s64 pCutscenePlayer; ///< 0x9A8
+} btlControlRoutePathContext;
+SIZE_ASSERT(btlControlRoutePathContext, 2480);
+OFFSET_ASSERT(btlControlRoutePathContext, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathContext, pLinkHead, 216);
+OFFSET_ASSERT(btlControlRoutePathContext, pOwner, 224);
+OFFSET_ASSERT(btlControlRoutePathContext, unke8, 232);
+OFFSET_ASSERT(btlControlRoutePathContext, bStopRequested, 576);
+OFFSET_ASSERT(btlControlRoutePathContext, unk244, 580);
+OFFSET_ASSERT(btlControlRoutePathContext, pRouteList, 2464);
+OFFSET_ASSERT(btlControlRoutePathContext, pCutscenePlayer, 2472);
+
+/// Size 0x518.
+typedef struct btlControlRoutePathData_tag
+{
+    u8 unk0[128]; ///< 0x0
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1120]; ///< 0x90
+    s32 waitTime; ///< 0x4F0
+    u8 unk4f4[28]; ///< 0x4F4
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathData;
+SIZE_ASSERT(btlControlRoutePathData, 1304);
+OFFSET_ASSERT(btlControlRoutePathData, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathData, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathData, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathData, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathData, waitTime, 1264);
+OFFSET_ASSERT(btlControlRoutePathData, unk4f4, 1268);
+OFFSET_ASSERT(btlControlRoutePathData, pRouteTable, 1296);
+
+/// Size 0x158.
+typedef struct btlControlRoutePathHandle_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlControlListNodeA *pNodeA; ///< 0x18
+    btlControlRoutePathArg *pArg; ///< 0x20
+    u8 unk28[16]; ///< 0x28
+    btlControlListNodeB *pNodeB; ///< 0x38
+    s64 pMatrix; ///< 0x40
+    u8 unk48[272]; ///< 0x48
+} btlControlRoutePathHandle;
+SIZE_ASSERT(btlControlRoutePathHandle, 344);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathHandle, pNodeA, 24);
+OFFSET_ASSERT(btlControlRoutePathHandle, pArg, 32);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk28, 40);
+OFFSET_ASSERT(btlControlRoutePathHandle, pNodeB, 56);
+OFFSET_ASSERT(btlControlRoutePathHandle, pMatrix, 64);
+OFFSET_ASSERT(btlControlRoutePathHandle, unk48, 72);
+
+/// Size 0x518.
+typedef struct btlControlRoutePathIdle_tag
+{
+    u8 unk0[120]; ///< 0x0
+    btlControlRouteOwnerIdle *pOwner; ///< 0x78
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1152]; ///< 0x90
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathIdle;
+SIZE_ASSERT(btlControlRoutePathIdle, 1304);
+OFFSET_ASSERT(btlControlRoutePathIdle, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathIdle, pOwner, 120);
+OFFSET_ASSERT(btlControlRoutePathIdle, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathIdle, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathIdle, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathIdle, pRouteTable, 1296);
+
+/// Size 0x10.
+typedef struct btlControlRoutePathNode_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 unk8; ///< 0x8
+} btlControlRoutePathNode;
+SIZE_ASSERT(btlControlRoutePathNode, 16);
+OFFSET_ASSERT(btlControlRoutePathNode, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathNode, unk8, 8);
+
+/// Size 0x518.
+typedef struct btlControlRoutePathPos_tag
+{
+    u8 unk0[32]; ///< 0x0
+    f32 posX; ///< 0x20
+    f32 posY; ///< 0x24
+    f32 posZ; ///< 0x28
+    u8 direction[1252]; ///< 0x2C
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathPos;
+SIZE_ASSERT(btlControlRoutePathPos, 1304);
+OFFSET_ASSERT(btlControlRoutePathPos, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathPos, posX, 32);
+OFFSET_ASSERT(btlControlRoutePathPos, posY, 36);
+OFFSET_ASSERT(btlControlRoutePathPos, posZ, 40);
+OFFSET_ASSERT(btlControlRoutePathPos, direction, 44);
+OFFSET_ASSERT(btlControlRoutePathPos, pRouteTable, 1296);
+
+/// Size 0x28.
+typedef struct btlControlRoutePathRefs_tag
+{
+    u8 unk0[24]; ///< 0x0
+    btlControlListNodeC *pRefA; ///< 0x18
+#ifdef __cplusplus
+    btlControlRefHandle *pRefB; ///< 0x20
+#else
+    void *pRefB; ///< 0x20
+#endif
+} btlControlRoutePathRefs;
+SIZE_ASSERT(btlControlRoutePathRefs, 40);
+OFFSET_ASSERT(btlControlRoutePathRefs, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathRefs, pRefA, 24);
+OFFSET_ASSERT(btlControlRoutePathRefs, pRefB, 32);
+
+#ifdef __cplusplus
+/// Size 0x20.
+class btlControlRoutePathRequestListData_tag
+{
+public:
+    s64 listHead; ///< 0x8
+    s64 unk10; ///< 0x10
+    s32 unk18; ///< 0x18
+
+    virtual ~btlControlRoutePathRequestListData_tag();
+};
+SIZE_ASSERT(btlControlRoutePathRequestListData, 32);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, listHead, 8);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, unk10, 16);
+OFFSET_ASSERT(btlControlRoutePathRequestListData, unk18, 24);
+#endif
+
+/// Size 0x518.
+typedef struct btlControlRoutePathTimer_tag
+{
+    u8 unk0[128]; ///< 0x0
+    s64 pRouteMethod; ///< 0x80
+    s64 nRouteMethodArg; ///< 0x88
+    u8 unk90[1120]; ///< 0x90
+    f32 waitTime; ///< 0x4F0
+    u8 unk4f4[28]; ///< 0x4F4
+    s64 pRouteTable; ///< 0x510
+} btlControlRoutePathTimer;
+SIZE_ASSERT(btlControlRoutePathTimer, 1304);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk0, 0);
+OFFSET_ASSERT(btlControlRoutePathTimer, pRouteMethod, 128);
+OFFSET_ASSERT(btlControlRoutePathTimer, nRouteMethodArg, 136);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk90, 144);
+OFFSET_ASSERT(btlControlRoutePathTimer, waitTime, 1264);
+OFFSET_ASSERT(btlControlRoutePathTimer, unk4f4, 1268);
+OFFSET_ASSERT(btlControlRoutePathTimer, pRouteTable, 1296);
+
+/// Size 0x158.
+typedef struct btlControlRouteUnitActor_tag
+{
+    s64 pVtbl; ///< 0x0
+    u8 unk8[328]; ///< 0x8
+    s64 pContext; ///< 0x150
+} btlControlRouteUnitActor;
+SIZE_ASSERT(btlControlRouteUnitActor, 344);
+OFFSET_ASSERT(btlControlRouteUnitActor, pVtbl, 0);
+OFFSET_ASSERT(btlControlRouteUnitActor, unk8, 8);
+OFFSET_ASSERT(btlControlRouteUnitActor, pContext, 336);
+
+/// Size 0x110.
+typedef struct btlControlUnitFlags_tag
+{
+    u8 unk0[264]; ///< 0x0
+    s32 flags; ///< 0x108
+    u8 unk10c[4]; ///< 0x10C
+} btlControlUnitFlags;
+SIZE_ASSERT(btlControlUnitFlags, 272);
+OFFSET_ASSERT(btlControlUnitFlags, unk0, 0);
+OFFSET_ASSERT(btlControlUnitFlags, flags, 264);
+OFFSET_ASSERT(btlControlUnitFlags, unk10c, 268);
+
+/// Size 0xF0.
+typedef struct btlControlUnitState_tag
+{
+    u8 unk0[224]; ///< 0x0
+    s64 pRouteTable; ///< 0xE0
+    s32 routeIndex; ///< 0xE8
+    s32 routeKind; ///< 0xEC
+} btlControlUnitState;
+SIZE_ASSERT(btlControlUnitState, 240);
+OFFSET_ASSERT(btlControlUnitState, unk0, 0);
+OFFSET_ASSERT(btlControlUnitState, pRouteTable, 224);
+OFFSET_ASSERT(btlControlUnitState, routeIndex, 232);
+OFFSET_ASSERT(btlControlUnitState, routeKind, 236);
+
+#ifdef __cplusplus
+namespace gfw { namespace ObjectList_btl { namespace control { namespace RoutePath { 
+/// Size 0x8.
+class Request_
+{
+public:
+    virtual ~Request_();
+    void DeleteList(btlControlRouteList *a0);
+};
+} } } }
+SIZE_ASSERT(gfw::ObjectList_btl::control::RoutePath::Request_, 8);
+#endif
+
 #ifdef __cplusplus
 namespace btl { 
 /// Size 0x88.
@@ -9174,87 +11492,94 @@ OFFSET_ASSERT(btl::Flags, Debug, 12);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union Package_28_u
+class Scene_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Scene *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_28_u, 32);
-OFFSET_ASSERT(btl::Package_28_u, b, 0);
-OFFSET_ASSERT(btl::Package_28_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Scene_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Scene_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union Package_48_u
+class Camera_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Camera *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_48_u, 32);
-OFFSET_ASSERT(btl::Package_48_u, b, 0);
-OFFSET_ASSERT(btl::Package_48_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Camera_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Camera_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_68_u
+class Phase_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Phase *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_68_u, 32);
-OFFSET_ASSERT(btl::Package_68_u, b, 0);
-OFFSET_ASSERT(btl::Package_68_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Phase_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Phase_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_88_u
+class Order_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Order *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_88_u, 32);
-OFFSET_ASSERT(btl::Package_88_u, b, 0);
-OFFSET_ASSERT(btl::Package_88_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Order_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Order_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_A8_u
+class Formation_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Formation *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_A8_u, 32);
-OFFSET_ASSERT(btl::Package_A8_u, b, 0);
-OFFSET_ASSERT(btl::Package_A8_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Formation_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Formation_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_E8_u
+class CameraController_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::CameraController *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_E8_u, 32);
-OFFSET_ASSERT(btl::Package_E8_u, b, 0);
-OFFSET_ASSERT(btl::Package_E8_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::CameraController_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::CameraController_, m_p, 24);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { 
+/// Size 0x20.
+class Frequency_ : public gfw::SmartPointerBase
+{
+public:
+    btl::Frequency *m_p; ///< 0x18
+};
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Frequency_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Frequency_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -9304,73 +11629,70 @@ OFFSET_ASSERT(btl::Package_2D4_u, h, 0);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_2E0_u
+class ResidentData_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::ResidentData *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_2E0_u, 32);
-OFFSET_ASSERT(btl::Package_2E0_u, b, 0);
-OFFSET_ASSERT(btl::Package_2E0_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::ResidentData_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::ResidentData_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_300_u
+class ScreenFade_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::ScreenFade *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_300_u, 32);
-OFFSET_ASSERT(btl::Package_300_u, b, 0);
-OFFSET_ASSERT(btl::Package_300_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::ScreenFade_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::ScreenFade_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_320_u
+class Gui_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Gui *m_p; ///< 0x18
+
+    void Assign(gfw::SmartPointer_btl::Gui_ *a0);
 };
-}
-SIZE_ASSERT(btl::Package_320_u, 32);
-OFFSET_ASSERT(btl::Package_320_u, b, 0);
-OFFSET_ASSERT(btl::Package_320_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Gui_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Gui_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_340_u
+class InfoSupport_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::InfoSupport *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_340_u, 32);
-OFFSET_ASSERT(btl::Package_340_u, b, 0);
-OFFSET_ASSERT(btl::Package_340_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::InfoSupport_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::InfoSupport_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_360_u
+class ScriptCommand_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::ScriptCommand *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_360_u, 32);
-OFFSET_ASSERT(btl::Package_360_u, b, 0);
-OFFSET_ASSERT(btl::Package_360_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::ScriptCommand_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::ScriptCommand_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -9387,6 +11709,19 @@ SIZE_ASSERT(btl::Package_380_u, 160);
 OFFSET_ASSERT(btl::Package_380_u, b, 0);
 OFFSET_ASSERT(btl::Package_380_u, w, 0);
 OFFSET_ASSERT(btl::Package_380_u, q, 0);
+#endif
+
+#ifdef __cplusplus
+namespace gfw { namespace SmartPointer_btl { namespace GUI { 
+/// Size 0x20.
+class JyokyoHelp_ : public gfw::SmartPointerBase
+{
+public:
+    btl::GUI::JyokyoHelp *m_p; ///< 0x18
+};
+} } }
+SIZE_ASSERT(gfw::SmartPointer_btl::GUI::JyokyoHelp_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::GUI::JyokyoHelp_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -9407,132 +11742,6 @@ OFFSET_ASSERT(btl::Package_450_u, q, 0);
 
 #ifdef __cplusplus
 namespace btl { 
-/// Size 0x20.
-union Package_498_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_498_u, 32);
-OFFSET_ASSERT(btl::Package_498_u, b, 0);
-OFFSET_ASSERT(btl::Package_498_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_4B8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_4B8_u, 32);
-OFFSET_ASSERT(btl::Package_4B8_u, b, 0);
-OFFSET_ASSERT(btl::Package_4B8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_4D8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_4D8_u, 32);
-OFFSET_ASSERT(btl::Package_4D8_u, b, 0);
-OFFSET_ASSERT(btl::Package_4D8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_4F8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_4F8_u, 32);
-OFFSET_ASSERT(btl::Package_4F8_u, b, 0);
-OFFSET_ASSERT(btl::Package_4F8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_520_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_520_u, 32);
-OFFSET_ASSERT(btl::Package_520_u, b, 0);
-OFFSET_ASSERT(btl::Package_520_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_540_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_540_u, 32);
-OFFSET_ASSERT(btl::Package_540_u, b, 0);
-OFFSET_ASSERT(btl::Package_540_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_570_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_570_u, 32);
-OFFSET_ASSERT(btl::Package_570_u, b, 0);
-OFFSET_ASSERT(btl::Package_570_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_5A0_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_5A0_u, 32);
-OFFSET_ASSERT(btl::Package_5A0_u, b, 0);
-OFFSET_ASSERT(btl::Package_5A0_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_5C8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_5C8_u, 32);
-OFFSET_ASSERT(btl::Package_5C8_u, b, 0);
-OFFSET_ASSERT(btl::Package_5C8_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
 /// Size 0x40.
 union Package_5F8_u
 {
@@ -9548,101 +11757,42 @@ OFFSET_ASSERT(btl::Package_5F8_u, q, 0);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_BF0_u
+class Boss_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Boss *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_BF0_u, 32);
-OFFSET_ASSERT(btl::Package_BF0_u, b, 0);
-OFFSET_ASSERT(btl::Package_BF0_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Boss_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Boss_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union Package_C10_u
+class Texture_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Texture *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_C10_u, 32);
-OFFSET_ASSERT(btl::Package_C10_u, b, 0);
-OFFSET_ASSERT(btl::Package_C10_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Texture_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Texture_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union Package_C30_u
+class TalkLoader_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::TalkLoader *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::Package_C30_u, 32);
-OFFSET_ASSERT(btl::Package_C30_u, b, 0);
-OFFSET_ASSERT(btl::Package_C30_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_C50_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_C50_u, 32);
-OFFSET_ASSERT(btl::Package_C50_u, b, 0);
-OFFSET_ASSERT(btl::Package_C50_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_C70_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_C70_u, 32);
-OFFSET_ASSERT(btl::Package_C70_u, b, 0);
-OFFSET_ASSERT(btl::Package_C70_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_C98_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_C98_u, 32);
-OFFSET_ASSERT(btl::Package_C98_u, b, 0);
-OFFSET_ASSERT(btl::Package_C98_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x20.
-union Package_CB8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_CB8_u, 32);
-OFFSET_ASSERT(btl::Package_CB8_u, b, 0);
-OFFSET_ASSERT(btl::Package_CB8_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::TalkLoader_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::TalkLoader_, m_p, 24);
 #endif
 
 #ifdef __cplusplus
@@ -10091,14 +12241,14 @@ namespace btl {
 class Package
 {
 public:
-    u8 m_spScene[32]; ///< 0x8
-    btl::Package_28_u m_spCamera; ///< 0x28
-    btl::Package_48_u m_spPhase; ///< 0x48
-    btl::Package_68_u m_spOrder; ///< 0x68
-    btl::Package_88_u m_spFormation; ///< 0x88
-    btl::Package_A8_u m_spRoute; ///< 0xA8
-    u8 m_spCameraCtrl[32]; ///< 0xC8
-    btl::Package_E8_u m_spFrequency; ///< 0xE8
+    gfw::SmartPointer<gfw::Scene> m_spScene; ///< 0x8
+    gfw::SmartPointer<gfw::Camera> m_spCamera; ///< 0x28
+    gfw::SmartPointer<btl::Phase> m_spPhase; ///< 0x48
+    gfw::SmartPointer<btl::Order> m_spOrder; ///< 0x68
+    gfw::SmartPointer<btl::Formation> m_spFormation; ///< 0x88
+    gfw::SmartPointer<btl::Route> m_spRoute; ///< 0xA8
+    gfw::SmartPointer<btl::CameraController> m_spCameraCtrl; ///< 0xC8
+    gfw::SmartPointer<btl::Frequency> m_spFrequency; ///< 0xE8
     gfw::PointerList<> m_PlayerList; ///< 0x108
     gfw::PointerList<> m_EnemyList; ///< 0x128
     gfw::PointerList<> m_ActionList; ///< 0x148
@@ -10152,43 +12302,43 @@ public:
     s32 m_ElapsedRound; ///< 0x2D8
     s8 m_isShown; ///< 0x2DC
     u8 m_unk2dd[3]; ///< 0x2DD
-    btl::Package_2E0_u m_spResidentData; ///< 0x2E0
-    btl::Package_300_u m_spScreenFade; ///< 0x300
-    btl::Package_320_u m_spGui; ///< 0x320
-    btl::Package_340_u m_spInfoSupport; ///< 0x340
-    btl::Package_360_u m_spScriptCommand; ///< 0x360
+    gfw::SmartPointer<btl::ResidentData> m_spResidentData; ///< 0x2E0
+    gfw::SmartPointer<btl::ScreenFade> m_spScreenFade; ///< 0x300
+    gfw::SmartPointer<btl::Gui> m_spGui; ///< 0x320
+    gfw::SmartPointer<btl::InfoSupport> m_spInfoSupport; ///< 0x340
+    gfw::SmartPointer<btl::ScriptCommand> m_spScriptCommand; ///< 0x360
     btl::Package_380_u m_Compensation; ///< 0x380
     s32 m_ReinforcementCount; ///< 0x420
     s16 m_BlastOffCount; ///< 0x424
     u8 m_unk426[2]; ///< 0x426
-    u8 m_spJyokyoHelpGUI[32]; ///< 0x428
+    gfw::SmartPointer<btl::GUI::JyokyoHelp> m_spJyokyoHelpGUI; ///< 0x428
     void *m_AlertEffectID; ///< 0x448
     btl::Package_450_u m_AlertSlide; ///< 0x450
-    btl::Package_498_u m_spButtonPushEffect; ///< 0x498
-    btl::Package_4B8_u m_spSlowEffect; ///< 0x4B8
-    btl::Package_4D8_u m_spRushEffect; ///< 0x4D8
-    btl::Package_4F8_u m_spFormationEffect; ///< 0x4F8
+    gfw::SmartPointer<gfw::Effect> m_spButtonPushEffect; ///< 0x498
+    gfw::SmartPointer<gfw::Effect> m_spSlowEffect; ///< 0x4B8
+    gfw::SmartPointer<gfw::Effect> m_spRushEffect; ///< 0x4D8
+    gfw::SmartPointer<gfw::Effect> m_spFormationEffect; ///< 0x4F8
     s32 m_CurrentFormationEffect; ///< 0x518
     u8 m_unk51c[4]; ///< 0x51C
-    btl::Package_520_u m_sp1MoreBoard; ///< 0x520
-    btl::Package_540_u m_sp1MoreWord; ///< 0x540
+    gfw::SmartPointer<gfw::Actor> m_sp1MoreBoard; ///< 0x520
+    gfw::SmartPointer<gfw::Actor> m_sp1MoreWord; ///< 0x540
     s32 m_1MoreStep; ///< 0x560
     f32 m_1MoreRate; ///< 0x564
     u8 m_b1MoreReady; ///< 0x568
     s8 m_MoreState; ///< 0x569
     u8 m_unk56a[6]; ///< 0x56A
-    btl::Package_570_u m_spSwitchCommand; ///< 0x570
+    gfw::SmartPointer<gfw::Actor> m_spSwitchCommand; ///< 0x570
     s32 m_SwitchCommandStep; ///< 0x590
     f32 m_SwitchCommandRate; ///< 0x594
     u8 m_bSwitchCommandReady; ///< 0x598
     u8 m_unk599[1]; ///< 0x599
     s16 m_SwitchCommandPcID; ///< 0x59A
     u8 m_unk59c[4]; ///< 0x59C
-    btl::Package_5A0_u m_spSwitchGeneralAttack; ///< 0x5A0
+    gfw::SmartPointer<gfw::Actor> m_spSwitchGeneralAttack; ///< 0x5A0
     s32 m_SwitchGeneralAttackStep; ///< 0x5C0
     s8 m_bSwitchGeneralAttackReady; ///< 0x5C4
     u8 m_unk5c5[3]; ///< 0x5C5
-    btl::Package_5C8_u m_spSwitchPursuit; ///< 0x5C8
+    gfw::SmartPointer<gfw::Actor> m_spSwitchPursuit; ///< 0x5C8
     s32 m_SwitchPursuitStep; ///< 0x5E8
     f32 m_SwitchPursuitRate; ///< 0x5EC
     u8 m_bSwitchPursuitReady; ///< 0x5F0
@@ -10374,14 +12524,14 @@ public:
     s64 m_ReadyCheckExtra; ///< 0xBD8
     btlPackageDoneCheck *m_pDoneCheck; ///< 0xBE0
     btl::event::Script *m_pEventScript; ///< 0xBE8
-    btl::Package_BF0_u m_sp1MoreAction; ///< 0xBF0
-    btl::Package_C10_u m_spIntimidationEmployAction; ///< 0xC10
-    btl::Package_C30_u m_spIntimidationTargetAction; ///< 0xC30
-    btl::Package_C50_u m_spBoss; ///< 0xC50
-    btl::Package_C70_u m_spCutscenePlayer; ///< 0xC70
+    gfw::SmartPointer<btl::Action> m_sp1MoreAction; ///< 0xBF0
+    gfw::SmartPointer<btl::Action> m_spIntimidationEmployAction; ///< 0xC10
+    gfw::SmartPointer<btl::Action> m_spIntimidationTargetAction; ///< 0xC30
+    gfw::SmartPointer<btl::Boss> m_spBoss; ///< 0xC50
+    gfw::SmartPointer<btl::event::CutscenePlayer> m_spCutscenePlayer; ///< 0xC70
     s64 m_Pending; ///< 0xC90
-    btl::Package_C98_u m_spFullscreenTexture; ///< 0xC98
-    btl::Package_CB8_u m_spTalkLoader; ///< 0xCB8
+    gfw::SmartPointer<gfw::Texture> m_spFullscreenTexture; ///< 0xC98
+    gfw::SmartPointer<btl::TalkLoader> m_spTalkLoader; ///< 0xCB8
     s64 m_WaitHandle; ///< 0xCD8
     void *m_PartyPanel; ///< 0xCE0
     s8 m_IsActive; ///< 0xCE8
@@ -12156,19 +14306,6 @@ OFFSET_ASSERT(gfw::SmartPointer_btl::Event_, m_pNext, 16);
 OFFSET_ASSERT(gfw::SmartPointer_btl::Event_, m_p, 24);
 #endif
 
-#ifdef __cplusplus
-namespace gfw { namespace SmartPointer_btl { 
-/// Size 0x8.
-class Gui_
-{
-public:
-    virtual ~Gui_();
-    void Assign(gfw::SmartPointer_btl::Gui_ *a0);
-};
-} }
-SIZE_ASSERT(gfw::SmartPointer_btl::Gui_, 8);
-#endif
-
 /// Size 0x8.
 struct sub_41D830_ret_t
 {
@@ -12193,8 +14330,8 @@ namespace btl {
 class EncountCamera : public gfw::FiberProcedure
 {
 public:
+    virtual ~EncountCamera();
     virtual s32 FiberEntry(void *pArg);
-    ~EncountCamera();
 };
 }
 SIZE_ASSERT(btl::EncountCamera, 8);
@@ -12293,9 +14430,9 @@ namespace btl { namespace phase {
 class Beginning : public btl::Phase
 {
 public:
+    virtual ~Beginning();
     virtual s64 GetType() const;
     virtual btlPhaseTask *Execute(btl::Package *a1, f32 a2);
-    ~Beginning();
 };
 } }
 SIZE_ASSERT(btl::phase::Beginning, 8);
@@ -13234,6 +15371,209 @@ OFFSET_ASSERT(gfw::ListItem<>, m_pOwner, 56);
 OFFSET_ASSERT(gfw::ListItem<>, m_pData, 64);
 #endif
 
+#ifdef __cplusplus
+/// Size 0x8.
+class btlBossNodeListBoss
+{
+public:
+    virtual ~btlBossNodeListBoss();
+    virtual s64 CreateNode(s64 a0, s64 a3, s64 a4);
+    virtual void DestroyNode(btlBossNode *a0);
+};
+SIZE_ASSERT(btlBossNodeListBoss, 8);
+#endif
+
+/// Size 0x18.
+typedef struct btlBossNode_tag
+{
+    s64 pNext; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s64 count; ///< 0x10
+} btlBossNode_t;
+SIZE_ASSERT(btlBossNode_t, 24);
+OFFSET_ASSERT(btlBossNode_t, pNext, 0);
+OFFSET_ASSERT(btlBossNode_t, unk8, 8);
+OFFSET_ASSERT(btlBossNode_t, count, 16);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlBossSlot
+{
+public:
+    virtual ~btlBossSlot();
+    btlBossSlot();
+};
+SIZE_ASSERT(btlBossSlot, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x2628.
+class btlBossSlotFormation
+{
+public:
+    s64 m_pHandler; ///< 0x8
+    void *m_pHead; ///< 0x10
+    s64 m_nodeNum; ///< 0x18
+    s32 m_mode; ///< 0x20
+    u8 m_unk24[4]; ///< 0x24
+    s32 m_formationId; ///< 0x28
+    s32 m_subId; ///< 0x2C
+    f32 m_scale; ///< 0x30
+    u8 m_unk34[4]; ///< 0x34
+    btlBossSlot m_SlotA; ///< 0x38
+    f32 m_posX; ///< 0x40
+    f32 m_posY; ///< 0x44
+    u8 m_unk48[1600]; ///< 0x48
+    btlBossSlot m_SlotB; ///< 0x688
+    f32 m_targetX; ///< 0x690
+    f32 m_targetY; ///< 0x694
+    u8 m_unk698[1600]; ///< 0x698
+    btlBossSlot m_SlotC; ///< 0xCD8
+    f32 m_homeX; ///< 0xCE0
+    f32 m_homeY; ///< 0xCE4
+    u8 m_unkce8[1600]; ///< 0xCE8
+    btlBossSlot m_SlotD; ///< 0x1328
+    f32 m_pivotX; ///< 0x1330
+    f32 m_pivotY; ///< 0x1334
+    u8 m_unk1338[1600]; ///< 0x1338
+    btlBossSlot m_SlotE; ///< 0x1978
+    u8 m_unk1980[24]; ///< 0x1980
+    s32 m_lowerLimit; ///< 0x1998
+    u8 m_unk199c[1580]; ///< 0x199C
+    btlBossSlot m_SlotF; ///< 0x1FC8
+    u8 m_unk1fd0[24]; ///< 0x1FD0
+    s32 m_upperLimit; ///< 0x1FE8
+    u8 m_unk1fec[1580]; ///< 0x1FEC
+    s64 m_pExtra; ///< 0x2618
+    s64 m_pSub; ///< 0x2620
+
+    virtual ~btlBossSlotFormation();
+    btlBossSlotFormation(s32 a0, s32 a1);
+};
+SIZE_ASSERT(btlBossSlotFormation, 9768);
+OFFSET_ASSERT(btlBossSlotFormation, m_pHandler, 8);
+OFFSET_ASSERT(btlBossSlotFormation, m_pHead, 16);
+OFFSET_ASSERT(btlBossSlotFormation, m_nodeNum, 24);
+OFFSET_ASSERT(btlBossSlotFormation, m_mode, 32);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk24, 36);
+OFFSET_ASSERT(btlBossSlotFormation, m_formationId, 40);
+OFFSET_ASSERT(btlBossSlotFormation, m_subId, 44);
+OFFSET_ASSERT(btlBossSlotFormation, m_scale, 48);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk34, 52);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotA, 56);
+OFFSET_ASSERT(btlBossSlotFormation, m_posX, 64);
+OFFSET_ASSERT(btlBossSlotFormation, m_posY, 68);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk48, 72);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotB, 1672);
+OFFSET_ASSERT(btlBossSlotFormation, m_targetX, 1680);
+OFFSET_ASSERT(btlBossSlotFormation, m_targetY, 1684);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk698, 1688);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotC, 3288);
+OFFSET_ASSERT(btlBossSlotFormation, m_homeX, 3296);
+OFFSET_ASSERT(btlBossSlotFormation, m_homeY, 3300);
+OFFSET_ASSERT(btlBossSlotFormation, m_unkce8, 3304);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotD, 4904);
+OFFSET_ASSERT(btlBossSlotFormation, m_pivotX, 4912);
+OFFSET_ASSERT(btlBossSlotFormation, m_pivotY, 4916);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1338, 4920);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotE, 6520);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1980, 6528);
+OFFSET_ASSERT(btlBossSlotFormation, m_lowerLimit, 6552);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk199c, 6556);
+OFFSET_ASSERT(btlBossSlotFormation, m_SlotF, 8136);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1fd0, 8144);
+OFFSET_ASSERT(btlBossSlotFormation, m_upperLimit, 8168);
+OFFSET_ASSERT(btlBossSlotFormation, m_unk1fec, 8172);
+OFFSET_ASSERT(btlBossSlotFormation, m_pExtra, 9752);
+OFFSET_ASSERT(btlBossSlotFormation, m_pSub, 9760);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlNoopObject
+{
+public:
+    virtual ~btlNoopObject();
+};
+SIZE_ASSERT(btlNoopObject, 8);
+#endif
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlNullObject
+{
+public:
+    virtual ~btlNullObject();
+};
+SIZE_ASSERT(btlNullObject, 8);
+#endif
+
+/// Size 0x20.
+typedef struct btlRouteLineQuery_tag
+{
+    u8 header[8]; ///< 0x0
+    f32 startX; ///< 0x8
+    f32 startY; ///< 0xC
+    u8 pointPad[8]; ///< 0x10
+    s64 pEndPoint; ///< 0x18
+} btlRouteLineQuery;
+SIZE_ASSERT(btlRouteLineQuery, 32);
+OFFSET_ASSERT(btlRouteLineQuery, header, 0);
+OFFSET_ASSERT(btlRouteLineQuery, startX, 8);
+OFFSET_ASSERT(btlRouteLineQuery, startY, 12);
+OFFSET_ASSERT(btlRouteLineQuery, pointPad, 16);
+OFFSET_ASSERT(btlRouteLineQuery, pEndPoint, 24);
+
+/// Size 0x20.
+typedef struct btlRouteUnitEntry_tag
+{
+    s64 pLinkSlot; ///< 0x0
+    s64 pNode; ///< 0x8
+    s64 pLink; ///< 0x10
+    s64 pUnit; ///< 0x18
+} btlRouteUnitEntry;
+SIZE_ASSERT(btlRouteUnitEntry, 32);
+OFFSET_ASSERT(btlRouteUnitEntry, pLinkSlot, 0);
+OFFSET_ASSERT(btlRouteUnitEntry, pNode, 8);
+OFFSET_ASSERT(btlRouteUnitEntry, pLink, 16);
+OFFSET_ASSERT(btlRouteUnitEntry, pUnit, 24);
+
+/// Size 0x20.
+typedef struct btlRouteUnitRef_tag
+{
+    u8 unitHandle[24]; ///< 0x0
+    s64 pUnit; ///< 0x18
+} btlRouteUnitRef;
+SIZE_ASSERT(btlRouteUnitRef, 32);
+OFFSET_ASSERT(btlRouteUnitRef, unitHandle, 0);
+OFFSET_ASSERT(btlRouteUnitRef, pUnit, 24);
+
+#ifdef __cplusplus
+/// Size 0x8.
+class btlTaskQueue
+{
+public:
+    virtual ~btlTaskQueue();
+};
+SIZE_ASSERT(btlTaskQueue, 8);
+#endif
+
+/// Size 0x28.
+typedef struct btlTaskQueue_tag
+{
+    s64 pVtbl; ///< 0x0
+    s64 pBase; ///< 0x8
+    s64 pAlloc; ///< 0x10
+    s64 pNode; ///< 0x18
+    s64 pItem; ///< 0x20
+} btlTaskQueue_t;
+SIZE_ASSERT(btlTaskQueue_t, 40);
+OFFSET_ASSERT(btlTaskQueue_t, pVtbl, 0);
+OFFSET_ASSERT(btlTaskQueue_t, pBase, 8);
+OFFSET_ASSERT(btlTaskQueue_t, pAlloc, 16);
+OFFSET_ASSERT(btlTaskQueue_t, pNode, 24);
+OFFSET_ASSERT(btlTaskQueue_t, pItem, 32);
+
 /// Size 0x20.
 typedef struct btlSkillTarget_tag
 {
@@ -13265,7 +15605,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Base_28_u, q, 0);
 #ifdef __cplusplus
 namespace btl { namespace event { 
 /// Size 0x50.
-class CutsceneCmd_Base
+class CutsceneCmd_Base : public gfw::MemObject
 {
 public:
     btl::event::CutsceneCmdPackage *m_pPackage; ///< 0x8
@@ -13442,6 +15782,708 @@ struct btlCutsceneCmdHandleNode_t
 SIZE_ASSERT(btlCutsceneCmdHandleNode_t, 16);
 OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, header, 0);
 OFFSET_ASSERT(btlCutsceneCmdHandleNode_t, pNext, 8);
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0xE0.
+class CutsceneCmd_Cam_Chara : public CutsceneCmd_Base
+{
+public:
+    struct LookAtArg;
+    struct Arg;
+    struct UpdateArg;
+    struct ListTail;
+    struct Local;
+    struct CameraOwner;
+    struct ListNode;
+    struct LocalVtbl;
+    struct ListHead;
+    /// Size 0x100.
+    struct LookAtArg
+    {
+        btl::event::CutsceneCmd_Cam_Chara::CameraOwner *m_pOwner; ///< 0x0
+        u8 unk8[232]; ///< 0x8
+        s32 m_UpX; ///< 0xF0
+        s32 m_UpY; ///< 0xF4
+        s32 m_UpZ; ///< 0xF8
+        u8 pad_fc[4]; ///< 0xFC
+    };
+    /// Size 0x7C.
+    struct Arg
+    {
+        u8 m_Base[36]; ///< 0x0
+        u8 m_Flags; ///< 0x24
+        u8 unk25[59]; ///< 0x25
+        s32 m_OffsetX; ///< 0x60
+        s32 m_OffsetY; ///< 0x64
+        s32 m_OffsetZ; ///< 0x68
+        u8 unk6c[4]; ///< 0x6C
+        f32 m_RelativeX; ///< 0x70
+        f32 m_RelativeY; ///< 0x74
+        f32 m_RelativeZ; ///< 0x78
+    };
+    /// Size 0xC4.
+    struct UpdateArg
+    {
+        u8 m_Base[192]; ///< 0x0
+        f32 m_FrameTime; ///< 0xC0
+    };
+    /// Size 0x18.
+    struct ListTail
+    {
+        u8 m_pLink[8]; ///< 0x0
+        s64 m_pNewest; ///< 0x8
+        s32 m_Count; ///< 0x10
+        u8 unk14[4]; ///< 0x14
+    };
+    /// Size 0xE0.
+    struct Local
+    {
+        btl::event::CutsceneCmd_Cam_Chara::LocalVtbl *m_pVtbl; ///< 0x0
+        u8 unk8[8]; ///< 0x8
+        s32 unk10; ///< 0x10
+        u8 unk14[4]; ///< 0x14
+        f32 m_Duration; ///< 0x18
+        u8 unk1c[8]; ///< 0x1C
+        u8 m_Flags; ///< 0x24
+        u8 unk25[51]; ///< 0x25
+        s64 unk58; ///< 0x58
+        f32 m_OffsetX; ///< 0x60
+        f32 m_OffsetY; ///< 0x64
+        f32 m_OffsetZ; ///< 0x68
+        u8 unk6c[4]; ///< 0x6C
+        f32 m_RelativeX; ///< 0x70
+        f32 m_RelativeY; ///< 0x74
+        f32 m_RelativeZ; ///< 0x78
+        u8 unk7c[4]; ///< 0x7C
+        s64 unk80; ///< 0x80
+        s64 unk88; ///< 0x88
+        u8 m_Interp[16]; ///< 0x90
+        s64 unka0; ///< 0xA0
+        s32 unka8; ///< 0xA8
+        u8 unkac[4]; ///< 0xAC
+        s64 unkb0; ///< 0xB0
+        s32 unkb8; ///< 0xB8
+        u8 unkbc[4]; ///< 0xBC
+        s64 unkc0; ///< 0xC0
+        u8 m_Ratio[8]; ///< 0xC8
+        u8 m_bInterpDone; ///< 0xD0
+        u8 unkd1[15]; ///< 0xD1
+    };
+    /// Size 0x40.
+    struct CameraOwner
+    {
+        gfw::Camera *m_pCamera; ///< 0x0
+        u8 unk8[48]; ///< 0x8
+        btl::event::CutsceneCmd_Cam_Chara::ListNode *m_pListHead; ///< 0x38
+    };
+    /// Size 0x10.
+    struct ListNode
+    {
+        u8 unk0[8]; ///< 0x0
+        s64 m_pNext; ///< 0x8
+    };
+    /// Size 0xA8.
+    struct LocalVtbl
+    {
+        u8 unk0[160]; ///< 0x0
+        s64 m_pApplyBlend; ///< 0xA0
+    };
+    /// Size 0x18.
+    struct ListHead
+    {
+        u8 m_pVtbl[16]; ///< 0x0
+        s64 m_pNode; ///< 0x10
+    };
+    u8 m_unk50[8]; ///< 0x50
+    s64 m_pTarget; ///< 0x58
+    u8 m_unk60[32]; ///< 0x60
+    s64 m_pNode; ///< 0x80
+    s64 m_pDest; ///< 0x88
+    s64 m_Count; ///< 0x90
+    u8 m_unk98[8]; ///< 0x98
+    s64 m_pObject; ///< 0xA0
+    s32 m_Id; ///< 0xA8
+    u8 m_unkac[4]; ///< 0xAC
+    s64 m_pData; ///< 0xB0
+    s32 m_Mode; ///< 0xB8
+    u8 m_unkbc[4]; ///< 0xBC
+    s64 m_pCurve; ///< 0xC0
+    s64 m_pNext; ///< 0xC8
+    u8 m_bStarted; ///< 0xD0
+    u8 m_unkd1[15]; ///< 0xD1
+
+    virtual ~CutsceneCmd_Cam_Chara();
+    virtual f32 Reset();
+    virtual f32 CallFirst(btl::event::CutsceneCmdPackage *a0);
+    virtual void CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer<btl::event::Area> a1, gfw::Point3 *a2, gfw::Point3 *a3);
+    virtual void SetViewTransform(btl::event::CutsceneCmd_Cam_Chara::LookAtArg *arg, gfw::Point3 *eye, gfw::Point3 *target);
+    virtual void EventCmdCamSlideMakeCylinder(f32 a0);
+    CutsceneCmd_Cam_Chara();
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    void ApplyViewTransform(s64 *a0);
+    u8 *RunIfActive(btl::event::CutsceneCmd_Cam_Chara::UpdateArg *a0);
+    s32 MakeCylinder(btl::event::CutsceneCmdPackage *a0, gfw::Node *a1);
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara, 224);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pTarget, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unk60, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pNode, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pDest, 136);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_Count, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unk98, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pObject, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_Id, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unkac, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pData, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_Mode, 184);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unkbc, 188);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pCurve, 192);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_pNext, 200);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_bStarted, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara, m_unkd1, 209);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, 256);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_pOwner, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_UpX, 240);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_UpY, 244);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LookAtArg, m_UpZ, 248);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_Base, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_OffsetX, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_OffsetY, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_OffsetZ, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, unk6c, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_RelativeX, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_RelativeY, 116);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Arg, m_RelativeZ, 120);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::UpdateArg, 196);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::UpdateArg, m_Base, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::UpdateArg, m_FrameTime, 192);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListTail, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListTail, m_pLink, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListTail, m_pNewest, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListTail, m_Count, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListTail, unk14, 20);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, 224);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_pVtbl, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk10, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_Duration, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk1c, 28);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_OffsetX, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_OffsetY, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_OffsetZ, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk6c, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_RelativeX, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_RelativeY, 116);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_RelativeZ, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk7c, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk80, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unk88, 136);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_Interp, 144);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unka0, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unka8, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkac, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkb0, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkb8, 184);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkbc, 188);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkc0, 192);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_Ratio, 200);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, m_bInterpDone, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::Local, unkd1, 209);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::CameraOwner, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::CameraOwner, m_pCamera, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::CameraOwner, unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::CameraOwner, m_pListHead, 56);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListNode, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListNode, unk0, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListNode, m_pNext, 8);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LocalVtbl, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LocalVtbl, unk0, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::LocalVtbl, m_pApplyBlend, 160);
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListHead, 24);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListHead, m_pVtbl, 0);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara::ListHead, m_pNode, 16);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0xE0.
+class CutsceneCmd_Cam_Chara_fixed : public CutsceneCmd_Cam_Chara
+{
+public:
+    virtual ~CutsceneCmd_Cam_Chara_fixed();
+    CutsceneCmd_Cam_Chara_fixed();
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    f32 ApplyTarget(btlCutsceneCmdUnitDamageTarget_t **a0);
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_fixed, 224);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0xE0.
+class CutsceneCmd_Cam_Chara_goto : public CutsceneCmd_Cam_Chara
+{
+public:
+    virtual ~CutsceneCmd_Cam_Chara_goto();
+    virtual void CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer<btl::event::Area> a1, gfw::Point3 *a2, gfw::Point3 *a3);
+    CutsceneCmd_Cam_Chara_goto();
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_goto, 224);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0x100.
+class CutsceneCmd_Cam_Chara_lookLine
+{
+public:
+    u8 m_unk8[8]; ///< 0x8
+    s32 m_Kind; ///< 0x10
+    u8 m_unk14[16]; ///< 0x14
+    u8 m_Flags; ///< 0x24
+    u8 m_unk25[27]; ///< 0x25
+    btlEventCmdAreaListLink *m_pAreaLink; ///< 0x40
+    s64 m_pArea; ///< 0x48
+    u8 m_unk50[8]; ///< 0x50
+    s64 m_pSource; ///< 0x58
+    f32 m_StartX; ///< 0x60
+    f32 m_StartY; ///< 0x64
+    f32 m_StartZ; ///< 0x68
+    u8 m_unk6c[4]; ///< 0x6C
+    f32 m_DeltaX; ///< 0x70
+    f32 m_DeltaY; ///< 0x74
+    f32 m_DeltaZ; ///< 0x78
+    u8 m_unk7c[4]; ///< 0x7C
+    s32 m_PosX; ///< 0x80
+    s32 m_PosY; ///< 0x84
+    s32 m_PosZ; ///< 0x88
+    u8 m_unk8c[8]; ///< 0x8C
+    s32 m_EaseType; ///< 0x94
+    u8 m_unk98[8]; ///< 0x98
+    s64 m_Node; ///< 0xA0
+    s32 m_Index; ///< 0xA8
+    u8 m_unkac[4]; ///< 0xAC
+    s64 m_pTarget; ///< 0xB0
+    s32 m_Id; ///< 0xB8
+    u8 m_unkbc[4]; ///< 0xBC
+    s32 m_Cylinder; ///< 0xC0
+    s32 m_Mode; ///< 0xC4
+    f32 m_Speed; ///< 0xC8
+    f32 m_Progress; ///< 0xCC
+    u8 m_bStarted; ///< 0xD0
+    u8 m_unkd1[7]; ///< 0xD1
+    f32 m_Duration; ///< 0xD8
+    f32 m_Offset; ///< 0xDC
+    btlCutsceneCmdAreaListVtbl *m_pRef; ///< 0xE0
+    s64 m_pNext; ///< 0xE8
+    btlCutsceneCmdCamCharaLerp *m_pLerp; ///< 0xF0
+    s64 m_pDest; ///< 0xF8
+
+    virtual ~CutsceneCmd_Cam_Chara_lookLine();
+    virtual void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    virtual s64 Load();
+    virtual s64 IsReady();
+    virtual s64 IsCallAlready();
+    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    virtual s64 AfterRun();
+    virtual s64 CutsceneCmd_Base_Run();
+    virtual s64 Reset();
+    virtual s64 AfterCall();
+    virtual bool IsFinished(f32 a0);
+    virtual s64 ExitFromExternal();
+    virtual char IsEnd(f32 a0);
+    virtual s64 AfterCall_14();
+    virtual void ReadBaseData();
+    virtual f32 CutsceneCmdCamCharaGetRotDeg();
+    virtual f32 CallFirst();
+    virtual u64 *CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
+    virtual void SetViewTransform(gfw::Point3 *a0, gfw::Point3 *a1);
+    virtual void EventCmdCamSlideMakeCylinder(f32 a0);
+    CutsceneCmd_Cam_Chara_lookLine();
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, 256);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk8, 8);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Kind, 16);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk14, 20);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Flags, 36);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk25, 37);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pAreaLink, 64);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pArea, 72);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk50, 80);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pSource, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_StartX, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_StartY, 100);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_StartZ, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk6c, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_DeltaX, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_DeltaY, 116);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_DeltaZ, 120);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk7c, 124);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_PosX, 128);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_PosY, 132);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_PosZ, 136);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk8c, 140);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_EaseType, 148);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unk98, 152);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Node, 160);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Index, 168);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unkac, 172);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pTarget, 176);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Id, 184);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unkbc, 188);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Cylinder, 192);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Mode, 196);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Speed, 200);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Progress, 204);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_bStarted, 208);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_unkd1, 209);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Duration, 216);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_Offset, 220);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pRef, 224);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pNext, 232);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pLerp, 240);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lookLine, m_pDest, 248);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0x110.
+class CutsceneCmd_Cam_Chara_lerpAim : public CutsceneCmd_Cam_Chara_lookLine
+{
+public:
+    s8 m_bActive; ///< 0x100
+    u8 m_unk101[3]; ///< 0x101
+    f32 m_Ratio; ///< 0x104
+    u8 m_unk108[8]; ///< 0x108
+
+    virtual ~CutsceneCmd_Cam_Chara_lerpAim();
+    virtual s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    virtual u64 *CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
+    CutsceneCmd_Cam_Chara_lerpAim();
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lerpAim, 272);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lerpAim, m_bActive, 256);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lerpAim, m_unk101, 257);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lerpAim, m_Ratio, 260);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_lerpAim, m_unk108, 264);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0xE0.
+class CutsceneCmd_Cam_Chara_look : public CutsceneCmd_Cam_Chara
+{
+public:
+    virtual ~CutsceneCmd_Cam_Chara_look();
+    CutsceneCmd_Cam_Chara_look();
+    void Read(void **a0, btl::event::CutsceneDataHeader const*a1);
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_look, 224);
+#endif
+
+#ifdef __cplusplus
+namespace btl { namespace event { 
+/// Size 0x100.
+class CutsceneCmd_Cam_Chara_move : public CutsceneCmd_Cam_Chara
+{
+public:
+    s32 m_End; ///< 0xE0
+    s32 m_Length; ///< 0xE4
+    s32 m_Param; ///< 0xE8
+    u8 m_unkec[4]; ///< 0xEC
+    s64 m_unkf0; ///< 0xF0
+    u8 m_unkf8[8]; ///< 0xF8
+
+    virtual ~CutsceneCmd_Cam_Chara_move();
+    CutsceneCmd_Cam_Chara_move();
+    void Read(void **a0, btl::event::CutsceneDataHeader const*a3);
+    s64 Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
+    f32 CalcCameraData(btl::event::CutsceneCmdPackage *a0, gfw::SmartPointer_btl::event::Area_ *a1, gfw::Point3 *a2, gfw::Point3 *a3);
+};
+} }
+SIZE_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, 256);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_End, 224);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_Length, 228);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_Param, 232);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_unkec, 236);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_unkf0, 240);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Cam_Chara_move, m_unkf8, 248);
+#endif
+
+/// Size 0x20.
+typedef struct btlCutsceneCamCharaAreaPtr_tag
+{
+    s64 pVtbl; ///< 0x0
+    btlSmartPointerNodePrev *pArea; ///< 0x8
+    s64 pNext; ///< 0x10
+    s64 pBuffer; ///< 0x18
+} btlCutsceneCamCharaAreaPtr;
+SIZE_ASSERT(btlCutsceneCamCharaAreaPtr, 32);
+OFFSET_ASSERT(btlCutsceneCamCharaAreaPtr, pVtbl, 0);
+OFFSET_ASSERT(btlCutsceneCamCharaAreaPtr, pArea, 8);
+OFFSET_ASSERT(btlCutsceneCamCharaAreaPtr, pNext, 16);
+OFFSET_ASSERT(btlCutsceneCamCharaAreaPtr, pBuffer, 24);
+
+/// Size 0x98.
+typedef struct btlCutsceneCamCharaRefPtr_tag
+{
+    u8 unk0[88]; ///< 0x0
+    s64 pPackage; ///< 0x58
+    u8 unk60[40]; ///< 0x60
+    f32 weight; ///< 0x88
+    u8 unk8c[4]; ///< 0x8C
+    s32 mode; ///< 0x90
+    u8 unk94[4]; ///< 0x94
+} btlCutsceneCamCharaRefPtr;
+SIZE_ASSERT(btlCutsceneCamCharaRefPtr, 152);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, pPackage, 88);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, unk60, 96);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, weight, 136);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, unk8c, 140);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, mode, 144);
+OFFSET_ASSERT(btlCutsceneCamCharaRefPtr, unk94, 148);
+
+/// Size 0x10.
+typedef struct btlCutsceneCmdCamCharaLerp_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pSrc; ///< 0x8
+} btlCutsceneCmdCamCharaLerp;
+SIZE_ASSERT(btlCutsceneCmdCamCharaLerp, 16);
+OFFSET_ASSERT(btlCutsceneCmdCamCharaLerp, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdCamCharaLerp, pSrc, 8);
+
+/// Size 0xD0.
+typedef struct btlCutsceneCmdCamGotoState_tag
+{
+    u8 unk0[96]; ///< 0x0
+    f32 posX; ///< 0x60
+    f32 posY; ///< 0x64
+    f32 posZ; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 targetX; ///< 0x70
+    f32 targetY; ///< 0x74
+    f32 targetZ; ///< 0x78
+    u8 unk7c[80]; ///< 0x7C
+    f32 blend; ///< 0xCC
+} btlCutsceneCmdCamGotoState;
+SIZE_ASSERT(btlCutsceneCmdCamGotoState, 208);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, posX, 96);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, posY, 100);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, posZ, 104);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, unk6c, 108);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, targetX, 112);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, targetY, 116);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, targetZ, 120);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, unk7c, 124);
+OFFSET_ASSERT(btlCutsceneCmdCamGotoState, blend, 204);
+
+/// Size 0x48.
+typedef struct btlCutsceneCmdUnitDamageTarget_tag
+{
+    u8 unk0[56]; ///< 0x0
+    s64 pRunWork; ///< 0x38
+    s64 pCamera; ///< 0x40
+} btlCutsceneCmdUnitDamageTarget_t;
+SIZE_ASSERT(btlCutsceneCmdUnitDamageTarget_t, 72);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageTarget_t, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageTarget_t, pRunWork, 56);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageTarget_t, pCamera, 64);
+
+/// Size 0xE0.
+typedef struct btlCutsceneCmdUnitDamageWork_tag
+{
+    btlUnitDamageBody *unk0; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    s32 unk10; ///< 0x10
+    u8 unk14[16]; ///< 0x14
+    u8 unk24; ///< 0x24
+    u8 unk25[51]; ///< 0x25
+    s64 unk58; ///< 0x58
+    s64 pTarget; ///< 0x60
+    s32 count; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    f32 offsetX; ///< 0x70
+    f32 offsetY; ///< 0x74
+    f32 offsetZ; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+    s64 unk80; ///< 0x80
+    s64 unk88; ///< 0x88
+    s64 unk90; ///< 0x90
+    u8 unk98[8]; ///< 0x98
+    s64 unka0; ///< 0xA0
+    s32 unka8; ///< 0xA8
+    u8 unkac[4]; ///< 0xAC
+    s64 unkb0; ///< 0xB0
+    s32 unkb8; ///< 0xB8
+    u8 unkbc[4]; ///< 0xBC
+    s64 unkc0; ///< 0xC0
+    s64 unkc8; ///< 0xC8
+    u8 unkd0; ///< 0xD0
+    u8 unkd1[15]; ///< 0xD1
+} btlCutsceneCmdUnitDamageWork;
+SIZE_ASSERT(btlCutsceneCmdUnitDamageWork, 224);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk0, 0);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk8, 8);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk10, 16);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk14, 20);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk24, 36);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk25, 37);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk58, 88);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, pTarget, 96);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, count, 104);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk6c, 108);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, offsetX, 112);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, offsetY, 116);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, offsetZ, 120);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk7c, 124);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk80, 128);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk88, 136);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk90, 144);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unk98, 152);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unka0, 160);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unka8, 168);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkac, 172);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkb0, 176);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkb8, 184);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkbc, 188);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkc0, 192);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkc8, 200);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkd0, 208);
+OFFSET_ASSERT(btlCutsceneCmdUnitDamageWork, unkd1, 209);
+
+/// Size 0xC.
+typedef struct btlCutsceneVec3_tag
+{
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+} btlCutsceneVec3;
+SIZE_ASSERT(btlCutsceneVec3, 12);
+OFFSET_ASSERT(btlCutsceneVec3, x, 0);
+OFFSET_ASSERT(btlCutsceneVec3, y, 4);
+OFFSET_ASSERT(btlCutsceneVec3, z, 8);
+
+/// Size 0x10.
+typedef struct btlEventCmdAreaListLink_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlEventCmdAreaListLink;
+SIZE_ASSERT(btlEventCmdAreaListLink, 16);
+OFFSET_ASSERT(btlEventCmdAreaListLink, unk0, 0);
+OFFSET_ASSERT(btlEventCmdAreaListLink, pNext, 8);
+
+/// Size 0x128.
+typedef struct btlEventCmdList_tag
+{
+    u8 unk0[264]; ///< 0x0
+    btlEventCmdNodeFactory *pNodeFactory; ///< 0x108
+    s64 pHead; ///< 0x110
+    u8 pTail[8]; ///< 0x118
+    s32 count; ///< 0x120
+    u8 pad_124[4]; ///< 0x124
+} btlEventCmdList;
+SIZE_ASSERT(btlEventCmdList, 296);
+OFFSET_ASSERT(btlEventCmdList, unk0, 0);
+OFFSET_ASSERT(btlEventCmdList, pNodeFactory, 264);
+OFFSET_ASSERT(btlEventCmdList, pHead, 272);
+OFFSET_ASSERT(btlEventCmdList, pTail, 280);
+OFFSET_ASSERT(btlEventCmdList, count, 288);
+
+/// Size 0x18.
+typedef struct btlEventCmdNodeFactory_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pAlloc; ///< 0x10
+} btlEventCmdNodeFactory;
+SIZE_ASSERT(btlEventCmdNodeFactory, 24);
+OFFSET_ASSERT(btlEventCmdNodeFactory, unk0, 0);
+OFFSET_ASSERT(btlEventCmdNodeFactory, pAlloc, 16);
+
+/// Size 0x10.
+typedef struct btlTimedTaskLink_tag
+{
+    u8 header[8]; ///< 0x0
+    s64 pNext; ///< 0x8
+} btlTimedTaskLink;
+SIZE_ASSERT(btlTimedTaskLink, 16);
+OFFSET_ASSERT(btlTimedTaskLink, header, 0);
+OFFSET_ASSERT(btlTimedTaskLink, pNext, 8);
+
+/// Size 0xA0.
+typedef struct btlTimedTaskVtbl_tag
+{
+    u8 header[136]; ///< 0x0
+    s64 pfnBegin; ///< 0x88
+    s64 pfnRun; ///< 0x90
+    s64 pfnEnd; ///< 0x98
+} btlTimedTaskVtbl;
+SIZE_ASSERT(btlTimedTaskVtbl, 160);
+OFFSET_ASSERT(btlTimedTaskVtbl, header, 0);
+OFFSET_ASSERT(btlTimedTaskVtbl, pfnBegin, 136);
+OFFSET_ASSERT(btlTimedTaskVtbl, pfnRun, 144);
+OFFSET_ASSERT(btlTimedTaskVtbl, pfnEnd, 152);
+
+/// Size 0xD8.
+typedef struct btlTimedTask_tag
+{
+    btlTimedTaskVtbl *pVtbl; ///< 0x0
+    u8 header[56]; ///< 0x8
+    btlTimedTaskLink *pLink; ///< 0x40
+    s64 pItem; ///< 0x48
+    u8 dataA[8]; ///< 0x50
+    s64 pOwner; ///< 0x58
+    u8 dataB[96]; ///< 0x60
+    s32 frameLimit; ///< 0xC0
+    s32 frameCount; ///< 0xC4
+    u8 dataC[8]; ///< 0xC8
+    u8 bPending; ///< 0xD0
+    u8 pad_d1[7]; ///< 0xD1
+} btlTimedTask;
+SIZE_ASSERT(btlTimedTask, 216);
+OFFSET_ASSERT(btlTimedTask, pVtbl, 0);
+OFFSET_ASSERT(btlTimedTask, header, 8);
+OFFSET_ASSERT(btlTimedTask, pLink, 64);
+OFFSET_ASSERT(btlTimedTask, pItem, 72);
+OFFSET_ASSERT(btlTimedTask, dataA, 80);
+OFFSET_ASSERT(btlTimedTask, pOwner, 88);
+OFFSET_ASSERT(btlTimedTask, dataB, 96);
+OFFSET_ASSERT(btlTimedTask, frameLimit, 192);
+OFFSET_ASSERT(btlTimedTask, frameCount, 196);
+OFFSET_ASSERT(btlTimedTask, dataC, 200);
+OFFSET_ASSERT(btlTimedTask, bPending, 208);
+
+/// Size 0xA8.
+typedef struct btlUnitDamageBody_tag
+{
+    u8 unk0[160]; ///< 0x0
+    s64 unka0; ///< 0xA0
+} btlUnitDamageBody;
+SIZE_ASSERT(btlUnitDamageBody, 168);
+OFFSET_ASSERT(btlUnitDamageBody, unk0, 0);
+OFFSET_ASSERT(btlUnitDamageBody, unka0, 160);
 
 /// Size 0x4.
 union _F0855C99630D73C444EE8FFB262EB1AC
@@ -14311,20 +17353,6 @@ OFFSET_ASSERT(gfwEffectNode, pData, 0);
 
 #ifdef __cplusplus
 namespace btl { 
-/// Size 0x20.
-union Gui_98_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Gui_98_u, 32);
-OFFSET_ASSERT(btl::Gui_98_u, b, 0);
-OFFSET_ASSERT(btl::Gui_98_u, q, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
 /// Size 0x120.
 union Gui_8D0_u
 {
@@ -14358,7 +17386,7 @@ public:
     void *m_pPanelTopMesh[4]; ///< 0x68
     void *m_pNewPanelMesh; ///< 0x88
     void *m_pGunPanelMesh; ///< 0x90
-    btl::Gui_98_u m_spGunBlur; ///< 0x98
+    gfw::SmartPointer<gfw::Effect> m_spGunBlur; ///< 0x98
     u8 m_isPanelScaleEnd; ///< 0xB8
     u8 unkb9[7]; ///< 0xB9
     gfdNodeTransform m_PanelTrans[43]; ///< 0xC0
@@ -17335,14 +20363,6 @@ OFFSET_ASSERT(gfdLightAttenuation, dS, 12);
 OFFSET_ASSERT(gfdLightAttenuation, dE, 16);
 OFFSET_ASSERT(gfdLightAttenuation, theta, 20);
 OFFSET_ASSERT(gfdLightAttenuation, phi, 24);
-
-/// Size 0x10.
-struct _VmathPoint3
-{
-    u8 vec128[16]; ///< 0x0
-};
-SIZE_ASSERT(_VmathPoint3, 16);
-OFFSET_ASSERT(_VmathPoint3, vec128, 0);
 
 /// Size 0x80.
 typedef struct gfdEnvironmentLight_tag

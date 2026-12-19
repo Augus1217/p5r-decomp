@@ -9,10 +9,8 @@ namespace btl { namespace boss {
 class LAST0 : public btl::Boss
 {
 public:
-    u8 m_unk28[24]; ///< 0x28
-    void *m_pNode; ///< 0x40
-    btlSmartPtrLink *m_pLink; ///< 0x48
-    void *m_pCameraSeq; ///< 0x50
+    u8 m_unk28[16]; ///< 0x28
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s8 m_isEnabled; ///< 0x5C
     u8 m_unk5d[3]; ///< 0x5D
@@ -22,13 +20,13 @@ public:
     s8 m_isStarted; ///< 0x67
 
     virtual ~LAST0();
+    virtual void Initialize(btl::Package *pkg);
     virtual bool GetBossFlag();
     virtual s64 GetEnemyScale(btlBossLast0TargetSphere *out, btlBossLast0TargetQuery *query);
     virtual s64 IsPlayerUnitPair(btlBossActionData *a0, btlBossActionData *a1);
     virtual s64 GetCameraBounds(btlBossLast0Bounds *out);
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
-    void Initialize(btlBossLast0InitPackage *a0);
     void PhaseBeginning(btlBossLast0PhasePackage *a0);
     void ActionPrepare(s64 a0, btlBossActionData *a1);
     bool IsChangeSkillExtensionAnimation(s64 a0, btlBossLast0IsChangeAnimAction *a1, u16 a2);
@@ -47,9 +45,7 @@ public:
 } }
 SIZE_ASSERT(btl::boss::LAST0, 104);
 OFFSET_ASSERT(btl::boss::LAST0, m_unk28, 40);
-OFFSET_ASSERT(btl::boss::LAST0, m_pNode, 64);
-OFFSET_ASSERT(btl::boss::LAST0, m_pLink, 72);
-OFFSET_ASSERT(btl::boss::LAST0, m_pCameraSeq, 80);
+OFFSET_ASSERT(btl::boss::LAST0, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::LAST0, m_CommandPanelLayer, 88);
 OFFSET_ASSERT(btl::boss::LAST0, m_isEnabled, 92);
 OFFSET_ASSERT(btl::boss::LAST0, m_unk5d, 93);
@@ -282,8 +278,8 @@ SIZE_ASSERT(btlBossLast0ChangeAnimAction, 32);
 OFFSET_ASSERT(btlBossLast0ChangeAnimAction, unk0, 0);
 OFFSET_ASSERT(btlBossLast0ChangeAnimAction, pData, 24);
 
-/// Size 0x1D4.
-typedef struct PACKED btlBossLast0DispatchAction_tag
+/// Size 0x1D8.
+typedef struct btlBossLast0DispatchAction_tag
 {
     u8 unk0[24]; ///< 0x0
     gfw::SmartPointerBase listHead; ///< 0x18
@@ -291,24 +287,15 @@ typedef struct PACKED btlBossLast0DispatchAction_tag
     gfw::SmartPointerBase pendingHead; ///< 0x60
     u8 unk78[346]; ///< 0x78
     s16 count; ///< 0x1D2
+    u8 pad_1d4[4]; ///< 0x1D4
 } btlBossLast0DispatchAction;
-SIZE_ASSERT(btlBossLast0DispatchAction, 468);
+SIZE_ASSERT(btlBossLast0DispatchAction, 472);
 OFFSET_ASSERT(btlBossLast0DispatchAction, unk0, 0);
 OFFSET_ASSERT(btlBossLast0DispatchAction, listHead, 24);
 OFFSET_ASSERT(btlBossLast0DispatchAction, unk30, 48);
 OFFSET_ASSERT(btlBossLast0DispatchAction, pendingHead, 96);
 OFFSET_ASSERT(btlBossLast0DispatchAction, unk78, 120);
 OFFSET_ASSERT(btlBossLast0DispatchAction, count, 466);
-
-/// Size 0x280.
-typedef struct btlBossLast0InitPackage_tag
-{
-    u8 unk0[636]; ///< 0x0
-    s32 encountType; ///< 0x27C
-} btlBossLast0InitPackage;
-SIZE_ASSERT(btlBossLast0InitPackage, 640);
-OFFSET_ASSERT(btlBossLast0InitPackage, unk0, 0);
-OFFSET_ASSERT(btlBossLast0InitPackage, encountType, 636);
 
 /// Size 0x30.
 typedef struct btlBossLast0IsChangeAnimActionData_tag

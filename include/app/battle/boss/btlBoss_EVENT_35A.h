@@ -10,14 +10,14 @@ class EVENT_35A : public btl::Boss
 {
 public:
     u8 m_unk28[16]; ///< 0x28
-    gfw::SmartPointer<> m_spCameraAnim; ///< 0x38
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     s32 m_CommandPanelLayer; ///< 0x58
     s32 m_Count; ///< 0x5C
 
     virtual ~EVENT_35A();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void Update(btl::Package *a0, f32 a1);
-    void Initialize(btlBossEvent35AInitializeArg *a0);
-    void CreateFormationFilename(btlBossEvent35AFormationFilenameArg *formation, btl::Package *pkg);
     void ActionPrepare(s64 pkg, btlBossActionData *data);
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
     void PhaseBeginning(btlBossEvent35APhaseBeginningArg *a0);
@@ -84,28 +84,6 @@ typedef struct btlBossEvent35ACutscene_tag
 SIZE_ASSERT(btlBossEvent35ACutscene, 312);
 OFFSET_ASSERT(btlBossEvent35ACutscene, unk0, 0);
 OFFSET_ASSERT(btlBossEvent35ACutscene, pActionHead, 304);
-
-/// Size 0x278.
-typedef struct btlBossEvent35AFormationState_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossEvent35AFormationState;
-SIZE_ASSERT(btlBossEvent35AFormationState, 632);
-OFFSET_ASSERT(btlBossEvent35AFormationState, unk0, 0);
-OFFSET_ASSERT(btlBossEvent35AFormationState, flags, 624);
-
-/// Size 0x278.
-typedef struct btlBossEvent35AInitState_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossEvent35AInitState;
-SIZE_ASSERT(btlBossEvent35AInitState, 632);
-OFFSET_ASSERT(btlBossEvent35AInitState, unk0, 0);
-OFFSET_ASSERT(btlBossEvent35AInitState, flags, 624);
 
 /// Size 0x118.
 typedef struct btlBossEvent35APhaseUnits_tag

@@ -17,8 +17,8 @@ public:
     u8 m_unk54[4]; ///< 0x54
 
     virtual ~CHALLENGE();
-    virtual void Initialize(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual bool GetBossFlag();
     virtual s64 IsEnemyActionTarget(btlActionTargetRef *a0);
     virtual s64 GetEnemyActionValue(s64 a0, btlActionValueRef *a1);

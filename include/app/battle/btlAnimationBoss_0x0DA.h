@@ -10,10 +10,10 @@ namespace btl { namespace animation {
 class Boss_0x0DA : public Enemy
 {
 public:
+    virtual ~Boss_0x0DA();
     virtual s64 ExistsProvoke() = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0DA(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0DA();
     s64 IsActionState();
     s64 AllowsBlend();
     s64 PlayActionAnim(char a0, char a1, long double a2, long double a3, long double a4);

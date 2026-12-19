@@ -2,34 +2,29 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
-namespace gfw { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union Scene_10_u
+class Stage_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Stage *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(gfw::Scene_10_u, 32);
-OFFSET_ASSERT(gfw::Scene_10_u, b, 0);
-OFFSET_ASSERT(gfw::Scene_10_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Stage_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Stage_, m_p, 24);
 
-namespace gfw { 
+namespace gfw { namespace SmartPointer_gfw { 
 /// Size 0x20.
-union Scene_58_u
+class Environment_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s32 w[8]; ///< 0x0
-    f32 f[8]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    gfw::Environment *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(gfw::Scene_58_u, 32);
-OFFSET_ASSERT(gfw::Scene_58_u, b, 0);
-OFFSET_ASSERT(gfw::Scene_58_u, w, 0);
-OFFSET_ASSERT(gfw::Scene_58_u, f, 0);
-OFFSET_ASSERT(gfw::Scene_58_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_gfw::Environment_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_gfw::Environment_, m_p, 24);
 
 namespace gfw { 
 /// Size 0x88.
@@ -37,13 +32,13 @@ class Scene
 {
 public:
     gfw::Scene_8_t *m_pEntity; ///< 0x8
-    gfw::Scene_10_u m_spStage; ///< 0x10
+    gfw::SmartPointer<gfw::Stage> m_spStage; ///< 0x10
     s64 m_pHead; ///< 0x30
     s64 m_pSceneList; ///< 0x38
     gfw::Scene_40_t *m_pTail; ///< 0x40
     s64 m_pSubObject; ///< 0x48
     s64 m_pCamera; ///< 0x50
-    gfw::Scene_58_u m_spEnvironment; ///< 0x58
+    gfw::SmartPointer<gfw::Environment> m_spEnvironment; ///< 0x58
     void *m_pPrevCamera; ///< 0x78
     s32 m_Scale; ///< 0x80
     u8 unk7c[4]; ///< 0x84

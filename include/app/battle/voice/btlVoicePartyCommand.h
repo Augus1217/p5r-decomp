@@ -8,10 +8,10 @@
 class btlVoicePartyCommand : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoicePartyCommand();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayMagicVoice(btl::Package *a0);
     virtual void PlayItemVoice(btl::Package *a0);
-    ~btlVoicePartyCommand();
     void PlayAmbushVoice(btl::Package *a0);
     void PlayMessageVoice(btl::Package *a0);
     s64 PlayMessageVoiceFlag(s64 a0, s64 a1, char a2);

@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossPlain.h"
 
-INCLUDE_ASM(_ZN12btlBossPlain10InitializeEP20btlBossPlainInit_tag);
-INCLUDE_ASM(_ZN12btlBossPlain23CreateFormationFilenameEP25btlBossPlainFormation_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN12btlBossPlain10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN12btlBossPlain23CreateFormationFilenameEPN3btl7PackageE);
 
 void btlBossPlain::Prepare()
 {

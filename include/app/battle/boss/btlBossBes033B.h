@@ -124,10 +124,11 @@ public:
     u8 m_bCreated; ///< 0x35
     u8 m_unk36[2]; ///< 0x36
 
+    virtual ~btlBossBes033B();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 IsCreated();
     void CreateUnits(btl::Package *a0);
-    void Initialize(btlBossInitArg *arg);
-    void CreateFormationFilename(btlBossFormationArg *arg, btl::Package *package);
     s64 SortOrder(btl::Package *package, btlBossUnitList *a1);
     void Finalize();
     s64 SetActionFlags(btlBossActionListArg *a0);
@@ -136,7 +137,6 @@ public:
     s64 ApplyDamage(btlBossDamageArg *a0, s64 a1, btlBossActionArg *a2);
     s64 IsTargetEnemy(s64 a0, btlBossActionArg *a1);
     bool AreTargetsValid(btlBossTargetsValidArg *a0);
-    ~btlBossBes033B();
     s64 GetFlag();
     s64 GetState();
 };
@@ -213,17 +213,6 @@ typedef struct btlBossDamageRequest_tag
 SIZE_ASSERT(btlBossDamageRequest, 32);
 OFFSET_ASSERT(btlBossDamageRequest, unk0, 0);
 OFFSET_ASSERT(btlBossDamageRequest, pDamageInfo, 24);
-
-/// Size 0x278.
-typedef struct btlBossInitParam_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossInitParam;
-SIZE_ASSERT(btlBossInitParam, 632);
-OFFSET_ASSERT(btlBossInitParam, unk0, 0);
-OFFSET_ASSERT(btlBossInitParam, flags, 624);
 
 /// Size 0x10.
 class btlBossLast0AIStartLink_tag

@@ -10,6 +10,7 @@ namespace btl { namespace animation {
 class Boss_0x0C9 : public Enemy
 {
 public:
+    virtual ~Boss_0x0C9();
     virtual bool CanAct() = 0;
     virtual s64 IsStateInMask() = 0;
     virtual s64 IsIdle() = 0;
@@ -17,7 +18,6 @@ public:
     virtual s64 ExistsProvoke() = 0;
     virtual bool IsDeath() = 0;
     Boss_0x0C9(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0C9();
     s64 StartMotion(char a0, char a1, long double a2, long double a3, long double a4);
     s64 StartMotionNoBlend(bool a0, bool a3, f32 a4, f32 a5, f32 a6);
     virtual char IsStandby();

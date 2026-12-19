@@ -10,12 +10,12 @@ namespace btl { namespace animation {
 class Boss_0x0D6 : public Enemy
 {
 public:
+    virtual ~Boss_0x0D6();
     virtual s64 IsIdle() = 0;
     virtual bool IsReady() = 0;
     virtual f32 IsRecovering() = 0;
     virtual s64 ExistsProvoke() = 0;
     Boss_0x0D6(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0D6();
     s64 IsAnimAllowed();
     s64 IsCategoryAllowed();
     s64 Play(char a0, char a1, long double a2, long double a3, long double a4);

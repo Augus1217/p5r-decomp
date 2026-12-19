@@ -11,11 +11,11 @@ class CutsceneCmd_Unit_Face : public CutsceneCmd_Base
 public:
     u8 m_unk50[32]; ///< 0x50
 
+    virtual ~CutsceneCmd_Unit_Face();
     virtual void Reset(btl::event::CutsceneCmdPackage *a0);
     CutsceneCmd_Unit_Face();
     s64 Read(void **a0, btl::event::CutsceneDataHeader const*a1);
     void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
-    ~CutsceneCmd_Unit_Face();
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_Face, 112);

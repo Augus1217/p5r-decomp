@@ -3,7 +3,7 @@
 
 INCLUDE_ASM(_ZN13btlBossBattle11SetupBattleEPN3btl7PackageE);
 INCLUDE_ASM(_ZN13btlBossBattle13IsInitializedEv);
-INCLUDE_ASM(_ZN13btlBossBattle10InitializeEP18btlBossInitArg_tag);
+INCLUDE_ASM(_ZN13btlBossBattle10InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN13btlBossBattle9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN13btlBossBattle8OnUpdateEv);
 INCLUDE_ASM(_ZN13btlBossBattle15BuildTargetListElP21btlBossActionData_tag);

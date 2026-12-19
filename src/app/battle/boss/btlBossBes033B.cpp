@@ -7,8 +7,8 @@ s64 btlBossBes033B::IsCreated()
     return m_bCreated;
 }
 
-INCLUDE_ASM(_ZN14btlBossBes033B10InitializeEP18btlBossInitArg_tag);
-INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEP23btlBossFormationArg_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN14btlBossBes033B10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN14btlBossBes033B23CreateFormationFilenameEPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlBossBes033B9SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 void btlBossBes033B::Finalize()
 {

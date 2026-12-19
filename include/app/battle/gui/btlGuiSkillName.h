@@ -29,18 +29,6 @@ OFFSET_ASSERT(btl::MessageUI, m_ElapsedTime, 44);
 OFFSET_ASSERT(btl::MessageUI, m_hPlg, 48);
 
 namespace btl { 
-/// Size 0x20.
-union SkillName_38_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::SkillName_38_u, 32);
-OFFSET_ASSERT(btl::SkillName_38_u, b, 0);
-OFFSET_ASSERT(btl::SkillName_38_u, q, 0);
-
-namespace btl { 
 /// Size 0xF0.
 class SkillName : public Sprite
 {
@@ -50,7 +38,7 @@ public:
     s32 m_Command; ///< 0x2C
     s32 m_ID; ///< 0x30
     s32 m_ChaseID; ///< 0x34
-    btl::SkillName_38_u m_spUnit; ///< 0x38
+    gfw::SmartPointer<btl::Unit> m_spUnit; ///< 0x38
     f32 m_Alpha; ///< 0x58
     f32 m_ElapsedTime; ///< 0x5C
     f32 m_EndTime; ///< 0x60

@@ -10,7 +10,7 @@ class EVENT_317 : public btl::Boss
 {
 public:
     virtual ~EVENT_317();
-    virtual void Initialize(btl::Package *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual bool IsChangeSkillExtensionAnimation(btl::Package *pkg, void *spAction, u16 skillId);
     virtual s64 Setup(s64 a0, btlBossInvisibleRequest *a1, u32 a2);
     virtual void PhaseBeginning(btl::Package *a0);

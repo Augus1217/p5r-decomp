@@ -10,6 +10,7 @@ namespace btl { namespace animation {
 class Boss_0x0E9_EC : public Enemy
 {
 public:
+    virtual ~Boss_0x0E9_EC();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
     virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
     virtual bool IsSkillBegin() = 0;
@@ -20,7 +21,6 @@ public:
     virtual s64 ExistsProvoke() = 0;
     virtual void OnUpdate() = 0;
     Boss_0x0E9_EC(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0E9_EC();
     virtual s64 IsIdle();
     bool IsIdleState();
     s64 Wait(char a0, char a1, long double a2, long double a3, long double a4);

@@ -2,7 +2,7 @@
 #include "app/battle/boss/btlBossBcd0355.h"
 
 INCLUDE_ASM(_ZN14btlBossBcd03557OnResetEv);
-INCLUDE_ASM(_ZN14btlBossBcd035510InitializeEv);
+INCLUDE_ASM(_ZN14btlBossBcd035510InitializeEPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlBossBcd03559SortOrderEPN3btl7PackageEP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN14btlBossBcd03559HealUnitsEPN3btl7PackageE);
 INCLUDE_ASM(_ZN14btlBossBcd035516RemoveDeadActorsEPN3btl7PackageEP21btlBossActionData_tag);

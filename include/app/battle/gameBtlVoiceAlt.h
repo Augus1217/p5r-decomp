@@ -8,11 +8,11 @@
 class gameBtlVoiceAlt : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceAlt();
     virtual void OnTurnStart();
     virtual void OnReset();
     virtual void OnFinish();
     virtual void OnIdle();
-    ~gameBtlVoiceAlt();
     void PlayVoiceEnter(s64 a0, btl::Package *a3);
     void PlayVoiceAdvantage(btl::Package *a0);
     void PlayVoiceSkill(btl::Package *a0, u16 a1);

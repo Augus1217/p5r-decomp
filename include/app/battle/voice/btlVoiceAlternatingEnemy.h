@@ -8,12 +8,12 @@
 class btlVoiceAlternatingEnemy : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceAlternatingEnemy();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayLowHpVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceAlternatingEnemy();
     void PlayBattleStartVoice(btl::Package *a0);
     s64 PlaySkillVoiceFlagged(s64 a0, s64 a1, char a2);
     virtual void PlayTurnStartVoice(btl::Package *a0);

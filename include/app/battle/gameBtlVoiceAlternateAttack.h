@@ -8,7 +8,7 @@
 class gameBtlVoiceAlternateAttack : public btlMsgDispatcher
 {
 public:
-    ~gameBtlVoiceAlternateAttack();
+    virtual ~gameBtlVoiceAlternateAttack();
     void OnBattleStart(s64 a0, btl::Package *a1);
     virtual void OnBattleEnd();
     void OnMessage(btl::Package *a0, s16 a3);

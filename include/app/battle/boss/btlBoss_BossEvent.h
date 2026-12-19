@@ -16,7 +16,7 @@ public:
     virtual s64 SortOrder(s64 a0, s64 a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btl::Package *a0);
+    virtual void CreateFormationFilename();
     virtual s64 NopLeave();
     virtual s64 NopUpdate();
     virtual s64 NopDraw();

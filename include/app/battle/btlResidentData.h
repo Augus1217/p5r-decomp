@@ -2,138 +2,18 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
-namespace btl { 
+namespace gfw { namespace SmartPointer_btl { 
 /// Size 0x20.
-union ResidentData_8_u
+class Skill_ : public gfw::SmartPointerBase
 {
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
+public:
+    btl::Skill *m_p; ///< 0x18
 };
-}
-SIZE_ASSERT(btl::ResidentData_8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_28_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_28_u, 32);
-OFFSET_ASSERT(btl::ResidentData_28_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_28_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_48_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_48_u, 32);
-OFFSET_ASSERT(btl::ResidentData_48_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_48_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_68_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_68_u, 32);
-OFFSET_ASSERT(btl::ResidentData_68_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_68_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_88_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_88_u, 32);
-OFFSET_ASSERT(btl::ResidentData_88_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_88_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_A8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_A8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_A8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_A8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_C8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_C8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_C8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_C8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_E8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_E8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_E8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_E8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_108_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_108_u, 32);
-OFFSET_ASSERT(btl::ResidentData_108_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_108_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_128_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_128_u, 32);
-OFFSET_ASSERT(btl::ResidentData_128_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_128_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_148_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_148_u, 32);
-OFFSET_ASSERT(btl::ResidentData_148_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_148_u, q, 0);
+} }
+SIZE_ASSERT(gfw::SmartPointer_btl::Skill_, 32);
+OFFSET_ASSERT(gfw::SmartPointer_btl::Skill_, m_p, 24);
 
 namespace btl { 
 /// Size 0x8.
@@ -148,57 +28,21 @@ OFFSET_ASSERT(btl::ResidentData_1A8_u, b, 0);
 OFFSET_ASSERT(btl::ResidentData_1A8_u, q0, 0);
 
 namespace btl { 
-/// Size 0x20.
-union ResidentData_2C8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_2C8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_2C8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_2C8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_2E8_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_2E8_u, 32);
-OFFSET_ASSERT(btl::ResidentData_2E8_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_2E8_u, q, 0);
-
-namespace btl { 
-/// Size 0x20.
-union ResidentData_308_u
-{
-    u8 b[32]; ///< 0x0
-    s64 q[4]; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::ResidentData_308_u, 32);
-OFFSET_ASSERT(btl::ResidentData_308_u, b, 0);
-OFFSET_ASSERT(btl::ResidentData_308_u, q, 0);
-
-namespace btl { 
 /// Size 0x328.
 class ResidentData
 {
 public:
-    btl::ResidentData_8_u m_spDeadEffect; ///< 0x8
-    btl::ResidentData_28_u m_spPersonaPrepareEffect; ///< 0x28
-    btl::ResidentData_48_u m_spPersonaChainEffect; ///< 0x48
-    btl::ResidentData_68_u m_spPersonaInvocationEffect; ///< 0x68
-    btl::ResidentData_88_u m_spPersonaAttachEffect; ///< 0x88
-    btl::ResidentData_A8_u m_spChanceFilterEffect; ///< 0xA8
-    btl::ResidentData_C8_u m_spPinchFilterEffect; ///< 0xC8
-    btl::ResidentData_E8_u m_spAttackSkill; ///< 0xE8
-    btl::ResidentData_108_u m_spBlowAttackSkill; ///< 0x108
-    btl::ResidentData_128_u m_spSlashAttackSkill; ///< 0x128
-    btl::ResidentData_148_u m_spCriticalSkill; ///< 0x148
+    gfw::SmartPointer<gfw::Effect> m_spDeadEffect; ///< 0x8
+    gfw::SmartPointer<gfw::Effect> m_spPersonaPrepareEffect; ///< 0x28
+    gfw::SmartPointer<gfw::Effect> m_spPersonaChainEffect; ///< 0x48
+    gfw::SmartPointer<gfw::Effect> m_spPersonaInvocationEffect; ///< 0x68
+    gfw::SmartPointer<gfw::Effect> m_spPersonaAttachEffect; ///< 0x88
+    gfw::SmartPointer<gfw::Effect> m_spChanceFilterEffect; ///< 0xA8
+    gfw::SmartPointer<gfw::Effect> m_spPinchFilterEffect; ///< 0xC8
+    gfw::SmartPointer<btl::Skill> m_spAttackSkill; ///< 0xE8
+    gfw::SmartPointer<btl::Skill> m_spBlowAttackSkill; ///< 0x108
+    gfw::SmartPointer<btl::Skill> m_spSlashAttackSkill; ///< 0x128
+    gfw::SmartPointer<btl::Skill> m_spCriticalSkill; ///< 0x148
     s64 m_spEffect; ///< 0x168
     btl::ResidentData_170_t *m_pPendingNode; ///< 0x170
     btl::ResidentData_178_t *m_pPendingNodeNext; ///< 0x178
@@ -243,9 +87,9 @@ public:
     btl::ResidentData_2B0_t *m_pSpareNode; ///< 0x2B0
     btl::ResidentData_2B8_t *m_pSpareNodeNext; ///< 0x2B8
     s64 m_pSpareEffect; ///< 0x2C0
-    btl::ResidentData_2C8_u m_spReflectionSkill; ///< 0x2C8
-    btl::ResidentData_2E8_u m_spAbsorptionSkill; ///< 0x2E8
-    btl::ResidentData_308_u m_spEmptySkill; ///< 0x308
+    gfw::SmartPointer<btl::Skill> m_spReflectionSkill; ///< 0x2C8
+    gfw::SmartPointer<btl::Skill> m_spAbsorptionSkill; ///< 0x2E8
+    gfw::SmartPointer<btl::Skill> m_spEmptySkill; ///< 0x308
 
     virtual ~ResidentData();
     static void InitDataLoad();

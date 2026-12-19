@@ -33,7 +33,7 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerINS_11EnvironmentEED1Ev);
 INCLUDE_ASM(btlSmartPointerAssignAction);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ActionEED1Ev);
 INCLUDE_ASM(btlActionAnimationNoGet);
-INCLUDE_ASM(_ZN3btl5DebugD1Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED1Ev);
 INCLUDE_ASM(btlSkillTimelineStart);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill3CutEED1Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill8TimelineEED1Ev);

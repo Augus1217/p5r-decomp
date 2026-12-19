@@ -17,6 +17,7 @@ public:
     u8 m_Active; ///< 0x198
     u8 unk199[7]; ///< 0x199
 
+    virtual ~Interpreter();
     virtual s64 GetType() const = 0;
     virtual bool IsSkipped();
     virtual void Start(btl::Package *pkg, char future);
@@ -24,7 +25,6 @@ public:
     virtual void Update(btl::Package *pkg) = 0;
     Interpreter();
     s32 ReleaseEntry(btl::Package *a0);
-    ~Interpreter();
 };
 } }
 SIZE_ASSERT(btl::ai::Interpreter, 416);

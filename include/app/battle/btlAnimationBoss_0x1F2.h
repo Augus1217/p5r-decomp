@@ -52,6 +52,7 @@ namespace btl { namespace animation {
 class Boss_0x1F2 : public Enemy
 {
 public:
+    virtual ~Boss_0x1F2();
     virtual s64 IsIdle() = 0;
     virtual bool IsGuard() = 0;
     virtual bool IsSkillBegin() = 0;
@@ -66,7 +67,6 @@ public:
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     virtual void OnUpdate() = 0;
     Boss_0x1F2(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x1F2();
     s64 IsActionable();
     s64 IsLoopState();
     void Damage(char a0, char a1, long double a2, f32 a3, long double a4);

@@ -19,8 +19,8 @@ public:
     f32 m_TargetZ; ///< 0x78
     u8 m_TargetW[36]; ///< 0x7C
 
+    virtual ~CutsceneCmd_Cam();
     CutsceneCmd_Cam();
-    ~CutsceneCmd_Cam();
     f32 Read(void **a0, btl::event::CutsceneDataHeader *a1);
     void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
 };
@@ -121,7 +121,6 @@ OFFSET_ASSERT(btlEventCmdLookAt, vTargetOffsetY, 148);
 OFFSET_ASSERT(btlEventCmdLookAt, vTargetOffsetZ, 152);
 
 extern "C" {
-void btlCutsceneCmdDestructLinked(btl::event::CutsceneCmd_Unit_state *a0);
 f32 btlEventCmdCamCaptureView(btlCutsceneCamCmd *a0, gfw::Camera *a1);
 void btlEventCmdCamSetLookAt(btlCutscenePackage *pCmd, btlCameraEye *pEye, btlCameraTargetPosition *pTarget);
 void btlEventCmdCamUpdateLookAt(btlEventCmdLookAt *a0, btlCutscenePackage *a1);

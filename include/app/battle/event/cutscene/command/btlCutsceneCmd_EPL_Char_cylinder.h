@@ -15,9 +15,9 @@ public:
     f32 m_Length; ///< 0xB8
     u8 m_unkbc[4]; ///< 0xBC
 
+    virtual ~CutsceneCmd_EPL_Char_cylinder();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
     CutsceneCmd_EPL_Char_cylinder();
-    ~CutsceneCmd_EPL_Char_cylinder();
     void Run(btl::event::CutsceneCmdPackage *a0, f32 a1);
     static gfw::Point3 ComputeCharaPos(btl::event::CutsceneCmdPackage *a_pPackage, gfw::SmartPointer<btl::event::Area> a1, f32 a_fRange, f32 a_fHeight, f32 a_fRotDeg);
 };

@@ -12,10 +12,7 @@ public:
     u8 m_unk28[8]; ///< 0x28
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
-    s64 m_unk38; ///< 0x38
-    s64 m_unk40; ///< 0x40
-    btlBossLinkNodeHead *m_unk48; ///< 0x48
-    s64 m_unk50; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     u8 m_unk58[16]; ///< 0x58
     gfdTask *m_pTask; ///< 0x68
     u8 m_IsDone; ///< 0x70
@@ -52,8 +49,8 @@ public:
     u8 m_unk10d[3]; ///< 0x10D
 
     virtual ~EVENT_359();
-    virtual void Initialize(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void PhaseEnding(btl::Package *a0);
     virtual void RemoveEffects(btl::Package *a0);
     s64 IsReady();
@@ -79,10 +76,7 @@ SIZE_ASSERT(btl::boss::EVENT_359, 272);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk28, 40);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk30, 48);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk34, 52);
-OFFSET_ASSERT(btl::boss::EVENT_359, m_unk38, 56);
-OFFSET_ASSERT(btl::boss::EVENT_359, m_unk40, 64);
-OFFSET_ASSERT(btl::boss::EVENT_359, m_unk48, 72);
-OFFSET_ASSERT(btl::boss::EVENT_359, m_unk50, 80);
+OFFSET_ASSERT(btl::boss::EVENT_359, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_unk58, 88);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_pTask, 104);
 OFFSET_ASSERT(btl::boss::EVENT_359, m_IsDone, 112);
@@ -403,16 +397,6 @@ OFFSET_ASSERT(btlPackageEndTurnView, pSmartPtr, 192);
 OFFSET_ASSERT(btlPackageEndTurnView, pGui, 200);
 OFFSET_ASSERT(btlPackageEndTurnView, unkd0, 208);
 OFFSET_ASSERT(btlPackageEndTurnView, pUnitList, 304);
-
-/// Size 0x280.
-typedef struct btlPackageInitViewCompare_tag
-{
-    u8 unk0[636]; ///< 0x0
-    s32 encountType; ///< 0x27C
-} btlPackageInitViewCompare;
-SIZE_ASSERT(btlPackageInitViewCompare, 640);
-OFFSET_ASSERT(btlPackageInitViewCompare, unk0, 0);
-OFFSET_ASSERT(btlPackageInitViewCompare, encountType, 636);
 
 /// Size 0x138.
 typedef struct btlPackageLoadView_tag

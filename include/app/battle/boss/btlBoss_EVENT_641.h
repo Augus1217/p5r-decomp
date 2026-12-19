@@ -12,11 +12,11 @@ public:
     virtual void Load();
     virtual s64 IsReady();
     virtual s64 Update();
-    virtual void Initialize(btlPackageEncountTable *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btl::Package *a0);
+    virtual void CreateFormationFilename();
     virtual void PhaseBeginning(btlPackageEncountFlag *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();

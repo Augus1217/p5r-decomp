@@ -13,12 +13,12 @@ public:
     s32 m_unk30; ///< 0x30
     u8 m_unk34[4]; ///< 0x34
 
-    void Initialize(btlBossInitState *pkg);
-    void CreateFormationFilename(btlBossFormationState *state, btl::Package *package);
+    virtual ~BossTypeA();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     void ReleaseEntries(btlBossReleaseState *a0);
     s64 IsSkippable();
     bool IsHeroTarget(s64 pkg, btlBossActionData *spAction);
-    ~BossTypeA();
     s64 IsActive();
     virtual s64 IsFinished();
 };
@@ -27,28 +27,6 @@ SIZE_ASSERT(btl::BossTypeA, 56);
 OFFSET_ASSERT(btl::BossTypeA, m_unk28, 40);
 OFFSET_ASSERT(btl::BossTypeA, m_unk30, 48);
 OFFSET_ASSERT(btl::BossTypeA, m_unk34, 52);
-
-/// Size 0x278.
-typedef struct btlBossFormationState_tag
-{
-    u8 pVtbl[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 stateFlags; ///< 0x270
-} btlBossFormationState;
-SIZE_ASSERT(btlBossFormationState, 632);
-OFFSET_ASSERT(btlBossFormationState, pVtbl, 0);
-OFFSET_ASSERT(btlBossFormationState, stateFlags, 624);
-
-/// Size 0x278.
-typedef struct btlBossInitState_tag
-{
-    u8 pVtbl[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 stateFlags; ///< 0x270
-} btlBossInitState;
-SIZE_ASSERT(btlBossInitState, 632);
-OFFSET_ASSERT(btlBossInitState, pVtbl, 0);
-OFFSET_ASSERT(btlBossInitState, stateFlags, 624);
 
 /// Size 0x28.
 typedef struct btlBossReleaseStateData_tag

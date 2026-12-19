@@ -108,11 +108,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossInitializeArg *arg);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btlBossFormationArg *filename, btl::Package *package);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void SetupUnits(btlBossSetupUnitsArg *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -238,14 +238,3 @@ public:
     virtual s64 Summon();
 };
 SIZE_ASSERT(btlBossUnitFlag, 8);
-
-/// Size 0x278.
-typedef struct btlBossUnitFlagInit_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 stateFlags; ///< 0x270
-} btlBossUnitFlagInit;
-SIZE_ASSERT(btlBossUnitFlagInit, 632);
-OFFSET_ASSERT(btlBossUnitFlagInit, unk0, 0);
-OFFSET_ASSERT(btlBossUnitFlagInit, stateFlags, 624);

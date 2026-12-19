@@ -8,11 +8,11 @@
 class btlVoiceAlternating : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceAlternating();
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void PlayCriticalVoice(btl::Package *a0);
     virtual void PlayAllOutVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceAlternating();
     void PlayEncounterVoice();
     void PlayStartVoice();
     void PlaySkillVoiceCase();

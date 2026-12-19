@@ -16,12 +16,12 @@ public:
     u8 m_unk39[7]; ///< 0x39
 
     virtual ~BossSae();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
     virtual s64 IsFinished();
     virtual s64 GetStatus();
     virtual bool IsFlag823(btlBossUnitFlagArg *a0);
-    void Initialize(btlBossSaeInitializeParam *a0);
-    void CreateFormationFilename(btlBossSaeInitializeParam *a0, btl::Package *a1);
     s64 SortOrder(btlBossSortArg *a0, btlBossUnitList *a1);
     void OnEnemyTurnStart(btlBossSaeTurnParam *a0);
     s64 OnParticipate(s64 a0, btl::action::Participate *a1);
@@ -124,24 +124,6 @@ typedef struct btlBossSaeEventScriptCtx_tag
 SIZE_ASSERT(btlBossSaeEventScriptCtx, 412);
 OFFSET_ASSERT(btlBossSaeEventScriptCtx, unk0, 0);
 OFFSET_ASSERT(btlBossSaeEventScriptCtx, eventState, 408);
-
-/// Size 0x288.
-typedef struct btlBossSaeInitializeParam_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-    s32 unk274; ///< 0x278
-    s32 state; ///< 0x27C
-    s32 flagId; ///< 0x280
-    u8 pad_284[4]; ///< 0x284
-} btlBossSaeInitializeParam;
-SIZE_ASSERT(btlBossSaeInitializeParam, 648);
-OFFSET_ASSERT(btlBossSaeInitializeParam, unk0, 0);
-OFFSET_ASSERT(btlBossSaeInitializeParam, flags, 624);
-OFFSET_ASSERT(btlBossSaeInitializeParam, unk274, 632);
-OFFSET_ASSERT(btlBossSaeInitializeParam, state, 636);
-OFFSET_ASSERT(btlBossSaeInitializeParam, flagId, 640);
 
 /// Size 0x10.
 typedef struct btlBossSaeTurnParamExtraItem_tag

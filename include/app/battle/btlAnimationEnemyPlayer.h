@@ -34,6 +34,7 @@ public:
     u8 m_bMotionDisabled; ///< 0x1F8
     u8 m_MotionState[47]; ///< 0x1F9
 
+    virtual ~EnemyPlayer();
     virtual void Wait(long double a0, char a1, long double a2, char a3);
     virtual s64 IsMotionAvailable();
     virtual s64 IsBlendState();
@@ -249,7 +250,6 @@ public:
     virtual s64 SwitchExtensionDownWait();
     virtual s64 IsSwitchExtensionDownWait();
     virtual s64 EnemyCommon_IsDead();
-    ~EnemyPlayer();
 };
 } }
 SIZE_ASSERT(btl::animation::EnemyPlayer, 552);

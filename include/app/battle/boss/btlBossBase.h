@@ -22,11 +22,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossInitializeArg *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 SortOrder(btlBossEncountSet *a0, btlBossUnitList *a1);
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(btl::Package *a0);
+    virtual void CreateFormationFilename();
     virtual void OnReset();
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -242,17 +242,6 @@ SIZE_ASSERT(btlBossEnemyFilterUnit, 48);
 OFFSET_ASSERT(btlBossEnemyFilterUnit, pSmartNode, 0);
 OFFSET_ASSERT(btlBossEnemyFilterUnit, unk8, 8);
 OFFSET_ASSERT(btlBossEnemyFilterUnit, pNext, 40);
-
-/// Size 0x278.
-typedef struct btlBossInitStateArg_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-} btlBossInitStateArg;
-SIZE_ASSERT(btlBossInitStateArg, 632);
-OFFSET_ASSERT(btlBossInitStateArg, unk0, 0);
-OFFSET_ASSERT(btlBossInitStateArg, unk26c, 624);
 
 /// Size 0x20.
 typedef struct btlBossLast1DeadAction_tag

@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossFormationLite.h"
 
-INCLUDE_ASM(_ZN20btlBossFormationLite10InitializeEP24btlBossInitOwnerLite_tag);
-INCLUDE_ASM(_ZN20btlBossFormationLite23CreateFormationFilenameEP18btlCameraFlags_tagPN3btl7PackageE);
+INCLUDE_ASM(_ZN20btlBossFormationLite10InitializeEPN3btl7PackageE);
+INCLUDE_ASM(_ZN20btlBossFormationLite23CreateFormationFilenameEPN3btl7PackageE);
 s64 btlBossFormationLite::GetType()
 {
     return 1;

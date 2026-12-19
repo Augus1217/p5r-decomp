@@ -23,7 +23,7 @@ INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl16CameraControllerEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl6ObjectEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5StageEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_11EnvironmentEED0Ev);
-INCLUDE_ASM(_ZN3btl5DebugD0Ev);
+INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl23CameraSequenceAnimationEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5Skill3CutEED0Ev);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5OrderEED0Ev);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEED0Ev);

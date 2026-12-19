@@ -8,8 +8,8 @@
 class btlVoiceSetSkillRandom : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceSetSkillRandom();
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceSetSkillRandom();
     void PlayBattleStart(s64 a0, btl::Package *a1);
     void PlayAttack(btl::Package *a0);
     void PlaySkillUse(btl::Package *a0, s16 a1);

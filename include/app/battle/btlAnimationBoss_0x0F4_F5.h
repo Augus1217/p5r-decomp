@@ -48,6 +48,7 @@ namespace btl { namespace animation {
 class Boss_0x0F4_F5 : public Enemy
 {
 public:
+    virtual ~Boss_0x0F4_F5();
     virtual bool IsMove() = 0;
     virtual s64 GetStepTime() = 0;
     virtual bool IsSkillBegin() = 0;
@@ -60,7 +61,6 @@ public:
     virtual s64 PlayExtraC(char a0) = 0;
     virtual s64 PlayExtraD(char a0) = 0;
     Boss_0x0F4_F5(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0F4_F5();
     virtual bool IsBusy();
     s64 IsAttackState();
     s64 Damage(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
@@ -92,8 +92,8 @@ namespace btl { namespace animation {
 class Boss_0x1D0 : public Enemy
 {
 public:
+    virtual ~Boss_0x1D0();
     Boss_0x1D0(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x1D0();
     s64 PlayMotion(s64 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5);
 };
 } }

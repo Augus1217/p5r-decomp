@@ -27,7 +27,7 @@ INCLUDE_ASM(_ZN3btl7Package14SetEncountDataEPK14datEncount_tag);
 INCLUDE_ASM(_ZN3gfw12SmartPointerIN3btl5PhaseEEaSERKS3_);
 void btlPackageRefAssignThunk(btl::Package *pThis, btlPackageSmartRef *pOther)
 {
-    btlPackageUnitGroupRefAssign((btlPackageSmartRef *)pThis->m_spCameraCtrl, pOther);
+    btlPackageUnitGroupRefAssign((btlPackageSmartRef *)&pThis->m_spCameraCtrl, pOther);
 }
 
 INCLUDE_ASM(btlPackageCameraRefAssign);

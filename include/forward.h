@@ -2739,8 +2739,7 @@ typedef struct btlBossBankCameraSource btlBossBankCameraSource;
 typedef struct btlBossBankCameraState btlBossBankCameraState;
 typedef struct btlBossBankCameraView btlBossBankCameraView;
 typedef struct btlBossBattle727Owned_tag btlBossBattle727Owned;
-typedef struct btlBossBattleParam btlBossBattleParam;
-typedef struct btlBossBattleParam_tag btlBossBattleParam_t;
+typedef struct btlBossBattleParam_tag btlBossBattleParam;
 typedef struct btlBossBattleRef_tag btlBossBattleRef;
 typedef struct btlBossCFinalizeEntry_tag btlBossCFinalizeEntry;
 typedef struct btlBossCFinalizeHandle_tag btlBossCFinalizeHandle;
@@ -2872,7 +2871,6 @@ typedef struct btlBossCouncil0CylinderRequest_tag btlBossCouncil0CylinderRequest
 typedef struct btlBossCouncil0CylinderShape_tag btlBossCouncil0CylinderShape;
 typedef struct btlBossCouncil0EffectObject348_tag btlBossCouncil0EffectObject348;
 typedef struct btlBossCouncil0EffectObject360_tag btlBossCouncil0EffectObject360;
-typedef struct btlBossCouncil0EncountInfo_tag btlBossCouncil0EncountInfo;
 typedef struct btlBossCouncil0EventObject1178_tag btlBossCouncil0EventObject1178;
 typedef struct btlBossCouncil0EventObject1685_tag btlBossCouncil0EventObject1685;
 typedef struct btlBossCouncil0EventObject883_tag btlBossCouncil0EventObject883;
@@ -2962,7 +2960,6 @@ typedef struct btlBossEffectTrail_tag btlBossEffectTrail;
 typedef struct btlBossEffectWave_tag btlBossEffectWave;
 typedef struct btlBossEncountSet_tag btlBossEncountSet;
 typedef struct btlBossEndOwnerLite_tag btlBossEndOwnerLite;
-typedef struct btlBossEndParam_tag btlBossEndParam;
 typedef struct btlBossEndScriptLocal_tag btlBossEndScriptLocal;
 typedef struct btlBossEndTurnActionLink_tag btlBossEndTurnActionLink;
 typedef struct btlBossEndTurnActionRef_tag btlBossEndTurnActionRef;
@@ -3023,10 +3020,6 @@ typedef struct btlBossEvent35ACutsceneActionNode_tag btlBossEvent35ACutsceneActi
 typedef struct btlBossEvent35ACutsceneActionRef_tag btlBossEvent35ACutsceneActionRef;
 typedef struct btlBossEvent35ACutsceneArg_tag btlBossEvent35ACutsceneArg;
 typedef struct btlBossEvent35ACutscene_tag btlBossEvent35ACutscene;
-typedef struct btlBossEvent35AFormationFilenameArg_tag btlBossEvent35AFormationFilenameArg;
-typedef struct btlBossEvent35AFormationState_tag btlBossEvent35AFormationState;
-typedef struct btlBossEvent35AInitState_tag btlBossEvent35AInitState;
-typedef struct btlBossEvent35AInitializeArg_tag btlBossEvent35AInitializeArg;
 typedef struct btlBossEvent35APhaseBeginningArg_tag btlBossEvent35APhaseBeginningArg;
 typedef struct btlBossEvent35APhaseUnits_tag btlBossEvent35APhaseUnits;
 typedef struct btlBossEvent641Object_tag btlBossEvent641Object;
@@ -3047,14 +3040,12 @@ typedef struct btlBossEventProcParam_tag btlBossEventProcParam;
 typedef struct btlBossEventRef_tag btlBossEventRef;
 typedef struct btlBossEventReset_tag btlBossEventReset;
 typedef struct btlBossEventScript_tag btlBossEventScript;
-typedef struct btlBossFilenameOwner_tag btlBossFilenameOwner;
 typedef struct btlBossFinalizeActorHandle_tag btlBossFinalizeActorHandle;
 typedef struct btlBossFinalizeEffectHandle_tag btlBossFinalizeEffectHandle;
 typedef struct btlBossFinalizeFiberHandle_tag btlBossFinalizeFiberHandle;
 typedef struct btlBossFinalizeNodeHandle_tag btlBossFinalizeNodeHandle;
 typedef struct btlBossFinalizeResultHandle_tag btlBossFinalizeResultHandle;
 typedef struct btlBossFinalizeTaskHandle_tag btlBossFinalizeTaskHandle;
-typedef struct btlBossFinishParam_tag btlBossFinishParam;
 typedef struct btlBossFirstLink_tag btlBossFirstLink;
 typedef struct btlBossFlagArg_tag btlBossFlagArg;
 typedef struct btlBossFlagBody_t btlBossFlagBody_t;
@@ -3064,9 +3055,7 @@ typedef struct btlBossFlagNode_t btlBossFlagNode_t;
 typedef struct btlBossFlagQueryArg_tag btlBossFlagQueryArg;
 typedef struct btlBossFlagQueryRequest_tag btlBossFlagQueryRequest;
 typedef struct btlBossFlagQueryUnit_tag btlBossFlagQueryUnit;
-typedef struct btlBossFormationArg_tag btlBossFormationArg;
 typedef struct btlBossFormationPos_tag btlBossFormationPos;
-typedef struct btlBossFormationState_tag btlBossFormationState;
 typedef struct btlBossFormationTable_tag btlBossFormationTable;
 typedef struct btlBossFormationUnitFlags_tag btlBossFormationUnitFlags;
 typedef struct btlBossFriendlyCheckRequest_tag btlBossFriendlyCheckRequest;
@@ -3090,13 +3079,6 @@ typedef struct btlBossInfoRequest_tag btlBossInfoRequest;
 typedef struct btlBossInfoSupportQueryAction_tag btlBossInfoSupportQueryAction;
 typedef struct btlBossInfoSupportQueryLink_tag btlBossInfoSupportQueryLink;
 typedef struct btlBossInfoSupportQuery_tag btlBossInfoSupportQuery;
-typedef struct btlBossInitArg_tag btlBossInitArg;
-typedef struct btlBossInitOwnerLite_tag btlBossInitOwnerLite;
-typedef struct btlBossInitOwner_tag btlBossInitOwner;
-typedef struct btlBossInitParam_tag btlBossInitParam;
-typedef struct btlBossInitStateArg_tag btlBossInitStateArg;
-typedef struct btlBossInitState_tag btlBossInitState;
-typedef struct btlBossInitializeArg_tag btlBossInitializeArg;
 typedef struct btlBossInvisibleActorLink_tag btlBossInvisibleActorLink;
 typedef struct btlBossInvisibleActor_tag btlBossInvisibleActor;
 typedef struct btlBossInvisibleFlagsActionBody_tag btlBossInvisibleFlagsActionBody;
@@ -3126,7 +3108,6 @@ typedef struct btlBossLast0CutsceneOwner_tag btlBossLast0CutsceneOwner;
 typedef struct btlBossLast0CutsceneParam_tag btlBossLast0CutsceneParam;
 typedef struct btlBossLast0CutsceneTarget_tag btlBossLast0CutsceneTarget;
 typedef struct btlBossLast0DispatchAction_tag btlBossLast0DispatchAction;
-typedef struct btlBossLast0InitPackage_tag btlBossLast0InitPackage;
 typedef struct btlBossLast0IsChangeAnimActionData_tag btlBossLast0IsChangeAnimActionData;
 typedef struct btlBossLast0IsChangeAnimActionLink_tag btlBossLast0IsChangeAnimActionLink;
 typedef struct btlBossLast0IsChangeAnimAction_tag btlBossLast0IsChangeAnimAction;
@@ -3313,7 +3294,6 @@ typedef struct btlBossPYRAMIDMissRoll btlBossPYRAMIDMissRoll;
 typedef struct btlBossPYRAMIDMissWork btlBossPYRAMIDMissWork;
 typedef struct btlBossPYRAMIDPackageEntryData_tag btlBossPYRAMIDPackageEntryData;
 typedef struct btlBossPYRAMIDPackageEntry_tag btlBossPYRAMIDPackageEntry;
-typedef struct btlBossPYRAMIDPackageInit_tag btlBossPYRAMIDPackageInit;
 typedef struct btlBossPYRAMIDPackagePhase_tag btlBossPYRAMIDPackagePhase;
 typedef struct btlBossPYRAMIDPackagePos_tag btlBossPYRAMIDPackagePos;
 typedef struct btlBossPYRAMIDPackageSort_tag btlBossPYRAMIDPackageSort;
@@ -3396,8 +3376,6 @@ typedef struct btlBossPartyUnit_tag btlBossPartyUnit;
 typedef struct btlBossPhaseBeginningPackage_tag btlBossPhaseBeginningPackage;
 typedef struct btlBossPhaseUnitList_tag btlBossPhaseUnitList;
 typedef struct btlBossPhaseUnitNode_tag btlBossPhaseUnitNode;
-typedef struct btlBossPlainFormation_tag btlBossPlainFormation;
-typedef struct btlBossPlainInit_tag btlBossPlainInit;
 typedef struct btlBossPrepareArg_tag btlBossPrepareArg;
 typedef struct btlBossPrepareChainNode_tag btlBossPrepareChainNode;
 typedef struct btlBossPrepareChain_tag btlBossPrepareChain;
@@ -3659,17 +3637,13 @@ typedef struct btlBossResultUnitHolder_tag btlBossResultUnitHolder;
 typedef struct btlBossRouteTask_tag btlBossRouteTask;
 typedef struct btlBossRuleClearCtx_tag btlBossRuleClearCtx;
 typedef struct btlBossRuleFormationClearCtx_tag btlBossRuleFormationClearCtx;
-typedef struct btlBossRuleFormationInitCtx_tag btlBossRuleFormationInitCtx;
 typedef struct btlBossRuleFormationLink_tag btlBossRuleFormationLink;
-typedef struct btlBossRuleFormationNameCtx_tag btlBossRuleFormationNameCtx;
 typedef struct btlBossRuleFormationSetCtx_tag btlBossRuleFormationSetCtx;
 typedef struct btlBossRuleFormationSetLink_tag btlBossRuleFormationSetLink;
 typedef struct btlBossRuleFormationSetState_tag btlBossRuleFormationSetState;
 typedef struct btlBossRuleLink_tag btlBossRuleLink;
 typedef struct btlBossRulePhaseClearCtx_tag btlBossRulePhaseClearCtx;
-typedef struct btlBossRulePhaseInitCtx_tag btlBossRulePhaseInitCtx;
 typedef struct btlBossRulePhaseLink_tag btlBossRulePhaseLink;
-typedef struct btlBossRulePhaseNameCtx_tag btlBossRulePhaseNameCtx;
 typedef struct btlBossRulePhaseSetCtx_tag btlBossRulePhaseSetCtx;
 typedef struct btlBossRulePhaseSetLink_tag btlBossRulePhaseSetLink;
 typedef struct btlBossRulePhaseSetState_tag btlBossRulePhaseSetState;
@@ -3686,7 +3660,6 @@ typedef struct btlBossSaeDamageInfo_tag btlBossSaeDamageInfo;
 typedef struct btlBossSaeDamageTargetCtx_tag btlBossSaeDamageTargetCtx;
 typedef struct btlBossSaeEventArg_tag btlBossSaeEventArg;
 typedef struct btlBossSaeEventScriptCtx_tag btlBossSaeEventScriptCtx;
-typedef struct btlBossSaeInitializeParam_tag btlBossSaeInitializeParam;
 typedef struct btlBossSaeRefObject_tag btlBossSaeRefObject;
 typedef struct btlBossSaeTurnParamExtraItem_tag btlBossSaeTurnParamExtraItem;
 typedef struct btlBossSaeTurnParamExtraSetItem_tag btlBossSaeTurnParamExtraSetItem;
@@ -3746,8 +3719,6 @@ typedef struct btlBossSkillShotTimingActionBody_tag btlBossSkillShotTimingAction
 typedef struct btlBossSkillShotTimingActionLink_tag btlBossSkillShotTimingActionLink;
 typedef struct btlBossSkillShotTimingObject_tag btlBossSkillShotTimingObject;
 typedef struct btlBossSkillShotTimingParams_tag btlBossSkillShotTimingParams;
-typedef struct btlBossSkillWatchFormation_tag btlBossSkillWatchFormation;
-typedef struct btlBossSkillWatchInit_tag btlBossSkillWatchInit;
 typedef struct btlBossSkillWatchParticipate_tag btlBossSkillWatchParticipate;
 typedef struct btlBossSkillWatchPrepareLink_tag btlBossSkillWatchPrepareLink;
 typedef struct btlBossSkillWatchPrepareState_tag btlBossSkillWatchPrepareState;
@@ -3764,13 +3735,10 @@ typedef struct btlBossSpawnObjD_tag btlBossSpawnObjD;
 typedef struct btlBossSpawnWork_tag btlBossSpawnWork;
 typedef struct btlBossStageArg_tag btlBossStageArg;
 typedef struct btlBossStageUnit_tag btlBossStageUnit;
-typedef struct btlBossStartArg_tag btlBossStartArg;
 typedef struct btlBossStartCutsceneArg_tag btlBossStartCutsceneArg;
 typedef struct btlBossStartCutsceneEntry_tag btlBossStartCutsceneEntry;
 typedef struct btlBossStartCutsceneRef_tag btlBossStartCutsceneRef;
 typedef struct btlBossStartCutscene_tag btlBossStartCutscene;
-typedef struct btlBossStartParam_tag btlBossStartParam;
-typedef struct btlBossStartRequest_tag btlBossStartRequest;
 typedef struct btlBossStartScriptLocal_tag btlBossStartScriptLocal;
 typedef struct btlBossStartScriptWork_tag btlBossStartScriptWork;
 typedef struct btlBossSubAction btlBossSubAction;
@@ -3930,7 +3898,6 @@ typedef struct btlBossTwinInfoUnitOwner_tag btlBossTwinInfoUnitOwner;
 typedef struct btlBossUnitBuffer_tag btlBossUnitBuffer;
 typedef struct btlBossUnitFlagArg_tag btlBossUnitFlagArg;
 typedef struct btlBossUnitFlagContext_tag btlBossUnitFlagContext;
-typedef struct btlBossUnitFlagInit_tag btlBossUnitFlagInit;
 typedef struct btlBossUnitFlagOwned_tag btlBossUnitFlagOwned;
 typedef struct btlBossUnitLink_tag btlBossUnitLink;
 typedef struct btlBossUnitListArg_tag btlBossUnitListArg;
@@ -3984,7 +3951,6 @@ typedef struct btlBoss_BANKLocationPoint_tag btlBoss_BANKLocationPoint;
 typedef struct btlBoss_BANKLocationUnit_tag btlBoss_BANKLocationUnit;
 typedef struct btlBoss_BANKNodePackage_tag btlBoss_BANKNodePackage;
 typedef struct btlBoss_BANKUpdateAction_tag btlBoss_BANKUpdateAction;
-typedef struct btlBoss_PYRAMIDPackageInit_tag btlBoss_PYRAMIDPackageInit;
 typedef struct btlBoss_PYRAMIDPackageUnit_tag btlBoss_PYRAMIDPackageUnit;
 typedef struct btlBoss_PYRAMIDUnitArg_tag btlBoss_PYRAMIDUnitArg;
 typedef struct btlBoss_PyramidVf112Args_tag btlBoss_PyramidVf112Args;
@@ -4043,7 +4009,6 @@ typedef struct btlCameraEyeOffset btlCameraEyeOffset;
 typedef struct btlCameraEye_tag btlCameraEye;
 typedef struct btlCameraFadeAction btlCameraFadeAction;
 typedef struct btlCameraFilter_tag btlCameraFilter;
-typedef struct btlCameraFlags_tag btlCameraFlags;
 typedef struct btlCameraFocusAction btlCameraFocusAction;
 typedef struct btlCameraInterp_fields btlCameraInterp_fields;
 typedef struct btlCameraInvisibleUnitLinks_tag btlCameraInvisibleUnitLinks;
@@ -5438,7 +5403,6 @@ typedef struct btlPackageHeadBegin_tag btlPackageHeadBegin;
 typedef struct btlPackageHeadCheck_tag btlPackageHeadCheck;
 typedef struct btlPackageHeadEntry_tag btlPackageHeadEntry;
 typedef struct btlPackageHeadLink_tag btlPackageHeadLink;
-typedef struct btlPackageHeadScene_tag btlPackageHeadScene;
 typedef struct btlPackageHeadSkillAnim_tag btlPackageHeadSkillAnim;
 typedef struct btlPackageHeadSkillChainNode_tag btlPackageHeadSkillChainNode;
 typedef struct btlPackageHeadSkillChain_tag btlPackageHeadSkillChain;
@@ -5449,8 +5413,6 @@ typedef struct btlPackageIconView btlPackageIconView;
 typedef struct btlPackageInfoLink_tag btlPackageInfoLink;
 typedef struct btlPackageInfoSupport_tag btlPackageInfoSupport;
 typedef struct btlPackageInfoView btlPackageInfoView;
-typedef struct btlPackageInitViewCompare_tag btlPackageInitViewCompare;
-typedef struct btlPackageInitView_tag btlPackageInitView;
 typedef struct btlPackageIntimidationEmployAction btlPackageIntimidationEmployAction;
 typedef struct btlPackageIntimidationTargetAction btlPackageIntimidationTargetAction;
 typedef struct btlPackageJyokyoHelpGui btlPackageJyokyoHelpGui;
@@ -5984,7 +5946,6 @@ typedef struct btlSacrificeUnitList_tag btlSacrificeUnitList;
 typedef struct btlSacrificeUnitNode_tag btlSacrificeUnitNode;
 typedef struct btlScene btlScene;
 typedef struct btlSceneEntry_tag btlSceneEntry;
-typedef struct btlSceneRefLink_tag btlSceneRefLink;
 typedef struct btlScopeNode_tag btlScopeNode;
 typedef struct btlScreenFadeOwned btlScreenFadeOwned;
 typedef struct btlScreenFadeSmartPointerBlock_tag btlScreenFadeSmartPointerBlock;
@@ -16416,7 +16377,6 @@ namespace btl { class AnimStateResource; }
 namespace btl { class AnimTrackResource; }
 namespace btl { class Animation; }
 namespace btl { struct Animation_20_t_28_t; }
-namespace btl { union Animation_8_u; }
 namespace btl { class AuthenticCommand; }
 namespace btl { class AuthenticCommandPanelNode; }
 namespace btl { struct AuthenticCommandPointerNode; }
@@ -16479,8 +16439,6 @@ namespace btl { struct CommandPanel_90_t; }
 namespace btl { class CommandScript; }
 namespace btl { class CompensationData; }
 namespace btl { class Control; }
-namespace btl { union Control_40_u; }
-namespace btl { union Control_60_u; }
 namespace btl { struct Control_78_t_0_t; }
 namespace btl { struct Control_78_t_18_t; }
 namespace btl { struct Control_78_t_20_t; }
@@ -16507,7 +16465,6 @@ namespace btl { class Gui; }
 namespace btl { struct Gui_10_t_0_t; }
 namespace btl { struct Gui_1A0_t_0_t; }
 namespace btl { union Gui_8D0_u; }
-namespace btl { union Gui_98_u; }
 namespace btl { class InfoSupport; }
 namespace btl { class MessageUI; }
 namespace btl { struct Object; }
@@ -16523,10 +16480,8 @@ namespace btl { struct Package_20_t_40_t; }
 namespace btl { struct Package_250_t; }
 namespace btl { struct Package_250_t_20_t; }
 namespace btl { union Package_288_u; }
-namespace btl { union Package_28_u; }
 namespace btl { union Package_2A0_u; }
 namespace btl { union Package_2D4_u; }
-namespace btl { union Package_2E0_u; }
 namespace btl { struct Package_2F8_t_118_t; }
 namespace btl { struct Package_2F8_t_138_t; }
 namespace btl { struct Package_2F8_t_178_t; }
@@ -16534,31 +16489,15 @@ namespace btl { struct Package_2F8_t_18_t; }
 namespace btl { struct Package_2F8_t_2F8_t; }
 namespace btl { struct Package_2F8_t_318_t; }
 namespace btl { struct Package_2F8_t_F8_t; }
-namespace btl { union Package_300_u; }
-namespace btl { union Package_320_u; }
 namespace btl { struct Package_338_t_198_t; }
-namespace btl { union Package_340_u; }
 namespace btl { struct Package_358_t_0_t; }
 namespace btl { struct Package_358_t_28_t; }
-namespace btl { union Package_360_u; }
 namespace btl { union Package_380_u; }
 namespace btl { struct Package_38_t_28_t; }
 namespace btl { union Package_450_u; }
-namespace btl { union Package_48_u; }
-namespace btl { union Package_498_u; }
-namespace btl { union Package_4B8_u; }
-namespace btl { union Package_4D8_u; }
-namespace btl { union Package_4F8_u; }
-namespace btl { union Package_520_u; }
-namespace btl { union Package_540_u; }
-namespace btl { union Package_570_u; }
-namespace btl { union Package_5A0_u; }
-namespace btl { union Package_5C8_u; }
 namespace btl { union Package_5F8_u; }
-namespace btl { union Package_68_u; }
 namespace btl { struct Package_80_t_10_t; }
 namespace btl { struct Package_80_t_10_t_20_t; }
-namespace btl { union Package_88_u; }
 namespace btl { struct Package_980_t; }
 namespace btl { struct Package_988_t; }
 namespace btl { class Package_988_t_0_t; }
@@ -16569,17 +16508,9 @@ namespace btl { struct Package_9A8_t_38_t; }
 namespace btl { struct Package_A20_t; }
 namespace btl { struct Package_A20_t_10_t; }
 namespace btl { struct Package_A20_t_10_t_0_t; }
-namespace btl { union Package_A8_u; }
 namespace btl { struct Package_B58_t; }
 namespace btl { struct Package_B60_t; }
 namespace btl { struct Package_B68_t; }
-namespace btl { union Package_BF0_u; }
-namespace btl { union Package_C10_u; }
-namespace btl { union Package_C30_u; }
-namespace btl { union Package_C50_u; }
-namespace btl { union Package_C70_u; }
-namespace btl { union Package_C98_u; }
-namespace btl { union Package_CB8_u; }
 namespace btl { struct Package_D00_t; }
 namespace btl { struct Package_D08_t; }
 namespace btl { struct Package_E0_t_0_t; }
@@ -16587,7 +16518,6 @@ namespace btl { struct Package_E0_t_108_t; }
 namespace btl { struct Package_E0_t_90_t; }
 namespace btl { struct Package_E0_t_B0_t; }
 namespace btl { struct Package_E0_t_F8_t; }
-namespace btl { union Package_E8_u; }
 namespace btl { struct Package_fields_700_t; }
 namespace btl { struct Package_fields_730_t; }
 namespace btl { struct Package_fields_758_t; }
@@ -16595,9 +16525,6 @@ namespace btl { struct Package_fields_9C8_t; }
 namespace btl { struct Package_fields_9E8_t; }
 namespace btl { class Phase; }
 namespace btl { class ResidentData; }
-namespace btl { union ResidentData_108_u; }
-namespace btl { union ResidentData_128_u; }
-namespace btl { union ResidentData_148_u; }
 namespace btl { struct ResidentData_170_t; }
 namespace btl { struct ResidentData_178_t; }
 namespace btl { struct ResidentData_190_t; }
@@ -16617,28 +16544,16 @@ namespace btl { struct ResidentData_250_t; }
 namespace btl { struct ResidentData_258_t; }
 namespace btl { struct ResidentData_270_t; }
 namespace btl { struct ResidentData_278_t; }
-namespace btl { union ResidentData_28_u; }
 namespace btl { struct ResidentData_290_t; }
 namespace btl { struct ResidentData_298_t; }
 namespace btl { struct ResidentData_2B0_t; }
 namespace btl { struct ResidentData_2B8_t; }
-namespace btl { union ResidentData_2C8_u; }
-namespace btl { union ResidentData_2E8_u; }
-namespace btl { union ResidentData_308_u; }
-namespace btl { union ResidentData_48_u; }
-namespace btl { union ResidentData_68_u; }
-namespace btl { union ResidentData_88_u; }
-namespace btl { union ResidentData_8_u; }
-namespace btl { union ResidentData_A8_u; }
-namespace btl { union ResidentData_C8_u; }
-namespace btl { union ResidentData_E8_u; }
 namespace btl { class Route; }
 namespace btl { class ScreenFade; }
 namespace btl { class ScriptCommand; }
 namespace btl { class Skill; }
 namespace btl { class SkillName; }
 namespace btl { struct SkillName_20_t_2F0_t; }
-namespace btl { union SkillName_38_u; }
 namespace btl { class Sprite; }
 namespace btl { class Talk; }
 namespace btl { class TalkLoader; }
@@ -16678,9 +16593,9 @@ namespace btl { struct TargetSelect_98_t_0_t; }
 namespace btl { struct TargetSelect_A0_t_0_t; }
 namespace btl { union TargetSelect_EC_u; }
 namespace btl { class Unit; }
+class btl_Unit_Visible;
 namespace btl { class UnitQuery; }
 namespace btl { class UnitVoiceRandom; }
-namespace btl { union Unit_118_u; }
 namespace btl { struct Unit_140_t; }
 namespace btl { struct Unit_148_t; }
 namespace btl { struct Unit_148_t_20_t; }
@@ -16688,11 +16603,8 @@ namespace btl { struct Unit_178_t; }
 namespace btl { struct Unit_180_t; }
 namespace btl { struct Unit_188_t; }
 namespace btl { struct Unit_188_t_0_t; }
-namespace btl { union Unit_18_u; }
 namespace btl { struct Unit_30_t_0_t; }
 namespace btl { struct Unit_30_t_148_t; }
-namespace btl { union Unit_38_u; }
-namespace btl { union Unit_58_u; }
 namespace btl { struct Unit_8_t; }
 namespace btl { namespace action { class Participate; } }
 namespace btl { namespace action { struct Participate_7978_t_20_t; } }
@@ -16729,13 +16641,11 @@ namespace btl { namespace animation { struct EnemyUnit; } }
 namespace btl { namespace animation { class Player; } }
 namespace btl { namespace animation { union Player_1F8_u; } }
 namespace btl { namespace boss { class BANK; } }
-namespace btl { namespace boss { struct BANK_48_t; } }
 namespace btl { namespace boss { struct BANK_98_t; } }
 namespace btl { namespace boss { class BossBattle; } }
 namespace btl { namespace boss { class BossEvent; } }
 namespace btl { namespace boss { class CHALLENGE; } }
 namespace btl { namespace boss { class COUNCIL0; } }
-namespace btl { namespace boss { struct COUNCIL0_48_t; } }
 namespace btl { namespace boss { struct COUNCIL0_80_t; } }
 namespace btl { namespace boss { struct COUNCIL0_88_t; } }
 namespace btl { namespace boss { struct COUNCIL0_B0_t; } }
@@ -16755,19 +16665,14 @@ namespace btl { namespace boss { class LAST2; } }
 namespace btl { namespace boss { class LOKI; } }
 namespace btl { namespace boss { class MARUKI; } }
 namespace btl { namespace boss { class MUSEUM; } }
-namespace btl { namespace boss { struct MUSEUM_48_t; } }
 namespace btl { namespace boss { union MUSEUM_58_u; } }
 namespace btl { namespace boss { class PRESIDENT; } }
 namespace btl { namespace boss { class PROSECUTOR; } }
 namespace btl { namespace boss { class PROSECUTOR_48_t; } }
 namespace btl { namespace boss { class PYRAMID; } }
-namespace btl { namespace boss { struct PYRAMID_48_t; } }
 namespace btl { namespace boss { union PYRAMID_58_u; } }
-namespace btl { namespace boss { union PYRAMID_60_u; } }
 namespace btl { namespace boss { union PYRAMID_90_u; } }
 namespace btl { namespace boss { class TEACHER; } }
-namespace btl { namespace boss { union TEACHER_28_u; } }
-namespace btl { namespace boss { struct TEACHER_48_t; } }
 namespace btl { namespace boss { union TEACHER_64_u; } }
 namespace btl { namespace boss { class TWIN; } }
 namespace btl { namespace boss { class UIENEMY; } }
@@ -16791,7 +16696,6 @@ namespace btl { namespace camera { struct Usually_B8_t_30_t; } }
 namespace btl { namespace camera { struct Usually_B8_t_30_t_48_t; } }
 namespace btl { namespace control { class RoutePath; } }
 namespace btl { namespace control { union RoutePath_80_u; } }
-namespace btl { namespace control { union RoutePath_90_u; } }
 namespace btl { namespace event { struct Area; } }
 namespace btl { namespace event { class Cutscene; } }
 namespace btl { namespace event { struct CutsceneCmdCallback; } }
@@ -16837,8 +16741,6 @@ namespace btl { namespace event { union CutsceneCmd_Cam_upshot_D4_u; } }
 namespace btl { namespace event { class CutsceneCmd_Cam_view; } }
 namespace btl { namespace event { class CutsceneCmd_CharaList; } }
 namespace btl { namespace event { class CutsceneCmd_EPL; } }
-namespace btl { namespace event { union CutsceneCmd_EPL_58_u; } }
-namespace btl { namespace event { union CutsceneCmd_EPL_88_u; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Char; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Char_cylinder; } }
 namespace btl { namespace event { class CutsceneCmd_EPL_Char_helper; } }
@@ -16887,7 +16789,6 @@ namespace btl { namespace event { class CutsceneCmd_Gui_damagePanel; } }
 namespace btl { namespace event { struct CutsceneCmd_ListLink; } }
 namespace btl { namespace event { class CutsceneCmd_ObjectList; } }
 namespace btl { namespace event { class CutsceneCmd_Path; } }
-namespace btl { namespace event { union CutsceneCmd_Path_58_u; } }
 namespace btl { namespace event { class CutsceneCmd_Path_object; } }
 namespace btl { namespace event { class CutsceneCmd_Persona_hide; } }
 namespace btl { namespace event { class CutsceneCmd_Persona_load; } }
@@ -16911,7 +16812,6 @@ namespace btl { namespace event { class CutsceneCmd_Unit_WeaponCulled; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_anim; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_crdSet; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_damage; } }
-namespace btl { namespace event { union CutsceneCmd_Unit_damage_A0_u; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_grayscale; } }
 namespace btl { namespace event { struct CutsceneCmd_Unit_grayscale_90_t; } }
 namespace btl { namespace event { class CutsceneCmd_Unit_grayscale_98_t; } }
@@ -16953,10 +16853,8 @@ namespace btl { namespace event { struct CutsceneExecute_8_t_28_t; } }
 namespace btl { namespace event { struct CutsceneExecute_8_t_8_t; } }
 namespace btl { namespace event { struct CutsceneParameter; } }
 namespace btl { namespace event { class CutscenePlayer; } }
-namespace btl { namespace event { union CutscenePlayer_28_u; } }
 namespace btl { namespace event { struct CutscenePlayer_7D0_t_0_t; } }
 namespace btl { namespace event { struct CutscenePlayer_7D0_t_28_t; } }
-namespace btl { namespace event { union CutscenePlayer_8_u; } }
 namespace btl { namespace event { struct Script; } }
 namespace btl { namespace flag { struct Debug; } }
 namespace btl { namespace flag { struct Encount; } }
@@ -16967,7 +16865,6 @@ namespace btl { struct guiAmmo_F0_t_28_t; }
 namespace btl { class guiButtonMash; }
 namespace btl { class guiChallenge; }
 namespace btl { class guiCooperate; }
-namespace btl { union guiCooperate_10_u; }
 namespace btl { class guiGunSelect; }
 namespace btl { struct guiGunSelect_10_t; }
 namespace btl { struct guiGunSelect_10_t_330_t; }
@@ -17595,9 +17492,7 @@ namespace gfw { namespace PointerList_gfw { namespace SmartPointer_btl { namespa
 namespace gfw { struct Quat; }
 namespace gfw { struct RGBAByte; }
 namespace gfw { class Scene; }
-namespace gfw { union Scene_10_u; }
 namespace gfw { struct Scene_40_t; }
-namespace gfw { union Scene_58_u; }
 namespace gfw { struct Scene_8_t; }
 namespace gfw { template <class T0 = void> class SmartPointer; }
 namespace gfw { class SmartPointerBase; }
@@ -17616,13 +17511,40 @@ namespace gfw { struct SmartPointer_18_t_58_t_68_t_110_t_20_t; }
 namespace gfw { namespace SmartPointer_btl { class AI_; } }
 namespace gfw { namespace SmartPointer_btl { class Action_; } }
 namespace gfw { namespace SmartPointer_btl { class Animation_; } }
+namespace gfw { namespace SmartPointer_btl { class Boss_; } }
+namespace gfw { namespace SmartPointer_btl { class CameraAnimation_; } }
+namespace gfw { namespace SmartPointer_btl { class CameraController_; } }
+namespace gfw { namespace SmartPointer_btl { class CameraSequenceAnimation_; } }
+namespace gfw { namespace SmartPointer_btl { class Control_; } }
 namespace gfw { namespace SmartPointer_btl { class Event_; } }
 namespace gfw { namespace SmartPointer_btl { class Field_; } }
+namespace gfw { namespace SmartPointer_btl { class Formation_; } }
+namespace gfw { namespace SmartPointer_btl { class Frequency_; } }
+namespace gfw { namespace SmartPointer_btl { namespace GUI { class JyokyoHelp_; } } }
 namespace gfw { namespace SmartPointer_btl { class GuiTalk_; } }
 namespace gfw { namespace SmartPointer_btl { class Gui_; } }
+namespace gfw { namespace SmartPointer_btl { class InfoSupport_; } }
 namespace gfw { namespace SmartPointer_btl { class Menu_; } }
 namespace gfw { namespace SmartPointer_btl { class Object_; } }
+namespace gfw { namespace SmartPointer_btl { class Order_; } }
+namespace gfw { namespace SmartPointer_btl { class Phase_; } }
+namespace gfw { namespace SmartPointer_btl { class ResidentData_; } }
+namespace gfw { namespace SmartPointer_btl { class Route_; } }
+namespace gfw { namespace SmartPointer_btl { class ScreenFade_; } }
+namespace gfw { namespace SmartPointer_btl { class ScriptCommand_; } }
+namespace gfw { namespace SmartPointer_btl { class Skill_; } }
+namespace gfw { namespace SmartPointer_btl { class TalkLoader_; } }
+namespace gfw { namespace SmartPointer_btl { namespace Unit { class Visible_; } } }
+namespace gfw { namespace SmartPointer_btl { class Unit_; } }
+namespace gfw { namespace SmartPointer_btl { class btlCurve_; } }
 namespace gfw { namespace SmartPointer_btl { class event; } }
+namespace gfw { namespace SmartPointer_gfw { class Actor_; } }
+namespace gfw { namespace SmartPointer_gfw { class Camera_; } }
+namespace gfw { namespace SmartPointer_gfw { class Effect_; } }
+namespace gfw { namespace SmartPointer_gfw { class Environment_; } }
+namespace gfw { namespace SmartPointer_gfw { class Scene_; } }
+namespace gfw { namespace SmartPointer_gfw { class Stage_; } }
+namespace gfw { namespace SmartPointer_gfw { class Texture_; } }
 namespace gfw { class Stage; }
 namespace gfw { struct Stage_8_t; }
 namespace gfw { class Texture; }

@@ -8,9 +8,9 @@
 class btlVoicePartyMemberAlt : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoicePartyMemberAlt();
     virtual void PlaySkillVoice(btl::Package *a0, s16 a1);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoicePartyMemberAlt();
     void PlayBattleStartVoice(s64 a0, btl::Package *a3);
     void PlayAmbushVoice(btl::Package *a0);
     s64 PlaySkillVoiceFlagged(s64 a0, s64 a1, char a2);

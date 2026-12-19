@@ -31,11 +31,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void Initialize(btlBossInitOwnerLite *owner);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 GetType();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual datUnit *CreateFormationFilename(btlCameraFlags *a0, btl::Package *a1);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void OnReset();
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -162,17 +162,6 @@ public:
 };
 SIZE_ASSERT(btlBossFormationLite, 8);
 
-/// Size 0x278.
-typedef struct btlBossInitOwnerLite_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 unk26c; ///< 0x270
-} btlBossInitOwnerLite;
-SIZE_ASSERT(btlBossInitOwnerLite, 632);
-OFFSET_ASSERT(btlBossInitOwnerLite, unk0, 0);
-OFFSET_ASSERT(btlBossInitOwnerLite, unk26c, 624);
-
 /// Size 0x28.
 typedef struct btlBossSyncDataLite_tag
 {
@@ -204,15 +193,3 @@ typedef struct btlBossSyncOwnerLite_tag
 SIZE_ASSERT(btlBossSyncOwnerLite, 312);
 OFFSET_ASSERT(btlBossSyncOwnerLite, unk0, 0);
 OFFSET_ASSERT(btlBossSyncOwnerLite, pData, 304);
-
-/// Size 0x10.
-typedef struct btlCameraFlags_tag
-{
-    s64 flags; ///< 0x0
-    s32 bits; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-} btlCameraFlags;
-SIZE_ASSERT(btlCameraFlags, 16);
-OFFSET_ASSERT(btlCameraFlags, flags, 0);
-OFFSET_ASSERT(btlCameraFlags, bits, 8);
-OFFSET_ASSERT(btlCameraFlags, unkc, 12);

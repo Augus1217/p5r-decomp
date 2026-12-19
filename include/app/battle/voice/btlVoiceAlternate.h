@@ -8,11 +8,11 @@
 class btlVoiceAlternate : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceAlternate();
     virtual void OnReset();
     virtual void OnCounter(btl::Package *a0);
     virtual void OnResume();
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~btlVoiceAlternate();
     void OnBattleStart(s64 a0, btl::Package *a1);
     void OnTurnStart(btl::Package *a0);
     void OnSkillCast(btl::Package *a0, u16 a1);

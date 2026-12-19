@@ -8,6 +8,7 @@
 class btlVoiceParty : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceParty();
     virtual void PlayVoiceOnSelectTarget(btl::Package *a0);
     virtual void PlayVoiceOnOneMore(btl::Package *a0);
     virtual void PlayVoiceOnAllOutAttack(btl::Package *a0);
@@ -17,7 +18,6 @@ public:
     virtual void PlayVoiceOnItemHeal(btl::Package *a0);
     virtual void PlayVoiceOnSwapIn(btl::Package *a0);
     virtual void PlayVoiceOnGuardBreak(btl::Package *a0);
-    ~btlVoiceParty();
     void PlayVoiceOnAction(s32 a0, btl::Package *a3);
     void PlayVoiceOnTurnStart(btl::Package *a0);
     s64 PlayVoiceOnSkillCast(btl::Package *a0, u16 a1, char a2);

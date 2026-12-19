@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/boss/btlBossController.h"
 
-INCLUDE_ASM(_ZN17btlBossController10InitializeEv);
+INCLUDE_ASM(_ZN17btlBossController10InitializeEPN3btl7PackageE);
 
 void btlBossController::OnReset()
 {

@@ -8,9 +8,9 @@
 class btlVoiceCharaC : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoiceCharaC();
     virtual void OnFinish();
     virtual void PlayAllOutVoice(btl::Package *a0);
-    ~btlVoiceCharaC();
     void PlayEventVoice();
     void PlayStartVoice();
     void PlaySkillVoice(btl::Package *a0, u16 a1);

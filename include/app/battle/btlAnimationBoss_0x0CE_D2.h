@@ -10,13 +10,13 @@ namespace btl { namespace animation {
 class Boss_0x0CE_D2 : public Enemy
 {
 public:
+    virtual ~Boss_0x0CE_D2();
     virtual s64 Move(char a0, gfw::Vec3 *a1, long double a2, long double a3) = 0;
     virtual bool IsDeath() = 0;
     virtual void Revival(f32 a0, char a1, f32 a2) = 0;
     virtual s64 MoveTo(char a0, gfw::Vec3 *a3, long double a4, long double a5) = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0CE_D2(gfw::SmartPointer<btl::Unit> a0);
-    ~Boss_0x0CE_D2();
     s64 Wait(char a0, char a1, long double a2, long double a3, long double a4);
     s64 WaitDefault(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     s64 WaitHold(char a0, char a1, long double a2, long double a3, long double a4);

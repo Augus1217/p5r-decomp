@@ -3,8 +3,8 @@
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI4LoadEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
-INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEv);
-INCLUDE_ASM(_ZN3btl4boss4LOKI23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4LOKI10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl4boss4LOKI23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss4LOKI9SortOrderEPNS_7PackageEP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN19btlBossBankNodeListD1Ev);
 INCLUDE_ASM(_ZN3btl4boss4LOKI14PhaseBeginningEv);

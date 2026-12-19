@@ -8,9 +8,9 @@
 class btlVoicePartyMember : public btlMsgDispatcher
 {
 public:
+    virtual ~btlVoicePartyMember();
     virtual void PlayPainVoice(btl::Package *a0);
     virtual s64 PlayPersonaVoice(btl::Package *a0);
-    ~btlVoicePartyMember();
     void PlayStartVoice(s32 a0, btl::Package *a1);
     void PlayEscapeVoice(btl::Package *a0);
     void PlayLevelUpVoice(btl::Package *a0);

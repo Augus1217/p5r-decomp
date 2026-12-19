@@ -8,6 +8,7 @@
 class gameBtlVoiceParty : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceParty();
     virtual void PlayCriticalVoice(btl::Package *a0);
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayDownVoice(btl::Package *a0);
@@ -16,7 +17,6 @@ public:
     virtual void OnBattleEnd();
     virtual void PlayVictoryVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~gameBtlVoiceParty();
     void PlayAttackVoice(s64 a0, btl::Package *a1);
     void PlayStartVoice(btl::Package *a0);
     void PlaySkillVoice(btl::Package *a0, u16 a1);

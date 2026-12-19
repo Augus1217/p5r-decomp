@@ -8,9 +8,9 @@
 class gameBtlVoiceAlternatingHit : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceAlternatingHit();
     virtual void PlayEncounterVoice(s64 a0, btl::Package *a1);
     virtual void PlayEntryVoice(btl::Package *a0);
-    ~gameBtlVoiceAlternatingHit();
     void PlayAdvantageVoice(btl::Package *a0);
     void PlayStatusVoice(btl::Package *a0);
     s64 PlayStatusVoiceFlagged(s64 a0, s64 a1, char a2);

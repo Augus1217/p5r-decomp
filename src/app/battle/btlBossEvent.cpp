@@ -1,8 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/btlBossEvent.h"
 
-INCLUDE_ASM(_ZN3btl9BossEvent10InitializeEP21btlBossStartParam_tag);
-INCLUDE_ASM(_ZN3btl9BossEvent23CreateFormationFilenameEPcPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl9BossEvent10InitializeEPNS_7PackageE);
+INCLUDE_ASM(_ZN3btl9BossEvent23CreateFormationFilenameEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl9BossEvent9SortOrderElP19btlBossUnitList_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent20AnalyzeOpenAttributeEP26btlBossUnitUpdateParam_tag);
 INCLUDE_ASM(_ZN3btl9BossEvent13CheckUnitProcEPNS_7PackageEP25btlBossEventProcParam_tag);

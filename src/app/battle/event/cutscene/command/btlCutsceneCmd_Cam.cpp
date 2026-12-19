@@ -2,7 +2,7 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam.h"
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamC1Ev);
-INCLUDE_ASM(btlCutsceneCmdDestructLinked);
+INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD1Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_CamD0Ev);
 INCLUDE_ASM(_ZN3btl5event15CutsceneCmd_Cam4ReadEPPvPNS0_18CutsceneDataHeaderE);
 void btl::event::CutsceneCmd_Cam::Run(btl::event::CutsceneCmdPackage *a0, f32 a1)

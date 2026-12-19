@@ -3,17 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x278.
-typedef struct btlBossEndParam_tag
-{
-    u8 header[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossEndParam;
-SIZE_ASSERT(btlBossEndParam, 632);
-OFFSET_ASSERT(btlBossEndParam, header, 0);
-OFFSET_ASSERT(btlBossEndParam, flags, 624);
-
 /// Size 0x38.
 class btlBossNormal
 {
@@ -26,11 +15,11 @@ public:
     virtual void BossPlayEventSe();
     virtual s64 BossIsActive();
     virtual s64 NopEnter();
-    virtual void OnStart(btlBossStartArg *a0);
+    virtual void Initialize(btl::Package *pkg);
     virtual s64 GetFlag();
     virtual void StartCharacterOrder(void *a0);
     virtual btl::CameraController *ResetCamera();
-    virtual void CreateFormationFilename(char *a0, btl::Package *a1);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void ResetUnitStates(btlBossUnitListArg *a0);
     virtual s64 NopUpdate();
     virtual s64 NopDraw();
@@ -189,17 +178,6 @@ typedef struct btlBossPartyUnit_tag
 SIZE_ASSERT(btlBossPartyUnit, 16);
 OFFSET_ASSERT(btlBossPartyUnit, header, 0);
 OFFSET_ASSERT(btlBossPartyUnit, pUnitData, 8);
-
-/// Size 0x278.
-typedef struct btlBossStartRequest_tag
-{
-    u8 header[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossStartRequest;
-SIZE_ASSERT(btlBossStartRequest, 632);
-OFFSET_ASSERT(btlBossStartRequest, header, 0);
-OFFSET_ASSERT(btlBossStartRequest, flags, 624);
 
 /// Size 0x20.
 typedef struct btlBossTargetListCheck_tag

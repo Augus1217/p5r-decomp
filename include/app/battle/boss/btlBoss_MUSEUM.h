@@ -25,10 +25,7 @@ public:
     s32 m_StartRound; ///< 0x2C
     u8 m_1stInfoSupport; ///< 0x30
     u8 unk31[7]; ///< 0x31
-    s64 m_spRefHolder; ///< 0x38
-    s64 m_pSmartNode; ///< 0x40
-    btl::boss::MUSEUM_48_t *m_pEntry; ///< 0x48
-    s64 m_pCamera; ///< 0x50
+    gfw::SmartPointer<btl::CameraSequenceAnimation> m_spCameraAnim; ///< 0x38
     btl::boss::MUSEUM_58_u m_Flags; ///< 0x58
     u8 m_IsActive; ///< 0x66
     u8 unk67[1]; ///< 0x67
@@ -45,8 +42,8 @@ public:
     s32 m_Count; ///< 0x94
 
     virtual ~MUSEUM();
-    virtual void Initialize(btl::Package *a0);
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual s64 TryActionEndTurn();
     virtual bool GetBossFlag();
     virtual s64 Reset();
@@ -84,10 +81,7 @@ OFFSET_ASSERT(btl::boss::MUSEUM, unk28, 40);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_StartRound, 44);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_1stInfoSupport, 48);
 OFFSET_ASSERT(btl::boss::MUSEUM, unk31, 49);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_spRefHolder, 56);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pSmartNode, 64);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pEntry, 72);
-OFFSET_ASSERT(btl::boss::MUSEUM, m_pCamera, 80);
+OFFSET_ASSERT(btl::boss::MUSEUM, m_spCameraAnim, 56);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Flags, 88);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_IsActive, 102);
 OFFSET_ASSERT(btl::boss::MUSEUM, unk67, 103);
@@ -102,18 +96,6 @@ OFFSET_ASSERT(btl::boss::MUSEUM, unk8b, 139);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Cursor, 140);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Index, 144);
 OFFSET_ASSERT(btl::boss::MUSEUM, m_Count, 148);
-
-namespace btl { namespace boss { 
-/// Size 0x10.
-struct MUSEUM_48_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_Value; ///< 0x8
-};
-} }
-SIZE_ASSERT(btl::boss::MUSEUM_48_t, 16);
-OFFSET_ASSERT(btl::boss::MUSEUM_48_t, unk0, 0);
-OFFSET_ASSERT(btl::boss::MUSEUM_48_t, m_Value, 8);
 
 /// Size 0x138.
 typedef struct btlBossMUSEUMActionBeginBoss_tag

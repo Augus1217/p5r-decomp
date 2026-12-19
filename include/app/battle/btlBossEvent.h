@@ -15,16 +15,16 @@ public:
     u8 m_bEventDone; ///< 0x36
     u8 m_unk37[1]; ///< 0x37
 
-    virtual void CreateFormationFilename(char *pBFLFname, btl::Package *pkg);
+    virtual ~BossEvent();
+    virtual void Initialize(btl::Package *pkg);
+    virtual void CreateFormationFilename(btl::Package *pkg);
     virtual void CheckDead(btl::Package *pPackage, btlBossDeadParam *pParam);
     virtual void CreateEventCutscene(btlBossCutsceneParam *pParam);
-    void Initialize(btlBossStartParam *a0);
     s64 SortOrder(s64 a0, btlBossUnitList *a1);
     void AnalyzeOpenAttribute(btlBossUnitUpdateParam *a0);
     s64 CheckUnitProc(btl::Package *a0, btlBossEventProcParam *a1);
     s64 SetupActions(btl::Package *a0, btlBossSetupActionsParam *a1);
     void CheckUnitEvent(btl::Package *a0, btlBossActionData *a1);
-    ~BossEvent();
     s64 IsTrue();
     s64 IsFalse();
 };
@@ -164,17 +164,6 @@ public:
 SIZE_ASSERT(btlBossEventProcTarget, 16);
 OFFSET_ASSERT(btlBossEventProcTarget, pOwner, 8);
 
-/// Size 0x278.
-typedef struct btlBossFinishParam_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossFinishParam;
-SIZE_ASSERT(btlBossFinishParam, 632);
-OFFSET_ASSERT(btlBossFinishParam, unk0, 0);
-OFFSET_ASSERT(btlBossFinishParam, flags, 624);
-
 /// Size 0x60.
 typedef struct btlBossSetupActionsParam_tag
 {
@@ -196,17 +185,6 @@ OFFSET_ASSERT(btlBossSetupActionsParam, pActionTarget, 48);
 OFFSET_ASSERT(btlBossSetupActionsParam, listBase2, 56);
 OFFSET_ASSERT(btlBossSetupActionsParam, pPrev2, 80);
 OFFSET_ASSERT(btlBossSetupActionsParam, pNode2, 88);
-
-/// Size 0x278.
-typedef struct btlBossStartParam_tag
-{
-    u8 unk0[620]; ///< 0x0
-    u8 pad_26c[4]; ///< 0x26C
-    s64 flags; ///< 0x270
-} btlBossStartParam;
-SIZE_ASSERT(btlBossStartParam, 632);
-OFFSET_ASSERT(btlBossStartParam, unk0, 0);
-OFFSET_ASSERT(btlBossStartParam, flags, 624);
 
 /// Size 0x10.
 typedef struct btlBossUnitUpdateParamExtraItem_tag

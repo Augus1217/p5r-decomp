@@ -8,13 +8,13 @@
 class gameBtlVoiceAlternateBattle : public btlMsgDispatcher
 {
 public:
+    virtual ~gameBtlVoiceAlternateBattle();
     virtual void PlayTurnStartVoice(btl::Package *a0);
     virtual void PlayAttackVoice(btl::Package *a0);
     virtual void PlayDodgeVoice(btl::Package *a0);
     virtual void PlayRandomVoice(btl::Package *a0);
     virtual void PlayDownVoice(btl::Package *a0);
     virtual s64 TryPlayIdleVoice(btl::Package *a0);
-    ~gameBtlVoiceAlternateBattle();
     void PlayStartVoice(s64 a0, btl::Package *a3);
     void PlayMessageVoice(btl::Package *a0, s16 a1);
     s64 PlayMessageVoiceFlag(s64 a0, s64 a1, char a2);

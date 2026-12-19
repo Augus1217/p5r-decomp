@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 extern "C" {
 void btlBossPlayEventSe(s64 a0, btlResidentDataBossParam *a1);
