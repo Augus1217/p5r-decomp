@@ -13,11 +13,29 @@ INCLUDE_ASM(fclBankManagerResetData);
 INCLUDE_ASM(fclBankManagerDraw);
 INCLUDE_ASM(fclBankManagerSetInitData);
 INCLUDE_ASM(fclBankManagerSetInitBuffer);
+#ifdef NON_MATCHING
+// 2/8 words differ
+void fclBankManagerSetStateFinish(s64 slot)
+{
+    fclBankManagerSlots[1500 * (s16)slot] = 5;
+}
+#else
 INCLUDE_ASM(fclBankManagerSetStateFinish);
+#endif
+
 INCLUDE_ASM(fclBankManagerLoadBustup);
 INCLUDE_ASM(itfBustupInitParam);
 INCLUDE_ASM(itfBustupInitDefaultParam);
+#ifdef NON_MATCHING
+// 2/9 words differ
+bool fclBankManagerIsSlotLoaded(s64 slot)
+{
+    return *(s32 *)&fclBankManagerSlots[1500 * (s16)slot + 260] != 0;
+}
+#else
 INCLUDE_ASM(fclBankManagerIsSlotLoaded);
+#endif
+
 INCLUDE_ASM(fclBankManagerSetSlotAlpha);
 INCLUDE_ASM(fclBankManagerSetLipState);
 INCLUDE_ASM(fclBankManagerQueueSlot);
@@ -46,7 +64,12 @@ INCLUDE_ASM(fclBankManagerFindBustupEntry);
 INCLUDE_ASM(fclBankManagerFindEntryById);
 INCLUDE_ASM(frFontBustupGetFlags);
 INCLUDE_ASM(fclBankManagerStartTask);
-INCLUDE_ASM(fclBankManagerDrawQuiet);
+s64 fclBankManagerDrawQuiet(f32 scale)
+{
+    fclBankManagerDraw(scale);
+    return 0;
+}
+
 INCLUDE_ASM(itfBustupReleaseTaskStart);
 INCLUDE_ASM(itfBustupReleaseUpdate);
 INCLUDE_ASM(itfBustupReleaseFree);

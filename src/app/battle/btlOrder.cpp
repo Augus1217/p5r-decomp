@@ -12,7 +12,26 @@ INCLUDE_ASM(_ZN3btl5Order14RemoveDecisionEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl5Order16AddInterruptHeadEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl5Order16AddInterruptTailEN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl5Order15RemoveInterruptEN3gfw12SmartPointerINS_6ActionEEE);
+#ifdef NON_MATCHING
+// 12/12 words differ
+char btl::Order::ExistsInterrupt(gfw::SmartPointer<btl::Action> spAction)
+{
+    gfw::ListItem<> *node = m_InterruptList.m_pHead;
+
+    while (node != nullptr)
+    {
+        if (spAction.m_p == (gfw::SmartPointer_18_t *)node->m_pTail)
+        {
+            return 1;
+        }
+        node = node->m_pNext;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5Order15ExistsInterruptEN3gfw12SmartPointerINS_6ActionEEE);
+#endif
+
 INCLUDE_ASM(_ZN3btl5Order16SortStandbyQuickEc);
 INCLUDE_ASM(_ZN3gfw11PointerListINS_12SmartPointerIN3btl6ActionEEEE4SwapERS4_S6_);
 INCLUDE_ASM(btlOrderSortStandbyAscend);

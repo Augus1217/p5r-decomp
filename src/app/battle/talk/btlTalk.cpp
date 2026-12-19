@@ -24,13 +24,25 @@ INCLUDE_ASM(btlTalkGetState);
 INCLUDE_ASM(btlTalkSetState);
 INCLUDE_ASM(_ZN3btl4Talk8SetStateEPNS_7PackageEj);
 INCLUDE_ASM(btlTalkGetDataId);
-INCLUDE_ASM(_ZN3btl4Talk14IsTutorialTalkEv);
+char btl::Talk::IsTutorialTalk()
+{
+    return m_IsBusy;
+}
+
 INCLUDE_ASM(btlTalkGetTalkRef);
 INCLUDE_ASM(_ZN3btl4TalkD1Ev);
 INCLUDE_ASM(btlTalkListClear);
-INCLUDE_ASM(_ZN3btl4Talk15IsSurrenderTalkEv);
+char btl::Talk::IsSurrenderTalk()
+{
+    return m_IsFixed;
+}
+
 INCLUDE_ASM(btlTalkIsEnemyTalk);
-INCLUDE_ASM(btlTalkIsAutoMode);
+u32 btlTalkIsAutoMode(btl::Talk *talk)
+{
+    return talk->m_IsHold;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk11InitStepRunEv);
 INCLUDE_ASM(_ZN3btl4Talk4LoadEv);
 INCLUDE_ASM(btlTalkCheckEncountFlag);
@@ -54,13 +66,21 @@ INCLUDE_ASM(_ZN3btl4Talk15SetMessageParamEii);
 INCLUDE_ASM(_ZN3btl4Talk14ObtainItemDataEj);
 INCLUDE_ASM(_ZN3btl4Talk13CheckInfoDataEv);
 INCLUDE_ASM(_ZN3btl4Talk13SetSelectMaskEPNS_7PackageEj);
-INCLUDE_ASM(_ZN3btl4Talk9SetDoubleEv);
+void btl::Talk::SetDouble()
+{
+    m_IsEnabled = 1;
+}
+
 INCLUDE_ASM(btlTalkClearFormerCutscene);
 INCLUDE_ASM(_ZN3btl4Talk7SetCoopEi);
 INCLUDE_ASM(_ZN3btl4Talk9PlayVoiceEi);
 INCLUDE_ASM(_ZN3btl4Talk7SetItemEi);
 INCLUDE_ASM(_ZN3btl4Talk11SetItemRareEi);
-INCLUDE_ASM(_ZN3btl4Talk7GetItemEv);
+s32 btl::Talk::GetItem()
+{
+    return m_unk2cc;
+}
+
 INCLUDE_ASM(_ZN3btl4Talk11GetItemRareEv);
 INCLUDE_ASM(_ZN3btl4Talk7HasItemEv);
 INCLUDE_ASM(_ZN3btl4Talk11HasItemRareEv);

@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/camp/cmpBG.h"
+#include "app/shared/shdModelUI.h"
 
 INCLUDE_ASM(cmpBGCreate);
 INCLUDE_ASM(cmpBGProc);
@@ -39,8 +40,36 @@ INCLUDE_ASM(cmpBGSetPos);
 INCLUDE_ASM(cmpBGSetRate);
 INCLUDE_ASM(cmpBGGetModelMesh);
 INCLUDE_ASM(cmpBGSetDrawGeometry);
+#ifdef NON_MATCHING
+// 2/10 words differ
+s64 cmpBGSetVisibleMegane(gfdMesh *mesh, char visible)
+{
+    if (mesh == NULL)
+    {
+        return 0;
+    }
+    shdModelUISetGeometryVisibleByNodeName(mesh, "megane01_002_main", visible & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpBGSetVisibleMegane);
+#endif
+
+#ifdef NON_MATCHING
+// 2/10 words differ
+s64 cmpBGSetVisibleKamen(gfdMesh *mesh, char visible)
+{
+    if (mesh == NULL)
+    {
+        return 0;
+    }
+    shdModelUISetGeometryVisibleByNodeName(mesh, "kamen01_051_main", visible & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(cmpBGSetVisibleKamen);
+#endif
+
 INCLUDE_ASM(cmpBGSetScreenTextureIfReady);
 INCLUDE_ASM(cmpBGUpdateBlend);
 INCLUDE_ASM(cmpBGHeroNameDraw);
@@ -67,5 +96,9 @@ INCLUDE_ASM(cmpBGRenderHeroTexCallback);
 INCLUDE_ASM(cmpBGRenderUpperCallback);
 INCLUDE_ASM(cmpDrawDisableExit);
 INCLUDE_ASM(cmpBGFlagDrawCallback);
-INCLUDE_ASM(cmpClearCampState);
+void cmpClearCampState(s64 a0, cmpCampState *state)
+{
+    state->pWork = 0;
+}
+
 INCLUDE_ASM(cmpDrawRotatedQuads);
