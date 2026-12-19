@@ -444,6 +444,7 @@ static partial class Configure
         var objs = new List<string>();
         var targets = new List<string>();
         var lints = new List<string>();
+        var results = new List<string>();
         foreach (var unit in units)
         {
             var asm = $"asm/{unit.Name}.s";
@@ -455,8 +456,9 @@ static partial class Configure
             var pch = source.EndsWith(".cpp") ? "build/pch/cpp.pch" : "build/pch/c.pch";
             n.Build([objs[^1]], "cc", [source], implicitInputs: [asm, pch],
                     variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
-            n.Build([$"build/unit/{unit.Name}.txt"], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
-            n.Build([$"unit-{unit.Name}"], "phony", [$"build/unit/{unit.Name}.txt"]);
+            results.Add($"build/unit/{unit.Name}.txt");
+            n.Build([results[^1]], "unit", [objs[^1]], implicitInputs: [$"{tools}/nso", "build/main.bin", "config/symbol_addrs.txt"]);
+            n.Build([$"unit-{unit.Name}"], "phony", [results[^1]]);
             lints.Add($"build/lint/{unit.Name}.txt");
             n.Build([lints[^1]], "lint", [source], implicitInputs: [$"{tools}/lint", pch, .. relay ? [StyleRelay] : new List<string>()],
                     variables: [("pch", pch), ("asmdir", $"'-DASM_DIR=\"asm/nonmatchings/{unit.Name}\"'")]);
@@ -468,7 +470,8 @@ static partial class Configure
         var check = $"build/check.txt";
         n.Build([check], "check", [text], implicitInputs: [$"{tools}/nso"]);
         n.Build(["build.ninja"], "configure", [], implicitInputs: configureInputs);
-        n.Default([check, .. targets]);
+        // nso unit deletes a result before it checks, so only a default target keeps every result current
+        n.Default([check, .. targets, .. results]);
         WriteIfChanged(Path.Combine(Root, "build.ninja"), n.Text);
     }
 

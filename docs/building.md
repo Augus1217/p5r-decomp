@@ -51,7 +51,8 @@ match, else lists the first differing words with the nearest symbol.
    words with the original. It prints `MISMATCH <func>` with the first differing words, or `N of N functions
    match`, and takes about 0.15 s for a changed unit. `tools/bin/nso unit build/main.bin config/symbol_addrs.txt
    build/src/<unit>.o out.txt -v` lists every function.
-2. Text: `tools/bin/ninja` links all units and checks the whole `.text` (`build/check.txt`).
+2. Text: `tools/bin/ninja` links all units and checks the whole `.text` (`build/check.txt`). It also runs the
+   function tier for every unit, so each unit has a current `build/unit/<unit>.txt` and a mismatch fails the build.
 3. Data and rodata, 4. whole image: not built yet (only `.text` is split).
 
 Every unit compiles against a precompiled header per language (`build/pch/{c,cpp}.pch`, from `include_asm.h` and
