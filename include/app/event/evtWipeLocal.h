@@ -9,7 +9,7 @@ typedef struct evtCommonWork_tag
     u8 unk0[24]; ///< 0x0
     s32 frameCount; ///< 0x18
     u8 unk1c[28]; ///< 0x1C
-    s64 pParam; ///< 0x38
+    u8 *pParam; ///< 0x38
 } evtCommonWork;
 SIZE_ASSERT(evtCommonWork, 64);
 OFFSET_ASSERT(evtCommonWork, unk0, 0);
@@ -31,7 +31,7 @@ OFFSET_ASSERT(evtLoadState, pArgs, 56);
 typedef struct evtLocalStoreCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValues; ///< 0x38
+    u32 *pArgValues; ///< 0x38
 } evtLocalStoreCmd;
 SIZE_ASSERT(evtLocalStoreCmd, 64);
 OFFSET_ASSERT(evtLocalStoreCmd, unk0, 0);
@@ -41,9 +41,9 @@ OFFSET_ASSERT(evtLocalStoreCmd, pArgValues, 56);
 typedef struct evtWipeFrameParam_tag
 {
     u8 unk0[32]; ///< 0x0
-    s64 pCommon; ///< 0x20
+    evtCommonWork *pCommon; ///< 0x20
     u8 unk28[16]; ///< 0x28
-    s64 pFrames; ///< 0x38
+    s32 *pFrames; ///< 0x38
 } evtWipeFrameParam;
 SIZE_ASSERT(evtWipeFrameParam, 64);
 OFFSET_ASSERT(evtWipeFrameParam, unk0, 0);

@@ -200,7 +200,7 @@ s32 cldAlertIsSpecial(void);
 void cldWantedSetAlertValue(s64 a0);
 f32 cldDangerSetup(s32 index);
 bool cldWantedIsActive(void);
-void cldHitSpreadInit(u32 a0, u16 a1);
+void cldHitSpreadInit(s32 target, s32 frames);
 #ifdef __cplusplus
 }
 #endif

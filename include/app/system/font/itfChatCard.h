@@ -23,12 +23,12 @@ OFFSET_ASSERT(itfCalDate, unk4, 4);
 extern "C" {
 #endif
 s32 itfChatIsArrived(s64 a1);
-itfEventFlags *itfChatGetEntryFlags(s64 a0);
+itfEventFlags *itfChatGetEntryFlags(s32 index);
 s32 itfChatGetEntryIndex(s32 chatId);
 s64 itfChatAddEntry(u16 a0, itfCalDate *a1);
 s32 itfChatIsGroupEnabled(s64 a1);
-s64 itfChatSetReadFlag(s64 a1, s64 a2);
-s32 itfChatIsRead(s64 a1);
+void itfChatSetReadFlag(s32 index, bool read);
+s32 itfChatIsRead(s32 index);
 s32 datChatCountUnread(void);
 s64 datSkillCardCopyClear(void);
 void cmpSwapSkillCard(s64 a0);

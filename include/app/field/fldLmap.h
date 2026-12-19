@@ -2036,7 +2036,7 @@ OFFSET_ASSERT(sub_BD4730_ret_t_48_t, flags, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldLmapNoOp(void);
+void fldLmapNoOp(void);
 u32 *fldLmapStageDataReleaseRefs(fldLmapStageData *a0);
 u32 *fldLmapInputSetupOpenNewSpot(fldLmapStageData *a0);
 u32 *evtTaskSetupInputSwitches(fldLmapStageData *a0);

@@ -4,9 +4,9 @@
 
 INCLUDE_ASM(gfdAssetRecordNew);
 INCLUDE_ASM(gfdAssetCreateFromMemory);
-s64 gfdAssetReleaseDelayed(gfdAsset *asset)
+void gfdAssetReleaseDelayed(gfdAsset *asset)
 {
-    return gfdAssetReleaseInside(asset, gfdDelayedProcGetDelayFrame());
+    gfdAssetReleaseInside(asset, gfdDelayedProcGetDelayFrame());
 }
 
 INCLUDE_ASM(gfdAssetReleaseInside);

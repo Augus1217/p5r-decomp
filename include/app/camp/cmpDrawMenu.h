@@ -282,7 +282,7 @@ void cmpListObjectInit(cmpListObjectWork *a0, s64 a1);
 u32 *cmpDrawMenuInit(s64 *a0, cmpDrawListParams *a1);
 u32 *cmpDrawMenuReleaseRows(cmpDrawMenu *a0);
 void cmpDrawMenuGetRow(cmpDrawMenu *a1, u64 *a2);
-s64 cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
+cmpMiscRefItem **cmpDrawMenuGetRowRef(cmpDrawMenu *menu);
 u32 *cmpDrawMenuCreateLbrbSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuCreateLrSwitch(cmpDrawMenu *a0);
 u32 *cmpDrawMenuSetupBackKeyhelp(cmpDrawMenu *a0);
@@ -295,7 +295,7 @@ s64 cmpDrawMenuSetupOkBackKeyhelp(cmpDrawMenu *a0, s64 a1);
 s64 cmpDrawMenuReleaseSwitches(cmpDrawMenu *a0);
 void cmpDrawMenuGetLlSwitch(cmpDrawMenu *a1, u64 *a2);
 void cmpDrawMenuGetListView(cmpDrawMenu *a1, u64 *a2);
-s64 cmpMiscGetSubBlock(s64 base);
+u8 *cmpMiscGetSubBlock(u8 *base);
 s64 j_cmpDrawMenuBuildList(s64 a1, s64 a2);
 #ifdef __cplusplus
 }

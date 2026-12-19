@@ -7,7 +7,7 @@
 typedef struct evtCmdTexMoveWork_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 ppMover; ///< 0x38
+    utlMoverWork_s **ppMover; ///< 0x38
 } evtCmdTexMoveWork;
 SIZE_ASSERT(evtCmdTexMoveWork, 64);
 OFFSET_ASSERT(evtCmdTexMoveWork, unk0, 0);

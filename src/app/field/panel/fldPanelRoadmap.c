@@ -28,6 +28,7 @@ INCLUDE_ASM(fldPanelRoadmapIsSyncDone);
 INCLUDE_ASM(fldPanelRoadmapSyncSetupAll);
 INCLUDE_ASM(fldPanelRoadmapIsReady);
 
+INCLUDE_ASM(sub_C2F160);
 INCLUDE_ASM(fldPanelRoadmapRequestEntry);
 INCLUDE_ASM(fldPanelRoadmapRequestEntryRapid);
 INCLUDE_ASM(fldPanelRoadmapRequestExit);
@@ -103,59 +104,58 @@ INCLUDE_ASM(texdisp_primitiveDrawOT_callback);
 u32 *fldPanelRoadmapReleaseRefs(fldPanelRoadmapRefs *refs)
 {
     utlRefCounted2 *pRef;
-    u32 *result;
 
-    pRef = (utlRefCounted2 *)refs->pTail;
+    pRef = refs->pTail;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pAux;
+    pRef = refs->pAux;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pCore;
+    pRef = refs->pCore;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pRight;
+    pRef = refs->pRight;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pLeft;
+    pRef = refs->pLeft;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pBottom;
+    pRef = refs->pBottom;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pTop;
+    pRef = refs->pTop;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pSide;
+    pRef = refs->pSide;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    pRef = (utlRefCounted2 *)refs->pMain;
+    pRef = refs->pMain;
     if (pRef)
     {
         utlRefCountedRelease(pRef);
     }
-    result = (u32 *)refs->pBase;
-    if (result)
+    pRef = refs->pBase;
+    if (pRef)
     {
-        return (u32 *)utlRefCountedRelease((utlRefCounted2 *)result);
+        return utlRefCountedRelease(pRef);
     }
-    return result;
+    return NULL;
 }
 #else
 INCLUDE_ASM(fldPanelRoadmapReleaseRefs);

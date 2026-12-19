@@ -68,7 +68,7 @@ OFFSET_ASSERT(kosakaTexDispTexRef, pTexture, 8);
 typedef struct kosakaTexRemoveCtx_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pTextures; ///< 0x48
+    gfdTexture **pTextures; ///< 0x48
 } kosakaTexRemoveCtx;
 SIZE_ASSERT(kosakaTexRemoveCtx, 80);
 OFFSET_ASSERT(kosakaTexRemoveCtx, unk0, 0);
@@ -128,12 +128,12 @@ gfdTask *ktaiMenuStart(gfdTask *a0);
 s64 ktaiMenuTaskUpdate(gfdTask *a0, f32 a1);
 s64 ktaiMenuTaskDestroy(gfdTask *a0);
 bool ktaiMenuCheckOpened(gfdTask *a1);
-s64 ktaiMenuSetVisible(gfdTask *result, char a1);
+void ktaiMenuSetVisible(gfdTask *a_pTask, bool a_Visible);
 s64 ktaiMenuSetFade(gfdTask *result, char a1);
 bool ktaiMenuCheckFadeDone(gfdTask *a0);
 s32 ktaiMenuGetPad(gfdTask *a1);
 s32 ktaiMenuCheckPadInput(gfdTask *result);
-s64 ktaiMenuExit(gfdTask *result);
+void ktaiMenuExit(gfdTask *a_pTask);
 void ktaiMenuDrawQuad(gfdCamera *a0, ktaiMenuTransform *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 void ktaiMenuDrawSprite(gfdCamera *a0, u32 a1, ktaiMenuTransform *a2, sprWork_s *a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 gfdTask *effPcStatusUpStart(u64 a0, effPcStatusUpParam *a1);

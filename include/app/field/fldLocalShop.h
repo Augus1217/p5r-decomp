@@ -7,7 +7,7 @@
 typedef struct fldAtdngShopPackageSlotOwner_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pPackageTextSlot; ///< 0x48
+    appResrcUnit **pPackageTextSlot; ///< 0x48
 } fldAtdngShopPackageSlotOwner;
 SIZE_ASSERT(fldAtdngShopPackageSlotOwner, 80);
 OFFSET_ASSERT(fldAtdngShopPackageSlotOwner, unk0, 0);
@@ -81,17 +81,17 @@ void fldScrWorkFreeShutdown(gfdTask *a0);
 gfdTask *fldDialyTaskStart(void);
 s64 fldLocalUpdateHeldItem(gfdTask *a1, f32 a2);
 void fldSummonCloneRelease(fldSummonCloneTask *a0);
-gfdTask *fldDialySetFlag(void);
+void fldDialySetFlag(void);
 s32 fldDialyCheckStatus(void);
 void fldSaveSeqStart(s32 a0);
 s64 fldScrSaveSequenceUpdate(gfdTask *a1);
 s64 fldLoadTaskFree(gfdTask *a0);
 s32 fldSaveSeqIsReady(void);
-gfdTask *fldSaveSeqGetFlag(void);
+s32 fldSaveSeqGetFlag(void);
 s64 fldSysMsgStart(s64 a1, char a2, s32 a3, char a4);
 s64 fldSysMsgUpdate(gfdTask *a1);
 s64 fldTaskFreeWork_1(gfdTask *a0);
-gfdTask *fldSysMsgGetResult(void);
+s32 fldSysMsgGetResult(void);
 gfdTask *fldStartRecoverEffect(void);
 s64 fldLoadTaskStep(gfdTask *a1);
 s64 fldTaskFreeNoRes(gfdTask *a0);

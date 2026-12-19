@@ -26,7 +26,7 @@ s64 fldSetReportValue(gfdTask *result, s16 a1);
 s64 fldLatchUpdate(gfdTask *result);
 s32 fldTaskGetHighFlags(gfdTask *a1);
 s32 fldTaskGetLastValue(gfdTask *a1);
-s32 fldGetValueBonus(s64 a1, s64 a2);
+s32 fldGetValueBonus(s16 type, s32 value);
 #ifdef __cplusplus
 }
 #endif

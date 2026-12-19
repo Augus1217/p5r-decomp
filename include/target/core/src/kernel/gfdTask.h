@@ -17,7 +17,7 @@ OFFSET_ASSERT(gfdTaskParent, pChild, 96);
 extern "C" {
 #endif
 gfdTaskHandle *gfdTaskStartCore(gfdTaskParent *a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7, s64 a8, s64 a9, s64 a10);
-s64 gfdTaskKill(gfdTask *a0);
+void gfdTaskKill(gfdTask *pTask);
 char gfdTaskExist(gfdTask *id);
 gfdTask *gfdTaskFindByName(char *pStr);
 gfdTask *gfdTaskFindByUID(u64 uid);

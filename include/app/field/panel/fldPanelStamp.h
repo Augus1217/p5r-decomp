@@ -173,7 +173,7 @@ OFFSET_ASSERT(fldAppDataSlot, pCallback, 24);
 typedef struct fldGameData_tag
 {
     u8 unk0[48]; ///< 0x0
-    s64 pFlags; ///< 0x30
+    u8 *pFlags; ///< 0x30
     u8 unk38[332]; ///< 0x38
     u8 isEnabled; ///< 0x184
     u8 unk185[3]; ///< 0x185
@@ -230,7 +230,7 @@ class gameDialogMenu
 {
 public:
     virtual ~gameDialogMenu();
-    virtual s64 Activate(f32 a0);
+    virtual void Activate(f32 a0);
     virtual s64 Deactivate(f32 a0);
 };
 SIZE_ASSERT(gameDialogMenu, 8);
@@ -393,11 +393,11 @@ s64 appButtonGuideUpdate(void);
 s64 fldCameraInputCtxCallDefault(void);
 bool padCheckInputBit(void *pad, s32 bit);
 s64 padDataCheckHold(s64 a0, s32 a1);
-s64 padDataCheckTrigger(s64 a0, s32 a1);
+bool padDataCheckTrigger(void *pad, s32 bit);
 s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0);
 s64 fldGameDataGetMonotoneFade(fldGameData_t *a0);
-s64 padDataGetAxisX(s64 a0);
-s64 padDataGetAxisY(s64 a0);
+s64 padDataGetAxisX(fldGameData_t *a0);
+s64 padDataGetAxisY(fldGameData_t *a0);
 s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
 s32 fldModelSlotGetId(s64 a1, s64 a2);
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *a0, s32 a1);

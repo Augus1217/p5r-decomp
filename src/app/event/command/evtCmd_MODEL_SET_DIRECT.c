@@ -5,7 +5,7 @@
 #include "app/event/evtFileApply.h"
 
 INCLUDE_ASM(evtCommandNoop);
-s64 evtCommandCheckAssetReadyA(evtModelCommand *a0)
+bool evtCommandCheckAssetReadyA(evtModelCommand *a0)
 {
     evtModelCommandData *pData = a0->pData;
 
@@ -20,7 +20,7 @@ INCLUDE_ASM(evtArgBufferClear);
 INCLUDE_ASM(evtLocalLoadArgs);
 void evtLocalStoreArgs(void *a0, evtStoreCtx *a1, u8 a2)
 {
-    u32 *pValues = (u32 *)a1->pArgValues;
+    u32 *pValues = a1->pArgValues;
     u32 index = 0;
 
     evtMiscSetUInt32(a0, &index, pValues[0], a2);
@@ -33,7 +33,7 @@ INCLUDE_ASM(evtCommandRequestModelAlpha);
 INCLUDE_ASM(evtCommandUpdateModelAlpha);
 void evtMiscDestroyMoverHandle(evtMiscMoverOwner * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;

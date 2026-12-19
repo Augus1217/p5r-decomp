@@ -27,7 +27,7 @@ INCLUDE_ASM(lpsLipsLoadStart);
 
 bool lpsLipsCheckLoadEnd(lpsLipsInfo_t *a0)
 {
-    soundWidgetPakFile *pPakFile = (soundWidgetPakFile *)a0->pPakFile;
+    soundWidgetPakFile *pPakFile = a0->pPakFile;
 
     return (!pPakFile && !a0->pBuffer) || readCheckPakFile(pPakFile) == 1;
 }

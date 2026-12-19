@@ -27,7 +27,7 @@ OFFSET_ASSERT(evtStepParamReadState, pParam, 56);
 typedef struct evtStepParamResetState_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pParam; ///< 0x38
+    evtStepParam *pParam; ///< 0x38
 } evtStepParamResetState;
 SIZE_ASSERT(evtStepParamResetState, 64);
 OFFSET_ASSERT(evtStepParamResetState, unk0, 0);

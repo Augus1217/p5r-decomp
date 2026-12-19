@@ -12,7 +12,7 @@ void evtFileSetArgUInt32(void *a0, evtFileSetU32Target *a1, u8 a2)
     u32 *pTarget;
     u32 index;
 
-    pTarget = (u32 *)a1->pTarget;
+    pTarget = a1->pTarget;
     index = 0;
     evtMiscSetUInt32(a0, &index, *pTarget, a2);
 }

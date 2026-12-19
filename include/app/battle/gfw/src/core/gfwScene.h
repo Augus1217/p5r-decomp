@@ -93,7 +93,7 @@ struct Scene_8_t
     u8 unk0[8]; ///< 0x0
     s32 m_VisualId; ///< 0x8
     u8 unkc[68]; ///< 0xC
-    s64 m_pNode; ///< 0x50
+    gfw::Node *m_pNode; ///< 0x50
 };
 }
 SIZE_ASSERT(gfw::Scene_8_t, 88);

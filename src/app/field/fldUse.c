@@ -14,7 +14,7 @@ void fldUseContextSetVisible(fldUseContext *a0, char a1)
     if (active == visible) {
         return;
     }
-    btlPanelSetActive((btlState *)pBattle->pBtlState, visible);
+    btlPanelSetActive(pBattle->pBtlState, visible);
 }
 
 #else
@@ -24,7 +24,7 @@ INCLUDE_ASM(fldUseContextSetVisible);
 INCLUDE_ASM(fldBattleStatus);
 #ifdef NON_MATCHING
 // 6/7 words differ
-void fldUseContextSetHideFlag(fldUseContext *a0, char a1)
+void fldUseContextSetHideFlag(fldUseContext *a0, bool a1)
 {
     fldUseContextBattle *battle = a0->pBattle;
     s16 hide;
@@ -44,19 +44,19 @@ s64 fldUseAutoRecover(fldUseContext *a1, u16 a2)
 {
     fldUseContextBattle *pBattle = a1->pBattle;
     datUnit *pUnit = datGetPlayerUnit(a2);
-    return btlSlotsRandomize((btlState *)pBattle->pBtlState, pUnit, 0);
+    return btlSlotsRandomize(pBattle->pBtlState, pUnit, 0);
 }
 
 s64 fldUseCommand(fldUseArgs *a1, u16 a2)
 {
     fldUseArgsBattle *pBattle = a1->pBattle;
     datUnit *pUnit = datGetPlayerUnit(a2);
-    return btlSlotsRandomize((btlState *)pBattle->pBtlState, pUnit, 1);
+    return btlSlotsRandomize(pBattle->pBtlState, pUnit, 1);
 }
 
 s64 fldUseRest(fldUseContext *a1, u16 a2)
 {
     fldUseContextBattle *pBattle = a1->pBattle;
     datUnit *pUnit = datGetPlayerUnit(a2);
-    return btlSlotsRandomize((btlState *)pBattle->pBtlState, pUnit, 2);
+    return btlSlotsRandomize(pBattle->pBtlState, pUnit, 2);
 }

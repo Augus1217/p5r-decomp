@@ -7,9 +7,9 @@
 /// Size 0x20.
 struct iitem_s
 {
-    iitem_s_0_t *pList; ///< 0x0
-    iitem_s_8_t *pPrev; ///< 0x8
-    iitem_s_10_t *pNext; ///< 0x10
+    ilist_s *pList; ///< 0x0
+    iitem_s *pPrev; ///< 0x8
+    iitem_s *pNext; ///< 0x10
     void *pWork; ///< 0x18
 };
 SIZE_ASSERT(iitem_s, 32);
@@ -17,46 +17,6 @@ OFFSET_ASSERT(iitem_s, pList, 0);
 OFFSET_ASSERT(iitem_s, pPrev, 8);
 OFFSET_ASSERT(iitem_s, pNext, 16);
 OFFSET_ASSERT(iitem_s, pWork, 24);
-
-/// Size 0x20.
-struct iitem_s_0_t
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pHandler; ///< 0x18
-};
-SIZE_ASSERT(iitem_s_0_t, 32);
-OFFSET_ASSERT(iitem_s_0_t, unk0, 0);
-OFFSET_ASSERT(iitem_s_0_t, pHandler, 24);
-
-/// Size 0x10.
-struct iitem_s_10_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 value; ///< 0x8
-};
-SIZE_ASSERT(iitem_s_10_t, 16);
-OFFSET_ASSERT(iitem_s_10_t, unk0, 0);
-OFFSET_ASSERT(iitem_s_10_t, value, 8);
-
-/// Size 0x20.
-struct iitem_s_8_t
-{
-    u8 unk0[24]; ///< 0x0
-    iitem_s_8_t_18_t *unk18; ///< 0x18
-};
-SIZE_ASSERT(iitem_s_8_t, 32);
-OFFSET_ASSERT(iitem_s_8_t, unk0, 0);
-OFFSET_ASSERT(iitem_s_8_t, unk18, 24);
-
-/// Size 0x50.
-struct iitem_s_8_t_18_t
-{
-    u8 unk0[72]; ///< 0x0
-    s64 unk48; ///< 0x48
-};
-SIZE_ASSERT(iitem_s_8_t_18_t, 80);
-OFFSET_ASSERT(iitem_s_8_t_18_t, unk0, 0);
-OFFSET_ASSERT(iitem_s_8_t_18_t, unk48, 72);
 
 /// Size 0x28.
 struct ilist_s
@@ -205,7 +165,7 @@ iitem_s *list_getHead(ilist_s *plist);
 s64 list_getItemNum(ilist_s *a0);
 s32 list_getNo(ilist_s *plist, iitem_s *pitem);
 list_getParentList_ret_t *list_getParentList(iitem_s *a0);
-void itfItemSetWork(iitem_s *a0, s64 a1);
+void itfItemSetWork(iitem_s *item, void *work);
 #ifdef __cplusplus
 }
 #endif

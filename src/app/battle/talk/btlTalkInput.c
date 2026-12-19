@@ -7,29 +7,29 @@ INCLUDE_ASM(btlStateBindSwitchFlags);
 void btlArgClearInputs(btlArgInputs *a0)
 {
     if (a0->isEnabled) {
-        fldInputHandleEnable((fldInputHandle *)a0->pInputHandle);
-        fldInputHandleEnable((fldInputHandle *)a0->pSubInputHandle);
+        fldInputHandleEnable(a0->pInputHandle);
+        fldInputHandleEnable(a0->pSubInputHandle);
     }
 }
 
 void btlArgEnableInputs(btlArgInputs *a0)
 {
     if (a0->isEnabled) {
-        fldInputHandleDisable((fldInputHandle *)a0->pInputHandle);
-        fldInputHandleDisable((fldInputHandle *)a0->pSubInputHandle);
+        fldInputHandleDisable(a0->pInputHandle);
+        fldInputHandleDisable(a0->pSubInputHandle);
     }
 }
 
 void btlTalkInputDisable(btlTalkInput *a0)
 {
     if (a0->inputEnabled) {
-        fldInputHandleEnable((fldInputHandle *)a0->inputHandle);
+        fldInputHandleEnable(a0->inputHandle);
     }
 }
 
 void btlTalkInputEnable(btlTalkInput *a0)
 {
     if (a0->inputEnabled) {
-        fldInputHandleDisable((fldInputHandle *)a0->inputHandle);
+        fldInputHandleDisable(a0->inputHandle);
     }
 }

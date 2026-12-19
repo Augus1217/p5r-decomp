@@ -503,11 +503,11 @@ OFFSET_ASSERT(sub_CACF00_ret_t_38_t, unk1c, 28);
 extern "C" {
 #endif
 gfdMemAllocCore_ret_t *appResrcBgEnvLineDataCreate(u32 *a1, s32 a2);
-u32 *fldSndEnvListGetCount(u32 *result);
+u32 fldSndEnvListGetCount(const u32 *pList);
 sub_CACF00_ret_t *fldSndEnvListGetItem(s64 a1, s64 a2);
 u32 *gameTableFindByKey(u32 *table, s32 key);
 u32 *gameTableFindRecord(u32 *table, s32 key);
-u32 *gameRefGetTarget(u32 *ref);
+u32 gameRefGetTarget(const u32 *pRef);
 resrcSoundEnvParam *gameArrayGetElement(s64 base, s64 index);
 u32 *gameTableFindEntry(u32 *table, s32 key);
 s32 fldLocalCheckEnvSoundMask(s64 a1);
@@ -542,7 +542,7 @@ s64 cmpNewGamePreserveState(void);
 s64 datClearInheritData(void);
 s64 campGetLoadStatus(void);
 s32 cldGetGameLoadFlag(void);
-void cldSetGameLoadFlag(s64 a0);
+void cldSetGameLoadFlag(bool flag);
 void gameDataLoadSetup(void);
 #ifdef __cplusplus
 }

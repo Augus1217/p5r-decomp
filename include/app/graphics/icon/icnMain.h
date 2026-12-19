@@ -7,7 +7,7 @@
 typedef struct icnJobHandle_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pResrcRef; ///< 0x10
+    appResrcUnit *pResrcRef; ///< 0x10
 } icnJobHandle;
 SIZE_ASSERT(icnJobHandle, 24);
 OFFSET_ASSERT(icnJobHandle, unk0, 0);
@@ -38,9 +38,9 @@ void icnManagerShutdownTask(gfdTask *a_TaskID);
 gfdTask *icnInitReadStartTask(gfdTask *a_ParentTaskID);
 void *icnInitReadUpdateTask(gfdTask *a_TaskID, f32 a_DeltaTime);
 s64 icnMainRequestJobStart(s64 a1, s64 a2, s64 a3);
-s64 icnJobRequestStartEx(s64 a1, s64 a2, s64 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+u32 icnJobRequestStartEx(u32 iconType, u32 mode, u64 resrcId, f32 speed, f32 x, f32 y, f32 z);
 u32 icnJobRequestStart(u32 a_IconType, u64 a_TargetResrcID);
-s64 icnJobRequestStartPos(s64 a1, u32 a2, f32 a3, f32 a4, f32 a5);
+u32 icnJobRequestStartPos(u32 iconType, u32 speedIdx, f32 x, f32 y, f32 z);
 s32 icnJobCheckExist(u32 id);
 u32 *icnJobRequestEnd(u32 a1);
 s32 icnJobCheckReady(u32 id);

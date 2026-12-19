@@ -125,5 +125,5 @@ OFFSET_ASSERT(btlCameraRecord, startIndex, 128);
 OFFSET_ASSERT(btlCameraRecord, endIndex, 132);
 
 extern "C" {
-f32 btlCameraSave(btlCameraRecord *a0, u32 *a1);
+f32 btlCameraSave(btlCameraRecord *pRecord, btlCameraInterp *pInterp);
 }

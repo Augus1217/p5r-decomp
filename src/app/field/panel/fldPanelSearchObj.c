@@ -1,8 +1,5 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelSearchObj.h"
-#include "app/facility/fclList.h"
-#include "app/camp/cmpUi.h"
-#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(fldPanelSearchObjectCustomCreate);
 INCLUDE_ASM(fldPanelSearchObjCreateFromList);

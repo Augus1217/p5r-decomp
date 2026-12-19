@@ -29,6 +29,28 @@ OFFSET_ASSERT(gfdFloatBlock, zx, 28);
 OFFSET_ASSERT(gfdFloatBlock, zy, 32);
 OFFSET_ASSERT(gfdFloatBlock, zz, 36);
 
+/// Size 0x20.
+typedef struct gfdFloatVec_tag
+{
+    s32 flags; ///< 0x0
+    f32 minX; ///< 0x4
+    f32 minY; ///< 0x8
+    f32 minZ; ///< 0xC
+    f32 maxX; ///< 0x10
+    f32 maxY; ///< 0x14
+    f32 maxZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} gfdFloatVec;
+SIZE_ASSERT(gfdFloatVec, 32);
+OFFSET_ASSERT(gfdFloatVec, flags, 0);
+OFFSET_ASSERT(gfdFloatVec, minX, 4);
+OFFSET_ASSERT(gfdFloatVec, minY, 8);
+OFFSET_ASSERT(gfdFloatVec, minZ, 12);
+OFFSET_ASSERT(gfdFloatVec, maxX, 16);
+OFFSET_ASSERT(gfdFloatVec, maxY, 20);
+OFFSET_ASSERT(gfdFloatVec, maxZ, 24);
+OFFSET_ASSERT(gfdFloatVec, unk1c, 28);
+
 /// Size 0x10.
 typedef struct gfdHalfPairDst_tag
 {
@@ -70,7 +92,7 @@ OFFSET_ASSERT(gfdHalfPairFloat, v, 20);
 /// Size 0x18.
 typedef struct gfdHalfPairPacked_tag
 {
-    s32 v; ///< 0x0
+    f32 v; ///< 0x0
     f32 x; ///< 0x4
     f32 y; ///< 0x8
     f32 z; ///< 0xC
@@ -256,7 +278,7 @@ OFFSET_ASSERT(gfdTransformStream, alpha, 24);
 /// Size 0x10.
 typedef struct gfdVec3Float_tag
 {
-    s32 posX; ///< 0x0
+    f32 posX; ///< 0x0
     f32 posY; ///< 0x4
     f32 posZ; ///< 0x8
     u8 unkc[4]; ///< 0xC
@@ -293,31 +315,31 @@ s64 gfdStreamWriteU16Table(gfdStream *a1, u16 *a2);
 f32 gfdHalfPoseDistance(gfdHalfTransform *a0, gfdHalfTransform *a1);
 u16 *gfdHalfVec3Lerp(gfdHalfVec3 *a0, gfdVec3Half *a1, gfdVec3Half *a2, f32 a3);
 f32 gfdVec3LerpFromHalf(gfdEPLVector3 *a0, gfdVec3Half *a1, gfdVec3Half *a2, f32 a3);
-u32 *gfdVec3HalfLoad(gfdVec3Float *dst, gfdVec3Half *src);
+gfdVec3Float *gfdVec3HalfLoad(gfdVec3Float *dst, gfdVec3Half *src);
 s64 gfdStreamReadUInt16Vec3(gfdStream *a1, u16 *a2);
 s64 gfdStreamWriteUInt16Vec3(gfdStream *a1, u16 *a2);
 f32 gfdVec3HalfDistance(gfdVec3Half *a, gfdVec3Half *b);
 void gfdQuatHalfSlerp(gfdQuatHalfDst *dst, gfdQuatHalf *a, gfdQuatHalf *b, f32 t);
 f32 gfdQuatHalfSlerpFloat(gfdQuatFloat *dst, gfdQuatHalf *a, gfdQuatHalf *b, f32 t);
-u32 *gfdQuatHalfLoad(gfdQuatFloat *dst, gfdQuatHalf *src);
+gfdQuatFloat *gfdQuatHalfLoad(gfdQuatFloat *dst, gfdQuatHalf *src);
 s64 gfdStreamReadUInt16Vec4(gfdStream *a1, u16 *a2);
 s64 gfdStreamWriteUInt16Vec4(gfdStream *a1, u16 *a2);
 f32 gfdQuatHalfAngle(void *a0);
 u16 *gfdVec3HalfLerp(gfdVec3Half *dst, gfdVec3Half *a, gfdVec3Half *b, f32 t);
 f32 gfdVec3HalfLerpFloat(gfdEPLVector3 *a0, gfdVec3Half *a1, gfdVec3Half *a2, f32 a3);
-u32 *gfdVec3HalfLoadCopy(gfdVec3Float *dst, gfdVec3Half *src);
+gfdVec3Float *gfdVec3HalfLoadCopy(gfdVec3Float *dst, gfdVec3Half *src);
 s64 gfdStreamReadUInt16Vec3Copy(gfdStream *a1, u16 *a2);
 s64 gfdStreamWriteUInt16Vec3Copy(gfdStream *a1, u16 *a2);
 f32 gfdVec3HalfDistanceCopy(gfdVec3Half *a, gfdVec3Half *b);
 u16 *gfdHalfPairLerp(gfdHalfPairDst *dst, gfdHalfPair *a, gfdHalfPair *b, f32 t);
 void gfdHalfPairLerpFloat(gfdHalfPairFloat *dst, gfdHalfPair *a, gfdHalfPair *b, f32 t);
-u32 *gfdHalfPairLoad(gfdHalfPairPacked *dst, gfdHalfPair *src);
+gfdHalfPairPacked *gfdHalfPairLoad(gfdHalfPairPacked *dst, gfdHalfPair *src);
 s64 gfdStreamReadUInt16Pair(gfdStream *a1, u16 *a2);
 s64 gfdStreamWriteUInt16Array6(gfdStream *a1, u16 *a2);
 f32 gfdHalfPointDistance(gfdHalfPair *a0, gfdHalfPair *a1);
 void gfdPoseHalfBlend(gfdPoseHalf *out, gfdPoseHalf *a, gfdPoseHalf *b, f32 t);
 void gfdPoseBlend(gfdTransformStream *a0, gfdPoseHalf *a1, gfdPoseHalf *a2, f32 a3);
-u32 *gfdPoseHalfToFloat(gfdFloatVec *a0, gfdPoseHalf *a1);
+gfdFloatVec *gfdPoseHalfToFloat(gfdFloatVec *a0, gfdPoseHalf *a1);
 s64 gfdStreamReadUInt16Array7(gfdStream *a1, u16 *a2);
 s64 gfdStreamWriteUInt16Array7(gfdStream *a1, u16 *a2);
 f32 gfdPoseHalfDistance(gfdPoseHalf *a, gfdPoseHalf *b);

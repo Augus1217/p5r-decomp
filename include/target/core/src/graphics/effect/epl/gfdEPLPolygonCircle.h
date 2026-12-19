@@ -231,7 +231,7 @@ OFFSET_ASSERT(gfdEPLPolygonCircleView, pData, 152);
 typedef struct gfdEPLPolygonCircleWork_tag
 {
     u8 unk0[144]; ///< 0x0
-    s64 pAlpha; ///< 0x90
+    f32 *pAlpha; ///< 0x90
 } gfdEPLPolygonCircleWork;
 SIZE_ASSERT(gfdEPLPolygonCircleWork, 152);
 OFFSET_ASSERT(gfdEPLPolygonCircleWork, unk0, 0);
@@ -248,12 +248,12 @@ typedef struct gfdEPLPolygonCircle_tag
     s32 seed; ///< 0x5C
     s32 dirty; ///< 0x60
     u8 unk64[4]; ///< 0x64
-    gfdEPLPolygonCircle_tag_68_t *material; ///< 0x68
-    void *vertexBuffer; ///< 0x70
+    gfdAsset **material; ///< 0x68
+    gfdDeviceRenderVertexBuffer *vertexBuffer; ///< 0x70
     void *command[2]; ///< 0x78
     void *jobData; ///< 0x88
     void *parts; ///< 0x90
-    gfdEPLPolygonCircle_tag_98_t *params; ///< 0x98
+    gfdEPLParameter *params; ///< 0x98
 } gfdEPLPolygonCircle;
 SIZE_ASSERT(gfdEPLPolygonCircle, 160);
 OFFSET_ASSERT(gfdEPLPolygonCircle, transform, 0);
@@ -271,24 +271,6 @@ OFFSET_ASSERT(gfdEPLPolygonCircle, jobData, 136);
 OFFSET_ASSERT(gfdEPLPolygonCircle, parts, 144);
 OFFSET_ASSERT(gfdEPLPolygonCircle, params, 152);
 
-/// Size 0x10.
-struct gfdEPLPolygonCircle_tag_68_t
-{
-    s64 pAsset; ///< 0x0
-    s64 pTexture; ///< 0x8
-};
-SIZE_ASSERT(gfdEPLPolygonCircle_tag_68_t, 16);
-OFFSET_ASSERT(gfdEPLPolygonCircle_tag_68_t, pAsset, 0);
-OFFSET_ASSERT(gfdEPLPolygonCircle_tag_68_t, pTexture, 8);
-
-/// Size 0x8.
-struct gfdEPLPolygonCircle_tag_98_t
-{
-    s64 pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLPolygonCircle_tag_98_t, 8);
-OFFSET_ASSERT(gfdEPLPolygonCircle_tag_98_t, pParams, 0);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -300,7 +282,7 @@ s32 gfdEPLPolygonCircleFillStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleFi
 void gfdEPLPolygonCircleHoopSeek(gfdEPLPolygonCircle *pPolyCircle, void *p, f32 time);
 void gfdEPLPolygonCircleHoopStreamRead(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
 s32 gfdEPLPolygonCircleHoopStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleHoopData *a1);
-s64 gfdEPLPolygonCircleCreate(s64 a1, s64 a2);
+gfdEPLPolygonCircle *gfdEPLPolygonCircleCreate(u32 type, gfdEPLPolygonCircleAllocParams *pParams);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleAlloc(u32 type, gfdEPLPolygonCircleAllocParams *a1);
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle);
 gfdEPLPolygonCircle *gfdEPLPolygonCircleClone(gfdEPLPolygonCircle *pSrc);

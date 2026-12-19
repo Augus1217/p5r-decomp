@@ -7,7 +7,7 @@
 typedef struct gfdNameEntry_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pName; ///< 0x8
+    const char *pName; ///< 0x8
     u8 unk10[4]; ///< 0x10
     s32 hash; ///< 0x14
 } gfdNameEntry;

@@ -7,7 +7,7 @@
 typedef struct evtCamShakeInitState_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pData; ///< 0x38
+    u32 *pData; ///< 0x38
 } evtCamShakeInitState;
 SIZE_ASSERT(evtCamShakeInitState, 64);
 OFFSET_ASSERT(evtCamShakeInitState, unk0, 0);
@@ -27,7 +27,7 @@ OFFSET_ASSERT(evtCamShakeReadState, pArgs, 56);
 typedef struct evtCamShakeWriteParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pValues; ///< 0x38
+    u32 *pValues; ///< 0x38
 } evtCamShakeWriteParam;
 SIZE_ASSERT(evtCamShakeWriteParam, 64);
 OFFSET_ASSERT(evtCamShakeWriteParam, unk0, 0);

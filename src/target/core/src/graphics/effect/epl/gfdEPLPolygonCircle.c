@@ -23,7 +23,7 @@ s32 gfdEPLPolygonCircleTrackStreamWrite(gfdStream *pStream, gfdEPLPolygonCircleT
 
 gfdEPLPolygonCircleWork *gfdEPLPolygonCircleSetFloat(gfdEPLPolygonCircleWork *a0, f32 a1)
 {
-    *(f32 *)a0->pAlpha = a1;
+    *a0->pAlpha = a1;
     return a0;
 }
 
@@ -57,16 +57,16 @@ INCLUDE_ASM(gfdEPLPolygonCircleAlloc);
 void gfdEPLPolygonCircleRelease(gfdEPLPolygonCircle *pPolyCircle)
 {
     if (pPolyCircle->jobData != NULL) {
-        gfdEPLPolygonCircleReleaseNull();
+        gfdEPLPolygonCircleReleaseNull(pPolyCircle->jobData);
     }
     gfdResourcesFree(pPolyCircle->command[0]);
     gfdResourcesFree(pPolyCircle->command[1]);
     gfdDeviceRenderReleaseVertexBuffer(pPolyCircle->vertexBuffer);
-    gfdEPLPolygonCircle_tag_68_t *material = pPolyCircle->material;
+    gfdAsset **material = pPolyCircle->material;
     if (material != NULL) {
-        gfdEPLMaterialRelease((gfdAsset **)material);
+        gfdEPLMaterialRelease(material);
     }
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyCircle->params);
+    gfdEPLParameterRelease(pPolyCircle->params);
     gfdMemFree(pPolyCircle);
 }
 
@@ -123,10 +123,10 @@ INCLUDE_ASM(gfdEPLPolygonCircleStreamRead);
 INCLUDE_ASM(gfdEPLPolygonCircleStreamWrite);
 void gfdEPLPolygonCircleSetParameter(gfdEPLPolygonCircle *pPolyCircle, void *pParams)
 {
-    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pPolyCircle->params);
+    s32 size = gfdEPLParameterGetSize(pPolyCircle->params);
 
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyCircle->params);
-    pPolyCircle->params = (gfdEPLPolygonCircle_tag_98_t *)gfdEPLParameterCreate(pParams, size);
+    gfdEPLParameterRelease(pPolyCircle->params);
+    pPolyCircle->params = gfdEPLParameterCreate(pParams, size);
 }
 
 INCLUDE_ASM(gfdEPLPolygonCircleGetParam);

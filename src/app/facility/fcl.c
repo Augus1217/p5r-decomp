@@ -5,7 +5,7 @@ INCLUDE_ASM(fclDrawSetColorTable);
 INCLUDE_ASM(fclDrawClearColorTable);
 #ifdef NON_MATCHING
 // 14/34 words differ
-s64 fclUpdateListScroll(s16 *a1, s16 *a2, s32 a3, s32 a4)
+bool fclUpdateListScroll(s16 *a1, s16 *a2, s32 a3, s32 a4)
 {
     s16 span = a4 - a3;
     if (a4 >= a3) {

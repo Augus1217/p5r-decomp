@@ -23,7 +23,7 @@ INCLUDE_ASM(itfPanelMapRequestClose);
 INCLUDE_ASM(itfPanelMapSelectTaskAbsent);
 INCLUDE_ASM(itfPanelMapSetSelectNo);
 INCLUDE_ASM(itfMsgProgWindowCreate);
-s64 itfPanelMapGetPersonaStatusSlot(s64 a1)
+void *itfPanelMapGetPersonaStatusSlot(void *a1)
 {
     return a1 + 88;
 }

@@ -29,7 +29,7 @@ u64 *criAtomExPlayer_GetParam(s64 a0);
 u64 *criAtomExPlayer_GetSound(s64 a0);
 u64 *criAtomExPlayer_GetCue(s64 a0);
 u64 *criAtomExPlayer_GetTrack(s64 a0);
-u64 *criAtomExPlayer_GetResult(s64 a0, s64 a1, s64 a2);
+u64 *criAtomExPlayer_GetResult(s64 a0, s32 a1);
 u64 *criAtomExPlayer_GetBus(s64 a0);
 u64 *criAtomExPlayer_GetDefaultResult(s64 a0, s32 a1);
 u64 *criAtomExPlayer_GetSend(s64 a0);

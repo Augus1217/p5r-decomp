@@ -12,7 +12,7 @@ s64 fclCombineReadStart(gfdTask *a0, u64 a1)
 {
     gfdTask_tag_48_t *workData = a0->workData;
     u32 id = a1;
-    gfdTask *pTexture = (gfdTask *)workData->pTexture;
+    gfdTask *pTexture = workData->pTexture;
     s64 result;
     if (fclCmbTaskGetState(pTexture))
     {
@@ -20,16 +20,16 @@ s64 fclCombineReadStart(gfdTask *a0, u64 a1)
         if ((u32)result != id)
         {
             fclCombineTaskSetReadyFlag(pTexture);
-            pTexture = (gfdTask *)fclCmbPrepareStart(id);
+            pTexture = fclCmbPrepareStart(id);
             result = (s64)pTexture;
         }
     }
     else
     {
-        pTexture = (gfdTask *)fclCmbPrepareStart(id);
+        pTexture = fclCmbPrepareStart(id);
         result = (s64)pTexture;
     }
-    workData->pTexture = (gfdTask_tag_48_t_28_t *)pTexture;
+    workData->pTexture = pTexture;
     return result;
 }
 

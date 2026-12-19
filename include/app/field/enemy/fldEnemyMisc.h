@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/field/fldFSM.h"
 
 /// Size 0x618.
 typedef struct fldEmyMiscAttackUnit_tag
@@ -174,6 +175,22 @@ OFFSET_ASSERT(fldEmyMiscWork, pMain, 1496);
 OFFSET_ASSERT(fldEmyMiscWork, unk5e0, 1504);
 OFFSET_ASSERT(fldEmyMiscWork, pState, 1688);
 
+/// Size 0x6A0.
+typedef struct fldEnemyNormalWork_tag
+{
+    u8 unk0[1592]; ///< 0x0
+    fldFSM_t fsm; ///< 0x638
+    fldEmyBase_t *pBase; ///< 0x668
+    u8 unk670[40]; ///< 0x670
+    fldEmyLayout_t *pLayout; ///< 0x698
+} fldEnemyNormalWork;
+SIZE_ASSERT(fldEnemyNormalWork, 1696);
+OFFSET_ASSERT(fldEnemyNormalWork, unk0, 0);
+OFFSET_ASSERT(fldEnemyNormalWork, fsm, 1592);
+OFFSET_ASSERT(fldEnemyNormalWork, pBase, 1640);
+OFFSET_ASSERT(fldEnemyNormalWork, unk670, 1648);
+OFFSET_ASSERT(fldEnemyNormalWork, pLayout, 1688);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -184,7 +201,7 @@ f32 fldEmyMiscGetAlertSpeedRate(s64 a1);
 void fldEmyMiscCheckModeUnitValid(fldEmyMiscModeUnit *a0);
 f32 fldEmyMiscGetAttackRange(s64 a0, u16 *a1, fldEmyMiscAttackUnit *a2);
 void fldEmyMiscCalcRange(s64 a0, u16 *a1, fldEmyMiscRangeWork *a2);
-void fldEmyMiscGetScaledViewAngle(u16 *a0, fldEmyMiscScaleWork *a1);
+void fldEmyMiscGetScaledViewAngle(u16 *pOut, fldEmyMiscScaleWork *pWork);
 void fldEmyMiscGetHearRange(u16 *a1, fldEmyMiscScaleWork *a2);
 void fldEmyMiscGetBaseRange(void *range, fldEmyMiscModeUnit *enemy);
 void fldEmyMiscGetDetectRange(u16 *a0, fldEmyMiscScaleWork *a1);
@@ -207,7 +224,7 @@ f32 fldEmyMiscGetRangeTimeSec(fldEmyMiscModeUnit *a0);
 f32 fldEmyMiscGetRangeByLevel(fldEmyMiscModeUnit *a0);
 s32 fldEmyMiscGetNoneMode(void);
 s32 fldEmyMiscGetNoneId(void);
-s64 fldEmyMiscGetWalkState(fldEmyMiscModeUnit *a0);
+u16 fldEmyMiscGetWalkState(fldEnemyNormalWork *pWork);
 char fldEmyMiscCheckLeaveMode(fldEmyInfo_t *pEmyInfo);
 s64 fldEmyMiscCheckSearchFsmState(s64 a1);
 s64 fldEmyMiscCheckPCVisible(fldMainWork_t *a0, fldUnit_t *a1, fldUnit_t *a2);
@@ -231,7 +248,7 @@ s32 fldEmyMiscGetSummonNum(fldEmyMiscEnemy *a0);
 s64 fldEmyMiscCreateAlertIcon(u64 **a1);
 s64 fldEmyMiscCreateIcon(u64 **unit);
 s64 fldEmyMiscStartAlertIconJob(u64 **a1);
-void fldEmyMiscSetModelAlpha(s64 a1, s64 a2);
+void fldEmyMiscSetModelAlpha(fldUnit_t *pUnit, s32 alpha);
 gfdTask *fldEmyMiscAlphaAnimStart(gfdTask *parent, appResrcUnit *pRes, f32 waitTime, f32 duration, f32 sAlpha, f32 eAlpha);
 s64 fldEmyMiscAlphaAnimUpdate(gfdTask *id, f32 deltaTime);
 void fldEmyMiscAlphaAnimShutdown(gfdTask *id);

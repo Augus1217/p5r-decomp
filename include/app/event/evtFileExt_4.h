@@ -8,8 +8,8 @@ extern "C" {
 #endif
 s32 evtFileIsTaskEnded(s64 a1);
 gfdTask *evtFileSetTaskOptions(gfdTask *result, char a1, char a3);
-gfdTask *evtFileResetTaskState(gfdTask *result);
-gfdTask *evtFileSetTaskState(gfdTask *result);
+s32 evtFileResetTaskState(gfdTask *task);
+s32 evtFileSetTaskState(gfdTask *task);
 gfdTask *evtFileSetTaskHoldFlag(gfdTask *result, char a1);
 gfdTask *evtFileSetTaskAutoFlag(gfdTask *result, char a1);
 s32 evtFileGetEndMessageResult(gfdTask *a1);

@@ -14,9 +14,9 @@ s64 nxNetOpenErrorDialog(void);
 bool nxNetIsErrorDialogDone(void);
 s64 nxNetConstructGlobalState(void);
 #ifdef __cplusplus
-nn::mem::StandardAllocator *nxNetFinalizeAllocator(nn::mem::StandardAllocator *result);
+u64 nxNetFinalizeAllocator(nn::mem::StandardAllocator *pAllocator);
 #else
-void *nxNetFinalizeAllocator(void *result);
+u64 nxNetFinalizeAllocator(void *pAllocator);
 #endif
 #ifdef __cplusplus
 }

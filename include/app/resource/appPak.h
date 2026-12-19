@@ -6,7 +6,7 @@
 /// Size 0x28.
 typedef struct appResrcFileData_tag
 {
-    s64 pakRequest; ///< 0x0
+    soundRoyalCardPakFile *pakRequest; ///< 0x0
     u8 unk8[16]; ///< 0x8
     s64 pakData; ///< 0x18
     s32 pakStatus; ///< 0x20
@@ -68,7 +68,7 @@ s64 j_readReqPakFile(s64 a1, s64 a2);
 s64 j_pakFileRequestOpenDefault(s64 a1, s64 a2);
 s64 appPakRequestCreate(s64 a1);
 s64 appPakRequestCreateSync(s64 a1);
-bool appPakRequestCheckReady(s64 *a1);
+bool appPakRequestCheckReady(appResrcFileRef *a0);
 s64 appResrcReadEndPak(s64 *a1);
 s64 appPakRequestTakeHandle(appResrcMeshSlot *a0);
 s64 appPakRequestGetData(appResrcFileData *a0, char *a1);

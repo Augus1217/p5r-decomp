@@ -25,7 +25,7 @@ void gfdExtensionRelease(gfdExtension *pExtension)
         gfdExtension_tag_8_t *tail = pExtension->tail;
         while (tail)
         {
-            gfdExtension_tag_8_t *pNext = (gfdExtension_tag_8_t *)tail->pNext;
+            gfdExtension_tag_8_t *pNext = tail->pNext;
             gfdExtensionFuncTable[4 * tail->typeId](tail);
             tail = pNext;
         }
@@ -61,7 +61,7 @@ s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension)
     tail = pExtension->tail;
     while (tail)
     {
-        tail = (gfdExtension_tag_8_t *)tail->pNext;
+        tail = tail->pNext;
         count++;
     }
     total = gfdStreamWriteUInt32(pStream, count);
@@ -70,7 +70,7 @@ s32 gfdExtensionStreamWrite(gfdStream *pStream, gfdExtension *pExtension)
     {
         total += gfdStreamWriteUInt32(pStream, node->typeId);
         total += ((s64 (*)(gfdStream *, gfdExtension_tag_8_t *))gfdExtensionFuncTable[4 * node->typeId + 3])(pStream, node);
-        node = (gfdExtension_tag_8_t *)node->pNext;
+        node = node->pNext;
     }
     return total;
 }
@@ -86,10 +86,10 @@ extern void (*gfdExtensionFuncTable[])(void *);
 void gfdExtensionDestroy(gfdExtensionHead *a1)
 {
     gfdExtension_tag_8_t *pCallback;
-    pCallback = (gfdExtension_tag_8_t *)a1->pCallback;
+    pCallback = a1->pCallback;
     while (pCallback)
     {
-        gfdExtension_tag_8_t *pNext = (gfdExtension_tag_8_t *)pCallback->pNext;
+        gfdExtension_tag_8_t *pNext = pCallback->pNext;
         gfdExtensionFuncTable[4 * pCallback->typeId](pCallback);
         pCallback = pNext;
     }

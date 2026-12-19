@@ -19,7 +19,7 @@ s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *a0)
 
 void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *a1)
 {
-    sub_677A50_ret_t *state = btlResultGetLvUpState((gfdTask *)a1->pTask);
+    sub_677A50_ret_t *state = btlResultGetLvUpState(a1->pTask);
     j_cmpDrawResetStateCurrentPrio((s64)state);
 }
 

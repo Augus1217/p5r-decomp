@@ -10,7 +10,7 @@ void gfdEPLTexturePrepare(gfdEPLTexture *pEPT)
 {
     gfdEPLTexture_tag_10_t_18_t *pTexInfo = pEPT->asset->pTexInfo;
     u32 width = gfdDeviceRenderGetTextureWidth((gfdDeviceRenderTextureInfo *)pTexInfo->pDesc);
-    u32 height = gfdDeviceRenderGetTextureHeight((gfdDeviceRenderTextureDesc *)pTexInfo->pDesc);
+    u32 height = gfdDeviceRenderGetTextureHeight(pTexInfo->pDesc);
     u32 intervalW = pEPT->header.intervalW;
     u32 intervalH = pEPT->header.intervalH;
     f32 pitchW = (f32)intervalW / (f32)width;

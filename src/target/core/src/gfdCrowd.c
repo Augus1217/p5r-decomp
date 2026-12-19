@@ -11,7 +11,7 @@
 INCLUDE_ASM(gfdCrowdObjectCreate);
 #ifdef NON_MATCHING
 // 23/29 words differ
-s64 gfdCrowdObjectRelease(gfdDelayedFree *a0)
+void gfdCrowdObjectRelease(gfdDelayedFree *a0)
 {
     s32 delayFrame = gfdDelayedProcGetDelayFrame();
 
@@ -23,14 +23,14 @@ s64 gfdCrowdObjectRelease(gfdDelayedFree *a0)
     {
         if (a0->pResBuffer != 0)
         {
-            gfdResourcesFree((gfdResBuffer *)a0->pResBuffer);
+            gfdResourcesFree(a0->pResBuffer);
         }
         if (a0->pResBufferTail != 0)
         {
-            gfdResourcesFree((gfdResBuffer *)a0->pResBufferTail);
+            gfdResourcesFree(a0->pResBufferTail);
         }
-        gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)a0->pVertexBuffer);
-        gfdTextureRelease((gfdTexture *)a0->pTexture);
+        gfdDeviceRenderReleaseVertexBuffer(a0->pVertexBuffer);
+        gfdTextureRelease(a0->pTexture);
         gfdMemFree(a0);
     }
 }
@@ -53,13 +53,13 @@ void gfdCrowdObjectFree(gfdCrowdObjectRef *obj)
 {
     if (obj->pResBuf != 0)
     {
-        gfdResourcesFree((gfdResBuffer *)obj->pResBuf);
+        gfdResourcesFree(obj->pResBuf);
     }
     if (obj->pResBufAlt != 0)
     {
-        gfdResourcesFree((gfdResBuffer *)obj->pResBufAlt);
+        gfdResourcesFree(obj->pResBufAlt);
     }
-    gfdDeviceRenderReleaseVertexBuffer((gfdDeviceRenderVertexBuffer *)obj->pVertexBuf);
-    gfdTextureRelease((gfdTexture *)obj->pTexture);
+    gfdDeviceRenderReleaseVertexBuffer(obj->pVertexBuf);
+    gfdTextureRelease(obj->pTexture);
     gfdMemFree(obj);
 }

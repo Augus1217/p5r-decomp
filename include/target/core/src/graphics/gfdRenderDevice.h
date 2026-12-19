@@ -132,8 +132,8 @@ public:
     virtual s64 SubmitPreview(s64 a0, s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, u32 a6, s64 a7, s64 a8, s64 a9, s64 a10);
     virtual s64 GetPreviewCurrent();
     virtual s64 SetPreviewFocus(s64 a0, s64 a1, s64 a2);
-    virtual s64 GetPreviewRef();
-    virtual s64 GetPreviewContext();
+    virtual gfdRenderDevice *GetPreviewRef();
+    virtual gfdRenderDevice *GetPreviewContext();
 };
 SIZE_ASSERT(gfdRenderDevice, 24);
 OFFSET_ASSERT(gfdRenderDevice, m_unk8, 8);

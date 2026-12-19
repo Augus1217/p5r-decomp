@@ -47,11 +47,33 @@ OFFSET_ASSERT(evtParamOutputMixed_t, pData, 56);
 typedef struct evtSoundArg_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pParam; ///< 0x38
+    evtSoundParam *pParam; ///< 0x38
 } evtSoundArg;
 SIZE_ASSERT(evtSoundArg, 64);
 OFFSET_ASSERT(evtSoundArg, unk0, 0);
 OFFSET_ASSERT(evtSoundArg, pParam, 56);
+
+/// Size 0x20.
+typedef struct evtSoundParam_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 kind; ///< 0x4
+    s32 mode; ///< 0x8
+    s32 index; ///< 0xC
+    s32 volume; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+    s32 fadeTime; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} evtSoundParam;
+SIZE_ASSERT(evtSoundParam, 32);
+OFFSET_ASSERT(evtSoundParam, unk0, 0);
+OFFSET_ASSERT(evtSoundParam, kind, 4);
+OFFSET_ASSERT(evtSoundParam, mode, 8);
+OFFSET_ASSERT(evtSoundParam, index, 12);
+OFFSET_ASSERT(evtSoundParam, volume, 16);
+OFFSET_ASSERT(evtSoundParam, unk14, 20);
+OFFSET_ASSERT(evtSoundParam, fadeTime, 24);
+OFFSET_ASSERT(evtSoundParam, unk1c, 28);
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,7 +82,7 @@ void evtFileParamInput_SOUND(evtFileCommandData_s *a_pCommandData, void *a_pComm
 void evtFileParamOutput_SOUND(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
 s64 evtCommandUpdateSound(evtCommandArgSound *a0);
 void evtStateReset(s64 a0, evtCmdWork *a1);
-s64 evtParamInputMixed(evtCmdWork *a0, void *a1, s64 a2);
+void evtParamInputMixed(evtCmdWork *a0, void *a1, u8 a2);
 void evtParamOutputMixed(void *a0, evtParamOutputMixed_t *a1, u8 a2);
 #ifdef __cplusplus
 }

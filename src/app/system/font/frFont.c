@@ -1,8 +1,5 @@
 #include "include_asm.h"
 #include "app/system/font/frFont.h"
-#include "app/community/cmmCommunity.h"
-#include "app/system/font/fclBankManager.h"
-#include "app/system/itfSelect.h"
 
 INCLUDE_ASM(frFontSetTagColor);
 INCLUDE_ASM(frFontNoop);

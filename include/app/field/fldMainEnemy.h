@@ -32,7 +32,7 @@ typedef struct fldEmyBaseOwner_tag
 {
     u8 unk0[1592]; ///< 0x0
     fldFSM_t fsm; ///< 0x638
-    s64 pTask; ///< 0x668
+    fldEmyBaseTask *pTask; ///< 0x668
 } fldEmyBaseOwner;
 SIZE_ASSERT(fldEmyBaseOwner, 1648);
 OFFSET_ASSERT(fldEmyBaseOwner, unk0, 0);
@@ -152,9 +152,9 @@ bool fldEmyAltCheckSearchFsmState(void *a1);
 #endif
 s64 fldMainNoop(void);
 #ifdef __cplusplus
-s64 fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char a2);
+void fldEnemyTaskReleaseWithFlag(fldEmyBaseStateUnit *a1, char a2);
 #else
-s64 fldEnemyTaskReleaseWithFlag(void *a1, char a2);
+void fldEnemyTaskReleaseWithFlag(void *a1, char a2);
 #endif
 void fldMainSetVectors(fldMainSetVectorsTask *a0, u32 *a1, u32 *a2);
 s64 fldMainCheckWaitEnd(fldMainCheckWaitTask *a0);

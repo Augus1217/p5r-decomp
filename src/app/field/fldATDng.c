@@ -4,9 +4,9 @@
 INCLUDE_ASM(fldATDngCheckAreaChangePartsNo);
 #ifdef NON_MATCHING
 // 2/4 words differ
-s64 fldLocalCheckKind204(s64 kind)
+bool fldLocalCheckKind204(u16 kind)
 {
-    return (u16)kind == 204;
+    return kind == 204;
 }
 #else
 INCLUDE_ASM(fldLocalCheckKind204);
@@ -14,9 +14,9 @@ INCLUDE_ASM(fldLocalCheckKind204);
 
 #ifdef NON_MATCHING
 // 2/4 words differ
-s32 fldLocalCheckKind160(s64 kind)
+s32 fldLocalCheckKind160(u16 kind)
 {
-    return ((u16)kind & 0xFFFE) == 160;
+    return (kind & 0xFFFE) == 160;
 }
 #else
 INCLUDE_ASM(fldLocalCheckKind160);

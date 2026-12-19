@@ -80,7 +80,7 @@ OFFSET_ASSERT(gameDeviceBuffer, unitNum, 44);
 extern "C" {
 #endif
 s64 fldOptionInitDefaults(fldOptionDefaults *a0);
-s64 fldOptionInitLanguage(fldOptionLanguage *a0);
+void fldOptionInitLanguage(fldOptionLanguage *options);
 void fldOptionSwapEndian(gameDeviceBuffer *a0);
 s64 fldOptionReset(void);
 void fldOptionSetDefaultFlags(void);

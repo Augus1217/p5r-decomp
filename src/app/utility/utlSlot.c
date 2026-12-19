@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "app/utility/utlSlot.h"
-#include "target/core/src/kernel/gfdMemory.h"
 
 INCLUDE_ASM(utlSlotWorkCreate);
 INCLUDE_ASM(utlFreeBuffers);

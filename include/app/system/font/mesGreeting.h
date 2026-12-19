@@ -10,7 +10,7 @@ void mesGreetingProcessStart(void);
 void *mesGreetingMessageCalc(gfdTask *id, f32 deltaTime);
 s32 mesGreetingCheck(void);
 void mesGreetingNop(void);
-void mesGreetingSetAssistValue(s64 a0);
+void mesGreetingSetAssistValue(void *pData);
 s64 mesRequestMessageGreeting(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6);
 s64 mesSetPosLastMessageGreeting(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5, s64 a6, s64 a7);
 s32 mesChkStateMessageGreeting(void);

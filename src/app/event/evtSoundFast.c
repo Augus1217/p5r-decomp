@@ -53,7 +53,7 @@ INCLUDE_ASM(evtSoundGetEplFlag);
 INCLUDE_ASM(fldScriptSetSkipFastProc);
 #ifdef NON_MATCHING
 // 15/20 words differ
-s32 fldScriptCheckFastProcEnable(void)
+bool fldScriptCheckFastProcEnable(void)
 {
     if (datGetFlag(153) & 1)
     {

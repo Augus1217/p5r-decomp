@@ -156,18 +156,17 @@ void gfdRGBAFloatToRGBA(gfdRGBAFloat *pRGBAFloat, gfdRGBA *pRGBA)
 
 void gfdRGBToRGBFloat(gfdMiscCopyDst *rgb, gfdMiscCopySrc *rgbFloat)
 {
-    rgbFloat->colorR = (f32)(u8)rgb->colorR / 255.0f;
+    rgbFloat->colorR = (f32)rgb->colorR / 255.0f;
     rgbFloat->colorG = (f32)rgb->colorG / 255.0f;
     rgbFloat->colorB = (f32)rgb->colorB / 255.0f;
 }
 
-s64 gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1)
+void gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1)
 {
     a1->r = (f32)a0->colorR / 255.0f;
     a1->g = (f32)a0->colorG / 255.0f;
     a1->b = (f32)a0->colorB / 255.0f;
     a1->a = (f32)a0->colorA / 255.0f;
-    return (s64)a0;
 }
 
 void gfdUInt32ToRGBA(u32 rgba, gfdRGBA *pRGBA)

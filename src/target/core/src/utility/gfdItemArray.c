@@ -27,7 +27,7 @@ gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructo
 INCLUDE_ASM(gfdItemArrayRelease);
 #ifdef NON_MATCHING
 // 21/35 words differ
-s64 gfdItemArrayClear(gfdItemArray *a0)
+void gfdItemArrayClear(gfdItemArray *a0)
 {
     void (*destructor)(void *) = (void (*)(void *))a0->destructor;
     s32 count = a0->count;
@@ -183,7 +183,7 @@ INCLUDE_ASM(gfdItemArraySetCount);
 
 #ifdef NON_MATCHING
 // 33/39 words differ
-s64 gfdItemArrayRemove(gfdItemArray *a0, s32 a1)
+bool gfdItemArrayRemove(gfdItemArray *a0, s32 a1)
 {
     s32 count;
     u8 *items;

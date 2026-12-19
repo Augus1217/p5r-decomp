@@ -23,7 +23,8 @@ INCLUDE_ASM(checkBattle);
 // 2/7 words differ
 s64 btlSequenceShutdown(void)
 {
-    return gfdTaskKill(gfdTaskFindByName("battle"));
+    gfdTaskKill(gfdTaskFindByName("battle"));
+    return 0;
 }
 
 #else

@@ -937,7 +937,7 @@ struct gfdTask_tag_48_t
     gfdTask_tag_48_t_10_t *pRes; ///< 0x10
     gfdTask_tag_48_t_18_t *pNode; ///< 0x18
     gfdTask_tag_48_t_20_t *pMesh; ///< 0x20
-    gfdTask_tag_48_t_28_t *pTexture; ///< 0x28
+    gfdTask *pTexture; ///< 0x28
     gfdTask_tag_48_t_30_t *pList; ///< 0x30
     gfdTask_tag_48_t_38_t *pAnim; ///< 0x38
     gfdTask_tag_48_t_40_t *pSprite; ///< 0x40
@@ -1493,9 +1493,9 @@ struct gfdTask_tag_48_t
     f32 blendToVal; ///< 0xF0C
     gfdNode *pTexNodes[5]; ///< 0xF10
     s64 texColor; ///< 0xF38
-    s64 texMask; ///< 0xF40
+    gfdNode *texMask; ///< 0xF40
     s64 texBack; ///< 0xF48
-    s64 acceTween; ///< 0xF50
+    gfdNode *acceTween; ///< 0xF50
     s64 blendVal; ///< 0xF58
     s64 rateTimer; ///< 0xF60
     s64 rateRange; ///< 0xF68
@@ -4611,70 +4611,6 @@ struct gfdTask_tag_48_t_258_t
 SIZE_ASSERT(gfdTask_tag_48_t_258_t, 24);
 OFFSET_ASSERT(gfdTask_tag_48_t_258_t, unk0, 0);
 OFFSET_ASSERT(gfdTask_tag_48_t_258_t, unk10, 16);
-
-/// Size 0x58.
-struct gfdTask_tag_48_t_28_t
-{
-    s16 key; ///< 0x0
-    u8 subId; ///< 0x2
-    u8 subType; ///< 0x3
-    u8 unk4[4]; ///< 0x4
-    s32 state; ///< 0x8
-    u8 unkc[4]; ///< 0xC
-    u8 slotState; ///< 0x10
-    u8 unk11[1]; ///< 0x11
-    u8 refId; ///< 0x12
-    u8 refType; ///< 0x13
-    s32 rollOutcome; ///< 0x14
-    s16 slotNum; ///< 0x18
-    s16 personaSlots[3]; ///< 0x1A
-    s64 persona; ///< 0x20
-    s32 onceFlag; ///< 0x28
-    s16 skillInfo[14]; ///< 0x2C
-    s64 emptyFlags; ///< 0x48
-    gfdTask_tag_48_t_28_t_50_t *pSlot; ///< 0x50
-};
-SIZE_ASSERT(gfdTask_tag_48_t_28_t, 88);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, key, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, subId, 2);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, subType, 3);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, unk4, 4);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, state, 8);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, unkc, 12);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, slotState, 16);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, unk11, 17);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, refId, 18);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, refType, 19);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, rollOutcome, 20);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, slotNum, 24);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, personaSlots, 26);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, persona, 32);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, onceFlag, 40);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, skillInfo, 44);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, emptyFlags, 72);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t, pSlot, 80);
-
-/// Size 0x18.
-struct gfdTask_tag_48_t_28_t_50_t
-{
-    gfdTask_tag_48_t_28_t_50_t_0_t *unk0; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    s64 unk10; ///< 0x10
-};
-SIZE_ASSERT(gfdTask_tag_48_t_28_t_50_t, 24);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t_50_t, unk0, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t_50_t, unk8, 8);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t_50_t, unk10, 16);
-
-/// Size 0x18.
-struct gfdTask_tag_48_t_28_t_50_t_0_t
-{
-    u8 unk0[16]; ///< 0x0
-    s64 unk10; ///< 0x10
-};
-SIZE_ASSERT(gfdTask_tag_48_t_28_t_50_t_0_t, 24);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t_50_t_0_t, unk0, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_28_t_50_t_0_t, unk10, 16);
 
 /// Size 0x7850.
 struct gfdTask_tag_48_t_2A0_t

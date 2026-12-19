@@ -7,7 +7,7 @@ INCLUDE_ASM(_ZN20appSaveSoundAppSized7GetSizeEv);
 
 bool appSaveSoundAppSized::Store()
 {
-    u8 *buf = (u8 *)m_pBuffer;
+    u8 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;
@@ -28,7 +28,7 @@ bool appSaveSoundAppSized::Store()
 
 bool appSaveSoundAppSized::Load()
 {
-    u8 *buf = (u8 *)m_pBuffer;
+    u8 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;

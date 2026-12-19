@@ -10,7 +10,7 @@ typedef struct btlArgBindList_tag
     u8 unk8[12]; ///< 0x8
     s32 bindId; ///< 0x14
     u8 unk18[40]; ///< 0x18
-    s64 pBind; ///< 0x40
+    void *pBind; ///< 0x40
 } btlArgBindList;
 SIZE_ASSERT(btlArgBindList, 72);
 OFFSET_ASSERT(btlArgBindList, pVtbl, 0);
@@ -123,7 +123,7 @@ OFFSET_ASSERT(btlBattleSubItem, pSub, 8);
 typedef struct btlCtrlTopInput_tag
 {
     u8 unk0[232]; ///< 0x0
-    s64 pInputHandle; ///< 0xE8
+    fldInputHandle *pInputHandle; ///< 0xE8
 } btlCtrlTopInput;
 SIZE_ASSERT(btlCtrlTopInput, 240);
 OFFSET_ASSERT(btlCtrlTopInput, unk0, 0);
@@ -903,19 +903,19 @@ s64 *btlSpriteSlotFlush(btlSpriteSlotFlushArg *self, s32 slot, s64 *sprite);
 void btlInputSlotEnable(btlGuiGunSelectCursorShow *a0, s32 a1);
 void btlInputSlotDisable(btlGuiGunSelectCursorHide *a0, s32 a1);
 void btlCtrlTopBind(btlCtrlTop *self);
-s64 btlCtrlTopInputEnable(btlCtrlTopInput *a0);
-s64 btlCtrlTopInputDisable(btlCtrlTopInputs *a0);
+void btlCtrlTopInputEnable(btlCtrlTopInput *self);
+void btlCtrlTopInputDisable(btlCtrlTopInputs *self);
 s64 btlRushBind(btlRush *self);
 s64 btlRushInputEnable(btlRushInput *a0);
 s64 btlRushInputDisable(btlRushInputRef *a0);
 s64 btlStructBindGuardInputs(btlInputCtrl *a0);
 u32 *btlStructInitSelect(btlInputCtrl *a0, s32 a1, s32 a2, f32 *a3);
 s32 btlArgTestButtonState(btlItfMesState *a0, s32 a1);
-void btlArgSetListValue(btlArgBindList *a0, s64 a1);
+void btlArgSetListValue(btlArgBindList *list, s32 value);
 u32 *btlStructRebuildBindings(btlInputCtrl *a0);
 u32 *btlOrderBindSwitch(btlGuiAuthenticCommandListInsert *a0, s32 a1);
 f32 *btlArgGetSpriteRect(btlSpriteSlotRectArg *a0, s32 index, s64 *sprite);
-s64 btlArgClearHandle(btlSpriteSlotHandleArg *a0, s32 a1);
+void btlArgClearHandle(btlSpriteSlotHandleArg *args, s32 index);
 u32 *btlStructBindKeyRange(btlInputCtrl *a0, s32 a1, s32 a2);
 s64 btlStructBindFullScreen(btlInputCtrl *a0);
 s64 btlInputBindTable(btlInputCtrl *self, s64 count);

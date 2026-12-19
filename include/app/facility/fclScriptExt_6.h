@@ -29,7 +29,7 @@ extern "C" {
 #endif
 s64 fclScript_SET_REPUTATION(void);
 s64 fclScript_GET_REPUTATION(void);
-s64 fclScript_ADD_REPUTATION(void);
+s32 fclScript_ADD_REPUTATION(void);
 s64 fclScript_ADD_REPUTATION_NO_WAIT(void);
 s64 fclScript_ADD_REPUTATION_FORCE_END(void);
 f32 ktaiMenuDrawPanel(s64 a0, ktaiMenuPanelDraw *a1);

@@ -1205,7 +1205,11 @@ gfdTask *fldPanelSafetyRoomSetBossId(gfdTask *task, u32 bossId);
 void fldPanelSafetyRoomNoop(void);
 s32 fldPanelSafetyRoomIsActive(void);
 void fldPanelSafetyRoomPlayAnim(gfdTask *task, u32 animId);
-s64 fldPanelSafetyRoomGetData(void);
+#ifdef __cplusplus
+fldPanelSafetyRoomPanel *fldPanelSafetyRoomGetData(void);
+#else
+void *fldPanelSafetyRoomGetData(void);
+#endif
 void fldPanelSafetyRoomIconPlace(fldPanelSafetyRoomButtonWork *a0, f32 a1, f32 a2);
 u32 *fldPanelSafetyRoomItemUpdate(fldPanelSafetyRoomButtonWork *a0, u32 a1, char a2, long double a3, f32 a4);
 s64 fldPanelSafetyRoomSelectUpdate(fldPanelSafetyRoomButtonWork *a0, char a1, f32 a2, long double a3);

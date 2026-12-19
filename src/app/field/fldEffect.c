@@ -18,7 +18,7 @@ void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode)
 }
 
 INCLUDE_ASM(fldEPLSetOffset);
-s64 fldEPLGetWork(fldEPLTaskHandle *a0)
+void *fldEPLGetWork(fldEPLTaskHandle *a0)
 {
     return a0->pData + 64;
 }

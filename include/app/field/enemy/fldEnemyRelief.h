@@ -28,7 +28,7 @@ bool fldEmyOtherCheckSearchFsmState(fldEmyBaseStateUnit *a1);
 #else
 bool fldEmyOtherCheckSearchFsmState(void *a1);
 #endif
-s64 fldEnemyReliefCheckEncountHit(fldUnit_t *a1);
+bool fldEnemyReliefCheckEncountHit(fldUnit_t *pUnit);
 #ifdef __cplusplus
 }
 #endif

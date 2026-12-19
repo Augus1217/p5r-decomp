@@ -9,7 +9,7 @@ INCLUDE_ASM(evtCommandRequest_SCNSHOT_CAPTURE);
 INCLUDE_ASM(evtCommandUpdate_SCNSHOT_CAPTURE);
 void evtCaptureDestroy(evtMoverTaskContext *a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pWork;
+    utlMoverWork_s **ppMover = a0->pWork;
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
     evtMoverReleaseTexture((evtSceneWork *)a0->pFadeObj);
@@ -17,7 +17,7 @@ void evtCaptureDestroy(evtMoverTaskContext *a0)
 
 void evtHandleClear(s64 a0, evtHandleClear_t *a1)
 {
-    gfdDevMemSetZero((void *)a1->pHandle, 8);
+    gfdDevMemSetZero(a1->pHandle, 8);
 }
 
 INCLUDE_ASM(evtHandleParamInput);

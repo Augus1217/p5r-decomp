@@ -7,7 +7,7 @@ INCLUDE_ASM(_ZN19appSaveDataCalendar7GetSizeEv);
 
 bool appSaveDataCalendar::Store()
 {
-    void *buf = (void *)m_pBuffer;
+    void *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_SlotId;
@@ -28,7 +28,7 @@ bool appSaveDataCalendar::Store()
 
 bool appSaveDataCalendar::Load()
 {
-    void *buf = (void *)m_pBuffer;
+    void *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_SlotId;
@@ -49,7 +49,7 @@ bool appSaveDataCalendar::Load()
 
 #ifdef NON_MATCHING
 // 1/14 words differ
-s64 appSaveDataCalendar::Process()
+bool appSaveDataCalendar::Process()
 {
     datGlobalCalendarBlob *blob = (datGlobalCalendarBlob *)m_pBuffer;
     if (blob == nullptr)

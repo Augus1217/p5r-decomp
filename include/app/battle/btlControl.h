@@ -553,18 +553,6 @@ OFFSET_ASSERT(btlControlRoutePathRequestListData, listHead, 8);
 OFFSET_ASSERT(btlControlRoutePathRequestListData, unk10, 16);
 OFFSET_ASSERT(btlControlRoutePathRequestListData, unk18, 24);
 
-/// Size 0x90.
-typedef struct btlControlRoutePathStep_tag
-{
-    u8 unk0[128]; ///< 0x0
-    s64 pRouteMethod; ///< 0x80
-    s64 nRouteMethodArg; ///< 0x88
-} btlControlRoutePathStep;
-SIZE_ASSERT(btlControlRoutePathStep, 144);
-OFFSET_ASSERT(btlControlRoutePathStep, unk0, 0);
-OFFSET_ASSERT(btlControlRoutePathStep, pRouteMethod, 128);
-OFFSET_ASSERT(btlControlRoutePathStep, nRouteMethodArg, 136);
-
 /// Size 0x518.
 typedef struct btlControlRoutePathTimer_tag
 {
@@ -638,7 +626,7 @@ extern "C" {
 s64 btlControlRoutePathListMove(gfw::SmartPointer<> *a0, gfw::SmartPointer<> *a1);
 s64 btlControlSelectRoutePath(btlControlRoutePathData *a0, s64 a1, btlControlUnitState *a2);
 s64 btlControlUpdateRoutePathDirection(btlControlRoutePathPos *a0, f32 a1, s64 a2, btlControlUnitFlags *a3);
-s64 btlControlStopRoutePath(btlControlRoutePathStep *a0);
+s32 btlControlStopRoutePath(btl::control::RoutePath *pPath);
 s64 btlControlWaitRoutePathTime(btlControlRoutePathTimer *a0, f32 a1);
 s64 btlControlMoveRoutePathActor(btlControlRoutePathActor *a0, btlControlRoutePathHandle *a1, btl::Unit *a2, f32 a3);
 s32 btlControlUpdateRouteCutscene(u64 a0, btlControlRoutePathContext *a1, btl::Unit *a2);

@@ -5,22 +5,22 @@
 
 s64 btl::event::CutsceneCmd_BCDPlay_random::AfterRun(btl::event::CutsceneCmdPackage *a0)
 {
-    btl::event::CutsceneCmd_Base *target = reinterpret_cast<btl::event::CutsceneCmd_Base *>(m_pGrayscaleTarget);
+    btl::event::CutsceneCmd_Base *target = m_pGrayscaleTarget;
     if (!target)
         return 0;
     s64 result = target->AfterRun(a0);
-    reinterpret_cast<btl::event::CutsceneCmd_Base *>(m_pGrayscaleTarget)->m_flg |= 2;
-    reinterpret_cast<f32 &>(m_Elapsed) = m_fLife;
+    m_pGrayscaleTarget->m_flg |= 2;
+    m_Elapsed = m_fLife;
     return result;
 }
 
 void btl::event::CutsceneCmd_BCDPlay_random::Reset(btl::event::CutsceneCmdPackage *a0)
 {
-    btl::event::CutsceneCmd_Base *target = reinterpret_cast<btl::event::CutsceneCmd_Base *>(m_pGrayscaleTarget);
+    btl::event::CutsceneCmd_Base *target = m_pGrayscaleTarget;
     if (target)
     {
         target->Reset(a0);
-        reinterpret_cast<btl::event::CutsceneCmd_Base *>(m_pGrayscaleTarget)->m_flg &= ~4;
+        m_pGrayscaleTarget->m_flg &= ~4;
     }
 }
 

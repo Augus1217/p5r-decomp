@@ -26,6 +26,6 @@ INCLUDE_ASM(swordtrackMainGetTableValue);
 INCLUDE_ASM(ListDestructor);
 sprState *sprStateInit(sprState *a0)
 {
-    *(s32 *)a0->pState = 7;
+    *a0->pState = 7;
     return a0;
 }

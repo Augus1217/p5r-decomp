@@ -7,7 +7,7 @@
 typedef struct gfdResBuffer_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pAllocator; ///< 0x18
+    gfdResourcesAllocator *pAllocator; ///< 0x18
 } gfdResBuffer;
 SIZE_ASSERT(gfdResBuffer, 32);
 OFFSET_ASSERT(gfdResBuffer, unk0, 0);
@@ -26,7 +26,7 @@ typedef struct gfdResourcesAllocator_tag
 {
     u32 mutex; ///< 0x0
     u8 unk4[12]; ///< 0x4
-    s64 pTlsfHead; ///< 0x10
+    gfdResourcesPool *pTlsfHead; ///< 0x10
 } gfdResourcesAllocator;
 SIZE_ASSERT(gfdResourcesAllocator, 24);
 OFFSET_ASSERT(gfdResourcesAllocator, mutex, 0);

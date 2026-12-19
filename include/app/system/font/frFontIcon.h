@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 frFontIconGetItemIconIndex(s64 item, s64 flags);
+s32 frFontIconGetItemIconIndex(s32 itemId, s32 flags);
 char frFontIconCheckItemEquip(s32 a_ItemID);
 s32 frFontIconGetSkillIconIndex(s32 a_SkillID);
 s32 frFontIconGetIndex(u16 a_Code);

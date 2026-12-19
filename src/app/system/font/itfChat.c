@@ -35,11 +35,11 @@ void itfChatEffectSetState(itfChatEffectStateView *a0, char a1)
     a0->mode = a1;
 }
 
-void itfChatSetEffectType(itfChatItemState *a0, char a1)
+void itfChatSetEffectType(itfChatItemState *a0, s8 a1)
 {
     f32 alpha = 0.0f;
 
-    if ((u32)((s8)a1 - 1) < 2) {
+    if ((u32)(a1 - 1) < 2) {
         alpha = 1.0f;
     }
     a0->mode = a1;

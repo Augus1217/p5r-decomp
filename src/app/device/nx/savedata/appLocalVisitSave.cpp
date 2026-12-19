@@ -60,15 +60,15 @@ INCLUDE_ASM(_ZN15gameDeviceCache7GetSizeEv);
 
 bool gameDeviceCache::Validate()
 {
-    s64 data = m_pBuffer;
+    u8 *data = (u8 *)m_pBuffer;
     bool result = false;
-    if (data != 0)
+    if (data != nullptr)
     {
         u32 count = m_Size;
         if (count != 0)
         {
-            s64 end = btlSaveDataExport(45, count, data);
-            if (end != 0)
+            u8 *end = btlSaveDataExport(45, count, data);
+            if (end != nullptr)
             {
                 if ((u64)(end - data) <= (u64)GetSize())
                     return true;
@@ -80,15 +80,15 @@ bool gameDeviceCache::Validate()
 
 bool gameDeviceCache::ValidateAlt()
 {
-    s64 data = m_pBuffer;
+    u8 *data = (u8 *)m_pBuffer;
     bool result = false;
-    if (data != 0)
+    if (data != nullptr)
     {
         u32 count = m_Size;
         if (count != 0)
         {
-            s64 end = btlSaveDataImport(45, count, data);
-            if (end != 0)
+            u8 *end = btlSaveDataImport(45, count, data);
+            if (end != nullptr)
             {
                 if ((u64)(end - data) <= (u64)GetSize())
                     return true;

@@ -35,7 +35,8 @@ typedef struct btlEnvParam_tag
     u8 isEnabled; ///< 0x2F8
     u8 unk2f9[23]; ///< 0x2F9
     s32 curValue; ///< 0x310
-    u8 unk314[2076]; ///< 0x314
+    u8 unk314[2052]; ///< 0x314
+    s32 statusSave[6]; ///< 0xB18
     s64 active; ///< 0xB30
     s64 timer; ///< 0xB38
     s32 curVal; ///< 0xB40
@@ -82,6 +83,7 @@ OFFSET_ASSERT(btlEnvParam, isEnabled, 760);
 OFFSET_ASSERT(btlEnvParam, unk2f9, 761);
 OFFSET_ASSERT(btlEnvParam, curValue, 784);
 OFFSET_ASSERT(btlEnvParam, unk314, 788);
+OFFSET_ASSERT(btlEnvParam, statusSave, 2840);
 OFFSET_ASSERT(btlEnvParam, active, 2864);
 OFFSET_ASSERT(btlEnvParam, timer, 2872);
 OFFSET_ASSERT(btlEnvParam, curVal, 2880);
@@ -201,5 +203,5 @@ gfw::Effect *gfwEffectClone(gfw::Effect *a1, char a2);
 bool gfwEffectIsReady(gfw::Effect *a1);
 s64 btlResrcUnitCreate(u32 a1, s16 a2, u8 a3);
 void btlBattleStatusSet(btlEnvParam *a0, btlEnvParamValue *a1);
-void btlBattleStatusSave(u32 *a0, btlEnvParamValue *a1);
+void btlBattleStatusSave(btlEnvParam *pParam, btlEnvParamValue *pOut);
 }

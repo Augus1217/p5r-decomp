@@ -17,7 +17,7 @@ void cldSchedulerSetCalenderNotCall(void);
 void cldSchedulerKillProcess(void);
 s16 cldSchedulerUpdateDay(void);
 s64 sceneChangeProc(gfdTask *id, f32 deltaTime);
-s64 cldBitIsSet(s64 a1);
+u32 cldBitIsSet(u32 value);
 #ifdef __cplusplus
 }
 #endif

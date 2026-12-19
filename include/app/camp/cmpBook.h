@@ -399,7 +399,7 @@ OFFSET_ASSERT(cmpSelectWork, pRefCounted, 16);
 typedef struct cmpStatusMenuAllocEntry_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pFunc; ///< 0x18
+    void *pFunc; ///< 0x18
 } cmpStatusMenuAllocEntry;
 SIZE_ASSERT(cmpStatusMenuAllocEntry, 32);
 OFFSET_ASSERT(cmpStatusMenuAllocEntry, unk0, 0);
@@ -418,16 +418,16 @@ typedef struct cmpStatusMenuObject_tag
 {
     s64 pVtable; ///< 0x0
     cmpStatusMenuAllocator *pAllocator; ///< 0x8
-    s64 pRefCounted; ///< 0x10
+    utlRefCounted2 *pRefCounted; ///< 0x10
     u8 unk18[336]; ///< 0x18
-    s64 pRefTop; ///< 0x168
-    s64 pRefNext; ///< 0x170
-    void *pRefData; ///< 0x178
-    s64 pRefAux; ///< 0x180
-    s64 pRefLink; ///< 0x188
-    s64 pRefHead; ///< 0x190
-    s64 pRefTail; ///< 0x198
-    s64 pRefExtra; ///< 0x1A0
+    utlRefCounted2 *pRefTop; ///< 0x168
+    utlRefCounted2 *pRefNext; ///< 0x170
+    utlRefCounted2 *pRefData; ///< 0x178
+    utlRefCounted2 *pRefAux; ///< 0x180
+    utlRefCounted2 *pRefLink; ///< 0x188
+    utlRefCounted2 *pRefHead; ///< 0x190
+    utlRefCounted2 *pRefTail; ///< 0x198
+    utlRefCounted2 *pRefExtra; ///< 0x1A0
     s32 slotIndex; ///< 0x1A8
     u8 pad_1ac[4]; ///< 0x1AC
 } cmpStatusMenuObject;

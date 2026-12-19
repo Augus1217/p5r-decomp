@@ -128,11 +128,11 @@ extern "C" {
 #endif
 void evtFileParamInput_MODEL_ATTACH(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_ATTACH(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
-s64 evtFileAttachAsset(evtModelCommand *a0);
+s32 evtFileAttachAsset(evtModelCommand *a0);
 void evtDetachInit(s64 a0, evtDetachInitCommand *a1);
 void evtFileParamInput_MODEL_DETACH(evtFileCommandData_s *a_pCommandData, void *a_pCommandParam, u8 a_EndianType, u32 a_FileVersion);
 void evtFileParamOutput_MODEL_DETACH(void *a_pBuffer, evtFileCommandData_s *a_pCommandData, u8 a_EndianType);
-s64 evtFileDetachAsset(evtModelCommand *a0);
+s32 evtFileDetachAsset(evtModelCommand *a0);
 void evtAttachAnimInit(s64 a0, evtAttachAnimInitCommand *a1);
 #ifdef __cplusplus
 }

@@ -96,7 +96,7 @@ OFFSET_ASSERT(fldCrowdUnitPartPos, posZ, 28);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appResrcSysGetWork(void);
+char *appResrcSysGetWork(void);
 void appKeyHelpWorkInit(appKeyHelpWork_t *a0);
 void appStubNopArg(s64 a0);
 void appBoolSet(u8 *a0, char a1);

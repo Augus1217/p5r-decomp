@@ -5,7 +5,7 @@
 
 #ifdef NON_MATCHING
 // 1/13 words differ
-s64 fclScript_CALL_TEC_RANK_START(void)
+s32 fclScript_CALL_TEC_RANK_START(void)
 {
     if (scrGetScriptTimer())
     {
@@ -27,7 +27,7 @@ INCLUDE_ASM(fclScript_CALL_TEC_RANK_START);
 
 #ifdef NON_MATCHING
 // 1/14 words differ
-s64 fclScript_CALL_TEC_RANK_START_EX(void)
+s32 fclScript_CALL_TEC_RANK_START_EX(void)
 {
     if (scrGetScriptTimer())
     {

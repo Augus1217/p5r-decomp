@@ -3,14 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x8.
-struct ResrcBltObject_tag_0_t
-{
-    s64 handle; ///< 0x0
-};
-SIZE_ASSERT(ResrcBltObject_tag_0_t, 8);
-OFFSET_ASSERT(ResrcBltObject_tag_0_t, handle, 0);
-
 /// Size 0x100.
 typedef struct appPakFileInfo_tag
 {
@@ -26,7 +18,7 @@ OFFSET_ASSERT(appPakFileInfo, dataSize, 252);
 /// Size 0x18.
 typedef struct appResrcBltHold_tag
 {
-    ResrcBltObject_tag_0_t *pSystem; ///< 0x0
+    resrcBltSystemEntry *pSystem; ///< 0x0
     void *pDataObj; ///< 0x8
     s32 objCount; ///< 0x10
     u8 unk14[4]; ///< 0x14
@@ -53,6 +45,20 @@ OFFSET_ASSERT(appResrcSlot, pData, 8);
 OFFSET_ASSERT(appResrcSlot, state, 16);
 OFFSET_ASSERT(appResrcSlot, flags, 18);
 OFFSET_ASSERT(appResrcSlot, body, 20);
+
+/// Size 0x10.
+typedef struct resrcBltSystemEntry_tag
+{
+    u8 pSystem[8]; ///< 0x0
+    s16 refCount; ///< 0x8
+    s16 slotIndex; ///< 0xA
+    u8 unkc[4]; ///< 0xC
+} resrcBltSystemEntry;
+SIZE_ASSERT(resrcBltSystemEntry, 16);
+OFFSET_ASSERT(resrcBltSystemEntry, pSystem, 0);
+OFFSET_ASSERT(resrcBltSystemEntry, refCount, 8);
+OFFSET_ASSERT(resrcBltSystemEntry, slotIndex, 10);
+OFFSET_ASSERT(resrcBltSystemEntry, unkc, 12);
 
 /// Size 0xC70.
 struct sub_E20580_ret_t

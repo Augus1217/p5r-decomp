@@ -633,6 +633,18 @@ OFFSET_ASSERT(sprMainSpriteList, pEntries, 24);
 OFFSET_ASSERT(sprMainSpriteList, num, 32);
 OFFSET_ASSERT(sprMainSpriteList, unk24, 36);
 
+/// Size 0x40.
+typedef struct sprMainSpriteResource_tag
+{
+    u8 unk0[56]; ///< 0x0
+    f32 rectX; ///< 0x38
+    f32 rectY; ///< 0x3C
+} sprMainSpriteResource;
+SIZE_ASSERT(sprMainSpriteResource, 64);
+OFFSET_ASSERT(sprMainSpriteResource, unk0, 0);
+OFFSET_ASSERT(sprMainSpriteResource, rectX, 56);
+OFFSET_ASSERT(sprMainSpriteResource, rectY, 60);
+
 /// Size 0x540.
 typedef struct sprMainSpriteState_tag
 {
@@ -893,7 +905,7 @@ struct sprWork_s
     u8 unk1d0[84]; ///< 0x1D0
     s16 unk224; ///< 0x224
     u8 unk226[450]; ///< 0x226
-    s64 pCurrent; ///< 0x3E8
+    sprMainSpriteResource *pCurrent; ///< 0x3E8
     u8 unk3f0[1416]; ///< 0x3F0
     s64 unk978; ///< 0x978
     u8 unk980[180]; ///< 0x980
@@ -972,7 +984,7 @@ sprWork_s *sprCreateHandleFromData(char *a_strFileName, void *a_pFileData, u32 a
 sprWork_s *sprCreateHandleClone(sprWork_s *a_hSpriteSrc);
 bool sprMainListIsEmpty(sprMainSpriteListNode *a0);
 void sprDestroyHandle__(sprWork_s *a_hSprite);
-s64 sprMainCheckHandleReady(sprWork_s *a0);
+bool sprMainCheckHandleReady(sprWork_s *a_hSprite);
 s32 sprMainGetSpriteId(sprMainSprite *a0);
 s32 sprMainGetSpriteIdFromIndex(sprMainSpriteList *a0, s32 a1);
 s32 sprGetSpriteIndexFromID(sprSpriteList *a0, s32 a1);
@@ -1027,7 +1039,7 @@ s64 sprSetScrWidth(sprWork_s *a0, u32 a1);
 s64 sprSetScrHeight(sprWork_s *a0, u32 a1);
 char sprSetScaleRatio(sprWork_s *a_hSprite, f32 a_ScaleRatioW, f32 a_ScaleRatioH);
 s64 sprSetVertexColor(sprMainSpriteInstance *a0, u64 a1, gfdRGBA *a2);
-s32 *sprInitSprite_0(sprWork_s *a0, s64 a1);
+void sprInitSprite_0(sprWork_s *spr, s32 color);
 char sprSetRenderEnvFlag(sprWork_s *a_hSprite, char a_bRequest);
 s64 sprMainSetFlipHorizontalFlag(sprWork_s *a0, char a1);
 s64 sprSetFlipVerticalFlag(sprMainSpriteInstance *a0, char a1);

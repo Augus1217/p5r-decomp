@@ -10,8 +10,8 @@
 typedef struct gfdEPLLightAssetSlot_tag
 {
     u8 unk0[136]; ///< 0x0
-    s64 pAsset; ///< 0x88
-    s64 pNode; ///< 0x90
+    gfdEPLLight_tag_88_t *pAsset; ///< 0x88
+    gfdNode *pNode; ///< 0x90
 } gfdEPLLightAssetSlot;
 SIZE_ASSERT(gfdEPLLightAssetSlot, 152);
 OFFSET_ASSERT(gfdEPLLightAssetSlot, unk0, 0);
@@ -32,7 +32,7 @@ OFFSET_ASSERT(gfdEPLLightInstance, pParams, 160);
 typedef struct gfdEPLLightRenderContext_tag
 {
     u8 unk0[136]; ///< 0x0
-    s64 pMeshRef; ///< 0x88
+    gfdEPLLight_tag_88_t *pMeshRef; ///< 0x88
 } gfdEPLLightRenderContext;
 SIZE_ASSERT(gfdEPLLightRenderContext, 144);
 OFFSET_ASSERT(gfdEPLLightRenderContext, unk0, 0);
@@ -135,7 +135,7 @@ gfdEPLLight *gfdEPLLightCreate(u32 type, void *pParams);
 void gfdEPLLightRelease(gfdEPLLight *pLight);
 gfdEPLLight *gfdEPLLightClone(gfdEPLLight *pSrc);
 void gfdEPLLightUpdate(gfdEPLLight *pLight, long double deltaTime);
-s64 gfdEPLLightRender(s64 a1, gfdEPLLightRenderContext *a2, f64 a3);
+void gfdEPLLightRender(u32 prioGrp, gfdEPLLightRenderContext *pContext);
 void gfdEPLLightSetTransform(gfdEPLTransformRows *a0, _VmathMatrix4 *pMat);
 void gfdEPLLightSetScale(gfdEPLScaleBlock *a0, _VmathVector3 *pScl);
 void gfdEPLLightSetColor(gfdEPLLight *pLight, u32 color);

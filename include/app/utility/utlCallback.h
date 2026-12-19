@@ -97,7 +97,7 @@ OFFSET_ASSERT(utlCallbackSlotState, isActive, 24);
 /// Size 0x20.
 typedef struct utlCallbackSlot_tag
 {
-    s64 handle; ///< 0x0
+    void *handle; ///< 0x0
     s64 userData; ///< 0x8
     s64 pOwner; ///< 0x10
     u8 isUsed; ///< 0x18

@@ -23,6 +23,24 @@ SIZE_ASSERT(gfdVertexTerrainAsset, 80);
 OFFSET_ASSERT(gfdVertexTerrainAsset, base, 0);
 OFFSET_ASSERT(gfdVertexTerrainAsset, layer, 16);
 
+/// Size 0x38.
+typedef struct gfdVertexTerrainGridMesh_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 pVertexBuffer; ///< 0x10
+    s64 pBuffers; ///< 0x18
+    s32 bufferNum; ///< 0x20
+    u8 unk24[12]; ///< 0x24
+    s64 pResBuffer; ///< 0x30
+} gfdVertexTerrainGridMesh;
+SIZE_ASSERT(gfdVertexTerrainGridMesh, 56);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, unk0, 0);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, pVertexBuffer, 16);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, pBuffers, 24);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, bufferNum, 32);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, unk24, 36);
+OFFSET_ASSERT(gfdVertexTerrainGridMesh, pResBuffer, 48);
+
 /// Size 0x90.
 typedef struct gfdVertexTerrain_tag
 {
@@ -38,7 +56,7 @@ typedef struct gfdVertexTerrain_tag
     s32 stride; ///< 0x28
     s32 size; ///< 0x2C
     gfdVertexTerrainAsset asset; ///< 0x30
-    void *gridMesh; ///< 0x80
+    gfdVertexTerrainGridMesh *gridMesh; ///< 0x80
     void *material; ///< 0x88
 } gfdVertexTerrain;
 SIZE_ASSERT(gfdVertexTerrain, 144);

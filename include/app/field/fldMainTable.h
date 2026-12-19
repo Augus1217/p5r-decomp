@@ -44,7 +44,7 @@ OFFSET_ASSERT(fldMainLookupTable, count, 8);
 extern "C" {
 #endif
 fldMainLookupTable *fldMainGetLookupTable(void);
-s64 fldMainGetEncountTable(void);
+void *fldMainGetEncountTable(void);
 fldMainFlagTable *fldMainGetFlagTable(void);
 fldMainFadeTable *fldMainGetFadeTable(void);
 #ifdef __cplusplus

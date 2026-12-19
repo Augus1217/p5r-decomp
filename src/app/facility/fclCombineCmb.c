@@ -36,12 +36,12 @@ INCLUDE_ASM(_ZN14fclCmbRootDrawD0Ev);
 INCLUDE_ASM(fclCmbRootSlotNotify);
 #ifdef NON_MATCHING
 // 8/8 words differ
-s64 fclPersonaStatusChkInput(fclPersonaStatusPanel *a0, s32 a1)
+bool fclPersonaStatusChkInput(fclPersonaStatusPanel *a0, s32 a1)
 {
     if (a0->flags == 0) {
         return 0;
     }
-    return fldPersonaStatusCheckHold((fldPersonaStatusDrawState *)a0->flags, a1);
+    return fldPersonaStatusCheckHold(a0->flags, a1);
 }
 
 #else

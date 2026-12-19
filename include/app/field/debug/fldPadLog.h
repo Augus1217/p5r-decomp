@@ -27,9 +27,9 @@ s64 fldFreeWorkDataA(gfdTask *a0);
 s32 fldEmyBasePadSeqMatch(fldLightContext *a0, void *a1, s32 a2);
 void fldPadLogHistoryClear(gfdTask *id);
 #ifdef __cplusplus
-s64 fldEmyBaseAlloc(fldDataObject *a0, s64 a1);
+void *fldEmyBaseAlloc(fldDataObject *pObj, size_t size);
 #else
-s64 fldEmyBaseAlloc(void *a0, s64 a1);
+void *fldEmyBaseAlloc(void *pObj, size_t size);
 #endif
 #ifdef __cplusplus
 s64 fldEmyBaseFree(fldDataObject *a0, s64 a1);

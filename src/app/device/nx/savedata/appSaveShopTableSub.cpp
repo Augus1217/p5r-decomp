@@ -43,7 +43,7 @@ bool appSaveShopTableSub::Load()
         s32 index = m_Index;
         if (index != 0)
         {
-            u8 *end = (u8 *)datGlobalShopDataLoad(47, index, (s64)buf);
+            u8 *end = datGlobalShopDataLoad(47, index, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetDataSize())

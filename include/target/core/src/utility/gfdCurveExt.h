@@ -79,8 +79,8 @@ OFFSET_ASSERT(gfdCurveSetLoaded, pSubAsset, 280);
 typedef struct gfdCurveSet_tag
 {
     u8 unk0[272]; ///< 0x0
-    s64 pAsset; ///< 0x110
-    s64 pSubAsset; ///< 0x118
+    gfdAsset *pAsset; ///< 0x110
+    gfdAsset *pSubAsset; ///< 0x118
 } gfdCurveSet;
 SIZE_ASSERT(gfdCurveSet, 288);
 OFFSET_ASSERT(gfdCurveSet, unk0, 0);
@@ -95,7 +95,7 @@ void gfdCurveSetReleaseForced(gfdCurveSet *a0);
 u32 *gfdCurveSetClone(gfdCurveSet *a0, u32 a1, char *a2, u32 a3);
 s32 gfdEPLFadeRectUpdate(f32 *a0, gfdFadeRect *a1, f32 *a2, s32 a3, u32 a4, f32 a5);
 gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size);
-gfdCurveSetLoaded *gfdCurveSetStreamRead(gfdStream *stream, u32 heap, const char *file, u32 line);
+gfdCurveSetLoaded *gfdCurveSetStreamRead(gfdStream *stream);
 void gfdAssetOwnerDestroy(gfdCurveSet *owner);
 #ifdef __cplusplus
 }

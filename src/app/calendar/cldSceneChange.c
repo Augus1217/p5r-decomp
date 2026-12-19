@@ -10,7 +10,7 @@ gfdTask *startDayChange(s32 from, s32 to)
 
 #ifdef NON_MATCHING
 // 9/15 words differ
-s64 cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
+gfdTask *cldAnotherWorldStartIfReady(cldGoodGaugeTaskParam *arg)
 {
     s64 result = cldGoodGaugeIsReady(arg);
     if (result & 1) {

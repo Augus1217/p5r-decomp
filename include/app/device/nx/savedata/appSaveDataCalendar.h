@@ -7,7 +7,7 @@
 class appSaveDataCalendar
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    void *m_pBuffer; ///< 0x8
     s32 m_SlotId; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual s64 Process();
+    virtual bool Process();
 };
 SIZE_ASSERT(appSaveDataCalendar, 24);
 OFFSET_ASSERT(appSaveDataCalendar, m_pBuffer, 8);

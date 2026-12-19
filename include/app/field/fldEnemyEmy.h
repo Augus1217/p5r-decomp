@@ -32,7 +32,7 @@ typedef struct fldEnemyOpaqueCull_tag
     u8 unk0[1624]; ///< 0x0
     fldEnemyOpaqueCullRes *pLoad; ///< 0x658
     u8 unk660[136]; ///< 0x660
-    s64 pTask; ///< 0x6E8
+    gfdTask *pTask; ///< 0x6E8
 } fldEnemyOpaqueCull;
 SIZE_ASSERT(fldEnemyOpaqueCull, 1776);
 OFFSET_ASSERT(fldEnemyOpaqueCull, unk0, 0);
@@ -113,17 +113,17 @@ OFFSET_ASSERT(fldEnemyUnit, pParamSet, 1688);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 fldEnemyCheckActionHit(s64 work, s64 enemy);
+s32 fldEnemyCheckActionHit(fldMainWork_t *pWork, fldEnemyUnit *pEnemy);
 void fldEnemyUpdateAlertTimer(fldEnemySearchWork *a0, fldEnemySearchUnit *a1, f32 a2);
 s64 fldEnemyGetTransState(fldEnemyTransWork *a0, fldEnemyUnit *a1);
 bool fldEnemyCheckPlayerIgnored(fldMainWork_t *a0, fldEnemyUnit *a1);
 gfdTask *fldEmyMiscCreateAppearEff(fldMainWork_t *pWork, gfdNode *pNode);
-gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *a0, s64 a1);
+gfdTask *fldLocalEnemyOpaqueCullingCallback(fldEnemyOpaqueCull *a0, gfdNode *a1);
 s32 fldEnemyGetMotionId(fldEnemyMotionParam *a0);
-f32 fldEnemyGetRouteRange(s64 a1);
-s32 fldEmyBaseCheckAlertState(s64 a1);
-s32 fldEnemyCheckUnitNear(s64 a0, fldUnit_t *a1, fldPCDPosQuery *a2);
-void fldEmyMiscScaleByLevel(s64 a0, u16 *a1, fldEnemyUnit *a2);
+f32 fldEnemyGetRouteRange(fldMainWork_t *pWork);
+s32 fldEmyBaseCheckAlertState(s32 state);
+s32 fldEnemyCheckUnitNear(fldMainWork_t *pWork, fldUnit_t *a1, fldPCDPosQuery *a2);
+void fldEmyMiscScaleByLevel(fldMainWork_t *pWork, u16 *pValues, fldEnemyUnit *pEnemy);
 #ifdef __cplusplus
 }
 #endif

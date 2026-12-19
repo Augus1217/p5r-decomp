@@ -7,7 +7,7 @@ INCLUDE_ASM(_ZN26appSaveCmmCommonTableExtra7GetSizeEv);
 
 bool appSaveCmmCommonTableExtra::Store()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;
@@ -28,7 +28,7 @@ bool appSaveCmmCommonTableExtra::Store()
 
 bool appSaveCmmCommonTableExtra::Load()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;
@@ -49,9 +49,9 @@ bool appSaveCmmCommonTableExtra::Load()
 
 #ifdef NON_MATCHING
 // 10/15 words differ
-s64 appSaveCmmCommonTableExtra::Process()
+bool appSaveCmmCommonTableExtra::Process()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf == nullptr)
     {
         return 0;

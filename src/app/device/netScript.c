@@ -78,7 +78,7 @@ s64 netScript_NET_SET_STRATEGY_SUCCESS(void)
 
 #ifdef NON_MATCHING
 // 1/14 words differ
-s64 netScript_NET_START_AUDIENCE(void)
+s32 netScript_NET_START_AUDIENCE(void)
 {
     if (scrGetScriptTimer()) {
         if (gfdAudienceIsActive() & 1) {
@@ -96,7 +96,7 @@ INCLUDE_ASM(netScript_NET_START_AUDIENCE);
 
 #ifdef NON_MATCHING
 // 1/13 words differ
-s64 netScript_NET_STOP_AUDIENCE(void)
+s32 netScript_NET_STOP_AUDIENCE(void)
 {
     if (scrGetScriptTimer()) {
         if ((gfdAudienceIsReceptionStarted() & 1) == 0) {

@@ -12,7 +12,7 @@ INCLUDE_ASM(fldEnemyCheckLeaveMode);
 INCLUDE_ASM(fldEmyOtherCheckSearchFsmState);
 #ifdef NON_MATCHING
 // 22/33 words differ
-s64 fldEnemyReliefCheckEncountHit(fldUnit_t *a1)
+bool fldEnemyReliefCheckEncountHit(fldUnit_t *a1)
 {
     if ((a1->pAttack[1].isEnabled & 1) == 0 || (fldUnitCheckAttack(a1) & 1) == 0) {
         return 0;

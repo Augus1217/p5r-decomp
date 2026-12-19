@@ -23,7 +23,7 @@ s64 fclScript_GET_REPUTATION(void)
 
 #ifdef NON_MATCHING
 // 3/26 words differ
-s64 fclScript_ADD_REPUTATION(void)
+s32 fclScript_ADD_REPUTATION(void)
 {
     s32 timer = scrGetScriptTimer();
     u16 deltaA = scrGetIntPara(0);

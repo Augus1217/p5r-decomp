@@ -78,7 +78,7 @@ INCLUDE_ASM(fldUnqActionIsPaused);
 
 #ifdef NON_MATCHING
 // 5/6 words differ
-s64 fldUnqActionSetPaused(gfdTask *a0, u64 a1)
+void fldUnqActionSetPaused(gfdTask *a0, bool a1)
 {
     fldSmokeBallUpdateWork *work = (fldSmokeBallUpdateWork *)a0->workData;
     u16 paused;
@@ -92,7 +92,6 @@ s64 fldUnqActionSetPaused(gfdTask *a0, u64 a1)
     }
     u16 flags = work->flags & 0x7FFF;
     work->flags = paused | flags;
-    return (s64)a0;
 }
 #else
 INCLUDE_ASM(fldUnqActionSetPaused);
@@ -103,7 +102,7 @@ INCLUDE_ASM(fldLocalCheckSmkBall);
 INCLUDE_ASM(fldSmokeBallLoad);
 bool fldSmokeBallIsReady(fldSmokeBallReadyWork *a0)
 {
-    if (fldEPLCheckReady((gfdTask *)a0->pTask) & 1)
+    if (fldEPLCheckReady(a0->pTask) & 1)
     {
         if (a0->pWaitFlags == NULL || (a0->pWaitFlags->flags & 1))
         {

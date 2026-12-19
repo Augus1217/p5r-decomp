@@ -921,7 +921,7 @@ typedef struct fldSwitchKeyList_tag
     s8 isActive; ///< 0x10
     u8 unk11[3]; ///< 0x11
     u32 id; ///< 0x14
-    s64 pData; ///< 0x18
+    char *pData; ///< 0x18
     s32 len; ///< 0x20
     s32 flags; ///< 0x24
     fldSwitchKeyListHead *pHead; ///< 0x28

@@ -66,13 +66,13 @@ INCLUDE_ASM(fclShopBaseGetSlotRecord);
 INCLUDE_ASM(fclShopBaseGetTradeRecord);
 #ifdef NON_MATCHING
 // 19/27 words differ
-s64 fclCmbGetCommonDataEntry(s64 a1)
+s64 fclCmbGetCommonDataEntry(s32 a1)
 {
     s32 id;
     s32 combineFlag;
     fclShopBaseTable *pTable;
     fclShopBaseTableEntry *pEntry;
-    id = (s32)a1;
+    id = a1;
     combineFlag = fclCmbGetCombineFlag();
     if (id == 6 && (combineFlag & 1) != 0)
         pTable = fclShopBaseCmbFallbackEntry;
@@ -88,7 +88,7 @@ INCLUDE_ASM(fclCmbGetCommonDataEntry);
 
 #ifdef NON_MATCHING
 // 63/64 words differ
-ilist_s *fclShopBaseCreateHelpList(u64 a0)
+ilist_s *fclShopBaseCreateHelpList(s32 a0)
 {
     s32 id;
     s32 combineFlag;
@@ -103,7 +103,7 @@ ilist_s *fclShopBaseCreateHelpList(u64 a0)
     iitem_s *pItem;
     list_getParentList_ret_t *pParent;
 
-    id = (s32)a0;
+    id = a0;
     combineFlag = fclCmbGetCombineFlag();
     if (id == 6 && (combineFlag & 1) != 0)
         pTable = fclShopBaseCmbFallbackEntry;

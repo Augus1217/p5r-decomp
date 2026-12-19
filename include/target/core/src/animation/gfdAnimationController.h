@@ -250,7 +250,7 @@ bool gfdAnimControllerCheckEnd(gfdAnimController *a0, u32 a1);
 char gfdAnimControllerCheckPause(gfdAnimController *pAnimCtrl);
 char gfdAnimControllerCheckBlend(gfdAnimController *pAnimCtrl, u32 track);
 s32 gfdAnimControllerGetBaseAnimationCount(gfdAnimController *pAnimCtrl);
-s64 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *a0);
+s32 gfdAnimControllerGetAdditionalAnimationCount(gfdAnimController *pAnimCtrl);
 s64 gfdAnimControllerSetInterpolator(gfdAnimController *a0, gfdAnimInterpolator *a1);
 gfdAnimInterpolator *gfdAnimControllerGetInterpolator(gfdAnimController *pAnimCtrl);
 void gfdAnimControllerSetEffector(gfdAnimController *pAnimCtrl, gfdAnimEffector *pAnimEffector);

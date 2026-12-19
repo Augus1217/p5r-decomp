@@ -72,7 +72,7 @@ void btlMsgSenderGame::NotifyEvent(btl::Package *a0)
 
 #ifdef NON_MATCHING
 // 71/79 words differ
-void btlPersonaSetBattleId(u64 a0, btl::Package *a1)
+void btlPersonaSetBattleId(btlVoiceObject *pVoice, btl::Package *a1)
 {
     u32 voiceId;
     u16 id = datPersonaGetWork(1)->id;
@@ -113,7 +113,7 @@ void btlPersonaSetBattleId(u64 a0, btl::Package *a1)
         default: break;
         }
     }
-    btlUnitVoicePlay((btlVoiceObject *)a0, a1, voiceId, 0);
+    btlUnitVoicePlay(pVoice, a1, voiceId, 0);
 }
 
 #else

@@ -63,7 +63,7 @@ void fldGhostFilterFree(gfdTask *a0);
 void fldLocalEffHandleStart(fldEffHandle *a0);
 void fldLocalEffHandleEnd(fldEffHandle *a0);
 void fldLocalEffHandleSetAlpha(fldEffHandle *a0, char a1);
-s64 fldFieldDataPath(void);
+const char *fldFieldDataPath(void);
 s64 fldFieldDataLoad(s64 a1);
 s64 j_gfdMemFree_15(s64 a1);
 #ifdef __cplusplus

@@ -10,7 +10,7 @@ INCLUDE_ASM(datUnitGetNullSkill);
 INCLUDE_ASM(datUnitGetCostumeSkill);
 #ifdef NON_MATCHING
 // 14/21 words differ
-s64 datGetGunSkill(s64 a1, s64 a2)
+u16 datGetGunSkill(u32 a1, u32 a2)
 {
     u16 slot = a2;
     u32 itemId = a1;
@@ -31,7 +31,7 @@ INCLUDE_ASM(datGetGunSkill);
 
 #ifdef NON_MATCHING
 // 4/16 words differ
-s64 datItemGetAccessorySkill(s64 itemID, s64 slot)
+u16 datItemGetAccessorySkill(u32 itemID, u32 slot)
 {
     u32 id = itemID;
     u16 index = slot;

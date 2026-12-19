@@ -136,7 +136,7 @@ OFFSET_ASSERT(fldEmyBaseNtcOnState, flags, 208);
 typedef struct fldEmyBaseSightOwner_tag
 {
     u8 unk0[1640]; ///< 0x0
-    s64 pSight; ///< 0x668
+    fldEmyBaseSight *pSight; ///< 0x668
 } fldEmyBaseSightOwner;
 SIZE_ASSERT(fldEmyBaseSightOwner, 1648);
 OFFSET_ASSERT(fldEmyBaseSightOwner, unk0, 0);
@@ -167,7 +167,7 @@ typedef struct fldEnemyEmyWalk_tag
 {
     u8 unk0[1592]; ///< 0x0
     fldFSM_t fsm; ///< 0x638
-    s64 pBase; ///< 0x668
+    fldEmyBase_t *pBase; ///< 0x668
     u8 unk670[40]; ///< 0x670
     s64 pLayout; ///< 0x698
 } fldEnemyEmyWalk;
@@ -235,7 +235,7 @@ s64 fldEmyBaseSightTrans(fldEmyBaseSightOwner *a0);
 s64 normalSyncUpdate_0(s64 a1);
 s64 fldEmyBaseNoopExit(void);
 s64 fldNoop_0(void);
-s64 fldUnitAnimEndState(fldUnit_t *a1);
+s32 fldUnitAnimEndState(fldUnit_t *pUnit);
 void fldEnemyCreateWalk(fldEnemyEmyWalk *a0);
 #ifdef __cplusplus
 }

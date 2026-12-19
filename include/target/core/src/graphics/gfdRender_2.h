@@ -184,7 +184,7 @@ f32 gfdRenderSetPointSizeOtPreCallback(s64 a0, gfdRenderPointSize *a1);
 void gfdRenderSetColorMask(u32 prio, u32 mask);
 s64 gfdRenderSetColorMaskOtPreCallback(s64 a1, u32 *a2);
 void gfdRenderClearSurface(u32 prio, u32 mask);
-s64 gfdRenderClearSurfaceOtPreCallback(s64 a1, s64 a2);
+void gfdRenderClearSurfaceOtPreCallback(s64 unused, u32 *mask);
 void gfdRenderSetStencilTestEnable(u32 prio, char enable);
 void gfdRenderSetStencilOp(u32 prio, u32 fail, u32 depthFail, u32 depthPass);
 void gfdRenderSetStencilFunc(u32 prio, u32 func, u8 ref, u8 mask);

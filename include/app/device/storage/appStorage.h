@@ -83,7 +83,7 @@ struct appStorageDeviceGetUserData_ret_t
     s32 type; ///< 0x0
     s32 flags; ///< 0x4
     u8 unk8[16]; ///< 0x8
-    s64 extra; ///< 0x18
+    s32 *extra; ///< 0x18
 };
 SIZE_ASSERT(appStorageDeviceGetUserData_ret_t, 32);
 OFFSET_ASSERT(appStorageDeviceGetUserData_ret_t, type, 0);
@@ -330,7 +330,7 @@ OFFSET_ASSERT(sub_8AB2F0_ret_t, saveId, 204);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 appStorageDeviceCreate(s64 a1);
+appStorageDevice_s *appStorageDeviceCreate(s32 size);
 appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_s *pDevice);
 s64 appStorageDataGetPtr(appStorageData *a0);
 s32 appStorageDataGetSize(appStorageData *a0);

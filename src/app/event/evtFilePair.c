@@ -35,7 +35,7 @@ INCLUDE_ASM(evtFileUpdateMovieResrc);
 s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
 {
     evtModelCommandData *pData = a0->pData;
-    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle((evtFileWork_s *)a0->fileWork, pData->assetId);
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(a0->fileWork, pData->assetId);
     appResrcUnit *pResrc = evtFileAssetGetResrc(pAsset);
 
     if (!pResrc) {
@@ -45,7 +45,7 @@ s64 evtFileAssetUpdateMovie(evtModelCommand *a0)
         return 1;
     }
     if (appResrcMovieIsReady(pResrc)) {
-        evtFileWork_s *pFile = (evtFileWork_s *)a0->fileWork;
+        evtFileWork_s *pFile = a0->fileWork;
 
         if (!(appResrcMovieGetStateFlag((appResrcMovieState *)pResrc) & 1)) {
             return 1;

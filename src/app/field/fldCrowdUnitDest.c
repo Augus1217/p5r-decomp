@@ -6,7 +6,7 @@ INCLUDE_ASM(fldCrowdCtrlTaskFree);
 INCLUDE_ASM(fldCrowdUnitSetEnable);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *pRecord)
 {
-    return (u32)pRecord->pEntry->partNum > 4;
+    return pRecord->pEntry->partNum > 4;
 }
 
 INCLUDE_ASM(fldHitGetFrame);
@@ -84,6 +84,7 @@ INCLUDE_ASM(fldLocalCheckCrowdPath);
 INCLUDE_ASM(fldCrowdUnitRepop);
 INCLUDE_ASM(fldHitObjectResetParam);
 
+INCLUDE_ASM(sub_AA25B0);
 void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
 {
     if (pRecord != NULL) {
@@ -93,4 +94,5 @@ void fldCrowdUnitSetDivNo(fldResrcRecord *pRecord, s32 divNo)
 
 INCLUDE_ASM(fldCrowdUnitGetDivNo);
 
+INCLUDE_ASM(sub_AA2600);
 INCLUDE_ASM(fldCrowdUnitSetMessage);

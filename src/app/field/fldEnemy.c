@@ -49,7 +49,7 @@ INCLUDE_ASM(fldEnemySetOrnament);
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0)
+bool fldEnemyCheckKillFlag(fldEnemyFlagUnit *a0)
 {
     return (a0->flags >> 1) & 1;
 }

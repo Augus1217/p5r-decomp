@@ -11,9 +11,9 @@ INCLUDE_ASM(fldEmyAltExitCheck);
 INCLUDE_ASM(apprTrans_1);
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldNoticeEntry(s64 a1)
+s32 fldNoticeEntry(fldEmyBaseInitUnit *a1)
 {
-    fldEmyBaseNtcEntry((fldEmyBaseInitUnit *)a1);
+    fldEmyBaseNtcEntry(a1);
     return 0;
 }
 
@@ -23,9 +23,9 @@ INCLUDE_ASM(fldNoticeEntry);
 
 #ifdef NON_MATCHING
 // 1/6 words differ
-s64 fldNoticeExit(s64 a1)
+s32 fldNoticeExit(fldEmyBaseUnit *a1)
 {
-    fldEmyBaseNtcExit((fldEmyBaseUnit *)a1);
+    fldEmyBaseNtcExit(a1);
     return 0;
 }
 
@@ -48,7 +48,7 @@ INCLUDE_ASM(fldStubZero);
 INCLUDE_ASM(fldFlagResetPending);
 #ifdef NON_MATCHING
 // 10/19 words differ
-s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0)
+s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0)
 {
     fldEnemyTransWork *pTransWork = (fldEnemyTransWork *)a0->pTransWork;
     s64 state;

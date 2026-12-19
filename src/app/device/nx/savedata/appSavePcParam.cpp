@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN14appSavePcParam4LoadEv);
 
 #ifdef NON_MATCHING
 // 1/26 words differ
-s64 appSavePcParam::SwapBytes()
+bool appSavePcParam::SwapBytes()
 {
-    u16 *halves = reinterpret_cast<u16 *>(m_pData);
+    u16 *halves = m_pData;
     if (halves == nullptr)
     {
         return 0;

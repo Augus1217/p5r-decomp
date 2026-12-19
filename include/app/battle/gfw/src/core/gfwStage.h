@@ -103,7 +103,7 @@ OFFSET_ASSERT(gfw::Stage_8_t, m_pHelperList, 3176);
 typedef struct gfwStageEntry_tag
 {
     s64 pData; ///< 0x0
-    s64 pUnit; ///< 0x8
+    appResrcUnit *pUnit; ///< 0x8
 } gfwStageEntry;
 SIZE_ASSERT(gfwStageEntry, 16);
 OFFSET_ASSERT(gfwStageEntry, pData, 0);

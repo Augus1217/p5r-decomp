@@ -107,9 +107,9 @@ u8 *fldBgEnvAisacFadeSync(appResrcUnit *a0);
 void fldSoundEnvPlayCueId(appResrcUnit *a0, u32 a1);
 void fldNpcSeFadeOutCueAll(appResrcUnit *a0, s32 a1, s32 a2);
 s64 fldNpcSeStopCueAll(appResrcUnit *a0, s32 a1);
-s64 fldResrcTableRecordSetFlag(appResrcUnit *a0, s32 a1, u32 a2, char a3);
+void fldResrcTableRecordSetFlag(appResrcUnit *pUnit, s32 type, s32 key, u32 value);
 u64 *appResrcFieldSetSoundDisable(appResrcUnit *a0, char a1);
-u64 *appResrcFieldCheckSeCueId(appResrcUnit *a0);
+bool appResrcFieldCheckSeCueId(appResrcUnit *pRes);
 #ifdef __cplusplus
 }
 #endif

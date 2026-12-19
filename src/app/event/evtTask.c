@@ -35,7 +35,7 @@ INCLUDE_ASM(evtTaskCheckEventInTable);
 INCLUDE_ASM(evtTaskIsActive);
 #ifdef NON_MATCHING
 // 9/9 words differ
-bool evtTaskGetFlag(void)
+char evtTaskGetFlag(void)
 {
     return datGetFlag(0x5000010E);
 }

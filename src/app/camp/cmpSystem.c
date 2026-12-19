@@ -8,7 +8,7 @@
 
 #ifdef NON_MATCHING
 // 6/21 words differ
-s64 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
+s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1)
 {
     cmpMiscChgToTop();
     cmpSeqBaseUpdateRate(&a1[2], a1[2].sTime - a1[2].timer);

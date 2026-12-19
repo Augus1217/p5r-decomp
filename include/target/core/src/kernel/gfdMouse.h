@@ -13,11 +13,11 @@ s32 gfdGetExtraFlag(void);
 s32 gfdIsSkipCheckActive(void);
 void gfdDataResetMode(void);
 s32 gfdGetDataFlag(void);
-void gfdDataSetMode(s64 a0);
+void gfdDataSetMode(s32 mode);
 s32 fldIsEntityFlagged(s64 slot);
 s32 gameIsBaseFlagSet(s64 a1);
 s32 gameIsOverrideFlagSet(s64 a1);
-void gfdMouseSetEnable(s64 a0);
+void gfdMouseSetEnable(bool enable);
 #ifdef __cplusplus
 }
 #endif

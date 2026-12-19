@@ -5,28 +5,28 @@
 // 15/20 words differ
 itfMiscLink *itfMiscLinkTake(itfMiscLinkPool *a0)
 {
-    itfMiscLinkPool *node = (itfMiscLinkPool *)a0->pItems;
+    itfMiscLinkPool *node = a0->pItems;
     if (node)
     {
-        s64 next = node->pFree;
-        s64 *slot;
+        itfMiscLinkPool *next = node->pFree;
+        itfMiscLinkPool **slot;
         if (a0->pHead)
         {
-            node->pHead = a0->pFree;
-            slot = &((itfMiscLinkPool *)a0->pFree)->pFree;
+            node->pHead = (s64)a0->pFree;
+            slot = &a0->pFree->pFree;
         }
         else
         {
             node->pHead = 0;
-            slot = &a0->pHead;
+            slot = (itfMiscLinkPool **)&a0->pHead;
         }
-        *slot = (s64)node;
-        node->pFree = 0;
-        a0->pFree = (s64)node;
+        *slot = node;
+        node->pFree = NULL;
+        a0->pFree = node;
         s64 *end = &(a0 + 1)->pHead;
         if (next)
         {
-            end = &((itfMiscLinkPool *)next)->pHead;
+            end = &next->pHead;
         }
         *end = 0;
         a0->pItems = next;
@@ -40,14 +40,14 @@ INCLUDE_ASM(itfMiscLinkTake);
 
 void itfMiscLinkGive(itfMiscLinkChain *a0, itfMiscLinkHead *a1)
 {
-    itfMiscLinkChain *prev = (itfMiscLinkChain *)a0->pHead;
-    itfMiscLinkChain *next = (itfMiscLinkChain *)a0->pCur;
+    itfMiscLinkChain *prev = a0->pHead;
+    itfMiscLinkChain *next = a0->pCur;
     s64 *prevSlot = prev ? &prev->pCur : &a1->pFirst;
     *prevSlot = (s64)next;
     s64 *nextSlot = next ? &next->pHead : &a1->pCur;
     *nextSlot = (s64)prev;
     a0->pCur = 0;
-    itfMiscLinkChain *last = (itfMiscLinkChain *)a1->pLast;
+    itfMiscLinkChain *last = a1->pLast;
     a0->pHead = (s64)last;
     if (last)
     {

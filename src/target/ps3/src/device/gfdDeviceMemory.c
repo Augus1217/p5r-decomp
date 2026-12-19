@@ -28,16 +28,16 @@ s64 gfdDevMemCopy(s64 a1, s64 a2, s64 a3)
 INCLUDE_ASM(gfdDevMemCopy);
 #endif
 
-void gfdDevMemMove(void *d, void *s, u32 size)
+void gfdDevMemMove(void *d, const void *s, u32 size)
 {
     j_memmove_got(d, s, size);
 }
 
 #ifdef NON_MATCHING
 // 6/6 words differ
-s64 gfdDevMemCompare(s64 a1, s64 a2, s64 a3)
+s32 gfdDevMemCompare(const void *a1, const void *a2, size_t a3)
 {
-    return j_memcmp_got((const void *)a1, (const void *)a2, a3);
+    return j_memcmp_got(a1, a2, a3);
 }
 
 #else

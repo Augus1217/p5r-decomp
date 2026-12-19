@@ -65,14 +65,14 @@ s64 datItemGetConsumableMaterial(s64 a1, s64 a2);
 s64 datItemMaterialGetSlot(s64 a1, s64 a2);
 s32 datItemDispatchData(s64 a1);
 #ifdef __cplusplus
-s64 datItemGetWeaponExtraValue(datItemExtraValueRef *a1);
+u16 datItemGetWeaponExtraValue(datItemExtraValueRef *a1);
 #else
-s64 datItemGetWeaponExtraValue(void *a1);
+u16 datItemGetWeaponExtraValue(void *a1);
 #endif
 #ifdef __cplusplus
-s64 datItemGetArmorExtraValue(datItemExtraValueRef *a1);
+u16 datItemGetArmorExtraValue(datItemExtraValueRef *a1);
 #else
-s64 datItemGetArmorExtraValue(void *a1);
+u16 datItemGetArmorExtraValue(void *a1);
 #endif
 s32 datItemDispatchValue(s64 a1);
 #ifdef __cplusplus
@@ -81,15 +81,15 @@ s64 datItemCheckWeaponFlagBit4(datItemWeaponFlagRef *a1);
 s64 datItemCheckWeaponFlagBit4(void *a1);
 #endif
 s64 datItemGunHasAttackFlag(s64 a1);
-s32 datItemConsumableIsPlaceUsable(s64 a1);
+s32 datItemConsumableIsPlaceUsable(u32 id);
 u16 datItemCheckAvailableInField(u16 id);
-s32 datItemCheckConsumableArea(s64 a1);
+s32 datItemCheckConsumableArea(u32 id);
 s32 datItemGetGunLongBarrelRangedItemUpgradable(s64 a1, s64 a2);
 s32 datItemGetGunBarrelRangedItemUpgradable(s64 a1, s64 a2);
 s32 datItemGetGunLongBarrelEnhancementAccuracy(s64 a1, s64 a2);
 s32 datItemGetGunLongBarrelEnhancementRounds(s64 a1, s64 a2);
 s32 datItemGetGunBarrelRangedUpgradable(s64 a1, s64 a2);
-s32 datHasCustomType(s64 a1);
+s32 datHasCustomType(u32 id);
 s64 datRandNext(void);
 #ifdef __cplusplus
 }

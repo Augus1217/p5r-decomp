@@ -44,7 +44,7 @@ INCLUDE_ASM(fldEnemyGetMotionId);
 INCLUDE_ASM(fldEnemyGetRouteRange);
 #ifdef NON_MATCHING
 // 5/7 words differ
-s32 fldEmyBaseCheckAlertState(s64 a1)
+s32 fldEmyBaseCheckAlertState(s32 a1)
 {
     if ((u32)(a1 - 1) > 8)
     {

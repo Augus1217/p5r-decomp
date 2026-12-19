@@ -55,12 +55,12 @@ OFFSET_ASSERT(appResrcItemA, unka, 10);
 extern "C" {
 #endif
 s32 fldATDngCheckAreaChangePartsNo(u16 no);
-s64 fldLocalCheckKind204(s64 kind);
-s32 fldLocalCheckKind160(s64 kind);
+bool fldLocalCheckKind204(u16 kind);
+s32 fldLocalCheckKind160(u16 kind);
 void fldLocalNop_0(void);
 appResrcItemA *fldATDngTBoxCreate(ResrcFieldMng_t *pResFldMng);
 s64 j_gfdMemFree_5(s64 a1);
-s32 appResrcGetTboxModelId(s64 a1, s64 a2);
+s32 appResrcGetTboxModelId(u16 id, u16 count);
 #ifdef __cplusplus
 }
 #endif

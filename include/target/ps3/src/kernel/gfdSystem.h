@@ -43,8 +43,16 @@ void gfdMutexInitialize(u32 *pMutex);
 void gfdMutexRelease(u32 *pMutex);
 void gfdMutexLock(u32 *pMutex);
 void gfdMutexUnlock(u32 *pMutex);
-s64 gfdRecursiveMutexInitialize(s64 a1);
-s64 gfdSystemMutexInit(s64 a1);
+#ifdef __cplusplus
+void gfdRecursiveMutexInitialize(nn::os::MutexType *pMutex);
+#else
+void gfdRecursiveMutexInitialize(void *pMutex);
+#endif
+#ifdef __cplusplus
+void gfdSystemMutexInit(nn::os::MutexType *pMutex);
+#else
+void gfdSystemMutexInit(void *pMutex);
+#endif
 s64 j__ZN2nn2os5MutexD2Ev_0_0(s64 a1);
 void gfdRecursiveMutexLock(u32 *pMutex);
 void gfdRecursiveMutexUnlock(u32 *pMutex);

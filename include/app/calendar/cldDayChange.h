@@ -479,7 +479,7 @@ void cldDrawPageLeft(cldPageLeftWork *a0);
 s64 cldHigawariScrollUpdate(cldHigawariScrollTaskState *a0, f32 a1, u32 a2, char *a3, u32 a4);
 void cldDrawPageRight(cldPageRightWork *a0);
 gfdTask *cldGoodGaugeInit(cldGoodGaugeTaskParam *a0);
-bool cldGoodGaugeIsReady(cldGoodGaugeTaskParam *a0);
+s64 cldGoodGaugeIsReady(cldGoodGaugeTaskParam *pParam);
 s64 cldSetDayWeather(s64 a1, s64 a2);
 #ifdef __cplusplus
 }

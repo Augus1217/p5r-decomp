@@ -15,7 +15,7 @@ s64 fldMeshPairIsPrepared(fldMeshPair *a0)
     s32 stateBits;
     s64 result = 0;
 
-    if ((gfdMeshCheckPrepared((gfdMesh *)a0->pMeshFirst) & 1) && (gfdMeshCheckPrepared((gfdMesh *)a0->pMeshSecond) & 1))
+    if ((gfdMeshCheckPrepared(a0->pMeshFirst) & 1) && (gfdMeshCheckPrepared(a0->pMeshSecond) & 1))
     {
         stateBits = a0->stateBits;
         a0->flags |= 1;

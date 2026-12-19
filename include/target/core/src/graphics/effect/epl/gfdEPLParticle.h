@@ -9,7 +9,7 @@ typedef struct gfdEPLBehaviorState_tag
     u8 unk0[8]; ///< 0x0
     s64 pSlots; ///< 0x8
     s64 pMatrices; ///< 0x10
-    s64 pParticleParams; ///< 0x18
+    gfdEPLParticleParams *pParticleParams; ///< 0x18
 } gfdEPLBehaviorState;
 SIZE_ASSERT(gfdEPLBehaviorState, 32);
 OFFSET_ASSERT(gfdEPLBehaviorState, unk0, 0);

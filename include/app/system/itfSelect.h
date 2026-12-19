@@ -37,7 +37,7 @@ OFFSET_ASSERT(itfGreetingSprite, scaleY, 48);
 typedef struct itfSelectButtonFlags_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlags; ///< 0x48
+    u16 *pFlags; ///< 0x48
 } itfSelectButtonFlags;
 SIZE_ASSERT(itfSelectButtonFlags, 80);
 OFFSET_ASSERT(itfSelectButtonFlags, unk0, 0);

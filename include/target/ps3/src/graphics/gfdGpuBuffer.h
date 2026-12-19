@@ -157,10 +157,24 @@ OFFSET_ASSERT(gfdGpuBufferMemory, lastResult, 128);
 OFFSET_ASSERT(gfdGpuBufferMemory, lastSize, 136);
 OFFSET_ASSERT(gfdGpuBufferMemory, lastIndex, 144);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class gfdGpuBufferObject_tag
+{
+public:
+    virtual ~gfdGpuBufferObject_tag();
+};
+SIZE_ASSERT(gfdGpuBufferObject, 8);
+#endif
+
 /// Size 0x18.
 typedef struct gfdGpuBufferRef_tag
 {
-    s64 pObject; ///< 0x0
+#ifdef __cplusplus
+    gfdGpuBufferObject *pObject; ///< 0x0
+#else
+    void *pObject; ///< 0x0
+#endif
     s64 pOwner; ///< 0x8
     s64 unk10; ///< 0x10
 } gfdGpuBufferRef;
@@ -177,8 +191,8 @@ typedef struct gfdGpuBuffer_tag
     s64 alignedOffset; ///< 0x10
     s32 usedBytes; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s64 pHead; ///< 0x20
-    s64 limit; ///< 0x28
+    gfdGpuBufferAlloc_ret_t *pHead; ///< 0x20
+    gfdGpuBufferAlloc_ret_t *limit; ///< 0x28
 } gfdGpuBuffer;
 SIZE_ASSERT(gfdGpuBuffer, 48);
 OFFSET_ASSERT(gfdGpuBuffer, pContext, 0);
@@ -195,7 +209,7 @@ extern "C" {
 gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1);
 void gfdGpuBufferRingNext(gfdGpuBufferAllocator *a0, s32 a1);
 s64 gfdGpuBufferRingCreate(s64 a1, s64 a2, s64 a3, s64 a4);
-void gfdGpuBufferRingRelease(gfdGpuBufferRef **a1);
+void gfdGpuBufferRingRelease(gfdGpuBufferRef **ppRefs);
 s64 gfdGpuBufferLock(void);
 s64 gfdGpuBufferUnlock(void);
 u64 *gfdGpuBufferCreate(s64 a0, s64 a1, s64 a2, u32 a3);

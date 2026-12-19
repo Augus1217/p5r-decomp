@@ -48,12 +48,12 @@ bool pakDevReadCheckEnd(appPakDevStatus *a0)
     return a0->state == 3;
 }
 
-s64 pakDevGetData(appPakDevBuffer *a0, char *a1)
+s64 pakDevGetData(appPakDevBuffer *a0, s32 *a1)
 {
     s32 local;
     if (a0->state != 3)
         return 0;
-    s32 *pCount = a1 ? (s32 *)a1 : &local;
+    s32 *pCount = a1 ? a1 : &local;
     *pCount = a0->count;
     return a0->pData;
 }

@@ -181,11 +181,25 @@ OFFSET_ASSERT(btlPartyPanelWork, unk88, 136);
 OFFSET_ASSERT(btlPartyPanelWork, unkd28, 3368);
 OFFSET_ASSERT(btlPartyPanelWork, unkd30, 3376);
 
+/// Size 0xD48.
+typedef struct btlResetBlock_tag
+{
+    u8 unk0[3392]; ///< 0x0
+    s32 state; ///< 0xD40
+    u8 bDirty; ///< 0xD44
+    u8 unkd45[3]; ///< 0xD45
+} btlResetBlock;
+SIZE_ASSERT(btlResetBlock, 3400);
+OFFSET_ASSERT(btlResetBlock, unk0, 0);
+OFFSET_ASSERT(btlResetBlock, state, 3392);
+OFFSET_ASSERT(btlResetBlock, bDirty, 3396);
+OFFSET_ASSERT(btlResetBlock, unkd45, 3397);
+
 /// Size 0x50.
 typedef struct btlResetInitArg_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pBlock; ///< 0x48
+    btlResetBlock *pBlock; ///< 0x48
 } btlResetInitArg;
 SIZE_ASSERT(btlResetInitArg, 80);
 OFFSET_ASSERT(btlResetInitArg, unk0, 0);

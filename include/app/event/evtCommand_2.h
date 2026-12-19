@@ -586,11 +586,31 @@ OFFSET_ASSERT(evtCommandSetupAsset, pData, 56);
 typedef struct evtCommandStateRecordCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRecord; ///< 0x38
+    evtCommandStateRecord *pRecord; ///< 0x38
 } evtCommandStateRecordCmd;
 SIZE_ASSERT(evtCommandStateRecordCmd, 64);
 OFFSET_ASSERT(evtCommandStateRecordCmd, unk0, 0);
 OFFSET_ASSERT(evtCommandStateRecordCmd, pRecord, 56);
+
+/// Size 0x18.
+typedef struct evtCommandStateRecord_tag
+{
+    s32 id; ///< 0x0
+    s16 count; ///< 0x4
+    u8 pad_6[2]; ///< 0x6
+    s32 initial; ///< 0x8
+    s32 minimum; ///< 0xC
+    s32 maximum; ///< 0x10
+    s32 current; ///< 0x14
+} evtCommandStateRecord;
+SIZE_ASSERT(evtCommandStateRecord, 24);
+OFFSET_ASSERT(evtCommandStateRecord, id, 0);
+OFFSET_ASSERT(evtCommandStateRecord, count, 4);
+OFFSET_ASSERT(evtCommandStateRecord, pad_6, 6);
+OFFSET_ASSERT(evtCommandStateRecord, initial, 8);
+OFFSET_ASSERT(evtCommandStateRecord, minimum, 12);
+OFFSET_ASSERT(evtCommandStateRecord, maximum, 16);
+OFFSET_ASSERT(evtCommandStateRecord, current, 20);
 
 /// Size 0x40.
 typedef struct evtCommandTransform_tag
@@ -635,7 +655,7 @@ struct evtCommandWork_s
 {
     s32 AddrID; ///< 0x0
     s32 Flags; ///< 0x4
-    void *hFile; ///< 0x8
+    evtFileWork_s *hFile; ///< 0x8
     s32 CommandIndex; ///< 0x10
     s32 CommandType; ///< 0x14
     void *pCommandData; ///< 0x18
@@ -775,7 +795,7 @@ typedef struct evtMoverTaskContext_tag
     u8 unk0[40]; ///< 0x0
     evtFadeObj *pFadeObj; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    s64 pWork; ///< 0x38
+    utlMoverWork_s **pWork; ///< 0x38
 } evtMoverTaskContext;
 SIZE_ASSERT(evtMoverTaskContext, 64);
 OFFSET_ASSERT(evtMoverTaskContext, unk0, 0);

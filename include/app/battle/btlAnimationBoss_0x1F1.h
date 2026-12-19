@@ -34,7 +34,7 @@ public:
     s64 PlayIdleBlend(char a0, char a1, long double a2, long double a3, long double a4);
     bool IsStateNone();
     s64 PlayIdle(bool a0, bool a1);
-    virtual s64 IsStandby();
+    virtual char IsStandby();
     virtual bool IsBusy();
     gfw::Actor *PlayIdleLoop(bool a0, bool a1, f32 a2, f32 a3, f32 a4);
     bool IsStateDown();

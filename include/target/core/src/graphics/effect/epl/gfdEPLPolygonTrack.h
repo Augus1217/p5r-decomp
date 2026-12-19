@@ -8,7 +8,7 @@
 typedef struct gfdEPLPolygonTrackAssetSlot_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pMaterial; ///< 0x18
+    gfdAsset **pMaterial; ///< 0x18
 } gfdEPLPolygonTrackAssetSlot;
 SIZE_ASSERT(gfdEPLPolygonTrackAssetSlot, 32);
 OFFSET_ASSERT(gfdEPLPolygonTrackAssetSlot, unk0, 0);
@@ -20,7 +20,7 @@ typedef struct gfdEPLPolygonTrackScaleTarget_tag
     u8 unk0[8]; ///< 0x0
     f32 wholeScale; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s64 pBehavior; ///< 0x10
+    gfdEPLBehavior *pBehavior; ///< 0x10
 } gfdEPLPolygonTrackScaleTarget;
 SIZE_ASSERT(gfdEPLPolygonTrackScaleTarget, 24);
 OFFSET_ASSERT(gfdEPLPolygonTrackScaleTarget, unk0, 0);
@@ -92,7 +92,7 @@ typedef struct gfdEPLPolygonTrack_tag
     void *command[2]; ///< 0x418
     void *jobData; ///< 0x428
     void *parts; ///< 0x430
-    gfdEPLPolygonTrack_tag_438_t *params; ///< 0x438
+    gfdEPLParameter *params; ///< 0x438
     s32 dirty; ///< 0x440
     u8 unk444[4]; ///< 0x444
 } gfdEPLPolygonTrack;
@@ -123,14 +123,6 @@ struct gfdEPLPolygonTrack_tag_18_t
 SIZE_ASSERT(gfdEPLPolygonTrack_tag_18_t, 16);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_18_t, pAsset, 0);
 OFFSET_ASSERT(gfdEPLPolygonTrack_tag_18_t, pTexture, 8);
-
-/// Size 0x8.
-struct gfdEPLPolygonTrack_tag_438_t
-{
-    s64 pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLPolygonTrack_tag_438_t, 8);
-OFFSET_ASSERT(gfdEPLPolygonTrack_tag_438_t, pParams, 0);
 
 /// Size 0xA0.
 typedef struct gfdEPLRibbonEmitter_tag

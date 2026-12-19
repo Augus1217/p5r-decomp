@@ -175,7 +175,7 @@ typedef struct fldTaskHolder_tag
 {
     u8 unk0[94040]; ///< 0x0
     s64 taskUid; ///< 0x16F58
-    s64 pTask; ///< 0x16F60
+    gfdTask *pTask; ///< 0x16F60
 } fldTaskHolder;
 SIZE_ASSERT(fldTaskHolder, 94056);
 OFFSET_ASSERT(fldTaskHolder, unk0, 0);
@@ -200,7 +200,7 @@ OFFSET_ASSERT(sub_B79200_ret_t_4C0_t, unk10, 16);
 extern "C" {
 #endif
 void fldLocalApplyEnvironment(fldMainWork_t *pWork);
-s64 fldLocalGetSlotData(fldLocalCtx *a0, u32 a1);
+appResrcUnit *fldLocalGetSlotData(fldLocalCtx *pCtx, u32 slot);
 appResrcUnit *fldLocalGetBGResrc(fldMainWork_t *pWork, s16 x, s16 z);
 s64 fldLocalFindBGResrc(fldMainWork_t *a0, s16 a1, s16 a2);
 appResrcUnit *fldLocalGetIdxBGResrc(fldMainWork_t *a0, fldLocalBGRef *a1);
@@ -220,7 +220,7 @@ void fldLocalUpdateDarkZoneLight(fldLocalLightWork *a0, char a1);
 char fldLocalSyncBGSetup(fldMainWork_t *pWork);
 void fldLocalSetFlag(fldFlagObj *a0, char a1);
 s32 fldLocalCheckStateFlag_0(fldStateObj *a0);
-s64 fldLocalGetTaskState(fldTaskHolder *holder);
+bool fldLocalGetTaskState(fldTaskHolder *holder);
 s32 fldTestPointInCellObb(fldLocalObj *a0, _VmathVector3 *a1);
 void fldLocalIterInit(fldLocalIter *iter, s64 root);
 fldLocalEntry *fldLocalIterGetEntry(fldLocalIter *iter);

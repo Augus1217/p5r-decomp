@@ -25,7 +25,7 @@ INCLUDE_ASM(_ZN8TlsfHeap16forEachFreeBlockEPv);
 // 18/27 words differ
 s64 TlsfHeap::GetLargestFreeSize()
 {
-    u32 *pState = (u32 *)m_pFreeState;
+    u32 *pState = m_pFreeState;
     u32 firstMap = pState[8];
     u32 firstClz = __builtin_clz(firstMap);
     s64 firstLevel = 31 - (u64)firstClz;

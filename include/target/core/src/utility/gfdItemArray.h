@@ -87,26 +87,16 @@ OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t_0_t, itemRefCount, 68);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t_0_t, unk48, 72);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t_0_t, resId, 736);
 
-/// Size 0x428.
-struct gfdItemArrayRelease_ret_t
-{
-    u8 unk0[1056]; ///< 0x0
-    s64 unk420; ///< 0x420
-};
-SIZE_ASSERT(gfdItemArrayRelease_ret_t, 1064);
-OFFSET_ASSERT(gfdItemArrayRelease_ret_t, unk0, 0);
-OFFSET_ASSERT(gfdItemArrayRelease_ret_t, unk420, 1056);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 gfdItemArray *gfdItemArrayCreateHint(s32 capacity, s32 elemSize, void *destructor, u32 hint);
-gfdItemArrayRelease_ret_t *gfdItemArrayRelease(gfdItemArray *a0);
-s64 gfdItemArrayClear(gfdItemArray *a0);
+void gfdItemArrayRelease(gfdItemArray *pItmArray);
+void gfdItemArrayClear(gfdItemArray *pItmArray);
 gfdItemArrayNewEntry_ret_t *gfdItemArrayNewEntry(gfdItemArray *pItmArray, char newClear);
 char gfdItemArraySetCapacity(gfdItemArray *pItmArray, s32 newCapacity, char newClear);
 void gfdItemArraySetCount(gfdItemArray *pItmArray, s32 newCount, char newClear);
-s64 gfdItemArrayRemove(gfdItemArray *a0, s32 a1);
+bool gfdItemArrayRemove(gfdItemArray *pItmArray, s32 index);
 s64 __SCECGC___ZN11ProfileData18NeedsQuadAlignmentEP8LdStructP3Dag(gfdStream *a0, gfdStream *a1, u64 a2);
 u16 *gfdStreamCopyInt16Swapped(gfdInt16Dst *dst, gfdInt16Src *src, u32 size);
 #ifdef __cplusplus

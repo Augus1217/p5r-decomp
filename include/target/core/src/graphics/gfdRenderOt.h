@@ -59,7 +59,7 @@ typedef struct gfdRenderPacket_tag
     s64 pNext; ///< 0x0
     s64 pData; ///< 0x8
     s64 cmdId; ///< 0x10
-    s64 pFunc; ///< 0x18
+    void(*pFunc)(s64, s32); ///< 0x18
     s64 pPostFunc; ///< 0x20
     u8 unk28[24]; ///< 0x28
     s64 dataId; ///< 0x40
@@ -170,22 +170,22 @@ s64 gfdRenderOtLinkNamedCommand(s64 a1, s64 a2);
 void gfdRenderOtLink(u32 prio, gfdRenderOt *pOt);
 void gfdRenderOtSkip(u32 a0, u32 a1, s32 a2);
 sub_FAE3B0_ret_t *gfdRenderGetEntry(s64 a1, s64 a2);
-void gfdRenderSetEntryHead(s64 a0, s64 a1);
-void gfdRenderSetEntryTail(s64 a0, s64 a1);
+void gfdRenderSetEntryHead(u32 index, void *pHead);
+void gfdRenderSetEntryTail(u32 index, void *pTail);
 void gfdRenderSetEntryFlags(s64 a0, s32 a1);
 u32 gfdRenderOtGetListFlag(u32 prio);
 void gfdRenderOtInsertJob(s64 a0, gfdRenderOtJob *a1);
-gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(s64 key, s32 slot);
+gfdRenderOtFlaggedBucket *gfdRenderOtGetFlaggedBucket(u32 key, s32 slot);
 void gfdRenderOtSetEntryHead(s64 a0, s64 a1);
 void gfdRenderOtShadowClear(u32 a0);
 void gfdRenderOtInsertPlainJob(gfdRenderOtNode *a0);
-gfdRenderOtBucket *gfdRenderOtGetBucket(s64 slot);
+gfdRenderOtBucket *gfdRenderOtGetBucket(s32 slot);
 char gfdRenderOtInitialize(u32 prioMax);
 s64 gfdFreeRenderResources(void);
 void gfdRenderOtRun(u32 a0, u32 a1, s32 a2);
 void gfdRenderOtRunShadow(u32 a0);
 void gfdRenderOtRunPre(u32 a0);
-void gfdRenderSetCurrentTarget(s64 a0);
+void gfdRenderSetCurrentTarget(void *pTarget);
 void gfdRenderCmdInit(gfdRenderPacket *a0);
 void *gfdTlsfPoolCreate(gfdTlsfPool *pool, s64 size);
 gfdTlsfFreeBlock *gfdTlsfFindFreeBlock(gfdTlsfHead *a0, u64 a1);

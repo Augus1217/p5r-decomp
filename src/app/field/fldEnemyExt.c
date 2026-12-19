@@ -15,10 +15,10 @@ INCLUDE_ASM(fldEnemySetLock);
 // 9/17 words differ
 s64 fldEnemyReleaseTask(fldEnemyTask *a0)
 {
-    s64 result = fldLocalCheckTaskRun((gfdTask *)a0->pTask, a0->taskParam);
+    s64 result = fldLocalCheckTaskRun(a0->pTask, a0->taskParam);
     if (result & 1)
     {
-        result = fldEPLRelease((gfdTask *)a0->pTask);
+        result = fldEPLRelease(a0->pTask);
     }
     a0->pTask = 0;
     a0->taskParam = 0;

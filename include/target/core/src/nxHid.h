@@ -10,7 +10,7 @@ s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3);
 long double gameHidGetMotionValue0(s64 a1);
 f32 gameHidGetMotionValue1(s32 a0);
 s64 j_nxHidGetSixAxisQuaternion(s64 a1);
-s64 gameHidResetMotion(s64 a1);
+s64 gameHidResetMotion(gfdPreviewRef *pRef);
 s64 gameHidGetTouchCount(s64 a1);
 s64 gameHidGetTouchValue(s64 a1, s64 a2);
 f32 gameHidGetTouchScreenWidth(s64 a1);

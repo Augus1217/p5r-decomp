@@ -28,7 +28,7 @@ public:
     u8 m_unk30[40]; ///< 0x30
     s64 m_pEntry; ///< 0x58
     s64 m_pRefCounted; ///< 0x60
-    s64 m_pRefOwner; ///< 0x68
+    void **m_pRefOwner; ///< 0x68
     s64 m_pHandle; ///< 0x70
     s32 m_Focus; ///< 0x78
     u8 m_unk7c[4]; ///< 0x7C
@@ -306,7 +306,7 @@ s64 itfMsgProgWindowCreate(itfPanelMapObject *a0);
 #else
 s64 itfMsgProgWindowCreate(void *a0);
 #endif
-s64 itfPanelMapGetPersonaStatusSlot(s64 a1);
+void *itfPanelMapGetPersonaStatusSlot(void *pBase);
 sub_F00610_ret_t *itfPanelMapGetTaskContextSlot(s64 a1);
 #ifdef __cplusplus
 u32 *itfPanelMapObjectSetupInput(itfPanelMapObject *a0, s32 a1);

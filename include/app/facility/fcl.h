@@ -8,9 +8,9 @@ extern "C" {
 #endif
 void fclDrawSetColorTable(void *pData, u32 size);
 void fclDrawClearColorTable(void);
-s64 fclUpdateListScroll(s16 *a1, s16 *a2, s32 a3, s32 a4);
+bool fclUpdateListScroll(s16 *pCursor, s16 *pScroll, s32 pageSize, s32 count);
 void fclBGModelStart(gfdTask *parent, u16 major, u16 minor);
-s64 fclBGModelProc(gfdTask *id, f32 deltaTime);
+s32 fclBGModelProc(gfdTask *id, f32 deltaTime);
 void fclBGModelDel(gfdTask *id);
 s32 fclCheckBgModelReady(void);
 #ifdef __cplusplus

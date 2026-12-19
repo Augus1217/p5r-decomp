@@ -488,7 +488,7 @@ s64 j__ZN2nn7account10InitializeEv_got(void);
 s64 j__ZN2nn7account22TryOpenPreselectedUserEPNS0_10UserHandleE_got(nn::account::UserHandle *a0);
 s64 j__ZN2nn7account9GetUserIdEPNS0_3UidERKNS0_10UserHandleE_got(nn::account::Uid *a0, nn::account::UserHandle *a1);
 s64 j__ZN2nn7account11GetNicknameEPNS0_8NicknameERKNS0_3UidE_got(nn::account::Nickname *a0, nn::account::Uid *a1);
-void j_fprintf_got(void);
+s32 j_fprintf_got(void *stream, const char *fmt, ...);
 s64 j__ZN2nn4time10InitializeEv_got(void);
 s64 j__ZN2nn2oe10InitializeEv_got(void);
 s64 j__ZN2nn2oe27SetPerformanceConfigurationENS0_15PerformanceModeEi_got(nn::oe::PerformanceMode *a0, s32 a1);

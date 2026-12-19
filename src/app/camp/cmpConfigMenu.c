@@ -14,7 +14,7 @@ INCLUDE_ASM(cmpStatusPanelUpdate);
 INCLUDE_ASM(cmpStatusPanelDrawSubmit);
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *a0)
+u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *a0)
 {
     return (a0->flags >> 1) & 1;
 }
@@ -24,7 +24,7 @@ INCLUDE_ASM(cmpStructGetFlagBit1);
 
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0)
+u32 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0)
 {
     return (a0->flags >> 2) & 1;
 }
@@ -32,9 +32,9 @@ s64 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0)
 INCLUDE_ASM(cmpStructGetFlagBit2);
 #endif
 
-s64 cmpDrawStatusPanelEntry(s64 a1, s64 a2)
+s64 cmpDrawStatusPanelEntry(void *a1, cmpStatusPanel *a2)
 {
-    return cmpDrawStatusPanel((cmpStatusPanel *)a2);
+    return cmpDrawStatusPanel(a2);
 }
 
 INCLUDE_ASM(cmpSliderMenuInit);

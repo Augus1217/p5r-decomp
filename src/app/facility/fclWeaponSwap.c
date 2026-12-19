@@ -1,14 +1,14 @@
 #include "include_asm.h"
 #include "app/facility/fclWeaponSwap.h"
 
-s64 fclWeaponSwapRecord(fclWeaponRecord *a0)
+fclWeaponRecord *fclWeaponSwapRecord(fclWeaponRecord *a0)
 {
     a0->flags = __builtin_bswap32(a0->flags);
     a0->param = __builtin_bswap32(a0->param);
     a0->dataPos = __builtin_bswap32(a0->dataPos);
     a0->id = __builtin_bswap16(a0->id);
     a0->dataSize = __builtin_bswap32(a0->dataSize);
-    return (s64)a0;
+    return a0;
 }
 
 u16 *fclWeaponSwapU16(u16 * result)
@@ -37,7 +37,7 @@ u16 *fclWeaponSwapU16Ref(u16 * result)
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-u16 *fclWeaponSwapPair(fclWeaponPair *a0)
+fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *a0)
 {
     a0->key = __builtin_bswap16(a0->key);
     a0->value = __builtin_bswap32(a0->value);
@@ -50,7 +50,7 @@ INCLUDE_ASM(fclWeaponSwapPair);
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-u16 *fclWeaponSwapPairCopy(fclWeaponPair *a0)
+fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *a0)
 {
     a0->key = __builtin_bswap16(a0->key);
     a0->value = __builtin_bswap32(a0->value);
@@ -61,17 +61,17 @@ u16 *fclWeaponSwapPairCopy(fclWeaponPair *a0)
 INCLUDE_ASM(fclWeaponSwapPairCopy);
 #endif
 
-s64 fclWeaponSwapRecordCopy(fclWeaponRecord *a0)
+fclWeaponRecord *fclWeaponSwapRecordCopy(fclWeaponRecord *a0)
 {
     a0->flags = __builtin_bswap32(a0->flags);
     a0->param = __builtin_bswap32(a0->param);
     a0->dataPos = __builtin_bswap32(a0->dataPos);
     a0->id = __builtin_bswap16(a0->id);
     a0->dataSize = __builtin_bswap32(a0->dataSize);
-    return (s64)a0;
+    return a0;
 }
 
-s64 fclWeaponSwapEntry(fclWeaponEntry *a0)
+fclWeaponEntry *fclWeaponSwapEntry(fclWeaponEntry *a0)
 {
     a0->id = __builtin_bswap32(a0->id);
     a0->offset = __builtin_bswap32(a0->offset);
@@ -79,7 +79,7 @@ s64 fclWeaponSwapEntry(fclWeaponEntry *a0)
     a0->kind = __builtin_bswap16(a0->kind);
     a0->subId = __builtin_bswap16(a0->subId);
     a0->param = __builtin_bswap32(a0->param);
-    return (s64)a0;
+    return a0;
 }
 
 u32 *fclWeaponSwapU32(u32 *result)
@@ -90,7 +90,7 @@ u32 *fclWeaponSwapU32(u32 *result)
 
 #ifdef NON_MATCHING
 // 4/8 words differ
-u16 *fclHelpSwapPair(fclWeaponPair *a0)
+fclWeaponPair *fclHelpSwapPair(fclWeaponPair *a0)
 {
     a0->key = __builtin_bswap16(a0->key);
     a0->value = __builtin_bswap32(a0->value);

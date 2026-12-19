@@ -62,7 +62,7 @@ u32 gfdEPLCameraGetTypeMax()
 INCLUDE_ASM(gfdEPLCameraGetName);
 void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, u32 slot)
 {
-    gfdEPLMaterialCreate_ret_t *pMaterial;
+    gfdAsset **pMaterial;
 
     if (pCamera->material != NULL) {
         gfdEPLMaterialRelease((gfdAsset **)pCamera->material);
@@ -71,7 +71,7 @@ void gfdEPLCameraSetAsset(gfdEPLCamera *pCamera, gfdAsset *pAsset, u32 slot)
     if (pAsset != NULL) {
         pMaterial = gfdEPLMaterialCreate(pAsset);
         pCamera->material = (gfdEPLCamera_tag_88_t *)pMaterial;
-        gfdMeshSetNode((gfdMesh *)pMaterial->pMesh, (gfdNode *)pCamera->node);
+        gfdMeshSetNode((gfdMesh *)pMaterial[1], (gfdNode *)pCamera->node);
     }
 }
 

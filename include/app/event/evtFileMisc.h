@@ -17,6 +17,24 @@ OFFSET_ASSERT(evtCameraDofWork, unk0, 0);
 OFFSET_ASSERT(evtCameraDofWork, focusDist, 416);
 OFFSET_ASSERT(evtCameraDofWork, focusRange, 420);
 
+/// Size 0x1F0.
+typedef struct evtCopyTarget_tag
+{
+    u8 unk0[304]; ///< 0x0
+    s32 valB; ///< 0x130
+    s32 valA; ///< 0x134
+    u8 unk138[168]; ///< 0x138
+    s64 taskUid; ///< 0x1E0
+    s64 effectUid; ///< 0x1E8
+} evtCopyTarget;
+SIZE_ASSERT(evtCopyTarget, 496);
+OFFSET_ASSERT(evtCopyTarget, unk0, 0);
+OFFSET_ASSERT(evtCopyTarget, valB, 304);
+OFFSET_ASSERT(evtCopyTarget, valA, 308);
+OFFSET_ASSERT(evtCopyTarget, unk138, 312);
+OFFSET_ASSERT(evtCopyTarget, taskUid, 480);
+OFFSET_ASSERT(evtCopyTarget, effectUid, 488);
+
 /// Size 0x48.
 typedef struct evtFileCommand_tag
 {
@@ -152,7 +170,7 @@ OFFSET_ASSERT(evtFileSetArgValuesCmd, pArgValue, 56);
 typedef struct evtFileSetU32Target_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pTarget; ///< 0x38
+    u32 *pTarget; ///< 0x38
 } evtFileSetU32Target;
 SIZE_ASSERT(evtFileSetU32Target, 64);
 OFFSET_ASSERT(evtFileSetU32Target, unk0, 0);
@@ -394,7 +412,7 @@ s64 evtFileAssetGetDispRange(s64 a0, evtCmdWork *a1);
 s64 evtFileReadUInt32Params(evtCmdWork *a0, void *a1, s64 a2);
 void evtFileWriteUInt32Params(void *a0, evtFileUInt32WriteCmd *a1, u8 a2);
 s64 evtMiscAddRenderCmdEnvColorGrade(s64 a1, s64 a2);
-s64 evtFileEnvironmentHDRApply(s64 a1, gfdEnvironmentHDR *pHdr);
+void evtFileEnvironmentHDRApply(s64 a1, gfdEnvironmentHDR *pHdr);
 s64 evtFileEnvironmentDOFRequest(gfdEnvironmentDOF *pParams, void *pWork);
 s64 evtFileEnvironmentDOFApply(s64 a1, gfdEnvironmentDOF *pDof);
 void evtMiscDOFApplyScene(s64 a1, evtCameraDofWork *a2, s64 a3, f64 a4, f64 a5, f64 a6, f32 a7);
@@ -402,8 +420,8 @@ void evtFileCameraDOFSync(s32 a0, evtCameraDofWork *a1, s64 a2, long double a3, 
 s64 evtMiscAddRenderCmdEnvFilter(s64 a1, s64 a2);
 void evtFileEnvironmentShadowApply(s64 a1, gfdEnvironmentShadow *pShadow);
 s64 evtMiscAddRenderCmdEnvHdr(s64 a1, s64 a2);
-s64 evtFileEnvironmentStatusFlagsSet(s64 a1, shdPersonaStatusFlagSet *pFlags);
-s64 evtRenderPacketLink(s64 a1, s64 a2);
+void evtFileEnvironmentStatusFlagsSet(s64 a1, shdPersonaStatusFlagSet *pFlags);
+s64 evtRenderPacketLink(u8 *pFlag, evtCopyTarget *pTarget);
 void evtFileEnvironmentPhysicsApply(s64 a1, gfdEnvironmentPhysics *pPhysics);
 void evtFileCommandParamInput(evtFileCommand *a0, s64 a1, u32 a2, u32 a3);
 #ifdef __cplusplus

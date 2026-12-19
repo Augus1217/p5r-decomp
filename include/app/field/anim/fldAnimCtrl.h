@@ -98,8 +98,8 @@ typedef struct fldAnimCtrl_tag
     u8 padding[3]; ///< 0x1D
     u8 unk20[4]; ///< 0x20
     f32 animEndOffset; ///< 0x24
-    s8 cbKind; ///< 0x28
-    s8 animMode; ///< 0x29
+    u8 cbKind; ///< 0x28
+    u8 animMode; ///< 0x29
     s16 ctrlFlags; ///< 0x2A
     f32 playRate; ///< 0x2C
     u8 unk30[4]; ///< 0x30

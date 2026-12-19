@@ -15,7 +15,7 @@ void appDeviceStubNopA(void)
 
 INCLUDE_ASM(appDeviceStubReturnFalseB);
 INCLUDE_ASM(appDeviceIsOverlayActive);
-s64 appDeviceStubReturnNone(void)
+void appDeviceStubReturnNone(void)
 {
 }
 
@@ -52,7 +52,7 @@ INCLUDE_ASM(appPakDeviceStartStub);
 INCLUDE_ASM(appPakDeviceBeginStub);
 INCLUDE_ASM(appPakDeviceEndCheckStub);
 INCLUDE_ASM(appContentsCheckTaskAdd);
-s64 appPakGetSlotIndex(void)
+void appPakGetSlotIndex(void)
 {
 }
 

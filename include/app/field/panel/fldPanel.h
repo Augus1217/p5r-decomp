@@ -641,7 +641,7 @@ s32 fldPanelCheckVisible(gfdTask *a0);
 s64 fldPanelSyncTaskExist(gfdTask *a0);
 s64 fldPanelGetSpriteHandle(gfdTask *a1, s32 a2);
 s64 fldPanelGetPlgHandle(gfdTask *a1, s32 a2);
-s64 fldPanelSetShowFlag(gfdTask *a0, u64 a1);
+void fldPanelSetShowFlag(gfdTask *id, char flag);
 s32 fldPanelCheckDrawReady(gfdTask *a1);
 s64 fldPanelMapMaskUpdate(gfdTask *result);
 bool fldPanelCheckIdle(gfdTask *a1);

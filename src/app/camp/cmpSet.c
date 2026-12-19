@@ -2,11 +2,12 @@
 #include "app/camp/cmpSet.h"
 #include "app/data/datUnit.h"
 #include "app/data/datGlobal.h"
+#include "app/field/fldObj_4.h"
 
 INCLUDE_ASM(cmpGetUnitAccessorySkill);
 #ifdef NON_MATCHING
 // 4/7 words differ
-s64 datGetPlayerOperation(s64 playerId)
+u16 datGetPlayerOperation(u16 playerId)
 {
     return datGetOperation(datGetPlayerUnit(playerId));
 }
@@ -15,7 +16,7 @@ INCLUDE_ASM(datGetPlayerOperation);
 #endif
 
 INCLUDE_ASM(datSetPlayerOperation);
-s64 cmpGetUnitObservation(s64 a1)
+u16 cmpGetUnitObservation(s64 a1)
 {
     return datGetObservation(datGetPlayerUnit(a1));
 }
@@ -67,9 +68,9 @@ INCLUDE_ASM(cmpInputSlotRelease);
 INCLUDE_ASM(cmpSequenceStep);
 INCLUDE_ASM(cmpSkillListCreate);
 INCLUDE_ASM(cmpSkillGetRef);
-s64 cmpGetSkillSlot(cmpSkillRefs *refs)
+s64 *cmpGetSkillSlot(cmpSkillRefs *refs)
 {
-    return (s64)&refs->pRefSlot;
+    return &refs->pRefSlot;
 }
 
 INCLUDE_ASM(cmpSkillReleaseRefs);

@@ -58,7 +58,7 @@ INCLUDE_ASM(cmmMoGetDayIndex);
 INCLUDE_ASM(cmmMoGetDayWork);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s32 cmmMoGetDayWorkReceive(void)
+s64 cmmMoGetDayWorkReceive(void)
 {
     return 0;
 }

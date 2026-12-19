@@ -6,7 +6,7 @@
 
 void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0)
 {
-    utlMoverWork_s *pMover = (utlMoverWork_s *)a0->pMover;
+    utlMoverWork_s *pMover = a0->pMover;
 
     if (pMover) {
         utlMoverDestroyHandle__(pMover);
@@ -15,12 +15,12 @@ void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0)
     gfdMemFree(a0);
 }
 
-void wpeSpdPlayerInit(wpeSpdPlayer *a0, s64 a1, s32 a2, s64 a3)
+void wpeSpdPlayerInit(wpeSpdPlayer *a0, s64 a1, s32 a2, const char *a3)
 {
     a0->reqPakFile = readReqPakFile(a1, 1);
     a0->loadMode = a2;
     if (a3) {
-        j_strcpy_got(a0->nameBuf, (const char *)a3);
+        j_strcpy_got(a0->nameBuf, a3);
     }
     a0->stateNum = 0;
     a0->targetIdx = -1;

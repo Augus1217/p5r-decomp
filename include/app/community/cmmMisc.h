@@ -196,7 +196,7 @@ void cmmMiscSetEventFlag(u32 a0);
 s16 cmmCnvID(s16 cmmID);
 s32 cmmMoGetDayIndex(u32 days);
 cmmMailOrder_s *cmmMoGetDayWork(u32 days);
-s32 cmmMoGetDayWorkReceive(void);
+s64 cmmMoGetDayWorkReceive(void);
 s32 cmmMoChkDay(u32 days);
 s32 cmmMoChkDayReceive(void);
 u32 cmmMoGetMoney(s32 type, u32 days, s32 idx);

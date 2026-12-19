@@ -13,7 +13,7 @@ bool appSaveDataHeader::CheckRead()
         u32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)gameSaveTableHeadWrite(7, id, (s64)buf);
+            u8 *end = gameSaveTableHeadWrite(7, id, (void *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
@@ -34,7 +34,7 @@ bool appSaveDataHeader::CheckWrite()
         u32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)gameSaveTableHeadRead(7, id, (s64)buf);
+            u8 *end = gameSaveTableHeadRead(7, id, (void *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())

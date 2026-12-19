@@ -23,13 +23,13 @@ INCLUDE_ASM(_ZN14btlResrcHolderD1Ev);
 INCLUDE_ASM(_ZN14btlResrcHolderD0Ev);
 INCLUDE_ASM(btlResrcUnitCreate);
 INCLUDE_ASM(btlBattleStatusSet);
-void btlBattleStatusSave(u32 *a0, btlEnvParamValue *a1)
+void btlBattleStatusSave(btlEnvParam *pParam, btlEnvParamValue *a1)
 {
     a1->isDirty = 1;
-    a1->paramMin = a0[710];
-    a1->paramMax = a0[711];
-    a1->paramBase = a0[712];
-    a1->paramStep = a0[713];
-    a1->paramCur = a0[714];
-    a1->paramNext = a0[715];
+    a1->paramMin = pParam->statusSave[0];
+    a1->paramMax = pParam->statusSave[1];
+    a1->paramBase = pParam->statusSave[2];
+    a1->paramStep = pParam->statusSave[3];
+    a1->paramCur = pParam->statusSave[4];
+    a1->paramNext = pParam->statusSave[5];
 }

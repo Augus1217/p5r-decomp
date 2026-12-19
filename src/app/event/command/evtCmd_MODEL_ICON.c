@@ -9,9 +9,9 @@ INCLUDE_ASM(evtStateClear);
 
 #ifdef NON_MATCHING
 // 4/27 words differ
-s64 evtParamLoadIds(evtLoadIdsCtx *a0, void *a1, s64 a2)
+u32 evtParamLoadIds(evtLoadIdsCtx *a0, void *a1, u8 a2)
 {
-    u32 *pRec = (u32 *)a0->pRec;
+    u32 *pRec = a0->pRec;
     u32 index = 0;
     pRec[0] = evtMiscGetUInt32(a1, &index, a2);
     pRec[1] = evtMiscGetUInt32(a1, &index, a2);
@@ -26,7 +26,7 @@ INCLUDE_ASM(evtParamLoadIds);
 
 void evtLocalOutputUInt32(void *a0, evtOutputCommand *a1, u8 a2)
 {
-    u32 *pOutput = (u32 *)a1->pOutput;
+    u32 *pOutput = a1->pOutput;
     u32 index = 0;
     evtMiscSetUInt32(a0, &index, pOutput[0], a2);
     evtMiscSetUInt32(a0, &index, pOutput[1], a2);

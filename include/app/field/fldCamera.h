@@ -1696,7 +1696,7 @@ void fldCameraSetDoorOffset(fldCameraDoorParam *a0, f32 a1);
 s64 fldCameraSetLerpTime(gfdTask *result, f32 a1);
 s64 fldCameraSetLerpSpeed(gfdTask *result, f32 a1);
 f32 fldCameraGetNowYawAngle(gfdTask *a1);
-long double fldCameraGetNowPitchAngle(gfdTask *a0);
+f32 fldCameraGetNowPitchAngle(gfdTask *pTask);
 f32 fldCameraGetNowRollAngle(gfdTask *id);
 f32 fldCameraGetOffsetZ(gfdTask *a1);
 f32 fldCameraGetOffsetY(gfdTask *a1);

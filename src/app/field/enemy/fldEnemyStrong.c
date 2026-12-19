@@ -28,9 +28,9 @@ s64 fldEnemyStrongCheckEncountHit(fldUnit_t *a1)
 INCLUDE_ASM(fldEnemyStrongCheckEncountHit);
 #endif
 
-s64 fldEmyBaseReleaseTaskIconB(fldEmyBaseOwner *a0, char a1)
+void fldEmyBaseReleaseTaskIconB(fldEmyBaseOwner *a0, bool a1)
 {
-    fldEmyBaseTask *pTask = (fldEmyBaseTask *)a0->pTask;
+    fldEmyBaseTask *pTask = a0->pTask;
 
     fldEmyBaseReleaseTask(pTask, a1 & 1);
     if (pTask->icnId) {

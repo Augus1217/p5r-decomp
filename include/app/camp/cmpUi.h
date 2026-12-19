@@ -159,7 +159,7 @@ OFFSET_ASSERT(cmpUiAnimObjectState, keyTimeW, 100);
 typedef struct cmpUiAnimObject_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pList; ///< 0x18
+    utlListWork_s *pList; ///< 0x18
 } cmpUiAnimObject;
 SIZE_ASSERT(cmpUiAnimObject, 32);
 OFFSET_ASSERT(cmpUiAnimObject, unk0, 0);
@@ -180,7 +180,7 @@ s64 cmpListGroupCreate(void);
 s64 cmpUiAnimFree(cmpPanelSearchObjAnimHandle *a0);
 s64 cmpUiAnimFinish(cmpPanelSearchObjAnimHandle *a0);
 void cmpFlagSet(s32 *a0, s32 a1, char a2);
-s64 j_cmpUiAnimFinish(s64 a1);
+s64 j_cmpUiAnimFinish(cmpUiAnimObjectState *pState);
 utlListNodeWork_s *cmpUiAnimSyncEndPos(cmpUiAnimObjectState *a0);
 void cmpUiAnimUpdate(cmpUiAnimObjectState *a0, f32 a1);
 s32 cmpUiAnimIsIdle(cmpPanelSearchObjAnimHandle *a0);

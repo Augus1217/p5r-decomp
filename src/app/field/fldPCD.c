@@ -11,11 +11,11 @@ INCLUDE_ASM(fldPCDHandleCreate);
 void fldPCDHandleDestroy(fldPCDHandle_t *pHandle)
 {
     if (pHandle->pCurve != 0) {
-        fldCurveFree((fldCurve_t *)pHandle->pCurve);
+        fldCurveFree(pHandle->pCurve);
         pHandle->pCurve = 0;
     }
     if (pHandle->pSubCurve != 0) {
-        fldCurveFree((fldCurve_t *)pHandle->pSubCurve);
+        fldCurveFree(pHandle->pSubCurve);
         pHandle->pSubCurve = 0;
     }
     gfdMemFree(pHandle);
@@ -34,17 +34,17 @@ f32 fldPCDGetFreeRange(fldPCDRange *pRange)
 
 fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle)
 {
-    return (fldCurve_t *)pHandle->pCurve;
+    return pHandle->pCurve;
 }
 
 fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle)
 {
-    return (fldCurve_t *)pHandle->pSubCurve;
+    return pHandle->pSubCurve;
 }
 
-s64 fldPCDGetPosQuery(s64 a1)
+void *fldPCDGetPosQuery(fldPCDHandle_t *a1)
 {
-    return a1 + 48;
+    return a1 + 1;
 }
 
 f32 fldPCDGetDelayTime(fldPCDDelay *pDelay)

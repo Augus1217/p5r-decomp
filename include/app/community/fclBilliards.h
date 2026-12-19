@@ -811,9 +811,9 @@ OFFSET_ASSERT(sprRefObject, refCount, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void royalBilliardsInit(void);
+void royalBilliardsInit(s32 a, s32 b);
 s32 fclBilliardsResultIsEnded(void);
-void royalBilliardsUpdate(void);
+void royalBilliardsUpdate(s32 a0);
 s32 fclBilliardsMainIsEnded(void);
 s64 royalBilliardsEnd(void);
 u32 *fclTecRankInitInput(fclListPanel *a0);

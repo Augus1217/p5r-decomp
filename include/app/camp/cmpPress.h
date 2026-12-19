@@ -535,7 +535,7 @@ s32 fldPressAnyFadeUpdate(fldPressAnyFadeState *a0);
 void gfdSceneApplyExportCamera(gfdExportCameraSource *a0, f32 *a1);
 u32 *cmpUiAnimBuildQuadList(gfdUiAnimDrawWork *a0);
 void cmpUiAnimSetFade(gfdUiAnimDrawWork *a0, u16 a1, u8 a2, f32 a3, f32 a4);
-s64 j_gfdDeviceGetWidthA(void);
+u32 j_gfdDeviceGetWidthA(void);
 s64 j_gfdDeviceGetHeight(void);
 #ifdef __cplusplus
 }

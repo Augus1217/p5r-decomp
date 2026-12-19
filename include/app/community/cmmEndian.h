@@ -169,6 +169,30 @@ OFFSET_ASSERT(cmmEndianPair, first, 0);
 OFFSET_ASSERT(cmmEndianPair, second, 2);
 OFFSET_ASSERT(cmmEndianPair, value, 4);
 
+/// Size 0x18.
+typedef struct cmmEndianRecord_tag
+{
+    s16 kind; ///< 0x0
+    s16 id; ///< 0x2
+    s16 left; ///< 0x4
+    s16 top; ///< 0x6
+    s16 right; ///< 0x8
+    s16 bottom; ///< 0xA
+    s32 size; ///< 0xC
+    s32 offset; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+} cmmEndianRecord;
+SIZE_ASSERT(cmmEndianRecord, 24);
+OFFSET_ASSERT(cmmEndianRecord, kind, 0);
+OFFSET_ASSERT(cmmEndianRecord, id, 2);
+OFFSET_ASSERT(cmmEndianRecord, left, 4);
+OFFSET_ASSERT(cmmEndianRecord, top, 6);
+OFFSET_ASSERT(cmmEndianRecord, right, 8);
+OFFSET_ASSERT(cmmEndianRecord, bottom, 10);
+OFFSET_ASSERT(cmmEndianRecord, size, 12);
+OFFSET_ASSERT(cmmEndianRecord, offset, 16);
+OFFSET_ASSERT(cmmEndianRecord, unk14, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -179,7 +203,7 @@ u16 *cmmEndianSwapBlock(cmmEndianBlock *a0);
 u16 *cmmEndianSwapPair(cmmEndianPair *a0);
 u16 *cmmEndianSwapHalf(cmmEndianHalf *a0);
 u32 *cmmEndianSwapWord(u32 *result);
-s64 cmmEndianSwapRecords(s64 a1);
+cmmEndianRecord *cmmEndianSwapRecords(cmmEndianRecord *pRecords);
 u16 *cmmEndianSwapHalves(cmmShortTen *a0);
 #ifdef __cplusplus
 }

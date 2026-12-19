@@ -3,6 +3,20 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x10.
+typedef struct evtArgValues_tag
+{
+    s32 field_0; ///< 0x0
+    s32 first; ///< 0x4
+    s32 second; ///< 0x8
+    s32 third; ///< 0xC
+} evtArgValues;
+SIZE_ASSERT(evtArgValues, 16);
+OFFSET_ASSERT(evtArgValues, field_0, 0);
+OFFSET_ASSERT(evtArgValues, first, 4);
+OFFSET_ASSERT(evtArgValues, second, 8);
+OFFSET_ASSERT(evtArgValues, third, 12);
+
 /// Size 0x28.
 typedef struct evtCldDoneQueryContext_tag
 {
@@ -67,7 +81,7 @@ OFFSET_ASSERT(evtGameSettingParam, pLink, 32);
 typedef struct evtSaveArgCopy_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgs; ///< 0x38
+    evtArgValues *pArgs; ///< 0x38
 } evtSaveArgCopy;
 SIZE_ASSERT(evtSaveArgCopy, 64);
 OFFSET_ASSERT(evtSaveArgCopy, unk0, 0);
@@ -77,7 +91,7 @@ OFFSET_ASSERT(evtSaveArgCopy, pArgs, 56);
 typedef struct evtSaveArgSync_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgs; ///< 0x38
+    evtArgValues *pArgs; ///< 0x38
 } evtSaveArgSync;
 SIZE_ASSERT(evtSaveArgSync, 64);
 OFFSET_ASSERT(evtSaveArgSync, unk0, 0);
@@ -87,7 +101,7 @@ OFFSET_ASSERT(evtSaveArgSync, pArgs, 56);
 typedef struct evtWorkSaveCmd_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValues; ///< 0x38
+    evtArgValues *pArgValues; ///< 0x38
 } evtWorkSaveCmd;
 SIZE_ASSERT(evtWorkSaveCmd, 64);
 OFFSET_ASSERT(evtWorkSaveCmd, unk0, 0);

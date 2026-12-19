@@ -98,8 +98,8 @@ typedef struct fldPropertyObj_tag
     s32 unkc8; ///< 0xC8
     u8 unkcc[4]; ///< 0xCC
     s64 unkd0; ///< 0xD0
-    s64 pFirstChild; ///< 0xD8
-    s64 unke0; ///< 0xE0
+    fldPropertyObj *pFirstChild; ///< 0xD8
+    fldPropertyObj *unke0; ///< 0xE0
     u8 unke8[2]; ///< 0xE8
     s16 active; ///< 0xEA
     u8 unkec[12]; ///< 0xEC
@@ -107,7 +107,7 @@ typedef struct fldPropertyObj_tag
     u8 unk100[16]; ///< 0x100
     s64 unk110; ///< 0x110
     s64 unk118; ///< 0x118
-    s64 pProperty; ///< 0x120
+    gfdProperty *pProperty; ///< 0x120
 } fldPropertyObj;
 SIZE_ASSERT(fldPropertyObj, 296);
 OFFSET_ASSERT(fldPropertyObj, pOwner, 0);
@@ -210,12 +210,12 @@ void collectHitObjectHierarchyRecursive(gfdNode *pNode, void **pArray, char root
 s64 fldPropertyFreeHitObject(fldPropHitObj_t *a0);
 gfdItemArray *fldPropertyGetGimmickPropList(gfdNode *pNode);
 void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char root);
-s64 fldPropertyCreateMementosItems(s64 a1);
-s64 fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3);
+gfdItemArray *fldPropertyCreateMementosItems(gfdNode *pNode);
+void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, char root);
 char fldPropertyGetPhysicsPropList(gfdNode *pNode, fldPropPhysics_t *pProp);
 char collectPhysicsHierarchyRecursive(gfdNode *pNode, fldPropPhysics_t *pProp, char root);
 s64 fldMaskObjectAssignNodeMDT(gfdNode *pNode);
-s64 fldPropertyCollectSemi(s64 a1);
+gfdItemArray *fldPropertyCollectSemi(gfdNode *pNode);
 s64 fldPropertyAddSemiItems(fldPropertyObj *a0, gfdItemArray *a1, char a3);
 s64 fldPropertyFindKindObj(gfdNode *a1);
 s64 fldPropertyFindLeaf(gfdNode *result, char a1);

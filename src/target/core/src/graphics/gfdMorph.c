@@ -10,10 +10,10 @@ void gfdMorphControllerRelease(gfdMorphController *pMorphCtrl)
 {
     gfdObjectSetNode((gfdObject *)pMorphCtrl, NULL);
     if (pMorphCtrl->pWeights != 0) {
-        gfdMemFree((void *)pMorphCtrl->pWeights);
+        gfdMemFree(pMorphCtrl->pWeights);
     }
     if (pMorphCtrl->pBuffer != 0) {
-        gfdMemFree((void *)pMorphCtrl->pBuffer);
+        gfdMemFree(pMorphCtrl->pBuffer);
     }
     gfdNameClear((gfdName *)(pMorphCtrl + 1));
     gfdChipFree(pMorphCtrl);

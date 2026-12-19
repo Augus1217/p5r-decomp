@@ -58,7 +58,7 @@ INCLUDE_ASM(padDataCheckTrigger);
 s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0)
 {
     if (a0->isEnabled) {
-        return ((u8 *)a0->pFlags)[109];
+        return (a0->pFlags)[109];
     }
     return 128;
 }
@@ -66,25 +66,25 @@ s64 fldGameDataGetMonotoneLevel(fldGameData_t *a0)
 s64 fldGameDataGetMonotoneFade(fldGameData_t *a0)
 {
     if (a0->isEnabled) {
-        return ((u8 *)a0->pFlags)[110];
+        return (a0->pFlags)[110];
     }
     return 128;
 }
 
-s64 padDataGetAxisX(s64 a0)
+s64 padDataGetAxisX(fldGameData_t *a0)
 {
-    fldGameData_t *pad = (fldGameData_t *)a0;
+    fldGameData_t *pad = a0;
     if (pad->isEnabled) {
-        return ((u8 *)pad->pFlags)[111];
+        return (pad->pFlags)[111];
     }
     return 128;
 }
 
-s64 padDataGetAxisY(s64 a0)
+s64 padDataGetAxisY(fldGameData_t *a0)
 {
-    fldGameData_t *pad = (fldGameData_t *)a0;
+    fldGameData_t *pad = a0;
     if (pad->isEnabled) {
-        return ((u8 *)pad->pFlags)[112];
+        return (pad->pFlags)[112];
     }
     return 128;
 }

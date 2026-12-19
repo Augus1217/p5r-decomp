@@ -14,7 +14,7 @@ void gfwActorSetSynchroMeshCulled(gfw::Actor *a0, char a1);
 gfdMesh *gfwActorSetSilhouetteMode(gfw::Actor *a0, gfdRGBA *a1, char a2);
 s64 gfwActorPrepareSubForm(gfw::Actor *a0, u32 a1);
 s32 gfwActorUpdateSubFormMesh(gfwActorTask *a0);
-s64 gfwActorInvokeCallback(s64 a0, gfwActorCallback *a1);
+s64 gfwActorInvokeCallback(void *unused, gfwActorCallback *callback);
 void gfwActorSetConcertedPursuitGunFlag(s64 a0);
 void gfwActorSetConcertedPursuitFlag(s64 a0);
 void gfwActorSetMeshVisible(gfwActorEffectView *a0, char a1);

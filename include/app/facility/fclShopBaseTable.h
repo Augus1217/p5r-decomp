@@ -25,8 +25,8 @@ extern "C" {
 s64 fclShopBaseGetItemRecord(s64 a1);
 s64 fclShopBaseGetSlotRecord(s64 a1);
 s64 fclShopBaseGetTradeRecord(s64 a1);
-s64 fclCmbGetCommonDataEntry(s64 a1);
-ilist_s *fclShopBaseCreateHelpList(u64 a0);
+s64 fclCmbGetCommonDataEntry(s32 shopId);
+ilist_s *fclShopBaseCreateHelpList(s32 shopId);
 s32 fclShopBaseCheckItemListed(s64 a1);
 s32 fclCheckHiddenItem(s64 a1);
 s32 fclCommonCheckHelp(s64 a1);

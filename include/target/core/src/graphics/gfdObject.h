@@ -89,16 +89,16 @@ extern "C" {
 #endif
 void gfdObjectInitialize(gfdObject *pObject, u32 id);
 void gfdObjectSetNode(gfdObject *pObject, gfdNode *pNode);
-s64 gfdObjectClone(u32 *a1);
+gfdObject *gfdObjectClone(gfdObject *pObject);
 void gfdObjectReleaseDelayed(gfdObject *pObject);
-s64 gfdObjectRelease(gfdMesh *a0);
+void gfdObjectRelease(gfdObject *pObject);
 void gfdObjectApplyKey(gfdObject *pObject, gfdKeyTrack *pKey);
 void gfdObjectSetVisible(gfdObject *pObject, char visible);
 void gfdObjectSetCulled(gfdObject *pObject, char cull);
 gfdObject *gfdObjectStreamRead(gfdStream *pStream);
 s32 gfdObjectStreamWrite(gfdStream *pStream, gfdObject *pObject);
 char *gfdObjectGetIdName(gfdObject *pObject);
-s64 gfdObjectAddRef(u32 *a1);
+void gfdObjectAddRef(gfdObject *pObject);
 s32 gfdObjectIsCloneable(u32 *object);
 char gfdObjectCheckDirtied(gfdObject *pObject, u32 mask);
 u64 gfdObjectEntrySyncCallback(s32 a1, s64 a2, gfdMesh *a3, s64 a4, s64 a5, gfdMesh *a6, gfdMesh *a7, s32 a8);

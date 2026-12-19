@@ -267,7 +267,7 @@ OFFSET_ASSERT(resrcSoundHoldStop, pRes, 5864);
 typedef struct resrcSoundHold_tag
 {
     u8 unk0[592]; ///< 0x0
-    s64 pSndPlayer; ///< 0x250
+    gfdItemArray *pSndPlayer; ///< 0x250
 } resrcSoundHold;
 SIZE_ASSERT(resrcSoundHold, 600);
 OFFSET_ASSERT(resrcSoundHold, unk0, 0);
@@ -349,7 +349,7 @@ void resrcSoundPlayerPrepare(appResrcUnit *pRes, s32 playerID, s32 cueID, s32 fl
 s64 resrcSoundPlayerCheckPrepare(appResrcUnit *a0, s32 a1);
 s64 resrcSoundUpdateHandles(resrcSoundHold *a0, s32 a1);
 void resrcSoundPlayerSetSelectorLabel(appResrcUnit *a0, s32 a1, char *a2, char *a3);
-s64 resrcSoundPlayerSetAisac(appResrcUnit *a0, s32 a1, u32 a2, f32 a3);
+s32 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3);
 appResrcUnit *resrcSoundMeshLinkSe(appResrcUnit *result, s64 a1, s16 a3);
 void resrcSoundMeshUnlinkSe(s64 a1);
 void resrcSoundMotionSeUpdate(appResrcUnit *a0);

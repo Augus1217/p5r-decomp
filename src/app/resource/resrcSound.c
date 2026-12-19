@@ -220,7 +220,7 @@ s64 resrcSoundPlayerCheckPrepare(appResrcUnit *pRes, s32 playerID)
 
 INCLUDE_ASM(resrcSoundUpdateHandles);
 INCLUDE_ASM(resrcSoundPlayerSetSelectorLabel);
-s64 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3)
+s32 resrcSoundPlayerSetAisac(appResrcUnit *pRes, s32 playerID, u32 a2, f32 a3)
 {
     gfdItemArray *pPlayers = pRes->pSndPlayer;
     u64 count = (u32)pPlayers->count;

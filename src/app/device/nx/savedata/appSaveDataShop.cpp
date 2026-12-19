@@ -7,14 +7,14 @@ INCLUDE_ASM(_ZN15appSaveDataShop7GetSizeEv);
 
 bool appSaveDataShop::Store()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u8 *buf = (u8 *)m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datStore_shop(47, id, buf);
-            if (end != 0)
+            u8 *end = datStore_shop(47, id, buf);
+            if (end != nullptr)
             {
                 if ((u64)(end - buf) <= (u64)GetSize())
                 {
@@ -28,14 +28,14 @@ bool appSaveDataShop::Store()
 
 bool appSaveDataShop::Load()
 {
-    s64 buf = m_pBuffer;
-    if (buf != 0)
+    u8 *buf = (u8 *)m_pBuffer;
+    if (buf != nullptr)
     {
         u32 id = m_Id;
         if (id != 0)
         {
-            s64 end = datLoad_shop(47, id, buf);
-            if (end != 0)
+            u8 *end = datLoad_shop(47, id, buf);
+            if (end != nullptr)
             {
                 if ((u64)(end - buf) <= (u64)GetSize())
                 {
@@ -49,9 +49,9 @@ bool appSaveDataShop::Load()
 
 #ifdef NON_MATCHING
 // 19/20 words differ
-s64 appSaveDataShop::SwapByteOrder()
+bool appSaveDataShop::SwapByteOrder()
 {
-    fclPublicShopStock *stock = (fclPublicShopStock *)m_pBuffer;
+    fclPublicShopStock *stock = m_pBuffer;
     if (stock != nullptr)
     {
         for (s32 i = 100; i != 0; i--)

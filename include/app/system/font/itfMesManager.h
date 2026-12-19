@@ -719,7 +719,7 @@ OFFSET_ASSERT(itfMessageManager, unk1c, 28);
 struct itfMsgProcedure_s
 {
     u8 unk0[8]; ///< 0x0
-    s64 pCallback; ///< 0x8
+    s32(*pCallback)(s32, s32); ///< 0x8
     s64 pExecute; ///< 0x10
     u8 unk18[16]; ///< 0x18
     s32 procMode; ///< 0x28
@@ -903,10 +903,10 @@ void itfMesManagerDrawBacklog(void);
 void itfMesMngBacklogDrawStart(void);
 void itfMesMngBacklogDrawEnd(void);
 s64 j_itfBacklogDrawCheck(void);
-s64 itfMesManagerBacklogEventShow(void);
+gfdTask *itfMesManagerBacklogEventShow(void);
 gfdTask *itfMesManagerBacklogEventHide(gfdTask *a0);
 s64 itfMesManagerBacklogEventReset(void);
-void itfMesManagerVoiceCreate(s64 a1);
+void itfMesManagerVoiceCreate(s32 a1);
 s64 itfMesManagerVoiceDestroy(void);
 void itfMesManagerChatStart(void);
 void itfMesMngChatStartOneTime(void);

@@ -21,7 +21,7 @@ INCLUDE_ASM(fldUnitCheckValidAndFlagged);
 INCLUDE_ASM(fldUnitSetTask);
 gfdTask *fldUnitGetEffectTask(fldUnitEffectRef *a0)
 {
-    return (gfdTask *)a0->pTask;
+    return a0->pTask;
 }
 
 INCLUDE_ASM(fldUnitMoveUpdate);
@@ -210,7 +210,7 @@ INCLUDE_ASM(fldUnitReqRippleFlare);
 INCLUDE_ASM(fldUnitSetRainFootEnable);
 #ifdef NON_MATCHING
 // 1/3 words differ
-s64 fldUnitGetPoseFlag(fldUnitPoseFlags *a0)
+s32 fldUnitGetPoseFlag(fldUnitPoseFlags *a0)
 {
     return (a0->flags >> 3) & 1;
 }
@@ -264,7 +264,7 @@ INCLUDE_ASM(fldUnitSetPersonalWait);
 INCLUDE_ASM(fldUnitSetResource);
 gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *a0)
 {
-    return (gfdTask *)a0->pTask;
+    return a0->pTask;
 }
 
 INCLUDE_ASM(fldUnitReleaseResources);

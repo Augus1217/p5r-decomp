@@ -379,7 +379,7 @@ OFFSET_ASSERT(fldSmokeBallInitWork, unk630, 1588);
 typedef struct fldSmokeBallReadyWork_tag
 {
     u8 unk0[40]; ///< 0x0
-    s64 pTask; ///< 0x28
+    gfdTask *pTask; ///< 0x28
     fldSmokeBallWaitFlags *pWaitFlags; ///< 0x30
 } fldSmokeBallReadyWork;
 SIZE_ASSERT(fldSmokeBallReadyWork, 56);
@@ -770,12 +770,12 @@ OFFSET_ASSERT(fldSmokeBallWork, step, 1582);
 extern "C" {
 #endif
 s64 fldSmokeBallTaskUpdate(gfdTask *a1, f32 a2);
-s64 fldSmokeBallTaskRelease(gfdTask *a0);
+void fldSmokeBallTaskRelease(gfdTask *a0);
 __n128 fldUnqActionSetParam(gfdTask *a1, s64 a2);
 s32 fldUnqActionIsDone(gfdTask *a1);
 s64 fldUnqActionSetAbort(gfdTask *result);
 s32 fldUnqActionIsPaused(gfdTask *a1);
-s64 fldUnqActionSetPaused(gfdTask *a0, u64 a1);
+void fldUnqActionSetPaused(gfdTask *a0, bool paused);
 bool fldLocalCheckSmkBallEnd(gfdTask *a1);
 bool fldLocalCheckSmkBall(gfdTask *a1);
 gfdTask *fldSmokeBallLoad(fldSmokeBallInitWork *a0);
@@ -785,7 +785,7 @@ s32 fldSmokeBallUpdateState(fldSmokeBallUpdateWork *a0, f32 a1);
 appResrcUnit *fldSmokeBallRestoreUnit(fldSmokeBallEndWork *a0);
 gfdTask *fldWeatherStart(gfdTask *a1, s64 a2);
 s64 fldNoop_1(void);
-s64 fldWeatherEnd(gfdTask *a0);
+void fldWeatherEnd(gfdTask *a0);
 #ifdef __cplusplus
 }
 #endif

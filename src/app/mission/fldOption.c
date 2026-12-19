@@ -4,7 +4,7 @@
 INCLUDE_ASM(fldOptionInitDefaults);
 #ifdef NON_MATCHING
 // 6/20 words differ
-s64 fldOptionInitLanguage(fldOptionLanguage *a0)
+void fldOptionInitLanguage(fldOptionLanguage *a0)
 {
     s16 lang = 6614;
     s32 result = appResrcSysGetMovieFlag();
@@ -14,7 +14,6 @@ s64 fldOptionInitLanguage(fldOptionLanguage *a0)
     }
     a0->langId = lang;
     a0->setting = 0x200000064LL;
-    return result;
 }
 
 #else

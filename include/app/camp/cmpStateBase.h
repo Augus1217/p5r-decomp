@@ -89,7 +89,7 @@ OFFSET_ASSERT(cmpSystemMenuAllocator, pSlot, 0);
 /// Size 0x58.
 typedef struct cmpSystemMenuObject_tag
 {
-    s64 vtbl; ///< 0x0
+    void **vtbl; ///< 0x0
     cmpSystemMenuAllocator *pAllocator; ///< 0x8
     s64 pRoot; ///< 0x10
     s64 pParent; ///< 0x18
@@ -119,10 +119,10 @@ extern "C" {
 #endif
 void cmpStateBaseSet(_cmpStateBase_t *pWork, s32 state, s32 frame);
 void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame);
-s64 cmpStateBaseUpdateRate(cmpStateBaseWork *a0, f32 a1);
+s32 cmpStateBaseUpdateRate(cmpStateBaseWork *pWork, f32 rate);
 f32 cmpStateBaseCalcRate(cmpStateBaseWork *a0, s32 a1, f32 a3, f32 a4);
-void cmpSystemMenuInit(cmpSystemMenuObject *a0, s64 a1);
-u32 *cmpObjectGroupRelease(cmpSystemMenuObject *a0);
+void cmpSystemMenuInit(cmpSystemMenuObject *pObj, cmpSystemMenuAllocator *pAllocator);
+s64 cmpObjectGroupRelease(cmpSystemMenuObject *pObj);
 #ifdef __cplusplus
 u32 *cmpObjectGroupDelete(cmpObjectGroup *a1);
 #else

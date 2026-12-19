@@ -12,7 +12,7 @@ void shdBitOFF(u32 bit)
     datSetFlag(bit, 0);
 }
 
-s64 itfSetFlag(s64 flagNo, s64 value)
+void itfSetFlag(s32 flagNo, char value)
 {
     datSetFlag(flagNo, value & 1);
 }

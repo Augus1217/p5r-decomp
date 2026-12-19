@@ -110,15 +110,15 @@ extern "C" {
 #endif
 void mesAssistProcessStart(void);
 void *mesAssistMessageCalc(gfdTask *id, f32 deltaTime);
-s64 mesAssistGetSpriteWork(s64 a1);
+void *mesAssistGetSpriteWork(s32 slotId);
 mesAssist_F11130_ret_t *mesAssistFindSlot(mesAssistList_t *a0, s32 a1);
 iitem_s *mesAssistGetSpriteFirst(s32 a1);
 iitem_s *mesAssistGetSpriteSecond(s32 a1);
-s64 mesAssistGetEntry(s64 a1);
+void *mesAssistGetEntry(s32 index);
 s32 mesSyncSpriteMessageAssist(void);
 void mesSetDataMessageAssist(void *pData);
-s64 mesAssistRequest(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-s64 mesAssistRequestSimple(s64 a1, s64 a2, s64 a3, s64 a4);
+s64 mesAssistRequest(s64 a1, s64 a2, u32 a3, u32 a4, u32 a5);
+s32 mesAssistRequestSimple(s64 a1, s64 a2, u32 a3, u32 a4);
 s32 mesChkStateMessageAssist(void);
 s32 mesChkStateMessageAssistEx(s32 speakerID, s32 Index);
 void mesResetMessageAssist(void);

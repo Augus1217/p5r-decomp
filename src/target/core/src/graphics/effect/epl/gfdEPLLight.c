@@ -18,7 +18,7 @@ void gfdEPLLightSceneStreamRead(gfdStream *pStream, void *p)
     pParams->colorA = gfdStreamReadUInt32(pStream);
     pParams->colorB = gfdStreamReadUInt32(pStream);
     pParams->colorC = gfdStreamReadUInt32(pStream);
-    if ((u32)pStream->header.version >= 0x1104911u) {
+    if (pStream->header.version >= 0x1104911u) {
         pParams->angleX = gfdStreamReadFloat(pStream);
         pParams->angleY = gfdStreamReadFloat(pStream);
         pParams->angleZ = gfdStreamReadFloat(pStream);
@@ -68,16 +68,16 @@ u32 gfdEPLLightGetTypeMax()
 INCLUDE_ASM(gfdEPLLightGetName);
 void gfdEPLLightSetAsset(gfdEPLLightAssetSlot *a0, gfdAsset *pAsset, u32 slot)
 {
-    gfdEPLMaterialCreate_ret_t *pMaterial;
+    gfdAsset **pMaterial;
 
     if (a0->pAsset) {
         gfdEPLMaterialRelease((gfdAsset **)a0->pAsset);
-        a0->pAsset = 0;
+        a0->pAsset = NULL;
     }
     if (pAsset) {
         pMaterial = gfdEPLMaterialCreate(pAsset);
-        a0->pAsset = (s64)pMaterial;
-        gfdMeshSetNode((gfdMesh *)pMaterial->pMesh, (gfdNode *)a0->pNode);
+        a0->pAsset = (gfdEPLLight_tag_88_t *)pMaterial;
+        gfdMeshSetNode((gfdMesh *)pMaterial[1], a0->pNode);
     }
 }
 

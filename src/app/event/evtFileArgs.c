@@ -46,7 +46,7 @@ void evtFileSkipReset(s64)
 
 #ifdef NON_MATCHING
 // 17/30 words differ
-s64 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1)
+u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1)
 {
     evtFileSkyData *pSky = a1->pSky;
     gfdDevMemSetZero(pSky, 16);

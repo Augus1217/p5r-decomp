@@ -78,16 +78,6 @@ OFFSET_ASSERT(utlListCtrlParam, unk2c, 44);
 OFFSET_ASSERT(utlListCtrlParam, lockBits, 48);
 OFFSET_ASSERT(utlListCtrlParam, unk34, 56);
 
-/// Size 0x4.
-struct utlListCtrlUpdate_ret_t
-{
-    u8 unk0[2]; ///< 0x0
-    s16 unk2; ///< 0x2
-};
-SIZE_ASSERT(utlListCtrlUpdate_ret_t, 4);
-OFFSET_ASSERT(utlListCtrlUpdate_ret_t, unk0, 0);
-OFFSET_ASSERT(utlListCtrlUpdate_ret_t, unk2, 2);
-
 /// Size 0x3C.
 struct utlListCtrlWork_s
 {
@@ -154,8 +144,8 @@ void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock
 s64 utlListCtrlSetFlagBit1(utlListCtrlWork_s *a0, u64 a1);
 void utlListCtrlSetFlagBit2(u32 *a0, char a1);
 s64 utlListCtrlSetItemNum(utlListCtrlWork_s *a0, u64 a1);
-s64 utlListCtrlSetKeyConfig(utlListCtrlWork_s *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
-utlListCtrlUpdate_ret_t *utlListCtrlUpdate(utlListCtrlWork_s *a0);
+utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *a1, s32 padNo, s16 nextItem, s16 prevItem, s16 nextPage, s16 prevPage);
+s32 utlListCtrlUpdate(utlListCtrlWork_s *a0);
 s32 utlListCtrlGetItemDispNum(utlListCtrlWork_s *a0);
 s64 utlListCtrlSetItemDrawMax(utlListCtrlWork_s *a0, u64 a1);
 void utlListCtrlArgSetLockCursor(utlListCursorLockState *a0, s32 a1);

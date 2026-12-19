@@ -3,14 +3,22 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+class btlCutsceneEntryOwner_tag
+{
+public:
+    virtual ~btlCutsceneEntryOwner_tag();
+};
+SIZE_ASSERT(btlCutsceneEntryOwner, 8);
+
 /// Size 0x30.
 typedef struct btlCutsceneEntry_tag
 {
     btlCutsceneEntry *pNext; ///< 0x0
     u8 unk8[16]; ///< 0x8
-    s64 pAllocator; ///< 0x18
-    s64 pSmartNode; ///< 0x20
-    s64 pOwner; ///< 0x28
+    gfw::SmartPointerBase *pAllocator; ///< 0x18
+    gfw::SmartPointerBase *pSmartNode; ///< 0x20
+    btlCutsceneEntryOwner *pOwner; ///< 0x28
 } btlCutsceneEntry;
 SIZE_ASSERT(btlCutsceneEntry, 48);
 OFFSET_ASSERT(btlCutsceneEntry, pNext, 0);

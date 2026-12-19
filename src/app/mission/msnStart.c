@@ -15,7 +15,7 @@ INCLUDE_ASM(msnStartProc);
 void msnStartDell(gfdTask *id)
 {
     msnExecuteDrawWork *workData = (msnExecuteDrawWork *)id->workData;
-    gfdTextureRelease((gfdTexture *)workData->pTex);
+    gfdTextureRelease(workData->pTex);
     gfdMemFree(workData);
 }
 
@@ -52,7 +52,7 @@ void msnStartRenderCallback(void *pData, msnExecuteDrawWork *a1)
         {0.0f, 720.0f, 0.0f, -1, 0.0f, 1.0f},
         {1280.0f, 720.0f, 0.0f, -1, 1.0f, 1.0f},
     };
-    shdIm2DRenderPrimitive(4, vertices, 4, 0, (gfdTexture *)a1->pTex);
+    shdIm2DRenderPrimitive(4, vertices, 4, 0, a1->pTex);
 }
 
 #else

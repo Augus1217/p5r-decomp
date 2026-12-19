@@ -55,6 +55,18 @@ SIZE_ASSERT(fldFlagDoneObj, 4);
 OFFSET_ASSERT(fldFlagDoneObj, flags, 0);
 OFFSET_ASSERT(fldFlagDoneObj, doneState, 2);
 
+/// Size 0x8.
+typedef struct fldPanelStampRange_tag
+{
+    s16 modelNo; ///< 0x0
+    s16 value; ///< 0x2
+    u8 unk4[4]; ///< 0x4
+} fldPanelStampRange;
+SIZE_ASSERT(fldPanelStampRange, 8);
+OFFSET_ASSERT(fldPanelStampRange, modelNo, 0);
+OFFSET_ASSERT(fldPanelStampRange, value, 2);
+OFFSET_ASSERT(fldPanelStampRange, unk4, 4);
+
 /// Size 0x194.
 typedef struct fldTaskObj_tag
 {
@@ -121,21 +133,21 @@ OFFSET_ASSERT(fldWipeTexture, flags, 560);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 *fldObjSetRequest(fldPanelStampRange *a0);
+fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0);
 bool fldObjIsActive(u8 *a1);
 void fldObjUpdate(fldFadeObj *a0, s16 a1, f32 a2);
 void fldWipeDraw_1(s64 a0, fldWipeSpriteArg *a1);
 void fldObjReleaseAll_0(fldCaptureBuffers *a0);
 void fldObjRelease(fldPanelMeshSlot *a0);
 bool fldObjIsDone(fldFlagDoneObj *a0);
-s64 fldRenderStateSetup(void);
+void fldRenderStateSetup(void);
 void fldScreenTextureDraw_1(gfdTexture *a0);
 s32 fldWipeTextureWorkSize(void);
 gfdTexture *fldWipeTextureCreate_0(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateAlt(fldWipeTexture *a0);
 gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0);
 s32 fldSpritePrepare(fldSprite *a0);
-s64 fldObjInit(fldTaskObj *a0);
+fldTaskObj *fldObjInit(fldTaskObj *a0);
 #ifdef __cplusplus
 }
 #endif

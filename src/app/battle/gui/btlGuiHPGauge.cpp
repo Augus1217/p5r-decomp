@@ -36,7 +36,7 @@ INCLUDE_ASM(_ZN3btl10guiHPGaugeD0Ev);
 f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *a0)
 {
     f32 rate = a0->rate28;
-    return rate / (f32)(s32)datGetMaxHP(a0->pUnit);
+    return rate / (f32)datGetMaxHP(a0->pUnit);
 }
 
 #else
@@ -48,7 +48,7 @@ INCLUDE_ASM(btlGuiHpGaugeGetHpRate);
 f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *a0)
 {
     f32 rate = a0->rate20;
-    return rate / (f32)(s32)datGetMaxHP(a0->pUnit);
+    return rate / (f32)datGetMaxHP(a0->pUnit);
 }
 
 #else

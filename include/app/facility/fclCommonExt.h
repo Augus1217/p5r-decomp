@@ -18,9 +18,9 @@ extern "C" {
 #endif
 s32 fclCommonGetCmbHelp(s32 type);
 s64 fclScript_CALL_EXROOT_END_DRAW(void);
-s64 cldHitSpreadFinish(gfdTask *a1);
+s64 cldHitSpreadFinish(gfdTask *pTask);
 s64 cldFadeDraw(s64 a0, cldFadeDrawState *a1);
-s64 cldSetDrawRenderState(void);
+void cldSetDrawRenderState(void);
 #ifdef __cplusplus
 }
 #endif

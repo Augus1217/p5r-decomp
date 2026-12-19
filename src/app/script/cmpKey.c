@@ -14,10 +14,10 @@ INCLUDE_ASM(cmpKeyHelpGetText);
 INCLUDE_ASM(cmpKeyHelpGetButtonMask);
 #ifdef NON_MATCHING
 // 4/10 words differ
-s32 cmpKeyHelpIsIdInSet(s64 a1)
+s32 cmpKeyHelpIsIdInSet(u32 a1)
 {
     s32 inSet = ((1 << a1) & 0x100001C0) ? 1 : 0;
-    if ((u32)a1 > 0x1C)
+    if (a1 > 0x1C)
         inSet = 0;
     return inSet;
 }

@@ -3,28 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x20.
-typedef struct gfdFloatVec_tag
-{
-    s32 flags; ///< 0x0
-    f32 minX; ///< 0x4
-    f32 minY; ///< 0x8
-    f32 minZ; ///< 0xC
-    f32 maxX; ///< 0x10
-    f32 maxY; ///< 0x14
-    f32 maxZ; ///< 0x18
-    u8 unk1c[4]; ///< 0x1C
-} gfdFloatVec;
-SIZE_ASSERT(gfdFloatVec, 32);
-OFFSET_ASSERT(gfdFloatVec, flags, 0);
-OFFSET_ASSERT(gfdFloatVec, minX, 4);
-OFFSET_ASSERT(gfdFloatVec, minY, 8);
-OFFSET_ASSERT(gfdFloatVec, minZ, 12);
-OFFSET_ASSERT(gfdFloatVec, maxX, 16);
-OFFSET_ASSERT(gfdFloatVec, maxY, 20);
-OFFSET_ASSERT(gfdFloatVec, maxZ, 24);
-OFFSET_ASSERT(gfdFloatVec, unk1c, 28);
-
 /// Size 0x10.
 typedef struct gfdHalfVec_tag
 {

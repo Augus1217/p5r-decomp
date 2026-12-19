@@ -33,8 +33,8 @@ extern "C" {
 #endif
 s64 fldGetOverlayTaskSize(void);
 void fldCaptureOverlayTexture(fldOverlayCapture *a0, long double a1);
-u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, u32 a2, char *a3, u32 a4);
-s64 fldDrawOverlay(s64 ctx, fldOverlay *pOverlay);
+u64 *fldAddOverlayDrawPacket(fldOverlayTask *pTask, f32 timer, s64 a2, char *a3, s64 a4);
+void fldDrawOverlay(void *ctx, fldOverlay *pOverlay);
 gfdTexture *fldScrWipeRainLoad(gfdTexture **pWipe, long double a1);
 #ifdef __cplusplus
 }

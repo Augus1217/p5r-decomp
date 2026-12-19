@@ -478,7 +478,7 @@ typedef struct gfdScene_tag
     u8 flags; ///< 0x4
     u8 unk5[3]; ///< 0x5
     s64 pEnvironment; ///< 0x8
-    s64 pCamera; ///< 0x10
+    gfdCamera *pCamera; ///< 0x10
     s64 pLightA; ///< 0x18
     s64 pLightB; ///< 0x20
     s64 pLightC; ///< 0x28
@@ -583,7 +583,7 @@ s64 gfdSceneRemoveDelayedPlacementLight(gfdSceneLightBuffer *a0, gfdLight *a1, u
 void gfdSceneSetCamera(gfdScene *pScene, gfdCamera *pCamera);
 gfdCamera *gfdSceneGetCamera(gfdScene *pScene);
 void gfdSceneSetLight(gfdScene *pScene, u32 index, gfdLight *pLight);
-gfdLight *gfdSceneGetLight(u64 a0, u64 a1);
+gfdLight *gfdSceneGetLight(gfdScene *pScene, u32 index);
 void gfdSceneSetShadowLight(gfdScene *pScene, u32 index, gfdLight *pLight);
 s64 gfdSceneGetField(s64 scene, u32 index);
 s64 gfdSceneFieldSetIndividualLight(gfdSceneData *a0, gfdLight *a1);

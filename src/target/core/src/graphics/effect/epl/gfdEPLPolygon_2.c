@@ -7,7 +7,7 @@
 INCLUDE_ASM(gfdEPLSpriteInit);
 #ifdef NON_MATCHING
 // 3/32 words differ
-s64 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
+s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams)
 {
     pParams->numKeys = gfdStreamReadUInt32(pStream);
     pParams->blendMode = gfdStreamReadUInt32(pStream);

@@ -17,7 +17,7 @@ OFFSET_ASSERT(btlResultFriendPsLvUpData, lvUpType, 4);
 typedef struct btlResultFriendPsLvUpRenderArg_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pTask; ///< 0x18
+    gfdTask *pTask; ///< 0x18
 } btlResultFriendPsLvUpRenderArg;
 SIZE_ASSERT(btlResultFriendPsLvUpRenderArg, 32);
 OFFSET_ASSERT(btlResultFriendPsLvUpRenderArg, unk0, 0);

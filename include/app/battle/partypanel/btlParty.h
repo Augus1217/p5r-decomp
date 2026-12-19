@@ -42,7 +42,7 @@ typedef struct btlGuiInput_tag
     u8 unk0[16]; ///< 0x0
     u8 inputEnabled; ///< 0x10
     u8 unk11[55]; ///< 0x11
-    s64 inputHandle; ///< 0x48
+    fldInputHandle *inputHandle; ///< 0x48
 } btlGuiInput;
 SIZE_ASSERT(btlGuiInput, 80);
 OFFSET_ASSERT(btlGuiInput, unk0, 0);

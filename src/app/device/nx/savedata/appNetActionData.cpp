@@ -7,7 +7,7 @@ INCLUDE_ASM(_ZN16appNetActionData7GetSizeEv);
 
 bool appNetActionData::Load()
 {
-    u16 *buf = (u16 *)m_pBuffer;
+    u16 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_SlotId;
@@ -28,7 +28,7 @@ bool appNetActionData::Load()
 
 bool appNetActionData::Store()
 {
-    u16 *buf = (u16 *)m_pBuffer;
+    u16 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_SlotId;
@@ -49,9 +49,9 @@ bool appNetActionData::Store()
 
 #ifdef NON_MATCHING
 // 41/43 words differ
-s64 appNetActionData::Prepare()
+bool appNetActionData::Prepare()
 {
-    u16 *buf = (u16 *)m_pBuffer;
+    u16 *buf = m_pBuffer;
     if (buf == nullptr)
     {
         return 0;

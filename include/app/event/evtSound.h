@@ -155,7 +155,7 @@ void evtSoundRelease(s64 a1);
 s64 evtSoundStopAll(void);
 sndAppPlayer *evtSoundFadeOutMainPlayer(u64 a0);
 s64 evtSoundStopSE(s64 a1, s64 a2);
-s64 evtSoundStopBGM(s32 fadeTime);
+void evtSoundStopBGM(s32 fadeTime);
 s64 evtSoundFadeOutPlayers(s64 a1);
 void evtSoundStopVoice(u32 a0);
 s64 evtCtrlSetSoundPause(char isPause);

@@ -43,7 +43,7 @@ s64 campSequenceKill(void)
 
     if (pTask)
     {
-        return gfdTaskKill(pTask);
+        gfdTaskKill(pTask);
     }
     return (s64)pTask;
 }

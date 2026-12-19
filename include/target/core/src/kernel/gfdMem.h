@@ -6,11 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 j_gfdMemAllocCore_0(s64 a1);
-s64 appAllocAligned(s64 a1, s64 a2);
-s64 gfdMemCallocCore(s64 a1, s64 a2);
-s64 j_gfdMemFree_2(s64 a1);
-s64 appGetEvtFileCache(void);
+void *j_gfdMemAllocCore_0(s64 size);
+void *appAllocAligned(u32 size, s64 align);
+void *gfdMemCallocCore(u32 count, s64 size);
+void j_gfdMemFree_2(void *p);
+evtFileCacheManager *appGetEvtFileCache(void);
 s64 appPakFileCacheCreate(void);
 s32 appIsEvtFileCacheEnabled(void);
 void appPakReadSyncNoop(void);

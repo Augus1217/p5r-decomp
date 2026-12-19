@@ -25,16 +25,6 @@ OFFSET_ASSERT(gfdAssetHolder, unk0, 0);
 OFFSET_ASSERT(gfdAssetHolder, pAsset, 16);
 
 /// Size 0x10.
-struct gfdEPLMaterialCreate_ret_t
-{
-    gfdAsset *pAsset; ///< 0x0
-    s64 pMesh; ///< 0x8
-};
-SIZE_ASSERT(gfdEPLMaterialCreate_ret_t, 16);
-OFFSET_ASSERT(gfdEPLMaterialCreate_ret_t, pAsset, 0);
-OFFSET_ASSERT(gfdEPLMaterialCreate_ret_t, pMesh, 8);
-
-/// Size 0x10.
 typedef struct gfdEPLParameter_tag
 {
     void *data; ///< 0x0
@@ -59,7 +49,7 @@ OFFSET_ASSERT(gfdResourceRef, pResource, 16);
 #ifdef __cplusplus
 extern "C" {
 #endif
-gfdEPLMaterialCreate_ret_t *gfdEPLMaterialCreate(gfdAsset *a0);
+gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset);
 void gfdEPLMaterialRelease(gfdAsset **a1);
 gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4);
 s32 gfdEPLMaterialGetAssetType(u32 **a1);

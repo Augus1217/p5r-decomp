@@ -1,9 +1,5 @@
 #include "include_asm.h"
 #include "app/event/evtCommandPfx.h"
-#include "app/event/evtCommand_2.h"
-#include "app/utility/utlMover.h"
-#include "target/ps3/src/device/gfdDeviceMemory.h"
-#include "app/event/evtFileCommand.h"
 
 INCLUDE_ASM(evtCommandRequestPfxShape);
 INCLUDE_ASM(evtMoverPfxUpdate);

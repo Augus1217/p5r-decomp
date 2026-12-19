@@ -30,7 +30,7 @@ void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp)
 INCLUDE_ASM(gfdShaderVertexReleaseInside);
 #ifdef NON_MATCHING
 // 4/21 words differ
-s64 gfdShaderSetProgram(s64 ot, s64 shader)
+void gfdShaderSetProgram(u32 ot, gfdShaderVertexRef *shader)
 {
     u32 prio = ot;
     gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);
@@ -61,7 +61,7 @@ void gfdShaderObjectFree(gfdShaderObjectBlock *a0)
 INCLUDE_ASM(gfdMaterialShaderRelease);
 #ifdef NON_MATCHING
 // 4/21 words differ
-s64 gfdShaderSetVariant(s64 ot, s64 shader)
+void gfdShaderSetVariant(u32 ot, gfdShaderFragmentRef *shader)
 {
     u32 prio = ot;
     gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);

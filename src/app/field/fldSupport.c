@@ -69,7 +69,7 @@ INCLUDE_ASM(fldTaskGetHighFlags);
 INCLUDE_ASM(fldTaskGetLastValue);
 #ifdef NON_MATCHING
 // 2/11 words differ
-s32 fldGetValueBonus(s64 a1, s64 a2)
+s32 fldGetValueBonus(s16 a1, s32 a2)
 {
     u32 value = a2;
     if (fldLocalCheckTBoxOpenFlag(a1) & 1) {

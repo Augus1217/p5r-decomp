@@ -52,7 +52,7 @@ typedef struct fldSpdPlayerObjects_tag
 {
     u8 unk0[380]; ///< 0x0
     s32 objNum; ///< 0x17C
-    s64 pObjInit; ///< 0x180
+    fldSpdObjectInit *pObjInit; ///< 0x180
 } fldSpdPlayerObjects;
 SIZE_ASSERT(fldSpdPlayerObjects, 392);
 OFFSET_ASSERT(fldSpdPlayerObjects, unk0, 0);

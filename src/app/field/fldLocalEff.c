@@ -34,7 +34,7 @@ void fldLocalEffHandleSetAlpha(fldEffHandle *a0, char a1)
 
 #ifdef NON_MATCHING
 // 2/3 words differ
-s64 fldFieldDataPath(void)
+const char *fldFieldDataPath(void)
 {
     return (s64)"field/data/field.FGF";
 }

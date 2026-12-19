@@ -30,7 +30,7 @@ void fclBankManagerSetIconPosTable(s64 a0, s32 a1);
 void fclBankManagerInitStub(void);
 void fclBankManagerSetOffsetTable(s64 a0, s32 a1);
 void fclBankManagerSetDefault(s64 a0, char a1);
-s64 fclBankManagerCreateIcon(s64 a1, s64 a2, s64 a3);
+s64 fclBankManagerCreateIcon(s32 slot, s32 x, s32 y);
 s64 fclBankManagerReturnNone(void);
 s64 fclBankManagerTaskFreeWork(gfdTask *a0);
 void fclBankManagerSetIconPos(itfBankManagerObj *a0, s32 a1, s32 a2);

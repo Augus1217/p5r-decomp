@@ -20,7 +20,7 @@ INCLUDE_ASM(gfdQuakeCreate);
 
 #ifdef NON_MATCHING
 // 11/18 words differ
-s64 gfdQuakeRelease(gfdQuake *a0)
+s32 gfdQuakeRelease(gfdQuake *a0)
 {
     s64 result = gfdAtomicDecrement(&a0->ref.count);
     if (result == 0)

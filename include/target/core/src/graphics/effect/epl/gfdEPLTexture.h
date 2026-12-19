@@ -92,7 +92,7 @@ OFFSET_ASSERT(gfdEPLTexture_tag_10_t, pTexInfo, 24);
 struct gfdEPLTexture_tag_10_t_18_t
 {
     u8 unk0[8]; ///< 0x0
-    s64 pDesc; ///< 0x8
+    gfdDeviceRenderTextureDesc *pDesc; ///< 0x8
 };
 SIZE_ASSERT(gfdEPLTexture_tag_10_t_18_t, 16);
 OFFSET_ASSERT(gfdEPLTexture_tag_10_t_18_t, unk0, 0);
@@ -114,7 +114,7 @@ extern "C" {
 void gfdEPLTexturePrepare(gfdEPLTexture *pEPT);
 s32 gfdGridGetCellPos(gfdEPLBoardGridParam *a0, gfdEPLBoardTiming *a1, f32 a2);
 s64 gfdResourceLoad(s64 path, u32 arg);
-s64 gfdResourceStreamRead(gfdStream *a1);
+gfdResource *gfdResourceStreamRead(gfdStream *pStream);
 void gfdResourceFree(gfdResource *resource);
 #ifdef __cplusplus
 }

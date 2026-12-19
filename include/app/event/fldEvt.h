@@ -55,7 +55,7 @@ OFFSET_ASSERT(evtParamOutputUInt_t, pData, 56);
 typedef struct fldEvtCmdFlagSetParamA_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pFlagParam; ///< 0x38
+    fldEvtCmdTableFlagWriteParam *pFlagParam; ///< 0x38
 } fldEvtCmdFlagSetParamA;
 SIZE_ASSERT(fldEvtCmdFlagSetParamA, 64);
 OFFSET_ASSERT(fldEvtCmdFlagSetParamA, unk0, 0);
@@ -65,7 +65,7 @@ OFFSET_ASSERT(fldEvtCmdFlagSetParamA, pFlagParam, 56);
 typedef struct fldEvtCmdFlagSetParamB_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pFlagParam; ///< 0x38
+    fldEvtCmdTableFlagWriteParam *pFlagParam; ///< 0x38
 } fldEvtCmdFlagSetParamB;
 SIZE_ASSERT(fldEvtCmdFlagSetParamB, 64);
 OFFSET_ASSERT(fldEvtCmdFlagSetParamB, unk0, 0);
@@ -176,15 +176,15 @@ OFFSET_ASSERT(fldSoundFadeWork, pFadeParam, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0);
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0);
 void fldEvtCmdTableFlagInit(s64 a0, fldEvtCmdParam *a1);
 void fldEvtCmdTableFlagRead(fldEvtCmdParam *a0, void *a1, u8 a2);
 void fldEvtCmdTableFlagWrite(void *a0, fldEvtTableFlagWriteParam *a1, u8 a2);
-s64 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0);
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0);
 void fldEvtCmdCameraOrbitInit(s64 a0, fldEvtCmdParam *a1);
 void fldEvtCmdCameraOrbitLoad(fldEvtCmdParam *a0, void *a1, u8 a2);
 void fldEvtCmdCameraOrbitSave(void *a0, fldEvtCmdOrbitSaveParam *a1, u8 a2);
-s64 fldSoundFadeOutCommand(fldSoundFadeWork *a0);
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0);
 void fldEvtCmdArgInitIndex(s64 a0, fldEvtCmdParam *a1);
 void evtParamInputUInt(evtCmdWork *a0, void *a1, u8 a2);
 void evtParamOutputUInt(void *a0, evtParamOutputUInt_t *a1, u8 a2);

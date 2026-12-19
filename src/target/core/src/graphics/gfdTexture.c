@@ -60,7 +60,7 @@ INCLUDE_ASM(gfdTextureGetFormatCode);
 INCLUDE_ASM(gfdTextureCreateObject);
 void gfdTextureReleaseObject(gfdTextureObjectHolder *a0)
 {
-    gfdDeviceRenderReleaseTextureObject((gfdDeviceRenderTextureObject *)a0->pTextureObject);
+    gfdDeviceRenderReleaseTextureObject(a0->pTextureObject);
 }
 
 void gfdTextureSetWrap(gfdTexture *pTexture, u8 s, u8 t)
@@ -79,7 +79,7 @@ INCLUDE_ASM(gfdTextureListFindNamedTexture);
 void gfdTextureSetBiasByPool(gfdTextureBiasTarget *a0, u8 *a1)
 {
     if (a0) {
-        gfdDeviceRenderSetTextureBiasByPool((gfdDeviceRenderTexture *)a0->pTexture, a1);
+        gfdDeviceRenderSetTextureBiasByPool(a0->pTexture, a1);
     }
 }
 

@@ -11,7 +11,7 @@ s64 fldGetOverlayTaskSize(void)
 INCLUDE_ASM(fldCaptureOverlayTexture);
 #ifdef NON_MATCHING
 // 15/18 words differ
-u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, u32 a2, char *a3, u32 a4)
+u64 *fldAddOverlayDrawPacket(fldOverlayTask *a0, f32 a1, s64 a2, char *a3, s64 a4)
 {
     a0->timer = a1;
     shdOtAllocatePacket_ret_t *pPacket = shdOtAllocatePacket((s64)a0, a2, (s64)a3, a4);

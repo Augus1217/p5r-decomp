@@ -87,24 +87,6 @@ SIZE_ASSERT(datPersonaStatusFlags, 8);
 OFFSET_ASSERT(datPersonaStatusFlags, unk0, 0);
 OFFSET_ASSERT(datPersonaStatusFlags, flags, 6);
 
-/// Size 0x68.
-struct datPersonaWorkGetID_ret_t
-{
-    u8 unk0[64]; ///< 0x0
-    s64 unk40; ///< 0x40
-    u8 unk48[8]; ///< 0x48
-    s64 unk50; ///< 0x50
-    u8 unk58[8]; ///< 0x58
-    s64 unk60; ///< 0x60
-};
-SIZE_ASSERT(datPersonaWorkGetID_ret_t, 104);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk0, 0);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk40, 64);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk48, 72);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk50, 80);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk58, 88);
-OFFSET_ASSERT(datPersonaWorkGetID_ret_t, unk60, 96);
-
 /// Size 0x30.
 typedef struct datPersonaWork_tag
 {
@@ -138,7 +120,7 @@ OFFSET_ASSERT(datPersonaWork, extra_skill_bit, 44);
 #ifdef __cplusplus
 extern "C" {
 #endif
-datPersonaWorkGetID_ret_t *datPersonaWorkGetID(datPersonaWork *a0);
+u16 datPersonaWorkGetID(datPersonaWork *pWork);
 u16 datPersonaStockGetID(u16 playerID, u16 index);
 datPersonaWork *datPersonaStockGetWorkFromIndex(u16 playerID, s16 index);
 u16 datPersonaGetID(u16 playerID);
@@ -166,7 +148,7 @@ s64 datPersonaGetSkillList(s64 a1);
 s32 datPersonaGetSkillCount(datPersonaWork *a1);
 s32 datPersonaGetPlayerWork(s64 a1);
 void datPersonaSetStatusFlags(datPersonaStatusFlags *a0, s16 a1);
-s64 datPersonaCheckSkillFlag(void);
+bool datPersonaCheckSkillFlag(void);
 s64 datPersonaResetCounters(void);
 void datPersonaSetSkillCounter(s64 a1, s64 a2);
 s32 datPersonaSplitCounter(datPersonaCounterPair *pPair, s32 a1, s32 a3);

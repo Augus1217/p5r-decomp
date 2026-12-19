@@ -380,14 +380,14 @@ OFFSET_ASSERT(pakWipeVelvetTable, pTail, 248);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldWipeGetSize(void);
+s32 fldWipeGetSize(void);
 void fldWipeCaptureTexture(fldWipeTextureCapture *a0, long double a1);
 s64 fldWipeQueueDraw_0(s64 a1, s64 a2, s64 a3, s64 a4);
 void fldWipeDrawQuad(s64 a0, fldWipeDrawParam *a1);
 gfdNode *fldWipeVelvetLoad(pakWipeVelvetTable **a1, long double a2);
 gfdNode *fldWipeDoorLoad(fldWipeDoorLoad_t *a0);
 gfdNode *fldWipeKeyLoad(fldWipeKeyLoad_t *a0);
-s64 fldWipeVelvetRequest(fldWipeVelvet *velvet, long double unused);
+gfdNode *fldWipeVelvetRequest(fldWipeVelvet *pVelvet, long double arg);
 gfdNode *fldWipeKeyLoadDelayed(fldWipeKeyLoadDelayed_t *a0);
 gfdNode *fldWipeDoorLoadDelayed(fldWipeDoorLoadDelayed_t *a0);
 gfdNode *fldWipeDoorLoadChained(fldWipeDoorLoadChained_t *a0);
@@ -395,7 +395,7 @@ s64 fldScrWipeVelvetPrepare(fldScrWipeVelvet *a0);
 s64 fldWipeColorInit(fldWipeColor *a0);
 void fldWipeSceneSetup(fldWipeSceneWork *a0, f32 a1);
 void fldWipeSceneAnimPlay(fldWipeSceneWork *a0);
-s64 fldWipeStart(fldWipeTimer *a0, f32 a1);
+void fldWipeStart(fldWipeTimer *pTimer, f32 duration);
 bool fldWipeIsDone(fldWipeIdle *a0);
 void fldWipeUpdate(fldWipeUpdateState *a0, u32 a1, f32 a2, char *a3, u32 a4);
 void fldWipeFadeRender(s64 a0, fldWipeFadeParam *a1);

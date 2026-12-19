@@ -177,6 +177,28 @@ SIZE_ASSERT(evtFileSkyParam, 64);
 OFFSET_ASSERT(evtFileSkyParam, unk0, 0);
 OFFSET_ASSERT(evtFileSkyParam, pSky, 56);
 
+/// Size 0x20.
+typedef struct evtFileU32Data_tag
+{
+    u8 unk0[4]; ///< 0x0
+    s32 offset; ///< 0x4
+    s32 length; ///< 0x8
+    s32 flags; ///< 0xC
+    s32 mode; ///< 0x10
+    s32 count; ///< 0x14
+    s32 maxValue; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} evtFileU32Data;
+SIZE_ASSERT(evtFileU32Data, 32);
+OFFSET_ASSERT(evtFileU32Data, unk0, 0);
+OFFSET_ASSERT(evtFileU32Data, offset, 4);
+OFFSET_ASSERT(evtFileU32Data, length, 8);
+OFFSET_ASSERT(evtFileU32Data, flags, 12);
+OFFSET_ASSERT(evtFileU32Data, mode, 16);
+OFFSET_ASSERT(evtFileU32Data, count, 20);
+OFFSET_ASSERT(evtFileU32Data, maxValue, 24);
+OFFSET_ASSERT(evtFileU32Data, unk1c, 28);
+
 /// Size 0x40.
 typedef struct evtFileU32ReadState_tag
 {
@@ -191,7 +213,7 @@ OFFSET_ASSERT(evtFileU32ReadState, pData, 56);
 typedef struct evtFileU32WriteParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pData; ///< 0x38
+    evtFileU32Data *pData; ///< 0x38
 } evtFileU32WriteParam;
 SIZE_ASSERT(evtFileU32WriteParam, 64);
 OFFSET_ASSERT(evtFileU32WriteParam, unk0, 0);
@@ -212,7 +234,7 @@ s64 evtCommandRequestSkyFade(evtCommandArgSky *a0);
 bool evtCommandUpdateSkyFade(evtCommandArgSky *a0);
 void evtFileSkipEnd(s64 task);
 void evtFileSkipReset(s64 task);
-s64 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1);
+u32 evtFileGetSkyState(s64 a0, evtFileSkyParam *a1);
 s64 evtFileReadMixedArgs(evtFileMixedReadState *a0, void *a1, s64 a2);
 void evtFileWriteMixedArgs(void *a0, evtFileMixedWriteCmd *a1, u8 a2);
 #ifdef __cplusplus

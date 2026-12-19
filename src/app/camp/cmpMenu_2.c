@@ -7,7 +7,7 @@ void cmpMenuDrawBackgroundTextureA(s64 a0, cmpMenuBackgroundA *a1)
 {
     cmpDrawResetStateCurrentPrio();
     if ((a1->flags & 1) != 0) {
-        gfdTexture *pTex = (gfdTexture *)a1->pTex;
+        gfdTexture *pTex = a1->pTex;
         if (pTex) {
             cmpDrawTextureFillBlend(-1, pTex, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
         }
@@ -28,7 +28,7 @@ void cmpMenuDrawBackgroundTextureB(s64 a0, cmpMenuBackgroundB *a1)
 {
     cmpDrawResetStateCurrentPrio();
     if ((a1->flags & 1) != 0) {
-        gfdTexture *pTex = (gfdTexture *)a1->pTex;
+        gfdTexture *pTex = a1->pTex;
         if (pTex) {
             cmpDrawTextureFillBlend(-1, pTex, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);
         }

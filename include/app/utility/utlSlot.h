@@ -23,11 +23,11 @@ OFFSET_ASSERT(sub_F2F9C0_ret_t, baseOffset, 16);
 typedef struct utlBufferSet_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pBufData; ///< 0x10
-    s64 pBufTail; ///< 0x18
-    s64 pBufHead; ///< 0x20
-    s64 pBufWork; ///< 0x28
-    s64 pBufSave; ///< 0x30
+    void *pBufData; ///< 0x10
+    void *pBufTail; ///< 0x18
+    void *pBufHead; ///< 0x20
+    void *pBufWork; ///< 0x28
+    void *pBufSave; ///< 0x30
 } utlBufferSet;
 SIZE_ASSERT(utlBufferSet, 56);
 OFFSET_ASSERT(utlBufferSet, unk0, 0);
@@ -199,7 +199,7 @@ OFFSET_ASSERT(utlSlotPose, unk60, 100);
 extern "C" {
 #endif
 sub_F2F9C0_ret_t *utlSlotWorkCreate(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
-s64 utlFreeBuffers(utlBufferSet *a0);
+void utlFreeBuffers(utlBufferSet *a0);
 void utlSlotInit(utlSlotInit_t *a0, u32 a1, s32 a2, s32 a3, s64 a4, s32 a5, char a6);
 void utlSlotAnimInit(utlSlotAnim *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5);
 void utlSlotPoseInit(utlSlotPose *a0, s32 a1, s32 a2, s32 a3, u32 *a4, u32 *a5, f32 a6, f32 a7);

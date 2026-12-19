@@ -4,10 +4,14 @@
 #include "target/core/src/animation/gfdAnimationKey.h"
 
 INCLUDE_ASM(resrcSndBgenvCueIdSelectorLabelPlay);
+INCLUDE_ASM(sub_E2EE20);
 INCLUDE_ASM(resrcSndBgenvCueIdSelectorLabelFadeOut);
+INCLUDE_ASM(sub_E2EFC0);
 INCLUDE_ASM(resrcSndBgenvCueIdSelectorLabelStop);
+INCLUDE_ASM(sub_E2F130);
 INCLUDE_ASM(resrcSndBgEnvCueIdSelectorLabelCheckPlay);
-__n128 fldSoundEnvUpdate(appResrcUnit *a0, s64 a1)
+INCLUDE_ASM(sub_E2F2A0);
+void fldSoundEnvUpdate(appResrcUnit *a0, s64 a1)
 {
-    return appResrcFieldPlaySoundEnv(a0, a1, NULL, NULL);
+    appResrcFieldPlaySoundEnv(a0, a1, NULL, NULL);
 }

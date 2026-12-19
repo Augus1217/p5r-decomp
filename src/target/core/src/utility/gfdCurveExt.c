@@ -18,7 +18,7 @@ gfdCurveSetLoaded *gfdCurveSetLoad(s64 source, u32 size)
     params[0] = 0;
     params[1] = size;
     gfdStream *stream = gfdStreamOpen(3, 1, (u64 *)params);
-    gfdCurveSetLoaded *loaded = gfdCurveSetStreamRead(stream, 0, NULL, 0);
+    gfdCurveSetLoaded *loaded = gfdCurveSetStreamRead(stream);
     gfdStreamClose(stream);
     return loaded;
 }
@@ -31,11 +31,11 @@ void gfdAssetOwnerDestroy(gfdCurveSet *owner)
 {
     if (owner->pAsset)
     {
-        gfdAssetRelease((gfdAsset *)owner->pAsset);
+        gfdAssetRelease(owner->pAsset);
     }
     if (owner->pSubAsset)
     {
-        gfdAssetRelease((gfdAsset *)owner->pSubAsset);
+        gfdAssetRelease(owner->pSubAsset);
     }
     gfdChipFree(owner);
 }

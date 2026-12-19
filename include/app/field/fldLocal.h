@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-#include "app/battle/btlAction_2_types.h"
+#include "app/battle/battle.h"
 #include "app/battle/btlAction_types.h"
 #include "app/field/fldMisc.h"
 
@@ -18,7 +18,7 @@ typedef struct datLocalWork_tag
     s32 partyIds; ///< 0x1C
     u8 unk20[8]; ///< 0x20
     s32 lastResult; ///< 0x28
-    s16 count; ///< 0x2C
+    u16 count; ///< 0x2C
     u8 percent; ///< 0x2E
     u8 slotNum; ///< 0x2F
     u8 restCount; ///< 0x30
@@ -575,6 +575,16 @@ typedef struct fldLocalFadeWork_tag
 SIZE_ASSERT(fldLocalFadeWork, 488);
 OFFSET_ASSERT(fldLocalFadeWork, unk0, 0);
 OFFSET_ASSERT(fldLocalFadeWork, fadeFlags, 480);
+
+/// Size 0x100.
+typedef struct fldLocalFieldWork_tag
+{
+    u8 unk0[248]; ///< 0x0
+    gfdTaskParent *parentTask; ///< 0xF8
+} fldLocalFieldWork;
+SIZE_ASSERT(fldLocalFieldWork, 256);
+OFFSET_ASSERT(fldLocalFieldWork, unk0, 0);
+OFFSET_ASSERT(fldLocalFieldWork, parentTask, 248);
 
 /// Size 0x1E8.
 typedef struct fldLocalFlagWork_tag
@@ -1546,7 +1556,7 @@ void fldLocalSetCheckResult(s64 a0);
 void fldLocalSetResId(s64 a0);
 void fldLocalSetDataPtr(s64 a0);
 s64 fldLocalGetDataPtr(void);
-s64 fldLocalGetFieldWork(void);
+fldLocalFieldWork *fldLocalGetFieldWork(void);
 s64 fldLocalGetEnemyBlock(void);
 s64 fldLocalClearWorkTable(void);
 char fldLocalCheckTaskExist(gfdTask *id, u64 uid);
@@ -1657,8 +1667,8 @@ s32 fldLocalCheckEventHit(fldMainWork_t *a0, fldLocalIntPos *a1, f32 *a2);
 s32 fldLocalCheckPointObjHit(u64 a0, _VmathVector3 *a1, fldLocalIntPos *a2);
 bool fldLocalCheckPointHit(fldLocalHitPointWork *a0, _VmathVector3 *a1, bool filtered);
 s32 fldLocalCheckPointBlocked(fldLocalCtx *a0, _VmathVector3 *a1, s32 *a2);
-s64 fldLocalCheckPoint(s64 a0, _VmathVector3 *a1);
-s64 fldLocalCheckPointFiltered(s64 a0, _VmathVector3 *a1);
+bool fldLocalCheckPoint(fldLocalHitPointWork *work, _VmathVector3 *pos);
+bool fldLocalCheckPointFiltered(fldLocalHitPointWork *work, _VmathVector3 *pos);
 s32 fldLocalCheckSegmentBlocked(fldMainWork_t *a0, _VmathVector3 *a1, _VmathVector3 *a2);
 char fldLocalCheckOKOnly(fldMainWork_t *pWork);
 void fldLocalSetOKOnly(fldMainWork_t *pWork, char flag);

@@ -8,7 +8,7 @@ INCLUDE_ASM(evtCommandUpdate_TEX_MOVE);
 INCLUDE_ASM(evtCommandRender_TEX_MOVE);
 void evtCommandDestroy_TEX_MOVE(evtCmdTexMoveWork *a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->ppMover;
+    utlMoverWork_s **ppMover = a0->ppMover;
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
 }

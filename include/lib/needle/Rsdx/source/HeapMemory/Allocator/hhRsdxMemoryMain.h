@@ -775,10 +775,10 @@ OFFSET_ASSERT(rsdxHeapSizeOwner, pOps, 0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 RsdxHeapAlloc(rsdxHeapAllocOwner *a0, s64 a1);
+void *RsdxHeapAlloc(rsdxHeapAllocOwner *pHeap, size_t size);
 s64 RsdxHeapAllocAlign_0(rsdxHeapAllocOwner *hHeap, s64 size, u32 align);
 s64 RsdxHeapFree(rsdxHeapFreeOwner *a0, u64 a1);
-s64 RsdxHeapSize(rsdxHeapSizeOwner *a0, u64 a1);
+size_t RsdxHeapSize(rsdxHeapSizeOwner *pHeap, void *pMem);
 #ifdef __cplusplus
 }
 #endif

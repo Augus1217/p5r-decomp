@@ -28,7 +28,7 @@ char fldEPLCheckRun(gfdTask *id);
 void fldEPLSetBaseNode(gfdTask *id, gfdNode *pNode);
 void fldEPLSetFollowNode(gfdTask *id, gfdNode *pNode);
 void fldEPLSetOffset(gfdTask *id, _VmathVector3 *pOfs);
-s64 fldEPLGetWork(fldEPLTaskHandle *a0);
+void *fldEPLGetWork(fldEPLTaskHandle *pHandle);
 void fldEPLSetRotate(gfdTask *id, _VmathQuat *pRot);
 void fldEPLSetScale(gfdTask *id, _VmathVector3 *pScale);
 s64 fldEPLSetPosition(gfdTask *result, u32 *a1, f32 a3);

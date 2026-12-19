@@ -40,8 +40,8 @@ extern "C" {
 #endif
 void fldDebugDungeonViewerShutdown(gfdTask *id);
 void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *a0);
-s64 fldEmyBaseSetTimer(fldEnemyWait *a0, f32 a1);
-s64 fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *a0, f32 a1);
+void fldEmyBaseSetTimer(fldEnemyWait *pEnemy, f32 timer);
+void fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *pSummon, f32 life);
 #ifdef __cplusplus
 }
 #endif

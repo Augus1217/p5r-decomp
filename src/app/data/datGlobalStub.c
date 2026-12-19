@@ -13,7 +13,7 @@ INCLUDE_ASM(utlDebugHeapInfoDraw);
 INCLUDE_ASM(appDbgLoudnessTaskStart);
 INCLUDE_ASM(appDbgLoudnessTaskDraw);
 
-s64 appDbgLoudnessTaskFree()
+void appDbgLoudnessTaskFree(void)
 {
 }
 
@@ -24,7 +24,7 @@ void appUserInitializeStub()
 INCLUDE_ASM(appDbgSpeakerTaskStart);
 INCLUDE_ASM(gameMenuPrimRectDraw);
 
-s64 gameStubEmptyA()
+void gameStubEmptyA(void)
 {
 }
 

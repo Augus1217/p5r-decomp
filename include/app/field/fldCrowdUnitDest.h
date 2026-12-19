@@ -197,7 +197,7 @@ OFFSET_ASSERT(fldResrcEntryDetail, unka4, 164);
 typedef struct fldResrcEntry_tag
 {
     u8 unk0[12]; ///< 0x0
-    s32 partNum; ///< 0xC
+    u32 partNum; ///< 0xC
     s32 flags; ///< 0x10
     u8 unk14[76]; ///< 0x14
     fldResrcEntryDetail *unk60; ///< 0x60

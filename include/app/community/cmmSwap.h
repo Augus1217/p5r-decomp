@@ -414,7 +414,7 @@ u16 *cmmSwapFourShortEndian(cmmShortFour *a0);
 u16 *cmmSwapEntry(cmmEntry *a0);
 u32 *cmmSwapNineIntEndian(u32 *result);
 u16 *cmmSwapEntryWide(cmmEntryWide *a0);
-s64 cmmSwapIntShortIntEndian(cmmIntShortInt *a0);
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *a0);
 s64 cmmSwapRecordLarge(cmmRecordLarge *a0);
 u32 *cmmSwapFourIntEndian(u32 *result);
 s64 cmmSwapBlockLarge(cmmBlockLarge *a0);

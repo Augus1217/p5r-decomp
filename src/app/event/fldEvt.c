@@ -9,9 +9,9 @@
 
 #ifdef NON_MATCHING
 // 2/32 words differ
-s64 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
+s32 fldEvtCmdTableFlagSetA(fldEvtCmdTableFlagSetArgA *a0)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = (fldEvtCmdTableFlagWriteParam *)a0->pParamA->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamA->pFlagParam;
     s32 tableType;
 
     if (pFlagParam->tableKey >= 0) {
@@ -71,9 +71,9 @@ void fldEvtCmdTableFlagWrite(void *a0, fldEvtTableFlagWriteParam *a1, u8 a2)
 
 #ifdef NON_MATCHING
 // 2/32 words differ
-s64 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
+s32 fldEvtCmdTableFlagSetB(fldEvtCmdTableFlagSetArgB *a0)
 {
-    fldEvtCmdTableFlagWriteParam *pFlagParam = (fldEvtCmdTableFlagWriteParam *)a0->pParamB->pFlagParam;
+    fldEvtCmdTableFlagWriteParam *pFlagParam = a0->pParamB->pFlagParam;
     s32 tableType;
 
     if (pFlagParam->tableKey >= 0) {
@@ -133,7 +133,7 @@ void fldEvtCmdCameraOrbitSave(void *a0, fldEvtCmdOrbitSaveParam *a1, u8 a2)
 
 #ifdef NON_MATCHING
 // 1/39 words differ
-s64 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
+s32 fldSoundFadeOutCommand(fldSoundFadeWork *a0)
 {
     fldSoundFadeMode *pFadeMode = a0->pFadeParam->pFadeMode;
 
@@ -188,7 +188,7 @@ s64 evtFreeActionApplyResrc(evtModelCommand *a0)
     s64 ret;
 
     pAttachData = a0->pData->pAttachData;
-    AssetHandle = evtFileGetAssetHandle((evtFileWork_s *)a0->fileWork, pAttachData->assetId);
+    AssetHandle = evtFileGetAssetHandle(a0->fileWork, pAttachData->assetId);
     if (evtFileAssetIsValidResrc(AssetHandle) & 1)
     {
         Resrc = evtFileAssetGetResrc(AssetHandle);

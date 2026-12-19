@@ -7,7 +7,7 @@
 typedef struct btlPhaseLoadResource_tag
 {
     u8 unk0[40]; ///< 0x0
-    s64 pResNode; ///< 0x28
+    btlSmartPointerNode *pResNode; ///< 0x28
 } btlPhaseLoadResource;
 SIZE_ASSERT(btlPhaseLoadResource, 48);
 OFFSET_ASSERT(btlPhaseLoadResource, unk0, 0);
@@ -17,7 +17,7 @@ OFFSET_ASSERT(btlPhaseLoadResource, pResNode, 40);
 typedef struct btlPhaseLoadResrcUnit_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pNode; ///< 0x48
+    btlSmartPointerNode *pNode; ///< 0x48
 } btlPhaseLoadResrcUnit;
 SIZE_ASSERT(btlPhaseLoadResrcUnit, 80);
 OFFSET_ASSERT(btlPhaseLoadResrcUnit, unk0, 0);

@@ -42,7 +42,7 @@ typedef struct gfdEPLPolygonBoard_tag
     void *command[2]; ///< 0x78
     void *jobData; ///< 0x88
     gfdEPLPolygonBoard_tag_90_t *parts; ///< 0x90
-    gfdEPLPolygonBoard_tag_98_t *params; ///< 0x98
+    gfdEPLParameter *params; ///< 0x98
 } gfdEPLPolygonBoard;
 SIZE_ASSERT(gfdEPLPolygonBoard, 160);
 OFFSET_ASSERT(gfdEPLPolygonBoard, transform, 0);
@@ -99,14 +99,6 @@ struct gfdEPLPolygonBoard_tag_90_t
 };
 SIZE_ASSERT(gfdEPLPolygonBoard_tag_90_t, 4);
 OFFSET_ASSERT(gfdEPLPolygonBoard_tag_90_t, timeLeft, 0);
-
-/// Size 0x8.
-struct gfdEPLPolygonBoard_tag_98_t
-{
-    s64 pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLPolygonBoard_tag_98_t, 8);
-OFFSET_ASSERT(gfdEPLPolygonBoard_tag_98_t, pParams, 0);
 
 #ifdef __cplusplus
 extern "C" {

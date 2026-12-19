@@ -27,6 +27,16 @@ SIZE_ASSERT(fclDrawTextJitter, 85);
 OFFSET_ASSERT(fclDrawTextJitter, unk0, 0);
 OFFSET_ASSERT(fclDrawTextJitter, valid, 84);
 
+/// Size 0x40.
+typedef struct frFont_tag
+{
+    u8 unk0[56]; ///< 0x0
+    s64 pParent; ///< 0x38
+} frFont;
+SIZE_ASSERT(frFont, 64);
+OFFSET_ASSERT(frFont, unk0, 0);
+OFFSET_ASSERT(frFont, pParent, 56);
+
 /// Size 0x10.
 typedef struct itfMesRect_tag
 {
@@ -71,12 +81,12 @@ void cmpDrawBlendedSprite(sprWork_s *a1, s32 a2, s32 a3, char a4, char a5, u8 a6
 void fclDrawSprRenderColored(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawSprRenderColoredFlip(s64 a0, s32 a1, fclDrawSprColor *a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclDrawFileDelete(void *pFile);
-s64 fclDrawFileDeleteTask(gfdTask *a1);
-s64 itfMsgFontSetPos(f32 a0, f32 a1, s64 a2);
+s64 fclDrawFileDeleteTask(gfdTask *pTask);
+void itfMsgFontSetPos(f32 x, f32 y, frFont *pFont);
 s64 itfMsgFontSetPosCenter(_FRQ *a0, f32 a1, f32 a2);
 s64 itfMessageGetBacklogCount(itfMesRect *a0, void *a1);
 f32 itfMsgFontGetLineOffset(itfMsgFontQueue *a0);
-s64 itfMsgFontSetSize(s64 a1, s64 a2);
+void itfMsgFontSetSize(frFontQueueItem *pItem, s32 size);
 f32 itfMsgFontGetStrWidth(_FRQ *a1);
 f32 itfMsgFontGetCharWidth(itfMsgFontHandle *a0);
 f32 fclBankManagerGetFontWidth(_FRQ *a0, s64 a1, s32 a2);

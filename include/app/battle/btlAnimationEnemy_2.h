@@ -39,7 +39,7 @@ public:
     virtual bool IsReady() = 0;
     virtual void Down() = 0;
     virtual void DownEnd() = 0;
-    virtual s64 IsRecovering() = 0;
+    virtual f32 IsRecovering() = 0;
     virtual s64 GetBackStepDistance() = 0;
     virtual bool IsBackStep() = 0;
     virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
@@ -151,7 +151,7 @@ public:
     virtual void PlayExtraMotionR() = 0;
     virtual void PlayExtraMotionS() = 0;
     virtual gfdAnimController *GetAnimController() = 0;
-    virtual s64 IsStandby();
+    virtual char IsStandby();
     s64 GetStepDistance();
     s64 Dodge(char a0, char a1, long double a2);
     s64 IsReactionPlaying();
@@ -165,15 +165,15 @@ public:
     s64 SkillWait(f32 a0, f32 a1, char a2, f32 a3);
     s64 SkillEnd(f32 a0, f32 a1, char a2, f32 a3);
     virtual bool IsGuard();
-    s64 GetDownLargeDistance();
+    f32 GetDownLargeDistance();
     s64 DownWait(f32 a0, f32 a1, char a2, f32 a3, char a4);
     s64 DownSmall(bool a0, f32 a1, f32 a2);
     bool IsDownSmall();
     void PlayFaceAnimLoop(char a0);
     void PlayFaceAnimRepeat(char a0);
-    s64 IsActionFinished();
+    bool IsActionFinished();
     s64 PlayIdle(char a0, char a1, long double a2, f32 a3, long double a4);
-    s64 IsAltIdle();
+    char IsAltIdle();
     s64 PlayGuard(char a0, long double a1);
     s64 PlayRecover(s64 a0, char a1, long double a2);
     s64 Death(char a0, char a1, long double a2, long double a3);

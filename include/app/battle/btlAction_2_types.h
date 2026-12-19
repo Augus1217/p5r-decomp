@@ -4427,6 +4427,40 @@ OFFSET_ASSERT(btlAttack, unk58, 88);
 OFFSET_ASSERT(btlAttack, touchCount, 96);
 OFFSET_ASSERT(btlAttack, unk64, 100);
 
+/// Size 0x50.
+typedef struct btlEffectNode_tag
+{
+    s32 state; ///< 0x0
+    s32 elapsed; ///< 0x4
+    s32 phase; ///< 0x8
+    u8 isActive; ///< 0xC
+    u8 unkd[11]; ///< 0xD
+    f32 posX; ///< 0x18
+    f32 posY; ///< 0x1C
+    f32 posZ; ///< 0x20
+    u8 unk24[16]; ///< 0x24
+    f32 scale; ///< 0x34
+    u8 unk38[12]; ///< 0x38
+    s32 variant; ///< 0x44
+    u8 flags; ///< 0x48
+    u8 unk49[7]; ///< 0x49
+} btlEffectNode;
+SIZE_ASSERT(btlEffectNode, 80);
+OFFSET_ASSERT(btlEffectNode, state, 0);
+OFFSET_ASSERT(btlEffectNode, elapsed, 4);
+OFFSET_ASSERT(btlEffectNode, phase, 8);
+OFFSET_ASSERT(btlEffectNode, isActive, 12);
+OFFSET_ASSERT(btlEffectNode, unkd, 13);
+OFFSET_ASSERT(btlEffectNode, posX, 24);
+OFFSET_ASSERT(btlEffectNode, posY, 28);
+OFFSET_ASSERT(btlEffectNode, posZ, 32);
+OFFSET_ASSERT(btlEffectNode, unk24, 36);
+OFFSET_ASSERT(btlEffectNode, scale, 52);
+OFFSET_ASSERT(btlEffectNode, unk38, 56);
+OFFSET_ASSERT(btlEffectNode, variant, 68);
+OFFSET_ASSERT(btlEffectNode, flags, 72);
+OFFSET_ASSERT(btlEffectNode, unk49, 73);
+
 /// Size 0x48.
 typedef struct btlEffectWork_tag
 {
@@ -7499,60 +7533,6 @@ OFFSET_ASSERT(btlStageEntryList, state, 2768);
 OFFSET_ASSERT(btlStageEntryList, unkad1, 2769);
 OFFSET_ASSERT(btlStageEntryList, unk1360, 4960);
 #endif
-
-/// Size 0x4.
-typedef struct datEncountBG_tag
-{
-    s16 major; ///< 0x0
-    s16 minor; ///< 0x2
-} datEncountBG;
-SIZE_ASSERT(datEncountBG, 4);
-OFFSET_ASSERT(datEncountBG, major, 0);
-OFFSET_ASSERT(datEncountBG, minor, 2);
-
-/// Size 0x6.
-typedef struct datEncountEnv_tag
-{
-    s16 major; ///< 0x0
-    s16 minor; ///< 0x2
-    s16 sub; ///< 0x4
-} datEncountEnv;
-SIZE_ASSERT(datEncountEnv, 6);
-OFFSET_ASSERT(datEncountEnv, major, 0);
-OFFSET_ASSERT(datEncountEnv, minor, 2);
-OFFSET_ASSERT(datEncountEnv, sub, 4);
-
-/// Size 0x8.
-union datEncount_tag_20_u
-{
-    u8 b[8]; ///< 0x0
-    s32 w[2]; ///< 0x0
-};
-SIZE_ASSERT(datEncount_tag_20_u, 8);
-OFFSET_ASSERT(datEncount_tag_20_u, b, 0);
-OFFSET_ASSERT(datEncount_tag_20_u, w, 0);
-
-/// Size 0x28.
-typedef struct datEncount_tag
-{
-    s16 flags; ///< 0x0
-    s16 preemptive; ///< 0x2
-    s32 no; ///< 0x4
-    datEncountBG bg; ///< 0x8
-    datEncountEnv env; ///< 0xC
-    u8 unk12[6]; ///< 0x12
-    s64 symbolResID; ///< 0x18
-    datEncount_tag_20_u slotIds; ///< 0x20
-} datEncount;
-SIZE_ASSERT(datEncount, 40);
-OFFSET_ASSERT(datEncount, flags, 0);
-OFFSET_ASSERT(datEncount, preemptive, 2);
-OFFSET_ASSERT(datEncount, no, 4);
-OFFSET_ASSERT(datEncount, bg, 8);
-OFFSET_ASSERT(datEncount, env, 12);
-OFFSET_ASSERT(datEncount, unk12, 18);
-OFFSET_ASSERT(datEncount, symbolResID, 24);
-OFFSET_ASSERT(datEncount, slotIds, 32);
 
 #ifdef __cplusplus
 namespace gfw { namespace SmartPointer_btl { 

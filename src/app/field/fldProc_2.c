@@ -20,7 +20,7 @@ s64 fldSubTaskCheckDone(fldSubTask *a0)
 {
     if (a0->pTask)
     {
-        if (fldLocalCheckTaskRun((gfdTask *)a0->pTask, a0->taskId) & 1)
+        if (fldLocalCheckTaskRun(a0->pTask, a0->taskId) & 1)
         {
             return 0;
         }

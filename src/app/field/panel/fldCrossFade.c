@@ -12,7 +12,7 @@ void fldCrossFadeShutdown(gfdTask *id)
 {
     fldCrossFadeState *state = (fldCrossFadeState *)id->workData;
     if (state->pTexture) {
-        gfdTextureReleaseInside((gfdName *)state->pTexture);
+        gfdTextureReleaseInside(state->pTexture);
     }
     gfdMemFree(state);
 }

@@ -163,7 +163,7 @@ INCLUDE_ASM(evtFileAssetResrcDetach);
 INCLUDE_ASM(gfdQuatGetEuler);
 INCLUDE_ASM(evtFileAssetResrcAddSceneCore);
 INCLUDE_ASM(evtFileAssetCheckAttachAsset);
-s64 evtFileGetAssetAttachCount(evtFileAssetListData_s *result)
+s32 evtFileGetAssetAttachCount(evtFileAssetListData_s *result)
 {
     if (result)
     {
@@ -210,7 +210,7 @@ INCLUDE_ASM(evtFileAssetAttachListDestructer);
 INCLUDE_ASM(evtFileAssetListDestroy);
 void evtFileCommandListDestructor(evtFileCommandList *a0)
 {
-    void *pHead = (void *)a0->pHead;
+    void *pHead = a0->pHead;
 
     if (pHead)
     {

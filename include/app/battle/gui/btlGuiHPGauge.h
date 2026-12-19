@@ -83,7 +83,7 @@ OFFSET_ASSERT(btlGuiHpGauge, unk34, 52);
 OFFSET_ASSERT(btlGuiHpGauge, rate38, 56);
 
 extern "C" {
-f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *a0);
+f32 btlGuiHpGaugeGetHpRate(btlGuiHpGauge *pGauge);
 f32 btlGuiHpGaugeGetHpTrailRate(btlGuiHpGauge *a0);
 f32 btlGuiHpGaugeGetSpRate(btlGuiHpGauge *a0);
 f32 btlGuiHpGaugeGetSpTrailRate(btlGuiHpGauge *a0);

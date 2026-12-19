@@ -64,7 +64,7 @@ s32 utlMoverIsFinished(utlMoverHandleState *a0)
     u32 flags;
     if (a0 == 0)
         return 0;
-    if ((utlMoverHandleState *)a0->pSelf != a0)
+    if (a0->pSelf != a0)
         return 0;
     flags = a0->flags;
     if ((flags & 1) == 0)

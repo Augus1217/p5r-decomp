@@ -17,7 +17,7 @@ s32 appStorageSlotEraseGetResult(s64 a1, s64 a2)
     {
         return -4;
     }
-    switch (((s32 *)userData->extra)[56 * slot])
+    switch ((userData->extra)[56 * slot])
     {
     case 1:
         return 1;

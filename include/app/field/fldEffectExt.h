@@ -84,12 +84,12 @@ OFFSET_ASSERT(fldLayerWork, color, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldEffectInit_0(fldEffectWork *a0);
+void fldEffectInit_0(fldEffectWork *effect);
 s64 fldEffectGetSize(void);
 sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr);
-s64 fldSpriteIsReady(sprWork_s **handle);
-s64 fldLayerInit(fldLayerWork *a0);
-s64 fldEffectStart(fldEffectWork *a0, f32 a1);
+bool fldSpriteIsReady(sprWork_s **handle);
+fldLayerWork *fldLayerInit(fldLayerWork *layer);
+s64 fldEffectStart(fldEffectWork *effect, f32 startTime);
 #ifdef __cplusplus
 }
 #endif

@@ -224,7 +224,6 @@ extern "C" {
 s64 fclScript_CALL_CHAT_READ_UN_READ(void);
 s64 fclScript_CHAT_RESERVE_END(void);
 s64 fclScript_CHAT_ALL_CLEAR(void);
-extern s32 itfChatEventId __attribute__((visibility("hidden")));
 s64 fclScript_CHAT_GET_ARRIVAL_MONTH(void);
 s64 fclScript_CHAT_GET_ARRIVAL_DAY(void);
 s64 cmmCommand_CHAT_GET_ARRIVAL_TIME(void);
@@ -238,7 +237,7 @@ s64 fclScript_CHAT_GET_JOIN_ID(void);
 s64 fclScript_CHAT_RESET_DIRECT(void);
 void fclChatShowOptions(s64 a1, s64 a2);
 s64 itfChatTaskUpdate(gfdTask *Wrap);
-s64 cmpChatShdTaskDestroy(gfdTask *a0);
+s64 cmpChatShdTaskDestroy(gfdTask *task);
 s32 cmpChatPanelUpdateSlide(fldChatPanelWork *a0);
 u32 *fldSelectMenuInitMouseInput(fldSelectMenuContext *a0, gfdTask *a1);
 s64 fclSelectMenuStart(gfdTask *a0);

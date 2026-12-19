@@ -106,7 +106,7 @@ extern "C" {
 #endif
 void gfdEPLPolygonBoardGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, s32 a2);
 s64 gfdEPLPolygonBoardCreateNull(void);
-void gfdEPLPolygonBoardReleaseNull(void);
+void gfdEPLPolygonBoardReleaseNull(void *pJob);
 void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg);
 s64 *gfdEplPolygonBoardRender(gfdEPLPolygonRender *arg);
 s64 *gfdEPLPolygonBoardRenderHalf(gfdEPLPolygonRender *arg);

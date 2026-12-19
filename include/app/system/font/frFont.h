@@ -720,16 +720,6 @@ OFFSET_ASSERT(frFontWord32, fourth, 3);
 OFFSET_ASSERT(frFontWord32, unk4, 4);
 
 /// Size 0x40.
-typedef struct frFont_tag
-{
-    u8 unk0[56]; ///< 0x0
-    s64 pParent; ///< 0x38
-} frFont;
-SIZE_ASSERT(frFont, 64);
-OFFSET_ASSERT(frFont, unk0, 0);
-OFFSET_ASSERT(frFont, pParent, 56);
-
-/// Size 0x40.
 struct frMsgInfo_t
 {
     u8 unk0[12]; ///< 0x0

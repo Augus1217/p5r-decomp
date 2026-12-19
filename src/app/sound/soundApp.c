@@ -56,7 +56,7 @@ INCLUDE_ASM(soundAppPlayerPlayVoice);
 INCLUDE_ASM(soundAppPlayerPlayEnvVoice);
 #ifdef NON_MATCHING
 // 8/8 words differ
-s64 soundAppIsPlayingById(u32 id)
+bool soundAppIsPlayingById(u32 id)
 {
     return soundAppPlayerIsPlayingCore(2, id);
 }
@@ -67,7 +67,7 @@ INCLUDE_ASM(soundAppIsPlayingById);
 
 #ifdef NON_MATCHING
 // 5/8 words differ
-s64 soundAppResumeById(u32 id)
+s32 soundAppResumeById(u32 id)
 {
     return soundAppPlayerResumeCore(2, id);
 }
@@ -141,7 +141,7 @@ INCLUDE_ASM(soundAppPlayerUpdateAisacFade);
 INCLUDE_ASM(soundAppPlayerGetAcbInfoCueIdBgenv);
 #ifdef NON_MATCHING
 // 9/9 words differ
-s64 soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
+char soundAppPlayerCheckCueId(sndAppPlayer *a1, u32 a2)
 {
     return chkCueIDSndMng(a1->groupID, a1->playerID, a2);
 }

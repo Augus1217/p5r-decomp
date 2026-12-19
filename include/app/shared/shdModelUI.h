@@ -33,11 +33,27 @@ OFFSET_ASSERT(__n64, n64_f64, 0);
 typedef struct cmpBGMaskState_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pModel; ///< 0x48
+    cmpBGModel *pModel; ///< 0x48
 } cmpBGMaskState;
 SIZE_ASSERT(cmpBGMaskState, 80);
 OFFSET_ASSERT(cmpBGMaskState, unk0, 0);
 OFFSET_ASSERT(cmpBGMaskState, pModel, 72);
+
+/// Size 0x80.
+typedef struct cmpBGModel_tag
+{
+    u8 unk0[112]; ///< 0x0
+    s32 modelId; ///< 0x70
+    s32 posX; ///< 0x74
+    s32 posY; ///< 0x78
+    u8 unk7c[4]; ///< 0x7C
+} cmpBGModel;
+SIZE_ASSERT(cmpBGModel, 128);
+OFFSET_ASSERT(cmpBGModel, unk0, 0);
+OFFSET_ASSERT(cmpBGModel, modelId, 112);
+OFFSET_ASSERT(cmpBGModel, posX, 116);
+OFFSET_ASSERT(cmpBGModel, posY, 120);
+OFFSET_ASSERT(cmpBGModel, unk7c, 124);
 
 /// Size 0x89F8.
 typedef struct shdModelUIDefCamPos_tag
@@ -65,7 +81,7 @@ OFFSET_ASSERT(shdModelUIHandle2, pWork, 72);
 typedef struct shdModelUIHandleVisible_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    shdModelUIWork3 *pWork; ///< 0x48
 } shdModelUIHandleVisible;
 SIZE_ASSERT(shdModelUIHandleVisible, 80);
 OFFSET_ASSERT(shdModelUIHandleVisible, unk0, 0);
@@ -75,7 +91,7 @@ OFFSET_ASSERT(shdModelUIHandleVisible, pWork, 72);
 typedef struct shdModelUIHandle_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pWork; ///< 0x48
+    shdModelUIWork3 *pWork; ///< 0x48
 } shdModelUIHandle;
 SIZE_ASSERT(shdModelUIHandle, 80);
 OFFSET_ASSERT(shdModelUIHandle, unk0, 0);
@@ -158,7 +174,7 @@ void shdModelUIMaskEnd(void);
 void cmpBGSetColor(cmpBGMaskState *bg, u32 rgba);
 void shdModelUISetDefCameraMain(void);
 s64 shdModelUISetDefCamera(f64 a1, f64 a2, f64 a3, f64 a4);
-void modelUICameraSet(s32 a0, f32 a1, f32 a2, f32 a3, f64 a4, f32 a5, f32 a6, f32 a7, f32 a8);
+void modelUICameraSet(s32 id, f32 x, f32 y, f32 z, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void shdModelUIGetDefCameraPos(shdModelUIDefCamPos *a0);
 void shdModelUISetPos(shdModelUIHandle2 *a0, u32 *a1);
 void shdModelUISetGeometryVisibleByNodeName(gfdMesh *pMesh, char *pNodeName, char visible);

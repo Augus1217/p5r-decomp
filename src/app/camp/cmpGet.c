@@ -17,7 +17,7 @@ cmpItemMenuInput **cmpGetItemMenuInputSlot(cmpEquipState *state)
 
 INCLUDE_ASM(cmpGetLbrbView);
 INCLUDE_ASM(cmpReleaseListObjects);
-s64 cmpReleaseEquipViews(cmpEquipState *a0)
+u32 *cmpReleaseEquipViews(cmpEquipState *a0)
 {
     cmpEquipView *pEquipView = a0->pEquipView;
     a0->pEquipView = NULL;
@@ -34,7 +34,7 @@ s64 cmpReleaseEquipViews(cmpEquipState *a0)
     if (pLbrbView) {
         return utlRefCountedRelease((utlRefCounted2 *)pLbrbView);
     }
-    return 0;
+    return NULL;
 }
 
 INCLUDE_ASM(cmpReleaseChangeViews);

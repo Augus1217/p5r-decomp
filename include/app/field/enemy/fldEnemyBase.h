@@ -190,9 +190,9 @@ OFFSET_ASSERT(fldEmyBaseInOutUnit, pApprPos, 1688);
 typedef struct fldEmyBaseInitUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pMainWork; ///< 0x5D8
+    fldEmyBaseEffectWork *pMainWork; ///< 0x5D8
     u8 unk5e0[136]; ///< 0x5E0
-    s64 pWork; ///< 0x668
+    fldEmyBaseTargetTasks *pWork; ///< 0x668
 } fldEmyBaseInitUnit;
 SIZE_ASSERT(fldEmyBaseInitUnit, 1648);
 OFFSET_ASSERT(fldEmyBaseInitUnit, unk0, 0);
@@ -217,11 +217,11 @@ OFFSET_ASSERT(fldEmyBaseLayoutOwner, pLayout, 1688);
 /// Size 0x670.
 typedef struct fldEmyBaseLeaveCtx_tag
 {
-    s64 pResrcUnit; ///< 0x0
+    appResrcUnit *pResrcUnit; ///< 0x0
     u8 unk8[1488]; ///< 0x8
-    s64 pEffectWork; ///< 0x5D8
+    fldEmyBaseEffectWork *pEffectWork; ///< 0x5D8
     u8 unk5e0[136]; ///< 0x5E0
-    s64 pInOutWork; ///< 0x668
+    fldEmyBaseTargetRef *pInOutWork; ///< 0x668
 } fldEmyBaseLeaveCtx;
 SIZE_ASSERT(fldEmyBaseLeaveCtx, 1648);
 OFFSET_ASSERT(fldEmyBaseLeaveCtx, pResrcUnit, 0);
@@ -335,6 +335,38 @@ OFFSET_ASSERT(fldEmyBaseStopState, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseStopState, stopTimer, 76);
 OFFSET_ASSERT(fldEmyBaseStopState, unk50, 80);
 OFFSET_ASSERT(fldEmyBaseStopState, flags, 88);
+
+/// Size 0x38.
+typedef struct fldEmyBaseTargetRef_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 uid; ///< 0x10
+    u8 unk18[24]; ///< 0x18
+    s64 pTarget; ///< 0x30
+} fldEmyBaseTargetRef;
+SIZE_ASSERT(fldEmyBaseTargetRef, 56);
+OFFSET_ASSERT(fldEmyBaseTargetRef, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseTargetRef, uid, 16);
+OFFSET_ASSERT(fldEmyBaseTargetRef, unk18, 24);
+OFFSET_ASSERT(fldEmyBaseTargetRef, pTarget, 48);
+
+/// Size 0x40.
+typedef struct fldEmyBaseTargetTasks_tag
+{
+    u8 unk0[16]; ///< 0x0
+    s64 taskUid; ///< 0x10
+    s64 targetUid; ///< 0x18
+    u8 unk20[16]; ///< 0x20
+    s64 pTask; ///< 0x30
+    s64 pTargetTask; ///< 0x38
+} fldEmyBaseTargetTasks;
+SIZE_ASSERT(fldEmyBaseTargetTasks, 64);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, unk0, 0);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, taskUid, 16);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, targetUid, 24);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, unk20, 32);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, pTask, 48);
+OFFSET_ASSERT(fldEmyBaseTargetTasks, pTargetTask, 56);
 
 /// Size 0x100.
 typedef struct fldEmyBaseTask_tag

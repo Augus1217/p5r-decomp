@@ -157,27 +157,13 @@ OFFSET_ASSERT(cmpEntry, unk38, 56);
 OFFSET_ASSERT(cmpEntry, pPool, 64);
 OFFSET_ASSERT(cmpEntry, pPrev, 72);
 
-/// Size 0xA8.
-typedef struct cmpParticleEmitterWork_tag
-{
-    s32 active; ///< 0x0
-    f32 unk4; ///< 0x4
-    u8 unk8[156]; ///< 0x8
-    f32 unka4; ///< 0xA4
-} cmpParticleEmitterWork;
-SIZE_ASSERT(cmpParticleEmitterWork, 168);
-OFFSET_ASSERT(cmpParticleEmitterWork, active, 0);
-OFFSET_ASSERT(cmpParticleEmitterWork, unk4, 4);
-OFFSET_ASSERT(cmpParticleEmitterWork, unk8, 8);
-OFFSET_ASSERT(cmpParticleEmitterWork, unka4, 164);
-
 /// Size 0x30.
 typedef struct cmpPool_tag
 {
     u8 flags[8]; ///< 0x0
-    s64 pEntries; ///< 0x8
-    s64 pIndices; ///< 0x10
-    s64 pDevEntries; ///< 0x18
+    void *pEntries; ///< 0x8
+    u16 *pIndices; ///< 0x10
+    void *pDevEntries; ///< 0x18
     u8 unk20[4]; ///< 0x20
     s32 entryCount; ///< 0x24
     s32 indexCount; ///< 0x28
@@ -310,14 +296,14 @@ OFFSET_ASSERT(wpeSplinePoint, y, 4);
 extern "C" {
 #endif
 s64 cmpDrawParticleUpdate(cmpParticleParam *a0, f32 *a1, char a2, f32 a3);
-void cmpParticleEmitterUpdateStub(cmpParticleEmitterWork *a0);
+f32 cmpParticleEmitterUpdateStub(cmpCountdown *a0);
 bool cmpCountdownReached(cmpCountdown *a0, s32 a1);
 void cmpDrawGetQuadOffset(s64 a0, u16 a1, cmpDrawQuadOffset *a2);
 void cmpDrawQuadParamRender(cmpDrawQuadParamSet *a0, cmpDrawQuadVertexUv *a1, u8 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 void cmpDrawRingBorder(cmpUiAnimKeyOffset *a0, cmpQuadCoords *a1, s32 a2, u8 a3, u8 a4, u8 a5, long double a6, long double a7, long double a8, long double a9, long double a10, long double a11);
 cmpSlot *cmpSlotClaim(void *owner);
 s64 cmpPoolAllocEntries(cmpPool *a0, s32 a1, u32 *a2);
-s64 cmpPoolAllocIndices(cmpPool *a0, s32 a1);
+u16 *cmpPoolAllocIndices(cmpPool *pPool, s32 count);
 void cmpPoolCopyEntries(cmpPool *a0, s64 a1, u32 a2, u32 a3);
 cmpBuffers *cmpBuffersCreate(s32 count);
 void cmpBuffersDestroy(cmpBuffers *buffers);

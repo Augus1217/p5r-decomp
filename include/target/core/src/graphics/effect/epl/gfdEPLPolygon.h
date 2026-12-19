@@ -55,7 +55,7 @@ OFFSET_ASSERT(gfdEPLPolygonCurveParams, keyNum, 224);
 typedef struct gfdEPLPolygonWorkSlot_tag
 {
     u8 unk0[144]; ///< 0x0
-    s64 pValue; ///< 0x90
+    f32 *pValue; ///< 0x90
 } gfdEPLPolygonWorkSlot;
 SIZE_ASSERT(gfdEPLPolygonWorkSlot, 152);
 OFFSET_ASSERT(gfdEPLPolygonWorkSlot, unk0, 0);
@@ -65,7 +65,7 @@ OFFSET_ASSERT(gfdEPLPolygonWorkSlot, pValue, 144);
 typedef struct gfdEPLPolygonWork_tag
 {
     u8 unk0[144]; ///< 0x0
-    s64 pValue; ///< 0x90
+    f32 *pValue; ///< 0x90
 } gfdEPLPolygonWork;
 SIZE_ASSERT(gfdEPLPolygonWork, 152);
 OFFSET_ASSERT(gfdEPLPolygonWork, unk0, 0);
@@ -75,7 +75,7 @@ OFFSET_ASSERT(gfdEPLPolygonWork, pValue, 144);
 extern "C" {
 #endif
 gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *a0, f32 a1);
-s64 gfdEPLPolygonCurveStreamRead(gfdStream *a0, gfdEPLPolygonCurveParams *a1);
+void gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *pParams);
 s64 gfdEPLPolygonCurveStreamWrite(gfdStream *a0, gfdEPLPolygonCurveParams *a1);
 gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *a0, f32 a1);
 #ifdef __cplusplus

@@ -129,7 +129,7 @@ OFFSET_ASSERT(btlPersonaStatusParam, unk70, 116);
 typedef struct shdFadeOverlayDrawParam1_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pAnimState; ///< 0x10
+    cmpUiAnimObjectState *pAnimState; ///< 0x10
 } shdFadeOverlayDrawParam1;
 SIZE_ASSERT(shdFadeOverlayDrawParam1, 24);
 OFFSET_ASSERT(shdFadeOverlayDrawParam1, unk0, 0);
@@ -139,7 +139,7 @@ OFFSET_ASSERT(shdFadeOverlayDrawParam1, pAnimState, 16);
 typedef struct shdHelpTextDrawParam1_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pAnimState; ///< 0x18
+    cmpUiAnimObjectState *pAnimState; ///< 0x18
 } shdHelpTextDrawParam1;
 SIZE_ASSERT(shdHelpTextDrawParam1, 32);
 OFFSET_ASSERT(shdHelpTextDrawParam1, unk0, 0);
@@ -149,7 +149,7 @@ OFFSET_ASSERT(shdHelpTextDrawParam1, pAnimState, 24);
 typedef struct shdNetScrAnimPair_tag
 {
     u8 pObjMain[8]; ///< 0x0
-    s64 pObjSub; ///< 0x8
+    cmpUiAnimObjectState *pObjSub; ///< 0x8
 } shdNetScrAnimPair;
 SIZE_ASSERT(shdNetScrAnimPair, 16);
 OFFSET_ASSERT(shdNetScrAnimPair, pObjMain, 0);

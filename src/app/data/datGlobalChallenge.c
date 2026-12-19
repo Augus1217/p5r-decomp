@@ -7,12 +7,12 @@
 INCLUDE_ASM(datGlobalChallengeInit);
 #ifdef NON_MATCHING
 // 4/16 words differ
-void datGlobalSetChallengeMax(s64 a1, s64 a2)
+void datGlobalSetChallengeMax(u32 a1, u32 a2)
 {
-    if ((u32)a1 <= 15)
+    if (a1 <= 15)
     {
         u32 value = a2;
-        btlChallengeRecord *pRecord = &datGlobalGetChallengeRecords()[(u32)a1];
+        btlChallengeRecord *pRecord = &datGlobalGetChallengeRecords()[a1];
 
         if (pRecord->value < value)
         {

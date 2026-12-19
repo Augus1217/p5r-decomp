@@ -107,24 +107,6 @@ OFFSET_ASSERT(evtCmdWork, status, 8);
 OFFSET_ASSERT(evtCmdWork, unka, 10);
 OFFSET_ASSERT(evtCmdWork, pParam, 56);
 
-/// Size 0x1F0.
-typedef struct evtCopyTarget_tag
-{
-    u8 unk0[304]; ///< 0x0
-    s32 valB; ///< 0x130
-    s32 valA; ///< 0x134
-    u8 unk138[168]; ///< 0x138
-    s64 taskUid; ///< 0x1E0
-    s64 effectUid; ///< 0x1E8
-} evtCopyTarget;
-SIZE_ASSERT(evtCopyTarget, 496);
-OFFSET_ASSERT(evtCopyTarget, unk0, 0);
-OFFSET_ASSERT(evtCopyTarget, valB, 304);
-OFFSET_ASSERT(evtCopyTarget, valA, 308);
-OFFSET_ASSERT(evtCopyTarget, unk138, 312);
-OFFSET_ASSERT(evtCopyTarget, taskUid, 480);
-OFFSET_ASSERT(evtCopyTarget, effectUid, 488);
-
 /// Size 0x30.
 typedef struct evtFileCheckModelArg_tag
 {

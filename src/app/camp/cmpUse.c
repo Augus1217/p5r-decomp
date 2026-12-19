@@ -17,9 +17,9 @@ char cmpUseCheckUseCampSkill(u16 skillID)
 
 #ifdef NON_MATCHING
 // 6/11 words differ
-s64 cmpUseGetSkillCostType(s64 a1, s64 a2)
+u16 cmpUseGetSkillCostType(u16 a1, u16 a2)
 {
-    return datGetSkillCostType(datGetPlayerUnit(a1), (u16)a2);
+    return datGetSkillCostType(datGetPlayerUnit(a1), a2);
 }
 
 #else
@@ -29,9 +29,9 @@ INCLUDE_ASM(cmpUseGetSkillCostType);
 INCLUDE_ASM(cmpUseGetSkillCost);
 #ifdef NON_MATCHING
 // 4/11 words differ
-s64 cmpUseGetStockSkillCost(s64 a1, s64 a2, s64 a3)
+s64 cmpUseGetStockSkillCost(u16 a1, u32 a2, u16 a3)
 {
-    return datCalcStockSkillCost(datGetPlayerUnit(a1), a2, (u16)a3);
+    return datCalcStockSkillCost(datGetPlayerUnit(a1), a2, a3);
 }
 
 #else
@@ -51,9 +51,9 @@ INCLUDE_ASM(cmpGetSkillHealKind);
 INCLUDE_ASM(cmpClearArbeit);
 #ifdef NON_MATCHING
 // 12/16 words differ
-void cmpSetArbeitFlag(s64 a1, s64 a2)
+void cmpSetArbeitFlag(u16 a1, u8 a2)
 {
-    if ((u16)a1 <= 9) {
+    if (a1 <= 9) {
         u8 flag = a2;
         u16 id = a1;
         datGetArbeit()->arbeit[id].flag |= flag;
@@ -67,10 +67,10 @@ INCLUDE_ASM(cmpSetArbeitFlag);
 INCLUDE_ASM(datArbeitCheckFlag);
 #ifdef NON_MATCHING
 // 4/14 words differ
-void datArbeitSetValue(s64 a1, s64 a2)
+void datArbeitSetValue(u16 a1, u8 a2)
 {
-    if ((u16)a1 <= 9) {
-        datGetArbeit()->arbeit[(u16)a1].value = a2;
+    if (a1 <= 9) {
+        datGetArbeit()->arbeit[a1].value = a2;
     }
 }
 
@@ -88,7 +88,7 @@ s32 datGetArbeitValue(u16 id)
 
 #ifdef NON_MATCHING
 // 4/14 words differ
-void datArbeitSetStep(s64 a1, s64 a2)
+void datArbeitSetStep(u16 a1, u8 a2)
 {
     u16 id = a1;
     u8 step = a2;
@@ -103,12 +103,12 @@ INCLUDE_ASM(datArbeitSetStep);
 
 #ifdef NON_MATCHING
 // 3/15 words differ
-s32 datArbeitGetStep(s64 a1)
+s32 datArbeitGetStep(u16 a1)
 {
-    if ((u16)a1 > 9) {
+    if (a1 > 9) {
         return 0;
     }
-    return datGetArbeit()->arbeit[(u16)a1].level;
+    return datGetArbeit()->arbeit[a1].level;
 }
 
 #else

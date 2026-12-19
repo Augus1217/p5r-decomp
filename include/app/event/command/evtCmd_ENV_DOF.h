@@ -27,7 +27,7 @@ OFFSET_ASSERT(evtEnvDofParamsGet_t, pData, 56);
 typedef struct evtMoverHandleDestroy_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMover; ///< 0x38
+    utlMoverWork_s **pMover; ///< 0x38
 } evtMoverHandleDestroy_t;
 SIZE_ASSERT(evtMoverHandleDestroy_t, 64);
 OFFSET_ASSERT(evtMoverHandleDestroy_t, unk0, 0);
@@ -41,7 +41,7 @@ void evtFileParamOutput_ENV_DOF(void *a_pBuffer, evtFileCommandData_s *a_pComman
 char evtCommandRequest_ENV_DOF(evtCommandWork_s *work);
 u32 evtCommandUpdate_ENV_DOF(evtCommandWork_s *work);
 void evtMoverHandleDestroy(evtMoverHandleDestroy_t *a0);
-s64 evtEnvDofParamsGet(s64 a0, evtEnvDofParamsGet_t *a1);
+void evtEnvDofParamsGet(void *unused, evtEnvDofParamsGet_t *a1);
 #ifdef __cplusplus
 }
 #endif

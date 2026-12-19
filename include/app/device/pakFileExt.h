@@ -6,8 +6,8 @@
 /// Size 0x20.
 typedef struct evtListHead_tag
 {
-    s64 pFirst; ///< 0x0
-    s64 pLast; ///< 0x8
+    evtCacheNode *pFirst; ///< 0x0
+    evtCacheNode *pLast; ///< 0x8
     s64 pOwner; ///< 0x10
     s32 num; ///< 0x18
     u8 pad_1c[4]; ///< 0x1C
@@ -23,8 +23,8 @@ extern "C" {
 #endif
 s64 pakFileLock(s64 pak);
 s64 pakFileUnlock(s64 pak);
-void evtListInit(evtListHead *a0, s64 a1);
-void evtListAppend(evtListHead *a0, evtCacheNode *a1, s64 a2);
+void evtListInit(evtListHead *list, s64 owner);
+void evtListAppend(evtListHead *list, evtCacheNode *node, s64 prev);
 #ifdef __cplusplus
 }
 #endif

@@ -17,15 +17,13 @@ void fldEmyBaseSetSummonFlag(fldEmyBaseSummon *a0)
     a0->flags |= 8;
 }
 
-s64 fldEmyBaseSetTimer(fldEnemyWait *a0, f32 a1)
+void fldEmyBaseSetTimer(fldEnemyWait *a0, f32 a1)
 {
     a0->timerCount = 0;
     a0->timer = a1;
-    return (s64)a0;
 }
 
-s64 fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *a0, f32 a1)
+void fldEmyBaseSetSummonLife(fldEmyBaseSummonLife *a0, f32 a1)
 {
     a0->life = a1;
-    return (s64)a0;
 }

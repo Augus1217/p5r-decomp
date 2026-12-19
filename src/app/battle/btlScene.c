@@ -9,9 +9,9 @@ INCLUDE_ASM(btlSceneUpdate);
 void btlSceneRestoreCamera(btlCameraRestore *a0)
 {
     if (a0->pScene != 0) {
-        gfdCamera *camera = gfdSceneGetCamera((gfdScene *)a0->pScene);
-        if (camera != (gfdCamera *)a0->pCamera) {
-            gfdSceneSetCamera((gfdScene *)a0->pScene, (gfdCamera *)a0->pCamera);
+        gfdCamera *camera = gfdSceneGetCamera(a0->pScene);
+        if (camera != a0->pCamera) {
+            gfdSceneSetCamera(a0->pScene, a0->pCamera);
         }
     }
 }

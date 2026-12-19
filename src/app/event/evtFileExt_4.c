@@ -9,7 +9,7 @@ INCLUDE_ASM(evtFileIsTaskEnded);
 INCLUDE_ASM(evtFileSetTaskOptions);
 #ifdef NON_MATCHING
 // 9/17 words differ
-gfdTask *evtFileResetTaskState(gfdTask *task)
+s32 evtFileResetTaskState(gfdTask *task)
 {
     if (task) {
         if (gfdTaskExist(task) & 1) {
@@ -27,7 +27,7 @@ INCLUDE_ASM(evtFileResetTaskState);
 
 #ifdef NON_MATCHING
 // 9/17 words differ
-gfdTask *evtFileSetTaskState(gfdTask *task)
+s32 evtFileSetTaskState(gfdTask *task)
 {
     if (task) {
         if (gfdTaskExist(task) & 1) {

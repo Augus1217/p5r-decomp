@@ -12,8 +12,8 @@ public:
     u8 unk160[24]; ///< 0x160
     gfdTask *m_pTask; ///< 0x178
     PAK_FILE *m_pPakFile; ///< 0x180
-    s64 m_pScriptData; ///< 0x188
-    s64 m_pFilename; ///< 0x190
+    void *m_pScriptData; ///< 0x188
+    const char *m_pFilename; ///< 0x190
     s32 m_scrState; ///< 0x198
     s32 m_loadSet; ///< 0x19C
 

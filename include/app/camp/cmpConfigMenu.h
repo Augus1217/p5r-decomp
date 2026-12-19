@@ -812,14 +812,14 @@ s64 cmpStatusPanelUpdate(cmpStatusPanelHead *a1, f32 a2);
 s64 cmpStatusPanelUpdate(void *a1, f32 a2);
 #endif
 s64 cmpStatusPanelDrawSubmit(cmpConfigKeyMenuWork *a0, u32 a1, char *a2, u32 a3);
-s64 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *a0);
-s64 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *a0);
-s64 cmpDrawStatusPanelEntry(s64 a1, s64 a2);
+u32 cmpStructGetFlagBit1(cmpConfigKeyMenuWork *pWork);
+u32 cmpStructGetFlagBit2(cmpConfigKeyMenuWork *pWork);
+s64 cmpDrawStatusPanelEntry(void *pWork0, cmpStatusPanel *pPanel);
 s64 cmpSliderMenuInit(cmpCampUi *a0);
 u32 *cmpRefArraySet(u32 **a1, s64 *a2);
 s64 cmpTaskEventHandle(cmpTaskState *a1, fldTaskEvent *a2, s64 a3);
 void cmpAutoSaveTaskHandle(cmpAutoSaveTask *a1, s32 *a2, s64 a3);
-s64 cmpConfigSoundVolumeSave(void);
+void cmpConfigSoundVolumeSave(void);
 s64 cmpCallMemberPtr(s64 a0, char **a1, void *a2);
 s64 cmpIconDraw(cmpDetailPageAltWork *a0, cmpIconWork *a1);
 s64 cmpListPageDrawRows(cmpDetailPageWork *a0, s32 *a1);

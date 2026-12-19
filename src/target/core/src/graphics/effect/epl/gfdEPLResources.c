@@ -7,13 +7,13 @@
 
 #ifdef NON_MATCHING
 // 15/22 words differ
-gfdEPLMaterialCreate_ret_t *gfdEPLMaterialCreate(gfdAsset *a0)
+gfdAsset **gfdEPLMaterialCreate(gfdAsset *pAsset)
 {
-    gfdEPLMaterialCreate_ret_t *pMaterial = (gfdEPLMaterialCreate_ret_t *)gfdChipAllocCore(16, 0, NULL, 0);
+    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16, 0, NULL, 0);
     gfdDevMemSetZero(pMaterial, 16);
-    pMaterial->pAsset = a0;
-    gfdAtomicIncrement(&a0->ref.count);
-    pMaterial->pMesh = (s64)gfdAssetCloneHandle(pMaterial->pAsset);
+    pMaterial[0] = pAsset;
+    gfdAtomicIncrement(&pAsset->ref.count);
+    pMaterial[1] = (gfdAsset *)gfdAssetCloneHandle(pMaterial[0]);
     return pMaterial;
 }
 
@@ -31,12 +31,12 @@ void gfdEPLMaterialRelease(gfdAsset **a1)
 gfdAsset **gfdEPLMaterialClone(gfdAsset **a1, u32 a2, char *a3, u32 a4)
 {
     gfdAsset *pAsset = *a1;
-    gfdEPLMaterialCreate_ret_t *pMaterial = (gfdEPLMaterialCreate_ret_t *)gfdChipAllocCore(16, a2, a3, a4);
+    gfdAsset **pMaterial = (gfdAsset **)gfdChipAllocCore(16, a2, a3, a4);
     gfdDevMemSetZero(pMaterial, 16);
-    pMaterial->pAsset = pAsset;
+    pMaterial[0] = pAsset;
     gfdAtomicIncrement(&pAsset->ref.count);
-    pMaterial->pMesh = (s64)gfdAssetCloneHandle(pMaterial->pAsset);
-    return (gfdAsset **)pMaterial;
+    pMaterial[1] = (gfdAsset *)gfdAssetCloneHandle(pMaterial[0]);
+    return pMaterial;
 }
 
 s32 gfdEPLMaterialGetAssetType(u32 **a1)

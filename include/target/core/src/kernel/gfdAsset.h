@@ -41,16 +41,6 @@ OFFSET_ASSERT(gfdAssetRecord, refCount, 76);
 OFFSET_ASSERT(gfdAssetRecord, pCache, 80);
 OFFSET_ASSERT(gfdAssetRecord, pNext, 88);
 
-/// Size 0x20.
-struct gfdAsset_FB59B0_ret_t
-{
-    u8 unk0[24]; ///< 0x0
-    s64 pParam; ///< 0x18
-};
-SIZE_ASSERT(gfdAsset_FB59B0_ret_t, 32);
-OFFSET_ASSERT(gfdAsset_FB59B0_ret_t, unk0, 0);
-OFFSET_ASSERT(gfdAsset_FB59B0_ret_t, pParam, 24);
-
 /// Size 0x60.
 typedef struct gfdAsset_tag
 {
@@ -92,15 +82,15 @@ extern "C" {
 #endif
 u32 *gfdAssetRecordNew(s32 a0, char *a1, s64 a2, u32 a3);
 gfdAssetRecord *gfdAssetCreateFromMemory(s32 type, void *data, u32 size, char *name, s64 kind, u32 mode);
-s64 gfdAssetReleaseDelayed(gfdAsset *asset);
+void gfdAssetReleaseDelayed(gfdAsset *pAsset);
 s64 gfdAssetReleaseInside(gfdAsset *a1, u32 a2);
 void gfdAssetRelease(gfdAsset *pAsset);
-gfdAsset_FB59B0_ret_t *gfdAssetFindByName(s64 a1);
+gfdAssetRecord *gfdAssetFindByName(const char *name);
 gfdAssetRecord *gfdAssetFindByNameRef(const char *name);
 gfdAsset *gfdAssetStreamRead(gfdStream *a0);
 s32 gfdAssetStreamWrite(gfdStream *a0, gfdAsset *a1);
 void *gfdAssetCloneHandle(gfdAsset *pAsset);
-u32 *gfdAssetReleaseHandle(gfdAsset *result, s64 a1);
+void gfdAssetReleaseHandle(gfdAsset *pAsset, void *pHandle);
 void gfdAssetRecordDestroy(gfdName *record);
 #ifdef __cplusplus
 }

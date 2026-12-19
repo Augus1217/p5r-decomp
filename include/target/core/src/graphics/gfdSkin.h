@@ -21,7 +21,7 @@ OFFSET_ASSERT(gfdSkinBoneObject, unk14, 20);
 /// Size 0x8.
 typedef struct gfdSkin_tag
 {
-    s64 pBuffer; ///< 0x0
+    gfdDeviceRenderGpuBufferRef *pBuffer; ///< 0x0
 } gfdSkin;
 SIZE_ASSERT(gfdSkin, 8);
 OFFSET_ASSERT(gfdSkin, pBuffer, 0);

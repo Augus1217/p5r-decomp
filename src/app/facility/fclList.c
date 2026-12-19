@@ -28,17 +28,17 @@ INCLUDE_ASM(evtWipeCreate_0);
 
 void fldPanelSearchObjAnimSetDestroy(fldPanelSearchObjAnimSet *pAnimSet)
 {
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMover);
+    utlMoverDestroyHandle__(pAnimSet->pMover);
     pAnimSet->pMover = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverSub);
+    utlMoverDestroyHandle__(pAnimSet->pMoverSub);
     pAnimSet->pMoverSub = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverAlt);
+    utlMoverDestroyHandle__(pAnimSet->pMoverAlt);
     pAnimSet->pMoverAlt = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverLast);
+    utlMoverDestroyHandle__(pAnimSet->pMoverLast);
     pAnimSet->pMoverLast = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverExtra);
+    utlMoverDestroyHandle__(pAnimSet->pMoverExtra);
     pAnimSet->pMoverExtra = 0;
-    utlMoverDestroyHandle__((utlMoverWork_s *)pAnimSet->pMoverTail);
+    utlMoverDestroyHandle__(pAnimSet->pMoverTail);
     pAnimSet->pMoverTail = 0;
     gfdMemFree(pAnimSet);
 }

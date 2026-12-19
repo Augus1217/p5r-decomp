@@ -7,7 +7,7 @@
 typedef struct fldCmnPanelArg_tag
 {
     u8 unk0[1584]; ///< 0x0
-    s64 pPanelTask; ///< 0x630
+    gfdTask *pPanelTask; ///< 0x630
 } fldCmnPanelArg;
 SIZE_ASSERT(fldCmnPanelArg, 1592);
 OFFSET_ASSERT(fldCmnPanelArg, unk0, 0);
@@ -17,8 +17,8 @@ OFFSET_ASSERT(fldCmnPanelArg, pPanelTask, 1584);
 typedef struct fldPanelEndWork_tag
 {
     u8 unk0[1584]; ///< 0x0
-    s64 pTask; ///< 0x630
-    s64 pUseContext; ///< 0x638
+    gfdTask *pTask; ///< 0x630
+    fldUseContext *pUseContext; ///< 0x638
 } fldPanelEndWork;
 SIZE_ASSERT(fldPanelEndWork, 1600);
 OFFSET_ASSERT(fldPanelEndWork, unk0, 0);
@@ -30,7 +30,7 @@ extern "C" {
 #endif
 void fldLocalSetCmnPanel(fldCmnPanelArg *a0);
 s64 fldLocalEndFade(fldMainWork_t *a0);
-s64 fldLocalRestorePanel(fldPanelEndWork *a0, char a1);
+void fldLocalRestorePanel(fldPanelEndWork *pWork, bool visible);
 #ifdef __cplusplus
 }
 #endif

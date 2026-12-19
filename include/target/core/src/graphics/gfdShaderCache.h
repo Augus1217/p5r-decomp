@@ -62,7 +62,7 @@ void gfdShaderCacheStartThread(void);
 void gfdShaderCacheLoad(void);
 void gfdShaderCachePrefetchVertex(gfdShaderVertex *pShaderVp);
 void gfdShaderFragmentPrefetch(gfdShaderRequest *request);
-s64 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *a0);
+s32 gfdShaderCacheEntryPrefetch(gfdShaderCacheEntry *entry);
 #ifdef __cplusplus
 }
 #endif

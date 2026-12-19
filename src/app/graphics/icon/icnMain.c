@@ -29,7 +29,7 @@ void icnJobListDestructor(icnJobHandle *a0)
 {
     if (a0->pResrcRef != 0)
     {
-        appResrcRemoveAsync((appResrcUnit *)a0->pResrcRef);
+        appResrcRemoveAsync(a0->pResrcRef);
         a0->pResrcRef = 0;
     }
     gfdMemFree(a0);

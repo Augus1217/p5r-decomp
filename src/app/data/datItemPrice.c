@@ -64,12 +64,12 @@ INCLUDE_ASM(datItemGetAccessoryMaterial);
 INCLUDE_ASM(datItemGetConsumableMaterial);
 INCLUDE_ASM(datItemMaterialGetSlot);
 INCLUDE_ASM(datItemDispatchData);
-s64 datItemGetWeaponExtraValue(void *a1)
+u16 datItemGetWeaponExtraValue(void *a1)
 {
     return datItemGetWeaponTable((u16)(s64)a1)->attrFlags;
 }
 
-s64 datItemGetArmorExtraValue(void *a1)
+u16 datItemGetArmorExtraValue(void *a1)
 {
     return datItemGetArmorTable((u16)(s64)a1)->shopFlags;
 }
@@ -79,7 +79,7 @@ INCLUDE_ASM(datItemCheckWeaponFlagBit4);
 INCLUDE_ASM(datItemGunHasAttackFlag);
 #ifdef NON_MATCHING
 // 3/27 words differ
-s32 datItemConsumableIsPlaceUsable(s64 a1)
+s32 datItemConsumableIsPlaceUsable(u32 a1)
 {
     if ((a1 & 0xF000) != 0x3000)
     {
@@ -105,7 +105,7 @@ INCLUDE_ASM(datItemConsumableIsPlaceUsable);
 INCLUDE_ASM(datItemCheckAvailableInField);
 #ifdef NON_MATCHING
 // 3/13 words differ
-s32 datItemCheckConsumableArea(s64 a1)
+s32 datItemCheckConsumableArea(u32 a1)
 {
     if ((a1 & 0xF000) != 0x3000)
     {
@@ -175,7 +175,7 @@ INCLUDE_ASM(datItemGetGunBarrelRangedUpgradable);
 
 #ifdef NON_MATCHING
 // 4/13 words differ
-s32 datHasCustomType(s64 a1)
+s32 datHasCustomType(u32 a1)
 {
     if ((a1 & 0xF000) != 0x8000)
     {

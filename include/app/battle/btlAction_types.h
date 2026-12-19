@@ -2633,6 +2633,16 @@ SIZE_ASSERT(btlRecoveryRollUnitNode, 16);
 OFFSET_ASSERT(btlRecoveryRollUnitNode, unk0, 0);
 OFFSET_ASSERT(btlRecoveryRollUnitNode, unk8, 8);
 
+#ifdef __cplusplus
+/// Size 0x8.
+class btlResrcListOwner_tag
+{
+public:
+    virtual ~btlResrcListOwner_tag();
+};
+SIZE_ASSERT(btlResrcListOwner, 8);
+#endif
+
 /// Size 0x7868.
 typedef struct btlSacrificeCandidateUnit_tag
 {
@@ -2859,7 +2869,7 @@ OFFSET_ASSERT(btlSmartPointerNodeNext, unk10, 16);
 typedef struct btlSmartPointerNodePrev_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pNext; ///< 0x10
+    btlSmartPointerNode *pNext; ///< 0x10
 } btlSmartPointerNodePrev;
 SIZE_ASSERT(btlSmartPointerNodePrev, 24);
 OFFSET_ASSERT(btlSmartPointerNodePrev, unk0, 0);
@@ -2871,7 +2881,11 @@ typedef struct btlSmartPointerNode_tag
     btlCutsceneCmdAreaListVtbl *pVtbl; ///< 0x0
     btlSmartPointerNodePrev *pPrev; ///< 0x8
     btlSmartPointerNodeNext *pNext; ///< 0x10
-    s64 pObject; ///< 0x18
+#ifdef __cplusplus
+    btlResrcListOwner *pObject; ///< 0x18
+#else
+    void *pObject; ///< 0x18
+#endif
 } btlSmartPointerNode;
 SIZE_ASSERT(btlSmartPointerNode, 32);
 OFFSET_ASSERT(btlSmartPointerNode, pVtbl, 0);
@@ -4662,7 +4676,7 @@ public:
     virtual bool CanJump() = 0;
     virtual bool IsReady() = 0;
     virtual s64 Stand(s64 a0, char a3) = 0;
-    virtual s64 IsRecovering() = 0;
+    virtual f32 IsRecovering() = 0;
     virtual s64 GetBackStepDistance() = 0;
     virtual bool IsSkillBegin() = 0;
     virtual bool IsSkillChant() = 0;
@@ -7645,6 +7659,82 @@ OFFSET_ASSERT(btlHelpTextBuffer, partE, 40);
 OFFSET_ASSERT(btlHelpTextBuffer, partF, 48);
 OFFSET_ASSERT(btlHelpTextBuffer, partG, 56);
 
+/// Size 0xA4.
+typedef struct datChallenge_tag
+{
+    uint16_t id; ///< 0x0
+    uint16_t categoryIdx; ///< 0x2
+    uint32_t subId; ///< 0x4
+    uint32_t flags; ///< 0x8
+    uint16_t turnBonusCount; ///< 0xC
+    uint8_t reservee[2]; ///< 0xE
+    uint32_t turnBonus; ///< 0x10
+    uint32_t bonus0Target; ///< 0x14
+    uint32_t bonus0Type; ///< 0x18
+    f32 bonus0Mult; ///< 0x1C
+    uint32_t bonus1Target; ///< 0x20
+    uint32_t bonus1Type; ///< 0x24
+    f32 bonus1Mult; ///< 0x28
+    uint32_t bonus2Target; ///< 0x2C
+    uint32_t bonus2Type; ///< 0x30
+    f32 bonus2Mult; ///< 0x34
+    uint32_t bonus3Target; ///< 0x38
+    uint32_t bonus3Type; ///< 0x3C
+    f32 bonus3Mult; ///< 0x40
+    uint32_t bonus4Target; ///< 0x44
+    uint32_t bonus4Type; ///< 0x48
+    f32 bonus4Mult; ///< 0x4C
+    uint32_t bonusValues[5]; ///< 0x50
+    uint32_t bonusScores[5]; ///< 0x64
+    uint32_t level; ///< 0x78
+    uint32_t levelMax; ///< 0x7C
+    uint32_t award0RequiredScore; ///< 0x80
+    uint32_t award; ///< 0x84
+    uint32_t award88; ///< 0x88
+    uint32_t award1RequiredScore; ///< 0x8C
+    uint32_t award90; ///< 0x90
+    uint32_t award94; ///< 0x94
+    uint32_t award2RequiredScore; ///< 0x98
+    uint32_t award9c; ///< 0x9C
+    uint32_t awarda0; ///< 0xA0
+} datChallenge;
+SIZE_ASSERT(datChallenge, 164);
+OFFSET_ASSERT(datChallenge, id, 0);
+OFFSET_ASSERT(datChallenge, categoryIdx, 2);
+OFFSET_ASSERT(datChallenge, subId, 4);
+OFFSET_ASSERT(datChallenge, flags, 8);
+OFFSET_ASSERT(datChallenge, turnBonusCount, 12);
+OFFSET_ASSERT(datChallenge, reservee, 14);
+OFFSET_ASSERT(datChallenge, turnBonus, 16);
+OFFSET_ASSERT(datChallenge, bonus0Target, 20);
+OFFSET_ASSERT(datChallenge, bonus0Type, 24);
+OFFSET_ASSERT(datChallenge, bonus0Mult, 28);
+OFFSET_ASSERT(datChallenge, bonus1Target, 32);
+OFFSET_ASSERT(datChallenge, bonus1Type, 36);
+OFFSET_ASSERT(datChallenge, bonus1Mult, 40);
+OFFSET_ASSERT(datChallenge, bonus2Target, 44);
+OFFSET_ASSERT(datChallenge, bonus2Type, 48);
+OFFSET_ASSERT(datChallenge, bonus2Mult, 52);
+OFFSET_ASSERT(datChallenge, bonus3Target, 56);
+OFFSET_ASSERT(datChallenge, bonus3Type, 60);
+OFFSET_ASSERT(datChallenge, bonus3Mult, 64);
+OFFSET_ASSERT(datChallenge, bonus4Target, 68);
+OFFSET_ASSERT(datChallenge, bonus4Type, 72);
+OFFSET_ASSERT(datChallenge, bonus4Mult, 76);
+OFFSET_ASSERT(datChallenge, bonusValues, 80);
+OFFSET_ASSERT(datChallenge, bonusScores, 100);
+OFFSET_ASSERT(datChallenge, level, 120);
+OFFSET_ASSERT(datChallenge, levelMax, 124);
+OFFSET_ASSERT(datChallenge, award0RequiredScore, 128);
+OFFSET_ASSERT(datChallenge, award, 132);
+OFFSET_ASSERT(datChallenge, award88, 136);
+OFFSET_ASSERT(datChallenge, award1RequiredScore, 140);
+OFFSET_ASSERT(datChallenge, award90, 144);
+OFFSET_ASSERT(datChallenge, award94, 148);
+OFFSET_ASSERT(datChallenge, award2RequiredScore, 152);
+OFFSET_ASSERT(datChallenge, award9c, 156);
+OFFSET_ASSERT(datChallenge, awarda0, 160);
+
 /// Size 0x30.
 struct evtFileAssetData_t
 {
@@ -7922,7 +8012,7 @@ OFFSET_ASSERT(evtFileCommandListData_t, unk42, 66);
 typedef struct evtFileCommandList_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pHead; ///< 0x38
+    void *pHead; ///< 0x38
 } evtFileCommandList;
 SIZE_ASSERT(evtFileCommandList, 64);
 OFFSET_ASSERT(evtFileCommandList, unk0, 0);
@@ -12714,7 +12804,7 @@ OFFSET_ASSERT(fldUnitDoorFlags, flags, 656);
 typedef struct fldUnitEffectRef_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pTask; ///< 0x10
+    gfdTask *pTask; ///< 0x10
 } fldUnitEffectRef;
 SIZE_ASSERT(fldUnitEffectRef, 24);
 OFFSET_ASSERT(fldUnitEffectRef, unk0, 0);
@@ -13697,7 +13787,7 @@ OFFSET_ASSERT(fldUnitRippleFlag, unk4c1, 1217);
 typedef struct fldUnitRippleRef_tag
 {
     u8 unk0[1464]; ///< 0x0
-    s64 pTask; ///< 0x5B8
+    gfdTask *pTask; ///< 0x5B8
 } fldUnitRippleRef;
 SIZE_ASSERT(fldUnitRippleRef, 1472);
 OFFSET_ASSERT(fldUnitRippleRef, unk0, 0);
@@ -15160,16 +15250,6 @@ OFFSET_ASSERT(fldLocalFieldReadyWork, unk0, 0);
 OFFSET_ASSERT(fldLocalFieldReadyWork, taskUid, 128);
 OFFSET_ASSERT(fldLocalFieldReadyWork, unk88, 136);
 OFFSET_ASSERT(fldLocalFieldReadyWork, pTask, 368);
-
-/// Size 0x100.
-typedef struct fldLocalFieldWork_tag
-{
-    u8 unk0[248]; ///< 0x0
-    gfdTaskParent *parentTask; ///< 0xF8
-} fldLocalFieldWork;
-SIZE_ASSERT(fldLocalFieldWork, 256);
-OFFSET_ASSERT(fldLocalFieldWork, unk0, 0);
-OFFSET_ASSERT(fldLocalFieldWork, parentTask, 248);
 
 /// Size 0xC70.
 typedef struct fldLocalFindWork_tag

@@ -13,7 +13,7 @@
 #include "app/field/panel/fldPanelWipe.h"
 #include "app/field/panel/fldSpriteAnim.h"
 
-u16 *fldObjSetRequest(fldPanelStampRange *a0)
+fldPanelStampRange *fldObjSetRequest(fldPanelStampRange *a0)
 {
     a0->value = 4;
     a0->modelNo |= 4;
@@ -31,11 +31,11 @@ void fldObjReleaseAll_0(fldCaptureBuffers *a0)
 {
     fldObjRelease(&a0->meshSlot);
     if (a0->pCaptureTexture) {
-        gfdTextureRelease((gfdTexture *)a0->pCaptureTexture);
+        gfdTextureRelease(a0->pCaptureTexture);
         a0->pCaptureTexture = 0;
     }
     if (a0->pCaptureTextureAlt) {
-        gfdTextureRelease((gfdTexture *)a0->pCaptureTextureAlt);
+        gfdTextureRelease(a0->pCaptureTextureAlt);
         a0->pCaptureTextureAlt = 0;
     }
 }
@@ -44,18 +44,18 @@ void fldObjRelease(fldPanelMeshSlot *a0)
 {
     if (a0->flags) {
         gfdSceneRemoveDelayed((gfdScene *)gfdRenderGetState(1), (gfdObject *)a0->pMesh);
-        gfdMeshSetNode((gfdMesh *)a0->pMesh, NULL);
+        gfdMeshSetNode(a0->pMesh, NULL);
         if (a0->pNode) {
-            gfdNodeDetachChild((gfdNode *)a0->pNode);
+            gfdNodeDetachChild(a0->pNode);
         }
         a0->flags = 0;
     }
     if (a0->pNode) {
-        gfdNodeReleaseDelayed((gfdNode *)a0->pNode);
+        gfdNodeReleaseDelayed(a0->pNode);
         a0->pNode = 0;
     }
     if (a0->pMesh) {
-        gfdMeshReleaseDelayed((gfdMesh *)a0->pMesh);
+        gfdMeshReleaseDelayed(a0->pMesh);
         a0->pMesh = 0;
     }
 }
@@ -88,8 +88,8 @@ gfdTexture *fldWipeTextureCreateNoBlank(fldWipeTexture *a0)
 }
 
 INCLUDE_ASM(fldSpritePrepare);
-s64 fldObjInit(fldTaskObj *a0)
+fldTaskObj *fldObjInit(fldTaskObj *a0)
 {
     a0->color = -16777216;
-    return (s64)a0;
+    return a0;
 }

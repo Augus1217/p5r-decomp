@@ -7,7 +7,7 @@
 typedef struct evtCharaCameraCommandList_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pMover; ///< 0x18
+    utlMoverWork_s *pMover; ///< 0x18
 } evtCharaCameraCommandList;
 SIZE_ASSERT(evtCharaCameraCommandList, 32);
 OFFSET_ASSERT(evtCharaCameraCommandList, unk0, 0);
@@ -39,7 +39,7 @@ OFFSET_ASSERT(wpeSpdPlayer, unkb1c, 2844);
 extern "C" {
 #endif
 void evtCharaCameraCommandListDestructor(evtCharaCameraCommandList *a0);
-void wpeSpdPlayerInit(wpeSpdPlayer *a0, s64 a1, s32 a2, s64 a3);
+void wpeSpdPlayerInit(wpeSpdPlayer *pPlayer, s64 pakName, s32 loadMode, const char *pName);
 #ifdef __cplusplus
 }
 #endif

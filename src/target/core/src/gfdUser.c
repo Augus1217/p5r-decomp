@@ -25,9 +25,9 @@ extern volatile s64 *appResrcSysBase;
 
 #ifdef NON_MATCHING
 // 19/20 words differ
-s64 gfdUserInitialize(s64 a1)
+s64 gfdUserInitialize(gfdDeviceUserConfig *a1)
 {
-    gfdDeviceUserInitialize((gfdDeviceUserConfig *)a1);
+    gfdDeviceUserInitialize(a1);
     gfdUser.connected = 0;
     gfdUser.unk0 = 0;
     gfdUser.unk8 = 0;

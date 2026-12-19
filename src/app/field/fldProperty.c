@@ -165,7 +165,7 @@ INCLUDE_ASM(collectGimmickHierarchyRecursive);
 INCLUDE_ASM(fldPropertyCreateMementosItems);
 #ifdef NON_MATCHING
 // 8/34 words differ
-s64 fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3)
+void fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3)
 {
     gfdPropertyChunk *pChunk;
     gfdItemArrayNewEntry_ret_t *pEntry;
@@ -175,7 +175,7 @@ s64 fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3)
     {
         if (a0->pProperty)
         {
-            pChunk = gfdPropertyFind((gfdProperty *)a0->pProperty, "fldMementosIcon");
+            pChunk = gfdPropertyFind(a0->pProperty, "fldMementosIcon");
             if (pChunk)
             {
                 pEntry = gfdItemArrayNewEntry(a1, 0);
@@ -183,7 +183,7 @@ s64 fldPropertyAddMementosItems(fldPropertyObj *a0, gfdItemArray *a1, char a3)
                 pEntry->unk8[0] = pChunk->value;
             }
         }
-        for (pChild = (fldPropertyObj *)a0->pFirstChild; pChild; pChild = (fldPropertyObj *)pChild->unke0)
+        for (pChild = a0->pFirstChild; pChild; pChild = pChild->unke0)
         {
             fldPropertyAddMementosItems(pChild, a1, 0);
         }

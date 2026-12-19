@@ -143,7 +143,7 @@ gfdName *gfdNameReplaceChar(gfdName *result, char a2, u8 a3)
 
 bool gfdNameEqual(gfdNameEntry *a1, gfdNameEntry *a2)
 {
-    return a1->hash == a2->hash && j_strcmp_got((const char *)a1->pName, (const char *)a2->pName) == 0;
+    return a1->hash == a2->hash && j_strcmp_got(a1->pName, a2->pName) == 0;
 }
 
 char gfdNameEqualStringHash(gfdName *p0, char *p1, u32 hash)

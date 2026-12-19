@@ -22,15 +22,15 @@ sprWork_s *fldWipeFlightSprLoad(sprWork_s **ppSpr)
 INCLUDE_ASM(fldWipeFlightSprLoad);
 #endif
 
-s64 fldSpriteIsReady(sprWork_s **handle)
+bool fldSpriteIsReady(sprWork_s **handle)
 {
     return sprMainCheckHandleReady(*handle);
 }
 
-s64 fldLayerInit(fldLayerWork *a0)
+fldLayerWork *fldLayerInit(fldLayerWork *a0)
 {
     a0->color = 0xFF000000;
-    return (s64)a0;
+    return a0;
 }
 
 s64 fldEffectStart(fldEffectWork *a0, f32 a1)

@@ -39,15 +39,15 @@ OFFSET_ASSERT(fldBeShortIntRecord, timer, 16);
 extern "C" {
 #endif
 s64 fclPersonaLvUpTaskUpdate(gfdTask *a1);
-s64 fclMenuTaskDestroyAndSetFlag(gfdTask *a0);
+void fclMenuTaskDestroyAndSetFlag(gfdTask *a0);
 s64 scrCommand_START_PC_LEVEL_UP(void);
-s64 cmpKeyHelpGetText(s64 a1);
+const char *cmpKeyHelpGetText(s16 id);
 s32 cmpKeyHelpGetButtonMask(s64 a1);
-s32 cmpKeyHelpIsIdInSet(s64 a1);
+s32 cmpKeyHelpIsIdInSet(u32 id);
 bool cmpConfigIsPcMenu(void);
 s64 fldMessageSetTaskUpdate(gfdTask *a1);
 s64 fldMessageSetTaskDestroy(gfdTask *a0);
-s64 cmpMenuDrawBlackFill(void);
+void cmpMenuDrawBlackFill(void);
 s64 cmpMenuDrawResetNoColor(void);
 u16 *fldBeShortIntRecordSwap(fldBeShortIntRecord *a0);
 s64 fldBeIntRecordSwap(fldBeIntRecord *a0);

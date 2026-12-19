@@ -121,7 +121,7 @@ OFFSET_ASSERT(_cmp_system_draw_type, unk184, 388);
 typedef struct cmpCampSystemRefItem_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pRef; ///< 0x10
+    utlRefCounted2 *pRef; ///< 0x10
 } cmpCampSystemRefItem;
 SIZE_ASSERT(cmpCampSystemRefItem, 24);
 OFFSET_ASSERT(cmpCampSystemRefItem, unk0, 0);
@@ -169,7 +169,7 @@ typedef struct cmpCampSystemWork_tag
     u8 unkd0[3440]; ///< 0xD0
     cmpSystemMeshWork systemMesh; ///< 0xE40
     u8 unke78[232]; ///< 0xE78
-    s64 pDrawTask; ///< 0xF60
+    gfdTask *pDrawTask; ///< 0xF60
 } cmpCampSystemWork;
 SIZE_ASSERT(cmpCampSystemWork, 3944);
 OFFSET_ASSERT(cmpCampSystemWork, unk0, 0);
@@ -184,9 +184,9 @@ OFFSET_ASSERT(cmpCampSystemWork, pDrawTask, 3936);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpUpdateForceCampSystem(_cmpSeqBase_t *a1);
+s32 cmpUpdateForceCampSystem(_cmpSeqBase_t *pSeq);
 char cmpAnimSyncCampSystem(_cmp_system_draw_type *cmpSystemDraw);
-gfdTexture *cmpDestroyCampSystem(cmpCampSystemWork *a0, cmpCampSystemRefs *a1);
+void cmpDestroyCampSystem(cmpCampSystemWork *pWork, cmpCampSystemRefs *pRefs);
 void cmpSystemMeshFree(cmpSystemMeshWork *a0);
 #ifdef __cplusplus
 }

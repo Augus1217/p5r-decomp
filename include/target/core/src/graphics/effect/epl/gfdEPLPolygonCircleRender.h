@@ -13,7 +13,7 @@ s64 *gfdEPLPolygonCircleRenderFade(gfdEPLPolygonRender *arg);
 void gfdEPLPolygonCircleBehaviorSetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1, f32 a2);
 void gfdEPLPolygonCircleGeometrySetup(gfdEPLPolygonJob *a0, gfdEPLPolygon *a1);
 s64 gfdEPLPolygonCircleAllocNull(void);
-void gfdEPLPolygonCircleReleaseNull(void);
+void gfdEPLPolygonCircleReleaseNull(void *pJob);
 #ifdef __cplusplus
 }
 #endif

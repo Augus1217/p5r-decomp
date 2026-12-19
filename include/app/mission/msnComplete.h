@@ -31,7 +31,7 @@ OFFSET_ASSERT(msnCompleteDrawWork, unk24, 36);
 typedef struct msnCompleteStage_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pTexState; ///< 0x48
+    void *pTexState; ///< 0x48
 } msnCompleteStage;
 SIZE_ASSERT(msnCompleteStage, 80);
 OFFSET_ASSERT(msnCompleteStage, unk0, 0);

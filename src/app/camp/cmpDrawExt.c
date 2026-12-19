@@ -57,25 +57,25 @@ s64 cmpDrawObjectReleaseRefs(cmpStatusMenuObject *a0)
 {
     a0->pVtable = (s64)&cmpDrawVtablePtr[2];
     if (a0->pRefExtra != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefExtra);
+        utlRefCountedRelease(a0->pRefExtra);
     if (a0->pRefTail != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefTail);
+        utlRefCountedRelease(a0->pRefTail);
     if (a0->pRefHead != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefHead);
+        utlRefCountedRelease(a0->pRefHead);
     if (a0->pRefLink != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefLink);
+        utlRefCountedRelease(a0->pRefLink);
     if (a0->pRefAux != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefAux);
+        utlRefCountedRelease(a0->pRefAux);
     if (a0->pRefData != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefData);
+        utlRefCountedRelease(a0->pRefData);
     if (a0->pRefNext != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefNext);
+        utlRefCountedRelease(a0->pRefNext);
     if (a0->pRefTop != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefTop);
+        utlRefCountedRelease(a0->pRefTop);
     cmpDrawReleaseSceneRefs((u32 **)a0->unk18);
     if (a0->pRefCounted != 0)
-        utlRefCountedRelease((utlRefCounted2 *)a0->pRefCounted);
-    return ((s64 (*)(cmpStatusMenuAllocator *, cmpStatusMenuObject *))((void **)&a0->pAllocator->pVtable->pFunc)[0])(a0->pAllocator, a0);
+        utlRefCountedRelease(a0->pRefCounted);
+    return ((s64 (*)(cmpStatusMenuAllocator *, cmpStatusMenuObject *))(&a0->pAllocator->pVtable->pFunc)[0])(a0->pAllocator, a0);
 }
 
 #else

@@ -7,6 +7,8 @@
 #include "app/shared/shdPersona.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
+extern s32 itfChatEventId __attribute__((visibility("hidden")));
+
 INCLUDE_ASM(fclScript_CALL_CHAT_READ_UN_READ);
 INCLUDE_ASM(fclScript_CHAT_RESERVE_END);
 INCLUDE_ASM(fclScript_CHAT_ALL_CLEAR);

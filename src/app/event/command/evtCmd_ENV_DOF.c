@@ -7,7 +7,7 @@ INCLUDE_ASM(evtCommandRequest_ENV_DOF);
 INCLUDE_ASM(evtCommandUpdate_ENV_DOF);
 void evtMoverHandleDestroy(evtMoverHandleDestroy_t * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMover;
+    utlMoverWork_s **ppMover = a0->pMover;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;

@@ -273,7 +273,7 @@ s64 fldLocalGetMenuDataEnd(void);
 fldLocalAstFacilTable *fldLocalGetAstFacilTable(void);
 sub_A98EB0_ret_t *fldLocalGetSubTable(void);
 fldCmnGetBFldPack_ret_t *fldCmnGetBFldPack(u16 major, u16 minor);
-s64 fldLocalGetEnemyFevNo(s64 enemyId);
+u16 fldLocalGetEnemyFevNo(u16 enemyId);
 sub_A98FF0_ret_t *fldLocalGetScaleTable(void);
 u16 fldCmnGetSymModelNo(u16 major, u16 minor);
 fldEnemyRecord *fldEnemyFindRecord(s64 a0);

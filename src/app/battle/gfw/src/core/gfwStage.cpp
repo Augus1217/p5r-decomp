@@ -55,7 +55,7 @@ INCLUDE_ASM(_ZNK3gfw5Stage12GetNavHeightERKNS_6Point3EPc);
 INCLUDE_ASM(_ZNK3gfw5Stage19GetMatrixByHelperIDERNS_7Matrix4Ej);
 void gfwStageHelperAttachChild(gfwStageEntry *pEntry, char flag)
 {
-    appResrcUnit *pUnit = (appResrcUnit *)pEntry->pUnit;
+    appResrcUnit *pUnit = pEntry->pUnit;
 
     if (pUnit == nullptr || (pUnit->stat & 1) != 0) {
         appResrcFieldVisibleSetting(pUnit, 0, flag & 1);

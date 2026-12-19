@@ -677,7 +677,7 @@ INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SYNC);
 INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SETUP);
 #ifdef NON_MATCHING
 // 10/16 words differ
-s64 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
+s32 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
         soundAppSetSelectorLabel(0, 60);
@@ -699,7 +699,7 @@ s64 scrCommand_SND_VOICE_DLYEVT_FREE()
 INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SETUP);
 #ifdef NON_MATCHING
 // 10/16 words differ
-s64 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
+s32 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
         soundAppSetSelectorLabel(0, 60);

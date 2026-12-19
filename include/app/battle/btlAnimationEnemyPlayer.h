@@ -224,7 +224,7 @@ public:
     virtual s64 AnimationAddEntry(char a0, f32 a1);
     virtual f32 GetDistance(u32 a0);
     virtual long double AnimationUpdateActor(u32 a0);
-    virtual s64 AnimationGetFirstValue();
+    virtual s32 AnimationGetFirstValue();
     virtual s64 AnimationGetNo();
     virtual s64 GetAdditionalNo(u16 a0);
     virtual f32 GetCurrentTime();

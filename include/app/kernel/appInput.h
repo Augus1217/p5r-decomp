@@ -113,6 +113,18 @@ OFFSET_ASSERT(appInputSensitivity, sensParamAL, 196);
 OFFSET_ASSERT(appInputSensitivity, sensParamAM, 200);
 OFFSET_ASSERT(appInputSensitivity, sensParamAN, 204);
 
+/// Size 0x128.
+typedef struct appInputSlotEntry_tag
+{
+    u8 unk0[280]; ///< 0x0
+    s64 pIds; ///< 0x118
+    s64 idCount; ///< 0x120
+} appInputSlotEntry;
+SIZE_ASSERT(appInputSlotEntry, 296);
+OFFSET_ASSERT(appInputSlotEntry, unk0, 0);
+OFFSET_ASSERT(appInputSlotEntry, pIds, 280);
+OFFSET_ASSERT(appInputSlotEntry, idCount, 288);
+
 /// Size 0x10.
 typedef struct datAppFileChunk_tag
 {
@@ -193,7 +205,7 @@ s64 appInputSensitivityLoadTaskUpdate(void);
 void appInputSensitivityLoadTaskEnd(void);
 void appKeyMapInit(s64 a1);
 s64 appInputGetBinding(s64 a1, s64 a2);
-void appInputSetBinding(s64 a0, s32 a1, s16 a2);
+void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key);
 s32 appInputGetSlotFirstLink(s64 a1, s64 a2);
 sub_CDE5CC_ret_t *appInputGetSlot(s64 a1, s64 a2);
 s64 appInputAddSlotLink(s64 a1, s64 a2, s64 a3);

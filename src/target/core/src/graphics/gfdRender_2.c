@@ -27,9 +27,9 @@ INCLUDE_ASM(gfdRenderSetPointSizeOtPreCallback);
 INCLUDE_ASM(gfdRenderSetColorMask);
 INCLUDE_ASM(gfdRenderSetColorMaskOtPreCallback);
 INCLUDE_ASM(gfdRenderClearSurface);
-s64 gfdRenderClearSurfaceOtPreCallback(s64 a1, s64 a2)
+void gfdRenderClearSurfaceOtPreCallback(s64 a1, u32 *a2)
 {
-    return gfdDeviceRenderClearSurface(a2);
+    gfdDeviceRenderClearSurface(a2);
 }
 
 INCLUDE_ASM(gfdRenderSetStencilTestEnable);

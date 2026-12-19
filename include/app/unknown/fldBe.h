@@ -161,10 +161,10 @@ u16 *fldBeIntTableRecordSwap(fldBeIntTableRecord *a0);
 u16 *fldBeMixedTableSwap(fldBeMixedTable *a0);
 u16 *fldBeWordSwap(u16 *result);
 u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0);
-s64 fldBeBlockTailSwap(fldBeBlockTail *a0);
+fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *a0);
 u16 *fldBe16QuadSwapAlt(fldBe16Quad *a0);
 u16 *fldMapPosByteSwapLink(fldMapPos_t *a0);
-s64 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1);
+s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1);
 void fldPersonaStatusViewSwitchPersona(fldPersonaStatusViewWork *a0);
 #ifdef __cplusplus
 }

@@ -16,7 +16,7 @@ f32 *cmpHandleLinkMove(cmpHandleLinkWork *a0, f32 *a1)
 
     delta[0] = a1[0] - a0->pos;
     delta[1] = a1[1] - a0->offset;
-    result = fldSelectRectMove((fldScrKeyBinding *)a0->pKeyBinding, delta);
+    result = fldSelectRectMove(a0->pKeyBinding, delta);
     a0->pos = a1[0];
     a0->offset = a1[1];
     return result;

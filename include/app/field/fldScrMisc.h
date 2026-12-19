@@ -3,46 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x7758.
-struct fldScrGetFieldMngResrc_ret_t
-{
-    s64 slotInfo; ///< 0x0
-    fldScriptModelList *field_8; ///< 0x8
-    fldScriptModelList *field_10; ///< 0x10
-    u8 unk18[3152]; ///< 0x18
-    s64 pBgObjParts; ///< 0xC68
-    u8 unkc70[2056]; ///< 0xC70
-    appResrcUnit *pMovieResList[4]; ///< 0x1478
-    s64 pHitPosList; ///< 0x1498
-    u8 unk14a0[496]; ///< 0x14A0
-    s64 pNpcList; ///< 0x1690
-    u8 unk1698[80]; ///< 0x1698
-    s64 pBgObjTask; ///< 0x16E8
-    s64 pMainTask; ///< 0x16F0
-    u8 unk16f8[24648]; ///< 0x16F8
-    s64 pNpcTask; ///< 0x7740
-    u8 unk7748[8]; ///< 0x7748
-    s64 pCrowdRecord; ///< 0x7750
-};
-SIZE_ASSERT(fldScrGetFieldMngResrc_ret_t, 30552);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, slotInfo, 0);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, field_8, 8);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, field_10, 16);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk18, 24);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pBgObjParts, 3176);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unkc70, 3184);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pMovieResList, 5240);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pHitPosList, 5272);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk14a0, 5280);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pNpcList, 5776);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk1698, 5784);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pBgObjTask, 5864);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pMainTask, 5872);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk16f8, 5880);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pNpcTask, 30528);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, unk7748, 30536);
-OFFSET_ASSERT(fldScrGetFieldMngResrc_ret_t, pCrowdRecord, 30544);
-
 /// Size 0x50.
 typedef struct fldScrLoadPathArg_tag
 {
@@ -150,24 +110,6 @@ OFFSET_ASSERT(fldScrUnitSync, unk10, 16);
 OFFSET_ASSERT(fldScrUnitSync, nodes, 56);
 OFFSET_ASSERT(fldScrUnitSync, nodeIdx, 96);
 
-/// Size 0x378.
-typedef struct fldScriptModelList_tag
-{
-    s64 kindTag; ///< 0x0
-    u8 unk8[64]; ///< 0x8
-    gfdMesh *meshes[101]; ///< 0x48
-    u8 unk370[4]; ///< 0x370
-    s16 unitCount; ///< 0x374
-    u8 unk376[2]; ///< 0x376
-} fldScriptModelList;
-SIZE_ASSERT(fldScriptModelList, 888);
-OFFSET_ASSERT(fldScriptModelList, kindTag, 0);
-OFFSET_ASSERT(fldScriptModelList, unk8, 8);
-OFFSET_ASSERT(fldScriptModelList, meshes, 72);
-OFFSET_ASSERT(fldScriptModelList, unk370, 880);
-OFFSET_ASSERT(fldScriptModelList, unitCount, 884);
-OFFSET_ASSERT(fldScriptModelList, unk376, 886);
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -180,7 +122,7 @@ gfdTask *fldScrModelTranslateStart(appResrcUnit *pRes, _VmathVector3 *pPos, f32 
 s64 fldScrResrcPoseUpdate(appResrcUnit *a0, u64 a1, u64 a2, u64 a3);
 s64 updateMaskObject(appResrcUnit *a0);
 u32 recursiveMaskObjectFromNode(fldMaskObject_t *pMaskObj, void **pBuf, u32 count, gfdNode *pNode, char dirty);
-fldScrGetFieldMngResrc_ret_t *fldScrGetFieldMngResrc(void);
+appResrcUnit *fldScrGetFieldMngResrc(void);
 s64 fldScrModelTranslateUpdate(gfdTask *id, f32 deltaTime);
 s64 fldScrTaskFreeWork(gfdTask *a0);
 gfdTask *fldScrModelRotateStart(appResrcUnit *pRes, _VmathQuat *pRot, f32 duration);

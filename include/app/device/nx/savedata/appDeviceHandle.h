@@ -11,7 +11,7 @@ public:
     s64 m_Arg; ///< 0x10
 
     virtual ~appDeviceHandle();
-    virtual u64 *Clone();
+    virtual appDeviceHandle *Clone();
     virtual s64 CopyTo(appDeviceParam *a0);
     virtual void Reset();
     virtual s64 Free();

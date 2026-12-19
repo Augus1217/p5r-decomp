@@ -10,7 +10,7 @@ class fldDungeonResult
 public:
     fldDungeonResultOwner *pOwner; ///< 0x8
     u8 unk10[8]; ///< 0x10
-    s64 pRefA; ///< 0x18
+    utlRefCounted2 *pRefA; ///< 0x18
     s64 pRefB; ///< 0x20
 
     virtual ~fldDungeonResult();

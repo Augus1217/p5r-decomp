@@ -7,7 +7,7 @@
 typedef struct evtHandleClear_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pHandle; ///< 0x38
+    void *pHandle; ///< 0x38
 } evtHandleClear_t;
 SIZE_ASSERT(evtHandleClear_t, 64);
 OFFSET_ASSERT(evtHandleClear_t, unk0, 0);

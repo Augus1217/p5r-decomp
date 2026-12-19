@@ -40,9 +40,9 @@ void cmpDrawKeyHelpIcon(s16 a0, u8 a1, void *a2, long double a3, long double a4)
 u32 *cmpRefHolderRelease(cmpRefHolder *a0);
 s64 cmpRefHolderDestroy(cmpRefHolder *a0);
 s64 j_cmpDrawResetStateCurrentPrio(s64 a0);
-s64 cmpDrawStateUpdate(s64 a1);
+void cmpDrawStateUpdate(void *pState);
 void cmpEffectSpawn(f32 *a0, s64 a1, char a2);
-s64 cmpEffectSpawnMisc(s64 pParts, s64 flags);
+void cmpEffectSpawnMisc(f32 *pParts, s32 flags);
 #ifdef __cplusplus
 }
 #endif

@@ -19,7 +19,7 @@ OFFSET_ASSERT(gfdTextureAttr, mipCount, 50);
 typedef struct gfdTextureBiasTarget_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pTexture; ///< 0x8
+    gfdDeviceRenderTexture *pTexture; ///< 0x8
 } gfdTextureBiasTarget;
 SIZE_ASSERT(gfdTextureBiasTarget, 16);
 OFFSET_ASSERT(gfdTextureBiasTarget, unk0, 0);
@@ -51,7 +51,7 @@ OFFSET_ASSERT(gfdTextureHandleData, unk88, 136);
 typedef struct gfdTextureObjectHolder_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pTextureObject; ///< 0x8
+    gfdDeviceRenderTextureObject *pTextureObject; ///< 0x8
 } gfdTextureObjectHolder;
 SIZE_ASSERT(gfdTextureObjectHolder, 16);
 OFFSET_ASSERT(gfdTextureObjectHolder, unk0, 0);

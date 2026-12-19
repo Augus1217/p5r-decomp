@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldWipe_4.h"
 
-s64 fldWipeGetSize(void)
+s32 fldWipeGetSize(void)
 {
     return 144;
 }

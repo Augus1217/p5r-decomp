@@ -5,13 +5,13 @@
 
 gfdEPLPolygonWork *gfdEPLPolygonSetFloat(gfdEPLPolygonWork *a0, f32 a1)
 {
-    *(f32 *)a0->pValue = a1;
+    *a0->pValue = a1;
     return a0;
 }
 
 #ifdef NON_MATCHING
 // 2/29 words differ
-s64 gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *pParams)
+void gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *pParams)
 {
     pParams->lifeTime = gfdStreamReadFloat(pStream);
     gfdEPLCurveStreamRead(pStream, &pParams->curve);
@@ -20,7 +20,6 @@ s64 gfdEPLPolygonCurveStreamRead(gfdStream *pStream, gfdEPLPolygonCurveParams *p
     pParams->mode = gfdStreamReadUInt32(pStream);
     pParams->loopNum = gfdStreamReadUInt32(pStream);
     pParams->keyNum = gfdStreamReadUInt32(pStream);
-    return (u32)pParams->keyNum;
 }
 
 #else
@@ -42,6 +41,6 @@ s64 gfdEPLPolygonCurveStreamWrite(gfdStream *pStream, gfdEPLPolygonCurveParams *
 
 gfdEPLPolygonWorkSlot *gfdEPLPolygonSetFloatSlot(gfdEPLPolygonWorkSlot *a0, f32 a1)
 {
-    *(f32 *)a0->pValue = a1;
+    *a0->pValue = a1;
     return a0;
 }

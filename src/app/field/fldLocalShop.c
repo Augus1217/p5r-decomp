@@ -60,7 +60,7 @@ INCLUDE_ASM(fldAtdngShopEnterStart);
 INCLUDE_ASM(fldMmtMapDemoUpdate);
 void fldAtdngShopArgFree(fldAtdngShopPackageSlotOwner *a0)
 {
-    appResrcUnit **slot = (appResrcUnit **)a0->pPackageTextSlot;
+    appResrcUnit **slot = a0->pPackageTextSlot;
 
     if (slot[0])
     {

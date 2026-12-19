@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN16appSaveScheduler4LoadEv);
 
 #ifdef NON_MATCHING
 // 28/31 words differ
-s64 appSaveScheduler::Swap()
+bool appSaveScheduler::Swap()
 {
-    u32 *words = reinterpret_cast<u32 *>(m_pData);
+    u32 *words = m_pData;
     if (words == nullptr)
     {
         return 0;

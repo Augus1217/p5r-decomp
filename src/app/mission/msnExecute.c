@@ -9,7 +9,7 @@ INCLUDE_ASM(msnExecuteProc);
 void msnExecuteDell(gfdTask *id)
 {
     msnExecuteDrawWork *workData = (msnExecuteDrawWork *)id->workData;
-    gfdTextureRelease((gfdTexture *)workData->pTex);
+    gfdTextureRelease(workData->pTex);
     gfdMemFree(workData);
 }
 

@@ -7,13 +7,13 @@ INCLUDE_ASM(_ZN25appSaveItemBagPadTableSub7GetSizeEv);
 
 bool appSaveItemBagPadTableSub::Save()
 {
-    void *buf = (void *)m_pBuffer;
+    void *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalStoreItemBagPad(47, id, buf);
+            u8 *end = datGlobalStoreItemBagPad(47, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())
@@ -28,13 +28,13 @@ bool appSaveItemBagPadTableSub::Save()
 
 bool appSaveItemBagPadTableSub::Load()
 {
-    void *buf = (void *)m_pBuffer;
+    void *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalLoadItemBagPad(47, id, buf);
+            u8 *end = datGlobalLoadItemBagPad(47, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())

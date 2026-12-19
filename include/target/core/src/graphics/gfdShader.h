@@ -27,6 +27,30 @@ OFFSET_ASSERT(gfdMaterialShaderHash, pLink, 40);
 OFFSET_ASSERT(gfdMaterialShaderHash, pNode, 48);
 
 /// Size 0x38.
+typedef struct gfdShaderEntry_tag
+{
+    s16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    s16 keyHash; ///< 0x4
+    u8 unk6[18]; ///< 0x6
+    s32 variant; ///< 0x18
+    s32 salt; ///< 0x1C
+    s64 codeOffset; ///< 0x20
+    s64 pNext; ///< 0x28
+    s64 pBucket; ///< 0x30
+} gfdShaderEntry;
+SIZE_ASSERT(gfdShaderEntry, 56);
+OFFSET_ASSERT(gfdShaderEntry, flags, 0);
+OFFSET_ASSERT(gfdShaderEntry, unk2, 2);
+OFFSET_ASSERT(gfdShaderEntry, keyHash, 4);
+OFFSET_ASSERT(gfdShaderEntry, unk6, 6);
+OFFSET_ASSERT(gfdShaderEntry, variant, 24);
+OFFSET_ASSERT(gfdShaderEntry, salt, 28);
+OFFSET_ASSERT(gfdShaderEntry, codeOffset, 32);
+OFFSET_ASSERT(gfdShaderEntry, pNext, 40);
+OFFSET_ASSERT(gfdShaderEntry, pBucket, 48);
+
+/// Size 0x38.
 typedef struct gfdShaderFragmentEntry_tag
 {
     u8 unk0[4]; ///< 0x0
@@ -269,15 +293,15 @@ gfdShaderVertex *gfdShaderVertexRegist(gfdShaderID *pID, void *pCode, s32 size, 
 gfdShaderVertexObject *gfdShaderVertexCreate(gfdShaderID *id, s64 source, s32 flags);
 void gfdShaderVertexReleaseDelayed(gfdShaderVertex *pShaderVp);
 void gfdShaderVertexReleaseInside(gfdShaderVertexEntry *a0, s32 a1);
-s64 gfdShaderSetProgram(s64 ot, s64 shader);
-void gfdShaderSetVertex(s64 a0, gfdShaderVertexRef *a1);
+void gfdShaderSetProgram(u32 prio, gfdShaderVertexRef *pShader);
+void gfdShaderSetVertex(void *pUnused, gfdShaderVertexRef *pRef);
 gfdShader_FB3180_ret_t *gfdShaderFragmentFind(gfdShaderID *a0);
-s64 *gfdShaderEntryCreate(gfdShaderRequest *a0);
+gfdShaderEntry *gfdShaderEntryCreate(gfdShaderRequest *request);
 gfdShaderFragment *gfdShaderFragmentRegist(gfdShaderID *pID, void *pCode, s32 size, u16 flags);
 gfdShaderFragmentEntry *gfdShaderFragmentCreate(gfdShaderID *id, s64 source, s32 flags);
 void gfdShaderObjectFree(gfdShaderObjectBlock *a0);
 void gfdMaterialShaderRelease(gfdMaterialShaderHash *a0);
-s64 gfdShaderSetVariant(s64 ot, s64 shader);
+void gfdShaderSetVariant(u32 prio, gfdShaderFragmentRef *pShader);
 void gfdShaderSetFragment(s64 a0, gfdShaderFragmentRef *a1);
 #ifdef __cplusplus
 }

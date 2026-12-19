@@ -1807,8 +1807,8 @@ typedef struct fldCaptureBuffers_tag
     u8 unk1[31]; ///< 0x1
     fldPanelMeshSlot meshSlot; ///< 0x20
     u8 unk38[8]; ///< 0x38
-    s64 pCaptureTexture; ///< 0x40
-    s64 pCaptureTextureAlt; ///< 0x48
+    gfdTexture *pCaptureTexture; ///< 0x40
+    gfdTexture *pCaptureTextureAlt; ///< 0x48
 } fldCaptureBuffers;
 SIZE_ASSERT(fldCaptureBuffers, 80);
 OFFSET_ASSERT(fldCaptureBuffers, bufFlags, 0);

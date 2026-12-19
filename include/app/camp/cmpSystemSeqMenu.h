@@ -711,7 +711,7 @@ OFFSET_ASSERT(cmpSystemSeqArgs, pHost, 64);
 typedef struct cmpSystemSeqFlagPair_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlag; ///< 0x48
+    u8 *pFlag; ///< 0x48
 } cmpSystemSeqFlagPair;
 SIZE_ASSERT(cmpSystemSeqFlagPair, 80);
 OFFSET_ASSERT(cmpSystemSeqFlagPair, unk0, 0);
@@ -721,7 +721,7 @@ OFFSET_ASSERT(cmpSystemSeqFlagPair, pFlag, 72);
 typedef struct cmpSystemSeqFlagSource_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pFlag; ///< 0x48
+    u8 *pFlag; ///< 0x48
 } cmpSystemSeqFlagSource;
 SIZE_ASSERT(cmpSystemSeqFlagSource, 80);
 OFFSET_ASSERT(cmpSystemSeqFlagSource, unk0, 0);
@@ -842,8 +842,8 @@ s64 cmpListMenuGetTaskStatePtr(s64 a1);
 s64 cmpSystemSeqStartStoryProc(gfdTask *a1);
 s64 cmpListMenuTaskUpdate(gfdTask *a1);
 s64 cmpSystemSeqStoryFinish(gfdTask *a0);
-s64 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0);
-s64 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0);
+u32 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *pSource);
+u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *pPair);
 s32 cmpSystemSeqHasFlaggedSlot(void);
 s64 cmpListMenuItemsInit(cmpListMenuWork *a0);
 s64 cmpListMenuSetState(cmpListMenuWork *a0, s32 a1);

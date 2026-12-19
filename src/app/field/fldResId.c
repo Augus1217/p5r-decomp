@@ -9,7 +9,7 @@ u32 fldResIdEditObjAllocNewId(void)
     appResrcHandle *pHandle = appResrcGetFirstByType(10);
     while (pHandle) {
         u32 id = (u16)((u64)pHandle->resKey >> 36);
-        pHandle = (appResrcHandle *)pHandle->pNext;
+        pHandle = pHandle->pNext;
         if (id > maxId) {
             maxId = id;
         }
@@ -17,7 +17,7 @@ u32 fldResIdEditObjAllocNewId(void)
     pHandle = appResrcGetFirstByType(13);
     while (pHandle) {
         u32 id = (u16)((u64)pHandle->resKey >> 36);
-        pHandle = (appResrcHandle *)pHandle->pNext;
+        pHandle = pHandle->pNext;
         if (id > maxId) {
             maxId = id;
         }

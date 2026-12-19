@@ -51,6 +51,6 @@ OFFSET_ASSERT(btlGuiSystemEntry, unk0, 0);
 OFFSET_ASSERT(btlGuiSystemEntry, enabled, 13);
 
 extern "C" {
-void btlSetFlagD(btlGuiSystemEntry *a0);
-void btlSetFlagC(btlGuiResultPanel *a0);
+void btlSetFlagD(btlGuiSystemEntry *entry);
+void btlSetFlagC(btlGuiResultPanel *panel);
 }

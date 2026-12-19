@@ -180,7 +180,7 @@ s64 unitReqRippleFlareScale(fldUnitRippleWork *a0, gfdNode *a1, fldUnitRippleVec
 s32 fldUnitReqRippleFlare_0(fldUnitRippleFlag *a0, gfdNode *a1, u32 *a2);
 s64 fldUnitReqRippleFlare(fldUnitReqWork *a0);
 void fldUnitSetRainFootEnable(fldUnit_t *pUnit, char flag);
-s64 fldUnitGetPoseFlag(fldUnitPoseFlags *a0);
+s32 fldUnitGetPoseFlag(fldUnitPoseFlags *pUnit);
 void fldUnitFlareSetup(fldUnitFlareWork *a0, char a1);
 void fldUnitReleaseFlareEffects(fldUnitFlareState *a0);
 void fldUnitSetFloating(void *a0, char a1);

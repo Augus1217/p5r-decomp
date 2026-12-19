@@ -14,7 +14,7 @@ public:
     virtual bool IsDown() = 0;
     virtual s64 ExistsProvoke() = 0;
     virtual s64 DownWait(char a0, char a1, long double a2, f64 a3, long double a4) = 0;
-    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
+    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5) = 0;
     virtual gfdAnimController *GetAnimController() = 0;
     Boss_0x0DE_E3(gfw::SmartPointer<btl::Unit> a0);
     ~Boss_0x0DE_E3();

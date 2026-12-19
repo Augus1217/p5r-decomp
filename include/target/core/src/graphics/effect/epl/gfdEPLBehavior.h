@@ -600,6 +600,62 @@ OFFSET_ASSERT(gfdEmitterBatchRot, baseIndex, 8);
 OFFSET_ASSERT(gfdEmitterBatchRot, pParticles, 16);
 OFFSET_ASSERT(gfdEmitterBatchRot, pParams, 24);
 
+/// Size 0x198.
+typedef struct gfdEmitterParamBase_tag
+{
+    u8 unk0[368]; ///< 0x0
+    f32 posX; ///< 0x170
+    f32 posY; ///< 0x174
+    f32 posZ; ///< 0x178
+    f32 velX; ///< 0x17C
+    f32 velY; ///< 0x180
+    f32 velZ; ///< 0x184
+    f32 accelX; ///< 0x188
+    f32 accelY; ///< 0x18C
+    f32 accelZ; ///< 0x190
+    u8 unk194[4]; ///< 0x194
+} gfdEmitterParamBase;
+SIZE_ASSERT(gfdEmitterParamBase, 408);
+OFFSET_ASSERT(gfdEmitterParamBase, unk0, 0);
+OFFSET_ASSERT(gfdEmitterParamBase, posX, 368);
+OFFSET_ASSERT(gfdEmitterParamBase, posY, 372);
+OFFSET_ASSERT(gfdEmitterParamBase, posZ, 376);
+OFFSET_ASSERT(gfdEmitterParamBase, velX, 380);
+OFFSET_ASSERT(gfdEmitterParamBase, velY, 384);
+OFFSET_ASSERT(gfdEmitterParamBase, velZ, 388);
+OFFSET_ASSERT(gfdEmitterParamBase, accelX, 392);
+OFFSET_ASSERT(gfdEmitterParamBase, accelY, 396);
+OFFSET_ASSERT(gfdEmitterParamBase, accelZ, 400);
+OFFSET_ASSERT(gfdEmitterParamBase, unk194, 404);
+
+/// Size 0x198.
+typedef struct gfdEmitterParam_tag
+{
+    u8 unk0[368]; ///< 0x0
+    f32 posX; ///< 0x170
+    f32 posY; ///< 0x174
+    f32 posZ; ///< 0x178
+    f32 velX; ///< 0x17C
+    f32 velY; ///< 0x180
+    f32 velZ; ///< 0x184
+    f32 accelX; ///< 0x188
+    f32 accelY; ///< 0x18C
+    f32 accelZ; ///< 0x190
+    u8 unk194[4]; ///< 0x194
+} gfdEmitterParam;
+SIZE_ASSERT(gfdEmitterParam, 408);
+OFFSET_ASSERT(gfdEmitterParam, unk0, 0);
+OFFSET_ASSERT(gfdEmitterParam, posX, 368);
+OFFSET_ASSERT(gfdEmitterParam, posY, 372);
+OFFSET_ASSERT(gfdEmitterParam, posZ, 376);
+OFFSET_ASSERT(gfdEmitterParam, velX, 380);
+OFFSET_ASSERT(gfdEmitterParam, velY, 384);
+OFFSET_ASSERT(gfdEmitterParam, velZ, 388);
+OFFSET_ASSERT(gfdEmitterParam, accelX, 392);
+OFFSET_ASSERT(gfdEmitterParam, accelY, 396);
+OFFSET_ASSERT(gfdEmitterParam, accelZ, 400);
+OFFSET_ASSERT(gfdEmitterParam, unk194, 404);
+
 /// Size 0x194.
 typedef struct gfdEmitterParamsRot_tag
 {
@@ -676,8 +732,8 @@ OFFSET_ASSERT(gfdEmitterParamsRot, scaleRand, 400);
 typedef struct gfdEmitterScale_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pDst; ///< 0x38
-    s64 pSrc; ///< 0x40
+    gfdEmitterParam *pDst; ///< 0x38
+    gfdEmitterParamBase *pSrc; ///< 0x40
 } gfdEmitterScale;
 SIZE_ASSERT(gfdEmitterScale, 72);
 OFFSET_ASSERT(gfdEmitterScale, unk0, 0);
@@ -741,7 +797,7 @@ void gfdEPLBehaviorSpawnSubParticle(gfdEPLBehaviorSubParticle *a0, gfdEPLBehavio
 void gfdEPLBehaviorReadFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeParams *pParams);
 s64 gfdEPLBehaviorWriteFloatRanges(gfdStream *pStream, gfdEPLBehaviorFloatRangeSaveParams *pParams);
 gfdEPLBehavior *gfdEPLBehaviorCreate(u32 type, u32 number, gfdEPLBehaviorCreateParams *a2);
-s64 gfdEPLBehaviorRelease(gfdEPLBehavior *a0);
+void gfdEPLBehaviorRelease(gfdEPLBehavior *pBehavior);
 void gfdEPLBehaviorUpdate(gfdEPLBehavior *pBehavior, f32 deltaTime, char async);
 void gfdEPLBehaviorSetWholeScale(gfdEPLBehavior *pBehavior, f32 scale);
 s64 gfdEPLBehaviorGetTypeValue(u32 *a1);

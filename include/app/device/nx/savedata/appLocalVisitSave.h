@@ -28,7 +28,7 @@ OFFSET_ASSERT(appLocalVisitSave, m_unk14, 20);
 class gameDeviceCache
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    void *m_pBuffer; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 

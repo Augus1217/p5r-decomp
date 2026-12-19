@@ -17,7 +17,7 @@ INCLUDE_ASM(gfdFiberSchedulerInitialize);
 INCLUDE_ASM(gfdDevFileSystemRelease);
 INCLUDE_ASM(gfdDevFileDefaultRelease);
 INCLUDE_ASM(gfdDevFileReleaseDefault);
-s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, u32 *a1)
+s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, s32 *a1)
 {
     if (a1) {
         *a1 = a0->hasValue;

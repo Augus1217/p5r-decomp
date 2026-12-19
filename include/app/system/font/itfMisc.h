@@ -6,8 +6,8 @@
 /// Size 0x40.
 typedef struct itfMiscLinkChain_tag
 {
-    s64 pHead; ///< 0x0
-    s64 pCur; ///< 0x8
+    itfMiscLinkChain *pHead; ///< 0x0
+    itfMiscLinkChain *pCur; ///< 0x8
     u8 unk10[48]; ///< 0x10
 } itfMiscLinkChain;
 SIZE_ASSERT(itfMiscLinkChain, 64);
@@ -21,7 +21,7 @@ typedef struct itfMiscLinkHead_tag
     s64 pFirst; ///< 0x0
     s64 pCur; ///< 0x8
     s64 pNext; ///< 0x10
-    s64 pLast; ///< 0x18
+    itfMiscLinkChain *pLast; ///< 0x18
 } itfMiscLinkHead;
 SIZE_ASSERT(itfMiscLinkHead, 32);
 OFFSET_ASSERT(itfMiscLinkHead, pFirst, 0);
@@ -33,8 +33,8 @@ OFFSET_ASSERT(itfMiscLinkHead, pLast, 24);
 typedef struct itfMiscLinkPool_tag
 {
     s64 pHead; ///< 0x0
-    s64 pFree; ///< 0x8
-    s64 pItems; ///< 0x10
+    itfMiscLinkPool *pFree; ///< 0x8
+    itfMiscLinkPool *pItems; ///< 0x10
 } itfMiscLinkPool;
 SIZE_ASSERT(itfMiscLinkPool, 24);
 OFFSET_ASSERT(itfMiscLinkPool, pHead, 0);

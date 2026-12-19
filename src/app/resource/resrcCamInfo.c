@@ -10,7 +10,7 @@ void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime)
 {
     s64 handle = id->workData->handle;
     if (handle) {
-        gfdDevHizRequestUpdate(handle);
+        gfdDevHizRequestUpdate(handle, 20);
     }
     return NULL;
 }

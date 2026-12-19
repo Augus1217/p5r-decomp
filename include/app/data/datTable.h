@@ -1234,11 +1234,11 @@ extern "C" {
 #endif
 u16 *gameSaveTableSwap(datTableU16Row *a1);
 s64 gameSaveTableRead(s64 a1, s64 a2, s64 a3);
-s64 gameSaveTableHeadWrite(s64 a1, s64 a2, s64 a3);
-s64 gameSaveTableHeadRead(s64 a1, s64 a2, s64 a3);
-s64 gameSaveSlotWrite(s64 a1, s64 a2, s64 a3);
+u8 *gameSaveTableHeadWrite(u32 version, s16 flags, void *pBuf);
+u8 *gameSaveTableHeadRead(u32 version, s16 flags, void *pBuf);
+u8 *gameSaveSlotWrite(u32 version, s16 flags, void *pBuf);
 void gameSaveSlotArraySwap(u32 *a0);
-s64 gameSaveSlotRead(s64 a1, s64 a2, s64 a3);
+u8 *gameSaveSlotRead(u32 version, s16 flags, void *pBuf);
 s64 gameFlagCheckA(s64 a1, s64 a2, s64 a3);
 s64 gameFlagCheckB(s64 a1, s64 a2, s64 a3);
 s64 gameSaveAppDataWrite(s64 a1, s64 a2, s64 a3);

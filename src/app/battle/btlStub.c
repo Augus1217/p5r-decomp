@@ -40,7 +40,7 @@ void btlStubVoidB(s64 arg)
 INCLUDE_ASM(btlStubFalseE);
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 btlTruncToU16(s64 a1, s64 a2)
+u16 btlTruncToU16(s32 a1, u16 a2)
 {
     u32 value = a2;
 

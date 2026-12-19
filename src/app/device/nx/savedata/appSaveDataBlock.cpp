@@ -13,7 +13,7 @@ bool appSaveDataBlock::CheckRead()
         u32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)gameSaveSlotWrite(7, id, (s64)buf);
+            u8 *end = gameSaveSlotWrite(7, id, (void *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())
@@ -34,7 +34,7 @@ bool appSaveDataBlock::CheckWrite()
         u32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)gameSaveSlotRead(7, id, (s64)buf);
+            u8 *end = gameSaveSlotRead(7, id, (void *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= (u64)GetSize())

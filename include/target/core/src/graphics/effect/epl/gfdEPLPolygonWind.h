@@ -316,7 +316,7 @@ OFFSET_ASSERT(gfdEPLPolygonWind_tag_70_t, pTexture, 8);
 /// Size 0x8.
 struct gfdEPLPolygonWind_tag_A0_t
 {
-    s64 pParams; ///< 0x0
+    void *pParams; ///< 0x0
 };
 SIZE_ASSERT(gfdEPLPolygonWind_tag_A0_t, 8);
 OFFSET_ASSERT(gfdEPLPolygonWind_tag_A0_t, pParams, 0);
@@ -390,7 +390,7 @@ s64 gfdEPLPolygonWindWaveStreamWrite(gfdStream *a0, gfdEPLPolygonWindWaveData *a
 void gfdEPLLineInit(gfdEPLLineEmitter *a0, gfdEPLLineParam *a1, u32 a2, f32 a3);
 void gfdEPLPolygonWindRingStreamRead(gfdStream *a0, gfdEPLPolygonWindRing *a1);
 s64 gfdEPLPolygonWindRingStreamWrite(gfdStream *a0, gfdEPLPolygonWindRing *a1);
-s64 gfdEPLPolygonWindCreate(s64 a1, s64 a2);
+gfdEPLPolygonWind *gfdEPLPolygonWindCreate(u32 type, void *pParams);
 gfdEPLPolygonWind *gfdEPLPolygonWindAlloc(u32 type, gfdEPLPolygonWindSetup *a1);
 s64 gfdEPLPolygonWindRelease(gfdEPLPolygonWind *a0);
 gfdEPLPolygonWind *gfdEPLPolygonWindClone(gfdEPLPolygonWind *pSrc);

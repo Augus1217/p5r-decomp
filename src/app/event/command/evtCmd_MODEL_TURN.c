@@ -8,7 +8,7 @@ INCLUDE_ASM(evtCommandRequest_MODEL_TURN);
 INCLUDE_ASM(evtCommandUpdate_MODEL_TURN);
 void evtCommandDestroy_MODEL_TURN(evtCommandArgDestroyTurn * a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->ppMover;
+    utlMoverWork_s **ppMover = a0->ppMover;
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
 }

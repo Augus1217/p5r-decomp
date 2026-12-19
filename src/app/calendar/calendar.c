@@ -29,7 +29,7 @@ INCLUDE_ASM(cldChkDayStartToEnd);
 INCLUDE_ASM(cldGetSeason);
 INCLUDE_ASM(cldGetNowSeason);
 INCLUDE_ASM(cldGetSeasonID);
-s32 cldGetTodayTotal(s64 a1)
+s32 cldGetTodayTotal(s32 a1)
 {
     return (u32)(a1 - 22) < 8;
 }

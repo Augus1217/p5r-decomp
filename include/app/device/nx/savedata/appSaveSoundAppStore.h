@@ -7,7 +7,7 @@
 class appSaveSoundAppStore
 {
 public:
-    s64 m_pData; ///< 0x8
+    appSoundAppHeader *m_pData; ///< 0x8
     s32 m_Id; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual s64 SwapEndian();
+    virtual bool SwapEndian();
 };
 SIZE_ASSERT(appSaveSoundAppStore, 24);
 OFFSET_ASSERT(appSaveSoundAppStore, m_pData, 8);

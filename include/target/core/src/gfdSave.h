@@ -50,7 +50,7 @@ extern "C" {
 #endif
 s64 gfdSaveCreate(void);
 s64 gfdSaveRelease(void);
-s64 *gfdSaveHandleRegister(s64 a1, s64 **a2);
+s32 gfdSaveHandleRegister(s32 index, gfdSaveDataHandle **ppHandle);
 s64 gfdSaveUnregisterHandle(s64 a1);
 void gfdSaveWriteRequestInit(gfdSaveWriteRequest *a0);
 void gfdSaveReadRequestInit(gfdSaveReadParam *a0);

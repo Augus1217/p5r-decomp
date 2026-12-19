@@ -7,7 +7,7 @@
 typedef struct btlObjectTaggedBody_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pGet; ///< 0x8
+    s64(*pGet)(btlObjectTagged *); ///< 0x8
 } btlObjectTaggedBody;
 SIZE_ASSERT(btlObjectTaggedBody, 16);
 OFFSET_ASSERT(btlObjectTaggedBody, unk0, 0);
@@ -25,7 +25,7 @@ OFFSET_ASSERT(btlObjectTagged, pBody, 0);
 typedef struct btlReleaseWrapperBody_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pfnRelease; ///< 0x8
+    s64(*pfnRelease)(btlReleaseWrapper *); ///< 0x8
 } btlReleaseWrapperBody;
 SIZE_ASSERT(btlReleaseWrapperBody, 16);
 OFFSET_ASSERT(btlReleaseWrapperBody, unk0, 0);

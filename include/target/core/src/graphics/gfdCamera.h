@@ -10,8 +10,8 @@
 extern "C" {
 #endif
 gfdCamera *gfdCameraCreate(void);
-void gfdCameraReleaseDelayed(gfdObject *a1);
-void gfdCameraRelease(gfdObject *a1);
+void gfdCameraReleaseDelayed(gfdCamera *pCamera);
+void gfdCameraRelease(gfdCamera *pCamera);
 gfdCamera *gfdCameraClone(gfdCamera *pSrc);
 gfdNode *gfdCameraGetNode(gfdCamera *pCamera);
 s64 gfdCameraSetNode(s64 a1, s64 a2);

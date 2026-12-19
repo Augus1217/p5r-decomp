@@ -7,7 +7,7 @@
 typedef struct sprState_tag
 {
     u8 unk0[72]; ///< 0x0
-    s64 pState; ///< 0x48
+    s32 *pState; ///< 0x48
 } sprState;
 SIZE_ASSERT(sprState, 80);
 OFFSET_ASSERT(sprState, unk0, 0);
@@ -101,12 +101,12 @@ s64 LocalSwordtrackCreate(appResrcUnit *a1);
 void MainSwordtrackShutdownTask(gfdTask *id);
 s64 SwordtrackUpdateTask_0(gfdTask *id, f32 deltaTime);
 s64 SwordtrackShutdownTask_0(gfdTask *a0);
-s64 *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *a1);
+void *swordtrackMainGetDataClone(swordtrackMainWork2 *a0, s32 *pSize);
 void swordtrackMainExit(gfdTask *task);
 void swordtrackMainSetFlag(swordtrackMainWork *a0, char a1);
 s32 swordtrackMainGetFlag(swordtrackMainHandle *a0);
-__n128 swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *a1);
-__n128 swordtrackMainGetTableValue(swordtrackMainIndex *a0, s64 a1);
+void swordtrackMainGetSnapshot(swordtrackMainSnapshot *a0, u8 *pOut);
+void swordtrackMainGetTableValue(swordtrackMainIndex *a0, void *pOut);
 s64 ListDestructor(s64 a1);
 sprState *sprStateInit(sprState *a0);
 #ifdef __cplusplus

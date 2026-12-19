@@ -12,7 +12,7 @@ INCLUDE_ASM(gfdEPLPolygonBoardCreate);
 void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
 {
     if (pPolyBoard->jobData != NULL) {
-        gfdEPLPolygonBoardReleaseNull();
+        gfdEPLPolygonBoardReleaseNull(pPolyBoard->jobData);
     }
     gfdResourcesFree(pPolyBoard->command[0]);
     gfdResourcesFree(pPolyBoard->command[1]);
@@ -21,7 +21,7 @@ void gfdEPLPolygonBoardRelease(gfdEPLPolygonBoard *pPolyBoard)
     if (material != NULL) {
         gfdEPLMaterialRelease((gfdAsset **)material);
     }
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyBoard->params);
+    gfdEPLParameterRelease(pPolyBoard->params);
     gfdMemFree(pPolyBoard);
 }
 
@@ -90,10 +90,10 @@ INCLUDE_ASM(gfdEPLPolygonBoardStreamRead);
 INCLUDE_ASM(gfdEPLPolygonBoardStreamWrite);
 void gfdEPLPolygonBoardSetParameter(gfdEPLPolygonBoard *pPolyBoard, void *pParams)
 {
-    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pPolyBoard->params);
+    s32 size = gfdEPLParameterGetSize(pPolyBoard->params);
 
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyBoard->params);
-    pPolyBoard->params = (gfdEPLPolygonBoard_tag_98_t *)gfdEPLParameterCreate(pParams, size);
+    gfdEPLParameterRelease(pPolyBoard->params);
+    pPolyBoard->params = gfdEPLParameterCreate(pParams, size);
 }
 
 INCLUDE_ASM(gfdEPLPolygonBoardGetParamWord);

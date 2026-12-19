@@ -63,7 +63,7 @@ OFFSET_ASSERT(polygonRectBounds, unk24, 36);
 typedef struct polygonRectColor_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pRects; ///< 0x8
+    polygonRectBounds *pRects; ///< 0x8
 } polygonRectColor;
 SIZE_ASSERT(polygonRectColor, 16);
 OFFSET_ASSERT(polygonRectColor, unk0, 0);
@@ -73,7 +73,7 @@ OFFSET_ASSERT(polygonRectColor, pRects, 8);
 extern "C" {
 #endif
 void plgHandleDestroy(plgHandle_t *handle);
-s64 plgPrimDataDrawInternal(polygonRectColor *a0, s64 a1, s64 a3, s64 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
+void plgPrimDataDrawInternal(polygonRectColor *a0, u32 a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11);
 s32 plgPrimSearchByName(plgHandle_t *handle, char *pName);
 s32 polygonGetPrimCount(polygonPrimSet *a0);
 polygonRectBounds *polygonGetRect(polygonRectColor *a0, u32 a1);

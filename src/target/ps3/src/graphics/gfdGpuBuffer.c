@@ -9,7 +9,7 @@ gfdGpuBufferAlloc_ret_t *gfdGpuBufferAlloc(gfdGpuBuffer *a0, s64 a1)
 
     if ((u64)result >= (u64)a0->limit)
     {
-        return (gfdGpuBufferAlloc_ret_t *)a0->pHead;
+        return a0->pHead;
     }
     return result;
 }

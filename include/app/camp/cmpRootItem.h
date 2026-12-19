@@ -7,7 +7,7 @@
 typedef struct cmpHandleLinkWork_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pKeyBinding; ///< 0x8
+    fldScrKeyBinding *pKeyBinding; ///< 0x8
     f32 pos; ///< 0x10
     f32 offset; ///< 0x14
 } cmpHandleLinkWork;

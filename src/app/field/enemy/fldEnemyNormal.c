@@ -13,7 +13,7 @@ INCLUDE_ASM(j_fldEmyMiscCheckSearchFsmState);
 INCLUDE_ASM(fldEnemyNormalCheckEncountHit);
 s64 fldEmyBaseReleaseTaskIcon(fldEmyBaseOwner *a0, char a1)
 {
-    fldEmyBaseTask *pTask = (fldEmyBaseTask *)a0->pTask;
+    fldEmyBaseTask *pTask = a0->pTask;
 
     fldEmyBaseReleaseTask(pTask, a1 & 1);
     if (pTask->icnId) {

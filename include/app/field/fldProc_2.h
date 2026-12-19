@@ -90,7 +90,7 @@ typedef struct fldEnemyEncountTask_tag
     u8 unk0[136]; ///< 0x0
     s64 startResult; ///< 0x88
     u8 unk90[104]; ///< 0x90
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
 } fldEnemyEncountTask;
 SIZE_ASSERT(fldEnemyEncountTask, 256);
 OFFSET_ASSERT(fldEnemyEncountTask, unk0, 0);
@@ -102,7 +102,7 @@ OFFSET_ASSERT(fldEnemyEncountTask, pTask, 248);
 typedef struct fldEventNpcWork_tag
 {
     u8 unk0[93832]; ///< 0x0
-    s64 pTask; ///< 0x16E88
+    gfdTask *pTask; ///< 0x16E88
 } fldEventNpcWork;
 SIZE_ASSERT(fldEventNpcWork, 93840);
 OFFSET_ASSERT(fldEventNpcWork, unk0, 0);
@@ -477,7 +477,7 @@ typedef struct fldSubTask_tag
 {
     u8 unk0[93824]; ///< 0x0
     s64 taskId; ///< 0x16E80
-    s64 pTask; ///< 0x16E88
+    gfdTask *pTask; ///< 0x16E88
 } fldSubTask;
 SIZE_ASSERT(fldSubTask, 93840);
 OFFSET_ASSERT(fldSubTask, unk0, 0);
@@ -533,9 +533,9 @@ s64 fldProcTaskCheckExist(fldSubTask *a0);
 s32 fldMissionStart(void *a0);
 s64 fldCmnScrEnd(fldCmnScrEndWork *a0);
 s32 fldMainCheckCoverStart(fldMainCoverOwner *a0);
-s64 fldProcSyncPause(s64 a1);
+s64 fldProcSyncPause(fldMainWork_t *pWork);
 s64 fldLocalResumeFromPause(fldLocalPauseWork *a0);
-s64 fldLocalSetMouseFromState(s64 a1);
+s64 fldLocalSetMouseFromState(fldLocalMouseWork *pWork);
 s32 fldPauseStart(fldPauseStartWork *a0);
 s64 fldPauseEnd(fldPauseEndWork *a0);
 s32 fldProcStartPCFadeOut(fldProcPCFadeWork *a0);

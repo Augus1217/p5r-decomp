@@ -449,7 +449,7 @@ void fldMiscMeshVisible(gfdMesh *pMesh, char visible);
 void objectHierarchySetting(void *pFunc, gfdNode *pNode, char flag);
 void fldMiscNodeVisible(gfdNode *pNode, char visible);
 void fldMiscMeshCulled(gfdMesh *pMesh, char culled);
-void fldMiscObjectHierarchySet(s64 a1, s64 a2);
+void fldMiscObjectHierarchySet(gfdNode *pNode, char flag);
 gfdNode *fldMiscSetMeshCollision(gfdMesh *pMesh, char setting);
 s64 meshHierarchyCollisionSetting(gfdNode *a0, char a1, u64 *a2, s64 a3);
 s64 fldMiscGetCameraCollisObj(gfdMesh *a0, char a1);
@@ -505,8 +505,8 @@ void fldMiscRGBAFloatLerpHSL(gfdRGBAFloat *a0, gfdRGBAFloat *a1, gfdRGBAFloat *a
 __n128 fldMiscRGBAFloatToHSL(gfdRGBAFloat *a1, gfdHSL *a2);
 s64 fldMiscHSLToRGBAFloat(u64 a0, gfdRGBAFloat *a1);
 fldRingBuf_t *fldRingBufCreate(u32 size, u32 count);
-s64 j_gfdMemFree_14(s64 a1);
-u32 *fldRingBufReset(fldRingBuf_t *result);
+void j_gfdMemFree_14(void *p);
+void fldRingBufReset(fldRingBuf_t *pBuf);
 fldBreadCrumb *fldMiscRingBufGetDataPtr(fldRingBuf_t *a0, u64 a1);
 u16 fldMiscRingBufGetAssign(fldRingBuf_t *a0);
 fldMiscPosEntry *fldRingBufAddData(fldRingBuf_t *a0);
@@ -531,7 +531,7 @@ s64 fldAlertEffSetSpeed(gfdTask *a0, f32 a1);
 s64 fldTaskSetVisible(gfdTask *result, char a1);
 u16 *fldAstFacilFindEntry(u16 a1);
 s64 fldLocalAstFacilCheckAvailable(fldLocalAstFacilEntry *a0);
-s32 fldAstFacilCheckAvailableById(s64 a1);
+s32 fldAstFacilCheckAvailableById(s32 id);
 void fldEnvFadeCalc(fldEnvFadeIn *a0, fldEnvFadeOut *a1);
 void fldQuatSquadCtrlPoint(fldSquadQuat *out, fldSquadQuat *q0, fldSquadQuat *q1, fldSquadCtrl *q2);
 #ifdef __cplusplus

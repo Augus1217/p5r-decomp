@@ -6,7 +6,7 @@
 /// Size 0x18.
 typedef struct fldCrossFadeState_tag
 {
-    s64 pTexture; ///< 0x0
+    gfdName *pTexture; ///< 0x0
     f32 timer; ///< 0x8
     f32 startTime; ///< 0xC
     f32 duration; ///< 0x10

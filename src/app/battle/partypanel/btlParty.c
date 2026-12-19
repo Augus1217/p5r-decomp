@@ -5,14 +5,14 @@
 void btlGuiInputDisable(btlGuiInput *a0)
 {
     if (a0->inputEnabled) {
-        fldInputHandleEnable((fldInputHandle *)a0->inputHandle);
+        fldInputHandleEnable(a0->inputHandle);
     }
 }
 
 void btlGuiInputEnable(btlGuiInput *a0)
 {
     if (a0->inputEnabled) {
-        fldInputHandleDisable((fldInputHandle *)a0->inputHandle);
+        fldInputHandleDisable(a0->inputHandle);
     }
 }
 

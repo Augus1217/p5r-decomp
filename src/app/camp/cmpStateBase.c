@@ -24,7 +24,7 @@ void cmpStateBaseReset(_cmpStateBase_t *pWork, s32 state, s32 frame)
 
 #ifdef NON_MATCHING
 // 4/29 words differ
-s64 cmpStateBaseUpdateRate(cmpStateBaseWork *a0, f32 a1)
+s32 cmpStateBaseUpdateRate(cmpStateBaseWork *a0, f32 a1)
 {
     if (a0->timer >= (f32)*(s32 *)&a0->duration) {
         return 1;

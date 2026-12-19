@@ -117,22 +117,6 @@ SIZE_ASSERT(utlGameHeapBlock, 48);
 OFFSET_ASSERT(utlGameHeapBlock, unk0, 0);
 OFFSET_ASSERT(utlGameHeapBlock, fnGetBlock, 40);
 
-/// Size 0x18.
-typedef struct utlRefCounted2_tag
-{
-    s64 pVtbl; ///< 0x0
-    u8 unk8[8]; ///< 0x8
-    u8 isAttached; ///< 0x10
-    u8 unk11[3]; ///< 0x11
-    u32 refCount; ///< 0x14
-} utlRefCounted2;
-SIZE_ASSERT(utlRefCounted2, 24);
-OFFSET_ASSERT(utlRefCounted2, pVtbl, 0);
-OFFSET_ASSERT(utlRefCounted2, unk8, 8);
-OFFSET_ASSERT(utlRefCounted2, isAttached, 16);
-OFFSET_ASSERT(utlRefCounted2, unk11, 17);
-OFFSET_ASSERT(utlRefCounted2, refCount, 20);
-
 /// Size 0x40.
 typedef struct utlStreamReader_tag
 {
@@ -233,7 +217,7 @@ f32 utlFloatValueGet(utlFloatValue *a0);
 void utlAddDeltaTimeScaled(f32 *a0, f32 a1);
 void utlSubDeltaTimeScaled(f32 *a0, f32 a1);
 void utlFloatValueSub(f32 *a0, f32 a1);
-s64 utlRefCountedRelease(utlRefCounted2 *a0);
+u32 *utlRefCountedRelease(utlRefCounted2 *a0);
 s64 nxOsFreeTlsSlot(s64 *a1);
 s64 utlHeapScopeCreate(s64 *a1, s64 a2);
 sub_F35064_ret_t *utlGetAllocatorRoot(void);

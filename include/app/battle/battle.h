@@ -33,15 +33,71 @@ OFFSET_ASSERT(btlEffectTransform, worldX, 36);
 OFFSET_ASSERT(btlEffectTransform, worldY, 40);
 OFFSET_ASSERT(btlEffectTransform, alpha, 44);
 
+/// Size 0x4.
+typedef struct datEncountBG_tag
+{
+    s16 major; ///< 0x0
+    s16 minor; ///< 0x2
+} datEncountBG;
+SIZE_ASSERT(datEncountBG, 4);
+OFFSET_ASSERT(datEncountBG, major, 0);
+OFFSET_ASSERT(datEncountBG, minor, 2);
+
+/// Size 0x6.
+typedef struct datEncountEnv_tag
+{
+    s16 major; ///< 0x0
+    s16 minor; ///< 0x2
+    s16 sub; ///< 0x4
+} datEncountEnv;
+SIZE_ASSERT(datEncountEnv, 6);
+OFFSET_ASSERT(datEncountEnv, major, 0);
+OFFSET_ASSERT(datEncountEnv, minor, 2);
+OFFSET_ASSERT(datEncountEnv, sub, 4);
+
+/// Size 0x8.
+union datEncount_tag_20_u
+{
+    u8 b[8]; ///< 0x0
+    s32 w[2]; ///< 0x0
+};
+SIZE_ASSERT(datEncount_tag_20_u, 8);
+OFFSET_ASSERT(datEncount_tag_20_u, b, 0);
+OFFSET_ASSERT(datEncount_tag_20_u, w, 0);
+
+/// Size 0x28.
+typedef struct datEncount_tag
+{
+    s16 flags; ///< 0x0
+    s16 preemptive; ///< 0x2
+    s32 no; ///< 0x4
+    datEncountBG bg; ///< 0x8
+    datEncountEnv env; ///< 0xC
+    u8 unk12[6]; ///< 0x12
+    s64 symbolResID; ///< 0x18
+    datEncount_tag_20_u slotIds; ///< 0x20
+} datEncount;
+SIZE_ASSERT(datEncount, 40);
+OFFSET_ASSERT(datEncount, flags, 0);
+OFFSET_ASSERT(datEncount, preemptive, 2);
+OFFSET_ASSERT(datEncount, no, 4);
+OFFSET_ASSERT(datEncount, bg, 8);
+OFFSET_ASSERT(datEncount, env, 12);
+OFFSET_ASSERT(datEncount, unk12, 18);
+OFFSET_ASSERT(datEncount, symbolResID, 24);
+OFFSET_ASSERT(datEncount, slotIds, 32);
+
+#ifdef __cplusplus
 extern "C" {
+#endif
 gfdTask *btlStart(gfdTask *a0, datEncount *a1);
-s64 btlSequenceStart(s64 a1);
+gfdTask *btlSequenceStart(datEncount *encount);
 char checkBattle(void);
 s64 btlSequenceShutdown(void);
 gfdTask *btlFindTask(u64 a0);
 gfdTask *btlInitRead(gfdTask *parent);
 gfdTask *btlSetTaskFlag(u64 a0);
-s64 btlSetEncountStart(gfdTask *a0);
+void btlSetEncountStart(gfdTask *task);
 s32 btlIsEncountSynced(gfdTask *a0);
 s64 btlSetEncountFadeIn(gfdTask *a0);
 s32 btlIsEncountFadeInDone(gfdTask *a0);
@@ -57,12 +113,16 @@ void btlRestoreBattleCamera(void);
 void btlClearUnitWork(s32 *a0);
 void btlUpdateEnemyAnim(btlEffectTransform *a0, f32 a1, f32 a2);
 void *btlGetSaveData(void);
-s64 btlSaveDataExport(u32 version, s64 a1, s64 dst);
-s64 btlSaveDataImport(u32 version, s64 a1, s64 src);
+u8 *btlSaveDataExport(u32 version, s16 flags, void *pDst);
+u8 *btlSaveDataImport(u32 version, s16 flags, void *pSrc);
+#ifdef __cplusplus
 }
+#endif
 
+#ifdef __cplusplus
 s64 battleUpdate(gfdTask *a0, f32 a1);
 void *battleRender(gfdTask *id);
 void battleShutdown(gfdTask *id);
 s64 btlInitReadUpdate(gfdTask *id, f32 deltaTime);
 void btlInitReadShutdown(gfdTask *id);
+#endif

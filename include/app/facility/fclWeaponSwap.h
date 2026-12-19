@@ -58,17 +58,17 @@ OFFSET_ASSERT(fclWeaponRecord, dataSize, 32);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fclWeaponSwapRecord(fclWeaponRecord *a0);
+fclWeaponRecord *fclWeaponSwapRecord(fclWeaponRecord *pRecord);
 u16 *fclWeaponSwapU16(u16 *result);
 u16 *fclHelpSwapU16(u16 *result);
 u16 *fclWeaponSwapU16Ptr(u16 *result);
 u16 *fclWeaponSwapU16Ref(u16 *result);
-u16 *fclWeaponSwapPair(fclWeaponPair *a0);
-u16 *fclWeaponSwapPairCopy(fclWeaponPair *a0);
-s64 fclWeaponSwapRecordCopy(fclWeaponRecord *a0);
-s64 fclWeaponSwapEntry(fclWeaponEntry *a0);
+fclWeaponPair *fclWeaponSwapPair(fclWeaponPair *a0);
+fclWeaponPair *fclWeaponSwapPairCopy(fclWeaponPair *a0);
+fclWeaponRecord *fclWeaponSwapRecordCopy(fclWeaponRecord *pRecord);
+fclWeaponEntry *fclWeaponSwapEntry(fclWeaponEntry *pEntry);
 u32 *fclWeaponSwapU32(u32 *result);
-u16 *fclHelpSwapPair(fclWeaponPair *a0);
+fclWeaponPair *fclHelpSwapPair(fclWeaponPair *a0);
 #ifdef __cplusplus
 }
 #endif

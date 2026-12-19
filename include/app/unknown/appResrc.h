@@ -11,7 +11,7 @@ void appMovieFreeWorkBuffer(s64 a1);
 s32 appResrcMovieRequestViewer(s64 a1, u8 *a2, s32 a3, char a4);
 s64 appResrcMovieRequestGame(s64 a1, u8 *a2, s32 a3, char a4);
 s64 moviePlayerUpdate(s64 a1);
-void appResrcMovieDraw(s64 a1, char a2);
+s32 appResrcMovieDraw(void *pMovie, bool isShort);
 s64 moviePlayerPause(s64 a1, s8 a2);
 bool appResrcMovieIsFinished(u16 result);
 s64 appResrcMovieRequestEnd(s64 result);

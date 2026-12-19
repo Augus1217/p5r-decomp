@@ -7,7 +7,7 @@
 typedef struct fldUseArgsBattle_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pBtlState; ///< 0x18
+    btlState *pBtlState; ///< 0x18
 } fldUseArgsBattle;
 SIZE_ASSERT(fldUseArgsBattle, 32);
 OFFSET_ASSERT(fldUseArgsBattle, unk0, 0);
@@ -27,7 +27,7 @@ OFFSET_ASSERT(fldUseArgs, pBattle, 72);
 typedef struct fldUseContextBattle_tag
 {
     u8 unk0[24]; ///< 0x0
-    s64 pBtlState; ///< 0x18
+    btlState *pBtlState; ///< 0x18
     s16 flags; ///< 0x20
     u8 pad_22[6]; ///< 0x22
 } fldUseContextBattle;
@@ -51,7 +51,7 @@ extern "C" {
 #endif
 void fldUseContextSetVisible(fldUseContext *a0, char a1);
 s64 fldBattleStatus(fldUseContext *a0);
-void fldUseContextSetHideFlag(fldUseContext *a0, char a1);
+void fldUseContextSetHideFlag(fldUseContext *pContext, bool hide);
 s64 fldUseAutoRecover(fldUseContext *a0, u16 a1);
 s64 fldUseCommand(fldUseArgs *a0, u16 a1);
 s64 fldUseRest(fldUseContext *a0, u16 a1);

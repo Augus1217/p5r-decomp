@@ -608,7 +608,7 @@ void gfdEPLUpdate(gfdEPL *pEPL, f32 deltaTime);
 void gfdEPLRender(u32 prioGrp, gfdEPL *pEPL);
 void gfdEPLReset(gfdEPL *pEPL);
 void gfdEPLSetVisible(gfdEPL *pEPL, char visible);
-s64 gfdEPLIsVisible(gfdEPLNode *a0);
+s32 gfdEPLIsVisible(gfdEPLParam *pEPL);
 void gfdEPLSetCulled(gfdEPLCullFlags *a0, char a1);
 void gfdEPLSetRealTime(gfdEPLRealTimeFlags *a0, char a1);
 s32 gfdEPLIsRealTime(gfdEPLParam *a0);

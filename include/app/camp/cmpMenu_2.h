@@ -9,7 +9,7 @@ typedef struct cmpMenuBackgroundA_tag
     u8 unk0[64]; ///< 0x0
     u8 flags; ///< 0x40
     u8 unk41[7]; ///< 0x41
-    s64 pTex; ///< 0x48
+    gfdTexture *pTex; ///< 0x48
 } cmpMenuBackgroundA;
 SIZE_ASSERT(cmpMenuBackgroundA, 80);
 OFFSET_ASSERT(cmpMenuBackgroundA, unk0, 0);
@@ -23,7 +23,7 @@ typedef struct cmpMenuBackgroundB_tag
     u8 unk0[48]; ///< 0x0
     u8 flags; ///< 0x30
     u8 unk31[7]; ///< 0x31
-    s64 pTex; ///< 0x38
+    gfdTexture *pTex; ///< 0x38
 } cmpMenuBackgroundB;
 SIZE_ASSERT(cmpMenuBackgroundB, 64);
 OFFSET_ASSERT(cmpMenuBackgroundB, unk0, 0);

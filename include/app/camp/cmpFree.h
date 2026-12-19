@@ -80,7 +80,7 @@ gfdTask *cmpGameSequenceTaskKill(void);
 void cmpSetFlag(bool enable);
 s64 cmpConfigInitFlagSet(void);
 gfdTask *cmpGameSequenceStart(void);
-s64 cmpResrcSetup(void);
+gfdTaskHandle *cmpResrcSetup(void);
 bool cmpCheckMemoryCardReady(gfdTask *task);
 s64 cmpNop(void);
 s64 campSequenceExit(void);

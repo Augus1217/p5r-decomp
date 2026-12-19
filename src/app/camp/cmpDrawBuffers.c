@@ -41,7 +41,7 @@ INCLUDE_ASM(cmpPoolAllocEntries);
 
 #ifdef NON_MATCHING
 // 2/12 words differ
-s64 cmpPoolAllocIndices(cmpPool *a0, s32 a1)
+u16 *cmpPoolAllocIndices(cmpPool *a0, s32 a1)
 {
     s64 indexCount;
     s64 result;

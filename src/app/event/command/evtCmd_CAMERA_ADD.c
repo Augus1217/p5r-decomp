@@ -43,7 +43,7 @@ void evtCameraAddWrite(void *a0, evtCameraAddWriteParam *a1, u8 a2)
 INCLUDE_ASM(evtCameraAddApply);
 void evtCamShakeInit(s64 a0, evtCamShakeInitState *a1)
 {
-    u32 *pData = (u32 *)a1->pData;
+    u32 *pData = a1->pData;
 
     gfdDevMemSetZero(pData, 16);
     *pData |= 3;
@@ -52,7 +52,7 @@ void evtCamShakeInit(s64 a0, evtCamShakeInitState *a1)
 INCLUDE_ASM(evtCamShakeRead);
 void evtCamShakeWrite(void *a0, evtCamShakeWriteParam *a1, u8 a2)
 {
-    u32 *pValues = (u32 *)a1->pValues;
+    u32 *pValues = a1->pValues;
     u32 index = 0;
 
     evtMiscSetUInt32(a0, &index, pValues[0], a2);

@@ -52,7 +52,7 @@ s64 cmmCommand_CMM_START_REVERSE_RENDITION(void)
         itfMesManagerBacklogEventReset();
         return 1;
     }
-    itfMesManagerBacklogEventHide((gfdTask *)itfMesManagerBacklogEventShow());
+    itfMesManagerBacklogEventHide(itfMesManagerBacklogEventShow());
     cmmEventTaskStart(NULL, (u16)cmmRemapIdByFlag(id), 11, -1);
     return 0;
 }
@@ -76,7 +76,7 @@ s64 cmmCommand_CMM_START_CANCEL_REVERSE_RENDITION(void)
         itfMesManagerBacklogEventReset();
         return 1;
     }
-    itfMesManagerBacklogEventHide((gfdTask *)itfMesManagerBacklogEventShow());
+    itfMesManagerBacklogEventHide(itfMesManagerBacklogEventShow());
     cmmEventTaskStart(NULL, (u16)cmmRemapIdByFlag(id), 12, -1);
     return 0;
 }
@@ -102,7 +102,7 @@ s64 cmmCommand_CMM_START_BROKEN_RENDITION(void)
         itfMesManagerBacklogEventReset();
         return 1;
     }
-    itfMesManagerBacklogEventHide((gfdTask *)itfMesManagerBacklogEventShow());
+    itfMesManagerBacklogEventHide(itfMesManagerBacklogEventShow());
     cmmEventTaskStart(NULL, (u16)cmmRemapIdByFlag(id), 13, -1);
     return 0;
 }

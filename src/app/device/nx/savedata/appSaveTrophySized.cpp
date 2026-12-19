@@ -34,7 +34,7 @@ bool appSaveTrophySized::Load()
         s32 id = m_Size;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalScrTrophyLoad(46, id, (datGlobalTrophyRecord *)buf);
+            u8 *end = datGlobalScrTrophyLoad(46, id, (datGlobalTrophyRecord *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())

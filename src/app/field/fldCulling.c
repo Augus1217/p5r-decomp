@@ -1,6 +1,5 @@
 #include "include_asm.h"
 #include "app/field/fldCulling.h"
-#include "app/resource/resrcApp.h"
 
 INCLUDE_ASM(fldCullingBGObjCheck);
 INCLUDE_ASM(fldCullingDungeonCheck);

@@ -73,7 +73,7 @@ void gfdFiberSchedulerInitialize(void);
 s64 gfdDevFileSystemRelease(void);
 gfdDevFileEntry *gfdDevFileDefaultRelease(u8 *a1, s64 a2, s32 a3, s32 a4);
 void gfdDevFileReleaseDefault(gfdDevFileReleaseReq *a0);
-s64 gfdDevFileGetDataDefault(gfdOptionalRef *a0, u32 *a1);
+s64 gfdDevFileGetDataDefault(gfdOptionalRef *pRef, s32 *pOutHasValue);
 void gfdDevFileDefaultSync(gfdDevFileDef *pFile);
 #ifdef __cplusplus
 }

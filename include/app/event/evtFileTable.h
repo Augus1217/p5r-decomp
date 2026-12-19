@@ -47,7 +47,7 @@ OFFSET_ASSERT(evtFileReadParamState, pHeader, 56);
 typedef struct evtFileReleaseParam_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pRelease; ///< 0x38
+    s32 *pRelease; ///< 0x38
 } evtFileReleaseParam;
 SIZE_ASSERT(evtFileReleaseParam, 64);
 OFFSET_ASSERT(evtFileReleaseParam, unk0, 0);

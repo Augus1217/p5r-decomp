@@ -7,15 +7,31 @@
 typedef struct resrcLODHierarchy_tag
 {
     u8 unk0[216]; ///< 0x0
-    s64 pChild; ///< 0xD8
+    resrcLODHierarchy *pChild; ///< 0xD8
     u8 unke0[48]; ///< 0xE0
-    s64 pMaterialLink; ///< 0x110
+    resrcLODMaterialLink *pMaterialLink; ///< 0x110
 } resrcLODHierarchy;
 SIZE_ASSERT(resrcLODHierarchy, 280);
 OFFSET_ASSERT(resrcLODHierarchy, unk0, 0);
 OFFSET_ASSERT(resrcLODHierarchy, pChild, 216);
 OFFSET_ASSERT(resrcLODHierarchy, unke0, 224);
 OFFSET_ASSERT(resrcLODHierarchy, pMaterialLink, 272);
+
+/// Size 0x68.
+typedef struct resrcLODMaterialLink_tag
+{
+    s32 type; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    s64 pNext; ///< 0x18
+    u8 unk20[64]; ///< 0x20
+    s64 pMaterial; ///< 0x60
+} resrcLODMaterialLink;
+SIZE_ASSERT(resrcLODMaterialLink, 104);
+OFFSET_ASSERT(resrcLODMaterialLink, type, 0);
+OFFSET_ASSERT(resrcLODMaterialLink, unk4, 4);
+OFFSET_ASSERT(resrcLODMaterialLink, pNext, 24);
+OFFSET_ASSERT(resrcLODMaterialLink, unk20, 32);
+OFFSET_ASSERT(resrcLODMaterialLink, pMaterial, 96);
 
 /// Size 0x18.
 typedef struct resrcLODSet_tag
@@ -61,7 +77,7 @@ s64 collectHierarchyRecursive_1(gfdNode *result, gfdItemArray *a1, char a3);
 void resrcLodUpdate(resrcLODSet *a0, f32 *a1);
 s64 collectLodObjectRecursive(gfdNode *a0, u64 a1);
 s64 sortOrder(resrcLodDistance *a0, resrcLodDistanceB *a1);
-void resrcLODSetHierarchyAlpha(resrcLODHierarchy *a0, long double a1);
+void resrcLODSetHierarchyAlpha(resrcLODHierarchy *pHierarchy, f32 alpha);
 #ifdef __cplusplus
 }
 #endif

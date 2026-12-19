@@ -115,10 +115,10 @@ OFFSET_ASSERT(gfdEPLPolygonWindSpiral, numPart, 220);
 extern "C" {
 #endif
 void gfdEPLPolygonWindSubRangeStreamRead(gfdStream *stream, s64 obj);
-s64 gfdEPLPolygonWindSubRangeStreamWrite(gfdStream *stream, s64 obj);
+s32 gfdEPLPolygonWindSubRangeStreamWrite(gfdStream *stream, s64 obj);
 u32 gfdEPLMeshAnimInit(gfdEPLMeshAnimEmitter *a0, gfdEPLMeshAnimParam *a1, u32 a2, f32 a3);
-s64 gfdEPLPolygonWindSpiralStreamRead(gfdStream *a0, gfdEPLPolygonWindSpiral *a1);
-s64 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *a0, gfdEPLPolygonWindSpiral *a1);
+void gfdEPLPolygonWindSpiralStreamRead(gfdStream *pStream, gfdEPLPolygonWindSpiral *pSpiral);
+s32 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *pStream, gfdEPLPolygonWindSpiral *pSpiral);
 #ifdef __cplusplus
 }
 #endif

@@ -648,7 +648,7 @@ s64 itfChatIsIdle(gfdTask *a0);
 gfdTask *itfChatDrawPolyRender(u32 a0, f32 a1);
 gfdTask *itfChatDrawGetPolyParam(itfChatPos *a0, u32 *a1);
 void itfChatEffectSetState(itfChatEffectStateView *a0, char a1);
-void itfChatSetEffectType(itfChatItemState *a0, char a1);
+void itfChatSetEffectType(itfChatItemState *a_pItem, s8 a_Type);
 s32 itfChatUpdateEffect(itfChatItemPlayback *a0);
 void itfChatDrawGlyph(itfChatItemPlayback *a0, s16 a1, u16 a2, f32 a3, f64 a4, long double a5, f32 a6, long double a7, f32 a8);
 s64 itfChatDrawCalc(gfdTask *a0, long double a1);

@@ -42,9 +42,9 @@ INCLUDE_ASM(cmpMiscClearQuestFlagBits);
 
 #ifdef NON_MATCHING
 // 19/20 words differ
-s32 cmpMiscTestQuestFlagBits(s64 id, s64 mask)
+s32 cmpMiscTestQuestFlagBits(u32 id, u32 mask)
 {
-    if ((u32)id <= 0x63 && ((u8)mask & datGlobalGetQuestWork()->entry[id].flag) != 0)
+    if (id <= 0x63 && ((u8)mask & datGlobalGetQuestWork()->entry[id].flag) != 0)
     {
         return 1;
     }
@@ -102,9 +102,9 @@ INCLUDE_ASM(cmpMiscGetQuestFlag);
 
 #ifdef NON_MATCHING
 // 5/17 words differ
-void cmpMissionSetQuestParam(s64 a1, s64 a2)
+void cmpMissionSetQuestParam(u32 a1, u32 a2)
 {
-    if ((u32)a1 > 0x63)
+    if (a1 > 0x63)
     {
         return;
     }
@@ -121,9 +121,9 @@ INCLUDE_ASM(cmpMissionSetQuestParam);
 
 #ifdef NON_MATCHING
 // 16/16 words differ
-s32 cmpCommuGetQuestParam(s64 a1)
+s32 cmpCommuGetQuestParam(u32 a1)
 {
-    if ((u32)a1 > 0x63)
+    if (a1 > 0x63)
     {
         return 0;
     }

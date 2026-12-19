@@ -132,15 +132,15 @@ OFFSET_ASSERT(fldMaskObject_t, pChild, 152);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 fldCullingBGObjCheck(s64 a1);
+char fldCullingBGObjCheck(appResrcUnit *pRes);
 s64 fldCullingDungeonCheck(s64 a1);
 s64 fldCullingBGMngCallback(appResrcUnit *result);
 s64 fldCullingReset(appResrcUnit *result);
 void fldCullingApplyMeshCulled(fldCullingScene *a0, fldCullingFlags_t *a1, void *a2);
 void resrcSetVisible(appResrcUnit *pRes, char flag, s32 index);
-s64 fldCullingCharaFlag102(s64 a1);
+char fldCullingCharaFlag102(appResrcUnit *pRes);
 char charaResrcCulling(appResrcUnit *pRes, u16 flag);
-s64 fldCullingCharaFlag208(s64 a1);
+char fldCullingCharaFlag208(appResrcUnit *pRes);
 void fldCullingMeshSubmit(fldCullingMeshItem *a0);
 void fldCullingSyncCallback(void);
 s64 fldCullingMeshEffect(fldCullingMeshTarget *a0);
@@ -155,7 +155,7 @@ char getProjOBB(collisOBB_t *pDst, collisOBB_t *pSrc, _VmathVector3 *pLightVec, 
 void fldCullingNop(void);
 void objectHierarchyCulling(fldMaskData_t *pMask, fldMaskObject_t *pMaskObj, _VmathVector3 *pEye, _VmathVector3 *pLightVec, _VmathVector3 *pFootPos, char checkEnable, char shadowEnable);
 s32 fldCullingBoxOcclusionTest(fldCullingOcclusionBox *a0, f32 a1, f32 a2);
-s64 fldCullingResrcSetPaused(appResrcUnit *a0, u64 a1);
+void fldCullingResrcSetPaused(appResrcUnit *pRes, u32 paused);
 #ifdef __cplusplus
 }
 #endif

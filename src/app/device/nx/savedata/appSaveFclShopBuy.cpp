@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN17appSaveFclShopBuy4LoadEv);
 
 #ifdef NON_MATCHING
 // 1/24 words differ
-s64 appSaveFclShopBuy::SwapEndian()
+bool appSaveFclShopBuy::SwapEndian()
 {
-    u32 *words = reinterpret_cast<u32 *>(m_pBuffer);
+    u32 *words = m_pBuffer;
     if (words == nullptr)
     {
         return 0;

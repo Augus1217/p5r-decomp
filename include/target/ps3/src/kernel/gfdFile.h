@@ -57,8 +57,8 @@ extern "C" {
 gfdFileRead_ret_t *gfdFileRead(gfdFileStream *pFile, s64 buffer, s32 size);
 gfdFileWrite_ret_t *gfdFileWrite(gfdFileWriteStream *pFile, s64 buffer, s32 size);
 u64 *gfdFileGetSize(u64 *result);
-u64 *gfdFileSeek(gfdFileStream *pFile, s32 offset, s32 origin);
-s64 gfdFileExistsPath(void);
+s32 gfdFileSeek(gfdFileStream *pFile, s32 offset, s32 origin);
+s64 gfdFileExistsPath(char *pName);
 #ifdef __cplusplus
 }
 #endif

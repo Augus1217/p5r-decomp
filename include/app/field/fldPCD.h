@@ -91,8 +91,8 @@ typedef struct fldPCDHandle_tag
     s32 nodeNum; ///< 0x8
     u8 unkc[4]; ///< 0xC
     s64 pNodes; ///< 0x10
-    s64 pCurve; ///< 0x18
-    s64 pSubCurve; ///< 0x20
+    fldCurve_t *pCurve; ///< 0x18
+    fldCurve_t *pSubCurve; ///< 0x20
     f32 unk28; ///< 0x28
     u8 mode; ///< 0x2C
     u8 pad_2d[3]; ///< 0x2D
@@ -145,7 +145,7 @@ s32 fldPCDTypeGet(u32 *pType);
 f32 fldPCDGetFreeRange(fldPCDRange *a0);
 fldCurve_t *fldPCDGetCurveData(fldPCDHandle_t *pHandle);
 fldCurve_t *fldPCDGetTgtCurveData(fldPCDHandle_t *pHandle);
-s64 fldPCDGetPosQuery(s64 a1);
+void *fldPCDGetPosQuery(fldPCDHandle_t *pHandle);
 f32 fldPCDGetDelayTime(fldPCDDelay *a0);
 bool fldPCDIsFlagClear(fldPCDFlags *a0);
 void fldPCDFindIdxData(fldPCDHandle_t *pHandle, f32 ratio, fldPCDIdxDat_t *pRetIdxData);

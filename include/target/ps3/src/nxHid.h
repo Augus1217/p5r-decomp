@@ -116,8 +116,8 @@ s64 gfdDevReturnZero0(void);
 s64 nxHidUpdate(void);
 s64 nxHidGetTouchCount(s64 a1);
 s64 nxHidGetTouchValue(s64 a1, s64 a2);
-s64 nxHidGetTouchScreenWidth(s64 a1);
-s64 nxHidGetTouchScreenHeight(s64 a1);
+f32 nxHidGetTouchScreenWidth(s64 a1);
+f32 nxHidGetTouchScreenHeight(s64 a1);
 #ifdef __cplusplus
 }
 #endif

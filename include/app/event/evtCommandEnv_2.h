@@ -69,7 +69,7 @@ OFFSET_ASSERT(evtEnvShadowParamsGet_t, pData, 56);
 typedef struct evtMoverReleaseOwner_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtMoverReleaseOwner;
 SIZE_ASSERT(evtMoverReleaseOwner, 64);
 OFFSET_ASSERT(evtMoverReleaseOwner, unk0, 0);
@@ -79,7 +79,7 @@ OFFSET_ASSERT(evtMoverReleaseOwner, pMoverWork, 56);
 typedef struct evtOutlineHandleDestroy_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMover; ///< 0x38
+    utlMoverWork_s **pMover; ///< 0x38
 } evtOutlineHandleDestroy_t;
 SIZE_ASSERT(evtOutlineHandleDestroy_t, 64);
 OFFSET_ASSERT(evtOutlineHandleDestroy_t, unk0, 0);
@@ -127,7 +127,7 @@ extern "C" {
 s64 evtCommandRequestEnvFilter(evtCommandArgEnv *a0);
 s64 evtCommandUpdateEnvFilter(evtMoverTaskContext *a0);
 void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0);
-s64 evtEnvShadowParamsGet(s64 a0, evtEnvShadowParamsGet_t *a1);
+s64 evtEnvShadowParamsGet(void *unused, evtEnvShadowParamsGet_t *pTask);
 void evtEnvShadowParamInput(evtEnvShadowParamInput_t *a0, void *a1, s64 a2);
 void evtParamWriteBlock(void *a0, evtParamWriteParam *a1, u8 a2);
 s64 evtCommandRequestEnvHdr(evtCommandArgEnv *a0);

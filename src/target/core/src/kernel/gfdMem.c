@@ -2,14 +2,14 @@
 #include "target/core/src/kernel/gfdMem.h"
 #include "target/core/src/kernel/gfdMemory.h"
 
-s64 j_gfdMemAllocCore_0(s64 a1)
+void *j_gfdMemAllocCore_0(s64 a1)
 {
-    return (s64)gfdMemAllocCore(a1);
+    return (void *)gfdMemAllocCore(a1);
 }
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 appAllocAligned(s64 a1, s64 a2)
+void *appAllocAligned(u32 a1, s64 a2)
 {
     u32 size = a1;
 
@@ -22,7 +22,7 @@ INCLUDE_ASM(appAllocAligned);
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 gfdMemCallocCore(s64 a1, s64 a2)
+void *gfdMemCallocCore(u32 a1, s64 a2)
 {
     u32 count = a1;
 
@@ -33,9 +33,9 @@ s64 gfdMemCallocCore(s64 a1, s64 a2)
 INCLUDE_ASM(gfdMemCallocCore);
 #endif
 
-s64 j_gfdMemFree_2(s64 a1)
+void j_gfdMemFree_2(void *a1)
 {
-    gfdMemFree((void *)a1);
+    gfdMemFree(a1);
 }
 
 INCLUDE_ASM(appGetEvtFileCache);

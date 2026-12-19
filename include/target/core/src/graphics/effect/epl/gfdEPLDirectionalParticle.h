@@ -19,7 +19,7 @@ extern "C" {
 gfdEPLParticle *gfdEPLDirectionalParticleCreate(u32 type, gfdEPLDirectionalParticleParams *a1);
 s64 gfdEPLDirectionalParticleRelease(gfdEPLParticle *a0);
 gfdEPLParticle *gfdEPLDirectionalParticleClone(gfdEPLParticle *pSrc);
-s64 gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *a0);
+void gfdEPLDirectionalParticleCreateResource(gfdEPLParticle *pParticle);
 void gfdEPLDirectionalParticleRender(u32 prioGrp, gfdEPLParticle *pParticle);
 void gfdEPLDirectionalParticleSetAsset(gfdEPLParticle *pParticle, gfdAsset *pAsset, u32 slot);
 gfdEPLParticle *gfdEPLDirectionalParticleStreamRead(gfdStream *a0);

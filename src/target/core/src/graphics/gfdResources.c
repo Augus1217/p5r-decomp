@@ -39,10 +39,10 @@ void gfdResourcesFreeDelayed(gfdResBuffer *pResBuffer)
     if (delay != 0) {
         gfdDelayedProcQueue(pResBuffer, (void (*)(void *))gfdResourcesEntryFree, delay);
     } else if (pResBuffer != NULL) {
-        gfdResourcesAllocator *pAllocator = (gfdResourcesAllocator *)pResBuffer->pAllocator;
+        gfdResourcesAllocator *pAllocator = pResBuffer->pAllocator;
         if (pAllocator != NULL) {
             gfdMutexLock(&pAllocator[1].mutex);
-            tlsf_free((gfdResourcesPool *)pAllocator->pTlsfHead, pResBuffer);
+            tlsf_free(pAllocator->pTlsfHead, pResBuffer);
             gfdMutexUnlock(&pAllocator[1].mutex);
         } else {
             needleHeapFreeForward(0, (s64)pResBuffer);
@@ -62,10 +62,10 @@ void gfdResourcesFree(gfdResBuffer *pResBuffer)
     if (delay != 0) {
         gfdDelayedProcQueue(pResBuffer, (void (*)(void *))gfdResourcesEntryFree, delay);
     } else if (pResBuffer != NULL) {
-        gfdResourcesAllocator *pAllocator = (gfdResourcesAllocator *)pResBuffer->pAllocator;
+        gfdResourcesAllocator *pAllocator = pResBuffer->pAllocator;
         if (pAllocator != NULL) {
             gfdMutexLock(&pAllocator[1].mutex);
-            tlsf_free((gfdResourcesPool *)pAllocator->pTlsfHead, pResBuffer);
+            tlsf_free(pAllocator->pTlsfHead, pResBuffer);
             gfdMutexUnlock(&pAllocator[1].mutex);
         } else {
             needleHeapFreeForward(0, (s64)pResBuffer);

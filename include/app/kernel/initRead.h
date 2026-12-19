@@ -28,11 +28,11 @@ void callInitRead(void *pData);
 char checkInitRead(void);
 void exitInitRead(void);
 s64 initReadTaskUpdate(gfdTask *a1);
-s64 initReadShutdown(gfdTask *a0);
-void appSetLangId(s64 a0);
+void initReadShutdown(gfdTask *pTask);
+void appSetLangId(s32 langId);
 sub_CE4880_ret_t *appGetLangId(void);
-s64 appIsLangIdLatin(void);
-s64 appGetLangTableEntry(s64 a1);
+bool appIsLangIdLatin(void);
+void *appGetLangTableEntry(s32 langId);
 s64 nnMain(void);
 #ifdef __cplusplus
 }

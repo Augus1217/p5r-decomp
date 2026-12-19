@@ -53,10 +53,10 @@ u16 *fldBeIntShortRecordSwap(fldBeIntShortRecord *a0)
 INCLUDE_ASM(fldBeIntShortRecordSwap);
 #endif
 
-s64 fldBeBlockTailSwap(fldBeBlockTail *a0)
+fldBeBlockTail *fldBeBlockTailSwap(fldBeBlockTail *a0)
 {
     a0->checksum = __builtin_bswap32(a0->checksum);
-    return (s64)a0;
+    return a0;
 }
 
 #ifdef NON_MATCHING
@@ -76,7 +76,7 @@ INCLUDE_ASM(fldBe16QuadSwapAlt);
 INCLUDE_ASM(fldMapPosByteSwapLink);
 #ifdef NON_MATCHING
 // 1/15 words differ
-s64 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1)
+s32 fldSwapLeadRecordCompare(fldSwapLeadRecord_t *a0, fldSwapLeadRecord_t *a1)
 {
     u32 keyA = a0->sortKey;
     u32 keyB = a1->sortKey;

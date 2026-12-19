@@ -6,7 +6,7 @@
 /// Size 0x10.
 typedef struct utlMoverHandleState_tag
 {
-    s64 pSelf; ///< 0x0
+    utlMoverHandleState *pSelf; ///< 0x0
     s32 flags; ///< 0x8
     u8 pad_c[4]; ///< 0xC
 } utlMoverHandleState;
@@ -17,7 +17,7 @@ OFFSET_ASSERT(utlMoverHandleState, flags, 8);
 /// Size 0x10.
 typedef struct utlMoverHandle_tag
 {
-    s64 pSelf; ///< 0x0
+    utlMoverHandle *pSelf; ///< 0x0
     u8 flags; ///< 0x8
     u8 pad_9[7]; ///< 0x9
 } utlMoverHandle;

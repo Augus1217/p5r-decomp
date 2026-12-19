@@ -8,8 +8,8 @@
 typedef struct evtCacheNode_tag
 {
     s64 pPrev; ///< 0x0
-    s64 pNext; ///< 0x8
-    s64 pWork; ///< 0x10
+    evtCacheNode *pNext; ///< 0x8
+    evtCacheNode *pWork; ///< 0x10
     evtListLink *pLink; ///< 0x18
     s32 state; ///< 0x20
     u8 unk24[12]; ///< 0x24
@@ -108,8 +108,8 @@ extern "C" {
 #endif
 evtFileCacheManager *evtFileCacheCreate(s64 count, s64 limit);
 s64 evtFileCacheAlloc(evtFileCache *a0, void *a1, s64 a3, s64 a4, s64 a5);
-void evtCacheNodeMarkActive(s64 a0, evtCacheNode *a1);
-void evtCacheNodeMarkCached(s64 a0, evtCacheNode *a1);
+void evtCacheNodeMarkActive(evtFileCacheManager *pManager, evtCacheNode *pNode);
+void evtCacheNodeMarkCached(evtFileCacheManager *pManager, evtCacheNode *pNode);
 s64 evtFileCacheFind(evtEntryTable *a0, void *a1);
 void evtEnableFileCache(void);
 #ifdef __cplusplus

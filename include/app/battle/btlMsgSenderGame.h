@@ -27,5 +27,5 @@ public:
 };
 
 extern "C" {
-void btlPersonaSetBattleId(u64 a0, btl::Package *a1);
+void btlPersonaSetBattleId(btlVoiceObject *pVoice, btl::Package *pPackage);
 }

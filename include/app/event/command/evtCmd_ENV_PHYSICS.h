@@ -7,7 +7,7 @@
 typedef struct evtEnvSyncTarget_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pData; ///< 0x38
+    u32 *pData; ///< 0x38
 } evtEnvSyncTarget;
 SIZE_ASSERT(evtEnvSyncTarget, 64);
 OFFSET_ASSERT(evtEnvSyncTarget, unk0, 0);
@@ -49,7 +49,7 @@ OFFSET_ASSERT(evtFileOutputParam, pFields, 56);
 typedef struct evtParamReadTarget_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pTarget; ///< 0x38
+    u32 *pTarget; ///< 0x38
 } evtParamReadTarget;
 SIZE_ASSERT(evtParamReadTarget, 64);
 OFFSET_ASSERT(evtParamReadTarget, unk0, 0);
@@ -59,7 +59,7 @@ OFFSET_ASSERT(evtParamReadTarget, pTarget, 56);
 typedef struct evtParamWriteUInt32Target_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pTarget; ///< 0x38
+    u32 *pTarget; ///< 0x38
 } evtParamWriteUInt32Target;
 SIZE_ASSERT(evtParamWriteUInt32Target, 64);
 OFFSET_ASSERT(evtParamWriteUInt32Target, unk0, 0);
@@ -73,7 +73,7 @@ s64 evtFileParamInput_ENV_PHYSICS(evtCmdWork *a0, void *a1, s64 a2);
 void evtFileParamOutput_ENV_PHYSICS(void *a0, evtFileOutputParam *a1, u8 a2);
 s64 evtRenderQueueSubmit(evtFileTaskContext *a0);
 s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1);
-s64 evtParamReadUInt32(evtParamReadTarget *a0, void *a1, s64 a2);
+void evtParamReadUInt32(evtParamReadTarget *pTarget, void *pBuffer, u8 endianType);
 void evtParamWriteUInt32(void *a0, evtParamWriteUInt32Target *a1, u8 a2);
 #ifdef __cplusplus
 }

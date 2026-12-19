@@ -272,13 +272,13 @@ void *ResrcCamInfoUpdate(gfdTask *id, f32 deltaTime);
 void ResrcCamInfoShutdown(gfdTask *id);
 void ResrcCamInfoUpdateCallback(gfdScene *pScene, resrcCamInfo *a1);
 appResrcPlane *ResrcCamInfoGetFrustumPlane(s32 index);
-s64 resrcCamInfoGetEntry(s64 a1);
+void *resrcCamInfoGetEntry(s32 index);
 resrcCamInfoView *resrcCamInfoGetView(void);
 _VmathVector3 *ResrcCamInfoGetCamPos(void);
-s64 resrcCamInfoGetCullData(void);
+void *resrcCamInfoGetCullData(void);
 f32 resrcCamInfoGetCullNear(void);
 f32 resrcCamInfoGetCullFar(void);
-s64 resrcCamInfoGetExtra(void);
+void *resrcCamInfoGetExtra(void);
 void resrcCamInfoMatrixMul(resrcCamInfoMatrixOut *a0, resrcCamInfoMatrix *a1, resrcCamInfoMatrixOut *a2);
 #ifdef __cplusplus
 }

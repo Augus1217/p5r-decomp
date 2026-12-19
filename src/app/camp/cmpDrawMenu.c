@@ -25,7 +25,7 @@ INCLUDE_ASM(cmpDrawMenuSetupOkBackKeyhelp);
 INCLUDE_ASM(cmpDrawMenuReleaseSwitches);
 INCLUDE_ASM(cmpDrawMenuGetLlSwitch);
 INCLUDE_ASM(cmpDrawMenuGetListView);
-s64 cmpMiscGetSubBlock(s64 a1)
+u8 *cmpMiscGetSubBlock(u8 *a1)
 {
     return a1 + 88;
 }

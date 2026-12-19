@@ -34,7 +34,7 @@ bool appSaveScrTrophyTableSub::Load()
         s32 id = m_Id;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalScrTrophyLoad(47, id, (datGlobalTrophyRecord *)buf);
+            u8 *end = datGlobalScrTrophyLoad(47, id, (datGlobalTrophyRecord *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetRecordSize())

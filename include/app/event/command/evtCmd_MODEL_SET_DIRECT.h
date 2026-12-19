@@ -7,7 +7,7 @@
 typedef struct evtArgBuffer_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pData; ///< 0x38
+    u32 *pData; ///< 0x38
 } evtArgBuffer;
 SIZE_ASSERT(evtArgBuffer, 64);
 OFFSET_ASSERT(evtArgBuffer, unk0, 0);
@@ -149,17 +149,43 @@ OFFSET_ASSERT(evtMiscModelAlphaCmdWork, pParam, 56);
 typedef struct evtMiscModelAlphaSource_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pValues; ///< 0x38
+    evtMiscModelAlphaValues *pValues; ///< 0x38
 } evtMiscModelAlphaSource;
 SIZE_ASSERT(evtMiscModelAlphaSource, 64);
 OFFSET_ASSERT(evtMiscModelAlphaSource, unk0, 0);
 OFFSET_ASSERT(evtMiscModelAlphaSource, pValues, 56);
 
+/// Size 0x10.
+typedef struct evtMiscModelAlphaValues_tag
+{
+    s32 alphaMode; ///< 0x0
+    u8 alphaStart; ///< 0x4
+    u8 alphaEnd; ///< 0x5
+    u8 alphaMin; ///< 0x6
+    u8 alphaMax; ///< 0x7
+    s32 alphaTime; ///< 0x8
+    u8 alphaLayer; ///< 0xC
+    u8 alphaBlend; ///< 0xD
+    u8 alphaPriority; ///< 0xE
+    u8 alphaFlags; ///< 0xF
+} evtMiscModelAlphaValues;
+SIZE_ASSERT(evtMiscModelAlphaValues, 16);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaMode, 0);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaStart, 4);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaEnd, 5);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaMin, 6);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaMax, 7);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaTime, 8);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaLayer, 12);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaBlend, 13);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaPriority, 14);
+OFFSET_ASSERT(evtMiscModelAlphaValues, alphaFlags, 15);
+
 /// Size 0x40.
 typedef struct evtMiscMoverOwner_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pMoverWork; ///< 0x38
+    utlMoverWork_s **pMoverWork; ///< 0x38
 } evtMiscMoverOwner;
 SIZE_ASSERT(evtMiscMoverOwner, 64);
 OFFSET_ASSERT(evtMiscMoverOwner, unk0, 0);
@@ -169,7 +195,7 @@ OFFSET_ASSERT(evtMiscMoverOwner, pMoverWork, 56);
 typedef struct evtStoreCtx_tag
 {
     u8 unk0[56]; ///< 0x0
-    s64 pArgValues; ///< 0x38
+    u32 *pArgValues; ///< 0x38
 } evtStoreCtx;
 SIZE_ASSERT(evtStoreCtx, 64);
 OFFSET_ASSERT(evtStoreCtx, unk0, 0);
@@ -179,7 +205,7 @@ OFFSET_ASSERT(evtStoreCtx, pArgValues, 56);
 extern "C" {
 #endif
 s64 evtCommandNoop(void);
-s64 evtCommandCheckAssetReadyA(evtModelCommand *a0);
+bool evtCommandCheckAssetReadyA(evtModelCommand *a0);
 void evtCmdDummyDestroy(s64 a0);
 void evtArgBufferClear(s64 a0, evtArgBuffer *a1);
 s64 evtLocalLoadArgs(evtLoadCtx *a0, void *a1, s64 a2);

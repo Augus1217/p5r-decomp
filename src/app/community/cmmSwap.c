@@ -112,7 +112,7 @@ u16 *cmmSwapEntryWide(cmmEntryWide *a0)
 
 #ifdef NON_MATCHING
 // 7/11 words differ
-s64 cmmSwapIntShortIntEndian(cmmIntShortInt *a0)
+cmmIntShortInt *cmmSwapIntShortIntEndian(cmmIntShortInt *a0)
 {
     s16 shortMid = __builtin_bswap16(a0->shortMid);
 

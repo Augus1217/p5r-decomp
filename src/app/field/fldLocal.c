@@ -241,9 +241,9 @@ INCLUDE_ASM(fldLocalCheckPointHit);
 INCLUDE_ASM(fldLocalCheckPointBlocked);
 #ifdef NON_MATCHING
 // 7/7 words differ
-s64 fldLocalCheckPoint(s64 a0, _VmathVector3 *a1)
+bool fldLocalCheckPoint(fldLocalHitPointWork *a0, _VmathVector3 *a1)
 {
-    return fldLocalCheckPointHit((fldLocalHitPointWork *)a0, a1, false);
+    return fldLocalCheckPointHit(a0, a1, false);
 }
 
 #else
@@ -252,9 +252,9 @@ INCLUDE_ASM(fldLocalCheckPoint);
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s64 fldLocalCheckPointFiltered(s64 a0, _VmathVector3 *a1)
+bool fldLocalCheckPointFiltered(fldLocalHitPointWork *a0, _VmathVector3 *a1)
 {
-    return fldLocalCheckPointHit((fldLocalHitPointWork *)a0, a1, true);
+    return fldLocalCheckPointHit(a0, a1, true);
 }
 
 #else

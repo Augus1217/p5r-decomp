@@ -15,7 +15,7 @@ public:
     u8 m_unka8[8]; ///< 0xA8
     s32 m_Used; ///< 0xB0
     u8 m_unkb4[4]; ///< 0xB4
-    s64 m_pFreeState; ///< 0xB8
+    u32 *m_pFreeState; ///< 0xB8
 
     virtual const char *GetName();
     virtual ~TlsfHeap();
@@ -34,7 +34,7 @@ public:
     TlsfHeap(char const*a0);
     void initialize(void *a0, u64 a1);
     needleTlsfSplitBlock *alloc(u64 a0, u32 a1);
-    static s64 allocTail(u64 a0, u32 a1);
+    s64 allocTail(u64 size, u32 align);
     u64 getInfo(void *a0);
     s64 forEachFreeBlock(void *a0);
 };

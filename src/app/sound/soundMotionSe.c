@@ -13,12 +13,12 @@ INCLUDE_ASM(sndMotionSeUpdate);
 // 11/20 words differ
 void sndMotionSeRelease(resrcSoundMotionSeData *a0)
 {
-    *(u32 *)a0->sndRefCount -= 1;
-    if (*(u32 *)a0->sndRefCount == 0) {
-        gfdMemFree((void *)a0->sndData);
+    *a0->sndRefCount -= 1;
+    if (*a0->sndRefCount == 0) {
+        gfdMemFree(a0->sndData);
         gfdMemFree((void *)a0->sndRefCount);
     }
-    gfdMemFree((void *)a0->sndAllocData);
+    gfdMemFree(a0->sndAllocData);
     a0->sndData = 0;
     gfdMemFree(a0);
 }

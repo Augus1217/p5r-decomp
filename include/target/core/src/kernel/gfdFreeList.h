@@ -125,7 +125,7 @@ OFFSET_ASSERT(gfdFreeList, pFreeTail, 88);
 struct gfdFreeList_tag_18_t
 {
     void *pBlock; ///< 0x0
-    s64 pNext; ///< 0x8
+    gfdFreeList_tag_18_t *pNext; ///< 0x8
 };
 SIZE_ASSERT(gfdFreeList_tag_18_t, 16);
 OFFSET_ASSERT(gfdFreeList_tag_18_t, pBlock, 0);

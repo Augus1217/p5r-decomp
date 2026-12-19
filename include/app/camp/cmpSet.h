@@ -585,18 +585,6 @@ OFFSET_ASSERT(fldPanelStampFlag, unk0, 0);
 OFFSET_ASSERT(fldPanelStampFlag, enabled, 20);
 OFFSET_ASSERT(fldPanelStampFlag, unk15, 21);
 
-/// Size 0x8.
-typedef struct fldPanelStampRange_tag
-{
-    s16 modelNo; ///< 0x0
-    s16 value; ///< 0x2
-    u8 unk4[4]; ///< 0x4
-} fldPanelStampRange;
-SIZE_ASSERT(fldPanelStampRange, 8);
-OFFSET_ASSERT(fldPanelStampRange, modelNo, 0);
-OFFSET_ASSERT(fldPanelStampRange, value, 2);
-OFFSET_ASSERT(fldPanelStampRange, unk4, 4);
-
 /// Size 0x4F68.
 typedef struct fldPanelStampReset_tag
 {
@@ -880,9 +868,9 @@ OFFSET_ASSERT(shdPersonaTaskFlags, pFlagBits, 72);
 extern "C" {
 #endif
 s32 cmpGetUnitAccessorySkill(s64 a1);
-s64 datGetPlayerOperation(s64 playerId);
+u16 datGetPlayerOperation(u16 playerId);
 s64 datSetPlayerOperation(s64 a1, s64 a2);
-s64 cmpGetUnitObservation(s64 a1);
+u16 cmpGetUnitObservation(s64 a1);
 s64 cmpGetUnitBulletMax(s64 a1);
 s64 cmpGetUnitState(s64 a1);
 s64 cmpClearChallengeExt(void);
@@ -893,7 +881,7 @@ s64 cmpSetChallengeFlag(s64 a1, s64 a2, s64 a3);
 s32 cmpMiscCheckChallengeFlag(s64 a1, s64 a2);
 u32 *fldProcOkMenuInit(fldSelectHolder *a0);
 u32 *fldYesNoMenuOpen(fldYesNoMenuOpenParam *a0);
-s64 gameMsgPanelTaskStart(s64 a1);
+char *gameMsgPanelTaskStart(void *pMesInit);
 s64 fldYesNoMenuUpdate(gfdTask *a1);
 s64 cmpMsgPanelTaskEnd(gfdTask *a0);
 void cmpFreeAllBuffers(cmpMsgPanelWork *a0);
@@ -929,7 +917,7 @@ void cmpInputSlotRelease(cmpInputSlot *slot, char cancel);
 s32 cmpSequenceStep(utlListCtrlWork_s *a0, u32 *a1, s64 a2, cmpSequenceState_t *a3, s32 a4, char a5);
 u32 *cmpSkillListCreate(s64 *a0, cmpSkillListInput *a1);
 s64 cmpSkillGetRef(cmpSkillRefSource *a0, u64 *pResult);
-s64 cmpGetSkillSlot(cmpSkillRefs *refs);
+s64 *cmpGetSkillSlot(cmpSkillRefs *refs);
 u32 *cmpSkillReleaseRefs(cmpSkillRefs *a0);
 s64 cmpEffectTask(gfdTask *a1);
 s64 fldYesNoMenuEnd(gfdTask *a0);

@@ -8,9 +8,9 @@ INCLUDE_ASM(_ZN12appSaveQuest4LoadEv);
 
 #ifdef NON_MATCHING
 // 16/23 words differ
-s64 appSaveQuest::SwapBytes()
+bool appSaveQuest::SwapBytes()
 {
-    u16 *data = reinterpret_cast<u16 *>(m_pData);
+    u16 *data = m_pData;
     if (data == nullptr)
     {
         return 0;

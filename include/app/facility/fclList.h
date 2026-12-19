@@ -157,19 +157,19 @@ OFFSET_ASSERT(fclStateSlot, stateId, 40);
 typedef struct fldPanelSearchObjAnimSet_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 pMover; ///< 0x10
-    s64 pAnimHandle; ///< 0x18
+    utlMoverWork_s *pMover; ///< 0x10
+    cmpPanelSearchObjAnimHandle *pAnimHandle; ///< 0x18
     s64 pAnimHandleSub; ///< 0x20
     u8 unk28[16]; ///< 0x28
-    s64 pMoverSub; ///< 0x38
+    utlMoverWork_s *pMoverSub; ///< 0x38
     u8 unk40[32]; ///< 0x40
-    s64 pMoverAlt; ///< 0x60
+    utlMoverWork_s *pMoverAlt; ///< 0x60
     u8 unk68[32]; ///< 0x68
-    s64 pMoverLast; ///< 0x88
+    utlMoverWork_s *pMoverLast; ///< 0x88
     u8 unk90[32]; ///< 0x90
-    s64 pMoverExtra; ///< 0xB0
+    utlMoverWork_s *pMoverExtra; ///< 0xB0
     u8 unkb8[32]; ///< 0xB8
-    s64 pMoverTail; ///< 0xD8
+    utlMoverWork_s *pMoverTail; ///< 0xD8
 } fldPanelSearchObjAnimSet;
 SIZE_ASSERT(fldPanelSearchObjAnimSet, 224);
 OFFSET_ASSERT(fldPanelSearchObjAnimSet, unk0, 0);
@@ -197,7 +197,7 @@ bool utlMoverUpdateEasedOffset(s64 a0, void *a1, s32 a2);
 void fclCmbWipeListSetNowTime(utlListWork_s **a1, f32 a2);
 bool fclWipeListIsEmpty(utlListWork_s **a1);
 void fclWipeCreateMove(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, long double a9);
-char *evtWipeCreate(utlListWork_s **a1, u32 a2, s32 a3, s32 a4, char a5, f32 a6, f32 a7);
+void *evtWipeCreate(utlListWork_s **list, u32 kind, s32 a, s32 b, bool c, f32 x, f32 y);
 void fclCmbWipeCreateMove(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9);
 void fclWipeCreateScale(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
 void fclWipeCreateAlpha(s32 a0, s32 a1, char a2, utlListWork_s **a3, f32 a4, f32 a5, f32 a6, f32 a7);
@@ -210,7 +210,7 @@ s64 fclListCtrlSoundUpdateTask(fclListCtrlSound *a0, s64 a1, s64 a2, s64 a3);
 utlListNodeWork_s *fclListNodeReset(utlListNodeWork_s *result, s32 a1);
 void fclStateSlotSetId(fclStateSlot *a0, s32 a1);
 void fclCmbFadeSetTarget(char a0, fclCmbRootEffectWork *a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
-s64 fclFadeSetDefault(s64 a1, s64 a2, f64 a3, f64 a4, f64 a5);
+void fclFadeSetDefault(char a0, fclCmbRootEffectWork *a1, f64 a3, f64 a4, f64 a5);
 #ifdef __cplusplus
 }
 #endif

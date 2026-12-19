@@ -189,7 +189,7 @@ _FRQ *itfFileSizeMessageSet(itfFileSizeTask *a0);
 void fldSaveMessageRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageEvent *a1, s64 a2);
 void fldSaveMessageNoRetryTaskUpdate(fldSaveMessageRetryTask *a0, fldSaveMessageSimpleEvent *a1, s64 a2);
 void fldSaveMessageModeTaskUpdate(fldSaveMessageModeTask *a0, fldSaveMessageModeEvent *a1, s64 a2);
-void fldStringFormat(s64 a1, s64 a2, ...);
+void fldStringFormat(char *pBuf, const char *pFmt, ...);
 s64 fldCallMemberFunc(s64 a0, char **a1, void *a2);
 void fldSaveTaskDefaultUpdate(u32 *x1_0, s64 a1);
 #ifdef __cplusplus

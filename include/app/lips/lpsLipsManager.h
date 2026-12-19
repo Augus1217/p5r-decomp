@@ -42,7 +42,7 @@ OFFSET_ASSERT(lpsLipsInfoPlayState, playState, 92);
 /// Size 0xA0.
 struct lpsLipsInfo_t
 {
-    s64 pPakFile; ///< 0x0
+    soundWidgetPakFile *pPakFile; ///< 0x0
     s64 pBuffer; ///< 0x8
     s32 state; ///< 0x10
     u8 unk14[44]; ///< 0x14

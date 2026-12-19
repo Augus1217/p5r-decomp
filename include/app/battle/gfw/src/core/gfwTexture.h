@@ -11,7 +11,7 @@ public:
     u8 m_unk8[8]; ///< 0x8
 
     virtual ~Texture();
-    s64 Create(u32 a0, u32 a1, u32 a2);
+    static gfw::Texture *Create(u32 width, u32 height, u32 format);
     char IsReady() const;
     void SetFilter(u8 min, u8 mag);
     void SetWrap(u8 s, u8 t);
@@ -31,6 +31,6 @@ OFFSET_ASSERT(gfwTextureObject, pVtbl, 0);
 OFFSET_ASSERT(gfwTextureObject, pName, 8);
 
 extern "C" {
-s64 gfwTextureCreate(s64 a1, s64 a2);
+gfw::Texture *gfwTextureCreate(char *path, bool sync);
 void btlActorSetName(btlSmartPointerNode *a0, char *a1);
 }

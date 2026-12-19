@@ -47,11 +47,11 @@ OFFSET_ASSERT(fldCaptureRender_t, unk1d4, 472);
 typedef struct fldMeshPair_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pMeshFirst; ///< 0x8
+    gfdMesh *pMeshFirst; ///< 0x8
     u8 unk10[8]; ///< 0x10
     s32 flags; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
-    s64 pMeshSecond; ///< 0x20
+    gfdMesh *pMeshSecond; ///< 0x20
     u8 unk28[8]; ///< 0x28
     s32 stateBits; ///< 0x30
     u8 pad_34[4]; ///< 0x34

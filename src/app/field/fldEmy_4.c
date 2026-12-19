@@ -65,7 +65,7 @@ INCLUDE_ASM(fldEmyBaseNoopExit);
 INCLUDE_ASM(fldNoop_0);
 #ifdef NON_MATCHING
 // 1/8 words differ
-s64 fldUnitAnimEndState(fldUnit_t *a1)
+s32 fldUnitAnimEndState(fldUnit_t *a1)
 {
     if (fldUnitCheckAnimEnd(a1) & 1)
     {

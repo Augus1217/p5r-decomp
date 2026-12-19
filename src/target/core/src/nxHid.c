@@ -10,9 +10,9 @@ s64 j_nxHidWriteVibration(s64 a1, s64 a2, s64 a3)
 INCLUDE_ASM(gameHidGetMotionValue0);
 INCLUDE_ASM(gameHidGetMotionValue1);
 INCLUDE_ASM(j_nxHidGetSixAxisQuaternion);
-s64 gameHidResetMotion(s64 a1)
+s64 gameHidResetMotion(gfdPreviewRef *a1)
 {
-    return nxHidResetMotion((gfdPreviewRef *)a1);
+    return nxHidResetMotion(a1);
 }
 
 s64 gameHidGetTouchCount(s64 a1)

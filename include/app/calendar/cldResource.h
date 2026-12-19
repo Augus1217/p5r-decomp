@@ -10,7 +10,7 @@ gfdTask *cldResrcInitReadTask(gfdTask *parent);
 s64 resrcInitUpdate(gfdTask *id, f32 deltaTime);
 s64 cldResrcFreeWorkData(gfdTask *a0);
 _calendar_data_type *cldResrcGetCalendarData(s32 totalday);
-s64 cldDateGetFlag(s64 a1);
+s64 cldDateGetFlag(u32 idx);
 s64 cldDateSetFlag(s64 a1);
 #ifdef __cplusplus
 }

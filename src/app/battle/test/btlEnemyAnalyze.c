@@ -13,9 +13,9 @@ INCLUDE_ASM(btlEnemyAnalyzeClose);
 INCLUDE_ASM(btlPersonaStatusDestroy);
 INCLUDE_ASM(btlEnemyAnalyzeIsExitOK);
 INCLUDE_ASM(btlEnemyAnalyzeIsActive);
-void btlEnemyAnalyzeSetValue(void **pSlot, s64 a1)
+void btlEnemyAnalyzeSetValue(void **pSlot, void *a1)
 {
-    *pSlot = (void *)a1;
+    *pSlot = a1;
 }
 
 INCLUDE_ASM(btlEnemyAnalyzeGetUnitByIndex);
@@ -31,7 +31,7 @@ void btlEnemyAnalyzeDrawBack(s64 a0, btlEnemyAnalyzeDrawWork *a1)
     j_cmpDrawResetStateCurrentPrio(a0);
     if (a1->flags & 4)
     {
-        pTexture = (gfdTexture *)a1->pBackTexture;
+        pTexture = a1->pBackTexture;
         if (pTexture)
         {
             cmpDrawTextureFillBlend(-1, pTexture, 0.0f, 0.0f, 0.0f, 1280.0f, 720.0f, 1.0f, 1.0f, 0.0f);

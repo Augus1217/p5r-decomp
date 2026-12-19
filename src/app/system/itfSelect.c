@@ -41,7 +41,7 @@ void itfSelectButtonSetSelect(itfSelectButtonTask *a0, s32 a1)
 // 7/8 words differ
 void itfSelectButtonTaskSetEnable(itfSelectButtonFlags *a0, char a1)
 {
-    u16 *flags = (u16 *)a0->pFlags;
+    u16 *flags = a0->pFlags;
     u16 value = *flags & 0xFFEF;
 
     if (a1 & 1) {

@@ -4,24 +4,6 @@
 #include "forward.h"
 #include "app/data/datPersona.h"
 
-/// Size 0x8.
-struct datGetLevel_ret_t
-{
-    datGetLevel_ret_t_0_t *unk0; ///< 0x0
-};
-SIZE_ASSERT(datGetLevel_ret_t, 8);
-OFFSET_ASSERT(datGetLevel_ret_t, unk0, 0);
-
-/// Size 0x10.
-struct datGetLevel_ret_t_0_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 unk8; ///< 0x8
-};
-SIZE_ASSERT(datGetLevel_ret_t_0_t, 16);
-OFFSET_ASSERT(datGetLevel_ret_t_0_t, unk0, 0);
-OFFSET_ASSERT(datGetLevel_ret_t_0_t, unk8, 8);
-
 /// Size 0x10.
 struct datGetSkillList_ret_t
 {
@@ -196,18 +178,18 @@ OFFSET_ASSERT(datUnit, refFlags, 670);
 extern "C" {
 #endif
 s32 datIsHero(datUnit *a0);
-datIsEnemy_ret_t *datIsEnemy(datUnit *a0);
+bool datIsEnemy(datUnit *pUnit);
 bool datIsPersona(datUnit *a1);
 s32 datUnitGetEnemyFlags(datUnit *a1);
-s64 datGetGenus(datUnit *a0);
+u16 datGetGenus(datUnit *pUnit);
 __n128 datGetID(datUnit *a0);
-datGetLevel_ret_t *datGetLevel(datUnit *a0);
-s64 datGetHP(datUnit *a0);
+u16 datGetLevel(datUnit *pUnit);
+s32 datGetHP(datUnit *a0);
 s32 datGetSP(datUnit *a0);
 s64 datSetLevel(datUnit *a1, u32 a2);
 s32 datSetHP(datUnit *pUnit, s32 hp);
 s32 datSetSP(datUnit *pUnit, s32 sp);
-s64 datGetMaxHP(datUnit *a0);
+s32 datGetMaxHP(datUnit *pUnit);
 u16 datGetEquipItemAddEffectCount(datUnit *pUnit, u32 id);
 char datHaveSkill(datUnit *pUnit, u32 id);
 s32 datGetMaxSP(datUnit *a0);
@@ -276,7 +258,7 @@ u16 datGetOperation(datUnit *pUnit);
 u16 datGetBulletCount(datUnit *pUnit);
 s64 datUnitAddBullet(datUnit *a0, u64 a1);
 s64 datUnitConsumeMessage(datUnit *result, u16 a1);
-s64 datGetObservation(datUnit *a0);
+u16 datGetObservation(datUnit *pUnit);
 s64 datUnitFillBullet(datUnit *a0);
 bool datUnitIsPersonaId7(datUnit *a1);
 bool datUnitIsPersonaId4(datUnit *a1);

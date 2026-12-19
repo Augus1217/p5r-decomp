@@ -34,7 +34,7 @@ OFFSET_ASSERT(gfdHSL, l, 4);
 /// Size 0x8.
 typedef struct gfdMiscCopyDst_tag
 {
-    s8 colorR; ///< 0x0
+    u8 colorR; ///< 0x0
     u8 colorG; ///< 0x1
     u8 colorB; ///< 0x2
     u8 unk3[5]; ///< 0x3
@@ -79,7 +79,7 @@ void gfdRGBAToHSL(gfdRGBA *pRGBA, gfdHSL *pHSL);
 void gfdMiscRgbFloatToRgb(gfdMiscCopySrc *src, gfdMiscCopyDst *dst);
 void gfdRGBAFloatToRGBA(gfdRGBAFloat *pRGBAFloat, gfdRGBA *pRGBA);
 void gfdRGBToRGBFloat(gfdMiscCopyDst *rgb, gfdMiscCopySrc *rgbFloat);
-s64 gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1);
+void gfdRGBAToRGBAFloat(gfdColorBytes *a0, gfdRGBAFloat *a1);
 void gfdUInt32ToRGBA(u32 rgba, gfdRGBA *pRGBA);
 u32 gfdRGBAToUInt32(gfdRGBA *pRGBA);
 void gfdUInt32ToRGBAFloat(u32 rgba, gfdRGBAFloat *pRGBAFloat);

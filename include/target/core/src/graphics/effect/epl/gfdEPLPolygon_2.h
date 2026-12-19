@@ -82,13 +82,39 @@ typedef struct gfdEPLPolygonEntryCtx_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pEntries; ///< 0x98
+    gfdEPLPolygonEntry *pEntries; ///< 0x98
 } gfdEPLPolygonEntryCtx;
 SIZE_ASSERT(gfdEPLPolygonEntryCtx, 160);
 OFFSET_ASSERT(gfdEPLPolygonEntryCtx, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonEntryCtx, randSeed, 100);
 OFFSET_ASSERT(gfdEPLPolygonEntryCtx, unk68, 104);
 OFFSET_ASSERT(gfdEPLPolygonEntryCtx, pEntries, 152);
+
+/// Size 0x28.
+typedef struct gfdEPLPolygonEntry_tag
+{
+    f32 startTime; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 speed; ///< 0x10
+    f32 angle; ///< 0x14
+    u8 unk18[4]; ///< 0x18
+    f32 scale; ///< 0x1C
+    f32 lifeTime; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} gfdEPLPolygonEntry;
+SIZE_ASSERT(gfdEPLPolygonEntry, 40);
+OFFSET_ASSERT(gfdEPLPolygonEntry, startTime, 0);
+OFFSET_ASSERT(gfdEPLPolygonEntry, posX, 4);
+OFFSET_ASSERT(gfdEPLPolygonEntry, posY, 8);
+OFFSET_ASSERT(gfdEPLPolygonEntry, posZ, 12);
+OFFSET_ASSERT(gfdEPLPolygonEntry, speed, 16);
+OFFSET_ASSERT(gfdEPLPolygonEntry, angle, 20);
+OFFSET_ASSERT(gfdEPLPolygonEntry, unk18, 24);
+OFFSET_ASSERT(gfdEPLPolygonEntry, scale, 28);
+OFFSET_ASSERT(gfdEPLPolygonEntry, lifeTime, 32);
+OFFSET_ASSERT(gfdEPLPolygonEntry, unk24, 36);
 
 /// Size 0xB4.
 typedef struct gfdEPLPolygonParams_tag
@@ -158,7 +184,7 @@ typedef struct gfdEPLPolygonSpawnCtx_tag
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pSpawns; ///< 0x98
+    gfdEPLPolygonSpawn *pSpawns; ///< 0x98
 } gfdEPLPolygonSpawnCtx;
 SIZE_ASSERT(gfdEPLPolygonSpawnCtx, 160);
 OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, unk0, 0);
@@ -166,13 +192,31 @@ OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, randSeed, 100);
 OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, unk68, 104);
 OFFSET_ASSERT(gfdEPLPolygonSpawnCtx, pSpawns, 152);
 
+/// Size 0x18.
+typedef struct gfdEPLPolygonSpawn_tag
+{
+    f32 angle; ///< 0x0
+    f32 scaleStart; ///< 0x4
+    f32 posStart; ///< 0x8
+    f32 posEnd; ///< 0xC
+    f32 posCur; ///< 0x10
+    f32 scaleCur; ///< 0x14
+} gfdEPLPolygonSpawn;
+SIZE_ASSERT(gfdEPLPolygonSpawn, 24);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, angle, 0);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, scaleStart, 4);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, posStart, 8);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, posEnd, 12);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, posCur, 16);
+OFFSET_ASSERT(gfdEPLPolygonSpawn, scaleCur, 20);
+
 /// Size 0xA0.
 typedef struct gfdEPLSpriteAnimEmitter_tag
 {
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pParam; ///< 0x98
+    gfdEPLSpriteAnimRecord *pParam; ///< 0x98
 } gfdEPLSpriteAnimEmitter;
 SIZE_ASSERT(gfdEPLSpriteAnimEmitter, 160);
 OFFSET_ASSERT(gfdEPLSpriteAnimEmitter, unk0, 0);
@@ -218,13 +262,37 @@ OFFSET_ASSERT(gfdEPLSpriteAnimParam, lenRand, 340);
 OFFSET_ASSERT(gfdEPLSpriteAnimParam, tilt, 344);
 OFFSET_ASSERT(gfdEPLSpriteAnimParam, mode, 348);
 
+/// Size 0x28.
+typedef struct gfdEPLSpriteAnimRecord_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 angle; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 alpha; ///< 0x1C
+    f32 rot; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} gfdEPLSpriteAnimRecord;
+SIZE_ASSERT(gfdEPLSpriteAnimRecord, 40);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, unk0, 0);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posX, 4);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posY, 8);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, posZ, 12);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, angle, 16);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, unk14, 20);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, alpha, 28);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, rot, 32);
+OFFSET_ASSERT(gfdEPLSpriteAnimRecord, unk24, 36);
+
 /// Size 0xA0.
 typedef struct gfdEPLSpriteEmitter_tag
 {
     u8 unk0[100]; ///< 0x0
     s32 randSeed; ///< 0x64
     u8 unk68[48]; ///< 0x68
-    s64 pParam; ///< 0x98
+    gfdEPLSpriteRecord *pParam; ///< 0x98
 } gfdEPLSpriteEmitter;
 SIZE_ASSERT(gfdEPLSpriteEmitter, 160);
 OFFSET_ASSERT(gfdEPLSpriteEmitter, unk0, 0);
@@ -260,11 +328,33 @@ OFFSET_ASSERT(gfdEPLSpriteParam, rotRand, 172);
 OFFSET_ASSERT(gfdEPLSpriteParam, tilt, 176);
 OFFSET_ASSERT(gfdEPLSpriteParam, mode, 180);
 
+/// Size 0x20.
+typedef struct gfdEPLSpriteRecord_tag
+{
+    u8 unk0[4]; ///< 0x0
+    f32 posX; ///< 0x4
+    f32 posY; ///< 0x8
+    f32 posZ; ///< 0xC
+    f32 angle; ///< 0x10
+    f32 rot; ///< 0x14
+    f32 tilt; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+} gfdEPLSpriteRecord;
+SIZE_ASSERT(gfdEPLSpriteRecord, 32);
+OFFSET_ASSERT(gfdEPLSpriteRecord, unk0, 0);
+OFFSET_ASSERT(gfdEPLSpriteRecord, posX, 4);
+OFFSET_ASSERT(gfdEPLSpriteRecord, posY, 8);
+OFFSET_ASSERT(gfdEPLSpriteRecord, posZ, 12);
+OFFSET_ASSERT(gfdEPLSpriteRecord, angle, 16);
+OFFSET_ASSERT(gfdEPLSpriteRecord, rot, 20);
+OFFSET_ASSERT(gfdEPLSpriteRecord, tilt, 24);
+OFFSET_ASSERT(gfdEPLSpriteRecord, unk1c, 28);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 void gfdEPLSpriteInit(gfdEPLSpriteEmitter *a0, gfdEPLSpriteParam *a1, u32 a2, f32 a3);
-s64 gfdEPLPolygonRangeStreamRead(gfdStream *a0, gfdEPLPolygonRangeParams *a1);
+s32 gfdEPLPolygonRangeStreamRead(gfdStream *pStream, gfdEPLPolygonRangeParams *pParams);
 s64 gfdEPLPolygonRangeStreamWrite(gfdStream *a0, gfdEPLPolygonRangeParams *a1);
 f32 gfdEPLPolygonSpawnInit(gfdEPLPolygonSpawnCtx *a0, f32 *a1, u32 a2, f32 a3);
 void gfdEPLPolygonParamStreamRead(gfdStream *a0, gfdEPLPolygonParams *a1);

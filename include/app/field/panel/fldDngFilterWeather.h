@@ -10,7 +10,7 @@ typedef struct fldEffectDataWork_tag
     s64 pBuf; ///< 0x10
     s64 pTemp; ///< 0x18
     u8 unk20[4320]; ///< 0x20
-    s64 pTask; ///< 0x1100
+    gfdTask *pTask; ///< 0x1100
 } fldEffectDataWork;
 SIZE_ASSERT(fldEffectDataWork, 4360);
 OFFSET_ASSERT(fldEffectDataWork, unk0, 0);

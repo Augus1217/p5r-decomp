@@ -22,7 +22,7 @@ void fldLocalSetMessageSkip(char enable, char playSound);
 s32 fldLocalCheckFastProcStart(void);
 s32 evtSoundGetEplFlag(void);
 void fldScriptSetSkipFastProc(s64 enable, s64 flagValue);
-s32 fldScriptCheckFastProcEnable(void);
+bool fldScriptCheckFastProcEnable(void);
 s32 evtSkipInputUpdate(void);
 gfdTask *evtSoundGetEplTask(void);
 gfdTask *evtSoundEplSetHold(void);

@@ -101,22 +101,6 @@ OFFSET_ASSERT(gfdMeshCreateAttachmentObject_ret_t, unk0, 0);
 OFFSET_ASSERT(gfdMeshCreateAttachmentObject_ret_t, id, 8);
 
 /// Size 0x150.
-typedef struct gfdMeshDirty_tag
-{
-    s32 state; ///< 0x0
-    u8 unk4[300]; ///< 0x4
-    s64 pInfo; ///< 0x130
-    u8 unk138[20]; ///< 0x138
-    s32 flags; ///< 0x14C
-} gfdMeshDirty;
-SIZE_ASSERT(gfdMeshDirty, 336);
-OFFSET_ASSERT(gfdMeshDirty, state, 0);
-OFFSET_ASSERT(gfdMeshDirty, unk4, 4);
-OFFSET_ASSERT(gfdMeshDirty, pInfo, 304);
-OFFSET_ASSERT(gfdMeshDirty, unk138, 312);
-OFFSET_ASSERT(gfdMeshDirty, flags, 332);
-
-/// Size 0x150.
 typedef struct gfdMeshEmpty_tag
 {
     u8 unk0[40]; ///< 0x0
@@ -282,7 +266,7 @@ typedef struct gfdMesh_tag
     gfdObject object; ///< 0x0
     s32 flags; ///< 0x20
     u8 unk24[4]; ///< 0x24
-    void *hierarchy; ///< 0x28
+    gfdNode *hierarchy; ///< 0x28
     gfdMesh_tag_30_t *nodeArray; ///< 0x30
     gfdMesh_tag_38_t *geometryArray; ///< 0x38
     gfdMesh_tag_40_t *materialArray; ///< 0x40
@@ -648,7 +632,7 @@ void gfdMeshSetCulled(gfdMesh *pMesh, char cull);
 char gfdMeshIsCulled(gfdMesh *pMesh);
 void gfdMeshSetLightCullingEnable(gfdMesh *pMesh, char enable);
 void gfdMeshSetLightVisibleEnable(gfdMesh *pMesh, char enable);
-s64 gfdMeshSetRealTime(gfdMesh *a0, char a1);
+void gfdMeshSetRealTime(gfdMesh *pMesh, char enable);
 gfdNode *gfdMeshGetNode(gfdMesh *pMesh);
 void gfdMeshSetNode(gfdMesh *pMesh, gfdNode *pNode);
 void gfdMeshSyncUpdate(gfdMesh *pMesh, gfdObject *pSyncObj, long double deltaTime);
@@ -658,7 +642,7 @@ void gfdMeshMultiplyMatrix(gfdMeshMatrix *a0, gfdMeshMatrix *a1, gfdMeshMatrixSo
 void gfdMeshRender(u32 prioGrp, gfdMesh *pMesh);
 s64 gfdMeshClearGeometryFlags(gfdMesh *a0, u64 a1);
 s64 gfdMeshSetGeometryMode(gfdMesh *a0, u64 a1);
-s64 gfdMeshSetStencilTestEnable(gfdMesh *a0, u64 a1);
+void gfdMeshSetStencilTestEnable(gfdMesh *pMesh, char enable);
 s64 gfdMeshSetStencilOp(gfdMesh *a0, u64 a1, u64 a2, u64 a3);
 s64 gfdMeshSetStencilFunc(gfdMesh *a0, u64 a1, u64 a2, u64 a3);
 void gfdMeshSetBlendEnable(gfdMesh *pMesh, char enable);
@@ -675,14 +659,14 @@ gfdMesh *gfdMeshStreamRead(gfdStream *pStream);
 gfdMesh *gfdMeshLoadFromFile(char *pFilename);
 gfdMesh *gfdMeshLoadAsync(void *pData, u32 size);
 void gfdMeshLoadAsyncJob(gfdJobWork *pWork);
-s64 gfdMeshLoadAsyncFromFile(s64 a1);
+gfdMesh *gfdMeshLoadAsyncFromFile(const char *pPath);
 s64 gfdMeshReadFileJob(gfdJobWork *a0);
 s64 gfdMeshStreamReadInside(gfdStream *a0, gfdMesh *a1, u64 a2);
 s32 gfdMeshStreamWrite(gfdStream *pStream, gfdMesh *pMesh);
 char gfdMeshCheckPrepared(gfdMesh *pMesh);
 void gfdMeshSetDirty(gfdMesh *pMesh, u32 mask);
 void gfdMeshClearDirty(gfdMesh *pMesh, u32 mask);
-s64 gfdMeshCheckDirtied(gfdMeshDirty *a0, u32 a1);
+char gfdMeshCheckDirtied(gfdObject *pObject, u32 mask);
 s64 gfdMeshSetBoundingBox(gfdMesh *a0, s64 a1);
 gfdAnimInterpolator *gfdMeshAnimInterpolatorAlloc(gfdMesh *a0);
 s64 gfdMeshCopyToAnimInterpolator(gfdAnimInterpolator *result, gfdMesh *a1);

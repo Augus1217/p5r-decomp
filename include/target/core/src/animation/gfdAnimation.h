@@ -305,7 +305,7 @@ void gfdAnimInterpolatorActivateAnimation(gfdAnimInterpolator *pAnimInterp, u32 
 s64 gfdAnimationInterpolate(gfdAnimInterpolator *result, gfdAnimInterpolator *a1, gfdAnimInterpolator *a3, long double a4);
 void gfdAnimInterpolatorUpdate(gfdAnimInterpolator *pAnimInterp, long double deltaTime, u32 updateTypes);
 void gfdAnimInterpolatorSetCurrentTime(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 time);
-f32 gfdAnimationGetSequenceTime(s64 a1, s64 a2);
+f32 gfdAnimationGetSequenceTime(gfdAnimInterpolator *pAnimInterp, u32 seqNo);
 void gfdAnimInterpolatorSetFrequency(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 frequency);
 void gfdAnimInterpolatorSetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo, f32 value);
 f32 gfdAnimInterpolatorGetSequenceWeight(gfdAnimInterpolator *pAnimInterp, u32 seqNo);

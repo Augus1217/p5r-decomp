@@ -7,7 +7,7 @@
 
 #ifdef NON_MATCHING
 // 3/22 words differ
-s64 gfdShaderVertexBind(s64 a1, s64 a2)
+void gfdShaderVertexBind(u32 a1, s32 a2)
 {
     s32 slot = a2;
     u32 prio = a1;
@@ -26,7 +26,7 @@ INCLUDE_ASM(gfdShaderVertexBind);
 INCLUDE_ASM(gfdShaderPushBind);
 #ifdef NON_MATCHING
 // 3/22 words differ
-s64 gfdShaderFragmentBind(s64 a1, s64 a2)
+void gfdShaderFragmentBind(u32 a1, s32 a2)
 {
     s32 slot = a2;
     u32 prio = a1;

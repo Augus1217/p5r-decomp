@@ -782,7 +782,7 @@ OFFSET_ASSERT(fclPanelAllocator, pEntry, 0);
 typedef struct fclPersonaStatusPanel_tag
 {
     u8 unk0[40]; ///< 0x0
-    s64 flags; ///< 0x28
+    fldPersonaStatusDrawState *flags; ///< 0x28
 } fclPersonaStatusPanel;
 SIZE_ASSERT(fclPersonaStatusPanel, 48);
 OFFSET_ASSERT(fclPersonaStatusPanel, unk0, 0);
@@ -794,7 +794,7 @@ class fclRefDelegate
 {
 public:
     fclRefDelegateTarget *m_pTarget; ///< 0x8
-    s64 m_pRef; ///< 0x10
+    utlRefCounted2 *m_pRef; ///< 0x10
 
     virtual ~fclRefDelegate();
 };
@@ -893,7 +893,7 @@ void fclCmbRootDrawPersonaSlot(s32 a0, s32 a1, datPersonaWork *a2, s64 a3, fclCm
 s64 fclCombineIsDone(gfdTask *a1);
 s64 fclFreeWorkData(gfdTask *a0);
 f32 *fclCmbRootSlotNotify(fclCmbRootSlotNotify_t *a0, u16 a1, s64 *a2);
-s64 fclPersonaStatusChkInput(fclPersonaStatusPanel *a0, s32 a1);
+bool fclPersonaStatusChkInput(fclPersonaStatusPanel *pPanel, s32 a1);
 s64 fclPersonaStatusChkCancel(fclPersonaStatusPanel *a0);
 s64 fclKeyHelpUpdate(fclKeyHelpWork *a0);
 s64 fclCombineReleaseSlot(fclKeyHelpIconList *a0);

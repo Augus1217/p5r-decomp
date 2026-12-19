@@ -17,9 +17,9 @@ OFFSET_ASSERT(appPakSlotRank, value, 4);
 typedef struct resrcSoundMotionSeData_tag
 {
     u8 sndMotionSeBody[32]; ///< 0x0
-    s64 sndRefCount; ///< 0x20
-    s64 sndData; ///< 0x28
-    s64 sndAllocData; ///< 0x30
+    u32 *sndRefCount; ///< 0x20
+    void *sndData; ///< 0x28
+    void *sndAllocData; ///< 0x30
 } resrcSoundMotionSeData;
 SIZE_ASSERT(resrcSoundMotionSeData, 56);
 OFFSET_ASSERT(resrcSoundMotionSeData, sndMotionSeBody, 0);

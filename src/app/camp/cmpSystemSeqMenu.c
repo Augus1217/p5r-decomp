@@ -16,9 +16,9 @@ INCLUDE_ASM(cmpListMenuTaskUpdate);
 INCLUDE_ASM(cmpSystemSeqStoryFinish);
 #ifdef NON_MATCHING
 // 1/4 words differ
-s64 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0)
+u32 cmpSystemSeqGetFlagBit0(cmpSystemSeqFlagSource *a0)
 {
-    return *(u8 *)a0->pFlag & 1;
+    return *a0->pFlag & 1;
 }
 #else
 INCLUDE_ASM(cmpSystemSeqGetFlagBit0);
@@ -26,9 +26,9 @@ INCLUDE_ASM(cmpSystemSeqGetFlagBit0);
 
 #ifdef NON_MATCHING
 // 1/4 words differ
-s64 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
+u32 cmpSystemSeqGetFlagBit1(cmpSystemSeqFlagPair *a0)
 {
-    return (*(u8 *)a0->pFlag >> 1) & 1;
+    return (*a0->pFlag >> 1) & 1;
 }
 #else
 INCLUDE_ASM(cmpSystemSeqGetFlagBit1);

@@ -10,9 +10,9 @@ typedef struct btlArgInputs_tag
     u8 unk8[8]; ///< 0x8
     u8 isEnabled; ///< 0x10
     u8 unk11[23]; ///< 0x11
-    s64 pInputHandle; ///< 0x28
+    fldInputHandle *pInputHandle; ///< 0x28
     u8 unk30[8]; ///< 0x30
-    s64 pSubInputHandle; ///< 0x38
+    fldInputHandle *pSubInputHandle; ///< 0x38
 } btlArgInputs;
 SIZE_ASSERT(btlArgInputs, 64);
 OFFSET_ASSERT(btlArgInputs, pVtbl, 0);
@@ -82,7 +82,7 @@ typedef struct btlTalkInput_tag
     u8 unk8[8]; ///< 0x8
     u8 inputEnabled; ///< 0x10
     u8 unk11[71]; ///< 0x11
-    s64 inputHandle; ///< 0x58
+    fldInputHandle *inputHandle; ///< 0x58
 } btlTalkInput;
 SIZE_ASSERT(btlTalkInput, 96);
 OFFSET_ASSERT(btlTalkInput, pVtbl, 0);

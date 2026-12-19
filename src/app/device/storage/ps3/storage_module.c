@@ -4,7 +4,7 @@
 
 appStorageDevice_s *storage_device_create(s32 type, void *pUserData)
 {
-    appStorageDevice_s *pDevice = (appStorageDevice_s *)appStorageDeviceCreate(88);
+    appStorageDevice_s *pDevice = appStorageDeviceCreate(88);
     appStorageDeviceGetUserData(pDevice)->type = type;
     return pDevice;
 }

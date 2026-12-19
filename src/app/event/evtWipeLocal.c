@@ -32,8 +32,8 @@ INCLUDE_ASM(evtWipeRequest);
 // 20/24 words differ
 s64 evtWipeUpdateFrame(evtWipeFrameParam *a0)
 {
-    evtCommonWork *pCommon = (evtCommonWork *)a0->pCommon;
-    s32 *pFrames = (s32 *)a0->pFrames;
+    evtCommonWork *pCommon = a0->pCommon;
+    s32 *pFrames = a0->pFrames;
     s32 *pIds = (s32 *)pCommon->pParam;
     u32 frame;
 
@@ -61,7 +61,7 @@ INCLUDE_ASM(evtLocalLoad);
 void evtLocalStore(void *a0, evtLocalStoreCmd *a1, u8 a2)
 {
     u32 a_pIndex;
-    u32 *pValues = (u32 *)a1->pArgValues;
+    u32 *pValues = a1->pArgValues;
 
     a_pIndex = 0;
     evtMiscSetUInt32(a0, &a_pIndex, pValues[0], a2);
@@ -96,8 +96,8 @@ INCLUDE_ASM(evtWipeStart);
 // 35/39 words differ
 s64 evtWipeUpdateInterp(evtWipeFrameParam *a0)
 {
-    evtCommonWork *pCommon = (evtCommonWork *)a0->pCommon;
-    s32 *pFrames = (s32 *)a0->pFrames;
+    evtCommonWork *pCommon = a0->pCommon;
+    s32 *pFrames = a0->pFrames;
     s32 *pParam = (s32 *)pCommon->pParam;
     s32 frame = *pFrames;
     s32 offsetX;

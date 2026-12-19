@@ -107,7 +107,7 @@ OFFSET_ASSERT(evtMoverPfxCursor, curFrame, 280);
 typedef struct evtMoverPfxFields_tag
 {
     utlMoverWork_s *pHandle; ///< 0x0
-    s64 pMover; ///< 0x8
+    utlMoverWork_s *pMover; ///< 0x8
 } evtMoverPfxFields;
 SIZE_ASSERT(evtMoverPfxFields, 16);
 OFFSET_ASSERT(evtMoverPfxFields, pHandle, 0);

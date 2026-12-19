@@ -37,7 +37,7 @@ public:
     virtual s64 Stop();
     virtual s64 IsStopped();
     virtual s64 IsSuspended();
-    virtual s64 SetReset();
+    virtual s32 SetReset();
     virtual s64 *ThreadUpdate();
     virtual s64 IsEnabled();
     virtual s64 IsVisible();
@@ -68,7 +68,7 @@ public:
     virtual const char *GetKeyString();
     virtual s64 GetSaveData();
     virtual s64 GetSaveBuffer();
-    virtual s64 SetEnabled(char a0);
+    virtual void SetEnabled(char enabled);
     virtual s64 GetStatus();
     virtual bool HasError();
     virtual s64 ConsumeError();

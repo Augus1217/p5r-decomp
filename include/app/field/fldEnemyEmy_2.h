@@ -7,7 +7,7 @@
 typedef struct fldEnemyTransUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pTransWork; ///< 0x5D8
+    fldMainWork_t *pTransWork; ///< 0x5D8
 } fldEnemyTransUnit;
 SIZE_ASSERT(fldEnemyTransUnit, 1504);
 OFFSET_ASSERT(fldEnemyTransUnit, unk0, 0);
@@ -40,8 +40,8 @@ s64 findTrans_1(fldEnemyTransUnit *a0);
 s64 fldEmyBaseExitCheck(fldEnemyTransUnit *a0);
 s64 fldEmyAltExitCheck(fldEnemyTransUnit *a0);
 s64 apprTrans_1(s64 a1);
-s64 fldNoticeEntry(s64 a1);
-s64 fldNoticeExit(s64 a1);
+s32 fldNoticeEntry(fldEmyBaseInitUnit *unit);
+s32 fldNoticeExit(fldEmyBaseUnit *unit);
 s64 noticeEntry_1(fldEmyBaseNoticeOwner *a0);
 s64 fldEmyBaseClearHideFlagB(fldEmyBaseLayoutOwner *a0);
 s64 fldEnemyStateNoticeEnter(fldEmyBaseOwner *a0);
@@ -55,7 +55,7 @@ s64 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit *a0);
 s64 fldUnitInitState(fldEnemyEncountUnit *a0);
 s64 fldStubZero(void);
 s64 fldFlagResetPending(fldFlagResetCtx *a0);
-s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *a0);
+s32 fldEnemyGetTransStateWait(fldEnemyTransUnit *unit);
 s64 fldEmyBaseApproachInitClear(fldUnit_t *unit);
 s64 fldEnemyStateUpdateApproachPlayer(fldEmyChaseUnit *a0, f32 a1);
 s64 fldLocalClearWaitFlag(fldEmyBaseOwner *a0);

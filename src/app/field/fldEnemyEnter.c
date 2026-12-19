@@ -9,7 +9,7 @@ INCLUDE_ASM(fldEnemySetTaskSpeed);
 // 14/21 words differ
 s64 findTrans(fldEnemyTransUnit *a0)
 {
-    fldMainWork_t *pMain = (fldMainWork_t *)a0->pTransWork;
+    fldMainWork_t *pMain = a0->pTransWork;
     s32 result = fldEmyBaseFindTrans((fldEmyBaseInitUnit *)a0);
 
     if (result != 0)
@@ -31,7 +31,7 @@ INCLUDE_ASM(findTrans);
 // 14/21 words differ
 s64 fldEnemyGetStatus(fldEnemyTransUnit *a0)
 {
-    fldMainWork_t *pMain = (fldMainWork_t *)a0->pTransWork;
+    fldMainWork_t *pMain = a0->pTransWork;
     s32 result = lookAtUpdate((fldUnit_t *)a0);
 
     if (result != 0)
@@ -53,7 +53,7 @@ INCLUDE_ASM(fldEnemyGetStatus);
 // 15/21 words differ
 s64 fldEnemyGetStatusSub(fldEnemyTransUnit *a0)
 {
-    fldMainWork_t *pMain = (fldMainWork_t *)a0->pTransWork;
+    fldMainWork_t *pMain = a0->pTransWork;
     s32 result = fldEmyBaseGetTransState((fldEmyBaseInitUnit *)a0);
 
     if (result != 0)

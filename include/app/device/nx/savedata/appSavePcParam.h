@@ -7,7 +7,7 @@
 class appSavePcParam
 {
 public:
-    s64 m_pData; ///< 0x8
+    u16 *m_pData; ///< 0x8
     s32 m_Size; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual u64 GetSize();
     virtual bool Store();
     virtual bool Load();
-    virtual s64 SwapBytes();
+    virtual bool SwapBytes();
 };
 SIZE_ASSERT(appSavePcParam, 24);
 OFFSET_ASSERT(appSavePcParam, m_pData, 8);

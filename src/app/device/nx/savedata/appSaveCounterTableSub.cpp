@@ -7,13 +7,13 @@ INCLUDE_ASM(_ZN22appSaveCounterTableSub7GetSizeEv);
 
 bool appSaveCounterTableSub::Store()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Size;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalStoreCounter(47, id, buf);
+            u8 *end = datGlobalStoreCounter(47, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())
@@ -28,13 +28,13 @@ bool appSaveCounterTableSub::Store()
 
 bool appSaveCounterTableSub::Load()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf != nullptr)
     {
         s32 id = m_Size;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalLoadCounter(47, id, buf);
+            u8 *end = datGlobalLoadCounter(47, id, buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())
@@ -49,9 +49,9 @@ bool appSaveCounterTableSub::Load()
 
 #ifdef NON_MATCHING
 // 13/16 words differ
-s64 appSaveCounterTableSub::ByteSwap()
+bool appSaveCounterTableSub::ByteSwap()
 {
-    u32 *buf = (u32 *)m_pBuffer;
+    u32 *buf = m_pBuffer;
     if (buf == nullptr)
     {
         return 0;

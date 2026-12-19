@@ -55,7 +55,7 @@ typedef struct fldEnemyTask_tag
 {
     s64 taskParam; ///< 0x0
     u8 unk8[24]; ///< 0x8
-    s64 pTask; ///< 0x20
+    gfdTask *pTask; ///< 0x20
 } fldEnemyTask;
 SIZE_ASSERT(fldEnemyTask, 40);
 OFFSET_ASSERT(fldEnemyTask, taskParam, 0);
@@ -69,7 +69,7 @@ typedef struct fldUnitTurnTarget_tag
     f32 turnSpeed; ///< 0x118
     u8 unk11c[1308]; ///< 0x11C
     fldFSM_t fsm; ///< 0x638
-    s64 pEmyBase; ///< 0x668
+    fldEmyBase_t *pEmyBase; ///< 0x668
 } fldUnitTurnTarget;
 SIZE_ASSERT(fldUnitTurnTarget, 1648);
 OFFSET_ASSERT(fldUnitTurnTarget, unk0, 0);

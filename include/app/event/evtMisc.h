@@ -183,7 +183,7 @@ s32 evtMiscGetInt32_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType);
 u32 evtMiscGetUInt32(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType);
 f32 evtMiscGetFloat_(void *a_pBuffer, u32 *a_pIndex, u8 a_EndianType);
 s64 evtMiscGetCharArray(s64 a0, u32 a1, void *a2, u32 *a3);
-void evtMiscSetInt8(void *a0, u32 *a1, char a2);
+void evtMiscSetInt8(void *pBuffer, u32 *pIndex, char value);
 void evtMiscSetInt16_(void *a_pBuffer, u32 *a_pIndex, s16 a_Value, u8 a_EndianType);
 void evtMiscWriteInt16Swap(void *a0, u32 *a1, s16 a2, char a3);
 void evtMiscSetInt32_(void *a_pBuffer, u32 *a_pIndex, s32 a_Value, u8 a_EndianType);

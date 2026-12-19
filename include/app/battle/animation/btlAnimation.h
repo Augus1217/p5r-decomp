@@ -97,7 +97,7 @@ public:
     virtual void DownEnd() = 0;
     virtual bool IsDown_() = 0;
     virtual s64 Stand(s64 a0, char a3) = 0;
-    virtual s64 IsRecovering() = 0;
+    virtual f32 IsRecovering() = 0;
     virtual s64 GetBackStepDistance() = 0;
     virtual bool IsBackStep() = 0;
     virtual s64 SkillBegin(f32 a0, f32 a1, char a2, f32 a3) = 0;
@@ -189,7 +189,7 @@ public:
     virtual void PlayFaceAnimSimpleE() = 0;
     virtual void PlayFaceAnimArg() = 0;
     virtual s64 IsSkillMotion() = 0;
-    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *scale, char a4, char a5) = 0;
+    virtual s64 PlayMotion(s32 a0, char a1, char a2, gfw::Vec3 *a3, char a4, char a5) = 0;
     virtual void PlayFaceAnimSimpleF() = 0;
     virtual s64 IsFaceAnimSimpleF() = 0;
     virtual void PlayFaceAnimSimpleG() = 0;
@@ -243,7 +243,7 @@ public:
     virtual s64 AnimationAddEntry(char a0, f32 a1);
     virtual f32 GetDistance(u32 no);
     virtual long double AnimationUpdateActor(u32 a0);
-    virtual s64 AnimationGetFirstValue();
+    virtual s32 AnimationGetFirstValue();
     virtual s64 AnimationGetNo();
     virtual s64 GetAdditionalNo(u16 a0);
     virtual f32 GetCurrentTime();
@@ -262,7 +262,7 @@ public:
     virtual s64 AnimationHasEntry(s64 a0);
     virtual void Update(btl::Package *pkg, f32 deltaTime);
     virtual s64 IsValid() const;
-    virtual s64 SetValid(char a0);
+    virtual btl::Animation *SetValid(char a0);
     virtual s64 SwitchExtensionWait();
     virtual s64 IsSwitchExtensionWait();
     virtual s64 SwitchExtensionDownWait();
@@ -885,7 +885,7 @@ extern "C" {
 #endif
 s64 btlAnimationAddEntry(btlAnimationEntryList *a0, char a1, f32 a2);
 long double btlAnimationUpdateActor(btlAnimationActorHolder *a0, u32 a1);
-s64 btlAnimationGetFirstValue(btlAnimationValueList *a0);
+s32 btlAnimationGetFirstValue(btlAnimationValueList *a1);
 s64 btlAnimationGetNo(btlAnimationNoList *a0);
 long double btlAnimationGetAdditionalDuration(btlAnimationDurationHolder *a0, u16 a1);
 long double btlAnimationGetAdditionalSpeed(btlAnimationSpeedHolder *a0, u16 a1);

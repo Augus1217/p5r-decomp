@@ -50,10 +50,10 @@ s64 btl::Animation::IsValid() const
     return m_Valid;
 }
 
-s64 btl::Animation::SetValid(char a0)
+btl::Animation *btl::Animation::SetValid(char a0)
 {
     m_Valid = a0 & 1;
-    return (s64)this;
+    return this;
 }
 
 INCLUDE_ASM(_ZN3btl9Animation19SwitchExtensionWaitEv);

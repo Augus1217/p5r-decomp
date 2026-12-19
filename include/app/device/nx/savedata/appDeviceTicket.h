@@ -11,7 +11,7 @@ public:
     s64 m_Context; ///< 0x10
 
     virtual ~appDeviceTicket();
-    virtual u64 *Clone();
+    virtual appDeviceTicket *Clone();
     virtual s64 CopyTo(appDeviceParam *a0);
     virtual void Reset();
     virtual s64 Free();

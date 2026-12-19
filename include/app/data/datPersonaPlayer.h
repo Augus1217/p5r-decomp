@@ -31,7 +31,7 @@ s64 datPersonaGetPlayerExp(u16 unitNo);
 void datPersonaSetPlayerExp(u16 unitNo, s64 exp);
 datPersonaTraitTable *datPartyGetTrait(s32 a1, u32 *a2);
 s32 datPersonaTraitGetEffectRate(datPersonaTraitTable *a0);
-s64 datGlobalClearQuestWork(void);
+void datGlobalClearQuestWork(void);
 void cmpMissionUpdateEveryDay(void);
 #ifdef __cplusplus
 }

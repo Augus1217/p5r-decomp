@@ -57,7 +57,7 @@ OFFSET_ASSERT(gfdQuake, shake, 48);
 extern "C" {
 #endif
 gfdQuake *gfdQuakeCreate(void);
-s64 gfdQuakeRelease(gfdQuake *a0);
+s32 gfdQuakeRelease(gfdQuake *pQuake);
 void gfdQuakeStart(gfdQuake *pQuake, gfdQuakeParams *pParams);
 void gfdQuakeStop(gfdQuake *pQuake, f32 fadeOutTime);
 void gfdQuakeUpdate(gfdQuake *pQuake, gfdCamera *pCamera, f32 deltaTime);

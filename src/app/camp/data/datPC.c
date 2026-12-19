@@ -7,7 +7,7 @@
 
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 datPCGet_PlayerHP(s64 a1)
+u16 datPCGet_PlayerHP(u16 a1)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datGetHP(pUnit);
@@ -19,7 +19,7 @@ INCLUDE_ASM(datPCGet_PlayerHP);
 
 #ifdef NON_MATCHING
 // 3/7 words differ
-s64 datPCGet_PlayerSP(s64 a1)
+u16 datPCGet_PlayerSP(u16 a1)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datGetSP(pUnit);
@@ -31,7 +31,7 @@ INCLUDE_ASM(datPCGet_PlayerSP);
 
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 datPCGet_PlayerMaxHP(s64 a1)
+u16 datPCGet_PlayerMaxHP(u16 a1)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datGetMaxHP(pUnit);
@@ -43,7 +43,7 @@ INCLUDE_ASM(datPCGet_PlayerMaxHP);
 
 #ifdef NON_MATCHING
 // 3/7 words differ
-s64 datPCGet_PlayerMaxSP(s64 a1)
+u16 datPCGet_PlayerMaxSP(u16 a1)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datGetMaxSP(pUnit);
@@ -55,7 +55,7 @@ INCLUDE_ASM(datPCGet_PlayerMaxSP);
 
 #ifdef NON_MATCHING
 // 6/11 words differ
-s64 datPCSet_PlayerHP(s64 a1, s64 a2)
+s32 datPCSet_PlayerHP(u16 a1, s32 a2)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datSetHP(pUnit, (s16)a2);
@@ -67,7 +67,7 @@ INCLUDE_ASM(datPCSet_PlayerHP);
 
 #ifdef NON_MATCHING
 // 6/11 words differ
-s64 datPCSet_PlayerSP(s64 a1, s64 a2)
+s32 datPCSet_PlayerSP(u16 a1, s32 a2)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return datSetSP(pUnit, (s16)a2);
@@ -79,7 +79,7 @@ INCLUDE_ASM(datPCSet_PlayerSP);
 
 #ifdef NON_MATCHING
 // 6/39 words differ
-void datPCAdjust_PlayerHPSP(s64 a1)
+void datPCAdjust_PlayerHPSP(u32 a1)
 {
     u16 maxHP;
     u16 maxSP;
@@ -100,7 +100,7 @@ INCLUDE_ASM(datPCAdjust_PlayerHPSP);
 
 #ifdef NON_MATCHING
 // 2/5 words differ
-s64 datPCGet_SmnLV(s64 a1)
+u16 datPCGet_SmnLV(u16 a1)
 {
     datUnit *pUnit = datGetPlayerUnit(a1);
     return (s64)datGetLevel(pUnit);
@@ -112,7 +112,7 @@ INCLUDE_ASM(datPCGet_SmnLV);
 
 #ifdef NON_MATCHING
 // 2/10 words differ
-s64 datPCSet_SmnLV(s64 a1)
+s64 datPCSet_SmnLV(u32 a1)
 {
     if ((u16)a1 == 1)
     {
@@ -138,7 +138,7 @@ char datPCCheckEquipItem(s16 ItemID, s16 PcIdx)
 // 6/14 words differ
 extern u16 datPCEquipTypeToDatItemType[5] __attribute__((visibility("hidden")));
 
-s64 datPCGetEquipItem(s64 a1, s64 a2)
+u16 datPCGetEquipItem(u32 a1, u32 a2)
 {
     u32 equipType = a2;
     datUnit *unit = datGetPlayerUnit(a1);
@@ -152,7 +152,7 @@ INCLUDE_ASM(datPCGetEquipItem);
 
 #ifdef NON_MATCHING
 // 10/15 words differ
-s64 datPCSetEquipItem(s64 a1, s64 a2, s64 a3)
+void datPCSetEquipItem(u32 a1, u32 a2, s32 a3)
 {
     s16 itemId = a3;
     u16 equipType = a2;

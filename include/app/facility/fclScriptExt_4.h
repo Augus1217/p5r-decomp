@@ -24,7 +24,7 @@ s64 fclScript_CALL_DARTS_WIPE_START(void);
 s64 fclScript_DARTS_WIPE_SYNC(void);
 s64 fclScript_CALL_DARTS_WIPE_END(void);
 s64 fclScript_DARTS_WIPE_TIMER_CHECK(void);
-s64 fclScript_DARTS_WIPE_START_FADE_IN(void);
+s32 fclScript_DARTS_WIPE_START_FADE_IN(void);
 s64 fclScript_CALL_BILLIARDS_START(void);
 s64 fclScript_CALL_DARTS_MEMB_LIST(void);
 s64 fclScript_CALL_DARTS_MEMB_LIST_CONF(void);

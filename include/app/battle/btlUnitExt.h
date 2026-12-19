@@ -7,7 +7,7 @@
 typedef struct btlLight_tag
 {
     u8 unk0[568]; ///< 0x0
-    s64 pLight; ///< 0x238
+    gfdLight *pLight; ///< 0x238
 } btlLight;
 SIZE_ASSERT(btlLight, 576);
 OFFSET_ASSERT(btlLight, unk0, 0);

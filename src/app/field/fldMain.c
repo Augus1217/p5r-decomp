@@ -165,7 +165,7 @@ void fldMainPanelEnd()
 {
 }
 
-s64 fldMainStubInt()
+void fldMainStubInt(void)
 {
 }
 

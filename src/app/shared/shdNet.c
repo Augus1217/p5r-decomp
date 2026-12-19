@@ -24,7 +24,7 @@ utlListNodeWork_s *shdNetScrShowResultAnim(char a0, shdNetScrAnimPair *a1, char 
     {
         mesEndMessageExSetId(a0, 1);
     }
-    pObjSub = (cmpUiAnimObjectState *)a1->pObjSub;
+    pObjSub = a1->pObjSub;
     j_cmpUiAnimFinish((s64)pObjSub);
     cmpUiAnimSetAlpha(0, 0, pObjSub, 1.0f, 0.0f, cmpConvertFrameToSeconds(8), cmpConvertFrameToSeconds(1));
     cmpUiAnimSetScale(1, 0, pObjSub, 1.1f, 1.1f, 1.2f, 1.2f, cmpConvertFrameToSeconds(0), cmpConvertFrameToSeconds(3));
@@ -71,7 +71,7 @@ s64 shdFadeOverlayDraw(s64 a0, shdFadeOverlayDrawParam1 *a1)
     scaleMode = shdScreenScaleModeGet();
     shdScreenScaleModeSet(1);
     cmpDrawResetStateCurrentPrio();
-    pAnimState = (cmpUiAnimObjectState *)a1->pAnimState;
+    pAnimState = a1->pAnimState;
     if (cmpUiAnimGetProgress(pAnimState) >= 1.0f)
     {
         f32 alpha = cmpUiAnimGetAlpha(pAnimState);
@@ -90,7 +90,7 @@ s64 shdHelpTextDraw(s64 a0, shdHelpTextDrawParam1 *a1)
     scaleMode = shdScreenScaleModeGet();
     shdScreenScaleModeSet(1);
     cmpDrawResetStateCurrentPrio();
-    pAnimState = (cmpUiAnimObjectState *)a1->pAnimState;
+    pAnimState = a1->pAnimState;
     if (cmpUiAnimGetProgress(pAnimState) >= 1.0f)
     {
         s32 alpha = (s32)(cmpUiAnimGetAlpha(pAnimState) * 255.0f);

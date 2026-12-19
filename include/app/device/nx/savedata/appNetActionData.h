@@ -7,7 +7,7 @@
 class appNetActionData
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    u16 *m_pBuffer; ///< 0x8
     s32 m_SlotId; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
 
@@ -17,7 +17,7 @@ public:
     virtual s64 GetSize();
     virtual bool Load();
     virtual bool Store();
-    virtual s64 Prepare();
+    virtual bool Prepare();
 };
 SIZE_ASSERT(appNetActionData, 24);
 OFFSET_ASSERT(appNetActionData, m_pBuffer, 8);

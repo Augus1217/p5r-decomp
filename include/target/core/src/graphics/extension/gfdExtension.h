@@ -22,7 +22,7 @@ OFFSET_ASSERT(gfdExtensionDesc, flags, 32);
 typedef struct gfdExtensionHead_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pCallback; ///< 0x8
+    gfdExtension_tag_8_t *pCallback; ///< 0x8
 } gfdExtensionHead;
 SIZE_ASSERT(gfdExtensionHead, 16);
 OFFSET_ASSERT(gfdExtensionHead, unk0, 0);
@@ -95,7 +95,7 @@ struct gfdExtension_tag_8_t
 {
     s16 typeId; ///< 0x0
     u8 unk2[6]; ///< 0x2
-    s64 pNext; ///< 0x8
+    gfdExtension_tag_8_t *pNext; ///< 0x8
 };
 SIZE_ASSERT(gfdExtension_tag_8_t, 16);
 OFFSET_ASSERT(gfdExtension_tag_8_t, typeId, 0);

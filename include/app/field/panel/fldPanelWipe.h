@@ -186,8 +186,8 @@ typedef struct fldPanelMeshSlot_tag
 {
     u8 flags; ///< 0x0
     u8 unk1[7]; ///< 0x1
-    s64 pMesh; ///< 0x8
-    s64 pNode; ///< 0x10
+    gfdMesh *pMesh; ///< 0x8
+    gfdNode *pNode; ///< 0x10
 } fldPanelMeshSlot;
 SIZE_ASSERT(fldPanelMeshSlot, 24);
 OFFSET_ASSERT(fldPanelMeshSlot, flags, 0);

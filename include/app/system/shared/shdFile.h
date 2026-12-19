@@ -32,7 +32,7 @@ OFFSET_ASSERT(SHDFILE, words, 148);
 #ifdef __cplusplus
 extern "C" {
 #endif
-SHDFILE *shdReqFileReadWrap(u64 a0, u64 a1, u64 a2, u64 a3);
+SHDFILE *shdReqFileReadWrap(char *pName, s64 a1, s64 a2, bool useCache);
 s32 shdSyncFileRead(SHDFILE *a0);
 s64 shdFileFree(SHDFILE *a0);
 s64 itfMesManagerGetFileData(SHDFILE *a0);

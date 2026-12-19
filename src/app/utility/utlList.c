@@ -13,7 +13,7 @@ utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0)
 
 #ifdef NON_MATCHING
 // 1/2 words differ
-s64 utlListGetNodeNum(utlListWork_s *a0)
+s32 utlListGetNodeNum(utlListWork_s *a0)
 {
     return a0->m_NodeNum;
 }

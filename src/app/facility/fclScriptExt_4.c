@@ -80,7 +80,7 @@ INCLUDE_ASM(fclScript_CALL_DARTS_WIPE_END);
 INCLUDE_ASM(fclScript_DARTS_WIPE_TIMER_CHECK);
 #ifdef NON_MATCHING
 // 1/20 words differ
-s64 fclScript_DARTS_WIPE_START_FADE_IN(void)
+s32 fclScript_DARTS_WIPE_START_FADE_IN(void)
 {
     s32 mode = scrGetIntPara(0);
 
@@ -106,7 +106,7 @@ INCLUDE_ASM(fclScript_DARTS_WIPE_START_FADE_IN);
 // 17/17 words differ
 s64 fclScript_CALL_BILLIARDS_START(void)
 {
-    scrGetIntPara(0);
+    s32 mode = scrGetIntPara(0);
     if (scrGetScriptTimer() != 0)
     {
         if (fclBilliardsMainIsEnded() & 1)
@@ -117,7 +117,7 @@ s64 fclScript_CALL_BILLIARDS_START(void)
     }
     else
     {
-        royalBilliardsUpdate();
+        royalBilliardsUpdate(mode);
     }
     return 0;
 }

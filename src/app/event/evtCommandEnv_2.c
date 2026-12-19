@@ -7,7 +7,7 @@ INCLUDE_ASM(evtCommandRequestEnvFilter);
 INCLUDE_ASM(evtCommandUpdateEnvFilter);
 void evtOutlineHandleDestroy(evtOutlineHandleDestroy_t *a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMover;
+    utlMoverWork_s **ppMover = a0->pMover;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;
@@ -36,7 +36,7 @@ INCLUDE_ASM(evtCommandRequestEnvHdr);
 INCLUDE_ASM(evtCommandUpdateEnvHdr);
 void evtMoverReleaseHandle(evtMoverReleaseOwner *a0)
 {
-    utlMoverWork_s **ppMover = (utlMoverWork_s **)a0->pMoverWork;
+    utlMoverWork_s **ppMover = a0->pMoverWork;
 
     utlMoverDestroyHandle__(*ppMover);
     *ppMover = NULL;

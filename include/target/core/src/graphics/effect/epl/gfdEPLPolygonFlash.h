@@ -276,12 +276,12 @@ typedef struct gfdEPLPolygonFlash_tag
     s32 seed; ///< 0x64
     s32 base; ///< 0x68
     s32 dirty; ///< 0x6C
-    gfdEPLPolygonFlash_tag_70_t *material; ///< 0x70
+    gfdAsset **material; ///< 0x70
     void *vertexBuffer; ///< 0x78
     void *command[2]; ///< 0x80
     void *jobData; ///< 0x90
     void *parts; ///< 0x98
-    gfdEPLPolygonFlash_tag_A0_t *params; ///< 0xA0
+    gfdEPLParameter *params; ///< 0xA0
     u8 unka8[8]; ///< 0xA8
 } gfdEPLPolygonFlash;
 SIZE_ASSERT(gfdEPLPolygonFlash, 176);
@@ -302,24 +302,6 @@ OFFSET_ASSERT(gfdEPLPolygonFlash, jobData, 144);
 OFFSET_ASSERT(gfdEPLPolygonFlash, parts, 152);
 OFFSET_ASSERT(gfdEPLPolygonFlash, params, 160);
 OFFSET_ASSERT(gfdEPLPolygonFlash, unka8, 168);
-
-/// Size 0x10.
-struct gfdEPLPolygonFlash_tag_70_t
-{
-    s64 pAsset; ///< 0x0
-    s64 pTexture; ///< 0x8
-};
-SIZE_ASSERT(gfdEPLPolygonFlash_tag_70_t, 16);
-OFFSET_ASSERT(gfdEPLPolygonFlash_tag_70_t, pAsset, 0);
-OFFSET_ASSERT(gfdEPLPolygonFlash_tag_70_t, pTexture, 8);
-
-/// Size 0x8.
-struct gfdEPLPolygonFlash_tag_A0_t
-{
-    s64 pParams; ///< 0x0
-};
-SIZE_ASSERT(gfdEPLPolygonFlash_tag_A0_t, 8);
-OFFSET_ASSERT(gfdEPLPolygonFlash_tag_A0_t, pParams, 0);
 
 /// Size 0xA0.
 typedef struct gfdEPLPolygonItemCtx_tag
@@ -345,7 +327,7 @@ void gfdEPLPolygonFlashCylinderStreamRead(gfdStream *pStream, gfdEPLPolygonFlash
 s32 gfdEPLPolygonFlashCylinderStreamWrite(gfdStream *pStream, gfdEPLPolygonFlashCylinderSaveData *a1);
 s64 gfdEPLPolygonFlashCreate(s64 a1, s64 a2);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashAlloc(u32 type, gfdEPLPolygonFlashSetup *a1);
-s64 gfdEPLPolygonFlashRelease(gfdEPLPolygonFlash *a0);
+void gfdEPLPolygonFlashRelease(gfdEPLPolygonFlash *pPolyFlash);
 gfdEPLPolygonFlash *gfdEPLPolygonFlashClone(gfdEPLPolygonFlash *pSrc);
 void gfdEPLPolygonFlashUpdate(gfdEPLPolygonFlash *pPolyFlash, f32 deltaTime);
 void gfdEPLPolygonFlashRender(u32 prioGrp, gfdEPLPolygonFlash *pPolyFlash);

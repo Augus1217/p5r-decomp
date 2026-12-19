@@ -216,8 +216,8 @@ OFFSET_ASSERT(fldInputHandles, pCrowdParts, 112);
 typedef struct fldInputPair_tag
 {
     u8 unk0[120]; ///< 0x0
-    s64 pPartList; ///< 0x78
-    s64 pSubPartList; ///< 0x80
+    utlRefCounted2 *pPartList; ///< 0x78
+    utlRefCounted2 *pSubPartList; ///< 0x80
     u8 hasParts; ///< 0x88
     u8 unk89[7]; ///< 0x89
 } fldInputPair;
@@ -895,6 +895,22 @@ OFFSET_ASSERT(fldTelop, pivot, 288);
 OFFSET_ASSERT(fldTelop, unk11c, 292);
 OFFSET_ASSERT(fldTelop, unk120, 296);
 
+/// Size 0x18.
+typedef struct utlRefCounted2_tag
+{
+    s64 pVtbl; ///< 0x0
+    u8 unk8[8]; ///< 0x8
+    u8 isAttached; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    u32 refCount; ///< 0x14
+} utlRefCounted2;
+SIZE_ASSERT(utlRefCounted2, 24);
+OFFSET_ASSERT(utlRefCounted2, pVtbl, 0);
+OFFSET_ASSERT(utlRefCounted2, unk8, 8);
+OFFSET_ASSERT(utlRefCounted2, isAttached, 16);
+OFFSET_ASSERT(utlRefCounted2, unk11, 17);
+OFFSET_ASSERT(utlRefCounted2, refCount, 20);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -906,9 +922,9 @@ s64 fldScrPuzzleTaskStart(s64 a1, s64 a2);
 s64 fldUpdate(gfdTask *a1, f32 a2);
 gfdTask *fldScrPuzzleTaskFind(void);
 s64 fldScrPuzzleParamCmd(s32 cmd, s32 arg, s32 index, s32 value, s32 *pResult);
-s64 fldObjGetTypeKey(void);
+void *fldObjGetTypeKey(void);
 void fldGameStateCapture(void);
-u32 *fldRefsRelease(u32 **a1);
+s64 fldRefsRelease(utlRefCounted2 **refs);
 u32 *fldScrPasscodeSetLayout(fldScrPasscodeTask *a0, s32 a1);
 u32 *fldRefWorkRelease(fldRefWorkSlotTable *a0);
 s64 fldInputUpdatePair(fldInputPair *pInput);

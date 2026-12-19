@@ -16,7 +16,7 @@ SIZE_ASSERT(btActivatingCollisionAlgorithm, 10624);
 /// Size 0x8.
 struct btCollisionAlgorithmConstructionInfo
 {
-    s64 pDispatcher; ///< 0x0
+    btCollisionDispatcher *pDispatcher; ///< 0x0
 };
 SIZE_ASSERT(btCollisionAlgorithmConstructionInfo, 8);
 OFFSET_ASSERT(btCollisionAlgorithmConstructionInfo, pDispatcher, 0);

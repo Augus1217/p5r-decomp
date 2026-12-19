@@ -55,14 +55,14 @@ void utlListCtrlSetCursorLock(utlListCtrlWork_s *a_pOperator, char a_bCursorLock
 INCLUDE_ASM(utlListCtrlSetFlagBit1);
 INCLUDE_ASM(utlListCtrlSetFlagBit2);
 INCLUDE_ASM(utlListCtrlSetItemNum);
-s64 utlListCtrlSetKeyConfig(utlListCtrlWork_s *a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5)
+utlListCtrlWork_s *utlListCtrlSetKeyConfig(utlListCtrlWork_s *a0, s32 a1, s16 a2, s16 a3, s16 a4, s16 a5)
 {
     a0->PadNo = a1;
     a0->NextItemPadID = a2;
     a0->PrevItemPadID = a3;
     a0->NextPagePadID = a4;
     a0->PrevPagePadID = a5;
-    return (s64)a0;
+    return a0;
 }
 
 INCLUDE_ASM(utlListCtrlUpdate);

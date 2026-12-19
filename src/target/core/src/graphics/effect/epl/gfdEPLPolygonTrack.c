@@ -12,7 +12,7 @@ gfdEPLPolygonTrack *gfdEPLPolygonTrackCreate(u32 type, void *pParams)
     gfdEPLPolygonTrack *pTrack = (gfdEPLPolygonTrack *)gfdEPLPolygonTrackAlloc(type, (gfdEPLPolygonTrackSetup *)pParams);
     u32 size = gfdEPLBehaviorTypeGetParamsSize(type);
 
-    pTrack->params = (gfdEPLPolygonTrack_tag_438_t *)gfdEPLParameterCreate(pParams, size + 320);
+    pTrack->params = gfdEPLParameterCreate(pParams, size + 320);
     return pTrack;
 }
 
@@ -23,7 +23,7 @@ void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
 {
     if (pPolyTrack->jobData != NULL)
     {
-        gfdThJobEPLPolygonTrackReleaseJobData();
+        gfdThJobEPLPolygonTrackReleaseJobData(pPolyTrack->jobData);
     }
     gfdResourcesFree((gfdResBuffer *)pPolyTrack->command[0]);
     gfdResourcesFree((gfdResBuffer *)pPolyTrack->command[1]);
@@ -34,7 +34,7 @@ void gfdEPLPolygonTrackRelease(gfdEPLPolygonTrack *pPolyTrack)
     {
         gfdEPLMaterialRelease((gfdAsset **)pPolyTrack->material);
     }
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyTrack->params);
+    gfdEPLParameterRelease(pPolyTrack->params);
     gfdMemFree(pPolyTrack);
 }
 #else
@@ -64,10 +64,10 @@ INCLUDE_ASM(gfdEPLPolygonTrackStreamRead);
 INCLUDE_ASM(gfdEPLPolygonTrackStreamWrite);
 void gfdEPLPolygonTrackSetParameter(gfdEPLPolygonTrack *pPolyTrack, void *pParams)
 {
-    s32 size = gfdEPLParameterGetSize((gfdEPLParameter *)pPolyTrack->params);
+    s32 size = gfdEPLParameterGetSize(pPolyTrack->params);
 
-    gfdEPLParameterRelease((gfdEPLParameter *)pPolyTrack->params);
-    pPolyTrack->params = (gfdEPLPolygonTrack_tag_438_t *)gfdEPLParameterCreate(pParams, size);
+    gfdEPLParameterRelease(pPolyTrack->params);
+    pPolyTrack->params = gfdEPLParameterCreate(pParams, size);
 }
 
 INCLUDE_ASM(gfdEPLPolygonTrackGetParameter);

@@ -55,7 +55,7 @@ public:
     public:
         // layout unknown: no IDB struct
         ~CreateFunc();
-        bulletCollisionAlgorithm_t *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &a0, btCollisionObject *a1, btCollisionObject *a2);
+        bulletCollisionAlgorithm_t *CreateCollisionAlgorithm(btCollisionAlgorithmConstructionInfo &info, btCollisionObject *body0, btCollisionObject *body1);
     };
     virtual ~btEmptyAlgorithm();
     virtual void processCollision(btCollisionObject *a0, btCollisionObject *a1, btDispatcherInfo const&a2, btManifoldResult *a3);

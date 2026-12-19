@@ -34,7 +34,7 @@ typedef struct btlEnemyAnalyzeDrawWork_tag
 {
     u8 flags; ///< 0x0
     u8 unk1[575]; ///< 0x1
-    s64 pBackTexture; ///< 0x240
+    gfdTexture *pBackTexture; ///< 0x240
 } btlEnemyAnalyzeDrawWork;
 SIZE_ASSERT(btlEnemyAnalyzeDrawWork, 584);
 OFFSET_ASSERT(btlEnemyAnalyzeDrawWork, flags, 0);
@@ -184,12 +184,12 @@ extern "C" {
 s64 btlEnemyAnalyzeCreate(gfdTask *a1, btlEnemyAnalyzeArgs *a2);
 s64 btlEnemyAnalyzeUpdate(gfdTask *a1);
 s64 btlEnemyAnalyzeDestroy(gfdTask *a0);
-s64 btlEnemyAnalyzeRequestAuto(void);
+s32 btlEnemyAnalyzeRequestAuto(void);
 char btlEnemyAnalyzeClose(gfdTask *a_taskID);
 void btlPersonaStatusDestroy(gfdTask *taskID);
 char btlEnemyAnalyzeIsExitOK(gfdTask *a_taskID);
 s32 btlEnemyAnalyzeIsActive(void);
-void btlEnemyAnalyzeSetValue(void **pSlot, s64 a1);
+void btlEnemyAnalyzeSetValue(void **pSlot, void *pValue);
 gfdTask *btlEnemyAnalyzeGetUnitByIndex(void);
 gfdTask *btlEnemyAnalyzeGetStatusPanel(void);
 s32 btlEnemyAnalyzeIsShown(void);

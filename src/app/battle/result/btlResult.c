@@ -39,7 +39,7 @@ s64 btlResultGetBannerMesh(gfdTask *a1)
 
 gfdNode *btlResultGetBannerNode(gfdTask *a1)
 {
-    return (gfdNode *)a1->workData->texMask;
+    return a1->workData->texMask;
 }
 
 s64 btlResultGetExpMesh(gfdTask *a1)
@@ -49,7 +49,7 @@ s64 btlResultGetExpMesh(gfdTask *a1)
 
 gfdNode *btlResultGetExpNode(gfdTask *a1)
 {
-    return (gfdNode *)a1->workData->acceTween;
+    return a1->workData->acceTween;
 }
 
 s64 btlResultGetMoneyMesh(gfdTask *a1)

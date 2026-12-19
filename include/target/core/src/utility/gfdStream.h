@@ -7,7 +7,7 @@
 typedef struct gfdStreamHeader_tag
 {
     s32 magic; ///< 0x0
-    s32 version; ///< 0x4
+    u32 version; ///< 0x4
     s32 platform; ///< 0x8
     s32 reserve; ///< 0xC
 } gfdStreamHeader;
@@ -66,10 +66,10 @@ s32 gfdStreamReadUInt32(gfdStream *a0);
 s32 gfdStreamWriteChunkHeader(gfdStream *pStream, u32 chunkID, u32 size);
 s32 gfdStreamWriteUInt32(gfdStream *pStream, u32 val);
 s32 gfdStreamWriteFloat(gfdStream *pStream, f32 val);
-s32 gfdStreamWriteInt32(gfdStream *a0, u64 a1);
+s32 gfdStreamWriteInt32(gfdStream *a0, u32 val);
 s32 gfdStreamWriteUInt16(gfdStream *pStream, u16 val);
 s32 gfdStreamWriteUInt8(gfdStream *pStream, u8 val);
-f32 gfdStreamReadFloat(gfdStream *a0);
+f32 gfdStreamReadFloat(gfdStream *pStream);
 s32 gfdStreamReadInt32(gfdStream *a0);
 s32 gfdStreamReadUInt16(gfdStream *a0);
 s32 gfdStreamReadUInt8(gfdStream *a0);

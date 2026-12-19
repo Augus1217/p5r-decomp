@@ -17,9 +17,9 @@ OFFSET_ASSERT(itfPool, pItemList, 8);
 extern "C" {
 #endif
 s64 frCreateFontTableBlock(s64 a1, s64 a2);
-s64 itfPoolGet(itfPool *a0);
-s64 itfPoolFreeItem(void *a0, itfPool *a1);
-s64 frDestroyFontTableBlock(void *a0);
+void *itfPoolGet(itfPool *pool);
+bool itfPoolFreeItem(void *item, itfPool *pool);
+bool frDestroyFontTableBlock(void *block);
 u32 *itfFileTableGetEntry(u32 *pTable, u32 index, u32 *pSize);
 #ifdef __cplusplus
 }

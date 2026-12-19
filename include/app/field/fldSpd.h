@@ -263,8 +263,8 @@ typedef struct fldSpdObjectInit_tag
     f32 speedY; ///< 0x8C
     f32 speedZ; ///< 0x90
     u8 unk94[268]; ///< 0x94
-    s64 pDefHead; ///< 0x1A0
-    s64 pKeys; ///< 0x1A8
+    fldSpdRandomDef *pDefHead; ///< 0x1A0
+    fldSpdRandomKey *pKeys; ///< 0x1A8
     s32 objNum; ///< 0x1B0
     u8 unk1b4[4]; ///< 0x1B4
     s64 pSlots; ///< 0x1B8
@@ -588,6 +588,48 @@ SIZE_ASSERT(fldSpdPlayerState, 2832);
 OFFSET_ASSERT(fldSpdPlayerState, unk0, 0);
 OFFSET_ASSERT(fldSpdPlayerState, state, 2824);
 OFFSET_ASSERT(fldSpdPlayerState, unkb0c, 2828);
+
+/// Size 0x68.
+typedef struct fldSpdRandomDef_tag
+{
+    u8 kind; ///< 0x0
+    u8 unk1[35]; ///< 0x1
+    f32 randMin; ///< 0x24
+    f32 randMax; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    f32 randScale; ///< 0x38
+    u8 unk3c[40]; ///< 0x3C
+    s16 mode; ///< 0x64
+    u8 unk66[2]; ///< 0x66
+} fldSpdRandomDef;
+SIZE_ASSERT(fldSpdRandomDef, 104);
+OFFSET_ASSERT(fldSpdRandomDef, kind, 0);
+OFFSET_ASSERT(fldSpdRandomDef, unk1, 1);
+OFFSET_ASSERT(fldSpdRandomDef, randMin, 36);
+OFFSET_ASSERT(fldSpdRandomDef, randMax, 40);
+OFFSET_ASSERT(fldSpdRandomDef, unk2c, 44);
+OFFSET_ASSERT(fldSpdRandomDef, randScale, 56);
+OFFSET_ASSERT(fldSpdRandomDef, unk3c, 60);
+OFFSET_ASSERT(fldSpdRandomDef, mode, 100);
+OFFSET_ASSERT(fldSpdRandomDef, unk66, 102);
+
+/// Size 0x40.
+typedef struct fldSpdRandomKey_tag
+{
+    u8 unk0[36]; ///< 0x0
+    f32 randX; ///< 0x24
+    f32 randY; ///< 0x28
+    u8 unk2c[12]; ///< 0x2C
+    f32 randScale; ///< 0x38
+    u8 unk3c[4]; ///< 0x3C
+} fldSpdRandomKey;
+SIZE_ASSERT(fldSpdRandomKey, 64);
+OFFSET_ASSERT(fldSpdRandomKey, unk0, 0);
+OFFSET_ASSERT(fldSpdRandomKey, randX, 36);
+OFFSET_ASSERT(fldSpdRandomKey, randY, 40);
+OFFSET_ASSERT(fldSpdRandomKey, unk2c, 44);
+OFFSET_ASSERT(fldSpdRandomKey, randScale, 56);
+OFFSET_ASSERT(fldSpdRandomKey, unk3c, 60);
 
 /// Size 0xB80.
 typedef struct fldWork_tag

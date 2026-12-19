@@ -69,18 +69,18 @@ INCLUDE_ASM(datItemGetCostumeFlag);
 INCLUDE_ASM(datItemGetGunAttack);
 INCLUDE_ASM(datItemGetEquipmentType);
 INCLUDE_ASM(datItemGetKindData);
-s64 datItemGetConsumableArea(s64 a1)
+u16 datItemGetConsumableArea(u16 a1)
 {
     return datItemGetConsumableTable(a1)->area;
 }
 
 INCLUDE_ASM(datItemGetBattleData);
-s64 datItemGetConsumableSkill(s64 a1)
+u16 datItemGetConsumableSkill(u16 a1)
 {
     return datItemGetConsumableTable(a1)->skillID;
 }
 
-s64 datItemSkillcardGetSkillID(s64 a1)
+u16 datItemSkillcardGetSkillID(u16 a1)
 {
     return datItemGetSkillcardTable(a1)->skillID;
 }
@@ -89,33 +89,33 @@ INCLUDE_ASM(datSkillAttrDispatch);
 INCLUDE_ASM(datItemGetWeaponFirstReserve);
 INCLUDE_ASM(datItemGunGetAttr);
 INCLUDE_ASM(datWeaponBuyCostDispatch);
-s64 datItemGunGetAccuracy(s64 a1)
+u16 datItemGunGetAccuracy(u16 a1)
 {
     return datItemGetGunTable(a1)->accuracy;
 }
 
 INCLUDE_ASM(datItemGetAttack);
-s64 datItemWeaponGetPower(s64 a1)
+u16 datItemWeaponGetPower(u16 a1)
 {
     return datItemGetWeaponTable(a1)->power;
 }
 
 INCLUDE_ASM(datGetGunAccuracy);
 INCLUDE_ASM(datWeaponBuyStockDispatch);
-s64 datItemGunGetAccuracyExt(s64 a1)
+u16 datItemGunGetAccuracyExt(u16 a1)
 {
     return datItemGetGunTable(a1)->accuracyExt;
 }
 
 INCLUDE_ASM(datItemGetDefense);
-s64 datItemWeaponGetHit(s64 a1)
+u16 datItemWeaponGetHit(u16 a1)
 {
     return datItemGetWeaponTable(a1)->hit;
 }
 
 INCLUDE_ASM(datGetGunAccuracyExt);
 INCLUDE_ASM(datWeaponBuyUseDispatch);
-s64 datItemGunGetBullet(s64 a1)
+u16 datItemGunGetBullet(u16 a1)
 {
     return datItemGetGunTable(a1)->bullet;
 }
@@ -123,13 +123,13 @@ s64 datItemGunGetBullet(s64 a1)
 INCLUDE_ASM(datItemGetBulletMax);
 INCLUDE_ASM(datGetGunBullet);
 INCLUDE_ASM(datItemCallParamFuncA);
-s64 datItemArmorGetResistExt(s64 a1)
+u16 datItemArmorGetResistExt(u16 a1)
 {
     return datItemGetArmorTable(a1)->resistExt;
 }
 
 INCLUDE_ASM(datItemCallParamFuncB);
-s64 datItemArmorGetEvade(s64 a1)
+u16 datItemArmorGetEvade(u16 a1)
 {
     return datItemGetArmorTable(a1)->evade;
 }

@@ -18,9 +18,9 @@ INCLUDE_ASM(fldGameStateCapture);
 INCLUDE_ASM(_ZN20fldScrPasscodeObjectD1Ev);
 #ifdef NON_MATCHING
 // 6/44 words differ
-u32 *fldRefsRelease(u32 **a1)
+s64 fldRefsRelease(utlRefCounted2 **a1)
 {
-    utlRefCounted2 **refs = (utlRefCounted2 **)a1;
+    utlRefCounted2 **refs = a1;
     s32 i;
 
     for (i = 11; i > 0; i--)
@@ -52,7 +52,7 @@ void fldInputSetPairEnable(u32 *a0, char a1)
     utlRefCounted2 *pPart;
     utlRefCounted2 *pSubPart;
 
-    pPart = (utlRefCounted2 *)pPair->pPartList;
+    pPart = pPair->pPartList;
     pPair->hasParts = a1 & 1;
     if (pPart)
     {
@@ -66,7 +66,7 @@ void fldInputSetPairEnable(u32 *a0, char a1)
         }
         utlRefCountedRelease(pPart);
     }
-    pSubPart = (utlRefCounted2 *)pPair->pSubPartList;
+    pSubPart = pPair->pSubPartList;
     if (pSubPart)
     {
         if (pSubPart->isAttached)

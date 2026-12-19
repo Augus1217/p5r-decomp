@@ -436,9 +436,9 @@ extern "C" {
 #endif
 utlListNodeWork_s *utlListGetNodeHead(utlListWork_s *a0);
 utlListNodeWork_s *utlListGetNodeTail(utlListWork_s *a0);
-s64 utlListGetNodeNum(utlListWork_s *a0);
+s32 utlListGetNodeNum(utlListWork_s *a_hList);
 utlListNodeWork_s *utlListNodeGetPrev(utlListNodeWork_s *a_pNode);
-utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a0);
+utlListNodeWork_s *utlListNodeGetNext(utlListNodeWork_s *a_pNode);
 utlListNodeGetData_ret_t *utlListNodeGetData(utlListNodeWork_s *a_pNode);
 u32 utlListNodeGetID(utlListNodeWork_s *a_pNode);
 s32 utlListNodeGetIndex(utlListNodeWork_s *a_pNode);

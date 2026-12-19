@@ -3,20 +3,6 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0x18.
-typedef struct appResrcItemB_tag
-{
-    u8 unk0[2]; ///< 0x0
-    u8 itemNum; ///< 0x2
-    u8 unk3[13]; ///< 0x3
-    s64 pItems; ///< 0x10
-} appResrcItemB;
-SIZE_ASSERT(appResrcItemB, 24);
-OFFSET_ASSERT(appResrcItemB, unk0, 0);
-OFFSET_ASSERT(appResrcItemB, itemNum, 2);
-OFFSET_ASSERT(appResrcItemB, unk3, 3);
-OFFSET_ASSERT(appResrcItemB, pItems, 16);
-
 #ifdef __cplusplus
 extern "C" {
 #endif

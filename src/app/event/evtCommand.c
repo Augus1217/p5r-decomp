@@ -34,7 +34,7 @@ INCLUDE_ASM(evtGetCommandInfo_ENV_OUTLINE);
 INCLUDE_ASM(evtGetCommandInfo_ENV_BGCOLOR);
 INCLUDE_ASM(evtGetCommandInfo_ENV_PHYSICS);
 INCLUDE_ASM(evtGetCommandInfo_PFX_BLUR_RADIAL);
-s64 evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0)
+void evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0)
 {
     a0->visible = fldSkyGetVisible() & 1;
     a0->skyIndex = fldSkyGetIndex();
@@ -42,7 +42,7 @@ s64 evtCommandGetSkyFilterState(evtCommandSkyFilterState *a0)
     a0->blendType = fldSkyGetBlendType();
 }
 
-s64 evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *a0)
+void evtCmd_SKY_FILTER_GB_Restore(evtCmd_SKY_FILTER_GB_t *a0)
 {
     fldSkySetVisible(a0->Visible);
     fldSkySetIndex(a0->BlendMode);

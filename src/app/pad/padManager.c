@@ -7,7 +7,7 @@ extern void *fldCameraCtxPtr;
 
 #ifdef NON_MATCHING
 // 34/40 words differ
-s32 subInputMaskHasAny(s64 a1, s64 a2)
+s32 subInputMaskHasAny(u32 a1, u32 a2)
 {
     u32 mask = a2;
     u32 pad = a1;
@@ -55,7 +55,7 @@ INCLUDE_ASM(sprInputCheckAnyHold);
 
 #ifdef NON_MATCHING
 // 40/41 words differ
-s64 sprInputCheckAnyTrigger(s64 a1, s64 a2)
+s32 sprInputCheckAnyTrigger(u32 a1, u32 a2)
 {
     u32 mask = a2;
     u32 pad = a1;
@@ -86,7 +86,7 @@ INCLUDE_ASM(padCheckHoldPad);
 
 #ifdef NON_MATCHING
 // 5/17 words differ
-s64 padCheckTrigger(s64 a1)
+bool padCheckTrigger(u32 a1)
 {
     s32 button = a1;
 
@@ -106,7 +106,7 @@ INCLUDE_ASM(padCheckTrigger);
 
 #ifdef NON_MATCHING
 // 23/24 words differ
-s32 padCheckTriggerPad(s64 a1, s64 a2)
+s32 padCheckTriggerPad(u32 a1, u32 a2)
 {
     if ((s32)a2 == 11) {
         if (gfdFeatureFlagB) {
@@ -124,7 +124,7 @@ INCLUDE_ASM(padCheckTriggerPad);
 
 #ifdef NON_MATCHING
 // 26/26 words differ
-s64 padCheckPress(s64 a1)
+bool padCheckPress(u32 a1)
 {
     s32 button = a1;
 
@@ -144,7 +144,7 @@ INCLUDE_ASM(padCheckPress);
 
 #ifdef NON_MATCHING
 // 25/25 words differ
-s32 padCheckPressPad(s64 a1, s64 a2)
+s32 padCheckPressPad(u32 a1, u32 a2)
 {
     if ((s32)a2 == 11) {
         if (gfdFeatureFlagB) {

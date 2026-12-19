@@ -22,7 +22,7 @@ s32 btlGuiSpriteGetField1A(btlGuiSpriteState *a0)
 
 #ifdef NON_MATCHING
 // 3/4 words differ
-s64 btl::Sprite::Render(u32 a0)
+void btl::Sprite::Render(u32 a0)
 {
     sprInitSprite((sprWork_s *)m_hSprite, a0);
 }

@@ -11,7 +11,7 @@ void gfdEPLPolygonWindSubRangeStreamRead(gfdStream *stream, s64 obj)
 
 #ifdef NON_MATCHING
 // 7/7 words differ
-s64 gfdEPLPolygonWindSubRangeStreamWrite(gfdStream *stream, s64 obj)
+s32 gfdEPLPolygonWindSubRangeStreamWrite(gfdStream *stream, s64 obj)
 {
     return gfdEPLRangeStreamWrite(stream, (gfdRange *)(obj + 100));
 }
@@ -22,7 +22,7 @@ INCLUDE_ASM(gfdEPLPolygonWindSubRangeStreamWrite);
 INCLUDE_ASM(gfdEPLMeshAnimInit);
 #ifdef NON_MATCHING
 // 3/32 words differ
-s64 gfdEPLPolygonWindSpiralStreamRead(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
+void gfdEPLPolygonWindSpiralStreamRead(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
 {
     gfdEPLCurveStreamRead(a0, (gfdCurve *)&a1->curveX);
     gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->radiusMin);
@@ -32,7 +32,6 @@ s64 gfdEPLPolygonWindSpiralStreamRead(gfdStream *a0, gfdEPLPolygonWindSpiral *a1
     gfdEPLRangeStreamRead(a0, (gfdRange *)&a1->speedMin);
     a1->speedMax = gfdStreamReadFloat(a0);
     a1->numPart = gfdStreamReadUInt32(a0);
-    return a1->numPart;
 }
 #else
 INCLUDE_ASM(gfdEPLPolygonWindSpiralStreamRead);
@@ -40,7 +39,7 @@ INCLUDE_ASM(gfdEPLPolygonWindSpiralStreamRead);
 
 #ifdef NON_MATCHING
 // 4/42 words differ
-s64 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
+s32 gfdEPLPolygonWindSpiralStreamWrite(gfdStream *a0, gfdEPLPolygonWindSpiral *a1)
 {
     s32 total;
 

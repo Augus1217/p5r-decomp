@@ -78,7 +78,7 @@ INCLUDE_ASM(fldPartyTimerReset);
 INCLUDE_ASM(fldPartyTimerAdd);
 #ifdef NON_MATCHING
 // 1/5 words differ
-s64 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
+s32 fldPartyClearFlag_0(fldPartyFlagOwner *a0)
 {
     a0->flags &= ~1;
     return 0;
@@ -115,7 +115,7 @@ INCLUDE_ASM(fldPartyFadeOutStart);
 INCLUDE_ASM(fldPartyFadeOutUpdate);
 #ifdef NON_MATCHING
 // 1/21 words differ
-s64 fldPartyColorShow(fldPartyColorUnit *a0)
+s32 fldPartyColorShow(fldPartyColorUnit *a0)
 {
     gfdRGBA rgba;
     u32 color;
@@ -139,7 +139,7 @@ INCLUDE_ASM(fldPartyFadeInStart);
 INCLUDE_ASM(fldPartyFadeInUpdate);
 #ifdef NON_MATCHING
 // 1/21 words differ
-s64 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
+s32 fldPartyFadeInEnd(fldPartyFadeInUnit *a0)
 {
     gfdRGBA rgba;
     u32 color;

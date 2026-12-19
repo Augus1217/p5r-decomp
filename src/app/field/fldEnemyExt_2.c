@@ -6,6 +6,10 @@
 #include "app/unknown/gfdRsdx.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 
+extern u8 fldEnemyListTaskStartCallback[] __attribute__((visibility("hidden")));
+extern u8 fldEnemyListTaskCallbackTarget[] __attribute__((visibility("hidden")));
+extern u8 fldEnemyListTaskEventCallback[] __attribute__((visibility("hidden")));
+
 #ifdef NON_MATCHING
 // 13/28 words differ
 void fldEnemyListTaskStart(fldEnemyListTaskStart_t *task, s64 pEntries, s32 entryCount)
@@ -31,7 +35,7 @@ INCLUDE_ASM(fldEnemyListTaskStart);
 
 #ifdef NON_MATCHING
 // 36/54 words differ
-s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *task, fldTaskEvent *evt, utlTaskResult *result)
+s64 fldEnemyListTaskEventProc(fldEnemyListTaskEvent *task, fldTaskEvent *evt, s64 result)
 {
     s64 ret;
     utlCallRecord rec;
@@ -86,22 +90,30 @@ INCLUDE_ASM(fldEnemyListTaskUpdate);
 INCLUDE_ASM(fldEnemyListTaskIsClosed);
 #ifdef NON_MATCHING
 // 60/60 words differ
+typedef struct fldEnemyListTaskEntry_tag
+{
+    u8 unk0[0xC0];
+    s32 unkC0;
+    u8 pad_c4[0x1C];
+} fldEnemyListTaskEntry;
+
 s64 fldEnemyListTaskInitEntries(fldEnemyListTaskEntries *entries)
 {
+    fldEnemyListTaskEntry *pEntries = (fldEnemyListTaskEntry *)entries->pEntries;
     u32 handle[2];
     void *p;
 
     gfdDevMemSetZero(entries->pEntries, 224 * entries->entryCount);
     for (s32 i = 0; i < entries->entryCount; i++)
     {
-        entries->pEntries[i].unkC0 = 0;
+        pEntries[i].unkC0 = 0;
     }
     appDeviceSaveHandleInit(handle, 0);
     if (p != NULL && entries->entryCount >= 1)
     {
         for (s32 i = 1; i < entries->entryCount; i++)
         {
-            datSaveSlotInfoLoad(p, i, &entries->pEntries[i].unk0);
+            datSaveSlotInfoLoad(p, i, (u32 *)pEntries[i].unk0);
         }
     }
     return appDeviceSaveHandleRelease((s64)handle);

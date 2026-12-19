@@ -51,7 +51,7 @@ OFFSET_ASSERT(evtModelCommandData, pAttachData, 56);
 typedef struct evtModelCommand_tag
 {
     u8 unk0[16]; ///< 0x0
-    s64 fileWork; ///< 0x10
+    evtFileWork_s *fileWork; ///< 0x10
     u8 unk18[8]; ///< 0x18
     evtModelCommandData *pData; ///< 0x20
 } evtModelCommand;
@@ -112,15 +112,15 @@ OFFSET_ASSERT(evtTexMoveParamWork, pBlock, 56);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 evtFileSetShoesType(evtModelCommand *a0);
+s32 evtFileSetShoesType(evtModelCommand *a0);
 s64 evtFileGetShoesType(evtFileWork_s *a0, evtAssetQuery *a1);
 s64 evtSubParamGet(evtCmdWork *a0, void *a1, s64 a2);
 void evtSubParamSet(void *a0, evtSubParamSetCommand *a1, u8 a2);
-s64 evtFileAssetApplyResrc(evtModelCommand *a0);
+s32 evtFileAssetApplyResrc(evtModelCommand *a0);
 void evtParamInit(s64 a0, evtCmdWork *a1);
 s64 evtTexMoveParamInput(evtCmdWork *a0, void *a1, s64 a2);
 void evtTexMoveParamOutput(void *a0, evtTexMoveParamWork *a1, u8 a2);
-s64 evtFileAssetApplyResrcArg(evtModelCommand *a0);
+s32 evtFileAssetApplyResrcArg(evtModelCommand *a0);
 #ifdef __cplusplus
 }
 #endif

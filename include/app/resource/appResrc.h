@@ -30,7 +30,7 @@ u32 *fldSwapWordsU32(u32 *result);
 u16 *appResrcCullBlockSwapEndian(u16 *result);
 u32 *appResrcCullSizeSwapEndian(u32 *result);
 u16 *fldSwapWordsU16(u16 *result);
-u64 *appResrcRelocDataClone(appResrcRelocBlock *pSrc);
+appResrcRelocBlock *appResrcRelocDataClone(appResrcRelocBlock *pSrc);
 void fldFreeIfSet(void *a1);
 #ifdef __cplusplus
 }

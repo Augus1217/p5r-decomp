@@ -27,6 +27,34 @@ OFFSET_ASSERT(fldBGEntryResult, pEnd, 8);
 OFFSET_ASSERT(fldBGEntryResult, unk10, 16);
 OFFSET_ASSERT(fldBGEntryResult, num, 20);
 
+/// Size 0x38.
+typedef struct fldBGHitArea_tag
+{
+    u8 unk0[16]; ///< 0x0
+    f32 minX; ///< 0x10
+    f32 minY; ///< 0x14
+    f32 minZ; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
+    f32 maxX; ///< 0x20
+    f32 maxY; ///< 0x24
+    f32 maxZ; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
+    u8 layer; ///< 0x30
+    u8 unk31[7]; ///< 0x31
+} fldBGHitArea;
+SIZE_ASSERT(fldBGHitArea, 56);
+OFFSET_ASSERT(fldBGHitArea, unk0, 0);
+OFFSET_ASSERT(fldBGHitArea, minX, 16);
+OFFSET_ASSERT(fldBGHitArea, minY, 20);
+OFFSET_ASSERT(fldBGHitArea, minZ, 24);
+OFFSET_ASSERT(fldBGHitArea, unk1c, 28);
+OFFSET_ASSERT(fldBGHitArea, maxX, 32);
+OFFSET_ASSERT(fldBGHitArea, maxY, 36);
+OFFSET_ASSERT(fldBGHitArea, maxZ, 40);
+OFFSET_ASSERT(fldBGHitArea, unk2c, 44);
+OFFSET_ASSERT(fldBGHitArea, layer, 48);
+OFFSET_ASSERT(fldBGHitArea, unk31, 49);
+
 /// Size 0x18.
 typedef struct fldBGHitResult_tag
 {
@@ -56,7 +84,7 @@ typedef struct fldBGMng_tag
 {
     u8 unk0[4]; ///< 0x0
     s32 objCount; ///< 0x4
-    s64 pObjs; ///< 0x8
+    fldBGHitArea *pObjs; ///< 0x8
     fldBGDataTable *pDataTable; ///< 0x10
     fldBGMngEntry *pEntry; ///< 0x18
 } fldBGMng;
@@ -92,7 +120,7 @@ extern "C" {
 #endif
 sub_A4DC70_ret_t *fldLocalGetSubResrc(fldResrcHolder *a0);
 s32 fldLocalSearchBGHitArea(fldBGMng *a0, _VmathVector3 *a1, fldBGHitResult *a2, u16 a3);
-bool fldLocalCheckBGBits(fldBGMng *a0, void *a1, f32 *a2);
+bool fldLocalCheckBGBits(fldBGMng *pMng, u32 *pBits, f32 *pPos);
 s32 fldLocalGetBGEntry(fldBGMng *a0, u32 a1, fldBGEntryResult *a2);
 #ifdef __cplusplus
 }

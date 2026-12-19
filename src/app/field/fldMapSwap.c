@@ -12,7 +12,7 @@ INCLUDE_ASM(fldMapGetNpcRefFlag);
 INCLUDE_ASM(fldMapGetNpcRefValue);
 INCLUDE_ASM(itfStartTutorialMain);
 INCLUDE_ASM(itfMesManagerLoadTask);
-s64 itfFreeTutorialMain(gfdTask *a0)
+void itfFreeTutorialMain(gfdTask *a0)
 {
     gfdTask_tag_48_t *pWork = a0->workData;
     if (pWork->pWorkPart != NULL)

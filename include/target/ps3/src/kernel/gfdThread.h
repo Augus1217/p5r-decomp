@@ -9,7 +9,7 @@ typedef struct gfdThJobCallback_tag
     u8 unk0[480]; ///< 0x0
     s64 pRun; ///< 0x1E0
     u8 unk1e8[8]; ///< 0x1E8
-    s64 pArg; ///< 0x1F0
+    void *pArg; ///< 0x1F0
 } gfdThJobCallback;
 SIZE_ASSERT(gfdThJobCallback, 504);
 OFFSET_ASSERT(gfdThJobCallback, unk0, 0);
@@ -46,7 +46,11 @@ s64 gfdThreadCreateEx(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 gfdThJobRunCallback(gfdThJobCallback *a0);
 void gfdThreadRelease(gfdThreadObject *a0);
 void gfdThreadResume(gfdThreadState *a0);
-s64 gfdThreadJoin(void);
+#ifdef __cplusplus
+s32 gfdThreadJoin(nn::os::ThreadType *thread);
+#else
+s32 gfdThreadJoin(void *thread);
+#endif
 s64 gfdThreadSetProcessor(s64 a1, s64 a2);
 void gfdSleep(s32 us);
 void gfdYield(void);

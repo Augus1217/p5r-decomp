@@ -7,7 +7,7 @@
 INCLUDE_ASM(fldStampGetTotal);
 #ifdef NON_MATCHING
 // 9/12 words differ
-void fldStampSetTotal(s64 a1)
+void fldStampSetTotal(s32 a1)
 {
     s32 total = a1;
     s32 v = total < 999 ? total : 999;
@@ -21,7 +21,7 @@ INCLUDE_ASM(fldStampSetTotal);
 INCLUDE_ASM(fldStampCardGetPoint);
 #ifdef NON_MATCHING
 // 7/11 words differ
-void fldStampCardSetBit(s64 a1, s64 a2)
+void fldStampCardSetBit(u32 a1, u32 a2)
 {
     s32 bit = a2;
     datGlobalGetStamp()->card[a1].bit = bit;
@@ -35,7 +35,7 @@ INCLUDE_ASM(fldStampCardGetBit);
 INCLUDE_ASM(fldStampCardSetPoint);
 #ifdef NON_MATCHING
 // 4/17 words differ
-s32 fldStampGetPointTotal(s64 a1)
+s32 fldStampGetPointTotal(u16 a1)
 {
     u16 cardIdx = a1;
     s64 idx = cardIdx;

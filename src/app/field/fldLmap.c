@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "app/field/fldLmap.h"
 
-s64 fldLmapNoOp()
+void fldLmapNoOp(void)
 {
 }
 

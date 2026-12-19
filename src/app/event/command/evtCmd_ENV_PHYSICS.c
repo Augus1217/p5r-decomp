@@ -25,7 +25,7 @@ INCLUDE_ASM(evtRenderQueueSubmit);
 s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1)
 {
     gfdEnvironment env;
-    u32 *pData = (u32 *)a1->pData;
+    u32 *pData = a1->pData;
     s64 result = gfdEnvironmentAcquireScene(&env);
     u32 active = env.physics.active;
     *pData = (*pData & ~1u) | active;
@@ -34,13 +34,12 @@ s64 evtEnvPhysicsSyncActive(s64 a0, evtEnvSyncTarget *a1)
 
 #ifdef NON_MATCHING
 // 3/14 words differ
-s64 evtParamReadUInt32(evtParamReadTarget *a0, void *a1, s64 a2)
+void evtParamReadUInt32(evtParamReadTarget *a0, void *a1, u8 a2)
 {
-    u32 *pTarget = (u32 *)a0->pTarget;
+    u32 *pTarget = a0->pTarget;
     u32 index = 0;
     u32 value = evtMiscGetUInt32(a1, &index, a2);
     *pTarget = value;
-    return value;
 }
 
 #else
@@ -49,7 +48,7 @@ INCLUDE_ASM(evtParamReadUInt32);
 
 void evtParamWriteUInt32(void *a0, evtParamWriteUInt32Target *a1, u8 a2)
 {
-    u32 *pTarget = (u32 *)a1->pTarget;
+    u32 *pTarget = a1->pTarget;
     u32 index = 0;
     evtMiscSetUInt32(a0, &index, *pTarget, a2);
 }
