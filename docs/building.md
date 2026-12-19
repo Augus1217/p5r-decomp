@@ -82,3 +82,5 @@ A header that a C unit includes also compiles as C: C++ types are behind `__cplu
 uses one has a C form there (a pointer to a C++ class is `void *`, a C++ enum its integer type). Each struct and class has a `/// Size` comment, each member its offset, and `SIZE_ASSERT` and
 `OFFSET_ASSERT` checks against the IDB layout. `include/forward.h` declares every type and holds the enums.
 Functions with C names are declared `extern "C"`. Units in one include cycle share a `<unit>_types.h`.
+A typed global of `symbol_addrs.txt` is declared `extern` in the header of the unit with most of the functions that
+use it; one the code reaches without a GOT slot is `HIDDEN` (adrp+add, `types.h`).

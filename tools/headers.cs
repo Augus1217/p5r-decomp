@@ -212,6 +212,8 @@ sealed class Data
     public required string Name;
     public TypeExpr? Type;
     public Unit? Unit;
+    public long[] Users = [];    // functions that use it, directly or through a GOT slot
+    public bool Got;    // a GOT slot holds its address, so C reaches it with default visibility
 }
 
 sealed partial record Unit(long Start, string Name, bool Cpp)
@@ -241,6 +243,7 @@ static class Game
     public const string Forward = "forward.h";
     public const string Library = "library.h";
     public const string SymbolMacro = "P5R_SYMBOL";
+    public const string HiddenMacro = "HIDDEN";    // types.h: a global the code reaches without a GOT slot
     public const long TextEnd = 0x1316b60;
 
     public static readonly HashSet<string> Builtin = new(StringComparer.Ordinal)
@@ -298,6 +301,20 @@ sealed partial class Model
                 hi = mid - 1;
         }
         return hi < 0 || ea >= Game.TextEnd ? null : Units[hi];
+    }
+
+    /// Gives each typed data symbol of symbol_addrs.txt the unit with most of its users (the lowest address on a tie).
+    /// Runs after type placement, so a global does not move types between headers.
+    public void PlaceData()
+    {
+        var symbols = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var line in File.ReadLines("config/symbol_addrs.txt"))
+            if (SymbolLine().Match(line) is { Success: true } m && m.Groups[3].Value == "data")
+                symbols.Add(m.Groups[1].Value);
+        foreach (var d in Data.Where(d => d.Unit is null && d.Type is not null && symbols.Contains(d.Name)))
+            d.Unit = d.Users.Select(u => FunctionByEa.GetValueOrDefault(u)?.Unit).OfType<Unit>()
+                            .GroupBy(u => u).OrderByDescending(g => g.Count()).ThenBy(g => g.Key.Start)
+                            .Select(g => g.Key).FirstOrDefault();
     }
 
     static JsonDocument? pinned;    // the export, kept for the TypeExpr slices of the model
@@ -380,6 +397,8 @@ sealed partial class Model
             {
                 Ea = x.GetProperty("ea").GetInt64(), Name = x.GetProperty("name").GetString()!,
                 Type = x.TryGetProperty("t", out var ty) ? new TypeExpr(ty) : null,
+                Users = x.TryGetProperty("users", out var us) ? [.. us.EnumerateArray().Select(u => u.GetInt64())] : [],
+                Got = x.TryGetProperty("got", out var got) && got.GetBoolean(),
             });
         foreach (var v in root.GetProperty("vtables").EnumerateArray())
         {
@@ -1364,6 +1383,7 @@ sealed partial class Emitter
                 DemangledType(arg);
         CollectMethods();
         Unnest();
+        model.PlaceData();
         var units = BuildUnitFiles();
         MergeCycles(units);
         MarkC();
@@ -2459,14 +2479,29 @@ sealed partial class Emitter
             model.Skipped.Add($"data {d.Name}: {(decl.Declared ? "name" : "type")}");
             return;
         }
+        if (d.Type.Kind == "arr" && Names.Walk(d.Type.Element).Any(n => !n.StartsWith('?') && model.Types.TryGetValue(n, out var e) && !IsComplete(e, 0)))
+        {
+            model.Skipped.Add($"data {d.Name}: element type not written");
+            return;
+        }
         globals.Add(d.Name);
         var cDecl = Decl(d.Type, false);
-        file.CDecls.Add(("extern " + decl.Declare(d.Name) + ";", cDecl.Declared ? "extern " + cDecl.Declare(d.Name) + ";" : null));
+        string hidden = d.Got ? "" : " " + Game.HiddenMacro;
+        file.CDecls.Add(("extern " + decl.Declare(d.Name) + hidden + ";", cDecl.Declared ? "extern " + cDecl.Declare(d.Name) + hidden + ";" : null));
         if (d.Type.Kind == "ref" && model.Types.TryGetValue(d.Type.words[1].GetString()!, out var t))
             NeedType(t, false, file.Needs, 0);
         else
             Need(d.Type.Element, file.Needs);
         externCount++;
+    }
+
+    /// Whether a type has a definition in some header (a typedef counts when its target does).
+    bool IsComplete(Type t, int depth)
+    {
+        if (t.Typedef && !t.HasClass)
+            return depth >= 8 || !model.Typedefs.TryGetValue(t.Name, out var typedef)
+                || Names.Walk(typedef.Type.Element).All(n => n.StartsWith('?') || !model.Types.TryGetValue(n, out var e) || IsComplete(e, depth + 1));
+        return Placed(t);
     }
 
     static bool HasThis(TypeExpr type) =>
