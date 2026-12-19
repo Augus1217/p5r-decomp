@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/resource/resrcApp.h"
+#include "app/resource/resrcManager.h"
+#include "app/field/fldMain.h"
 
 INCLUDE_ASM(appResrcEplLoadAsync);
 INCLUDE_ASM(appResrcLipsTableLoadUpdate);
@@ -11,7 +13,11 @@ INCLUDE_ASM(appResrcUnitSetSoundBank);
 INCLUDE_ASM(appResrcUnitCreateFootstepPlayers);
 INCLUDE_ASM(appResrcUnitSetFootstepSeEnable);
 INCLUDE_ASM(appResrcUnitSetFootstepEffectEnable);
-INCLUDE_ASM(fldResrcSetScale);
+void fldResrcSetScale(appResrcUnit *a0, f32 a1)
+{
+    *(f32 *)&a0->scaleVal = a1;
+}
+
 INCLUDE_ASM(fldResrcResetScale);
 INCLUDE_ASM(appResrcUnitSetFootstepEffect2Enable);
 INCLUDE_ASM(fldResrcIsReady);
@@ -74,9 +80,95 @@ INCLUDE_ASM(appResrcModelFlushPending);
 INCLUDE_ASM(GetFadeState);
 INCLUDE_ASM(appResrcRemovePending);
 INCLUDE_ASM(appResrcInitWork);
+#ifdef NON_MATCHING
+// 45/68 words differ
+appResrcUnit *appResrcRequest(u16 type, u16 category, u16 uid, u16 major, u16 minor)
+{
+    appResrcUnit *pUnit = ResrcGetFirst((ResrcManager_t *)appResrcManager, 11);
+    appResrcUnit *pPrev = NULL;
+    bool exhausted = true;
+    if (pUnit)
+    {
+        appResrcUnit *pCandidate = NULL;
+        do
+        {
+            pPrev = pCandidate;
+            if ((pUnit->stat & 0x80000) && !(pUnit->unk18[0] & 1))
+            {
+                bool isArea = fldMainIsAreaResId(pUnit->resId >> 20);
+                pCandidate = pUnit;
+                if (!isArea)
+                {
+                    exhausted = false;
+                    break;
+                }
+            }
+            pUnit = (appResrcUnit *)pUnit->next;
+        } while (pUnit);
+        if (exhausted)
+        {
+            pPrev = pCandidate;
+        }
+    }
+    appResrcUnit *pPick = (exhausted && pPrev) ? pPrev : pUnit;
+    u16 area = 0;
+    u16 index = 0;
+    if (pPick)
+    {
+        area = pPick->resId >> 20;
+        index = pPick->resId & 0xFFF;
+    }
+    return appResrcRequestBase(type, category, uid, major, minor, 0, 2, NULL, area, index);
+}
+#else
 INCLUDE_ASM(appResrcRequest);
+#endif
+
 INCLUDE_ASM(appResrcRequestBase);
+#ifdef NON_MATCHING
+// 46/69 words differ
+appResrcUnit *appResrcRequestForm(u16 type, u16 category, u16 uid, u16 major, u8 minor, u8 sub)
+{
+    appResrcUnit *pUnit = ResrcGetFirst((ResrcManager_t *)appResrcManager, 11);
+    appResrcUnit *pPrev = NULL;
+    bool exhausted = true;
+    if (pUnit)
+    {
+        appResrcUnit *pCandidate = NULL;
+        do
+        {
+            pPrev = pCandidate;
+            if ((pUnit->stat & 0x80000) && !(pUnit->unk18[0] & 1))
+            {
+                bool isArea = fldMainIsAreaResId(pUnit->resId >> 20);
+                pCandidate = pUnit;
+                if (!isArea)
+                {
+                    exhausted = false;
+                    break;
+                }
+            }
+            pUnit = (appResrcUnit *)pUnit->next;
+        } while (pUnit);
+        if (exhausted)
+        {
+            pPrev = pCandidate;
+        }
+    }
+    appResrcUnit *pPick = (exhausted && pPrev) ? pPrev : pUnit;
+    u16 area = 0;
+    u16 index = 0;
+    if (pPick)
+    {
+        area = pPick->resId >> 20;
+        index = pPick->resId & 0xFFF;
+    }
+    return appResrcRequestBase(type, category, uid, major, minor, sub, 2, NULL, area, index);
+}
+#else
 INCLUDE_ASM(appResrcRequestForm);
+#endif
+
 INCLUDE_ASM(appResrcRequestForm2);
 INCLUDE_ASM(appResrcRequestFormDirect);
 INCLUDE_ASM(appResrcRequestFormDirect2);
@@ -322,7 +414,12 @@ INCLUDE_ASM(appResrcFieldObjGetConnectIndex);
 INCLUDE_ASM(appResrcFieldUpdateObb);
 INCLUDE_ASM(appResrcFieldObj_arrayRemove);
 INCLUDE_ASM(appResrcFieldMngCollectConnectObjs);
-INCLUDE_ASM(appResrcFieldObjDisconnect);
+s64 appResrcFieldObjDisconnect(s64 a1)
+{
+    appResrcFieldObj_arrayRemove((appResrcUnit *)a1);
+    return 1;
+}
+
 INCLUDE_ASM(appResrcFieldConnectNpc);
 INCLUDE_ASM(appResrcFieldMngDisconnectObj);
 INCLUDE_ASM(appResrcLinkProcSetInput);
@@ -387,7 +484,11 @@ INCLUDE_ASM(appResrcMoviePause);
 INCLUDE_ASM(appResrcMovieSetFlag);
 INCLUDE_ASM(appResrcMovieGetSeekState);
 INCLUDE_ASM(appResrcMovieIsEnd);
-INCLUDE_ASM(appResrcMovieGetStateFlag);
+s32 appResrcMovieGetStateFlag(appResrcMovieState *a0)
+{
+    return a0->stateFlag;
+}
+
 INCLUDE_ASM(appResrcMovieIsReady);
 INCLUDE_ASM(appResrcMovieSetupMovieTexture);
 INCLUDE_ASM(appResrcMovieLinkField);
@@ -408,7 +509,15 @@ INCLUDE_ASM(appResrcHoldSetFlag80);
 INCLUDE_ASM(appResrcHoldSetFlag100);
 INCLUDE_ASM(appResrcCheckSceneRegistered);
 INCLUDE_ASM(appResrcHoldSetParam);
-INCLUDE_ASM(appResrcGetParam);
+s32 appResrcGetParam(appResrcParamHold *a0)
+{
+    if (a0)
+    {
+        return a0->param;
+    }
+    return 0;
+}
+
 INCLUDE_ASM(appResrcUpdateTaskUpdate);
 INCLUDE_ASM(appResrcUpdateTaskShutdown);
 INCLUDE_ASM(appResrcUpdateTaskQueue);
@@ -460,7 +569,16 @@ INCLUDE_ASM(appResrcStoreLookAtTranslate);
 INCLUDE_ASM(appResrcApplyLookAtTranslate);
 INCLUDE_ASM(appResrcReleaseMeshAnim);
 INCLUDE_ASM(appMatrix4InvertCofactor);
+#ifdef NON_MATCHING
+// 3/6 words differ
+s64 appResrcGetFrameDiff(appResrcFrameSrcA *a0, appResrcFrameSrcB *a1)
+{
+    return (s32)(a0->sortKey - a1->sortKey);
+}
+#else
 INCLUDE_ASM(appResrcGetFrameDiff);
+#endif
+
 INCLUDE_ASM(appResrcFieldObjectCreate);
 INCLUDE_ASM(request_obj_init);
 INCLUDE_ASM(appResrcSlotSet);
@@ -518,6 +636,10 @@ INCLUDE_ASM(appResrcTexReadTaskCreate);
 INCLUDE_ASM(appResrcFieldTexLoadUpdate);
 INCLUDE_ASM(appFreeWorkDataB);
 INCLUDE_ASM(appResrcTexReadIsDone);
-INCLUDE_ASM(appResrcTexReadRelease);
+void appResrcTexReadRelease(appResrcTexReadRel *a0)
+{
+    *(s32 *)a0->pState = 5;
+}
+
 INCLUDE_ASM(appResrcClearTextureArray);
 INCLUDE_ASM(appResrcTexturePakLoadJob);

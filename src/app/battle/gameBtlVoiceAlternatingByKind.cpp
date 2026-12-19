@@ -4,9 +4,27 @@
 #include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKindD0Ev);
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind15PlayVoiceByKindElPN3btl7PackageE);
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind18PlayVoiceTurnStartEPN3btl7PackageE);
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind14PlayVoiceSkillEPN3btl7PackageEs);
+void gameBtlVoiceAlternatingByKind::PlayVoiceByKind(s64 a0, btl::Package *a1)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a1, (phase & 1) ? 29 : 30, 0);
+}
+
+void gameBtlVoiceAlternatingByKind::PlayVoiceTurnStart(btl::Package *a0)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 29 : 30, 0);
+}
+
+void gameBtlVoiceAlternatingByKind::PlayVoiceSkill(btl::Package *a0, s16 a1)
+{
+    if (a1)
+    {
+        s16 phase = m_Phase++;
+        btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 2 : 3, 0);
+    }
+}
+
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind21PlayVoiceSkillFlaggedEllc);
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceDodge(btl::Package*)
@@ -29,7 +47,11 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceResist(btl::Package*)
 {
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind15PlayVoiceDamageEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceDamage(btl::Package *a0)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 12 : 13, 0);
+}
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceRevive(btl::Package*)
 {
@@ -49,7 +71,10 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceAttack(btl::Package *a0)
 }
 
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind18PlayVoiceAttackEndEPN3btl7PackageE);
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind17PlayVoiceCriticalEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceCritical(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 20, 1);
+}
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceKnockdown(btl::Package*)
 {
@@ -61,7 +86,11 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceBatonPass(btl::Package*)
 {
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind15PlayVoiceDefeatEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceDefeat(btl::Package *a0)
+{
+    s16 phase = m_Phase++;
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, (phase & 1) ? 22 : 23, 1);
+}
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceTaunt(btl::Package *a0)
 {
@@ -81,7 +110,10 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceCheer(btl::Package *a0)
     }
 }
 
-INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind16PlayVoiceVictoryEPN3btl7PackageE);
+void gameBtlVoiceAlternatingByKind::PlayVoiceVictory(btl::Package *a0)
+{
+    btlUnitVoicePlay((btlVoiceObject *)this, a0, 24, 0);
+}
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceRetreat(btl::Package*)
 {
@@ -95,7 +127,15 @@ void gameBtlVoiceAlternatingByKind::PlayVoiceSurrender(btl::Package*)
 {
 }
 
+#ifdef NON_MATCHING
+// 1/2 words differ
+s64 gameBtlVoiceAlternatingByKind::TryPlayVoiceIdle(btl::Package *pkg)
+{
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN29gameBtlVoiceAlternatingByKind16TryPlayVoiceIdleEPN3btl7PackageE);
+#endif
 
 void gameBtlVoiceAlternatingByKind::PlayVoiceSpecial(btl::Package*)
 {

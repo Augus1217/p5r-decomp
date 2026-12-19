@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/field/panel/fldPanelMng.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/field/fldSelect_2.h"
+#include "app/field/fldLmap.h"
 
 INCLUDE_ASM(fldPanelWindowSetIndex);
 INCLUDE_ASM(fldPanelWindowSetNames);
@@ -17,8 +20,30 @@ INCLUDE_ASM(fldPanelIsIdle);
 INCLUDE_ASM(fldPnlMngExists);
 INCLUDE_ASM(fldPnlMngIsTransitioning);
 INCLUDE_ASM(j_fldSelectSlotPendingCheck);
+#ifdef NON_MATCHING
+// 2/11 words differ
+bool fldPanelMngIsActive(void)
+{
+    return gfdTaskFindByName("field_pnl_mng") || fldSelectIsActive();
+}
+#else
 INCLUDE_ASM(fldPanelMngIsActive);
+#endif
+
+#ifdef NON_MATCHING
+// 6/16 words differ
+s32 fldPanelMngCanDraw(void)
+{
+    if (gfdTaskFindByName("field_pnl_mng"))
+    {
+        return !fldSelectIsActive() || fldPanelMsgSelHasChoice();
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldPanelMngCanDraw);
+#endif
+
 INCLUDE_ASM(fldPanelWindowSetPos);
 INCLUDE_ASM(fldPanelWindowSetHidden);
 INCLUDE_ASM(fldPanelWindowIsVisible);

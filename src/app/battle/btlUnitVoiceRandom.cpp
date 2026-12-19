@@ -1,13 +1,22 @@
 #include "include_asm.h"
 #include "app/battle/btlUnitVoiceRandom.h"
 #include "app/battle/btlSoundBoss.h"
+#include "target/core/src/math/gfdMath.h"
 
 void btl::UnitVoiceRandom::PlayStartVoice(btl::Package *a0)
 {
     btlUnitVoicePlay((btlVoiceObject *)this, a0, 5, 0);
 }
 
-INCLUDE_ASM(_ZN3btl15UnitVoiceRandom15PlayRandomVoiceEPNS_7PackageEl);
+void btl::UnitVoiceRandom::PlayRandomVoice(btl::Package *pPackage, s64 chance)
+{
+    if ((u16)chance)
+    {
+        u32 voiceId = btlCommandRandomIds[gfdRand() & 3];
+        btlUnitVoicePlay((btlVoiceObject *)this, pPackage, voiceId, 0);
+    }
+}
+
 INCLUDE_ASM(_ZN3btl15UnitVoiceRandom22PlayRandomVoiceFlaggedEPNS_7PackageElc);
 void btl::UnitVoiceRandom::PlayEndVoice(btl::Package *a0)
 {

@@ -5,13 +5,25 @@ INCLUDE_ASM(nxFsSaveDataRequestA);
 INCLUDE_ASM(nxFsSaveDataRequestB);
 INCLUDE_ASM(gfdDeviceSaveVectorGrow);
 INCLUDE_ASM(nxFsSaveDataRequestDestroy);
-INCLUDE_ASM(_ZN9gameRange7IsEmptyEv);
+bool gameRange::IsEmpty()
+{
+    return m_pBegin == m_pEnd;
+}
+
 INCLUDE_ASM(_ZN22gfdRainTextureResourceD1Ev);
 INCLUDE_ASM(_ZN22gfdRainTextureResourceD0Ev);
-INCLUDE_ASM(_ZN22gfdRainTextureResource6IsIdleEv);
+bool gfdRainTextureResource::IsIdle()
+{
+    return true;
+}
+
 INCLUDE_ASM(nxFsMountSaveData);
 INCLUDE_ASM(nxFsJoinSavePath);
-INCLUDE_ASM(_ZN19gfdRainTextureState6IsIdleEv);
+bool gfdRainTextureState::IsIdle()
+{
+    return m_pCurrent == (gameRainTextureValue *)m_pEnd;
+}
+
 INCLUDE_ASM(_ZN16gameBufferHolderD1Ev);
 INCLUDE_ASM(_ZN16gameBufferHolderD0Ev);
 INCLUDE_ASM(_ZN20gameMenuBufferHolderD1Ev);

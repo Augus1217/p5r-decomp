@@ -7,8 +7,13 @@ s32 btlGetFlagOff(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetFlagOff);
+s32 btlGetFlagOff()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -17,8 +22,13 @@ s32 btlGetCountZero(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetCountZero);
+s32 btlGetCountZero()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -27,8 +37,13 @@ s32 btlGetStateNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetStateNone);
+s32 btlGetStateNone()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -37,8 +52,13 @@ s32 btlGetKindNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetKindNone);
+s32 btlGetKindNone()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -47,8 +67,13 @@ s32 btlGetIndexNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetIndexNone);
+s32 btlGetIndexNone()
+{
+    return false;
+}
+
 #endif
 
 INCLUDE_ASM(btlPassThroughU32);
@@ -68,8 +93,13 @@ s32 btlGetInvalidId(void)
 {
     return -1;
 }
+
 #else
-INCLUDE_ASM(btlGetInvalidId);
+s32 btlGetInvalidId(void)
+{
+    return -1;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -78,8 +108,13 @@ s32 btlGetFormationNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetFormationNone);
+s32 btlGetFormationNone()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -88,8 +123,13 @@ s32 btlGetInvalidCollisionType(void)
 {
     return -1;
 }
+
 #else
-INCLUDE_ASM(btlGetInvalidCollisionType);
+s32 btlGetInvalidCollisionType(void)
+{
+    return -1;
+}
+
 #endif
 
 void btlOnDrawNoop(s64 arg)
@@ -102,8 +142,13 @@ s32 btlGetModeNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetModeNone);
+s32 btlGetModeNone()
+{
+    return false;
+}
+
 #endif
 
 s64 btlIsVisible()
@@ -122,8 +167,13 @@ s32 btlGetSlotNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetSlotNone);
+s32 btlGetSlotNone()
+{
+    return false;
+}
+
 #endif
 
 #ifdef NON_MATCHING
@@ -132,8 +182,13 @@ s32 btlGetUnitNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetUnitNone);
+s32 btlGetUnitNone()
+{
+    return false;
+}
+
 #endif
 
 void btlOnUpdateNoop(s64 arg)
@@ -146,8 +201,13 @@ s32 btlGetResultNone(void)
 {
     return 0;
 }
+
 #else
-INCLUDE_ASM(btlGetResultNone);
+s32 btlGetResultNone()
+{
+    return false;
+}
+
 #endif
 
 void btlNoopThis(s64 arg)
